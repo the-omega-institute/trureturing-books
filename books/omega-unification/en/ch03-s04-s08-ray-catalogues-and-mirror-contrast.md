@@ -939,6 +939,17 @@ The records are time reflections of each other. Every weighted sum symmetric abo
 
 Concatenate $n$ independent blocks. Each starts and ends in the same state. All $2^n$ histories share the recorded boundary and midpoint states in every block, the total number of gates, and the inventory of each gate. Consider an observer limited to individual samples of $I$ at the listed times. To identify the entire history in the worst case, at least one odd step in each block must be sampled. If a block is missed, switching its choice leaves every acquired reading unchanged. This also holds when each new sampling time is chosen from the preceding readings. One quarter-step sample per block attains the lower bound of $n$ samples. This bound concerns the specified point-sampling protocol with the budget calibrated by gate count.
 
+<a id="mirror-arc-paired-zero-quarter-shift"></a>
+
+**Can shifting the observation center forward by one sample interval distinguish a time reflection using the same Riemann zeros?** `MODEL` Take the four-step intensity records $(1,0,1,1/5,1)$ and $(1,1/5,1,0,1)$. Their sample times relative to the midpoint are $u=-1/2,-1/4,0,1/4,1/2$. Subtracting the second record from the first gives the signed measure $D=(\delta_{1/4}-\delta_{-1/4})/5$. The book's [frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis) places the nontrivial zeros on the line with real part $1/2$. Using conjugation symmetry, select a nonempty finite collection of positive ordinates $0<\gamma\le H$. Give each conjugate pair a positive total weight $w_\gamma$, split equally between the signs, with all pair weights summing to one. For calibrated gain $g>0$ the real detector kernel is $C(u)=\sum_\gamma w_\gamma\cos(g\gamma u)$.
+
+`ARGUED` At the midpoint symmetry gives $\int C(u)\,dD(u)=0$. Move the same detector's reference from $u=0$ to $u=+1/4$, one full sample interval later. Its difference reading becomes
+$$
+\int C(u-1/4)\,dD(u)=\frac15\sum_\gamma w_\gamma[1-\cos(g\gamma/2)]
+=\frac25\sum_\gamma w_\gamma\sin^2(g\gamma/4).
+$$
+If $0<g\le4/H$, every sine argument lies in $(0,1]$. Concavity gives $\sin x\ge x\sin 1$ there, so the difference is at least $g^2\sin^2(1)\sum_\gamma w_\gamma\gamma^2/40>0$. These two histories are equivalent under the centered reading and distinguishable under the displaced reading. RH identifies the spectral line. The path samples and the calibrated gain are additional model data.
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
