@@ -1094,6 +1094,25 @@ A+\frac{\lambda}{G}<B<\frac{\lambda}{g_0}-A .
 $$
 存在这样的偏置，恰好等价于 $2A<\lambda(1/g_0-1/G)$。若取 $B=(\lambda/G+\lambda/g_0)/2$，则延迟区间两端到可见边界的余量相等。在此先验下，窗内的第一个拐点就是全局首拐点，单次扫描给出 $D=\lambda/g_*-B$。若估计值 $\widehat g$ 与真实 $g_*$ 均在窗内且相差至多 $\delta$，误差满足 $|\widehat D-D|\le\lambda\delta/g_0^2$。这项窗口条件描述用首拐点解码的访问范围；偏置与原有两只钟的读数须独立标定。
 
+<a id="mirror-arc-antipodal-winding-observer-memory"></a>
+
+**观察者只记住绕数除以 $d$ 的余数，[对径绕行实验](#mirror-arc-antipodal-winding-dark-readout)的半通量暗点还能保留多少？** `MODEL` 写 $p_k=h_k/\sum_l h_l$。把 $k\bmod d$ 可逆地写入 $d$ 个正交记忆态，施加 $\alpha=\pi$ 的相位，把绕数寄存器投回初态，最后忽略记忆。此时各余数类内的振幅相加，不同余数类的概率相加。
+
+`ARGUED` 对每个余数类求和，再用有限傅里叶正交性，得到投回概率
+$$
+P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
+=\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
+$$
+所以 $P_1=0$，而只记录奇偶性时，在任意热时间 $s$ 都有 $P_2=1/2$。对任何偶数 $d$，和式含有一个模 $2\pi$ 为零的角，其模方为一，故 $P_d\ge1/d$。当 $s\downarrow0$ 时，两个最短提升 $k=0,-1$ 各占一半，任意 $d\ge2$ 的投回概率均趋于 $1/2$。
+
+当 $s\to\infty$，偶数 $d$ 的极限为 $1/d$，对固定奇数 $d\ge3$ 则有 $P_d\sim(2/d)e^{-s/(2d^2)}$。这是因为高斯泊松求和给出
+$$
+A_s(\alpha)=
+\frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
+{\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
+$$
+奇数 $d\ge3$ 的采样角中恰有两个距最近的 $2\pi$ 倍数为 $\pi/d$，其余距之更远。这里的“观察者记忆”就是与绕数纠缠的正交寄存器，各概率都对应同一个明确指定的最终投影。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
