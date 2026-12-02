@@ -285,6 +285,23 @@ The preceding real-root coefficient estimate is uniform on the compact split int
 
 To integrate the main term, use $e^{inm d_a}$ and take its imaginary part. A smooth cutoff near $a$ changes the integral only by an exponentially smaller term. On the two sides the phase derivatives are $+mH_a$ and $-mH_a$. Integration by parts on each side gives the same boundary value $\rho_a(a)Q(a)e^{inmI}e^{-ns_0}/(inmH_a(a))$. A second integration by parts bounds the remaining integral by $O(n^{-3/2}e^{-ns_0})$ before the prefactor $n^{-3/2}$, since the $L^1$ norm of the second derivative of the localized weight times a smooth bounded factor is $O(n^{1/2})$. Taking the imaginary part yields the stated sign and power. The limit superior of $|J_n|^{1/n}$ is $e^{-s_0}$, because $|\cos(nmI)|$ is bounded below on infinitely many indices. A fixed $g>0$ and $A(u)=b_{\rm root}+g\cosh(s_0+\kappa(u-a)^2)$ with $\kappa>0$ realize these hypotheses.
 
+An interior minimum can give a different power when the angular phase varies with meridian position. Keep the smooth positive-amplitude model with $C<0$, and now let the phase $\chi(u)$ in $g(u)\cos(m\varphi-\chi(u))$ be smooth. Suppose $s(u)$ has its unique nondegenerate minimum $s_0$ at $u_0$ strictly inside one of the two split legs. Put $\psi_\pm(u)=\pm m d_a(u)-\chi(u)$. If $\chi'(u_0)=m d_a'(u_0)$, then $\psi_+'(u_0)=0$ and $\psi_-'(u_0)=-2m d_a'(u_0)\ne0$.
+
+The coefficient $D_n$ of the arrival difference at rotation order $n$ is
+$$
+D_n=e^{inmI}\int \rho_a(u)c_n(u)
+\bigl[e^{in\psi_+(u)}-e^{in\psi_-(u)}\bigr]\,du .
+$$
+With $Q$ as above, the uniform pointwise expansion yields
+$$
+D_n\sim(-1)^{n-1}\rho_a(u_0)Q(u_0)
+\sqrt{\frac{2\pi}{s''(u_0)-i\psi_+''(u_0)}}
+\,e^{in(mI+\psi_+(u_0))}\,n^{-2}e^{-ns_0}.
+$$
+The square root is the one with positive real part. To obtain the coefficient, cut off near $u_0$, use $u-u_0=y/\sqrt n$ in the first phase term, and apply dominated convergence with a Gaussian bound from the strict minimum of $s$. The limiting integral is the complex Gaussian with quadratic coefficient $s''(u_0)-i\psi_+''(u_0)$. For the second phase term, integration by parts gives $O(n^{-1}e^{-ns_0})$ before multiplication by $n^{-3/2}$. The first derivative of the localized weight has $L^1$ norm $O(e^{-ns_0})$, since $s'$ vanishes simply. The rest of the split has a strictly larger minimum of $s$, so its contribution is exponentially smaller.
+
+The leading coefficient is nonzero, so $\lim |D_n|^{1/n}=e^{-s_0}$. For an explicit family take constant $g>0$, set $A=b_{\rm root}+g\cosh(s_0+\kappa(u-u_0)^2)$ with $\kappa>0$, and choose $\chi=m d_a$ on a neighborhood of $u_0$, extended smoothly outside it. This locks the phase on one route near the minimum and leaves the other route with a nonzero phase derivative.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
