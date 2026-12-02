@@ -1047,6 +1047,16 @@ The last term is accessible from the two segment clocks and arclengths. It quant
 
 Why do four available speeds suffice? If at most three speeds are specified in advance, three distinct points on a circle are noncollinear. Duration, arclength and proper time uniquely determine their time fractions. For four distinct circle points these give three independent linear constraints and one direction of ambiguity. The two rows exhibit normalized nonnegative solutions with disjoint supports along this direction. Time fractions themselves allow arbitrary reordering of the segments.
 
+<a id="mirror-arc-clock-spatial-signed-order-area"></a>
+
+**When [endpoint time and distance](#mirror-arc-four-rates-endpoint-clock-match) agree, which recorded quantity can reveal the order of two segments?** `MODEL` Log cumulative arclength $X$ and proper time $\Theta$ along the same guide, both starting at zero. In the $(X,\Theta)$ readout plane record the signed area $A=\tfrac12\int(X\,d\Theta-\Theta\,dX)$. Closing by the chord back to the origin adds zero to this integral. The experiment needs time-resolved records of both readings.
+
+`ARGUED` If $P$ ends with record vector $D_P$, appending $Q$ translates its record by $D_P$. Hence
+$$
+A(PQ)=A(P)+A(Q)+\tfrac12\det(D_P,D_Q).
+$$
+Each constant segment has zero area by itself. Exchanging two such segments preserves total distance and proper time and reverses the signed area. For half a beat each at $(r,q)=(3/5,4/5),(4/5,3/5)$, both orders end at $(7/10,7/10)$. Slow then fast gives $-7/200$ and fast then slow gives $7/200$. Replacing path concatenation by addition of the endpoints discards this signed determinant term.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
