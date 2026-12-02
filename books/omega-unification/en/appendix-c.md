@@ -175,12 +175,17 @@ K_Q=\max_{-1\le x\le1}\sqrt{1-x^2}\,R_Q'(x).
 $$
 The absolute angular derivative for any direction is at most $K_Q$. The admissible pair $\eta,m-\eta$ for the direct and positive folded routes therefore gives $\Delta_Q\le K_QG$. At an $x$ attaining the maximum, choose $\phi=\arccos x$. Then $F_{\phi,Q}'(0)=K_Q$ and $F_{\phi,Q}''(0)=0$. With sufficiently small $D$, this direction gives a strictly increasing score throughout the registered angle interval.
 
-The two squared sinc windows bound the difference of $R_Q''$ at inputs a distance $h$ apart by $O(h\log^2(e/h))$. For high ordinates with $|\gamma|\le1/h$, bound the cosine difference by $gh|\gamma-Y|$, where $g$ is the fixed lag gain of the prime window. The remaining sum decays as $|\gamma|^{-1}$ per term and costs two logarithms by zero counting. For $|\gamma|>1/h$, the cosine difference is at most $2$ and the $|\gamma|^{-2}$ tail is $O(h\log(e/h))$. By the chain rule and $F_{\phi,Q}''(0)=0$, integration shows that the angular derivative on $[-D,D]$ falls short of $K_Q$ by at most $O(D^2\log^2(e/D))$. Integrating again across a gap between labels gives
+The two squared sinc windows give a uniformly bounded third derivative on $[-1,1]$. Put $v=\gamma-Y$ and use $d=6g$ and $s(x)=\log2+3g+gx$. The third derivative introduces $g^3v^3\sin(s(x)v)$. Multiplying by the windows turns it into a linear combination of $\sin(tv)/v$, with $t=s(x)+jd+kg$ and $j,k\in\{-1,0,1\}$. The frequencies lie strictly between $\log(3/2)$ and $\log3$ and stay at least $g$ from $\log2$. The uniform Landau formula and classical RH therefore give $\sum_{0<\gamma\le T}e^{it\gamma}=O(\log(eT))$ on these bands. Summation by parts against $(\gamma-Y)^{-1}$, and conjugation for negative ordinates, bound the third derivative uniformly and give its cutoff tail $O(\log(eQ)/Q)$. Terms with $\gamma$ near $Y$ are evaluated before expanding the sinc windows.
+
+By the chain rule, $F_{\phi,Q}'''$ is uniformly bounded. At the maximizing axis, integrating from $F_{\phi,Q}''(0)=0$ bounds the slope loss by $C\psi^2$. For sufficiently small $D$, the smallest score gap is attained at one of the two adjacent pairs. It integrates the slope over $[\eta,m-\eta]$ or $[-m+\eta,-\eta]$. The mean of $\psi^2$ on either interval equals $(m^2-m\eta+\eta^2)/3$. Consequently,
 $$
-0\le K_Q-\frac{\Delta_Q}{G}
-=O\bigl(D^2\log^2(e/D)\bigr)
+0\le K_Q-\frac{\Delta_Q}{G}\le C'(m^2-m\eta+\eta^2).
 $$
-as $D\downarrow0$, uniformly for $Q\ge4096$. The smallest angular gap in this comparison is always $G$, so the normalized remainder applies even as the offset bound approaches $m/2$. The absolute reporting error must be less than $\Delta_Q/2$ to guarantee classification. At equality the midpoint score makes the closest labels ambiguous. The earlier derivative tail gives $|K_Q-K_\infty|=O(Q^{-2}\log Q)$. The prime window uses the frozen classical RH theorem. The spherical lift, oriented reference, and projection-to-lag conversion are model data. [Full derivation and cutoff estimate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481)
+This estimate is uniform for $Q\ge4096$, including $Q=\infty$, and for $G>0$ arbitrarily close to zero.
+
+The same bound holds for every $m\le1/16$ and $m\le M<\pi/2$. In units of the prime-term slope $q_0$, the background slope contributes less than $0.07025$ on $[-1,1]$. The cutoff contributes less than $0.08457$ for $Q\ge4096$. The background estimate expands $B(u)$ into real exponentials and evaluates their complex moments under both tents. Hence $|R_Q'/q_0-1|<31/200$. At a maximizing axis, comparison with $\phi=\pi/2$ gives $\sin\phi\ge169/231>\sin(\pi/4+1/32)$. Thus both $\phi$ and $\pi-\phi$ are above the midpoint $(m+M)/2$ of the positive fold interval. The two folds have their nearest scores at the inner endpoints, and the direct score increases on its interval. The same two adjacent integrals control the gap with $M$ anywhere in the stated range. [Slope bounds, interval replay and endpoint comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298977368)
+
+The absolute reporting error must be less than $\Delta_Q/2$ to guarantee classification. At equality the midpoint score makes the closest labels ambiguous. The earlier derivative tail gives $|K_Q-K_\infty|=O(Q^{-2}\log Q)$. The prime window uses the frozen classical RH theorem. The spherical lift, oriented reference, and projection-to-lag conversion are model data. [Original gap comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481) · [Landau estimate and cutoff proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298792066)
 
 <a id="ou-prime-window-sine-axis-tilt"></a>
 
@@ -814,9 +819,7 @@ Write the clock angle as $h=zn+yw$, with $w$ the normalized direction of $(\thet
 Set $F(z,t,\delta)=\lambda(zn+y_s w,t,\delta)$ and $z_f=n^{\mathsf T}h_f$. At $z_f$ we have $F_z=0$. Implicit differentiation of the tangential stationarity equation gives $F_{zz}=\lambda_{zz}-\lambda_{zy}^2/\lambda_{yy}$, the Schur complement of the angle Hessian after eliminating the tangential variable. Write $D_\delta=n^{\mathsf T}M_\delta^{-1}n$, so $F_{zz}(0,0,\delta)=2/D_\delta$. Integrating twice in $z$ gives the exact excess in the squared reading
 
 $$
-F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta),
-\qquad
-J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
+F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta), \qquad J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
 $$
 
 The factor $J$ is positive and analytic, with $J(0,0,\delta)=1/D_\delta$. The scan minimum equals the free minimum precisely when the scan segment contains the free minimizing angle. [Positive-block minimization in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b13e90384cc1836301cae0544c606526c03b194d/books/omega-math/en/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
@@ -883,9 +886,7 @@ For the second bound, expand $P(t)-P(0)$ at zero. The full-band remainder is at 
 Let $S=R-\Lambda_\eta I$. Subtract $\Lambda_\eta$ from the trial's squared Rayleigh quotient. Its numerator is $2\Re\langle Sx,v(t)\rangle+v(t)^*Sv(t)$ because the pole term cancels. The numerator is zero at the center and nonnegative on both sides, so $\Re\langle Sx,v'(0)\rangle=0$. Also $R^2\preceq5R$ gives $\|Sx\|\le\sqrt5 W+W^2$. With $r_0=1/4000$ and $Z=11.72+231r_0$, for $|t|\le r_0$ this yields
 
 $$
-0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta
-\le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2
-\le700t^2 .
+0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta \le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2 \le700t^2 .
 $$
 
 Use the same pole-preserving correction when the deficit varies. Each of the three softened edges contributes a Laplacian of norm at most $2$, so $\|\partial_\delta P\|\le6/0.915<7$. Correcting a unit minimizer at one endpoint to a trial at the other changes the input by less than $41|\Delta\delta|$. The starting minimum lies in $[0,5]$, so the same quotient expansion bounds the one-sided error by $5(2+41|\Delta\delta|)41|\Delta\delta|/(1-41|\Delta\delta|)^2$. Interchanging the endpoints gives an absolute error of at most $500|\Delta\delta|$. Taking the minimum over layouts preserves this bound.
@@ -909,8 +910,7 @@ Positive definiteness first confines the qualifying phases to $\theta_f+O(\eta^4
 Use the fast kernel on the fixed coordinate axes for every orientation. A displacement crossing the ellipse boundary must reach at least the distance to the nearest boundary point, and the ball of radius $h/2$ about that point lies in the tube. These two distance bounds give the same brackets and complex second-derivative estimate uniformly under rotation. Applying the modewise Landau estimate and the disc-weighted tail above, absorb the inner-strip error for the boundary weight first and then bracket the closed window. This gives
 
 $$
-\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\}
-=N(T)\frac{rs}{4\pi}+O(Tr).
+\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\} =N(T)\frac{rs}{4\pi}+O(Tr).
 $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.
@@ -982,19 +982,4 @@ The polynomial deficit bounds squared displacements at the three fixed entries a
 
 ## C.5 Threshold switches for the nineteen-zero window {#sec-ou-appc-harmonic-switches}
 
-**A calibration switch in the axial readings (`ARGUED / CERT`).** Use [@thm-ou-ch03-imported-rh] for the critical-line input and index the positive zeros with multiplicity. Allow arbitrary probability weights on the full positive spectrum. Compare preparations assigning at least nine tenths of their mass to $W=\{11422,\ldots,11440\}$ with preparations assigning at most one tenth there. Each preparation uses one calibration $k=(a,b,c,d)$ throughout. The calibration is hidden, with known tolerance $\|k-k_0\|_\infty\le\delta$, where
-
-$$
-k_0=(11081.085141983567,\ 11081.812452040923,\ 11097.331188462889,\ 11098.140979749441).
-$$
-
-Set $\alpha=(b-a)/(c-a)$ and $r=\sqrt{\alpha(d-c)/(d-b)}$. At height $\gamma$, put $m=r(\gamma-b)$ and $n=\alpha(\gamma-c)$. The axial coordinate is $X=(U-V)/(U+V)$, with $U=(1+r)(m-n)^2$ and $V=(1-r)(m+n)^2$. The report gives the spectral averages of the Chebyshev polynomials $T_1,T_2,T_3,T_5$ evaluated at $X$, each with absolute error at most $\epsilon$.
-
-Let $R$ be the first error at which the two classes share a report, and let $A$ be the first error at which a single affine cutoff fails. At $\delta=1.59\times10^{-12}$, the low-window-mass preparation attaining $R$ puts weight on two zeros inside the window and on zeros $11402$ and $11441$ outside it. At $\delta=1.61\times10^{-12}$, zero $11421$ takes the place of $11441$. The midpoint of the two extremal readings gives a common report at error $R$. The switch occurs at $\delta\in(1.5998,1.6004)\times10^{-12}$, where $R-A$ attains its maximum on $0\le\delta\le1.62\times10^{-12}$, between $4.66\times10^{-14}$ and $4.68\times10^{-14}$. An affine cutoff must also separate the convex hulls of the two report classes. Convex combinations of reports from different calibrations can make those hulls intersect sooner. [Derivation and interval certificate for window-mass discrimination](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265458528)
-
-The same window can also be studied with the Fejér readings of [Section 3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4). Use the full reading $I_\eta$ and the reading $J_\eta$ that retains the midpoint pair.
-
-For local harmonic weights, normalize $\gamma_j/(1/4+\gamma_j^2)$ over the nineteen zeros and use the corresponding occupation diagonal as the threshold. At $\eta=10^{-3}$ the full reading first strictly exceeds it at $111532$, and the reading with just the diagonal and midpoint pair first does so at $111535$. As the bandwidth decreases to $0.000999992750$, the full reading switches first, reversing the equal-weight order. The full reading reaches the threshold at $\eta_I^{\mathrm{harm}}\in(0.000999997267,0.000999997268)$ and the midpoint reading at $\eta_J^{\mathrm{harm}}\in(0.000999992819,0.000999992820)$. The first radius for the full reading rises to $111533$ when $\eta\le\eta_I^{\mathrm{harm}}$. The first radius for the midpoint reading rises to $111536$ when $\eta\le\eta_J^{\mathrm{harm}}$. Between the switches ($\eta_J^{\mathrm{harm}}<\eta\le\eta_I^{\mathrm{harm}}$), the first radii are two units apart and the full-line collision pair is still the same. When the strict threshold is raised into $[I_{0.001}(111532),J_{0.001}(111535))$, the full reading's first passing radius starts at $111533$. As the bandwidth falls to $\ell=0.000999988$, a threshold below $I_\ell(111535)$ gives exactly two switches and a final radius of $111535$. A threshold at or above $I_\ell(111535)$ gives exactly three switches and a final radius of $111536$, with the third switch occurring at $\ell$ in the equality case. The reading at radius $111536$ increases strictly with bandwidth. At $\ell$ it exceeds the upper end of the threshold interval by more than $1.77569\times10^{-10}$. [Interval certificate and replay for local harmonic weights](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241230555) [Interval certificate for the first passing radius](https://github.com/the-omega-institute/trureturing-books/issues/3292#issuecomment-7250260870)
-
-With these local harmonic weights fixed, a higher common threshold $B+\epsilon$ can give different orders for the first and second switches. Write $h=0.001$, $\ell=0.000999988$, $a=I_h(111532)-B$, and $b=J_h(111535)-B$. For $a\le\epsilon<b$, the full and midpoint readings start at radii $111533$ and $111535$, respectively. As bandwidth falls from $h$ to $\ell$, the midpoint reading switches first. If $\epsilon\ge d=J_\ell(111536)-B\approx1.273323064\times10^{-10}$, both readings switch a second time. The full reading makes its second switch at a bandwidth more than $2.48\times10^{-9}$ above the midpoint reading's second switch. At $\epsilon=d$, the midpoint reading switches at $\ell$ because equality fails the strict passage test. For $a\le\epsilon<d$, the full reading still switches a second time and the midpoint reading ends at $\ell$ with radius $111536$. The full-line integral retains the same isolated off-diagonal collision. [Interval certificate and replay](https://github.com/the-omega-institute/trureturing-books/issues/3216)
-[C.11 Winding certificates and critical counts for joint clock vacua](appendix-c-winding-vacua.md)
+[Read the nineteen-zero threshold derivation](appendix-c-band-stability-and-flux.md#sec-ou-appc-harmonic-switches-details).
