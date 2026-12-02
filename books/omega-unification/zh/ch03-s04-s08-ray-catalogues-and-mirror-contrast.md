@@ -861,6 +861,18 @@ $$
 $$
 第一式用到 $N'=-r/N$，第二式用到 $(r^2N)'=r(2-3r^2)/N$。两个式子都来自一次分部积分，边界项为零。相同壳面积、钟速和有限次回波，允许中间的壳层变厚而总体积减少。
 
+<a id="mirror-shell-radial-angular-sector-holonomy"></a>
+
+**取相同的两个端点，先沿半径再走圆弧，与先走圆弧再沿半径，能否得到同一指针方向？** `MODEL` 在球对称静态空间切片的赤道面取 $0<a<b$。以面积半径 $r$ 和方位角 $\phi$ 为坐标，线元为 $A(r)dr^2+r^2d\phi^2$。从 $(a,0)$ 到 $(b,\theta)$ 的两条路线各转一次直角。观察者在两端都用有向正交标架 $e_r=A^{-1/2}\partial_r,\ e_\phi=r^{-1}\partial_\phi$ 读指针，沿途使用空间 Levi-Civita 平行输运。
+
+`ARGUED` 写 $C(r)=1/\sqrt{A(r)}$。沿径向标架平行，沿圆弧有 $\nabla_{\partial_\phi} e_r=C(r)e_\phi$。因此平行指针相对于该标架的角度沿圆弧改变 $-C(r)\,d\phi$。先走半径的读数减去先走圆弧的读数，所得有向角模 $2\pi$ 为
+$$
+\sigma(\theta)=\theta [C(a)-C(b)] \pmod {2\pi}.
+$$
+取 $a=3/5,\ b=4/5,\ \theta=\pi/2$。[相同静止钟速的两种度规](#mirror-arc-shell-static-clocks-radar)中，平坦空间切片给出零，$A=(1-r^2)^{-1}$ 给出 $\pi/10$。
+
+若[度规扰动](#mirror-shell-finite-echo-volume-blindness)完全支撑在原有观测站之间，则各站上的 $C$ 相同。在这两种度规下，用径向腿和沿观测壳的圆弧拼成任何有限路线，其总指针转角都相同。因为每一段圆弧只读出所在壳的 $C$，径向腿在这个标架中不累积转角。壳间仍可有不同的径向厚度和体积。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
