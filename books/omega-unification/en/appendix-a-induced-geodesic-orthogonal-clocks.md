@@ -91,6 +91,116 @@ $$
 $$
 A planar circular arc of radius $\Gamma_-^2v_-^2/a_*$ traveled at speed $v_-$ attains equality for angles up to $\pi$. On the [spherical fillet](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words), put $b=a_*R\sin\delta$. The acceleration cap and the speed floor require $v_-^2\le v^2\le b/(1+b)$. Such a constant speed exists exactly when $b\ge\Gamma_-^2v_-^2$. As the cut angle $\delta$ tends to zero, the cap alone gives a speed ceiling asymptotic to $\sqrt{a_*R\delta}$. With a fixed positive speed floor, sufficiently small cuts admit no traversal.
 
+## Proper time from two oriented Hopf axes {#ou-two-axis-proper-time}
+
+`ARGUED` Two calibrated nonparallel oriented body axes $m,n$ determine the spatial rotation of a spinor from their Hopf vectors. Form the frame $m,(n-cm)/\sqrt{1-c^2},(m\times n)/\sqrt{1-c^2}$ with $c=m\cdot n$. The two vectors determine the rotated frame by the same formulas. Given a continuous record and known signed starting spinor, lifting this rotation path recovers the signed trajectory.
+
+For body velocity $\xi=\bar q\dot q$, the stacked report derivative has squared norm $4\xi^{\mathsf T}(2I-mm^{\mathsf T}-nn^{\mathsf T})\xi$. Its weakest singular value is $2\sqrt{\mu}$, with $\mu=1-|c|$, and orthogonal axes maximize it. At a fixed calibrated attitude, the sharp derivative inversion factor is $1/(2\sqrt\mu)$. For two spinors $p,q$, put $d=\min(|p-q|,|p+q|)$. Their stacked chord $E$ is at least $2\sqrt\mu\,d\sqrt{1-d^2/4}$, also sharply. With the same signed start and a uniform report discrepancy $\epsilon<2\sqrt\mu$, their signed trajectories stay on the near branch and $\|p-q\|_\infty\le\rho=\sqrt{2-2\sqrt{1-\epsilon^2/(4\mu)}}$. [Two-axis derivation and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302297755)
+
+### Finite readings and signed lift choices {#ou-two-axis-sampled-proper-time}
+
+`ARGUED` Let $R_j$ be the exact rotations at sample times $T_j$ in the static product spacetime, with speed cap $0<v<1$. The known signed start and any prescribed signed end must project to the corresponding samples. Put $\Delta_j=T_j-T_{j-1}$. A candidate signed sequence of sample lifts, with consecutive spherical distances $d_j$, is feasible exactly when $d_j\le v\Delta_j$ for every $j$. Its exact proper-time interval is
+
+$$
+\left[\sqrt{1-v^2}\sum_j\Delta_j,\ \sum_j\sqrt{\Delta_j^2-d_j^2}\right].
+$$
+
+Shortest arcs at constant speeds attain the upper endpoint. Append finite retracings and reparametrize at constant speed on each interval to reach the other values. With no prescribed terminal sign, choose the nearer lift on each edge, at distance $a_j=\theta_j/2$ for the principal relative rotation angle $\theta_j$. If any nearer lift violates the speed cap, the samples are infeasible. When all nearer lifts are feasible, the opposite terminal sign requires an odd number of alternate choices at distances $b_j=\pi-a_j$. That sign is feasible exactly when at least one edge satisfies $b_j\le v\Delta_j$. Its maximum proper time is the near-sequence maximum less the smallest penalty $\sqrt{\Delta_j^2-a_j^2}-\sqrt{\Delta_j^2-b_j^2}$ among those edges. With fixed total duration and all samples equal to one signed spinor, the interval between stationary motion and speed-cap retracings keeps its full width at any finite sample count. [Exact finite-sample interval and review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302432737)
+
+### Sampling with bounded velocity variation {#ou-two-axis-finite-stability}
+
+`ARGUED` Suppose the trajectories have the same signed endpoints, speed at most $v$ and the sum of their ambient velocity variations at most $B_q$. Let their stacked discrepancies at sample times be at most $\epsilon<2\sqrt\mu$, and let $\Delta$ be the largest sample gap. The signs agree at the samples when $2v\Delta<\pi-4\arcsin(\rho/2)$, since an opposite sign requires more relative travel across an interval. Comparison with the nearer sample gives uniform signed chord at most $\rho+v\Delta$. The Hessian of $\sqrt{1-|u|^2}$ on the velocity ball has norm at most $(1-v^2)^{-3/2}$. Interpolating the velocities and integrating by parts with matched endpoints gives
+
+$$
+|\tau(p)-\tau(q)|\le\frac{(\rho+v\Delta)B_q}{2(1-v^2)^{3/2}}.
+$$
+
+For two trajectories compatible with the same noisy readings of error at most $\eta$, use $\epsilon=2\eta$. Even with exact samples, retracing in one gap at a fixed speed $w\in(0,v]$ loses $\Delta(1-\sqrt{1-w^2})$ in proper time relative to rest and costs at most $4w+w^2\Delta$ in velocity variation. For any fixed positive variation budget, a sufficiently small fixed $w$ attains first order in the gap size. [Finite-sampling stability and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302568438)
+
+The sign bound is sharp at fixed tolerance if the experiment is long enough. Put $\alpha=2\arcsin(\rho/2)$ and let $e$ be a weakest body axis for the two reports. Opposite geodesics $e^{ex}$ and $e^{-ex}$ have report gap $2\sqrt\mu|\sin 2x|$. A single gap can run at speed $v$ from $x=\alpha/2$ to $x=(\pi-\alpha)/2$ in time $(\pi-2\alpha)/(2v)$, reaching the other signed branch with optical discrepancy $\epsilon$ at both sampled endpoints. Reversing this passage and joining both ends to $x=0$ gives common signed endpoints. The minimal laboratory duration for such an opposite-sign sample to occur is $(\pi-\alpha)/v$, since the relative spherical distance must rise to at least $\pi-\alpha$ and return at speed at most $2v$. [Sharp sign and duration thresholds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302691210)
+
+## Measuring angular circulation with actual geodesic legs {#ou-induced-geodesic-angular-circulation}
+
+`MODEL / ARGUED` Use the regular boundary metric $f(u(x))^2(dx^2+g_{S^2})$, where $dx=du/f(u)$, and a scalar clock increment $dF+\beta$ with $\beta$ an angular one-form independent of $x$. The clock has no extra reading at a turn. Each leg is now a geodesic of the induced metric, with increasing $x$ and angular speed $|dn/dx|\le M$. For any $M>1$, one-join and two-join routes can detect $d\beta$ on an arbitrarily small angular triangle. This uses the same circulation integral as the constant-angular-speed comparison. [Angular clocks on meridian sections](appendix-a-meridian-clock-tomography.md#ou-forward-clock-hemisphere-kernel)
+
+For a leg whose angular direction follows a great circle, the positive magnitude of its Clairaut constant is $p$. Its angular speed is $m_p(x)=p/\sqrt{f(u(x))^2-p^2}$. To give a leg starting at $x_i$ initial speed $s_i$, take $p=f(u(x_i))s_i/\sqrt{1+s_i^2}$. A sufficiently small positive angular length fixes its end by integrating $m_p$ in $x$. Choose a shrinking isosceles spherical triangle with base angle $\theta$ tending to $\theta_0$, where $1<(\cos\theta_0)^{-1/2}<M$. Start the first leg at speed $(\cos\theta_0)^{-1/2}$. At each base vertex, if the incoming speed is $m_{\rm in}$, set the outgoing initial speed to $1/(m_{\rm in}\cos\theta)$. The actual tangent inner product then vanishes. All three speeds approach $(\cos\theta_0)^{-1/2}$ uniformly as the triangle shrinks, so the legs fit the cap and stay in the regular chart. The angular loop returns to its starting point at the end of a positive $x$ span $D$.
+
+For the one-join route, follow one great circle out and back over the same span $[x_0,x_0+D]$. At a proposed join $y$, give both legs the Clairaut magnitude $p_y=f(u(y))/\sqrt2$. Their angular velocities at $y$ are opposite unit vectors and the join is right. The two unsigned angular lengths are $\int_{x_0}^y m_{p_y}(x)\,dx$ and $\int_y^{x_0+D}m_{p_y}(x)\,dx$. For small $D$ they are continuous in $y$. Their difference changes sign between the two span endpoints, so some interior join gives equal angular lengths. Its two speeds approach one uniformly as $D$ tends to zero. The out-and-back angular integral cancels. The two readings differ by $\int_{\triangle}d\beta$, which after division by the oriented area recovers the curvature density as the triangle shrinks.
+
+At $M=1$, a right join forces both angular speeds at the join to equal one, so both Clairaut magnitudes equal $f(u(y))/\sqrt2$. The cap would require $f(u(x))\ge f(u(y))$ on both sides of $y$. The regular arc body has $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$, with a single strict maximum and no local minimum. Thus no two forward geodesic legs of positive widths can make a right join at this cap. [Geodesic construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349248557)
+
+### Available geodesic span near the unit angular speed cap {#ou-induced-geodesic-angular-cap-scale}
+
+`ARGUED` Write $F(x)=f(u(x))$ and take $1<M\le2$. In the isosceles angular triangle, let the two equal sides have angular length $r$ and the vertex angle be $\pi-2\alpha$, with $\alpha=\tfrac14\arccos(M^{-2})$. For small $r$ the base angle satisfies $\theta<2\alpha$. The target angular speed is $s=(\cos\theta)^{-1/2}\le M^{1/4}$, since $\cos(2\alpha)=\sqrt{(1+M^{-2})/2}\ge M^{-1/2}$. On an actual geodesic leg,
+
+$$
+(\log m_p)'=-(1+m_p^2)(\log F)'.
+$$
+
+Start at speed $s$. The right-join rule $m_+=1/(m_-\cos\theta)$ reverses the sign of the logarithmic error relative to $s$. Across the three legs this error can grow by at most a constant times $\int|(\log F)'|\,dx$. To see this, estimate first in the speed interval $[1/2,3]$. The angular perimeter is at most $4r$, so its horizontal span is at most $8r$ while the speeds stay in this interval. If the total logarithmic radius drift over that span is at most a sufficiently small constant times $\log M$, the same estimate keeps every speed strictly between $1/2$ and $M$. The three prescribed sides are therefore attainable. The out-and-back reference has unit speed at its right join and obeys the same drift bound. At a fixed start away from the waist, take $r$ to be a sufficiently small constant times $M-1$. At the waist $(\log F)'$ vanishes and the drift is $O(r^2)$, so $r$ can be a small constant times $\sqrt{M-1}$.
+
+Both scales are necessary in this triangle family. Orthogonality and the speed cap force both angular speeds at each join to be at least $1/M$. On each leg the conserved $p$ satisfies $p/F=m/\sqrt{1+m^2}$. If $F$ increases, the radius ratio from an incoming leg's start to its join is at most $M$. If $F$ decreases, the ratio from the join to the outgoing leg's end is at most $M$. In a fixed monotone neighborhood away from the waist, $|(\log F)'|$ is bounded away from zero. The relevant leg has horizontal span $O(\log M)$. Use the first leg in the increasing case and the last in the decreasing case. Both have angular length $r$ and horizontal span at least $r/M$. For a start at the waist, $-(\log F)'(x)\asymp x$. The first join is at horizontal distance at least $r/M$ and the outgoing base leg has span comparable to $r$. Its logarithmic radius drop is at least a constant times $r^2$, giving $r^2=O(\log M)$.
+
+The angular area is still comparable to $r^2\sqrt{M-1}$. If the curvature density has Lipschitz constant $L$ and the reading difference has error at most $\delta$, the balancing radius fits for $\delta\lesssim L(M-1)^{7/2}$ away from the waist and $\delta\lesssim L(M-1)^2$ at the waist. In these ranges one comparison still gives error $O(L^{2/3}(\delta/\sqrt{M-1})^{1/3})$. [Sufficient span and drift](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351037063) · [Necessary span](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351119775)
+
+### How does the span limit affect one circulation reading? {#ou-induced-geodesic-angular-noise-regimes}
+
+`ARGUED` Put $\epsilon=M-1$. The available radius scale $R$ in this family of isosceles geodesic triangles is $\epsilon$ for a start away from the waist and $\sqrt\epsilon$ for a start at the waist. At a fixed radius $r$, the angular projection is the same as for the constant-angular-speed construction. The two indistinguishable curvature pairs therefore give lower bounds of order $Lr$ and $\min(L,\delta/[r^2\sqrt\epsilon])$. Here $L$ bounds the Lipschitz constant of the spherical curvature density and $\delta$ bounds the error in one reading difference. [Two lower bounds for a fixed angular triangle](appendix-a-meridian-clock-tomography.md#ou-forward-clock-angular-join-noise-lower)
+
+When the radius is chosen before taking one reading, the best worst-case pointwise error in this family is of order
+
+$$
+\min\!\left\{L,\max\!\left[
+L^{2/3}\left(\frac{\delta}{\sqrt\epsilon}\right)^{1/3},
+\frac{\delta}{R^2\sqrt\epsilon}
+\right]\right\}.
+$$
+
+When the balancing radius $(\delta/[L\sqrt\epsilon])^{1/3}$ is available, use it and divide the reading by area. When it exceeds the available scale, use a radius comparable to $R$. The noise term then dominates and its lower bound applies to every smaller admissible radius. In the saturated range, zero mean on the sphere and the Lipschitz bound give $|k(P)|\le\pi L$, so returning zero attains the stated order. The two noise thresholds are $L\epsilon^{7/2}$ and $L\epsilon^{5/2}$ away from the waist, and $L\epsilon^2$ and $L\epsilon^{3/2}$ at the waist. [Available span and single-reading accuracy](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351354220)
+
+### Rates along routes with the same arrival reading {#ou-induced-geodesic-endpoint-rate}
+
+`MODEL / ARGUED` For the actual geodesic routes above, write $m_\triangle(x)$ and $m_{\rm ref}(x)$ for the angular speeds of the triangle and reference routes. As the triangle shrinks, these speeds converge uniformly to $s_0>1$ and $1$, respectively. On sufficiently short routes, $m_\triangle>m_{\rm ref}$ at each common $x$. Both routes have the same causal-coordinate increment $\int dU=U(u(x_0+D))-U(u(x_0))$, with $U=(1+\sqrt2\sin(\sqrt2u))/2$. The rate per unit actual arclength is
+
+$$
+\frac{dU}{ds}=\frac{\cos(\sqrt2u)}{\sqrt{1+m^2}}.
+$$
+
+The reference route therefore accrues more per unit arclength at the same $x$. Carried clocks can also agree on arrival in a prescribed static metric. Start with $g=-c^2dt^2+g_B$ and give both routes the same sufficiently slow forward schedule $x(t)$, so they depart and arrive together. Their spatial speeds while moving are $\dot x f(u)\sqrt{1+m^2}$. The triangle route moves faster and accrues less proper time over the trip.
+
+Choose a point in the interior of a triangle leg that the reference route misses. The triangle edges use distinct great circles, and the reference route stays on one great circle. Take a smooth nonnegative function $\chi$ supported near this point, with support disjoint from the entire reference route and positive on an open subarc of the triangle route. Use the static metric $g_\lambda=-c^2(1+\lambda\chi)^2dt^2+g_B$, with $\lambda\ge0$. The reference reading is fixed. The triangle reading increases continuously, strictly and without bound as $\lambda$ grows, since the triangle crosses a subarc on which $\chi>0$. Exactly one positive $\lambda$ equalizes the arrival readings. The proper-time rates still differ before either clock reaches the region where the lapse changes. Both clocks are guided along the prescribed routes and schedule. [Endpoint integral and static clock construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350196988)
+
+### How large a static calibration makes the arrival proper times agree? {#ou-induced-geodesic-lapse-calibration}
+
+`ARGUED` Fix the two routes, their common coordinate schedule $0\le t\le T$, and the local bump $\chi$. Write $\nu_\triangle(t)$ and $\nu_{\rm ref}(t)$ for the spatial speeds in units of $c$. Set $q=\sup_t\nu_\triangle(t)<1$ and $J=\int_0^T \chi(\Gamma_\triangle(t))\,dt>0$. At unit lapse the reference clock leads by
+
+$$
+\Delta_0=\int_0^T
+\frac{\nu_\triangle^2-\nu_{\rm ref}^2}
+{\sqrt{1-\nu_{\rm ref}^2}+\sqrt{1-\nu_\triangle^2}}\,dt.
+$$
+
+Write $\chi_\triangle=\chi\circ\Gamma_\triangle$. Differentiating the triangle clock's proper time gives
+$$
+\tau_\triangle'(\lambda)=\int_0^T
+\frac{\chi_\triangle(1+\lambda\chi_\triangle)}
+{\sqrt{(1+\lambda\chi_\triangle)^2-\nu_\triangle^2}}\,dt .
+$$
+
+For $\lambda\ge0$, the factor multiplying $\chi_\triangle$ lies between $1$ and $1/\sqrt{1-q^2}$. Integrating from zero to the parameter $\lambda_*$ that aligns the two clocks gives
+$$
+\frac{\sqrt{1-q^2}\,\Delta_0}{J}
+\le \lambda_*\le \frac{\Delta_0}{J}.
+$$
+
+Take the common linear schedule $\dot x=D/T$ and hold $x_0,T,c$ fixed as the triangle shrinks. The two angular speeds converge uniformly to $s_0>1$ and $1$, respectively. Then $q\to0$ and $\Delta_0/D^2\to f(u(x_0))^2(s_0^2-1)/(2c^2T)$. If the bump scales with the route so that $J/T\to\bar\chi>0$, then
+$$
+\frac{\lambda_*}{D^2}\longrightarrow
+\frac{f(u(x_0))^2(s_0^2-1)}{2c^2T^2\bar\chi}.
+$$
+
+The required lapse amplitude therefore shrinks with the square of the common span. Its coefficient is set by the route speeds and the time spent in the bump. [Finite-span bound and scaling derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
@@ -335,6 +445,14 @@ K\delta\log(1/\delta)\int_0^c\frac{1-\cos y}{y^2}\,dy
 $$
 
 when $\delta T\to c>0$. In the latter formula $c=\infty$ gives the full coefficient. The tail count gives the scaled measure $K y^{-2}\,dy$ away from zero. Near zero use $1-\cos y\le y^2/2$ and the truncated second moment $\mathbb E[\Gamma^2;|\Gamma|\le T]\sim K T\log T$, which follows by tail integration with endpoint subtraction. Large $y$ is bounded by the scaled tail. At a fixed cutoff the delay instead gives a deficit of order $t^8$. These readings need the signed marked phase on the same registered exposure. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### Testing equal-time route readings at Riemann zero scales {#ou-waist-analytic-zero-sampling}
+
+`MODEL / ARGUED` Suppose two equal-time routes give the same chosen reading whenever the scale is set by a zero. Does equality follow at every nearby scale? Fix one mirror in the [one- and two-join waist construction](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time). The [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) puts every nontrivial zero on the critical line. At a positive ordinate $\gamma$, use the endpoint normal overlap $w(\eta)=\gamma/\sqrt{\gamma^2+1/4}$ to set the waist scale $\eta$. The waist expansion gives $1-w(\eta)=c\eta^2+O(\eta^3)$ with $c>0$. The positive matched scales therefore tend to zero as the ordinates tend to infinity.
+
+Fix an analytic transport law, preparation and scalar readout. The waist metric is analytic, as is the short geodesic logarithm in a common convex neighborhood. Dividing each of the five two-join constraints by the square of the scale gives an analytic extension with invertible Jacobian at the waist. The one-join constraints meet transversely at each mirror, and the remaining length equation has a nonzero derivative at the selected root $x=(6-\sqrt{15})/10$. Thus the vertices and the edge transports on a fixed mirror extend analytically to scale zero. If two such readings agree exactly at infinitely many distinct zero scales, the one-variable identity theorem applied to their difference gives equality in a neighborhood of zero. If their difference has leading term $a_m\eta^m$ with $a_m\ne0$, its magnitude at sufficiently small scales is at least $|a_m|\eta^m/2$. Experimental separation requires the difference to exceed the sum of the two error bounds.
+
+Within the common convex neighborhood of the chosen route family, smooth auxiliary connections can agree at every matched scale for sufficiently high zeros and differ everywhere between neighboring distinct zeros in that range. Extending the comparison to the finitely many lower ordinates requires a separate check that the corresponding waist routes exist. Invert the overlap to get $t=w/(2\sqrt{1-w^2})$ and use the real completed Riemann function $f=\Xi(t)=\xi(1/2+it)$. In disjoint angular windows on the two legs of the short route, install phases $(+f,-f)$ or $(+f,+f)$, with identity transport on the long route and the common return. Smooth profiles of unit integral along each leg realize the scale-dependent integrals in a single fixed device. The completed function and all its derivatives decay exponentially at real infinity, while $t$ has only a simple pole at the waist, so both devices extend smoothly by zero there. With initial direction $i$ the two routes still give the same Hopf direction. Using the long route as a signed spinor reference gives a fidelity difference of $\sin^2 f$ between the devices. At sufficiently small scales this vanishes precisely at the matched zeros, and an ordinate of multiplicity $m$ gives a zero of multiplicity $2m$ in the fidelity difference. The conclusion concerns the chosen observable and the regularity of its transport. [Analytic branch, smooth connections and critical-line interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345337308)
 
 ## Exact algebraic transport of a short physical leg {#ou-oblique-geodesic-transcendence}
 

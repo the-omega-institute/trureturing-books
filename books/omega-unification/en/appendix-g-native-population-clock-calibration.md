@@ -153,6 +153,8 @@ The [eight overlaps and original address counts](appendix-h-native-reflection-an
 
 Any finite dataset of realized paths has strictly positive likelihood under every admissible parameter pair. Parameter-independent, nonanticipating stopping that is almost surely finite selects finite prefixes from this same common support. The finite data laws under two pairs are therefore mutually absolutely continuous, excluding an exact parameter certificate with zero error for every pair. Identifiability from exact $Q_N$ supplies neither exact recognition from finite samples nor uniform inverse stability, noise bounds or an effective accuracy certificate on the unrestricted parameter domain. The preceding saturation bound at large effective marks still applies. Preparation, visibility of every completion and raw-duration units remain separate `MODEL` premises; this written deduction establishes neither physical calibration nor full unification.
 
+Distinguishing zero from positive gain requires the joint dependence of just two completions, a different question from identifying all positive parameters above. The [full-vector boundary expansion and weight profiling](appendix-a-native-population-stability.md#ou-native-zero-record-law) prove exact zero-gain matching for one completion and a signal of order $\kappa\log(1/\kappa)$ for every fixed full-record length at least two, with information distances, independent-path risk bounds and failure of uniform joint inverse stability as gain tends to zero.
+
 Return to the [statement and observation contract](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration).
 
 ## Calibrating three-channel sharing from prime jumps {#ou-population-prime-jump-sharing}
@@ -225,3 +227,19 @@ P_3(s)\sim A w(s),\quad P_2(s)\sim B w(s)^2,\quad P_1(s)\sim \frac{w(s)^3}{3072Z
 $$
 
 Set $F=P_3-P_1$ and $G=P_2-P_1$. Form the matrix with rows at $s,2s$ and columns $F,G$. Since $w(2s)/w(s)\to2$, its determinant satisfies $\Delta(s,2s)\sim2ABw(s)^3=w(s)^3/(147456Z^3)>0$. Every sufficiently small rational $s>0$ and its double therefore identify all three fractions from population means. With exact pure-preparation templates and absolute error at most $\eta$ on each mixture reading, the absolute row sums of the inverse are asymptotic to $5/(2Aw(s))$ and $3/(2Bw(s)^2)$. Multiplication by $\eta$ bounds the worst errors in the full-sharing and pair-sharing fractions. Shortening the exposure raises the precision requirement faster for the pair-sharing fraction.
+
+<a id="jump-clock-prime-fractions-rational-certificate"></a>
+
+**Which two exposures give a certified numerical separation?** `CERT` In the [three-channel experiment](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) take $x=1/120$ and $y=1/30$, or instrument settings $t=2,8$ since $\ell=t/240$. The following full-spectrum enclosures concern population probabilities. With rows at $x,y$ and columns $F=P_3-P_1$, $G=P_2-P_1$, they give $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$.
+
+| $\ell$ | $F(\ell)$ | $G(\ell)$ |
+|---|---|---|
+| $1/120$ | $(0.003155,0.003317)$ | $(0.0003625,0.0003857)$ |
+| $1/30$ | $(0.007627,0.008126)$ | $(0.001661,0.001871)$ |
+
+Put $h=1/10$, $D(v)=1-M(v)$. The [full-spectrum bounds](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion) give $Y(h)\in(-0.007181,-0.006647)$ and $Z<0.04614$. Summing $2/(1+(\widehat\gamma+3\times10^{-9})^2)$ over the first $10142$ tabulated positive ordinates gives $Z>0.04586$. On $0<v\le h$ the explicit formula gives $|Y''(v)-1/(2v)+7/4|<1/12$. Indeed, replacing $e^{v/2}v/\sinh v$ by $1+v/2$ costs at most $v^2 e^{h/2}(1/8+\cosh(h)/6)$. The other errors are bounded by $Z+2(\cosh(h/2)-1)$. Subtract $v\log(v)/2-7v^2/8$ from $Y$ and use the linear interpolation remainder at $0,h$. With $v\log(h/v)=0$ at zero, this encloses $D(v)$ by
+$$
+\frac vh+\frac1Z\left(-\frac vhY(h)+\frac v2\log(h/v)-\frac78v(h-v)\ \pm\frac{v(h-v)}{24}\right).
+$$
+
+For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
