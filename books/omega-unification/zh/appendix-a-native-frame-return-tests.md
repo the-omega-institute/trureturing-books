@@ -358,6 +358,23 @@ $$
 
 恒等输运的平方迹恒为 $1/16$。直接把无测量误差的加权矩作半行和，其关于左侧素数符号 $\omega_p$ 的 Walsh 系数为 $-\beta_p/4+O(R_H)$。右侧的半列和同理。这给出未校正读数的 $1/\log H$ 阶偏差。校正后的算术项为 $O(\log^2(3H)/N(H))$，与同一标定标架中的有限四元数误差界相接。
 
+### 互补地址的有限样本界 {#ou-native-paired-sample-bound}
+
+每次独立抽取一个零点及其六个偏移，得到地址 $A$，然后对同一标定输运分别制备 $A,-A$。记 $Q_\omega=P_H(\omega)+P_H(-\omega)$ 为每次试验访问地址 $\omega$ 的概率。等权互补把每个 Walsh 字符乘以 $(1+(-1)^{|S|})/2$，消去上一节的全部单素数首项。因此
+$$
+B_H=\max_\omega|32Q_\omega-1|=O\!\left(\frac{\log^2(3H)}{N(H)}\right).
+$$
+这里的算术输入沿用冻结的经典 RH 与尖截断 Landau 余项。令 $Q_*=\min_\omega Q_\omega$，当 $B_H<1$ 时有 $Q_*\ge(1-B_H)/32$。
+
+设各试验在给定地址时独立产生取值于 $[0,1]$ 的读数，条件均值为相应的归一化平方迹 $K_\omega$。同一次试验的两个读数可相关。做 $n$ 次试验后，对每个地址分别取条件样本平均 $\widehat K_\omega$。访问次数 $M_\omega$ 服从 $\operatorname{Bin}(n,Q_\omega)$，给定地址序列后，访问该地址的读数仍跨试验独立。计入地址未访问的情形，Hoeffding 不等式与二项式矩公式给出
+$$
+\Pr\bigl(\text{有地址缺失或逐项误差超过 }\varepsilon\bigr)
+\le128\left[1-Q_*(1-e^{-2\varepsilon^2})\right]^n .
+$$
+具体地，条件失败概率至多为 $2e^{-2M_\omega\varepsilon^2}$，包括 $M_\omega=0$ 时，再把该式按 $M_\omega$ 取平均并对 64 个地址求和。因此 $n\ge\log(128/\alpha)/[Q_*(1-e^{-2\varepsilon^2})]$ 足以把总失败概率压到 $\alpha$。每次试验消耗两次制备。频率偏差进入访问次数，条件平均值的期望由 $K_\omega$ 给定。两张均符合逐项误差 $\varepsilon$ 的候选表相差至多 $2\varepsilon$，可用上一节的端点界控制输运误差。
+
+若每个地址返回独立的伯努利读数，试验次数对小标定间隔的依赖可达 $\gamma_W^{-2}$。取精确端点标定 $W$ 趋于恒等，沿用使 $\gamma_W>0$ 取最小值的坐标轴对。两种输运相距 $2\sqrt2$，其表差满足 $\sum_\omega(K_\omega-K'_\omega)^2=\gamma_W^2/2$。充分接近恒等时两张表的各项均在 $[1/32,1/8]$，因而逐地址的伯努利相对熵至多为 $(256/7)(K_\omega-K'_\omega)^2$，由 $\log x\le x-1$ 得到。对已记录地址及两项读数使用相对熵链式法则，每次试验的相对熵至多为 $4(1+B_H)\gamma_W^2/7$。要在两种输运下均以至少 $3/4$ 的概率分辨它们，两个 $n$ 试验分布的全变差距离须至少为 $1/2$。由 Pinsker 不等式，$n\ge7/[8(1+B_H)\gamma_W^2]$。在固定置信度和有正下界的地址覆盖下，取逐项精度为 $\gamma_W$ 的固定小倍数，上界也给出同样的平方反比量级。
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)

@@ -358,6 +358,23 @@ The remainder is uniform over addresses. For large enough $H$, $w_\omega\ge1/2$.
 
 For the identity transport the squared trace is $1/16$ at every address. Taking half-row sums from the uncorrected weighted moments with no recording error gives Walsh coefficient $-\beta_p/4+O(R_H)$ for each left prime sign $\omega_p$. Half-column sums give the corresponding right coefficients. The uncorrected readings therefore have a bias of order $1/\log H$. The corrected arithmetic error is $O(\log^2(3H)/N(H))$ and enters the finite quaternion bound in the same calibrated frame.
 
+### Finite-sample bounds for complementary addresses {#ou-native-paired-sample-bound}
+
+Each independent trial draws one zero and its six offsets to obtain address $A$, then separately prepares $A$ and $-A$ on the same registered transport. Write $Q_\omega=P_H(\omega)+P_H(-\omega)$ for the probability that a trial visits address $\omega$. Equal-weight pairing multiplies each Walsh character by $(1+(-1)^{|S|})/2$ and cancels all the one-prime main terms from the preceding section. Consequently
+$$
+B_H=\max_\omega|32Q_\omega-1|=O\!\left(\frac{\log^2(3H)}{N(H)}\right).
+$$
+The arithmetic input is the frozen classical RH and the same sharp-cutoff Landau remainder. Put $Q_*=\min_\omega Q_\omega$. For $B_H<1$, we have $Q_*\ge(1-B_H)/32$.
+
+Suppose trials are independent given their addresses, with readouts in $[0,1]$ and conditional mean equal to the normalized squared trace $K_\omega$ at each address. The two readouts within a trial may be correlated. After $n$ trials, compute a separate conditional sample mean $\widehat K_\omega$ for each address. The visit count $M_\omega$ has law $\operatorname{Bin}(n,Q_\omega)$. Given the addresses, readouts at that address are independent across trials. Including unvisited addresses, Hoeffding's inequality and the binomial moment formula give
+$$
+\Pr\bigl(\text{an address is missing or an entry error exceeds }\varepsilon\bigr)
+\le128\left[1-Q_*(1-e^{-2\varepsilon^2})\right]^n .
+$$
+For one address, the conditional failure probability is bounded by $2e^{-2M_\omega\varepsilon^2}$, including $M_\omega=0$. Average over the count and sum over 64 addresses. Thus $n\ge\log(128/\alpha)/[Q_*(1-e^{-2\varepsilon^2})]$ suffices for failure probability at most $\alpha$. Each trial uses two preparations. The frequency law controls visit counts, and the conditional means target $K_\omega$. Two candidate tables fitting the estimates to entrywise accuracy $\varepsilon$ differ by at most $2\varepsilon$, so the preceding signed endpoint bound controls the transport error.
+
+With conditionally independent Bernoulli readouts at each address, the trial count can grow as $\gamma_W^{-2}$ when the calibration gap is small. Take exact endpoint frames $W$ tending to the identity and the coordinate pair attaining the positive minimum $\gamma_W$. The transports have distance $2\sqrt2$, with $\sum_\omega(K_\omega-K'_\omega)^2=\gamma_W^2/2$. Near the identity both tables have entries in $[1/32,1/8]$. The relative entropy of the two Bernoulli laws at one address is at most $(256/7)(K_\omega-K'_\omega)^2$ by $\log x\le x-1$. Apply the entropy chain rule to the recorded address and both outcomes. The per-trial relative entropy is at most $4(1+B_H)\gamma_W^2/7$. A test that succeeds with probability at least $3/4$ under each transport requires total variation distance at least $1/2$ between the two $n$-trial laws. Pinsker's inequality then gives $n\ge7/[8(1+B_H)\gamma_W^2]$. For fixed confidence and an address coverage lower bound, the upper estimate has the same inverse-square order when the entrywise precision is a sufficiently small fixed multiple of $\gamma_W$.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
