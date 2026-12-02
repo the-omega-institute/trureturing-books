@@ -691,9 +691,7 @@ For $0<z\le\pi/2$ exactly one finite positive width ratio gives $D_{\rm coh}=D_{
 `ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have acute leg lengths $0<a,b<\pi/2$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
 
 $$
-c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
-\{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad
-D=\arccos(2\cos c-\cos L).
+c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad \{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad D=\arccos(2\cos c-\cos L).
 $$
 
 Indeed $\cos a\cos b=\cos c$, and the product-to-sum identity gives $\cos(a-b)=2\cos c-\cos L$. At fixed $c$, split the log cost continuously between the two legs. The sum of their lengths is greatest at the equal split by strict concavity of the inverse log cost, and approaches $c$ when one leg shrinks. At the upper end the inverse has square-root sensitivity: if $L=L_*-h$ with $h\downarrow0$, then $D\sim\sqrt{2\sin(L_*)h}$. Thus the time measurement resolves the unordered leg lengths with a loss of precision near the equal split.
@@ -854,8 +852,7 @@ To see this, the positive zero count with multiplicities is asymptotic to $H\log
 If the retained ordinate heights grow on the same scale as the number of blocks, the exponent itself resolves the cutoff. For the same centered preparation suppose $H/k\to h$, with $0<h\leq\infty$. Then
 
 $$
-\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k}
-=\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
+\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k} =\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
 $$
 
 For finite $h$ the exponent is strictly increasing with $h$. As $h\to\infty$ the integral tends to $\pi S/2$, recovering the full-spectrum exponent $A_{\rm P}S/2$. As $h\downarrow0$ it is asymptotic to $S^2h/2$, in agreement with the coefficient obtained from the truncated second moment.

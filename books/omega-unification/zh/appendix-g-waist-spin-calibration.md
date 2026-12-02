@@ -138,6 +138,10 @@ $$
 
 这个窗口内的计数还可以和长期比例分开检验。零点依高度计数时，完整卦址可消纹的比例存在极限。它严格高于逐素数配对时的比例，且小于 $0.79359134$。可以用平均旋子来检验上界。设 $J=(1+\sum_L c_p^2)(1+\sum_R c_p^2)/16$，它是每臂平均旋子的模方。两臂平均旋子的内积为 $CJ$，余下的涨落由柯西–施瓦茨不等式控制，于是任意配对都有 $V\ge (1+C)J-1$。只要 $J>181/361$，条纹就必然保留。冻结的经典 RH 参与零点相位的等分布论证。两臂的配对自由度来自这里规定的观测模型。[完整卦址的上下界、零点清单与密度证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351019376)
 
+`ARGUED / CERT` 在第 660 个零点处，可以用同一台干涉仪检验卦址配对的方向。保持路线、旋子和相位零点固定，把每次抽到的两个卦址互换。若原配对表为 $P$，新表就是 $P^{\mathsf T}$。用总变差 $A=\tfrac12\sum_{ij}|P_{ij}-P_{ji}|$ 度量这种交换带来的差异。要使原相位扫描恰好变平，最小值为 $A_0\approx0.01019183621$。若仪器只要求带符号对比度满足 $|V|\le10^{-5}$，最小值降至 $0.00962025726$。这两个阈值约束的是两臂卦址的联合分布，在每一臂单独读出的概率保持固定。
+
+交换后再扫一次，就能在端口上看到这种差别。两次对比度的平均值等于对称表 $(P+P^{\mathsf T})/2$ 的对比度。因此原扫描完全平坦时，交换后的对比度至少为对称最小值的两倍，大于 $0.00052754913$。两次扫描共用同一相位标定。[对比度与交换不对称性的证明和复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351716830)
+
 ## 只保留无向直线读数，还能恢复多少信息？ {#ou-waist-unoriented-winding}
 
 相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
@@ -408,6 +412,19 @@ $$
 若 $v\perp E$，可直接用原仪器的 $G_0$ 判定是否越过阈值。$\Lambda>\lambda$ 当且仅当 $v^\top(\lambda I-G_0)^+v>1$。在 $E^\perp$ 上，$\lambda I-G_0$ 正定，用其逆平方根作合同变换后，减去的秩一项的唯一可能非零特征值正是这个量。
 
 `CERT` 取斜率列 $(1,-1,0,0)/8$、$(0,0,1,-1)/9$，参数域为 $[-1/4,1/4]^2$，则 $G_0=\operatorname{diag}(32,81/2)$。两组基准 $(1/2,1/8,3/16,3/16)$ 和 $(9/16,1/16,3/16,3/16)$ 都仅沿第一参数轴偏移。其 $\beta$ 分别为 $144/17$ 和 $256/17$，处于阈值 $17/2$ 的两侧。后一组在每个 $n\ge2$ 都提高增益，前一组保持原增益。[阈值推导和有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348484908)
+
+### 秩一修正造成多大的谱缺口？ {#ou-waist-affine-spectral-deficit}
+
+`ARGUED` 记 $H=G_0+vv^\top$，$\kappa_n=\lambda_{\max}(K_n)$，并沿用 $\Lambda=\lambda_{\max}(H)$、$\beta=\|v\|^2$。若 $H$ 的最高特征空间中有单位向量 $y\perp v$，则 $y^{\otimes n}$ 恰好达到上界 $\kappa_n=\Lambda^n$。否则最高特征值简单。取其单位向量 $y$，令 $a=|\langle v,y\rangle|^2>0$，则 $\kappa_n<\Lambda^n$，因为 $y^{\otimes n}$ 是 $H^{\otimes n}$ 唯一的最高特征方向，而修正项在这个方向上为正。
+
+在对称张量空间中，写 $e=y^{\otimes n}$、$u=v^{\otimes n}$，记 $w$ 为 $u$ 在 $e^\perp$ 上的投影，$B$ 为 $H^{\otimes n}$ 在 $e^\perp$ 上的限制。至少有两个参数时，记 $H$ 的次大特征值为 $\Lambda_2$。上一节的下界给出 $d_n=\Lambda^{n-1}(\Lambda-\Lambda_2)-\beta^n>0$ 时，$\kappa_n$ 严格超过 $\lambda_{\max}(B)=\Lambda^{n-1}\Lambda_2$。在此区间，秩一特征值方程 $1=\langle u,(H^{\otimes n}-\kappa_n I)^{-1}u\rangle$ 可沿 $e$ 与 $e^\perp$ 分解，得到
+
+$$
+\Lambda^n-\kappa_n
+=\frac{a^n}{1+\langle w,(\kappa_n I-B)^{-1}w\rangle}.
+$$
+
+因 $\|w\|^2=\beta^n-a^n$，右侧介于 $a^n/[1+(\beta^n-a^n)/d_n]$ 与 $a^n$ 之间。由 $\beta<\Lambda$，条件 $d_n>0$ 对充分大的 $n$ 成立，且两界除以 $a^n$ 后都趋于一。因此缺口渐近于 $a^n$，相对缺口渐近于 $(a/\Lambda)^n$。在单参数情形，补空间为空，缺口恒为 $a^n$。[秩一谱缺口推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351563736)
 
 ## 用五次完整绕行测量腰部的两个截面曲率 {#ou-body-holonomy-scaled-probe}
 

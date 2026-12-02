@@ -468,21 +468,6 @@ $$
 $$
 Thus fair tags with the same pairwise sharing rates also have identical three-tag records. Bias supplies the missing third moment. [Single-use ambiguity at fixed pair rates](#mirror-native-three-mode-prime-visibility)
 
-<a id="mirror-native-tetra-record-phase-threshold"></a>
-
-**How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?** `MODEL` Four paths with matched clocks leave records $e_1=(1,0)$ and $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$ for $k=0,1,2$ in the same two-level environment. Write $G_{ij}=e_i^*e_j$. Mixing this preparation with complete dephasing gives $C(p)=pG+(1-p)I$ for $0\le p\le1$. Measure the pairwise complex overlaps in a common phase reference with normalized diagonal. Tetrahedral records in phase damping are studied by [Kayser, Luoma and Strunz](https://doi.org/10.1103/PhysRevA.92.052117).
-
-`ARGUED` Direct calculation gives $\sum_j e_je_j^*=2I_2$, hence $G^2=2G$, and $|G_{ij}|=1/\sqrt3$ for $i\ne j$. Put $P=G/2$ and measure $F(C)=\operatorname{tr}(PC)/4$. Then $P$ is a projector and $F(C(p))=(1+p)/2$. Maximizing over unit scalar phases $z_j$ aligns the four summands for each two-level unit vector $\psi$, giving
-
-$$
-\max_{|z_j|=1}F(zz^*)=\frac18\left(\max_{\|\psi\|=1}\sum_j|e_j^*\psi|\right)^2
-=\frac{2+\sqrt3}{4}.
-$$
-
-To evaluate the last maximum let $x_j=|e_j^*\psi|^2$. The four unit Bloch vectors $n_j$ are vertices of a regular tetrahedron, so $\sum n_j=0$ and $\sum n_j n_j^\top=4I_3/3$. Writing $u$ for the unit Bloch vector of $\psi$ gives $x_j=(1+n_j\cdot u)/2$, hence $\sum x_j=2$ and $\sum x_j^2=4/3$. If one entry is zero or one, the other three must be equal. At any constrained extremum with $0<x_j<1$, $1/(2\sqrt{x_j})$ is affine in $x_j$. Strict convexity allows at most two distinct values. If one value occurs only once, the two constraints put that entry on the boundary. In the remaining interior case the values $(1\pm1/\sqrt3)/2$ each occur twice. Here $\bigl(\sum\sqrt{x_j}\bigr)^2=4+4\sqrt{2/3}$. The two boundary cases give $6$ and $4+2\sqrt3$. The maximum is attained at $\psi=e_1$.
-
-Conversely let $A=\sqrt3G+(1-\sqrt3)I$. All entries of its four columns have modulus one. Sampling those columns equally gives $AA^*/4=C(\sqrt3/2)$. Independent fair signs have correlation matrix $I$, and mixing with them covers all $0\le p\le\sqrt3/2$. Thus precisely those $p$ admit a mixture of arbitrarily correlated scalar phases in this family. If every complex off-diagonal overlap has absolute error at most $\epsilon$, their twelve contributions to $F$ give total error at most $\sqrt3\,\epsilon/2$. An observed value above $(2+\sqrt3)/4$ by more than that margin excludes the entire scalar phase model.
-
 <a id="mirror-native-three-record-phase-mixtures"></a>
 
 **If all overlaps of three path records are known, can a single use of the junction identify the mechanism that produced them?** `MODEL` At the [equal-clock three-mode junction](#mirror-native-three-axis-coherent-cut), label $j$ is retained while the environment enters a unit state $e_j$. The path may be prepared and measured arbitrarily, and the environment is discarded after that use. For $G_{jk}=\langle e_j,e_k\rangle$ linear in its second argument, the $jk$ entry of the path density matrix is multiplied by $G_{kj}$. Applying random scalar phases $z_j$ of unit magnitude to the paths and averaging also gives this form, with $G_{jk}=\mathbb E(\bar z_j z_k)$.
@@ -490,6 +475,21 @@ Conversely let $A=\sqrt3G+(1-\sqrt3)I$. All entries of its four columns have mod
 `ARGUED` Every positive semidefinite complex correlation matrix with three labels and unit diagonal admits a probability mixture of unit phases. Take the decomposition given earlier. On each matrix unit $|j\rangle\langle k|$ the random phase channel and the environment model both act by multiplying by $G_{kj}$. These matrix units span the full operator space. Tensoring the identical maps with an identity channel also preserves equality for arbitrary ancillary inputs. [Three-label phase decomposition](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-omega-phase-correlation)
 
 Consequently a suitable random phase model reproduces every path experiment using this junction once, including a probe entangled with an auxiliary system. Measured overlaps can still rule out a particular specified phase distribution. Reusing the same environment introduces correlations across uses that require separate observations. [Li and Tam on extreme correlation matrices](https://doi.org/10.1137/S0895479892240683) · [Buscemi et al. on low-dimensional decoherence channels](https://doi.org/10.1103/PhysRevLett.95.090501)
+
+<a id="mirror-native-three-axis-record-tomography"></a>
+
+**Does a probability of $11/27$ for returning to the original port after two intervals establish that the observer stored a path label at the midpoint?** `MODEL` At the [equal-clock three-mode junction](#mirror-native-three-axis-coherent-cut), let mode $j$ leave a unit environment record $e_j$ while retaining its label. The three contributions to the return port have positive amplitudes $w=(1,4,4)/9$. Use an inner product linear in its second argument and set $G_{jk}=\langle e_j,e_k\rangle$. Orthogonal records give return probability $11/27$. An alternative preparation takes $e_0=e_1=e$ and $e_2=e^{i\phi}e$, with $\cos\phi=-1/5$. Its return probability is also $|5+4e^{i\phi}|^2/81=11/27$. All three environment states in the latter preparation occupy one ray, and correcting the third-arm phase restores unit return.
+
+`ARGUED` Add calibrated phase plates applying $0,t,3t$ to the three labels, and repeat with the same record preparation. Put $m=(0,1,3)$. The return probability becomes
+
+$$
+P(t)=\left\|\sum_{j=0}^2 w_j e^{im_jt}e_j\right\|^2
+=\frac{11}{27}+2\operatorname{Re}\sum_{j<k}w_jw_kG_{jk}e^{i(m_k-m_j)t}.
+$$
+
+The positive difference frequencies $1,2,3$ each occur once. Set $t_r=2\pi r/7$. Measure the settings $r=1,\ldots,6$ and supply the missing value using $P(0)=7(11/27)-\sum_{r=1}^6P(t_r)$. The discrete Fourier average at frequency $m_k-m_j$, divided by $w_jw_k$, then yields the complex entry $G_{jk}$. If each measured probability has absolute error at most $\eta$, substitution of the missing value gives error coefficients $(e^{-i(m_k-m_j)t_r}-1)/(7w_jw_k)$. Each complex entry therefore has error at most $12\eta/(7w_jw_k)$.
+
+Six preset scalar readings are necessary to identify an arbitrary three-record matrix in this class. Its three off-diagonal complex entries have six real coordinates. All sufficiently small Hermitian zero-diagonal perturbations of the identity remain positive definite correlation matrices. Each setting reads an affine function of these six coordinates. With fewer than six rows, small displacements along the common kernel give distinct record matrices with identical readings.
 
 - <a id="mirror-equator-acceleration-limited-clock"></a> [If the clock must stop at the equator before returning, how far can it travel and how much proper time can it accumulate?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
 - <a id="mirror-equator-bounded-clock-range"></a> [Which proper times can a traveling clock attain under the same acceleration cap and equatorial budget?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
@@ -515,7 +515,20 @@ Put $S=aT/(2c)$ and take $S=S_x(z)$. Both routes are feasible for $S\ge S_{\min}
 
 Start with the [four-path witness](#mirror-native-four-path-phase-witness). Its [three-phase visibility threshold](#mirror-tetra-three-phase-threshold) and [admissible mixtures](#mirror-tetra-native-mask-weights) describe which scalar phase preparations can reproduce the records. To distinguish preparations experimentally, compare the [single passage](#mirror-tetra-single-use-distance) with the [repeated binary reading](#mirror-tetra-repeated-binary-readout).
 
-The [first overlap of two native directions](#mirror-native-first-overlapping-slices) concerns the width of the observer’s window. Once that window is fixed, compare [applying a cut on each beat](#mirror-native-sixfold-projection-transport) with [retaining every trial and discarding the intermediate record](#mirror-native-sixbeat-unread-all-trials).
+<a id="mirror-native-tetra-record-phase-threshold"></a>
+
+**How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?** `MODEL` Four paths with matched clocks leave records $e_1=(1,0)$ and $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$ for $k=0,1,2$ in the same two-level environment. Write $G_{ij}=e_i^*e_j$. Mixing this preparation with complete dephasing gives $C(p)=pG+(1-p)I$ for $0\le p\le1$. Measure the pairwise complex overlaps in a common phase reference with normalized diagonal. Tetrahedral records in phase damping are studied by [Kayser, Luoma and Strunz](https://doi.org/10.1103/PhysRevA.92.052117).
+
+`ARGUED` Direct calculation gives $\sum_j e_je_j^*=2I_2$, hence $G^2=2G$, and $|G_{ij}|=1/\sqrt3$ for $i\ne j$. Put $P=G/2$ and measure $F(C)=\operatorname{tr}(PC)/4$. Then $P$ is a projector and $F(C(p))=(1+p)/2$. Maximizing over unit scalar phases $z_j$ aligns the four summands for each two-level unit vector $\psi$, giving
+
+$$
+\max_{|z_j|=1}F(zz^*)=\frac18\left(\max_{\|\psi\|=1}\sum_j|e_j^*\psi|\right)^2
+=\frac{2+\sqrt3}{4}.
+$$
+
+To evaluate the last maximum let $x_j=|e_j^*\psi|^2$. The four unit Bloch vectors $n_j$ are vertices of a regular tetrahedron, so $\sum n_j=0$ and $\sum n_j n_j^\top=4I_3/3$. Writing $u$ for the unit Bloch vector of $\psi$ gives $x_j=(1+n_j\cdot u)/2$, hence $\sum x_j=2$ and $\sum x_j^2=4/3$. If one entry is zero or one, the other three must be equal. At any constrained extremum with $0<x_j<1$, $1/(2\sqrt{x_j})$ is affine in $x_j$. Strict convexity allows at most two distinct values. If one value occurs only once, the two constraints put that entry on the boundary. In the remaining interior case the values $(1\pm1/\sqrt3)/2$ each occur twice. Here $\bigl(\sum\sqrt{x_j}\bigr)^2=4+4\sqrt{2/3}$. The two boundary cases give $6$ and $4+2\sqrt3$. The maximum is attained at $\psi=e_1$.
+
+Conversely let $A=\sqrt3G+(1-\sqrt3)I$. All entries of its four columns have modulus one. Sampling those columns equally gives $AA^*/4=C(\sqrt3/2)$. Independent fair signs have correlation matrix $I$, and mixing with them covers all $0\le p\le\sqrt3/2$. Thus precisely those $p$ admit a mixture of arbitrarily correlated scalar phases in this family. If every complex off-diagonal overlap has absolute error at most $\epsilon$, their twelve contributions to $F$ give total error at most $\sqrt3\,\epsilon/2$. An observed value above $(2+\sqrt3)/4$ by more than that margin excludes the entire scalar phase model.
 
 <a id="mirror-native-four-path-phase-witness"></a>
 
@@ -530,21 +543,6 @@ Choose $e_1,e_2$ orthonormal in a two-level environment and prepare $e_3,e_4$ as
 
 `ARGUED` Here $W$ is half the four-path witness derived earlier. Every mixture of correlated scalar phases therefore obeys $W\ge 3-2\sqrt2$, with equality attainable. With the diagonal normalized and absolute complex error at most $\epsilon$ per overlap, the first squared norm has error contributions of at most $\epsilon,\sqrt2\epsilon,\sqrt2\epsilon$ from the real parts of $G_{12},G_{31},G_{32}$. The second norm uses the other quadrature of $G_{12}$. Its combined error coefficient therefore has modulus $\sqrt2$, as does each of the four remaining overlap coefficients. A reading $\widehat W+5\sqrt2\,\epsilon<3-2\sqrt2$ excludes every scalar phase mixture at this precision. Other noise mechanisms require separate controls. [Derivation of the four-path phase bound](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-four-path-psd-obstruction)
 
-<a id="mirror-native-three-axis-record-tomography"></a>
-
-**Does a probability of $11/27$ for returning to the original port after two intervals establish that the observer stored a path label at the midpoint?** `MODEL` At the [equal-clock three-mode junction](#mirror-native-three-axis-coherent-cut), let mode $j$ leave a unit environment record $e_j$ while retaining its label. The three contributions to the return port have positive amplitudes $w=(1,4,4)/9$. Use an inner product linear in its second argument and set $G_{jk}=\langle e_j,e_k\rangle$. Orthogonal records give return probability $11/27$. An alternative preparation takes $e_0=e_1=e$ and $e_2=e^{i\phi}e$, with $\cos\phi=-1/5$. Its return probability is also $|5+4e^{i\phi}|^2/81=11/27$. All three environment states in the latter preparation occupy one ray, and correcting the third-arm phase restores unit return.
-
-`ARGUED` Add calibrated phase plates applying $0,t,3t$ to the three labels, and repeat with the same record preparation. Put $m=(0,1,3)$. The return probability becomes
-
-$$
-P(t)=\left\|\sum_{j=0}^2 w_j e^{im_jt}e_j\right\|^2
-=\frac{11}{27}+2\operatorname{Re}\sum_{j<k}w_jw_kG_{jk}e^{i(m_k-m_j)t}.
-$$
-
-The positive difference frequencies $1,2,3$ each occur once. Set $t_r=2\pi r/7$. Measure the settings $r=1,\ldots,6$ and supply the missing value using $P(0)=7(11/27)-\sum_{r=1}^6P(t_r)$. The discrete Fourier average at frequency $m_k-m_j$, divided by $w_jw_k$, then yields the complex entry $G_{jk}$. If each measured probability has absolute error at most $\eta$, substitution of the missing value gives error coefficients $(e^{-i(m_k-m_j)t_r}-1)/(7w_jw_k)$. Each complex entry therefore has error at most $12\eta/(7w_jw_k)$.
-
-Six preset scalar readings are necessary to identify an arbitrary three-record matrix in this class. Its three off-diagonal complex entries have six real coordinates. All sufficiently small Hermitian zero-diagonal perturbations of the identity remain positive definite correlation matrices. Each setting reads an affine function of these six coordinates. With fewer than six rows, small displacements along the common kernel give distinct record matrices with identical readings.
-
 <a id="mirror-tetra-three-phase-threshold"></a>
 
 **At what visibility can three equally spaced phase settings reproduce four tetrahedral path records?** `MODEL` In the [tetrahedral record coordinates](#mirror-native-tetra-record-phase-threshold) restrict the scalar phase on each path to $1,\omega,\omega^2$, with $\omega=e^{2\pi i/3}$. The three-setting switch is an additional instrument calibration. Let $C_{jk}=\mathbb E(\bar z_jz_k)$ and remove the common phase so that $z_1=1$. The target $C(p)=(1-p)I+pG$ has three off-diagonal first-row entries equal to $t=p/\sqrt3$. Its directed correlations $23,34,42$ all equal $it$. Define two averages on each draw,
@@ -556,53 +554,6 @@ $$
 `ARGUED` Every three-phase preparation satisfies $L=2\operatorname{Re}X+\operatorname{Im}D/\sqrt3-\operatorname{Re}D\le1$. If the last three phases are equal then $D=1$ and $\operatorname{Re}X\le1$. If exactly two coincide then $D=0$ and $\operatorname{Re}X\le1/2$. If all differ then $X=0$ and $D$ is $\omega$ or $\omega^2$. Substitution proves the bound in each case. Averaging and inserting the target matrix gives $(2+1/\sqrt3)t\le1$, or $p\le p_3=3/(1+2\sqrt3)$.
 
 To attain the bound put $b=1/(1+2\sqrt3)$. With probability $b$ use $(z_2,z_3,z_4)=(1,1,1)$. With probability $1-3b$ sample uniformly from the cyclic shifts of $(1,1,\omega)$ and their conjugates. With probability $2b$ sample uniformly from the three cyclic shifts of $(1,\omega,\omega^2)$. Cyclic symmetry gives each first-row correlation as $\mathbb E X=(1-b)/2$ and each oriented edge correlation as $\mathbb E D=b+2b\omega=i\sqrt3 b$. Since $(1-b)/2=\sqrt3 b$, this attains the entire target matrix. Mixing with $I$, generated by independent uniform phases from the same three settings, covers $[0,p_3]$. Numerically $p_3\simeq0.67203$. If each of the six complex correlations has absolute error at most $\epsilon$, the error of $\mathbb E L$ is at most $(2+2/\sqrt3)\epsilon$. A measured value above one after subtracting this margin excludes the three-phase model.
-
-<a id="mirror-tetra-single-use-distance"></a>
-
-**How reliably can one identify tetrahedral records after one passage through the junction?** `MODEL` For the [tetrahedral record preparation](#mirror-native-tetra-record-phase-threshold) put $C(p)=(1-p)I+pG$, $P=G/2$ and $p_*=\sqrt3/2$. Fix the phases of the arms so that the path matrix unit $|j\rangle\langle k|$ acquires the factor $C_{jk}$. Conjugate the measurement projector as well if the wiring reads the conjugate matrix. Assign equal prior probabilities to the specified preparation at $p$ and an alternative allowing any mixture of correlated scalar phases. The input probe is initially independent of the apparatus.
-
-`ARGUED` Prepare the four arms with equal amplitudes and phases and measure $\{P,I-P\}$ at the output. The target gives probability $(1+p)/2$ at the first port, while scalar phases give at most $(1+p_*)/2$. For $p>p_*$ this gives worst-case success probability $1/2+(p-p_*)/4$. It is optimal even with an auxiliary system. Take the boundary preparation $C(p_*)$ as an admissible scalar phase alternative. Write any pure joint input as $\sum_j\sqrt{d_j}|j\rangle|u_j\rangle$, where $\sum d_j=1$ and each occupied $u_j$ is normalized. The vectors $|j\rangle|u_j\rangle$ are orthogonal, so on their span the output difference is $(p-p_*)D^{1/2}(G-I)D^{1/2}$ with $D=\operatorname{diag}(d_j)$. Since $G^2=2G$, $G-I$ is unitary. The Hilbert–Schmidt inequality gives
-
-$$
-\|D^{1/2}(G-I)D^{1/2}\|_1\le \|D^{1/2}\|_2\,\|(G-I)D^{1/2}\|_2=1 .
-$$
-
-Convexity extends the bound to mixed inputs. Optimal binary discrimination with equal priors succeeds with probability one half plus one quarter of the trace norm of the output difference. This bounds every single-use test by the success probability of the stated two-port measurement. For $p\le p_*$ scalar phases reproduce the entire channel, giving worst-case success probability $1/2$. Even at $p=1$ the optimum is about $53.35\%$. Estimating a port probability across many preparations is a separate statistical task. [Watrous, state and channel discrimination, Chapter 3](https://cs.uwaterloo.ca/~watrous/TQI/)
-
-<a id="mirror-tetra-native-mask-weights"></a>
-
-**When four matched paths attain the scalar phase bound, which mixtures remain possible?** `ARGUED` Use the [tetrahedral scalar phase bound](#mirror-native-tetra-record-phase-threshold), put $P=G/2$ and $A=\sqrt3G+(1-\sqrt3)I$, and denote its columns by $a_k$. Use the matrix convention $\rho=zz^*/4$, conjugating the mask vector if the apparatus stores correlations $\bar z_j z_k$. The scalar mixtures attaining $\operatorname{tr}(P\rho)=(2+\sqrt3)/4$ are exactly the mixtures of the four pure states $R_k=a_ka_k^*/4$. In the preceding maximization the two-pair interior case and the boundary with a zero overlap both fall strictly below the maximum. Equality therefore forces $|e_k^*\psi|=1$ for some $k$, making $\psi$ parallel to $e_k$. All four overlaps are nonzero, and equality in phase alignment fixes the relative phases to $a_k$. A mixture attains the bound only if its components attain it with probability one.
-
-Measure one binary projector $R_k$ per setting, obtaining click probability $s_k=\operatorname{tr}(R_k\rho)$. For a scalar mixture known to attain the bound, the four probabilities recover its mask weights uniquely. Indeed $A^*A/4=(\sqrt3/2)G+(1-\sqrt3/2)I$, so $\operatorname{tr}(R_jR_k)=1/4$ for $j\ne k$. For $\rho=\sum_k w_kR_k$ this gives $w_k=(4s_k-1)/3$. At the symmetric boundary $C(\sqrt3/2)/4$ every weight is $1/4$. [Tetrahedral phase-damping preparation](https://doi.org/10.1103/PhysRevA.92.052117)
-
-`MODEL` In the specified tetrahedral coordinates $G_{23}=G_{34}=G_{42}=i/\sqrt3$ and $G_{1j}=1/\sqrt3$ for $j=2,3,4$. Thus the four masks use only $1,i,-i$. The §38.18 gate word $(1,330)$ supplies the fiber reference for right multiplication by $i$, and three repetitions give $-i$. An instrument that can additionally coherently control these rotations on the labeled paths in a common phase reference can synthesize the boundary masks. Random real signs, even with arbitrary fixed path-dependent calibration phases, cannot reproduce $C(p)$ for any $p>0$. The cyclic product of three pair correlations for real signs is real, and the fixed phases cancel on the cycle, while $C_{12}C_{23}C_{31}=i(p/\sqrt3)^3$. [Native reference preparation](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts)
-
-<a id="mirror-native-first-overlapping-slices"></a>
-
-**What perpendicular tolerance first lets two native directions enter the same memory window?** `MODEL` Take the [24 signed native units](#mirror-octant-native-endpoint-length) of §38.18. An unoriented pure unit axis $n$ defines the plane $V_n=\operatorname{span}_{\mathbb R}(1,n)$, with Euclidean orthogonal projector $P_n$. Admit reference states satisfying $\|q-P_nq\|\le\epsilon$. Both real units lie in every window, so consider the distinct imaginary axes of the nonreal units.
-
-`ARGUED` For $q=a+v$ the residual is $|v|\sin\beta$, where $\beta\in[0,\pi/2]$ is the angle of the unoriented lines through $v$ and $n$. Coordinate-axis units have $|v|=1$ and body-diagonal units have $|v|=\sqrt3/2$. For two lines at distance $\theta$, their angles $x,y$ from the window satisfy $x+y\ge\theta$. A window on the shortest projective arc can attain $x+y=\theta$. The smallest possible maximum of the two residuals therefore occurs on this arc with both residuals equal. Two coordinate axes are separated by $\pi/2$, giving minimum $1/\sqrt2$. Distinct body diagonals are separated by $\arccos(1/3)$, giving $1/2$. A coordinate axis and a body diagonal have separation $\theta=\arccos(1/\sqrt3)$. The optimal angle from the coordinate axis satisfies
-
-$$
-\sin x=\frac{\sqrt3}{2}\sin(\theta-x),\qquad
-\tan x=\frac{\sqrt2}{3},\qquad \epsilon_*=\sqrt{2/11}.
-$$
-
-Every window with $\epsilon<\epsilon_*$ thus admits at most one nonreal axis family. At first contact take $n=(3i+j+k)/\sqrt{11}$. The native references $i$ and $(1+i+j+k)/2$ each have perpendicular residual $\sqrt{2/11}$. If the detector measures the plane projector and uses squared norms for probabilities, both references have probability $2/11$ outside the window. The tolerance is an amplitude and must be squared for this probability comparison.
-
-<a id="mirror-tetra-repeated-binary-readout"></a>
-
-**If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?** `MODEL` In the [tetrahedral record experiment](#mirror-native-tetra-record-phase-threshold) put $p_*=\sqrt3/2$, $p>p_*$, $q=(1+p)/2$ and $q_*=(1+p_*)/2$. The target implements its channel independently on each use. The alternative applies a scalar phase mask to the four paths on each use, allowing classical correlations across uses. The alternatives have equal priors. Use the preceding phase and projector conventions. Each round sends a fresh equal-amplitude probe and records a binary click at $P=G/2$.
-
-`ARGUED` Both $G$ and $2I-G$ are positive semidefinite with unit diagonal, so each defines a channel by entrywise multiplication of the path density matrix. Since $G^2=2G$, their equal-amplitude outputs $G/4$ and $(2I-G)/4$ have orthogonal supports. For every $p$ the target matrix is exactly $C(p)=qG+(1-q)(2I-G)$. A bit equal to one with probability $q$ can thus select the channel component in a round, and the port projection reads that bit exactly.
-
-Write $B_{n,x}(k)=\binom nk x^k(1-x)^{n-k}$. After $n$ rounds with $k$ clicks, choose the target if $B_{n,q}(k)>B_{n,q_*}(k)$ and resolve ties arbitrarily. The rule chooses the target at the upper end of the click count. Every scalar mask gives click probability at most $q_*$ on every round. Even with correlated masks, the next fresh probe has click probability at most $q_*$ conditional on the previous outcomes. Generating each click and a coin of bias $q_*$ from the same fresh uniform random number keeps the total clicks below or equal to the coin count. An alternative repeating the boundary channel $C(p_*)$ independently attains the binomial law $B_{n,q_*}$. Thus the rule's worst-case mean error with equal priors is
-
-$$
-e_n=\frac12\sum_{k=0}^{n}\min\{B_{n,q}(k),B_{n,q_*}(k)\}.
-$$
-
-Even adaptive operations and auxiliary systems cannot reduce this worst-case error. Against the boundary channel, conditioning on the full bit string leaves exactly the same sequence of component channels under either hypothesis. Anyone given the string could simulate the strategy. The displayed error is optimal even with the entire string. At $p=1$ the target always clicks, giving $e_n=q_*^n/2$. The errors at $56$ and $57$ rounds are about $0.0102961$ and $0.0096064$, so the first count below one percent is $57$.
 
 <a id="mirror-native-fiber-slice-phase-threshold"></a>
 
@@ -618,6 +569,58 @@ The six-phase threshold is $p_6=3/(2+\sqrt3)\simeq0.80385$. Remove the common ph
 | Maximum $m$ | 0 | 2 | 4 | 6 | 4 | 2 | 0 |
 
 Thus $m+2k\le6$. Averaging on the target gives $t(1+2/\sqrt3)\le1$. To attain the bound set $b=2-\sqrt3$, select exponent triples $(0,0,0),(0,1,4),(0,2,4)$ with probabilities $b,\ 3-9b,\ 8b-2$, and apply a uniform cyclic shift. Their triples $(6\operatorname{Re}X,6\operatorname{Re}D,k)$ are $(6,6,0),(2,-2,2),(0,-3,3)$, respectively, with $X$ real in each case. All first-row correlations therefore equal $\sqrt3 b$ and all directed edges equal $i\sqrt3 b$, attaining $p=3b=p_6$. Mixing with independent uniform six-phase masks covers all lower $p$. For example, $p=5/6$ is achievable on a coordinate-axis slice and exceeds the body-diagonal bound.
+
+<a id="mirror-tetra-native-mask-weights"></a>
+
+**When four matched paths attain the scalar phase bound, which mixtures remain possible?** `ARGUED` Use the [tetrahedral scalar phase bound](#mirror-native-tetra-record-phase-threshold), put $P=G/2$ and $A=\sqrt3G+(1-\sqrt3)I$, and denote its columns by $a_k$. Use the matrix convention $\rho=zz^*/4$, conjugating the mask vector if the apparatus stores correlations $\bar z_j z_k$. The scalar mixtures attaining $\operatorname{tr}(P\rho)=(2+\sqrt3)/4$ are exactly the mixtures of the four pure states $R_k=a_ka_k^*/4$. In the preceding maximization the two-pair interior case and the boundary with a zero overlap both fall strictly below the maximum. Equality therefore forces $|e_k^*\psi|=1$ for some $k$, making $\psi$ parallel to $e_k$. All four overlaps are nonzero, and equality in phase alignment fixes the relative phases to $a_k$. A mixture attains the bound only if its components attain it with probability one.
+
+Measure one binary projector $R_k$ per setting, obtaining click probability $s_k=\operatorname{tr}(R_k\rho)$. For a scalar mixture known to attain the bound, the four probabilities recover its mask weights uniquely. Indeed $A^*A/4=(\sqrt3/2)G+(1-\sqrt3/2)I$, so $\operatorname{tr}(R_jR_k)=1/4$ for $j\ne k$. For $\rho=\sum_k w_kR_k$ this gives $w_k=(4s_k-1)/3$. At the symmetric boundary $C(\sqrt3/2)/4$ every weight is $1/4$. [Tetrahedral phase-damping preparation](https://doi.org/10.1103/PhysRevA.92.052117)
+
+`MODEL` In the specified tetrahedral coordinates $G_{23}=G_{34}=G_{42}=i/\sqrt3$ and $G_{1j}=1/\sqrt3$ for $j=2,3,4$. Thus the four masks use only $1,i,-i$. The §38.18 gate word $(1,330)$ supplies the fiber reference for right multiplication by $i$, and three repetitions give $-i$. An instrument that can additionally coherently control these rotations on the labeled paths in a common phase reference can synthesize the boundary masks. Random real signs, even with arbitrary fixed path-dependent calibration phases, cannot reproduce $C(p)$ for any $p>0$. The cyclic product of three pair correlations for real signs is real, and the fixed phases cancel on the cycle, while $C_{12}C_{23}C_{31}=i(p/\sqrt3)^3$. [Native reference preparation](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts)
+
+<a id="mirror-tetra-single-use-distance"></a>
+
+**How reliably can one identify tetrahedral records after one passage through the junction?** `MODEL` For the [tetrahedral record preparation](#mirror-native-tetra-record-phase-threshold) put $C(p)=(1-p)I+pG$, $P=G/2$ and $p_*=\sqrt3/2$. Fix the phases of the arms so that the path matrix unit $|j\rangle\langle k|$ acquires the factor $C_{jk}$. Conjugate the measurement projector as well if the wiring reads the conjugate matrix. Assign equal prior probabilities to the specified preparation at $p$ and an alternative allowing any mixture of correlated scalar phases. The input probe is initially independent of the apparatus.
+
+`ARGUED` Prepare the four arms with equal amplitudes and phases and measure $\{P,I-P\}$ at the output. The target gives probability $(1+p)/2$ at the first port, while scalar phases give at most $(1+p_*)/2$. For $p>p_*$ this gives worst-case success probability $1/2+(p-p_*)/4$. It is optimal even with an auxiliary system. Take the boundary preparation $C(p_*)$ as an admissible scalar phase alternative. Write any pure joint input as $\sum_j\sqrt{d_j}|j\rangle|u_j\rangle$, where $\sum d_j=1$ and each occupied $u_j$ is normalized. The vectors $|j\rangle|u_j\rangle$ are orthogonal, so on their span the output difference is $(p-p_*)D^{1/2}(G-I)D^{1/2}$ with $D=\operatorname{diag}(d_j)$. Since $G^2=2G$, $G-I$ is unitary. The Hilbert–Schmidt inequality gives
+
+$$
+\|D^{1/2}(G-I)D^{1/2}\|_1\le \|D^{1/2}\|_2\,\|(G-I)D^{1/2}\|_2=1 .
+$$
+
+Convexity extends the bound to mixed inputs. Optimal binary discrimination with equal priors succeeds with probability one half plus one quarter of the trace norm of the output difference. This bounds every single-use test by the success probability of the stated two-port measurement. For $p\le p_*$ scalar phases reproduce the entire channel, giving worst-case success probability $1/2$. Even at $p=1$ the optimum is about $53.35\%$. Estimating a port probability across many preparations is a separate statistical task. [Watrous, state and channel discrimination, Chapter 3](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+<a id="mirror-tetra-repeated-binary-readout"></a>
+
+**If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?** `MODEL` In the [tetrahedral record experiment](#mirror-native-tetra-record-phase-threshold) put $p_*=\sqrt3/2$, $p>p_*$, $q=(1+p)/2$ and $q_*=(1+p_*)/2$. The target implements its channel independently on each use. The alternative applies a scalar phase mask to the four paths on each use, allowing classical correlations across uses. The alternatives have equal priors. Use the preceding phase and projector conventions. Each round sends a fresh equal-amplitude probe and records a binary click at $P=G/2$.
+
+`ARGUED` Both $G$ and $2I-G$ are positive semidefinite with unit diagonal, so each defines a channel by entrywise multiplication of the path density matrix. Since $G^2=2G$, their equal-amplitude outputs $G/4$ and $(2I-G)/4$ have orthogonal supports. For every $p$ the target matrix is exactly $C(p)=qG+(1-q)(2I-G)$. A bit equal to one with probability $q$ can thus select the channel component in a round, and the port projection reads that bit exactly.
+
+Write $B_{n,x}(k)=\binom nk x^k(1-x)^{n-k}$. After $n$ rounds with $k$ clicks, choose the target if $B_{n,q}(k)>B_{n,q_*}(k)$ and resolve ties arbitrarily. The rule chooses the target at the upper end of the click count. Every scalar mask gives click probability at most $q_*$ on every round. Even with correlated masks, the next fresh probe has click probability at most $q_*$ conditional on the previous outcomes. Generating each click and a coin of bias $q_*$ from the same fresh uniform random number keeps the total clicks below or equal to the coin count. An alternative repeating the boundary channel $C(p_*)$ independently attains the binomial law $B_{n,q_*}$. Thus the rule's worst-case mean error with equal priors is
+
+$$
+e_n=\frac12\sum_{k=0}^{n}\min\{B_{n,q}(k),B_{n,q_*}(k)\}.
+$$
+
+Even adaptive operations and auxiliary systems cannot reduce this worst-case error. Against the boundary channel, conditioning on the full bit string leaves exactly the same sequence of component channels under either hypothesis. Anyone given the string could simulate the strategy. The displayed error is optimal even with the entire string. At $p=1$ the target always clicks, giving $e_n=q_*^n/2$. The errors at $56$ and $57$ rounds are about $0.0102961$ and $0.0096064$, so the first count below one percent is $57$.
+
+
+### D.5.13.2 Observer windows and six-beat transport {#mirror-observer-window-and-six-beat-transport}
+
+The [first overlap of two native directions](#mirror-native-first-overlapping-slices) concerns the width of the observer’s window. Once that window is fixed, compare [applying a cut on each beat](#mirror-native-sixfold-projection-transport) with [retaining every trial and discarding the intermediate record](#mirror-native-sixbeat-unread-all-trials).
+
+<a id="mirror-native-first-overlapping-slices"></a>
+
+**What perpendicular tolerance first lets two native directions enter the same memory window?** `MODEL` Take the [24 signed native units](#mirror-octant-native-endpoint-length) of §38.18. An unoriented pure unit axis $n$ defines the plane $V_n=\operatorname{span}_{\mathbb R}(1,n)$, with Euclidean orthogonal projector $P_n$. Admit reference states satisfying $\|q-P_nq\|\le\epsilon$. Both real units lie in every window, so consider the distinct imaginary axes of the nonreal units.
+
+`ARGUED` For $q=a+v$ the residual is $|v|\sin\beta$, where $\beta\in[0,\pi/2]$ is the angle of the unoriented lines through $v$ and $n$. Coordinate-axis units have $|v|=1$ and body-diagonal units have $|v|=\sqrt3/2$. For two lines at distance $\theta$, their angles $x,y$ from the window satisfy $x+y\ge\theta$. A window on the shortest projective arc can attain $x+y=\theta$. The smallest possible maximum of the two residuals therefore occurs on this arc with both residuals equal. Two coordinate axes are separated by $\pi/2$, giving minimum $1/\sqrt2$. Distinct body diagonals are separated by $\arccos(1/3)$, giving $1/2$. A coordinate axis and a body diagonal have separation $\theta=\arccos(1/\sqrt3)$. The optimal angle from the coordinate axis satisfies
+
+$$
+\sin x=\frac{\sqrt3}{2}\sin(\theta-x),\qquad
+\tan x=\frac{\sqrt2}{3},\qquad \epsilon_*=\sqrt{2/11}.
+$$
+
+Every window with $\epsilon<\epsilon_*$ thus admits at most one nonreal axis family. At first contact take $n=(3i+j+k)/\sqrt{11}$. The native references $i$ and $(1+i+j+k)/2$ each have perpendicular residual $\sqrt{2/11}$. If the detector measures the plane projector and uses squared norms for probabilities, both references have probability $2/11$ outside the window. The tolerance is an amplitude and must be squared for this probability comparison.
 
 <a id="mirror-native-sixfold-projection-transport"></a>
 

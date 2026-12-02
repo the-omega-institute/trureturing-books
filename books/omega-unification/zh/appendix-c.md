@@ -819,9 +819,7 @@ $$
 令 $F(z,t,\delta)=\lambda(zn+y_s w,t,\delta)$，$z_f=n^{\mathsf T}h_f$。在 $z_f$ 处 $F_z=0$。隐式微分切向驻点方程后，$F_{zz}=\lambda_{zz}-\lambda_{zy}^2/\lambda_{yy}$，这是角度 Hessian 消去切向变量的舒尔补。记 $D_\delta=n^{\mathsf T}M_\delta^{-1}n$，则 $F_{zz}(0,0,\delta)=2/D_\delta$。对 $z$ 积分两次，得精确的平方读数差
 
 $$
-F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta),
-\qquad
-J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
+F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta), \qquad J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
 $$
 
 $J$ 解析且为正，$J(0,0,\delta)=1/D_\delta$。因此扫描极小与自由极小相等，当且仅当扫描段经过自由极小角。[《OMEGA 数学》的正定块极小值](https://github.com/the-omega-institute/trureturing-books/blob/b13e90384cc1836301cae0544c606526c03b194d/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
@@ -888,9 +886,7 @@ $$
 记 $S=R-\Lambda_\eta I$。校正试输入的平方读数商减 $\Lambda_\eta$，分子为 $2\Re\langle Sx,v(t)\rangle+v(t)^*Sv(t)$，极点项相消。该分子在中心为零，在两侧非负，故 $\Re\langle Sx,v'(0)\rangle=0$。又因 $R^2\preceq5R$，有 $\|Sx\|\le\sqrt5 W+W^2$。于是令 $r_0=1/4000$、$Z=11.72+231r_0$，在 $|t|\le r_0$ 有
 
 $$
-0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta
-\le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2
-\le700t^2 .
+0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta \le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2 \le700t^2 .
 $$
 
 亏额变化也用保持极点振幅的校正。三条软边各提供范数至多为 $2$ 的拉普拉斯项，故 $\|\partial_\delta P\|\le6/0.915<7$。从任一端的单位极小输入校正到另一端，距离小于 $41|\Delta\delta|$。起点极小值在 $[0,5]$，所以同一差商展开给单向误差至多 $5(2+41|\Delta\delta|)41|\Delta\delta|/(1-41|\Delta\delta|)^2$。交换端点，得绝对误差至多 $500|\Delta\delta|$。对布局取最小仍保留该界。
@@ -914,8 +910,7 @@ $$
 快核夹逼及复移二阶导数估计仍用固定坐标轴上的核：从一点跨越椭圆边界至少要走到最近边界点，而该边界点周围半径 $h/2$ 的球在边界管内。这两个距离性质对旋转一致。代入上述逐模 Landau 估计与圆盘加权尾界，先吸收边界权的内带误差，再夹逼闭窗，得到
 
 $$
-\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\}
-=N(T)\frac{rs}{4\pi}+O(Tr).
+\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\} =N(T)\frac{rs}{4\pi}+O(Tr).
 $$
 
 这里相位按两坐标分别取模，计数按重数，误差常数对中心、方向及允许的半轴一致。夹逼均值的误差为 $O(N(T)rh)$，回到实轴的误差为 $O(TLrh+TL^{-2})$。相对误差为 $O(1/(sL))$，因此在固定倍数 $s=C/L$ 处，此界只控制有限的相对误差。

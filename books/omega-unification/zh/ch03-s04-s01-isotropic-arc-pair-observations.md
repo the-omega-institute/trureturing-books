@@ -757,9 +757,7 @@ $$
 `ARGUED` 有理闭路对的相对转角满足 $z=e^{i\alpha}$，其中 $0<\alpha<\pi$。$z$ 的本原多项式是 $390625Z^2-482126Z+390625$，两根的模均为 $1$，故其绝对对数 Weil 高度为 $\log625$。对整数 $k\ge1$，取最接近 $k\alpha/(2\pi)$ 的整数 $m$，并固定 $\log z=i\alpha$、$\log(-1)=i\pi$。非零对数线性型 $\Lambda=k\log z-2m\log(-1)$ 满足 $|\Lambda|\le\pi$。用 Baker–Wüstholz 的修正高度，两个底数的高度分别为 $\log625$ 和 $\pi/2$，整数系数的修正高度至多为 $\log(2k)$。因此可取
 
 $$
-\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2},
-\qquad
-|1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
+\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2}, \qquad |1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
 $$
 
 [原刊定理，页 19–22](https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002210908) · [附录 C 的频率分离](appendix-c.md)
