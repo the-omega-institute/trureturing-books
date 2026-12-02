@@ -10,11 +10,7 @@ At a based loop away from the waist, prepare the oriented unit width gradient $X
 
 For an explicit prescribed loop, take the four rational rays $[4+3i],[4+3j],[3+4j],[3+4i]$ in order. The two longitudinal positions have widths $1/5$ and causal coordinates $2/5,3/5$. Connect along their latitudes and meridians, with latitude direction from angle 0 to $\pi/2$. The two folded routes have equal length and right joins. The meridian portions contribute zero to the body transport angle, and the two latitudes have connection coefficients $\pm1/(5\sqrt2)$, giving angle $-\pi/(5\sqrt2)$ around the comparison loop. The round connection coefficients on the same registered paths are $4/5$ and $3/5$, giving $-\pi/10$. Their spin lifts have half these angles. The vertices and the paths' circle coordinates admit exact rational parametrizations: the latitude direction uses $v=((1-t^2)i+2tj)/(1+t^2)$, the meridian uses the rational book slope. The prescribed non-waist latitudes need no claim of shortest geodesic. The body phase $e^{-i\pi/(5\sqrt2)}$ and its spin half-angle phase are transcendental by Gelfond–Schneider (they are values of a complex power of $-1$ with algebraic irrational exponent). Algebraic sine or cosine would make the corresponding phase algebraic by its quadratic equation. Hence finite rational heap and algebraic normalization operations alone cannot exactly evaluate these registered body transport matrix entries. The geometric causal coordinates and symbolic transport integrals remain exact.
 
-There is also a genuine shortest-route comparison in the actual metric. Take the three rational rays
-
-$$
-A=[101+100i],\qquad B=[1+i],\qquad C=[10001+9999i+200j].
-$$
+To compare shortest routes in the actual metric, take the rational rays $A=[101+100i]$, $B=[1+i]$, and $C=[10001+9999i+200j]$.
 
 Their $(u,\varphi)$ coordinates are $(-a,0),(0,0),(0,b)$ with $a=\arctan(1/201)/\sqrt2$ and $b=2\arctan(1/100)$. The folded route $F=A\to B\to C$ consists of a meridian geodesic followed by a waist latitude geodesic ($f'(0)=0$) and has a right join. Its length $a+f(0)b$ is below $1/100$. Every competing path of at most this length stays in $|u|<1/50$, where $f>1/6$ and $|f'|/f<1/5$ by the elementary sine and cosine bounds. A shortest path exists by constant-speed compactness on this regular band. In the full angular sphere, replacing any angular path with longer total angular variation than $b$ by the short great-circle arc at the same fractions of its angular arclength strictly shortens the path. Thus a shortest route lies in the indicated section.
 
@@ -31,6 +27,8 @@ $$
 $$
 
 The signed analyzer above gives zero for direct followed by its own reverse and $\sin J$ for folded followed by reverse direct, with the same scores after past–future reflection. A deterministic closed score error below $\sin J/2$ is necessary and sufficient for disjoint report intervals. The shortest route has strictly less length, because a right corner at a regular point cannot minimize length. On the same registered curves the round loop integrand is $\cos(\pi/4+\sqrt2u)-1/\sqrt2$, strictly between zero and $f'(u)/\sqrt2$ for $-a\le u<0$. Its angle and spin half-angle differ from the body transports. These exact right-join routes and the reflection-invariant analyzer thus distinguish the geometric transport law on the actual arc boundary. The endpoint heap has chain-independent endpoint transports, so its closed comparison would be the identity. A joint registration of the actual metric parallel transport and the endpoint equivalence must account for this nontrivial holonomy.
+
+The same two scores can select two probability laws with identical spectral powers. Their [centered indicator ranks can be distinguished by a coherent reference](appendix-a-actual-normal-frame-dynamics.md#ou-coherent-rank-unknown-relative-clock).
 
 ## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor-transport}
 
@@ -128,42 +126,7 @@ For a clock reset on each leg, put $a=N_A\cdot N_B$, $b=N_B\cdot N_C$, and $c=N_
 
 In the ultrastatic metric $-dt^2+g_B$, let the two routes use their own constant speeds and share the coordinate arrival time $\mathcal T$. Their proper times are $\sqrt{\mathcal T^2-L^2}$, with $L<\mathcal T$ the actual path length. On the waist the folded route is longer, so it accumulates less proper time. The two routes still share their endpoint normal-clock reading. [Line integral, reset defect and same-endpoint example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320855893)
 
-`ARGUED` One anchored normal clock gives the projection of the final normal along one direction. To recover the full normal, take the reference normal $e_0=i$ at the reflection waist, with tangent frame $e_1=1,e_2=j,e_3=k$. For the four sign triples with $\epsilon_1\epsilon_2\epsilon_3=1$, orient the native Hurwitz anchors as $a_\epsilon=(e_0+\sum_{j=1}^3\epsilon_j e_j)/2$. Each anchor lies in the regular belt. Any two distinct triples differ in exactly two signs, so the four anchors form an orthonormal basis. In their common positive region $q_i=a_i\cdot N>0$, the four endpoint readings $\tau_i=-\log q_i$ recover $N=\sum_i e^{-\tau_i}a_i$. Read two final normals this way to obtain their inner product $\sum_i e^{-\tau_i-\tau_i'}$. Applying a common native bilateral rotation to the anchors and final states preserves the inner products. Omitting one anchor permits a reflection across the span of the other three with identical readings at the two distinct belt normals $e_0$ and $e_0-a_k$, where $a_k$ is the omitted anchor. With the sign of the missing coordinate known in advance, its magnitude follows from the three coordinates and the unit norm.
-
-Decode noisy clock values $s_i$ as $\widehat N(s)=\sum_i a_i e^{-s_i}/\sqrt{\sum_i e^{-2s_i}}$ to cancel a common additive offset. Set $p_i=e^{-2s_i}/\sum_j e^{-2s_j}$. The squared rate of chordal displacement for a perturbation $w$ is the variance of $w_i$ under the weights $p_i$. The variance is at most one quarter of the squared range, and the range is at most $\sqrt2\|w\|_2$. Thus
-$$
-\|\widehat N(s)-\widehat N(s')\|_2\le \|s-s'\|_2/\sqrt2 .
-$$
-The derivative approaches equality when two anchor weights tend to $1/2,1/2$, the others tend to zero, and the perturbation points along $(1,-1,0,0)/\sqrt2$. At the balanced waist reference point, the chordal rate is exactly $\|w\|_2/2$ for every zero-sum perturbation. For two final normals whose anchor overlaps are all at least $\eta>0$, the reverse bound is $\|\tau-\tau'\|_2\le\|N-N'\|_2/\eta$. The slope of each clock has magnitude $1/q_i$, which diverges at the boundary of its positive region.
-
-`MODEL` The [frozen classical Riemann hypothesis](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) puts each nontrivial zero on the line $1/2+i\mathbb R$. Write the selected zero as $1/2+i\gamma$. At a calibrated $\gamma>0$, read $z_i=e^{i\gamma\tau_i}$. If each pair of candidate clock values lies in one known interval of length at most $\pi/\gamma$, then $\|N-N'\|_2\le\pi\|z-z'\|_2/(2\sqrt2\,\gamma)$. With cosine readings $y_i=\cos(\gamma\tau_i)$, the bound is $\|N-N'\|_2\le\|y-y'\|_2/(\sqrt2\,\gamma\sigma)$ on intervals where $|\sin(\gamma\tau)|\ge\sigma>0$. If $\gamma\log2\in\pi\mathbb Z$, swapping $q_1=e^t/2$ and $q_2=e^{-t}/2$ and using two equal coordinates to complete the unit norm gives distinct final normals arbitrarily close to the reference point with identical cosine readings at all four anchors. [Four-anchor reconstruction, sharp stability and phase derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322001732)
-
-`MODEL` A single anchor can use the full positive zero spectrum with a clock offset $u=\tau-\log2$ from the reference. Use the first Li weights $w_\gamma=m_\gamma/[W(\gamma^2+1/4)]$, where $m_\gamma$ is the multiplicity and $W=1+\gamma_{\rm E}/2-\log(4\pi)/2$ is the normalizer. The instrument reads the signed sine average $S(u)=\sum_{\gamma>0}w_\gamma\sin(\gamma u)$. With all four $|u_i|\le1/H$, retain the original weights at $\gamma\le H$ for a finite calibration. Write $S_H$ for the retained sum and add the tail integral from the smooth zero density to the calibration curve.
-$$
-F_H(u)=S_H(u)+\frac1{2\pi W}\int_H^\infty\frac{\sin(tu)}{t^2}\log\frac{t}{2\pi}\,dt .
-$$
-
-`ARGUED` Partial summation against the $O(\log t)$ error in the Riemann–von Mangoldt count gives a calibration error $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$. The finite sum has slope at least $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$, of order $\log^2H$. Split the derivative of the tail at dimensionless phase $1$. The lower phases give a nonnegative contribution, and integration by parts at higher phases gives an increment slope bound $m_H\ge c\log^2H$ throughout the window for some $c>0$ and sufficiently large $H$. Project each reading onto the calibrated range and invert to obtain the clock values. The chordal error of four-anchor reconstruction is at most $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$, where $e$ is the vector of four measurement errors. In the absence of measurement noise, the systematic error with the tail correction is $O(1/(H^2\log H))$. At $H=65536$, the explicit counting bound gives $Wm_H>0.18$ and $WR_H<9.5\cdot10^{-9}$, so the model has a noise-free chordal error below $8\cdot10^{-8}$. [Rational certificate at height 65536](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322859624)
-
-`ARGUED` If the four nonlinear readings share an unknown additive offset, solve for it when recovering the clocks. Let the continuous calibration $F$ have increment slope at least $m>0$ in the clock window, and extend it linearly with slope $m$ at both ends. Given readings $y$, solve $\sum_i\exp[-2F^{-1}(y_i-\beta)]=4$ for the unique real $\beta$, then set $q_i=\exp[-F^{-1}(y_i-\beta)]/2$. The left side increases strictly from zero to infinity as $\beta$ varies. A common shift in the four readings shifts the root by the same amount and preserves the reconstructed normal.
-
-For two sets of readings, let $d_i=y_i'-y_i$ and $r=(\max_i d_i-\min_i d_i)/m$. The unit norms ensure that the largest clock difference is nonnegative and the smallest is nonpositive. Applying the slope bound at these two coordinates gives a clock difference range at most $r$. If the anchor coordinate ratios run from $A$ to $B$, then $B/A\le e^r$. The unit norms and $(q'_i/q_i-A)(q'_i/q_i-B)\le0$ give
-$$
-N\cdot N'\ge\operatorname{sech}(r/2),\qquad
-\|N-N'\|_2\le\sqrt{2(1-\operatorname{sech}(r/2))}\le r/2 .
-$$
-With linear calibration, the first chordal bound is attained on the reflection waist. Take anchor coordinates proportional to $(v,v,1,1)$ and $(1,1,v,v)$, where $v=e^{r/2}$, and choose anchors of opposite first meridian coordinate within each equal pair. For the tail-corrected calibration, $r$ is at most the range of the four measurement errors plus $2R_H$, divided by $m_H$. At $H=65536$, if the four measurement errors are the same constant, the chordal error is below $5.3\cdot10^{-8}$. [Common-offset inversion and sharp bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323787381)
-
-`MODEL / ARGUED` When the final normal is known to lie on the reflection waist, an effective linear calibration $y_i=a u_i+b$ can reveal the shared positive gain $a$ and offset $b$. The four anchors above have first meridian normal coordinate $\pm1/2$, with two of each sign. Group the anchors by this sign. The waist condition $N\cdot1=0$ equates the two sums of anchor coordinates. Set $\lambda=1/a$. The unit norm gives $q_i=e^{-\lambda y_i}/Z$, where $Z=(\sum_j e^{-2\lambda y_j})^{1/2}$. Write the two groups of readings as $p\pm r$ and $s\pm t$, with $r,t\ge0$. The waist condition becomes
-$$
-p-s=\frac{\log\cosh(\lambda r)-\log\cosh(\lambda t)}{\lambda}
-=\int_t^r\tanh(\lambda v)\,dv .
-$$
-For $r\ne t$, the right side varies strictly monotonically between zero and $r-t$. A unique positive gain exists precisely when $p-s$ lies strictly between those limits. If $r=t$ and $p=s$, every positive gain is compatible, and four equal readings still fix the balanced normal. All other cases have no compatible solution. Once the gain is known, $b=a\log(2/Z)$. For example, the groups $(0,-\log4)$ and $(-\log2,-\log3)$ have unique gain one, with homogeneous anchor coordinates $(1,4,2,3)$.
-
-For two compatible data sets whose inverse gains are at most $\Lambda$, the absolute inverse-gain difference is bounded by the range of the four reading errors divided by $\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))$, for $r\ne t$ in the reference data. The denominator comes from differentiating the integral. Within each group, its scaled log-sum-exp varies between the smaller and larger reading errors, so a common offset cancels in the bound. [Gain identifiability, degeneracies and normal error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324357184)
-
-Inverting the truncated $S_H$ at a true clock offset $x/H$ gives the leading bias $2J(x)/(H\log H)$, with $J(x)=\int_1^\infty\sin(xv)v^{-2}\,dv$ and $|x|<1$. Choose anchor coordinates proportional to $(e^{s/H},e^{-s/H},1,1)$ for a sufficiently small fixed $s>0$. The opposite clock biases yield a chordal reconstruction error of order $1/(H\log H)$. The frozen classical Riemann hypothesis identifies the first Li denominator as $\rho(1-\rho)=\gamma^2+1/4$. The tail estimate uses the explicit positive zero count. [Counting remainder, uniform inverse bound and an example attaining the truncation error order](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322504963)
+Four anchor readings recover the final normal and test whether spectral readouts can be calibrated to that normal. [Inverting and calibrating four anchored normal clocks](appendix-a-actual-normal-frame-dynamics.md#ou-four-anchor-normal-clock-calibration)
 
 `ARGUED` Can a body path turn twice at right angles if every contiguous subpath obeys the normal cosine product rule and both endpoints lie on the reflection waist? On the regular boundary of the four-dimensional body, take three shortest great-circle arcs on the Gauss-normal sphere, all contained in the regular belt. Let $a_i$ be the angular length of leg $i$ and assume $0<a_i<\pi/2$. Assume that the endpoint dot product of every contiguous subpath equals the product of its leg cosines. For three successive vertices this gives $q_{i-1}\cdot q_{i+1}=c_i c_{i+1}$. Projecting the incoming and outgoing tangents into the tangent plane at $q_i$ gives an inner product proportional to $c_i c_{i+1}-q_{i-1}\cdot q_{i+1}=0$. The dot-product rule uniquely determines the Gram matrix of the normal vertices. In the orthonormal frame formed by the initial normal $q_0$ and the three successive unit residual directions $e_1,e_2,e_3$, write $q_i=c_iq_{i-1}+s_i e_i$, where $c_i=\cos a_i$ and $s_i=\sin a_i$. At a waist start the first coordinate axis is $k_1e_1+k_2e_2+k_3e_3$ with $|k|=1$. The endpoint lies on the waist precisely when $c_3c_2s_1k_1+c_3s_2k_2+s_3k_3=0$. Two orthogonal normal-sphere tangents pull back to vectors whose inner product is proportional to the product of their first-coordinate derivatives, since the two inverse Gauss scales differ. These derivatives are $c_1k_1,k_2$ at the first join and $-s_2s_1k_1+c_2k_2,k_3$ at the second. Vanishing of both products and the endpoint condition would force all three $k_i$ to vanish. Two legs within the waist can make one actual right angle. At least one join of the specified three-leg path misses a right angle.
 
@@ -352,6 +315,20 @@ The control menu can have one actual elapsed time and one logarithmic overlap co
 
 `MODEL` The construction supplies rotations of the carried tangent frame. To read a return bit of probability $(1+\operatorname{tr}(QU))/4$, the detector must compose the calibrated control $Q$ with the unknown returned rotation $U$ on the same probe. A spin-half probe transported by the corresponding spin connection and projected back onto a shared Bell reference has this law whenever it realizes that coupling. An exact radial tag can select a calibrated geometric control. In a shared spin frame the Bell click law holds conditional on the selected control and the returned rotation, and it is invariant under an overall spinor phase. To compare controls on one returned rotation, repeat the same route preparation at each retained setting.
 
+### Equal-clock rational controls with integral prefix witnesses {#ou-rational-equal-clock-collar}
+
+`ARGUED` Fix a registered waist point with rational unit normal $i$, and let $e$ be its unit meridian. Use the meridional arclength collar $|s|\le h$. For a fixed finite menu of tangent rotations $Q_j$ with $\angle(e,Q_j e)=O(h)$, rational bilateral transports within the collar can approximate each $Q_j$ to any prescribed accuracy. All the resulting routes have the same actual length and the same sum of $-\log(N\cdot P)$ over the acute normal legs. At common speed they have the same elapsed time. The common length is bounded independently of $h$ and the approximation accuracy for a fixed menu size and meridian displacement bound.
+
+For each target take a principal unit lift $q$ with nonnegative scalar part. Its square-root lift $(1+q)/|1+q|$ has transverse component of order at most $h$, since $|1+q|\ge\sqrt2$ and meridian displacement is twice the transverse norm. A rotation with meridian angle $\theta$ is a product of a waist rotation, a pure mixed-plane rotation through $\theta$, and another waist rotation. Align the image of $e$ by the left waist factor, leaving a right factor that fixes $e$. Waist rotations have bounded-length realizations. For the mixed angle, hold a short waist base fixed in a meridian surface and put the third normal vertex at a small positive multiple of $h$ in meridional arclength. By central projection the three minor sides stay in the inner half of the collar. Bounded inverse Gauss area distortion and positive Gaussian curvature give a transport angle of order $h$. Vary the top height and reverse the orientation to obtain any smaller angle of either sign. Repeating a bounded number of times gives the square-root route with room to perturb its finitely many vertices.
+
+Fix an odd positive guard modulus $G$. In the stereographic parametrization $N(y)=((1-|y|^2)i+2y)/(1+|y|^2)$, take the coordinates of $y\in i^\perp$ to be multiples of $G$ divided by integers coprime to $G$. These parameters are dense and $1+|y|^2$ is a unit modulo $G$. The resulting rational unit normals, with denominators coprime to $G$, are dense in the sphere and all equal $i$ modulo $G$. Keep the base exactly $i$ and approximate the other vertices. The finitely many minor arcs and their transports vary continuously. The approximating routes $P_j$ therefore stay in the collar and their squared transports approximate $Q_j$.
+
+Visit the blocks in a common order, first traversing $P_k$ in each block. For setting $j$, traverse $P_j$ forward again and traverse every other $P_k$ in reverse on its second pass. The latter blocks have identity transport. Each block contributes $2L(P_k)$ and $2C(P_k)$ to the length and logarithmic clock, because reversing a leg preserves both quantities. The two clocks match exactly at every block boundary. The total leg count is also common.
+
+The ordered leg clocks can be matched as well. Arrange the three pure factors of each $Q_j$ in traversal order. In each block let the ideal loop realize half the factor's angle, then round its vertices within the corresponding waist or meridional normal two-sphere. In the waist, reflect one transverse coordinate, and in the meridional plane, reflect the axial coordinate. Each reflection fixes the common base $i$, reverses orientation on its surface and preserves the body metric. The reflected path $P^*$ has inverse plane transport by conjugation. Both transports fix the line perpendicular to the surface in the body's tangent space at the base. Give an active block the pair $P,P$ and every other block the pair $P,P^*$. Reflection preserves the order, length and endpoint overlap of all legs. When both reflected and original legs can be traversed at a common speed, elapsed time and accumulated negative-log overlap agree throughout each leg, using its starting normal for the partial cost. Equality of proper time uses a common conversion. The reflections act by coordinate signs fixing $i$, so the congruence condition is preserved.
+
+For adjacent rational normals $N,P$, clear the factors $1+P\bar N$ and $1+\bar N P$ with an integer $m_0$ coprime to $G$. Put $A=m_0(1+P\bar N)$, $B=m_0\overline{(1+\bar N P)}$ and $d=|A|^2=|B|^2$. The exact normalized step is $X\mapsto AX\bar B/d$. Since $N,P\equiv i\pmod G$, both factors equal $2m_0$ and $d\equiv4m_0^2\pmod G$. The normalized step therefore preserves residues modulo $G$. Scale the unit tangent seed $1$ by the product $D$ of the denominators of all edge instances. Every prefix state is integral and is congruent to $D$ modulo $G$. The constant integer witness $1$ is therefore already coprime to $G$ at every prefix. An alternative witness starts at $W=1$ and updates by $W\mapsto AW\bar B$, omitting division. The bilateral numerator multiplies the simultaneous dot product by $d^2$, so the normalized state update and the undivided witness update together multiply the dot product by $d$. It starts at $D$ and stays coprime to $G$. This arithmetic uses the state-dependent bilateral factors of actual normal arcs. Execution with the fixed 64-letter alphabet requires a factorization into the available instructions.
+
 ### Sectional curvature and the fourth-order radial clock error {#ou-body-radial-clock-curvature}
 
 `ARGUED` On the three-dimensional regular boundary of the four-dimensional revolved arc body, keep both angular directions. The embedding above gives the induced metric $du^2+f(u)^2g_{S^2}$, where $u$ is signed meridian arclength and $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2>0$. Differentiating the unit normal above gives principal curvature magnitudes $\sqrt2$ in the meridian direction and $(2f+1)/(\sqrt2 f)$ in both angular directions. The Gauss equation gives the two sectional curvatures
@@ -382,6 +359,73 @@ On the unit rotor sphere $S^3\subset\mathbb R^4$, let the leg lengths be $0<a_i<
 
 Under the same cosine product rule, routes with one and two right turns can share endpoints, length, and clock readings. Take $0<b<\pi/4$ and set $x=2\arctan(\sin 2b)$ and $a=x/2+b$. Use leg angles $(a,a)$ and $(x,b,b)$. Both angular lengths are $x+2b$. The identity $1-\cos x=\sin x\sin 2b$ gives $\cos^2a=\cos x\cos^2 b$, so the endpoint inner products agree as well. Rotate the routes into the same pair of endpoints. In the [static product spacetime](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport), let them travel at a common constant speed with changes of direction allowed at the joins. They then arrive together and accumulate the same proper time.
 
+`ARGUED` Fix a starting point $A$ on the regular boundary of the minimal arc body, and let $N$ be the Gauss normal. On the region $N(A)\cdot N(q)>0$, set the clock potential to $\Theta(q)=-\log(N(A)\cdot N(q))$. Along any piecewise smooth route $\gamma$ in that region, the normal clock reads the line integral $\int_\gamma d\Theta=\Theta(\gamma_{\rm end})-\Theta(\gamma_{\rm start})$. Routes with the same endpoints therefore share the accrued reading, while the local rate $\dot\Theta=-N(A)\cdot dN(\dot\gamma)/(N(A)\cdot N(\gamma))$ varies with position and direction of travel. Reversing a segment can give a negative increment. The equivalence uses the signed difference of clock potentials.
+
+In the normal-sphere example with one and two right turns above, travel along each short normal-sphere arc at the same constant normal angular speed $\nu>0$. For sufficiently small $b$, the two routes can be placed in one regular belt and mapped to the actual body by the inverse Gauss map. Write the normal on a leg as $N(\gamma)=P\cos s+U\sin s$, where $s$ runs from zero to the leg angle $a_i$, $P$ is the initial normal, and $U$ is the initial unit tangent. The cosine product rule at the specified vertices gives final overlap $(N(A)\cdot P)\cos a_i$, so $N(A)\cdot U=0$. The overlap on the leg is then $(N(A)\cdot P)\cos s$ and its local clock rate is $\nu\tan s$. It restarts at zero immediately after each join. Both accrued readings remain $-\log H$, and both reference durations are $S/\nu$.
+
+Integrate the squared rate against this same reference clock. The contribution of one leg is $\nu(\tan a_i-a_i)$. The two-turn integral exceeds the one-turn integral by
+$$
+\nu(\tan x+2\tan b-2\tan a)
+=\frac{4\nu v^3(1+v^2)}{(1-v^2)^2}>0,\qquad v=\tan b.
+$$
+This uses $\tan(x/2)=2v/(1+v^2)$, $a=x/2+b$, and the common total normal angle $S$. The accrued reading preserves the potential difference, while the squared-rate integral distinguishes the local timing profiles.
+
+`ARGUED` The distribution of rates in the same reference time also gives a stable reading of the leg angles. Let $\mu$ be the distribution obtained by pushing reference time $dt$ forward through the rate. On each leg $r=\nu\tan s$ and $dt=ds/\nu$, so the change of variable $y=\arctan(r/\nu)$ gives the cumulative reading
+$$
+G(y)=\nu\mu([0,\nu\tan y])=\sum_i\min(y,a_i).
+$$
+The drop in slope at a leg angle gives its multiplicity. Cumulative readings can also be compared directly in the presence of error. Sort both lists of angles in increasing order, padding with zeros to a common size $n$ if needed. When $a_j<b_j$, the slope of $G_a$ on $(a_j,b_j)$ is at most $n-j$, and that of $G_b$ is at least $n-j+1$. Thus
+$$
+\max_j|a_j-b_j|\le 2\|G_a-G_b\|_\infty.
+$$
+When the common total reference time $T$ is known, multiply the normalized rate cumulative distribution by $\nu T$ to obtain $G$. This comparison controls the sorted leg angles, including repeated entries. Resolving the order of the legs uses readings over time.
+
+The factor $2$ can be attained with common endpoints and common reference duration. Take two triples $A(m,d)=(m-d,m-d,m+2d)$ and $B(m,d)=(m-2d,m+d,m+d)$ of positive acute angles. Both sum to $3m$. The difference $G_B-G_A$ takes the successive values $0,-d,d,0$ at $m-2d,m-d,m+d,m+2d$. The second sorted angles differ by $2d$. With $\phi=\log\cos$, the difference of the sums of log cosines is $Q(m,d)=\Delta_d^3\phi(m-2d)+\Delta_d^3\phi(m-d)$, where $\Delta_d$ is the forward difference with step $d$. Each term is a triple integral of $\phi^{(3)}$. Since $\phi^{(3)}(t)=-2\sec^2t\tan t$, $Q$ is negative and strictly decreasing in the centre. Choose $M>m+4d$ with $M+2d<\pi/2$. Continuity supplies $0<d'<d$ such that $Q(M,d')=Q(m,d)$. Combine $A(m,d)$ with $B(M,d')$ on one route, and $B(m,d)$ with $A(M,d')$ on the other. Their total angles and cosine products agree. The two cumulative differences have disjoint supports, so the uniform norm is still $d$ and the maximum sorted angle gap is $2d$.
+
+To realize these six-leg routes, choose each unit outgoing direction in four dimensions perpendicular to the current normal, the anchor normal, and the incoming direction when present. This gives successive right turns on the normal sphere and cosine products from the fixed start to each vertex, so the rate calculation applies on each leg. The common final overlap lets an orthogonal transformation fixing the anchor match the endpoints. Small centres and gaps put both routes in a single regular inverse Gauss chart. The construction uses products along prefixes. Products along all contiguous subpaths were used in the two-leg and three-leg example above.
+
+`ARGUED` If the instrument samples the cumulative distribution only at uniformly spaced angle thresholds, two routes can give identical readings. Let $h$ be the spacing, and let the first and last thresholds bracket every leg angle. Both routes have $n$ legs, with sorted angles $a_j,b_j$. If their $G$ values agree at every threshold, then
+$$
+|a_j-b_j|\le h\left(\frac{j-1}{j}+\frac{n-j}{n-j+1}\right).
+$$
+Take $x=a_j<y=b_j$, and write $F=G_b-G_a$. Its slope is at least one on $(x,y)$, so the interval cannot contain an entire mesh cell. If $x,y$ lie in adjacent cells $[L,M]$, $[M,R]$, the slope of $F$ is at least $-(j-1)$ on $(L,x)$ and at least $-(n-j)$ on $(y,R)$. The three zero readings then give $x\ge L+h/j$ and $y\le R-h/(n-j+1)$. If $x,y$ lie in the same cell, the zero readings give $y-x\le(j-1)(x-L)+(n-j)(R-y)$, hence $y-x\le h(1-1/\max(j,n-j+1))$. Interchanging the routes handles the other sign.
+
+For three consecutive positive thresholds $L,M,R$, let one route use $j$ copies of $L+h/j$ and $n-j$ of $R$. Let the other use $j-1$ copies of $L$ and $n-j+1$ of $R-h/(n-j+1)$. Both readings at $M$ equal $nM-(j-1)h$, and the sums of the angles agree. The sampled readings coincide at every threshold, and the $j$-th sorted angles attain the bound.
+
+The uniform coefficient $2$ stays sharp when the endpoints must also agree. Take $n=2j-1$, $j\ge2$, and $L=h,M=2h,R=3h$. The difference $F$ is odd about $M$, negative in the left half and positive in the right half, with $|F|\le h$. Put $\phi(t)=\log\cos t$. Equality of the angle sums gives the difference of the log-cosine sums as $Q=\int_L^R F(t)\phi^{(2)}(t)\,dt$. Since $\phi^{(2)}=-\sec^2$ decreases, $Q<0$. Subtracting the constant $\phi^{(2)}(M)$ bounds $|Q|$ by $2h^3\sup_{[L,R]}|\phi^{(3)}|$.
+
+In another cell $[4h,5h]$ with midpoint $m$, append the legs $(m,m)$ to the first route and $(m-u,m+u)$ to the second, for $0\le u\le h/2$. These legs preserve the sampled readings and total angle. Since $\phi^{(2)}\le-1$, the extra log-cosine difference varies continuously from zero to at least $h^2/4$. For sufficiently small $h$, choose $u$ to cancel $Q$. The preceding prefix-product construction registers both endpoints in a common regular inverse Gauss chart. With $2j+1$ legs the $j$-th sorted angles still differ by $2h(1-1/j)$. Increasing $j$ gives the best coefficient uniform in the number of legs.
+
+`ARGUED` If the two cumulative readings can differ by up to $e$ at each threshold, the optimal uniform bound changes in whole mesh steps. Put $k=n-j+1$, $p=\lfloor 2e/h\rfloor$ and $\delta=2e-ph$. Then
+$$
+|a_j-b_j|\le h\left(p+2-\frac1j-\frac1k\right)+\frac{\delta}{\min(j,k)}<(p+2)h .
+$$
+When each route is within $\varepsilon$ of the same observation, use $e=2\varepsilon$. If the cumulative distributions are normalized, multiply them by their common $\nu T$ first.
+
+Take $x=a_j<y=b_j$. If $[x,y]$ contains mesh points, let $M,N$ be its first and last and put $q=(N-M)/h$. The slope bound gives $qh\le F(N)-F(M)\le 2e$, so $q\le p$. Integrating over the two partial cells gives $j(M-x)\le(j-1)h+e+F(M)$ and $k(y-N)\le(k-1)h+e-F(N)$. The last two discrepancies sum to at most $2e-qh$. Hence $y-x\le h(q+2-1/j-1/k)+(2e-qh)/\min(j,k)$. This is nondecreasing in $q$, and $q=p$ gives the displayed bound. If the interval has no mesh point, the gap is below $h$, which suffices for $p\ge1$. If $p=0$, the slope bounds within a single cell give $y-x\le h(1-1/\max(j,k))+2e/\max(j,k)$, also within the displayed bound.
+
+Fix $e/h$. The coefficient $p+2$ can be approached with common endpoints and reference duration. Set $L=h$, $R=(p+3)h$ and $W=R-L$. Choose an integer $j>\max(1,W/(2h))$, and set $x=L+W/(2j)$, $y=R-W/(2j)$. The first route uses $j$ copies of $x$ and $j-1$ of $R$. The second uses $j-1$ copies of $L$ and $j$ of $y$. The angle sums agree. The difference $F$ is zero outside $[L,R]$, equals $t-(L+R)/2$ on $[x,y]$, and connects to zero on either side with slope $-(j-1)$. At every threshold the discrepancy is at most $ph/2\le e$, and the gap at rank $j$ is $W(1-1/j)$.
+
+Apply the preceding correction with the two extra legs in $[R+h,R+2h]$. The original difference of log cosines is negative and has magnitude at most $W^3\sup_{[L,R]}|\phi^{(3)}|$. For fixed $p$ and sufficiently small $h$, this is below the available correction $h^2/4$. Continuity gives equal cosine products and retains the mesh discrepancies and total angle. For each finite $j$, further reduce $h$ so that all normal arcs stay in a regular inverse Gauss chart. The prefix-product construction then aligns the endpoints. Varying the number of legs and the mesh scale this way gives the supremum $p+2$ for the uniform coefficient.
+
+`MODEL / ARGUED` Actual Riemann zeros can set the mesh. The frozen classical RH [@thm-ou-ch03-imported-rh] gives $\rho=1/2+i\gamma$. For $\gamma>0$, the Cayley value $(\rho-1)/\rho=(\gamma+i/2)/(\gamma-i/2)$ has principal half-angle $h(\gamma)=\arctan(1/(2\gamma))$. Use this half-angle as the normal angle spacing.
+
+For a target height $T$, choose an actual ordinate above it and within a bounded distance. The counting formula in Chapter 3 gives $N(t)=L(t)+O(\log t)$ with $L'(t)=(2\pi)^{-1}\log(t/(2\pi))$. If the absolute remainder is bounded by $K\log t$ for sufficiently large $t$, fix $C>4\pi K$. Then $N(T+C)-N(T)>0$ for sufficiently large $T$, so choose $\gamma\in(T,T+C]$. [The zero count in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+Let the target tolerance be $e_T=\alpha h(T)/2$, with fixed $\alpha\ge0$ and $p=\lfloor\alpha\rfloor$. Since $h'(t)=-2/(4t^2+1)$,
+$$
+0\le h(T)-h(\gamma)\le \frac{C}{2T^2},
+\qquad
+\frac{2e_T}{h(\gamma)}=\alpha+O_\alpha(T^{-1}).
+$$
+The ratio stays at least $\alpha$ and tends to $\alpha$, so it eventually belongs to $[p,p+1)$. One-sided zero selection thus preserves the intended step even when the calibration falls on an integer threshold.
+
+If a regular inverse Gauss ball of radius $R_*$ surrounds the anchor, put $h=h(\gamma)$ and $j=\lfloor R_*/(4(p+5)h)\rfloor$. For sufficiently large $T$, the total normal angle of either route above is at most $(2j+1)(p+5)h<R_*$. The routes share their endpoints and reference duration, with sampled discrepancy $ph/2\le e_T$. The gap at rank $j$ is $(p+2)h(\gamma)(1-1/j)$, within $O(T^{-2})$ of the target envelope $(p+2)h(T)$. The frozen theorem supplies the real part of the zero, the counting remainder controls the height selection, and the Cayley half-angle calibrates this normal clock.
+
+[Calibrating normal-clock thresholds from a rational height certificate](appendix-a-actual-normal-frame-dynamics.md#ou-certified-cayley-clock-thresholds)
+
+`MODEL` Physical comparison of clocks in different regions uses a spacetime metric. In a static model with metric $-c^2\mathcal N(q)^2dt^2+g_{\rm body}$ and $\mathcal N(q)>0$, stationary clocks at two sites tick at their respective values of $\mathcal N(q)$ relative to the same static coordinate time. A moving clock integrates $d\tau/dt=\sqrt{\mathcal N(q)^2-\|\dot q\|_{g_{\rm body}}^2/c^2}$ along its timelike worldline. The normal clock potential gives an endpoint equivalence class. Interpreting that class as a physical clock comparison requires a metric and a coupling to the clocks. [Arrival time and proper time along two routes](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
+
 Close both routes along the same shortest arc and remove the laboratory direction labels. The average initial-to-final inner product of three orthonormal tangents still gives one third of the transport trace. More generally, take positive acute leg angles $p,q$ and $x,y,z$ with the same total length $s$ and cosine product $H$. A given triple has a matching pair precisely when $s<\pi$ and $\max(0,\cos s)<H\le\cos^2(s/2)$, since $2H=\cos s+\cos(p-q)$. Let $A_1,A_2$ be the principal rotation angles for the one-turn and two-turn paths. The excess of a spherical right triangle satisfies $\tan(H_{uv}/2)=\tan(u/2)\tan(v/2)$. The two triangles in the fan of the three-leg path rotate about perpendicular axes, so the real part of their rotor product is the product of their half-excess cosines. Both routes therefore satisfy $\cos^2(A_j/2)=2\prod_{v\in I_j}\cos^2(v/2)/(1+H)$, with $I_1=(0,p,q)$ and $I_2=(x,y,z)$.
 
 Every matching triple of positive legs gives $A_1>A_2$. Order the three leg angles and increase the shortest from the boundary value zero, holding the total length and cosine product fixed. These constraints determine the two larger angles. Along this curve $\sum_v\log\cos(v/2)$ strictly increases by strict concavity of $t\mapsto t/(1+\sqrt{1+t^2})$ for $t=\tan v>0$. The three-leg route thus has the larger mean inner product. For the paths $(a,a)$ and $(x,b,b)$ above, the leading angle difference as $b\downarrow0$ is $(9-\sqrt{33})b^2/2$, and the leading mean difference is $4b^4$. If a common positive zero height $\gamma$ sets $b=\arctan(\log 2/\gamma)$, the two arithmetic clocks both read $\cos(-\gamma\log H)$. At the first positive zero, the mean inner products still differ by about $2.28836\times10^{-5}$. The angle selector specifies the experimental coupling and the transport uses the round connection of this section. [All matching triples and edge-by-edge transports](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304486775) · [Small-arc expansion and actual-zero clock readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304397721)
@@ -391,6 +435,10 @@ Every matching triple of positive legs gives $A_1>A_2$. Order the three leg angl
 The actual lengths can also agree. Use the mounting coordinates from the [actual boundary calculation](#ou-actual-body-holonomy-transport). At the first join of the triple, the ambient first axis has coordinates $(0,\cos t,0,\sin t)$ in the basis consisting of the normal, incoming tangent and two subsequent orthogonal residuals. Put the shorter leg first on the two-leg route and make the outgoing height derivative vanish at its join. Match the two endpoint heights and the overlap $H$ to register the endpoints. Integration of the induced line element gives a positive three-leg minus two-leg length at $t=0.05$, a negative difference at $t=0.055$ and a strictly negative derivative throughout. At the root the common length is approximately $0.233002135284$, although the sums of normal angles differ by approximately $0.065788907116$. Simultaneous departure at a common constant speed in the ultrastatic model gives equal proper times, and the same zero mark gives the same endpoint phase. The common closed rotation angle still leaves a measurable distinction. With $n$ the direct unit tangent determined by the endpoint normals, the squared component along this direction of the axial vector of $(U-U^T)/2$ is zero for the two-leg loop and $810000/19379421721$ for the three-leg loop. Rotating the entire apparatus preserves this reading. [Interval length calculation and direct transport of the three basis vectors](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308436117)
 
 To measure the axial component with the 64 native gates, align the third body axis with the direction set by the endpoints. In body coordinates every left trigram gives the same terminal reading for a fixed right trigram. For right sign triple $s$, let $r_s$ be the normalized trace after applying the gate. Weighting the eight readings by $-s_3/8$ gives $Y=\chi/3$. Let $A$ be the common principal rotation angle of the loops. The two-leg axis lies in the equatorial plane of the endpoint reference; the three-leg axis, with the positive orientation, has latitude $\lambda=\arcsin\sqrt{405317/30313442}$. If each instrument can tilt its endpoint reference independently by up to $\eta$, with free azimuth, the two possible axis latitudes first meet at $\eta=\lambda/2\approx3.32005^\circ$. At that angle the complete rotation matrices and all 64 gate readings can coincide. Below the threshold the nearest possible values of $Y$ differ by $\sin A\,[\sin(\lambda-\eta)-\sin\eta]/3$. At three degrees, this signed mean still distinguishes the routes if the absolute error on each of the eight raw readings is below $0.00010392$. [Mountings at the threshold and the sharp signed-mean error](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308637440)
+
+A single two-beat gate selected by an actual zero also reaches this angular limit. Take the first twelve primes in order and choose the gate from the signs of their phase cosines at the same positive zero. Zero $142$ selects the left and right factors $(-k,1)$. Place that gate at the end of each route. Its raw four-dimensional trace is $4w$ times the axial component of the corresponding route spinor, where $w$ is their common real part and $s$ the common magnitude of their imaginary parts. Each mount may roll independently and tilt by at most $\eta$. For $0\le\eta<\lambda/2$ the closest allowed axial components occur at latitudes $\eta$ and $\lambda-\eta$. The minimum separation in either raw trace or trace magnitude is $4ws[\sin(\lambda-\eta)-\sin\eta]$. It is about $0.01293011$ trace units at exact alignment and vanishes at $\eta=\lambda/2$. For each reachable two-beat gate, averaging over azimuth on each latitude bounds the separation of the reading intervals by the absolute difference of the two means. Four axial gates attain the displayed separation. Every other gate has a strictly smaller upper bound. Below the critical tilt, positive zero $142$ is the first to select one of the gates that attains the maximum separation. [Latitude averages, the bound over all gates, and the zero addresses](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317417199)
+
+Zero seven reaches the same critical tilt if each route is prepared twice with its mount held fixed. For the second reading, conjugate the two left factors of the original two-beat gate and reverse their order, keeping the right factors as they were. On the same route spinor $(w,x,y,z)$ the two traces are $2z(-w+J)$ and $2z(-w-J)$, where $J=z+x-y$. Their sum cancels the unknown azimuth. Since $|J|<w$, the sum of their magnitudes also depends only on $|z|$ for fixed $w$. For $0\le\eta\le\lambda/2$, the minimum distance between the routes, measured by the larger of the two coordinate differences in magnitude, is $2ws[\sin(\lambda-\eta)-\sin\eta]$ for both signed and absolute readings. On the nearest latitudes, choosing $x-y=-z$ attains the distance. For $\eta\ge\lambda/2$, both instruments can use the common orientation attained at the critical tilt, giving a minimum distance of zero. At a tilt of $3.25^\circ$ the first gate alone already admits a common reading, while the pair retains a gap of about $0.00013649$ in raw trace units. [Derivation, mount orientations and rational enclosure](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323597678)
 
 Can the observers eliminate this difference by turning their instruments independently? Retain the oriented unit axis $n$ determined by the endpoints and allow each frame to rotate about it. Write the unit loop quaternions as $(w,an+u)$ and $(w',a'n+v)$ with $u,v\perp n$. The rotations are equivalent for these observers precisely when $(w,a)=\pm(w',a')$, since only the azimuth of the transverse component remains free. The largest ray overlap amplitude over all azimuths is $M=|ww'+aa'|+\lVert u\rVert\lVert v\rVert$, giving minimum operator distance $2\sqrt{1-M^2}$. For the equal-time pair, both positive scalar parts have square $405000/405317$, and the axial coordinates have squares zero and $1/95626$. Substitution gives minimum operator distance about $0.006478447739$. Even in their closest orientations, the transports differ by a relative rotation of $0.37118836^\circ$. Allowing a reflection fixing the endpoint axis gives the same value because one axial coordinate vanishes. At a half-turn the antisymmetric axis component always vanishes, so resolving the tilt to the endpoint axis also requires $n^TUn$. [Complete azimuth criterion, half-turn case and interval evaluation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312260811)
 
@@ -417,6 +465,16 @@ D=-\frac{\det(q_0,q_m,q_1,q_{m-1})}{\sin d\,\sin a_1\,\sin a_m}.
 $$
 
 For two legs, both inner entries of the determinant refer to the same corner and $D=0$. For three legs, the successive orthogonal residuals give the numerator magnitude $\sin a_1\sin a_2\sin a_3$. Thus $|D|=\sin a_2/\sin d$ recovers the middle leg. A common orientation-preserving rotation preserves $D$, and a common reflection changes its sign. The experiment measures one tangent at each endpoint and reports a single scalar. For $\cos b=24/25$ and $\sin b=7/25$, the three-leg reading has $|D|\approx0.32514$. Absolute reporting errors below $|D|/2$ on both routes guarantee separation. At that threshold the midpoint is a possible report for either route.
+
+**Reading the great-circle planes of the first and last legs.** `MODEL / ARGUED`　On the round unit sphere $S^3$ in quaternion space, let each leg follow a great circle and each turn be right, with the twist free to vary. Two unoriented planes still distinguish one turn from two. A one-turn path gives principal angles $0,\pi/2$. For two turns, write $x,y,z\in(0,\pi/2)$ for the leg lengths and $u,v$ for the intermediate vertices. The first and last planes have orthonormal bases $(u,e)$ and $(v,f)$, where $e,f$ are unit vectors perpendicular to the middle-leg plane. The cross matrix of inner products is $\operatorname{diag}(\cos y,e\cdot f)$. Its principal angles are $y$ and $\beta=\arccos|e\cdot f|$, in either order depending on the twist.
+
+Measure plane error by the largest principal angle. There are two planes on each route. An error of at most $\eta$ in each changes each angle of a pair by at most $2\eta$. To attain the bound, put the two candidate pairs of lines in the same two orthogonal principal planes. In each principal plane align the pair bisectors and use the midpoint between corresponding lines as their common report. For fixed $y$, allowing arbitrary twist and a common orthogonal frame change, the first ambiguous per-plane error radius is $\min(y,\pi/2-y)/4$. Additional endpoint or clock data can restrict the available twists.
+
+Each oriented plane also gives two unit imaginary axes. Choose an oriented orthonormal basis $(q,w)$ of unit quaternions in the plane. Its axes $w\bar q$ and $\bar qw$ are unchanged by rotating the basis in the plane. A common change of frame $q\mapsto a q\bar b$, $w\mapsto a w\bar b$ with unit $a,b$ conjugates the first axis by $a$ and the second by $b$. Let $l,r$ be the dot products between corresponding axes of the two planes, and set $E=(l^2+r^2)/2$. Reversing a plane orientation, changing the common bilateral frame or interchanging chiralities preserves $E$. In coordinates $u=1$, $v=\cos y+i\sin y$, $e=j$ and $f=Uj+Vk$, one has $U^2+V^2=1$ and the two readings are $U\cos y\pm V\sin y$ up to order and sign. One turn has $E=0$. Two turns give $E=\cos^2y\cos^2\beta+\sin^2y\sin^2\beta>0$. With $U=\sin y$, the sum of squared cosines of the two principal angles equals one for both routes, while the bilateral reading still distinguishes them. [Plane angles and bilateral readout](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7310923337)
+
+Choose $e,f$ to point toward the initial and final endpoints, respectively. The product of the three leg cosines is $P=\cos x\cos y\cos z$, and the endpoint cosine is $H=P+\sin x\sin z\,U$. Write $s=x+y+z$. A matched two-leg path has $p+q=s$ and $\cos(p-q)=2H-\cos s$. For example, take $x=z$ with $(\cos x,\sin x)=(99,20)/101$, and $(\cos y,\sin y)=(3,4)/5$, $U=4/5$. Then $\cos s=12363/51005$ and $H=31003/51005$, giving two positive acute angles $p,q$. The paths can share endpoints, length and constant speed in the static product spacetime. Their bilateral plane energies are $0$ and $288/625$. Both endpoint clocks read $-\log H$, while the sum of individual leg clocks along the three-leg route exceeds this by $\log(31003/29403)$.
+
+Using the critical-line input [@thm-ou-ch03-imported-rh], set $x=z=b=\arctan(\log 2/\gamma)$, $y=5b$ and $U=\sin y$. The clock gap is $\log(1+\tan^2 b\tan(5b))=5b^3+O(b^5)$, while $E=\tfrac12\sin^2(10b)=50b^2+O(b^4)$. Separately, 160-bit Arb enclosures for the first $1024$ positive ordinates place indices $80$–$202$ in $200<\gamma<400$ and $342$–$813$ in $600<\gamma<1200$. At each of these $123$ and $472$ heights, interval evaluation gives $0<s<\pi/2$ and $\cos s<2H-\cos s<1$. Thus the two lengths $(s\pm\arccos(2H-\cos s))/2$ are positive and acute. The mean three-leg energies are approximately $2.94045\cdot10^{-4}$ and $3.28086\cdot10^{-5}$, and the mean clock gaps are $7.57242\cdot10^{-8}$ and $2.81949\cdot10^{-9}$. [Four-dimensional exterior products and zero enclosures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7310994597)
 
 For the frame measurement the original vertices are $q_0,q_1,q_2,q_3$ and the merged route follows $q_0,q_2,q_3$. Put $t=\arccos(s_1s_2)$ and $d=\arccos(s_1s_2s_3)$.
 
@@ -606,48 +664,114 @@ Across the full trip, reflection $u\mapsto-u$ exchanges the lapse profiles and p
 
 Suppose proper time depended only on endpoints for all local piecewise smooth paths with velocities in an open cone of future timelike vectors. Choose a fixed event in the local timelike past so that straight segments in a chart connect it to $x$ and nearby endpoints with velocities inside the cone. Let $F$ be the elapsed proper time from this event. These segments vary smoothly with the endpoint, so their proper-time integral makes $F$ smooth. For each $w$ in the cone, appending a short segment with initial velocity $w$ gives $dF_x(w)=\sqrt{-g_x(w,w)}/c$. Squaring gives two quadratic forms that agree on an open cone and therefore on the whole tangent space. The metric $g_x=-c^2dF_x\otimes dF_x$ would have rank at most one, contradicting nondegeneracy in dimension at least two.
 
+### What do arrival readings at different constant speeds determine? {#ou-clairaut-proper-time-speed-sweep}
+
+`ARGUED` Fix a positive bounded smooth lapse $n$ in the static metric $g=-c^2n^2dt^2+g_B$. Repeat the trip on the two equal-length Clairaut routes above. On each run, choose a coordinate speed $v=ds/dt$ and hold it constant along both routes. Along either route $\Gamma$, write $\lambda(s)=n(\Gamma(s))$ with common bounds $0<m\le\lambda(s)\le M$. For any interval $E$ of stationary clock rates, $\mu(E)$ is the length of the route on which the rate lies in $E$. Thus $\mu=(n\circ\Gamma)_*ds$ has total mass $L$, the route length. For $0<v<cm$, substituting $dt=ds/v$ gives the following integral for the total proper time $\tau(v)$.
+
+$$
+v\tau(v)=G(z)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu(\lambda),
+\qquad z=(v/c)^2.
+$$
+
+Equal measures give equal arrival readings at every admissible speed by this integral. Conversely, suppose the readings agree exactly on a set of speeds in $(0,cm)$ with an accumulation point in $[0,cm)$. Expand the square root as
+
+$$
+\sqrt{\lambda^2-z}
+=\lambda\sum_{k=0}^{\infty}\binom{1/2}{k}(-z/\lambda^2)^k.
+$$
+
+On each compact subset of $|z|<m^2$, the series converges uniformly for $\lambda\in[m,M]$. Termwise integration thus gives an analytic $G$. The speed accumulation point maps inside the disk, even when it is zero. The identity theorem gives the two routes identical Taylor coefficients. Each binomial coefficient is nonzero, so the moments $\int\lambda^{1-2k}\,d\mu$ agree for all $k\ge0$. With $T(\lambda)=\lambda^{-2}$, these are precisely the moments of $\nu=T_*(\lambda\,d\mu)$. Polynomials are dense in the continuous functions on $[M^{-2},m^{-2}]$, so the moments determine $\nu$. Pushing $\nu$ back by $T^{-1}(x)=x^{-1/2}$ and dividing by the positive weight $\lambda$ recovers $\mu$.
+
+The totals lose the order in which the clocks encounter the rates. Reflection preserves arclength in the preceding example, so the two routes have the same $\mu$. At the waist only $\Gamma_2$ has crossed the region of increased lapse, and the carried clocks read $\tau_2>\tau_1$. The uniqueness argument uses exact readings below $cm$. Behavior at the boundary $v=cm$ and numerical inversion from noisy readings are separate questions. Appendix C varies a frequency cutoff and obtains a cosine transform of clock rates by differentiating a limiting coefficient. [Cutoff-frequency inversion](appendix-c.md#sec-ou-cutoff-rate-inversion)
+
+For any $N$ speeds $v_i\in(0,cm)$ fixed in advance, different measures can give exactly the same readings when $m<M$. Choose $N+2$ distinct levels $\lambda_j\in(m,M)$. Form a matrix with first row all ones and $N$ further rows with entries $\sqrt{\lambda_j^2-(v_i/c)^2}$. It has more columns than rows, so take a nonzero real vector $d=(d_j)$ in its kernel.
+
+Choose a common arclength interval inside the band where the two angular tracks are disjoint. On each route, start at $m$, visit plateaus at the levels $\lambda_j$ in the same order, and return to $m$. Use the same smooth monotone transition between each pair of successive levels, with fixed arclength and all derivatives zero at its ends. Choose positive plateau lengths $\ell_j$ that fit alongside the transitions. Give the two routes lengths $\ell_j+\varepsilon d_j$ and $\ell_j-\varepsilon d_j$ on plateau $j$, taking $\varepsilon>0$ small enough to keep both positive. The first row gives $\sum_j d_j=0$, so the profiles occupy equal lengths. Corresponding transitions differ only by arclength translations and contribute identical measures. With lapse $m$ on the rest of each route, the difference is
+
+$$
+\mu_1-\mu_2=2\varepsilon\sum_{j=1}^{N+2}d_j\,\delta_{\lambda_j}\ne0.
+$$
+
+The levels are distinct, so at least one plateau has a different mass. The remaining matrix rows make the integral difference zero at every prescribed speed. Both clocks therefore record exactly the same total proper time at their common arrival event $(L/v_i,B)$ for each $i$. Write $h_r(s)$ for the two smooth profiles. Inside the band, the routes share a smooth arclength coordinate $s=s(u)$. Using the angular cutoffs above with disjoint supports, set $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$ there and $n=m$ outside. Both profiles equal $m$ near the band edges, so this gives one smooth static field on the actual arc body realizing both measures. [Stability of clock-rate recovery from a noisy speed sweep](appendix-a-actual-normal-frame-dynamics.md#ou-clairaut-speed-noise)
+
+### How can arrival readings reveal the order of clock rates along a route? {#ou-clairaut-ordered-lapse}
+
+`ARGUED` Start two carried clocks together at zero at $A$ and compare them only when they meet at $B$. In the prescribed static metric $g=-c^2n^2dt^2+g_B$, write $N(s)=n(\Gamma(s))$ along a controlled route parametrized by arclength $s$, with the same bounds $0<m\le N\le M$ as in the speed sweep. Label $\Gamma_2$, which encounters the bump early, by $\mathrm e$ and $\Gamma_1$, which encounters it late, by $\mathrm l$. Reflection gives $N_{\mathrm{l}}(s)=N_{\mathrm{e}}(L-s)$, so the arrival readings agree at every admissible constant speed. [Reflected profiles](#ou-clairaut-static-lapse-proper-time) and [constant-speed sweep](#ou-clairaut-proper-time-speed-sweep)
+
+Run both clocks at coordinate speed $a=cm/4$ for the first half of the distance and switch instantaneously to $b=cm/2$ at the arclength midpoint. Each route has length $L$, so both clocks reach $B$ at $T=L(1/a+1/b)/2$. The coordinate clock increment $dU$ and the fixed-start normal potential increment $d\Phi_A$ each integrate to their respective endpoint differences. At speed $v$ the carried clock accrues proper time $q_v(N)=\sqrt{N^2/v^2-c^{-2}}$ per unit arclength. Put $h=q_a-q_b$ and substitute $s\mapsto L-s$ on the second half to obtain
+
+$$
+\tau_{\mathrm{e}}-\tau_{\mathrm{l}}
+=\int_0^{L/2}\bigl[h(N_{\mathrm{e}}(s))-h(N_{\mathrm{l}}(s))\bigr]\,ds>0.
+$$
+
+Indeed, $q_v'(N)=N/(v\sqrt{N^2-v^2/c^2})$. Since $N^2\ge m^2>(a^2+b^2)/c^2$, the squared denominators differ by
+
+$$
+\begin{aligned}
+&b^2(N^2-b^2/c^2)-a^2(N^2-a^2/c^2)\\
+&\qquad=(b^2-a^2)(N^2-(a^2+b^2)/c^2)>0.
+\end{aligned}
+$$
+
+Thus $h'=q_a'-q_b'>0$. Throughout the first half $N_{\mathrm{e}}\ge N_{\mathrm{l}}$, with strict inequality on an open interval inside the bump. This idealized midpoint switch distinguishes the two orders. On a small symmetric interval at the midpoint where the lapse profiles agree, both clocks can instead use the same smooth transition in slowness $p=1/v$. If slownesses at reflected positions sum to $1/a+1/b$, the transition preserves both the coordinate duration and the proper-time gap.
+
+Two unit-length cells give a wholly rational instance. Set $c=1$, use slowness $5/3$ in the first cell and $125/117$ in the second, and let the two lapses occur in orders $(39/25,1)$ and $(1,39/25)$. The four values of $F(N,p)=\sqrt{N^2p^2-1}$ form the matrix below, with rows in slowness order and columns in lapse order $1,39/25$.
+
+$$
+\begin{pmatrix}
+4/3 & 12/5\\
+44/117 & 4/3
+\end{pmatrix}.
+$$
+
+Each positive entry squares to the corresponding $N^2p^2-1$. Both routes have coordinate duration $320/117$. Their proper times are $1624/585$ and $8/3$, a gap of $64/585$. At one common constant speed the piecewise-constant model adds one unit-length contribution for each lapse, so exchanging their order preserves the sum.
+
+To measure $N(x)$, repeat the trip along a single route, varying the speed only in a small interval around arclength $x$. Allow instantaneous turns at joins as in the piecewise route model. Choose $x$ in the interior of a smooth leg and a common constant baseline $1/b<p_0<1/a$ for the slowness $p=dt/ds=1/v$. Take a smooth $\psi$ compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$. Make one run at $p_0$ and one at each of the two slownesses
+
+$$
+p_\pm(s)=p_0\pm\kappa r\,\psi((s-x)/r).
+$$
+
+For sufficiently small $r>0$, the perturbation lies inside the leg and $1/b<p_\pm<1/a$, so $a<v<b<cm$. All three runs have initial and final speed $1/p_0$. The zero mean gives the same coordinate duration $\int_0^L p\,ds=Lp_0$ in each run. For any longitudinal coordinate acceleration cap $A_{\max}>0$, choose a fixed $\kappa>0$ with $\kappa b^3\|\psi'\|_\infty\le A_{\max}$, since $|dv/dt|=|p'|/p^3$. This cap controls changes of speed within a smooth leg.
+
+Use the raw arrival reading $\tau(p)=\int_0^L F(N(s),p(s))\,ds$, where $F(N,p)=\sqrt{N^2p^2-c^{-2}}$. Set
+
+$$
+Z(N)=-F_{pp}(N,p_0)=\frac{c^{-2}N^2}{(N^2p_0^2-c^{-2})^{3/2}}.
+$$
+
+Taylor expansion on either side of $p_0$ cancels the odd terms. The radicand stays uniformly positive for $m\le N\le M$ and $1/b\le p\le1/a$, so the fourth derivative $F_{pppp}$ is bounded there. With $y=(s-x)/r$, the quadratic term gives
+
+$$
+\begin{aligned}
+\frac{2\tau(p_0)-\tau(p_+)-\tau(p_-)}{\kappa^2 r^3}
+&=\int_{-1}^1 Z(N(x+ry))\psi(y)^2\,dy+O(r^2)\\
+&\longrightarrow Z(N(x))\qquad(r\downarrow0).
+\end{aligned}
+$$
+
+The limit uses continuity of $N$ at $x$ and $\int\psi^2=1$. On this range the denominator of $Z(N)=c^{-2}/[N(p_0^2-c^{-2}/N^2)^{3/2}]$ increases strictly with $N$, so $Z$ is strictly decreasing. Exact arrival data determine $N(x)$ uniquely. Varying $x$ along each leg recovers the profile in arclength order, with values at joins and endpoints supplied by continuity. If each raw reading has absolute error at most $\delta$, the error bound in the displayed quotient is $4\delta/(\kappa^2 r^3)$. At fixed positive $\delta$ this bound grows as the probe interval shrinks.
+
+### Carried-clock and hexagram readings on four closed routes {#ou-four-route-clock-hexagram}
+
+`ARGUED` At the base point $A$ with cleared normal $n_0=(1,7,0,0)/5$, use the loops $L=(0,1,2,0)$ and $R=(0,1,3,0)$ and unit tangents $E=j,G=k$. Set $d_X=(3E+4G)/5$ and $d_Y=(4E+3G)/5$. For $H=X,Y$, follow the minor normal arc from $n_0$ to $p_H=(199n_0+40d_H)/201$ and retrace it. The inverse Gauss map gives the excursion $H$ on the body. [Loops and transport matrices](#ou-body-normal-bilateral-rotor-transport)
+
+Since $n_0\cdot d_H=0$, we have $\|p_H\|^2=(2\cdot199^2+40^2)/201^2=2$. At normal angle $\theta$ from the base, the first coordinate of the unit normal $N$ is $\cos\theta/(5\sqrt2)$, so the arc stays in the regular belt and $N_A\cdot N=\cos\theta\ge199/201$. At vertices $0,1,2,3$ of $L,R$ the base overlaps are $1,24/25,1/50,1/50$. Interior normals on each minor arc are positive combinations of its endpoints, so $\Phi_A=-\log(N_A\cdot N)$ is defined throughout.
+
+Read each route from left to right in $XLRY,\ XRLY,\ YLRX,\ YRLX$. The reflection exchanging $j,k$ fixes $A$ and the first coordinate and maps $X,L$ isometrically to $Y,R$, respectively. Thus corresponding blocks have equal lengths and identical $U,\Phi_A$ profiles in arclength. Writing $D$ for the total length, every route returns to $A$ at its arclength midpoint after two blocks.
+
+In cleared normal coordinates $z=\sqrt2N$, take the ball of radius $1/25$ about $p_X$. On $Y$ we have $3z_j-4z_k=0$, and on every edge of $L,R$ either $z_j$ or $z_k$ vanishes. The respective distances from $p_X$ to these three hyperplanes are $56/1005,24/201,32/201$, all greater than the radius. Set $\rho(t)=e^{-1/t}$ for $t>0$ and $\rho(t)=0$ otherwise. In the static metric $g=-c^2n^2dt^2+g_B$, the lapse $n=1+\rho(1-625\|z-p_X\|^2)$ inside the ball and $1$ outside is smooth. Only $X$ encounters $n>1$, over a positive length. Each route traverses every block once, giving the same lapse occupation measure $(n\circ\Gamma)_*ds$ and the same total proper time at every constant speed $0<v<c$. [Constant-speed sweep](#ou-clairaut-proper-time-speed-sweep)
+
+Start all four clocks together at zero at $A$, prescribe speed $a=c/4$ until the midpoint and switch instantaneously to $b=c/2$. All return to $A$ at $T=D(1/a+1/b)/2=3D/c$. With $q_v(n)=\sqrt{n^2/v^2-c^{-2}}$, put $h=q_a-q_b$. Since $n^2\ge1>5/16=(a^2+b^2)/c^2$, we have $h'>0$. Only $X$ contributes above the baseline lapse $1$, so the clock reads $\tau_{\mathrm e}$ for $X$ first and $\tau_{\mathrm l}$ for $X$ last, with gap $\tau_{\mathrm e}-\tau_{\mathrm l}=\int_X[h(n)-h(1)]\,ds>0$. [Midpoint speed switch](#ou-clairaut-ordered-lapse)
+
+Transport the same initial $E$ on every route. Each excursion $X,Y$ composes an outward transport with its inverse. For $L$ followed by $R$, the terminal tangent $V=RLE$ has $G$ component $(10/51)(-20/51)=-200/2601$. For $R$ followed by $L$, we have $RE=E$, so $V=LRE=LE$ has zero $G$ component.
+
+In the same ambient quaternion frame, apply one of the 64 hexagram gates to $V$ at arrival, with $u_L=(1+i+j+k)/2,\ u_R=(1-i+j-k)/2$. The gate returns $u_LV\bar u_R$. Its real part is the probe overlap $\langle V,\bar u_Lu_R\rangle=-G\cdot V$, since $\bar u_Lu_R=-k$. The scalar intensity is $I(V)=(G\cdot V)^2$. Writing $I_*=(200/2601)^2=40000/6765201$, the (proper time, scalar intensity) pairs for the four routes in the order listed are $(\tau_{\mathrm e},I_*),(\tau_{\mathrm e},0),(\tau_{\mathrm l},I_*),(\tau_{\mathrm l},0)$. The spatial motion follows the prescribed loops. The hexagram gate serves only as a terminal probe. [Scalar intensity of the 64 hexagrams](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
 ## One and two right joins on the actual boundary {#ou-waist-one-two-right-joins}
 
-`ARGUED` From the same starting point, one route runs obliquely to the midpoint of a waist arc and turns back. The other follows a meridian to the waist, traverses the arc and returns along a second meridian. Use the totally geodesic great-circle section of the actual boundary metric $g_B=du^2+f(u)^2g_{S^2}$, with width $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$. At departure and arrival use the same frame convention $e_1=\partial_u,\ e_2=f^{-1}\partial_\varphi,\ e_3=k$, where $k$ is perpendicular to the great-circle plane and parallel along the section. Put $r=f(0),\ p=r/\sqrt2$. For $0<a\le1/100$ we have $f(-a)>1/5>p$. Define the azimuth on the first leg and the two endpoints by
-
-$$
-\Phi(u)=\int_{-a}^{u}\frac{p\,dt}{f(t)\sqrt{f(t)^2-p^2}},\qquad
-b=2\Phi(0),\qquad A=(-a,0),\quad B=(-a,b).
-$$
-
-**Where the routes turn.** Route $\Gamma_1$ follows $\varphi=\Phi(u)$ to $C=(0,b/2)$ and returns to $B$ at $u=-a$ along $\varphi=b-\Phi(u)$. In arclength the first leg satisfies $\dot u=\sqrt{1-p^2/f^2},\ f^2\dot\varphi=p$, giving the meridian geodesic equation $\ddot u=ff'\dot\varphi^2$ and conserved angular momentum. Reversing this geodesic and applying the azimuthal isometry $\varphi\mapsto b-\varphi$ gives the second leg. The incoming and outgoing unit tangents at $C$ are $(e_1+e_2)/\sqrt2$ and $(-e_1+e_2)/\sqrt2$, with zero inner product. Route $\Gamma_2$ follows $A,(0,0),(0,b),B$ in order. Both meridians are geodesics, and the waist great circle is geodesic because $f'(0)=0$. The two joins turn $e_1$ into $e_2$ and $e_2$ into $-e_1$. This route passes straight through $C$. Every leg lies in the regular band, and each complete route can be shortened locally at a corner. [Frame and connection on the actual boundary](#ou-actual-body-holonomy-transport)
-
-The lengths are $L_1=2\int_{-a}^0 f(u)\,du/\sqrt{f(u)^2-p^2}$ and $L_2=2a+rb$. On the first leg of $\Gamma_1$, both $du$ and $d\varphi$ are positive, so $ds=\sqrt{du^2+f^2d\varphi^2}<du+r\,d\varphi$. Integrating and including the reflected leg gives $L_1<L_2$.
-
-**Calibrating the two clocks.** In the static product spacetime $-c^2dt^2+g_B$, $t$ is external time and the body's longitudinal coordinate is spatial. Allow instantaneous turns and waiting at rest. Start both clocks at $A$ and set $\ell=L_1/c,\ h=L_2/L_1$. Travel along $\Gamma_1$ at $4c/5$, pausing at $C$ for $W=\ell(h^2-1)$. Traverse $\Gamma_2$ at constant speed $ch/(h^2+1/4)$. The first arrivals at $B$ and the accumulated proper times agree:
-
-$$
-T=5\ell/4+W=\ell(h^2+1/4),\qquad
-\tau=3\ell/4+W=\sqrt{T^2-(L_2/c)^2}=\ell(h^2-1/4).
-$$
-
-With both routes at constant speed and no waiting, a common arrival would give different proper times $\sqrt{T^2-(L_i/c)^2}$. The calibrated routes agree on their endpoints, arrival event, total proper time and AXIOM-Ω outputs computed from the same endpoint inputs, such as the endpoint heap translation. The constant-speed Taiji S-divider has its own arclength calibration. [Constant-speed S-arc calibration](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
-
-Set $t=\sqrt2\,a$ and $x=b/2$. The endpoint normals give $N_A\cdot N_C=N_C\cdot N_B=\cos t\cos x$ and $N_A\cdot N_B=\sin^2 t+\cos^2 t\cos(2x)$, so
-$$
-N_A\cdot N_B-(N_A\cdot N_C)(N_C\cdot N_B)=\sin^2 t-\cos^2 t\sin^2 x.
-$$
-For $0<a\le1/100$, the bounds $1/5<f(u)\le r$ give $1/r\le\Phi'(u)<6$, hence $4a<x<6a\le0.06$. Thus $\sin x>x/2>2a>\tan t$, making the difference strictly negative. All three overlaps are positive, so taking negative logarithms gives $\tau_N(A,B)>\tau_N(A,C)+\tau_N(C,B)$. [Definition of the normal overlap clock](#ou-body-normal-right-join-transport)
-
-**Carrying the same probe along both routes.** A parallel vector turns through $d\theta=-f'(u)d\varphi$ in the section frame. Transport composes continuously at a corner and acts as the identity during the wait. Each leg of $\Gamma_2$ has $d\varphi=0$ or $f'=0$, giving $P_2=I$. The two legs of $\Gamma_1$ contribute equally, so in the common endpoint frames $P_1=\operatorname{diag}(R(-J),1)$, where $R(J)e_1=\cos J\,e_1+\sin J\,e_2$. Differentiating $\arccos(p/f)$ gives
-
-$$
-J=2\int_{-a}^0 f'(u)\Phi'(u)\,du=\pi/2-2\arccos(p/f(a)),\qquad
-\sin J=r^2/f(a)^2-1.
-$$
-
-Choose the unique depth satisfying $f(a)=100r/\sqrt{10001}$. The width decreases strictly on the positive half-band, and $r-f(1/100)>1/80000>r-100r/\sqrt{10001}$ by $1-\cos x\ge x^2/4$ for $0\le x\le1$. Thus $0<a<1/100$ and $J=\arcsin(1/10000)$. Starting at $A$, traverse $\Gamma_2$ and return along reversed $\Gamma_1$. The comparison is $H=P_1^{-1}P_2=\operatorname{diag}(R(+J),1)$. Prepare the unit width gradient $X=\nabla f/|\nabla f|=e_1$ and read along $e_2$. This gives $\langle e_2,HX\rangle=+1/10000$, while retracing either route gives zero. The physical past–future reflection $(u,\varphi)\mapsto(-u,\varphi)$ takes $A$ to $(a,0)$. In the natural frame there the angle is $-J$ and the gradient is $-e_1$, preserving the reading $+1/10000$ along $e_2$.
-
-**Reading this rotation at the 64 gate addresses.** Align $(e_1,e_2,e_3)$ at $A$ with the gate cube axes $(i,j,k)$ in order. Use the lift $\cos(J/2)+k\sin(J/2)$ of $H$ as the seed, with $1$ as the control. Write $d=\cos J,\ s=\sin J$. For every source and target pair of directed unit body diagonals $v=-u_b,\ w=u_a$, record $w\cdot Hv$ before erasing the labels. If the coordinatewise sign products agree in the first two coordinates, the cosine term contributes $\pm2d/3$. If they differ, the sine term contributes $\pm2s/3$. The third coordinate contributes $\pm1/3$. Thus each of the eight values $(\pm2d\pm1)/3,\ (\pm2s\pm1)/3$ occurs eight times. At the identity the scores $1,1/3,-1/3,-1$ have multiplicities $8,24,24,8$. [Anonymous turn spectrum](appendix-a-hopf-fiber-clocks.md#ou-anonymous-gate-turn-spectrum)
-
-Matching the two spectra in sorted order gives maximum entrywise difference $2s/3$, while the means of the largest eight differ by $2(1-d)/3$. With the same closed deterministic error bound for either seed, the complete cosine spectrum guarantees discrimination exactly when the per-entry radius is below $s/3=1/30000$. For a report of the mean alone the radius must be below $(1-d)/3$. At each threshold the midpoint of the two exact reports is compatible with both seeds. Fix an angular tolerance $\delta=1/10$ radian. Self-matches turn by at most $J$, and all other turns are at least $\arccos(1/3)-J$. Both seeds pass precisely the eight labels $u_a=-u_b$, giving exactly equal acceptance under any shared address distribution.
-
-For actual nontrivial zeros, the frozen theorem [@thm-ou-ch03-imported-rh] gives $\operatorname{Re}\rho=1/2$, supplying the classical RH input to the fixed-depth six-prime estimate. Fix the seed and tolerance before sampling positive zero ordinates through height $Z$ with analytic multiplicity. At depth one each fixed label has weight $(1+O(1/\log Z))/64$. This weight enters only the address sampling. The complete spectrum uses every address at a common seed, whereas a single zero selects one address. Executing these routes with native gates would also require endpoint preparations and gate instructions with spatial trajectories and timings for each leg. There is an exact obstruction in the original ambient coordinates. Here $e_2(A)=j$ and the $j$ component of $Hj$ is the irrational $\cos J=\sqrt{99999999}/10000$. Every finite word in the native bilateral gates maps $j$ to rational coordinates because its quaternion factors have half-integer entries. [Six-prime law for fixed gate words](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+Two routes with different numbers of turns can arrive together with the same elapsed proper time by choosing their speeds. The [clock calibration and tangent transport calculation](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration) constructs such paths. When both routes [stay on the waist sphere](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport), even their lengths can agree while a parallel pointer distinguishes their numbers of turns.
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit-transport}
 
@@ -861,96 +985,10 @@ Take three independent uniform endpoints on an arc of half-length $r$ as the ref
 
 For the distinguished-endpoint experiment, prepare the first two angles symmetrically and give the third a specific role. Let the reference angles be independent and uniform on $[-r,r]$, $0<r\le\pi/8$. Set $m=\sin(4r)/(4r)$, $U(t)=\sin(2t)/\sin(2r)$ and $V(t)=(m-\cos(4t))/(1-\cos(4r))$. The two densities $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ leave every pair law unchanged because $U$ and $V$ have zero mean. With $d_{ij}=2\kappa_{ij}-1$, the readout $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$ uses the three squared overlaps on the same triple. Its mean difference is $(256c/405)r^4+O(cr^6)$. A rotation of the whole arc preserves $H$. [Distinguished-endpoint law and finite-radius calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
 
-## Hopf phase and excess length of a Taiji subarc {#ou-taiji-subarc-holonomy-excess}
+<a id="ou-taiji-subarc-holonomy-excess"></a>[Hopf phase and excess length of a Taiji subarc](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
 
-`ARGUED` Use the fixed-axis Hopf connection on the unit $S^3$ and the [Taiji S-divider](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2). With chart $z=2u-1+2iw$, its upper half satisfies $|z|^2+\operatorname{Re}z=0$. Under inverse stereographic projection this is a small circle at colatitude $b=\pi/4$. In the Cayley calibration, classical RH [@thm-ou-ch03-imported-rh] supplies the unit chart scale through $|(\rho-1)/\rho|=1$.
+<a id="ou-taiji-planar-round-clock"></a>[Equal arrival with the planar and round clocks](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-planar-round-clock-details)
 
-More generally, let a small-circle arc have colatitude $0<b<\pi/2$ and half-longitude span $0<d<\pi/2$. Set $c=\cos b$, $s=\sin b$. Close the arc by the shorter great-circle return. Its plane through the sphere center gives $\tan b_g(\varphi)=\tan b\cos d/\cos\varphi$ at longitude $\varphi$. In the chart orientation, the Hopf curvature is half the unit solid-angle form. Traverse the loop clockwise, so the horizontal lift has positive phase $\Phi$. Measure path lengths in the round base of radius $r$, with $r=1/2$ for the unit $S^3$ submersion. Then
+<a id="ou-taiji-gate-planar-clock"></a>[Native gate words and the planar clock](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-planar-clock-details)
 
-$$
-\Phi=\arctan(c\tan d)-cd,\qquad
-\Delta=2r\bigl(sd-\arcsin(s\sin d)\bigr),
-$$
-
-where $\Delta$ is the small-circle length minus the return length. Integrating the curvature over the intervening strip gives $\Phi=\tfrac12\int_{-d}^d(\cos b_g-c)\,d\varphi$. Substituting $\sin\varphi$ evaluates the first integral term as $\arcsin(\sin d/\sqrt{1+\tan^2 b\cos^2d})=\arctan(c\tan d)$. The endpoint dot product is $1-2s^2\sin^2d$, giving the shorter return length $2r\arcsin(s\sin d)$.
-
-Set $A=\sqrt{1-s^2\sin^2 d}$. The derivative ratio is $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$. The derivative of $\cos d/A$ is $-c^2\sin d/A^3<0$. Since both measurements vanish at $d=0$ and $\Delta'>0$, the ratio $\Phi/\Delta$ is the $\Delta'$-weighted mean of this decreasing derivative ratio. It decreases strictly from $\tan b/r$ to $(\pi/2)(1-c)/(2r((\pi/2)s-b))$. Both measurements vanish cubically as $d$ tends to zero, with $\Phi=cs^2d^3/3+O(d^5)$ and $\Delta=rsc^2d^3/3+O(d^5)$.
-
-For the S-divider endpoints $(u,w)=(1/8,\sqrt3/8)$ and $(3/8,\sqrt3/8)$, the unit base directions have dot product $27/35$, so $\tan d=2\sqrt6/9$. The phase is $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$, between $0.0149430072310882017639$ and $0.0149430072310882017641$ radians by interval quadrature. Reversing traversal negates the phase. In the static product metric with the round base as space, at common positive speed $v<1$, the coordinate and proper time differences have magnitudes $\Delta/v$ and $\sqrt{1-v^2}\Delta/v$. These lengths use the round base metric. The planar zero-$\pi$ arclength clock needs a metric conversion for this comparison.
-
-### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock}
-
-`ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
-
-$$
-\frac{d\ell_B}{d\ell_P}=\frac{8r}{3-\cos\theta},
-\qquad \varphi(\theta)=2\arctan\!\left(\sqrt2\tan\frac{\theta}{2}\right),
-$$
-
-with $\varphi(\pi)=\pi$ by continuity. The multiplier decreases from $4r$ to $2r$. The unit $S^3$ submersion uses $r=1/2$. A constant round speed makes $\varphi$ linear in clock time. At a positive constant planar speed $v_P$ the round speed is $V(\theta)=8rv_P/(3-\cos\theta)$.
-
-Use the proper-time functional in the static product metric $-dt^2+g_B$, where $g_B$ is the round spatial metric and the speed of light is $1$. Let the small-circle traveller keep constant planar speed with round speed below $1$. Choose the shorter geodesic between the same endpoints and let its traveller arrive at the same coordinate time $T$ using constant round speed. Write $L_a,L_g$ for the two round lengths. The small-circle mean speed is $L_a/T$ and $L_g<L_a$. For $g(v)=\sqrt{1-v^2}$, concavity and strict decrease give
-
-$$
-\tau_a/T=\mathbb E g(V)\le g(L_a/T)<g(L_g/T)=\tau_g/T.
-$$
-
-For a symmetric planar interval $[\theta_0-\eta,\theta_0+\eta]$ inside the open arm put $\omega=4v_P$, $V_0=V(\theta_0)<1$ and $C=r\varphi'(\theta_0)^3/(6\sqrt2)$. Then $T=2\eta/\omega$ and $L_a-L_g=C\eta^3+O(\eta^5)$ by the subarc formula. Averaging uniformly in $\theta$ gives $\operatorname{Var}V=V'(\theta_0)^2\eta^2/3+O(\eta^4)$. Expand $g$ about the mean speed, using $g'=-v/\sqrt{1-v^2}$ and $g''=-(1-v^2)^{-3/2}$. The symmetric interval gives even averaged expansions, so for fixed $V_0<1$,
-
-$$
-\tau_g-\tau_a
-=\left(\frac{V_0C}{\sqrt{1-V_0^2}}
-+\frac{V'(\theta_0)^2}{3\omega(1-V_0^2)^{3/2}}\right)\eta^3+O(\eta^5).
-$$
-
-The first summand comes from the geodesic length saving. The second comes from the variation in round speed induced by the planar preparation.
-
-The two contributions also split at finite arc size. Set $\mu=L_a/T$, $v_g=L_g/T$, $\Delta=L_a-L_g$, $\sigma^2=\operatorname{Var}V$, and $m=\min V$, $M=\max V$. Then
-
-$$
-\tau_g-\tau_a=\Delta\,\frac{\mu+v_g}{g(\mu)+g(v_g)}+D,\qquad
-\frac{T\sigma^2}{2(1-m^2)^{3/2}}\le D\le\frac{T\sigma^2}{2(1-M^2)^{3/2}} .
-$$
-
-Here $D=T[g(\mu)-\mathbb E g(V)]$. Taylor's formula with integral remainder about $\mu$ bounds the concavity loss using the minimum and maximum of $-g''$ on $[m,M]$. On a finite interval $[\theta_a,\theta_b]$ the second moment follows from $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$. Both contributions are positive on the open arm.
-
-### Native gate words and the planar clock {#ou-taiji-gate-planar-clock}
-
-`ARGUED` Use the directed Hopf quotient $\pi_i(q)=qi\bar q$ and the 64 bilateral gates $H(q)=aq\bar b$, where the left and right spinors are independently chosen from the eight trigrams. For a fixed gate word the same form holds with the corresponding ordered products $a,b$. The output of the Hopf quotient is $\operatorname{Ad}_a(q\bar b i b\bar q)$. It is constant on each right fibre $qS^1_i$ exactly when $\bar b i b=\epsilon i$, $\epsilon=\pm1$. The descended map is $G(N)=\epsilon\operatorname{Ad}_a N$ and preserves round lengths. For the connection $A_i=\langle i,q^{-1}dq\rangle$ the word satisfies $H^*A_i=\epsilon A_i$. A transported horizontal loop has its phase multiplied by $\epsilon$ modulo $2\pi$. [Native bilateral gates, §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
-
-The eight trigram actions are the two nontrivial cosets of the diagonal subgroup $V_4$ in $A_4$. A right two-factor product lies in $V_4$ exactly when its cosets are different. Each of the four diagonal actions has eight ordered realizations. No single native gate descends to the fixed-axis quotient. Of 4096 ordered two-step words, 2048 descend, split equally between $\epsilon=+1$ and $\epsilon=-1$. [Same-fibre gate-depth experiment](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292753389)
-
-Let $P=-i$ be the pole at infinity of the unit planar chart, with $z=0$ lifted to $q=1$. From the stereographic metric, $d\ell_B=2r(1-P\cdot N)d\ell_P$. For a descended word the planar rate at corresponding path points is multiplied by $(1-P\cdot N)/(1-(G^{-1}P)\cdot N)$ away from the chart poles. The vectors on any open Taiji small-circle arc span $\mathbb R^3$. Their differences span the circle plane, which has nonzero offset. Hence preserving the planar rate on an open arc requires and suffices for $GP=P$. For each of the 32 ordered right products that descend, exactly two elements of $V_4$ give the requisite sign of $\operatorname{Ad}_a i$, each with eight ordered left realizations. There are $512$ ordered words satisfying both conditions.
-
-The transported pole $Q=G^{-1}P$ takes six signed coordinate values. Use the section $q=(1+jz)/\sqrt{1+|z|^2}$ and axes $(i,-j,k)$. At the two points $\tan(\theta_A/2)=2/3$ and $\tan(\theta_B/2)=1/2$, the directions are $(9,12,8)/17$ and $(2,2,1)/3$. In pole order $(+i,-i,-j,+j,+k,-k)$ the rate multipliers are
-
-$$
-u_A=(26/8,1,26/5,26/29,26/9,26/25),\qquad
-u_B=(5,1,5,1,5/2,5/4).
-$$
-
-One calibrated rate at $\theta_A$ separates the six poles by at least $1/25$. The six ratios at the two points have the same minimum gap and cancel a common positive gain. If the gain is unknown and bounded below by $g_0>0$, the raw speed pairs with signatures $u,v$ form half-rays. Their sup-norm distance is $g_0|u_1v_2-u_2v_1|/\min(u_1+u_2,v_1+v_2)$. To minimize over both gains, scale them down until one equals $g_0$. Fix that gain for the signature with the larger coordinate sum, then choose the other gain so the two coordinate errors are equal and opposite. With the smaller-sum gain fixed instead, the minimum is at both gains equal to $g_0$. The closest of the six pairs comes from $+j,-k$. Its distance is $117g_0/2750$, so the sharp radius for additive error in each raw speed is $117g_0/5500$. At equality their midpoint is ambiguous.
-
-For a fixed gate, tracking the target axis $i'=bi\bar b$ gives $\pi_{i'}(H(q))=\operatorname{Ad}_a\pi_i(q)$ and preserves the corresponding horizontal spaces. With time-dependent factors the comparison of connection readings includes $\langle\pi_i(q),a^{-1}\dot a\rangle-\langle i,b^{-1}\dot b\rangle$ from differentiating $aqb^{-1}$. A time-dependent transport comparison therefore needs the interpolating paths as well as the gate word.
-
-### One Taiji direction report and the descended gate action {#ou-taiji-gate-action-direction-inverse}
-
-`ARGUED` The two-step words descending through the fixed Hopf axis induce the 24 maps $G=\epsilon A$, with $\epsilon=\pm1$ and $A$ in the tetrahedral rotation group $A_4$. They are the three cyclic coordinate permutations followed by all choices of coordinate signs. The eight diagonal maps have 128 ordered realizations each, and the other sixteen maps have 64 each.
-
-Fix one probe point $N$ on the Taiji upper arm for all candidate poles before reading either the phase sign or the transport pole. The sign of the phase on a calibrated closed subarc gives $\epsilon$. The planar rate profile gives $Q=G^{-1}P$, where $P=-i$ is the chart pole. For each $(\epsilon,Q)$ two maps remain. Their quotient on the output is the half-turn about $P$, since the proper tetrahedral stabilizer of a signed coordinate direction has two elements. A directed report at a chosen point $N$ has candidate separation $2\sqrt{1-(Q\cdot N)^2}$. In axes $(i,-j,k)$ the unit Taiji upper arm has $N=(x,y,z)$ with $x+z=1$ and $y=\sqrt{2xz}$. Minimizing the largest coordinate magnitude gives $2/3$, for instance at $N=(2,2,1)/3$, the second rate probe above. The resulting sharp raw Euclidean error radius for the direction report is $\sqrt5/3$.
-
-With $Q$ alone given, the four candidates independently change the signs of the two transverse output coordinates. The worst-pole separation at $N$ is $2\min(x,y,z)$. The optimal radius is $1/2$, attained at $(1/2,1/\sqrt2,1/2)$. With just a directed report and no given clock data, the minimum separation among all 24 actions is
-
-$$
-\min\!\left(2\min(x,y,z),\sqrt{(x-y)^2+(y-z)^2+(z-x)^2}\right).
-$$
-
-The first entry comes from sign changes at the same permutation. Between distinct cyclic permutations, aligning the signs maximizes their dot product and gives the second entry. Set $a=\min(x,z)$. The first gap increases as $2a$, and the second decreases as $\sqrt{3-(1+\sqrt{2a(1-a)})^2}$. Their unique balance gives the optimal radius $a_*\approx0.282942$, where $a_*\in(0,1/2)$ solves
-
-$$
-a_*^4+2a_*^3+a_*^2-4a_*+1=0.
-$$
-
-All raw radii guarantee recovery for strict error bounds. A midpoint of closest candidates is ambiguous at equality. The reports recover the induced base map, whose ordered word realizations may have identical reports.
-
-Ignoring the overall sign of an image identifies $G$ and $-G$. The twelve quotient actions have the same sharp single-probe radius in the raw Euclidean sign quotient. For the same permutation, flipping one coordinate up to overall sign has distance twice the smaller of that coordinate magnitude and the norm of the other two. For different permutations the best absolute dot product is again the aligned sum. A signed nonzero phase resolves the last antipodal choice. An unknown positive image gain bounded below by $g_0$ multiplies the raw error radii by $g_0$, since two unit centers $u,v$ satisfy $\|gu-hv\|^2=(g-h)^2+2gh(1-u\cdot v)\ge g_0^2\|u-v\|^2$, with equality at $g=h=g_0$.
+<a id="ou-taiji-gate-action-direction-inverse"></a>[One Taiji direction report and the descended gate action](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-action-direction-inverse-details)

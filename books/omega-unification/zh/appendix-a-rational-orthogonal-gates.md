@@ -503,6 +503,30 @@ $$
 
 也可以逐点选择不同的原生门字。在参数区间的两个端点，一条腿长为零，两种次序相同。在内点，存在将 $Q_+$ 送到 $Q_-$ 的原生门字，当且仅当 $a+b,a,b,|a-b|$ 至少有一项等于 $\pi/4$。因此在 $0<L<\pi/4$ 时，任何内点都没有这样的门字。为得到这一判据，对 $q=(w,x,y,z)$ 取 $D(q)=wxyz\prod_{e,f,g=\pm1}(w+ex+fy+gz)$。这是二十四胞体十二个短根线性形式的乘积，原生群保持其值，反射 $z\mapsto-z$ 使其变号。它的零集是相应反射超平面的并。位于其中任一超平面上的点被该面的反射固定，再与 $z$ 反射复合，所得变换属于原生群，故 $D=0$ 也充分。在内点用 $\cos a\cos b$ 除 $Q_+$，得到 $(1,\tan a,\tan b,\tan a\tan b)$，其余八个因子恰给出上述角度条件。原生群包含 $-I$，因此同一判据也适用于这些单位旋子的投影射线。[逐点分类与单门见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321951865)
 
+### 原生换标架何时保留整数指令的可执行性？ {#ou-native-integer-right-instruction}
+
+`MODEL / ARGUED` 两次旋转的有序乘积可以在两个标架中代表同一原生轨道。整数右乘指令还要对所选状态格检验整除性。 [整数指令的严格语义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean) · [克利福德—霍普夫旋子与 64 个双侧门](https://github.com/the-omega-institute/trureturing-books/blob/fe477b6dbca9c1a21b181f6f07f4924aeff6aa29/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+整数四元数指令取分子 $C$ 和正分母 $M$。从状态 $p$ 出发，恰在 $pC/M$ 的四个坐标均为整数时有后继。取 $A=2+i$、$B=3+j$。两段的总半角为 $\pi/4$，按两种顺序得到 $P=AB=(6,3,2,1)$ 与 $Q=BA=(6,3,2,-1)$。原生门 $182$ 把 $P$ 送到 $Q$，门 $165$ 把 $Q$ 送回。施加指令 $(3-j)/10$ 时，$P$ 的后继是 $2+i$。从 $Q$ 算出的候选后继为 $(2,4/5,0,-3/5)$，$5Q$ 是允许该步的最小正整数倍。若通过门 $182$ 同时运输指令和状态格，分子变成 $3+i$，后继 $(3,3,1,-1)/2$ 属于运输后的格。包含整数状态且被全部原生标架保持的最小加法格是 Hurwitz 整环，其元素的坐标或全为整数，或全属于 $\mathbb Z+1/2$。[四元数指令与整除推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323298497) · [整数与原生门计算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/native-lattice-unwind.py)
+
+一般地，设 $A=m+ni$、$B=r+sj$，各参数为正整数且 $\gcd(r,s)=1$。令 $M=r^2+s^2$、$d=M/\gcd(M,2)$。由乘法得 $(BA)\bar B=(Mm,n(r^2-s^2),0,-2nrs)$。整除 $M$ 的奇素数不整除 $r$ 或 $s$。若 $r,s$ 都为奇数，$M$ 为奇数的两倍。因此逆指令在 $\ell BA$ 上可执行，恰当 $d$ 整除 $\ell n$。
+
+在上述任一整环取两个非零状态 $P,Q$。对每条带标签的有理右乘指令，二者的成败都相同，当且仅当 $Q=uP$，其中 $u$ 是该整环的单位。实际上只需测试两个右乘子 $P^{-1},Q^{-1}$。若答案一致，$QP^{-1}$ 及其逆元均在整环内。反过来，左乘单位保持整环且与每条右乘指令交换，故结论也适用于有限指令序列。整数格有八个这样的单位，Hurwitz 格有二十四个。这给出了几何观察角度变化后仍能执行相同运算的算术条件。[单位轨道证明与载体条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323298497)
+
+### 时钟能读出素数编码指令的哪些部分？ {#ou-prime-instruction-clock}
+
+`MODEL / CERT` 地址含有素数 $p$ 时令 $s_p=+1$，否则令 $s_p=-1$。从单位种子出发，跟踪原生门作用于整数格所得的加法格类，中间状态允许具有半整数坐标。在[三类状态格](ch03-s04-s16-individual-gate-word-frequencies.md#ou-first-return-to-integral-coordinates)中，增量为 $\delta=s_2s_3s_5-s_7s_{11}s_{13}\bmod 3$。对无平方因子地址 $N=\prod_{s_p=+1}p$，门作用将当前格类加上 $\delta$。
+
+六个素数位给状态格选出增量 $\delta\in\mathbb Z/3$。逆平方钟赋予解析重数为 $m$ 的正零点纵坐标 $\gamma$ 概率 $m A^2/\gamma^2$，其中 $A^{-2}=\sum_{\gamma>0}\gamma^{-2}$ 按重数求和。若 $\cos(\gamma\log p)\ge0$，就将 $p$ 纳入门址。三类增量的概率满足 $0.3361<p_0<0.3597$、$0.4464<p_1<0.4700$、$0.1939<p_2<0.2175$。这些区间使用书中的临界线输入、前 1,500 个正零点与剩余总概率的上界。逐拍独立抽取时，第二拍首次返回初始格的概率为 $2p_1p_2\in(0.1731,0.1942)$。固定同一抽中门址时，增量为零则第一拍首返，非零则第三拍首返。两种制度的平均首返时间分别为三拍与 $3-2p_0\in(2.2806,2.3278)$ 拍。[解码器、尾部估计与首返律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [三格类首返复算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/prime-lattice-machine.py)
+
+同一门址也可以成为实际指令的正分母 $m$。给定每个 $m$，在 $(\mathbb Z/m)^4$ 上独立于初态均匀抽取分子，所记录的分子标签是其完整的模 $m$ 剩余类。取 $P=(6,3,2,1)$、$Q=(6,3,2,-1)$。模五的 625 个四元数分子中，两态各自允许 25 个，交集只有零。若同时记录均匀分子的标签和执行成败，两种读数分布的总变差为 $48/625$。对这个均匀分子取平均后隐去其标签，四元数乘法矩阵的 Smith 标准形给出两态在每个分母下相同的成功概率。采用固定分子时，即使隐去其标签也可分辨两态。取 $m=5$，分子 $3-j$ 在 $P$ 上可执行，在 $Q$ 上失败。若保留六素数分母与分子标签，按逆平方钟取平均，两固定态的总变差落在 $(0.0047820,0.0065853)$。将固定正序与独立公平选序相比，该差异减半。[模指令精确计数与零点钟区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [模核与全谱复算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/raw-rule-spectrum.py)
+
+### 何时所有有限指令序列都有相同的观测律？ {#ou-six-prime-instruction-depth}
+
+`MODEL / ARGUED` 固定有限的分母序列，每个分母都是 $30030$ 的平方自由因子。逐拍在剩余分母之积的模数下独立均匀抽取整数四元数分子，隐藏其标签，把实际后继交给下一条指令。可见记录包括分母以及直至首次失败的成败序列。对非零状态 $X$，记四个坐标的最大公因数的 $p$ 进赋值为 $s_p$，平方范数为 $N(X)$，再令 $t_p=v_p(N(X))-2s_p$。两态在每个有限指令序列上的观测律相同，当且仅当六个门址素数处的 $(s_p,t_p)$ 都相同。例如 $1$ 与 $17$ 在这里具有同一观测律。前九个正零点已给出全部六个单素数分母，因此在门址可见时，逐拍独立抽取零点和在一轮中固定同一零点都给出上述分类。[完整分类、后继耦合及门址核算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323920918) · [六个单素数门址](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/six-prime-depth.py)
+
+重复一个素数就可达到最早辨别时刻。当 $s_p\ne s'_p$，需要 $1+\min(s_p,s'_p)$ 拍。当 $s_p=s'_p=s$、$t_p\ne t'_p$ 时，奇素数需要 $1+s+\min(t_p,t'_p)$ 拍，素数二需要 $1+s$ 拍。对发生差异的素数取最小值，即使允许混合门址也无法更早辨别。额外的随机数位如何传播，由整数恒等式给出。若 $XC=dQ$，把 $C$ 换成 $C+dkU$ 就得到后继 $Q+kXU$，把 $X$ 换成 $X+dkU$ 就得到后继 $Q+kUC$。两个变换都保持指令的可执行性。[四个严格 Omega 根与首辨深度证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323920918) · [严格四元数恒等式](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/OmegaHiddenLift.lean)
+
 ## 严格正权原生分布确实需要八次读数 {#ou-native-eight-counts-details}
 
 `MODEL / CERT` 固定带符号 Hurwitz 单位群 $H$、种子 $q=(2,5,10,20)/23$ 与全部 288 个带符号原生根 $F=HqH$。从 $F$ 上同一分布独立抽取 $X,Y$，保留带符号端点 $z=XY^{-1}$。在参考 $1,i,j,k$ 的每一处，对同一保留端点作 $K$ 次条件独立带符号试验，正读数的条件概率为 $(1+z_j)/2$。对于这个种子上的任意严格正权原生根分布，每个参考八次即可恢复带符号自相关。七次时，即便基本读数为同一个小正数，计数律也可能在两个不同的自相关上相同。

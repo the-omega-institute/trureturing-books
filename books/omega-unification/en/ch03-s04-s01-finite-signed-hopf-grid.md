@@ -229,3 +229,53 @@ For the lower bound retain only the four designated central atoms, each with its
 A fifth channel retains a strictly positive signal. Take the $12$ neighboring positive zeros on each side of every center. With the centers included, the overlapping lists give $77$ distinct terms. Keeping their full mixture weights gives a lower bound for the least eigenvalue. For the upper bound, take the monic quartic that vanishes at the four central phases and normalize its coefficient vector. The uncounted tail adds at most $5$ per unit of omitted mass. The `CERT` enclosure for this four-center preparation is $5.3254\times10^{-10}<\lambda_{\min}(G_5)<6.3861\times10^{-10}$ for the weakest mean-square signal attainable by a unit coefficient vector.
 
 `ARGUED` Strict positivity extends to any finite channel count $d$ and fixed delay $t\ne0$. The positive-zero phases $e^{it\gamma}$ are equidistributed on the circle and visit every open arc. The preparation gives each zero positive mass. A nonzero polynomial of finite degree has only finitely many roots on the circle, so its expected squared modulus is strictly positive. Equidistribution determines the support in this argument. The numerical bounds use the actual Poisson weights. [Ford and Zaharescu on equidistribution and discrepancy](https://arxiv.org/abs/math/0405459)
+
+## Recovering a gate action from phase samples {#ou-finite-hopf-phase-sample-identification}
+
+Keep the [four labeled axis-pair settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings), $(i,i),(j,j),(j,k),(i,j)$, fixed across the following phase samples.
+
+**What gate action can three constant-rate phases identify?** Start from a known spinor $q_*$ and use $q(t)=q_*\exp(it/2)$ for preparation about the fixed axis $i$. At each phase repeat these four labelled readings on the same unknown bilateral Hurwitz action. Here $t$ is the rotation angle. Every imbalance has the form $A+B\cos t+C\sin t$ because the right factor rotates the last two columns of $R_{q_*}$ about its first column. Three equally spaced phases $t_k=\phi+2\pi k/3$ recover this function with weights $(1+2\cos(t-t_k))/3$. The weights sum to one, at most one is negative, and each is at least $-1/3$, giving maximum error amplification $5/3$. For known common phase $\phi$, a four-reading imbalance gap $\Delta_*$ at $q_*$ gives a gap of at least $3\Delta_*/5$ across all twelve readings.
+
+**Why use equal phase intervals?** For three distinct sampling points $t_j$, the weights for interpolating an affine first harmonic are
+$$
+\ell_j(t)=
+\frac{\sin((t-t_k)/2)\sin((t-t_l)/2)}
+{\sin((t_j-t_k)/2)\sin((t_j-t_l)/2)},\qquad \{j,k,l\}=\{1,2,3\}.
+$$
+The product of sines has a constant term and first harmonics, and its values at the three nodes give the required interpolation. With separate bounded errors in the samples, the maximum amplification at $t$ is $\sum_j|\ell_j(t)|$. Take the largest consecutive circular gap $\Delta\ge2\pi/3$. Move its midpoint to zero so the endpoints are $\pm\Delta/2$. At the midpoint the third node has a negative weight of magnitude at least $\tan^2(\Delta/4)\ge1/3$. Its numerator has magnitude $\sin^2(\Delta/4)$, and the denominator is at most $\cos^2(\Delta/4)$. Since the weights sum to one, the maximum amplification is at least $5/3$. Unequal intervals force a strictly larger gap and hence a strictly larger lower bound. Equal spacing uniquely attains the minimum up to a common rotation. The optimum concerns interpolation error across all affine first harmonics.
+
+**How much does extra phase sampling reduce the worst error?** For $n\ge3$ distinct phases, suppose each sample of $f(t)=a+b\cos t+c\sin t$ has absolute error at most $\epsilon$. The sharp worst-phase prediction error is $\epsilon K$, where $K$ is the largest $\|f\|_\infty$ among first harmonics with all sample magnitudes at most one. At zero observed data, opposite extremizing signals are both feasible. For any observed data, the difference of two feasible signals has sample magnitudes at most $2\epsilon$, so predicting the midpoint of the feasible values at the requested phase attains the bound.
+
+Let $x$ and $y$ be the distances from a direction $\phi$ and its antipode to their nearest samples. A reading $a+r\cos(t-\phi)$ with $r\ge0$ has all samples in $[-1,1]$ precisely when $a+r\cos x\le1$ and $a-r\cos y\ge-1$. Maximizing $a+r$ gives
+
+$$
+K=\max_{\phi} F(x,y),\qquad F(x,y)=1+\frac{2(1-\cos x)}{\cos x+\cos y}.
+$$
+
+For an equally spaced design, put $L=\pi/n$. With even $n$, the two distances agree, so the maximum is $F(L,L)=\sec L$. With odd $n$ they satisfy $x+y=L$, and $F(x,L-x)$ increases with $x$, reaching $F(L,0)=1+2\tan^2(L/2)$. The derivative has positive sign for $x>0$ because $\cot(x/2)>\tan((L-x)/2)$.
+
+To compare arbitrary designs take the midpoint of a largest gap $2x$, so $x\ge L$. For odd $n$, $F(x,0)$ is a lower bound and is strictly larger than $F(L,0)$ if $x>L$. For even $n$, set $y_0=\max(0,\pi-(n-1)x)$. Number the nodes from $t_0=0$ to $t_1=2x$ and onward around the circle. When $y_0>0$, the antipode $\pi+x$ lies between $t_{n/2}\le nx$ and $t_{n/2+1}\ge 2\pi-(n-2)x$, so $y\ge y_0$. For $L\le x\le\pi/(n-1)$, $F(x,\pi-(n-1)x)$ is strictly increasing because
+
+$$
+\cot(x/2)\ge\sqrt3>4(\sqrt2-1)\ge(n-1)\tan(y_0/2).
+$$
+
+The last inequality follows from convexity of $\tan$ on $[0,\pi/8]$. For larger $x$, the increasing bound $F(x,0)$ takes over. Hence equal spacing uniquely minimizes the gain, up to common rotation, for each $n$. Here the error is for predicting an individual phase of the affine first harmonic.
+
+For unknown common phase, let $x=R_{q_*}i$ and suppose its three absolute coordinates are positive and distinct. The four settings cover all three columns. Sample means identify the constant column and hence the right cyclic permutation. The magnitude of any constant reading then identifies the left cyclic permutation. Matching records require equal harmonic coefficients after applying the relative left and right signs, so the phase difference is $0$ or $\pi$ modulo $2\pi$. The four pairs determine the corresponding axis signs uniquely. At difference $\pi$, the right factor changes from $B$ to $Bi$, since $q(t+\pi)=q(t)i$. The readings identify the gate and phase up to this equivalence.
+
+Put $\mu=\min_r|x_r|$, $\eta=\min_{r\ne s}\bigl||x_r|-|x_s|\bigr|$, and $m=\sqrt{1-\max_r|x_r|^2}$. The imbalance gap between distinct gate classes is at least $\min(\mu,\eta,\sqrt{3/2}\,m)$ even when the two candidates have different offsets. When the constant columns or left cyclic permutations differ, sample means give the first two bounds, respectively. When both agree and the constant signs agree, distinct classes require both a positive and a negative relative sign among the oscillating readings. One amplitude difference is then at least $\sqrt2\,m$, and one of the three samples reads at least $\sqrt3/2$ of that amplitude. A mismatched constant sign separates the sample means by at least $2\mu$. This positive gap concerns the finite gate classes. The common phase itself varies continuously.
+
+Take $q_*=(2,-13,-5,-2)/\sqrt{202}$, whose three absolute constant coordinates are $(144,122,72)/202$. In the ideal model, a per-reading memory-fraction error below $11/404$ identifies the gate class. To prepare on $D_4$, round the ideal input at scale $N>1$. When the nearest integers have odd total, move the coordinate with the largest rounding error to the nearest integer of opposite parity. If the largest error is $d\le1/2$, the squared Euclidean error is at most $4d^2+1-2d\le1$. Normalization then changes a memory fraction by at most $1/N$.
+
+**How can we recover the gate class with unknown common phase?** Choose one representative of each of the $72$ gate classes. Its twelve ideal memory fractions have the form $a_\ell+b_\ell\cos\phi+c_\ell\sin\phi$. For measured fractions $m_\ell$ and total per-reading error bound $\epsilon$, seek $(x,y)$ on the unit circle satisfying the closed inequalities
+$$
+m_\ell-\epsilon\le a_\ell+b_\ell x+c_\ell y\le m_\ell+\epsilon.
+$$
+Check the constant inequalities, then test $(1,0)$ and all intersections of the remaining boundary lines with the unit circle. There are at most $49$ points per candidate. If the feasible set is nonempty and omits $(1,0)$, it has a boundary point on the circle, where a nonconstant inequality is tight. The enumeration therefore includes tangencies and isolated solutions. Integer calibration and exact thirds of a phase give coefficients in $\mathbb Q(\sqrt3)$. Rational readings and error bounds allow exact sign comparisons in a quadratic extension of this field for each intersection. With total error below a quarter of the imbalance gap between classes, exactly one class passes.
+
+Retain the same actual ordinate $\gamma$ and prescribe the phase law $t=\phi+\gamma s$. For $\widehat\gamma>0$, use delays $s_k=2\pi k/(3\widehat\gamma)$ for $k=0,1,2$. An estimate with $|\gamma-\widehat\gamma|\le d_\gamma$ perturbs a memory fraction by at most $2\pi d_\gamma/(3\widehat\gamma)$. The midpoint of the [zero interval in the appendix](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-smoothed-formula) permits $d_\gamma\le10^{-13}$. Scale $N=64$ and instrument error $1/128$ stay below $11/404$ with this timing error included. Physical application requires repeatable preparations, transport and observations realizing the specified model.
+
+One native right trigram always cycles the unoriented coordinate axes. On the preparation side, two opposite cycles restore the fixed-axis clock equivalence, which holds for exactly half the ordered double gates. A general ternary transport has a latitude of possible outputs under one axis, and a relative-rotation probe can resolve that ambiguity. [Double-gate clock equivalence and Hopf transport](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)
+
+Read two fixed bilateral gates in a common oriented frame. If the shorter arc between the preparation phases is strictly less than a half-turn, the two readings recover the weights of the two nonzero residue classes modulo three. When the starting phases of the two rounds are only approximately shared, the allowed preparation angles determine the error gain. [Directed weight readings with two native gates](ch03-s04-s04-prime-frequency-clock-filters.md#ou-two-gate-directed-weight-readout)
