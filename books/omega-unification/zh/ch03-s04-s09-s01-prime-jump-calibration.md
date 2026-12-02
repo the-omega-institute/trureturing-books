@@ -781,6 +781,16 @@ $$
 $$
 例如取 $t=4L/3$ 和 $g=1/20$。若已将 $d$ 的上界测为 $0.001$，则一腿至多 $0.70$、另一腿至少 $0.80$ 的概率小于 $0.044$。若在同一个误差保证下两个校准素数项的绝对误差均至多为 $\epsilon$，可用读得的归一化差加 $2\epsilon/J$ 作为 $d$ 的上界。
 
+<a id="jump-native-clock-cubic-equality"></a>
+
+**能否在第一个素数跃点以前检验每一拍的两腿是否同速？** `MODEL` 在[单门与双门的计时实验](#jump-native-two-gate-clock-coupling)中，两腿速率 $X_1,X_2\in[0,1]$ 均与单门速率 $X$ 同分布，允许任意配对。令 $S=(X_1+X_2)/2$。采用未归一化宽度一全谱 $Y$，两腿共用同一独立零点，比较单门减双门的曲线 $\mathbb E[Y(tX)-Y(tS)]$。由[素数前的对数展开](#jump-clock-law-local-logarithm)，$t\log t$ 项系数为零，因为 $\mathbb EX=\mathbb ES$。记 $t^3\log t$ 的系数为 $C$，则
+$$
+32C=\mathbb E\big[(X_1+X_2)(X_1-X_2)^2\big].
+$$
+这是因为 $12C=\mathbb EX^3-\mathbb ES^3$，而两数立方的均值减去均值的立方恰为 $3(x+y)(x-y)^2/8$。
+
+`ARGUED` 因此 $C\ge0$，且 $C=0$ 当且仅当两腿几乎处处同速。$X_1+X_2\ge|X_1-X_2|$ 还给出 $\mathbb E|X_1-X_2|\le(32C)^{1/3}$。等概率取 $(d,0)$ 或 $(0,d)$ 即取等，任意 $0<d\le1$ 均可。若两腿速率都至少为 $\eta>0$，则均方根钟率差至多为 $\sqrt{16C/\eta}$。例如用 $3/5,4/5$ 的等权边缘，错配率为 $r$ 时 $C=7r/4000$。这些界使用已取得的对数系数；由有限延迟数据提取它还需[六点差分的读数误差界](#jump-six-delay-third-clock-moment)。
+
 ## C.9.7.8 从素数幂读数恢复路径时，反演在哪个权重下稳定？ {#jump-mangoldt-probe-stability}
 
 `ARGUED` 前述消去探针的论证给出精确读数的唯一性。有噪声时还需要知道除以探针乘子会把误差放大多少。对 $\beta>1$ 保留原始权重 $\mu_\beta$，其傅里叶乘子是 $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$。全频段上最小的乘子模为

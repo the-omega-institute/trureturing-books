@@ -783,6 +783,16 @@ $$
 $$
 For example, let $t=4L/3$ and $g=1/20$. An upper bound of $0.001$ on $d$ then puts the probability of one rate at most $0.70$ and the other at least $0.80$ below $0.044$. If both calibrated prime contributions simultaneously have absolute errors at most $\epsilon$, the observed normalized difference plus $2\epsilon/J$ is an upper bound on $d$.
 
+<a id="jump-native-clock-cubic-equality"></a>
+
+**Can the trace test whether both legs ran at the same rate before reaching the first prime kink?** `MODEL` In the [single- and double-gate clock experiment](#jump-native-two-gate-clock-coupling), let $X_1,X_2\in[0,1]$ have the same law as the single-gate rate $X$, with arbitrary coupling. Write $S=(X_1+X_2)/2$. Use the unnormalized width-one trace $Y$, with one independent zero shared by both legs. Compare the single-gate and two-step traces through $\mathbb E[Y(tX)-Y(tS)]$. In the [pre-prime logarithmic expansion](#jump-clock-law-local-logarithm), the coefficient of $t\log t$ vanishes because $\mathbb EX=\mathbb ES$. If $C$ denotes the coefficient of $t^3\log t$, then
+$$
+32C=\mathbb E\big[(X_1+X_2)(X_1-X_2)^2\big].
+$$
+Indeed $12C=\mathbb EX^3-\mathbb ES^3$, and the average of two cubes minus the cube of their average is $3(x+y)(x-y)^2/8$.
+
+`ARGUED` Thus $C\ge0$, and $C=0$ precisely when the two leg rates agree almost surely. Since $X_1+X_2\ge|X_1-X_2|$, the mean absolute rate discrepancy satisfies $\mathbb E|X_1-X_2|\le(32C)^{1/3}$. Assigning equal probability to $(d,0)$ and $(0,d)$ attains equality for every $0<d\le1$. If both rates are at least $\eta>0$, the root-mean-square discrepancy is at most $\sqrt{16C/\eta}$. For equal marginal weights at $3/5,4/5$ and mismatch probability $r$, one gets $C=7r/4000$. These bounds start with a recovered logarithmic coefficient. Its extraction from finite delay readings requires a [six-point error estimate](#jump-six-delay-third-clock-moment).
+
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
