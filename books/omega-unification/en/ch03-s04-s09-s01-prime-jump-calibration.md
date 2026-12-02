@@ -857,6 +857,16 @@ For the first inequality apply Cauchy–Schwarz to $\mathbf1_{[0,a]}-a$ and $v-S
 
 Allow an error $|\delta|\le\eta$ in the realized gain-delay product, tracked by the reference arm. The phase error is at most $d\eta$. If $d\eta\le\pi$, the misclassification probability on each trial is at most $\sin^2(d\eta/2)$. For the rational pair above and $\eta=0.1$, this is below $10^{-4}$. Suppose the port records zero events in $300$ independent, identically prepared trials. Using the zero-count probability $(1-p)^{300}$ gives a one-sided $95\%$ confidence upper limit on the switch fraction of $1-0.05^{1/300}+10^{-4}<0.01004$. The experiment selects the same ordinate pair so that this gain calibration applies to every record.
 
+<a id="jump-clock-parity-without-reference"></a>
+
+**Which two-rate clocks admit a deterministic switch reading when the ordinate sign is unrecorded and the reference cannot track it?** `MODEL` The equal-duration legs have known possible rates $0\le x<y\le1$. Each record keeps one ordinate, with equally probable signs. Write $d=y-x$ and $\theta=gt>0$, where $g$ is the selected height. A balanced recombiner with no sign tag gives cosine readout $\cos(\theta z)$ at rate $z$. An additional common instrument phase $\beta$ multiplies this reading by $\cos\beta$ after averaging over signs. Require both matched records ($z=x,y$) to reach one port with certainty and switched records ($z=(x+y)/2$) to reach the other. [Equal-duration experiment](#jump-native-two-gate-clock-coupling)
+
+`ARGUED` Set the instrument phase to zero. Both endpoints require $\theta x=\pi a,\ \theta y=\pi b$ for integers $a,b$ of the same parity. The midpoint reaches the other port precisely when $b-a=2k$ with $k$ a positive odd integer. The permitted settings are therefore exactly
+$$
+\theta=\frac{2\pi k}{d},\qquad k\ {\rm odd},\qquad 2k\,\frac{x}{d}\in\mathbb Z .
+$$
+If $x/d=p/q$ in lowest terms, the divisibility condition is $q\mid 2k$. An odd solution exists precisely when $4\nmid q$, in which case the smallest $k$ is $q/\gcd(q,2)$. An irrational ratio never attains a deterministic reading at any finite setting. For $x=3/5,y=4/5$ the ratio is $3$ and $\theta=10\pi$ suffices. For $x=1/10,y=1/2$, the ratio is $1/4$. Every candidate setting with odd $k$ makes all three cosines zero, giving equal probabilities at both ports. A reference arm that physically accumulates phase $\pm\theta x$ from the same signed ordinate reads $\cos[\theta(z-x)]$, restoring discrimination at $k=1$ for every two-rate pair. The condition therefore specifies which phase reference an observer needs for this readout.
+
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
