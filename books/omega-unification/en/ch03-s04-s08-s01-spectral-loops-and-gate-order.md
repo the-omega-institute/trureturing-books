@@ -250,7 +250,7 @@ $$
 
 Zero, one and two returns score $0,-1/6,1$, respectively. The conditional mean is exactly the indicator that this side agrees. Multiplying the scores gives $Y=W_LW_R$, whose population mean is the probability of equal projective rotations. An individual trial can have a negative score. For $n$ independent identically distributed trials the range is $[-1/6,1]$. Thus $n\ge49\log(2/\delta)/(72\epsilon^2)$ suffices for the sample mean to be within $\epsilon$ of the truth with probability at least $1-\delta$.
 
-Three ordinary queries per trial cannot identify this population parameter in general if access order is selected classically. Fix the right side to identity. Use the [uniform distributions $C,T$](#mirror-native-indistinguishable-redraw-populations), drawing each slot independently conditional on its assigned type. One population chooses $(C,C)$ or $(T,T)$ with equal probability. The other equally chooses $(C,T)$ or $(T,C)$. Their joint law difference is $(C-T)\otimes(C-T)/2$. On every classical branch with at most three calls, at least one slot occurs at most once. Its one-use mean channel agrees for $C$ and $T$, so that branch has zero probability difference. Adaptive classical slot choices preserve this equality after summing the unnormalized branch probabilities. The equality rates are $(1/4+1/8)/2=3/16$ and zero. Four calls suffice for an unbiased estimate, whereas a cap of three calls on every trial prevents universal identification even with arbitrarily many independent trials.
+Three ordinary queries per trial cannot identify this population parameter in general if access order is selected classically. Fix the right side to identity. Use the [uniform distributions $C,T$](#mirror-native-indistinguishable-redraw-populations), and, given both slot types, draw the left rotors independently from their respective classes. One population chooses $(C,C)$ or $(T,T)$ with equal probability. The other equally chooses $(C,T)$ or $(T,C)$. Their joint law difference is $(C-T)\otimes(C-T)/2$. On every classical branch with at most three calls, at least one slot occurs at most once. Its one-use mean channel agrees for $C$ and $T$, so that branch has zero probability difference. Adaptive classical slot choices preserve this equality after summing the unnormalized branch probabilities. The equality rates are $(1/4+1/8)/2=3/16$ and zero. Four calls suffice for an unbiased estimate, whereas a cap of three calls on every trial prevents universal identification even with arbitrarily many independent trials.
 
 <a id="ou-native-identical-short-state-arcs"></a>
 
@@ -585,3 +585,120 @@ $$
 \exp\!\left(-\frac{2N(32a)^2}{(384+3072+7680)^2}\right)=\exp(-Na^2/60552).
 $$
 Completing every scheduled call takes $106m$ unknown-gate invocations. The allocation optimizes this bounded-range guarantee for a fixed number of preparations.
+
+<a id="mirror-three-axis-parallel-success"></a>
+
+**Can entangling the three parallel inputs reproduce the serial advantage?** `MODEL` Use the same three [labeled gates and equal priors](#mirror-three-axis-adaptive-success). Prepare all three inputs jointly with an arbitrary reference before calling the gates. Make one joint measurement on the outputs and reference. `CERT` The optimum is $101/192$. It exceeds the independent-pair optimum $31/60$ by $3/320$. Feeding the output of one gate into the next already achieves $17/32$, a further $1/192$ above the optimum of every parallel preparation.
+
+`ARGUED` Group the output qubits before the input qubits in the Choi contrast $\Delta$. Let $P_s=\frac16\sum_{\pi\in S_3}U_\pi$ project onto the symmetric subspace of the inputs, and put $P_m=I-P_s$, of rank four. A parallel decision effect satisfies $0\preceq E\preceq I_{\rm out}\otimes\rho$ for an input density matrix $\rho$ in the tester convention. Its click difference is at most $\operatorname{Tr}[(I_{\rm out}\otimes\rho)\Delta_+]$, with
+$$
+\operatorname{Tr}_{\rm out}\Delta_+=\frac{7}{480}P_s+\frac5{96}P_m.
+$$
+Hence the largest possible gap is at most $5/96$. Prepare a purification of $P_m/4$. Before division by four, the compressed contrast $(I_{\rm out}\otimes P_m)\Delta(I_{\rm out}\otimes P_m)$ has positive eigenvalues $1/240,1/36,1/12$ of multiplicities $10,3,1$. Their sum after division by four is $5/96$, attained by projecting onto the positive eigenspace. Equal priors convert this gap to $(1+5/96)/2=101/192$.
+
+For rational replay, the distinct eigenvalues of $\Delta$ are $S=\{-1/24,-1/420,0,1/120,1/30,1/12\}$. For each $a\in S$, apply $\prod_{b\in S\setminus\{a\}}(\Delta-bI)/(a-b)$ to the identity. Summing these projectors with weights $\max(a,0)$ yields $\Delta_+$ and its displayed partial trace. For the compressed matrix the two remaining eigenvalues are $-5/144$ and $0$, with multiplicities $6$ and $44$. The same interpolation computes each multiplicity by a trace. [Exact Choi matrix construction](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py)
+
+<a id="mirror-three-axis-two-stages"></a>
+
+**With one opportunity to act between calls, should the parallel pair go first or last?** `MODEL` In the [three-axis experiment](#mirror-three-axis-adaptive-success), allot the three ordinary gate calls to two time stages. Gates in the same stage take separate inputs prepared before either output is available. Across the two stages, the experimenter can store quantum information and apply an arbitrary instrument. The shared random frame and the independent rotation senses have the same distributions in both schedules.
+
+`CERT` Outward rounding of rational certificates gives the following single-trial success intervals for equal priors.
+
+| Gates in the first stage | Gates in the second stage | Optimal success probability |
+| --- | --- | --- |
+| 2 | 1 | $[0.5365818493,\ 0.5365819181]$ |
+| 1 | 2 | $[0.5336671926,\ 0.5336672511]$ |
+
+The two-first schedule wins by more than $0.00291459$. It attains the general [three-stage upper bound](#mirror-three-axis-adaptive-success) to within $8\times10^{-8}$. The enclosures leave exact equality of the two-first and unrestricted three-stage optima open.
+
+`ARGUED` Group the qubits in each stage into one input register and one output register. Their dimensions $(d_1,d_2)$ are $(4,2)$ or $(2,4)$ in temporal order. In the order $Y_2X_2Y_1X_1$, the decision effects and auxiliary operators satisfy $E+F=I_{Y_2}\otimes S$, $\operatorname{Tr}_{X_2}S=I_{Y_1}\otimes R$, $\operatorname{Tr}R=1$. An upper witness takes $U\succeq0,\ U\succeq\Delta$, $\operatorname{Tr}_{Y_2}U\preceq I_{X_2}\otimes V$, and $\operatorname{Tr}_{Y_1}V\preceq uI_{X_1}$. Only the register grouping changes. From the book repository run `python3 books/omega-unification/replay/three-axis-two-stage-certificate.py` to verify both feasible tests and both upper bounds by integer elimination. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-certificate.py) · [Integer witnesses](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-witness.json)
+
+<a id="mirror-serial-bell-three-prime-readings"></a>
+
+**Can finite-delay measurements separate an upward, downward and absent jump?** `CERT` In the full-spectrum serial Bell experiment take $s_n=(\log n)/2$ for $n=2,4,6$ and $h=0.001$. At each center use the two path preparations to estimate $\Delta$ at $s_n-h,s_n,s_n+h$. Let
+$$
+ Q_n=\frac{\Delta(s_n+h)-2\Delta(s_n)+\Delta(s_n-h)}h .
+$$
+With calibrated delays and absolute error at most $10^{-5}$ in each of the six probability estimates per center, the observed values satisfy $Q_2>0.2$, $Q_4<-0.2$, and $|Q_6|<0.2$. [Prime-power slope classification](#mirror-serial-bell-prime-aliases)
+
+For the error bound all harmonic arguments $k(s_n\pm h)$, $1\le k\le3$, lie between $0.34$ and $2.70$. The only prime powers whose logarithms meet one of the corresponding intervals occur exactly at the centers. For $n=2$ only $k=2$ meets $2$, for $n=4$ the three harmonics meet $2,4,8$, and for $n=6$ none meets a prime power. Away from these atoms the width-one explicit formula and $0.0458<Z<0.04614$ give
+$$
+ |M''|\le1+\frac{2\cosh(1.35)+(1-e^{-0.68})^{-1}}{0.0458}<140 .
+$$
+Consequently $|\Delta''|<(15+6\cdot4+9)140/216<32$ on both open sides. Integrating the two one-sided Taylor remainders gives $|Q_n-J(s_n)|<32h$ before measurement error. The six probability errors add at most $8\cdot10^{-5}/h=0.08$. The exact jump classification gives $J(s_2)>0.590$, $J(s_4)<-0.394$ and $J(s_6)=0$, which proves the three measurement thresholds. [Local explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Normalization bounds](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
+
+<a id="mirror-native-parallel-angle-comparator"></a>
+
+**Can an observer identify a change in the order of two short arcs when their relative rotation is small?** `MODEL` Use two fixed one-spin channels $U,V$ in parallel, $N$ times each. They either implement the same projective rotation or have calibrated $|\operatorname{tr}(U^\dagger V)|/2=\cos\theta$, where $0<\theta\le\pi/2$ is half the relative spatial rotation angle. The axis is unknown. Preparation may entangle the two sets of inputs, and a joint measurement reads the outputs.
+
+`ARGUED` Select a spin-$j$ representation within each group of $N$ spins and prepare the normalized singlet between these representations. The amplitude to return to that singlet is the normalized trace of the relative rotation,
+$$
+f_{2j}(\theta)=\frac{\sin((2j+1)\theta)}{(2j+1)\sin\theta}.
+$$
+Common rotations preserve the singlet and its one-sided marginal is $I/(2j+1)$. The formula uses the positive-trace representative. Changing the lift multiplies all the amplitudes at fixed $N$ by a common sign. Put $N=\lceil\pi/\theta\rceil-1$. If $(N+1)\theta=\pi$, the highest-spin singlet alone makes the two possibilities orthogonal. Otherwise $N\ge2$ and $f_N<0<f_{N-2}$. Coherently combine the spin-$N/2$ and spin-$(N-2)/2$ singlets, assigning the former probability weight $f_{N-2}/(f_{N-2}-f_N)$. Both subspaces are invariant. The relative-rotation amplitudes cancel in a projection back onto this preparation. Return is certain for equal gates and impossible at the specified angle.
+
+This is the minimum per-slot count for a universal parallel comparator over all axes. Hold one slot at identity and use the other $k$ times, purifying the input and any references. Perfect discrimination requires zero overlap with the identity output at every alternative axis. Averaging the axis makes the overlap a convex combination of $f_k,f_{k-2},\ldots$, with the input probabilities of the spin sectors as weights. Each term is strictly positive if $(k+1)\theta<\pi$. Interchanging slots gives the same lower bound on the other side. For instance, two arcs of spatial angle $\pi/3$ about perpendicular axes give $\cos\theta=7/8$ when their orders are compared. The universal protocol uses six calls per slot with highest-spin weight $6832/10095$.
+
+For axes at angle $\beta$ and small equal leg angles $t$, reversing the order gives $\theta=2\arcsin(\sin^2(t/2)|\sin\beta|)$. At fixed $|\sin\beta|>0$ this yields $N\sim2\pi/(t^2|\sin\beta|)$. On independently prepared Choi states of the forward and tested words, the probability of a swap-test flag for reversal is only $\sin^2\theta/2\sim t^4\sin^2\beta/8$. The comparison assumes the same word is available throughout a block of calls.
+
+<a id="mirror-singlet-fejer-harmonic-difference"></a>
+
+**Which single spectral harmonic can adjacent singlet spin orders recover at the same delay?** `MODEL` Compare identity with $q_\gamma=\cos(s\gamma/2)+i\sin(s\gamma/2)$. In each trial reuse one draw of the signed Poisson ordinate $\gamma$ for all $N$ calls on that side. Prepare and test the singlet between the two spin-$N/2$ representations. Write $P_N(s)$ for its averaged return and $M(t)=\mathbb E\cos(t\gamma)$. The relative diagonal phases in this representation are $e^{i(N/2-j)s\gamma}$, $0\le j\le N$. Squaring the modulus of their normalized sum and counting pairs with index difference $k$ gives the Fejér weights
+$$
+ A_N=(N+1)^2P_N=(N+1)+2\sum_{k=1}^N(N+1-k)M(ks).
+$$
+Set $P_0=A_0=1$, $A_{-1}=0$. For every $N\ge1$, second differencing the triangular weights gives $2M(Ns)=A_N-2A_{N-1}+A_{N-2}$. The same identity holds for a truncated catalogue normalized to total probability one. [Spin-singlet return amplitude](#mirror-native-parallel-angle-comparator)
+
+`ARGUED` If each measured probability has additive error of magnitude at most $\varepsilon$, the largest error in this reconstruction is $C_N\varepsilon$, where $C_1=2$, $C_2=17/2$ and $C_N=2N^2+1$ for $N\ge3$. These constants are the sums of the absolute coefficients of the measured probabilities. The zero-call reading is exact. No further finite collection of same-delay orders improves the coefficient sum of an affine identity valid for the full Poisson law at every delay. Indeed $1,M(s),\ldots,M(Ks)$ are linearly independent as functions on positive delays. The highest nonconstant harmonic is the only one with a slope jump at $(\log2)/K$. Descending through the remaining orders forces each coefficient to vanish in a zero relation. The triangular formula then makes each order's coefficient in the recovery unique, with the constant term fixed by $P_0$. [Full-spectrum slope jumps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+<a id="mirror-singlet-positive-law-minimax"></a>
+
+**Can positivity of an unknown phase law or nonlinear processing improve the same-delay error bound?** `ARGUED` At one fixed nonzero delay let the common phase have any even probability law on the circle. Suppose every singlet order can be read, with a separate absolute error at most $\varepsilon$ per return probability. For $N\ge3$ and $0<\varepsilon\le1/[4(3N^2+2)]$, the smallest worst-case error in estimating its $N$th cosine moment is exactly $(2N^2+1)\varepsilon$, also among nonlinear estimators. The upper bound follows from the [three adjacent orders](#mirror-singlet-fejer-harmonic-difference).
+
+To exhibit the ambiguity, start from the uniform phase law, with returns $1/(j+1)$. Set $d_N=d_{N-2}=\varepsilon$, $d_{N-1}=-\varepsilon$, and all other $d_j=0$. Put $D_j=(j+1)^2d_j$ and $b_k=(D_k-2D_{k-1}+D_{k-2})/2$ for $k\ge1$, extending $D_j$ by zero to negative indices. Only $k\le N+2$ can contribute. The two even densities
+$$
+ \frac{1\pm2\sum_{k=1}^{N+2}b_k\cos(k\theta)}{2\pi}
+$$
+are normalized and nonnegative since $2\sum_k|b_k|\le4\varepsilon(3N^2+2)\le1$. Cosine orthogonality gives their moments $\pm b_k$. Summing the second differences against the triangular weights recovers $D_j$, so their return probabilities differ from the uniform law by exactly $\pm d_j$ at every order. The uniform readings fit both, whereas their $N$th moments are $\pm(2N^2+1)\varepsilon$. This lower bound concerns uncertainty over arbitrary even phase laws. For a specified zero catalogue its moment can also be calculated from its weights.
+
+<a id="mirror-singlet-fejer-prime-scaling"></a>
+
+**What happens to the prime-power corners when the per-call delay shrinks as the spin order grows?** `ARGUED` First keep the order $N\ge1$ fixed. Use the [@thm-ou-ch03-imported-rh] and the centered width-one signed spectrum $M=F_1$, with total pair weight $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ counted with multiplicity. The right-minus-left slope jump of the singlet return at $s=(a/b)\log p$, with $p$ prime and $a,b$ coprime positive integers, is
+$$
+ J_N(s)=\frac{2b\log p}{(N+1)^2Z}
+ \sum_{\ell=1}^{\lfloor N/b\rfloor}\ell(N+1-b\ell)p^{-a\ell/2}.
+$$
+Indeed only harmonic orders $k=b\ell$ meet prime powers there. Every term is positive and this list exhausts the positive-delay jumps. The first is at $s=(\log2)/N$ with height $2N\log2/((N+1)^2 Z\sqrt2)$. [Singlet spectral weights](#mirror-singlet-fejer-harmonic-difference) · [Full-spectrum prime jumps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+Now hold $x=(N+1)s>0$ fixed as $N$ grows. Continuity of $M$ lets the normalized Fejér weights converge as a Riemann sum, giving
+$$
+ H(x)=\lim_{N\to\infty}P_N(x/(N+1))
+ =2\int_0^1(1-u)M(xu)\,du
+ =\frac{2}{x^2}\int_0^x(x-t)M(t)\,dt.
+$$
+Thus $(x^2H)''=2M$ and $H$ has two continuous derivatives on positive delays. At $x=\log n$ for a prime power $n$, the one-sided third derivatives of $H$ differ by $2\Lambda(n)/(Z\sqrt n\,(\log n)^2)$, right minus left. This follows by differentiating $x^2H$ on each open side and using continuity of the lower derivatives. The finite-order first corner occurs at $x=(1+1/N)\log2$ and its first-derivative jump in the $x$ coordinate is $2N\log2/((N+1)^3 Z\sqrt2)$. The limiting third-derivative reading follows from the integrated formula. For a finite zero catalogue the same integral is smooth on $x>0$.
+
+<a id="mirror-native-third-turn-order-reference"></a>
+
+**When does the endpoint reveal that two native gates were concatenated in reverse order?** `MODEL` Choose two distinct body-diagonal lines on one hand and a third-turn about each. Denote the unit rotors by $A,B$ and compare the algebraic products $AB,BA$ on this one-qubit factor. Applying $B$ before $A$ gives $AB$. In a fixed Pauli basis the normalized Choi overlap equals the real inner product of the two quaternion representatives, with sign convention irrelevant to its absolute value.
+
+`ARGUED` For spatial rotation angles $\alpha,\beta$ and unit axes $n,m$, one has
+$$
+\langle AB,BA\rangle
+=1-2\sin^2(\alpha/2)\sin^2(\beta/2)\bigl(1-(n\cdot m)^2\bigr).
+$$
+The two products have the same real part. Their vector parts differ by $2\operatorname{Im}(A)\times\operatorname{Im}(B)$, so the chord identity for two unit vectors gives the formula. For native third-turns both squared sines equal $3/4$, and distinct body diagonals give $(n\cdot m)^2=1/9$. The overlap vanishes exactly. With the two rotations and their senses calibrated in the laboratory frame, one call to the promised word produces orthogonal Choi states for the two orders. Two half-turns about orthogonal axes instead give overlap $-1$. Their projective channels agree and the lift retains the sign.
+
+Use the same sampling law for the oriented pair under both hypotheses. Draw a common uniform spatial rotation independently, keep it unrecorded and give the observer only the compiled word. The complete random channel laws of $AB$ and $BA$ agree. For every original pair their scalar parts and vector lengths match, and the common frame makes each nonzero vector direction uniform. Reusing that fixed compiled word still probes the same distribution. If a reference $AB$ made from the same oriented gates in the same trial is available, call the reference and the sample once each. The antisymmetric projection of the two Choi outputs never clicks for matching order. For reversed order it clicks with probability $(1-|\langle AB,BA\rangle|^2)/2=1/2$. The matched reference retains the shared frame and the rotation senses. Preparing a [spin singlet across the two word inputs](#mirror-native-singlet-redraw-comparison) instead gives singlet return probability $|\langle AB,BA\rangle|^2$ under reversal. In this example one matched-reference call and one sample call then decide the order with certainty.
+
+<a id="mirror-native-order-class-bit-reference"></a>
+
+**How much can one extra bit of observer memory improve detection of a reversed word?** `MODEL` Use a [matched forward reference and a sample of unknown order](#mirror-native-third-turn-order-reference), with one independent maximally entangled probe per word. The two body diagonals are distinct, the original rotation senses are independent and fair, and the frame undergoes a common uniform rotation. The forward and reverse Choi vectors $q,r$ have $q\cdot r=0$. Choose the original third-turn representatives with positive real parts. Their product has the same real part $c$ in both orders, equally likely to be $0$ or $1/2$. Require zero false flags on matching order.
+
+`ARGUED` Given $c=1/2$, the matching states are $q\otimes q$ for $q=(1/2,\sqrt3\,n/2)$ and arbitrary unit $n$. They span nine dimensions of the ten-dimensional symmetric space. Comparing opposite $n$ gives the three linear spherical coordinates. Traceless quadratics give five more independent directions, and the constant contributes one. The missing symmetric direction is
+$$
+w=\frac{3|00\rangle-\sum_{j=1}^3|jj\rangle}{\sqrt{12}},
+$$
+where $|0\rangle$ is the scalar Choi basis vector. The reversed state has weight $1/2$ in the antisymmetric subspace. Since $q_0r_0=1/4$ and the imaginary inner product is $-1/4$, its weight on $w$ is $1/12$. Flagging either of these orthogonal events detects reversal with probability $7/12$. A zero-false-flag effect must vanish on the whole matching span, proving optimality.
+
+For $c=0$ both rotors are purely imaginary. The matching states span the full symmetric square of the three-dimensional imaginary space, giving optimal detection probability $1/2$. If both classes occur and the class record is unavailable, the purely imaginary matching states have nonzero projection on $w$. Together the two matching spans fill the ten-dimensional symmetric space, again giving optimal zero-false-flag detection probability $1/2$. Retaining the class bit permits a class-dependent measurement with mean detection probability $(7/12+1/2)/2=13/24$. These optima use the two stated Choi probes in the common random frame.
