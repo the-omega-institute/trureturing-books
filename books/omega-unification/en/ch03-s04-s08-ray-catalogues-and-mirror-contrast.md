@@ -953,6 +953,22 @@ A quarter-cycle pulse $z=\pm i$ gives $P=3/4$. The four process states in each t
 
 Different coordinate planes implement different transpositions. Their output labels differ on every common input basis vector, and retaining the reference makes the corresponding joint states orthogonal as well. Thus one endpoint projection decodes all twelve classes when the same unknown class is used twice with calibrated phases and reference. Simultaneous reversal of the two waypoints still belongs to the same class.
 
+<a id="mirror-hexagram-two-quarter-pulse-rh-noise"></a>
+
+**When the [two-traversal decoder](#mirror-hexagram-two-traversals-exact-order-class) sees two imperfect pulses driven by a common zero clock, which labels can be confused?** `MODEL` Keep the ideal weights and endpoint projections, and apply the conjugate pulses $\mathrm i e^{i\delta}$ and $-\mathrm i e^{-i\delta}$ with $\delta=g\gamma$. Draw a signed zero with the [full-spectrum Poisson weights](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). Phases preserve each plane's support, so no event moves to a different plane.
+
+`ARGUED` Take the route starting on the $i$ axis. Group the nine input cells by $e(a)-e(b)$ modulo four. Their noise-weighted amplitude sums are
+$$
+\frac14,\qquad \frac{1+e^{i\delta}}8,\qquad \frac{\cos\delta}4,\qquad \frac{1+e^{-i\delta}}8 .
+$$
+The four in-plane readout amplitudes are the discrete Fourier transform of these entries. The label two positions from the true one has zero amplitude in every trial because the even and odd groups have equal sums. Pairing positive and negative zeros makes the two neighbors equiprobable. Put $F_1=F_\eta(g),F_2=F_\eta(2g)$. The per-trial probabilities are
+$$
+P_{\rm correct}=(3+4F_1+F_2)/8,\quad
+P_{\rm each\ neighbor}=(1-F_1)/8,\quad
+P_{\rm opposite}=0,\quad P_{\rm reject}=(3-2F_1-F_2)/8 .
+$$
+They sum to one. The correct and rejection probabilities meet their first positive prime corner at $g=(\log2)/2$, with derivative jumps $+\eta\log2/(4Z\sqrt2)$ and its negative. The neighboring labels first meet a positive corner at $\log2$. These gain locations use the full-spectrum explicit formula. A finite zero table gives smooth readings.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
