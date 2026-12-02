@@ -124,6 +124,19 @@ def rh_lower_masses(scale,length, primes_only=False):
     return bounds
 
 
+def check_last_prime_witness():
+    scale, length = 10**12, 478
+    cuts = boundaries(scale, length)
+    lower = rh_lower_masses(scale, length, primes_only=True)
+    undecided = [i for i, value in enumerate(lower) if not value > 0]
+    assert len(undecided) == 1
+    index = undecided[0]
+    prime = 1960285590217
+    assert cuts[index] < prime <= cuts[index + 1]
+    assert all(prime % divisor for divisor in range(2, isqrt(prime) + 1))
+    print("1911 length-478 cells pass the prime weight bound; the last contains", prime)
+
+
 def verify():
     occupied_range(5000,92,(7130,7147),39578)
     occupied_range(10000,329,(12856,12888),74751)
@@ -131,6 +144,7 @@ def verify():
         assert all(x>0 for x in rh_lower_masses(scale,last_full))
         assert any(x<0 for x in rh_lower_masses(scale,last_full+1))
         print(scale,"endpoint bounds certify all",4*last_full,"words at length",last_full)
+    check_last_prime_witness()
     distinguish_prime_powers(5000, 457, (6230, 6245, [79**2]))
     distinguish_prime_powers(10000, 335, (12166, 12196, [23**3]))
     prime_bounds = rh_lower_masses(10**12, 477, primes_only=True)
