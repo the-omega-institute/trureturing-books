@@ -575,6 +575,21 @@ Put $t=p\cdot w$ and normalize the projection onto the starting equator as $n=(w
 
 `ARGUED` A window $|t|\le\varepsilon$, with $0<\varepsilon\le1$, accepts exactly a fraction $\varepsilon$ of trials. Recording just the projected direction $n$ among accepted trials reproduces the one-hop endpoint distribution at every positive aperture. Recording the original longitudinal component as well gives a conditional mean square of $\varepsilon^2/3$, compared with zero after one hop. At a generic fixed endpoint $w$, the midpoint $v$ remains uniform on the unit circle in $p^\perp\cap w^\perp$. Rotations fixing $p,w$ preserve the preparation and act transitively on that circle. Its conditional measure also gives a geometric interpretation of the zero-width slice. These paths carry positive probabilities. A coherent quantum path sum requires amplitudes and phases for the individual paths.
 
+<a id="mirror-three-clock-affine-spectral-sign"></a>
+
+**Three equally spaced stationary clocks have rates in arithmetic progression. Do their readings from a probe tuned to zeta-zero ordinates also form an arithmetic progression?** `MODEL` Take positive rates $A-d,A,A+d$ with $0<d<A$. At each station use the local stationary clock to set the delay for a calibrated cosine mean $M$ over the same coordinate duration $s$. Compare $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$. The zero ordinates specify the detector preparation. The three means can be measured in separate trials. For each nonempty fixed finite table of paired zeros with positive weights, the cosine expansion gives $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$.
+
+`ARGUED` With the book's classical RH input, the width-one full paired spectrum has a [local explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). At positive delays, $ZM(t)=H(t)+\tfrac12\sinh(t)\log t$, where $H$ is analytic at zero and $Z$ is total spectral mass. The three-station contrast cancels the constant, linear and $s\log s$ terms, giving
+
+$$
+\lim_{s\downarrow0}\frac{2Z C(s)}{s}
+=(A-d)\log(A-d)+(A+d)\log(A+d)-2A\log A>0 .
+$$
+
+The strict sign follows from strict convexity of $x\log x$. At sufficiently short positive delays each fixed finite table gives a negative reading, while the full spectrum gives a positive one. The first positive corner occurs at $s=(\log2)/(A+d)$. Only the fastest clock reaches the prime two there. Its right-minus-left derivative jump is $(A+d)\log2/(Z\sqrt2)$.
+
+A fixed delay also allows a numerical comparison. Take $A=1,\ d=1/2,\ s=2/25$. Each ordinate $\gamma$ contributes $2\cos(s\gamma)(\cos(s\gamma/2)-1)$. The first pair gives $-0.1326<C<-0.1325$. Use the [first 10142 positive ordinates and total mass bound](#mirror-reunion-four-strip-zero-sign-test), enclosing each ordinate within $3\cdot10^{-9}$ of its tabulated value. Sum with weights $2/(1+\gamma^2)$ and outward rounding. The omitted numerator has magnitude at most four times the remaining mass. The full spectrum gives $0.1423<C<0.1906$. Absolute errors up to $0.03$ in each measured mean change the contrast by at most $0.12$, so its sign still distinguishes the first pair from the full spectrum.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
