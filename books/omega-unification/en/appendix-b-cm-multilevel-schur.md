@@ -609,7 +609,49 @@ $$
 0<d\le a_0+\tau_0(\pi m/10)-\gamma-\nu_m
 $$
 
-is valid. The established absolute arithmetic norm supplies one potentially expensive choice; changing Gamma coordinates alone does not reduce it. Neither a sharper signed tail lower bound nor the actual trial's complete Gram upper enclosure is proved here. The original interval's continuous $17/2$ gap therefore remains unresolved: the argument supplies acceptance conditions that preserve support, rather than a completed CM positivity proof.
+is valid. The established absolute arithmetic norm supplies one potentially expensive choice; changing Gamma coordinates alone does not reduce it. We next exclude obtaining the arithmetic floor $-17$ merely by refining the cells. The original interval's continuous $17/2$ gap and the actual trial's complete Gram upper enclosure remain unresolved.
+
+**Finite-cell projection does not raise the arithmetic lower edge.** This obstruction preserves length-ten support throughout and is a manual derivation (`ARGUED`). On $\mathcal H_{10}$ write $V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*)$, where $r_n=\log n$ and $T_r f(x)=\widetilde f(x-r)$ uses zero extension. Retain all $322$ terms and the three primitive corrections. For any finite-dimensional subspace $F$, let $P_F$ be its orthogonal projection and define
+
+$$
+\lambda_F=\inf_{0\ne f\in F^\perp}
+ \frac{\langle f,V_{10}f\rangle}{\|f\|^2}.
+$$
+
+In fact $\lambda_F=\lambda_{\{0\}}$, without requiring rational independence of the shifts. Put $U_tf(x)=e^{itx}f(x)$. Modulation respects zero extension, so
+
+$$
+\begin{aligned}
+U_t^*T_rU_t&=e^{-itr}T_r,\\
+\|U_t^*V_{10}U_t-V_{10}\|
+ &\le\sum_n|a_n|\,|e^{itr_n}-1|.
+\end{aligned}
+$$
+
+Compactness of the finite torus supplies $t_k\to+\infty$ with every $e^{it_kr_n}\to1$: take a convergent subsequence of the phase vectors at integer times, then subtract its $k$th time from its $2k$th time. These differences tend to infinity and their phase ratios tend to the identity. Thus the displayed norm bound tends to zero. Fix any unit vector $f$. The Riemann-Lebesgue lemma gives $U_{t_k}f\rightharpoonup0$, since $f\overline g\in L^1(0,10)$ for every $g\in\mathcal H_{10}$. Finite rank then gives $P_FU_{t_k}f\to0$. Set $h_k=(I-P_F)U_{t_k}f$. Boundedness of $V_{10}$ yields
+
+$$
+\|h_k\|\longrightarrow1,\qquad
+\langle h_k,V_{10}h_k\rangle
+ \longrightarrow\langle f,V_{10}f\rangle.
+$$
+
+Hence $\lambda_F\le\langle f,V_{10}f\rangle$. Taking the infimum over unit $f$ and using the reverse inequality from subspace inclusion proves equality. This holds for each fixed $F$; no limits in cell count and modulation frequency have been interchanged.
+
+The existing [compatible-prime-phase witness](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-truncation-boundary) gives a stronger concrete obstruction. Its unit envelope $g$ uses positive integer weights on $256$ cells in the length-ten interval; all powers of each prime share one phase. Kronecker density and the existing exact autocorrelation formula give a sequence of modulated energies tending to $q$. The [program recomputing all signed terms, integer input and rational receipt](https://gist.github.com/AlyciaBHZ/395d30289063de6345052bd1bec01932/97deca686614645be168f5a4054b701693aabcad) certify $q<-24127/1000$, using only integer intervals and exact rational arithmetic for acceptance. Consequently,
+
+$$
+\begin{aligned}
+\lambda_F=\lambda_{\{0\}}&\le q<-\frac{24127}{1000}<-24,\\
+\forall m\in\mathbb N_{>0}\quad
+\exists\,0\ne h\in Q_m\mathcal H_{10}:\quad
+\langle h,V_{10}h\rangle&<-24\|h\|^2.
+\end{aligned}
+$$
+
+Take $F=P_m\mathcal H_{10}$ for the second line. The witness can also be chosen in $C_c^\infty(0,10)$ while retaining $P_mh=0$: first approximate in $L^2$ by smooth functions, then subtract in each cell a fixed interior smooth bump of integral one, multiplied by that cell's integral error. The norm of the finitely many corrections tends to zero, and boundedness preserves the strict negative margin. Thus $Q_mV_{10}Q_m\succeq-17I$ fails for every finite $m$, including $m=524288$, even when tests must lie in the complete Gamma form domain.
+
+This excludes only the sufficient certificate that replaces the arithmetic part alone by $-17I$. Modulation does not preserve the unbounded Gamma energy, and the limits above do not control it. They therefore do not refute the complete form's $17/2$ Schur gap. Continuing requires a joint estimate of signed arithmetic and complete Gamma energy, or a proved larger arithmetic budget, followed by acceptance of the complete projected residual Gram. A finite-dimensional change of reference coordinates cannot remove this arithmetic obstruction.
 
 Replacing this target by the same inequality on the whole real line fails. Extend only the existing length-ten arithmetic operator
 
