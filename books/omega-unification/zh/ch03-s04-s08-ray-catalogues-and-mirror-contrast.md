@@ -929,6 +929,17 @@ $$
 
 若实验有带符号的相干自旋参考，把中段连续缩短到 $v=u$，折行路线与经 $w=u$ 的直达路线重合。沿此连续变形，两种普通标架的输运一直相同，故相对自旋提升恒为 $+1$。换作经 $-w$ 的直达参考，相对符号是 $-1$：在单位四元数对应的左平移标架中，取 $p=1$，沿 $\exp(tw)$ 的切向量输运相对标架绕 $w$ 旋转 $-t$，半圈的自旋因子为 $\exp(-\pi w/2)$；换成 $-w$ 得其负值。例取 $u=i,\ v=(7i+24j)/25$，正向平分点 $w=(4i+3j)/5$ 也有有理坐标。各类指针能读出的区别由此可以逐项计算，折行全长仍比直达半圈多一个赤道弧长。
 
+<a id="mirror-pole-clock-spin-circle-of-routes"></a>
+
+**知道[极点间的末端输运](#mirror-antipodes-right-joins-bisector-spin)，再加入零点钟，能恢复两个赤道接点吗？** `MODEL` 末端普通标架先确定平分轴 $\{\pm w\}$，任选一端 $w_0$ 作直达半圈的参考。记 $\sigma=+1$ 表示真实的有向平分点是 $w_0$，另一端对应 $\sigma=-1$。在超静态直积模型中，两路同速 $3/5$，折行比直达多走中段大圆弧 $\beta\in(0,\pi)$，所以两路首次抵达的固有时差为 $D=4\beta/3$。相干存储两次读数，补偿抵达时差，再使带符号的自旋与相位支路合束。每次两路共用一个零点纵坐标 $\gamma$，在带重数的正负零点上按 $1/[Z(1+\gamma^2)]$ 抽取，令 $F(t)=\mathbb E\cos(\gamma t)$。[上游冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+`ARGUED` 暗端口曲线为 $P(g)=[1-\sigma F(gD)]/2$。零增益的读数确定 $\sigma$，从而选定 $w$。由[显式公式的首个素数折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，全谱曲线的第一个正增益折点在 $g_*=3\log2/(4\beta)$，导数跃量为 $-\sigma\,2\beta\log2/(3Z\sqrt2)$。折点位置确定 $\beta$。由此，给出全部末端读数的有序接点对恰为
+$$
+u=\cos(\beta/2)w+\sin(\beta/2)h,\qquad
+v=\cos(\beta/2)w-\sin(\beta/2)h,\qquad h\in p^\perp\cap w^\perp,\quad \|h\|=1 .
+$$
+这个平面里的单位圆就是保留下来的自由度。测量 $u$ 在平面内两个已标定正交方向上的分量，就能恢复 $h$。只测一个分量时，一般还剩一对镜像路线。有限零点表会把上面用于反演的尖点平滑掉。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
