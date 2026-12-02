@@ -3651,6 +3651,58 @@
         "propext"
       ]
     },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.chordal_reconstruction_le_four_mul_hull_radius": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.chordal_reconstruction_le_four_mul_hull_radius",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 228,
+      "signature": "theorem chordal_reconstruction_le_four_mul_hull_radius [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) (r : ℝ) (hr : 1 / 2 ≤ r) (hcenter : ∀ s : Finset E, s.Nonempty → (∀ x ∈ s, ∀ y ∈ s, ‖x - y‖ ≤ 2) → ∃ c ∈ convexHull ℝ (s : Set E), ∀ y ∈ s, ‖y - c‖ ≤ 2 * r) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 4 * r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_le": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.lp_chordal_reconstruction_le",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 257,
+      "signature": "theorem lp_chordal_reconstruction_le [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) {d : ℕ} (hd : 1 ≤ d) {p : ℝ} (hp : 1 ≤ p) (hp₂ : p ≤ 2) (g : V → V → CoordinateSpace p d) (hg : ∀ x y, g y x = -g x y) (ht : ∀ x y z, Triangle G x y z → ‖g x y + g y z - g x z‖ ≤ 1) : ∃ u : V → CoordinateSpace p d, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 2 * (2 * (d : ℝ) / (d + 1)) ^ (1 / p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_strict_lt_two": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.lp_chordal_reconstruction_strict_lt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 297,
+      "signature": "theorem lp_chordal_reconstruction_strict_lt_two [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) {d : ℕ} (hd : 6 ≤ d + 1) (hmod : ¬ 4 ∣ d + 1) {p : ℝ} (hp : 1 < p) (hp₂ : p < 2) (g : V → V → CoordinateSpace p d) (hg : ∀ x y, g y x = -g x y) (ht : ∀ x y z, Triangle G x y z → ‖g x y + g y z - g x z‖ ≤ 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_strictly_below_absProjConst": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.lp_chordal_strictly_below_absProjConst",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 376,
+      "signature": "theorem lp_chordal_strictly_below_absProjConst [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) {d : ℕ} (hd : 23 ≤ d) {p : ℝ} (hp : 1 ≤ p) (hp₂ : p ≤ 2) (g : V → V → CoordinateSpace p d) (hg : ∀ x y, g y x = -g x y) (ht : ∀ x y z, Triangle G x y z → ‖g x y + g y z - g x z‖ ≤ 1) : letI : Fact (1 ≤ ENNReal.ofReal p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/WeightedTwoStepBFS.SimpleGraph.two_step_residual_bound": {
       "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/WeightedTwoStepBFS",
       "name": "SimpleGraph.two_step_residual_bound",

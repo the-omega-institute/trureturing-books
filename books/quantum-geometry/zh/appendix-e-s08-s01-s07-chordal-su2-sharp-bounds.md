@@ -194,7 +194,7 @@ $$
 
 ## E.8.1.7.5 现有界与待形式化的估计
 
-对于若干四顶点完全图共用一条边的弦图，所有有限页数的锐系数从下方趋于指定边精确拟合的系数。见[附录 E.8.1.15.7](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)。
+对于若干四顶点完全图共用一条边的弦图，所有有限页数的锐系数从下方趋于指定边精确拟合的系数。见[附录 E.8.1.16.7](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)。
 
 最优通用系数仍待确定。本节未确认的估计包括系数 $3.44569$ 的通用上界，以及路径四次幂 $P_{2000}^4$ 上的有限曲率系数下界 $1.241>\sqrt{3/2}$。团大小分别至多为 $5$ 和 $6$ 时的系数上界 $\pi/\arccos(1/3)$ 与 $2\arccos(-1/4)/\arccos(1/6)$，以及宽度 $4$ 路径幂族的切空间下界，见[附录 E.8.1.9](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md#sec-appe-hilbert-reversal-circle-su2)。
 
