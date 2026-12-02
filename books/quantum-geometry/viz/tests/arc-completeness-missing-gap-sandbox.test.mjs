@@ -157,6 +157,13 @@ for (const [depth, layer] of primeLayers().entries()) {
     && (await readout('roFill')).endsWith(cosine), JSON.stringify({ depth, best: fill.best, nodes: fill.nodes }));
 }
 
+// Intermediate frames retain the completed layer's certified cosine.
+for (const [depth, cosine] of ['3/13', '3/5', '63/65'].entries()) {
+  const frame = await lab.evaluate((t) => window.ARC_GAP_DEBUG.setState({ scene: 'fill', t }), depth + 0.5);
+  check(`p = 5 transition from layer ${depth} retains its exact cosine`,
+    frame.fill.moving && frame.fill.k === depth && frame.fill.best.cos === cosine, JSON.stringify(frame.fill));
+}
+
 // Proper signed permutation matrices are the rotations of a cube.
 const cube = [];
 for (const first of [0, 1, 2]) for (const second of [0, 1, 2]) {
@@ -177,6 +184,26 @@ for (const [seed, vector, divisor, nodes, cosine] of [
     cage.seed === seed && cage.L === 5 && cage.rotations === cube.length && cage.rotations === 24
     && cage.nodes === nodes && orbitMatches(cage, orbit, divisor, cosine)
     && (await readout('roCage')).endsWith(cosine), JSON.stringify({ seed, best: cage.best, nodes: cage.nodes }));
+}
+
+for (const seed of ['e1', 'g236']) {
+  for (let depth = 0; depth <= 5; depth++) {
+    const expected = seed === 'g236' ? '90/91' : depth === 0 ? '3/13' : '12/13';
+    for (const t of depth < 5 ? [depth, depth + 0.5] : [depth]) {
+      const result = await lab.evaluate(({ seed, t }) => {
+        const debug = window.ARC_GAP_DEBUG;
+        const frame = debug.setState({ scene: 'cage', seed, t });
+        return { cage: frame.cage, note: debug.noteAt(t) };
+      }, { seed, t });
+      const { cage, note } = result;
+      const full = seed === 'g236' ? '90/91' : '12/13';
+      check(`p = 2 readout for ${seed} at L = ${t}`,
+        cage.seed === seed && cage.k === depth && cage.moving === (t !== depth)
+        && cage.best.cos === expected
+        && (cage.moving || (note.long.zh.includes(full) && note.long.en.includes(full))),
+        JSON.stringify(result));
+    }
+  }
 }
 
 await click('[data-mode="transverse"]');
