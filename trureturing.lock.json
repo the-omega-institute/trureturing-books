@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e1c12e772422a580c82f3d526230fcf6e55837b4",
-  "pinned_at": "2026-12-02T11:03:30Z",
+  "commit": "e3e4b17ddb0ca86eb1d13bc2a7a4343b0ce396dc",
+  "pinned_at": "2026-12-02T12:09:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15055,6 +15055,19 @@
       "statement_id": "sha256:ed6f30958e446325932ee89f5919e5399b7f57de483aae2fd9143b7d7189924d",
       "line": 108,
       "signature": "theorem unreadState_fixed_iff (hP : IsRecordMeasurement P) (rho : Matrix n n ℂ) : unreadState P rho = rho <-> forall k l, k ≠ l -> P k * rho * P l = 0"
+    },
+    "D5/S3/Observer/Conditioning/BinaryRefreshExactImage.attainable_interval": {
+      "module": "D5/S3/Observer/Conditioning/BinaryRefreshExactImage",
+      "name": "D5.S3.Observer.Conditioning.BinaryRefreshExactImage.attainable_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:9575424a995292db71f94d3cc8fbacf3a66eeaafc97a9eba4301f1bca9b075d4",
+      "line": 73,
+      "signature": "theorem attainable_interval (a b r y : ℝ) (ha : 0<a) (hb : 0≤b) (hu : b≤a) (hr : 0<r) : ((∃ z w, domain z w ∧ posterior a b r z w=y) ↔ 2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ∧ ((2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ↔ ∃! z, z ∈ Set.Icc (vertex a b r) 1 ∧ posterior a b r z (z^2)=y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent": {
       "module": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence",
