@@ -162,6 +162,8 @@ $$
   $$
   终态 $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ 在四维齐次内积下与过去锚严格正交（$\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$，对应一维射影闭环的对径极点 $[1:0]$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），在三维空间伴随旋转下完成 $180^\circ$ 相位翻转并闭合成 **`1` 阶未来极点**，触发 `1 ↦ 0'` 写入新记忆帧——在 `MODEL` 物理诠释中，**连续两次空间正交半旋（$\perp^2$）恒等于向前走完一拍结构时间闭合（$\Delta\tau$）**，揭示了相对论量子力学中“一阶空间旋量狄拉克算符平方等于二阶因果演化拉普拉斯算符（$\mathcal{D}^2 = \Delta$）”的零公理几何根源。
 
+`ARGUED` 在锚点和半步处各设一扇正交投影窗。给定两窗所张平面内同一条已知有理输入射线，其精确归一保留能量可判别两窗的施加次序。在该平面取正交归一基 $(1,\mathbf u)$，锚线和半步线分别为 $(1,0)$、$(1,1)$。设互素整数 $(a,b)$ 表示同一输入射线，$H=a^2+b^2$。两种次序均以输入能量归一。先投锚线再投半步线，保留 $a^2/(2H)$；反序保留 $(a+b)^2/(4H)$。两者之差 $D=[2a^2-(a+b)^2]/(4H)$ 在斜率为 $-1\pm\sqrt2$ 的实射线上为零。每条有理输入射线的整数分子均非零，故 $|D|\ge1/(4H)$。写 $(1+\sqrt2)^n=t_n+s_n\sqrt2$，取 $(a,b)=(s_n,t_n-s_n)$。恒等式 $t_n^2-2s_n^2=(-1)^n$ 保证坐标互素，并使该界无穷多次取等。因此，对这对窗，在有理方向上能无限逼近同读；给定坐标高度预算，读数仍有可计算的最小分离下界。 [两种窗序的同读截面与整数高度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7328525955)
+
 给相邻点对作同一个三元搬运，保真度随之保持。若仪器只记录一条路线的某些时刻，判断两路同读还要指定它保留哪些量。`MODEL` 取单位球面直角等腰原胞，每条墙边长 $e$，在直达大圆和经直角的两段大圆上使用标准 Hopf 联络。起点与本路半程各读一次有序双轴。即使每次试验都有未知而固定的实验室方向、双侧卦门与初始纤维相位，两次姿态间的转角仍能读出。它在直路上是 $\arcsin(\sin e/\sqrt2)$，在墙路上是 $e$。用零点的 Cayley 角选定 $e$ 后，若观察者也知道零点编号，两角之差给出仪器的精度尺度。隐藏编号时，同一读数还须同另一条路线在其他谱高的读数作比较。[球面两路的读钟约定与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296401941) · [有限目录中的最小分辨角](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-affine-references)
 
 `ARGUED` 第二段与第一段等长，怎样检验它是否沿同一大圆同向延续？在单位 $S^3$ 的球面度量下，取 $0<\theta<\pi/2$，记 $r(u)=c+su$，其中 $c=\cos\theta$、$s=\sin\theta$。固定已知的首步单位纯虚轴 $u$，两次沿大圆右乘的站点依次为 $1,\ q_1=r(u),\ Q=q_1r(v)$，其中 $v\in S^2$。两段弧长均为 $\theta$，以同一恒速行进时耗时相等。同向延续的参照终点为 $Q_*=q_1^2$。由 $[1,q_1,Q]=\bar q_1 Q=r(v)$，且 $r(u),r(v)$ 的实部同为 $c>0$，流群射线等价 $[1,q_1,Q]\sim_{\mathrm{ray}}q_1$ 恰好要求 $v=u$。平面太极 S 弧的无 $\pi$ 恒速律比较的是两段半圆的总弧长与外半圆弧长。见 [`ORTHO//QUANTUM` §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。
@@ -327,7 +329,7 @@ $$
  \kappa=1-2(4E_{d+1}-E_d).
 $$
 
-两种深度可以独立采样，同一深度内两态须共用门字。两份均值各有至多 $\varepsilon$ 的绝对误差时，所得保真度误差至多 $10\varepsilon$。在 §15.5.2 的同方向坐标圆弧上，分别比较起点与一、两次半步的终点，读出 $1/2$ 与 $0$。若只问一拍的两条精确强度是否不同，起点与两步终点的异读概率为 $1/4$，半步与两步终点的异读概率为 $3/4$。[共用门字的辨别概率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324647437) · [双深度保真度反演](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324678178)
+两种深度可以独立采样，同一深度内两态须共用门字。两份均值各有至多 $\varepsilon$ 的绝对误差时，所得保真度误差至多 $10\varepsilon$。在 §15.5.2 的同方向坐标圆弧上，分别比较起点与一、两次半步的终点，读出 $1/2$ 与 $0$。若只问一拍的两条精确强度是否不同，起点与两步终点的异读概率为 $1/4$，半步与两步终点的异读概率为 $3/4$。[共用门字的辨别概率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324647437) · [双深度保真度反演](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324678178) 第 $89$ 枚零点还可用来比较平滑前后的选门容差。固定每次曝光偏移的边际分布后，两次偏移的联合分布仍会改变临界半径。见[素数窗口的计时标定](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-gate-exposure-bias)。
 
 `ARGUED / CERT` 有限零点窗里，射影分布可以固定，同时消掉带符号门的零迹偏差。这里另取前十二个素数，将同一纵标 $\gamma$ 的 $\operatorname{sgn}\cos(\gamma\log p)$ 每三位分给 $L_1,R_1,L_2,R_2$。冻结的经典 RH 给出归一化相位 $p^{\rho-1/2}=e^{i\gamma\log p}$。两拍终态为 $T(x)=(L_2L_1)x\overline{R_2R_1}$。零迹意味着至少一侧乘积纯虚。对那一侧将两旋子逆序共轭，便把 $T$ 变为 $-T$，同时保持原生地址集合。整数枚举得到 63 个这样的反号对。实际零点在前 512 枚中只呈现了 47 对的两侧，第 1709 枚时为 62 对。第 1710 枚首次补齐，截断高度可取 $2208$。只出现一侧的对无法用逐项严格正权配平。
 
@@ -766,6 +768,8 @@ p_{\mathrm{succ}}^{(1)}(T)=\frac12+\frac{\lambda^3}{32}a_T^3+O(e_T).
 $$
 
 这确定了最优渐近首项，有限 $T$ 的偏差由 $O(e_T)$ 控制。一次调用针对已构造的 $H$，构造仍使用三个独立抽样槽及上述标签合成或逆访问。相位校准给出的是概率偏差在注册坐标中的方向。把它们与实际圆弧切向及物理钟时联系起来，还需指定路径和经过时间模型。
+
+[附录 G.12 的等时输运读数](appendix-a-actual-normal-frame-dynamics.md#ou-body-holonomy-ternary-readout)在登记自旋访问下，将此三次信道用于实际一次与两次正交接合的等时测地路线。
 
 **重复普通调用的尖锐预算定理。** `ARGUED` 固定上述正的可行 $\lambda$。未知设置 $h\in\{0,1\}$ 在全部调用中保持相同，每次普通调用都重新独立抽取一个 $H$，其内部三个槽也独立。预算 $n$ 计数对已构造复合过程的普通调用，沿用上述理想访问与构造条件。允许任意辅助系统、跨调用纠缠、自适应操作以及最多 $n$ 次调用的停止规则。记 $p_n(T)$ 为等先验最优成功率，并令
 

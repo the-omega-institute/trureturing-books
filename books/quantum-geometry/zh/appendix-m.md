@@ -101,7 +101,9 @@ $$
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$。
 有限多个不同纵坐标的系数相加。对每一对固定的不同纵坐标，取尺度 $2\epsilon$、两项深度均为 $1$，[两零点亏损的重叠界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap)给出加权重叠积分为 $O(\epsilon^3)$。有限集内可逐对求和。
 
-对无穷尾，[Poisson 亏损的一致截断界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail)可取尺度 $h=2\epsilon$、深度为 $1$。先用各因子亏损之和及 Poisson 卷积 $P_a*P_h=P_{a+h}$，将全乘积与截断乘积的亏损之差在 $P_a(t)\,dt$ 下的积分除以 $\epsilon$ 后控制在 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$ 以内。由 $P_{a+h}\le(1+h/a)P_a$ 得所引一致界 $2\pi(1+2\epsilon/a)\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，可和尾项一致控制误差，故可先处理有限和，再令纵坐标截断趋于无穷。[无穷亏损乘积的一致首项极限](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order)统一给出该步骤，要求不同中心与可和权重 $m_\gamma P_a(\gamma)$，对深度 $r\in[0,1]$ 一致。取 $a=1/2$，将两项相减并传回 Mellin 范数，得
+对无穷尾，[Poisson 亏损的一致截断界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail)可取尺度 $h=2\epsilon$、深度为 $1$。先用各因子亏损之和及 Poisson 卷积 $P_a*P_h=P_{a+h}$，将全乘积与截断乘积的亏损之差在 $P_a(t)\,dt$ 下的积分除以 $\epsilon$ 后控制在 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$ 以内。由 $P_{a+h}\le(1+h/a)P_a$ 得所引一致界 $2\pi(1+2\epsilon/a)\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，可和尾项一致控制误差，故可先处理有限和，再令纵坐标截断趋于无穷。[无穷亏损乘积的一致首项极限](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order)统一给出该步骤，要求不同中心与可和权重 $m_\gamma P_a(\gamma)$，对深度 $r\in[0,1]$ 一致。
+
+[实际移位商的 Poisson 能量首项](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order)给出每个正 Cauchy 尺度 $a$ 的系数 $4\pi\sum_{\gamma\in\mathcal Z}m_\gamma(1-c_{m_\gamma})P_a(\gamma)$。锚点导数贡献 $4\pi\sum_\gamma m_\gamma P_a(\gamma)$，从中扣除深度为一的乘积亏损系数 $4\pi\sum_\gamma m_\gamma c_{m_\gamma}P_a(\gamma)$。尺度为零时，Cauchy 测度是在零处的 Dirac 测度，当 $\epsilon$ 从正值趋于零时，首项系数为零。[零尺度能量的四阶系数](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order)在 $\epsilon\to0$ 的双侧极限中为 $16(\sum_{\gamma>0}m_\gamma/\gamma^2)^2$，每对互为反射的纵坐标只取正项。取正尺度 $a=1/2$，再用书面的 Mellin–Plancherel 比较将一阶 Poisson 系数传回算术误差，得到
 
 $$
 \|f_{2\epsilon}+\chi\|_2^2
@@ -109,7 +111,7 @@ $$
 \frac{m_\gamma(1-c_{m_\gamma})}{\gamma^2+1/4}+o(\epsilon).
 $$
 
-去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率与这两个小阻尼首项均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
+去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
 **连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。在 $(0,1]$，乘 $x^{k\epsilon}$ 保留原有的固定阻尼尾界。在 $(1,\infty)$，用绝对和控制 $x^{-1-\beta\epsilon}N^{-2\epsilon}$。因此 $L^2$ 极限的变换为
 
