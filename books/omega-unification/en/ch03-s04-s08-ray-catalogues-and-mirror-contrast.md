@@ -1112,6 +1112,20 @@ D=\frac{12\sqrt{\rho}}{\sqrt{(\rho+16)(\rho+256)}}.
 $$
 Differentiating $D^2$ gives the maximum at $\rho=64$, or $E=1/17$. The conditional odd probabilities are then $4/5$ and $1/5$. A parity measurement alone attains the maximum distance $D=3/5$. A pure parity input gives coincident accepted rays at the two depths. This comparison is per accepted preparation. The number of trials needed also depends on the erasure success rates.
 
+<a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a>
+
+**Can two readings of the same endpoints at different orientations remove the [sixth-degree discrepancy](#mirror-hexagram-discrete-haar-endpoint-test) from the continuous average?** `MODEL` Prepare $q$ uniformly on the twenty-four Hurwitz endpoints $G$. Add a calibrated reference rotation $h=(1+i)/\sqrt2$. With equal probability read $q$ or $hq$ and average in a common coordinate system. The uniform preparation and the extra reference rotation are experimental settings. Left multiplication by $h$ sends $G$ onto the twenty-four points with exactly two nonzero coordinates, each $\pm1/\sqrt2$.
+
+`ARGUED` Each set is invariant under coordinate permutations and sign changes. Its second and fourth moments agree with the round measure. For distinct $i,j,k$, summing over the points gives the sixth moments below.
+
+| Endpoint reading | $G$ | $hG$ | Equal mixture | Round Haar mean |
+| --- | ---: | ---: | ---: | ---: |
+| $q_i^6$ | $3/32$ | $1/16$ | $5/64$ | $5/64$ |
+| $q_i^4q_j^2$ | $1/96$ | $1/48$ | $1/64$ | $1/64$ |
+| $q_i^2q_j^2q_k^2$ | $1/96$ | $0$ | $1/192$ | $1/192$ |
+
+Every polynomial endpoint average through degree seven is therefore exact. The first row also forces equal weights on the two settings to reproduce the round sixth moment. At degree eight the combined mean of $q_i^8$ is $15/256$ and the round mean is $7/128$, a difference of $1/256$. Two orientations of one endpoint set cancel a discrepancy of known degree, and the same coordinate reveals its next failure.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
