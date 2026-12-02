@@ -770,6 +770,16 @@ $$
 
 [只选一个相位设置，怎样同时读出三条路径的权重？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-phase-inversion)
 
+<a id="mirror-three-clock-intensity-inverse"></a>
+
+**只测回返强度，究竟剩下哪些路径分布？** 在[三只有理钟](#mirror-three-rational-clock-fringes)的模型中，令 $a,b,c$ 为依次给钟 $3/5,4/5,1$ 的概率。写 $x=\theta/5$，去掉公共相位后测得 $I(x)=|a+b e^{ix}+c e^{2ix}|^2$。从两次相位设置即可列出与**整条曲线**相容的全部有序概率。取 $L=I(\pi),\,H=I(\pi/2)$，计算
+
+$$
+b'=\frac{1\pm\sqrt L}{2},\qquad K=\frac{1+L-2H}{8}.
+$$
+
+`ARGUED` 在这两点分别有 $L=(1-2b)^2$ 与 $H=(a-c)^2+b^2$，因此 $K=ac$。对每个候选 $b'$，若 $0\le b'\le1,\ K\ge0,\ (1-b')^2\ge4K$，就取二次式 $z^2-(1-b')z+K$ 的两个实根作两端权重，两种次序都保留，最后去掉重复解。各解产生同一条曲线，因为一次与二次余弦项的系数分别是 $2b'(1-b')$ 与 $2K$，常数项再由 $I(0)=1$ 固定。因此最多有四组解。从一组实际权重 $(a,b,c)$ 出发，存在不同的中间权重当且仅当 $b\ne1/2$ 且 $b^2\ge4ac$。例如分子为 $(1,5,6)$ 和 $(3,7,2)$、分母同为 $12$ 的两组，加上各自交换两端后的两组，恰好穷尽那个例子的所有可能。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
