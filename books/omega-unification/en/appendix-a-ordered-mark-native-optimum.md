@@ -477,7 +477,94 @@ $$
 
 Both rational values follow by directly multiplying $abT,baT$ and taking their scalar parts, and both lie in $[0,1]$. Their difference gives a signal in repeated Bell readouts, with sampling error at any finite repetition count. The model explicitly uses label control along the route, coherent storage, Bell preparation and readout.
 
-Integer divisibility along a prescribed word has an exact scope. A native bilateral gate has an integer numerator divided by $4$, and the extension has an integer numerator divided by $25$. Write step $j$ as an integer linear map $N_j/d_j$ and multiply the initial integer lift $Z_0$ by $D=\prod_{j=1}^r d_j$. After the first $k$ steps the lift is $(D/\prod_{j=1}^kd_j)N_k\cdots N_1Z_0$, which remains integral at every step. This guarantees the prescribed word. Literal $\Omega$-FRACTRAN selects the first divisible rule in an ordered list. Selecting exactly this word still requires a guard construction preventing earlier rules from matching first. Clearing denominators alone supplies no such priority-selection proof.
+### A fixed bilateral program for every finite word {#ou-ordered-fixed-fractran}
+
+`MODEL / ARGUED` After clearing denominators, can one fixed first-divisible list read every finite binary word of the rational TFT gates $a,b$? Two bilateral rules suffice. On the encoding below, exactly one rule fires for each letter, then both fail. This covers the entire marked free-cut family as well.
+
+For a general prescribed gate string, a native bilateral gate has an integer numerator divided by $4$, and the extension has an integer numerator divided by $25$. Write step $j$ as an integer linear map $N_j/d_j$ and multiply the initial integer lift $Z_0$ by $D=\prod_{j=1}^r d_j$. After the first $k$ steps the lift is $(D/\prod_{j=1}^kd_j)N_k\cdots N_1Z_0$, which remains integral at every step. Selecting the intended word from one fixed list also requires proof that the other rules are rejected. We give that proof below for $a,b$.
+
+Let $\mathcal H_{\mathbb Z}$ be the Lipschitz integer quaternions, with $N(q)=q\bar q$. Set
+
+$$
+X_A=3+2i,\qquad X_B=3+2j,\qquad N(X_A)=N(X_B)=13,
+$$
+
+and let $C_A=25a$, $C_B=25b$, so $N(C_A)=N(C_B)=625$. Use the fixed ordered program $[R_A,R_B]$. For $s\in\{A,B\}$, rule $R_s$ sends an integer state $Q$ to
+
+$$
+R_s(Q)=\frac{C_sQ\bar X_s}{25\cdot13}
+$$
+
+exactly when every coordinate of the full numerator $C_sQ\bar X_s$ is divisible by $325$. No cancellation is performed before this coordinatewise test.
+
+Choose an integer seed $u$ with $13\nmid N(u)$, including $u=1$. For $W=w_1\cdots w_L$, put
+
+$$
+P_k=C_{w_k}\cdots C_{w_1},\qquad
+S_k=X_{w_L}\cdots X_{w_{k+1}},\qquad
+Q_k=25^{L-k}P_k uS_k,
+$$
+
+for $0\le k\le L$, with empty products equal to $1$. The complete encoded input is $Q_0$. The next required letter at $Q_k$ is $w_{k+1}$. If $s=w_{k+1}$, then $S_k=S_{k+1}X_s$ and
+
+$$
+C_sQ_k\bar X_s
+=25^{L-k}13P_{k+1}uS_{k+1},
+$$
+
+so the full numerator is divisible by $325$ and $R_s(Q_k)=Q_{k+1}$. This proves the matching transition over the integers.
+
+The same state rejects the other rule. Reduce modulo $13$ and identify $\mathcal H_{\mathbb Z}/13\mathcal H_{\mathbb Z}$ with $M_2(\mathbb F_{13})$ by
+
+$$
+\rho(w+xi+yj+zk)=
+\begin{pmatrix}w+5x&y+5z\\-y+5z&w-5x\end{pmatrix},
+$$
+
+where $i\mapsto\operatorname{diag}(5,-5)$, $j\mapsto\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$ and $k=ij$. These two basis matrices square to $-I$ and anticommute, so $\rho$ preserves multiplication. The four basis images are independent and $\det\rho(q)=N(q)$ modulo $13$. In particular, $u$, every $C_s$, every $P_k$ and $25$ are invertible in this quotient. The two right factors split as
+
+$$
+\rho(X_A)=(0,1)^{\mathsf T}(0,6),\qquad
+\rho(X_B)=(3,11)^{\mathsf T}(1,5),
+$$
+
+with the displayed columns and rows denoted by $a_s,b_s^{\mathsf T}$. The four row-column contractions $b_s^{\mathsf T}a_t$, ordered as $(s,t)=(A,A),(A,B),(B,A),(B,B)$, are $(6,1,5,6)$ in $\mathbb F_{13}$. Thus for $k<L$ we have $\rho(S_k)=\lambda a_{w_L}b_{w_{k+1}}^{\mathsf T}$ with $\lambda\ne0$, so its right kernel is determined by its rightmost factor. For a nonzero rank-one $2\times2$ matrix, the image of its adjugate is its kernel. Modulo $13$, the product $S_k\operatorname{adj}(X_s)$ vanishes exactly when $\ker X_s=\ker S_k$. The rows $(0,6)$ and $(1,5)$ are not proportional, so their right kernels are distinct. Hence
+
+$$
+S_k\bar X_s\equiv0\pmod {13}
+\quad\Longleftrightarrow\quad s=w_{k+1}
+$$
+
+for $k<L$. Since $\bar X_s$ is the adjugate of $X_s$ in this representation, the invertible left factors and the unit $25^{L-k}$ cannot change this zero test. Thus precisely the matching numerator vanishes modulo $13$, while its integer calculation above supplies the factor $25$. A mismatching rule is not coordinatewise divisible by $325$, so the unchanged priority $R_A$ before $R_B$ selects exactly the next letter.
+
+At $k=L$, $S_L=1$ and $Q_L=P_Lu$ is invertible modulo $13$. Hence both $C_sQ_L\bar X_s$ are nonzero modulo $13$, so both rules fail. This also covers $L=0$. There are exactly $L$ firings and then exact stopping.
+
+At the halt,
+
+$$
+\frac{Q_Lu^{-1}}{25^L}=q(w_L)\cdots q(w_1).
+$$
+
+The preceding identity $J(q)=k\bar q\bar k$ recovers $q(W)$ from this reversed product and preserves the scalar part. For $u=1$ the OM29 observable is therefore exactly
+
+$$
+\chi(W)=\frac{\operatorname{Re}(Q_L)^2}{N(Q_L)}.
+$$
+
+The existing marked inputs $\widehat U_1,\widehat V_1$ therefore give exactly the two probabilities in OM29, and the argument of (OM27) continues to separate the marked pair for every $n\ge1$.
+
+The state norm at every stage is
+
+$$
+N(Q_k)=25^{2(L-k)}625^kN(u)13^{L-k}
+=25^{2L}N(u)13^{L-k}.
+$$
+
+Thus each firing divides the squared norm by $13$, and equal-length words with the same seed have the same logged norm. On every realized state the minimum of the four coordinate valuations $v_{13}$ is zero because the state is nonzero modulo $13$. With $v_{13}(0)=\infty$, subtracting twice this minimum from $v_{13}(N(Q_k))$ recovers $L-k$. Nonzero rational rescaling $Q\mapsto tQ$ adds $2v_{13}(t)$ and $v_{13}(t)$ to the two valuations respectively, so their difference is a rational-ray invariant. The actual integer rule still depends on the chosen scale. For fixed $u$, the displayed norm bound gives $O(L+1)$ bits for the four coordinates of the input and every state, and the run takes exactly $L$ firings.
+
+The earlier [word-specific guard compilation and literal 64-rule restriction](appendix-a-arc-body-transport.md#ou-short-waist-native-replay) retain their scopes. The guard compilation covers general finite normalized gate strings and builds a list with scalar prime tags that depends on the word. The literal native list repeatedly selects its initial first enabled gate. Here the two bilateral rules are fixed, and the encoded input varies with the word length. The coordinatewise test extends the [right-sided divisibility model of *Omega Math* §16.2](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/en/ch16-omega-fractran-and-nonabelian-stack.md#sec-om-ch16-omega-fractran-spinor-gate), with the bilateral gate convention of [§15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3). The [mod-$5$ nonvanishing induction in *Omega Math* §14.4](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/en/ch14-adelic-closure-and-hurwitz-primes.md#thm-ch14-reduced-word-non-scalar) supplies the rank-one method, with the particular mod-$13$ argument given in full above. This construction has evidence level `MODEL / ARGUED`. The [frozen scalar FRACTRAN semantics in §16.1](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/en/ch16-omega-fractran-and-nonabelian-stack.md#sec-om-ch16-scalar-fractran) still concern scalar programs.
+
+The arithmetic state carries the complete word with its unread suffix on the right, so its raw intermediate orientation includes input that has yet to be consumed. Each firing consumes one letter, and the firing count gives the arithmetic beats. Output decoding recovers the same rational gate product and marked trace of OM28–OM29. The geometric microletter schedule, Bell preparation and route controller retain their separately specified models there.
 
 Frozen classical RH continues to supply the separate arithmetic calibration of the prime-phase mean and Landau scale in (OM24). The deterministic unitary trace (OM25)–(OM29) uses rational gate products and route labels, without sampling zeros. These are distinct observable interfaces on the same actual-body route family. Each model separately specifies the physical costs of gate control, storage and readout.
 
