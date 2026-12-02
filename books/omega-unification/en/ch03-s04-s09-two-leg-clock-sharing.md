@@ -47,6 +47,22 @@ $$
 
 Under uniform hemisphere area and the saturating three-event clock calibration, $X$ is uniform on $[0,1]$. Oppositely ordered quantiles then give effective rate $1/2$ and zero response throughout the first-prime window. The same ordering gives $[\cosh(t-L)-1]/t$. For independent legs the density of the effective rate at $s\ge1/2$ is $4(1-s)$. Integrating from $s=L/t$ to one gives $4[\sinh(t-L)-(t-L)]/t^2$. All three values are in the same prime-contribution units $J$. [Three arc preparations](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-arc-mixture-moments)
 
+<a id="jump-clock-three-leg-prime-incompatible"></a>
+
+**Can three legs with the same rate distribution share one optimal coupling at two delays?** `MODEL` Give the legs durations in the ratio $2:3:4$ and use one zero ordinate independent of the rates throughout. The normalized rate of leg $i$ is $X_i=3/4+x_i/1024$, with each $x_i$ uniform on $-6,-1,1,6$ and with arbitrary joint law. Write $W=2x_1+3x_2+4x_3$, so the effective rate is $S=3/4+W/9216$. The [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $\rho=1/2+i\gamma$ for each nontrivial zero, so the centered spectral phases along the legs add to $\gamma t S$. Put $L=\log 2$ and $J=L/\sqrt2$. For $h=-8,2$, set $q_h=3/4+h/9216$, $t_h=L/q_h$, and $\lambda_h=t_h/9216$. Both thresholds lie in $(2/3,1)$, giving $L<t_h<\log 3$ since $8<9$ implies $(3/2)\log 2<\log 3$. After subtracting the calibrated background, the prime-$2$ response divided by $J\lambda_h$ is $R_h=\mathbb E[\sinh(\lambda_h(W-h)_+)/\lambda_h]$. [Explicit formula for the first-prime term](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-first-prime-tail)
+
+`ARGUED` First use the hinge readings $C_h=\mathbb E(W-h)_+$. Every coupling has $\mathbb EW=0$, so
+$$
+C_{-8}+C_2=8+\mathbb E\!\left[(-8-W)_++(W-2)_+\right].
+$$
+The term in brackets is the distance of $W$ from $[-8,2]$. In the state order $-6,-1,1,6$, define three tables $a_1=(7,5,4,0)$, $a_2=(9,4,3,0)$, and $a_3=(12,9,7,0)$. At every triple this distance is at least $16-a_1(x_1)-a_2(x_2)-a_3(x_3)$. To check, fix the first two coordinates, add the three table values to the distance, subtract $16$, and take the minimum over the four values of $x_3$. The four resulting rows are $(0,2,1,0)$, $(0,0,1,1)$, $(3,0,0,0)$, and $(0,0,0,0)$. Averaging with the three fixed marginals gives a mean distance of at least $16-(16+16+28)/4=1$, so $C_{-8}+C_2\ge9$.
+
+Coupling $P$ assigns equal probability to $(-6,-6,6),(-1,1,1),(1,6,-6),(6,-1,-1)$, yielding $W=-6,5,-4,5$ and $C_{-8}(P)=8$. Coupling $Q$ assigns equal probability to $(-6,6,-1),(-1,-6,6),(1,-1,1),(6,1,-6)$, yielding $W=2,4,3,-9$ and $C_2(Q)=3/4$. Each column of either coupling contains all four states. Since $0\le (W-h)_+\le62$ and $0<\lambda_h<2/9216$, the hyperbolic sine argument is less than one. The Taylor remainder and $\cosh(1)<2$ give $0\le\sinh u-u\le u^3/3$ for $0\le u\le1$. Hence every coupling satisfies
+$$
+0\le R_h-C_h\le\frac{4\cdot62^3}{3\cdot9216^2}<\frac1{100}.
+$$
+The two readings add to at least $9$ under any one coupling, while $R_{-8}(P)+R_2(Q)<8+3/4+2/100<9$. Thus every coupling can be strictly improved at one or both delays. This obstruction uses three identical rate marginals, fixed unequal durations, and two background-subtracted readings. The earlier example of a Fréchet class with no convex-order minimum uses three different distributions. [Bernard, Jiang, and Wang, Example 3.1](https://www.math.uwaterloo.ca/~wang/papers/2014Bernard-Jiang-Wang-IME.pdf)
+
 <a id="jump-native-clock-crossing-bound"></a>
 
 **When the prime responses of the single gate and the two-step gate nearly agree, how often can a fast clock switch to a slow one at the junction?** `MODEL` Use the [passive clock on the Dazhuang gate](#jump-native-two-gate-clock-coupling). Allow any joint law for two rates in $[0,1]$, with both marginals equal to the single-gate law. Share a zero independent of the full pair and use the unnormalized width-one trace. Measure the calibrated prime-$2$ contributions at $L<t<\log3$, where $L=\log2$. Let $d$ be the single-gate contribution minus the two-step contribution, divided by $J=L/\sqrt2$, and put $q=L/t$. For a pair of rates $(x,y)$ the difference is
