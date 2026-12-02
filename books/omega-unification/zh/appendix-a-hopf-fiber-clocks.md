@@ -83,6 +83,33 @@ $$
 
 三套闭路的逐边计时给出六个方向的读数，从中可恢复局部计时度量。[计算与条件性](appendix-a-two-shape-tangent-clocks.md#ou-three-circuit-metric-recovery)
 
+## 两道门之间的相位误差会留下什么读数？ {#ou-fiber-intergate-phase-drift}
+
+用六爻门 $1\to1001$ 从未知初相 $q_he^{i\alpha}$ 制备。若两门之间多出相位 $q\mapsto qe^{i\beta}$，且 $|\beta|\le\eta$，则有效输入轴在以 $i$ 为中心、半径 $\delta=\min\{2\eta,\pi\}$ 的闭球冠上取遍。第一道门的右因子把中途转轴搬回 $i$ 的横轴，转角 $2\beta$ 给出极角，未知初相补齐方位。令 $s=\lambda/2$、$\Theta(h)=2\arctan(s/h)$。在临界线校准下，名义终点标量是 $W_k=\cos\Theta$。闭球冠在实验室轴上的投影区间为
+
+$$
+\bigl[\cos\min\{\pi,\Theta(h)+\delta\},\
+\cos\max\{0,\Theta(h)-\delta\}\bigr].
+$$
+
+对 $x<y$，令 $\gamma=(\Theta(x)-\Theta(y))/2$、$\mu=(\Theta(x)+\Theta(y))/2$。清洁标量间距是 $2\sin\mu\,\sin(\max\{0,\gamma-\delta\})$。在 $[H,2H]$ 内要求分辨间距至少 $Hd$ 时，尺度 $s=H\sqrt{4-2d}$ 使顶端对的 $\mu=\pi/2$，并最大化其 $\gamma$。全带达到相同保证。设 $t=\sin(\min\{\arcsin(1/3),\,\delta+\arcsin(\min\{\epsilon,1\})\})$，逐项闭误差半径为 $\epsilon$ 时，最小最坏高度误差为 $2Ht/(1+t)$。 [球冠报告与二比一带的最坏误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293534708)
+
+在任意带 $[H,KH]$ 内，固定目标差 $Hd$ 后，最小清洁标量间距由顶端或底端的合格对给出。固定长度的割线差乘上相位因子 $\cos\delta-\cot\gamma\sin\delta$，正间距在带内至多先升后降。因此只需比较两端。若在顶端对最佳尺度 $H\sqrt{K(K-d)}$ 处，底端间距至少等于顶端间距，则该尺度已最优。否则在两端各自的最佳尺度之间，取两者距离相等且为正的唯一尺度。 [任意带宽的端点化与尺度方程](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293591932)
+
+在 §38.18 的 4096 个有序两道门词中，512 个给出 $W_k$ 的球冠投影，512 个给出 $W_j$ 的球冠投影。两类门词的有效输入轴都返回 $\pm i$，有效输出分别落在 $\pm k$ 和 $\pm j$。其余词允许每个高度产生零报告。$W_j=\sin\Theta$ 对应的中心夹角为 $|\Theta-\pi/2|$，折叠会减小或保留两高度的夹角差。当最优间距为正时，$W_k$ 型词达到任意单点对的最优标量间距，也达到整个二比一带的最优保证。 [门词枚举和分类](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293650185)
+
+### 完整方向和完整旋子能分开同一组高度吗？ {#ou-fiber-intergate-full-reports}
+
+若保留完整终点霍普夫向量，两个候选的球冠中心相距 $2\gamma$。沿两中心之间的最短弧取点，得到最小清洁欧氏间距 $2\sin(\max\{0,\gamma-\delta\})$。若保留完整旋子，撤掉已知的左右门因子后，候选集合是 $q_he^{i\alpha}e^{v\beta}$，其中 $v\perp i$。两个候选的相对旋子可分解为两个 $\mathbb C_i$ 坐标，模长为 $\cos\gamma,\sin\gamma$。两侧自由初相对齐两个坐标的相位，中间横轴角差至多 $2\eta$，故最小旋子弦距为 $2\sin(\max\{0,\gamma-2\eta\}/2)$。两种读数的零误差分辨条件相同。 $\eta\ge\pi/4$ 时，任意两高度已可共享完整旋子。 [完整霍普夫向量](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293680416) · [完整旋子](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293681030)
+
+在 $[H,KH]$ 内，两种完整读数的最小半夹角都由顶端对决定，其最佳尺度为 $H\sqrt{K(K-d)}$。设 $\xi=\sin(\min\{\arcsin((K-1)/(K+1)),\omega\})$。若报告欧氏误差半径为 $\epsilon$，完整霍普夫读数取 $\omega=\delta+\arcsin(\min\{\epsilon,1\})$，完整旋子取 $\omega=2\eta+2\arcsin(\min\{\epsilon,1\})$。最小最坏高度误差均为 $HK\xi/(1+\xi)$，两种公式分别以各自的报告单位计量误差。
+
+### 哪些门间边界可以重置相位？ {#ou-fiber-intergate-checkpoints}
+
+对六爻门词，令 $R^{(m)}=R_m\cdots R_1$。在第 $m$ 道门后插入的右相位搬回制备坐标，其轴为 $\overline{R^{(m)}}iR^{(m)}$。若每个重置边界的轴都平行于 $i$，重置相位可合并到初相。若某处横轴允许任意重置，则根据 $i$ 轴、该横轴、$i$ 轴的三因子分解，任意两个高度都可产生同一个完整终点旋子。要容纳 $r$ 个任意重置边界并使终点输入轴返回 $\pm i$，每个非空区段至少需要两门。互逆右因子配对给出 $2(r+1)$ 道门，其中最后一对可用 $1\to1001$ 保留 $W_k$ 读数。 [边界条件与最短门数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293764411)
+
+若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
+
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
 推导与校准界见[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
@@ -418,10 +445,12 @@ $$
 `ARGUED` 令 $R^2=(1+H_i(P)\cdot h)/2$。在具有指定末方向的整条纤维上，$\bar P Q$ 的实部与 $i$ 分量描出半径 $R$ 的圆，因为右乘 $e^{i\theta}$ 会一起转动这两个分量。因此当 $c>R$ 时没有相容末态，$c=R>0$ 时恰有一个，$0<c<R$ 时恰有两个。后二者的附加有符号读数 $(Pi)\cdot Q$ 分别为 $\pm\sqrt{R^2-c^2}$。符号参考 $Pi$ 可用门字 $(1,330)$ 制备；此读数的绝对误差严格小于 $\sqrt{R^2-c^2}$ 时，两支可分。在此前提下，只用 $T,h$ 重读任意次都会保留两支。[原生纤维相位的门字](appendix-a-rational-orthogonal-gates.md#sec-ou-native-fiber-approximation)
 
 `CERT` 取坐标次序 $(1,i,j,k)$。下列四行须同除以 $\sqrt5$ 才是单位旋子：
+
 $$
 P=(0,1,0,2),\qquad M=(-3,3,1,1)/2,\qquad
 D=(3,-1,3,1)/2,\qquad E=(-3,-1,-3,1)/2.
 $$
+
 从 $P$ 用地址 $273$ 制备 $D$；从 $P$ 依次用 $1,2310$ 制备 $M$，再用 $14$ 制备 $E$。分别沿 $PD$ 和 $PM,ME$ 的短圆弧运动，按这些弧的端点计时。制备 $M$ 的两条指令合在一起给出第一条弧的终点。四个内积为 $P\cdot M=1/2$、$M\cdot E=1/5$、$P\cdot D=P\cdot E=1/10$。故 $M$ 处严格正交，两路均用时 $K_0\log10$。它们都报告 $H_i(D)=H_i(E)=-k$，有符号末态却相差纤维相位 $\bar D E=(-4-3i)/5$。
 
 仪器若保留完整旋子直至施加双侧门，同一门和同一探测轴就能区分这两个制备。若仪器只存下最初读出的量子比特射线，两个密度矩阵相同，对该存储态的任何测量都会给出相同的统计。对两个末态都施加地址 $1$，新的霍普夫方向依次为 $(4i-3k)/5$ 与 $(4i+3k)/5$。沿固定 $+k$ 轴的自旋端口概率为 $1/5$ 和 $4/5$，概率误差小于 $3/10$ 即可区分，等于 $3/10$ 时中点读数 $1/2$ 与两者均相容。理想独立重复七次取多数票，任选一路的误判率均为 $521/15625$。该测量比较指定原生制备的几何弧，逐条指令的物理用时需另行标定。
@@ -808,6 +837,8 @@ $$
 ### 平面计时、弧体固有时与原生门可达性 {#ou-s-arc-actual-spindle-metric}
 
 [平面计时、弧体固有时与原生门可达性](appendix-g-s-arc-common-native-readout.md#s-arc-actual-spindle-metric)
+
+[S 弧限域急性门词、最短时钟及其谱](appendix-g-s-arc-common-native-readout.md#ou-s-arc-confined-acute-words)。
 
 ## 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
 

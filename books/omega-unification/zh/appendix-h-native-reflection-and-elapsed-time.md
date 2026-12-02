@@ -137,6 +137,10 @@ $$
 [完整的有限值域证明与原生实例](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
 给出精确采样假设、带符号锐角守卫，以及体注册与插值的适用边界。
 
+沿同一根连续指针计时，观测者能自由选择从哪里开始一拍吗？取第 $1,2,6,7,11$ 枚正零点所定的素数二相位 $z_j$，配权使 $E z=E z^2=0$。每拍有一半概率等待，其余时候独立取两站的相位差。记单位圆上的指针为 $U_t$，拍长为 $T$，其滑动一拍增量为 $R_t=U_{t+T}\bar U_t$。设在每个起点都测得这组相位差的同一概率律，其支撑 $D$ 只有二十一个点。以概率一，所有有理起点的 $R_t$ 都在 $D$ 内。若可见指针连续，滑动增量也连续，就只能沿整条时间轴保持同一个随机值 $A$。
+
+这时两拍的首谐波读数为 $E A^2=1/2$；独立重复整拍则给出 $(E A)^2=1/4$。只在预先约好的钟沿取样时，各段可沿独立抽取的短弧匀速转动，精确复现独立整拍。把起点在一拍内均匀移动后，窗口通常跨过两段转速不同的弧。按实际五站正权计算，滑动增量落在 $D$ 外的概率约为 $0.610721$。用同一圆弧承载两种观测时，是否保留了钟沿的位置会改变可复算的预测。[五站相位律、滑动钟窗与限速误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334353954) 对于两种太极行时，六站增量律与匀速指针的最优平均角误差见[太极弧钟的分布比较](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-six-station-transport)。
+
 **边界观测的商转移。** [注册纤维上的完整证明](appendix-a-actual-body-transport.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。保留地址与实际锐角原始钟时，最粗细化是射影相等，完整论证见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。
 
 <a id="ou-raw-duration-coarsening-detail"></a>
@@ -243,7 +247,7 @@ $$
 
 ### 完整 Poisson 标记下的轨道回返松弛 {#ou-native-poisson-return-relaxation}
 
-`ARGUED` 隐去一个始终不重抽的零点标记后，原生源状态能否在指令历元趋向均匀，而路径仍保留该标记的记忆？答案是可以。固定一条完整有限有符号轨道或完整射线轨道 $O$，大小为 $d$，始终保留全部 64 地址、严格守卫与地址重数。下文给出历元回返的精确慢首项、同一源保持钟的 Abel 回返首项，以及一个有界跳跃读数的非零长期平均协方差。全部结论在固定轨道上条件化；没有对不同轨道交换极限。
+`ARGUED` 隐去一个始终不重抽的零点标记后，原生源状态能否在指令历元趋向均匀，而路径仍保留该标记的记忆？答案是可以。固定一条完整有限有符号轨道或完整射线轨道 $O$，大小为 $d$，始终保留全部 64 地址、严格守卫与地址重数。下文给出历元回返的精确慢首项、同一源保持钟的 Abel 回返首项，以及一个有界跳跃读数的非零长期平均协方差；[真实时间的逐点证明](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)给出相同慢首项。全部结论在固定轨道上条件化；没有对不同轨道交换极限。
 
 **先确定实际标记尾。** 沿用[完整有符号 Poisson 准备](ch03-s04-poisson-preparations-and-clock-readouts.md)，固定 $a>0$、$u\in\mathbb R$。若正纵坐标 $\lambda$ 的重数为 $m_\lambda$，则绝对标记的质量为
 
@@ -344,7 +348,7 @@ $$
 \end{aligned}
 $$
 
-这是 Abel 时间平均的首项；以下证明不作逐点锐衰减的 Tauberian 推断。
+这是 Abel 时间平均的首项；[逐点回返](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)由真实时长层的独立乘积估计证明，以下 Abel 证明不承担 Tauberian 推断。
 
 **精确持时变换。** 令 $Q_z(t)_{xy}$ 为从 $x$ 以时长 $t$ 到 $y$ 的单步概率，逐一累加地址。每个 $Q_z(t)$ 对称且行和为 $f_{O,z}(t)$。定义
 
@@ -400,7 +404,7 @@ $$
 \sim\frac{\tau_{\min}}{\bar m_O}q(T).
 $$
 
-用 $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ 直接控制差即可，不需谱矩。所有拉普拉斯积分和标记求和因转移概率有界且 $\sum\alpha_\lambda=1$ 可交换。顶层连通时，一致正谱隙还给 $\mathcal A_\alpha(s)=O(s)$；此结论同样没有给出逐点时间衰减率。
+用 $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ 直接控制差即可，不需谱矩。所有拉普拉斯积分和标记求和因转移概率有界且 $\sum\alpha_\lambda=1$ 可交换。顶层连通时，一致正谱隙还给 $\mathcal A_\alpha(s)=O(s)$；其逐点指数界另由[停止乘积证明](appendix-h-native-pointwise-return.md#ou-native-pointwise-boundaries)给出。
 
 ### 源状态松弛之后仍可见的跳跃记忆 {#ou-native-window-memory}
 
@@ -425,7 +429,7 @@ $$
 
 第二式的证明只需将第一式乘以 $J_h(0)$，以有界收敛取期望，再用条件均值 $h/m_z$，减去无条件均值的平方。因此无需假定逐点混合或非算术持时，也不把 Cesàro 协方差误作逐点极限。原完整多标记律在非恒定时长轨道上给严格正值：有限和微分得 $m'_z=-\operatorname{Var}_z(\tau)<0$，两种 $\alpha$ 都保留全部标记。常时长例外、单标记准备或边界 $\kappa=0$ 时方差为零；一般准确判据是 $m_{\kappa\lambda}$ 在所用 $\alpha$ 下是否几乎处处恒定。
 
-这给[持久后验](#ou-native-persistent-posterior-detail)与[平稳路径记忆](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory)一个显式观测后果：历元回返超额与 Abel 回返平均消失，并不使相隔很远的跳跃窗失去共同标记。结论针对完整射线与固定轨道；圆弧体注册可隐藏跳跃，不同轨道也没有共同正的时长下界。源保持规则、正权 $w$、增益 $\kappa$、时间准备及物理钟校准都是既定 `MODEL` 合同。RH 提供算术谱的位置，不选择这些动力学合同，也不由此推出物理统一。
+这给[持久后验](#ou-native-persistent-posterior-detail)与[平稳路径记忆](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory)一个显式观测后果：历元与[真实时间逐点回返](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)的超额消失，并不使相隔很远的跳跃窗失去共同标记。结论针对完整射线与固定轨道；圆弧体注册可隐藏跳跃，不同轨道也没有共同正的时长下界。源保持规则、正权 $w$、增益 $\kappa$、时间准备及物理钟校准都是既定 `MODEL` 合同。RH 提供算术谱的位置，不选择这些动力学合同，也不由此推出物理统一。
 
 <a id="ou-native-censored-epoch-filter-detail"></a>
 
@@ -612,7 +616,7 @@ $Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]=\det H/R_h(2t)<0$�
 连续函数在其 $L^2$ 中稠密，而投影坐标分离点且含常数，Stone–Weierstrass 定理使其多项式一致稠密于连续函数。
 故可用这些多项式逼近 $h$，取该 $L^2$ 范数。平稳性给出各正、负测试时刻相同的逼近误差；
 Cauchy–Schwarz 不等式使有限个反射乘积收敛，足够好的有限次逼近仍有严格负配对。
-这个论证不要求跳跃路径连续。
+这个论证不要求跳跃路径连续。固定已知完整轨道时，[统一有限证书](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-certificate)将这个仿射证明推进为预定时间、系数与几何负裕量，并给出合法体多项式、读数／时间误差和独立整记录的置信界；任意轨道混合仍保留这里的存在性范围。
 
 **可逆例外也有显式负值。** 在有理单位载体上，例外为十二条 Hurwitz 射线。
 置 $h_H(x)=1_{\{x=[1]\}}$，它在其他原生轨道上为零。
