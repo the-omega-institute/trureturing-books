@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a6b8961118b25e11f0d597c1571a0c0b3a48fcc3",
-  "pinned_at": "2026-12-02T05:24:42Z",
+  "pinned_at": "2026-12-02T06:11:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1426,6 +1426,32 @@
       "statement_id": "sha256:6342a29928bbdf2a46a7e7343f61b95df376e93d6b0e185c629d2a312e13cb18",
       "line": 250,
       "signature": "theorem shifted_xi_scattering_norm_lt_one (ε : ℝ) (z : ℂ) (he : 0 < ε) (hz : 0 < z.im) : ‖shiftedXiScattering (ε : ℂ) z‖ < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualXiHeightEnergy.shifted_xi_height_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:5cd1a1dd7cf53decfb25a1238586774ba9ecb95df1b907f5dcfd8f8c63910ba6",
+      "line": 165,
+      "signature": "theorem shifted_xi_height_energy (ε y : ℝ) (he : 0 ≤ ε) (hy : 0 ≤ y) (hs : 0 < y + ε) (a : NNReal) : (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) ((t : ℂ) + y * I)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (shiftedXiScattering (ε : ℂ) (I * (a : ℝ) + y * I)).re) - (∫ t : ℝ, (1 - ∏' k : repeatedIndex zetaZeroData, ((t - (zetaZeroData.gamma k.1).re) ^ 2 + (y - ε) ^ 2) / ((t - (zetaZeroData.gamma k.1).re) ^ 2 + (y + ε) ^ 2)) ∂cauchyMeasure 0 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualXiHeightEnergy.shifted_xi_height_energy_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:5cd1a1dd7cf53decfb25a1238586774ba9ecb95df1b907f5dcfd8f8c63910ba6",
+      "line": 448,
+      "signature": "theorem shifted_xi_height_energy_first_order (a : ℝ≥0) : TendstoUniformlyOn (fun h ratio : ℝ => h⁻¹ * (∫ t : ℝ, ‖1 - shiftedXiScattering (((1 - ratio) * h : ℝ) : ℂ) ((t : ℂ) + ((ratio * h : ℝ) : ℂ) * I)‖ ^ 2 ∂cauchyMeasure 0 a)) (fun ratio : ℝ => 4 * Real.pi * (1 - ratio) * (∑' n : ℕ, (actualData.multiplicity n : ℝ) * cauchyPDFReal 0 a (actualData.gamma n).re) - ∑' n : ℕ, cauchyPDFReal 0 a (actualData.gamma n).re * ∫ u : ℝ, deficit (actualData.multiplicity n) (4 * ratio * (1 - ratio)) u) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -8248,6 +8274,32 @@
       "statement_id": "sha256:cee88ecaab0e0abf51b8761d4b1b07f0407e63f2c32f66921ee7c9c232c8a5ef",
       "line": 157,
       "signature": "theorem colourful_caratheodory {d : ℕ} (p : EuclideanSpace ℝ (Fin d)) (S : Fin (d + 1) → Set (EuclideanSpace ℝ (Fin d))) (hS : ∀ i, p ∈ convexHull ℝ (S i)) : ∃ f : Fin (d + 1) → EuclideanSpace ℝ (Fin d), (∀ i, f i ∈ S i) ∧ p ∈ convexHull ℝ (range f)"
+    },
+    "D5/S3/Geometry/Distances/RationalWindowOrder.rational_order": {
+      "module": "D5/S3/Geometry/Distances/RationalWindowOrder",
+      "name": "D5.S3.Geometry.Distances.RationalWindowOrder.rational_order",
+      "kind": "theorem",
+      "statement_id": "sha256:12f25278e486d10fc459267c39cff3d41d88894c5fb67f394004b12c7b89239f",
+      "line": 53,
+      "signature": "theorem rational_order {n : ℕ} (u v : Vec n) (hk : u ⬝ᵥ v≠0) : (∀ x : Vec n, x≠0 → energy u v x - energy v u x = (u ⬝ᵥ v)^2 / ((u ⬝ᵥ u)*(v ⬝ᵥ v)*(x ⬝ᵥ x)) * ((u ⬝ᵥ x)^2/(u ⬝ᵥ u) - (v ⬝ᵥ x)^2/(v ⬝ᵥ v))) ∧ ((∃ x : Vec n, x≠0 ∧ 0 < energy u v x ∧ energy u v x = energy v u x) ↔ IsSquare ((u ⬝ᵥ u)/(v ⬝ᵥ v)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Distances/RationalWindowOrder.sharp_half_step": {
+      "module": "D5/S3/Geometry/Distances/RationalWindowOrder",
+      "name": "D5.S3.Geometry.Distances.RationalWindowOrder.sharp_half_step",
+      "kind": "theorem",
+      "statement_id": "sha256:12f25278e486d10fc459267c39cff3d41d88894c5fb67f394004b12c7b89239f",
+      "line": 152,
+      "signature": "theorem sharp_half_step : (∀ a b : ℤ, a≠0 ∨ b≠0 → 1/(4*(height a b:ℚ)) ≤ |gap a b|) ∧ (∀ j : ℕ, let (a,b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",

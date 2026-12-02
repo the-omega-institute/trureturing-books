@@ -28,7 +28,7 @@ $$
 
 ### 同一极限 Gram 矩阵下的相干前缀投影 {#ou-coherent-prefix-many-delays}
 
-取正时延并按各自的全谱范数归一化，上式给出相邻时延的相关。另一个具有同一极限 Gram 矩阵的实验把这些方向用作相干钟的前缀态。它使用附录 D.9 的带限谱投影，起点和各前缀的通过率取最小，再对投影优化。[两前缀的投影与带宽](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)
+取正时延并按各自的全谱范数归一化，上式给出相邻时延的相关。另一个具有同一极限 Gram 矩阵的实验把这些方向用作相干钟的前缀态。它在附录 D.9 中自由选取值域包含在频带内的正交投影，起点和各前缀的通过率取最小，再对投影优化。[两前缀的投影与带宽](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)
 
 若须同时保住更多前缀，两个输出维度能接纳多少制备？固定 $m\ge2$ 与正时延 $a_1<\cdots<a_m$，让所有前缀与同一个起点的保真度分别精确保持。 `ARGUED` 先令 $q\downarrow0$，再将带宽参数 $R$ 送到无穷，归一化残差的 Gram 矩阵趋于 $B_{ij}=\min(a_i,a_j)/\sqrt{a_i a_j}$。写 $d_i=\tfrac14\log(a_{i+1}/a_i)$，记 $\rho_j$ 为秩至多 $j$ 的投影在这两个极限下能取得的最优共同通过率。则 $\rho_2=(1+\sum_i\tanh d_i)^{-1}$，$\rho_m=1-(1+\sum_i\coth d_i)^{-1}$，而 $\rho_{m+1}=1$。例如时延取 $1,4,16$，从两个输出维度增至三个、四个，最优通过率依次为 $3/5,6/7,1$。
 

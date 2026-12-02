@@ -303,6 +303,8 @@ Zero counting gives $e_T/a_T^3\asymp(\log T)^4/T$, so it suffices that $T\eta^2/
 
 Independently redraw the already constructed three-slot composite under the same hidden route. The population separation condition above suffices for an exact adaptive discrimination lower bound. With the two alternatives calibrated, the minimum fixed-confidence budget has order $a_T^{-6}\eta^{-4}$ and an exact asymptotic constant. The fixed geometric analyzer attains the same order. [Theorem and complete proof](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
 
+A separate observation interface adds just one disclosed total phase-parity sign and gives the same forward cubic channel without an additive Landau remainder on an exactly calibrated weighted $\ell^1$ domain. Its actual route separation at fixed feasible $T$, fresh-call converse and full equal-time controls appear in the [exact finite-height flagged readout](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-finite-phase-parity).
+
 ### How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-clairaut-speed-noise}
 
 [Read the derivation](appendix-a-clock-rate-inversion.md#ou-lapse-speed-noise)
