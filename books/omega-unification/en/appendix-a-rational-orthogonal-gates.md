@@ -1,6 +1,10 @@
-# Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
+# G.6 Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
 
 In the [clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), two successive native gates can produce a right turn on the unit spinor sphere. Which turns survive when the initial spinor must have a rational homogeneous representative?
+
+`ARGUED` Can a word of native gates take a rational ray to a state at projective angle $\pi/4$ from it, with projective fidelity $\kappa=1/2$? Write $N(X)=X\cdot X$ and $h_a=2u_a=(1,\pm1,\pm1,\pm1)$ for twice the unit trigram rotor $u_a$. Since $N(h_a)=4$, each bilateral gate $X\mapsto h_aX\bar h_b/4$ preserves rational coordinates and squared norm. Take the norm-preserving representatives $X,Y$ at any two points along the same gate sequence. Their fidelity is $\kappa(X,Y)=[(X\cdot Y)/N(X)]^2$. A rational square cannot equal $1/2$, and rescaling either homogeneous representative leaves $\kappa$ unchanged. The additional projective operation $F(X)=(1+i)X$ multiplies the squared norm by $2$. Reading $v\mapsto qvq^{-1}$ along $[1],[1+i],[i]$, the probe $i$ gives $i$ throughout, while $j$ gives $j,k,-j$. [Quarter turn in OMEGA Math](https://github.com/the-omega-institute/trureturing-books/blob/fed683dcd2ae2ca272934e554f88096da4004bb6/books/omega-math/en/ch03-canonical-ternion-manifold.md#ex-ch03-five-anchors-and-closure)
+
+How closely can one native gate approach the half-step reading? Vary the integer input $X=(a,b,-b,0)$ with $b>0$, using the same trigram $h=1+i+j+k$ for both sides of the gate. The rotation cycles the three imaginary coordinates, giving $Y=(a,0,b,-b)$ and passing the mod-$4$ divisibility test on every trial. With $t=a/b$ the fidelity is $\kappa(X,Y)=[(t^2-1)/(t^2+2)]^2$. Taking rational $t$ tending to $\sqrt{4+3\sqrt2}$ makes this one-gate fidelity arbitrarily close to $1/2$. At $t=23/8$ it exceeds $1/2$ by $89/95922$. This family varies the input. We now fix the two gates in the clock experiment and require equal leg lengths with a right turn at their common vertex.
 
 ## Equal legs and the integer approximation
 
@@ -37,9 +41,74 @@ To see the restriction, write $d=4k$ in the preceding calculation. Then $D=16k^2
 
 Conversely put $\beta=(3+\sqrt5)/2$. The form is the norm of $X-\beta Y$ in the ring of integers of $\mathbb Q(\sqrt5)$. This ring is norm Euclidean: rounding both coefficients in the basis $1,(1+\sqrt5)/2$ leaves absolute norm at most $3/4$. For each prime of $l$ choose one of its two conjugate prime factors, and use that factor to twice its exponent in $l$. Their product has norm $l^2$ and no rational prime divisor in the ring. Multiplication by $\beta^{-n}$ yields positive coprime $X,Y$ with $X^2-3XY+Y^2=l^2$ as large as desired. The inputs $(8XY+l^2,4lX,4lY,0)$ are primitive because $XY$ is a unit at every prime dividing $l$. They give the predicted limit. For $l=11$ one may start at $(X,Y)=(16,3)$ and iterate $(3X-Y,X)$.
 
+`ARGUED` On the Pell family above, the single gate $910$ and the ordered pair $30030,14$ always reach the same signed spinor. Accumulating logarithmic clock time along each route gives a difference that depends explicitly on preparation height. Let $H=8t+1$ be the largest absolute coordinate of the primitive input, $N=64t^2+64t+17$ its squared norm, and $S=(H+1)^2-3$. Both overlaps along the broken route equal $S/N$, and the direct overlap is $(S^2+16)/N^2$. The broken time minus the direct time, in clock units $K$, is therefore
+
+$$
+d_H=\log(1+16/S^2)\sim16/H^4 .
+$$
+
+These identities follow by taking the endpoint inner products for the three gate actions and using $x^2-3xy+y^2=1$. The difference is positive at every finite height in this family.
+
+`MODEL` Use the [full Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Share one zero ordinate $\Gamma$ between the two arms of a record, prepare independent records, and take $(1-\cos(\Gamma d_H))/2$ as the conditional click probability. An exactly equal-time control has zero click probability. Write $A$ for the full-spectrum coefficient in $1-\Re F(d)\sim(A/2)|d|\log(1/|d|)$. For a fixed frequency band, renormalize the retained law and let $V$ be its positive second moment. To obtain at least one click with miss probability at most a fixed $0<\alpha<1$, the minimum independent record counts for the two preparations satisfy
+
+$$
+M_{\rm full}\sim\frac{H^4\log(1/\alpha)}{16A\log H},
+\qquad M_{\rm band}\sim\frac{H^8\log(1/\alpha)}{64V}.
+$$
+
+The full-spectrum click probability per record is asymptotic to $16A\log H/H^4$. In a fixed band the quadratic cosine term gives $Vd_H^2/4$. For single-record probability $p$, the chance of missing every click in $M$ records is $(1-p)^M$. Resolving these routes depends on the spectrum the observer can prepare and the number of independent records.
+
+`MODEL` The Pell-family calculation uses an independent preparation for each record. In a different equal-leg experiment on the octant, a block of $d$ trials shares one preparation, and the detector counts clicks. Compare the direct arc $i\to k$ with the broken route $i\to j\to k$ using one fixed unit direction for both the input and detector axes. At each trial draw a fresh right rotation $B$ and relative gate $Q$ independently of the height and the other trials. Take $B$ uniform on the twelve tetrahedral rotations and independently choose $Q$ as a half-turn about $y$ or $z$ with probabilities $2/3$ and $1/3$. The left rotation is $BQ$. Set $h=\log(65/64)$. Under [the classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), draw a signed nontrivial zero ordinate with probability proportional to its analytic multiplicity times $2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. The block shares $V=(1-\cos(\gamma\log 3))/2$. Set $s=2V-1$ and use the co-mounted detector model with conditional mean operators $M_D=\operatorname{diag}(-1,s,-s)$ and $M_B=\operatorname{diag}(s,-1,-s)$. For a fixed common unit axis $w$, the click probability is one half plus half the reading $w^{\mathsf T}BQM B^{\mathsf T}w$. Uniform tetrahedral conjugation averages the reading to $\operatorname{tr}(QM)/3$. Averaging over $Q$ then gives the conditional direct and broken click probabilities $p_\pm(V)=(5\pm2V)/9$. An integer preparation also draws once per block, sampling an integer point $x^2+y^2=R^2$ with arbitrary fixed probability weights on one positive integer radius. Set $V=y^2/R^2$ and use the same Bernoulli response functions. [Common detector axis and gate distribution](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
+
+`ARGUED` Write $C$ for the number of clicks in the $d$ trials and $(n)_k=n(n-1)\cdots(n-k+1)$. Conditional independence gives $\mathbb E[(C)_k]/(d)_k=\mathbb E[p_\pm(V)^k]$ for $1\le k\le d$. The factorial moments determine a count law supported on $0,\ldots,d$, and both affine click functions have nonzero slope. An integer preparation weighted for this fixed population therefore matches all count probabilities on one route exactly when the two laws of $V$ agree through degree $d$. The same weights then work on the other route.
+
+`CERT` Radius $5$ gives the four levels $0,9/25,16/25,1$. In that order the unique weights matching the first three moments are approximately $0.11133140,0.21921078,0.38575529,0.28370253$. With four trials per block, this preparation and the original spectrum give different count distributions. The polynomial $P(v)=v(v-9/25)(v-16/25)(v-1)$ vanishes at each level, while the full spectrum gives $\mathbb E P(V)\simeq-0.0050314599434351$. Expanding the binomial probabilities for four trials cancels all terms through degree three. The five differences in count probabilities alternate in sign. Their total variation is $8(2/9)^4|\mathbb E P(V)|\simeq0.00009815986477057$, attained by sorting the counts by parity. Enumerate the allowed levels $v$ at each candidate radius. Moment matching is possible precisely when the target moment vector lies in the convex hull of the points $(v,v^2,\ldots,v^d)$. For $d=1,\ldots,8$, testing the radii in increasing order gives least positive integer radii $1,5,5,25,25,65,65,205$, respectively. [Population moment criterion, lattice enumeration, and prime-side enclosures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292228035)
+
+`ARGUED` Return now to the small arcs of the Pell family. They can be concatenated repeatedly on the same input. Compare the closed words $(30030,14,33)$ and $(910,33)$, where $33$ is the inverse of $910$. Both arms return exactly to the initial spinor each cycle with positive overlap on every leg. Write $s=S/N,\ g=(S^2+16)/N^2$. The slower arm takes normalized time $c_H=-2\log s-\log g\sim16/H$ per cycle. Give each arm a fixed normalized time budget $T>0$. The maximum number of complete cycles is $m=\lfloor T/c_H\rfloor$, so
+
+$$
+m\sim TH/16,\qquad m d_H\sim T/H^3 .
+$$
+
+This is the largest accumulated clock difference within this family of closed words at the stated budget. The calculation uses the common inverse gate and the expansions $1-s\sim4/H,\ 1-g\sim8/H$.
+
+`MODEL` For the symmetric full-spectrum preparation of the Pell family, first share one ordinate across the entire path and make one click measurement after phase accumulation. Its probability is $[1-F(md_H)]/2\sim(3AT/4)\log H/H^3$. Drawing a fresh independent ordinate on each cycle and sharing it across both arms of that cycle gives $[1-F(d_H)^m]/2\sim AT\log H/H^3$ for the same measurement, since $m[1-F(d_H)]\to0$. In a symmetric fixed frequency band the corresponding leading terms are $V(md_H)^2/4$ and $Vm d_H^2/4$. Comparing the two concatenation experiments requires specifying how long the clock reference is held fixed within a record.
+
+`CERT` Could a different common reset word shorten each cycle and allow more repetitions within the time budget? For every input in this Pell family, the single gate $33$ already minimizes logarithmic return time from the common endpoint to the original spinor among positive-overlap paths using all $64$ gates. This comparison varies the common reset word with both outward paths fixed as above.
+
+At the first height $H=25$, start at the endpoint and store the largest rational path overlap product for each state. Process the available state of largest product and try every gate. The original spinor is first removed from the queue with product exactly $g$. The remaining inputs have $H\ge193$ and chord distance $\rho$ from the unit spinor $1$ satisfying $\rho^2\le6/H+10/H^2<1/25$. Until the first gate with unequal left and right factors, each step acts by conjugation and preserves this distance. That gate moves $1$ by at least a unit chord, so its step from the current state has length greater than $3/5$. The direct reset has chord less than $2/5$, leaving only gates with equal factors to consider.
+
+Put $r=x/y$ and remove the common scale $4y$ from the imaginary coordinates. From $(-1,0,r)$ to $(r,1,0)$ each conjugation gate acts by a signed coordinate permutation. Let $L$ be the direct squared edge length. The time along a path is at least the sum of $1-h$ over its steps, with $h$ the step overlap. Direct time is at most $(1-g)/g$, and $g>23/25$. Hence any competitive path has total squared edge length at most $11L/10$. Loops between repeated states can be removed. The recurrence gives $2618/1000\le r\le8/3$. Bound each squared coordinate difference from below on this interval and $L$ from above, then enumerate simple prefixes from the common endpoint that fit the budget. There are $21$ prefixes including the empty one. Only $(33)$ and $(2145,1)$ reach the original state. The latter retraces the two original legs and gives product $s^2<g$.
+
 ## Unequal legs
 
 `CERT` Unequal legs allow an integer input to give an exact right turn. Normalize the homogeneous vector $(-109,25,63,-13)$ and apply gates $30030,14$ in order. Let $a,b$ be the angular lengths of the two short legs and $c$ that of the direct arc. The three inner products give $\cos a=54/73$, $\cos b=50/57$ and $\cos c=(54/73)(50/57)$. The spherical cosine law gives a right angle at the turn. The direct gate $910$ reaches the same spinor.
+
+<a id="ou-native-unequal-altitude-clock-split"></a>
+
+**What do the endpoint overlap and corner height tell us about the two leg clocks?** `ARGUED` Write $u=\cos a,\ v=\cos b$ for the leg cosines of a spherical right turn and $p=uv\in(0,1)$ for the endpoint overlap. In a common spatial frame one can measure the height $h$ of the corner above the direct arc. This is also the distance between the paths when arbitrary continuous monotone retiming is allowed. Put $s=\sin^2h$ and use the calibrated logarithmic readings $T_1=-K\log u,\ T_2=-K\log v$ with $K>0$. [Trace distance and altitude](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-right-trace-distance)
+
+$$
+s_*=\frac{1-p}{1+p},\qquad
+(1-p^2)(s_*-s)=(u-v)^2
+=2p\bigl(\cosh((T_1-T_2)/K)-1\bigr).
+$$
+
+The first equality follows by expanding the height formula $(1-p^2)s=(1-u^2)(1-v^2)$. At fixed $p$, let the larger leg cosine $u$ run from $\sqrt p$ towards $1$ with $v=p/u$. The two real acute legs realize exactly $0<s\le s_*$. Equal legs reach the maximum, and including a zero-length leg adds $s=0$. This interval describes right turns on the round sphere. A specified pair of native gates at rational input can impose additional restrictions. The total clock reading is $U=-K\log p$. The individual readings are $(U-D)/2$ and $(U+D)/2$, where
+$$
+D=|T_1-T_2|=M_p(s_*-s),\qquad
+M_p(t)=2K\operatorname{arsinh}\sqrt{\frac{(1-p^2)t}{4p}} .
+$$
+Exchanging the legs preserves $p,s$, so these two spatial observations determine the readings up to exchange. A separate measurement of the Levi-Civita rotation magnitude $\Phi$ around the same triangle gives a consistency check. From $\tan(\Phi/2)=\tan(a/2)\tan(b/2)$ one obtains $\sin^2\Phi=s\,s_*$. [Parallel transport and the split clock](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+
+Hold $p$ exact. If two feasible values of $s$ differ by at most $\delta$, where $0<\delta<s_*$, the largest possible difference in recovered $D$ is $M_p(\delta)$. Indeed, $M_p$ is increasing and concave with $M_p(0)=0$, and $s=s_*$, $s'=s_*-\delta$ attain the bound. Near equal legs the worst error in the clock difference is therefore asymptotic to $K\sqrt{(1-p^2)/p}\,\sqrt\delta$. Each sorted leg reading has half this error. For the integer input above, $p=900/1387$, $s=1807337/10023921$ and $s_*=487/2287$. The recovered difference is exactly $K\log(1825/1539)$. At this particular $p$, balance requires the irrational leg cosine $30/\sqrt{1387}$. The continuous spherical model attains the worst error, while the bound also applies to the rational native inputs.
+
+Suppose one also records where the perpendicular foot falls along the direct arc. Let $\lambda$ be its angular distance in radians from the labelled start and $c=\arccos p$ the angular length of the direct arc. The normalized projection gives $u=\cos h\cos\lambda$ and $v=\cos h\cos(c-\lambda)$. The signed difference and its derivative are
+$$
+J=T_1-T_2=K\log\frac{\cos(c-\lambda)}{\cos\lambda},\qquad
+\frac{dJ}{d\lambda}=\frac{K\sin c}{\cos\lambda\cos(c-\lambda)} .
+$$
+For $0<\lambda<c<\pi/2$ the denominator equals $[p+\cos(2\lambda-c)]/2$. Every interior foot occurs in a real spherical right turn by setting $\cos^2h=p/[\cos\lambda\cos(c-\lambda)]$. At fixed $p$, changing the foot reading by at most $\eta$ radians changes the signed clock difference by at most $K\tan(c)\,\eta$. This global Lipschitz constant is sharp. The derivative approaches $K\tan c$ at either endpoint and stays strictly below it inside the arc. At equal legs the foot bisects the arc and the slope is $2K\tan(c/2)$. Reflecting the foot to $c-\lambda$ preserves the height and reverses the sign of $J$. In the integer example $v>u$, hence $\lambda>c/2$ and the first leg takes longer on this clock.
 
 `ARGUED` Both legs can be arbitrarily short at once. Take a homogeneous representative $q=(w,1,1+t,1-t)$ and write $N=q\cdot q$. For $t\ne0$ the right-angle condition reduces to $w^2(3t-4)=-3t^3+2t^2+3t+12$. With $X=112/(3t-4)$ and $Y=3wX$ this gives the elliptic curve
 
@@ -59,11 +128,296 @@ $$
 
 A half-integral midpoint makes the numerator odd. Thus an exact right angle with integral endpoints forces $y$ to be integral at that same scale. When $mn\le2N$, the first numerator term is a multiple of $4N$ and its distance to $mn$ is at least $mn$. A half-integral midpoint therefore gives $|\cos\phi|\ge\tan(a/2)\tan(b/2)$ for leg angles $a,b$. `CERT` The bound is sharp. Apply $105$ then $5$ to $x=(0,-j-1,-j,-2)$ with positive integer $j$. Here $2y=(1,-2j-3,1-2j,-3)$, $z=(2,-j,-j-1,0)$, $N=2j^2+2j+5$, and $(m,n,d)=(1,9,10)$. The two legs shrink with $b/a\to3$ while the angle attains the bound in every case.
 
+`ARGUED` Take two shortest arcs on the unit two-sphere, with start $A$, right-angle turn $B$, and endpoint $C$. Let the leg angles be $\alpha,\beta\in(0,\pi/2)$ and suppose their half-angle tangents $s=\tan(\alpha/2)$ and $t=\tan(\beta/2)$ are rational. In the frame formed by $B$ and the two orthogonal unit tangents at the turn, all three vertices have rational coordinates because both leg angles have rational sines and cosines. Compare the direct shortest rotation, the two leg rotations composed in order, and the relative rotation obtained by following the two legs and then undoing the direct rotation.
+
+Write $D,F,R$ for the squared scalar parts of the respective unit quaternion lifts, and set $P=(1+s^2)(1+t^2)$ and $Q=1+s^2t^2$. Since $A\cdot C=\cos\alpha\cos\beta$, we have $D=(1+\cos\alpha\cos\beta)/2=Q/P$. The leg rotation axes are orthogonal, so the scalar part of their quaternion product is the product of their half-angle cosines, giving $F=1/P$. The relative rotation fixes $A$, so the vector part of its lift lies along $A$. The vector part of the direct lift is perpendicular to $A$. The lift for the two legs is the direct lift times the relative lift, and the dot product of the two vector parts vanishes. Thus $F=DR$ and $R=1/Q$.
+
+All three rotations have rational matrices. For each shortest rotation between unit endpoints $x,y$, let $Kz=(x\times y)\times z$. The rotation matrix is $I+K+K^2/(1+x\cdot y)$. For a rotation matrix $M$ whose unit quaternion lift has scalar part $w\ne0$, the three vector components are the corresponding entries of $M-M^{\mathsf T}$ divided by $4w$. For a rational rotation matrix with $w\ne0$, a rational unit lift exists exactly when $w^2$ is a rational square. The three squared scalar parts here are strictly positive, so this criterion applies to each rotation. The identity $F=DR$ implies that if any two entries are squares, the third is also a square.
+
+In the order direct, two-leg, relative, a $1$ marks the existence of a rational unit lift. The table realizes all five possible patterns. The three patterns with exactly two rational unit lifts are excluded by $F=DR$. A reduced positive fraction is a rational square exactly when its numerator and denominator are both integer squares.
+
+| Lift pattern | $s$ | $t$ | $D$ | $F$ | $R$ |
+| --- | --- | --- | --- | --- | --- |
+| `000` | $1/3$ | $1/2$ | $37/50$ | $18/25$ | $36/37$ |
+| `001` | $4/5$ | $2/3$ | $289/533$ | $225/533$ | $225/289$ |
+| `010` | $1/2$ | $1/2$ | $17/25$ | $16/25$ | $16/17$ |
+| `100` | $9/32$ | $11/24$ | $225/289$ | $589824/770185$ | $65536/66625$ |
+| `111` | $12/91$ | $9/16$ | $85264/113569$ | $2119936/2839225$ | $132496/133225$ |
+
+[Source for the five rational unit lift patterns](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309208147)
+
+`ARGUED` If the product of the half-angle tangents is a rational square, write $st=(a/b)^2$ with coprime positive integers $a,b$. A rational unit lift of the relative rotation would make $Q=1/R$ a rational square, so $b^4Q=a^4+b^4$ would have a rational square root. A rational square root of an integer is an integer, which contradicts Fermat's theorem on sums of two fourth powers. For equal legs, $s=t$, so the folded rotation has $F=(1+s^2)^{-2}$, a rational square, while $R$ is nonsquare. Since $F=DR$, $D$ is also nonsquare. Thus every strictly acute equal-leg sample with rational half-angle tangent has a rational unit lift only for the folded rotation, giving pattern `010`.
+
+The endpoint inner product $K=2R-1$ for the same unit tangent probe transported along the two routes cannot distinguish all lift patterns. Take $(s,t)=(1/4,1/4)$ and $(1/2,1/8)$. Both have $st=1/16$, giving $R=256/257$ and $K=255/257$. Substitution gives $(D,F)=(257/289,256/289)$ and $(257/325,256/325)$, respectively. The latter two fractions are reduced and their denominator $325$ is nonsquare, so the second sample has pattern `000`. [Proof of the equal-leg classification and equal-reading counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
+
+## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
+
+Use the [two native right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order) based at the same point. Each of $A,B$ takes time $4\tau$.
+
+What happens if the two orders are replayed many times? Let $U,V$ be the near-identity unit-quaternion lifts of the round-frame rotations for $AB,BA$. They have the same scalar part $\cos\eta$, with $s=\sin(\alpha/2)$ and
+$$
+\cos\eta=1-s^2(1-a^2),\qquad |U-V|=2s^2\sqrt{1-a^4}.
+$$
+Indeed the reflection interchanging the $i,j$ coordinates fixes $q$, takes $A$ to $B$ and $n_A$ to $n_B$, and reverses the orientation of the tangent space. Their oriented rotation axes consequently have dot product $-a^2$. The two quaternion products differ in the sign of their cross term.
+
+`ARGUED` Raising each product to the $N$th power multiplies the difference of their vector parts by $\sin(N\eta)/\sin\eta$. Their scalar parts still agree. For all sufficiently small $t$, uniformly in $N\ge1$, the principal frame discrepancy between the two $N$-fold replays is therefore
+$$
+4\arcsin\!\left(s^2\sqrt{1-a^4}\,\frac{|\sin(N\eta)|}{\sin\eta}\right).
+$$
+Since $\eta\sim2\sqrt2\,t^3$, the largest achievable discrepancy, interpreted as a supremum over $N$, is $4t^2+O(t^4)$. For the lower bound take the nearest integer to $\pi/(2\eta)$, giving $|\sin(N\eta)|\ge\cos(\eta/2)$. With a fixed time budget $S>0$, the number of complete blocks is $\lfloor S/(8\tau)\rfloor$. Now $N\eta=O(t)$, and the discrepancy is asymptotic to $S t^3/(\sqrt2 K)$.
+
+A different stitching gives a finite limiting frame angle. Follow $AB$ and the reverse of $BA$ in each block. As a reference follow $AB$ and its own reverse. The two blocks again have identical ordered arc times and abelian holonomies. Their round transports are respectively a rotation through $\kappa(t)$ and the identity. Given $0<\delta<\pi$, take $N=\lfloor\delta/\kappa(t)\rfloor$. The resulting discrepancy tends to $\delta$, at an elapsed time $16\tau N$ asymptotic to $2\sqrt2 K\delta\,t^{-3}$. The placement of the reverse paths determines whether the small rotations accumulate about the same axis.
+
+Does a fixed time budget force every ordering to approach the same round-frame reading? For $N=\lfloor S/(8\tau)\rfloor$, form a word using $N$ copies each of $A$ and $B$, in any order. Every word has identical ordered arc times and abelian holonomy. The largest principal angle between the round frames of two such words is of order $t$ as $t\downarrow0$, for every fixed $S,K>0$.
+
+`ARGUED` Choose the near-identity lifts of the single-loop rotations. The quaternion distance from the lift of $B$ to the inverse lift of $A$ is $\varepsilon=s\sqrt{2(1-a^2)}$. This follows from their equal half-angle and the oriented axial dot product $-a^2$. In any word replace every $B$ by that inverse. The new product is the identity, and the chord from the original product is at most $N\varepsilon$ since left and right multiplication preserve quaternion distance. Thus the chord between two original products is at most $2N\varepsilon$, giving an angular upper bound $4\arcsin(N\varepsilon)=O_{S,K}(t)$ at sufficiently small $t$, when $N\varepsilon<1/\sqrt2$ puts the lift on the principal branch.
+
+To attain this order, compare $A^p B^p$ with $B^p A^p$ and pad both by the same word containing the remaining $N-p$ copies of each loop. For $p=\lfloor\lambda N\rfloor$, $0<\lambda\le1$, the same commutator calculation gives a principal angle
+$$
+4\arcsin\!\left(\sin^2(p\alpha/2)\sqrt{1-a^4}\right).
+$$
+Dividing by $t$ gives the limit $8\sqrt2\sin^2(\lambda S/(16K))$. Taking $\lambda=\min(1,8\pi K/S)$ makes this positive at every budget. With the same two native corners, the interleaved words $(AB)^N$ and $(BA)^N$ give an order-$t^3$ discrepancy and grouping them can give an order-$t$ discrepancy. Both tend to zero at fixed budget.
+
 ## Ordered pairs agreeing on every spinor
 
 **How many native gate pairs obey the angular bound?** `CERT` Among all $4096$ ordered pairs of native gates, $640$ agree on every spinor with a single native gate. These split into $64$ repeated gates and $576$ ordered pairs of distinct gates. To see the split, write a trigram as $(1+u)/2$, with the imaginary sign vector $u$ a vertex of the cube. If two such vectors differ in $k$ coordinates, the scalar part of their ordered trigram product is $(k-1)/2$. The left and right quaternion products represent a single native gate exactly when both equal native trigrams up to a common sign. Checking the imaginary parts then leaves precisely the distances $(0,0)$ and $(2,2)$ on the two sides.
 
 `ARGUED` Every pair in the class of $576$ has the same rational angular restriction as the gates $30030,14$. The $24$ proper rotations of the cube permute transitively the $24$ ordered pairs of vertices at distance $2$. A rotation fixing one vertex cyclically permutes its three distance-$2$ neighbors. Choose the left and right rotations independently to carry the reference pair of trigrams to the prescribed ones. If their unit quaternion lifts are $p,r$, the isometry $q\mapsto pq\bar r$ intertwines both gates and preserves the three sphere distances. The coordinate quarter turns have lifts proportional to $1+i$ and $1+j$ and generate the cube rotations, so the isometry and its inverse preserve rational projective inputs. For the $64$ repetitions, the right corner requires angular length $\pi/2$. Thus throughout all $640$ pairs, every nondegenerate exact right turn with equal legs and rational projective input has common leg length strictly greater than $\arccos(1/3)$. The hypothesis on the product is equality on every spinor. Equality at a single chosen input or after Hopf projection gives a different condition.
+
+`ARGUED` Two nonparallel oriented Hopf axes at the endpoint erase the common sign. Comparing these readings on all inputs gives $384$ further two-gate words with a unique native single-gate match, each satisfying $GF=-H$. The left and right Hamming distances are $(2,0)$ or $(0,2)$. Distance $0$ gives the negative of a native factor, while distance $2$ gives a positive native factor. Each case has $24\cdot8$ ordered pairs.
+
+On the unit spinor sphere modulo sign, the short-arc angle is $\arccos|x\cdot y|$. Among these $384$ words, the shortest common leg of a nondegenerate equal-leg right turn is $\arccos((1+X_*)/4)\simeq0.877733$ radians, where $X_*$ is the root of $X^3-5X^2+51X-71=0$ in $(1,\sqrt{3})$. Independent left and right cube rotations and quaternion conjugation reduce all these ordered pairs to address $1$ followed by $6$, with single-gate address $3003$. Equal legs require signed overlaps that are equal or opposite.
+
+For the reference word, take $t=q(-i-j-k)\bar q$. The leg overlaps are $(1-t_i-t_j-t_k)/4$ and $(1-t_i+t_j+t_k)/4$, and the signed start-to-end overlap is $(-1-t_i+t_j-t_k)/4$. When the signed leg overlaps agree, write $t=(-X,Y/\sqrt2,-Y/\sqrt2)$, so $X^2+Y^2=3$ and $s=(1+X)/4$. Perpendicular tangents at the corner require a start-to-end overlap of $s^2$, giving $4\sqrt2Y=X^2-2X+5$. Squaring gives $(X+1)(X^3-5X^2+51X-71)=0$. The cubic is strictly increasing and takes opposite signs at $1$ and $\sqrt3$. The positive choice of $Y$ satisfies the unsquared equation, so the root realizes a right turn. The other root $X=-1$ gives $s=0$. If the leg overlaps are opposite, then $t_i=1$. With $U=t_j-t_k$, the start-to-end overlap minus the product of the leg overlaps is $-(U-2)^2/16$. Its vanishing again makes both leg overlaps zero. The other possible common leg angle is therefore $\pi/2$. A rational projective input gives rational $X$. The cubic has no rational root, so $\pi/2$ is the only angle for those preparations.
+
+The bound is also attained with a preparation on the Clifford torus. A quarter turn of the left frame about $k$ gives the word $2,3$ and the single gate $1001$. The target vector becomes $t'=(-Y/\sqrt2,-X_*,-Y/\sqrt2)$. Choose a unit vector $u$ in $i^\perp$ with $u\cdot t'=-1$. The projection of $t'$ into that plane has length greater than $1$, so this is possible. The preparation rotation sends $i$ to $u$ and $(-i-j-k)/\sqrt3$ to $t'/\sqrt3$. The vector pairs have the same Gram matrix and both span a plane, so the map extends to a proper rotation. Either unit spinor lift has $i\cdot(qi\bar q)=0$, placing it on the Clifford torus.
+
+The endpoint readouts agree. At the same constant speed $v$, the broken route takes $2a/v$ and the direct route takes $\arccos(\cos^2a)/v$. Their difference strictly increases with the common leg angle $a\in(0,\pi/2]$ and has minimum approximately $0.605139/v$ at the preparation just constructed. The clock measures shortest arcs in the sign quotient. The torus condition applies to the initial state. A quarter-circle example uses only half-units. Starting at $(1+i-j-k)/2$, gates $1,6$ give $(1-i-j+k)/2$ and $(1+i+j+k)/2$, in that order. Gate $3003$ gives the antipode of the last state. The three states of the broken route are pairwise orthogonal, so the respective times are $\pi/v$ and $\pi/(2v)$.
+
+**How a repeated gate moves between ticks.** `MODEL` Run the left and right rotors of a native gate from the identity to their positive-real representatives at constant angular rates within one tick. Write the rotors as $e^{\pi e/3},e^{\pi f/3}$ for unit pure imaginary quaternions $e,f$. Set $U(\phi)q=e^{\phi e/2}q e^{-\phi f/2}$ and $\theta=2\pi/3$. The inverse of $F=U(\theta)$ is another native gate, and $F^{-1}=F^2$. In a repetition each tick takes half the total time $T$. At time $tT$ the paths are $U(-\theta t)x$ and $U(2\theta t)x$. The repetition continues along the same circle across the tick boundary. The right angle above belongs to the short great-circle arcs between gate endpoints. The pulses here traverse a small circle, with the repeated gate running at twice the speed of the single gate. The Taiji S-arc and outer semicircle can share a clock at the same speed because their lengths agree. Here separate speed settings make the external clocks agree. [The Taiji S-arc constant-rate law](https://github.com/the-omega-institute/trureturing-books/blob/233ff1a0bf2e1174a98c7ea444cc83d6c22c5e1e/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L75)
+
+`ARGUED` The map $U(\phi)$ fixes the plane $eq=qf$ and rotates the orthogonal plane $eq=-qf$ through $\phi$. If the three gate endpoints $x,Fx,F^2x$ are pairwise orthogonal, the squared norm of $x$ in the rotating plane is $m=2/3$, since $\langle x,Fx\rangle=1-m+m\cos(2\pi/3)=0$. The signed inner product of the two paths at equal times is therefore $c(t)=(1+2\cos(2\pi t))/3$. At a chosen exposure time, select unit axes $n,u$ in advance and take one reading $u\cdot(qn\bar q)$. Its largest gap between the paths is $2\sqrt{1-c(t)^2}$. The relative spinor turns the Hopf direction through at most $2\arccos|c(t)|$. Pointing the probe perpendicular to the relative rotation axis and reading along the difference of the two outputs attains the bound. The midpoint gap is $4\sqrt2/3$, and only $t=1/3,2/3$ reach $2$. With exact preparation and timing, the two reports are disjoint at an optimal exposure when each absolute reading error is below $1$. At error $1$ both can report zero.
+
+`CERT` For the Clifford divider input $x=(1,1,1,-1)/2$, the word $(1,1)$ and gate $30030$ both end at $(1,-1,1,1)/2$. At $T/3$ the common known change of frame $U(\theta/3)$ cancels the single gate's phase, leaving $x$ and $Fx=(1,1,-1,1)/2$. Since $\bar x Fx=k$, the setting $n=i,u=-k$ reads $1,-1$. The change of frame can be absorbed into the two calibrated probe axes. When the endpoint calibration supplies only the common ray, an exposure at $T/4$ with $n=j,u=i$ gives the shortest compatible word length for the two-gate record. The two-gate spinor is $(3,5,-1,-1)/6$ with reading $-1/9$. Every native single gate has spinor displacement at most $\pi/6$ at that time, so its initial Hopf direction $i$ turns by at most $\pi/3$ and its reading is at least $1/2$. Absolute error below $11/36$ on each report still excludes every native single gate. The endpoint excludes the empty word. This conclusion uses the short generator for each tick. If a single tick can use $U(2\theta t)$, it reproduces the entire continuous record.
+
+**Two exposures in a common unknown frame.** Keep the preparation, short pulses, and external clock above. At $T/2,T$, record the oriented Hopf directions for the same fixed body axis $i$. The two exposures share one unknown spatial rotation, so the record retains only the angle $\beta$ between the directions. A separately calibrated instrument reports the final real ray. Each hypothesis allows final projective angular error $\delta$ and directional angular error $\varepsilon$ per exposure. The two instruments' errors can vary independently. The word $(1,1)$ gives $k,-k$ at the two exposures, with angle $\pi$.
+
+The 64 addresses of §38.18 give the single-gate reports by direct substitution. Let $A=(1+s)/2$ and $B=(1+t)/2$, where $s,t$ are pure imaginary quaternions with three coordinates in $\{\pm1\}$. The single gate has midpoint $m=(3+s)x(3-t)/12$ and endpoint $f=A x\bar B$. Set $z=(1,-1,1,1)/2$. Grouping by $|z\cdot f|=1,1/2,0$ gives $8,32,24$ gates, respectively. Within these groups the minimum $\cos\beta=H_i(m)\cdot H_i(f)$ is $7/9,0,-1/9$, attained at addresses $30030,2,1$, respectively. A common endpoint report requires $\arccos|z\cdot f|\le 2\delta$. The midpoint of a shortest projective geodesic supplies such a report. Thus for $0\le\delta<\pi/6$, $\pi/6\le\delta<\pi/4$, and $\pi/4\le\delta$, a single gate and the two-gate word can first share a report at per-exposure angular errors $(\pi-\arccos(7/9))/4$, $\pi/8$, and $\arccos(1/9)/4$, respectively. [Bilateral trigrams and six-bit addresses](https://github.com/the-omega-institute/trureturing-books/blob/8cd3286b122f94d0787449c80face4425d5ca1fe/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+The error in an opening angle is at most the sum of the two directional errors. Place each candidate's directions symmetrically about a common bisector on one great circle. A report with the mean opening angle then costs each hypothesis exactly one quarter of the angular gap at each exposure. The endpoint and exposure constructions can be used together. Below the corresponding threshold, the shortest word compatible with the two-gate record has length two. The empty word gives identical directions at both exposures and needs at least $\pi/4$ of error per exposure to share a report with antipodal directions. The record determines a minimum compatible length. Eight equally spaced pulses of address $1$ in the same total time reach the same two exposure states at the fourth and eighth ticks.
+
+An instrument that averages over the entire pulse can also recover the minimum word length by combining that mean with the endpoint reading. Keep the input $x$ fixed and at the common final time $T$ record the two directed axes $(H_i,H_k)$, where $H_n(q)=qn\bar q$. Equality of both readings identifies the terminal spinor up to sign. Applying each gate $d\mid30030$ to $x$ gives exactly eight single gates with the same projective endpoint as $(1,1)$. Their addresses are $6,22,35,39,143,910,1155,30030$. Run each gate with its short generator as above and take the uniform time average of $k\cdot H_i(q)$ with fixed axes. All eight single gates give $-1/3-\sqrt3/\pi$. The repeated gate gives $-1/3+\sqrt3/(2\pi)$. The exact endpoint report admits a one-gate word. With the mean added, the shortest compatible word has length two. The classes stay disjoint when the absolute error bound on each mean is below $3\sqrt3/(4\pi)$. At equality both can report the midpoint of the two means.
+
+For the calculation, let $s$ be the conjugation angle measured from the middle of each exposure. The quaternion exponent uses $s/2$, so the angular half-widths are $\pi/3$ for one tick and $2\pi/3$ for two. The two outer factors in $R_{U(s)q}=R_{e^{se/2}}R_qR_{e^{-sf/2}}$ each contain a constant and first harmonics. Symmetric exposure retains only the even part $A+B\cos s+C\cos 2s$ of the scalar reading. Use the cosine values $1,13/14,1/2$, all within both windows, with corresponding $\sin|s|/\sqrt3$ equal to $0,3/14,1/2$. Averaging the quaternion readings at opposite angles gives $(-7/9,-41/49,-1)$ for each single gate and $(1,359/441,-1/9)$ for the repeated gate. Interpolation using $\cos 2s=2\cos^2s-1$ yields the coefficients $(-1/3,-8/9,4/9)$ and $(-1/3,8/9,4/9)$. For each window of half-width $h$, weight those coefficients by $1,\sin(h)/h,\sin(2h)/(2h)$ and sum to obtain its mean. This angle calibration describes the small-circle pulses. The right angle belongs to the great-circle legs joining the gate endpoints.
+
+The two-to-one identities test each component separately. [Calibration and clocks for native gate paths](appendix-a-native-gate-calibration-and-clocks.md) uses words that mix the components to test the frame and compare elapsed times.
+
+## The projective gate quotient has no multiplicative signed lift {#ou-native-signed-extension}
+
+`ARGUED` Keep the signed group of $288$ native bilateral gate actions and its quotient of $144$ actions that agree in all future Hopf readings. The quotient map identifies exactly the overall signs of an action. It has no group-homomorphic section, even on the four-element subgroup exhibited below. Thus recovering a projective representative with every future Hopf experiment still leaves a sign that cannot be chosen coherently with multiplication.
+
+Write $u=(1+i+j+k)/2$ and $T(a,b)(q)=aq\bar b$. The native address $30030$ is $U=T(u,u)$, which fixes $1$ and cycles $i,j,k$. Hamilton multiplication gives $i\bar u=(1+i+j-k)/2$ and $j\bar u=(1-i+j+k)/2$. Therefore address $6$ is $L_i U^{-1}$ and address $15$ is $L_j U^{-1}$, where $L_i(q)=iq$ and $L_j(q)=jq$. In execution order the words $A=(30030,6)$ and $B=(30030,15)$ are exactly the signed left actions $L_i,L_j$. All prefix actions of these words are signed coordinate permutations. They meet the bilateral integer-prefix condition on every integer input.
+
+The projective classes $\pi(A),\pi(B)$ are distinct commuting involutions, since $A^2=B^2=-I$ and $AB=-BA$. They generate a Klein four subgroup. Its signed inverse image consists of
+
+$$
+\{\pm I,\pm L_i,\pm L_j,\pm L_k\}\simeq Q_8.
+$$
+
+A multiplicative section would send the order-two element $\pi(A)$ to an element squaring to $I$. Both of its lifts $\pm A$ square to $-I$. This rules out the section. Explicitly, index the four projective elements by $(a,b)\in\{0,1\}^2$ and take the signed representatives $S(a,b)=L_{i^a j^b}$. Their sign defect is
+
+$$
+S(a,b)S(a',b')=(-1)^{aa'+bb'+ba'}S(a\mathbin{\oplus}a',b\mathbin{\oplus}b').
+$$
+
+The first two terms record the squares of axial quaternions, and the third records their anticommutation. In particular every sign convention retains the square obstruction. Executing block $A$ before block $B$ sends $1$ to $-k$, while reversing the blocks sends it to $k$. The two words have the same address multiset and the same projective action. Their signed comparison to $k$, given by $(1+\langle q,k\rangle)/2$, is respectively $0$ and $1$. The exact signed distinction thus requires ordered lift information in addition to the commutative prime-register ledger and the all-continuation quotient.
+
+A shortest literal reversal already realizes this obstruction with three addresses. In execution order take $W=(6,30030,15)$ and $V=(15,30030,6)$. From the two axial factorizations, $V$ is address $10$ and $W$ is its negative. All prefixes act by signed coordinate permutations. No two-letter reversal can give opposite signed operators: equality of bilateral actions up to sign would force one pair of octant units $u=(1+s)/2$, $v=(1+t)/2$ to anticommute. For imaginary sign triples $s,t$, $2(uv+vu)=1-s\cdot t+s+t$. A vanished imaginary part forces $t=-s$, for which the scalar part is $4$. Zero- and one-letter reversals are identical. Thus three letters are minimal. With any nonzero common input, use the normalized output of address $10$ as the signed reference $r$. The two scores are $0,1$. If the reference may have Euclidean chord error at most $e\in[0,\sqrt2]$ and the additive score error is at most $\eta$, their closed possible score intervals are disjoint exactly for $2\eta+e^2/2<1$, by $r\cdot r'=1-\lVert r-r'\rVert^2/2$.
+
+## A sharp integer gap for a nonorthogonal native clock {#ou-native-integral-clock-gap}
+
+`ARGUED` Take three integer quaternion states $X,Y,Z$ with common squared norm $N\ge3$. Their normalized points on round $S^3$ have positive adjacent overlaps strictly below one and positive endpoint overlap. Set $U=X\cdot Y$, $V=Y\cdot Z$, $W=X\cdot Z$. The normalized difference between the folded and direct logarithmic clocks is
+
+$$
+\Delta=\log\frac{NW}{UV}.
+$$
+
+It vanishes exactly when the nondegenerate join at $Y$ is orthogonal, since the projected endpoint tangents at $Y/\sqrt N$ have dot product $W/N-UV/N^2$. Otherwise, with $Q=(N-1)^2$,
+
+$$
+|\Delta|\ge\delta_N=\log\frac{Q}{Q-1}.
+$$
+
+::: {.theorem #thm-ou-integer-clock-products title="Separation of integer clock products" lean="D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap"}
+Let $N\ge3$ and $U,V,W$ be natural numbers with $U,V\le N-1$. Put $p=UV$, $r=NW$, $Q=(N-1)^2$ and $q=N(N-2)$. If $p\ne r$, then either $p<r$ and $pQ\le rq$, or $r<p$ and $rQ\le pq$.
+:::
+
+::: proof
+We have $p\le Q=q+1$. If the smaller product is at most $q$, the larger exceeds it by at least one, which gives the inequality after multiplication. The remaining case is $p=Q<r$. Since $Q$ has remainder one modulo $N$ and $r$ is a multiple of $N$, we have $r\ge Q+N-1\ge Q+2$. The required comparison follows from $(q+1)^2\le q(q+3)$. The full proof is checked by the Lean kernel.
+:::
+
+Both products in the geometric model are positive. Dividing by the smaller product and taking logarithms gives the stated clock gap. The integer comparison also covers zero overlaps, while the logarithmic clock requires positive products.
+
+The bound is attained by actual integer-prefix native words for an infinite sequence of norms. Take $Y=(0,0,1,k)$, $X=(1,0,0,k)$ and $Z=(-1,0,0,k)$ for integer $k\ge2$, so $N=k^2+1$. Address $1430$ has left trigram $(+,-,+)$ and right $(-,+,+)$, and acts by $(w,x,y,z)\mapsto(y,w,x,z)$. Address $6$ has left $(+,+,-)$ and right $(-,-,-)$, and acts by $(w,x,y,z)\mapsto(-y,w,-x,z)$. The first sends $Y$ to $X$, its inverse address $21$ sends $X$ to $Y$, and the second sends $Y$ to $Z$. Every intermediate state is integral. The overlaps are $U=V=N-1,W=N-2$, yielding $NW-UV=-1$ and $\Delta=-\delta_N$.
+
+The sharp gap occurs also on rational unit spinors for infinitely many square norms. Choose $h,t>0$ with $h^2-2t^2=1$, starting at $(h,t)=(3,2)$ and iterating $(h',t')=(3h+4t,2h+3t)$. Take $Y=(1,0,t,t)$, $X=(0,1,t,t)$ and $Z=(0,-1,t,t)$, so $N=h^2$. The two native words $(1,26)$ and $(1,35)$ send $Y$ to $X$ and $Z$, respectively. The coordinate maps are $(w,x,y,z)\mapsto(x,w,z,y)$ and $(w,x,y,z)\mapsto(-x,-w,z,y)$. The individual gates are signed coordinate permutations, and the inverse first word is $(1155,30030)$. Once again $NW-UV=-1$, and normalization by $h$ is exactly rational. Here each complete word supplies the endpoint of one shortest round arc, as in the stated clock comparison. The integer prefixes certify executability of the word. A route that visits every instruction prefix has its own intermediate arc lengths and clock.
+
+Equality in the cross-product comparison carries the strict ordering of its branch. Under either strict ordering, equality holds precisely for $(p,r)=(Q,q)$, equivalently $U=V=N-1$ and $W=N-2$. The strict guards matter over the natural numbers because $p=r=0$ makes both sides of a cross-product equation vanish. [Equality for the two products](lean:D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff) · [Equality for the three overlaps](lean:D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff_overlaps)
+
+For square norms $N=h^2$, $h\ge2$, with endpoints in one native-word orbit, the Pell family gives every attaining triple up to signed coordinate relabeling. To see this, write $a=X-Y,b=Z-Y$. The equality data give
+
+$$
+a\cdot a=b\cdot b=2,\qquad a\cdot b=0,\qquad Y\cdot a=Y\cdot b=-1.
+$$
+
+Both differences have two nonzero entries $\pm1$. Their supports coincide or are disjoint. In the disjoint case the two coordinates of $Y$ in each support pair have opposite parity, so $N\equiv2\pmod4$, impossible for a square. With equal supports, a signed coordinate relabeling gives $Y=(1,0,s,t)$, $X=(0,1,s,t)$, $Z=(0,-1,s,t)$. The equation $h^2=1+s^2+t^2$ implies that $h$ is odd and $s,t$ are even. Neither tail entry can vanish, since a difference of two nonnegative integer squares equal to one has only the solution $(1,0)$.
+
+Let $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ and $v=(1+i+j+k)/2$. The Hurwitz unit group consists of the cosets $Q_8,vQ_8,v^2Q_8$: $v^3=-1$ and $vQ_8\bar v=Q_8$, and the last two cosets comprise the sixteen half-integral units. A native word acts as $q\mapsto A q\bar B=(A\bar B)(Bq\bar B)$ for two such units. Conjugation by $B$ induces an even signed permutation, since conjugation by $v$ is a three-cycle and that by a basis unit changes only signs. For $A\bar B\in Q_8$, left multiplication contributes an identity or double transposition. Otherwise its coordinate matrix has all entries $\pm1/2$. The odd squared norm implies an odd coordinate sum, so the latter case produces half-integral output on any integer endpoint. Therefore the native endpoint map here has an even underlying permutation. The distinct absolute values $0,1$ exchange positions and the other two coordinates must simultaneously exchange, requiring $|s|=|t|$. The exact condition is $h^2-2t^2=1$, with $t\ge2$ after sign relabeling. Multiplication by $3-2\sqrt2$ sends a positive solution $(h,t)$ to $(3h-4t,3t-2h)$ with first entry positive and second in $[0,t)$, giving the entire sequence generated from $(1,0)$ by $3+2\sqrt2$.
+
+In this orientation the directed words $(1,26),(55,10),(26,10)$ realize $X\to Y,Y\to Z,X\to Z$. Their coordinate actions are $(x,w,z,y)$, $(-x,-w,z,y)$, and $(-w,-x,y,z)$, respectively. The concatenation of the first two agrees with the third as a signed map on arbitrary input. The successive integer overlaps for the first two words are each $t^2+2t,t^2+t$, and for the third they are $t^2+t,t^2+t$. All are positive and below $N$ for $t\ge2$. An integral single gate has underlying coordinate permutation a three-cycle, since the right factor is half-integral and the even permutation from the left factor belongs to the double-transposition subgroup. None of the required endpoint permutations can be a three-cycle, since the set of tail coordinates must be preserved. Thus all three word lengths are minimal. Any signed coordinate relabeling normalizes the alphabet: decompose it into left multiplication by a basis unit and a map fixing the scalar coordinate, which is a quaternion automorphism or anti-automorphism. Conjugating by these maps preserves the spinor scalar parts and the magnitudes of the three signs, possibly interchanging and conjugating the two factors. The relabeled words retain integral prefixes and all their overlaps.
+
+The raw integer Gram determinant at equality is $4(N-1)$, and the determinant on unit representatives is $4(N-1)/N^3$. By the [round transport formula](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport), the folded versus direct Levi-Civita transport loss is exactly
+
+$$
+1-\kappa(F,D)=\frac{1}{(2N-1)^2}.
+$$
+
+Its ratio to $|\Delta|$ tends to $1/4$ along the unbounded Pell sequence. Summing the separate instruction-prefix arcs of the same words yields clock difference $2\log(N/(t^2+2t))$, tending to $\log4$.
+
+`MODEL` For a spectral observation of that clock defect, use the same independently calibrated exponential-gain observer as in the [four-leg route comparison](ch03-s04-s02-four-leg-orthogonal-routes.md). Draw a shared signed zero $\Gamma$ from the fixed full Poisson mixture and an independent unit-rate exponential variable $E$. Give a bit success probability $(1-\cos(\lambda E\Gamma\Delta))/2$ with fixed $\lambda>0$. Its unconditional probability is
+
+$$
+p(\lambda|\Delta|)=\frac12\mathbb E\frac{\Gamma^2\lambda^2\Delta^2}{1+\Gamma^2\lambda^2\Delta^2}.
+$$
+
+It vanishes at the orthogonal join and strictly increases with $|\Delta|$. Thus the exact worst nonzero-defect probability on the integer carrier is bounded below by $p(\lambda\delta_N)$, attained by the given native families at their norms. Let $A_P=\sum_j p_j a/Z_a(u_j)$ be the coefficient of the signed Poisson weight. The full signed zero law gives $p(s)\sim(A_P/4)s\log(1/s)$ as $s\downarrow0$. Indeed, the cosine deficit is asymptotic to $(A_P/2)r\log(1/r)$ at $r\downarrow0$. Integrate it against the exponential density at $r=sE$, using $\int_0^\infty ye^{-y}dy=1$ and splitting at $y=s^{-1/2}$ to discard the exponentially small tail. Since $\delta_N\sim N^{-2}$, applying the classical critical-line theorem [@thm-ou-ch03-imported-rh] to the zero law above gives the sharp probability scale
+
+$$
+p(\lambda\delta_N)\sim\frac{A_P\lambda\log N}{2N^2}.
+$$
+
+With independent repetitions, $m\ge\log(1/\varepsilon)/p(\lambda\delta_N)$ yields missed-detection probability at most $\varepsilon$ for any nonorthogonal join in this model. The ideal orthogonal join always produces zero. The integer geometric gap itself is independent of the distribution of zero labels.
+
+**Approximating a half-step on an integral orbit.** `ARGUED` For a native word that passes the mod-$4$ test at every step, its integer initial and final states $X,Y$ have the same squared norm $N$. Each gate has two unit factors after normalization, and [quaternion squared norms multiply](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul). Writing $D=X\cdot Y$ gives
+
+$$
+\left|\kappa(X,Y)-\frac12\right|=\frac{|2D^2-N^2|}{2N^2}\ \ge\ \frac1{2N^2}.
+$$
+
+The numerator is a nonzero integer since $N>0$ and $\sqrt2$ is irrational. This bound holds for every word length from a fixed integer seed.
+
+The lower bound is attained for infinitely many squared norms. Reuse the word $(1,26)$ above, which acts by $(w,x,y,z)\mapsto(x,w,z,y)$ and preserves the integer lattice at each step. For positive integers $p,q$ satisfying $p^2-2q^2=1$, let $X=(p,q,q,0)$. Then $Y=(q,p,0,q)$, $N=p^2+2q^2$ and $D=2pq$. The identity
+
+$$
+N^2-2D^2=(p^2-2q^2)^2=1
+$$
+
+gives error exactly $1/(2N^2)$. Starting at $(p,q)=(3,2)$, the update $(p,q)\mapsto(3p+4q,2p+3q)$ preserves the Pell equation and primitivity while $N$ grows without bound. Each seed uses the same two instructions.
+
+A two-coordinate seed $X=a+bj$ gives a word with integral prefixes that approaches a half-step. Use the two gates with matching left and right trigrams $(+,-,-)$ and $(+,-,+)$, in that order, with addresses $14,910$. Direct quaternion multiplication gives $a+bj\mapsto a+bk\mapsto a-bj$. Both mod-$4$ tests pass. Here $N=a^2+b^2$ and $D=a^2-b^2$. The gap numerator factors as $|(D-2ab)(D+2ab)|$. Both factors are nonzero integers, and the larger absolute value is $|D|+2|ab|\ge N$, so the error in this seed family is at least $1/(2N)$.
+
+Starting at $(a,b)=(2,1)$, iterate $(a,b)\mapsto(2a+b,a)$. Coprimality is preserved, and $D-2ab$ changes sign while its absolute value stays one. Since $D^2+4a^2b^2=N^2$,
+
+$$
+N\left|\kappa(X,Y)-\frac12\right|\ \longrightarrow\ \frac1{\sqrt2}.
+$$
+
+On any sequence in this seed family with $\kappa\to1/2$, both $|D|/N$ and $2|ab|/N$ tend to $1/\sqrt2$. The smaller factor has absolute value at least one, so the limiting constant is optimal. The optimal $N^{-1}$ order is for this fixed word and two-coordinate family. At the intermediate state the two segment fidelities are both $a^4/N^2$, while the cosine of the angle between the two tangents at the join is $-b^2/(2a^2+b^2)$. The two-segment path thus has its own geometric readings as the endpoint comparison approaches a half-step.
+
+**Hopf readouts of the half-step error.** `ARGUED` For the attaining family with word $(1,26)$, express both outputs in the common initial frame. The actual relative rotor is $r=\bar X Y/N=(D+i+Dk)/N$. For an oriented unit imaginary probe $e$, report the vector $H_e(r)=re\bar r$. Given a second unit rotor $u$, write $\bar u r=a+b$ with imaginary part $b$. Conjugation preserves the norm, so $\|H_e(r)-H_e(u)\|^2=4(\|b\|^2-(b\cdot e)^2)$. With a calibrated ideal axis $k$, take $u=(1+k)/\sqrt2$. Then $b=(i-j)/(\sqrt2 N)$, giving chords $\sqrt2/N,\sqrt2/N,2/N$ for $i,j,k$ and joint Euclidean chord $\sqrt6/N$ for $(i,k)$. Recording only $H_e(r)\cdot e$ gives deviations from the ideal of $1/N^2,-1/N^2,-2/N^2$ on the three axes.
+
+If the ideal is specified only by fidelity $1/2$, its single-probe image is exactly the hemisphere $e\cdot z\ge0$. Write $u=w+v$ with imaginary part $v$. Then $H_e(u)\cdot e=2w^2-1+2(v\cdot e)^2$. Along the fiber of a report $z$, right rotation about $e$ varies the scalar component sinusoidally with amplitude $\sqrt{(1+e\cdot z)/2}$. Thus every direction in the hemisphere is attained with $w^2=1/2$. The actual reports on $i$ and $k$ each lie in the hemisphere. Axis $j$ gives an optimal single-probe separation because it minimizes $H_e(r)\cdot e$ at $-N^{-2}$. Its nearest point in the hemisphere is the normalized equatorial projection, at chord distance
+
+$$
+L_N=\sqrt{2\bigl(1-\sqrt{1-N^{-4}}\bigr)}\sim N^{-2}.
+$$
+
+With $(i,k)$ and one shared ideal rotor, the minimum joint chord also equals $L_N$. Its square is $4(\|b\|^2+b_j^2)$. Writing $r=w+v$, the absolute overlap with an ideal rotor is at most $(w+\|v\|)/\sqrt2$, attained by $u=(1+v/\|v\|)/\sqrt2$. Here $b$ is parallel to $v$ and $b_j=0$, attaining the bound. If each report may move within a closed ball in the ambient Euclidean space, guaranteed discrimination holds exactly when twice the error radius is strictly below the corresponding minimum chord. At equality the midpoint of the nearest reports is common to both candidates.
+
+**Axis calibration and probe choice.** `ARGUED` With only the $k$ probe, suppose the ideal half-step axis $n$ makes an angle at most $\phi\in[0,\pi/2]$ with $k$. Its reports fill the spherical cap of polar radius $\beta=\arccos(\cos^2\phi)$. Indeed $u=(1+n)/\sqrt2$ gives $H_k(u)=n(n\cdot k)+n\times k$, with polar cosine $(n\cdot k)^2$. Rotating $n$ about $k$ at a fixed tilt sweeps the corresponding latitude. The actual report has polar angle $\alpha=2\arcsin(1/N)$. The shortest chord to the cap stays on its meridian and has length
+
+$$
+2\sin\!\left(\frac{\max(0,\alpha-\beta)}2\right).
+$$
+
+The first noiseless collision occurs at $\phi=\arcsin(\sqrt2/N)$. For $\phi=\gamma/N$ with fixed $\gamma\ge0$, the chord times $N$ tends to $\max(0,2-\sqrt2\gamma)$.
+
+If the ideal axis is unknown and the two real orthogonal probes may be chosen for the specified actual endpoint, the largest minimum joint chord is $\sqrt2 L_N$. Write $r=w+v$, $s=\|v\|$, and $m=v/s$. For any probe pair with common unit normal $\ell$, the coaxial ideal rotor $(1+m)/\sqrt2$ makes the squared joint chord at most $8\|b\|^2=2L_N^2$. To attain this bound, choose $\ell=m$. For any ideal axis $n$, put $t=n\cdot m$. The expressions $a=(w+st)/\sqrt2$ and $b\cdot m=(s-wt)/\sqrt2$ give one quarter of the squared joint chord as
+
+$$
+1+\frac{s^2-w^2}{2}(1-t^2)-2ws t.
+$$
+
+Since $s>w>0$, the minimum occurs at $t=1$. One attaining pair is $j$ and $(Di-k)/\sqrt{1+D^2}$. These probes are chosen for the seed. For closed Euclidean error balls, the collision radius again equals half the corresponding minimum chord.
+
+## The minimum nonzero transport loss on a native Pell shell {#ou-native-pell-gram-minimum}
+
+`ARGUED` Take a positive Pell solution $h^2-2t^2=1$, $h\ge3$, so $N=h^2=2t^2+1$. Consider the whole native integer-prefix orbit of $Y=(1,0,t,t)$, normalized by $h$. Compare direct and folded shortest round arcs of any ordered triple in this orbit with all raw overlaps $U,V,W$ strictly between $0$ and $N$. The [Gram transport formula](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport) gives the loss
+
+$$
+\delta(X,Y,Z)=\frac{D}{M},\quad D=N^3+2UVW-N(U^2+V^2+W^2),\quad M=2(N+U)(N+V)(N+W).
+$$
+
+The least strictly positive loss on the shell is exactly $1/442$ at $(h,t)=(3,2)$, and $1/(2N-1)^2$ at every subsequent positive Pell solution. The latter equals the whole-arc transport loss of the sharp integer-clock triple.
+
+The native orbit has precisely the 96 signed coordinate rearrangements of $(1,0,t,t)$. At odd norm, a native integer-prefix step must be a signed permutation as established above. For a direct generation proof, addresses 1 and 26 act as the unsigned maps $(w,y,z,x)$ and $(z,w,y,x)$. They generate the twelve even permutations: their action is transitive on the four coordinate slots, and the stabilizer of the scalar slot contains the three powers of address 1. Address 35 acts as $(-z,-w,y,x)$, so composing 35 after the inverse of 26 flips the first two signs. Conjugation by the even permutations gives every two-coordinate sign flip, and these generate all even sign patterns. An even coordinate permutation suffices for any rearrangement of the two indistinguishable tail entries, and the sign on the zero slot can adjust the sign parity. This proves orbit transitivity. The 96 count follows by choosing the zero and unit-magnitude slots in $4\cdot3$ ways and the three nonzero signs in $2^3$ ways. In particular it suffices to fix the middle state $Y$ in enumerating the loss.
+
+The exact finite polynomial calculation for the whole infinite tail of this family is as follows. Use the polynomial ring $\mathbb Z[s]$ with $t=4+s$ and $s\ge0$. Enumerate the distinct signed permutations of $(1,0,4+s,4+s)$. For a polynomial $f$, let $P(f)$ mean its constant coefficient is positive and every coefficient is nonnegative, and $Z(f)$ mean every coefficient is zero. For the three raw overlaps form $D,M$ as above. The following enumeration uses ordinary polynomial arithmetic and coefficient comparisons.
+
+```text
+for X,Z in all 96 states, independently:
+    U,V,W = dot(X,Y), dot(Y,Z), dot(X,Z)
+    for a in [U,V,W]:
+        require P(a) and P(N-a),
+        or verify all coefficients of a or N-a are nonpositive and skip
+    if Z(D): skip
+    verify P(D) and P(M)
+    H = D*(2*N-1)^2 - M
+    verify every coefficient of H is nonnegative
+    if Z(H): count equality; otherwise verify H(0)>0
+```
+
+The exact counts are 990 positive-loss ordered pairs, 254 different ordered overlap tuples (57 up to permutation), six equality pairs, and minimum constant coefficient $2076096$ among the other $H$. The six pairs choose any two distinct points among $(-1,0,t,t),(0,-1,t,t),(0,1,t,t)$. Their overlap multisets are $\{N-2,N-1,N-1\}$. Thus the coefficient test proves the minimum for every real $t\ge4$ on the stated rearrangement carrier, and hence for all later Pell shells, whose next value is $t=12$. For the first shell $t=2$, the same enumeration with constant coordinates gives 874 positive-loss ordered pairs and 42 unordered overlap types. The minimum occurs in precisely 12 ordered pairs, with multiset $\{4,7,8\}$, giving $D=16$ and $M=7072$. All other positive ratios exceed $1/442$. This case and the coefficient comparisons require no floating-point approximations.
+
+`MODEL` This gives a finite-shell margin for an actual two-axis tangent detector. If two source unit probe axes have acute unoriented angle $\alpha$, write $s_\alpha=\sin(\alpha/2)$. For a relative destination rotation of angle $\phi$ and unit axis $a$, its chord on test axis $n_i$ is $2\sin(\phi/2)\sqrt{1-(a\cdot n_i)^2}$. The minimum, over all axes $a$, of the larger of the two chords is $2s_\alpha\sin(\phi/2)$, attained by a bisector. Indeed use the orthonormal directions proportional to $n_1+n_2$ and $n_1-n_2$, to bound the average of the two squared projections by $\cos^2(\alpha/2)$.
+
+Suppose the direct and folded vector reports have Euclidean error radii $e_D,e_F$, separately for each of the two axes, and the common destination frame is unknown. The broad comparison model permits arbitrary relative rotation axes, with alternative angles at least $2\arcsin\sqrt{\delta_*}$ for a prescribed positive loss margin $\delta_*$. A uniform detector exists precisely when
+
+$$
+\arcsin\min(1,e_D/s_\alpha)+\arcsin\min(1,e_F/s_\alpha)<\arcsin\sqrt{\delta_*}.
+$$
+
+In fact, intersection of one arm's two noisy records bounds the angular distance of its ideal rotations by $2\arcsin\min(1,e_X/s_\alpha)$. The triangle inequality bounds the relative angle in a collision with an equality record by the sum of the two angular radii. Conversely, in the broad model, choose both rotations around a common bisector, split the minimum relative angle between the two arms and use the midpoints of their respective probe vectors as reports. This attains a collision at or above the threshold. With orthogonal probes and equal radii, the condition is $e<\tfrac12\sqrt{1-\sqrt{1-\delta_*}}$.
+
+For the finite Pell orbit and any two distinct coordinate axes among $i,j,k$, a stronger exact chord margin follows from the same enumeration. For each triple use $J=\operatorname{Im}(\bar X Y)\times\operatorname{Im}(\bar X Z)$ and $C=N(N+U+V+W)$. The relative rotor is represented by $C+J$, so its squared norm is $P=C^2+|J|^2$ and $\delta=|J|^2/P$. The two coordinate-axis squared chords are $4(|J|^2-J_i^2)/P$. A native even signed permutation is a bilateral unit map, and under such a transformation the two body products and $J$ transform by conjugation of the right factor. That conjugation gives a signed cyclic permutation of the three imaginary coordinate axes. Address 1 itself cycles the axes. Consequently a fixed middle state and all three unordered pairs of coordinate axes suffice to find the global minimum of the larger chord for any fixed pair of distinct native coordinate axes.
+
+For $t\ge4$, again expand in $s=t-4$. In each of the 990 positive-loss triples, compute the three polynomials
+
+$$
+G_i=4(|J|^2-J_i^2)N(2N-1)-2P.
+$$
+
+For each of the 2970 pair comparisons at least one polynomial of its pair has all coefficients nonnegative. Precisely 18 comparisons have one identically zero polynomial and the other nonpositive coefficientwise. In every other pair, at least one polynomial has positive constant coefficient and all coefficients nonnegative. Constant arithmetic at $t=2$ gives the corresponding first-shell minimum. Hence the exact minimum of the maximum of the two squared chords is
+
+$$
+L_N=\begin{cases}10/1989,&N=9,\\2/[N(2N-1)],&\text{later Pell shells}.\end{cases}
+$$
+
+The six minimal-Gram pairs on the tail have $J$ with absolute coordinates $(4t^2,2t,2t)$ up to permutation. For the finite comparison with equal radius $e$, write $\psi_N=2\arcsin(\sqrt{L_N}/2)$. A collision necessarily satisfies $e\ge\sin(\psi_N/4)$. Indeed the alternative chord is at least $\sqrt{L_N}$ on one probe. Its two unit ideal directions have angle at least $\psi_N$, and the best intermediate unit direction has maximal distance at least $2\sin(\psi_N/4)$ from them. The two reports could belong to an equality record only if that distance is at most $2e$.
+
+For every later Pell shell this lower bound is attainable. Choose a minimal-Gram pair and two coordinate probes, one on its large axis component $a_i^2=1-1/N$ and the other on a small component $a_j^2=1/(2N)$. Its principal angle $\phi$ has $s=\sin(\phi/2)=1/(2N-1)$. In the common geodesic midpoint frame the two alternative rotations are by angles $\pm\phi/2$ about $a$. Write $c=\cos(\phi/2)$. Their two ideal directions on the larger-chord probe have arithmetic mean $m_j=c e_j+(1-c)(a\cdot e_j)a$. Use the normalized mean $u_j=m_j/|m_j|$ as the equality direction. It gives maximal distance $2\sin(\psi_N/4)$ from those two ideal directions. The normalization inequality $|m/|m|-v|\le2|m-v|$ for unit $v$ gives $|u_j-e_j|\le2(1-c)\le2s^2$. Use the normalized orthogonal projection $u_i$ of $e_i$ onto $u_j^\perp$ as the second equality direction. The same inequality gives $|u_i-e_i|\le2|e_i\cdot u_j|\le4s^2$. Its distances from the respective alternative directions are bounded by $4s^2+2\sin(\phi/4)/\sqrt N\le s(4s+\sqrt{2/N})$. For $N\ge33$ the last factor in parentheses is less than $1/\sqrt2$, whereas $2\sin(\psi_N/4)\ge\sin(\psi_N/2)=s\sqrt{1-1/(2N)}\ge s/\sqrt2$. Thus the two orthogonal equality directions define a common oriented orthogonal frame whose distances on both probes fit the lower bound. Midpoint reports yield the collision at equality. The precise finite-shell threshold on every later Pell shell is therefore
+
+$$
+e<\sin\!\left(\tfrac12\arcsin\frac{1}{\sqrt{2N(2N-1)}}\right)\sim\frac{1}{4N}.
+$$
+
+At the first shell the exact optimum has a different form. The 2622 constant-coordinate probe comparisons have 12 attaining $L_9=10/1989$, all with $(C,|J|^2,J_i^2,J_j^2)=(252,144,64,64)$, and next distinct squared maximum $L'=250/44217$. For an attaining pair write the two alternative rotations in their midpoint frame as $M\pm sK$, where $c=21/\sqrt{442}$, $s=1/\sqrt{442}$, $M=cI+(1-c)aa^\mathsf{T}$, $Kx=a\times x$. Reverse probe signs if necessary so that $a\cdot e_i=a\cdot e_j=2/3$. In the orthonormal basis $u=(e_i+e_j)/\sqrt2$, $v=(e_i-e_j)/\sqrt2$, $w=u\times v$, write $a=A u+B w$ with $A=2\sqrt2/3$ and $B^2=1/9$. Let $r=(1-c)B$, for which $|r|\le s$. Then $b_i=(M-rK)e_i$ and $b_j=(M+rK)e_j$ are convex combinations of the corresponding alternative directions. They satisfy $(b_i+b_j)/\sqrt2=u$ and $(b_i-b_j)/\sqrt2=\lambda v$, $\lambda=c-(1-c)B^2>0$. For any equality rotation $Q$, the smallest of its four probe dot products is at most their convex average $(Qe_i\cdot b_i+Qe_j\cdot b_j)/2=(Qu\cdot u+\lambda Qv\cdot v)/2\le(4+5c)/9$. The equality frame $Q=I$ achieves this value on all four dot products. Its optimal collision radius is therefore $E_9=\sqrt{(5/18)(1-c)}$. Since $16E_9^2/L_9=2/(1+c)<16/15<325/289=L'/L_9$, the triangle bound excludes every nonattaining comparison at or below $E_9$. Hence the exact entire first-shell criterion is
+
+$$
+e<E_9=\sqrt{\frac5{18}\left(1-\frac{21}{\sqrt{442}}\right)}.
+$$
+
+The endpoint clock gap along the sequence is of order $N^{-2}$.
 
 ## Coincidence at one initial state {#sec-ou-gate-coincidences}
 
@@ -76,6 +430,24 @@ $$
 Hence on the real spinor sphere, if $a<33.6324566^\circ$ (the exact threshold is the arccosine of the positive root), any native single gate reaching this endpoint must agree with $GF$ on every initial state. There is at most one such gate. The threshold is attained. Use gate $1$ followed by $65$, and take $182$ as the single gate. They agree at the endpoint for $q\propto(1+t,0,1,t)$. The root of $t^4+2t^3+3t^2-2t-3=0$ with $0<t<1$ attains the threshold. With rational projective input the exceptional triples $H\ne GF$ admit an equal-leg right corner only at $a=\pi/2$.
 
 For the computation, cube rotations on each side reduce ordered trigram triples to $24$ orbits. Take a rational basis for each coincidence circle. In one chart for the homogeneous input set $N=q\cdot q$, $P=q\cdot Fq$, $R=Fq\cdot Hq$, $D=q\cdot Hq$. Equal lengths and orthogonality give $P-R=0$ and $DN-PR=0$, respectively. Taking their polynomial gcd, eliminating the circle parameter, and checking the point at infinity in the other chart gives the spectrum above. For rational inputs one must also check whether the parameter itself is rational. This uniqueness concerns the full spinor endpoint. Timing and parallel transport retain their own observation conditions.
+
+**Reading the Clifford divider along the paths.** `ARGUED` Let $x$, $y=Fx$, and $z=Gy$ all lie on the [Clifford divider](https://github.com/the-omega-institute/trureturing-books/blob/1357e4337b773c773a3f351a39ec8ed116b47f60/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L13). Require nondegenerate signed minor arcs meeting at right angles at $y$. Suppose a direct gate $H$ agrees with $z$ on both Hopf axes $i,k$, so that $Hx=\pm z$. Put $J=\operatorname{diag}(1,1,-1,-1)$. The divider reading is $D(q)=q^{\mathsf T}Jq=\langle i,qi\bar q\rangle$, which is invariant under sign reversal. The two plane weights are evaluated in [canonical homogeneous quaternion coordinates](https://github.com/the-omega-institute/trureturing-books/blob/1357e4337b773c773a3f351a39ec8ed116b47f60/books/omega-math/en/ch03-canonical-ternion-manifold.md#L83). All three arcs are quarter circles, and exactly one leaves the divider between its endpoints.
+
+Let $Q_q$ be the rotation matrix of conjugation by $q$ on the imaginary quaternions. Each gate acts on its two sides by signed three-cycles. The divider conditions at $x,y$ give two zeros of $Q_x$ in distinct rows and columns. Place these in the first two diagonal positions. The inner product of the two rows has only one potentially nonzero term, so one of those rows has a single nonzero entry and $Q_x$ matches a coordinate axis. If neither net cycle cancels, the divider condition at $z$ gives a third zero in a new row and column. The same row orthogonality forces $Q_x$ to be a signed coordinate permutation. If either net cycle cancels, compare the net action with that of $H$. On the side with cancellation the relative rotation is a signed three-cycle. The relative rotation on the other side is conjugate to it by $Q_x$. Its trace is zero, so it too is a three-cycle. Thus $Q_x$ also matches two oriented body diagonals. Their projections onto the planes normal to the matched axes are square diagonals. The two plane isometries sending one such directed diagonal to another are both signed coordinate permutations. In either case $Q_x,Q_y,Q_z$ are signed coordinate permutations.
+
+A relative frame rotation with a nontrivial unsigned permutation has absolute spinor overlap $1/2$. The identity permutation gives $0$ or $1$. This follows from $\operatorname{tr} Q_{\bar a b}=4(a\cdot b)^2-1$. The relative permutations along both legs are even, and the direct permutation exponent is the sum of the leg exponents modulo $3$. The right angle requires $x\cdot z=(x\cdot y)(y\cdot z)$. If both exponents are nonzero, the right side has absolute value $1/4$. If exactly one is nonzero, the right side vanishes and the direct exponent is nonzero. Hence both exponents vanish, and nondegeneracy makes $x,y,z$ pairwise orthogonal.
+
+The three frame permutations have the same parity. On the divider, even permutations lift to $(\pm1,\pm1,\pm1,\pm1)/2$. An odd permutation lifts to a spinor with two nonzero coordinates, each $\pm1/\sqrt2$, one in each coordinate plane of $J$. For any orthogonal pair $a,b$, the inner products in the two planes are opposites and each is $0$ or $\pm1/2$. Thus $a^{\mathsf T}Jb\in\{0,1,-1\}$. If all three cross terms vanished, $J$ would map their three-dimensional span into its one-dimensional orthogonal complement. A nonzero cross term gives $Ja=\pm b$, so the other two vanish. Along the quarter arc $\cos u\,a+\sin u\,b$, the divider reading is exactly $(a^{\mathsf T}Jb)\sin(2u)$.
+
+`MODEL` Let both paths use the same external duration $T$, each at its own constant spherical speed. Write $t$ for elapsed time as a fraction of $T$. If the direct arc leaves the divider, the absolute reading difference is $\sin(\pi t)$. If the first or second leg leaves it, the difference is $\lvert\sin(2\pi t)\rvert$ in the corresponding half and zero in the other. Covering both legs requires one fixed sample in each half. Write the times as $a,1-b$ with $0<a,b<1/2$ and put $m=\max(a,b)$. When the direct arc leaves the divider, the larger difference across the two readings is $\sin(\pi m)$. When the corresponding leg of the broken path leaves it, the larger difference is $\sin(2\pi m)$. The smaller of these two values is at most $\sqrt3/2$. With $a=b=1/3$ all three cases attain that separation. If each absolute reading error is smaller than $\sqrt3/4$, a single record cannot fit both depths. The orthogonal endpoints also rule out the empty word, so for a record from the broken path, the shortest compatible word with these two extra readings has two gates. This comparison uses the shared sampling clock and calibrated endpoints. Using the [common-speed comparison for the Taiji S-arc](https://github.com/the-omega-institute/trureturing-books/blob/1357e4337b773c773a3f351a39ec8ed116b47f60/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L75) at the same positive speed gives a $1:2$ ratio of total durations.
+
+**One directed reading at the midpoint.** `ARGUED` An instrument that reads the full vector $H_n(q)=qn\bar q$ needs only one exposure at $T/2$ on the common external clock. Choose the unit imaginary quaternion $n$ before the trial. The direct arc has midpoint $w=(x\pm z)/\sqrt2$, with the sign set by its gate. The broken path reaches $y$ at that time. Since all three frames have the same unsigned permutation, $\bar yx$ and $\bar yz$ lie on distinct signed coordinate axes. Thus $v=\bar yw$ is a unit diagonal in one of the coordinate planes. Conjugation by $v$ is a half-turn about that axis, so the squared chord distance between the readings is $4(1-(v\cdot n)^2)$.
+
+All six unoriented diagonals occur with one preparation. `CERT` Take $x=(1,-1,-1,-1)/2$. In execution order, the two-gate words $(91,1)$, $(143,1)$, and $(143,143)$ have their positive and negative endpoint lifts supplied by direct gate pairs $(55,6)$, $(21,10)$, and $(15,26)$, respectively. The corresponding axes of $v$ are $i\pm k$, $j\pm k$, and $i\pm j$. For example, $(91,1)$ gives $y=(-1,1,-1,-1)/2$ and $z=(-1,-1,-1,1)/2$, so $\bar yx=k$ and $\bar yz=i$.
+
+Sort the absolute coordinates of $n$ as $a\ge b\ge c$. The largest $|v\cdot n|$ over the six diagonals is $(a+b)/\sqrt2$, so the minimum squared chord distance over the class is exactly $4-2(a+b)^2$. Since $(a+b)^2-1=2ab-c^2\ge b^2$, the coordinate axes alone maximize this minimum, giving distance $\sqrt2$. The six diagonals are precisely the axes that permit exact coincidence. Assume exact preparation, terminal two-axis readings, and shutter timing, with arbitrary additive Euclidean error in the three-vector report. The closed error balls around the two ideal readings first meet at half their chord distance. A coordinate axis therefore gives the sharp radius $1/\sqrt2$. Below this radius a report from the broken path rules out every direct gate with the same terminal reading. Orthogonality of the endpoints also rules out the empty word, so the shortest compatible word has two gates.
+
+`CERT` Take $x=(1,1,1,1)/2$. In execution order, the words $(143,1)$, $(91,91)$, and $(91,1)$ leave the divider on the first leg, the second leg, and the direct arc, respectively. Use direct gates $14,14,10$ in those cases. The signed cross terms $(x^{\mathsf T}Jy,y^{\mathsf T}Jz,x^{\mathsf T}Jz)$ are $(1,0,0)$, $(0,-1,0)$, and $(0,0,1)$. The first two words share their initial state and terminal quotient orbit. A single fixed sample always misses one of their excursions.
 
 `ARGUED` The small-angle identification also has an error margin. Take any sequence of nondegenerate exact right turns with equal leg angle $a\to0$ in the real spinor sphere. For a native candidate $H\ne GF$, measure the ordinary Euclidean chord error $e=\|GFq-Hq\|$ on the full unit spinor. Then
 
@@ -91,6 +463,12 @@ The same limiting margin survives imperfect turns. It suffices that the second l
 
 `MODEL` Suppose the initial spinor is calibrated and the measured full endpoint lies within $\delta a$ of each of two predictions, one for the two-gate path and one for a wrong single gate. For all sufficiently short turns as above this double fit is impossible if $\delta<(\sqrt5-1)/4$. The triangle inequality gives the factor $2$ in the error budget. The midpoint of the two predictions on the attaining family, normalized to the unit sphere, asymptotically attains the half-margin.
 
+Native gates alone also suffice for loop measurements when the instrument resets its gain between exposures. In a registered frame at the base point, record the eight normalized right-trigram traces for the loop $U=\operatorname{Ad}_q$. Repeat after appending a known right-trigram rotation of the tangent frame, with unit lift $h=(1,s_1,s_2,s_3)/2$. Each set of eight readings has its own offset as its mean. Its signed averages give the six products of distinct coordinates $P_{ij}=gq_iq_j$, with $g>0$ the gain for that exposure. If at least three coordinates are nonzero, $P_{ij}P_{ik}/P_{jk}=gq_i^2$, and product ratios recover $[q]$. If the second exposure meets this condition, recover $[hq]$ and cancel the known $h$ on the left. On rational rays this is the ternary transport cancellation $[1,h,[h,1,q]]=q$.
+
+`ARGUED` The reports still determine the rotation when both exposures have fewer than three nonzero coordinates. If the baseline has just one nonzero coordinate, each column of the left multiplication matrix has four nonzero entries, so the second exposure recovers the ray. If the baseline has exactly two nonzero coordinates $a,b$, its only nonzero product identifies their positions and the sign of $ab$. The two columns of the left multiplication matrix are orthogonal, and all entries are signed halves. The absolute coordinates of $hq$ therefore consist of two copies each of $|a+b|/2$ and $|a-b|/2$. A zero in the second exposure gives $|a|=|b|$. Together with the positions and sign this determines the ray, including all twelve exceptional rays. Two exposures are necessary because all four coordinate rays give the same offset in a single exposure. For routes compared at a common actual zero, the frozen classical RH theorem [@thm-ou-ch03-imported-rh] gives $p^{\rho-1/2}=e^{i\gamma\log p}$. The real parts of the phases for $p=2,3,5$ can select the three signs, taking zero as positive and retaining the gate label. All eight selections give the same recovery guarantee. [Native quaternion recovery and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312072738)
+
+Recovery also tolerates finite raw errors. Suppose each gain is at least $g_0>0$ and the sixteen raw readings of two candidate loops differ by at most $\delta$ in each channel. Keeping the same right-handed frame across exposures and using the same labeled control in both candidates gives the uniform sufficient bound $\lVert U-V\rVert_2\le270\delta/g_0$. If the third largest absolute coordinate in either exposure reaches $1/10$, that exposure supplies pair products bounded away from zero for the denominators. If the third largest absolute coordinate is below $1/10$ in both exposures, the baseline has two large coordinates and the two reinforcing control rows have large readings. Baseline product ratios give the two small coordinates relative to the first. The ratio of a subtracting control row to a reinforcing row then gives the second large coordinate relative to the first. Each gain cancels within its exposure. For the actual one-turn and two-turn routes matched in elapsed time and loop rotation angle, the axial components along the endpoint direction differ by $\sqrt{810000/19379421721}$. Even allowing error radius $1.199\times10^{-5}g_0$ in every raw channel, the two routes at the same actual zero cannot give a common report. [Independent error calculation, a counterexample for different control labels and the route resolution budget](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312594910)
+
 `MODEL` Can the short-turn gate test be performed by reading Hopf directions alone? Prepare three copies of each predicted endpoint. Read $h(p)=pi\bar p$ on the first. Apply gate $1$ or $11$ to the other copies before reading $h$, and undo each known left rotation. The right trigrams $---$ and $-+-$ carry the analyzer $i$ to $j$ and $k$, respectively, under inverse conjugation. These three readings are the columns of the rotation $R_p$. For endpoints $p,r$ the combined Euclidean reading distance is
 
 $$
@@ -101,69 +479,131 @@ For example $p$ and $-p$ give the same three columns. Every native gate $H$ has 
 
 `ARGUED` Consequently the sharp full-spinor threshold $33.6324566^\circ$ given above also applies to this three-setting Hopf experiment, with the same attaining family. For shrinking turns with $b/a\to1$ and corner angle tending to $\pi/2$, the sharp lower limit for a wrong native candidate is $\liminf E_3/a\ge\sqrt2(\sqrt5-1)$. Indeed the chord between $Hq$ and $-GFq$ is bounded away from zero as $a\to0$. Any sequence with bounded $E_3/a$ therefore approaches the positive-sign branch, where $E_3/\|Hq-GFq\|\to2\sqrt2$. If the observed three-vector record fits both predictions to combined Euclidean error at most $\delta a$ each, then $\delta<(\sqrt5-1)/\sqrt2$ excludes the double fit for all sufficiently short turns under these hypotheses.
 
-## Identifying a gate action from four scalar readings {#sec-ou-four-projective-gate-readings}
+`CERT` For two specific candidate gates, an independent corner calibration changes what one analyzer can distinguish. Take nominal preparation $q=(\sqrt{113064},21,8,0)/337$ and analyzer $m=(i+j)/\sqrt2$. Gate $1$ sends $(w,x,y,z)$ to $(w,y,z,x)$, and gate $910$ sends it to $(w,-y,-z,x)$. The latter also equals gate $30030$ followed by $14$. Let each candidate fit its own preparation within $1/75$ radians of $q$ and its own analyzer within $2\arcsin(1/200)$ of $m$. Read the direct short arc and the endpoint Hopf direction to absolute errors of $1/160$ radians and $0.001$ in chord distance, respectively.
 
-**How many continued scalar readings distinguish a gate action?** On fresh copies of the same input, apply an unknown bilateral action $g(q)=Aq\bar B$, then a known continuation, and read the fixed memory fraction $\kappa_i=(1+i\cdot R_q i)/2$. The continuation selects a left and right axis pair $(x,y)$. Its imbalance $2\kappa_i-1$ is $(R_A^{-1}x)\cdot R_q(R_B^{-1}y)$. Equality of these functions on all unit spinors identifies the two pulled-back axes up to a simultaneous sign. Their quadratic form is a bilateral involution, whose factors are determined up to a common central sign.
+First leave the intermediate corner unconstrained. Normalize $(9978473,644515,113192,43077)$ and $(9980449,606818,129122,75776)$ for the two inputs in order. Both lie in the allowed cap and their direct arc lengths differ by less than $1/80$. The two Hopf directions for the nominal analyzer make an angle less than $4\arcsin(1/200)+4\arcsin(0.001/2)$. Adjusting each analyzer toward the spherical midpoint of the outputs allows a common arc and direction record.
 
-Draw one edge per selected pair between the left and right coordinate axes. If two actions agree at each setting, their relative rotations act by a sign on the tested axes, with equal signs at the endpoints of each edge. The current reading tests $(i,i)$. All native one-step continuations offer four further unoriented pairs in $\{j,k\}\times\{j,k\}$. The graph has two components. The signs at the $i$ vertices must be positive by determinant, while the other component can flip together. The remaining ambiguity is a half-turn about $i$ on both sides. Among $144$ projective actions the counts of scalar response classes are $18$ at depth zero and $72$ through depth one.
+Now require the two legs realizing $910$ to be exactly equal and meet at a right angle. With the same error budgets, the two sets of records are disjoint. The following finite calculation checks separation. On the cap $x+y>0$, so the equal-leg condition of this appendix gives $z=0$. Substituting $s=y/x$ into the right-angle equation gives $1-3s+s^2=x^2 s(1+s+s^2)/w^2$. The cap gives $0<x<0.076,\ w^2>0.99$ and $0<s<1$, which successively imply $0.3803<s<0.382$. Center a grid of spacing $0.002$ in the three imaginary coordinates at the imaginary part of $q$, completing each point with the positive real square root. Every possible input for gate $1$ is within chord distance $0.0018$ of a grid point. For $910$ it suffices to grid $x$ at the same spacing and set $y=0.381x,\ z=0$, giving covering radius $0.0013$. These radii follow from nearest-coordinate errors and a local Lipschitz factor below $1.01$ for lifting imaginary coordinates to the sphere.
 
-Four settings distinguish all $144$ actions. Use $(i,i),(j,j),(j,k),(i,j)$. With $a=u_{---}$, $b=u_{-+-}$ and $c=u_{--+}$, these come from the empty word, $(a,a)$, $(a,b)$, and $(a,c)$ followed by $(b,c)$. The last word connects the two components. The three observed right axes force the common sign positive by determinant. Two left axes already determine the left rotation. Three settings leave an ambiguity. If one side sees only one axis, it can turn about it. With two axes on each side, flip both on each side. With two axes on one side and three on the other, flip the degree-two vertex, its two neighbors and the unobserved axis. With three axes on both sides, the three edges form a matching and two edges can flip. These are Hurwitz half-turns. This proves the depth-two and four-setting bounds for the labeled probe functions.
+Retaining points within $1/75$ plus the corresponding covering radius of $q$ gives $1837$ and $13$ candidates. A common arc reading would put the direct chord lengths of the two grid points within $0.019$ of each other. For every such pair, conjugating the nominal analyzer by the two endpoint spinors gives a separation exceeding $0.0407$ in chord distance. A common direction reading would require separation below $0.029$, since the change in the rotated analyzer is at most twice the input spinor chord error. This discrimination depends on independently confirming the equal legs and the right angle at the intermediate corner.
 
-Exact integer replay on the calibrated spinor $q_*=(1,6,11,13)/\sqrt{327}$ gives $144$ different four-reading tuples. The least maximum-coordinate difference of the imbalance tuples is $26/327$. Thus per-reading imbalance errors below $13/327$ permit unique decoding, or below $13/654$ for the memory fractions themselves. This is a finite certificate. For integer execution, start with $(2,12,22,26)\in D_4$ for each trial. It represents the same unit direction, and native prefixes preserve the lattice. The experiment identifies an unknown projective gate action using known continuations of one known input.
+`CERT` If both preparation and analyzer can be chosen, how many single gates can one final direction distinguish? Use the unit spinor $q=(0,1,3,3)/\sqrt{19}$ and the analyzer $n=(i+2k)/\sqrt5$. Record the full final direction $(Hq)n\overline{Hq}$ for each native gate $H$. This single setting gives $64$ distinct directions. The closest chord has length $12/(19\sqrt5)$. For example, gates $7$ and $110$ give $(-20,37,6)/(19\sqrt5)$ and $(-20,37,-6)/(19\sqrt5)$, respectively. The calculation uses integer vectors. Insert each unnormalized endpoint $v=H(0,1,3,3)$ into $v(i+2k)\bar v$. Each resulting vector has squared length $1805$. Among the $2016$ unordered pairs the smallest squared difference is $144$, attained by $16$ pairs.
 
-If we change the calibration, how close can the four-reading records of two different actions come? Prepare four copies of the same unit spinor $q$, set $M=R_q$, and number the axes $i,j,k$ by $0,1,2$. Two distinct actions whose one-step readings agree for every unit input differ by a half-turn about $i$ on both sides. A two-step continuation can select $i$ on one side and $j$ or $k$ on the other, giving opposite readings. If that entry vanishes, the two candidates still agree at this setting.
-
-`ARGUED` Of the choices of four distinct edges among the nine axis pairs, exactly $81$ distinguish the projective actions as functions of the input. Of the other $45$, $9$ form rectangles and $36$ contain a three-edge matching covering all six axes. Each allows an undetectable choice of axis sign reversals. For any separating design $E$, keep the settings in order and form nine tuples of magnitudes
+`ARGUED` Suppose the preparation, analyzer and final direction have angular errors bounded by $\alpha$, $\beta$ and $\eta$, respectively, with arbitrary directions allowed within their caps. A single reading guarantees unique decoding of all $64$ addresses precisely when
 
 $$
-t_{ab}=\bigl(|M_{r+a,s+b}|\bigr)_{(r,s)\in E},
-\qquad a,b\in\{0,1,2\},
+2\alpha+\beta+\eta<\arcsin\frac{6}{19\sqrt5}\simeq0.141699 .
 $$
 
-with indices added modulo three. Two independent axis signs on each side allow the four reading signs to vary independently. Within one tuple of magnitudes the closest pair flips a smallest entry. Between two tuples, matching corresponding signs attains the closest distance. Thus the least maximum-coordinate distance between imbalance records of distinct actions is
+Every native gate is an isometry of the spinor sphere, so the preparation cap reaches an endpoint cap of radius $\alpha$. Rotating the endpoint about an axis perpendicular to the needle can turn the needle by $2\alpha$ along any chosen great circle for a spinor displacement of $\alpha$ within the range up to the antipode. Varying the displacement fills the cap. Analyzer and readout errors can extend it along the same great circle. The possible records for each gate thus fill the cap of radius $\min(\pi,2\alpha+\beta+\eta)$ around its nominal direction. At the stated threshold the great-circle midpoint of a closest pair is attainable for both. This decoding experiment assumes an input action from the specified single-gate dictionary. The intermediate path and its timing require their own observations even after the address has been identified.
 
-$$
-\Delta=\min\left\{2\min_{r,s}|M_{rs}|,\
-\min_{(a,b)\ne(c,d)}\|t_{ab}-t_{cd}\|_\infty\right\}.
-$$
+<a id="native-pulse-allocation-quadratures"></a>
 
-One calibrated input identifies all $144$ actions exactly when all nine entries are nonzero and the nine ordered tuples of magnitudes are distinct. Individual magnitudes may repeat. In the preceding example the two candidate gaps are $26/327$ and $52/327$. With an error of at most $\epsilon$ in each imbalance, recovery is guaranteed exactly when $2\epsilon<\Delta$. At equality the midpoint between two closest records fits both actions. Applying the calculation to physical arcs requires a calibration relating arc operations, preparations and instrument readings. A preparation using actual zero phases also requires a specified phase encoding under classical RH and a margin calculation for the resulting preparation.
+**Can the Dazhuang gate reveal the phase applied on each leg when the scalar total is the same?** `MODEL` Take the native gate $G(q)=a q\bar b$ at address $210$, with $b=(1+i-j-k)/2$. On every unit spinor $q$, $G^2(q)$ agrees with the single gate at address $143$. Write a right clock pulse as $E(s)=\exp(is)$, where $s$ is the quaternion exponent angle. Keep the total phase $\Theta$ fixed within a record, applying $\alpha$ after the first gate and $\Theta-\alpha$ after the second. Prepare a reference arm at the same input and total, applying $s,\Theta-s$ respectively with calibrated signed pulses. For each setting, repeated preparations estimate the signed spinor comparison $\kappa=(1+p\cdot q')/2$. A detector accumulating only scalar phases reads $\exp(i\Theta)$ for every allocation.
+
+`ARGUED` Set $n=bi\bar b=-j$. Removing the common left factor $G^2(q)$ gives the test and reference outputs $U(\alpha)$ and $U(s)$, where
+$$
+U(z)=\exp(nz)\exp(i(\Theta-z)),\qquad
+U(\alpha)\cdot U(s)=\cos^2(\alpha-s).
+$$
+The four unit quaternions $1,i,n,ni$ are mutually orthogonal, so the two factors each contribute a cosine. All phase after the last gate, equal pulses after each gate, and all phase between the gates correspond to $s=0,\Theta/2,\Theta$. The first and last allocations have inner product $\cos^2\Theta$, and each has inner product $\cos^2(\Theta/2)$ with the equal split.
+
+The two reference settings $s=0$ and $s=\pi/4$ yield $4\kappa_0-3=\cos(2\alpha)$ and $4\kappa_{\pi/4}-3=\sin(2\alpha)$. These determine $\alpha\bmod\pi$ and hence the corresponding class of the second pulse from the known total. Adding $\pi$ to $\alpha$ and subtracting it from the second pulse changes the sign of both exponential factors, preserving even the full signed spinor. `CERT` At $\Theta=\pi$, the splits $\alpha=\pi/6$ and $5\pi/6$ both have inner product $3/4$ with the endpoint-only reference. The second reference gives $4\kappa_{\pi/4}-3=+\sqrt3/2$ and $-\sqrt3/2$ respectively. When $\alpha$ is drawn anew per record, the two averaged settings yield the real and imaginary parts of $\mathbb E e^{2i\alpha}$. If $\alpha=g\gamma t$ and both signs of the ordinate have equal weight, the sine mean vanishes. A reference pulse of fixed sign distinguishes the two directions on records conditioned on the ordinate or prepared at a fixed ordinate.
+
+When both routes reach the same projective endpoint, a reading taken in transit can still reveal the turn. [Shutter error and the chord for each probe axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
+
+<a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
+
+## At which total leg lengths does exchanging the orders preserve the native gate dictionary? {#ou-variable-scale-native-observer-details}
+
+`MODEL / ARGUED` Keep the two ordered endpoints and the unique observer $G_L$ from the [comparison of the two orthogonal orders](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-single-arc-orthogonal-order), with $0<L\le\pi/2$ and $a+b=L$. Their chordal distance is $2\sin a\sin b=\cos(a-b)-\cos L$. It is largest at $a=b$, where it equals $1-\cos L$. How far does the observer itself move? The two reflecting hyperplanes defining $G_L$ have unit normals $k$ and $n$ with $\langle k,n\rangle=-\sin L/\sqrt2$. On their span the product is a rotation through twice the angle between the normals, and it fixes the orthogonal complement. Its Euclidean operator distance from the identity is therefore $\|G_L-I\|=2\sqrt{1-\sin^2 L/2}$. As the arc shrinks, the maximal endpoint distance tends to zero quadratically and the observer distance tends to two. [Observer at general scale](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
+
+Conjugation by $G_L$ permutes the 64 bilateral gate addresses exactly at $L=\pi/4$ and $L=\pi/2$. To see how the gate dictionary constrains the angle, write $s=\sin L$, $c=\cos L$. In the quaternion coordinates $(1,i,j,k)$ a bilateral lift is $G_L(q)=Pq\bar R$ with $P=(s,c,-c,-s)/\sqrt2$ and $R=(s,c,-c,s)/\sqrt2$. A native gate factor is $(1,\alpha)/2$ with $\alpha\in\{\pm1\}^3$. Each of the two conjugations must preserve these eight sign vertices. The first row of the rotation induced by $P$ on imaginary quaternions is $(0,-\cos 2L,-\sin 2L)$. At every other allowed scale a choice of signs gives first coordinate of magnitude $|\cos 2L|+\sin 2L>1$. At $\pi/4$ both factors are native half units and $G_L$ is the single gate $182=2\cdot7\cdot13$. At $\pi/2$ both adjoint rotations permute the cube vertices and the address permutation consists of sixteen four-cycles. The factors $(1\mp k)/\sqrt2$ at this scale lie outside the binary tetrahedral group of native factors, so a gate sequence realizes $G_L$ only at $\pi/4$. The strict integer calculation checks the unnormalized row identity and the squared norm of its quaternion numerator. [Gate permutations and strict integer identities](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
+
+One can also choose a separate native word at each point. At either endpoint of the parameter interval one leg vanishes and the orders agree. In its interior a native word takes $Q_+$ to $Q_-$ exactly when at least one of $a+b,a,b,|a-b|$ equals $\pi/4$. In particular there is no such word anywhere in the interior for $0<L<\pi/4$. For the criterion, put $q=(w,x,y,z)$ and form $D(q)=wxyz\prod_{e,f,g=\pm1}(w+ex+fy+gz)$. This product of the twelve short-root forms of the 24-cell is invariant under the native group and changes sign under $z\mapsto-z$. Its zero set is the union of the corresponding reflection hyperplanes. On any one of them the point is fixed by its reflection, whose composition with the $z$ reflection belongs to the native group. Thus $D=0$ is also sufficient. At an interior point divide $Q_+$ by $\cos a\cos b$ to get $(1,\tan a,\tan b,\tan a\tan b)$. The eight remaining factors give precisely the stated angular conditions. Since the native group contains $-I$, the same criterion applies to the projective rays of these unit spinors. [Pointwise classification and single-gate witnesses](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321951865)
+
+### When does changing the native frame preserve an integer instruction? {#ou-native-integer-right-instruction}
+
+`MODEL / ARGUED` An ordered product of two rotations can represent the same native orbit in two frames. An integer right instruction also tests divisibility on its chosen state lattice. [Integer instruction semantics](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean) · [Clifford–Hopf rotors and 64 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/fe477b6dbca9c1a21b181f6f07f4924aeff6aa29/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+For the integer quaternion instruction with numerator $C$ and positive denominator $M$, a state $p$ admits a successor precisely when $pC/M$ has integer coordinates. Take $A=2+i$ and $B=3+j$. The two leg orders give $P=AB=(6,3,2,1)$ and $Q=BA=(6,3,2,-1)$ at total half-angle $\pi/4$. Native gate $182$ carries $P$ to $Q$, and gate $165$ carries $Q$ back. Apply the instruction $(3-j)/10$. From $P$ it returns $2+i$. From $Q$ its candidate successor is $(2,4/5,0,-3/5)$, and $5Q$ is the first positive integer multiple that admits the step. Transport the instruction and the state lattice together through gate $182$. The numerator becomes $3+i$, and the successor $(3,3,1,-1)/2$ belongs to the transported lattice. The Hurwitz order, comprising the integer vectors and the vectors with four half-integer coordinates, is the least additive lattice containing the integer states and preserved by all native frames. [Quaternion step and arithmetic derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323298497) · [Integer and native gate calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/native-lattice-unwind.py)
+
+For $A=m+ni$ and $B=r+sj$ with positive integers and $\gcd(r,s)=1$, write $M=r^2+s^2$ and $d=M/\gcd(M,2)$. Multiplication gives $(BA)\bar B=(Mm,n(r^2-s^2),0,-2nrs)$. An odd prime dividing $M$ divides neither $r$ nor $s$. If $r,s$ are both odd, $M$ is twice an odd integer. Thus the inverse instruction is legal on $\ell BA$ exactly when $d$ divides $\ell n$.
+
+For two nonzero states $P,Q$ in either order, every labelled rational right instruction gives the same success or failure precisely when $Q=uP$ for a unit of the order. In fact testing the two multipliers $P^{-1},Q^{-1}$ suffices. Agreement puts $QP^{-1}$ and its inverse in the order. Conversely left multiplication by a unit preserves the order and commutes with every right instruction, so the same result holds for finite sequences. This gives eight units on the integer lattice and 24 on the Hurwitz lattice. The geometric change of observer thus has a specified arithmetic condition for preserving executable operations. [Unit-orbit proof and carrier dependence](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323298497)
+
+### Which parts of the prime-coded instruction does a clock reveal? {#ou-prime-instruction-clock}
+
+`MODEL / CERT` Let $s_p=+1$ when the address includes $p$, and $s_p=-1$ otherwise. Start with the unit seed and track the additive lattice class of the native gate image of the integer lattice. Intermediate states may have half-integer coordinates. In the [three lattice classes](ch03-s04-s16-individual-gate-word-frequencies.md#ou-first-return-to-integral-coordinates) the increment is $\delta=s_2s_3s_5-s_7s_{11}s_{13}\bmod 3$. For this squarefree address $N=\prod_{s_p=+1}p$, multiplication by the gate adds $\delta$ to the current class.
+
+The six prime bits select an increment $\delta\in\mathbb Z/3$ for the state lattice. In the inverse-square clock a positive ordinate $\gamma$ of analytic multiplicity $m$ receives mass $m A^2/\gamma^2$, with $A^{-2}=\sum_{\gamma>0}\gamma^{-2}$ counting multiplicities. Include $p$ in the address when $\cos(\gamma\log p)\ge0$. The three increment probabilities satisfy $0.3361<p_0<0.3597$, $0.4464<p_1<0.4700$, and $0.1939<p_2<0.2175$. The enclosures use the book's critical-line input, 1,500 positive ordinates, and a bound on their joint remaining mass. Sampling independently at successive ticks gives probability $2p_1p_2\in(0.1731,0.1942)$ of a first return at tick two. Holding one sampled address fixed instead makes the first return occur at tick one or three, according as the increment vanishes or survives. The corresponding means are three and $3-2p_0\in(2.2806,2.3278)$. [Decoder, tail allocation and return laws](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [Three-state return calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/prime-lattice-machine.py)
+
+The same address can supply an actual positive denominator $m$. Conditional on each $m$, draw the numerator independently of the preparation, uniformly in $(\mathbb Z/m)^4$. Its visible label is its complete residue modulo $m$. At modulus five the order pair $P=(6,3,2,1)$, $Q=(6,3,2,-1)$ admits 25 of 625 possible uniform numerator residues at either state. The two accepted sets share only zero. Recording the numerator together with success or failure gives total variation $48/625$. After averaging over this uniform numerator and erasing its label, the Smith normal form of quaternion multiplication gives equal success probabilities at every denominator. A fixed numerator can separate the states even when its label is hidden: at $m=5$, $3-j$ passes at $P$ and fails at $Q$. When both the six-prime denominator and numerator remain visible, averaging over the inverse-square clock gives variation in $(0.0047820,0.0065853)$ for the two fixed states. Independently drawing either order with equal probability halves the difference from the direct order. [Exact modular guards and zero-clock enclosure](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [Modular kernels and spectrum](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/raw-rule-spectrum.py)
+
+### When do all finite words have the same observation law? {#ou-six-prime-instruction-depth}
+
+`MODEL / ARGUED` Fix a finite sequence of squarefree denominators dividing $30030$. At each tick draw an independent integer quaternion numerator uniformly modulo the product of the remaining denominators, keep its label hidden, and pass its actual successor to the next instruction. The visible record gives the denominators and the sequence of successes through the first failure. For nonzero $X$, let $s_p$ be the $p$-adic valuation of the gcd of its four coordinates, and let $t_p=v_p(N(X))-2s_p$ for its squared norm $N(X)$. Two states have the same law for every finite word precisely when $(s_p,t_p)$ agrees at the six address primes. Thus $1$ and $17$ have identical laws here. The first nine positive zeta ordinates already realize all six singleton denominators, so observing the clock's addresses preserves this classification both for independent ordinates and when one ordinate is held throughout a run. [Classification, coupled successors and certified addresses](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323920918) · [The six singleton addresses](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/six-prime-depth.py)
+
+The first distinguishing word can repeat just one prime. Different $s_p$ separate at $1+\min(s_p,s'_p)$ ticks. If $s_p=s'_p=s$ and the $t_p$ differ, an odd $p$ separates at $1+s+\min(t_p,t'_p)$, and two separates at $1+s$. Taking the minimum over differing primes gives the exact depth even when mixed addresses are allowed. The underlying integer identities specify how extra random digits propagate. From $XC=dQ$, replacing $C$ by $C+dkU$ gives $Q+kXU$, while replacing $X$ by $X+dkU$ gives $Q+kUC$. Both preserve the possibility of taking the step. [Four strict Omega roots and finite-depth proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323920918) · [Strict quaternion identities](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/OmegaHiddenLift.lean)
+
+## A positive native law that needs eight shots {#ou-native-eight-counts-details}
+
+`MODEL / CERT` Fix the signed Hurwitz unit group $H$, the seed $q=(2,5,10,20)/23$ and the 288 signed native roots $F=HqH$. Draw $X,Y$ independently from one law on $F$ and retain the signed endpoint $z=XY^{-1}$. At each of $1,i,j,k$, take $K$ conditionally independent signed shots on that same endpoint with positive probability $(1+z_j)/2$. Eight shots per reference recover the signed autocorrelation for every strictly positive root law on this seed. Seven can give identical counts for distinct autocorrelations even at a common small positive fundamental readout.
+
+The count probabilities span the tensor Bernstein polynomials of degree at most $K$ in each coordinate. Interchanging $X,Y$ inverts $z$, so the output law is symmetric under quaternion conjugation. Its observations are the moments of the monomials in that box whose total imaginary exponent is even. The 3192 relative endpoints merge into 1597 inversion classes. At $K=8$ the corresponding moment matrix has rank 1597 modulo 65521, using integer endpoint numerators. This minor proves recovery of all real inversion-symmetric output laws on the stated support.
+
+For the lower bound take the midpoint $w_x=(1+1_{x\in Hq})/312$. Let $D_{z,x}$ count $1+1_{y\in Hq}$ for all $y\in F$ whose relative endpoint $xy^{-1}$ belongs to the inversion class $z$. Then $D$ is a positive scalar multiple of the derivative of the inversion-class masses at $w$. Let $N_K$ be that matrix preceded by the inversion-even moment evaluation. Since $w_{-x}=w_x$, the central-odd moment rows vanish. In integer arithmetic the full ranks are
+
+| Matrix | $D$ | $N_5$ | $N_6$ | $N_7$ | $N_8$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Rank | 129 | 59 | 96 | 123 | 129 |
+
+For a reproducible calculation, enumerate the 24 vectors of norm two in quaternion coordinates given by $(\pm1,\pm1,\pm1,\pm1)$ and the four signed coordinate axes scaled by two. Form the 288 root numerators $a(2,5,10,20)b$ over 92, with $a$ one representative per central pair and $b$ any of the 24 vectors. For each pair $x,y$ compute $x\bar y$ using these numerators and merge it with its conjugate. Build $D$ by starting each root weight at one and adding one to roots with $b=2$. For $N_K$ use the inversion-even monomials that also have even total degree. Removing any common scale from a moment row preserves its rank. The ranks up to $N_7$ are exact integer-matrix ranks and agree with reduction modulo 65521. At $K=8$ the rank-129 derivative minor modulo that prime matches the upper bound from $D$. The full rank 1597 at $K=8$ uses every inversion-even monomial, including central-odd monomials for the arbitrary output law.
+
+Both $D$ and $N_K$ observe total mass. Their rank gap at $K=7$ therefore gives a rational zero-mass vector $v$ in $\ker N_7$ outside $\ker D$. One may take $v$ even under the central sign, since the odd direction has zero derivative at $w$. For small rational $\epsilon>0$, both $p_\pm=w\pm\epsilon v$ are strictly positive. The quadratic difference of their autocorrelations equals $2\epsilon$ times the derivative in direction $v$. Thus the seven-count laws agree while the signed autocorrelations differ.
+
+To give this pair a common positive fundamental readout, add odd root weights $4\eta w_x\langle x,q\rangle$ to both laws, with $0<\eta<1/4$, and choose $\epsilon$ small enough to retain positivity. The added weights sum to zero. The second moment of $w$ is the identity divided by four, because it is invariant under left multiplication by $1,i,j,k$ and the four left images of each unit root form an orthonormal basis. Thus the added weights give each root law mean $\eta q$. Convolution of a centrally even measure and a centrally odd measure vanishes in either order, because the averaging and differencing idempotents of the central involution have zero product. The common odd part therefore preserves the difference of the two autocorrelations. Each autocorrelation has quaternion mean $\eta^2$, which permits every positive scalar calibration below $1/16$ in the stated native model. Both laws can have rational weights when $\eta$ is rational. For a retained zero $\rho=1/2+i\gamma$, the frozen critical-line theorem gives its real part $1/2$. The preparation selects its ordinate $\gamma$. [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### Eight is also sharp on a generic signed native orbit {#ou-native-eight-counts-generic-details}
+
+The same threshold holds on a nonempty Zariski-open subset of the unit seeds. At the enriched midpoint from the preceding section, the full class derivative on the directions invariant under left $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ has rank 30. The seven-count derivative on those directions has rank at most 24, uniformly in the seed. This supplies the collision through the same quadratic difference argument. The full eight-count evaluation minor on the 1597 inversion classes transports unchanged in scope to the generic labelled partition. The calibration by a common central-odd perturbation continues to give every fundamental scalar in $(0,1/16)$.
+
+To prove the uniform upper rank, label the 36 left $Q_8$ root orbits by $(r,c)$, where $r=0,1,2$, $u=(1+i+j+k)/2$, and $c$ runs through a projective Hurwitz transversal. Put $z_c=qcq^{-1}$. On this fixed block the distinguished left orbit $Hq$ first averages the test polynomial over all right $H$ factors. The uniform background adds the sum of the twelve $c$ columns to each column at fixed $r$, an invertible column operation. The left and right $Q_8$ averages and inversion retain only the all-even exponent patterns. Their permutations are the four double transpositions, including the identity. The 76 orbit sums $f_e$ on $\{0,2,4,6\}^4$ give a basis family. Define $F_e(y)=\sum_{h\in H}f_e(yh)$. The resulting evaluation matrix is $F_e(u^r z_c)$.
+
+Conjugation by $u$ cycles the three imaginary coordinates and preserves the moment box. Write $\sigma$ for this action on the exponent-orbit labels. The nontrivial part of the $r$ cycle is therefore evaluated from $2F_e-F_{\sigma e}-F_{\sigma^2e}$. The coefficient matrix of these polynomials on the unit sphere has exact rank 16. For a reproducible coefficient calculation, replace $h$ by each of the doubled integer Hurwitz numerators in the sum defining $F_e$. Divide the resulting polynomial by the monic relation $y_0^2+y_1^2+y_2^2+y_3^2-1$ in $y_0$. The factor $2^{\sum e_i}$ is common across the three members of each $\sigma$ orbit. Subtract the two cyclic remainders from twice the first, and collect coefficients of the resulting 444 distinct monomials. The rank is over the rationals and bounds every evaluation in the unit seed. The $r$-invariant part contributes at most eight columns because the identity contributes one, the pure axes contribute three, and the eight remaining classes pair by inversion after the full left average. The total rank is thus at most $16+8=24$.
+
+The root labels and the inversion classes are constant wherever their maximal sizes 288 and 1597 are attained with the fixed distinct labels. They attain both sizes at the rational witness, so excluding the other coincidence equations leaves a nonempty Zariski-open subset. This transports the full left-$Q_8$ derivative rank 30, which depends only on that integer class partition. Excluding the zero of the eight-count minor then gives the claimed sharp threshold. Rational generic seeds and rational square fundamental calibrations also give rational positive colliding laws.
 
 ## Approximating a fiber phase on all inputs {#sec-ou-native-fiber-approximation}
 
-`MODEL` How accurately can the $64$ native gates reproduce a continuous fiber phase $T_a(q)=q(\cos a+i\sin a)$ for $0\le a\le\pi/2$? Allow arbitrary word lengths and use the real operator norm on signed spinors. The closest single word has error $2\sin(\min(a,\pi/2-a)/2)$. On input $1$ every word outputs a Hurwitz unit. These are the $8$ signed coordinate units $\{\pm1,\pm i,\pm j,\pm k\}$ and the $16$ half-integral units $(\pm1\pm i\pm j\pm k)/2$, with four independent signs in the latter expression. The inner product of any of the $24$ possibilities with $\cos a+i\sin a$ is at most $\max(\cos a,\sin a)$. The identity minimizes the error for $0\le a\le\pi/4$, and right multiplication by $i$ minimizes it for $\pi/4\le a\le\pi/2$. At $a=\pi/4$ both give the same error $2\sin(\pi/8)$ on every unit spinor. Gates $1$ then $330$ implement right multiplication by $i$.
+`MODEL` For $0\le a\le\pi/2$, the best operator error when approximating right multiplication by $e^{ia}$ with a single native word on all unit spinors is $2\sin(\min(a,\pi/2-a)/2)$. Reading the mean output vector of a randomized word gives an optimal error of $(\cos a+\sin a-1)/\sqrt2$ before normalization. [Fiber-phase constructions and error bounds for Hopf readouts](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
-If the detector instead averages the signed output vectors over a random choice of words, the smallest operator error is $(\cos a+\sin a-1)/\sqrt2$. Every Hurwitz output $(w,x,y,z)$ of input $1$ satisfies $w+x\le1$. The perpendicular projection of the target onto $w+x=1$ lies on the edge from $1$ to $i$. Mixing the two corresponding right multiplications realizes that projection with the same error for every unit input. A detector that divides the averaged vector by its norm can even reproduce the target direction exactly on every input. Choose the two words with probabilities proportional to $\cos a$ and $\sin a$. The retained norm is then $1/(\cos a+\sin a)$, the greatest possible when the mean must point in the exact target direction for input $1$. Recording this norm distinguishes directional agreement from exact action on each spinor.
+## The Sharp Bandwidth Constant for One Comparison {#ou-s3-native-one-choice-sharp-bandwidth-proof}
 
-`MODEL` Averaging the Hopf directions on individual records gives another test of an attempted continuous fiber phase. Use all $24$ Hurwitz input spinors $q$ equally often, with a random native word $W$ chosen independently of the input. Write $h_n(q)=qn\bar q$. Record two correlations,
+`ARGUED` Let $F\in V_L$ be a real-valued readout with $L\ge1$, and let $\Pi F$ be its right average over the axis circle of the relative rotation $d=g^{-1}h$. By translation invariance of Haar measure, the one-comparison defect is $\eta=\|R_gF-R_hF\|_2=\|F-R_dF\|_2$. For the original rational loop pair, the angle $\alpha$ satisfies $c=\cos\alpha=241063/390625$.
 
-$$
-I=\mathbb E[h_i(Wq)\cdot h_i(q)],\qquad C=\mathbb E[h_j(Wq)\cdot h_k(q)] .
-$$
-
-The first reads the preservation of the original fiber axis. The second reads a signed transverse rotation. The attainable pairs for arbitrary mixtures of arbitrary-length native words are exactly $|I|+|C|\le1$.
-
-`ARGUED` For a fixed $Wq=u q\bar v$, averaging over the Hurwitz inputs replaces the left rotation $R_u$ by $(\operatorname{tr}R_u)I_3/3$ in the input frame. On the right the three axes are permuted cyclically up to sign. If $R_{\bar v}$ sends $j$ to $\pm k$, it carries $i$ away from the $i$ axis, so at most one correlation is nonzero for any word. Pure right actions attain $(1,0),(-1,0),(0,1),(0,-1)$, proving the claim by mixing. An exact fiber phase $q\mapsto qe^{ia}$ instead gives $(1,\sin(2a))$. The smallest possible maximum absolute error in these two correlations for a native mixture is $|\sin(2a)|/2$. For $0<a<\pi/2$ it is strictly positive even though the normalized signed-spinor mean in the preceding experiment reproduces the target direction exactly.
-
-`MODEL` A clock using the shared signed ordinate sends $q$ to $qe^{i\gamma t/2}$ on each record. Consider its mean Hopf direction separately for every unit input $q$ and every unit analyzer axis $n$. In the frame of the input rotation $R_q$, the mean action on $n$ fixes $i$ and multiplies the transverse plane as a complex line by $F(t)=A+iB$. A simulator may sample any native word independently of $q,n$. Measure its error by the largest Euclidean difference of the two mean vectors over all $q,n$. If $|A|\le1-2|B|/3$, the smallest possible error is exactly $2|B|/3$.
-
-`ARGUED` To bound the error from below, average the response in the input frame over the $24$ Hurwitz inputs. Let $I$ be the axial entry and $S$ half the difference of the two opposite off-diagonal transverse entries, signed so that the target gives $S=B$. A fixed word gives a tetrahedral rotation times the normalized trace of its left rotation. A right action carrying $j$ to $\pm k$ or $k$ to $\pm j$ has zero axial entry and at most one of those off-diagonal entries is nonzero. Hence $|S|\le(1-I)/2$ for every mixture. An error at most $\epsilon$ requires $I\ge1-\epsilon$ and $|S-B|\le\epsilon$. Conversely put weight $2|B|/3$ on the uniform mixture of the four pure right actions whose transverse skew has sign $B$ and magnitude $1/2$. Their mean has zero axial and diagonal entries and transverse skew of that same signed magnitude. With the remaining weight, mix the identity and right multiplication by $i$ to set the transverse real part to $A$. This attains the bound on the full sphere. For $B=0$ only the last two words are needed.
-
-`CERT` At $t=1/7000$ the full four-center Poisson preparation of width $10^{-5}$ under classical RH satisfies the real-part condition, and the optimal uniform error lies between $0.6664115762$ and $0.6664115771$. The interval retains each component's central atom and bounds all other signed ordinates by their total mass. The finite-word obstruction and the condition on $A,B$ apply to any phase distribution with that mean.
-
-`ARGUED` The same simulator has an exact optimization for *every* complex mean phase $A+iB$. Put $u=1-|A|$, $b=|B|$ and write $x_+=\max(x,0)$. Its best uniform error is
+Decompose the readout orthogonally by axis-circle frequency. The average $\Pi$ retains frequency zero. On the real component of frequency $k$, the operator $I-R_d$ multiplies the squared norm by $|1-e^{ik\alpha}|^2=2(1-T_k(c))$, where $T_k$ is the Chebyshev polynomial. The smallest constant for which $\|F-\Pi F\|_2\le C_L\eta$ holds is therefore
 
 $$
-\min_{0\le f\le\min(1,2b)}\max\left\{ f,\ \sqrt{(f-u)_+^2+(b-f/2)^2}\right\}.
+C_L=\left[2\min_{1\le k\le L}(1-T_k(c))\right]^{-1/2}.
 $$
 
-To obtain the lower bound, average in the Hurwitz input frame and average the resulting matrix under conjugation by quarter turns around $i$. These averages preserve the target and cannot increase the operator error. Write $I$ for the resulting axial entry and $C+iS$ for the transverse block. Every native word satisfies $I+2|S|\le1$ and $|C|+2|S|\le1$. Taking $f=2|S|$ gives the displayed lower bound. A value above $2b$ is dominated by reducing it to $2b$. The mixtures just constructed attain every trial value with $I=1-f$, transverse skew of the target sign and the nearest allowed real part.
+For a minimizing frequency $k$, a real spin-$k$ matrix coefficient can be chosen entirely in that frequency, attaining equality. If $e^{i\alpha}$ were a root of unity, then $2c=e^{i\alpha}+e^{-i\alpha}$ would be an algebraic integer. Here $2c$ is rational and nonintegral, so every positive-frequency defect coefficient is strictly positive.
 
-For a fixed nonzero ordinate $\gamma$, $F(t)=e^{i\gamma t}$ has $u/b\to0$. The optimum error is asymptotic to $2|\gamma t|/\sqrt5$. Indeed the transverse distance is minimized at $f=(4u+2b)/5$ in this regime and exceeds the axial error there. Under RH the full signed four-center clock instead has $u$ of order $|t|\log(1/|t|)$ and $b\sim|I'(0)t|$, where $I(t)=\Im F(t)$. Thus for all sufficiently small nonzero $t$ its optimal error is exactly $2|\Im F(t)|/3$. The positive and negative zero weights differ by $O(|\gamma|^{-3})$ in each remote pair, giving the finite signed slope. The change in the native simulation error depends on how the spectral law approaches the real point $1$.
+Set $a=241063$ and $b=390625$ and compare the frequencies using the integers $P_k=b^kT_k(c)$. The Chebyshev recurrence becomes
 
-`ARGUED` For the input-frame average used above, how many different native preparations are necessary? Overall spinor sign does not change its rotation, so combine antipodal inputs from the $24$ Hurwitz units into $12$ rays. Suppose the average of $R_q^T M R_q$ is required to equal $(\operatorname{tr} M)I_3/3$ for every real matrix $M$. Then **every one of the twelve rays must have weight $1/12$**. Each ray acts on coordinates by one of three cyclic permutations with one of four sign patterns of product $1$. The tests on diagonal matrix units require total weight $1/3$ in each permutation. For an off-diagonal matrix unit each permutation contributes to its own entry. Its sign is a product of two signs, equal to the third sign. The tests therefore require three vanishing weighted sign sums in each permutation. Inverting these sums together with the total weight gives four equal probabilities within that permutation.
+$$
+P_0=1,\qquad P_1=a,\qquad P_{k+1}=2aP_k-b^2P_{k-1}.
+$$
 
-This calibration has a sharp finite tolerance. If every matrix-unit test is accurate to $\eta$ in each entry, every ray probability differs from $1/12$ by at most $\eta$. Indeed each probability is one quarter of the permutation weight plus its three appropriately signed sums, all four terms enclosed to accuracy $\eta$. Omitting one ray therefore costs at least $1/12$ in some tested entry. The bound is attained by leaving the other three weights in its permutation unchanged and distributing the missing mass equally among the eight rays of the other two permutations. This minimum concerns a single distribution that calibrates the entire conjugation average.
+Exact comparisons through $k=104$ give successive record frequencies $1,6,7,104$ for the smallest defect. Each open interval follows by squaring its rational endpoints, multiplying by the corresponding $2(1-P_k/b^k)$, and comparing with $1$.
+
+| Record frequency $k$ | Interval for the sharp constant $C_k$ |
+| --- | --- |
+| $1$ | $(1.14275,1.14277)$ |
+| $6$ | $(1.21414,1.21416)$ |
+| $7$ | $(17.59680,17.59682)$ |
+| $104$ | $(18.80791,18.80794)$ |
 
 ## An exact spectral certificate for spins two through forty-eight {#ou-s3-native-spin-certificate-replay}
 
@@ -215,7 +655,7 @@ $$
 
 Consequently $|S_t|\le(1+\varepsilon/3)2K_*$. At each step one can enumerate splits in a fixed order and take the first that meets the matrix bounds. This gives a finite deterministic search.
 
-When words can be chosen directly, use all fair prefixes of exact length $n$ as the initial set. Their Gram error is at most $s_n\sqrt{(d_{2L}-1)d}$, with $s_n=O(e^{-\beta n})$. Under the classical Riemann hypothesis, to choose each complete route by ordinate, use the depth-$n+2$ word support catalogue of height at most $T$. Keep the prefixes for which all three prescribed suffixes have representative ordinates. Choose one missing suffix for every unusable prefix. The resulting extensions have total fair probability one quarter of the excluded prefix mass, and have finite-height probability zero. Hence the excluded fair mass is at most $4\Delta_{n+2,T}$, where $\Delta_{n+2,T}$ is the total variation distance for the complete word law. The uniform measure on the retained prefixes has initial Gram error
+When words can be chosen directly, use all fair prefixes of exact length $n$ as the initial set. Their Gram error is at most $s_n\sqrt{(d_{2L}-1)d}$, with $s_n=O(e^{-\beta n})$. To choose each complete route by ordinate, use the depth-$n+2$ word support catalogue of height at most $T$. Keep the prefixes for which all three prescribed suffixes have representative ordinates. Choose one missing suffix for every unusable prefix. The resulting extensions have total fair probability one quarter of the excluded prefix mass, and have finite-height probability zero. Hence the excluded fair mass is at most $4\Delta_{n+2,T}$, where $\Delta_{n+2,T}$ is the total variation distance for the complete word law. The uniform measure on the retained prefixes has initial Gram error
 
 $$
 \|B_0-I\|\le s_n\sqrt{(d_{2L}-1)d}+4\Delta_{n+2,T}d.
@@ -225,9 +665,7 @@ The bound $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ shows that choosing $n=\beta^{-
 
 ## Haar moments determined by exact comparison energies {#ou-s3-native-exact-energy-moments}
 
-Comparing one or two native orthogonal choices uses a common initial frame. The moment identities below relate exact calibration to the number of preparations at one clock time. [Equal-weight calibration in the main text](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-exact-equal-weight-cost)
-
-The relative rotations are $d=g^{-1}h$ and $e=g^{-1}dg$. Right-translating the common prefix frame by $gg$ puts the comparisons with $gh$ and $hg$ in this form. The relative rotations in both loop models have infinite order and distinct axis lines.
+For the unrounded rational native loop pair or the fixed $m=2$ rounded pair, take an equal-weight list of $N$ prefixes at one depth in the common base frame, counting repetitions. Replay each prefix $X$ from the same initial frame with the three suffixes $gg,gh,hg$. All three routes finish at the same clock time. With $Z=Xgg$ as reference, the other endpoints are $Zd,Ze$, where $d=g^{-1}h$ and $e=g^{-1}dg$. In both models these relative rotations have infinite order and distinct axis lines. Extending this finite-bandwidth readout to general minimal arcs requires a clock-preserving correspondence that identifies their transport and readout with these frames and comparisons. [Equal-weight calibration in the main text](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-exact-equal-weight-cost)
 
 `ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $V_L$ be the real space of matrix coefficients through spin $L$. Write $R_rf(X)=f(Xr)$ and $\Delta_r=I-R_r$ for the relative rotations $r=d,e$. For every integer $L\ge2$, a probability measure that matches the Haar integral of either single energy $(\Delta_r f)^2$ for all $f\in V_L$ integrates all of $V_{2L}$ exactly. Matching the sum first gives exactness on $V_{2L-2}$. For both pairs, [the two highest spins](#ou-s3-native-summed-moment-rigidity) complete $V_{2L}$. Exactness on $V_{2L}$ suffices for both individual energies and their sum. At bandwidth one, nine frames give a counterexample to full moment exactness. [Nine equal-weight frames](#ou-s3-native-combined-spin-one-obstruction)
 
@@ -250,7 +688,7 @@ $$
 
 Every term on the left is determined by polarization of the summed energy. When $f,g$ have integer weights $k,l$ under $R_d$, the right-hand side is $fg$ times $(1-c)(e^{ik\theta}+e^{il\theta})$. Irrationality of $\theta/\pi$ makes this factor nonzero. Products of two homogeneous degree-$2(L-1)$ monomials span the complexification of $V_{2L-2}$, so the summed energy determines all Haar moments in that space.
 
-For an equal-weight frame list with entries in $\mathcal O_K[1/D]$, the Haar denominator divisibility conditions therefore apply through degree $2L$ when an individual energy or the summed energy is exact. [Haar moment denominators and localization](#ou-s3-native-haar-moment-denominators)
+Apply the criterion to the empirical distribution of $Z=Xgg$. Right multiplication by $gg$ preserves Haar probability and maps $V_{2L}$ bijectively onto itself. The translated list therefore integrates $V_{2L}$ exactly if and only if the original prefix list does. If the equal-weight mean of one chosen squared difference matches its Haar mean for every real $f\in V_L$, or the mean of their sum does so for every such $f$, the degree-$B$ tests with $B=2L$ apply to the same $N$ prefixes. [Binomial moments and the preparation count](#ou-s3-native-padic-binomial)
 
 ## Summed comparison energies determine all band-limited moments for both loop pairs {#ou-s3-native-summed-moment-rigidity}
 
@@ -318,6 +756,81 @@ Bandwidth two supplies both highest spins and bandwidth three supplies spin six,
 
 Run `python3 books/omega-unification/replay/native-summed-moment-rank.py` from the repository root to recover the two finite-bandwidth ranks.
 
+- <a id="ou-s3-native-common-conjugacy"></a>[Recovering the Common Conjugacy Class from Traces](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-common-conjugacy)
+- <a id="ou-s3-native-full-angle-registration"></a>[Optimal Common Registration Near a Half-Turn](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-full-angle-registration)
+- <a id="ou-s3-native-two-product-traces"></a>[Reading both product traces](appendix-a-native-frame-return-tests.md#frame-ou-s3-native-two-product-traces)
+
+### One Open Set Works at Every Integer Bandwidth {#ou-s3-native-all-bandwidth-open-set}
+
+`ARGUED` Write $S_L(d,e)$ for the real span of the polarized sum $Q(f,g)$ with $f,g\in V_L$. For a fixed pair, $S_{L-1}(d,e)\subseteq S_L(d,e)$. The following finite conditions imply $S_L(d,e)=V_{2L}$ simultaneously for every integer $L\ge2$.
+
+- The skew parts of $d,e,de^{-1},de,ed$ give five nonzero, pairwise nonparallel axis vectors.
+- With $u,v$ the axis vectors of $d,e$, set $w=v\times dv$ and $z=u\times eu$. The sets of lines $\{\mathbb Ru,\mathbb Rw\}$ and $\{\mathbb Rv,\mathbb Rz\}$ are disjoint, and all four vectors are nonzero.
+- The polarized sums at bandwidths two and three span $V_4$ and $V_6$, respectively.
+
+The first condition excludes the identity and half-turns for $d,e$. Squaring preserves their projective eigenlines. The graph argument for the top spin gives the same shared quadratic. At its two roots, $D$ can neither fix nor exchange the eigenlines, so the two evaluations are still independent. This uses the separated axes and the exclusion of half-turns.
+
+For the next spin, put $J=L-1$. Every weight sum $s\in[-2J+1,2J-1]$ is a sum of distinct integers $k,l$ in $[-J,J]$. Choose neighbors when $s$ is odd and a pair two apart when $s$ is even. Thus the phase difference $e^{il\theta_d}-e^{ik\theta_d}$ is nonzero whenever $e^{i\theta_d}\ne1$ and $e^{2i\theta_d}\ne1$. The same holds for $e$. The second condition makes the two quartics in the preceding argument coprime, so their multiples fill the next spin. Now induct from bandwidth three. Nestedness supplies $V_{2L-2}$ from $S_{L-1}$, and the two arguments supply the remaining spins.
+
+The axis conditions are nonvanishing conditions for finitely many polynomials. The two low-bandwidth conditions can also be expressed by nonvanishing sums of squared maximal minors. Both native loop pairs satisfy the three conditions, so these conditions define one nonempty real Zariski-open subset of $SO(3)^2$. Its complement is the zero set of a nonzero real analytic function and has Haar measure zero and empty interior. For the loop rotations $g,h$ in these comparisons, the substitution $d=g^{-1}h$, $e=g^{-1}dg$ pulls back the same finite conditions. This map is polynomial on rotation matrices and the native loop pairs still witness nonvanishing, so the pullback also gives an open set of full Haar measure in the loop parameters.
+
+This open set contains finite-order relative rotations arbitrarily close to the two native pairs. If $d$ has order $q$, the single difference at $L=q$ kills right weight $q$, so products of differences miss right weight $2q$. The summed energies still recover all Haar moments when the finite conditions hold. The result establishes identifiability for each bandwidth. The inverse amplification of readout errors also depends on the smallest singular value of the finite-dimensional map.
+
+### How Summed-Energy Error Affects the Haar Moments {#ou-s3-native-energy-moment-stability}
+
+`ARGUED` Choose a real Haar-orthonormal basis $f_i$ of $V_L$. The difference between the moments of two frame distributions on $V_{2L}$ has a unique representative $h$ under the Haar inner product. Both distributions have mass one, so $h$ has mean zero. Their polarized energy error is the matrix $A^*h=(\langle h,Q(f_i,f_j)\rangle_{\mathrm{Haar}})_{ij}$, where $A(M)=\sum_{ij}M_{ij}Q(f_i,f_j)$ and matrices carry the Frobenius norm.
+
+Write $K_L(t)=\sum_{\ell=0}^L(2\ell+1)\chi_\ell(t)$, where $\chi_\ell$ is the spin-$\ell$ character. The reproducing identity $\sum_i f_i(x)f_i(y)=K_L(x^{-1}y)$ gives $AA^*$ the integral kernel $k_L(x^{-1}y)$, with
+
+$$
+\begin{aligned}
+C_{rs}(t)&=K_L(t)-K_L(r^{-1}t)-K_L(ts)+K_L(r^{-1}ts),\\
+k_L(t)&=\sum_{r,s\in\{d,e\}} C_{rs}(t)^2 .
+\end{aligned}
+$$
+
+The first expression is the inner product of two vectors of difference readings. Summing over each of the two basis indices gives its square. Left-translation invariance splits $AA^*$ into spin blocks. The spin-$j$ block is $B_j=\int k_L(t)D_j(t)\,dt$, with one copy per left index, where $D_j$ is the spin-$j$ unitary representation and the integral uses Haar probability. For the two native loop pairs, the spanning result above makes the blocks positive definite for integer $L\ge2$. Put $\lambda_*=\min_{1\le j\le2L}\lambda_{\min}(B_j)$. Then
+
+$$
+\|h\|_{L^2(\mathrm{Haar})}\le
+\frac{\|A^*h\|_{\mathrm F}}{\sqrt{\lambda_*}} .
+$$
+
+A real mean-zero eigenfunction at the smallest eigenvalue attains equality. Adding a sufficiently small multiple of it to the Haar density produces a probability density. If the only data bound is a summed-energy error at most $\eta$ for every unit readout, the symmetric matrix $A^*h$ has operator norm at most $\eta$. The constant readout lies in its kernel, so $\|A^*h\|_{\mathrm F}\le\sqrt{\dim V_L-1}\,\eta$. At bandwidth one, the common normal to the two relative rotation axes gives three unidentifiable directions. [Exact bandwidth-one example](#ou-s3-native-combined-spin-one-obstruction)
+
+For both loop pairs, the floating-point calculation puts the smallest eigenvalue in spin $2L$ for $2\le L\le8$. At $L=2,6,8$, the Frobenius error multiplier $1/\sqrt{\lambda_*}$ is about $0.98233,0.33870,0.55945$, respectively. With the constant moment excluded, the condition number is about $11.255$ at $L=2$ and $69.93$ at $L=8$. The block integrals use equally spaced samples in each of two phase angles and Gauss–Legendre quadrature in the uniform radial variable. The integrands have total quaternion degree at most $8L$, and the zero phase modes have radial degree at most $4L$. Two quadrature grids gave matching results. At bandwidths one and two, a direct calculation with orthonormalized homogeneous polynomials also reproduced the full spectrum, with maximum absolute eigenvalue difference below $4.3\times10^{-13}$.
+
+### Spinwise Error Bounds When the Rotations Change {#ou-s3-native-energy-rotation-perturbation}
+
+`ARGUED` Easing the corners of the rational loops changes the rotations used in the differences. Pair the two relative rotations before and after the change as $r,r'$, and write $A'$ for the new polarization map. Let $\operatorname{ang}(r)\in[0,\pi]$ be the rotation angle and $\delta_r=\operatorname{ang}(r^{-1}r')$ the angular distance. For unit quaternion lifts $q,q'$, this distance is $2\arccos|\langle q,q'\rangle|$, independent of the signs of the lifts. On $V_L$, right translation by a rotation through $\theta$ has weight phases $e^{im\theta}$ with $-L\le m\le L$. Hence
+
+$$
+\rho_L(\theta)=2\max_{1\le m\le L}|\sin(m\theta/2)|,\qquad
+\|I-R_r\|=\rho_L(\operatorname{ang}r),\qquad
+\|R_r-R_{r'}\|=\rho_L(\delta_r).
+$$
+
+Let $N_L(f\otimes g)=fg$, and let $P_j$ project onto all spin-$j$ matrix coefficients. In an orthonormal basis, the Hilbert tensor norm is the Frobenius norm of the coefficient matrix. The reproducing identity gives $N_LN_L^*$ the kernel $K_L(x^{-1}y)^2$. The character product is $\chi_a\chi_b=\sum_{j=|a-b|}^{a+b}\chi_j$, and convolution with $\chi_j$ acts on spin $j$ by the scalar $1/(2j+1)$. Therefore
+
+$$
+c_j^2=\|P_jN_L\|^2
+=\frac{\sum_{a,b=0}^{L}(2a+1)(2b+1)\,\mathbf 1_{\{|a-b|\le j\le a+b\}}}{2j+1}.
+$$
+
+Only $a=b=L$ contributes to the highest spin, so $c_{2L}=(2L+1)/\sqrt{4L+1}$. Write $A=N_L\sum_r\Delta_r\otimes\Delta_r$ and put $\Delta_{r'}=I-R_{r'}$. Each tensor difference expands as $(\Delta_r-\Delta_{r'})\otimes\Delta_r+\Delta_{r'}\otimes(\Delta_r-\Delta_{r'})$. The change in the operator on each output spin then satisfies $\|P_j(A-A')\|\le c_j S$, where
+
+$$
+S=\sum_r[\rho_L(\operatorname{ang}r)+\rho_L(\operatorname{ang}r')]\rho_L(\delta_r).
+$$
+
+Both maps commute with left translations, so distinct spins contribute orthogonally in the adjoint readout. Put $\sigma_j=\sqrt{\lambda_{\min}(B_j)}$. Applying the reverse triangle inequality on each spin bounds the smallest singular value of the new map on the nonconstant moments from below by
+
+$$
+\beta=\max\!\left(0,\min_{1\le j\le2L}(\sigma_j-c_j S)\right).
+$$
+
+When $\beta>0$, the new rotations still identify every nonconstant moment. With the new Haar energies as the baseline and the pseudoinverse of $(A')^*$ as the reconstruction map, the Frobenius readout noise is amplified by at most $1/\beta$. Reconstruction with the original operator from readings centered at the new Haar baseline also incurs the operator mismatch $(A'-A)^*h$. The angular distances between the two native pairs are approximately $5.48506\times10^{-6}$ and $1.11612\times10^{-5}$ radians. Taking the rational loops as the reference, the floating-point spectra at $L=2,6,8$ give $1/\beta$ of approximately $0.98250,0.33881,0.55993$.
+
 ## Nine equal-weight frames reproduce the bandwidth-one comparison energies {#ou-s3-native-combined-spin-one-obstruction}
 
 `ARGUED` Let $m$ be Haar probability on $SO(3)$ and let $u,v$ be unit axes of the relative rotations $d,e$. Take a unit vector $\nu$ perpendicular to both axes and any unit vector $a$. Write $H(X)=a^{\mathsf T}X\nu$. For a real bandwidth-one readout $F(X)=a_0+\operatorname{tr}(M^{\mathsf T}X)$, sum the squared differences at the same reference frame $X$.
@@ -361,54 +874,37 @@ For the two fixed pairs in this appendix, let $\nu$ be a candidate probability m
 
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 
-`ARGUED` Let $\mu$ be normalized Haar measure on $SO(3)$. The least common denominator of the Haar integrals of integer-coefficient polynomials of degree at most $B\ge1$ in the rotation entries is
+[Haar moment denominators for equal-weight native gates](appendix-a-native-haar-moment-denominators.md).
+
+### Binomial moments and the equal-weight preparation count {#ou-s3-native-padic-binomial}
+
+`ARGUED` Suppose an equal-weight list of $N$ frames integrates polynomials of degree at most $B$ in the rotation entries exactly. For the rational loops the entries lie in $\mathbb Z[1/5]$, so take any odd prime $p\ne5$. For the fixed $m=2$ rounded loops put $K=F'=\mathbb Q(\sqrt{3},\sqrt{14},\sqrt{1+s^2})$, where $s$ is the sine of the rounding angle. The entries lie in $\mathcal O_K[1/D]$ with $D=5^4\cdot2251879892501^8$. Take a prime $p\nmid 2D$ that splits completely in this degree-eight multiquadratic field and use an embedding $K\hookrightarrow\mathbb Q_p$. In both cases $x=(1+R_{33})/2$ belongs to $\mathbb Z_p$ at every node and is uniform on $[0,1]$ under Haar probability. [Parameters and denominator for the fixed rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)
+
+The polynomial $\binom{x}{k}$ takes integer values at nonnegative integers, so by density and continuity it maps $\mathbb Z_p$ into $\mathbb Z_p$. Put $c_k=\int_0^1\binom{x}{k}\,dx$. Integrating $(1+t)^x$ coefficient by coefficient gives
 
 $$
-H_B=\frac{\operatorname{lcm}(1,2,\ldots,B+1)}{2}.
+\sum_{k\ge0}c_kt^k=\frac{t}{\log(1+t)}
+=\left(1+\sum_{j\ge1}\frac{(-1)^j}{j+1}t^j\right)^{-1}.
 $$
 
-For constants, $H_0=1$.
-
-The rotation entries are quadratic polynomials with integer coefficients in the coordinates of a unit quaternion. Sphere integration kills terms with an odd exponent. For $m=\sum_{i=0}^3 a_i\le B$, the remaining quaternion moments are
+For $j\ge1$, we have $v_p(j+1)\le j/(p-1)$, with equality only at $j=p-1$. Indeed, if $a=v_p(j+1)>0$, then $j\ge p^a-1\ge a(p-1)$, with the second inequality strict for $a>1$. In the reciprocal series, each product of total degree $k$ has valuation at least $-k/(p-1)$. When $k=b(p-1)$, only the product of $b$ factors of degree $p-1$ attains that valuation. Thus $v_p(c_{b(p-1)})=-b$. Take $b=\lfloor B/(p-1)\rfloor$. Exactness makes $Nc_{b(p-1)}$ a sum of $p$-adic integers at the nodes, so
 
 $$
-\int_{S^3}\prod_{i=0}^3 q_i^{2a_i}\,d\sigma(q)
-=\frac{\prod_{i=0}^3(2a_i-1)!!}{2^m(m+1)!},
+v_p(N)\ge\left\lfloor\frac{B}{p-1}\right\rfloor .
 $$
 
-where $\sigma$ is normalized sphere measure and $(-1)!!=1$. For an odd prime power $q=p^r$, put $r_i=a_i\bmod q$. Rewriting the double factorials as $(2a_i)!/(2^{a_i}a_i!)$ and using Legendre's formula gives the contribution at $q$ to the denominator valuation
+This is the largest denominator exponent detectable by an integer-valued polynomial in this coordinate through degree $B$. Extend the rational moment functional $\mathbb Q_p$-linearly. If $f\in\mathbb Q_p[x]$ is integer-valued on $\mathbb Z_p$, the coefficient of $\binom{x}{k}$ in its Newton expansion is the forward difference $(\Delta^k f)(0)\in\mathbb Z_p$. For $k\le B$ every $v_p(c_k)\ge-b$, and the single binomial above attains equality.
+
+Sum the exponents with weights $\log p$. Taking floors costs at most $\sum_{p\le B+1}\log p=O(B)$. For the rational loops, omitting $2,5$ still gives $\sum_{p\le B+1}\log p/(p-1)=\log B+O(1)$. For the rounded loops, the three independent quadratic characters are simultaneously $1$ on one eighth of the reduced residue classes modulo the fixed conductor. The prime number theorem in those progressions and partial summation give $\tfrac{1}{8}\log B+O_{K,D}(1)$ for the same weighted sum after omitting $p\mid 2D$. The resulting bounds are
 
 $$
-\left\lfloor\frac{1+\sum_i r_i}{q}\right\rfloor
--\#\{i:r_i\ge(q+1)/2\}.
+\begin{aligned}
+\log N &\ge B\log B-O(B) && \text{(rational loops)},\\
+\log N &\ge \tfrac{1}{8} B\log B-O_{K,D}(B) && \text{(fixed rounded loops)}.
+\end{aligned}
 $$
 
-If $t$ residues meet the threshold, then $1+\sum_i r_i\le1+(4+t)(q-1)/2<(t+2)q$, so the contribution is at most one. For $q>m+1$, the original denominator factorial contributes nothing and the net contribution is at most zero. The denominator exponent at an odd prime $p$ is therefore at most $\lfloor\log_p(B+1)\rfloor$. Under Haar measure $R_{33}$ is uniform on $[-1,1]$, so $\int R_{33}^{2j}\,d\mu=1/(2j+1)$. Taking $2j+1=p^r\le B+1$ attains each required odd prime power.
-
-At the prime two, take $\omega^2+\omega+1=0$ and let $W$ have columns $(1,\omega,\omega^2)^{\mathsf T}$, $(1,\omega^2,\omega)^{\mathsf T}$, and $(1,1,1)^{\mathsf T}$. Then $W^{\mathsf T}W=3J$, where $J$ swaps the first two coordinates. Thus $W,W^{-1}$ have entries in $\mathbb Z[\omega,1/3]$. After dividing $W$ by $\sqrt3$, the basis has the same complex bilinear Gram matrix as the standard weight basis $(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2,e_3$. A complex orthogonal transformation relates the two. Reversing its overall sign if necessary gives determinant one and the same conjugation action. Zariski density of the real rotations extends conjugation invariance of Haar polynomial moments to this transformation. This lets us compute moments of $W^{-1}RW$ in the standard weight basis and return to the original entries with coefficients integral at two.
-
-In the standard weight basis, the middle Euler rotation has matrix
-
-$$
-\begin{pmatrix}
-x&x-1&s\\
-x-1&x&s\\
--s&-s&2x-1
-\end{pmatrix},
-\qquad x=(1+\cos\theta)/2,\qquad s=\sqrt{2x(1-x)}.
-$$
-
-Averaging the two outer angles retains monomials whose total row weight and total column weight are both zero. A surviving monomial contains an even number of factors $s$, because the row and column counts of nonzero weights are each even. If any factors $s$ occur, the resulting polynomial has a factor $2$. With no factors $s$, the two weight constraints force even exponents for both $x$ and $x-1$, while $2x-1\equiv1\pmod2$. Thus the averaged polynomial has degree at most $B$, with even coefficients at odd powers. Integrating uniform $x\in[0,1]$ cancels at least one factor $2$ from each even denominator. Returning to the original matrix entries gives a denominator exponent at two of at most $\max(0,\lfloor\log_2(B+1)\rfloor-1)$.
-
-If $r=\lfloor\log_2(B+1)\rfloor\ge2$, take $k=2^r-1$ and $a=(k-1)/2$. Take $a$ factors from each of the two charged diagonal entries and one from the zero-weight diagonal. Its Haar moment is
-
-$$
-\int_0^1x^{2a}(2x-1)\,dx=\frac{k-1}{k(k+1)}.
-$$
-
-The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear combination of the original monomial moments with coefficients integral at two, at least one of those monomials attains that exponent.
-
-Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
+These arithmetic bounds hold unconditionally. For the same-clock comparisons at integer bandwidth $L\ge2$, take $B=2L$, since all rotation-entry polynomials of degree at most $B$ belong to $V_B$. [Energy exactness and prefix moments](#ou-s3-native-exact-energy-moments) · [Classical prime-counting estimates](https://dlmf.nist.gov/27.12)
 
 ## Congruence obstructions for fixed-depth preparation {#ou-s3-native-fixed-depth-preparation-obstruction}
 
@@ -422,40 +918,46 @@ $$
 
 For each depth-$n$ forward word with rotation $X$, the matrix $Y=XP^{-n}$ is diagonal with signs modulo $4$ and satisfies $Y\equiv I\pmod3$. Suppose an equal-weight list of $N$ such words integrates $V_{2J}$ exactly, where $J\ge1$. The count includes repetitions.
 
-In the column orthogonality equations modulo $8$, each off-diagonal entry is a multiple of $4$ and each diagonal entry is odd. Thus $Y_{ij}+Y_{ji}\equiv0\pmod8$ and $Y_{ij}-Y_{ji}\equiv0\pmod8$ for $i\ne j$. In unit quaternion coordinates $Y_{12}-Y_{21}=\pm4wz$. Right multiplication by $P^{-n}$ preserves Haar measure, so the sphere moment formula gives its $2J$th Haar moment as
+Right multiplication by $P^{-n}$ preserves Haar probability and $V_{2J}$, so we can test the moments of $Y$ directly. Its off-diagonal entries are multiples of $4$ and its diagonal entries are odd. Column orthogonality gives $Y_{12}+Y_{21}\equiv0\pmod8$, and $2Y_{21}\equiv0\pmod8$. Thus $T=(Y_{12}-Y_{21})/8$ belongs to $\mathbb Z_2$ at the nodes. Under Haar probability, $Y_{12}-Y_{21}=\pm4wz$ for a uniform unit quaternion $(w,x,y,z)$ on $S^3$. The odd moments of $T$ vanish. For even $k$ the sphere moment formula gives
 
 $$
-2^{2J}\frac{((2J-1)!!)^2}{(2J+1)!}.
+M_k=\int T^k\,d\mu=\frac{((k-1)!!)^2}{2^{2k}(k+1)!},
+\qquad v_2(M_k)=s_2(k)-3k .
 $$
 
-Its $2$-adic valuation is $s_2(J)$, the sum of the binary digits of $J$. Each value on the list is divisible by $2^{6J}$, so $v_2(N)\ge6J-s_2(J)$.
-
-Since $Y_{33}-1\in3\mathbb Z[1/5]$, each value of its $2J$th power on the list is divisible by $3^{2J}$. Put $x=2J+1$. Under Haar probability $Y_{33}$ is uniform on $[-1,1]$, so the power has integral $2^{2J}/x$ and valuation $-v_3(x)$. This gives $v_3(N)\ge2J+v_3(x)$.
-
-The Haar moment denominators at the remaining primes give the combined condition
+Here $s_2(k)$ is the binary digit sum, $v_2(k!)=k-s_2(k)$, and $k+1$ is odd. Adding one increases the digit sum by at most one, so the valuations of the nonzero moments decrease strictly over even degrees. The falling factorial $(2J)!\binom{T}{2J}$ is monic with integer coefficients. Only its top term attains the least valuation after integration. Dividing by $(2J)!$ and using $s_2(2J)=s_2(J)$ gives
 
 $$
-2^{6J-s_2(J)}3^{2J+v_3(x)}
-\prod_{\substack{p\le x\\p\notin\{2,3,5\}}}
-p^{\lfloor\log_p x\rfloor}\ \mid\ N .
+v_2\left(\int\binom{T}{2J}\,d\mu\right)=-8J+2s_2(J),
+\qquad v_2(N)\ge8J-2s_2(J).
 $$
 
-By the prime number theorem, the logarithm of the product is $x+o(x)$. Under classical RH its error is $O(\sqrt{x}\log^2 x)$. The divisibility conditions therefore give $\log N\ge(1+\log24)x-o(x)$. At integer bandwidth $L\ge2$, take $J=L$ if either comparison energy is exact or if the summed energy is exact. This gives $\log N\ge(2+2\log24-o(1))L$. [Haar moments determined by energy exactness](#ou-s3-native-exact-energy-moments) · [Haar moment denominators](#ou-s3-native-haar-moment-denominators) · [Classical prime-counting estimates](https://dlmf.nist.gov/27.12)
+At $3$, the unit length of the third column gives $(Y_{33}-1)(Y_{33}+1)=-Y_{13}^2-Y_{23}^2$. Since $Y\equiv I\pmod3$, the right side is divisible by $9$ and $Y_{33}+1$ is a unit. Thus $U=(Y_{33}-1)/9$ belongs to $\mathbb Z_3$ at the nodes. Under Haar probability $U$ is uniform on $[a,0]$ with $a=-2/9$, so its degree-$j$ moment is $a^j/(j+1)$.
 
-Under classical RH, the height-$T$ gate-word law differs in total variation from the fair depth-$n$ word law by at most $C_{\mathrm{RH}}(2^n+1)/\log T$. In the range of the law, an error below $2^{-n}$ guarantees at least one zero ordinate representing each prescribed depth-$n$ word. The divisibility conditions apply to exact equal-weight lists formed from those words. [Finite-height gate-word law](ch03-s04-poisson-preparations-and-clock-readouts.md)
+To compare the integrated terms of $k!\binom{U}{k}$, let $E_d(k)$ be the elementary symmetric sum of degree $d$ in $0,\ldots,k-1$. From $E_0=1$ and $E_d(k+1)-E_d(k)=kE_{d-1}(k)$, induction gives a polynomial $E_d$ of degree at most $2d$. Its values at nonnegative integers, hence its Newton coefficients, are integers. Thus $(2d)!E_d(X)\in\mathbb Z[X]$. For $d\ge1$, the zero $E_d(d-1)=0$ gives the factor $X-d+1$ over $\mathbb Z$. Evaluating at $X=k$ controls the denominator of each lower term. For $1\le d\le k$,
+
+$$
+\begin{aligned}
+v_3\left(E_d(k)\frac{a^{k-d}}{k-d+1}\right)
+ &\ge -2(k-d)-v_3((2d)!)\\
+ &> -2k \ge v_3\left(\frac{a^k}{k+1}\right),
+\end{aligned}
+$$
+
+since $v_3((2d)!)=\sum_{i\ge1}\lfloor 2d/3^i\rfloor\le d<2d$. Only the leading term attains the least valuation. After division by $k!$, the binomial moment therefore has valuation exactly $-2k-v_3((k+1)!)$. Taking $k=2J$ and using integrality at the nodes gives
+
+$$
+v_3(N)\ge4J+v_3((2J+1)!).
+$$
+
+Through degree $2J$ these exponents are optimal for univariate integer-valued tests in $T$ and $U$, respectively. For $T$, every nonzero power moment in a lower-degree falling factorial has valuation above $v_2(M_{2J})$, and its factorial divisor has valuation at most $v_2((2J)!)$. For $U$, the binomial moment denominator exponents increase strictly with degree. Newton expansion extends both bounds to every integer-valued polynomial in the respective coordinate. The same rational prefix list satisfies these two bounds together with the binomial divisibility conditions for all $p\notin\{2,3,5\}$. Under the comparison-energy exactness hypothesis at integer bandwidth $L\ge2$, take $J=L$. [Binomial moments and the equal-weight preparation count](#ou-s3-native-padic-binomial)
+
+By the critical-line theorem and equidistribution of the ordinates, the height-$T$ gate-word law differs in total variation from the fair depth-$n$ word law by at most $C_{\mathrm{RH}}(2^n+1)/\log T$. In the range of the law, an error below $2^{-n}$ guarantees at least one zero ordinate representing each prescribed depth-$n$ word. The divisibility conditions apply to exact equal-weight lists formed from those words. [Finite-height gate-word law](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 ## Exact Equal-Weight Cubature at One Native Clock Time {#ou-s3-native-equal-weight-existence}
 
-`ARGUED` For the unrounded rational loop pair and the fixed algebraic rounded pair, put $B=2L$ with $L\ge1$. Existing positive rational cubature integrates $V_B$ exactly at one prefix depth $n=O(\log(L+1))$. The rational pair uses a construction over $\mathbb Q$. The rounded construction uses all eight embeddings of its totally real degree-eight field and three Galois convolution steps to obtain rational weights. Here $n$ is the final prefix depth. Let $K$ be the corresponding number field, and fix a positive integer $D$ such that multiplying either generator matrix by $D$ makes its entries algebraic integers.
+`ARGUED` For the rational loop pair and the fixed rounded pair, repetition of prefixes gives an equal-weight list integrating $V_{2L}$ exactly at one clock time, with $\log N=O(L^4\log(L+1))$. [From rational weights to an equal-weight prefix list at the same clock time](appendix-a-native-gate-calibration-and-clocks.md#ou-s3-native-equal-weight-existence-derivation)
 
-Take a basis of monomials in the rotation entries that includes the constant $1$. Expand the nonconstant evaluations in a fixed integral basis of $K$ to obtain rational moment equations, keeping a normalization row of ones. Eliminate support points by moving the weights along rational affine dependencies until a weight reaches zero. The remaining support is affinely independent and has size $s\le 1+k(d_B-1)$, where $k=[K:\mathbb Q]$ and $d_B=\dim V_B$. Thus $s=O(L^3)$. Select $s$ independent rows including normalization. Multiply each nonconstant row of degree $b_i\ge1$ by $D^{nb_i}$ to obtain an integer matrix $A$. Every native word is a rotation under every embedding. Thus the integer coordinates in that row have absolute value at most $C_K D^{nb_i}$, where $C_K$ depends only on the fixed integral basis and embedding matrix.
+## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height}
 
-The least common denominator of Haar moments of integer-coefficient polynomials in the rotation entries of degree at most $j\ge1$ is $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$. Put $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$. The integral-basis coordinates of a rational Haar moment are that rational number times the integer coordinates of $1$. Since $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$, the scaling factor $D^{nb_i}$ clears the entire denominator at each $p\mid D$ when $n\ge1$. The remaining denominator divides $H_B^{(D)}$, and the normalization row has right-hand side $1$. By Cramer’s rule, $N=H_B^{(D)}|\det A|$ makes every positive weight times $N$ a positive integer. Repeating each node that many times gives exactly $N$ list entries. Hadamard’s inequality yields
-
-$$
-N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
-$$
-
-Thus both loop pairs admit exact cubature of $V_{2L}$ by an equal-weight list at one clock time with $\log N=O(L^4\log(L+1))$. For any equal-weight list with node entries in a fixed $\mathcal O_K[1/D]$, exactness on $V_{2L}$ forces $H_{2L}^{(D)}\mid N$ and hence $\log N\ge (2-o(1))L$. For the two specified comparisons, exactness of the sum of squared differences on $V_L$ recovers all moments on $V_{2L}$, so the same divisibility condition and asymptotic lower bound apply for $L\ge2$. Counts include repetitions.
-
-Under the classical Riemann hypothesis, one can also select each complete route by ordinate. At the final prefix depth $n$, require $\Delta_{n+2,T}<2^{-(n+2)}$. Every fair word of length $n+2$ has mass $2^{-(n+2)}$, so this condition gives each complete word a representative ordinate of height at most $T$. The estimate $\Delta_{n+2,T}=O((2^{n+2}+1)/\log T)$ makes a sufficiently large constant times $4^{n+2}$ a sufficient value for $\log T$. At each selected frame the three suffixes share the same prefix, and the complete words can use separate representative ordinates. [Positive rational cubature for rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
+The first-prime phase gives a height threshold for each individual binary native word. The spectral-cutoff appendix derives the bound. [Spectral cutoff for individual native words](appendix-a-window-cutoffs-and-path-memory.md#ou-s3-native-single-word-zero-height-proof)
