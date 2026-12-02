@@ -839,6 +839,24 @@ For third-turns, $z=1/4$. The native triple has $\det G=16/27$ and $p=5/16$. The
 
 The stated success probability is optimal for this composite serial channel with endpoint access. The common uniform rotation makes the vector part of the product rotor isotropic. Its averaged conjugation channel can be implemented by four Pauli operations with probabilities $p,(1-p)/3,(1-p)/3,(1-p)/3$. Conditional on the Pauli label, the operation is identical under the two hypotheses. The total variation of the label laws therefore bounds every endpoint experiment, and a Bell-pair readout attains that bound. Changing the probe route makes a measurable difference here. The optimal equal-prior success probability for [three independent Choi probes](#mirror-three-axis-helstrom) was $31/60$.
 
+<a id="mirror-serial-bell-prime-aliases"></a>
+
+**Can overlapping prime powers erase or reverse the slope of the serial Bell contrast?** `MODEL` Compare the acute and native triples using the same serial three-rotation endpoint measurement. Draw one signed Poisson zero ordinate $\gamma$ per trial and use angle $s\gamma$ in all three rotations, with independent fair rotation senses. At $z=\cos^2(s\gamma/2)$ the difference of the two Gram determinants is $4/27$. The acute-minus-native Bell return difference is therefore $\Delta(s)=(4/27)\mathbb E\sin^6(s\gamma/2)$. The sixth-power identity yields
+$$
+ 216\Delta(s)=10-15M(s)+6M(2s)-M(3s),
+$$
+where $M$ is the normalized width-one zero cosine mean. [Serial Bell return](#mirror-three-axis-serial-bell-return) · [Sixth-power identity in three registered cuts](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-shared-spectral-draw)
+
+`ARGUED` For the full spectrum, write $J(s)=\Delta'(s+)-\Delta'(s-)$. An individual harmonic $M(ks)$ contributes a slope jump $k\log p/(Zp^{m/2})$ at $ks=m\log p$. Unique factorization implies that every possible jump has the unique form $s=(a/b)\log p$ for a prime $p$ and coprime positive integers $a,b$ with $b=1,2,3$. Set $y=p^{-a/2}$. The net jumps are
+
+| Reduced denominator $b$ | Contributing harmonic orders | $72ZJ(s)/\log p$ |
+|---|---|---:|
+| $1$ | $1,2,3$ | $-y(5-4y+y^2)$ |
+| $2$ | $2$ | $4y$ |
+| $3$ | $3$ | $-y$ |
+
+Indeed a harmonic contributes precisely when $b$ divides its order. At integral multiples of $\log p$, all three overlap and $5-4y+y^2=(2-y)^2+1$ keeps the net jump strictly downward. At $s=(\log n)/2$ an integer $n>1$ gives an upward jump for an odd prime-power exponent, a downward jump for an even prime-power exponent, and zero otherwise. Thus $n=2,4,6$ give all three outcomes even though the probability difference $\Delta$ is nonnegative throughout. Finite spectral prefixes are analytic and have zero derivative jump. [Poisson explicit formula and slope convention](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
 <a id="mirror-three-axis-four-call-frame-calibration"></a>
 
 **Can the sample itself reveal how often three paths share an observation frame?** `MODEL` Use the [random frame partition](#mirror-native-redrawn-frame-three-path-law). Let $a$ be the probability of a single block, $r_{ij}$ the probability that $i,j$ share a block, and $R=\sum_{i<j}r_{ij}$. Redraw the partition and its independent uniform block rotations between trials. A repeated label within one trial supplies the same rotor with the same rotation sense. The intrinsic squared pair overlaps are $1/9$, and the intrinsic three-axis cycle $b_0$ is $+1/27$ or $-1/27$.
