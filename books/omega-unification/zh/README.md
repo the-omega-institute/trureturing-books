@@ -3,7 +3,7 @@
 > “$4/4$ 问有模型内结果。依原书标准，从同一主联络无事后拟合地完整推出的有 $0/4$。”
 > —— [研究总录](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)
 
-物理学史上有两种截然不同的“大统一”写法。一种是胜利者的神话学：先画出一张气势恢宏的统一蓝图，把不合拍的质量阈值藏进“高阶修正”，把手工调节的耦合系数包装成“自然标度”，再宣布宇宙已在一页方程里彻底闭合。另一种是制图者的解剖学：把同一套离散几何结构推到算术精度、区间证明与形式化内核的聚光灯下，看看它究竟能自己走出多远，又在**哪一条精确的数值悬崖上**撞墙停步。
+物理学史上有两种截然不同的“大统一”写法。一种是胜利者的神话学：先画出一张气势恢宏的统一蓝图，把不合拍的质量阈值藏进“高阶修正”，把手工调节的耦合系数包装成“自然标度”，再宣布宇宙已在一页方程里彻底闭合。另一种是制图者的解剖学：把同一套离散几何结构推到算术精度、区间证明与形式化内核的聚光灯下，看看它究竟能自己走出多远，又在**哪一条精确的数值悬崖上**撞墙停步。从[第一章的最近点对实验](ch01-behrend-shell-and-frequencies.md)逐对比较三个候选壳。
 
 本书《OMEGA 统一》选择第二条路。全书围绕《量子计算的几何直觉》第三十三章第九节（研究源码沿用原编号 `ch39`）立下的**四道大统一开放问题**，以十九点贝伦德球壳 $x_1^2 + x_2^2 + x_3^2 = 867$、四元数双时钟与黎曼 $\zeta$ 函数非平凡零点谱为共同试验场，完整呈现从基础整数算术、规范交汇与希格斯门户、四维格点手征三代与味谱障碍、质子重子三重选择定则、离散雷吉引力与暗能量配平，到五百二十九面双钟绕数阶梯、六百二十四内部通道记忆秩与四问全景总账的整张数学边界地图。
 
@@ -41,7 +41,7 @@
 | **第一层：Lean 4 内核冻结定理** | `LEAN ✓` | 书中全部 `theorem`、`lemma`、`proposition`、`corollary` 均携带 `lean="<GID>"`，指向 `the-omega-institute/trureturing` 主干 `dev` 分支在锁文件所钉提交上的冻结声明 | 盒内陈述严格对齐 Lean 签名与假设；对携带 `propext` 或经典公理的导出绝不宣称空公理闭包 |
 | **第二层：外部已核验形式化事实** | `EXT-LEAN` | 只有外部来源的内核核验结果 | 引用外部声明与核验记录 |
 | **第三层：文献结果与手工推导** | `ARGUED` | 同行评审经典定理（如朗道显式公式、外尔等分布、迈耶二次型定理、两圈重整化群方程）与正文逐步展开的解析/代数推导及排除证明 | 由作者与审稿人负责正确性，不计入 Lean 内核验证计数 |
-| **第四层：计算证书与数值实验诊断** | `NUM` | 固定复算快照中的精确整数/有理代数证书、FLINT/Arb 严格区间包围与独立纯 `Init` Lean 反射文件（如 `ShellProjection.lean`），以及交互实验室 `OMEGA//UNIFY` 中由页面脚本实时计算的数值诊断 | 精确有理、Arb 与 `rfl` 复算证书具零浮点漂移保证，但仅覆盖声明窗口与输入；交互实验室的有限网格双精度实时计算显式标明精度与抽样边界；本层均不冒充一般解析定理，也不计入 `trureturing@dev` 冻结统计 |
+| **第四层：计算证书与数值实验诊断** | `NUM`（有证书的计算也标为 `CERT`） | 复算归档索引及正文中单独钉版链接所对应的精确整数/有理代数证书、FLINT/Arb 严格区间包围与独立纯 `Init` Lean 反射文件（如 `ShellProjection.lean`），以及交互实验室 `OMEGA//UNIFY` 中由页面脚本实时计算的数值诊断 | 精确有理、Arb 与 `rfl` 复算证书具零浮点漂移保证，但仅覆盖声明窗口与输入；交互实验室的有限网格双精度实时计算显式标明精度与抽样边界；本层均不冒充一般解析定理，也不计入 `trureturing@dev` 冻结统计 |
 | **第五层：模型内构造与诠释** | `MODEL` | 十九点贝伦德球壳选取、双时钟相位映射、磁拉普拉斯质量谱、门户投影、格点重叠核与 $529$ 面绕数作用量 | 邻近代数恒等式经 Lean 验证，不自动把物理映射升格为自然律 |
 | **第六层：第一性原理开放前沿** | `OPEN` | 尚未从单一主联络无事后拟合导出的核心物理闭合问题（特定模型假设下的已证定量障碍按其证明载体归入第三或第四层） | 不以条件拟合或单窗命中掩盖缺失的统一作用量与尺度来源 |
 
@@ -51,7 +51,7 @@
 
 本书将经典黎曼猜想（RH）作为已证定理使用。每个非平凡黎曼零点均可写为 $\rho=1/2+i\gamma$。第三章引用 D5 的冻结定理 `riemannHypothesis`，它直接证明 Mathlib 的 `RiemannHypothesis`，也可传给早期引理的同名显式前提。第三章同时给出狄利克雷 $L$ 函数的相应冻结定理。零点是否单重和指定的物理时钟是否实现同一谱律仍须各自的证据。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
 
-**复算仓库永久快照与归档位置。** 本书引用的全部 Python/Arb 复算脚本、数据与独立检验文件，均已归档至组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) 的 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) 目录，并固定指向提交快照 [`ba0ac953`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)。
+**复算仓库永久快照与归档位置。** 实验库的 `ba0ac953` 提交快照收录了 Python/Arb 复算脚本、数据与独立检验文件。正文直接链接某次提交中的脚本时，按该提交复算。研究议题链接提供推算过程及支持数据。 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) · [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) · [`ba0ac953` 快照说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)
 :::
 
 ## 0.3 全书五卷版图：从十九点球壳到四问全景总账 {#sec-ou-0-3}

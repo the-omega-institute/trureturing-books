@@ -45,6 +45,33 @@ $$
 The two-zero phase average is smooth at the origin. With the entire positive spectrum, the high-frequency tail gives $1-\operatorname{Re}F(t)$ a leading term $t\log(1/t)/(4W)$. Once the linear variation shared by the four samples is removed, their departure from an affine function determines the worst resolution. Thus halving a short sampling interval cuts the smallest reading difference relative to window distance to about one quarter of its value for two zeros, and to about one half for the full positive spectrum. [Two-zero calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264136371) · [Full positive-spectrum derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264561982)
 :::
 
+Send the same rational ray through two windows and then reverse their order. In a finite-dimensional rational coordinate space, let the windows project onto the lines spanned by nonorthogonal rational vectors $u,v$, and write $A=u\cdot u$, $B=v\cdot v$, and $k=u\cdot v$. Let $E_{uv}(x)$ be the squared length retained after projection onto $u$ followed by $v$, divided by the squared length of the input $x$.
+
+::: {.theorem #thm-rational-window-order-tie title="A positive-energy tie between rational windows" lean="D5/S3/Geometry/Distances/RationalWindowOrder.rational_order"}
+For every nonzero rational input $x$,
+$$
+E_{uv}(x)-E_{vu}(x)=\frac{k^2}{AB(x\cdot x)}
+\left(\frac{(u\cdot x)^2}{A}-\frac{(v\cdot x)^2}{B}\right).
+$$
+There exists a rational input with equal, strictly positive retained energies if and only if $A/B$ is a rational square.
+:::
+
+::: proof
+Projection onto $u$ gives $(u\cdot x)u/A$. The next projection onto $v$ gives $k(u\cdot x)v/(AB)$. Squaring its length, dividing by $x\cdot x$, and subtracting the reversed order gives the formula. A positive tie forces $(u\cdot x)^2/(v\cdot x)^2=A/B$. Conversely, if $q^2=A/B$ for rational $q$, choose its sign so that $qk>0$. The rational vector $x=u+qv$ satisfies $u\cdot x=q(v\cdot x)=A+qk>0$, giving a positive tie. The full proof is checked by the Lean kernel.
+:::
+
+Take the anchor window $u=(1,0)$ and the half-step window $v=(1,1)$. Here $A/B=1/2$. The two lines of equal energy in the real plane have slopes $-1\pm\sqrt2$, so every rational input ray distinguishes the orders. Represent the ray by coprime integers $(a,b)$ and call $a^2+b^2$ its height. The bound below gives a worst-case precision guarantee for rays of bounded height.
+
+::: {.theorem #thm-rational-window-half-step title="A sharp height bound for the half-step window" lean="D5/S3/Geometry/Distances/RationalWindowOrder.sharp_half_step"}
+For a nonzero integral input $(a,b)$ write $H=a^2+b^2$. The absolute energy difference is at least $1/(4H)$. Starting from $(1,0)$, iterate $(a,b)\mapsto(2a+b,a)$. The resulting pairs have coprime coordinates and unbounded heights. Each attains the bound, with the signed difference alternating from positive to negative.
+:::
+
+::: proof
+Here the signed difference is $(a^2-2ab-b^2)/(4H)$. Its numerator is a nonzero integer because a rational ray cannot lie on either equal-energy line. The recurrence negates this numerator and preserves the greatest common divisor since $\gcd(2a+b,a)=\gcd(b,a)$. Starting from $(1,0)$, the first coordinate at least doubles at each step, so the heights grow without bound while the numerator alternates between $1$ and $-1$. The full proof is checked by the Lean kernel.
+:::
+
+The first three heights $1,5,29$ give differences $1/4,-1/20,1/116$. At these heights and every subsequent height in the sequence, allowing rays of lower height cannot reduce the minimum absolute difference.
+
 Over the rational carrier $\mathbb{Q}^d$ of $\mathbf{Math}_\Omega$, choosing any pairwise-orthogonal nonzero rational basis $\{u_1, \dots, u_M\}$ of $\mathcal{W}_M$ ($i \neq j \implies \langle u_i, u_j\rangle = 0$) yields $P_{\mathcal{W}_M}\psi = \sum_{j=1}^M \frac{\langle \psi, u_j\rangle}{\langle u_j, u_j\rangle} u_j$ and the exact rational memory share
 
 $$
@@ -63,6 +90,83 @@ In one sentence: **time is change written inward into memory; space is change th
 :::
 
 ---
+
+### One orthogonal memory window and two successive windows {#sec-ch38-12-memory-window-composition}
+
+`ARGUED` On a real finite inner-product space, let $P,Q$ be orthogonal projections onto two memory windows. For a single-window orthogonal projection $R=R^\top=R^2$, compare its retained energy $\|Rx\|^2$ with $\|QPx\|^2$ on the same unit input. Equality for every input holds exactly when $R=PQP$. Here $T=PQP$ satisfies $T-T^2=[(I-P)QP]^\top[(I-P)QP]$, so $T$ is a projection exactly when $PQ=QP$. In that case $R=PQ$ projects onto the intersection and the two vector reports agree too.
+
+The best uniform energy error over real orthogonal projections $R=R^\top=R^2$ is
+
+$$
+\inf_R\|PQP-R\|_{\rm op}
+=\max_{\lambda\in\sigma(PQP)}\min(\lambda,1-\lambda)
+=\frac{1-\sqrt{1-4\|PQ-QP\|_{\rm op}^2}}2.
+$$
+
+Thresholding $PQP$ at $1/2$ attains the eigenvalue-wise error. If $Tu=\lambda u$ and $\|u\|=1$, then any competing projection $R$ satisfies $\|(T-R)u\|^2=(1-\lambda)^2\|Ru\|^2+\lambda^2\|(I-R)u\|^2\ge\min(\lambda,1-\lambda)^2$. Maximizing over $\lambda$ gives the lower bound. In $\operatorname{ran}P\oplus\ker P$, the commutator has off-diagonal blocks $PQ(I-P)$ and its negative transpose. Its squared norm is $\|T-T^2\|_{\rm op}$, which gives the last equality.
+
+For two real rays in a plane with unit generators $u,v$, set $c=u^\top v\ge0$ by choosing their signs and $s=\sqrt{1-c^2}$. For the vector reports, the infimum over real orthogonal projections $R=R^\top=R^2$ is $\inf_R\|QP-R\|_{\rm op}=\min\{c,\sqrt{(1-c)(1+s)/2}\}$. The zero projection achieves $c$. For a rank-one competitor $ww^\top$, write $x=w^\top(QP+PQ)w/2$. The error matrix has squared Frobenius norm $c^2+1-2x$ and determinant $x-c^2$. Its largest squared singular value is $(c^2+1-2x+\sqrt{(1-c^2)(1+3c^2-4x)})/2$, decreasing in $x$. The angle bisector maximizes $x$ at $c(1+c)/2$ and gives the stated second value. The identity has error at least one on $\ker P$. The two optima tie at $c=3/5$. Near coincident rays of angle $\theta$, the vector error is $\theta/2+O(\theta^2)$ and the energy error is $\theta^2+O(\theta^4)$. The infima are unchanged if $R$ has rational entries, by density in each rank. At $c=3/5$, the rational generators $(1,0),(3/5,4/5)$ have rational bisector ray $(2,1)$.
+
+On a restricted input subspace $K$, a single orthogonal projection representing $M=QP|_K$ exists exactly when $x-Mx$ is perpendicular to $M(K)$ for all $x\in K$. In that case projection onto $M(K)$ suffices. For energy reports let $A=P_KPQP|_K$. A real orthogonal projection $R=R^\top=R^2$ on $K\oplus L$ with this compression exists exactly when $A(I-A)=BB^\top$ for some $B:L\to K$. The upper-left idempotence equation gives necessity. Let $A^+$ be the Moore–Penrose pseudoinverse of $A$. For sufficiency set
+
+$$
+R=\begin{pmatrix}A&B\\B^\top&B^\top A^+ B\end{pmatrix}.
+$$
+
+Writing $R=VV^\top$ for $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$ gives $V^\top V$ equal to the projector onto $\operatorname{ran}A$, since $BB^\top=A(I-A)$. The minimum real auxiliary dimension is the rank of the defect. For rational realization, fix orthonormal coordinates on $K\oplus L$, assume $A$ has rational entries, and require $R$ to have rational entries in these coordinates. Then $A^+$ is rational by a rational full-rank factorization, and the minimum auxiliary dimension is the fewest columns in a rational Gram factor. Rational $LDL^\top$ reduces the defect to positive rational pivots. For a pivot $a/b$ with positive integers $a,b$, write $ab$ as a sum of four integer squares and divide by $b^2$. This gives at most four columns per pivot, bounding the rational minimum by four times the real minimum. The factor four is sharp for $A=1/8$. Here $A(I-A)=7/64$ is a sum of four rational squares from $(2,1,1,1)/8$. A three-square representation would give $7d^2$ as three integer squares, impossible modulo eight after removing factors of four. The value $1/8$ occurs by applying coordinate projection onto $e_1$ and then projecting onto the rational ray $(1,2,1,1,1)$. [Four-square count in §23.5.1.1](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)
+
+### The exact rational auxiliary dimension in the worst case {#sec-ch38-12-rational-memory-overhead}
+
+`ARGUED` Write $r=\operatorname{rank}(A(I-A))>0$. The minimum rational auxiliary dimension is at most $r+3$, and this bound is attained for every positive rank. In a rational $LDL^\top$ decomposition of the defect, let $H$ be its positive diagonal part of size $r$. The form $\langle1\rangle^{r+3}\oplus(-H)$ has signature $(r+3,r)$. Meyer's theorem gives a rational isotropic vector in any indefinite rational form of dimension at least five. After removing each rational hyperbolic plane, the remaining signature is $(r+3-j,r-j)$, down to $(4,1)$ just before the last removal. The $r$ mutually orthogonal isotropic directions form a subspace whose projection to the negative summand is injective, since the positive summand contains no nonzero isotropic vector. It is thus the graph of a rational map $J$ with $J^\top J=H$. This gives a rational Gram factor of the defect with at most $r+3$ columns.
+
+For sharpness take $A=\operatorname{diag}(1/2,\ldots,1/2,1/8)$ of size $r$. Its defect is $\operatorname{diag}(1/4,\ldots,1/4,7/64)$. The first $r-1$ rows of any Gram factor, scaled by two, are orthogonal unit rational vectors. Rational Householder reflections send them to the first $r-1$ coordinate axes while preserving the lengths and inner products. The last row then needs at least four remaining coordinates by the three-square obstruction for $7/64$. Hence every rational factor has at least $r+3$ columns. This $A$ comes from the direct sum of two-window blocks with coordinate projection followed by projection onto $(1,1)$ for each $1/2$ block and onto $(1,2,1,1,1)$ for the final block.
+
+### Minimum word depths and the uniform gate spectrum {#sec-ch38-12-memory-native-uniform-gate-walk}
+
+**Uniform gate model (`MODEL`).** At every step choose independently and uniformly among the 64 bilateral letters of §38.18. The two factors evolve as independent walks on the 24 Hurwitz units, each multiplying by a uniform choice of the eight units of real part $1/2$. The signed action quotient identifies simultaneous negation of the factors. The projective quotient identifies the two signs independently.
+
+**Depth and spectrum (`ARGUED`).** The ordered two-letter count on one side is $8$ at $1$, $0$ at $-1$, $4$ on each pure coordinate unit, $3$ on each positive-real-part half-unit and $1$ on each negative-real-part half-unit. For a half-unit $(s+m)/2$, a first letter $(1+n)/2$ leaves a second letter of real part $1/2$ exactly when $n\cdot m=2-s$. A pure unit fixes one sign, and the central values follow from inversion. Thus for a signed pair $[a,b]$ the two-step count is $n_2(a)n_2(b)+n_2(-a)n_2(-b)$. Only the negative identity requires three steps. The counts of new actions at depths $0,1,2,3$ are $1,64,222,1$ in the signed group and $1,64,79,0$ in its projective quotient.
+
+For the one-side adjacency, split functions by parity under central negation and choose one representative per sign pair. At $(g,h)$ the even count sums the indicators of $g^{-1}h$ and $-g^{-1}h$ in the alphabet. The odd count $O$ takes their difference. The even operator sums over the two nonidentity cosets of the four-element subgroup of diagonal sign changes in the tetrahedral quotient. It has eigenvalues $8,-4,-4$ on coset-constant functions and vanishes in nine remaining dimensions. The odd square subtracts the two-step counts at opposite signs, giving $O^2=8I+2O$. Its zero trace gives eigenvalues $4,-2$ with multiplicities four and eight. Normalize each by eight. The signed action quotient retains the even–even and odd–odd products. The projective quotient retains the even–even products.
+
+For $t\ge1$, the squared $L^2(\pi)$ distance of the $t$-step density from the uniform density on the respective action group is
+
+$$
+\begin{aligned}
+\text{signed}\quad &4\cdot4^{-t}+20\cdot16^{-t}+64\cdot64^{-t}+64\cdot256^{-t},\\
+\text{projective}\quad &4\cdot4^{-t}+4\cdot16^{-t}.
+\end{aligned}
+$$
+
+The walk starts at identity. Symmetry and transitivity identify the squared density norm with the trace of the transition operator to power $2t$. Removing the constant gives the displayed sums of spectral powers. **Finite replay (`CERT`).** The two twelve-dimensional integer characteristic polynomials and both density laws through eight steps agree with direct quaternion counting.
+
+### Five explicit comparisons with a global linear inverse {#sec-ch38-12-memory-native-five-folded}
+
+**Rational design (`MODEL`).** For the §38.18.4 letter given by conjugation by $(1+i+j+k)/2$, take the rational eigenbasis $1,i+j+k,i-j,i+j-2k$. Its first two vectors have eigenvalue one in the symmetric part and the last two have eigenvalue $-1/2$. In these coordinates the rays $i+2j$ and $i-2j$ have tuples $(0,1,-1/2,1/2)$ and $(0,-1/3,3/2,-1/6)$ and signed readings $2/5,-2/5$. On either plane use $(x,y)\mapsto(cx-3dy,dx+cy)$, where $c=(1-3t^2)/(1+3t^2)$ and $d=2t/(1+3t^2)$. This preserves $x^2+3y^2$. Each row below gives the two parameters for the first ray followed by the two for the second ray.
+
+| Pair | Parameters |
+| ---: | --- |
+| 1 | $(-4/11,0,-1/2,-1/5)$ |
+| 2 | $(-1,0,4,1/12)$ |
+| 3 | $(-5/4,-7/10,-7/12,1/6)$ |
+| 4 | $(2/9,4/5,5/12,4/3)$ |
+| 5 | $(4/3,3/10,9/4,1/3)$ |
+
+**Exact algebraic certificate (`CERT`).** Every symmetric conjugate is $I/4-(3/4)L_aR_b$ for unit imaginary quaternions $a,b$, by the double-sided quaternion representation of $SO(4)$. A reflection commuting with the reference symmetric part changes the sign of the determinant of the carrier without changing its conjugate. Put $Z=ab^\top$ and let $U_x$ be conjugation by $x$ on imaginary quaternions. Then the signed reading at $x$ is $1/4+(3/4)\langle Z,U_x\rangle_{\rm F}$. Adjoin a homogeneous coordinate $s$. Use the nine two-by-two minors of $Z$ and the equation $\|Z\|_{\rm F}^2=s^2$. For each pair $(x,y)$, impose one equation from
+
+$$
+\langle Z,U_x-U_y\rangle_{\rm F}=0,
+\qquad
+\langle Z,U_x+U_y\rangle_{\rm F}+2s/3=0.
+$$
+
+For each of the 32 choices, reduce the rational coefficients modulo $65521$. The five linear forms are independent, leaving five free variables. Substitute into the ten quadratics. Multiplying them by every monomial of degree $d-2$ and taking coefficient rank gives degree-four quotient dimension zero for the 31 branches using any first equation. The all-second branch has degree-three quotient dimension one.
+
+These are upper bounds on the corresponding characteristic-zero quotient dimensions. Before eliminating the linear forms, the dimensions are determined by coefficient ranks of monomial multiples of the homogeneous generators, and reduction modulo the prime cannot increase rank. Every projective point gives a nonzero evaluation at each positive degree, and two distinct points admit two independent evaluations. Thus the 31 branches are empty and the all-second branch has exactly the known reference, represented by $s=1$ and $Z$ the all-ones matrix divided by three.
+
+The five derivatives have rank four modulo the same prime on the tangent basis $c a_0^\top,a_0 c^\top$ with $a_0=(1,1,1)/\sqrt3$ and $c=(1,-1,0),(0,1,-1)$, after a common scaling. They therefore have rank four over the reals. The reference readings are nonzero, giving a local linear inverse for positive-plane displacement in operator norm. Compactness and the exact zero set give the global linear inverse.
+
+For another native letter, transport the two factors independently. Let $n_0=i+j+k$ and write a target factor as $(1+n)/2$. The rational quaternion $p=n+n_0$ satisfies $p n_0=n p$ when $n\ne -n_0$. If $n=-n_0$, use $p=i-j$. Doing this on both sides gives the rational similarity $x\mapsto p x\bar q$ that intertwines the reference and target letters. Its common length scale cancels in every quotient.
 
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 

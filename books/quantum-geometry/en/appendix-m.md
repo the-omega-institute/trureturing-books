@@ -58,7 +58,7 @@ $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
 $$
 
-is analytic in the upper half-plane and extends continuously to the real boundary because its denominator is nonzero on the closed half-plane. Each real zero lies at least as far from $z+i\epsilon$ as from $z-i\epsilon$, so comparison of the paired factors gives $|B_\epsilon(z)|\le1$. On the real boundary conjugation symmetry gives $|B_\epsilon(t)|=1$.
+is analytic in the upper half-plane and extends continuously to the real boundary because its denominator is nonzero on the closed half-plane. Each real zero lies at least as far from $z+i\epsilon$ as from $z-i\epsilon$, so comparison of the paired factors gives $|B_\epsilon(z)|<1$ for $\Im z>0$. On the real boundary conjugation symmetry gives $|B_\epsilon(t)|=1$. [Strict modulus bound in the upper half-plane](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_scattering_norm_lt_one)
 
 For $a>0$, let $P_a(t)=a/[\pi(t^2+a^2)]$, the centered Cauchy probability density of scale $a$. The [upper half-plane Poisson energy identity](lean:D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy) applies to $F$ holomorphic in the open upper half-plane, continuous on its closure and bounded there in modulus by one. It gives
 
@@ -67,7 +67,7 @@ $$
 =2(1-\Re F(ia))-\int_{\mathbb R}(1-|F(t)|^2)P_a(t)\,dt .
 $$
 
-Taking $F=B_\epsilon$ makes the last term zero by unit boundary modulus, so
+Taking $F=B_\epsilon$ makes the last term zero by unit boundary modulus. [Shifted-quotient energy on the real line](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy)
 
 $$
 \int_{\mathbb R}|1-B_\epsilon(t)|^2P_a(t)\,dt
@@ -75,7 +75,7 @@ $$
 $$
 
 At $a=1/2$, functional symmetry gives the right side as $2(1-\xi(1-\epsilon)/\xi(1+\epsilon))=4\epsilon\,\xi'(1)/\xi(1)+O(\epsilon^2)$. The weighted error has Mellin readout $\mathcal M\bigl(x^{-\epsilon}f_{2\epsilon}+\chi\bigr)(s_0)=(1-\overline{B_\epsilon(t)}Q_\epsilon(t))/s_0$, where $Q_\epsilon(t)=A(s_+)s_0/(A(s_-)s_-)$.
-On the fixed strip $1/4\le\Re s\le3/4$, the Gamma logarithmic derivative gives $|A'(s)/A(s)|\ll\log(2+|\Im s|)$. Integrating along the horizontal segment and estimating the exponential difference gives $|Q_\epsilon(t)-1|\ll\epsilon\log(2+|t|)(2+|t|)^{C\epsilon}$ for a constant $C$. For sufficiently small $\epsilon$, the norm of $(Q_\epsilon-1)/s_0$ in $L^2(dt/(2\pi))$ is $O(\epsilon)$. Since $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$, removing $Q_\epsilon$ gives the Poisson energy above. The cross term is $O(\epsilon^{3/2})$, so
+For $0\le\epsilon\le1/8$, the [uniform completion-factor error bound](lean:D5/S3/Weil/Analytic/NymanCompletionFactorError.uniform_completion_factor_mellin_error) at $s_-=s_0-\epsilon$ and $s_+=s_0+\epsilon$ gives $\|(Q_\epsilon-1)/s_0\|_{L^2(dt/(2\pi))}\le K\epsilon$. The proof controls the complex quotient along the horizontal segment using the logarithmic derivative of Gamma and Grönwall's inequality. Since $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$, removing $Q_\epsilon$ gives the Poisson energy above. The cross term is $O(\epsilon^{3/2})$, so
 
 $$
 \|x^{-\epsilon}f_{2\epsilon}+\chi\|_2^2
@@ -87,7 +87,7 @@ The last equality expands $\zeta(s)$ and $A(s)$ at $s=1$ and uses $\Gamma'(1/2)/
 
 **The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the convergence criterion for the Möbius Dirichlet series in $\Re s>1/2$. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
 
-Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. Apply the same energy identity to $F=B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. This gives
+Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. For $\epsilon>0$, apply the same energy identity to $F=B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. Each signed ordinate enters with its analytic multiplicity. The identity includes points where the numerator vanishes. [Shifted-quotient energy at height $\epsilon$](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_interior_energy)
 
 $$
 \begin{aligned}
@@ -98,11 +98,13 @@ $$
 \end{aligned}
 $$
 
-Termwise logarithmic differentiation of the product shows that the coefficient of $\epsilon$ in the first term is $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$. In the second term, a single zero of multiplicity $m$ contributes
+Termwise logarithmic differentiation of the product shows that the coefficient of $\epsilon$ in the first term is $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$. For the second term, use scale $2\epsilon$ and depth $1$. [Uniform localization of the single-zero deficit](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.poisson_deficit_localization) gives the contribution of a zero of multiplicity $m$ to the coefficient. The [deficit integral at depth one](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.endpoint_deficit_mass) evaluates it in closed form,
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$
-to the coefficient. This follows by taking $t=\gamma+2\epsilon u$, using dominated convergence, and integrating by parts. For finitely many distinct ordinates the contributions add. For each pair, at least one distance from $t$ is at least half their separation. The corresponding factor's loss is $O(\epsilon^2)$, whose product with the other loss integrates to $O(\epsilon^3)$.
+by the change of variables $t=\gamma+2\epsilon u$. For finitely many distinct ordinates the contributions add. At scale $2\epsilon$ and depth $1$ for both factors, the [two-zero deficit overlap bound](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap) gives a weighted overlap integral of order $O(\epsilon^3)$ for each fixed pair of distinct ordinates. Sum this bound over pairs in the finite set.
 
-For the infinite tail, bound the product loss by the sum of the individual losses, using $1-(1-u)^m\le mu$. Poisson convolution $P_a*P_{2\epsilon}=P_{a+2\epsilon}$ bounds the tail integral divided by $\epsilon$ by $2\pi\sum_{\gamma\,\mathrm{in\ the\ tail}}m_\gamma P_{a+2\epsilon}(\gamma)$. For small $\epsilon$ a constant times the summable $m_\gamma P_a(\gamma)$ dominates each summand. We can therefore take the limit for a finite set of ordinates and then send the cutoff to infinity. Subtract the coefficients at $a=1/2$ and transfer back through Mellin–Plancherel to obtain
+For the infinite tail, the [uniform Poisson deficit truncation bound](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail) applies at scale $h=2\epsilon$ and depth $1$. Summing the individual losses and using $P_a*P_h=P_{a+h}$ first bounds the difference between the full and truncated product losses, integrated against $P_a(t)\,dt$ and divided by $\epsilon$, by $2\pi\sum_{\gamma\,\mathrm{in\ the\ tail}}m_\gamma P_{a+2\epsilon}(\gamma)$. The inequality $P_{a+h}\le(1+h/a)P_a$ gives the cited uniform bound $2\pi(1+2\epsilon/a)\sum_{\gamma\,\mathrm{in\ the\ tail}}m_\gamma P_a(\gamma)$. For $2\epsilon\le a$ the summable tail controls this error uniformly. We can therefore take the limit for a finite set of ordinates and then send the cutoff to infinity. The [uniform first-order limit of the infinite deficit product](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order) combines these steps for distinct centers and summable weights $m_\gamma P_a(\gamma)$, uniformly for depths $r\in[0,1]$.
+
+[The first-order Poisson energy of the actual shifted quotient](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order) gives the coefficient $4\pi\sum_{\gamma\in\mathcal Z}m_\gamma(1-c_{m_\gamma})P_a(\gamma)$ for every positive Cauchy scale $a$. The anchor derivative contributes $4\pi\sum_\gamma m_\gamma P_a(\gamma)$. Subtract the deficit mass $4\pi\sum_\gamma m_\gamma c_{m_\gamma}P_a(\gamma)$ from the depth-one product. At scale zero the Cauchy measure is Dirac at zero and the first-order coefficient vanishes as $\epsilon$ tends to zero through positive values. Its [fourth-order energy coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order) in the two-sided limit $\epsilon\to0$ is $16(\sum_{\gamma>0}m_\gamma/\gamma^2)^2$. The sum for this endpoint uses one ordinate from each reflection pair. At positive scale $a=1/2$, the written Mellin–Plancherel comparison transfers the first-order Poisson coefficient to the arithmetic error and gives
 
 $$
 \|f_{2\epsilon}+\chi\|_2^2
@@ -110,67 +112,9 @@ $$
 \frac{m_\gamma(1-c_{m_\gamma})}{\gamma^2+1/4}+o(\epsilon).
 $$
 
-The ratio of the unweighted to weighted leading coefficients is the average of $1-c_{m_\gamma}$ with weights proportional to $m_\gamma/(\gamma^2+1/4)$. Since $c_1=1/2$ and $c_m$ strictly decreases, the ratio is at least $1/2$, with equality exactly when all nontrivial zeros are simple. The truncation rate and the two small-damping coefficients are manual derivations. [Derivation and review record](https://github.com/the-omega-institute/trureturing-books/issues/4665)
+The ratio of the unweighted to weighted leading coefficients is the average of $1-c_{m_\gamma}$ with weights proportional to $m_\gamma/(\gamma^2+1/4)$. Since $c_1=1/2$ and $c_m$ strictly decreases, the ratio is at least $1/2$, with equality exactly when all nontrivial zeros are simple. The fixed-damping cutoff rate, the weighted small-damping coefficient, and the arithmetic Mellin norm comparison for the unweighted error use written derivations. [Derivation and review record](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
-**Continuous weights and recovery by multiplicity.** Vary the weight continuously between the two endpoints. For $k\in[0,1]$ put $\beta=1-k$ and consider the squared error of $x^{-\beta\epsilon}f_{2\epsilon}+\chi$. The critical-line Mellin transform of the finite synthesis uses $s_0-\beta\epsilon$, and its Möbius sum converges to $1/\zeta(s_0+(2-\beta)\epsilon)$. On $(0,1]$, multiplication by $x^{k\epsilon}$ preserves the fixed-damping tail bound. On $(1,\infty)$ absolute summation gives a bound of order $x^{-1-\beta\epsilon}N^{-2\epsilon}$. The transform of the $L^2$ limit is therefore
-
-$$
-\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
-{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
-$$
-
-The completed zeta ratio is $\overline{B_\epsilon(t+ik\epsilon)}$. Both horizontal shifts have length at most $2\epsilon$. The fixed-strip logarithmic derivative estimate is uniform in $k$ and gives an $O(\epsilon)$ norm correction. The Mellin norm uses $a=1/2$. For any fixed $a>0$, let $S_1=\sum_\gamma m_\gamma P_a(\gamma)$. The first term of the Poisson identity is $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$ uniformly in $k$.
-
-The factor at $\gamma$ in the squared-modulus product is
-$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$.
-Set $t=\gamma+(1+k)\epsilon u$ and put
-
-$$
-r=\frac{4k}{(1+k)^2},\qquad
-F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
-G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du .
-$$
-
-The individual limits are uniform in $k$ because the loss in the scaled coordinate is bounded by $m_\gamma/(1+u^2)$. The overlaps for a finite set of distinct zeros remain $O(\epsilon^3)$. Poisson convolution bounds the remaining loss integral divided by $\epsilon$ by $4\pi k/(1+k)$ times $\sum_{\rm tail}m_\gamma P_{a+(1+k)\epsilon}(\gamma)$, a uniformly summable tail. Thus at $a=1/2$ we have, uniformly over $k\in[0,1]$,
-
-$$
-\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
-=\epsilon C(k)+o(\epsilon),\qquad
-C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
-$$
-
-The value $C(0)$ gives $S_1$. The map $k\mapsto r$ is a strictly increasing bijection on $[0,1]$, so the full curve gives $G$. Substituting $y=r/(1+u^2)$ on the positive half-axis gives the Abel integral
-
-$$
-\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
-\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
-=\pi\int_0^z F(y)y^{-3/2}\,dy .
-$$
-
-For the second identity, interchange the two integrations and use $\mathrm B(1/2,1/2)=\pi$. Integrability follows from $0\le F(y)\le S_1y$. Differentiation recovers $F(z)$ for $0<z<1$, and continuity gives $F(1)$. If $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$, the coefficients of $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ give the Poisson weight for each multiplicity.
-
-**Error amplification in the inverse.** Apply the observation law to nonnegative multiplicity weights. For an integer $n\ge2$, set $\lambda=2/n$ and give both distributions a common mass $1-\lambda$ at $m=1$. Place the remaining mass $\lambda$ at $m=1+J$, where $J$ is binomial with parameters $(n,1/2)$. The first distribution conditions on odd $J$ and the second on even $J$. The binomial identities give $\mathbb E J=n/2$ under each condition, so both distributions have total mass one and first moment two. Their parity parts have disjoint support, giving first-moment weighted distance $2+4/n$. In the generating functions with $z=1-y$, the difference comes from $z(1-z)^n$, so
-
-$$
-F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n.
-$$
-
-Write $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$. Substituting $y=r/(1+u^2)$ gives the $G$ difference $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$. The beta integral gives $I_{n+1}/I_n=1-1/(2n)$. For $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$, the unweighted endpoint is exactly
-
-$$
-\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
-\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
-$$
-
-Set $x=n(1-r)$. Using $1+k=2/(1+\sqrt{1-r})$, for $x\in[0,n]$ we get
-
-$$
-\frac{\Delta_n(k)}{\Delta_n(1)}
-=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
-\le (1+2x)e^{-x}\le 2/\sqrt e.
-$$
-
-At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed. [Manual derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+At a fixed positive Poisson scale, the leading coefficient across continuous weights determines the multiplicity weights. [Recovery and sampling of multiplicity weights](appendix-m-nyman-multiplicity-sampling.md) gives the inversion from the full curve, the sampling criterion for finite support, and the error amplification.
 
 **Recovering ordinates by varying the Poisson scale.** The Mellin norm above uses $a=1/2$. If the boundary coefficient $C_a(0)$ is available at varying scales, then $C_a(0)/(8a)=T(a^2)$, where
 

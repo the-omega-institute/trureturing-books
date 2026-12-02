@@ -1,6 +1,6 @@
 # 附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性 {#sec-ou-apph}
 
-本附录集中收录全书涉及**四维离散雷吉（Regge）量子引力、在壳四引力子散射顶点、有限温正定转移矩阵与欧氏 Osterwalder–Schrader（OS）反射正性**的两篇核心技术证书（原置于附录 A）。在已知物理体系中，本附录把第四卷的离散时空引力（[第十章](ch10-regge-gravity-and-spin2.md)）与欧氏统计场论的幺正重建条件紧密组合在一起，对应[附录 B.5](appendix-b-known-physics-atlas.md)第六条与第八条已知物理支柱：
+本附录集中收录全书涉及**四维离散雷吉（Regge）量子引力、在壳四引力子散射顶点、有限温正定转移矩阵与欧氏 Osterwalder–Schrader（OS）反射正性**的两篇核心技术证书（原置于附录 A）。在已知物理体系中，本附录把第四卷的离散时空引力（[第十章](ch10-regge-gravity-and-spin2.md)）与欧氏统计场论的幺正重建条件紧密组合在一起，对应[附录 B.5](appendix-b-known-physics-atlas.md)第六条与第八条已知物理支柱：[第十章的铰链实验与影片](ch10-regge-gravity-and-spin2.md)从等边角亏引入曲率与自旋二响应。
 
 - **四维离散雷吉引力与引力子散射（[H.1](appendix-a-regge-stability.md)）**：补足[第十章](ch10-regge-gravity-and-spin2.md)的有限速率模型七项体积辨号、三角平面截面曲率秩界、五变量参数矩形稳定域、全局欧氏共形惯性、零移位连通稳定带、$\alpha = 2$ 全局排除、精确四引力子 Einstein–Hilbert 顶点与在壳迹权重读数容差；
 - **有限温转移谱辨识与欧氏反射正性（[H.2](appendix-a-transfer-spectrum.md)）**：给出正定厄米时间转移矩阵的非零频反射偶部谱辨识、能级回路误差界、零温单带自由费米气体 $W_2$ 均方误差与 $W_\infty$ 分位误差分离、占据带能差功率反例、原生 Pell 链反射正性与实际位置 OS 障碍、[第十一章](ch11-induced-gravity-and-dark-energy.md)四谱引力截止送入[第十二章](ch12-shared-arithmetic-clock.md)共同算术钟时的效率和斜率门槛，以及三荷共同酉输运、局部质量全频交换与单态轻中微子 CP 窗口等十九站壳层转移谱延伸证书。
