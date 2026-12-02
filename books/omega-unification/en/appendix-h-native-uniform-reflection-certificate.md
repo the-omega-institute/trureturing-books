@@ -205,7 +205,7 @@ Even on this lawful larger body, $C$ loses pure-imaginary directions and can mer
 
 Fix the orbit, preparation, labels or polynomial, $a,c$, error tolerances, and confidence level before collecting confirming records. The four nominal raw times are $-2a,-a,a,2a$. Ideal scalar readings are $h\in\{0,1\}$. At each actual read time, the clipped scalar must approximate that ideal value with absolute error at most $e$. These bounds refer to actual read times; timing error is accounted for separately.
 
-Let every timestamp offset have absolute value at most $\eta<a/2$. Even when offsets depend on that record's path, the four timestamps keep their order and have total span less than $4a+2\eta<5a\le5\delta/8<\delta$. Thus the four clean, correctly labelled readings cross at most one raw jump. Their binary sequence is constant, changes once from zero to one, or changes once from one to zero. Let $V$ be the score formed from exact $h$ at these actual times. Substituting the possible jump positions gives
+Let every timestamp offset have absolute value at most $\eta<a/2$. Even when offsets depend on that record's path, the four timestamps keep their order and have total span at most $4a+2\eta<5a\le5\delta/8<\delta$. Thus the four clean, correctly labelled readings cross at most one raw jump. Their binary sequence is constant, changes once from zero to one, or changes once from one to zero. Let $V$ be the score formed from exact $h$ at these actual times. Substituting the possible jump positions gives
 
 $$
 V\in\{-v,0,v^2\},\qquad R_0=v+v^2.
@@ -277,8 +277,8 @@ $$
 R_g=c+c^2.
 $$
 
-To test $Q\ge0$ in a broader comparator, separately establish independent complete records, the correspondence between its ordinary reflection pairing and record score, and readout and timing bias bounds $B_g$. If the comparator has expected raw-jump count at most $J_g$ times the length of each deterministic interval, the same four-window argument gives safe timing bias
-$R_g\min(1,8J_g\eta)$, or coefficient $4$ for path-independent offsets. Without such an intensity contract, its timing bound cannot be borrowed from this model's $\delta$. Use
+To test $Q\ge0$ in a broader comparator, separately establish independent complete records, the correspondence between its ordinary reflection pairing and record score, and readout and timing bias bounds $B_g$. The event-window shortcut is valid only under the additional contract that the ideal comparator readout is constant between all counted raw events, every nominal-to-actual readout change is covered by a counted event in the corresponding timing window, and the expected number of counted events in every timing window used by the argument is at most $J_g$ times its length (for path-dependent offsets, this bound must be part of the contract for the resulting windows). Under that contract, the same four-window argument gives safe timing bias
+$R_g\min(1,8J_g\eta)$, or coefficient $4$ for fixed or path-independent offsets. Continuous readout variation, or any other variation not covered by counted events, is outside this shortcut and requires a separately proved $B_g$, including its continuous-variation contribution. Without such an intensity contract, its timing bound cannot be borrowed from this model's $\delta$. Use
 $R_g\sqrt{\log(1/\alpha)/(2N)}$ and $B_g$ before interpreting a negative upper endpoint as a confidence rejection under the broader comparison contract.
 
 If labels can also be wrong, calibrated error probabilities $\varepsilon_j$ for each reading are required. Complete scores from erroneous binary labels use the generic range. A union bound gives additional expectation bias at most
