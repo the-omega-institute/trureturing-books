@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "47f5628e1976a063d4f41a38f21acdbe6a158cbe",
-  "pinned_at": "2026-12-02T10:34:56Z",
+  "commit": "e1c12e772422a580c82f3d526230fcf6e55837b4",
+  "pinned_at": "2026-12-02T11:03:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1504,6 +1504,19 @@
       "statement_id": "sha256:5bbe67fb2afda4532ed899bf52ae6cdf54c1d406180534831dbee08fa3acad24",
       "line": 413,
       "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityInversion.weights_eq_of_coefficient_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:99093bcc88cd7adc271b4ef71e0372477c395483359029a51ead61f42bc540cb",
+      "line": 254,
+      "signature": "theorem weights_eq_of_coefficient_eq {w v : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (hv : ∀ n, 0 ≤ v n) (hsw : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) (hsv : Summable (fun n : ℕ => (n + 1 : ℝ) * v n)) (heq : EqOn (multiplicityCoefficient w) (multiplicityCoefficient v) (Icc 0 1)) : w = v",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

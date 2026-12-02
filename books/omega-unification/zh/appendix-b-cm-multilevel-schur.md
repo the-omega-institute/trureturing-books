@@ -1,6 +1,6 @@
 # I.6 CM 多层消元与带符号 Gamma 比较
 
-[格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较，再用更细的试探排除这个固定分解的全部标量 Gamma 充分证书。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
+[格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较，再用更细的试探排除这个固定分解的全部标量 Gamma 充分证书。随后保留带符号逆响应，只对试解的完整残差使用 Gamma 界，给出另一条连续提升的充分条件。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
 
 这里研究长度十的 CM 形式，始终保留完整 Gamma 核、全部 $322$ 个带符号算术项及 $25,625,15625$ 三处原始修正，不假设 RH 或 CM 零点位置。其地位与第 3 章所述、以约 $76\,000$ 行紧凑版及 Brox、Rubinstein 简化为基线的 [RH 与 Dirichlet GRH 验证](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)不同：有限支撑上的新证书并不扩展到一般 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
 
@@ -304,7 +304,129 @@ $$
 
 扩展后末项的作用量恰为 $s_m$。反序与每个首要 Toeplitz 子块 $T_{m+1}$ 换位，因此上一阶的最大坐标误差界 $e$ 在舍入前至多乘以 $1+|k_m|/Q$。从 $e=0$ 出发，每阶更新为 $\lceil(1+|k_m|/Q)e\rceil+\lceil(|d_0|+2\sum_{j>0}|d_j|)/2\rceil+1$。第二项覆盖 $p_m$ 各项的舍入，最后一项覆盖作用量各项的舍入。这逐阶把 $T_{m+1}p_m$ 包在 $r_m$ 的误差区间内。
 
-用 $Jp_m/Q$ 补零作为上三角基底的第 $m$ 列，基底的对角线为一。Gram 非对角元可用较早列的绝对和乘以较晚列作用于较早坐标的误差界来控制。验收保留完整带符号矩阵。在原始系数单位下，Gram 每个对角元大于 $0.4589$，每行非对角绝对和小于 $0.001291$。严格对角占优给出正定性。上界则用只从中点扣除 $3080/10^9$ 的矩阵，沿用同一舍入递推，在 $r_m$ 首项非正的第 $4095$ 阶停止。把得到的整数向量直接代入原始系数区间，Rayleigh 商落在 $3.0796736\cdot10^{-6}$ 与 $3.0796739\cdot10^{-6}$ 之间。连续提升仍须控制完整补空间及其逆代价。
+用 $Jp_m/Q$ 补零作为上三角基底的第 $m$ 列，基底的对角线为一。Gram 非对角元可用较早列的绝对和乘以较晚列作用于较早坐标的误差界来控制。验收保留完整带符号矩阵。在原始系数单位下，Gram 每个对角元大于 $0.4589$，每行非对角绝对和小于 $0.001291$。严格对角占优给出正定性。上界则用只从中点扣除 $3080/10^9$ 的矩阵，沿用同一舍入递推，在 $r_m$ 首项非正的第 $4095$ 阶停止。把得到的整数向量直接代入原始系数区间，Rayleigh 商落在 $3.0796736\cdot10^{-6}$ 与 $3.0796739\cdot10^{-6}$ 之间。同一下界也适用于细节子空间 $P_{4096}-P_{256}$。下文的带符号残差判据因此可以用 $H_{4096}\succ0$ 作为有限输入。
 
-连续提升需要改变保留的有限空间，或使用保留方向依赖的逆算子估计。长度十完整 Weil 正性、任意支撑的 CM 零点局部化，以及独立于现有 Dirichlet GRH 证明的完整人工证明，仍需各自的论证。
+这个标量障碍针对将整个逆代价替换为 $\theta^{-1}\mathsf C$ 的充分条件。若先求带符号算子的试解，再只控制它留下的误差，便能保留不同粗格方向的真实响应。下面给出这一替代条件及其完整残差。
+
+### 只用 Gamma 界控制带符号试解的残差 {#sec-ou-appb-cm-signed-residual-certificate}
+
+令 $N>256$ 为 $256$ 的倍数，$J_N$ 等距嵌入 $P_N-P_{256}$，$T_N=I-P_N$。重新定义全部保留块，不能沿用较小分解的剩余算子：
+
+$$
+\begin{aligned}
+H_N&=J_N^*\mathcal L J_N,& C_N&=J_N^*\mathcal L\iota,\\
+U_N&=\iota-J_NH_N^{-1}C_N,&
+S_N&=M-C_N^*H_N^{-1}C_N,\\
+F_N&=T_N\mathcal L J_N,& R_N&=T_N\mathcal L U_N,\\
+E_N&=D_N-F_NH_N^{-1}F_N^*.
+\end{aligned}
+$$
+
+这里假定 $H_N\succ0$，$D_N$ 是完整闭形式限制到 $T_N\mathcal H_{10}$ 后的关联算子；$A_N$ 则是同一空间的 Gamma 形式算子。由于 $J_N$ 的列属于 $\operatorname{Dom}\mathcal L$，$F_N$ 有界，故有限秩修正不改变 $D_N$ 的算子域。
+
+进一步假定已独立证明连续下界 $E_N\succeq\gamma I$，其中 $\gamma>0$。于是 $E_N^{-1}$ 有界。取任意有限列映射 $Z:\mathbb C^{256}\to\operatorname{Dom}E_N$，定义
+
+$$
+\begin{aligned}
+\mathcal E_Z&=R_N-E_NZ,\\
+\mathsf J_Z&=Z^*R_N+R_N^*Z-Z^*E_NZ.
+\end{aligned}
+$$
+
+展开 $\mathcal E_Z^*E_N^{-1}\mathcal E_Z$，使用 $E_N^{-1}E_NZ=Z$，得到精确恒等式及双侧界：
+
+$$
+\begin{aligned}
+R_N^*E_N^{-1}R_N
+ &=\mathsf J_Z+\mathcal E_Z^*E_N^{-1}\mathcal E_Z,\\
+\mathsf J_Z&\preceq R_N^*E_N^{-1}R_N
+ \preceq\mathsf J_Z+\gamma^{-1}\mathcal E_Z^*\mathcal E_Z.
+\end{aligned}
+$$
+
+此处不要求 $R_N$ 的列属于 $\operatorname{Dom}E_N$。若另有闭形式比较 $E_N\succeq\alpha A_N$、$A_N\succeq aI$，其中 $\alpha,a>0$，则可取 $\gamma=\alpha a$，并有更细的余项界 $\mathcal E_Z^*E_N^{-1}\mathcal E_Z\preceq\alpha^{-1}\mathcal E_Z^*A_N^{-1}\mathcal E_Z$；不要求两个算子对易。这种比较只放大残差，带符号的主要逆响应保留在 $\mathsf J_Z$ 中。一般证书只需连续谱隙 $\gamma$，不必先证明相对 Gamma 比较。对有限细节与连续补空间配方，完整形式的粗 Schur 矩阵为 $S_N-R_N^*E_N^{-1}R_N$。因此，在上述两个正性前提下，
+
+$$
+S_N-\mathsf J_Z-\gamma^{-1}
+                 \mathcal E_Z^*\mathcal E_Z\succeq0
+$$
+
+足以推出长度十完整 Weil 形式非负。这个条件性推导没有证明连续谱隙本身。
+
+**一个不对易的手算例子。** 取
+
+$$
+\begin{aligned}
+A&=\begin{pmatrix}16&0\\0&32\end{pmatrix},&
+E&=\begin{pmatrix}8&4\\4&32\end{pmatrix},\\
+r&=\begin{pmatrix}0\\4\end{pmatrix},&
+z&=\begin{pmatrix}-1/16\\1/8\end{pmatrix},& s&=\frac34.
+\end{aligned}
+$$
+
+$E$ 与 $A$ 不对易，但 $E\succeq(2/5)A$：差矩阵的首个主子式为 $8/5$，行列式为 $368/25$，均为正。如果直接要求正标量 $\theta>0$ 满足 $E\succeq\theta A$ 及 $s\ge\theta^{-1}r^*A^{-1}r$，前式第一坐标强制 $\theta\le1/2$，后式则因 $r^*A^{-1}r=1/2$ 强制 $\theta\ge2/3$，无解。带符号试解却给出
+
+$$
+\begin{aligned}
+r^*E^{-1}r&=\frac8{15},&
+\mathsf J_z&=\frac{17}{32},&
+r-Ez&=\begin{pmatrix}0\\1/4\end{pmatrix},\\
+\mathsf J_z+\frac5{32}\|r-Ez\|^2
+ &=\frac{277}{512}<\frac34.
+\end{aligned}
+$$
+
+故方向残差条件确能通过同一个 $s$，即使每个全局标量 Gamma 证书均失败。这是有限维方法对比，不是实际 CM 算子的验收。
+
+**完整残差及其误差量。** 取 $m>N$ 为 $N$ 的倍数，让 $Z$ 的列属于 $P_m-P_N$。这些阶梯函数属于 $\operatorname{Dom}E_N$，且 $D_NZ=T_N\mathcal L Z$。置
+
+$$
+\begin{aligned}
+V_Z&=U_N-Z+J_NH_N^{-1}F_N^*Z,\\
+\mathcal K_Z&=\mathcal L V_Z=(a_0I+V)V_Z+\mathcal G V_Z,\\
+\mathcal E_Z&=T_N\mathcal K_Z,\\
+\mathcal E_Z^*\mathcal E_Z
+ &=\mathcal K_Z^*\mathcal K_Z
+   -(P_N\mathcal K_Z)^*(P_N\mathcal K_Z).
+\end{aligned}
+$$
+
+$V_Z$ 中最后一项不可省略：它正好补回 $F_NH_N^{-1}F_N^*Z$。合并 $V_Z$ 在共享边界处的跳跃后，完整 Gamma 作用仍由 $\Phi(t)=\operatorname{sgn}(t)\log\coth(|t|/4)$ 的跳跃和给出。已有的[完整 Gram 积分分解](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-integrals)可用于这个新的格空间，但必须按新边界重算，保留全部带符号算术交叉项。这里仅需 $V_Z\in\operatorname{Dom}\mathcal L$，不需 $\operatorname{Dom}\mathcal L^2$。任何有限投影的残差 Gram 都只是完整 Gram 的下界；即使 Galerkin 方程精确成立，仍须控制未投影的残差。
+
+在 $N=2048$ 时，$\pi N/10>640$。Robin 界与逐项有理下界给出
+
+$$
+\begin{aligned}
+\sum_{j=0}^{2047}
+ \frac{16\cdot640^2}{(2j+1)((2j+1)^2+4\cdot640^2)}
+ &\ge\frac{8378389490217}{500000000000}>\frac{67}{4},\\
+A_{2048}&\succeq\tau_0(\pi\cdot2048/10)I\succ\frac{67}{4}I.
+\end{aligned}
+$$
+
+第一行可将每项向下取整到 $10^{-12}$ 后相加核对。完整 Gamma 尾仍保留。若另能证明 $E_{2048}\succeq(5/8)A_{2048}$，便有 $E_{2048}\succeq(335/32)I$，残差系数可取 $c=32/335$，小于使用 $A_{2048}\succeq16I$ 时的 $1/10$。直接证明这个连续谱隙也足够；它弱于相对 Gamma 比较。
+
+具体有限精度验收与前面的 Gamma 试解类似。设
+
+$$
+\begin{aligned}
+S_N&\succeq\underline S,&
+\mathsf J_Z&\preceq\widehat J+\varepsilon_JI,\\
+\mathcal E_0^*\mathcal E_0&\preceq\widehat\Gamma,&
+\|\mathcal E_0\|&\le b,&
+\|\mathcal E_Z-\mathcal E_0\|&\le\varepsilon_E.
+\end{aligned}
+$$
+
+所有范数都从粗格的正交归一系数空间取到完整 $L^2$ 空间。用 $c=\gamma^{-1}$，充分条件是
+
+$$
+\underline S-\widehat J-c\widehat\Gamma
+ -\bigl(\varepsilon_J+c(2b\varepsilon_E+\varepsilon_E^2)\bigr)I
+ \succeq0.
+$$
+
+可以直接把有理阶梯候选定义为 $Z$，无需再证明它接近某个理想试解；恒等式对任意这样的 $Z$ 都成立。但 $H_N^{-1}C_N$ 与 $H_N^{-1}F_N^*Z$ 的求解及核积分误差仍须包络。由于 $\mathcal L$ 无界，仅控制 $V_Z$ 的 $L^2$ 误差不够：同一阶梯空间中的误差应由完整作用 Gram $(\mathcal L\iota_m)^*(\mathcal L\iota_m)$ 控制，再加上核近似误差。
+
+这给出了保留全部 $P_{2048}-P_{256}$ 带符号细节、用 $P_{4096}-P_{2048}$ 试解时的精确验收条件；完整连续残差 Gram 上包络、所需连续谱隙及更强的连续 $5/8$ 比较仍未在这里建立。长度十完整 Weil 正性、任意支撑的 CM 零点局部化，以及独立于现有 Dirichlet GRH 证明的完整人工证明，仍需各自的论证。
 
