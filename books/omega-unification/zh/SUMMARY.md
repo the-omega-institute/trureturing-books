@@ -98,6 +98,7 @@
   - [G.2 四段正交路径的几何与计时](ch03-s04-s02-four-leg-orthogonal-routes.md)
     - [G.2.1 双探测器的增益比与首次点击](ch03-s04-s17-paired-first-click-detectors.md)
   - [G.3 原生方向与闭路校准](ch03-s04-s03-native-directions-and-loop-calibration.md)
+    - [三选四闭路比较的稳定性](appendix-g-adaptive-suffix-stability.md)
   - [G.4 周期探针与旋转轴](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
   - [G.5 带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
   - [G.6 原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)

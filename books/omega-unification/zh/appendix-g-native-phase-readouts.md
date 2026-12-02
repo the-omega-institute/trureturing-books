@@ -27,6 +27,16 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## 分界种子上的同纤维复测 {#ou-divider-hopf-fiber-repeat-timing}
+
+`MODEL` 取分界种子 $q_0$，所有坐标都在同一初始相对标架中表示。原制备为 $q_0$（相对坐标 $z=1$），复测制备为同一初始纤维上的 $q_0i$（$z=i$）。两次执行同一门字，保持共同速率 $v$ 与逐腿最短弧规则。复测只报告总时。
+
+`ARGUED` 对原制备上同总时、同有向末轴且各腿均为正长的一门与两门路线，复测的一门总时为 $\pi/(3v)$，两门总时至少为 $2\pi/(3v)$。因此阈值 $T=\pi/(2v)$ 可判定一门或两门，总时报数允许的绝对误差严格小于 $\pi/(6v)$。 在初始标架中，每腿的起点为 $z$，门为 $z\mapsto az\bar b$。腿的内积等于 $\operatorname{Re}(z^{-1}az\bar b)=(1+A\cdot B)/4$，其中 $A,B$ 是 $z^{-1}az$ 与 $b$ 的三位虚部符号。Hurwitz 单位的共轭对坐标轴作带符号置换，故每腿的正弧长只能是 $\pi/3,\pi/2,2\pi/3$。原同钟的一腿对两腿只能取 $2\pi/3=\pi/3+\pi/3$，三腿的符号错位数依次为三、一、一。换制备后，同一门腿的起点变为 $zs$，其中 $s=hi\bar h$，$h$ 是已执行前缀的右因子。$s$ 是一根带符号坐标轴，共轭恰翻转 $A$ 的两位。三处错位于是变为一处，一处错位变为一处或三处，给出上述总时间隔。
+
+`CERT` 在 $z=1$，门 $6$ 与门词 $(21,22)$ 的带符号轨迹重合，双门路线的中点为 $(1+i+j+k)/2$。门 $6$ 与门词 $(21,22)$ 达到这个间隔。按两倍坐标计算，输入 $1$ 与 $i$ 时，两词的共同末态分别为 $(-1,1,1,1)$ 与 $(-1,1,-1,-1)$，双门接点分别为 $(1,1,1,1)$ 与 $(1,1,-1,-1)$。 [分界种子的地址、接点和端点](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7354927345)
+
+`ARGUED` 由门的实线性，任取同纤维制备 $z=e^{i\theta}$，这对词仍共享末态。单腿的余弦为 $-\cos(2\theta)/2$，双腿的余弦为 $(1\pm\sin(2\theta))/2$。由 $\arccos$ 在 $[0,1]$ 上的凹性，两腿总弧长在 $[\pi/2,2\pi/3]$ 内，单腿弧长在 $[\pi/3,2\pi/3]$ 内。两路总时间差的绝对值至多为 $\pi/(3v)$，仅在 $\theta=\pi/2\bmod\pi$ 时达到。因此即使同时再读末轴，这一对词也给出全体同钟候选的最坏间隔上界，最优的复测制备在对径等价下唯一。 当报数误差半径达到 $\pi/(6v)$，两种总时的中点可由两路同时报告。
+
 ## 两条霍普夫方向如何共用制备误差？ {#ou-fiber-shared-rotor-two-directions}
 
 ### 共同旋子与联合盒距 {#ou-fiber-shared-rotor-box}
@@ -78,3 +88,17 @@ $$
 固定制备尺度。若任一点对满足 $\gamma_i\le\delta$，两球冠相交，最坏标量间距为零。若所有 $\gamma_i>\delta$，允许选择平面探测轴，且名义方向全落在宽度至多 $\pi/2$ 的圆弧上，则用比例 $\sin(\gamma_i-\delta)/\sin\gamma_i$ 缩短各有向弦。固定尺度的最佳标量间距等于这些新弦的凸包到原点的距离。任一投影的球冠间距至多是对应缩短弦的投影幅度。最近凸包点给出的方向让各点对均处于同一投影半圆，因此在同一探测轴上同时达到上界。 [球冠投影和缩短弦凸包](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
 
 七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
+
+## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
+
+`MODEL` 按解析重数均匀抽取正零点高度 $\gamma\le T$，对 $(p_j)=(2,3,5,7,11,13)$ 取 $\theta_j=\gamma\log p_j$。等概率选无序对 $a,b$，以 $(1+\cos(\theta_a-\theta_b))/2$ 的概率接收第一次比较。再独立地等概率选一个时钟，以 $(1+\cos\theta_j)/2$ 的概率接收第二次比较。给定高度与选中的时钟，两次比较的接收结果用相互独立的伯努利抽样生成。对两次都通过的试验，测量原来的深度一重复门字正交事件。给定高度后，其相关门偏移与两次比较独立生成。`CERT` 在 $T=284$ 以内有 128 个正零点高度。接收概率介于 $0.18682281670224314$ 和 $0.18682281670224315$ 之间。十二个标架的条件正交概率两两不同，最小间距介于 $0.00000545379605506208$ 和 $0.00000545379605506209$ 之间。
+
+`ARGUED` 写 $V=1+\sum_{a<b}\cos(\theta_a-\theta_b)/15$、$M=1+\sum_j\cos\theta_j/6$。给定 $\theta$ 时的接收概率是 $VM/4$。对 $h=\cos(\theta_a-\theta_b+\delta)$，Haar 积分给出 $\int VM=1$、$\int VMh=\cos\delta/30$。展开三个有限多项式，$VMh$ 在 $e_j$ 的傅里叶系数实部在 $j$ 是端点时为 $\cos\delta/20$，其余为 $\cos\delta/180$。令 $P_-$、$P_+$ 分别为符号 $(-1,-1,1)$、$(1,-1,-1)$ 的循环位移一标架在通过两次比较的条件下的正交概率。二者的 Haar 极限相等。令 $c=1/(18\pi^2)$、$w(p)=\log(p)/\sqrt p$，临界线上的含高度端点 Landau 公式给出
+
+$$
+ \lim_{T\to\infty}\frac{2\pi N(T)}T(P_--P_+)
+ =-\frac{8c}{45}\cos(43\pi/32)\{w(2)+w(11)-w(5)-w(7)\}
+ =-0.00011421751831542566\ldots .
+$$
+
+`CERT` 在 $T=284$，概率差介于 $-0.00015575329052460$ 和 $-0.00015575329052459$ 之间。`ARGUED / CERT` 对每个实数 $T\ge10^{20}$，该概率差严格为负。上述多项式中每个有理频率的最简分子与分母之积至多为 $13^5$。按上文次序将六个素数从一开始编号，记 $h_{ab,\delta}=\cos(\theta_a-\theta_b+\delta)$，置 $g=2cVM(h_{1,5,-43\pi/32}-h_{3,4,43\pi/32})$。用常数 $10^6$ 的含端点尖锐截断估计，将 $(2\pi/T)\sum_{0<\gamma\le T}g(\gamma)$ 与上式极限值之差的绝对值控制在 $1.4\cdot10^{-8}$ 以内。再将此带因子的和除以 $\langle VM\rangle_T=N(T)^{-1}\sum_{0<\gamma\le T}VM(\gamma)$，即得 $(2\pi N(T)/T)(P_--P_+)$。因 $VM\ge0$ 且前 128 个纵标的总权重已为正，分母严格为正。这里使用原生门的相关偏移和上文的共同高度。[区间枚举、系数与高度界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302786694) [含端点的尖截断估计](appendix-c.md#尖截断的陆道和) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) [按高度标定的原生事件](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-height-coded-bit)

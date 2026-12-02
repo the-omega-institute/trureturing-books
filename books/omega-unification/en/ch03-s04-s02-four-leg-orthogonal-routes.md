@@ -285,9 +285,9 @@ The reference connection has base curvature $-\omega/2$, with $\omega$ oriented 
 
 Frame changes preserving the entire native alphabet move the experiment to only the six signed coordinate axes. The conjugation rotations of these frames are precisely the $24$ proper signed coordinate permutations. The curvature multiplier of spherical mean one
 
-$
+$$
 \kappa(n)=\tfrac52(1-n_i^4-n_j^4-n_k^4)
-$
+$$
 
 reduces the loop integrals at all six sites to $O(a^4)$. A smooth multiplier that vanishes in neighborhoods of all six sites can even make sufficiently small loop phases agree exactly with the direct return while preserving total curvature $-2\pi$. Equal phases in finitely many frames therefore allow different global curvature distributions.
 

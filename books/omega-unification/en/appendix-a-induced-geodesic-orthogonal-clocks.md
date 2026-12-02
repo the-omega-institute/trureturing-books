@@ -115,6 +115,21 @@ Both scales are necessary in this triangle family. Orthogonality and the speed c
 
 The angular area is still comparable to $r^2\sqrt{M-1}$. If the curvature density has Lipschitz constant $L$ and the reading difference has error at most $\delta$, the balancing radius fits for $\delta\lesssim L(M-1)^{7/2}$ away from the waist and $\delta\lesssim L(M-1)^2$ at the waist. In these ranges one comparison still gives error $O(L^{2/3}(\delta/\sqrt{M-1})^{1/3})$. [Sufficient span and drift](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351037063) · [Necessary span](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351119775)
 
+### How does the span limit affect one circulation reading? {#ou-induced-geodesic-angular-noise-regimes}
+
+`ARGUED` Put $\epsilon=M-1$. The available radius scale $R$ in this family of isosceles geodesic triangles is $\epsilon$ for a start away from the waist and $\sqrt\epsilon$ for a start at the waist. At a fixed radius $r$, the angular projection is the same as for the constant-angular-speed construction. The two indistinguishable curvature pairs therefore give lower bounds of order $Lr$ and $\min(L,\delta/[r^2\sqrt\epsilon])$. Here $L$ bounds the Lipschitz constant of the spherical curvature density and $\delta$ bounds the error in one reading difference. [Two lower bounds for a fixed angular triangle](appendix-a-meridian-clock-tomography.md#ou-forward-clock-angular-join-noise-lower)
+
+When the radius is chosen before taking one reading, the best worst-case pointwise error in this family is of order
+
+$$
+\min\!\left\{L,\max\!\left[
+L^{2/3}\left(\frac{\delta}{\sqrt\epsilon}\right)^{1/3},
+\frac{\delta}{R^2\sqrt\epsilon}
+\right]\right\}.
+$$
+
+When the balancing radius $(\delta/[L\sqrt\epsilon])^{1/3}$ is available, use it and divide the reading by area. When it exceeds the available scale, use a radius comparable to $R$. The noise term then dominates and its lower bound applies to every smaller admissible radius. In the saturated range, zero mean on the sphere and the Lipschitz bound give $|k(P)|\le\pi L$, so returning zero attains the stated order. The two noise thresholds are $L\epsilon^{7/2}$ and $L\epsilon^{5/2}$ away from the waist, and $L\epsilon^2$ and $L\epsilon^{3/2}$ at the waist. [Available span and single-reading accuracy](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351354220)
+
 ### Rates along routes with the same arrival reading {#ou-induced-geodesic-endpoint-rate}
 
 `MODEL / ARGUED` For the actual geodesic routes above, write $m_\triangle(x)$ and $m_{\rm ref}(x)$ for the angular speeds of the triangle and reference routes. As the triangle shrinks, these speeds converge uniformly to $s_0>1$ and $1$, respectively. On sufficiently short routes, $m_\triangle>m_{\rm ref}$ at each common $x$. Both routes have the same causal-coordinate increment $\int dU=U(u(x_0+D))-U(u(x_0))$, with $U=(1+\sqrt2\sin(\sqrt2u))/2$. The rate per unit actual arclength is

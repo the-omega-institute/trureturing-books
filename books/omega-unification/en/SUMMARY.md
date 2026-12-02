@@ -98,6 +98,7 @@
   - [G.2 Geometry and Timing of Four-Leg Orthogonal Routes](ch03-s04-s02-four-leg-orthogonal-routes.md)
     - [G.2.1 Gain ratios of two first-click detectors](ch03-s04-s17-paired-first-click-detectors.md)
   - [G.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
+    - [Stability of Loop Comparisons with Three Selected Suffixes](appendix-g-adaptive-suffix-stability.md)
   - [G.4 Periodic Probes and Rotation Axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
   - [G.5 Clocked Rectangles and Observer Readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
   - [G.6 Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)

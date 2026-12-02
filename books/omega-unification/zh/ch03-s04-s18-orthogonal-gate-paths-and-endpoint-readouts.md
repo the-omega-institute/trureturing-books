@@ -579,7 +579,7 @@ E^2=4\sin^2\theta\,[1+(u\cdot(i\times n))^2],\qquad
 2\sin\theta\le E\le 2\sqrt2\sin\theta .
 $$
 
-两端都能取到，在 $\theta=0$ 时有 $E=0$。这给出了观测误差与射影角距离之间的标定。`CERT` 例如门 $910$ 与 $1430$ 的输出总相差右乘 $i$，第一次霍普夫方向相同。再施加任一已知原生门以后，两个方向互为对跖点，向量距离为 $2$。区分这两个候选时，两个终点用的是同一枚后续门和同一套有向坐标。
+两端都能取到，在 $\theta=0$ 时有 $E=0$。这给出了观测误差与射影角距离之间的标定。`CERT` 例如门 $910$ 与 $1430$ 的输出总相差右乘 $i$，第一次霍普夫方向相同。再施加任一已知原生门以后，两个方向互为对跖点，向量距离为 $2$。区分这两个候选时，两个终点用的是同一枚后续门和同一套有向坐标。 <a id="ou-even-depth-four-phase-orthogonality"></a>在深度二，四相位偏移能改变两个初始标架之间的正交概率差。[地址计数与零点标记读数](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
 
 ### 共用地址的多少份端点读数可以确定六十四门的概率 {#ou-native-address-moment-recovery}
 

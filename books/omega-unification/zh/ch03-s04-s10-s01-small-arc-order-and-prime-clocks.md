@@ -120,7 +120,7 @@ $$
 
 `ARGUED` 令 $Kf=(R_0,R_1,R_2)^{\mathsf T}$，则理想报告是有效权 $y_{\rm eff}=K^{\mathsf T}\lambda$ 的非空子集和。极限 $K$ 的特征值为 $1,-1/2,-1/2$。故对所有充分大的有限 $X$，取 $\lambda=(K^{\mathsf T})^{-1}(2,3,4)^{\mathsf T}/9$ 仍得上述七个值，权重和为一，且由连续性三项均为正。将任意有效权排为 $u\le v\le z$，记最小间距为 $g$。若 $z\le1/2$，则 $v-u,z-v\ge g$ 给出 $z\ge1/3+g$，互补两字又给出 $1-2z\ge g$，故 $g\le1/9$。若 $z>1/2$，因 $z\le\max(a,b,c)<5/9$ 最终成立，互补两字的间距 $2z-1<1/9$。因此，要使绝对误差容限不随截高消失，三个预定起拍足够且必要。只存一个经校准的凸组合时，在所有充分大 $X$ 下，最佳阈值恰为 $\varepsilon<1/18$。凸权使合成误差恰好取遍 $[-\varepsilon,\varepsilon]$，等号处最近两字可报告同一中点。 [有限截高的校准与最优性证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
 
-`MODEL` 若同一仪器的三个起拍共用未知的加性零点，还能容许多大的误差？沿用同一截高的三角素数幂权。字母表取七个非零三拍字。上文的制备证书只覆盖平方范数 $430$ 的四个固定检查点、所列两隐态、$144$ 条可达射线及 $64$ 道双侧门（`CERT`）。 [七字制备复算 `replay()` 与 `counts` 断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)三次带标签的报告是 $S_j=\sum_{k=0}^2w_k f_{j+k}+s+e_j$，下标按模三计算，$w=(a,b,c)$ 依次为余数类 $0,1,2$ 的归一化质量。一次判别只收到这组三次带标签的曝光。共同偏移 $s$ 可为任意实数，不同候选解释可以采用不同的 $s$。闭盒 $[-\epsilon,\epsilon]^3$ 中每个误差三元组都允许。比较两种存储方式：保留 $S_1-S_0,S_2-S_0$，或仅保留一个按已知权重固定的实线性组合。两种都采集三个带标签的起拍，判别目标均为未知字。 [共同零点与误差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191) [素数三拍读数的精确有理复算](https://github.com/the-omega-institute/trureturing-books/blob/b5e3a7d4cd4cec1c881ab5243c93fd9dcb1ebd95/books/omega-unification/replay/prime-exposure-quotient.py)
+`MODEL` 若同一仪器的三个起拍共用未知的加性零点，还能容许多大的误差？沿用同一截高的三角素数幂权。字母表取七个非零三拍字。上文的制备证书只覆盖平方范数 $430$ 的四个固定检查点、所列两隐态、$144$ 条可达射线及 $64$ 道双侧门（`CERT`）。 [七字制备复算 `replay()` 与 `counts` 断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)三次带标签的报告是 $S_j=\sum_{k=0}^2w_k f_{j+k}+s+e_j$，下标按模三计算，$w=(a,b,c)$ 依次为余数类 $0,1,2$ 的归一化质量。一次判别只收到这组三次带标签的曝光。共同偏移 $s$ 可为任意实数，不同候选解释可以采用不同的 $s$。闭盒 $[-\epsilon,\epsilon]^3$ 中每个误差三元组都允许。比较两种存储方式：保留 $S_1-S_0,S_2-S_0$，或仅保留一个按已知权重固定的实线性组合。两种都采集三个带标签的起拍，判别目标均为未知字。 [共同零点与误差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191) 另有允许重排的采集方式。复算程序分别核对循环或任意重排下的字重、保留首拍标签时的七字分离半径，以及保首拍时的非线性标量存储。 [这三种协议的复算源码](https://github.com/the-omega-institute/trureturing-books/blob/b5e3a7d4cd4cec1c881ab5243c93fd9dcb1ebd95/books/omega-unification/replay/prime-exposure-quotient.py)
 
 `ARGUED` 设 $m,q,M$ 是从小到大排列的三权，$A=M-m>0$。两个差分保留报告模去共同平移后的全部信息。设 $K_{ji}=w_{i-j\bmod3}$，并记 $z=K(f-h)$。偏移之差取 $z$ 的最大与最小分量的中点，即可把这两端居中。此时剩余差向量的最大范数最小，等于极差的一半。两份误差之差恰好取遍 $[-2\epsilon,2\epsilon]^3$，所以首次允许共报的半径是极差的四分之一。全一字与单一位字或双一位字的理想差有极差 $A$。两个不同的同字重字给出两列之差。它包含一个绝对值为 $A$ 的分量，且三项之和为零，故极差至少为 $A$；跨两种非常字重时，去掉常数后，同一列的两倍有极差 $2A$，不同两列逐项相加有极差 $A$。所以最近字对的锐半径是 $r_2=A/4$。一个线性数若要消去未知零点，其三个系数之和必须为零；缩放至一范数为二后，其合成误差可取遍 $[-2\epsilon,2\epsilon]$。记这种单数存储的最优逐次曝光误差半径为 $r_1$。两种协议都要求实际误差界严格小于相应半径。 [七个字的距离与单线性读数的最优性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191)
 
@@ -154,6 +154,19 @@ $$
              H^{-\min(2,(4+\sigma)/3)+o(1)}.
 $$
 固定正交输入保留完整标架的精度，误差幂次为 $4/3$。夹角取 $H^{-1}$ 时幂次为 $5/3$，夹角减至 $H^{-2}$ 或更小时，幂次达到单轴的 $2$。固定 $0<\beta\le\pi/2$ 时，双轴最大弦误差与完整标架算子弦误差之比的精确下界为 $\sin(\beta/2)$。处理变化的夹角时，证明用一个复行列式和一个实行列式控制成对近邻整旋子的数目，再用素数范数的旋转控制未覆盖的 Haar 测度。[误差幂次](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332411438) · [角度体积与畸变](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332247965)
+
+## 黎曼猜想给出的斜率包络需要多精确的角向读数？ {#ou-native-rh-gram-precision}
+
+`MODEL / ARGUED` 沿用[第 15.5.1 节的算术射线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)。将经典黎曼猜想作为输入，切比雪夫估计和有理近似误差给出 $|u_n-n|\le E_n=(7/8)\sqrt n\log^2 n+2$。该界用于 $n\ge5000$，而充分大的 $n$ 满足 $E_n\le n/2$。先考察独立的测量模型，其中 $n\ge2$ 已知，未知斜率 $u$ 满足 $|u-n|\le E$、$0<E\le n/2$。两条射线的有符号正弦与平方 Gram 读数为
+$$
+S_n(u)=\frac{u-n}{\sqrt{(1+n^2)(1+u^2)}},\qquad D_n(u)=S_n(u)^2.
+$$
+
+在斜率区间内，$S_n'(u)=(1+nu)/[\sqrt{1+n^2}(1+u^2)^{3/2}]\asymp n^{-2}$，常数独立于 $n,E$。若 $S_n$ 的绝对测量误差至多为 $\eta$，裁剪到可行读数后求逆，最坏斜率误差与 $\min(E,n^2\eta)$ 同阶。反过来，相距足够小常数倍 $\min(E,n^2\eta)$ 的两个斜率可以给出同一含误差读数。
+
+若只测得误差至多为 $\delta$ 的 $D_n$，并保留一个无误的符号位，则裁剪、开方再求逆，最坏误差与 $\min(E,n^2\sqrt\delta)$ 同阶。下界取同为正号的 $u=n+d,n+2d$，其中 $d$ 为该量的足够小常数倍。二者的平方读数差至多为 $O(d^2/n^4)$，可落到同一测量值。若擦去符号位，区间内可以选出 $S_n$ 读数互为相反数的两个斜率，间隔与 $E$ 同阶，且精确平方读数相同。
+
+代入 $E_n$，使最坏反演误差比黎曼猜想给出的斜率包络低一个渐近阶，平方读数绝对误差须为 $o(n^{-3}\log^4 n)$，有符号正弦误差须为 $o(n^{-3/2}\log^2 n)$。这里的误差下界适用于包络内的未知斜率测量。算术序列 $u_n$ 由最小公倍数的有理近似定义。[Gram 投影精度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
 
 ## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
 

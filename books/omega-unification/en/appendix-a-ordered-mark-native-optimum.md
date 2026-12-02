@@ -569,6 +569,129 @@ The arithmetic state carries the complete word with its unread suffix on the rig
 Frozen classical RH continues to supply the separate arithmetic calibration of the prime-phase mean and Landau scale in (OM24). The deterministic unitary trace (OM25)–(OM29) uses rational gate products and route labels, without sampling zeros. These are distinct observable interfaces on the same actual-body route family. Each model separately specifies the physical costs of gate control, storage and readout.
 
 
+### TFT ternary parity with identical two-slot marginals {#ou-ordered-tft-parity}
+
+`MODEL / ARGUED` Any two of three original slots can carry no parity information, while one directed $j$-axis measurement of the fixed forward product $XY^{-1}Z$ recovers the product of all three signs exactly. Three conclusions connect this readout to arithmetic: six fixed bilateral divisibility rules realize it exactly; all eight inputs have the same radial norm log; and under a specified randomized prime-phase preparation, the optimal finite risk of complete calls equals that of a biased-sign experiment, with $\Theta(\log^2 T)$ calls at fixed error. We use the spherical probe and exact arithmetic models, comparing all coordinates in one registered oriented frame.
+
+**Source slots and directed readout.** Fix a latent parity $t\in\{\pm1\}$, draw independent fair masks $\epsilon_1,\epsilon_2$, and set $\epsilon_3=t\epsilon_1\epsilon_2$. The three original labelled slots are
+
+$$
+X=\frac{1+\epsilon_1 i}{\sqrt2},\qquad
+Y=\frac{1+\epsilon_2 j}{\sqrt2},\qquad
+Z=\frac{1+\epsilon_3 k}{\sqrt2},\qquad
+\mathcal T=XY^{-1}Z.
+$$
+
+Conditional on either $t$, each two-slot sign pair takes its four values with probability $1/4$: any two signs determine the third uniquely. Thus every subset of at most two original labelled slots is uniform, independently of $t$. Access may select slots in advance or choose at most two distinct slots of a fresh triple by a classical adaptive rule using observed signs and independent private randomness. The first sign is fair; conditional on its value, the sign in any distinct second slot remains fair. The entire selection and observation transcript is therefore independent of $t$. This access may reveal the selected signs and their rotors directly, while hiding the complete source input, unread slot and control record; it cannot inspect the raw integer encoding of that input.
+
+Act on unit imaginary quaternions by $q:v\mapsto qv\bar q$. The rightmost factor acts first, so the actual chronology is $Z,Y^{-1},X$, giving
+
+$$
+j\ \xrightarrow{\ Z\ }\ -\epsilon_3 i
+\ \xrightarrow{\ Y^{-1}\ }\ -\epsilon_2\epsilon_3 k
+\ \xrightarrow{\ X\ }\ t j,\qquad
+\langle j,\mathcal Tj\overline{\mathcal T}\rangle=t.
+$$
+
+This is the required one-axis readout. The sign of the directed Hopf vector must be retained: reporting only the unoriented line $\mathbb Rj$ identifies the two outputs. On the unit $S^2$, the three minor great-circle arcs each have length $\pi/2$; at both joins the incoming and outgoing tangents lie on distinct coordinate axes, giving two orthogonal turns. The coherent two-level version prepares the $+j$ eigenstate and measures $j$. Its two output eigenstates are orthogonal, so each readout again gives $t$ deterministically.
+
+**Six fixed divisibility rules.** Apply the preceding subsection's bilateral $\Omega$-FRACTRAN coordinatewise convention and mod-$13$ representation to the signed axis alphabet $\mathcal A=\{\pm i,\pm j,\pm k\}$. Fix the list $[R_i,R_{-i},R_j,R_{-j},R_k,R_{-k}]$ and, for each $v\in\mathcal A$, put
+
+$$
+C_v=1+v,\qquad K_v=3+2v,\qquad
+N(C_v)=2,\quad N(K_v)=13,\qquad
+R_v(Q)=\frac{C_vQ\overline{K_v}}{13}.
+$$
+
+Rule $R_v$ fires exactly when all four integer coordinates of the complete numerator are divisible by $13$, with no cancellation before the test. For any finite chronological word $v_1\cdots v_L$ satisfying $v_{r+1}\ne-v_r$, fix seed $1$ and define
+
+$$
+P_k=C_{v_k}\cdots C_{v_1},\qquad
+S_k=K_{v_L}\cdots K_{v_{k+1}},\qquad
+Q_k=P_kS_k\quad(0\le k\le L),
+$$
+
+with empty products equal to $1$ and complete input $Q_0=S_0$. For the matching letter $v=v_{k+1}$, we have $S_k=S_{k+1}K_v$ and $K_v\overline{K_v}=13$. Thus $C_vQ_k\overline{K_v}=13P_{k+1}S_{k+1}$, giving exactly $Q_{k+1}$.
+
+Every wrong rule must also fail. The representation $\rho$ above sends each $K_v$ to a nonzero rank-one matrix and each $C_v,P_k$ to an invertible matrix. For signed coordinate axes, $v\cdot w\in\{-1,0,1\}$, and the scalar part of $K_vK_w$ is $9-4v\cdot w$. It vanishes modulo $13$ exactly when $w=-v$, in which case the full product is $K_vK_{-v}=13$. Hence $K_vK_w\equiv0\pmod {13}$ exactly when $w=-v$. Since $\operatorname{adj}\rho(K_w)=\rho(K_{-w})$, the rank-one adjugate criterion shows that $K_v,K_w$ have the same right kernel exactly when $v=w$. The absence of adjacent inverse letters makes every adjacent rank-one contraction nonzero. Multiplying these contractions shows that every nonempty $S_k$ is nonzero rank one, with the right kernel of its rightmost letter $K_{v_{k+1}}$. Invertible left accumulation preserves the zero test, so
+
+$$
+C_vQ_k\overline{K_v}\equiv0\pmod {13}
+\quad\Longleftrightarrow\quad v=v_{k+1}\qquad(k<L).
+$$
+
+At $k=L$, the state $Q_L=P_L$ is invertible modulo $13$ and every $\overline{K_v}$ is nonzero, so all six rules reject. This includes $L=0$. The program fires exactly $L$ times and halts, with normalized output $Q_L/\sqrt{2^L}$. This uses the rank-one method attributed in the preceding subsection and establishes kernel separation for the six signed axes.
+
+The chronological labels in this experiment are $(v_1,v_2,v_3)=(\epsilon_3k,-\epsilon_2j,\epsilon_1i)$. Adjacent axes differ, satisfying the condition above. Norm multiplicativity gives $N(Q_k)=N(P_k)N(S_k)$, so the endpoint and common radial log are
+
+$$
+\frac{Q_3}{\sqrt8}=\mathcal T,\qquad
+\frac{Q_3j\overline{Q_3}}8=tj,\qquad
+N(Q_k)=2^k13^{3-k},\qquad
+\log N(Q_k)=k\log2+(3-k)\log13.
+$$
+
+All eight sign triples have the same norm and log at each arithmetic beat $k=0,1,2,3$. The integer intermediate state contains the complete encoded unread suffix; its raw direction is not the probe direction of the consumed prefix alone. Decoding the endpoint gives the directed measurement above.
+
+**Prime calibration and optimal finite risk.** Fix a prime $p$ and height $T$, with $N(T)>0$ counting positive nontrivial zero ordinates $0<\xi\le T$ with analytic multiplicity. The hidden hypothesis $h\in\{\pm1\}$ stays fixed across trials. Independently redraw an equally weighted ordinate $\xi$ on each trial and prescribe the conditional preparation
+
+$$
+\Pr(t=+1\mid\xi,h)=\frac{1+h\cos(\xi\log p)}2,
+\qquad \epsilon_1,\epsilon_2\ \text{are independent fair masks},\qquad
+\epsilon_3=t\epsilon_1\epsilon_2.
+$$
+
+The masks are also independent of $\xi,h,t$. This Bernoulli preparation is an input resource of the model: the hypothesis changes the parity preparation, with product and probe fixed. The two-slot source law stays uniform conditional on every hidden ordinate and either hypothesis. Complete calls hide the ordinate, sign labels and control record. Each provides only the ordinary operation of a fresh complete rotor $\mathcal T$, with no access between its slots. Define the raw cosine average
+
+$$
+c_p(T)=\frac1{N(T)}\sum_{0<\xi\le T}\cos(\xi\log p),\qquad
+\mathbb E[t\mid h]=h c_p(T),\qquad
+m_p(T)=\frac2\pi c_p(T).
+$$
+
+The last quantity is the sign mean in the earlier first-harmonic circular-offset model; this preparation uses the raw cosine directly, so its signal is $c_p$. Frozen classical RH [@thm-ou-ch03-imported-rh] supplies $\rho=1/2+i\xi$ and hence $p^{\rho-1/2}=e^{i\xi\log p}$. In the [sharp-cutoff Landau sum of Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), set $x=p$, $J_T(0)=T$ and $\Lambda(p)=\log p$. Divide by $\sqrt p\,N(T)$ and take real parts to obtain the signed finite calibration
+
+$$
+c_p(T)=-\frac{T}{2\pi N(T)}\frac{\log p}{\sqrt p}
++O_p\!\left(\frac{\log^2(3T)}{N(T)}\right),\qquad
+|c_p(T)|\sim\frac{\log p}{\sqrt p\log T}.
+$$
+
+The asymptotic uses the same [zero-counting normalization](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias), namely $N(T)\sim T\log T/(2\pi)$; for fixed $p$ the remainder is negligible relative to the main term. RH supplies the critical-line phase here, and the cited analytic estimate supplies the scale of its mean. The randomized preparation and its access contract have been specified separately.
+
+Every source observation of at most two slots has the same law under both hypotheses, including classical adaptive strategies across fresh triples. For complete calls, conditional on $t$, drawing two fresh fair masks reconstructs the full rooted rotor law independently of $h$. A parity bit of mean $h c_p(T)$ therefore simulates a complete ordinary call on arbitrary inputs and auxiliary systems. Conversely, the $j$ probe extracts that bit in one call. Sequential replacement of at most $n$ fresh complete calls, padding with unused bits, proves that the optimal equal-prior risk over arbitrary ancillas, known intermediate operations and adaptive strategies equals exactly the risk from $n$ independent parity bits.
+
+Write $\mu=|c_p(T)|$, relabel the output by the known sign of $c_p(T)$ when nonzero, and put $b=(1+\mu)/2$, $a=(1-\mu)/2$. The two hypotheses have positive-sign probabilities $b,a$. For $0<\mu<1$, the binomial likelihood gives
+
+$$
+R_n^*=\frac12\sum_{r=0}^n\binom nr
+\min\{b^ra^{n-r},a^rb^{n-r}\},\qquad R_0^*=\frac12.
+$$
+
+The single-bit affinity is $A=2\sqrt{ab}=\sqrt{1-\mu^2}$, and the $n$-bit affinity is $A^n$. To give the bounds in full, let $P,Q$ be the two product probability mass functions. Then $\sum\min(P,Q)\le\sum\sqrt{PQ}=A^n$, while Cauchy–Schwarz gives
+
+$$
+\begin{aligned}
+\operatorname{TV}(P,Q)
+&=\frac12\sum|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)\\
+&\le\frac12\sqrt{(2-2A^n)(2+2A^n)}
+=\sqrt{1-A^{2n}},\\
+\frac{1-\sqrt{1-(1-\mu^2)^n}}2
+&\le R_n^*\le\frac12(1-\mu^2)^{n/2}.
+\end{aligned}
+$$
+
+For fixed $0<\delta<1/2$, necessary and sufficient budgets for risk at most $\delta$ are, respectively,
+
+$$
+n\ge\frac{\log(1/[4\delta(1-\delta)])}{-\log(1-\mu^2)},\qquad
+n\ge\frac{2\log(1/(2\delta))}{-\log(1-\mu^2)}.
+$$
+
+Round the sufficient budget up. Since $-\log(1-\mu^2)\sim\mu^2$, the minimum call count is $\Theta(\mu^{-2})=\Theta(\log^2 T)$, the latter equality for fixed prime and $T\to\infty$. At finite height use the actual $c_p(T)$: when $\mu=0$ every budget has risk $1/2$; when $\mu=1$ one call is perfect; zero calls always have risk $1/2$. For $0<\mu<1$, no finite budget has zero error because both bit-string laws have full support. A target error at least $1/2$ needs no calls.
+
+The independent-slot experiment (OM9)–(OM14) and [Chapter 15.5's cubic bias for independent TFT slots](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) retain their independently prepared interfaces. Here the joint preparation places the phase bias in the three-sign parity correlation while keeping every two-slot marginal uniform; the product readout and conditional simulator proved above determine its finite risk. Simulation and extraction instantiate the environment-parametrized and environment-seizable structure of [Wilde–Berta–Hirche–Kaur, Section VII.2, (239)–(240) and Definition 36](https://arxiv.org/html/1808.01498#S7.SS2): the classical environment here is the parity bit, extracted by the $j$ probe. The specific ternary product and six-rule encoding were proved in this subsection. The six rules use signed axis rotors and inputs encoding unread words. The spherical probe, common frame, exact preparation, hidden control and complete-call access are resources of this model. This construction has evidence level `MODEL / ARGUED`.
+
 ### The first difference in the mark law after forgetting the cut
 
 In the positive traversal experiment, sample $k$ times from the common density $(a_W+b_W)/m'$. Report just the cyclic class $[\ell]_{\rm cyc}$ of the ordered mark string. Its probability is
