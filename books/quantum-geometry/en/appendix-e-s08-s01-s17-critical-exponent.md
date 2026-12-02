@@ -58,7 +58,30 @@ $$
  F_i(\exp(vt))\ge u+s_i-v.
 $$
 
-For a page whose slack tends to zero, write the pinned pairs as $A m_1\pm U_1$ and $B n_1\pm V_1$, with unit mean directions $m_1,n_1$ and $A,B\ge K$. The pinned slack estimate gives $s\ge c(|m_1+n_1|^2+A+B-2K)$, where $s$ is the slack of this page and $c>0$ can be chosen uniformly near $e_b$. The two terms measure the gains in height from departing from opposed means and from increasing their lengths beyond $K$. [Pinned equality and the slack estimate](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+For a page whose slack tends to zero, write the pinned pairs as $A m_1\pm U_1$ and $B n_1\pm V_1$, with unit mean directions $m_1,n_1$ and $A,B\ge K$. Write $s=F(1)-u$. The common-perpendicular construction in Section E.8.1.15.2 and the slack estimates in Section E.8.1.15.7 give bounds uniform near the critical defect as follows.
+
+Choose a unit quaternion $w$ perpendicular to $U_1,V_1,m_1-n_1$, oriented so that $\sigma=w\cdot m_1=w\cdot n_1\ge0$. At a raised target height $x=u+\epsilon$, set $\lambda=x/K$, $\beta=\sqrt{1-\lambda^2(1-\sigma^2)}-\lambda\sigma$, $y=\lambda m_1+\beta w$ and $z=\lambda n_1+\beta w$. The four center cosines are at least $x$, and
+
+$$
+ y\cdot z-x=1-(x/K)^2(1-m_1\cdot n_1)-x.
+$$
+
+At $x=u$ the right side equals $(j^2/2)|m_1+n_1|^2$. Near $e_b$, both $K$ and $j$ have positive lower bounds, and the gap from $u$ to $K$ is bounded below. The derivative of the right side in $x$ is therefore uniformly bounded in a fixed neighborhood of $u$. Take $\epsilon=c_1|m_1+n_1|^2$ with a sufficiently small uniform $c_1>0$. Then $x<K$ and the mutual cosine is still at least $x$, giving $s\ge c_1|m_1+n_1|^2$.
+
+Using the same $w$, take separate ratios $x/A,x/B$ in place of $\lambda$ and the corresponding positive roots to make each private point a unit quaternion. The four center cosines are again at least $x$. Both points have positive projection onto $w$, and their perpendicular components have lengths at most $x/A,x/B$, respectively. Their mutual angle is thus at most $\arcsin(x/A)+\arcsin(x/B)$. Since $2\arcsin(u/K)=r(e)$ and
+
+$$
+ -\frac{\partial}{\partial a}\arcsin(u/a)
+   =\frac{u}{a\sqrt{a^2-u^2}},\qquad K\le a\le1,
+$$
+
+at $x=u$ this angle bound lies below $r(e)$ by at least $c_2(A+B-2K)$ with $c_2=u_b/2$, since $a\le1$ and $u\ge u_b/2$ near the critical defect. The derivative in $x$ of $\arccos x-\arcsin(x/A)-\arcsin(x/B)$ is also uniformly bounded in the fixed neighborhood, shrinking it if necessary. Hence for a sufficiently small uniform $c_3>0$, the height $x=u+c_3(A+B-2K)$ still gives $y\cdot z\ge x$. This proves $s\ge c_3(A+B-2K)$. Taking the larger of the two slack bounds yields
+
+$$
+ s\ge c\big(|m_1+n_1|^2+A+B-2K\big)
+$$
+
+with $c=\min(c_1,c_3)/2>0$ independent of the page and of $e$ near $e_b$. [Pinned equality and the slack estimate](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
 Right multiplication of centers and private points by $m_1^{-1}$ sets $m_1=1$ and preserves the left action of $W$. In these coordinates the actual centers are within $O(\sqrt{s})$ of the reference centers
 
@@ -75,9 +98,9 @@ $$
 
 When $U=V$, take $I'=U$ and choose a unit $I$ perpendicular to $U$. The choices can be made semialgebraically, so the axes of each page have limits. Write $N=II'$. Both reference private pairs $y_0=j+hJ,\ z_0=-j+hJ$, with $J=\pm N$, give five equal cosines $u$.
 
-At either reference pair the first four cosine variations in the private variables can be prescribed independently. For $y$, the two variations fix the components along $1,U$, and the $J$ component enforces tangency. The equations for $z$ use $1,V,J$. Since $y_0-z_0=2j$, the variation in the mutual cosine equals $-j/K$ times the sum of the four private variations. If shifting the four centers gives variations with sum $L$ at the reference pair, tangent corrections can therefore equalize all five total variations at $L/(4+K/j)$. Normalizing the private points gives an error of order $O(s+v^2)$ in each cosine.
+At either reference pair the first four cosine variations in the private variables can be prescribed independently. For $y$, the two variations fix the components along $1,U$, and the $J$ component enforces tangency. The equations for $z$ use $1,V,J$. Since $y_0-z_0=2j$, the variation in the mutual cosine equals $-j/K$ times the sum of the four private variations. If the displacements from the four reference centers give cosine changes with sum $L$ at the reference pair, tangent corrections can therefore equalize all five total variations at $L/(4+K/j)$. Normalizing the private points gives an error of order $O(s+v^2)$ in each cosine.
 
-At the pin, the average of the sums $L_+,L_-$ for $J=\pm N$ is $2j(A+B-2K)-jB|1+n_1|^2=O(s)$. The attainable height for either sign is bounded above by $F(1)=u+s$, so each sum is bounded above by $O(s)$. The average then gives $|L_\pm|=O(s)$. Along $W=\exp(vt)$, the reference derivative sum is $H\{j(U-V)\cdot t-hJ\cdot[t\times(U+V)]\}$. For $J=-N$ it is $2H(jD+hE)(t\cdot I)$, and for $J=+N$ it is $2H(jD-hE)(t\cdot I)$. Taking the larger signed gain gives
+At the pin, the average of the sums $L_+,L_-$ for $J=\pm N$ is $2j(A+B-2K)-jB|1+n_1|^2=O(s)$. The attainable height for either sign is bounded above by $F(1)=u+s$, so each sum is bounded above by $O(s)$. The average then gives $|L_\pm|=O(s)$. Along $W=\exp(vt)$, only $Q,T$ move among the four reference centers, and the sum of the four center cosine derivatives is $H\{j(U-V)\cdot t-hJ\cdot[t\times(U+V)]\}$. For $J=-N$ it is $2H(jD+hE)(t\cdot I)$, and for $J=+N$ it is $2H(jD-hE)(t\cdot I)$. Taking the larger signed gain gives
 
 $$
  F(\exp(vt))\ge u+\frac{2Hv}{4+K/j}
@@ -114,7 +137,7 @@ Put $n=\lceil m/2\rceil$. If $p>n$, one can choose $n-1$ disjoint open unit inte
 
 Consider an interval group whose limiting line differs from all the lines to its right. We can turn along the reference equator of one of its pages and preserve the pinned slack on the other. This requires estimates for the actual maximizing private fits on the two pages.
 
-At the pin of a critical page, exactly the two signed pairs above attain the optimum. The four center constraints force $\operatorname{Re}y\ge j,\ \operatorname{Re}z\le-j$. Equality in the mutual cosine forces $y-z=2j$, with common imaginary part perpendicular to $U,V$. Weight the first four cosines by $j/K$ and the mutual cosine by $1$. For the opposed reference at the pin their weighted sum is
+The opposed reference centers for a critical page have independent directions $U,V$. At the pin of these reference centers, exactly the two signed pairs above attain the optimum. The four center constraints force $\operatorname{Re}y\ge j,\ \operatorname{Re}z\le-j$. Equality in the mutual cosine forces $y-z=2j$, with common imaginary part perpendicular to $U,V$. Weight the first four cosines by $j/K$ and the mutual cosine by $1$. For the opposed reference at the pin their weighted sum is
 
 $$
  1+2j^2-\frac12|y-z-2j|^2.
@@ -141,15 +164,18 @@ The extra page may have limiting slack zero and a limiting $d$ greater than $-u_
 Let $b_0=u+s$. At a pinned maximizing pair all five scores equal $b_0$ for sufficiently small $\tau$. Indeed, every limiting maximizer is of the form $j+hJ,-j+hJ$, with $J$ perpendicular to $U,V$. Even when $U=V$, the first four derivatives in the private variables are independent at every such pair. The weighted identity above gives the unique positive relation with the mutual derivative. Adding the height variable makes the five constraint differentials independent. As at a critical page, the multipliers at nearby pinned maxima converge along each convergent subsequence to those positive weights after normalization. This forces all constraints to be active. Select a pinned maximizing pair semialgebraically.
 
 The four center equalities at height $b_0$ give the circles
+
 $$
  y=\alpha+\ell_y q,\qquad z=\beta n_1+\ell_z q',
  \qquad
  \alpha=b_0/A,\quad\beta=b_0/B,\quad
  \ell_y=\sqrt{1-\alpha^2},\quad\ell_z=\sqrt{1-\beta^2}.
 $$
+
 Here $q,q'$ are unit vectors in the two planes perpendicular to $(1,U_1)$ and $(n_1,V_1)$, respectively. Every such pair has mutual cosine at most $b_0$. If it were larger, increasing the common center height slightly with $q,q'$ fixed would increase the minimum of all five scores.
 
 Take orthonormal principal bases $e_1,e_2$ and $f_1,f_2$ of the two planes so that $e_i\cdot f_j=\sigma_i\delta_{ij}$, with $1\ge\sigma_1\ge\sigma_2\ge0$. The reference planes share a unit vector perpendicular to $1,U,V$. The actual planes differ from their references by $O(\sqrt{s})$, so their largest principal cosine is $\sigma_1\ge1-O(s)$ and $|e_1-f_1|=O(\sqrt{s})$. Write the mutual cosine as
+
 $$
  \begin{aligned}
  y\cdot z&=D_0-\ell_y\ell_z(1-q\cdot q')+L,\\
@@ -157,29 +183,38 @@ $$
  L&=\alpha\ell_z(1+n_1)\cdot q'+\beta\ell_y(1+n_1)\cdot q .
  \end{aligned}
 $$
+
 Testing $(q,q')=(e_1,f_1)$ and $(-e_1,-f_1)$ gives $|L|=O(s)$ at those tests, since both mutual cosines are at most $b_0$ and $1-\sigma_1=O(s)$. The projections of $1+n_1$ on $e_1,f_1$ differ by $O(s)$, and the two weights in $L$ are bounded below. Each projection is therefore $O(s)$.
 
 At the maximizing pair divide both second coordinates by two and take nonnegative first coordinates to restore unit length. If the original second coordinates are $q_2,q_2'$, the function
+
 $$
  r\longmapsto \sqrt{(1-rq_2^2)(1-r(q_2')^2)}
 $$
+
 is concave on $[0,1]$, by differentiating twice in the interior and using continuity at the endpoints. At $r=1/4$, concavity and the nonnegative new first coordinates bound the new loss $1-q\cdot q'$ by one quarter of the original loss plus $O(s)$. Indeed the new overlap is at least $3\sigma_1/4$ plus one quarter of the original overlap, also when the original first coordinates have opposite signs. The new linear term is $L/2+O(s)$, by the first-axis projection bounds. At the original maximum $y\cdot z=b_0$, so $L=\ell_y\ell_z(1-q\cdot q')+O(s)$. The new mutual cosine is at least $u+\ell_y\ell_z(1-q\cdot q')/4-O(s)$, where the loss is the original one. The upper bound $b_0$ gives $1-q\cdot q'=O(s)$ and $L=O(s)$ at the original maximum.
 
-Reflecting both transverse vectors, $(q,q')\mapsto(-q,-q')$, keeps the four pinned center scores at $b_0$ and changes the mutual cosine by $-2L=O(s)$. At both pairs $y-z=2j+O(\sqrt{s})$, since $|q-q'|=O(\sqrt{s})$. Let $g(t)$ and $\widetilde g(t)$ be the sums of the moving-center derivatives at the selected and reflected pairs, respectively, divided by $4+K/j$. At either pair the four private center derivatives can be assigned with uniformly bounded tangent moves. This follows from their independence at every limiting pinned pair and compactness. For a tangent move, the mutual derivative differs from $-j/K$ times the sum of the four private center derivatives by $O(\sqrt{s})$ times the move's norm. This follows from $y-z=2j+O(\sqrt{s})$ and the sums of the center pairs $2A,2Bn_1$. Equalize the linear changes by tangent moves of size $O(v)$ and normalize. With a common constant $C$ the two trials give
+Reflecting both transverse vectors, $(q,q')\mapsto(-q,-q')$, keeps the four pinned center scores at $b_0$ and changes the mutual cosine by $-2L=O(s)$. At both pairs $y-z=2j+O(\sqrt{s})$, since $|q-q'|=O(\sqrt{s})$. Let $g(t)$ and $\widetilde g(t)$ be the sums of the four center cosine derivatives with respect to $W$ at the selected and reflected pairs, respectively, divided by $4+K/j$. Only $Q,T$ move with $W$. At either pair the four private center derivatives can be assigned with uniformly bounded tangent moves. This follows from their independence at every limiting pinned pair and compactness. For a tangent move, the mutual derivative differs from $-j/K$ times the sum of the four private center derivatives by $O(\sqrt{s})$ times the move's norm. This follows from $y-z=2j+O(\sqrt{s})$ and the sums of the center pairs $2A,2Bn_1$. Equalize the linear changes by tangent moves of size $O(v)$ and normalize. With a common constant $C$ the two trials give
+
 $$
  \begin{aligned}
  F(\exp(vt))&\ge u+s+vg(t)-C(v\sqrt{s}+v^2),\\
  F(\exp(vt))&\ge u-Cs+v\widetilde g(t)-C(v\sqrt{s}+v^2).
  \end{aligned}
 $$
+
 The two pairs have sums $2\alpha$ and $2\beta n_1$ in their respective private points, so
+
 $$
  g(t)+\widetilde g(t)=\frac{4HjD}{4+K/j}(t\cdot I)+O(\sqrt{s}).
 $$
+
 All errors are uniform for unit $t$. The ordinary opposed trials also give $u+c v|t\cdot I|-C(s+v^2)$ for this noncritical limit. Together, the three trials give
+
 $$
  F(\exp(vt))\ge u+c'v|g(t)|-C'(s+v\sqrt{s}+v^2).
 $$
+
 For $g(t)\ge0$ use the selected pinned pair. If $g(t)<0$ and $|t\cdot I|$ is at least a small fixed multiple of $|g(t)|$, use the ordinary trials. Otherwise the sum formula bounds $\widetilde g(t)$ below by $|g(t)|/2-O(\sqrt{s})$. The bounds remain uniform as $D$ or $\sigma_1-\sigma_2$ tends to zero.
 
 ## Which axes can the odd groups carry?
@@ -189,9 +224,11 @@ For an interval $(x,x+1)$, a pair of critical pages must have the same limiting 
 Only when the current group is a pair can there be an extra noncritical page to check. A page with $a_i<x$ clears by Lipschitz continuity. For an extra noncritical page of order $x<a_i<x+1$, $|g(t_0)|$ is either identically zero or has a finite Puiseux order $b\ge0$. Vary $x$ in a small open interval preserving all memberships and disjointness, avoiding $x+b=a_i$ in the finite case. When $v|g(t_0)|=o(s_i)$ the selected pinned trial preserves the slack. When $s_i=o(v|g(t_0)|)$ the absolute-slope bound clears the target. Both comparisons use $v\sqrt{s_i}+v^2=o(s_i)$ and $G=o(s_i)$.
 
 If the extra noncritical page has $a_i>x+1$, write $i_1,i_2$ for the current critical pair. Perturb $t_0$ by $O(\tau^\nu)$ for a fixed exponent $\nu$ satisfying
+
 $$
  \max(a_{i_1},a_{i_2})-x<\nu<1.
 $$
+
 The direction can be chosen with $|t\cdot I_{\rm extra}|\ge\tau^\nu/3$. If the original projection is smaller, add $\tau^\nu I_{\rm extra}$ with the sign of the original projection, taking either sign at zero, and normalize. The height cost on the pair is $O(v\tau^\nu)=o(s_i)$ by Lipschitz continuity in $W$. The later critical projection margins persist. The noncritical opposed trial gains a positive multiple of $v\tau^\nu$, which dominates its $s_i+v^2$ and $G$. This argument applies even if the extra page tends to an axial page and tends to have zero projection on $t_0$.
 
 All other pages clear $u+G$ by the same scale estimates as in the even case. In particular, every later critical page has a projection bounded away from zero and uses the weak gain. The shared cosine clears the target. The strict improvement contradicts optimality, proving both assertions about later lines.
@@ -221,7 +258,7 @@ $$
 
 Here $j,h$ take their critical values. [The critical equator calculation](appendix-e-s08-s01-s16-round-k4-local-stability.md#sec-appe-round-k4-local-stability)
 
-From $3/10<u_b<301/1000$, $j^2=(1-u_b)/2$ and $h^2=(1+u_b)/2$, the two coefficients exceed $7u_b-1$ and $3u_b$, respectively. Tangent corrections of order $\ell^2$ equalize the five quadratic coefficients at the weighted coefficient divided by $1+4j/K$. The normalized private points thus give five actual cosines strictly above $u_b$ for every sufficiently small positive turn on a critical equator. This calculation starts on the strong branch $J=-N$, whose first derivative is a positive constant times $t\cdot I$ and vanishes along the equator.
+From $3/10<u_b<301/1000$, $j^2=(1-u_b)/2$ and $h^2=(1+u_b)/2$, the coefficients of $\xi^2$ and $\zeta^2$ in the weighted sum exceed $7u_b-1$ and $3u_b$, respectively. Tangent corrections of order $\ell^2$ preserve the weighted quadratic coefficient and equalize the five cosine coefficients at that coefficient divided by $1+4j/K$. The normalized private points thus give five actual cosines strictly above $u_b$ for every sufficiently small positive turn on a critical equator. This calculation starts on the strong branch $J=-N$, whose first derivative is a positive constant times $t\cdot I$ and vanishes along the equator.
 
 A page with positive limiting pinned slack stays above $u_b$ by continuity. If the extra page is pinned-active and noncritical in the limit, the critical axes lie on a line. Its common equator admits a direction off the extra page's exceptional equator or, for an axial page, away from its two poles. Such a direction gives the extra page a strictly positive first derivative. If the exceptional equator coincides with the common equator, use the extra page's direction $t=N$. For this direction at the extra page's fixed $D>0$, take $Y=(0,L,-1/D,0)$ and $Z=(0,L,1/D,0)$, where $L=(-Kh/H+E/D)/D$. These tangents cancel the first variations, with $U\cdot Y=-Kh/H$ and $V\cdot Z=Kh/H$. Substituting them into the same weighted coefficient above gives $2(1-j^2D^2-2jhED)/D^2$. This is positive since $j^2<1/2$, $jh\le1/2$ and $2ED\le1$. The tangent correction equalizes the five coefficients as before, giving a strict gain on that page too. [Equatorial gains for a nonaxial page](appendix-e-s08-s01-s16-round-k4-local-stability.md#sec-appe-round-k4-local-stability)
 
@@ -239,6 +276,7 @@ The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$
 ## Nine pages with a quartic deficit
 
 The innermost displacement need only be controlled in one axial coordinate. Two opposite shifted pages control that coordinate, and two unshifted pages on the same axes control its small values, including the equator. This gives a physical nine-page book of exact defect $e$ and free radius $R_9(e)$ with
+
 $$
  r(e)-R_9(e)=\Theta(\delta^4),\qquad \delta=e_b-e\downarrow0.
 $$
@@ -257,11 +295,14 @@ $$
 | 8 | $(0,0,-1)$ | $(1184,99993,0)$ |
 
 Normalize $A_i$ to $a_i$ and $|A_i|^2 B_i-(A_i\cdot B_i)A_i$ to $b_i$. Set $I_i=-a_i$, $I_i'=b_i$, $N_i=I_iI_i'$. Use $K=\cos(e/2)$, $H=\sin(e/2)$, $k=\cos e$, and the pinned height $u=\cos r(e)$ with $1-2(u/K)^2=u$. For fixed positive constants $A,B$ chosen below, assign shifts
+
 $$
  s_1=\cdots=s_4=A\delta^2,\qquad
  s_5=s_7=0,\qquad s_6=s_8=B\delta^3.
 $$
+
 On each of these eight pages take
+
 $$
 \begin{aligned}
  a&=K-s_i/8,\quad b=\sqrt{1-a^2},\quad d=(k+a^2)/(1-a^2),\\
@@ -271,38 +312,52 @@ $$
  S&=-a+bV,\qquad T=\exp(s_i I_i)(-a-bV).
 \end{aligned}
 $$
+
 The signed rotations are $\exp(s_i I_i)=\cos s_i-a_i\sin s_i$. The ninth page is axial, with $a=K$, $b=H$, $s_9=0$ and $U=V=U_9=(100000,17,-2)/|(100000,17,-2)|$ in the same center formulas. Give all spokes unit gain and the cyclic rim gains $g_{12}=QP^{-1}$, $g_{23}=PS^{-1}$, $g_{31}=ST^{-1}$, with inverse gains on reverse edges. The two cross-face cosines on each nonaxial page are $P\cdot S=Q\cdot T=k$. The other two are
+
 $$
  (2a^2-1)\cos s_i+2abD\sin s_i.
 $$
+
 Their $s_i$ derivative at $(e_b,0)$ is $2K(Hh-1/4)>0$, where $j=u/K$, $h=\sqrt{1-j^2}$ and $Hj=K$ at $e_b$. Thus all four face cosines are at least $k$ for small $\delta>0$, with equality on the cross-faces. On the axial page the within-pair cosines equal $k$ and the cross-face cosines are at least $k$. Every page has exact defect $e$.
 
 **The critical cover.** For $W=\exp X$, write $v=|X|$ with $0\le v\le\pi$ and $t=X/v$ for $v>0$. At $e=e_b$ all shifts vanish and the eight nonaxial pages have $D=h,E=j$. The weighted two-column estimate of Section E.8.1.15.7 uses $c=a_i\cdot t$, $p=b_i\cdot t$, $q=N_i\cdot t$ and $w=\tan(v/2)$. Apply its three strict inequalities $c+wR>0$, $G>0$, $(1+wb)^2-w^2|a_0|^2>0$ (with the auxiliary quantities of that estimate). The certificate `certify_quartic_nine_pages` covers the six full cube faces $t=L/|L|$, with one coordinate of $L$ fixed to $\pm1$ and the other two in $[-1,1]$. It includes the closed interval $0\le w\le1/\sqrt8$. Every terminal box has a nonaxial page with strictly positive lower bounds for $c$ and all three margins. The six charts, in coordinate order and negative-before-positive sign order, visit $32033,32029,25035,25027,47797,47819$ boxes. Their minimum certified margins, in units of $10^{-14}$, are $160021263,1429660186,1471364789,439993975,507068693,127259130$. The calculation uses outward integer intervals with at most $200000$ boxes per chart. The difference-of-squares identity and the uniform Lipschitz estimate in the private half-difference variable from the two-column argument therefore bound the selected page's best private height by $u-\eta v^2$ for some $\eta>0$ throughout $0<v\le2\arcsin(1/3)$.
 
 For larger displacements use the support polytope with vertices
+
 $$
  \{h a_i\pm j b_i:1\le i\le8\}\ \cup\ \{\pm U_9\}.
 $$
+
 The alternating determinants of the four triples obtained by omitting one of the first four integer axes are
+
 $$
  (214203407000,\ 13952388370,\ 214202894130,\ 13851679190).
 $$
+
 These positive cofactors give a positive linear relation and rank three, so the normalized axes positively span imaginary three-space. Their multiples $h a_i$ are midpoints of polytope vertices, hence the origin is interior. For every triple of distinct vertices $a,b,c$ and either orientation $n=\pm(b-a)\times(c-a)$, the interval check either finds a vertex $z$ with $n\cdot(z-a)>0$ or certifies
+
 $$
  n\cdot a>0,\qquad (n\cdot a)^2-h^2|n|^2>0.
 $$
+
 The latter check retains 32 oriented triples with minimum squared margin $9562248506/10^{14}$. Each facet contains a noncollinear triple, so every facet plane has distance greater than $h$ from the origin. The polytope contains a ball of radius strictly greater than $h$. In every direction there is consequently a page with response $g=\max(-t\cdot U,t\cdot V)>h$. On $2\arcsin(1/3)\le v\le r(e_b)$ the annular bound of Section E.8.1.15.7 gives $f(v)\le h$, and $g>f(v)$ makes one pair mean norm strictly less than $u$. Together with the inner cover this excludes every $0<v\le r(e_b)$. [Interval certificate](../replay/two-page-quaternion-check.py)
 
 **The scales below the transition.** With shared potentials $x_0=1$, $x_1=W$ and private potentials $x_2=yP^{-1}$, $x_3=zS^{-1}$ on each page, let $F_i(W)$ denote the largest minimum of the five private cosines $y\cdot P,y\cdot WQ,z\cdot S,z\cdot WT,y\cdot z$, over unit $y,z$. The shared and private cosines give
+
 $$
  \cos R_9(e)=\max_W\min\{\operatorname{Re}W,F_1(W),\ldots,F_9(W)\}.
 $$
+
 For a nonaxial page near $W=1$, the two nondegenerate reference branches of the cubic construction apply at
+
 $$
  X_i'=\log(\exp X\exp(s_i I_i))=X+s_i I_i+O(s_i v),\qquad
  x_i'=a_i\cdot X_i'=a_i\cdot X-s_i+O(s_i v).
 $$
+
 Write $v'=|X_i'|$. With $u_a=u(a)$ the pinned height at opposed means $\pm a$, $j_a=u_a/a$, $h_a=\sqrt{1-j_a^2}$, these branches have expansions
+
 $$
 \begin{aligned}
  F_i(W)&=\max(F_+,F_-),\\
@@ -312,6 +367,7 @@ $$
  \lambda_-=\frac{2b(j_aD+h_aE)}{4+a/j_a}.
 \end{aligned}
 $$
+
 Uniformly near the critical parameters, $u_a\le u-\alpha s_i$ for some $\alpha>0$, $|\lambda_+|\le C(\delta+s_i)$, and $\lambda_-$ is bounded below by a positive constant. At $w=0$ the critical inner cover supplies closed direction sets with $c$ uniformly positive and the quadratic coefficient of $F_+$ uniformly negative, since its critical linear derivative vanishes and the best private height has the certified quadratic loss. Smooth dependence extends these strict bounds to fixed neighborhoods of the sets.
 
 Choose a fixed sufficiently small $v_*>0$. Fix a sufficiently large $C_0$, then $L$, then $A$, and finally $B$, independently of $\delta$. For sufficiently small $\delta$ we have $LA\delta^2<C_0\delta<v_*$. The regions away from the identity are excluded up to the moving endpoint $v=r(e)$ by compactness and the strict critical cover, while $v>r(e)$ is excluded by the shared edge itself. Inside $v_*$ the following choices suffice.
@@ -324,15 +380,19 @@ Choose a fixed sufficiently small $v_*>0$. Fix a sufficiently large $C_0$, then 
 The constants in these bounds are uniform, using $s_i\le\delta$ for small $\delta$. Thus $\cos R_9(e)\le u+C_1\delta^4$.
 
 **A common improving endpoint.** Take $X=(s_{\rm in}/20)e_2$ for all nine pages. Every shifted page has $s_i\ge s_{\rm in}$ for small $\delta$, hence $x_i'\le-19s_i/20+O(s_i v)$. If $u'_b$ denotes the derivative of $u(a)$ at $K(e_b)$, the strong branch on that page has height at least
+
 $$
  u+s_i\left(\tfrac{19}{20}\lambda_-^b-\tfrac18u'_b\right)-O(\delta s_i+s_i^2).
 $$
+
 The critical ratio $\lambda_-^b/u'_b=Hh>1/2$ makes this gain at least a positive multiple of $s_i$. On page $5$ the weak branch gains at order $\delta s_{\rm in}$, since $(hE-jD)(hE+jD)=(d_{\min}+u)/2$ has a simple zero in $e$ at $e_b$ and $\lambda_+\asymp\delta$ on the left. On page $7$ the strong branch gains at order $s_{\rm in}$. The $O(s_{\rm in}^2)$ remainders are smaller than both gains.
 
-For the axial page, the pinned private points $y=j+hJ$, $z=-j+hJ$ allow any unit imaginary $J\perp U_9$. Choose it to maximize the first variation in direction $t=e_2$. The sum of the four moving-center derivatives is $2Hh|e_2\times U_9|>0$. The four independent private tangent derivatives and the mutual derivative relation of Section E.8.1.15.7 make all five derivatives equal to this sum divided by $4+K/j$. The transverse factor is fixed and nonzero, so this page admits a gain of order $s_{\rm in}$ at the same endpoint. The shared cosine tends to $1>u(e_b)$, and private choices on different pages are independent once $W$ is fixed. Consequently $\cos R_9(e)\ge u+c_1\delta^4$ for some $c_1>0$.
+For the axial page, the pinned private points $y=j+hJ$, $z=-j+hJ$ allow any unit imaginary $J\perp U_9$. Choose it to maximize the first variation in direction $t=e_2$. The sum of the four center cosine derivatives with respect to $W$ is $2Hh|e_2\times U_9|>0$, with only $Q,T$ moving. The four independent private tangent derivatives and the mutual derivative relation of Section E.8.1.15.7 make all five derivatives equal to this sum divided by $4+K/j$. The transverse factor is fixed and nonzero, so this page admits a gain of order $s_{\rm in}$ at the same endpoint. The shared cosine tends to $1>u(e_b)$, and private choices on different pages are independent once $W$ is fixed. Consequently $\cos R_9(e)\ge u+c_1\delta^4$ for some $c_1>0$.
 
 The derivative of $\arccos$ has magnitude bounded above and below near the critical height. This yields the matching quartic order for the displayed family. Taking the maximum radius over all physical nine-page books and applying the uniform lower bound above gives
+
 $$
  c_9\delta^4\le r(e)-M_9(e)\le C_2\delta^4
 $$
+
 for all sufficiently small $\delta>0$. Hence the optimized deficit has leading term $a_9\delta^4$ with $a_9>0$. Repeating a page preserves the defect and free radius, so the seven-page bound also excludes quartic decay at every smaller page count. The minimum count for quartic decay is therefore eight or nine. The exact eight-page exponent and the optimized leading coefficients for eight and nine pages remain open.
