@@ -1046,6 +1046,16 @@ $$
 $$
 指定任意正的测量容差后，可选 $m$ 使整段高能区间上的两种读数都相差小于容差，而钟速平方分布仍相距 $2\eta/\pi$。这个精度限制涉及总变差距离，且实验只使用高于固定阈值的穿越钟。
 
+<a id="mirror-arc-return-clock-abel-location"></a>
+
+**[高能穿越](#mirror-arc-free-through-clock-lapse-histogram)只给出钟速分布。从两端各自发射会折返的自由钟，能定位钟速吗？** `MODEL` 在同一静态带上写 $q=N^2$。设 $q(0)=q(L)=1$，在 $x_*$ 处有唯一峰值 $M>1$，左侧导数为正、右侧导数为负。对 $1<e<M$，从左端以能量 $E=\sqrt e$ 发射。钟走到左侧 $q(x_L(e))=e$ 的位置，自由折回同一端点。该端点自身的静止钟读出往返时间 $T_L(e)$。
+
+`ARGUED` 令 $H_L(e)=T_L(e)/(2\sqrt e)$。沿去程的积分给出 $H_L(e)=\int_0^{x_L(e)} [e-q(x)]^{-1/2}\,dx$。对任意 $1<u<M$，再做一次积分就得到有长度单位的位置
+$$
+x_L(u)=\frac1\pi\int_1^u\frac{H_L(e)}{\sqrt{u-e}}\,de .
+$$
+换序后，每个满足 $q(x)<u$ 的位置贡献内积分 $\int_{q(x)}^u [(e-q(x))(u-e)]^{-1/2}\,de=\pi$。从右端发射同样得到从右端至右侧转向点的距离 $L-x_R(u)$。让 $u$ 遍历峰值以下的全部高度，由严格单调性，两侧的钟速剖面都确定。对某个高度 $u$，若已标定的 $H_L$ 在 $(1,u)$ 上的绝对误差至多为 $\delta$，则重建的左侧位置误差至多为 $2\delta\sqrt{u-1}/\pi$，右侧同理。这个界以雷达长度衡量定位误差。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
