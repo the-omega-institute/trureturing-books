@@ -1068,6 +1068,16 @@ $$
 $$
 若各段独立抽取零点，乘积均值为零。依[全谱显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，共用零点的协方差在 $g=5\log2$ 遇到首个正素数折点，右导数减左导数为 $\eta\log2/(10Z\sqrt2)$。检验需要保留每次实验的两段配对记录；只留下两份独立的均值会丢失这项关联。
 
+<a id="mirror-arc-palindrome-clock-order-moment"></a>
+
+**两条路径若连[钟与路程的有向面积](#mirror-arc-clock-spatial-signed-order-area)都相同，还能记录什么？** `MODEL` 取一拍时长为一，使用 $a=(r,q)=(3/5,4/5)$ 与 $b=(4/5,3/5)$。甲依次走四分之一拍 $a$、半拍 $b$、四分之一拍 $a$；乙把 $a,b$ 全部交换。两条路每种速率各用半拍，终点都是 $(X,\Theta)=(7/10,7/10)$。两个速率调度都关于半拍对称，拼接行列式中每项都有一个倒序项，故有向面积均为零。
+
+`ARGUED` 令 $U(t)=5[X(t)-\Theta(t)]$。实验室时间也能由 $t=5[X(t)+\Theta(t)]/7$ 复原。在甲上，$U'$ 在三段分别是 $-1,+1,-1$；乙上的值逐点取反。当场积累一个带时间权的数 $C=\int_0^1 t\,U(t)\,dt$。因为 $U(0)=U(1)=0$，分部积分给出
+$$
+C=-\tfrac12\int_0^1 t^2 U'(t)\,dt.
+$$
+甲的积分结果为 $C=1/32$，乙为 $-1/32$。所以总路程、总固有时、速率出现的时间份额与有向面积全都相同时，一个保留先后权重的沿途读数仍能分出两种调度。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
