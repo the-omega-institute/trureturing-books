@@ -708,6 +708,13 @@ $$
 
 `ARGUED` 按时间次序比较两个地址字 $(1,462,1)$ 与 $(14,33,1)$。它们每个地址的左右卦相同，因此带符号起点 $1$ 全程固定。两个字的地址乘积均为 $462$，六个素数寄存器的累计指数完全相同。第一个字的特征为 $(+,+,+)$，直接共轭得到终点 $-i$。第二个为 $(-,-,+)$，共轭得到 $j$。第一个返回 $[i]$，第二个离开它。在固定字长的一步实验中没有回返，二步回返恰当两个特征异号，而这一条件由地址乘积的特征决定。因此三步是相同总账掩盖不同回返的最短字长。结论比较已选择的地址所实施的旋转。运行按优先级选取首个可整除分式的程序还取决于输入寄存器。
 
+- <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
+- <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
+- <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](#mirror-quarter-hop-finite-aperture)
+- <a id="mirror-reunion-study-coherent-winding"></a> [中点相干振幅与绕数](#mirror-coherent-midpoint-fourier-modes)
+- <a id="mirror-reunion-study-parity-loss"></a> [谱奇偶、模式漏失与有限次观测](#mirror-midpoint-rh-parity-clock)
+- <a id="mirror-reunion-study-prime-responses"></a> [圆周和四个方向上的素数幂信号](#mirror-midpoint-parity-prime-abel)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
