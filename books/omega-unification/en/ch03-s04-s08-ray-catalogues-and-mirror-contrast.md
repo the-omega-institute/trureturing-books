@@ -824,6 +824,21 @@ Choose $e_1,e_2$ orthonormal in a two-level environment and prepare $e_3,e_4$ as
 
 `ARGUED` Here $W$ is half the four-path witness derived earlier. Every mixture of correlated scalar phases therefore obeys $W\ge 3-2\sqrt2$, with equality attainable. With the diagonal normalized and absolute complex error at most $\epsilon$ per overlap, the first squared norm has error contributions of at most $\epsilon,\sqrt2\epsilon,\sqrt2\epsilon$ from the real parts of $G_{12},G_{31},G_{32}$. The second norm uses the other quadrature of $G_{12}$. Its combined error coefficient therefore has modulus $\sqrt2$, as does each of the four remaining overlap coefficients. A reading $\widehat W+5\sqrt2\,\epsilon<3-2\sqrt2$ excludes every scalar phase mixture at this precision. Other noise mechanisms require separate controls. [Derivation of the four-path phase bound](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-four-path-psd-obstruction)
 
+<a id="mirror-native-three-axis-record-tomography"></a>
+
+**Does a return probability of $11/27$ establish that the observer stored a path label at the junction?** `MODEL` At the [equal-clock three-mode junction](#mirror-native-three-axis-coherent-cut), let mode $j$ leave a unit environment record $e_j$ while retaining its label. The three contributions to the return port have positive amplitudes $w=(1,4,4)/9$. Use an inner product linear in its second argument and set $G_{jk}=\langle e_j,e_k\rangle$. Orthogonal records give return probability $11/27$. An alternative preparation takes $e_0=e_1=e$ and $e_2=e^{i\phi}e$, with $\cos\phi=-1/5$. Its return probability is also $|5+4e^{i\phi}|^2/81=11/27$. All three environment states in the latter preparation occupy one ray, and correcting the third-arm phase restores unit return.
+
+`ARGUED` Add calibrated phase plates applying $0,t,3t$ to the three labels, and repeat with the same record preparation. Put $m=(0,1,3)$. The return probability becomes
+
+$$
+P(t)=\left\|\sum_{j=0}^2 w_j e^{im_jt}e_j\right\|^2
+=\frac{11}{27}+2\operatorname{Re}\sum_{j<k}w_jw_kG_{jk}e^{i(m_k-m_j)t}.
+$$
+
+The positive difference frequencies $1,2,3$ each occur once. Set $t_r=2\pi r/7$. Measure the settings $r=1,\ldots,6$ and supply the missing value using $P(0)=7(11/27)-\sum_{r=1}^6P(t_r)$. The discrete Fourier average at frequency $m_k-m_j$, divided by $w_jw_k$, then yields the complex entry $G_{jk}$. If each measured probability has absolute error at most $\eta$, substitution of the missing value gives error coefficients $(e^{-i(m_k-m_j)t_r}-1)/(7w_jw_k)$. Each complex entry therefore has error at most $12\eta/(7w_jw_k)$.
+
+Six preset scalar readings are necessary to identify an arbitrary three-record matrix in this class. Its three off-diagonal complex entries have six real coordinates. All sufficiently small Hermitian zero-diagonal perturbations of the identity remain positive definite correlation matrices. Each setting reads an affine function of these six coordinates. With fewer than six rows, small displacements along the common kernel give distinct record matrices with identical readings.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
