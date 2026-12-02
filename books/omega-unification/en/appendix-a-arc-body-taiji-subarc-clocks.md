@@ -192,6 +192,419 @@ The reductions at five and seven each have eight points. Torsion injection there
 
 A right-joined pair exists on some common integer shell exactly when its Hopf axis is parallel to a rational direction. The orthogonal imaginary parts of the relative steps on a shell are rational, so their cross product supplies this direction. Conversely choose nonzero orthogonal rational vectors $p_i$ in the axis's perpendicular plane, scaled to norms smaller than one. The rational unit factors $(1-\|p_i\|^2+2p_i)/(1+\|p_i\|^2)$ give acute steps with the required axes. Clearing the common denominator of their successive products gives the integer shell.
 
+### A minimal native square at each rational Cayley parameter {#ou-native-rational-cayley-square}
+
+Let $m>n>0$ be coprime integers and $c=(m^2-n^2)/(m^2+n^2)$. On the round $S^3$, an exact equal-overlap right join on an integer shell of squared norm $N$ requires $D^2\mid N$, where $D$ is the reduced denominator of $c$, because the gap-two overlap is $c^2$. A whole native four-leg square realizes this minimum $N=D^2$.
+
+Start with $Q=(m^2,mn,mn,n^2)$ and conjugate by $i,j,i,j$ in order. The two involutions commute and the last step returns to the initial lift. The squared norm is $(m^2+n^2)^2$, every adjacent dot product is $m^4-n^4$, and each diagonal has dot product $(m^2-n^2)^2$. The normalized comparisons are therefore $c$ and $c^2$. The two edge actions and the direct diagonal action are conjugations by $i,j,k$, with two-address words $(30030,462)$, $(30030,2145)$, and $(30030,910)$ in execution order.
+
+If $m,n$ have opposite parity, $D=m^2+n^2$ and this shell is already minimal. If both are odd, $D=(m^2+n^2)/2$. Multiply all four quaternions on the left by $A=(1+i+j-k)/2$ and then divide them by two. These transformed vertices are integral. The numerator of the scalar coordinate is $m^2-2mn+n^2$, divisible by four. Changing between rows of the numerator matrix flips two signs. Changing from the initial to another original vertex also flips an even number of signs. As the original coordinates are all odd, either change preserves divisibility by four. The shell norm is thus reduced to $(m^2+n^2)^2/4=D^2$.
+
+After that transform, the two edge actions use left and right factors $(-k,i)$ and $(i,j)$. The diagonal uses $(j,-k)$. Their two-address words are $(14,546)$, $(462,2002)$, and $(33,6)$, respectively. Every word has integral intermediate vectors because its first gate conjugates by a half-unit and its total action is an integral signed coordinate permutation. Each round leg uses the endpoints of its word. The edge endpoint clock is $-\log c$ and the diagonal endpoint clock is $-\log(c^2)$, exactly the sum of two edge endpoint clocks. The intermediate gate overlaps can be negative. [Registered native gate convention](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates)
+
+Two addresses are minimal for each edge and diagonal in this family. For $x=n/m\in(0,1)$ and initial representative $(1,x,x,x^2)$, compare all 64 single addresses with the three axis conjugations, allowing either output sign. In the four coordinate differences the monic common polynomial divisor is one of $1,x,x-1,x+1,x(x-1),x(x+1)$. For each axis the respective counts are $(52,4,2,2,2,2)$ at positive sign and $(56,0,4,4,0,0)$ at negative sign. None has a root in $(0,1)$. The transformations relating the vertices and the parity classes carry single addresses to single addresses under conjugation, so the exclusion holds throughout the square.
+
+The [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places each nontrivial zero with positive ordinate $\gamma$ at $1/2+i\gamma$. Use the per-leg target clock $T_\gamma=-\log((4\gamma^2-1)/(4\gamma^2+1))$. Take $n=1$ and $m$ the nearest odd integer to $2\gamma$. Then $|m/2-\gamma|\le1/2$, and the square at this rational height uses $N=((m^2+1)/2)^2=4\gamma^4+O(\gamma^3)$. Since $T_\gamma\sim1/(2\gamma^2)$ and its derivative is $O(\gamma^{-3})$, each leg matches the target up to relative error $O(\gamma^{-1})$. The diagonal and two-leg clocks at the selected height agree exactly.
+
+Conversely, take exact right pairs on integer shells with equal overlaps $c'$ and endpoint clocks matching $T_\gamma$ to relative error $o(1)$. Then $1-c'\sim1/(2\gamma^2)$. Its reduced denominator satisfies $D'\ge1/(1-c')$, and its shell requires $N\ge(D')^2$. Thus the leading coefficient four is attainable and minimal for vanishing relative clock error. [Cayley critical-line criterion](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)
+
+### Native right returns across the Cayley interval {#ou-native-cayley-all-slope}
+
+On the specified square preparation put $t=n/m$ and $Q=(1,t,t,t^2)$, with $c=(1-t^2)/(1+t^2)$. Each leg is the short round $S^3$ arc between the endpoints of any finite native word. Its signed endpoint action has bilateral factors $L,R$ among the 24 Hurwitz units, with a possible lift sign absorbed in $L$. The same classification applies to the odd-odd preparation because common left multiplication conjugates the left factor.
+
+For $\ell=2L$ and $r=2R$, the prescribed positive overlap is equivalent to
+
+$$
+P_{\ell,r}(t)=\langle Q,\ell Q\bar r\rangle-4(1-t^4)=0.
+$$
+
+Enumerate the eight signed doubled coordinate units and the sixteen quadruples of signs for each factor. Multiplying by the three coefficient vectors of $Q$ gives 73 distinct integer comparison polynomials from the 576 pairs. The four zero-polynomial pairs yield the two conjugations by $i$ and $j$. For each nonzero polynomial remove its power of $t$ and divide out the coefficient content. The absolute constant and leading coefficient pairs are $(1,1),(1,2),(1,3),(2,1),(3,1),(3,3)$, with counts $252,16,96,16,96,96$. The rational root test leaves $1/3$ and $1/2$ as the only candidate roots in $(0,1)$. Exact substitution in the respective 192 and 16 comparisons excludes both.
+
+At every rational slope an exact right route therefore follows the same square in either orientation. Each vertex has just the two prescribed neighbors, and a right join forces the two-leg overlap $c^2<1$, excluding a return along the incoming edge. Every cyclic return has a multiple of four legs with positive lifted closing sign. The two orientations have the same indexed Gram matrix and clock. Their tangent-frame transports are inverse. For $M$ repeated squares with $M\alpha^2\to\tau\in(0,\pi)$ and $\alpha=2\arctan t\to0$, the two frame rotations tend to opposite signed angles $\tau$ about the limiting axis, using the single-square angle $4\arcsin(\sin^2(\alpha/2))$. Pairing each transported spin lift with the identity in the AXIOM-Ω scalar kernel gives the same value for inverse lifts, since their scalar parts coincide. An ordered transverse frame comparison detects the difference. The [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies the critical-line real part $1/2$ of the given zero. For its positive ordinate $\gamma$, this applies to the preparations $t=1/m$ with $m$ nearest odd to $2\gamma$.
+
+Now extend the preparation $Q(t)$ to every real $0<t<1$. Exact factorization and root counts give 23 irrational slopes with extra neighbors. For each irreducible factor $f$ with a root in $(0,1)$, take the two ordinary neighbors and all extra images $W=\ell Q\bar r$ with $f\mid P_{\ell,r}$. An unordered pair is a right join exactly when $f$ divides $\langle W_1,W_2\rangle-16(1-t^2)^2$. Only five factors permit off-square right joins. Four are
+
+$$
+3t^4+2t^3+2t^2-2t-1,\quad
+3t^4+2t^3-2t^2+2t-1,\quad
+3t^4-2t^3+2t^2+2t-1,\quad
+t^4+2t^3+2t^2+2t-3.
+$$
+
+For each quartic the divisibility test gives exactly one additional pair, both of whose actions have inverses outside all right pairs. Distinct image polynomials stay distinct at a degree-four root since their coordinate degrees are at most two. Transporting the pairs by bilateral actions consequently shows that the additional two-leg join has no right extension at either end.
+
+The remaining factor is $t^2+2t-1$, giving $t=\sqrt2-1$ and $\alpha=\pi/4$. The addresses $(1,3)$ in execution order realize $Gx=ix\bar R$ with $R=(1+i+j+k)/2$, so $G^6=-I$. At this root the first two image vectors are $(t,1,t,-1+2t)$ and $(0,2t,1-t,1-t)$. Their dot products with $Q$ are $12t-4$ and $4-8t$, respectively, with $\|Q\|^2=8-16t$. Hence the normalized adjacent and gap-two overlaps are $1/\sqrt2$ and $1/2$ all along the six-leg antipodal route, including the closing seam. To check the shortest cyclic returns using off-square edges, form the directed edge states from actual image residues modulo $t^2+2t-1$. Transport the allowed local pairs to every vertex by the bilateral actions. From each off-square starting edge, the shortest return to the same edge takes four transitions, while the shortest return to its simultaneous negative takes six. [Exact polynomial and graph replay](../replay/native-cayley-all-slope.py)
+
+### The horizontal diagonal and the clock defect on the minimum shell {#ou-native-cayley-horizontal-clock}
+
+Put $s=2mn/(m^2+n^2)$, so $c^2+s^2=1$, and write $\alpha=\arccos c$. The four relative quaternions in the square's body frame are $c-sj$, $c-cs\,i+s^2k$, $c+sj$ and $c+cs\,i+s^2k$. Their vectors span the imaginary space. The odd-odd left multiplication cancels from each relative quaternion. For a fixed unit Hopf axis with coordinates $(X,Y,Z)$, the maximum of the four absolute vertical components of the unit leg directions is $\max(|Y|,c|X|+s|Z|)$. Its minimum is $a/\sqrt{1+a^2}$ for $a=\min(c,s)$, by balancing $|Y|$ with $a\sqrt{1-Y^2}$ and placing $(X,Z)$ on the corresponding coordinate. Among registered coordinate axes the minimum is $a$.
+
+The first two legs are horizontal for the Hopf axis $K=-s i-c k$, the cross product of their unit body directions $-j$ and $-ci+sk$. Their relative product has scalar part $c^2$ and $K$-component $s^2$. Consequently the original round diagonal has endpoint clock $-2\log c$. The unique acute horizontal arc reaching the same Hopf base endpoint has overlap $R=\sqrt{c^4+s^4}$. Right multiplication by $\exp(-K\varphi)$ with $\varphi=\arctan(\tan^2\alpha)$ removes the vertical component and gives scalar part $R$. This changes the signed spinor endpoint within the same fibre.
+
+The horizontal endpoint clock is shorter by
+
+$$
+\Delta=\log(R/c^2)=-\log\cos\varphi
+       =\tfrac12\log(1+\tan^4\alpha).
+$$
+
+The replacement has a rational homogeneous direction because multiplying its normalized endpoint by $R$ clears the only irrational denominator. Its overlap cannot occur on the original rational common shell. If $R$ were rational, clearing denominators would express the sum of two nonzero integer fourth powers as a square. In a primitive such equation one of the two bases is even by reduction modulo 16. Parametrize the resulting primitive right triangle as $a^2=u^2-v^2$, $b^2=2uv$ and $d=u^2+v^2$, with $b$ even and $u,v$ coprime. Then $u=r^2$, $v=2h^2$. A second primitive triangle has legs $a,2h^2$ and hypotenuse $r^2$, giving $h^2=xy$ and $r^2=x^2+y^2$ with $x,y$ coprime. Both $x$ and $y$ are squares and $r<d$, giving a smaller positive solution by descent.
+
+The [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places a given nontrivial zero with positive ordinate $\gamma$ at $1/2+i\gamma$. For its Cayley calibration take $n=1$ and $m$ nearest odd to $2\gamma$. Then $\alpha\sim\gamma^{-1}$ and the minimum squared shell norm obeys $N\sim4\gamma^4$. The correction angle is $\varphi\sim\gamma^{-2}$, with $\sqrt N\,\varphi\to2$, and the overlap-clock deficit satisfies $N\Delta\to2$. For arcs traveling at constant angular speed $v$, the broken route exceeds the original round diagonal in time by $(2-\sqrt2)\alpha/v+O(\alpha^3)$ for fixed $v$. The horizontal adjustment of that diagonal changes its angle by $\arccos(c^2)-\arccos R\sim\alpha^3/(2\sqrt2)$, obtained by the mean value theorem for cosine and $R-c^2\sim\alpha^4/2$. The planar constant-speed S-arc has equal lengths $\pi r+\pi s=\pi(r+s)$ for its prescribed semicircles. Each clock relation refers to its own path and metric. [Planar S-arc calibration](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
+
+### Six horizontal legs and three projected replacements {#ou-native-cayley-horizontal-antipode}
+
+At $t=\sqrt2-1$, take the unit normalization $q_0$ of $(1,t,t,1-2t)$ and fix the registered Hopf axis $k$. Set $c=1/\sqrt2$, $A=c(1-j)$ and $B=c(1-i)$. The right multipliers $A,B$ give horizontal legs of angle $\pi/4$ with perpendicular incident directions. Three repetitions of this ordered pair give an antipodal route, since $AB=(1-i-j-k)/2$ has scalar part $1/2$ and $(AB)^3=-1$. Its six endpoint maps use the ordered address words $(1,33),(1,429),(1,429),(1,39),(7,33),(7,33)$. These identities can be checked in $\mathbb Q[t]/(t^2+2t-1)$ by multiplying each signed endpoint by its word.
+
+With $Z=c(1+k)$, the identity $ABZ=B$ gives a horizontal direct replacement of the first right pair. To lift the projected replacement at every paired endpoint, put $q_{2r}=q_0(AB)^r$ and $p_r=q_{2r} Z^r$ for $r=0,1,2,3$. Then $p_r k\bar p_r=q_{2r}k\bar q_{2r}$ and the shorter route has body factors
+
+$$
+\bar p_r p_{r+1}=Z^{-r} B Z^r.
+$$
+
+They all have overlap $c$ and lie in the horizontal plane. Consecutive body directions differ by the quarter-turn induced by $Z$, yielding right joins at both interior vertices of the three-arc route. The registered words $(1,231),(1,231),(1,21)$ implement the three signed endpoint maps. This gives equality of the four projected samples and a common closed Hopf base endpoint.
+
+The six-leg endpoint is $-q_0$ and the three-arc endpoint is $p_3=q_0 Z^{-1}$. Their horizontal lifts therefore register distinct fibre phases, $\pi$ and $-\pi/4$. The signed AXIOM-Ω scores of the two final lifts against the starting lift $q_0$ are $0$ and $(1+1/\sqrt2)/2$, respectively. The corresponding relative spinors are $\bar q_0q_6=-1$ and $\bar q_0p_3=Z^{-1}$. The total endpoint overlap clocks are $3\log 2$ and $(3/2)\log 2$, while round travel at fixed angular speed $v$ takes $3\pi/(2v)$ and $3\pi/(4v)$. The comparison identifies the selected projected vertices of the paths. The lengths, the lift phases and the intervening arcs carry additional data.
+
+### The sharp clock margin near a short native edge {#ou-native-cayley-short-margin}
+
+Fix the Cayley preparation $q=(1,t,t,t^2)/(1+t^2)$ with $0<t\le1/6$ and its square overlap $c=(1-t^2)/(1+t^2)$. Among the other signed native endpoints of $q$, the closest overlap to $c$ has value $c+d(t)$, where
+
+$$
+d(t)=\frac{t^2(1-t)^2}{(1+t^2)^2}.
+$$
+
+For a signed bilateral action $G$ moving $1$, the spherical displacement of $1$ is at least $\pi/3$. The distance $\rho$ from $q$ to $1$ satisfies $\tan\rho=t\sqrt{2+t^2}<1/4$, hence $d_{S^3}(q,Gq)>\pi/3-1/2>1/2$. Its overlap is less than $9/10$, leaving a larger gap because $c\ge35/37$ and $d(t)\le1/36$.
+
+Every action fixing $1$ is Hurwitz conjugation. For the imaginary coordinates $(t,t,t^2)$, the four diagonal rotations give dot products $2t^2+t^4,-t^4,-t^4,-2t^2+t^4$. The signed cyclic permutations give $t^2+2t^3,t^2-2t^3$ or $-t^2$. The square uses the value $-t^4$. The nearest different imaginary dot product is $t^2-2t^3$, attained by the rotation $(t,t,t^2)\mapsto(t,-t^2,-t)$, and normalization gives the displayed margin. Bilateral isometries carry the calculation to the other square vertices and to the odd-odd preparation.
+
+For positive overlaps the nearest different endpoint clock is shorter than $-\log c$ by $d_{\log}=\log(1+d/c)$. The clock distance on the lower-overlap side is at least $-\log(1-d/c)>d_{\log}$. At a fixed preparation, an additive readout error below half the respective overlap or clock margin distinguishes the square-neighbor class from the remaining endpoints. Equality admits an ambiguous midpoint. The two square neighbors have the same scalar readout.
+
+The [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies the critical-line real part $1/2$ of the given nontrivial zero with positive ordinate $\gamma$. Take $t=1/m$ with $m$ nearest odd to $2\gamma$. Then $d\sim d_{\log}\sim1/(4\gamma^2)$, and the discrepancy between $-\log c$ and the target clock is $O(\gamma^{-3})$. It consumes an $O(\gamma^{-1})$ fraction of the half-margin. The exact prepared clock is asymptotic to $2t^2$, so the relative half-margin tends to $1/4$.
+
+### The projected comparison of a right pair and its second arc {#ou-native-one-versus-two-projection-angle}
+
+Let $U,V$ be perpendicular unit imaginary quaternions, put $K=UV$, and use the corresponding Hopf projection $\pi_K(q)=qK\bar q$. For acute $\alpha,\beta$, set $A=\cos\alpha+U\sin\alpha$ and $B=\cos\beta+V\sin\beta$. The legs $q,qA,qAB$ are horizontal and right at their join. Compare their endpoint with that of the single arc $q,qB$, which uses the second body direction at the same initial point.
+
+The relative spinor of the final lifts and the chord between their base projections are
+
+$$
+\begin{aligned}
+\overline{qB}\,qAB
+  &=B^{-1}AB=\cos\alpha+\sin\alpha\big(U\cos(2\beta)+K\sin(2\beta)\big),\\
+\big\|\pi_K(qAB)-\pi_K(qB)\big\|&=2\sin\alpha\,|\cos(2\beta)|.
+\end{aligned}
+$$
+
+The chord formula follows from $\|R K\bar R-K\|=\|R K-K R\|$ for a relative unit spinor $R$. The commutator has norm twice the component of $\operatorname{Im}R$ perpendicular to $K$.
+
+The endpoints project together exactly at $\beta=\pi/4$. The relative phase is then $\alpha$ in the oriented $K$ fibre and the signed AXIOM-Ω comparison of the two final lifts is $(1+\cos\alpha)/2$. The two-leg overlap clock exceeds the one-arc clock by $-\log\cos\alpha$, and at common fixed angular speed $v$ the travel-time difference is $\alpha/v$. The quadratic native construction supplies the case $\alpha=\beta=\pi/4$ with explicit endpoint words.
+
+If the projected chord is bounded by $\epsilon$ and $\alpha$ is known, the sharp upper bound on $|\beta-\pi/4|$ is $\frac12\arcsin(\min\{1,\epsilon/(2\sin\alpha)\})$, interpreted as a supremum if it equals $\pi/4$. The chord near $\beta=\pi/4+h$ is $4\sin\alpha\,|h|+O(\sin\alpha\,|h|^3)$. For two given nontrivial zeros the [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies the critical-line real part $1/2$. At high positive ordinates $\gamma_1,\gamma_2$, the Cayley angles $\alpha\sim1/\gamma_1,\ \beta\sim1/\gamma_2$ give a chord asymptotic to $2/\gamma_1$ as both heights tend to infinity.
+
+### Whole-route separation of a horizontal right pair {#ou-hopf-horizontal-right-full-route}
+
+Take two horizontal geodesic legs on the round unit $S^3$ with acute angles $\alpha,\beta$ and a right join in one fixed Hopf projection. Compare their projected route with the shortest base arc joining the same projected endpoints. Use the base sphere of radius $1/2$, so a projected horizontal arc preserves length. Set $a=2\alpha$, $b=2\beta$, and $d=\arccos(\cos a\cos b)$. The Hausdorff distance of the images and the continuous oriented Fréchet distance allowing nondecreasing reparametrizations both equal
+
+$$
+\Delta(a,b)=\frac12
+\begin{cases}
+ \arcsin(\sin a\sin b/\sin d),&a,b\leq\pi/2,\\
+ \arcsin(\sin b/\sin d),&a>\pi/2,\ b\leq\pi/2,\\
+ \arcsin(\sin a/\sin d),&b>\pi/2,\ a\leq\pi/2,\\
+ \min(a,b),&a,b>\pi/2.
+\end{cases}
+$$
+
+Write $P,Q,R$ for the projected start, join and finish in unit-sphere coordinates. The horizontal legs project to short great-circle arcs and their join remains right. Thus the three pairwise overlaps are $\cos a,\cos b,\cos a\cos b$, with $P\cdot R=\cos d$. Set $P=(1,0,0)$ and $R=(\cos d,\sin d,0)$. With suitable orientation of the third axis, a point on the first arc at angle $u$ from $P$ is
+
+$$
+X(u)=\left(\cos u,\frac{\cos b\sin a}{\sin d}\sin u,
+                 \frac{\sin b}{\sin d}\sin u\right),\qquad
+X(u)\cdot R=\cos b\cos(a-u).
+$$
+
+When both $a,b<\pi/2$, the planar projection of $Q$ has argument strictly between $0$ and $d$. Its dot products with the forward tangents from $P$ and $R$ toward the other endpoint are $\cos b\sin^2 a/\sin d$ and $\cos a\sin^2 b/\sin d$. The arguments of planar projections increase along both legs by the positive-coefficient great-circle interpolation. Matching their arguments along the direct arc realizes each nearest point. The third coordinate is largest at the join, where the unit-sphere distance to the direct arc is $\arcsin(X_3(a))$.
+
+If $a>\pi/2>b$, the planar arguments increase along the first leg past $d$ and the nearest direct point then stays at $R$. The argument reaches $d>\pi/2$ after $u=\pi/2$, where the third coordinate first reaches its maximum. Once the nearest point is $R$, distance decreases by the formula for $X\cdot R$. The same point stays nearest throughout the second leg. Reversal gives the other mixed case. These monotone nearest-point couplings attain the directed Hausdorff lower bound on Fréchet distance.
+
+If both legs are obtuse, $d<\pi/2$. Along the first leg the planar second coordinate is nonpositive. A dot product $x\cos v+y\sin v$ with $y\le0,\ 0\le v\le d$ has its maximum at an endpoint, since the function is decreasing for $x\ge0$ and convex for $x<0$. The overlaps to both endpoints decrease toward $Q$, so the largest distance to the direct segment occurs at $Q$ and equals $\min(a,b)$ in angular units. When $a\le b$, hold the direct curve at $P$ through the broken route, then traverse the direct arc while the broken route waits at $R$. The angle from $P$ is at most $a$ throughout the first leg, and also on the second leg because there $P\cdot Y(v)=\cos a\cos v$ with $v$ measured from $Q$. The direct sweep costs at most $d<a$. Reversal covers $b\le a$. The boundary formulas follow by continuity of the shorter arcs and both distances. At $b=\pi/2$, the first leg has overlaps $\cos u\cos v$ with points at angle $v$ on the direct quarter arc. If $a<\pi/2$, hold the direct curve at $P$ along the first leg and match the planar arguments on the second. If $a\ge\pi/2$, pause the first leg at $u=\pi/2$ while the direct curve sweeps from $P$ to $R$. The first leg is at a pole of the direct plane during the sweep, and the remaining broken route can be matched to $R$. Reversal treats $a=\pi/2$.
+
+For $a,b\le\pi/2$, both curves can start at the same speed and the direct curve then waits at $R$. Put $B=\cos b\sin a/\sin d$ and $H=\sin a\sin b/\sin d$. The largest simultaneous distance, attained at the join, is
+
+$$
+ \Delta_{\rm speed}=\arcsin\!\left(\frac{H}{\sqrt{2(1+B)}}\right).
+$$
+
+The point moving on the direct arc has angle $u$ while the first leg is traversed, so its overlap with $X(u)$ is $\cos^2u+B\sin^2u$. On the second leg, measuring angle $r$ backward from $R$, the direct curve's remaining angle is $r-\lambda$ while it is still moving, where $\lambda=a+b-d$. The overlap is a positive linear combination of $\cos\lambda$ and $\cos(2r-\lambda)$, hence increases as $r$ decreases from $b$. After the direct curve stops the distance decreases to zero. The arrival time difference at common speed $v$ is $\lambda/(2v)$.
+
+If both curves instead use their own constant speeds with a common arrival time, the largest distance is still at the join. Indeed for $k=d/(a+b)$ on the first leg the overlap is the sum of $(1+B)\cos((1-k)u)/2$ and $(1-B)\cos((1+k)u)/2$. Both decrease, and reversing the second leg gives its largest distance at the join. With $\tau=a/(a+b)$ the distance there is $\frac12\arccos(\cos a\cos(d\tau)+B\sin a\sin(d\tau))$.
+
+As $\alpha,\beta$ shrink, $\Delta(2\alpha,2\beta)$ is asymptotic to $\alpha\beta/\sqrt{\alpha^2+\beta^2}$, uniformly in the ratio of the angles. The synchronized-arrival distance is asymptotic to $\sqrt2\,\alpha\beta/(\alpha+\beta)$ by great-circle interpolation between the unit vectors $(\sin a,0,\cos a)$ and $(0,\sin b,\cos b)$ around $Q=(0,0,1)$. Both transverse coordinates of the interpolated point are asymptotic to $ab/(a+b)$. Half the arcsine of their Euclidean norm gives the exact synchronized-arrival distance, including when a small dot-product difference would be lost in floating-point arithmetic. With the frozen RH input and Cayley angles at two growing positive ordinates, the respective leading distances are $1/\sqrt{\gamma_1^2+\gamma_2^2}$ and $\sqrt2/(\gamma_1+\gamma_2)$. At comparable heights the whole-route distance therefore has inverse-height order, the signed fibre phase has inverse-square order, and the overlap-clock difference has inverse-fourth order. Each pair in the quadratic horizontal six-leg example gives an octant triangle with exact whole-route distance $\pi/4$.
+
+### Same-clock route separation and the native endpoint error {#ou-hopf-compensated-route-native-gap}
+
+For two positive acute horizontal leg angles $\alpha_1,\alpha_2$, put $c_h=\cos\alpha_h$, $s_h=\sin\alpha_h$, $C=c_1c_2$, $S=s_1s_2$ and $u=S/C$. The forward tangent cosine $u/2$ gives the same projected endpoint and additive overlap clock as the acute horizontal direct arc. For $u\le2$ the magnitude of the fibre phase from the direct lift to the broken-route lift is $2\arcsin(u/2)$, since the normalized real and vertical parts of the broken route's relative spinor are $1-u^2/2$ and $\pm u\sqrt{1-u^2/4}$.
+
+For $0<\alpha_1,\alpha_2\le\pi/4$, the broken and direct projected routes have equal Hausdorff and oriented continuous Fréchet distances on the Hopf base of radius $1/2$. Their common value is
+
+$$
+\Delta_C=\frac12\arcsin\!\left(\frac{2S\sqrt{1-S^2/(4C^2)}}{\sqrt{1-C^2}}\right).
+$$
+
+Indeed the unit-sphere legs have angles $a=2\alpha_1,\ b=2\alpha_2$, and the shorter direct arc has angle $d=2\arccos C$. Write $m=\cos d=\cos a\cos b-(u/2)\sin a\sin b$. The projected join's two tangent components toward the opposite endpoints are $(\cos b-m\cos a)/\sin d$ and $(\cos a-m\cos b)/\sin d$, both positive unless $a=b=\pi/2$. Thus the join has a nearest interior point on the direct arc. Planar arguments progress monotonically along both legs by positive-coefficient great-circle interpolation. The perpendicular height is largest at the join and equals $\sin a\sin b\sqrt{1-u^2/4}/\sin d$. The nearest-point coupling attains the associated angular distance, and substitution gives the formula. At $a=b=\pi/2$ the join is a pole of the direct plane, so holding the join while sweeping the direct arc attains $\pi/4$.
+
+For the exact right turn with the same two leg angles, let $\Delta_R$ denote its analogous whole-route distance. Write $p=C^2,\ y=S^2$. The squared ratio of join heights is
+
+$$
+\frac{\sin^2(2\Delta_C)}{\sin^2(2\Delta_R)}
+ =\left(1-\frac{y}{4p}\right)\frac{(p+y)(1-p-y)}{p(1-p)}.
+$$
+
+For $p\ge1/2$ this is less than one by monotonicity of $x(1-x)$. If $1/4\le p\le1/2$, then $y\ge1/2-p$ because the sum of the two squared leg cosines with fixed product $p$ is at most $1/2+2p$. The ratio minus one has the sign of $p(3-7p)-(2p+1)y+y^2$, which decreases for $0\le y\le1/4$ and equals $-4(p-1/4)^2$ at $y=1/2-p$. Hence $\Delta_C<\Delta_R$ except at two quarter circles. The deficit $\Delta_R-\Delta_C$ is asymptotic to $\alpha_1^3\alpha_2^3/[2(\alpha_1^2+\alpha_2^2)^{3/2}]$ uniformly as both angles shrink. This follows from $1-\sin^2(2\Delta_C)/\sin^2(2\Delta_R)\sim y/(1-p)$. Under the frozen RH input with both Cayley ordinates tending to infinity the deficit is asymptotic to $1/[2(\gamma_1^2+\gamma_2^2)^{3/2}]$, and $\Delta_C$ itself is asymptotic to $1/\sqrt{\gamma_1^2+\gamma_2^2}$.
+
+Fix now the first body factor $A=c+s i$ with $(c,s)=(15/17,8/17)$ and axis $k$. Write $(v,w)=(\cos\alpha_2,\sin\alpha_2)$, $u=sw/(cv)$ and $n=\pm\sqrt{1-u^2/4}$. The second factor is $v+w((u/2)i+n j)$. Removing the signed fibre phase from the broken endpoint factor $W$ gives the direct factor
+
+$$
+T=cv+\left(sv-\frac{s w^2}{2c^2v}\right)i+\frac{w n}{c}j.
+$$
+
+For native words of the 64 bilateral gates, fitting a target relative factor $B$ at start $q$ forces $\bar qLq=BR$ for Hurwitz units $L,R$. Thus the real part of $BR$ must lie in $\{0,\pm1/2,\pm1\}$. The eight coordinate and sixteen half-integral units leave only $R=\pm j,\pm k$ for $A$, with minimum forbidden gap $1/34$. For the rational witness $(v,w,n)=(20/29,21/29,24/25)$ they leave only $R=\pm k$ for $T$. The same is true for $0<w\le1/100$, since $\|T-A\|<(11/5)w$, and $Tj$ has nonzero real part of magnitude $w|n|/c<1/2$. The target pure-axis dot products $(Aj)\cdot(Tk)$ and $(Ak)\cdot(Tk)$ are $s w^2/(2cv)$ and $v-s^2w^2/(2c^2v)$, strictly between zero and one in these cases. Actual left factors are pure coordinate units. Simultaneous conjugation of two such units can only give dot product in $\{0,\pm1\}$. Thus the first and direct targets cannot share an exact native start.
+
+For $0<w\le1/100$, the sharp maximum chord error for fitting the first and direct signed endpoints at a free common start is
+
+$$
+E(w)=2\sin\!\left(\tfrac14\arcsin\frac{s w^2}{2cv}\right).
+$$
+
+At this error the same real-part restrictions apply, since it is below $w^2$. The spherical triangle inequality bounds the maximum angular correction below by half the difference from the closest allowed angle. This is attainable by moving the targets symmetrically in their great circle. The $j,k$ choice must correct its angle by $\arcsin(s w^2/(2cv))<2w^2/3$ to make it right. The $k,k$ choice must correct its near-zero angle by more than $w/2$, as the $i$-component of $Tk$ has magnitude $w|n|/c>w/2$ and that of $Ak$ is zero. The two adjusted orthogonal axes are a simultaneous conjugate of $j,k$. The registered address words $(1,65)$ and $(1,14)$ realize these two conjugations.
+
+When the signed broken-route endpoint $W$ is also included, the sharp maximum chord error is
+
+$$
+E_{\rm all}(w)=2\sin\!\left(\tfrac12\arcsin(s w|n|)\right).
+$$
+
+In fact right factors outside $\{\pm j,\pm k\}$ are excluded at error at most $w$ by $\|W-A\|\le\sqrt2\,w$ and the $1/34$ gap. The scalar magnitudes of $Wj,Wk$ are $cw|n|,sw|n|$. Their nearest points on the pure unit sphere are obtained by normalizing the imaginary part, with the better choice $k$. To attain the bound simultaneously set $Z=swn$, $N=\sqrt{1-Z^2}$ and $V=\operatorname{Im}(Wk)/N$. Use this pure axis for the $k$ conjugation and hence fit both $T$ and $W$ at the same point. Since $Wk=Tk\cos\phi-T\sin\phi$ with signed phase $\phi$, the sine of the acute correction angle for $Tk$ is $\sqrt{1-C^2}|\sin\phi|/N\le|Z|$. For the $j$ conjugation take the normalized projection of $Aj$ onto $V^\perp$. Its angle correction is $\arcsin(wu/(2N))\le\arcsin|Z|$, because $(Aj)\cdot V=-wu/(2N)$. The resulting left axes are orthonormal and use one start. The fitted first and broken endpoints differ because the former relative factor times $j$ is pure and the latter relative factor has nonzero $j$ component. The first-to-second word is $(1,65,1,14)$.
+
+For the fixed first leg and conditional second height $\gamma\to\infty$, $E(w)\sim 2/(15\gamma^2)$, and $E_{\rm all}(w)\sim 8/(17\gamma)$. These optimizations fit the prescribed signed endpoints in the bilateral orbit with a free start. The geometric log clock and whole-route comparisons use the prescribed horizontal arcs. Requiring all three fitted outputs to be distinct gives the positive lower bound $1/34-(11/5)w$. All targets are within $(11/5)w$ of $A$, so below that tolerance the scalar gap allows only the two right axes $j,k$, with pure axial left factors. Two of the three outputs then use the same right axis. Their chord distance is at most $1/17$, while distinct outputs using that axis are at distance at least $\sqrt2$.
+
+### Native endpoint error for an arbitrary fixed first angle {#ou-hopf-compensated-all-first-angles}
+
+Let $A=c+s i$ with $c,s>0$ and $c^2+s^2=1$. Use $v=\sqrt{1-w^2}$, $C=cv$, $u=sw/C$ and $n=\pm\sqrt{1-u^2/4}$ for the compensated second leg. Its broken endpoint factor is $W=A(v+w((u/2)i+n j))$. The horizontal direct factor is $T=W\exp(-k\phi)$, where $\cos\phi=1-u^2/2$ and $\sin\phi=un$. Fit the three signed endpoints by native words from a freely chosen common unit start. Require the fitted first endpoint and fitted broken endpoint to differ. All formulas below hold for sufficiently small positive $w$ at each fixed first angle.
+
+If $c>s$, the sharp maximum chord error is $2\sin(\arcsin(sw|n|)/2)$. If $c\le s$, it is the smaller of
+
+$$
+2\sin\!\left(\tfrac14\arccos(v\cos\phi)\right),
+\qquad
+2\sin\!\left(\tfrac12\arctan\frac{\tan(|\phi|/2)}{\sqrt{1-C^2}}\right).
+$$
+
+The latter two have leading coefficient $1/(2c)$ times $w$. At fixed $c\le s$, the first expression minimizes for $c^2\le\sqrt5-2$, the second for $c^2>\sqrt5-2$.
+
+Each native endpoint at tolerance $O(w)$ requires a compatible left real part for $AR$ in the limit. The axial right units give $0,\pm c,\pm s$, and the half-integral units give $(\pm c\pm s)/2$. Aside from $c=1/2$, $s=1/2$ and $c=s$, only right axes $j,k$ are compatible, with pure coordinate left factors. The real part for $Tj$ is of magnitude $w|n|/c\sim w/c$, above the attainable coefficients in the formulas. Thus $T$ uses $k$ in the optimum. Two targets assigned the same right axis must share one fitted endpoint at errors $O(w)$, since all targets tend to $A$ and distinct pure left units are separated. Distinct fitted first and broken endpoints then leave two assignments.
+
+When $W$ uses $j$, the two targets $Ak,Tk$ share a pure approximant. Their angle is $D=\arccos(v\cos\phi)$ and the minimizing point is their midpoint. Fitting $Wj$ requires the nearest pure unit perpendicular to this midpoint. The adjustment from its own normalized imaginary part is $O(w^2)$, since $Wj\cdot Tk=0$ and $Wj\cdot Ak=wu/2$. Its total chord error is asymptotic to $cw$. For $c<s$, this falls strictly below $w/(2c)$, so the midpoint gives the three-endpoint optimum for this assignment. For $c>s$, the same $cw$ lower bound exceeds the attainable error asymptotic to $sw$ in the other assignment.
+
+When $W$ uses $k$, the $Tk,Wk$ targets share a pure approximant. With $N=\sqrt{1-s^2w^2n^2}$, the angle $D'$ from $Tk$ to the normalized imaginary part of $Wk$ satisfies $N\cos D'=\cos\phi$ and $N\sin D'=\sqrt{1-C^2}|\sin\phi|$. Projecting a candidate onto their plane and normalizing permits the search on the shorter sector. At angle $x$ from $Tk$ the overlaps are $\cos x$ and $N\cos(D'-x)$. If $C^2(1+\cos\phi)\ge1$, their smaller overlap is largest at $x=D'$. Otherwise it is largest where the overlaps agree, at $\tan x=\tan(|\phi|/2)/\sqrt{1-C^2}$. The former condition holds for $c>s$ at sufficiently small $w$, and the latter for $c\le s$. The $Aj$ target can be fitted to the perpendicular pure axis with $O(w^2)$ error because its dots with both sector boundaries are $O(w^2)$. Each pair of fitted pure axes comes from one conjugation of $j,k$. In both assignments one of the fitted first and broken factors has zero $j$ coordinate and the other has a nonzero $j$ coordinate, giving distinct vertices.
+
+Writing $p=c^2$, comparison of the two squared angular tangents in the $c\le s$ case gives the sign of
+
+$$
+F(v)=4[(1+p)v^2-(1-p)]
+ -[(1+3p)v^2-(1-p)]\,[(1+p)v^2+(1-p)v].
+$$
+
+Here $F(1)=0$, $F'(1)=-4(p^2+4p-1)$ and $F''(1)=-8-52p-20p^2$. Since $v<1$ approaches one, the first angular error is smaller at $p=\sqrt5-2$ as well as below it.
+
+At $c=1/2$ or $s=1/2$, the extra right axis is $1$ or $i$, respectively. Its transformed target direction has imaginary axis $i$ and the corresponding left direction is a cube diagonal. This cannot be fitted simultaneously with a pure coordinate left direction at errors tending to zero. Their target direction dot product would tend to zero, whereas the left direction dot has magnitude $1/\sqrt3$. Assigning every target to the extra axis would identify the first and broken fits. Thus the previous formulas extend to these angles.
+
+At $c=s$, the eight additional allowed half-integral right units satisfy $R_0=R_i$. Together with $j,k$ they yield six pure face-diagonal lines for $AR$, with orthogonal pairs only within one coordinate plane. The first and broken fits require an orthogonal pair, and there is no orthogonal triple. In coordinates $X\bar A$ the first-order target vectors at positive sign of $n$ are $0,k,j+k$ for $A,W,T$. A common infinitesimal rotation $\omega$ changes each fitted factor along a line $P$ by $\omega-(\omega\cdot P)P$. Hence the two fitted derivatives share the same normal coordinate $z$ of their plane. In the $ij$ plane, the $A,T$ targets alone give scaled error at least $\max(|z|,\sqrt{1/2+(z-1)^2})$, whose minimum is $3/4$. In the $ik$ plane, the $W,T$ targets give $\max(\sqrt{1/2+z^2},\sqrt{1/2+(z-1)^2})$ with minimum $\sqrt3/2$. Reversing the sign of $n$ reverses the target derivatives and the normal coordinate. The $jk$ assignment from the second expression attains the strictly smaller leading coefficient $1/\sqrt2$. The polynomial comparison at $p=1/2$ excludes the first $jk$ assignment. This gives the stated exact optimum for small $w$ at the equal first sine and cosine.
+
+With only the first and direct targets, the sharp signed chord error at every fixed acute first angle is $2\sin(\arcsin(sw^2/(2cv))/4)$ for sufficiently small $w$. The $j,k$ correction achieves order $w^2$. At this precision $T$ must use $k$. The ordinary $Tj$ assignment and the extra face-diagonal factors at $c=s$ have real-part gaps of order $w$. In the cube-diagonal exceptions mixed assignments are already excluded, while a shared extra axis would identify the outputs and cost order $w$. For $T$ using $k$, the only different compatible first axis at this precision is $j$, including at $c=s$, since the only distinct face diagonal orthogonal to $Ak$ is $Aj$. Bringing the two pure directions to perpendicularity divides their angular mismatch $\arcsin(sw^2/(2cv))$ equally. Under the conditional Cayley calibration of the second leg, the two-target optimum is asymptotic to $s/(4c\gamma^2)$, while the three-target optimum has inverse-height order.
+
+### Sharp Hopf projection error of the compensated native fit {#ou-hopf-compensated-projected-optimum}
+
+Use the fixed signed first factor $A=c+s i$ with $(c,s)=(15/17,8/17)$ and the same-clock compensated second leg. As above, $w=\sin\alpha_2$, $v=\cos\alpha_2$, $C=cv$, $u=sw/C$, and $n=\pm\sqrt{1-u^2/4}$. The horizontal direct factor $T$ and broken factor $W=T\exp(k\phi)$ have the same Hopf point, where $\cos\phi=1-u^2/2$ and $\sin\phi=un$. On the radius-$1/2$ Hopf base, the smallest maximum distance between the two prescribed projected endpoints and the corresponding native word outputs, with free common start, satisfies
+
+$$
+\varepsilon_{\rm proj}
+=\frac{2}{15}w^2-\frac{54721}{432000}w^4+O(w^6).
+$$
+
+The projection is measured on the whole orbit of the 64 registered bilateral gates. For $w$ sufficiently small, the winning actions can be taken as the conjugations by $j,k$.
+
+For unit spinors $X,Y$, their Hopf distance is $\arcsin\|\operatorname{Im}(\bar X Y)_{\perp k}\|$. Indeed the chord between the two unit-direction vectors is twice this transverse norm, and the base has radius $1/2$. In the signed-optimal two-endpoint construction let $P=Aj$, $Q=Tk$, $D=P\cdot Q=sw^2/(2cv)$ and $h=\arcsin(D)/2$. The correcting rotor in the pure-axis plane has angle $h$ and axis along $P\times Q$. Its normalized vertical component is $-wn/\sqrt{1-D^2}$, up to sign. Conjugating by the two right axes preserves the vertical axis up to sign. Both projected errors of the signed optimum are therefore
+
+$$
+\arcsin\!\left(\sin h\sqrt{1-\frac{w^2n^2}{1-D^2}}\right)
+=\frac{s}{4c}w^2+O(w^6).
+$$
+
+For the signed-optimal fit including the broken endpoint, put $Z=swn$ and $N=\sqrt{1-Z^2}$. It fits $W,T$ by the same factor $W_*=(W-Zk)/N$. The relative spinor $\bar T W_*=(\exp(k\phi)-Z\bar T k)/N$ gives base error $\arcsin(|Z|\sqrt{1-C^2}/N)\sim s^2w$ at their common target. The fitted direct overlap-clock change is $-\log(1-u^2/2)+\log N\sim s^4w^2/(2c^2)$. These are readouts of the signed endpoint optimizer.
+
+For optimization directly on the base, work with unit-direction sphere coordinates
+
+$$
+a=\pi_k(A)=-2cs\,j+(c^2-s^2)k,\qquad
+t=\pi_k(T)=a+2vwn\,i+w^2\bigl[s(2c+1/c)j-2c^2k\bigr].
+$$
+
+In particular $a\cdot t=1-2w^2$. A native action chooses a signed coordinate direction $r=\bar R kR$ using its right factor and rotates it by the left factor in the common body frame. The left rotations have angles zero, $\pi$ or $2\pi/3$, with both orientations for the last axis. Zero-angle outputs are coordinate directions and are separated from $a$. For target $b$ near $a$, the half-turn inverse axis is along $\mathsf P_r(b)=(r+b)/\sqrt{2(1+r\cdot b)}$. For angle $2\pi/3$ the two choices are
+
+$$
+\mathsf H_{r,\sigma}(b)=
+\frac{\sigma\sqrt{1+2d}(r+b)+r\times b}{\sqrt3(1+d)},
+\qquad d=r\cdot b,\quad \sigma=\pm1 .
+$$
+
+They exist exactly for $d\ge-1/2$. Rodrigues' formula gives an axis dot $\sigma\sqrt{(1+2d)/3}$ with both $r$ and $b$, and dot $(1-d)/\sqrt3$ with $r\times b$. At $a=(0,-240/289,161/289)$ the admissible $2\pi/3$ directions are $i,-i,-j,k$. All fourteen limiting axis choices are smooth near $a$.
+
+The two axis choices must have the dot product of their left factors. The allowed values are $0,\pm1$ for two half-turn axes, $\pm1/\sqrt3$ for mixed angles, and $\pm1,\pm1/3$ for two $2\pi/3$ axes. Exact substitution at $a$ leaves 32 ordered pairs. There are 14 identical choices, six half-turn pairs with opposite $r$, and 12 distinct pairs from $\mathsf H_{\pm i,\pm1}$. Identical choices give one projected output and incur error of order $w$. Differentiating at $a$ along $2i$ eliminates all distinct pairs except the four half-turn choices $r=\pm j,\pm k$ and the four $2\pi/3$ choices with opposite $i$ directions and equal $\sigma$.
+
+For a surviving pair with axis dot $F(b_1,b_2)$, the unit-direction chord errors are at most $2\varepsilon$ per point. Its dot mismatch is bounded by $2\varepsilon(\|\nabla_1F\|+\|\nabla_2F\|)+O(w\varepsilon+\varepsilon^2)$, with the gradients at $(a,a)$. For opposite half-turn directions the unnormalized dot is $a\cdot t-1+r\cdot(t-a)$, and the two gradient norms are $1/2$. The four leading lower coefficients of $\varepsilon/w^2$, ordered by $r=-j,j,-k,k$, are $317/210,\ 197/690,\ 2/15,\ 257/240$. For the remaining $2\pi/3$ pairs use the frame $(i,a,i\times a)$. The normalized axis derivatives give gradient norms $2/3$ on each side. The dot gap has magnitude $(4\pm2s/c)w^2/3+O(w^3)$ using $t\cdot (i\times a)=sw^2/c$ and $t\cdot i=2vwn$. The corresponding coefficients are $11/30$ and $19/30$. Thus the least asymptotic error coefficient is achieved only in the $-k,k$ half-turn pair. The two registered conjugations attain that leading term, and the strict coefficient gap excludes every other pair for sufficiently small $w$.
+
+In the winning pair the candidate unit-direction points $b_1,b_2$ are compatible exactly when $G=(b_1-k)\cdot(b_2+k)=0$. For caps of angular radius $\delta=2\varepsilon$ around $a,t$, the unperturbed value is $-2s^2w^2$. The first feasible radius is where the maximum of $G$ over the two caps reaches zero. At the maximum each cap constraint saturates because $t+k$ and $a-k$ have tangential components bounded away from zero at their respective centers. Let $M_1$ be the sum of those component lengths. The optimum has expansion
+
+$$
+\max G=-2s^2w^2+\delta M_1(w)+\delta^2 M_2(w)+O(\delta^3).
+$$
+
+The leading tangent directions are the two normalized tangential components. Moving away from them incurs a quadratic deficit in the linear term and changes the quadratic term by at most a linear amount in the tangent displacement. Completing the square bounds the effect on the optimized value by $O(\delta^3)$. At $w=0$ the leading tangents are antiparallel and $M_2(0)=-2$. Reflection in the $jk$ plane gives $M_2(w)=-2+O(w^2)$ for either sign. The squared tangential lengths are $4c^2s^2+4c^2w^2-4w^4$ and $4c^2s^2+8s^4w^2-4s^4w^4$. Hence $M_1=4cs+(c^2+2s^4)w^2/(cs)+O(w^4)$. Substitution at the zero gives the stated quartic coefficient, with remainder $O(w^6)$ since the leading slope is $4cs>0$. Directly optimizing the base improves the quartic error relative to projecting the signed optimizer.
+
+Including the broken endpoint leaves the projected optimum equal to the two-endpoint value because the two terminal targets share a Hopf point. The registered word $(1,210)$ right multiplies by $k$, so the two fitted terminal lifts can differ while their Hopf projections stay equal. Under the frozen RH input with the second leg calibrated at positive ordinate $\gamma$, $w=\gamma^{-1}/(1+1/(4\gamma^2))$. Thus $\varepsilon_{\rm proj}=2/(15\gamma^2)-83521/(432000\gamma^4)+O(\gamma^{-6})$.
+
+### A cubic native projection error and exact equality curves {#ou-hopf-compensated-cubic-and-exact}
+
+For the same-clock compensation let the first-leg tangent be $\rho=s/c$ and the second-leg sine be $w>0$. When $\rho=2$, the sharp maximum Hopf base error over all native words from a free common start is
+
+$$
+E_{\rm proj}(w)=\frac12w^3-\frac12w^4+\frac32w^5+O(w^6).
+$$
+
+The prescribed first and direct signed endpoints instead have optimum chord error asymptotic to $w^2/2$. In the unit-direction coordinates of the Hopf base put $a=-(4/5)j-(3/5)k$, $m=i\times a$ and write $t$ for the common terminal target. The exact coordinates are $t\cdot a=1-2w^2$, $t\cdot m=2w^2$ and $t\cdot i=2vwn=\operatorname{sgn}(n)\,2w\sqrt{1-2w^2}$. The limiting inverse-axis calculation gives fourteen modes and 32 compatible ordered pairs. Identical modes give one projected output, and nonzero first derivatives leave only four half-turn pairs on $j,k$ and four $2\pi/3$ pairs with opposite $i$-directions and a common sign. The half-turn leading lower bounds in units of $w^2$, ordered by $r=-j,j,-k,k$, are $2,1/3,1/2,3/4$. Two $2\pi/3$ pairs also have nonzero quadratic gap. The other two give cubic gaps.
+
+For these two pairs let $r$ be the terminal right direction, $d=r\cdot t=\tau\,2w\sqrt{1-2w^2}$, $\xi=a\cdot t$, $b=(r\times a)\cdot t=-2\sigma w^2$, and $K=\sqrt{1+2d}$. The inverse-axis dot is $F=[K(\xi-1-d)-\xi-\sigma(1+K)b]/[3(1+d)]$. In the two cubic branches its exact gap is
+
+$$
+F+\frac13=\frac{4w^2(K-1+4w^2)}{3(1+d)(1+K)}
+=\tau\frac43w^3-\frac83w^4+\tau 8w^5+O(w^6).
+$$
+
+The two spherical gradient norms are $2/3-\tau(2/3)w+(2/3)w^2+O(w^3)$ and $2/3-\tau(2/3)w+2w^2+O(w^3)$. For the first, the tangent components along $r,r\times a$ are $[K(1+d)-\sigma Kb-\xi]/[3(1+d)]$ and $[\sigma(K+1)\xi+(K-1)b]/[3(1+d)]$. For the second, take the ambient gradient in $(d,\xi,b)$ and subtract its radial component before taking the norm. With a unit-sphere cap radius $2\varepsilon$, the attainable gap reduction is $2\varepsilon$ times the sum of the norms up to $O(\varepsilon^2)$. The bound follows by Taylor expansion, and the normalized gradient directions attain the linear term. The two branch errors are $w^3/2-\tau w^4/2+3w^5/2+O(w^6)$. The branch with $d>0$ wins. The single addresses $(4290,2)$ for positive $n$ and $(30,286)$ for negative $n$ realize the two fitted points from one common start. Each ordered pair of chosen left axes has dot $-1/3$, so common conjugation gives any compatible target pair. Under $w=\gamma^{-1}/(1+1/(4\gamma^2))$ the projected error is $1/(2\gamma^3)-1/(2\gamma^4)+9/(8\gamma^5)+O(\gamma^{-6})$.
+
+Now allow the first tangent to vary near two. The first and terminal Hopf points can both be attained exactly on two curves near $(\rho,w)=(2,0)$, with signed parameter $\mu$:
+
+$$
+ \rho=2(1-\mu),\qquad w=\frac{|\mu|}{1-\mu+\mu^2}.
+$$
+
+The same finite mode census excludes all other pairs in this neighborhood by their constant, linear or nonzero quadratic gap. For either remaining $2\pi/3$ pair, choose $r=\pm i$ with $-\sigma(r\times a)\cdot t=\rho w^2$. Its required dot $-1/3$ is equivalent to $\rho w^2=(K-1)(d+2w^2)/(K+1)$. With $D=d/w=2\tau\sqrt{1-(1+\rho^2/4)w^2}$ the analytic equation is $(1+K)\rho-2D(D+2w)/(1+K)=0$. At $w=0$ its derivative in $\rho$ is two. Thus each sign has a unique local curve. To verify the parametrization set $z=\mu(1-\mu)$ and $M=1-z$. Then $d=2z/M^2$, $K=(1+z)/(1-z)$, and $(K-1)(d+2w^2)/(K+1)=2z(z+\mu^2)/M^2=\rho w^2$.
+
+The same two address pairs realize the projected points along these curves, assigning the sign of the terminal $i$-coordinate relative to the sign of $d$. The second gate of the broken route is a word consisting of the inverse of the first address followed by the terminal address. Each single address has order three because its two unit factors cube to $-1$, so the inverse is two repeats. For positive turn with $d>0$, the start tends to $(1,-2,-1,-2)/\sqrt{10}$ and the first and terminal relative factors tend to $(2,4,2,-1)/5$ and $(1,2,4,-2)/5$. Their overlaps on the first leg, second leg and direct arc tend to $2/5,4/5,1/5$. The actual lifted two-leg clock minus the direct clock tends to $\log(5/8)$, and at common constant speed $V$ the travel-time difference tends to $[\arccos(2/5)+\arccos(4/5)-\arccos(1/5)]/V>0$. For negative turn the relative factors reverse their $j,k$ coordinates with the same limiting overlaps. The prescribed compensated arcs have matching clocks, and this exact native projected equality uses different lifted clock readings.
+
+These curves also have exact primitive integer preparations. For reduced $\mu=p/q$ set $a_0=(q-p)(q-2p)$ and $b_0=2p^2-3pq+2q^2$. The two seed vectors are
+
+$$
+Q_+=(a_0,-b_0,-q^2,2q(p-q)),\qquad
+Q_-=(b_0,a_0,2q(p-q),q^2).
+$$
+
+The squared norm of each is $2(q^2-pq+p^2)(4p^2-8pq+5q^2)$. To verify the seeds, write $P,Q$ for $\sqrt3$ times the two compatible inverse axes. The rotation sending $(1,1,1),(1,-1,-1)$ to $P,Q$ has columns $(P+Q)/2,(P-Q+P\times Q)/4,(P-Q-P\times Q)/4$. Substitution gives conjugation by the inverses of the normalized seeds. For odd $q$ the seeds are primitive with two odd coordinates, and if $4\mid q$ divide by two to obtain that parity pattern. Odd common divisors are excluded because $a_0,b_0$ both reduce to $2p^2$ at odd primes dividing $q$. For $q\equiv2\bmod4$, divide by four and left multiply by $j-k$. This changes the three-odd primitive seed to a two-odd primitive seed and reverses the two source left axes. Use the address pairs $(143,15)$ or $(1,2145)$, which reverse those left axes and preserve the same right directions. All four replacement addresses have even changing-bit parity. With $p=\pm1$ and odd $q\to\infty$, the exact projected fits have integer squared shell norm asymptotic to $10q^4$, with $w\sim q^{-1}$. The fibre word $(1,210)$ keeps the terminal Hopf point while choosing a distinct integral signed lift.
+
+### Compensated native projection at actual zero heights {#ou-hopf-compensated-rh-height-regimes}
+
+Take the [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh). For a positive first ordinate $\gamma_1$, the Cayley first angle has tangent $x=\gamma_1^{-1}/(1-1/(4\gamma_1^2))$. The first positive ordinate exceeds $14$, so $0<x<1/13$. [First positive ordinate certificate](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate). With $c=(1+x^2)^{-1/2}$, $s=xc$, let $w$ be the sine of the second leg and take the usual overlap-clock compensation. For fixed $x$, at sufficiently small $w$ the global native optimum on the radius-$1/2$ Hopf base is
+
+$$
+ E_{\rm proj}(x,w)=\frac{x}{4}w^2-\frac{1+x^4}{16x}w^4+O_x(w^6).
+$$
+
+For the first unit-direction target $a=(0,-2x/(1+x^2),(1-x^2)/(1+x^2))$, the half-turn inverse axes use all six directions, while the $2\pi/3$ axes use $i,-i,j,-j,k$ with two signs each. The pure half-turn pairs are either identical or opposite in their right directions. An orthogonal pair from nonopposite directions would require $r\cdot a+r'\cdot a=-1$, which cannot occur with the two nonzero coordinates of $a$ in the stated interval.
+
+The remaining angle combinations admit a univariate interval check. For right directions $r,r'$ put $d_r=r\cdot a$, $d_{r'}=r'\cdot a$, $R=1+2d_r$, $S=1+2d_{r'}$, and
+$B=(r+a)\cdot(r'+a)$, $C=(r+a)\cdot(r'\times a)$, $D=(r\times a)\cdot(r'+a)$, $J=(r\times a)\cdot(r'\times a)$. In a mixed pair, equality to an allowed dot requires the eliminant
+
+$$
+ (B^2S+C^2-2(1+d_r)(1+d_{r'})^2)^2-4B^2SC^2=0 .
+$$
+For two $2\pi/3$ axes and allowed dot $g$, put $U=J-3g(1+d_r)(1+d_{r'})$. Eliminating the two radicals gives
+
+$$
+ [U^2+C^2R-S(D^2+B^2R)]^2-[2UC-2SDB]^2R=0 .
+$$
+The exact root-count replay checks 30 mixed and 100 double-$2\pi/3$ comparisons. Every nonzero numerator has no root in $0<x\le1/13$. The eleven identically zero eliminants, checked back in the signed dot equations, leave 42 compatible ordered axis pairs. They are the 16 identical modes, six opposite half-turn pairs, twelve distinct pairs on the four $2\pi/3$ modes from $\pm i$, and eight opposite-$j$ $2\pi/3$ pairs. For the latter, along $\delta=2i$ the moving-axis derivative of the dot is
+
+$$
+ -\frac{(\eta\sqrt{1+2d_r}+\sigma\sqrt{1-2d_r})(r\times a)\cdot\delta}
+        {3(1-d_r^2)} .
+$$
+It is nonzero for both signs of both axes since $d_r\ne0$. Thus none of these additional opposite-$j$ pairs competes at order $w^2$ for fixed $x$.
+
+The remaining first-order flat half-turn pairs on $j,k$ have leading lower coefficients given by the normalized dot numerator $a\cdot t-1+r\cdot(t-a)$ and the two spherical gradient norms $1/2$. The coefficient for $r=-k$ is $x/4$. For $r=j$ it is $(x^2-x+2)/(4(1+x))$, which is larger, and those for $r=-j,k$ are larger as well. The remaining $2\pi/3$ pairs on $\pm i$ have coefficients $(2\pm x)/4$. Thus the $-k,k$ half-turn pair uniquely wins for small $w$ at fixed $x$. The two-cap expansion in the preceding projection comparison applies with this $c,s$, giving the displayed quartic term. For $w=\gamma_2^{-1}/(1+1/(4\gamma_2^2))$ and fixed $\gamma_1$ this gives $x/(4\gamma_2^2)-[x/8+(1+x^4)/(16x)]\gamma_2^{-4}+O_x(\gamma_2^{-6})$.
+
+When both legs use the same actual ordinate $\gamma$ tending to infinity, one has $w=s=x/\sqrt{1+x^2}$ and forward turn cosine $x^2/2$. The exact unit-direction terminal target in the positive-turn branch is
+
+$$
+ t=\frac{2x\sqrt{1-x^4/4}}{1+x^2}i+
+ \left[-\frac{2x}{1+x^2}+\frac{x^3}{1+x^2}\left(1+\frac{2}{1+x^2}\right)\right]j+
+ \left[\frac{1-x^2}{1+x^2}-\frac{2x^2}{(1+x^2)^2}\right]k .
+$$
+The negative turn reflects the $i$ coordinate and exchanges the corresponding oriented inverse axes, preserving all pairwise dot tests. Along this joint limit the sharp base error is instead
+
+$$
+ E_{\rm proj}(x)=\frac{x^5}{16}-\frac{x^6}{8}+O(x^7)
+ =\frac{1}{16\gamma^5}-\frac{1}{8\gamma^6}+O(\gamma^{-7}).
+$$
+
+To obtain it, the replay expands all 256 inverse-axis pairs at the two moving targets. The inverse derivative is bounded except for the half-turn on $-k$, whose derivative is $O(1/x)$. Perturbing a projected target by $O(x^5)$ changes an ordinary axis by $O(x^5)$ and this exceptional half-turn by $O(x^4)$. The limiting, linear and quadratic comparisons leave eleven pairs. The half-turn pair $(-k,k)$ has dot gap $-x^3/2+O(x^5)$, so its axis sensitivity cannot remove the gap at $O(x^5)$ error. Six of the ten surviving $2\pi/3$ pairs have dot gap of magnitude $2x^3/3+O(x^4)$. The two collinear candidates require antiparallel axes and their axis sum equals $x^3(i+j)/\sqrt3+O(x^4)$. Both are excluded by the bounded derivative. The last two pairs, $\mathsf H_{-i,+},\mathsf H_{-j,-}$ and $\mathsf H_{i,+},\mathsf H_{j,-}$, have respective gaps from the required dot $1/3$ of $-x^5/6+x^6/3+O(x^7)$ and $x^5/6+x^6/3+O(x^7)$. Each of the two spherical gradient norms is $2/3+O(x^2)$. As in the two-cap computation, first-order support in their normalized gradient directions achieves the required dot correction with error equal to its magnitude divided by twice the gradient sum up to an $O(x^{10})$ correction. Thus the first pair wins. Positive turn uses the single addresses $4290,78$, and negative turn uses $30,78$. Their left axes have dot $1/3$. Common conjugation realizes the compatible perturbed axes at one start.
+
+The signed two-target optimum in the equal-height limit is $2\sin(\arcsin(x^3/(2\sqrt{1+x^2}))/4)\sim x^3/4$. With error $O(x^3)$, the scalar test for the first target excludes right units with nonzero $i$ coordinate at order $x$ and nonzero scalar at order $x^2$. The direct target excludes a nonzero sum of its $i,j$ right coordinates at order $x$, and then any nonzero scalar at order $x^2$. For the negative turn the sum is replaced by their difference. Thus the first right axis is $j$ or $k$ and the direct uses $k$. A common $k$ axis costs order $x$ because the left axes must coincide locally and the targets differ by order $x$. The $j,k$ correction splits the angle discrepancy evenly, giving the signed optimum. The two terminal projected targets agree. The word $(1,210)$ permits distinct signed terminal lifts with their shared Hopf point.
+
+### Comparable zero heights and the exceptional ratios {#ou-hopf-compensated-comparable-height}
+
+For a fixed bounded positive ratio $\lambda=w/x$ away from $1/2,1,2$, the sharp compensated native base error is
+
+$$
+E_{\rm proj}(x,w)=\tfrac12(\sqrt{1+\lambda^2}-1)x^3+O(x^4).
+$$
+
+The estimate is uniform on compact ratio sets avoiding these three values. As before, $x$ is the first-leg tangent and $w$ the second-leg sine. The leading target directions are $a=k-2xj-2x^2k+O(x^3)$ and $t=k+2\lambda x i-2xj-2(1+\lambda^2)x^2k+O(x^3)$ for positive turn. Reflection of $i$ handles the opposite sign. On the base sphere the two target directions vary by $O(x^3)$ at this error tolerance. The inverse-axis changes are $O(x^3)$ except for the half-turn with right direction $-k$, whose axis length denominator is of order $x$ and whose changes can have order $x^2$.
+
+If the terminal axis uses this singular half-turn, its limiting direction is $(\lambda i-j)/\sqrt{1+\lambda^2}$. The limiting compatibility tests leave only the first half-turn axis $k$. Its unnormalized dot gap is $-2(1+c^2)w^2$, and its normalized gap is of order $x$, so $O(x^3)$ fit accuracy excludes it. For the other terminal choices, the constant and linear series tests for a first singular half-turn leave the pair $\mathsf P_{-k}(a),\mathsf P_k(t)$ for all ratios and the mixed pairs $\mathsf P_{-k}(a),\mathsf H_{\pm i,+}(t)$ only at $\lambda=1/2$. The constant, linear and quadratic tests for ordinary pairs yield ten extra pairs at $\lambda=1$ and four at $\lambda=2$. For a required dot of $\pm1$ the corresponding axis difference is tested. A nonzero linear comparison has no positive root outside these three ratios. If its linear term vanishes identically, the quadratic comparison also has no positive root outside them. In the always-admissible half-turn pair the unnormalized center gap is $-2s^2w^2$, and the sum of its spherical gradient norms is $2x(1+\sqrt{1+\lambda^2})+O(x^3)$. The two-cap correction gives the stated generic coefficient.
+
+When $w=x/2+\kappa x^3$ with bounded $\kappa$, the mixed pairs have dot gap $-2(\kappa+9/16)x^3/\sqrt3+O(x^4)$ from $\pm1/\sqrt3$. Their first inverse axis is $-cj-sk$, whose derivative in direction $i$ has length $1/(2s)$. The terminal axis has $i$-component $\pm1/\sqrt3+O(x)$. The total sensitivity is $1/(2\sqrt3\,x)+O(1)$, since the inverse derivative in the meridian direction stays bounded. At error $O(x^4)$ the second-order bound for that inverse is $O(x^{-2})$, allowing the first-order cap calculation. Therefore
+
+$$
+ E_{\rm proj}(x,x/2+\kappa x^3)=2|\kappa+9/16|x^4+O(x^5).
+$$
+
+These two pairs share one exact zero curve. With $y=w^2$, $A_s=s(1-y)$, $B=c-1-(1+c^2)y/c$, and $I=t\cdot i$, their equations are $A_s\sqrt{1+2eI}+eB-I=0$ for $e=\pm1$. The identity $I^2+(B+1)^2=1-A_s^2$ gives both equations on the small positive root of $B=-A_s^2$. Each equation has nonzero derivative in $w$ at the origin. Hence the common root is unique near the half ratio and has expansion $w=x/2-9x^3/16+215x^5/256-2985x^7/2048+O(x^9)$. The first word $(1,65)$ conjugates by $j$. The terminal addresses $30$ and $1430$ have respective right directions $i,-i$ and the appropriate left-axis dot with $j$.
+
+When $w=2x+\kappa x^3$, the pairs $\mathsf H_{ej,+},\mathsf H_{ej,-}$ with $e=\pm1$ give dot gap $-4e(\kappa+4)x^3/3+O(x^4)$ from $-1/3$. Their two limiting gradient norms are $2\sqrt2/3$. The two pairs with opposite $j$ directions have gap magnitude $8x^3+O(x^4)$ and gradient sum $4/3$, so their error is above that of the half-turn pair. In this window the sharp error is
+
+$$
+ E_{\rm proj}(x,2x+\kappa x^3)=x^3\min\{(\sqrt5-1)/2,\ |\kappa+4|/(2\sqrt2)\}+O(x^4).
+$$
+
+The two same-direction equations have nonzero $w$ derivatives at the origin. Their exact zero curves are $w=2x-4x^3+19x^5+36e x^6+30x^7+O(x^8)$. The address pairs $210,14$ and $390,26$ have the required right directions $j,j$ and $-j,-j$, respectively, and left dot $-1/3$.
+
+### Resolution near the equal-height ratio {#ou-hopf-compensated-near-equal-height}
+
+Put $w=s+\lambda_1x^3$, with bounded $\lambda_1$, and $C_*=(\sqrt2-1)/2$. Then
+
+$$
+ E_{\rm proj}
+   =x^3\min\{C_*,\,|\lambda_1|/2,\,C_*|1-2\lambda_1|\}+O(x^4).
+$$
+
+The half-turn contribution has coefficient $C_*$ as at the equal ratio. The equal-height mode comparisons retain eleven branches at this accuracy, including eight ordinary nonparallel $2\pi/3$ pairs. Moving the second-leg sine by $\lambda_1x^3$ changes their dot gaps by the moving-target derivative times this shift. Two pairs have gap magnitude $(4|\lambda_1|/3)x^3$ to leading order and gradient sum $4/3$. Two have coefficient $2|1-2\lambda_1|/3$ and sum $2(1+\sqrt2)/3$. The other four have coefficient $2/3$ and the same gradient sum. For each, the first-order correction on caps of angular radius $2\varepsilon$ is $2\varepsilon$ times the gradient sum. The two antiparallel choices need an axis-sum correction with norm $\sqrt{(2-4\lambda_1+8\lambda_1^2)/3}\,x^3+O(x^4)$. Each inverse-axis derivative has norm at most $1+O(x)$, so their error coefficient is at least $\sqrt{(2-4\lambda_1+8\lambda_1^2)/3}/4$. On $[-1/4,3/4]$ this exceeds $1/8$, and the smaller variable entry in the minimum is at most $1/8$. Outside this interval the lower bound exceeds $C_*$.
+
+For the two nonparallel modes that nearly coincide at equal height, write $F_e=\mathsf H_{ei,+}(a)\cdot\mathsf H_{ej,-}(t)$ with $e=\pm1$. Their gaps from $1/3$ at $w=s$ are $e x^5/6+x^6/3+O(x^7)$ and their $w$-derivatives are $-4e/3+O(x^2)$. The two analytic zero curves are $w_e=s+x^5/8+e x^6/4+O(x^7)$. In the window $|w-s|=O(x^5)$, the error equals $\frac12\min_e|w-w_e|(1+O(x^2))$ uniformly. This follows from the nonzero derivative, the two gradient norms $2/3+O(x^2)$, and the remainder quadratic in the cap radius. For the other two ordinary modes with vanishing cubic deviation near $\lambda_1=1/2$, the exact equations use $\mathsf H_{ei,-}(a),\mathsf H_{ej,-}(t)$ and the same required dot $1/3$. Their roots are $w=x+5x^5/4+e x^6/4+9x^7/4+9e x^8/8+O(x^9)$. The first-order cap and antiparallel comparisons exclude all additional equality curves in any fixed bounded $\lambda_1$ interval containing zero and one half in its interior. For positive turn the two right-direction choices use addresses $4290,78$ and $30,42$, respectively. For negative turn the right $i$ direction reverses and the terminal address is unchanged.
+
+At fixed continuous Cayley height ratio $\gamma_1/\gamma_2=\lambda_0$, one has $w=\lambda_0x-\lambda_0(1+\lambda_0^2)x^3/4+O(x^5)$. In particular the half and double ratios give projected coefficients $13/16$ of $x^4$ and $3/(4\sqrt2)$ of $x^3$, respectively. The two near-equal zero curves closest to $w=s$ have continuous height offsets $\gamma_2-\gamma_1=-1/(8\gamma_1^3)-e/(4\gamma_1^4)+O(\gamma_1^{-5})$. The other two have offset asymptotic to $-1/(2\gamma_1)$. The actual zero-height comparison uses the calibrated angles or windows in which the prescribed ordinates lie.
+
 ### Native gate words and the planar clock {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` Use the directed Hopf quotient $\pi_i(q)=qi\bar q$ and the 64 bilateral gates $H(q)=aq\bar b$, where the left and right spinors are independently chosen from the eight trigrams. For a fixed gate word the same form holds with the corresponding ordered products $a,b$. The output of the Hopf quotient is $\operatorname{Ad}_a(q\bar b i b\bar q)$. It is constant on each right fibre $qS^1_i$ exactly when $\bar b i b=\epsilon i$, $\epsilon=\pm1$. The descended map is $G(N)=\epsilon\operatorname{Ad}_a N$ and preserves round lengths. For the connection $A_i=\langle i,q^{-1}dq\rangle$ the word satisfies $H^*A_i=\epsilon A_i$. A transported horizontal loop has its phase multiplied by $\epsilon$ modulo $2\pi$. [Native bilateral gates, §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
