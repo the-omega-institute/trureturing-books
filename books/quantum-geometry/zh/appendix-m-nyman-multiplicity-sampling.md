@@ -45,6 +45,16 @@ $$
 
 对任意固定的少于 $M$ 个取样点，读数关于权重的线性映射有非零核向量。它的正部和负部是两组不同的非负权重，且所有读数相同，下界允许总质量变化。[取样不足时的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) 此处使用精确读数，有噪声时的误差取决于取样位置。
 
+**只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
+
+设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
+
+$$
+\frac{C(k)}{(1+k)r^2}=\pi f_1 H(r)-\sum_{j=2}^M f_j I_j r^{j-2},\qquad H(r)=\frac{(1+\sqrt{1-r})^2}{r^2}.
+$$
+
+已知 $M$ 时，右侧系数与权重一一对应。$M=1$ 时仅有正函数 $H$ 一列。$M$ 为偶数时，$H$ 的 $M-1$ 阶导数在 $(0,1)$ 内恒负。反复应用罗尔定理可知，次数至多 $M-2$ 的多项式无法在 $M$ 个互异深度处与 $H$ 重合。第一次使用罗尔定理只要求端点连续，所以允许 $k=1$。当 $M\ge3$ 为奇数时，该阶导数在深度零附近为正，在深度一附近为负。让严格递增的一组正深度从一端平移至另一端，插值多项式的 $M-1$ 次项系数连续变号，因此在某组互异深度上等于零。此时线性取样有非零核，取核向量的正部和负部便得到两组非负权重。
+
 **三个取样点何时足够。** 当重数上界为三，令 $a<b<c$ 为三个不同参数 $k\in[0,1]$ 经 $t=k/(1+k)$ 得到的数。除以正因子 $1-t$ 并作可逆列变换后，取样矩阵每行可写成 $(1,t^2,t^3(1-t))$。行列式分解为
 $
 (b-a)(c-a)(c-b)\bigl[ab+ac+bc-(a+b)(a+c)(b+c)\bigr].

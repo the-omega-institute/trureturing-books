@@ -45,6 +45,16 @@ The first identity holds for $0<r\leq1$. In the second, take $0<z\leq1$ and writ
 
 For any fixed set of fewer than $M$ samples, the linear map from weights to readings has a nonzero kernel vector. Its positive and negative parts give distinct nonnegative weights with identical readings. The lower bound allows the total mass to vary. [Collision with too few samples](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) These statements use exact readings. Error bounds for noisy readings depend on the sample locations.
 
+**Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
+
+Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is
+
+$$
+\frac{C(k)}{(1+k)r^2}=\pi f_1 H(r)-\sum_{j=2}^M f_j I_j r^{j-2},\qquad H(r)=\frac{(1+\sqrt{1-r})^2}{r^2}.
+$$
+
+For known $M$, the coefficients on the right determine the weights and vice versa. At $M=1$ only the positive function $H$ remains. For even $M$, its derivative of order $M-1$ is strictly negative on $(0,1)$. Repeated Rolle steps prevent a polynomial of degree at most $M-2$ from matching $H$ at $M$ distinct depths. The first step needs continuity at the endpoints, which allows $k=1$. For odd $M\ge3$, the derivative of that order is positive near depth zero and negative near depth one. Move a strictly increasing tuple of positive depths continuously between the two regions. The coefficient of degree $M-1$ in the interpolant changes sign, so it vanishes at some tuple of distinct depths. At that design there is a nonzero kernel vector. Its positive and negative parts give the two nonnegative weight vectors.
+
 **When three samples suffice.** For a multiplicity bound of three, let $a<b<c$ be the images of the three distinct parameters $k\in[0,1]$ under $t=k/(1+k)$. Dividing each reading by the positive factor $1-t$ and applying invertible column operations gives the matrix rows $(1,t^2,t^3(1-t))$. The determinant of this evaluation matrix factors as
 
 $$
