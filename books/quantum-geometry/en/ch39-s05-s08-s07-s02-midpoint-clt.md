@@ -271,6 +271,34 @@ We need a physical slope, whose denominator includes the variable phase $u$. At 
 
 Finally all selected children stay a fixed rescaled distance from both parent boundaries. Given $h$ of either sign, choose a block boundary depth $m=\log_\Lambda(1/|h|)+O(128+1)$ shallow enough that both endpoint strips stay in their respective depth-$m$ tiles, of lengths comparable to $\Lambda^{-m}$. The interpolation error of the limiting primitive on each strip is $O_\rho(\Lambda^{-m})=O_\rho(|h|)$, with a constant allowed to depend on the fixed block length. Thus $uD_hH=2T_m(2u)-T_m(u)+O_\rho(1)$, where the right side is the joint reward minus $m\mu$, up to the bounded prefix contribution. Dividing by $\log(1/|h|)$ gives the same $a$ for both signs. The mass estimate now applies to $E(a)\cap J$.
 
+**Local dimension near zero slope.** The joint variance also determines the curvature of the exact slope spectrum. Let $x\in(20,30)$ and define
+$$
+ d_x(a)=\lim_{r\downarrow0}\dim_{\rm H}(E(a)\cap(x-r,x+r)).
+$$
+With the marked joint return above, put $X=Y-\mu T_*$, and determine $K(t)$ near zero by
+$$
+ \mathbb E\exp(tX-K(t)T_*)=1,\qquad K(0)=0.
+$$
+For all sufficiently small $|a|$, uniformly for $20<x<30$, let $t$ be the small real solution of $K'(t)=z$ with $z=a x\log\Lambda$. Then
+$$
+ d_x(a)=1-\frac{t z-K(t)}{\log\Lambda}
+       =1-\frac{x^2\log\Lambda}{2\sigma_*^2}a^2+O_\rho(|a|^3).
+$$
+Indeed the return has an exponential tail, its per-step reward is bounded, and each particular first-return word $w$ has probability $p(w)=\Lambda^{-|w|}$ by telescoping joint interval lengths. The implicit function theorem applies since $\mathbb E T_*>0$. Differentiation gives $K'(0)=0$ and $K''(0)=\mathbb E X^2/\mathbb E T_*=\sigma_*^2>0$.
+
+For the upper bound, the total exponential moment of centered reward on all depth-$m$ paths, using their interval probabilities, is at most $C_t e^{mK(t)}$. First start immediately after the marked edge and divide the moment by $e^{mK(t)}$. The complete returns now have the probability law $p_t(w)=p(w)e^{tX(w)-K(t)|w|}$. Their renewal mass at any fixed integer time is at most one, because disjoint successive return times are strictly increasing. For an unfinished segment of length $j$ the original no-return probability has an exponential upper bound, while its tilted factor grows by at most $e^{(C|t|+|K(t)|)j}$. The summable residual bounds the normalized moment by convolution. An arbitrary initial state and its physical responses add an initial no-return segment with the same exponential tail and bounded per-step reward; from the first reset the previous argument applies. The estimates hold uniformly over the finite graph. Changes confined to the initial bounded prefix have no effect on dimensions.
+
+For an interior point of a depth-$m$ joint cylinder choose the sign of $h$ towards its more distant boundary and $|h|$ one quarter of its width. The graph has finitely many positive widths and the primitive interpolation error is $O_\rho(\Lambda^{-m})$. The exact two-sided slope at $u$ therefore forces the centered joint reward divided by $m$ to tend to $a u\log\Lambda$. Cylinder endpoints are countable. On $(x-r,x+r)$ each such limit differs from $z$ by at most $|a|r\log\Lambda$. Every depth-$m$ cylinder has unnormalized length comparable to $\Lambda^{-m}$. Applying the moment bound with the signed tilt $t$ to the eventual reward constraint bounds the covering exponent by $1+[K(t)-tz+|ta|r\log\Lambda]/\log\Lambda$, after sending the tolerance in the eventual constraint to zero. Let $r$ tend to zero.
+
+For the lower bound, truncate the first-return alphabet to words of length at most $M$ and define $K_M$ by the same normalization with this finite sum. The exponential tail gives $K_M\to K$ with its first two derivatives uniformly on a small closed tilt interval. This follows by uniform exponential domination of the normalization sum and its derivatives, and its strictly negative derivative in the pressure variable. For every sufficiently small $|z'|$, the inverse tilt $t_M(z')$ of $K_M'$ exists for large $M$ and converges uniformly to the inverse of $K'$. In any open interval about $x$, choose a complete cylinder and extend its prefix through the marked edge. Start the finite words there. At each return choose a representative $v$ of the current cylinder and use the probability $p(w)\exp(t_M(z')X(w)-K_M(t_M(z'))|w|)$, with $z'=a v\log\Lambda$. The conditional mean reward divided by the conditional mean length is $z'$. With $M$ fixed all increments are bounded. The strong law for martingale differences, applied to the lengths, scores and negative log probabilities, gives along almost every path ending at $u$
+$$
+ \frac{\sum X}{\sum |w|}\longrightarrow a u\log\Lambda,
+ \qquad
+ \frac{-\sum\log p_{t_M}(w)}{(\sum |w|)\log\Lambda}
+ \longrightarrow 1-\frac{t_M(a u\log\Lambda)\,a u\log\Lambda-K_M(t_M(a u\log\Lambda))}{\log\Lambda}.
+$$
+Here $v\to u$ and the conditional expectations are continuous. These returns retain the physical two-sided slope. Just before each marked edge both coordinates choose the interior child $3$, so the eventual phase is separated from both parent endpoints by a fixed fraction of $\Lambda^{-m}$. The gaps between these guarded depths are at most $M$. For either sign of $h$ take the deepest such safe depth whose guaranteed interior distance exceeds $2|h|$. It differs from $\log_\Lambda(1/|h|)$ by $O(M+1)$, giving bounded error in the difference quotient after interpolation. The centered score at that depth differs from the last full-cycle score by $O(M)$. To pass from cylinder masses to balls, use the same guarded depths. The ball about the path of sufficiently small radius $c\Lambda^{-m}$ at a guard stays in its joint cylinder. The mass of that cylinder is at most that of the preceding return prefix, at most $M$ levels earlier. Successive guarded scales have bounded ratio for fixed $M$. Hence the second limit gives a lower bound for local dimension. Shrink the initial interval to $x$, then let $M$ tend to infinity. Together with the upper bound this proves the formula.
+
 ### How does the variance depend on the hopping ratio?
 
 The mean coefficient $c(\rho)$ and variance coefficient $V_\rho$ extend continuously to $0\le\rho\le1$ when the chain-length limit is taken first. In particular, both one-sided variance limits retain the strictly positive lower bound $\pi_A b_0^2/(2\Lambda^4\log\Lambda)$ of (9).
