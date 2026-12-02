@@ -1143,6 +1143,20 @@ Exactly $528$ suffice. Fix poles $p,S=-p$ and a third point $t$. The twenty-thre
 
 In table order each equality fixes a new edge. Passing all comparisons forces the vertex-potential formula and attains the lower bound. With tolerance $\epsilon$ per comparison, the [edgewise estimates](#mirror-arc-hurwitz-finite-clock-stability) give a discrepancy at most $4m\epsilon$ between two $m$-step paths with common endpoints.
 
+<a id="mirror-hexagram-moving-zero-cutoff-crossover"></a>
+
+**Can the [finite-table and full-spectrum rejection shares](#mirror-hexagram-rejected-fraction-small-gain) be joined by a computable limit as the zero table grows?** `MODEL` Keep signed ordinates through height $H$, normalize by their total mass $Z_H$, and fix the Poisson width $\eta>0$. Take $g\downarrow0$ with $gH\to a$ for $0<a<\infty$. Compare $g$ and $2g$ using the same table. Define
+$$
+J(a)=\int_0^a\frac{1-\cos u}{u^2}\,du .
+$$
+
+`ARGUED` Pairing gives $D_H(g)=1-F_{\eta,H}(g)$ as $2\eta/Z_H$ times the positive-ordinate sum $\sum_{\gamma\le H}(1-\cos(g\gamma))/(\eta^2+\gamma^2)$. The leading Riemann–von Mangoldt count is $T\log T/(2\pi)$. Restrict $u=g\gamma$ to $[\epsilon,a]$. The rescaled counting measure $g\,dN(u/g)/\log(1/g)$ converges weakly there to $du/(2\pi)$. Near zero, $1-\cos(g\gamma)\le g^2\gamma^2/2$ bounds the omitted part by $O(\epsilon)$ in the upper limit after division by $g\log(1/g)$. Take $g$ to zero and then $\epsilon$ to zero, using $Z_H\to Z$. Thus
+$$
+\frac{D_H(g)}{g\log(1/g)}\ \longrightarrow\ \frac{\eta}{\pi Z}J(a),\qquad
+\frac{D_H(2g)}{D_H(g)}\ \longrightarrow\ r(a)=\frac{2J(2a)}{J(a)} .
+$$
+The rejection share among errors tends to $(2+r(a))/(4+r(a))$. As $a\downarrow0$, $J(a)\sim a/2$ gives the limit $3/4$. As $a\to\infty$, $J(\infty)=\pi/2$ gives $2/3$. Each finite positive $a$ yields a share strictly between them.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
