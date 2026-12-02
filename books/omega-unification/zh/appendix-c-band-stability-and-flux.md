@@ -6,6 +6,8 @@
 
 **方向通量区间（CERT）。** 对第三个底坐标作解析平均，再对两个交叉项符号在各自完整第一象限正方形上的等权平均作定向积分，得到 $\mathcal J/(8\pi)\in(0.05926775416,0.05926775994)$。对于跨越振幅阈值的单元使用逐点界，其余光滑单元使用基于四阶导数的 Simpson 误差界。 [#3886](https://github.com/the-omega-institute/trureturing-books/issues/3886#issuecomment-7338752383)
 
+<a id="appc-equal-weight-square-samples"></a>
+
 ## 等权小样本的取等与稳定性 {#first-band-small-samples-calculations}
 
 在二维环面取居中边长 $2/3$ 的开正方形。先令八个第一频带非常数傅里叶系数为零，再考察允许小误差的一命中样本。[采样与命中的定义](appendix-c.md#sec-ou-appc-first-band-samples)

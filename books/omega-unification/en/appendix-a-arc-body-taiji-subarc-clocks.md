@@ -89,6 +89,31 @@ Now physically move the detector an angular distance $\delta$ from the south pol
 
 Even after the earlier arm waits, moving the detector changes the phase-difference law. Draw $Z$ with the five station weights, so that $E Z=E Z^2=0$. The mean distance $H(t)=E|Z+tb|$ has $H'(0)=0$ and $H''(t)\ge1/[2(1+t)^3]$, since $E[\Im(Z\bar b)^2]=1/2$. Thus $\Re(E F(Z)\bar b)=H'(\tau)>0$. For the law that sends both arms together half the time, the first Fourier coefficient rises from $1/2$ to $(1+|E F(Z)|^2)/2$. A common rotation of coordinates for the whole apparatus preserves both the phase differences and this coefficient. [Five-station bearings, travel times and relative phase](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337479723)
 
+### Recovering the Cayley scale from phase and excess length {#ou-taiji-cayley-phase-length-inverse}
+
+`ARGUED` Set $z=R(e^{i\theta}-1)/2$ with $R>0$ on the upper Taiji arm. The circle equation $|z|^2+R\operatorname{Re}z=0$ becomes $N_i+R N_k=1$ under inverse stereographic projection, using $N_i=(1-|z|^2)/(1+|z|^2)$ and $N_k=-2\operatorname{Re}z/(1+|z|^2)$. Thus the colatitude satisfies $\tan b=R$. At round radius $r$, spherical arclength satisfies $d\ell_B/d\theta=2rR/[2+R^2(1-\cos\theta)]$. Its ratio to the planar reference element $d\theta/4$ at $R=1$ is $8rR/[2+R^2(1-\cos\theta)]$. The longitude from the join is $2\arctan(\sqrt{1+R^2}\tan(\theta/2))$, with its continuous endpoint value $\pi$.
+
+Take the positively oriented phase $\Phi$ and excess length $\Delta$ of a subarc whose longitude half-span is $0<d<\pi/2$. Set $c=\cos b$, $s=\sin b$, $u=\sin d$, $w=\cos d$, and $A=\sqrt{1-s^2u^2}$. The subarc formulas give
+
+$$
+\Phi_b=s(d-uw/A^2),\quad \Phi_d=cs^2u^2/A^2,\quad
+\Delta_b=2rc(d-u/A),\quad \Delta_d=2rs(1-w/A).
+$$
+
+Using $A^2-w^2=c^2u^2$ in the determinant yields
+
+$$
+\det D_{b,d}(\Phi,\Delta)=2rs^2(1-w/A)(u-dw)/A>0.
+$$
+
+Here $A>w$ and $u-dw>0$, since $(\sin d-d\cos d)'=d\sin d$. At fixed $\Delta>0$, the feasible latitudes satisfy $E(b)>\Delta$, where $E(b)=2r((\pi/2)\sin b-b)$. This is an interval by strict concavity. Along that interval the phase derivative is $s(u-dw)/A>0$. Hence both $R=\tan b$ and $d$ are uniquely determined. Axial rotations preserve the reports and allow the subarc to move along the small circle.
+
+More precisely, the maximum of $E$ occurs at $\arccos(2/\pi)$. Below that maximum let $b_-<b_+$ solve $E(b)=\Delta$. The range of $\Phi$ at that excess is the open interval with endpoints $(\pi/2)(1-\cos b_\pm)$, reached as $d$ tends to $\pi/2$. This characterizes which positive reports admit the inverse for an open subarc.
+
+The inverse loses resolution on small arcs. Its latitude sensitivities are $b_\Phi=A/[s(u-dw)]$ at fixed excess and $b_\Delta=-(A+w)/[2rc(u-dw)]$ at fixed phase, both of order $d^{-3}$ for interior latitudes. For absolute errors bounded by $\xi$ in each report and $\xi$ at most a fixed small multiple of $\Delta$, the sharp scale-error order on compact interior latitude intervals is $\xi/d^3$. Indeed the fixed-excess phase derivative is comparable to $\Delta$, and the phase derivative with respect to $\Delta$ at fixed latitude is bounded. Comparing at the same excess and then at the same latitude gives the upper bound. Varying latitude at fixed excess places phases within $2\xi$ while separating scales by order $\xi/d^3$. A midpoint report then gives the lower bound. The geometric ratio alone has a finite-span bias of order $d^2$, with $\Phi/\Delta=(R/r)(1-3c^2d^2/20+O(d^4))$.
+
+For $\rho=\sigma+i\gamma$ at known $\gamma>0$, the Cayley scale satisfies $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. It decreases strictly in $\sigma\in[0,1]$ and the classical RH input gives $R=1$. In a perturbation of the chart scale at fixed height, the derivative of the inverse at $R=1$ is $-(\gamma^2+1/4)$. Thus recovering the real part near the centre of the strip incurs local measurement gain of order $(\gamma^2+1/4)d^{-3}$. [Pinned Cayley norm criterion](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
