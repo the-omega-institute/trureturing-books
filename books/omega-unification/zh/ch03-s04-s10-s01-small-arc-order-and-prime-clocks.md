@@ -110,6 +110,16 @@ $$
 
 `ARGUED` 余下的截高用解析界处理。当 $X\ge512$ 时，比较仅第零位不同的 $001$ 与 $101$，得 $r(X)\le V/(2D)$。取 $m=\lfloor X/4\rfloor$，由中央二项式系数的逐素数赋值和最大项界，得 $D\ge m\log2-\tfrac12\log(2m+1)$。再用 $V\le\log X$，按 $2^k\le X<2^{k+1}$ 分段得 $r(X)\le10/246$。在相邻整数之间，各对字的带符号半间距是分母为正的一次分式，绝对值的最大值在端点取得。在 $[16,17]$ 内，字对 $110,001$ 的半间距严格增加，字对 $001,010$ 的半间距严格减少。$r(X)$ 处处不超过两条曲线的较小值，该上界仅在交点 $X_*$ 取最大值，证书保证 $r(X_*)$ 达到该上界。合并上述证书和全域论证，$r(X)$ 在整数截高上唯一最大于 $16$，约为 $0.052546091$，在全体实截高上唯一最大于 $X_*$。两个最优设置中，互补字 $001,110$ 都达到最小间距。因此在闭误差半径恰等于 $r(X)$ 时，两字均可报告 $1/2$。 [整数最优值与无限尾部](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345988966) · [实数交点的精确表达式与全域证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7346214507)
 
+`MODEL` 沿用上面的七个三拍字、截高 $X>2$ 和权重 $w_n$。令 $a,b,c$ 是余数 $0,1,2$ 各自的归一化质量。选定起拍 $j$ 后，仪器报告 $R_j+e_j$，其中 $R_j=af_j+bf_{j+1}+cf_{j+2}$，下标按模三计算。各误差可独立取遍 $[-\varepsilon,\varepsilon]$。判别目标为未知字 $f$。预先选取起拍，再按已知 $X$ 选用一套对全部七字相同的存储权重。 [三种已标起拍与容差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`ARGUED` 由上文的 $a=V/D$ 与 $b-c=C/D$ 得 $(a,b,c)\to(0,1/2,1/2)$。先只采集两个预定起拍，取 $j=0,1$。极限上同报须满足字差 $v_0=v_1=-v_2$，故唯一相撞的是 $001,110$。有限截高时该对的最大坐标差为 $\max(|1-2b|,|1-2c|)=a+|b-c|$，其余各对的最大坐标差在极限至少为 $1/2$。因此对所有充分大 $X$，两次曝光可以保证识别恰当且仅当 $\varepsilon<(a+|b-c|)/2$。此阈值趋于零。循环换标覆盖另两种预定起拍对。 [两起拍的闭误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`MODEL` 采集全部三个起拍，取 $\lambda_j\ge0,\sum_j\lambda_j=1$，只存 $Y=\sum_j\lambda_j(R_j+e_j)$。[三起拍凸组合协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`CERT` 在极限权 $(0,1/2,1/2)$、零误差及 $\lambda=(5,3,1)/9$ 下，将七个字的理想标量从小到大排序，得到 $(2,3,4,5,6,7,9)/9$，最小间距 $1/9$。 [有理数复算中的 w、lam、v 及间距断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`ARGUED` 令 $Kf=(R_0,R_1,R_2)^{\mathsf T}$，则理想报告是有效权 $y_{\rm eff}=K^{\mathsf T}\lambda$ 的非空子集和。极限 $K$ 的特征值为 $1,-1/2,-1/2$。故对所有充分大的有限 $X$，取 $\lambda=(K^{\mathsf T})^{-1}(2,3,4)^{\mathsf T}/9$ 仍得上述七个值，权重和为一，且由连续性三项均为正。将任意有效权排为 $u\le v\le z$，记最小间距为 $g$。若 $z\le1/2$，则 $v-u,z-v\ge g$ 给出 $z\ge1/3+g$，互补两字又给出 $1-2z\ge g$，故 $g\le1/9$。若 $z>1/2$，因 $z\le\max(a,b,c)<5/9$ 最终成立，互补两字的间距 $2z-1<1/9$。因此，要使绝对误差容限不随截高消失，三个预定起拍足够且必要。只存一个经校准的凸组合时，在所有充分大 $X$ 下，最佳阈值恰为 $\varepsilon<1/18$。凸权使合成误差恰好取遍 $[-\varepsilon,\varepsilon]$，等号处最近两字可报告同一中点。 [有限截高的校准与最优性证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
 `CERT` 回到自由选点，平方范数 $450$ 的四个端点给出另一条负直达内积的等时路线。直接代入
 
 $$
