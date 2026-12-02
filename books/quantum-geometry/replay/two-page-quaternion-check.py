@@ -188,11 +188,16 @@ def crossover(x):
 
 
 def critical_page_excludes(c, q2, w, beta):
-    """Positive center weights and the two-column singular-value bound."""
+    """Use the unit-direction relation for the cyclic-coordinate cover."""
     p2 = 1 - c.square() - q2
     if p2.hi < 0:
         return True
     p2 = Interval(max(0, p2.lo), p2.hi)
+    return all(bound.lo > 0 for bound in critical_weighted_margins(c, p2, q2, w, beta))
+
+
+def critical_weighted_margins(c, p2, q2, w, beta):
+    """Margins in the weighted two-column bound, including at w = 0."""
     inverse = 1 / (beta + w*c)
     f = 2*beta + inverse
     ell = -2*beta*p2 + q2*inverse
@@ -216,7 +221,7 @@ def critical_page_excludes(c, q2, w, beta):
     )
     margin = 2*c*(r+u) + w*(r.square()-u.square()-other_components)
     norm_gap = (1+w*b).square() - w2*a_norm2
-    return (c+w*r).lo > 0 and margin.lo > 0 and norm_gap.lo > 0
+    return c+w*r, margin, norm_gap
 
 
 def critical_book_cover(beta, reversed_order):
@@ -255,6 +260,91 @@ def critical_book_cover(beta, reversed_order):
 
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b))
+
+
+def eight_critical_frames():
+    seeds = (
+        ((-216, -905, 366), (820, -372, -435)),
+        ((-480, -134, 867), (776, -526, 348)),
+    )
+    rotations = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+    for a, seed in seeds:
+        aa, ab = dot(a, a), dot(a, seed)
+        b = tuple(aa*y-ab*x for x, y in zip(a, seed))
+        ax, ay, az = a
+        bx, by, bz = seed
+        cross = (ay*bz-az*by, az*bx-ax*bz, ax*by-ay*bx)
+        frame = []
+        for axis in (a, b, cross):
+            norm = Interval.rational(dot(axis, axis)).sqrt()
+            frame.append(tuple(Interval.rational(x)/norm for x in axis))
+        for signs in rotations:
+            yield tuple(tuple(x*s for x, s in zip(axis, signs)) for axis in frame)
+
+
+def eight_page_cover(frames, h, j, face, sign, outer):
+    """Cover one closed chart, accepting only boxes excluded by a single page."""
+    side = 2**16
+    beta = h/j
+    w_max = Interval.rational(Fraction(1, 8)).sqrt()
+    dimensions = 2 if outer else 3
+    stack = [((0, side),)*dimensions]
+    visited = 0
+    smallest_margin = None
+    while stack:
+        box = stack.pop()
+        visited += 1
+        coordinates = [Interval.rational(Fraction(lo, side), Fraction(hi, side))
+                       for lo, hi in box]
+        x, y = coordinates[:2]
+        direction = [x, sign*y] if face < 2 else [x, y]
+        direction.insert(face, Interval.rational(sign if face == 2 else 1))
+        norm = sum(x.square() for x in direction).sqrt()
+        if not outer:
+            w = coordinates[2]*w_max
+        best = 0
+        for a, b, normal in frames:
+            c = dot(a, direction)/norm
+            if not outer and c.lo <= 0:
+                continue
+            p = dot(b, direction)/norm
+            if outer:
+                abs_p = Interval(max(0, p.lo, -p.hi), max(abs(p.lo), abs(p.hi)))
+                margin = (h*c+j*abs_p-h).lo
+            else:
+                q = dot(normal, direction)/norm
+                bounds = critical_weighted_margins(c, p.square(), q.square(), w, beta)
+                margin = min(c.lo, *(bound.lo for bound in bounds))
+            best = max(best, margin)
+        if best > 0:
+            smallest_margin = best if smallest_margin is None else min(smallest_margin, best)
+            continue
+        axis = max(range(dimensions), key=lambda i: (box[i][1]-box[i][0])*(2 if i < 2 else 1))
+        lo, hi = box[axis]
+        mid = (lo+hi)//2
+        assert lo < mid < hi, ("unresolved eight-page box", face, sign, outer, box)
+        for half in ((mid, hi), (lo, mid)):
+            stack.append(box[:axis]+(half,)+box[axis+1:])
+    assert smallest_margin is not None
+    return visited, smallest_margin
+
+
+def certify_eight_critical_pages(u):
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    frames = tuple(eight_critical_frames())
+    chart_counts = []
+    margins = [SCALE, SCALE]
+    for face in range(3):
+        for sign in (1, -1):
+            counts = []
+            for i, outer in enumerate((True, False)):
+                visited, margin = eight_page_cover(frames, h, j, face, sign, outer)
+                counts.append(visited)
+                margins[i] = min(margins[i], margin)
+            chart_counts.append(tuple(counts))
+    total = sum(sum(counts) for counts in chart_counts)
+    print(f"Eight critical pages cover all six charts ({total} boxes, outer/inner: {chart_counts}).")
+    print(f"Eight-page minimum certified margins (outer/inner): {margins}/{SCALE}.")
 
 
 def unit_vector(vector):
@@ -418,6 +508,13 @@ def certify_critical_book():
     counts = [critical_book_cover(beta, reverse) for reverse in (False, True)]
     print(f"Nine critical pages cover both cyclic coordinate orders ({counts[0]} and {counts[1]} boxes).")
     certify_critical_private_fits(u)
+    for _ in range(34):
+        mid = (lower+upper)/2
+        if cubic(mid) > 0:
+            lower = mid
+        else:
+            upper = mid
+    certify_eight_critical_pages(Interval.rational(lower, upper))
 
 
 def main():

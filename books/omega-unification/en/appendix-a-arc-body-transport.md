@@ -588,6 +588,8 @@ Parallel transport distinguishes the two paths. Let $\varphi_1(x),\varphi_2(x)$ 
 
 If a clock adds under concatenation and agrees on paths with the same endpoints, fix a common start and define $F$ at each reachable point as the clock reading from that start. Wherever the paths can be concatenated, a leg between two reachable points reads the difference of their $F$ values. A smooth local one-form for this clock is $dF$. The one- and two-join routes in the waist example below return to their initial $u$. Their monotone time is the external coordinate $t$ of a static product spacetime. Their carried clocks accrue $\int\sqrt{1-v(t)^2/c^2}\,dt$, where $v(t)$ is actual spatial speed.
 
+In this regular chart, varying the common endpoint near departure lets the one-join and two-join readings determine whether such an $F$ exists. [Local criterion for an endpoint clock](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock)
+
 ### Can the full clock-rate profile count right joins? {#ou-body-equal-clock-rate-geodesics}
 
 `ARGUED` On the regular two-dimensional section of the actual boundary, let a dot denote differentiation in arclength $s$. Inverting the causal coordinate and using unit speed recovers the meridian position and velocity and the magnitude of the azimuthal velocity component.
