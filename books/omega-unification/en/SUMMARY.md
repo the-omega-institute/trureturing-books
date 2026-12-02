@@ -69,6 +69,7 @@
   - [C.8 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
   - [C.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 Clock Calibration from Prime-Power Jumps](ch03-s04-s09-s01-prime-jump-calibration.md)
+    - [Sharing and switching rates on two gate legs](ch03-s04-s09-two-leg-clock-sharing.md)
     - [Prime-power jumps, clock calibration and stable recovery](ch03-s04-s09-prime-power-local-recovery.md)
   - [C.10 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
   - [C.11 Winding certificates and critical counts for joint clock vacua](appendix-c-winding-vacua.md)
