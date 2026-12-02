@@ -558,6 +558,18 @@ $$
 
 The routes specify the order of the rotations. Comparing only stationary endpoint rates makes the itineraries equivalent. Calibrating a direction along each route gives a measurable difference at the same stations. This calculation uses a static metric and the specified spatial parallel transport. Timing a traveler also requires the speed history.
 
+<a id="mirror-two-orthogonal-clock-tidal-vector"></a>
+
+**Which readings agree for a direct comparison and for two comparisons along perpendicular legs?** `MODEL` Extend the [radial station experiment](#mirror-reunion-redshift-acceleration-curvature) to a static metric with Euclidean spatial rulers, $ds^2=N(x,y)^2dt^2-dx^2-dy^2$, where $N$ is positive and twice continuously differentiable. Use units with light speed one. Each station records its stationary acceleration $\mathbf g=\nabla\log N$ in the same parallel spatial frame. From $p$ to $q$ measure the stationary clock-rate ratio $r_{pq}=N(q)/N(p)$. For light emitted at the starting station, the ratio of received to emitted frequency is $1/r_{pq}$. Multiply the final accelerometer reading by the stationary clock-rate ratio $r_{pq}$ and subtract the initial one, calling the difference $\mathbf T_{pq}$. For every piecewise smooth route $\Gamma$,
+
+$$
+\mathbf T_{pq}=r_{pq}\mathbf g(q)-\mathbf g(p)
+=\frac{\nabla N(q)-\nabla N(p)}{N(p)}
+=\frac{1}{N(p)}\int_{\Gamma}(\operatorname{Hess}N)\,d\mathbf x .
+$$
+
+`ARGUED` The two readings compose as $r_{pu}=r_{pq}r_{qu}$ and $\mathbf T_{pu}=\mathbf T_{pq}+r_{pq}\mathbf T_{qu}$. The weight converts the second comparison to the starting clock's scale. A direct route and two perpendicular legs give the same endpoint readings. In a square of side $h$ take $p=(0,0),\ q=(h,0),\ u=(h,h)$ and choose $N=1+\lambda xy$ positive throughout the square. The first acceleration difference is $(0,\lambda h)$ and the second is $(\lambda h,0)$, with $r_{pq}=1$. Their sum is exactly the direct reading $(\lambda h,\lambda h)$. Moving the station in the $x$ direction changes its $y$ component, revealing the mixed second derivative. With the convention $\operatorname{Hess}N/N$ for the tidal tensor, both diagonal entries vanish and the off-diagonal entry is $\lambda/N$. With this convention a pair of momentarily comoving free particles separated along $x$ has relative acceleration along $y$ equal to $-\lambda/N$ times its separation. Any nonzero $\lambda$ gives agreement of endpoint comparisons in the presence of local tidal shear. The composition rule concerns calibrated stationary readings. The proper time accumulated by a traveling clock requires integrating along its worldline.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
