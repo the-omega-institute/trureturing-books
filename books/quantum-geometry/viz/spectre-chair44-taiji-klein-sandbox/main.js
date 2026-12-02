@@ -1027,6 +1027,9 @@
   const chairSubstitution = (D) => `${D.chair} + 1`;
   const chairEquation = (D) => `${chairSubstitution(D)} = ${D.sup.pieces.length}`;
   const cnt = (k) => COUNTS[k].map(String);
+  const spectreMetatiles = Number(COUNTS[1][0] + COUNTS[1][1]);
+  const spectreEquation = (say) => `${say('幽灵砖', 'Spectre')} ${cnt(1).join(' + ')} = ${spectreMetatiles}`;
+  const cyanOuterChairs = (g) => SUP3.pieces.length - 1 - Number(g.mode === 'mirror');
   function regimeOf(m) {
     const g = m[state.scene];
     const extra = state.scene === 'chair' ? '-' + state.chairMode : state.scene === 'solenoid' ? '-' + state.fold : '';
@@ -1049,8 +1052,8 @@
       default: {
         const g = m.audit,
           D = DIMS[clamp(Math.round(g.v), 0, 2)];
-        const name = D.d === 2 ? L('L 椅 ', 'L-chair ') : '';
-        return `${dimText(g)} · ${name}${chairEquation(D)}`;
+        const equation = D.d === 2 ? spectreEquation(L) : chairEquation(D);
+        return `${dimText(g)} · ${equation}`;
       }
     }
   }
@@ -1112,8 +1115,15 @@
         return [['cy', L('Tile(1, 1) · 一种手性', 'Tile(1, 1) · one hand')], ['mg', L('镜像砖', 'mirror tile')], ['vi', L('转过 30° 的同手性砖', 'same hand turned by 30°')], ['ik', L('平直参考滑移轴 g', 'flat-reference glide axis g')], HANDLE_ITEM()];
       case 'mystic':
         return [['cy', L('幽灵 S', 'Spectre S')], ['vi', L('神秘 M（两块）', 'Mystic M (two tiles)')], ['mg', L('奇数层轮廓', 'odd-level outline')], HANDLE_ITEM()];
-      case 'chair':
-        return [['cy', L('外椅 · 7', 'outer chairs · 7')], ['vi', L('中心椅 · 1', 'central chair · 1')], ['mg', L('镜像椅', 'mirror chair')], ['ik', L('手性旗', 'hand flags')], HANDLE_ITEM()];
+      case 'chair': {
+        const count = cyanOuterChairs(m.chair);
+        const items = [
+          ['cy', L(`外椅 · ${count}`, `outer chairs · ${count}`)],
+          ['vi', L('中心椅 · 1', 'central chair · 1')]
+        ];
+        if (m.chair.mode === 'mirror') items.push(['mg', L('镜像椅 · 1', 'mirror chair · 1')]);
+        return [...items, ['ik', L('手性旗', 'hand flags')], HANDLE_ITEM()];
+      }
       case 'solenoid': {
         const twisted = m.solenoid.fold === 'twisted';
         return [
@@ -1194,10 +1204,10 @@
       default: {
         const g = m.audit,
           D = DIMS[clamp(Math.round(g.v), 0, 2)],
-          equation = chairEquation(D);
+          equations = D.d === 2 ? [spectreEquation(ZH), spectreEquation(EN)] : [chairEquation(D), chairEquation(D)];
         return {
           long: two(`${dimText(g)}：当前底座着色；小图比较二维幽灵砖的 8 个子超砖单元、三维椅的 8 把子椅和四维超椅的 16 把子椅。`, `${dimText(g)}: the current pedestal in colour; the plot compares 8 Spectre metatiles in 2D, 8 child chairs in 3D, and 16 child chairs in 4D.`),
-          fig: two(`${dimText(g)} · ${D.d === 2 ? 'L 椅 ' : ''}${equation}。`, `${dimText(g)} · ${D.d === 2 ? 'L-chair ' : ''}${equation}.`)
+          fig: two(`${dimText(g)} · ${equations[0]}。`, `${dimText(g)} · ${equations[1]}.`)
         };
       }
     }
@@ -1230,8 +1240,9 @@
       const g = m.chair,
         cpiece = SUP3.pieces.find((p) => p.kind === 'centre');
       N('centre', offOut(toWorld([2, 2, 3], chairOffset(cpiece, g.lam)), [0, 0, 0], 20), lens ? L('中心 Chair44', 'central Chair44') : L('中心椅 · 1', 'central · 1'), 'c-vi');
-      N('outer', offOut(toWorld([4, 0, 2], chairOffset(SUP3.pieces[1], g.lam)), [0, 0, 0], 18), lens ? L('7 把外椅', '7 outer chairs') : L('外椅 · 7', 'outer · 7'), 'c-cy');
-      if (state.chairMode === 'mirror') {
+      const count = cyanOuterChairs(g);
+      N('outer', offOut(toWorld([4, 0, 2], chairOffset(SUP3.pieces[1], g.lam)), [0, 0, 0], 18), lens ? L(`${count} 把外椅`, `${count} outer chairs`) : L(`外椅 · ${count}`, `outer · ${count}`), 'c-cy');
+      if (g.mode === 'mirror') {
         const mp = SUP3.pieces.find(isMirror);
         N('mirror', offOut(toWorld([0, 4, 4], chairOffset(mp, g.lam)), [0, 0, 0], 20), L('镜像椅', 'mirror chair'), 'c-mg');
       }
@@ -1247,10 +1258,7 @@
       }
     }
     if (s === 'audit') {
-      const labels = DIMS.map((D) => {
-        const name = D.d === 2 ? L('L 椅 ', 'L-chair ') : '';
-        return `d = ${D.d} · ${name}${chairSubstitution(D)}`;
-      });
+      const labels = DIMS.map((D) => `d = ${D.d} · ${D.d === 2 ? spectreEquation(L) : chairSubstitution(D)}`);
       AU_X.forEach((x, i) => N('au' + i, [x, 1.3, 0.05], labels[i], abs(m.audit.v - i) < 0.5 ? 'c-cy' : 'c-ik'));
     }
   }
@@ -1569,7 +1577,7 @@
       const g0 = m.audit;
       $('plotTitle').innerHTML = L('Spectre、三维椅与四维超椅的代换及边界计数（对数坐标）', 'Substitution and boundary counts for the Spectre, 3D chair and 4D hyperchair (log scale)');
       $('plotMeta').innerHTML = kept(dimText(g0));
-      const pieces = [8, DIMS[1].sup.pieces.length, DIMS[2].sup.pieces.length],
+      const pieces = [spectreMetatiles, DIMS[1].sup.pieces.length, DIMS[2].sup.pieces.length],
         cells = [NE, DIMS[1].panels, DIMS[2].panels];
       strip(cv, [[P.cyan, L('子超砖或子椅', 'metatiles or child chairs'), 'dot'], [P.violet, L('边界单元', 'boundary cells'), 'dot'], NOW], [1.5, 4.5], 2, 6.6, { xTicks: [[2, 'd = 2'], [3, '3'], [4, '4']], yTicks: [[3, '8'], [4, '16'], [5, '32'], [6, '64']] }, (g) => {
         [2, 3, 4].forEach((d, i) => {

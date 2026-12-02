@@ -189,7 +189,7 @@ The third card checks the undecorated `Chair44` carrier and its doubled chair ce
 **The `7 + 1 = 8` assembly of seven-octant chairs (`chair44-seven-eighths-octant-superchair`).** Move $\lambda\in[0,1]$ to see the violet central child fit into the inward notches of the seven outer children. All eight children are off their seats for $0\le\lambda<1$. At $\lambda=1$ in the homochiral mode they cover the $56$ unit cubes of the doubled chair exactly.
 :::
 
-To compare the endpoints, use **Open full screen** below the figure, set $\lambda=1$, and select **Mirror defect**. Six outer chairs and the central chair are seated, while the magenta outer chair remains off its seat. The plot’s current marker shows $114$ exposed panels and the homochiral reference remains at $96$. Moving that outer chair removes nine face adjacencies, giving $96+2\cdot9=114$ exposed panels. The frame flags and displacement are model markers. The $2{,}388\to44\to30$ contact counts and the one-in-$2{,}187$ frame lock come from Tsiokos's enumeration.
+The linked lab’s seven-octant chair experiment (card 3) compares the two endpoints at $\lambda=1$. In the mirror-defect case, six outer chairs and the central chair are seated, while the magenta outer chair remains off its seat. The plot’s current marker shows $114$ exposed panels and the homochiral reference remains at $96$. Moving that outer chair removes nine face adjacencies, giving $96+2\cdot9=114$ exposed panels. The frame flags and displacement are model markers. The $2{,}388\to44\to30$ contact counts and the one-in-$2{,}187$ frame lock come from Tsiokos's enumeration.
 
 ::: {.example #ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit title="Quantitative Audit: Five-Step Spectre–Mystic Convergents, Exact Pell Invariant, and Cross-Dimensional Chair44 Ledger"}
 Integer matrix arithmetic checks the aggregated `Spectre` substitution counts. Unit cubes and their higher-dimensional counterparts check the undecorated chair carriers (`manual derivation` / `NUM`).
@@ -229,7 +229,7 @@ The fourth card compares a figure-eight parametrization of a Klein bottle, a fin
 **Klein-bottle throat normal and finite spiral-shell drawing (`klein-solenoid-frustration-aperiodic-projection`).** The figure-eight parametrization satisfies $F(u+2\pi,v)=F(u,-v)$. Choose a continuous unit normal along the regular throat loop $v=0$. Its dot product with the initial normal is $+1$, $-1$, and $+1$ at $0^\circ$, $360^\circ$, and $720^\circ$, respectively. The comparison with physical spin-$\frac12$ is a MODEL analogy. At $\theta=720^\circ$, the four counts $S_L+M_L$ give $1,8,63,496$ marks, $568$ in all. The spiral mode draws them at Vogel coordinates, with odd shells winding in the opposite direction and a drawing height step of $0.045$.
 :::
 
-Use **Open full screen** below the figure, set $\theta=720^\circ$, and select **Grid at one height** to see the same $568$ marks in violet on a single plane.
+In the linked lab’s Klein-bottle throat experiment (card 4), the grid at one height shows the same $568$ marks in violet at $\theta=720^\circ$.
 
 Four congruent copies of the undecorated L-chair make a doubled chair even though $\mathrm{SO}(2)$ is Abelian. The `Spectre` matching rules and composition determine the role of `Mystic`. The relief contact constraints of `Chair44` determine which $\mathrm{SO}(3)$ frame assignment is legal. The group comparison is a MODEL analogy. The undecorated four-dimensional chair $C_4=[0,2]^4\setminus(1,2]^4$ has an exact $15+1=16$ substitution covering $240$ unit hypercubes. Kamenetsky's coarsening obstruction concerns the symmetric lock-marking families examined there. General four-dimensional lock marking remains OPEN. The splitting $\mathfrak{so}(4)\cong\mathfrak{su}(2)_L\oplus\mathfrak{su}(2)_R$ supplies a further structural comparison.
 
@@ -239,7 +239,7 @@ The fifth card shows a curved Spectre, a seven-cube chair, and a four-dimensiona
 **Substitutions across dimensions (`dimension-three-homochiral-lock-vs-4d-obstruction`).** Switching among $d\in\{2,3,4\}$ highlights the corresponding single tile.
 :::
 
-Use **Open full screen** below the figure to see the plot and readouts. The plot compares $8$ Spectre metatiles, $8$ three-dimensional child chairs, and $16$ four-dimensional child chairs, alongside the $14$, $24$, and $64$ boundary cells of the corresponding single tiles. The evidence readout separately checks the undecorated L-chair, chair, and hyperchair substitutions cell by cell. Their $4$, $8$, and $16$ children cover the $12$, $56$, and $240$ cells of the doubled chairs, respectively.
+The linked lab’s cross-dimensional substitution experiment (card 5) plots $8$ Spectre metatiles, $8$ three-dimensional child chairs, and $16$ four-dimensional child chairs, alongside the $14$, $24$, and $64$ boundary cells of the corresponding single tiles. The evidence readout separately checks the undecorated L-chair, chair, and hyperchair substitutions cell by cell. Their $4$, $8$, and $16$ children cover the $12$, $56$, and $240$ cells of the doubled chairs, respectively.
 
 ---
 

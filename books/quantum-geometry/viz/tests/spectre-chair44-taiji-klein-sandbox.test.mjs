@@ -324,14 +324,31 @@ for (const lang of ['zh', 'en']) {
     && endLabels.includes(shells.join(' + ')) && same(shellLegend, [true, true, false])
     && same(gridLegend, [false, false, true]), JSON.stringify({ startLabels, endLabels, startNote, shellLegend, gridLegend }));
 
+  const outerLegend = zh ? '外椅' : 'outer chairs';
+  const outerTag = zh ? '外椅' : 'outer';
+  const magentaLegend = lab.locator('#legend span:has(.sw.mg)');
+  await click('[data-lam="4"]');
+  await click('[data-mode="homochiral"]');
+  check(`the ${lang} homochiral assembly labels seven cyan outer chairs`,
+    (await legendText('cy')) === `${outerLegend} · 7`
+    && (await stageLabels()).includes(`${outerTag} · 7`)
+    && (await magentaLegend.count()) === 0);
+  await click('[data-mode="mirror"]');
+  check(`the ${lang} mirror assembly labels six cyan outer chairs and one magenta chair`,
+    (await legendText('cy')) === `${outerLegend} · 6`
+    && (await stageLabels()).includes(`${outerTag} · 6`)
+    && (await legendText('mg')) === (zh ? '镜像椅 · 1' : 'mirror chair · 1')
+    && (await stageLabels()).includes(zh ? '镜像椅' : 'mirror chair'));
+
   const { hud } = await click('[data-dim="0"]');
-  const lChair = zh ? 'L 椅' : 'L-chair';
-  const tag = `d = 2 · ${lChair} 3 + 1`;
+  const spectre = zh ? '幽灵砖' : 'Spectre';
+  const tag = `d = 2 · ${spectre} 7 + 1 = 8`;
   const { fig } = await lab.evaluate(() => window.SPECTRE_KLEIN_DEBUG.noteAt(0));
-  check(`the ${lang} audit distinguishes the L-chair substitution from the Spectre`,
-    (await stageLabels()).includes(tag) && hud.big.includes(`${tag} = 4`)
-    && fig[lang].includes(`${tag} = 4`)
-    && hud.sub.includes(zh ? '7 + 1 = 8 个超砖单元' : '7 + 1 = 8 metatiles'), JSON.stringify({ hud, fig }));
+  const chairCounts = await readout('roAudit');
+  check(`the ${lang} pedestal identifies the Spectre and the separate readout counts undecorated chairs`,
+    (await stageLabels()).includes(tag) && hud.big.includes(tag)
+    && fig[lang].includes(tag) && chairCounts === 'd = 2 · 3 + 1 · 7 + 1 · 15 + 1'
+    && hud.sub.includes(zh ? '7 + 1 = 8 个超砖单元' : '7 + 1 = 8 metatiles'), JSON.stringify({ hud, fig, chairCounts }));
 }
 
 for (const [station, { d, chair: cells, unitBox: box, doubled: target, panels: faces, outside }] of dimensions.entries()) {
