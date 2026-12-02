@@ -1,6 +1,6 @@
 # 附录 B 受控术语词典、六层证据总账与实时形式化统计
 
-本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供四份核心速查总表：全书受控中英术语与数学符号词典、六层认识论证据分层总账、双座五卡交互实验室 `OMEGA//UNIFY`（`behrend-unification-lab`）与 `OMEGA//UNIFY-BRIDGE`（`omega-unification-taiji-hexagram-rh-bridge-lab`）及九幅双语定制静态图索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。上游复算仓库结构、`ShellProjection.lean` 与 34 支代表性脚本索引见 [附录 A](appendix-a.md)。
+本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供五份核心速查总表：全书受控中英术语与数学符号词典（B.1）、六层认识论证据分层总账（B.2）、各章实验、影片与静态图索引（B.3）、基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建期实时生成的全书形式化验证统计（B.4），以及**全书重组章节与九篇附录对十大已知物理支柱的全景匹配与跨卷组合总图**（[B.5](appendix-b-known-physics-atlas.md)）。原附于本附录下的自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书现已独立归入 [附录 I](appendix-i.md)；上游复算仓库与脚本索引见 [附录 A](appendix-a.md)。[第十五章的影片与工作台](ch15-unified-verdict-and-open-roadmap.md#watch-four-question-ledger)中，影片梳理四问的条件与开放问题，工作台可复算球壳、绕数和记忆秩等例子。
 
 ## B.1 受控双语术语与核心符号词典 {#sec-ou-appb-glossary}
 
@@ -552,7 +552,7 @@ $$
 给定库中完整的 `ZeroData` $Z$，包括互异零点 $\rho_n$、精确解析重数 $m_n$、穷尽性、两种对称及局部有限性。令 $I_Z=\{(n,k)\in\mathbb N^2:k<m_n\}$，$H_Z=\ell^2(I_Z;\mathbb C)$。同高镜像保持重数，因而诱导坐标对合 $\sigma$ 与自伴对合等距算子 $(J_Z\psi)(v)=\psi(\sigma v)$。记 $[\psi,\phi]_Z=\langle\psi,J_Z\phi\rangle$，并令 $C_Z$ 为对角系数 $c_n=(\rho_n-1)/\rho_n$ 定义的有界凯莱算子。
 
 ::: {.theorem #thm-ou-appb-mirror-j-unitarity title="镜像凯莱守恒与严格负方向" lean="D5/S3/Midline/Cayley/CanonicalZetaCayleyJUnitary.zeroCayleyOperator_j_unitary D5/S3/Midline/Cayley/CanonicalZetaMirrorFundamentalSymmetry.mirror_odd_vector_strictly_negative"}
-对任意上述 `ZeroData` $Z$，不添加 RH 假设，恒有
+对任意上述 `ZeroData` $Z$，仅由零点的镜像对称即得
 
 $$
 C_Z^*J_ZC_Z=J_Z.
@@ -937,12 +937,15 @@ $$
 
 这个组合明确了算术估计要完成的任务；它本身没有补出新的 $M=1$ 算术上界。紧凑版的 [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28)实际在相容的共同模数下处理全部特征：无零扭曲消掉留数和中的全部负项，而任一目标零点贡献正整数重数。Brox 的固定模数余项衰减作用于估计端，并不代替这一步非抵消选择。简单的是变换的极点，$m$ 仍可大于 $1$；因此这不证明零点单重性，也不把 Dirichlet 论证扩展为一般 Dedekind、Hecke 或 Artin GRH，更不构成独立于原算术证明的人类证明。
 
-## B.3 双座交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
+## B.3 各章实验、影片与静态图 {#sec-ou-appb-media-map}
 
-本书配有两座交互三维与数值实验室——**`OMEGA//UNIFY`**（目录标识 `behrend-unification-lab`）与跨栈桥接收官工作台 **`OMEGA//UNIFY-BRIDGE`**（目录标识 `omega-unification-taiji-hexagram-rh-bridge-lab`）——以及 **9 幅双语定制语义静态图**（由 `books/omega-unification/figures/` 下的脚本按主题与印刷版统一配色角色生成：绿色与蓝色保留给 Lean 核验与零公理内核、紫色标记书面证明与精确证书及已证锐障、琥珀色标记当前模型选择、红色严格保留给开放前沿）。下表先列出两座交互实验室各张实验卡的部署位置与操控对象：
+从本章实验卡可打开完整工作台。各章影片提供双语镜头菜单，可按主题选看。
 
 | 实验室代号与实验卡 ID | 核心实验对象与实时读数 | 正文嵌入章 | 综合工作台入口 |
 | :--- | :--- | :---: | :---: |
+| **`OMEGA//PHASE`** | 虚轴夹角、临界线、凯莱旋转与三重对称 | [2](ch02-quaternion-clocks-and-haar-zeros.md), [3](ch03-riemann-zeros-fejer-and-landau.md), [8](ch08-flavor-hierarchy-and-ckm.md), [9](ch09-proton-stability-and-baryon-triality.md) | 点卡下方的全屏链接 |
+| **`OMEGA//BALANCE`** | 阈值投影、左右迹权与等深真空 | [4](ch04-gauge-crossings-and-monotone-barriers.md), [5](ch05-kinetic-trace-and-uv-ceilings.md), [6](ch06-higgs-portals-and-electroweak-scale.md) | 点卡下方的全屏链接 |
+| **`OMEGA//CURVATURE`** | 铰链角亏与四层真空抵消 | [10](ch10-regge-gravity-and-spin2.md), [11](ch11-induced-gravity-and-dark-energy.md) | 点卡下方的全屏链接 |
 | **`OMEGA//UNIFY`** · `shell-clocks` · `closest-pair` | 十九点贝伦德球壳（$r^2 = 867$，底层 135 原边）的弦类与双钟相位。最近点对卡比较三颗完整对角壳的最短平方弦长 | [第一章](ch01-behrend-shell-and-frequencies.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `three-gen-gap` | 五种荷质量谱随双钟角滑动，实时对比站点方差分界 $T$、固定分界 $9$ 与全环面三轻模共同谱隙 $(8.685, 9.6)$ | [第七章](ch07-chiral-three-generations.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `clock-bands` | 共同算术钟前六项约束下的三高度带 $B$ 谱权浓缩（$>99.931\%$）与第七项 35 位码分离 | [第十二章](ch12-shared-arithmetic-clock.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
