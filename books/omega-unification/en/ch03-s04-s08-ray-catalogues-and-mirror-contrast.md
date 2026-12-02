@@ -726,6 +726,21 @@ $$
 
 A junction channel $\rho\mapsto\lambda\rho+(1-\lambda)\operatorname{diag}\rho$, $0\le\lambda\le1$, gives return probability $(11+16\lambda)/27$. The clock time, both propagators, and endpoint probes are fixed throughout. This finite sum of path amplitudes uses the specified three-mode coupler and junction operation. The native gates supply the cyclic labels.
 
+<a id="mirror-native-tetra-record-phase-threshold"></a>
+
+**How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?** `MODEL` Four paths with matched clocks leave records $e_1=(1,0)$ and $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$ for $k=0,1,2$ in the same two-level environment. Write $G_{ij}=e_i^*e_j$. Mixing this preparation with complete dephasing gives $C(p)=pG+(1-p)I$ for $0\le p\le1$. Measure the pairwise complex overlaps in a common phase reference with normalized diagonal. Tetrahedral records in phase damping are studied by [Kayser, Luoma and Strunz](https://doi.org/10.1103/PhysRevA.92.052117).
+
+`ARGUED` Direct calculation gives $\sum_j e_je_j^*=2I_2$, hence $G^2=2G$, and $|G_{ij}|=1/\sqrt3$ for $i\ne j$. Put $P=G/2$ and measure $F(C)=\operatorname{tr}(PC)/4$. Then $P$ is a projector and $F(C(p))=(1+p)/2$. Maximizing over unit scalar phases $z_j$ aligns the four summands for each two-level unit vector $\psi$, giving
+
+$$
+\max_{|z_j|=1}F(zz^*)=\frac18\left(\max_{\|\psi\|=1}\sum_j|e_j^*\psi|\right)^2
+=\frac{2+\sqrt3}{4}.
+$$
+
+To evaluate the last maximum let $x_j=|e_j^*\psi|^2$. The four unit Bloch vectors $n_j$ are vertices of a regular tetrahedron, so $\sum n_j=0$ and $\sum n_j n_j^\top=4I_3/3$. Writing $u$ for the unit Bloch vector of $\psi$ gives $x_j=(1+n_j\cdot u)/2$, hence $\sum x_j=2$ and $\sum x_j^2=4/3$. If one entry is zero or one, the other three must be equal. At any constrained extremum with $0<x_j<1$, $1/(2\sqrt{x_j})$ is affine in $x_j$. Strict convexity allows at most two distinct values. If one value occurs only once, the two constraints put that entry on the boundary. In the remaining interior case the values $(1\pm1/\sqrt3)/2$ each occur twice. Here $\bigl(\sum\sqrt{x_j}\bigr)^2=4+4\sqrt{2/3}$. The two boundary cases give $6$ and $4+2\sqrt3$. The maximum is attained at $\psi=e_1$.
+
+Conversely let $A=\sqrt3G+(1-\sqrt3)I$. All entries of its four columns have modulus one. Sampling those columns equally gives $AA^*/4=C(\sqrt3/2)$. Independent fair signs have correlation matrix $I$, and mixing with them covers all $0\le p\le\sqrt3/2$. Thus precisely those $p$ admit a mixture of arbitrarily correlated scalar phases in this family. If every complex off-diagonal overlap has absolute error at most $\epsilon$, their twelve contributions to $F$ give total error at most $\sqrt3\,\epsilon/2$. An observed value above $(2+\sqrt3)/4$ by more than that margin excludes the entire scalar phase model.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
