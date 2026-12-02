@@ -959,6 +959,21 @@ $$
 $$
 若每制备一份记忆前都独立重抽方向，则两种模型都给出 $(I/2)^{\otimes n}$，任意份数的最佳正确率均为 $1/2$。四份读数的差别来自它们共享同一次路径选择。
 
+<a id="mirror-pole-circle-memory-error-exponent"></a>
+
+**把[同一个中点方向的四份记忆](#mirror-pole-circle-four-coherent-memory-copies)推广到任意 $n$ 份，误判概率会怎样变化？** `MODEL` 仍比较原来的四个等概率方向与整体转过 $\theta$ 的四个方向，共享一次方向抽取并允许对全部记忆作联合测量。依激发数 $k$ 模四分块，记
+$$
+p_r=2^{-n}\sum_{k\equiv r(4)}\binom nk,\qquad
+b_r=2^{-n}\sum_{k\equiv r(4)}\binom nk e^{ik\theta},\qquad 0\le r<4,
+$$
+其中各和取 $0\le k\le n$。`ARGUED` 每块内两种制备各为一个秩至多一的正算子，向量范数平方均为 $p_r$，向量内积为 $b_r$（至多相差复共轭）。它们的差的迹范数为 $2\sqrt{p_r^2-|b_r|^2}$，所以等先验最优正确率为 $P_n=1/2+(1/2)\sum_r\sqrt{p_r^2-|b_r|^2}$。
+
+四次单位根滤波给 $b_r=(1/4)\sum_{\ell=0}^3 i^{-r\ell}[(1+i^\ell e^{i\theta})/2]^n$。四个括号的模平方依次为 $4/5,1/10,1/5,9/10$。唯一最大项给出 $|b_r|\sim(1/4)(9/10)^{n/2}$，且 $p_r\to1/4$。将 $p_r-\sqrt{p_r^2-|b_r|^2}$ 写成 $|b_r|^2/(p_r+\sqrt{p_r^2-|b_r|^2})$ 再求和，便得
+$$
+1-P_n\sim \tfrac14(9/10)^n .
+$$
+这里增长的是对同一条已选行程制备的记忆数。路线的终点和两种钟的读数在两套方向制备下仍然相同。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
