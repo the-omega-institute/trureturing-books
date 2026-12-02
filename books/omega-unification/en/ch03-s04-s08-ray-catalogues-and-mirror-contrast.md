@@ -931,6 +931,14 @@ The rejection share among errors tends to $(2+r(a))/(4+r(a))$. As $a\downarrow0$
 
 A different instrument assigns a time $w_g$ to each address independently of the register. Passing all the route comparisons requires $w_g=c+\phi(T_gx)-\phi(x)$. Each $T_g$ permutes a finite set. Summing around one full cycle of that permutation gives $w_g=c$. The converse follows immediately, so all sixty-four addresses must take equal time for this instrument. Restricted to its $64$-dimensional parameter space the comparisons have a one-dimensional nullspace. A basis of $63$ independent comparisons can therefore be selected. The counts depend on which variables the clock actually registers.
 
+<a id="mirror-arc-bounded-switch-clock-moments"></a>
+
+**If a beat has at most $s$ speed changes, do [finitely many clock moments](#mirror-arc-arbitrary-finite-clock-signature) identify the complete switching schedule?** `MODEL` Use the two known speeds with $u(t)=5(r-q)\in\{-1,1\}$. Allow real switching times and ignore values at individual switching instants. Keep consecutive readings $L_j=\int_0^1 t^j u(t)\,dt$.
+
+`ARGUED` The difference between two schedules has at most $s$ alternations of sign on its nonzero intervals. Between sample points of opposite difference sign both schedules must switch at least once. Choose a real polynomial of degree at most $s$ with a root at each change of sign, including changes separated by a zero interval. Its overall sign can be chosen so its product with the difference is nonnegative almost everywhere and positive on an interval. Equality of $L_0,\ldots,L_s$ would force this integral to vanish. These moments thus determine the schedule up to equality almost everywhere.
+
+For $s\ge1$, retaining only $L_0,\ldots,L_{s-1}$ permits a pair with identical readings. Use switch times $t_j=[1-\cos(j\pi/(s+1))]/2$ and alternate signs between them. Under $t=(1-\cos\theta)/2$ the signal becomes $\operatorname{sgn}\sin((s+1)\theta)$. For $k<s$ the function $(1-\cos\theta)^k\sin\theta$ contains only sine frequencies at most $s$, orthogonal to this sign function on $[0,\pi]$. Thus the schedule and its sign reversal give zero for the first $s$ moments. The instantaneous speed settings may be rational while this sharpness construction allows irrational switch times.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
