@@ -127,10 +127,7 @@ On a common circle in the first quadrant, a smaller component difference gives a
 Can two routes that share a leg match both total length and endpoint with rational controls? Let $a,b,c$ be the half-angle tangents of the three legs, in order. Write $C(x)=(1-x^2)/(1+x^2)$, $S(x)=2x/(1+x^2)$ and use $\sigma=+1$ for like turn signs, $\sigma=-1$ for opposite signs. Abbreviate $C(a),S(a)$ to $C_a,S_a$ and use the same convention for $b,c$. The three-leg endpoint cosine is $T=C_a C_b C_c+\sigma S_a S_c$. The two-leg route of the same length has cosine $U=C_a(C_bC_c-S_bS_c)$ if it retains the first outer leg, or $V=C_b(C_aC_c-S_aS_c)$ if it retains the middle leg.
 
 ::: {.theorem #thm-ou-cayley-shared-leg-gap title="Endpoint cosine gaps with one shared leg" lean="D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap"}
-Let $a,b,c\in\mathbb Q$ satisfy $0<a\le1$, $b>0$ and $c\ne0$. Then $U-T=-S_c(C_aS_b+\sigma S_a)$ and $V-T=-(C_b+\sigma)S_aS_c\ne0$. The equality $U=T$ holds exactly when $\sigma=-1$ and $S_a=C_aS_b$. Such a match yields a right triangle of positive rational side lengths and area one. The equal-setting identity has a wider algebraic domain. For any $p\in\mathbb Q$, take $a=b=c=p^{-1}$ and $\sigma=-1$, with $0^{-1}=0$, and let $g(p)=U-T$. Then $g(p)=8p^2/(p^2+1)^3$, and for any $q\in\mathbb Q$ with $q^2\ge p^2$,
-$$
-\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}.
-$$
+Let $a,b,c\in\mathbb Q$ satisfy $0<a\le1$, $b>0$ and $c\ne0$. Then $U-T=-S_c(C_aS_b+\sigma S_a)$ and $V-T=-(C_b+\sigma)S_aS_c\ne0$. The equality $U=T$ holds exactly when $\sigma=-1$ and $S_a=C_aS_b$. Such a match yields a right triangle of positive rational side lengths and area one. The equal-setting identity has a wider algebraic domain. For any $p\in\mathbb Q$, take $a=b=c=p^{-1}$ and $\sigma=-1$, with $0^{-1}=0$, and let $g(p)=U-T$. Then $g(p)=8p^2/(p^2+1)^3$, and for any $q\in\mathbb Q$ with $q^2\ge p^2$ we have $\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}$.
 :::
 
 ::: proof
@@ -316,6 +313,8 @@ Zero counting gives $e_T/a_T^3\asymp(\log T)^4/T$, so it suffices that $T\eta^2/
 ### How many fresh calls distinguish the equal-time routes? {#ou-body-holonomy-fresh-call-budget}
 
 Independently redraw the already constructed three-slot composite under the same hidden route. The population separation condition above suffices for an exact adaptive discrimination lower bound. With the two alternatives calibrated, the minimum fixed-confidence budget has order $a_T^{-6}\eta^{-4}$ and an exact asymptotic constant. The fixed geometric analyzer attains the same order. [Theorem and complete proof](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
+
+A separate observation interface adds just one disclosed total phase-parity sign and gives the same forward cubic channel without an additive Landau remainder on an exactly calibrated weighted $\ell^1$ domain. Its actual route separation at fixed feasible $T$, fresh-call converse and full equal-time controls appear in the [exact finite-height flagged readout](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-finite-phase-parity).
 
 ### How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-clairaut-speed-noise}
 

@@ -129,10 +129,7 @@ $$
 若两路使用同一条腿，能否用同一套有理刻度匹配总长与端点？设三腿半角正切依次为 $a,b,c$。记 $C(x)=(1-x^2)/(1+x^2)$、$S(x)=2x/(1+x^2)$，以 $\sigma=\pm1$ 记录两次同向或异向转弯。写 $C_a=C(a)$、$S_a=S(a)$，其余下标同理。三腿的端点余弦是 $T=C_a C_b C_c+\sigma S_a S_c$。等长两腿路若保留第一条外腿，其端点余弦为 $U=C_a(C_bC_c-S_bS_c)$；若保留中腿，则为 $V=C_b(C_aC_c-S_aS_c)$。
 
 ::: {.theorem #thm-ou-cayley-shared-leg-gap title="共用一腿时的端点余弦差" lean="D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap"}
-设 $a,b,c\in\mathbb Q$、$0<a\le1$、$b>0$、$c\ne0$。则 $U-T=-S_c(C_aS_b+\sigma S_a)$，$V-T=-(C_b+\sigma)S_aS_c\ne0$。$U=T$ 当且仅当 $\sigma=-1$ 且 $S_a=C_aS_b$；此时存在面积为一的正有理直角三角形。等参数恒等式的代数定义域更广。对任意 $p\in\mathbb Q$，取 $a=b=c=p^{-1}$、$\sigma=-1$，令 $g(p)=U-T$，约定 $0^{-1}=0$。则 $g(p)=8p^2/(p^2+1)^3$，且对任意 $q\in\mathbb Q$、$q^2\ge p^2$，
-$$
-\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}.
-$$
+设 $a,b,c\in\mathbb Q$、$0<a\le1$、$b>0$、$c\ne0$。则 $U-T=-S_c(C_aS_b+\sigma S_a)$，$V-T=-(C_b+\sigma)S_aS_c\ne0$。$U=T$ 当且仅当 $\sigma=-1$ 且 $S_a=C_aS_b$；此时存在面积为一的正有理直角三角形。等参数恒等式的代数定义域更广。对任意 $p\in\mathbb Q$，取 $a=b=c=p^{-1}$、$\sigma=-1$，令 $g(p)=U-T$，约定 $0^{-1}=0$。则 $g(p)=8p^2/(p^2+1)^3$，且对任意 $q\in\mathbb Q$、$q^2\ge p^2$，有 $\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}$。
 :::
 
 ::: proof
@@ -318,6 +315,8 @@ $$
 ### 区分等时路线需要多少次新鲜调用？ {#ou-body-holonomy-fresh-call-budget}
 
 在同一隐藏路线下独立重抽已构造的三槽复合，只需上述平均分离条件，就有精确的自适应判别下界。校准两备择后，最小固定置信度预算有阶 $a_T^{-6}\eta^{-4}$ 及精确渐近常数，固定几何分析轴也达到同阶。[定理与完整证明](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
+
+另一个观察接口只增加一个公开的总相位奇偶符号，在精确有限校准的加权 $\ell^1$ 域内给出无加性 Landau 余项的同一次前向三次信道。其固定可行 $T$ 的实际路线分离、新鲜调用下界与完整等时控制见[有限高度的精确旗标读数](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-finite-phase-parity)。
 
 ### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
 

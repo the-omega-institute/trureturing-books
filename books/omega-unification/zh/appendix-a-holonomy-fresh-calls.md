@@ -288,3 +288,234 @@ $$
 若样本均值的绝对值大于 $g_T/2$，判为两次接合，否则判为一次接合。对充分小的尺度，$|\mu_1|\le g_T/4$ 且 $|\mu_2|\ge3g_T/4$。符号的 Hoeffding 界把每个条件错误控制在 $2\exp(-ng_T^2/32)$ 以内，故固定 $\delta>0$ 时 $O(\Delta_T^{-2})$ 次调用足够。公共模拟给出任意策略的 $\Omega(\Delta_T^{-2})$ 下界。此检验仅用已知几何幅度，无需两均值中点或 $u$ 的校准。
 
 这里的增量是对 G.12 的实际等时信道构造 Choi 正的精确公共模拟，进而在平均分离条件下得到自适应下界。环境参数化模拟、Bernoulli 正态极限与第 15 章的预算夹逼提供已有方法。结合零点计数 $a_T\asymp1/\log T$，本读数的调用阶为 $(\log T)^6\eta^{-4}$。上述理想日程给出每个复合的时长；调用数定理不为校准、私有标签生成或自适应处理赋予物理成本。
+
+## 一个总相位旗标给出有限高度的精确三次读数 {#ou-body-holonomy-finite-phase-parity}
+
+**MODEL / ARGUED** 给同一次前向实验增加一个公开的总奇偶符号，就能在固定可行截高 $T$ 下精确选出三次项，去掉加性的 Landau 读出余项。控制器仍私下保存零点、偏移、原生标签、相位开关和各槽符号。下面规定这个独立的观察接口，并证明它的校准域、算子恒等式与新鲜调用下界；前面固定相位、无旗标的接口和预算条件保持原义。
+
+**有限校准与有界随机符号。** 沿用 $N(T)>0$、$a_T$ 和六素数次序。每槽先按 G.12 抽取一个零点及六个独立偏移，三槽的全部基础抽样相互独立。取基础左相位为 $0$、右相位为 $\pi/2$，记基础六符号为 $b_p$。有限目录给出精确左边际
+
+$$
+m_p(T)=\mathbb E_T b_p
+=\frac{2}{\pi N(T)}\sum_{0<\gamma\le T}
+\cos(\gamma\log p),\qquad p\in\mathcal P_L,
+$$
+
+其中和按解析重数计数。再独立抽取六个公平开关 $\varepsilon_p\in\{\pm1\}$，在 $\varepsilon_p=-1$ 时把该相位加 $\pi$。实际门符号为 $s_p=\varepsilon_pb_p$，余弦零点仍为零概率事件。对目标左向量 $c$，取
+
+$$
+\theta_p=\frac{a_Tc_p}{m_p(T)},\qquad
+h_c(\varepsilon)=\sum_{p\in\mathcal P_L}\theta_p\varepsilon_p,
+\qquad
+\Pr(F_\tau=f\mid\text{全部基础抽样},\varepsilon)
+=\frac{1+fh_c(\varepsilon)}2 .
+$$
+
+用独立于全部基础抽样及开关的私有均匀随机数实现最后一次抽签；不同槽的随机数相互独立。此处 $F_\tau$ 是槽 $\tau$ 的私有符号。这个线性选择规则可实现的充要条件是
+
+$$
+c_p=0\ \text{若 }m_p(T)=0,\qquad
+\sum_{p:m_p(T)\ne0}\frac{a_T|c_p|}{|m_p(T)|}\le1.
+\tag{FP1}
+$$
+
+零坐标处规定 $\theta_p=0$，不作除法。确实，$\max_\varepsilon|h_c(\varepsilon)|=\sum_p|\theta_p|$，所以 (FP1) 恰好使每个条件概率落在 $[0,1]$，也包括等号边界。全零目标可取独立公平符号。这个加权 $\ell^1$ 域是上述选择规则的精确校准域；G.12 的坐标盒约束本身不保证 (FP1)。
+
+**一个或多个单坐标字符的精确选择。** 对六坐标子集 $A$，开关的 Walsh 正交性给出
+
+$$
+\mathbb E_\varepsilon\!\left[
+h_c(\varepsilon)\prod_{p\in A}\varepsilon_p\right]
+=
+\begin{cases}
+\theta_p,&A=\{p\},\ p\in\mathcal P_L,\\
+0,&\text{其余情形}.
+\end{cases}
+$$
+
+也可直接固定全部基础抽样：给定 $s$ 后只有开关 $\varepsilon_p=s_pb_p$ 会产生它。因此积分私有随机数和基础抽样后，完整双侧标签与槽符号的联合律恰为
+
+$$
+\Pr(s,F_\tau=f)=2^{-7}\left(1+f a_T
+\sum_{p\in\mathcal P_L}c_ps_p\right).
+\tag{FP2}
+$$
+
+这一步不要求同一槽内六个基础符号独立；它保留原来的共享零点。只选一个非零坐标或同时选多个坐标都成立。特别地 $F_\tau$ 公平，忽略它时六个门符号均匀。沿用双侧作用 $U(u_s)\otimes\overline{U(u_t)}$ 和 $\sigma_a=iU(e_a)$，其中 $s,t$ 是左右三符号，$\mathcal D(A)=\operatorname{Tr}(A)I_2/2$。均匀平均为 $\mathcal D_4=\mathcal D\otimes\mathcal D$，而符号加权平均为 $a_T\mathcal K_c\otimes\mathcal D$，其中 $\mathcal K_c(I_2)=0$，$\mathcal K_c(\sigma(r))=\sigma(c\times r)/2$。右侧共轭约定没有改变。
+
+中槽先按目标 $y$ 生成 $(Y,F_Y)$，再把全部六个实际相位加 $\pi$，实现 $Y^{-1}$。因为 $u_{-s}=\bar u_s$，这是[精确逆中槽律](#ou-body-holonomy-native-timing)在同一次抽样上的实现。相对于逆标签 $s'=-s$，(FP2) 的线性项变成 $-f a_Ty\cdot s'_L$；$F_Y$ 仍按逆转前的开关定义。故其中槽加权平均是 $a_T\mathcal K_y^\dagger\otimes\mathcal D$，Bloch 块为 $[y]_\times^{\mathsf T}/2=-[y]_\times/2$，无需再给 $F_Y$ 变号。六相位中的右侧三个也必须逆转。
+
+**只条件于总旗标的完整算子恒等式。** 三槽目标为 $x,y,z$，分别满足 (FP1)，执行次序仍为 $Z,S,Y^{-1},X$。仅公开
+$F=F_XF_YF_Z$。三槽独立，无权平均的复合是 $\mathcal D_4$；以 $F$ 加权的平均是三个加权槽均值按同一次序的复合。用 $\mathcal C_S\mathcal D=\mathcal D$，得到对任意输入算子 $A$ 的精确旗标信道
+
+$$
+\begin{aligned}
+\Theta_G(A)&=\frac12\sum_{f=\pm1}|f\rangle\langle f|\otimes
+\left[\mathcal D_4(A)+f a_T^3
+(\mathscr L_{R_G}\otimes\mathcal D)(A)\right],\\
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}G[z]_\times}{8},
+\qquad \mathscr L_R(I_2)=0,\quad
+\mathscr L_R(\sigma(r))=\sigma(Rr).
+\end{aligned}
+\tag{FP3}
+$$
+
+因为 $\mathbf1_{\{F=f\}}=(1+fF)/2$，每个块的迹是 $\operatorname{Tr}(A)/2$，所以 $F$ 对任意输入均公平，方括号就是条件于 $F=f$ 的信道。恒等式也可张量任意辅助系统。它没有加性余项，也没有对 $T$ 取极限；丢弃 $F$ 则精确只剩 $\mathcal D_4$。总符号与读数的相关性承载信号，个别槽符号和所有开关均不公开。
+
+冻结经典 RH [@thm-ou-ch03-imported-rh] 提供实际零点的临界线输入；[固定频率 Landau 公式](appendix-c.md#尖截断的陆道和)随后给
+$m_p(T)=a_T\ell_p+O(e_T)$。因此充分高截窗的三个左校准坐标均非零，且 $|m_p(T)|\asymp a_T\asymp1/\log T$。例如固定 $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ 后，充分高的 $T$ 对每个单位方向 $q$ 都允许 $c=\lambda q$，因为 $\sum_p|q_p|\le\sqrt3$。在某个具体有限 $T$，仍须用 (FP1) 校准，不能用渐近主项替代 $m_p(T)$。非零性和尺度来自算术估计；(FP2)–(FP3) 的消去是有限概率代数。第 15 章的[共享三槽零点反例](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)与[原生地址的 Walsh 压缩](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression)分别改变槽间依赖或记录地址字符；这里保留独立基础槽，新增的是控制相位后仅记录一个总符号的精确选择。
+
+### 一个注册恒等参考校准全部九个矩阵元 {#ou-body-holonomy-single-reference}
+
+**MODEL / ARGUED** 无须把三个精确单坐标均值交给控制器，也能读出注册旋转 $G$ 的全部矩阵元。每槽直接用一个左坐标的私有相位开关作槽符号；三槽始终选三个不同坐标，于是所有设置共用一个未知乘积。另作一次已知注册恒等作用的参考实验，便能在总体均值层面消去该乘积。下面给出有限样本误差，而不是把有限读数当作精确均值。
+
+**不含未知参数的选择规则。** 令 $(p_1,p_2,p_3)=(2,3,5)$，$m_a=m_{p_a}(T)$，$e_1,e_2,e_3$ 是 G.12 的注册左坐标轴。沿用前述基础相位与抽样律。槽内选坐标 $a$ 后，直接置 $F_\tau=\varepsilon_{p_a}$，故
+
+$$
+\Pr(s,F_\tau=f)=2^{-7}(1+f m_a s_{p_a}).
+$$
+
+这是 (FP2) 的同一个开关积分：固定基础符号时 $F_\tau=s_{p_a}b_{p_a}$，平均后只留下 $m_a$。规则对 $m_a=0$ 也有定义。更一般地，已知 $|t|\le1$ 时取 $\Pr(F_\tau=f\mid\varepsilon)=(1+ft\varepsilon_{p_a})/2$，即得到系数 $tm_a$；这里取 $t=1$，条件概率在边界仍合法。控制器只需坐标、开关和这些有界概率。中槽仍在定义 $F_Y$ 后逆转全部六相位。所有基础抽样、开关、原生标签与槽符号保密，只公开 $F_XF_YF_Z$。
+
+令 $X,Y,Z$ 分别选坐标 $a,b,c$，且三者互异。三槽独立，在 (FP3) 中直接代入三个加权槽均值，得到信号的 Bloch 块
+
+$$
+\kappa_T[e_a]_\times[e_b]_\times^{\mathsf T}G[e_c]_\times,
+\qquad \kappa_T=\frac{m_1m_2m_3}{8}.
+\tag{FR1}
+$$
+
+这里的单坐标向量由真实均值描述，但没有用于编程。三槽、参考组、全部探针设置及重复调用须采用同一基础零点分布、截高、偏移律和基础相位；槽间及调用间重新独立抽样。仅有相同截高并不足以保证这些分布相同。同槽六符号仍可共享零点。这个共同律假设使坐标在槽间的排列不改变乘积。
+
+**九个有效设置和一个参考。** 要读 $G_{ad}=e_a^{\mathsf T}Ge_d$，选 $c\ne a,d$，再令 $b$ 为剩余坐标；$a=d$ 时任选 $c\ne a$。取 $r=e_d\times e_c$，制备左态 $(I_2+\sigma(r))/2$、右态 $I_2/2$，测量 $\sigma(-e_b)\otimes I_2$，其结果记为 $B\in\{\pm1\}$。下表给出一套完全固定的选择；槽栏按 $X,Y,Z$ 排列，实际执行顺序仍是 $Z,S,Y^{-1},X$。
+
+| 矩阵元 | 槽坐标 $(a,b,c)$ | 左探针 $r$ | 分析轴 |
+| :--- | :--- | :--- | :--- |
+| $G_{11}$ | $(1,3,2)$ | $e_3$ | $-e_3$ |
+| $G_{12}$ | $(1,2,3)$ | $e_1$ | $-e_2$ |
+| $G_{13}$ | $(1,3,2)$ | $-e_1$ | $-e_3$ |
+| $G_{21}$ | $(2,1,3)$ | $-e_2$ | $-e_1$ |
+| $G_{22}$ | $(2,1,3)$ | $e_1$ | $-e_1$ |
+| $G_{23}$ | $(2,3,1)$ | $e_2$ | $-e_3$ |
+| $G_{31}$ | $(3,1,2)$ | $e_3$ | $-e_1$ |
+| $G_{32}$ | $(3,2,1)$ | $-e_3$ | $-e_2$ |
+| $G_{33}$ | $(3,2,1)$ | $e_2$ | $-e_2$ |
+
+因为 $[e_a]_\times[e_b]_\times^{\mathsf T}=-e_be_a^{\mathsf T}$ 且 $e_c\times(e_d\times e_c)=e_d$，乘积读数的均值恰为
+
+$$
+\mu_{ad}(G)=\mathbb E(FB)=\kappa_TG_{ad}.
+$$
+
+增加的可信操作是：在相同注册坐标中，将 $S$ 换为已知恒等作用 $S_0=I$。它是原生 Hurwitz 对 $(1,1)$，在前面的[原生控制规定](#ou-body-holonomy-native-timing)中可由 $H_{1,1}=0$ 实现。用表中 $G_{11}$ 的设置作这一参考组，则 $\mu_0=\kappa_T$。所以同律的目标组与参考组给出
+
+$$
+G_{ad}=\frac{\mu_{ad}(G)}{\mu_0}\qquad(\mu_0\ne0).
+\tag{FR2}
+$$
+
+同一个参考设置可供九组共用；无须逐矩阵元重选参考。已知的是参考在注册坐标中的作用，以及探针和分析轴。参考是独立校准实验；目标组继续使用一次前向运输和原有等时路线规定。制备、原生槽及读出须服从上述共同设置时长假设。参考可在起点静止执行，它与路线实验没有相同固有时的要求。
+
+若任一 $m_a=0$，(FR1) 的全部九组及参考组都只有 $\mathcal D_4$ 和公平独立旗标，不能识别 $G$。未知的、随设置或槽变化的增益也不受 (FR2) 保护。对充分高的实际零点截窗，前述 RH 与 Landau 输入给 $m_a=a_T\ell_{p_a}+O(e_T)$，其中各 $\ell_{p_a}\ne0$ 且 $e_T=o(a_T)$，故 $|\kappa_T|\asymp a_T^3\asymp(\log T)^{-3}$。这给出非零性与样本尺度；某个有限截窗的参考仍须通过下述分母检查。
+
+**用测得的参考给出置信保证。** 预先固定 $n\ge1$ 和 $0<\delta<1$，参考组和九个目标组各作恰好 $n$ 次独立新鲜调用，总计 $10n$ 次。记十个 $FB$ 样本均值为 $\widehat\mu_0,\widehat\mu_{ad}$，置
+
+$$
+r_n=\sqrt{\frac{2\log(20/\delta)}n},\qquad
+L=|\widehat\mu_0|-r_n.
+$$
+
+对每组 $\{\pm1\}$ 读数，Hoeffding 不等式给偏差超过 $r_n$ 的概率至多 $2e^{-nr_n^2/2}$；十组取并集后，总概率至多 $\delta$。因此以至少 $1-\delta$ 的概率，十个误差同时不超过 $r_n$。在该事件且 $L>0$ 时，$|\kappa_T|\ge L$，并且逐项截断到 $[-1,1]$ 的估计满足
+
+$$
+\widehat G_{ad}=\operatorname{clip}_{[-1,1]}
+\frac{\widehat\mu_{ad}}{\widehat\mu_0},\qquad
+\max_{a,d}|\widehat G_{ad}-G_{ad}|
+\le\frac{2r_n}{|\widehat\mu_0|}\le\frac{2r_n}{L}.
+\tag{FR3}
+$$
+
+确实，分子 $\widehat\mu_{ad}-G_{ad}\widehat\mu_0$ 的绝对值至多 $r_n+|G_{ad}|r_n\le2r_n$；截断不增加到真实矩阵元的距离。若 $L\le0$，本保证不给比值精度。上述概率对预先固定样本量成立。对 $0<\epsilon\le1$，充分条件
+
+$$
+n\ge\frac{32}{|\kappa_T|^2\epsilon^2}\log\frac{20}{\delta}
+$$
+
+使高概率事件上 $L\ge|\kappa_T|/2$ 且 (FR3) 的误差至多 $\epsilon$。这是一个充分常数。由此得到每组 $O((\log T)^6\epsilon^{-2}\log(1/\delta))$ 的尺度；算术增益虽从总体比值中消去，测量成本仍含其平方倒数。
+
+**漂移、几何分离与校准范围。** 若参考的真实增益为 $\kappa_0\ne0$，各目标组增益为 $\kappa_{ad}$，并有已知绝对界 $|\kappa_{ad}-\kappa_0|\le d$，同样证明将 (FR3) 的分子界改为 $2r_n+d$。总体比值的系统偏差至多 $d/|\kappa_0|$。没有这样的匹配或误差界，参考无法消去未知漂移。[有限零窗的带符号读数与载频校准](appendix-a.md#sec-ou-appa-finite-sine-mask)已展示共同制备、带符号参考及载频失配的作用；这里将同律校准接入 G.12 的实际旗标运输，而不是从参考推断未给定的谱。[原有校准例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278372190)
+
+对实际路线对 $G_1,G_2$，共同非零增益保留每个线性对比：$\mu_{ad}(G_2)-\mu_{ad}(G_1)=\kappa_T(G_2-G_1)_{ad}$。令 $n_0=v\times w$，前述几何给 $|n_0\cdot(b_2-b_1)|=|w^{\mathsf T}(G_2-G_1)v|=k\eta^2+o(\eta^2)$。若同时估计十八个矩阵元并共用一组参考，每组仍取 $n$ 次，把 $r_n$ 中的 $20$ 换成 $38$，总计 $19n$ 次。逐项误差 $E$ 给任意单位 $v,w$ 的成对对比误差至多 $6E$，因为每个矩阵误差的算子范数至多 $3E$。取足够小的 $E=O(\eta^2)$ 可分辨该几何差，得到 $O(|\kappa_T|^{-2}\eta^{-4}\log(1/\delta))$ 的充分每组预算；恢复领先系数还要求 $E=o(\eta^2)$。漂移误差 $d/|\kappa_0|$ 也须至多为 $\eta^2$ 的充分小常数倍；保留领先系数则须为 $o(\eta^2)$。该保证不继承下文已知成对校准时的最优常数。
+
+参考提供增益的独立测量，不分别识别三个 $m_a$。与直接给定精确 $m_a$ 的校准相比，它增加参考样本及分母误差。若九个总体均值组成精确矩阵 $M=\kappa_TG$，且已知 $G\in SO(3)$，则 $\det M=\kappa_T^3$ 本已确定带符号增益 $\kappa_T=\sqrt[3]{\det M}$；恒等参考提供独立校准，而非在此完整总体模型中首次建立可识别性。以上均为所规定接口中的书面推导。
+
+### 已校准方向的实际分离与调用预算 {#ou-body-holonomy-calibrated-parity-budget}
+
+**固定可行 $T$ 的实际秩一分离。** 取前面实际等时路线的 $v,w,n=v\times w$ 与 $G_j$。固定某个 $T$ 和 $\lambda>0$，要求 $x=z=\lambda w$、$y=\lambda v$ 均满足 (FP1)，并仍记
+
+$$
+c_T=\lambda^3a_T^3/8,\qquad
+b_j=w\times G_j^{\mathsf T}w,\qquad
+\Delta_T=c_T\|b_2-b_1\|,\qquad
+u=(b_2-b_1)/\|b_2-b_1\|.
+$$
+
+由 $[w]_\times[v]_\times^{\mathsf T}=-vw^{\mathsf T}$，(FP3) 的条件信道精确为
+$\mathcal D_4+f c_T(\mathscr L_{v b_j^{\mathsf T}}\otimes\mathcal D)$。[实际几何的秩一分离](#ou-body-holonomy-call-scale)给 $G_j-I=O(\eta^2)$，以及
+$|n\cdot(b_2-b_1)|=k\eta^2+o(\eta^2)$，其中 $k=XMY/(2\|L^{-1}d\|)>0$。所以固定此可行 $T$ 时，$\Delta_T=\Theta(c_T\eta^2)>0$。两设置反对称读数的差也精确具有渐近式
+
+$$
+|S^{F}_{v,w}(G_2)-S^{F}_{v,w}(G_1)|
+=c_T k\eta^2+o(c_T\eta^2),
+$$
+
+其中 $S^{F}$ 用旗标乘测量符号的均值代替原始均值。不再要求 $e_T=o(a_T^3\eta^2)$；几何的 $o(\eta^2)$ 仍保留。
+
+**新鲜旗标调用的自适应下界与锐常数。** 对这个新接口重新构造公共模拟。令 $\bar b=(b_1+b_2)/2$、$r_0=c_T\bar b$、$r_\perp=r_0-(r_0\cdot u)u$，并取
+
+$$
+s_*=\sqrt{1-\|r_\perp\|^2}-|r_0\cdot u|.
+$$
+
+在固定可行 $T$、充分小正 $\eta$ 时，$s_*>0$、$s_*\to1$ 且 $q_*=\Delta_T/(2s_*)<1$。把 (FP3) 中的条件块替换为
+$\mathcal D_4+f(\mathscr L_{v(r_0\pm s_*u)^{\mathsf T}}\otimes\mathcal D)$，定义两个与未知 $j$ 无关的旗标信道 $\Xi_\pm$。向量范数 $\|r_0\pm s_*u\|\le1$：展开平方后，较大值为 $\|r_\perp\|^2+(|r_0\cdot u|+s_*)^2=1$。对任意向量 $r$，条件块的归一化 Choi 矩阵是
+
+$$
+\frac1{16}\left[I_{16}
++f(\sigma(v)\otimes I_R)\otimes
+(\sigma(r)\otimes I_R)^{\mathsf T}\right],
+$$
+
+其特征值为 $(1\pm\|r\|)/16$。因此 $\Xi_\pm$ 完全正且保迹，并精确满足
+
+$$
+\Theta_{G_j}=\frac{1+h_jq_*}{2}\Xi_+
++\frac{1-h_jq_*}{2}\Xi_-,
+\qquad h_1=-1,\quad h_2=1.
+\tag{FP4}
+$$
+
+各调用独立抽取模拟符号，按前面的[公共模拟与数据处理论证](#ou-body-holonomy-call-simulator)，任意辅助、纠缠、自适应及最多 $n$ 次调用的停止策略均满足有限样本界
+
+$$
+p_n^{F}\le\frac12\left[1+\operatorname{TV}\left(
+\operatorname{Bin}\!\left(n,\frac{1-q_*}{2}\right),
+\operatorname{Bin}\!\left(n,\frac{1+q_*}{2}\right)\right)\right].
+$$
+
+直接准备左 Bloch 向量 $u$ 并测量 $\sigma(v)\otimes I_R$，将结果 $B$ 记为分数 $FB$。每个新鲜分数精确为均值 $m_j=c_Tb_j\cdot u$ 的 Bernoulli 符号，满足 $m_j\to0$、$m_2-m_1=\Delta_T$。同时，差映射的秩一部分为
+$(\sigma(v)\otimes I_R)\operatorname{Tr}[(\sigma(u)\otimes I_R)A]/4$。测量输入的 $\sigma(u)$，按结果制备同号或反号的 $\sigma(v)$ 本征态，并将右侧置为 $I_R/2$，给出两个完全正保迹信道；此秩一映射是两者之差的一半，故 diamond 范数至多为一。输入 $+u$ 达到一；公平旗标的两个正交块的迹范数相加。因此两旗标信道之差的 diamond 范数恰为 $\Delta_T$，单调用最优等先验成功率为 $1/2+\Delta_T/4$。
+
+模拟符号的均值差为 $\Delta_T/s_*\sim\Delta_T$，直接分数的均值差为 $\Delta_T$，两者的中点均趋零。因此[已有正态极限证明](#ou-body-holonomy-call-power)的独立有界符号、消失中点与消失均值差假设逐项成立。固定可行 $T$、$\eta\downarrow0$，最优成功率 $p_n^{F}$ 具有同一三段极限：$n\Delta_T^2\to0,\tau\in(0,\infty),\infty$ 时分别趋于 $1/2,\Phi_{\rm N}(\sqrt\tau/2),1$。校准两备择并将读数中点确定到 $o(\Delta_T)$ 后，对 $0<\delta<1/2$，
+
+$$
+n_{\min}^{F}(T,\eta,\delta)\sim
+\frac{4[\Phi_{\rm N}^{-1}(1-\delta)]^2}{\Delta_T^2}.
+\tag{FP5}
+$$
+
+这在固定 $T$ 时给 $\Theta(\eta^{-4})$。沿一致可行且 $\lambda$ 固定的截高族，则写成 $\Theta(a_T^{-6}\eta^{-4})$；(FP5) 的常数用实际 $\|b_2-b_1\|$，不把轴向下界 $k$ 当成该范数的极限。固定几何输入 $n$ 的分数均值为 $-c_T\langle w,G_jv\rangle$，故[固定分析器证明](#ou-body-holonomy-call-fixed-axis)仍给每个条件错误至多 $2\exp[-n(c_Tk\eta^2)^2/32]$，在充分小尺度取得同阶预算。$\delta\ge1/2$ 时零调用足够；$q_*<1$ 时每个有限模拟符号序列在两备择下均有正概率，故 $\delta=0$ 无有限预算。
+
+**完整等时日程与适用范围。** 在[完整前向日程](#ou-body-holonomy-full-forward-time)开始前，控制器预生成基础抽样、全部相位开关、私有随机数、槽符号和总符号。三个原生门仍各占 $\delta_{\rm nat}$，逆中槽仍占同一时隙。将最终总符号的处理与公开放入共同的读出时段；若另需固定静止时长 $t_F\ge0$，就在两路完整坐标时与固有时中同时加 $t_F$。该时长与路线、标签、开关、符号及测量结果无关。[实际测地线的平滑停点日程](#ou-body-holonomy-stopped-fermi-walker)也原样适用：它的经典陀螺读数仍为 $\langle w,G_jv\rangle$，原有速度、固有加速度界与相干自旋接口条件均保留。固定相同调用次数时完整时钟严格相同；自适应停止后的总耗时仍需另计。
+
+这里的误差率和下界针对每次重新抽取全部私有随机量、保留同一未知路线的旗标信道，并把精确有限校准与备择校准作为已给数据。它们与前面无旗标接口在其原有分离条件下的预算并存。重复使用一个已保留复合、未识别的校准或实际硬件不在 (FP4)–(FP5) 的结论内；直接几何或原始自旋观察的资源比较仍未由这些调用数给出。
