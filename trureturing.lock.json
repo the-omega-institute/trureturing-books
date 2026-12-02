@@ -6298,6 +6298,19 @@
         "propext"
       ]
     },
+    "D5/S3/Estimation/ThreeApertureDeterminant.determinant_calibration": {
+      "module": "D5/S3/Estimation/ThreeApertureDeterminant",
+      "name": "D5.S3.Estimation.ThreeApertureDeterminant.determinant_calibration",
+      "kind": "theorem",
+      "statement_id": "sha256:d2959d3f0516024da62db581f47b97c442ac8622f478c7aa4ea4c6ecd3a27f55",
+      "line": 49,
+      "signature": "theorem determinant_calibration (w y : Fin n → ℝ) (a d : ℝ) (hw : ∀ i,0≤w i) (hy : ∀ i,0≤y i) (mass : ∑ i,w i=1) (ha : 0<a) (hd : 0<d) : determinant w y a d = (1-marginal w y a)*d^2/2* (∑ i,∑ j,(w i*factor (y i) a d)*(w j*factor (y j) a d)*(y i-y j)^2) ∧ (0<determinant w y a d ↔ ∃ i j,0<w i ∧ 0<w j ∧ 0<y i ∧ 0<y j ∧ y i≠y j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Factorization/Automata/ExactPrimeDivisionNoDFAO.no_finite_dfao_for_exact_prime_division": {
       "module": "D5/S3/Factorization/Automata/ExactPrimeDivisionNoDFAO",
       "name": "D5.S3.Factorization.Automata.ExactPrimeDivisionNoDFAO.no_finite_dfao_for_exact_prime_division",
@@ -30563,6 +30576,32 @@
       "statement_id": "sha256:316ec3ac435da21df18698f855f172bc09f933cc12369b0db97336c840f16737",
       "line": 67,
       "signature": "theorem signed_gain_iff_columns (L : J → I → ℝ) {C : ℝ} (hC : 0 ≤ C) : (∀ e : I → ℝ, (∑ i, e i) = 0 → totalVariation (decode L e) 0 ≤ C * errorSize e) ↔ ∀ a b : I, totalVariation (fun j => L j a) (fun j => L j b) ≤ C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeterogeneousCountIdentifiability.count_identifiability": {
+      "module": "D5/S3/TotalVariation/HeterogeneousCountIdentifiability",
+      "name": "D5.S3.TotalVariation.HeterogeneousCountIdentifiability.count_identifiability",
+      "kind": "theorem",
+      "statement_id": "sha256:a73c13c73033b60a7ff379009bb4eb301097f84347519ec097053e4be8eacc78",
+      "line": 233,
+      "signature": "theorem count_identifiability (δ : I → ℝ) (f : ℕ → ℝ) : Identifiable δ f ↔ if ∃ i, δ i=0 then ∀ k, k≤Fintype.card I → f k=f 0 else if ∀ i j,δ i=δ j then True else ∀ k, k<Fintype.card I → f k=f 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeterogeneousCountIdentifiability.observed_parity": {
+      "module": "D5/S3/TotalVariation/HeterogeneousCountIdentifiability",
+      "name": "D5.S3.TotalVariation.HeterogeneousCountIdentifiability.observed_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:a73c13c73033b60a7ff379009bb4eb301097f84347519ec097053e4be8eacc78",
+      "line": 147,
+      "signature": "theorem observed_parity (δ : I → ℝ) (w : Finset I → ℝ) : observed δ w (-1)=w univ * ∏ i,(-2*δ i)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

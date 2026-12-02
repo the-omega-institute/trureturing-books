@@ -102,6 +102,56 @@ $$
 
 Indeed the analytic moment formula at this fixed tilt gives the complete-tile tilted Berry–Esseen bound $O_{\rho,t}(L^{-1/2})$ by the proof of O.2.7.2 (8), centered at $Lx$ with variance scale $L\psi''(t)$. Here $L=K-1$. Beyond the threshold, each unit interval of oriented model displacement has tilted mass $O(L^{-1/2})$. Undo the tilt and sum the geometric weights $e^{-|t|j}$, allowing the bounded threshold and comparison shifts. Extending to the full subtiles gives the physical upper bound. On the subtile contained in the window, put an interval wholly beyond the threshold and both shifts, at bounded distance from $Lx$. Its fixed width can be chosen so that its normal mass exceeds twice the two-endpoint Berry–Esseen error plus a positive multiple of $L^{-1/2}$. Undoing the tilt there gives the matching lower bound. In particular throughout each respective open threshold range $D_\pm(a)=1-I(a\log\Lambda)/\log\Lambda$, with the fixed-threshold count bounded above and below by constants times $M^{D_\pm(a)}/\sqrt{\log M}$.
 
+**Dependence of the prefactor on the length window.** Fix $\rho$, an integer start $s$, and an atypical interior threshold $\alpha=x/\log\Lambda$. Write $N_s(M,\alpha)$ for the corresponding upper or lower count, and $D=1-I(x)/\log\Lambda$. The normalized count $\sqrt{\log M}\,M^{-D}N_s(M,\alpha)$ has distinct positive subsequential limits. This already happens within windows of the same hierarchy depth. The argument applies separately to a strict or closed threshold.
+
+Take even $j$ and write the half-length as $n\simeq u\Lambda^j$. Along a common sequence $j\to\infty$, there is a finite atomless measure $\nu$ on $[18,64]$, singular with respect to Lebesgue measure, such that uniformly for $20\le u\le30$,
+$$
+ \sqrt j\,\Lambda^{-jD} N_s(\lceil u\Lambda^j\rceil,\alpha)
+ \longrightarrow F(u)=\nu([u,2u])>0 .
+$$
+The two-sided count bound above gives uniform positive lower and finite upper bounds on $F$. Its distributional derivative on $(20,30)$ is the difference of the image of $\nu$ under $y\mapsto y/2$ and $\nu$ itself, both restricted to this interval. This derivative is singular. Since $0<D<1$, $F(u)/u^D$ cannot be constant on any nonempty open subinterval. Here $I(x)>0$ by strict convexity, and $I(x)<\log\Lambda$ follows from $\psi(t)\ge\max(0,tb_0)-\log\Lambda$ and $0<x<b_0$, $t\ne0$. The limiting factor for normalization by $\sqrt{\log M}\,M^{-D}$ is $\sqrt{\log\Lambda}\,F(u)/u^D$.
+
+To construct $\nu$, put $t=(\psi')^{-1}(x)$ and $q=\operatorname{sgn}t$. For any model starting state $\xi$ write $P_\xi$ for the indexed Markov law and $S_m$ for its reward in $m$ steps. The pole formula with terminal weight one gives $h_t(\xi)=\lim_m e^{-m\psi(t)}\mathbb E_\xi e^{tS_m}$, uniformly bounded above and away from zero. The same first-mark argument applies with this weight because the original terminal weight is also positive and bounded above and away from zero. The one-step recurrence for $h_t$ defines a probability law $Q_{\xi,t}$ whose density on any length-$r$ cylinder of endpoint state $\xi_r$ is
+$$
+ e^{tS_r-r\psi(t)}\,h_t(\xi_r)/h_t(\xi)
+$$
+relative to $P_\xi$. The complete-tile tilted Berry–Esseen bound gives mass $O(m^{-1/2})$ to each unit interval under the finite tilt. Undoing the tilt and summing consecutive intervals in the tail gives, uniformly in the real shift $B$ and in $\xi$,
+$$
+ P_\xi\{q(S_m-mx-B)\ge0\}
+ \le C m^{-1/2}e^{-mI(x)-tB},\qquad m\ge1 .
+$$
+
+For $18\le n/\Lambda^j\le64$ the common buffer depth is $j$, since $11<\Lambda<12$. The shift of the midpoint bond from $n$ is the fixed integer $s-1$. Only a bounded initial list of regular depth-$j$ tiles can meet this interval, since each tile has length at least $\Lambda^j/\beta$. Subdivide each once and use each depth-$(j-1)$ subtile as a root. After passing to a subsequence their types and parities are fixed. Their model scores have bounded difference from the physical entropies in this interval by the three-tile comparison. For each root fix one admissible incoming state of the same type and parity. The wordwise oscillation estimate above absorbs any difference from the physical comparison's incoming model state into the same bounded error. Also $\alpha\log n=jx+O(1)$ here.
+
+Give each physical half-length in this scaled interval that passes the threshold mass $\sqrt j\,\Lambda^{-jD}$ at its root address, extended arbitrarily to an infinite allowed path. For a fixed prefix of length $r$, the model suffix of length $m=j-1-r$ must satisfy the last tail condition with $B=(r+1)x-S_r-qC_0$ for a uniform comparison constant $C_0$. Bond counting in a full root tile differs from $\Lambda^{j-1}P_\xi$ by bounded factors. Thus the normalized mass on this cylinder is at most
+$$
+ C\sqrt{j/m}\,P_\xi(\text{prefix})\,e^{tS_r-(r+1)\psi(t)} .
+$$
+This follows by substituting $j(1-D)\log\Lambda=jI(x)$. The empty prefix bounds total mass. On the compact path spaces of the finitely many roots take a common weakly convergent subsequence. For each fixed $r$, $\sqrt{j/m}\to1$. The limit on every cylinder is bounded by a fixed constant times its $Q_{\xi,t}$ mass. Cylinder sets generate the Borel sets, so the domination holds for the entire limit measure.
+
+There is a matching lower comparison on every cylinder whose limiting geometric interval lies inside $(18,64)$. For a fixed prefix take $B=(r+1)x-S_r+qC_0$, with $C_0$ large enough for the strict physical threshold. Under the finite $t$-tilt restrict $q(S_m-mx-B)$ to $[1,1+L]$. For any fixed $B$, the Gaussian mass of this interval times $\sqrt m$ tends to $L/\sqrt{2\pi\psi''(t)}$. Choose $L$ once so this exceeds twice the sum of the Berry–Esseen errors at its endpoints after multiplication by $\sqrt m$. Undoing the tilt gives a lower bound $c m^{-1/2}e^{-mI(x)-tB}$ for all sufficiently large $m$, with $c$ independent of the prefix. The needed starting value of $m$ may depend on $B$. The whole cylinder lies inside the physical counting range for all sufficiently large $j$. Sending $j$ to infinity with that prefix fixed gives lower domination by a positive multiple of its $Q_{\xi,t}$ mass. Thus the two measures are comparable in the interior of each limiting root.
+
+Under $Q_{\xi,t}$ the normalized score $S_r/r$ tends almost surely to $\psi'(t)=x$. Indeed the moment bound at $t+v$ gives $\mathbb E_{Q_{\xi,t}}e^{vS_r}\le C e^{r(\psi(t+v)-\psi(t))}$ for small $v$ of either sign. Chernoff bounds and Borel–Cantelli give the limit. The same argument under $P_\xi$ gives $\psi'(0)\ne x$, proving singularity. Under $Q_{\xi,t}$ every allowed indexed edge has conditional probability bounded below by a positive constant by the cylinder formula. Each state has at least two choices, so this law and each dominated limit are atomless.
+
+Finally code the infinite paths into the rescaled length axis. Perron convergence gives $|R^j(X)|/\Lambda^j\to c w_X$ with $c=(\sum v_i)/(v\cdot w)>0$. The initial prefix $D_j$ has a limiting rescaled length as well, by the geometric sum of the lengths of $R^k(C)$ for $1\le k\le j$. Thus each root has limiting endpoints. Its depth-$r$ cylinder ending in type $Y$ occupies relative length $w_Y/(\Lambda^r w_X)$ in a root of type $X$. The nested intervals shrink uniformly, and their physical order makes the coding one-to-one off their countably many endpoints, each of which has at most two addresses. The coding sends $P_\xi$ to normalized length measure, so it sends the dominated limits to atomless singular measures. Finite-depth physical positions converge uniformly to the coding by fixing $r$, taking the limit of its endpoints, and then shrinking the cylinder diameter. Summing over roots gives $\nu$. Weak convergence to this atomless measure gives uniform convergence of the cumulative masses by partitioning $[18,64]$ into intervals of arbitrarily small limiting mass. Rounding the window endpoints therefore leaves the displayed limit intact. A unique profile for each prescribed phase across all depths remains open.
+
+The phase measure is exact-dimensional. At $\nu$-almost every $y$ in $(18,64)$,
+
+$$
+ \lim_{\epsilon\downarrow0}\frac{\log\nu([y-\epsilon,y+\epsilon])}{\log\epsilon}
+ =1-\frac{I(x)}{\log\Lambda}=D .
+$$
+
+Indeed, the depth-$r$ cylinder $C_r(y)$ has length comparable to $\Lambda^{-r}$. Its tilted mass has logarithm $-r\log\Lambda+tS_r-r\psi(t)+O(1)$, so the almost-sure score limit and the two measure bounds give $\log\nu(C_r(y))=-rD\log\Lambda+o(r)$. To pass to balls, a ball of radius $\Lambda^{-r}$ meets at most a fixed number of neighboring cylinders. At a fixed depth the total mass of cells for which this neighborhood has more than $e^{\eta r}$ times the cell's mass is at most $C e^{-\eta r}$, by summing the neighboring masses. Borel–Cantelli applies for every positive rational $\eta$. A cylinder a fixed number of levels deeper fits inside the ball at $y$. These bounds prove the limit, since consecutive radii have fixed ratio. In particular the dimension of the measure equals the exponent counting the physical lengths, even though the prefactor varies. On common limiting root intervals, measures for distinct thresholds are mutually singular because $S_r/r$ tends to the corresponding distinct $x$; changing its incoming state of the same type and parity changes $S_r$ by a bounded amount. The normalized phase profile also has derivative $-D\sqrt{\log\Lambda}\,F(u)/u^{D+1}$ for Lebesgue-almost every $u$, since $F$ has singular distributional derivative.
+
+The same comparison gives all positive Rényi dimensions of the phase measure. Restrict $\nu$ to a complete cylinder inside $(18,64)$ and normalize its mass to one. For $p>0$, $p\ne1$, partition that interval into cells of size $\epsilon$. The limit of $\log\sum_J\nu(J)^p/[(p-1)\log\epsilon]$ exists and equals
+
+$$
+ D_p=1+\frac{p\psi(t)-\psi(pt)}{(p-1)\log\Lambda}.
+$$
+
+Indeed a depth-$r$ cylinder has mass within fixed factors of $\Lambda^{-r}e^{tS_r-r\psi(t)}$. Raising these masses to $p$ and summing over descendants gives a sum comparable to $\Lambda^{(1-p)r}e^{r[\psi(pt)-p\psi(t)]}$ by the partition estimate at tilt $pt$. A regular mesh of scale $\Lambda^{-r}$ and the depth-$r$ partition have bounded overlap with each other. Splitting a mass into a bounded number of pieces changes its power sum by a bounded factor, so both partitions give the same exponent. This comparison also covers intermediate scales. At $p=1$ the continuous limit is $D$. Strict convexity of $\psi$ and $t\ne0$ make $D_p$ strictly decreasing with $p$.
+
 **Moderate deviations of the physical midpoint entropy**. Equations (1), (4), (8) and (10) below refer to the [midpoint fluctuation formulas of Appendix O.2.7.2](ch39-s05-s08-s07-s02-midpoint-clt.md).
 
 Fix $0<\rho<1$ and sample $n$ uniformly from $[M,2M)\cap\mathbb Z$. Use the depth $K$ and the pressure $\psi$ of (8), with $\mu=\psi'(0)$ and $\sigma^2=\psi''(0)>0$. Let $x_K\to\mu$ with $\sqrt K\,|x_K-\mu|\to\infty$. For large $K$ there is a unique $t=t_K$ near zero satisfying $\psi'(t)=x_K$. Write $q=\operatorname{sgn}t$ and $I(x_K)=tx_K-\psi(t)$. Uniformly in the starting site $s$,

@@ -78,6 +78,14 @@ The gate action, arrival event and proper time can also agree in a single experi
 
 The broken route executes gate $210$ twice, and the direct route executes gate $143$ once. The resulting operations agree on every input spinor. The spatial curves, speed schedules and gate readout are joint specifications of this experiment. In an arithmetic projection using the same ordinate $\gamma$, any proper-time phase $e^{i\gamma\tau}$ then agrees record by record. A detector that records a visit to $k$ still distinguishes the worldlines. The example specifies a collection of spacetime and spinor observations that agree together and one additional observation that can resolve the path history.
 
+<a id="ou-native-right-turn-proper-time-witness"></a>
+
+**What does a reunion clock record when a worldline is cut into two segments or replaced by a different worldline with a right turn?** Record a clock midway along its own worldline. The two proper-time increments add exactly to the elapsed time over the full trip. Quantum propagation has a composition rule as well. On a complete intermediate slice, summing or integrating the products of the two segment amplitudes over all intermediate states recovers the original propagation amplitude. Candidate histories can contribute different phases through their actions. [Feynman's path amplitudes and composition](https://doi.org/10.1103/RevModPhys.20.367)
+
+`MODEL` In flat spacetime take $\epsilon>0$ and start two ideal clocks at the same event. The first travels $3c\epsilon/4$ along the $x$ axis, then the same distance along the $y$ axis, at constant speed $3c/5$ on each leg. Each leg takes coordinate time $5\epsilon/4$. The second travels uniformly in a straight line to the same reunion event. From $d\tau^2=dt^2-(dx^2+dy^2)/c^2$ the folded-route clock reads $2\epsilon$, and the direct-route clock reads $\sqrt{82}\,\epsilon/4$. At every scale $\epsilon$, the relative excess on the direct route is $(\sqrt{82}-8)/8$. This experiment specifies its clock and travel speeds. The book's spherical right triangle with the logarithmic arc clock gives an exact equality under its own clock law.
+
+`ARGUED` Suppose the proper time of every timelike route were an endpoint difference $H(B)-H(A)$ of one differentiable clock label. Every future timelike tangent $v$ would satisfy $c^2[dH(v)]^2=-g(v,v)$. Quadratic forms agreeing on an open cone agree on the whole tangent space. Yet $dH\otimes dH$ has rank at most one and a nondegenerate spacetime metric has rank equal to the spacetime dimension. The endpoint requirement therefore fails in dimension two or higher. Using the one-step and two-step orthogonal routes as a unifying relation calls for specifying both the family of routes and the reading to be compared.
+
 <a id="ou-native-differential-dwell"></a>
 
 **If the clocks agree at reunion, do stationary clocks at the two waiting sites tick at the same rate?** `MODEL` Compare the single gate $143$ with two executions of gate $210$. The arms leave the same event and arrive together at $-j$. Now allow stationary clocks on the sphere to run at different rates relative to a common reference. Use a static metric $ds^2=-c^2N(q)^2dt^2+h_q(dq,dq)$ with $N(q)>0$, and calibrate $N(1)=1$ using the stationary clock at $1$. Choose timelike travel schedules. Add the same coordinate waiting time $D\ge0$ to each arm, at $1$ on the direct path and at $k$ on the broken path. Allow stopping and restarting while keeping the scheduled moving legs fixed. Waiting executes the identity gate. At each reunion compare the two carried clocks, writing $d(D)$ for elapsed proper time on the broken arm minus that on the direct arm.
@@ -91,6 +99,111 @@ $$
 A baseline reading $d(0)=0$ is compatible with different stationary rates at the two sites. If $D_1\ne D_2$ and the clocks agree at each reunion, $d(D_1)=d(D_2)=0$, then $N(k)=N(1)$ and $d(0)=0$. They subsequently agree at every dwell setting. With an arbitrary normalization of $t$, dividing the measured change by the extra time $N(1)D$ on the stationary reference clock gives $N(k)/N(1)-1$. The original constant-lapse product metric predicts zero slope. Repeat the comparison at stationary sites $p,q(a)$ separated by distance $a$ in unit direction $u$ from $p$. For smooth $N$ the measured slope is $a\,\partial_u\log N(p)+O(a^2)$. The clock difference can vanish as the arc shrinks while its ratio to the separation still detects a rate gradient at fixed extra reference time. Determining the full function $N(q)$ requires measurements elsewhere or a dynamical equation.
 
 `MODEL` Suppose the paths can be recombined coherently with equal amplitudes, and a probe accumulates the proper-time action $-mc^2\tau$. The mass term contributes a relative phase $-mc^2d(D)/\hbar$. If the remaining phase difference $\phi$ is controlled and independent of $D$, one output port has probability $(1+\cos[\phi-mc^2d(D)/\hbar])/2$. The two alternatives enter this sum as amplitudes. Varying the wait can move the fringes while the composed gate action stays fixed. Scanning the reference phase gives the relative phase modulo $2\pi$. Direct proper-time readings resolve this whole-cycle ambiguity. [Feynman on path amplitudes and action](https://doi.org/10.1103/RevModPhys.20.367)
+
+<a id="ou-native-four-fringe-dwell-clock"></a>
+
+**How can fringes at the same cut test which clock a path uses?** `MODEL` Use the native routes of the [dwell experiment](#ou-native-differential-dwell), gate $143$ on the direct arm and $210,210$ on the broken arm. In separate runs prepare a probe in calibrated internal levels $E_0,E_1$. Use the same guided trajectories, endpoint and recombiner for both levels. For each level select two extra coordinate dwell times $D_0,D_1$. The proper time on the broken arm minus that on the direct arm is $d_h=d(0)+[N(k)-N(1)]D_h$ for $h=0,1$. Normalize the two-arm intensity in each setting and scan the analyzer phase $\phi$. Define a complex fringe $F_{jh}$ by $P_+(\phi)=[1+\Re(e^{i\phi}F_{jh})]/2$. At $\phi=0,-\pi/2$, the port differences $2P_+-1$ give its real and imaginary parts, respectively.
+
+For normalized arm weights $p_h,1-p_h$ and path-marker states $a_h,b_h$, the fringe contains the factor $2\sqrt{p_h(1-p_h)}\langle a_h|b_h\rangle$. Combine it with the dwell-dependent apparatus phase into $C_h$. Assume that calibration gives the same $C_h$ for both internal levels at a given dwell setting. Allow an additional dwell-independent phase $L_j$ for each level. Under this condition the proper-time action gives $F_{jh}=C_hL_j e^{-iE_jd_h/\hbar}$. If all four fringes are nonzero, their cross ratio cancels the two visibilities, the environmental phases and the level offsets, giving
+$$
+Q=\frac{F_{11}F_{00}}{F_{01}F_{10}}
+=\exp\!\left[-i\,\frac{E_1-E_0}{\hbar}\,\bigl(N(k)-N(1)\bigr)\,(D_1-D_0)\right].
+$$
+This gives a doubly differential phase measurement on the same pair of gate paths. A quantum-clock interferometry proposal compares the gravitational redshift using two internal levels and two clock initialization times. [Doubly differential quantum-clock measurement](https://doi.org/10.1103/PhysRevX.10.021014)
+
+`ARGUED` For example, set $N(1)=1,\ N(k)=3/2$, $(E_1-E_0)/\hbar=2\,\mathrm{s}^{-1}$ and $D_1-D_0=(\pi/2)\,\mathrm{s}$. The proper-time model gives $Q=-i$. A label clock that counts the gates and adds no beats for waiting gives $Q=1$. The two phases differ by $\pi/2$. If each fringe phase has angular error at most $e$ radians, the phase of $Q$ has error at most $4e$, so $e<\pi/16$ suffices to distinguish the predictions. The measurement gives a phase modulo $2\pi$. Clocks carried along the arms can compare their elapsed proper times independently.
+
+A marker allowed to depend jointly on internal level and dwell setting gives an exact counterexample. Replace $d_h$ by any label difference $d'_h$ and physically apply the phase $e^{-iE_j(d_h-d'_h)/\hbar}$ to the marker on the broken arm. Multiplication by that arm's factor $e^{-iE_jd'_h/\hbar}$ restores the same joint path-marker state, so all normalized port probabilities and marker coincidences agree. This requires a physical phase operation conditioned on the arm. Orthogonal markers erase the unconditional fringe if their labels are discarded, leaving $Q$ undefined. Resolving the marker in a superposition basis can produce conditional fringes. The two models with identical joint states also give identical conditional fringes. [Conditional counts in a quantum eraser](https://doi.org/10.1103/PhysRevA.25.2208)
+
+<a id="ou-native-stationary-light-reciprocity"></a>
+
+**If stationary clocks tick at the same rate, must two pulses sent in opposite directions around one loop return together?** `MODEL` A stationary clock launches two pulses simultaneously around a fixed guide made from the broken path and the direct path of a triangle. Use the stationary metric
+$$
+ds^2=-c^2N(q)^2\bigl(dt-\beta_q(dq)\bigr)^2+h_q(dq,dq)
+$$
+with $N>0$, spatial metric $h$ and a one-form $\beta$ integrating to a time. Assume $cN\|\beta\|_h<1$ over the experimental region. A stationary clock obeys $d\tau=N\,dt$. A future-directed light pulse on the guide obeys $dt=\beta_q(dq)+ds_h/(cN)$. Let $p$ be the launch site. Reversing the guide negates the integral of $\beta$ and preserves the length term, so the launch clock measures return-time difference $2N(p)\oint\beta$ and mean duration $N(p)\oint ds_h/(cN)$. Changing the time coordinate to $t'=t+f(q)$ replaces $\beta$ by $\beta+df$ and preserves both loop readings. [Sagnac effect in stationary spacetime](https://arxiv.org/abs/1808.07914)
+
+`ARGUED` In a local plane put $N=1$, give $h$ its Euclidean metric, and take $\beta=\kappa(x\,dy-y\,dx)/2$. Visit $(0,0),(a,0),(a,a)$ in order and return along the reverse of the direct route. All dwell clocks run at the same rate, yet the positive-minus-negative return difference is exactly $\kappa a^2$. The mean optical time is $(2+\sqrt2)a/c$. Repeating the same oriented comparison over $n$ laps multiplies both times by $n$. Under a total mean optical time budget $T$, the absolute cumulative difference is at most $|\kappa|caT/(2+\sqrt2)$ and vanishes as the triangle shrinks. Maintaining a fixed nonzero difference in this model requires total mean optical time growing at least as $1/a$.
+
+<a id="ou-native-spherical-optical-clock-budget"></a>
+
+**On the spinor sphere, does the small-arc limit depend on which clock sets the budget?** `MODEL` Use a great two-sphere of radius $R$ in the spinor three-sphere, labeling positions by unit coordinates $(X,Y,Z)$. Put the corner $B$ at the north pole and the endpoints at $A=(\sin a,0,\cos a)$ and $C=(0,\sin a,\cos a)$ with $0<a<\pi/2$. The two legs of angular length $a$ meet orthogonally at $B$. The direct side has angular length $d=\arccos(\cos^2 a)$. For the native clock $T(s)=-K\log\cos s$ one has $T(d)=2T(a)$. The direct route and the two-leg route agree exactly, and a full triangular circuit costs $4T(a)$.
+
+Give the light probe the preceding stationary metric with $N=1$ and $\beta=\xi R^2(X\,dY-Y\,dX)/(1+Z)$, where $\xi$ has units of time per area. In colatitude $\theta$ and longitude $\varphi$ the form is $\xi R^2(1-\cos\theta)d\varphi$. Choose $c|\xi|R\tan(a/2)<1$ so the entire triangle meets the optical time-coordinate condition. The oriented circuit $B,A,C,B$ has unit-sphere area equal to its spherical excess
+$$
+E(a)=2\arctan\bigl(\tan^2(a/2)\bigr).
+$$
+Parallel transport of a spatial tangent vector around the circuit turns it through angle of magnitude $E(a)$. The exterior derivative $d\beta$ is $\xi$ times physical area form, so the counterpropagating guided pulses have return difference $\Delta\tau=2\xi R^2 E(a)$ and mean duration $T_{\rm opt}=R(2a+d)/c$.
+
+`ARGUED` With a fixed native clock budget $C_0>0$, one can complete $n=\lfloor C_0/[4T(a)]\rfloor$ laps. Using $E(a)\sim a^2/2$, $4T(a)\sim2Ka^2$ and $d\sim\sqrt2 a$ gives
+$$
+n\Delta\tau\longrightarrow\frac{C_0\xi R^2}{2K},\qquad
+nT_{\rm opt}\sim\frac{C_0 R(2+\sqrt2)}{2Kc\,a}.
+$$
+A fixed mean optical time budget allows only $O(1/a)$ laps, making the cumulative time difference tend to zero. Both limits use the same spinor triangle. The first charges each lap to the logarithmic arc clock. The second uses the stationary launch clock to measure how long the light actually takes to return.
+
+<a id="ou-native-hopf-optical-fiber-return"></a>
+
+**When the Hopf direction returns to its starting point, has the spinor returned too?** Section 38.18 projects a spinor onto a spherical direction. Draw the preceding triangle on the base of the Hopf fibration. For $z=(z_1,z_2)\in S^3\subset\mathbb C^2$, use $\pi(z)=(2\Re(\bar z_1z_2),2\Im(\bar z_1z_2),|z_1|^2-|z_2|^2)$ with fibre action $z\mapsto e^{i\chi}z$. Define the one-form $\eta=\Im(\bar z_1dz_1+\bar z_2dz_2)$. Near the north pole write $z=e^{i\chi}(\cos(\theta/2),e^{i\varphi}\sin(\theta/2))$. Then
+
+$$
+\eta=d\chi+\tfrac12(1-\cos\theta)d\varphi,\qquad
+d\eta=\tfrac12\pi^*\omega ,
+$$
+
+where $\omega$ is the outward area form of the unit sphere. Its total area is $4\pi$. For $\xi\ne0$ a smooth global one-form $\beta$ on the base cannot satisfy $d\beta=\xi R^2\omega$, since an exact two-form integrates to zero over a closed surface. On the spinor three-sphere, $2\xi R^2\eta$ is globally smooth.
+
+`MODEL` Give guided light on the spinor space the spatial metric $h=R^2\pi^*g_{S^2}+L^2\eta^2$ and shift $\beta=2\xi R^2\eta$, where $g_{S^2}$ is the unit base metric and $L>2c|\xi|R^2$. The probe spacetime has metric $-c^2(dt-\beta)^2+h$. Horizontally lift the positively oriented triangular loop $B,A,C,B$ on the base, imposing $\eta=0$. Integration and Stokes' theorem give a final phase of $-E/2$ relative to the starting spinor, modulo $2\pi$, where $E$ is the spherical excess above. Complete the guide by travelling monotonically along the fibre through $\Phi_m=E/2+2\pi m$, with $m\in\mathbb Z$. This returns to the same signed spinor. Send two pulses simultaneously in opposite directions along this complete guide. The source clock registers each pulse on completion of its assigned itinerary, including every prescribed fibre turn. A pulse that crosses the source earlier continues along its guide. Let $\Delta\tau_m$ be the forward completion time minus the reverse completion time, and $\bar T_m$ their mean. Then
+
+$$
+\Delta\tau_m=4\xi R^2\Phi_m,\qquad
+\bar T_m=\frac{R(2a+d)+L|\Phi_m|}{c}.
+$$
+
+Increasing the winding number $m$ by one changes the completion-time difference by $8\pi\xi R^2$ and leaves the projected guide unchanged. The mean uses the specified horizontal lift and fibre segment.
+
+`ARGUED` Tag this time difference with a pair of zero ordinates $\pm\gamma$, $\gamma>0$, from the book's classical RH input. Let the gain $g$ convert this time difference to the spectral variable. The positive-height phase $e^{ig\gamma\Delta\tau_m}$ is identical for every winding precisely when $4g\gamma\xi R^2\in\mathbb Z$. For $\xi\ne0$, choosing $g=(4\gamma|\xi|R^2)^{-1}$ gives $e^{i\,\operatorname{sgn}(\xi)E/2}$. The equal-weight average of the phases at the two ordinates is $\cos(E/2)$. For $\tan(a/2)=1/2$ the instrument reads $4/\sqrt{17}$ for every $m$, although the source clock resolves the windings. The numerical prediction uses the specified coupling and gain calibration.
+
+<a id="ou-native-hopf-optimal-return-cut"></a>
+
+**Does closing the spinor after each lap give the same clock difference as closing it only at the end?** Keep the triangle and light probe above. Let the guide move along the fibre while its projection advances. Write $\ell=R(2a+d)$ for the physical length of one lap on the base sphere and require a spinor return after $n\ge1$ laps. In the northern section extending across the triangular disk every closed lift satisfies $\oint\eta=\Phi_{n,m}=nE/2+2\pi m$. The integer counts fibre winding relative to that section, with the projected route fixed throughout.
+
+`ARGUED` Let $v$ be forward speed along the prescribed base route, measured at radius $R$, and set $w=\eta(\dot z)$. The spinor guide has length $\int\sqrt{v^2+L^2w^2}\,du$. The triangle inequality for the integral of the plane vector $(v,Lw)$ gives the least mean return time for counterpropagating light at fixed $m$, together with the return-time difference
+$$
+\bar T^{\min}_{n,m}=\frac{\sqrt{(n\ell)^2+L^2\Phi_{n,m}^2}}{c},\qquad
+\Delta\tau_{n,m}=4\xi R^2\Phi_{n,m}.
+$$
+Setting $w=\Phi_{n,m}v/(n\ell)$ attains the bound. Start with a horizontal lift and add fibre phase in proportion to the base arclength already traversed. The resulting lift closes exactly.
+
+If the guide may choose its winding, the earliest mean return has $|\Phi_{n,m}|=\operatorname{dist}(nE/2,2\pi\mathbb Z)\le\pi$. At a midpoint two windings attain the same mean with opposite signed gaps. Closing at the end of every lap picks $m=0$ each time to minimize its mean. For $\tan(a/2)=1/2$, the phase per lap is $\alpha=E/2=\arctan(1/4)$. At thirteen laps $13\alpha$ exceeds $\pi$. Per-lap closure accumulates $4\xi R^2(13\alpha)$, while a guide with minimum mean time and only a terminal closure gives $4\xi R^2(13\alpha-2\pi)$. Both records have the same thirteen projected laps and the same final spinor. The imposed closures change the guide and its return-time difference.
+
+A purely horizontal guide at this angle never returns exactly to its starting spinor after a positive finite number of laps. If $\alpha/\pi$ were rational, $e^{2i\alpha}=(15+8i)/17$ would be a root of unity. Its sum with its conjugate, $30/17$, would be a rational algebraic integer and hence an integer, a contradiction. Density of irrational rotations still allows the fibre phase to come arbitrarily close to its starting value. Finally consider the shrinking triangles above. At fixed native budget $C_0$ and $n=\lfloor C_0/[4T(a)]\rfloor$, the accumulated $nE/2$ tends to $C_0/(8K)$. Away from the ties $(2\mathbb Z+1)\pi$, the limiting return-time difference for the fastest terminal closure is $4\xi R^2$ times the representative of this limit modulo $2\pi$ in $(-\pi,\pi)$. At a positive tie budget the sign is also determined. Write $t=\tan^2(a/2)$, so that $T(a)=2K\operatorname{artanh}t$ and $E/2=\arctan t$. Since $0<\arctan t<\operatorname{artanh}t$, we have $nE/2<C_0/(8K)$. Approaching an odd multiple of $\pi$ from below makes the residual of the fastest guide tend to $+\pi$.
+
+<a id="ou-native-conformal-clock-degeneracy"></a>
+
+**Can a clock at the source determine clock rates elsewhere by timing every possible light return?** `MODEL` A stationary clock at $p$ sends and receives light along guides with prescribed spatial tracks. Take ideal mirrors or guide junctions with zero dwell time. For any smooth positive spatial function $\Omega(q)$ with $\Omega(p)=1$, change the stationary spacetime metric from $g$ to $g'=\Omega^2 g$. In the notation above, $N'=\Omega N$, $h'=\Omega^2h$ and $\beta'=\beta$. Every future-directed light segment obeys
+
+$$
+dt=\beta+\frac{ds_{h'}}{cN'}=\beta+\frac{ds_h}{cN}.
+$$
+
+The source clock advances by $N(p)$ per unit $dt$ in both metrics. Every return time recorded at $p$ therefore agrees for individual guides, detours, repeated laps and their concatenations. Tagging those times with the same gain and the same zero ordinate gives identical spectral phases trial by trial.
+
+`ARGUED` On the [global spinor guide](#ou-native-hopf-optical-fiber-return) use $N=1$, the smooth shift $\beta=2\xi R^2\eta$, and $L>2c|\xi|R^2$. Each itinerary starts and ends at the same marked point of the full spinor space. Take $p$ over the north pole, and choose $\Omega=\exp(\lambda X)$ with $X$ the first coordinate on the unit base sphere and $\lambda\in\mathbb R$. The rate of a stationary clock $q$ over $A$ relative to the source is $1$ in $g$ and $\exp(\lambda\sin a)$ in $g'$. Equal coordinate dwells of duration $D$ at the two sites now add a proper-time difference $D[\exp(\lambda\sin a)-1]$. Dividing by $aD$ recovers $\lambda$ in the shrinking-arc limit. Alternatively, let an independently calibrated clock at $q$ send one pulse per proper period. Stationarity gives successive pulses the same coordinate travel time, so the frequency received at $p$ divided by the local emission frequency at $q$ is $N'(q)/N'(p)$. Both measurements introduce a clock along the route. With the source clock fixed, single-source round-trip light times depend only on the integrals of the optical terms above along closed guides. A prediction of regional clock rates from path equivalence needs an additional measurable clock law or dynamics fixing $\Omega$.
+
+<a id="ou-native-hopf-winding-heat-sum"></a>
+
+**If several return routes meet at one cut, which time differences survive their sum?** On the Hopf base loop above, set $\delta=nE/2$. The closed lifts have fibre integrals $\phi_m=\delta+2\pi m$. Use the [spinor optical probe](#ou-native-hopf-optical-fiber-return) with $\beta=2\xi R^2\eta$ and $L>2c|\xi|R^2$, so the source-clock gap is $4\xi R^2\phi_m$. Draw one winding in each trial, then send light along its guide of least mean return time. `MODEL` For $u>0$, give winding $m$ normalized weight proportional to $\exp(-\phi_m^2/(4u))$. These are the conditional weights of a real Gaussian of variance $2u$ given its value $\delta$ modulo $2\pi$, as in the heat kernel on a circle. The route-selection rule is an adjustable part of the preparation.
+
+Read the delay with one positive zero height $\gamma$ and gain $g$, and set $b=4g\gamma\xi R^2$. Reference phases a quarter period apart give the two quadratures of the mean complex phase
+$$
+F(b)=\frac{\sum_m e^{-\phi_m^2/(4u)} e^{ib\phi_m}}{\sum_m e^{-\phi_m^2/(4u)}}
+=\frac{\sum_{k\in\mathbb Z}e^{-u(k-b)^2}e^{ik\delta}}
+        {\sum_{k\in\mathbb Z}e^{-uk^2}e^{ik\delta}} .
+$$
+`ARGUED` The second expression follows by Poisson summation of the shifted Gaussian. Every winding has positive weight, so $|F(b)|=1$ precisely for $b\in\mathbb Z$, when $F(b)=e^{ib\delta}$. At $\delta=\pi$ and $b=1/2$, every individual guide gives $+i$ or $-i$. Negation pairs all $\phi_m$ at equal weights, giving $F=0$ for every $u>0$. A balanced cosine readout over both zero heights already vanishes on each guide. The sine quadrature at a signed height distinguishes an individual guide from the full mixture.
+
+The cut angle admits an exact preparation. For any integer $n\ge5$ take $a=2\arctan\sqrt{\tan(\pi/n)}$. Then $nE/2=\pi$ and $a\sim2\sqrt{\pi/n}$ as $n$ increases. Since $0<E/2<\pi/4$, five is the minimum number of laps attaining this cut angle. Keeping the three specified base segments per lap gives native clock cost $4nT(a)\to8\pi K$. This budget counts the base laps. The optical mean time of the actual guide in class $m$ is $\sqrt{(n\ell)^2+L^2\phi_m^2}/c$. At fixed $u$, the finite moment $\mathbb E\phi_m^2$ is independent of $n$. Applying $\sqrt{x^2+y^2}\le x+y^2/(2x)$ shows that the ensemble mean time is asymptotic to $n\ell/c\sim2R(2+\sqrt2)\sqrt{\pi n}/c$. This preparation selects a guide with a positive probability and then averages its phase. Feynman's real-time path integral assigns action-dependent amplitudes to histories. Using it to model such an experiment requires a choice of those amplitudes and a coherent recombination protocol. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
 
 <a id="ou-native-affine-timestamp-transfer"></a>
 
@@ -311,6 +424,22 @@ Executing every edge separately once requires $27$ identities, $14$ left multipl
 `ARGUED` Write the edge lift as $U_e=i^{e}$. Inverting every edge exchanges the two classes. Indeed $U_e^{-1}=(-1)^e U_e$, every face has an even exponent sum, and the sum around loop $000$ is odd. Corresponding edges have the same minimum instruction count. Inversion fixes $\pm1$ and exchanges $i$ with $-i$, each costing two instructions. This pairs all $4096$ tables with costs preserved on every edge. In the preceding enumeration of vertex signs, if $n_2$ edges have exponent $2\bmod4$, the table costs $32+3n_2$ instructions. Five tables in each class attain the minimum of $47$, and one per class attains the maximum of $104$.
 
 One traversal of the oriented loop $A_0B_0C_0A_0$ distinguishes the classes. Calibrate the signed $i$ axis at the root and prepare any unit spinor $q$. The two outputs are $iq$ and $-iq$. Their real inner products with the reference $iq$ are $+1$ and $-1$, giving AXIOM-Ω readings $1$ and $0$. In the two tree-gauge representatives the native words $2,10010$ and $1,3003$ implement the respective transports. Comparison with the input $q$ itself gives zero in both cases. Traversing the loop twice ends at $-q$ in either class. The single traversal and signed reference axis supply the distinction.
+
+<a id="ou-native-signed-loop-coherent-port"></a>
+
+**How well does one interference measurement identify the lift when the signed reference axis is known within an angular cap?** `MODEL` Give the [two lifts of the generating loop](#ou-native-central-lift-twist) equal prior probabilities and write $\sigma=\pm1$ for their sign. A balanced splitter takes the same unknown unit input $q$ into both arms. Express the relative calibration error in a common real four-dimensional frame. The signal arm returns $\sigma w$ with $\angle(w,iq)\le\varepsilon$, and the reference arm executes a hexagram word $G$. Phase-lock the arms with calibrated path visibility $v\in[0,1]$. Read a binary output port after recombination and retain the setting used. Its probability is
+$$
+\Pr(+\mid\sigma,G,q,w)=\tfrac12[1+\sigma v\langle w,Gq\rangle].
+$$
+At full coherence this is one quarter of the squared norm of the sum of the two amplitudes. Partial coherence scales the interference term by $v$. A projective reading confined to the signal arm gives the same projector for both signs. The physical measurement also requires a coherent splitter, phase lock and recombiner in addition to the native gates.
+
+`ARGUED` Fix the input and the relative calibration error before the reader privately chooses a setting. The reader knows the cap, the setting and the port. Write $c_\varepsilon=\max(0,\cos\varepsilon)$ for $0\le\varepsilon\le\pi$. Express the discrimination bias as $2P_{\rm correct}-1$. With two reference gates, $2,10010$ give $Gq=iq$ and the optimal worst-case bias is $v c_\varepsilon$. For one fixed gate the worst-case bias is zero. Indeed for $G(q)=Lq\bar R$ one has $\langle iq,Gq\rangle=\Re(-iLq\bar R\bar q)$. Varying $q$ makes $q\bar R\bar q$ range over the sphere with real part $1/2$ and imaginary radius $\sqrt3/2$. The overlap therefore ranges over an interval centered at $\pm1/4$ with half-width $3/4$. Even at $w=iq$ some input makes the port independent of the sign.
+
+With a single reference gate and a randomized setting, the optimal bias is exactly $v c_\varepsilon/4$. Draw the addresses $30,30030,15,15015$ with equal probabilities, reversing the port labels for the last two. Adding the bilateral trigram actions with these signs gives the following identity for every $q$.
+$$
+G_{30}q+G_{30030}q-G_{15}q-G_{15015}q=iq .
+$$
+The resulting mean signed port contrast is $v\langle w,iq\rangle/4$. For optimality, draw $q$ uniformly on the unit spinor sphere and $w$ uniformly at angle $\min(\varepsilon,\pi/2)$ from $iq$. Then $\mathbb E[w\mid q]=c_\varepsilon\,iq$. Every single native gate satisfies $|\mathbb E_q\langle iq,Gq\rangle|=1/4$ because the imaginary part of $q\bar R\bar q$ averages to zero. A binary decoder depending on the labelled gate multiplies that setting's contrast by a number in $[-1,1]$. The resulting average bounds the worst case from above for every randomized one-gate strategy. With any two-gate word, the same argument uses $|\langle iq,Gq\rangle|\le1$ to give the two-gate upper bound. Once the cap reaches the equator, a fair guess attains zero bias. At $\varepsilon=\pi/3,\ v=4/5$, the worst-case single-shot success probabilities are $7/10$ for two gates, $11/20$ for one randomized gate and $1/2$ for one fixed gate.
 
 <a id="ou-native-spin-defect-zero-spectrum"></a>
 

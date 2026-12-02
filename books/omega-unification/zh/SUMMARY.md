@@ -73,6 +73,7 @@
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [小弧次序与素数时钟读数](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
   - [D.8 完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
+    - [D.8.1 从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md)
   - [原生门词中的带标记素数频率](appendix-d-marked-native-words.md)
   - [D.9 谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
   - [D.10 有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)

@@ -692,7 +692,7 @@ $$
 \mu_1-\mu_2=2\varepsilon\sum_{j=1}^{N+2}d_j\,\delta_{\lambda_j}\ne0.
 $$
 
-各 $\lambda_j$ 互异，故至少一个平台的质量差保留下来。矩阵其余各行使每个指定速度的积分差为零，两钟在共同到达事件 $(L/v_i,B)$ 的总固有时精确相等。记两条光滑剖面为 $h_r(s)$。带内的 $s=s(u)$ 光滑且两路共用，故用上节支撑互不相交的角向截断函数，取 $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$，带外取 $n=m$。两条剖面在带边缘附近均为 $m$，这样便在实际弧体上得到一个光滑静态场，同时实现这两种分布。[速度扫描的误差与钟速分布的稳定性](appendix-a-actual-normal-frame-dynamics.md#ou-clairaut-speed-noise)
+各 $\lambda_j$ 互异，故至少一个平台的质量差保留下来。矩阵其余各行使每个指定速度的积分差为零，两钟在共同到达事件 $(L/v_i,B)$ 的总固有时精确相等。记两条光滑剖面为 $h_r(s)$。带内的 $s=s(u)$ 光滑且两路共用，故用上节支撑互不相交的角向截断函数，取 $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$，带外取 $n=m$。两条剖面在带边缘附近均为 $m$，这样便在实际弧体上得到一个光滑静态场，同时实现这两种分布。[速度扫描的误差与钟速分布的稳定性](appendix-a-actual-normal-frame-dynamics.md#ou-clairaut-speed-noise) [同到达时刻的共同调速判别](appendix-a-clock-rate-inversion.md#ou-lapse-common-schedule-rigidity)
 
 ### 只在终点读钟，怎样分辨沿途钟速的先后次序？ {#ou-clairaut-ordered-lapse}
 
