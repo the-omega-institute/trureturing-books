@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "947c989078688061417e391c92ef802ddd968d2b",
-  "pinned_at": "2026-12-02T21:12:51Z",
+  "commit": "13b0287b88cd0dac41f86e5bb79a2b7ab7bdefda",
+  "pinned_at": "2026-12-02T22:00:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1568,6 +1568,32 @@
       "line": 254,
       "signature": "theorem weights_eq_of_coefficient_eq {w v : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (hv : ∀ n, 0 ≤ v n) (hsw : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) (hsv : Summable (fun n : ℕ => (n + 1 : ℝ) * v n)) (heq : EqOn (multiplicityCoefficient w) (multiplicityCoefficient v) (Icc 0 1)) : w = v"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityMomentInstability.bounded_moment_coefficient_instability",
+      "kind": "theorem",
+      "statement_id": "sha256:5efad769127f8ace00639dd55a073ea23e070d1d6bba56b16639ce60869189c2",
+      "line": 336,
+      "signature": "theorem bounded_moment_coefficient_instability (n q : ℕ) (hn : 2 ≤ n) : ∃ w v : ℕ → ℝ, (∀ i, 0 ≤ w i ∧ 0 ≤ v i) ∧ (∀ i, 2 * n ≤ i → w i = 0 ∧ v i = 0) ∧ (∑' i, w i) = 1 ∧ (∑' i, v i) = 1 ∧ (∑' i : ℕ, (i + 1 : ℝ) * w i) = (∑' i : ℕ, (i + 1 : ℝ) * v i) ∧ (∑' i : ℕ, w i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, v i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, (i + 1 : ℝ) * |w i - v i|) = 3 * (n : ℝ) / ((2 * n : ℕ) : ℝ)^q ∧ ∀ k ∈ Icc (0 : ℝ) 1, |multiplicityCoefficient w k - multiplicityCoefficient v k| ≤ 2 * Real.pi / (((2 * n : ℕ) : ℝ)^q * (8 : ℝ)^(n-1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanConfluentFirstDepth.confluent_fixed_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:e92221b2a63349bb150735a2ac2b05870f0eec0cb7ffca495c0cce0749f325e6",
+      "line": 199,
+      "signature": "theorem confluent_fixed_tail (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (hOdd : Odd ((insert a B).card + 1)) : let D (u t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_inverse_norm",
@@ -1620,13 +1646,13 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityMomentInstability.bounded_moment_coefficient_instability",
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign.singular_right_endpoint_exists": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSingularDesign.singular_right_endpoint_exists",
       "kind": "theorem",
-      "statement_id": "sha256:5efad769127f8ace00639dd55a073ea23e070d1d6bba56b16639ce60869189c2",
-      "line": 336,
-      "signature": "theorem bounded_moment_coefficient_instability (n q : ℕ) (hn : 2 ≤ n) : ∃ w v : ℕ → ℝ, (∀ i, 0 ≤ w i ∧ 0 ≤ v i) ∧ (∀ i, 2 * n ≤ i → w i = 0 ∧ v i = 0) ∧ (∑' i, w i) = 1 ∧ (∑' i, v i) = 1 ∧ (∑' i : ℕ, (i + 1 : ℝ) * w i) = (∑' i : ℕ, (i + 1 : ℝ) * v i) ∧ (∑' i : ℕ, w i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, v i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, (i + 1 : ℝ) * |w i - v i|) = 3 * (n : ℝ) / ((2 * n : ℕ) : ℝ)^q ∧ ∀ k ∈ Icc (0 : ℝ) 1, |multiplicityCoefficient w k - multiplicityCoefficient v k| ≤ 2 * Real.pi / (((2 * n : ℕ) : ℝ)^q * (8 : ℝ)^(n-1))",
+      "statement_id": "sha256:5ad5602316fd9ec71caf6f0d3574dd73548dc1ae66dc763316bcbbc21fbfba66",
+      "line": 185,
+      "signature": "theorem singular_right_endpoint_exists (n : ℕ) (hn : Even (n + 1)) : ∃ (x : Fin (n + 2) → ℝ), StrictMono x ∧ 0 < x 0 ∧ x (Fin.last (n + 1)) = 1 ∧ translationCoeff n x 0 = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1704,11 +1730,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.fixed_tail_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.fixed_tail_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "line": 452,
+      "signature": "theorem fixed_tail_slope (tail : Finset ℝ) (hn : Odd (tail.card + 1)) {t s : ℝ} (ht : 0 < t) (hts : t < s) (hs : s ≤ 1) (hrest : ∀ x ∈ tail, s < x ∧ x ≤ 1) : let D (u : ℝ)"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.translated_sampling_classification",
       "kind": "theorem",
-      "statement_id": "sha256:102b8cb9d4406ba554bf2822c32214403e0d07911396495a92330f64aeb1f4de",
+      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
       "line": 294,
       "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b"
     },
@@ -32080,7 +32114,7 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtAtOne",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.CompleteMangoldtAtOne.completed_disk_cauchy",
       "kind": "theorem",
-      "statement_id": "sha256:e7c0b03e103d2e39753158108dde5c0308827597cc17266242089e0009c9e37d",
+      "statement_id": "sha256:1d2a4ecc8dc4b3c9c835ef233135c41bd3f10014b73a4d00f8420ea1433d4dc4",
       "line": 127,
       "signature": "theorem completed_disk_cauchy : let F"
     },
