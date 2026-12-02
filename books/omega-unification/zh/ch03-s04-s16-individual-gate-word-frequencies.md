@@ -799,6 +799,20 @@ $$
 
 先取 $n=4{,}582{,}255{,}514$，用所引证书中的十一个递增整数 $k_i$ 划分计数。令 $w_1=1$，取 $w_{i+1}/w_i=(p_i/p_{i+1})^{k_i}((1-p_i)/(1-p_{i+1}))^{n-k_i}$。相邻两项的加权似然在 $k_i$ 处相等，较大指标相对于较小指标的似然比随 $S$ 递增。这些分界因而给出归一化权重下的贝叶斯最优规则。其平均成功率低于 $19/20$，差额超过 $6.43\times10^{-12}$。这也给出了该次数及更少次数下所有解码规则的最差标架成功率上界。在所称最小次数，改用第二组十一个分界，按给定概率随机判定落在边界的记录，各标架的成功率都比 $19/20$ 高出至少 $9.99\times10^{-13}$。两个界均由二项概率的区间运算验证。[分界、边界判定概率与可运行证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301782352) [固定样本识别率的区间证书](appendix-a-native-gate-calibration-and-clocks.md#ou-fixed-sample-rational-data)
 
+### 在发送比特前使用抽中的零点高度 {#ou-native-frame-height-coded-bit}
+
+`MODEL` 沿用上一实验的六个素数、射线正交事件 $Y$ 与相互独立的深度一试验。编码端知道抽中的零点高度 $g$，可以利用这个高度处理事件，仍然只发送一个比特。沿用相同的素数与相位偏移，记 $f_{ji}(g)=\cos(g\log(p_i/q_j)+a_i-b_j)$，令 $c=1/(18\pi^2)$。给定标架 $O$ 和高度，事件发生的概率为 $3/8-c\langle O,f(g)\rangle$，其中内积取对应位置元素乘积的总和。[原生事件与制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
+
+`ARGUED` 将矩阵逐行排成向量，取系数矩阵 $L=((2,1,0),(6,1,0),(10,1,0))/21$。在给定零点窗口上计算 $G=\mathbb E(ff^\top)$。若其可逆，令 $u=G^{-1}L$，$D=\|u\|_1$。抽取符号 $R$ 使条件均值为 $u^\top f(g)/D$，给定 $g$ 时，此抽取与门的偏移量独立。若 $R=2Y-1$ 则发送一，否则发送零。符号的条件均值属于 $[-1,1]$，且 $\mathbb E[R f]=L/D$。因而报告一的概率为 $1/2-\mathbb ER/8-c\langle O,L\rangle/D$。十二种 $21\langle O,L\rangle$ 的取值恰为从 $-11$ 到 $11$ 的所有奇数，所以相邻概率相距 $2c/(21D)$。[十二种得分的系数矩阵](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300715783)
+
+`CERT` 对前 128 个正虚部零点，概率间距超过 $0.00021424285685469$。对这个用 Gram 矩阵标定的余弦编码器，固定未知标架并独立重复试验，允许解码器在整数计数边界随机判决。要让每个标架的识别成功率都达到 $95\%$，所需的最少固定试验次数为 **82,477,979**。前一实验仅发送原始事件，需要 **4,582,255,515** 次。[半圆编码器](#ou-one-sensor-half-circle) · [素数平方协议的标架分支](#ou-hidden-prime-square)
+
+`ARGUED / CERT` 对累计窗口 $0<g\le T$，由临界线定理和固定频率 Landau 公式可得 $G=I/2+O(1/T)$ 及 $\mathbb Ef=O(1/T)$。对角项的余弦乘积有常数项 $1/2$。其余频率的绝对值均为大于一的非整数有理数的对数，这可由两组互不相交的素数逐项约分看出。因此 $D\to2$，概率间距趋于 $c/21$。极限实验的精确门槛为 **52,691,202** 次。在两个相邻试验次数上，贝叶斯最优成功率的上界与最差标架可达成功率的下界都留有严格余量。由连续性，只要截止高度充分大并按窗口重新标定，同一门槛仍成立。一个显式充分条件为 $T\ge2\times10^{24}$。将附录 C.1 应用于素数 $2$ 可得零点数下界，应用于 69 个非常数有理频率可将每个窗口报告概率与其极限的差控制在 $2.335\times10^{-14}$ 以内。在两个相邻试验次数上，由 Pinsker 不等式，各标架成功率的变化小于 $2.401\times10^{-10}$，落在已核验的可行性余量之内。[标定、相邻次数证书与证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301878417) · [统一截止界与区间程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302230210) [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests}
+
+在 $T=284$ 时，以两次相位比较都通过为条件，重复门字正交事件在十二个标架上的概率两两不同。[接收律、有限间距与大高度的符号](appendix-g-native-phase-readouts.md#ou-native-two-symmetric-finite-phase-tests-detail)
+
 ### 用对称读数检验整词稳定性 {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` 比较 $\gamma-h$、$\gamma$ 和 $\gamma+h$ 的三个门词。对单个相位偏移 $s$，令 $r=\operatorname{dist}(s,\mathbb Z)$。三个读数的 Haar 一致率为
