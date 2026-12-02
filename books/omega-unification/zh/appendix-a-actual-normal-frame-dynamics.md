@@ -207,7 +207,7 @@ $$
 
 ### 用 TFT 三次信道读取等时路线的实际输运 {#ou-body-holonomy-ternary-readout}
 
-`MODEL / ARGUED` 上述等时族提供实际几何，[第 15 章的三次素数偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)提供算术输入。在第三槽 $Z$ 之后左乘一次登记的实际输运 $S$，构成 $XY^{-1}(SZ)$，就能以已知制备和分析轴读取未知输运的任意指定矩阵元。接口提供固定未知 $G\in SO(3)$ 在左量子比特上的理想登记自旋提升 $S$；每个复合只调用一次前向 $S$，无需 $S^{-1}$。中槽 $Y^{-1}$ 仍由原有的已知标签合成或独立逆访问提供。$G$ 作用于同一起始切空间，独立于三个槽的零点和偏移抽样。把有向实际切标架与左 Pauli 标架登记在一起。沿用 [Choi 编码的 $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，取 $\sigma_1=iU(i)$、$\sigma_2=iU(j)$、$\sigma_3=iU(k)$，其中矩阵前的 $i$ 是复单位。写 $\sigma(v)=\sum_jv_j\sigma_j$，则
+`MODEL / ARGUED` 上述等时族提供实际几何，[第 15 章的三次素数偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)提供算术输入。在第三槽 $Z$ 之后左乘一次登记的实际输运 $S$，构成 $XY^{-1}(SZ)$，就能以已知制备和分析轴读取未知输运的任意指定矩阵元。接口提供固定未知 $G\in SO(3)$ 在左量子比特上的理想登记自旋提升 $S$；每个复合只调用一次前向 $S$，无需 $S^{-1}$。中槽 $Y^{-1}$ 可由原生相位整体加 $\pi$ 精确合成，完整控制与计时见[前向复合的理想日程](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-spin-timing)。$G$ 作用于同一起始切空间，独立于三个槽的零点和偏移抽样。把有向实际切标架与左 Pauli 标架登记在一起。沿用 [Choi 编码的 $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，取 $\sigma_1=iU(i)$、$\sigma_2=iU(j)$、$\sigma_3=iU(k)$，其中矩阵前的 $i$ 是复单位。写 $\sigma(v)=\sum_jv_j\sigma_j$，则
 
 $$
 \sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v),\qquad
@@ -223,7 +223,7 @@ a_T=\frac{T}{2\pi N(T)},\qquad e_T=\frac{\log^2(3T)}{N(T)},\qquad
 \ell_p=-\frac{2\log p}{\pi\sqrt p},\qquad \mathcal P_L=(2,3,5),\quad \mathcal P_R=(7,11,13).
 $$
 
-每槽独立均匀抽取 $0<\gamma\le T$ 的一个零点出现，并对六个素数独立抽取密度为 $1+\cos(2\pi u_p)$ 的圆偏移。符号为 $s_p=\operatorname{sgn}_+\cos(\gamma\log p+2\pi u_p+\phi_p)$，其中零值取正号，同槽共享 $\gamma$。在每槽的左边指定向量 $x,y,z$，各坐标满足 $|c_p|\le|\ell_p|$。已知相位 $\phi_p=\arccos(c_p/\ell_p)$ 实现这些系数，右边三个相位都取 $\pi/2$。所引固定频率估计给出
+每槽独立均匀抽取 $0<\gamma\le T$ 的一个零点出现，并对六个素数独立抽取密度为 $1+\cos(2\pi u_p)$ 的圆偏移。符号为 $s_p=\operatorname{sgn}_+\cos(\gamma\log p+2\pi u_p+\phi_p)$，其中零值取正号，同槽共享 $\gamma$。在每槽的左边指定向量 $x,y,z$，各坐标满足 $|c_p|\le|\ell_p|$。已知相位 $\phi_p=\arccos(c_p/\ell_p)$ 实现这些系数，中槽标签求逆前，右边三个相位都取 $\pi/2$。所引固定频率估计给出
 
 $$
 \Pr_T(s)=2^{-6}\left(1+a_T\sum_{p\in\mathcal P_L}c_p s_p\right)+R_T(s),\qquad
@@ -284,7 +284,7 @@ $$
 \Delta\tau=\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}.
 $$
 
-共同返回再增加相同的坐标时间和固有时间。若比较完整读数的总耗时，接口还须为两路线中对应的自旋调用与算术操作提供相同登记时长。用前述已知曲率算子 $L$ 及 $d=(M,-X,Y)$，在有向正交腰部标架中有 $L=\operatorname{diag}(K_a,K_m,K_m)$。选 $n=L^{-1}d/\|L^{-1}d\|$，再选已知正交单位 $v,w$ 满足 $v\times w=n$。前述有向面积展开于是给出
+共同返回的时间与三个静止原生操作、制备和读出一起，在[完整前向计时公式](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-full-forward-time)中各计一次。用前述已知曲率算子 $L$ 及 $d=(M,-X,Y)$，在有向正交腰部标架中有 $L=\operatorname{diag}(K_a,K_m,K_m)$。选 $n=L^{-1}d/\|L^{-1}d\|$，再选已知正交单位 $v,w$ 满足 $v\times w=n$。前述有向面积展开于是给出
 
 $$
 A_{v,w}(G_1)=o(\eta^2),\qquad
@@ -299,7 +299,7 @@ $$
 +o(a_T^3\eta^2).
 $$
 
-由零点计数，$e_T/a_T^3\asymp(\log T)^4/T$，故可取 $T\eta^2/(\log T)^4\to\infty$。若用前述 Cayley 重叠在几何零点 $\gamma_\ast$ 处设定 $\eta=\Theta(\gamma_\ast^{-1})$，则任意固定 $\nu>0$ 的 $T=\gamma_\ast^{2+\nu}$ 都满足要求。几何零点独立于三个槽各自抽取的零点及偏移。对足够小的尺度，两次设置的平均读数因此区分实际等钟路线。结论是每个 TFT 算术复合内部的一次前向输运访问；后续普通读出和完整日程耗时分别计数。直接以 Bloch 向量 $v$ 输入 $S$、测量 $\sigma(w)$ 也得到 $\langle w,Gv\rangle$，因此此桥接不提供物理加速结论。登记自旋调用与完整读数日程的共同算术计时接口是模型前提，实际装置的实现及资源成本仍待确定。
+由零点计数，$e_T/a_T^3\asymp(\log T)^4/T$，故可取 $T\eta^2/(\log T)^4\to\infty$。若用前述 Cayley 重叠在几何零点 $\gamma_\ast$ 处设定 $\eta=\Theta(\gamma_\ast^{-1})$，则任意固定 $\nu>0$ 的 $T=\gamma_\ast^{2+\nu}$ 都满足要求。几何零点独立于三个槽各自抽取的零点及偏移。对足够小的尺度，两次设置的平均读数因此区分实际等钟路线。结论是每个 TFT 算术复合内部的一次前向输运访问；后续普通读出和完整日程耗时分别计数。直接以 Bloch 向量 $v$ 输入 $S$、测量 $\sigma(w)$ 也得到 $\langle w,Gv\rangle$，因此此桥接不提供物理加速结论。连续登记自旋输运与统一原生时隙的理想控制给出模型内完整等时日程；实际装置的实现及资源成本仍待确定。
 
 ### 区分等时路线需要多少次新鲜调用？ {#ou-body-holonomy-fresh-call-budget}
 
