@@ -59,6 +59,7 @@
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
   - [C.6 Zero Real-Part Weights and Phase Cancellation](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [C.7 Poisson Preparations and Clock Readouts](ch03-s04-poisson-preparations-and-clock-readouts.md)
+    - [Recovering a stationary clock rate from radar and travel times](ch03-s04-radar-clock-inversion.md)
     - [Finite resolution of a local clock from six reunion readings](ch03-s04-mirror-clock-resolution.md)
     - [Finite Signed Hopf Transport from Two Comparisons](ch03-s04-s01-finite-signed-hopf-grid.md)
     - [C.7.2 Orthogonal Gate Paths and Endpoint Readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
