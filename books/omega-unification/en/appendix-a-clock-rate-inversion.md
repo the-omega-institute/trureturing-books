@@ -151,7 +151,65 @@ $$
 
 Either bump pair can be swapped independently while preserving every multiset. Here the first swap changes the profile. The second pair still rises $3h$ above background at the peak of $b_2$, where reflecting the whole profile would give $4h$.
 
-On the domain of $U$, the integral $\int dU$ depends only on the endpoints and equals $U(B)-U(A)$ on both routes. If both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise equals $\Phi_A(B)-\Phi_A(A)$. The identification uses exact readings for the whole family of symmetric perturbations. For constant-speed sweeps, we next ask how measurement error limits recovery of the clock-rate distribution.
+On the domain of $U$, the integral $\int dU$ depends only on the endpoints and equals $U(B)-U(A)$ on both routes. If both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise equals $\Phi_A(B)-\Phi_A(A)$. The identification uses exact readings for the whole family of symmetric perturbations.
+
+## How accurately do noisy symmetric runs recover a pair of clock rates near the midpoint? {#ou-lapse-symmetric-pair-noise}
+
+`ARGUED` Let $D=L/2$ and sort $\{N(y),N(L-y)\}$ as $n_1(y)\le n_2(y)$ for $0\le y\le D$. Both branches are $K$-Lipschitz, being the minimum and maximum of two $K$-Lipschitz functions, and $n_1(D)=n_2(D)=N(D)$. Sorting matches the two rates with multiplicity and minimizes the maximum matching error. On each component of $\{n_1<n_2\}$ either assignment to the two route halves gives the same data. Continuity permits the assignment to switch only where the rates meet.
+
+Keep the preceding timelike band, $p_0=T/L$ in its interior, $\int_0^L p\,ds=T$ and $|p'|\le A p^3$ with $A>0$. Fix $K>0$ and a target $y_*=D-x$. Each of $q$ smooth symmetric schedules gives one reading $\tau_N(p_j)+e_j$, $|e_j|\le\varepsilon$. Let $\mathcal R_q(x,\varepsilon)$ be the infimum over schedules and estimators of the worst maximum coordinate error at $y_*$ over $m\le N\le M$, $\operatorname{Lip}(N)\le K$ and all such errors. For $q\ge6$ (already $q\ge4$ at $x=0$) and $0<\varepsilon\le\varepsilon_0$, the pointwise minimax error satisfies
+
+$$
+\mathcal R_q(x,\varepsilon)\asymp
+\max\!\left\{\varepsilon^{1/3},\,\min\{Kx,\varepsilon^{1/4}\}\right\}.
+$$
+
+The constants and small-noise threshold are uniform in $x\in[0,D]$ and $q$. The schedules may be chosen afresh for each $x,\varepsilon$ before any readings. A fixed list supplied independently of that choice could, for example, repeat $p_0$ and provide only one integral.
+
+**Inverting two sums.** Put $f=F_p$, $\Delta_h f(n,p)=f(n,p+h)-f(n,p)$ and, at $p=p_0$, take $u=-\Delta_h f/h$, $v=\Delta_h^2 f/h^2$. Smoothness on the compact timelike rectangle gives convergence in $C^2([m,M])$ as $h\downarrow0$. With $t=c^{-1}/F(n,p_0)$ and $z=t^2$, differentiation gives
+
+$$
+\begin{aligned}
+u&\longrightarrow -F_{pp}=\frac{X(t)}{c p_0^2}, & X(t)&=t+t^3,\\
+v&\longrightarrow F_{ppp}=\frac{3Y(t)}{c p_0^3}, & Y(t)&=t+2t^3+t^5,\\
+\frac{d}{dz}\!\left(\frac{Y'(t)}{X'(t)}\right)
+&=\frac{3+10z+15z^2}{(1+3z)^2}>0 .
+\end{aligned}
+$$
+
+Since $|t'(n)|$ is bounded away from zero and $2t/X'(t)>0$ on this compact interval, $d^2Y/dX^2$ has a positive minimum. Thus for all sufficiently small fixed $h>0$, $|u'|$ is bounded away from zero and $H=v\circ u^{-1}$ satisfies $H''\ge\lambda>0$.
+
+Write the two $u$ values as $\mu\pm d$, $d\ge0$. If two pairs differ by at most $E$ in each of $\sum u,\sum v$, their means differ by at most $E/2$. Extend $H$ beyond each endpoint by its quadratic Taylor polynomial. On the bounded range of comparisons, $S(\mu,d)=H(\mu+d)+H(\mu-d)$ is Lipschitz in $\mu$, and $S_d\ge2\lambda d$. Comparing at a common mean and integrating in $d$ gives $|d^2-\tilde d^2|\le CE$. Applying the Lipschitz inverse of $u$ in sorted order gives coordinate error $O(E+\sqrt E)$.
+
+**Measuring the sums.** Take a length-$r$ cell $I$ containing the target in one closed half of $[0,D]$. Choose a smooth $b$ equal to one on that half and zero on an interior interval $J$ of the other half, constant near both endpoints. Subtract a bump on a separate interval of the other half to make $\int_0^D b=0$. Choose a smooth unit-integral bump $\beta$ supported inside $J$. In the interior of $I$ scale a fixed nonnegative smooth bump to height $\kappa r$ and width proportional to $r$, giving $\eta$ of mass $W\asymp r^2$. Extend each of the following schedules by reflection across $D$.
+
+$$
+p_j^\pm=p_0+jhb\pm(\eta-W\beta),\qquad j=0,1,2.
+$$
+
+Both perturbations have zero integral. The two choices of half use reflected copies of the same shapes for $b,\beta$. Since $\|\eta'\|_\infty=O(\kappa)$, fixed small $h,\kappa>0$ keep all schedules in the band with $\|p'\|_\infty\le A p_-^3$. Their constant values near $D$ give smooth reflections even for a cell ending there.
+
+Denote the raw readings by $Y_j^\pm$ and the average with weight $\eta/W$ by $\langle\cdot\rangle$. Since $\tau_N(p)=\int_0^D\sum_i F(n_i(y),p(y))\,dy$, Taylor expansion in slowness gives
+
+$$
+Z_j=\frac{Y_j^+-Y_j^-}{2W}
+=B+\left\langle\sum_{i=1}^2 f(n_i,p_0+jh)\right\rangle
++O(r^2+\varepsilon/W).
+$$
+
+Here $B$ is the contribution from $J$, identical for every $j$ since $b=0$ there. On $I$ each branch contributes $2\eta f+O(\eta^3)$ to the raw difference integrand, and $|e_j^+-e_j^-|/(2W)\le\varepsilon/W$. Thus $-(Z_1-Z_0)/h$ and $(Z_2-2Z_1+Z_0)/h^2$ estimate $\langle\sum u\rangle,\langle\sum v\rangle$ within $E=C(r^2+\varepsilon/r^2)$.
+
+Set $\bar n_i=\langle n_i\rangle$. For $g=u,v$, Taylor expansion about $\bar n_i$ cancels the linear term, so $|\langle g(n_i)\rangle-g(\bar n_i)|\le \|g''\|_\infty(Kr)^2/2$. Fit a sorted pair in $[m,M]$ minimizing the maximum absolute sum residual. The sorted means are feasible, so the fitted sums differ from theirs by $O(E)$. The inverse bound and $|\bar n_i-n_i(y_*)|\le Kr$ give error $O(\varepsilon^{1/4})$ with $r\asymp\varepsilon^{1/4}$.
+
+Alternatively, place $I$ against $D$ and use only $j=0,1$. Both rates there are within $Kr$ of $N(D)$, so $-(Z_1-Z_0)/h$ estimates $2u(N(D))$ to $O(r+r^2+\varepsilon/r^2)$. Clip to the range of $2u$ and invert. With $r\asymp\varepsilon^{1/3}$, duplicating the fold estimate incurs error $O(\varepsilon^{1/3})+Kx$ at the target. Choosing the design in advance gives $O(\min\{\varepsilon^{1/4},\varepsilon^{1/3}+Kx\})$, which implies the displayed upper bound. Extra runs may use $p_0$.
+
+**Indistinguishable profiles.** Measure $y$ from the folded endpoint nearest the target, now at $t\le D/2$. For small $\delta>0$ put $w=2\delta/K\le D/8$, $z_1(y)=\delta(1-|y-t|/w)_+$, $a=\max(0,t-w)$, $b=t+w$ and $\ell=b-a$. On $[b,b+\ell]$ set $z_2(y)=z_1(a+|2(y-b)-\ell|)$ and set it to zero elsewhere. This traverses $[a,b]$ backward and forward at twice the speed, preserving its value distribution even for a truncated tent. Both joins have value $z_1(b)=0$, both functions are $K$-Lipschitz, and $b+\ell\le t+3w<D$. At the target $z_1(t)-z_2(t)=\delta$.
+
+Fix $n_*\in(m,M)$. For $i=1,2$ assign the two route halves the folded pair $(n_*+z_i,n_*+z_i)$. A second comparison uses $(n_*-z_i,n_*+z_i)$ when $3w<x$. All supports are within $3w$ of the target, so the second pair agrees at the fold as well. Unfolding gives $K$-Lipschitz profiles in range. Let $G(z,p)$ be the sum of the two kernel values less $2F(n_*,p)$. Taylor expansion of $F_p$ in $n$ bounds $|G_p|$ by $C\delta$ in the first comparison and $C\delta^2$ in the second, where the linear terms cancel. At constant $p(b)$ the integrals of $G$ agree by the equal distributions. On their supports $|p(y)-p(b)|\le A p_+^3\ell$, hence the raw reading gaps are $O(\delta w^2)=O(\delta^3)$ and $O(\delta^2 w^2)=O(\delta^4)$ respectively, for every admissible symmetric schedule.
+
+Choose $\delta$ a sufficiently small fixed multiple of $\varepsilon^{1/3}$ in the first comparison and of $\min\{Kx,\varepsilon^{1/4}\}$ in the second for $x>0$. Each raw reading gap is at most $2\varepsilon$. Even given all schedules, the midpoint of the two exact readings at each schedule is common admissible data. The target pairs are $\delta$ apart, so one incurs error at least $\delta/2$ in each comparison. Taking the larger lower bound proves the rate. If $K=0$, the profile is constant and the rate is $\Theta(\varepsilon)$. The positive lower and finite upper bounds on $F_n$ give a Lipschitz baseline inverse and common data for constants a small multiple of $\varepsilon$ apart.
+
+For constant-speed sweeps, we next ask how measurement error limits recovery of the clock-rate distribution.
 
 ## How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-lapse-speed-noise}
 
