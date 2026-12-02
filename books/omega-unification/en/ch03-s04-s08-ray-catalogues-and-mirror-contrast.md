@@ -889,6 +889,22 @@ The pair swap readouts already determine the $r_{ij}$. The probability of sharin
 
 Four is the minimum worst-case per-trial call cap for identifying these population parameters under an unrestricted partition law. In the earlier collision all three $r_{ij}$ equal $1/2$, but $K$ is $5/81$ for the native triple and $17/405$ for the acute one. With at most three calls, a record visiting all labels uses each exactly once, where the joint Choi states coincide. For a record visiting at most two labels the sampled channels already have the same joint law, including under repeated use. For adaptive schedules one can compare unnormalized record probabilities for each full label schedule. The four-call procedure identifies population parameters, with sampling fluctuations in the individual swap scores.
 
+<a id="mirror-three-axis-rare-frame-sample-cost"></a>
+
+**How many trials distinguish the intrinsic three-axis cycles when a shared frame is rare?** `MODEL` Use [four-call self-calibration](#mirror-three-axis-four-call-frame-calibration) with independent preparations and classical records between trials. Suppose the all-shared probability satisfies $a\ge a_0>0$. Let $S$ average the pair overlap for a uniformly chosen pair, $K$ the four-call swap product for a uniformly chosen repeated label, and $B$ the three-path cycle. All three are read after the corresponding imaginary filters pass. The Hermitian real part of the cyclic permutation measures $B$.
+
+`ARGUED` Average the calibration equation over the three repeated labels and substitute $R=9/2-27S/2$. This gives a decision statistic without division by $a$,
+$$
+3+108S+864B-1215K=32a(27b_0).
+$$
+Since $b_0=\pm1/27$, the sign of the left side gives the intrinsic sign. If each sample mean has absolute error at most $e<32a_0/2187$, classification succeeds. Each accepted score is in $[-1,1]$. With $n$ accepted trials per setting the probability of any mean exceeding that error is at most $6\exp(-ne^2/2)$. Each setting passes with probability at least $81/256$, so the expected preparation cost per accepted score is bounded by a constant.
+
+For fixed target error the order $a_0^{-2}$ also has a lower bound allowing quantum ancillas and classical feedback within a trial. Take a subfamily with $a=a_0<1$ where all three frames agree with probability $a$ and otherwise all are independently uniform. Write $s_+,s_-,p_0$ for the two all-shared record laws and the independent-frame law. With at most four ordinary calls, any record visiting at most two labels has $s_+=s_-$. Records that see all three labels have schedules with counts $1+1+1$ or a permutation of $2+1+1$. On these records $s_\pm\le144p_0$.
+
+To see this domination, write $v=q^{\otimes k}$ for the $k$ normalized Choi vectors of one label and $\mu_k=\mathbb E vv^*$ for their uniform-frame moment. By transitivity on the orbit, $v^*\mu_k^+v$ is constant, where $+$ denotes the inverse on the support. Averaging gives the constant $\operatorname{rank}\mu_k$, hence $vv^*\le(\operatorname{rank}\mu_k)\mu_k$. The one-use rank is $4$. The two-use rank is at most $9$ because $q_0^2=1/4$ and $\sum_{i=1}^3q_i^2=3/4$ impose a symmetric quadratic relation. Taking tensor products over labels and applying the positive tester of the schedule gives the factor $9\cdot4\cdot4=144$, including intermediate records within that trial.
+
+The single-trial mixtures $p_\pm=(1-a)p_0+a s_\pm$ thus obey $\mathrm{KL}(p_+\Vert p_-)\le\chi^2(p_+\Vert p_-)\le288a^2/(1-a)$. On records where the laws differ, use $(s_+-s_-)^2\le s_+^2+s_-^2$, apply domination, and integrate. The relative-entropy chain rule for classical inter-trial records and Pinsker's inequality then require at least $(1-a)(1-2\delta)^2/(144a^2)$ independent preparations for equal-prior average error at most $\delta<1/2$. This lower bound uses a fixed trial cap and allows each trial's measurement to depend on its classical history.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
