@@ -8251,6 +8251,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion.five_exposure_inverse": {
+      "module": "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion",
+      "name": "D5.S3.Geometry.AngularReadouts.SingleAxisPhaseInversion.five_exposure_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:ef5bd566762d3b9f60f91c8b5e55d2f9cfd159722aecd1bb786ea48d9779ffdd",
+      "line": 152,
+      "signature": "theorem five_exposure_inverse (r : Readings) (q : Rotation) : Classification r q (prediction r q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
       "name": "D5.S3.Geometry.BooleanRotationCodebook.finite_codebook_lower_bound",

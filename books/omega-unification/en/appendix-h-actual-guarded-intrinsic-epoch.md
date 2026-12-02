@@ -206,3 +206,60 @@ $$
 3\bigl(e^{-2t\Phi(0)}-e^{-2t\Phi(4+2\sqrt2)}\bigr).
 $$
 The bound applies to the raw prime-power clock, the compensated clock and the limiting relativistic clock. Its positivity uses a strictly increasing exponent and comes from the intrinsic curvature with the same clock applied to both sectors.
+
+## Two prime-clock scales on the same arc-body graph {#ou-actual-paired-theta-scale}
+
+`ARGUED` Let $\Phi_X(E)$ be the positive theta-compensated prime-power exponent at integer scale $X$, with mass $m>0$, and put $Q(E)=\sqrt{m^2+E}$. Write $c(E)$ for the positive residue coefficient in the preceding theta calculation. For any fixed $t>0$, put $F_X(E)=e^{-t\Phi_X(E)}$, $T(E)=e^{-tQ(E)}$, and $C(E)=-t c(E)e^{-tQ(E)}$. Use the same registered graph, edge transport, preparation, and observation window at the two arithmetic scales $X$ and $2X$.
+
+On $\Re z=-3/4$, the powers in the Mellin bracket have real exponent $9/4$ and the vertical integrand decays exponentially. After removing the explicit residue this bounds the remainder by $O_m((1+E)^{9/4}X^{-7/4})$. For the finite positive integer implementation, differentiating $f_E(s)=s^{-3/2}e^{-m^2s}(1-e^{-Es})$ gives $|s^j f_E^{(j)}(s)|\le C_m E s^{-1/2}e^{-m^2s/2}$ for $0\le j\le2$. In the prime sum $Y^{-1}\sum_{n\ge2}\Lambda(n)f_E(n/Y)$ the second derivative is bounded by $C_m E Y^{-3}\sum_n (n/Y)^{-1/2}e^{-m^2 n/(2Y)}\log n=O_m(EY^{-2}\log(2Y))$. The drift contributes $O_m(EY^{-5/2})$. Averaging the mesh interpolation bounds against the theta shift law incurs $O_m(EX^{-2}\log(2X))$, absorbed by the same Mellin remainder. Discarding the theta tails and the prime powers beyond the squared meshes costs less than any inverse power for $E\le bX$ with fixed $b$. Thus on this band
+
+$$
+\Phi_X(E)-Q(E)=X^{-3/2}c(E)+O_m((1+E)^{9/4}X^{-7/4}).
+$$
+
+Take $b>0$ sufficiently small. Dividing the energy bound by $Q$ gives $\Phi_X\ge Q/2$ on $E\le bX$ for all sufficiently large $X$. A second-order Taylor bound there uses at most $t^2e^{-tQ(E)/2}$ times the squared energy error. The exponential absorbs each polynomial in $E$. For $E>bX$, monotonicity gives $\Phi_X(E)\ge\Phi_X(bX)\ge Q(bX)/2$, so all the rescaled terms on this tail are exponentially small. This gives
+
+$$
+\sup_{E\ge0}\big|X^{3/2}(F_X(E)-T(E))-C(E)\big|=O_{m,t}(X^{-1/4}).
+$$
+
+Thus $X^{3/2}(F_X-F_{2X})/(1-2^{-3/2})\to C$ uniformly on $[0,\infty)$. This estimate applies in operator norm to every nonnegative self-adjoint graph generator, with the same error bound. The two transfers share exactly the term $T$ of that graph before subtraction.
+
+Let the spatial graphs converge in the common-space strong resolvent sense to the scalar or tangent Friedrichs generator $L$ of the arc body. Let the registered inputs $u_h$ converge in norm to $u$ and the uniformly bounded self-adjoint window operators $M_h$ converge strongly to $M$. For an indicator window one may take its average on each cell. The cell averages converge strongly as multiplication operators by approximation of bounded measurable functions in measure by continuous functions. Use $q_{X,h}=\langle F_X(L_h)u_h,M_h F_X(L_h)u_h\rangle$. For every joint refinement $h=h_X\to0$,
+
+$$
+\frac{X^{3/2}(q_{X,h}-q_{2X,h})}{1-2^{-3/2}}
+\longrightarrow 2\operatorname{Re}\langle T(L)u,M C(L)u\rangle.
+$$
+
+Indeed the normalized transfer difference converges in norm on the indicated inputs to $C(L)u$, by uniform spectral approximation and strong resolvent convergence for the continuous function $C$ vanishing at infinity. The two unscaled transfers converge on the same inputs to $T(L)u$. For the quadratic difference, pair the normalized vector difference with $M_h$ applied to the sum of the two vectors and take the real part. This proves the same formula term by term for any fixed signed sum of scalar and tangent readings. The positive-time restriction supplies the uniform spectral bound even for inputs with no finite energy moment.
+
+For an explicit sign, use the full window, the scalar constant $1$, and three registered unit tangent sections $u_j=N i_j$ in the Gauss quaternion gauge. Take the signed reading $3q^H(1)-\sum_j q^K(u_j)$, where $H$ is the scalar generator and $K$ the tangent generator. The scalar constant has zero energy and $c(0)=0$. The limiting coefficient is
+
+$$
+2t\sum_j\langle u_j,c(K)e^{-2tQ(K)}u_j\rangle>0.
+$$
+
+The curvature comparison puts the spectrum of $K$ strictly above zero, and the scalar multiplier in this integral is strictly positive at every positive energy. Thus any convergent family of registered graphs preserves a positive two-scale signed signal eventually, with no relation between its spatial refinement rate and $X$.
+
+The 19-vertex graph above gives a fixed finite witness. Use $L_h=K$ on its tangent sector and $L_h=K_0$ on its scalar sector. Let $\mathcal E$ be the tangent edge energy with unit conductances and $v$ the tangent value at the common root. The two simple length-12 loops have perpendicular rotation axes with cosine $49/51$. Their two squared displacements sum to at least $(4/51)|v|^2$ and at most $24\mathcal E$, by telescoping each 12-edge product and applying Cauchy–Schwarz. Every vertex is within six edges of the root on one of the loops. Thus $\|u\|\le(\sqrt{306}+\sqrt6)\sqrt{\mathcal E}<20\sqrt{\mathcal E}$ for the uniform site masses. The degrees are at most three, so $\mathcal E\le 114\|u\|^2$. The graph tangent spectrum lies in $[1/400,114]$. Since each of the three unit frame inputs has squared norm one, the two-scale coefficient on this graph is at least $6t c(1/400)e^{-2tQ(114)}>0$.
+
+### Rational realization using the original path edges {#ou-actual-paired-theta-rational}
+
+On one rational reversible graph, write $B=(I+A)/2$ for its lazy transfer and $L_h=(I-B)/\Delta$, with positive rational epoch $\Delta$. For each heat duration $s>0$ in the finite prime-power clock choose a positive rational $s'$, let $N=\lceil s'/\Delta\rceil$, and put $a=s'/(N\Delta)\le1$. The rational probability polynomial
+
+$$
+P_{s,K}(B)=\left(\frac{\sum_{j=0}^K a^j B^j/j!}{\sum_{j=0}^K a^j/j!}\right)^N
+$$
+
+obeys $\|P_{s,K}(B)-e^{-sL_h}\|\le |\log(s'/s)|/e+Na^{K+1}/(K+1)!$. The exponential of $-s'L_h$ is the $N$th power of the Poisson average of $B^j$ of mean $a$. The conditional averages over $j\le K$ and $j>K$ both have spectral values in $[0,1]$. Conditioning on $j\le K$ thus costs at most the deleted probability, bounded by $a^{K+1}/(K+1)!$ via the Poisson factorial moment. Telescope the $N$ factors. Differentiation in log duration gives $\sup_{E\ge0}sE e^{-sE}=1/e$, yielding the time approximation term. Each factor draws a finite rational count and follows that many original lazy steps with their ordered edge transports. The factor uses $K+1$ weights even when $N$ is large.
+
+Choose rational nonnegative drift $D'$ and rational positive rates $\nu_j'$ for the corresponding heat durations $s_j$. The generator
+
+$$
+G_0=\frac{D'}{\Delta}(I-B)+\sum_j\nu_j'(I-P_{s_j,K_j}(B))
+$$
+
+approximates $\Phi_X(L_h)-mI$ to any prescribed operator norm accuracy. The bound combines the heat average errors weighted by their rates, the total rate error, and $|D-D'|/\Delta$. The drift acts as an exact single lazy step in the generator. For $r=D'/\Delta+\sum_j\nu_j'>0$, write $G_0=r(I-B_0)$, where $B_0$ is the corresponding convex combination of $B$ and $P_{s_j,K_j}(B)$. It is rational, positive and preserves the scalar constant. The same Poisson polynomial with base $B_0$ and epoch $1/r$ approximates $e^{-tG_0}$ with any prescribed error. The scalar and tangent updates use the same choices of original paths.
+
+Multiplying by a common positive rational approximation to $e^{-tm}$ keeps the scalar constant readings exactly equal across the two clock scales. All operators in the generator approximation are functions of $B$, so the exponential error from approximating the generator is at most $t\|G_0-(\Phi_X(L_h)-mI)\|$. Take the generator, outer Poisson and mass-factor errors at most $X^{-2}$ for each scale. These bounds are $o(X^{-3/2})$ on the entire graph, independently of its maximum energy. The rational transfers realize the same normalized two-scale coefficient on the original spatial edges.

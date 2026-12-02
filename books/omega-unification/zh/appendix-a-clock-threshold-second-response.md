@@ -112,3 +112,50 @@ N_-^2=1/2&:\quad q_-=1/3,\qquad R_-=5/3 .
 $$
 
 前一种测量给出 $N=\sqrt{3/8}\sqrt{4}=\sqrt{3/2}$，后一种给出 $N=\sqrt{3/8}\sqrt{4/3}=\sqrt{1/2}$。在 $x=1/2$，$p=0$，两剖面相接，测得的 $R=1$ 恰好恢复共同的钟速 $1$。
+
+## 七次有误差的阈值读数能确定什么？ {#ou-threshold-curvature-finite-probes}
+
+`ARGUED` 固定上述 $a<b<T$、$E>M$ 的模型，设慢路钟速 $N$ 对弧长 Lipschitz 连续。固定单位，假设可以准确施加正负振幅的仿射相对扰动。一次读数 $Y(f)$ 测量扰动场 $n(1+f)$ 的读齐预算下确界，绝对误差至多为 $\delta$。以下界对每组这样的误差都成立，常数可依赖于模型、严格间隙、Lipschitz 常数和探针形状。
+
+选一段含待测点 $s$、长为 $w$ 的慢路区间。把固定的单位高帐篷函数 $h$ 缩放到区间中间一半，令 $J=\int h^2\,ds\asymp w$。即使 $s$ 是端点，探针也支撑在慢路内部。以振幅 $u>0$ 估计 $Z=-D(h^2)$ 和 $B=B(h,h)$，再取比值与密度。
+
+$$
+\begin{aligned}
+\widehat Z_u&=\frac{Y(-u h^2)-Y(u h^2)}{2u},\\
+\widehat B_u&=\frac{Y(u h)-2Y(0)+Y(-u h)}{u^2},\\
+\widehat R&=\widehat B_u/\widehat Z_u,\qquad
+\widehat\rho=\widehat Z_u/J .
+\end{aligned}
+$$
+
+$Z=\int \rho h^2\,ds\asymp w$。因 $q,\rho$ 对弧长 Lipschitz 连续，$Z/J$ 与 $\rho(s)$ 相差 $O(w)$，$B/Z$ 的局部加权平均项与 $R(s)=2-q(s)$ 也相差 $O(w)$。上文的柯西–施瓦茨界使比值中的秩一项至多为 $O(w)$，故 $B=O(w)$。
+
+为何振幅差分的截断误差也含一个 $w$？取 $\psi=h$ 或 $h^2$，写 $H(e,t)=H(e,N(1+t\psi))$。消去阈值得标量方程
+
+$$
+F(e,t)=(e-m)H_e-H+ma=0,\qquad T(t)=H_e(e(t),t).
+$$
+
+在基点 $F_e=(E-m)H_{EE}=-(E-m)Q/E\ne0$。因 $\|\psi\|_\infty\le1$，严格间隙允许取与窗口无关的小振幅邻域，使被积式的各个固定阶导数有界且 $|F_e|$ 有正下界。固定 $e$ 时，含一次或多次 $t$ 微分的偏导只在窗口内积分，为 $O(w)$，纯 $e$ 偏导为 $O(1)$。沿 $F(e(t),t)=0$ 微分 $j$ 次，提出 $F_e e^{(j)}$ 后，每项都含显式 $t$ 偏导或较低阶的正阶 $e$ 导数。归纳得 $e^{(j)}=O(w)$，代回 $H_e$ 得 $T^{(j)}=O(w)$，对每个固定 $j\ge1$ 成立。
+
+因此两个中心差分的泰勒余项均为 $O(wu^2)$。按差分系数绝对值求和，读数误差分别至多为 $\delta/u$ 和 $4\delta/u^2$。当 $u$ 和 $\delta/(wu)$ 足够小时，$\widehat Z_u\ge Z/2$，故
+
+$$
+\begin{aligned}
+|\widehat R-R(s)|&\le C\bigl(w+u^2+\delta/(wu^2)\bigr),\\
+|\widehat\rho-\rho(s)|&\le C\bigl(w+u^2+\delta/(wu)\bigr).
+\end{aligned}
+$$
+
+用慢路内部的连续紧支撑截断函数 $0\le\chi\le1$ 标定 $\beta$。除去总长 $O(w)$ 的两端小段，令 $\chi=1$。因 $\int\rho\,ds=\beta T$ 且 $T>0$，取
+
+$$
+\widehat\beta=\frac{Y(-u\chi)-Y(u\chi)}{2uY(0)},\qquad
+\widehat N(s)=\frac{\widehat\beta}{c\widehat\rho}\sqrt{3-\widehat R}.
+$$
+
+截断函数损失的质量为 $O(w)$，全程中心差分的截断误差为 $O(u^2)$，故 $\widehat\beta-\beta=O(w+u^2+\delta/u+\delta)$。取 $w\asymp\delta^{1/3}$、$u\asymp\delta^{1/6}$。由于 $\rho$ 有正下界且 $3-R=1+q\ge1$，对充分小的 $\delta>0$，单点误差为 $O(\delta^{1/3})$。四次局部读数、一次基准读数，加上两次截断标定，共七次。若 $E$ 已知，用上文只含 $E,R$ 的逆式即可省去两次标定，因为固定模型上 $\min q>0$。
+
+全程取 $K$ 个等长区间，$w=L/K$，每段共用该段的一次估计，误差界覆盖整段及端点。三次全程读数可复用，故共需 $4K+3$ 次。取 $K=\lceil L\delta^{-1/3}\rceil$ 即得同阶一致误差。对小容差 $\eta$，按模型常数取 $K=O(\eta^{-1})$、$\delta\le c_0\eta^3$ 即可达到 $\eta$。
+
+若每个局部探针还可用精确半振幅测量，对 $\widehat Z,\widehat B$ 各用固定的 Richardson 组合 $(4C_{u/2}-C_u)/3$。上述隐式微分给出一阶差分所需的五阶和二阶差分所需的六阶振幅导数界 $O(w)$。组合消去 $u^2$ 项，截断误差降为 $O(wu^4)$，两种噪声放大率仍分别为 $O(1/u)$、$O(1/u^2)$。取 $w\asymp\delta^{2/5}$、$u\asymp\delta^{1/10}$，全程截断标定仍用普通中心差分，振幅改为 $\sqrt w$。所得单点及全程一致误差均为 $O(\delta^{2/5})$，单点共十一次，全程共 $8K+3$ 次，其中 $K=\lceil L\delta^{-2/5}\rceil$。
