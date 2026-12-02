@@ -195,3 +195,111 @@ $$
 Here $-F_{pp}(n,p)=c^{-2}/[n(p^2-c^{-2}/n^2)^{3/2}]$ is positive and its denominator increases strictly with $n$. Indeed $\partial_n(-F_{pp})=-c^{-2}n(n^2p^2+2c^{-2})/(n^2p^2-c^{-2})^{5/2}$ has a strictly negative maximum on the compact timelike range. The triangular weight is nonnegative and $d_i$ is nonzero on an open interval, so $H_i$ is continuous and strictly decreasing. Thus $H_i(\max_{I_i}N)\le\Delta_i\le H_i(\min_{I_i}N)$, and $H_i^{-1}(\Delta_i)$ lies within the cell's actual lapse range.
 
 At each $s\in J$ take $\widehat N(s)$ to be the estimate at the nearest midpoint. Every point in that cell is within $\ell'$ of $s$, giving $\|\widehat N-N\|_{\infty,J}\le\min\{M-m,KB/k\}$. Together with the $A/2$ lower bound, this gives optimal worst-case uniform error $\Theta(\min\{M-m,KB/q\})$ for $q\ge3$ predetermined exact readings, with comparison constants independent of $q$.
+
+## How precisely can noisy arrival readings locate clock rates along the route? {#ou-lapse-noisy-budget-order}
+
+`ARGUED` Slow down on a short stretch of the route and make up the coordinate time on a stretch where the clock rate is known. Reverse the two speed changes on a second run. The difference between the arrival readings then measures the clock rate on the first stretch. Shortening that stretch improves localization, but the acceleration cap also makes the difference less sensitive to the clock rate.
+
+Keep the route of length $L$ and the closed interval $J$ of length $B>0$. The profile $N$ takes values in $[m,M]$ with $0<m<M$, satisfies $\operatorname{Lip}(N)\le K$ for $K>0$, and equals $m$ outside $J$. Fix a reference point $y$ and a radius $\rho>0$ with $[y-\rho,y+\rho]\subset(0,L)\setminus J$. Restrict slowness to a fixed interval $[p_-,p_+]$, so coordinate speed $v=1/p$ lies in $[1/p_+,1/p_-]$. Assume $p_-<p_0=T/L<p_+$ and $mp_->\sqrt{2}/c$. Each slowness $p$ is absolutely continuous, gives the same coordinate duration $\int_0^L p\,ds=T$, and obeys the fixed longitudinal acceleration bound $|dv/dt|=|p'|/p^3\le A$ almost everywhere, with $A>0$.
+
+Choose $q\ge3$ controls in advance. Observation $j$ is $\tau_N(p_j)+e_j$, where $|e_j|\le\varepsilon$. Let $R(q,\varepsilon)$ be the infimum, over these choices and all estimators from the readings, of the worst uniform error on $J$ over admissible profiles and errors. With the model parameters fixed, for every $q\ge3$ and all sufficiently small $\varepsilon\ge0$,
+
+$$
+R(q,\varepsilon)\asymp\max\{q^{-1},\varepsilon^{1/3}\},
+\qquad R(q,\varepsilon)\le M-m .
+$$
+
+The comparison constants and the noise threshold may depend on the route, the reference interval, the lapse and slowness bands, and $p_0,c,K,A$. They are uniform in $q,\varepsilon$.
+
+**Calibrating a pair of readings against the known background.** Choose a smooth nonnegative function $\psi$ compactly supported in $(-1,1)$ with $P=\int_{-1}^1\psi(u)\,du>0$. For $0<r\le\rho$ write $I_z=[z-r,z+r]$. Choose a center $x$ with $I_x\subset J$, so $I_x$ and $I_y$ are disjoint. Set
+
+$$
+d_z(s)=\kappa r\psi((s-z)/r),\qquad
+p^{\pm}(s)=p_0\pm(d_x(s)-d_y(s)).
+$$
+
+Both bumps have integral $\kappa r^2P$, so both runs arrive at $T$. Fix $\kappa>0$ with $\kappa\rho\|\psi\|_\infty\le\min\{p_0-p_-,p_+-p_0\}$ and $\kappa\|\psi'\|_\infty\le A p_-^3$. Disjoint supports then give the required slowness and acceleration bounds for every such $x,r$.
+
+Write $G(n,d)=F(n,p_0+d)-F(n,p_0-d)$, where $F(n,p)=\sqrt{n^2p^2-c^{-2}}$ is the kernel of the arrival reading $\tau_N(p)=\int_0^L F(N(s),p(s))\,ds$. A constant lapse $n$ on the target interval gives the calibration $H_r(n)=\int_{I_x}G(n,d_x(s))\,ds$. Translation preserves this integral, so the reference interval contributes the known term $-H_r(m)$ to the raw difference. Correcting the difference by $H_r(m)$ gives
+
+$$
+\Delta_x=\tau_N(p^+)-\tau_N(p^-)+H_r(m)
+=\int_{I_x}G(N(s),d_x(s))\,ds .
+$$
+
+On the compact rectangle $[m,M]\times[p_-,p_+]$ the mixed derivative satisfies
+
+$$
+F_{np}(n,p)=\frac{np(n^2p^2-2c^{-2})}{(n^2p^2-c^{-2})^{3/2}},
+\qquad 0<\lambda\le F_{np}(n,p)\le\Lambda .
+$$
+
+The positive lower bound follows from $mp_->\sqrt{2}/c$. For $d=d_x(s)\ge0$ we have $\partial_n G(n,d)=\int_{p_0-d}^{p_0+d}F_{np}(n,p)\,dp\ge2\lambda d$, giving $H_r'(n)\ge 2\lambda\kappa P r^2$. Pointwise monotonicity yields $H_r(\min_{I_x}N)\le\Delta_x\le H_r(\max_{I_x}N)$, so the exact inverse lies in the local range of the lapse.
+
+Each raw reading has error at most $\varepsilon$, so the observed difference after background correction is within $2\varepsilon$ of $\Delta_x$. Clip this observation to $[H_r(m),H_r(M)]$ and apply $H_r^{-1}$ to obtain $\widehat n_x$. Clipping can only reduce the distance to the exact datum, and the lapse on $I_x$ differs from $N(x)$ by at most $Kr$. Hence
+
+$$
+|\widehat n_x-N(x)|\le Kr+\frac{\varepsilon}{\lambda\kappa P r^2}.
+$$
+
+For $\varepsilon>0$, fix $b>0$ and take $r=b\varepsilon^{1/3}$. Take the noise small enough that $r\le\min\{\rho,B/4\}$. Divide $J$ into $k=\min\{\lfloor q/2\rfloor,\lfloor B/(2r)\rfloor\}$ equal cells and use one pair of controls at each midpoint. Each cell contains its $I_x$, with $1\le k$ and $2k\le q$. Any remaining runs may use the baseline $p_0$. Extending each estimate to the points of $J$ nearest its midpoint adds at most $KB/(2k)$ to the error. Since $B/k\le C\max\{B/q,r\}$, this gives the stated upper bound. All estimates lie in $[m,M]$, so their uniform error is at most $M-m$. For $\varepsilon=0$, the preceding exact construction gives the same order after reducing its modulation amplitude to fit the fixed slowness band.
+
+**Moving one peak to the next interval.** Take two adjacent intervals of length $r$ in $J$ with disjoint interiors, the first starting at $s_0$. Fix a smooth nonnegative function $\beta$ compactly supported in $(0,1)$ with maximum one. Set $h(s)=a\beta((s-s_0)/r)$, where $a=\alpha r$ and $\alpha>0$ is fixed with $\alpha\|\beta'\|_\infty\le K$. For small enough $r$, we have $a\le M-m$. The admissible profiles $N_1(s)=m+h(s)$ and $N_2(s)=m+h(s-r)$ have identical arclength distributions of rates, while $\|N_1-N_2\|_{\infty,J}=a$.
+
+For any admissible control $p$, subtract the common background reading $\tau_m(p)$ from each integral. Write $D(h,p)=F(m+h,p)-F(m,p)$ and pair the two contributions by translation to get
+
+$$
+\tau_{N_1}(p)-\tau_{N_2}(p)
+=\int_{s_0}^{s_0+r}
+\bigl[D(h(s),p(s))-D(h(s),p(s+r))\bigr]\,ds .
+$$
+
+The mixed derivative bound gives $|\partial_p D(h,p)|\le\Lambda h$. The acceleration cap gives $|p'|\le A p_+^3$, so the slownesses at the paired points differ by at most $A p_+^3 r$. Integrating over the interval of length $r$ gives $|\tau_{N_1}(p)-\tau_{N_2}(p)|\le\Lambda A p_+^3 a r^2=C r^3$ for every control, with $C=\Lambda A p_+^3\alpha$ independent of the number of readings.
+
+For sufficiently small $\varepsilon>0$ take $r=(2\varepsilon/C)^{1/3}$. The coordinatewise midpoint of the exact reading vectors lies within $\varepsilon$ of each vector in every coordinate. An estimate from this common observation has uniform error at least $a/2$ on one profile. Zero errors are also admissible. For each predeclared set of controls in this band, the preceding Borsuk–Ulam construction gives two profiles with identical readings and yields a lower bound of order $\min\{M-m,KB/q\}$. The larger of the two lower bounds matches the upper bound.
+
+## Can feedback from earlier readings improve localization? {#ou-lapse-adaptive-budget-order}
+
+`ARGUED` Keep the lapse range, slowness band and acceleration cap from the previous section. The $j$th control may depend on the first $j-1$ raw readings and must still give the same coordinate arrival. If each deterministic rule selecting a slowness function from the history is continuous into $L^1([0,L])$, the optimal worst-case uniform error with feedback remains $\Theta(\max\{q^{-1},\varepsilon^{1/3}\})$.
+
+For exact readings, bounded partial derivatives on the compact timelike range give
+
+$$
+|\tau_N(p)-\tau_{\widetilde N}(\widetilde p)|
+\le C\bigl(L\|N-\widetilde N\|_\infty+\|p-\widetilde p\|_1\bigr).
+$$
+
+The first reading is continuous in the profile. Whenever the preceding $j-1$ readings are continuous, so are the selected slowness and the $j$th reading. Thus the full vector of $q$ readings is continuous on the boundary of the cube of bump translations used above. The Borsuk–Ulam antipodes give the same reading history and profile separation $\Omega(q^{-1})$. The shared history also selects the same controls.
+
+The noise lower bound allows any deterministic selection rule. In the construction that translates a bump between adjacent intervals, the two exact readings differ by at most $Cr^3$ for every admissible control. If $Cr^3\le2\varepsilon$, report their midpoint at each step. The two profiles have the same history, so the next control is shared and each error stays within the allowed bound. The resulting common transcript gives the uniform error lower bound $\Omega(\varepsilon^{1/3})$. The preassigned controls already attain the matching upper bound and are constant functions of the history.
+
+### An exact-data lower bound for arbitrary deterministic feedback {#ou-lapse-unrestricted-adaptive-lower}
+
+`ARGUED` Even if the control rule can jump as the reading history varies, $q\ge1$ exact readings can leave two different peak positions indistinguishable. Set $n=2^q$ and divide $J$ into $n$ cells of width $\ell=B/n$ with centers $s_i$. Use the bump $\beta$ and $D=\|\beta'\|_\infty$ from the fixed-control construction, now taking parameters in the whole closed cube $X=[-1,1]^n$. Set
+
+$$
+a_n=\min\{M-m,KB/(Dn)\},\qquad
+N_x(s)=m+a_n\sum_{i=1}^n\beta\!\left((s-s_i)/\ell-x_i/4\right).
+$$
+
+Each peak stays in its cell and its absolute slope is at most $a_nD/\ell\le K$. Translation preserves the arclength distribution of rates in each cell, so all profiles agree on the entire constant-speed sweep. If $x_i=-1$ and $z_i=1$, at $s_i-\ell/4$ the two profiles take the values $m+a_n$ and $m$, respectively. Both range in $[m,m+a_n]$, so $\|N_x-N_z\|_{\infty,J}=a_n$.
+
+Fix any deterministic rule. The parameters giving a particular history of exact readings form its fiber $H$. The empty history has fiber $X$. On each $H$ the rule selects a single slowness $p$. Translation makes $N_x$ continuous in $x$ in the uniform norm, so the preceding reading estimate makes the next reading $f(x)=\tau_{N_x}(p)$ continuous on $H$. Fixing its value $t$ gives the next history fiber $f^{-1}(t)$. Starting from $X$ and taking these closed subsets successively shows that every history fiber is compact.
+
+Suppose every terminal fiber misses at least one face of each opposite pair of $X$. By induction on the number $k$ of readings left, we show that $H$ has a finite relatively open cover whose members each miss at least one face of every pair and whose multiplicity is at most $2^k$ (the maximum number of members containing a point). For $k=0$ use $H$ itself. For $k>0$ fix $t\in f(H)$ and take the inductive cover of the compact fiber $f^{-1}(t)$, of multiplicity at most $d=2^{k-1}$. Cover the fiber by relative open balls whose closures each lie in an assigned cover member. Take a finite subcover and unite the closures assigned to each member to obtain a closed cover shrinking the original one.
+
+Thicken the nonempty closed sets to open neighborhoods of a common radius in $H$. For small enough radius they still miss their chosen faces, and every intersection of $d+1$ neighborhoods stays empty. Otherwise points in a forbidden intersection at radii tending to zero have a subsequence converging to a point common to a closed set and its missed face, or to the same $d+1$ closed sets. There are only finitely many such intersections, including those with faces. Write $U_t$ for the union of the neighborhoods. The compact set $f(H\setminus U_t)$ misses $t$, so $t$ has an open interval neighborhood $V_t$ satisfying $f^{-1}(V_t)\subset U_t$.
+
+Cover the real line by open intervals centered at $jh$ of radius $2h/3$, for $j\in\mathbb Z$. Choose $2h$ smaller than a Lebesgue number of the cover $\{V_t\}$ on the compact set $f(H)$. Only finitely many grid intervals meet $f(H)$, the part of each in $f(H)$ lies in an assigned $V_t$, and each real number belongs to at most two grid intervals. Intersect the preimage of each grid interval with the individual neighborhoods making up its assigned $U_t$. These sets cover $H$, preserve the missed faces and have multiplicity at most $2d=2^k$.
+
+At the empty history this gives multiplicity at most $2^q=n$, contradicting the Lebesgue cube covering lemma. To see why, assign each cover member a vertex lying on every face that member meets. Each coordinate has at most one prescribed sign, so such a vertex exists. Weight each member $E$ by the distance from $x$ to $X\setminus E$ and divide by the sum of these distances, which is positive everywhere. Use this continuous partition of unity to average the assigned vertices. The resulting continuous map $g:X\to X$ sends each face into itself. For any $y\in(-1,1)^n$, clamp each coordinate of $x+y-g(x)$ to $[-1,1]$. By Brouwer's fixed point theorem this continuous self-map has a fixed point $x$. A boundary coordinate $x_i=\pm1$ would give $g_i(x)=x_i$, so after clamping that coordinate would equal $y_i$ instead. Thus the fixed point is interior, clamping is inactive there, and $g(x)=y$. The image therefore contains the whole interior. Yet multiplicity at most $n$ allows at most $n$ positive weights at each point, putting the image in a finite union of convex hulls of at most $n$ vertices. Each hull has dimension at most $n-1$, so their finite union has empty interior.
+
+Some terminal fiber therefore meets both faces of an opposite pair. A point from each face in that fiber gives the same readings and controls, with profiles separated by $a_n$. The earlier angular cutoffs realize this pair on the two tracks in one smooth static field. The triangle inequality gives uniform error at least $a_n/2$ on one profile for every estimator. Let $R_{\mathrm{ad}}(q,\varepsilon)$ denote the optimal worst-case uniform error over all deterministic feedback rules. Zero noise is always admissible, and $a_n\ge 2^{-q}\min\{M-m,KB/D\}$. Combining this with the preceding midpoint noise bound and the fixed-control upper bound gives, for $q\ge3$ and all sufficiently small $\varepsilon\ge0$,
+
+$$
+c_1\max\{2^{-q},\varepsilon^{1/3}\}
+\le R_{\mathrm{ad}}(q,\varepsilon)
+\le c_2\max\{q^{-1},\varepsilon^{1/3}\}.
+$$
+
+The constants $c_1,c_2>0$ and the noise threshold depend only on the previously fixed parameters. For exact readings these bounds leave the optimal dependence on $q$ for arbitrary deterministic feedback undetermined.

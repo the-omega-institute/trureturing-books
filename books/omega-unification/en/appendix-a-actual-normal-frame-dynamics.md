@@ -193,6 +193,24 @@ The endpoint normal overlap along the constructed three-leg family decreases fro
 
 [Read the derivation](appendix-a-clock-rate-inversion.md#ou-lapse-finite-budget-order)
 
+## Calibrating normal-clock thresholds from a rational height certificate {#ou-certified-cayley-clock-thresholds}
+
+`MODEL / ARGUED` The [actual-zero calibration](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) uses the Cayley half-angle for the normal angle spacing. If the instrument has only a rational height interval $[A,B]$ with $0<A\le B$, the frozen classical RH [@thm-ou-ch03-imported-rh] gives $h(\gamma)=\arctan(1/(2\gamma))$. Let $e\ge0$ bound the discrepancy between readings of $G$, and let $p\ge0$ be an integer. Multiply a normalized discrepancy by the common $\nu T$ first. Then $p=\lfloor 2e/h(\gamma)\rfloor$ holds at every compatible height precisely when
+$$
+\frac{p h(A)}2\le e<\frac{(p+1)h(B)}2 .
+$$
+Since $h$ decreases, the lower constraint is strongest at $A$ and the upper constraint at $B$. Thus a common tolerance exists exactly when $p[h(A)-h(B)]<h(B)$.
+
+Put $x_A=1/(2A)$ and $x_B=1/(2B)$. Integrating $1-t^2\le(1+t^2)^{-1}\le1$ gives $x-x^3/3\le\arctan x\le x$. A sufficient interval with rational endpoints is therefore
+$$
+\frac{p x_A}{2}\le e<\frac{p+1}{2}\left(x_B-\frac{x_B^3}{3}\right).
+$$
+For fixed $p>0$ and bounded $B-A$, its width is $1/(4A)+O(A^{-2})$. Rounding the lower endpoint upwards on a sufficiently fine binary grid gives an admissible tolerance. Any positive $m/2^d$ in the exact interval satisfies $2^{-d}\le e=O(A^{-1})$. The minimum number of denominator bits is therefore $\log_2 A+O(1)$. For $p=0$, one may take $e=0$.
+
+Use the first positive zero enclosure $[14.134724,14.134726]$ and $p=2$. Rational inequalities place $3/64$ inside the sufficient interval. Also $x_A-x_A^3/3>1/32$ and $3x_B/2<1/16$, so the exact interval lies between $1/32$ and $1/16$. A denominator dividing $32$ yields no admissible value. [The positive-zero certificate](appendix-a-transfer-spectrum.md#sec-ou-appa-blind-plane-gram)
+
+For a rational reference angular speed $\nu>0$, set $t_0(z)=0$ and $t_{k+1}(z)=(t_k(z)+z)/(1-z t_k(z))$. For a nonnegative integer $k$ with $k h(A)<\pi/2$, tangent addition gives $t_k(z)=\tan(k\arctan z)$. The model's $k$-th speed threshold $\nu\tan(kh(\gamma))$ therefore lies between the rational values $\nu t_k(x_B)$ and $\nu t_k(x_A)$. The rational condition $k x_A<1$ suffices to keep the recurrence denominators positive.
+
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 
 [Actual right joins and their endpoint normal clock](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
