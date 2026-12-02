@@ -177,20 +177,39 @@ $R$ 在 $0$ 处为零，在 $1,4,9$ 处有双零点，因而第二个核矩阵�
 - <a id="ou-pell-elapsed-renewal-law"></a>[原生 Pell 类反差的精确真实用时更新律](appendix-h-native-reflection-and-elapsed-time.md#ou-pell-elapsed-renewal-law-detail)
 - <a id="ou-actual-position-os-obstruction"></a>[真实物理位置全代数的反射正性](appendix-h-native-reflection-and-elapsed-time.md#ou-actual-position-os-obstruction-detail)
 
-`ARGUED` 把圆周上的一根指针当作状态，每拍让它乘上一个素数相位。取第 $1,2,6,7,11$ 枚正零点，按五个正权抽取 $z_j=\exp(i\gamma_j\log 2)$，记 $M_k=\sum_jw_jz_j^k$，其中 $M_0=1,\ M_1=M_2=0$。各拍独立，初始指针均匀。先考虑正走或反走同一次抽样，各以一半概率选定方向。第 $k$ 个傅里叶模的一步乘子为 $\Re M_k$。将时刻 $n$ 反射到 $1-n$，可逆性把任意未来有限柱函数的反射型化为 $\langle g,Pg\rangle$，其中 $P$ 为一步转移，$g$ 是给定切口旁首个状态后的条件均值。单时刻观测可取任意有界 $g$。前三个正谐波中前两项为零，第三项约为 $-0.6794717744$，已给出负型。[五个零点的选取与正权](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330269339)
+`MODEL` **五站相位的链路反射。** 圆周指针初态按 Haar 测度均匀分布。每拍按同一规则独立抽取增量，与初态独立。取素数 $2$ 的相位 $z_j=e^{i\gamma_j\log 2}$，其中 $\gamma_j$ 是 $\zeta$ 函数第 $j=1,2,6,7,11$ 枚正零点的纵坐标。对五个站权记 $M_k=\sum_jw_jz_j^k$。用同一组归一化正权比较三种一拍制备。第一种抽一站，再独立掷公平硬币决定正走或反走。第二种独立抽去程站和回程站，取相位比 $z_i\bar z_j$。第三种在同站精确反走，增量为 $1$。[抽样与链路反射模型](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333348130)
 
-改为独立抽两站，第一站正走、第二站反走，乘子变为 $|M_k|^2$，对全部未来柱函数均满足链路反射正性。若严格复用同一站再反走，乘子则恒为一。即使独立双抽的离散转移为正，精确消失的首谐波仍约束时间细分。假设在同一整个相位空间 $L^2(S^1)$ 上，它等于强连续自伴半群在有限正时刻的作用 $T_t$。取被消去的非零首谐波 $f$，则 $\|T_{t/2}f\|^2=\langle f,T_tf\rangle=0$。反复折半，与零时的强连续性矛盾。
+`CERT` 对上面指定的素数和零点，条件 $M_0=1,\ M_1=M_2=0$ 唯一确定五个严格正权。192 位 Arb 区间复算给出 $-0.679471774385<\Re M_3<-0.679471774384$ 及 $0.481983861745<|M_3|^2<0.481983861746$。[192 位矩阵、严格区间断言及输出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338163233)
 
-原地等待能把被消去的谐波重新测出来。设等待概率为 $h$，其余时间仍独立抽两站取相位差。若 $0<h<1$，新转移 $K=hI+(1-h)P$ 的全部乘子落在 $[h,1]$，取实数幂 $K^t$ 就得到范数连续的正自伴半群。若想把半拍实现为独立同分布的随机相位增量，还须检验概率。整拍的增量共有 $21$ 个可能值，记其集合为 $D$。设半拍的可能值组成闭集 $S$，则 $SS=D$。任取 $a,b\in S$，得到 $u=a^2,\ v=ab,\ v^2/u=b^2$ 都在 $D$。用五个实际零点逐项核对，只有 $v=1$ 或 $v=u$ 符合。固定 $a$ 后，$S$ 至多含两点，两次相乘至多产生三个值。这样连两个同分布的随机半拍都无法产生原来的整拍。
+`ARGUED` 三种增量律均在取逆下对称。一步转移 $P$ 在读数 $e_k(u)=u^k$ 上的乘子依次为 $\Re M_k$、$|M_k|^2$、$1$。对链路反射 $n\mapsto1-n$，可逆性和马尔可夫性给出未来柱函数的反射型 $\langle g,Pg\rangle$，其中 $g$ 是给定 $U_1$ 的条件均值。对上述标定，单时刻读数 $e_3$ 给单站负型。独立双站的每个乘子都非负，故对全部未来柱函数满足链路反射正性。首两谐波在该标定下消失。由附录 H 的折半论证，带零模的双站转移无法成为整个 $L^2(S^1)$ 上强连续自伴半群的正时刻算子。[相位圆周上的推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333348130) · [折半单射性](appendix-h-native-reflection-and-elapsed-time.md#ou-native-body-support-retention-detail)
 
-取 $h=1/2$ 可以直接读出差别。在相位 $z$ 上记录非负量 $f(z)=|\sum_{j=0}^{10}c_jz^j|^2$，系数依次取 $(5,5,2,-3,-6,-6,-6,-3,2,5,5)$。从单位相位出发，正自伴半拍给出 $(K^{1/2}f)(1)\approx-0.511986$，而随机相位的平均读数必为非负。区间计算验证半拍矩矩阵的前十阶顺序主子式严格为正，故次数至多九的非负三角多项式都通过这一检验。十阶是这类读数首次能分辨两种时间解释的阶数。[半拍的支撑判据、有限读数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+`CERT` 对同一素数和五个纵坐标，用 Odlyzko 原表各行的公布误差 $\pm3\cdot10^{-9}$ 作区间输入。差集 $S=\{z_i\bar z_j\}$ 有 21 点。9261 个有序三元组中，$y^2=xz$ 恰有 41 个解。21 个全同，20 个满足 $y=1,\ z=x^{-1},\ x\ne1$。以弧度短弧距离 $d_{\rm arc}$ 计，异点距离至少 $0.11678568$，非零中点残差 $d_{\rm arc}(xz,y^2)$ 至少 $0.00752586$。[原表输入、160 位程序与计数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337781438) · [角距下界及其适用条件](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338096329)
 
-也可以让仪器多保存一个读者看不见的相位 $y$。起始时 $y$ 在圆周上均匀分布，站点 $j$ 独立按五站权重抽取，指针只显示 $u=yz_j$。保存 $y$，经过 $t$ 拍以概率 $h^t$ 留在原站，否则按原权重重抽站点。这是一种平稳可逆的连续时间马尔可夫演化，能复现可见指针全部相隔一拍的相关。多等一拍却能看出隐藏相位的记忆。在 $h=1/2$ 时，指针第三谐波的两拍相关约为 $0.611488$，而独立重复整拍给出 $0.549069$。
+`ARGUED` 在上述五站上取任意严格正权，独立双抽整拍律 $\eta$ 的支撑就是 $S$。若两个独立半拍共用圆周概率律 $\nu$，其支撑 $B$ 满足 $\operatorname{supp}(\nu*\nu)=BB$。当 $BB\subseteq S$ 时，任取不同的 $b,c\in B$，三点 $b^2,bc,c^2$ 由证书中的中点分类得 $bc=1$。固定 $b$ 可知 $B$ 至多有两点，$BB$ 至多有三点，故不可能等于 $S$。令 $m=\min_{s\in S}\eta(\{s\})$。用上面证书的两个角距下界，考察半径 $1/2000$ 的支撑窗口。若 $\rho=\nu*\nu$ 的窗外质量小于 $(m/128)^2$，用证书的中点间隙可将质量至少为 $m/128$ 的半拍弧的中心校到集合 $B$，使 $BB\subseteq S$。至多三个窗能收到两条这些半拍弧的乘积。其余至少一窗的 $\rho$ 质量至多为 $m/2$。窗外质量至少为 $(m/128)^2$ 时，这部分质量须从 $S$ 搬运至少 $1/2000$ 弧度。一窗质量至多为 $m/2$ 时，至少 $m/2$ 的质量须从该窗中心搬运至窗外。以短弧距离为搬运代价，因此 $W_1(\eta,\nu*\nu)\ge m^2/32768000$，适用于圆周上的任意半拍概率律。[支撑证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337781438) · [窗内外质量与搬运证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338096329)
 
-即使更换隐藏空间，同一指针仍给出有限的检验。记 $e_n(u)=u^n$，$\kappa_n=h+(1-h)|M_n|^2$，用 $J$ 表示把指针读数拉回隐藏状态。若平稳自伴马尔可夫半群 $U_t$ 在一拍和两拍都给出该谐波的目标相关，则展开平方得 $\|(U_1-\kappa_n)Je_n\|_2^2=\kappa_n^2-2\kappa_n^2+\kappa_n^2=0$。它的正自伴半拍必将这个读数乘以 $\sqrt{\kappa_n}$。对前十个谐波同时成立时，上述非负读数在单位相位附近一段圆弧上的半拍均值会变负，违背马尔可夫性。一拍允许一个共同空间的解释。再测两拍，前十个谐波已足以检验这种可逆解释。[隐藏站点构造、两拍区分与误差容限](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+`MODEL` 令指针以概率 $0<h<1$ 原地等待，其余时候独立抽两站取相位差。[带等待的整拍制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
 
-圆底速率受限时，真实路程也限制已完成的相位。固定太极上臂的同一起点，以标准 Hopf 联络沿子弧前进、沿较短大圆返回。设圆底半径为 $r$、最高速率为 $v$，小圆余纬为 $b=\pi/4$。半经度跨度为 $d$ 的一圈长 $L(d)=2r[\sin b\,d+\arcsin(\sin b\sin d)]$，相角绝对值为 $\Phi(d)=\arctan(\cos b\tan d)-\cos b\,d$。在短时段内，单圈相位随圈长严格凸，故将给定总长集中在一圈可取得最大绝对相位。允许反走和等待时，其上限为 $B(t)=\Phi(L^{-1}(vt))=(vt/r)^3/192+O((vt/r)^5)$。若每个细分时段都须回到同一基点，且相位增量律可按 $\mu_t=(\mu_{t/n})^{*n}$ 拼接，则支撑到单位元的角距至多 $nB(t/n)$，极限为零。沿弧运动时仍保留中途位置和行进阶段的模型具有更多可观测状态。[闭路的路长、短时复算与连续时间条件](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333348130)
+`ARGUED` 以 $P$ 表示独立双站转移，新转移 $K=hI+(1-h)P$ 的全部乘子落在 $[h,1]$，其实数幂 $K^t$（$t\ge0$）给出范数连续的半正定自伴半群。整拍相位律的支撑仍是 $S$，所以上述支撑排除仍适用。[带等待的半拍比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
 
+`MODEL` 用前面证书唯一确定的标定权重，取 $h=1/2$。在相位 $z$ 上记录非负量 $f(z)=|\sum_{j=0}^{10}c_jz^j|^2$，系数按升幂为 $(5,5,2,-3,-6,-6,-6,-3,2,5,5)$。 [半拍读数的制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`CERT` 在这组权重及 $h=1/2$ 下，180 位 Arb 复算验证 $(K^{1/2}f)(1)<-0.51$，且半拍矩矩阵 $[\sqrt{(1+|M_{j-k}|^2)/2}]_{j,k=0}^{9}$ 的十个顺序主子式严格为正。[半拍矩矩阵、断言及输出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`ARGUED` 非负读数在随机相位下的均值必为非负。由 Fejér–Riesz 分解，次数至多九的非负三角多项式都是次数至多九的多项式的模平方。这个十阶矩阵的正定性保证谱半拍在单位相位对这些读数取非负值。换起始相位只会给因式分解中的系数乘以相应的单位相位，结论适用于每个起点。上述 $f$ 表明，在这组标定权重及 $h=1/2$ 下，能使谱半拍取负值的非负三角读数最低为十次。[读出判据](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`MODEL` 再让仪器保存一个隐藏相位 $y$。起始时 $y$ 在圆周上均匀分布，站点 $j$ 独立按上述标定权重抽取，指针只显示 $u=yz_j$。保存 $y$，经过 $t$ 拍以概率 $h^t$ 留在原站，否则按原权重重抽站点。 [隐藏站点制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`ARGUED` 给定 $y$ 重抽站点的条件期望是正交投影 $A$，所以 $A+h^t(I-A)$ 是平稳可逆的马尔可夫半群。给定可见相位 $u$，原站仍按标定权分布，一拍转移因此与 $K$ 相同。两拍时，第 $k$ 个谐波的相关在隐藏相位模型中为 $h^2+(1-h^2)|M_k|^2$，独立整拍给出 $[h+(1-h)|M_k|^2]^2$。 [一拍核与两拍相关的推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`CERT` 取 $h=1/2$ 并代入前述标定的第三谐波区间，两种两拍相关分别约为 $0.611488$ 和 $0.549069$。[第三谐波输入区间](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338163233) · [隐藏重抽与独立整拍的两拍区间输出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`ARGUED` 采用上述标定与 $h=1/2$，同一指针也能检验更一般的隐藏空间。记 $e_n(u)=u^n$，$\kappa_n=h+(1-h)|M_n|^2$，设隐藏状态由平稳强连续自伴马尔可夫半群 $U_t$ 演化。假定固定指针观测把平稳概率推前为圆周 Haar 概率。它的拉回 $J$ 保非负且等距。若一拍和两拍的自相关分别等于 $\kappa_n$ 和 $\kappa_n^2$，展开平方得 $\|(U_1-\kappa_n)Je_n\|_2^2=\kappa_n^2-2\kappa_n^2+\kappa_n^2=0$。它的正自伴半拍必将这个读数乘以 $\sqrt{\kappa_n}$。若这对 $n=1,\ldots,10$ 同时成立，常数由马尔可夫性保持，负指标由共轭得到。半拍读数的三角展开在单位相位取证书给出的负值，并在邻近一段正 Haar 测度的圆弧上仍为负。拉回后与 $U_{1/2}$ 保非负矛盾。上述隐藏站点能复现 $K$ 的一拍核。要求同一固定 Haar 指针同时复现 $K$ 和 $K^2$ 的前十个正谐波自相关，便排除上述这类平稳可逆实现。[固定指针的二滞后排除证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`MODEL` 每段真实用时内只串接完整闭路。固定太极上臂的一个端点作为共同基点。每圈由此出发，沿余纬 $\pi/4$ 的小圆子弧去程，沿较短大圆返回同一端点，也可反走或等待。圆底半径为 $r>0$，采用标准 Hopf 联络，圆底速率至多为 $v>0$。记经度半跨度 $d$ 的一圈往返总长为 $L(d)$、相位大小为 $\Phi(d)$。[子弧与较短大圆回程的几何](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
+
+`ARGUED` 当 $0<vt<L(\pi/2)$ 时，令 $s=\sin(\pi/4)$、$c=\cos(\pi/4)$ 和 $A=\sqrt{1-s^2\sin^2d}$。一圈长 $L(d)=2r[sd+\arcsin(s\sin d)]$，相位大小为 $\Phi(d)=\arctan(c\tan d)-cd$。求导得到 $d\Phi/dL=s(1-\cos d/A)/(2rc)$，它严格递增且为正。相位随单圈路长严格凸并从零起步。凸性给出每圈相位至多为同样路长占比乘以总预算对应的单圈相位。圆周距离满足三角不等式，而单圈相位小于 $\pi$。因此把总长度用在一圈，得到最大角距 $B(t)=\Phi(L^{-1}(vt))=(vt/r)^3/192+O((vt/r)^5)$。若固定 $t>0$，在任意大的细分数 $n$ 上都有 $\mu_t=(\mu_{t/n})^{*n}$，且每个子段都完整返回同一端点，则 $\mu_t$ 的支撑距单位元至多为 $nB(t/n)\to0$，故 $\mu_t=\delta_1$。[短时最优性与细分条件](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333348130)
+
+`MODEL` 也可让仪器在子段边界保留中途位置与行进阶段，使下一段从该处继续走。此时各段完整返回同一基点的条件随制备改变。[闭路重置与行进阶段](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333348130)
 ## 两步原生回返所见的等价 {#ou-native-two-step-overlap-quotient}
 
 `ARGUED` 对自由单位旋量，记字面 Hurwitz 地址的严格合格重叠为 $u_a$，令 $Z(s)=\sum_a u_a^s$。群坐标中的各地址是右增量，逆元的重叠相同。由自由性，两步有符号回返概率为 $p(s)=Z(2s)/Z(s)^2$。射影回返概率也相同。若两个字面地址的乘积是中心反足元，一项必为中心反号乘另一项的逆元。这种元素为六阶，而每个字面作用为三阶。[完整急性轨道与重叠核](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-gap)

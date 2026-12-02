@@ -8,7 +8,7 @@
 
 ## 5.1 正谱迹生成律、拉普拉斯唯一性与单尺度配平阈值 {#sec-ou-ch05-s01}
 
-我们先写清谱迹生成律的精确账本，并锚定全章用于有限网格消元与正定配方下界的 Lean 4 有理舒尔补定理。
+我们先写清谱迹生成律的精确账本，并锚定全章用于有限网格消元与正定配方下界的 Lean 4 有理舒尔补定理。 [移动截止的因果读数](appendix-f-finite-cap-heat-traces.md#ou-appf-causal-heat-argument-primitive)
 
 ::: {.definition #def-ou-ch05-kinetic-trace title="规范动能正谱迹生成律与热矩泛函"}
 记规范生成元的标准归一化迹指标三元组为 $I = (I_1, I_2, I_3)$，依次对应 $\sqrt{3/5}\,Y$、$\mathrm{SU}(2)_L$ 与 $\mathrm{SU}(3)_C$。以每套复标量（或同归一化外尔费米子）计数四类基本物质积木：

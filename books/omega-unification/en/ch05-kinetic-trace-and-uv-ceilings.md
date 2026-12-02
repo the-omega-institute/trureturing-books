@@ -8,7 +8,7 @@ The moment this hypothesis is imposed, ultraviolet normalization and infrared ru
 
 ## 5.1 Positive Spectral-Trace Generation, Laplace Uniqueness, and Single-Scale Thresholds {#sec-ou-ch05-s01}
 
-We begin by setting down the trace-generation ledger and anchoring the exact rational Schur-completion engine used across finite-grid eliminations and positive-measure moment bounds.
+We begin by setting down the trace-generation ledger and anchoring the exact rational Schur-completion engine used across finite-grid eliminations and positive-measure moment bounds. [Causal readings at a moving cutoff](appendix-f-finite-cap-heat-traces.md#ou-appf-causal-heat-argument-primitive)
 
 ::: {.definition #def-ou-ch05-kinetic-trace title="Positive Spectral-Trace Generation of Gauge Kinetics and Thermal Moments"}
 Write $I = (I_1, I_2, I_3)$ for the canonically normalized generator-squared trace indices of $\sqrt{3/5}\,Y$, $\mathrm{SU}(2)_L$, and $\mathrm{SU}(3)_C$. Counting each complex scalar (or equally normalized Weyl multiplet) with unit weight, introduce four building blocks:

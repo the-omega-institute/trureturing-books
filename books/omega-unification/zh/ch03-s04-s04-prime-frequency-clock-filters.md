@@ -80,6 +80,30 @@ $$
 
 若允许在点击测量前调整各站的抽样概率，可以进一步使所有窗具有相同的平均点击率。要求一阶与二阶相位矩同时为零，即 $E z=E z^2=0$。素数 $2$ 端口的最短可行前缀止于第 $11$ 枚正零点。实函数 $P(z)=-2\operatorname{Re}z-\operatorname{Re}(z^2)+\operatorname{Im}(z^2)$ 在前十个站点都为正，两矩同时为零却要求它的均值为零。取第 $1,2,6,7,11$ 枚作站点，把它们的五维列 $(1,\operatorname{Re}z,\operatorname{Im}z,\operatorname{Re}(z^2),\operatorname{Im}(z^2))$ 按权相加至 $(1,0,0,0,0)$，唯一解的五个权都为正。十一枚中任选四枚均不可行。此时每窗无需再作不同的质量修正；取站仍只复现均匀相位的前两个矩。余下高谐波的区间上界给出逐窗容错条件 $\epsilon<0.00637818\,w$。[正权、前十站的分离函数与两钟误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330269339)
 
+`MODEL` 同一个相位在一块读数里停留多久，决定了观察者可以比较什么。用这五个站和同一组正权独立抽取去程与回程，它们的相位比 $z$ 给出目标整拍。我们要检验它能否由同一圆周律的两次独立增量产生。每块独立抽取新整拍相位，在已知方向 $\beta$ 上，块内 $R$ 次新制备共享 $z$，各次条件独立，成功概率为 $p=(1+\Re(e^{-i\beta}z))/2$。每块只报告方向和成功次数 $H$。比较两个方向时，候选在两种块上也使用同一个半步概率律，经两次独立增量产生同一整拍律。[端口与块制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338265073) · [两轴的共同制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338948848)
+
+`ARGUED` 计数的第 $k$ 个降阶乘矩除以 $(R)_k$ 就是 $\mathbb E p^k$。用 Chebyshev 多项式 $T_k(2p-1)$ 换基，能从精确计数律读到 $\Re(e^{-ik\beta}c_k)$，其中 $c_k=\mathbb E z^k$，$k\le R$。反过来，每个计数概率是 $p$ 的至多 $R$ 次二项多项式的期望，由这些矩唯一确定。一条轴 $\beta=0$ 给出实部；只要 $\sin(k\alpha)\ne0$，第二条轴 $\beta=\alpha$ 就补回虚部。若半步矩为 $a_k$，目标的单站矩为 $M_k=\sum_j w_j z_j^k$，两轴合起来便要求 $a_k^2=|M_k|^2$。[两轴复矩恢复](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338948848)
+
+`CERT` 在素数 $2$ 处取第 $1,2,6,7,11$ 枚正零点的纵标，令 $z_j=\exp(i\gamma_j\log2)$，用 $M_0=1,M_1=M_2=0$ 标定五权。有理方向 $e^{i\alpha}=(3+4i)/5$ 的前九阶正弦均非零。半步的前两矩必须为零，后七矩各有 $\pm|M_k|$ 两个选择；依次保留正定 Toeplitz 首块，分支数为 $2,4,4,2,2,2,0$。每个舍弃分支都有严格负的主子式。[校准权重](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338163233) · [有理方向与九阶符号树](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338948848)
+
+`ARGUED` 圆周概率律的 Toeplitz 矩阵是函数列 $1,z,\ldots,z^9$ 的 Gram 矩阵，须为半正定。因而两轴每块九次就能区分目标与任意有向同律半步。八次时还有一个正定矩阵，把它实现为 $e_0,\ldots,e_8$ 的 Gram 矩阵，将前八个向量到后八个向量的一步移位 $e_j\mapsto e_{j+1}$ 等距延成酉算子。起始向量的谱测度给出匹配的半步律。即使按先前点击选轴，给定隐藏相位及与之独立的仪器随机种子，每条记录分支的条件概率也是次数至多八的 Laurent 多项式；两模型对相位及种子取期望后逐分支同律。[最小块长](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338948848)
+
+`ARGUED` 若始终只读 $\beta=0$，要求降为 $\Re(a_k^2)=|M_k|^2$。取逆对称的半步矩均为实数，仍受九阶符号树约束。 [固定轴的实矩与取逆对称约束](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338446143)
+
+`CERT` 在固定轴 $\beta=0$ 下，取上述素数 $2$ 的五站校准与证书所列的十二个有理虚部。选取证书指定符号的实部来满足 $\Re(a_k^2)=|M_k|^2$，得到十二阶截断矩。相应十三阶 Hermitian Toeplitz 矩阵减去 $I/10000$ 后，十三个顺序主子式仍全部为正。 [十二阶见证的整数输入与主子式程序](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7339287121)
+
+`CERT` 对同五枚纵标使用 Odlyzko 表值的 $\pm3\times10^{-9}$ 区间。在 $p=(1+\Re z)/2$ 下，目标有十个不同的内部成功概率 $d_j$ 和端点 $1$，这十一值的两两间距均大于 $0.02007173$。圆周逆像 $S$ 有 $21$ 点，枚举其中的 $21^3$ 个有序三元组可知，$y^2=xz$ 的非恒定解均以 $y=1$ 为中点。 [十个内部值与端点间隔的 finite_held_phase_ports.py](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338265073) · [圆周点分离与中点三元组枚举](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337781438)
+
+`ARGUED` 对十二阶矩作同样的酉延拓便得到实际的半步概率律，其卷积平方复现单轴十二次点击的全部计数概率。反过来，若前 21 阶都吻合，非负多项式 $(1-p)\prod_j(p-d_j)^2$ 的期望为零，把竞争律锁在同一组成功概率上。Vandermonde 系统随后确定这十一点各自的正质量。记候选半步的闭支撑为 $B$。独立乘积的支撑是 $BB$，因为支撑点邻域有正质量，而且 $BB$ 在圆周上是紧集。故 $BB\subseteq S$。不同 $b,c\in B$ 给出三点 $b^2,bc,c^2$，中点分类迫使 $bc=1$，故 $B$ 至多两点；乘积至多三点，无法留下十一种成功概率。固定 $\beta=0$ 的单轴最短块长因此介于 $13$ 和 $21$。[支撑论证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338265073) · [单轴构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7339287121)
+
+`MODEL` 有限抽样时，两种已校准方向 $0,\alpha$ 使用已知的目标计数律。在各轴分别独立采集 $N$ 个九次块，取两个经验计数律与各自目标律的总变差之较大者为统计量。 [独立九次块与已知目标律](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7339044221)
+
+`ARGUED` 记两轴的总体总变差最大值为 $D$。把 $T_k(2p-1)$ 展开在九次 Bernstein 基中，系数在十种计数结果上的极差记为 $L_k$。每个轴的谐波实投影误差至多 $L_kD$，因为将系数平移并缩放到 $[0,1]$ 后，均值之差由总变差控制。反演两轴投影给出 $|a_k^2-|M_k|^2|\le E_k$，其中 $E_k=2L_kD/|\sin(k\alpha)|$。前两阶取 $s_k=0$，误差至多 $\sqrt{E_k}$。其余各阶取较近的符号根 $s_k=\pm|M_k|$，另一个根的距离至少为 $|M_k|$，故分解平方差得 $|a_k-s_k|\le E_k/|M_k|$。 [Bernstein 展开、两轴反演与平方差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7339044221)
+
+`CERT` 对素数 $2$ 的上述五站校准、九次块和 $e^{i\alpha}=(3+4i)/5$，程序精确计算各 $L_k$。代入 $D=1/800000$，两矩阵之差的绝对值行和上界均严格小于 $19/1000$。每个符号矩阵加 $I/50$ 后仍有严格负的主子式。 [九阶计数与移位行列式的可执行复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7339044221)
+
+`ARGUED` 较小的 $D$ 只会减小这些误差上界。Hermitian 矩阵的算子范数由绝对值最大行和控制，因此若半步 Gram 矩阵半正定，符号矩阵加 $I/50$ 后就必须正定。证书排除了这种情形，故 $D>1/800000$。经验统计量超过 $1/1600000$ 时判为半步模型。只要两轴经验律各距自身真实律至多 $1/1600000$，三角不等式和严格间隙就保证判定正确。总变差是在所有事件上取单侧最大概率差，因为事件的补集也在其中。对两轴各 $2^{10}$ 个计数事件用 Hoeffding 界，再取并集，两类误判概率各自至多 $\min\{1,2048\exp[-N/(2\cdot800000^2)]\}$。 [有限块数下的判别](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7339044221)
+
 加一站也能保持前两阶矩为零。从第 $1,2,6,7,11$ 枚正零点出发，对任一新相位 $z$ 写 $h(z)=(1,\operatorname{Re}z,\operatorname{Im}z,\operatorname{Re}z^2,\operatorname{Im}z^2)^\top$。把五个旧站的列排成矩阵 $M$。新站取质量 $t$ 时，将旧权向量 $w$ 改为 $w-tM^{-1}h(z)$，归一化与两阶矩就同时保持。取 $t=0.01$，对逆矩阵每一行，分别用一次与二次谐波系数的欧氏长度界住相应振幅，可得每个旧权都大于 $0.08583085$。
 
 这同一制备可检验两种太极走时能否由一根连续指针同时复现。设圆球线速度相等，取外半圆与整条 S 弧的窗长为 $T,cT$，其中 $c=\sqrt2$。各完整窗的方向与某个站心 $z_j\overline{z_k}$ 的角误差均至多为 $\epsilon$，短窗实角增量限于 $[-\pi,\pi]$。在长度 $(1+c)T$ 的记录中，短、长两种滑窗增量的积分相等，匀速指针可实现相应的平均值。要求至少有一个短窗的读数落入某个非单位站心的闭容差弧。在上述五站目录中，实现这一事件所需的最小角误差半径约为 $0.00524548$ 弧度。从第 $12$ 至第 $20$ 枚正零点中逐一添加一枚，第 $12,14,18$ 枚各自保持原阈值，第 $17$ 枚使其降至约 $0.000396716$ 弧度。因而增加有正权的站点可以缩小共同指针的失配，也可以精确保留原来的分辨度。[第六站的区间计算、重配权与窗长条件](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7335769449)
