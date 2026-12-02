@@ -293,6 +293,37 @@ Two admissible preparations attain the gain exactly. Choose a unit right singula
 
 `CERT` Take four outcomes, $b=(1,1,1,1)/4$, slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/16$, and parameter in $[-1,1]^2$. The exact two-exposure gain is $128$. A bit that reports whether the first outcome occurred depends only on the first parameter. Equal weights on the four corners and equal weights on the two same-sign corners give the same first-parameter law, hence the same bit records at every length. Their mixed second moments are zero and one, respectively. In the full two-exposure record, the probability of the first outcome followed by the third differs by $1/128$. [Finite-difference construction and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346619912)
 
+### Exact gain on a fixed preparation list {#ou-waist-catalogue-exact-gain}
+
+`ARGUED` Suppose the parameter must be chosen from a nonempty list $\{t_1,\ldots,t_N\}$. The possible directions of the highest-moment difference between two preparations with matching lower moments are exactly the nonzero directions in the subspace
+
+$$
+S_n=\left\{\sum_j c_j t_j^{\otimes n}:
+          \sum_j c_j t_j^{\otimes k}=0\text{ for all }0\le k<n\right\}.
+$$
+
+Use $t_j^{\otimes0}=1$. The coefficients of any nonzero moment difference have equal positive and negative total mass. Normalizing the two parts gives admissible preparations with a difference in the same direction. If $S_n=\{0\}$, the lower moments determine the $n$th moment. Otherwise restrict $A^{\otimes n}$ to $S_n$. When this restriction is injective, its least singular value gives the exact worst-case inverse gain by taking the reciprocal. A pair of normalized preparations attains it. With a nonzero kernel, some two preparations give identical full records and different highest moments. The statement allows $A$ itself to have deficient rank because the preparation list determines the directions that need to be resolved.
+
+For $n+1$ different points on a line, let $s_j$ denote their scalar coordinates on that line. Use coefficients $c_j=1/\prod_{k\ne j}(s_j-s_k)$. These are the leading coefficients of the Lagrange basis polynomials, so $\sum_j c_j s_j^k=0$ for $k<n$, and $\sum_jc_j s_j^n=1$. Normalizing the positive and negative parts then gives two preparations with matching lower moments.
+
+`CERT` In the four-outcome model above, restrict the list to $(0,0),(1/3,0),(1,0)$. One preparation uses the endpoints with weights $2/3,1/3$. The other uses only the listed point $(1/3,0)$. Their second moments along the first axis differ by $2/9$. The attainable difference space is the line spanned by the square tensor of that axis, giving exact gain $32$. Placing the same three coordinates along the second parameter axis gives exact gain $128$ for the full record. A bit that reports whether the first outcome occurred gives the same record law everywhere on this second list. [Rational checks for fixed and unequally spaced preparations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346881922)
+
+### Highest-moment gain when lower moments also vary {#ou-waist-affine-unmatched-moment-gain}
+
+`ARGUED` For a scalar preparation parameter, let the single-exposure probability vector be $p(t)=b+ta$, with $a\ne0$, $\sum_x b_x=1$, and $\sum_x a_x=0$. Choose $t$ once and take $n\ge1$ conditionally independent exposures. Suppose the preparation domain contains at least $n+1$ distinct parameters. Compare two arbitrary preparations, with lower moments allowed to vary. Write $r=(a\cdot b)^2/(\|a\|^2\|b\|^2)$. The exact Frobenius gain for recovering the $n$th moment from the full ordered probability tensor is
+
+$$
+\sup_{\Delta R_n\ne0}
+\frac{|\Delta m_n|}{\|\Delta R_n\|_F}
+=\frac{\sqrt{1-r^n}}{\|a\|^n(1-r)^{n/2}} .
+$$
+
+Let $S=\operatorname{span}\{a,b\}$ and choose a unit vector $f\in S$ perpendicular to $b$ with $f\cdot a>0$. The mass conditions make $a,b$ linearly independent, so $r<1$. Project the all-ones vector onto $S$ and normalize the result to $w$. Then $w$ is perpendicular to $a$ and $(f\cdot w)^2=r$. Symmetric record differences lie in the hyperplane of $\operatorname{Sym}^n S$ perpendicular to $w^{\otimes n}$ because their total mass is zero. The coefficients of the powers of $t$ in $(b+ta)^{\otimes n}$ form a basis of $\operatorname{Sym}^n S$. The constant moment cancels between the two preparations, and the other coefficients span that hyperplane.
+
+On the hyperplane, $\langle f^{\otimes n},\Delta R_n\rangle=(f\cdot a)^n\Delta m_n$. Projecting $f^{\otimes n}$ onto the hyperplane gives a vector of norm $\sqrt{1-r^n}$, which yields the exact functional norm. A Vandermonde system on any $n+1$ distinct admissible parameters realizes every moment-difference direction by coefficients of total mass zero. Normalizing their positive and negative parts separately gives two preparations that attain the gain.
+
+`CERT` Take $b=(3/4,1/4)$, $a=(1/8,-1/8)$ and $t\in[-1,1]$. The squared gain for general $n$ is $40^n-8^n$. For two exposures, one preparation uses weights $13/24,11/24$ at $-1,1$, and the other uses $0$. The moment differences are $(-1/12,1)$ and the ordered record differences are $(0,-1/96,-1/96,1/48)$, giving exact gain $16\sqrt6$. With matched first moments, the exact second-moment gain of the same instrument is $32$. [Rational check for two exposures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347644026)
+
 ## Recovering the relative rotation from native readings
 
 Fix the gate address $g$. On each route, apply both operation orders to that route's input and measure the squared chord between their outputs. The two route inputs are $x$ and $sx$, giving the signed difference $D=C_g(sx)-C_g(x)$. For a relative rotor $s=s_0+u$, gate direction $\alpha=\operatorname{Im}(\bar k h)$ and rotated pointer $p$, write $R=\operatorname{Ad}_{\bar s}$. The difference is $D=-2p^\mathsf{T}(R-I)\alpha$. Its reachable half-width is $b_g=4|u\times\alpha|$. The common inputs $1,h_0,\bar h_0$, with $h_0=(1+i+j+k)/2$, turn the address pointer through an orthonormal basis. Their three squared differences therefore sum to $b_g^2$. [Three calibrated inputs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)

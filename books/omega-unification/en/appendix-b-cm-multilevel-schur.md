@@ -600,5 +600,45 @@ S_{2048}-\mathsf J_Z-\frac{32}{335}\widehat\Gamma
  \succeq\frac1{2000000}I.
 $$
 
-This residual acceptance and its continuous error proof remain manual derivations (`ARGUED`), not Lean verification. They supply the fixed trial's complete Gram upper bound and finite-solve error control, but do not complete the continuous lift: the $8192$- and $16384$-cell witnesses exclude the accompanying gap $E_{2048}\succeq(335/32)I$ and the weaker replacement $E_{2048}\succeq10I$, respectively; the stronger continuous $5/8$ comparison is also excluded. The general residual method needs a viable continuous lower bound and a matrix margin checked with the corresponding coefficient. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
+**A weaker gap needs a matching smaller margin.** The continuous gap accompanying the preceding bound has been excluded; changing its value does not preserve the matrix conclusion. For the same rational trial, the [complete residual budget and rational directional witness](https://github.com/the-omega-institute/trureturing-books/issues/5917) certify that coefficient $2/17$ retains margin $1/10^8$, but cannot retain the original $1/2000000$. This remains a manual analytic and computational certificate (`ARGUED`).
+
+Write $\widehat K,\widehat G,\widehat T$ for the program's energy, projected Gram and projection-error matrices, with operator errors $\varepsilon_K,\varepsilon_G,\varepsilon_T$, and choose a rational upper bound $d\ge16\|r\|$. First certify the complete residual norm separately:
+
+$$
+e_0^*e_0\preceq\widehat G+\widehat T
+ +(\varepsilon_G+\varepsilon_T)I\preceq\frac94I.
+$$
+
+Thus the error formula's $b=4$ can be sharpened to $b=3/2$. Since $\|\mathcal E_Z-e_0\|\le d$, the new complete upper enclosure and its margin are
+
+$$
+\begin{aligned}
+\widehat\Gamma_{3/2}
+ &=\widehat G+\widehat T+
+   (\varepsilon_G+\varepsilon_T+3d+d^2)I
+ \succeq\mathcal E_Z^*\mathcal E_Z,\\
+S_{2048}-\mathsf J_Z-\frac2{17}\widehat\Gamma_{3/2}
+ &\succeq\frac1{10^8}I.
+\end{aligned}
+$$
+
+Acceptance retains the same complete kernel and signed arithmetic terms, including the error in $S_{2048}-\mathsf J_Z\succeq\widehat K-(\varepsilon_K+\|r\|^2/4)I$. The final triangular factor floor exceeds $3/10^8$, its factor residual is below $1/10^{10}$, and the remaining total error is below $1/(4\cdot10^7)$; the first strictly exceeds the other two combined. This proves the new matrix inequality. If the continuous bound $E_{2048}\succeq(17/2)I$ is proved separately, the preceding square completion implies nonnegativity of the complete length-ten Weil form; that continuous bound is not proved here.
+
+**An actual direction excludes the old margin.** Take the certificate's nonzero integer coarse-cell vector $x$ and put $k_x=x^*\widehat Kx/\|x\|^2$, $g_x=x^*\widehat Gx/\|x\|^2$. A rational number $b_x$ satisfies $b_x^2\ge g_x+\varepsilon_G$, hence $\|(P_n-P_N)e_0x\|\le b_x\|x\|$. Using the projected Gram only as a lower bound and including the complete finite-solve correction gives
+
+$$
+\begin{aligned}
+\frac{\|\mathcal E_Zx\|^2}{\|x\|^2}
+ &\ge g_x-\varepsilon_G-2b_xd,\\
+\frac{x^*(S_{2048}-\mathsf J_Z-
+                  \frac2{17}\mathcal E_Z^*\mathcal E_Z)x}{\|x\|^2}
+ &\le k_x+\varepsilon_K-
+       \frac2{17}(g_x-\varepsilon_G-2b_xd)
+ <\frac{33}{10^8}<\frac1{2000000}.
+\end{aligned}
+$$
+
+Every final strict comparison uses exact rational arithmetic. This excludes the original margin for the same trial at coefficient $2/17$, even with a tighter complete Gram upper bound; it does not exclude a smaller positive margin or other trials.
+
+The new conditional residual budget therefore holds, while the continuous gap $17/2$ still needs an independent proof. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
 

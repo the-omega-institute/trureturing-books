@@ -71,6 +71,7 @@
     - [C.9.7 Clock Calibration from Prime-Power Jumps](ch03-s04-s09-s01-prime-jump-calibration.md)
     - [Sharing and switching rates on two gate legs](ch03-s04-s09-two-leg-clock-sharing.md)
     - [Prime-power jumps, clock calibration and stable recovery](ch03-s04-s09-prime-power-local-recovery.md)
+    - [Identifying ordered clock rates from duration splits](ch03-s04-s09-clock-duration-splits.md)
   - [C.10 Composable Smoothing Windows](ch03-s04-s11-composable-smoothing-windows.md)
   - [C.11 Winding certificates and critical counts for joint clock vacua](appendix-c-winding-vacua.md)
   - [C.12 First-Band Stability, Second-Band Hit Minimum, and Directional Flux](appendix-c-band-stability-and-flux.md)
