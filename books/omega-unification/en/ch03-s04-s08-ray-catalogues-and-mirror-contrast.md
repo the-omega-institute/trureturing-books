@@ -593,6 +593,17 @@ The strict sign follows from strict convexity of $x\log x$. At sufficiently shor
 
 A fixed delay also allows a numerical comparison. Take $A=1,\ d=1/2,\ s=2/25$. Each ordinate $\gamma$ contributes $2\cos(s\gamma)(\cos(s\gamma/2)-1)$. The first pair gives $-0.1326<C<-0.1325$. Use the [first 10142 positive ordinates and total mass bound](#mirror-reunion-four-strip-zero-sign-test), enclosing each ordinate within $3\cdot10^{-9}$ of its tabulated value. Sum with weights $2/(1+\gamma^2)$ and outward rounding. The omitted numerator has magnitude at most four times the remaining mass. The full spectrum gives $0.1423<C<0.1906$. Absolute errors up to $0.03$ in each measured mean change the contrast by at most $0.12$, so its sign still distinguishes the first pair from the full spectrum.
 
+<a id="mirror-four-ray-random-hop-test"></a>
+
+**Can a return measurement against the starting ray distinguish four native rays from the full quaternion sphere?** `MODEL` Start at $p=1$. In the continuous preparation, draw each new station uniformly on the two-sphere perpendicular to the current one. In the discrete preparation, use the [four orthogonal rays accessible in §38.18](#mirror-ou-ray-native-joint-subgroup), $1,i,j,k$, and move uniformly to one of the other three rays. Let $w_n$ be the endpoint after $n$ hops and $Q_n=|p\cdot w_n|^2$ its projection success probability. Given the current point, the projection of $p$ onto its orthogonal space has squared length $1-Q_n$. Isotropy divides this equally among three orthogonal coordinates in expectation. In the discrete walk, leaving the start gives zero return probability for that step, and from any other ray one of the three choices returns to the start. Both preparations therefore give
+
+$$
+\mathbb E(Q_{n+1}\mid Q_n)=\frac{1-Q_n}{3},\qquad
+\mathbb E Q_n=\frac14+\frac34(-1/3)^n .
+$$
+
+`ARGUED` After two hops a single preparation returns with probability $1/3$ in both models. Prepare two product copies of the same sampled endpoint and project each onto $p$. Both succeed with probability $\mathbb E Q_2^2$. On the continuous sphere $p\cdot w_2$ is uniform on $[-1,1]$, giving fourth moment $1/5$. On the discrete rays $Q_2$ is zero or one and its second moment is $1/3$. Sharing one endpoint gives a gap of $2/15$ in the double-success probability. Redrawing the endpoint independently gives $1/9$ in both cases. The instruments can stay fixed throughout this comparison. The joint preparation determines what they can distinguish.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
