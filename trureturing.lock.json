@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4a89c38cefeb7322bf477acd44664ceb7253bf78",
-  "pinned_at": "2026-12-02T12:32:15Z",
+  "commit": "97ee7a9e55ad5a7e24f24212b091759ac14b6af6",
+  "pinned_at": "2026-12-02T13:27:45Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1577,6 +1577,19 @@
       "statement_id": "sha256:4464f4651e20dced023237095955c4aec117ff92fc8ab8726d4fa6986924962b",
       "line": 158,
       "signature": "theorem poisson_deficit_localization (a : ℝ≥0) (ha : 0 < a) (γ : ℝ) (m : ℕ) : (∀ r ∈ Icc (0 : ℝ) 1, Integrable (deficit m r) ∧ ∀ h : ℝ, 0 < h → Integrable (fun t : ℝ => deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t)) ∧ TendstoUniformlyOn (fun h r : ℝ => h⁻¹ * ∫ t : ℝ, deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t) (fun r : ℝ => cauchyPDFReal 0 a γ * ∫ u : ℝ, deficit m r u) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ThreeMultiplicitySamples.three_samples_distinguish_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5ef57de81bed3f97239bb58267e546d5de8c224b3512d3c07b8dc7b3e504ebfb",
+      "line": 131,
+      "signature": "theorem three_samples_distinguish_iff (k : Fin 3 → ℝ) (hk : ∀ i, 0 ≤ k i) (hmono : StrictMono k) : (∀ w v : Fin 3 → ℝ, (∀ i, 0 ≤ w i) → (∀ i, 0 ≤ v i) → (∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) → w = v) ↔ let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

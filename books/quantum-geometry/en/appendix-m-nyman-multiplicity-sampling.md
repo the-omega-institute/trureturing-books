@@ -51,7 +51,7 @@ $$
 (b-a)(c-a)(c-b)\bigl[ab+ac+bc-(a+b)(a+c)(b+c)\bigr].
 $$
 
-The three exact readings distinguish all nonnegative weights precisely when the bracket is nonzero. At $k=26/79,13/22,52/53$, the rescaled triple is $(a,b,c)=(26,39,52)/105$, and both expressions in the bracket equal $4394/11025$. The positive and negative parts of a nonzero kernel vector then give distinct nonnegative weights with the same three readings and unrestricted total mass. [Criterion for three samples](https://github.com/the-omega-institute/trureturing/pull/38390)
+The three exact readings distinguish all nonnegative weights precisely when the bracket is nonzero. At $k=26/79,13/22,52/53$, the rescaled triple is $(a,b,c)=(26,39,52)/105$, and both expressions in the bracket equal $4394/11025$. The positive and negative parts of a nonzero kernel vector then give distinct nonnegative weights with the same three readings and unrestricted total mass. [Criterion for three samples](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
 
 Finite inversion here uses a known multiplicity bound and exact readings. For the actual zeros, the frozen classical Riemann Hypothesis theorem gives their critical-line location. Applying the criterion with bound three also requires that the multiplicities lie within this bound. [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
