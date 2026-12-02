@@ -344,6 +344,22 @@ $$
 
 `CERT` 取 $b=(1/4,1/4,3/8,1/8)$，$A$ 的两列分别为 $(1,-1,0,0)/8$ 与 $(0,0,1,-1)/16$，参数在 $[-1,1]^2$。此时 $D^\top D=\operatorname{diag}(1/32,1/144)$，$Lw=(0,-4)$。两次曝光的三个对称方向的特征值为 $1024,4608,20480$，故精确增益为 $64\sqrt5$。一份制备在第二参数轴的 $-1,1$ 处取权 $21/40,19/40$，另一份取原点。其二阶矩差的范数为一，有序记录差的范数平方为 $1/20480$，恰好达到上界。[多参数推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348107619)
 
+### 基准概率何时提高反演增益？ {#ou-waist-affine-gain-growth}
+
+`ARGUED` 记 $G_0=(A^\top A)^{-1}$、$z=G_0 A^\top b$、$b_\perp=b-Az$，并令 $v=z/\|b_\perp\|$。质量条件给出 $b_\perp\ne0$。由秩一求逆公式，$(D^\top D)^{-1}=G_0+vv^\top$。质量方向为 $w=b_\perp/\|b_\perp\|$，而 $Lw=-v$，所以低阶矩可变化时的平方增益算子为
+
+$$
+K_n=(G_0+vv^\top)^{\otimes n}-(vv^\top)^{\otimes n}.
+$$
+
+记 $\lambda=\lambda_{\max}(G_0)$、$\Lambda=\lambda_{\max}(G_0+vv^\top)$、$\beta=\|v\|^2$。匹配低阶矩时的平方增益为 $\lambda^n$。在对称张量空间上，$\Lambda^n-\beta^n\le\lambda_{\max}(K_n)\le\Lambda^n$。上界来自减去半正定项，下界用 $G_0+vv^\top$ 的最高单位特征向量的 $n$ 次张量取 Rayleigh 商。因 $G_0$ 正定而 $\Lambda>\beta$，增益的 $n$ 次根趋于 $\sqrt{\Lambda}$。
+
+对每个 $n\ge2$，自由低阶矩严格提高增益恰当 $\Lambda>\lambda$。令 $E$ 为 $G_0$ 的最高特征空间。若 $v$ 在 $E$ 上有非零投影，取单位 $x\in E$ 使 $\gamma=(v\cdot x)^2>0$。$x^{\otimes n}$ 的 Rayleigh 商为 $(\lambda+\gamma)^n-\gamma^n>\lambda^n$。若 $v\perp E$ 且 $\Lambda>\lambda$，取单位 $x\in E$ 和对应 $\Lambda$ 的单位特征向量 $y$，将一个 $x$ 与 $n-1$ 个 $y$ 对称张量化。修正项在这个向量上为零，得到特征值 $\lambda\Lambda^{n-1}>\lambda^n$。若 $\Lambda=\lambda$，则 $v\perp E$，任取单位 $x\in E$ 即由 $x^{\otimes n}$ 达到上界 $\lambda^n$。单次曝光时 $K_1=G_0$。
+
+若 $v\perp E$，可直接用原仪器的 $G_0$ 判定是否越过阈值。$\Lambda>\lambda$ 当且仅当 $v^\top(\lambda I-G_0)^+v>1$。在 $E^\perp$ 上，$\lambda I-G_0$ 正定，用其逆平方根作合同变换后，减去的秩一项的唯一可能非零特征值正是这个量。
+
+`CERT` 取斜率列 $(1,-1,0,0)/8$、$(0,0,1,-1)/9$，参数域为 $[-1/4,1/4]^2$，则 $G_0=\operatorname{diag}(32,81/2)$。两组基准 $(1/2,1/8,3/16,3/16)$ 和 $(9/16,1/16,3/16,3/16)$ 都仅沿第一参数轴偏移。其 $\beta$ 分别为 $144/17$ 和 $256/17$，处于阈值 $17/2$ 的两侧。后一组在每个 $n\ge2$ 都提高增益，前一组保持原增益。[阈值推导和有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348484908)
+
 ## 从原生门读数恢复相对旋转
 
 固定门地址 $g$。在每条路线上，把该路的输入送入两种操作次序，测量两个输出之间的平方弦距。两路的输入分别为 $x$ 与 $sx$，带符号的配对差为 $D=C_g(sx)-C_g(x)$。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)

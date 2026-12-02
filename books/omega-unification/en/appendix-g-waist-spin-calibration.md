@@ -344,6 +344,22 @@ The term from projection onto the mass-zero hyperplane has rank at most one. Wit
 
 `CERT` Take $b=(1/4,1/4,3/8,1/8)$ with slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/16$, and $t\in[-1,1]^2$. Then $D^\top D=\operatorname{diag}(1/32,1/144)$ and $Lw=(0,-4)$. For two exposures the three symmetric directions have eigenvalues $1024,4608,20480$, giving exact gain $64\sqrt5$. One preparation puts weights $21/40,19/40$ at $-1,1$ on the second parameter axis, and the other uses the origin. The second-moment difference has norm one, and the ordered record difference has squared norm $1/20480$, attaining the bound. [Multivariate derivation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348107619)
 
+### When does the baseline probability increase inversion gain? {#ou-waist-affine-gain-growth}
+
+`ARGUED` Set $G_0=(A^\top A)^{-1}$, $z=G_0 A^\top b$, $b_\perp=b-Az$, and $v=z/\|b_\perp\|$. The mass conditions give $b_\perp\ne0$. A rank-one inverse update gives $(D^\top D)^{-1}=G_0+vv^\top$. The mass direction is $w=b_\perp/\|b_\perp\|$, so $Lw=-v$. With lower moments free to vary, the squared gain operator is
+
+$$
+K_n=(G_0+vv^\top)^{\otimes n}-(vv^\top)^{\otimes n}.
+$$
+
+Let $\lambda=\lambda_{\max}(G_0)$, $\Lambda=\lambda_{\max}(G_0+vv^\top)$, and $\beta=\|v\|^2$. Matching lower moments gives squared gain $\lambda^n$. On the symmetric tensor space, $\Lambda^n-\beta^n\le\lambda_{\max}(K_n)\le\Lambda^n$. Subtracting a positive semidefinite term gives the upper bound. The Rayleigh quotient on the $n$th tensor power of a top unit eigenvector of $G_0+vv^\top$ gives the lower bound. Positive definiteness of $G_0$ gives $\Lambda>\beta$, so the $n$th root of the gain tends to $\sqrt{\Lambda}$.
+
+For every $n\ge2$, allowing lower moments to vary strictly increases gain exactly when $\Lambda>\lambda$. Let $E$ be the top eigenspace of $G_0$. If $v$ has a nonzero projection onto $E$, choose a unit $x\in E$ with $\gamma=(v\cdot x)^2>0$. The Rayleigh quotient at $x^{\otimes n}$ is $(\lambda+\gamma)^n-\gamma^n>\lambda^n$. If $v\perp E$ and $\Lambda>\lambda$, choose orthogonal unit eigenvectors $x\in E$ and $y$ of $G_0+vv^\top$ for $\lambda$ and $\Lambda$, respectively. The symmetrized tensor with one $x$ and $n-1$ copies of $y$ lies in the kernel of the correction term and gives eigenvalue $\lambda\Lambda^{n-1}>\lambda^n$. If $\Lambda=\lambda$, then $v\perp E$, and $x^{\otimes n}$ for any unit $x\in E$ attains the upper bound $\lambda^n$. For one exposure, $K_1=G_0$.
+
+When $v\perp E$, the threshold can be computed directly from $G_0$. We have $\Lambda>\lambda$ exactly when $v^\top(\lambda I-G_0)^+v>1$. On $E^\perp$, conjugating by the inverse square root of the positive definite $\lambda I-G_0$ makes the subtracted rank-one term have this value as its only possible nonzero eigenvalue.
+
+`CERT` Take slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/9$ and parameter domain $[-1/4,1/4]^2$, so $G_0=\operatorname{diag}(32,81/2)$. The baselines $(1/2,1/8,3/16,3/16)$ and $(9/16,1/16,3/16,3/16)$ tilt only along the first parameter axis. They give $\beta=144/17$ and $\beta=256/17$, respectively, on either side of the threshold $17/2$. The second baseline increases gain for every $n\ge2$, and the first leaves the gain equal to the matched-moment value. [Threshold derivation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348484908)
+
 ## Recovering the relative rotation from native readings
 
 Fix the gate address $g$. On each route, apply both operation orders to that route's input and measure the squared chord between their outputs. The two route inputs are $x$ and $sx$, giving the signed difference $D=C_g(sx)-C_g(x)$. For a relative rotor $s=s_0+u$, gate direction $\alpha=\operatorname{Im}(\bar k h)$ and rotated pointer $p$, write $R=\operatorname{Ad}_{\bar s}$. The difference is $D=-2p^\mathsf{T}(R-I)\alpha$. Its reachable half-width is $b_g=4|u\times\alpha|$. The common inputs $1,h_0,\bar h_0$, with $h_0=(1+i+j+k)/2$, turn the address pointer through an orthonormal basis. Their three squared differences therefore sum to $b_g^2$. [Three calibrated inputs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
