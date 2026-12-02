@@ -204,6 +204,31 @@ $$
 把 $JXJ$ 与 $X$ 分别送到第二个标架，消去两侧可逆因子即得 $UX=XV$。返回的一侧给出恒等算子，未返回的一侧给出非平凡半转，所以恰一侧返回时互联等式无法成立。每次单侧施门向三个无向坐标轴中的另外两个分别转移四种地址，在三个状态上迭代即得返回数公式。完整证明由 Lean 内核检查。
 :::
 
+## 保留安装标签时的最坏错误指数 {#ou-waist-retained-angle-exponent}
+
+`ARGUED` 沿用[零点窗内的等时路线与随机安装](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint)，每次记录安装及翻转后的比特。每路都可根据全部旧记录选本次高度，再独立抽取本次安装，按所选高度重抽门址并发射点击。记两路可用的单次联合分布凸包为 $\mathcal P,\mathcal Q$。下面取有限观测字母表，并假定两个紧凸包中的每个分布逐项为正。可由擦去标签后的读数分开时，这两个凸包也相离。
+
+定义 $\rho_s(P,Q)=\sum_x P(x)^sQ(x)^{1-s}$。对 $P,Q$ 联合凹，对 $s$ 凸，因此极小极大等式给出
+
+$$
+\rho_*=\min_{0\le s\le1}\max_{P\in\mathcal P,Q\in\mathcal Q}\rho_s(P,Q)
+       =\max_{P\in\mathcal P,Q\in\mathcal Q}\min_{0\le s\le1}\rho_s(P,Q).
+$$
+
+相离时 $\rho_*<1$，可选取鞍点 $(P_*,Q_*,s_*)$ 且 $0<s_*<1$。在最大点沿可行线段求导，得到对任意 $P\in\mathcal P$ 与 $Q\in\mathcal Q$ 的界
+
+$$
+\sum_x P(x)\!\left(\frac{Q_*(x)}{P_*(x)}\right)^{1-s_*}\le\rho_*,
+\qquad
+\sum_x Q(x)\!\left(\frac{P_*(x)}{Q_*(x)}\right)^{s_*}\le\rho_*.
+$$
+
+把两式逐步用于给定历史的条件分布，再用 Markov 不等式。比较 $\prod_{i=1}^n P_*(X_i)/Q_*(X_i)$ 与一，两个方向的错误概率均至多为 $\rho_*^n$。反向取每次独立重复制备 $P_*,Q_*$。这对简单假设的 Chernoff 错误指数等于 $-\log\rho_*$，所以这也是允许历史依赖时的精确最坏错误指数。
+
+对每个 $s\in(0,1)$，Hölder 不等式使保留标签的系数至多等于擦去标签后的系数。若两路的擦除后概率区间严格分离，擦除模型的最小化参数 $s$ 在内部。在该参数处，若每对制备至少有一项输出的似然比随安装变化，紧性便使保留标签的最大系数严格更小。甚至只需第一路在任意可行制备下都有两个不同的安装读数。因为两个输出的似然比若都是常数 $K,L$，则 $(K-L)q_j=1-L$ 对每个正权安装成立。擦除后概率不同使 $K\ne L$，因此两路的逐安装概率都必须恒定。
+
+`CERT` 对只含第 593 至 706 枚正零点的窗口，取原单比特方案的正权安装 $(1,0,0,-1)/\sqrt2$ 和 $(0,1,-1,0)/\sqrt2$，前者保留点击，后者翻转。把第一路线的 64 个地址逐一代入，前者输出一概率减去后者的最小值为 $611156544289/4972510936815$。复算时设未归一化门态和安装向量为 $f,h$，令 $u=(f\cdot h)^2/(\|f\|^2\|h\|^2)$，代入 $8(1-u)(1+4u)/15$。同一有理枚举给出两路在 20 个正权安装、64 个地址上的原始点击概率均严格介于零与一。故严格性对每种高度混合都成立。保留安装标签在该实际零点窗中严格提高最坏错误指数，允许两路各自根据旧记录选高度时亦如此。[实际路径与四次仪器](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339459547) · [安装抽样、翻转和擦除后分隔](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344589641)
+
 ## 从原生门读数恢复相对旋转
 
 固定门地址 $g$。在每条路线上，把该路的输入送入两种操作次序，测量两个输出之间的平方弦距。两路的输入分别为 $x$ 与 $sx$，带符号的配对差为 $D=C_g(sx)-C_g(x)$。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)

@@ -204,6 +204,31 @@ Put $U=A^{-1}JAJ$ and $V=B^{-1}JBJ$. In the frozen statement $X,Y$ belong to $\m
 Transport $JXJ$ and $X$ to the second frame and cancel the invertible factors to obtain $UX=XV$. A returning side gives the identity operator, while a moving side gives a nontrivial half-turn. The intertwining equality cannot hold with exactly one return. At each step four addresses send an unoriented coordinate axis to each of the other two axes. Iterating these three state counts gives the return formula. The full proof is checked by the Lean kernel.
 :::
 
+## Worst-case error exponent with mounting labels retained {#ou-waist-retained-angle-exponent}
+
+`ARGUED` Use the [equal-time routes and randomized mountings in the zero window](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint), and record the mounting together with the postprocessed bit. On either route the height may depend on the entire old record. The new mounting is drawn independently, and both the gate address and the click are drawn afresh conditional on the height. Let $\mathcal P,\mathcal Q$ be the convex hulls of the two sets of available one-shot joint distributions. Take a finite observation alphabet and assume every distribution in these compact convex hulls is positive in each coordinate. Separation of the erased records implies that the two hulls are disjoint.
+
+Define $\rho_s(P,Q)=\sum_x P(x)^sQ(x)^{1-s}$. Joint concavity in $P,Q$ and convexity in $s$ give the minimax identity
+
+$$
+\rho_*=\min_{0\le s\le1}\max_{P\in\mathcal P,Q\in\mathcal Q}\rho_s(P,Q)
+       =\max_{P\in\mathcal P,Q\in\mathcal Q}\min_{0\le s\le1}\rho_s(P,Q).
+$$
+
+Disjointness gives $\rho_*<1$ and a saddle point $(P_*,Q_*,s_*)$ with $0<s_*<1$. Differentiate at the maximum toward any feasible $P\in\mathcal P$ or $Q\in\mathcal Q$ to obtain
+
+$$
+\sum_x P(x)\!\left(\frac{Q_*(x)}{P_*(x)}\right)^{1-s_*}\le\rho_*,
+\qquad
+\sum_x Q(x)\!\left(\frac{P_*(x)}{Q_*(x)}\right)^{s_*}\le\rho_*.
+$$
+
+Apply these inequalities successively to the conditional laws given the history and use Markov's inequality. Comparing $\prod_{i=1}^n P_*(X_i)/Q_*(X_i)$ with one bounds both error probabilities by $\rho_*^n$. Conversely, take independent repetitions of $P_*$ or $Q_*$. The Chernoff error exponent for this simple pair is $-\log\rho_*$, so this is the exact worst-case exponent even with history-dependent preparations.
+
+For every $s\in(0,1)$, Hölder's inequality bounds the retained coefficient above by the coefficient after erasing the mounting. If the erased probability intervals are strictly separated, the erased minimizer lies in the interior. If some output likelihood ratio varies across mountings for every pair of preparations, compactness makes the maximum retained coefficient strictly smaller at that minimizing $s$. It suffices that the first route has two different mounting responses under every allowed preparation. Indeed, if both bit likelihood ratios were constant, say $K,L$, then $(K-L)q_j=1-L$ at every positive-weight mounting. Distinct erased probabilities force $K\ne L$, so both routes would have constant responses across mountings.
+
+`CERT` In the window containing positive zero ordinates 593 through 706, use the original positive-weight mountings $(1,0,0,-1)/\sqrt2$ and $(0,1,-1,0)/\sqrt2$. The first keeps the click and the second flips it. Over all 64 addresses on the first route, the minimum of the first mounting’s output-one probability minus the second mounting’s output-one probability is $611156544289/4972510936815$. To reproduce the calculation with unnormalized gate and mounting vectors $f,h$, put $u=(f\cdot h)^2/(\|f\|^2\|h\|^2)$ and evaluate $8(1-u)(1+4u)/15$. The same rational enumeration puts the raw click probabilities strictly between zero and one at all 20 positive-weight mountings and 64 addresses for both routes. The strict comparison thus applies to every height mixture. Retaining the mounting label strictly improves the worst-case error exponent in this actual zero window, even when each route can choose heights using the old record. [Actual paths and quartic instrument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339459547) · [Mounting distribution, bit flips, and erased separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344589641)
+
 ## Recovering the relative rotation from native readings
 
 Fix the gate address $g$. On each route, apply both operation orders to that route's input and measure the squared chord between their outputs. The two route inputs are $x$ and $sx$, giving the signed difference $D=C_g(sx)-C_g(x)$. For a relative rotor $s=s_0+u$, gate direction $\alpha=\operatorname{Im}(\bar k h)$ and rotated pointer $p$, write $R=\operatorname{Ad}_{\bar s}$. The difference is $D=-2p^\mathsf{T}(R-I)\alpha$. Its reachable half-width is $b_g=4|u\times\alpha|$. The common inputs $1,h_0,\bar h_0$, with $h_0=(1+i+j+k)/2$, turn the address pointer through an orthonormal basis. Their three squared differences therefore sum to $b_g^2$. [Three calibrated inputs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
