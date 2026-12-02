@@ -1,6 +1,6 @@
 # 首个可见顺序阶与原生槽的最优读数
 
-`MODEL / ARGUED` 两条实际路径可以匹配完整时钟与带符号自旋回返，却在沿途标记的时间顺序上不同。[路径对 (PO1)–(PO8)](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-path-order)给出了这样的 Thue–Morse 族。本页求它的首个可见标记阶，以及各原生槽只读自身标记时能保留的最大信号。中央秩的一个带符号标记达到最优值。它还给出对自适应经典设置选择和任意量子输入都精确的公共三值模拟。
+`MODEL / ARGUED` 两条实际路径可以匹配完整时钟与带符号自旋回返，却在沿途标记的时间顺序上不同。[路径对 (PO1)–(PO8)](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-path-order)给出了这样的 Thue–Morse 族。本页求它的首个可见标记阶，以及各原生槽只读自身标记时能保留的最大信号。中央秩的一个带符号标记达到最优值。它还给出对自适应经典设置选择和任意量子输入都精确的公共三值模拟。加入一个固定标记后，顺序差异在自由换切点、反向和换标签后仍保留，二维联络的迹将其检出。
 
 以下结论是所述模型内的书面推导，未在本书形式化。实际几何与镜像传感沿用 PO1–PO8，有限算术和相位旗标沿用 [PF1–PF6](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-path-fed-parity)。
 
@@ -304,4 +304,134 @@ $$
 
 这是 $n\to\infty$、非零校准下的阶比较。两边每次都计 $k$ 个提案时，总提案数有同一比值。若计实际传感的标记，最优原生实验每次一个，完整标记实验每次 $k$ 个，比值为 $\Theta(\alpha_k^{-2}/\sqrt n)$。完整标记接口公开更多信息，原生接口还占用 $k$ 个门。上述计数分别说明提案、传感和门的数量，没有给它们指定相同物理价格。
 
-PO8 已证明 Chen 顺序积分的首个非零次数，并记录了 Thue–Morse 散布子序列的既有 $k$-二项结果，见 [Lejeune–Leroy–Rigo，Lemma 30](https://arxiv.org/abs/1812.07330)。本页的 (OM1) 保留同块阶乘，(OM2) 给出完整抽样律，(OM5) 再对指定局部槽类求最优值。PF5–PF6 已有单设置的三值提取，(OM12) 用同一个实验同时支配全部允许设置。[环境参数化信道方法](https://arxiv.org/html/1808.01498#S7.SS2)提供公共模拟的数据处理框架。[Books 的 TFT 三槽算术读数](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)仍针对其原三元运算，本页另行规定并计算 $k$ 个前向槽的实验。
+## 自由切点、反向与自由薄同伦 {#ou-ordered-free-cut-trace}
+
+把正则实际体记为 $\mathcal B$。允许把闭路的起点移到任意角位置，并允许保向重参数化、整体反向及 $\mathcal B$ 的任意环境等距变换，包括反转空间定向的等距变换。固定标记使这个等价范围内仍有匹配全部低阶空间读数的不同路径。对每个 $n\ge1$，置
+
+$$
+\begin{aligned}
+M&=BA^3B^3,&\widehat U_n&=U_nM,&\widehat V_n&=V_nM,\\
+m'&=2^n+7,&a_n&=2^{n-1}+3,&b_n&=2^{n-1}+4.
+\end{aligned}
+\tag{OM20}
+$$
+
+两字分别有 $a_n$ 次 $A$ 和 $b_n$ 次 $B$。在 PO1 的同一个 $P$ 注册代表中，长度为 $m'\ell_0$，其中 $\ell_0$ 是单块长度，历时为 $m'D$。两路逐时刻共享 $t_{\rm ref},\tau,C_{\rm leg},U_P$，完整回返为同一 $G_0^{m'}$ 和带符号的 $S_0^{m'}$。对任意一次固定的有限光滑空间一形式族，全部至 $n$ 次的迭代积分仍相同。确切地说，添加共同后缀将 PO8 的差右乘常数项为一的 $\mathcal S(M)$，故不会产生更低次项。这里的钟剖面在共同的 $P$ 注册代表中比较。任意重新切开可从一条腿的内部开始，并改变时间原点。下文的迹和循环标记律与该切点无关。
+
+### 标记固定循环注册
+
+$U_n,V_n$ 由互补的相邻双字母块组成，内部同字母连串的长度至多为二，首尾连串均长一。因此两个标记字都恰有一个长三的 $A$ 连串。它前后的 $B$ 连串分别长 $1$–$2$ 和 $3$–$4$。循环移位若使两字相同，必须对齐这个 $A^3$，删除共同标记后就给出 $U_n=V_n$，与首字母不同矛盾。反序会交换这两个不等长的相邻 $B$ 连串，故也不能对齐。全局互换 $A,B$ 会交换不相等的总次数 $a_n,b_n$。这排除了循环移位、反序、换标签及其任意组合。
+
+### 一个二维的自由薄同伦不变量
+
+继续使用共同的镜像归一化探针 $\alpha,\beta$，将其支撑管外的值零延拓到整个 $\mathcal B$。对任意 $t>0$，取其上的辅助实 $SL_2$ 联络
+
+$$
+\mathcal A_t=t(E_{12}\alpha+E_{21}\beta),\qquad
+dH=H\mathcal A_t,\qquad H(0)=I_2.
+$$
+
+它在两个完整字母上的输运分别为
+
+$$
+A(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix},\qquad
+B(t)=\begin{pmatrix}1&0\\t&1\end{pmatrix}.
+$$
+
+这是沿实际路径定义的数学辅助联络。PO1 的自旋回返仍由原 Levi–Civita 联络给出。记 $P_n(t),Q_n(t)$ 为 $U_n,V_n$ 的剪切矩阵积，并置 $R=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$。互补给出 $Q_n=RP_nR$。从 $P_1=A(t)B(t)$ 开始直接相乘，奇数 $n$ 时 $P_n=\left(\begin{smallmatrix}a&b\\b&d\end{smallmatrix}\right)$，偶数 $n$ 时 $P_n=\left(\begin{smallmatrix}a&b\\c&a\end{smallmatrix}\right)$。于是
+
+$$
+\begin{aligned}
+P_n-Q_n&=
+\begin{cases}
+\delta_n\operatorname{diag}(1,-1),&n\text{ 为奇数},\\
+\delta_n\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right),&n\text{ 为偶数},
+\end{cases}\\
+\delta_1&=t^2,\qquad
+\delta_{n+1}=
+\begin{cases}
+2b\delta_n,&n\text{ 为奇数},\\
+(b+c)\delta_n,&n\text{ 为偶数}.
+\end{cases}
+\end{aligned}
+\tag{OM21}
+$$
+
+这里的矩阵元属于当前的 $P_n$。奇数步相乘后的两个非对角元是 $2ab,2bd$，偶数步相乘后的两个对角元是 $a^2+b^2,a^2+c^2$，因而得到上述递推。$t>0$ 时 $b,c>0$，故每个 $\delta_n>0$。由于非对角元的一次项均为 $2^{n-1}t$，递推还给出
+
+$$
+\delta_n(t)=2^{n(n-1)/2}t^{n+1}+O(t^{n+2}).
+$$
+
+标记的矩阵积及其迹差精确为
+
+$$
+\begin{aligned}
+M(t)&=\begin{pmatrix}1+9t^2&3t\\4t+9t^3&1+3t^2\end{pmatrix},\\
+\mathcal T_n(t)&=\operatorname{tr}(P_n(t)M(t))
+-\operatorname{tr}(Q_n(t)M(t))\\
+&=\begin{cases}6t^2\delta_n(t),&n\text{ 为奇数},\\
+(t+9t^3)\delta_n(t),&n\text{ 为偶数}.
+\end{cases}
+\end{aligned}
+\tag{OM22}
+$$
+
+因此一个固定选择 $t=1$ 已同时分离所有 $n$。重新切开闭路将输运矩阵共轭，规范变换也将闭路输运共轭。迹均保持不变。若光滑自由同伦 $F\colon S^1\times[0,1]\to\mathcal B$ 的微分秩至多为一，则 $F^*(d\mathcal A_t+\mathcal A_t\wedge\mathcal A_t)=0$。切开圆柱后，矩形上的平坦输运使两条边界闭路的输运由移动基点轨迹的输运共轭。因此它们有同一迹，(OM22) 给出精确的自由薄同伦障碍。全部路径位于 PO1 的同一个强凸腰球帽内，沿到 $P$ 的唯一短测地线可收缩。故它们在通常的固定基点同伦和自由同伦下都为零类。
+
+这个障碍也经得住上述环境等距变换。自由薄同伦保持任意一形式的一次积分，可由 Stokes 公式及 $F^*d\omega=0$ 得到。用 $[A],[B]$ 表示沿两条定向瓣积分的一维流。两条路径的共同流为 $a_n[A]+b_n[B]$，其支集是两瓣只在 $P$ 相交的嵌入八字图。若一个环境等距变换，随后可选整体反向，能使一路与另一路自由薄同伦，流相等就迫使该变换保留这个支集及其唯一四价点 $P$，并在两瓣上诱导带符号置换。正而不等的权重 $a_n,b_n$ 迫使有效置换固定每瓣及其方向。没有整体反向时，字母顺序保持。加上整体反向时，两瓣的方向也须同时反转，所得正字顺序反序。
+
+两种情况都保持剪切迹。事实上，换标签由 $R$ 同时共轭，而 $A(t)^{\mathsf T}=B(t)$ 说明反序的迹等于换标签后的迹。物理整体反向还把闭路输运取逆，$SL_2$ 中 $\operatorname{tr}(H^{-1})=\operatorname{tr}H$。结合 (OM22) 即排除这些自由薄等价。这个流的论证也适用于环境微分同胚。
+
+### 忘掉切点的标记律何时首次不同
+
+在正向实验中按共同密度 $(a_W+b_W)/m'$ 抽取 $k$ 个时间。只报告排序标记串的循环类 $[\ell]_{\rm cyc}$，则其概率为
+
+$$
+\frac{k!}{(m')^k}\sum_{v\in[\ell]_{\rm cyc}}[v]\mathcal S(W),
+$$
+
+其中每个不同字符串只计一次。任意重新切开把各时间及其密度一起按周期推送。排序记录仅循环移位，故该律与切点无关。还可把字符串按反序和全局换标签合并。两种商律的首个不同次数相同，均为
+
+$$
+k_{\rm free}(n)=
+\begin{cases}n+2,&n\text{ 为偶数},\\n+3,&n\text{ 为奇数}.
+\end{cases}
+\tag{OM23}
+$$
+
+给出低阶全消失与首项非零的证明。令 $q$ 为自由结合代数按交换子的线性张成空间所取的商，它把同一循环类中的字相认。以下 $P_n,Q_n,D_n$ 表示 (OM3) 的形式级数。每个齐次次数都有 $q(D_n)=0$，因为 $D_n=P_{n-1}Q_{n-1}-Q_{n-1}P_{n-1}$。记 $S=X+Y$、$\partial(a)=[a,S]$，则 (OM3) 给出 $d_n=(D_n)_{n+1}=K_n\partial^nX$。标记级数 $E=e^Ye^{3X}e^{3Y}$ 的一次项是 $3X+4Y=4S-X$。因此 $q(D_nE)$ 至 $n+1$ 次全为零，在 $n+2$ 次唯一可能的剩余是 $q(d_n(4S-X))$。
+
+循环恒等式给出
+
+$$
+q(\partial(a)b)=-q(a\partial(b)),\qquad
+q(\partial^nX\,S)=0,\qquad
+q(\partial^nX\,X)=(-1)^nq(\partial^nX\,X).
+$$
+
+第一式由把 $Sab$ 循环移到 $abS$ 得到，第二式用 $\partial(S)=0$，第三式把 $n$ 次交换子逐次移到另一因子。故奇数 $n$ 的 $n+2$ 次也为零。另一方面，代入 $X=tE_{12},Y=tE_{21}$ 后取迹，是每个齐次循环商上的线性泛函。(OM22) 的首个非零项在偶数 $n$ 时为 $2^{n(n-1)/2}t^{n+2}$，奇数 $n$ 时为 $6\cdot2^{n(n-1)/2}t^{n+3}$。它证明对应循环类概率确实不同，完成所有 $n\ge1$ 的 (OM23)。迹泛函同时保持反序和换标签，故进一步合并这两种字符串轨道后，首个不同次数仍相同。这里取商的是正向实验所观察的字符串。物理反向走路会使探针积分变号，其传感律须按反向路径另行定义。
+
+### 规范切点接回原生读数
+
+在固定的正向瓣标签下，把起点注册在唯一 $A^3$ 连串的开头。这个局部几何标记给出规范代表
+
+$$
+W_U^{\rm can}=A^3B^3U_nB,\qquad
+W_V^{\rm can}=A^3B^3V_nB.
+$$
+
+它们在时间字的意义下有共同前缀和后缀，故级数差为 $e^{3X}e^{3Y}D_ne^Y$，首项仍是 $d_n$。于是 (OM2) 在 $k=n+1$ 次仍逐字成立，只须将 $c_n$ 换成 $c'_n=(n+1)!K_n/(m')^{n+1}$。使用 (OM6) 的同一个中央秩设置，(OM9) 的系数差精确为
+
+$$
+\Delta'_n=|\mu|^{n+1}
+\frac{(n+1)!K_n}{(2^n+7)^{n+1}}
+\frac12\binom n{\lfloor n/2\rfloor}.
+\tag{OM24}
+$$
+
+这也由 (OM5) 的四顶点论证达到同轴逐槽标量类的最大系数差。规范切点显式增加了几何注册，所用的 $n+1$ 个有序标记因此可以早于 (OM23) 的无切点记录分离。标记打破了两路的互补耦合。两系数须各自用 (OM1) 计算，有限风险使用各自的 $P_{d_U},P_{d_V}$，(OM12) 的对称备择推导适用于前面的未标记族。
+
+式 (OM24) 使用真实有限 $\mu=m_p(T)$，零校准时差为零。上面的冻结经典 RH 输入及固定素数 Landau 标度在这个已证明的旗标接口中继续适用。路径分离、自由薄同伦迹和 (OM23) 的组合证明均为几何与代数推导。辅助 $SL_2$ 联络与原生旗标实验各有明确的数学定义，物理实现所需的传感、存储及控制成本仍按模型单独计算。
+
+这里使用 [Chen，*Iterated path integrals*](https://doi.org/10.1090/S0002-9904-1977-14320-6) 的拼接规则，以及 [Barrett](https://doi.org/10.1007/BF00671007) 和 [Caetano–Picken](https://doi.org/10.1142/S0129167X94000425) 所研究的由联络输运得到闭路 holonomy 的方向。所需的秩一同伦不变性和移动基点共轭已在上文直接证明。[Lejeune–Leroy–Rigo，Lemma 30](https://arxiv.org/abs/1812.07330) 给出未标记 Thue–Morse 字的散布子序列在至 $n$ 次相等、在 $n+1$ 次分离，并将该结果归于 Ochsenschläger。(OM1) 保留同块阶乘，(OM20)–(OM23) 再处理固定标记后的循环商与自由薄同伦。PF5–PF6 的三值提取及[环境参数化信道方法](https://arxiv.org/html/1808.01498#S7.SS2)用于上面的原生实验。[Books 的 TFT 三槽算术读数](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)针对其原三元运算，本页规定并计算 $k$ 个前向槽的实验。
