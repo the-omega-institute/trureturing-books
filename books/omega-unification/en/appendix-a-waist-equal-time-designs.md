@@ -91,6 +91,50 @@ Narrower windows that still contain a height have two different resolution scale
 
 Fix a worst-case error probability $0<\delta<1/2$ and choose each route's preparation before any observations. As the outer legs shrink, the required exposure counts in the first two regimes are $\Theta_\delta(\epsilon^{-4})$ and $\Theta_\delta(\epsilon^{-8})$, respectively. For the upper bounds, take independent exposures at the 21 mountings and apply a concentration bound to the empirical click rates. The preparations for each lower bound have Bernoulli probabilities greater than $3.8\times10^{-9}$ and at most $5/6$ at every mounting. The relative entropy of one observation is at most a constant times the squared probability-gap bound. The chain rule for relative entropy carries this lower bound on sample size over to mountings chosen adaptively from the past. Once zero 701 enters, preparations matching every mounting have identical laws for every finite adaptive history under independent height draws. [Two-sided bounds for resolution and exposure counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7340935278) · [Linear separation and sampling bounds in the narrow window](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341030465)
 
+### What can rotated one- and two-turn routes reveal about the waist clock rate? {#ou-clairaut-rotated-lapse-jets}
+
+`ARGUED`. Take the equal-length Clairaut routes on the actual boundary, with azimuthal velocity signs $(+,+,-)$ and $(+,-,+)$ on the intervals separated by $u=-a,a$. Turn their common departure direction and azimuthal tangent to any unit tangent pair $(\omega_0,e)$ on $S^2$. Let the static lapse $n$ be smooth and use a fixed constant coordinate speed $v$ that is timelike throughout a neighborhood of the waist. Put $G(u,\omega)=\sqrt{n(u,\omega)^2/v^2-c^{-2}}$, the proper time per unit arclength. [The equal-length geodesic pair](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)
+
+The two azimuths agree before the first split. Their difference is $2\int_{-a}^{u}H(w)\,dw$ on $[-a,a]$ and $2\int_{u}^{b}H(w)\,dw$ on $[a,b]$. Since $f_0=f(0)$, $H=1/f_0+O(a^2)$, $b=3a+O(a^3)$, and $ds/du=\sqrt2+O(a^2)$, the rescaled azimuth gap $f_0(\varphi_1-\varphi_2)/a$ extended by zero differs uniformly by $O(a^2)$ from the triangular function
+$$
+W(x)=2(2-|x-1|)_+,\qquad x=u/a .
+$$
+In the integral for $\tau_1-\tau_2$, write the difference of the two $G$ values as the integral of its azimuthal derivative between the routes. To leading order this gives
+$$
+\tau_1-\tau_2=\frac{8\sqrt2}{f_0}\,\partial_eG(0,\omega_0)\,a^2+O(a^3).
+$$
+Here $\partial_e$ takes the derivative along the unit sphere. Its coefficient equals the angular derivative of $n$ multiplied by $\partial_n G>0$. Thus an arrival difference $o(a^2)$ in every rotated comparison forces a constant lapse on the waist.
+
+More generally, assume that $\partial_u^jG(0,\omega)$ is independent of $\omega$ for each $j<k$. Inside the gap, the angular derivative of $G$ is $u^k\partial_e\partial_u^kG(0,\omega_0)/k!+O(a^{k+1})$. Multiplying by the gap and integrating against the common arclength element gives
+$$
+\tau_1-\tau_2
+=\frac{\sqrt2\,a^{k+2}}{f_0 k!}\,M_k\,\partial_e\partial_u^kG(0,\omega_0)
++O(a^{k+3}),\qquad
+M_k=\frac{2[3^{k+2}-2+(-1)^{k+2}]}{(k+1)(k+2)}>0.
+$$
+The moment $M_k=\int_{-1}^3x^k W(x)\,dx$ follows by writing $W$ as twice the convolution of the interval indicators of $[-1,1]$ and $[0,2]$. Exact equal arrival readings on any sequence $a\to0$ for each $(\omega_0,e)$ therefore force every meridian derivative of $G$ at the waist to be angularly constant. The same holds for $n=v\sqrt{G^2+c^{-2}}$. If $n(\cdot,\omega)$ is real analytic on a connected regular belt for each $\omega$, the equality of all meridian derivatives makes $n$ independent of $\omega$ on that belt. Conversely, an angularly independent lapse gives equal readings because the routes have the same $u(s)$.
+
+### Do reflected comparisons also determine continuous clock rates? {#ou-clairaut-reflected-lapse-rigidity}
+
+`ARGUED`. Let the lapse be continuous. Suppose $\tau_1=\tau_2$ at every sufficiently small scale and every rotation, also for the pair obtained by reflecting $u\mapsto-u$ and reversing both routes to travel with increasing $u$. The reflected comparison adds measurements on the other side of the waist. Together they force $n$ to depend only on $u$ on a neighborhood of the waist.
+
+Fix an oriented angular great circle. For a nonzero positive integer $m$, write $g_m(u)$ for the $m$-th angular Fourier coefficient of $G(u,\omega)$ on that circle. Around the split, the route azimuths are $I+d_a(u)$ and $I-d_a(u)$, where $d_a(u)=\int_{-a}^uH_a$ for $-a\le u\le a$ and $d_a(u)=\int_u^{b(a)}H_a$ for $a\le u\le b(a)$. Here $H_a$ is the Clairaut integrand at scale $a$. The two routes agree before $-a$, and their common arclength factor is $\rho_a(u)=ds/du$. The $m$-th Fourier coefficient in the common rotation angle factors by $2i e^{imI}$, leaving
+$$
+\int_{-a}^{b(a)} K(a,u)g_m(u)\,du=0,\qquad
+K(a,u)=\rho_a(u)\sin(m d_a(u)).
+$$
+The reflected pair gives the same equation with $g_m(-u)$ in place of $g_m(u)$. From their sum and difference, for each sign and $q(u)=g_m(u)\pm g_m(-u)$ on the positive side, we obtain
+$$
+\int_0^{a} [K(a,u)\pm K(a,-u)]q(u)\,du+
+\int_a^{b(a)}K(a,u)q(u)\,du=0.
+$$
+
+Use $r=b(a)$ as parameter, with $a=\alpha(r)$. The defining integral for $b(a)$ has positive derivative in $b$ at $(a,b)=(0,0)$ and gives $b'(0)=3$. On a common small interval $0\le r\le R$, the functions $\alpha,\rho_\alpha,H_\alpha$ are smooth and $\alpha(r)\le\kappa r$ for some $\kappa<1$. The two kernels agree at the moving split because $K(a,-a)=0$, and the upper kernel vanishes at $u=r$. Thus the first derivative in $r$ has no boundary terms. On differentiating again, continuity of $q$ suffices because the first derivative has no boundary terms proportional to $q$. The coefficient of $q(r)$ is $m\rho_\alpha(r)H_\alpha(r)>0$. The split contributes a bounded multiple of $q(\alpha(r))$. The two differentiated integral kernels are bounded on their closed domains, giving
+$$
+|q(r)|\le C_m|q(\alpha(r))|+C_m\int_0^r|q(s)|\,ds.
+$$
+At $r=0$, $\alpha'(0)=1/3$. Write $B_0=m\rho_0(0)H_0(0)$. The two partial derivatives of the first kernel at the origin contribute $B_0/3$ apiece, so their signed sum is $2B_0/3$ or $0$. The second kernel has partial derivative $B_0$. After division by the coefficient of $q(r)$, the delay coefficient in the bound therefore tends to $1/9$ or $1/3$, respectively. For each fixed $m$ it is at most $1/2$ for small $r$. On such an interval the supremum of $|q|$ is bounded above by itself times $1/2+C_mr$, so $q$ vanishes near $0$. Once $q$ vanishes on $[0,r_0]$, the delayed term vanishes on $[0,\min(R,r_0/\kappa)]$, and the integral inequality forces vanishing there. Repetition gives $q=0$ on $[0,R]$ for every $m>0$. Each angular great circle then has only the constant Fourier coefficient. Any two angular directions lie on one such circle, so $G$ and $n$ depend only on $u$ throughout the belt.
+
 ## Endpoint-axis and conjugacy measurements in one equal-time comparison
 
 Fix the regular waist point and use the physical chart with meridian coordinate $h\lambda$ and angular coordinate $R\exp_{\omega_0}^{-1}\omega$, where $h=1/\sqrt2$ and $R=h-1/2$. The induced metric is $h^2\,d\lambda^2+(h\cos\lambda-1/2)^2\,d\omega^2$. Write $e_m,e_a,e_z$ for the oriented orthonormal frame. Set $\sigma=(1+x^2)^{-1/2}$, $\kappa=-x\sigma$, $m=\kappa e_m+\sigma e_a$ and $p=\sigma e_m-\kappa e_a$. The scope is two actual right joins and equality of the product of their three consecutive normal overlaps with the endpoint normal overlap. The one-join competitor follows the waist and then a meridian. Both the actual and normal joins of that competitor are orthogonal. Work in a geodesically convex waist neighborhood. Close each path by the common direct geodesic to its start and use the axis in the direction $\mathcal L^{-1}D$, where $D$ is the scaled endpoint and $\mathcal L$ is the waist curvature operator on oriented areas. The eigenvalues of $\mathcal L$ on the meridian and angular axes are $1/R^2$ and $1/(hR)$ respectively.
