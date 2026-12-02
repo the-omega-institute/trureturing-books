@@ -497,6 +497,25 @@ $$
 
 反过来，在均匀圆周测度上取密度 $1\pm\eta\sin(n\theta)$，$0<\eta\le1$。两种制备的总变差为 $2\eta/\pi$。第一只钟的两种输出律相同，而第二只钟相对于反正弦分布的密度为 $1\pm\eta\sin(n\alpha)T_n(x)$，所以输出总变差为 $(2\eta/\pi)|\sin(n\alpha)|$。当 $\alpha/\pi$ 有理，可选 $n$ 使其为零；无理时也有任意接近零的值。两个理想参考因而可以唯一确定相位律，而任意有限精度都可能漏过某个高阶相位差。 [第二章的圆周航向反演](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-three-lap-heading-tomography) · [二次曲面上两投影的唯一性，Gröchenig 与 Jaming](https://arxiv.org/abs/1608.06738)
 
+<a id="ou-fiber-finite-band-clock-design"></a>
+
+**若仪器只要读出前 $N$ 阶相位矩，应把两只参考钟隔开多大角度？** `MODEL` $N\ge1$。使用[两参考角的相位矩](#ou-fiber-two-clock-phase-law)，把两个设置的切比雪夫矩误差各限为 $\delta$。求 $S_n$ 时需除以 $\sin(n\alpha)$。对有限目录，最有利的最小分母为
+
+$$
+\max_\alpha\ \min_{1\le n\le N}|\sin(n\alpha)|
+=\sin\frac{\pi}{N+1},\qquad \alpha_*=\frac{\pi}{N+1}.
+$$
+
+`ARGUED` 在周长 $\pi$ 的圆上放置 $0,\alpha,\ldots,N\alpha$。重合给出零分母，否则至少一对相邻点的间距不超过 $\pi/(N+1)$。两点指标之差不超过 $N$，其正弦绝对值给出上界。取 $\alpha_*$ 时所有点等距，故可达到。两个输入矩的误差在第 $n$ 阶至多放大为 $\delta(1+|\cos(n\alpha)|)/|\sin(n\alpha)|$。这个系数仅取决于 $n\alpha$ 到 $\pi\mathbb Z$ 的角距 $d$，等于 $\cot(d/2)$。所以 $\alpha_*$ 同时最小化最坏阶的系数，值为 $\cot(\pi/[2(N+1)])$。
+
+设第一参考准确，第二参考的实际角度离 $\alpha_*$ 至多 $b$ 弧度。第 $n$ 阶的第二个期望相对标称值最多偏移 $nb$。每个设置用 $m$ 份独立制备，每份读数同时计算所有 $N$ 个值域在 $[-1,1]$ 的切比雪夫量。取 $\delta=\sqrt{2\log(4N/\varepsilon)/m}$，由 Hoeffding 不等式与并集界，以至少 $1-\varepsilon$ 的概率全部 $S_n$ 的误差同时不超过
+
+$$
+\delta\cot\frac{\pi}{2(N+1)}+\frac{Nb}{\sin(\pi/(N+1))}.
+$$
+
+这里优化的是已指定的逐矩反演。所得有理倍 $\pi$ 的夹角足以读取此带宽，恰在阶 $N+1$ 出现第一个零分母。
+
 ### 从一根霍普夫方向读取半径 {#ou-hopf-radius-camera}
 
 两个旋子可以在基球上指向同一点，纤维相位仍有自由。反过来，基球上的两条曲线已经分开时，一架只读坐标的相机会看见多少？`MODEL` 固定仪器的纤维轴，或用已知的右卦把该轴换回标定位置。在基球上把 Cayley 半径为 $R$ 的外半圆写作 $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$，其中 $c=(1-R^2)/(1+R^2)$，$s=\sqrt{1-c^2}$，$-\pi/2\le\phi\le\pi/2$。与同一进度的赤道轨迹 $p_0$ 比较。冻结经典 RH 使实际非平凡零点取 $c=0$；偏离中线的复数用作标定输入。
