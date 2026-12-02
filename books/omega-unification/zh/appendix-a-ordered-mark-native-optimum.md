@@ -477,10 +477,220 @@ $$
 
 这两个有理数由 $abT,baT$ 的实部直接相乘得到，且均在 $[0,1]$ 内。概率不同给出重复 Bell 读数中的可辨信号，有限次实验仍有抽样误差。该模型明确使用沿路标签控制、相干存储和 Bell 制备与读出。
 
-指定门串的整数可整除性也有精确范围。原生双侧门的整数分子除以 $4$，扩充门的整数分子除以 $25$。将第 $j$ 步写成整数线性映射 $N_j/d_j$，对初始整数提升 $Z_0$ 乘 $D=\prod_{j=1}^r d_j$。施行前 $k$ 步后得到 $(D/\prod_{j=1}^kd_j)N_k\cdots N_1Z_0$，因而每一步保持整数。这里保证的是预先指定的词。字面 $\Omega$-FRACTRAN 按有序规则表选择首个可整除项，要使它恰好选择此词仍需守卫构造来禁止更早规则抢先匹配。清分母本身没有提供这个优先选择证明。
+### 任意有限字的固定双侧程序 {#ou-ordered-fixed-fractran}
+
+`MODEL / ARGUED` 清分母之后，能否由一张固定的首个可整除规则表读取有理 TFT 门 $a,b$ 的任意有限二进制字？两条双侧规则就够了。在下面的编码上，每个字母恰好启用一条规则，读完后两条都失败。这也覆盖全部带标记的自由切点族。
+
+对一般预先指定的门串，原生双侧门的整数分子除以 $4$，扩充门的整数分子除以 $25$。将第 $j$ 步写成整数线性映射 $N_j/d_j$，对初始整数提升 $Z_0$ 乘 $D=\prod_{j=1}^r d_j$。施行前 $k$ 步后得到 $(D/\prod_{j=1}^kd_j)N_k\cdots N_1Z_0$，因而每一步保持整数。要由一张固定规则表选择预定字，还须证明其他规则会被拒绝。下文对 $a,b$ 给出这个证明。
+
+令 $\mathcal H_{\mathbb Z}$ 为 Lipschitz 整四元数，$N(q)=q\bar q$。取
+
+$$
+X_A=3+2i,\qquad X_B=3+2j,\qquad N(X_A)=N(X_B)=13,
+$$
+
+并令 $C_A=25a$、$C_B=25b$，于是 $N(C_A)=N(C_B)=625$。使用固定有序程序 $[R_A,R_B]$。对 $s\in\{A,B\}$，规则 $R_s$ 把整状态 $Q$ 送到
+
+$$
+R_s(Q)=\frac{C_sQ\bar X_s}{25\cdot13}
+$$
+
+当且仅当完整分子 $C_sQ\bar X_s$ 的每个坐标都被 $325$ 整除。这个逐坐标测试之前不做约分。
+
+选取满足 $13\nmid N(u)$ 的整种子 $u$，其中包括 $u=1$。对 $W=w_1\cdots w_L$，定义
+
+$$
+P_k=C_{w_k}\cdots C_{w_1},\qquad
+S_k=X_{w_L}\cdots X_{w_{k+1}},\qquad
+Q_k=25^{L-k}P_k uS_k,
+$$
+
+其中 $0\le k\le L$，空积取 $1$。完整编码输入是 $Q_0$。在 $Q_k$ 处下一个应读字母是 $w_{k+1}$。若 $s=w_{k+1}$，则 $S_k=S_{k+1}X_s$，从而
+
+$$
+C_sQ_k\bar X_s
+=25^{L-k}13P_{k+1}uS_{k+1}
+$$
+
+完整分子因此被 $325$ 整除，且 $R_s(Q_k)=Q_{k+1}$。这给出整四元数上的匹配跃迁。
+
+同一状态会拒绝另一条规则。模 $13$ 化并用
+
+$$
+\rho(w+xi+yj+zk)=
+\begin{pmatrix}w+5x&y+5z\\-y+5z&w-5x\end{pmatrix}
+$$
+
+把 $\mathcal H_{\mathbb Z}/13\mathcal H_{\mathbb Z}$ 识别为 $M_2(\mathbb F_{13})$。这里 $i\mapsto\operatorname{diag}(5,-5)$、$j\mapsto\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$、$k=ij$。两个基矩阵的平方均为 $-I$ 且彼此反交换，所以 $\rho$ 保持乘法。四个基像线性独立，且 $\det\rho(q)=N(q)\pmod {13}$。所以 $u$、每个 $C_s$、每个 $P_k$ 和 $25$ 在这个商中都可逆。两个右因子的秩一分解为
+
+$$
+\rho(X_A)=(0,1)^{\mathsf T}(0,6),\qquad
+\rho(X_B)=(3,11)^{\mathsf T}(1,5)
+$$
+
+将所列列向量与行向量记为 $a_s,b_s^{\mathsf T}$。四个行列收缩 $b_s^{\mathsf T}a_t$ 按 $(s,t)=(A,A),(A,B),(B,A),(B,B)$ 排列，在 $\mathbb F_{13}$ 中依次为 $(6,1,5,6)$。因此对 $k<L$，$\rho(S_k)=\lambda a_{w_L}b_{w_{k+1}}^{\mathsf T}$ 且 $\lambda\ne0$，其右核由最右因子决定。非零秩一 $2\times2$ 矩阵的伴随阵像空间就是它的核。模 $13$ 下，乘积 $S_k\operatorname{adj}(X_s)$ 恰在 $\ker X_s=\ker S_k$ 时为零。行向量 $(0,6)$ 与 $(1,5)$ 不成比例，所以两个右核不同。这就给出
+
+$$
+S_k\bar X_s\equiv0\pmod {13}
+\quad\Longleftrightarrow\quad s=w_{k+1}
+$$
+
+在这个表示中 $\bar X_s$ 正是 $X_s$ 的伴随阵。左侧可逆因子和模 $13$ 的单位 $25^{L-k}$ 不会改变这个零检验。因此只有匹配分子的模 $13$ 余数为零，而上面的整数计算又给出了因子 $25$。不匹配规则的坐标不能全被 $325$ 整除，于是保持 $R_A$ 先于 $R_B$ 的优先级就会准确选择下一个字母。
+
+在 $k=L$ 时，$S_L=1$ 且 $Q_L=P_Lu$ 模 $13$ 可逆。因此两个 $C_sQ_L\bar X_s$ 都不为零模 $13$，两条规则都失败。$L=0$ 也包含在内。实际跃迁恰有 $L$ 次，然后精确停机。
+
+停机时有
+
+$$
+\frac{Q_Lu^{-1}}{25^L}=q(w_L)\cdots q(w_1)
+$$
+
+前文的恒等式 $J(q)=k\bar q\bar k$ 可从这个反序乘积恢复 $q(W)$，并保持实部。取 $u=1$ 时，OM29 的观测量正好是
+
+$$
+\chi(W)=\frac{\operatorname{Re}(Q_L)^2}{N(Q_L)}
+$$
+
+已有标记输入 $\widehat U_1,\widehat V_1$ 因而精确给出 OM29 的两个概率，(OM27) 的论证继续分离每个 $n\ge1$ 的标记对。
+
+每个阶段的平方范数为
+
+$$
+N(Q_k)=25^{2(L-k)}625^kN(u)13^{L-k}
+=25^{2L}N(u)13^{L-k}
+$$
+
+所以每次跃迁都把平方范数除以 $13$，同一长度且使用同一种子的字在每条记录中都有相同范数。每个实际状态都不为零模 $13$，故四个坐标的 $13$-进赋值最小值为零。约定 $v_{13}(0)=\infty$，从 $v_{13}(N(Q_k))$ 中减去该最小值的两倍就得到 $L-k$。非零有理缩放 $Q\mapsto tQ$ 分别给这两个赋值加上 $2v_{13}(t)$ 和 $v_{13}(t)$，故这个差是有理射线不变量。实际整数规则仍依赖所选尺度。固定 $u$ 时，由所列范数界可知输入及每个状态的四坐标共占 $O(L+1)$ 比特，运行恰有 $L$ 次跃迁。
+
+此前的[逐字守卫编译与字面 $64$ 门限制](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)保留各自范围。守卫编译覆盖一般有限归一化门串，带标量素数标签的规则表随门串改变。字面原生表则反复选择最初启用的同一门。本节固定的是两条双侧规则，随字长变化的是编码输入。它沿用[《Omega Math》§16.2 的右侧整除模型](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md#sec-om-ch16-omega-fractran-spinor-gate)的逐坐标测试，双侧门约定见[§15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)。[《Omega Math》§14.4 的模 $5$ 非零归纳](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch14-adelic-closure-and-hurwitz-primes.md#thm-ch14-reduced-word-non-scalar)提供了秩一方法，模 $13$ 的具体论证已完整写在上面。该构造的证据级别是 `MODEL / ARGUED`，[§16.1 冻结的标量 FRACTRAN 语义](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md#sec-om-ch16-scalar-fractran)仍针对标量程序。
+
+算术状态携带完整字，未读后缀在右侧，其原始中间取向包含尚未消费的输入。一次跃迁消费一个字母，跃迁数给出算术拍数。输出解码恢复 OM28–OM29 的同一有理门积与标记迹。几何微字母日程、Bell 制备和沿路控制器仍按 OM28–OM29 的模型分别规定。
 
 冻结经典 RH 继续为 (OM24) 的素数相位均值与 Landau 尺度提供独立的算术校准。(OM25)–(OM29) 的确定性酉迹只用有理门乘法和沿路标签，不使用零点抽样。两者在同一实际路径族上保留不同的可观测接口，门控制、存储与读出的物理代价仍由各自模型规定。
 
+
+### 两槽边缘相同的 TFT 三元奇偶读出 {#ou-ordered-tft-parity}
+
+`MODEL / ARGUED` 三个原始槽中，任意两个都可以完全不含奇偶信息，而固定前向积 $XY^{-1}Z$ 的一次有向 $j$ 轴测量精确恢复三符号之积。下面给出三个相连的结论：这一读出可由固定六条双侧整除规则精确实现；八种输入的径向范数日志相同；在明确的素数相位随机制备下，完整调用的最佳有限风险等于一个有偏符号实验，其固定误差调用数为 $\Theta(\log^2 T)$。这里沿用球面探针和精确算术模型，所有坐标均在共同登记的定向标架中比较。
+
+**源槽与有向读出。** 固定潜在奇偶 $t\in\{\pm1\}$，独立抽取公平掩码 $\epsilon_1,\epsilon_2$，再置 $\epsilon_3=t\epsilon_1\epsilon_2$。三个原始标号槽为
+
+$$
+X=\frac{1+\epsilon_1 i}{\sqrt2},\qquad
+Y=\frac{1+\epsilon_2 j}{\sqrt2},\qquad
+Z=\frac{1+\epsilon_3 k}{\sqrt2},\qquad
+\mathcal T=XY^{-1}Z.
+$$
+
+条件于任意 $t$，每个二槽符号对的四种取值各有概率 $1/4$，因为其中任意两个符号唯一决定第三个。因而至多两个原始标号槽的任意子集均匀，且其分布不依赖 $t$。允许事先固定槽，或在一份新鲜三元组上根据已见符号和独立私有随机数，经典自适应选择至多两个不同槽。首个符号公平；条件于其值，任何不同的第二槽符号仍公平。因此整个选择与读出记录也不依赖 $t$。这里允许直接看到所选符号及其旋转器，但完整源输入、未读槽和控制记录隐藏，不能读取编码它们的整数原始状态。
+
+用 $q:v\mapsto qv\bar q$ 作用于单位虚四元数。最右因子先作用，实际时序为 $Z,Y^{-1},X$，于是
+
+$$
+j\ \xrightarrow{\ Z\ }\ -\epsilon_3 i
+\ \xrightarrow{\ Y^{-1}\ }\ -\epsilon_2\epsilon_3 k
+\ \xrightarrow{\ X\ }\ t j,\qquad
+\langle j,\mathcal Tj\overline{\mathcal T}\rangle=t.
+$$
+
+这就是所需的一轴读出。必须保留有向 Hopf 向量的正负：若只报告无向直线 $\mathbb Rj$，两种输出就重合。在单位 $S^2$ 上，这三段短大圆弧各长 $\pi/2$；两个接点的入射与出射切向分别沿不同坐标轴，故各有一个正交转向。相干二能级版本制备 $+j$ 本征态并测量 $j$，输出的两个本征态正交，仍逐次确定性地给出 $t$。
+
+**固定六条整除规则。** 将前一小节的双侧 $\Omega$-FRACTRAN 逐坐标整除约定和模 $13$ 表示直接用于有符号轴字母表 $\mathcal A=\{\pm i,\pm j,\pm k\}$。固定规则表为 $[R_i,R_{-i},R_j,R_{-j},R_k,R_{-k}]$，对每个 $v\in\mathcal A$ 取
+
+$$
+C_v=1+v,\qquad K_v=3+2v,\qquad
+N(C_v)=2,\quad N(K_v)=13,\qquad
+R_v(Q)=\frac{C_vQ\overline{K_v}}{13}.
+$$
+
+完整分子的四个整数坐标全被 $13$ 整除时且仅此时启用 $R_v$，测试前不约分。对任意满足 $v_{r+1}\ne-v_r$ 的有限时序字 $v_1\cdots v_L$，固定种子为 $1$，定义
+
+$$
+P_k=C_{v_k}\cdots C_{v_1},\qquad
+S_k=K_{v_L}\cdots K_{v_{k+1}},\qquad
+Q_k=P_kS_k\quad(0\le k\le L),
+$$
+
+空积为 $1$，完整输入为 $Q_0=S_0$。匹配字母 $v=v_{k+1}$ 时，$S_k=S_{k+1}K_v$，且 $K_v\overline{K_v}=13$，故 $C_vQ_k\overline{K_v}=13P_{k+1}S_{k+1}$，精确得到 $Q_{k+1}$。
+
+还须排除全部错误规则。前述 $\rho$ 把每个 $K_v$ 化为非零秩一矩阵，把每个 $C_v$ 及 $P_k$ 化为可逆矩阵。对有符号坐标轴，$v\cdot w\in\{-1,0,1\}$，而 $K_vK_w$ 的实部为 $9-4v\cdot w$；它模 $13$ 为零当且仅当 $w=-v$，此时完整乘积正好是 $K_vK_{-v}=13$。因此 $K_vK_w\equiv0\pmod {13}$ 当且仅当 $w=-v$。又因 $\operatorname{adj}\rho(K_w)=\rho(K_{-w})$，秩一伴随阵判据说明 $K_v,K_w$ 的右核相同当且仅当 $v=w$。无相邻逆字母保证每个相邻秩一收缩非零，逐项相乘便知每个非空 $S_k$ 都是非零秩一矩阵，右核等于其最右字母 $K_{v_{k+1}}$ 的右核。左侧可逆累积不改变零检验，故
+
+$$
+C_vQ_k\overline{K_v}\equiv0\pmod {13}
+\quad\Longleftrightarrow\quad v=v_{k+1}\qquad(k<L).
+$$
+
+在 $k=L$ 时，$Q_L=P_L$ 模 $13$ 可逆，而每个 $\overline{K_v}$ 非零，所以六条规则全部拒绝。$L=0$ 也如此。程序恰好跃迁 $L$ 次后停机，其归一化输出为 $Q_L/\sqrt{2^L}$。这沿用前一小节已说明来源的秩一方法，并将核分离具体应用到六个有符号轴。
+
+本实验的时序标签为 $(v_1,v_2,v_3)=(\epsilon_3k,-\epsilon_2j,\epsilon_1i)$，相邻轴不同，因而满足上述条件。由范数乘法性 $N(Q_k)=N(P_k)N(S_k)$，终点和共同径向日志为
+
+$$
+\frac{Q_3}{\sqrt8}=\mathcal T,\qquad
+\frac{Q_3j\overline{Q_3}}8=tj,\qquad
+N(Q_k)=2^k13^{3-k},\qquad
+\log N(Q_k)=k\log2+(3-k)\log13.
+$$
+
+八种符号三元组在每个算术拍 $k=0,1,2,3$ 都有同一范数和日志。整数中间态含完整编码的未读后缀；它的原始方向不是只含已读前缀的探针方向。解码后的终点才给出上述有向测量。
+
+**素数校准与最佳有限风险。** 固定素数 $p$、高度 $T$，令 $N(T)>0$ 计数 $0<\xi\le T$ 的正非平凡零点纵坐标，含解析重数。隐藏假设 $h\in\{\pm1\}$ 在所有试验中保持不变。每次独立重抽一个等权纵坐标 $\xi$，规定条件制备
+
+$$
+\Pr(t=+1\mid\xi,h)=\frac{1+h\cos(\xi\log p)}2,
+\qquad \epsilon_1,\epsilon_2\ \text{为独立公平掩码},\qquad
+\epsilon_3=t\epsilon_1\epsilon_2.
+$$
+
+掩码还独立于 $\xi,h,t$。这一 Bernoulli 制备是模型的输入资源；假设改变的是奇偶制备，固定乘积与探针不变。条件于每个隐藏纵坐标及任意假设，二槽源律仍均匀。完整调用隐藏纵坐标、符号标签和控制记录，每次只给出新鲜完整旋转器 $\mathcal T$ 的普通操作，不提供槽间访问。定义原始余弦平均
+
+$$
+c_p(T)=\frac1{N(T)}\sum_{0<\xi\le T}\cos(\xi\log p),\qquad
+\mathbb E[t\mid h]=h c_p(T),\qquad
+m_p(T)=\frac2\pi c_p(T).
+$$
+
+最后一个量是前文一阶谐波圆偏移模型中的符号均值；本制备直接使用原始余弦，故这里的信号是 $c_p$。冻结经典 RH [@thm-ou-ch03-imported-rh] 提供 $\rho=1/2+i\xi$，从而 $p^{\rho-1/2}=e^{i\xi\log p}$。[附录 C.1 的尖截断陆道和](appendix-c.md#尖截断的陆道和)取 $x=p$、$J_T(0)=T$、$\Lambda(p)=\log p$，除以 $\sqrt p\,N(T)$ 再取实部，得到带负号的有限校准
+
+$$
+c_p(T)=-\frac{T}{2\pi N(T)}\frac{\log p}{\sqrt p}
++O_p\!\left(\frac{\log^2(3T)}{N(T)}\right),\qquad
+|c_p(T)|\sim\frac{\log p}{\sqrt p\log T}.
+$$
+
+渐近式使用同一[零点计数归一化](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)，其中 $N(T)\sim T\log T/(2\pi)$；固定 $p$ 时余项相对主项趋零。RH 在这里提供临界线相位，所引解析估计提供平均的尺度；随机制备及其访问合同另作了明确规定。
+
+任意至多二槽的源观测在两假设下完全同律，包括跨新鲜三元组的经典自适应策略。对完整调用，给定 $t$ 后，重新抽两个公平掩码就可重建完整带根旋转器的条件律，且这一步不依赖 $h$。因此一枚均值为 $h c_p(T)$ 的奇偶位能模拟任意输入和辅助系统上的完整普通调用。反向则由 $j$ 探针一次提取该位。逐次替换至多 $n$ 次新鲜完整调用，并用未用的位补满预算，证明含任意辅助系统、已知中间操作和自适应策略的最佳等先验风险，精确等于 $n$ 枚独立奇偶位的风险。
+
+写 $\mu=|c_p(T)|$，当 $c_p(T)\ne0$ 时按其已知符号重标记输出，令 $b=(1+\mu)/2$、$a=(1-\mu)/2$。两假设的正号概率依次为 $b,a$。对 $0<\mu<1$，二项似然给出
+
+$$
+R_n^*=\frac12\sum_{r=0}^n\binom nr
+\min\{b^ra^{n-r},a^rb^{n-r}\},\qquad R_0^*=\frac12.
+$$
+
+单个位的亲和度为 $A=2\sqrt{ab}=\sqrt{1-\mu^2}$，$n$ 位为 $A^n$。为写全所需界，对两种乘积概率质量函数 $P,Q$，有 $\sum\min(P,Q)\le\sum\sqrt{PQ}=A^n$，且 Cauchy–Schwarz 给出
+
+$$
+\begin{aligned}
+\operatorname{TV}(P,Q)
+&=\frac12\sum|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)\\
+&\le\frac12\sqrt{(2-2A^n)(2+2A^n)}
+=\sqrt{1-A^{2n}},\\
+\frac{1-\sqrt{1-(1-\mu^2)^n}}2
+&\le R_n^*\le\frac12(1-\mu^2)^{n/2}.
+\end{aligned}
+$$
+
+所以对固定 $0<\delta<1/2$，风险不超过 $\delta$ 的必要预算与充分预算分别为
+
+$$
+n\ge\frac{\log(1/[4\delta(1-\delta)])}{-\log(1-\mu^2)},\qquad
+n\ge\frac{2\log(1/(2\delta))}{-\log(1-\mu^2)}.
+$$
+
+充分预算向上取整。因 $-\log(1-\mu^2)\sim\mu^2$，最少调用数为 $\Theta(\mu^{-2})=\Theta(\log^2 T)$，后一个等号针对固定素数和 $T\to\infty$。有限高度必须使用实际 $c_p(T)$：$\mu=0$ 时任意预算风险均为 $1/2$；$\mu=1$ 时一次调用完美；零调用始终风险 $1/2$。当 $0<\mu<1$ 时有限预算不可能零误差，因为两种位串律都有全支撑；目标误差至少 $1/2$ 则无需调用。
+
+前文 (OM9)–(OM14) 的独立槽实验以及[第 15.5 节的独立 TFT 三槽三阶偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)仍适用于各自的独立制备接口。这里的联合制备把相位偏置放入三符号奇偶相关，同时保持全部二槽边缘均匀；直接证明的乘积读出和条件模拟器给出其有限风险。模拟与提取正是 [Wilde–Berta–Hirche–Kaur 第 VII.2 节式 (239)–(240) 与定义 36](https://arxiv.org/html/1808.01498#S7.SS2)所述的环境参数化与可提取环境结构：本例的经典环境就是奇偶位，$j$ 探针提取它。具体三元乘积与六规则编码的证明已在本节给出。六条规则使用带符号轴旋转器和含未读字的输入编码；球面探针、共同标架、精确制备、隐藏控制及每次完整调用都是本模型的资源。这一构造的证据等级为 `MODEL / ARGUED`。
 
 ### 忘掉切点的标记律何时首次不同
 

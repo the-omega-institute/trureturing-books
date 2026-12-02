@@ -115,6 +115,21 @@ $$
 
 测量的仍是面积与 $r^2\sqrt{M-1}$ 同阶的角向三角形。若曲率密度的 Lipschitz 常数为 $L$，读数差的误差至多为 $\delta$，在离腰的 $\delta\lesssim L(M-1)^{7/2}$ 和腰部的 $\delta\lesssim L(M-1)^2$ 范围内，可选用平衡半径并保持一次读数误差为 $O(L^{2/3}(\delta/\sqrt{M-1})^{1/3})$。[充分跨度与漂移](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351037063) · [跨度必要性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351119775)
 
+### 跨度受限时，一次环流读数的精度如何变化？ {#ou-induced-geodesic-angular-noise-regimes}
+
+`ARGUED` 令 $\epsilon=M-1$。在上述实际测地线等腰三角形族内，可用半径尺度 $R$ 在离腰起点为 $\epsilon$，从腰部出发为 $\sqrt\epsilon$。固定半径 $r$ 时，角向投影与恒角速度构造相同，因此两种不可辨识曲率给出的下界仍分别为 $Lr$ 和 $\min(L,\delta/[r^2\sqrt\epsilon])$ 的常数倍。这里 $L$ 是球面曲率密度的 Lipschitz 上限，$\delta$ 是一次读数差的误差上限。[固定角向三角形的两个误差下界](appendix-a-meridian-clock-tomography.md#ou-forward-clock-angular-join-noise-lower)
+
+在该族内预先选定一个半径并读数一次，最坏点值误差的量级为
+
+$$
+\min\!\left\{L,\max\!\left[
+L^{2/3}\left(\frac{\delta}{\sqrt\epsilon}\right)^{1/3},
+\frac{\delta}{R^2\sqrt\epsilon}
+\right]\right\}.
+$$
+
+若平衡半径 $(\delta/[L\sqrt\epsilon])^{1/3}$ 处于可用尺度，取它并按面积归一。若它超过可用尺度，可取半径同阶于 $R$，此时噪声项主导，尺度以内任何更小的半径都受同一噪声下界限制。达到饱和区时，球面零平均和 Lipschitz 上限给出 $|k(P)|\le\pi L$，零估计即可达到该量级。离腰的两个噪声分界为 $L\epsilon^{7/2}$ 和 $L\epsilon^{5/2}$。腰部的分界为 $L\epsilon^2$ 和 $L\epsilon^{3/2}$。[可用跨度与单次读数精度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351354220)
+
 ### 同一到达读数下的沿途时钟速率 {#ou-induced-geodesic-endpoint-rate}
 
 `MODEL / ARGUED` 在上一节的实际测地线构造中，记三角路线与对照路线的角速大小为 $m_\triangle(x)$、$m_{\rm ref}(x)$。缩小三角形时，两者分别一致趋于 $s_0>1$ 和 $1$，所以足够短的构造在同一 $x$ 上有 $m_\triangle>m_{\rm ref}$。两路的因果坐标 $U=(1+\sqrt2\sin(\sqrt2u))/2$ 有同一端点增量 $\int dU=U(u(x_0+D))-U(u(x_0))$，但每单位实际弧长的速率为
