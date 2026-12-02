@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "856829aa1fd7065ff79300b7768a5ad7afc00f4f",
-  "pinned_at": "2026-12-02T14:34:12Z",
+  "commit": "3fde6c617adadbaa35e53da626200a9a078273b0",
+  "pinned_at": "2026-12-02T16:10:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1107,7 +1107,7 @@
       "name": "D5.S3.Analytic.Isolation.RiemannZetaPositiveRealSign.riemannZeta_ofReal_sign",
       "kind": "theorem",
       "statement_id": "sha256:d37a665217c227d52d110dabd4ee2c52f954ec7a8a64bbacb6783b6baca5f2aa",
-      "line": 435,
+      "line": 443,
       "signature": "theorem riemannZeta_ofReal_sign {x : ℝ} (hx : 0 < x) (hx1 : x ≠ 1) : (riemannZeta (x : ℂ)).im = 0 ∧ ((x < 1 ∧ (riemannZeta (x : ℂ)).re < 0) ∨ (1 < x ∧ 0 < (riemannZeta (x : ℂ)).re))"
     },
     "D5/S3/Analytic/Laplace/CriticalGammaWindow.critical_window_off_mass": {
@@ -1488,27 +1488,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.anchored_samples_identify",
       "kind": "theorem",
-      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "statement_id": "sha256:9798a5301ece8825814006dd8f5f005d024c5b862a549469f610478e495fef2b",
       "line": 230,
-      "signature": "theorem anchored_samples_identify {M : ℕ} (hM : 0 < M) {w v : Fin M → ℝ} {S : Finset ℝ} (hS : ↑S ⊆ Ioc (0 : ℝ) 1) (hcard : S.card = M - 1) (h0 : multiplicityCoefficient (finiteMultiplicityWeights w) 0 = multiplicityCoefficient (finiteMultiplicityWeights v) 0) (heq : ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k) : w = v",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem anchored_samples_identify {M : ℕ} (hM : 0 < M) {w v : Fin M → ℝ} {S : Finset ℝ} (hS : ↑S ⊆ Ioc (0 : ℝ) 1) (hcard : S.card = M - 1) (h0 : multiplicityCoefficient (finiteMultiplicityWeights w) 0 = multiplicityCoefficient (finiteMultiplicityWeights v) 0) (heq : ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k) : w = v"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.fewer_samples_collision",
       "kind": "theorem",
-      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "statement_id": "sha256:9798a5301ece8825814006dd8f5f005d024c5b862a549469f610478e495fef2b",
       "line": 308,
-      "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
@@ -1527,14 +1517,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityAbelComposition.profile_integral_abel_composition",
       "kind": "theorem",
-      "statement_id": "sha256:5bbe67fb2afda4532ed899bf52ae6cdf54c1d406180534831dbee08fa3acad24",
+      "statement_id": "sha256:2fa7457126b2c58e83b9e0eff3cdac2c91f393f290276c00de42dd3653495b26",
       "line": 413,
-      "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion",
@@ -1543,6 +1528,45 @@
       "statement_id": "sha256:99093bcc88cd7adc271b4ef71e0372477c395483359029a51ead61f42bc540cb",
       "line": 254,
       "signature": "theorem weights_eq_of_coefficient_eq {w v : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (hv : ∀ n, 0 ≤ v n) (hsw : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) (hsv : Summable (fun n : ℕ => (n + 1 : ℝ) * v n)) (heq : EqOn (multiplicityCoefficient w) (multiplicityCoefficient v) (Icc 0 1)) : w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
+      "kind": "theorem",
+      "statement_id": "sha256:8b31d8508bb4d8e80639045bf3bac90fe42f08b62dc1236d4fb9a608e5c944f6",
+      "line": 817,
+      "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one",
+      "kind": "theorem",
+      "statement_id": "sha256:8b31d8508bb4d8e80639045bf3bac90fe42f08b62dc1236d4fb9a608e5c944f6",
+      "line": 786,
+      "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_injective_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_injective_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8b31d8508bb4d8e80639045bf3bac90fe42f08b62dc1236d4fb9a608e5c944f6",
+      "line": 758,
+      "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3632,6 +3656,162 @@
       "statement_id": "sha256:d8aa36b335e7b9cd5d7262269ca9d3ebeb2e6219c5d7ad883e5f261d14d59868",
       "line": 50,
       "signature": "theorem kll_chordal_dim_two_tight {ε : ℝ} (hε : 0 < ε) : Module.finrank ℝ pathHexagon = 2 ∧ ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (g : Fin n → Fin n → pathHexagon), G.IsChordal ∧ (∀ i j, g j i = -g i j) ∧ (∀ i j k, G.Adj i j → G.Adj j k → G.Adj i k → ‖g i j + g j k + g k i‖ ≤ 1) ∧ ∀ u : Fin n → pathHexagon, ∃ x y, G.Adj x y ∧ (4 / 3 : ℝ) - ε < ‖g x y + u x - u y‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_eight": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_eight",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 92,
+      "signature": "theorem chordal_reconstruction_eight (hG : G.IsChordal) (g : V → V → CoordinateSpace 1 8) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 8, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_even": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_even",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 116,
+      "signature": "theorem chordal_reconstruction_even (hG : G.IsChordal) {h : ℕ} {κ : ℝ} (hh : 7 ≤ h) (hodd : Odd h) (hκ : κ = 1 / 10 ∨ 13 ≤ h ∧ κ = 1 / 4) (g : V → V → CoordinateSpace 1 (2 * h)) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 (2 * h), ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ evenJungCap h κ / (1 - evenJungCap h κ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_nine": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_nine",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 100,
+      "signature": "theorem chordal_reconstruction_nine (hG : G.IsChordal) (g : V → V → CoordinateSpace 1 9) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 9, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_ten": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_ten",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 108,
+      "signature": "theorem chordal_reconstruction_ten (hG : G.IsChordal) (g : V → V → CoordinateSpace 1 10) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 10, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 25 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_eight_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.finiteJungBound_eight_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 41,
+      "signature": "theorem finiteJungBound_eight_iff (r : ℝ) : FiniteJungBound 8 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_nine_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.finiteJungBound_nine_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 47,
+      "signature": "theorem finiteJungBound_nine_iff (r : ℝ) : FiniteJungBound 9 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_ten_interval": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.finiteJungBound_ten_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 62,
+      "signature": "theorem finiteJungBound_ten_interval : FiniteJungBound 10 (25 / 28) ∧ (∀ r, FiniteJungBound 10 r → 7 / 8 ≤ r) ∧ (25 / 28 : ℝ) < 17 / 19",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_eight_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_eight_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 53,
+      "signature": "theorem jungBound_eight_iff (r : ℝ) : JungBound 8 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_even": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_even",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 75,
+      "signature": "theorem jungBound_even {h : ℕ} (hh : 7 ≤ h) (hodd : Odd h) : JungBound (2 * h) (evenJungCap h (1 / 10))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_even_sharp": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_even_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 80,
+      "signature": "theorem jungBound_even_sharp {h : ℕ} (hh : 13 ≤ h) (hodd : Odd h) : JungBound (2 * h) (evenJungCap h (1 / 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_nine_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_nine_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 57,
+      "signature": "theorem jungBound_nine_iff (r : ℝ) : JungBound 9 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_ten": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_ten",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 68,
+      "signature": "theorem jungBound_ten : JungBound 10 (25 / 28) ∧ (∀ r, JungBound 10 r → 7 / 8 ≤ r) ∧ (25 / 28 : ℝ) < 17 / 19",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
