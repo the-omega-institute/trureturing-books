@@ -209,6 +209,14 @@ Put $a=2d/(d+1)$ and $K=3-2/d$. The $\ell_1$ lower bound for sign averages gives
 
 For $23\le d\le24$, we have $2a\le96/25<A_{23}\le A_d$. For $d\ge25$, we have $2a<4\le A_{25}\le A_d$. The numerical comparisons follow from the binomial formula. Monotonicity of $A_d$ follows because adding an independent sign cannot decrease the absolute mean. Also $K<3$ and $d+1\ge24$ give $4a<d/K$. Both endpoint comparisons are strict, and the nonnegative interpolation exponents $2-p$ and $p-1$ sum to $1$. Hence $L^p>(2a)^{2-p}(4a)^{p-1}=2^p a$, so $L>C_{d,p}$.
 
+::: {.remark #rem-appe-euclidean-endpoint-projection-gap title="A Low-Dimensional Projection Gap from the Euclidean Endpoint"}
+In dimension $d=9$, the hull argument gives the Euclidean reconstruction bound $C_{9,2}=6/\sqrt5$. For the same problem, [@thm-appe-hilbert-global-sub-jung] gives $R=241361/100000$. The absolute projection constant lies between them, with $R<315/128<C_{9,2}$. Its exact value follows from Rutovitz's formula for real Euclidean space (literature result, not formalized in this book). Writing $H_d=\lambda(\ell_2^d)$, the formula gives $H_d=d\,\Gamma(d/2)/(\sqrt\pi\,\Gamma((d+1)/2))$. [Rutovitz, 1965](https://doi.org/10.1112/jlms/s1-40.1.241) · [Defant et al., Eq. (5)](https://arxiv.org/abs/2405.12123)
+
+**Hand derivation.** For $1\le p\le2$ put $D=d^{1/p-1/2}$. Since $\|x\|_2\le\|x\|_p\le D\|x\|_2$, every triangle defect of $\ell_p^d$ norm at most $1$ also has Euclidean norm at most $1$. Take the potential provided by the Hilbert bound and measure its edge residuals in $\ell_p^d$. This gives a reconstruction bound of $DR$. In the other direction, $\lambda(\ell_p^d)\ge H_d/D$. To see this, let $J_2,J_p$ be the embeddings in the respective canonical $\ell_\infty$ spaces. Extend the maps $J_2x\mapsto J_px$ and $J_px\mapsto J_2x$ coordinatewise by Hahn–Banach to operators $A,B$ of norms at most $D,1$, respectively. Given any projection $P$ onto $J_p(\ell_p^d)$, the operator $BPA$ maps into $J_2(\ell_2^d)$ and fixes that subspace. Thus $H_d\le D\|P\|$, and taking the infimum gives the claimed estimate.
+
+Consequently, whenever $d^{2/p-1}R<H_d$, this potential has a residual bound strictly below $\lambda(\ell_p^d)$. The formula gives $H_9=315/128$, $H_{10}=512/(63\pi)$, and $H_{d+2}/H_d=(d+2)/(d+1)$. Both initial values exceed $R$. Hence in each dimension $d\ge9$ there is a projection gap at $p=2$ and throughout the left neighborhood specified by the strict inequality.
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $5\le d\le22$ and $1\le p\le2$, which sharper reconstruction bounds can establish a strict projection gap at parameters where $C_{d,p}$ does not suffice? The uniform comparison in this section covers $d\ge23$.
+For $5\le d\le22$ and $1\le p\le2$, which sharper reconstruction bounds can establish a strict gap at parameters still uncovered by the hull bounds and the Euclidean comparison above?
 :::
