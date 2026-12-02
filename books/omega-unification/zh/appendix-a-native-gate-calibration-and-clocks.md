@@ -321,32 +321,9 @@ $$
 
 ### 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
 
-`ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
+[单侧闭合误差的推导](appendix-g-closed-gate-errors.md#ou-closed-error-exact-holonomy).
 
-$$
-L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
-$$
-
-按弧长重参数化后，最短角长等价于最小能量 $\frac12\int_0^1|u|^2\,dt$。能量有界时，可取控制弱收敛、旋转一致收敛的子列，其积分方程和端点约束都传到极限。末端旋转非恒等时，联合约束 $\int u=0$ 与 $R(1)$ 的端点微分满秩。否则非零端点乘子会给出形如 $R(t)R(1)^{-1}b$ 的常向量，使 $u(t)$ 限在其固定轴。一阶积分为零便迫使 $R(1)=I$。
-
-能量乘子条件因此给出 $u=p+R(t)w$，其中 $p,w$ 为常向量。求导得 $u'=p\times u$。非平凡闭合控制垂直于 $p$ 并完整转过 $k$ 圈，$|p|=2\pi k$ 且 $k\ge1$。此时
-
-$$
-R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
-$$
-
-末端旋转的展开角为 $\sqrt{L^2+4\pi^2k^2}$。要取得主角 $\phi$，大于 $2\pi k$ 的最小展开角是 $2\pi k+\phi$。对 $k$ 取最小得上式，一圈控制达到等号。用共同共轭可指定末端轴。这个界适用于任意分段常值门误差控制，小预算时最大转角的 $L^2$ 首项系数为 $1/(4\pi)$。
-
-带符号旋子的方程 $Q'=uQ/2$ 有相同的满秩论证与旋转极值，而末端公式为 $Q(1)=(-1)^k\exp((u(0)-p)/2)$。若用 $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$ 表示带符号转角，最短角长为 $\sqrt{\psi(4\pi+\psi)}$。特别地，$Q(1)=-1$ 首次能在 $L=2\pi\sqrt3$ 达到。两种符号在任意轴上的 Hopf 读数相同，带符号旋子比较仍能区分。[原生门误差模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
-
-对 $m\ge3$ 个等长扰动组成的正多边形，令总角长为 $L$，$A=\exp(p/(2m))$、$B=\exp(u(0)/(2m))$，其中 $|p|=2\pi$。带符号乘积化为 $A^m(A^{-1}B)^m$。两轴垂直给出 $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$。固定 $L$，写 $S=\sqrt{4\pi^2+L^2}$。扣除一整圈后的展开角为
-
-$$
-2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
-=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
-$$
-
-带符号与射影主角各取相应分支。修正项刻画这族正多边形的收敛速度。[独立核对与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+[双侧闭合误差的推导](appendix-g-closed-gate-errors.md#ou-bilateral-closed-error-length).
 
 ### 相对拼接误差下的细分标定 {#ou-clock-relative-subdivision}
 
@@ -813,7 +790,7 @@ $$
 
 ### 原生弧读数的高度精度界 {#ou-native-arc-height-resolution}
 
-`MODEL` 在经典 RH 条件下取正零点纵坐标 $\gamma$。采用 Cayley 复数对 $(a,b)\propto(\rho,\rho-1)$ 的单位四元数约定 $q=a-jb$，令 $t=1/(2\gamma)$，制备带符号旋子 $p_t=(t,1,t,1)/\sqrt{2(1+t^2)}$。选择一个原生地址，比较门输出之间的带符号短弧。弧钟读取正重叠。物理应用需要同时实现带符号制备、门与时钟。
+`MODEL` 取黎曼 $\zeta$ 函数的一个非平凡零点，其纵坐标 $\gamma>0$。冻结的经典 RH 定理给出 $\rho=1/2+i\gamma$。采用 Cayley 复数对 $(a,b)\propto(\rho,\rho-1)$ 的单位四元数约定 $q=a-jb$，令 $t=1/(2\gamma)$，制备带符号旋子 $p_t=(t,1,t,1)/\sqrt{2(1+t^2)}$。选择一个原生地址，比较门输出之间的带符号短弧。弧钟读取正重叠。物理应用需要同时实现带符号制备、门与时钟。[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 `ARGUED` 地址 $110,42$ 在 $p_t$ 上给出 $q_\pm=A(t\pm i)/\sqrt{1+t^2}$，其中 $A=(i+k)/\sqrt2$。带符号端点弦长是 $2/\sqrt{1+t^2}$。两端点有相同的 $i$ 轴霍普夫值，与起点的正重叠同为 $t/(1+t^2)$。两条短弧采用共同插值系数 $a,b\ge0$，归一化点 $ap_t+bq_\pm$ 的霍普夫弦差为
 
@@ -833,7 +810,7 @@ $$
 
 加倍 Hurwitz 乘法给出 $144$ 个带符号轨道点。固定中点有 $66$ 个不同的正重叠移动邻端，共 $2145$ 对。对 $0<t\le1/28$ 用最低次非零项验证整数多项式，得到 $|F|\ge4t^4$，单位切向余弦的绝对值至少为 $t^4/(1+t^2+t^4)$。若 $Q\cdot R>0$，直弧与两段弧的对数钟时差至少为 $-K\log(1-t^4)$。此轨道上的各个非退化转角均无法进行精确直角替换，连续检验一次或两次均如此。
 
-邻端地址 $2,110$ 给出 $B_Q=B_R=2t$ 和 $Q\cdot R=2t^2$，达到重叠和切向余弦界。邻端地址 $11,105$ 给出 $B_Q=B_R=2$ 和 $Q\cdot R=2-2t^2$，达到重叠和对数钟差界。上述结论使用记录顶点之间的短弧。在经典 RH 条件下以零点为输入时，制备还须实现指定的带符号提升。[整数多项式枚举与精确界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+邻端地址 $2,110$ 给出 $B_Q=B_R=2t$ 和 $Q\cdot R=2t^2$，达到重叠和切向余弦界。邻端地址 $11,105$ 给出 $B_Q=B_R=2$ 和 $Q\cdot R=2-2t^2$，达到重叠和对数钟差界。上述结论使用记录顶点之间的短弧。当输入取自黎曼 $\zeta$ 函数的零点时，制备须实现指定的带符号提升。[整数多项式枚举与精确界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
 `ARGUED` 长度小于 $\pi/4$ 的短弧被限制在同一个 $t=0$ 顶点上方的六点簇内。$t=0$ 的不同顶点至少相隔 $\pi/3$，每个顶点移动 $\arctan t$。在 $A=(i+k)/\sqrt2$ 处，固定 $A$ 的 Hurwitz 对给出六点 $A(1+tv)/\sqrt{1+t^2}$，其中 $v=\pm i,\pm j,\pm k$。横向腿与对向腿的正对数钟时分别为 $T_s=K\log(1+t^2)$ 与 $T_r=K\log[(1+t^2)/(1-t^2)]$，且 $T_r-2T_s=-K\log(1-t^4)$。此六点簇的最小单位切向余弦绝对值为 $t^2/(2+t^2)$，由两个相反的横向邻端达到。两条各少于 $t^{-2}-1$ 段正长度弧的路径若钟时精确相同，则两种腿的数量分别相同。钟时差是 $T_s$ 和 $T_r-2T_s$ 的整数线性组合，而后一项在此门数上限内的绝对值严格小于 $T_s$。
 

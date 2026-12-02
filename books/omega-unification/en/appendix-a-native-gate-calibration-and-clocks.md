@@ -321,32 +321,9 @@ For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The wo
 
 ### The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
-`ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
+[Single-side derivation](appendix-g-closed-gate-errors.md#ou-closed-error-exact-holonomy).
 
-$$
-L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
-$$
-
-Reparameterize by arc length so that minimizing $L$ is equivalent to minimizing the energy $\frac12\int_0^1|u|^2\,dt$. A bounded-energy sequence has weakly convergent controls and uniformly convergent rotations along a subsequence. Its integral equation and endpoint constraints pass to the limit. For a nonidentity terminal rotation, the derivatives of the joint constraints $\int u=0$ and $R(1)$ are onto. Otherwise a nonzero endpoint multiplier would give a constant vector of the form $R(t)R(1)^{-1}b$. Then $u(t)$ lies on its fixed axis and the zero integral forces $R(1)=I$.
-
-The energy multiplier therefore has the form $u=p+R(t)w$ for constant $p,w$. Differentiating gives $u'=p\times u$. A nontrivial closed control must lie perpendicular to $p$ and complete $k$ revolutions, with $|p|=2\pi k$ and $k\ge1$. In this case
-
-$$
-R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
-$$
-
-Its terminal rotation has unfolded angle $\sqrt{L^2+4\pi^2k^2}$. To have principal angle $\phi$, the smallest unfolded angle exceeding $2\pi k$ is $2\pi k+\phi$. Minimizing over $k$ gives the bound and a one-revolution control attains it. Conjugating the solution sets the prescribed axis. This argument also bounds every piecewise constant gate-error control. The small-budget maximum angle has leading coefficient $1/(4\pi)$ in $L^2$.
-
-The signed spinor equation $Q'=uQ/2$ has the same constraint derivative argument and rotating minimizers, now with $Q(1)=(-1)^k\exp((u(0)-p)/2)$. For signed angle $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$, the minimum length is $\sqrt{\psi(4\pi+\psi)}$. In particular, $Q(1)=-1$ first becomes possible at $L=2\pi\sqrt3$. The two signs yield identical Hopf readings on every axis, while the signed spinor comparison distinguishes them. [The native gate error model](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
-
-For a regular polygon of $m\ge3$ equal perturbations and total length $L$, put $A=\exp(p/(2m))$ and $B=\exp(u(0)/(2m))$, where $|p|=2\pi$. The signed product telescopes to $A^m(A^{-1}B)^m$. Perpendicular axes give $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$. At fixed $L$, write $S=\sqrt{4\pi^2+L^2}$. The unfolded angle, measured from the full turn, is
-
-$$
-2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
-=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
-$$
-
-The signed and projective principal angles use their respective branches. The correction describes the convergence of this polygon family. [Independent review and quaternion replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+[Bilateral derivation](appendix-g-closed-gate-errors.md#ou-bilateral-closed-error-length).
 
 ### Relative composition error between subdivision scales {#ou-clock-relative-subdivision}
 
@@ -813,7 +790,7 @@ There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose tha
 
 ### Height-dependent resolution of a native arc {#ou-native-arc-height-resolution}
 
-`MODEL` Take a positive zero ordinate $\gamma$ under classical RH. In the unit quaternion convention $q=a-jb$ for the Cayley pair $(a,b)\propto(\rho,\rho-1)$, put $t=1/(2\gamma)$ and prepare the signed spinor $p_t=(t,1,t,1)/\sqrt{2(1+t^2)}$. Choose a native address and compare signed shortest arcs between successive outputs. The arc clock measures their positive overlap. Physical use requires the signed preparation, gate and clock to be realized together.
+`MODEL` Take a nontrivial zero of the Riemann zeta function with ordinate $\gamma>0$. The frozen classical RH theorem gives $\rho=1/2+i\gamma$. In the unit quaternion convention $q=a-jb$ for the Cayley pair $(a,b)\propto(\rho,\rho-1)$, put $t=1/(2\gamma)$ and prepare the signed spinor $p_t=(t,1,t,1)/\sqrt{2(1+t^2)}$. Choose a native address and compare signed shortest arcs between successive outputs. The arc clock measures their positive overlap. Physical use requires the signed preparation, gate and clock to be realized together. [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 `ARGUED` On $p_t$ the addresses $110,42$ yield $q_\pm=A(t\pm i)/\sqrt{1+t^2}$ with $A=(i+k)/\sqrt2$. The signed endpoint chord is $2/\sqrt{1+t^2}$. Both endpoints have the same $i$-axis Hopf value and the same positive overlap $t/(1+t^2)$ with the seed. For common coefficients $a,b\ge0$ along the short arcs, the Hopf chord between their normalized points $ap_t+bq_\pm$ is
 
@@ -833,7 +810,7 @@ Its maximum is $2t/(1+t+t^2)$ at $a=b$. For any equally clocked endpoints $q,q'$
 
 The doubled Hurwitz multiplication gives $144$ signed orbit points. At the fixed middle there are $66$ positive-overlap moving neighbors, with $2145$ unordered pairs. Checking the integer polynomials by their first nonzero term on $0<t\le1/28$ gives $|F|\ge4t^4$. The unit-tangent cosine has absolute value at least $t^4/(1+t^2+t^4)$. If $Q\cdot R>0$, the discrepancy between the direct log time and the two-arc total is at least $-K\log(1-t^4)$. Consequently every nonzero two-leg corner in this orbit falls outside exact right replacement. These conclusions include one or two consecutive right-corner tests.
 
-The neighbors $2,110$ attain the overlap and tangent bounds with $B_Q=B_R=2t$ and $Q\cdot R=2t^2$. The neighbors $11,105$ attain the overlap and log-time bounds with $B_Q=B_R=2$ and $Q\cdot R=2-2t^2$. The bound and examples concern the measured shortest arcs. A zero spectrum supplies the prescribed input when the signed lift is realized under classical RH. [Polynomial enumeration and exact bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+The neighbors $2,110$ attain the overlap and tangent bounds with $B_Q=B_R=2t$ and $Q\cdot R=2t^2$. The neighbors $11,105$ attain the overlap and log-time bounds with $B_Q=B_R=2$ and $Q\cdot R=2-2t^2$. The bound and examples concern the measured shortest arcs. When the input comes from a Riemann zeta zero, the preparation must realize the prescribed signed lift. [Polynomial enumeration and exact bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
 `ARGUED` Short arcs of length below $\pi/4$ stay within the six vertices over the same $t=0$ point. Distinct points at $t=0$ are separated by at least $\pi/3$, and each vertex moves by $\arctan t$. At $A=(i+k)/\sqrt2$, the stabilizing Hurwitz pairs give the six points $A(1+tv)/\sqrt{1+t^2}$ for $v=\pm i,\pm j,\pm k$. Their positive leg times are $T_s=K\log(1+t^2)$ for transverse directions and $T_r=K\log[(1+t^2)/(1-t^2)]$ for opposite directions. Thus $T_r-2T_s=-K\log(1-t^4)$. In this short-arc cluster the minimum unit-tangent cosine magnitude is $t^2/(2+t^2)$, attained by two opposite transverse neighbors. Comparing two paths with fewer than $t^{-2}-1$ nonzero arcs each, exact equality of total times forces the same number of each leg type. The difference is an integer multiple of $T_s$ plus an integer multiple of $T_r-2T_s$, and the latter contribution is strictly smaller than $T_s$ in magnitude.
 

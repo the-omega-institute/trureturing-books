@@ -394,6 +394,35 @@ Join two full labels when they can share a report. All labels compatible with a 
 
 For $\eta\ge\eta_1$ and $\varepsilon<\varepsilon_1$, the eight components are the exact midpoints. The trial count for $75\%$ success under each order still satisfies $\lambda_H^2 n_{75}\to 0.337457117\ldots$. For $\varepsilon_1\le\varepsilon<\varepsilon_2$, the two components are the parity classes. The positive-parity probability gap is $S(H)=\sum_g B_g(H)$ from above. Along windows with $S(H)\neq 0$, we have $n_{75}S(H)^2\to(\Phi^{-1}(3/4))^2$. When $S(H)=0$, the component laws agree and no trial count achieves $75\%$ success under both orders uniformly over instruments. The frozen theorem establishing classical RH [@thm-ou-ch03-imported-rh] places every nontrivial zeta zero on the line of real part $1/2$. The [sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives the preparation remainder $R_H=o(\lambda_H)$. [Spanning tree construction and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338387957)
 
+#### When the midpoint instrument cannot read the endpoint {#ou-native-midpoint-shared-law}
+
+The exact minimum above allows the instrument to use the pair $(g,L)$, where $L$ is the nominal midpoint line, when it generates the noisy line $Y$. A midpoint instrument that reports before the endpoint is available has a different constraint. Its conditional law of $Y$ given $(g,L)$ is a function of $L$ alone and is common to both orders. In both experiments the decoder reads $(g,Y)$. The second constraint describes an instrument with no additional per-trial inputs correlated with $g$.
+
+Keep $\varepsilon_1\le\varepsilon<\varepsilon_2$. Coarsen $Y$ to a compatible edge, using a fixed ordering to resolve singleton reports. This coarsening uses $Y$ alone, so it respects the shared law and decreases information by conditional Jensen. Conversely, any vertex-to-edge allocation is realized by using an admissible common report for each edge. The two parities are disjoint in the report space.
+
+For a fixed midpoint parity, all four words have the same eight compatible endpoints. The identity and the coordinate half turns form a normal subgroup of the projective tetrahedral rotation group. The four midpoint rotors are one coset of this subgroup. The eight right words fill the two cosets that contain third turns. Multiplication of a fixed midpoint rotor by their inverses therefore gives the same two endpoint cosets throughout its parity. For each nominal line $i$ let $x_i\in\mathbb R^8$ have as coordinates the contrasts $D$ at its eight endpoints. The joint baseline mass of each compatible endpoint and line is $p_0=1/64$.
+
+Write $f_{i,e}$ for the mass, per compatible endpoint, that line $i$ sends to an incident edge $e$. Each row has sum $p_0$ and is shared across the eight endpoints. At an edge with positive mass $F_e=\sum_i f_{i,e}$, the conditional mean vector has numerator $\sum_i f_{i,e}x_i$ and denominator $F_e$. Thus the information erased from this parity equals
+
+$$
+\min_{z_e}\sum_{i,e\ni i} f_{i,e}\|x_i-z_e\|^2.
+$$
+
+Each $z_e$ may be restricted to the convex hull of the four $x_i$. The objective is linear in the allocation on a compact product of simplices and convex in the centers. The convex minimax theorem exchanges maximum erasure over allocations with minimum over centers. Maximizing an individual row puts its mass at an incident edge with largest squared residual. Bounding each such residual's norm by $r_i$ leaves one condition on each edge $ij$. The balls about $x_i,x_j$ with radii $r_i,r_j$ intersect precisely when $r_i+r_j\ge\|x_i-x_j\|$. An intersection point on the segment joining their centers lies in the required convex hull. The sharp result is therefore
+
+$$
+I_{\rm line}=I_{\rm joint}
+-\frac1{64}\sum_{\text{parities}}
+\min_{\substack{r_i\ge0\\r_i+r_j\ge\|x_i-x_j\|\ (ij\text{ an edge})}}
+\sum_{i=0}^3 r_i^2 .
+$$
+
+Here $I_{\rm joint}$ is the noiseless joint information at the start of this section. The minimum over instruments is attained since the finite allocation set is compact and each edge contribution tends to zero as its mass tends to zero.
+
+The registered six prime weights give $1.471998096766<I_{\rm line}<1.471998096790$. To reproduce the bound, group the 64 contrast values $D(m,b)$ by parity, line, and endpoint. Enclose each weight using the logarithm series and square-root brackets as above, then form the vector differences at the rational midpoint weights. The squared edge distances are rational. Enclosing their square roots outward yields two radius programs per parity whose minima bound the exact radius minimum at the midpoint weights. A radius program is solved by projecting the origin onto each independent set of active constraint rows and taking the smallest feasible squared norm. To propagate the weight errors, let $x,y$ be two full contrast tables and let $\|\cdot\|_0$ be the common baseline norm. For each fixed instrument the change in information is at most $(\|x\|_0+\|y\|_0)\|x-y\|_0$ by contraction of conditional expectation. The same bound applies to the minima.
+
+The contrast uses the registered bilateral gates and the equal-time observation model of the [three-dimensional Clifford–Hopf manifold](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3). The higher information lower bound comes from restricting the instrument input. Frozen classical RH and the sharp-cutoff Landau estimate still supply the uniform arithmetic remainder.
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
