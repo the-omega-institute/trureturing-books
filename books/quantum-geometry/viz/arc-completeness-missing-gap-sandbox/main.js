@@ -995,8 +995,8 @@
   ];
   const SCENE_NAME = {
     gram: [['不可生成之墙 · 格拉姆枕', 'NON-GENERABILITY WALLS · GRAM PILLOW'], ['态制备上限 · 齐雷尔松', 'STATE PREPARATION · TSIRELSON']],
-    fill: [['素旋子 p = 5 · 铺满球面', 'PRIME ROTORS p = 5 · FILLING'], ['通用门集 · 逼近目标', 'UNIVERSAL GATES · APPROACH']],
-    cage: [['缺奇素数 · 24 元笼', 'NO ODD PRIME · 24-CAGE'], ['克利福德群 · 不通用', 'CLIFFORD GROUP · NOT UNIVERSAL']],
+    fill: [['素旋子 p = 5 · 逐层逼近', 'PRIME ROTORS p = 5 · FINITE WORDS'], ['通用门集 · 逼近目标', 'UNIVERSAL GATES · APPROACH']],
+    cage: [['仅用 p = 2 · 24 元笼', 'p = 2 ONLY · 24-CAGE'], ['克利福德群 · 不通用', 'CLIFFORD GROUP · NOT UNIVERSAL']],
     collapse: [['缺横向弧 · 缺共轭弧', 'NO TRANSVERSE · NO CONJUGATE'], ['单轴门 · 无干涉', 'ONE-AXIS GATES · NO INTERFERENCE']],
     bridge: [['缺桥弧 · 闭链和', 'NO BRIDGE · LOOP SUM'], ['拓扑盲洞 · 和乐', 'TOPOLOGICAL GAP · HOLONOMY']]
   };
@@ -1227,7 +1227,7 @@
         };
       const orbit = g.seed === 'e1' ? two('（八面体的 6 个顶点 ±e₁、±e₂、±e₃）', ' (the 6 vertices ±e₁, ±e₂, ±e₃ of the octahedron)') : two('（任一起点最多 24 个）', ' (at most 24 from any seed)');
       return {
-        long: two(`长度 ≤ ${g.k} 的 p = 2 词给出 ${g.rots} 个转动${g.k >= 3 ? '，紫色计数柱已顶到墨色的 24' : ''}；从 ${seedName(g.seed)} 出发只到 ${g.nodes} 个紫色节点${orbit[0]}。离墨色目标环最近的余弦停在 ${fstr(b.cos)}（${degText(b.gap)}），品红盲洞再长的词也不缩小：没有奇素数，就没有新的分母。`, `The p = 2 words of length ≤ ${g.k} give ${g.rots} rotations${g.k >= 3 ? ', and the violet count column has reached the ink ceiling 24' : ''}; from ${seedName(g.seed)} they reach only ${g.nodes} violet nodes${orbit[1]}. The nearest cosine to the ink target ring stays at ${fstr(b.cos)} (${degText(b.gap)}) and no longer word shrinks the magenta void: without an odd prime there is no new denominator.`),
+        long: two(`长度 ≤ ${g.k} 的 p = 2 词给出 ${g.rots} 个转动${g.k >= 3 ? '，紫色计数柱已顶到墨色的 24' : ''}；从 ${seedName(g.seed)} 出发只到 ${g.nodes} 个紫色节点${orbit[0]}。当前最近节点与墨色目标环之间的夹角余弦为 ${fstr(b.cos)}（${degText(b.gap)}）。任意长度的 p = 2 词都只对起点做带符号的坐标置换，保持其最简分母。`, `The p = 2 words of length ≤ ${g.k} give ${g.rots} rotations${g.k >= 3 ? ', and the violet count column has reached the ink ceiling 24' : ''}; from ${seedName(g.seed)} they reach only ${g.nodes} violet nodes${orbit[1]}. The cosine of the angle from the current nearest node to the ink target ring is ${fstr(b.cos)} (${degText(b.gap)}). At any word length, the p = 2 turns act by signed coordinate permutations of the seed and preserve its least common denominator.`),
         fig: two(`L = ${g.k}：${g.rots} 个转动（封顶 24），${g.nodes} 个节点，余弦 ${fstr(b.cos)}。`, `L = ${g.k}: ${g.rots} rotations (ceiling 24), ${g.nodes} nodes, cosine ${fstr(b.cos)}.`)
       };
     }
