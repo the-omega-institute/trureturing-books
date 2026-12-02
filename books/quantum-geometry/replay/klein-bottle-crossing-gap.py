@@ -474,6 +474,162 @@ def check_extrema():
             check_original_cutoff(neck, wall, gap)
 
 
+class ThirdDifferential(Differential):
+    """Enclose a value and its first three derivatives along a path."""
+
+    def __init__(self, value, slope=0, acceleration=0, third=0):
+        super().__init__(value, slope)
+        self.acceleration = (acceleration if isinstance(acceleration, Interval)
+                             else Interval.rational(acceleration))
+        self.third = third if isinstance(third, Interval) else Interval.rational(third)
+
+    def __add__(self, other):
+        if not isinstance(other, ThirdDifferential):
+            other = ThirdDifferential(other)
+        return ThirdDifferential(self.value + other.value, self.slope + other.slope,
+                                  self.acceleration + other.acceleration, self.third + other.third)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return ThirdDifferential(-self.value, -self.slope, -self.acceleration, -self.third)
+
+    def __mul__(self, other):
+        if not isinstance(other, ThirdDifferential):
+            other = ThirdDifferential(other)
+        slope = self.slope * other.value + self.value * other.slope
+        acceleration = (self.acceleration * other.value + 2 * self.slope * other.slope
+                        + self.value * other.acceleration)
+        third = (self.third * other.value + 3 * self.acceleration * other.slope
+                + 3 * self.slope * other.acceleration + self.value * other.third)
+        return ThirdDifferential(self.value * other.value, slope, acceleration, third)
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        if not isinstance(other, ThirdDifferential):
+            other = ThirdDifferential(other)
+        value = self.value / other.value
+        slope = (self.slope - value * other.slope) / other.value
+        acceleration = (self.acceleration - 2 * slope * other.slope
+                        - value * other.acceleration) / other.value
+        third = (self.third - 3 * acceleration * other.slope
+                - 3 * slope * other.acceleration - value * other.third) / other.value
+        return ThirdDifferential(value, slope, acceleration, third)
+
+    def square(self):
+        return ThirdDifferential(self.value.square(), 2 * self.value * self.slope,
+                                  2 * (self.slope.square() + self.value * self.acceleration),
+                                  6 * self.slope * self.acceleration + 2 * self.value * self.third)
+
+    def sqrt(self):
+        root = self.value.sqrt()
+        slope = self.slope / (2 * root)
+        acceleration = (self.acceleration - 2 * slope.square()) / (2 * root)
+        third = (self.third - 6 * slope * acceleration) / (2 * root)
+        return ThirdDifferential(root, slope, acceleration, third)
+
+
+def phase_point_root(k):
+    """Reuse the phase certificate's center rule and contraction test."""
+    require(k == k.midpoint(), "A point root requires one dyadic cosine")
+    m = (Interval.rational(-29575, 100000) + Interval.rational(87, 10000) * k).midpoint()
+    p = (Interval.rational(2490, 10000) - Interval.rational(133, 10000) * k).midpoint()
+    for _ in range(24):
+        residual = match(m, p, k)
+        m = (m - dot(PRECONDITIONER[0], residual)).midpoint()
+        p = (p - dot(PRECONDITIONER[1], residual)).midpoint()
+    return enclose_root(m, p, k, SCALE // 2**40)
+
+
+def solve_two(matrix, rhs):
+    (a, b), (c, d) = matrix
+    e, f = rhs
+    area = determinant(*matrix)
+    return ((e * d - b * f) / area, (a * f - e * c) / area)
+
+
+def cosine_height(t):
+    sine = 2 * t / (1 + t.square())
+    return 1 - 2 * sine.square()
+
+
+def phase_jet(k, root_box, *, include_third=False):
+    neck, wall, matrix = root_box
+    partial = match(Differential(neck), Differential(wall), Differential(k, 1))
+    neck_k, wall_k = solve_two(matrix, tuple(-entry.slope for entry in partial))
+    # Differentiate F along the root path, setting the unknown derivative
+    # to zero before moving the remaining term to the right-hand side.
+    directional = match(ThirdDifferential(neck, neck_k),
+                        ThirdDifferential(wall, wall_k),
+                        ThirdDifferential(k, 1))
+    neck_kk, wall_kk = solve_two(matrix, tuple(-entry.acceleration for entry in directional))
+    m = ThirdDifferential(neck, neck_k, neck_kk)
+    p = ThirdDifferential(wall, wall_k, wall_kk)
+    if include_third:
+        directional = match(m, p, ThirdDifferential(k, 1))
+        neck_kkk, wall_kkk = solve_two(matrix, tuple(-entry.third for entry in directional))
+        m = ThirdDifferential(neck, neck_k, neck_kk, neck_kkk)
+        p = ThirdDifferential(wall, wall_k, wall_kk, wall_kkk)
+    return height(p) - height(m), cosine_height(p) - cosine_height(m)
+
+
+def curve_turn(x, y):
+    return determinant((x.slope, y.slope), (x.acceleration, y.acceleration))
+
+
+def curve_turn_slope(x, y):
+    return determinant((x.slope, y.slope), (x.third, y.third))
+
+
+
+def check_convex_phase_arc():
+    """Apply the mean value theorem to det(V', V'') on the original 256 cells."""
+    ranges = []
+    # These signed bounds were checked on the entire chart by check_gap_profile.
+    neck_speed = Interval(0, Interval.rational(12, 1000).upper)
+    wall_speed = Interval(Interval.rational(-18, 1000).lower, 0)
+    for k in split(SIGNED_CHART, 256):
+        mid = k.midpoint()
+        center_box = phase_point_root(mid)
+        x0, y0 = phase_jet(mid, center_box)
+        displacement = k - mid
+        neck = center_box[0] + displacement * neck_speed
+        wall = center_box[1] + displacement * wall_speed
+        root_box = (neck, wall, jacobian(neck, wall, k))
+        x, y = phase_jet(k, root_box, include_third=True)
+        turn = curve_turn(x0, y0) + displacement * curve_turn_slope(x, y)
+        require(x.value.lower > 0 and y.value.lower > 0,
+                f"Expected first-quadrant gap vector on {k.decimal()}")
+        require(x.slope.upper < 0 and y.slope.lower > 0 and turn.upper < 0,
+                f"Expected decreasing tangent angle on {k.decimal()}")
+        ranges.append((x.value, y.value, x.slope, y.slope, turn))
+    for label, values in zip(("X", "Y", "X'", "Y'", "det(V', V'')"), zip(*ranges)):
+        enclosure = Interval(min(v.lower for v in values), max(v.upper for v in values))
+        print(f"{label} over the 256 cosine intervals: {enclosure.decimal()}")
+
+
+def check_extremal_phase_angles():
+    """Enclose two tangent normals, the chord normal, and the three zero thresholds."""
+    pi = 16 * atan_nonnegative(Interval.rational(1, 5)) - 4 * atan_nonnegative(Interval.rational(1, 239))
+    minus, plus = Interval.rational(-1), Interval.rational(1)
+    xm, ym = phase_jet(minus, phase_point_root(minus))
+    xp, yp = phase_jet(plus, phase_point_root(plus))
+    tangent_plus = pi / 2 - atan_nonnegative(yp.slope / (-xp.slope))
+    chord = pi / 2 - atan_nonnegative((yp.value - ym.value) / (xm.value - xp.value))
+    tangent_minus = pi / 2 - atan_nonnegative(ym.slope / (-xm.slope))
+    alpha = pi / 2 + atan_nonnegative(ym.value / xm.value)
+    eta = pi / 2 + atan_nonnegative((ym.value + yp.value) / (xm.value + xp.value))
+    beta = pi / 2 + atan_nonnegative(yp.value / xp.value)
+    angles = (tangent_plus, chord, tangent_minus, pi / 2, alpha, eta, beta)
+    require(angles[0].lower > 0 and angles[-1].upper < pi.lower
+            and all(a.upper < b.lower for a, b in zip(angles, angles[1:])),
+            "Expected strict order of all extremal break angles")
+    for label, angle in zip(("tangent at k=1", "chord", "tangent at k=-1",
+                             "pi/2", "alpha", "eta", "beta"), angles):
+        print(f"{label} (radians): {angle.decimal()}")
+
+
 def main():
     check_global_cover()
     check_solution_rectangle()
@@ -481,6 +637,9 @@ def main():
     check_phase_profile()
     check_extrema()
     print("PASS: full coincidence cover, transverse matching, monotone gap profile, and complete degree-two phase interval")
+    check_convex_phase_arc()
+    check_extremal_phase_angles()
+    print("PASS: strict convexity and ordered phase breaks on the original double circle")
 
 
 if __name__ == "__main__":

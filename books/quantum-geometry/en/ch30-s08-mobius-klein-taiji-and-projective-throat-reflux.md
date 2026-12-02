@@ -212,14 +212,81 @@ $$
 
 Each extreme occurs at one unordered preimage pair. Every interior value occurs at exactly two unordered pairs, one on each side of the raw waist, because each $-1<k<1$ has two neck angles with opposite signs of sine. Ordering wall before neck gives $W$, and reversing the order gives $-W$. The lab uses $u_2=\pi+2\arctan m$ and $v_2=\pi-v_-$ modulo $2\pi$ for the neck, so $k=-\cos v_2$. The gap therefore increases with $\cos v_2$. In that chart the minimum is at $v_2=\pi$ and the maximum at $v_2=0$, both with wall angle $v_1=0$.
 
-**Complete phase classification of second-harmonic heights depending only on $u$ (analytic derivation with an exact interval certificate).** In the signed chart above, put $u_+=2\arctan p(k)$, $u_-=2\arctan m(k)$ and $S(k)=u_++u_-$, where $k=\cos v_-$. For $w_\phi(u)=\sin(2u+\phi)$ the wall-minus-neck difference is $2\sin(u_+-u_-)\cos(S(k)+\phi)$. The chart bands force the first factor to be positive. Implicit differentiation gives $(m',p')^\mathsf{T}=-J^{-1}F_k$ and $S'=2m'/(1+m^2)+2p'/(1+p^2)$. On 256 closed cosine intervals, root boxes of radius $1/2048$ and the same integer interval arithmetic as above prove $-0.013429<S'<-0.005305$. Thus the angle sum strictly decreases and its exact range is $[S(1),S(-1)]$. Define $\alpha=\pi/2-S(-1)$ and $\beta=\pi/2-S(1)$, with endpoint roots specified by the unique matching equations above. The endpoint root boxes, the alternating arctangent series and Machin's identity give outward enclosures $1.649268536930\le\alpha\le1.649268536938$ and $1.667212588587\le\beta\le1.667212588595$ radians, approximately $94.49612645^\circ$ and $95.52424488^\circ$. Increasing $\phi$ by $\pi$ reverses the gap, so take $0\le\phi<\pi$. The endpoint bounds imply $-\pi/2<S(k)<0$, and hence the gap vanishes in this phase interval exactly when $\phi=\pi/2-S(k)$. The lift is a smooth embedding exactly for $\phi\in[0,\alpha)\cup(\beta,\pi)$. At each threshold there is exactly one unordered coincident pair, corresponding respectively to $k=-1,1$. Each phase in $(\alpha,\beta)$ leaves exactly two pairs, on opposite sides of the waist plane. Indeed $\pi/2-S(k)$ is strictly increasing, so each interior phase fixes one cosine with two distinct neck angles, whereas the endpoint cosines give one each. All remaining phases separate the full coincidence circle, and immersion and compactness give a smooth embedding. In particular $\phi=\pi/2$ gives an embedding and the phase $\pi/2+\arctan(9/100)\in(\alpha,\beta)$ leaves two pairs. The classification holds for every $c+\lambda\sin(2u+\phi)$ with $\lambda\ne 0$ and constant $c$, while a constant height retains the whole double circle.
+**Phase and sharp separation for second-harmonic heights depending only on $u$ (analytic derivation with an exact interval certificate).** Use the unique match at $k=\cos v_-$ and write $u_+=2\arctan p(k)$, $u_-=2\arctan m(k)$ and $S(k)=u_++u_-$. Form the vector $V(k)=(X(k),Y(k))$ from the wall-minus-neck sine and cosine differences, so that $X(k)=W(k)$. For the height $w_\phi(u)=\sin(2u+\phi)$, the signed wall-minus-neck difference is the projection of $V(k)$ along $(\cos\phi,\sin\phi)$.
+
+$$
+\begin{aligned}
+X(k)&=\sin(2u_+)-\sin(2u_-),\\
+Y(k)&=\cos(2u_+)-\cos(2u_-),\\
+L_\phi(k)&=X(k)\cos\phi+Y(k)\sin\phi\\
+&=2\sin(u_+-u_-)\cos(S(k)+\phi).
+\end{aligned}
+$$
+
+The separation is $|L_\phi(k)|$. Adding $\pi$ to $\phi$ reverses the signed difference, so take $0\le\phi<\pi$.
+
+**Projections and tangents.** Successively differentiate the matching equation $F(m(k),p(k);k)=0$, using the same Jacobian $J$ to solve for each derivative of the root. The exact interval certificate uses $256$ closed cells in $[-1,1]$. It extends each midpoint root box across its cell using $0<m'<0.012$ and $-0.018<p'<0$, then bounds the determinant by the mean value theorem using $(\det(V',V''))'=\det(V',V''')$. This gives $X,Y>0$, $X'<0<Y'$ and
+
+$$
+-0.000008757520\le\det(V',V'')\le-0.000003515796.
+$$
+
+Thus $V$ traces a strictly convex arc. As a graph of $Y$ against $X$, its second derivative is $\det(V',V'')/(X')^3>0$. Imagine sliding two parallel lines perpendicular to the projection direction in from opposite sides until they touch the convex hull. These contacts give the signed minimum and maximum. A tangent can give the minimum in the interior of the arc. The maximum occurs at one end of the chord joining the endpoints. When the supporting line contains the chord, both endpoints attain the maximum.
+
+Write $X_\pm=X(\pm1)$, $Y_\pm=Y(\pm1)$ and $r(k)=Y'(k)/(-X'(k))$. We have $r'=-\det(V',V'')/(X')^2>0$ and, for $0<\phi<\pi$, $L_\phi'=(-X')\sin\phi\,(r-\cot\phi)$. The signed minimum occurs in the interior exactly when $\tau_+<\phi<\tau_-$. There $k_*(\phi)$ is the unique solution of $r(k_*)=\cot\phi$ in $(-1,1)$. Before this interval the minimum is at $k=1$, and after it the minimum is at $k=-1$, including the phase where the tangent touches each endpoint. At $\phi=0$ use $L_0=X$. The signed maximum switches from $k=-1$ to $k=1$ at $\gamma$, where the two endpoint projections agree.
+
+$$
+\begin{aligned}
+\tau_+&=\pi/2-\arctan r(1),\\
+\gamma&=\pi/2-\arctan\frac{Y_+-Y_-}{X_--X_+},\\
+\tau_-&=\pi/2-\arctan r(-1).
+\end{aligned}
+$$
+
+**Zero separation and absolute values.** The matching equation gives $S'=2m'/(1+m^2)+2p'/(1+p^2)$. Interval arithmetic with root boxes of radius $1/2048$ gives $-0.013429<S'<-0.005305$ and $-\pi/2<S(1)\le S(k)\le S(-1)<0$. The chart bands ensure $\sin(u_+-u_-)>0$. Let $\alpha=\pi/2-S(-1)$ and $\beta=\pi/2-S(1)$. Then $L_\phi$ is positive everywhere for $\phi<\alpha$ and negative everywhere for $\phi>\beta$. On $[\alpha,\beta]$ the unique zero occurs at the cosine $k_0(\phi)$ given by $S(k_0)=\pi/2-\phi$, with $k_0(\alpha)=-1$ and $k_0(\beta)=1$.
+
+Since $\alpha>\tau_-$, $L_\phi$ is strictly increasing in $k$ from phase $\alpha$ onward. In the phase interval with a zero, the largest separation is the greater of $L_\phi(1)$ and $-L_\phi(-1)$. They tie when the projection of $V(1)+V(-1)$ vanishes, at the phase
+
+$$
+\delta=\pi/2+\arctan\frac{Y_-+Y_+}{X_-+X_+}.
+$$
+
+Within the phase interval with a zero, the projection is positive below $\delta$, so the maximum separation occurs at $k=1$. Above $\delta$ the projection is negative and the maximum occurs at $k=-1$.
+
+The table gives outward-rounded enclosures from the endpoint root boxes, the alternating arctangent series and Machin's identity.
+
+| Phase | Enclosure (radians) |
+| --- | --- |
+| $\tau_+$ | $[1.281401425182,1.281401425815]$ |
+| $\gamma$ | $[1.284134118913,1.284134119461]$ |
+| $\tau_-$ | $[1.287205519170,1.287205519888]$ |
+| $\alpha$ | $[1.649268536930,1.649268536938]$ |
+| $\delta$ | $[1.658035512819,1.658035512830]$ |
+| $\beta$ | $[1.667212588587,1.667212588595]$ |
+
+Substitute any listed $k$ into $|L_\phi(k)|$ to obtain the corresponding exact endpoint of the gap range. Continuity in $k$ gives every gap between those endpoints.
+
+| Phase | $k$ at minimum separation |
+| --- | --- |
+| $[0,\tau_+]$ or $(\beta,\pi)$ | $1$ |
+| $(\tau_+,\tau_-)$ | $k_*(\phi)$ |
+| $[\tau_-,\alpha)$ | $-1$ |
+| $[\alpha,\beta]$ | $k_0(\phi)$, with zero gap |
+
+| Phase | $k$ at maximum separation |
+| --- | --- |
+| $[0,\gamma)$ or $(\delta,\pi)$ | $-1$ |
+| $\gamma$ or $\delta$ | $-1$ and $1$ |
+| $(\gamma,\delta)$ | $1$ |
+
+Each endpoint cosine represents one unordered preimage pair. Each interior cosine represents two pairs, one on each side of the raw waist plane. Thus $\alpha,\beta$ each leave one coincident pair, and each phase in $(\alpha,\beta)$ leaves two. The remaining phases $[0,\alpha)\cup(\beta,\pi)$ separate the whole double circle, and immersion and compactness give a smooth embedding. For example, $\phi=\pi/2$ gives an embedding, while $\phi=\pi/2+\arctan(9/100)\in(\alpha,\beta)$ leaves two coincident pairs. For any constant $c$ and $\lambda\ne0$, the height $c+\lambda\sin(2u+\phi)$ scales both extrema by $|\lambda|$ with the same extremizing pairs. A constant height gives zero separation along the entire double circle.
 
 On the laboratory bottle, take both $u$ and $v$ modulo $2\pi$ with $(u+\pi,v)\sim(u,\pi-v)$. The $u$-Fourier degree of a real height $H(u,v)=\sum_{|n|\le d}c_n(v)e^{inu}$ is the largest $|n|$ with a coefficient that is not identically zero, where the $c_n$ are smooth $2\pi$-periodic functions. Uniqueness of Fourier coefficients gives the descent condition $c_n(\pi-v)=(-1)^n c_n(v)$. A height depending only on $u$ therefore has only even frequencies. A constant leaves the double circle, and $\sin 2u$ is positive at the wall and negative at the neck of every coincident pair because the signed angles satisfy $-\pi/2<u_-<0<u_+<\pi/2$. The minimum degree in this class is two. With coefficients depending on $v$, any degree-zero height $H=f_0(v)$ must satisfy $f_0(v)=f_0(\pi-v)$. At the raw $z=0$ pair with $k=\cos v_-=-1$, the neck angle is $v_-=\pi$ and the wall angle is $v_+=0$ modulo $2\pi$, so the heights coincide. The degree-one height $H=\cos u\cos v$ descends because both factors change sign across the seam. For any coincident pair, write $u_-=2\arctan m$ and $u_+=2\arctan p$. The certified bands give $0<p\le9/32\le-m\le5/16$, hence $C_+=\cos u_+\ge C_-=\cos u_->0$. The wall has positive cosine. Equality of the raw coordinates $z=R\sin v$ and $R(p)>R(m)>0$ give $L=\cos v_+=\sqrt{1-(R(m)/R(p))^2(1-k^2)}$. For $|k|<1$, $L>|k|$, so $C_+L>C_+|k|\ge C_-k$. Both endpoints have $L=1$. At $k=-1$ the wall-minus-neck gap is $C_++C_->0$. At $k=1$ both angles are zero. If $p=-m$, the two sections have the same $y$ center $4\sin^2u$, and the $y$ direction coefficient $-f/2$, with $f=\sin^3u(1-16\cos^4u)$, changes sign under $u\mapsto-u$. This coefficient is strictly positive at the wall because $p\le9/32<1/2$ gives $\cos u_+=(1-p^2)/(1+p^2)>3/5$. The positive radii then put the raw $y$ coordinates on opposite sides of their common center, which contradicts coincidence. Thus $p<-m$ and the wall-minus-neck gap is $C_+-C_->0$. The lift separates every coincident pair and remains an immersion, so compactness gives a smooth embedding. With smooth fiber-dependent coefficients the minimum degree is one.
 
 
 Consequently $\widehat B_\lambda=(B,\lambda w)$ is a smooth embedding exactly when $\lambda\ne0$. The lift is an immersion since $B$ is one, and for $\lambda\ne0$ it separates all coincident pairs of $B$. Compactness then gives an embedding. The absolute fourth-coordinate separation over these pairs is $|\lambda|W(k)$, so its minimum is $|\lambda|\eta$ with $\eta=W(1)$. When $\lambda=0$, all pairs have zero gap. The interval replay also checks the $1.698$ gap cutoff outside $[-0.620,-0.618]\times[0.553,0.555]$ in the centered chart $\tan((u-\pi/2)/2)$ used for the two original lab angles in wall–neck order. [Exact interval certificate](../replay/klein-bottle-crossing-gap.py)
 
-The Newton trace has $97$ floating-point samples in $96$ steps, with $v_2=0$ and $2\pi$ representing the same point. The $360\times180$ near-pair count is a separate grid measurement. For example, the grid indices $(58,3)$ and $(293,22)$ pass the parameter filter and have 3D distance about $0.01063<0.012$, yet lie in neighboring buckets and are omitted. The magnifier represents fourth-coordinate displacement in a three-dimensional view (`MODEL`). For any smooth height on the same Klein quotient, its graph over $B$ is embedded precisely when the wall-minus-neck height has one strict sign around the circle. Determining the sharp gap extrema for the other separating phases is a further question for this model. The argument here concerns the geometry of the laboratory map and its chosen height.
+The Newton trace has $97$ floating-point samples in $96$ steps, with $v_2=0$ and $2\pi$ representing the same point. The $360\times180$ near-pair count is a separate grid measurement. For example, the grid indices $(58,3)$ and $(293,22)$ pass the parameter filter and have 3D distance about $0.01063<0.012$, yet lie in neighboring buckets and are omitted. The magnifier represents fourth-coordinate displacement in a three-dimensional view (`MODEL`). For any smooth height on the same Klein quotient, its graph over $B$ is embedded precisely when the wall-minus-neck height has one strict sign around the circle. The tables above give the full separation range for every second-harmonic phase. The argument here concerns the geometry of the laboratory map and its chosen height.
 
 Notice also the exact non-simply-connected 3-manifold embedding criterion (Bredon & Wood 1969, `Literature`): because $\mathbb{RP}^3 \cong L(2, 1)$ is parallelizable ($w_1 = w_2 = 0$), Whitney sum forces $\chi(\Sigma) \equiv 1 \pmod 2$ for every closed non-orientable surface embedded in $\mathbb{RP}^3$, so each individual Möbius half $\mathcal{M}_\pm \cong \mathbb{RP}^2 \setminus \operatorname{int}(D^2)$ and $\mathbb{RP}^2$ embed without self-intersection inside $\mathbb{RP}^3$, whereas the even-Euler-characteristic closed Klein bottle $\mathcal{K}_{\mathrm{Klein}}$ ($\chi = 0$) **embeds smoothly without self-intersection inside fourfold lens spaces $L(4n, 2n\pm 1)$ (such as $L(4, 1) = S^3/\mathbb{Z}_4$), $S^2 \times S^1$, and its 4D lift**!
 
