@@ -40,6 +40,11 @@ $$
 
 <a id="ou-fiber-native-all-frame-quarter-turn"></a>[四分之一转角实验室标架](appendix-a-native-frame-return-tests.md#ou-fiber-native-all-frame-quarter-turn) · <a id="ou-fiber-native-frame-cover-chart"></a>[约化空间](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-chart) · <a id="ou-fiber-native-frame-cover-outer"></a>[外部区间见证](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-outer) · <a id="ou-fiber-native-frame-cover-local"></a>[局部导数界](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-local)
 
+- <a id="ou-fiber-antipodal-exact-box"></a> [对径球冠何时满足精确的正弦距离律？](appendix-a-complementary-calibration-design.md#frame-test-antipodal-exact-box)
+- <a id="ou-fiber-antipodal-sine-sharp"></a> [统一锐阈值](appendix-a-complementary-calibration-design.md#frame-test-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a> [有限角隙的中点检验](appendix-a-complementary-calibration-design.md#frame-test-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a> [轴向与体对角标架](appendix-a-complementary-calibration-design.md#frame-test-antipodal-frame-comparison)
+
 ## 收缩的三门闭路 {#ou-fiber-clock-shrinking}
 
 `ARGUED` 能否只用极小闭路读出纤维计时尺度？从 $q_0=w+ri$ 出发，其中 $w=\sqrt{1-r^2}$，$0<r<1$，连续执行地址 $30030$ 三次。三个顶点依次为 $w+ri,w+rj,w+rk$，再回到起点。用处方中的短轮圆大弧连接，三段的体角相同，为 $\alpha=\arccos(1-r^2)$。每段体轴是 $\bar q_{\rm start}q_{\rm end}$ 虚部的单位向量。其竖直分量平方依次为 $u,h,u$，其中 $u=(1-r^2)/(2-r^2)$、$h=r^2/(2-r^2)$。
