@@ -78,6 +78,8 @@ $$
 $$
 将三个配平因子 $\lambda^{-2}-1$、$\lambda^{-1}-1$、$\log\lambda$ 按 $\epsilon$ 展开，经范德蒙德消元可知，每个移动倍率组的 $1,x,x^2$ 矩均消失，其中 $x=1/y$。对 $f=e^{-uy\epsilon r}$，逐项求导给出 $(j+1)f_{j+1}=-uyr f_j$。与 $(1+\epsilon r)^{-3}$ 相乘并分离 $u$ 的不同指数衰减率，得到每个质量的一至 $m-1$ 阶速率矩消失，故扣除 $\lambda=1$ 的基准后，次数小于 $m$ 的倍率多项式也被消去。记 $Q_z(x)=\int_{z/x}^{\infty}e^{-s}s^{-3}\,ds$。由 $Q_z'''(t)=t^{-3}e^{-z/t}$，只需估计二次泰勒余项。将 $[\delta_m,1]$ 作仿射余弦参数化后，$e^{-u\lambda/t}$ 的傅里叶系数为 $e^{-u\delta_m/t}(-1)^j\Pr(N=j)$，其中 $N$ 是两个独立、均值均为 $(1-\delta_m)u/(4t)$ 的泊松变量之差。用方差控制 $|j|\ge m$ 的尾项，得到 $|\Delta W(u)|\le C(a,A)Mu e^{-au\delta_m}/m^2$。反过来，若两项尺度沿一条子列有界，可取 $u=cm^2\le U_m$、$\lambda_0=D'/m^2>\delta_m$，其中 $c,D'>0$ 固定。在四个等距有理 $x$ 处，$Q$ 的三次前向差分 $K$ 为正，且 $K(z+w)\le e^{-aw}K(z)$。用 $[\lambda_0+L/m^2,1]$ 上的 $m$ 个切比雪夫极值节点对 $\lambda_0$ 外插，再从 $\lambda_0$ 的取值减去外插式，便消去低于 $m$ 阶的倍率矩。充分大的 $m$ 下外插权的绝对和至多为 $\cosh(2\sqrt{2L})$，所以节点贡献的绝对值至多为 $e^{-acL}\cosh(2\sqrt{2L})K(cD')$。固定足够大的 $L$，再归一到 $M$，便得到正的漂移下界。实际重壳谱、截止尺度及真空项的物理归一仍须由离散动力学给出。[《Omega Math》第 8.4 节的求导系数规则](https://github.com/the-omega-institute/trureturing-books/blob/fb3ce7a6ca55c2571ee83d24c52cfb83c6b33133/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#L525)
 
+若第一问与第四问共用原五座费米子塔、九份周期复标量家族和八份周期复弱双态，取规范匹配的物理质量盒及 $M_{\rm KK}=2\times10^{16}\,\mathrm{GeV}$。沿半径变分固定四维外度量、物理体质量、无量纲味联络、紧致空间形状及短线 Wilson 参数 $d$（$|d|\le10^{-3}$）。一圈物质非零绕行项随半径增大而上升，因此匹配点附近若要使半径驻定，其余势项对 $\log M_{\rm KK}$ 的导数之和须大于 $0.0820733\,M_{\rm KK}^4$。[书面推导与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/92a00e9166783878e502aa26335901f41e766c8a/experiments/ch39-omega-research/replay/ch39-periodic-scalars-nonzero-winding-radial.md)
+
 但在**第一性原理的无循环推导**一侧，真正的核心问题依然完整地立在原地：
 
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="从单一主联络无循环导出协变洛伦兹引力、牛顿常数与暗能量"}

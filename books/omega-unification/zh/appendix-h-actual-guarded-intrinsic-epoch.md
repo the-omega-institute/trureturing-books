@@ -51,3 +51,49 @@ $$
 它在任意固定有界能区上一致收敛到 $s$。用连续谱截断与强预解式收敛处理每个固定向量的有界能量部分，再用收缩或酉算子范数界控制其余部分，后者按极限谱投影的尾质量可以任意减小。$P_h$ 的零模在反射 Hilbert 空间中被商掉。在公共空间比较酉群时，也可在其上取恒等算子，因为这些零模的差分能量为 $1/\tau_h$。因此欧氏幂与重建实时间群分别强收敛到 $\exp(t\Delta_F)$ 与 $\exp(it\Delta_F)$。
 
 在任一端，径向体积在常数因子外为 $R^2\,dr$。在角次数 $\ell$ 内乘以 $R$，径向算子化为 $-\partial_r^2+R''/R+\ell(\ell+1)/R^2$，反平方项系数为 $2\ell(\ell+1)$。当 $\ell\ge1$ 时，端点为极限点。对于 $\ell=0$，两个零能径向解为常数及 $\int dr/R^2$。二者在原径向体积下都局部平方可积，但后一支的 Dirichlet 能量发散。Friedrichs 型在两端选出 $Rf\to0$ 的分支。双短弧时刻由二次型极限选定了端点条件。
+
+## 素数幂钟在固定正能量模态上的精度 {#ou-actual-positive-prime-power-clock}
+
+`ARGUED` 取上文的内在 Friedrichs 算子 $H=-\Delta_F$，固定质量 $m>0$。用正的算术速率给热转移 $e^{-sH}$ 配置随机历时。对整数网格 $N\ge2$，跳长为 $n/N$，其中 $2\le n\le N^2$，速率为
+
+$$
+\nu_N(n/N)=\frac{\Lambda(n)e^{-m^2n/N}(n/N)^{-3/2}}{2\sqrt{\pi}\,N}.
+$$
+
+von Mangoldt 权重 $\Lambda(n)$ 只在素数幂上为正。加上质量衰减 $e^{-tm}$ 后，有限复合 Poisson 钟在能量 $\lambda$ 上产生指数
+
+$$
+\Phi_N(\lambda)=m+\sum_n\nu_N(n/N)(1-e^{-\lambda n/N}).
+$$
+
+因此 $e^{-t\Phi_N(H)}$ 是热转移的非负加权平均再乘以质量衰减。把网格上的算术测度换成 Lebesgue 测度便得到 $\sqrt{m^2+\lambda}$。这是因为对 $f_\lambda(s)=e^{-m^2s}(1-e^{-\lambda s})s^{-3/2}$，积分 $\int_0^\infty f_\lambda(s)\,ds$ 等于 $2\sqrt\pi(\sqrt{m^2+\lambda}-m)$。可先对 $\lambda$ 求导，再从 $0$ 积回。
+
+### 临界线给出的误差阶 {#ou-actual-prime-power-critical-line-error}
+
+令 $F_\lambda(z)=\int_0^\infty f_\lambda(s)s^{z-1}\,ds$。在 $\operatorname{Re}z>1/2$ 它等于
+
+$$
+F_\lambda(z)=\Gamma(z-3/2)\big((m^2)^{3/2-z}-(m^2+\lambda)^{3/2-z}\big).
+$$
+
+先在 $\operatorname{Re}z>3/2$ 分别积分两项，再解析延拓。$z=3/2$ 处可去，$z=1/2$ 处的留数是 $\lambda$，由 $f_\lambda(s)\sim \lambda s^{-1/2}$ 得到。在 $\operatorname{Re}z>1$ 用 $-\zeta'/\zeta$ 的 Dirichlet 级数做 Mellin 反演。算术钟的无穷和部分等于 $-F_\lambda(z)(\zeta'/\zeta)(z)N^{z-1}$ 的反演积分再除以 $2\sqrt\pi$。省去 $n>N^2$ 的误差按 $N$ 指数衰减。
+
+由 Alpöge 的经典 RH，非平凡零点为 $\rho=1/2+i\gamma$。把反演直线移到任意固定的 $0<a<1/2$。$z=1$ 处的极点给出连续极限，$z=1/2$ 处的极点给出 $-\lambda(\zeta'/\zeta)(1/2)$，非平凡零点逐个给出 $-F_\lambda(\rho)e^{i\gamma\log N}$。后两部分都带公因子 $N^{-1/2}/(2\sqrt\pi)$。Stirling 公式给出 $F_\lambda$ 在固定竖直带中的指数衰减，选取与零点高度保持对数级间隔的水平边即可利用 $\zeta'/\zeta$ 的局部部分分式估计。剩余直线积分为 $O(N^{a-1})$，零点和绝对收敛并按重数计。这给出每个有界能量区间上的 $O(N^{-1/2})$ 误差，系数是 $\log N$ 的有界振荡。沿着同一空间特征模态，量化的是钟的能量读数。 [Alpöge 的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+### 一个模态的反向判据 {#ou-actual-prime-power-one-mode-converse}
+
+固定任意 $\lambda>0$，例如圆弧体的第一个正径向特征值。若在整数网上，对每个 $\varepsilon>0$ 都有 $\Phi_N(\lambda)-\sqrt{m^2+\lambda}=O_\varepsilon(N^{-1/2+\varepsilon})$，则推出 RH。令实网格的无穷和为
+
+$$
+A(X)=X^{-1}\sum_{n\ge2}\Lambda(n)f_\lambda(n/X).
+$$
+
+逐项求导后括号内为 $f_\lambda(s)+sf_\lambda'(s)$，乘在 $-X^{-2}\Lambda(n)$ 上。用 $\Lambda(n)\le\log n$，分别在 $n\le X$ 使用 $O(s^{-1/2})$、在 $n>X$ 使用指数衰减，得 $A'(X)=O(\log(2X)/X)$。整数网格的假设因而给出实网格上的同阶估计 $A(X)-F_\lambda(1)$。
+
+在 $\operatorname{Re}z>1$，交换绝对收敛的和积分并令 $s=n/X$，得到
+
+$$
+\int_0^\infty A(X)X^{-z}\,dX=-F_\lambda(z)\frac{\zeta'(z)}{\zeta(z)}.
+$$
+
+零附近的积分对 $z$ 是整函数。在 $X\ge1$ 减去 $F_\lambda(1)$ 后，假设使该积分在 $\operatorname{Re}z>1/2$ 全纯。加回 $F_\lambda(1)/(z-1)$ 恢复原式。于是该半平面中只有 $z=1$ 能成为极点。若存在非平凡零点 $\rho$ 且 $\operatorname{Re}\rho>1/2$，$F_\lambda(\rho)$ 中两个幂的模不同，且 Gamma 因子非零。零点处的极点无法消去，产生矛盾。函数方程排除左半边的非平凡零点。固定正观测时间的模态读数 $e^{-t\Phi_N(\lambda)}$ 也给出同一判据，因为在其正的极限值附近，$-\log(y)/t$ 有有界导数。
