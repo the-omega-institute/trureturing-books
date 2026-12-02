@@ -769,6 +769,22 @@ $$
 
 The short-delay expansion gives $\omega_t(\epsilon)=(t\epsilon/2)\log(1/\epsilon)+O_t(\epsilon)$. Even matching the two mean rates allows an error of this order. Take $P=(\delta_0+\delta_1)/2$ and $Q=(\delta_\epsilon+\delta_{1-\epsilon})/2$ with $0<\epsilon<1/2$. The increasing coupling gives $W_1=\epsilon$ and both means equal $1/2$. The half of the mass near zero contributes $(t\epsilon/4)\log(1/\epsilon)+O_t(\epsilon)$ to the readout discrepancy. The half near unit rate contributes $O_t(\epsilon)$. If both preparations have a common positive rate floor $a$, then $Y'$ is bounded on $[ta,t]$ and the readout error is at most $t\sup_{[ta,t]}|Y'|\,\epsilon$. [Logarithmic term at zero delay](#jump-clock-law-local-logarithm)
 
+<a id="jump-clock-switch-absolute-calibration"></a>
+
+**For arcs at parameters $1/3$ and $1/2$, can one short-delay comparison estimate the fraction that switched layers?** `MODEL` The rates are $4/5$ and $3/5$. The two legs run for $t/2$ each with the same independent ordinate, and $r=\Pr(X_1\ne X_2)$. Since each leg has the direct rate law, the two switching directions have probability $r/2$ apiece. At total delay $t=1/10$, the direct unnormalized full-spectrum mean minus the two-leg mean is exactly $rK$, with
+$$
+K=\tfrac12[Y(0.06)+Y(0.08)]-Y(0.07).
+$$
+Matched records cancel term by term. Both switching directions run at effective rate $7/10$. [Passive clock on the Dazhuang gate](#jump-native-two-gate-clock-coupling)
+
+`ARGUED` Put $a=0.06,b=0.08$ and $w(s)=\min(s-a,b-s)/2$. Two integrations give $K=\int_a^b w(s)Y''(s)\,ds$, with $\int_a^b w=1/20000$. The explicit formula gives $Y''=Y+A$, where $|Y|<0.047$ and $A(s)=e^{s/2}/(2\sinh s)-2\cosh(s/2)$. The first term has logarithmic derivative $1/2-\coth s<0$, so $A$ decreases. [Explicit formula before the first prime signal](#jump-clock-law-local-logarithm)
+
+`CERT` Divide $[a,b]$ into $1000$ equal cells. On each cell $[l,h]$ multiply its weight $(h-l)(w(l)+w(h))/2$ by $A(h)$ for a lower sum and by $A(l)$ for an upper sum. Rounding outwards gives respective bounds $0.0002706740$ and $0.0002707772$ on $\int wA$. For reproduction, sum the degree-twelve Taylor polynomial of $e^z$, bound its positive-argument remainder by $z^{13}/[13!(1-z/14)]$, and use reciprocals for negative exponents. Allowing $0.047/20000$ for the integral of $Y$ yields
+$$
+0.00026832<K<0.00027313.
+$$
+For example, if each route mean has absolute error at most $10^{-6}$ and the measured difference is $0.000135$, then $0.486<r<0.511$. This interval includes the errors in both measured means and in the full-spectrum calibration.
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
