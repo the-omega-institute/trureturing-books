@@ -1074,6 +1074,8 @@ $$
 
 这样，全部 $64^2$ 对中恰有 $704$ 对容许某个非退化直角重逢起点。各个运动段在自身生成流下速率恒定，每个门字都各用两拍走 $A$ 与 $B$。因此选足够长的 $D$ 使速度均小于一时，两条路线在乘积度规 $-dt^2+d\ell^2$ 中累积相同的固有时，即使两轴速度彼此不同也成立。
 
+在书库根目录运行 `python3 books/omega-unification/replay/native-four-tick-reunion.py`，可用 Python 标准库逐拍核对两条路线的球面节点、标架和 FRACTRAN 整数。程序对全部 4096 个有序门对计算左右相对因子，在每个有符号 Hurwitz 起点数出 96 对全空间重逢和 72 对等速大圆重逢；对固定起点 $q=(3+4k)/5$，再从两个终点直接求弦长八次矩并与相对因子算法对照。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/native-four-tick-reunion.py)
+
 <a id="mirror-arc-native-suffix-traces-compose"></a>
 
 **同端点、同钟而末标架不同的两条路，拼接同一个卦门后还能怎样比较？** `MODEL` 取[四拍重逢](#mirror-arc-native-gate-right-turn-clock-reunion)的末端算子 $P=T(-j,-j)$ 与 $Q=T(-i,-i)$，其中 $T(l,r)x=lx\bar r$。从 $-k$ 出发的单个末态在两路上都是 $k$，因此再施加同一实验室门 $S$ 后，单个末态仍相同。考察另一种可实际标定的整体读数。依次用 $1,i,j,k$ 作基准输入，各取输出沿同名基准的带符号分量并求和，就是复合算子 $SP$ 或 $SQ$ 的四维实迹。
