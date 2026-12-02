@@ -45,6 +45,25 @@ $$
 
 对任意固定的少于 $M$ 个取样点，读数关于权重的线性映射有非零核向量。它的正部和负部是两组不同的非负权重，且所有读数相同，下界允许总质量变化。[取样不足时的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) 此处使用精确读数，有噪声时的误差取决于取样位置。
 
+**正深度向锚点收缩时的噪声放大。** 固定 $M\ge2$ 和两两不同的 $z_1,\ldots,z_{M-1}\in(0,1]$。取锚点 $k_0=0$，其余采样位置由 $r_i=t z_i$ 确定，其中 $0<t\le1$。记 $L(t)$ 为从实权重向量到 $M$ 个原始读数的线性映射。令 $\beta_i=(z_i^2\prod_{h\ne i}(z_i-z_h))^{-1}$，乘积遍及其他正节点。当 $t\downarrow0$ 时，缩放逆算子 $t^M L(t)^{-1}$ 收敛到秩一映射
+
+$$
+R(a)_m=\frac{(-1)^{m+1}\binom{M}{m}}{I_M}
+\sum_{i=1}^{M-1}\beta_i(a_0-a_i),\qquad 1\le m\le M.
+$$
+
+证明在 $0,z_1,\ldots,z_{M-1}$ 处插值多项式 $\sum_{j=1}^M I_jt^jf_j X^{j-1}$。锚点的值是 $t a_0/4$，正节点处的值是 $(a_0-a_i)/((1+k_i)z_i)$。将恢复的权重乘以 $t^M$ 后，较低阶的轮廓系数贡献趋于零，只留下最高阶差商。[缩放逆算子的极限](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.scaled_inverse_tendsto) · [极限的秩](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.limitingMatrix_rank)
+
+读数和权重空间均取最大范数时，任意带符号读数误差的最坏放大率满足
+
+$$
+\lim_{t\downarrow0}t^M\|L(t)^{-1}\|_{\infty\to\infty}
+=\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}
+\left(\left|\sum_i\beta_i\right|+\sum_i|\beta_i|\right)>0.
+$$
+
+括号内第一项来自锚点的读数误差。$M=2$ 时，代入 $I_2=\pi/2$ 与 $\beta_1=1/z_1^2$，该常数等于 $8/(\pi z_1^2)$。这里固定重数上界 $M$ 与深度比例，并在原始系数读数上衡量误差。[误差放大的精确常数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
@@ -87,3 +106,9 @@ $$
 $$
 
 在 $x=1/2$，左边趋近 $2/\sqrt e$。故全曲线的一致差渐近于 $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$。这两组抽象权重表明，即使总质量和一阶矩已知，一般重数权重的反演在一阶矩加权距离下也缺乏统一连续性。 [书面推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+
+进一步控制高阶矩后，仍可构造读数指数接近的两组权重。固定整数 $q\ge2$。取 $n\ge2$ 和 $\lambda=(2n)^{-q}$，在重数一处放置公共质量 $1-\lambda$。余下质量分别放在 $n+J$ 的偶数和奇数条件律上，其中 $J\sim\mathrm{Bin}(n,1/2)$，条件取 $J$ 的奇偶。两条件律各归一为一，且 $\mathbb E J=n/2$。因而混合权重的一阶矩相同，且各自的 $q$ 阶矩至多 $1-\lambda+\lambda(2n)^q=2-\lambda$。两条尾部分处不同重数，故一阶矩加权距离恰为 $3n\lambda$。
+
+两条件律生成函数的差为 $2^{1-n}z^n(1-z)^n$。以 $z=1-y$ 代入后，剖面差的绝对值为 $\lambda 2^{1-n}[y(1-y)]^n$。因 $y(1-y)\le 1/4$ 且 $y(1-y)\le y$，剖面差至多 $\lambda 8^{1-n}y$。全实轴积分中 $y=r/(1+u^2)$，$0\le r\le1$，故积分差至多 $\pi\lambda 8^{1-n}$。相同的一阶矩使常数项相消。乘 $1+k\le2$ 得 $\|C_w-C_v\|_\infty\le2\pi\lambda 8^{1-n}$。 [冻结的反例族定理](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability)
+
+若允许误差 $\delta$，选取与 $\log(1/\delta)$ 成正比的 $n$。这一反例族给出至少与 $(\log(1/\delta))^{1-q}$ 同阶的误差下界，排除了这一类权重上的任意正指数 Hölder 反演。每一对权重内部的一阶矩相同，其共同值可随 $n$ 变化。这里的结论适用于抽象重数权重。若要用于实际零点，还需证明存在相应的零点重数分布。

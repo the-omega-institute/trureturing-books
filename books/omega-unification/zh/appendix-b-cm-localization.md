@@ -776,6 +776,92 @@ $$
 
 这是指定载波空间上所有复线性组合的下界，包含全部交叉项。它仍未穷尽 $Q_m$：包络仅在 $512$ 格上变化，载波也只取上述正整数。全连续混合尾下界、实际完整残差 Gram 的验收及保留有限秩 Schur 修正的 $17/2$ 谱隙仍未解决。这条独立 CM 正性路线没有扩展[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，也没有证明一般 Hecke、Dedekind 或 Artin GRH，或零点单重性。
 
+### 正负整数载波的闭包与仍缺失的方向 {#sec-ou-appb-cm-positive-carrier-closure}
+
+加入负载波后，不能只把正载波结论复共轭：两个符号之间仍有完整 Gamma 耦合。以下手工推导（`ARGUED`）直接控制该耦合，再让载波数趋于无穷。沿用上节的 $N=512$、$m=524288$、$\Delta=10/N$、$T=m\pi/5$ 与 $\psi_{p,j}$，但令 $p\in\mathbb Z\setminus\{0\}$。这些函数仍正交归一，且每个细格的均值为零。记其等距合成算子为 $U$，闭张成空间为 $\mathcal S_{\pm}\subset Q_m\mathcal H_{10}$；每个载波独立携带任意 $512$ 格复包络。
+
+**异号 Gamma 块。** 上节的完整三角形与矩形积分公式对所有非零有号 $p,q$ 仍成立。特别地，$p\ne q$ 时，同格两三角形给 $K_\alpha$ 的贡献为 $-2\operatorname{Re}(u_\alpha z_{pq}(\alpha))/\Delta$；$q=-p$ 不例外。其绝对值估计只用
+
+$$
+|z_{pq}(\alpha)|=
+ \frac1{\sqrt{(\alpha^2+p^2T^2)(\alpha^2+q^2T^2)}}.
+$$
+
+因此前述块界以 $|p|,|q|$ 代替 $p,q$ 即可。采用 Schur 权 $|p|^{-1/2}$ 时，每个绝对频率恰出现两次，行预算加倍。对任意有限有号载波集及每个 Gamma 部分和，都有
+
+$$
+\|E\|\le\varepsilon_{\pm}
+ :=\frac{128}{\Delta T}+\frac{24}{\Delta T^2}
+ <\frac1{50}+\frac3{262144000}<\frac1{32},
+\qquad
+G=\operatorname{diag}_{p\ne0}(\tau_0(|p|T)I_N)+E.
+$$
+
+最后的数值比较只用 $\pi>25/8$。对部分和，右侧对角元也取对应部分和，而误差常数不变。
+
+**算术预算不加倍。** 将前述 $\mathsf H$ 视为全整数离散 Hilbert 变换在 $\mathbb Z\setminus\{0\}$ 上的压缩，仍有 $\|\mathsf H\|\le\pi$。相同的端点相位交换子公式给出 $\|V_{\rm cross}\|<97/512<1/5$，包括异号交叉项。因为 $V_{10}$ 是实算子，$V^{-p,-p}=\overline{V^{pp}}$，所以 $1\le|p|\le4096$ 时仍有 $\|V^{pp}\|<257/20$；较高载波则用完整算子界 $\|V_{10}\|<1269/50$。全部 $322$ 个有号项与 $25,625,15625$ 处的本原修正均保留。
+
+**高载波的完整 Gamma 增长。** 当 $|p|\ge4097$ 时，$|p|T>s_0=4097\cdot327680=1342504960$。保留前 $64$ 项，并对完整余尾作积分下界，得到
+
+$$
+\tau_0(|p|T)>
+ \sum_{\ell=0}^{63}\frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
+ +\log\left(1+\frac{4s_0^2}{129^2}\right)
+ >\frac{3061}{250}+\frac{16851}{500}
+ =\frac{22973}{500}>\frac{4593}{100}.
+$$
+
+这两个有理下界可直接复算：置 $x=1+4s_0^2/129^2$、$y=x/2^{48}\in(1,2)$ 及 $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$。前面的有限有理和大于 $3061/250$，而正项对数级数给出 $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$。
+
+**闭包中的准确形式域。** 令 $\mathfrak g_J$ 保留前 $J$ 个非负 Gamma 项，置
+
+$$
+d_J(p)=2\sum_{\ell<J}
+ \frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
+$$
+
+固定 $J$ 时，形式与对角算子均有界，故有限序列的稠密性把同一误差界推广至每个 $c\in\ell^2(\mathbb Z\setminus\{0\};\mathbb C^N)$：
+
+$$
+\left|\mathfrak g_J(Uc)-\sum_{p\ne0}d_J(p)\|c_p\|^2\right|
+ \le\varepsilon_{\pm}\|c\|^2,
+\qquad
+Uc\in\operatorname{Dom}\mathfrak g
+ \iff\sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty.
+$$
+
+后一个等价关系由两侧非负能量的单调收敛得到。载波截断余项的 Gamma 能量至多为相应加权尾和加上 $\varepsilon_{\pm}$ 倍的平方范数，二者都趋于零。因此有限载波组合在此限制形式的形式范数下稠密，而不是仅凭 $L^2$ 收敛延拓无界能量。
+
+低载波沿用 $\tau_0(T)>2933/100$；高载波用刚证明的增长界。减去完整 Gamma 与算术交叉预算后，对每个非零 $h\in\mathcal S_{\pm}\cap\operatorname{Dom}\mathfrak g$ 有
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\min\left\{\frac{2933}{200}-\frac{257}{20},
+              \frac{4593}{200}-\frac{1269}{50}\right\}
+  -\frac1{64}-\frac15
+ =-\frac{4209}{1600}>-\frac{53}{20}>-\frac{121}{40}.
+$$
+
+限制到正载波时，Schur 行预算减半，完整 Gamma 误差回到 $64/(\Delta T)+12/(\Delta T^2)<1/64$。相同的形式域论证因而保留更强的正载波下界
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >-\frac{8393}{3200}>-\frac{21}{8}
+ \qquad(0\ne h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g),
+$$
+
+其中 $\mathcal S_+$ 是仅取 $p>0$ 的闭张成空间。
+
+**无限载波仍未穷尽连续尾空间。** 置 $\delta=10/m$，则
+
+$$
+f(x)=\frac{\bigl(\mathbf1_{(0,\delta)}(x)
+             -\mathbf1_{(\delta,2\delta)}(x)\bigr)e^{iTx}}
+            {\sqrt{2\delta}}
+$$
+
+是 $Q_m\mathcal H_{10}\cap\operatorname{Dom}\mathfrak g$ 中的单位向量。由 $T\delta=2\pi$，每个细格均值为零。它与 $p\ne1$ 的载波在每个细格上分别正交，与 $p=1$ 的配对则在两个细格间抵消，故 $f\perp\mathcal S_{\pm}$。这说明正负载波全取仍留下真实方向及其耦合；整个连续混合下界、完整残差 Gram 验收，以及保留有限秩 Schur 修正的 $17/2$ 间隙均待证明。[紧凑版狄利克雷 GRH 及 Brox、Rubinstein 简化的范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)不变，一般 Dedekind、Hecke、Artin GRH 与零点单重性仍是各自独立的开放前沿。
+
 ### 适合支撑穷尽的目标
 
 只需对某个有限常数 $C$ 和一列 $R_j\to\infty$ 独立证明 $c(R_j)\ge-C$，便可得到四因子的 CM 零点定位。若所有零点都在临界线上，上文的零点间隙波包已给出 $c(R)\to0$。只要有一个离线零点，便有 $c(R)\to-\infty$。下面给出支撑长度增长时的两种情形，并把问题化到一个固定权函数的素数和。

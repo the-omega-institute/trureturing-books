@@ -90,6 +90,104 @@ Anchored at the three orthogonal pure-imaginary basis ternions $\mathbf{e}_1 = (
 **Extremal Octant Gram Volume (`detGram3 = 1`), Quarter-Turn Spherical Excess, and `+90°` Parallel-Transport Holonomy (`octant-extremality-holonomy-and-triality`).** Bounded by three cyan $90^\circ$ great-circle arcs between $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$, the violet octant atom $\mathcal{E}_{1/8}$ carries a magenta parallel-transported tangent vector from the ink dashed reference vector $\mathbf{e}_2$ at $\mathbf{e}_1$ through $-\mathbf{e}_1$ back to $\mathbf{e}_1$ as $+\mathbf{e}_3$, revealing the $+90^\circ$ holonomy rotation alongside the violet `[0:1:1:1]` triality orbit; use the bottom tour bar and timeline scrubber to replay all three transport legs (blue `LEAN ✓ · Axiom-free` badges anchor [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) and [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)).
 :::
 
+### Recovering the cuts from spherical areas {#sec-ch30-octant-area-inverse}
+
+The experiment gives the area of the positive octant formed by three orthogonal cuts. Can the cell areas recover the cuts when the planes are tilted? Take any three oriented unit normals $n_1,n_2,n_3$ to planes through the centre. Label a point $x$ by the signs $\sigma_i=\pm1$ of $n_i\cdot x$. Let $A_\sigma$ be the area of the sign cell on the unit sphere divided by $4\pi$. Boundaries have zero area, as do empty cells. The antipodal map gives $A_\sigma=A_{-\sigma}$.
+
+Merge the four cells where signs $i$ and $j$ differ. The third cut drops out, leaving two opposite spherical lunes. Each opens by the angle $\theta_{ij}$ between the two normals and occupies $\theta_{ij}/(2\pi)$ of the sphere. The same ratio holds at the endpoints, when the two great circles coincide. Thus
+
+$$
+D_{ij}=\sum_{\sigma_i\ne\sigma_j} A_\sigma,\qquad
+\theta_{ij}=\pi D_{ij},\qquad
+g_{ij}=n_i\cdot n_j=\cos(\pi D_{ij}).
+$$
+
+The diagonal entries are $1$, so the labeled areas give the entire Gram matrix. Equal Gram matrices make the correspondence between the normals an isometry of their spans, which extends to a common $\mathrm{O}(3)$ transformation. Common rotations and reflections preserve the areas, so a full-rank triple and its mirror image give the same readings.
+
+The Gram matrix also gives each area directly. Let $S_i=\operatorname{sgn}(n_i\cdot X)$ for a uniformly sampled point $X$ on the sphere. The indicator of cell $\sigma$ is $\prod_i(1+\sigma_i S_i)/8$. Antipodal symmetry cancels the odd terms. The mean of $S_i S_j$ is $1-2D_{ij}=(2/\pi)\arcsin g_{ij}$, giving
+
+$$
+A_\sigma=\frac18+\frac{1}{4\pi}\sum_{i<j}\sigma_i\sigma_j\arcsin g_{ij}.
+$$
+
+All eight shares equal $1/8$ exactly when the normals are pairwise orthogonal. If $\delta=\max_\sigma |A_\sigma-1/8|$, each $D_{ij}$ sums four entries, so $|\theta_{ij}-\pi/2|\le 4\pi\delta$. Equality is attained by tilting just one pair away from a right angle while keeping the third normal perpendicular to both.
+
+Which area data can occur? Write $q_0=A_{+++}$ and let $q_i$ be the share of the cell with just sign $i$ negative. Each antipodal partner has the same share, so $\sum_k q_k=1/2$. The recovered angles are $\theta_{ij}=2\pi(q_i+q_j)$. Factoring the Gram determinant as $(1-g_{12}^2)(1-g_{13}^2)-(g_{23}-g_{12}g_{13})^2$ and using the cosine difference identity gives
+
+$$
+ \det G=4\sin h\prod_{i<j}\sin(h-\theta_{ij})
+       =4\prod_{k=0}^3\sin(2\pi q_k),\qquad
+ h=(\theta_{12}+\theta_{13}+\theta_{23})/2.
+$$
+
+Conversely, any four positive $q_k$ with sum $1/2$ give angles strictly between $0$ and $\pi$ and a positive determinant. The unit-diagonal Gram matrix is then positive definite. Three independent unit normals realize it, and the cell formula recovers the prescribed shares.
+
+Suppose only the four antipodal pair areas are given, with the pairs written as $[\sigma]=\{\sigma,-\sigma\}$. Sign flips send $[+++]$ to any pair. Coordinate permutations fix $[+++]$ and freely permute the other three pairs, represented by the sign strings with one minus. Thus the $2^3\cdot3!$ signed permutations realize all $24$ permutations of the four pairs. The kernel consists of the identity and simultaneous reversal of all three signs. Equal area multisets can therefore be aligned by a signed permutation and then inverted as labeled data. The unlabeled areas determine the cuts up to a common orthogonal transformation, reordering the cuts, and reversing their normals.
+
+Normalize $(2,0,-1),(0,1,1),(0,0,1)$ to obtain the three normals. In the order $12,13,23$, their inner products are $-1/\sqrt{10},-1/\sqrt5,1/\sqrt2$, with arcsines $-a,-b,\pi/4$, where $a=\arctan(1/3)$ and $b=\arctan(1/2)$. The tangent addition rule gives $\tan(a+b)=1$ with $a+b\in(0,\pi/2)$, so $a+b=\pi/4$. Substitution gives
+
+$$
+(A_{+++},A_{-++},A_{+-+},A_{++-})
+=\left(\frac18,\frac14,\frac18-\frac{b}{2\pi},\frac18-\frac{a}{2\pi}\right).
+$$
+
+Exactly $+++$ and $---$ have share $1/8$. The three angular corrections cancel for this pair even though every inner product between distinct normals is nonzero.
+
+The cuts in this example have integer normals. How restrictive is it to require all four representative cell shares to be rational? Take three planes through the center with linearly independent rational normals $v_i$, and set $n_i=v_i/\lVert v_i\rVert$. In the area simplex $q_k>0$, $\sum_k q_k=1/2$, exactly eight rational area types are attainable (manual derivation). The table lists the sorted values of $48q_k$. The signed permutations above realize every ordering of each row. For total shares of antipodal pairs, divide the last column by $24$.
+
+| $(g_{12}^2,g_{13}^2,g_{23}^2)$ | $v_1$ | $v_2$ | $v_3$ | Sorted $48q_k$ |
+| -------------------------- | ------------ | ------------ | ------------ | ---------------- |
+| $(0,0,0)$ | $(1,0,0)$ | $(0,1,0)$ | $(0,0,1)$ | $(6,6,6,6)$ |
+| $(1/4,0,0)$ | $(1,1,0)$ | $(1,0,1)$ | $(1,-1,-1)$ | $(4,4,8,8)$ |
+| $(1/2,0,0)$ | $(1,0,0)$ | $(1,1,0)$ | $(0,0,1)$ | $(3,3,9,9)$ |
+| $(3/4,0,0)$ | $(1,1,0)$ | $(1,2,-1)$ | $(-1,1,1)$ | $(2,2,10,10)$ |
+| $(1/4,1/4,0)$ | $(1,0,1)$ | $(1,1,0)$ | $(1,-1,0)$ | $(2,6,6,10)$ |
+| $(1/4,1/2,0)$ | $(1,0,1)$ | $(1,1,0)$ | $(0,0,1)$ | $(1,5,7,11)$ |
+| $(1/4,1/4,1/4)$ | $(1,1,0)$ | $(1,0,1)$ | $(0,1,1)$ | $(4,4,4,12)$ |
+| $(1/4,1/2,1/2)$ | $(1,1,0)$ | $(1,0,1)$ | $(1,0,0)$ | $(2,4,4,14)$ |
+
+By the inverse equation $\theta_{ij}/\pi=2(q_i+q_j)$ and the cell area formula, all four $q_k$ are rational if and only if all three $\theta_{ij}/\pi$ are rational. Put $r_{ij}=g_{ij}^2$. Then
+
+$$
+r_{ij}=\frac{(v_i\cdot v_j)^2}{(v_i\cdot v_i)(v_j\cdot v_j)}\in\mathbb Q.
+$$
+
+If $\theta_{ij}/\pi$ is rational, $z=e^{2\mathrm{i}\theta_{ij}}$ is a root of unity, so $z+z^{-1}=4r_{ij}-2$ is a rational algebraic integer between $-2$ and $2$. It must be one of the five integers in that interval. Independence rules out $r_{ij}=1$, leaving $0,1/4,1/2,3/4$. The corresponding values of $\arcsin(g_{ij})/\pi$ are $0,\pm1/6,\pm1/4,\pm1/3$, respectively, so these squared inner products also suffice for rational angles.
+
+Write $(a,b,c)=(r_{12},r_{13},r_{23})$ and $P=g_{12}g_{13}g_{23}$. Each $\lVert v_i\rVert$ occurs twice in the denominator of $P$, so $P$ is rational. Independence requires
+
+$$
+\det G=1-a-b-c+2P>0,\qquad P^2=abc.
+$$
+
+With at most one nonzero entry, all four patterns satisfy the determinant condition. With exactly two, their sum must be less than $1$, leaving $(1/4,1/4)$ and $(1/4,1/2)$. With three, $abc$ is a rational square. Among the factors $1/4,1/2,3/4$, only $1/2$ has an odd exponent of $2$ and only $3/4$ has an odd exponent of $3$, so each of those two factors must occur an even number of times. The triples are $(1/4,1/4,1/4)$, $(1/4,1/2,1/2)$, and $(1/4,3/4,3/4)$. The first two give determinants $1/2$ and $1/4$ when $P>0$, and nonpositive determinants when $P<0$. The third gives a determinant of at most zero.
+
+With one or two nonzero inner products, keep a normal common to those pairs fixed and orient the others to make the nonzero products positive. With all three nonzero, make $g_{12},g_{13}>0$. Then $P>0$ makes $g_{23}>0$ as well. Reordering the normals puts the squared inner products in the order shown. The integer normals in the table are independent and have the indicated nonnegative inner products. To compute the last column, the cell formula gives $48A_\sigma$ as $6$ plus three signed corrections. Their magnitudes are $0,2,3,4$ for the four respective values of $r_{ij}$, and their signs are $\sigma_i\sigma_j$.
+
+Even if just one cell share $A_\sigma$ is known to be rational, $48A_\sigma\in\mathbb Z$. Set
+
+$$
+\begin{aligned}
+z_{ij}&=e^{2\mathrm{i}\arcsin g_{ij}}
+       =1-2r_{ij}+2\mathrm{i}\,g_{ij}\sqrt{1-r_{ij}},\\
+e^{8\pi\mathrm{i} A_\sigma}&=-\prod_{i<j} z_{ij}^{\,\sigma_i\sigma_j}.
+\end{aligned}
+$$
+
+Each $z_{ij}$ has modulus one, and both its real part and the square of its imaginary part are rational. It is therefore $\pm1$ or lies in an imaginary quadratic field. Group the nonreal factors, with their exponents, by their fields $K_j$, and call the product in each group $w_j$. After dropping the factors $\pm1$, $W=\prod_j w_j$ is still a root of unity. Let $H$ be the Galois group over $\mathbb Q$ of the compositum of these fields. For $\tau\in H$, let $\chi_j(\tau)$ be $1$ if $\tau$ fixes $K_j$ and $-1$ if it acts on $K_j$ by complex conjugation. Since each $w_j$ has modulus one, $\tau(w_j)=w_j^{\chi_j(\tau)}$.
+
+Distinct fields give distinct quadratic characters. The product of two distinct characters sums to zero over $H$, since multiplication by an element where that product equals $-1$ negates the sum. Each character squares to $1$. Consequently,
+
+$$
+\prod_{\tau\in H}\tau(W)^{\chi_j(\tau)}=w_j^{|H|}.
+$$
+
+The left side is a root of unity, so each $w_j$ is a root of unity. Its trace $w_j+w_j^{-1}$ is an integer from $-2$ to $2$, giving orders $1,2,3,4$, or $6$. Thus the order of $e^{8\pi\mathrm{i} A_\sigma}$ divides $12$, giving $48A_\sigma\in\mathbb Z$. The row $(1/4,1/2,0)$ attains $A_\sigma=1/48$, so $48$ is the least common denominator for all rational cell shares.
+
+For linearly independent normals, each cell is a spherical triangle whose excess in turns is $\widehat E_\sigma=2A_\sigma$, as in the experiment. With the sphere oriented by its outward normal, positive boundary traversal gives a parallel-transport angle of $+4\pi A_\sigma\bmod 2\pi$. Reversing the traversal changes the sign. If the vertices are ordered by the cut opposite each one, their directions are the dual basis vectors multiplied by $\sigma_i$, so the traversal has orientation sign $\sigma_1\sigma_2\sigma_3\,\operatorname{sgn}\det[n_1,n_2,n_3]$. The areas thus give each excess, with the handedness of the triple fixing the sign for the indexed traversal. With all eight boundaries traversed positively, the signed excesses sum to $4\pi$, or zero modulo $2\pi$.
+
+The same formula applies to the first midpoint subdivision below, using the inward wall normals of each child. The central cell has the three coordinate permutations of $(-1,1,1)/\sqrt3$ as inward normals, with all three inner products equal to $-1/3$. The corner cell at $\mathbf e_1$ has inward normals $\mathbf e_2,\mathbf e_3,(1,-1,-1)/\sqrt3$, with inner products $0,-1/\sqrt3,-1/\sqrt3$. Their shared wall has opposite inward normals in the two cells. See the quantitative audit below [@ex-ch30-octant-extremality-and-dyadic-midpoint-audit].
+
 ---
 
 ## 30.7.2 Three-Axis Isotropy (I₃), r = [1:1:1:1] Triality, and the Three-Dimensional Isotropic Taiji Sphere (4 + 4 = 8) {#sec-ch30-7-2}
