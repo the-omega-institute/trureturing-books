@@ -1175,7 +1175,9 @@
     }
   }
   function bigline(m) {
-    return `${L(...SCENE_NAME[state.scene][state.lens])} · <span class="nb">${keyOf(m)}</span>`;
+    const key = keyOf(m);
+    const reading = state.scene === 'lift' && small() ? kept(key) : `<span class="nb">${key}</span>`;
+    return `${L(...SCENE_NAME[state.scene][state.lens])} · ${reading}`;
   }
   /** The fact of the station under the rail of card 1. */
   const shadowFact = (k, say = L) => SHADOW_FACT[k](say);
