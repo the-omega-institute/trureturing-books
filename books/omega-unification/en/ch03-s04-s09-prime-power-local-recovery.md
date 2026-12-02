@@ -1,5 +1,7 @@
 # Prime-power jumps, clock calibration and stable recovery
 
+<a id="local-prime-power-jumps-and-the-curvature-of-a-nonlinear-clock"></a>
+
 <a id="local-recovery-of-prime-power-jumps-from-integrated-readings"></a>
 
 ## Recovering jumps from integrated readings
