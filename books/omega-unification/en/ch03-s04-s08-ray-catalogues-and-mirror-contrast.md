@@ -984,6 +984,20 @@ $$
 $$
 Frequent orthogonal records thus leave a retained path in its starting coset with probability tending to one, while the full sample retains only the fraction above. The two observed ratios test the recorded trajectory and the control projections with their respective denominators.
 
+<a id="mirror-arc-native-clock-continuous-monitor-strength"></a>
+
+**If every [recording step](#mirror-arc-frequent-marked-native-clock-paths) leaves only a weak mark, how does record strength enter the total count?** `MODEL` Work on the span of the three uniform coset states. Let $P$ project onto their completely uniform superposition and put $\ell=\log4$. A coherent gate of duration $h$ has success operator $K_h=\exp[-h\ell(I-P)]$. At each step prepare fresh unit memory states with a common overlap $e^{-\kappa h}$ between distinct cosets, where $\kappa\ge0$. Ignoring the memory applies $e^{-\kappa h}\mathrm{Id}+(1-e^{-\kappa h})\mathcal D$, with $\mathcal D$ keeping the diagonal in the coset basis.
+
+`ARGUED` At fixed total duration, expanding each finite-dimensional step to first order gives the limiting equation for the unnormalized successful state $X$,
+$$
+X'=-\ell\{I-P,X\}+\kappa(\mathcal D X-X).
+$$
+Here $\{A,X\}=AX+XA$. Let $T=\operatorname{tr}X$ be the retention probability and $b=\operatorname{tr}(PX)$ the unnormalized weight in the uniform state. Each coset has squared overlap $1/3$ with that state. Thus $T'=-2\ell(T-b)$ and $b'=\kappa(T/3-b)$. Starting with one uniform coset state yields
+$$
+T''+(2\ell+\kappa)T'+\tfrac43\ell\kappa T=0,\qquad T(0)=1,\quad T'(0)=-4\ell/3 .
+$$
+At $\kappa=0$ this gives $T(t)=(1+2e^{-2\ell t})/3$. As $\kappa\to\infty$ one characteristic root tends to $-4\ell/3$ and the other to minus infinity. The initial conditions make the coefficient of the fast term tend to zero, so $T(t)\to e^{-4\ell t/3}$ at fixed $t$. At $t=1$ this recovers the retention probability for fully distinguishing marks after every step.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
