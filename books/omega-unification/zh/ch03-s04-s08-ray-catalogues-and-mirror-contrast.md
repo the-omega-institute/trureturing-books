@@ -839,6 +839,21 @@ $$
 
 这个正确率对所指定的整段串联通道和只在端点实施的测量已经最优。共同均匀旋转使总旋子的虚部各向同性，平均共轭通道可按四个泡利操作的概率 $p,(1-p)/3,(1-p)/3,(1-p)/3$ 实现。掷出泡利标签后的操作在两个候选制备下相同，故任何端点实验的可分辨度都受这两份标签分布的全变差限制。用贝尔对读出可达到此界。它也给出了改变探针走法后的具体增益：此前[三份独立 Choi 探针](#mirror-three-axis-helstrom)的最佳等先验正确率是 $31/60$。
 
+<a id="mirror-three-axis-adaptive-success"></a>
+
+**在三次调用之间控制探针，能把串联自旋读出的成功率提高多少？** `MODEL` 沿用[三轴实验](#mirror-three-axis-serial-bell-return)，三个带标签的自旋通道各可调用一次。轴点积之积 $B=\pm1/27$ 的两种制备等先验，共享按 Haar 测度抽取的空间标架，每个门独立等概率选取转向。允许任意输入、辅助量子存储、中途量子操作和测量，以及末端判决。每轮调用具有确定的时间次序。两个假设下标签均可交换，依经典测量结果选择下一个未用标签，等价于对未用时隙重命名。门序的相干叠加需要另立模型。
+
+`CERT` 记单轮最优成功率为 $p_*$。有理证书给出
+$$
+\frac{112682188401179}{210000000000000}\ \le p_*\le\
+\frac{214632771581}{400000000000}.
+$$
+区间宽度小于 $8\times10^{-8}$。其下端已比只读取串联末端的 $17/32$ 高出 $0.00533$ 以上。
+
+`ARGUED` 以 $Y_3X_3Y_2X_2Y_1X_1$ 排列六个量子位，$Y_i$ 为输出，$X_i$ 为输入。令 $\Delta$ 是两种制备的平均**未归一化** Choi 算子之差，轴点积之积为正的制备列在前。判决器的两个正算子 $E,F$ 满足 $E+F=I_{Y_3}\otimes S_2$、$\operatorname{Tr}_{X_3}S_2=I_{Y_2}\otimes S_1$、$\operatorname{Tr}_{X_2}S_1=I_{Y_1}\otimes S_0$ 和 $\operatorname{Tr}S_0=1$。每个这样的判决器均可实现，成功率为 $(1+\operatorname{Tr}E\Delta)/2$。取 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_3}U\preceq I_{X_3}\otimes V$、$\operatorname{Tr}_{Y_2}V\preceq I_{X_2}\otimes W$ 和 $\operatorname{Tr}_{Y_1}W\preceq uI_{X_1}$，沿三个约束依次取迹即得成功率上界 $(1+u)/2$。[判决器的实现与归一化，定理 12](https://arxiv.org/abs/0904.4483)
+
+在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。每个门在两个转向平均后贡献半转权重 $3/4$，三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
+
 <a id="mirror-serial-bell-prime-aliases"></a>
 
 **素数幂重叠能否消除或反转串联 Bell 概率差的斜率跳变？** `MODEL` 对锐角三元组和原生三元组使用同一种三次旋转串联的端点测量。每轮抽取同一个带符号的泊松零点纵坐标 $\gamma$，三次旋转的角度均为 $s\gamma$，转向分别独立公平选取。令 $z=\cos^2(s\gamma/2)$，两个 Gram 行列式之差为 $4/27$。因此，锐角制备的 Bell 回返概率减去原生制备的回返概率为 $\Delta(s)=(4/27)\mathbb E\sin^6(s\gamma/2)$。由六次幂公式得到
