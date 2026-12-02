@@ -58,7 +58,7 @@ If one additionally assumes error at most $\delta$ in each reported duration, th
 
 ## Joint calibration of gain and gate weights {#ou-population-calibrating-gain-and-weights}
 
-**Preparation, kernel and readings.** `MODEL` Fix the complete $G$-orbit $O$ above. Start each independent path at an instruction epoch from a known ray, with the initial ray chosen independently of the mark. Use a unit lift $q$ of the current ray and the original bilateral gate $g_\alpha$. Keep all 64 addresses and the strict guard $0<u_\alpha(q)=q\cdot g_\alpha q<1$; the original duration of a legal address is $\tau_\alpha(q)=-\log u_\alpha(q)$. Require $0<w(u)<\infty$ at each attained overlap. Each path draws its hidden mark $\Lambda$ once and retains it thereafter. The fixed, known Poisson width $a>0$ and center $u_0\in\mathbb R$ give
+**Preparation, kernel and readings.** `MODEL` Fix a known, nonexceptional complete finite native $G$-orbit $O$ with $m\ge2$ distinct legal durations and strictly positive gain $\kappa$. Set $N=2m-2$ and retain the first $N$ completions of each independently prepared path. Start each independent path at an instruction epoch from a known ray, with the initial ray chosen independently of the mark. Use a unit lift $q$ of the current ray and the original bilateral gate $g_\alpha$. Keep all 64 addresses and the strict guard $0<u_\alpha(q)=q\cdot g_\alpha q<1$; the original duration of a legal address is $\tau_\alpha(q)=-\log u_\alpha(q)$. Require $0<w(u)<\infty$ at each attained overlap. Each path draws its hidden mark $\Lambda$ once and retains it thereafter. The fixed, known Poisson width $a>0$ and center $u_0\in\mathbb R$ give
 
 $$
 p_\lambda=\Pr(\Lambda=\lambda)
@@ -153,4 +153,93 @@ The [eight overlaps and original address counts](appendix-h-native-reflection-an
 
 Any finite dataset of realized paths has strictly positive likelihood under every admissible parameter pair. Parameter-independent, nonanticipating stopping that is almost surely finite selects finite prefixes from this same common support. The finite data laws under two pairs are therefore mutually absolutely continuous, excluding an exact parameter certificate with zero error for every pair. Identifiability from exact $Q_N$ supplies neither exact recognition from finite samples nor uniform inverse stability, noise bounds or an effective accuracy certificate on the unrestricted parameter domain. The preceding saturation bound at large effective marks still applies. Preparation, visibility of every completion and raw-duration units remain separate `MODEL` premises; this written deduction establishes neither physical calibration nor full unification.
 
+Distinguishing zero from positive gain requires the joint dependence of just two completions, a different question from identifying all positive parameters above. The [full-vector boundary expansion and weight profiling](appendix-a-native-population-stability.md#ou-native-zero-record-law) prove exact zero-gain matching for one completion and a signal of order $\kappa\log(1/\kappa)$ for every fixed full-record length at least two, with information distances, independent-path risk bounds and failure of uniform joint inverse stability as gain tends to zero.
+
 Return to the [statement and observation contract](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration).
+
+## Calibrating three-channel sharing from prime jumps {#ou-population-prime-jump-sharing}
+
+<a id="jump-clock-prime-fractions-two-exposures"></a>
+
+**If all three pure sampling preparations can be calibrated, how many exposure settings identify the mixture?** `MODEL` Write $P_3,P_2,P_1$ for the [three-channel](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) all-dark probabilities under full sharing, one shared pair, and independent draws. Hold the mixing fractions fixed across settings. With $F=P_3-P_1$ and $G=P_2-P_1$, the mixture satisfies $P-P_1=r_3F+r_2G$.
+
+`ARGUED` Choose any positive exposure interval containing $\log(2)/3$ and $\log(2)/2$ in its interior. If every vector $(F(s),G(s))$ in it lay on a single line through the origin, some $(a,b)\ne(0,0)$ would satisfy $aF+bG=0$. At the first exposure only $F$ has a nonzero second-derivative jump, forcing $a=0$. The jump of $G$ at the second exposure then forces $b=0$. Thus there are settings $x,y$ with $\Delta=F(x)G(y)-F(y)G(x)\ne0$. Continuity allows both exposures to be rational. The two linear equations determine $r_3,r_2$ and the remainder $r_1$. One scalar mean cannot identify an unrestricted mixture: at an interior point of the probability triangle a sufficiently small displacement in either direction along the kernel leaves the mean fixed.
+
+In a calibration experiment, let the estimated probabilities for all three pure preparations at both settings have absolute errors at most $\delta$. Form $\widetilde F,\widetilde G,\widetilde\Delta$ from those estimates and select settings with $|\widetilde\Delta|>0$. Suppose the mixture readings have absolute errors at most $\eta$. At the true fractions the residual in each mixture equation is bounded by $\eta+\delta$, since the calibration errors are weighted by nonnegative fractions summing to one. Solving the estimated system gives
+
+$$
+|\widehat r_3-r_3|\le(\eta+\delta)\frac{|\widetilde G(x)|+|\widetilde G(y)|}{|\widetilde\Delta|},\qquad
+|\widehat r_2-r_2|\le(\eta+\delta)\frac{|\widetilde F(x)|+|\widetilde F(y)|}{|\widetilde\Delta|}.
+$$
+
+The sum bounds the error in the remaining fraction. The measured denominator and the precision of the calibration determine the precision required of the mixture readings.
+
+<a id="jump-clock-labelled-prime-sharing"></a>
+
+**Can one exposure curve identify which labelled pair of instruments shared an ordinate?** `MODEL` In the common active cell assign gains $g_1=1,g_2=2,g_3=4$ to the three detectors. Keep the uniform discrepancy and centered signed width-one law. The five sampling mechanisms have fractions $f_3$ for all sharing, $f_{ij}$ for a draw shared only by channels $i,j$, and $f_0$ for three independent draws, summing to one. Split the uniform observation origin into its cell index and an independent uniform position within the cell. Only initial cell zero makes all three cells active. There the common discrepancy is determined by the within-cell position and is uniform on $[0,a]$. The partition flag and the block draws are independent of the observation origin and exposure setting. Put $M=Y/Z$, $Z=Y(0)$ and $L=\log2$. Write $K$ for the triple dark probability conditional on three active cells. The record probability is still $P(\ell)=(12\ell)^{-1}\int_0^\ell K(s)\,ds$. [Three-port sharing experiment](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions)
+
+`ARGUED` When only $i,j$ share, with $k$ the remaining channel,
+
+$$
+K_{ij}(s)=\frac{1-M(g_i s)-M(g_j s)+[M((g_i+g_j)s)+M(|g_i-g_j|s)]/2}{8}\,[1-M(g_k s)] .
+$$
+
+The fully shared term is $K_3=\mathbb E\prod_i[1-\cos(g_i\gamma s)]/8$. Expanding the cosines gives coefficient $-1/32$ for $M(7s)$. Every other frequency multiplier is at most six. At $\ell=L/7$ this is the only term reaching the first prime. Since $Y'$ jumps by $L/\sqrt2$ at $L$, the right-minus-left jump of $P''$ there equals $-49 f_3/(384\sqrt2\,Z)$.
+
+Solve this reading for $f_3$ and subtract its full contribution to the curve. Next take $(d,ij,k)=(6,23,1),(5,13,2),(3,12,3)$ in order. Read the second-derivative jump of the residual curve at $\ell=L/d$, subtracting each newly determined contribution in full. The respective jumps are
+
+$$
+\frac{d^2}{192\sqrt2\,Z}\,[1-M(g_k L/d)]\,f_{ij}.
+$$
+
+At each step the selected pair is the only remaining one with sum frequency $g_i+g_j=d$. Prime-power echoes belonging to earlier terms were removed when those terms were subtracted. On the last step the independent channel argument $4L/3$ lies strictly between $\log2$ and $\log3$ and has no slope jump. The full-spectrum cosine losses in brackets are positive at these nonzero delays. This recovers the three labelled pair fractions and then $f_0$ by subtraction from one. The instrument must cover both sides of each prescribed exposure. Individual jumps may vanish. At $L/3$ the subtractions include the prime power $4$ at multiplier $6$ and the difference frequency $4-1=3$. Positivity of the singleton losses also follows from the jump locations. If $M(u)=1$, positive spectral weights give $\cos(\gamma u)=1$ at every ordinate, making $u$ a period. The nonzero slope jump at $L$ would recur at $L+u$, whereas none of the three selected values of $L+u$ is the log of a prime power.
+
+<a id="jump-clock-prime-fractions-differences"></a>
+
+**How accurately can finite click frequencies resolve the two jumps from the first prime?** `MODEL` Use the [three-channel sharing experiment](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) with calibrated probability and exposure axes. Under schedule $A$, $P$ is the full-spectrum probability that all three detectors register a dark-port click in the same record. It includes the $1/12$ probability that all three cells are active. At either $x=\log(2)/3$ or $x=\log(2)/2$, choose $h$ with $x-2h>0$ so that the only possible jump in $[x-2h,x+2h]$ is at its center. Supply a bound $|P'''|\le B$ on both open sides and an absolute probability error bound $\epsilon$ at each of the four settings.
+
+`ARGUED` An estimate of $D=P''(x+)-P''(x-)$ and its error are
+
+$$
+\widehat D_h=\frac{\widehat P(x+2h)-2\widehat P(x+h)+2\widehat P(x-h)-\widehat P(x-2h)}{h^2},
+\qquad |\widehat D_h-D|\le 2Bh+\frac{6\epsilon}{h^2}.
+$$
+
+The right second difference divided by $h^2$ averages $P''$ against a triangular probability density on $[x,x+2h]$ centered at $x+h$. The left difference has the reflected density. Subtraction cancels $P(x)$. Each average lies within $Bh$ of its one-sided limit, and the absolute measurement coefficients sum to $6/h^2$. For positive $B,\epsilon$, the bound is minimized at $h=(6\epsilon/B)^{1/3}$ when the window admits that spacing. Take $n$ independent records at each of the eight settings, scoring whether all three ports were dark. With $\epsilon=\sqrt{\log(16/\alpha)/(2n)}$, Hoeffding's inequality and a union bound give simultaneous coverage of both jumps with probability at least $1-\alpha$.
+
+Write $E_3,E_2$ for the two jump error bounds, $k=\sqrt2\,Z$, and $m=1-M(\log(2)/2)>0$. Substitution in the sharing equations bounds the three fraction errors by $e_3=128kE_3/3$, $e_2=(48kE_2+3e_3)/m$, and $e_3+e_2$, respectively. Add any certified truncation or readout bias to the per-setting $\epsilon$. If $m,k$ are known only within calibration intervals, propagate those intervals with a strictly positive lower bound for $m$. A fixed finite zero catalogue gives a smooth probability curve and requires an error bound relative to the full spectrum. Using $0<h\le10^{-3}$ in both windows excludes every other possible prime-power jump, the nearest candidate being $\log(3)/3$. [Explicit formula and smooth background for the Poisson trace](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+A value of $B$ for $h\le10^{-3}$ follows from the same trace. All arguments $j\ell$ for $j=1,2,3$ lie in $[0.22,1.06]$. On the smooth parts of $[0.2,1.09]$, the bound $|Y|<0.047$ and the explicit formula give $|Y''|\le0.047+2\cosh(1.09/2)+(1-e^{-0.4})^{-1}<6$. Splitting at $\log 2$, every required point admits a one-sided step of length $0.1$ within its smooth piece. Taylor's formula gives $|Y'|\le2(0.047)/0.1+6(0.1)/2<1.25$. Set $U=1.25/Z$, $V=6/Z$. Differentiating the three conditional click probabilities and using $0\le\mathbb E q,\mathbb E q^2\le1$ for $q=(1-\cos(\gamma\ell))/2$ gives $|K'|\le3U/2$ and $|K''|\le3(V+U^2)/2$. Differentiating $12\ell P=\int_0^\ell K$ three times on each open half-window and using $|K-12P|\le1$ gives the bound
+
+$$
+B=\frac{3(V+U^2)}{24b}+\frac{3U}{8b^2}+\frac{1}{2b^3},\qquad b=0.22.
+$$
+
+<a id="jump-clock-prime-fractions-short-exposures"></a>
+
+**Before the first prime echo, can one short exposure and its double distinguish the sharing mechanisms?** `MODEL` Use the three [pure-preparation all-dark probabilities](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) $P_3,P_2,P_1$ with independent ordinate draws across blocks, fixed start distribution, the same zero spectrum, and calibrated ports. Put $w(s)=s\log(1/s)$. The [local expansion of the full Poisson spectrum](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) gives $1-M(js)\sim j w(s)/(2Z)$ for each fixed positive integer $j$.
+
+`ARGUED` For a given actual phase delay $t$ in the three active cells, put $q=(1-\cos(\gamma t))/2$ and average over the drawn ordinate $\gamma$. With $w=w(t)$ the multiple-angle formulas give leading terms $w/(4Z),w/(8Z),3w/(32Z)$ for $\mathbb E q,\mathbb E q^2,\mathbb E q^3$, respectively. The three sharing mechanisms use $\mathbb E q^3$, $\mathbb E q^2\,\mathbb E q$, and $(\mathbb E q)^3$. Integrate each from $0$ to $s$ and divide by $12s$. Since $\int_0^s w(t)^j\,dt\sim s w(s)^j/(j+1)$, the three readings satisfy
+
+$$
+P_3(s)\sim A w(s),\quad P_2(s)\sim B w(s)^2,\quad P_1(s)\sim \frac{w(s)^3}{3072Z^3},
+\qquad A=\frac1{256Z},\quad B=\frac1{1152Z^2}.
+$$
+
+Set $F=P_3-P_1$ and $G=P_2-P_1$. Form the matrix with rows at $s,2s$ and columns $F,G$. Since $w(2s)/w(s)\to2$, its determinant satisfies $\Delta(s,2s)\sim2ABw(s)^3=w(s)^3/(147456Z^3)>0$. Every sufficiently small rational $s>0$ and its double therefore identify all three fractions from population means. With exact pure-preparation templates and absolute error at most $\eta$ on each mixture reading, the absolute row sums of the inverse are asymptotic to $5/(2Aw(s))$ and $3/(2Bw(s)^2)$. Multiplication by $\eta$ bounds the worst errors in the full-sharing and pair-sharing fractions. Shortening the exposure raises the precision requirement faster for the pair-sharing fraction.
+
+<a id="jump-clock-prime-fractions-rational-certificate"></a>
+
+**Which two exposures give a certified numerical separation?** `CERT` In the [three-channel experiment](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) take $x=1/120$ and $y=1/30$, or instrument settings $t=2,8$ since $\ell=t/240$. The following full-spectrum enclosures concern population probabilities. With rows at $x,y$ and columns $F=P_3-P_1$, $G=P_2-P_1$, they give $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$.
+
+| $\ell$ | $F(\ell)$ | $G(\ell)$ |
+|---|---|---|
+| $1/120$ | $(0.003155,0.003317)$ | $(0.0003625,0.0003857)$ |
+| $1/30$ | $(0.007627,0.008126)$ | $(0.001661,0.001871)$ |
+
+Put $h=1/10$, $D(v)=1-M(v)$. The [full-spectrum bounds](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion) give $Y(h)\in(-0.007181,-0.006647)$ and $Z<0.04614$. Summing $2/(1+(\widehat\gamma+3\times10^{-9})^2)$ over the first $10142$ tabulated positive ordinates gives $Z>0.04586$. On $0<v\le h$ the explicit formula gives $|Y''(v)-1/(2v)+7/4|<1/12$. Indeed, replacing $e^{v/2}v/\sinh v$ by $1+v/2$ costs at most $v^2 e^{h/2}(1/8+\cosh(h)/6)$. The other errors are bounded by $Z+2(\cosh(h/2)-1)$. Subtract $v\log(v)/2-7v^2/8$ from $Y$ and use the linear interpolation remainder at $0,h$. With $v\log(h/v)=0$ at zero, this encloses $D(v)$ by
+$$
+\frac vh+\frac1Z\left(-\frac vhY(h)+\frac v2\log(h/v)-\frac78v(h-v)\ \pm\frac{v(h-v)}{24}\right).
+$$
+
+For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)

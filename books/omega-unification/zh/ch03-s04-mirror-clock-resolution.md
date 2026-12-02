@@ -2,6 +2,8 @@
 
 ## 六次重逢读数的有限钟速分辨率 {#clock-field-six-reunion-readings}
 
+<a id="六次重逢读数的有限钟速分辨率"></a>
+
 <a id="ou-c7-mirror-clock-einstein-hessian"></a>
 
 **把两段正交弧的顺序对换，两份读数的和还能测出什么？** `MODEL` 考虑更广的定常时空 $g=\Omega(\mathbf x)^2\eta$，其中 $\eta$ 为闵可夫斯基度量，$\Omega>0$ 有三阶连续导数。保持同一套标记的光学直角坐标，在出发点 $p$ 用该点静止钟标定，令 $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$。沿用[直角钟实验](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-einstein-right-turn-clock-slice)的时间表，$R$ 在固定光学坐标中计量。将各路固有时除以 $\Omega(p)T\sqrt{1-v^2/c^2}$，读数为沿路平均 $M=\int_0^1 f(\mathbf x(u))du$。这里 $u=t/T$。取正交单位向量 $e,j$，直达路为 $\mathbf x_D=p+Ru(e+j)$。两条折行路分别先走 $e$、先走 $j$。置 $w=e-j$ 和 $m(u)=\min(u,1-u)$，两路坐标便是 $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$。
@@ -328,6 +330,36 @@ $$
 每半段的平均速度矢量由两端位移固定，大小均为 $rc$。在每半段分别对凹函数 $\sqrt{1-|\boldsymbol v|^2/c^2}$ 用詹森不等式，即得上界。对 $r<1$，两段各以恒定速度矢量直行才能取等，允许在中途理想折返。在 $r=1$ 的边界，两半段都必须沿光线行进，固有时为零。转动出程的方位能改变路径而保持等号及同一个全局节拍。
 
 以 $\nu=1/3$ 为例，$r=3/5,\ q=4/5$。改沿直径为 $d$ 的圆以恒速走完一周，在相同三个时刻经过起点、对径点、起点，实际速率变为 $\pi r c/2$。该路线有 $\tau/T=\sqrt{1-9\pi^2/100}\simeq0.33427$。取 $\nu=1/2$ 时，有理上界为 $3/5$，但相同时间内走完该圆已要求速率 $2\pi c/5>c$。所以把等式读成每条路径自己的钟速，需要进一步指定路线及其速度；仅给定赤道截面和抵达时刻，能推出的是这个尖锐上界。[等长太极回路的重逢时钟](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-reunion-gyroscope)
+
+<a id="clock-field-equator-acceleration-limited-clock"></a>
+
+**一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？** `MODEL` 取[极小圆弧体的有理赤道预算](#clock-field-rational-equatorial-budget)。在平直惯性实验室中，钟在 $0,T/2,T$ 三个时刻静止，位置依次为 $0,d,0$。只允许沿同一直线运动，固有加速度的大小几乎处处至多为 $a>0$，相对论动量随实验室时间绝对连续，允许瞬时切换加速度。取 $T>0$，记 $H=T/2$、$r=d/(cH)$ 和 $A=aT/(4c)$。无推力约束时，中点瞬时掉头的最大固有时比为 $q=\sqrt{1-r^2}$。
+
+`ARGUED` 每半程重新从 $t=0$ 起算，以指向该程目的地为正方向，写 $u=\gamma v/c$，则 $v/c=u/\sqrt{1+u^2}$ 且 $|\dot u|\le a/c$。因两端静止，$|u(t)|\le b(t)=(a/c)\min(t,H-t)$。给定 $0\le h\le A$，令 $u_h(t)=\min(h,b(t))$。将前后两段加减速和中间匀速段积分，得到每半程的归一化位移与固有时比
+
+$$
+r(h)=\frac{h}{\sqrt{1+h^2}}+\frac{1/\sqrt{1+h^2}-1}{A},
+\qquad Q(h)=\frac{\operatorname{arsinh}h}{A}+\frac{1-h/A}{\sqrt{1+h^2}}.
+$$
+
+峰值 $h$ 对应速率 $ch/\sqrt{1+h^2}$。由 $r'(h)=(1-h/A)/(1+h^2)^{3/2}$，函数 $r(h)$ 从零严格增加到 $r(A)=(\sqrt{1+A^2}-1)/A$。这也是可达最远赤道位置，因为 $u_A=b$ 在每一时刻都给出最大的前向速度。这与[静止到静止的最早到达时间](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)给出相同的可达范围 $0\le r\le r(A)<1$。对可达的 $r$，用 $r(h)=r$ 选定唯一的 $h$。在每个时刻，函数 $(1+hu)/\sqrt{1+u^2}$ 对 $u\le b(t)$ 恰在 $u_h(t)$ 最大。其积分是固有时加上 $h$ 倍的位移除以 $c$；后项在指定端点间固定。因此在回程反向重放这段运动，便取到全程固有时比的上界 $Q_a(r)=Q(h)$，对应的最大固有时为 $TQ_a(r)$。
+
+取 $\nu=1/3$，有 $r=3/5$。刚够到达这个赤道位置的推力满足 $aT/c=8r/(1-r^2)=15/2$，此时 $h=A=15/8$。钟可积累的最大固有时比为 $8\log(4)/15\simeq0.73936$。理想瞬时折返对应的有理数是 $4/5$。两个数的差可以在保持实验室总预算和中点不变时，由同一协议下的随行钟检验。
+
+<a id="clock-field-equator-bounded-clock-range"></a>
+
+**在同样的加速度与赤道预算内，旅钟能读出哪些固有时？** `MODEL` 沿用[三个静止事件](#clock-field-equator-acceleration-limited-clock)，要求每个半程沿直线朝其目的地单调运动，容许驻留。记 $H=T/2$、$A=aH/(2c)>0$、$r=d/(cH)$、$B(s)=s/\sqrt{1+s^2}$。以极限固有加速度从静止升到动量参数 $s$ 再减回零，两段占半程时间的比例为 $s/A$，产生归一化位移 $D(s)=(\sqrt{1+s^2}-1)/A$，使固有时相对于实验室时间损失比例 $F(s)=(s-\operatorname{arsinh}s)/A$。
+
+`ARGUED` 对 $0<r\le D(A)$ 令 $h=\sqrt{(1+Ar)^2-1}$，令 $p$ 为上一段达到最大固有时时的巡航参数，即 $D(p)+(1-p/A)B(p)=r$。整个往返的固有时比恰能取到闭区间
+$$
+1-F(h)\ \le\ \frac{\tau}{T}\ \le\ Q(p)
+=\frac{\operatorname{arsinh}p}{A}+\frac{1-p/A}{\sqrt{1+p^2}} .
+$$
+为证下界，考察一个半程，其峰值动量记为 $k$。对 $[0,k]$ 上任意连续非负函数 $f$，把积分在首次到达峰值时分开，两段均有 $\int f(u)|\dot u|\,dt\ge\int_0^k f(s)\,ds$。由 $|\dot u|\le 2A/H$，半程的时间平均满足 $\langle f(u)\rangle\ge A^{-1}\int_0^k f(s)\,ds$。取 $f=B$ 得 $D(k)\le r$，故 $k\le h$。令 $g(s)=s/(\sqrt{1+s^2}+1)$，则 $gB=1-1/\sqrt{1+s^2}$ 是瞬时钟损失。再取 $f(s)=[g(k)-g(s)]B(s)$，可得钟损失均值至多为 $F(k)+(r-D(k))g(k)$。此上界对 $k$ 的导数为 $(r-D(k))g'(k)\ge0$，因而损失最多为 $F(h)$。
+
+取任意 $p\le k\le h$，按极限加速度升降到峰值 $k$，并以该峰值巡航半程时间的 $C=(r-D(k))/B(k)$，将剩余时间用于驻留。因为 $D(k)\le r$ 且 $D(k)+(1-k/A)B(k)$ 随 $k$ 增加，故 $0\le C\le1-k/A$。所得钟读数连续地从 $Q(p)$ 变到 $1-F(h)$，在返程重复即可取遍整个区间。$r=0$ 时全程静止。$r=D(A)$ 时上下界重合，必以饱和加速、减速走完每个半程。
+
+`CERT` 取 $A=13/9,\ r=6/13$。最大、最小固有时两种半程的峰值速率分别为 $3c/5$ 和 $4c/5$，对应 $p=3/4,\ h=4/3$。两种钟比依次为 $(5+9\log2)/13$ 与 $(1+9\log3)/13$。两只旅钟一次同行，一只去程取最大、返程取最小，另一只交换顺序。把最小方案的驻留放在半程出发前；两钟均在规定时刻抵达赤道并静止。回到原点时两只钟同读 $T(6+9\log6)/26$，在赤道会合时却相差 $T[4-9\log(3/2)]/26\simeq0.013493T$。
 
 <a id="clock-field-unmatched-clock-laws"></a>
 

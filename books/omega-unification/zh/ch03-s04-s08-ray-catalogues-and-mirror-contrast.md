@@ -388,168 +388,99 @@ $$
 
 <a id="mirror-native-three-axis-coherent-cut"></a>
 
-**两段正交弧与直达弧等时，在接缝读取一次路径标号，会改变末端概率吗？** `MODEL` 使用[三轴的对数弧钟](#mirror-native-three-axis-clock-semigroup)。等长的两段锐角短弧在中点正交，直达弧角满足 $\cos c=\cos^2a$，故 $T(c)=2T(a)$。现在另行制备三个正交模式作为坐标轴标号 $0,1,2$ 的相干载体。令 $S$ 将标号循环前移一位，$S^{-1}=S^2$。只给正反两个移位指派复振幅 $u,v$，则 $uS+vS^{-1}$ 的酉性要求 $u\bar v=0$ 且 $|u|^2+|v|^2=1$。这是因为其伴随乘积中 $I,S,S^2$ 线性无关。要让两个方向在这个三模式空间内相干分支，可以再给保持原标号的振幅。
-
-`ARGUED` 等权模式上的正交投影为 $\Pi=(I+S+S^2)/3$。选定耦合频率 $\omega>0$，令传播算符为 $U(t)=I+(e^{-i\omega t}-1)\Pi$。选 $\cos a=e^{-\pi/(K\omega)}$，每段弧钟 $T(a)=-K\log\cos a=\pi/\omega$。每半程于是施以有理矩阵 $I-2\Pi$，整程为恒等。以模式 $0$ 入射，中点到三个模式的振幅为 $1/3,-2/3,-2/3$。若中点保持相干，回到 $0$ 的三条路线振幅相加为 $1$。若在中点理想测量标号并舍弃读数，第二段的条件返回率与第一段的相应到达率相同，最终返回率为
-
-$$
-\left(\frac19\right)^2+2\left(\frac49\right)^2=\frac{11}{27}.
-$$
-
-若中点操作为 $\rho\mapsto\lambda\rho+(1-\lambda)\operatorname{diag}\rho$，$0\le\lambda\le1$，返回率为 $(11+16\lambda)/27$。外部钟时、两段传播与初末探针均固定。这个有限路径振幅和采用指定的三模式耦合与中点操作，原生门给出其中的循环标号。
+[两段正交弧与直达弧等时，在接缝读取一次路径标号，会改变末端概率吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-coherent-cut)
 
 <a id="mirror-native-three-mode-prime-visibility"></a>
 
-**素数回声能区分谱相位平均和中点记录吗？** `MODEL` 采用上面的等时三模耦合器，三条路径对返回振幅的权重为 $w=(1,4,4)/9$。在中点给模式 $j$ 施加相位 $e^{id_j\Gamma_j}$，带符号纵坐标取自居中、宽度为一的泊松零点谱。记 $M(s)=\mathbb E\cos(s\Gamma)=Y(s)/Z$。每轮随机选定共享分组，同组使用一次抽取，各组独立抽取。记模式 $i,j$ 同组的概率为 $c_{ij}$。另以概率 $1-\lambda$ 独立测量中点模式标签并丢弃结果。取 $(d_0,d_1,d_2)=(0,s,-s)$，固定几何钟时，扫描相位增益。中点操作将第 $i,j$ 个非对角元乘以 $\lambda\mathbb E e^{i(d_i\Gamma_i-d_j\Gamma_j)}$，因此返回概率为
-$$
- P(s)=\frac{11}{27}+\frac{\lambda}{81}
- \left(16M(s)+32\bigl(c_{12}M(2s)+(1-c_{12})M(s)^2\bigr)\right).
-$$
-零延迟值 $P(0)=(11+16\lambda)/27$ 标定剩余可见度。若仪器保留每轮实际抽取的纵坐标，在第二段前施加相应逆相位，则所有延迟都恢复这个返回概率。中点标签若被完整测量并丢弃，即使逆转相位，返回概率仍为 $11/27$。[等时耦合器与中点测量](#mirror-native-three-axis-coherent-cut)
-
-`ARGUED` 在 $s_*=\log(2)/2$ 处，仅共享对所对应的项到达首个素数。斜率右限减左限为 $(64/81)\lambda c_{12}J$，其中 $J=\log(2)/(\sqrt2 Z)$。一般地，给模式 $i,j$ 施加相反延迟，剩余模式的延迟置零，斜率跳跃为 $4\lambda w_iw_j c_{ij}J$。当 $\lambda>0$ 时，轮换三次即可恢复三个两两共享率。共享率描述的是抽取机制，独立抽取时恰好抽中同一纵坐标也已计入独立项。[配对零点显式公式与斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-`CERT` 对模式 $1,2$，取 $d=10^{-3}$，用 $(P(s_*+d)-2P(s_*)+P(s_*-d))/d$ 估计跳跃。只要每个概率的绝对误差至多为 $10^{-4}$，跳幅误差就小于 $0.93$。由 $0.04586<Z<0.04614$ 及显式公式，在 $[0.28,0.73]$ 避开素数回声的位置，有 $|M''|\le(Z+2\cosh(0.365)+(1-e^{-0.56})^{-1})/Z<110$。在 $s_*$ 两旁 $0.01$ 之内取半宽 $0.05$ 的对称割线，由 $|M|\le1$ 得 $|M'|\le20+110(0.05)/2<23$。代入返回概率公式，这个邻域中跳点两侧的 $|P''|<527$。三点跳幅估计的总误差至多为 $527d+4\times10^{-4}/d$。当 $\lambda=1$ 时，$c_{12}=0$ 的跳幅为零，$c_{12}=1$ 的跳幅大于 $8$，阈值 $4$ 可区分这两种制备。[完整零谱的归一化界](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-prime-fractions-rational-certificate)
-
-对一个三模输入只施加一次这样的对角相位通道，即使遍历全部延迟和末端测量，结果也只依赖两两共享率。当 $\lambda=0$ 时，每种分组混合对应的平均通道都会完全消去模式间的相干性。单凭该通道，三者全共享比例 $q$ 的可行区间是 $[0,1]$。可见度为正时，通道能确定三个两两共享率。固定一组可行的两两共享率后，$q$ 的精确可行区间为
-$$
-\max\!\left(0,\frac{c_{01}+c_{02}+c_{12}-1}{2}\right)\le q\le\min_{i<j}c_{ij}.
-$$
-因为仅一对共享的三个比例为 $c_{ij}-q$，全独立比例为 $1-\sum_{i<j}c_{ij}+2q$。例如，$1/4$ 全共享、$3/4$ 全独立，与三种仅一对共享各占 $1/4$、全独立占 $1/4$，会产生完全相同的通道。这个歧义针对一次相位通道读出。[三台探测器的实验](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions)还测量三台联合点击的概率。
+[素数回声能区分谱相位平均和中点记录吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-prime-visibility)
 
 <a id="mirror-native-three-mode-joint-phase"></a>
 
-**同一轮内的两枚探针能确定剩余的三者全共享比例吗？** `MODEL` 将两枚可区分的三模探针制备在 $(|0,1\rangle+|2,2\rangle)/\sqrt2$。对两探针分别施加同一个对角相位变换，模式 $j$ 的相位为 $s\Gamma_j$，在同一轮内两者使用**同一组实际抽取的纵坐标** $(\Gamma_0,\Gamma_1,\Gamma_2)$。联合投影回制备的叠加态，成功概率为 $(1+C)/2$，其中 $C=\mathbb E\cos(s(\Gamma_0+\Gamma_1-2\Gamma_2))$。这里需要相干制备和联合测量。若两条历史的相干项具有固定的已知可见度 $v>0$，则实测对比为 $vC$，零延迟可标定 $v$。
-
-`ARGUED` 记 $a=M(s)$、$b=M(2s)$。五种分组按全共享、仅 $01$ 共享、仅 $02$ 共享、仅 $12$ 共享、全独立排列，各自的对比为 $1,b^2,a^2,a^2,a^2b$。代入[两两共享率](#mirror-native-three-mode-prime-visibility)得
-$$
- C=a^2b+c_{01}(b^2-a^2b)+(c_{02}+c_{12})(a^2-a^2b)+qA,\qquad
- A=(1-b)(1+b-2a^2).
-$$
-由于 $1+b=2\mathbb E\cos^2(s\Gamma)$，该系数等于 $2(1-b)\operatorname{Var}(\cos(s\Gamma))$，由此可以直接判定本探针是否退化。如果为第二枚探针独立重抽整组三个纵坐标，得到的是两份单次通道的乘积，单次读出的歧义依然存在。
-
-`CERT` 在 $s=1/20$ 处，[完整零谱插值](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-prime-fractions-rational-certificate)给出 $0.0892<a<0.1021$、$-0.1566<b<-0.1440$。取 $h=1/10$，在 $h/2,h$ 两处代入已有的 $1-M$ 界，并使用相同的 $Z$ 和 $Y(h)$ 标定区间。由端点代入得 $0.94<A<0.98$。两两共享率和谱标定精确时，若 $C$ 的绝对误差至多为 $\eta$，则 $q$ 的误差至多为 $\eta/0.94$。对于 $c_{01}=c_{02}=c_{12}=1/4$、$q$ 各为 $1/4$ 与 $0$ 的两种制备，联合投影概率相差 $vA/8>0.1175v$。将这一组联合读数与三个两两共享率结合，即可确定全部五种分组的比例。
+[同一轮内的两枚探针能确定剩余的三者全共享比例吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-joint-phase)
 
 <a id="mirror-native-three-mode-partition-visibility"></a>
 
-**若每种分组的可见度都未知，要用几枚探针才能确定共享比例？** `MODEL` 每轮以概率 $p_\pi$ 选择分组 $\pi$，按上述方式抽取三个带符号的纵坐标。同轮所有探针使用这一组纵坐标。给定 $\pi$，每枚探针以概率 $v_\pi$ 保留相干性，否则其模式完全退相干。给定分组后，各探针的退相干事件相互独立，也独立于纵坐标。每种分组的可见度对所有模式对和延迟都相同，包括零延迟。若两条模式历史恰在 $r$ 枚探针上不同，则它们的非对角元乘以各分组相位因子的加权和，权重为 $p_\pi v_\pi^r$。因为每一处标签不同都需要该探针的非对角元得以保留。
-
-`CERT` 即使所有可见度都严格为正，也有两种制备使**至多两枚并行探针的全部实验**得到相同结果。按全共享、仅 $01$ 共享、仅 $02$ 共享、仅 $12$ 共享、全独立排序，分别取 $m=(4,2,2,2,5)$ 和 $m=(2,4,4,4,1)$，并令
-$$
-p_\pi=m_\pi^2/53,\qquad v_\pi=1/m_\pi.
-$$
-在 $r=1$ 时，两种制备的总权重均为 $15/53$，共享任一指定模式对的分组权重和均为 $6/53$。这两个数确定任意延迟下仅一个标签不同的相干项。在 $r=2$ 时，两种制备的每个分组权重均为 $1/53$。对角元也相同，所以任意并行输入态和末端测量都无法区分两者。取三探针叠加态 $(|0,0,0\rangle+|1,1,1\rangle)/\sqrt2$，将延迟全设为零，再投影回制备态。对比为 $\sum_\pi p_\pi v_\pi^3$，两种制备的投影概率恰好相差 $3/1060$。
-
-`ARGUED` 在可见度均为正的一般情形下，三枚并行探针也足够。对 $r=2,3$ 各做五种设置，分别重建五个权重 $x_\pi=p_\pi v_\pi^r$。每次使用在**全部** $r$ 枚探针上标签都不同的两条历史的等幅叠加。需要将较短的相位实验扩展到 $r$ 枚时，在每枚新增探针上为两条历史分配相异标签，延迟置零。这些探针仍经历退相干。所有延迟均为零时，由对比 $2P-1$ 读出总量 $X=\sum x_\pi$。依次选三个模式对，在第一枚探针的两个标签上施加相反延迟 $s,-s$，其余探针的延迟为零。记 $a=M(s)$、$b=M(2s)$、$B_{ij}=\sum_{\pi:i\sim_\pi j}x_\pi$，则对比为 $a^2X+(b-a^2)B_{ij}$。最后对两枚探针使用[两历史的联合设置](#mirror-native-three-mode-joint-phase)，其余探针延迟为零，得到对比
-$$
- a^2bX+B_{01}(b^2-a^2b)+(B_{02}+B_{12})(a^2-a^2b)
-       +(1-b)(1+b-2a^2)x_{\rm all}.
-$$
-在 $s=1/20$，完整零谱的界给出 $|b-a^2|>0.15$ 和 $(1-b)(1+b-2a^2)>0.94$。三组两两共享权重与 $x_{\rm all}$ 通过减法确定五个权重。将两次重建的结果记为 $y_\pi=p_\pi v_\pi^2$ 和 $z_\pi=p_\pi v_\pi^3$。当 $y_\pi>0$ 时，得到 $v_\pi=z_\pi/y_\pi$、$p_\pi=y_\pi^3/z_\pi^2$。若所有可见度均为正，这十种设置可确定全部分组概率及每个正概率分组的可见度。此时 $y_\pi=0$ 意味着该分组的概率为零，其可见度可以取任意正值。若允许零可见度，剩余质量 $1-\sum_{y_\pi>0}p_\pi$ 可以任意分配给 $y_\pi=0$ 的分组，其中分到正质量的分组必有零可见度。
+[若每种分组的可见度都未知，要用几枚探针才能确定共享比例？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-partition-visibility)
 
 <a id="mirror-native-three-mode-dictionary-tags"></a>
 
-**若不同抽取可以相关，观测到相同纵坐标就能确认它们共用一次抽取吗？** `MODEL` 取一个有限的带符号零点纵坐标表，三个模式的边缘分布均为 $\mu(g)>0$，并设完整的三元联合分布 $P$ 已知。比例为 $q$ 的试验把从 $\mu$ 抽取的一项同时赋给三个模式。其余试验分别为三个模式赋值，允许使用具有这些边缘分布的任意联合分布。此时精确可行区间是
-$$
- 0\le q\le\min_g P(g,g,g)/\mu(g).
-$$
-从每个对角原子减去 $q\mu(g)$ 后须有非负剩余测度。反之，若 $q<1$，将剩余测度除以 $1-q$，即得所需的联合分布。若 $q=1$，则全部质量必落在对角线上并服从 $\mu$。例如，将带符号的泊松零点谱限制到首对 $\pm\gamma_1$。三次独立公平符号抽取，与在 $1/4$ 的试验中共享同一公平符号、其余试验均匀取六种非恒定符号三元组，有相同的三元分布。可行区间为 $[0,1/4]$。凡使用这一组三元值且只响应其数值的相位探针，无论有多少枚，其统计量在这两种制备中均相同。
-
-`ARGUED` 即使不同组所赋的纵坐标彼此相关，仍可在制备源标定全部五种共享比例。对每次实际抽取独立生成一个已知偏置 $p$ 的伯努利标签，它与纵坐标及共享分组均独立。凡使用同一次抽取的模式都复制该标签。每轮标定都读出三个源端标签 $T_i$，保留全部试验。记 $X_i=T_i-p$。设模式 $i,j$ 同组的概率为 $c_{ij}$，三者全共享的概率为 $q$，则
-$$
- \mathbb E(X_iX_j)=p(1-p)c_{ij},\qquad
- \mathbb E(X_0X_1X_2)=p(1-p)(1-2p)q.
-$$
-当仅一对共享或全部分开时，三重积中总有一个独立且均值为零的单项。三者全共享时，得到伯努利变量的三阶中心矩。对每次抽取取两个新公平比特的逻辑与即可实现 $p=1/4$，两个系数为 $3/16$ 和 $3/32$。三个仅一对共享的比例为 $c_{ij}-q$，全部分开的比例为 $1-\sum_{i<j}c_{ij}+2q$。这种标定须在源端取得抽取与模式之间的分配信息，相干路径中不必测量实际占据的模式。
-
-对于公平标签，令 $S_i=2T_i-1$。三个符号同时翻转保持其联合律，得到
-$$
- \Pr(S=s)=\frac18\left(1+\sum_{i<j}c_{ij}s_i s_j\right),\qquad s_i\in\{-1,1\}.
-$$
-故两两共享率相同的制备用公平标签产生完全相同的三标签记录。引入偏置即可得到所缺的三阶矩。[固定两两共享率时的单次读出歧义](#mirror-native-three-mode-prime-visibility)
+[若不同抽取可以相关，观测到相同纵坐标就能确认它们共用一次抽取吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-dictionary-tags)
 
 <a id="mirror-native-paired-heights-at-log-four"></a>
 
-**在素数幂延迟上，至少保留几对零点才能辨认共享分组？** `MODEL` 采用[同轮探针](#mirror-native-three-mode-joint-phase)，取单位可见度，分组之间独立抽取。把宽度为一的带符号泊松谱限制到前 $H$ 个正纵坐标及其共轭并重新归一化，按重数计。令 $H=\infty$ 表示完整零谱。记 $a=M_H(s)$、$b=M_H(2s)$、$U=\cos(s\Gamma)$。给待测的一对模式施加**相同**的延迟 $s$。在这两条历史之间，共享同次抽取的相位相消，因此对比为 $a^2+(1-a^2)c_{ij}$。固定两两共享率时，两探针设置中全共享比例的系数为 $A_H$。有
-$$
- B_H=1-a^2=S_H+V_H,\qquad A_H=(1-b)(1+b-2a^2)=4S_HV_H,\qquad
- S_H=\mathbb E(1-U^2),\quad V_H=\operatorname{Var}(U).
-$$
-若 $H=1$，纵坐标的符号公平，而 $U$ 为常数。即使读取全部三个带符号纵坐标，也只会得到由三个两两共享率决定的[公平标签分布](#mirror-native-three-mode-dictionary-tags)。用同一组数值再增加探针仍然保有歧义。
-
-`CERT` 对**每个** $2\le H\le\infty$ 和 $|s-\log4|\le0.001$，都有 $B_H>0.90$、$A_H>0.80$。因此在同一实际延迟下，先前两种具有 $c_{ij}=1/4$、全共享比例各为 $1/4,0$ 的制备，其联合投影概率之差为 $A_H/8>0.10$。这里允许共同的延迟标定误差。如果两种制备具有各自独立的延迟误差，则须另外比较。
-
-复算时将规定的延迟区间等分成八段。取前 $256$ 个正纵坐标 $\gamma_j$，给每个表值加上半宽 $3\times10^{-9}$ 的误差。令 $w_j=2/(1+\gamma_j^2)$、$u_j=\cos(s\gamma_j)$，依次累加 $Z_n=\sum w_j$、$F_n=\sum w_ju_j$、$G_n=\sum w_ju_j^2$。将区间向外舍入，代入 $a=F_n/Z_n$、$S_n=1-G_n/Z_n$、$V_n=G_n/Z_n-a^2$，得到对 $2\le n\le256$ 均有 $B_n>0.9057$、$A_n>0.8024$。任何更高截断赋予这 $256$ 对零点的质量比例至少为 $r=Z_{256}/0.04614$。由非负性和全方差公式，$S_H\ge rS_{256}$、$V_H\ge rV_{256}$。在八段延迟区间上均有 $rB_{256}>0.9209$、$r^2A_{256}>0.8286$。[零点表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [完整零谱质量界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
-
-`ARGUED / CERT` 在 $s_0=\log4$ 处，完整谱曲线还具有斜率跳跃。令 $a=M_\infty(s_0)$、$b=M_\infty(2s_0)$、$Z=Z_\infty$、$J=\log2/(2Z)$。素数幂 $4,16$ 分别使 $M_\infty(s)$ 与 $M_\infty(2s)$ 关于 $s$ 的斜率右限减左限恰好同为 $J$。这里倍增的自变量贡献了因子二。因此
-$$
- [B'_\infty]=-2aJ\in(0.60,0.79),\qquad
- [A'_\infty]=J\bigl(-4a(1-b)+2(a^2-b)\bigr)\in(1.03,1.62).
-$$
-取前 $10142$ 对零点，求其权重分别乘两个余弦的和，给每个分子加上 $\pm(0.04614-Z_{10142})$ 的尾项区间，再除以 $Z\in[Z_{10142},0.04614]$，即可得到 $-0.05208<a<-0.04003$、$-0.000038<b<0.01177$。有限高度的余弦和均为解析函数。若遗漏的质量比例为 $t$，由条件分布有 $\sup_s|M_H(s)-M_\infty(s)|\le2t$，由以上多项式有 $\sup_s|A_H(s)-A_\infty(s)|\le24t$。因此在任何给定的正幅值容差下，足够高的有限截断都能拟合全谱曲线，尽管有限截断的精确斜率跳跃为零。[配对零点显式公式在素数幂处的跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+[在素数幂延迟上，至少保留几对零点才能辨认共享分组？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-paired-heights-at-log-four)
 
 <a id="mirror-native-prime-four-independent-drift"></a>
 
-**两间实验室各自选择截断高度，还能用同一个概率阈值吗？** `CERT` 仍使用单位可见度的两探针联合投影，允许两间实验室各自选择至少含两对零点的前缀，也允许实际延迟独立落在 $|s-\log4|\le0.001$ 内。三项两两共享率都等于 $1/4$。三者全共享比例为 $1/4$ 时，联合投影概率为 $P_+=(1+(1+3a^2b)/4)/2$。三者全共享比例为零时，概率为 $P_0=(1+(b^2+2a^2+a^2b)/4)/2$。这里的 $a=M_H(s)$ 和 $b=M_H(2s)$ 均取实施该次测量的实验室的谱与延迟。在所有允许的截断与延迟上，
-$$
- P_+>0.62400,\qquad P_0<0.52414.
-$$
-因此，即使两间实验室都不报告自己的截断高度和延迟偏差，只要概率读数的绝对误差至多为 $0.0498$，单阈值 $0.574$ 即可区分两种制备。
-
-使用[八段延迟区间与前 256 对零点](#mirror-native-paired-heights-at-log-four)。对每个含 $2\le n\le256$ 对的前缀，分别用 $\cos(s\gamma_j)$、$\cos(2s\gamma_j)$ 直接累加两个余弦分子。除以 $Z_n$ 后将所得区间代入两个概率多项式，独立取 $P_+$ 的最小下端点与 $P_0$ 的最大上端点。对于更高的截断，各分子均加上 $\pm(0.04614-Z_{256})$ 的区间，分母则取自 $[Z_{256},0.04614]$。这包括完整零谱，也允许尾部各相位任意取值。向外舍入前得到的全局下界大于 $0.6240019$，全局上界小于 $0.5241364$。此误差预算针对总体概率的估计，可同时计入有限样本与仪器误差。
-
-<a id="mirror-native-tetra-record-phase-threshold"></a>
-
-**同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？** `MODEL` 四条等时路径分别在同一二能级环境留下 $e_1=(1,0)$ 以及 $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$，$k=0,1,2$。记 $G_{ij}=e_i^*e_j$。把这次制备与完全去相干的记录混合，得到 $C(p)=pG+(1-p)I$，其中 $0\le p\le1$。实验用同一相位参考测量成对复内积，并假定对角已归一。四面体记录在相位阻尼中的几何见 [Kayser、Luoma 与 Strunz](https://doi.org/10.1103/PhysRevA.92.052117)。
-
-`ARGUED` 逐项计算得 $\sum_j e_je_j^*=2I_2$，故 $G^2=2G$，且 $i\ne j$ 时 $|G_{ij}|=1/\sqrt3$。取投影 $P=G/2$，以 $F(C)=\operatorname{tr}(PC)/4$ 作为读数，则 $F(C(p))=(1+p)/2$。遍历单位模长的标量相位向量 $z$，对二能级单位向量 $\psi$ 先对齐四项的相位，可得
-
-$$
-\max_{|z_j|=1}F(zz^*)=\frac18\left(\max_{\|\psi\|=1}\sum_j|e_j^*\psi|\right)^2
-=\frac{2+\sqrt3}{4}.
-$$
-
-为验证第二个等号，设 $x_j=|e_j^*\psi|^2$。四个布洛赫单位向量 $n_j$ 是正四面体顶点，满足 $\sum n_j=0,\ \sum n_j n_j^\top=4I_3/3$。以 $\psi$ 的布洛赫单位向量 $u$ 写 $x_j=(1+n_j\cdot u)/2$，得到 $\sum x_j=2,\ \sum x_j^2=4/3$。若一项为 $0$ 或 $1$，其余三项由这两式强制相等。在 $0<x_j<1$ 的约束极值上，$1/(2\sqrt{x_j})$ 是 $x_j$ 的仿射函数；严格凸性使四项至多取两个不同值。若一值只有一项，两约束会使单项达到边界。余下内点只须比较两两相等的情形，两个取值为 $(1\pm1/\sqrt3)/2$。这时 $\bigl(\sum\sqrt{x_j}\bigr)^2=4+4\sqrt{2/3}$；两种边界的平方分别为 $6$ 和 $4+2\sqrt3$。最大值在 $\psi=e_1$ 达到。
-
-反过来，令 $A=\sqrt3G+(1-\sqrt3)I$。四列的每一项模长都为一。等概率使用这四个相位向量给出 $AA^*/4=C(\sqrt3/2)$。独立公平符号的相关矩阵为 $I$，与它继续混合就覆盖全部 $0\le p\le\sqrt3/2$。故在这族制备中，允许任意相关的随机标量相位恰好能解释 $p\le\sqrt3/2$。若实验给每个非对角复内积的误差模界 $\epsilon$，十二项对 $F$ 的总误差至多为 $\sqrt3\,\epsilon/2$。实测读数减去这一项后仍超过 $(2+\sqrt3)/4$，即可排除整类相位噪声。
+[两间实验室各自选择截断高度，还能用同一个概率阈值吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-prime-four-independent-drift)
 
 <a id="mirror-native-three-record-phase-mixtures"></a>
 
-**即使读到了三条路径的全部记录内积，仅凭一次接缝前后的路径测量，能断定是哪种机制产生了它们吗？** `MODEL` 在[等时三模式接缝](#mirror-native-three-axis-coherent-cut)处，标号 $j$ 保持不变，同时环境进入单位态 $e_j$。实验可任意制备和测量路径，环境在这次使用后被舍弃。若 $G_{jk}=\langle e_j,e_k\rangle$ 对第二变量线性，路径输入矩阵的 $jk$ 元就乘以 $G_{kj}$。对于一组随机的单位复数 $z_j$，逐路施加相位 $z_j$，再对随机选择取平均，也得到这种形式，其中 $G_{jk}=\mathbb E(\bar z_j z_k)$。
+[即使读到了三条路径的全部记录内积，仅凭一次接缝前后的路径测量，能断定是哪种机制产生了它们吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-record-phase-mixtures)
 
-`ARGUED` 对三个标号，每一个正半定、对角为一的复相关矩阵都有单位相位的概率混合分解。取书中给出的分解后，随机相位通道在每个矩阵单位 $|j\rangle\langle k|$ 上和环境模型给出相同的系数 $G_{kj}$。这组矩阵单位是整个算子空间的一组基，两种演化因此在任意路径输入上相等。张量恒等通道后仍相等，故带辅助量子系统的实验也有同样的统计。[三阶相位分解](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-omega-phase-correlation)
+<a id="mirror-native-three-axis-record-tomography"></a>
 
-因此即使探针带辅助量子系统，任意只经过一次接缝的路径实验也能由相应的随机相位模型重现。给定具体的相位噪声分布时，观测到的内积仍可能排除该分布。重复使用同一环境时，跨次相关需要另行测量。[复相关矩阵的极点，Li 与 Tam](https://doi.org/10.1137/S0895479892240683) · [低维退相干通道，Buscemi 等](https://doi.org/10.1103/PhysRevLett.95.090501)
+[两段演化结束后，若返回原端口的概率为 $11/27$，能据此判定观察者在中点保存了路径标号吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-record-tomography)
 
-<a id="mirror-equator-acceleration-limited-clock"></a>
+<a id="mirror-quarter-equal-clock-onboard-turn"></a>
 
-**一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？** `MODEL` 取[极小圆弧体的有理赤道预算](#mirror-s-arc-rational-equatorial-budget)。在平直惯性实验室中，钟在 $0,T/2,T$ 三个时刻静止，位置依次为 $0,d,0$。只允许沿同一直线运动，固有加速度的大小几乎处处至多为 $a>0$，相对论动量随实验室时间绝对连续，允许瞬时切换加速度。取 $T>0$，记 $H=T/2$、$r=d/(cH)$ 和 $A=aT/(4c)$。无推力约束时，中点瞬时掉头的最大固有时比为 $q=\sqrt{1-r^2}$。
+**一次正交与两次正交可以同地、同时、等钟重逢。再给双方同一条行进指令，会走到哪里？** `MODEL` 取静态乘积时空 $dt^2-R^2ds^2_{S^3}$，$c=1$、$R=2/\pi$，所以每条大圆的四分之一弧长为一。沿用[两条路线的等钟标定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)，从 $1$ 前往 $i$。直接路线先静止 $9/4$，再以速率 $12/13$ 走一段。折线经 $j$，以速率 $3/5$ 走两段，允许在转角瞬时换向。双方都在实验室时刻 $10/3$ 抵达。直接钟记录 $9/4+(13/12)(5/13)=8/3$，折线钟记录 $(10/3)(4/5)=8/3$。这些等式规定了速率与等待时间。
 
-`ARGUED` 每半程重新从 $t=0$ 起算，以指向该程目的地为正方向，写 $u=\gamma v/c$，则 $v/c=u/\sqrt{1+u^2}$ 且 $|\dot u|\le a/c$。因两端静止，$|u(t)|\le b(t)=(a/c)\min(t,H-t)$。给定 $0\le h\le A$，令 $u_h(t)=\min(h,b(t))$。将前后两段加减速和中间匀速段积分，得到每半程的归一化位移与固有时比
+`ARGUED` 先用随空间 Levi-Civita 连接平行输运的有向指针。沿一段正交弧 $x\to y$，初始切向 $y$ 变为 $-x$，与 $x,y$ 都垂直的方向保持固定。若初始指针是 $j$，直接路线把它送为 $j$；折线第一段把它送为 $-1$，第二段仍为 $-1$。令双方从重逢点 $i$ 出发，沿各自指针走相同圆心角 $\theta$。两个末端是
 
 $$
-r(h)=\frac{h}{\sqrt{1+h^2}}+\frac{1/\sqrt{1+h^2}-1}{A},
-\qquad Q(h)=\frac{\operatorname{arsinh}h}{A}+\frac{1-h/A}{\sqrt{1+h^2}}.
+x_{\rm direct}=i\cos\theta+j\sin\theta,\qquad
+x_{\rm via}=i\cos\theta-1\sin\theta .
 $$
 
-峰值 $h$ 对应速率 $ch/\sqrt{1+h^2}$。由 $r'(h)=(1-h/A)/(1+h^2)^{3/2}$，函数 $r(h)$ 从零严格增加到 $r(A)=(\sqrt{1+A^2}-1)/A$。这也是可达最远赤道位置，因为 $u_A=b$ 在每一时刻都给出最大的前向速度。这与[静止到静止的最早到达时间](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)给出相同的可达范围 $0\le r\le r(A)<1$。对可达的 $r$，用 $r(h)=r$ 选定唯一的 $h$。在每个时刻，函数 $(1+hu)/\sqrt{1+u^2}$ 对 $u\le b(t)$ 恰在 $u_h(t)$ 最大。其积分是固有时加上 $h$ 倍的位移除以 $c$；后项在指定端点间固定。因此在回程反向重放这段运动，便取到全程固有时比的上界 $Q_a(r)=Q(h)$，对应的最大固有时为 $TQ_a(r)$。
+再走一个象限，双方分别到 $j$ 和 $-1$，其方向点的内积为零。若由外部标架直接指向同一目标 $j$，两者都到 $j$。指令所用的参照系是这里可检验的差别。
 
-取 $\nu=1/3$，有 $r=3/5$。刚够到达这个赤道位置的推力满足 $aT/c=8r/(1-r^2)=15/2$，此时 $h=A=15/8$。钟可积累的最大固有时比为 $8\log(4)/15\simeq0.73936$。理想瞬时折返对应的有理数是 $4/5$。两个数的差可以在保持实验室总预算和中点不变时，由同一协议下的随行钟检验。
+任意单位初始指针 $a i+b j+d k$ 在两条路线后分别为 $-a+bj+dk$ 和 $-b-aj+dk$，二者内积恰为 $d^2$。同样续行后，两末端内积为 $\cos^2\theta+d^2\sin^2\theta$。当 $\sin\theta=0$ 时，一切指针都给出相同位置。其余角度恰有 $+k,-k$ 两个有向指针给出相同位置。沿 $j$ 的指针给出上面的直角结果。这里计算的是圆球的平行输运。两路的几何末端不同时，要复现两个末端，确定性控制器就必须能区分在 $i$ 的两个状态，例如读取随身指针或一位路线记录。固定的原生门字以 $i$ 为输入时，只给出一个带符号的输出。初始指针为 $j$ 且续行一个象限时，直达分支选用原生地址 $65$，折行分支选用地址 $10$，即可分别复现带符号的末端 $j$ 与 $-1$。从 $i$ 出发，原生门字的末端限于 24 个带符号的 Hurwitz 单位。连续圆弧及其计时由几何模型给出。
 
-<a id="mirror-equator-bounded-clock-range"></a>
+<a id="mirror-quarter-midpoint-three-first-arrivals"></a>
 
-**在同样的加速度与赤道预算内，旅钟能读出哪些固有时？** `MODEL` 沿用[三个静止事件](#mirror-equator-acceleration-limited-clock)，要求每个半程沿直线朝其目的地单调运动，容许驻留。记 $H=T/2$、$A=aH/(2c)>0$、$r=d/(cH)$、$B(s)=s/\sqrt{1+s^2}$。以极限固有加速度从静止升到动量参数 $s$ 再减回零，两段占半程时间的比例为 $s/A$，产生归一化位移 $D(s)=(\sqrt{1+s^2}-1)/A$，使固有时相对于实验室时间损失比例 $F(s)=(s-\operatorname{arsinh}s)/A$。
+**观察者只接收闪光，能读出折线经过了赤道的哪一侧吗？** `MODEL` 在静态圆球乘积时空中，半径为 $R$，取 $c=1$。折线的中点为 $m=bj+ck$。携初始指针 $+i$，在重逢点 $i$ 沿随身方向续行已知角 $0<\theta\le\pi/2$，在 $x=i\cos\theta-m\sin\theta$ 发出一次闪光。接收站位于 $j,-j,k$，共享时钟零点，发射时刻未知。最早光信号走最短大圆弧。令 $s=\sin\theta$，$t_0$ 为发射时刻加 $R\pi/2$，则三个首达时刻分别为
 
-`ARGUED` 对 $0<r\le D(A)$ 令 $h=\sqrt{(1+Ar)^2-1}$，令 $p$ 为上一段达到最大固有时时的巡航参数，即 $D(p)+(1-p/A)B(p)=r$。整个往返的固有时比恰能取到闭区间
 $$
-1-F(h)\ \le\ \frac{\tau}{T}\ \le\ Q(p)
-=\frac{\operatorname{arsinh}p}{A}+\frac{1-p/A}{\sqrt{1+p^2}} .
+t_j=t_0+R\arcsin(bs),\quad t_{-j}=t_0-R\arcsin(bs),\quad t_k=t_0+R\arcsin(cs).
 $$
-为证下界，考察一个半程，其峰值动量记为 $k$。对 $[0,k]$ 上任意连续非负函数 $f$，把积分在首次到达峰值时分开，两段均有 $\int f(u)|\dot u|\,dt\ge\int_0^k f(s)\,ds$。由 $|\dot u|\le 2A/H$，半程的时间平均满足 $\langle f(u)\rangle\ge A^{-1}\int_0^k f(s)\,ds$。取 $f=B$ 得 $D(k)\le r$，故 $k\le h$。令 $g(s)=s/(\sqrt{1+s^2}+1)$，则 $gB=1-1/\sqrt{1+s^2}$ 是瞬时钟损失。再取 $f(s)=[g(k)-g(s)]B(s)$，可得钟损失均值至多为 $F(k)+(r-D(k))g(k)$。此上界对 $k$ 的导数为 $(r-D(k))g'(k)\ge0$，因而损失最多为 $F(h)$。
 
-取任意 $p\le k\le h$，按极限加速度升降到峰值 $k$，并以该峰值巡航半程时间的 $C=(r-D(k))/B(k)$，将剩余时间用于驻留。因为 $D(k)\le r$ 且 $D(k)+(1-k/A)B(k)$ 随 $k$ 增加，故 $0\le C\le1-k/A$。所得钟读数连续地从 $Q(p)$ 变到 $1-F(h)$，在返程重复即可取遍整个区间。$r=0$ 时全程静止。$r=D(A)$ 时上下界重合，必以饱和加速、减速走完每个半程。
+从前两站的平均值读出 $t_0$。于是 $b=\sin((t_j-t_0)/R)/s$，$c=\sin((t_k-t_0)/R)/s$。同一次闪光就确定有向中点。
 
-`CERT` 取 $A=13/9,\ r=6/13$。最大、最小固有时两种半程的峰值速率分别为 $3c/5$ 和 $4c/5$，对应 $p=3/4,\ h=4/3$。两种钟比依次为 $(5+9\log2)/13$ 与 $(1+9\log3)/13$。两只旅钟一次同行，一只去程取最大、返程取最小，另一只交换顺序。把最小方案的驻留放在半程出发前；两钟均在规定时刻抵达赤道并静止。回到原点时两只钟同读 $T(6+9\log6)/26$，在赤道会合时却相差 $T[4-9\log(3/2)]/26\simeq0.013493T$。
+`ARGUED` 对整个实赤道圆，未知公共时移使两座固定接收站只留下一个连续的到时差 $D(m)$。函数 $D(m)-D(-m)$ 在半圈后变号，故至少一对对径点无法区分。上述三站达到了最少站数。若每个时间戳的绝对误差至多 $\eta$，两个扣除基准后的时间误差 $u,v$ 满足 $|u|\le\eta,\ |u|+|v|\le2\eta$，因为前两站的半差绝对值与半和绝对值之和至多 $\eta$。正弦函数为 $1$-Lipschitz，故原始重建在 $(b,c)$ 平面的欧氏误差至多 $2\eta/(R\sin\theta)$。续行角趋于零时，同一时间分辨率对应更大的方向误差。
+
+<a id="mirror-quarter-receiver-first-prime"></a>
+
+**两只钟同读之后，怎样把一个可测的路线差接到素数谱上？** `MODEL` 仍取 $R=2/\pi$。从 $i$ 沿两条路线带来的 $j,-1$ 指针各走同一角 $\theta\in[0,\pi/2]$，两端在同一实验室时刻发光。静止于 $j$ 的接收站与两个光源的圆心角分别为 $\pi/2-\theta$ 和 $\pi/2$，测得首达时差 $\delta=R\theta$。保存两个时间戳，再用共用相位参考制备两个等幅、同时到达合束器的相干通道。把两时间戳之差按单位增益转成相位差 $\Gamma\delta$。这是由读出装置施加的耦合。
+
+`ARGUED` 用书中[经典临界线声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出的有符号零点纵坐标 $\gamma$。每次独立抽取一个 $\Gamma$，两通道共用此次抽样。按重数给每个条目概率 $1/[Z(1+\gamma^2)]$，$Z=\sum_\gamma(1+\gamma^2)^{-1}$。写 $F(u)=\mathbb E\cos(\Gamma u)$，则平衡合束器的暗端概率为 $P(\theta)=(1-F(R\theta))/2$。[显式公式的斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出 $F'(\log m+)-F'(\log m-)=\Lambda(m)/(Z\sqrt m)$。扫描覆盖 $0\le R\theta\le1$，而 $\log2<1<\log3$，故内部只有一处素数幂折点：
+
+$$
+\theta_0=\tfrac{\pi}{2}\log2,\qquad P'(\theta_0+)-P'(\theta_0-)=-\frac{R\log 2}{2Z\sqrt2}.
+$$
+
+任意有限零点表产生光滑的余弦和。观测到有限差分时，要判定折点还需给出尾项与测量误差界。
+
+<a id="mirror-arc-same-path-memory-different-clocks"></a>
+
+**同一赤道展度、同一记忆标记、同一条纹，是否固定了运动钟走过的时间？** `MODEL` 在平直实验室中，从同一事件同时发出两只钟，让它们沿互为镜像的路线运动，在实验室时间 $T/2$ 到达坐标 $\pm d$，其中 $d=(3/5)cT/2$，再于 $T$ 返回原点。考虑两种速度安排。第一种在前半程以 $3c/5$ 匀速向外，后半程原路返回。第二种在前半程用 $7/8$ 的时间以 $4c/5$ 向外，再用 $1/8$ 的时间以相同速率向内，后半程按相反顺序折返。两者都满足中点条件，因为 $(7/8-1/8)(4/5)=3/5$。允许理想瞬时换向。每种安排内两只钟读数相等。用始终留在实验室的钟作参考，第一种的固有时为 $4T/5$，第二种为 $3T/5$。
+
+`ARGUED` 单独用两路相干制备读取记忆。在两种速度安排中都指定等幅和纯标记 $d_0=(1,0)$、$d_1=(3/5,4/5)$，匹配其他自由度并扫描已标定的相对相位 $\phi$。平衡合束的亮端概率都是 $(1+(3/5)\cos\phi)/2$。若对每一轮的两路取相同先验，只读标记，最佳识路成功率为 $(1+\sqrt{1-|\langle d_0,d_1\rangle|^2})/2=9/10$。每种安排内与固有时成比例的共同相位在两路相减时消失。实验室比钟能读出两种安排相差的 $T/5$；条纹与这对标记给出同样的统计。这里的钟、路线标记和末端合束是三个独立指定的观测步骤。
+
+<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
+
+[三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+
+<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
+
+[由掠射回波直接测量整个壳层的体积](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+
+<a id="mirror-arc-shell-volume-and-local-noise"></a>
+
+[计时误差对体积和局部尺规的影响](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
+
+- <a id="mirror-equator-acceleration-limited-clock"></a> [一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
+- <a id="mirror-equator-bounded-clock-range"></a> [在同样的加速度与赤道预算内，旅钟能读出哪些固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
 
 <a id="mirror-right-rail-equal-clock-threshold"></a>
 
@@ -581,107 +512,46 @@ $$
 
 `CERT` 此例 $m\simeq0.18219494$、$S-h\simeq0.73000393$，折线的峰值动量大于 $0.45$。取 $w=1/10$ 得 $B\simeq0.99834079$，$D_{\max}\simeq0.98237534$。在这两种候选中，平均钟率读数的绝对误差严格小于 $(B-D_{\max})/2\simeq0.00798273$ 即能保证判别，等于此界时中间读数与两者均相容。如果只给两端固有时时戳的误差界 $\varepsilon$，而实验室定时准确，则平均钟率误差至多为 $\varepsilon/\Delta t$。此精度针对规定初态与严格终点同读的临界实验。
 
+### D.5.13.1 四面体路径记录及其判别 {#mirror-tetrahedral-path-discrimination}
+
+从[四路见证](#mirror-native-four-path-phase-witness)出发，[三相位可见度阈值](#mirror-tetra-three-phase-threshold)和[可行混合](#mirror-tetra-native-mask-weights)刻画哪些标量相位制备可以重现这些记录。要在实验中区分制备，可把[单次通过](#mirror-tetra-single-use-distance)与[重复二元读出](#mirror-tetra-repeated-binary-readout)相比较。
+
+<a id="mirror-native-tetra-record-phase-threshold"></a>
+
+[同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
+
 <a id="mirror-native-four-path-phase-witness"></a>
 
-**增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？** `MODEL` 在接缝处制备四个可匹配时序的模式。以共同相位参考测量两两条纹，读取四个单位环境记录的复内积。对第二变量线性的内积记为 $G_{jk}$。第四模式和相位校准是附加的仪器条件。将这组可测内积组合成
-
-$$
-W=\left\|e_3-\frac{e_1+e_2}{\sqrt2}\right\|^2+
-  \left\|e_4-\frac{e_1+i e_2}{\sqrt2}\right\|^2 .
-$$
-
-取 $e_1,e_2$ 为同一二能级环境中的正交单位向量，按式中两种叠加制备 $e_3,e_4$，便有 $W=0$。这是四条路径与二维记录系统的指定耦合。[低维退相干的四态算例，Buscemi 等](https://doi.org/10.1103/PhysRevLett.95.090501)
-
-`ARGUED` 这里 $W$ 等于前文四路线性读数的一半，所以任何相关的随机标量相位混合均有 $W\ge 3-2\sqrt2$，且存在取等的制备。若对角已归一，每个复内积的误差模至多为 $\epsilon$，则展开第一个平方可见 $G_{12},G_{31},G_{32}$ 的实部误差分别最多贡献 $\epsilon,\sqrt2\epsilon,\sqrt2\epsilon$。第二个平方使用 $G_{12}$ 的另一正交分量。合并两项后，该内积的误差系数模为 $\sqrt2$，其余四个内积的误差系数模也各为 $\sqrt2$。因此实测 $\widehat W+5\sqrt2\,\epsilon<3-2\sqrt2$ 时，全部随机标量相位混合都与读数不符。其他类型的噪声需要独立控制。[四路相位界的推导](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-four-path-psd-obstruction)
-
-<a id="mirror-native-three-axis-record-tomography"></a>
-
-**中点返回率为 $11/27$，能据此判定观察者保存了路径标号吗？** `MODEL` 在[等时三模式接缝](#mirror-native-three-axis-coherent-cut)处，让标号 $j$ 留下单位环境记录 $e_j$，装置保持该模式。返回同一端口的三条路径具有正振幅 $w=(1,4,4)/9$。取内积对第二个变量线性，记 $G_{jk}=\langle e_j,e_k\rangle$。正交记录给出返回率 $11/27$。另一种制备取 $e_0=e_1=e$、$e_2=e^{i\phi}e$，$\cos\phi=-1/5$。其返回率也是 $|5+4e^{i\phi}|^2/81=11/27$。后一制备的三种环境态共用一条射线，校正第三路相位便可恢复满幅返回。
-
-`ARGUED` 增加三块标定的相位片，给三个标号分别加相位 $0,t,3t$，逐次制备同一组记录。令 $m=(0,1,3)$，返回率成为
-
-$$
-P(t)=\left\|\sum_{j=0}^2 w_j e^{im_jt}e_j\right\|^2
-=\frac{11}{27}+2\operatorname{Re}\sum_{j<k}w_jw_kG_{jk}e^{i(m_k-m_j)t}.
-$$
-
-三个正差频是 $1,2,3$，各只出现一次。记 $t_r=2\pi r/7$。在 $r=1,\ldots,6$ 六处测量，由 $P(0)=7(11/27)-\sum_{r=1}^6P(t_r)$ 补齐零点。对七个值作离散傅里叶平均，在频率 $m_k-m_j$ 处再除以 $w_jw_k$，便得到复数 $G_{jk}$。若六个实测概率的绝对误差各至多 $\eta$，代入补齐式后各误差系数为 $(e^{-i(m_k-m_j)t_r}-1)/(7w_jw_k)$，故每一项复内积的误差至多 $12\eta/(7w_jw_k)$。
-
-六是这个测量类中辨识任意三记录矩阵的最少预设标量读数。三个复内积有六个实坐标，单位矩阵附近所有充分小的厄米零对角扰动仍为正定相关矩阵。各设置的返回率是这六个坐标的仿射函数，少于六行时沿其公共核作小扰动，便有不同记录矩阵给出相同的全部读数。
+[增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
 
 <a id="mirror-tetra-three-phase-threshold"></a>
 
-**如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？** `MODEL` 在[四面体记录的坐标系](#mirror-native-tetra-record-phase-threshold)中，将每条路径的标量相位限制为 $1,\omega,\omega^2$，其中 $\omega=e^{2\pi i/3}$。三相开关是此实验外加的标定。令 $C_{jk}=\mathbb E(\bar z_jz_k)$，去掉共同相位后设 $z_1=1$。目标 $C(p)=(1-p)I+pG$ 要求第一行三个非对角元都等于 $t=p/\sqrt3$，而有向循环 $23,34,42$ 的三个相关都等于 $it$。定义每轮的两个平均值
-
-$$
-X=(z_2+z_3+z_4)/3,\qquad D=(\bar z_2z_3+\bar z_3z_4+\bar z_4z_2)/3.
-$$
-
-`ARGUED` 每种三相制备都满足 $L=2\operatorname{Re}X+\operatorname{Im}D/\sqrt3-\operatorname{Re}D\le1$。后三条路径相位全相等时，$D=1$ 且 $\operatorname{Re}X\le1$。恰有两个相等时，$D=0$ 且 $\operatorname{Re}X\le1/2$。三者全异时，$X=0$ 且 $D=\omega$ 或 $\omega^2$。逐种代入便得上界。取期望后在目标矩阵上得到 $(2+1/\sqrt3)t\le1$，即 $p\le p_3=3/(1+2\sqrt3)$。
-
-这个界可以达到。设 $b=1/(1+2\sqrt3)$。以概率 $b$ 取 $(z_2,z_3,z_4)=(1,1,1)$；以概率 $1-3b$ 等权取 $(1,1,\omega)$ 及其共轭的全部循环移位；以概率 $2b$ 等权取 $(1,\omega,\omega^2)$ 的三个循环移位。循环对称性使每个首行相关等于 $\mathbb E X=(1-b)/2$，每个有向边相关等于 $\mathbb E D=b+2b\omega=i\sqrt3 b$。因 $(1-b)/2=\sqrt3 b$，得到完整的目标矩阵。与独立均匀三相产生的 $I$ 再混合便可取遍 $[0,p_3]$。数值上 $p_3\simeq0.67203$。若六项复相关的误差模各至多为 $\epsilon$，则 $\mathbb E L$ 的误差至多为 $(2+2/\sqrt3)\epsilon$；实测值减去该界仍大于一即可排除此三相制备。
-
-<a id="mirror-tetra-single-use-distance"></a>
-
-**只让四条路径经过一次接缝，能以多大把握认出四面体记录？** `MODEL` 对[四面体记录制备](#mirror-native-tetra-record-phase-threshold)，记 $C(p)=(1-p)I+pG$、$P=G/2$ 和 $p_*=\sqrt3/2$。固定各臂的复相位约定，使路径矩阵单位 $|j\rangle\langle k|$ 乘以 $C_{jk}$。若接线读出共轭矩阵，则测量投影也取共轭。两种待辨情形等先验。其一为给定 $p$ 的制备，另一种容许任一相关的随机标量相位混合，探针与装置最初独立。
-
-`ARGUED` 输入四臂等幅同相纯态，末端测量 $\{P,I-P\}$。目标制备在第一个端口的概率为 $(1+p)/2$，标量相位的概率至多为 $(1+p_*)/2$。当 $p>p_*$ 时，此实验给出的最坏情形成功率为 $1/2+(p-p_*)/4$。这个概率即使可带辅助系统也已经最优。取能以标量相位制备的边界 $C(p_*)$ 作为对手。任一纯联合输入可写成 $\sum_j\sqrt{d_j}|j\rangle|u_j\rangle$，其中 $\sum d_j=1$，非零分量对应的 $u_j$ 已归一。因 $|j\rangle|u_j\rangle$ 彼此正交，两个输出的差在其支撑空间中为 $(p-p_*)D^{1/2}(G-I)D^{1/2}$，$D=\operatorname{diag}(d_j)$。由 $G^2=2G$，$G-I$ 为酉矩阵。希尔伯特–施密特不等式给出
-
-$$
-\|D^{1/2}(G-I)D^{1/2}\|_1\le \|D^{1/2}\|_2\,\|(G-I)D^{1/2}\|_2=1 .
-$$
-
-凸性将上界推广到混合输入。等先验二元态判别的成功率是 $1/2$ 加上输出差迹范数的四分之一，故任何单次实验的最坏情形成功率都无法超过上述端口实验。当 $p\le p_*$ 时，标量相位模型可重现整个通道，最坏情形成功率为 $1/2$。例如 $p=1$ 时最优也只有约 $53.35\%$。这个值刻画单轮判别；通过许多次制备估计端口概率是另一项统计量。[Watrous，量子态与通道的判别，第 3 章](https://cs.uwaterloo.ca/~watrous/TQI/)
-
-<a id="mirror-tetra-native-mask-weights"></a>
-
-**四条等时路径的相位读数达到标量上界时，还剩多少种解释？** `ARGUED` 沿用[四面体记录的标量上界](#mirror-native-tetra-record-phase-threshold)。置 $P=G/2$、$A=\sqrt3G+(1-\sqrt3)I$，以 $a_k$ 表示 $A$ 的第 $k$ 列。采用矩阵约定 $\rho=zz^*/4$；若接缝以 $\bar z_j z_k$ 记录相关，则相位向量取共轭。使 $\operatorname{tr}(P\rho)$ 达到 $(2+\sqrt3)/4$ 的标量相位混合，恰好由四个纯态 $R_k=a_ka_k^*/4$ 混合而成。前文极值计算中，两两相等的内点和含零的边界均严格低于最大值。因此取等的 $\psi$ 必有 $|e_k^*\psi|=1$，与某个 $e_k$ 共线。四个重叠全部非零，相位对齐的取等条件就把各臂的相对相位唯一固定成 $a_k$。混合达到上界时，其组成必须以概率一达到上界。
-
-每次只测一个二元投影 $R_k$，得到点击概率 $s_k=\operatorname{tr}(R_k\rho)$。当 $\rho$ 已在上述边界上，四个概率给出唯一的掩码权重。事实上 $A^*A/4=(\sqrt3/2)G+(1-\sqrt3/2)I$，故 $j\ne k$ 时 $\operatorname{tr}(R_j R_k)=1/4$。对 $\rho=\sum_k w_kR_k$，便有 $w_k=(4s_k-1)/3$。特别地，在对称边界 $C(\sqrt3/2)/4$ 处四个权重各为 $1/4$。[四面体相位阻尼制备](https://doi.org/10.1103/PhysRevA.92.052117)
-
-`MODEL` 在已固定各臂相位的四面体坐标中，直接计算 $G_{23}=G_{34}=G_{42}=i/\sqrt3$ 和 $G_{1j}=1/\sqrt3$（$j=2,3,4$）。于是四个掩码只用 $1,i,-i$ 三个值。§38.18 的门字 $(1,330)$ 提供右乘 $i$ 的纤维参考，重复三次给出 $-i$。若仪器另能按路径标号相干地控制这些旋转，并保持共同的相位参考，就能合成边界掩码。若只给各臂施加随机实符号，即使加上任意逐臂固定的标定相位，也无法重现 $C(p)$ 的任意 $p>0$。这是因为实符号的三个成对相关之积为实数，逐臂固定相位在循环积中相消，而 $C_{12}C_{23}C_{31}=i(p/\sqrt3)^3$。[原生参考的制备](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts)
-
-<a id="mirror-native-first-overlapping-slices"></a>
-
-**记忆窗容许多大的正交残差，才会把两种原生方向都收进来？** `MODEL` 取 §38.18 的 [24 个有符号单位](#mirror-octant-native-endpoint-length)。用无向纯虚轴 $n$ 张成平面 $V_n=\operatorname{span}_{\mathbb R}(1,n)$，记 $P_n$ 为欧氏正交投影。设装置接受满足 $\|q-P_nq\|\le\epsilon$ 的参考态。两个实单位在所有窗口内，以下考察非实单位所沿的不同虚轴。
-
-`ARGUED` 若 $q=a+v$，其残差为 $|v|\sin\beta$，其中 $\beta\in[0,\pi/2]$ 是 $v$ 所在直线与 $n$ 的夹角。坐标轴上 $|v|=1$，体对角线上 $|v|=\sqrt3/2$。给定两轴间距 $\theta$，若窗口与两者的夹角分别为 $x,y$，则 $x+y\ge\theta$。沿连接两轴的最短射影弧可使 $x+y=\theta$。故两种残差的最大值在该弧上、两残差相等时最小。两条坐标轴相距 $\pi/2$，所得最小值为 $1/\sqrt2$。两条不同体对角线相距 $\arccos(1/3)$，最小值为 $1/2$。坐标轴与体对角线相距 $\theta=\arccos(1/\sqrt3)$，最优夹角满足
-
-$$
-\sin x=\frac{\sqrt3}{2}\sin(\theta-x),\qquad
-\tan x=\frac{\sqrt2}{3},\qquad \epsilon_*=\sqrt{2/11}.
-$$
-
-所以任何 $\epsilon<\epsilon_*$ 的窗口至多容许一种非实轴向。在首次取等处，选择 $n=(3i+j+k)/\sqrt{11}$，则原生参考 $i$ 与 $(1+i+j+k)/2$ 的正交残差均为 $\sqrt{2/11}$。若探测器在这个平面上作投影测量，并按范数平方计概率，两个参考的窗外概率都为 $2/11$。误差阈值使用的是振幅，概率阈值则须平方。
-
-<a id="mirror-tetra-repeated-binary-readout"></a>
-
-**一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？** `MODEL` 取[四面体相位记录](#mirror-native-tetra-record-phase-threshold)，令 $p_*=\sqrt3/2$、$p>p_*$、$q=(1+p)/2$、$q_*=(1+p_*)/2$。目标装置在每一轮独立实现同一通道。另一种装置在每一轮对四条路径施加一组标量相位，各轮相位可以经典相关。两种装置等先验。相位和投影的读出约定与前文一致。每轮用新探针，记录等幅输入在投影 $P=G/2$ 的端口是否点击。
-
-`ARGUED` 两个矩阵 $G$ 和 $2I-G$ 都是对角为一的半正定矩阵，均能作为逐项乘在路径密度矩阵上的通道。由于 $G^2=2G$，对等幅输入它们的输出 $G/4$ 和 $(2I-G)/4$ 支撑正交。对任意 $p$，目标相关矩阵恰为 $C(p)=qG+(1-q)(2I-G)$。因此一枚取一概率为 $q$ 的比特足以选择每轮的通道分量，端口投影又能无误读回这枚比特。
-
-记 $B_{n,x}(k)=\binom nk x^k(1-x)^{n-k}$。实验共用 $n$ 轮，点击 $k$ 次时若 $B_{n,q}(k)>B_{n,q_*}(k)$ 就判为目标，等号可任意打破。该规则在点击次数的上端接受目标。任一标量掩码在任何一轮的点击率都至多为 $q_*$。即使各轮相关，给定先前点击后，下一轮新探针的点击概率仍至多为 $q_*$；用同一串独立均匀数分别生成点击和成功率 $q_*$ 的硬币，即可逐轮将总点击数压在这串硬币的成功数之下。最不利标量装置可独立重复制备边界通道 $C(p_*)$，达到二项分布 $B_{n,q_*}$。于是这一规则的最坏等先验平均误判率为
-
-$$
-e_n=\frac12\sum_{k=0}^{n}\min\{B_{n,q}(k),B_{n,q_*}(k)\}.
-$$
-
-允许探针带辅助系统、在各轮之间按结果调整操作，也无法改进此最坏误差。对边界装置和目标装置，给定全部隐藏比特后，实验面对的是完全相同的一串通道分量。取得整串比特的观察者总可以模拟这种实验，整串比特的最小误差就是上式。在 $p=1$ 时目标每轮都点击，故 $e_n=q_*^n/2$；$e_{56}\simeq0.0102961$，$e_{57}\simeq0.0096064$，首次低于百分之一需 $57$ 轮。
+[如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
 
 <a id="mirror-native-fiber-slice-phase-threshold"></a>
 
-**从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？** `MODEL` 从 §38.18 的起点 $1$ 取全部可达的 $24$ 个有符号 Hurwitz 单位。固定纯虚单位方向 $n$，只准用其中落在圆 $S^1_n=\{\cos\theta+n\sin\theta\}$ 上的参考态。把 $n$ 标定为同一复测量仪的正虚方向，保持四臂相位约定，允许将各个参考相位按路径标号独立施加。这里使用的是从 $1$ 可制备的相位和另行规定的路径控制。[原生有符号端点轨道](#mirror-octant-native-endpoint-length)
+[从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
 
-`ARGUED` 有符号轨道由 $\{\pm1,\pm i,\pm j,\pm k\}$ 和十六个 $(\pm1\pm i\pm j\pm k)/2$ 组成。在三条无向坐标轴上，各交圆只有四次单位根；在四条无向体对角线上，各交圆给出六次单位根；其余轴向均只有实符号。对[四面体目标矩阵](#mirror-native-tetra-record-phase-threshold) $C(p)$，其中第一行的三个非对角元为 $t=p/\sqrt3$，定向循环 $23,34,42$ 的三个条目为 $it$。四相能实现前文给出的四个边界掩码，故其最高 $p$ 为 $\sqrt3/2$。实符号只能产生实相关，故其最高 $p$ 为零。
+<a id="mirror-tetra-native-mask-weights"></a>
 
-六相的锐阈值是 $p_6=3/(2+\sqrt3)\simeq0.80385$。去掉共同相位，把后三臂写成 $\zeta^{a_1},\zeta^{a_2},\zeta^{a_3}$，其中 $\zeta=(1+i\sqrt3)/2$。令 $X$ 为这三个相位的平均，$D$ 为三个定向边 $\bar z_2z_3,\bar z_3z_4,\bar z_4z_2$ 的平均。对每一种掩码都有 $\operatorname{Re}X+2\operatorname{Im}D/\sqrt3\le1$。下表给出可直接用整数复算的枚举。取 $c=(2,1,-1,-2,-1,1)$、$s=(0,1,1,0,-1,-1)$，以 $0$ 起编号，对 $a_1,a_2,a_3=0,\ldots,5$ 分别求 $m=\sum_j c_{a_j}=6\operatorname{Re}X$ 和 $k=\sum_j s_{(a_{j+1}-a_j)\bmod6}=6\operatorname{Im}D/\sqrt3$，令 $a_4=a_1$。
+[四条等时路径的相位读数达到标量上界时，还剩多少种解释？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
 
-| $k$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 三元组个数 | 6 | 36 | 18 | 96 | 18 | 36 | 6 |
-| 最大 $m$ | 0 | 2 | 4 | 6 | 4 | 2 | 0 |
+<a id="mirror-tetra-single-use-distance"></a>
 
-于是 $m+2k\le6$。在目标上取期望，得到 $t(1+2/\sqrt3)\le1$。为达到此界，置 $b=2-\sqrt3$，按概率 $b,\ 3-9b,\ 8b-2$ 选择指数三元组 $(0,0,0),(0,1,4),(0,2,4)$，再均匀作循环移位。三组的 $(6\operatorname{Re}X,6\operatorname{Re}D,k)$ 依次为 $(6,6,0),(2,-2,2),(0,-3,3)$，且 $X$ 均为实数。因此所有首行相关都等于 $\sqrt3 b$，所有定向边相关都等于 $i\sqrt3 b$，故 $p=3b=p_6$。与逐臂独立的均匀六相混合即可降低 $p$。例如 $p=5/6$ 在坐标轴切片上可实现，在体对角线切片上已超过上界。
+[只让四条路径经过一次接缝，能以多大把握认出四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
+
+<a id="mirror-tetra-repeated-binary-readout"></a>
+
+[一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
+
+
+### D.5.13.2 观察窗与六拍输运 {#mirror-observer-window-and-six-beat-transport}
+
+[两个原生方向首次进入同一窗口](#mirror-native-first-overlapping-slices)给出观察窗的宽度。固定窗口后，可比较[每拍都作切口](#mirror-native-sixfold-projection-transport)与[保留全部试次并丢弃中途记录](#mirror-native-sixbeat-unread-all-trials)的读数。
+
+<a id="mirror-native-first-overlapping-slices"></a>
+
+[记忆窗容许多大的正交残差，才会把两种原生方向都收进来？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-first-overlapping-slices)
 
 <a id="mirror-native-sixfold-projection-transport"></a>
 
@@ -873,6 +743,26 @@ $$
 `ARGUED` 比值 $C_-/C_+=e^{i\Delta}$ 消去共同因子，确定向量转角模 $2\pi$。变换 $(\Delta,A)\mapsto(\Delta+2\pi,-A)$ 保留上述所有读数，故即使三种制备都可用，仍有两个可能的旋子符号。加入一次对照，使两臂自旋演化相同，并实际保持同一装置因子 $A$；该次读数为 $C_0=A$。这时 $C_-/C_0=e^{i\Delta/2}$ 将转角确定到模 $4\pi$，可区分门字的 $+1$ 与 $-1$ 终点。
 
 若每个极化读数的复平面绝对误差至多 $\epsilon<\eta$，从 $C_-/C_+$ 估出的转角在模 $2\pi$ 圆上的误差至多 $2\arcsin(\epsilon/\eta)$。因为从原点到半径 $\epsilon$、中心模长 $\eta$ 的误差圆画切线，其张角的一半正是 $\arcsin(\epsilon/\eta)$；两读数沿相反切线偏移时取等。若对照读数有独立误差 $\epsilon_0<\eta$，由 $C_-/C_0$ 恢复的转角在模 $4\pi$ 圆上的误差至多 $2[\arcsin(\epsilon/\eta)+\arcsin(\epsilon_0/\eta)]$。若此界小于 $\pi$，在两个相距 $2\pi$ 的候选提升中可保证选出正确的一个。两次扫描间的相位漂移须计入这些误差，或另行测定。
+
+**各次扫描允许有不同相位漂移时，两个候选转角何时还能区分？** 在上述模型中，设共同对比因子的模长至少为 $\eta$。两次极化扫描各允许至多 $b$ 弧度的相位漂移和模长至多 $\epsilon$ 的复加性误差。对照扫描的对应界为 $b_0,\epsilon_0$。各次漂移可在界内分别变化。记
+$$
+r=\min\{\pi,\,2b+2\arcsin\min(1,\epsilon/\eta)\},\qquad
+r_0=\min\{\pi,\,2b_0+2\arcsin\min(1,\epsilon_0/\eta)\}.
+$$
+`ARGUED` 令 $D\in[0,2\pi]$ 为两个候选转角在模 $4\pi$ 圆上的距离，$\delta=D/2$。同一判决对两种候选的所有允许参数均正确，当且仅当 $r<\delta<2\pi-r-r_0$。两种候选的读数能否相同，取决于它们的共同对比相位差能否落在三个闭圆弧的交集，极化弧的中心为 $\pm\delta$、半宽为 $r$，对照弧的中心为零、半宽为 $r_0$。在对照弧内，两极化距离中较大者的最小值为 $\min(\delta,2\pi-\delta-r_0)$，分别在零点或对照弧边界取到。特别地，两个候选只差旋子符号时，恰在 $r+r_0<\pi$ 时可以区分，等号处存在共报。[闭圆弧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7341823643)
+
+**若相位随扫描时刻线性漂移，对照应放在哪个位置？** 仍用两次极化和一次对照，但三次扫描等间隔，每次实验的共同相位增量呈线性，每个间隔的相位变化绝对值至多为 $B$。比较向量转动相同、旋子符号相反的两个候选。用上式的 $r,r_0$ 只计加性误差，即取 $b=b_0=0$，另记 $X=2B$ 与 $p=\pi-r_0$。当 $r$ 达到相应顺序的下列阈值时，两种候选可以共报。
+$$
+m_{\mathrm{middle}}=\min\{\max(\pi-X,0),p\},\qquad
+m_{\mathrm{end}}=\max\{p-X,p/3\}.
+$$
+`ARGUED` 对照置于中间时，漂移之差 $x\in[-X,X]$ 把两个极化相位偏移移到相反方向，折合成间距参数 $\delta=\pi-|x|$（先将 $|x|$ 折到 $[0,\pi]$），故可用前述闭圆弧判据取最小值。对照放在一端时，两个极化相位差分别为 $\theta+x-\pi$ 与 $\theta+2x-\pi$。后者减去前者的两倍，模 $2\pi$ 等于 $\pi-\theta$。若这两个相位差都能落在半宽 $r$ 内，就需 $3r\ge p$，而第一项还要求 $r\ge p-X$。令 $\theta=r_0$、$x=\min(X,2p/3)$ 同时达到阈值。若对照精确且斜率无上界，居中的对照仍会共报，放在一端则可在 $\epsilon<\eta/2$ 时保证区分。[两种顺序的推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342335009)
+
+**怎样消去共同线性漂移，读出完整的有符号转角？** 把对照置于时刻 $0$，两次极化置于 $1,2$，极化符号为 $s_1,s_2=\pm1$。对比因子与漂移斜率 $\beta$ 分别贡献到系数 $C_0=A$、$C_j=Ae^{i(j\beta+s_j\Delta/2)}$，其中 $j=1,2$。于是无误差读数满足
+$$
+\frac{C_0 C_2}{C_1^2}=e^{i(s_2-2s_1)\Delta/2}.
+$$
+`ARGUED` 取同一极化两次，可读出模 $4\pi$ 的有符号转角。取相反极化时，读数只确定模 $4\pi/3$ 的转角。若斜率任意，或其每间隔绝对值至多为 $B\ge\pi/2$，两个候选能保证区分恰在 $(s_2-2s_1)(\Delta'-\Delta)/2$ 到零的圆周距离大于 $r_0+3r$ 时。消去两候选的斜率之差后，该相位须等于对照残差加第二次极化残差、再减第一次极化残差的两倍（模 $2\pi$）。三个残差可分别在半宽 $r_0,r,r$ 内取值，故合成区间恰为 $[-r_0-3r,r_0+3r]$，等号处仍可共报。[相位消元与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342924283)
 
 <a id="mirror-octant-native-endpoint-length"></a>
 

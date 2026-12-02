@@ -165,6 +165,30 @@ $
 
 如果高度未知，能否从壳自身的响应反推两只钟？在十九站静态模型中消去十个重站，余下九站的矩阵记作 $S$。测量它的行列式，再测量只向第零站施加单位源时该站的响应。两项读数在第 38 枚正零点附近可反推出两个小角位移，但整张相位环面上恰有四组相位给出完全相同的读数。把单位源移到第一站，四种响应便两两分开。第 36 至 43 枚各自都能用这三个静态数选定相位。若允许相位在整个环面上取值，即使行列式和九个同站响应完全相同，两组相位在同一纯规范两圈模型中的匹配能标仍可相差超过 21 819 GeV。在第零站加源、第一站接收，就能分开这对输入。把行列式与三个轨道代表（第零、第一和第六站）的同站响应，以及六对固定站之间的零频传输强度 $|(S^{-1})_{ij}|^2$ 合起来，便能在整张环面上唯一确定两只钟的相位，最少需要几对站仍未知。由主联络选出物质作用和绝对能标仍是统一问题的一部分。[八个零点的全环面区间检验](https://github.com/the-omega-institute/trureturing-experiments/blob/71cbf72168491d76316de111b6136c79e0597755/experiments/ch39-omega-research/replay/ch39-global-schur-two-reading-fibers.py) · [同站响应相等的能标反例](https://github.com/the-omega-institute/trureturing-experiments/blob/71cbf72168491d76316de111b6136c79e0597755/experiments/ch39-omega-research/replay/ch39-three-reading-schur-collision.py) · [六对站的全环面辨认](https://github.com/the-omega-institute/trureturing-experiments/blob/f64f46efdeba522ff2816a5efacbcc928306a3a9/experiments/ch39-omega-research/replay/ch39-global-port-intensity-inverse.py)
 
+`MODEL` 在三站高斯模型中，用直达输运配准共同霍普夫端点的标架，把相对纤维相位作为闭路增益 $\eta$。设两条有效跃迁的权为 $1,2$。消去中间站后，两端各有两个复分量，在所有背景下共用精度 $D>3$，交叉系数为 $C=1+2\eta$。平凡闭路 $\eta=1$ 的概率为 $p$。在扭转支，按任意概率律抽取正 ζ 零点纵坐标 $\gamma$，等权取 $\eta=i(\rho-1)/\rho$ 或其共轭。临界线定理给出 $\rho=1/2+i\gamma$，故 $|\rho-1|^2-|\rho|^2=1-2\Re\rho=0$，所选增益在纤维上只改变相位。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [相对霍普夫相位示例](https://github.com/the-omega-institute/trureturing-books/blob/e3a49d210c2c7b11e0dc6595b8a3b9ae1ed0437f/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+记 $t=|C|^2$、$M=\mathbb E\Re(C^2)$，期望按场积分前的背景权计算。增益圆 $|C-1|^2=4$ 给出 $2\Re C=t-3$，所以 $2\Re(C^2)=t^2-8t+9$。在扭转支，令 $s=\gamma/(\gamma^2+1/4)$，由 $\eta=i(1-1/\rho)$ 得 $\Re\eta=-s$，因而 $t=5-4s$、$-\Re(C^2)=g(s)=3+4s-8s^2$。所有正纵坐标都满足 $\gamma>14$，故 $0<s<1/14$、$t<5$、$g(s)>3$。[首零点包围](https://github.com/the-omega-institute/trureturing-books/blob/e3a49d210c2c7b11e0dc6595b8a3b9ae1ed0437f/books/omega-unification/zh/appendix-a-transfer-spectrum.md#L712)
+
+反射交换配准后的两端。在 $\mathbb C^2$ 的归一高斯测度 $\mu_D(dz)=(D/\pi)^2e^{-D\|z\|^2}\,d^4z$ 下，展开背景平均核 $\mathbb E\exp(Cx^*y+\bar C y^*x)$。由于 $|C|\le3<D$，有界测试的绝对级数可积。各项为
+
+$$
+\frac{\mathbb E(C^m\bar C^n)}{\alpha!\beta!}\left|\int f(z)z^\alpha\bar z^\beta\,d\mu_D(z)\right|^2,\qquad m=|\alpha|,\ n=|\beta|.
+$$
+
+共轭等权使系数为实数，中心偶条件 $f(-z)=f(z)$ 消去奇次数。二次纯项未除阶乘的系数为 $M$，混合项为 $\mathbb E t$。对偶次数 $q=m+n\ge4$，扭转项的绝对值至多为 $t^{q/2}\le3^q(25/81)<3^{q-2}g(s)$。计入平凡支的 $p3^q$ 后，平均系数至少为 $3^{q-2}M$。反过来，在半径 $\epsilon$ 的球内取 $f(z)=\bar z_1^{\,2}$，球外取零。角积分在二次项中只留下系数为 $M/2$ 的纯项。其矩平方的首项为正的 $\epsilon^{16}$ 阶，高次项总计为 $O(\epsilon^{20})$。因此，所有中心偶测试的反射二次型均非负，当且仅当 $M\ge0$。[反射判据的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344070685)
+
+单个复分量的端点行列式给出相对于无跃迁情形的高斯积分比 $D^2/(D^2-t)$。两个分量使此比值平方，再按固定背景权平均。令 $h=9/D^2$，归一化配分函数为 $V(h)=\mathbb E(1-ht/9)^{-2}$。在零点展开，前两项泰勒系数为 $c_1=2\mathbb E t/9$、$c_2=3\mathbb E(t^2)/81$。代入圆恒等式得 $2M/9=1-4c_1+3c_2$，所以两项理想系数判定整个中心偶扇区是否反射正。
+
+在 $\gamma>14$ 上，$s$ 随 $\gamma$ 严格递减，$g$ 随 $s$ 严格递增。因此在 $M=9p-(1-p)\mathbb E_{\rm tw}g(s)$ 中，扭转支均值在谱权全集中于首零点时最大。对任意扭转谱权都成立的平凡闭路最小概率恰为
+
+$$
+p_* = \frac{g(s_1)}{9+g(s_1)},\qquad s_1=\frac{\gamma_1}{\gamma_1^2+1/4}.
+$$
+
+将首零点包围 $\gamma_1\in[14.134724,14.134726]$ 的两端按单调方向代入，得到 $0.26486776<p_*<0.26486778$。[首零点门槛的有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344070685)
+
+要把判据用于十九站作用，还须导出跃迁权和背景概率，并逐谱高验证消元后两端精度相等、有效跃迁落在同一个固定增益圆上。
+
 细看交换子亏量 $E = 1 + 2xyz - x^2 - y^2 - z^2$：它并不是临时拼出的多项式，而是三个比较锚点 $(1, U, V)$ 所张成的 $3 \times 3$ 巴格曼—格拉姆行列式！只要把两对纯虚轴拉离共线，$E > 0$ 就化作三维球面 $S^3$ 上不可消去的非交换面积平方与恒常单位截面曲率 $K \equiv +1$。下面这条 Lean 4 冻结定理在纯整数与有理分数层面上把这两条几何铁律一起钉死：
 
 ::: {.theorem #thm-ou-ch02-bargmann-gram title="三锚巴格曼—格拉姆行列式非负性与利雅三元恒常单位截面曲率" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature"}
@@ -637,7 +661,7 @@ $$
 
    此推导按全条带正纵坐标计重数，由 [@thm-ou-ch03-imported-rh] 得到临界线上的谱读数。实际跨门间隙和乘以 $\log X/X$ 后是否收敛仍需零点与门边界的联合统计。给定固定配对，两端高度的最大误差若为 $\eta$，归一化间隙和的误差至多为 $2m\eta/X$（$m$ 为配对数）。重配或标签变动需要另外控制。
 
-   **固定短窗中第三枚零点的计数阈值（手工推导，`ARGUED`）。** 上述两点律对起始高度取平均。现在固定一个右闭窗 $(T,U]$，比较同一门的计数与全窗余项预算。取[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)为算术输入，按解析重数计正纵坐标。把全谱计数的平滑主项记作 $M(t)=t(\log(t/(2\pi))-1)/(2\pi)$，用 $y=M(t)-M(T)$ 作质量坐标，设 $T>2\pi$，$B=M(U)-M(T)$。给定全窗计数 $D$，若 $N-M$ 的振幅至多为 $V$，将相对余项放入宽 $V$ 的带 $[l,l+V]$，首末状态是 $0,D-B$。在第 $i$ 次单位跳的两侧，余项为 $i-1-y_i,i-y_i$，故 $i-l-V\le y_i\le i-1-l$。重合跳的中间状态仍夹在真实两侧状态之间。跳间余项递减，因此只需检查首末和跳的两侧。[《OMEGA 数学》的链端点恒等式](https://github.com/the-omega-institute/trureturing-books/blob/ce9c776c49bddb029d9844d670503639d60821c4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L86-L93)
+   **固定短窗中第三枚零点的计数阈值（手工推导，`ARGUED`）。** 上述两点律对起始高度取平均。现在固定一个右闭窗 $(T,U]$，比较同一门的计数与全窗余项预算。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高度的非平凡零点都在临界线上。按解析重数计这些正纵坐标。把全谱计数的平滑主项记作 $M(t)=t(\log(t/(2\pi))-1)/(2\pi)$，用 $y=M(t)-M(T)$ 作质量坐标，设 $T>2\pi$，$B=M(U)-M(T)$。给定全窗计数 $D$，若 $N-M$ 的振幅至多为 $V$，将相对余项放入宽 $V$ 的带 $[l,l+V]$，首末状态是 $0,D-B$。在第 $i$ 次单位跳的两侧，余项为 $i-1-y_i,i-y_i$，故 $i-l-V\le y_i\le i-1-l$。重合跳的中间状态仍夹在真实两侧状态之间。跳间余项递减，因此只需检查首末和跳的两侧。[《OMEGA 数学》的链端点恒等式](https://github.com/the-omega-institute/trureturing-books/blob/ce9c776c49bddb029d9844d670503639d60821c4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L86-L93)
 
    在 $(103,118]$，用本节四角严格门，接受集是 $[s,r)\cup[q,118]$，其中 $s=8/d$、$q=9/d$、$d=\theta_{200}/(2\pi)$，$r$ 是两接缝之间的关门根。弦角公式与区间计算给出 $104.85586415639<r<104.85586415640$。三个端点的质量坐标记为 $S,R_1,Q$。按顺序，$(S,R_1,Q,B)$ 约为 $(0.282168265,0.828751187,6.184921952,6.842953343)$。以下结论在端点分别落入 $(0.28,0.29),(0.82,0.84),(6.18,6.19),(6.84,6.85)$ 的整个范围内成立，门保持 $[S,R_1)\cup[Q,B]$ 的端点归属。
 
@@ -849,6 +873,8 @@ $$
 
 对固定原点的门，仍可在给定高度逐个检验窗条件，再用全谱计数控制未检验的尾部。第十二章用这一方法给出起始高度 $H=100$ 时逆平方加权的共同钟读数的上下界，并从窗口计数余项推出按对数高度平均的一阶偏差（[@rem-ou-ch12-windowed-rate]、[@prob-ou-ch12-windowed-haar-rate]）。
 
+对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$。应用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)后，可在同一夹逼中取更大带宽，得到 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章的四维环面上，令 $E_K^\pm$ 为各原坐标的傅里叶次数至多为 $K$ 时逐点上、下夹逼的最优平均误差。[附录 C.2](appendix-c.md#带限夹逼和求和常数) 证明两侧均有 $\liminf_{K\to\infty}K E_K^\pm\ge C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73005$。四个坐标同时限制带宽时，该节留下了能否达到 $C_W$ 的问题。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
+
 ## 2.4 最短原弧的无穷分裂素数细分与二维面积律密度坍缩 {#sec-ou-2-4}
 
 单靠十九点球壳的 $22$ 个原频率，只能驱动两个标准模型群元（一条两回路规范积分）。倘若要扩展到任意大规模有限格点规范场，新的独立频率从哪里来？难道必须丢弃原球壳吗？
@@ -925,6 +951,8 @@ $$
 将轻子衰减率 $e=\lambda_e$ 加入投影，只给此锥增加一个独立的高斯扩散坐标。对外张量积的关联亏量 $K_{eW}=\lambda_e+\lambda_W-\lambda_{eW}$ 和 $K_{eC}=\lambda_e+\lambda_C-\lambda_{eC}$，尖锐界为 $K_{eW}\le24D$ 和 $K_{eC}\le81D/4$。归一化关联量的尖锐联合界为 $(2/3)K+K_{eW}/24+4K_{eC}/81\le(4/3)D$。任一界取等时 Lévy 测度均为零。小跳跃在超荷与弱方向、超荷与归一化色方向、三个方向上的平方长度分别趋于相等，且其余方向可忽略时，依次逼近这三个常数。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 把跑动耦合给出的归一化衰减率记为 $(r_C,1,r_e)$。统一裸扩散恰在 $0\le a\le5r_e/3$ 时可行。固定 $a$ 后，恰能实现满足 $0\le K\le9(1-2a)/8$ 和 $D>2K/3$ 的数对。若最小跳跃幅度为 $u_0$ 且测度可行，则有正下界 $D\ge u_0^2(r_C-3a)/27$。在每个可行的正跳跃间隙下，加入色弱混合跳跃可严格改进纯轴向跳跃的最优分配。端点 $u_0=2\sqrt6$ 与这些衰减率不相容。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+三重外张量积的关联亏量 $K_{eCW}=\lambda_e+\lambda_C+\lambda_W-\lambda_{eCW}$ 满足尖锐界 $K_{eCW}\le24D$。取等迫使 Lévy 测度为零，且超荷与弱方向平方长度相等、色方向可忽略的小跳跃逼近此界。在固定的跑动耦合比值以及上一段允许的任意裸扩散 $a\in[0,5r_e/3)$ 下，可行的忠实夸克 Hilbert–Schmidt 跳跃间隙 $u_0=\|Q-I\|_{\mathrm{HS}}$ 恰为 $0<u_0<2\sqrt6$：将小轴向跳跃乘以满足 $Q=-I$ 的中心类，三个衰减率亏量保持不变而跳跃幅度趋近端点。对每个可行的正间隙，至多三个跳跃类即可达到 $D$ 的最小值，而在 $u_0=\sqrt{12}$ 时一个跳跃类即可达到 $D=8(r_C-3a)/9$。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
 
 ::: {.example #ex-ou-ch02-commutator-and-wilson title="八分量夸克张量分解中 D = 0 的手算核验"}
 直接把纯二次卡西米尔谱 $\lambda_{q,j;p,r}$ 代回跳跃亏量公式，检验为何三个独立系数 $(a_Y, a_2, a_3)$ 的贡献全部精确相消。对夸克双重态 $Q = (1, \frac{1}{2}; 1, 0)$，有 $\lambda_Q = a_Y + \frac{3}{4}a_2 + \frac{4}{3}a_3$，故 $2\lambda_Q = 2a_Y + \frac{3}{2}a_2 + \frac{8}{3}a_3$。另一方面，$Q \otimes Q$ 拆为 $(q = 2,\; \mathbf{1}\oplus\mathbf{3},\; \bar{\mathbf{3}}\oplus\mathbf{6})$（维数 $3 + 6 + 9 + 18 = 36$），$Q \otimes \bar{Q}$ 拆为 $(q = 0,\; \mathbf{1}\oplus\mathbf{3},\; \mathbf{1}\oplus\mathbf{8})$（维数 $1 + 8 + 3 + 24 = 36$），总维数恰为 $72$。逐扇区加权求平均：
