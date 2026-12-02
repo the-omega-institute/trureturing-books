@@ -909,6 +909,16 @@ $$
 
 对张成 $u^\perp$ 的多路探测方向，若噪声预算改为每路各有 $|e_j|\le\eta$，令 $M$ 的第 $j$ 行是 $d_j^\top$，并令 $\tau=\min_{\|z\|_2=1}\|Mz\|_\infty$，其中 $z\in u^\perp$。探测轴在模 $\pi$ 的圆上最大间隔为 $\Delta_{\max}$ 时，$\tau=\cos(\Delta_{\max}/2)$。噪声低于饱和阈值时，两种精确误差使用 $q=\eta/(s\tau)$。在探测圆上取三个点，使其凸包包含圆心。计算三点在各路上的读数范围，取最宽的一路。在所有这类三点中将此宽度取到最小，再除以二，就得到饱和阈值。达到阈值时三个点可共用一次读数，误差取 $q=1$。例如三条等间距轴给出阈值 $3s/4$。若 $r>0$，欧氏最坏误差在这里从左极限 $\sqrt3\,r/2$ 跳到 $r$。 [逐路误差下的饱和证据](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272230163)
 
+`ARGUED` 同一对标定方向可以兼顾保真度反演和切线读数。取沿 $i$ 轴的射影旋子 $[w:x]$，令 $e^{i\phi}=(w+ix)^2/(w^2+x^2)$，用横向探针 $j$ 读出相位。记 $v=(\cos\phi,\sin\phi)$，两条单位参考方向 $u_0,u_\beta$ 的较短角距为 $0<\beta<\pi$。两路保真度为 $\kappa_a=(1+u_a\cdot v)/2$。以这两个方向为行组成矩阵 $U$，则 $\Delta\kappa=U\Delta v/2$，而 $UU^T$ 的特征值为 $1\pm\cos\beta$。所以以欧氏范数衡量保真度差时，最坏弦长反演增益为 $2/\sqrt{1-|\cos\beta|}$。取平行于最小奇异方向的单位圆弦即可达到此值。
+
+再用这对方向定义切线图 $x_a=\tan((\phi-a)/2)$，以直径为长度单位。对长为 $d$、中点相位为 $m$ 的闭弧，设 $\rho_a\in[0,\pi]$ 为 $m$ 到图的极点 $a+\pi$ 的圆周距离。图覆盖整条弧当且仅当 $\rho_a>d/2$，此时由正切差公式，端点坐标差的绝对值为 $2\sin(d/2)/(\cos(d/2)-\cos\rho_a)$。应选极点较远的图。两极点相距 $\beta$，故 $\max(\rho_0,\rho_\beta)\ge\beta/2$，而较短极点连弧的中点达到等号。因此 $0<d<\beta$ 时，所有闭弧中择优后的最大坐标差为 $2\sin(d/2)/(\cos(d/2)-\cos(\beta/2))$。
+
+若保真度反演增益的上限为有限的 $K\ge2$，可行角距须满足 $|\cos\beta|\le1-4/K^2$。最坏切线坐标差随 $\beta$ 严格递减，因此实圆上的最佳角距是 $\beta_*=\arccos(4/K^2-1)$，并给出
+$$
+B_*(d)=\frac{2\sin(d/2)}{\cos(d/2)-\sqrt2/K},\qquad 0<d<\beta_*.
+$$
+令 $d\downarrow0$，得到每弧度的最坏局部增益 $1/(1-\sqrt2/K)$。若 $\beta_*\le d\le\pi$，每种可行角距都允许一条长为 $d$ 的闭弧包含两图极点。若参考旋子限于有理射影点，达到上述实圆最优值还要求这些点能实现 $\beta_*$。 [双方向标定推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280802)
+
 顺序探测还需要一个漂移预算。保留第一路精确读数，并把目标定义为首次读数时的 $Rw$。若第二次测量的转动相对首次只绕 $u$ 漂移，且角度绝对值不超过 $\delta$，垂直探测方向仍使最坏误差最小。取垂直方向且第二路标量误差至多为 $\eta$ 时，两种精确误差公式中的参数变为 $q=\sin\min\{\pi/2,\,\delta+\arcsin\min(1,\eta/s)\}$。第一路固定一对镜像相位，第二路恰在其可行读数区间相交时无法区分两者。在垂直配置中，即使两次标量读数都精确，最坏欧氏误差仍为 $r\sin\min(\delta,\pi/2)$。一般两轴之间的锐角若不大于 $\delta$，允许的漂移可以把二者对齐，误差已饱和。此处的输入方向和漂移轴均已精确标定。 [顺序探测的误差界与标定条件](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272569217)
 
 差频转角可以通过两组门字之后的相位驱动实现。设两组门字输出为 $x,y$。在共用时间 $\ell$ 内分别右乘 $e^{i\gamma_1\ell/2}$ 与 $e^{i\gamma_2\ell/2}$，两个 Hopf 端点保持固定，相对旋转在原来的基础上绕 $u$ 转过 $(\gamma_1-\gamma_2)\ell$。驱动在门字之前施加时，第 $j$ 路的输出角速率会乘以保轴符号 $\sigma_j$。对于异号补门，同向输入驱动产生和频。预先把各路驱动方向选为对应的 $\sigma_j$，才恢复相同的差频转角律。共同初始相位在两种校准次序下都可以调节。 [差频转角的驱动次序和符号校准](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272936150)
