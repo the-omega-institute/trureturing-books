@@ -199,6 +199,22 @@ $$
 $$
 Each divided difference is the average of $F'$ on its input interval. Put $D=|c_j-c_\ell|$. The two input intervals are separated by at least $|g|(D-2x)\ge |g|D/2$. Where $g\ne0$, the sign of $M_j-M_\ell$ is the sign of $Cg(c_j-c_\ell)$, and its magnitude is at least $k|g|D/2$. After multiplication by $g$, the sign is independent of $u$. Multiply the last display by $s_js_\ell$ and use $|s_js_\ell|D\ge\nu$. If all three arrival differences are at most $\delta$ in magnitude, this gives $\int\rho_a g^2\sin x\,du\le2\delta/(k\nu)$. The three angles are fixed regardless of phase. The pair used in the proof only certifies that some reading detects the variation.
 
+### When do two unknown-phase rotations suffice after a baseline measurement? {#ou-clairaut-second-speed-baseline-rotations}
+
+`ARGUED`. Fix a scale and assume that $G_v=A+g(u)\cos(m\varphi-\chi)$ on the chosen circle has a constant angular mean $A>0$. Suppose the original routes have equal arrival readings at speed $v$ for every rotation on that circle. At the second speed $w$, two fixed rotations detect any nonzero continuous signed $g$ on the split, when $mI\le1/(4\sqrt2)$. The two speeds must be timelike throughout the angular range. The amplitude is subject to these physical bounds.
+
+Put $x=md_a(u)$. The first-speed arrival difference at rotation $\vartheta$ is $-2\sin b\int\rho_a g\sin x\,du$, where $b=m(I+\vartheta)-\chi$. Equality for every rotation gives $\int\rho_a g\sin x\,du=0$. At the second speed choose rotations separated by $\pi/(4m)$. At least one has $|\sin(2b)|\ge1/\sqrt2$, so $|\sin b\cos b|\ge1/(2\sqrt2)$ and $|\cos b|\ge1/(2\sqrt2)$. On that rotation the two cosines $\cos(b\pm x)$ have the sign of $\cos b$ and magnitude at least $|\cos b|/2$.
+
+Let $M_b(u)$ be the divided difference of $F$ between $A+g\cos(b+x)$ and $A+g\cos(b-x)$. It is the average of $F'$ over the two input values, with the derivative used for equal inputs. Constancy of $A$ allows the first-speed identity to subtract $F'(A)$, giving the second-speed arrival difference
+$$
+\Delta_b=-2\sin b\int\rho_a g\sin x\,[M_b(u)-F'(A)]\,du .
+$$
+If $k$ is the curvature lower bound on the full angular range, then $|M_b-F'(A)|\ge k |g\cos b|/2$. Where $g\ne0$ its sign is that of $Cg\cos b$, so the integrated terms after multiplication by $g$ have one sign. It follows that
+$$
+|\Delta_b|\ge\frac{k}{2\sqrt2}\int\rho_a g^2\sin x\,du.
+$$
+For one fixed rotation an unknown phase can make $b=0$, in which case both arguments of $F$ agree at every position. At this scale, two disjoint smooth bumps with opposite coefficients can satisfy the single linear baseline moment for any $m$. The smooth first-harmonic field invisible at the first speed gives a nonzero admissible profile, even when first-speed equality is imposed at all sufficiently small scales. Its angular orientation can realize that phase on the chosen circle.
+
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
 `ARGUED`. Fix one angular Fourier mode $m>0$, one reflection parity, and a sufficiently short measurement interval $[0,R_m]$ in the [reflected construction](#ou-clairaut-reflected-lapse-rigidity). Let $q$ be the radial profile of that mode and write $J(r)$ for the corresponding normalized arrival difference. Suppose $\|q\|_{C^\beta}\le L$, where $0<\beta\le1$ and the norm includes the supremum, and that each reading of $J(r)$ has absolute error at most $\delta$. As $\delta/L\to0$, the optimal worst-case supremum error for $q$ has order
