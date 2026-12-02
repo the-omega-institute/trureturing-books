@@ -829,6 +829,20 @@ $r$ 对给任一基本旋子换升举符号保持不变。作为通常的量子�
 
 若 $t_1+t_2\le\pi$，正走的标量部 $x$ 落在 $[l,u]=[\cos((t_1+t_2)/2),\cos((t_1-t_2)/2)]\subset[0,1]$，只测正走即可取 $x=\sqrt{p_+}$，从而 $r=1-2(u-x)(x-l)$。跨过这个符号边界，一次读数可能对应两种不同的通道间距。例如 $t_1=t_2=2\pi/3$ 时，$x=1/4$ 与 $x=-1/4$ 都给 $p_+=1/16$，相应 $r$ 却为 $-1/8$ 与 $3/8$。这个例子允许轴在单位球上连续变化。
 
+<a id="mirror-inverse-leg-prime-diagonals"></a>
+
+**两段弧的延迟共享一个带符号零点时，哪些素数幂可以读出？** `MODEL` 固定两个有向转轴的夹角 $\beta$，记 $K=\sin^2\beta$。每轮在转角 $s\gamma,t\gamma$ 上复用同一带符号纵坐标 $\gamma$，取居中、宽度为一的泊松律，$M(v)=\mathbb E\cos(v\gamma)$，总配对权重 $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ 按重数计。对有符号次序重叠 $r=\operatorname{tr}((AB)^\dagger BA)/2$，四元数乘法给出 $1-r=2K\sin^2(s\gamma/2)\sin^2(t\gamma/2)$。因此
+$$
+ R(s,t)=1-\mathbb E r=\frac K4\{2-2M(s)-2M(t)+M(s+t)+M(s-t)\}.
+$$
+若可调用逆向门并设置平行轴参考，只用端点概率即可校准这一总体量。在两种制备中分别测量 $AB$ 与 $AB^{-1}$ 的两项 Bell 回返概率，从平行轴制备的概率和减去夹角为 $\beta$ 的概率和。两次使用相同的联合谱律和延迟，使 $\mathbb E[\cos(s\gamma)\cos(t\gamma)]$ 抵消，而平行轴的次序重叠为一。[逆向弧段与有符号重叠](#mirror-inverse-leg-calibrates-order)
+
+`ARGUED` 令 $u=s+t$、$v=s-t$、$D_hf(z)=f(z+h)-2f(z)+f(z-h)$，在四个角取 $B_h=\sum_{i,j=\pm1}ijR(s+ih/2,t+jh/2)$，严格有
+$$
+ B_h=\frac K4\{D_hM(u)-D_hM(v)\}.
+$$
+当 $s,t>0$、$v\ne0$、$K>0$ 时，$4B_h/(Kh)$ 的极限为 $J(u)-J(v)$。在 $|z|=\log n$ 且 $n$ 为素数幂时，$J(z)=\Lambda(n)/(Z\sqrt n)$。在其余非零自变量处 $J(z)=0$。反射令负自变量处一阶导数右极限减左极限的跳变相同。因此两族斜线在混合读数中具有相反的符号。取交点 $u=\log4$、$v=\log2$，结果为 $(1/2-1/\sqrt2)\log2/Z<0$。改取 $u=\log3$、$v=\log2$ 后，因 $\log3/\sqrt3>\log2/\sqrt2$，结果为正。只有两项对角自变量中的原子贡献此极限。零延迟以外，来自极点和无穷处的光滑项在除以 $h$ 后趋于零。在两个正延迟相等时，$v=0$ 且 $D_hM(0)/h=Z^{-1}\log h+O(1)$，共享谱的归一化读数遂趋于 $+\infty$。平行轴上 $R$ 恒为零。[宽度为一的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
 <a id="mirror-unknown-axis-short-order-budget"></a>
 
 ### 两段越来越短时，至少观察多少次才能分辨次序？
