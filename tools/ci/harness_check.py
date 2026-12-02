@@ -83,8 +83,9 @@ def edges(rows):
 
 
 def selection(old, current, changed):
-    # Releases before native file checks shipped a partial (or no) base registry.
-    before, old_sources = registry(old, required=".chrono-harness/ci/check.json" in old.files, endpoint="base")
+    # The 1.31 migration stages the native policy before installing its workflow.
+    # Validate the complete candidate while registering files from those legacy bases.
+    before, old_sources = registry(old, required=".github/workflows/file-checks.yml" in old.files, endpoint="base")
     after, new_sources = registry(current, required=True)
     paths = set(changed)
     if REGISTRY in paths or any(sibling(path) for path in paths):
