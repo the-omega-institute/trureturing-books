@@ -186,7 +186,7 @@ Substituting $E_n$, an inversion error of order $o(E_n)$ requires a squared read
 
 ### How much precision does the fixed rational reference $(1,1)$ retain? {#ou-native-rh-separated-gram}
 
-`ARGUED`. Keep classical RH as the input for the arithmetic slope envelope. Write $L=n-E_n$ and $U=n+E_n$. For sufficiently large $n$, $L\ge n/2\ge\sqrt3$. Relative to the fixed rational ray $(1,1)$ the squared Gram reading is
+`ARGUED`. Use the arithmetic slope envelope derived above from [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). Write $L=n-E_n$ and $U=n+E_n$. For sufficiently large $n$, $L\ge n/2\ge\sqrt3$. Relative to the fixed rational ray $(1,1)$ the squared Gram reading is
 $$
 D(u)=\frac{(u-1)^2}{2(1+u^2)},\qquad
 D'(u)=\frac{u^2-1}{(1+u^2)^2}.

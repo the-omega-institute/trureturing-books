@@ -129,6 +129,41 @@ $$
 
 对互反高度，若两列幅值为 $a\ge b>0$ 并令 $\rho=b/a$，必要时整体反转某一候选的相位向量，把两候选的反号置于小列。把报告按各列幅值归一化后，大列的误差半径是 $\rho\epsilon/b$，小列是 $\epsilon/b$。因此归一化锐阈值 $E_n/b$ 随 $\rho$ 非增，并连续延伸至大列相位报告精确的 $\rho=0$。归一化误差约束对两参数连续，失败预算闭集的极限保留了 $\rho=0$ 的临界端点。在精确大列、一次隐藏重置的条件下，五次曝光能保证辨别任意归一化预算 $\epsilon/b<1/\sqrt{10}$。先查询大列确定一行的幅值。若该行幅值较大，在同一行查询两列。幅值偏小则转到另一行。闭误差的强弱分支让每次仍兼容两候选的读数变化都消耗可追踪的重置次数。 [增益比的单调性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [五次策略](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
 
+## 用一次符号比较读出共同素数相位 {#ou-shared-phase-cycle-agreement}
+
+`MODEL` 在同一试验内，将同一深度二双侧门字作用两次。初始射线 $[x]$ 取十二条射线之一，其代表元为 $1,i,j,k$ 和 $1\pm i\pm j\pm k$，三个符号独立选取。用 $Y_x$ 表示这条射线与两个后继射线两两正交的事件。取 $0<\epsilon\le1$，将六个门偏移相对于六维环面上归一化 Haar 测度的密度设为 $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$。六个时钟共用正零点纵标 $g$，令 $A=g\log(77/6)$。载波相位为 $\theta_p=g\log p$，故 $\theta_2+\theta_3-\theta_7-\theta_{11}=-A$。以实际相位 $t=\theta+v$ 换元，密度中的余弦成为 $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$。正交事件关于各个相位是偶函数，故
+
+$$
+\Pr(Y_x=1\mid A,\phi)=P_0+\epsilon h_x\cos(A-\phi),\qquad
+P_0=384/4096=3/32,\qquad h_k=-h_1=D/2,\quad D=(\sqrt2-1)^2/\pi^4 .
+$$
+
+最后一个系数关系比较 $[k]$ 与 $[1]$。按二倍角符号因子个数归组，两标架在 Walsh 收缩中的整数系数分别为 $(0,0,128,0,0)$ 与 $(0,0,-128,0,0)$。[深度二的四相位计数](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail) · [整数枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/1ec35a2af690c88b639d0bc6eb5e7b1478bc803a/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
+
+同一次试验取参考载波 $B$。独立于两个载波抽取设定角 $\phi$，记 $m_j=\mathbb E e^{ij\phi}$。给定载波与设定角时，保持上述门概率，另用独立随机数生成均值为 $\cos(B-\phi)$ 的参考符号 $R$。唯一报告的比特是 $R=2Y_x-1$ 是否成立。`ARGUED` 条件符号均值相乘，再用积化和差公式，对设定角取平均后，一致概率为
+
+$$
+\tfrac12+(P_0-\tfrac12)\Re(e^{iB}\bar m_1)
++\tfrac{\epsilon h_x}{2}\bigl[\cos(A-B)+\Re(e^{i(A+B)}\bar m_2)\bigr].
+$$
+
+若 $m_1=m_2=0$，匹配参考 $B=A$ 在每个高度都保留标架概率差 $\epsilon D/2$。失谐参考 $B=A+g\log2$ 给出 $\epsilon D\cos(g\log2)/2$。门与参考均使用同一 $g,\phi$。取第 $1,2,6,7,11$ 个正纵标的素数二相位，沿用使这两个矩为零的正权重，独立抽取一次作为设定角，即可实现上述消去。[五个真实纵标的相位制备](appendix-a-transfer-spectrum.md#ou-five-prime-station-registers)
+
+若要求在该余弦参考族中，对任意两个载波角都得到单一标架的一致概率 $1/2+(\epsilon h_x/2)\cos(A-B)$，且 $P_0\ne1/2$、$\epsilon h_x\ne0$，则上述两个矩都必须为零。固定 $B$ 改变 $A$ 迫使 $m_2=0$，再改变 $B$ 迫使 $m_1=0$。正权离散设定至少有三个不同的角。令 $z_j=e^{i\phi_j}$，以 $\sqrt{w_j}(1,z_j,z_j^2)$ 为各行的矩阵有三个正交归一的列。只有三行时，各行亦正交归一，故 $w_j=1/3$，不同 $z_j$ 的比值均为本原三次单位根。反过来，任一旋转后的等权正三角形均可实现。若只取两标架的概率差，共同的一阶矩项相消，面向任意 $A,B$ 的充要条件为 $m_2=0$。最少只需两点，权重相等，角度之差为 $\pi/2$ 模 $\pi$。这是因为两个单位复数的正权均值为零时，它们必为等权对跖点。两种最少设定数均针对上述一致比特及载波变化范围。
+
+在设定律有误差时，遍历两个载波角，条件标架差相对理想值的最大绝对误差恰为 $\epsilon D|m_2|/2$。若两点的权重为 $w,1-w$，角距为 $\pi/2+\delta$，则 $|m_2|^2=(2w-1)^2+4w(1-w)\sin^2\delta$。将 $w-(1-w)e^{2i\delta}$ 取模平方即可得到。
+
+对失谐参考在 $0<g<T$ 内按解析重数和权重 $w_g=(g/T)^2(1-g/T)^2$ 求平均，令 $Z_T=\sum w_g>0$。冻结的临界线输入给出 $2^\rho=\sqrt2\,e^{ig\log2}$。在附录 C.1 的尖截断估计中取素数二，分部求和并用 $\int_0^1u^2(1-u)^2\,du=1/30$，即得平均概率差
+
+$$
+-\frac{\epsilon D T\log2}{120\pi\sqrt2\,Z_T}
++O\!\left(\frac{\epsilon D\log^2(3T)}{Z_T}\right),\qquad T\to\infty .
+$$
+
+固定取 $\phi=0$ 时，附录 D 的失谐标架概率差还含有 $\epsilon D\cos(g\log(5929/18))/2$，因为 $2(77/6)^2=5929/18$。对共用的设定角求平均，$m_2=0$ 在每个高度都消去这一项。固定设定角再对高度求平均时，因 $5929/18$ 严格介于整数 $329$ 与 $330$ 之间，这一项只贡献陆道余项。两种读数因此有相同的素数二首项。[固定设定角的比较](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
+
+`NUM` 取 $T=284$、$\epsilon=1$，目录中 128 个舍入纵标的匹配和失谐概率差分别为 $0.000880682046370391$ 和 $-0.000142560778390712$。固定设定角的失谐概率差为 $-0.000168862902638948$。这些数值对应指定重复门读出的概率差。要由它们推出两条物理路线的用时相等，仍需建立实测时钟之间的关系。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断估计](appendix-c.md#尖截断的陆道和) · [舍入输入](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限窗口读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
+
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
 把各中途相位搬回制备坐标，令 $P$ 为所有允许扰动因子的有序乘积集合，$A=\{e^{i\alpha}\}$ 为初相子群。撤去已知门因子后，高度 $h$ 的完整旋子集合为 $q_hAP$。记 $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$，即单位旋子到 $A$ 的测地距离。两个候选的比较化为相对旋子到 $APP^{-1}A$ 的距离。$PP^{-1}$ 连通且含恒等元，其横向角 $\tau$ 取遍从零到 $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$ 的区间。两侧初相在同一横向角上补齐两个复坐标的相位。因此，若名义霍普夫方向的半夹角为 $\gamma$，完整旋子的清洁弦距恰为 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。各门轴与相位界的余弦为实代数数时，可在紧半代数参数域上最大化差乘积的两个横坐标平方和，先求 $\sin^2\Gamma$。 [有限边界的旋子间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)

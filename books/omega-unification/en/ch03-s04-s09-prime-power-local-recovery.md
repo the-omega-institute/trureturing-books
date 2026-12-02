@@ -79,7 +79,7 @@ The same proof works for the full spectrum $J_\infty$. Since $P_p-B=-J_\infty+O(
 $$
 aL(\log L)^2\le x\le A H^2/L=A T^2/L^3 .
 $$
-Under the critical-line hypothesis used above, the same bound holds for $J_U(c)$ over the actual zeros. The absolute spectral tail estimate is independent of $c$. In the explicit formula, $B\asymp\sqrt{x}/H$ and the contribution from trivial zeros is $O(x^{-5/2}/H)$. It remains to bound the prime-power atoms.
+By [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) used above, the same bound holds for $J_U(c)$ over the actual zeros. The absolute spectral tail estimate is independent of $c$. In the explicit formula, $B\asymp\sqrt{x}/H$ and the contribution from trivial zeros is $O(x^{-5/2}/H)$. It remains to bound the prime-power atoms.
 
 On the integer axis the window has length $2x\sinh b\asymp x/H$. For $x\le H^{3/2}$, counting integers gives $P_\Lambda\ll(\log x)/\sqrt{x}+\sqrt{x}\log x/H$. The first term is $O_a(L^{-1/2})$ above the stated lower endpoint, and the second is $O(H^{-1/4}\log H)$. For $x\ge H^{3/2}$ the logarithm of the window length is comparable to $\log x$. The Brun–Titchmarsh inequality bounds the number of primes in the window by $O(x/(H\log x))$, giving $P_p\ll\sqrt{x}/H$. For $k\ge2$ at most $O(1+bx^{1/k}/k)$ integer bases have their $k$th powers in the window. Multiplying by $O(\log x/(k\sqrt{x}))$ per base and summing gives $P_\Lambda-P_p\ll(\log x)\log\log x/\sqrt{x}+(\log x)/H$. These bounds hold up to the stated upper endpoint. [Short-interval sieve bound](https://doi.org/10.1112/S0025579300004708)
 
@@ -381,6 +381,35 @@ FLINT 3.6.0 isolates the first 22,492 positive ordinates in ordered disjoint bal
 **How much shared reading error can reverse the half-grid result?** `ARGUED / CERT` Fix $\theta=1/2$ and allow one additive function of lag with Lipschitz constant at most $K$. To get a positive residual, at least one selected peak must move right for label 2 or 4, or left for label 3. A single grid step of any one of these kinds suffices. Put $t_n=g_n+h,g_n-h,g_n+h$, respectively, and $T_n=[P_{20000}(g_n)-P_{20000}(t_n)]/h$. The direct interval calculation gives $0.011320231444<T_2<0.011320231446$, $0.011891863279<T_3<0.011891863281$ and $0.016009061620<T_4<0.016009061622$.
 
 For a winning point $t$ in one of the three directions, $K\ge[P_{20000}(g_n)-P_{20000}(t)]/|t-g_n|$. Within the strictly concave neighborhood the first step minimizes this secant slope. Farther out let $d=|g_n-\log n|\le h/2$ and $x=|t-\log n|$. For $\rho\le x<\delta$ the slope is bounded below by $w_n[(x/\delta)^2-d^2/(\delta^2-d^2)]/(x+d)-0.00581$. The lower bound increases in $x$ and decreases in $d$ here. Inserting $x=10^{-4}$, $d=h/2$ and $w_n>1/3$ gives more than $0.12$. For $x\ge\delta$ the full peak has vanished. The height bound and $|t-g_n|\le0.35$ give more than $0.97$ using the smallest peak weight $\log2/2$. Thus $K<T_2$ preserves the negative sign. For $K>T_2$ the error $K\max(0,h-|s-t_2|)$ raises just the right neighbor of peak 2 among all grid points, making the residual positive. At equality that neighbor and the original peak tie. [Three adjacent differences in the finite spectrum](https://github.com/the-omega-institute/trureturing-experiments/blob/c63b23bc134dd5e5d56ac6a02619e760910e1f9e/experiments/ch39-omega-research/replay/ch39-prime-peak-shared-grid.c)
+
+<a id="prime-local-independent-phase-clock"></a>
+
+**Can the three marginal rounding laws tell whether a scan used one phase or three?** `MODEL / ARGUED` Compare the common-phase scan above with one that independently redraws a uniform grid phase at each of labels $2,3,4$. In both instruments each peak's displacement from its effective center $\log n+x_n$ is uniform on an interval of width $h$. Under independent phases the true-gain residual satisfies
+
+$$
+R/A=b_H+hT,\qquad b_H=x_4+(\alpha-1)x_2-\alpha x_3,\qquad
+T=(\alpha-1)U_2-\alpha U_3+U_4,
+$$
+
+where the $U_n$ are independent uniform variables on $[-1/2,1/2]$. Its distribution is continuous. At full spectrum $b_\infty=0$, so exactly half the residuals are negative. The common-phase scan has three possible residuals and gives a negative sign in about $51.0810816\%$ of scans.
+
+For $|t|\le\alpha-1$ the distribution function is
+
+$$
+\Pr(T<t)=\frac12+\frac{t}{\alpha}-\frac{t^3}{6\alpha(\alpha-1)}.
+$$
+
+Indeed $V=(\alpha-1)U_2+U_4$ has density $s/(\alpha-1)$ a distance $0\le s\le\alpha-1$ from its left endpoint $-\alpha/2$, by convolution of the two uniform densities. Conditional averaging over $U_3$ gives $1/2+(t-V)/\alpha$ clipped to $[0,1]$. For $0<t\le\alpha-1$ the excess above one integrates to $\int_0^t(t-s)s/[\alpha(\alpha-1)]\,ds$. Symmetry gives the negative half.
+
+`CERT` At $H=20000$ recover $b_H$ as the mean of $R/A$ in the common-phase scan. Multiply the three values $h(d_{42}-\alpha d_{32})$ in table order by their probabilities $1+\sigma_2-\sigma_4$, $\sigma_3-\sigma_2$ and $\sigma_4-\sigma_3$, and sum. The result is affine in each switch, so evaluating the endpoints of the three dyadic intervals gives $-7.363\times10^{-11}<b_H<-7.158\times10^{-11}$ with the preceding rational logarithm enclosures. Evaluating the cubic at $-b_H/h$ gives a negative-sign probability between $0.50000418$ and $0.50000431$ for independent phases. The common-phase probability exceeds $0.51081627$. Both fitted gains are positive on the specified windows, so the sign comparison also applies to the residual divided by the fitted gain. The values concern repeated scans with the stated joint sampling laws. [Joint-law derivation and numeric enclosures](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352870119) · [Finite-spectrum switch certificate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352332304)
+
+**Which sign frequencies can the same three marginal errors produce?** Keep the three uniform marginals and allow any joint distribution of their phases. Each rounding error is a translated sawtooth, so any coupling of the three errors can be implemented by a coupling of the grid phases. Write $R/A=b_H+\alpha h S$, where $S=wU_2+(1-w)U_4-U_3$ and $w=(\alpha-1)/\alpha$. At full spectrum the possible negative-sign probabilities fill $[0,1)$. At height 20,000 they fill $[t,1]$, where $t=-b_H/(\alpha h)$ satisfies $0.0000041877<t<0.0000043070$ by evaluating the original dyadic switch intervals with the rational logarithm enclosures.
+
+For any event $E$ of mass $q$, the rightmost interval of length $q$ maximizes the integral of a uniform coordinate on $[-1/2,1/2]$. Symmetry gives $|\mathbb E[U_j{\bf1}_E]|\le q(1-q)/2$, hence $|\mathbb E[S{\bf1}_E]|\le q(1-q)$. At finite height take $E=\{S\ge t\}$, of mass $1-p$. When $p<1$, the bound gives $t(1-p)\le p(1-p)$. At full spectrum $\mathbb E S=0$ rules out $p=1$.
+
+For attainability take $X$ uniform on $[0,1)$, set $U_2=U_4=X-1/2$ and $U_3=\{X+1-p\}-1/2$. Then $S=p-1$ on $X<p$ and $S=p$ otherwise. At finite height the minimum $p=t$ places mass $1-t$ exactly at zero residual. Taking all coordinates equal gives $p=1$ at finite height and $p=0$ at full spectrum. The bounds count the strictly negative sign, including when the zero residual has positive mass. [Sharp bounds over phase couplings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
+
+Even checking all three pairs for independence leaves a three-way ambiguity. Fix $0\le d<1$, let $v=1-w$, and draw independent uniform $X,Y$ on $[0,1)$. Set $(U_2,U_4,U_3)=(X-1/2,Y-1/2,\{X+Y+d\}-1/2)$. Conditioning on either input shows that each of the three pairs has the product law. Write $W=vX+wY$ and $k=\lfloor X+Y+d\rfloor$, so $S=k-d-W$. On $k=0$ one has $W<1-d$ and $S<0$ almost surely. On $k=2$ one has $W\ge X+Y-1\ge1-d$ and $S>1-d$. Subtracting the areas of these two corner triangles and using $W\overset{\rm law}=1-W$ gives $\Pr(S<0)=1/2-d+\Pr(W<d)$. For $0\le d\le\min(v,w)$ the last probability is $d^2/(2vw)$ by the triangle area. The shifts $d=vw$ and $d=1-vw$ therefore give negative-sign probabilities $(1-vw)/2\approx0.3786093$ and $(1+vw)/2\approx0.6213907$ at full spectrum. At height 20,000 each increases by at most $t/\max(v,w)<0.000007363$, since $t<1-d$ for both chosen shifts and only $k=1$ contributes new negative readings. Here $W$ has density at most $1/\max(v,w)$. The majority signs remain opposite for two instruments whose pairwise phase data agree. [Derivation for the three pairwise independent phases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
 
 <a id="prime-local-observer-clock-mixture"></a>
 
