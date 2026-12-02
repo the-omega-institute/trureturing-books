@@ -714,6 +714,18 @@ For $b=(1+i+j+k)/2$, choose $L=R=b$ with probability $p_*$ and $L=R=\bar b$ othe
 
 `ARGUED` The relative element for these words in the cover $\operatorname{Spin}(4)=\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R$ of four-dimensional rotations is the central pair $(-1,-1)$. Suppose an instrument can coherently apply the **specified signed left rotor in each arm** to the same normalized chiral spinor $\psi$, with calibrated relative scalar phase. The outputs are $b\psi$ and $-b\psi$, giving bright-port probability $\|(b\psi-b\psi)/2\|^2=0$ at zero recombination phase. A control using the same lift in both arms gives probability $1$. An implementation of only the bilateral quaternion map specifies the rotation. The chiral reading additionally requires implementing its chosen lift and preserving the relative sign.
 
+<a id="mirror-native-three-axis-coherent-cut"></a>
+
+**If two orthogonal arcs have the clock time of the direct arc, can reading the path label at the junction change the final probability?** `MODEL` Use the [logarithmic arc clock on three axis labels](#mirror-native-three-axis-clock-semigroup). Two equal acute arcs meet at a right angle, so the direct arc satisfies $\cos c=\cos^2a$ and $T(c)=2T(a)$. Supply three orthogonal coherent modes for the axis labels $0,1,2$. Let $S$ shift the label forward and $S^{-1}=S^2$ shift it backward. A step $uS+vS^{-1}$ with complex amplitudes for the two shifts is unitary only if $u\bar v=0$ and $|u|^2+|v|^2=1$. This follows by expanding its adjoint product in the linearly independent matrices $I,S,S^2$. An amplitude for retaining the label allows both directions to occur in a coherent step on these three modes.
+
+`ARGUED` The equal-mode projector is $\Pi=(I+S+S^2)/3$. Choose a coupling frequency $\omega>0$ and propagator $U(t)=I+(e^{-i\omega t}-1)\Pi$. Taking $\cos a=e^{-\pi/(K\omega)}$ gives each leg clock time $T(a)=-K\log\cos a=\pi/\omega$. The half-time propagator is the rational matrix $I-2\Pi$, and the full propagator is the identity. Starting in mode $0$, the amplitudes at the junction are $1/3,-2/3,-2/3$. With coherence preserved, the three contributions to the return amplitude sum to one. If an ideal label measurement is made and its result discarded at the junction, the conditional probability of returning from each label on the second leg equals its probability of arrival on the first leg. The final return probability is
+
+$$
+\left(\frac19\right)^2+2\left(\frac49\right)^2=\frac{11}{27}.
+$$
+
+A junction channel $\rho\mapsto\lambda\rho+(1-\lambda)\operatorname{diag}\rho$, $0\le\lambda\le1$, gives return probability $(11+16\lambda)/27$. The clock time, both propagators, and endpoint probes are fixed throughout. This finite sum of path amplitudes uses the specified three-mode coupler and junction operation. The native gates supply the cyclic labels.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
