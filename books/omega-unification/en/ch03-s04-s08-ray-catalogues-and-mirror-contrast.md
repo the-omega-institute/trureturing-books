@@ -870,6 +870,14 @@ $$
 
 It strictly exceeds the speed-cap bound $13L/12$. The extra dwell time is enforced by the equality of the two proper times.
 
+<a id="mirror-arc-two-prime-shared-trigger"></a>
+
+**How much does sharing a shutter trigger help two prime clocks recognize the orthogonal detour?** `MODEL` In the [two-prime observation of a clock-matched detour](#mirror-arc-proper-time-prime-snapshot-probability), let $b$ be the minimum fraction of laboratory time spent in the interior and $s\in[0,1-b]$ its start. Both clocks for one zero receive the same unknown displacement $\delta\in[-e,e]$. Each new zero may receive a different displacement. Time is measured in runs, and readings outside the run are clipped to its endpoints. Count a row if, for every allowed displacement $\delta$, at least one of its two shifted snapshot times lies in $(s,s+b)$. Assume $0\le2e\le\min(b,1-b)$. Sampling the positive ordinates of nontrivial zeta zeros in increasing order with analytic multiplicity gives a uniform limiting distribution of the two phases on the unit square. Take the limiting frequency at each preset $s$, then minimize over $s$.
+
+`ARGUED` With independently selectable timing errors, at least one phase must fall in $(s+e,s+b-e)$. The hit frequency is $P=1-(1-b+2e)^2$. A shared trigger admits another way to succeed. Put one phase at $s+x$ and the other at $s+b+y$, where $x,y\in[-e,e]$. In these edge bands, the first shutter succeeds for $\delta>-x$ and the second for $\delta<-y$, up to boundary sets of area zero. Together they cover the full range of displacements exactly when $y<x$. Two shutters near the same edge can both be shifted out. Since $2e\le1-b$, at most one edge band loses positive length to the boundary of the observation domain. For either fixed ordering of the clocks the extra area is $2e^2$ when both bands are intact. Truncating a band removes the most area at $s=0$ or $1-b$. At $s=0$ the surviving area is $\int_0^e(x+e)\,dx=3e^2/2$. Reflection gives the other endpoint. Interchanging the clocks doubles the extra area. Hence the worst limiting frequency with a shared trigger is $P+3e^2$.
+
+For $b=5/9$ and $e=1/20$, the two worst limiting frequencies are $5699/8100$ and $23039/32400$. Their difference is $3/400$. With the same clocks, routes and timing tolerances, a shared trigger raises the worst-start limiting fraction of zero rows that guarantee a revealing snapshot by 0.75 percentage points.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
