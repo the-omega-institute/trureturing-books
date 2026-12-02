@@ -102,6 +102,56 @@ $$
 
 Indeed the analytic moment formula at this fixed tilt gives the complete-tile tilted Berry–Esseen bound $O_{\rho,t}(L^{-1/2})$ by the proof of O.2.7.2 (8), centered at $Lx$ with variance scale $L\psi''(t)$. Here $L=K-1$. Beyond the threshold, each unit interval of oriented model displacement has tilted mass $O(L^{-1/2})$. Undo the tilt and sum the geometric weights $e^{-|t|j}$, allowing the bounded threshold and comparison shifts. Extending to the full subtiles gives the physical upper bound. On the subtile contained in the window, put an interval wholly beyond the threshold and both shifts, at bounded distance from $Lx$. Its fixed width can be chosen so that its normal mass exceeds twice the two-endpoint Berry–Esseen error plus a positive multiple of $L^{-1/2}$. Undoing the tilt there gives the matching lower bound. In particular throughout each respective open threshold range $D_\pm(a)=1-I(a\log\Lambda)/\log\Lambda$, with the fixed-threshold count bounded above and below by constants times $M^{D_\pm(a)}/\sqrt{\log M}$.
 
+**Dependence of the prefactor on the length window.** Fix $\rho$, an integer start $s$, and an atypical interior threshold $\alpha=x/\log\Lambda$. Write $N_s(M,\alpha)$ for the corresponding upper or lower count, and $D=1-I(x)/\log\Lambda$. The normalized count $\sqrt{\log M}\,M^{-D}N_s(M,\alpha)$ has distinct positive subsequential limits. This already happens within windows of the same hierarchy depth. The argument applies separately to a strict or closed threshold.
+
+Take even $j$ and write the half-length as $n\simeq u\Lambda^j$. Along a common sequence $j\to\infty$, there is a finite atomless measure $\nu$ on $[18,64]$, singular with respect to Lebesgue measure, such that uniformly for $20\le u\le30$,
+$$
+ \sqrt j\,\Lambda^{-jD} N_s(\lceil u\Lambda^j\rceil,\alpha)
+ \longrightarrow F(u)=\nu([u,2u])>0 .
+$$
+The two-sided count bound above gives uniform positive lower and finite upper bounds on $F$. Its distributional derivative on $(20,30)$ is the difference of the image of $\nu$ under $y\mapsto y/2$ and $\nu$ itself, both restricted to this interval. This derivative is singular. Since $0<D<1$, $F(u)/u^D$ cannot be constant on any nonempty open subinterval. Here $I(x)>0$ by strict convexity, and $I(x)<\log\Lambda$ follows from $\psi(t)\ge\max(0,tb_0)-\log\Lambda$ and $0<x<b_0$, $t\ne0$. The limiting factor for normalization by $\sqrt{\log M}\,M^{-D}$ is $\sqrt{\log\Lambda}\,F(u)/u^D$.
+
+To construct $\nu$, put $t=(\psi')^{-1}(x)$ and $q=\operatorname{sgn}t$. For any model starting state $\xi$ write $P_\xi$ for the indexed Markov law and $S_m$ for its reward in $m$ steps. The pole formula with terminal weight one gives $h_t(\xi)=\lim_m e^{-m\psi(t)}\mathbb E_\xi e^{tS_m}$, uniformly bounded above and away from zero. The same first-mark argument applies with this weight because the original terminal weight is also positive and bounded above and away from zero. The one-step recurrence for $h_t$ defines a probability law $Q_{\xi,t}$ whose density on any length-$r$ cylinder of endpoint state $\xi_r$ is
+$$
+ e^{tS_r-r\psi(t)}\,h_t(\xi_r)/h_t(\xi)
+$$
+relative to $P_\xi$. The complete-tile tilted Berry–Esseen bound gives mass $O(m^{-1/2})$ to each unit interval under the finite tilt. Undoing the tilt and summing consecutive intervals in the tail gives, uniformly in the real shift $B$ and in $\xi$,
+$$
+ P_\xi\{q(S_m-mx-B)\ge0\}
+ \le C m^{-1/2}e^{-mI(x)-tB},\qquad m\ge1 .
+$$
+
+For $18\le n/\Lambda^j\le64$ the common buffer depth is $j$, since $11<\Lambda<12$. The shift of the midpoint bond from $n$ is the fixed integer $s-1$. Only a bounded initial list of regular depth-$j$ tiles can meet this interval, since each tile has length at least $\Lambda^j/\beta$. Subdivide each once and use each depth-$(j-1)$ subtile as a root. After passing to a subsequence their types and parities are fixed. Their model scores have bounded difference from the physical entropies in this interval by the three-tile comparison. For each root fix one admissible incoming state of the same type and parity. The wordwise oscillation estimate above absorbs any difference from the physical comparison's incoming model state into the same bounded error. Also $\alpha\log n=jx+O(1)$ here.
+
+Give each physical half-length in this scaled interval that passes the threshold mass $\sqrt j\,\Lambda^{-jD}$ at its root address, extended arbitrarily to an infinite allowed path. For a fixed prefix of length $r$, the model suffix of length $m=j-1-r$ must satisfy the last tail condition with $B=(r+1)x-S_r-qC_0$ for a uniform comparison constant $C_0$. Bond counting in a full root tile differs from $\Lambda^{j-1}P_\xi$ by bounded factors. Thus the normalized mass on this cylinder is at most
+$$
+ C\sqrt{j/m}\,P_\xi(\text{prefix})\,e^{tS_r-(r+1)\psi(t)} .
+$$
+This follows by substituting $j(1-D)\log\Lambda=jI(x)$. The empty prefix bounds total mass. On the compact path spaces of the finitely many roots take a common weakly convergent subsequence. For each fixed $r$, $\sqrt{j/m}\to1$. The limit on every cylinder is bounded by a fixed constant times its $Q_{\xi,t}$ mass. Cylinder sets generate the Borel sets, so the domination holds for the entire limit measure.
+
+There is a matching lower comparison on every cylinder whose limiting geometric interval lies inside $(18,64)$. For a fixed prefix take $B=(r+1)x-S_r+qC_0$, with $C_0$ large enough for the strict physical threshold. Under the finite $t$-tilt restrict $q(S_m-mx-B)$ to $[1,1+L]$. For any fixed $B$, the Gaussian mass of this interval times $\sqrt m$ tends to $L/\sqrt{2\pi\psi''(t)}$. Choose $L$ once so this exceeds twice the sum of the Berry–Esseen errors at its endpoints after multiplication by $\sqrt m$. Undoing the tilt gives a lower bound $c m^{-1/2}e^{-mI(x)-tB}$ for all sufficiently large $m$, with $c$ independent of the prefix. The needed starting value of $m$ may depend on $B$. The whole cylinder lies inside the physical counting range for all sufficiently large $j$. Sending $j$ to infinity with that prefix fixed gives lower domination by a positive multiple of its $Q_{\xi,t}$ mass. Thus the two measures are comparable in the interior of each limiting root.
+
+Under $Q_{\xi,t}$ the normalized score $S_r/r$ tends almost surely to $\psi'(t)=x$. Indeed the moment bound at $t+v$ gives $\mathbb E_{Q_{\xi,t}}e^{vS_r}\le C e^{r(\psi(t+v)-\psi(t))}$ for small $v$ of either sign. Chernoff bounds and Borel–Cantelli give the limit. The same argument under $P_\xi$ gives $\psi'(0)\ne x$, proving singularity. Under $Q_{\xi,t}$ every allowed indexed edge has conditional probability bounded below by a positive constant by the cylinder formula. Each state has at least two choices, so this law and each dominated limit are atomless.
+
+Finally code the infinite paths into the rescaled length axis. Perron convergence gives $|R^j(X)|/\Lambda^j\to c w_X$ with $c=(\sum v_i)/(v\cdot w)>0$. The initial prefix $D_j$ has a limiting rescaled length as well, by the geometric sum of the lengths of $R^k(C)$ for $1\le k\le j$. Thus each root has limiting endpoints. Its depth-$r$ cylinder ending in type $Y$ occupies relative length $w_Y/(\Lambda^r w_X)$ in a root of type $X$. The nested intervals shrink uniformly, and their physical order makes the coding one-to-one off their countably many endpoints, each of which has at most two addresses. The coding sends $P_\xi$ to normalized length measure, so it sends the dominated limits to atomless singular measures. Finite-depth physical positions converge uniformly to the coding by fixing $r$, taking the limit of its endpoints, and then shrinking the cylinder diameter. Summing over roots gives $\nu$. Weak convergence to this atomless measure gives uniform convergence of the cumulative masses by partitioning $[18,64]$ into intervals of arbitrarily small limiting mass. Rounding the window endpoints therefore leaves the displayed limit intact. A unique profile for each prescribed phase across all depths remains open.
+
+The phase measure is exact-dimensional. At $\nu$-almost every $y$ in $(18,64)$,
+
+$$
+ \lim_{\epsilon\downarrow0}\frac{\log\nu([y-\epsilon,y+\epsilon])}{\log\epsilon}
+ =1-\frac{I(x)}{\log\Lambda}=D .
+$$
+
+Indeed, the depth-$r$ cylinder $C_r(y)$ has length comparable to $\Lambda^{-r}$. Its tilted mass has logarithm $-r\log\Lambda+tS_r-r\psi(t)+O(1)$, so the almost-sure score limit and the two measure bounds give $\log\nu(C_r(y))=-rD\log\Lambda+o(r)$. To pass to balls, a ball of radius $\Lambda^{-r}$ meets at most a fixed number of neighboring cylinders. At a fixed depth the total mass of cells for which this neighborhood has more than $e^{\eta r}$ times the cell's mass is at most $C e^{-\eta r}$, by summing the neighboring masses. Borel–Cantelli applies for every positive rational $\eta$. A cylinder a fixed number of levels deeper fits inside the ball at $y$. These bounds prove the limit, since consecutive radii have fixed ratio. In particular the dimension of the measure equals the exponent counting the physical lengths, even though the prefactor varies. On common limiting root intervals, measures for distinct thresholds are mutually singular because $S_r/r$ tends to the corresponding distinct $x$; changing its incoming state of the same type and parity changes $S_r$ by a bounded amount. The normalized phase profile also has derivative $-D\sqrt{\log\Lambda}\,F(u)/u^{D+1}$ for Lebesgue-almost every $u$, since $F$ has singular distributional derivative.
+
+The same comparison gives all positive Rényi dimensions of the phase measure. Restrict $\nu$ to a complete cylinder inside $(18,64)$ and normalize its mass to one. For $p>0$, $p\ne1$, partition that interval into cells of size $\epsilon$. The limit of $\log\sum_J\nu(J)^p/[(p-1)\log\epsilon]$ exists and equals
+
+$$
+ D_p=1+\frac{p\psi(t)-\psi(pt)}{(p-1)\log\Lambda}.
+$$
+
+Indeed a depth-$r$ cylinder has mass within fixed factors of $\Lambda^{-r}e^{tS_r-r\psi(t)}$. Raising these masses to $p$ and summing over descendants gives a sum comparable to $\Lambda^{(1-p)r}e^{r[\psi(pt)-p\psi(t)]}$ by the partition estimate at tilt $pt$. A regular mesh of scale $\Lambda^{-r}$ and the depth-$r$ partition have bounded overlap with each other. Splitting a mass into a bounded number of pieces changes its power sum by a bounded factor, so both partitions give the same exponent. This comparison also covers intermediate scales. At $p=1$ the continuous limit is $D$. Strict convexity of $\psi$ and $t\ne0$ make $D_p$ strictly decreasing with $p$.
+
 **Moderate deviations of the physical midpoint entropy**. Equations (1), (4), (8) and (10) below refer to the [midpoint fluctuation formulas of Appendix O.2.7.2](ch39-s05-s08-s07-s02-midpoint-clt.md).
 
 Fix $0<\rho<1$ and sample $n$ uniformly from $[M,2M)\cap\mathbb Z$. Use the depth $K$ and the pressure $\psi$ of (8), with $\mu=\psi'(0)$ and $\sigma^2=\psi''(0)>0$. Let $x_K\to\mu$ with $\sqrt K\,|x_K-\mu|\to\infty$. For large $K$ there is a unique $t=t_K$ near zero satisfying $\psi'(t)=x_K$. Write $q=\operatorname{sgn}t$ and $I(x_K)=tx_K-\psi(t)$. Uniformly in the starting site $s$,
@@ -172,28 +222,89 @@ Here $Q(0,d)=d$. In the tilted tile integral of the preceding proof, restrict th
 
 $$
 D_-(\tau)=\log_\Lambda4+
- \left(\frac1{d_4}+o_\rho(1)\right)\tau\log(1/\tau),
+ \frac{\tau}{d_4}\left[\log\!\left(\frac{d_4}{4\tau\log\Lambda}\right)+1\right]+O_\rho(\tau^{1+\zeta}),
  \qquad d_4=2h\!\left(\frac{1-2/\sqrt{4+\rho^2}}{2}\right),
  \qquad \tau\downarrow0 .
 $$
 
-The threshold may also depend on the window length. Fix $0<\rho<1$ and take positive $\tau=\tau(M)$ with $\tau\to0$ and $T=\tau\log M\to\infty$. Let $N^-_s(M,\tau)$ count the integer half-lengths $M\le n<2M$ with $E_s(n)<\tau\log n$. For every such threshold sequence, as integers $M\to\infty$,
+The finite-window estimate gives both the linear correction and its range. Put $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. For some $B_0,\varepsilon_\rho,\zeta>0$, all sufficiently large $M$, and $B_0\le B\le\varepsilon_\rho K$, let $L_s(M,B)$ count the half-lengths $M\le n<2M$ with $E_s(n)<B$. Uniformly in $B$ and the integer start $s\ge0$, for either strict or closed threshold,
 
 $$
-\log N^-_s(M,\tau)
- =(\log_\Lambda4)\log M+\frac{T}{d_4}\log(1/\tau)
-   +o_\rho\!\bigl(T\log(1/\tau)\bigr)
+ \log L_s(M,B)=K\log4+\frac{B}{d_4}
+       \left[\log\!\left(\frac{d_4K}{4B}\right)+1\right]
+       +O_\rho\!\left(B(B/K)^\zeta+\log K\right).
 $$
 
-with the remainder divided by $T\log(1/\tau)$ tending to zero uniformly over integer starts $s\ge0$.
+For a moving relative threshold $E_s(n)<\tau\log n$ with $\tau\downarrow0$ and $T=\tau\log M\to\infty$, the first correction to $(\log_\Lambda4)\log M$ is asymptotic to $(T/d_4)\log(1/\tau)$, uniformly over starts. At every sufficiently large fixed $B$, $L_s(M,B)=M^{\log_\Lambda4+o_{\rho,B}(1)}$ uniformly over starts. Every finite chain has strictly positive entropy at its physical midpoint. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
-There is also a constant $B_\rho$ depending only on $\rho$ such that for each fixed $B\ge B_\rho$,
+**Minimum midpoint entropy on finite chains.** On a half of odd length, chiral symmetry forces one entanglement eigenvalue to be $1/2$. Remove its contribution and write $F_s(n)=E_s(n)-(n\bmod2)\log2$. Among all actual chains of half-length $n\ge2$, at every fixed $0<\rho<1$ the minimum of $F_s(n)$ is attained precisely by the six-site bond word $CABAC$. If $d>1$ is the unique root above one of $(d^2-1)(d+\rho)=\rho^4d$, put
 
 $$
-\#\{M\le n<2M:E_s(n)\le B\}=M^{\log_\Lambda4+o_{\rho,B}(1)}
+ z_*=\frac{\rho^5 d}{(1+d^2)(d+\rho)^2+\rho^4d^2},\qquad
+ \varphi(z)=h\bigl((1-\sqrt{1-z^2})/2\bigr).
 $$
 
-uniformly in $s\ge0$ as $M\to\infty$. Every finite chain has strictly positive entropy at its physical midpoint. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+The minimum is $2\varphi(z_*)$. At $\rho=1/2$ it is about $0.000275435$ nats. As $\rho\downarrow0$ it is asymptotic to $(5/4)\rho^{10}\log(1/\rho)$. For each fixed ratio the chains with $n\ge4$ stay a positive distance above this value.
+
+Center the cut at $0\mid1$, let $Q$ project onto the left half, and set $Z=Q\operatorname{sgn}(H)(1-Q)$. The even path is invertible because its perfect matching has nonzero hoppings. The left compression of the sign has only its two off-diagonal parity blocks, $B$ and $B^*$. The paired eigenvalues $\pm s_j(B)$ contribute $2h((1-s_j(B))/2)$ each pair, and the extra zero for odd $n$ contributes $\log2$. On the left parity containing site $-1$ there are $\lfloor n/2\rfloor$ sites. The corresponding cross block $Z_-$ satisfies $Z_-Z_-^*=I-B^*B$ with $B$ defined from this parity to the other. Thus $F_s(n)=2\sum_j\varphi(s_j(Z_-))\ge2\varphi(|Z_{-1,2}|)$. When $n=3$ this parity cross block is one by one and equality holds.
+
+Denote the five successive hoppings nearest the cut by $D,B_1,A,C_1,G$, with $A$ crossing the cut. For $n=2$ put the two absent outer hoppings equal to zero. Delete sites $0,1$. At spectral parameter $it$, $t>0$, write $iu$ and $iv$ for the endpoint diagonal entries of the two tail resolvents. Their symmetric spectral measures give $u=t\mathbb E[(t^2+\lambda^2)^{-1}]$ and the same formula for $v$. Jensen's inequality and the second moments $D^2,G^2$ give $t/u\le t^2+D^2$, $t/v\le t^2+G^2$. Schur complementation at the two deleted sites gives
+
+$$
+ -\operatorname{Re}(H-it)^{-1}_{-1,2}=
+ \frac{A B_1 C_1}{(t/u+B_1^2)(t/v+C_1^2)+ A^2/(uv)} .
+$$
+
+This entry has fixed sign. Its integral times $2/\pi$ is $|Z_{-1,2}|$. For $w=t^2$ it is bounded below by $w A B_1 C_1/P(w)$, where
+
+$$
+ P(w)=w(w+D^2+B_1^2)(w+G^2+C_1^2)+A^2(w+D^2)(w+G^2).
+$$
+
+On a six-site chain the two tails are dimers, so both Jensen bounds are equalities.
+
+The length-five factors of the word, up to reversal, are $AABAC,ABAAB,ABABA,ABACA,BABAC,BACAB,CABAC$. Indeed $W=R(C)R(W)$, each image has length at least seven, begins with $ABAC$ and ends with $CABA$. Read five consecutive letters within the three images or across the junction $CABAABAC$. In particular $CABAC$ occurs (at bond $23$, indexing from zero). For $n=2$ one can extend the three observed letters to such a factor and use positive outer hoppings in the denominator, strictly weakening the lower bound. The initial length-three prefix $ABA$ also occurs at the center of $CABAC$.
+
+To compare the denominators, write $(d_1,b,a,c,g)$ for the hopping exponents of a factor in powers of $\rho$ and put $l=5-a-b-c$. In $\rho^5P(w)/(A B_1 C_1)$ the exponent lists of the coefficients of $w^3,w^2,w,1$ are respectively
+
+$$
+ (l),\quad l+2(d_1,b,a,c,g),\quad
+ l+2(d_1+g,d_1+c,b+g,b+c,a+d_1,a+g),\quad
+ (l+2(a+d_1+g)).
+$$
+
+For $CABAC$ the four sorted lists are $(0),(0,0,2,4,4),(0,2,2,4,4,8),(2)$. Substituting the other six displayed words gives lists coordinatewise greater than or equal to these, with at least one strict coordinate in each word. For example $BABAC$ gives $(0),(0,2,2,4,4),(2,2,4,4,6,8),(4)$. Since $0<\rho<1$, the denominator divided by $A B_1 C_1$ is largest for $CABAC$ at every $w>0$. Thus the six-site $CABAC$ entry gives the sharp lower bound.
+
+For $n\ge4$ each tail contains at least three sites. At its endpoint the variance of $\lambda^2$ is the squared product of the first two hoppings from that endpoint, at least $\rho^8$, because $H_{\rm tail}^2$ maps that coordinate to itself and the site two steps away. The support of $\lambda^2$ lies in $[0,4]$. On $1\le t\le2$, Taylor's inequality for $(t^2+x)^{-1}$ strengthens Jensen by at least $\rho^8/(t^2+4)^3$ in $u/t$ and $v/t$. The Schur denominator increases strictly with $t/u,t/v$. By continuity on this compact $t$-interval and the finite set of local hopping words the integrated lower bound improves by a positive amount depending only on $\rho$. This separates all longer chains and proves the equality classification.
+
+On the minimizing word, reflection splits $H$ into three-site blocks $H_\pm$ with off-diagonal entries $1,\rho^2$ and final diagonal entry $\pm\rho$. With $J=\operatorname{diag}(1,-1,1)$ one has $H_-=-JH_+J$. The determinant of $H_+$ is $-\rho$ and its leading two-site submatrix has eigenvalues $\pm1$, so it has exactly one negative eigenvalue $-d$. Its eigenvector is proportional to $(1,-d,d\rho^2/(d+\rho))$ and the eigenvalue equation gives the cubic above. The function $(d^2-1)(1+\rho/d)$ increases strictly from zero for $d\ge1$. The left sign compression is $(\operatorname{sgn}H_+-J\operatorname{sgn}H_+J)/2$. For the normalized negative eigenvector $v$, $\operatorname{sgn}H_+=I-2vv^*$. The parity cross singular value is therefore $|1-2|v_2|^2|$, with $v_2$ the middle coordinate. Substituting the vector and cubic gives $z_*$. Finally $d\to1$, so $z_*\sim\rho^5/2$. Since $2\varphi(z)=z^2\log(1/z)+O(z^2)$, the stated asymptotic follows.
+
+For the entropy measured without a parity adjustment, the minimizing chain has four sites. Write $b,a,c$ for its three successive hoppings. Among all starts and all $n\ge1$, the minimum is attained exactly at $BAC$ and its reflection $CAB$. Its value is $2\varphi(z_0)$, where
+
+$$
+ z_0=\frac{\rho^2}{\sqrt{(1+\rho)^2+\rho^4}}.
+$$
+
+At $\rho=1/2$ the minimum is about $0.0814593$ nats. As $\rho\downarrow0$ it is asymptotic to $2\rho^4\log(1/\rho)$.
+
+Indeed, when $n$ is even the left parity blocks have the same size. Since $B^*B$ and $BB^*$ have the same spectrum, either cross block gives the entropy bound, in particular $E_s(n)\ge 2\varphi(|Z_{0,1}|)$. At $it$ the same Schur complement gives the positive cross entry $a/[(t+b^2u)(t+c^2v)+a^2]$ for the central bond. Both $u,v\le 1/t$, with equality for the single-site tails of the four-site chain. A longer tail has positive endpoint second moment, so its inequality is strict for all $t>0$. Integration bounds $|Z_{0,1}|$ below by its four-site value for the same central triple. To compute that value, order the sites by parity. The off-diagonal block of the Hamiltonian is $\left(\begin{smallmatrix}b&0\\a&c\end{smallmatrix}\right)$, whose polar factor is the rotation with tangent $a/(b+c)$. Thus $|Z_{0,1}|=a/\sqrt{(b+c)^2+a^2}$ on four sites, where the corresponding parity cross block is scalar. The five-letter list above gives exactly seven triples, $AAB,ABA,ACA,BAA,BAB,BAC,CAB$. With $(A,B,C)=(\rho^2,\rho,1)$ the ratio $a/(b+c)$ reaches its minimum $\rho^2/(1+\rho)$ only at the last two. This ratio is below $1/2$, giving $2\varphi(z_0)<2h((1-2/\sqrt5)/2)<\log2$. Every odd half-length has at least $\log2$ entropy. The asymptotic follows from $z_0\sim\rho^2$.
+
+The two cross entries also constrain the full entanglement spectrum. Put $p(z)=(1-\sqrt{1-z^2})/2$ and $v(p)=(1-p,p)$. The spectrum of the reduced Slater state is the tensor product of the binary probability vectors of its entanglement modes. A sign pair $\pm\sqrt{1-z^2}$ contributes $v(p(z))^{\otimes2}$ up to exchanging the probabilities in one factor. An odd half-length contributes the additional factor $v(1/2)$. [Slater correlation matrices and reduced states](ch39-s05-s08-s03-slater-prefix.md)
+
+Order probabilities from largest to smallest and pad with zeros. One vector majorizes another if all its initial partial sums are at least as large. For $0\le p\le p'\le1/2$, randomly exchanging the entries of $v(p)$ with a suitable probability gives $v(p')$. Appending a binary factor also spreads the spectrum, since the factor can be obtained by mixing a pure factor $(1,0)$ in the same way. After removing the forced mode, the six-site spectrum $v(p(z_*))^{\otimes2}$ therefore majorizes all spectra of half-length $n\ge2$. For the raw spectrum, $v(p(z_0))^{\otimes2}$ on four sites majorizes every even-half-length spectrum, and the single dimer's $v(1/2)$ majorizes every odd-half-length spectrum. These two spectra are incomparable. The four-site spectrum has largest probability $(1-p(z_0))^2>1/2$ and first two probabilities summing to $1-p(z_0)<1$.
+
+This order determines the minimizing chain for every positive Rényi order. Write $h_\alpha(p)=\log((1-p)^\alpha+p^\alpha)/(1-\alpha)$ with its continuous value at $\alpha=1$. For each hopping ratio there is a unique $\alpha_c\in(0,1)$ satisfying $2h_{\alpha_c}(p(z_0))=\log2$. The left side decreases strictly with $\alpha$ from $2\log2$ as $\alpha\downarrow0$ to a value below $\log2$ at $\alpha=1$. For $0<\alpha<\alpha_c$ only the single dimers minimize the raw entropy. For $\alpha>\alpha_c$ only the four-site words $BAC,CAB$ minimize it, with both classes attaining equality at $\alpha_c$. With the forced mode removed, $CABAC$ uniquely minimizes the entropy at every positive order among half-lengths $n\ge2$. As $\rho\downarrow0$, $p(z_0)\sim\rho^4/4$. The four-site entropy tends to zero at each positive order, so $\alpha_c\to0$. The defining equation gives $p(z_0)^{\alpha_c}\to\sqrt2-1$ and hence $\alpha_c\sim\log(1+\sqrt2)/(4\log(1/\rho))$.
+
+The transition order increases strictly and analytically with $\rho$. To invert it, set $t=\rho^2/(1+\rho)$, $x=(1-1/\sqrt{1+t^2})/2$ and $A=(\log2)/2$. Write $G(\alpha,x)=\log(x^\alpha+(1-x)^\alpha)-(1-\alpha)A$. At $\alpha_c<1$ one has $G_x>0$ and $G_\alpha<0$. Indeed the logarithmic term is strictly convex in $\alpha$ by its second derivative, the tilted variance of $\log x,\log(1-x)$. The two zeros $G(\alpha_c,x)=G(1,x)=0$ force a negative derivative at the first. Since $x$ increases with $\rho$, implicit differentiation proves the claim. At $\rho\uparrow1$ the curve extends analytically to the root $\alpha_*\approx0.55071939$ in $(0,1)$ for $x=(1-2/\sqrt5)/2$.
+
+For $0<\alpha<\alpha_*$ the odds $q=x/(1-x)$ solve
+
+$$
+\frac{1+q^\alpha}{(1+q)^\alpha}=2^{(1-\alpha)/2},\qquad
+t=\frac{2\sqrt q}{1-q},\qquad \rho_c=\frac{t+\sqrt{t^2+4t}}2 .
+$$
+
+The ratio on the left increases strictly on $0<q<1$. For rational $\alpha=m/k$ the root $y=q^{1/k}$ is algebraic, satisfying $(1+y^m)^{2k}=2^{k-m}(1+y^k)^{2m}$. At $\alpha=1/3$, cubing $x^{1/3}+(1-x)^{1/3}=2^{1/3}$ gives $x(1-x)=1/54$, hence $t=\sqrt2/5$ and $\rho_c\approx0.691733$. At $\alpha=1/2$ one obtains $t=\sqrt{(\sqrt2-1)/2}$ and $\rho_c\approx0.939491$. For either order the four-site chain wins below the displayed hopping ratio, and the dimer wins above it.
 
 **Entropy cost of splitting a component.** For $M\le n<2M$ put $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The midpoint belongs to a complete level-$K$ tile whose two neighbors also lie in the actual chain. Let $V$ count steps of the $K$-step address at which the selected bond survives detachment of the $A$ attachments of the $C$ dimers. At such a step the fine-grid cut splits a component. There are constants $g_\rho>0$ and $C_\rho<\infty$ such that
 
@@ -246,55 +357,22 @@ $$
 
 Thus the coefficient vanishes exactly when almost every path chooses a detached bond at every step. Each step of such a two-sided path starts from the $A$ reached in the preceding step and preserves the first-site parity. Its support lies in the two parity copies of the full shift on $2,4,8,10$. The maximum entropy rate at coefficient zero is $\log4$, attained by independent uniform choices of these four indices.
 
-**Counting sparse surviving steps.** Fix $0<\rho<1$. First let $M\to\infty$ at each fixed $0<\tau<c(\rho)$, using the counting exponent uniform over starts, and then take the small-threshold limit above. The number $d_4$ is the unrotated entropy increment at the middle $A$ bond of $BAB$. A surviving step preceded by a long run of detachments costs at least $d_4$ up to a vanishing error, even when it splits $BAAB$. Precedence here is in address order, from coarse to fine.
+**Counting sparse surviving steps.** Four detached indices of an $A$ tile have zero entropy cost and return to $A$. The middle index $6$ also returns to $A$ and has cost $d=d_4$ at every incoming state. Diluting this one additional choice among the four zero-cost choices accounts for the factor $4$ inside the logarithm of the finite-window estimate below.
 
-Use the kernel embedding $B_j$, unrotated sign $X_j=D_j+B_j\Sigma_{j+1}B_j^*$ and rotated sign $\Sigma_j$ from O.2.8, with $D_j$ zero on the component kernels. Let $T$ be the added outer slice and $A$ the whole components on its side. For $BAAB$ choose the side omitting its middle seed $z$. If the parent image runs from $p$ to $p+r$, the surviving cuts near the left end split the $BAAB$ centered at $z=p$ and use the right side. Those near the right end have $z=p+r$ and use the left side. In both cases $T$ has one or two sites and $z$ is on the opposite side. Pure local modes of the whole components are uncorrelated with $T$, leaving the coarse kernel coordinates $W$ on the chosen side. In these coordinates the off-diagonal block of the occupancy compression to $(T,A)$ is
-
-$$
--\tfrac12\bigl((B_ke_z)|_T\bigr)\bigl(e_z^*\Sigma_{k+1}P_W\bigr),
-$$
-
-where $P_W$ selects the coordinates in $W$. The relevant sign row runs from a seed on the opposite side to the chosen side.
-
-When the cut at level $j$ is a detached attachment, $D_j$ has zero cross block. Each fine side is a union of whole components, so $B_j$ embeds the coarse sides isometrically into their corresponding fine sides. Each row of $B_j$ has at most one nonzero entry, of magnitude at most $\lambda_\rho=\max(q,\sqrt2\alpha)<1$, including the end kernels of the buffer. Restrict a row of $\Sigma_j$ from one side to the opposite side. Replacing it by the row of $X_j$ costs at most $2\epsilon_j$ in Euclidean norm. The resulting row is either zero or the coarse cross row of its unique ancestor on the same side, composed with the opposite-side isometry and multiplied by a factor of magnitude at most $\lambda_\rho$. Consequently, if the $R$ levels $k+1,\ldots,k+R$ preceding surviving step $k$ are detached, then
+A detachment sends both boundary responses into $[0,A_0]$ pointwise, where $q=(1+2\rho^2)^{-1/2}$ and $A_0=(1-q^2)/2$. Indeed each side reads either a whole component with response zero or the map $z\mapsto A_0 z$ in the endpoint table of O.2.7.1. The next surviving step other than index $6$ then costs at least $d+\gamma$ for some $\gamma=\gamma_\rho>0$. A kernel-free singleton costs $\log2$. For a singleton of $BAAB$, the slice formula of O.2.7.1 gives a lower bound $(1-2A_0^2)\log2\ge7\log2/9$, while $d<2h(1/16)\le(1+4\log2)/8<7\log2/9$. For an outer pair the lower bound is $2h((1-\sqrt{a^2+A_0^2})/2)$ with $a=(1+q)/2$. It strictly exceeds $d$ because, with $a_4=2/\sqrt{4+\rho^2}$,
 
 $$
-\|e_z^*\Sigma_{k+1}P_W\|\le
- \lambda_\rho^R+2\sum_{j=k+1}^{k+R}\epsilon_j .
+ 4(1+7q^2)(a_4^2-a^2-A_0^2)
+ =(1-q)(15q^2-4q-2+q^3+7q^4+7q^5)>0 .
 $$
 
-The remaining coarse row has norm at most one since $\Sigma_{k+R+1}$ is an involution. At fixed $R$ raise the bottom cutoff to $k_*(\rho,R)$ so that the sum including its factor two is at most $\lambda_\rho^R$. Use the estimate only for $k+R\le K-2$, absorbing the coarser $R+O_\rho(1)$ levels into a constant depending on $\rho,R$.
+Here $q>1/\sqrt3$, and $15q^2-4q-2$ is already positive at $1/\sqrt3$ and increases. Independently of the incoming state every surviving step costs at least $g=g_\rho>0$ by the split-component estimate. The full unrotated score on a depth-$(K-1)$ root differs from the actual entropy by $O_\rho(1)$ by the [physical comparison in O.2.7.2](ch39-s05-s08-s07-s02-midpoint-clt.md). A bounded number of these roots covers the window, which also contains a whole root.
 
-Let $C$ be the joint occupancy compression and $C_0$ its block-diagonal part. Both are positive contractions. The difference has rank at most two and trace norm at most $2\lambda_\rho^R$. To control entropy with many whole components present, choose $0<\delta<1/2$ and replace $h$ on $[0,\delta]$ and $[1-\delta,1]$ by the constant $h(\delta)$, giving $h_\delta$. It is Lipschitz with constant at most $\log(1/\delta)$, so singular-value variation bounds $|\operatorname{Tr}(h_\delta(C)-h_\delta(C_0))|$ by $2\lambda_\rho^R\log(1/\delta)$. The remainder $h-h_\delta$ has total variation $2h(\delta)$. Rank-two interlacing bounds the difference of cumulative eigenvalue counts by two. Integration by parts for the remainder costs at most another $4h(\delta)$. Taking $\delta=\lambda_\rho^{R/2}$ for sufficiently large $R$ gives a dimension-independent error $\omega_\rho(R)\to0$. Hence $S(T\mid A)\ge S(T)-\omega_\rho(R)$.
+Weight a step of cost $r$ by $e^{-Hr}$ and put $w=e^{-Hd}$. After a detachment, take the next $\ell$ surviving steps and the detachment that ends the block. For a length-generating variable $\lambda^{-1}$ near $1/4$, the blocks using only index $6$ before the detachment have total weight $4/(\lambda-w)$. With $\ell=1$ any other choice costs at least $d+\gamma$. With $\ell\ge2$ the cost is at least $d+(\ell-1)g$. There are at most $4\cdot13^\ell$ choices, so all other blocks together weigh $O_\rho(w^{1+\zeta})$, where $\zeta=\min(1,g/d,\gamma/d)>0$. These are bounds conditional on every incoming state. At $\lambda=4+w+C_\rho w^{1+\zeta}$ the sum is at most one for sufficiently large $C_\rho,H$. The initial and final runs have bounded generating sums by the unconditional cost $g$ per surviving step. Splitting by the number of complete blocks, at most $K$, bounds the total weight of length-$K+O(1)$ words by $C_\rho(K+1)\lambda^{K+O(1)}$. Words with no detachment are covered by one end run.
 
-A singleton has $S(T)=\log2>d_4$. An outer pair in $BAAB$ has $S(T)=2h((1-a_5)/2)\ge d_4$, since $a_5=(1+q)/2\le a_4=2/\sqrt{4+\rho^2}$. Indeed, for $x=\rho^2\le1$ we have $1-q=2x/[\sqrt{1+2x}(1+\sqrt{1+2x})]\ge x/4$, while convexity gives $a_4\ge1-x/8$. The two-site bound of O.2.8 gives $d_4<\log2$. Kernel-free slices are independent of the exterior and add either $d_4$ or $\log2$. Thus each surviving step preceded by $R$ detachments contributes at least $d_4-\omega_\rho(R)$ before rotation. Other surviving steps still contribute at least $g_\rho>0$ by (3).
+For the number $L_s(M,B)$ of actual half-lengths with entropy below $B$, this gives $\log L_s(M,B)\le K\log\lambda+H(B+C_\rho)+O_\rho(\log K)$. The same bound includes equality at $B$. Take $w=4B/(dK)$ and choose the upper limit $\varepsilon_\rho$ on $B/K$ small enough for the block estimate. Then $H=d^{-1}\log(dK/(4B))$ and $K\log\lambda=K\log4+B/d+O_\rho(B(B/K)^\zeta)$.
 
-Order the $j$ surviving positions from coarse to fine, grouping successive positions when their indices differ by at most $R$. Let $t$ count the groups and fix $R$ large enough that $d_R=d_4-\omega_\rho(R)>0$. Except for the first group and a bounded number of starts in the omitted end levels, each group starts after at least $R$ detachments. Each such start costs at least $d_R$, all other unrotated increments are nonnegative, and the absolute rotation errors sum to a constant. Bound (2) also charges at least $g_\rho$ per surviving step up to a constant total error. Put $T=\tau\log M$. Since $\tau\log n\le T+\tau\log2$, every midpoint below threshold satisfies, for $0<\tau\le1$,
-
-$$
-t\le T/d_R+O_{\rho,R}(1),\qquad j\le T/g_\rho+O_\rho(1).
-$$
-
-For $1\le t\le j$, choose the group starts, an ordered composition of $j$ into $t$ parts, each internal spacing of at most $R$, and the child indices. This gives at most $\binom Kt\binom{j-1}{t-1}R^{j-t}13^j4^{K-j}$ words per root. No groups give at most $4^K$ words. Take integer upper bounds $U=T/d_R+O_{\rho,R}(1)$ and $J=T/g_\rho+O_\rho(1)$, including rounding up. A window meets boundedly many root tiles. The double sum has at most $(J+1)^2$ terms and the composition count is at most $2^j$. For $1\le U<K/2$ we have $\binom Kt\le(eK/U)^U$ for all $t\le U$. Hence the finite-window bound is
-
-$$
-\log N^-_s(M,\tau)\le K\log4+U\log(eK/U)
-     +O_{\rho,R}(T+1)+O(\log(J+1)).
-$$
-
-For the moving threshold $T\to\infty$ and $T=o(K)$ since $K=\log_\Lambda M+O(1)$. At fixed $R$, $U/T\to1/d_R$ and $\log(eK/U)=\log(1/\tau)+O_{\rho,R}(1)$. Subtracting $K\log4$ and dividing by $T\log(1/\tau)$ gives limsup at most $1/d_R$. Even when $T$ grows slowly, rounding the group bound by a bounded amount costs only $O_{\rho,R}(\log(1/\tau))$ in the log count. Letting $R\to\infty$ bounds the limsup by $1/d_4$.
-
-For the lower bound enter $A$ through two steps in one whole tile of the window and put $k=K-2$. Choose $j$ positions for index $6$ and use any of $2,4,8,10$ elsewhere. All choices return to $A$. The middle $A$ splits a kernel-free $BAB$ whose local modes are independent of the whole components on the chosen side. It adds exactly $d_4$ before rotation for every coarse state. Each of the four detachments adds zero, so the increments telescope even for consecutive choices of index $6$. Including the bridge, end levels and rotations, all $\binom kj4^{k-j}$ distinct midpoint entropies differ from $j d_4$ by at most $C_\rho$. Take $j=\lfloor(T-C_\rho-1)/d_4\rfloor$. It is eventually positive when $T\to\infty$, and every witness satisfies $E_s(n)<T\le\tau\log n$. By $\binom kj\ge(k/j)^j$,
-
-$$
-\log N^-_s(M,\tau)\ge k\log4+j\log(k/j)-j\log4 .
-$$
-
-Here $j/T\to1/d_4$, $\log(k/j)=\log(1/\tau)+O_\rho(1)$, and $k\log4=(\log_\Lambda4)\log M+O(1)$. Both bounds are uniform in $s$, proving the moving-threshold expansion. It also gives the small-threshold coefficient of $D_-$ above. Indeed, for any sequence $\tau_i\downarrow0$ choose $M_i$ successively large enough that $\tau_i\log M_i\ge i$ and the fixed-threshold quantity $\log N^-_s(M_i,\tau_i)/\log M_i$ differs from $D_-(\tau_i)$ by less than $\tau_i\log(1/\tau_i)/i$. Apply the finite-window expansion along these windows and divide by $\log M_i$.
-
-For fixed $B$, the condition $E_s(n)\le B$ forces $j\le(B+C_\rho)/g_\rho$. For each root the choices of positions and indices give at most $\binom Kj13^j4^{K-j}$ words. Summing over these $j$ bounds the count by $4^K$ times a polynomial in $K$ depending on $\rho,B$. For the lower count set $j=0$ in the construction. It supplies $4^{K-2}$ midpoints with entropy at most $B_\rho=C_\rho+2\log2$. Using $\log M=K\log\Lambda+O(1)$ gives the fixed-threshold exponent uniformly over starts.
-
-Finally apply the two-site resolvent of O.2.7 at the physical midpoint bond. Its hopping $u$ lies in $[\rho^2,1]$ and the two self-energies $\Sigma_L,\Sigma_R$ lie between $0$ and $1/t$ for $t>0$. The real cross entry $u/((t+\Sigma_L)(t+\Sigma_R)+u^2)$ is positive at every frequency and at least $\rho^2/10$ on $1\le t\le2$. The corresponding occupied cross entry therefore has magnitude at least $\rho^2/(10\pi)$. The left occupied compression $C$ satisfies $C(1-C)=XX^*$ for the occupied cross block $X$. Using $h(x)\ge2x(1-x)$ gives $E_s(n)\ge\rho^4/(50\pi^2)>0$. Thus the count for sufficiently large fixed $B$ includes strictly positive bounded entropies, and the finite-chain count at $E_s(n)=0$ is zero. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]
+For the reverse inequality, enter $A$ through a fixed two-step bridge in the whole root. At the remaining $k=K-O(1)$ steps, choose $j=\lfloor(B-C'_\rho)/d\rfloor$ positions for the middle index $6$ and one of the four detached indices everywhere else. Take $C'_\rho$ larger than the physical comparison and bridge costs, and $B_0$ large enough for $j\ge1$. All $\binom kj4^{k-j}$ distinct half-lengths have entropy strictly below $B$. For $j\le k/2$, Stirling's formula gives $\log\binom kj=j[\log(k/j)+1]+O(j^2/k+\log(j+1))$. Replacing $j$ by $B/d$ and $k$ by $K$ costs $O_\rho(\log K)$ in the main term. This gives the claimed finite-window estimate. For the relative threshold $\tau\log n$, squeeze between $B=\tau\log M$ and $B=\tau\log M+\tau\log2$. Dividing by $\log M$ at fixed $\tau$ gives the stated expansion of $D_-$. At fixed large $B$, the lower and upper limits of $(\log L_s(M,B)-K\log4)/\log K$ both lie within $O_\rho(1)$ of $B/d$. The exact power for a specified physical threshold remains open.
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-upper-edge-tail title="Counting Addresses near Maximal Midpoint Entropy"}

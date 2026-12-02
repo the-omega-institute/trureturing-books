@@ -286,6 +286,8 @@ $$
 这里用迹估计中的本征值不等式控制归一化的反正切滤波。按符号函数的积分公式合并各频段，得到 $\|Q\operatorname{sgn}H(1-Q)\|_1=O_\rho(1)$。偶数链可逆，且 $P_-=(1-\operatorname{sgn}H)/2$，所以用熵不等式 $S\le2\|QP_-(1-Q)\|_1$ 即得所求上界。对有限个较小的 $K$，用一致的长度上界和 $S\le n\log2$ 即可。
 
 对每个 $s$，所选半链长的并集具有自然密度零。到 $x$ 为止，其个数至多为对 $K\le \log x/\log\Lambda+O(1)$ 求和所得的 $\sum_K 2^K$，即 $O(x^{\log 2/\log\Lambda})$，且 $\Lambda>2$。这些长度否定了每个起点处沿全体偶数长度的中点熵发散。附录 O.2.6 的密度一发散仍成立，上文的中点熵对数下界子序列也给出同一起点处的无界性。典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order]
+
+跃迁趋于相等时，即使在熵有界的子列上，中点熵的下沿也会升高。[弱调制开链的中点熵](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="指定 Tribonacci 偶前缀的中点熵随替代次数交替"}

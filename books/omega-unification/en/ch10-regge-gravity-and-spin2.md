@@ -925,6 +925,30 @@ m_+(b)-m_-(b)=\frac{77}{180}\Gamma(9/2)\,h^7t^{-9/2}
 $$
 The remainder is uniform for $b\ge-7/4$. The cubic curvatures differ by $2h^3$, so even the mean response on the entire half-line cannot give a uniform error bound with Hölder exponent greater than $3/7$ for the correlated mixtures. Taking the product of the same marginals restores the cubic coefficient of $1/3$. Whether the periodic lattice realizes such a correlation with rate gaps of order $h^2$ remains open. [Assumptions for finite-volume readings](https://github.com/the-omega-institute/trureturing-books/issues/2020)
 
+**One-shift sign test under ordered conditional rates (hand derivation, `ARGUED`).** Keep the common joint law before tilting, $\beta=\pm h$, and the two shape values $T=-1,2$ with probabilities $2/3,1/3$. Let $X\in[15/8,5]$ be the compensated rate, so the bare rate is $X+h^2$. At volume $v$, tilt each conditional rate law by $e^{-vX}$ and renormalize. Suppose the tilted mean rate for the larger shape never exceeds that for the smaller shape, for every $v\ge0$. This holds, for example, when all rates for the larger shape lie to the left of those for the smaller shape. For $k=1$, $b\ge-7/4$, and $0<h\le10^{-3}$, this gives
+
+$$
+m_+(b)-m_-(b)\ \ge\ \frac{24}{25}\frac{3\sqrt\pi}{4(b+5)^{5/2}}\,h^3.
+$$
+
+Any one of the original shifts can compare the means of the two matched preparations. Their order survives absolute errors below half the right-hand side in each mean. The cubic coefficient before multiplication by $24/25$ is sharp as $h\to0$.
+
+Let $A(v),B(v)$ be the conditional rate Laplace transforms for $T=-1,2$. The condition makes $r=B/A$ nondecreasing from $1$. After canceling the common radial weight and exposure, the ratio of the positive and negative volume densities is $R=e^{-2z}(2+r e^{3z})/(2+r e^{-3z})$, with $z=h\sqrt v$. At fixed $z$, $\partial_r\log R\ge0$, while $\partial_z\log R=-2+3\sum_{\pm}r e^{\pm3z}/(2+r e^{\pm3z})$ increases with $r$. At $r=1$, $\partial_z\log R=4(\cosh(3z)-1)/(5+4\cosh(3z))\ge2z^2e^{-3z}$. Since $R\ge1$, for $v>w$ we obtain
+
+$$
+R(v)-R(w)\ \ge\ \tfrac23 h^3(v^{3/2}-w^{3/2})e^{-3h\sqrt v}.
+$$
+
+Cross multiplication expresses the numerator of the mean difference as the integral over $v>w$ of $(v-w)(R(v)-R(w))f_-(v)f_-(w)$, where $f_-$ is the unnormalized negative density. Set $a=b+15/8$, $t=b+5$, $u=h/\sqrt a$, and $\delta=h^2+(5/2)h\sqrt a$. Using $2\sqrt{av}\le1+av$ to bound the exponents, the numerator is at least $(2/3)h^3 e^{-7u/2}Z_0(b+\delta)^2$ times $\operatorname{Cov}(V,V^{3/2})$ at zero coupling and shift $b+\delta$. The denominator is at most $e^{2u}Z_0(b-h\sqrt a)^2$. Here $Z_0$ uses the same joint law with $h=0$.
+
+The zero-coupling law of volume is a Gamma mixture. At rate $\lambda\le t+\delta$ the conditional covariance is $(3/2)\Gamma(5/2)\lambda^{-5/2}$. The covariance across rates is also nonnegative because both conditional moments decrease with rate. Comparing the partition functions at the two shifts using $Z_0(b)=\mathbb E(b+X)^{-1}$ gives the following lower factor relative to the leading cubic term.
+
+$$
+e^{-11u/2}\left(\frac{1-u}{1+\delta/a}\right)^2(1+\delta/t)^{-5/2}.
+$$
+
+In the specified window, $u<0.003$, $\delta/a<0.00751$, and $\delta/t<0.000751$. Linear lower bounds for the four positive factors give a product greater than $24/25$. Setting $X=5$ for both shapes gives the product of the shape and compensation exponentials as $1+z^3/3-z^4/4+O(z^5)$. Termwise integration and the odd part of the logarithm give the leading cubic term and an $O(h^5)$ remainder. Whether the periodic lattice supplies this two-point shape law and the ordering of conditional rates remains open.
+
 When each branch can choose its own rate marginal, the volume means can agree at all six distinct shifts. Keep $k=1$, the two-point shape marginal, and $\beta_\pm=\pm h$. Use compensated rates $7/2+h^2U$, with at most three slots per branch and $0\le U\le D$. For sufficiently small positive $h$, a unique pair of joint laws attains the smallest $D$ allowing this agreement. The top slots coincide. Only the positive branch moves any of the low-shape $T=-1$ mass from the lowest slot to the middle slot. For the original six shifts, $D_{\min}(h)=0.9+\sqrt{294}/30-\kappa h^2+\chi h^3+O(h^4)$, where $\kappa\approx2.32014014849$ and $\chi\approx0.05780019593$. A smaller band therefore excludes exact agreement in this class (hand derivation, ARGUED). [Proof of the minimum band and uniqueness](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-narrowest-band)
 
 For equal-magnitude opposite couplings with a common three-slot rate marginal, the seven sampling nodes for the volume means may coincide. Keep $k=1$ and the two-point shape marginal above, and take compensated rates $7/2+h^2U$ with $0\le U\le D$. Write $t=b+7/2$ and $s=t^{-1/2}$, and record the Newton divided differences of $tm_\pm(b)$ in $s$. On any fixed compact interval of positive $s$, the largest reading difference is at least $ch^{11}$ uniformly over designs, including repeated nodes, with computable $c>0$ and sufficiently small $h$. When all nodes coincide, the readings are a triangular transformation of the mean and its derivatives through order six. For $D\ge4$, the eleventh order is attained and any six-reading design admits exact agreement. The noise budget applies to the divided differences. [Seven-reading bound and six-reading matching construction](appendix-h-regge-volume-readings.md#sec-ou-appa-regge-seven-reading-bound)

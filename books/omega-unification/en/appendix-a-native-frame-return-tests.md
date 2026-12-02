@@ -291,6 +291,135 @@ $$
 
 giving exact minimax error $\tfrac12[p_* /(1-A)-A/(1-p_*)]$. Holding $p-a$ fixed makes the overlap gap decrease with $a$. At $a=A$, a one-variable stationary point and the interval endpoints determine the largest gap. [Interchange ambiguity and midpoint witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
 
+## What can squared traces of bilateral gates recover? {#ou-native-bilateral-squared-trace}
+
+`MODEL / ARGUED` Two routes can share endpoints and clock duration while carrying different transports in the same oriented frame. Write the calibrated map as $T(x)=a x\bar b$ for unit quaternions $a,b$. Use the bilateral gates of *Quantum Geometry* `38.18, $G_{\sigma,\tau}(x)=u_\sigma x\bar u_\tau$, where $u_\sigma=(1,\sigma_1,\sigma_2,\sigma_3)/2$. Expansion on the quaternion basis shows that only the scalar term on each side contributes to the trace, so $\operatorname{tr}(G_{\sigma,\tau}T)=4\operatorname{Re}(u_\sigma a)\operatorname{Re}(u_\tau b)$.
+
+Put $K_{\sigma,\tau}=(\operatorname{tr}(G_{\sigma,\tau}T)/4)^2$ and $v_\sigma=\bar u_\sigma$. Since $\sum_\sigma v_\sigma v_\sigma^{\mathsf T}=2I$, halving the row and column sums gives the eight readings $f_\sigma(a)=(v_\sigma\cdot a)^2$ on each side. On one side six Walsh coefficients give the six pairwise coordinate products. With at least three nonzero coordinates, $a_i^2=(a_i a_j)(a_i a_k)/(a_j a_k)$ recovers the ray. With exactly two, their locations and signed product are fixed and their squares can be exchanged. With one, all four coordinate axes give the same readings. In particular, the identity and $x\mapsto i x\bar i$ both fix $1$ and give identical squared-trace tables.
+
+Take a second exposure after appending one known gate. Use the same factor $u=(1,1,1,1)/2$ on both sides, so each side is multiplied by the orthogonal matrix $H=L_u$, whose entries all have magnitude $1/2$. To compare one pair of candidates $a,a'$, put $X=aa^{\mathsf T}-a'a'^{\mathsf T}$. Let $E$ be the sum of the mean squared marginal discrepancies in the two exposures. Orthogonality of the six Walsh characters gives
+$$
+8E=\|\operatorname{off}X\|_F^2+\|\operatorname{off}(HXH^{\mathsf T})\|_F^2 .
+$$
+Here $\operatorname{off}$ retains only off-diagonal entries. Let $D$ be the traceless diagonal subspace. Since $H_{ij}^2=1/4$, $D$ and $H^{\mathsf T}DH$ are orthogonal. The two removed diagonal projections thus account for at most $\|X\|_F^2$, giving
+$$
+\|X\|_F^2\le8E\le2\|X\|_F^2 .
+$$
+The pair $a=1,a'=i$ attains the lower bound. The pair $a=(1,1,1,1)/2$, $a'=(1,1,-1,-1)/2$ attains the upper bound because their squared coordinates agree both before and after multiplication by $H$.
+
+Two exposures recover both factor rays and determine the map up to its overall sign. A registered signed endpoint $Tq=q'$ with $q\ne0$ determines that sign. Alternatively, retain one signed reading at an address maximizing the absolute trace in the first table. The mean square of the raw signed traces over all addresses is one, so the two sign candidates at that address differ by at least two. The identity map attains this uniform lower bound.
+
+For a schedule in which actual positive zeros choose the six prime address bits, use the [depth-one gate frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words). That estimate uses the frozen classical RH, prime phase smoothing and cutoff remainder control. At height $T$, the labeled frequencies $P_T$ counted with analytic multiplicity satisfy $|64P_T-1|\le\varepsilon_T=O(1/\log T)$. At sufficiently large heights every address occurs, so the labels give the original row and column marginals. If the same squared marginal discrepancies in the two exposures are averaged with the schedule frequencies, each summand is nonnegative. The resulting energy obeys $(1-\varepsilon_T)E\le E_T\le(1+\varepsilon_T)E$. Quaternion recovery uses the common frame, and the zero frequencies supply the arithmetic schedule.
+
+### A sharp bound of six adaptive supplemental readings {#ou-native-six-adaptive-squared-traces}
+
+Six more native bilateral squared traces suffice to complete the original table of 64. Choose a largest right marginal $m_b=(v_\tau\cdot b)^2\ge1/4$. Hold that probe fixed on the right and use three distinct coordinate axes on the left. Each new reading is $m_b a_i^2$. Dividing by $m_b$ gives three coordinate squares, and the unit norm gives the fourth. Use a largest left marginal to make the three corresponding measurements on the right. The original off-diagonal entries and the recovered diagonals give both ray projectors. The axes and the original probes are Hurwitz units obtainable by composing native trigrams.
+
+Even with adaptive choices, six is the minimum in the worst case when the probe choices and ray reconstruction use the initial table and earlier squared traces alone. Take a coordinate ray on each side. All sixteen pairs share the same initial table. On the four-by-four table of candidates, a probe using an axis tests a row, a column or one cell, and a pair of flat probes gives a constant. Follow a zero-response branch whenever it exists. If all surviving candidates give the same nonzero response, keep them all. After removing $r$ rows, $c$ columns and $k$ individual cells, with $r,c\le3$, at least $(4-r)(4-c)-k\ge7-r-c-k$ candidates survive. After five measurements at least two remain. A known signed endpoint or an additional signed reading still determines the overall sign.
+
+Suppose the absolute error of every normalized squared trace is at most $\eta<1/16$. A half-row or half-column sum from the initial table has error at most $4\eta$, so the largest measured marginal satisfies $\widehat m\ge1/4-4\eta$. Write $\widehat k$ for the new axis reading. Since $k=ma_i^2$ and $a_i^2\le1$, each directly recovered coordinate square satisfies
+$$
+\left|\frac{\widehat k}{\widehat m}-a_i^2\right|\le
+\frac{5\eta}{1/4-4\eta}.
+$$
+The same bound holds on the right, and the fourth square inferred from unit norm has at most three times this error.
+
+For the six-prime schedule, estimate the original 64 readings separately by address, then assign the six supplemental gates to six distinct addresses in a second exposure. When both exposures have the depth-one frequency coverage above, every required address occurs at a sufficiently large cutoff. Averaging within each address preserves the displayed error bound. The frozen classical RH and the book's smoothing and remainder estimates supply address coverage. The measurement count and stability bound follow from the finite calibrated transport model.
+
+### Calibration error at a signed endpoint {#ou-native-squared-trace-endpoint-error}
+
+In the registered frame, let $q,q'$ be the reported signed unit endpoints and put $W(x)=\overline{q'}xq$. For $T(x)=ax\bar b$, the endpoint residual $\|Tq-q'\|$ equals $\|b-Wa\|$ because $Tq-q'=q'(Wa-b)\bar b$. Exact endpoints give $b=Wa$. If two pairs of factor rays give the same initial squared table, then both $X=aa^{\mathsf T}-cc^{\mathsf T}$ and $WXW^{\mathsf T}$ are diagonal. For $X\ne0$, trace zero and rank at most two force $X=\lambda(E_{ii}-E_{jj})$, where $E_{ii}=e_i e_i^{\mathsf T}$. The two distinct nonzero eigenvalues of the right-hand matrix have eigenlines $We_i,We_j$, so both must be coordinate axes.
+
+Write $\gamma_W=\min_{i<j}\|\operatorname{off}(W(E_{ii}-E_{jj})W^{\mathsf T})\|_F$. When $W$ sends at most one input axis to a coordinate axis, $\gamma_W>0$ and exact endpoints and the initial table determine the signed transport. If $r$ input axes have coordinate-axis images, the minimum worst-case number of native supplemental measurements is $\max(0,r-1)$. The $r$ coordinate candidates share one initial table, and each native measurement picks out at most one of them. Testing left axes one by one reduces that list to a single candidate. A ray with exactly two nonzero coordinates has at most one rival, formed by exchanging the coordinate squares. This ambiguity occurs only when both support axes map to coordinate axes. A single left axis distinguishes the two, using a positive right marginal from the initial table for normalization.
+
+For candidate transports $T(x)=ax\bar b$ and $S(x)=cx\bar d$, let $\rho=\|Tq-q'\|+\|Sq-q'\|$ be the sum of their endpoint residuals. Write $s=\|\operatorname{off}(aa^{\mathsf T}-cc^{\mathsf T})\|_F$ and $t=\|\operatorname{off}(bb^{\mathsf T}-dd^{\mathsf T})\|_F$, which the marginal differences in the initial table determine. The inequality $\|uu^{\mathsf T}-vv^{\mathsf T}\|_F\le\sqrt2\|u-v\|$ for unit vectors gives $\|\operatorname{off}(WXW^{\mathsf T})\|_F\le t+\sqrt2\rho$. For $\gamma_W>0$,
+$$
+\|X\|_F\le\sqrt3\,s+\frac{\sqrt2}{\gamma_W}(t+\sqrt3\,s+\sqrt2\rho),
+\qquad
+\|T-S\|_F\le2\|X\|_F+2\rho .
+$$
+Choose the two largest diagonal magnitudes of $X$ and set $D_0=(X_{ii}-X_{jj})(E_{ii}-E_{jj})/2$. On two orthonormal vectors in the kernel of $X$, the squared norms of the diagonal part sum to at most $s^2$ and at least the sum of its two smallest squared entries. Trace zero now gives $\|X-D_0\|_F\le\sqrt3s$. Applying $W$ to $D_0$ and using $\gamma_W$ gives the first bound. For the second, replace the right factors by $Wa,Wc$. These replacements cost at most $2\rho$ in total. The bilateral trace identity gives exactly $2\|X\|_F$ for the distance between the resulting transports.
+
+If the two initial tables differ entrywise by at most $\epsilon$, the half-row and half-column sums differ by at most $4\epsilon$, and Walsh orthogonality gives $s,t\le8\sqrt2\,\epsilon$. With exact endpoints, a coordinate pair minimizing $\gamma_W$ gives $s=0,t=\gamma_W$, a transport distance $2\sqrt2$, and a root-mean-square discrepancy of $\gamma_W/(8\sqrt2)$ over the normalized squared table. Thus inverse error amplification can reach $32/\gamma_W$ as a calibration approaches $\gamma_W=0$. For the two transport signs associated with one pair of factor rays, the squared endpoint residuals sum to $4$. A common residual limit below $\sqrt2$ admits at most one sign, and orthogonal endpoints attain the threshold. These bounds use the finite model in one frame. The frozen classical RH, smoothing and remainder estimates supply six-prime address coverage.
+
+### First-order correction of six-prime frequencies {#ou-native-prime-frequency-calibration}
+
+An instrument that keeps a weighted moment for each address can correct the table frequency bias using the prime terms. Sample positive zero ordinates $0<\gamma\le H$ uniformly by analytic multiplicity, with total multiplicity $N(H)$. Use the [independent phase offsets in D.8](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-repeated-arc-parity). At each $p\in\{2,3,5,7,11,13\}$, add an independent offset of circle density $1+\cos(2\pi v)$ to $\gamma\log p/(2\pi)$, then take the cosine sign. Conditional on $\gamma$, the probability of address $\omega=(\omega_p)_p$ is
+$$
+2^{-6}\prod_p\left(1+\frac{2}{\pi}\omega_p\cos(\gamma\log p)\right).
+$$
+Integrating the density on the two half-circles and multiplying gives this identity. Expanding the product labels frequencies by prime exponents $m_p\in\{-1,0,1\}$. One nonzero exponent gives $\pm\log p$. With several nonzero exponents, unique factorization gives a nonzero logarithm of a rational that is neither a prime power nor the reciprocal of one. The frozen classical RH converts the [sharp-cutoff Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) into a phase average. With $L_H=H/(2\pi N(H))$, the mean of $\cos(\gamma\log p)$ is $-L_H\log p/\sqrt p$ with remainder $O(\log^2(3H)/N(H))$. Each mixed term has only a remainder of the same order. Hence the address probability $P_H$ satisfies
+$$
+64P_H(\omega)=w_\omega+O\!\left(\frac{\log^2(3H)}{N(H)}\right),\qquad
+w_\omega=1-\sum_p\omega_p\beta_p,\qquad
+\beta_p=\frac{2L_H}{\pi}\frac{\log p}{\sqrt p}.
+$$
+The remainder is uniform over addresses. For large enough $H$, $w_\omega\ge1/2$. Suppose the recorded $Y_\omega$ measures the weighted moment $64P_H(\omega)K_\omega$ with entrywise error at most $\eta$, and put $R_H=\max_\omega|64P_H(\omega)-w_\omega|$. Since $0\le K_\omega\le1$, dividing each entry by $w_\omega$ gives a squared trace to within $2(\eta+R_H)$. Two candidate tables that meet this corrected error budget differ by at most $4(\eta+R_H)$. Using that value as $\epsilon$ in the preceding section propagates the arithmetic cutoff and recording errors to the endpoint recovery bound. When the instrument records per-address counts and conditional means separately, the conditional mean gives the squared trace at that address directly.
+
+For the identity transport the squared trace is $1/16$ at every address. Taking half-row sums from the uncorrected weighted moments with no recording error gives Walsh coefficient $-\beta_p/4+O(R_H)$ for each left prime sign $\omega_p$. Half-column sums give the corresponding right coefficients. The uncorrected readings therefore have a bias of order $1/\log H$. The corrected arithmetic error is $O(\log^2(3H)/N(H))$ and enters the finite quaternion bound in the same calibrated frame.
+
+### Finite-sample bounds for complementary addresses {#ou-native-paired-sample-bound}
+
+Each independent trial draws one zero and its six offsets to obtain address $A$, then separately prepares $A$ and $-A$ on the same registered transport. Write $Q_\omega=P_H(\omega)+P_H(-\omega)$ for the probability that a trial visits address $\omega$. Equal-weight pairing multiplies each Walsh character by $(1+(-1)^{|S|})/2$ and cancels all the one-prime main terms from the preceding section. Consequently
+$$
+B_H=\max_\omega|32Q_\omega-1|=O\!\left(\frac{\log^2(3H)}{N(H)}\right).
+$$
+The arithmetic input is the frozen classical RH and the same sharp-cutoff Landau remainder. Put $Q_*=\min_\omega Q_\omega$. For $B_H<1$, we have $Q_*\ge(1-B_H)/32$.
+
+Suppose trials are independent given their addresses, with readouts in $[0,1]$ and conditional mean equal to the normalized squared trace $K_\omega$ at each address. The two readouts within a trial may be correlated. After $n$ trials, compute a separate conditional sample mean $\widehat K_\omega$ for each address. The visit count $M_\omega$ has law $\operatorname{Bin}(n,Q_\omega)$. Given the addresses, readouts at that address are independent across trials. Including unvisited addresses, Hoeffding's inequality and the binomial moment formula give
+$$
+\Pr\bigl(\text{an address is missing or an entry error exceeds }\varepsilon\bigr)
+\le128\left[1-Q_*(1-e^{-2\varepsilon^2})\right]^n .
+$$
+For one address, the conditional failure probability is bounded by $2e^{-2M_\omega\varepsilon^2}$, including $M_\omega=0$. Average over the count and sum over 64 addresses. Thus $n\ge\log(128/\alpha)/[Q_*(1-e^{-2\varepsilon^2})]$ suffices for failure probability at most $\alpha$. Each trial uses two preparations. The frequency law controls visit counts, and the conditional means target $K_\omega$. Two candidate tables fitting the estimates to entrywise accuracy $\varepsilon$ differ by at most $2\varepsilon$, so the preceding signed endpoint bound controls the transport error.
+
+With conditionally independent Bernoulli readouts at each address, the trial count can grow as $\gamma_W^{-2}$ when the calibration gap is small. Take exact endpoint frames $W$ tending to the identity and the coordinate pair attaining the positive minimum $\gamma_W$. The transports have distance $2\sqrt2$, with $\sum_\omega(K_\omega-K'_\omega)^2=\gamma_W^2/2$. Near the identity both tables have entries in $[1/32,1/8]$. The relative entropy of the two Bernoulli laws at one address is at most $(256/7)(K_\omega-K'_\omega)^2$ by $\log x\le x-1$. Apply the entropy chain rule to the recorded address and both outcomes. The per-trial relative entropy is at most $4(1+B_H)\gamma_W^2/7$. A test that succeeds with probability at least $3/4$ under each transport requires total variation distance at least $1/2$ between the two $n$-trial laws. Pinsker's inequality then gives $n\ge7/[8(1+B_H)\gamma_W^2]$. For fixed confidence and an address coverage lower bound, the upper estimate has the same inverse-square order when the entrywise precision is a sufficiently small fixed multiple of $\gamma_W$.
+
+### First-order directions and second-order loss of the calibration gap {#ou-native-gap-directional-order}
+
+Let the orthogonal calibration curve be $W(h)=I+hA+h^2 C+o(h^2)$ as $h$ tends to zero. Orthogonality makes both $A$ and $B=C-A^2/2$ skew-symmetric. Put $D_{ij}=E_{ii}-E_{jj}$ and $r_i=\sum_k A_{ik}^2$. The first-order off-diagonal term of $W(h)D_{ij}W(h)^{\mathsf T}$ is $h[A,D_{ij}]$, with
+$$
+c_{ij}^2=\|[A,D_{ij}]\|_F^2
+=2(r_i+r_j)+4 A_{ij}^2,\qquad
+\lim_{h\to0}\frac{\gamma_{W(h)}}{|h|}=\min_{i<j}c_{ij}.
+$$
+The $i,j$ entry has a diagonal difference of $2$, and the other entries incident to either index have differences of absolute value $1$. Each off-diagonal entry counts twice in the squared Frobenius norm. The first-order gap vanishes exactly when two coordinate axes satisfy $Ae_i=Ae_j=0$.
+
+At fixed $\|A\|_F$, the greatest first-order gap coefficient is $2\|A\|_F/\sqrt3$. The six $c_{ij}^2$ sum to $8\|A\|_F^2$, so their minimum is at most their mean. If all six are equal, comparing complementary pairs gives $A_{ij}^2=A_{kl}^2$ because $r_i+r_j-r_k-r_l=2(A_{ij}^2-A_{kl}^2)$. The four row sums of squares then agree, so all six $A_{ij}^2$ must agree. That condition also attains the upper bound. Left multiplication by the pure imaginary quaternion $i+j+k$ gives an attaining velocity.
+
+When $A\ne0$ and the first-order gap vanishes, $A$ rotates only the remaining coordinate plane. For the unique stationary pair $i,j$, the commutation relation $[A,D_{ij}]=0$ leaves only $[B,D_{ij}]$ at second order. Thus
+$$
+\lim_{h\to0}\frac{\gamma_{W(h)}}{h^2}=\|[B,D_{ij}]\|_F.
+$$
+If this limit is positive, the paired Bernoulli model requires $\Theta(h^{-4})$ trials at fixed confidence and with visitation probabilities bounded below. This applies the preceding sample bounds to the minimizing coordinate pair. For example, let $u_h=(1-h^2+2hi)/(1+h^2)$ and $W(h)(x)=u_hu_{h^2}\,x\,u_h\overline{u_{h^2}}$. The two coordinate-plane angles are $4\arctan h$ and $4\arctan h^2$, giving $\gamma_{W(h)}\sim8\sqrt2\,h^2$. This curve comes from signed rational endpoints. The quaternion calibration controls the order of rotation, and the frozen classical RH and sharp-cutoff remainder supply six-prime address coverage.
+
+### Gap orders along analytic calibration curves {#ou-native-gap-analytic-orders}
+
+Let $W$ be a real-analytic orthogonal calibration curve with $W(0)=I$. Write $v_i(h)=(I-E_{ii})W(h)e_i$ for the off-axis part of column $i$ and let $k_i$ be its order of vanishing, with $k_i=\infty$ when it vanishes identically. Unit norm gives $1-W_{ii}=\|v_i\|^2/(1+W_{ii})$, so the axial change starts at least twice as late as the off-axis change. For a pair of indices with $k=\min(k_i,k_j)<\infty$, let $a,b$ be the two off-axis coefficients of $h^k$, with at least one nonzero. Column orthogonality gives $a_j+b_i=0$. Subtracting the column projectors gives the leading off-diagonal coefficient $e_i a^{\mathsf T}+a e_i^{\mathsf T}-e_j b^{\mathsf T}-b e_j^{\mathsf T}$, whose squared Frobenius norm is
+$$
+2(\|a\|^2+\|b\|^2)-4a_j b_i
+=2(\|a\|^2+\|b\|^2)+4a_j^2>0 .
+$$
+The gap for that coordinate pair therefore has order exactly $k$. If at most one column stays on its axis, the total gap has order $m$ equal to the second largest of the four $k_i$. Its leading coefficient is the smallest positive coefficient among the pairs of order $m$. If two columns stay on their axes, the gap vanishes identically.
+
+For rotations through $\theta,\phi$ on two orthogonal coordinate planes, put $x=|\sin(2\theta)|$ and $y=|\sin(2\phi)|$. Within one plane the projector difference gives squared gap $2x^2$ or $2y^2$. Across planes, the two off-diagonal parts are orthogonal and have total square $(x^2+y^2)/2$. Thus
+$$
+\gamma_W^2=\min\{2x^2,\,2y^2,\,(x^2+y^2)/2\}.
+$$
+For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The frozen classical RH supplies six-prime address coverage, and the quaternion calibration determines the gap order and coefficient.
+
+### Transporting probes and reinstalling the native register {#ou-native-square-table-frame-covariance}
+
+For orthogonal $U,V$, under the factor-coordinate change $a'=Ua$, $b'=Vb$, the signed endpoint equation $b=Wa$ takes the form $b'=W'a'$ with $W'=VWU^{\mathsf T}$. Carrying the probes to $Uv_\sigma,Vv_\tau$ preserves every squared trace. Computing the off-diagonal part relative to the carried axes also preserves the gap, since both the column-projector difference and the off-diagonal projection are conjugated by $V$, which preserves the Frobenius norm.
+
+If the new frame receives the standard eight flat probes, the factor-coordinate changes preserving squared-trace equivalence for all factor pairs are precisely independent signed coordinate permutations on the two sides. The original table gives necessity. The four coordinate rays on one side share a marginal record, and any other marginal record has at most two rays. Hold the other factor fixed and apply the same change to the four coordinate rays. If their images remain equivalent, the four distinct image rays must again be the coordinate rays. Apply the argument to the other side to obtain both necessary restrictions. Conversely, signed coordinate permutations permute the eight flat probe rays, so they only permute rows and columns of the table and preserve $\gamma_W$ computed with the standard axes.
+
+A rational example shows how reinstalling the probes changes the observation at a common signed endpoint. Let $T(x)=x$ and $S(x)=ix\bar i$, both sending $1$ to $1$. In the original frame both factor pairs are coordinate rays, so all entries of their squared tables are $1/16$, and the gap at $W=I$ is zero. Let $r=(1+2i+2j+4k)/5$ and conjugate both transports by the frame change $P(x)=x\bar r$. The factors become $a'=a,\ b'=r b\bar r$, the common signed endpoint becomes $\bar r$, and its calibration matrix becomes $W'=C_r$, where $C_r(x)=rx\bar r$. The real axis is the sole coordinate axis sent to a coordinate axis by $C_r$, and
+$$
+C_r(i)=(-15i+16j+12k)/25,\qquad \gamma_{C_r}^2=288/625 .
+$$
+After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference, and the frozen classical RH supplies six-prime address coverage.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
@@ -370,6 +499,22 @@ Enumerating primitive integer sphere points with $d\le41$ gives $2{,}886$ orient
 `ARGUED` Fix the first axis $a=(x,y,t)$ and let the second vary. The unit spinor for the target composed with the inverse of the first turn has scalar part $(1+t)/2$. When the vector part is nonzero, aligning the second axis with it minimizes angular error, and rational axes can approach this direction. At $t=1$ the compensating spinor is the identity and every second axis gives an error of $\pi/2$. In both cases the angular infimum is $d_*(t)=\lvert2\arccos((1+t)/2)-\pi/2\rvert$. If the first height is at most $H$, write $t=p/m$ in lowest terms. The nonzero integer $(p+m)^2-2m^2$ gives $d_*(t)\ge[(2+\sqrt2)H^2]^{-1}$ radians. With both axes free, the approximation can hold the target axis fixed. Take rational unit axes with $0<t<1$ and let their vertical component $t$ approach $\sqrt2-1$ on the rational unit sphere, put $C=(1-t^2)/(1+t^2)$ and $S=2t/(1+t^2)$, and choose $b=(-Cx+Sy,-Sx-Cy,t)$. Then $(1,b)(1,a)/2=(C,Sk)$, the spatial angle $4\arctan t$ tends to $\pi/2$, and the axial probe $k$ stays fixed. [Coaxial construction and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663)
 
 `CERT` Fix $a=(16,21,12)/29$ and use the dimensionless operator error $\Delta=\lVert R_bR_a-T\rVert_{\mathrm{op}}=2\sin(\delta/2)$. Its infimum satisfies $\Delta_*^2=2-41\sqrt{1683}/841$. The least second-axis height with $\Delta\le2\Delta_*$ is $1477$. The unique qualifying axis at that height is $(181,-1332,612)/1477$. To replay the search, set $g=(5,-37,17)$ and use $\Delta^2=4-(41+g\cdot b)^2/1682$. Rational bounds place every qualifying axis in the cap around $g/\sqrt{1683}$ at distance less than $1/400$. This leaves an integer square test and an error comparison at each denominator. This calculation fixes the first axis and measures operator error. Converting spatial angles to elapsed time requires a clock law. [Published cap search, integer threshold, and witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301577583)
+
+### Exact long-wall preparation with rational connector words {#ou-native-exact-long-wall-word}
+
+`ARGUED` Write a signed unit spinor as $(w,x,y,z)$ and call $x+z=0$ the long wall considered here. Use the rational extension in which the Hurwitz units and $g_i^2$, with $g_i=(3+4i)/5$, can act as pure factors. This gives rational unit words that approximate a real wall point near the identity while satisfying the wall equation exactly. [Rational extension](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+Set $\tau(w,x,y,z)=(w,-z,y,-x)$. On imaginary coordinates this is quaternion conjugation followed by rotation by $\pi$ about $(i+k)/\sqrt2$. Thus $\tau$ reverses multiplication and is its own inverse. It permutes the Hurwitz units and takes $g_i^2$ to the inverse of $g_k^2$, obtainable by native cyclic conjugation. The positive square root of a near-identity wall spinor has the same imaginary direction. Approximate that root to chord error $\delta$ by a pure-factor word $h$. Apply $\tau$ to each letter and reverse the order to obtain $\tau(h)$. Then $\tau(h\tau(h))=h\tau(h)$ and the unit-quaternion chord error of $h\tau(h)$ is at most $2\delta$. The algebraic-generator spectral gap yields words of length $O(\log(1/\delta))$. [Bourgain–Gamburd, Theorem 1](https://arxiv.org/pdf/1108.6264v1)
+
+Now take an exactly prepared $q$ and reflect its middle imaginary coordinate to obtain $q'=\sigma(q)$. The reflection also reverses multiplication and preserves the pure-factor group, so $q'$ has a rational preparation on the same wall. It carries the literal endpoint $a q\bar b$ to $\overline{\sigma(b)}q'\sigma(a)$. This bijection of addresses preserves overlaps, actual endpoint coincidences and the strict acute guard $0<u<1$. It therefore preserves the two-step return for every mark, including when distinct addresses contribute to the same endpoint. This includes marks of the form $s=\kappa\gamma$ at positive zero ordinates, using the chapter's critical-line input. [Riemann zeros and the critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+Take both seeds within chord distance $1/2$ of the identity, with all three imaginary coordinates nonzero. Each seed avoids the collapsed tip orbit. The inner product with a Hurwitz unit having nonzero real part changes by less than $1/2$ from its value at $1$, and the inner product with a purely imaginary Hurwitz unit is a signed coordinate. If $Lq\bar R=q'$ for Hurwitz units $L,R$, the unit $L\bar R$ has distance less than $1$ from $1$, so $L=R$. Such conjugations use even sign changes and cyclic coordinate permutations and preserve $xyz$. The reflection negates this nonzero product, putting the two preparations in distinct native classes after registration. [Native orbit registration](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
+
+`CERT` Take $h=(g_i^2)^{61}(g_j^2)^{61}$ with $g_j=(3+4j)/5$. The exact replay checks the two wall seeds, all 64 actual endpoints and all 576 Hurwitz factor pairs. Run from the repository root.
+
+```sh
+python3 books/omega-unification/replay/native-long-wall-word-certificate.py
+```
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
