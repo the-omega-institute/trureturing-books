@@ -253,6 +253,17 @@ $$
 
 这个次序决定了任意正阶 Rényi 熵的极小链。记 $h_\alpha(p)=\log((1-p)^\alpha+p^\alpha)/(1-\alpha)$，在 $\alpha=1$ 处取连续值。对每个跃迁比，恰有一个 $\alpha_c\in(0,1)$ 满足 $2h_{\alpha_c}(p(z_0))=\log2$：左端随 $\alpha$ 严格下降，从 $\alpha\downarrow0$ 时的 $2\log2$ 降到 $\alpha=1$ 时已低于 $\log2$ 的值。当 $0<\alpha<\alpha_c$ 时，仅半长一的二聚体取到原始熵的最小值；当 $\alpha>\alpha_c$ 时，仅四格点 $BAC,CAB$ 取到，两类在 $\alpha_c$ 同时取等。扣除强制模式后的唯一极小键词在所有正阶下都是 $CABAC$。当 $\rho\downarrow0$ 时，$p(z_0)\sim\rho^4/4$，每个固定正阶的四格点熵均趋于零，故 $\alpha_c\to0$。取等方程给出 $p(z_0)^{\alpha_c}\to\sqrt2-1$，从而 $\alpha_c\sim\log(1+\sqrt2)/(4\log(1/\rho))$。
 
+临界阶随 $\rho$ 严格递增且实解析。为求其反函数，令 $t=\rho^2/(1+\rho)$、$x=(1-1/\sqrt{1+t^2})/2$、$A=(\log2)/2$。记 $G(\alpha,x)=\log(x^\alpha+(1-x)^\alpha)-(1-\alpha)A$。在 $\alpha_c<1$ 处有 $G_x>0$ 且 $G_\alpha<0$。事实上，对数项关于 $\alpha$ 的二阶导数为 $\log x,\log(1-x)$ 在倾斜权重下的方差，故严格凸。由两个零点 $G(\alpha_c,x)=G(1,x)=0$ 可知较小零点处导数为负。又因 $x$ 随 $\rho$ 递增，隐式求导即得结论。当 $\rho\uparrow1$ 时，曲线解析延拓到 $x=(1-2/\sqrt5)/2$ 所对应的 $(0,1)$ 内根 $\alpha_*\approx0.55071939$。
+
+对 $0<\alpha<\alpha_*$，概率比 $q=x/(1-x)$ 满足
+
+$$
+\frac{1+q^\alpha}{(1+q)^\alpha}=2^{(1-\alpha)/2},\qquad
+t=\frac{2\sqrt q}{1-q},\qquad \rho_c=\frac{t+\sqrt{t^2+4t}}2 .
+$$
+
+等式左端在 $0<q<1$ 上严格递增。若 $\alpha=m/k$ 为有理数，$y=q^{1/k}$ 满足 $(1+y^m)^{2k}=2^{k-m}(1+y^k)^{2m}$，故为代数数。当 $\alpha=1/3$ 时，将 $x^{1/3}+(1-x)^{1/3}=2^{1/3}$ 两边立方得 $x(1-x)=1/54$，于是 $t=\sqrt2/5$、$\rho_c\approx0.691733$。当 $\alpha=1/2$ 时，$t=\sqrt{(\sqrt2-1)/2}$、$\rho_c\approx0.939491$。在这两个阶数下，跃迁比低于所给临界值时四格点链取胜，高于临界值时二聚体取胜。
+
 **每次切开分量的熵代价。** 对 $M\le n<2M$ 取 $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$。中点在完整的 $K$ 级块内，其相邻两块也在实际链中。在 $K$ 步地址中，若选中键不是某个 $C$ 二聚体已拆除的 $A$ 接入键，就将该步计入 $V$。此时细网格的切口穿过一个分量。存在 $g_\rho>0$ 与 $C_\rho<\infty$，使
 
 $$

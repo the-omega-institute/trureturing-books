@@ -253,6 +253,17 @@ Order probabilities from largest to smallest and pad with zeros. One vector majo
 
 This order determines the minimizing chain for every positive Rényi order. Write $h_\alpha(p)=\log((1-p)^\alpha+p^\alpha)/(1-\alpha)$ with its continuous value at $\alpha=1$. For each hopping ratio there is a unique $\alpha_c\in(0,1)$ satisfying $2h_{\alpha_c}(p(z_0))=\log2$. The left side decreases strictly with $\alpha$ from $2\log2$ as $\alpha\downarrow0$ to a value below $\log2$ at $\alpha=1$. For $0<\alpha<\alpha_c$ only the single dimers minimize the raw entropy. For $\alpha>\alpha_c$ only the four-site words $BAC,CAB$ minimize it, with both classes attaining equality at $\alpha_c$. With the forced mode removed, $CABAC$ uniquely minimizes the entropy at every positive order among half-lengths $n\ge2$. As $\rho\downarrow0$, $p(z_0)\sim\rho^4/4$. The four-site entropy tends to zero at each positive order, so $\alpha_c\to0$. The defining equation gives $p(z_0)^{\alpha_c}\to\sqrt2-1$ and hence $\alpha_c\sim\log(1+\sqrt2)/(4\log(1/\rho))$.
 
+The transition order increases strictly and analytically with $\rho$. To invert it, set $t=\rho^2/(1+\rho)$, $x=(1-1/\sqrt{1+t^2})/2$ and $A=(\log2)/2$. Write $G(\alpha,x)=\log(x^\alpha+(1-x)^\alpha)-(1-\alpha)A$. At $\alpha_c<1$ one has $G_x>0$ and $G_\alpha<0$. Indeed the logarithmic term is strictly convex in $\alpha$ by its second derivative, the tilted variance of $\log x,\log(1-x)$. The two zeros $G(\alpha_c,x)=G(1,x)=0$ force a negative derivative at the first. Since $x$ increases with $\rho$, implicit differentiation proves the claim. At $\rho\uparrow1$ the curve extends analytically to the root $\alpha_*\approx0.55071939$ in $(0,1)$ for $x=(1-2/\sqrt5)/2$.
+
+For $0<\alpha<\alpha_*$ the odds $q=x/(1-x)$ solve
+
+$$
+\frac{1+q^\alpha}{(1+q)^\alpha}=2^{(1-\alpha)/2},\qquad
+t=\frac{2\sqrt q}{1-q},\qquad \rho_c=\frac{t+\sqrt{t^2+4t}}2 .
+$$
+
+The ratio on the left increases strictly on $0<q<1$. For rational $\alpha=m/k$ the root $y=q^{1/k}$ is algebraic, satisfying $(1+y^m)^{2k}=2^{k-m}(1+y^k)^{2m}$. At $\alpha=1/3$, cubing $x^{1/3}+(1-x)^{1/3}=2^{1/3}$ gives $x(1-x)=1/54$, hence $t=\sqrt2/5$ and $\rho_c\approx0.691733$. At $\alpha=1/2$ one obtains $t=\sqrt{(\sqrt2-1)/2}$ and $\rho_c\approx0.939491$. For either order the four-site chain wins below the displayed hopping ratio, and the dimer wins above it.
+
 **Entropy cost of splitting a component.** For $M\le n<2M$ put $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The midpoint belongs to a complete level-$K$ tile whose two neighbors also lie in the actual chain. Let $V$ count steps of the $K$-step address at which the selected bond survives detachment of the $A$ attachments of the $C$ dimers. At such a step the fine-grid cut splits a component. There are constants $g_\rho>0$ and $C_\rho<\infty$ such that
 
 $$
