@@ -53,7 +53,7 @@ The cap height constraints impose the first-order gap $s+\rho(s-l\cdot p_0)$ alo
 
 For $n=e_1,l=e_2$ and $0<s<|c|/\sqrt2$, the full coefficient is $|c|(\sqrt{\rho^2+4\rho+2}-\rho)/2$. It increases continuously from $|c|/\sqrt2$ at exact antipodality to $|c|$, while the planar coefficient stays at $s$. At exact antipodality, the planar box distance equals the full distance for sufficiently small positive $\nu$ exactly when $s\ge\|n\|_1/\sqrt3$. One can check the feasible spherical midpoint heights for a displacement at a corner of the three-coordinate box. Taking $\nu$ to zero first and then $s$ to zero, the ratio of full to planar linear coefficients can be arbitrarily large. [Antipodal coefficients and exact equality threshold](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295354220)
 
-`MODEL` Use classical RH as the critical-line input. Fix one positive zero ordinate $x$ and let another positive zero ordinate $y$ go to infinity. For each pair choose the preparation scale $\lambda/2=\sqrt{xy}$. The nominal Hopf angle is $\pi-4\arctan\sqrt{x/y}$. For fixed $\rho>0$, take $\nu=4\arctan\sqrt{x/y}/\rho$ and apply the two cap budgets above to obtain the joint limit. [Calibration from zero ordinate to Hopf angle](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
+`MODEL` By [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), the nontrivial zeros have real part $1/2$. Fix one positive zero ordinate $x$ and let another positive zero ordinate $y$ go to infinity. For each pair choose the preparation scale $\lambda/2=\sqrt{xy}$. The nominal Hopf angle is $\pi-4\arctan\sqrt{x/y}$. For fixed $\rho>0$, take $\nu=4\arctan\sqrt{x/y}/\rho$ and apply the two cap budgets above to obtain the joint limit. [Calibration from zero ordinate to Hopf angle](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
 
 ## When does antipodal cap separation obey an exact sine law? {#ou-fiber-antipodal-exact-box}
 
@@ -125,3 +125,44 @@ $$
 The third coordinate keeps the difference in the normal components of the two nearest reports on the scale of the box distance. The two planar coordinates can therefore have a strictly smaller first-order box separation even when they preserve the exact Euclidean separation. [First-order comparison for three coordinates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294820656) · [Second-order correction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294853333)
 
 For any two caps, to test whether the three-dimensional box distance is at most $b$, seek a report difference $d$ in $[-b,b]^3$. The midpoint $m$ of two unit reports satisfies $m\cdot d=0$ and $\|m\|^2=1-\|d\|^2/4$. For $0<\|d\|<2$, the cap conditions give admissible arcs on this midpoint circle. An intersection yields the reports $m\mp d/2$. The zero and antipodal differences can be checked directly in the midpoint conditions. The test can be evaluated exactly with real algebraic data. [Midpoint test for the full box distance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294937882)
+
+## Choosing a frame and probe for one spherical report {#ou-fiber-antipodal-optimal-observation}
+
+### Optimal three-coordinate frame for antipodal reports {#ou-fiber-antipodal-optimal-frame}
+
+Take two caps with antipodal nominal directions $n,-n$ and radii $\alpha-t,\pi-\alpha-t$. Put $s=\sin\alpha$. With equal error units and $\sin t\le1/\sqrt3$, the box distance in a fixed frame divided by $2\sin t$ is $s/h_*(n,s)$. Here $h_*$ is the largest height among cube points satisfying $0\le n\cdot w\le s\|w\|_2$. [Exact fixed-frame distance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295924532)
+
+Fix a height $0\le h\le1$. If $M_n(h)$ is the largest squared length on the cube slice, then $R_n(h)=\sqrt{M_n(h)-2}$ is the largest absolute value of the free coordinate at a slice vertex. Minimizing over frames gives
+
+$$
+R_{\min}(h)=\min\{h,\ |\sqrt2h-1|,\ R_{\rm body}(h)\},
+\qquad
+R_{\rm body}(h)=
+\begin{cases}
+\sqrt3h,&h\le1/\sqrt3,\\
+2-\sqrt3h,&h\ge1/\sqrt3.
+\end{cases}
+$$
+
+The candidates are realized by a coordinate axis, a face diagonal, and a body diagonal. For the global lower bound, order the signed coordinates of $n$ as $a\ge b\ge c\ge0$. If a cube corner lies in the slice, $R_n(h)=1$. Otherwise count the corners above the slice. If there is one, the crossing edge parallel to the third coordinate gives $R_n(h)\ge2-\sqrt3h$. If there are two, the crossing edges give $(1-R_n(h))/\sqrt2\le h\le(1+R_n(h))/\sqrt2$. If there are three or four, a crossing edge parallel to the first coordinate gives $R_n(h)\ge h$. [Crossing edges and degenerate slices](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296531560)
+
+Put $F(h)=h/\sqrt{2+R_{\min}(h)^2}$. The ratio of height to longest length is strictly increasing in each of the three frames, so $F$ is strictly increasing. Take $h_s$ to solve $F(h_s)=s$, or take $h_s=1$ if $s>F(1)$. Every frame has a cone-admissible box point at height $h_s$, and a symmetric frame has maximum height exactly $h_s$. The best box distance is therefore $2s\sin t/h_s$. As $s$ increases, optimal choices are a coordinate axis, a face diagonal, a body diagonal, and a coordinate axis again. The switches occur at $F(\sqrt2-1)$, $F(3/(\sqrt3+\sqrt2))$, and $F(1)$. Both adjacent frames attain the optimum at a switch. In the face-diagonal frame, comparing two feasible chord directions gives a formula over the full angular range. [Face-diagonal formula for all gaps](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296481758)
+
+### Optimal probe tilt for the equal-clock Taiji paths {#ou-fiber-taiji-optimal-probe-tilt}
+
+`MODEL` In Quantum Geometry §38.18, the inner S-divider and outer semicircle have equal length and equal clock readings at the same speed. By [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), the Cayley factors have unit modulus. Take the section's Hopf connection. The two endpoint spinors differ by right multiplication by $-i$. Applying $\bar g_1$ then $\bar g_2$ on the right realizes this action because $g_2g_1=i$. The $i$ reading is identical and the $j$ readings are antipodal. Put $n=H_j(q)$ and $l=H_i(q)$. Tilting the same probe from $j$ toward $i$ by $\lambda\nu/2$ gives nominal directions $\pm n\cos(\lambda\nu/2)+l\sin(\lambda\nu/2)$. Keep the preparation radii fixed at $\alpha-\nu/2,\pi-\alpha-\nu/2$, with $0\le\lambda<1$. [Paths and the two-gate implementation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
+
+Let $C=\{p_0\in S^2:n\cdot p_0=\cos\alpha\}$ be the limiting contact circle and put $H(p_0)=\max\{n\cdot w:p_0\cdot w=0,\|w\|_\infty\le1\}$. The full box distance has linear coefficient
+
+$$
+\lim_{\nu\downarrow0}\frac{D_3(\nu,\lambda)}{\nu}
+=\min_{p_0\in C}\frac{s-\lambda l\cdot p_0}{H(p_0)}.
+$$
+
+The cap constraints give this first-order height gap along $n$, and unit length forces the difference of nearby reports into the tangent plane. Opposite shifts of order $\nu$ along an optimal tangent direction followed by normalization attain the coefficient in the limit of vanishing cap slack. If only the two coordinates in the plane of $n,l$ are read, the coefficient is $(1-\lambda)s/\|n\|_1$. To approach it, shift a point in the interior of the projected contact chord along the coordinate signs of $n$, then let the starting point approach the chord endpoint. [Bounds at fixed angular budgets](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296639991)
+
+For a solvable frame take $n=(a,b,0)$ and $l=(b,-a,0)$ with $a>b>0$ and $a^2+b^2=1$. If $0<\alpha<\pi/2$ and $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$, the unique optimum of the full coefficient occurs at $\lambda_*=sb/(a\cos\alpha)$. Write $p_0=n\cos\alpha+s(xl+y e_3)$ with $x^2+y^2=1$. Eliminating the first tangent coordinate leaves the other two free in the unit box. Let $A=a\cos\alpha$, $B=sb$ and $u=|x|$. Minimizing over the sign of $x$ gives numerator $A-|B-A\lambda|u-B\lambda u^2$ and denominator $u+a\sqrt{1-u^2}$. Every minimizing $u$ is positive. The numerator increases strictly with $\lambda$ up to $B/A$ at each such $u$, then decreases strictly. The minimized coefficient follows the same monotonicity.
+
+For $a=4/5,b=3/5,s=4/(5\sqrt{177})$, the optimum is $\lambda_*=3/\sqrt{4409}\approx0.04518$. Starting from zero tilt, the full three-coordinate coefficient increases and the planar coefficient decreases. The two comparisons use the same angular budgets. [Unique optimum and explicit example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296701999)
+
+Under a common native word the measured probe is $\bar B jB$, where $B$ is the right Hurwitz factor. It ranges over signed coordinate axes, and the left adjoint preserves the equal-error box. The readings therefore coincide or are antipodal. If the calibration also makes $q$ a Hurwitz unit, the best native frame is axial. At $s=1/2$ its normalized coefficient is $\sqrt6/4$. A separately selected face-diagonal frame attains the global optimum $1/\sqrt2$. An intermediate tilt uses a separately calibrated probe direction. [Probe orbit under a common native word](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296867001)

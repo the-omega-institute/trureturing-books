@@ -41,6 +41,31 @@ Now physically move the detector an angular distance $\delta$ from the south pol
 
 Even after the earlier arm waits, moving the detector changes the phase-difference law. Draw $Z$ with the five station weights, so that $E Z=E Z^2=0$. The mean distance $H(t)=E|Z+tb|$ has $H'(0)=0$ and $H''(t)\ge1/[2(1+t)^3]$, since $E[\Im(Z\bar b)^2]=1/2$. Thus $\Re(E F(Z)\bar b)=H'(\tau)>0$. For the law that sends both arms together half the time, the first Fourier coefficient rises from $1/2$ to $(1+|E F(Z)|^2)/2$. A common rotation of coordinates for the whole apparatus preserves both the phase differences and this coefficient. [Five-station bearings, travel times and relative phase](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337479723)
 
+### Recovering the Cayley scale from phase and excess length {#ou-taiji-cayley-phase-length-inverse}
+
+`ARGUED` Set $z=R(e^{i\theta}-1)/2$ with $R>0$ on the upper Taiji arm. The circle equation $|z|^2+R\operatorname{Re}z=0$ becomes $N_i+R N_k=1$ under inverse stereographic projection, using $N_i=(1-|z|^2)/(1+|z|^2)$ and $N_k=-2\operatorname{Re}z/(1+|z|^2)$. Thus the colatitude satisfies $\tan b=R$. At round radius $r$, spherical arclength satisfies $d\ell_B/d\theta=2rR/[2+R^2(1-\cos\theta)]$. Its ratio to the planar reference element $d\theta/4$ at $R=1$ is $8rR/[2+R^2(1-\cos\theta)]$. The longitude from the join is $2\arctan(\sqrt{1+R^2}\tan(\theta/2))$, with its continuous endpoint value $\pi$.
+
+Take the positively oriented phase $\Phi$ and excess length $\Delta$ of a subarc whose longitude half-span is $0<d<\pi/2$. Set $c=\cos b$, $s=\sin b$, $u=\sin d$, $w=\cos d$, and $A=\sqrt{1-s^2u^2}$. The subarc formulas give
+
+$$
+\Phi_b=s(d-uw/A^2),\quad \Phi_d=cs^2u^2/A^2,\quad
+\Delta_b=2rc(d-u/A),\quad \Delta_d=2rs(1-w/A).
+$$
+
+Using $A^2-w^2=c^2u^2$ in the determinant yields
+
+$$
+\det D_{b,d}(\Phi,\Delta)=2rs^2(1-w/A)(u-dw)/A>0.
+$$
+
+Here $A>w$ and $u-dw>0$, since $(\sin d-d\cos d)'=d\sin d$. At fixed $\Delta>0$, the feasible latitudes satisfy $E(b)>\Delta$, where $E(b)=2r((\pi/2)\sin b-b)$. This is an interval by strict concavity. Along that interval the phase derivative is $s(u-dw)/A>0$. Hence both $R=\tan b$ and $d$ are uniquely determined. Axial rotations preserve the reports and allow the subarc to move along the small circle.
+
+More precisely, the maximum of $E$ occurs at $\arccos(2/\pi)$. Below that maximum let $b_-<b_+$ solve $E(b)=\Delta$. The range of $\Phi$ at that excess is the open interval with endpoints $(\pi/2)(1-\cos b_\pm)$, reached as $d$ tends to $\pi/2$. This characterizes which positive reports admit the inverse for an open subarc.
+
+The inverse loses resolution on small arcs. Its latitude sensitivities are $b_\Phi=A/[s(u-dw)]$ at fixed excess and $b_\Delta=-(A+w)/[2rc(u-dw)]$ at fixed phase, both of order $d^{-3}$ for interior latitudes. For absolute errors bounded by $\xi$ in each report and $\xi$ at most a fixed small multiple of $\Delta$, the sharp scale-error order on compact interior latitude intervals is $\xi/d^3$. Indeed the fixed-excess phase derivative is comparable to $\Delta$, and the phase derivative with respect to $\Delta$ at fixed latitude is bounded. Comparing at the same excess and then at the same latitude gives the upper bound. Varying latitude at fixed excess places phases within $2\xi$ while separating scales by order $\xi/d^3$. A midpoint report then gives the lower bound. The geometric ratio alone has a finite-span bias of order $d^2$, with $\Phi/\Delta=(R/r)(1-3c^2d^2/20+O(d^4))$.
+
+For $\rho=\sigma+i\gamma$ at known $\gamma>0$, the Cayley scale satisfies $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. It decreases strictly in $\sigma\in[0,1]$ and the classical RH input gives $R=1$. In a perturbation of the chart scale at fixed height, the derivative of the inverse at $R=1$ is $-(\gamma^2+1/4)$. Thus recovering the real part near the centre of the strip incurs local measurement gain of order $(\gamma^2+1/4)d^{-3}$. [Pinned Cayley norm criterion](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
@@ -167,6 +192,28 @@ Consequently $|cA-B|\le(1+c)\epsilon$. Any nonidentity short-window centre in th
 
 If the pointer's absolute angular speed is at most $\pi/T$, finitely many preassigned starts suffice. A window passes if the angular distance of its report from the chosen centre plus the calibrated bound on instrumental angular error is at most $0.004$ radians. This bounds the total deviation of the true increment from that centre. Start at $t=7/10$. If $t<c$, record a short window and set $t\gets t+1$. Otherwise record the forward long window starting at $t-c$ and set $t\gets t-c$. Take $169$ steps in all. Adjacent starts for each duration are close enough for the speed bound to keep the selected centre fixed. Adding the increments of the $99$ short windows and subtracting those of the $70$ long windows on this single record leaves endpoints only $|99-70c|T$ apart. Accounting for the speed and readout bounds gives $|cA-B|<0.010111$. A nonidentity short-window centre requires a mismatch of at least $0.0126637$, so if every window passes this total-error test, all the short windows must read near the identity. [Finite sampling times and the error calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
 
+### When a direct horizontal arc keeps the endpoint or the clock {#ou-hopf-right-join-one-horizontal-leg}
+
+`ARGUED` Consider two acute round legs of lengths $\alpha_1,\alpha_2$ in the horizontal distribution of $q\mapsto qK\bar q$, with a right join. Start at $1$ and use body axes $I,J$ with $IJ=\epsilon K$, $\epsilon=\pm1$. Write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $m=c_1c_2$, $V=s_1s_2$, and $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$. Ordered multiplication gives
+
+$$
+p=(c_1+s_1 I)(c_2+s_2 J)=m+c_2s_1 I+c_1s_2J+\epsilon V K.
+$$
+
+The selected direct round arc has angle $\arccos m$ and gives the same negative-log clock $-\kappa\log m$ as the sum of the legs. Its initial unit tangent has vertical component $\epsilon V/\sqrt{1-m^2}$. Every horizontal round arc from $1$ stays in $\operatorname{span}(1,I,J)$. Projection onto this plane shows that the least total-space endpoint error of a horizontal arc is $\arcsin V$. If the horizontal arc also keeps the clock fixed, its scalar is $m$ and its horizontal length in the quaternion coordinates is $\sqrt{1-m^2}$. Aligning its horizontal part with that of $p$ gives the sharp total-space endpoint distance $\arccos(m^2+H\sqrt{1-m^2})$.
+
+To keep the Hopf endpoint instead, rotate by the right fiber action. The unique acute horizontal endpoint in the same fiber is $p_{\rm hor}=p\exp(-\epsilon K\phi)$, where $\phi=\arctan(V/m)=\arctan(\tan\alpha_1\tan\alpha_2)$. This makes its vertical component zero and its scalar $\sqrt{m^2+V^2}$. Its clock therefore falls short of $-\kappa\log m$ by
+
+$$
+\Delta=\frac{\kappa}{2}\log\!\left(1+\tan^2\alpha_1\tan^2\alpha_2\right).
+$$
+
+The signed AXIOM-Ω kernel $\kappa_\Omega(x,y)=(1+\langle x,y\rangle)/2$ gives $\kappa_\Omega(p,p_{\rm hor})=(1+\cos\phi)/2$. The common Hopf endpoint fixes the base reading. The kernel deficit is $\sin^2(\phi/2)$, with leading term $\phi^2/4$, and reversing the join orientation changes the sign of the fiber correction and gives the same deficit.
+
+With the round Hopf base of radius $1/2$, the target lies at distance $\beta_{\rm hor}=\arccos\sqrt{m^2+V^2}$ from the initial base point. Horizontal endpoints of scalar $m'$ fill the base latitude at distance $\arccos m'$. A clock tolerance $\delta\in[0,\Delta]$ allows scalar at most $m e^{\delta/\kappa}$. The triangle inequality gives the sharp base endpoint error $\arccos(m e^{\delta/\kappa})-\beta_{\rm hor}$, attained at the target azimuth with that scalar. For $\delta\ge\Delta$ the error is zero. The magnitude of the initial derivative in $\delta$ is $m/(\kappa\sqrt{1-m^2})$, which grows like $1/(\kappa\sqrt{\alpha_1^2+\alpha_2^2})$ in the short-angle limit.
+
+Classical RH supplies the critical-line condition for $\alpha_i=2\arctan(1/(2\gamma_i))$ from positive zero heights. As both heights grow, $\phi\sim1/(\gamma_1\gamma_2)$ and $\Delta\sim\kappa/(2\gamma_1^2\gamma_2^2)$. The clock here is the selected overlap reading. The constant-speed Taiji S-arc uses its specified arclength. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ### The compensating turn and how many legs can share an additive clock {#ou-horizontal-clock-compensation-and-length}
 
 `ARGUED` For two acute horizontal round legs on the unit $S^3$, write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $C=c_1c_2$, and $u=s_1s_2/C$. Let $t$ be the inner product of the two forward body directions, with $t=0$ for a right join. The product of the two unit quaternion factors has scalar $C-s_1s_2t$ and vertical magnitude $s_1s_2\sqrt{1-t^2}$. The horizontal representative of their terminal Hopf fiber therefore has nonnegative scalar $M$ satisfying
@@ -182,7 +229,7 @@ $$
                  \frac{1+u^2-e^{-2\delta/\kappa}}{2u}\right].
 $$
 
-The derivative of the recovered cosine with respect to $D$ at the equal-clock point is $-1/(\kappa u)$. Under classical RH use the prescribed critical-line Cayley angles $\alpha_i=2\arctan(1/(2\gamma_i))$. For both positive heights large, the compensating cosine is asymptotic to $1/(2\gamma_1\gamma_2)$, and the absolute error factor is asymptotic to $\gamma_1\gamma_2/\kappa$. These clocks use the overlap reading. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+The derivative of the recovered cosine with respect to $D$ at the equal-clock point is $-1/(\kappa u)$. The classical RH theorem places the zeros on the critical line. Use the prescribed Cayley angles $\alpha_i=2\arctan(1/(2\gamma_i))$. For both positive heights large, the compensating cosine is asymptotic to $1/(2\gamma_1\gamma_2)$, and the absolute error factor is asymptotic to $\gamma_1\gamma_2/\kappa$. These clocks use the overlap reading. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 Now require every join of a horizontal route to be right, and within every contiguous block compare the product of leg overlaps with the absolute endpoint overlap. The body axes alternate between two perpendicular directions, up to signs $\sigma_i$. The two-leg comparisons agree. For a three-leg block the signed overlap is $c_{i+1}(c_ic_{i+2}-\sigma_i\sigma_{i+2}s_is_{i+2})$. Its magnitude equals the product exactly when the repeated axes have the same sign and $\tan\alpha_i\tan\alpha_{i+2}=2$. Thus three legs are attainable with $\tan\alpha_1=\tan\alpha_3=\sqrt2$ and any acute middle angle. In four legs the two three-leg constraints force both tangent products to be two. The signed four-leg overlap divided by the leg product would be $1-2-2-4=-7$, using the negative scalar of the four alternating axes. Four legs are impossible.
 
@@ -287,6 +334,34 @@ $$
 
 The half-gap $\phi+d$ cannot lower the minimum because $\sin^2(\phi+d)-\sin^2(\phi-d)=\sin(2\phi)\sin(2d)>0$. Half the minimum distance is the sharp deterministic error threshold. At equality a geodesic midpoint belongs to both error balls. For a known angle assignment only the two orders remain, and their distance is $\arcsin(2HV)$. Equal angles collapse the two assignment labels, while the two orders still have this distance.
 
+### Exact round waypoints with five or six right-joined legs {#ou-round-right-waypoint-optimal}
+
+**Written derivation.** Work in the round total space $S^3$ with equal acute leg angle $\alpha$. Put $c=\cos\alpha$, $s=\sin\alpha$, and $\beta=\arccos(c^2)$. For any start $q$, any incoming unit tangent, and any target $r$ within angular distance $2\beta$, every prescribed number of legs $m\ge6$ suffices. Each successive turn, including the initial join, is right. The minimum universally sufficient count is five for $c\le2^{-1/4}$ and six for $c>2^{-1/4}$. The positions belong to the continuous round carrier. Requiring every leg to lie in a fixed Hopf horizontal distribution or in a particular 64-gate orbit would change the reachability problem. [Case #4090](https://github.com/the-omega-institute/trureturing-books/issues/4090)
+
+**Four-leg block.** Put $d=d(q,r)>0$ and $r=\cos d\,q+\sin d\,w$. Take a coarse intermediate point $z=c^2q+\sin\beta(Dw+Be)$, with $D=\cot\beta\tan(d/2)$, $B=\sqrt{1-D^2}$, and $e$ perpendicular to both $w$ and the incoming tangent $b$. The two coarse arcs have angle $\beta$. On each such arc with forward tangents $w_{\rm out},w_{\rm in}$, a two-leg advance can start and finish with tangents $kw_{\rm out}+\ell n$, $kw_{\rm in}-\ell n$, where $k=c/\sqrt{1+c^2}$, $\ell=1/\sqrt{1+c^2}$, and $n$ is a unit normal to its great-circle plane. At $z$ the second coarse tangent is $\cos\delta\,w^-+\sin\delta\,e_\times$, where $w^-$ is the first coarse arrival, $e_\times=Bw-De$, and $\cos\delta=(c^4-\cos d)/(1-c^4)$. Choose $\sin\delta\ge0$. The first fine advance may start if $b\cdot n=-c\,b\cdot(Dw+Be)$. The second may join if $\left|c\cos\delta-(n\cdot e_\times)\sin\delta\right|\le1$.
+
+Flip the sign of $b$ in the perpendicularity condition if needed, so $\mu=b\cdot w\ge0$. On the normal circle, $b\cdot n=\mu B N+\sqrt{1-\mu^2}M$, with $N=n\cdot e_\times$, $N^2+M^2=1$. If $d\le\arccos(c^4)$, then $\cos\delta\le0$ and $D\le c^2/\sqrt{1+c^4}\le\ell$. The half-circle $N\le0$ attains the required $-c\mu D$. This follows from its minimum $-\sqrt{1-\mu^2D^2}$ and a nonnegative value at $N=0$. The second join also follows, since its expression lies in $[-c,1]$. If $b\perp r$, the four-leg construction instead works on the whole $d\le2\beta$ ball. For $d<2\beta$ choose $n=\pm e_\times$ to minimize the second expression's magnitude. At $d=2\beta$ both coarse tangents agree and the shared plane normal can be chosen perpendicular to $b$. At $d=0$ use a four-leg right return.
+
+**Two preparatory legs.** Choose $u\in T_qS^3$ perpendicular to $b,w$. Start with $u$, then leave the first point with a unit $v\perp q,u$. The position and arrival after two legs are $y=c^2q+csu+sv$ and $b_y=-csq-s^2u+cv$. When $|s\cot d|\le1$, choose $v\cdot w=s\cot d$. Then $y\cdot r=\cos d$ and $b_y\perp r$, so the perpendicular-arrival four-leg construction applies.
+
+For $0<d<\arctan s$, take $v=w$. Then $y\cdot r=c^2\cos d+s\sin d\ge c^2$. For $d=0$ the same formula holds with any $w$. If $d>\pi-\arctan s$, take $v=w$ again. The minimum of this overlap in that range occurs at $2\beta$. With $a=c^2$ it is $a[2a^2-1+2(1-a)\sqrt{1+a}]\ge a^2$, because the case requires $a<\cos(3\pi/8)<\sqrt3/2$ and hence $2\sqrt{1+a}\ge1+2a$. Both ranges reach the first four-leg ball. This proves the six-leg construction.
+
+**Five-leg threshold.** After one leg in a direction $u\perp b,w$, the start $x=cq+su$ has overlap $cC$ with $r$, where $C=\cos d$. Its arrival has overlap $-sC$ with $r$. For $c\le2^{-1/4}$, $cC\ge2c^4-1$, so $d(x,r)\le2\beta$. Equality requires $c=2^{-1/4}$ and $C=0$, covered by perpendicular arrival. If $cC\ge c^4$, use the first four-leg ball. Otherwise $\cos\delta>0$. The half-circle $N\ge0$ can realize the required $-c\mu D$ whenever $c\mu D\le\sqrt{1-\mu^2}$. This gives the second join because $c\cos\delta-N\sin\delta\in[-1,c]$.
+
+With $\mu=s|C|/\sqrt{1-c^2C^2}$, this last condition is $c^6C^2(1-cC)\le(1+c^2)(1+cC)(1-C^2)$. For $0\le C<c^3$, the left side is at most $1/8$ and the right side exceeds $1/2$. For $C<0$, put $t=-C\le1-2c^4$ and use $1-t^2\ge4c^4(1-c^4)$. The ratio of the two sides is at most $c^2t^2(1+ct)/[4(1+c^2)(1-ct)(1-c^4)]$. For $c\le3/5$ this is at most $225/544$. Otherwise $t<3/4$, $c<6/7$, $c^2<3/4$, and $1-c^4\ge1/2$ give the bound $15525/21760$. Thus the four legs always follow the first one.
+
+To see both lower bounds, place the target at distance $2\beta$ along the prescribed incoming tangent. A four-leg route must realize equality in the triangle inequality for its two coarse advances. The first fine tangent would then have strictly positive projection on the incoming tangent. Three legs can advance by at most $\alpha+\beta<2\beta$. For five legs, the first legal leg ends at $x$ with $x\cdot r=c\cos(2\beta)$. When $c>2^{-1/4}$, this is less than $\cos(2\beta)$, putting the target beyond the range of four further legs.
+
+**Additional prescribed counts.** A three-leg preparation reaches the four-leg ball $d(z,r)\le\arccos(c^4)$. Use the same first direction $u$, and choose the second departure $v$ with $v\cdot r=W$. The third departure can point along the projection of $r$ perpendicular to $x,v$. Its endpoint overlap is
+
+$$
+c^3 C+s\left[cW+\sqrt{1-c^2C^2-W^2}\right].
+$$
+
+The maximum has $W=\min\{\sqrt{1-C^2},\,c\sqrt{1-c^2C^2}/\sqrt{1+c^2}\}$. In the unsaturated range the overlap is $\cos(\arccos(cC)-\beta)>c^4$. Here $\alpha\le\arccos(cC)<\beta+\arccos(c^4)$ follows from $C\ge2c^4-1$ and $c^6-c(2c^4-1)<(1-c^4)\sqrt{1+c^4}$. On the positive saturated range the overlap is concave in $C$, with endpoint values at least $c^4$. On the negative saturated range $C<-7/8$ and $c^2<1/4$, so even the term $(c^3-s^2)C$ exceeds $c^4$. This preparation followed by four or six legs gives seven or nine legs. Eight legs also suffice by joining two coarse advances to one initial four-leg return. At their common vertex, take the first fine arrival $kw^-+\ell n$ with $n\perp w^-,w^+$; its projection on the second coarse direction has magnitude at most $k<\ell$. Prepending any number of four-leg returns fills all counts $m\ge6$.
+
+At fixed $m,\alpha$, the additive overlap clock is $m(-\log c)$. The signed Ω comparison of the prescribed endpoints is fixed even when the route uses a different permitted $m$. This is a round-clock comparison. The zero-$\pi$ S-arc's physical rate must be attached separately to an arclength and speed.
+
 ### Where does a Taiji subarc phase measure curvature? {#ou-taiji-chord-curvature}
 
 `ARGUED` Suppose the Hopf bundle and round base metric are given. A coherent reference measures the signed phase on a route out along the upper arm and back along the shorter great circle. Fix the departure point at one end of the arm. Use angular distance $u$ from that point and bearing $a$ measured inward from the initial tangent. The upper arm at colatitude $b=\pi/4$ meets the ray at $u=R(a)=2\arctan(\sin a)$. Write the curvature as $F=f\sin u\,du\wedge da$. As the endpoint bearing increases, the enclosed sector gains a thin strip. For the positive boundary and horizontal phase $e^{-i\int F}$, the derivative of the unwrapped angle with respect to $a$ is $-\int_0^{R(a)}f(u,a)\sin u\,du$.
@@ -333,7 +408,39 @@ Prepare $q=(1+2i+2j+4k)/5$. Its conjugation $R_q$ sends $i,j,k$ to $(-15,16,12)/
 
 For the oriented pair, concatenate the two vectors and allow raw reports in $\mathbb{R}^6$ within Euclidean distance $\eta$ of the ideal record. Average the success over the two equal priors and minimize over these errors. The optimal worst-case success for this preparation is $7/8$ for $\eta<\sqrt{17/125}$, $3/4$ for $\sqrt{17/125}\le\eta<1$, and $1/2$ for $\eta\ge1$. The first threshold is half the minimum distance between the ideal decision sets. The second follows from the distance $2$ between equal and antipodal pairs. At the first threshold, match the two-step-only antipodal records to cyclically permuted one-step records by exchanging the $j$ and $k$ axis types and matching their two shared nonzero signs. Their first vectors have dot product $108/125$, giving squared distance $68/125$ for the concatenated pair. With common denominator 4096, the integer capacity matching cancels all 1024 units of added antipodal mass. At radius one, match the remaining positive mass to the equal-vector records. At each threshold, sending the matched mass to its midpoints attains the lower success with a noise channel shared by both hypotheses. [Error bounds and matching calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292798002)
 
-For an actual zero preparation, sample one ordinate with analytic multiplicity in a finite height window and read a depth-one or depth-two six-prime word, according to the hypothesis. Reuse that word for both input preparations. With classical RH as input, the [finite-window word law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window) places each word distribution within $O(1/H+1/\log T)$ in total variation of its uniform model, for window bandwidth $H$. The readout and any common allowable error channel contract total variation. Consequently the optimal equal-prior success, including its worst-case value under an error budget, differs from the uniform model by the same order.
+For an actual zero preparation, sample one ordinate with analytic multiplicity in a finite height window and read a depth-one or depth-two six-prime word, according to the hypothesis. Reuse that word for both input preparations. Applying the classical RH theorem, the [finite-window word law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window) places each word distribution within $O(1/H+1/\log T)$ in total variation of its uniform model, for window bandwidth $H$. The readout and any common allowable error channel contract total variation. Consequently the optimal equal-prior success, including its worst-case value under an error budget, differs from the uniform model by the same order.
+
+## Six horizontal legs, right joins and the endpoint clock {#ou-hopf-six-horizontal-clock}
+
+`ARGUED` Take six consecutive round legs of equal angle $0<\alpha<\pi/12$ in the fixed-axis horizontal distribution of the unit $S^3$. At each join the incoming and outgoing tangent lines are perpendicular. Put $a=\cos\alpha$, $s=\sin\alpha$ and $t=s^2$. For a contiguous block of $n$ legs its endpoint overlap $O$ is positive by the triangle inequality, and the segmented overlap is $P=a^n$. For a clock scale $\kappa>0$, use $\kappa|\log(O/P)|$ to measure the discrepancy between the direct and segmented times. The least possible worst discrepancies over all blocks are
+
+$$
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}|O-P|=at(2-3t),\qquad
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}\kappa|\log(O/P)|
+=\kappa\log\left(1+\frac{t(2-3t)}{(1-t)^2}\right).
+$$
+
+Write the Hopf observation as $qK\bar q$ with a fixed imaginary quaternion unit $K$. A horizontal leg is right multiplication by $a+sA_i$, with $A_i$ a unit imaginary quaternion perpendicular to $K$. At its endpoint $q_i$, the tangent toward the start is $-q_iA_i$. Thus consecutive body axes must be perpendicular in the same two-dimensional plane. Choose perpendicular axes $I,J$ so the body axes alternate between $\sigma_iI$ and $\sigma_iJ$, with signs $\sigma_1=\sigma_2=+1$. Each block overlap is the real part of its ordered quaternion product.
+
+Put $d_i=\sigma_i\sigma_{i+2}$ for $1\le i\le4$. The real-part expansion for a four-leg block gives
+
+$$
+O-P=-a^2t(d_i+d_{i+1})-t^2d_id_{i+1}.
+$$
+
+The quadratic term in $s$ uses the two equal-axis pairs. The quartic term uses $IJIJ=-1$. Equal neighboring $d_i$ therefore give error magnitude at least $t(2-3t)$. The two alternating $d$ words correspond to the normalized sign words $+++-++$ and $++-+++$, which are related by route reversal. In the first one the three-leg errors are $(-at,at,-at,at)$ and the four-leg errors are all $t^2$. The five-leg errors are $-at(2-3t)$ and $3at^2$, and the six-leg error is $-a^2t(2-3t)$. They give the first minimum and its two normalized words since $t<1/6$.
+
+For the clock write $R=t(2-3t)/(1-t)^2$. Each alternating $d$ word has a five-leg relative error $-R$. A consecutive $++$ in $d$ gives a four-leg relative error below $-R$. Both cases exceed $\kappa\log(1+R)$ because $0<R<1$. All other words contain a consecutive $--$ in $d$, yielding relative error $+R$. With $d=(-1,-1,-1,-1)$, the normalized word is $++--++$. For respective block lengths three through six the signed errors are $at$, $t(2-3t)$, $at(2-5t)$ and $a^2t(2-5t)$. Dividing by $P$ places them in $[0,R]$ and attains the second minimum. Any other remaining $d$ word has a triple $+--$ or $--+$. On that five-leg block the same-axis quadratic terms sum to $2a^3t$, and the three quartic terms sum to $at^2$. Its relative error $t(2-t)/(1-t)^2$ exceeds $R$. This makes $++--++$ the unique normalized clock minimizer.
+
+The overlap minimum is $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$. The clock minimum divided by $\kappa$ is $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$. With classical RH as input, put $\alpha=2\arctan(1/(2\gamma))$ for a positive critical-line ordinate $\gamma$. Both normalized discrepancies then have leading size $2/\gamma^2$. The observables here use total-space overlaps of horizontal lifts. The Taiji S-arc's constant-speed timing uses its specified arclength. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Taiji S-arc](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+### A short-angle obstruction for native gate words {#ou-native-short-horizontal-affine}
+
+Starting with $q_0=1$, multiply the first four factors in order and take the determinant of the rows $q_i-q_0$ for $1\le i\le4$ in coordinates $1,I,J,IJ$. After $s^2=1-a^2$, the determinant is $-2(1-a)^3(1+a)^3$ for $\sigma_3=\sigma_4=+1$, $2a(1-a)^3(1+a)^2$ for opposite signs, and $2(1-a)^4(1+a)^2$ for two minus signs. Each is nonzero for acute positive angle. The five endpoints therefore affinely span $\mathbb R^4$.
+
+The native gates lie in the bilateral action group of the 24 Hurwitz units. The kernel of this action on unit quaternions is the two simultaneous central signs, so the group has $288$ actions. Each endpoint in a common native orbit can be written as $q_i=h_i q_0$ for an action $h_i$ in this group. This includes either choice of projective sign. Let $d=2\sin(\alpha/2)$. Each $h_i$ and its inverse displace $q_0$ by at most $4d$. Any element of the subgroup they generate uses at most $287$ of these factors and hence moves $q_0$ by at most $1148d$. The length bound follows by removing repeated vertices from a shortest path in the subgroup's Cayley graph.
+
+If $1148d<\sqrt2$, each image has positive inner product with $q_0$. Their average is a nonzero fixed vector. All five endpoints must then have the same inner product with that vector, contradicting the affine span. In the RH-conditioned Cayley preparation, $d=2/\sqrt{4\gamma^2+1}<1/\gamma$. Thus $\gamma>1148/\sqrt2$ precludes placing even the first four legs of either six-leg optimum in a common native orbit, including when several gates are allowed between consecutive endpoints. The optimal angle threshold remains open. [64 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
 

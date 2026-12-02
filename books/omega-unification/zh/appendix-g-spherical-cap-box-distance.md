@@ -53,7 +53,7 @@ $$
 
 若 $n=e_1,l=e_2$ 且 $0<s<|c|/\sqrt2$，完整系数为 $|c|(\sqrt{\rho^2+4\rho+2}-\rho)/2$，从恰对径时的 $|c|/\sqrt2$ 连续增长至 $|c|$，平面系数始终为 $s$。一般恰对径时，平面盒距在充分小的 $\nu>0$ 下等于完整盒距，当且仅当 $s\ge\|n\|_1/\sqrt3$。可用三坐标盒角的位移检查可行的球面中点高度。先让 $\nu$ 趋零，再让 $s$ 趋零，完整与平面盒距的一次系数之比可任意大。 [对径球冠的分段系数与等值阈值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295354220)
 
-`MODEL` 以经典 RH 为临界线输入，固定正零点纵坐标 $x$，取另一正零点纵坐标 $y$ 趋于无穷。按点对选尺度 $\lambda/2=\sqrt{xy}$，两名义霍普夫方向的夹角为 $\pi-4\arctan\sqrt{x/y}$。对固定 $\rho>0$，取 $\nu=4\arctan\sqrt{x/y}/\rho$，分别按前述两角预算制备候选，就能进入同一双参数极限。 [高度到霍普夫角的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
+`MODEL` 由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点的实部为 $1/2$。固定正零点纵坐标 $x$，取另一正零点纵坐标 $y$ 趋于无穷。按点对选尺度 $\lambda/2=\sqrt{xy}$，两名义霍普夫方向的夹角为 $\pi-4\arctan\sqrt{x/y}$。对固定 $\rho>0$，取 $\nu=4\arctan\sqrt{x/y}/\rho$，分别按前述两角预算制备候选，就能进入同一双参数极限。 [高度到霍普夫角的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
 
 ## 对径球冠何时满足精确的正弦距离律？ {#ou-fiber-antipodal-exact-box}
 
@@ -125,3 +125,44 @@ $$
 第三坐标的误差限制使两个最近报告的法向差与盒距同阶。故即使欧氏间距在平面中精确保留，两个平面坐标的盒距离也可能已有严格更小的一次系数。 [三坐标一次比较](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294820656) · [二次修正](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294853333)
 
 对任意两个球冠，检验三维盒距是否至多给定 $b$ 时，可取盒 $[-b,b]^3$ 内的报告差 $d$。单位球面上的两个报告有中点 $m$，必须满足 $m\cdot d=0$ 和 $\|m\|^2=1-\|d\|^2/4$。当 $0<\|d\|<2$，两个球冠条件在此中点圆上给出两条允许弧。闭弧相交即能由 $m\mp d/2$ 恢复候选报告。零位移和对径位移可直接代入中点条件。这个判据也可在实代数输入下精确求验。 [完整盒距的中点判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294937882)
+
+## 同一球面报告怎样选坐标标架和探针？ {#ou-fiber-antipodal-optimal-observation}
+
+### 对径报告的最优三坐标标架 {#ou-fiber-antipodal-optimal-frame}
+
+取对径方向 $n,-n$ 的两个球冠，半径为 $\alpha-t,\pi-\alpha-t$。写 $s=\sin\alpha$。使用等误差单位，且 $\sin t\le1/\sqrt3$ 时，固定标架的盒距除以 $2\sin t$ 等于 $s/h_*(n,s)$，其中 $h_*$ 是立方盒上满足 $0\le n\cdot w\le s\|w\|_2$ 的最大高度。 [固定标架的精确距离](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295924532)
+
+固定 $0\le h\le1$，各标架的盒切片都有顶点。若 $M_n(h)$ 是切片上的最大平方长度，则 $R_n(h)=\sqrt{M_n(h)-2}$ 是顶点未饱和坐标的最大绝对值。取所有标架的最小值，得到
+
+$$
+R_{\min}(h)=\min\{h,\ |\sqrt2h-1|,\ R_{\rm body}(h)\},
+\qquad
+R_{\rm body}(h)=
+\begin{cases}
+\sqrt3h,&h\le1/\sqrt3,\\
+2-\sqrt3h,&h\ge1/\sqrt3.
+\end{cases}
+$$
+
+三个候选分别由坐标轴、面对角、体对角实现。检验全局下界时，把 $n$ 的坐标符号和次序固定为 $a\ge b\ge c\ge0$。若切片经过盒角，$R_n(h)=1$。其余情况按高于切片的盒角数分类。若有一个，平行于第三坐标的交边给出 $R_n(h)\ge2-\sqrt3h$。若有两个，穿过切片的横向盒边给出 $(1-R_n(h))/\sqrt2\le h\le(1+R_n(h))/\sqrt2$。若有三个或四个，平行于第一坐标的交边给出 $R_n(h)\ge h$。 [交边不等式与退化切片](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296531560)
+
+令 $F(h)=h/\sqrt{2+R_{\min}(h)^2}$。三个候选标架的高度与最长长度之比均严格增加，所以 $F$ 也严格增加。取 $h_s$ 为 $F(h_s)=s$ 的解，若 $s>F(1)$ 则取 $h_s=1$。每个标架都在高度 $h_s$ 取得一个锥内盒点，选对称标架则其最大高度恰为 $h_s$。因此最佳盒距为 $2s\sin t/h_s$。随 $s$ 增加，依次可选坐标轴、面对角、体对角、坐标轴。切换值为 $F(\sqrt2-1)$、$F(3/(\sqrt3+\sqrt2))$ 和 $F(1)$。在切换值处两侧的标架均取等。面对角的全角域公式另由允许弦长的两端比较得到。 [面对角全角域](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296481758)
+
+### 同钟太极路径的最优探针倾角 {#ou-fiber-taiji-optimal-probe-tilt}
+
+`MODEL` 《量子几何》§38.18 中，内 S 弧与外半圆等长，同速时钟量相同。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，凯莱因子的模为一。取该节的霍普夫联络，两个终点旋子相差右乘 $-i$。按序右乘 $\bar g_1,\bar g_2$ 即实现，因为 $g_2g_1=i$。读出 $i$ 方向时两端同报，读出 $j$ 方向时两端对径。令 $n=H_j(q)$、$l=H_i(q)$。同一探针从 $j$ 朝 $i$ 转过 $\lambda\nu/2$，得到两个名义方向 $\pm n\cos(\lambda\nu/2)+l\sin(\lambda\nu/2)$。保持两个制备半径 $\alpha-\nu/2,\pi-\alpha-\nu/2$ 不变，其中 $0\le\lambda<1$。 [两路径与两门实现](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
+
+在 $C=\{p_0\in S^2:n\cdot p_0=\cos\alpha\}$ 中取极限接触点，令 $H(p_0)=\max\{n\cdot w:p_0\cdot w=0,\|w\|_\infty\le1\}$。完整盒距的一次系数为
+
+$$
+\lim_{\nu\downarrow0}\frac{D_3(\nu,\lambda)}{\nu}
+=\min_{p_0\in C}\frac{s-\lambda l\cdot p_0}{H(p_0)}.
+$$
+
+两球冠约束给出沿 $n$ 的这个首阶间隙，单位球约束要求相近报告的差为切向。沿最优切向按相反方向移动两份报告，位移尺度为 $\nu$。归一化并让角约束的余量趋零，便可达到此系数。若只取含 $n,l$ 的两个平面坐标，首阶系数是 $(1-\lambda)s/\|n\|_1$。在投影接触弦的内点沿 $n$ 的坐标符号移两份报告，再取内点趋向弦端，即可达成。 [固定角预算的上下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296639991)
+
+一个可解的标架取 $n=(a,b,0)$、$l=(b,-a,0)$，$a>b>0$ 且 $a^2+b^2=1$。若 $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$ 且 $0<\alpha<\pi/2$，完整系数的唯一最优值在 $\lambda_*=sb/(a\cos\alpha)$ 达到。写接触点为 $p_0=n\cos\alpha+s(xl+y e_3)$，则 $x^2+y^2=1$。消去切向盒向量的第一坐标，另外两个坐标可取完整的单位盒。令 $A=a\cos\alpha,B=sb,u=|x|$，对 $x$ 的符号取小值，得分子 $A-|B-A\lambda|u-B\lambda u^2$，分母为 $u+a\sqrt{1-u^2}$。最优 $u>0$。该分子逐点严格增加至 $\lambda=B/A$，随后严格减小，因此完整系数亦然。
+
+例如 $a=4/5,b=3/5,s=4/(5\sqrt{177})$ 时，$\lambda_*=3/\sqrt{4409}\approx0.04518$。从零开始增加倾角时，完整三坐标的系数上升，两个平面坐标的系数下降。两种报告都使用同一角预算。 [唯一最优值与算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296701999)
+
+只许共同原生门字时，读出的探针是 $\bar B jB$，其中 $B$ 为右 Hurwitz 因子。它只取带符号坐标轴，而左因子的伴随保持等误差盒。由此探针给出同报或对径。若另有原生标定使 $q$ 本身为 Hurwitz 单位，最佳原生标架为轴向。以 $s=1/2$ 为例，其系数是 $\sqrt6/4$。可另选几何标架时，面对角的全局最优系数是 $1/\sqrt2$。中间倾角需独立的探针标定。 [共同原生门字的换轴范围](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296867001)
