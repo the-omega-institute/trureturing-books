@@ -1,4 +1,8 @@
-# Local recovery of prime-power jumps from integrated readings
+# Local prime-power jumps and the curvature of a nonlinear clock
+
+<a id="local-recovery-of-prime-power-jumps-from-integrated-readings"></a>
+
+## Recovering jumps from integrated readings
 
 The local second difference measures how the integrated reading changes across an isolated prime power.
 
@@ -66,5 +70,46 @@ The zero threshold loses strict sign discrimination at $J=A$. The optimal thresh
 The finite spectrum has its own measurable boundary. Retain the 111 pairs with $|\gamma|\le256$ and the same center-dependent background. Each finite cosine score now needs its actual extrema, including the first window that nominally contains no prime power. Write $[l_j,h_j]$, $j=1,2,3$, for the three score ranges in order and put $v=l_2-h_1$, $w=h_3-l_2$. Dividing by $g_0$, the minimum direct difference is $\min(v,2v)$ and the maximum broken difference is $\max(w,2w)$. On the positive axis the background expands as $e^{u/2}-\sum_{k\ge1}e^{-(2k+1/2)u}$. Integrating term by term against the spline and bounding the finite cosine sum gives an absolute second derivative below $4400$ with respect to the window center. Linear interpolation on a mesh of spacing $h$ therefore misses the score by at most $4400h^2/8$. Using 4096 cells per window puts the supremal drift ratio for noiseless finite-spectrum discrimination between $0.64986$ and $0.64987$. The normalized gap between the two endpoints exceeds $0.000020647$ at $s=0.64986$ and is below $-0.000007036$ at $s=0.64987$. At $s=5/8$, a 1024-cell enclosure places the normalized gap in $[0.074064129510,0.074092718100]$. Dividing by four gives a sharp per-reading radius between $0.0185160g_0$ and $0.0185232g_0$. [Finite zero sum, background tail and continuous-center enclosures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318909121)
 
 Return to the original drift $s=1/4$ and its margin $m=(23/32)g_0w_5$. With only $|\gamma|\le256$ and the full-spectrum weights, the zero-count bound gives a truncation error below $0.019g$ per reading. An additional instrument error of at most $g_0/5$ per reading keeps the total error below $0.238g_0<m/2$. [Zero count, truncation bound, and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302831890)
+
+## Clock curvature from two labeled jumps {#prime-local-two-label-clock-curvature}
+
+`MODEL` Allow a smooth lag $s(u)>0$ with $s'(u)>0$ throughout the observation window. The amplitude $a>0$ is constant and the background has a continuous first derivative. Independently identify two jump labels $n_i=p_i^{k_i}$ and put $D_i=H_i\sqrt{n_i}/\log p_i$. Differentiation of $aF_\eta(s(u))$ gives $D_i=(a\eta/Z)s'(u_i)$. Thus
+$$
+\rho=D_2/D_1=s'(u_2)/s'(u_1),\qquad
+\bar v=\frac{\log(n_2/n_1)}{d},\qquad d=u_2-u_1>0 .
+$$
+The heights give the ratio of endpoint speeds. The logarithmic separation of the prime powers gives the mean speed across the interval. If the clock is quadratic throughout the window, its derivative is affine and the two endpoint speeds average to $\bar v$. Hence
+$$
+s'(u_1)=\frac{2\bar v}{1+\rho},\qquad
+s'(u_2)=\frac{2\rho\bar v}{1+\rho},\qquad
+s''=\frac{2\bar v(\rho-1)}{d(1+\rho)}.
+$$
+Together with $s(u_1)=\log n_1$, these data recover the entire quadratic clock. Either height then recovers the amplitude. For example, labels $4,16$ at $u_1=0,u_2=1$ with $\rho=3$ give $s(u)=\log4+(\log2)(u+u^2)$.
+
+For a general smooth clock, $\rho\ne1$ still rules out constant speed throughout this interval, while $\rho=1$ allows variation in the interior. Adding $c(u-u_1)^2(u-u_2)^2$ to any strictly increasing quadratic clock on the closed interval preserves positive derivative for sufficiently small $|c|$ if the original derivative is positive there. Both selected jump positions and heights are exactly preserved. Extending these endpoint data to a curvature profile therefore requires a specified clock family.
+
+`ARGUED` For a general clock, equal normalized jump heights improve the error bound for linear interpolation. Put $d=u_2-u_1$ and $v=(\log n_2-\log n_1)/d$, and let $\ell(u)$ be the line through the endpoint readings. Assume $s'$ has Lipschitz constant at most $L$ on this interval. The two positions alone give $|s(u)-\ell(u)|\le Lx(d-x)/2$ for $x=u-u_1$. If the heights also give $D_1=D_2$, even with unknown instrument amplitude the pointwise bound improves to
+$$
+|s(u)-\ell(u)|\le \frac{L}{4}x(d-x).
+$$
+For $f=s-\ell$, the endpoint values vanish and $f'(u_1)=f'(u_2)$, giving $\int_0^d f''(u_1+t)\,dt=0$. Integrating twice gives $f(u_1+x)=-\int_0^dG_x(t)f''(u_1+t)\,dt$, where $G_x(t)=\min(x,t)(d-\max(x,t))/d$. This triangular kernel has maximum $H=x(d-x)/d$. For uniform $t$ its values are uniform on $[0,H]$. Subtracting $H/2$ from the kernel leaves the integral unchanged, and $\int_0^d|G_x-H/2|\,dt=dH/4$. This proves the pointwise bound, whose maximum is $Ld^2/16$.
+
+For $0<x<d$ set $f''(u_1+t)=L\,\operatorname{sign}(G_x(t)-H/2)$ and choose the integration constants to give zero endpoint values. This attains the pointwise bound, and reversing the sign attains the other extreme. At $x=d/2$ the extremizers have $f'=0$ at both endpoints and $|f'|\le Ld/4$ throughout. Thus when $v>Ld/4$, both $\ell+f$ and $\ell-f$ have positive speed and give identical endpoint locations and jump heights at the same amplitude. Their midpoint readings differ by $Ld^2/8$. Any estimator using only those endpoint data therefore incurs worst-case midpoint error at least $Ld^2/16$.
+
+`ARGUED` If the endpoint speed difference is known only to satisfy $|s'(u_2)-s'(u_1)|\le B$, the same calculation gives a bound that varies continuously with precision. For $L>0$ let $b=\min(1,B/(Ld))$. Then
+$$
+|s(u)-\ell(u)|\le \frac{Lx(d-x)}4(1+2b-b^2).
+$$
+Subtract $\tau=H(1-b)/2$ from the triangular kernel and use $|\int f''|\le\min(B,Ld)$ for the constant part. The remaining contribution is bounded by $L\int|G_x-\tau|$. Uniformity of the kernel values makes the sum exactly the displayed bound. Taking $f''=\pm L\,\operatorname{sign}(G_x-\tau)$ attains the pointwise bound in this function class. At the midpoint these extremizers have $|f'|\le Ld(1+b)/4$. If the mean speed exceeds that value, both signs of the perturbation give monotone clocks. Sharpness here uses the coarsened constraint $|\Delta s'|\le B$. More precise endpoint heights may give additional information.
+
+For example, with unknown common amplitude the height ratio $\rho=D_2/D_1$ gives a usable $B$. Each endpoint speed differs from the interval mean $v$ by at most $Ld/2$, so one can take $B=(v+Ld/2)\min(|\rho-1|,|\rho^{-1}-1|)$. If only a positive interval for $\rho$ is known, take the supremum of the expression over that interval.
+
+`ARGUED` For nonnegative scan speed, the sharp bound is smaller than $Ld^2/16$ when $0<v<Ld/4$ and equals it at $v=Ld/4$. Suppose $L>0$, $0<v\le Ld/4$, and the normalized endpoint jump heights agree with unknown overall amplitude. Put $H=\sqrt{vLd}$. The worst uniform error of the straight interpolant is
+$$
+\sup_s\|s-\ell\|_\infty=\frac{(H-v)^2}{L}.
+$$
+To find the scans responsible for this error, extend the velocity periodically around a circle of circumference $d$, using the equality of its endpoint values. Fix an observation arc of length $x$ and average the speed with its reflection about the arc midpoint. Both the total integral and the arc integral are preserved. Write the resulting profile as $w(r)$ at distance $r$ from that midpoint. The triangular profile $q(r)=\max(H-Lr,0)$ has the same total integral. Where $q>0$, the Lipschitz bound makes $w-q$ nondecreasing. On the remaining interval $w-q\ge0$. Equal total integrals then imply that the integral of $w$ over every centered subarc is at most that of $q$. Centering $q$ attains the bound in the class of nonnegative velocities. Define $F(x)=2\int_0^{x/2}q(r)\,dr-vx$. Applying the arc bound to both the arc and its complement places the interpolation error in $[-F(d-x),F(x)]$. The maximum of $F$ occurs at $x=2(H-v)/L$ and gives the displayed sharp bound.
+
+An estimator free to choose its interpolant can take the midpoint of this interval at each position and add it to $\ell$. Since $F$ is concave, the largest half-width is $F(d/2)$. Centering the triangular velocity on the first and second semicircles gives two clocks with identical endpoint speeds and midpoint readings separated by $2F(d/2)$. Mixing both velocities with an arbitrarily small fraction of the constant speed $v$ makes both strictly positive. The same instrument amplitude then gives the same positive endpoint heights for both clocks. Thus $F(d/2)$ is the minimax uniform error with unknown overall amplitude. It equals $vd/2$ for $0<v\le Ld/16$ and $d(H-v)/2-Ld^2/16$ for $Ld/16\le v\le Ld/4$. For instance, at $L=d=1$ and $v=1/64$, the worst error drops from $49/4096$ for the straight interpolant to $1/128$ for the pointwise midpoint. The bounds describe the closure of the possible readings. When an extreme velocity vanishes on an interval, mixing it with the constant speed approaches the bound with positive speeds. For any prescribed equal positive readings, a single positive gain can match both velocities in each mixed pair.
 
 Return to the [prime-power calibration tests](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery).

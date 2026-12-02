@@ -508,6 +508,19 @@ $$
 
 每个原生门是旋子球面的等距映射，故制备误差在末态仍给出半径 $\alpha$ 的球冠。把末态绕垂直于针的轴转动，旋子角位移 $\alpha$ 可在任一指定大圆方向产生针的 $2\alpha$ 角位移。连续改变转角给出整个球冠，再用针的标定误差和读数误差沿同一大圆延伸。因此每门可报告的记录集合恰为以标称方向为中心、半径 $\min(\pi,2\alpha+\beta+\eta)$ 的球冠。在所给阈值处，最近两门的大圆中点同时可达。这一解码实验假设输入作用来自已知的单门字典。由一个末方向辨识该地址之后，中间路径与计时仍需要自己的观测。
 
+<a id="native-pulse-allocation-quadratures"></a>
+
+**标量总相位相同，能否测出大壮门的两段分别加了多少相位？** `MODEL` 取原生门 $G(q)=a q\bar b$，地址为 $210$，其中 $b=(1+i-j-k)/2$。在任意单位旋子 $q$ 上，$G^2(q)$ 等于地址 $143$ 的单门输出。把右乘钟脉冲写为 $E(s)=\exp(is)$，$s$ 为四元数指数中的角。固定同一条记录的总相位 $\Theta$，在第一门后施加 $\alpha$、第二门后施加 $\Theta-\alpha$。成对制备参考臂，沿用同一输入与同一总相位，分别施加 $s,\Theta-s$，允许校准的有符号脉冲。每种设定用重复制备估计有符号旋子比较 $\kappa=(1+p\cdot q')/2$。仅累加标量相位的探测器总读到 $\exp(i\Theta)$。
+
+`ARGUED` 令 $n=bi\bar b=-j$。以 $G^2(q)$ 提出共同左因子后，待测输出与参考输出分别为 $U(\alpha)$ 与 $U(s)$，其中
+$$
+U(z)=\exp(nz)\exp(i(\Theta-z)),\qquad
+U(\alpha)\cdot U(s)=\cos^2(\alpha-s).
+$$
+这是因为 $1,i,n,ni$ 两两正交且范数均为一，两因子各贡献一个余弦。全部在末端施加、均分于两门之后、全部在两门之间施加，对应 $s=0,\Theta/2,\Theta$。前后两种的内积为 $\cos^2\Theta$，它们各自与均分方式的内积为 $\cos^2(\Theta/2)$。
+
+因此，以 $s=0$ 和 $s=\pi/4$ 各测一次参考比较，有 $4\kappa_0-3=\cos(2\alpha)$ 与 $4\kappa_{\pi/4}-3=\sin(2\alpha)$。这两个分量恢复 $\alpha\bmod\pi$，再由总和确定第二段相位的同余类。把 $\alpha$ 加上 $\pi$ 并把第二段减去 $\pi$ 会使两个指数因子同时变号，故连完整有符号输出也保留这一歧义。`CERT` 取 $\Theta=\pi$、$\alpha=\pi/6$ 或 $5\pi/6$。两者对末端参考的内积都是 $3/4$，而第二个参考的 $4\kappa_{\pi/4}-3$ 分别为 $+\sqrt3/2$ 与 $-\sqrt3/2$。若每条记录先抽取 $\alpha$，这两种设定的平均读数只给出 $\mathbb E e^{2i\alpha}$ 的实、虚部。若 $\alpha=g\gamma t$ 并等权抽取正负纵标，正弦平均为零。固定符号的参考相位可在逐条标记或锁定纵标的记录上分辨上述方向。
+
 两条路线到达同一射影端点时，一次途中测量仍可能辨出转角。[快门误差与各探针轴的弦距](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe)。
 
 <a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
@@ -864,54 +877,7 @@ $$
 
 ## Haar 矩的公分母与局部化整除条件 {#ou-s3-native-haar-moment-denominators}
 
-`ARGUED` 设 $\mu$ 为 $SO(3)$ 上的归一化 Haar 测度。对整数系数、旋转矩阵元次数至多为 $B\ge1$ 的多项式，其 Haar 积分的最小公分母为
-
-$$
-H_B=\frac{\operatorname{lcm}(1,2,\ldots,B+1)}{2}.
-$$
-
-常数情形为 $H_0=1$。
-
-旋转矩阵元可写成单位四元数坐标的整数系数二次多项式。球面积分消去含奇次幂的项。若 $m=\sum_{i=0}^3 a_i\le B$，余下的四元数矩为
-
-$$
-\int_{S^3}\prod_{i=0}^3 q_i^{2a_i}\,d\sigma(q)
-=\frac{\prod_{i=0}^3(2a_i-1)!!}{2^m(m+1)!},
-$$
-
-其中 $\sigma$ 为归一化球面测度，$(-1)!!=1$。对奇素数幂 $q=p^r$，写 $r_i=a_i\bmod q$。将双阶乘改写为 $(2a_i)!/(2^{a_i}a_i!)$，Legendre 公式给出该 $q$ 对分母估值的贡献
-
-$$
-\left\lfloor\frac{1+\sum_i r_i}{q}\right\rfloor
--\#\{i:r_i\ge(q+1)/2\}.
-$$
-
-若有 $t$ 个余数达到阈值，则 $1+\sum_i r_i\le1+(4+t)(q-1)/2<(t+2)q$，故该贡献至多为一。若 $q>m+1$，原分母阶乘没有该项，因此贡献至多为零。于是奇素数 $p$ 的分母指数至多为 $\lfloor\log_p(B+1)\rfloor$。另一方面，$R_{33}$ 在 Haar 下均匀分布于 $[-1,1]$，故 $\int R_{33}^{2j}\,d\mu=1/(2j+1)$。令 $2j+1=p^r\le B+1$，即达到每个所需的奇素数幂。
-
-对素数二，取 $\omega^2+\omega+1=0$，令 $W$ 的列为 $(1,\omega,\omega^2)^{\mathsf T}$、$(1,\omega^2,\omega)^{\mathsf T}$、$(1,1,1)^{\mathsf T}$。有 $W^{\mathsf T}W=3J$，其中 $J$ 交换前两个坐标，故 $W,W^{-1}$ 的矩阵元在 $\mathbb Z[\omega,1/3]$ 中。将 $W$ 除以 $\sqrt3$ 后，它与标准权基 $(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2,e_3$ 具有相同的复双线性 Gram 矩阵，由一个复正交变换相连。必要时将该变换整体换号，即可使行列式为一，且共轭作用相同。Haar 多项式积分的共轭不变性由实旋转群的 Zariski 稠密性延伸至该变换。因此可用标准权基计算 $W^{-1}RW$ 的矩，再以在二处整的系数换回原矩阵元。
-
-在标准权基中，Euler 中间旋转的矩阵为
-
-$$
-\begin{pmatrix}
-x&x-1&s\\
-x-1&x&s\\
--s&-s&2x-1
-\end{pmatrix},
-\qquad x=(1+\cos\theta)/2,\qquad s=\sqrt{2x(1-x)}.
-$$
-
-两个外角的平均只保留行权重之和与列权重之和都为零的单项式。这些单项式中 $s$ 的次数必为偶数，因为行和列中非零权重的个数分别都是偶数。含有 $s$ 的保留项因此带因子 $2$。若没有 $s$，两道权重约束使 $x$ 与 $x-1$ 各自的次数为偶数，且 $2x-1\equiv1\pmod2$。故平均后得到次数至多为 $B$ 的整数多项式，其奇次项系数都是偶数。对均匀的 $x\in[0,1]$ 积分，每个偶分母至少约去一个因子 $2$。换回原矩阵元后，分母的二进指数至多为 $\max(0,\lfloor\log_2(B+1)\rfloor-1)$。
-
-若 $r=\lfloor\log_2(B+1)\rfloor\ge2$，取 $k=2^r-1$、$a=(k-1)/2$。两个非零权重的对角元各取 $a$ 次，零权重的对角元取一次，其 Haar 矩为
-
-$$
-\int_0^1x^{2a}(2x-1)\,dx=\frac{k-1}{k(k+1)}.
-$$
-
-此矩的约分分母中 $2$ 的幂恰为 $2^{r-1}$。因它是原矩阵元单项式的矩以在二处整的系数作线性组合，至少有一个原单项式达到该指数。
-
-若一个 $N$ 项等权表精确积分这些多项式，且节点的矩阵元属于固定数域 $K$ 的 $\mathcal O_K[1/D]$，则每个 Haar 矩乘 $N$ 都属于 $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$，因为消去 $D$ 的幂后，有理代数整数必为整数。因此 $\prod_{p\nmid D}p^{v_p(H_B)}$ 整除 $N$。这里 $N$ 按重复次数计数。未圆滑的有理原生闭路取 $D=5$。
+[等权原生门的 Haar 矩分母](appendix-a-native-haar-moment-denominators.md)。
 
 ### 二项式矩与等权制备次数 {#ou-s3-native-padic-binomial}
 

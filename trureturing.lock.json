@@ -14418,6 +14418,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision.aligned_collision": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision",
+      "name": "D5.S3.Geometry.WrappedGyroscope.MatchedRowCollision.aligned_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:dbf113224caaa0b9e61d2c152fec07626b4453a549ce51f2f5b26fbdbc09dfb8",
+      "line": 22,
+      "signature": "theorem aligned_collision (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (m : ℕ) (a b : E) (A B : Fin m → E) (hab : ‖a‖ = ‖b‖) (hdim : m < finrank ℝ E) : ∃ (R : E ≃ₗᵢ[ℝ] E) (K : Submodule ℝ E), R a = b ∧ finrank ℝ E ≤ finrank ℝ K + m ∧ (∃ x ∈ K, ‖x‖ = 1) ∧ ∀ x ∈ K, inner ℝ a x = inner ℝ b (R x) ∧ ∀ i, inner ℝ (A i) x = inner ℝ (B i) (R x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous": {
       "module": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell",
       "name": "D5.S3.Geometry.WrappedGyroscope.SingleCalibrationShell.inverse_discontinuous",

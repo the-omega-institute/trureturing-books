@@ -508,6 +508,19 @@ $$
 
 Every native gate is an isometry of the spinor sphere, so the preparation cap reaches an endpoint cap of radius $\alpha$. Rotating the endpoint about an axis perpendicular to the needle can turn the needle by $2\alpha$ along any chosen great circle for a spinor displacement of $\alpha$ within the range up to the antipode. Varying the displacement fills the cap. Analyzer and readout errors can extend it along the same great circle. The possible records for each gate thus fill the cap of radius $\min(\pi,2\alpha+\beta+\eta)$ around its nominal direction. At the stated threshold the great-circle midpoint of a closest pair is attainable for both. This decoding experiment assumes an input action from the specified single-gate dictionary. The intermediate path and its timing require their own observations even after the address has been identified.
 
+<a id="native-pulse-allocation-quadratures"></a>
+
+**Can the Dazhuang gate reveal the phase applied on each leg when the scalar total is the same?** `MODEL` Take the native gate $G(q)=a q\bar b$ at address $210$, with $b=(1+i-j-k)/2$. On every unit spinor $q$, $G^2(q)$ agrees with the single gate at address $143$. Write a right clock pulse as $E(s)=\exp(is)$, where $s$ is the quaternion exponent angle. Keep the total phase $\Theta$ fixed within a record, applying $\alpha$ after the first gate and $\Theta-\alpha$ after the second. Prepare a reference arm at the same input and total, applying $s,\Theta-s$ respectively with calibrated signed pulses. For each setting, repeated preparations estimate the signed spinor comparison $\kappa=(1+p\cdot q')/2$. A detector accumulating only scalar phases reads $\exp(i\Theta)$ for every allocation.
+
+`ARGUED` Set $n=bi\bar b=-j$. Removing the common left factor $G^2(q)$ gives the test and reference outputs $U(\alpha)$ and $U(s)$, where
+$$
+U(z)=\exp(nz)\exp(i(\Theta-z)),\qquad
+U(\alpha)\cdot U(s)=\cos^2(\alpha-s).
+$$
+The four unit quaternions $1,i,n,ni$ are mutually orthogonal, so the two factors each contribute a cosine. All phase after the last gate, equal pulses after each gate, and all phase between the gates correspond to $s=0,\Theta/2,\Theta$. The first and last allocations have inner product $\cos^2\Theta$, and each has inner product $\cos^2(\Theta/2)$ with the equal split.
+
+The two reference settings $s=0$ and $s=\pi/4$ yield $4\kappa_0-3=\cos(2\alpha)$ and $4\kappa_{\pi/4}-3=\sin(2\alpha)$. These determine $\alpha\bmod\pi$ and hence the corresponding class of the second pulse from the known total. Adding $\pi$ to $\alpha$ and subtracting it from the second pulse changes the sign of both exponential factors, preserving even the full signed spinor. `CERT` At $\Theta=\pi$, the splits $\alpha=\pi/6$ and $5\pi/6$ both have inner product $3/4$ with the endpoint-only reference. The second reference gives $4\kappa_{\pi/4}-3=+\sqrt3/2$ and $-\sqrt3/2$ respectively. When $\alpha$ is drawn anew per record, the two averaged settings yield the real and imaginary parts of $\mathbb E e^{2i\alpha}$. If $\alpha=g\gamma t$ and both signs of the ordinate have equal weight, the sine mean vanishes. A reference pulse of fixed sign distinguishes the two directions on records conditioned on the ordinate or prepared at a fixed ordinate.
+
 When both routes reach the same projective endpoint, a reading taken in transit can still reveal the turn. [Shutter error and the chord for each probe axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
 
 <a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
@@ -864,54 +877,7 @@ Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` 
 
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 
-`ARGUED` Let $\mu$ be normalized Haar measure on $SO(3)$. The least common denominator of the Haar integrals of integer-coefficient polynomials of degree at most $B\ge1$ in the rotation entries is
-
-$$
-H_B=\frac{\operatorname{lcm}(1,2,\ldots,B+1)}{2}.
-$$
-
-For constants, $H_0=1$.
-
-The rotation entries are quadratic polynomials with integer coefficients in the coordinates of a unit quaternion. Sphere integration kills terms with an odd exponent. For $m=\sum_{i=0}^3 a_i\le B$, the remaining quaternion moments are
-
-$$
-\int_{S^3}\prod_{i=0}^3 q_i^{2a_i}\,d\sigma(q)
-=\frac{\prod_{i=0}^3(2a_i-1)!!}{2^m(m+1)!},
-$$
-
-where $\sigma$ is normalized sphere measure and $(-1)!!=1$. For an odd prime power $q=p^r$, put $r_i=a_i\bmod q$. Rewriting the double factorials as $(2a_i)!/(2^{a_i}a_i!)$ and using Legendre's formula gives the contribution at $q$ to the denominator valuation
-
-$$
-\left\lfloor\frac{1+\sum_i r_i}{q}\right\rfloor
--\#\{i:r_i\ge(q+1)/2\}.
-$$
-
-If $t$ residues meet the threshold, then $1+\sum_i r_i\le1+(4+t)(q-1)/2<(t+2)q$, so the contribution is at most one. For $q>m+1$, the original denominator factorial contributes nothing and the net contribution is at most zero. The denominator exponent at an odd prime $p$ is therefore at most $\lfloor\log_p(B+1)\rfloor$. Under Haar measure $R_{33}$ is uniform on $[-1,1]$, so $\int R_{33}^{2j}\,d\mu=1/(2j+1)$. Taking $2j+1=p^r\le B+1$ attains each required odd prime power.
-
-At the prime two, take $\omega^2+\omega+1=0$ and let $W$ have columns $(1,\omega,\omega^2)^{\mathsf T}$, $(1,\omega^2,\omega)^{\mathsf T}$, and $(1,1,1)^{\mathsf T}$. Then $W^{\mathsf T}W=3J$, where $J$ swaps the first two coordinates. Thus $W,W^{-1}$ have entries in $\mathbb Z[\omega,1/3]$. After dividing $W$ by $\sqrt3$, the basis has the same complex bilinear Gram matrix as the standard weight basis $(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2,e_3$. A complex orthogonal transformation relates the two. Reversing its overall sign if necessary gives determinant one and the same conjugation action. Zariski density of the real rotations extends conjugation invariance of Haar polynomial moments to this transformation. This lets us compute moments of $W^{-1}RW$ in the standard weight basis and return to the original entries with coefficients integral at two.
-
-In the standard weight basis, the middle Euler rotation has matrix
-
-$$
-\begin{pmatrix}
-x&x-1&s\\
-x-1&x&s\\
--s&-s&2x-1
-\end{pmatrix},
-\qquad x=(1+\cos\theta)/2,\qquad s=\sqrt{2x(1-x)}.
-$$
-
-Averaging the two outer angles retains monomials whose total row weight and total column weight are both zero. A surviving monomial contains an even number of factors $s$, because the row and column counts of nonzero weights are each even. If any factors $s$ occur, the resulting polynomial has a factor $2$. With no factors $s$, the two weight constraints force even exponents for both $x$ and $x-1$, while $2x-1\equiv1\pmod2$. Thus the averaged polynomial has degree at most $B$, with even coefficients at odd powers. Integrating uniform $x\in[0,1]$ cancels at least one factor $2$ from each even denominator. Returning to the original matrix entries gives a denominator exponent at two of at most $\max(0,\lfloor\log_2(B+1)\rfloor-1)$.
-
-If $r=\lfloor\log_2(B+1)\rfloor\ge2$, take $k=2^r-1$ and $a=(k-1)/2$. Take $a$ factors from each of the two charged diagonal entries and one from the zero-weight diagonal. Its Haar moment is
-
-$$
-\int_0^1x^{2a}(2x-1)\,dx=\frac{k-1}{k(k+1)}.
-$$
-
-The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear combination of the original monomial moments with coefficients integral at two, at least one of those monomials attains that exponent.
-
-Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
+[Haar moment denominators for equal-weight native gates](appendix-a-native-haar-moment-denominators.md).
 
 ### Binomial moments and the equal-weight preparation count {#ou-s3-native-padic-binomial}
 
