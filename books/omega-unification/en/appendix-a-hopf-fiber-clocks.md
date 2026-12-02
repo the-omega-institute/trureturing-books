@@ -457,6 +457,19 @@ Corresponding entries are equal or have opposite signs with magnitude $3/5$. Eac
 
 The equal-prior decision uses a majority vote with random tie breaking. Six copies give conditional error $181/3125$ on either route. Seven give $521/15625$. Extra copies may always be discarded, so seven is the minimum in this measurement class for error at most $5\%$ on both routes.
 
+<a id="ou-fiber-twin-rational-feedback"></a>
+
+**How many preparations distinguish the equal-clock routes if the observer stores just the previous bit?** `MODEL` Apply the same address $1$ to the endpoints of the [two equal-clock arcs](#ou-fiber-right-corner-two-lifts) and extract ideal pure qubits. Choose one route with equal priors and prepare copies independently conditional on that choice. Label the broken route $+$ and the direct route $-$. Their Bloch vectors are $(a,0,\pm b)$ with $a=4/5,\ b=3/5$. Calibrate projective detectors along the following rational directions. Measure the first copy along $+k$ and store its outcome $s=\pm1$. Measure the second along $(3s/5,0,4/5)$ and each of the third and fourth along $(4s/5,0,3/5)$. Overwrite $s$ after every measurement and report its final sign.
+
+`ARGUED` Let $q$ be the current probability of a wrong decision. With probe $(sd,0,e)$, the next error probability conditional on a correct preceding decision is $(1-ad-be)/2$. A wrong preceding decision increases it by $ad$. Symmetry gives the same recursion $q'=(1-ad-be)/2+adq$ on either true route. After one copy $q_1=1/5$, and after two $q_2=29/250$. On each of the last two copies a correct decision is retained with certainty, while an error persists with probability $16/25$. Thus
+
+$$
+q_4=\frac{29}{250}\left(\frac{16}{25}\right)^2
+=\frac{3712}{78125}<0.05 .
+$$
+
+Four copies also attain the minimum copy count for this error goal. The two pure states have squared overlap $16/25$. Diagonalizing the equal-prior density-matrix difference on the span of the two product states gives minimum average error $(1-\sqrt{1-(16/25)^n})/2$ for arbitrary joint measurements. For three copies it exceeds $0.05$. The bound applies to the specified pure-qubit outputs. The tilted probes require calibration in a common frame, and the experimental clock supplies the copy index. [Acín et al. on adaptive individual measurements](https://doi.org/10.1103/PhysRevA.71.032338) · [Two-state collective bound in the text](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
+
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
 Two spinors can point in the same direction on the base sphere while retaining a free fiber phase. Now suppose their base curves are already distinct. How much can a camera see if it records only some coordinates? `MODEL` Fix the instrument's fiber axis, or undo the action of a known right trigram on that axis. Write the outer semicircle at Cayley radius $R$ on the base sphere as $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$, where $c=(1-R^2)/(1+R^2)$, $s=\sqrt{1-c^2}$ and $-\pi/2\le\phi\le\pi/2$. Compare it with the equatorial trajectory $p_0$ at the same progress. Frozen classical RH sets $c=0$ at actual nontrivial zeros. Complex points away from the line serve as calibration inputs.
