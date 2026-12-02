@@ -27,6 +27,44 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## 两条霍普夫方向如何共用制备误差？ {#ou-fiber-shared-rotor-two-directions}
+
+### 共同旋子与联合盒距 {#ou-fiber-shared-rotor-box}
+
+沿用 [同钟太极路径的侧向霍普夫读出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)，取校准端点为 $1,-i$。使用同一旋子制备的两条正交报告 $H_j,H_k$。把 $j$ 探针经 Hurwitz 右因子的三循环改为 $k$，就能在同一实验室标架读取第二条方向。要求每个候选的两条报告共用一次 $\operatorname{SO}(3)$ 转角误差。两球中心是恒等与绕 $i$ 的半转，半径为 $\alpha-\nu/2$ 和 $\pi-\alpha-\nu/2$。在 $i,j,k$ 的轴向坐标中，逐坐标误差预算使用六坐标的最大绝对值。写 $s=\sin\alpha$、$c=\cos\alpha$。
+
+联合清洁盒距满足 $D_{\rm joint}/\nu\to\max(s,|c|)$。只读一个方向时转角球的投影是完整球冠，故单次清洁盒距的一次系数为 $\max(s,|c|/\sqrt2)$。当 $s<|c|/\sqrt2$，两正交报告的闭误差阈值在首阶提高 $\sqrt2$ 倍。取绕 $i$ 的两个测地线边界报告可达联合上界。反向由所读的两列恢复第三列，报告最近对趋向绕 $i$ 的 $\pm\alpha$ 两个接触旋转之一。相对扰动的 $i$ 分量至少补足角隙 $\nu$。观察两列的 $jk$ 块便得同一首阶下界。当 $s\ge|c|$，$jk$ 块的对角差给出精确有限盒距 $2s\sin(\nu/2)$。 [联合下界和对角取等](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297045597)
+
+### 共享制备的二次项 {#ou-fiber-shared-rotor-quadratic}
+
+取 $0<\alpha<\pi/4$，记 $C=\cos(\alpha/2)$、$r=\tan(\alpha/2)$、$P=r^{-1}-r$。非对角读数给出的首阶系数为 $c$，而横向旋子分量可以降低二次项。两报告的横向差为 $O(\nu)$。把非对角元的边界差完成平方，得到两个横向分量本身均为 $O(\nu)$。将其分别除以 $\nu$ 得到向量 $u,v$。令 $w=v-u$ 和 $K=r^{-1}+r$。前两坐标的盒预算限制旋转后的 $w$，其转动矩阵两行为 $(\sin(\alpha/2),-C)$、$(C,\sin(\alpha/2))$。其余非对角差包含一个绝对值。先把它写成 $|z|\le1$ 上的最大值，再用二次极小极大式对 $u$ 完全平方。得目标 $[-(1+z^2)\|w\|^2+2Kzw_1w_2]/P$。 [二次极小极大推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
+令 $\xi$ 为较小的横向绝对分量与较大的分量之比。比较符号及坐标交换，最优点有 $0<\xi<r$。比值满足唯一根方程 $r(r^2-\xi^2)(1+\xi^2)=\xi(1+r^2)(1-r^2\xi^2)$。此时
+
+$$
+D_{\rm joint}
+=2c\sin(\nu/2)
+-\frac{c^2}{4C^2P}\,
+\frac{1+r\xi}{1-r\xi}\frac{1-\xi^2/r^2}{1+\xi^2}\,\nu^2
++O(\nu^3).
+$$
+
+该根来自正有理因子的对数导数，该导数从正值严格降至负无穷。$\alpha>3\pi/4$ 时先交换两制备并左乘半转，便把公式中的 $\alpha$ 换为 $\pi-\alpha$。若 $\alpha-\pi/4=O(\nu)$，对角与非对角读数同阶限制误差，需在同一横向盒约束下同时比较两项。 [四次根](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297196180) · [两块共同限制时的过渡](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297286062)
+
+### 有限角间隙中的探针倾角 {#ou-fiber-taiji-finite-probe}
+
+若只读取一条可倾斜的几何探针，保持球冠半径 $\alpha-\nu/2,\pi-\alpha-\nu/2$。令两名义方向为 $\pm n\cos\epsilon+l\sin\epsilon$，$\epsilon=\lambda\nu/2$，$0\le\lambda\le1$。写 $F(\lambda)$ 为接触圆上的完整盒距一次系数。将最近报告的中点投向接触圆，其差向量向切平面的投影只改变 $O(\nu^2)$。反向用切向差并留出二次高度余量，构造两个球冠报告。于是 $D_3=\nu F(\lambda)+O(\nu^2)$，余项在整个闭区间一致。
+
+取 $n=(a,b,0),l=(b,-a,0)$，$a>b>0$、$a^2+b^2=1$。当 $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$ 且 $0<\alpha<\pi/2$ 时，$F$ 在 $\lambda_*=sb/(ca)$ 两侧均有线性下降下界。因此任何有限间隙的最优物理角为 $\lambda_*\nu/2+O(\nu^2)$。反之平面盒距在充分小的 $\nu$ 下的精确值为
+
+$$
+D_{\rm p}
+=\frac{2\sin(\nu/2-\epsilon)\sin(\alpha+\epsilon)}
+       {(a+b)\cos\epsilon+(a-b)\sin\epsilon}.
+$$
+
+平面最近对由第一球冠的短弧边界点与第二球冠的投影弦取得。对数导数由 $-\cot(\nu/2-\epsilon)$ 项支配，故平面最优倾角恰为零。 [有限倾角和精确平面式](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
 把各中途相位搬回制备坐标，令 $P$ 为所有允许扰动因子的有序乘积集合，$A=\{e^{i\alpha}\}$ 为初相子群。撤去已知门因子后，高度 $h$ 的完整旋子集合为 $q_hAP$。记 $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$，即单位旋子到 $A$ 的测地距离。两个候选的比较化为相对旋子到 $APP^{-1}A$ 的距离。$PP^{-1}$ 连通且含恒等元，其横向角 $\tau$ 取遍从零到 $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$ 的区间。两侧初相在同一横向角上补齐两个复坐标的相位。因此，若名义霍普夫方向的半夹角为 $\gamma$，完整旋子的清洁弦距恰为 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。各门轴与相位界的余弦为实代数数时，可在紧半代数参数域上最大化差乘积的两个横坐标平方和，先求 $\sin^2\Gamma$。 [有限边界的旋子间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)

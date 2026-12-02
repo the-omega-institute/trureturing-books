@@ -61,7 +61,7 @@ Q_0=(-1,11,18,2),\quad Q_1=(1,5,10,18),\quad
 Q_2=(-6,10,5,17),\quad Q_3=(-2,-2,-9,19).
 $$
 
-The leg numerators are $270,400,270$, both skip-one numerators are $240$, and the direct numerator is $-144$. Both turns are right and the product of the three leg overlaps equals $8/25$, the absolute direct overlap. If an actual zero catalogue selects shells or preparations, its use of the critical line retains the classical RH premise. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+The leg numerators are $270,400,270$, both skip-one numerators are $240$, and the direct numerator is $-144$. Both turns are right and the product of the three leg overlaps equals $8/25$, the absolute direct overlap. When a catalogue of actual zeros is used to select shells or preparations, the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates its nontrivial zeros.
 
 ## Which symmetries appear exactly at a right angle? {#ou-native-projective-orthogonal-jump}
 
