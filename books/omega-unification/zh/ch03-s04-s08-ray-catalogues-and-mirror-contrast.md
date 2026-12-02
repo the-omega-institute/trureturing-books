@@ -861,6 +861,20 @@ $$
 
 若 $Z$ 已知，两个绝对值不同且非零的时长足以求回 $c,v$。取 $0<s_1<s_2$，观察比值 $D(s_2)/D(s_1)=I_{s_2}(b)/I_{s_1}(b)$，其中 $b=c\sqrt v$。对 $a_i=3s_i^2$，函数 $(1-e^{-a_2z})/(1-e^{-a_1z})$ 在 $z>0$ 上严格递减，因为其对数导数为 $a_2/(e^{a_2z}-1)-a_1/(e^{a_1z}-1)<0$。积分之比是被积函数之比在 $(0,b)$ 上的正权平均，也随 $b$ 严格下降，端值分别为 $(s_2/s_1)^2$ 和 $s_2/s_1$。测得内点比值便唯一确定 $b$，继而 $\sqrt v=I_{s_1}(b)/(\pi ZD(s_1))$，$c=b/\sqrt v$。这一反演使用已标定的极限返回率。
 
+<a id="mirror-quarter-zero-clock-calibration-corners"></a>
+
+**若相干可见度也有误差，哪些素数幂读数能辨认中途发生了什么？** `MODEL` 在[三种零点钟制备](#mirror-quarter-native-zero-clock-three-returns)中依次记权重为 $w_0,w_1,w_2$，总和为一。它们对应整程相干保持、中途测量并保留纵标、中途测量后重抽纵标。扫描 $x=3t$，其中 $t$ 为每个半程的时长。读数为 $Y(x)=V\sum_iw_iP_i(x)+g(x)$，可见度 $V>0$ 固定且未知，背景 $g$ 连续可微。令 $\Delta(x)$ 为 $Y$ 的右导数减左导数。显式公式在 $x=\log m$ 给 $F'$ 的跃变 $J_m=\Lambda(m)/(Z\sqrt m)$。[完整谱中的素数幂斜率](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` 置 $C_i=Vw_i$、$L=\log2$。在 $L/2$ 只有 $F(2x)$ 产生折点。在 $\log p$（$p=2,4$）处，$F(x)$ 与 $F(2x)$ 都有折点，其跃变量分别为 $J_p$ 与 $2J_{p^2}$。由于背景的一阶导数连续，得到
+$$
+A=\frac{27\Delta(L/2)}{8J_2}=3C_0+C_1,\qquad
+B_p=\frac{27\Delta(\log p)}{8J_p}-\frac{J_{p^2}}{J_p}A
+=C_1+[1+2F(\log p)]C_2.
+$$
+两式相减给 $C_2=(B_2-B_4)/(2[F(L)-F(2L)])$。将它代回即可求 $C_1=B_2-[1+2F(L)]C_2$、$C_0=(A-C_1)/3$、$V=\sum_i C_i$、$w_i=C_i/V$。已校准的谱界给出 $0.31648<F(2L)-F(L)<0.34252$，所以该反演也适用于某个制备权重为零的情况。若 $V$ 已知，只需前两个扫描位置，$C_2=(3V-A-2B_2)/(1-4F(L))$。[配对零点余弦的区间标定](#mirror-quarter-native-zero-clock-three-returns)
+
+固定有限零点表给出光滑的余弦多项式。上述跃变使用完整谱的总体读数。有限采样若以对称差分估计折点，高度值的绝对误差 $\epsilon$ 在半宽 $h$ 上最多贡献 $4\epsilon/h$；控制其余偏差还需要给出一侧曲率界和背景导数在窗口内的变化量。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
