@@ -227,6 +227,20 @@ $$
 $$
 Substituting this quantity into the doubled-coefficient bound controls the same weighted square integral. A constant unknown phase shifts the Fourier phase and leaves these bounds valid.
 
+The pointwise density has an exact strip width. For fixed $u$, write $b=\sqrt{|C|/\lambda}$ and $g_0=|g(u)|$. If $g_0=0$, the density is constant in the angle. If $g_0>0$, its maximal symmetric open strip about the real axis has half-width
+$$
+s_*=
+\begin{cases}
+\operatorname{arcosh}((A-b)/g_0),& C<0,\\
+\operatorname{arcosh}\!\left(
+\dfrac{\sqrt{(A-g_0)^2+b^2}+\sqrt{(A+g_0)^2+b^2}}{2g_0}
+\right),& C>0 .
+\end{cases}
+$$
+For a complex cosine value $z$, the least absolute imaginary part of a preimage is $\operatorname{arcosh}((|z-1|+|z+1|)/2)$. This follows because the image of a horizontal line at height $y$ is the ellipse with foci $\pm1$ and sum of focal distances $2\cosh y$. When $C<0$, the positive timelike input satisfies $A-g_0>b$. The zero at input $+b$ is closer than the zero at $-b$. When $C>0$, the zeros at inputs $\pm ib$ have the same distance. Substitution gives the two expressions.
+
+The radicand has a holomorphic square root inside the zero-free strip, which is simply connected. Choosing its positive value on the real axis fixes the branch and makes it periodic. At the nearest zero both the input and the derivative of the cosine are nonzero because $C\ne0$ and the zero is off the real axis. The radicand thus has a simple zero, across which the square root cannot be holomorphic. For the route integral one may use any $s<\inf_u s_*(u)$, with pointwise bound $\sqrt{\lambda (A+g_0\cosh s)^2+|C|}$ in place of the earlier strip estimate. This controls the sampling error without requiring a claim about which singularities survive route integration.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
