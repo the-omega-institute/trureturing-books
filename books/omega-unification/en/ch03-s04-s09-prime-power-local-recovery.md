@@ -382,6 +382,35 @@ FLINT 3.6.0 isolates the first 22,492 positive ordinates in ordered disjoint bal
 
 For a winning point $t$ in one of the three directions, $K\ge[P_{20000}(g_n)-P_{20000}(t)]/|t-g_n|$. Within the strictly concave neighborhood the first step minimizes this secant slope. Farther out let $d=|g_n-\log n|\le h/2$ and $x=|t-\log n|$. For $\rho\le x<\delta$ the slope is bounded below by $w_n[(x/\delta)^2-d^2/(\delta^2-d^2)]/(x+d)-0.00581$. The lower bound increases in $x$ and decreases in $d$ here. Inserting $x=10^{-4}$, $d=h/2$ and $w_n>1/3$ gives more than $0.12$. For $x\ge\delta$ the full peak has vanished. The height bound and $|t-g_n|\le0.35$ give more than $0.97$ using the smallest peak weight $\log2/2$. Thus $K<T_2$ preserves the negative sign. For $K>T_2$ the error $K\max(0,h-|s-t_2|)$ raises just the right neighbor of peak 2 among all grid points, making the residual positive. At equality that neighbor and the original peak tie. [Three adjacent differences in the finite spectrum](https://github.com/the-omega-institute/trureturing-experiments/blob/c63b23bc134dd5e5d56ac6a02619e760910e1f9e/experiments/ch39-omega-research/replay/ch39-prime-peak-shared-grid.c)
 
+<a id="prime-local-independent-phase-clock"></a>
+
+**Can the three marginal rounding laws tell whether a scan used one phase or three?** `MODEL / ARGUED` Compare the common-phase scan above with one that independently redraws a uniform grid phase at each of labels $2,3,4$. In both instruments each peak's displacement from its effective center $\log n+x_n$ is uniform on an interval of width $h$. Under independent phases the true-gain residual satisfies
+
+$$
+R/A=b_H+hT,\qquad b_H=x_4+(\alpha-1)x_2-\alpha x_3,\qquad
+T=(\alpha-1)U_2-\alpha U_3+U_4,
+$$
+
+where the $U_n$ are independent uniform variables on $[-1/2,1/2]$. Its distribution is continuous. At full spectrum $b_\infty=0$, so exactly half the residuals are negative. The common-phase scan has three possible residuals and gives a negative sign in about $51.0810816\%$ of scans.
+
+For $|t|\le\alpha-1$ the distribution function is
+
+$$
+\Pr(T<t)=\frac12+\frac{t}{\alpha}-\frac{t^3}{6\alpha(\alpha-1)}.
+$$
+
+Indeed $V=(\alpha-1)U_2+U_4$ has density $s/(\alpha-1)$ a distance $0\le s\le\alpha-1$ from its left endpoint $-\alpha/2$, by convolution of the two uniform densities. Conditional averaging over $U_3$ gives $1/2+(t-V)/\alpha$ clipped to $[0,1]$. For $0<t\le\alpha-1$ the excess above one integrates to $\int_0^t(t-s)s/[\alpha(\alpha-1)]\,ds$. Symmetry gives the negative half.
+
+`CERT` At $H=20000$ recover $b_H$ as the mean of $R/A$ in the common-phase scan. Multiply the three values $h(d_{42}-\alpha d_{32})$ in table order by their probabilities $1+\sigma_2-\sigma_4$, $\sigma_3-\sigma_2$ and $\sigma_4-\sigma_3$, and sum. The result is affine in each switch, so evaluating the endpoints of the three dyadic intervals gives $-7.363\times10^{-11}<b_H<-7.158\times10^{-11}$ with the preceding rational logarithm enclosures. Evaluating the cubic at $-b_H/h$ gives a negative-sign probability between $0.50000418$ and $0.50000431$ for independent phases. The common-phase probability exceeds $0.51081627$. Both fitted gains are positive on the specified windows, so the sign comparison also applies to the residual divided by the fitted gain. The values concern repeated scans with the stated joint sampling laws. [Joint-law derivation and numeric enclosures](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352870119) · [Finite-spectrum switch certificate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352332304)
+
+**Which sign frequencies can the same three marginal errors produce?** Keep the three uniform marginals and allow any joint distribution of their phases. Each rounding error is a translated sawtooth, so any coupling of the three errors can be implemented by a coupling of the grid phases. Write $R/A=b_H+\alpha h S$, where $S=wU_2+(1-w)U_4-U_3$ and $w=(\alpha-1)/\alpha$. At full spectrum the possible negative-sign probabilities fill $[0,1)$. At height 20,000 they fill $[t,1]$, where $t=-b_H/(\alpha h)$ satisfies $0.0000041877<t<0.0000043070$ by evaluating the original dyadic switch intervals with the rational logarithm enclosures.
+
+For any event $E$ of mass $q$, the rightmost interval of length $q$ maximizes the integral of a uniform coordinate on $[-1/2,1/2]$. Symmetry gives $|\mathbb E[U_j{\bf1}_E]|\le q(1-q)/2$, hence $|\mathbb E[S{\bf1}_E]|\le q(1-q)$. At finite height take $E=\{S\ge t\}$, of mass $1-p$. When $p<1$, the bound gives $t(1-p)\le p(1-p)$. At full spectrum $\mathbb E S=0$ rules out $p=1$.
+
+For attainability take $X$ uniform on $[0,1)$, set $U_2=U_4=X-1/2$ and $U_3=\{X+1-p\}-1/2$. Then $S=p-1$ on $X<p$ and $S=p$ otherwise. At finite height the minimum $p=t$ places mass $1-t$ exactly at zero residual. Taking all coordinates equal gives $p=1$ at finite height and $p=0$ at full spectrum. The bounds count the strictly negative sign, including when the zero residual has positive mass. [Sharp bounds over phase couplings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
+
+Even checking all three pairs for independence leaves a three-way ambiguity. Fix $0\le d<1$, let $v=1-w$, and draw independent uniform $X,Y$ on $[0,1)$. Set $(U_2,U_4,U_3)=(X-1/2,Y-1/2,\{X+Y+d\}-1/2)$. Conditioning on either input shows that each of the three pairs has the product law. Write $W=vX+wY$ and $k=\lfloor X+Y+d\rfloor$, so $S=k-d-W$. On $k=0$ one has $W<1-d$ and $S<0$ almost surely. On $k=2$ one has $W\ge X+Y-1\ge1-d$ and $S>1-d$. Subtracting the areas of these two corner triangles and using $W\overset{\rm law}=1-W$ gives $\Pr(S<0)=1/2-d+\Pr(W<d)$. For $0\le d\le\min(v,w)$ the last probability is $d^2/(2vw)$ by the triangle area. The shifts $d=vw$ and $d=1-vw$ therefore give negative-sign probabilities $(1-vw)/2\approx0.3786093$ and $(1+vw)/2\approx0.6213907$ at full spectrum. At height 20,000 each increases by at most $t/\max(v,w)<0.000007363$, since $t<1-d$ for both chosen shifts and only $k=1$ contributes new negative readings. Here $W$ has density at most $1/\max(v,w)$. The majority signs remain opposite for two instruments whose pairwise phase data agree. [Derivation for the three pairwise independent phases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **Can four prime powers test a population of unlabelled observer clocks?** `MODEL` Control the master delay $t$. Each acquisition draws a constant rate $\nu=0,1,1/2,1/3$ independently of the other acquisitions and of the spectral sample. Let $w_0$ be the fraction of stopped clocks and $w_d$ the fraction running at $1/d$. The fractions are nonnegative and sum to one. In the centered Poisson preparation of width one, set $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$, counting positive ordinates with multiplicity. With a known delay origin the instrument measures the mean $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$. Multiply a normalized cosine mean by the calibrated $Y(0)$ first. The cited frozen declaration places the real part of each nontrivial zero at $1/2$. The experiment specifies the rates and the sampling law. [Critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Explicit formula for paired zeros](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -564,56 +593,7 @@ Whether an independent instrument passes the test remains an empirical question.
 
 ## At which weights is recovery from the prime-power reading stable? {#prime-local-mangoldt-probe-stability}
 
-`ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
-
-$$
-m_\beta=\inf_{\xi\in\mathbb R}|P_\beta(\xi)|
-=\max\left(0,\frac{2\log 2}{2^\beta-2^{-\beta}}+\frac{\zeta'(\beta)}{\zeta(\beta)}\right).
-$$
-
-When $m_\beta>0$, the $L^2$ operator norm for recovering a route error from a reading error is exactly $1/m_\beta$. When $m_\beta=0$, a unit-norm perturbation can be concentrated on a band where the multiplier is arbitrarily small. Continuity gives such bands positive length.
-
-`ARGUED` In the absolutely convergent Euler product put $q=p^{-\beta}$ and $z=e^{i\xi\log p}$. The contribution of a prime is $(\log p)qz/(1-qz)$. As $z$ runs around the unit circle, this contribution traces a circle with real center $c_p=(\log p)q^2/(1-q^2)$ and radius $r_p=(\log p)q/(1-q^2)$. Rational independence of the logarithms of any finite set of primes gives dense joint phases for a common frequency. The tails converge absolutely and uniformly, so the closure of the multiplier range is the set of sums over all these circles. Write $C=\sum c_p$ and $R=\sum r_p$. The largest radius is $r_2$ because $y/\sinh(\beta y)$ decreases for $y>0$. For finitely many prescribed lengths, the vector sums fill the annulus from the largest uncancelled length to the total length. Rotating one vector sweeps the interval in the triangle inequality for two lengths, and the remaining vectors can be added successively. Passing to the limit as the tail length tends to zero gives the closed annulus about $C$ with inner and outer radii $\max(0,2r_2-R),R$. Since $0<C<R$ and $C+R=P_\beta(0)$, its distance to the origin gives the displayed formula.
-
-`ARGUED` The threshold $\beta_*$ is the unique solution of the following equation, and the inverse is bounded precisely for $\beta>\beta_*$.
-
-$$
-\sum_{p\ge3}\frac{(2^\beta+1)\log p}{p^\beta-1}=\log 2.
-$$
-
-Isolating the prime $2$ in $2r_2=P_\beta(0)$ gives this equation. For every $p\ge3$, the ratio $(2^\beta+1)/(p^\beta-1)$ decreases strictly. The weighted sum diverges as $\beta\downarrow1$ by the simple pole of $\zeta$, and tends to zero as $\beta\to\infty$ by dominated convergence. This threshold is also the supremum of the real parts of the zeros of $\zeta'$ determined by Arias de Reyna and van de Lune. [Original paper](https://arxiv.org/abs/1107.5134)
-
-`CERT` Interval evaluation of $2r_2+\zeta'(\beta)/\zeta(\beta)$ at $2.8130140202528$ and $2.8130140202530$ gives negative and positive signs respectively. Thus at $\beta=3$ the full-frequency inverse is stable. At $\beta=2$ exact identification still holds, while the full-frequency error amplification is unbounded.
-
-`ARGUED` Two weights individually below the threshold can stabilize recovery together. For the same route error $f\in L^2$, observe $\mu_a*f,\mu_b*f$ at $a=5/2$ and $b=14/5$. Their individual full-frequency floors vanish, yet for every real frequency $\xi$,
-
-$$
-|2P_b(\xi)-P_a(\xi)|>0.02629 .
-$$
-
-One prime-power coefficient gives this bound. Put $w(n)=2n^{-b}-n^{-a}$, positive for $n<2^{10/3}$ and negative above that cutoff. Write $M_s=-\zeta'(s)/\zeta(s)$. The positive coefficients end at integer $10$, so the full absolute coefficient mass is exactly
-
-$$
-S=\sum_{n\ge2}\Lambda(n)|w(n)|
-=2\sum_{n=2}^{10}\Lambda(n)w(n)-(2M_b-M_a).
-$$
-
-Separate the coefficient at $n=2$. The reverse triangle inequality bounds the modulus below by $2(\log2)w(2)-S$ for arbitrary phases on the other terms, in particular those generated by a common frequency.
-
-`CERT` Interval evaluation puts this lower bound between $0.02629742$ and $0.02629744$. Cauchy–Schwarz and Plancherel then give
-
-$$
-\|f\|_2 \le \frac{\sqrt5}{0.02629}
-\left(\|\mu_a*f\|_2^2+\|\mu_b*f\|_2^2\right)^{1/2}.
-$$
-
-These two separately calibrated readings with the original weights jointly control the error on the same route. The coefficient comes from one explicit linear combination and leaves room for a smaller optimal joint constant.
-
-`ARGUED` Can an instrument restricted to a different tuning range also select stable observations? For any $1<a<b$, finitely many weights in $I=[a,b]$ suffice for a strictly positive full-frequency floor of the joint readings. This includes intervals lying entirely below $\beta_*$. The existence argument does not specify the number of weights in advance.
-
-Choose a phase $z_p$ of modulus $|z_p|=1$ for each prime and extend completely multiplicatively to $z_n$. Put $F_z(s)=\sum_{n\ge2}\Lambda(n)z_n n^{-s}$. The series converges absolutely and uniformly on every compact subset of $\Re s>1$, and is holomorphic there. The space of phase choices is compact. The function $z\mapsto\max_{\beta\in I}|F_z(\beta)|$ on this space is continuous because the finite sums are continuous and their tails are uniform over phases. Its value cannot vanish. Analytic uniqueness would then give $F_z\equiv0$, whereas $2^\sigma F_z(\sigma)\to(\log 2)z_2\ne0$ along the real axis as $\sigma\to\infty$. Thus the minimum $A_I$ of this maximum over phase choices is strictly positive.
-
-Put $B_I=\sum_{n\ge2}\Lambda(n)(\log n)n^{-a}<\infty$. Choose a finite grid in $I$ so that every weight has a grid point at distance less than $A_I/(2B_I)$. The derivative has modulus at most $B_I$, so for each phase choice at least one grid multiplier has modulus at least $A_I/2$. Taking the physical frequency phases $z_p=e^{i\xi\log p}$ gives the uniform bound for all frequencies. The preceding pair of rational weights also provides a reproducible numerical floor.
+[Calibration weights and stability of inversion](ch03-s04-s09-s01-prime-jump-calibration.md#jump-calibrated-mangoldt-probe-stability)
 
 ## Complete delay curves, short intervals and finite samples {#prime-local-what-delay-data-identify}
 

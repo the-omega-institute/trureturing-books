@@ -369,6 +369,26 @@ $$
 
    十九站乘积群破缺为对角群后，得到十八套有质量的 $(8,1,0)\oplus(1,3,0)\oplus(1,1,0)$。破缺规范场及被吃掉的实伴随标量给出每层投影修正 $(0,-7,-21/2)$。可重整化的两站联络还包含物理标量。正动能在站点基底下只产生非正的非对角质量矩阵元，而壳算符有 $(L_\Gamma^2(L_\Gamma-15I)^2)_{02}=228$。这类作用量因此须用自身的阈值做匹配。即使在一条边上，色联络也允许两项独立的四次不变量，门户阈值取决于径向质量矩阵的逆。精确带荷壳所对应的母作用量及其耦合真空稳定窗口仍待确定。 [#3595](https://github.com/the-omega-institute/trureturing-books/issues/3595#issuecomment-7255037304)
 
+   取有限个具有正则协变动能的四维复标量，质量严格为正且与未破缺规范群作用对易，弱同位旋为整数。记 $d_j=2j+1$、$C_j=j(j+1)$。在参考尺度 $Q>0$、热时间 $u>0$，定义 $F_u(g)=\sum_R T_3(R_3)e^{-um_R^2/Q^2}\chi_{j_R}(g^2)$，求和计入重数。$T_3(R_3)$ 是色因子本身的 Dynkin 指标，取 $T_3(\mathbf 3)=1/2$。
+
+   从 $g=1$ 出发，设每步双侧作用为 $g\mapsto agb^{-1}$，并假定 $a,b$ 都是赫维茨单位四元数。它们由八个带符号的坐标单位和十六个四坐标均为 $\pm1/2$ 的单位组成。坐标单位的乘法只作带符号的坐标置换。两个半整数单位的乘积坐标在 $\tfrac12\mathbb Z$ 中，且模为一，因此仍在这个集合内。共轭也保持该集合。故任意有限门词的末态都满足 $\kappa=(\operatorname{Re}g)^2\in\{0,1/4,1\}$。 [双侧门作用](https://github.com/the-omega-institute/trureturing-books/blob/c71307ba41d6c6a7e5226d173399db4611291b01/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+   令所有质量为 $Q$、超荷为零。谱 A 取一份弱同位旋为 $4$ 的色八重态和 $648$ 个规范单态。谱 B 取三份弱同位旋为 $1$ 的色八重态和 $216$ 份无色弱三重态。两谱各有 $720$ 个复分量，总色指标均为 $27$。单个弱多重态的指标为 $\sum_{m=-j}^j m^2=d_jC_j/3$，两谱的总弱指标分别为 $8\cdot60=(3\cdot8+216)\cdot2=480$。因此自由质量热迹及各群插入生成元平方的热迹都相同。若 $g$ 的本征值为 $e^{\pm i\theta}$，令 $z=e^{4i\theta}$、$x=(z+z^{-1})/2=1-8\kappa+8\kappa^2$。按权求和得 $\chi_1(g^2)=1+2x$、$\chi_4(g^2)=\chi_1(g^2)(z^{-3}+1+z^3)$。取 $T_3(\mathbf 8)=3$，得到
+
+   $$
+   e^u(F_u^{\mathrm A}-F_u^{\mathrm B})=3(1+2x)(z^{-3}+z^3-2)=6(x-1)(1+2x)^3.
+   $$
+
+   门词末态只给出 $x=1$ 或 $-1/2$，故混合迹逐词相等。将上文引用的 Luo、Wang 与 Xiao 两圈规范方程（30）推广到乘积群，$B_{32}$ 是 $\beta_{g_3}$ 中 $g_3^3g_2^2/(16\pi^2)^2$ 的系数。实标量项是插入弱 Casimir 的色生成元平方迹的两倍。复标量按实分量计使该迹加倍。因此在共同锐阈值以上，两谱对规范跑动的贡献分别为 $4\cdot3\cdot9\cdot20=2160$ 和 $4\cdot9\cdot3\cdot2=216$。
+
+   连续弱背景可提取各同位旋的色指标热权。对变量 $g$ 取 $\mathrm{SU}(2)$ 归一化哈尔测度，整数同位旋特征标 $E_r(g)=\chi_r(g)$ 满足 $\langle E_r,E_s\rangle=\delta_{rs}$。按权求和有 $\chi_k(g^2)=E_0+\sum_{m=1}^k(E_{2m}-E_{2m-1})$。与 $E_{2j}+E_{2j+1}$ 配对时，$k>j$ 的两项相消，$k<j$ 的两项均为零，$k=j$ 时恰留下 $1$。于是 [《Omega Math》§11.4](https://github.com/the-omega-institute/trureturing-books/blob/c71307ba41d6c6a7e5226d173399db4611291b01/books/omega-math/zh/ch11-pi-free-haar-integration.md#L374)
+
+   $$
+   \langle F_u,E_{2j}+E_{2j+1}\rangle=\sum_{R:j_R=j}T_3(R_3)e^{-um_R^2/Q^2}.
+   $$
+
+   乘以 $4d_jC_j$ 并对 $j$ 求和，即得 $B_{32}$ 的标量热权。要把此读数用于十九站点壳，仍须从母作用量导出产生 $F_u$ 的连续弱背景耦合与逐表示质量，并完成带荷矢量、鬼场和 Goldstone 模的匹配。
+
    **两站联络的标量匹配（PROVED / CERT / OPEN）。** 对径向系数 $\alpha_e$ 为正的独立联络范数，树级提升为 $\Delta\lambda_H=\sum_e\kappa_e^2/(4\alpha_e)$。当 $\lambda_{C2,e}>0$ 且联络的奇异值相等时，色联络的系数为 $\alpha_e=\lambda_{C1,e}+\lambda_{C2,e}/3$。取低能侧输入 $\lambda_H(M^-)=-0.05864$，实弱联络的 $Q1$ 和 $Q2$ 例子均有在每个非零场方向上严格为正的初始四次势，且标量接触算符范数低于 $2$。一圈中 Higgs 势对场分量的 Hessian 产生联络之间的范数四次项，其贝塔函数乘以 $16\pi^2$ 后的系数为 $4\kappa_e\kappa_f$。一直延伸到规范微扰护栏的完整耦合两圈稳定区间仍待确定。 [#3663](https://github.com/the-omega-institute/trureturing-books/issues/3663#issuecomment-7256995468)
 
    **相邻色链接的形状障碍（PROVED / CERT / OPEN）。** 对于在站点 $s$ 相接的两个色链接，令 $\rho_e,\rho_f$ 为该站点的端点色密度矩阵，$g_s$ 为该站点的色耦合。一圈规范贝塔函数在 $16\pi^2\beta_{V_4}$ 中生成 $(5g_s^4/2)\,\mathrm{tr}(\rho_e\rho_f)$，在固定各链接自身范数与单链接形状不变量时该项随相对色取向而变。纯标量范数扇区具有精确的四阶导数接触谱，匹配后严格为正的初始盒容许非零的联络间范数耦合且接触范数低于 $2$。将生成的形状耦合跑动至规范护栏仍待确定。 [#3882](https://github.com/the-omega-institute/trureturing-books/issues/3882#issuecomment-7340274440)

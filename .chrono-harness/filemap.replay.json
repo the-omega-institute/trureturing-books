@@ -17,6 +17,13 @@
     {"path": "books/omega-unification/replay/waist-invisible-face.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/omega-unification/replay/waist-tagged-spin-tomography.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/assets/jung-five-shore-weights.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "books/quantum-geometry/assets/jung-five-shore-weights.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]}
+    {"path": "books/quantum-geometry/assets/jung-five-shore-weights.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/omega-unification/replay/fixed-wall-axis-depth-spectrum.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/intrinsic-waist-design.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/intrinsic-waist-holonomy.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/native-endpoint-quotient-certificate.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/native-skew-collision-spaces.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/native-trace-reference-certificate.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/two-sided-connector-normal-form.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}}
   ]
 }
