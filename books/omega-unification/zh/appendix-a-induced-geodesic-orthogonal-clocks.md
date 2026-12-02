@@ -113,6 +113,37 @@ $$
 
 在三角路线某条腿内部取一个对照路线未经过的点。三角形的边分属不同大圆，而对照路线只用一个大圆，因此能选出这样一点。取光滑非负函数 $\chi$，让其支撑位于该点附近，与整条对照路线分离，并在三角路线的一段开子弧上为正。使用静态度量 $g_\lambda=-c^2(1+\lambda\chi)^2dt^2+g_B$，其中 $\lambda\ge0$。对照钟读数不变，三角钟的读数随 $\lambda$ 连续严格增加且无界，因为它经过 $\chi>0$ 的一段。恰有一个正的 $\lambda$ 使两钟到达读数相同。经过这一局部区域之前，两路的固有时速率仍不同。此处两钟沿指定路线和时程受到外导。[端点积分与静态时钟构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350196988)
 
+### 到达固有时相等需要多大的静态校准？ {#ou-induced-geodesic-lapse-calibration}
+
+`ARGUED` 固定两条路线、共同坐标时程 $0\le t\le T$ 和局部凸起 $\chi$。记三角路线与对照路线的空间速率除以 $c$ 为 $\nu_\triangle(t)$ 和 $\nu_{\rm ref}(t)$。设 $q=\sup_t\nu_\triangle(t)<1$，并令 $J=\int_0^T \chi(\Gamma_\triangle(t))\,dt>0$。单位 lapse 下，对照钟的领先量为
+
+$$
+\Delta_0=\int_0^T
+\frac{\nu_\triangle^2-\nu_{\rm ref}^2}
+{\sqrt{1-\nu_{\rm ref}^2}+\sqrt{1-\nu_\triangle^2}}\,dt.
+$$
+
+设 $\chi_\triangle=\chi\circ\Gamma_\triangle$。对三角钟固有时求导得到
+$$
+\tau_\triangle'(\lambda)=\int_0^T
+\frac{\chi_\triangle(1+\lambda\chi_\triangle)}
+{\sqrt{(1+\lambda\chi_\triangle)^2-\nu_\triangle^2}}\,dt .
+$$
+
+当 $\lambda\ge0$ 时，被积函数中的倍率介于 $1$ 和 $1/\sqrt{1-q^2}$。从零积分到两钟恰好对齐的参数 $\lambda_*$，得到
+$$
+\frac{\sqrt{1-q^2}\,\Delta_0}{J}
+\le \lambda_*\le \frac{\Delta_0}{J}.
+$$
+
+取共同线性时程 $\dot x=D/T$，固定 $x_0,T,c$，令三角路线缩小。两路角速度分别一致趋于 $s_0>1$ 和 $1$，故 $q\to0$ 且 $\Delta_0/D^2\to f(u(x_0))^2(s_0^2-1)/(2c^2T)$。若选取随路线缩放的凸起，使 $J/T\to\bar\chi>0$，那么
+$$
+\frac{\lambda_*}{D^2}\longrightarrow
+\frac{f(u(x_0))^2(s_0^2-1)}{2c^2T^2\bar\chi}.
+$$
+
+对齐所需的局部 lapse 振幅因此随共同横跨度的平方缩小，系数由两条路线的速度差和凸起的沿程暴露量决定。[有限跨度界与缩放推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
