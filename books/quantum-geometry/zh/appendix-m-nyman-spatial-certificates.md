@@ -381,6 +381,82 @@ $$
 
 两处半宽分别属于保留对数和周期尾，独立编号。整个包络现在只沿余数方向：合并平行线段后，方向恰在旧表的 $d_2,\ldots,d_{11}$ 中，$d_1$ 的系数为零。共同核使真实系数彼此相关；这里仍取其外包络，不假定它们能独立变化。
 
+**通过同一核耦合留数误差（手工推导）。** 区间包络允许各留数系数分别变化。在 $J=1$ 时，十二个系数实际共享同一个未知函数，因此可以在不改中点的前提下耦合误差。令
+
+$$
+\begin{aligned}
+B^-&=\mathcal L_NH_{12,L}^-,&
+B^+&=\mathcal U_NH_{12,L}^+,\\
+B^0&=\frac{B^-+B^+}{2},&
+D&=\frac{B^+-B^-}{2},\\
+V(x)&=\sum_{r=0}^{11}v_{1+r}x^r,&
+q&=\int_0^1V(x)\frac{K(x)}{P_{12}(x)}\,dx,\\
+\widehat q^{\mathrm{Lap}}&=\int_0^1V(x)B^0(x)\,dx.
+\end{aligned}
+$$
+
+多项式 $D$ 非负。将 $[0,1]$ 按有理端点分为区间 $I_1,\ldots,I_m$，记此分割为 $\mathcal P$；选定正有理分配量 $t_i$，使 $\sum_i t_i=1$，并定义
+
+$$
+\begin{aligned}
+\alpha_i&=\int_{I_i}D(x)\,dx,&
+C_i&=\alpha_i\int_{I_i}D(x)V(x)V(x)^{\top}\,dx,\\
+C_{\mathcal P}&=\sum_{i=1}^m\frac{C_i}{t_i},&
+e&=q-\widehat q^{\mathrm{Lap}},\\
+ee^{\top}&\preceq C_{\mathcal P}.
+\end{aligned}
+$$
+
+为证矩阵不等式，写 $K/P_{12}-B^0=D\xi$，其中 $|\xi|\le1$，在 $D=0$ 处取 $\xi=0$，再令 $e_i=\int_{I_i}VD\xi$。对任意实向量 $y$，加权柯西不等式给出
+
+$$
+\begin{aligned}
+(y^{\top}e_i)^2&\le\alpha_i\int_{I_i}D(x)(y^{\top}V(x))^2\,dx
+                     =y^{\top}C_iy,\\
+(y^{\top}e)^2&\le\sum_i\frac{(y^{\top}e_i)^2}{t_i}
+                     \le y^{\top}C_{\mathcal P}y.
+\end{aligned}
+$$
+
+因此，同一个共享误差在所有方向上同时受控。各 $C_i$ 及 $C_{\mathcal P}$ 都是有理半正定矩阵；积分只是多项式矩。某段的误差宽度为零也不影响结论。对任意有理半正定矩阵 $W$ 取迹，即得 $e^{\top}We\le\operatorname{tr}(WC_{\mathcal P})$。特别地，
+
+$$
+\mathcal H_M:=\operatorname{tr}(\mathsf J_MC_{\mathcal P}),\qquad
+ e^{\top}\mathsf J_Me\le\mathcal H_M.
+$$
+
+预先备好 $C_{\mathcal P}$ 的六个不同矩阵元后，每次更新 Gram 矩阵只需计算一个矩阵迹。这个备选预算是上界，不是共享误差集合上的精确最大值。单段积分或任意分配量未必优于区间证书；应保留两项已证上界中的较小者。
+
+取 $N=L=0$，并使用 [@ex-appm-nyman-spatial-four-generators] 中列出的实际 $\mathsf J_4$，便有一个具体比较。此时
+
+$$
+D(x)=\frac{12-2x-x^2-\cdots-x^{11}}{48}.
+$$
+
+将积分分为四段。直接积分多项式可得，以下有理平方根上界满足 $\operatorname{tr}(\mathsf J_4C_i)<s_i^2$：
+
+| $i$ | $I_i$ | $s_i$ |
+| --- | --- | --- |
+| $1$ | $[0,1/4]$ | $90/1000$ |
+| $2$ | $[1/4,1/2]$ | $107/1000$ |
+| $3$ | $[1/2,3/4]$ | $157/1000$ |
+| $4$ | $[3/4,1]$ | $187/1000$ |
+
+固定 $t_i=s_i/(\sum_j s_j)$，即 $(t_1,t_2,t_3,t_4)=(90,107,157,187)/541$。区间证书与共享核证书于是满足
+
+$$
+\begin{aligned}
+\mathcal H_4
+ &<\left(\frac{541}{1000}\right)^2
+   =\frac{292681}{1000000}<\frac3{10}\\
+ &<\frac{3365097145805036581}{10805126043814502400}
+   =\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+区间最大值在由 $n=(1,3,-3)$ 暴露的顶点达到。两个预算使用完全相同的 $\widehat q^{\mathrm{Lap}}$ 和 Gram 逆矩阵。共享核迹本身约为 $0.29061547$，四舍五入到八位小数。单段积分的迹超过 $2/5$，而分配 $t_i=1/4$ 所得值也大于 $\mathcal E_4^{\mathrm{Lap}}$：改进依赖保留分段内的相关性并选择分配量。这些数值都不是真实锚误差。
+
+
 **少一个法平面，只需三十一次能量比较。** 在旧排列中删去 $d_1^\perp$。其余平面在该平面上的截线只有七条不同直线：法向量的后二坐标分别沿 $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$。七条中心直线分出 $14$ 个区域；逐平面添加时的新区域数等于限制排列的区域数，故删去后剩 $76-14=62$ 个区域，成 $31$ 对相反区域。也可直接计数：新排列有 $18$ 条交轴，其中 $9,6,3$ 条分别属于 $2,3,4$ 个平面，故区域数为 $2+2[9+2\cdot6+3\cdot3]=62$。用下节同一法向量构造、只保留 $d_2,\ldots,d_{11}$，即得到至多 $31$ 个能量值；系数为零时仍然适用。旧的 $38$ 项表也仍有效，只会保留额外候选。
 
 ## M.6.2 用法平面枚举全部顶点
@@ -562,6 +638,25 @@ $$
 $$
 
 固定任意正有理容差 $\eta$，增大 $N,L$ 直到右端严格小于 $\eta^2$，就得到 $M_0=4$ 的正余量；随后固定该锚点，原有 Gram 截断预算保证有限停止。这里锚点精度可在固定胞元截断下收敛；它与中心化方案相比改变了中点和误差集合，不能沿用旧的求解能量，也不把包络能量当作实际误差。
+
+对 $J=1$ 的共享核备选界，还须固定有理分割与正分配量。因 $C_{\mathcal P}\succeq0$ 固定，逆序关系使 $\mathcal H_M$ 单调不增，并收敛到 $\operatorname{tr}(A^{-1}C_{\mathcal P})$。定义
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{shared}}
+ &:=\min\{\mathcal E_M^{\mathrm{Lap}},\mathcal H_M\},&
+\mathcal S_M^{\mathrm{shared}}
+ &:=\mathcal E_M^{\mathrm{shared}}+\vartheta_M\mathcal F_M,\\
+\mathcal E_M^{\mathrm{shared}}
+ &\downarrow\min\{\mathcal E_\infty^{\mathrm{Lap}},
+                    \operatorname{tr}(A^{-1}C_{\mathcal P})\},&
+\mathcal S_M^{\mathrm{shared}}
+ &\downarrow\mathcal E_\infty^{\mathrm{shared}}.
+\end{aligned}
+$$
+
+其中 $\mathcal E_\infty^{\mathrm{shared}}$ 表示上一行的最小值。两项能量界控制同一个真实锚误差，因此能量分拆与有限停止论证可直接将 $\mathcal E_M^{\mathrm{sp}}$ 换为 $\mathcal E_M^{\mathrm{shared}}$；在 Gram 截断公式中使用 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$ 即可。极限值是已证上界，未必等于真实能量或共享误差集合上的精确最大值。最小值不超过 $\mathcal E_M^{\mathrm{Lap}}$，故原有精度保证仍然成立。改动 $N,L$ 会改变中点，须重算 $\mathcal F_M$；改动分割或分配量后，也须先固定新数据才能使用单调性。
+
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="同一 Gram 矩阵下的尾部包络（手工推导）"}
 取 $J=2$、$m_1=49/72$、$h_1=1/72$。正项对数级数给出 $2/3\le\log2\le25/36$，所以这些参数合法。此时只有三个尾部坐标线段和一条对数线段非零，恰有 $14$ 个几何顶点、$7$ 对相反顶点。实际矩阵及最大值为

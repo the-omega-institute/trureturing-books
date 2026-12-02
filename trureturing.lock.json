@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e1c12e772422a580c82f3d526230fcf6e55837b4",
-  "pinned_at": "2026-12-02T11:03:30Z",
+  "commit": "4a89c38cefeb7322bf477acd44664ceb7253bf78",
+  "pinned_at": "2026-12-02T12:32:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1478,6 +1478,32 @@
       "statement_id": "sha256:498e40b9c0a33cea37b70b5e72079f9382ef4b4bf8b31e050212213005dc1886",
       "line": 357,
       "signature": "theorem shifted_xi_interior_energy_first_order (a : ℝ≥0) : Tendsto (fun ε : ℝ => ε⁻¹ * (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) ((t : ℂ) + ε * I)‖ ^ 2 ∂cauchyMeasure 0 a)) (𝓝[>] 0) (𝓝 (4 * Real.pi * ∑' n : ℕ, (actualData.multiplicity n : ℝ) * (1 - b (actualData.multiplicity n)) * cauchyPDFReal 0 a (actualData.gamma n).re))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.anchored_samples_identify": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.anchored_samples_identify",
+      "kind": "theorem",
+      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "line": 230,
+      "signature": "theorem anchored_samples_identify {M : ℕ} (hM : 0 < M) {w v : Fin M → ℝ} {S : Finset ℝ} (hS : ↑S ⊆ Ioc (0 : ℝ) 1) (hcard : S.card = M - 1) (h0 : multiplicityCoefficient (finiteMultiplicityWeights w) 0 = multiplicityCoefficient (finiteMultiplicityWeights v) 0) (heq : ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k) : w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.fewer_samples_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "line": 308,
+      "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

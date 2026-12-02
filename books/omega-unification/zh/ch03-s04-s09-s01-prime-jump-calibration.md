@@ -4,7 +4,7 @@
 
 ## C.9.7.1 从局部二阶差分恢复素数幂 {#jump-local-prime-power-recovery}
 
-[从积分读数局部恢复素数幂跳跃](ch03-s04-s09-prime-power-local-recovery.md)。
+[从积分读数局部恢复素数幂跳跃](ch03-s04-s09-prime-power-local-recovery.md)。[二进短窗的素数绝对余项](ch03-s04-s09-prime-power-local-recovery.md#jump-dyadic-prime-remainder)。
 
 ### 交换两个原生直角回路的顺序，会在哪里读到素数幂？ {#ou-native-order-prime-scan}
 

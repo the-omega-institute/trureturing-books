@@ -4,7 +4,7 @@ The [bound for the smoothed prime remainder](ch03-s04-s09-zero-readouts-and-prim
 
 ## C.9.7.1 Recovering prime powers from local second differences {#jump-local-prime-power-recovery}
 
-[Local recovery of prime-power jumps from integrated readings](ch03-s04-s09-prime-power-local-recovery.md).
+[Local recovery of prime-power jumps from integrated readings](ch03-s04-s09-prime-power-local-recovery.md). [Absolute prime discrepancies in dyadic windows](ch03-s04-s09-prime-power-local-recovery.md#jump-dyadic-prime-remainder).
 
 ### Where do prime powers appear when two native loops exchange order? {#ou-native-order-prime-scan}
 
