@@ -433,6 +433,29 @@ $$
 
 取 $a=3/4$，两块核在最大单面偏差 $7/8$ 处同时闭隙。令有理数 $0<t<1/\sqrt7$ 趋于 $1/\sqrt7$，并取 $a=(1-t^2)/(1+t^2)$、$b=2t/(1+t^2)$，则最大偏差始终严格小于 $7/8$，而 $4a-3$ 趋于零。每个周期盒都含零动量，故整个开域上没有统一的正谱隙下界。相互作用理论仍须由主联络动力学给出适用的有隙场域，并在其上构造局域、规范等变的外尔测度。 [第十五章第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
 
+在固定格距的闭合五步 Wilson 核中，取 $m=139/40$、$a=21/160$ 和 $b=(157+22\mathbf i+5\mathbf j+\mathbf k)/160$。在四元数恒等式 $w\bar u w=2(u\cdot w)w-(w\cdot w)u$ 中取 $u=1$、$w=160b$，再除以 $160^2$，得 $b^2=2\operatorname{Re}(b)b-r^2$，其中 $r^2=25159/25600=1-a^2$。代入 $\bar b=2\operatorname{Re}(b)-b$，可知下式中 $b$ 的复矩阵 $Q$ 满足 $QQ^*=Q^*Q=r^2I_2$。
+
+$$
+Q=\frac1{160}\begin{pmatrix}157+22i&5+i\\-5+i&157-22i\end{pmatrix},\qquad
+A_\pm=\operatorname{diag}\!\left(\begin{pmatrix}aI_2&\pm Q\\\pm Q^*&-aI_2\end{pmatrix},1\right).
+$$
+
+四色块平方为单位且迹为零，故 $A=A_+$、$B=A_-$ 各有两个负本征值，均属 $SU(5)$。四条坐标链依次取 $A,A,B,B$，闭合的第五链为单位。前四色在 $\bar{\mathbf5}$ 中给出共轭块，在 $\wedge^2\mathbf5$ 中与第五色轴作楔积给出相应色块。 [Omega Math 四元数恒等式](https://github.com/the-omega-institute/trureturing/blob/8f88f04b6a45cf4a75da7ec20b1dbd040bcfae3d/src/OmegaMath/Geometry/BargmannGram/Identities.lean#L93)
+
+沿布洛赫直线 $p=(t,-t,0,0)$，第五步的相位为一。记 $S=i\chi(\gamma_1-\gamma_2)/\ell$，其中 $\chi$ 为手征矩阵，$(\gamma_1-\gamma_2)^2=\ell^2I$ 且 $\ell>0$。在所选表示中仍以 $A,B$ 记链矩阵，厄米核为
+
+$$
+H(t)=\chi\bigl(M_0+2(1-\cos t)A\bigr)+\ell\sin t\,SA,\qquad M_0=(4-m)I-2(A+B).
+$$
+
+由 $4-m=4a$，指定四色块上的 $M_0=\operatorname{diag}(0_2,8aI_2)$。$A$ 的轻色对角块是 $aI_2$，故在从零出发的本征簇的光滑正交标架中，压缩核为 $t\ell a S+O(t^2)$。该色块的其余本征值与零保持距离。由 $S^2=I$，轻簇的谱符号从右侧趋于 $S$，从左侧趋于 $-S$，跳跃的算子范数为 $2$。
+
+反对易的两个对合 $\chi,S$ 可将完整自旋矩阵写成非对角形式，两块为 $M_0+zA$ 及其伴随，其中 $z=2(1-\cos t)+i\ell\sin t$。前一块的行列式是 $z$ 的多项式，最高次系数为 $\det A\ne0$，故充分小的 $t\ne0$ 上整纤维可逆。动量环面上实解析的布洛赫行列式因而只有 Haar 零测的零集，局部谱测度在零能没有原子。若谱符号的傅里叶系数服从指数界，绝对求和便给出连续代表。它与谱符号在每个可逆动量处都连续，因而在这些点逐点相等，与两个单侧极限矛盾。
+
+对任意固定的 $C,\mu>0$，取支撑在不同格点 $x,y$ 的单位内态 $u,v$，使谱符号矩阵元的模超过 $Ce^{-\mu d(x,y)}$ 至少 $4\epsilon$，其中 $\epsilon>0$，并留出严格余量。取平滑符号 $f_\delta(\lambda)=\max(-1,\min(1,\lambda/\delta))$，再取连续截断 $h_\delta$，令它在 $[-\delta,\delta]$ 上为一、在 $|\lambda|\ge2\delta$ 时为零，中间线性。取足够小的 $\delta$，使参考场上 $u,v$ 的两个截断期望均小于 $\epsilon$。各方向的前后跳跃由互补自旋投影分开，故 $\|H\|\le |5-m|+5<7$。在 $[-7,7]$ 上用多项式将两个函数分别一致逼近到误差小于 $\epsilon/4$。多项式矩阵元只用有限块链。把这些链限制在参考值周围充分小的开球内，平滑符号矩阵元和两个截断期望各改变不到 $\epsilon$。由谱定理和柯西–施瓦茨不等式，符号平滑误差至多为两个截断期望的几何平均，故符号矩阵元总误差小于 $\epsilon+\epsilon+2\epsilon$，补丁保留违界。
+
+若周期盒中实际采样的 $SU(5)$ 场律具有单键全条件 Haar 密度下界 $c>0$，且下界对盒长、链和外部场一致，则由逐键条件期望可知，含 $k$ 条链、每个开球 Haar 体积至少为 $b_0>0$ 的补丁，在任意外部场条件下的成功率至少为 $q=(cb_0)^k$。取 $N$ 个不相交的平移补丁，全失败概率至多为 $(1-q)^N$，随盒增大趋于零。平凡场可逆，因而有限盒的链变量行列式是非恒零的实解析函数，所采样的核几乎处处可逆。正谱投影和重叠算子的非对角块换算常数后也有同一障碍。第二问仍须控制场律平均的局域性，或由动力学导出排除这类补丁的场域，并构造局域、规范等变的外尔测度及控制连续极限。 [平凡场的谱隙计算](appendix-a.md#sec-ou-appa-positive-wilson-window) · [第十五章第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
+
 取质量 $-1$ 的一份标准 Wilson 参考块，规范群为 $G=S(U(3)\times U(2))$，物质表示为 $W=E\oplus(\Lambda^2 E)^*$，各分量共用周期或反周期自旋边界。在各边长至少为二的矩形格上，将坐标属于 $\{0,1\}$ 的站点按二进制编号，第 $0$ 轴是最低位。只在四条链 $S=\{(2,2),(5,3),(8,0),(1,1)\}$ 上取任意非交换小场，括号内依次为起点和方向。写 $H_e=-i\log U_e$、$\rho=\max_e\|H_e\|$。当 $\rho<1/256$ 时，Wilson 核八个跳跃项的总扰动至多为 $8(e^{2\rho}-1)<1$，因此自由谱隙 $1$ 保证可用固定围道定义解析的正谱投影 $P$。
 
 设 $s_{\rm rad}$ 是从真空作径向 Kato 输运所得的单位截面，取实联络 $A=-i\langle s_{\rm rad},ds_{\rm rad}\rangle$。记 $V_\omega$ 为 $U_{xy}\mapsto e^{it\omega_x}U_{xy}e^{-it\omega_y}$ 的切向量，$\mu_\omega=\operatorname{Tr}(P\widehat\omega)$，其中 $\widehat\omega$ 是物质空间上的自伴生成元。删去 $S$ 后取一棵以 $o=0$ 为根的生成树。四条链互不共端、方向各异，所以每条删边都可用一个面的其余三边绕过。令 $\sigma_x(H)$ 为从 $x$ 到 $o$ 的树路上链对数的带符号和，$h$ 为 $H$ 在 $S$ 上的限制并在其余链上补零。定义
