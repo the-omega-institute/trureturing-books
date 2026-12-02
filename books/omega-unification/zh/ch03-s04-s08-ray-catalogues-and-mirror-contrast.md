@@ -980,6 +980,14 @@ $$
 
 反向取 $m=\lceil32\log(2K)\rceil$ 个角，在 $(0,\pi/6)$ 独立均匀采样、等权使用。对每个正 $k\le K$，均值为 $1/2$，Hoeffding 不等式使样本均值小于 $3/8$ 的概率至多为 $e^{-m/32}$。对 $K$ 个正指标求并，失败概率至多 $1/2$。选一份成功样本，各角用误差至多 $1/(48K)$ 的有理圆点替代，平均读数的改变量至多 $1/8$。因此固定有理中点数的最优量级为 $\log(K+1)$。给定有理圆点，可以用复数有理幂的实部直接验算每个 $k$ 的保证。
 
+<a id="mirror-arc-three-rational-waypoints-thirty-six"></a>
+
+**对 $1\le |k|\le36$，[固定中点的最少数量](#mirror-arc-logarithmic-rational-waypoint-bank)能否精确算出？** `ARGUED` 取三个等权有理圆点
+$$
+z_1=(35+12i)/37,\qquad z_2=(40+9i)/41,\qquad z_3=(285+68i)/293 .
+$$
+使用它们的辐角作上一实验的中点参数。平均暗端口概率为 $p_k=(3-\sum_l\operatorname{Re}z_l^{12k})/6$。以下全有理递推可复算证书：对每个 $z_l$ 置 $C_0=1,\ C_1=\operatorname{Re}z_l^{12}$，依次作 $C_{j+1}=2C_1C_j-C_{j-1}$ 至 $j+1=36$，逐列合成 $p_j$。正指标中的唯一最小值出现在 $j=16$，满足 $255/1000<p_{16}<256/1000$，故所有目标指标均超过 $1/4$。若只取两个中点，$37>6^2$ 给出某个正指标让两处读数同时低于 $1/4$。在所指定的加权端口实验里，恰需三个设置。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
