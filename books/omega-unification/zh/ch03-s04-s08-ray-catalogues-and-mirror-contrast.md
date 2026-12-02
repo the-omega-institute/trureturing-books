@@ -343,116 +343,31 @@ $$
 
 <a id="mirror-s-arc-two-speed-curvature"></a>
 
-**同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？** `MODEL` 将[加速实验室中的等分太极回路](#mirror-s-arc-rindler-reunion)置于静态度量 $ds^2=-c^2N(y)^2dt^2+dx^2+dy^2$ 中，设正函数 $N$ 四次连续可微，中心处 $N(0)=1$。写 $g=N'(0),\ k=N''(0)$。每次实验取固定坐标弧速 $v$，静止观察者测得的局部速率为 $v/N(y)$。令 $\beta=v/c,\ \gamma=(1-\beta^2)^{-1/2}$，选取 $N>\beta$ 的圆盘。两路在同一事件重逢，外路固有时减内路固有时记作 $\Delta\tau_v$。
-
-`ARGUED` 令 $F_v(y)=\sqrt{N(y)^2-\beta^2}$，$G_v(y)=(F_v(y)+F_v(-y))/2$。上下半圆的精确钟差为 $(2R/v)\int_0^\pi [G_v(R\sin\theta)-G_v(R\sin\theta/2)]\,d\theta$。取归一化读数 $D_v(R)=8v\Delta\tau_v/(3\pi\gamma R^3)$，则
-$$
-\left|D_v(R)-\big[k-(\gamma^2-1)g^2\big]\right|
-\le \frac{5R^2}{64\gamma}\max_{|y|\le R}|F_v^{(4)}(y)|.
-$$
-二阶系数来自 $F_v''(0)=\gamma k-\beta^2\gamma^3 g^2$。对偶函数 $G_v$ 取三阶泰勒展开。对 $u\ge0$，积分余项在 $u$ 和 $u/2$ 的核之差非负，因而余项之差至多为 $\max|F_v^{(4)}|(u^4-(u/2)^4)/24$（按绝对值）。代入 $u=R\sin\theta$ 并用 $\int_0^\pi\sin^4\theta\,d\theta=3\pi/8$ 即得上界。
-
-令两次实验的 $\lambda_i=\gamma_i^2-1$ 满足 $\lambda_2>\lambda_1$，对应的小半径极限为 $d_i$。两次读数给出
-$$
-g^2=\frac{d_1-d_2}{\lambda_2-\lambda_1},\qquad
-k=\frac{\lambda_2 d_1-\lambda_1 d_2}{\lambda_2-\lambda_1}.
-$$
-实验室中心的固有加速度大小为 $c^2|g|$。取 $R^\rho{}_{\sigma\mu\nu}$ 的导数项为 $\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}$，直接计算中心处的正交标架分量 $R_{\hat0\hat y\hat0\hat y}=N''(0)/N(0)=k$。例如线性 $N$ 可以给出非零钟差而 $k=0$。在有限半径，将测量误差和上式的四阶余项一并带入两条线性公式。这一判据依赖指定的静态度量与速率协议。
+[同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
 
 <a id="mirror-s-arc-planar-tidal-clock"></a>
 
-**只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？** `MODEL` 在[双速实验](#mirror-s-arc-two-speed-curvature)中允许光滑静态钟速 $N(x,y)$ 依赖两个平面坐标，空间度量仍为欧氏度量。固定坐标速率 $0<v<c$，于中心归一化 $N(0)=1$。记 $\boldsymbol g=\nabla N(0),\ H=\nabla^2N(0)$，以及 $K=H-(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$。设等分太极弧的直径方向为单位向量 $t$，逆时针转过直角为 $n$，外弧去程朝 $n$ 弯。对于不同半径的实验，各自在对端首次相遇和最后重逢时记录外钟读数减内钟读数。定义相应极限
-$$
-B_t=\lim_{R\downarrow0}\frac{v\Delta\tau_{\rm far}}{2\gamma R^2},\qquad
-D_t=\lim_{R\downarrow0}\frac{8v\Delta\tau_{\rm loop}}{\pi\gamma R^3}.
-$$
-
-`ARGUED` 去程弧长测度之差的一阶矩为 $2R^2 n$。整圈则是外圆减去两个半径 $R/2$、圆心为 $\pm Rt/2$ 的圆，其奇数阶矩全部为零。在 $(t,n)$ 基底，二阶矩矩阵是 $\pi R^3\operatorname{diag}(1,3)/4$。对沿途积累率 $\sqrt{N^2-\beta^2}$ 展开，其中心梯度为 $\gamma\boldsymbol g$，黑塞矩阵为 $\gamma K$。于是
-$$
-B_t=\boldsymbol g\cdot n,\qquad D_t=3\operatorname{tr}K-2t^\mathsf T Kt.
-$$
-取 $t=e_1,e_2,(e_1+e_2)/\sqrt2$，依次将整圈读数记为 $D_1,D_2,D_{45}$。令 $S=(D_1+D_2)/4$，则
-$$
-\boldsymbol g=(-B_{e_2},B_{e_1}),\qquad
-K_{11}=(3S-D_1)/2,\quad K_{22}=(3S-D_2)/2,\quad K_{12}=S-D_{45}/2 .
-$$
-加回 $(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$ 就得到平面内全部三个潮汐分量 $R_{\hat0 i\hat0 j}=H_{ij}$，曲率符号约定同双速实验。若只测两个坐标轴方向，纯混合曲率 $H_{12}$ 可以改变而不影响这两个整圈极限。固定速率时，四次连续可微的 $N$ 使已归一化的中途和整圈读数分别有 $O(R)$ 和 $O(R^2)$ 的截断误差。[用钟测量引力场的更一般方案](https://doi.org/10.1103/PhysRevD.98.024032)
+[只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
 
 <a id="mirror-s-arc-two-speed-all-radii"></a>
 
-**如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？** `MODEL` 沿用[两种坐标弧速的实验](#mirror-s-arc-two-speed-curvature)。现在只须 $N(y)$ 连续、$N(0)=1$，并在 $[-R,R]$ 上满足 $N>\beta_2>\beta_1>0$。对每个 $r=R,R/2,R/4,\ldots$，分别以 $v_i=c\beta_i$ 走完外圆和等分的内侧太极回路。
-
-`ARGUED` 若每个半径在两个速率下的重逢钟差均为零，则整个 $[-R,R]$ 上都有 $N(y)=1$。取 $\Theta$ 在 $[0,2\pi]$ 均匀，令 $A_i(r)=\mathbb E\sqrt{N(r\sin\Theta)^2-\beta_i^2}$。因内圈的高度分布与半径 $r/2$ 的圆相同，钟差恰为 $(2\pi r/v_i)[A_i(r)-A_i(r/2)]$。逐次减半并用连续性得 $A_i(R)=A_i(0)=\sqrt{1-\beta_i^2}$。
-
-在外圆上记 $Y=\sqrt{N(R\sin\Theta)^2-\beta_1^2}$ 和 $f(z)=\sqrt{z^2-(\beta_2^2-\beta_1^2)}$。两个已知平均值满足 $\mathbb E f(Y)=f(\mathbb E Y)$。函数 $f$ 在所用区间严格凹，等号要求 $Y$ 几乎处处为常数。$R\sin\Theta$ 的支撑为整个高度区间，连续性遂把 $N=1$ 推广到其每一点。
-
-单一速率在全部半径上都等时，仍容许真正的潮汐曲率。固定 $\beta_1$，取非零且充分小的 $h$，令 $a=\sqrt{1-\beta_1^2}$ 以及 $N(y)=\sqrt{\beta_1^2+(a+hy)^2}$，在整个截面保持 $a+hy>0$。积累率便是 $a+hy$，对每一圆周的平均都为 $a$；然而 $N''(0)=\beta_1^2h^2>0$。第二种速率检验的正是第一种速率的这些相同读数所未决定的空间变化。
+[如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
 
 <a id="mirror-s-arc-finite-radii-rms"></a>
 
-**只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？** `MODEL` 在[双速逐级缩弧](#mirror-s-arc-two-speed-all-radii)的截面上，另知 $L\le N\le U$，其中 $L>\beta_2>\beta_1$，并有 $|F_i''|\le H_i$，$F_i(y)=\sqrt{N(y)^2-\beta_i^2}$。对 $r_j=R/2^j$，只测 $j=0,\ldots,m-1$。设各次真实钟差的绝对值至多为 $\eta_i$ 秒；可将仪器误差加到所观测的绝对钟差上取得这个上界。
-
-`ARGUED` 令 $\Theta$ 为均匀角，$A_i(r)=\mathbb E F_i(r\sin\Theta)$。把每次两钟的钟差换算为 $A_i(r_j)-A_i(r_{j+1})$ 后相加，尾端的线性项由对称性抵消，得到
-$$
-|A_i(R)-F_i(0)|\le e_i,\qquad
-e_i=\frac{v_i\eta_i}{2\pi R}(2^m-1)+\frac{H_i(R/2^m)^2}{4}.
-$$
-第一项说明钟面分辨率固定时，缩得更小的每一步都会放大归一化误差。第二项则随末端半径缩小而下降。
-
-写 $\delta=\beta_2^2-\beta_1^2$，$M=\sqrt{(L^2-\beta_1^2)/(L^2-\beta_2^2)}$，$\kappa=\delta/(U^2-\beta_2^2)^{3/2}$。以 $Y=F_1(R\sin\Theta)$ 和 $f(z)=\sqrt{z^2-\delta}$ 表示两个速率的联系，$f'\le M$ 且 $-f''\ge\kappa$。于是
-$$
-\mathbb E\!\left[(N(R\sin\Theta)-1)^2\right]
-\le \operatorname{Var}(Y)+e_1^2
-\le \frac{2(Me_1+e_2)}{\kappa}+e_1^2 .
-$$
-第一步用到从 $Y$ 回到 $N=\sqrt{Y^2+\beta_1^2}$ 的导数至多为一。第二步由强凹性得到 $\kappa\operatorname{Var}(Y)/2\le f(\mathbb E Y)-\mathbb E f(Y)$，再以两个平均值的误差估计右端。该式约束的是沿外圆均匀取角时的均方钟速差。如果 $\eta_i=O(\eta)$，其余尺度及正的导数上界固定，平衡两项使末端半径取到与 $\eta^{1/3}$ 同阶的二分尺度，可给出 $O(\eta^{1/3})$ 的均方根误差上界。
+[只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
 
 <a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
 
-**在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？** `ARGUED` 只记录[两路重逢钟差](#mirror-s-arc-two-speed-all-radii)时，可以构造一个光滑非恒定的 $N$ 通过所有这些测试。令 $M_s d=\mathbb E d(s\sin\Theta)$，其中 $\Theta$ 为均匀角。把每个测试半径 $r$ 和 $r/2$ 合并去重，按 $s_1>\cdots>s_m>0$ 排列，另设 $s_{m+1}=0$。
-
-先造光滑非负偶函数 $d$，在中心附近为零，同时让所有 $M_{s_i}d=1$。取偶函数 $\chi$，在中心的一个小邻域内为零、稍远处为一，$0\le\chi\le1$。在每层 $s_{j+1}<|y|<s_j$ 内各放一个非零的非负光滑偶凸起 $u_j$，其支撑紧含于该层。矩阵 $M_{s_i}u_j$ 为上三角且对角元为正。缩小 $\chi$ 的过渡邻域时，所有 $M_{s_i}\chi^2\to1$，故用这个矩阵求得的校正系数 $\alpha_j\to0$。取 $d=\chi^2+\sum_j\alpha_j u_j$。校正只发生在 $\chi=1$ 的区域，系数足够小时 $d$ 在校正处仍为正，且 $\sqrt d$ 光滑。
-
-令 $a=\sqrt{1-\beta_1^2}$，$f(z)=\sqrt{z^2-(\beta_2^2-\beta_1^2)}$，并定义 $q(t)=f(a)-[f(a+t)+f(a-t)]/2$。严格凹性与解析性使 $q(t)=t^2 h(t^2)$，其中 $h(0)>0$ 且 $h$ 在零附近解析。因此 $q$ 在非负小区间有逆，$q^{-1}(z)$ 在该处是 $\sqrt z$ 乘以一个光滑函数。对足够小的 $\lambda>0$ 取
-$$
-H(y)=\operatorname{sgn}(y)q^{-1}(\lambda d(y)),\qquad
-N(y)=\sqrt{\beta_1^2+(a+H(y))^2}.
-$$
-$H$ 在中心邻域为零，是光滑奇函数，$N(0)=1$，且可使 $N>\beta_2$。第一种速率下，所有给定圆的平均积累率都是 $a$。第二种速率的偶部为 $f(a)-\lambda d(y)$，故这些圆的平均值都为 $f(a)-\lambda$。每一个测试只读取两个平均值之差，所以两种速率的全部钟差都为零。第二种速率的绝对平均值却比中心标定值少 $\lambda$，这指出了本例中会显露空间变化的另一项读数。
+[在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
 
 <a id="mirror-s-arc-absolute-ring-lapse"></a>
 
-**如果保留两个绝对钟面读数，是否还需要一系列半径？** `MODEL` 在[两种坐标弧速的截面](#mirror-s-arc-two-speed-curvature)上，用半径 $R$ 的同一个外圆，分别以 $0<\beta_1<\beta_2$ 对应的速率 $v_i=c\beta_i$ 走一圈，保存各自的固有时 $\tau_i$。假设静态钟速 $N(y)$ 连续，并在截面上满足 $\beta_2<L\le N\le U$，其中 $L<U$。置 $A_i=v_i\tau_i/(2\pi R)$，这是 $F_i(y)=\sqrt{N(y)^2-\beta_i^2}$ 沿圆周的平均值。
-
-`ARGUED` 令 $\delta=\beta_2^2-\beta_1^2$、$f(z)=\sqrt{z^2-\delta}$ 和 $Y=F_1(R\sin\Theta)$，其中 $\Theta$ 为均匀角。由严格凹性，
-$$
-G=f(A_1)-A_2\ge0,\qquad
-\frac{2G}{M}\le\operatorname{Var}(Y)\le\frac{2G}{\kappa},\qquad
-M=\frac{\delta}{(L^2-\beta_2^2)^{3/2}},\quad
-\kappa=\frac{\delta}{(U^2-\beta_2^2)^{3/2}} .
-$$
-这是因为 $A_1=\mathbb E Y$、$A_2=\mathbb E f(Y)$，且 $\kappa\le-f''\le M$；在平均值处用泰勒公式并取期望即得。一个半径上 $G=0$ 就能断定整个高度区间的 $N$ 恒定，因为圆周所扫过的高度以整个区间为支撑。若 $G>0$，两次绝对计时给出的数值还界定了一种速率下沿圆周所见的钟速方差。
-
-对有误差的读数，将 $A_i$ 的各自区间 $[a_i,b_i]$ 先与该速率的物理范围相交。若相交后均非空，则真实的 $G$ 在 $[f(a_1)-b_2,f(b_1)-a_2]$ 与 $[0,\infty)$ 的交集中。下端点为正时，即使考虑读数误差也能排除均匀钟场。[有限组相对钟差的反例](#mirror-s-arc-finite-radii-hidden-lapse)
+[如果保留两个绝对钟面读数，是否还需要一系列半径？](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
 
 <a id="mirror-s-arc-null-speed"></a>
 
-**能否在一个固定半径上找出让两路恰好等时的速度？** `MODEL` 采用[对单一速率隐藏曲率的截面](#mirror-s-arc-two-speed-all-radii)，$N(y)^2=\beta_*^2+(a+hy)^2$，其中 $0<\beta_*<1$，$a=\sqrt{1-\beta_*^2}$，$h\ne0$。选定满足 $a+hy>0$ 的导轨半径 $R$，并让实验速率 $\beta c$ 保持类时。
-
-`ARGUED` 积累率和二阶导数为
-$$
-F_\beta(y)=\sqrt{(a+hy)^2+\beta_*^2-\beta^2},\qquad
-F_\beta''(y)=\frac{h^2(\beta_*^2-\beta^2)}{F_\beta(y)^3}.
-$$
-因此，$\beta<\beta_*$ 时 $F_\beta$ 严格凸，其偶部在正半轴严格递增；$\beta>\beta_*$ 时结论反向。整圈读数只比较偶部在 $R\sin\theta$ 和 $R\sin\theta/2$ 的值，故对每一个 允许的半径，外钟减内钟的符号都是 $\operatorname{sgn}(\beta_*^2-\beta^2)$。在 $\beta=\beta_*$ 时，$F_\beta(y)=a+hy$，两条完整路线等时，而首次相遇时外钟领先的有符号量满足 $v_*\Delta\tau_{\rm far}=2hR^2$。在该参数族内，连续调速找到零钟差便给出 $\beta_*$，中途读数给出带符号的 $h$，从而测出中心潮汐分量 $N''(0)=\beta_*^2 h^2$。
-
-有限速度扫描的灵敏度也可给出界。在截面上记 $F_{\min},F_{\max}$ 为当前速率对应的最小、最大积累率。对二阶导数界积分两次并沿圆周平均，得到
-$$
-\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\max}^3}
-\le|\Delta\tau_v|\le
-\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\min}^3}.
-$$
-在两个实测速率处钟差可靠地异号，就把 $\beta_*$ 夹在两者之间。
+[能否在一个固定半径上找出让两路恰好等时的速度？](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
 
 <a id="mirror-s-arc-rational-equatorial-budget"></a>
 
@@ -807,6 +722,26 @@ $$
 `ARGUED` 比值 $C_-/C_+=e^{i\Delta}$ 消去共同因子，确定向量转角模 $2\pi$。变换 $(\Delta,A)\mapsto(\Delta+2\pi,-A)$ 保留上述所有读数，故即使三种制备都可用，仍有两个可能的旋子符号。加入一次对照，使两臂自旋演化相同，并实际保持同一装置因子 $A$；该次读数为 $C_0=A$。这时 $C_-/C_0=e^{i\Delta/2}$ 将转角确定到模 $4\pi$，可区分门字的 $+1$ 与 $-1$ 终点。
 
 若每个极化读数的复平面绝对误差至多 $\epsilon<\eta$，从 $C_-/C_+$ 估出的转角在模 $2\pi$ 圆上的误差至多 $2\arcsin(\epsilon/\eta)$。因为从原点到半径 $\epsilon$、中心模长 $\eta$ 的误差圆画切线，其张角的一半正是 $\arcsin(\epsilon/\eta)$；两读数沿相反切线偏移时取等。若对照读数有独立误差 $\epsilon_0<\eta$，由 $C_-/C_0$ 恢复的转角在模 $4\pi$ 圆上的误差至多 $2[\arcsin(\epsilon/\eta)+\arcsin(\epsilon_0/\eta)]$。若此界小于 $\pi$，在两个相距 $2\pi$ 的候选提升中可保证选出正确的一个。两次扫描间的相位漂移须计入这些误差，或另行测定。
+
+**各次扫描允许有不同相位漂移时，两个候选转角何时还能区分？** 在上述模型中，设共同对比因子的模长至少为 $\eta$。两次极化扫描各允许至多 $b$ 弧度的相位漂移和模长至多 $\epsilon$ 的复加性误差。对照扫描的对应界为 $b_0,\epsilon_0$。各次漂移可在界内分别变化。记
+$$
+r=\min\{\pi,\,2b+2\arcsin\min(1,\epsilon/\eta)\},\qquad
+r_0=\min\{\pi,\,2b_0+2\arcsin\min(1,\epsilon_0/\eta)\}.
+$$
+`ARGUED` 令 $D\in[0,2\pi]$ 为两个候选转角在模 $4\pi$ 圆上的距离，$\delta=D/2$。同一判决对两种候选的所有允许参数均正确，当且仅当 $r<\delta<2\pi-r-r_0$。两种候选的读数能否相同，取决于它们的共同对比相位差能否落在三个闭圆弧的交集，极化弧的中心为 $\pm\delta$、半宽为 $r$，对照弧的中心为零、半宽为 $r_0$。在对照弧内，两极化距离中较大者的最小值为 $\min(\delta,2\pi-\delta-r_0)$，分别在零点或对照弧边界取到。特别地，两个候选只差旋子符号时，恰在 $r+r_0<\pi$ 时可以区分，等号处存在共报。[闭圆弧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7341823643)
+
+**若相位随扫描时刻线性漂移，对照应放在哪个位置？** 仍用两次极化和一次对照，但三次扫描等间隔，每次实验的共同相位增量呈线性，每个间隔的相位变化绝对值至多为 $B$。比较向量转动相同、旋子符号相反的两个候选。用上式的 $r,r_0$ 只计加性误差，即取 $b=b_0=0$，另记 $X=2B$ 与 $p=\pi-r_0$。当 $r$ 达到相应顺序的下列阈值时，两种候选可以共报。
+$$
+m_{\mathrm{middle}}=\min\{\max(\pi-X,0),p\},\qquad
+m_{\mathrm{end}}=\max\{p-X,p/3\}.
+$$
+`ARGUED` 对照置于中间时，漂移之差 $x\in[-X,X]$ 把两个极化相位偏移移到相反方向，折合成间距参数 $\delta=\pi-|x|$（先将 $|x|$ 折到 $[0,\pi]$），故可用前述闭圆弧判据取最小值。对照放在一端时，两个极化相位差分别为 $\theta+x-\pi$ 与 $\theta+2x-\pi$。后者减去前者的两倍，模 $2\pi$ 等于 $\pi-\theta$。若这两个相位差都能落在半宽 $r$ 内，就需 $3r\ge p$，而第一项还要求 $r\ge p-X$。令 $\theta=r_0$、$x=\min(X,2p/3)$ 同时达到阈值。若对照精确且斜率无上界，居中的对照仍会共报，放在一端则可在 $\epsilon<\eta/2$ 时保证区分。[两种顺序的推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342335009)
+
+**怎样消去共同线性漂移，读出完整的有符号转角？** 把对照置于时刻 $0$，两次极化置于 $1,2$，极化符号为 $s_1,s_2=\pm1$。对比因子与漂移斜率 $\beta$ 分别贡献到系数 $C_0=A$、$C_j=Ae^{i(j\beta+s_j\Delta/2)}$，其中 $j=1,2$。于是无误差读数满足
+$$
+\frac{C_0 C_2}{C_1^2}=e^{i(s_2-2s_1)\Delta/2}.
+$$
+`ARGUED` 取同一极化两次，可读出模 $4\pi$ 的有符号转角。取相反极化时，读数只确定模 $4\pi/3$ 的转角。若斜率任意，或其每间隔绝对值至多为 $B\ge\pi/2$，两个候选能保证区分恰在 $(s_2-2s_1)(\Delta'-\Delta)/2$ 到零的圆周距离大于 $r_0+3r$ 时。消去两候选的斜率之差后，该相位须等于对照残差加第二次极化残差、再减第一次极化残差的两倍（模 $2\pi$）。三个残差可分别在半宽 $r_0,r,r$ 内取值，故合成区间恰为 $[-r_0-3r,r_0+3r]$，等号处仍可共报。[相位消元与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342924283)
 
 <a id="mirror-octant-native-endpoint-length"></a>
 

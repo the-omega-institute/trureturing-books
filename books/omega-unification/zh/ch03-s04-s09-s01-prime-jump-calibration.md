@@ -4,7 +4,7 @@
 
 ## C.9.7.1 从局部二阶差分恢复素数幂 {#jump-local-prime-power-recovery}
 
-[从积分读数局部恢复素数幂跳跃](ch03-s04-s09-prime-power-local-recovery.md)。
+[从积分读数局部恢复素数幂跳跃](ch03-s04-s09-prime-power-local-recovery.md)。[二进短窗的素数绝对余项](ch03-s04-s09-prime-power-local-recovery.md#jump-dyadic-prime-remainder)。
 
 ### 交换两个原生直角回路的顺序，会在哪里读到素数幂？ {#ou-native-order-prime-scan}
 
@@ -77,6 +77,98 @@ $$
 ## C.9.7.4 非线性时钟的曲率能否由两个素数幂读出？ {#jump-nonlinear-clock-curvature}
 
 [由两个已标记的跳跃测量钟的曲率](ch03-s04-s09-prime-power-local-recovery.md#prime-local-two-label-clock-curvature)。
+
+<a id="jump-prime-two-three-common-gain"></a>
+
+**能否用素数 $2$ 定标，再用素数 $3$ 检验共用增益？** `MODEL` 选定一次正交与两次正交的路线，分别用外部时钟独立记录全程时长 $t_1,t_2$。在圆 $S^3$ 的等长例中，共同恒速使两路等时。实际弧体的配准法线钟 $-k\log c$ 仍有尺度 $k$。在这里，待检验的量是将外部时长换成谱时延的同一个正增益 $g$。预先固定窗原点、背景和幅度，令两路分别驱动以 $y_2=\log 2+gt_1$、$y_3=\log 3+gt_2$ 为窗心的谱读出。先用素数 $2$ 的报告约束 $g$，再检验从未用于定标的素数 $3$ 报告。实验须由实际路线驱动谱相位，外部时长另行采集。如果直接把拟合的 $gt_i$ 写入相位生成器，报告便已采用待检验的增益。 [等长正交路线](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [配准法线钟](appendix-a-actual-body-transport.md#ou-normal-clock-selection)
+
+`ARGUED` 取 $h=1/10$。令 $W(u)=(1-u^2)^4$ 于 $|u|\le1$，区间外为零，取 $K_h(s)=W(s/h)/h$。对 $p=2,3$，令 $A_p=\log(p)/\sqrt p$，在峰值右侧取 $y=\log p+hu$，$0\le u\le1$。窗的联合支撑 $[\log p-h,\log p+2h]$ 位于正半轴，且其中唯一的素数幂位置是 $\log p$。因此 von Mangoldt 测度 $\mu=\sum_{n\ge2}\Lambda(n)\delta_{\log n}/\sqrt n$ 给出精确响应
+
+$$
+\frac h{A_p}(\mu*K_h)(y)=R(u),\qquad R(u)=(1-u^2)^4 .
+$$
+
+由冻结的经典 RH 定理，非平凡零点在临界线上。正轴显式公式给出 $\mu=B-\sum_\gamma m_\gamma e^{i\gamma s}$，其中 $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$，$\gamma$ 遍历带符号纵标，$m_\gamma$ 是重数。用 $\widehat K_h(\gamma)=\int_{\mathbb R}K_h(s)e^{-i\gamma s}\,ds$，截止读数为
+
+$$
+S_{p,T}(y)=\frac h{A_p}\left[(B*K_h)(y)-
+\sum_{|\gamma|\le T}m_\gamma\widehat K_h(\gamma)e^{i\gamma y}\right].
+$$
+
+该和保留截止高度内的全部零点和原公式权重，配对后为实数。报告 $r_p$ 与 $S_{p,T}$ 的差至多 $m_p$，其中 $m_p$ 是归一单位下的额外误差预算，计入谱数值、背景与报告误差。 [冻结的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正轴显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+窗的前四项边界值 $W,W',W'',W'''$ 均为零。在窗内 $W^{(4)}(u)=144-1440u^2+1680u^4$，在 $0,\sqrt{3/7},1$ 依次取 $144,-1152/7,384$。计入两端零延拓的跳跃，总变差为 $C=17376/7$。四次积分分部再作一次 Stieltjes 分部，得 $|\widehat K_h(\gamma)|\le C/(h|\gamma|)^5$。将平移后的窗作紧支撑光滑逼近，支撑仍在正半轴，且变换由上述可和的界控制，因此显式公式也适用于此 $C^3$ 窗。
+
+计重数的正纵标计数 $N_+(v)$ 在 $v\ge4096$ 满足 $N_+(v)\le v\log v$。计入两符号并分部求和，$\sum_{\gamma>T}m_\gamma\gamma^{-5}\le 5\int_T^\infty N_+(v)v^{-6}\,dv$。于是对 $T\ge4096$，
+
+$$
+|S_{p,T}(y)-R(u)|\le E_p(T),\qquad
+E_p(T)=\frac{10C}{A_p h^4 T^4}\left(\frac{\log T}{4}+\frac1{16}\right).
+$$
+
+计数界由主项至多 $v\log v/6+7/8$ 和误差至多 $\log v+10$ 得出。 [Hasanalizade、Shen 与 Wong，*Counting zeros of the Riemann zeta function*，推论 1.2](https://arxiv.org/abs/2107.06506v1)
+
+设 $t_i\in[a_i,b_i]$ 且 $a_i>0$，取总误差 $e_p=E_p(T)+m_p$。若校准带 $[r_2-e_2,r_2+e_2]$ 落在 $(0,1)$ 内，递减的反函数 $U(r)=\sqrt{1-r^{1/4}}$ 给出
+
+$$
+\begin{aligned}
+u_-&=U(r_2+e_2),& u_+&=U(r_2-e_2),\\
+g&\in[hu_-/b_1,hu_+/a_1],\\
+v_-&=u_-a_2/b_1,& v_+&=u_+b_2/a_1 .
+\end{aligned}
+$$
+
+若 $v_+\le1$，留出报告 $r_3$ 必在 $[R(v_+)-e_3,R(v_-)+e_3]$ 内。独立允许两个时长和两项加性误差遍历各自的区间时，端点均可达到，连续性给出整个区间。共用零点表或确定的谱尾可限制误差组合，此时这里给的是外包。正增益、正时长对应的右半窗为 $0<u\le1$，响应范围为 $[0,1)$。反演前先将校准带与此范围相交。交集为空即可排除模型，包括仅在 $1$ 处接触其闭包的情形。若可行响应趋近 $1$，零为偏移量不可达到的下界。窗缘 $u=1$ 可以达到。若 $v_->1$，第二路无法落在指定的半窗内。若 $v_-\le1<v_+$，把上式中的 $v_+$ 换成 $1$，对应窗缘响应 $R(1)=0$。
+
+在半窗内部，记 $q=t_2/t_1$，$u=gt_1/h$，则一阶扰动满足 $\delta R_3=R'(qu)\big[q\,\delta R_2/R'(u)+u\,\delta q\big]$，其中 $\delta R_2,\delta R_3$ 是理想响应的变化。窗顶和窗缘的斜率都为零，内点的线性估计不能延用到端点。以下数值采用精确反演的区间界。
+
+<a id="jump-prime-two-three-common-gain-replay"></a>
+
+`CERT` 取 $T=4096$，$t_1,t_2\in[0.999,1.001]$，$m_2,m_3\le0.001$，并假设校准报告为 $r_2=81/256$。截尾误差分别小于 $4\times10^{-6}$ 和 $3.1\times10^{-6}$，两窗总误差都可用 $0.001004$。由 $R(0.4994)>r_2+0.001004$ 和 $R(0.5006)<r_2-0.001004$ 夹住反演，再用 $999/1001$ 和 $1001/999$ 包住时长比。留出报告的保守外包为 $[0.31270,0.32012]$。此检验同时使用共用增益、指定的右支、固定原点与共同响应、独立时长记录、保留带符号谱系数的完整截断制备及经核验的仪器误差界。区间外的报告与这些条件的合取不相容。区间内的报告也容许两条路线具有不同增益。路线计时偏差与特定素数通道的系统偏移可给出相同的一对读数。 [零点计数原始界，推论 1.2](https://arxiv.org/abs/2107.06506v1)
+
+下面的有理数复算用 $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$，$z=(x-1)/(x+1)$。取前 $20$ 项，用几何级数控制余项。最后一项检验固定两路时长为 $1$ 但分别设 $g_1=1/20$、$g_2=3/40$ 的算例。同样的路线与时长可给出理想校准值 $81/256$，而留出值为 $2401/65536$，在整个误差预算下仍落在接受区间之外。
+
+```python
+from fractions import Fraction as Q
+
+def log_bounds(x):
+    z = (x - 1) / (x + 1)
+    lower = 2 * sum(z**(2*j + 1) / (2*j + 1) for j in range(20))
+    return lower, lower + 2*z**41 / (41*(1 - z*z))
+
+def response(u):
+    return (1 - u*u)**4
+
+h, T = Q(1, 10), 4096
+log2_lo, log2_hi = log_bounds(Q(2))
+log3_lo, _ = log_bounds(Q(3))
+assert log2_lo > h and 12*log2_hi < Q(42, 5)
+assert min(log_bounds(Q(3, 2))[0], log_bounds(Q(4, 3))[0]) > 2*h
+
+variation = 2*(144 + 384 + 2*Q(1152, 7)) + 768
+assert variation == Q(17376, 7)
+for p, lower, amplitude, limit in (
+    (2, log2_lo, Q(49, 100), Q(4, 10**6)),
+    (3, log3_lo, Q(63, 100), Q(31, 10**7)),
+):
+    assert lower**2 > p*amplitude**2
+    tail = 10*variation*(Q(42, 20) + Q(1, 16)) / (amplitude*h**4*T**4)
+    assert tail < limit
+
+r, e = Q(81, 256), Q(1004, 10**6)
+lo, hi = Q(4994, 10000), Q(5006, 10000)
+assert 0 < r - e < r + e < 1
+assert response(lo) > r + e and response(hi) < r - e
+v_min, v_max = lo*Q(999, 1001), hi*Q(1001, 999)
+assert 0 < v_min < v_max < 1
+left, right = response(v_max) - e, response(v_min) + e
+assert Q(31270, 10**5) < left <= right < Q(32012, 10**5)
+assert response(Q(1, 2)) == r and response(Q(3, 4)) == Q(2401, 65536)
+assert response(Q(3, 4)) + e < Q(31270, 10**5)
+assert response(Q(0)) == 1 and response(Q(1)) == 0
+```
+
+独立装置是否通过这项检验仍是实测问题。这里的区间来自实际素数幂的算术响应与给定误差预算，算例的校准值是预设输入。取得两路的外部时长、素数 $2$ 的校准报告和素数 $3$ 的留出报告，才有装置的检验结果。
 
 ## C.9.7.5 三个有误差的函数值怎样恢复一个跳跃高度？ {#jump-noisy-function-values}
 
@@ -286,6 +378,7 @@ $$
 **若两群钟在同一路径上的三次符号读数具有相同的联合分布，另一种读出能区分它们吗？** `MODEL` 设一次制备抽得恒定钟率 $X$。在[共享路径上的独立副本](#jump-clock-shared-orthogonal-signs)上，每份新量子比特作两次投影测量，保留两个符号的乘积 $U$。把两条布洛赫轴的点积标定为 $X$，则该乘积的条件均值为 $X$。由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点的实部均为 $1/2$。第二种装置从同一个标定原点扫描主钟延迟 $t$，独立于钟率从宽度为一的完整谱中抽取带号纵坐标 $\gamma$。抽取概率正比于该纵坐标的重数除以 $1+\gamma^2$。装置读取 $\cos(\gamma Xt)$，并按全谱标度给出未归一化均值 $G(t)=\mathbb E Y(Xt)$，其中 $Y(s)=\sum_{\gamma>0}2\cos(\gamma s)/(1+\gamma^2)$，按重数计。在两个实验中保持钟群的制备方式相同。[零点显式公式与三点读数](#jump-observer-clock-mixture)
 
 `ARGUED` 在 $[a,b]$ 上均匀放置 $n+1$ 个速率 $x_j=a+(b-a)j/n$，其中 $0<a<b\le1$ 且 $b/a<\log3/\log2$。第一群只取偶数下标，第二群只取奇数下标，各自对 $j$ 赋概率 $2^{1-n}\binom nj$。在至多 $n-1$ 个符号的实验中，每种记录的条件概率都是 $x$ 的至多 $n-1$ 次多项式，其 $n$ 阶有限差分为零，所以两群的全部符号串概率相等。[奇偶制备的矩](#jump-clock-block-transport)改在 $t_j=\log2/x_j$ 读 $G$ 的斜率跃变。每个物理延迟 $x_l t_j$ 都在 $(0,\log3)$，其中只有 $l=j$ 落在 $\log2$。链式法则给出第一群减第二群的跃高
+
 $$
 (-1)^j 2^{1-n}\binom nj\,x_j\,\frac{\log2}{\sqrt2}.
 $$
@@ -753,7 +846,7 @@ $$
 
 <a id="jump-clock-triple-shared-spectral-draw"></a>
 
-**三只仪器用同一零点和各抽一个零点，会给出怎样不同的三时刻信号？** `MODEL` 用十二格的时间表 $A=\{0,1,4,6\}$ 或 $B=\{0,1,3,7\}$，各钟与参考已在同一格边界对准，三只仪器在运行中取同一均匀观察起点及偏移 $0,1/12,4/12$。表 $A$ 中三格同时活动的概率为 $1/12$，此时三处均有同一钟差 $x$，沿格内起点均匀分布于 $[0,a]$，$a=1/240$。表 $B$ 中三格从不同时活动。给定起点和所抽纵标时，三个端口的探测独立。单端口暗计数概率为 $\sin^2(t\gamma x/2)$。令 $Z=Y(0)$，每只仪器的边际制备均按 $[(1+\gamma^2)Z]^{-1}$ 抽取带符号纵标，计入重数。设 $\ell=ta$。[累计钟差的端口制备](#jump-clock-cut-ordinate-maximal-drift)
+**三只仪器用同一零点和各抽一个零点，会给出怎样不同的三时刻信号？** `MODEL` 用十二格的时间表 $A=\{0,1,4,6\}$ 或 $B=\{0,1,3,7\}$，各钟与参考已在同一格边界对准，三只仪器在运行中取同一均匀观察起点及偏移 $0,1/12,4/12$。表 $A$ 中三格同时活动的概率为 $1/12$，此时三处均有同一钟差 $x$，沿格内起点均匀分布于 $[0,a]$，$a=1/240$。表 $B$ 中三格从不同时活动。给定起点和所抽纵标时，三个端口的探测独立。单端口暗计数概率为 $\sin^2(t\gamma x/2)$。令 $Z=Y(0)$，全谱对每个带符号纵标赋予概率权重 $[(1+\gamma^2)Z]^{-1}$，计入重数。给定制备机制，各次纵标抽取彼此独立，均服从上述全谱分布，并且独立于观察起点和探测时长。只有指定共用一次抽取的端口复用该次抽得的纵标。设 $\ell=ta$。[累计钟差的端口制备](#jump-clock-cut-ordinate-maximal-drift)
 
 `ARGUED` 三只仪器共用同一次抽取时，给定实际延迟 $s=tx$ 和三格活动，三端口同时暗计数的概率为
 $$
@@ -778,12 +871,12 @@ $$
 
 **部分副本丢失了相对时序，还能辨认十二格路径的次序吗？** `MODEL` 在两种同差时间表上，以 $0,1/12,4/12$ 的偏移读取共同观察起点的三个暗端口位 $X_i$，用相位增益 $240\pi$。每个副本与自己的参考都已在共同格边界对准并持续运行。在任一时间表中，单个通道均值为 $m=1/6$，任意两个不同通道的乘积均值为 $b=1/32$。前者是活动格比例 $1/3$ 乘以格内 $\sin^2$ 的均值 $1/2$，后者是活动格对比例 $1/12$ 乘以格内 $\sin^4$ 的均值 $3/8$。因此三个两两协方差均为 $c=b-m^2=1/288$。三端口同暗在 $A$、$B$ 上的概率分别为 $5/192,0$。[三时刻全记录的比较](#jump-clock-pair-law-triple-witness)
 
-`ARGUED` 记三阶联合累积量 $K=\mathbb E\prod_i(X_i-m)$。代入 $K=\mathbb E(X_1X_2X_3)-3bm+2m^3$ 可得 $K_A=17/864$、$K_B=-11/1728$。假设各通道独立地以概率 $r_i>0$ 保留登记时刻，否则各自重新抽独立均匀起点。随后通过独立二值读出通道，输入 $x$ 时输出均值为 $a_i+b_i x$，其中 $b_i>0$。令 $\lambda_i=r_i b_i$。有副本失配的项至少有一个独立的中心化因子，故 $K'=(\prod_i\lambda_i)K$、$c'_{ij}=\lambda_i\lambda_j c$。于是 $K'$ 的符号可以判别方向表，两种时间表的归一化值分别为
+`ARGUED` 记三阶联合累积量 $K=\mathbb E\prod_i(X_i-m)$。代入 $K=\mathbb E(X_1X_2X_3)-3bm+2m^3$ 可得 $K_A=17/864$、$K_B=-11/1728$。独立于共同观察起点，以概率 $r_i>0$ 分别抽取相互独立的伯努利保留标志。标志为一时保留该通道的登记时刻，否则重新抽取一个均匀起点，该起点独立于原观察起点、全部保留标志和其他重抽起点。给定理想端口位后，各无记忆二值读出通道独立作用，输入 $x$ 时输出均值为 $a_i+b_i x$，其中 $b_i>0$。令 $\lambda_i=r_i b_i$。有副本失配的项至少有一个独立的中心化因子，故 $K'=(\prod_i\lambda_i)K$、$c'_{ij}=\lambda_i\lambda_j c$。于是 $K'$ 的符号可以判别方向表，两种时间表的归一化值分别为
 $$
 \frac{K'}{\sqrt{c'_{12}c'_{23}c'_{31}}}
 =68\sqrt2\quad(A),\qquad -22\sqrt2\quad(B).
 $$
-共同起点或电子噪声引起的通道间相关需要另行标定。
+若各通道的失步误差或电子读出误差彼此相关，须另行标定。
 
 为直接估计符号，从三条独立同分布的完整输出记录 $J,K,L$ 取
 $$
@@ -801,107 +894,34 @@ $$
 
 <a id="jump-clock-triple-prime-fractions"></a>
 
-**三只仪器中有几只实际共用了一次零点抽取，能从素数信号反推吗？** `MODEL` 在十二格表 $A$ 的三切点实验中，三个活动格同时出现的概率是 $1/12$，此时共同钟差均匀分布于 $[0,a]$，$a=1/240$。三只仪器由同一宽度一中心谱律制备。三者共用一次抽取、只两者共用一次抽取、各自独立抽取的记录比例依次为 $r_3,r_2,r_1$，和为一。这些是抽样机制的比例，独立抽取也可能巧合地得到相同纵标。比例与起点、探测时长独立。给定起点和所抽纵标，三个平衡端口独立计数。写 $Z=Y(0)$、$M(s)=Y(s)/Z$，把暴露从 $t$ 换算为 $\ell=ta$。[共用纵标与独立纵标的端口模型](#jump-clock-triple-shared-spectral-draw)
+**三只仪器中有几只实际共用了一次零点抽取，能从素数信号反推吗？** `MODEL` 在十二格表 $A$ 的三切点实验中，三个活动格同时出现的概率是 $1/12$，此时共同钟差均匀分布于 $[0,a]$，$a=1/240$。三只仪器由同一宽度一中心谱律制备。三者共用一次抽取、只两者共用一次抽取、各自独立抽取的记录比例依次为 $r_3,r_2,r_1$，和为一。这些是抽样机制的比例，独立抽取也可能巧合地得到相同纵标。这些比例与观察起点、探测时长独立。给定制备机制，各次带符号纵标抽取彼此独立，均服从上述全谱分布，并且独立于观察起点和探测时长。只有指定共用一次抽取的端口复用该次抽得的纵标。给定起点和所抽纵标，三个平衡端口独立计数。写 $Z=Y(0)$、$M(s)=Y(s)/Z$，把暴露从 $t$ 换算为 $\ell=ta$。[共用纵标与独立纵标的端口模型](#jump-clock-triple-shared-spectral-draw)
 
 `ARGUED` 三端口同暗的概率为 $P(\ell)=(12\ell)^{-1}\int_0^\ell K(s)\,ds$，其中 $K=r_3K_3+r_2K_2+r_1K_1$。在三格均活动、实际延迟为 $s$ 时，各个条件概率为
+
 $$
 K_3=\frac{10-15M(s)+6M(2s)-M(3s)}{32},\qquad
 K_2=\frac{[3-4M(s)+M(2s)][1-M(s)]}{16},\qquad
 K_1=\left[\frac{1-M(s)}2\right]^3 .
 $$
+
 在 $K_2$ 中，共用的两只仪器给出 $\sin^4$ 均值，独立的第三只再乘 $\sin^2$ 均值，因此三种成对共用的选择产生相同系数。
 
 记 $L=\log2$，$D_3,D_2$ 分别为 $P''$ 在 $\ell=L/3,L/2$ 的右极限减左极限。显式公式给 $Y'$ 在 $L$ 处的跳跃为 $L/\sqrt2$。$K$ 连续，故 $[P'']_\ell=[K']_\ell/(12\ell)$。在第一处只有 $M(3\ell)$ 发生跳跃；在第二处 $M(2\ell)$ 跳跃，而 $3L/2$ 位于 $\log2$ 与 $\log3$ 之间。代入得到
+
 $$
 D_3=-\frac{3r_3}{128\sqrt2\,Z},\qquad
 D_2=\frac{r_3}{16\sqrt2\,Z}+\frac{[1-M(L/2)]r_2}{48\sqrt2\,Z}.
 $$
+
 完整谱在正延迟 $L/2$ 的余弦损失严格为正，于是第一个跳跃确定 $r_3$，第二个确定 $r_2$，余量给出 $r_1$。当所有记录都共用一个纵标时，两处跳跃比 $D_2/D_3=-8/3$。这是理想总体曲线的跳跃判据；有限分辨率的仪器需另行标定导数估计误差。[首个素数的谱跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
-<a id="jump-clock-prime-fractions-two-exposures"></a>
+<a id="jump-clock-prime-fractions-two-exposures"></a>[用两次定标曝光恢复比例](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-two-exposures)
 
-**如果能分别制备三种已知抽样方式，还需要在跳跃处测导数吗？** `MODEL` 对[三通道共用实验](#jump-clock-triple-prime-fractions)，用 $P_3,P_2,P_1$ 表示全部共用、恰两只共用、独立抽取三种纯制备的同暗概率曲线。混合比例在各曝光设置间固定。令 $F=P_3-P_1$，$G=P_2-P_1$，于是 $P-P_1=r_3F+r_2G$。
+<a id="jump-clock-labelled-prime-sharing"></a>[辨认共用纵标的通道](appendix-g-native-population-clock-calibration.md#jump-clock-labelled-prime-sharing)
 
-`ARGUED` 取任一内部含 $\log(2)/3,\log(2)/2$ 的正曝光区间。若其中所有 $(F(s),G(s))$ 都在一条过原点的直线上，就有 $(a,b)\ne(0,0)$ 满足 $aF+bG=0$。在第一处取二阶导数跳跃，只有 $F$ 的跳跃非零，故 $a=0$。在第二处 $G$ 的跳跃非零，故 $b=0$，矛盾。因此存在两个设置 $x,y$，满足 $\Delta=F(x)G(y)-F(y)G(x)\ne0$；由连续性，两个设置都可取有理数。此时解两条线性方程，便得到 $r_3,r_2$ 及余量 $r_1$。只取一个设置时，一个标量均值把占比三角形投影到一条直线上，内点沿某个方向作充分小的正负移动总能保持这个读数。
+<a id="jump-clock-prime-fractions-differences"></a>[由带误差的点击恢复跳幅](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-differences)
 
-实际定标时，在 $x,y$ 两处分别给出三个纯制备概率的近似值，逐项误差至多 $\delta$。用这些近似值形成 $\widetilde F,\widetilde G,\widetilde\Delta$，并选取 $|\widetilde\Delta|>0$ 的设置。混合制备的概率读数误差至多为 $\eta$。三个真实占比非负、和为一，故在真实占比上，每一行混合方程的残差至多为 $\eta+\delta$。用近似矩阵求解所得的绝对误差满足
-
-$$
-|\widehat r_3-r_3|\le(\eta+\delta)\frac{|\widetilde G(x)|+|\widetilde G(y)|}{|\widetilde\Delta|},\qquad
-|\widehat r_2-r_2|\le(\eta+\delta)\frac{|\widetilde F(x)|+|\widetilde F(y)|}{|\widetilde\Delta|}.
-$$
-
-余量的误差至多为两界之和。重复次数应按所选设置的实测分母和定标精度决定。
-
-<a id="jump-clock-labelled-prime-sharing"></a>
-
-**能否从同一条暴露曲线辨认究竟哪一对仪器共用纵标？** `MODEL` 在三只仪器的共同活动格内，让探测增益依次为 $g_1=1,g_2=2,g_3=4$。沿用均匀钟差和带符号纵标的宽度一全谱制备，五种抽取机制的比例为全部共用 $f_3$、仅第 $i,j$ 两只共用 $f_{ij}$、三次独立抽取 $f_0$，总和为一。把均匀观察起点拆成格号和独立均匀的格内位置。三格同时活动只发生在起始格号为零时，此时共同钟差由格内位置决定，在 $[0,a]$ 上均匀。抽取机制和各块的谱抽样独立于观察起点及曝光设置。设 $M=Y/Z,\ Z=Y(0)$，$L=\log2$。记 $K$ 为三格活动时三端口同暗概率，整条记录的概率仍为 $P(\ell)=(12\ell)^{-1}\int_0^\ell K(s)\,ds$。[三端口共用比例实验](#jump-clock-triple-prime-fractions)
-
-`ARGUED` 在仅 $i,j$ 两只共用时，设 $k$ 为余下的通道，则
-
-$$
-K_{ij}(s)=\frac{1-M(g_i s)-M(g_j s)+[M((g_i+g_j)s)+M(|g_i-g_j|s)]/2}{8}\,[1-M(g_k s)] .
-$$
-
-全部共用的一项为 $K_3=\mathbb E\prod_i[1-\cos(g_i\gamma s)]/8$。余弦相乘产生的 $M(7s)$ 系数为 $-1/32$，其余各项的频率倍数最多为六。在 $\ell=L/7$，只有这一项能读到第一个素数。$Y'$ 在 $L$ 处的跳跃为 $L/\sqrt2$，故 $P''$ 此处的右减左跳跃为 $-49 f_3/(384\sqrt2\,Z)$。
-
-利用这个跳跃求 $f_3$，再从整条曲线扣除已定的全部共用贡献。依次处理 $(d,ij,k)=(6,23,1),(5,13,2),(3,12,3)$，每次在 $\ell=L/d$ 读剩余曲线的二阶导数跳跃，并扣去刚确定的整项。三个跳跃依次等于
-
-$$
-\frac{d^2}{192\sqrt2\,Z}\,[1-M(g_k L/d)]\,f_{ij}.
-$$
-
-这一步取的是剩余配对中该对独有的和频 $g_i+g_j=d$，来自其他已识别项的素数幂信号已随整项扣除。在最后一步，独立通道中的 $4L/3$ 位于 $\log2$ 和 $\log3$ 之间，故也没有斜率跳跃。括号里的完整谱余弦损失在这些正延迟处都非零，遂能求出三对比例，并由总和求出 $f_0$。仪器在四个指定位置均要覆盖两侧，所取跳幅可为零。特别在 $L/3$，扣除项包括和频 $6$ 处的素数幂 $4$ 以及 $4-1=3$ 的差频。各系数中余弦损失严格为正：若 $M(u)=1$，正谱权重迫使每个纵标都满足 $\cos(\gamma u)=1$，从而 $u$ 是周期。则 $L$ 的非零斜率跳跃会在 $L+u$ 重现；上述三个 $L+u$ 都不是素数幂的对数。
-
-<a id="jump-clock-prime-fractions-differences"></a>
-
-**探测器只能给出有误差的点击频率时，怎样读出首个素数的两处跳幅？** `MODEL` 沿用[三通道共用比例](#jump-clock-triple-prime-fractions)的制备与已标定的纵轴 $P$ 和横轴 $\ell$。在十二格表 $A$ 上，$P$ 是采用完整零点谱时同一条记录中三个探测器都在暗端口计数的概率，已包含三格同时活动的概率 $1/12$。在 $x=\log(2)/3$ 或 $x=\log(2)/2$ 两侧各取宽 $2h$ 的区间，使 $x-2h>0$，区间内只有中心可能有跳跃。给定两侧的光滑度界 $|P'''|\le B$，四个设置上各次概率估计的绝对误差至多为 $\epsilon$。这些条件分别约束真实曲线、设置位置和计数误差。
-
-`ARGUED` 用四个读数估计 $D=P''(x+)-P''(x-)$，
-
-$$
-\widehat D_h=\frac{\widehat P(x+2h)-2\widehat P(x+h)+2\widehat P(x-h)-\widehat P(x-2h)}{h^2},
-\qquad |\widehat D_h-D|\le 2Bh+\frac{6\epsilon}{h^2}.
-$$
-
-右侧二阶差分除以 $h^2$ 后，是 $P''$ 对支撑在 $[x,x+2h]$ 上的三角形概率密度的平均，密度的重心为 $x+h$。左侧差分有对称的表示。两项相减时 $P(x)$ 抵消，每侧相对单侧极限的偏差至多为 $Bh$，四个测量系数的绝对值之和为 $6/h^2$。当 $B,\epsilon>0$ 且窗口容许时，取 $h=(6\epsilon/B)^{1/3}$ 使上界最小。同一制备在八个设置各重复 $n$ 次，每个设置内各记录独立、每条记录以三个探测器是否都在暗端口计数作为二值观测。以 $\epsilon=\sqrt{\log(16/\alpha)/(2n)}$ 代入，两个跳幅的界以至少 $1-\alpha$ 的概率同时成立。
-
-设两处跳幅误差上界为 $E_3,E_2$，取 $k=\sqrt2\,Z$、$m=1-M(\log(2)/2)>0$，把所得跳幅代入书中的线性方程。三个共用比例的误差依次至多为 $e_3=128kE_3/3$、$e_2=(48kE_2+3e_3)/m$ 和 $e_3+e_2$。如有已定界的截断或读出偏差，将它加到各设置的 $\epsilon$ 中。若 $m,k$ 仅有定标区间，可在 $m$ 的正下界以上按区间计算。固定的有限零点目录给出光滑曲线，目录对完整谱的误差亦须计入。两窗都取 $0<h\le 10^{-3}$ 即可避开其余可能的素数幂跳点，其中最近的是 $\log(3)/3$。[泊松谱的显式公式及连续背景](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-例如 $h\le10^{-3}$ 时可直接给出 $B$。所有 $j\ell$（$j=1,2,3$）均在 $[0.22,1.06]$。在 $[0.2,1.09]$ 的光滑段上，$|Y|<0.047$ 和显式公式给出 $|Y''|\le0.047+2\cosh(1.09/2)+(1-e^{-0.4})^{-1}<6$。以 $\log 2$ 为分界，从每个所需点沿所在光滑段至少可走 $0.1$；单侧泰勒公式给出 $|Y'|\le 2(0.047)/0.1+6(0.1)/2<1.25$。置 $U=1.25/Z$、$V=6/Z$。对三种条件概率逐项求导，利用 $0\le\mathbb E q,\mathbb E q^2\le1$，其中 $q=(1-\cos(\gamma\ell))/2$，得 $|K'|\le3U/2$、$|K''|\le3(V+U^2)/2$。在每个开半窗内对 $12\ell P=\int_0^\ell K$ 求三次导，并用 $|K-12P|\le1$，便可取
-
-$$
-B=\frac{3(V+U^2)}{24b}+\frac{3U}{8b^2}+\frac{1}{2b^3},\qquad b=0.22.
-$$
-
-<a id="jump-clock-prime-fractions-short-exposures"></a>
-
-**在首个素数跳跃以前，只用一次短曝光及其两倍时长，能区分共用方式吗？** `MODEL` 取三种[纯制备的同暗概率](#jump-clock-triple-prime-fractions) $P_3,P_2,P_1$，各共用块之间独立抽取纵标，起点分布、零点谱和端口校准固定。令 $w(s)=s\log(1/s)$。由[完整泊松谱的局部展开](#jump-clock-law-local-logarithm)，任一固定正整数 $j$ 满足 $1-M(js)\sim j w(s)/(2Z)$。
-
-`ARGUED` 在三个活动格内，对给定的实际相位延迟 $t$，令 $q=(1-\cos(\gamma t))/2$，期望对所抽纵标 $\gamma$ 取。余弦的倍角公式分别给出 $\mathbb E q,\mathbb E q^2,\mathbb E q^3$ 的首项（$w=w(t)$）为 $w/(4Z),w/(8Z),3w/(32Z)$。按共用方式分别用 $\mathbb E q^3$、$\mathbb E q^2\,\mathbb E q$ 或 $(\mathbb E q)^3$，再从 $0$ 到 $s$ 积分并除以 $12s$。因为 $\int_0^s w(t)^j\,dt\sim s w(s)^j/(j+1)$，三个读数满足
-
-$$
-P_3(s)\sim A w(s),\quad P_2(s)\sim B w(s)^2,\quad P_1(s)\sim \frac{w(s)^3}{3072Z^3},
-\qquad A=\frac1{256Z},\quad B=\frac1{1152Z^2}.
-$$
-
-取 $F=P_3-P_1$、$G=P_2-P_1$，以 $s,2s$ 为两行，列分别取 $F,G$。由于 $w(2s)/w(s)\to2$，该矩阵的行列式满足 $\Delta(s,2s)\sim2ABw(s)^3=w(s)^3/(147456Z^3)>0$。所以任何充分小的正有理 $s$ 及其两倍都能从总体均值确定三个比例。若纯制备模板准确、两个混合均值各有绝对误差至多 $\eta$，逆矩阵两行的绝对系数之和分别渐近于 $5/(2Aw(s))$ 和 $3/(2Bw(s)^2)$。它们乘以 $\eta$ 给出全部共用、恰两只共用两个比例的最坏误差上界。曝光越短，后一项对读数精度的要求上升得越快。
-
-<a id="jump-clock-prime-fractions-rational-certificate"></a>
-
-**哪两次曝光能给出数值上可验证的区分？** `CERT` 在[三台仪器的实验](#jump-clock-triple-prime-fractions)中取 $x=1/120$ 和 $y=1/30$。由于 $\ell=t/240$，仪器曝光设为 $t=2,8$。下表给出完整零谱下总体概率的区间。以 $x,y$ 为两行，以 $F=P_3-P_1$、$G=P_2-P_1$ 为两列，得到 $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$。
-
-| $\ell$ | $F(\ell)$ | $G(\ell)$ |
-|---|---|---|
-| $1/120$ | $(0.003155,0.003317)$ | $(0.0003625,0.0003857)$ |
-| $1/30$ | $(0.007627,0.008126)$ | $(0.001661,0.001871)$ |
-
-令 $h=1/10$、$D(v)=1-M(v)$。[全谱区间](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)给出 $Y(h)\in(-0.007181,-0.006647)$ 及 $Z<0.04614$。对零点表前 $10142$ 个正纵坐标累加 $2/(1+(\widehat\gamma+3\times10^{-9})^2)$，得到 $Z>0.04586$。在 $0<v\le h$ 上，显式公式给出 $|Y''(v)-1/(2v)+7/4|<1/12$。其中把 $e^{v/2}v/\sinh v$ 换为 $1+v/2$ 的误差至多为 $v^2 e^{h/2}(1/8+\cosh(h)/6)$，其余误差至多为 $Z+2(\cosh(h/2)-1)$。从 $Y$ 减去 $v\log(v)/2-7v^2/8$，对所得函数在 $0,h$ 两端作线性插值。约定零点处 $v\log(h/v)=0$，则 $D(v)$ 落在
-$$
-\frac vh+\frac1Z\left(-\frac vhY(h)+\frac v2\log(h/v)-\frac78v(h-v)\ \pm\frac{v(h-v)}{24}\right).
-$$
-
-将每个曝光区间 $[0,\ell]$ 均分成 $2048$ 段。对每一段 $[a,b]$ 和 $j=1,2,3$，由 $D$ 在 $[0,h]$ 上单调递增，$d_j=D(js)$ 介于 $ja$ 处的下界与 $jb$ 处的上界之间。记 $k=(d_1/2)^3$，分别累加 $(15d_1-6d_2+d_3)/32-k$ 和 $(4d_1-d_2)d_1/16-k$ 的区间值，再各除以 $12\cdot2048$。上下矩形和已计入积分误差。对数向外舍入到 35 位有效数字，其余端点用有理数运算，便可复算表值。纯制备的模板精确时，若每个混合概率的绝对误差至多为 $\eta>0$，则三台全共享与仅一对共享的比例误差分别小于 $1080\eta$、$5500\eta$。有限样本的不确定度须计入 $\eta$。[零点表及所给精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+<a id="jump-clock-prime-fractions-short-exposures"></a>[首次跳跃以前的短曝光](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-short-exposures)
 
 ### 由不同时长分割辨识有序钟率对 {#jump-clock-identify-ordered-pair}
 

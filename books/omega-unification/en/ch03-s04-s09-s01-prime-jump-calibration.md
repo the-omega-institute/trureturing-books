@@ -4,7 +4,7 @@ The [bound for the smoothed prime remainder](ch03-s04-s09-zero-readouts-and-prim
 
 ## C.9.7.1 Recovering prime powers from local second differences {#jump-local-prime-power-recovery}
 
-[Local recovery of prime-power jumps from integrated readings](ch03-s04-s09-prime-power-local-recovery.md).
+[Local recovery of prime-power jumps from integrated readings](ch03-s04-s09-prime-power-local-recovery.md). [Absolute prime discrepancies in dyadic windows](ch03-s04-s09-prime-power-local-recovery.md#jump-dyadic-prime-remainder).
 
 ### Where do prime powers appear when two native loops exchange order? {#ou-native-order-prime-scan}
 
@@ -77,6 +77,98 @@ For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout g
 ## C.9.7.4 Can two prime powers measure curvature of a nonlinear clock? {#jump-nonlinear-clock-curvature}
 
 [Clock curvature from two labeled jumps](ch03-s04-s09-prime-power-local-recovery.md#prime-local-two-label-clock-curvature).
+
+<a id="jump-prime-two-three-common-gain"></a>
+
+**Can we calibrate on prime $2$ and test the same gain on prime $3$?** `MODEL` Choose routes with one and two orthogonal joins and measure their total durations $t_1,t_2$ independently with an external clock. In the round $S^3$ example, equal lengths at a common constant speed give equal durations. On the actual arc body, the registered normal clock $-k\log c$ retains its scale $k$. Here the quantity under test is a common positive gain $g$ from external duration to spectral delay. Fix the window origins, backgrounds and amplitudes in advance. The two routes drive spectral readouts centered at $y_2=\log 2+gt_1$ and $y_3=\log 3+gt_2$, respectively. Use the prime $2$ report to constrain $g$, then test the held-out prime $3$ report. The route itself must drive the spectral phase while the external clock records the time separately. Programming the phase from the fitted $gt_i$ would build the gain under test into the report. [Equal-length orthogonal routes](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [Registered normal clock](appendix-a-actual-body-transport.md#ou-normal-clock-selection)
+
+`ARGUED` Set $h=1/10$. Let $W(u)=(1-u^2)^4$ for $|u|\le1$, extend it by zero, and put $K_h(s)=W(s/h)/h$. For $p=2,3$ take $A_p=\log(p)/\sqrt p$ and put the center on the right of the peak at $y=\log p+hu$, $0\le u\le1$. The union of the window supports, $[\log p-h,\log p+2h]$, lies in the positive half-line and contains exactly one prime-power location, $\log p$. The von Mangoldt measure $\mu=\sum_{n\ge2}\Lambda(n)\delta_{\log n}/\sqrt n$ therefore gives the exact response
+
+$$
+\frac h{A_p}(\mu*K_h)(y)=R(u),\qquad R(u)=(1-u^2)^4 .
+$$
+
+The frozen classical RH theorem places the nontrivial zeros on the critical line. The positive-axis explicit formula gives $\mu=B-\sum_\gamma m_\gamma e^{i\gamma s}$, with $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$, signed ordinates $\gamma$ and multiplicities $m_\gamma$. With $\widehat K_h(\gamma)=\int_{\mathbb R}K_h(s)e^{-i\gamma s}\,ds$, the cutoff readout is
+
+$$
+S_{p,T}(y)=\frac h{A_p}\left[(B*K_h)(y)-
+\sum_{|\gamma|\le T}m_\gamma\widehat K_h(\gamma)e^{i\gamma y}\right].
+$$
+
+This sum retains every zero up to the cutoff with its explicit-formula weight. Pairing makes it real. The report $r_p$ differs from $S_{p,T}$ by at most $m_p$, an additional error allowance in normalized units covering numerical spectral evaluation, background and reporting. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Positive-axis explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+The endpoint values of $W,W',W'',W'''$ all vanish. Inside the window, $W^{(4)}(u)=144-1440u^2+1680u^4$ takes the values $144,-1152/7,384$ at $0,\sqrt{3/7},1$, respectively. Including the jumps to zero at both ends gives total variation $C=17376/7$. Four integrations by parts followed by a Stieltjes integration by parts give $|\widehat K_h(\gamma)|\le C/(h|\gamma|)^5$. Smooth the translated window by compactly supported mollification within the positive half-line. The same summable majorant controls the transforms, so the explicit formula extends to this $C^3$ window.
+
+The count $N_+(v)$ of positive ordinates with multiplicity satisfies $N_+(v)\le v\log v$ for $v\ge4096$. Partial summation gives $\sum_{\gamma>T}m_\gamma\gamma^{-5}\le 5\int_T^\infty N_+(v)v^{-6}\,dv$. Accounting for both signs, for $T\ge4096$ we obtain
+
+$$
+|S_{p,T}(y)-R(u)|\le E_p(T),\qquad
+E_p(T)=\frac{10C}{A_p h^4 T^4}\left(\frac{\log T}{4}+\frac1{16}\right).
+$$
+
+The counting bound follows from a main term at most $v\log v/6+7/8$ and an error at most $\log v+10$. [Hasanalizade, Shen and Wong, *Counting zeros of the Riemann zeta function*, Corollary 1.2](https://arxiv.org/abs/2107.06506v1)
+
+Let $t_i\in[a_i,b_i]$ with $a_i>0$, and set the total error $e_p=E_p(T)+m_p$. If the calibration band $[r_2-e_2,r_2+e_2]$ lies within $(0,1)$, the decreasing inverse $U(r)=\sqrt{1-r^{1/4}}$ gives
+
+$$
+\begin{aligned}
+u_-&=U(r_2+e_2),& u_+&=U(r_2-e_2),\\
+g&\in[hu_-/b_1,hu_+/a_1],\\
+v_-&=u_-a_2/b_1,& v_+&=u_+b_2/a_1 .
+\end{aligned}
+$$
+
+If $v_+\le1$, the held-out report $r_3$ lies in $[R(v_+)-e_3,R(v_-)+e_3]$. When both durations and both additive errors can vary independently throughout their intervals, the endpoints are attainable and continuity gives the whole interval. A common zero catalogue or a deterministic tail can constrain the error combinations, so the interval serves as an enclosure in that case. For positive gain and positive duration the right half-window has $0<u\le1$ and response range $[0,1)$. Intersect the calibration band with this range before inversion. An empty intersection excludes the model, including a band touching the range closure only at $1$. If feasible responses approach $1$, zero is an unattained lower bound for the offset. The window edge $u=1$ is included. If $v_->1$, the second route cannot reach the prescribed half-window. If $v_-\le1<v_+$, replace $v_+$ in the enclosure by $1$, where the edge response is $R(1)=0$.
+
+Inside the half-window write $q=t_2/t_1$ and $u=gt_1/h$. For first-order changes $\delta R_2,\delta R_3$ of the ideal responses, we have $\delta R_3=R'(qu)\big[q\,\delta R_2/R'(u)+u\,\delta q\big]$. The slope vanishes at both the peak and the edge, so the interior linear estimate applies only away from those endpoints. The numerical example below uses the exact inverse bounds.
+
+<a id="jump-prime-two-three-common-gain-replay"></a>
+
+`CERT` Take $T=4096$, $t_1,t_2\in[0.999,1.001]$, $m_2,m_3\le0.001$, and suppose the calibration report is $r_2=81/256$. The tail errors are below $4\times10^{-6}$ and $3.1\times10^{-6}$, respectively, so $0.001004$ bounds the total error in either window. The comparisons $R(0.4994)>r_2+0.001004$ and $R(0.5006)<r_2-0.001004$ bracket the inverse. The duration ratio lies between $999/1001$ and $1001/999$. The resulting outer enclosure for the held-out report is $[0.31270,0.32012]$. This exclusion tests the common gain jointly with the prescribed right branch, fixed origins and common response, independent duration records, complete cutoff preparation with signed spectral coefficients, and verified instrumental allowances. A report outside the enclosure is inconsistent with these assumptions together. A passing report also permits unequal route gains. A route timing discrepancy and a prime-channel offset can give the same pair of readings. [Primary zero-count bound, Corollary 1.2](https://arxiv.org/abs/2107.06506v1)
+
+The rational calculation uses $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$, with $z=(x-1)/(x+1)$. It keeps the first $20$ terms and bounds the remainder by a geometric series. The last check fixes both durations at $1$ and assigns gains $g_1=1/20$ and $g_2=3/40$. With those same routes and durations, the ideal calibration is $81/256$ and the held-out value is $2401/65536$, outside the acceptance interval throughout the allowed error budget.
+
+```python
+from fractions import Fraction as Q
+
+def log_bounds(x):
+    z = (x - 1) / (x + 1)
+    lower = 2 * sum(z**(2*j + 1) / (2*j + 1) for j in range(20))
+    return lower, lower + 2*z**41 / (41*(1 - z*z))
+
+def response(u):
+    return (1 - u*u)**4
+
+h, T = Q(1, 10), 4096
+log2_lo, log2_hi = log_bounds(Q(2))
+log3_lo, _ = log_bounds(Q(3))
+assert log2_lo > h and 12*log2_hi < Q(42, 5)
+assert min(log_bounds(Q(3, 2))[0], log_bounds(Q(4, 3))[0]) > 2*h
+
+variation = 2*(144 + 384 + 2*Q(1152, 7)) + 768
+assert variation == Q(17376, 7)
+for p, lower, amplitude, limit in (
+    (2, log2_lo, Q(49, 100), Q(4, 10**6)),
+    (3, log3_lo, Q(63, 100), Q(31, 10**7)),
+):
+    assert lower**2 > p*amplitude**2
+    tail = 10*variation*(Q(42, 20) + Q(1, 16)) / (amplitude*h**4*T**4)
+    assert tail < limit
+
+r, e = Q(81, 256), Q(1004, 10**6)
+lo, hi = Q(4994, 10000), Q(5006, 10000)
+assert 0 < r - e < r + e < 1
+assert response(lo) > r + e and response(hi) < r - e
+v_min, v_max = lo*Q(999, 1001), hi*Q(1001, 999)
+assert 0 < v_min < v_max < 1
+left, right = response(v_max) - e, response(v_min) + e
+assert Q(31270, 10**5) < left <= right < Q(32012, 10**5)
+assert response(Q(1, 2)) == r and response(Q(3, 4)) == Q(2401, 65536)
+assert response(Q(3, 4)) + e < Q(31270, 10**5)
+assert response(Q(0)) == 1 and response(Q(1)) == 0
+```
+
+Whether an independent instrument passes the test remains an empirical question. The enclosure uses the arithmetic response of actual prime powers and the specified error budget. The example supplies a hypothetical calibration report. An instrument test requires the two external durations, the prime $2$ calibration report and the held-out prime $3$ report.
 
 ## C.9.7.5 How do three noisy function values recover a jump height? {#jump-noisy-function-values}
 
@@ -288,6 +380,7 @@ with probability at least $1-\alpha$. The first term allows for bias even when t
 `ARGUED` Place $n+1$ rates $x_j=a+(b-a)j/n$ on $[a,b]$, where $0<a<b\le1$ and $b/a<\log3/\log2$. One population uses the even indices and the other the odd indices, with probabilities $2^{1-n}\binom nj$ on each support. The conditional probability of a record of at most $n-1$ signs is a polynomial of degree at most $n-1$ in $x$. Its $n$th finite difference vanishes, so every sign string has the same probability under both preparations. [Moment matching on the parity grid](#jump-clock-block-transport)
 
 Now read the change in slope of $G$ at $t_j=\log2/x_j$. All the physical delays $x_l t_j$ lie in $(0,\log3)$, and only $l=j$ gives $\log2$. By the chain rule, the difference in the jumps, even minus odd, is
+
 $$
 (-1)^j 2^{1-n}\binom nj\,x_j\,\frac{\log2}{\sqrt2}.
 $$
@@ -755,7 +848,7 @@ The odd probabilities are $5/12$ and $5/16$ respectively, as follows from $\sum_
 
 <a id="jump-clock-triple-shared-spectral-draw"></a>
 
-**What changes at three registered cuts when the detectors share a zero instead of drawing three independently?** `MODEL` Use the twelve-cell schedules $A=\{0,1,4,6\}$ or $B=\{0,1,3,7\}$. The clocks and references are aligned at a common cell boundary. Three detectors sample the running preparation at a common uniform observation origin and offsets $0,1/12,4/12$. On $A$ all three cells are active with probability $1/12$. Then the three discrepancies equal the same $x$, uniformly distributed on $[0,a]$ with $a=1/240$. On $B$ the three cells are never all active. Conditional on the origin and selected ordinates, detections are independent. The single-port dark probability is $\sin^2(t\gamma x/2)$. Write $Z=Y(0)$ and give each detector the same marginal signed-ordinate probability $[(1+\gamma^2)Z]^{-1}$, counting multiplicities. Put $\ell=ta$. [Port preparation for accumulated timing](#jump-clock-cut-ordinate-maximal-drift)
+**What changes at three registered cuts when the detectors share a zero instead of drawing three independently?** `MODEL` Use the twelve-cell schedules $A=\{0,1,4,6\}$ or $B=\{0,1,3,7\}$. The clocks and references are aligned at a common cell boundary. Three detectors sample the running preparation at a common uniform observation origin and offsets $0,1/12,4/12$. On $A$ all three cells are active with probability $1/12$. Then the three discrepancies equal the same $x$, uniformly distributed on $[0,a]$ with $a=1/240$. On $B$ the three cells are never all active. Conditional on the origin and selected ordinates, detections are independent. The single-port dark probability is $\sin^2(t\gamma x/2)$. Write $Z=Y(0)$ and give each signed ordinate weight $[(1+\gamma^2)Z]^{-1}$ in the full spectral law, counting multiplicities. Conditional on the preparation mechanism, draw each spectral sample independently from this law and independently of the observation origin and exposure. Only the ports designated to share a draw reuse that sample. Put $\ell=ta$. [Port preparation for accumulated timing](#jump-clock-cut-ordinate-maximal-drift)
 
 `ARGUED` With one draw shared by all three detectors, condition on the actual delay $s=tx$ and on three active cells. The probability of three dark clicks is
 $$
@@ -780,7 +873,7 @@ Both preparations reunite at every half-cell endpoint, accumulate proper time $7
 
 **Can the twelve-cell order still be identified when some copies lose their relative timing?** `MODEL` Read dark bits $X_i$ at offsets $0,1/12,4/12$ from a common observation origin in the two homometric schedules, using gain $240\pi$. Each running copy has been aligned with its reference at a common cell boundary. Under either schedule the single-channel mean is $m=1/6$, and the mean product of any two distinct channels is $b=1/32$. The first is the active-cell fraction $1/3$ times the within-cell mean $1/2$ of $\sin^2$. The second is the active-pair fraction $1/12$ times the within-cell mean $3/8$ of $\sin^4$. Each pair covariance is thus $c=b-m^2=1/288$. The triple dark probabilities are $5/192$ on $A$ and zero on $B$. [Three-time joint records](#jump-clock-pair-law-triple-witness)
 
-`ARGUED` Write $K=\mathbb E\prod_i(X_i-m)$ for the third joint cumulant. Substitution in $K=\mathbb E(X_1X_2X_3)-3bm+2m^3$ gives $K_A=17/864$ and $K_B=-11/1728$. Each channel independently retains its registered time with probability $r_i>0$ and otherwise draws its own independent uniform origin. It then passes through an independent binary readout channel with output mean $a_i+b_i x$ at input $x$, where $b_i>0$. Put $\lambda_i=r_i b_i$. Every term with a reset copy contains an independent centered factor. Hence $K'=(\prod_i\lambda_i)K$ and $c'_{ij}=\lambda_i\lambda_j c$. The sign of $K'$ identifies the schedule. The normalized values are
+`ARGUED` Write $K=\mathbb E\prod_i(X_i-m)$ for the third joint cumulant. Substitution in $K=\mathbb E(X_1X_2X_3)-3bm+2m^3$ gives $K_A=17/864$ and $K_B=-11/1728$. Independently of the common observation origin, choose mutually independent Bernoulli retention indicators with probabilities $r_i>0$. Each channel retains its registered time when its indicator is one. Otherwise it draws a fresh uniform origin independently of the original origin, all indicators, and all other replacement origins. Conditional on the ideal bits, the memoryless binary readout channels act independently with output means $a_i+b_i x$, where $b_i>0$. Put $\lambda_i=r_i b_i$. Every term with a reset copy contains an independent centered factor. Hence $K'=(\prod_i\lambda_i)K$ and $c'_{ij}=\lambda_i\lambda_j c$. The sign of $K'$ identifies the schedule. The normalized values are
 $$
 \frac{K'}{\sqrt{c'_{12}c'_{23}c'_{31}}}
 =68\sqrt2\quad(A),\qquad -22\sqrt2\quad(B).
@@ -803,107 +896,34 @@ Take the same within-cell time in four consecutive cells at offsets $0,1/12,2/12
 
 <a id="jump-clock-triple-prime-fractions"></a>
 
-**Can the first prime signal reveal how many instruments shared a zero draw?** `MODEL` In the three-cut experiment on schedule $A$, the three cells are active together with probability $1/12$ and their common discrepancy is then uniform on $[0,a]$, $a=1/240$. All three instruments use the centered width-one spectral law. Let $r_3,r_2,r_1$ be the fractions of records with one draw shared by all three, a draw shared by exactly one pair, and three independent draws, respectively. They sum to one. These fractions describe sampling mechanisms. Independent draws can also coincide by chance. The fractions do not depend on the origin or exposure. Conditional on the origin and selected ordinates, clicks at the balanced ports are independent. Write $Z=Y(0)$, $M(s)=Y(s)/Z$ and express exposure $t$ as $\ell=ta$. [Shared and independent spectral draws](#jump-clock-triple-shared-spectral-draw)
+**Can the first prime signal reveal how many instruments shared a zero draw?** `MODEL` In the three-cut experiment on schedule $A$, the three cells are active together with probability $1/12$ and their common discrepancy is then uniform on $[0,a]$, $a=1/240$. All three instruments use the centered width-one spectral law. Let $r_3,r_2,r_1$ be the fractions of records with one draw shared by all three, a draw shared by exactly one pair, and three independent draws, respectively. They sum to one. These fractions describe sampling mechanisms. Independent draws can also coincide by chance. The fractions do not depend on the observation origin or exposure. Conditional on the preparation mechanism, draw each signed-ordinate sample independently from the stated full spectral law and independently of the observation origin and exposure. Only the ports designated to share a draw reuse that sample. Conditional on the origin and selected ordinates, clicks at the balanced ports are independent. Write $Z=Y(0)$, $M(s)=Y(s)/Z$ and express exposure $t$ as $\ell=ta$. [Shared and independent spectral draws](#jump-clock-triple-shared-spectral-draw)
 
 `ARGUED` The probability of three dark clicks is $P(\ell)=(12\ell)^{-1}\int_0^\ell K(s)\,ds$, where $K=r_3K_3+r_2K_2+r_1K_1$. Conditional on three active cells at actual delay $s$, their individual probabilities are
+
 $$
 K_3=\frac{10-15M(s)+6M(2s)-M(3s)}{32},\qquad
 K_2=\frac{[3-4M(s)+M(2s)][1-M(s)]}{16},\qquad
 K_1=\left[\frac{1-M(s)}2\right]^3 .
 $$
+
 For $K_2$ the shared pair contributes a mean fourth power of sine and the independent third detector contributes a mean squared sine. All three choices of the shared pair therefore have the same coefficient.
 
 Put $L=\log2$. Let $D_3,D_2$ be the right-minus-left limits of $P''$ at $\ell=L/3,L/2$, respectively. The explicit formula gives a jump $L/\sqrt2$ in $Y'$ at $L$. Since $K$ is continuous, $[P'']_\ell=[K']_\ell/(12\ell)$. At the first position only $M(3\ell)$ jumps in slope. At the second the slope of $M(2\ell)$ jumps, while $3L/2$ lies between $\log2$ and $\log3$. Thus
+
 $$
 D_3=-\frac{3r_3}{128\sqrt2\,Z},\qquad
 D_2=\frac{r_3}{16\sqrt2\,Z}+\frac{[1-M(L/2)]r_2}{48\sqrt2\,Z}.
 $$
+
 The full-spectrum cosine loss at the positive delay $L/2$ is strictly positive. Hence the first jump fixes $r_3$, the second fixes $r_2$, and the remainder gives $r_1$. If every record shares one ordinate, the jump ratio is $D_2/D_3=-8/3$. The criterion uses jumps of an ideal population curve. Applying it at finite resolution also requires an error bound for the instrument's derivative estimates. [Prime-power jump in the Poisson trace](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
-<a id="jump-clock-prime-fractions-two-exposures"></a>
+<a id="jump-clock-prime-fractions-two-exposures"></a>[Recovering the fractions from two calibrated exposures](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-two-exposures)
 
-**If all three pure sampling preparations can be calibrated, how many exposure settings identify the mixture?** `MODEL` Write $P_3,P_2,P_1$ for the [three-channel](#jump-clock-triple-prime-fractions) all-dark probabilities under full sharing, one shared pair, and independent draws. Hold the mixing fractions fixed across settings. With $F=P_3-P_1$ and $G=P_2-P_1$, the mixture satisfies $P-P_1=r_3F+r_2G$.
+<a id="jump-clock-labelled-prime-sharing"></a>[Identifying the channels that share an ordinate](appendix-g-native-population-clock-calibration.md#jump-clock-labelled-prime-sharing)
 
-`ARGUED` Choose any positive exposure interval containing $\log(2)/3$ and $\log(2)/2$ in its interior. If every vector $(F(s),G(s))$ in it lay on a single line through the origin, some $(a,b)\ne(0,0)$ would satisfy $aF+bG=0$. At the first exposure only $F$ has a nonzero second-derivative jump, forcing $a=0$. The jump of $G$ at the second exposure then forces $b=0$. Thus there are settings $x,y$ with $\Delta=F(x)G(y)-F(y)G(x)\ne0$. Continuity allows both exposures to be rational. The two linear equations determine $r_3,r_2$ and the remainder $r_1$. One scalar mean cannot identify an unrestricted mixture: at an interior point of the probability triangle a sufficiently small displacement in either direction along the kernel leaves the mean fixed.
+<a id="jump-clock-prime-fractions-differences"></a>[Recovering jump heights from noisy click rates](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-differences)
 
-In a calibration experiment, let the estimated probabilities for all three pure preparations at both settings have absolute errors at most $\delta$. Form $\widetilde F,\widetilde G,\widetilde\Delta$ from those estimates and select settings with $|\widetilde\Delta|>0$. Suppose the mixture readings have absolute errors at most $\eta$. At the true fractions the residual in each mixture equation is bounded by $\eta+\delta$, since the calibration errors are weighted by nonnegative fractions summing to one. Solving the estimated system gives
-
-$$
-|\widehat r_3-r_3|\le(\eta+\delta)\frac{|\widetilde G(x)|+|\widetilde G(y)|}{|\widetilde\Delta|},\qquad
-|\widehat r_2-r_2|\le(\eta+\delta)\frac{|\widetilde F(x)|+|\widetilde F(y)|}{|\widetilde\Delta|}.
-$$
-
-The sum bounds the error in the remaining fraction. The measured denominator and the precision of the calibration determine the precision required of the mixture readings.
-
-<a id="jump-clock-labelled-prime-sharing"></a>
-
-**Can one exposure curve identify which labelled pair of instruments shared an ordinate?** `MODEL` In the common active cell assign gains $g_1=1,g_2=2,g_3=4$ to the three detectors. Keep the uniform discrepancy and centered signed width-one law. The five sampling mechanisms have fractions $f_3$ for all sharing, $f_{ij}$ for a draw shared only by channels $i,j$, and $f_0$ for three independent draws, summing to one. Split the uniform observation origin into its cell index and an independent uniform position within the cell. Only initial cell zero makes all three cells active. There the common discrepancy is determined by the within-cell position and is uniform on $[0,a]$. The partition flag and the block draws are independent of the observation origin and exposure setting. Put $M=Y/Z$, $Z=Y(0)$ and $L=\log2$. Write $K$ for the triple dark probability conditional on three active cells. The record probability is still $P(\ell)=(12\ell)^{-1}\int_0^\ell K(s)\,ds$. [Three-port sharing experiment](#jump-clock-triple-prime-fractions)
-
-`ARGUED` When only $i,j$ share, with $k$ the remaining channel,
-
-$$
-K_{ij}(s)=\frac{1-M(g_i s)-M(g_j s)+[M((g_i+g_j)s)+M(|g_i-g_j|s)]/2}{8}\,[1-M(g_k s)] .
-$$
-
-The fully shared term is $K_3=\mathbb E\prod_i[1-\cos(g_i\gamma s)]/8$. Expanding the cosines gives coefficient $-1/32$ for $M(7s)$. Every other frequency multiplier is at most six. At $\ell=L/7$ this is the only term reaching the first prime. Since $Y'$ jumps by $L/\sqrt2$ at $L$, the right-minus-left jump of $P''$ there equals $-49 f_3/(384\sqrt2\,Z)$.
-
-Solve this reading for $f_3$ and subtract its full contribution to the curve. Next take $(d,ij,k)=(6,23,1),(5,13,2),(3,12,3)$ in order. Read the second-derivative jump of the residual curve at $\ell=L/d$, subtracting each newly determined contribution in full. The respective jumps are
-
-$$
-\frac{d^2}{192\sqrt2\,Z}\,[1-M(g_k L/d)]\,f_{ij}.
-$$
-
-At each step the selected pair is the only remaining one with sum frequency $g_i+g_j=d$. Prime-power echoes belonging to earlier terms were removed when those terms were subtracted. On the last step the independent channel argument $4L/3$ lies strictly between $\log2$ and $\log3$ and has no slope jump. The full-spectrum cosine losses in brackets are positive at these nonzero delays. This recovers the three labelled pair fractions and then $f_0$ by subtraction from one. The instrument must cover both sides of each prescribed exposure. Individual jumps may vanish. At $L/3$ the subtractions include the prime power $4$ at multiplier $6$ and the difference frequency $4-1=3$. Positivity of the singleton losses also follows from the jump locations. If $M(u)=1$, positive spectral weights give $\cos(\gamma u)=1$ at every ordinate, making $u$ a period. The nonzero slope jump at $L$ would recur at $L+u$, whereas none of the three selected values of $L+u$ is the log of a prime power.
-
-<a id="jump-clock-prime-fractions-differences"></a>
-
-**How accurately can finite click frequencies resolve the two jumps from the first prime?** `MODEL` Use the [three-channel sharing experiment](#jump-clock-triple-prime-fractions) with calibrated probability and exposure axes. Under schedule $A$, $P$ is the full-spectrum probability that all three detectors register a dark-port click in the same record. It includes the $1/12$ probability that all three cells are active. At either $x=\log(2)/3$ or $x=\log(2)/2$, choose $h$ with $x-2h>0$ so that the only possible jump in $[x-2h,x+2h]$ is at its center. Supply a bound $|P'''|\le B$ on both open sides and an absolute probability error bound $\epsilon$ at each of the four settings.
-
-`ARGUED` An estimate of $D=P''(x+)-P''(x-)$ and its error are
-
-$$
-\widehat D_h=\frac{\widehat P(x+2h)-2\widehat P(x+h)+2\widehat P(x-h)-\widehat P(x-2h)}{h^2},
-\qquad |\widehat D_h-D|\le 2Bh+\frac{6\epsilon}{h^2}.
-$$
-
-The right second difference divided by $h^2$ averages $P''$ against a triangular probability density on $[x,x+2h]$ centered at $x+h$. The left difference has the reflected density. Subtraction cancels $P(x)$. Each average lies within $Bh$ of its one-sided limit, and the absolute measurement coefficients sum to $6/h^2$. For positive $B,\epsilon$, the bound is minimized at $h=(6\epsilon/B)^{1/3}$ when the window admits that spacing. Take $n$ independent records at each of the eight settings, scoring whether all three ports were dark. With $\epsilon=\sqrt{\log(16/\alpha)/(2n)}$, Hoeffding's inequality and a union bound give simultaneous coverage of both jumps with probability at least $1-\alpha$.
-
-Write $E_3,E_2$ for the two jump error bounds, $k=\sqrt2\,Z$, and $m=1-M(\log(2)/2)>0$. Substitution in the sharing equations bounds the three fraction errors by $e_3=128kE_3/3$, $e_2=(48kE_2+3e_3)/m$, and $e_3+e_2$, respectively. Add any certified truncation or readout bias to the per-setting $\epsilon$. If $m,k$ are known only within calibration intervals, propagate those intervals with a strictly positive lower bound for $m$. A fixed finite zero catalogue gives a smooth probability curve and requires an error bound relative to the full spectrum. Using $0<h\le10^{-3}$ in both windows excludes every other possible prime-power jump, the nearest candidate being $\log(3)/3$. [Explicit formula and smooth background for the Poisson trace](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-A value of $B$ for $h\le10^{-3}$ follows from the same trace. All arguments $j\ell$ for $j=1,2,3$ lie in $[0.22,1.06]$. On the smooth parts of $[0.2,1.09]$, the bound $|Y|<0.047$ and the explicit formula give $|Y''|\le0.047+2\cosh(1.09/2)+(1-e^{-0.4})^{-1}<6$. Splitting at $\log 2$, every required point admits a one-sided step of length $0.1$ within its smooth piece. Taylor's formula gives $|Y'|\le2(0.047)/0.1+6(0.1)/2<1.25$. Set $U=1.25/Z$, $V=6/Z$. Differentiating the three conditional click probabilities and using $0\le\mathbb E q,\mathbb E q^2\le1$ for $q=(1-\cos(\gamma\ell))/2$ gives $|K'|\le3U/2$ and $|K''|\le3(V+U^2)/2$. Differentiating $12\ell P=\int_0^\ell K$ three times on each open half-window and using $|K-12P|\le1$ gives the bound
-
-$$
-B=\frac{3(V+U^2)}{24b}+\frac{3U}{8b^2}+\frac{1}{2b^3},\qquad b=0.22.
-$$
-
-<a id="jump-clock-prime-fractions-short-exposures"></a>
-
-**Before the first prime echo, can one short exposure and its double distinguish the sharing mechanisms?** `MODEL` Use the three [pure-preparation all-dark probabilities](#jump-clock-triple-prime-fractions) $P_3,P_2,P_1$ with independent ordinate draws across blocks, fixed start distribution, the same zero spectrum, and calibrated ports. Put $w(s)=s\log(1/s)$. The [local expansion of the full Poisson spectrum](#jump-clock-law-local-logarithm) gives $1-M(js)\sim j w(s)/(2Z)$ for each fixed positive integer $j$.
-
-`ARGUED` For a given actual phase delay $t$ in the three active cells, put $q=(1-\cos(\gamma t))/2$ and average over the drawn ordinate $\gamma$. With $w=w(t)$ the multiple-angle formulas give leading terms $w/(4Z),w/(8Z),3w/(32Z)$ for $\mathbb E q,\mathbb E q^2,\mathbb E q^3$, respectively. The three sharing mechanisms use $\mathbb E q^3$, $\mathbb E q^2\,\mathbb E q$, and $(\mathbb E q)^3$. Integrate each from $0$ to $s$ and divide by $12s$. Since $\int_0^s w(t)^j\,dt\sim s w(s)^j/(j+1)$, the three readings satisfy
-
-$$
-P_3(s)\sim A w(s),\quad P_2(s)\sim B w(s)^2,\quad P_1(s)\sim \frac{w(s)^3}{3072Z^3},
-\qquad A=\frac1{256Z},\quad B=\frac1{1152Z^2}.
-$$
-
-Set $F=P_3-P_1$ and $G=P_2-P_1$. Form the matrix with rows at $s,2s$ and columns $F,G$. Since $w(2s)/w(s)\to2$, its determinant satisfies $\Delta(s,2s)\sim2ABw(s)^3=w(s)^3/(147456Z^3)>0$. Every sufficiently small rational $s>0$ and its double therefore identify all three fractions from population means. With exact pure-preparation templates and absolute error at most $\eta$ on each mixture reading, the absolute row sums of the inverse are asymptotic to $5/(2Aw(s))$ and $3/(2Bw(s)^2)$. Multiplication by $\eta$ bounds the worst errors in the full-sharing and pair-sharing fractions. Shortening the exposure raises the precision requirement faster for the pair-sharing fraction.
-
-<a id="jump-clock-prime-fractions-rational-certificate"></a>
-
-**Which two exposures give a certified numerical separation?** `CERT` In the [three-channel experiment](#jump-clock-triple-prime-fractions) take $x=1/120$ and $y=1/30$, or instrument settings $t=2,8$ since $\ell=t/240$. The following full-spectrum enclosures concern population probabilities. With rows at $x,y$ and columns $F=P_3-P_1$, $G=P_2-P_1$, they give $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$.
-
-| $\ell$ | $F(\ell)$ | $G(\ell)$ |
-|---|---|---|
-| $1/120$ | $(0.003155,0.003317)$ | $(0.0003625,0.0003857)$ |
-| $1/30$ | $(0.007627,0.008126)$ | $(0.001661,0.001871)$ |
-
-Put $h=1/10$, $D(v)=1-M(v)$. The [full-spectrum bounds](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion) give $Y(h)\in(-0.007181,-0.006647)$ and $Z<0.04614$. Summing $2/(1+(\widehat\gamma+3\times10^{-9})^2)$ over the first $10142$ tabulated positive ordinates gives $Z>0.04586$. On $0<v\le h$ the explicit formula gives $|Y''(v)-1/(2v)+7/4|<1/12$. Indeed, replacing $e^{v/2}v/\sinh v$ by $1+v/2$ costs at most $v^2 e^{h/2}(1/8+\cosh(h)/6)$. The other errors are bounded by $Z+2(\cosh(h/2)-1)$. Subtract $v\log(v)/2-7v^2/8$ from $Y$ and use the linear interpolation remainder at $0,h$. With $v\log(h/v)=0$ at zero, this encloses $D(v)$ by
-$$
-\frac vh+\frac1Z\left(-\frac vhY(h)+\frac v2\log(h/v)-\frac78v(h-v)\ \pm\frac{v(h-v)}{24}\right).
-$$
-
-For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+<a id="jump-clock-prime-fractions-short-exposures"></a>[Short exposures before the first jump](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-short-exposures)
 
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 

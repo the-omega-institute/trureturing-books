@@ -1,5 +1,7 @@
 # 有限门词的镜像对比度与整数中心
 
+<a id="平方范数三十的枢纽能否达到单位对比度"></a>
+
 由[两种镜像输出的共同闭包](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-mirror-joint-reachability)给出的上确界，可以同有限门词实际达到的对比度比较。
 
 ## 只能逼近满幅的有理射线例子 {#hub-ou-ray-congruence-obstruction}
@@ -44,7 +46,7 @@ $$
 
 这项计算检验平方范数为三十的整数枢纽能否达到单位对比度。
 
-`ARGUED` 回到 $h=(1+2i+3j+4k)/\sqrt{30}$。上文已由联合稠密性得到间隔的上确界为一。要判定有限程序能否取到它，用单位旋量诱导的空间旋转 $R_h$ 代替旋量坐标。其分母是奇数，因此可以在模 $4$ 的意义下运算。令 $D$ 为绕 $i$ 轴的半周旋转，直接得到
+`ARGUED` 回到 $h=(1+2i+3j+4k)/\sqrt{30}$。[联合稠密性](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-mirror-joint-reachability)给出间隔的上确界为一。要判定有限程序能否取到它，用单位旋量诱导的空间旋转 $R_h$ 代替旋量坐标。其分母是奇数，因此可以在模 $4$ 的意义下运算。令 $D$ 为绕 $i$ 轴的半周旋转，直接得到
 
 $$
 R_h=\frac1{15}\begin{pmatrix}-10&2&11\\10&-5&10\\5&14&2\end{pmatrix},

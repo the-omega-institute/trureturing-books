@@ -1,8 +1,8 @@
-"""Interval certificate for the two conjugate squares of Appendix E.8.1.15.7."""
+"""Interval certificates for the conjugate squares and critical page counts in E.8.1.15.7."""
 
 from fractions import Fraction
 from functools import lru_cache
-from math import factorial, isqrt
+from math import factorial, isqrt, sqrt
 
 SCALE = 10**14
 K_MIN = Fraction(21, 500)
@@ -187,6 +187,459 @@ def crossover(x):
     return 4*x**6-44*x**5-23*x**4+44*x**3+14*x**2-8*x+1
 
 
+def critical_page_excludes(c, q2, w, beta):
+    """Use the unit-direction relation for the cyclic-coordinate cover."""
+    p2 = 1 - c.square() - q2
+    if p2.hi < 0:
+        return True
+    p2 = Interval(max(0, p2.lo), p2.hi)
+    return all(bound.lo > 0 for bound in critical_weighted_margins(c, p2, q2, w, beta))
+
+
+def critical_weighted_margins(c, p2, q2, w, beta):
+    """Margins in the weighted two-column bound, including at w = 0."""
+    inverse = 1 / (beta + w*c)
+    f = 2*beta + inverse
+    ell = -2*beta*p2 + q2*inverse
+    e = -1 + 2*beta*w*c
+    z = beta - 2*w*c
+    j = beta + inverse
+    n = c + w*ell
+    b = -beta*c - 2*w*p2
+    w2 = w.square()
+    a_norm2 = p2*e.square() + w2*p2*q2*f.square() + n.square()
+    b_norm2 = b.square() + 4*w2*p2*q2 + q2*j.square() + p2*z.square()
+    r = (1 + 4*p2 - b_norm2 - beta.square()*a_norm2) / (2*beta)
+    u = p2*e*z - ell - c*b - w*ell*b
+    # Squares of the five non-(1,N) wedge components divided by w^2.
+    other_components = (
+        4*w2*p2.square()*q2*e.square()
+        + p2*q2*(e*j + f*(1+w*b)).square()
+        + 4*w2.square()*p2.square()*q2.square()*f.square()
+        + 4*w2*p2*q2*n.square()
+        + q2*(n*j + w*p2*f*z).square()
+    )
+    margin = 2*c*(r+u) + w*(r.square()-u.square()-other_components)
+    norm_gap = (1+w*b).square() - w2*a_norm2
+    return c+w*r, margin, norm_gap
+
+
+def critical_book_cover(beta, reversed_order):
+    """Cover all ordered coordinate magnitudes and 0 <= tan(v/2) <= 1/sqrt(8)."""
+    initial = (
+        Interval.rational(Fraction(577350, 10**6), 1),
+        Interval.rational(0, Fraction(333334, 10**6)),
+        Interval.rational(0, Fraction(353554, 10**6)),
+    )
+    stack = [initial]
+    boxes = 0
+    while stack:
+        box = stack.pop()
+        boxes += 1
+        c, smallest2, w = box
+        largest2 = c.square()
+        middle2 = 1 - largest2 - smallest2
+        if middle2.hi < smallest2.lo or middle2.lo > largest2.hi or smallest2.lo > largest2.hi:
+            continue
+        middle2 = Interval(max(0, middle2.lo), middle2.hi)
+        if reversed_order:
+            covered = (critical_page_excludes(c, middle2, w, beta)
+                       or critical_page_excludes(middle2.sqrt(), smallest2, w, beta))
+        else:
+            covered = critical_page_excludes(c, smallest2, w, beta)
+        if covered:
+            continue
+        axis = max(range(3), key=lambda i: box[i].hi - box[i].lo)
+        coordinate = box[axis]
+        mid = (coordinate.lo + coordinate.hi) // 2
+        assert coordinate.lo < mid < coordinate.hi, "unresolved critical-page interval"
+        for half in (Interval(coordinate.lo, mid), Interval(mid, coordinate.hi)):
+            stack.append(box[:axis] + (half,) + box[axis+1:])
+    return boxes
+
+
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def eight_critical_frames():
+    seeds = (
+        ((-216, -905, 366), (820, -372, -435)),
+        ((-480, -134, 867), (776, -526, 348)),
+    )
+    rotations = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+    for a, seed in seeds:
+        aa, ab = dot(a, a), dot(a, seed)
+        b = tuple(aa*y-ab*x for x, y in zip(a, seed))
+        ax, ay, az = a
+        bx, by, bz = seed
+        cross = (ay*bz-az*by, az*bx-ax*bz, ax*by-ay*bx)
+        frame = []
+        for axis in (a, b, cross):
+            norm = Interval.rational(dot(axis, axis)).sqrt()
+            frame.append(tuple(Interval.rational(x)/norm for x in axis))
+        for signs in rotations:
+            yield tuple(tuple(x*s for x, s in zip(axis, signs)) for axis in frame)
+
+
+def eight_page_cover(frames, h, j, face, sign, outer):
+    """Cover one closed chart, accepting only boxes excluded by a single page."""
+    side = 2**16
+    beta = h/j
+    w_max = Interval.rational(Fraction(1, 8)).sqrt()
+    dimensions = 2 if outer else 3
+    stack = [((0, side),)*dimensions]
+    visited = 0
+    smallest_margin = None
+    while stack:
+        box = stack.pop()
+        visited += 1
+        coordinates = [Interval.rational(Fraction(lo, side), Fraction(hi, side))
+                       for lo, hi in box]
+        x, y = coordinates[:2]
+        direction = [x, sign*y] if face < 2 else [x, y]
+        direction.insert(face, Interval.rational(sign if face == 2 else 1))
+        norm = sum(x.square() for x in direction).sqrt()
+        if not outer:
+            w = coordinates[2]*w_max
+        best = 0
+        for a, b, normal in frames:
+            c = dot(a, direction)/norm
+            if not outer and c.lo <= 0:
+                continue
+            p = dot(b, direction)/norm
+            if outer:
+                abs_p = Interval(max(0, p.lo, -p.hi), max(abs(p.lo), abs(p.hi)))
+                margin = (h*c+j*abs_p-h).lo
+            else:
+                q = dot(normal, direction)/norm
+                bounds = critical_weighted_margins(c, p.square(), q.square(), w, beta)
+                margin = min(c.lo, *(bound.lo for bound in bounds))
+            best = max(best, margin)
+        if best > 0:
+            smallest_margin = best if smallest_margin is None else min(smallest_margin, best)
+            continue
+        axis = max(range(dimensions), key=lambda i: (box[i][1]-box[i][0])*(2 if i < 2 else 1))
+        lo, hi = box[axis]
+        mid = (lo+hi)//2
+        assert lo < mid < hi, ("unresolved eight-page box", face, sign, outer, box)
+        for half in ((mid, hi), (lo, mid)):
+            stack.append(box[:axis]+(half,)+box[axis+1:])
+    assert smallest_margin is not None
+    return visited, smallest_margin
+
+
+def certify_eight_critical_pages(u):
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    frames = tuple(eight_critical_frames())
+    chart_counts = []
+    margins = [SCALE, SCALE]
+    for face in range(3):
+        for sign in (1, -1):
+            counts = []
+            for i, outer in enumerate((True, False)):
+                visited, margin = eight_page_cover(frames, h, j, face, sign, outer)
+                counts.append(visited)
+                margins[i] = min(margins[i], margin)
+            chart_counts.append(tuple(counts))
+    total = sum(sum(counts) for counts in chart_counts)
+    print(f"Eight critical pages cover all six charts ({total} boxes, outer/inner: {chart_counts}).")
+    print(f"Eight-page minimum certified margins (outer/inner): {margins}/{SCALE}.")
+
+
+def certify_quartic_nine_pages(u):
+    """Certify the critical cover for the shifted nine-page construction."""
+    from itertools import combinations
+
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    beta = h/j
+    w_max = Interval.rational(Fraction(1, 8)).sqrt()
+
+    raw_a = (
+        (99998, -588, 40), (316, 80488, 59343),
+        (-99998, 551, -69), (-322, -80501, -59326),
+        (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1),
+    )
+    raw_b = (
+        (588, 99998, -193), (1185, -59343, 80480),
+        (551, 99998, -135), (1189, -59325, 80493),
+        (99988, -1574, 0), (1139, 99994, 0),
+        (99987, -1588, 0), (1184, 99993, 0),
+    )
+
+    def cross(a, b):
+        return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+    def subtract(a, b):
+        return tuple(x-y for x, y in zip(a, b))
+
+    def unit(axis):
+        # Scale before taking the interval reciprocal of the norm.
+        magnitude = max(map(abs, axis))
+        assert magnitude > 0
+        coordinates = tuple(Interval.rational(Fraction(x, magnitude)) for x in axis)
+        norm = sum(x.square() for x in coordinates).sqrt()
+        return tuple(x/norm for x in coordinates)
+
+    cofactors = []
+    for i in range(4):
+        a, b, c = raw_a[:i]+raw_a[i+1:4]
+        cofactors.append((-1)**i*dot(a, cross(b, c)))
+    assert min(cofactors) > 0
+    print(f"Quartic nine-page positive spanning cofactors: {cofactors}.", flush=True)
+
+    frames = []
+    for a, seed in zip(raw_a, raw_b):
+        aa, ab = dot(a, a), dot(a, seed)
+        b = tuple(aa*y-ab*x for x, y in zip(a, seed))
+        frames.append((unit(a), unit(b), unit(cross(seed, a))))
+
+    # The origin is interior by the cofactor relation among the first four axes.
+    # Every supporting facet contains three affinely independent vertices.
+    axial = unit((100000, 17, -2))
+    vertices = [tuple(h*x+sign*j*y for x, y in zip(a, b))
+                for a, b, normal in frames for sign in (1, -1)]
+    vertices.extend((axial, tuple(-x for x in axial)))
+    outer_count, outer_margin = 0, SCALE
+    for a, b, c in combinations(vertices, 3):
+        normal = cross(subtract(b, a), subtract(c, a))
+        for sign in (1, -1):
+            n = tuple(sign*x for x in normal)
+            distance_numerator = dot(n, a)
+            if any(dot(n, subtract(vertex, a)).lo > 0 for vertex in vertices):
+                continue
+            margin = distance_numerator.square()-h.square()*sum(x.square() for x in n)
+            assert distance_numerator.lo > 0 and margin.lo > 0
+            outer_count += 1
+            outer_margin = min(outer_margin, margin.lo)
+    print(f"Quartic nine-page outer hull: {outer_count} oriented triples, "
+          f"minimum squared margin {outer_margin}/{SCALE}.", flush=True)
+
+    # Cover the six full cube faces, without assuming rotational symmetry.
+    side = 2**15
+    chart_counts, chart_margins = [], []
+    for face in range(3):
+        for sign in (-1, 1):
+            stack = [((-side, side), (-side, side), (0, side))]
+            visited, least = 0, SCALE
+            while stack:
+                box = stack.pop()
+                visited += 1
+                assert visited <= 200000, ("quartic nine-page box budget", face, sign, box)
+                coordinates = [Interval.rational(Fraction(lo, side), Fraction(hi, side))
+                               for lo, hi in box]
+                direction = coordinates[:2]
+                direction.insert(face, Interval.rational(sign))
+                norm = sum(x.square() for x in direction).sqrt()
+                w = coordinates[2]*w_max
+                margin = 0
+                for frame in frames:
+                    c, p, q = (dot(axis, direction)/norm for axis in frame)
+                    if c.lo <= 0:
+                        continue
+                    bounds = critical_weighted_margins(c, p.square(), q.square(), w, beta)
+                    margin = min(c.lo, *(bound.lo for bound in bounds))
+                    if margin > 0:
+                        break
+                if margin > 0:
+                    least = min(least, margin)
+                    continue
+                axis = max(range(3), key=lambda i: (box[i][1]-box[i][0])*(2 if i < 2 else 1))
+                lo, hi = box[axis]
+                mid = (lo+hi)//2
+                assert lo < mid < hi, ("unresolved quartic nine-page box", face, sign, box)
+                for half in ((mid, hi), (lo, mid)):
+                    stack.append(box[:axis]+(half,)+box[axis+1:])
+            chart_counts.append(visited)
+            chart_margins.append(least)
+    print(f"Quartic nine-page inner cover: {sum(chart_counts)} boxes ({chart_counts}).")
+    print(f"Quartic nine-page minimum certified margins: {chart_margins}/{SCALE}.")
+
+
+def unit_vector(vector):
+    length = sqrt(dot(vector, vector))
+    return tuple(x/length for x in vector) if length > 1e-15 else vector
+
+
+def mean_direction(a, b):
+    return unit_vector(tuple((x+y)/2 for x, y in zip(a, b)))
+
+
+def triangle_direction(a, b, c):
+    """Propose a direction from the plane projection or an edge midpoint."""
+    edge_midpoints = (tuple((x+y)/2 for x, y in zip(left, right))
+                      for left, right in ((a, b), (a, c), (b, c)))
+    nearest = min(edge_midpoints, key=lambda x: dot(x, x))
+    v = tuple(y-x for x, y in zip(a, b))
+    w = tuple(y-x for x, y in zip(a, c))
+    vv, ww, vw = dot(v, v), dot(w, w), dot(v, w)
+    av, aw = -dot(a, v), -dot(a, w)
+    determinant = vv*ww - vw*vw
+    if determinant > 1e-15:
+        s = (ww*av - vw*aw)/determinant
+        t = (vv*aw - vw*av)/determinant
+        if s >= 0 and t >= 0 and s+t <= 1:
+            nearest = tuple(x+s*y+t*z for x, y, z in zip(a, v, w))
+    return unit_vector(nearest)
+
+
+def endpoint_centers(c, p, q, d, e, h, j, K, H):
+    """Centers on one active page at v=r, in the symmetric frame."""
+    m1 = (h*K-j*H*(d*c-e*p), j*H*e*q, -j*H*d*q, j*H*(e*c+d*p))
+    m2 = (-h*K+j*H*(d*c+e*p), j*H*e*q, j*H*d*q, j*H*(e*c-d*p))
+    l1 = (0, h*H*d+j*K*c, h*H*e-j*K*p, -j*K*q)
+    l2 = (0, -h*H*d-j*K*c, h*H*e+j*K*p, j*K*q)
+    return tuple(tuple(x+sign*y for x, y in zip(mean, half_difference))
+                 for mean, half_difference in ((m1, l1), (m2, l2))
+                 for sign in (1, -1))
+
+
+def endpoint_parameters(direction, s, h, norm, root):
+    length = norm(direction)
+    c, p, q = (x/length for x in direction)
+    d = h*s
+    return c, p, q, d, root(1-d*d)
+
+
+def propose_private_pair(centers, height, drift):
+    """Use floats to choose two integer vectors for the exact check."""
+    a, b, c, d = centers
+    z = mean_direction(c, d)
+    for _ in range(9):
+        y = triangle_direction(a, b, z)
+        z = triangle_direction(c, d, y)
+        if (min(dot(y, a), dot(y, b), dot(z, c), dot(z, d)) > height+drift+1e-5
+                and dot(y, z) > height+1e-5):
+            return tuple(tuple(round(100000*x) for x in point) for point in (y, z))
+    return None
+
+
+def certifies_private_pair(pair, centers, height, drift):
+    y, z = pair
+    y_norm = Interval.rational(dot(y, y)).sqrt()
+    z_norm = Interval.rational(dot(z, z)).sqrt()
+    assert y_norm.lo > 0 and z_norm.lo > 0
+    # Cross-multiply by the positive norms of the integer vectors.
+    target = height + Interval.rational(drift)
+    return (all((dot(y, point)-target*y_norm).lo > 0 for point in centers[:2])
+            and all((dot(z, point)-target*z_norm).lo > 0 for point in centers[2:])
+            and (dot(y, z)-height*y_norm*z_norm).lo > 0)
+
+
+def certify_critical_private_fits(u):
+    """Cover each face wherever the endpoint response is at most 159/200."""
+    cap = Fraction(159, 200)
+    # Bound the solid angle of one hull triangle by pi/5.
+    sqrt_three_upper = Fraction(1733, 1000)
+    half_angle_tangent = Fraction(3245, 10000)
+    assert sqrt_three_upper**2 > 3
+    assert 3*sqrt_three_upper*cap*(1-cap**2) < half_angle_tangent*(9*cap**2-1)
+    assert half_angle_tangent < 1 and 5*(1-half_angle_tangent**2)**2 > 4
+
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    K = u/j
+    H = K/j
+    h_squared_per_thousand = 651
+    axis_weight_per_hundred = 87
+    direction_weight_per_hundred = 60
+    assert h.square().hi*1000 < SCALE*h_squared_per_thousand
+    assert H.hi*100 < SCALE*axis_weight_per_hundred
+    assert j.hi*100 < SCALE*direction_weight_per_hundred
+
+    u_float = (u.lo+u.hi)/(2*SCALE)
+    h_float, j_float = sqrt((1+u_float)/2), sqrt((1-u_float)/2)
+    K_float = u_float/j_float
+    H_float = K_float/j_float
+    grid = 2**24
+    grid_squared = grid**2
+    face_counts = []
+    for face, sign in ((0, -1), (0, 1), (1, 1), (2, 1)):
+        # Coordinates are ordered c,p,q. Only c can be negative.
+        first = (0 if face == 0 else -grid, grid)
+        stack = [(first, (0, grid), (0, grid))]
+        visited, discarded, fitted = 0, 0, 0
+        while stack:
+            box = stack.pop()
+            visited += 1
+            widths = [hi-lo for lo, hi in box]
+            # Round the direction and axis drifts upwards in units of 1/(2*grid).
+            nearest = [max(lo, -hi, 0) for lo, hi in box[:2]]
+            direction_denominator = grid_squared + sum(x**2 for x in nearest)
+            direction_numerator = (widths[0]**2 + widths[1]**2)*grid_squared
+            direction_units = isqrt(direction_numerator//direction_denominator) + 1
+            s_upper = box[2][1]
+            axis_denominator = 1000*grid_squared - h_squared_per_thousand*s_upper**2
+            axis_numerator = widths[2]**2*h_squared_per_thousand*grid_squared
+            axis_units = isqrt(axis_numerator//axis_denominator) + 1
+            fit_drift = Fraction(axis_weight_per_hundred*axis_units
+                                 + direction_weight_per_hundred*direction_units, 200*grid)
+            response_drift = Fraction(axis_units + direction_units, 2*grid)
+            x, y, s = (Fraction(lo+hi, 2*grid) for lo, hi in box)
+            direction = [x, y]
+            direction.insert(face, sign)
+            float_direction = tuple(map(float, direction))
+            c, p, q, d, e = endpoint_parameters(
+                float_direction, float(s), h_float, lambda v: sqrt(dot(v, v)), sqrt)
+            response = d*c+e*p
+            try_discard = response-float(response_drift) > float(cap)+1e-6
+            pair = None
+            if not try_discard and float(fit_drift) < 0.20:
+                centers = endpoint_centers(c, p, q, d, e, h_float, j_float, K_float, H_float)
+                pair = propose_private_pair(centers, u_float, float(fit_drift))
+            if try_discard or pair is not None:
+                C, P, Q, D, E = endpoint_parameters(
+                    tuple(map(Interval.rational, direction)), Interval.rational(s), h,
+                    lambda v: sum(x.square() for x in v).sqrt(), Interval.sqrt)
+                if try_discard and (D*C+E*P-Interval.rational(response_drift)-cap).lo > 0:
+                    discarded += 1
+                    continue
+                if pair is not None:
+                    centers = endpoint_centers(C, P, Q, D, E, h, j, K, H)
+                    if certifies_private_pair(pair, centers, u, fit_drift):
+                        fitted += 1
+                        continue
+            axis = max(range(3), key=lambda i: widths[i]*(2 if i == 2 else 1))
+            lo, hi = box[axis]
+            mid = (lo+hi)//2
+            assert lo < mid < hi, (face, sign, box)
+            for half in ((lo, mid), (mid, hi)):
+                stack.append(box[:axis]+(half,)+box[axis+1:])
+        assert visited == 2*(discarded+fitted)-1
+        face_counts.append(visited)
+    print(f"Critical private fits cover four faces ({sum(face_counts)} boxes: {face_counts}).")
+
+
+def certify_critical_book():
+    lower, upper = Fraction(300896, 10**6), Fraction(300897, 10**6)
+    def cubic(u):
+        return 2*u**3 - 5*u**2 - 2*u + 1
+    assert cubic(lower) > 0 > cubic(upper)
+    u = Interval.rational(lower, upper)
+    beta = ((1+u)/(1-u)).sqrt()
+    assert Fraction(577350, 10**6)**2 < Fraction(1, 3) < Fraction(333334, 10**6)
+    assert 8*Fraction(353554, 10**6)**2 > 1
+    assert Fraction(34, 25)**2 < (1+lower)/(1-lower)
+    assert (1+upper)/(1-upper) < Fraction(273, 200)**2 and Fraction(473, 273)**2 > 3
+    assert Fraction(8065, 10000)**2 < (1+lower)/2 < (1+upper)/2 < Fraction(651, 1000)
+    assert Fraction(591, 1000)**2 < (1-upper)/2
+    assert Fraction(651, 1000) + Fraction(15, 8)*Fraction(194, 1000)**2 + Fraction(409, 1000)**2 < 1
+    k_min, k_max = -(1+upper)/(3-upper), -(1+lower)/(3-lower)
+    numerator = 7*k_max + 9*(1-2*lower**2)
+    assert numerator > 0 and numerator**2 < 32*(1-k_min**2)*Fraction(8064, 10000)**2
+    counts = [critical_book_cover(beta, reverse) for reverse in (False, True)]
+    print(f"Nine critical pages cover both cyclic coordinate orders ({counts[0]} and {counts[1]} boxes).")
+    for _ in range(34):
+        mid = (lower+upper)/2
+        if cubic(mid) > 0:
+            lower = mid
+        else:
+            upper = mid
+    critical_root = Interval.rational(lower, upper)
+    certify_critical_private_fits(critical_root)
+    certify_eight_critical_pages(critical_root)
+    certify_quartic_nine_pages(critical_root)
+
+
 def main():
     left, right = Fraction(87401, 100000), Fraction(87402, 100000)
     assert crossover(left) > 0 > crossover(right)
@@ -207,4 +660,7 @@ def main():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so the interval inequalities are checked.")
     main()
+    certify_critical_book()
