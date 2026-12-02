@@ -1006,6 +1006,19 @@ At $\kappa=0$ this gives $T(t)=(1+2e^{-2\ell t})/3$. As $\kappa\to\infty$ one ch
 
 Fix $b>0$. At $g_n=b/(n\log n)$ the full spectrum gives $np_n\to cb/2$ and the finite table gives $np_n\to0$. At $g_n=b/\sqrt n$ the finite table instead gives $np_n\to Vb^2/4$, while the full spectrum gives a diverging mean number of triggers $np_n$. These are counts of independently prepared trigger signals. Counting records within the successful gate subensemble additionally involves its retention probability.
 
+<a id="mirror-arc-shared-zero-clock-clustered-cuts"></a>
+
+**If one zero ordinate is shared across a whole tick, do records occur on the same fraction of runs?** `MODEL` Use the [full-spectrum segment gain](#mirror-arc-zero-clock-scale-for-weak-marks) $g_n=b/(n\log n)$. Draw $\gamma$ once for the run. Conditional on it, the triggers are independent, each with probability $\sin^2(g_n\gamma/2)$. Prepare all $n$ trigger signals in advance and let $N_n$ count them, including runs later rejected by a control projection. As with fresh zero draws, $\mathbb E N_n=n[1-F(g_n)]/2\to cb/2$.
+
+`ARGUED` Let $S_n$ be the sum of $2n$ independent fair steps of size $\pm1/2$. Since $\mathbb E e^{ixS_n}=\cos^{2n}(x/2)$,
+$$
+\Pr(N_n>0)=\mathbb E[1-F(g_n S_n)]\sim\frac{cb}{2\sqrt{\pi n}},\qquad
+\mathbb E[N_n\mid N_n>0]\sim\sqrt{\pi n}.
+$$
+Every nonzero argument satisfies $0<g_n|S_n|\le b/\log n$, so the cusp $1-F(x)\sim c|x|\log(1/|x|)$ applies uniformly. The central limit theorem and bounded second moments give $\mathbb E|S_n|/\sqrt n\to1/\sqrt\pi$. Split the logarithm as $\log[1/(g_n\sqrt n)]+\log(\sqrt n/|S_n|)$. The second term, multiplied by $|S_n|/\sqrt n$, has bounded absolute expectation. The first is asymptotic to $(\log n)/2$. This proves the probability asymptotic, and division of the mean count gives the conditional mean.
+
+With independent fresh zero draws at every segment, $N_n$ instead converges to a Poisson law of mean $cb/2$. A shared ordinate concentrates the same limiting mean count into increasingly rare runs with increasingly dense marks. A final score between zero and one can change from the completely unmarked experiment only on the event $N_n>0$, so the absolute difference in its unconditional mean is bounded by that vanishing probability.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
