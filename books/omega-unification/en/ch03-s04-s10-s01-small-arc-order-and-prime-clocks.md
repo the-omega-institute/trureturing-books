@@ -671,7 +671,7 @@ The preceding two-reference protocol recovers the same $z^2$ from contrasts at a
 
 ### How many arc lengths identify an unordered split law with at most two atoms? {#ou-two-atom-angle-scan}
 
-`MODEL / ARGUED` Record one exact population hit probability at each setting. If the same law of $v=|2t-1|$ is supported on at most two points, exactly three settings are necessary and sufficient. The lengths $h,2h,3h$ work for every $0<h\le\pi/6$. The atoms may lie at the endpoints or merge, and a weight may vanish. The single-trial kernel is $f_L(v)=[\cos(Lv)-\cos L]^2/4$, so the reading is $F(L)=\mathbb E[f_L(v)]$.
+`MODEL / ARGUED` Record one exact population hit probability at each setting. Over all laws of $v=|2t-1|$ supported on at most two points, three settings are necessary and sufficient in the worst case. For the point mass at either endpoint, one positive-length reading suffices because the kernel attains its strict extrema there. The lengths $h,2h,3h$ work for every $0<h\le\pi/6$. The atoms may lie at the endpoints or merge, and a weight may vanish. The single-trial kernel is $f_L(v)=[\cos(Lv)-\cos L]^2/4$, so the reading is $F(L)=\mathbb E[f_L(v)]$.
 
 Fix the first length $0<L_1\le\pi/2$ and a point $v_0\in(0,1)$. Since $f_{L_1}$ is strictly decreasing, every pair $0<v_1<v_0<v_2<1$ can match the first reading of $\delta_{v_0}$. Assign probability
 
