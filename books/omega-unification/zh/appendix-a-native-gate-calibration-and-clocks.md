@@ -168,7 +168,7 @@ $$
 
 ## 从点击奇偶读出素数相位 {#ou-app-retained-click-prime-phase}
 
-在这个模型中，若一组点击共用一个偏置，把三个偏置下的总体奇偶期望合在一起，就能读出高度分布的复相位。固定 $n\ge2$，从平稳分布 $\mu$ 抽高度 $\gamma$，独立均匀抽 $j\in\{0,\ldots,n-1\}$，置 $\theta=u\gamma+2\pi j/n$。每个间隙以概率 $\rho$ 保留整对 $(\gamma,j)$，其余情形从同一乘积分布重抽。初态、各次保留决定和各组新抽样均独立。给定隐藏轨迹，各次点击条件独立，成功率为 $(1+\cos(\theta-\beta))/2$，同一记录内偏置 $\beta$ 固定。
+在这个模型中，若各频率使用同一正留存率，零频读数先给出标定尺度。用此尺度归一化目标频率处三个偏置的总体奇偶期望之复合量，便得到高度分布的复相位。固定 $n\ge2$，从平稳分布 $\mu$ 抽高度 $\gamma$，独立均匀抽 $j\in\{0,\ldots,n-1\}$，置 $\theta=u\gamma+2\pi j/n$。每个间隙以概率 $\rho$ 保留整对 $(\gamma,j)$，其余情形从同一乘积分布重抽。初态、各次保留决定和各组新抽样均独立。给定隐藏轨迹，各次点击条件独立，成功率为 $(1+\cos(\theta-\beta))/2$，同一记录内偏置 $\beta$ 固定。
 
 ::: {.theorem #ou-binary-history-leading-moment lean="D5/S3/Observer/Conditioning/BinaryHistoryMomentParity.word_parity"}
 在保留或重抽的二元历史矩递推中，取实数矩序列 $M,N$ 及实参数 $\rho$。若 $M_k=N_k$ 对 $0\le k<n$ 成立，则任意长 $n\ge1$ 的二元字在两序列下所得数值之差为 $\rho^{n-1}(-1)^{\#\mathrm{失败}}(M_n-N_n)$。在上述概率模型中，$M_k,N_k$ 是单次潜在成功率的 $k$ 阶矩，二元字对应有序事件。
