@@ -1016,6 +1016,14 @@ H(s)=e^s\sum_{n\ge1}n^2 e^{-sn^2},\qquad
 $$
 第一式在每个 $s>0$ 收敛，第二式是网格间距为 $\sqrt s$ 的黎曼和。若观察者只保留对径点 $u,-u$ 取值相同的标量场，则只余偶数 $\ell$、即奇数 $n$，热迹首项减半。空间商 $\mathbb{RP}^3$ 的体积也从 $2\pi^2$ 减半。两空间都齐性，对角热核等于热迹除以体积，故二者在 $s\downarrow0$ 时均渐近于 $(4\pi s)^{-3/2}$。有穷体积与任意小扩散尺度可以并存。要将某个有理门的有限求和解释为连续路径积分，还需指定路径权重、细分方式及极限的意义。
 
+<a id="mirror-arc-clock-reconstruct-speed-resolution"></a>
+
+**从[有限站点的读数](#mirror-clock-stations-invisible-speed-orders)逼近逐点速率，误差来自哪里？** `MODEL` 令 $x$ 为无折返圆弧的弧长，$D(x)=t(x)-\tau(x)$ 表示首次到站时的钟差，允许有限次停留。沿移动段取 $\nu(x)=v/(1+\sqrt{1-v^2})$。任意两站都有 $D(b)-D(a)=\int_a^b\nu(x)\,dx$。停留时两钟积累相等，因而改变停留安排仍可给出同一条 $D$ 曲线。稠密的精确钟差通过连续性确定 $D$，微分便给出几乎处处的移动参数 $\nu$，进而得到 $v=2\nu/(1+\nu^2)$。
+
+`ARGUED` 若先验上 $|\nu(x)-\nu(y)|\le K|x-y|$，用距离为 $h$ 的两站估计中点的 $\nu$。对区间内点到中点的距离作平均得 $h/4$，所以用两站之间的平均参数代替中点值，偏差至多 $Kh/4$。只看此区间的平均值 $m$ 时，取 $\nu(x)=m\pm K(|x-h/2|-h/4)$，其中 $0\le x\le h$ 且选取 $m,h$ 使两个剖面都在容许速率范围内。两者同均值，中点分居 $m\mp Kh/4$，说明该界可以达到。
+
+若两站的钟差读数各有至多 $\epsilon$ 的绝对误差，差分估计的中点误差至多 $Kh/4+2\epsilon/h$。当 $K,\epsilon>0$ 且观测范围允许时，取 $h=\sqrt{8\epsilon/K}$ 使这个上界降至 $\sqrt{2K\epsilon}$。正向求平均会把逐点输入的最大误差控制在原界内。反求速率时，两站读数的误差相减再除以 $h$，间距越小，这一项越大。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
