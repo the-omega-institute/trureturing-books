@@ -739,9 +739,11 @@ For a repeatably prepared starting tick, fix the input Bloch vector to $(0,3/5,4
 **Which continuous three-axis readings compose when one arc and two arcs have different lengths?** `MODEL` Let short arcs of angles $a,b$ meet at a right angle, with direct arc angle $c$, all below $\pi/2$. Set $T(a)=-K\log\cos a$ for $K>0$. The spherical identity $\cos c=\cos a\cos b$ gives $T(c)=T(a)+T(b)$. Read the unoriented axis by conjugation with the left rotor, with $i\to j\to k\to i$ as the forward direction. Label no net change, one forward change, and one reverse change by $0,1,2$ modulo three. Assume independent increments over disjoint clock intervals, a law depending only on elapsed time, and probability tending to one of retaining the initial axis as $t\downarrow0$. [Orthogonal short arcs and the logarithmic clock](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
 
 `ARGUED` Write $p_j(t)$ for these probabilities, put $\omega=e^{2\pi i/3}$ and let $z(t)=\sum_{j=0}^2p_j(t)\omega^j$. Composition gives $z(t+s)=z(t)z(s)$. A zero would persist under repeated halving, contradicting continuity at zero and $z(0)=1$. A continuous logarithm near zero is additive there, giving $z(t)=e^{\kappa t}$ for a complex constant $\kappa$ and then for all nonnegative times by composition. Fourier inversion yields $p_j=(1+2\operatorname{Re}(z\omega^{-j}))/3$. In particular, all three probabilities are right differentiable at zero. The rates $\lambda_+=p_1'(0+)$ and $\lambda_-=p_2'(0+)$ are nonnegative because the two probabilities start at zero. Differentiating gives
+
 $$
 z(t)=\exp\!\left(\left[-\frac32(\lambda_++\lambda_-)+i\frac{\sqrt3}{2}(\lambda_+-\lambda_-)\right]t\right).
 $$
+
 Conversely, take independent forward and reverse Poisson counts with these rates, and reduce their difference modulo three. This realizes every law in the formula. The distribution of the final axis on the direct arc equals the distribution obtained by composing the increments on the two orthogonal arcs.
 
 An interval can contain no gate event, with probability $e^{-(\lambda_++\lambda_-)t}$. Requiring exactly one native gate in every shortened interval would always move the unoriented axis. For two independent half-steps to have the same law as one such full step, the forward half-step probability $r$ must satisfy $2r(1-r)=0$, the probability of returning to the starting axis. The directions would then be deterministic and alternate across successive dyadic levels. A change of axis at arbitrarily small positive times precludes continuity at zero. This equality concerns the probabilities of the specified observations. A coherent path-amplitude model also requires phases and a recombination rule.
@@ -751,10 +753,12 @@ An interval can contain no gate event, with probability $e^{-(\lambda_++\lambda_
 **If two words give the same endpoint map on every input, can the intermediate point on the longer route also be a finite-clock right corner?** `MODEL` Take $C(q)=bq\bar b$ with $b=(1+i+j+k)/2$. A single $C$ and two applications of $C^{-1}$ agree on every input. For a real unit quaternion $q=(w,x,y,z)$ let $m=C^{-1}q$ be the intermediate point and $d=Cq$ the endpoint. Connect successive points by short great-circle arcs in the unit three-sphere. For each arc with positive endpoint inner product $u$, use the clock $-K\log u$, $K>0$.
 
 `ARGUED` The action of $C$ cycles the three imaginary coordinates. Every off-diagonal entry of the Gram matrix of $q,m,d$ equals $u=w^2+xy+yz+zx$. For $0<u<1$, the two unit tangents from $m$ towards $q,d$ are $(q-um)/\sqrt{1-u^2}$ and $(d-um)/\sqrt{1-u^2}$. Their angle $\beta$ satisfies
+
 $$
 \epsilon=\cos\beta=\frac{u-u^2}{1-u^2}=\frac{u}{1+u},\qquad
 T_{\rm two}-T_{\rm one}=-K\log u=K\log\frac{1-\epsilon}{\epsilon}.
 $$
+
 All three candidate arcs carry the same clock cost. Every $0<u<1$ is realized by $q=(\sqrt u,\sqrt{1-u},0,0)$. As this gate orbit approaches a right corner, the excess clock time diverges at the displayed rate. At $u=0$, for example $q=i$, all three ordinary arc lengths are $\pi/2$ and the tangents at the intermediate point are perpendicular. Both logarithmic times diverge there. The excess time is defined on $u>0$ and has the one-sided limit just derived. At $u=1$ all three points coincide, so the corner angle is undefined there and tends to $\pi/3$ from within the domain. The full endpoint maps agree throughout this example, with a distinct, measurable time difference once the arc clock is specified.
 
 <a id="mirror-native-correlated-step-directions"></a>
@@ -762,9 +766,11 @@ All three candidate arcs carry the same clock cost. Every $0<u<1$ is realized by
 **When can two gates with correlated directions give the one-gate reading in the same frame?** `MODEL` Keep the [one-step axis measurement](#mirror-native-one-two-random-frames) on $(i,j,k)$. Each of the two steps has forward-cycle probability $p$, as does the single step, and their joint law is now part of the preparation. Let $e$ be the probability that their directions differ. Equal marginals force each of the two opposite-direction orders to have probability $e/2$. The composed axis thus has distribution $(e,1-p-e/2,p-e/2)$.
 
 `ARGUED` In comparison with the one-step law $(0,p,1-p)$, the differences on the two noninitial axes are $e/2\pm(2p-1)$. The total variation distance is
+
 $$
 d_{\rm TV}=\frac e2+\max\left\{\frac e2,|2p-1|\right\}.
 $$
+
 The axis laws coincide exactly when the directions are fair and the two steps always take the same direction. This condition suffices for the axis measurement. To compare the entire gates one must also specify the bilateral rotors.
 
 Let $b=(1+i+j+k)/2$ and use $G_+(q)=bq\bar b$ and $G_-(q)=\bar bqb$. Since $b^3=-1$, we have $G_+^2=G_-$ and $G_-^2=G_+$. Draw a fair sign $S$. Execute $G_S$ once in one arm and $G_{-S}$ twice in the other. In each paired realization the two arms give the same output for every input quaternion. On axis $i$ with $S=+$, the first arm follows $i\to j$ and the second follows $i\to k\to j$. Consecutive axes are perpendicular on each leg. Recording the intermediate $k$ distinguishes the second route. The composition specifies the endpoint map. A clock comparison also requires a timing law for the segments in each arm.
