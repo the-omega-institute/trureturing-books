@@ -208,7 +208,7 @@
 
 更奇妙的是，这座 `0 ⇉ 1/2 ⇉ 1` 双圆弧跨赤道等宽自对偶结构，即将原封不动地在[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)（尤见收官节[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)）的算术宇宙中再度奏响——在那里，当下赤道 $u = \frac{1}{2}$ 化身为完备黎曼函数反射对称 $\xi(s) = \xi(1 - s)$ 的**临界脊线 $\operatorname{Re}(s) = \frac{1}{2}$**，而过去—未来共轭双圆弧的等幅锁相与 $m$ 步拉锯平衡，恰恰锁定了素数极小圆弧路径积分与因果腔体零折角闭合的赤道谱守恒条件！
 
-请先在下方完整交互实验室中亲手探索 `OMEGA//DIAMOND-ARC` 的五张实验卡，随后翻开[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)。
+请先在下方完整交互实验室中亲手探索 `OMEGA//DIAMOND-ARC` 的五张递进实验卡，随后步入收官节[§30.5](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md#sec-ch30-minimal-arc-rational-path-integral-and-volume-clock-duality)，在原初极小圆弧时空体 $\mathcal{B}_\Omega$ 的肚腹内部全面展开无超越数有理路径束求和、区域固有时流速分异、空间体积—时钟流速双向反比互生律、横向球面月牙几何相位与“空间—观察者—时间”选择切割闭环！
 
 ::: {.viz src="dual-arc-spacetime-body-causal-diamond-sandbox" height="620"}
 **原初极小圆弧时空体 $\mathcal{B}_\Omega$ 与光锥因果小菱形 $\diamondsuit$ 切线包络解构完整交互实验室（`dual-arc-spacetime-body-causal-diamond-sandbox`，`OMEGA//DIAMOND-ARC`）。** 自由切换双透镜并遍历全部五张递进实验卡——从有理子午环 $\mathbb{QP}^1$ 优劣双弧、`0 ⇉ 1/2 ⇉ 1` 共轭双弧纺锤体积、纯有理凯莱斜率对合点对，直抵两步平直切线补丁的四维 $7.29\times$ 切线耳朵虚胖与彭罗斯共形钻石尖角审计（紫色绘制三维极小圆弧时空体 $\mathcal{B}_\Omega$ 与母球 $\mathbb{T}_3$，青色绘制前向弧 $\Gamma_+$、内部因果短弧 $\Gamma_{\mathrm{in}}$、`u = 1/2` 光滑腰环与精确有理凯莱共轭对，品红色标示共轭回波弧 $\Gamma_-$、绕视界长弧 $\Gamma_{\mathrm{out}}$、外切平直 $45^\circ$ 光锥小菱形 $\diamondsuit$、`u = 1/2` 处 $90^\circ$ 折角环 $\Delta w' = -2$ 及不可达切线耳朵虚胖区 $\diamondsuit \setminus \mathcal{B}_\Omega$，墨色绘制轴向基线与成对相消的内部单纯接缝，琥珀色严格标示激活控件与舞台投影手柄，红色严格专用于右栏依据面板与原理抽屉内的 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与八条通用冻结定理）。

@@ -724,23 +724,26 @@ Linear frame readings provide an upper bound on the gap. The average of the four
 
 Both residuals are mean squares over Haar-distributed starting frames. An experiment can pair the readings before and after each replacement at the same starting frame and bound the residuals using its calibrated sampling and detector errors. For a fixed finite set of starting frames, one can choose a continuous reading supported in an open set disjoint from all visited frames. Its measured residuals vanish although its Haar variance is positive.
 
+### How much frame variation can one terminal replacement axis control? {#ou-native-corner-single-axis-bandwidth}
+
+`MODEL` Keep only the terminal replacement about $k$ at $t=1/2$. Write $C_\phi$ for the positive rotation about $k$. One replacement sends $R$ to $RC_\theta$ with $\theta=2\arctan(1/4)$. Give $SO(3)$ its probability Haar measure. For a square-integrable readout $F$, define
+$$
+(PF)(R)=\frac1{2\pi}\int_0^{2\pi}F(RC_\phi)\,d\phi .
+$$
+This is the conditional mean given the terminal direction $Rk$. Since $\theta/(2\pi)$ is irrational, the readings fixed by one replacement are precisely the functions of $Rk$, up to Haar-null sets. Adding a second axis gives a variance bound in terms of the two residuals. [Two-axis variance bound](#ou-native-corner-haar-gap)
+
+`ARGUED` Suppose the calibrated readout contains only Fourier weights $|m|\le B$ along this right circle action, for an integer $B\ge1$. Distinct weights are orthogonal, and the residual multiplier at weight $m$ has magnitude $2|\sin(m\theta/2)|$. The sharp bound relative to the fiber mean is therefore
+$$
+d_B\,\|F-PF\|_2\le \|F(\,\cdot\, C_\theta)-F\|_2,\qquad
+d_B=\min_{1\le m\le B}2|\sin(m\theta/2)|.
+$$
+Every term in the minimum is attained by a real observable of the frame itself. Set $z(R)=R_{11}+\mathrm i R_{12}$. Then $z(RC_\phi)=e^{-\mathrm i\phi}z(R)$. For $m\ge1$ the continuous reading $\operatorname{Re}(z^m)$ is nonzero, has zero mean on each circle fiber, and its two conjugate weights have residual multipliers of equal magnitude. Choosing a minimizing $m$ gives equality. [Residual calculation for a planar angular bandwidth](appendix-a-two-shape-tangent-clocks.md#ou-clock-precision-harmonics)
+
+This angle also admits an integer calculation. Since $e^{\mathrm i\theta/2}=(4+\mathrm i)/\sqrt{17}$, one has $|\sin(m\theta/2)|=|\operatorname{Im}((4+\mathrm i)^m)|/17^{m/2}$ with a nonzero integer numerator. Among the $B+1$ points $0,\theta,\ldots,B\theta$ modulo $2\pi$, the shortest circular gap between adjacent points is at most $2\pi/(B+1)$. Hence $2\,17^{-B/2}\le d_B\le2\sin(\pi/(B+1))$. For example, at $B=13$ the minimum occurs at $m=13$, giving $d_{13}\approx0.08623$. As the bandwidth grows, normalize the corresponding real readings to unit norm. Their fiber means vanish and their replacement residuals tend to zero.
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
-`ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
-
-$$
-f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
-$$
-
-Each gate acts orthogonally and permutes the planes, so $f$ is gate-invariant. It vanishes on every tested arc. A finite union of proper planes cannot cover the sphere, so choose $c>0$ to give $\max f=M$ for any prescribed $M>1$.
-
-In the left translation frame, add the bilinear tensor $f(q)[X,Y]$ to the flat connection $\nabla^0$, obtaining $\nabla^f$. Each bilateral rotation acts on left coordinates by a single bracket-preserving rotation, so every native gate preserves this connection. The cross-product term preserves the metric and, since $[X,X]=0$, preserves every parametrized great-circle geodesic. Along each chosen arc the frame transport of $\nabla^f$ agrees pointwise with that of $\nabla^0$. Its curvature on left-invariant fields is
-
-$$
-R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
-$$
-
-At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
+With only finite native gate symmetry, a triangle test can miss local curvature. [Counterexample and proof under finite gate symmetry](appendix-a-native-frame-return-tests.md#ou-app-native-finite-frame-symmetry)
 
 ### What do measurements throughout the sphere determine? {#ou-app-spatial-curvature-control}
 
@@ -796,81 +799,30 @@ When each record reports a Hopf direction, axial and transverse correlations can
 
 [Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
-## Four independent relative phases suffice to distinguish twelve frames {#ou-native-character-visibility}
-
-`MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
-
-Fix one of the twelve Hurwitz ray frames and write $O$ for its signed matrix. On each trial draw a single set of offsets $(v,w)$ independently of $\theta$ and retain it for both applications of the same depth-one word. Use the same correlated density for every frame, with respect to normalized Haar measure,
-
-$$
-1+\frac19\sum_{i,j=0}^{2}\cos(v_i-w_j-a_i+b_j),
-\qquad a=(0,18,57)\pi/32,\quad b=(14,43,13)\pi/32 .
-$$
-
-Let $Y$ record whether the starting ray and its next two arrivals are mutually orthogonal. The conditional probability is
-
-$$
-\Pr(Y=1\mid\theta,O)=\frac38-\frac{1}{18\pi^2}
-\sum_{i,j=0}^{2} O_{ji}\cos(\theta_i-\theta_{3+j}+a_i-b_j).
-$$
-
-Every occupied entry of $O$ gives a nonzero Fourier coefficient. Which linear measurements $H=A\theta\pmod{2\pi}$, with $A$ an integer matrix, preserve a distinct joint law of $(H,Y)$ for every frame? [Six-prime preparation and derivation of the conditional probability](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
-
-`ARGUED` The least rank is **four**. At rank four the six possibilities for the integer row lattice are obtained by dropping one of the six phases and retaining all integer differences among the other five. For example, a sender can record four differences relative to one of these five clocks.
-
-To see the criterion, let $\Lambda=A^\top\mathbb Z^m$, where $m$ is the number of rows. A torus character survives averaging on the fibers of $H$ exactly when its index belongs to $\Lambda$. A character that is nontrivial on the kernel averages to zero by translation invariance. At rank four the kernel's identity component is a two-torus. The finite component group is the character dual of $\Lambda_{\mathrm{sat}}/\Lambda$, where $\Lambda_{\mathrm{sat}}=(\operatorname{span}_{\mathbb Q}\Lambda)\cap\mathbb Z^6$. For example, doubling the four reference differences gives the component group $(\mathbb Z/2\mathbb Z)^4$ and removes all nine harmonics from the conditional response. For the depth-one event, the only frame-dependent terms are cosines with the nine frequency vectors $e_i-e_{3+j}$, $0\le i,j<3$. Distinct pairs have different frequencies even up to sign. The conditional probabilities thus distinguish frames exactly by the surviving entries of their signed matrices.
-
-Put two phase coordinates in the same block if their difference belongs to $\Lambda$. A left-right pair is visible within a block. Each frame has a cyclic support $j=i+k\pmod3$ with three signs whose product is one. At least two visible pairs on **each** of the three supports are necessary and sufficient. Two signs determine the third. With only one, two frames on that support have identical joint laws. A block containing $a$ left and $b$ right coordinates contributes $ab$ pairs. The within-block differences have rank $r_0=6-\#\{\text{blocks}\}\le\operatorname{rank}A$. Taking differences from one reference coordinate in each block realizes that partition at rank $r_0$. For $r_0\le3$ there are at most four visible pairs. At $r_0=4$, the partitions $4+2$ and $3+3$ allow at most five and four pairs respectively. A $5+1$ partition leaves two pairs on each support. Its internal differences generate the saturated rank-four sum-zero lattice on those five coordinates. Any rank-four row lattice containing it equals it, which proves the classification.
-
-`CERT` Enumeration of the 203 partitions gives the maximum distinguishable frame counts **1, 3, 5, 8, 12** at measurement ranks zero through four. If the decoder can use arbitrarily many independent trials, the best limiting worst-frame success probabilities at those ranks are $1/12,1/8,1/4,1/2,1$. The upper bounds for measurement rank $r$ come from all partitions with $r_0\le r$. Both optima are attained at $r_0=r$. These two statistics measure different properties of the partition into equal laws. In particular, eight distinct laws at rank three still leave a pair of frames indistinguishable. The scope is the Haar experiment. A finite list of exact heights can allow additional recovery by lookup. [Proof, rank table and exhaustive comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301940809)
-
-## Independent calibration errors and a shared axial drift {#ou-native-independent-and-shared-calibration}
-
-The zero and small-error comparisons use the native transverse probes $j,k$. The nominal preparations are rotation-angle balls of radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$ about the identity and the half-turn about $i$. In the symmetric same-clock S-arc model, the frozen critical-line theorem supplies the nominal half-turn through the Cayley radius. The two comparisons below make different assumptions on how the actual center shifts enter one pair of reports. [One-center axial calibration](https://github.com/the-omega-institute/trureturing-books/pull/4959)
-
-### Independent choices of the two centers {#ou-native-independent-center-offsets}
-
-`ARGUED` Allow independent axial offsets of magnitude at most $2v$ and $2u$ at the first and second centers, respectively. Replacing the first union by the ball of radius $r_1+2v$ gives the exact optimized distance for small $u,v$ and angles near $\pi/4$. The second union is still evaluated with its true boundary. In the one-center problem this substitution sends $(\alpha,t)$ to $(\alpha+v,t-v)$ and preserves $r_2$.
-
-The containing first ball gives a lower bound. Every first lift in the upper-bound witnesses is axial at a signed extreme of the enlarged ball. Each of those endpoints lies in the corresponding extremal shifted ball. This includes the balanced witnesses under small frame perturbations, for which the real component and the transverse phase of the second lift suffice to equalize the active entries. The two signed geodesic witnesses also remain feasible and bound the distance in every frame. Near the nominal tie, compactness and uniqueness of the nominal maximizing frame allow the balanced witness comparison in a neighborhood of that frame. Below the tie, including near zero gap, the containing pair of enlarged balls gives the same geodesic lower bound whenever it lies on the geodesic branch. At $t\le u+v$ the two true unions already meet along the axis.
-
-In the positive-gap transition region, the geodesic branch is
-
-$$
-2\sin(t-v-u)\cos(\alpha+v-u-\pi/4).
-$$
-
-The balanced branch uses the one-center equation $b\cos u+a_+(b)\sin u=B$, with $B=\cos(r_2/2)$ and with $h,K$ now the sine and cosine of $r_1+2v$. If $t_{\rm union}(\alpha,2u)$ denotes the one-center switch, the independent-error switch is $v+t_{\rm union}(\alpha+v,2u)$. At the nominal tie, the slopes with respect to the first and second angular budgets $2v,2u$ are enclosed by $(0.26249,0.26250)$ and $(1.18637,1.18638)$, respectively. [Nominal branches and finite-gap witnesses](https://github.com/the-omega-institute/trureturing-books/pull/4940)
-
-### One offset common to the two preparations {#ou-native-shared-center-offset}
-
-`ARGUED` Now compare reports with one common offset $s\in[-e,e]$. Both centers are left multiplied by a rotation $A_s$ about $i$. If $d(F)$ is the nominal box distance in frame $F$, the shared-offset optimum is $\max_F\min_{|s|\le e}d(A_s^{-1}F)$. The common rotation preserves the angular distance $\pi$ between the centers.
-
-At each fixed central strict geodesic gap, the exact optimum in a small parameter neighborhood is $2\sin t\cos(|\alpha-\pi/4|+e)$. The signed axial witness columns are transverse orthogonal pairs of norm $2\sin t$. At the two extreme orientations their lines are mutually separated in projective angle by either $2E$ or $\pi/2-2E$, where $E=|\alpha-\pi/4|+e<\pi/8$. To exceed the proposed bound on both witnesses, a frame must have some line within strictly less than $E$ of a witness line from each orientation. The triangle inequality excludes using the same line by the $2E$ separation and excludes using two orthogonal lines by the $\pi/2-2E$ upper bound. For the diagonal frame, compactness places nominal minimizers near the two axial pairs. The axial projection argument gives the two branch bounds $2\sin t\cos(\alpha-\phi)$ and $2\sin t\cos(\alpha+\phi-\pi/2)$ at a nearby azimuth $\phi$. They are attained by the corresponding axial pairs. Taking $\phi=\pi/4-s$ gives the stated bound, with loss $\sin t\,e^2+O(e^4)$ at $\alpha=\pi/4$. [Nominal axial minimizers](https://github.com/the-omega-institute/trureturing-books/pull/4906)
-
-At each fixed central strict balanced gap the optimum for small drift is instead $F_{\alpha,t}(\pi/4-e)$. Near the nominal tie it is the smaller of this value and the geodesic expression above. Define $c=\cos\phi$, $s_\phi=\sin\phi$, $U=c+s_\phi$, $C=c-s_\phi$, $M=2\sin\alpha\sin t$, and $B=\cos(r_2/2)$. In the balanced pair the first lift is axial and the second has axial coordinate $B$ and real coordinate $a$. Near the nominal positive balance root, put $S=1-B^2-a^2$, $p=M+S$, and $q=2Ba-\sin r_1$. The root and value obey
-
-$$
-qU=(1+C)S+MC,\qquad F_{\alpha,t}(\phi)=ps_\phi+qc=\frac{M+(1+c)S}{U}.
-$$
-
-To see the minimum in the balanced neighborhoods, replacing the first lift at fixed signed $q$ and fixed axial coordinate $b$ decreases the planar component $p$ and the least radius of the transverse squared difference. The strict ratio $a/b>\tan(r_1/2)$ ensures the increase in the second squared real coordinate compensates the removed first transverse mass. Write $P=pc-qs_\phi$ and $Q=ps_\phi+qc$. At fixed transverse mass $S$ the phase optimum near the balanced witness is $Q$ if $Q\ge P+S$, and otherwise $(P+Q+\sqrt{2S^2-(Q-P)^2})/2$. The respective one-sided $a$ derivatives at equality are positive and negative. This forces the boundary $Q=P+S$. Along that boundary the objective increases in $b$ near $B$, as it does at zero drift, so the minimum uses $b=B$. The axial entries remain slack. Reflection gives the other azimuth $\pi/2-\phi$. Since $F_{\alpha,t}$ is increasing near $\pi/4$, the smaller balanced report value occurs at an extreme drift with the diagonal frame.
-
-The three-entry equalization also gives a smooth trial upper bound for each rotated laboratory frame at fixed extreme drift. Conjugation by quarter turns about $i$ rotates its transverse frame derivative through the four quarter turns. Conjugation by a half-turn about $j$ reverses the axial derivative and exchanges the two feasible extremes. The derivatives give a strict first-order decline for any nonzero small change of frame, uniformly by the strict inequalities at zero drift. Compactness confines optimizing frames to the signed-permutation orbit of the nominal one. The pointwise axial bound still applies around the tie, so the shared drift has the stated global optimum.
-
-At the central tie, the derivative of the shared-drift switch with respect to $e$ is exactly $-\cos(\pi/8)$. Let $\Delta_0=F_{\pi/4,t}(\pi/4)-2\sin t$. The derivative is $-\partial_\phi F_{\pi/4,t_*}(\pi/4)/(-\partial_t\Delta_0)$ because the geodesic branch has zero first-order drift loss there. To verify the ratio, put $r=\sqrt2$ and $d=\sqrt{1-B^2}/B$. At the tie $a/B=2-d$ and $d^2+(2+2r)d-(5+2r)=0$. The ratio reduces to $N/D$, where
-
-$$
-N=8d(4+3r)-64-40r,\qquad D=-24d(r+2)+32+24r.
-$$
-
-The difference $N^2-(2+r)D^2/4$ equals $(-704-480r)[d^2+(2+2r)d-(5+2r)]$. The positive ratio is therefore $\cos(\pi/8)$. The signed switch slopes give a test of whether the same-clock readout errors share one rotation or vary independently.
+- <a id="ou-native-character-visibility"></a>[Four independent relative phases suffice to distinguish twelve frames](appendix-a-native-frame-return-tests.md#frame-ou-native-character-visibility)
+- <a id="ou-native-independent-and-shared-calibration"></a>[Independent calibration errors and a shared axial drift](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)
+- <a id="ou-native-independent-center-offsets"></a>[Independent choices of the two centers](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-center-offsets)
+- <a id="ou-native-shared-center-offset"></a>[One offset common to the two preparations](appendix-a-native-frame-return-tests.md#frame-ou-native-shared-center-offset)
 
 <a id="ou-native-six-state-continuation"></a>[Six exact arithmetic states of the native and half-beat words](appendix-a-hopf-fiber-clocks.md#ou-fiber-six-state-native-continuation).
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence-details}
 
-With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. For a known seed whose three coordinates of $R_{q_*}i$ have nonzero, pairwise distinct absolute values, repeat all [four labelled settings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings) on the same unknown bilateral gate at $t_k=\phi+2\pi k/3$, $k=0,1,2$, with one common unknown offset $\phi$. The twelve readings recover the constant and the two first-harmonic coefficients relative to that offset. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. For a known seed whose three coordinates of $R_{q_*}i$ have nonzero, pairwise distinct absolute values, repeat all [four labelled settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings) on the same unknown bilateral gate at $t_k=\phi+2\pi k/3$, $k=0,1,2$, with one common unknown offset $\phi$. The twelve readings recover the constant and the two first-harmonic coefficients relative to that offset. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+
+`ARGUED` With a fixed gate word and the same calibrated real plane at input and output, can survival counts test whether one beat and two beats are equivalent? Take the conjugation half-turn $R$ about $i$ and prepare real unit amplitudes $u+vn$ in $E_n=\operatorname{span}(1,n)$. Each beat applies the same gate word followed by an ideal orthogonal projection. The one-beat route projects back onto $E_n$. The two-beat route projects first onto $E_w$ and then onto $E_n$. A failure ends the trial. Success preserves coherence between the real scalar and $n$ components. The two success maps in coordinates $(u,v)$ are $\operatorname{diag}(1,k)$ and $\operatorname{diag}(1,s)$, where $k=n\cdot Rn$ and $s=(w\cdot Rn)^2$. Returning to the same end scale makes the two projection factors equal by self-adjointness. The survival probability for any input depends only on the squared multiplier. Choose axes with integer homogeneous coordinates, $n=(i+2j)/\sqrt5$ and $w=(i-j+ij)/\sqrt3$. Then $k=-3/5$ and $s=3/5$. When each trial reports only its final pass/fail outcome, every preparation gives the same probabilities on both routes. [The two projection factors](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7322498418)
+
+Interference in the successful output can detect the relative phase. Write $a=3/5$. Give the routes equal prior probabilities and report the same erasure symbol on failure. The difference of the unnormalized success density matrices has zero diagonal and off-diagonal entries of magnitude $2a|uv|$. The common failure contribution cancels. The difference matrix has eigenvalues $\pm2a|uv|$, so every final measurement gives total variation at most $2a|uv|$. Measurement in the $(1\pm n)/\sqrt2$ basis attains the total variation distance $2a|uv|$. A balanced input maximizes this distance at $a$, so the minimum overall error in one independent trial with a required binary decision is $1/5$. With $|u|:|v|=3:5$, the two successful outputs are orthogonal. Every successful trial then identifies the route, and each route succeeds with probability $9/17$. The two figures use different scoring rules. [Survival and phase-sensitive readout](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7325915094)
+
+Suppose the observer gives a route answer with probability $P=3/5$ in a single trial, averaged over the two equally likely routes. What is the smallest overall probability of error? Keep $a=3/5$. The observer knows the target $P$ and chooses the input and measurement before learning which route is used. The observer can answer or abstain after a success and can guess after an erasure. Let $D$ be the probability of a correct answer minus that of a wrong answer, both measured over all trials. The overall error is $(P-D)/2$. At $P=3/5$ an optimal input has $|u|^2=3/8$. Measure every success in the $(1\pm n)/\sqrt2$ basis and abstain on every erasure. The minimum error is $(12-3\sqrt{15})/40$, about $0.95\%$ of all trials or $1.59\%$ of answered trials.
+
+Two weights certify optimality. Average the measurement over the sign symmetry that exchanges the equally likely routes. The two answer effects on the success branch then sum to $\operatorname{diag}(d_0,d_1)$. Write $x=d_0|u|^2$ and $y=d_1a^2|v|^2$. Guessing on a common erasure adds to the answer rate and contributes zero to $D$. Positive semidefiniteness of the two effects gives $D\le 2\sqrt{xy}$. Normalization and the answer rate give $x+y/a^2\le1$ and $x+y\le P$. Here the product $xy$ is largest where the two boundaries meet, at $(x,y)=(3/8,9/40)$, and the measurement above attains the bound. As $P$ varies, $9/17$ is the highest answer rate compatible with zero error. From $17/25$ onward, a balanced input is optimal. For rates above this threshold, guess on erasures as needed to reach the prescribed rate. [Derivation for all answer rates](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7326416388)
+
+When the successful rays already coincide, the success and failure counts can still depend on detector efficiency. Take the single-projection success amplitude $A=\operatorname{diag}(1,1/\sqrt2)$ and the double-projection amplitude $B=R_\theta A R_\theta^{\mathsf T}A$, where $R_\theta$ is a plane rotation. With the input and output frames aligned separately, the amplitudes differ by a positive scalar at $\cos^2\theta=3\sqrt2-4$. Put $\rho=1/\sqrt2$. The determinant ratio gives a success probability for two projections equal to $\rho$ times that for one. Let the detector efficiencies be $e_1,e_2\in[q,1]$ with $0<q\le1$. If $e_1=\rho e_2$, both instruments give the same successful state and the same flag probabilities on every input. Such efficiencies exist precisely when $q\le\rho$.
+
+Give each instrument a transparent reference that bypasses its filter. A success retains the output state, and a failure returns the same flag for both routes. Calibrate both reference paths to implement the identity channel in the input and output frames already chosen for the main experiment. A bypass can do this by compensating the rotation between its input and output frames. Each instrument uses its original detector with fixed efficiency across settings. In the main experiment the maximum trace distance between the reports over all inputs is $|e_1-\rho e_2|$, attained on the fully transmitted axis of the single projection. The reference gives distance $|e_1-e_2|$. Over the allowed efficiencies, the minimum of the larger of these distances is $\max\{q(1-\rho)/(1+\rho),q-\rho\}$. For example, at $q=1/2$ the main experiment alone can give identical reports. With the reference, at least one setting gives distance $0.0857864$ or greater. This calibration example uses half the trace norm for trace distance. [Frame alignment, optimal efficiencies and a replay with an ancilla](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327891552)
+
+The setting can also be drawn at random before the efficiencies are known. For $q\le(1+\rho)/2$, run the main experiment with probability $1/(1+\rho)$ and use the transparent reference on the remaining trials. Guess a single projection after a success in the main experiment or a failure in the reference. Guess two projections otherwise. Use the fully transmitted axis in the main experiment. The two routes then give probabilities of guessing a single projection that differ by $[(e_1-\rho e_2)-\rho(e_1-e_2)]/(1+\rho)=e_1(1-\rho)/(1+\rho)$, so the second detector's unknown efficiency cancels. For $q>(1+\rho)/2$, run the main experiment alone and guess a single projection on success. Each rule attains the sharp bound in its range because the efficiency pair attaining that bound limits the report distance in every setting. With equal route priors and $q=1/2$, the worst-case error for one trial is about $45.71\%$.
 
 <a id="ou-unread-spin-input-registration"></a>
 
