@@ -119,6 +119,7 @@
     - [Recovering Clock Rates from Arrival Proper Time](appendix-a-clock-rate-inversion.md)
     - [Recovering the Slow-Route Lapse from Threshold Curvature](appendix-a-clock-threshold-second-response.md)
     - [Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)
+    - [Matched waist paths and rational transport closure](appendix-a-waist-rational-closure.md)
 - [Appendix H Discrete Regge Gravity Stability, Four-Graviton Vertices, and Transfer-Spectrum Reflection Positivity](appendix-h.md)
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
     - [The squared-edge inner product and the transverse traceless residue](appendix-h-regge-edge-norm.md)

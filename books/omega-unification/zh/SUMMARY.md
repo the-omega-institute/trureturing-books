@@ -119,6 +119,7 @@
     - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
     - [由重逢阈值的二阶响应恢复慢路钟速](appendix-a-clock-threshold-second-response.md)
     - [腰部等时设计](appendix-a-waist-equal-time-designs.md)
+    - [腰面等长路径与有理输运闭合](appendix-a-waist-rational-closure.md)
 - [附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性](appendix-h.md)
   - [H.1 雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
     - [平方边长的内积与横向无迹留数](appendix-h-regge-edge-norm.md)
