@@ -205,14 +205,14 @@ The endpoint normal overlap along the constructed three-leg family decreases fro
 
 ### Reading actual equal-time transport through the TFT cubic channel {#ou-body-holonomy-ternary-readout}
 
-`MODEL / ARGUED` The equal-time family above supplies the actual geometry, and [Chapter 15's cubic prime bias](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) supplies the arithmetic input. Conjugating the third slot by registered actual transport lets known preparation and analyzer axes read any prescribed matrix coefficient of that unknown transport. The interface assumption is access on the left qubit to a registered spin lift $S$ of a fixed unknown $G\in SO(3)$ and to its inverse. Here $G$ acts at the common starting tangent space and is independent of the zero and offset draws in the three slots. Register the oriented actual tangent frame with the left Pauli frame. Using the [Choi encoding's $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout), set $\sigma_1=iU(i)$, $\sigma_2=iU(j)$ and $\sigma_3=iU(k)$, where the prefactor $i$ is the complex unit. Write $\sigma(v)=\sum_jv_j\sigma_j$. Then
+`MODEL / ARGUED` The equal-time family above supplies the actual geometry, and [Chapter 15's cubic prime bias](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) supplies the arithmetic input. Left-multiplying the third slot $Z$ by one registered actual transport $S$ gives $XY^{-1}(SZ)$, in which known preparation and analyzer axes read any prescribed matrix coefficient of the unknown transport. The interface supplies an ideal registered spin lift $S$ of a fixed unknown $G\in SO(3)$ on the left qubit; each composite uses one forward $S$ call and requires no $S^{-1}$. The middle slot $Y^{-1}$ retains its existing access by known-label synthesis or separately supplied inverse operations. Here $G$ acts at the common starting tangent space and is independent of the zero and offset draws in the three slots. Register the oriented actual tangent frame with the left Pauli frame. Using the [Choi encoding's $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout), set $\sigma_1=iU(i)$, $\sigma_2=iU(j)$ and $\sigma_3=iU(k)$, where the prefactor $i$ is the complex unit. Write $\sigma(v)=\sum_jv_j\sigma_j$. Then
 
 $$
 \sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v),\qquad
 S\sigma(v)S^\dagger=\sigma(Gv).
 $$
 
-The lift's overall sign cancels in conjugation. A general $G$ moves the third slot's native $A_4$ support into a conjugate subgroup, so the formulas below are computed on two-qubit operator space. The probability law on the native $144$ labels retains its original scope.
+The lift's overall sign cancels in its unitary channel. A general $G$ left-translates the third slot's native $A_4$ support into the coset $GA_4$, so the formulas below are computed on two-qubit operator space. The probability law on the native $144$ labels retains its original scope.
 
 **A uniform cubic channel formula.** Use the cited section's independent sampling, frozen classical RH input and fixed-frequency Landau estimate. Take a cutoff $T$ retaining at least one positive zero, let $N(T)$ count multiplicity, and put
 
@@ -235,27 +235,27 @@ $$
 \overline\Phi_{Y^{-1}}=\mathcal D\otimes\mathcal D+a_T\mathcal K_y^\dagger\otimes\mathcal D+O(e_T).
 $$
 
-Here $\dagger$ is the Hilbert–Schmidt adjoint, whose middle Bloch block is $[y]_\times^{\mathsf T}/2$, with $[v]_\times r=v\times r$. Put $\mathcal C_S(A)=SAS^\dagger$. Replace the third slot by $(\mathcal C_S\otimes\operatorname{id}_R)\circ\Phi_Z\circ(\mathcal C_{S^{-1}}\otimes\operatorname{id}_R)$, conjugating on the left subsystem. Since this conjugation preserves $\mathcal D$, it sends $\mathcal K_z$ to $\mathcal K_{Gz}$. Compose the channels in the multiplication order $XY^{-1}Z$, so the rightmost slot acts first. Independence makes their mean equal the composition of their means. The identities $\mathcal D\mathcal K_v=\mathcal K_v\mathcal D=0$ cancel the linear and quadratic terms, giving
+Here $\dagger$ is the Hilbert–Schmidt adjoint, whose middle Bloch block is $[y]_\times^{\mathsf T}/2$, with $[v]_\times r=v\times r$. Put $\mathcal C_S(A)=SAS^\dagger$ and replace the third slot by $(\mathcal C_S\otimes\operatorname{id}_R)\circ\Phi_Z$. Since $\mathcal C_S\mathcal D=\mathcal D$, its mean is $\mathcal D\otimes\mathcal D+a_T\mathcal K'_z\otimes\mathcal D+O(e_T)$, where $\mathcal K'_z=\mathcal C_S\mathcal K_z$ has Bloch block $G[z]_\times/2$. It vanishes on the identity and has trace-zero output, so $\mathcal D\mathcal K'_z=\mathcal K'_z\mathcal D=0$. Compose as $XY^{-1}(SZ)$: apply $Z,S,Y^{-1},X$ in that order, with $S$ acting on the left subsystem alone. Independence makes the mean equal the composition of the means. Together with the two-sided annihilation identities for $\mathcal K_v$ and its adjoint, this cancels the linear and quadratic terms, giving
 
 $$
 \begin{aligned}
 \overline\Phi_{T,G}&=\mathcal D\otimes\mathcal D
 +a_T^3(\mathscr L_{R_G}\otimes\mathcal D)+\mathcal E_{T,G},\\
-R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}[Gz]_\times}{8},\qquad
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}G[z]_\times}{8},\qquad
 \mathscr L_R(I_2)=0,\quad\mathscr L_R(\sigma(r))=\sigma(Rr),\\
 \| (\mathcal E_{T,G}\otimes\operatorname{id}_A)(\omega)\|_1&\le C e_T.
 \end{aligned}
 $$
 
-The last bound is uniform over every $G$, every finite-dimensional ancilla $A$ and every input state $\omega$. Each slot remainder is a finite signed sum of unitary channels with total absolute weight $O(e_T)$. Conjugation preserves this bound. Replacing the slots one at a time and using the bounded norms of the remaining finite signed sums gives the stated estimate, with a constant independent of $G$ and ancillary dimension. The Haar-phase baseline in every slot is exactly $\mathcal D\otimes\mathcal D$, which remains unchanged after conjugation and composition.
+The last bound is uniform over every $G$, every finite-dimensional ancilla $A$ and every input state $\omega$. Each slot remainder is a finite signed sum of unitary channels with total absolute weight $O(e_T)$. Post-composition by a unitary channel preserves this bound. Replacing the slots one at a time and using the bounded norms of the remaining finite signed sums gives the stated estimate, with a constant independent of $G$ and ancillary dimension. The Haar-phase baseline in every slot is exactly $\mathcal D\otimes\mathcal D$, unchanged after $S$ and composition. For comparison, conjugating the third slot as $SZS^{-1}$ gives block $R_GG^{\mathsf T}$, since $[Gz]_\times=G[z]_\times G^{\mathsf T}$. The blocks differ by the input-coordinate rotation $G^{\mathsf T}$; the forward construction does not call that rotation.
 
-**One matrix coefficient and a two-setting skew analyzer.** Given known unit vectors $v,w$, choose a known unit $x_0\perp w$ and put $m=x_0\times w$. Fix $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$ and program
+**One matrix coefficient and a two-setting skew analyzer.** Given known unit vectors $v,w$, choose known unit vectors $y_0\perp w$ and $z_0\perp v$, and put $m=v\times z_0$. Fix $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$ and program
 
 $$
-x=\lambda x_0,\qquad y=\lambda w,\qquad z=\lambda v.
+x=\lambda w,\qquad y=\lambda y_0,\qquad z=\lambda z_0.
 $$
 
-Prepare $(I_2+\sigma(m))/2$ on the left, any state on the right, and measure $\sigma(w)\otimes I_2$. Let $M_{v,w}(G)$ be its expectation relative to its zero Haar-phase baseline. Since $x_0\cdot w=0$, we have $R_G=-\lambda^3w(x_0\times Gv)^{\mathsf T}/8$ and $(x_0\times Gv)\cdot(x_0\times w)=\langle w,Gv\rangle$. Thus
+Prepare $(I_2+\sigma(m))/2$ on the left, with Bloch vector $+m$, take any state on the right, and measure $\sigma(y_0)\otimes I_2$. Let $M_{v,w}(G)$ be its expectation relative to its zero Haar-phase baseline. The identities $[w]_\times[y_0]_\times^{\mathsf T}=-y_0w^{\mathsf T}$ and $z_0\times(v\times z_0)=v$ give $R_Gm=-\lambda^3y_0\langle w,Gv\rangle/8$. Thus
 
 $$
 M_{v,w}(G)=-\frac{\lambda^3}{8}a_T^3\langle w,Gv\rangle+O(e_T),\qquad
@@ -263,7 +263,7 @@ M_{v,w}(G)=-\frac{\lambda^3}{8}a_T^3\langle w,Gv\rangle+O(e_T),\qquad
 =\langle w,Gv\rangle+O(e_T/a_T^3).
 $$
 
-Choosing $v,w$ among the registered coordinate axes reads a prescribed matrix entry. Exchange $v,w$ and choose a known $x_0$ perpendicular to the new analyzer axis for the second setting. The half difference of the two readings is
+Choosing $v,w$ among the registered coordinate axes reads a prescribed matrix entry. Exchange $v,w$ and choose known $y_0,z_0$ by the same rule for the second setting. The half difference of the two readings is
 
 $$
 \begin{aligned}
@@ -297,7 +297,7 @@ $$
 +o(a_T^3\eta^2).
 $$
 
-Zero counting gives $e_T/a_T^3\asymp(\log T)^4/T$, so it suffices that $T\eta^2/(\log T)^4\to\infty$. If the preceding Cayley overlap sets $\eta=\Theta(\gamma_\ast^{-1})$ at a geometric zero $\gamma_\ast$, then $T=\gamma_\ast^{2+\nu}$ works for every fixed $\nu>0$. The geometric zero is separate from the independently drawn zeros and offsets in the three slots. For sufficiently small scales, the two-setting population readings therefore distinguish the actual equal-clock routes. The conclusion transfers the existing curvature signal into the RH-driven TFT cubic channel. Registered spin access and a common arithmetic timing interface for the complete readout schedule are model premises. Physical realization and resource costs remain to be determined.
+Zero counting gives $e_T/a_T^3\asymp(\log T)^4/T$, so it suffices that $T\eta^2/(\log T)^4\to\infty$. If the preceding Cayley overlap sets $\eta=\Theta(\gamma_\ast^{-1})$ at a geometric zero $\gamma_\ast$, then $T=\gamma_\ast^{2+\nu}$ works for every fixed $\nu>0$. The geometric zero is separate from the independently drawn zeros and offsets in the three slots. For sufficiently small scales, the two-setting population readings therefore distinguish the actual equal-clock routes. The result gives one forward transport access inside each TFT arithmetic composite; subsequent ordinary readout calls and total elapsed time have separate accounting. Directly preparing Bloch vector $v$, applying $S$ and measuring $\sigma(w)$ also gives $\langle w,Gv\rangle$, so this bridge establishes no physical speedup. Registered spin access and a common arithmetic timing interface for the complete readout schedule are model premises; physical realization and resource costs remain to be determined.
 
 ### How many fresh calls distinguish the equal-time routes? {#ou-body-holonomy-fresh-call-budget}
 

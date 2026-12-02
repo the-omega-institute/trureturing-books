@@ -4,14 +4,14 @@
 
 ## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
 
-沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，三个槽的左系数取 $x=\lambda v$、$y=\lambda w$、$z=\lambda v$，右相位仍全为 $\pi/2$。这些相位对两备择相同。设
+沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，在前向复合 $XY^{-1}(S_jZ)$ 中取 $y_0=v,z_0=w$，即左系数 $x=\lambda w$、$y=\lambda v$、$z=\lambda w$，右相位仍全为 $\pi/2$。这些相位对两备择相同。设
 
 $$
-c_T=\frac{\lambda^3a_T^3}{8},\qquad b_j=-v\times G_jv,\qquad
+c_T=\frac{\lambda^3a_T^3}{8},\qquad b_j=w\times G_j^{\mathsf T}w,\qquad
 \Delta_T=c_T\|b_2-b_1\|,\qquad u=\frac{b_2-b_1}{\|b_2-b_1\|}.
 $$
 
-每次调用独立重抽三个槽内的零点及偏移，返回一个已构造复合的作用。隐藏路线 $j\in\{1,2\}$ 在所有调用间不变。自旋提升及其逆用于构造复合，观察者的接口是该复合信道。预算 $n$ 允许任意辅助系统、跨调用纠缠、自适应操作和至多 $n$ 次调用的停止规则。两备择参数的校准与隐藏路线身份的判别是两个实验，以下精确常数把校准视作已给数据，其成本在调用预算之外。
+每次调用独立重抽三个槽内的零点及偏移，返回一个已构造复合的作用。隐藏路线 $j\in\{1,2\}$ 在所有调用间不变。每个复合按 $Z,S_j,Y^{-1},X$ 构造，含一次前向自旋调用；$Y^{-1}$ 保留原有算术访问前提，观察者的接口是该复合信道。在登记基 $e_i$ 中，$(G_j^{\mathsf T}w)_i=\langle w,G_je_i\rangle$，故前向系数读数即可校准 $b_j$，无需逆输运调用。预算 $n$ 允许任意辅助系统、跨调用纠缠、自适应操作和至多 $n$ 次调用的停止规则。两备择参数的校准与隐藏路线身份的判别是两个实验，以下精确常数把校准视作已给数据，其成本在调用预算之外。
 
 **定理（模型内书面推导）。** 当 $T\to\infty$、$\eta\downarrow0$ 且 $e_T=o(a_T^3\eta^2)$ 时，$\Delta_T=\Theta(a_T^3\eta^2)$。实际信道对有一个精确公共模拟，其独立隐藏符号的均值为 $\mp\Delta_T/(2s_T)$，其中 $s_T\to1$。它给出任意上述策略的有限样本成功率上界。
 
@@ -33,7 +33,7 @@ n_{\min}(T,\eta,\delta)\sim
 \frac{4[\Phi_{\rm N}^{-1}(1-\delta)]^2}{\Delta_T^2}.
 $$
 
-固定几何输入轴 $n$ 和输出分析轴 $w$ 已能达到同阶预算，无需校准 $u$。上述最优常数由输入轴 $u$ 及精确到 $o(\Delta_T)$ 的两均值中点达到。所有结论均保留 G.12 的理想登记输运和完整读数计时前提。预算计数的是复合调用，其操作范围独立于直接路线或原始自旋观测的资源比较。
+固定几何输入轴 $n$ 和输出分析轴 $v$ 已能达到同阶预算，无需校准 $u$。上述最优常数由输入轴 $u$ 及精确到 $o(\Delta_T)$ 的两均值中点达到。这里 $\Delta_T$ 是前向构造的间隙，不与第三槽共轭构造的范数间隙作数值等同。所有结论均保留 G.12 的理想登记输运和完整读数计时前提。预算计数独立重抽的复合普通调用，每个复合构造含一次前向自旋访问；它不计算完整物理耗时，也不比较直接路线或原始自旋观测的资源成本。
 
 ## 从实际几何得到秩一差值 {#ou-body-holonomy-call-scale}
 
@@ -43,7 +43,7 @@ $$
 G_j+G_j^{\mathsf T}-2I=-(G_j-I)^{\mathsf T}(G_j-I)=O(\eta^4).
 $$
 
-因此 $\langle w,G_jv\rangle=A_{v,w}(G_j)+O(\eta^4)$。G.12 的曲率展开给出已知常数 $k=XMY/(2\|L^{-1}d\|)>0$，并且
+因此 $\langle w,G_jv\rangle=A_{v,w}(G_j)+O(\eta^4)$。由 $(v\times w)\cdot(w\times G_j^{\mathsf T}w)=-v\cdot G_j^{\mathsf T}w$，G.12 的曲率展开给出已知常数 $k=XMY/(2\|L^{-1}d\|)>0$，并且
 
 $$
 \begin{aligned}
@@ -53,10 +53,10 @@ n\cdot(b_2-b_1)&=-\langle w,(G_2-G_1)v\rangle,\\
 \end{aligned}
 $$
 
-这同时给出范数的下界和 $\Delta_T$ 的阶。记实际两量子比特平均信道为 $\Phi_j=\overline\Phi_{T,G_j}$，$\mathcal D_4=\mathcal D\otimes\mathcal D$。G.12 的一致公式化为
+这同时给出范数的下界和 $\Delta_T$ 的阶。由 $[w]_\times[v]_\times^{\mathsf T}=-vw^{\mathsf T}$、$-w^{\mathsf T}G_j[w]_\times=b_j^{\mathsf T}$，有 $R_{G_j}=\lambda^3vb_j^{\mathsf T}/8$。记实际两量子比特平均信道为 $\Phi_j=\overline\Phi_{T,G_j}$，$\mathcal D_4=\mathcal D\otimes\mathcal D$。G.12 的一致公式化为
 
 $$
-\Phi_j=\mathcal D_4+c_T(\mathscr L_{w b_j^{\mathsf T}}\otimes\mathcal D)+\mathcal E_j,
+\Phi_j=\mathcal D_4+c_T(\mathscr L_{v b_j^{\mathsf T}}\otimes\mathcal D)+\mathcal E_j,
 \qquad
 \sup_{A,\omega}\|(\mathcal E_j\otimes\operatorname{id}_A)(\omega)\|_1\le Ce_T.
 $$
@@ -68,8 +68,8 @@ $$
 令 $\mathcal M=(\Phi_1+\Phi_2)/2$、$\mathcal B=(\Phi_2-\Phi_1)/\Delta_T$。对四维输入用归一化最大纠缠态定义 $J(\mathcal F)=(\mathcal F\otimes\operatorname{id})(|\Omega_4\rangle\langle\Omega_4|)$，其中 $|\Omega_4\rangle=\frac12\sum_{r=1}^4|r\rangle|r\rangle$，输出在前。于是 $J(\mathcal D_4)=I_{16}/16$。差值的主项在任意输入算子 $Z$ 上为
 
 $$
-(\mathscr L_{w u^{\mathsf T}}\otimes\mathcal D)(Z)
-=\frac{\sigma(w)\otimes I_R}{4}
+(\mathscr L_{v u^{\mathsf T}}\otimes\mathcal D)(Z)
+=\frac{\sigma(v)\otimes I_R}{4}
 \operatorname{Tr}[(\sigma(u)\otimes I_R)Z].
 $$
 
@@ -77,7 +77,7 @@ $$
 
 $$
 \begin{aligned}
-J(\mathcal B)&=\frac{(\sigma(w)\otimes I_R)\otimes(\sigma(u)\otimes I_R)^{\mathsf T}}{16}
+J(\mathcal B)&=\frac{(\sigma(v)\otimes I_R)\otimes(\sigma(u)\otimes I_R)^{\mathsf T}}{16}
 +O(e_T/\Delta_T),\\
 \|J(\mathcal B)\|_{\rm op}&=1/16+o(1),\qquad
 J(\mathcal M)=I_{16}/16+o(1).
@@ -109,7 +109,7 @@ $$
 
 ## 校准读出与正态极限 {#ou-body-holonomy-call-power}
 
-每次在左边输入 $(I_2+\sigma(u))/2$，右边输入任意固定态，再测量 $\sigma(w)\otimes I_R$。实际独立符号的均值为
+每次在左边输入 $(I_2+\sigma(u))/2$，右边输入任意固定态，再测量 $\sigma(v)\otimes I_R$。实际独立符号的均值为
 
 $$
 m_j=c_T b_j\cdot u+O(e_T)\to0,\qquad
@@ -135,7 +135,7 @@ $$
 
 ## 固定几何分析轴达到同阶预算 {#ou-body-holonomy-call-fixed-axis}
 
-把输入轴改为已知 $n$，仍测量 $w$。令 $g_T=c_Tk\eta^2=\Theta(\Delta_T)$。由已证的横向投影和一次接合的 $A_{v,w}(G_1)=o(\eta^2)$，实际均值满足
+把输入轴改为已知 $n=v\times w$，仍测量 $v$。令 $g_T=c_Tk\eta^2=\Theta(\Delta_T)$。由已证的横向投影和一次接合的 $A_{v,w}(G_1)=o(\eta^2)$，实际均值满足
 
 $$
 \mu_1=-c_T\langle w,G_1v\rangle+O(e_T)=o(g_T),\qquad

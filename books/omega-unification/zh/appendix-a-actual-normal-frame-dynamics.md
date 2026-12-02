@@ -207,14 +207,14 @@ $$
 
 ### 用 TFT 三次信道读取等时路线的实际输运 {#ou-body-holonomy-ternary-readout}
 
-`MODEL / ARGUED` 上述等时族提供实际几何，[第 15 章的三次素数偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)提供算术输入。把第三槽通过登记的实际输运共轭，就能以已知制备和分析轴读取未知输运的任意指定矩阵元。这里的接口假设是，可以在左量子比特上调用固定未知 $G\in SO(3)$ 的登记自旋提升 $S$ 及其逆。$G$ 作用于同一起始切空间，独立于三个槽的零点和偏移抽样。把有向实际切标架与左 Pauli 标架登记在一起。沿用 [Choi 编码的 $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，取 $\sigma_1=iU(i)$、$\sigma_2=iU(j)$、$\sigma_3=iU(k)$，其中矩阵前的 $i$ 是复单位。写 $\sigma(v)=\sum_jv_j\sigma_j$，则
+`MODEL / ARGUED` 上述等时族提供实际几何，[第 15 章的三次素数偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)提供算术输入。在第三槽 $Z$ 之后左乘一次登记的实际输运 $S$，构成 $XY^{-1}(SZ)$，就能以已知制备和分析轴读取未知输运的任意指定矩阵元。接口提供固定未知 $G\in SO(3)$ 在左量子比特上的理想登记自旋提升 $S$；每个复合只调用一次前向 $S$，无需 $S^{-1}$。中槽 $Y^{-1}$ 仍由原有的已知标签合成或独立逆访问提供。$G$ 作用于同一起始切空间，独立于三个槽的零点和偏移抽样。把有向实际切标架与左 Pauli 标架登记在一起。沿用 [Choi 编码的 $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，取 $\sigma_1=iU(i)$、$\sigma_2=iU(j)$、$\sigma_3=iU(k)$，其中矩阵前的 $i$ 是复单位。写 $\sigma(v)=\sum_jv_j\sigma_j$，则
 
 $$
 \sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v),\qquad
 S\sigma(v)S^\dagger=\sigma(Gv).
 $$
 
-提升的整体符号在共轭中消失。一般 $G$ 把第三槽的原生 $A_4$ 支撑移到共轭子群，下面的公式因此在两量子比特算子空间中计算。原生 $144$ 标签上的概率律保留其原有适用范围。
+提升的整体符号在酉信道中消失。一般 $G$ 把第三槽的原生 $A_4$ 支撑左移到陪集 $GA_4$，下面的公式因此在两量子比特算子空间中计算。原生 $144$ 标签上的概率律保留其原有适用范围。
 
 **一致的三次信道公式。** 使用所引章节相同的独立抽样、冻结经典 RH 输入及固定频率 Landau 估计。取至少保留一个正零点的截止 $T$，令 $N(T)$ 计入重数，设
 
@@ -237,27 +237,27 @@ $$
 \overline\Phi_{Y^{-1}}=\mathcal D\otimes\mathcal D+a_T\mathcal K_y^\dagger\otimes\mathcal D+O(e_T).
 $$
 
-这里 $\dagger$ 是 Hilbert–Schmidt 伴随，其中间 Bloch 块为 $[y]_\times^{\mathsf T}/2$，$[v]_\times r=v\times r$。令 $\mathcal C_S(A)=SAS^\dagger$。第三槽改为 $(\mathcal C_S\otimes\operatorname{id}_R)\circ\Phi_Z\circ(\mathcal C_{S^{-1}}\otimes\operatorname{id}_R)$，共轭只作用于左子系统。因 $\mathcal D$ 在此共轭下不变，$\mathcal K_z$ 变为 $\mathcal K_{Gz}$。按 $XY^{-1}Z$ 的乘法次序复合信道，即最右槽先作用，独立性使平均值等于平均信道的复合。$\mathcal D\mathcal K_v=\mathcal K_v\mathcal D=0$ 消去一次与二次项，故
+这里 $\dagger$ 是 Hilbert–Schmidt 伴随，其中间 Bloch 块为 $[y]_\times^{\mathsf T}/2$，$[v]_\times r=v\times r$。令 $\mathcal C_S(A)=SAS^\dagger$，第三槽改为 $(\mathcal C_S\otimes\operatorname{id}_R)\circ\Phi_Z$。因 $\mathcal C_S\mathcal D=\mathcal D$，其平均值为 $\mathcal D\otimes\mathcal D+a_T\mathcal K'_z\otimes\mathcal D+O(e_T)$，其中 $\mathcal K'_z=\mathcal C_S\mathcal K_z$ 的 Bloch 块为 $G[z]_\times/2$。它在单位矩阵上为零，输出迹恒为零，故 $\mathcal D\mathcal K'_z=\mathcal K'_z\mathcal D=0$。按 $XY^{-1}(SZ)$ 复合，即依次执行 $Z,S,Y^{-1},X$，$S$ 只作用于左子系统。独立性使平均值等于平均信道的复合；结合原有 $\mathcal K_v$ 及其伴随的双侧零化关系，一次与二次项消去，故
 
 $$
 \begin{aligned}
 \overline\Phi_{T,G}&=\mathcal D\otimes\mathcal D
 +a_T^3(\mathscr L_{R_G}\otimes\mathcal D)+\mathcal E_{T,G},\\
-R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}[Gz]_\times}{8},\qquad
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}G[z]_\times}{8},\qquad
 \mathscr L_R(I_2)=0,\quad\mathscr L_R(\sigma(r))=\sigma(Rr),\\
 \| (\mathcal E_{T,G}\otimes\operatorname{id}_A)(\omega)\|_1&\le C e_T.
 \end{aligned}
 $$
 
-末式对所有 $G$、所有有限维辅助系统 $A$ 和输入态 $\omega$ 一致成立。每槽余项是总绝对权 $O(e_T)$ 的有限酉信道有符号和。共轭保留此界，逐槽替换并用其余有限有符号和的有界范数，给出上式，常数独立于 $G$ 和辅助维数。相位 Haar 基线每槽恰为 $\mathcal D\otimes\mathcal D$，共轭后及复合后仍如此。
+末式对所有 $G$、所有有限维辅助系统 $A$ 和输入态 $\omega$ 一致成立。每槽余项是总绝对权 $O(e_T)$ 的有限酉信道有符号和。后接酉信道保留此界，逐槽替换并用其余有限有符号和的有界范数，给出上式，常数独立于 $G$ 和辅助维数。相位 Haar 基线每槽恰为 $\mathcal D\otimes\mathcal D$，后接 $S$ 及复合后仍如此。作为比较，第三槽共轭 $SZS^{-1}$ 的块为 $R_GG^{\mathsf T}$，因为 $[Gz]_\times=G[z]_\times G^{\mathsf T}$；两者相差输入坐标的 $G^{\mathsf T}$ 旋转，前向构造本身不调用此旋转。
 
-**一个矩阵元与两次设置的反对称分析器。** 给定已知单位向量 $v,w$，选已知单位 $x_0\perp w$，令 $m=x_0\times w$。固定 $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$，编程
+**一个矩阵元与两次设置的反对称分析器。** 给定已知单位向量 $v,w$，选已知单位 $y_0\perp w$、$z_0\perp v$，令 $m=v\times z_0$。固定 $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$，编程
 
 $$
-x=\lambda x_0,\qquad y=\lambda w,\qquad z=\lambda v.
+x=\lambda w,\qquad y=\lambda y_0,\qquad z=\lambda z_0.
 $$
 
-左边制备 $(I_2+\sigma(m))/2$，右边制备任意态，测量 $\sigma(w)\otimes I_2$。记相对于其零值相位 Haar 基线的期望为 $M_{v,w}(G)$。由 $x_0\cdot w=0$，有 $R_G=-\lambda^3w(x_0\times Gv)^{\mathsf T}/8$，并且 $(x_0\times Gv)\cdot(x_0\times w)=\langle w,Gv\rangle$。因此
+左边制备 $(I_2+\sigma(m))/2$，其 Bloch 向量为 $+m$，右边制备任意态，测量 $\sigma(y_0)\otimes I_2$。记相对于其零值相位 Haar 基线的期望为 $M_{v,w}(G)$。由 $[w]_\times[y_0]_\times^{\mathsf T}=-y_0w^{\mathsf T}$ 及 $z_0\times(v\times z_0)=v$，有 $R_Gm=-\lambda^3y_0\langle w,Gv\rangle/8$。因此
 
 $$
 M_{v,w}(G)=-\frac{\lambda^3}{8}a_T^3\langle w,Gv\rangle+O(e_T),\qquad
@@ -265,7 +265,7 @@ M_{v,w}(G)=-\frac{\lambda^3}{8}a_T^3\langle w,Gv\rangle+O(e_T),\qquad
 =\langle w,Gv\rangle+O(e_T/a_T^3).
 $$
 
-取 $v,w$ 为登记坐标轴便读出指定矩阵元。交换 $v,w$，重新选择垂直于新分析轴的已知 $x_0$，得到第二次设置。两次读数的半差为
+取 $v,w$ 为登记坐标轴便读出指定矩阵元。交换 $v,w$，按同一规则重新选择已知 $y_0,z_0$，得到第二次设置。两次读数的半差为
 
 $$
 \begin{aligned}
@@ -299,7 +299,7 @@ $$
 +o(a_T^3\eta^2).
 $$
 
-由零点计数，$e_T/a_T^3\asymp(\log T)^4/T$，故可取 $T\eta^2/(\log T)^4\to\infty$。若用前述 Cayley 重叠在几何零点 $\gamma_\ast$ 处设定 $\eta=\Theta(\gamma_\ast^{-1})$，则任意固定 $\nu>0$ 的 $T=\gamma_\ast^{2+\nu}$ 都满足要求。几何零点独立于三个槽各自抽取的零点及偏移。对足够小的尺度，两次设置的平均读数因此区分实际等钟路线。此结论把已有曲率信号传入 RH 驱动的 TFT 三次信道，登记自旋调用与完整读数日程的共同算术计时接口是模型前提。实际装置的实现及资源成本仍待确定。
+由零点计数，$e_T/a_T^3\asymp(\log T)^4/T$，故可取 $T\eta^2/(\log T)^4\to\infty$。若用前述 Cayley 重叠在几何零点 $\gamma_\ast$ 处设定 $\eta=\Theta(\gamma_\ast^{-1})$，则任意固定 $\nu>0$ 的 $T=\gamma_\ast^{2+\nu}$ 都满足要求。几何零点独立于三个槽各自抽取的零点及偏移。对足够小的尺度，两次设置的平均读数因此区分实际等钟路线。结论是每个 TFT 算术复合内部的一次前向输运访问；后续普通读出和完整日程耗时分别计数。直接以 Bloch 向量 $v$ 输入 $S$、测量 $\sigma(w)$ 也得到 $\langle w,Gv\rangle$，因此此桥接不提供物理加速结论。登记自旋调用与完整读数日程的共同算术计时接口是模型前提，实际装置的实现及资源成本仍待确定。
 
 ### 区分等时路线需要多少次新鲜调用？ {#ou-body-holonomy-fresh-call-budget}
 
