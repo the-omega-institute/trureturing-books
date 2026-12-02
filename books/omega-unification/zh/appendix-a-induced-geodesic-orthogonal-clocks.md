@@ -29,3 +29,35 @@ $$
 给定斜向出口钟，两项短腿读数确定绝对纬度 $\lambda>0$ 与角向距离 $\varphi>0$。记 $C=\cos\lambda\cos\varphi$、$\rho=\cos\lambda\sin\varphi$。把腰部水平面识别为有理正交坐标平面。令 $v_j$ 是第 $j$ 条来向的前向水平切线上的有理向量，$\sigma_j$ 是实际度量下有符号子午速度除以水平速度。出口钟通过唯一短测地线的旋转与腰部反射确定斜率绝对值 $\tau>0$。记 $V_j=|v_j|^2$、$d_j=-\tau\sigma_j\sqrt{V_j}\rho$、$D_j=V_j\rho^2-d_j^2$。纬度符号为 $\epsilon_j$ 的出口需要一个水平端点投影 $w_j$，满足 $|w_j|=\rho$、$v_j\cdot w_j=\epsilon_j d_j$。以 $v_j,Jv_j$ 为有理正交基，其中 $J$ 为四分之一转，另一内积的平方须等于 $D_j$。故双有理载体中的出口存在，当且仅当 $C,\sin\lambda,\cos\lambda,d_j$ 均有理且 $D_j$ 为有理平方，允许为零。此时 $(\epsilon_j d_j v_j\pm\sqrt{D_j}\,Jv_j)/V_j$ 给出可能的水平投影。可在这些端点候选上检验守卫同余。实数范围内的直角条件归结为 $|\sigma_j|\tau\le1$。
 
 例如取两条来自双有理法线的短腰部来向，正纬度和角向距离均为 $2\arctan q$，取两个正交方位以及小的正数 $q\in G\mathbb Z_{(G)}$。二者长度及端点重合度相同。从腰部向同样纬度和角向距离出发时，初始导数 $d\lambda/d\varphi>1$。因为正纬度上的角向测地线方程给出 $\lambda''=RR'/\ell^2+2(R'/R)(\lambda')^2<0$。实际斜率还须乘上 $\ell/R(0)$。若把这个斜向钟用于直角出口，就得到 $|\sigma_j|\tau>1$。采用另一个水平钟时，两条来向的出口允许集合也有区别。沿第二方位的水平腿仅与第一来向成直角。
+
+## 腿内重合钟与有符号输运修正 {#ou-physical-leg-interior-clock}
+
+`ARGUED` 在腰部短角向截面中取坐标 $(\lambda,\varphi)$ 及上述两种度量。固定 $U,V>0$，比较从 $(0,0)$ 到 $(tU,tV)$ 的实际最短腿 $P$ 与逆高斯法线短腿 $Q$。两路按相同实际弧长比例 $u$ 对齐。它们的端点重合度相同，腿内钟采用相对起点的 $\tau(\lambda,\varphi)=-\log(\cos\lambda\cos\varphi)$。
+
+对度量 $d^2 d\lambda^2+f(\lambda)^2 d\varphi^2$，记 $a=-f(0)f''(0)/d^2$、$b_1=-f''(0)/f(0)$。用该度量的恒速参数，短测地线为
+
+$$
+tu(U,V)+t^3(u-u^3)(aUV^2/6,-b_1U^2V/3)+O(t^5).
+$$
+
+测地线方程的两个二阶导数截至三次分别为 $-a t^3 UV^2 u$ 与 $2b_1t^3U^2V u$。结合两端点积分便得上述系数。由端点到短测地线的映射解析，两坐标同时反号的等距使展开对 $t$ 为奇函数。取 $r=R(0)$、$\eta=r/\ell$，$Q$ 的系数对 $(a,b_1)$ 为 $(1,1)$，$P$ 的为 $(\eta,\eta^{-1})$。
+
+按相同实际弧长比例比较时，将三次差投影到腰部实际度量 $\operatorname{diag}(\ell^2,r^2)$ 下 $(U,V)$ 的正交补。重参数化只改变沿首阶弦方向的三次分量。由于最短测地线的能量驻值，而且两路的位置和速度相差 $O(t^3)$，两条恒定实际速度的平方相差 $O(t^6)$。其速度方程令三次速度差的实际纵向投影为零。记 $D=\ell^2U^2+r^2V^2$、$\Delta=(1-\eta)UV(V^2/6-U^2/(3\eta))$，投影后的三次系数为 $(\Delta/D)(-r^2V,\ell^2U)$。因此
+
+$$
+\tau_P(u)-\tau_Q(u)= t^4(u^2-u^4)(\ell^2-r^2)UV\,\Delta/D+O(t^6).
+$$
+
+首项来自标量钟的二次部分 $(\lambda^2+\varphi^2)/2$。若按相同实际弧长数值对齐，首项仍相同，因为 $|L_P-L_Q|=O(t^5)$ 而标量钟对 $u$ 的导数为 $O(t^2)$。在避开端点的内部区间，对实际弧长求导得到速率差首项 $t^3(2u-4u^3)(\ell^2-r^2)UV\Delta/D^{3/2}$。这些是沿腿的端点法线重合钟，零–π S 弧切半角的二次时钟使用自身的布朗弧长制备。
+
+两条法线像都在固定角向三维截面的圆 $S^2$ 内。环境空间垂直于截面的方向保持平行，活动切平面按圆球联络输运，因为实际体与法线的切超平面一致。沿 $P$ 后逆向走 $Q$ 的有向面积为 $\mathcal A=\int_P\sin\lambda\,d\varphi-\int_Q\sin\lambda\,d\varphi$。连续有符号提升的相对角在正曲率取向下为 $\mathcal A/2$。在固定角向比例 $u$ 下，三次纬度差为 $-t^3(u-u^3)\Delta/V$。故 $\mathcal A=-t^4\Delta/4+O(t^6)$。腿内重合钟差的首项为 $-4(u^2-u^4)(\ell^2-r^2)UV\mathcal A/D$。端点尺度与登记的角向平面给出校准。
+
+也可以计算精确角度。设终点为 $(\Lambda,\Phi)$，实际角动量为 $p$。由 $\Phi=\ell\int_0^\Lambda p/[R(x)\sqrt{R(x)^2-p^2}]\,dx$ 求唯一的正短程值。代换 $dR=-\ell\sin\lambda\,d\lambda$，第一项面积积分为 $\arccos(p/r)-\arccos(p/R(\Lambda))$。对 $Q$，法线平面方程是 $\tan\lambda=k\sin\varphi$，其中 $k=\tan\Lambda/\sin\Phi$。用 $\cos\varphi$ 代换，得到面积积分 $\arcsin(k/\sqrt{1+k^2})-\arcsin(k\cos\Phi/\sqrt{1+k^2})$。登记纬度符号与角向截面的取向后，上述式子给出有符号修正。
+
+`MODEL / ARGUED` 将腿内重合钟用作保留临界线纵标的已校准右相位。固定一个几何系数非零的内部比例，相位延迟满足 $\delta\asymp t^4$。对完整中心泊松纵标律记 $\Pr(|\Gamma|>T)\sim K\log(T)/T$。有符号相位比较在曝露失配时带有实乘子 $\mathbb E\cos(\delta\Gamma)$。其缺损渐近为 $(\pi K/2)\delta\log(1/\delta)$。截断到 $|\Gamma|\le T$ 且 $T\to\infty$ 时，若 $\delta T\to0$，缺损渐近为 $(K/2)\delta^2T\log T$。若 $\delta T\to c>0$，则渐近为
+
+$$
+K\delta\log(1/\delta)\int_0^c\frac{1-\cos y}{y^2}\,dy.
+$$
+
+取 $c=\infty$ 得到完整系数。尾部计数在离零点有正距离处给出缩放测度 $K y^{-2}\,dy$。近零处用 $1-\cos y\le y^2/2$ 和截断二阶矩 $\mathbb E[\Gamma^2;|\Gamma|\le T]\sim K T\log T$，后二者由尾积分和端点扣除得到。大 $y$ 部分由缩放尾质量控制。固定截断下该延迟给出 $t^8$ 阶缺损。这些读数需要有符号标记相位与登记曝露保持一致。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
