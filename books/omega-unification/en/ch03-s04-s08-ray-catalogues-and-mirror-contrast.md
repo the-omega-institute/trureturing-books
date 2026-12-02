@@ -870,93 +870,27 @@ For the upper bound, prepare two spin-$k/2$ systems in a singlet. Send one side 
 
 <a id="mirror-short-order-calibration-noise"></a>
 
-**How precisely can endpoint counts predict a small order defect?** Use the [forward and inverse-leg calibration](#mirror-inverse-leg-calibrates-order) with known equal short angles $t$ and an unknown fixed axis inner product $d\in(-1,1)$. Put $u=\sin^2(t/2),\ C=1-u$. The quantity to estimate is the separation $D=1-r=2u^2(1-d^2)$ between the two possible orders. Each group makes $n$ independent Bell measurements per setting. The frequencies $\hat p_\pm$ estimate $p_\pm=(C\mp ud)^2$.
-
-`ARGUED` Direct substitution gives the unbiased estimate $1+\cos^2 t-\hat p_+-\hat p_-$. Its variance is $V/n$, where $V=p_+(1-p_+)+p_-(1-p_-)=4u+O(u^2)$. The quantity of interest is of order $u^2$. To maintain a fixed relative root mean square error, this estimator needs a number of shots per setting of order $u^{-3}$, or $t^{-6}$.
-
-Alternatively, use the difference $Z=\hat p_--\hat p_+$. Its mean $\mu=4Cud$ carries the axis inner product, and its variance is again $V/n$. Take $Z_1,Z_2$ from two independent groups. Independence gives
-
-$$
-\widehat D=2u^2-\frac{Z_1Z_2}{8C^2},\qquad
-\mathbb E\widehat D=D,\qquad
-\operatorname{Var}(\widehat D)=\frac{2\mu^2 V/n+(V/n)^2}{64C^4}.
-$$
-
-For each fixed $|d|<1$, choosing $n$ to be a sufficiently large constant times $u^{-1}$ attains the specified relative root mean square precision. This costs order $t^{-2}$ shots as $t$ shrinks. Within this independent Bell measurement scheme the order is necessary if one estimator must attain relative root mean square error at most $1\%$ at both $d=0$ and $d=1/2$. The target values are $2u^2$ and $3u^2/2$. Thresholding at their midpoint discriminates them reliably by the second-moment bound. Yet if $nu\to0$, each shot fails to return with probability $O(u)$, and both settings yield the identical all-returns record with probability tending to one. These counts estimate a property of the two fixed gates. The [order test](#mirror-unknown-axis-short-order-budget) addresses the separate task of identifying the route taken by an unknown sample.
+[How precisely can endpoint counts predict a small order defect?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-short-order-calibration-noise)
 
 <a id="mirror-native-unknown-angle-minimax"></a>
 
-**How should an observer allocate spin weights if only a range of relative rotation angles is calibrated?** `MODEL` Use the [parallel comparator](#mirror-native-parallel-angle-comparator) with $k$ ordinary calls per slot and zero false flags on every projectively equal pair. The alternative half-angle lies in $[\theta_0,\pi/2]$. Put $x=\cos\theta$ and $c=\cos\theta_0$. For the Chebyshev polynomial $U_\ell$ of the second kind, $f_\ell(x)=U_\ell(x)/(\ell+1)$ is the normalized spin character.
-
-`ARGUED` With arbitrary parallel reference systems and endpoint measurements, the minimum worst-case miss probability is
-$$
-\min_{\substack{w_\ell\ge0,\ \sum w_\ell=1\\ \ell=k,k-2,\ldots}}
-\ \max_{0\le x\le c}\left|\sum_\ell w_\ell f_\ell(x)\right|^2.
-$$
-Hold the first slot at identity and purify the input. Zero false flags give the miss effect eigenvalue one on the identity output. Its expectation on the alternative is at least the squared output overlap. Averaging over the unknown axis bounds the mean squared overlap below by the squared modulus of its mean. The latter amplitude is the character sum above, with weights equal to the input probabilities of the spin sectors. The same weights apply for every candidate angle. Conversely, coherently combine the corresponding cross-slot spin singlets with these weights and test for return to the input. For every axis and angle the return probability equals the squared character sum. The optimization thus supplies an attainable performance bound.
-
-At $k=2$ the amplitude is $1-t(1-x^2)$, with $0\le t=4w_2/3\le4/3$. It is monotone in $x^2$, so the endpoints determine its largest absolute value. For $c^2\le1/2$, taking $t=2/(2-c^2)$ gives opposite endpoint values of equal magnitude and optimal miss probability $[c^2/(2-c^2)]^2$. For $c^2>1/2$, take $t=4/3$, giving $[(4c^2-1)/3]^2$. For a single nonzero half-angle with $(k+1)\theta<\pi$, all characters are positive and $\sin y/y$ decreases on $(0,\pi)$. The highest-spin singlet alone then minimizes misses.
+[How should an observer allocate spin weights if only a range of relative rotation angles is calibrated?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-unknown-angle-minimax)
 
 <a id="mirror-native-angle-band-chebyshev-threshold"></a>
 
-**When can a spin preparation attain the best polynomial error bound over a continuous band of rotation angles?** `MODEL` Use the [zero-false-flag parallel comparator](#mirror-native-unknown-angle-minimax) with $N\ge2$ calls per side and $c=\cos\theta_0\in(0,1)$. Let $T_N(\cos t)=\cos(Nt)$ be the first-kind Chebyshev polynomial. Among real polynomials of degree at most $N$ with $A(1)=1$, the unique minimizer of $\max_{[-c,c]}|A|$ is
-$$
-A_*(x)=\frac{T_N(x/c)}{T_N(1/c)} .
-$$
-Interpolate at the descending nodes $x_i=c\cos(i\pi/N)$. The sign of the $i$th Lagrange basis function at $1$ is $(-1)^i$. Interpolation of $A(1)$ together with $T_N(x_i/c)=(-1)^i$ gives $1\le\max|A|\,T_N(1/c)$. Equality fixes the value at every node and hence the whole polynomial. Spin amplitudes have parity $N$, so their maximum modulus is the same on $[0,c]$.
-
-`ARGUED` A physical amplitude must also be a convex combination of the normalized characters $U_\ell(x)/(\ell+1)$. This holds for $A_*$ exactly when
-$$
-N(1-c^2)=N\sin^2\theta_0\ \ge1 .
-$$
-Write $\lambda=1/c$. At $\lambda=1$, the identity $T_N=(U_N-U_{N-2})/2$ leaves just the $U_{N-2}$ coefficient negative. Every character coefficient of $T_N(\lambda x)$ is nondecreasing in $\lambda\ge1$. Indeed the derivative is $NxU_{N-1}(\lambda x)$. To verify its coefficient signs expand the generating function $(1-2x\lambda t+t^2)^{-1}$ as
-$$
-\sum_{m\ge0}(\lambda^2-1)^m t^{2m}
-\left(\sum_{\ell\ge0}U_\ell(x)(\lambda t)^\ell\right)^{m+1}.
-$$
-The product formula $U_iU_j=\sum_{r=0}^{\min(i,j)}U_{i+j-2r}$ preserves coefficient positivity, as does multiplication by $x=U_1/2$. Comparing the two highest powers in $T_N(\lambda x)$ gives the $U_{N-2}$ coefficient $\lambda^{N-2}((N-1)\lambda^2-N)/2$. Its nonnegativity is the stated threshold. Since $U_\ell(1)=\ell+1$, normalization at $1$ converts the nonnegative coefficients to probability weights.
-
-At and above the threshold the optimal worst-case miss probability is exactly $\operatorname{sech}^2(N\operatorname{arcosh}(1/c))$. Below it the feasible weights form a compact set and the unique alternating polynomial is infeasible, so the optimal miss probability is strictly larger. For a fixed nondegenerate angle band this also gives the eventual exponential decay rate with the call count.
+[When can a spin preparation attain the best polynomial error bound over a continuous band of rotation angles?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-angle-band-chebyshev-threshold)
 
 <a id="mirror-native-narrow-angle-confidence"></a>
 
-**How many parallel calls resolve short arcs when both the smallest angle and the tolerated miss probability shrink?** `MODEL` Use the [angle-band comparator](#mirror-native-angle-band-chebyshev-threshold) on all relative half-angles $\theta\in[\theta_0,\pi/2]$, allowing zero false flags on equal gates. Put $c=\cos\theta_0\in(0,1)$, $\eta=\operatorname{arcosh}(1/c)$, and let $N_{\min}$ be the minimum per-slot parallel count for worst-case miss probability at most $\delta\in(0,1)$. The first-kind Chebyshev extremal bound gives $N_{\min}\eta\ge\operatorname{arcosh}(\delta^{-1/2})$.
-
-`ARGUED` An alternative preparation available at every $N$ has amplitude $U_N(x/c)/U_N(1/c)$, since dilation preserves nonnegative character coefficients for the second-kind polynomial. On $0\le x\le c$ the largest modulus of $U_N(x/c)$ is $N+1$, attained at $x=c$. The worst-case miss probability of this preparation is therefore
-$$
-\left(\frac{(N+1)\sinh\eta}{\sinh((N+1)\eta)}\right)^2 .
-$$
-Write $L=\log(1/\sqrt\delta)$ and $y=(N+1)\eta$. For $\eta\le1,\ y\ge1$, the return amplitude is bounded by $6y e^{-y}$. For sufficiently large $L$, choosing $y\ge L+2\log L+4$ and rounding the call count up makes this at most $e^{-L}$. The lower bound and $\eta/\theta_0\to1$ then give, along every joint limit $\theta_0\downarrow0,\ \delta\downarrow0$,
-$$
-N_{\min}\sim\frac{\log(1/\sqrt\delta)}{\theta_0}.
-$$
-For instance, suppose both legs have small spatial angle $t$ and their axes stay at least a fixed $\beta_{\min}\in(0,\pi/2]$ away from both parallel and antiparallel alignment. A universal instrument for testing reversed order may use the half-angle floor $\theta_0=2\arcsin(\sin^2(t/2)\sin\beta_{\min})$. Covering the entire band from this floor to $\pi/2$ takes asymptotically $\log(1/\delta)/(t^2\sin\beta_{\min})$ calls on each side.
+[How many parallel calls resolve short arcs when both the smallest angle and the tolerated miss probability shrink?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-narrow-angle-confidence)
 
 <a id="mirror-three-rational-clock-fringes"></a>
 
-**Can a full fringe scan tell the observer how much weight each equal-budget path carries?** `MODEL` Choose three arcs $\nu=(1/2,1/3,0)$ with the same master beat. Their [rational equatorial clock readings](#mirror-s-arc-rational-equatorial-budget) are $q=(3/5,4/5,1)$. Prepare a pure state with probabilities $p_j$ on three orthogonal path labels, apply phases $\theta q_j$ and project back onto the prepared state. The return probability is $|A_p(\theta)|^2$, with $A_p(\theta)=\sum_jp_j e^{i\theta q_j}$. This specifies both the phase coupling and the output measurement.
-
-`ARGUED` Compare the preparations $p=(1,5,6)/12$ and $w=(3,7,2)/12$. Set $z=e^{i\theta/5}$. Removing the common factor $e^{3i\theta/5}$ from the amplitudes leaves
-
-$$
-F(z)=\frac{(1+2z)(1+3z)}{12},\qquad
-G(z)=\frac{(1+2z)(3+z)}{12}.
-$$
-
-On the unit circle $|1+3z|=|3+z|$, so the return probabilities coincide at **every** $\theta$. Yet the middle clock has respective weights $5/12$ and $7/12$. Reading the middle path directly at the equator on separately prepared trials resolves the ambiguity. An alternative endpoint test requires a calibrated coherent phase reference. Apply the identity on one arm of a control qubit and the phase evolution on the other. Its bright-port probability is $(1+\operatorname{Re}A)/2$. At $\theta=5\pi$ the original return probability is $1/36$ in both cases, while the reference gives bright-port probabilities $5/12$ and $7/12$. The local clocks and the global beat are the same throughout. The additional measurement distinguishes the path populations hidden behind the coincident fringes.
+[Can a full fringe scan tell the observer how much weight each equal-budget path carries?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-fringes)
 
 <a id="mirror-three-rational-clock-phase-inversion"></a>
 
-**Which single phase setting resolves all three path weights best?** `MODEL` Keep the [three rational clocks](#mirror-three-rational-clock-fringes) and read two referenced quadratures at the same $\theta$. They give the complex amplitude $A=\sum_jp_jv_j$, where $v_j=e^{i\theta q_j}$. One real quadrature is an affine function on the probability triangle and leaves indistinguishable interior populations. The two quadratures together locate the weighted centroid of the three phase points $v_j$.
-
-`ARGUED` At $\theta=10\pi/3$ the three phase points in order are $1,e^{2\pi i/3},e^{4\pi i/3}$. Inversion and error conversion then take the form
-
-$$
-p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
-\qquad \|\Delta p\|_2=\sqrt{2/3}\,|\Delta A|.
-$$
-
-The design maximizes the smallest amplitude response $|\Delta A|/\|\Delta p\|_2$ over real zero-sum perturbations. To bound this response, subtract their mean $\bar v$ from the three phase columns. The two squared singular values of the resulting real map on the zero-sum plane sum to $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$. The smaller squared value is at most $3/2$. The equilateral setting attains $3/2$ in both directions, giving the stated conversion. Equality requires the three unit phases to have zero sum, so they form an equilateral triangle. All optimal settings therefore satisfy $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$. This criterion concerns errors in calibrated complex amplitude. With finite quadrature counts their sampling variances must be propagated separately.
+[Which single phase setting resolves all three path weights best?](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-phase-inversion)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
