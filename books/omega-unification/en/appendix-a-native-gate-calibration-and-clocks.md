@@ -601,6 +601,30 @@ $$
 
 For fixed leg lengths, an orthonormal frame for the middle plane, the normalized initial residual and its positive complement recover all four vertices from these readings. Each point of the unit circle corresponds to one ordered $SO(4)$ orbit. At clock agreement, $r=0$ and $|D|$ is maximal. When $D=0$, the route has rank three and $r=\pm t_1t_3$.
 
+`ARGUED` Once the experimenter drops the directional labels of the tangent frames, can the closed-loop trace still distinguish routes with two local right turns? Give the three-leg route angles $(a,b,a)$ and write $s=\cos a$, $C=\cos b$, $L=2a+b<\pi/2$, and $p=g$. Two legs $\alpha,\beta$ can match the endpoints and total length exactly when $\cos L<p\le\cos^2(L/2)$, because $2p=\cos L+\cos(\alpha-\beta)$. Rotate the two routes to the same signed endpoints. Their length, elapsed time and proper time then agree at a common speed in the [static product spacetime](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport). Close each route along the same short arc. The normalized trace $M=\operatorname{tr}F/3$ records only the principal rotation angle.
+
+Set $k=\cos(L/2)$, $x=\sqrt{1+p-k^2}$, $m=\sqrt{1+C}/[\sqrt{2}(1+s)]$, and $B(p)=m[1+2s+s^2(1-C)+p]$. The lift of the short arc $q\to r$ is $(1+rq)/\sqrt{2(1+q\cdot r)}$. Expanding the three or four closed-loop factors gives Clifford scalar parts $(k+x)/\sqrt{2(1+p)}$ for two legs and $B(p)/\sqrt{2(1+p)}$ for three. Both are positive, and $M$ is $4/3$ times the square of the scalar part minus $1/3$. The traces therefore agree exactly when
+
+$$
+P(x)=mx^2-x+m[2s+s^2(1-C)+k^2]-k=0.
+$$
+
+Fix $u=\tan(a/2)\in(0,1/5]$ and vary the middle leg through $\lambda=\tan(b/2)/u$. The discriminant is
+
+$$
+\Delta=\frac{u^4(\lambda^4-4\lambda^3-2\lambda^2-4\lambda+1)}{(1+\lambda^2u^2)^2}.
+$$
+
+The quartic in the numerator has one zero $\lambda_*\approx0.2168453354$ in $(1/5,1/4)$. Dividing by $\lambda^2$ gives $\lambda_*+\lambda_*^{-1}=2+2\sqrt2$. The double root $x_*=1/(2m)$ satisfies $k<x_*<1$, since $\sqrt{1+\lambda_*^2u^2}\,x_*=(1+\lambda_*^2u^2)/(1+u^2)$ and $\sqrt{1+\lambda_*^2u^2}\,k=(1-u^2-2\lambda_*u^2)/(1+u^2)$. Substituting $p_*=x_*^2+k^2-1$ into $r/(1-s^2)$ gives
+
+$$
+\frac{p_*-s^2C}{1-s^2}=
+\frac{-2-u^2+2\lambda_*^2+\lambda_*^4u^2-4(1-u^2)\lambda_*}
+     {4(1+\lambda_*^2u^2)}\in(-1,0).
+$$
+
+Thus the three-leg route is nonplanar at the double root, and both routes lie inside the feasible range. As $\lambda$ passes through $\lambda_*$ from below, two endpoint overlaps with equal traces merge and then disappear. At the critical setting the exact trace gap is $2[B(p)+k+x]m(x-x_*)^2/[3(1+p)]$, with $x-x_*=(p-p_*)/(x+x_*)$. Inverting this gap bounds $|p-p_*|$ at square-root order, attained by perturbations on either side. For $u=1/5$, the overlap is $p_*\approx0.7463074853$ and the normalized trace is about $0.9987641471$. For two routes that still have the same trace, the oriented exchange reading below retains the nonzero volume of the three-leg route.
+
 Transport along the three legs and return along the direct short arc. For the transverse exchange reading $\chi$ of the preceding section, the exact formula throughout this family is
 
 $$

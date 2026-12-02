@@ -159,7 +159,9 @@ A=\frac17\begin{pmatrix}5&1\\1&5\end{pmatrix},\qquad
 A^{-1}=\frac1{24}\begin{pmatrix}35&-7\\-7&35\end{pmatrix}.
 $$
 
-This calculation works for arbitrary weights on the two known addresses. Unordered readings determine the sum and the absolute difference of the weights. With error at most $\eta$ per reading, the closed error boxes for a weight vector and its swap are disjoint exactly when $2\eta<(4/7)|w_8-w_9|$.
+`MODEL` Treat the weights at the two known addresses as model inputs. When comparing a pair of weights with its swap, label the reports by the left and right window centers. Write the reported pair as $Y(w)+e$, allowing any error pair $e$ in the closed box $[-\eta,\eta]^2$, with $\eta\ge0$.
+
+`ARGUED` Write $Pw=(w_9,w_8)^{\mathsf T}$. The response matrix above gives $Y(w)-Y(Pw)=(4/7)(w_8-w_9)(1,-1)^{\mathsf T}$. The centers are $(4/7)|w_8-w_9|$ apart in each coordinate, so the boxes are disjoint exactly when $2\eta<(4/7)|w_8-w_9|$. When the distance is positive and equals $2\eta$, they meet only at the midpoint of the centers. For error-free readings, $Y_L+Y_R=(6/7)(w_8+w_9)$ and $|Y_L-Y_R|=(4/7)|w_8-w_9|$. Once the window labels are dropped, the unordered readings and these two quantities determine each other.
 
 `ARGUED` Now use the actual zeta zeros under classical RH [@thm-ou-ch03-imported-rh]. The projection $\rho\mapsto\gamma$ can be inverted by $\rho=1/2+i\gamma$ and counts each occurrence with its analytic multiplicity. An even test folds together the conjugate halves, and $\zeta(1/2)\ne0$ excludes ordinate $0$. With the angular-frequency convention $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$, use
 
@@ -219,9 +221,11 @@ $$
 
 With fixed windows and backgrounds, the first kernel's recovery bias has a nonzero cubic term. The ratio of the second kernel's recovery bias to the first's, measured in the maximum norm, is $O(\log(2H)/H)$.
 
-If the readings also carry errors $e$ with $\|e\|_\infty\le\eta$, the exact worst recovery error under $A^{-1}$ is $\|A^{-1}E_k(H)\|_\infty+7\eta/4$. In a recovery coordinate with maximal absolute bias, take the two errors with the signs of the corresponding inverse row, or reverse both signs to align with the bias.
+`MODEL` To compare the two hypotheses at a finite height $H$, specify a calibrated truncated reading $Y_{k,H}(v)$ for each $v\in\{w,Pw\}$ and define $E_k(H;v)=Y_{k,H}(v)-Av$. The report is $Y_{k,H}(v)+e$, allowing any error in the closed box $\|e\|_\infty\le\eta_{\rm rep}$ with $\eta_{\rm rep}\ge0$. For the actual $\zeta$ spectrum above this gives $E_k(H;w)=E_k(H)$. The swapped hypothesis needs its own specified truncated reading.
 
-`CERT` Take $w=(\log 2/\sqrt 8,\log 3/3)^{\mathsf T}$ and set the additional error to zero. Use $144$-bit Arb ball arithmetic in python-flint 0.9.0 and the right-closed prefix of the actual positive ordinates, counted with multiplicity. [144-bit certificate and output](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
+`ARGUED` After applying $A^{-1}$, the exact worst error relative to $v$ is $\|A^{-1}E_k(H;v)\|_\infty+7\eta_{\rm rep}/4$. Choose a recovery coordinate with maximal absolute truncation bias. Align the signs of the errors with its inverse row, choosing their overall sign to add to the bias. The report boxes are disjoint exactly when $\|Y_{k,H}(w)-Y_{k,H}(Pw)\|_\infty>2\eta_{\rm rep}$. If only upper bounds on the two bias norms are available, add the larger bound to $\eta_{\rm rep}$ to get a common enclosing radius around the full-reading centers. Disjoint enclosing boxes suffice for discrimination.
+
+`CERT` The table covers the actual ζ spectrum with $w=(\log 2/\sqrt 8,\log 3/3)^{\mathsf T}$, both kernels $k=1,2$, cutoffs $H=128,256,512,1024$, and zero reporting error. Use $144$-bit Arb ball arithmetic in python-flint 0.9.0 and the right-closed prefix of the actual positive ordinates, counted with analytic multiplicity. [144-bit certificate and output](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
 
 Split the background integral in $s=c+du$ at $u=-8,-7,-6,-1,0,1,6,7,8$. Subtract the finite zero sum and the exact prime-side reading. The table gives rounded values of $\|A^{-1}E_k(H)\|_\infty$.
 
