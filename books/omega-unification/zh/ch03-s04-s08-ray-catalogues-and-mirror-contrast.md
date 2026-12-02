@@ -974,6 +974,16 @@ $$
 $$
 这里增长的是对同一条已选行程制备的记忆数。路线的终点和两种钟的读数在两套方向制备下仍然相同。
 
+<a id="mirror-round-one-two-join-detuning-first-prime"></a>
+
+**[一次与两次正交转弯恰好等钟](#mirror-round-shell-one-two-orthogonal-same-clocks)时，零点相位钟能测出多小的偏离？** `MODEL` 固定两条纬线 $c=\arcsin(3/5)$、$b=\pi-\arcsin(4/5)$ 与扫角 $10\pi/7$。因两反正弦互余，有 $b-c=\pi/2$。当出发余纬为 $a_0=c+\pi/7$，两路长度均为 $3\pi/2$；以 $3/5$ 同速行走，共同的抵达时刻为 $5\pi/2$，固有时为 $2\pi$。现把两路的共同起点改到 $a=a_0+\xi$，保留 $c<a<b$。在每次实验内，两路仍共用起终点。
+
+`ARGUED` 甲减乙的弧长变化为 $-2\xi$，因此固有时差为 $-8\xi/3$。纬线及扫角保持原值，所以普通标架输运仍相同，相对自旋符号恒为 $-1$。用相干参考存储首次抵达的读数、补偿抵达时差，在两路共享一个带权正负零点抽样且其余相位已校准的模型中，令 $F(t)=\mathbb E\cos(\gamma t)$、$D=8|\xi|/3$。相对于正号参考的暗端口现在给出 $P(g)=[1+F(gD)]/2$。恰好等钟时它在所有增益上都全亮；当 $\xi\ne0$，由[显式公式的素数二折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)得到
+$$
+g_*=\frac{3\log2}{8|\xi|},\qquad P'(g_*+)-P'(g_*-)=\frac{4|\xi|\log2}{3Z\sqrt2}.
+$$
+故只在开区间 $0<g<G$ 找折点时，$|\xi|\le3\log2/(8G)$ 内的偏离均不出现首个素数跳变。这个界针对全谱模型的折点观测。在有限精度实验中，还要计算截断误差与增益分辨率。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
