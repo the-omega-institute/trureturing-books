@@ -10928,6 +10928,143 @@
       "capture_lock": "links"
     },
     {
+      "id": "minimal-arc-path-integral-volume-clock-sandbox",
+      "code": "OMEGA//PATH-VOLUME",
+      "title": "极小圆弧体上的有理路径积分与体积—时钟互易",
+      "title_en": "Rational Path Integrals and Volume–Clock Reciprocity on the Minimal Arc Body",
+      "summary": "比较同一跨度内五条抛物弧的固有时，以三射线凯莱旋子核对驻点的保真度。调节纺锤开口和施瓦西负载，观察体积、钟速与月牙相位，再用 FRACTRAN 门和记忆窗切口比较相干态与捏合态。",
+      "summary_en": "Compare proper clocks on five parabolic arcs with the same span, then use three Cayley rotors to check the fidelity at the stationary point. Vary the spindle aperture and Schwarzschild load to examine volume, clock rate, and lune phase. Use a FRACTRAN gate and a memory-window cut to compare coherent and pinched states.",
+      "path": "minimal-arc-path-integral-volume-clock-sandbox/",
+      "thumbnail": "minimal-arc-path-integral-volume-clock-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-02",
+      "chapter": 30,
+      "section": "30.5",
+      "presets": [
+        "global-span-regional-clock-path-bundle",
+        "cayley-rotor-jet2-stationary-geodesic",
+        "plucker-volume-clock-spindle-reciprocity",
+        "schwarzschild-excess-volume-and-lune-phase",
+        "observer-delayed-choice-and-memory-cut"
+      ],
+      "preset_titles": {
+        "global-span-regional-clock-path-bundle": {
+          "zh": "同一跨度，不同时钟：路径束与区域时间流速",
+          "en": "One span, many clocks: the path bundle and regional clock rates"
+        },
+        "cayley-rotor-jet2-stationary-geodesic": {
+          "zh": "三射线凯莱旋子与驻定测地线的二阶射流",
+          "en": "Cayley rotors of three rays and the jet of the stationary geodesic"
+        },
+        "plucker-volume-clock-spindle-reciprocity": {
+          "zh": "纺锤开口：空间体积与时钟速率在勾股圆上互换",
+          "en": "Spindle aperture: space volume and clock rate trade on a Pythagorean circle"
+        },
+        "schwarzschild-excess-volume-and-lune-phase": {
+          "zh": "施瓦西喉部的体积膨胀与月牙相位",
+          "en": "Schwarzschild throat swelling and the lune phase"
+        },
+        "observer-delayed-choice-and-memory-cut": {
+          "zh": "观察者的延迟选择与记忆窗正交切口",
+          "en": "The observer's delayed choice and the orthogonal memory-window cut"
+        }
+      },
+      "tags": [
+        "有理路径积分",
+        "凯莱旋子",
+        "体积—时钟互易",
+        "施瓦西喉部",
+        "延迟选择"
+      ],
+      "tags_en": [
+        "Rational path integrals",
+        "Cayley rotors",
+        "Volume–clock reciprocity",
+        "Schwarzschild throat",
+        "Delayed choice"
+      ],
+      "theory": [
+        {
+          "label": "§30.5 · 极小圆弧体有理路径积分、空间体积—时间流速反比律、球面月牙相位与观察者选择切割",
+          "label_en": "§30.5 · Rational Path Integrals on the Minimal Circular-Arc Body, Volume–Clock Reciprocity, Spherical-Lune Phase, and Observer Selection–Cleavage",
+          "href": "../zh/ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.html#sec-ch30-minimal-arc-rational-path-integral-and-volume-clock-duality",
+          "href_en": "../en/ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.html#sec-ch30-minimal-arc-rational-path-integral-and-volume-clock-duality"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_left_absorption"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.chain_rule"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete"
+        },
+        {
+          "gid": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SchwarzschildOpticalGeodesics4D.schwarzschild_redshift_factor"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SchwarzschildOpticalGeodesics4D.schwarzschild_redshift_horizon_limit"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "taiji-clifford-hopf-hexagram-fractran-sandbox",
       "code": "OMEGA//TAIJI-64",
       "title": "OMEGA//TAIJI-64 · 三维真太极克利福德—霍普夫流形、零 π S 弧与 64 卦双侧旋子 Ω-FRACTRAN 沙盘",
