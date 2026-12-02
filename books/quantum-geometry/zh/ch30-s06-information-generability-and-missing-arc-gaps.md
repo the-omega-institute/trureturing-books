@@ -226,7 +226,45 @@ $$
 | **$p = 5$ 素旋子树：$L = 3$（卡中最深一层）** | **$187$** | **$125$** | **$(\frac{21}{125},\, \frac{28}{125},\, \frac{24}{25})$** | **$\frac{323}{325} \approx 0.993846 \implies \mathbf{6.3597^\circ}$** |
 :::
 
-即使删去全部 $p=5$ 旋子，只要保留完整的 Clifford 群和上面那个模方为 $13$ 的旋子，有限词仍在 $\mathrm{SO}(3)$ 中稠密，而最简分母含 $5$ 的球面点依然无法从 $\mathbf e_1$ 精确到达。
+实验卡的墨色虚线用上面的模方 $13$ 旋子一步到达 $t=(3,4,12)/13$。给这一个门配上免费的 Clifford 转动，能否合成每个最简分母为 $13$ 的点？为此先求同一素数的完整字母表能到达哪些点。
+
+**奇素数的分母规律**（手工推导）。对任意奇素数 $p$，取模方为 $p$ 的整四元数，认同 $q$ 与 $-q$。若 $p\equiv1\pmod4$，取虚部三个坐标全偶的代表元。若 $p\equiv3\pmod4$，取这三个坐标全奇的代表元。这样得到的完整字母表 $A_p$ 有 $p+1$ 个字母。仍从 $\mathbf e_1$ 出发，Clifford 转动免费，每用一个字母计一门。有理单位向量的最简分母若是 $D=p^L$（$L\in\mathbb Z_{\ge0}$），恰需 $L$ 门，其他分母的点无法精确到达。记 $\chi=\left(\frac{-1}{p}\right)$，深度 $L\ge1$ 的球面点数为
+
+$$
+6(p-\chi)p^{L-1}.
+$$
+
+雅可比四平方公式 $r_4(n)=8\sum_{d\mid n,\ 4\nmid d}d$ 在 $n=p$ 时给出 $8(p+1)$ 个计符号、计顺序的四元组。模四可知恰有一个坐标的奇偶性与其余三个不同。按坐标对称性，其中四分之一把这个坐标放在实部，再认同正负号就得到 $p+1$ 个字母。公式及出处见 [§23.5.1.1](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)。
+
+在 $\mathbb F_p$ 上，四元数代数同构于二阶矩阵代数，四元数共轭对应古典伴随矩阵。取 $a^2+b^2=-1$，这样的 $a,b$ 存在，因为平方剩余集合（含零）与它在 $s\mapsto-1-s$ 下的像各有 $(p+1)/2$ 个元素，必有交集。令
+
+$$
+i\longmapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\qquad
+j\longmapsto\begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+$$
+
+这两个矩阵满足四元数关系，$I,i,j,ij$ 在线性迹配对下彼此正交且自配对为 $\pm2$，故给出同构。每个字母的模方都是 $p$，故其矩阵的行列式模 $p$ 为零。四个整四元数坐标又无法同时被 $p$ 整除，否则模方会被 $p^2$ 整除。因此模 $p$ 的秩为一。若 $q,r$ 的核线相同，则 $q\bar r\equiv0\pmod p$，因为 $\bar r$ 的像就是 $r$ 的核。于是 $q\bar r/p$ 是整四元数，模方为 $1$。模二时所有字母同为 $1$ 或同为 $i+j+k$，两者的平方都为 $1$，而共轭在模二时保持各坐标。故 $q\bar r/p\equiv1\pmod2$，在模方为 $1$ 的整四元数中只有 $\pm1$ 满足这个条件，所以 $q=\pm r$。因此 $p+1$ 条核线各出现一次。
+
+设 $X/D$ 是正深度的本原点，$D=p^L$。把 $X$ 看作纯虚四元数。由本原性和 $X^2=-D^2$，它模 $p$ 是非零幂零矩阵。令 $M$ 为 $X\mapsto qX\bar q$ 的整数三阶矩阵。模 $p$ 时 $MX=0$ 等价于 $X$ 保持 $\ker q$，因为 $\operatorname{im}\bar q=\ker q$。非零二阶幂零矩阵只保持自己的核线，故恰有一个字母满足这个条件。
+
+这个字母实际消去分母中的一整层。由模方的乘法性，$MM^{\mathsf T}=p^2I$。模 $p$ 时 $M$ 的行空间中任意两向量的点积都为零。三维非退化点积空间中，这样的子空间包含于自身的正交补，维数至多为一。取 $M$ 第 $s$ 行的转置 $h$，使 $h\not\equiv0\pmod p$。这样的行存在，因为有无迹矩阵不保持 $\ker q$。向量 $X$ 模 $p$ 长度平方为零且正交于 $h$，所以两者张成的空间维数也至多为一。写 $X=uh+pT$，其中 $p\nmid u$。有 $h\cdot h=p^2$ 且 $Mh=p^2\mathbf e_s$。展开得
+
+$$
+D^2=u^2p^2+2up\,h\cdot T+p^2T\cdot T.
+$$
+
+因为 $p^2\mid D^2$、$p\nmid 2u$，所以 $h\cdot T\equiv0\pmod p$。每行模 $p$ 都是 $h^{\mathsf T}$ 的倍数，故 $p\mid MT$，从而 $p^2\mid MX$。逆门至多把分母乘以 $p$，故约分后的分母恰为 $D/p$。其余 $p$ 个字母给出分母 $pD$。
+
+在轴极点，$X^2=-I$ 模 $p$ 有 $1+\chi$ 条特征线，恰是 $X$ 保持的直线。相应的门给出整单位向量。模二时四元数乘法可交换且 $q\bar q\equiv1$，故 $M\equiv I\pmod2$，所得极点仍在同一坐标轴上。只有 $p\equiv1\pmod4$ 时才有这样的门，此时 $w$ 为奇数。若极点翻转，则 $qX=-Xq$，由纯虚部 $2wX=0$ 得到 $w=0$，矛盾。因此这些门都固定极点。特别地，$p=3$ 的四个字母是 $\pm i\pm j\pm k$ 的整体符号类，每个极点的四个门都升层。
+
+每个正深度点的唯一下降门确定了前驱及其逆门，所以去掉极点自环后，字母表给出以六个极点为根的树。每根有 $p-\chi$ 条升层边，此后每点有 $p$ 条。Clifford 共轭保持字母表，因此可将词中的 Clifford 转动移到起点，选取任一极点。反转逐层下降的路径即给出 $L$ 门合成，而每门至多将分母乘以 $p$，所以 $L$ 门也是下界。
+
+**实验卡上的模方 $13$ 旋子。** $p=5$ 的六个字母可由一个字母经 Clifford 共轭得到。$p=13$ 的完整字母表则有两组。六个轴向字母是 $3\pm2i,3\pm2j,3\pm2k$，八个体对角线字母是 $1\pm2i\pm2j\pm2k$，各符号独立。对实验门 $q=2+2i-j+2k$ 免费左乘 $j$，得到 $jq=1+2i+2j-2k$。其 Clifford 共轭遍历八个体对角线字母，因此只用 $q$ 加 Clifford，恰好等同于从六个极点使用这八个字母。
+
+每个极点的两个自环都来自绕该轴的字母，八个体对角线字母全都升层。到达正深度点所用的门，其逆门也是这八个字母之一，所以每个已到达的点仍有唯一下降门和七个升层门。从根到任一点的路径唯一，删掉的边无法靠绕行补回。因此在最简分母为 $13^L$ 的一层（$L\ge1$），单一实验门与免费 Clifford 恰能到达 $48\cdot7^{L-1}$ 个点，完整字母表能到达 $72\cdot13^{L-1}$ 个点。
+
+例如，$R_{3+2j}(i)=(5i-12k)/13$ 的唯一升层入口是一个轴向字母，所以 $(5,0,-12)/13$ 用实验门加 Clifford 无论多少步都无法精确到达。在这个门系中，最简分母含 $5$ 的点也无法精确到达。前面的论证表明，有限门词仍在 $\mathrm{SO}(3)$ 中稠密，故这些点都能被任意逼近。随着门数上限增加，球面上各点到可达集的最大角距离会缩小，其精确速率仍待分析。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-odd-prime-clifford-24-cage" height="540"}
 **仅用 $p=2$ 的二十四态 Clifford 牢笼（`missing-odd-prime-clifford-24-cage`）。** 这张卡舍去全部六个 $p=5$ 旋子，只用三轴 $p=2$ 四分之一圈旋子。词长不限时共有 `24` 个射影转动，从 $\mathbf e_1$ 出发只有 `6` 个轴极点。最近的极点与墨色目标环 `[0:3:4:12]` 仍相隔 $22.6199^\circ$，夹角余弦为 `12/13`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
@@ -259,7 +297,7 @@ $$
 | --- | --- | --- | --- |
 | **I. 缺共轭伴生半弧 $\Gamma_-$** | 闭链和 $\sum d_0 f \neq 0$，月牙外积归零 | 单向开路退相干，丢失玻恩模方握手与腔体容积 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)；施温格—凯尔迪什断支 |
 | **II. 缺横向正交圆弧 $q_{1/2}$** | $\operatorname{detGram3}(a,b,[b,a,b]) \approx 0$，$ab = ba$ | 塌缩为一维阿贝尔 $S^1$ 死环，零三维体积、词序盲视 | [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) |
-| **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。缺少分母素因子约束精确可达性 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克尼尔笼 |
+| **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。只留实验门和 Clifford 时，连部分最简分母为 $13$ 的点也无法精确到达 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克尼尔笼 |
 | **IV. 缺局部跨胞桥接圆弧 $e_{ij}$** | 穿孔面片 $\oint \omega \neq 0$，锥基点路径断裂 | 非零和乐拓扑涡旋与下游 `Atlas DAG` 节点失联 | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)；阿哈罗诺夫—玻姆穿孔缺陷 |
 
 下面在第五张预设实验卡中亲手拔除跨胞桥接圆弧，观察穿孔面片和乐涡旋与 `Atlas DAG` 下游断连的同步浮现：

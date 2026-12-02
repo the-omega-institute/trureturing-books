@@ -226,7 +226,45 @@ Compare two independent generator sets. The first uses only the axial $p = 2$ qu
 | **$p = 5$ prime-rotor tree: $L = 3$ (deepest layer shown)** | **$187$** | **$125$** | **$(\frac{21}{125},\, \frac{28}{125},\, \frac{24}{25})$** | **$\frac{323}{325} \approx 0.993846 \implies \mathbf{6.3597^\circ}$** |
 :::
 
-With all six $p=5$ rotors removed, the full Clifford group and the rotor of squared norm $13$ above still generate a dense subgroup of $\mathrm{SO}(3)$. Yet from $\mathbf e_1$, a sphere point whose least common denominator contains $5$ remains exactly unreachable.
+The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.
+
+**The denominator law for odd primes** (manual derivation). For any odd prime $p$, take the integral quaternions of squared norm $p$ up to sign. Require all three imaginary coordinates to be even if $p\equiv1\pmod4$ and odd if $p\equiv3\pmod4$. This full alphabet $A_p$ has $p+1$ letters. Starting at $\mathbf e_1$ with free Clifford rotations and unit cost per letter, a rational unit vector of least denominator $D=p^L$ costs exactly $L$ gates for $L\in\mathbb Z_{\ge0}$. Points with other denominators are exactly unreachable. With $\chi=\left(\frac{-1}{p}\right)$ the number of points at depth $L\ge1$ is
+
+$$
+6(p-\chi)p^{L-1}.
+$$
+
+Jacobi's four-square formula $r_4(n)=8\sum_{d\mid n,\ 4\nmid d}d$ gives $8(p+1)$ signed, ordered quadruples at $n=p$. Modulo four, exactly one coordinate has different parity from the other three. By symmetry one quarter of the quadruples put it in the real coordinate. Identifying opposite signs leaves $p+1$ letters. See [§23.5.1.1 for the formula and its source](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi).
+
+Over $\mathbb F_p$ the quaternion algebra is the algebra of two-by-two matrices, with conjugation given by the adjugate. Choose $a^2+b^2=-1$. The set of squares, including zero, and its image under $s\mapsto-1-s$ have $(p+1)/2$ elements each, so they intersect. Send
+
+$$
+i\longmapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\qquad
+j\longmapsto\begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+$$
+
+These matrices satisfy the quaternion relations. Under the trace pairing, $I,i,j,ij$ are mutually orthogonal with self-pairings $\pm2$, so they form a basis. Each letter has squared norm $p$, so the matrix determinant vanishes modulo $p$. The four quaternion coordinates cannot all be multiples of $p$, since that would make the squared norm divisible by $p^2$. Thus the reduction has rank one. If $q,r$ have the same kernel line, then $q\bar r\equiv0\pmod p$ because the image of $\bar r$ is the kernel of $r$. Thus $q\bar r/p$ is integral and has squared norm $1$. Modulo two, all letters equal $1$ or all equal $i+j+k$. Both square to $1$, and conjugation preserves their coordinates modulo two. Therefore $q\bar r/p\equiv1\pmod2$. The only integral quaternions of squared norm $1$ with that parity are $\pm1$, giving $q=\pm r$. All $p+1$ kernel lines occur exactly once.
+
+For a primitive point $X/D$ with $D=p^L$ and $L>0$, primitivity and $X^2=-D^2$ make the reduction of the pure quaternion $X$ a nonzero nilpotent matrix. Let $M$ be the integer three-by-three matrix of $X\mapsto qX\bar q$. Modulo $p$, $MX=0$ exactly when $X$ preserves $\ker q$, since $\operatorname{im}\bar q=\ker q$. A nonzero two-by-two nilpotent preserves only its own kernel line, so exactly one letter satisfies this condition.
+
+That letter cancels a full level. Multiplicativity of the squared norm gives $MM^{\mathsf T}=p^2I$, so all row dot products vanish modulo $p$. Such a subspace lies in its own orthogonal complement and has dimension at most one in a nondegenerate three-dimensional space. Take $h$ to be the transpose of a row $s$ of $M$ that is nonzero modulo $p$. Such a row exists because some trace-zero matrix fails to preserve $\ker q$. The vectors $X$ and $h$ both have squared length zero modulo $p$ and are orthogonal, so their span also has dimension at most one. Write $X=uh+pT$ with $p\nmid u$. Now $h\cdot h=p^2$ and $Mh=p^2\mathbf e_s$. Expand
+
+$$
+D^2=u^2p^2+2up\,h\cdot T+p^2T\cdot T.
+$$
+
+Since $p^2\mid D^2$ and $p\nmid 2u$, this gives $h\cdot T\equiv0\pmod p$. Since every row is a multiple of $h^{\mathsf T}$ modulo $p$, we have $p\mid MT$ and hence $p^2\mid MX$. The inverse gate can increase the denominator at most by a factor of $p$, so the new denominator is exactly $D/p$. The other $p$ letters give denominator $pD$.
+
+At a pole, $X^2=-I$ modulo $p$ gives $1+\chi$ eigenlines, precisely the lines preserved by $X$. The corresponding letters give integral unit vectors. Quaternion multiplication is commutative modulo two and $q\bar q\equiv1$, so $M\equiv I\pmod2$ and the pole stays on the same coordinate axis. Such letters occur only for $p\equiv1\pmod4$, when $w$ is odd. Reversal of the pole would require $qX=-Xq$, whose imaginary part forces $2wX=0$. Hence these letters fix the pole. In particular, for $p=3$ the four letters are the overall sign classes of $\pm i\pm j\pm k$, and all four turns at each pole go up a level.
+
+At every positive depth the unique descending letter determines both the parent and the inverse turn. Discarding the pole loops thus leaves a forest rooted at the six poles, with $p-\chi$ children per pole and $p$ per positive-depth vertex. Clifford conjugation preserves the alphabet, so we can move the free rotations to the start of a word to choose any pole. Reversing the descent constructs a depth-$L$ point in $L$ gates, and multiplying the denominator by at most $p$ per gate gives the matching lower bound.
+
+**The squared-norm-$13$ laboratory rotor.** At $p=5$, Clifford conjugation of one letter supplies all six. The full $p=13$ alphabet has six axial letters $3\pm2i,3\pm2j,3\pm2k$ and eight body-diagonal letters $1\pm2i\pm2j\pm2k$ with independent signs. Left-multiply the laboratory rotor $q=2+2i-j+2k$ by the free Clifford $j$ to obtain $jq=1+2i+2j-2k$. Its Clifford conjugates are precisely the eight body-diagonal letters. The one laboratory gate with free Clifford rotations therefore has the same orbit as those eight letters starting from all six poles.
+
+Each pole's two loops are turns about its own axis, so all eight body-diagonal letters go up a level there. At a reached positive-depth vertex, the inverse of the incoming turn belongs to the eight-letter alphabet. It is the unique descending letter, leaving seven that go up. The unique path from the root prevents detours around deleted edges. Thus for each $L\ge1$, the laboratory gate with free Cliffords reaches exactly $48\cdot7^{L-1}$ points of least denominator $13^L$, out of $72\cdot13^{L-1}$ with the full alphabet.
+
+For example, $R_{3+2j}(i)=(5i-12k)/13$ uses the unique incoming edge for that point, which is axial. Thus $(5,0,-12)/13$ remains exactly unreachable at any cost with the laboratory gate and free Cliffords. Points of least denominator divisible by $5$ also remain exactly unreachable in this gate set. The earlier density argument still gives a dense set of rotations in $\mathrm{SO}(3)$, so all these points can be approached arbitrarily closely. The counts leave open how fast the maximum angular distance from a sphere point to the reachable set shrinks as the gate budget grows.
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-odd-prime-clifford-24-cage" height="540"}
 **The 24-State Clifford Cage Using Only $p=2$ (`missing-odd-prime-clifford-24-cage`).** This card drops all six $p=5$ rotors and uses only the axial $p=2$ quarter turns. At unrestricted word length these give `24` projective rotations and reach `6` axial poles from $\mathbf e_1$. The nearest pole remains $22.6199^\circ$ from the ink target ring `[0:3:4:12]` at cosine `12/13` (blue `LEAN ✓ · Axiom-free` and green `LEAN ✓` badges anchor [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) and [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)).
@@ -259,7 +297,7 @@ stranding downstream `Atlas DAG` nodes as unreachable islands! All four missing-
 | --- | --- | --- | --- |
 | **I. Conjugate half-arc $\Gamma_-$** | Loop sum $\sum d_0 f \neq 0$, lune wedge $= 0$ | Open-loop decoherence; lost Born handshake & $3$-volume | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop); severed Schwinger–Keldysh branch |
 | **II. Transverse orthogonal arc $q_{1/2}$** | $\operatorname{detGram3}(a,b,[b,a,b]) \approx 0$, $ab = ba$ | Collapses to 1D Abelian $S^1$ loop; zero bulk, order-blind | [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero), [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) |
-| **III. Missing odd-prime rotor arcs** | With Cliffords alone, the closure has $24$ rotations. From $\mathbf e_1$, if $p_m$ divides no primitive squared norm in the generator set, no reachable least common denominator contains $p_m$ | In the cage card the closest of the six poles lies $22.6199^\circ$ from the target. The absent denominator prime restricts exact reachability | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five), [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals); Gottesman–Knill cage |
+| **III. Missing odd-prime rotor arcs** | With Cliffords alone, the closure has $24$ rotations. From $\mathbf e_1$, if $p_m$ divides no primitive squared norm in the generator set, no reachable least common denominator contains $p_m$ | In the cage card the closest of the six poles lies $22.6199^\circ$ from the target. Keeping the laboratory gate and Cliffords also leaves some points of least denominator $13$ exactly unreachable | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five), [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals); Gottesman–Knill cage |
 | **IV. Local inter-cell bridge arc $e_{ij}$** | Punctured loop $\oint \omega \neq 0$, broken cone path | Non-zero holonomy vortex & stranded `Atlas DAG` nodes | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff); Aharonov–Bohm puncture defect |
 
 Remove an inter-cell bridge arc directly in the fifth preset card below to watch punctured-plaquette holonomy and downstream `Atlas DAG` disconnection emerge together:
