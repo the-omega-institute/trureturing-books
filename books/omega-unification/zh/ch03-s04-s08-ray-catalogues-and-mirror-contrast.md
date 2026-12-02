@@ -761,6 +761,25 @@ $$
 $$
 再取 $(N,A)=(1+P,1+P)$，则每个半径的往返时间都恢复为 $2(r-1)$，而 $r=3/2$ 的静止钟速率为 $73/64$。因此要把圆弧体的单位预算解释为区域钟速与空间体积之间的物理定律，还需给出决定 $N,A$ 的条件。
 
+<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
+
+**观测站都设在最外球面时，能否测出两座壳层的体积差？** `MODEL` 取超静态模型 $dt^2-A(r)^2dr^2-r^2d\Omega^2$，$A>0$ 连续，$a\le r\le B$，$a>0$。外球面的时钟同步，按发射光线相对于径向的夹角 $\alpha$ 标记角动量参数 $b=B\sin\alpha$。记录光线向内发射后首次返回整个外球面的时刻，可以由另一座站接收。选取 $a\le b<B$，在转向处 $r=b$。由角动量守恒和零线元，两程总用时为
+$$
+T(b)=2\int_b^B\frac{A(r)r}{\sqrt{r^2-b^2}}\,dr .
+$$
+令 $x=b^2$、$y=r^2$，此式就是阿贝尔变换。再作一次同核积分得
+$$
+Q(x)=\int_x^{B^2}\frac{T(\sqrt z)}{\sqrt{z-x}}\,dz
+=\pi\int_x^{B^2} A(\sqrt y)\,dy ,
+$$
+因为在 $x<z<y$ 上两个平方根核的乘积积分为 $\pi$。
+
+`ARGUED` 直接要壳体积时可以保留积分形式。将 $V=2\pi\int_{a^2}^{B^2}\sqrt{x}\,A(\sqrt x)\,dx$ 分部积分，再交换积分次序，得到
+$$
+V=\int_a^B 4b\left[\frac{a}{\sqrt{b^2-a^2}}+\arccos(a/b)\right]T(b)\,db .
+$$
+权重为正，在内端虽发散却可积。若整个扫描的计时误差至多 $\epsilon$，体积误差至多 $[2B^2\arccos(a/B)+2a\sqrt{B^2-a^2}]\,\epsilon$，括号内就是权重的总积分。这一实验指定了超静态度规和光线的发射角；只读有限个站点的径向光时所获得的数据较少。[球对称几何中的阿贝尔变换](https://arxiv.org/abs/1702.07625)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
