@@ -214,6 +214,12 @@ $$
 
 `ARGUED / CERT` 若记录的两个端点满足 $b-a>C(\sqrt a\log^2a+\sqrt b\log^2b)$，其中必有算术样本。取 $X=10^{12}$，此判据覆盖**全部 1908 种长度为 477 的记录**。长度增至 478 时，有区间超出该估计的分辨能力。在较小尺度可由精确筛法直接判定。取 $X=5000$，39578 个素数幂样本覆盖长度 92 的全部 368 种记录。长度 93 时恰缺一种，其区间包含的整数是 7130 至 7147。取 $X=10000$，第一种缺失记录的长度为 330。长度 329 时，归一化后的实测频率与几何区间长度之间的总变差为 $0.05313862$。对数钟属于模型选择，大尺度覆盖保证使用冻结的算术界，有限尺度的占位数由筛法给出。[区间界与筛法复算](https://github.com/the-omega-institute/trureturing-books/blob/547f6096b24559f7070254507fdd370d910d9973/books/omega-unification/replay/prime-octant-log-clock.py)
 
+若要在区间 $(a,b]$ 中找到素数，可以从同一个下界中扣除高次素数幂的贡献。对每个 $j\ge2$，满足 $a<m^j\le b$ 的正整数 $m$ 至多有 $1+(b-a)/(j\sqrt a)$ 个，每个素底数的权重 $\log p$ 至多为 $(\log b)/j$。对 $2\le j\le\lfloor\log b/\log 2\rfloor$ 求和，利用 $\sum_{j\ge2}1/j^2<1$，可从切比雪夫增量的下界中扣去
+$$
+(\log b)\left(\frac{b-a}{\sqrt a}+\log\frac{\log b}{\log 2}\right).
+$$
+取 $X=10^{12}$，扣除后上述 1908 个区间各自的素数权重 $\sum_{a<p\le b}\log p$ 仍超过 $267496534$，因此每种记录都有素数起点。在有限筛查中，两种起点已经可以辨别。取 $X=5000$，首次出现“有高次素数幂而无素数”的记录长度为 457，区间内的整数为 6230 至 6245，唯一的素数幂是 $79^2$。取 $X=10000$，这种区别首次出现于长度 335，区间内的整数为 12166 至 12196，唯一的素数幂是 $23^3$。[素数与高次幂分别复算](https://github.com/the-omega-institute/trureturing-books/blob/6d1b55b858d950e7f8be07f59dc741ebfb0d2bf5/books/omega-unification/replay/prime-octant-log-clock.py)
+
 ## 15.5.3 三维真太极克利福德—霍普夫流形与 64 卦双侧旋子模 4 整除门分裂 {#sec-ou-ch15-5-3}
 
 将上述一／二次正交等价律嵌入四元齐次三元流形 $[w : x : y : z] \in \mathbb{T}_3(\mathbb{Q})$（详见姊妹卷 [`ORTHO//QUANTUM` §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)），旋量平面 $(w, x)$ 与 $(y, z)$ 的有理保真度分账
