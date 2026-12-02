@@ -243,9 +243,35 @@ $$
 
 `ARGUED` 固定 $S$ 时，[引入的零点定位定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 给出 $Q$ 及其各因子模下的 GRH，包括模一的经典输入。由 Ernvall-Hytönen 与 Palojärvi 定理 3 的既约类估计，每种符号表的质量都是 $X/2^{|S|}+O_S(\sqrt X\log^2 X)$，因为恰有 $\varphi(Q)/2^{|S|}$ 个既约类给出指定符号表。因此 $b=O_S(\log^2 X/\sqrt X)$。这项算术界控制总体权重，$\Delta(H)$ 则取决于编码高度。[既约类估计](https://arxiv.org/pdf/2003.01925v4#page=2) · [符号表权重恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360064009)
 
+### 几份同一射线的制备能显出素数钟的权重差？ {#ou-prime-clock-joint-copy-readout}
+
+`MODEL` 沿用上面的两张相反特征表与权重差 $b$，总权须为正。第一种制备约定用第一类选十二条 Hurwitz 原生射线 $A=\{[e_i]:0\le i\le3\}\cup\{[(1,\pm1,\pm1,\pm1)]\}$，用第二类选十二条二坐标射线 $B=\{[e_i\pm e_j]:0\le i<j\le3\}$。族的选择只使用抽到的特征表。另一种制备交换两族。给两种制备相同的先验。每次在指定族中均匀抽一条射线，按单位代表制备同一纯态的 $n$ 重张量积。观察者通过任意联合测量判断使用了哪种制备。 [均匀抽样与制备约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361229393)
+
+`CERT` 对上述两组各十二条射线的单位代表取均匀平均，两族具有相同的二阶和四阶张量矩。因此观察者收到一份或两份时，两种制备的密度矩阵相同。三份时令 $M=16(\rho_{A,3}-\rho_{B,3})$，其中 $\rho_{F,3}$ 是族 $F$ 内对同一射线三重张量积取均匀混合所得的密度矩阵。精确有理矩阵满足 $M^3=M$、$\operatorname{tr}M=0$、$\operatorname{tr}M^2=16$，故三个副本的两族密度差各有八个 $+1/16$ 和 $-1/16$ 特征值。[精确有理程序 replay() 中的等矩与 64 维谱断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361229393)
+
+`ARGUED` 交换编码使两种混合态之差等于族间密度差乘以带符号的权重差，后者的绝对值为 $b$。由等先验的迹范数公式，取差矩阵的正谱投影及其补，最优猜对率在一、两份时为 $1/2$，三份时恰为 $1/2+b/4$，故在 $b>0$ 时三份首次可区分。固定非空有限奇素数集 $S$ 并令 $X\to\infty$，前述 GRH 权重估计给出优势 $O_S(\log^2X/\sqrt X)$。若每一份都重新独立抽射线，每族的单份混合均为 $I/4$，任意份数的联合态也相同。[Watrous 定理 3.4](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf#page=5) · [既约类估计，定理 3](https://arxiv.org/pdf/2003.01925v4#page=2)
+
+`MODEL` 用门地址制备时，仍按上面的两种编码选族，在每族固定一个种子。每步在 $64$ 个带标号的双侧有理门地址中独立均匀抽取一个，施行 $q\mapsto h_aq\bar h_b/4$，其中 $h_a,h_b$ 各取 $(1,\pm1,\pm1,\pm1)$ 的八种取值。保留全部射影输出。每次试验只抽一条门词，施于分别制备的两份同一种子。制备端留存门词，观察者只收到两份输出纯态。 [门制备与观察约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923)
+
+`CERT` 对上述两族的每条输入射线逐一枚举全部 $64$ 个地址，共 $1,536$ 个门作用。每族分成三个正交基，种子所在基的每条目标射线一步各有八个地址，其他八条各有四个。九对跨族基的双副本内积表经行列重排均由两个 $2\times2$ 的全 $1/2$ 块组成，其余项为零。 [整数程序 replay() 中的门像计数和九对基的重叠断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923)
+
+`ARGUED` 设 $J$ 为族内均分，$K$ 为每个基内均分。由上述门像计数，一步转移为 $P=J+(K-J)/4$。因 $JK=KJ=J$ 且 $J,K$ 均幂等，整数 $t\ge1$ 步后的分布为 $(1-4^{-t})U_F+4^{-t}U_C$，其中 $U_F$ 是族内均匀律，$U_C$ 是初始基内均匀律。两族的均匀双副本态相等，剩余差由两种子的初始基贡献。跨族基的内积表有两个奇异值为一、两个为零。两组双副本向量的张成空间共享两维，各自余下的两维互相正交。各基的均匀态是相应投影的四分之一，故两态之差具有两个 $+1/4$ 和两个 $-1/4$ 特征值，迹范数为一。按同一条门词制备两份并沿用等先验交换编码，最优猜对率为 $1/2+b4^{-t}/4$。 [基间谱与有限步推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923) · [等先验最优二元测量](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf#page=5)
+
+`MODEL` 若要精确均匀制备，一次门抽样落回初始基时以一半概率接受，其余全收。拒绝后从原种子重新独立抽样。 `ARGUED` 初始基内外每条射线的单次接受质量均为 $1/16$，故接受后的射线在族内均匀，总接受率为 $3/4$，平均需 $4/3$ 次门抽样。 [接受规则及其推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
+
+### 同一射线的两个整代表，能通过相同的门吗？ {#ou-native-integer-gate-parity}
+
+`MODEL` 寄存器保存非零整四元组 $q$。每一对卦地址尝试 $h_aq\bar h_b/4$，四个坐标均为整数时才通过，并保存所得整四元组，供下步作同一检验。观察者可读到通过标志以及通过后的射影射线。设 $e(q)=\|q\|^2\bmod 2$。
+
+`CERT` 左右卦三爻的汉明距离为偶数时，$32$ 个门各为带符号置换矩阵；距离为奇数时，另外 $32$ 个门的每项均为 $\pm1/2$。可对四个坐标基向量逐门求像，并交叉检查全部 $64\times4^4$ 个地址与模四输入组合。[整数门矩阵与余数核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361388244)
+
+`ARGUED` 对一个奇类门，每个输出坐标是四项带符号整坐标和的一半。各和的奇偶性均为 $\sum_iq_i\bmod 2=e(q)$。故偶范数时六十四个门全部通过，奇范数时恰有三十二个偶类门通过。门保范数，相同射线的两代表经同一通过门后的射线也相同。归纳可知，给定射线和这一位就确定了按过去结果选址的任意有限通过记录与射线记录。同一射线上若能取到两种位值，试任一奇类门，一次即分开。只有本原整代表范数为奇数的射线会出现这两种位值。[充分性与必要性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361388244)
+
+`MODEL / ARGUED` 取同一射线的两种初值 $e_0$ 与 $2e_0$，等先验。每一步均匀抽址，拒绝后在原状态重抽，进行 $t\ge1$ 个通过步骤。若观察者只拿到同一终态射线制备的纯态副本，单份的最优猜对率为 $1/2$，两份的为 $1/2+(1-4^{-t})/4$。小初值始终留在四条坐标轴，大初值可遍历三组原生正交基。每个基的单份混合皆为 $I/4$，两份副本能分辨基间余下的差别。[整范数壳、重试与双副本读出](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361309786)
 
 ## 隐藏原生标架后，还能分辨哪些换序效应？ {#ou-native-orbit-circle}
 
