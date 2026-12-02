@@ -1030,6 +1030,19 @@ A difference of two reported angles has error at most $2\eta$. For each bin, all
 
 For the lower bound fix $i\ne r$. For any eligible $z$ take the two bin-average vectors $D^\pm=\pm(z/4)(2e_i-\mathbf1)$. Their targets at bin $i$ differ by $z$. These averages have magnitude strictly less than one and can be realized by bin plateaus with sufficiently short smooth transitions. On any balanced route the phase separation at a common origin is $\pm gz/2$. Let $n$ be a nearest integer to $gz/(2\pi)$ and offset the origins of the two preparations by $n\pi$. The circular separation on every route is then at most $2\eta$, so midpoint reports are compatible with both. Even using all balanced routes leaves worst-case error at least $z/2$. For $2g+2\eta<\pi$ and $\eta\le g$ the formula reduces to $E_*=2\eta/g$. At $g=\pi/2$ any $\eta>0$ gives $E_*=2$.
 
+<a id="mirror-arc-native-reunion-sign-tag-visibility"></a>
+
+**Why can two coherent native arcs show no fringe after their detection records are pooled?** `MODEL` In the [four-tick Hopf reunion](#mirror-arc-four-native-ticks-horizontal-hopf-phase), put $C=P_2^{-1}P_1=-k$. Each preparation fixes a spherical starting point $q_0=\sigma C$ with $\sigma=\pm1$. Within a preparation recombine the two routes coherently at equal amplitude and scan a calibrated phase $u$ at one output port. Orient each fibre by $\exp(q_0 v)$ and calibrate the scan origin and sign between preparations. The routes receive the same dynamical phase. Different starting points are used in separate runs, with detection probabilities pooled after readout.
+
+`ARGUED` Both words take two $A$ ticks and two $B$ ticks. Their raw-lift connection integrals thus agree for either start. Since $C=\exp(q_0\sigma\pi/2)$, the relative horizontal phase in preparation $\sigma$ is $\sigma\pi/2$. Equal-amplitude recombination gives
+
+$$
+p_+(u\mid\sigma)=\frac{1+\cos(u+\sigma\pi/2)}{2}
+=\frac{1-\sigma\sin u}{2}.
+$$
+
+With equally frequent starts at each value of $u$, pooling the two records gives probability $1/2$ at every $u$. Record a tag $b=\pm1$ before launch by flipping the true sign with independent symmetric probability $e$. Conditional on the true sign this tag error is independent of the output port, route and phase setting. Then $\mathbb E[\sigma\mid b]=(1-2e)b$. The sorted fringe is $p_+(u\mid b)=[1-(1-2e)b\sin u]/2$ with visibility $|1-2e|$. At $u=\pi/2$ the interferometer sends the two preparations to opposite ports, and a perfect tag records their respective starting signs. A fully dephased two-route mixture within each preparation gives $1/2$ at every setting in both tag classes. The tag records the polarity of the common starting point and can be read without identifying the one-turn or two-turn arm.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
