@@ -1,6 +1,6 @@
 # 由零点条件抽样精确制备循环律 {#ou-zero-cycle-stratified-preparation}
 
-`ARGUED` 以经典 RH 为输入，从不超过 $T$ 的正零点纵坐标按解析重数有放回抽样。每个原始六素数门标签有左右循环方向 $x=(\ell,j)\in\{-1,1\}^2$。记原始类别概率为 $p_x$，选定目标律 $q_x=(1+r\ell j)/4$，其中 $-1\le r\le1$。假设 $q_x>0$ 的类别都有 $p_x>0$。先依 $q$ 抽取目标类 $x$，再反复抽原始零点，保留首个命中该类的门标签。所得循环对恰服从 $q$，独立重复后任意深度 $D$ 的净循环位置恰服从 $q^{*D}$。协议使用类别与已选相关度，无需求出 $p_x$。每接受一步平均抽原始零点 $\sum_{x:q_x>0}q_x/p_x$ 枚。由[固定一步的频率估计](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)，$p_x=(1+O(1/\log T))/4$，故四类全部出现后，平均成本为 $4+O(1/\log T)$。[相关门抽样](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
+`ARGUED` 由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，所有非平凡零点的实部为 $1/2$。从不超过 $T$ 的正零点纵坐标按解析重数有放回抽样。每个原始六素数门标签有左右循环方向 $x=(\ell,j)\in\{-1,1\}^2$。记原始类别概率为 $p_x$，选定目标律 $q_x=(1+r\ell j)/4$，其中 $-1\le r\le1$。假设 $q_x>0$ 的类别都有 $p_x>0$。先依 $q$ 抽取目标类 $x$，再反复抽原始零点，保留首个命中该类的门标签。所得循环对恰服从 $q$，独立重复后任意深度 $D$ 的净循环位置恰服从 $q^{*D}$。协议使用类别与已选相关度，无需求出 $p_x$。每接受一步平均抽原始零点 $\sum_{x:q_x>0}q_x/p_x$ 枚。由[固定一步的频率估计](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)，$p_x=(1+O(1/\log T))/4$，故四类全部出现后，平均成本为 $4+O(1/\log T)$。[相关门抽样](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
 
 若有限目录能提供 $p_x$，保留一枚原标签的最优平均成本为
 
