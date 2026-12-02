@@ -208,6 +208,18 @@ $$
 
 例如取 $P=(1,0,0)$ 和上文的 $\beta=Z(X\,dY-Y\,dX)$。赤道半圆上的积分为零，斜半圆 $\gamma(t)=(\cos t,\sin t/\sqrt2,\sin t/\sqrt2)$ 上有 $\gamma^*\beta=\tfrac12\sin t\,dt$，从 $0$ 到 $\pi$ 的积分为 $1$。取 $D=2\pi$，让一次正交路线沿赤道、两次正交路线沿斜大圆，后者减去前者的读数恰为 $1$。[短程阈值与对跖比较的证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349008077)
 
+### 角速度接近一时，短程环流读数有多敏感？ {#ou-forward-clock-angular-join-noise}
+
+`ARGUED` 回到恒角速度的大圆腿模型。设 $1<M\le2$，令 $\theta_M=\arccos(M^{-2})$、$\alpha=\theta_M/4$。以待测点 $P$ 为北极，取等腰球面三角形的两个底点为 $(\sin r\sin\alpha,\pm\sin r\cos\alpha,\cos r)$，其中 $0<r\le\pi/6$。两底角 $\theta$ 满足 $\tan\theta=\tan\alpha/\cos r$。由 $\cos r>1/2$ 和 $\tan(2\alpha)\ge2\tan\alpha$，得 $\theta<2\alpha<\theta_M$，所以角速 $s=(\cos\theta)^{-1/2}$ 在两个底角给出直角并满足上限。三角路线的横跨度与 $r$ 同阶。沿一条大圆以单位角速往返相同跨度，仍给出一次正交的零环流对照。
+
+从球心投影到北极的切平面，大圆边投影为直线，两腰的投影长度均为 $\tan r$，夹角为 $\pi-2\alpha$。平面面积因而是 $(\tan r)^2\sin(2\alpha)/2$。球面面积相对于平面的密度为 $(1+|z|^2)^{-3/2}$，在这个投影三角形上一致有界且远离零。由于 $\theta_M$ 与 $\sqrt{M-1}$ 同阶，球面三角形面积与 $r^2\sqrt{M-1}$ 同阶，上下界常数独立于 $M$ 和 $r$。
+
+若待测密度 $k=d\beta/d\mathrm{area}$ 的球面 Lipschitz 常数至多为 $L>0$，且读数差的绝对误差至多为 $\delta>0$，以读数差除以有向面积估计 $k(P)$。整个三角形留在 $P$ 的角半径 $r$ 内，所以误差至多为
+$$
+Lr+\frac{C\delta}{r^2\sqrt{M-1}}.
+$$
+只要平衡尺度 $r\asymp(\delta/[L\sqrt{M-1}])^{1/3}$ 对正则带足够小，这一次比较就给出量级为 $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$ 的误差上界。[三角形面积与测量误差的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350118952)
+
 ### 哪个固定球冠能稳定保留全部角向次数？ {#ou-forward-clock-stable-cap}
 
 `ARGUED` 沿用前向小圆绕行得到的球冠积分。取帽高 $t=\cos\theta$，其中 $\theta=\pi/3$，或 $\theta=\pi/2^{j+1}$ 且 $j\ge1$。这些高度处每个球谐次数 $\ell$ 的帽积分乘子非零，绝对值与 $(1+\ell)^{-3/2}$ 同阶，常数取决于固定的 $\theta$。第二族可以把绕行所需的横宽降到任意正值以内。

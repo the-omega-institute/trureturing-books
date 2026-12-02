@@ -208,6 +208,18 @@ Thus $d\beta=0$. In this case $\beta$ has a global potential on $S^2$, so all sa
 
 For example, take $P=(1,0,0)$ and the preceding $\beta=Z(X\,dY-Y\,dX)$. Its equatorial semicircle integral is zero. On the tilted semicircle $\gamma(t)=(\cos t,\sin t/\sqrt2,\sin t/\sqrt2)$, the pullback is $\gamma^*\beta=\tfrac12\sin t\,dt$, with integral $1$ from $0$ to $\pi$. At $D=2\pi$, take the one-join route on the equator and the two-join route on the tilted great circle. The second reading minus the first is exactly $1$. [Proof of the short-span threshold and antipodal comparison](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349008077)
 
+### How sensitive is the short circulation reading near the unit angular speed cap? {#ou-forward-clock-angular-join-noise}
+
+`ARGUED` Return to constant-angular-speed great-circle legs. For $1<M\le2$, put $\theta_M=\arccos(M^{-2})$ and $\alpha=\theta_M/4$. Place the target point $P$ at the north pole and use base vertices $(\sin r\sin\alpha,\pm\sin r\cos\alpha,\cos r)$, where $0<r\le\pi/6$. The equal base angles $\theta$ satisfy $\tan\theta=\tan\alpha/\cos r$. Since $\cos r>1/2$ and $\tan(2\alpha)\ge2\tan\alpha$, we have $\theta<2\alpha<\theta_M$. The angular speed $s=(\cos\theta)^{-1/2}$ gives right joins at both base vertices and satisfies the cap. The horizontal span is comparable to $r$. Over the same span, the unit-speed out-and-back route along one great circle still gives a one-join comparison with zero angular circulation.
+
+Central projection onto the tangent plane at $P$ sends the great-circle edges to straight lines. The projected equal sides have length $\tan r$ and enclose angle $\pi-2\alpha$, so the planar area is $(\tan r)^2\sin(2\alpha)/2$. The spherical area density relative to the plane is $(1+|z|^2)^{-3/2}$, bounded above and away from zero on the projected triangle. Since $\theta_M$ is comparable to $\sqrt{M-1}$, the spherical area is comparable to $r^2\sqrt{M-1}$ with constants independent of $M$ and $r$.
+
+Suppose the spherical Lipschitz constant of the density $k=d\beta/d\mathrm{area}$ is at most $L>0$ and the reading difference has absolute error at most $\delta>0$. Divide the observed difference by the oriented area to estimate $k(P)$. The entire triangle lies within angular distance $r$ of $P$, so the error is bounded by
+$$
+Lr+\frac{C\delta}{r^2\sqrt{M-1}}.
+$$
+When the balancing scale $r\asymp(\delta/[L\sqrt{M-1}])^{1/3}$ is small enough for the regular band, this single comparison gives an error bound of order $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$. [Triangle area and measurement error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350118952)
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
