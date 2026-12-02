@@ -721,6 +721,19 @@ Measure one binary projector $R_k$ per setting, obtaining click probability $s_k
 
 `MODEL` In the specified tetrahedral coordinates $G_{23}=G_{34}=G_{42}=i/\sqrt3$ and $G_{1j}=1/\sqrt3$ for $j=2,3,4$. Thus the four masks use only $1,i,-i$. The §38.18 gate word $(1,330)$ supplies the fiber reference for right multiplication by $i$, and three repetitions give $-i$. An instrument that can additionally coherently control these rotations on the labeled paths in a common phase reference can synthesize the boundary masks. Random real signs, even with arbitrary fixed path-dependent calibration phases, cannot reproduce $C(p)$ for any $p>0$. The cyclic product of three pair correlations for real signs is real, and the fixed phases cancel on the cycle, while $C_{12}C_{23}C_{31}=i(p/\sqrt3)^3$. [Native reference preparation](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts)
 
+<a id="mirror-native-first-overlapping-slices"></a>
+
+**What perpendicular tolerance first lets two native directions enter the same memory window?** `MODEL` Take the [24 signed native units](#mirror-octant-native-endpoint-length) of §38.18. An unoriented pure unit axis $n$ defines the plane $V_n=\operatorname{span}_{\mathbb R}(1,n)$, with Euclidean orthogonal projector $P_n$. Admit reference states satisfying $\|q-P_nq\|\le\epsilon$. Both real units lie in every window, so consider the distinct imaginary axes of the nonreal units.
+
+`ARGUED` For $q=a+v$ the residual is $|v|\sin\beta$, where $\beta\in[0,\pi/2]$ is the angle of the unoriented lines through $v$ and $n$. Coordinate-axis units have $|v|=1$ and body-diagonal units have $|v|=\sqrt3/2$. For two lines at distance $\theta$, their angles $x,y$ from the window satisfy $x+y\ge\theta$. A window on the shortest projective arc can attain $x+y=\theta$. The smallest possible maximum of the two residuals therefore occurs on this arc with both residuals equal. Two coordinate axes are separated by $\pi/2$, giving minimum $1/\sqrt2$. Distinct body diagonals are separated by $\arccos(1/3)$, giving $1/2$. A coordinate axis and a body diagonal have separation $\theta=\arccos(1/\sqrt3)$. The optimal angle from the coordinate axis satisfies
+
+$$
+\sin x=\frac{\sqrt3}{2}\sin(\theta-x),\qquad
+\tan x=\frac{\sqrt2}{3},\qquad \epsilon_*=\sqrt{2/11}.
+$$
+
+Every window with $\epsilon<\epsilon_*$ thus admits at most one nonreal axis family. At first contact take $n=(3i+j+k)/\sqrt{11}$. The native references $i$ and $(1+i+j+k)/2$ each have perpendicular residual $\sqrt{2/11}$. If the detector measures the plane projector and uses squared norms for probabilities, both references have probability $2/11$ outside the window. The tolerance is an amplitude and must be squared for this probability comparison.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
