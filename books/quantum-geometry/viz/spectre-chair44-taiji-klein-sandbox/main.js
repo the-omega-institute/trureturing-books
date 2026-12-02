@@ -1,19 +1,19 @@
-/* OMEGA//SPECTRE-KLEIN · 幽灵单砖、三维椅子 Chair44 与太极克莱因螺线管的非周期展开 · the Spectre chiral monotile, the
-   three-dimensional chair Chair44 and the Taiji–Klein solenoid aperiodic unfolding (Chapter 30, §30.9)
+/* OMEGA//SPECTRE-KLEIN · 幽灵单砖、三维 Chair44 与太极克莱因有限螺壳模型 · the Spectre, the
+   three-dimensional chair Chair44 and the Taiji–Klein finite-shell model (Chapter 30, §30.9)
    World (kit.solid): z up. Five pictures:
      stripes   Tile(1, 1): 14 unit edges, 8 along multiples of 60° and 6 turned by 90°. On the left, a periodic tiling
                by the tile (cyan) and its mirror image (magenta) that the script finds and checks: one cyan and one
                magenta tile fill a cell of a lattice Λ, and a glide reflection g with g² ∈ Λ swaps them, so the orbit
                space is a Klein bottle. On the right, a cluster of tiles of one hand (cyan and violet by rotation
-               class). The rail bends every edge into the same Taiji S-arc of height σ: the cyan tiles still meet
-               edge to edge, while the arcs of the mirrored tiles turn into Z-arcs and the magenta tiles rise out.
+               class). The rail bends every edge into the same Taiji S-arc of height σ: the ideal same-hand profiles match,
+               while the mirrored Z-arcs differ. The drawing spaces the meshes and lifts the mirrored tiles.
      mystic    the Spectre substitution built by the script: level L of the Delta supertile, tiles cyan, Mystic pairs
                violet, the outline of the level magenta (odd L) or cyan (even L); between two levels the other
                clusters fly in.
      chair     the doubled chair [0, 4]³ \ (2, 4]³ from 7 outer chairs (cyan) and one central chair (violet); ink flags
                on the outer corners mark the hand of each chair (a marker of this book); in the mirror-defect mode one
-               chair is replaced by its mirror (magenta) and stays off its seat.
-     solenoid  the figure-8 Klein immersion (cyan and magenta halves) above a canvas; the ink walker rides the violet
+               chair has mirrored flags (magenta) and stays off its seat.
+     solenoid  the figure-eight Klein-bottle parametrization (cyan and magenta halves) above a canvas; the ink walker rides the violet
                throat ring with its ink normal; the violet helix lifts the phase; the canvas gathers shells of 1, 8, 63
                and 496 marks.
      audit     three pedestals: d = 2 (a curved Spectre), d = 3 (the chair, 7 cubes), d = 4 (the hyperchair as its two
@@ -529,7 +529,7 @@
       d = matDet(MAT);
     return [0, 1].every((i) => [0, 1].every((j) => M2[i][j] - TRACE * MAT[i][j] + (i === j ? d : 0n) === 0n));
   })();
-  /** Continuants of 3 + √15 = [6; 1, 6, 1, 6, 1, 6, 1] and the determinant p_n q_{n−1} − p_{n−1} q_n against (−1)^n. */
+  /** The first eight continuants of the periodic continued fraction of 3 + √15 and the determinant p_n q_{n−1} − p_{n−1} q_n against (−1)^n. */
   const CF = (() => {
     const out = [];
     for (let n = 1; n <= 8; n++) {
@@ -587,6 +587,9 @@
   }
   const DIMS = [2, 3, 4].map((d) => ({ d, chair: chairCubes(d).length, panels: exposed(chairCubes(d), d).length, sup: superchair(d) }));
   const SUP3 = DIMS[1].sup;
+  // The mirror endpoint loses nine cross-child contacts, so 96 + 2·9 = 114 exposed panels.
+  const MIRROR_LOST_CONTACTS = 9;
+  const MIRROR_OUTSIDE = SUP3.outside + 2 * MIRROR_LOST_CONTACTS;
 
   /* ---------- card 4: the figure-eight Klein-bottle parametrization and its walker ---------- */
   const R8 = 1.25,
@@ -666,6 +669,8 @@
     };
   }
   const calc = () => compute(state);
+  const chairSeated = (g) => (g.lam === 1 ? SUP3.pieces.length - Number(g.mode === 'mirror') : 0);
+  const seatText = (g) => `${chairSeated(g)}/${SUP3.pieces.length} ${L('就位', 'seated')}`;
 
   /* ---------- scenes and their layers; a card change blends the layers ---------- */
   const layerOf = (scene) => Object.fromEntries(SCENES.map((s) => [s, s === scene ? 1 : 0]));
@@ -1004,18 +1009,18 @@
   /* ---------- words ---------- */
   const LENS_NAME = [
     ['OmegaMath 自对偶圆弧与幺模矩阵', 'OMEGAMATH SELF-DUAL ARC & UNIMODULAR'],
-    ['幽灵 · Chair44 · 太极克莱因（MODEL）', 'SPECTRE · CHAIR44 · TAIJI–KLEIN (MODEL)']
+    ['幽灵 · Chair44 · 太极克莱因有限螺壳模型（MODEL）', 'SPECTRE · CHAIR44 · TAIJI–KLEIN FINITE SHELL MODEL (MODEL)']
   ];
   const SCENE_NAME = {
     stripes: [['Tile(1, 1) · 镜像条带与 S 弧', 'TILE(1, 1) · MIRROR STRIPES & S-ARCS'], ['克莱因条带 𝒦² · S/Z 弧接缝', 'KLEIN STRIPES 𝒦² · S/Z SEAM']],
     mystic: [['M = [[7, 6], [1, 1]] · det M = 1', 'M = [[7, 6], [1, 1]] · det M = 1'], ['七加一 · 根标架相对定向', 'SEVEN PLUS ONE · ROOT-RELATIVE ORIENTATION']],
     chair: [['[0, 2]³ \\ (1, 2]³ · 7 + 1 = 8', '[0, 2]³ \\ (1, 2]³ · 7 + 1 = 8'], ['Chair44 · 超椅', 'CHAIR44 · SUPERCHAIR']],
     solenoid: [['χ(𝒦) = 0 · 双覆叠提升', 'χ(𝒦) = 0 · DOUBLE-COVER LIFT'], ['克莱因瓶喉环 · 有限螺壳（MODEL）', 'KLEIN-BOTTLE THROAT · FINITE SHELLS (MODEL)']],
-    audit: [['d = 2、3、4 · 代换对账', 'd = 2, 3, 4 · SUBSTITUTION AUDIT'], ['同手性锁 · 维数对照', 'HOMOCHIRAL LOCK · DIMENSIONS']]
+    audit: [['d = 2、3、4 · 代换对账', 'd = 2, 3, 4 · SUBSTITUTION AUDIT'], ['跨维代换比较', 'SUBSTITUTIONS ACROSS DIMENSIONS']]
   };
-  const sigText = (g) => (g.st != null ? `σ = ${fstr(Qf(g.st, 4))}` : `σ ${approx(g.sig, 2)}`);
+  const sigText = (g) => (g.st === g.v ? `σ = ${fstr(Qf(g.st, 4))}` : `σ ${approx(g.sig, 2)}`);
   const levelText = (g) => (g.st != null ? `L = ${g.st}` : `L ${approx(g.v, 2)}`);
-  const lamText = (g) => (g.st != null ? `λ = ${fstr(Qf(g.st, 4))}` : `λ ${approx(g.lam, 2)}`);
+  const lamText = (g) => (g.st === g.v ? `λ = ${fstr(Qf(g.st, 4))}` : `λ ${approx(g.lam, 2)}`);
   const phaseText = (g) => (g.st != null ? `θ = ${180 * g.st}°` : `θ ≈ ${fix(g.phase, 0)}°`);
   const dimText = (g) => (g.st != null ? `d = ${2 + g.st}` : `d ≈ ${fix(2 + g.v, 1)}`);
   const cnt = (k) => COUNTS[k].map(String);
@@ -1055,27 +1060,26 @@
     if (s === 'stripes') {
       const g = m.stripes;
       if (g.st == null) return L(`${sigText(g)}：S 弧在弯；镜像砖的弧是 Z 形，接不上青砖。`, `${sigText(g)}: the S-arcs are bending; the arcs of the mirror tiles are Z-arcs and miss the cyan tiles.`);
-      if (tiny) return g.st ? `${sigText(g)} · ${L('镜像接触错开', 'mirror contact off by')} σπ/8 ${approx(mismatch(g.sig), 3)}` : `σ = 0 · ${PG.tiles.length} ${L('块砖', 'tiles')}`;
-      if (g.st === 0) return lens ? L('克莱因条带（MODEL）：青砖与镜像的品红砖交替成条，滑移一步互换，条带的商是克莱因瓶 𝒦²。', 'Klein stripes (MODEL): cyan tiles and magenta mirrors alternate in stripes and swap under one glide step; the quotient of the stripes is the Klein bottle 𝒦².') : L(`σ = 0：8 条 a 边与 6 条 b 边都是直的；一块青砖加一块品红镜像砖是格 Λ 的一个胞，滑移反射 g 互换两者、g² ∈ Λ。`, `σ = 0: the 8 a-edges and the 6 b-edges are straight; one cyan tile and one magenta mirror fill a cell of the lattice Λ, and the glide reflection g swaps them with g² ∈ Λ.`);
-      return lens ? L(`太极 S 弧锁（MODEL）：${sigText(g)}，所示镜像接缝错开，动画抬起镜像砖。右边同手性的砖仍能咬合。`, `Taiji S-arc lock (MODEL): at ${sigText(g)} the selected mirror seam opens and the animation shows how the mirror tiles are pushed out of the illustrated arrangement. On the right the Spectres of one hand still interlock.`) : L(`${sigText(g)}：所示镜像接触错开 σπ/8 ${approx(mismatch(g.sig), 3)} 的面积，同手性接触错开 0。`, `${sigText(g)}: the selected mirror contact is off by an area σπ/8 ${approx(mismatch(g.sig), 3)}, the illustrated same-hand contact by 0.`);
+      if (tiny) return g.sig === 0 ? `σ = 0 · ${PG.tiles.length} ${L('块砖', 'tiles')}` : `${sigText(g)} · ${L('理想弧间面积', 'ideal profile area')} σπ/8 ${approx(mismatch(g.sig), 3)}`;
+      if (g.sig === 0) return lens ? L('克莱因条带（MODEL）：青砖与镜像的品红砖交替成条，滑移一步互换，条带的商是克莱因瓶 𝒦²。', 'Klein stripes (MODEL): cyan tiles and magenta mirrors alternate in stripes and swap under one glide step; the quotient of the stripes is the Klein bottle 𝒦².') : L(`σ = 0：8 条 a 边与 6 条 b 边都是直的；一块青砖加一块品红镜像砖是格 Λ 的一个胞，滑移反射 g 互换两者、g² ∈ Λ。`, `σ = 0: the 8 a-edges and the 6 b-edges are straight; one cyan tile and one magenta mirror fill a cell of the lattice Λ, and the glide reflection g swaps them with g² ∈ Λ.`);
+      return lens ? L(`太极 S 弧锁（MODEL）· ${sigText(g)}。指定接缝的理想镜像剖面错开，理想同手性剖面相合。图中镜像砖被抬起，各砖留有绘图间距。`, `Taiji S-arc lock (MODEL) at ${sigText(g)}. At the selected seam the ideal mirror profiles differ and the ideal same-hand profiles match. The drawing lifts the mirror tiles and spaces the tiles apart.`) : L(`${sigText(g)}。理想弦剖面在指定镜像接缝处的错开面积为 σπ/8 ${approx(mismatch(g.sig), 3)}，同手性剖面相合，面积为 0。`, `${sigText(g)}. The area between the ideal profiles is σπ/8 ${approx(mismatch(g.sig), 3)} at the selected mirror seam and 0 for matching same-hand profiles.`);
     }
     if (s === 'mystic') {
       const g = m.mystic;
       if (g.st == null) return L(`${levelText(g)}：另外 7 个簇正飞向中心的第 ${g.k} 层；每块砖仍是青色的同一手性。`, `${levelText(g)}: the other 7 clusters are flying in round level ${g.k}; every tile keeps the same hand.`);
       const [S, M] = cnt(g.st),
-        hand = g.st % 2 ? L('品红轮廓相对于根标架反向', 'the magenta outline has opposite orientation to the root frame') : L('青色轮廓与根标架同向', 'the cyan outline matches the root orientation');
+        hand = g.st % 2 ? L('品红轮廓标出相对于根标架为负的层', 'the magenta outline marks a level with negative root-relative frame') : L('青色轮廓标出相对于根标架为正的层', 'the cyan outline marks a level with positive root-relative frame');
       if (tiny) return `(S, M) = (${S}, ${M}) · ${hand}`;
-      if (lens) return g.st === 0 ? L('一块右旋的幽灵砖（MODEL 读作 0°）。', 'One right-handed Spectre (read as 0° in the MODEL).') : g.st % 2 ? L(`L = ${g.st}：超砖轮廓相对于根标架反向（MODEL 读作 360° 翻转）。`, `L = ${g.st}: the supertile outline has opposite orientation to the root frame (read as a 360° flip in the MODEL).`) : L(`L = ${g.st}：超砖轮廓与根标架同向（MODEL 读作 720° 复原）。`, `L = ${g.st}: the supertile outline has the same orientation as the root frame (read as the 720° return in the MODEL).`);
+      if (lens) return g.st === 0 ? L('一块右旋的幽灵砖（MODEL 读作 0°）。', 'One right-handed Spectre (read as 0° in the MODEL).') : g.st % 2 ? L(`L = ${g.st}：本层相对于根标架的定向符号为 −1（MODEL 读作 360° 翻转）。`, `L = ${g.st}: this level’s orientation sign relative to the root frame is −1 (read as a 360° flip in the MODEL).`) : L(`L = ${g.st}：本层相对于根标架的定向符号为 +1（MODEL 读作 720° 复原）。`, `L = ${g.st}: this level’s orientation sign relative to the root frame is +1 (read as the 720° return in the MODEL).`);
       return L(`L = ${g.st}：(S, M) = (${S}, ${M})，${hand}；(S − 3M)² − 15M² = ${mstr(PELL[g.st])}。`, `L = ${g.st}: (S, M) = (${S}, ${M}), ${hand}; (S − 3M)² − 15M² = ${mstr(PELL[g.st])}.`);
     }
     if (s === 'chair') {
       const g = m.chair,
         mir = g.mode === 'mirror';
-      if (g.st == null) return L(`${lamText(g)}：八把椅子正在靠拢。`, `${lamText(g)}: the eight chairs are closing in.`);
-      if (tiny) return `${lamText(g)} · ${mir ? L('7/8 就位', '7/8 seated') : L('8/8 就位', '8/8 seated')}`;
-      if (mir) return L('镜像缺陷：品红的镜像椅角上的旗反着转，停在座位外；只有同一手性的七把外椅就位。', 'Mirror defect: the flags of the magenta mirror chair turn the other way and it stays off its seat; only the seven outer chairs of one hand are seated.');
-      if (lens) return L('Chair44 超椅（MODEL）：七把同手性外椅加一把中心椅，拼成两倍大的椅子。', 'Chair44 superchair (MODEL): seven outer chairs of one hand and one central chair make a chair twice the size.');
-      return g.st === 4 ? L(`λ = 1：8 × 7 = 56 个单位方块恰好填满 [0, 4]³ \\ (2, 4]³，每格一次。`, `λ = 1: 8 × 7 = 56 unit cubes fill [0, 4]³ \\ (2, 4]³, each cell once.`) : L(`${lamText(g)}：中心椅的 7 个方块对着 7 把外椅的 1/8 缺口。`, `${lamText(g)}: the 7 cubes of the central chair face the 1/8 notches of the 7 outer chairs.`);
+      if (tiny || g.lam < 1) return `${lamText(g)} · ${seatText(g)}`;
+      if (mir) return L('镜像椅（品红）停在座位外。六把外椅和中心椅已就位。', 'The magenta mirror chair stays off its seat. Six outer chairs and the central chair are seated.');
+      if (lens) return L('Chair44 超椅（MODEL）由七把同手性外椅和一把中心椅组成，八把均已就位。', 'Chair44 superchair (MODEL) with seven outer chairs of one hand and one central chair, all seated.');
+      return L(`λ = 1：8 × 7 = 56 个单位方块恰好填满 [0, 4]³ \\ (2, 4]³，每格一次。`, `λ = 1: 8 × 7 = 56 unit cubes fill [0, 4]³ \\ (2, 4]³, each cell once.`);
     }
     if (s === 'solenoid') {
       const g = m.solenoid,
@@ -1113,8 +1117,8 @@
       case 'stripes': {
         const g = m.stripes;
         return {
-          long: g.st === 0 ? two(`σ = 0：青色的 Tile(1, 1) 与品红的镜像砖交替成周期条带；墨色的滑移轴上，g 走一步就把青砖换成品红砖。`, `σ = 0: the cyan Tile(1, 1) and its magenta mirror alternate in periodic stripes; one step of g along the ink glide axis turns a cyan tile into a magenta one.`) : two(`${sigText(g)}：每条边都弯成同一条 S 弧；品红镜像砖的弧是 Z 形，在所示接缝处错开，动画将镜像砖抬起，右边同手性的青、紫砖照样边对边咬合。`, `${sigText(g)}: every edge bends into the same S-arc; the reflected Z-arcs open a gap at the selected seam. The animation lifts the magenta mirror tiles. The cyan and violet tiles of one hand on the right still meet edge to edge.`),
-          fig: g.st === 0 ? two('σ = 0：青砖与品红镜像砖拼成周期条带。', 'σ = 0: cyan tiles and magenta mirrors lock into periodic stripes.') : two(`${sigText(g)}：所示品红镜像接缝错开，青、紫砖照样咬合。`, `${sigText(g)}: the illustrated magenta mirror seam opens, and cyan and violet still interlock.`)
+          long: g.sig === 0 ? two(`σ = 0：青色的 Tile(1, 1) 与品红的镜像砖交替成周期条带；墨色的滑移轴上，g 走一步就把青砖换成品红砖。`, `σ = 0: the cyan Tile(1, 1) and its magenta mirror alternate in periodic stripes; one step of g along the ink glide axis turns a cyan tile into a magenta one.`) : two(`${sigText(g)}：指定接缝的理想 S/Z 剖面错开，同手性剖面相合。图中品红镜像砖被抬起，右侧青、紫砖留有绘图间距。`, `${sigText(g)}: the ideal S/Z profiles differ at the selected mirror seam. Same-hand profiles match. The drawing lifts the magenta mirror tiles and spaces the cyan and violet tiles on the right.`),
+          fig: g.sig === 0 ? two('σ = 0：青砖与品红镜像砖拼成周期条带。', 'σ = 0: cyan tiles and magenta mirrors lock into periodic stripes.') : two(`${sigText(g)}：左侧品红镜像砖抬起，右侧展示同手性对照。`, `${sigText(g)}: the magenta mirror tiles lift on the left, with a same-hand comparison on the right.`)
         };
       }
       case 'mystic': {
@@ -1123,16 +1127,23 @@
           [S, M] = cnt(k),
           col = k % 2 ? two('品红', 'magenta') : two('青色', 'cyan');
         return {
-          long: two(`${g.st == null ? `L ≈ ${k}` : `L = ${k}`}：${S} 块青色幽灵与 ${M} 对紫色神秘砖；${col[0]}的轮廓是这一层，轮廓相对于根标架的定向逐级翻转。`, `${g.st == null ? `L ≈ ${k}` : `L = ${k}`}: ${S} cyan Spectres and ${M} violet Mystic pairs; the ${col[1]} outline is the level, and its orientation relative to the root frame alternates by level.`),
+          long: two(`${g.st == null ? `L ≈ ${k}` : `L = ${k}`}：${S} 块青色幽灵与 ${M} 对紫色神秘砖；${col[0]}轮廓标示本层相对于根标架的定向符号。`, `${g.st == null ? `L ≈ ${k}` : `L = ${k}`}: ${S} cyan Spectres and ${M} violet Mystic pairs; the ${col[1]} outline marks this level’s orientation sign relative to the root frame.`),
           fig: two(`L = ${k}：${S} 块幽灵加 ${M} 对神秘砖，${col[0]}轮廓。`, `L = ${k}: ${S} Spectres and ${M} Mystic pairs, ${col[1]} outline.`)
         };
       }
       case 'chair': {
-        const g = m.chair,
-          mir = g.mode === 'mirror';
+        const g = m.chair;
+        const prefix = lamText(g);
+        const seated = chairSeated(g);
+        const caption = two(`${prefix} · ${seated}/8 就位。`, `${prefix} · ${seated}/8 seated.`);
+        if (seated === 0) return { long: caption, fig: caption };
+        if (g.mode === 'mirror') {
+          const mirror = two('六把外椅和中心椅已就位，品红镜像椅仍在座位外。', 'Six outer chairs and the central chair are seated. The magenta mirror chair remains off its seat.');
+          return { long: mirror, fig: mirror };
+        }
         return {
-          long: mir ? two('镜像缺陷：品红的镜像椅角上的旗反着转，停在座位外；其余七把椅子就位。', 'Mirror defect: the flags of the magenta mirror chair turn the other way and it stays off its seat; the other seven chairs are seated.') : two(`${lamText(g)}：七把青色外椅各占一个八分体，紫色中心椅的七个方块填进它们朝中心的缺口，拼成两倍大的椅子。`, `${lamText(g)}: seven cyan outer chairs take an octant each, and the seven cubes of the violet central chair fill their notches at the centre: a chair twice the size.`),
-          fig: mir ? two('镜像椅（品红）停在座位外。', 'The magenta mirror chair stays off its seat.') : two(`${lamText(g)}：7 把外椅加 1 把中心椅。`, `${lamText(g)}: 7 outer chairs and 1 central chair.`)
+          long: two('八把椅子已就位。紫色中心椅的七个方块填满外椅朝内的缺口。', 'All eight chairs are seated. The seven cubes of the violet central chair fill the inward notches of the outer chairs.'),
+          fig: caption
         };
       }
       case 'solenoid': {
@@ -1173,7 +1184,7 @@
         k = g.k,
         lp = outline3(k);
       const far = lp.reduce((b, p) => (p[1] < b[1] ? p : b), lp[0]);
-      N('outline', offOut(far, [0, 0, 0], 22), lens ? (k % 2 ? L('超幽灵 · 左旋', 'Super-Spectre · left') : k ? L('超超幽灵 · 右旋', 'level 2 · right') : L('幽灵 · 右旋', 'Spectre · right')) : `det = ${k % 2 ? '−1' : '+1'}`, k % 2 ? 'c-mg' : 'c-cy');
+      N('outline', offOut(far, [0, 0, 0], 22), L(`相对根标架 · ${k % 2 ? '−1' : '+1'}`, `Relative to root frame · ${k % 2 ? '−1' : '+1'}`), k % 2 ? 'c-mg' : 'c-cy');
       const myst = PATCH[k].filter((t) => t.kind === 'M' && t.kid === (k ? 7 : undefined));
       if (k && myst.length && !tiny) N('core', offOut([myst[0].cen[0] * MY_S, myst[0].cen[1] * MY_S, MY_H * MY_S], [0, 0, 0], 26), lens ? L('神秘核', 'Mystic core') : 'M', 'c-vi');
     }
@@ -1181,7 +1192,7 @@
       const g = m.chair,
         cpiece = SUP3.pieces.find((p) => p.kind === 'centre');
       N('centre', offOut(toWorld([2, 2, 3], chairOffset(cpiece, g.lam)), [0, 0, 0], 20), lens ? L('中心 Chair44', 'central Chair44') : L('中心椅 · 1', 'central · 1'), 'c-vi');
-      N('outer', offOut(toWorld([4, 0, 2], chairOffset(SUP3.pieces[1], g.lam)), [0, 0, 0], 18), lens ? L('7 把外椅 · 7/8', '7 outer · 7/8') : L('外椅 · 7', 'outer · 7'), 'c-cy');
+      N('outer', offOut(toWorld([4, 0, 2], chairOffset(SUP3.pieces[1], g.lam)), [0, 0, 0], 18), lens ? L('7 把外椅', '7 outer chairs') : L('外椅 · 7', 'outer · 7'), 'c-cy');
       if (state.chairMode === 'mirror') {
         const mp = SUP3.pieces.find(isMirror);
         N('mirror', offOut(toWorld([0, 4, 4], chairOffset(mp, g.lam)), [0, 0, 0], 20), L('镜像椅', 'mirror chair'), 'c-mg');
@@ -1466,7 +1477,7 @@
     const NOW = [P.sigma, L('当前', 'current'), 'ring'];
     if (s === 'stripes') {
       const g0 = m.stripes;
-      $('plotTitle').innerHTML = L('一处接触错开的面积：镜像接触 σπ/8 随 σ 增长，同手性接触始终为 0', 'The area by which one contact misses: σπ/8 for a mirror contact, growing with σ, and 0 for a contact of one hand');
+      $('plotTitle').innerHTML = L('理想弦剖面的错开面积：镜像 σπ/8，同手性为 0', 'Area between ideal chord profiles: σπ/8 at the mirror seam and 0 at the same-hand seam');
       $('plotMeta').innerHTML = kept(`${sigText(g0)} · σπ/8 ${approx(mismatch(g0.sig), 3)}`);
       strip(cv, [[P.magenta, L('镜像接触', 'mirror contact')], [P.cyan, L('同手性接触', 'contact of one hand')], NOW], [0, 1], 0, 0.42, { xTicks: [[0, '0'], [0.25, '1/4'], [0.5, '1/2'], [0.75, '3/4'], [1, '1']], yTicks: [[0, '0'], [PI / 8, 'π/8']] }, (g) => {
         g.line([[0, 0], [1, PI / 8]], P.magenta, { width: 2.2 });
@@ -1475,26 +1486,29 @@
       });
     } else if (s === 'mystic') {
       const g0 = m.mystic;
-      $('plotTitle').innerHTML = L('S_L / M_L 交替逼近 3 + √15，而 (S − 3M)² − 15M² 始终是 1', 'S_L / M_L closes in on 3 + √15 while (S − 3M)² − 15M² stays 1');
-      $('plotMeta').innerHTML = kept(`${levelText(g0)} · 3 + √15 ≈ ${fix(LIMIT, 4)}`);
+      $('plotTitle').innerHTML = L('S_L / M_L 从上方递减趋近 3 + √15，而 (S − 3M)² − 15M² 始终是 1', 'S_L / M_L decreases to 3 + √15 from above while (S − 3M)² − 15M² stays 1');
+      $('plotMeta').innerHTML = kept(g0.v === 0
+        ? L('L = 0 时 M = 0，比值未定义', 'At L = 0, M = 0 and the ratio is undefined')
+        : `${levelText(g0)} · 3 + √15 ≈ ${fix(LIMIT, 4)}`);
       const pts = COUNTS.slice(1).map(([a, b], i) => [i + 1, Number(a) / Number(b)]);
       strip(cv, [[P.cyan, 'S_L / M_L', 'dot'], [P.ink, '3 + √15', 'dash'], NOW], [0.6, 4.4], 6.75, 7.05, { xTicks: [[1, 'L = 1'], [2, '2'], [3, '3'], [4, '4']], yTicks: [[6.8, '6.8'], [7, '7']] }, (g) => {
         g.hline(LIMIT, P.ink, { dash: [4, 3], width: 1.3 });
         g.line(pts, P.cyan, { width: 1.6 });
         pts.forEach((p) => g.dot(p[0], p[1], P.cyan, 3.6));
-        const x = clamp(g0.v, 1, 4);
-        nowMark(g, x, lerp(pts[Math.floor(x) - 1][1], pts[Math.min(3, Math.ceil(x) - 1)][1], x - Math.floor(x)));
+        if (Number.isInteger(g0.v) && g0.v >= 1) nowMark(g, g0.v, pts[g0.v - 1][1]);
       });
     } else if (s === 'chair') {
       const g0 = m.chair;
-      $('plotTitle').innerHTML = L('体积 8 × 7 = 56 不变；靠拢之前 8 × 24 = 192 个面板露在外面，拼好后只剩 96 个', 'The volume 8 × 7 = 56 stays; 8 × 24 = 192 panels show before the chairs meet, 96 once they are assembled');
-      $('plotMeta').innerHTML = kept(`${lamText(g0)} · ${g0.lam >= 1 - TINY ? `${SUP3.outside}` : `${SUP3.panels.reduce((x, y) => x + y, 0)}`}`);
-      strip(cv, [[P.violet, L('体积 56', 'volume 56')], [P.cyan, L('露出的面板', 'exposed panels')], NOW], [0, 1], 0, 205, { xTicks: [[0, '0'], [0.5, '1/2'], [1, '1']], yTicks: [[0, '0'], [56, '56'], [96, '96'], [192, '192']] }, (g) => {
-        const tot = SUP3.panels.reduce((x, y) => x + y, 0);
-        g.hline(56, P.violet, { width: 2 });
-        g.line([[0, tot], [0.995, tot]], P.cyan, { width: 2.2 });
+      const volume = SUP3.cubes;
+      const separated = SUP3.panels.reduce((x, y) => x + y, 0);
+      $('plotTitle').innerHTML = L('同手性参考组装的 192 → 96 个面板，镜像终点为 114', 'The homochiral reference assembly has 192 → 96 panels; the mirror endpoint has 114');
+      $('plotMeta').innerHTML = kept(`${lamText(g0)} · ${L('参考面板数', 'reference panels')} ${separated} → ${SUP3.outside} · ${L('镜像终点', 'mirror endpoint')} ${MIRROR_OUTSIDE}`);
+      strip(cv, [[P.violet, L(`子椅总体积 ${volume}`, `total child volume ${volume}`)], [P.cyan, L('同手性参考', 'homochiral reference'), 'dot'], [P.magenta, L('镜像终点', 'mirror endpoint'), 'dot'], NOW], [0, 1], 0, 205, { xTicks: [[0, '0'], [0.5, '1/2'], [1, '1']], yTicks: [[0, '0'], [volume, String(volume)], [SUP3.outside, String(SUP3.outside)], [MIRROR_OUTSIDE, String(MIRROR_OUTSIDE)], [separated, String(separated)]] }, (g) => {
+        g.hline(volume, P.violet, { width: 2 });
+        g.dot(0, separated, P.cyan, 4);
         g.dot(1, SUP3.outside, P.cyan, 4);
-        nowMark(g, g0.lam, g0.lam >= 1 - TINY ? SUP3.outside : tot);
+        g.dot(1, MIRROR_OUTSIDE, P.magenta, 4);
+        nowMark(g, g0.lam, g0.lam >= 1 - TINY ? (g0.mode === 'mirror' ? MIRROR_OUTSIDE : SUP3.outside) : volume);
       });
     } else if (s === 'solenoid') {
       const g0 = m.solenoid;
@@ -1528,13 +1542,13 @@
       case 'stripes':
         return L(`Tile(1, 1) 的 14 条单位边首尾相接，和为 0（闭链上的边差之和为零）；面积 ${areaText()}。脚本把青砖与镜像砖沿 ${GLUE.l} 条边粘起来，边界字满足 Beauregard–Nivat 分解，得到平移格 Λ（胞面积 ${fix(PG.det, 4)} = 2 × 面积）；g 保持 Λ、g² ∈ Λ，群里没有纯反射，所以平面模这个群是闭的克莱因瓶。`, `The 14 unit edges of Tile(1, 1) close up with sum 0 (edge differences along a closed chain add up to 0); its area is ${areaText()}. The script glues the cyan tile and its mirror along ${GLUE.l} edges; the boundary word has a Beauregard–Nivat factorization, which gives the translation lattice Λ (cell area ${fix(PG.det, 4)} = 2 × the area); g keeps Λ, g² ∈ Λ and the group holds no reflection, so the plane modulo the group is a closed Klein bottle.`);
       case 'mystic':
-        return L(`由代换脚本数出：L = 1、2、3 层分别有 ${LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`).join('、')} 块幽灵与神秘；每个直接子变换的行列式均为 −1，故累计定向相对于根标架逐级翻转。世界放置保留底层砖的同一手性。det(Mᴸ) = 1，M² − 8M + I = 0，3 + √15 = [6; 1, 6, 1, 6, 1, 6, 1] 的渐近分数行列式交替为 ±1。`, `Counted from the substitution script: levels L = 1, 2 and 3 have ${LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`).join(', ')} Spectres and Mystics; each immediate child map has determinant −1. The accumulated orientation relative to the root frame alternates by level. World placement keeps all displayed base tiles of the same hand. det(Mᴸ) = 1, M² − 8M + I = 0, and the convergents of 3 + √15 = [6; 1, 6, 1, 6, 1, 6, 1] have determinants alternating ±1.`);
+        return L(`由代换脚本数出：L = 1、2、3 层分别有 ${LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`).join('、')} 块幽灵与神秘；每个直接子变换的行列式均为 −1，故累计定向相对于根标架逐级翻转。世界放置保留底层砖的同一手性。det(Mᴸ) = 1，M² − 8M + I = 0，3 + √15 的连分数从 6 开始，随后无限重复 (1, 6)。相邻渐近分数的行列式交替为 ±1。`, `Counted from the substitution script: levels L = 1, 2 and 3 have ${LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`).join(', ')} Spectres and Mystics; each immediate child map has determinant −1. The accumulated orientation relative to the root frame alternates by level. World placement keeps all displayed base tiles of the same hand. det(Mᴸ) = 1, M² − 8M + I = 0, and the continued fraction of 3 + √15 starts with 6 and repeats (1, 6) indefinitely. The determinants of successive convergents alternate between ±1.`);
       case 'chair':
-        return L(`d = 3：椅子 ${DIMS[1].chair} 个方块、${DIMS[1].panels} 个面板（24 − 3 + 3）；${SUP3.pieces.length} 把椅子的 ${SUP3.pieces.length * DIMS[1].chair} 个方块恰好覆盖 [0, 4]³ \\ (2, 4]³ 的 ${SUP3.cubes} 格：${SUP3.exact ? '每格一次' : '有重叠或空缺'}。旗只是本书为显示手性画的记号；本章转述的 2388 → 44 个接触与 1/2187 的同手性解，页面不重算。`, `d = 3: the chair has ${DIMS[1].chair} cubes and ${DIMS[1].panels} panels (24 − 3 + 3); the ${SUP3.pieces.length * DIMS[1].chair} cubes of ${SUP3.pieces.length} chairs cover the ${SUP3.cubes} cells of [0, 4]³ \\ (2, 4]³ ${SUP3.exact ? 'once each' : 'with overlaps or gaps'}. The flags are a marker of this book for the hand; the 2388 → 44 contacts and the 1/2187 homochiral solution reported in the chapter are not recomputed here.`);
+        return L(`d = 3：椅子 ${DIMS[1].chair} 个方块、${DIMS[1].panels} 个面板（24 − 3 + 3）；${SUP3.pieces.length} 把椅子的 ${SUP3.pieces.length * DIMS[1].chair} 个方块恰好覆盖 [0, 4]³ \\ (2, 4]³ 的 ${SUP3.cubes} 格：${SUP3.exact ? '每格一次' : '有重叠或空缺'}。逐格覆盖指同手性参考终态。旗是显示手性的绘图标记；本章转述的 2388 → 44 个接触与 1/2187 的同手性解，页面不重算。`, `d = 3: the chair has ${DIMS[1].chair} cubes and ${DIMS[1].panels} panels (24 − 3 + 3); the ${SUP3.pieces.length * DIMS[1].chair} cubes of ${SUP3.pieces.length} chairs cover the ${SUP3.cubes} cells of [0, 4]³ \\ (2, 4]³ ${SUP3.exact ? 'once each' : 'with overlaps or gaps'}. This cover describes the homochiral reference endpoint. The flags mark handedness in the drawing; the 2388 → 44 contacts and the 1/2187 homochiral solution reported in the chapter are not recomputed here.`);
       case 'solenoid':
         return L(`克莱因瓶的八字形参数化满足 F(u + 2π, v) = F(u, −v)：沿正则喉环走一圈，法向 n · n₀ = ${fix(RETURN[0].dot, 6)}，两圈 ${fix(RETURN[1].dot, 6)}。地面螺壳的记号数 1、8、63、496 是 S_L + M_L；螺壳的排法（沃格尔螺线、奇数层反转、相邻层绘图高度差 0.045）是画法。`, `The figure-eight Klein-bottle parametrization has F(u + 2π, v) = F(u, −v): one lap of the regular throat loop gives n · n₀ = ${fix(RETURN[0].dot, 6)}, two laps ${fix(RETURN[1].dot, 6)}. The marks 1, 8, 63 and 496 of the shells are S_L + M_L; their layout (a Vogel spiral, odd shells reversed, the drawing height step 0.045) is a drawing.`);
       default:
-        return L(`逐格核对：d = 2、3、4 的椅子分别有 ${DIMS.map((D) => D.chair).join('、')} 个方块、${DIMS.map((D) => D.panels).join('、')} 个边界单元，${DIMS.map((D) => D.sup.pieces.length).join('、')} 把拼成两倍大的椅子，覆盖${DIMS.every((D) => D.sup.exact) ? '都恰好每格一次' : '有误'}。d = 4 没有对称粗粒化闭合、d = 3 是唯一自锁维数，是本章的转述与读法，页面不检验。`, `Checked cell by cell: the chairs of d = 2, 3 and 4 have ${DIMS.map((D) => D.chair).join(', ')} cubes and ${DIMS.map((D) => D.panels).join(', ')} boundary cells, and ${DIMS.map((D) => D.sup.pieces.length).join(', ')} of them make a chair twice the size, ${DIMS.every((D) => D.sup.exact) ? 'each covering every cell once' : 'with an error'}. That d = 4 has no symmetric coarse-graining closure and that d = 3 is the only self-locking dimension are the chapter's report and reading, not checked by the page.`);
+        return L(`逐格核对：d = 2、3、4 的椅子分别有 ${DIMS.map((D) => D.chair).join('、')} 个方块、${DIMS.map((D) => D.panels).join('、')} 个边界单元，${DIMS.map((D) => D.sup.pieces.length).join('、')} 把拼成两倍大的椅子，覆盖${DIMS.every((D) => D.sup.exact) ? '都恰好每格一次' : '有误'}。文献中的粗粒化障碍限于所检验的四维对称锁标族。一般四维锁标仍属 OPEN。`, `Checked cell by cell: the chairs of d = 2, 3 and 4 have ${DIMS.map((D) => D.chair).join(', ')} cubes and ${DIMS.map((D) => D.panels).join(', ')} boundary cells, and ${DIMS.map((D) => D.sup.pieces.length).join(', ')} of them make a chair twice the size, ${DIMS.every((D) => D.sup.exact) ? 'each covering every cell once' : 'with an error'}. The literature’s coarse-graining obstruction applies to the tested four-dimensional symmetric lock-marking families. General four-dimensional lock marking remains OPEN.`);
     }
   }
   function readings(m) {
@@ -1547,9 +1561,9 @@
       e = m.audit;
     const bk = b.st == null ? Math.round(b.v) : b.st;
     const key = {
-      stripes: `${sigText(a)} · ${L('镜像错开', 'mirror miss')} ${a.st != null && a.st === 0 ? '= 0' : approx(mismatch(a.sig), 3)}`,
+      stripes: `${sigText(a)} · ${L('理想镜像弧间面积', 'ideal mirror profile area')} ${a.sig === 0 ? '= 0' : approx(mismatch(a.sig), 3)}`,
       mystic: `(S, M) = (${cnt(bk).join(', ')})${b.st == null ? ` · L ${approx(b.v, 2)}` : ''}`,
-      chair: `${lamText(c)} · ${c.mode === 'mirror' ? L('7/8 就位', '7/8 seated') : L('8/8 就位', '8/8 seated')}`,
+      chair: `${lamText(c)} · ${seatText(c)}`,
       solenoid: `${phaseText(d)} · n · n₀ ${d.st === 2 ? '= −1' : d.st === 4 || d.st === 0 ? '= +1' : approx(d.ndot, 3)}`,
       audit: keyOf(m)
     }[s];
@@ -1943,7 +1957,7 @@
   const NUMBERS = {
     tile: () => L(`${NE} 条边 = ${EXACT.even} + ${EXACT.odd}，边向量和为 0：${yes(EXACT.closed, L)}，面积 ${areaText()}`, `${NE} edges = ${EXACT.even} + ${EXACT.odd}, edge vectors sum to 0: ${yes(EXACT.closed, L)}, area ${areaText()}`),
     pg: () => L(`胞面积 ${fix(PG.det, 4)}，2 × 面积 ${fix(2 * AREA, 4)}；g 保持铺砌：${yes(PG.preserves && PG.mapsOnto, L)}；群里有纯反射：${yes(PG.reflection, L)}`, `cell area ${fix(PG.det, 4)}, 2 × area ${fix(2 * AREA, 4)}; g keeps the tiling: ${yes(PG.preserves && PG.mapsOnto, L)}; a reflection in the group: ${yes(PG.reflection, L)}`),
-    arc: () => `σ = 1 · π/8 = ${fix(PI / 8, 6)}, ∫ 2|h₁| ${approx(MISMATCH_NUM, 6)}`,
+    arc: () => `σ = 1 · π/8 ≈ ${fix(PI / 8, 6)}, ∫ 2|h₁| ${approx(MISMATCH_NUM, 6)}`,
     inflation: () => COUNTS.map(([s, m]) => `(${s}, ${m})`).join(' → '),
     pell: () => `${PELL.map(String).join(', ')} · det Mᴸ = ${DET_POW.map(String).join(', ')}`,
     levels: () => LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`).join(', '),
@@ -1953,8 +1967,8 @@
   function numText(say) {
     const list = (xs) => xs.join(say('、', ', '));
     return say(
-      `打开页面时由脚本用整数、分数与浮点现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：Tile(1, 1) 的 ${NE} 条单位边中 ${EXACT.even} 条沿 60° 的整数倍、${EXACT.odd} 条转过 90°，在 ℤ[√3]/2 中边向量之和为 0：${yes(EXACT.closed, say)}，转角之和为 ${EXACT.turn} × 30° = 360°，面积 ${areaText()}；κ([1:1]) = ${fstr(WAIST.kappa)}、spread = ${fstr(WAIST.spread)}、两者之和 ${fstr(WAIST.sum)}，凯莱点 (${fstr(WAIST.x)}, ${fstr(WAIST.y)}) 在单位圆上：${yes(WAIST.unit, say)}；κ 在 x = 1 处的二阶射流 ⟨${list(JET1.map(fstr))}⟩。镜像砖沿 ${GLUE.l} 条边粘上：${yes(PG.glued, say)}，并起来的 ${PG.word.length} 字边界有 Beauregard–Nivat 分解 (${PG.factor.a}, ${PG.factor.b}, ${PG.factor.c})，格 Λ 的胞面积 ${fix(PG.det, 4)} = 2 × ${fix(AREA, 4)}；g 把青砖送到品红砖：${yes(PG.mapsOnto, say)}，g 保持 Λ 且 g² ∈ Λ：${yes(PG.preserves, say)}，滑移长度 ${fix(abs(PG.glide), 4)}，群里有纯反射：${yes(PG.reflection, say)}；画面里有 ${PG.tiles.length} 块砖（${PG.tiles.filter((t) => t.mirror).length} 块镜像）。S 弧与镜像 Z 弧在一条边上错开的面积，数值积分 ${fix(MISMATCH_NUM, 6)}，σπ/8 在 σ = 1 时为 ${fix(PI / 8, 6)}。卡 2：(S, M) 依次为 ${list(COUNTS.map(([s, m]) => `(${s}, ${m})`))}；Tr M = ${TRACE}，det(Mᴸ) = ${list(DET_POW.map(String))}，M² − 8M + I = 0：${yes(CAYLEY_HAMILTON, say)}，(S − 3M)² − 15M² = ${list(PELL.map(String))}；[6; 1, 6, 1, 6, 1, 6, 1] 前 ${CF.length} 个渐近分数 ${list(CF.map((x) => `${x.p}/${x.q}`))} 的行列式等于 (−1)ⁿ：${CF.filter((x) => x.ok).length}/${CF.length}；代换脚本在 L = 1、2、3 层数出 ${list(LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`))} 块幽灵与神秘（${list(LEVEL_COUNT.slice(1).map((c) => c.polys))} 块砖），每层子变换的行列式 ${list(KID_DETS.map((x) => `{${[...new Set(x)].map(mstr).join(', ')}}`))}，各层相对于根标架的定向 ${list(LEVEL_COUNT.map((c) => `{${c.hands.map(mstr).join(', ')}}`))}，轮廓分别有 ${list(OUTLINE.map((o) => o.loop.length))} 个顶点。卡 3 与卡 5：d = 2、3、4 的椅子 ${list(DIMS.map((D) => D.chair))} 个方块、${list(DIMS.map((D) => D.panels))} 个边界单元，${list(DIMS.map((D) => D.sup.pieces.length))} 把椅子覆盖两倍大的椅子的 ${list(DIMS.map((D) => D.sup.cubes))} 格、每格一次：${yes(DIMS.every((D) => D.sup.exact), say)}，拼好后露在外面的边界单元 ${list(DIMS.map((D) => D.sup.outside))}。卡 4：沿喉环一圈、两圈后 n · n₀ = ${fix(RETURN[0].dot, 6)}、${fix(RETURN[1].dot, 6)}（浮点）；螺壳 ${list(SHELLS)} 个记号，共 ${MARKS}。数值演示，不是证明。`,
-      `Computed by the script when the page opens, in integers, fractions and floating point; single instances of the theorems and literature results above, which do not check their hypotheses. Card 1: of the ${NE} unit edges of Tile(1, 1), ${EXACT.even} run along multiples of 60° and ${EXACT.odd} are turned by 90°; in ℤ[√3]/2 the edge vectors sum to 0: ${yes(EXACT.closed, say)}, the turns add up to ${EXACT.turn} × 30° = 360° and the area is ${areaText()}; κ([1:1]) = ${fstr(WAIST.kappa)}, spread = ${fstr(WAIST.spread)} with sum ${fstr(WAIST.sum)}, and the Cayley point (${fstr(WAIST.x)}, ${fstr(WAIST.y)}) is on the unit circle: ${yes(WAIST.unit, say)}; the second-order jet of κ at x = 1 is ⟨${list(JET1.map(fstr))}⟩. The mirror tile glued along ${GLUE.l} edges: ${yes(PG.glued, say)}; the ${PG.word.length}-letter boundary of the pair has the Beauregard–Nivat factorization (${PG.factor.a}, ${PG.factor.b}, ${PG.factor.c}), and the cell of the lattice Λ has area ${fix(PG.det, 4)} = 2 × ${fix(AREA, 4)}; g takes the cyan tile onto the magenta one: ${yes(PG.mapsOnto, say)}, g keeps Λ with g² ∈ Λ: ${yes(PG.preserves, say)}, glide length ${fix(abs(PG.glide), 4)}, a reflection in the group: ${yes(PG.reflection, say)}; the picture holds ${PG.tiles.length} tiles (${PG.tiles.filter((t) => t.mirror).length} mirrored). The area between an S-arc and the mirrored Z-arc on one edge is ${fix(MISMATCH_NUM, 6)} by numerical integration, and σπ/8 is ${fix(PI / 8, 6)} at σ = 1. Card 2: (S, M) runs ${list(COUNTS.map(([s, m]) => `(${s}, ${m})`))}; Tr M = ${TRACE}, det(Mᴸ) = ${list(DET_POW.map(String))}, M² − 8M + I = 0: ${yes(CAYLEY_HAMILTON, say)}, and (S − 3M)² − 15M² = ${list(PELL.map(String))}; the determinants of the first ${CF.length} convergents ${list(CF.map((x) => `${x.p}/${x.q}`))} of [6; 1, 6, 1, 6, 1, 6, 1] equal (−1)ⁿ at ${CF.filter((x) => x.ok).length}/${CF.length}; the substitution script counts ${list(LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`))} Spectres and Mystics at L = 1, 2 and 3 (${list(LEVEL_COUNT.slice(1).map((c) => c.polys))} tiles), child maps of determinant ${list(KID_DETS.map((x) => `{${[...new Set(x)].map(mstr).join(', ')}}`))} per level, orientations relative to the root frame ${list(LEVEL_COUNT.map((c) => `{${c.hands.map(mstr).join(', ')}}`))} per level, and outlines of ${list(OUTLINE.map((o) => o.loop.length))} vertices. Cards 3 and 5: the chairs of d = 2, 3 and 4 have ${list(DIMS.map((D) => D.chair))} cubes and ${list(DIMS.map((D) => D.panels))} boundary cells, and ${list(DIMS.map((D) => D.sup.pieces.length))} chairs cover the ${list(DIMS.map((D) => D.sup.cubes))} cells of the doubled chair once each: ${yes(DIMS.every((D) => D.sup.exact), say)}, leaving ${list(DIMS.map((D) => D.sup.outside))} boundary cells outside. Card 4: after one and two laps of the throat ring n · n₀ = ${fix(RETURN[0].dot, 6)} and ${fix(RETURN[1].dot, 6)} (floating point); the shells hold ${list(SHELLS)} marks, ${MARKS} in all. A numerical illustration, not a proof.`
+      `打开页面时由脚本用整数、分数与浮点现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：Tile(1, 1) 的 ${NE} 条单位边中 ${EXACT.even} 条沿 60° 的整数倍、${EXACT.odd} 条转过 90°，在 ℤ[√3]/2 中边向量之和为 0：${yes(EXACT.closed, say)}，转角之和为 ${EXACT.turn} × 30° = 360°，面积 ${areaText()}；κ([1:1]) = ${fstr(WAIST.kappa)}、spread = ${fstr(WAIST.spread)}、两者之和 ${fstr(WAIST.sum)}，凯莱点 (${fstr(WAIST.x)}, ${fstr(WAIST.y)}) 在单位圆上：${yes(WAIST.unit, say)}；κ 在 x = 1 处的二阶射流 ⟨${list(JET1.map(fstr))}⟩。镜像砖沿 ${GLUE.l} 条边粘上：${yes(PG.glued, say)}，并起来的 ${PG.word.length} 字边界有 Beauregard–Nivat 分解 (${PG.factor.a}, ${PG.factor.b}, ${PG.factor.c})，格 Λ 的胞面积 ${fix(PG.det, 4)} = 2 × ${fix(AREA, 4)}；g 把青砖送到品红砖：${yes(PG.mapsOnto, say)}，g 保持 Λ 且 g² ∈ Λ：${yes(PG.preserves, say)}，滑移长度 ${fix(abs(PG.glide), 4)}，群里有纯反射：${yes(PG.reflection, say)}；画面里有 ${PG.tiles.length} 块砖（${PG.tiles.filter((t) => t.mirror).length} 块镜像）。理想 S/Z 弧在指定弦上错开的面积，数值积分 ${fix(MISMATCH_NUM, 6)}，σπ/8 在 σ = 1 时为 ${fix(PI / 8, 6)}。卡 2：(S, M) 依次为 ${list(COUNTS.map(([s, m]) => `(${s}, ${m})`))}；Tr M = ${TRACE}，det(Mᴸ) = ${list(DET_POW.map(String))}，M² − 8M + I = 0：${yes(CAYLEY_HAMILTON, say)}，(S − 3M)² − 15M² = ${list(PELL.map(String))}；3 + √15 的前 ${CF.length} 个渐近分数 ${list(CF.map((x) => `${x.p}/${x.q}`))} 的行列式等于 (−1)ⁿ：${CF.filter((x) => x.ok).length}/${CF.length}；代换脚本在 L = 1、2、3 层数出 ${list(LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`))} 块幽灵与神秘（${list(LEVEL_COUNT.slice(1).map((c) => c.polys))} 块砖），每层子变换的行列式 ${list(KID_DETS.map((x) => `{${[...new Set(x)].map(mstr).join(', ')}}`))}，各层相对于根标架的定向 ${list(LEVEL_COUNT.map((c) => `{${c.hands.map(mstr).join(', ')}}`))}，轮廓分别有 ${list(OUTLINE.map((o) => o.loop.length))} 个顶点。卡 3 与卡 5：d = 2、3、4 的椅子 ${list(DIMS.map((D) => D.chair))} 个方块、${list(DIMS.map((D) => D.panels))} 个边界单元，${list(DIMS.map((D) => D.sup.pieces.length))} 把椅子覆盖两倍大的椅子的 ${list(DIMS.map((D) => D.sup.cubes))} 格、每格一次：${yes(DIMS.every((D) => D.sup.exact), say)}，拼好后露在外面的边界单元 ${list(DIMS.map((D) => D.sup.outside))}。卡 4：沿喉环一圈、两圈后 n · n₀ = ${fix(RETURN[0].dot, 6)}、${fix(RETURN[1].dot, 6)}（浮点）；螺壳 ${list(SHELLS)} 个记号，共 ${MARKS}。数值演示，不是证明。`,
+      `Computed by the script when the page opens, in integers, fractions and floating point; single instances of the theorems and literature results above, which do not check their hypotheses. Card 1: of the ${NE} unit edges of Tile(1, 1), ${EXACT.even} run along multiples of 60° and ${EXACT.odd} are turned by 90°; in ℤ[√3]/2 the edge vectors sum to 0: ${yes(EXACT.closed, say)}, the turns add up to ${EXACT.turn} × 30° = 360° and the area is ${areaText()}; κ([1:1]) = ${fstr(WAIST.kappa)}, spread = ${fstr(WAIST.spread)} with sum ${fstr(WAIST.sum)}, and the Cayley point (${fstr(WAIST.x)}, ${fstr(WAIST.y)}) is on the unit circle: ${yes(WAIST.unit, say)}; the second-order jet of κ at x = 1 is ⟨${list(JET1.map(fstr))}⟩. The mirror tile glued along ${GLUE.l} edges: ${yes(PG.glued, say)}; the ${PG.word.length}-letter boundary of the pair has the Beauregard–Nivat factorization (${PG.factor.a}, ${PG.factor.b}, ${PG.factor.c}), and the cell of the lattice Λ has area ${fix(PG.det, 4)} = 2 × ${fix(AREA, 4)}; g takes the cyan tile onto the magenta one: ${yes(PG.mapsOnto, say)}, g keeps Λ with g² ∈ Λ: ${yes(PG.preserves, say)}, glide length ${fix(abs(PG.glide), 4)}, a reflection in the group: ${yes(PG.reflection, say)}; the picture holds ${PG.tiles.length} tiles (${PG.tiles.filter((t) => t.mirror).length} mirrored). The area between the ideal S/Z profiles on the selected chord is ${fix(MISMATCH_NUM, 6)} by numerical integration, and σπ/8 is ${fix(PI / 8, 6)} at σ = 1. Card 2: (S, M) runs ${list(COUNTS.map(([s, m]) => `(${s}, ${m})`))}; Tr M = ${TRACE}, det(Mᴸ) = ${list(DET_POW.map(String))}, M² − 8M + I = 0: ${yes(CAYLEY_HAMILTON, say)}, and (S − 3M)² − 15M² = ${list(PELL.map(String))}; the determinants of the first ${CF.length} convergents ${list(CF.map((x) => `${x.p}/${x.q}`))} of 3 + √15 equal (−1)ⁿ at ${CF.filter((x) => x.ok).length}/${CF.length}; the substitution script counts ${list(LEVEL_COUNT.slice(1).map((c) => `${c.S} + ${c.M}`))} Spectres and Mystics at L = 1, 2 and 3 (${list(LEVEL_COUNT.slice(1).map((c) => c.polys))} tiles), child maps of determinant ${list(KID_DETS.map((x) => `{${[...new Set(x)].map(mstr).join(', ')}}`))} per level, orientations relative to the root frame ${list(LEVEL_COUNT.map((c) => `{${c.hands.map(mstr).join(', ')}}`))} per level, and outlines of ${list(OUTLINE.map((o) => o.loop.length))} vertices. Cards 3 and 5: the chairs of d = 2, 3 and 4 have ${list(DIMS.map((D) => D.chair))} cubes and ${list(DIMS.map((D) => D.panels))} boundary cells, and ${list(DIMS.map((D) => D.sup.pieces.length))} chairs cover the ${list(DIMS.map((D) => D.sup.cubes))} cells of the doubled chair once each: ${yes(DIMS.every((D) => D.sup.exact), say)}, leaving ${list(DIMS.map((D) => D.sup.outside))} boundary cells outside. Card 4: after one and two laps of the throat ring n · n₀ = ${fix(RETURN[0].dot, 6)} and ${fix(RETURN[1].dot, 6)} (floating point); the shells hold ${list(SHELLS)} marks, ${MARKS} in all. A numerical illustration, not a proof.`
     );
   }
   for (const [lang, say] of [
@@ -2000,7 +2014,7 @@
       regime: regimeOf(m),
       stripes: { k: a.k, moving: a.f > 0, sigma: a.sig, mismatch: mismatch(a.sig), tile: TILE, dirs: DIRS, eject: ejectOf(a.sig), tiles: PG.tiles.length, lattice: [PG.tA, PG.tB], glide: PG.glide, G: PG.G, exact: a.st != null ? { station: a.st, sigma: fstr(Qf(a.st, 4)) } : null },
       mystic: { k: b.k, moving: b.f > 0, v: b.v, level: bk, counts: COUNTS[bk], tiles: PATCH[bk].length, hands: [...new Set(PATCH[bk].map((t) => t.hand))], outline: OUTLINE[bk].loop.length, transforms: PATCH[Math.min(bk, 2)].map((t) => t.A), kinds: PATCH[Math.min(bk, 2)].map((t) => t.kind) },
-      chair: { k: c.k, moving: c.f > 0, lambda: c.lam, mode: c.mode, seated: c.lam >= 1 - TINY ? (c.mode === 'mirror' ? 7 : 8) : 0, pieces: SUP3.pieces.map((p) => ({ kind: p.kind, o: p.o, cubes: p.cubes, offset: chairOffset(p, c.lam) })) },
+      chair: { k: c.k, moving: c.f > 0, lambda: c.lam, mode: c.mode, seated: chairSeated(c), pieces: SUP3.pieces.map((p) => ({ kind: p.kind, o: p.o, cubes: p.cubes, offset: chairOffset(p, c.lam) })) },
       solenoid: { k: d.k, moving: d.f > 0, phase: d.phase, fold: d.fold, normalDot: d.ndot, shown: d.shown, walker: fig8(d.v * PI, 0), helix: helixAt(d.v) },
       audit: { k: e.k, moving: e.f > 0, dim: e.dim, dims: BENCH.dims },
       layers: layers(),

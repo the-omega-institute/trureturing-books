@@ -186,7 +186,7 @@ for (const [level, [spectres, mystics]] of counts.slice(0, 4).entries()) {
   check(`Mystic level ${level} has ${spectres} Spectres, ${mystics} Mystics and hand ${hand}`,
     mystic.level === level && same(mystic.counts, [spectres, mystics].map(String)) && mystic.tiles === tiles
     && same(bench.levels[level], { S: spectres, M: mystics, polys: tiles, hands: [hand] })
-    && hud.sub.includes(hand === -1 ? 'the magenta outline has opposite orientation to the root frame' : 'the cyan outline matches the root orientation')
+    && hud.sub.includes(hand === -1 ? 'the magenta outline marks a level with negative root-relative frame' : 'the cyan outline marks a level with positive root-relative frame')
     && reading === `L = ${level} · (${spectres}, ${mystics}) · ${spectres + mystics} · ${pell[level]}`,
     JSON.stringify({ reading, hud: hud.sub, level: bench.levels[level] }));
 }
