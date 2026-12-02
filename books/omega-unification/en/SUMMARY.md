@@ -78,6 +78,7 @@
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
   - [D.5 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [D.5.17 Clock reunions and path-dependent readings](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md)
+    - [D.5.18 Equal-clock routes and radial shell measurements](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md)
   - [Mirror contrast for finite gate programs and integer hubs](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
