@@ -712,6 +712,24 @@ The first expression uses the full Poisson mass $Z$ and the logarithmic expansio
 | 17 | 6 | 98 |
 | 99 | 21 | 32,075 |
 
+<a id="mirror-hurwitz-pell-neighbor-counts"></a>
+
+**How many dark-port records distinguish two preparable rational midpoints?** `ARGUED` Compare adjacent Pell midpoints $m_r,m_{r+1}$ using the [calibrated phase delay](#mirror-hurwitz-pell-zero-dark-samples) $s_r=(2D_r)^{-j}$. Give the preparations equal prior probabilities and let $p_r$ be the dark probability of $m_r$. Since $D_{r+1}/D_r\to3+2\sqrt2$, write $v=3-2\sqrt2$. Then $p_{r+1}/p_r\to c$, with $c=v^j$ for the full spectrum and $c=v^{2j}$ for a fixed nonempty catalogue. These ratios follow from the leading terms $s\log(1/s)$ and $s^2$. Both preparations use the positive delay supplied by their geometrical residuals.
+
+The total click count in $n$ independent one-bit records is sufficient for this binary decision. As $r\to\infty$ with $np_r\to\lambda>0$, the two binomial count distributions converge in total variation to Poisson laws of means $\lambda,c\lambda$. Individual count probabilities converge and bounded means control the tails. Put $k=\lceil\lambda(1-c)/\log(1/c)\rceil$. The Poisson likelihood ratio crosses one at this count. Hence the optimal risk tends to
+$$
+ R_c(\lambda)=\tfrac12\{\Pr_{\lambda}(K<k)+\Pr_{c\lambda}(K\ge k)\}.
+$$
+This function decreases continuously from $1/2$ to zero. At fixed $k$ its derivative is $(-\Pr_{\lambda}(K=k-1)+c\Pr_{c\lambda}(K=k-1))/2$, strictly negative within each threshold interval. Likelihood ties give continuity at integer thresholds. Concentration around the two distinct means gives the limit zero. Let $R_c(\lambda_c)=0.05$. Bracketing by fixed points on either side of $\lambda_c$ and using monotonicity of optimal risk with sample size gives $n_{\min}p_r\to\lambda_c$.
+
+| Limiting ratio $c$ | Interval for $\lambda_c$ | Clicks $k$ needed to choose $m_r$ |
+|---|---|---:|
+| $v$ | $(7.5435,7.5436)$ | 4 |
+| $v^2$ | $(3.9716,3.9717)$ | 2 |
+| $v^4$ | $(2.3228,2.3230)$ | 1 |
+
+Check each endpoint with $\Pr_\lambda(K<k)=e^{-\lambda}\sum_{a=0}^{k-1}\lambda^a/a!$. These are asymptotic constants scaled by $p_r$. For instance the full spectrum with overlap delay takes about $7.5435/p_r$ records at risk $5\%$, compared with $\log10/p_r$ for the zero-delay reference.
+
 <a id="mirror-native-register-axis-ambiguity"></a>
 
 **Does adding the exponents of each of the six address primes determine whether its axis returns after three steps?** `MODEL` Use the §38.18 squarefree address $N\mid30030$ for each selected bilateral rotor. Read the three unoriented axes of $i,j,k$. The right factor induces one of two opposite three-cycles on these axes. Write $\chi(N)=(N\mid71)$ for the Legendre symbol modulo 71. Its values on the address primes $2,3,5,7,11,13$ are $+,+,+,-,-,-$, respectively. For right-trigram signs $\beta_l$ this gives $\chi(N)=-\beta_1\beta_2\beta_3$. Direct conjugation of $i$ takes it to the $j$ axis precisely when $\beta_1\beta_2\beta_3=1$. After choosing which three-cycle to call positive, the steps are thus $\chi(N)$ up to a common sign. The final axis returns exactly when their sum vanishes modulo three.
