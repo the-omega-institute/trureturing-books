@@ -59,6 +59,14 @@ $$
 
 `CERT` 采用 Odlyzko 前十万个正零点的 `zeros1` 表，每行按公布的 $\pm3\cdot10^{-9}$ 向外包围。$T=10000$ 以下共有 $10142$ 行。取 $X=6,\ \sin(2f)=24/25,\ \alpha=1/10$。观察者只收点击且没有依赖纵标的标签时，至少需要 $1.72\times10^9$ 对。逐行区间确定了 $5079$ 个正号和 $5063$ 个负号。给出余弦符号时，$50$ 对即 $100$ 次点击已经足够。[160 位复算程序与完整输出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337221311)
 
+`MODEL` 取同一回路上等先验的 $F=\pm f$，按上文制备独立重抽两对。每对固定正向读余弦、反向读正弦，两对都用测前固定的同一个确定性纵标标签。下述有限表扫描取每个纵标只占一个等权表项。 [固定端口制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337507086)
+
+`ARGUED` 给定标签，令 $V=|\mathbb E[C\mid K]|$。按条件均值与 $\sin(2f)$ 的符号给点击乘积定向，两票分歧时选 $V$ 较大的一票。可靠度相等时可任选。比较两种通量的条件似然可得，最优末端判对率为 $1/2+|\sin(2f)|\,\mathbb E\max(V_1,V_2)/4$。要选择编码，记某组为 $A$，$p=\Pr(A),\ s=\mathbb E[C1_A],\ \lambda=\mathbb EC$。最大值的期望等于 $p|s|+(1-p)|\lambda-s|+2\max((1-p)|s|,p|\lambda-s|)$。固定组大小后它对 $s$ 凸，故可将有符号余弦排序，只查前缀及空组。交换组名已包括上尾。空组给出常标签。若编码器只能访问纵标而同一纵标有多重数，这些重数必须同组。[两票似然与分组端点](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337507086)
+
+`ARGUED` 固定 $X>1$，用上文按解析重数的 Landau–Weyl 极限。对于均匀相位，较小组的质量取 $0\le p\le1/2$。阈值 $C>\cos(\pi p)$ 使 $s=\sin(\pi p)/\pi$，目标化成 $(3-2p)\sin(\pi p)/\pi$。唯一极大点满足 $\tan(\pi p)=\pi(3-2p)/2$，对应 $p\simeq0.409592$。固定 $\sin(2f)=24/25$ 时，这一位使两对判对率约为 $65.993\%$；只报余弦正负时约为 $65.279\%$。[极限最优点与有限表收敛](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337507086)
+
+`CERT` 设 $T=10000,\ X=6,\ \sin(2f)=24/25$。前述表的 $10142$ 行各放宽公布的 $\pm3\cdot10^{-9}$；各行对应不同纵标。在上述两对固定分析设置下，两对共四次点击的最优一位判对率落在 $[0.6600634,0.6600635]$。每个余弦的真值偏离所用格点至多 $5376\cdot10^{-12}$；此界对每种固定分组的可靠度均有效，故也可对所有分组取最大。[160 位区间与可执行前缀复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337507086)
+
 若从闭路相位辨识内点曲率，观测误差如何传到答案？`MODEL` 允许在同一个 Hopf 丛上改变光滑联络。以小圆轴为极轴作中心投影，把余纬 $\pi/4$ 的上臂映到单位上半圆，让两个端点沿上臂移动，沿上臂去、沿直弦 $y=t+mx$ 回。取 $|m|<t<\sqrt{1+m^2}$，从上方相切处的零相位连续展开有向相位。由 Stokes 定理，两候选的展开相位之差给出弦上方的帽通量差，正负由定向决定。用上引经典 RH 的临界线结论，每个正零点纵标 $\gamma$ 可通过 Cayley 半角斜率 $m=1/(2\gamma)$ 标定弦向。 `ARGUED` 若一列互异斜率趋于零，且每个方向的全部容许偏移都可连续、精确地读出相位，则这些帽通量唯一确定开半盘内的曲率。[回程弦与精确辨识](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7332848530)
 
 `ARGUED` 以所有容许弦的展开相位差绝对值的上确界衡量误差。固定 $|m|\le M$、有限整数 $s\ge0$，取半盘内光滑紧支撑的 $\chi$，在 $(0,y_0)$ 附近恒为一。给联络加上 $\beta_n=n^{-s-1}\chi(x,y)\sin(nx)\,dy$。曲率差 $d\beta_n$ 的图面密度在该点为 $n^{-s}$，其 $C^s$ 范数一致有界。上臂避开支撑，弦相位差在整体符号外为 $m n^{-s-1}\int\chi(x,t+mx)\sin(nx)\,dx$。沿弦分部积分 $K$ 次，其绝对值在全部容许弦上一致为 $O_K(n^{-s-1-K})$。若在固定斜率下把零阶至任一预定有限阶的偏移导数都列入读数，误差取各阶上确界中的最大值。求导仅使 $\chi$ 换成相应的 $\partial_y$ 导数。若内点曲率误差总能被相位误差的 $\alpha$ 次幂乘固定常数控制，取 $\alpha(s+1+K)>s$ 便与该点的精确差矛盾。故对任意固定的有限阶光滑上界，辨识可以唯一，而幂次精度保证仍会失效。[曲率与相位误差的逐阶比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334747010)
