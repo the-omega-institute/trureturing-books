@@ -608,6 +608,27 @@ $$
 $$
 At $s=1/20$ the full-spectrum bounds give $|b-a^2|>0.15$ and $(1-b)(1+b-2a^2)>0.94$. The three pair totals and $x_{\rm all}$ determine all five weights by subtraction. For the resulting $y_\pi=p_\pi v_\pi^2$ and $z_\pi=p_\pi v_\pi^3$, each positive $y_\pi$ yields $v_\pi=z_\pi/y_\pi$ and $p_\pi=y_\pi^3/z_\pi^2$. With all visibilities positive the ten settings determine every partition probability and each populated partition’s visibility. For $y_\pi=0$ the probability then vanishes and the data allow any positive visibility for that unpopulated partition. If zero visibility is allowed, the residual mass $1-\sum_{y_\pi>0}p_\pi$ can be distributed arbitrarily over the classes with $y_\pi=0$. Each such class receiving positive mass must have zero visibility.
 
+<a id="mirror-native-three-mode-dictionary-tags"></a>
+
+**If different draws can be correlated, can an observed coincidence establish shared sampling?** `MODEL` Take a finite dictionary of signed ordinates with common marginal $\mu(g)>0$, and suppose the entire triplet law $P$ is known. A fraction $q$ uses one draw from $\mu$ for all three modes. In the remaining trials three separately assigned draws may have any coupling with those marginals. The exact compatible interval is
+$$
+ 0\le q\le\min_g P(g,g,g)/\mu(g).
+$$
+Subtracting $q\mu(g)$ from each diagonal atom must leave a nonnegative measure. Conversely, for $q<1$ divide the residual by $1-q$ to obtain a coupling with the required marginals. At $q=1$ the diagonal law is forced. For a concrete spectral example condition the signed Poisson law on the first pair $\pm\gamma_1$. Three independent fair signs give the same triplet law as sharing a fair sign in $1/4$ of trials and otherwise drawing uniformly from the six nonconstant sign triples. The compatible interval is $[0,1/4]$. Any number of phase probes using that triplet and responding only to its values has identical statistics in the two preparations.
+
+`ARGUED` A source calibration can identify all five sharing fractions even when the numerical ordinates assigned to distinct blocks are correlated. Give each actual draw a fresh independent Bernoulli tag of known bias $p$, independent of the ordinates and of the sharing partition. Copy the tag to every mode assigned to that draw. On every calibration trial record all three source tags $T_i$, without selecting trials on spectral or port outcomes. Put $X_i=T_i-p$. If modes $i,j$ use one draw with probability $c_{ij}$ and all three use one draw with probability $q$, then
+$$
+ \mathbb E(X_iX_j)=p(1-p)c_{ij},\qquad
+ \mathbb E(X_0X_1X_2)=p(1-p)(1-2p)q.
+$$
+In a pair-only or all-separate partition the triple product contains an independent centered singleton. In the all-shared partition it has the third central moment of a Bernoulli variable. Taking the logical AND of two fresh fair bits per draw implements $p=1/4$, with coefficients $3/16$ and $3/32$. The three pair-only fractions are $c_{ij}-q$, and the all-separate fraction is $1-\sum_{i<j}c_{ij}+2q$. This calibration requires access to the draw assignment at the source and works without measuring the occupied mode on the coherent path.
+
+For a fair tag, set $S_i=2T_i-1$. Simultaneous sign reversal preserves the entire tag law, giving
+$$
+ \Pr(S=s)=\frac18\left(1+\sum_{i<j}c_{ij}s_i s_j\right),\qquad s_i\in\{-1,1\}.
+$$
+Thus fair tags with the same pairwise sharing rates also have identical three-tag records. Bias supplies the missing third moment. [Single-use ambiguity at fixed pair rates](#mirror-native-three-mode-prime-visibility)
+
 <a id="mirror-native-tetra-record-phase-threshold"></a>
 
 **How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?** `MODEL` Four paths with matched clocks leave records $e_1=(1,0)$ and $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$ for $k=0,1,2$ in the same two-level environment. Write $G_{ij}=e_i^*e_j$. Mixing this preparation with complete dephasing gives $C(p)=pG+(1-p)I$ for $0\le p\le1$. Measure the pairwise complex overlaps in a common phase reference with normalized diagonal. Tetrahedral records in phase damping are studied by [Kayser, Luoma and Strunz](https://doi.org/10.1103/PhysRevA.92.052117).
