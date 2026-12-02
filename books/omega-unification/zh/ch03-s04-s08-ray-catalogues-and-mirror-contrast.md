@@ -947,6 +947,16 @@ $$
 
 若在同一速率下记录到每个雷达位置的累计钟面 $\tau_v(x)$，则 $N(x)=v\,\partial_x\tau_v(x)/\sqrt{1-v^2}$。在这个实验中，端点钟给出空间平均，沿途校准的钟给出局部速率。把[极小圆弧体的走钟率](#mirror-s-arc-rational-equatorial-budget)解释为某一区域中静止钟的性质，便有了可独立检验的观测量。
 
+<a id="mirror-arc-native-address-flat-phase-characters"></a>
+
+**若六十四个地址只给一个不依赖寄存器的单位复相位，同拍同端路线的相位一致，是否也须给每个地址同一个相位？** `MODEL` 在带符号的赫维茨群 $G$ 上，每步地址 $(l,r)$ 对所有 $x$ 都用同一个 $z_{lr}$，终点为 $l x r^{-1}$。相位比较使用共同参考。对[完整的两步输运](#mirror-arc-native-unitary-flat-transport)取一维，且先对同边的地址作比较，可得 $z_{lr}=C f(l x r^{-1})/f(x)$，其中 $C$ 与 $f$ 均取单位复数，规范化 $f(1)=1$。
+
+`ARGUED` 固定右卦，把两个左卦地址对应的置换相除，得到纯左平移 $x\mapsto l_1 l_2^{-1}x$。由于每个地址在所有寄存器上给固定相位，这些平移的 $f$ 比值也与 $x$ 无关。两卦相除的结果覆盖除 $-1$ 外的全部点，生成整个 $G$。故对每个 $h$ 都有 $f(hx)=f(h)f(x)$，即 $f$ 为群特征标 $\chi$。反过来每个这样的特征标都使等深路线相位相同，且
+$$
+z_{lr}=C\,\chi(lr^{-1}).
+$$
+二元四面体群的交换子群为 $Q_8$，阿贝尔化为三元循环群，因此除去公共相位，恰有三种分配。三者的差异是路径端点的相位。若相位来自同一组实地址时长，并在两个比值无理的非零增益上都要求同端等深相位相同，则每项实钟差都须为零：两种增益不可能把同一个非零差值都变成整周。[实地址时钟](#mirror-arc-native-address-clock-ranks)此时必须等时。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
