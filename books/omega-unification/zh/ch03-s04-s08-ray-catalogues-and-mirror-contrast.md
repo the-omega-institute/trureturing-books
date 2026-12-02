@@ -437,89 +437,15 @@ $$
 
 [有读数误差时，怎样知道恢复的路线仍然唯一？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-column-fourier-noise)
 
-<a id="mirror-reunion-four-strip-zero-sign-test"></a>
+- <a id="mirror-reunion-four-strip-zero-sign-test"></a> [上述符号差在一个具体延迟和有限读数精度下能测出来吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-four-strip-zero-sign-test)
+- <a id="mirror-reunion-raw-frequency-radius"></a> [若噪声界给在仪器原始端口上，最近的两条路线相差多少？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-raw-frequency-radius)
 
-**上述符号差在一个具体延迟和有限读数精度下能测出来吗？** 取[四列换序探针](#mirror-reunion-zero-spectrum-field)的 $s=3/20$。经过面积归一化，单个正负纵坐标对的信号为
-
-$$
-K(t)=\frac{\sin t-2\sin(3t/4)+2\sin(t/4)}{4t},\qquad t=s|\gamma|.
-$$
-
-`CERT` 用 $\gamma_1=14.134725142\pm3\cdot10^{-9}$ 得 $-0.015994<K(s\gamma_1)<-0.015993$。同一延迟下，完整中心谱的读数却在 $(0.02240,0.02549)$。因此给定两种制备之一，归一化读数即使有至多 $0.018$ 的绝对误差，两个可能区间仍然分离。例如以 $0.003$ 作门槛即可分类。
-
-复算时将前 $10142$ 个正纵坐标分别包在表值的 $\pm3\cdot10^{-9}$ 区间，以向外舍入累加 $Z_n=\sum 2/(1+\gamma^2)$ 与 $N_n=\sum 2K(s\gamma)/(1+\gamma^2)$。得到 $0.04586940495<Z_n<0.04586940499$ 与 $0.00110121561<N_n<0.00110121563$。由四列余弦的带符号积分，$|K|\le1/4$。将未列分子的绝对值界为 $(0.04614-\inf Z_n)/4$，再用 $Z\in[\inf Z_n,0.04614]$ 除整个分子区间即可。[完整中心谱的质量界](#mirror-native-paired-heights-at-log-four)
-
-<a id="mirror-reunion-raw-frequency-radius"></a>
-
-**若噪声界给在仪器原始端口上，最近的两条路线相差多少？** 沿用[频率探针](#mirror-reunion-column-fourier-noise)的单位振幅与归一化。令 $n=2K+1\ge3,\ s_k=\operatorname{sinc}(\pi k/n)$，在正负共轭频率上一起计算误差范数。在未经列宽校正的读数 $Z_k$ 上，最近两条不同路线的距离为
-
-$$
-d_1=\frac1n\sqrt{\sum_{k=-K}^K s_k^2}.
-$$
-
-`ARGUED` 仅一列高度相差一时，每个归一化傅里叶系数之差的模均为 $1/n$，所以恰得 $d_1$。只要有一个竖直步，这种配对就可实现。其他整数高度差若平方和至少为二，Parseval 恒等式给出原始读数距离平方至少为 $2q/n$，其中 $q=s_K^2$。
-
-比较两界可用 $g(y)=\operatorname{sinc}^2(\sqrt y)=2\int_0^1(1-v)\cos(2v\sqrt y)\,dv$。在 $0\le y\le(\pi K/n)^2$ 上，余弦项关于 $y$ 的二阶导数在内点与 $\sin z-z\cos z$ 同号，其中 $z=2v\sqrt y\in[0,\pi]$，该量从零开始且导数为 $z\sin z\ge0$。故 $g$ 凸，其值在端点连线下方。取 $y=(\pi k/n)^2$ 并对全部频率平均，得到 $\sum s_k^2/n\le1-(1-q)(K+1)/(3K)\le(2+q)/3<2q$；最后一步用 $q>4/\pi^2>2/5$。因此改变多列或增大整数差均不能缩短距离。原始读数误差小于 $d_1/2$ 时真实路线唯一，在等号处取最近两条路线的中点就产生歧义。
-
-<a id="mirror-four-leg-linear-lapse-clock"></a>
-
-**若实验室各处的静止钟率不同，原来的四段换序还给出相同固有时吗？** `MODEL` 在[四段重逢实验](#mirror-reunion-path-field-gradient)上用静态度规 $d\tau^2=N(x)^2dt^2-dx^2-dy^2$，取 $c=1$，并令 $N(x)=1+gx>0$ 于整个装置。固定每种移动的坐标速度曲线和坐标历时，使每一段均为类时。$XYYX$ 与 $YXXY$ 仍在同一个时空事件重逢，并各横穿两个水平列区间一次。水平贡献因时空度规与 $y,t$ 无关而逐列相等。两条竖直步的放置不同，第一条路线的两步都在 $x=a$，第二条分别在 $x=0,2a$。
-
-`ARGUED` 令一段竖直运动的坐标速度为 $v(t)$，历时 $h$，写 $W(N)=\int_0^h\sqrt{N^2-v(t)^2}\,dt$。第一只钟减第二只钟的读数为 $\Delta\tau=2W(1+ga)-W(1)-W(1+2ga)$。若竖直段实际发生位移且 $ga\ne0$，则 $W''(N)=-\int_0^h v(t)^2/(N^2-v(t)^2)^{3/2}\,dt<0$，所以 $\Delta\tau>0$。在零梯度附近展开得到
-
-$$
-\Delta\tau=(ga)^2\int_0^h\frac{v(t)^2}{(1-v(t)^2)^{3/2}}\,dt+O((ga)^3).
-$$
-
-例如在理想瞬时启停而途中 $v=3/5$ 的方案中，二次项系数为 $45h/64$。这里的一阶项相消依靠两条路线的竖直段平均位置相同。即使时空平直，也能实现此计时实验：当 $g\ne0$ 时取惯性坐标 $T=(x+1/g)\sinh(gt),\ \xi=(x+1/g)\cosh(gt)-1/g$，原度规就化为 $dT^2-d\xi^2-dy^2$。实验改变了静止观察者及其控制的世界线。单凭这项重逢钟差不能确定时空曲率。
-
-<a id="mirror-three-station-first-prime-inverse"></a>
-
-**三处钟率都未知时，全谱的第一个素数尖点能识别哪只钟？** `MODEL` 设两端与中央的常数钟率为 $N_-,N_+,N_c>0$，共用已标定的延迟单位。每一处单独测量同一中心、宽度一的泊松零点谱均值 $M(sN)$，保留带符号的组合 $C(s)=M(sN_-)+M(sN_+)-2M(sN_c)$。这里 $M(t)=Z^{-1}\sum_{\gamma>0}2\cos(\gamma t)/(1+\gamma^2)$，零点按重数计。探测器对驻留时间的相位耦合和各通道的绝对增益属于实验标定。书中冻结的经典 RH 声明给出临界线位置，谱使用零点的实际虚部。[冻结声明](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [全谱显式公式的正延迟跃变](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-`ARGUED` 将相同速率 $r$ 的权重相加，记 $w_r=\mathbf1_{N_-=r}+\mathbf1_{N_+=r}-2\mathbf1_{N_c=r}$。若仍有非零权，令 $R$ 为其中最大速率。曲线第一个正延迟斜率跃变必在 $u=\log 2/R$，因为其余项的自变量均小于 $\log2$。以右导数减左导数，跃幅为 $J=w_R R\log 2/(\sqrt2 Z)$。位置给出 $R$，带符号的跃幅给出整数 $w_R$。扣除整条 $w_R M(sR)$ 后，再从余曲线取第一个正尖点。对每个非零权做一次便恢复全部可见速率。如果只记录每次余曲线的首个尖点位置和跃幅，三个互异速率在最坏情况下确需三次。固定两个较高速率及其权重，较低的第三速率可在下方连续移动，前两条记录保持原值。一次尖点记录需要能读取单侧斜率的总体延迟扫描。任何有限零点表的余弦和都是光滑函数。
-
-三速率互异时，权重 $-2$ 标出中央，两端以无序对出现。两端速率相等而中央不同，权重为 $+2,-2$。中央与一端相等而另一端不同，权重为 $-1,+1$，其中 $-1$ 标出中央与重合端。三者全相等时 $C$ 恒为零，每个共同正速率都相容。原曲线上的其他素数尖点可能完全抵消。例如取 $N_-=N_+=2,\ N_c=4$，在 $s=\log2$ 处遇到 $4$ 和 $16$。由于 $2\Lambda(4)/\sqrt4=4\Lambda(16)/\sqrt{16}=\log2$，总跃幅为零。逐次扣除法依旧从 $\log2/4,\log2/2$ 识别两种速率。
-
-<a id="mirror-three-station-origin-and-anchor"></a>
-
-**原点读数能省去一次尖点扫描吗？还需保留哪个站点的标签？** `ARGUED` 对[三站带符号读数](#mirror-three-station-first-prime-inverse)，完整零点谱在原点的 $M(t)=1+t\log t/(2Z)+O(t)$ 给出一个速率读数
-$$
- S=2Z\lim_{s\downarrow0}\frac{C(s)}{s\log s}=N_-+N_+-2N_c=\sum_r w_r r .
-$$
-三种速率互异时，从前两个余曲线尖点得到 $(r_1,w_1),(r_2,w_2)$。第三个权重是 $w_3=-w_1-w_2$，其速率是 $(S-w_1r_1-w_2r_2)/w_3$。若前两个权重之和为零，则三钟的权重模式已经穷尽，无需第三个速率。对仅有两种不同速率的已知情形，首个尖点和 $S$ 已足够。三个互异时，一个尖点加 $S$ 在一般情形仍有二义。例如中央速率为 $4$，端点为 $1,3$ 或 $3/2,5/2$，两个配置的首个尖点及 $S=-4$ 完全相同。这里计数的是总体曲线的特征，各特征本身都需要一组延迟测量。[原点的对数展开](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
-
-完整 $C$ 对交换两端始终不变。另行保留有标签的负端通道 $M(sN_-)$ 的一个首尖点 $u_-$，即得 $N_-=\log2/u_-$，从而确定端点顺序。若 $C\equiv0$，这也给出三只钟共有的速率。在有界先验 $N_-\le B$ 下，甚至可以只保留一次有标签的总体均值。局部显式公式的解析余项给出 $M'(t)=\log t/(2Z)+O(1)$，故存在 $t_0>0$ 使 $M$ 在 $(0,t_0)$ 上严格递减。选择 $0<s<t_0/B$，即可在已知的单调区内由 $M(sN_-)$ 反演。对两个候选端速率 $a,b$，该单点读数绝对误差小于 $|M(sa)-M(sb)|/2$ 即足以辨别。仅保留 $C$ 时，任何精度都无法定出不同端率的排列。
-
-即使三站的绝对钟率及标签均已确定，中间的场仍有自由度。在静态空间弧长坐标 $x=-h,0,h$，已刊例中的正钟率函数 $1+z/4$ 与 $1+z/4+z^2(1-z^2)/8$（$z=x/h$）在三站逐点一致。在 $-N^2dt^2+dx^2$ 中，它们在中央的标量曲率分别为零与 $-1/(2h^2)$，所以本节的所有驻留谱均值及尖点都一致。这些观测检验站点钟率，沿路径的固有时还依赖中间的度规与世界线。[三只静止钟的曲率例](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-static-three-clock-curvature)
-
-<a id="mirror-three-station-common-drift-resolution"></a>
-
-**两只或三只驻留钟怎样在三个有限延迟上消去仪器漂移？** `MODEL` 在每个标号钟道 $i$ 同步测量 $s_j=u+jh$（$j=-1,0,1$，$u>h>0$）。五项合在一条记录中，$y_{ij}=M(N_i s_j)+d(s_j)+a_i+b_i s_j+e_{ij}$。公共加性漂移 $d$ 在各钟道上相同，$a_i,b_i$ 分别为各道未知的零点和线性漂移，原始读数各有 $|e_{ij}|\le\epsilon$。采用[三站谱均值](#mirror-three-station-first-prime-inverse)的共同增益标定。令 $K_i=y_{i,-1}-2y_{i,0}+y_{i,1}$。差 $K_i-K_l$ 同时消去公共漂移和各道线性项，其误差至多 $8\epsilon$。公共漂移可以任意光滑，三处的值可以由二次多项式插值。若每道还叠加二阶导数绝对值至多为 $L_i$ 的余项，差值误差再加 $(L_i+L_l)h^2$ 即为充分界。
-
-`ARGUED` 对两个指定的钟率配置，以 $F_{ij}$ 记它们理论净读数的差，令 $k_i=F_{i,-1}-2F_{i,0}+F_{i,1}$，$W=\max_i k_i-\min_i k_i$。允许上述公共漂移与各道仿射项后，两个无噪声配置在原始读数最大范数下的最小距离恰为 $W/8$。任意一对行之差再作三点差分，绝对系数和为八，给出下界。取 $m=(\min k_i+\max k_i)/2$，选一条二阶差分为 $m$ 的公共漂移。余下第 $i$ 行有二阶差分 $k_i-m$，减去一条仿射函数就可留下 $(1,-1,1)(k_i-m)/4$，达到下界。因此允许各读数独立取任意有界误差时，保证区分两配置的充要条件为 $W>16\epsilon$。等号时两组最近无噪声记录的中点就是共同记录。一个钟道的任何三点模板都可被公共漂移吸收；只有两个延迟时各道仿射项可吸收任何差异。至少两道和三个同步延迟才可能在此模型下区分速率配置。
-
-<a id="mirror-three-station-prime-drift-margin"></a>
-
-**三个有限延迟能否可靠地给快、慢钟道标号？** `CERT` 只在两个候选速率 $1,2$ 之间裁决。取 $u=\log2/2,\ h=1/8$，使用[同步三次测量](#mirror-three-station-common-drift-resolution)和完整宽度一泊松零点谱。记 $Q_r=M(r(u-h))-2M(ru)+M(r(u+h))$，$D=Q_2-Q_1$。快速通道的自变量在扫描区间穿过 $\log 2$，下一个尖点 $\log3$ 在其外；慢通道的区间整个处在首个素数之前。有限差分也含平滑部分。它判断的是这两种速率模板。
-
-对[表列的前 10142 个正零点高度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)，在每个表值两侧各留 $3\cdot10^{-9}$，用外向舍入累加 $Z_n=\sum w_\gamma$、$P_n=\sum w_\gamma f(\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$ 且
-$$
- f(\gamma)=-4\cos(2u\gamma)\sin^2(h\gamma)+4\cos(u\gamma)\sin^2(h\gamma/2).
-$$
-这给出 $0.04586940495<Z_n<0.04586940499$ 和 $0.05441077<P_n<0.05441079$。由 $|f|\le8$，未观测分子绝对值至多 $8(0.04614-\inf Z_n)$。用 $Z\in[\inf Z_n,0.04614]$ 除整个分子区间，得 $1.13233<D<1.23341$。只采用此前缀并重新归一时，则有 $1.18620<P_n/Z_n<1.18622$。[完整谱质量上界](#mirror-native-paired-heights-at-log-four)
-
-若两道的速率顺序是 $(2,1)$ 或 $(1,2)$，观测 $K_1-K_2$ 的符号即可标号。各原始读数的绝对误差 $\epsilon<D/8$ 时保证成功，这也是允许任意公共漂移与各道独立仿射漂移时的精确阈值。三道中恰有一只速率为 $2$ 时，选 $K_i$ 最大的一只，同样在 $\epsilon<D/8$ 时保证选对；任意两种快钟位置在边界处均可产生相同记录。若还需区分三钟全为 $1$ 与指定站点为 $2$，精确阈值变为 $D/16$。因此对完整谱，原始误差分别小于 $0.14154$ 和 $0.07077$ 就已足够。此界适用于已给定的两个速率，要求各道同步且增益已经校准。
-
-<a id="mirror-three-station-drift-channel-bounds"></a>
-
-**三个曝光的误差和各钟道的漂移曲率不同时，如何检验一组候选钟率？** `ARGUED` 沿用[同步差分](#mirror-three-station-common-drift-resolution)记号。设每项原始误差分别在 $[-\epsilon_{ij},\epsilon_{ij}]$ 内，每道独立的平滑漂移满足 $|d_i''|\le L_i$，其零点和一阶趋势任意，另有一条任意的公共漂移。给候选速率配置 $A$ 算出理论二阶差分 $Q_i^A$。每道独立误差折算为
-$$
- t_i=\epsilon_{i,-1}+2\epsilon_{i,0}+\epsilon_{i,1}+L_i h^2 .
-$$
-于是记录 $K_i$ 与配置 $A$ 相容，当且仅当各闭区间 $[K_i-Q_i^A-t_i,\ K_i-Q_i^A+t_i]$ 有公共点。公共点就是公共漂移的二阶差分。三点差分对 $d_i''$ 的权为面积 $h^2$ 的三角形，常数二阶导数可实现整段 $[-L_i h^2,L_i h^2]$；独立曝光误差也实现相应整段。各道剩余的零二阶差分由仿射项拟合。这给出原始三个读数的完整相容性检验。
-
-令 $k_i=Q_i^A-Q_i^B$。两种配置可产生共同记录，当且仅当区间 $[k_i-2t_i,k_i+2t_i]$ 共交。实直线的有限个闭区间共交等价于两两相交，故保证区分恰需存在一对 $i,l$ 满足 $|k_i-k_l|>2(t_i+t_l)$。例如用[素数 2 窗口](#mirror-three-station-prime-drift-margin)，测试某指定钟道由慢变快，其余钟作参考。取该道 $t_i=0.30$，两参考道分别为 $0.20,0.60$。前一个参考给出阈值 $1.00$，小于已认证的 $D>1.13233$；单用后一参考的阈值为 $1.80$，大于 $D<1.23341$，容许一组完全相同的记录。额外参考钟的作用可直接由它的独立误差标定判定。
+- <a id="mirror-four-leg-linear-lapse-clock"></a> [若实验室各处的静止钟率不同，原来的四段换序还给出相同固有时吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-leg-linear-lapse-clock)
+- <a id="mirror-three-station-first-prime-inverse"></a> [三处钟率都未知时，全谱的第一个素数尖点能识别哪只钟？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-first-prime-inverse)
+- <a id="mirror-three-station-origin-and-anchor"></a> [原点读数能省去一次尖点扫描吗？还需保留哪个站点的标签？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-origin-and-anchor)
+- <a id="mirror-three-station-common-drift-resolution"></a> [两只或三只驻留钟怎样在三个有限延迟上消去仪器漂移？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-common-drift-resolution)
+- <a id="mirror-three-station-prime-drift-margin"></a> [三个有限延迟能否可靠地给快、慢钟道标号？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-prime-drift-margin)
+- <a id="mirror-three-station-drift-channel-bounds"></a> [三个曝光的误差和各钟道的漂移曲率不同时，如何检验一组候选钟率？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-drift-channel-bounds)
 
 <a id="mirror-resonant-clock-inverse-pair-trace"></a>
 
@@ -564,107 +490,15 @@ $$
 
 若总长至多 63，达到最大和最小 $k_i$ 的两个不同控制的长度之和也至多 63。复用上节的精确整数搜索直到长度 34。若其中一词长至少 35，另一词长至多 28，极差因此至多 $1+0.94917$。两词均长至多 34 时，逐一比较长度和至多 63 的长度对，其最大可达极差在 $(1.95671784,1.95671785)$，由长度 $31,32$ 且 $k$ 符号相反的两个控制达到。乘 $\beta d/2$ 并用 $\beta<0.0799$，两种情况下的余量都小于 $0.00075491$。总长 64 的镜像次序对达到目标。此下界允许空控制和较短参考，也允许两条路线时长不同，因此也适用于逐腿等钟的配对。
 
-<a id="mirror-reunion-redshift-acceleration-curvature"></a>
+- <a id="mirror-reunion-redshift-acceleration-curvature"></a> [四段重逢在平直加速实验室里也会产生钟差。增加什么读数能检验潮汐曲率？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-redshift-acceleration-curvature)
+- <a id="mirror-static-hidden-rate-bound"></a> [两端钟和加速度计都与匀加速坐标的预言吻合，中间的钟最多还能偏离多少？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-static-hidden-rate-bound)
+- <a id="mirror-three-column-finite-clock-inverse"></a> [能从两次重逢的钟差算出两侧站钟走多快吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-column-finite-clock-inverse)
 
-**四段重逢在平直加速实验室里也会产生钟差。增加什么读数能检验潮汐曲率？** `MODEL` 沿用[静态四段实验](#mirror-four-leg-linear-lapse-clock)，令 $x$ 是径向固有距离，度规为 $N(x)^2dt^2-dx^2-dy^2$，$N>0$ 二次连续可微。两只钟由 $x_0$ 走到 $x_1>x_0$，采用同一水平速度历程。其中一只在出发前等待坐标时长 $h$，另一只在抵达后等待同样久。两者同事件重逢，后者减前者的累计读数为 $h(N_1-N_0)$。用出发站静止钟对同一段坐标时长的读数 $hN_0$ 作标定，就得到钟率比 $r=N_1/N_0$。再用两处静止加速度计沿共同的正 $x$ 方向测得 $g_i$。
-
-`ARGUED` 静止世界线的单位切向量为 $N^{-1}\partial_t$，其有向固有加速度为 $g=N'/N$。在本度规中定义径向潮汐量 $E=N''/N$，其符号取为瞬时共动的自由钟之间的径向相对加速度等于 $-E$ 乘以无穷小间距。由微积分基本定理直接得到
-
-$$
-r g_1-g_0=\frac{N'(x_1)-N'(x_0)}{N_0}
-=\int_{x_0}^{x_1}\frac{N(x)}{N_0}\,E(x)\,dx .
-$$
-
-若左侧非零，这段区间内必有非零潮汐曲率。它在每个子区间都为零恰当且仅当 $N$ 为仿射函数，此时该时空平直。在已知 $E$ 不变号的区间，一次零读数也足以推出 $E$ 在区间内处处为零。对可变号的曲率，一对端点会遗漏内部差异。例如在 $[0,L]$ 上将 $N=1+gx$ 换为 $1+gx+\varepsilon x^2(x-L)^2$，取 $\varepsilon\ne0$ 足够小以保持 $N>0$。两端钟率与加速度完全相同，中间的 $E$ 却有非零值。
-
-<a id="mirror-static-hidden-rate-bound"></a>
-
-**两端钟和加速度计都与匀加速坐标的预言吻合，中间的钟最多还能偏离多少？** `MODEL` 在[端站对钟实验](#mirror-reunion-redshift-acceleration-curvature)中固定钟率的归一化，以径向固有距离 $x\in[0,L]$ 为尺。设正的仿射参考钟率为 $b(x)$，实测的 $N,N'/N$ 在两端都与它相符。还需一项独立的先验界 $|N''|\le K$。两端数据由此保证
-
-$$
-\max_{0\le x\le L}|N(x)-b(x)|\le \frac{KL^2}{16}.
-$$
-
-`ARGUED` 令 $u=N-b$，则两端都有 $u=u'=0$。取 $|u|$ 的内部最大点 $z$，此处 $u'(z)=0$。在 $[0,z]$，导数的绝对值至多为 $K\min(x,z-x)$。积分得 $|u(z)|\le Kz^2/4$。从右端倒着积分又得 $K(L-z)^2/4$，取两界中较小的一项即可。取 $u''$ 在首尾各四分之一段为 $K$、中间半段为 $-K$，从 $u(0)=u'(0)=0$ 积分。得到 $u(L)=u'(L)=0$，而 $u(L/2)=KL^2/16$。此轮廓的一阶导数为 Lipschitz 函数。把轮廓缩进区间内部，按长度比例的平方缩放高度，向外补零，再作光滑化，便得到保持导数界与四个端点读数的光滑逼近。
-
-若端站只测钟率，抛物线包络给出锐界 $KL^2/8$，$u=Kx(L-x)/2$ 取得等号。增设加速度计把最大隐蔽偏差减半。若若干站都符合同一仿射参考，只需把 $L$ 替换为最大站距。若输入的是潮汐界 $|N''/N|\le\kappa$，已标定的上界 $N\le U$ 给出可用的 $K=U\kappa$。
-
-<a id="mirror-three-column-finite-clock-inverse"></a>
-
-**能从两次重逢的钟差算出两侧站钟走多快吗？** `MODEL` 沿用[四段换序](#mirror-four-leg-linear-lapse-clock)的路线，允许一般正的静态钟率 $N(x)$。每次实验中的两条路线重逢，两次实验的重逢事件可以不同。中站的静止钟率 $N_c$ 已相对坐标钟标定。一次令两段横向运动各以恒定坐标速率 $v>0$ 行走时长 $T$，另一次把两段各换成同长的静候。两次实验均以中站双段的钟读数减去两侧站各一段的读数。各次内部的径向运动相消。设三站钟率都大于 $v$，记 $f(N)=\sqrt{N^2-v^2}$。若所得钟差分别为 $\Delta_v,\Delta_0$，则可直接读出两个均值
-
-$$
-A=N_c-\frac{\Delta_0}{2T}=\frac{N_-+N_+}{2},\qquad
-B=f(N_c)-\frac{\Delta_v}{2T}=\frac{f(N_-)+f(N_+)}{2}.
-$$
-
-`ARGUED` 把较大的端站钟率写作 $A+d$，较小的写作 $A-d$，并令 $B\pm e=f(A\pm d)$。比较平方的和与差，得到 $Be=Ad$，以及 $B^2+e^2=A^2+d^2-v^2$。消去 $e$ 得
-
-$$
-d^2=\frac{B^2(A^2-B^2-v^2)}{A^2-B^2}.
-$$
-
-$f$ 严格凹，故 $B\le f(A)$，分母至少为 $v^2$。例如 $v=3/5,\ N_c=1$，若 $\Delta_0/T=1/4,\ \Delta_v/T=7/20$，便有 $A=7/8,\ B=5/8,\ d=1/8$。两端钟率是 $3/4$ 与 $1$。在三个等距站点上，中站钟率有别于两端均值，因此本例要求非仿射钟率。交换端站会保留两次读数，一次带站名的端钟比较即可确定次序。两站之间的钟率曲线仍可取无穷多种形状。
-
-<a id="mirror-octant-route-accelerometers"></a>
-
-**球面上走一次直角弧，或转折后走两次，端站钟与沿路传回的加速度计各会读到什么？** `MODEL` 在[八分球面三角形](#mirror-octahedral-phase-readout)上取半径 $R$ 的圆球作空间标尺，时空度规为 $N^2dt^2-R^2d\Omega^2$，光速取一。设 $N=1+\lambda X$，其中 $X$ 为球面点除以 $R$ 后的第一坐标，$0<|\lambda|<1$。用单位径向量标记三个站 $p=e_z,\ q=e_x,\ u=e_y$。直连 $p\to u$ 走一段四分之一大圆；经 $q$ 的路线走两段，且两段在 $q$ 正交。两条路的端站静止钟率比均为 $r=N(u)/N(p)=1$。
-
-`ARGUED` 加速度计的记录是切向量。令 $\mathbf g=\operatorname{grad}\log N$，把终站记录沿指定路线用空间标尺的 Levi-Civita 平行输运移回起站，比较 $\mathbf T_\Gamma=r P_\Gamma^{-1}\mathbf g(u)-\mathbf g(p)$。两端的 $\mathbf g$ 在环境坐标中均为 $\lambda e_x/R$。沿直接的 $yz$ 大圆，常向量 $e_x$ 始终切于球面，移回后仍为 $e_x$。经 $q$ 移回时，$u$ 处的 $e_x$ 在 $q$ 变为 $-e_y$，接着沿 $xz$ 大圆保持 $-e_y$。故
-
-$$
-\mathbf T_{\rm direct}=0,\qquad
-\mathbf T_{\rm via}=-\frac{\lambda}{R}(e_x+e_y),\qquad
-\|\mathbf T_{\rm via}-\mathbf T_{\rm direct}\|=\frac{\sqrt2\,|\lambda|}{R}.
-$$
-
-两个旋转顺序在此由实际路线规定。全程只比较端站钟率时，两种行程等价；另外标定沿路传递的空间方向后，可以在同一双端站上测出差值。这个算例使用静态度规与指定的空间平行输运。随旅者的计时还需要给出行程的速度历史。
-
-<a id="mirror-two-orthogonal-clock-tidal-vector"></a>
-
-**直连一次和沿两个正交方向分段比较，在哪些读数上严格等价？** `MODEL` 把[径向端站实验](#mirror-reunion-redshift-acceleration-curvature)放到带有平直空间标尺的静态度规 $ds^2=N(x,y)^2dt^2-dx^2-dy^2$ 中，取正的 $C^2$ 钟率 $N$。取光速为一，各站用同一个平行空间轴系记录静止加速度 $\mathbf g=\nabla\log N$。从 $p$ 到 $q$，记录静止钟率比 $r_{pq}=N(q)/N(p)$，从起站发光到终站时，接收频率与发射频率之比为 $1/r_{pq}$。把终站的加速度按钟率比换算后减去起站读数，记为 $\mathbf T_{pq}$。对任意分段光滑路线 $\Gamma$，
-
-$$
-\mathbf T_{pq}=r_{pq}\mathbf g(q)-\mathbf g(p)
-=\frac{\nabla N(q)-\nabla N(p)}{N(p)}
-=\frac{1}{N(p)}\int_{\Gamma}(\operatorname{Hess}N)\,d\mathbf x .
-$$
-
-`ARGUED` 于是 $r_{pu}=r_{pq}r_{qu}$，而 $\mathbf T_{pu}=\mathbf T_{pq}+r_{pq}\mathbf T_{qu}$。后一式的权重把第二段读数换算到起站钟。直连与正交折线给出同一对终点数据。取边长 $h$ 的正方形，$p=(0,0),\ q=(h,0),\ u=(h,h)$，并取在正方形上为正的 $N=1+\lambda xy$。第一段的加速度差为 $(0,\lambda h)$，第二段为 $(\lambda h,0)$，而 $r_{pq}=1$。两段之和恰为直连的 $(\lambda h,\lambda h)$。沿 $x$ 方向移站得到 $y$ 分量的变化，正好测出了混合二阶导数。在本度规下潮汐张量取 $\operatorname{Hess}N/N$ 的符号约定，两对角分量均为零，非对角分量为 $\lambda/N$。在此约定下，瞬时共动的自由质点沿 $x$ 分离会产生沿 $y$ 的相对加速度，等于 $-\lambda/N$ 乘以分离量。取 $\lambda\ne0$ 即可同时观察到端点比较等价与局部潮汐剪切。这个拼接律适用于静止站之间的校准比较；随身钟沿路线积累的固有时另由世界线积分给出。
-
-<a id="mirror-quarter-hop-finite-aperture"></a>
-
-**观察窗有有限宽度时，两次正交步有多大比例会落进一次正交步的切片？** `MODEL` 在单位四元数球面 $S^3$ 上固定起点 $p$。从 $p^\perp$ 的单位二球均匀抽取中点 $v$，再从 $v^\perp$ 的单位二球均匀抽取终点 $w$。每一步均走四分之一大圆弧。此规则只规定相邻站点正交；若还要求两段弧的切线在中点正交，得到书中另一种[正交转弯制备](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations)。
-
-令 $t=p\cdot w$，并将 $w$ 在起点赤道的投影归一化为 $n=(w-tp)/\sqrt{1-t^2}$。因 $p\perp v$，给定 $v$ 后的 $t$ 是均匀二球上沿一条单位轴的坐标，故在 $[-1,1]$ 均匀。给定 $t$ 时，保持 $p$ 的旋转群仍在赤道上可迁，因而 $n$ 在赤道均匀且与 $t$ 独立。$t=\pm1$ 两个例外值的概率为零。
-
-`ARGUED` 对 $0<\varepsilon\le1$，观察窗 $|t|\le\varepsilon$ 恰接受 $\varepsilon$ 比例的试次。只要记录通过者的 $n$，便在任何正开口下准确重现一次正交步的终点分布。若同时记录原始纵向分量，其条件平方均值为 $\varepsilon^2/3$，一次正交步则恒为零。给定一般终点 $w$，中点 $v$ 仍均匀分布在 $p^\perp\cap w^\perp$ 的单位圆上，因为固定 $p,w$ 的旋转保持整个制备，且在该圆上可迁。规定这条圆上的条件测度也给出了零宽切片的几何解释。这里按正概率相加；若要计算量子相干路径和，还需为各条路径指定振幅与相位。
-
-<a id="mirror-three-clock-affine-spectral-sign"></a>
-
-**三个等距站的静止钟率成等差数列。用黎曼零点作频率时，读数也成等差数列吗？** `MODEL` 取正钟率 $A-d,A,A+d$，其中 $0<d<A$。每个站各自用本地静止钟计时，对同一坐标时长 $s$ 读取已标定的余弦均值 $M$。比较 $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$。零点钟是规定的探测器制备，三处均值可以分次读取。若以非空有限表的正权配对零点为频谱，则余弦展开给出 $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$。
-
-`ARGUED` 采用书中经典 RH 输入，宽度一的完整配对谱有[局部显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。正延迟时，$ZM(t)=H(t)+\tfrac12\sinh(t)\log t$，$H$ 在原点解析，$Z$ 为总谱质量。在三站的差中，常数、线性项和 $s\log s$ 项都消去，于是
-
-$$
-\lim_{s\downarrow0}\frac{2Z C(s)}{s}
-=(A-d)\log(A-d)+(A+d)\log(A+d)-2A\log A>0 .
-$$
-
-严格正号来自 $x\log x$ 的严格凸性。在足够短的正延迟下，每一张固定有限表都给出负号，完整谱给出正号。首个正折点位于 $s=(\log2)/(A+d)$。只有最快的站钟触及素数二，其右导数减左导数等于 $(A+d)\log2/(Z\sqrt2)$。
-
-这一差异也可在给定延迟上复算。取 $A=1,\ d=1/2,\ s=2/25$。对纵坐标 $\gamma$，单次谱贡献为 $2\cos(s\gamma)(\cos(s\gamma/2)-1)$。第一对零点给 $-0.1326<C<-0.1325$。取[列出的前 10142 个正纵坐标及总质量界](#mirror-reunion-four-strip-zero-sign-test)，各纵坐标误差至多 $3\cdot10^{-9}$，以权重 $2/(1+\gamma^2)$ 作向外舍入求和。遗漏分子的绝对值至多是余下谱质量的四倍。完整谱给 $0.1423<C<0.1906$。三处均值各有至多 $0.03$ 的绝对误差时，钟差组合的误差至多为 $0.12$，仍可用符号区分第一对零点与完整谱。
-
-<a id="mirror-four-ray-random-hop-test"></a>
-
-**每走一步都用起点作参照测回返概率，能区分四条原生射线和整个四元数球面吗？** `MODEL` 从 $p=1$ 出发。连续制备的下一站均匀取自当前点的正交二球。离散制备在[§38.18 可制备的四条正交射线](#mirror-ou-ray-native-joint-subgroup) $1,i,j,k$ 中，每次等概率选取当前射线以外的一条。设第 $n$ 步终点为 $w_n$，以 $Q_n=|p\cdot w_n|^2$ 为投影成功率。给定当前点，$p$ 在其正交空间内的平方长度为 $1-Q_n$，均匀二球将其平均分给三个正交坐标。离散情形从起点离开时回返率为零，从别处出发则有三个选择之一回到起点。故二者在任意步数都给出
-
-$$
-\mathbb E(Q_{n+1}\mid Q_n)=\frac{1-Q_n}{3},\qquad
-\mathbb E Q_n=\frac14+\frac34(-1/3)^n .
-$$
-
-`ARGUED` 两步后单份制备的回返概率均为 $1/3$。若同一次抽到的终点制备成两份乘积态，分别投影到 $p$，两次都成功的概率为 $\mathbb E Q_2^2$。连续球面上，第二步的 $p\cdot w_2$ 在 $[-1,1]$ 均匀，故其四次矩为 $1/5$。离散射线只给 $Q_2=0,1$，故二次矩为 $1/3$。共享一个终点时，两种制备的双成功率相差 $2/15$。两次独立重抽终点会让双成功率在两者中都变成 $1/9$。这个差异可以用同一仪器检验，改变的是两份样本如何制备。
+- <a id="mirror-octant-route-accelerometers"></a> [球面上走一次直角弧，或转折后走两次，端站钟与沿路传回的加速度计各会读到什么？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-octant-route-accelerometers)
+- <a id="mirror-two-orthogonal-clock-tidal-vector"></a> [直连一次和沿两个正交方向分段比较，在哪些读数上严格等价？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-two-orthogonal-clock-tidal-vector)
+- <a id="mirror-quarter-hop-finite-aperture"></a> [观察窗有有限宽度时，两次正交步有多大比例会落进一次正交步的切片？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-quarter-hop-finite-aperture)
+- <a id="mirror-three-clock-affine-spectral-sign"></a> [三个等距站的静止钟率成等差数列。用黎曼零点作频率时，读数也成等差数列吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-clock-affine-spectral-sign)
+- <a id="mirror-four-ray-random-hop-test"></a> [每走一步都用起点作参照测回返概率，能区分四条原生射线和整个四元数球面吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-ray-random-hop-test)
 
 <a id="mirror-right-turn-midpoint-vector"></a>
 
