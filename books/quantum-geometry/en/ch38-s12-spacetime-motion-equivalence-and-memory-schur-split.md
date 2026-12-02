@@ -372,6 +372,22 @@ $$
 
 Indeed, with $\alpha=\operatorname{tr}(H)/4$, the distance to the nearer scalar sign is at most $2\|H-\alpha I\|_{\rm F}$, since $\|H-\alpha I\|_{\rm op}\ge1-|\alpha|$. Each conjugation discrepancy equals its commutator discrepancy in Frobenius norm.
 
+### Coordinate budget for critical-line Cayley preparations {#sec-ch38-12-memory-rh-rational-preparation}
+
+**Conditional projection model (`MODEL`).** Assume classical RH for the catalogue of ordinates. The ideal acute overlap at height $\gamma>0$ is $c(\gamma)=2\gamma/\sqrt{1+4\gamma^2}$. With $u=(1+i+j+k)/2$, the native letter $x\mapsto ux\bar u$ fixes $1$ and sends $i$ to $j$. Its overlap on $q+pi$ is $q^2/(p^2+q^2)$ for positive integers $p,q$. If the primitive coordinates have bound $B$, the ideal height recovered from that overlap belongs to the finite set $D_B$ of values
+
+$$
+F(q/p),\qquad F(r)=\frac{r^2}{2\sqrt{1+2r^2}},\qquad 1\le p,q\le B.
+$$
+
+**Rounding estimate (`ARGUED`).** For $T\ge2$ and integer $B\ge16T$, the worst distance to $D_B$ on $[T,2T]$ is between $(\sqrt2/6)T/B$ and $8\sqrt3 T/B$. Write $r_-=F^{-1}(T)$ and $r_+=F^{-1}(2T)$. On $r\ge1$ we have $r/(2\sqrt3)\le F(r)\le r/(2\sqrt2)$ and $1/6<F'(r)<1$. Choose $p=\lfloor B/(2r_+)\rfloor$, and round $pr$ to the nearest $q$ for any $r\in[r_-,r_+]$. Then $p\ge B/(4r_+)$, $q\le B$, and $|q/p-r|\le2r_+/B$, giving the upper bound.
+
+For the lower bound put $m=\lceil r_-\rceil$, $K=\lfloor(B-1)/m\rfloor$. The interval $[m,m+1/K]$ lies in $[r_-,r_+]$ because the latter has length greater than $T$. A feasible $q/p>m$ has $q\ge mp+1$, so $p\le K$ and $q/p\ge m+1/K$. Both endpoints are feasible. The midpoint of the corresponding height gap has distance at least $1/(12K)\ge m/(12B)\ge(\sqrt2/6)T/B$.
+
+Suppose instead that any native word $G$ and four integer coordinates bounded by $B$ are allowed. For a nonzero input $x$, the acute deficit from one equals $\min_\pm\|Gx\pm x\|^2/(2\|x\|^2)$. Both differences belong to the Hurwitz order, so a positive deficit is at least $1/(8B^2)$. The ideal deficit obeys $1-c(\gamma)\le1/(8T^2)$ on the band. Approximating it to within half its value requires $B\ge\sqrt{2/3}\,T$. An order-$T$ budget suffices for this relative tolerance by taking $p=1$ and rounding $F^{-1}(\gamma)$ to $q$. In this construction $q$ lies within ten percent of $r=F^{-1}(\gamma)$, and the prepared-to-ideal deficit ratio $(1+r^2)/(1+q^2)$ lies in $[100/121,100/81]$.
+
+For the complete RH height catalogue $Z_T$, let $b_T=C/\log\log T$ be the covering radius above for sufficiently large $T$. Distance to $D_B$ is $1$-Lipschitz, so the catalogue's worst error differs from the band error by at most $b_T$. The $T/B$ estimate transfers when $b_T=o(T/B)$. For finer resolution the error depends on the actual locations of the ordinates relative to $D_B$. The height-dependent rounding specifies a preparation for the native letter.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
