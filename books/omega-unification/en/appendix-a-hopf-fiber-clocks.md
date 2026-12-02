@@ -499,6 +499,25 @@ If $\alpha/\pi$ is irrational, this determines every $S_n$. Trigonometric polyno
 
 For the converse, use densities $1\pm\eta\sin(n\theta)$ relative to the uniform circle law, where $0<\eta\le1$. The two preparations have total variation distance $2\eta/\pi$. Their first-clock laws coincide. At the second clock the output densities relative to the arcsine law are $1\pm\eta\sin(n\alpha)T_n(x)$, so the output distance is $(2\eta/\pi)|\sin(n\alpha)|$. For rational $\alpha/\pi$ some $n$ makes this zero. For irrational $\alpha/\pi$ these values still get arbitrarily close to zero. Thus exact identification by two references coexists with arbitrarily poor sensitivity to high-order phase differences. [Circular heading reconstruction in Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-three-lap-heading-tomography) · [Gröchenig and Jaming on projections of quadratic surfaces](https://arxiv.org/abs/1608.06738)
 
+<a id="ou-fiber-finite-band-clock-design"></a>
+
+**If only the first $N$ phase moments are needed, how far apart should the reference clocks be?** `MODEL` Let $N\ge1$ and use [two reference angles](#ou-fiber-two-clock-phase-law). Allow error $\delta$ on each measured Chebyshev moment at each setting. Recovering $S_n$ entails division by $\sin(n\alpha)$. The largest attainable worst-order denominator is
+
+$$
+\max_\alpha\ \min_{1\le n\le N}|\sin(n\alpha)|
+=\sin\frac{\pi}{N+1},\qquad \alpha_*=\frac{\pi}{N+1}.
+$$
+
+`ARGUED` Place $0,\alpha,\ldots,N\alpha$ on a circle of circumference $\pi$. A repeated point gives a zero denominator. Otherwise some neighboring pair has spacing at most $\pi/(N+1)$. The difference of its indices is at most $N$, giving the upper bound on the absolute sine. The points are equally spaced at $\alpha_*$. Errors in the two input moments give error at most $\delta(1+|\cos(n\alpha)|)/|\sin(n\alpha)|$ at order $n$. This coefficient is $\cot(d/2)$, where $d$ is the angular distance from $n\alpha$ to $\pi\mathbb Z$. Thus $\alpha_*$ also minimizes the worst coefficient across the specified orders, giving $\cot(\pi/[2(N+1)])$.
+
+Suppose the first reference is exact and the angle of the second differs from $\alpha_*$ by at most $b$ radians. Its order-$n$ expectation moves by at most $nb$. Take $m$ independent preparations at each setting and compute all $N$ Chebyshev observables, each in $[-1,1]$, from each reading. With $\delta=\sqrt{2\log(4N/\varepsilon)/m}$, Hoeffding's inequality and a union bound ensure, with probability at least $1-\varepsilon$, that every $S_n$ error is at most
+
+$$
+\delta\cot\frac{\pi}{2(N+1)}+\frac{Nb}{\sin(\pi/(N+1))}.
+$$
+
+This design optimizes the specified moment-by-moment inversion. Its rational multiple of $\pi$ suffices for the requested bandwidth and has its first zero denominator at order $N+1$.
+
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
 Two spinors can point in the same direction on the base sphere while retaining a free fiber phase. Now suppose their base curves are already distinct. How much can a camera see if it records only some coordinates? `MODEL` Fix the instrument's fiber axis, or undo the action of a known right trigram on that axis. Write the outer semicircle at Cayley radius $R$ on the base sphere as $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$, where $c=(1-R^2)/(1+R^2)$, $s=\sqrt{1-c^2}$ and $-\pi/2\le\phi\le\pi/2$. Compare it with the equatorial trajectory $p_0$ at the same progress. Frozen classical RH sets $c=0$ at actual nontrivial zeros. Complex points away from the line serve as calibration inputs.
