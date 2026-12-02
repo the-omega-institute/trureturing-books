@@ -137,7 +137,7 @@ $$
 +\tfrac{\epsilon h_x}{2}\bigl[\cos(A-B)+\Re(e^{i(A+B)}\bar m_2)\bigr].
 $$
 
-若 $m_1=m_2=0$，匹配参考 $B=A$ 在每个高度都保留标架概率差 $\epsilon D/2$。失谐参考 $B=A+g\log2$ 给出 $\epsilon D\cos(g\log2)/2$。门与参考均使用同一 $g,\phi$。取第 $1,2,6,7,11$ 个正纵标的素数二相位，沿用使这两个矩为零的正权重，独立抽取一次作为设定角，即可实现上述消去。[五个真实纵标的相位制备](appendix-a-transfer-spectrum.md)
+若 $m_1=m_2=0$，匹配参考 $B=A$ 在每个高度都保留标架概率差 $\epsilon D/2$。失谐参考 $B=A+g\log2$ 给出 $\epsilon D\cos(g\log2)/2$。门与参考均使用同一 $g,\phi$。取第 $1,2,6,7,11$ 个正纵标的素数二相位，沿用使这两个矩为零的正权重，独立抽取一次作为设定角，即可实现上述消去。[五个真实纵标的相位制备](appendix-a-transfer-spectrum.md#ou-five-prime-station-registers)
 
 若要求在该余弦参考族中，对任意两个载波角都得到单一标架的一致概率 $1/2+(\epsilon h_x/2)\cos(A-B)$，且 $P_0\ne1/2$、$\epsilon h_x\ne0$，则上述两个矩都必须为零。固定 $B$ 改变 $A$ 迫使 $m_2=0$，再改变 $B$ 迫使 $m_1=0$。正权离散设定至少有三个不同的角。令 $z_j=e^{i\phi_j}$，以 $\sqrt{w_j}(1,z_j,z_j^2)$ 为各行的矩阵有三个正交归一的列。只有三行时，各行亦正交归一，故 $w_j=1/3$，不同 $z_j$ 的比值均为本原三次单位根。反过来，任一旋转后的等权正三角形均可实现。若只取两标架的概率差，共同的一阶矩项相消，面向任意 $A,B$ 的充要条件为 $m_2=0$。最少只需两点，权重相等，角度之差为 $\pi/2$ 模 $\pi$。这是因为两个单位复数的正权均值为零时，它们必为等权对跖点。两种最少设定数均针对上述一致比特及载波变化范围。
 
@@ -150,7 +150,9 @@ $$
 +O\!\left(\frac{\epsilon D\log^2(3T)}{Z_T}\right),\qquad T\to\infty .
 $$
 
-`NUM` 取 $T=284$、$\epsilon=1$，目录中 128 个舍入纵标的匹配和失谐概率差分别为 $0.000880682046370391$ 和 $-0.000142560778390712$。这些数值对应指定重复门读出的概率差。要由它们推出两条物理路线的用时相等，仍需建立实测时钟之间的关系。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断估计](appendix-c.md#尖截断的陆道和) · [舍入输入](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限窗口读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
+固定取 $\phi=0$ 时，附录 D 的失谐标架概率差还含有 $\epsilon D\cos(g\log(5929/18))/2$，因为 $2(77/6)^2=5929/18$。对共用的设定角求平均，$m_2=0$ 在每个高度都消去这一项。固定设定角再对高度求平均时，因 $5929/18$ 严格介于整数 $329$ 与 $330$ 之间，这一项只贡献陆道余项。两种读数因此有相同的素数二首项。[固定设定角的比较](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
+
+`NUM` 取 $T=284$、$\epsilon=1$，目录中 128 个舍入纵标的匹配和失谐概率差分别为 $0.000880682046370391$ 和 $-0.000142560778390712$。固定设定角的失谐概率差为 $-0.000168862902638948$。这些数值对应指定重复门读出的概率差。要由它们推出两条物理路线的用时相等，仍需建立实测时钟之间的关系。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断估计](appendix-c.md#尖截断的陆道和) · [舍入输入](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限窗口读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
 
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
