@@ -28,6 +28,8 @@ $$
 
 **PROVED / CERT.** 在常系数仿射度量变分下，每个铰链亏角始终为零。对任一常系数正定度量，经线性等距坐标变换，平直坐标链铺砌仍是欧氏铺砌。因此仿射亏角梯度的秩为 $0$，非负驻点锥为 $\mathbb R_{\ge0}^{50}$。均匀正负载可由有理振幅实现，并可由一个副本上的有理检验选出。下文的统一短边位移在仿射度量族之外联合改变环境独立的平方边长坐标。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
 
+**PROVED / CERT.** 对二维法向 Gram 矩阵求导可精确得到亏角的二阶导数。全部 $5000$ 个仿射—仿射分量为零。按每个铰链计入一个 $10\times5$ 混合块，以边掩码 $(7,11,13,14,15)$ 为重模坐标时，混合块和重模块分别有 $1668$ 与 $842$ 个非零分量。对于正价数权重 $w_4,w_6$，加权亏角平方泛函 $S_{\delta^2}=\frac12\sum_h w_h\delta_h^2$ 的 Hessian 的核恰是仿射空间，并在重模补空间上正定，其中三个重模特征值等于 $24w_4+18w_6$。同一补空间上的归一化雷吉 Hessian 有五个负特征值，行列式为 $-81/16$。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
+
 在平直四维坐标链胞（$30$ 个四价面、$20$ 个六价面）上，把全部平方长为 $4/5$ 的短边统一增加 $\eta$ 而保持长边不变。逐面微分二面角得四价面 $d\delta/d\eta = 3$、六价面 $d\delta/d\eta = -3\sqrt{3}$，因此沿此形状变分的作用一阶导数（除去 $1/(8\pi)$）精确等于（[铰链负载驻点证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-hinge-load.py)）
 
 $$
@@ -96,13 +98,15 @@ $$
 
 破局需要两层递进构造：第一层用相邻相反价面 $(x, y) = (A_f^2, A_g^2)$ 的有理更新 $u = (1 + x - y)/2$、$m(x, y) = 2ux/(u^2 + x)$ 在互补平直背景（$A_4 + A_6 = 1$）上完整恢复雷吉实海森矩阵与两种洛伦兹螺旋度（[两面读数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-complement-gravity-vertex.py)）。然而，仅做一次更新会在壳上三阶规范瓦尔德检验中露出矛盾：时间位移腿要求伙伴路由概率 $u \approx 0.44029$，空间位移腿却要求 $u \approx 0.76234$，互不相容（[在壳三阶规范检验](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-partner-null-cubic.py)）。第二层把有理映射**连续更新两次**（使误差压到 $m - A = O(\|\Delta q\|^4)$），即可让二导数三阶瓦尔德检验全部回到纯雷吉基准；在此基础上给每面配置**三个相关标记**，概率母函数取 $G(z) = (1 - m + mz)^3 + \eta[m(1-m)]^3(z-1)^3$（$\eta = \cos[\gamma(\theta_{724} - \theta_{244})]$），把真实零点信号精确注入角亏立方累积量 $-\tau\theta^3/3$——任何一条纯规范顶点位移腿都令该差严格为零，而在共同形状变分上 **#11366 与 #11431 的每胞实三阶导仍清晰相差 $+0.00490155$**（精确值 $+0.00490154812$，见[两次更新与三标记证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-clock-third-cumulant.py)）。
 
-更进一步，在平直参考胞的 $50$ 张三角面中，按反向面对合并后的 **$25$ 个局部角亏**相对 $20$ 个独立黎曼曲率分量与 $5$ 个非度量分量的有理主阶矩阵，其精确行列式为
+更进一步，将平直参考胞的 $50$ 个铰链按[第 10.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-spin2-reflection-shear)的方法配对，得到 **$25$ 个局部正弦加权角亏一阶变分**，每对取一个角亏的一阶变分并乘以 $\sin(\theta_h^0)$。在复算所用的基下，它们相对 $20$ 个独立黎曼曲率分量与 $5$ 个常值非度量分量的有理主阶矩阵的精确行列式为
 
 $$
 \det M_{25\times 25} = -2{,}660{,}511{,}744 \neq 0,
 $$
 
-从而可无损反演全部 $20$ 个曲率分量并自动滤除 $5$ 个非度量自由度（[二十五角亏反演证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-hinge-curvature-inverse.py)）。两组共线引力波洛伦兹助推检验排除了非零的逐面独立 $\delta_h^3$ 系数；反之，利用这 $25$ 个角亏的反演矩阵构造跨面三标记正概率分布，可使零点时钟直接耦合至洛伦兹不变量曲率算子立方迹 $\operatorname{tr}(\mathcal{R}^3)$，在复化在壳三波上把 #11366 与 #11431 分离出 $-3.7816\times 10^{-9}$（[协变曲率立方证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-clock-covariant-cubic.py)）。若把三个标记分散到沿格向排列的三座胞上，则一切单胞与双胞完整边缘概率都保持不变，三胞相关却仍能改变 $\operatorname{tr}(\mathcal{R}^3)$ 耦合，且三位全一概率足以分辨全部 $1{,}238$ 枚零点（最小间隔约 $4.48\times 10^{-13}$，出现在 #11870 与 #11943 之间，见[三胞边缘证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-gravity-three-cell-marginals.py)）。
+从而在这一阶可通过反演分离全部 $20$ 个曲率分量与 $5$ 个非度量分量（[二十五角亏反演证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-hinge-curvature-inverse.py)）。在主阶对角立方假设中，所有四价铰链共用一个 $\delta_h^3$ 系数，所有六价铰链共用另一个系数。两组共线引力波洛伦兹助推检验迫使这两个系数均为零（两列矩阵的行列式为 $16{,}777{,}216\sqrt{3}/625$）。利用这一反演矩阵构造跨面三标记正概率分布，可使零点时钟直接耦合至洛伦兹不变量曲率算子立方迹 $\operatorname{tr}(\mathcal{R}^3)$，在复化在壳三波上把 #11366 与 #11431 分离出 $-3.7816\times 10^{-9}$（[协变曲率立方证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-clock-covariant-cubic.py)）。若把三个标记分散到沿格向排列的三座胞上，则一切单胞与双胞完整边缘概率都保持不变，三胞相关却仍能改变 $\operatorname{tr}(\mathcal{R}^3)$ 耦合，且三位全一概率足以分辨全部 $1{,}238$ 枚零点（最小间隔约 $4.48\times 10^{-13}$，出现在 #11870 与 #11943 之间，见[三胞边缘证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-gravity-three-cell-marginals.py)）。
+
+<a id="watch-deficit-angles-and-spin-two"></a>
 
 ::: {.film src="deficit-angles-and-spin-two"}
 **角亏就是曲率：它在长波里承载两个自旋二螺旋度，落到整数铰链负载上却撞上 $\sqrt{3}$ 墙（2 分 51 秒）。** 青色楔子以二面角 $\theta = \arccos(1/4) \approx 75.52^\circ$ 围着铰链展开，四个留下 $+57.91^\circ$ 的品红缺口，五个多出 $-17.61^\circ$；从 $(6, 20)$ 经两次帕赫纳移动到 $(10, 30)$ 与 $(12, 34)$ 的计数在屏幕上由顶点集算出，第一步减两倍第二步得 $G = A/(2(d_1 - 2d_2))$。源椭圆转过 $\theta$ 时，品红箭头 $(T^{11} - T^{22}, 2T^{12})$ 转过 $2\theta$；$16\times 16$ 点阵逐一点亮 $255$ 个非零动量，琥珀色条标出唯一反号的共形模；佩尔卡片给出 $3\cdot 2911^2 - 4\cdot 2521^2 = -1$ 与第 $11366$ 枚零点的 $5432$ 槽整数基态。这些是屏幕计算或本章离散模型内的复算证书（青色 NUM）。绿色 LEAN ✓ 只给三角形上的上边缘恒等式 [@thm-ou-ch10-coboundary-zero] 与紫色圆周上八拍闭合的直角旋量 [@thm-ou-ch10-sqrt2-spinor]；红色 OPEN 标出从单一极小圆弧导出雷吉作用仍未解决。
@@ -201,6 +205,8 @@ $$
 
 **PROVED / CERT / OPEN.** 在未修正的 $\alpha=2$ 背景上，时间反射使规范商成为关于 $W=2\cos(\omega+(k_1+k_2+k_3)/2)$ 的次数至多为三的实多项式。记 $c=\cos(\theta/2)$，其中 $\theta$ 为坐标轴 $(\theta,0,0)$ 或体对角线 $(\theta,\theta,\theta)$ 上共用的非零空间坐标。沿坐标轴，两条辐射支分别在 $c=4/5$ 和 $808901/10^6<c_A<808902/10^6$ 到达 $W=-2$。沿体对角线，两种偏振同时在 $960979/10^6<c_D<960980/10^6$ 到达 $W=-2$。沿面对角线 $(\theta,\theta,0)$，首次交叉发生于 $\cos\theta=13/18$，其物理半径严格小于轴向和体对角线的首次交叉半径。在这些直线上，正共动开弧上的简单时间交叉具有正动能斜率，时间反射使其符号反转。全方向的极值仍是开放问题。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
 
+**PROVED / CERT.** 面对角线上的 $W=-2$ 接触点在附近方向中给出严格的端点半径局部极小值，且 $1.52757298<2\arccos(13/18)<1.52757300$。沿体对角线，两个辐射偏振在存续区间内共有一个多项式根，因此三次判别式在任意小的正半径处恒为零而两个偏振仍在单位圆上。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
+
 ## 10.3.5 周期洛伦兹 $A_4^*$ 时延相图、未修改零移位稳定见证 $g_*$ 与局部稳定化的鬼模代价 {#sec-ou-ch10-lorentzian-lapse-phases-and-gstar}
 
 对周期四维 Kuhn/$A_4^*$ 洛伦兹雷吉剖分展开完整时延与移位相图分析（追踪议题 `#2610`）表明：第 10.3.4 节的不稳定性贯穿整条原非零移位时延线，但在**未修改的**雷吉作用量上，诸如 $g_*$ 等具体零移位平直嵌入即可完全消除该障碍；相反，下方在 $\alpha = 2$ 处采用的特定双算子局域稳定项会精确制造负留数鬼模（进一步细化见第 10.3.6 节）：
@@ -265,7 +271,7 @@ $$
 
 ## 10.3.7 五变量参数矩形稳定证书、精确四引力子爱因斯坦—希尔伯特顶点、坐标时间约化反射正性与 $\alpha = 2$ 排除邻域 {#sec-ou-ch10-two-rectangle-four-graviton-and-reduced-rp}
 
-两个含零移位见证的参数矩形在整个布里渊区都具有时间稳定性。[附录 A 的参数矩形证书](appendix-a-regge-stability.md#regge-stability-rectangles)列出精确证书、四引力子顶点和约化反射正性的适用条件。
+两个含零移位见证的参数矩形在整个布里渊区都具有时间稳定性。[附录 H.1 的参数矩形证书](appendix-a-regge-stability.md#regge-stability-rectangles)列出精确证书、四引力子顶点和约化反射正性的适用条件。
 
 ## 10.3.8 全局欧氏共形惯性、零移位连通稳定带、全局 $\alpha = 2$ 排除与在壳四引力子交换 {#sec-ou-ch10-global-ghp-band-alpha2-and-klt}
 
@@ -311,14 +317,14 @@ $$
 
 这里 $\delta^{(4)}$ 是一维 delta 分布的四阶导数。取 $y=t-(t\cdot n)n$，空间微分因子为 $1/(2\pi|y|^3)$，且 $t\cdot y=|y|^2>0$。因此可在镜面正侧分别涂抹两种读数，使镜射后两者的位移靠近此处，从而得到非零混合配对。反射正性要求每个零范数涂抹与其余涂抹的配对均为零，故单独改变标量自协方差无法消除这一障碍。雷吉–球壳测度仍须导出实际的曲率混合核，检验其反射正性，并建立相互作用的洛伦兹连续极限。
 
-全区检验确定了欧氏共形惯性和零移位稳定带，并给出移位背景的排除条件。在壳四引力子振幅的主阶等式与有限格距修正见[附录 A 的全区稳定性检验](appendix-a-regge-stability.md#regge-global-stability)。
+全区检验确定了欧氏共形惯性和零移位稳定带，并给出移位背景的排除条件。在壳四引力子振幅的主阶等式与有限格距修正见[附录 H.1 的全区稳定性检验](appendix-a-regge-stability.md#regge-global-stability)。
 
 | 检验维度 | 基准对比（#11366 vs #11431 或全窗极值） | 模型内已确立的精确结果或边界 | 遗留的第一性原理缺口 |
 | --- | --- | --- | --- |
 | 裸参数与物质行列式 | $(20,54)$ 与 $(24,64)$ 四维球面 | $d_1 - 2d_2 = -4\pi A b$；全谱物质以 $252$ 条六步闭走分辨同直方图 $S^4$ | 裸作用与连续重整化极限的推导 |
 | 自由传播与反射正性 | $4^4$ 格 $255$ 个非零动量 | 守恒源核 $10/|p|^2$、两螺旋度 $\pm 2$；$10$ 切片 $AA^\dagger \ge 0$；惯性 $(1,10,4)$ | 离散时间转移项 $A$ 与完整洛伦兹测度 |
 | 有限负载算术门槛 | #11366 误差 $8.655\times 10^{-5}$；#11431 仅给 $p \approx 0.16936$ | 平直比值 $\sqrt{3}$；玻恩最小域次 $4$、有理投影最小副本 $4$；精确命中密度 $0$ | 面积单位 $A_*$ 与制备机制的主联络来源 |
-| 整数基态与三阶顶点 | #11366 达最大 $5432$ 槽 $(2911,2521)$；#11431 无解 | $\beta=927$ 稳定全边；双更新三标记差 $+0.00490155$；$25$ 角亏行列式 $-2{,}660{,}511{,}744$ | 稳定整数选态与长波无质量极点的调和 |
+| 整数基态与三阶顶点 | #11366 达最大 $5432$ 槽 $(2911,2521)$；#11431 无解 | $\beta=927$ 稳定全边；双更新三标记差 $+0.00490155$；复算所用基下 $25$ 个正弦加权角亏一阶变分的主阶矩阵行列式 $-2{,}660{,}511{,}744$ | 稳定整数选态与长波无质量极点的调和 |
 | 协变立方与三胞分辨 | #11366 vs #11431 差 $-3.7816\times 10^{-9}$；#11870 vs #11943 差 $4.48\times 10^{-13}$ | 跨面耦合至 $\operatorname{tr}(\mathcal{R}^3)$；一二胞边缘全同而三胞仍可分辨全窗零点 | 完整非微扰量子微分同胚不变性 |
 
 ::: {.remark #rem-ou-ch10-gravity-ledger title="本章证据分层与向诱导引力的过渡"}
