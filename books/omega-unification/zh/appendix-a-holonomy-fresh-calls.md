@@ -449,6 +449,196 @@ $$
 
 参考提供增益的独立测量，不分别识别三个 $m_a$。与直接给定精确 $m_a$ 的校准相比，它增加参考样本及分母误差。若九个总体均值组成精确矩阵 $M=\kappa_TG$，且已知 $G\in SO(3)$，则 $\det M=\kappa_T^3$ 本已确定带符号增益 $\kappa_T=\sqrt[3]{\det M}$；恒等参考提供独立校准，而非在此完整总体模型中首次建立可识别性。以上均为所规定接口中的书面推导。
 
+### 四个固定标量同时恢复旋转与带符号增益 {#ou-body-holonomy-four-scalar-inverse}
+
+**MODEL / ARGUED** 若只需单位阵附近的完整旋转，可省去独立恒等参考。沿用上表的四个固定设置 $G_{11},G_{21},G_{31},G_{32}$，每个设置只保留一个总体均值。共同基础律、独立槽与新鲜调用、先定义中槽符号再反转全部六个相位的要求不变。记
+
+$$
+y=(a,b,c,d)=\kappa(G_{11},G_{21},G_{31},G_{32}),\qquad
+\kappa=\kappa_T=m_1m_2m_3/8\ne0,
+\qquad \mathcal U=\{G\in SO(3):G_{11}>0,\ G_{33}>0\}.
+\tag{FS1}
+$$
+
+这是 [#5709 的同增益设置](https://github.com/the-omega-institute/trureturing-books/pull/5709)的局部逆：第一列的单位长度给出增益大小，两项正号选择增益符号与剩余旋转分支。增益由数据估计，控制器不输入其值，也不分别恢复三个 $m_a$。
+
+**精确像与双向恢复。** 先把非零增益作为独立参数，允许它取任意给定集合 $K\subset\mathbb R\setminus\{0\}$。映射 (FS1) 在 $\mathcal U\times K$ 上恰好一一对应到
+
+$$
+\mathcal Y_K=\{(a,b,c,d):a\ne0,\ d^2<a^2+b^2,
+\ \operatorname{sgn}(a)\sqrt{a^2+b^2+c^2}\in K\}.
+$$
+
+物理均值模型要求 $|\kappa|\le1/8$；固定基础律更把 $K$ 限为单点 $\{\kappa_T\}$。上述较大的代数像不声称每种增益都由某个实际有限零点目录实现。对像中任意 $y$，定义
+
+$$
+\begin{aligned}
+h&=\sqrt{a^2+b^2+c^2},&\quad \kappa&=\operatorname{sgn}(a)h,\\
+u&=(u_1,u_2,u_3)=(a,b,c)/\kappa,& t&=d/\kappa,\\
+D&=1-u_3^2,& q&=\sqrt{1-u_3^2-t^2}>0,\\
+v&=\left(\frac{-u_1u_3t-u_2q}{D},
+\frac{-u_2u_3t+u_1q}{D},t\right),& G&=(u,\ v,\ u\times v).
+\end{aligned}
+\tag{FS2}
+$$
+
+这里括号内三项为矩阵的列。条件 $d^2<a^2+b^2$ 给 $q>0$ 与 $D>0$，而 $u_1=|a|/h>0$。直接代入有 $u\cdot v=0$、$\|u\|=\|v\|=1$、$(u\times v)_3=q$，所以所得 $G\in\mathcal U$，四个均值精确等于原 $y$。反过来，任意 $G\in\mathcal U$ 的第一列给 $h=|\kappa|$，$a$ 的符号给带符号增益。令第二列为 $v$，则 $v_3=t$、$u\cdot v=0$，且 $u_1v_2-u_2v_1=G_{33}>0$；正交单位列还给 $G_{33}^2=1-u_3^2-t^2$。这两个线性方程唯一解出 (FS2)，第三列由保向性确定。由此证明两个方向，而不需猜测平方根的符号。所有公式在所述开域上光滑。
+
+两个正号是分支信息。令 $H_1=\operatorname{diag}(-1,-1,1)$，则 $(G,\kappa)$ 与 $(GH_1,-\kappa)$ 的四个均值相同，但 $G_{11}$ 异号；第二分支是在 (FS2) 中把 $q$ 换成 $-q$；它保留第一列与 $v_3$，并使 $G_{33}<0$。在 $q=0$ 处两支相接，逆的导数可发散。$\kappa=0$ 时所有均值均为零，旋转不可恢复。
+
+**用实测第一列长度给出置信证书。** 预先固定 $n\ge1$、$0<\delta<1$，四组各作 $n$ 次独立新鲜调用，共 $4n$ 次；每次分数仍为 $FB\in\{\pm1\}$。设四个样本均值为 $\widehat y$，并定义
+
+$$
+r=\sqrt{\frac{2\log(8/\delta)}n},\qquad
+\widehat h=\sqrt{\widehat a^2+\widehat b^2+\widehat c^2},\qquad
+L=\widehat h-\sqrt3r.
+$$
+
+Hoeffding 不等式给每组失败概率至多 $2e^{-nr^2/2}$，四组合界给同时事件 $\|\widehat y-y\|_\infty\le r$ 的概率至少为 $1-\delta$。假设真实旋转属于明确的小邻域 $\|G-I\|_F\le1/4$。仅当
+
+$$
+|\widehat a|>r,\qquad L>0,\qquad
+\widehat u_3^2+\widehat t^2\le1/4
+\tag{FS3}
+$$
+
+时接受 (FS2) 的插值估计 $\widehat\kappa,\widehat G$，其中带帽变量按同一公式计算。以至少 $1-\delta$ 的概率，凡接受的输出同时满足
+
+$$
+\begin{aligned}
+|\widehat\kappa-\kappa|&\le\sqrt3r,&
+|\kappa|&\ge L,\\
+\operatorname{sgn}\widehat\kappa&=\operatorname{sgn}\kappa,&
+\|\widehat G-G\|_F&\le\frac{60r}{\widehat h},\qquad
+\frac{|\widehat\kappa-\kappa|}{|\kappa|}\le\frac{\sqrt3r}{L}.
+\end{aligned}
+\tag{FS4}
+$$
+
+这是预定样本数下的同时置信保证，不是以接受事件为条件重新归一化的概率；未通过 (FS3) 就不出具精度证书。
+
+常数可逐步核对。置 $E=r/\widehat h$。符号由 $|\widehat a|>r$ 保证，归一化第一列给 $\|\widehat u-u\|\le2\sqrt3E\le4E$，除法给 $|\widehat t-t|\le(1+\sqrt3)E\le3E$。真实与估计的 $(u_3,t)$ 均在半径 $1/2$ 的圆盘内，所以 $D,\widehat D\ge3/4$、$q,\widehat q\ge\sqrt3/2$，平方根的梯度范数至多 $1/\sqrt3$，从而 $|\widehat q-q|\le5E$。写 $p=(u_1,u_2)$、$Jp=(-u_2,u_1)$、$N=qJp-u_3tp$。利用 $\|p\|\le1$、$|u_3t|\le1/8$ 得 $\|\widehat N-N\|\le13E$，且 $|\widehat D-D|\le4E$。因 $N/D$ 是单位第二列的水平分量，水平误差至多 $(4/3)(13+4)E$；加上竖直误差得 $\|\widehat v-v\|\le26E$。叉积误差至多两列误差之和，故 Frobenius 误差至多 $2(4+26)E=60E$。
+
+当 $r\le|\kappa|/128$ 时，以上同时事件还保证 (FS3) 自动通过：$G_{11}\ge3/4$，$\widehat h\ge|\kappa|/2$，且
+$\| (\widehat u_3,\widehat t)\|\le\sqrt2/4+14/128<1/2$。于是 $\|\widehat G-G\|_F\le120r/|\kappa|$。对目标误差 $0<\epsilon\le1$，充分规则为 $r\le|\kappa|\min(1/128,\epsilon/120)$；实用证书仍是观测量 (FS3)–(FS4)。这给充分预算 $O(|\kappa|^{-2}\epsilon^{-2}\log(1/\delta))$。冻结 RH 与固定频率 Landau 输入只用于此前的 $|\kappa_T|\asymp(\log T)^{-3}$，故高截高族的充分预算为 $O((\log T)^6\epsilon^{-2}\log(1/\delta))$。在单位阵，令 $G=I+[\omega]_\times+O(\|\omega\|^2)$，四均值的一阶变化是 $(d\kappa,\kappa\omega_3,-\kappa\omega_2,\kappa\omega_1)$；旋转恢复的逆增益 $1/|\kappa|$ 因而已在微分中出现。
+
+**何种意义下四是最少？** 在包含单位阵的旋转开邻域与独立非零增益开区间 $J$ 上，任何固定的 $k$ 个连续标量均值，若允许同时精确恢复这两个参数，就必须是单射。局部旋转坐标与 $J$ 的乘积是 $\mathbb R^4$ 的开集。若 $k<4$，把输出补零嵌入 $\mathbb R^4$，便得到从该开集到 $\mathbb R^4$ 的连续单射。定义域不变定理要求其像是开集，但像包含在真线性子空间中，矛盾。[Hatcher, *Algebraic Topology*, §2.B, Theorem 2B.3, p. 172](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=181)。结合 (FS2)，四在这个独立增益的开放参数模型中恰好足够。
+
+固定算术目录的 $\kappa_T$ 是一个数，并不自动形成上述开区间；只辨别已知两条路线也不是四维重建问题。下界不涵盖自适应设置、跨调用相关观测或完整向量／联合分布所携带的信息；一个三维向量不是一个标量。相邻的[固定夹角探针](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-five-fixed-angular-probes)恢复旋转到取逆等价类，其观测函数不同；[双原生探针的标架校准](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)使用自身的报告与漂移假设。这里的用途是将同增益奇偶接口中的完整局部旋转恢复压到四个预选总体均值，不改变那些观测模型的最少数结论。
+
+实际 G.12 族已有 $G_j-I=O(\eta^2)$，所以充分小的 $\eta$ 自动落在上述小邻域与正号分支；本文不赋予全部旋转这个保证。固定可行有限 $T$ 仍须 $m_1m_2m_3\ne0$，共同基础律不能由相同截高替代，(FP1) 的多坐标选择域也保持原义。每次仍只有一次前向路线输运，四个设置按上表改变各槽所选的单坐标、已登记探针与分析轴；[完整前向日程](#ou-body-holonomy-full-forward-time)、中槽逆门哈密顿量与[平滑停点的自旋条件](#ou-body-holonomy-stopped-fermi-walker)原样保留。预选相同调用数时两路总时钟仍相等；这里没有额外参考输运，也不据此推断硬件标定或物理成本。
+
+### 七个固定线性均值的全局恢复 {#ou-body-holonomy-seven-linear-global}
+
+**MODEL / ARGUED；手工推导，未在本书形式化。** 去掉局部正号分支后，问题变为：对 $M=gG$、$G\in SO(3)$ 与独立未知的 $g\in\mathbb R\setminus\{0\}$，最少需要几个固定齐次线性标量 $L_i(M)$ 才能全局恢复 $(g,G)$？答案是七个。下面先分类全部差值，再给出避开差值的二维核，最后证明三维核不可能。这里计数的是报告的总体标量均值；原生设置数与有限样本成本另计。
+
+**差值的完整分类。** 记 $\mathcal S=\{gG:g\ne0,\ G\in SO(3)\}$，矩阵奇异值按 $s_1\ge s_2\ge s_3\ge0$ 排序。则
+
+$$
+(\mathcal S-\mathcal S)\setminus\{0\}
+=\{A\ne0:s_1(A)=s_2(A)\ \text{或}\ s_2(A)=s_3(A)\}.
+\tag{GL1}
+$$
+
+先证必要性。若 $A=gR-hS$，令 $Q=R^{\mathsf T}S\in SO(3)$。在其旋转轴与垂直平面上，$(gI-hQ)^{\mathsf T}(gI-hQ)$ 的特征值分别为 $(g-h)^2$ 与重数为二的 $g^2+h^2-2gh\cos\theta$，故两个奇异值相等。$g,h$ 可以异号；此时重复值可以是较小的一对。
+
+反过来，若 $A\ne0$ 有重复奇异值 $b\ge0$，保向奇异值分解给出
+
+$$
+A=U\operatorname{diag}(b,b,a)V^{\mathsf T},\qquad U,V\in SO(3),\quad a\in\mathbb R.
+$$
+
+具体地，先把重复的一对排列到前两个位置，再把普通奇异值分解的两个正交因子的行列式符号吸收到第三个对角元；因此 $|a|$ 是余下的奇异值，秩不足时也成立。令 $H=\operatorname{diag}(-1,-1,1)\in SO(3)$。当 $a\ne\pm b$ 时，
+
+$$
+\operatorname{diag}(b,b,a)=gI-hH,
+\qquad g=(a+b)/2,\quad h=(b-a)/2,
+$$
+
+两个增益都非零，乘上 $U,V^{\mathsf T}$ 就得到两个保向旋转之差。这包含秩一的 $b=0,a\ne0$ 和秩二的 $a=0,b>0$；秩二且两个非零奇异值不同的矩阵不在差值集中。剩下 $a=\pm b$ 时必有 $b>0$：对角阵分别为 $bI$ 或 $-bH$，都是某个 $sR$，再写成 $2sR-sR$ 即可。故三个奇异值全相等的非零矩阵也在差值集中，(GL1) 两向均成立。
+
+**七个可直接取均值的形式。** 定义
+
+$$
+\begin{aligned}
+L(M)&=(M_{13},M_{23},M_{31},M_{32},M_{33},L_6,L_7),\\
+L_6&=(M_{11}-2M_{22})/3,\qquad
+L_7=(M_{21}+2M_{12})/3.
+\end{aligned}
+\tag{GL2}
+$$
+
+它的核恰为二维平面
+
+$$
+K=\left\{\begin{pmatrix}2a&-b&0\\2b&a&0\\0&0&0\end{pmatrix}:a,b\in\mathbb R\right\}.
+\tag{GL3}
+$$
+
+令 $r=\sqrt{a^2+b^2}$；前两列正交，长度为 $2r,r$，故每个非零核元的奇异值为 $2r,r,0$，严格互异。(GL1) 因而保证 $L$ 在 $\mathcal S$ 上单射。恢复 $M$ 后，$g=\sqrt[3]{\det M}$ 是实立方根，$G=M/g$，没有正分支承诺。
+
+**为何六个固定齐次线性标量不够？** 若线性映射 $\mathbb R^{3\times3}\to\mathbb R^k$ 在 $\mathcal S$ 上单射，其核的每个非零矩阵必须有三个互异奇异值。假设核含三维子空间 $W$，在 $P(W)\simeq\mathbb{RP}^2$ 上令 $\lambda$ 为典范线丛。由于 $A^{\mathsf T}A$ 的三个特征值处处互异，归一化后的谱投影连续，故它的三条连续特征线丛 $V_1,V_2,V_3$ 分解平凡三维丛；改变代表 $A$ 为非零倍数不改变这些线。前两个奇异值处处正，故 $U_i=A(V_i)$（$i=1,2$）也是连续线丛，令 $U_3=(U_1\oplus U_2)^\perp$，它们同样分解平凡三维丛。即使 $s_3=0$，这些定义仍有效。
+
+所用文献事实为 [Hatcher, *Vector Bundles & K-Theory*, Theorem 3.1（自然性、Whitney 乘法公式与典范线丛的 $w_1$），Proposition 3.10（实线丛按 $w_1$ 分类、张量积对应加法）](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf)，以及 [*Algebraic Topology*, Theorem 3.19](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)：
+
+$$
+H^*(\mathbb{RP}^2;\mathbb F_2)=\mathbb F_2[x]/(x^3),\qquad w_1(\lambda)=x.
+$$
+
+这些事实怎样产生矛盾？任何把平凡三维丛分成三条实线丛的分解，若各线的 $w_1$ 为 $a_ix$、$a_i\in\{0,1\}$，乘法公式都要求
+
+$$
+\prod_{i=1}^3(1+a_ix)=1,
+\qquad \sum_i a_i=0,\qquad\sum_{i<j}a_ia_j=0.
+$$
+
+第一式的一次系数要求 $1$ 的个数为零或二；二次系数排除二，故三个 $a_i$ 全为零。对 $V_i$ 与 $U_i$ 两个分解分别应用，得到它们的 $w_1$ 全为零。但取值映射 $A\otimes v\mapsto Av$ 给出线丛同构 $\lambda\otimes V_1\simeq U_1$，因为最大奇异值从不为零。于是 $w_1(U_1)=x+w_1(V_1)=x\ne0$，矛盾。所有丛都在紧致 CW 空间 $\mathbb{RP}^2$ 上，满足所引定理的条件。故核维数至多二，而秩–零度公式给 $k\ge9-2=7$。(GL2) 达到这个界。
+
+**全局稳定性与增益零点。** 用 Frobenius 范数与输出的欧氏范数。对任意两个允许的 $M,N$，上述归一化满足尖锐不等式
+
+$$
+\frac{1}{3\sqrt2}\|M-N\|_F
+\le\|L(M)-L(N)\|_2\le\|M-N\|_F.
+\tag{GL4}
+$$
+
+给出常数的推导。含零的重复奇异值集合记作 $\mathcal C$；对任意 $A,B$，有序奇异值满足
+
+$$
+\sum_i(s_i(A)-s_i(B))^2\le\|A-B\|_F^2.
+$$
+
+这是把两边平方展开并用迹不等式 $\operatorname{Tr}(A^{\mathsf T}B)\le\sum_i s_i(A)s_i(B)$ 得到的；在奇异值分解中，两个正交变换的交叉系数绝对乘积组成行列和至多一的非负矩阵（Cauchy–Schwarz），再由重排不等式给出这个迹界。对 (GL3) 的 $B$，最近的重复有序三元组把相邻一对平均，故 $\operatorname{dist}(B,\mathcal C)=r/\sqrt2=\|B\|_F/\sqrt{10}$。下界来自上式，上界可取相同奇异向量，把 $(2r,r,0)$ 改为 $(3r/2,3r/2,0)$。
+
+令 $A=M-N\in\mathcal C$、$B=P_KA$，其中 $P_K$ 为正交投影。对每个实数 $t$，
+
+$$
+\|A-tB\|_F^2\ge\frac{t^2}{10}\|B\|_F^2.
+$$
+
+取 $t=10/9$ 并用 $\langle A,B\rangle=\|B\|_F^2$，得 $\|B\|_F^2\le(9/10)\|A\|_F^2$，因此 $\|P_{K^\perp}A\|_F\ge\|A\|_F/\sqrt{10}$。$K^\perp$ 的七个正交单位坐标是前五个矩阵元以及 $3L_6/\sqrt5,3L_7/\sqrt5$。所以
+
+$$
+\|L(A)\|_2\ge\frac{\sqrt5}{3}\|P_{K^\perp}A\|_F
+\ge\frac{\|A\|_F}{3\sqrt2}.
+$$
+
+各坐标缩放至多一也给出 (GL4) 上界。$A=\operatorname{diag}(1,1,0)=\tfrac12I-\tfrac12H$ 是合法差值，$L(A)$ 只有第六项 $-1/3$ 非零，故下界常数不能提高。
+
+(GL4) 统一控制矩阵恢复，旋转恢复还需远离零增益。例如两个候选 $M=gG,N=hR$ 均有 $|g|,|h|\ge g_0>0$，且 $e=\|M-N\|_F<g_0$ 时，连接它们的线段可逆（相对 $M$ 的算子扰动小于 $|g|$），故行列式同号，$gh>0$。恒等式
+
+$$
+e^2=3(g-h)^2+gh\|G-R\|_F^2
+$$
+
+给出 $|g-h|\le e/\sqrt3$、$\|G-R\|_F\le e/g_0$。若观测向量误差至多 $\epsilon$，任一可行拟合的残差不大于真实参数的残差，则 (GL4) 给 $e\le6\sqrt2\epsilon$；若只对真增益已知 $|g|\ge g_0$，$e<g_0/2$ 仍先保证同号，再由该恒等式得到 $|h|\ge g_0/2$ 与 $\|G-R\|_F\le\sqrt2e/g_0$。这描述稳定性，不另设控制器或优化算法。$g\to0$ 时不同旋转的均值一起趋零，故没有跨越零增益的统一旋转误差界。
+
+**由现有原生设置实现有界分数。** 在共同基础律与独立新鲜调用下，上表每个条目分数 $S_{ad}=FB\in\{\pm1\}$ 都有均值 $M_{ad}=\kappa_TG_{ad}$。前五组直接使用对应设置。第六组在每次调用前独立以概率 $1/3$ 选 $11$ 设置并报告 $S_{11}$，以概率 $2/3$ 选 $22$ 设置并报告 $-S_{22}$；第七组以概率 $1/3$ 选 $21$、以概率 $2/3$ 选 $12$，均报告原分数。条件期望恰为 (GL2)，每次报告仍是一个 $\{\pm1\}$ 分数。混合选择可保密；除七个组的身份与最终分数外，原生标签、相位开关与各槽符号仍隐藏。不必先估计再相减九个条目均值，也不必知道 $\kappa_T$ 来编程这些概率。
+
+因此七是这个固定齐次线性模型中的标量均值数；上述实现的原始菜单仍用到九个条目设置。每次仍只有一次前向输运，且保留定义中槽符号后逆转全部六相位、共同制备／门／读出时长与相干自旋接口。相同预定调用数保持实际两路等时。预定每组 $n$ 次调用时，Hoeffding 不等式与七组合界以概率至少 $1-\delta$ 把输出误差控制在 $\sqrt{14\log(14/\delta)/n}$ 内；结合 (GL4) 给出充分的旋转精度预算 $O(|\kappa_T|^{-2}\epsilon^{-2}\log(1/\delta))$（固定组数、远离零增益）；实际 RH／Landau 输入仍只负责 $\kappa_T\ne0$ 及其高截高尺度 $|\kappa_T|\asymp(\log T)^{-3}$。同一截高不能替代同一基础律；某个固定算术目录也不自动实现任意独立增益。
+
+**与已有旋转表示的范围比较。** 已知增益符号时，前两列的六个线性条目已足够：列长给 $|g|$，符号给 $g$，归一化后叉积补第三列；已知非零增益时也如此。若允许两种符号，$(g,G)$ 与 $(-g,G\operatorname{diag}(-1,-1,1))$ 的前两列相同，六个条目不再单射。[Zhou 等，*On the Continuity of Rotation Representations in Neural Networks*, §4.2，Cases 3–4](https://arxiv.org/html/1812.07035#S4.SS2) 的六维表示使用两列与正交化，五维缩减还使用非线性投影；它们不提供全带符号增益域的五或六个齐次线性均值。这里衔接的是[九条目共同增益接口](#ou-body-holonomy-single-reference)与[局部四均值分支](#ou-body-holonomy-four-scalar-inverse)：七的下界仅针对所述全域固定线性总体均值，不是硬件设置、自适应实验、一般非线性观测或所有物理接口的下界。
+
 ### 已校准方向的实际分离与调用预算 {#ou-body-holonomy-calibrated-parity-budget}
 
 **固定可行 $T$ 的实际秩一分离。** 取前面实际等时路线的 $v,w,n=v\times w$ 与 $G_j$。固定某个 $T$ 和 $\lambda>0$，要求 $x=z=\lambda w$、$y=\lambda v$ 均满足 (FP1)，并仍记

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2c0935a01e97846af3e6f007217173f7cb381ddf",
-  "pinned_at": "2026-12-02T07:19:03Z",
+  "commit": "4398dc83da4ed8b17245ce1906d4159337f86d0f",
+  "pinned_at": "2026-12-02T06:59:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -8245,6 +8245,19 @@
       "statement_id": "sha256:e809c73655db7f08cde2de4be72fd2187fb585914bf9cc0f59cb85bd02e71c27",
       "line": 69,
       "signature": "theorem collision_threshold {ι : Type*} (A B : ι → ℝ) (S : ℝ) (hA : ∀ i, 0<A i) (hS : IsLUB (range (fun i => B i/A i)) S) : IsGLB (collisions A B) (angle S) ∧ (∀ i E, E ∈ Icc 0 π → (reading (A i) (B i) E < cos E ↔ E < angle (B i/A i)) ∧ (reading (A i) (B i) E = cos E ↔ E = angle (B i/A i))) ∧ (∀ i, reading (A i) (B i) (angle S) = cos (angle S) ↔ B i/A i=S) ∧ ((¬∃ i, B i/A i=S) → (∀ i, reading (A i) (B i) (angle S) < cos (angle S)) ∧ ∀ ε>0, ∃ E ∈ collisions A B, angle S<E ∧ E<angle S+ε) ∧ (0<S → angle S=arctan (1/S))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion.five_exposure_inverse": {
+      "module": "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion",
+      "name": "D5.S3.Geometry.AngularReadouts.SingleAxisPhaseInversion.five_exposure_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:ef5bd566762d3b9f60f91c8b5e55d2f9cfd159722aecd1bb786ea48d9779ffdd",
+      "line": 152,
+      "signature": "theorem five_exposure_inverse (r : Readings) (q : Rotation) : Classification r q (prediction r q)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31115,6 +31128,19 @@
       "statement_id": "sha256:c515fe1a9de51ec51e8b15b3029a96a3f519bac7532087cce0ac77a016429138",
       "line": 346,
       "signature": "theorem uniform_completion_factor_mellin_error : ∃ K : ℝ, 0 < K ∧ ∀ ε k : ℝ, 0 ≤ ε → ε ≤ 1 / 8 → 0 ≤ k → k ≤ 1 → MemLp (correction ε k) 2 mellinMeasure ∧ Real.sqrt (∫ t, ‖correction ε k t‖ ^ 2 ∂mellinMeasure) ≤ K * ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight": {
+      "module": "D5/S3/Weil/Analytic/NymanContinuousRieszRate",
+      "name": "D5.S3.Weil.Analytic.NymanContinuousRieszRate.halfline_rate_continuous_weight",
+      "kind": "theorem",
+      "statement_id": "sha256:d8102056d5853b3670560bdfb8d46ac2b1eff3453d139704995a7ee934e40795",
+      "line": 236,
+      "signature": "theorem halfline_rate_continuous_weight {damping exponent : ℝ} (he : damping ≤ 1 / 4) (hb : 0 < exponent) (hbe : exponent < damping) : ∃ K : ℝ, 0 < K ∧ ∀ weight : ℝ, 0 ≤ weight → weight ≤ 1 → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * infinite damping x) 2 positiveMeasure ∧ ∀ cutoff : ℝ, 0 < cutoff → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * weighted damping cutoff x) 2 positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖((x ^ (weight * damping) : ℝ) : ℂ) * (infinite damping x - weighted damping cutoff x)‖ ^ 2) ≤ K * cutoff ^ (-2 * exponent)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

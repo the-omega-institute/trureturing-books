@@ -801,6 +801,10 @@ $$
 
 把读数换成逐条记录的霍普夫方向后，可以用轴向和横向相关量共同检验相位逼近。[霍普夫观测下的最优误差与标定](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-hopf-direction-errors)
 
+取书中五枚零点 $1,2,6,7,11$ 的相位 $z_j=\exp(i\gamma_j\log2)$，正权满足 $M_0=1,\ M_1=M_2=0$，其中 $M_n=\sum_j w_jz_j^n$。每拍以一半概率原地等待，其余时候独立抽两站取相位差。若只保留旋子到共同符号，怎样用原生门检验这只钟的半拍？在一份制备中保持同一个相位 $z=e^{i\theta}$，沿纤维累积到 $q=z^n$。地址 $30030$ 的左右因子同为 $g=(1+i+j+k)/2$，且 $gig^{-1}=j$。于是输出 $q'=gqg^{-1}$ 的霍普夫方向 $q'i(q')^{-1}$ 在 $i$ 轴上读出 $\cos(2n\theta)$。读头只用一个原生门，累积相位需保留纤维旋子和已标定的轴。
+
+在平方相位 $w=z^2$ 上，取 $b=(2,1,-2,-2,0,1,0,0,0,1,0,-2,-2,1,2)$。读数 $|\sum_{j=0}^{14}b_jw^j|^2/256$ 落在 $[0,1]$ 内，展开只含上述余弦。若按整拍谱取正平方根，每个偶谐波的乘子应为 $\sqrt{(1+|M_{2n}|^2)/2}$。从单位相位出发，代入这些乘子却给出 $-0.000121513$ 左右，故这组半拍读数无法由随机相位产生。对应的矩矩阵前十四阶顺序主子式严格为正，平方相位中次数至多十三的非负三角多项式均给非负均值。最高一项需同一相位累积十四次。若逐次重抽，测到的便是另一组矩。[五站实际相位、原生转轴与十四阶检验](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333977621)
+
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
 - <a id="ou-native-character-visibility"></a>[四个独立相位差足以辨别十二种标架](appendix-a-native-frame-return-tests.md#frame-ou-native-character-visibility)
