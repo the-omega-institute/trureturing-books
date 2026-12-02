@@ -893,6 +893,19 @@ $$
 
 For an ideal move with instantaneous start and stop and speed $v=3/5$ in between, the quadratic coefficient is $45h/64$. The first-order terms cancel because the average position of the vertical legs is the same on both routes. Flat spacetime already realizes the clock experiment. For $g\ne0$ the inertial coordinates $T=(x+1/g)\sinh(gt),\ \xi=(x+1/g)\cosh(gt)-1/g$ put the metric in the form $dT^2-d\xi^2-dy^2$. The stationary observers and the worldlines they control change with the prescription. This single reunion clock difference leaves the spacetime curvature undetermined.
 
+<a id="mirror-reunion-redshift-acceleration-curvature"></a>
+
+**A four-leg reunion can show a clock difference in a flat accelerated laboratory. Which additional reading tests tidal curvature?** `MODEL` In the [static four-leg experiment](#mirror-four-leg-linear-lapse-clock) let $x$ measure radial proper distance and use the metric $N(x)^2dt^2-dx^2-dy^2$ with positive twice continuously differentiable $N$. Take two clocks from $x_0$ to $x_1>x_0$ with the same horizontal speed history. One waits for coordinate duration $h$ before departure and the other waits for the same duration after arrival. They reunite at one event. The latter clock minus the former reads $h(N_1-N_0)$. Calibrating with the home station's stationary clock reading $hN_0$ gives the rate ratio $r=N_1/N_0$. Also measure the signed proper accelerations $g_i$ of the two stationary stations along the common positive $x$ axis.
+
+`ARGUED` A stationary worldline has unit tangent $N^{-1}\partial_t$ and signed proper acceleration $g=N'/N$. In this metric define the radial tidal quantity $E=N''/N$, with the sign convention that two momentarily comoving free clocks have radial relative acceleration $-E$ times their infinitesimal separation. The fundamental theorem of calculus gives
+
+$$
+r g_1-g_0=\frac{N'(x_1)-N'(x_0)}{N_0}
+=\int_{x_0}^{x_1}\frac{N(x)}{N_0}\,E(x)\,dx .
+$$
+
+A nonzero reading implies nonzero tidal curvature somewhere in the interval. Vanishing on every subinterval is equivalent to affine $N$, which gives flat spacetime here. If $E$ has a known constant sign on the interval, a single zero reading implies that it vanishes throughout. A single pair of endpoints can miss sign-changing curvature. For instance, replace $N=1+gx$ on $[0,L]$ by $1+gx+\varepsilon x^2(x-L)^2$, with nonzero $\varepsilon$ small enough to keep $N>0$. The endpoint rates and accelerations agree exactly with the affine case, while $E$ is nonzero at interior points.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
