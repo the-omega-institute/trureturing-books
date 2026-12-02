@@ -33,6 +33,18 @@ $$
 
 At $H=4096$, the two bounds on the recovered mass error from truncation alone are below $0.020900$ and $4.267\times10^{-9}$, respectively.
 
+**Resolving jumps as the cutoff crosses a zero (hand derivation, `ARGUED`).** A fixed band also lets us ask what happens as the height cutoff crosses one zero. Use the [triangular and cubic B-spline windows](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) at the fixed centers $a=\log8$ and $b=\log9$, with half-width $B=b-a$. Both kernels give the same labelled pair of full readings $(\Lambda(8)/\sqrt8,\Lambda(9)/3)$, with inverse gain one in the maximum norm. Their fixed-center truncation biases are $\Theta(H^{-1})$ and $\Theta(H^{-3})$, respectively. The smooth background has no jump. The explicit formula gives a jump vector $-D_m m_\gamma\gamma^{-m}\sin^m(B\gamma/m)(\cos(a\gamma),\cos(b\gamma))$ at a positive ordinate $\gamma$, where $m=2,4$, $D_m=2m^m/[p_m(0)B^{m-1}]$, and $m_\gamma$ is the analytic multiplicity. Absolute errors of at most $\eta$ in each channel on each side give at most $2\eta$ error in the difference, in the maximum norm.
+
+Divide by the scale $D_m m_\gamma\gamma^{-m}$. The largest absolute jump across the two channels is $J_2=\sin^2(2q)C$ or $J_4=\sin^4(q)C$, where $q=B\gamma/4$, $t=(a+b)\gamma/2$, and $C=|\cos t\cos2q|+|\sin t\sin2q|$. On the critical line supplied by [@thm-ou-ch03-imported-rh], the fixed-frequency Landau sum makes every nonconstant torus character average to zero, since $\log8$ and $\log9$ are rationally independent. Thus $(q,t)$ modulo $\pi$ is asymptotically uniform when the zeros are sampled with multiplicity from a long prefix. For uniform $t$, put $V=|\cos t|$ and $A_s=(2/\pi)\mathbb E[V^{-s}]$. Take the prefix limit first, then let the common normalized threshold $\varepsilon$ decrease. The fractions below threshold satisfy
+
+$$
+P(J_2\le\varepsilon)\sim A_{1/2}\varepsilon^{1/2},\qquad
+P(J_4\le\varepsilon)\sim A_{1/4}\varepsilon^{1/4},\qquad
+P(\max(J_2,J_4)\le\varepsilon)\sim \tfrac12 A_{1/2}\varepsilon^{1/2}.
+$$
+
+Modulo $\pi$, the quadratic window factor has a double zero at each of $q=0,\pi/2$, and the quartic factor has a fourth-order zero only at $q=0$. Near each zero, $C$ tends to $V$. After dividing the transverse displacement by $\varepsilon^{1/m}$, the admissible interval length is bounded by an integrable $O(V^{-1/m})$. Away from the zeros of the window factors, the fraction of uniform $t$ for which both cosines are below the required bound is $O(\varepsilon)$. Only $q=0$ contributes to the leading joint fraction, so reading both kernels halves the leading fraction missed by the quadratic window. If the quartic threshold is $\lambda\varepsilon^2$ with fixed $\lambda>0$, the two rescaled conditions at their common zero are $4y^2V\le1$ and $y^4V\le\lambda$. The joint fraction divided by $\sqrt\varepsilon$ tends to $(2/\pi)\mathbb E\min\{1/(2\sqrt V),(\lambda/V)^{1/4}\}$. The fractions count multiplicities. Translate each kernel's threshold back to measurement units with its own scale. At fixed absolute precision the normalized precision varies with $\gamma$.
+
 **Signed cutoff bias at the same response.** `MODEL` Keep the two centers and the half-width above. Retain the left and right labels and read the weighted contributions from $8=2^3$ and $9=3^2$. Convolve the tent with two even densities of the same width. The first vanishes linearly at the edges and is the displacement density for $n=2$ above. The second vanishes quadratically.
 
 `ARGUED` Each prime power lies on an affine slope. Both displacement densities have mean zero, so replacing the kernel preserves the response matrix and its inverse gain.

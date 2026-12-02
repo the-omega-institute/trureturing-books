@@ -33,6 +33,18 @@ $$
 
 取 $H=4096$，只计截断时，两套质量误差上界分别小于 $0.020900$ 和 $4.267\times10^{-9}$。
 
+**硬截高的跳量分辨率（手工推导，`ARGUED`）。** 固定频带也可以用来观察截高刚跨过一枚零点时发生了什么。沿用[三角窗与三次 B 样条窗](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，将两窗停在 $a=\log8$、$b=\log9$，半宽保持 $B=b-a$。两种核的完整读数均为带标签的质量对 $(\Lambda(8)/\sqrt8,\Lambda(9)/3)$，在最大范数下逆增益为一。固定窗的截断偏差分别为 $\Theta(H^{-1})$ 与 $\Theta(H^{-3})$。从显式公式减去光滑背景后，在正纵坐标 $\gamma$ 处的跳向量为 $-D_m m_\gamma\gamma^{-m}\sin^m(B\gamma/m)(\cos(a\gamma),\cos(b\gamma))$，其中 $m=2,4$、$D_m=2m^m/[p_m(0)B^{m-1}]$，$m_\gamma$ 为解析重数。两次读数各路的绝对误差至多为 $\eta$ 时，差值的最大范数误差至多为 $2\eta$。
+
+除去尺度 $D_m m_\gamma\gamma^{-m}$，两路跳量的最大模分别为 $J_2=\sin^2(2q)C$ 和 $J_4=\sin^4(q)C$，其中 $q=B\gamma/4$、$t=(a+b)\gamma/2$、$C=|\cos t\cos2q|+|\sin t\sin2q|$。在由 [@thm-ou-ch03-imported-rh] 给出的临界线上，$\log8,\log9$ 无有理关系。固定频率的兰道和使每个非恒定环面字符的零点平均趋于零，故按重数取长谱前缀时，$(q,t)$ 模 $\pi$ 渐近均匀。记均匀 $t$ 的 $V=|\cos t|$，置 $A_s=(2/\pi)\mathbb E[V^{-s}]$。先取谱前缀极限，再令共同归一阈值 $\varepsilon$ 下降，则未过阈值的比例满足
+
+$$
+P(J_2\le\varepsilon)\sim A_{1/2}\varepsilon^{1/2},\qquad
+P(J_4\le\varepsilon)\sim A_{1/4}\varepsilon^{1/4},\qquad
+P(\max(J_2,J_4)\le\varepsilon)\sim \tfrac12 A_{1/2}\varepsilon^{1/2}.
+$$
+
+二次窗在 $q=0,\pi/2$ 各有一个二阶零点，四次窗仅在 $q=0$ 有四阶零点，均按 $\pi$ 取模。每个零点附近 $C\to V$，把横向偏移除以 $\varepsilon^{1/m}$ 后，允许的区间长度受可积的 $O(V^{-1/m})$ 控制。离开窗函数的零点，若两路余弦都小于阈值，均匀 $t$ 的比例为 $O(\varepsilon)$。联合事件的首项只来自 $q=0$，因此双核把二次窗漏检比例的首项减半。若四次窗阈值改为 $\lambda\varepsilon^2$（$\lambda>0$ 固定），共同零点附近的两个缩放条件为 $4y^2V\le1$ 和 $y^4V\le\lambda$。联合比例除以 $\sqrt\varepsilon$ 的极限为 $(2/\pi)\mathbb E\min\{1/(2\sqrt V),(\lambda/V)^{1/4}\}$。这些比例按重数计，且两核各自的阈值都须用该核的尺度换回仪器单位。固定绝对精度下，不同高度的归一化精度随 $\gamma$ 改变。
+
 **同一响应下的有符号截断偏差。** `MODEL` 固定前面的两个窗心和半宽。保留左右标签，分别读取 $8=2^3$ 与 $9=3^2$ 的加权贡献。把三角形与跨度相同的两种偶密度卷积。一种密度按距边界的距离线性降到零，恰是上文 $n=2$ 的位移密度。另一种按该距离的平方降到零。
 
 `ARGUED` 两个素数幂各自落在一条仿射斜坡上。位移的均值为零，换核因而保留原响应矩阵及其逆增益。
