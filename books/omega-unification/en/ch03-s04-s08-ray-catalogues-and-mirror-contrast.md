@@ -1076,6 +1076,14 @@ Equal integrals give a permanently dark port. Given a known distinct pair $a,b$,
 
 A gain window $0<g<G$ contains this first corner only for $d_{ij}>12\log 2/(7G)$. This threshold applies to detecting the first corner in the window. The exact near-zero shape still carries information about the delay. A finite zero table gives an analytic finite cosine sum. The corner localization uses the full spectrum and exact curves, establishing identifiability for the specified observation protocol.
 
+<a id="mirror-arc-two-barrier-free-clock-blind-region"></a>
+
+**The [single-peak return experiment](#mirror-arc-return-clock-abel-location) recovers the entire profile. Can free clocks at two endpoints locate the rates between two equally high peaks?** `MODEL` Write $q=N^2$ along the radar coordinate. On a baseline $q=1$, place two disjoint smooth bumps with nondegenerate single peaks of equal height $M>1$. The slope facing the nearer endpoint has nonzero derivative at heights strictly between one and $M$. Leave a flat region between the bumps. Place a smaller compactly supported bump there, with peak below $M$, and translate it to a disjoint location within that flat region. Keep the endpoints and the two high peaks fixed. From either endpoint launch free clocks and record their destination, boundary travel time and onboard proper time.
+
+`ARGUED` For $1<E^2<M$ the first turning point lies on the nearer fixed peak. Neither leg of the return reaches the smaller bump. For $E^2>M$ the clock crosses the strip, and both travel times depend only on the distribution of $q$ under uniform radar length. Translating the smaller bump inside the flat region preserves this distribution. At $E^2=M$, the deficit $M-q(x)$ vanishes quadratically at the nondegenerate peak, giving a logarithmically divergent time to reach it. Thus both ends give identical records of the specified kind for every nonzero launch speed. Radar light times also agree, while a stationary clock at the original site of the smaller bump measures the change directly.
+
+Now make a [guided crossing with a speed change](#mirror-arc-static-lapse-clock-cell-reconstruction). Select an interval enclosing the smaller bump in only one of the two placements. Slow down there and use a single faster speed elsewhere. The profiles have equal full integrals $\int N\,dx$ but different integrals over the selected interval. The guided clock's final proper time therefore distinguishes the two placements. The added intervention specifies how the equivalence class for endpoint observations becomes smaller.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
