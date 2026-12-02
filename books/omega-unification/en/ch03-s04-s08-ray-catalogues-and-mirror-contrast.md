@@ -932,6 +932,24 @@ At $\phi=\pi/2$ the positive label, reached by two histories, goes completely da
 
 Nonresonance uses only the signed weights and a real $\gamma>0$. At $\gamma=0$ both imaginary parts vanish. On a prescribed compact window $0<a\le\gamma\le b<\infty$, the larger absolute imaginary part is a continuous positive function and has a positive window-dependent minimum. The fraction of actual zeros where both clocks approach the real axis can also be quantified. Fix $0<\epsilon<1/3$ and count $0<\gamma\le T$ with analytic multiplicity. For a nonzero integer pair $(r,s)$, unique factorization gives $\lambda=r\log2+s\log3\ne0$. Apply the [Landau formula in Appendix C.1](appendix-c.md) at $x=\exp|\lambda|$ and normalize using critical-line location. Each resulting phase sum is $O_\lambda(T)$. Division by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion yields equidistribution on the two-dimensional phase torus. A uniform phase satisfies $|\sin t|\le3\epsilon$ on a fraction $2\arcsin(3\epsilon)/\pi$ of its circle, with boundary of measure zero. The limiting fraction for which both absolute imaginary parts are at most $\epsilon$ is therefore $[2\arcsin(3\epsilon)/\pi]^2$. Every positive threshold in this range has positive limiting frequency. Hence there is an unbounded sequence of actual zero ordinates along which the larger absolute imaginary part tends to zero.
 
+<a id="mirror-arc-orthogonal-area-uniform-detour"></a>
+
+**Can a single fixed area reading identify the two-arc detour when its midpoint direction is unknown?** `MODEL` Use the [clock-matched orthogonal routes](#mirror-arc-orthogonal-octant-clock-matching). On the round three-sphere of radius $R$, choose orthogonal unit directions $p,q$. The direct route runs from $Rp$ to $Rq$. The detour passes through $Rm$, where $m$ is any unit vector in $\operatorname{span}(p,q)^\perp$. Each leg follows the short great-circle arc, with waits allowed. Choose a unit two-form $B$ and use the Euclidean inner product on bivectors to record
+
+$$
+I_B(\Gamma)=\frac12\int_\Gamma\langle B,x\wedge dx\rangle .
+$$
+
+For the unit area form of an oriented plane this measures the signed area integral of the projection onto that plane. Both open paths use the same origin and endpoints, so the difference of their readings is independent of the origin. Waiting and orientation-preserving reparameterization preserve the reading.
+
+`ARGUED` For orthogonal unit vectors $u,v$, set $x=R(u\cos\theta+v\sin\theta)$ and integrate from $0$ to $\pi/2$. This gives $\tfrac12\int x\wedge dx=(\pi R^2/4)u\wedge v$. Add the readings on the two detour legs and subtract from the direct reading to obtain
+
+$$
+\Delta_B(m)=\frac{\pi R^2}{4}\langle B,p\wedge q-(p-q)\wedge m\rangle .
+$$
+
+With $B=p\wedge q$ the gap is $\pi R^2/4$ for every $m$. This setting also maximizes the worst-case absolute gap. Write $a=\langle B,p\wedge q\rangle$ and represent the linear functional $m\mapsto\langle B,(p-q)\wedge m\rangle$ by $b\in\operatorname{span}(p,q)^\perp$. As $m$ ranges over its circle the functional covers $[-\|b\|,\|b\|]$. The normalized minimum absolute gap is $\max(0,|a|-\|b\|)\le1$, with equality only for $B=\pm p\wedge q$. Thus in the endpoint plane a single reading with absolute error at most $\epsilon$ always distinguishes the two routes for $\epsilon<\pi R^2/8$. At equality their error intervals first meet. Recording the projected path supplies an additional test for routes already matched by endpoints and clocks.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
