@@ -518,6 +518,27 @@ $$
 
 This design optimizes the specified moment-by-moment inversion. Its rational multiple of $\pi$ suffices for the requested bandwidth and has its first zero denominator at order $N+1$.
 
+<a id="ou-fiber-haar-clock-branches"></a>
+
+**When a clock and a Hopf direction admit two endpoint rotors, what sets the probabilities of the branches?** `MODEL` Fix a signed start $P$ and reference $i$. Draw $Q$ from uniform Haar measure on the unit three-sphere and keep acute endpoints $c=P\cdot Q>0$. Write $h=H_i(Q)$, $R^2=(1+H_i(P)\cdot h)/2$, and define $\theta$ by $c=R\cos\theta$ and $(Pi)\cdot Q=R\sin\theta$. The case $R=0$ has measure zero. Right multiplication by $e^{i\varphi}$ preserves $h$, so Haar invariance gives a uniform angle conditional on the fiber. The acute condition keeps half of every such fiber. The direction $h$ remains uniform on the base sphere, $R^2$ is uniform on $[0,1]$, and $\theta$ is independently uniform on $(-\pi/2,\pi/2)$. [Two lifts at one clock time](#ou-fiber-right-corner-two-lifts)
+
+`ARGUED` Given $h$ and $0<c<R$, the two signs of the fiber angle are equally likely in this preparation. Changing variables to the arc clock $T=-K_0\log c$ gives the conditional and marginal time densities
+
+$$
+f_{T\mid h}(t)=\frac{2c}{\pi K_0\sqrt{R^2-c^2}}
+\quad(t>-K_0\log R),\qquad
+f_T(t)=\frac{4c\sqrt{1-c^2}}{\pi K_0}
+\quad(t>0),\qquad c=e^{-t/K_0}.
+$$
+
+Each is zero off its stated support. The factor two in the conditional density counts the branches. Integrating over $R^2$ from $c^2$ to $1$ gives the marginal. To test the role of the preparation, multiply the acute Haar density by $1+\eta\sin\theta$, $|\eta|\le1$. The two density factors still sum to two, so the entire joint law of $(T,h)$ is preserved, while the positive-branch probability becomes
+
+$$
+\Pr_\eta(\theta>0\mid c,h)=\tfrac12\left(1+\eta\sqrt{1-c^2/R^2}\right).
+$$
+
+Recording the sign of $(Pi)\cdot Q$ on each endpoint gives population mean $2\eta/\pi$ and detects the bias. This calculation specifies a probability law for endpoint preparations. Assigning coherent amplitudes to complete paths additionally requires a path measure and an action phase.
+
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
 Two spinors can point in the same direction on the base sphere while retaining a free fiber phase. Now suppose their base curves are already distinct. How much can a camera see if it records only some coordinates? `MODEL` Fix the instrument's fiber axis, or undo the action of a known right trigram on that axis. Write the outer semicircle at Cayley radius $R$ on the base sphere as $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$, where $c=(1-R^2)/(1+R^2)$, $s=\sqrt{1-c^2}$ and $-\pi/2\le\phi\le\pi/2$. Compare it with the equatorial trajectory $p_0$ at the same progress. Frozen classical RH sets $c=0$ at actual nontrivial zeros. Complex points away from the line serve as calibration inputs.
