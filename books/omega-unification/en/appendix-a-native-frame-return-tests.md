@@ -434,6 +434,22 @@ $$
 $$
 For the actual unpaired frequencies normalized by $64$, the minimum differs from $(4L_H/\pi)(c_{11}-c_{13})$ by at most $2R_H$, since each frequency table has remainder at most $R_H$. The finite six-prime phase expansion above uses frozen classical RH and the sharp-cutoff Landau estimate to give $R_H=O(\log^2(3H)/N(H))=o(L_H)$. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration) Thus for large enough $H$ the actual frequencies also admit only the identity address relabeling. The prime order and offset scheme here are fixed.
 
+### Trial counts for distinguishing unpaired prime relabelings {#ou-native-prime-relabeling-trial-count}
+
+Each independent draw records one unpaired address. Use the known $P_H$ and its relabeling $P_H\circ F^{-1}$ as the two candidate distributions. Write $\lambda_H=2L_H/\pi$, $\Delta=c_{11}-c_{13}$, and define
+$$
+I_F=64^{-1}\sum_{\omega}\bigl(C(\omega)-C(F^{-1}\omega)\bigr)^2,
+\qquad \min_{F\ne I}I_F=2\Delta^2.
+$$
+Uniform Walsh orthogonality expresses $I_F$ as a sum of squared coefficient differences. Moving the real axis gives at least four unmatched coefficients of magnitude at least $\min_p c_p$. A sign reversal gives a difference of magnitude at least $2\min_p c_p$. Each remaining nontrivial permutation moves at least two coefficients, each by at least $\Delta$. The right-hand swap of $11,13$ attains the lower bound. A common permutation reduces any two different relabelings to this relative comparison.
+
+The six-prime correction gives $64P_H=1-\lambda_H C+o(\lambda_H)$ uniformly on the finite address set. The single-draw log likelihood ratio is the logarithm of the ratio of the two candidate probabilities. Taylor expansion gives means $\pm\lambda_H^2 I_F/2+o(\lambda_H^2)$ under the two respective candidates and variance $\lambda_H^2 I_F+o(\lambda_H^2)$. The linear term in the mean cancels because each law sums to one, and the quadratic term uses the squared difference around the uniform probability $1/64$. Each increment is $O(\lambda_H)$, so when $n\lambda_H^2\to a>0$, the independent sum converges under the two candidates to normals with means $\pm aI_F/2$ and variance $aI_F$. The likelihood-ratio test at threshold zero has limiting success $\Phi(\sqrt{aI_F}/2)$ under both, where $\Phi$ is the standard normal distribution function. The optimal equal-prior average success gives the same limiting upper bound. Thus the minimum number of trials for success at least $75\%$ under each candidate in the hardest binary comparison satisfies
+$$
+n_{0.75}\lambda_H^2\ \longrightarrow\ \frac{2(\Phi^{-1}(3/4))^2}{(c_{11}-c_{13})^2}.
+$$
+
+To identify a label from the whole finite family, let $\mathcal G$ be the set of its address permutations. The affinity $\sum_\omega\sqrt{p_\omega q_\omega}$ for two candidate laws equals $1-\lambda_H^2 I_F/8+o(\lambda_H^2)$. Apply Markov's inequality to the square root of each competing likelihood ratio under the true law and sum over competitors. For sufficiently large $H$, the error of maximum likelihood is at most $(|\mathcal G|-1)\exp(-n\lambda_H^2\Delta^2/8)$. At fixed confidence, identifying the whole family therefore also takes order $\lambda_H^{-2}$ trials. The frozen classical RH and the sharp-cutoff Landau estimate give the uniform remainder used here. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)

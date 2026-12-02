@@ -434,6 +434,22 @@ $$
 $$
 对按 $64$ 归一化的实际未配对频率，最小间隔与 $(4L_H/\pi)(c_{11}-c_{13})$ 的差至多为 $2R_H$，因为两张表的余项各至多为 $R_H$。上文的有限六素数相位展开使用冻结的经典 RH 和尖截断 Landau 估计，得到 $R_H=O(\log^2(3H)/N(H))=o(L_H)$。[六素数频率的一阶校正](#ou-native-prime-frequency-calibration)因此充分大的 $H$ 下，实际频率也只允许恒等地址重标记。这里固定了原来的素数顺序和偏移方案。
 
+### 未配对素数重标记的辨别试验数 {#ou-native-prime-relabeling-trial-count}
+
+每次独立抽样只记录一个未配对地址。用已知的 $P_H$ 及其重标记后的 $P_H\circ F^{-1}$ 作为两种候选分布。记 $\lambda_H=2L_H/\pi$、$\Delta=c_{11}-c_{13}$，并定义
+$$
+I_F=64^{-1}\sum_{\omega}\bigl(C(\omega)-C(F^{-1}\omega)\bigr)^2,
+\qquad \min_{F\ne I}I_F=2\Delta^2.
+$$
+均匀 Walsh 正交性把 $I_F$ 化为系数差的平方和。移动实轴至少留下四个绝对值不小于 $\min_p c_p$ 的不匹配系数，改号至少留下一个绝对值不小于 $2\min_p c_p$ 的系数。其余非平凡置换至少移动两项，每项的绝对差至少为 $\Delta$。交换右侧的 $11,13$ 达到下界。任意两种不同重标记都可通过共同置换化为这一相对比较。
+
+由六素数的一阶校正，$64P_H=1-\lambda_H C+o(\lambda_H)$，余项在有限地址集上一致。单次抽样的对数似然比是两个候选概率之比的对数。泰勒展开给出在两种候选下的均值 $\pm\lambda_H^2 I_F/2+o(\lambda_H^2)$，方差 $\lambda_H^2 I_F+o(\lambda_H^2)$。均值的线性项因两种概率各自和为一而抵消，二次项来自均匀概率 $1/64$ 附近的同一平方差。每次对数似然比为 $O(\lambda_H)$，故当 $n\lambda_H^2\to a>0$ 时，独立和在两种候选下分别趋于均值 $\pm aI_F/2$、方差 $aI_F$ 的正态分布。零阈值似然比检验的两侧成功率都趋于 $\Phi(\sqrt{aI_F}/2)$，其中 $\Phi$ 是标准正态分布函数。等先验的最优平均成功率给出相同的极限上界。因此若要在两种候选下均至少有 $75\%$ 的成功率，最难的二元对照所需的最少次数满足
+$$
+n_{0.75}\lambda_H^2\ \longrightarrow\ \frac{2(\Phi^{-1}(3/4))^2}{(c_{11}-c_{13})^2}.
+$$
+
+若要从整个有限重标记族中识别标签，记其地址置换集合为 $\mathcal G$。两种分布 $p,q$ 的根积和 $\sum_\omega\sqrt{p_\omega q_\omega}$ 等于 $1-\lambda_H^2 I_F/8+o(\lambda_H^2)$。在真实分布下对竞争似然比的平方根应用 Markov 不等式，再对竞争者求和，可将最大似然规则的错误率界为 $(|\mathcal G|-1)\exp(-n\lambda_H^2\Delta^2/8)$，对充分大的 $H$ 成立。这样在固定置信度下，全族识别也只需与 $\lambda_H^{-2}$ 同阶的试验。冻结的经典 RH 与尖截断 Landau 估计给出所用的统一余项。[六素数频率的一阶校正](#ou-native-prime-frequency-calibration)
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
