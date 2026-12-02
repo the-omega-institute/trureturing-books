@@ -774,6 +774,21 @@ Hence the largest possible gap is at most $5/96$. Prepare a purification of $P_m
 
 For rational replay, the distinct eigenvalues of $\Delta$ are $S=\{-1/24,-1/420,0,1/120,1/30,1/12\}$. For each $a\in S$, apply $\prod_{b\in S\setminus\{a\}}(\Delta-bI)/(a-b)$ to the identity. Summing these projectors with weights $\max(a,0)$ yields $\Delta_+$ and its displayed partial trace. For the compressed matrix the two remaining eigenvalues are $-5/144$ and $0$, with multiplicities $6$ and $44$. The same interpolation computes each multiplicity by a trace. [Exact Choi matrix construction](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py)
 
+<a id="mirror-three-axis-two-stages"></a>
+
+**With one opportunity to act between calls, should the parallel pair go first or last?** `MODEL` In the [three-axis experiment](#mirror-three-axis-adaptive-success), allot the three ordinary gate calls to two time stages. Gates in the same stage take separate inputs prepared before either output is available. Across the two stages, the experimenter can store quantum information and apply an arbitrary instrument. The shared random frame and the independent rotation senses have the same distributions in both schedules.
+
+`CERT` Outward rounding of rational certificates gives the following single-trial success intervals for equal priors.
+
+| Gates in the first stage | Gates in the second stage | Optimal success probability |
+| --- | --- | --- |
+| 2 | 1 | $[0.5365818493,\ 0.5365819181]$ |
+| 1 | 2 | $[0.5336671926,\ 0.5336672511]$ |
+
+The two-first schedule wins by more than $0.00291459$. It attains the general [three-stage upper bound](#mirror-three-axis-adaptive-success) to within $8\times10^{-8}$. The enclosures leave exact equality of the two-first and unrestricted three-stage optima open.
+
+`ARGUED` Group the qubits in each stage into one input register and one output register. Their dimensions $(d_1,d_2)$ are $(4,2)$ or $(2,4)$ in temporal order. In the order $Y_2X_2Y_1X_1$, the decision effects and auxiliary operators satisfy $E+F=I_{Y_2}\otimes S$, $\operatorname{Tr}_{X_2}S=I_{Y_1}\otimes R$, $\operatorname{Tr}R=1$. An upper witness takes $U\succeq0,\ U\succeq\Delta$, $\operatorname{Tr}_{Y_2}U\preceq I_{X_2}\otimes V$, and $\operatorname{Tr}_{Y_1}V\preceq uI_{X_1}$. Only the register grouping changes. From the book repository run `python3 books/omega-unification/replay/three-axis-two-stage-certificate.py` to verify both feasible tests and both upper bounds by integer elimination. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-certificate.py) · [Integer witnesses](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-witness.json)
+
 <a id="mirror-serial-bell-prime-aliases"></a>
 
 **Can overlapping prime powers erase or reverse the slope of the serial Bell contrast?** `MODEL` Compare the acute and native triples using the same serial three-rotation endpoint measurement. Draw one signed Poisson zero ordinate $\gamma$ per trial and use angle $s\gamma$ in all three rotations, with independent fair rotation senses. At $z=\cos^2(s\gamma/2)$ the difference of the two Gram determinants is $4/27$. The acute-minus-native Bell return difference is therefore $\Delta(s)=(4/27)\mathbb E\sin^6(s\gamma/2)$. The sixth-power identity yields
