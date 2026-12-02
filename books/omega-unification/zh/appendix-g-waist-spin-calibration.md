@@ -419,6 +419,19 @@ $$
 
 若仪器的材料强度固定，仍能用两个原生对角指令改变每条边的有效增益。取 $a=(1+i+j+k)/2$、$b=(1+i-j+k)/2$，先施 $(b,b)$ 再施 $(a,a)$，因 $ab=i$ 得绕轴半转。将这根轴安装在实际截面法线上。若 $P$ 是一边的度量输运，$R$ 是绕平行腿切向的材料转动，通常通过的输运为 $U=PR$。两端按平行法线安装半转 $S_b=PS_aP^{-1}$，则 $F=S_bUS_a^{-1}=PR^{-1}$，而折返 $UF^{-1}U=PR^3$。带符号自旋读出在源端须用逆提升。取六圈正绕单位增益、三圈正绕负单位增益、一圈反绕三倍增益。三个带符号矩为 $(8,0,0)$，主角除以 $8A$ 即趋于同一截面曲率。每圈三边共用同一有符号奇增益时，此法以十圈、每边十二次通过同时达到两项下界。奇数平方模八为一，消去平方矩便使非零净绕数至少为八，两种绕向又都须出现。若各增益的绝对值都为一，平方矩就等于净绕数，故至少有一圈每边要多通过两次。端点半转的时间另计。[固定材料的推导与有理四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344452130)
 
+### 秩一修正造成多大的谱缺口？ {#ou-waist-affine-spectral-deficit}
+
+`ARGUED` 记 $H=G_0+vv^\top$，$\kappa_n=\lambda_{\max}(K_n)$，并沿用 $\Lambda=\lambda_{\max}(H)$、$\beta=\|v\|^2$。若 $H$ 的最高特征空间中有单位向量 $y\perp v$，则 $y^{\otimes n}$ 恰好达到上界 $\kappa_n=\Lambda^n$。否则最高特征值简单。取其单位向量 $y$，令 $a=|\langle v,y\rangle|^2>0$，则 $\kappa_n<\Lambda^n$，因为 $y^{\otimes n}$ 是 $H^{\otimes n}$ 唯一的最高特征方向，而修正项在这个方向上为正。
+
+在对称张量空间中，写 $e=y^{\otimes n}$、$u=v^{\otimes n}$，记 $w$ 为 $u$ 在 $e^\perp$ 上的投影，$B$ 为 $H^{\otimes n}$ 在 $e^\perp$ 上的限制。至少有两个参数时，记 $H$ 的次大特征值为 $\Lambda_2$。上一节的下界给出 $d_n=\Lambda^{n-1}(\Lambda-\Lambda_2)-\beta^n>0$ 时，$\kappa_n$ 严格超过 $\lambda_{\max}(B)=\Lambda^{n-1}\Lambda_2$。在此区间，秩一特征值方程 $1=\langle u,(H^{\otimes n}-\kappa_n I)^{-1}u\rangle$ 可沿 $e$ 与 $e^\perp$ 分解，得到
+
+$$
+\Lambda^n-\kappa_n
+=\frac{a^n}{1+\langle w,(\kappa_n I-B)^{-1}w\rangle}.
+$$
+
+因 $\|w\|^2=\beta^n-a^n$，右侧介于 $a^n/[1+(\beta^n-a^n)/d_n]$ 与 $a^n$ 之间。由 $\beta<\Lambda$，条件 $d_n>0$ 对充分大的 $n$ 成立，且两界除以 $a^n$ 后都趋于一。因此缺口渐近于 $a^n$，相对缺口渐近于 $(a/\Lambda)^n$。在单参数情形，补空间为空，缺口恒为 $a^n$。[秩一谱缺口推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351563736)
+
 ## 从原生门读数恢复相对旋转
 
 固定门地址 $g$。在每条路线上，把该路的输入送入两种操作次序，测量两个输出之间的平方弦距。两路的输入分别为 $x$ 与 $sx$，带符号的配对差为 $D=C_g(sx)-C_g(x)$。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
