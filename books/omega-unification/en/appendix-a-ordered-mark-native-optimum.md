@@ -571,6 +571,8 @@ Frozen classical RH continues to supply the separate arithmetic calibration of t
 
 ### TFT ternary parity with identical two-slot marginals {#ou-ordered-tft-parity}
 
+For arbitrary known axes and angles, see [rotation axes and parity retention](appendix-g-tft-rotation-parity.md#ou-tft-rotation-parity) for the readout gain, exact parity-retention criterion, and adaptive finite risk at quarter turns.
+
 `MODEL / ARGUED` Any two of three original slots can carry no parity information, while one directed $j$-axis measurement of the fixed forward product $XY^{-1}Z$ recovers the product of all three signs exactly. Three conclusions connect this readout to arithmetic: six fixed bilateral divisibility rules realize it exactly; all eight inputs have the same radial norm log; and under a specified randomized prime-phase preparation, the optimal finite risk of complete calls equals that of a biased-sign experiment, with $\Theta(\log^2 T)$ calls at fixed error. We use the spherical probe and exact arithmetic models, comparing all coordinates in one registered oriented frame.
 
 **Source slots and directed readout.** Fix a latent parity $t\in\{\pm1\}$, draw independent fair masks $\epsilon_1,\epsilon_2$, and set $\epsilon_3=t\epsilon_1\epsilon_2$. The three original labelled slots are

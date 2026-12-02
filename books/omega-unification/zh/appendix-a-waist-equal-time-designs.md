@@ -183,6 +183,19 @@ c_{2m}(u)=\frac{g(u)^2}{6\pi}
 $$
 第一次用 $\sin(2t)=2\sin t\cos t$，第二次用 $(\sin^3t)'=3\sin^2t\cos t$。所以 $g\ne0$ 时 $c_{2m}$ 与 $C$ 同号，且恰在 $g=0$ 时为零。若存在常数 $k>0$，使每个 $u\in[-a,b(a)]$ 和每个 $x\in[A(u)-|g(u)|,A(u)+|g(u)|]$ 都满足 $|F''(x)|\ge k$，则 $|c_{2m}(u)|\ge k g(u)^2/8$。
 
+该系数还能校准局部的振幅平方。固定 $u$，在这一步令 $A$ 固定，记前面的实系数为 $C_2(g)$。把 $g$ 换成 $-g$ 保持 $C_2$，故只取 $g\ge0$。设覆盖所比较振幅的完整角向值域上 $k\le|F''|\le K$。对 $0\le g_1\le g_2$，有
+$$
+\frac{k}{8}(g_2^2-g_1^2)
+\le\operatorname{sgn}(C)[C_2(g_2)-C_2(g_1)]
+\le\frac{K}{8}(g_2^2-g_1^2).
+$$
+写 $B(g,z)=[F(A+gz)+F(A-gz)]/2$。在 $0\le z\le1$ 上，$\partial_z\partial_g B$ 为
+$$
+\frac{F'(A+gz)-F'(A-gz)}2+
+\frac{gz}{2}\,[F''(A+gz)+F''(A-gz)] .
+$$
+乘以 $\operatorname{sgn}(C)$ 后，和式介于 $2kgz$ 与 $2Kgz$。取均匀角 $t$ 与 $V=\cos^2 t$，系数可写成 $\mathbb E[B(g,\sqrt V)(2V-1)]$。$B(g,\sqrt V)$ 关于 $g$ 的导数乘以 $\operatorname{sgn}(C)$ 后，作为 $V$ 的函数，其割线斜率介于 $kg$ 与 $Kg$。由两个独立副本相减可知，$V$ 的任一递增函数与 $2V-1$ 的协方差非负。分别减去两条线性界，并用 $\mathbb E[V(2V-1)]=1/4$，便知 $C_2'(g)$ 乘以 $\operatorname{sgn}(C)$ 后介于 $kg/4$ 与 $Kg/4$。积分即得所列估计。若 $A$ 已知，可从二倍频率的幅值稳定换算出 $g^2$。两个符号的 $g$ 给出相同的二倍读数。
+
 在大圆上转动原路线对，并取速度 $w$ 下到达差的第 $2m$ 个傅里叶系数。分岔部分的方位 $I\pm d_a(u)$ 给出公共相位因子 $2i e^{2imI}$，乘以下式
 $$
 \int_{-a}^{b(a)}\rho_a(u)\sin(2m d_a(u))c_{2m}(u)\,du.
