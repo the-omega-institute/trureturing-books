@@ -1030,6 +1030,12 @@ $$
 
 若两站的钟差读数各有至多 $\epsilon$ 的绝对误差，差分估计的中点误差至多 $Kh/4+2\epsilon/h$。当 $K,\epsilon>0$ 且观测范围允许时，取 $h=\sqrt{8\epsilon/K}$ 使这个上界降至 $\sqrt{2K\epsilon}$。正向求平均会把逐点输入的最大误差控制在原界内。反求速率时，两站读数的误差相减再除以 $h$，间距越小，这一项越大。
 
+<a id="mirror-arc-clock-schedule-hexagram-parity"></a>
+
+**各站的两只钟都给出[相同读数](#mirror-clock-stations-invisible-speed-orders)时，如何记录速率的先后？** `MODEL` 给每个慢半段、快半段各配一枚在该半段执行一次的双侧门。取卦旋子 $a=(1+i+j+k)/2$ 与 $b=(1+i+j-k)/2$，把慢段、快段分别耦合到 $p\mapsto apa^{-1}$ 和 $p\mapsto bpb^{-1}$。它们都使用同一旋子作左、右卦标号。速率触发门是对实验装置的额外规定。[《量子几何》§38.18 的六十四卦门](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`ARGUED` 乘法给出 $ab=j$ 与 $ba=i$。先慢后快的指针变换是 $i$ 的共轭作用，先快后慢则是 $j$ 的共轭作用。出发前把有向指针置于 $i$，前者使它仍朝 $i$，后者使它转向 $-i$；只记录无向轴时读数相同。连续 $N\ge1$ 段中，设后种次序出现了 $r$ 次，最终指针为 $(-1)^r i$。绕 $i,j$ 的半圈共轭作用可交换且各自平方为恒等，所以给定 $N$，整项终端变换也只依赖 $r$ 的奇偶。末端两种读数各对应 $2^{N-1}$ 条行程。在每一段末记录有向指针，再与上一段末的符号相较，就能读出该段的快慢次序。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
