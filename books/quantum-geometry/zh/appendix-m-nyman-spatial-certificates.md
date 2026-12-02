@@ -457,7 +457,7 @@ $$
 区间最大值在由 $n=(1,3,-3)$ 暴露的顶点达到。两个预算使用完全相同的 $\widehat q^{\mathrm{Lap}}$ 和 Gram 逆矩阵。共享核迹本身约为 $0.29061547$，四舍五入到八位小数。单段积分的迹超过 $2/5$，而分配 $t_i=1/4$ 所得值也大于 $\mathcal E_4^{\mathrm{Lap}}$：改进依赖保留分段内的相关性并选择分配量。这些数值都不是真实锚误差。
 
 
-**四次余数核的最坏能量可精确求出（手工推导）。** 在首个 Gram 截断处，可以精确求出整个共享误差集合的最坏能量。取 $J=1$，保留上面的多项式 $D$，写成
+**四次余数核的最坏能量可精确求出（手工推导）。** 先求首个 Gram 截断处的精确最坏能量，再在下文推广到所有截断点。取 $J=1$，保留上面的多项式 $D$，写成
 
 $$
 \begin{aligned}
@@ -503,7 +503,7 @@ e^{\top}\mathsf J_4e
 \end{aligned}
 $$
 
-取 $\xi\equiv1$ 或 $\xi\equiv-1$ 即达到此界。这求出了共享误差集合上的最大值，而不仅是矩阵上界；真实核误差只是该集合中的一个成员。对每组固定的 $N,L$，五个矩与 $\mathcal K_D$ 都是有理数。此处系数正性的计算用到了实际的 $M=4$ 逆矩阵；半正定本身并不蕴含逐项为正。
+取 $\xi\equiv1$ 或 $\xi\equiv-1$ 即达到此界。这求出了共享误差集合上的最大值，而不仅是矩阵上界；真实核误差只是该集合中的一个成员。对每组固定的 $N,L$，五个矩与 $\mathcal K_D$ 都是有理数。这一步计算用到了实际的 $M=4$ 逆矩阵；半正定本身并不蕴含逐项为正。
 
 对前述 $N=L=0$ 例，精确积分给出
 
@@ -519,6 +519,55 @@ b_D&=\left(\frac{1670604911}{11174042880},
 $$
 
 这里 $\mathcal H_4$ 采用上表的四个区间及分配量。共享集合的精确最大值约为 $0.25165707$，保留小数点后八位。这在完全相同的锚点中点下改进了证书，并未求出真实锚点误差。
+
+**每个 Gram 截断处都由同一常符号达到最坏能量（手工推导）。** 半正定序控制能量，却不保留单个非对角条目的大小关系。为推广精确等式，令 $C_M=U^{\top}\mathsf J_MU$，指标为 $0\le i,j\le4$。对整数 $4\le s\le M\le t$，定义
+
+$$
+\begin{aligned}
+p_i(s,t)&=(C_s)_{ii}-(C_t)_{ii},&
+\ell(s,t)&=\min_{i,j}\left\{(C_t)_{ij}
+                          -\frac{p_i(s,t)+p_j(s,t)}2\right\},\\
+(C_M)_{ij}&\ge\ell(s,t).
+\end{aligned}
+$$
+
+事实上，$0\preceq C_M-C_t\preceq C_s-C_t$。对半正定矩阵 $E$，有 $|E_{ij}|\le\sqrt{E_{ii}E_{jj}}\le(E_{ii}+E_{jj})/2$。此处其对角条目至多为 $p_i(s,t)$，因而得到所述下界，无须假设逐项单调。
+
+再用一个有限矩阵覆盖全部更大的截断点。M.6.3 的 Gram 尾界给出 $0\preceq A-A_T\preceq(B/T)I$，其中 $B=181/144$。令
+
+$$
+\begin{aligned}
+L_T&=(A_T+(B/T)I)^{-1},&
+p_i^{\mathrm{tail}}&=\bigl[U^{\top}(\mathsf J_T-L_T)U\bigr]_{ii},\\
+\ell_T^{\mathrm{tail}}
+ &=\min_{i,j}\left\{(C_T)_{ij}
+                    -\frac{p_i^{\mathrm{tail}}+p_j^{\mathrm{tail}}}2\right\}.
+\end{aligned}
+$$
+
+对 $M\ge T$，有 $L_T\preceq\mathsf J_M\preceq\mathsf J_T$。对 $U^{\top}(\mathsf J_T-\mathsf J_M)U$ 应用同一条目界，即得 $(C_M)_{ij}\ge\ell_T^{\mathrm{tail}}$。下表所需的矩阵均为有理矩阵：先形成 $A_m=\sum_{1\le j<m}v_jv_j^{\top}/[j(j+1)]$，求其三阶逆矩阵，再计算上述最小值。末列给出有理数下界，并非小数估计。
+
+| 覆盖的截断点 | 所计算的量 | 下界 |
+| --- | --- | --- |
+| $M=4$ | $\min_{i,j}(C_4)_{ij}$ | $666/1000$ |
+| $M=5$ | $\min_{i,j}(C_5)_{ij}$ | $660/1000$ |
+| $M=6$ | $\min_{i,j}(C_6)_{ij}$ | $596/1000$ |
+| $M=7$ | $\min_{i,j}(C_7)_{ij}$ | $756/1000$ |
+| $8\le M\le12$ | $\ell(8,12)$ | $187/1000$ |
+| $12\le M\le24$ | $\ell(12,24)$ | $202/1000$ |
+| $24\le M\le48$ | $\ell(24,48)$ | $381/1000$ |
+| $48\le M\le96$ | $\ell(48,96)$ | $468/1000$ |
+| $96\le M\le192$ | $\ell(96,192)$ | $510/1000$ |
+| $M\ge192$ | $\ell_{192}^{\mathrm{tail}}$ | $116/1000$ |
+
+因此，对每个整数 $M\ge4$，$C_M$ 的每个条目都大于 $1/10$。重复上述非负矩论证，对每个固定的非负多项式宽度 $D$ 得到
+
+$$
+\mathcal K_{D,M}:=\max_{e\in\mathcal C_D}e^{\top}\mathsf J_Me
+                =b_D^{\top}\mathsf J_Mb_D\qquad(M\ge4).
+$$
+
+两种常符号仍达到最大值，包括退化情形 $D=0$。准备好 $b_D$ 后，每次 Gram 更新只需求一个有理二次型。对上面相同的 $N=L=0$ 中点，精确有理代入给出 $19/100<\mathcal K_{D,192}<1/5<1/4<\mathcal K_{D,4}$；新值约为 $0.19517067$，四舍五入至小数点后八位。这个下降针对已认证的共享误差集合，并非未知的真实误差。
 
 **少一个法平面，只需三十一次能量比较。** 在旧排列中删去 $d_1^\perp$。其余平面在该平面上的截线只有七条不同直线：法向量的后二坐标分别沿 $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$。七条中心直线分出 $14$ 个区域；逐平面添加时的新区域数等于限制排列的区域数，故删去后剩 $76-14=62$ 个区域，成 $31$ 对相反区域。也可直接计数：新排列有 $18$ 条交轴，其中 $9,6,3$ 条分别属于 $2,3,4$ 个平面，故区域数为 $2+2[9+2\cdot6+3\cdot3]=62$。用下节同一法向量构造、只保留 $d_2,\ldots,d_{11}$，即得到至多 $31$ 个能量值；系数为零时仍然适用。旧的 $38$ 项表也仍有效，只会保留额外候选。
 
@@ -721,20 +770,20 @@ $$
 其中 $\mathcal E_\infty^{\mathrm{shared}}$ 表示上一行的最小值。两项能量界控制同一个真实锚误差，因此能量分拆与有限停止论证可直接将 $\mathcal E_M^{\mathrm{sp}}$ 换为 $\mathcal E_M^{\mathrm{shared}}$；在 Gram 截断公式中使用 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$ 即可。极限值是已证上界，未必等于真实能量或共享误差集合上的精确最大值。最小值不超过 $\mathcal E_M^{\mathrm{Lap}}$，故原有精度保证仍然成立。改动 $N,L$ 会改变中点，须重算 $\mathcal F_M$；改动分割或分配量后，也须先固定新数据才能使用单调性。
 
 
-对同一固定的 $D$，逆序性给出 $\mathsf J_M\preceq\mathsf J_4$，故 $\mathcal K_D$ 也是所有 $M\ge4$ 的有效锚点能量上界。定义
+对同一固定的 $D$，精确最大值 $\mathcal K_{D,M}$ 不超过前面的任一预算：区间包络包含 $\mathcal C_D$，面板矩阵界也适用于 $\mathcal C_D$ 的每个成员。将固定的首截断上界替换为当前最大值，定义
 
 $$
 \begin{aligned}
 \mathcal E_M^{\mathrm{pos}}
- &:=\min\{\mathcal E_M^{\mathrm{shared}},\mathcal K_D\},&
+ &:=\mathcal K_{D,M},&
 \mathcal S_M^{\mathrm{pos}}
  &:=\mathcal E_M^{\mathrm{pos}}+\vartheta_M\mathcal F_M,\\
 \mathcal S_M^{\mathrm{pos}}
- &\downarrow\min\{\mathcal E_\infty^{\mathrm{shared}},\mathcal K_D\}.
+ &\downarrow b_D^{\top}A^{-1}b_D.
 \end{aligned}
 $$
 
-固定锚点时，$\mathcal K_D$ 与 $M$ 无关，因此取此最小值保留单调性。沿用上面的有限停止式，改取 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$ 即可。精确最大值等式针对 $\mathsf J_4$；在更大的 Gram 截断处，此处用的是逆序上界。当 $N,L\to\infty$ 时，$\int_0^1D\,dx\to0$，于是五个非负矩与 $\mathcal K_D$ 均趋零，任意正容差最终都有正锚点余量。精度改变后仍须重新计算中点与 $\mathcal F_M$，再固定数据使用停止式。
+固定锚点时，逆序性使 $\mathcal K_{D,M}$ 单调不增，$A_M\to A$ 给出所述极限。沿用上面的有限停止式，改取 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$ 即可。极限锚点项是 $\mathcal C_D$ 在 $A^{-1}$ 能量下的精确最大值，未必等于真实误差。当 $N,L\to\infty$ 时，$\int_0^1D\,dx\to0$，于是五个非负矩与 $\mathcal K_D$ 均趋零，任意正容差最终都有正锚点余量。精度改变后仍须重新计算中点与 $\mathcal F_M$，再固定数据使用停止式。
 
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="同一 Gram 矩阵下的尾部包络（手工推导）"}

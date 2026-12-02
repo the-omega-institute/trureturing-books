@@ -457,7 +457,7 @@ $$
 The interval maximum is attained at the vertex exposed by $n=(1,3,-3)$. Both budgets use exactly the same $\widehat q^{\mathrm{Lap}}$ and Gram inverse. The shared-kernel trace itself is approximately $0.29061547$, rounded to eight decimal places. The single-panel trace exceeds $2/5$, and allocating $t_i=1/4$ also gives a larger value than $\mathcal E_4^{\mathrm{Lap}}$: the improvement depends on preserving the local correlations and choosing the allocations. None of these values is the actual anchor error.
 
 
-**The quartic residue kernel has an exact worst energy (manual derivation).** The complete shared-error set has an exact worst energy at the first Gram cutoff. For $J=1$, retain the polynomial $D$ above and write
+**The quartic residue kernel has an exact worst energy (manual derivation).** Begin with the exact worst energy at the first Gram cutoff, then extend it to every cutoff below. For $J=1$, retain the polynomial $D$ above and write
 
 $$
 \begin{aligned}
@@ -503,7 +503,7 @@ e^{\top}\mathsf J_4e
 \end{aligned}
 $$
 
-The choices $\xi\equiv1$ and $\xi\equiv-1$ attain the bound. This proves the maximum over the shared-error set, rather than only a matrix majorant; the true kernel error is one particular member of that set. All five moments and $\mathcal K_D$ are rational for every fixed $N,L$. The actual $M=4$ inverse is essential to this positive coefficient calculation; positive semidefiniteness alone does not imply entrywise positivity.
+The choices $\xi\equiv1$ and $\xi\equiv-1$ attain the bound. This proves the maximum over the shared-error set, rather than only a matrix majorant; the true kernel error is one particular member of that set. All five moments and $\mathcal K_D$ are rational for every fixed $N,L$. This first calculation uses the actual $M=4$ inverse; positive semidefiniteness alone does not imply entrywise positivity.
 
 For the preceding $N=L=0$ example, exact integration gives
 
@@ -519,6 +519,55 @@ b_D&=\left(\frac{1670604911}{11174042880},
 $$
 
 Here $\mathcal H_4$ uses the four panels and allocations displayed above. The exact shared-set maximum is approximately $0.25165707$, rounded to eight decimal places. This improves the certificate with precisely the same anchor midpoint; it does not evaluate the actual anchor error.
+
+**The same constant signs maximize energy at every Gram cutoff (manual derivation).** Positive semidefinite order controls energies but does not preserve individual off-diagonal entries. To extend the exact identity, put $C_M=U^{\top}\mathsf J_MU$, with indices $0\le i,j\le4$. For integers $4\le s\le M\le t$, define
+
+$$
+\begin{aligned}
+p_i(s,t)&=(C_s)_{ii}-(C_t)_{ii},&
+\ell(s,t)&=\min_{i,j}\left\{(C_t)_{ij}
+                          -\frac{p_i(s,t)+p_j(s,t)}2\right\},\\
+(C_M)_{ij}&\ge\ell(s,t).
+\end{aligned}
+$$
+
+Indeed, $0\preceq C_M-C_t\preceq C_s-C_t$. For a positive semidefinite matrix $E$, $|E_{ij}|\le\sqrt{E_{ii}E_{jj}}\le(E_{ii}+E_{jj})/2$. Its diagonal entries here are at most $p_i(s,t)$, giving the stated lower bound without assuming entrywise monotonicity.
+
+One more finite matrix covers every larger cutoff. The Gram tail bound in M.6.3 gives $0\preceq A-A_T\preceq(B/T)I$, where $B=181/144$. Set
+
+$$
+\begin{aligned}
+L_T&=(A_T+(B/T)I)^{-1},&
+p_i^{\mathrm{tail}}&=\bigl[U^{\top}(\mathsf J_T-L_T)U\bigr]_{ii},\\
+\ell_T^{\mathrm{tail}}
+ &=\min_{i,j}\left\{(C_T)_{ij}
+                    -\frac{p_i^{\mathrm{tail}}+p_j^{\mathrm{tail}}}2\right\}.
+\end{aligned}
+$$
+
+For $M\ge T$, $L_T\preceq\mathsf J_M\preceq\mathsf J_T$. Apply the same entry bound to $U^{\top}(\mathsf J_T-\mathsf J_M)U$ to obtain $(C_M)_{ij}\ge\ell_T^{\mathrm{tail}}$. All matrices in the following table are rational: form $A_m=\sum_{1\le j<m}v_jv_j^{\top}/[j(j+1)]$, invert its three-by-three matrix, and evaluate the displayed minima. The last column gives rational lower bounds, not decimal estimates.
+
+| Cutoffs covered | Quantity evaluated | Lower bound |
+| --- | --- | --- |
+| $M=4$ | $\min_{i,j}(C_4)_{ij}$ | $666/1000$ |
+| $M=5$ | $\min_{i,j}(C_5)_{ij}$ | $660/1000$ |
+| $M=6$ | $\min_{i,j}(C_6)_{ij}$ | $596/1000$ |
+| $M=7$ | $\min_{i,j}(C_7)_{ij}$ | $756/1000$ |
+| $8\le M\le12$ | $\ell(8,12)$ | $187/1000$ |
+| $12\le M\le24$ | $\ell(12,24)$ | $202/1000$ |
+| $24\le M\le48$ | $\ell(24,48)$ | $381/1000$ |
+| $48\le M\le96$ | $\ell(48,96)$ | $468/1000$ |
+| $96\le M\le192$ | $\ell(96,192)$ | $510/1000$ |
+| $M\ge192$ | $\ell_{192}^{\mathrm{tail}}$ | $116/1000$ |
+
+Thus every entry of $C_M$ exceeds $1/10$ for every integer $M\ge4$. Repeating the nonnegative-moment argument gives, for every fixed nonnegative polynomial width $D$,
+
+$$
+\mathcal K_{D,M}:=\max_{e\in\mathcal C_D}e^{\top}\mathsf J_Me
+                =b_D^{\top}\mathsf J_Mb_D\qquad(M\ge4).
+$$
+
+The two constant signs still attain the maximum, including the degenerate case $D=0$. Once $b_D$ is prepared, each Gram update needs one rational quadratic form. For the same $N=L=0$ midpoint above, exact rational substitution gives $19/100<\mathcal K_{D,192}<1/5<1/4<\mathcal K_{D,4}$; the new value is approximately $0.19517067$, rounded to eight decimal places. This decrease concerns the certified shared-error set, not the unknown actual error.
 
 **One fewer normal plane leaves thirty-one energy comparisons.** Delete $d_1^\perp$ from the old arrangement. The other planes restrict to seven distinct lines in that plane: their last two normal coordinates follow $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$. Seven central lines have $14$ regions. Adding a plane creates as many regions as its restriction arrangement has, so deletion leaves $76-14=62$ regions, or $31$ antipodal pairs. A direct count gives the same result: the new arrangement has $18$ intersection axes, of which $9,6,3$ belong to $2,3,4$ planes, respectively, hence $2+2[9+2\cdot6+3\cdot3]=62$ regions. Apply the next section's normal construction to $d_2,\ldots,d_{11}$ alone to obtain at most $31$ energy values; vanishing coefficients remain allowed. The old $38$-entry table also remains valid, with extra candidates.
 
@@ -721,20 +770,20 @@ $$
 Here $\mathcal E_\infty^{\mathrm{shared}}$ denotes the minimum in the preceding line. Both energy bounds control the same actual anchor error, so the energy splitting and finite-stopping argument apply with $\mathcal E_M^{\mathrm{shared}}$ in place of $\mathcal E_M^{\mathrm{sp}}$. Use the same formula for the Gram cutoff with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$. The limiting value is a certified upper bound, not necessarily the actual energy or the exact shared-error maximum. The original precision guarantee still applies because the minimum cannot exceed $\mathcal E_M^{\mathrm{Lap}}$. Altering $N,L$ changes the midpoint and requires recomputing $\mathcal F_M$; changing the partition or allocations also requires fixing the new data before invoking monotonicity.
 
 
-For the same fixed $D$, inverse order gives $\mathsf J_M\preceq\mathsf J_4$, so $\mathcal K_D$ is also a valid anchor-energy bound for every $M\ge4$. Define
+For the same fixed $D$, the exact maximum $\mathcal K_{D,M}$ is no greater than either previous budget: the interval enclosure contains $\mathcal C_D$, and the panel matrix bound applies to every member of $\mathcal C_D$. Replace the fixed first-cutoff cap by the current maximum and define
 
 $$
 \begin{aligned}
 \mathcal E_M^{\mathrm{pos}}
- &:=\min\{\mathcal E_M^{\mathrm{shared}},\mathcal K_D\},&
+ &:=\mathcal K_{D,M},&
 \mathcal S_M^{\mathrm{pos}}
  &:=\mathcal E_M^{\mathrm{pos}}+\vartheta_M\mathcal F_M,\\
 \mathcal S_M^{\mathrm{pos}}
- &\downarrow\min\{\mathcal E_\infty^{\mathrm{shared}},\mathcal K_D\}.
+ &\downarrow b_D^{\top}A^{-1}b_D.
 \end{aligned}
 $$
 
-With the anchor fixed, $\mathcal K_D$ is independent of $M$, so taking this minimum preserves monotonicity. Use the same finite-stopping formula with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$. The exact maximum identity concerns $\mathsf J_4$; at larger Gram cutoffs this argument uses an inverse-order upper bound. As $N,L\to\infty$, $\int_0^1D\,dx\to0$, so the five nonnegative moments and $\mathcal K_D$ tend to zero, eventually providing a positive anchor margin for every positive tolerance. After changing precision, recompute the midpoint and $\mathcal F_M$, then fix the data before using the stopping formula.
+With the anchor fixed, inverse order makes $\mathcal K_{D,M}$ nonincreasing, and $A_M\to A$ gives its stated limit. Use the same finite-stopping formula with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$. The limiting anchor term is the exact maximum over $\mathcal C_D$ in the $A^{-1}$ energy; it need not be the actual error. As $N,L\to\infty$, $\int_0^1D\,dx\to0$, so the five nonnegative moments and $\mathcal K_D$ tend to zero, eventually providing a positive anchor margin for every positive tolerance. After changing precision, recompute the midpoint and $\mathcal F_M$, then fix the data before using the stopping formula.
 
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="Tail enclosures for the same Gram matrix (Manual derivation)"}
