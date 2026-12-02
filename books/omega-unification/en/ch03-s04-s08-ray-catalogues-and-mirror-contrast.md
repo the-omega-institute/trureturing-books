@@ -732,135 +732,18 @@ Thus $g_t/g_\tau=J_\tau/J_t=7/5$ and both channels satisfy $g_XJ_X=-(\log2)^2/(2
 - <a id="mirror-hexagram-discrete-haar-endpoint-test"></a> [How can an endpoint measurement test whether the 64-gate path sum reproduces a continuous rotor average?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-discrete-haar-endpoint-test)
 - <a id="mirror-hexagram-input-odd-weight-optimum"></a> [Which preparation of the two signs at the starting rotor best distinguishes one successful step from two?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-input-odd-weight-optimum)
 
-<a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a>
+- <a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a> [Can two readings of the same endpoints at different orientations remove the sixth-degree discrepancy from the continuous average?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-two-rotor-cuts-seventh-moments)
+- <a id="mirror-hexagram-uniform-two-step-source"></a> [The two-orientation endpoint average needs a uniform rotor input. How many native gate steps suffice?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-uniform-two-step-source)
+- <a id="mirror-hexagram-rational-cut-signed-error"></a> [If a rational unit rotor approximates the second reading orientation, how large does the angular error look to an observer?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-rational-cut-signed-error)
+- <a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a> [If a zeta-zero clock turns the observer's cut, how do the axial and mixed moments locate the reference orientation?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-rotor-readout-paired-zero-corners)
+- <a id="mirror-hexagram-heat-endpoint-positive-time"></a> [Starting at the same unit rotor, how soon can an endpoint distinguish the finite gate paths from continuous diffusion?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-heat-endpoint-positive-time)
 
-**Can two readings of the same endpoints at different orientations remove the [sixth-degree discrepancy](#mirror-hexagram-discrete-haar-endpoint-test) from the continuous average?** `MODEL` Prepare $q$ uniformly on the twenty-four Hurwitz endpoints $G$. Add a calibrated reference rotation $h=(1+i)/\sqrt2$. With equal probability read $q$ or $hq$ and average in a common coordinate system. The uniform preparation and the extra reference rotation are experimental settings. Left multiplication by $h$ sends $G$ onto the twenty-four points with exactly two nonzero coordinates, each $\pm1/\sqrt2$.
-
-`ARGUED` Each set is invariant under coordinate permutations and sign changes. Its second and fourth moments agree with the round measure. For distinct $i,j,k$, summing over the points gives the sixth moments below.
-
-| Endpoint reading | $G$ | $hG$ | Equal mixture | Round Haar mean |
-| --- | ---: | ---: | ---: | ---: |
-| $q_i^6$ | $3/32$ | $1/16$ | $5/64$ | $5/64$ |
-| $q_i^4q_j^2$ | $1/96$ | $1/48$ | $1/64$ | $1/64$ |
-| $q_i^2q_j^2q_k^2$ | $1/96$ | $0$ | $1/192$ | $1/192$ |
-
-Every polynomial endpoint average through degree seven is therefore exact. The first row also forces equal weights on the two settings to reproduce the round sixth moment. At degree eight the combined mean of $q_i^8$ is $15/256$ and the round mean is $7/128$, a difference of $1/256$. Two orientations of one endpoint set cancel a discrepancy of known degree, and the same coordinate reveals its next failure.
-
-<a id="mirror-hexagram-uniform-two-step-source"></a>
-
-**The [two-orientation endpoint average](#mirror-hexagram-two-rotor-cuts-seventh-moments) needs a uniform rotor input. How many native gate steps suffice?** `MODEL` Start at $+1$. At each step draw an independent uniform left and right trigram pair, update $q\mapsto lqr^{-1}$ and record the ordered address. Accept or discard a trial on the basis of its address history. The target is to make all twenty-four signed endpoint labels equiprobable among accepted trials.
-
-`ARGUED` Set $N_0(+1)=1$ and all other initial counts to zero. Count recursively by $N_{m+1}(q)=\sum_{l,r}N_m(l^{-1}qr)$. The gate-word counts below are **per individual endpoint**.
-
-| $\operatorname{Re}q$ | $-1$ | $-1/2$ | $0$ | $1/2$ | $1$ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Number of endpoints | 1 | 8 | 6 | 8 | 1 |
-| One step $N_1(q)$ | 0 | 1 | 4 | 3 | 8 |
-| Two steps $N_2(q)$ | 144 | 140 | 192 | 180 | 240 |
-
-One step cannot reach $-1$. Among the $4096$ equally likely two-step words, at least $140$ lead to each endpoint. Fix an address ordering and retain the first $140$ words at each endpoint. Acceptance is $24\cdot140/4096=105/128$. Independent retries yield uniform samples. Any two-step filter that keeps the endpoint and accepts equal mass there is limited by the mass of $140$ words at the least frequent endpoint. This proves optimality for the specified filter. If only projective labels are read, a single step suffices. Pooling $q$ and $-q$ supplies at least four addresses per label. Keeping four at each gives acceptance $3/4$.
-
-<a id="mirror-hexagram-rational-cut-signed-error"></a>
-
-**If a rational unit rotor approximates the [second reading orientation](#mirror-hexagram-two-rotor-cuts-seventh-moments), how large does the angular error look to an observer?** `MODEL` Mix the two settings equally and take the second left rotor to be $h=(c,s,0,0)$ with $c=\cos\theta$, $s=\sin\theta$. Write $x,y$ for the first two observed coordinates. Use the round average as reference and measure the axial bias $B=\mathbb E x^6-5/64$ and the signed mixed moment $M=\mathbb E(x^5y)$. Both readings are invariant under a global rotor sign change.
-
-`ARGUED` In the rotated half the first two coordinates become $cx-sy,sx+cy$. Expanding with the original moments $\mathbb E x^6=3/32$ and $\mathbb E(x^4y^2)=1/96$ gives $B=(c^2-s^2)^2/64$. Differentiation in $\theta$ gives $B'=-6M$ because the unrotated mixed moment vanishes. Hence
-$$
-M=\frac{cs(c^2-s^2)}{48},\qquad 144M^2=B(1-64B).
-$$
-Put $\theta=\pi/4+\epsilon$. The leading axial bias is $\epsilon^2/16$, while the mixed moment starts at $-\epsilon/48$ and resolves the direction of a small misalignment. For a rational $r\in[0,1]$, take $c=(1-r^2)/(1+r^2)$ and $s=2r/(1+r^2)$. Both readings then use exact fractions and their errors can be made arbitrarily small by taking $r$ close to $\sqrt2-1$. The two orders of error come from reading the same endpoints in different ways. The calibrated homogeneous direction $[1:1:0:0]$ itself has an exact rational description.
-
-<a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a>
-
-**If a zeta-zero clock turns the observer's cut, how do the [axial and mixed moments](#mirror-hexagram-rational-cut-signed-error) locate the reference orientation?** `MODEL` Draw a signed zero ordinate $\gamma$ with the [Poisson weights of the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). Set the second reading orientation to $\theta=\pi/4+e+g\gamma$, where $e$ is a fixed offset and $g$ is the gain. Conditional on $\gamma$, read a uniform endpoint or its left-rotated image with equal probability. Let $\overline B,\overline M$ include averaging over the clock.
-
-`ARGUED` Using $B=\cos^2(2\theta)/64$, $M=\sin(4\theta)/192$ and the pairing of positive and negative ordinates gives
-$$
-1-128\overline B-i\,192\overline M=e^{4ie}F_\eta(4g).
-$$
-At $g=0$ the two real readings together determine the fixed offset modulo $\pi/2$. Set the calibrated offset $e=0$. The mean mixed moment vanishes at every gain. To read its fluctuations, prepare two independent endpoints and two independent choices of orientation conditional on a single common $\gamma$, then multiply the two observed values of $x^5y$. Conditional independence gives the expectation $\mathbb E_\gamma[M(\gamma)^2]$. Hence
-$$
-\overline B=\frac{1-F_\eta(4g)}{128},\qquad
-\mathbb E_\gamma[M(\gamma)^2]=\frac{1-F_\eta(8g)}{73728}.
-$$
-In the full-spectrum explicit formula the first positive prime corners of these readings occur at $(\log2)/4$ and $(\log2)/8$, respectively. Drawing the two zeros independently would give mean product $\overline M^2=0$. Seeing the second corner thus depends on sharing a clock across the two observations.
-
-<a id="mirror-hexagram-heat-endpoint-positive-time"></a>
-
-**Starting at the same unit rotor, how soon can an endpoint distinguish the [finite gate paths](#mirror-hexagram-discrete-haar-endpoint-test) from continuous diffusion?** `MODEL` In the continuous experiment use Brownian paths on the unit $S^3$ starting at $q=(1,0,0,0)$, with generator $\Delta_{S^3}/2$, and read the unrestricted endpoint at heat time $t$. This specifies a Euclidean-time path measure. In the discrete experiment read the same endpoint observable $A(q)=q_2^2(q_0^2-q_1^2)^2$. Every allowed gate path gives zero.
-
-`ARGUED` Let $L$ be the Euclidean Laplacian in the four ambient coordinates. For a homogeneous polynomial $P$ of degree $d$, restriction to the unit sphere gives $\Delta_{S^3}P=LP-d(d+2)P$. Direct differentiation gives $LA=2(q_0^2-q_1^2)^2+8q_2^2(q_0^2+q_1^2)$, $L^2A=32(q_0^2+q_1^2+q_2^2)$ and $L^3A=192$. Set $b_j(t)=\mathbb E[(L^j A)(q_t)]$, with initial values $(0,2,32,192)$. Solving the heat equation in ascending degree gives $b_1=1+\tfrac12e^{-4t}+\tfrac12e^{-12t}$ and
-$$
-b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
-$$
-Since $b_0'+24b_0=b_1/2>0$ and $b_0(0)=0$, the integrating factor gives $b_0(t)>0$ for every $t>0$. Its initial slope is one and its long-time limit is the uniform endpoint value $1/48$. In these fixed endpoint coordinates, arbitrarily long gate words, reweighting and selection by gate history therefore cannot give weak convergence to the heat-kernel law at any fixed positive time. The bounded continuous observable $A$ separates the distributions.
-
-<a id="mirror-hexagram-first-equator-26"></a>
-
-**With both poles fixed, can a first equator crossing identify the [64-gate paths](#mirror-hexagram-coherent-path-sum)?** `MODEL` Travel from $+1$ to $-1$ on the unit $S^3$. Join successive gate labels by their shorter great-circle arc, keeping a repeated label stationary. For comparison take a probability law on continuous paths between the same poles that is invariant under all spatial rotations fixing them. In both experiments record the unit direction $n=(n_1,n_2,n_3)$ at the first hit of $q_0=0$.
-
-`ARGUED` From any Hurwitz point $q$ a gate can reach every Hurwitz point except $-q$. Conjugation by $q$ preserves the trigram set, and the [one-step counts from the identity](#mirror-hexagram-uniform-two-step-source) vanish only at $-1$. Thus each moving step has a unique short arc. A first hit at a gate endpoint lies on one of the six directed coordinate axes. A step crossing from one half-coordinate point to another has opposite first coordinates, so its equator direction is the normalized sum of the two spatial sign triples. A crossing edge incident to a pole gives a body diagonal. The possible first hits comprise six axis directions, twelve face diagonals and eight body diagonals. Conversely, choose spatial sign triples agreeing on the desired nonzero coordinates and opposing on the remaining ones. A path through the corresponding northern and southern half-coordinate points to the south pole realizes the specified first hit.
-
-Every continuous bridge meets the equator. Rotating a path rotates its first hit, so the comparison gives uniform direction on $S^2$. Read
-$$
-C(n)=n_1^2n_2^2(n_1^2-n_2^2)^2.
-$$
-It vanishes at each of the twenty-six gate directions. On the uniform equator the two moments with exponents six and two are each $15/945$, while the moment with exponents four and four is $9/945$. Hence $\mathbb E C=4/315$. The distinction is measured between identical endpoints at first passage. It uses the short-arc interpolation and rotational invariance of the continuous comparison.
-
-<a id="mirror-hexagram-first-equator-least-degree"></a>
-
-**Does the [first equator crossing](#mirror-hexagram-first-equator-26) really need an eighth-degree measurement?** `MODEL` Seek a polynomial that vanishes on all twenty-six attainable directions and has nonzero mean on the uniform equator. To test the lower degrees, allow arbitrary probabilities on the gate directions.
-
-`ARGUED` Give each axis direction weight $1/21$, each face diagonal $4/105$ and each body diagonal $9/280$. The three sets have six, twelve and eight directions respectively, and the weights sum to one. The result is invariant under coordinate sign changes and permutations. For distinct coordinates $x,y,z$, direct summation gives
-$$
-\mathbb E x^2=\tfrac13,\quad \mathbb E x^4=\tfrac15,\quad
-\mathbb E x^2 y^2=\tfrac1{15},\quad
-\mathbb E x^6=\tfrac17,\quad \mathbb E x^4 y^2=\tfrac1{35},\quad
-\mathbb E x^2 y^2 z^2=\tfrac1{105}.
-$$
-Every entry agrees with the uniform equator. A monomial containing any odd coordinate exponent averages to zero on both sides. A polynomial through degree seven vanishing on every gate direction must therefore have zero uniform equator mean. The preceding observable $C$ attains $4/315$ at degree eight, which proves minimality. The assigned weights establish the lower bound. Predictions for uniformly sampled gate addresses require the actual path probabilities of hitting each direction.
-
-<a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a>
-
-**How does the actual first-hit distribution for uniform addresses compare with the [weights matching seven degrees of moments](#mirror-hexagram-first-equator-least-degree)?** `MODEL` Start at $+1$, draw each gate address independently and uniformly, and condition on arrival at $-1$ at the prescribed depth. Use short great-circle arcs to read the first equator hit.
-
-`ARGUED` Write $N_1$ for the [one-step address counts](#mirror-hexagram-uniform-two-step-source). A transition from $q$ to $b$ has multiplicity $N_1(bq^{-1})$. Keep a count for each current point and first-hit class. On first crossing into the southern hemisphere, count the nonzero coordinates of $q_0 b_{\rm sp}-b_0 q_{\rm sp}$ to assign the axis, face or body class. A first hit at an equatorial gate endpoint takes the axis class. Carry each assigned class through later transitions. Multiplying by the transition counts and summing gives the following gate-word counts at the south pole.
-
-| Bridge depth | Axis words | Face-diagonal words | Body-diagonal words |
-| --- | ---: | ---: | ---: |
-| Two steps | 96 | 0 | 48 |
-| Three steps | 6744 | 864 | 2952 |
-
-The two-step bridge has axis and body probabilities $2/3$ and $1/3$. Thus $\mathbb E n_1^4=7/27$, compared with $1/5$ on the uniform equator. Sign and permutation symmetries already match every moment through degree three. Degree four distinguishes this actual distribution. The three-step bridge has $1124,72,369$ words per individual axis, face and body direction respectively. The specified seventh-degree rule requires counts per direction in the ratio $40:32:27$. A deterministic history filter can retain at most two whole multiples, accepting $1680$ of the $10560$ bridges, a fraction $7/44$. With auxiliary randomized acceptance one can use all $72$ words per face direction, with accepted masses equivalent to $90,72,243/4$ words per axis, face and body direction. The conditional acceptance then reaches $63/352$.
-
-<a id="mirror-hexagram-antipodal-two-right-count"></a>
-
-**How many [three-step antipodal bridges](#mirror-hexagram-antipodal-bridge-first-hit-counts) actually make two right turns?** `MODEL` Travel from $p=1$ to $-p$ using independent uniform choices among the 64 gate addresses and short great-circle arcs between labels. A right turn requires defined, orthogonal incoming and outgoing unit tangents. Call the intermediate points $u,v$ in order.
-
-`ARGUED` The [tangent conditions between the poles](#mirror-antipodes-great-arc-right-join-classification) put both joins on the equator. The available equatorial gate labels are $\{\pm i,\pm j,\pm k\}$. Once $u$ is chosen, four points on the other two axes are available for $v$, giving $24$ ordered waypoint pairs. All three legs are quarter circles. Four addresses for each leg give $4^3=64$ words per pair. Exactly $1536$ of the $10560$ three-step antipodal words make both right turns, a conditional probability of $8/55$.
-
-These paths first hit the equator at $u$, travel $\pi/2$ along it and leave at $v$. The middle of the equatorial leg, $w=(u+v)/\sqrt2$, is uniform on the twelve oriented face diagonals. Each direction admits both waypoint orders. An ordinary endpoint pointer sees the [transport](#mirror-antipodes-right-joins-bisector-spin) $H_w=I-2ww^\mathsf T$ and thus retains only six unoriented bisector lines.
-
-<a id="mirror-hexagram-native-semicircle-pointer-gap"></a>
-
-**A smooth semicircle can reproduce the endpoint pointer of a [twice-orthogonal gate path](#mirror-hexagram-antipodal-two-right-count). Can native gates trace that semicircle?** `MODEL` Set $u=i,v=j$, giving $w=(i+j)/\sqrt2$. The comparison route must consist of native short great-circle arcs and follow one smooth semicircle to its first arrival at the south pole. Use common ambient coordinates at the two poles.
-
-`ARGUED` A gate cannot go directly from north to south, so the semicircle must contain an interior Hurwitz label. An equatorial label is a directed coordinate axis. A label with all four coordinates $\pm1/2$ fixes a unit body diagonal as equator direction. Each such direction is realizable in two steps through a corresponding intermediate point. The semicircle through the face diagonal $w$ contains no interior gate label. Write $n$ for an admissible smooth direction, with endpoint transport $H_n=I-2nn^\mathsf T$. The largest absolute dot product of $n$ with $w$ is $\sqrt{2/3}$, attained at $n_\pm=(i+j\pm k)/\sqrt3$. Hence
-$$
-\min_n\|H_n-H_w\|_{\rm op}
-=\min_n 2\sqrt{1-(w\cdot n)^2}=\frac{2}{\sqrt3}.
-$$
-A pointer initially aimed along $w$ attains the displayed operator norm as its final vector distance. Synchronizing endpoint clocks also preserves this discrepancy. The bound depends on the intermediate points the gate family supplies.
-
-<a id="mirror-hexagram-native-semicircle-mixture-gap"></a>
-
-**Can an observer reproduce the two right turns by randomly choosing an [available smooth semicircle](#mirror-hexagram-native-semicircle-pointer-gap) and reading the mean pointer?** `MODEL` Fix the target bisector $w=(i+j)/\sqrt2$. Choose the smooth direction $n$ with probability $p_n$ and read the mean three-component endpoint pointer in a common frame. Its mean transport is $\overline H=\sum_n p_n H_n$.
-
-`ARGUED` Preparing and reading along $w$ gives
-$$
-w^\mathsf T(\overline H-H_w)w=2\bigl(1-\mathbb E(n\cdot w)^2\bigr)\ \ge\ 2/3.
-$$
-Choose the lines $n_\pm=(i+j\pm k)/\sqrt3$ with equal probability. Their second moment is $(2/3)ww^\mathsf T+(1/3)kk^\mathsf T$. Thus $\overline H-H_w=(2/3)(ww^\mathsf T-kk^\mathsf T)$ has operator norm exactly $2/3$. Equality requires all the mass on those two lines. Unequal weights leave a transverse component, giving a larger vector discrepancy already on input $w$. The optimal mixture therefore fixes the total probability on each line.
+- <a id="mirror-hexagram-first-equator-26"></a> [With both poles fixed, can a first equator crossing identify the 64-gate paths?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-first-equator-26)
+- <a id="mirror-hexagram-first-equator-least-degree"></a> [Does the first equator crossing really need an eighth-degree measurement?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-first-equator-least-degree)
+- <a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a> [How does the actual first-hit distribution for uniform addresses compare with the weights matching seven degrees of moments?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-antipodal-bridge-first-hit-counts)
+- <a id="mirror-hexagram-antipodal-two-right-count"></a> [How many three-step antipodal bridges actually make two right turns?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-antipodal-two-right-count)
+- <a id="mirror-hexagram-native-semicircle-pointer-gap"></a> [A smooth semicircle can reproduce the endpoint pointer of a twice-orthogonal gate path. Can native gates trace that semicircle?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-native-semicircle-pointer-gap)
+- <a id="mirror-hexagram-native-semicircle-mixture-gap"></a> [Can an observer reproduce the two right turns by randomly choosing an available smooth semicircle and reading the mean pointer?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-native-semicircle-mixture-gap)
 
 <a id="mirror-hexagram-coherent-pointer-half"></a>
 
