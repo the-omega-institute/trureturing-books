@@ -18,6 +18,32 @@
 
 在给正号的门上，已知 $\delta_p\ne0$ 时，首次读数给出 $\sin(4\alpha)$。若装置还能重放相对自旋 $e^{i\beta}=(180+19i)/181$，第二次读数给出 $\sin(4\alpha+4\beta)$。由 $\sin(4\beta)=438293520/1073283121\ne0$ 可解出 $\cos(4\alpha)$。将两次原始读数的误差合为向量 $e$。从原始读数到平面相位向量的线性反演将欧氏误差至多放大 $16/(|\delta_p|\sqrt{1-|\cos4\beta|})$ 倍。这是精确的算子范数，因为扣除偏置、除以增益后的两行都是单位向量，内积为 $\cos4\beta$。对两路恢复的单位向量 $v=(\cos4\alpha,\sin4\alpha)$ 作保真比较，$(1+v_1\cdot v_2)/2=(32039/32761)^2$。这也就是沿同一条横向参考线直接量得的末端线平方保真度。[相位标定的有理反演](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323116393) · [横向参考线的直接计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322331470)
 
+**同一安装能分辨中段吗？** `MODEL` 对有两次正交转向的三段腰面路线，取出发切向登记的单位旋子及正标量提升。设端点与原有标定给出标量分量和轴向分量的平方，以及横向分量的长度平方。横向信号与指向 $j$ 的原生参考共用同一个未知正交安装。哪些读数可以还原物理中段的长度？
+
+::: {.theorem #paired-waist-aperture-cross-recovery lean="D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.cross_recovery"}
+对仪器坐标中的任意实四元数 $(a,b,c,d)$，令 $K=a^2+b^2$、$S=c^2+d^2$、$h=2ab$、$y=2cd$。三个固定原生门读出 $u=c^2$ 和 $P_\pm=(a+b\pm(c+d))^2/4$。已知 $a^2,b^2,S$，记 $z=2(P_++P_-)-(K+S)$、$p=P_+-P_-$、$v=(z^2-4a^2b^2-4u(S-u))/2$。若 $K\ne S$，则 $y=(p^2-KS-Sz-v)/(K-S)$。任意两输入若六项记录全同，乘积对 $(h,y)$ 要么依原序相等，要么交换后相等。当 $b^2<a^2$ 时，若补测的 $(a-b+\eta(c+d))^2/4$ 也相等，则 $y$ 相等，其中 $p\ge0$ 时取 $\eta=1$，其余取 $\eta=-1$。
+:::
+
+::: proof
+展开得 $z=h+y$、$p^2=(K+h)(S+y)$、$v=hy$，消去 $h$ 即得商式。同一记录确定 $h,y$ 各自的平方以及两者之和，故至多留下交换。若交换给出不同的 $y$，必有 $h=-y$ 且 $K=S$。此时 $(c+d)^2=(a-b)^2$，又因 $(a+b)(a-b)>0$，按 $p=(a+b)(c+d)$ 选择符号便使第四读数等于 $S+y$。完整证明由 Lean 内核检查。
+:::
+
+回到单位旋子模型，记 $(c,d)=R(q_j,q_k)$，参考态 $(c_0,d_0)=R(1,0)$ 给出 $u_0=c_0^2$ 和 $P_0=(c_0+d_0)^2/4$。沿共同参考方向的投影平方为 $q_j^2=[S+(2u-S)(2u_0-1)+y(4P_0-1)]/2$，安装 $R$ 的两种取向均适用。由 $\sin^2(B/2)=q_j^2+b^2$ 及 $0<B<L<\pi$ 即可求出中段角长 $B$。[三次信号曝光与参考态标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333676199)
+
+::: {.theorem #paired-waist-aperture-balanced-collision lean="D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.balanced_obstruction"}
+对任意实数 $a,b$，输入 $(a,b,a,-b)$ 与 $(a,-b,a,b)$ 的六项记录相同，横向交叉项依次为 $-2ab,2ab$。取正号的第四读数分别为 $(a-b)^2,(a+b)^2$。在 $|b|<a$ 的单位输入中，存在两组相同记录对应不同的 $y$，其按对比值选定的第四读数为 $1/5$ 和 $4/5$。不存在能在这一整类输入上从六项记录恢复 $y$ 的函数。
+:::
+
+::: proof
+代入可知横向坐标平方及两个对角读数分别相等。令 $a=3/\sqrt{20}$、$b=1/\sqrt{20}$。两个输入都是单位四元数，对比值均为正，故第四门取正号。若对同一份记录解码，它得同时给出两个互为相反数的非零交叉项。完整证明由 Lean 内核检查。
+:::
+
+`ARGUED` 读数有误差时，第四门选用的符号也会改变。在 $a>|b|$ 时，以 $F$ 记选中的第四读数，无噪声公式为 $|c+d|=\sqrt{\max(P_+,P_-)}+\sqrt{F}-a$。若 $a-|b|\ge\lambda>0$，每项读数误差至多 $\epsilon\le\lambda^2/4$，选错门号便意味着 $|c+d|\le2\epsilon/\lambda$。把恢复的幅度裁入 $[0,\sqrt{2S}]$，可使 $y$ 的误差至多为 $16\sqrt{2S}\,\epsilon/\lambda$。在整个 $a>|b|$ 的输入类上，从正侧令噪声趋于零，这套协议的最佳最坏误差趋于 $1/2$。两个轴向分量接近等幅时，两组带噪记录可以全同，交叉项却分别趋于 $-1/2$ 和 $1/2$。再曝光一次，同时取得 $Q_\pm=(a-b\pm(c+d))^2/4$，则对所有单位输入都有 $y=P_++P_-+Q_++Q_--1$，误差至多为 $4\epsilon$。[误差界与同读反例族](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335999924)
+
+对沿已知单位参考方向 $\theta$ 的物理投影平方，这五个固定地址给出 $(|\cos2\theta|+2|\sin2\theta|)\epsilon$ 的误差界。预先选址时，五个是使误差在全域一致趋零的最少数目。取 $\theta=\pi/8$，十六个边界输入在十二条原生无向投影轴的每一种四选上都给出碰撞；将它们移入 $a>|b|$ 后，对任意正容限，最坏误差仍至少为 $1/(4\sqrt2)$。若按返回值选门，三次曝光就足够。$|a|\ne|b|$ 时先测 $u$，四个幅度已知，至多再取两个对角门就能在八种符号状态中判明 $cd$ 的符号。$a=|b|>0$ 时先测 $P_+$。只要首读异于 $a^2$，它与 $P_-$ 的差便确定 $(c+d)^2$，再测 $u$ 即可。首读恰为 $a^2$ 时，$(c+d)/a$ 只有 $0,-4,2,-2$ 四个候选，其后读数的相等关系只可能在 $2S/a^2=0,4,8,16,20,32$ 处改变，每种情况都可用至多两门分辨。每步保留符合误差区间的全部输入，便能使恢复误差随容限一致趋零。两次自适应曝光即使在无噪声时也会出现同读反例。[全部 495 种预选四址设计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336132572) · [最优自适应恢复](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336381550)
+
+`ARGUED / CERT` 在 $S=1/2$ 处确有固定安装下的实际路线同读。取 $A=3/\sqrt{20},B_0=1/\sqrt{20}$。两组三个严格正长的球面弧段各作两次正交转向，总角长同为 $L\approx2.32661567$，端点内积均为零。各自出发标架中的横向向量有相同长度，二者内积等于 $A^2-B_0^2$。这与 $(A,-B_0),(A,B_0)$ 的 Gram 矩阵相同，故用同一个正交安装可得旋子 $(A,B_0,A,-B_0)$ 与 $(A,-B_0,A,B_0)$。三项 $(u,P_+,P_-)$ 均为 $(9/20,9/20,1/20)$，中段角长却分别约为 $0.83113516$ 和 $1.49548051$。第四个地址 $(q_0-q_i+c+d)^2/4$ 读出 $1/5$ 和 $4/5$。取两段 $\pi/2,L-\pi/2$ 再作一次正交转向，也给出总角长 $L$ 和正交端点，可在相同弧速下作等时参照。[两条三段路径的根式构造与区间复核](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333710206)
+
 离开共同法向的复平面后，可以把四条坐标轴当作探针一起运输。对单位四元数 $q$，令 $T(q)=\sum_{e\in\{1,i,j,k\}}(qe)^{\otimes4}$。原始四阶张量抹去了每条轴的符号和四轴的次序。一次额外的已知右乘标定能消除多少歧义？
 
 ::: {.theorem #thm-ou-waist-quaternion-quartic-frame title="四阶标架的距离与双标定" lean="D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame.quartic_frame_law"}
