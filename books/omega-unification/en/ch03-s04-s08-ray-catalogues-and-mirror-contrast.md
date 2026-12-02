@@ -731,6 +731,20 @@ $$
 
 For $r=3/5$ and $u=8/25$ the limiting coefficient is $\sqrt6/5$. Every exponent above $1/4$ requires an unbounded error constant in this neighbourhood. Two constraints become tight together. The shorter sampling segment exhausts its transverse light travel distance, and the whole outward leg exhausts its available time for axial displacement. The limiting route has lightlike segments. This estimate concerns the maximum clock reading inferred from position. The precision of a direct clock measurement has its own calibration.
 
+<a id="mirror-minimal-arc-clock-compatibility-overlap"></a>
+
+**If two directions are compatible with a common clock budget, can their coherent overlap be assigned the value one?** In the [two transverse photographs](#mirror-minimal-arc-composable-camera-slices), $r=B=3/5$ and both radii are $4/25$. The clock admits angular separations $0\le d\le\theta_*$, with $\pi/2<\theta_*<\pi$. Take three directions $e_1,e_2,-e_1$ in the transverse plane. Scoring a compatible pair as one and an incompatible pair as zero gives
+
+$$
+ K=\begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix}.
+$$
+
+`ARGUED` For $x=(1,-1,1)$ we have $x^{\mathsf T}Kx=-1$. A Gram matrix of normalized states must be positive semidefinite, so this clock criterion cannot directly supply the coherent overlaps of the three paths. It tests whether each pair of photographs can be joined by admissible motion.
+
+`MODEL` Suppose opposite directions are assigned orthogonal normalized marker states $\psi_1,\psi_3$ and the middle direction is assigned $\psi_2$. Then $|\langle\psi_1,\psi_2\rangle|^2+|\langle\psi_3,\psi_2\rangle|^2\le1$. The left side is the total probability of projecting the middle state onto the two orthogonal markers. If the two adjacent pairs have equal fringe visibility, each visibility is at most $1/\sqrt2$. With balanced two-path recombination and a reference-phase scan, each bright-port peak is therefore at most $(1+1/\sqrt2)/2\simeq0.85355$. Taking the middle state as $(\psi_1+\psi_3)/\sqrt2$ attains equality.
+
+One can also assign coherent markers to the full circle of directions. At each direction use the $L^2$-normalized indicator of an arc of angular length $\theta_*$ centered on that direction. The inner product is the length of the intersection divided by $\theta_*$. At shortest angular distance $d\in[0,\pi]$ it equals $\max(1-d/\theta_*,0)$. This gives positive overlaps in the interior of the admissible clock range and zero overlap at its tangent boundary, where motion is still feasible. The marker assignment makes an additional visibility prediction that a recombiner can test.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
