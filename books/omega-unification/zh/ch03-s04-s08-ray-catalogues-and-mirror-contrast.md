@@ -670,6 +670,16 @@ $$
 
 若让两路等振幅入射，并与归一化标记态 $m_1,m_2$ 关联，记 $d=\langle m_1|m_2\rangle$，相对相位 $\Delta$ 包含可调参考相位。平衡合束器给两个端口的概率 $(1\pm\operatorname{Re}(d e^{i\Delta}))/2$。标记正交时，忽略标记的读者在两个端口各读到一半；标记相同时可扫出完整条纹。移去末端合束器，两个探测器分别读各臂的探测概率，平衡入射时也各为一半。观察者选择读出基底、记录哪一臂、以及在经典规则表中选择首个可执行门，是三种可独立规定的操作。[惠勒延迟选择的实验实现](https://arxiv.org/abs/quant-ph/0610241)
 
+<a id="ou-memory-lune-assisted-fringes"></a>
+
+**只读记忆窗内的标记，还能测到月牙的相位吗？** `MODEL` 沿用[月牙干涉实验](#mirror-s-arc-observer-window-lune)，使两臂有相等的钟时预算和相等的振幅。在路径 $j=0,1$ 上分别制备归一化纯标记 $\psi_j$，标记分为可测记忆 $M$ 和遗漏的环境 $E$，两者均取有限维。直接扫描参考相位时，条纹可见度是 $V_0=|\langle\psi_0|\psi_1\rangle|$。若改用完整标记猜路，等先验下最优单份成功率为 $(1+\sqrt{1-V_0^2})/2$，可由两标记投影之差的正、负谱空间测得。[纯标记重叠与可分辨度的冻结恒等式](lean:D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity) · [Watrous，第 3 章](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+`ARGUED` 先取分别归一化的局部态 $m_j,e_j$ 和乘积标记 $\psi_j=m_j\otimes e_j$。在 $M$ 上测量，对每个结果分别校准参考相位，再汇合全部计数。可恢复的最大可见度为 $|\langle e_0|e_1\rangle|$。对任一测量效应 $F_k$，该结果的概率乘以其可见度等于 $|\langle e_0|e_1\rangle|\,|\langle m_0|F_k|m_1\rangle|$。柯西–施瓦茨不等式和 $\sum_kF_k=I$ 给出第二因子的和至多为一。在两个记忆标记张成的二维空间内，取其投影之差的正交本征基 $u,v$，再用 $(u\pm v)/\sqrt2$ 测量。两条路径在每个结果上的概率相同，故取到上界。若两记忆标记共线，直接扫描已取到上界。
+
+取 $m_0,m_1$ 正交，$e_0=(1,0)$、$e_1=(3/5,4/5)$。不读记忆时两个端口各占一半。绝热输运自旋正本征态，补偿两臂动力学相位和仪器相位之差，平衡地相干合束。两个方向共用同一套按记忆结果校准的相位修正。将参考相位设为 $\pi/2$，让两臂相对相位为 $\pi/2-\phi$。月牙方向 $\phi=+\pi/2$ 和 $-\pi/2$ 在理想正端口的概率分别为 $4/5$ 和 $1/5$。若遗漏标记正交，处理 $M$ 的任何结果都无法恢复对比度。
+
+对于纠缠标记，令 $X=\operatorname{Tr}_E|\psi_1\rangle\langle\psi_0|$、$\rho_j^E=\operatorname{Tr}_M|\psi_j\rangle\langle\psi_j|$。同一实验的最优平均可见度是 $\|X\|_1=\|\sqrt{\rho_0^E}\sqrt{\rho_1^E}\|_1$，右端为未平方的保真度。给每个结果选择相位 $|z_k|=1$ 后，$\sum_k z_k F_k$ 的算子范数至多为一，这由测量效应的柯西–施瓦茨不等式得到。因此校准后的总对比度至多为 $\|X\|_1$。取使 $|\operatorname{tr}(UX)|=\|X\|_1$ 的酉算子 $U$，测量其谱投影便取等。乌尔曼定理将这个最优酉重叠写成遗漏标记的保真度。[Miatto 等，式 (3)–(6)](https://doi.org/10.1103/PhysRevA.92.062331) · [Watrous，定理 3.22](https://cs.uwaterloo.ca/~watrous/TQI/)
+
 <a id="mirror-s-arc-stationary-meridian-pin"></a>
 
 **相同到时与驻作用能否一起选出唯一经线？** `MODEL` 取单位球、给定运行时间 $T>0$ 和转动惯量 $I>0$，作用量为 $S[n]=(I/2)\int_0^T|\dot n|^2dt$。从北极到南极，令 $a=m\pi/T$，其中 $m$ 为正奇数。每个方位 $\phi$ 的大圆轨迹 $n_\phi(t)=(\sin(at)\cos\phi,\sin(at)\sin\phi,\cos(at))$ 都满足 $\ddot n_\phi=-a^2n_\phi$，故对于固定端点的切向变分，作用量的一阶变分为零。其作用为 $S_m=I m^2\pi^2/(2T)$。同一 $m$ 的所有方位等作用，而同一到时也容许作用为最短弧九倍的 $m=3$ 驻径。
