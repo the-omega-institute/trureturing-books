@@ -885,6 +885,25 @@ Expansion using independence between records yields $\mathbb EW=K'$. If every $\
 
 Take the same within-cell time in four consecutive cells at offsets $0,1/12,2/12,3/12$. Use a calibrated phase quadrature with conditional binary mean $\sin(120\pi\epsilon F)$, and four copies with independent clicks given the origin and sign. Of the twelve starting cells, eight on $A$ and four on $B$ give a positive product of the four cell signs. The factor $\epsilon^4$ is one and the within-cell mean of $\sin^4(120\pi f)$ is $3/8$. Thus the mean product of the four outcomes is $1/8$ on $A$ and $-1/8$ on $B$. Four is the minimum for this observation class. Within this product readout the probability of a positive product is $9/16$ on $A$ and $7/16$ on $B$. The likelihood rule is a majority vote with a fair random tie. The exact binomial lower tail at $9/16$ gives error $0.0501469$ with $172$ independent records and $0.0491669$ with $173$. Because extra observations can be discarded, $173$ is the minimum for a symmetric error at most $5\%$ using these product bits. Over $N=384$ independent, identically prepared four-cut records, classify by the sign of the sample mean product. Hoeffding's inequality bounds the one-sided error by $\exp(-N/128)<0.05$.
 
+<a id="jump-clock-triple-prime-fractions"></a>
+
+**Can the first prime signal reveal how many instruments shared a zero draw?** `MODEL` In the three-cut experiment on schedule $A$, the three cells are active together with probability $1/12$ and their common discrepancy is then uniform on $[0,a]$, $a=1/240$. All three instruments use the centered width-one spectral law. Let $r_3,r_2,r_1$ be the fractions of records with one draw shared by all three, a draw shared by exactly one pair, and three independent draws, respectively. They sum to one. These fractions describe sampling mechanisms. Independent draws can also coincide by chance. The fractions do not depend on the origin or exposure. Conditional on the origin and selected ordinates, clicks at the balanced ports are independent. Write $Z=Y(0)$, $M(s)=Y(s)/Z$ and express exposure $t$ as $\ell=ta$. [Shared and independent spectral draws](#jump-clock-triple-shared-spectral-draw)
+
+`ARGUED` The probability of three dark clicks is $P(\ell)=(12\ell)^{-1}\int_0^\ell K(s)\,ds$, where $K=r_3K_3+r_2K_2+r_1K_1$. Conditional on three active cells at actual delay $s$, their individual probabilities are
+$$
+K_3=\frac{10-15M(s)+6M(2s)-M(3s)}{32},\qquad
+K_2=\frac{[3-4M(s)+M(2s)][1-M(s)]}{16},\qquad
+K_1=\left[\frac{1-M(s)}2\right]^3 .
+$$
+For $K_2$ the shared pair contributes a mean fourth power of sine and the independent third detector contributes a mean squared sine. All three choices of the shared pair therefore have the same coefficient.
+
+Put $L=\log2$. Let $D_3,D_2$ be the right-minus-left limits of $P''$ at $\ell=L/3,L/2$, respectively. The explicit formula gives a jump $L/\sqrt2$ in $Y'$ at $L$. Since $K$ is continuous, $[P'']_\ell=[K']_\ell/(12\ell)$. At the first position only $M(3\ell)$ jumps in slope. At the second the slope of $M(2\ell)$ jumps, while $3L/2$ lies between $\log2$ and $\log3$. Thus
+$$
+D_3=-\frac{3r_3}{128\sqrt2\,Z},\qquad
+D_2=\frac{r_3}{16\sqrt2\,Z}+\frac{[1-M(L/2)]r_2}{48\sqrt2\,Z}.
+$$
+The full-spectrum cosine loss at the positive delay $L/2$ is strictly positive. Hence the first jump fixes $r_3$, the second fixes $r_2$, and the remainder gives $r_1$. If every record shares one ordinate, the jump ratio is $D_2/D_3=-8/3$. The criterion uses jumps of an ideal population curve. Applying it at finite resolution also requires an error bound for the instrument's derivative estimates. [Prime-power jump readout](#jump-prime-power-clock)
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
