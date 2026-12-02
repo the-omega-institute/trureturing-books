@@ -596,7 +596,7 @@ $$
 
 它保留时间标记律 $p$，强度为 $J_{\mathrm{mark}}=\sum_\lambda p_\lambda/B_\eta(\kappa\lambda)$，
 Palm 标记律则为 $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$。
-上述统一正下界保证此强度有限。这些是不同准备，未由物理规律选定。
+上述统一正下界保证此强度有限。这些不同准备的[整源射线回返基线](appendix-h-native-pointwise-return.md#ou-native-geometric-return-baselines)各自归一化；[对数首项的极限通过与共同权重反例](appendix-h-native-pointwise-return.md#ou-native-geometric-return-control)表明有限全局均值不提供归一化余项控制。它们未由物理规律选定。
 有理律的例外质量在 $P^{\mathrm{Palm}}$ 下为 $(24/Z)\log2/M_\mu$，
 在 $P^{\mathrm{comp}}$ 下为 $24/Z$；二者在例外内的标记律均为 $p$。
 实 Haar 的有限例外集在这些绝对连续悬挂下仍为零测。

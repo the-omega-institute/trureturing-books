@@ -91,6 +91,31 @@ In one sentence: **time is change written inward into memory; space is change th
 
 ---
 
+### Rational preparation under the native bilateral letters {#sec-ch38-12-memory-native-overlap}
+
+**Finite gate and projection model (`MODEL`).** For a nonzero rational quaternion $v$, let $s_G(v)=\langle v,Gv\rangle/\langle v,v\rangle$ be the signed overlap with its image under a native gate. The angle between the unoriented lines has cosine $c=|s_G(v)|$. Take the conjugation $G(v)=ava^*$ with $a=(1+i+j+k)/2$ from [§38.18.3](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3). It fixes the plane with orthogonal basis $1,i+j+k$ of squared lengths $1,3$. On the plane with orthogonal basis $i-j,i+j-2k$ of squared lengths $2,6$, the symmetric part of $G$ is $-I/2$. Indeed the rotation on this plane has period three and no fixed vector.
+
+Write the coefficients in the two bases as $(u_1,u_2)$ and $(w_1,w_2)$. Then the signed overlap is $(U-W)/(U+2W)$ for $U=u_1^2+3u_2^2$ and $W=w_1^2+3w_2^2$. For $-1/2<s<1$ the exact criterion is that $s$ be rational and that
+
+$$
+\frac{1-s}{1+2s}\in N_{\mathbb Q(\sqrt{-3})/\mathbb Q}\bigl(\mathbb Q(\sqrt{-3})^\times\bigr).
+$$
+
+The ratio is $W/U$, the norm of a quotient in the quadratic field. Conversely choose $U=1$ and use an element of the required norm for $W$. The norm condition is equivalent to even valuation at every prime $p\equiv2\pmod3$. Such primes are inert and give even exponents. The ramified prime $3$ has a generator of norm $3$. The Euclidean Eisenstein ring supplies a generator of norm $p$ over every split prime $p\equiv1\pmod3$. Products and reciprocals give sufficiency. The two endpoint overlaps follow by using either plane alone.
+
+All 64 letters have this criterion. Rational left and right quaternion multiplication give similarities that preserve normalized overlaps while conjugating the two factors independently. If rational pure parts $A,B$ have equal squared length, $t=A+B$ satisfies $tB=At$ when $A+B\ne0$. For $A+B=0$, a nonzero rational pure $t$ orthogonal to $A$ satisfies the same identity. Thus the factor of any letter can be carried to $a$ on each side.
+
+Across the full word group of [§38.18.4](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4), a high acute overlap $\sqrt3/2<c<1$ is attainable exactly when $c$ is rational and at least one of the following holds.
+
+$$
+\frac{1-c}{1+c}\in N_{\mathbb Q(i)/\mathbb Q}\bigl(\mathbb Q(i)^\times\bigr),\qquad
+\frac{1-c}{1+2c}\in N_{\mathbb Q(\sqrt{-3})/\mathbb Q}\bigl(\mathbb Q(\sqrt{-3})^\times\bigr).
+$$
+
+For factor angles $\alpha,\beta$, align both imaginary axes with $i$. In coordinates $z_1+z_2j$ the rotation angles are $\alpha-\beta$ and $\alpha+\beta$. The signed overlap lies between their cosines. Scalar factors give constant magnitudes. A pure factor and a half-scalar factor give cosine magnitudes $\sqrt3/2$. Two half-scalar factors give the Eisenstein criterion after choosing the sign of the signed overlap. Two pure factors reduce by rational similarities to conjugation by $i$. Its fixed and negated planes each have norm form $x^2+y^2$, so the ratio of their squared norms is $(1-c)/(1+c)$. The Gaussian norm condition is even valuation at every prime $p\equiv3\pmod4$. The overlap $c=1$ is attained by the identity.
+
+At $c=15/16$ the two ratios are $1/31$ and $1/46$. The inert primes $31$ and $2$ obstruct the respective norms. For the critical-line Cayley overlap $c=2\gamma/\sqrt{1+4\gamma^2}$, this is the model input $\gamma=15/(2\sqrt{31})$. The rational overlap criterion applies conditionally to actual zero ordinates. It needs rational $c$, which implies $\gamma^2\in\mathbb Q$, together with the stated norm valuations.
+
 ### One orthogonal memory window and two successive windows {#sec-ch38-12-memory-window-composition}
 
 `ARGUED` On a real finite inner-product space, let $P,Q$ be orthogonal projections onto two memory windows. For a single-window orthogonal projection $R=R^\top=R^2$, compare its retained energy $\|Rx\|^2$ with $\|QPx\|^2$ on the same unit input. Equality for every input holds exactly when $R=PQP$. Here $T=PQP$ satisfies $T-T^2=[(I-P)QP]^\top[(I-P)QP]$, so $T$ is a projection exactly when $PQ=QP$. In that case $R=PQ$ projects onto the intersection and the two vector reports agree too.
@@ -114,6 +139,59 @@ R=\begin{pmatrix}A&B\\B^\top&B^\top A^+ B\end{pmatrix}.
 $$
 
 Writing $R=VV^\top$ for $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$ gives $V^\top V$ equal to the projector onto $\operatorname{ran}A$, since $BB^\top=A(I-A)$. The minimum real auxiliary dimension is the rank of the defect. For rational realization, fix orthonormal coordinates on $K\oplus L$, assume $A$ has rational entries, and require $R$ to have rational entries in these coordinates. Then $A^+$ is rational by a rational full-rank factorization, and the minimum auxiliary dimension is the fewest columns in a rational Gram factor. Rational $LDL^\top$ reduces the defect to positive rational pivots. For a pivot $a/b$ with positive integers $a,b$, write $ab$ as a sum of four integer squares and divide by $b^2$. This gives at most four columns per pivot, bounding the rational minimum by four times the real minimum. The factor four is sharp for $A=1/8$. Here $A(I-A)=7/64$ is a sum of four rational squares from $(2,1,1,1)/8$. A three-square representation would give $7d^2$ as three integer squares, impossible modulo eight after removing factors of four. The value $1/8$ occurs by applying coordinate projection onto $e_1$ and then projecting onto the rational ray $(1,2,1,1,1)$. [Four-square count in §23.5.1.1](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)
+
+### The exact rational auxiliary dimension in the worst case {#sec-ch38-12-rational-memory-overhead}
+
+`ARGUED` Write $r=\operatorname{rank}(A(I-A))>0$. The minimum rational auxiliary dimension is at most $r+3$, and this bound is attained for every positive rank. In a rational $LDL^\top$ decomposition of the defect, let $H$ be its positive diagonal part of size $r$. The form $\langle1\rangle^{r+3}\oplus(-H)$ has signature $(r+3,r)$. Meyer's theorem gives a rational isotropic vector in any indefinite rational form of dimension at least five. After removing each rational hyperbolic plane, the remaining signature is $(r+3-j,r-j)$, down to $(4,1)$ just before the last removal. The $r$ mutually orthogonal isotropic directions form a subspace whose projection to the negative summand is injective, since the positive summand contains no nonzero isotropic vector. It is thus the graph of a rational map $J$ with $J^\top J=H$. This gives a rational Gram factor of the defect with at most $r+3$ columns.
+
+For sharpness take $A=\operatorname{diag}(1/2,\ldots,1/2,1/8)$ of size $r$. Its defect is $\operatorname{diag}(1/4,\ldots,1/4,7/64)$. The first $r-1$ rows of any Gram factor, scaled by two, are orthogonal unit rational vectors. Rational Householder reflections send them to the first $r-1$ coordinate axes while preserving the lengths and inner products. The last row then needs at least four remaining coordinates by the three-square obstruction for $7/64$. Hence every rational factor has at least $r+3$ columns. This $A$ comes from the direct sum of two-window blocks with coordinate projection followed by projection onto $(1,1)$ for each $1/2$ block and onto $(1,2,1,1,1)$ for the final block.
+
+### Minimum word depths and the uniform gate spectrum {#sec-ch38-12-memory-native-uniform-gate-walk}
+
+**Uniform gate model (`MODEL`).** At every step choose independently and uniformly among the 64 bilateral letters of §38.18. The two factors evolve as independent walks on the 24 Hurwitz units, each multiplying by a uniform choice of the eight units of real part $1/2$. The signed action quotient identifies simultaneous negation of the factors. The projective quotient identifies the two signs independently.
+
+**Depth and spectrum (`ARGUED`).** The ordered two-letter count on one side is $8$ at $1$, $0$ at $-1$, $4$ on each pure coordinate unit, $3$ on each positive-real-part half-unit and $1$ on each negative-real-part half-unit. For a half-unit $(s+m)/2$, a first letter $(1+n)/2$ leaves a second letter of real part $1/2$ exactly when $n\cdot m=2-s$. A pure unit fixes one sign, and the central values follow from inversion. Thus for a signed pair $[a,b]$ the two-step count is $n_2(a)n_2(b)+n_2(-a)n_2(-b)$. Only the negative identity requires three steps. The counts of new actions at depths $0,1,2,3$ are $1,64,222,1$ in the signed group and $1,64,79,0$ in its projective quotient.
+
+For the one-side adjacency, split functions by parity under central negation and choose one representative per sign pair. At $(g,h)$ the even count sums the indicators of $g^{-1}h$ and $-g^{-1}h$ in the alphabet. The odd count $O$ takes their difference. The even operator sums over the two nonidentity cosets of the four-element subgroup of diagonal sign changes in the tetrahedral quotient. It has eigenvalues $8,-4,-4$ on coset-constant functions and vanishes in nine remaining dimensions. The odd square subtracts the two-step counts at opposite signs, giving $O^2=8I+2O$. Its zero trace gives eigenvalues $4,-2$ with multiplicities four and eight. Normalize each by eight. The signed action quotient retains the even–even and odd–odd products. The projective quotient retains the even–even products.
+
+For $t\ge1$, the squared $L^2(\pi)$ distance of the $t$-step density from the uniform density on the respective action group is
+
+$$
+\begin{aligned}
+\text{signed}\quad &4\cdot4^{-t}+20\cdot16^{-t}+64\cdot64^{-t}+64\cdot256^{-t},\\
+\text{projective}\quad &4\cdot4^{-t}+4\cdot16^{-t}.
+\end{aligned}
+$$
+
+The walk starts at identity. Symmetry and transitivity identify the squared density norm with the trace of the transition operator to power $2t$. Removing the constant gives the displayed sums of spectral powers. **Finite replay (`CERT`).** The two twelve-dimensional integer characteristic polynomials and both density laws through eight steps agree with direct quaternion counting.
+
+### Five explicit comparisons with a global linear inverse {#sec-ch38-12-memory-native-five-folded}
+
+**Rational design (`MODEL`).** For the §38.18.4 letter given by conjugation by $(1+i+j+k)/2$, take the rational eigenbasis $1,i+j+k,i-j,i+j-2k$. Its first two vectors have eigenvalue one in the symmetric part and the last two have eigenvalue $-1/2$. In these coordinates the rays $i+2j$ and $i-2j$ have tuples $(0,1,-1/2,1/2)$ and $(0,-1/3,3/2,-1/6)$ and signed readings $2/5,-2/5$. On either plane use $(x,y)\mapsto(cx-3dy,dx+cy)$, where $c=(1-3t^2)/(1+3t^2)$ and $d=2t/(1+3t^2)$. This preserves $x^2+3y^2$. Each row below gives the two parameters for the first ray followed by the two for the second ray.
+
+| Pair | Parameters |
+| ---: | --- |
+| 1 | $(-4/11,0,-1/2,-1/5)$ |
+| 2 | $(-1,0,4,1/12)$ |
+| 3 | $(-5/4,-7/10,-7/12,1/6)$ |
+| 4 | $(2/9,4/5,5/12,4/3)$ |
+| 5 | $(4/3,3/10,9/4,1/3)$ |
+
+**Exact algebraic certificate (`CERT`).** Every symmetric conjugate is $I/4-(3/4)L_aR_b$ for unit imaginary quaternions $a,b$, by the double-sided quaternion representation of $SO(4)$. A reflection commuting with the reference symmetric part changes the sign of the determinant of the carrier without changing its conjugate. Put $Z=ab^\top$ and let $U_x$ be conjugation by $x$ on imaginary quaternions. Then the signed reading at $x$ is $1/4+(3/4)\langle Z,U_x\rangle_{\rm F}$. Adjoin a homogeneous coordinate $s$. Use the nine two-by-two minors of $Z$ and the equation $\|Z\|_{\rm F}^2=s^2$. For each pair $(x,y)$, impose one equation from
+
+$$
+\langle Z,U_x-U_y\rangle_{\rm F}=0,
+\qquad
+\langle Z,U_x+U_y\rangle_{\rm F}+2s/3=0.
+$$
+
+For each of the 32 choices, reduce the rational coefficients modulo $65521$. The five linear forms are independent, leaving five free variables. Substitute into the ten quadratics. Multiplying them by every monomial of degree $d-2$ and taking coefficient rank gives degree-four quotient dimension zero for the 31 branches using any first equation. The all-second branch has degree-three quotient dimension one.
+
+These are upper bounds on the corresponding characteristic-zero quotient dimensions. Before eliminating the linear forms, the dimensions are determined by coefficient ranks of monomial multiples of the homogeneous generators, and reduction modulo the prime cannot increase rank. Every projective point gives a nonzero evaluation at each positive degree, and two distinct points admit two independent evaluations. Thus the 31 branches are empty and the all-second branch has exactly the known reference, represented by $s=1$ and $Z$ the all-ones matrix divided by three.
+
+The five derivatives have rank four modulo the same prime on the tangent basis $c a_0^\top,a_0 c^\top$ with $a_0=(1,1,1)/\sqrt3$ and $c=(1,-1,0),(0,1,-1)$, after a common scaling. They therefore have rank four over the reals. The reference readings are nonzero, giving a local linear inverse for positive-plane displacement in operator norm. Compactness and the exact zero set give the global linear inverse.
+
+For another native letter, transport the two factors independently. Let $n_0=i+j+k$ and write a target factor as $(1+n)/2$. The rational quaternion $p=n+n_0$ satisfies $p n_0=n p$ when $n\ne -n_0$. If $n=-n_0$, use $p=i-j$. Doing this on both sides gives the rational similarity $x\mapsto p x\bar q$ that intertwines the reference and target letters. Its common length scale cancels in every quotient.
 
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 

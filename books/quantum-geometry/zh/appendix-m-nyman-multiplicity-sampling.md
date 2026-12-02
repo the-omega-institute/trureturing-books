@@ -45,13 +45,48 @@ $$
 
 对任意固定的少于 $M$ 个取样点，读数关于权重的线性映射有非零核向量。它的正部和负部是两组不同的非负权重，且所有读数相同，下界允许总质量变化。[取样不足时的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) 此处使用精确读数，有噪声时的误差取决于取样位置。
 
+**正深度向锚点收缩时的噪声放大。** 固定 $M\ge2$ 和两两不同的 $z_1,\ldots,z_{M-1}\in(0,1]$。取锚点 $k_0=0$，其余采样位置由 $r_i=t z_i$ 确定，其中 $0<t\le1$。记 $L(t)$ 为从实权重向量到 $M$ 个原始读数的线性映射。令 $\beta_i=(z_i^2\prod_{h\ne i}(z_i-z_h))^{-1}$，乘积遍及其他正节点。当 $t\downarrow0$ 时，缩放逆算子 $t^M L(t)^{-1}$ 收敛到秩一映射
+
+$$
+R(a)_m=\frac{(-1)^{m+1}\binom{M}{m}}{I_M}
+\sum_{i=1}^{M-1}\beta_i(a_0-a_i),\qquad 1\le m\le M.
+$$
+
+证明在 $0,z_1,\ldots,z_{M-1}$ 处插值多项式 $\sum_{j=1}^M I_jt^jf_j X^{j-1}$。锚点的值是 $t a_0/4$，正节点处的值是 $(a_0-a_i)/((1+k_i)z_i)$。将恢复的权重乘以 $t^M$ 后，较低阶的轮廓系数贡献趋于零，只留下最高阶差商。[缩放逆算子的极限](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.scaled_inverse_tendsto) · [极限的秩](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.limitingMatrix_rank)
+
+读数和权重空间均取最大范数时，任意带符号读数误差的最坏放大率满足
+
+$$
+\lim_{t\downarrow0}t^M\|L(t)^{-1}\|_{\infty\to\infty}
+=\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}
+\left(\left|\sum_i\beta_i\right|+\sum_i|\beta_i|\right)>0.
+$$
+
+括号内第一项来自锚点的读数误差。$M=2$ 时，代入 $I_2=\pi/2$ 与 $\beta_1=1/z_1^2$，该常数等于 $8/(\pi z_1^2)$。这里固定重数上界 $M$ 与深度比例，并在原始系数读数上衡量误差。[误差放大的精确常数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
+
+**只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
+
+先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
+
+$$
+\frac{C(k)}{(1+k)r^2}=\pi f_1 H(r)-\sum_{j=2}^M f_j I_j r^{j-2},\qquad H(r)=\frac{(1+\sqrt{1-r})^2}{r^2}.
+$$
+
+已知 $M$ 时，右侧系数与权重一一对应。$M=1$ 时仅有正函数 $H$ 一列。$M\ge2$ 时，固定取样能确定全部权重，当且仅当 $H$ 的拉格朗日插值多项式的 $r^{M-1}$ 系数非零。该系数为零时，插值多项式次数至多为 $M-2$，于是各列线性相关。[正样本的秩判据](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_injective_iff) · [DLMF 中的差商公式](https://dlmf.nist.gov/3.3.E35)
+
+$M$ 为偶数时，$H$ 的 $M-1$ 阶导数在 $(0,1)$ 内恒负。反复应用罗尔定理可知，次数至多 $M-2$ 的多项式无法在 $M$ 个互异深度处与 $H$ 重合。第一次使用罗尔定理只要求端点连续，所以允许 $k=1$。当 $M\ge3$ 为奇数时，该阶导数在深度零附近为正，在深度一附近为负。在两个区域各取一组严格递增的正深度，对两组深度逐项作线性插值，中间各组仍严格递增。插值多项式的 $M-1$ 次项系数连续变号，因此在某组互异深度上等于零。此时线性取样有非零核，取核向量的正部和负部便得到两组非负权重。
+
 **三个取样点何时足够。** 当重数上界为三，令 $a<b<c$ 为三个不同参数 $k\in[0,1]$ 经 $t=k/(1+k)$ 得到的数。除以正因子 $1-t$ 并作可逆列变换后，取样矩阵每行可写成 $(1,t^2,t^3(1-t))$。行列式分解为
 $
 (b-a)(c-a)(c-b)\bigl[ab+ac+bc-(a+b)(a+c)(b+c)\bigr].
 $
 因此，方括号内非零恰是全部非负权重可由三个精确读数区分的条件。取原参数 $26/79,13/22,52/53$，则 $(a,b,c)=(26,39,52)/105$，方括号中的两个三元式同为 $4394/11025$。此时非零核向量的正部和负部给出两组不同的非负权重，三个读数相同，允许总质量变化。[三个取样点的判据](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
 
-这里的有限反演要求已知重数上界和精确读数。对实际零点，临界线位置由已冻结的经典黎曼猜想定理给出，应用重数三的判据还需要重数上界。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+**平移奇数点取样网格。** 设 $M\ge3$ 为奇数，固定偏移 $0=u_0<\cdots<u_{M-1}<1$，记 $b=1-u_{M-1}$。当 $0<t\le b$ 时，各点深度为 $r_i=t+u_i$，对应的正取样参数为 $k_i=(1-\sqrt{1-r_i})/(1+\sqrt{1-r_i})$。把 $H(r)=(1+\sqrt{1-r})^2/r^2$ 在这些深度处作 Lagrange 插值，记 $r^{M-1}$ 的系数为 $D(t)$。$M$ 个精确读数能确定支撑在 $\{1,\ldots,M\}$ 上的任意实权重，当且仅当 $D(t)\ne0$。在零点处，非零核向量的正部与负部给出一对碰撞，允许总质量变化。[平移网格的分类](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification)
+
+平移保持差商中的分母 $\prod_{j\ne i}(r_i-r_j)$ 不变。差商关于 $t$ 的导数是 $H'$ 在同一批节点处的差商，由差商中值公式，它等于 $H$ 在节点之间某一点的 $M$ 阶导数除以 $(M-1)!$，因此至多为 $-2M$。连续性使割线斜率上界延伸至 $t=b$。当 $t\to0^+$ 时，首个节点贡献正极点，其余项保持有限。于是 $D(b)>0$ 时没有奇异平移，$D(b)=0$ 时仅端点 $b$ 奇异，$D(b)<0$ 时 $(0,b)$ 中恰有一个奇异平移。若该平移量为 $c$，则在 $(0,b]$ 上有 $|D(t)|\ge2M|t-c|$。要把这个系数界转化为有噪声时的权重误差界，还需控制整个取样映射的逆。[差商与导数](https://dlmf.nist.gov/3.3.E36)
+
+这里的有限反演要求已知重数上界和精确读数。对实际零点，临界线位置由已冻结的经典黎曼猜想定理给出，应用任何有限取样判据时，都要求实际重数落在所选上界以内。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 **反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是 $F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n$。
 
