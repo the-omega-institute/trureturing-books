@@ -836,7 +836,9 @@ $$
 
 ## 相关转角的计时 {#ou-isotropic-correlated-turns-details}
 
-`ARGUED` 平均转角余弦为零时，在相邻各对之间引入相关性，仍无法抵消直达弧对数时钟的**平均**超额读数。取 $s=\cos^2 a>1/2$ 且 $a>0$，令 $k=(1-s)/s$，$f(z)=-\log(1+kz)$。从记录中等概率抽取一对弧，记其转角余弦为 $Z$。若 $\mathbb E Z=0$、$v=\mathbb E Z^2$，每对弧的平均超额读数满足下列锐界。
+沿用各向同性标架重置、单位 $K=1$ 和逐对读取直达弧的实验设置，允许不同弧对的转角相关。每对的两腿等长，单腿弧角取短弧支路 $0<a<\pi/4$。令 $s=\cos^2 a$、$k=(1-s)/s\in(0,1)$，并定义 $f(z)=-\log(1+kz)$。第 $j$ 对的转角余弦为 $Z_j$，首尾内积为 $X_j=s+(1-s)Z_j\ge 2s-1>0$。累积的直达弧读数减双腿读数为 $\delta_N=-\sum_{j=1}^N\log X_j+N\log s=\sum_{j=1}^N f(Z_j)$。 [共享零点时钟的独立转角实验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-shared-phase)
+
+`ARGUED` 从记录中等概率抽取一对弧，记其转角余弦为 $Z$。设 $\mathbb E Z=0$、$v=\mathbb E Z^2$。每对弧的**平均**超额读数 $\mathbb E\delta_N/N=\mathbb E f(Z)$ 满足下列锐界。
 
 $$
 \frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
@@ -844,7 +846,11 @@ $$
 
 下界与上界分别由支撑在 $\{-v,1\}$ 与 $\{-1,v\}$ 上的转角分布达到，概率由零均值确定。为得下界，取二次多项式在 $-v$ 处同时匹配 $f$ 及其导数，并在 $1$ 处匹配 $f$。插值余项的符号取决于 $f'''(z)(z+v)^2(z-1)$，其中三阶导数取于中间点，故余项非负。在 $v$ 与 $-1$ 处作相应插值即得上界。由 $f$ 的严格凸性，平均超额读数为零，当且仅当每对弧都几乎必然精确正交。这一推导允许各对弧之间有任意相关性。
 
-`MODEL` 各对之间的相关性会改变谱读数。固定 $t>0$，取充分大的偶数 $N$，令 $s=e^{-t/N}$。把相邻两对分在一起，各给一个互为相反数的转角余弦 $+z,-z$，其中 $0<z\le1$，其顺序可由公平硬币决定。每份记录都有 $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$。由小延迟展开，同一共享四中心时钟的平均相位亏损渐近于 $(At^2z^2/4)(\log N)/N$。前述独立转角实验可以采用完全相同的单个转角分布，同时呈现不同的衰减速率。
+`MODEL` 固定 $t>0$ 与 $0<z\le1$，对充分大的偶数 $N$ 取 $s=e^{-t/N}$。把相邻弧对两两分组，每组的两个转角余弦分别为 $+z$ 和 $-z$，组内顺序由公平硬币决定。每份记录都有 $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$。
+
+从前述实验的完整带符号四中心泊松制备中抽取一次零点纵标 $\Gamma$。这次抽样独立于转角，两份路径记录共用同一纵标。记 $\Phi_{\mathrm P}(x)=\mathbb E e^{ix\Gamma}$，平均相位亏损为 $L_N=\mathbb E[1-\cos(\Gamma\delta_N)]$。当 $x\to0$ 时，$1-\Re\Phi_{\mathrm P}(x)\sim(A_{\mathrm P}/2)|x|\log(1/|x|)$，其中 $A_{\mathrm P}=\sum_r p_r a_{\mathrm P}/Z_{\mathrm P,r}$，$p_r$ 为第 $r$ 个中心的概率，$a_{\mathrm P}$ 为共用泊松宽度，$Z_{\mathrm P,r}$ 为该中心按重数计入完整带符号谱所得的归一化因子。 [泊松时钟的短延迟尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+代入上述 $\delta_N$，得 $L_N\sim(A_{\mathrm P}t^2z^2/4)(\log N)/N$。在前述独立转角实验中令各 $Z_j$ 独立等概率取 $\pm z$，单对转角分布相同，方差同为 $v=z^2$。用同一完整谱制备读取时，独立情形的相位亏损为 $L_N\sim(A_{\mathrm P}tz/4)\sqrt{2/\pi}\,(\log N)/\sqrt N$。
 
 [回到恒速时钟与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
