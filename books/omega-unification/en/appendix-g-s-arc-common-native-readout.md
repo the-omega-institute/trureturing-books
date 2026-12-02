@@ -73,7 +73,9 @@ $$
 
 Equality occurs only at the symmetric split. This dimensionless formula relates the bending energy directly to the measured area fraction. Predicting a physical clock that also responds to acceleration or bending energy requires a coupling law for that response.
 
-`MODEL` The Hopf transport in §38.18 of *Quantum Geometry* gives another way to read the dividing point of the constant-speed S-arc. In its complex position chart take the outer radius $R>0$, and split the diameter into the fractions $p,1-p$ with $0<p<1$. Use the upper semicircle first and the lower one second. Both routes have the same length. With the connection $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$, write $e^{-i\Phi_R(p)}$ for the horizontal phase of the S-arc relative to the upper outer semicircle. The positive half-disk flux for a disk of real center $c$ and radius $r$ is
+`MODEL` The Hopf transport in §38.18 of *Quantum Geometry* gives another way to read the dividing point of the constant-speed S-arc. In its complex position chart take the outer radius $R>0$, and split the diameter into the fractions $p,1-p$ with $0<p<1$. Use the upper semicircle first and the lower one second. Both routes have the same length. With the connection $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$, write $e^{-i\Phi_R(p)}$ for the horizontal phase of the S-arc relative to the upper outer semicircle.
+
+`ARGUED` On the real diameter $A=0$. On the upper boundary put $z=c+r e^{i\theta}$ for $0\le\theta\le\pi$. There $A=(r^2+cr\cos\theta)\,d\theta/(1+c^2+r^2+2cr\cos\theta)$. Integrating gives the following expression. The positive half-disk flux for a disk of real center $c$ and radius $r$ is
 
 $$
 J(c,r)=\frac{\pi}{2}\left[1-\frac{1+c^2-r^2}{\sqrt{(1+c^2+r^2)^2-4c^2r^2}}\right].

@@ -120,7 +120,7 @@ $$
 
 `ARGUED` 令 $Kf=(R_0,R_1,R_2)^{\mathsf T}$，则理想报告是有效权 $y_{\rm eff}=K^{\mathsf T}\lambda$ 的非空子集和。极限 $K$ 的特征值为 $1,-1/2,-1/2$。故对所有充分大的有限 $X$，取 $\lambda=(K^{\mathsf T})^{-1}(2,3,4)^{\mathsf T}/9$ 仍得上述七个值，权重和为一，且由连续性三项均为正。将任意有效权排为 $u\le v\le z$，记最小间距为 $g$。若 $z\le1/2$，则 $v-u,z-v\ge g$ 给出 $z\ge1/3+g$，互补两字又给出 $1-2z\ge g$，故 $g\le1/9$。若 $z>1/2$，因 $z\le\max(a,b,c)<5/9$ 最终成立，互补两字的间距 $2z-1<1/9$。因此，要使绝对误差容限不随截高消失，三个预定起拍足够且必要。只存一个经校准的凸组合时，在所有充分大 $X$ 下，最佳阈值恰为 $\varepsilon<1/18$。凸权使合成误差恰好取遍 $[-\varepsilon,\varepsilon]$，等号处最近两字可报告同一中点。 [有限截高的校准与最优性证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
 
-`MODEL` 若同一仪器的三个起拍共用未知的加性零点，还能容许多大的误差？沿用同一截高的三角素数幂权。字母表取七个非零三拍字。上文的制备证书只覆盖平方范数 $430$ 的四个固定检查点、所列两隐态、$144$ 条可达射线及 $64$ 道双侧门（`CERT`）。 [七字制备复算 `replay()` 与 `counts` 断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)三次带标签的报告是 $S_j=\sum_{k=0}^2w_k f_{j+k}+s+e_j$，下标按模三计算，$w=(a,b,c)$ 依次为余数类 $0,1,2$ 的归一化质量。一次判别只收到这组三次带标签的曝光。共同偏移 $s$ 可为任意实数，不同候选解释可以采用不同的 $s$。闭盒 $[-\epsilon,\epsilon]^3$ 中每个误差三元组都允许。比较两种存储方式：保留 $S_1-S_0,S_2-S_0$，或仅保留一个按已知权重固定的实线性组合。两种都采集三个带标签的起拍，判别目标均为未知字。 [共同零点与误差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191)
+`MODEL` 若同一仪器的三个起拍共用未知的加性零点，还能容许多大的误差？沿用同一截高的三角素数幂权。字母表取七个非零三拍字。上文的制备证书只覆盖平方范数 $430$ 的四个固定检查点、所列两隐态、$144$ 条可达射线及 $64$ 道双侧门（`CERT`）。 [七字制备复算 `replay()` 与 `counts` 断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)三次带标签的报告是 $S_j=\sum_{k=0}^2w_k f_{j+k}+s+e_j$，下标按模三计算，$w=(a,b,c)$ 依次为余数类 $0,1,2$ 的归一化质量。一次判别只收到这组三次带标签的曝光。共同偏移 $s$ 可为任意实数，不同候选解释可以采用不同的 $s$。闭盒 $[-\epsilon,\epsilon]^3$ 中每个误差三元组都允许。比较两种存储方式：保留 $S_1-S_0,S_2-S_0$，或仅保留一个按已知权重固定的实线性组合。两种都采集三个带标签的起拍，判别目标均为未知字。 [共同零点与误差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191) [素数三拍读数的精确有理复算](https://github.com/the-omega-institute/trureturing-books/blob/b5e3a7d4cd4cec1c881ab5243c93fd9dcb1ebd95/books/omega-unification/replay/prime-exposure-quotient.py)
 
 `ARGUED` 设 $m,q,M$ 是从小到大排列的三权，$A=M-m>0$。两个差分保留报告模去共同平移后的全部信息。设 $K_{ji}=w_{i-j\bmod3}$，并记 $z=K(f-h)$。偏移之差取 $z$ 的最大与最小分量的中点，即可把这两端居中。此时剩余差向量的最大范数最小，等于极差的一半。两份误差之差恰好取遍 $[-2\epsilon,2\epsilon]^3$，所以首次允许共报的半径是极差的四分之一。全一字与单一位字或双一位字的理想差有极差 $A$。两个不同的同字重字给出两列之差。它包含一个绝对值为 $A$ 的分量，且三项之和为零，故极差至少为 $A$；跨两种非常字重时，去掉常数后，同一列的两倍有极差 $2A$，不同两列逐项相加有极差 $A$。所以最近字对的锐半径是 $r_2=A/4$。一个线性数若要消去未知零点，其三个系数之和必须为零；缩放至一范数为二后，其合成误差可取遍 $[-2\epsilon,2\epsilon]$。记这种单数存储的最优逐次曝光误差半径为 $r_1$。两种协议都要求实际误差界严格小于相应半径。 [七个字的距离与单线性读数的最优性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191)
 
@@ -135,9 +135,9 @@ Q_0=(-1,11,18,2),\quad Q_1=(1,5,10,18),\quad
 Q_2=(-6,10,5,17),\quad Q_3=(-2,-2,-9,19).
 $$
 
-三个邻积为 $270,400,270$，两个隔点内积均为 $240$，直达内积为 $-144$。两处转向均为直角，三段端点重叠积等于直达绝对重叠 $8/25$。 [四点坐标与直接复算](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/omega-unification/zh/ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md?plain=1#L59-L64)
+三条腿的重叠分子为 $270,400,270$，两个隔点分子均为 $240$，直达分子为 $-144$。两处转向均为直角，三条腿归一化重叠的乘积等于直弧绝对重叠 $8/25$。 [四点坐标与直接复算](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/omega-unification/zh/ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md?plain=1#L59-L64)
 
-`MODEL` 若用实际零点目录选壳或制备，临界线仍取经典黎曼猜想为输入。 [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+`MODEL` 若用实际零点目录选壳或制备，[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出目录中非平凡零点的位置。 [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
 

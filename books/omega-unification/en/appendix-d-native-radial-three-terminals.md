@@ -119,7 +119,7 @@ Allowing direct mixtures of coset and component patterns attains the bound. With
 **Which component mixtures can a graph realize?** `ARGUED` Every finite graph with the prescribed tables satisfies
 
 $$
-\frac1{60}<q\le\frac{167}{3600}.
+\frac1{60}<q<\frac{167}{3600}.
 $$
 
 Average the laws obtained from the six terminal permutations. Each comes from a graph in the same class with the same tables and the same $q$. The inequalities applied to each graph below are linear in its terminal law. Let $a,b,t$ be the probabilities that all three terminals share a coset and occupy one, two, or three $T$ components, respectively, so $q=3t/8$. Write $p_1,\ldots,p_6$ for the masses of the six classes in the order of the triangle count above. Independent ray choices per component and the two prescribed pair marginals give
@@ -149,6 +149,10 @@ $$
 q\ge\frac1{60}+\frac{1}{625\cdot12^N}.
 $$
 Any sequence of graphs approaching $1/60$ must have its vertex count tend to infinity.
+
+Equality at the upper endpoint requires $b=0$. Contract edges with $y=0$ and discard loops and constant edges. Every remaining edge has $x>z$ and $y>0$. Call an edge with $z=0$ hard. The tables exclude hard edges directly between terminals. Suppose a path between two terminals avoids the third terminal and all its hard neighbors. Give the path and the third terminal one ray and all other vertices a ray of another coset. Select equality on the path and the positive $z$ term on edges from the third terminal to the path. This gives positive weight to exactly two connected terminals in one coset. If $b=0$, the shortest path between any two terminals thus has length $d\ge2$, and an interior vertex must have a hard edge to the third terminal. Hence $d\le1+\lfloor d/2\rfloor$, forcing $d=2$. Applying the path argument to each route through the midpoint $s$ to the third terminal forces all three terminals to have hard edges to $s$.
+
+Delete one such arm and let $X,Y,Z$ be the effective weights between its endpoints. Restoring the arm gives equal-ray probability $xX/(xX+8yY)\ge1/5$ since $x\ge2y$ and $X\ge Y$. Condition on one terminal agreeing with $s$, contract them, and apply the same estimate at a second terminal. When both agree with $s$, the hard arms connect them in $T$. Their connection probability is exactly $1/25$, so both estimates are equalities. Rotating the terminal order gives $x=2y$ on every arm and $X=Y$ after each deletion. Two-terminal closure then gives $X=Y=Z$. A uniform table has zero $T$-connection probability, whereas any alternate path could be selected with positive weight by giving every vertex the same ray. Thus all three arms are bridges. The remaining branches sum to constants, leaving three $(2,1,0)$ arms. Given the central ray, each terminal chooses the three cosets with probabilities $1/5,2/5,2/5$. Two terminals share a coset with probability $9/25$, contradicting the prescribed $17/50$. Hence $b>0$. [Excluding the upper endpoint](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353890847)
 
 The same split also excludes weaker hidden arms. When the second terminal lies in the third coset, $X+Z-2Y\ge0$ gives $p_3/288+p_5/864-2p_6/384\ge0$, or $3-30a-25b-60q\ge0$. Let $c$ be the probability that exactly two terminals share a coset and that this pair is connected. Counting the three possible connections gives $3a+b+c=3/25$. The probability of complete ray agreement therefore satisfies
 $$
