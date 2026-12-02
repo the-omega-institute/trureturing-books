@@ -6,6 +6,8 @@ rotor steps and do not require those dilated scales to be prime powers.
 """
 from argparse import ArgumentParser
 from bisect import bisect_left, bisect_right
+from fractions import Fraction
+from itertools import product
 from math import isqrt
 
 from flint import arb, ctx
@@ -223,13 +225,97 @@ def verify_two_turns():
         print(length, first_count, second_count, success.str(13), margin.str(13))
 
 
+def native_seed_outputs():
+    """Return twice the signed quaternions obtained at the identity."""
+    trigrams = list(product((-1, 1), repeat=3))
+    outputs = []
+    for x, y, z in trigrams:
+        for a, b, c in trigrams:
+            # (1,x,y,z)(1,-a,-b,-c), before division by four.
+            raw = (1+x*a+y*b+z*c, x-a-y*c+z*b, y-b-z*a+x*c, z-c-x*b+y*a)
+            assert all(component % 2 == 0 for component in raw)
+            outputs.append(tuple(component//2 for component in raw))
+    return outputs
+
+
+def prime_power_base(value):
+    """Trial division suffices for the short intervals adjoining the bisectors."""
+    if value < 2:
+        return None
+    for divisor in range(2, isqrt(value)+1):
+        if value % divisor == 0:
+            while value % divisor == 0:
+                value //= divisor
+            return divisor if value == 1 else None
+    return value
+
+
+def verify_native_references():
+    outputs = native_seed_outputs()
+    axes = {tuple(sign*2 if j == axis else 0 for j in range(4))
+            for axis in range(4) for sign in (-1, 1)}
+    halves = set(product((-1, 1), repeat=4))
+    complete = set(outputs) | {tuple(-x for x in r) for r in outputs}
+    assert len(outputs) == 64 and len(set(outputs)) == 23
+    assert complete == axes | halves
+    assert complete - set(outputs) == {(-2, 0, 0, 0)}
+    assert sum(r in axes for r in outputs) == 32
+    print("64 addresses, 23 outputs, 24 after calibrated sign reversal")
+
+    # Both mounted arcs have cos(delta)=24/25, sin(delta)=7/25.
+    # The tangent is v/(k sqrt(2)); the midpoint is (1,1,0,0)/sqrt(2).
+    for k, v, targets in (
+        (1, (1, -1, 0, 0), (Fraction(289, 1250), Fraction(288, 625))),
+        (3, (1, -1, 4, 0), (Fraction(169, 450), Fraction(169, 450))),
+    ):
+        ends = [tuple(24*k*m + sign*7*t for m, t in zip((1, 1, 0, 0), v))
+                for sign in (-1, 1)]
+        for library, expected in zip((axes, complete), targets):
+            numerator = max(min(sum(x*y for x, y in zip(r, end)) for end in ends)
+                            for r in library)
+            assert numerator > 0 and Fraction(numerator**2, 5000*k*k) == expected
+
+    scale = arb(5000)
+    neighbors = ((15649, 15661), (153623, 153641), (1507211, 1507229), (14786221, 14786227))
+    for turn in (0, 1):
+        distances = []
+        for quarter in (1, 3):
+            center = scale * (period*(turn + arb(quarter)/4)).exp()
+            below = floor_certified(center)
+            assert below < center < below+1
+            above = below+1
+            while prime_power_base(below) is None:
+                below -= 1
+            while prime_power_base(above) is None:
+                above += 1
+            assert scale*(period*turn).exp() < below < above < scale*(period*(turn+1)).exp()
+            assert (below, above) == neighbors[2*turn + quarter//2]
+            distances.extend([((center/below).log()/period, below),
+                              ((above/center).log()/period, above)])
+            print("Turn", turn, "quarter", quarter, "adjacent prime powers", below, above)
+        gap, witness = min(distances, key=lambda pair: float(pair[0]))
+        assert all(gap < other for other, sample in distances if sample != witness)
+        angle = arb.pi()*gap
+        margin = (angle.cos()+angle.sin())/arb(2).sqrt()
+        assert witness == (15661, 14786221)[turn]
+        rounded = (707116254243, 707106784384)[turn]
+        assert rounded < margin*10**12 < rounded+1
+        print("Worst-sample native margin", margin.str(15), "at", witness)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--two-turns", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--native-references", action="store_true",
+                       help="check finite gate outputs and prime-power bisector margins")
+    modes.add_argument("--two-turns", action="store_true",
                         help="check sheet classification and signed-reference margins on two turns")
-    if parser.parse_args().two_turns:
+    args = parser.parse_args()
+    if args.native_references:
+        verify_native_references()
+    elif args.two_turns:
         verify_two_turns()
     else:
         verify()
