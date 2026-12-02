@@ -1,6 +1,6 @@
 # 附录 B 受控术语词典、六层证据总账与实时形式化统计
 
-本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供四份核心速查总表：全书受控中英术语与数学符号词典、六层认识论证据分层总账、交互实验室 `OMEGA//UNIFY` 与九幅双语定制静态图索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。上游复算仓库结构、`ShellProjection.lean` 与 34 支代表性脚本索引见 [附录 A](appendix-a.md)。
+本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供五份核心速查总表：全书受控中英术语与数学符号词典（B.1）、六层认识论证据分层总账（B.2）、各章实验、影片与静态图索引（B.3）、基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建期实时生成的全书形式化验证统计（B.4），以及**全书重组章节与九篇附录对十大已知物理支柱的全景匹配与跨卷组合总图**（[B.5](appendix-b-known-physics-atlas.md)）。原附于本附录下的自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书现已独立归入 [附录 I](appendix-i.md)；上游复算仓库与脚本索引见 [附录 A](appendix-a.md)。[第十五章的影片与工作台](ch15-unified-verdict-and-open-roadmap.md#watch-four-question-ledger)中，影片梳理四问的条件与开放问题，工作台可复算球壳、绕数和记忆秩等例子。
 
 ## B.1 受控双语术语与核心符号词典 {#sec-ou-appb-glossary}
 
@@ -47,11 +47,7 @@
 指标 $\iota=(\ell,\iota_\ell)$ 遍历 `PrimePadicIso`：$\ell$ 为素数，$\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ 为域同构。库中的 [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) 表示存在 $H\ne0$、$\alpha\in\mathbb R$、$e:\mathbb N\to\mathbb R$，使
 
 $$
-\begin{aligned}
-|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
-|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{每个 }\iota),\\
-\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ 充分大}).
-\end{aligned}
+\begin{aligned} |\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\ |\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{每个 }\iota),\\ \alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ 充分大}). \end{aligned}
 $$
 
 $e_\ell$ 不要求非负。例如常值族 $z_\iota=2$ 可取 $H=1/2$、$\alpha=-\log2$、$e_\ell=0$，得到负的高度上界（手工代入，`ARGUED`）。乘积公式的非负性适用于下面的恒等族 $1$。
@@ -71,8 +67,7 @@ $e_\ell$ 不要求非负。例如常值族 $z_\iota=2$ 可取 $H=1/2$、$\alpha=
 则
 
 $$
-\operatorname{HeightLe}\left(\alpha+2\delta+kg,
-\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
 $$
 
 此外，对任意实数 $c$，$\operatorname{HeightLe}(c,1)\Rightarrow0\le c$。
@@ -93,20 +88,13 @@ $$
 `heightLe_volume_rows` 用粗行补成基，再调用上述行列式界；`heightLe_volume_ratio_sq` 则汇总各次提升的高度界。对满足完整 `IsFitFamily` 条件的辅助扭曲，非零体积比 $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ 满足
 
 $$
-\begin{aligned}
-\operatorname{HeightLe}(V+2\delta+Db,Z),\\
-\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
-\end{aligned}
+\begin{aligned} \operatorname{HeightLe}(V+2\delta+Db,Z),\qquad \operatorname{HeightLe}(2D(2B-h),Z^{-2}). \end{aligned}
 $$
 
 [高度在乘积中相加](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul)，[平方使上界加倍](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow)。由 $Z^2Z^{-2}=1$，乘积公式给出
 
 $$
-\begin{aligned}
-0&\le2(V+2\delta+Db)+2D(2B-h),\\
-D(h-2B-b)&\le V+2\delta,\\
-D(h-3B)&\le V+2\delta\qquad(b\le B).
-\end{aligned}
+\begin{aligned} 0&\le2(V+2\delta+Db)+2D(2B-h),\qquad D(h-2B-b)\le V+2\delta,\qquad D(h-3B)\le V+2\delta\quad(b\le B). \end{aligned}
 $$
 
 最后一行就是 `integral_forms_long` 的“整形式必须长”。这两个高度输入与 Theorem C 的完整应用在此属于外部源码证据，不沿用上方定理盒的徽章。即使最终只取经典 $\zeta$，原证明仍构造带合适同余与分母界的辅助扭曲、控制单次提升的 Hecke 特殊值比，并支付补基与归一化代价；目标狄利克雷特征取平凡并不会自动删除它们。
@@ -143,7 +131,7 @@ $$
 每个非固定二元镜像轨道只取一个代表；不同代表及其镜像占据互不相交的标准基坐标，同一零点的不同重数副本也正交。因此这些向量的普通希尔伯特 Gram 矩阵为 $2I$，而 $Jv_{n,k}=-v_{n,k}$，故实际镜像 Gram 矩阵为 $-2I$。每个所选轨道贡献恰好 $m_n$ 个负特征值；镜像固定恰等价于零点在临界线上，且解析重数为正，得到最后的等价。完整证明由 Lean 内核检查。
 :::
 
-该计数对临界线外零点的存在保持条件式。结合第三章引述的外部 RH 形式化事实，可推出每个 $T$ 的 $\kappa_T=0$（组合这两层证据的手工推导，`ARGUED`）；上面的内核定理本身给出精确惯性公式。
+上面的冻结定理给出镜像 Gram 矩阵的精确惯性。由第三章的临界线定理 [@thm-ou-ch03-imported-rh]，每个非平凡零点都是镜像不动点。因此对每个 $T$ 都有 $\kappa_T=0$（本文推论，`ARGUED`）。
 
 若通过有限个预解式方向观察一个厄米型，怎样保证负方向没有被遗漏？一个充分保证是这些方向张成整个待测空间。先看两点手算（`ARGUED`）：取支撑点 $x_0=0,x_1=1$、中心 $z=-1$，连续两阶倒数幂给出 $C=\begin{pmatrix}1&1\\1/2&1/4\end{pmatrix}$，且 $\det C=-1/4\ne0$。两个方向确实独立；一般情形由同一个 Vandermonde 机制控制。
 
@@ -550,8 +538,8 @@ $$
 
 | 证据层级与徽章 | 验证机制与数据来源 | 逻辑边界与公理责任 | 全书代表内容与交叉入口 |
 | :--- | :--- | :--- | :--- |
-| **第 1 层 · Lean 4 冻结内核锚点**（`LEAN ✓`） | `the-omega-institute/trureturing@dev` 所钉提交 [{commit}](trureturing:) 上的冻结声明（同时涵盖零公理 `OmegaInit`/`OmegaMath` 基座与经典 `Mathlib` 对照锚点） | 经 Lean 4 内核完整校验并写入 `Golden/Frozen/state/`；按所钉快照的公理元数据区分为零公理（`axioms: []`）、已记录标准公理侧与快照未记录公理闭包的冻结声明，实时计数见 [§B.4](#sec-ou-appb-live-stats) | 有理射影重叠与凯莱正交旋转、无 $\pi$ 哈尔矩与彼得—魏尔正交、有理拉格朗日—格拉姆与舒尔补极小、赫维茨 $F_3$ 伴随单射与模方 5 赫克谱界 |
-| **第 2 层 · 外部已形式化 RH/GRH 边界**（外部形式化事实） | 2026 年 11 月 21 日 Lean FRO 与 Mathlib Initiative 联合确认的 [Alpöge 黎曼猜想形式化证明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) | 作为外部独立形式化里程碑予以引述，明确区隔于本书采用的有限高度算术包围检验，且绝不自动赋予物理匹配模型或选权假设任何形式化背书 | [第三章](ch03-riemann-zeros-fejer-and-landau.md) 临界线零点谱底座与 [第十二章](ch12-shared-arithmetic-clock.md) 算术钟有限高度区间边界 |
+| **第 1 层 · Lean 4 冻结内核锚点**（`LEAN ✓`） | `the-omega-institute/trureturing@dev` 所钉提交 [{commit}](trureturing:) 上的冻结声明（同时涵盖零公理 `OmegaInit`/`OmegaMath` 基座与经典 `Mathlib` 对照锚点） | 经 Lean 4 内核完整校验并写入 `Golden/Frozen/state/`；按所钉快照的公理元数据区分为零公理（`axioms: []`）、已记录标准公理侧与快照未记录公理闭包的冻结声明，实时计数见 [§B.4](#sec-ou-appb-live-stats) | 经典 RH 与狄利克雷 GRH（[@thm-ou-ch03-imported-rh]）、有理射影重叠与凯莱正交旋转、无 $\pi$ 哈尔矩与彼得—魏尔正交、有理拉格朗日—格拉姆与舒尔补极小、赫维茨 $F_3$ 伴随单射与模方 5 赫克谱界 |
+| **第 2 层 · 原始证明的独立核验** | 2026 年 11 月 21 日 Lean FRO 与 Mathlib Initiative 联合确认的 [Alpöge 黎曼猜想形式化证明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) | 社区核验记录给出原始证明的来源。书中使用的移植版对应上一行的冻结声明。有限高度区间和物理模型各自另列证据 | [第三章](ch03-riemann-zeros-fejer-and-landau.md) 临界线零点谱底座与 [第十二章](ch12-shared-arithmetic-clock.md) 算术钟有限高度区间边界 |
 | **第 3 层 · 书面证明与文献边界**（`ARGUED`） | 作者与评审逐行核验的代数、分析与组合证明（载于 `Ω复算说明.md` 与 9 份专题档案）及注明出处的文献定论 | 不佩戴 `LEAN ✓` 内核徽章；须满足前提透明、反例可核对，部分纯代数核心具备后续下沉 Lean 形式化的条件 | 单正谱迹 $r \le 189$ 凸性排除（[第五章](ch05-kinetic-trace-and-uv-ceilings.md)）、三代轮换 $\|[T,X]\|_{\mathrm{HS}} > 0.0414$ 与 42 圈 CP 下界（[第八章](ch08-flavor-hierarchy-and-ckm.md)）、Gauss–Radau 极值与伯恩斯坦证书框架（[第十二章](ch12-shared-arithmetic-clock.md)）及 PDG 实测输入边界 |
 | **第 4 层 · 计算证书与数值实验诊断**（`NUM`） | 组织实验库 `trureturing-experiments`（`experiments/ch39-omega-research/replay/`）1,785 文件复算归档中的 `Fraction` / `python-flint`（Arb、`fmpq_mat`）断言脚本、`Init`-重放的 `ShellProjection.lean`（`rfl`），以及 `OMEGA//UNIFY` 交互实验室的浏览器实时数值诊断 | 精确有理、Arb 与 `rfl` 复算证书具零浮点舍入漂移保证，严格依赖所声明的输入区间与截断前提；实验室实时数值诊断（如有限相位网格上的双精度雅可比本征值计算）显式披露精度与抽样边界；上游独立 `ShellProjection.lean` 归此层，不并入 `trureturing@dev` 冻结统计 | 平方半径 17 九点壳压缩（[附录 A §A.2](appendix-a.md#sec-ou-appa-shell-projection)）、35 位第七时间码 `32071996606`（[第十二章](ch12-shared-arithmetic-clock.md)）、单调权 $> 1/4$ 排斥与 105 圈联合零点见证（[第十三章](ch13-winding-ladder-and-joint-vacuum.md)）、$38 \to 19$ 最小辅助记忆秩阶梯（[第十四章](ch14-624-channels-and-memory-rank.md)） |
 | **第 5 层 · 模型内有效构造**（`MODEL`） | 明确写明全部额外表示、势函数、标尺与权重输入的有效构造（对应四问中 **4/4** 的模型内通过分支） | 严禁冒充无参数第一性原理推导；每条构造必须同页并列其外生自由度与灵敏度账单 | $r = 400$ 两圈规范交汇与秩五中性希格斯门户（[第 5–6 章](ch05-kinetic-trace-and-uv-ceilings.md)）、54 模矩阵希格斯味拟合与 $\mathrm{U}(1)_X$ 重子三重完备（[第 8–9 章](ch08-flavor-hierarchy-and-ckm.md)）、四层热核曲率窗（[第十一章](ch11-induced-gravity-and-dark-energy.md)）与 105 圈 100 维权族（[第十三章](ch13-winding-ladder-and-joint-vacuum.md)） |
@@ -564,7 +552,7 @@ $$
 给定库中完整的 `ZeroData` $Z$，包括互异零点 $\rho_n$、精确解析重数 $m_n$、穷尽性、两种对称及局部有限性。令 $I_Z=\{(n,k)\in\mathbb N^2:k<m_n\}$，$H_Z=\ell^2(I_Z;\mathbb C)$。同高镜像保持重数，因而诱导坐标对合 $\sigma$ 与自伴对合等距算子 $(J_Z\psi)(v)=\psi(\sigma v)$。记 $[\psi,\phi]_Z=\langle\psi,J_Z\phi\rangle$，并令 $C_Z$ 为对角系数 $c_n=(\rho_n-1)/\rho_n$ 定义的有界凯莱算子。
 
 ::: {.theorem #thm-ou-appb-mirror-j-unitarity title="镜像凯莱守恒与严格负方向" lean="D5/S3/Midline/Cayley/CanonicalZetaCayleyJUnitary.zeroCayleyOperator_j_unitary D5/S3/Midline/Cayley/CanonicalZetaMirrorFundamentalSymmetry.mirror_odd_vector_strictly_negative"}
-对任意上述 `ZeroData` $Z$，不添加 RH 假设，恒有
+对任意上述 `ZeroData` $Z$，仅由零点的镜像对称即得
 
 $$
 C_Z^*J_ZC_Z=J_Z.
@@ -635,7 +623,7 @@ $$
 =(1+a)(I_n-P)-((n-1)a-1)P=G_n.
 $$
 
-所以缺失的并非源方向，而是联合端口的正性检验。这里的子矩阵只取固定观测向量的子列表，未检验它们的任意线性组合。对任意固定上限 $r\ge2$，取 $n=r+1$，便得到所有至多 $r$ 端口的主子矩阵正定而整体不定的例子；有限窗口的核正性须控制任意系数的完整二次型。这些是代数模型，不声称来自实际零点，也不改变第三章所引的外部 RH 事实。
+所以缺失的并非源方向，而是联合端口的正性检验。这里的子矩阵只取固定观测向量的子列表，未检验它们的任意线性组合。对任意固定上限 $r\ge2$，取 $n=r+1$，便得到所有至多 $r$ 端口的主子矩阵正定而整体不定的例子；有限窗口的核正性须控制任意系数的完整二次型。这里的节点和矩阵取自代数模型；实际零点的位置见第三章的冻结定理 [@thm-ou-ch03-imported-rh]。
 :::
 
 完整 Gram 检验还须留意消元块的零方向。严格正定块可以直接求逆；奇异半正定块中的自配对为零方向，却仍可能与其余端口发生非零交叉配对。仅把逆换成伪逆，会漏掉这一障碍。
@@ -739,7 +727,7 @@ $$
 误差 $E=\eta\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ 达到该误差上界，并在阈值处使此见证的二次型恰为零。因此严格阈值对这个固定见证的逐项误差保证是锐的；它不声称是所有负方向检测方法的极限。精确可逆性适用于每个 $h>0$，而该认证所允许的 Gram 误差随 $h\to0$ 按平方尺度缩小；这里未控制节点误差或无限谱尾项。
 :::
 
-因此，函数方程给出的镜像守恒允许正、负方向相互配平；第三章单位圆条件要求的是每个凯莱系数自身的模长等于 $1$。把前者用于独立谱证明时，还须证明额外的正定性或相应的普通酉性条件。已知外部 RH 证明可以支持临界线结论，却不会仅凭这条镜像恒等式给出独立的希尔伯特—波利亚算子构造。
+因此，函数方程给出的镜像守恒允许正、负方向相互配平；第三章单位圆条件要求的是每个凯莱系数自身的模长等于 $1$。把前者用于独立谱证明时，还须证明额外的正定性或相应的普通酉性条件。冻结定理给出了零点的位置。独立的希尔伯特—波利亚路线仍须构造满足上述正定性条件的算子。
 
 ### B.2.2 Theta 链：首步 Gram、整体体积与最弱方向 {#sec-ou-appb-theta-chain-volume}
 
@@ -927,12 +915,7 @@ $$
 设 $P$ 满足原库的完整参数条件，固定层 $s$、素数 $p$ 及到 $\mathbb C_p$ 的局部嵌入，且 $\chi_d(p)\ne1$。指标为 $X=\Phi_s\times\{*\}$；$|\alpha|=\sum_x\alpha_x$。取 $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ 且 $\Theta(0)=1$，非负函数 $N$ 定义在 $X$ 上的多重指标上。假设 `IsCarriedBy(N,1,Θ)` 与 `IsCarriedBy(N,5,Θ⁻¹)`：对 $H=\Theta$ 或 $\Theta^{-1}$ 的每个系数 $H_\alpha$，可将 $\alpha$ 分成相应的 $1$ 或 $5$ 份，使各份 $N$ 值之积至少为 $|H_\alpha|_p$。给定多重指标 $n$ 与 $i,y:\Phi_s\to\mathbb N$，假设库中的完整 `IsFrobPacking(p,n,i,y)` 条件成立（将 $n_\sigma=n_{(\sigma,*)}$ 识别）。则存在 $b,\tau\le n$ 及六个多重指标 $\alpha_1,\ldots,\alpha_6$，满足
 
 $$
-\begin{aligned}
-|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
-|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
-\prod_{j=1}^6N(\alpha_j)&\ge
-p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
-\end{aligned}
+\begin{aligned} |b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\qquad |\tau|=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\qquad \prod_{j=1}^6N(\alpha_j)\ge p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}. \end{aligned}
 $$
 :::
 
@@ -954,17 +937,25 @@ $$
 
 这个组合明确了算术估计要完成的任务；它本身没有补出新的 $M=1$ 算术上界。紧凑版的 [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28)实际在相容的共同模数下处理全部特征：无零扭曲消掉留数和中的全部负项，而任一目标零点贡献正整数重数。Brox 的固定模数余项衰减作用于估计端，并不代替这一步非抵消选择。简单的是变换的极点，$m$ 仍可大于 $1$；因此这不证明零点单重性，也不把 Dirichlet 论证扩展为一般 Dedekind、Hecke 或 Artin GRH，更不构成独立于原算术证明的人类证明。
 
-## B.3 交互实验室与全书九幅静态图索引 {#sec-ou-appb-media-map}
+## B.3 各章实验、影片与静态图 {#sec-ou-appb-media-map}
 
-本书配有一座五卡联动的交互三维与数值实验室 **`OMEGA//UNIFY`**（目录标识 `behrend-unification-lab`），以及 **9 幅双语定制语义静态图**（由 `books/omega-unification/figures/` 下的脚本按主题与印刷版统一配色角色生成：绿色与蓝色保留给 Lean 核验与零公理内核、紫色标记书面证明与精确证书及已证锐障、琥珀色标记当前模型选择、红色严格保留给开放前沿）。下表先列出交互实验室全部五张实验卡的部署位置与操控对象：
+从本章实验卡可打开完整工作台。各章影片提供双语镜头菜单，可按主题选看。
 
 | 实验室代号与实验卡 ID | 核心实验对象与实时读数 | 正文嵌入章 | 综合工作台入口 |
 | :--- | :--- | :---: | :---: |
-| **`OMEGA//UNIFY`** · `shell-clocks` | 十九点贝伦德球壳（$r^2 = 867$，底层 135 原边）三维分布、选定弦类弧与双四元数时钟相位联动 | [第一章](ch01-behrend-shell-and-frequencies.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
+| **`OMEGA//PHASE`** | 虚轴夹角、临界线、凯莱旋转与三重对称 | [2](ch02-quaternion-clocks-and-haar-zeros.md), [3](ch03-riemann-zeros-fejer-and-landau.md), [8](ch08-flavor-hierarchy-and-ckm.md), [9](ch09-proton-stability-and-baryon-triality.md) | 点卡下方的全屏链接 |
+| **`OMEGA//BALANCE`** | 阈值投影、左右迹权与等深真空 | [4](ch04-gauge-crossings-and-monotone-barriers.md), [5](ch05-kinetic-trace-and-uv-ceilings.md), [6](ch06-higgs-portals-and-electroweak-scale.md) | 点卡下方的全屏链接 |
+| **`OMEGA//CURVATURE`** | 铰链角亏与四层真空抵消 | [10](ch10-regge-gravity-and-spin2.md), [11](ch11-induced-gravity-and-dark-energy.md) | 点卡下方的全屏链接 |
+| **`OMEGA//UNIFY`** · `shell-clocks` · `closest-pair` | 十九点贝伦德球壳（$r^2 = 867$，底层 135 原边）的弦类与双钟相位。最近点对卡比较三颗完整对角壳的最短平方弦长 | [第一章](ch01-behrend-shell-and-frequencies.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `three-gen-gap` | 五种荷质量谱随双钟角滑动，实时对比站点方差分界 $T$、固定分界 $9$ 与全环面三轻模共同谱隙 $(8.685, 9.6)$ | [第七章](ch07-chiral-three-generations.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `clock-bands` | 共同算术钟前六项约束下的三高度带 $B$ 谱权浓缩（$>99.931\%$）与第七项 35 位码分离 | [第十二章](ch12-shared-arithmetic-clock.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `winding-ladder` | 529 面双钟作用的 $19 \to 21 \to 27 \to 31 \to 36 \to 105$ 绕数阶梯与单调权 $> 1/4$ 能隙 | [第十三章](ch13-winding-ladder-and-joint-vacuum.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `memory-rank` | 旧壳修正弦距截止 $D$ 滑动下的 $38 \to 19$ 三时钟最小辅助记忆秩阶梯与 $D = 392$ 对称槛 | [第十四章](ch14-624-channels-and-memory-rank.md) | [第十五章](ch15-unified-verdict-and-open-roadmap.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `nyquist-projection-bridge` | 三维三元球平滑素旋子螺线（`1×` 零误差）对比平直切轴 $1 + x^2 = 1/\kappa$ 误差放大与 $\operatorname{Re}(\rho) = 1/2$ 投影桥 | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `four-step-gram-adelic-seesaw` | 正定格拉姆协体积、阿代尔乘积下界与尺度 $X = 64$ 处 $E_{64}(m) = 64/m + m$ 的 $m_* = 8$ 平方根拉锯锁定 | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `heap-equivalence-double-orthogonality` | 极小圆弧无源流群等价 $(a,b)\sim_\Omega(c,d)$、一次正交空间展开（$\kappa=1/2$）与两次正交时间闭合（$\kappa=0$） | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `taiji-clifford-hopf-s-arc` | 三维真太极 $\kappa_+ = \kappa_- = 1/2$ 克利福德环面、$\mathrm{Lk} = +1$ 霍普夫互锁与零 $\pi$ 太极 S 弧 $\frac{1}{2}+\frac{1}{2}\equiv 1$ | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `hexagram-mod4-gates-and-red-lines` | 64 卦双侧 $\Omega\text{-FRACTRAN}$ 模 4 门 `8 + 24 + 32 = 64` 分裂、$M_6 = 30{,}030$ 罗宾裕度与三大 `OPEN` 红线 | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
 
 下表逐一索引全书全部 **9 幅双语定制语义静态图**：
 
