@@ -365,7 +365,7 @@ For rotations through $\theta,\phi$ on two orthogonal coordinate planes, put $x=
 $$
 \gamma_W^2=\min\{2x^2,\,2y^2,\,(x^2+y^2)/2\}.
 $$
-For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The frozen classical RH supplies six-prime address coverage, and the quaternion calibration determines the gap order and coefficient.
+For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the zeros used in sampling. The depth-one frequency estimate gives six-prime address coverage, and the quaternion calibration determines the gap order and leading coefficient.
 
 ### Transporting probes and reinstalling the native register {#ou-native-square-table-frame-covariance}
 
@@ -377,7 +377,7 @@ A rational example shows how reinstalling the probes changes the observation at 
 $$
 C_r(i)=(-15i+16j+12k)/25,\qquad \gamma_{C_r}^2=288/625 .
 $$
-After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference, and the frozen classical RH supplies six-prime address coverage.
+After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference. For samples from the zeros located by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), six-prime address coverage follows from the depth-one frequency estimate.
 
 ### The relabeling gap for unpaired prime main terms {#ou-native-prime-relabeling-gap}
 
@@ -420,7 +420,7 @@ $$
 I_f=\|\mathbb E[d\mid f]\|_2^2,\qquad
 I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f]\bigl(\omega\bigr)\bigr)^2 .
 $$
-This follows by summing candidate probabilities in each fiber before taking the same quadratic expansion. If two addresses merge, choose a prime bit whose signs differ between them. Compare the candidates that differ by flipping just that bit. The contrast is $d=2c_p\omega_p$, giving $I=4c_p^2$. The two merged values differ by $4c_p$. Against any common mean, these entries alone incur a loss of at least $(4c_p)^2/(2\cdot64)=I/32$. A per-draw map retaining all leading binary information must therefore distinguish all 64 addresses. The result uses the registered native relabelings, independent sampling, and a fixed label map. Frozen classical RH supplies the uniform address remainder. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
+This follows by summing candidate probabilities in each fiber before taking the same quadratic expansion. If two addresses merge, choose a prime bit whose signs differ between them. Compare the candidates that differ by flipping just that bit. The contrast is $d=2c_p\omega_p$, giving $I=4c_p^2$. The two merged values differ by $4c_p$. Against any common mean, these entries alone incur a loss of at least $(4c_p)^2/(2\cdot64)=I/32$. A per-draw map retaining all leading binary information must therefore distinguish all 64 addresses. The result uses the registered native relabelings, independent sampling, and a fixed label map. The sharp-cutoff Landau estimate in the six-prime phase expansion gives the uniform address remainder. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
 #### Worst-direction loss with 56 report labels {#ou-native-walsh-span-loss}
 
@@ -442,7 +442,7 @@ A two-address output with weights $1,1/4$ contributes the outer product of its W
 
 Every channel with at most 56 labels satisfies $\operatorname{tr}B\ge3/4$. At one label write $a_x=K(y\mid x)$, $S=\sum_xa_x$, and $m=\max_xa_x$. Each distinct pair differs on at least three edges, so the label contributes at least $6(S-m)/64$ to the trace. This follows from the sum of weighted squared differences over unordered pairs and $\sum_xa_x^2\le mS$. The values of $S$ sum to 64 over the labels, and $m\le1$. Equality in the trace bound requires all 56 maxima to be 1 and every positive weight at a label to equal its maximum. This gives a deterministic channel. A top eigenvalue of $1/16$ would force trace equality, yet the deterministic lower bound is $1/8$. The channel simplex is compact, and a label contributes vanishing covariance as its output probability tends to zero. Thus the optimal randomized worst-direction loss lies strictly above $1/16$ and at most $1/10$.
 
-The comparison concerns a fixed readout applied after address registration. If a specified arc observation cut gives the same channel, its leading loss is given by the same $B$. Frozen classical RH supplies the uniform remainder upstream of address registration. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
+The comparison concerns a fixed readout applied after address registration. If a specified arc observation cut gives the same channel, its leading loss is given by the same $B$. The uniform remainder before address registration comes from the sharp-cutoff Landau estimate in the six-prime phase expansion. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
 #### Quadratic prime terms at the projective endpoint of the unit seed {#ou-native-projective-quadratic}
 
@@ -840,7 +840,7 @@ $$
 
 At $Y=\beta$ this root lies in $(0,\sqrt{1-\beta})$. The geodesic pair and this balance point give two scaled planar values $2m$ and $m+k S_\beta(a_+(\beta))$. Write $L$ for their minimum.
 
-Suppose a pair strictly undercuts $L$. The averaging bound gives $kS_2+2(Y-\beta)<k S_\beta(a_+(\beta))$, so
+Suppose a pair strictly undercuts $L$. The averaging bound gives $kS_2+2(Y-\beta) < k S_\beta(a_+(\beta))$, so
 
 $$
 a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).

@@ -40,10 +40,13 @@ A single gate preserves timing within a factor $C$ at every starting point, for 
 
 <a id="ou-fiber-native-all-frame-quarter-turn"></a>[Quarter-turn laboratory frames](appendix-a-native-frame-return-tests.md#ou-fiber-native-all-frame-quarter-turn) · <a id="ou-fiber-native-frame-cover-chart"></a>[reduction of frame space](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-chart) · <a id="ou-fiber-native-frame-cover-outer"></a>[outer interval witnesses](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-outer) · <a id="ou-fiber-native-frame-cover-local"></a>[local derivative bound](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-local)
 
-- <a id="ou-fiber-antipodal-exact-box"></a> [When does antipodal cap separation obey an exact sine law?](appendix-a-complementary-calibration-design.md#frame-test-antipodal-exact-box)
-- <a id="ou-fiber-antipodal-sine-sharp"></a> [Sharp uniform threshold](appendix-a-complementary-calibration-design.md#frame-test-antipodal-sine-sharp)
-- <a id="ou-fiber-antipodal-midpoint-box"></a> [Midpoint test for a finite angular gap](appendix-a-complementary-calibration-design.md#frame-test-antipodal-midpoint-box)
-- <a id="ou-fiber-antipodal-frame-comparison"></a> [Axis and body-diagonal frames](appendix-a-complementary-calibration-design.md#frame-test-antipodal-frame-comparison)
+## When does antipodal cap separation obey an exact sine law? {#ou-fiber-antipodal-exact-box}
+
+[See the full derivation](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
+
+- <a id="ou-fiber-antipodal-sine-sharp"></a>[Sharp uniform threshold](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a>[Midpoint test for a finite angular gap](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a>[Axis and body-diagonal frames](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
 
 ## Shrinking a three-gate circuit {#ou-fiber-clock-shrinking}
 
@@ -115,6 +118,8 @@ For the derivation and calibration bounds, see [Height intervals with imperfect 
 ### When the two reference rays rotate together {#ou-fiber-common-reference-rotation}
 
 For the derivation and calibration bounds, see [When the two reference rays rotate together](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
+
+[Resolution with two coordinates](appendix-g-spherical-cap-box-distance.md#ou-fiber-cap-tangency-box)
 
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
