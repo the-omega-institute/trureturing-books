@@ -833,6 +833,22 @@ $$
 $$
 The sum bounds the error in the remaining fraction. The measured denominator and the precision of the calibration determine the precision required of the mixture readings.
 
+<a id="jump-clock-labelled-prime-sharing"></a>
+
+**Can one exposure curve identify which labelled pair of instruments shared an ordinate?** `MODEL` In the common active cell assign gains $g_1=1,g_2=2,g_3=4$ to the three detectors. Keep the uniform discrepancy and centered signed width-one law. The five sampling mechanisms have fractions $f_3$ for all sharing, $f_{ij}$ for a draw shared only by channels $i,j$, and $f_0$ for three independent draws, summing to one. Split the uniform observation origin into its cell index and an independent uniform position within the cell. Only initial cell zero makes all three cells active. There the common discrepancy is determined by the within-cell position and is uniform on $[0,a]$. The partition flag and the block draws are independent of the observation origin and exposure setting. Put $M=Y/Z$, $Z=Y(0)$ and $L=\log2$. Write $K$ for the triple dark probability conditional on three active cells. The record probability is still $P(\ell)=(12\ell)^{-1}\int_0^\ell K(s)\,ds$. [Three-port sharing experiment](#jump-clock-triple-prime-fractions)
+
+`ARGUED` When only $i,j$ share, with $k$ the remaining channel,
+$$
+K_{ij}(s)=\frac{1-M(g_i s)-M(g_j s)+[M((g_i+g_j)s)+M(|g_i-g_j|s)]/2}{8}\,[1-M(g_k s)] .
+$$
+The fully shared term is $K_3=\mathbb E\prod_i[1-\cos(g_i\gamma s)]/8$. Expanding the cosines gives coefficient $-1/32$ for $M(7s)$. Every other frequency multiplier is at most six. At $\ell=L/7$ this is the only term reaching the first prime. Since $Y'$ jumps by $L/\sqrt2$ at $L$, the right-minus-left jump of $P''$ there equals $-49 f_3/(384\sqrt2\,Z)$.
+
+Solve this reading for $f_3$ and subtract its full contribution to the curve. Next take $(d,ij,k)=(6,23,1),(5,13,2),(3,12,3)$ in order. Read the second-derivative jump of the residual curve at $\ell=L/d$, subtracting each newly determined contribution in full. The respective jumps are
+$$
+\frac{d^2}{192\sqrt2\,Z}\,[1-M(g_k L/d)]\,f_{ij}.
+$$
+At each step the selected pair is the only remaining one with sum frequency $g_i+g_j=d$. Prime-power echoes belonging to earlier terms were removed when those terms were subtracted. On the last step the independent channel argument $4L/3$ lies strictly between $\log2$ and $\log3$ and has no slope jump. The full-spectrum cosine losses in brackets are positive at these nonzero delays. This recovers the three labelled pair fractions and then $f_0$ by subtraction from one. The instrument must cover both sides of each prescribed exposure. Individual jumps may vanish. At $L/3$ the subtractions include the prime power $4$ at multiplier $6$ and the difference frequency $4-1=3$. Positivity of the singleton losses also follows from the jump locations. If $M(u)=1$, positive spectral weights give $\cos(\gamma u)=1$ at every ordinate, making $u$ a period. The nonzero slope jump at $L$ would recur at $L+u$, whereas none of the three selected values of $L+u$ is the log of a prime power.
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
