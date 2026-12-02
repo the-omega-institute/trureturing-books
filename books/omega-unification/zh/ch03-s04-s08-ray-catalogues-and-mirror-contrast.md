@@ -803,6 +803,18 @@ $$
 
 对于 $k\to\infty$，取 $L=n/\sqrt k$。把纵标写为 $Ly$ 时，单块核为 $1-\lambda(3sy/\sqrt k)^k$。它局部一致趋于 $1-e^{-3s^2y^2}$，且受 $\min(2,3s^2y^2)$ 控制。用前节的缩放计数及尾界，得 $1-\theta_{n,k}\sim C_s\log(L)/L$。这是趋零量，取 $n/k$ 次幂后的指数主项为 $-C_s\log(n/\sqrt k)/\sqrt k$。在临界尺度上 $\log(n/\sqrt k)\sim\log n$。若 $k=K$ 固定，令 $S_K$ 为 $K$ 个独立均匀取值于 $\{-1,0,1\}$ 的整数之和，$\lambda(x)^K=\mathbb E\cos(x S_K)$。代入中心余弦核的短时式，得 $1-\theta_{n,K}\sim3|s|\mathbb E|S_K|\log n/(2Zn)$。因 $\mathbb E|S_K|>0$，有界块长也给出第一种极限。
 
+<a id="mirror-quarter-zero-clock-height-scale"></a>
+
+**同样逐段重抽，有限零点表和完整谱为什么会给出不同的返回率？** `MODEL` 在[频繁分支读出](#mirror-quarter-zero-clock-frequent-observation)中，每次独立抽样只取 $0<\gamma\le H$ 的零点对，并用这段目录自己的权重和 $Z_H$ 归一。令 $\mathbb E_H$ 表示这种抽样，$m_{n,H}=\mathbb E_H\lambda(3s\gamma/n)$。终点返回率为 $(1+2m_{n,H}^{\,n})/3$。总时长 $s\ne0$ 固定。
+
+`ARGUED` 同时增加观测次数 $n$ 和截止高度 $H$。若 $H\log H/n\to v$，其中 $0\le v\le\infty$，则
+$$
+P_{n,H}\ \longrightarrow\ \frac{1+2\exp[-3s^2 v/(\pi Z)]}{3}.
+$$
+无穷端点的指数因子按零计。临界高度约为常数倍的 $n/\log n$。若只用一份固定且非空的零点目录，返回率趋于一。
+
+证明从截断谱二阶矩开始。因为 $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$，有 $\mathbb E_H\gamma^2=2N(H)/Z_H-1\sim H\log H/(\pi Z)$。当 $H=o(n)$，余弦的二阶展开在全部保留纵标上一致，故 $n(1-m_{n,H})\sim3s^2\mathbb E_H\gamma^2/n$。这给出有限 $v$ 的结论。对于 $H\log H/n\to\infty$，只用 $h=\min(H,n/\sqrt{\log n})$ 以下的非负损失；$h=o(n)$ 且 $h\log h/n\to\infty$，这部分已使 $n(1-m_{n,H})\to\infty$。同时 $m_{n,H}\to1$，因为先固定一个有限低频目录再控制其上方的完整谱尾即可。于是 $m_{n,H}^{\,n}\to0$。此界使用投影后逐段独立重抽的机制，故实验上可分别调节可用谱带和观测频率。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
