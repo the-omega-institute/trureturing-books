@@ -983,16 +983,10 @@ $$
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence}
 
-从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。[双门时钟等价与霍普夫输运的推导](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
+从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
+
+[双门时钟等价与霍普夫输运的推导](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 
 ## 相关转角的计时 {#ou-isotropic-correlated-turns}
 
-`ARGUED` 平均转角余弦为零时，在相邻各对之间引入相关性，仍无法抵消直达弧对数时钟的**平均**超额读数。取 $s=\cos^2 a>1/2$ 且 $a>0$，令 $k=(1-s)/s$，$f(z)=-\log(1+kz)$。从记录中等概率抽取一对弧，记其转角余弦为 $Z$。若 $\mathbb E Z=0$、$v=\mathbb E Z^2$，每对弧的平均超额读数满足下列锐界。
-
-$$
-\frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
-$$
-
-下界与上界分别由支撑在 $\{-v,1\}$ 与 $\{-1,v\}$ 上的转角分布达到，概率由零均值确定。为得下界，取二次多项式在 $-v$ 处同时匹配 $f$ 及其导数，并在 $1$ 处匹配 $f$。插值余项的符号取决于 $f'''(z)(z+v)^2(z-1)$，其中三阶导数取于中间点，故余项非负。在 $v$ 与 $-1$ 处作相应插值即得上界。由 $f$ 的严格凸性，平均超额读数为零，当且仅当每对弧都几乎必然精确正交。这一推导允许各对弧之间有任意相关性。
-
-`MODEL` 各对之间的相关性会改变谱读数。固定 $t>0$，取充分大的偶数 $N$，令 $s=e^{-t/N}$。把相邻两对分在一起，各给一个互为相反数的转角余弦 $+z,-z$，其中 $0<z\le1$，其顺序可由公平硬币决定。每份记录都有 $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$。由小延迟展开，同一共享四中心时钟的平均相位亏损渐近于 $(At^2z^2/4)(\log N)/N$。前述独立转角实验可以采用完全相同的单个转角分布，同时呈现不同的衰减速率。[回到恒速时钟与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[阅读相关转角的计时推导](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details)。
