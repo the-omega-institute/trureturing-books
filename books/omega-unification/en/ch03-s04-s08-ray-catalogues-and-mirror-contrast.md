@@ -1001,6 +1001,17 @@ Thus the absolute error is at most $M_2\eta^2/10$ for all real $a,\eta$. At $a=0
 
 Both inputs display payload $2$ at the midpoint. Their full registers there are $14$ and $38$, respectively. Both halt at $58$. If the complete midpoint states agreed, deterministic updates would give identical later payloads, yet the third-step readings differ for the two orders. At that stage the controller therefore needs at least two distinguishable states, or one binary choice. The table uses exactly two tags at that stage. The comparison budget assigns one unit per successful instruction. Prime ratios implement control and the payload uses the native bilateral gates.
 
+<a id="mirror-arc-rational-clock-and-speed-square-match"></a>
+
+**Can a route twice as long match both the proper time and the first clock response at weak gain?** `MODEL` Use the [spherical guides with common endpoint events](#mirror-arc-orthogonal-octant-clock-matching) with light speed one. Choose length units so that each orthogonal short arc has length $60$. Both schedules have laboratory duration $T=559$. The entries below give the laboratory time spent at each nonnegative speed. At the intermediate orthogonal vertex the detour continues along its second leg, allowing an ideal turn.
+
+| Laboratory speed $v$ | $0$ | $13/85$ | $4/5$ | $15/17$ |
+| --- | ---: | ---: | ---: | ---: |
+| Direct, one arc | $484$ | $0$ | $75$ | $0$ |
+| Detour, two arcs | $0$ | $510$ | $15$ | $34$ |
+
+`ARGUED` The proper-time rates $\sqrt{1-v^2}$ in these columns are $1,84/85,3/5,8/17$. Weighting by laboratory duration gives proper time $529$ on both routes, while their travel distances $\int v\,dt$ are $60$ and $120$. They also share $\int v^2dt=48$. For the auxiliary reading $C(\lambda)=\int\sqrt{1-\lambda v^2}\,dt$ this gives the exact matches $C(0)=559,\ C'(0)=-24,\ C(1)=529$. The fourth speed moments $\int v^4dt$ for the direct and detour routes are $768/25$ and $664032/24565$, respectively. Since $C''(0)=-\int v^4dt/4$, their difference has a nonzero second-order term near zero. A common sufficiently small positive gain therefore separates these particular routes. All segments are strictly timelike and the table is verified by finite rational arithmetic.
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
