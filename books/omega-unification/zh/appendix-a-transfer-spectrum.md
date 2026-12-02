@@ -864,6 +864,18 @@ $$
 
 记 $A=|a|,K=|k|$，按共同荷反号和味重排以 $(A,-A,K)$ 作绝对荷计数。$NN,(LH)_iN,(LH)_i(LH)_j$ 的首维数依次是 $3+2K,4+|x_i-K|,5+|x_i+x_j|$，其中计数使用同向凝聚插入。取非零的 $NN$ 系数。令 $b=|A-K|$ 和 $d_0=\max(3+2K,4+b)$。若维数低于 $d_0$，前两味只可彼此反对角耦合，与第三味及单态分块，因此没有 CP 概率差。到 $d_0$ 已允许 $NN$、第一和第三味混合及直接项 $12$。直接项 $23,22,33$ 全关闭恰当 $2K-1\le b\le2\min(A,K)$，即 $A\in\{3K-1,3K\}$。这两种情形仅有上述四个系数，可逐个重相使其为实。多一维即开放 $23$。因此可有 CP 概率差的首维数是 $d_0$，在这两个例外上为 $d_0+1$。
 
+**四条质量极点的门槛（手工推导）。** 在同一模型中，固定均匀非零的 $\langle H\rangle$ 和 $\langle\Phi\rangle$，用代入真空值前的正典维数 $d$ 截断。设中性四味质量矩阵为 $T$，按 Takagi 分解 $T=U\operatorname{diag}(\sigma_j)U^{\mathsf T}$ 排列质量 $\sigma_1>\sigma_2>\sigma_3>\sigma_4>0$。记 $r=\sigma_2/\sigma_1$。若 $u$ 是最重列，$u_{\rm act}$ 是它的主动部分，三条轻线在主动空间上的投影压缩为 $I-u_{\rm act}u_{\rm act}^\dagger$。其最小特征值 $p=|u_N|^2$ 是单位主动源所能得到的最小总轻谱权。这个读数也等于重线与单态线两个秩一投影的乘积迹，直接展开得 $\operatorname{tr}(uu^\dagger e_Ne_N^\dagger)=|e_N^\dagger u|^2$。[有理射线的同一投影迹公式](https://github.com/the-omega-institute/trureturing-books/blob/d32d8e20665bd5f742cd0eebfda392dce0270f95/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L218-L232)
+
+对每个预先给定的 $0<p_0<1$，使四条正质量互异、保持 $p\ge p_0$ 且使 $r$ 任意小的最低维数恰为 $d_0$。当 $d<3+2K$ 时，$T_{NN}=0$。这个矩阵元的重列贡献模为 $\sigma_1p$，其余三列能抵消的模至多为 $\sigma_2(1-p)$，故 $r\ge p_0/(1-p_0)$。当 $3+2K\le d<4+b$ 时，前述断边使相反荷两味形成孤立的反对角块，其两个奇异值都等于该耦合的模。
+
+到 $d_0$，在两枚相反荷味中把较早可连单态的一枚编号为 $1$，并列时任选。另一枚编号为 $2$，余味编号为 $3$。按 $(2,1,N,3)$ 排列，取 $T_{NN}=1$、三个邻接耦合为 $t^2,t,t$，其余元置零，其中 $0<t\le1/8$。令 $s=t^2$，按首部主子式展开得特征多项式
+
+$$
+P(\lambda)=(\lambda^2-s^2)(\lambda^2-\lambda-s)-s\lambda^2.
+$$
+
+在 $(-3s,-2s)$、$(-3s/4,-s/2)$、$(3s/4,s)$、$(1,2)$ 各区间的端点，$P$ 异号。这四根的绝对值构成四个互异的正质量，且 $r<3s$。重列满足 $(\sigma_1 I-D_{\rm act})u_{\rm act}=t(1,0,1)^{\mathsf T}u_N$。主动块 $D_{\rm act}$ 只有模为 $s$ 的反对角配对，故归一化后 $p\ge(1+2s/(1-s)^2)^{-1}$，随 $t$ 缩小而趋近一。三个轻质量的绝对间隙随之缩小。例 $A=2,K=1$ 时，五维已可形成上述质量谱，前述 CP 概率差的门槛是六维。
+
 **手工推导。** 以下用四味 Majorana 系数的逐项共轭矩阵 $T=\bigl(\begin{smallmatrix}\epsilon^2D&\epsilon v\\\epsilon v^{\mathsf T}&-1\end{smallmatrix}\bigr)$，惰性质量单位取一。设 $v=(1,0,1)^{\mathsf T}$，$D_{12}=D_{21}=1$。三组见证分别只添 $D_{23}=D_{32}=i$、$D_{22}=i$ 或 $D_{33}=i$。令 $\mathcal H=TT^\dagger$，正交投影 $P$ 保留其三条轻谱线，$\tau=\epsilon^4 L/(2E_\nu)$，$\mathcal A=e^{-i\tau\epsilon^{-4}\mathcal H}P$，$\mathcal A_{\rm act}$ 为 $\mathcal A$ 的主动三味块。制备与探测取归一化的 $Pe_j/\sqrt{P_{jj}}$。CP 共轭使 $\mathcal A$ 转置，故第一到第二味的概率差是 $(|\mathcal A_{21}|^2-|\mathcal A_{12}|^2)/(P_{11}P_{22})$。[真空传播的味态归一化](https://arxiv.org/pdf/hep-ph/0607020#page=9)
 
 取 $S=D+vv^{\mathsf T},G=SS^\dagger$，$C=G_{12}G_{23}G_{31}$。这是将《OMEGA 数学》的有理三点环延拓到复厄米内积后，约去行重相所得的未归一乘积。三组 $C=4+2i,2-2i,2+i$，首一特征多项式依次为 $z^3-8z^2+12z-4$、$z^3-7z^2+9z-1$、$z^3-7z^2+8z-2$，在 $(1/10,1/2),(3/4,2),(4,7)$ 的端点各异号。[三点环](https://github.com/the-omega-institute/trureturing-books/blob/fdfad91c1ca5eee17c1da7dac59b67e3db14b1bc/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#def-ch06-bargmann-and-gram3)
