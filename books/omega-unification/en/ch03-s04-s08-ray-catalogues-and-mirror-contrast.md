@@ -1004,6 +1004,26 @@ Thus the best inverse error factor over all two-direction designs is $\sqrt3/s^2
 
 `CERT` At 128-bit working precision in python-flint, `acb.zeta_zeros(1, 129)` places exactly the first 128 positive ordinates below height 284. On those 128 rows and for $p=2,3$, enclose $\cos^2(2\gamma\log p)-1/3$. All 256 intervals are separated from zero by more than $0.00247$. Both primes give optimal pairs on 44 rows, only prime two on 32, only prime three on 36, and neither on 16. Thus 112 rows permit an optimal pair. The zero phase selects the directions while the local metric supplies the clock rates.
 
+<a id="mirror-arc-all-half-route-clock-equivalence"></a>
+
+**If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?** `MODEL` Use the metric, velocities and endpoints of the [movable-window clock experiment](#mirror-arc-common-endpoint-clock-reconstruction), allowing any continuous $T$-periodic history with $|d(t)|<1$. Choose a finite union of intervals $S\subset[0,T]$ of total length $T/2$ for first-axis travel, and use the second axis on its complement. Write $r=f_1-f_2$ for the rate difference and $H=\int_0^T(f_1+f_2)\,dt$ for the integral of the rate sum. Each route has a complementary route $S^c$.
+
+`ARGUED` For every such concatenation the exact terminal reading is
+
+$$
+R(S)=\frac H2+\int_0^T\left(\mathbf1_S(t)-\frac12\right)r(t)\,dt .
+$$
+
+Two histories agree on every such route exactly when their values of $H$ agree and their functions $r$ differ by a constant. Adding complementary readings recovers $H$. To compare times $t,u$, take small intervals $I,J$ of equal length at the two times. Choose a common finite union $E$ outside both so that $E\cup I$ and $E\cup J$ each has length $T/2$. Subtract the readings, divide by the small interval length and let it tend to zero. This gives $r(t)-r(u)$, with one-sided limits at endpoints by continuity. Conversely the weight in the integral has mean zero, proving sufficiency.
+
+Even without an imposed half-period reversal, at most two complete metric histories remain possible. Fix $t_0$ and recover $r_0(t)=r(t)-r(t_0)$ by the interval exchanges. With $a=1-s^2$, an admissible constant $c$ must satisfy
+
+$$
+H=\int_0^T\sqrt{4a-(r_0(t)+c)^2}\,dt .
+$$
+
+Indeed $f_1^2+f_2^2=2a$ gives the displayed positive rate sum. Feasible values of $c$ lie in an interval on which the right side is strictly concave, so a given height has at most two solutions. Each solution gives a unique $d=-r\sqrt{a-r^2/4}/s^2$. Two possibilities can occur: constant histories $d=\delta$ and $d=-\delta$, for $0<\delta<1$, agree on every one of these terminal readings. One instantaneous first-axis clock rate at $t_0$ fixes $d(t_0)$ and hence $c$, recovering the entire history.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
