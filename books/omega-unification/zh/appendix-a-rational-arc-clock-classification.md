@@ -1,0 +1,205 @@
+# 有理弧体状态与等钟输运
+
+腰线标架与正则弧体上的控制见边界输运附录。[离开腰线的闭合控制](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls)
+
+## 哪些精确有理旋转可以共用逐腿钟？ {#ou-rational-ordered-clock-classification}
+
+`ARGUED` 固定奇数 $G>1$，令 $R$ 为分母与 $G$ 互素的有理数环。在腰线登记单位法向 $i$，以该处的左标架表示切向旋子。各腿取急角短法线弧。每个顶点的单位法向模 $G$ 余 $i$，且该法向与登记的弧体射线均有理。闭路的投影旋子属于群 $H_G$，可取代表 $1+t$，其中虚部 $t\in G^2R^3$。反过来，若目标属于 $H_G$，且对子午向量的偏转角为 $O(h)$，便可在带 $|s|\le h$ 内精确实现，总长度和弧段数一致有界。记 $K_G$ 为具有模 $G^2$ 余 $1$ 的有理单位旋子的旋转。对满足统一 $O(h)$ 子午偏转界的固定有限组目标，共用有序实际弧长和有序重叠钟的充要条件是相对于同组的一项 $Q_*$，每个 $Q_jQ_*^{-1}$ 都属于 $K_G$。
+
+在左标架内把法向球面左乘 $\bar i$，使基点成为 $1$，并写法向顶点 $n_j=1+G\Delta_j$。单位范数给出 $G(\Delta_j+\bar\Delta_j)=0\pmod{G^2}$，所以每腿旋子因子 $(1+\bar n_{j+1}n_j)/2$ 模 $G^2$ 余 $1+G(\Delta_j-\Delta_{j+1})/2$。闭路中一次项相消，因子积模 $G^2$ 余 $1$，其实部是 $R$ 的单位。每个因子的范数平方为 $(1+n_j\cdot n_{j+1})/2$。有序重叠逐腿相同就给出因子积范数平方相同。一个因子积右乘参照因子积的逆，便是所需同余类中的有理单位旋子。
+
+为构造精确输运，对纯虚四元数 $x$ 记 $n(x)=(1+x)/(1-x)$。三角形 $1,n(x),n(y),1$ 的旋子因子除一个标量外为
+
+$$
+(1+y)(1+\overline{n(y)}n(x))(1-x)=2(1+x\cdot y+x\times y).
+$$
+
+取 $x\cdot y=0$、$x\times y=t$ 即得到目标。为同时保持两种有理性，把环境法向写为 $(d,W)$，且 $c=|W|$。弧体射线的仿射坐标为 $(c+d)W/[c(c-d)]$，所以在正则带内，有理法向给出有理弧体射线当且仅当 $c$ 有理。在左标架里，水平球极参数给出 $c=1$，短的纯子午参数 $x=be$ 给出 $c=(1-b^2)/(1+b^2)$。下文只用这两类顶点。
+
+对一般目标 $1+ue+v$，其中 $v\perp e$，右乘 $1-ue$。在投影意义下得到分解 $(1+w)(1+ue)$，其中水平分量 $w=(v-uve)/(1+u^2)$。两因子保留同余条件。腰线因子固定 $e$，所以目标的子午偏转给出 $|w|=O(h)$。在各自的轴上，用该有理同余类的元素逼近实分次根并取精确末因子，便把两种角都分成固定数目的足够小的旋转。对小腰线因子，沿水平坐标轴取 $x$，使 $|x/G|^2$ 在 $R$ 中可逆，再令 $y=-x\times(ue)/|x|^2$。则 $x,y\in GR^3$，且 $x\times y=ue$。对混合因子，取 $y=be$，使 $b/G$ 在 $R$ 中可逆，再令 $x=(e\times w)/b$。则 $x\times y=w$，两个参数均属于 $GR^3$。把 $|b|$ 取在 $|w|$ 除以固定短水平长度的附近。此时顶点纬度为 $O(|w|)$，归一化弦插值在共同的小角区域有统一界。混合角的系数足够小时，每条短弧都留在带内。这样得到的三角形只用两类有理顶点，长度也统一有界。
+
+为精确配平钟，取相对旋转的单位旋子 $u\equiv1\pmod {G^2}$，先把它分成有界个处于同一同余类的小有理单位旋子。可先去掉逼近其归一轴向分量的有理腰线旋子，再逼近实分次根并取精确末因子。$G^2R^3$ 中的球极参数给出所需单位旋子。每个小旋子 $w$ 还可写成 $zv$，其中 $v,z\equiv1\pmod {G^2}$，且 $|v_\perp/G^2|^2$ 与 $|z_\perp/G^2|^2$ 在 $R$ 中均为单位。对每个 $p\mid G$，把 $b=w_\perp/G^2\pmod p$ 写成 $a+(b-a)$，要求两项范数都非零。在各向异性平面，只需避开 $a=0,b$。在分裂平面上，两个零范数方向给出两个坐标，每个坐标避开 $0$ 和 $b$ 的对应值即可。按这些余数取 $v$ 的球极参数，并使 $v$ 在实数上接近 $1$，然后令 $z=wv^{-1}$，使其具有互补余数，且仍为小旋转。
+
+对这样得到的因子 $r$，平方根的投影向量为 $t=\operatorname{Im}(r)/(1+\operatorname{Re}(r))$。用上述有理三角形得到该平方根的闭路 $P$。在腰线切标架中，以垂直于 $b=e\times(t_\perp/G^2)$ 的平面为镜面。反射矩阵属于 $R$，固定 $i$ 及子午方向，且保持弧体度量。反射固定 $t$ 并反转切向定向，所以反射共轭使旋转取逆。反射路线 $P^*$ 保持顶点同余和两种有理性。在 $P$ 的开头沿 $b$、末尾沿 $a=t_\perp/G^2$ 各加一段短腰线往返。于是两条路线的入口切向相反，出口切向相同且垂直于两种入口切向。先走共同参照路线。各区段的第一遍均走 $P$，启用时第二遍走 $P$，其余走 $P^*$。在同一速率下，逐腿重叠、实际弧长和带符号子午历程相同。两种区段的中间接合都是实际直角，且出口切向相同。各处无向接合角相同，包括相邻区段之间的接合，登记输运仍可不同。
+
+例如取 $G=15$，沿单位坐标轴 $a$ 取有理单位旋子 $(1+xa)/(1-xa)$，其中 $x=9/(25m)$，$m$ 与 $15$ 互素。它模 $9$ 余 $+1$，模 $25$ 余 $-1$。全局符号的两种选择各有一个素数检验不通过。这一旋转属于 $H_{15}$ 且随 $m$ 增长趋于恒等，可在任意窄的带内单独实现。按同样的顶点同余条件，它与恒等旋转无法共用逐腿钟。
+
+## 每对只读一次轴向即可恢复相对有符号旋量 {#ou-axial-paired-signed-spin}
+
+`MODEL` 在共同登记的腰部切标架中取单位子午方向 $e$，令 $E$ 为投影到实平面 $\operatorname{span}(1,e)$ 的正交投影。两条可重复路线给出有符号单位提升 $g_A,g_B$。每次配对试验制备 $X=g_A m$ 与 $Y=g_B m$，两端共用沿 $e$ 轴的右相位 $m=\exp(\kappa\tau\gamma e)$，其中零点 $\rho=1/2+i\gamma$ 的形式由已冻结的临界线输入给出，$m$ 为单位相位。制备需要共同曝露量及有符号相干参考。其概率律可以依赖先前历史。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [素数幂的相干校准](appendix-a-arc-body-transport.md#ou-short-orthogonal-signed-spin-clock)
+
+`ARGUED` 记 $r=g_A\bar g_B$。逐次试验有 $X\overline{EY}=rY\overline{EY}$。令 $N,D$ 分别是 $X\overline{EY}$ 与 $Y\overline{EY}$ 的均值，则
+
+$$
+N=rD,\qquad \Re D=\mathbb E|EY|^2.
+$$
+
+若轴向二阶矩至少为 $a>0$，$ND^{-1}$ 给出完整相对提升，包含中心符号。对于宽度 $h$ 的窄带内、长度有上限的回程，$g_B$ 的横向分量为 $O(h)$。右乘 $m$ 分别保持轴向平面和它的正交补，所以每次试验都有 $|EY|^2=1-O(h^2)$。公共相位在对保留零点取平均之前已经消去。
+
+以期望为 $\Re(cq)$ 的有符号二值测量为例，采用四个已校准的控制，即恒等、一个小而固定的轴向旋转，以及绕两条独立横向轴、角度与 $h$ 同阶的旋转。取 Cayley 参数在正同余类内的有理单位提升。在上面的逐腿钟构造中，$1+r_0$ 的两个单位提升平方都等于所选的小提升 $r_0$，反射后的平方根路线给出其逆提升。因此在共同逐腿钟下，所选区块给出 $r_0$，中性区块给出 $+1$。四个实读数行组成的矩阵逆范数为 $O(h^{-1})$，前两行对轴向坐标的逆有一致界。均匀抽取一行，将符号结果乘对应逆矩阵列及行数，即得无偏的四元数估计，范数至多 $C/h$。只用前两行可得到范数至多 $C$ 的无偏轴向估计。
+
+这四个控制有显式的十八腿排程。给定沿坐标轴的 Cayley 参数 $t$，选取与它垂直的水平坐标单位向量 $z_0$。取小而固定的 $\lambda\in GR$，使 $\lambda/G$ 为 $R$ 中的单位，再令 $p=\lambda z_0$、$q=-p\times t/\lambda^2$。此时 $p,q\in GR^3$、$p\cdot q=0$ 且 $p\times q=t$。经过 $n(p),n(q)$ 的三角形给出 $1+t$ 的正实部有符号提升。关于 $z_0$ 的垂直平面反射将 $p$ 换成 $-p$，固定 $q$，给出逆提升。每个非恒等控制对应六腿区块，取同一三角形走两遍，或一遍三角形加一遍反射。四个设置共用三个区块的第一遍，第二遍也共用逐腿钟。混合三角形的非零纬度为 $O(|t|/\lambda)$，所以取足够小的横向 $h$ 系数，整个区块便留在窄带。固定的 64 个地址可选择这些排程，双侧因子由有理法线顶点给出。
+
+估计 $N$ 时，将第一条路线的完整估计乘上第二条路线轴向估计的共轭。估计 $D$ 时，两项都从第二条路线取得。每个乘积需要在同一制备相位下条件独立的读数。可每次独立选择估计哪个乘积，再乘以指派概率的倒数，也可在共同曝露下使用独立副本。每个乘积的范数至多 $C/h$。有界鞅集中界给出 $n$ 次试验后以至少 $1-\delta$ 的概率得到 $O(h^{-1}\sqrt{\log(1/\delta)/n})$ 的坐标误差。相对提升固定且条件轴向二阶矩的平均值至少为 $a$ 时，历史依赖也适用。两项估计误差均小于 $a/2$ 时，有
+
+$$
+|\widehat N\widehat D^{-1}-r|\le\frac{2}{a}\bigl(|\widehat N-N|+|\widehat D-D|\bigr).
+$$
+
+在轴向 RH 制备中，缩小 $h$ 时 $a$ 可固定。达到有符号旋量误差 $\varepsilon$ 需要 $O(h^{-2}\varepsilon^{-2}\log(1/\delta))$ 次试验。若两臂收到不同的轴向相位 $m_A,m_B$，记 $z=Eg_B$。逐次试验的分母为 $g_B\bar z$，分子为 $g_A m_A\bar m_B\bar z$。两项均值采用相同的保留权重时，精确均值比为 $g_A\mathbb E[m_A\bar m_B]\bar g_B$。偏差的四元数范数为 $|\mathbb E[m_A\bar m_B]-1|$。由于 $1-\Re(m_A\bar m_B)$ 非负且仅在相位相等时为零，偏差为零当且仅当有符号相位在保留权重下几乎处处相等。这允许两臂曝露之差为所保留零点的整周期。
+
+### 用投影子回路辨别端点符号 {#ou-projector-cycle-signed-clock}
+
+把实单位旋子 $q_i$ 的射线写成秩一投影子 $P_i=q_iq_i^{\mathsf T}$。展开这些矩阵的乘积得到
+
+$$
+\operatorname{tr}(P_{i_0}\cdots P_{i_m})
+=\left(\prod_{k=0}^{m-1}\langle q_{i_k},q_{i_{k+1}}\rangle\right)
+\langle q_{i_m},q_{i_0}\rangle.
+$$
+
+每个顶点的符号在回路中出现两次，所以该迹在各旋子换号下不变。沿已校准的非零重叠树选择各边为正的提升，根的选符只留一个整体符号。若仪器可读有序投影子的回路迹，则除以已校准的路径乘积，就得到同一提升中闭合弦的带号重叠。路径含零重叠时，迹对弦的符号失去辨别力。
+
+若路径重叠精确且迹的误差至多为 $\varepsilon$，除法把误差放大到 $\varepsilon/A$，其中 $A$ 为路径边的绝对重叠乘积。各条可用路径有相同的迹误差界时，最大 $A$ 的路径就是边代价 $-\log|\langle q_i,q_j\rangle|$ 下的最短路。单条迹报告的绝对值大于 $\varepsilon$ 时，报告所允许的真值同号。
+
+对正提升下两条急角腿 $a,b$，带号直达重叠可取的区间是 $[\cos(a+b),\cos(a-b)]$。取正数 $r$ 为绝对重叠时，两种符号都可实现的充要条件为 $r\le-\cos(a+b)$。若直达射影钟恰等于逐腿钟，则 $r=\cos a\cos b$。这时正、负两种符号对应切向内积 $0$ 与 $2\cot a\cot b$，第二种恰在 $2\cot a\cot b\le1$ 时可行。等长时的临界角是 $\arccos(1/\sqrt3)$。
+
+例如两条腿各长 $\pi/3$，两条路线的带号直达重叠可为 $+1/4$ 和 $-1/4$。逐腿钟和直达射影钟一致，但两种三投影子迹是 $+1/16$ 和 $-1/16$。同一尺度下若迹的误差严格小于 $1/16$，两个报告区间分离，直角路线可被辨出。
+
+## 有限高度下的约数测试 {#ou-hurwitz-height-cap-proof}
+
+`MODEL / ARGUED` 设 $I_X$ 是高度实验允许的无平方因子乘积集合，记 $w(n)=2^{\omega(n)}$。对两个输入分布之差 $\mu$，令 $F(t)=\sum_{n\in I_X:t\mid n}\mu(n)$，于是 $F(1)=0$。允许的乘积对取约数封闭，故反演为 $(JF)(s)=\sum_{s\mid t}(-1)^{\omega(t/s)}F(t)$。固定共同的单位和观察者种子，各个可通过的前缀便是嵌套的整除要求。相邻的存活质量之差给出首次失败的质量，再计入末端存活结果，就得到单次运行的链公式。对任意整除链 $t_1\mid\cdots\mid t_j$，依次施加标量指令 $1/t_1,t_1/t_2,\ldots,t_{j-1}/t_j$ 即可实现。因此 $0,F(t_1),\ldots,F(t_j),0$ 的变差的一半在所有链上的最大值 $D(F)$ 恰好等于最优记录距离，特别有 $|F(t)|\le D(F)$。[单次运行与制备高度上限](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-height-cap)
+
+对支撑不交的两类分布，$\|JF\|_1=2$。每一项 $F(t)$ 至多贡献给 $w(t)$ 个约数，而 $F(1)=0$，故 $2\le D(F)(A_b(X)-1)$。另取反链 $\mathcal A=I_X\cap(X/p_*,X]$，记其总权为 $W$。以概率 $w(t)/W$ 抽中其中的 $t$ 之后，在其素因子中分别抽一个均匀偶子集或奇子集。对任意真子乘积，翻转一个未要求的素因子就把两类配对，存活质量相同。在 $t$ 本身的差则是 $(-1)^{\omega(t)}2/W$。任意链至多触及一个非零项，而用任何反链成员作标量除数就达到 $2/W$ 的距离。这一构造适用于由非平凡乘积组成的任何非空反链。
+
+反演的精确范数等于下集 $D$ 的加权宽度。给每个支撑 $S$ 赋权 $2^{|S|}$，令 $W(D)$ 为最大反链权重。求算子范数时，$F$ 可取 $D$ 上的任一实值函数，在空支撑处的值也可自由选取。链两端补入的零都位于 $D$ 之外。从链首补入的零开始，设 $D(F)\le1$。对终点为 $T$ 的每条链，累积上升量减去累积下降量等于 $F(T)$，所以分别对这两个量取最大所得的 $P(T)$、$N(T)$ 也满足 $P(T)-N(T)=F(T)$。两者都随包含关系单调增加，且把链闭合回零可知两者均至多为一。对 $P$ 和 $N$ 用同一个在 $[0,1]$ 上均匀抽取的阈值取上水平集，其示性函数之差的平均值就是 $F$。由反演范数的凸性，只须处理这样一个示性函数之差。它的正、负支撑各自都是序凸的，即含有其任意两成员之间的整个区间。正支撑和负支撑之间没有可比的元素。
+
+分开处理每种符号的支撑。对支撑 $S$，为每个子集 $R\subseteq S$ 建立一个副本 $(S,R)$。每个坐标有缺席、出现但无标记、出现且有标记三种状态。缺席小于两种出现状态，两种出现状态互不可比。序凸支撑集的全体副本在此偏序下仍是序凸集。副本 $(S,R)$ 对反演坐标 $R$ 的贡献为 $(-1)^{|S|-|R|}F(S)$。按固定顺序处理各坐标。若两个留存副本只在当前坐标有区别，一者缺席、一者出现且无标记，就删去这一对。它们对同一个 $R$ 的贡献恰好抵消。
+
+考察已处理坐标的一个固定前缀。处理下一坐标前，该前缀中的留存集序凸，且在其余每个坐标上交换有标记与无标记的出现状态都保持不变。记当前坐标的缺席切片为 $A$，两个相同的出现切片为 $B$。删去配对后，三个切片依次是 $A\setminus B$、$B\setminus A$ 和 $B$。它们仍然序凸。若 $x\le y\le z$，$x,z\in A\setminus B$ 而 $y\in B$，则 $x$ 的无标记出现副本位于 $x$ 的缺席副本与 $y$ 的无标记出现副本之间，会迫使 $x\in B$。若 $x,z\in B\setminus A$ 而 $y\in A$，则 $z$ 的缺席副本位于 $y$ 的缺席副本与 $z$ 的无标记出现副本之间，会迫使 $z\in A$。其余情况由 $A$ 和 $B$ 的序凸性涵盖。此外，若缺席副本 $x$ 与出现副本 $y$ 都留存，就不能有 $x\le y$，否则原来 $y$ 的无标记出现副本会迫使 $x$ 的无标记出现副本存在，从而 $x$ 已被配对删去。以后坐标的标记对称性仍然成立。对前缀归纳可知，最终留存的两个不同副本不可能可比，因为在第一个不同坐标上只能从缺席升到出现。不同符号的留存者也不可比。
+
+严格 Lean 实验在任意有限维数上证明了上述组合步骤。若一个集合在擦去标记后保持不变且对偏序区间凸，`Omega.MarkedCancellation.remainingAntichain` 断言两个可比的留存者一定相等。将这条定理与剩余切片序凸、跨切片不可比、标记对称和纤维反链拼合四个根放入严格 OmegaInit 后端的全新内核重放，共涉及 62 个传递声明，公理数为零。反演范数、概率归一化和高度极限由这里的书面论证给出。[Loning，trureturing-experiments 中 `OmegaMarkedCancellation.lean` 的 `remainingAntichain` 定理](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/OmegaMarkedCancellation.lean#L150) · [五个重放根与内核入口](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/ReplayMarkedCancellation.lean)
+
+为每个素数选一个二元标记，所有支撑共用这一组标记。在上文的序凸性与标记不变性条件下，`selectedSupports` 证明，对任一符号的留存者，同一次赋值选中的两个规范支撑若可比就相等。符号相反的支撑本来就互不可比。对一个装饰副本，若 $n$ 个坐标中有 $k$ 个出现，`completionCount` 和 `indicatorSelects` 计算选中它的赋值数。每个缺席坐标使计数加倍，每个出现坐标固定其标记，故共有 $2^{n-k}$ 个赋值。在严格 OmegaInit 后端的全新内核中重放这三个根，涉及 110 个传递声明，公理数为零。[Loning，trureturing-experiments 中 `OmegaConsistentMarks.lean` 的投影与赋值计数](https://github.com/the-omega-institute/trureturing-experiments/blob/6bf588531693e04671f7e19f867e72ac9123558b/experiments/ch39-omega-research/replay/native-axis-order/OmegaConsistentMarks.lean) · [三个重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/6bf588531693e04671f7e19f867e72ac9123558b/experiments/ch39-omega-research/replay/native-axis-order/ReplayConsistentMarks.lean) · [投影重放结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331368960)
+
+对任一装饰副本的有限列表，在全部 $2^n$ 个赋值上合计选中的权重。列表中每一项贡献 $2^k2^{n-k}=2^n$，重复项按出现次数计入。因此总和等于 $2^n$ 乘以列表长度。严格定理 `sumSelectedWeight` 给出这个等式，`lengthLeOfSelectedWeight` 给出其推论，即所有赋值下选中权重的一致上界也界定列表长度。在严格 OmegaInit 后端的全新内核中重放这两个根，涉及 161 个传递声明，公理数为零。在这里将每个留存者恰好列一次。同一赋值对每个支撑至多选中一种装饰，而选中的支撑在 $D$ 中构成反链。因此其总权重至多为 $W(D)$，留存者的数目也至多为 $W(D)$。再由前面的有符号配对抵消得到 $\|JF\|_1\le W(D)$。[Loning，trureturing-experiments 中 `OmegaMarkAveraging.lean` 的有限恒等式与长度上界](https://github.com/the-omega-institute/trureturing-experiments/blob/c2f5137b3b9647d78f3ec9a397e4429c2320ec80/experiments/ch39-omega-research/replay/native-axis-order/OmegaMarkAveraging.lean) · [两个重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/c2f5137b3b9647d78f3ec9a397e4429c2320ec80/experiments/ch39-omega-research/replay/native-axis-order/ReplayMarkAveraging.lean) · [有限求和重放结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331614787)
+
+要取等号，在最大权反链上置 $F(S)=(-1)^{|S|}$，其余取零。每条链至多读到一个非零项，而反演到任意 $R$ 的各项符号都是 $(-1)^{|R|}$，故 $\|JF\|_1=W(D)$。只要 $D$ 含非空支撑，就有权重为二的单点，其权重大于空支撑的一，所以最大权反链不含空支撑。此时 $F(\varnothing)=0$，正负反演质量各有 $W(D)/2$。归一化就得到距离为 $2/W(D)$ 的两种不交分布。$F(\varnothing)=0$ 说明总有符号质量为零。若从制备中删去基准高度，则还须满足 $(JF)(\varnothing)=0$。例如，只有一个素数 $p$ 时，取 $F(\varnothing)=0$、$F(\{p\})=-1$，反演所得的质量为 $(JF)(\varnothing)=1$、$(JF)(\{p\})=-1$。只有一个支撑的族没有不交分布对。[任意有限下集的定理与配对证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350)
+
+若至少有一个顶点，且没有可行的三素数乘积，上式化为 $1/(2e+v_0)$，其中 $e$ 是边数，$v_0$ 是孤立点数。对 $b=5$，图公式适用于 $13\le X<6409$，取 $X=6408$ 得到 $1/615$。[Loning，trureturing-experiments 中 `hurwitz-height-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-height-cap.py)
+
+加权计数的误差可以直接估计。以 $\chi_{-4}$ 表示模四的非主 Dirichlet 特征，记 $z_p=p^{-s}$。加权计数的 Dirichlet 级数为 $\zeta(s)L(s,\chi_{-4})G_b(s)$，其中
+
+$$
+G_b(s)=(1-z_2)(1-z_b)^2
+\prod_{p\equiv1\ (4),\ p\ne b}(1-3z_p^2+2z_p^3)
+\prod_{p\equiv3\ (4)}(1-z_p^2).
+$$
+
+$G_b$ 的系数 $g(d)$ 在 $\sigma>1/2$ 时满足 $\sum_d |g(d)|d^{-\sigma}<\infty$，而收敛乘积的各因子为正，故 $G_b(1)>0$。乘积 $\zeta L$ 的系数是 $r_2(n)/4$，其中 $r_2$ 计入顺序与正负号，统计两平方和表示。计算圆盘边界上的单位正方形，得到 $\sum_{n\le y}r_2(n)/4=(\pi/4)y+O(\sqrt y)$。与 $g$ 卷积时，圆盘误差至多是 $O(\sqrt X\sum_{d\le X}|g(d)|/\sqrt d)$，主项的尾部至多是 $O(X\sum_{d>X}|g(d)|/d)$。在 $1/2<\sigma<1$ 时两者都是 $O_{b,\sigma}(X^\sigma)$。所以 $A_b(X)=C_bX+O_{b,\varepsilon}(X^{1/2+\varepsilon})$，其中 $C_b=(\pi/4)G_b(1)>0$。由顶端区间所得的两个渐近端点之比是 $p_*/(p_*-1)$。[NIST《数字数学函数库》第 27.13 节，Jacobi 恒等式 (27.13.7)](https://dlmf.nist.gov/27.13.E7)
+
+对任意固定基准 $b$，归一化宽度存在极限。取整数 $q>1$，将支撑限制到乘积带 $X/q<n\le X$，记其加权宽度为 $W_q(X)$。删去其余乘积至多损失权重 $A_b(X/q)$。保留的两个乘积若可相互整除，商就严格小于 $q$，所以它们中所有不小于 $q$ 的素因子都相同。按这些大素数的乘积 $m$ 分块，在块内写 $n=md$，其中 $d$ 遍历小于 $q$ 的允许素数的子集乘积。令 $g_q(t)$ 为满足 $t/q<d\le t$ 的反链最大权重，带内没有元素时取零。不同块的元素互不可比，故各块的最优权重相加。
+
+$$
+W_q(X)=\sum_m 2^{\omega(m)}g_q(X/m),\qquad
+L_q=\lim_{X\to\infty}\frac{W_q(X)}{C_bX}
+=\prod_{p<q,\ p\ \mathrm{eligible}}(1+2/p)^{-1}\sum_t\frac{\Delta g_q(t)}{t}.
+$$
+
+跳跃量之和只有有限项。把 $g_q$ 展为阈值示性函数之和，再应用排除小于 $q$ 的有限个允许素数后的高度计数，就得到此式。因此 $W(D_X)/(C_bX)$ 的下极限至少为 $L_q$，上极限至多为 $L_q+1/q$。因为 $q$ 可以任意大，极限 $\kappa_b$ 存在，且 $0\le\kappa_b-L_q\le1/q$。顶端带 $(X/p_*,X]$ 中的所有乘积互不可比，归一化权重趋于 $1-1/p_*$，所以极限为正。由精确反演范数，便有 $X d_b(X)\to2/(C_b\kappa_b)$。
+
+对 $b=5$、$X\ge13$，写作 $M(X)=W(D_X)$，于是 $d_5(X)=2/M(X)$。令 $P$ 为小于 $q$ 的允许素数集，$B$ 为其子集乘积，$c(t)$ 为 $B\cap[1,t]$ 的不限区间加权宽度。根据反演范数定理，$c(t)$ 也是局部链范数至多为一时的最大反演质量范数。局部底元的值可自由选取，它对应于大素数部分为 $m$ 的块中的 $F(m)$。令 $g(t)=g_q(t)$ 为 $B\cap(t/q,t]$ 的加权宽度。带内反链给出下界，将全局反链限制到每个完整块则得到上界。因此 $\sum_m w(m)g(X/m)\le M(X)\le\sum_m w(m)c(X/m)$。上面的跳跃公式应用于任一阶梯函数 $h=g,c$，得到以 $C_5X$ 为单位的系数 $K\sum_v\Delta h(v)/v$，其中 $K=\prod_{p\in P}p/(p+2)$。$c$ 的断点在 $B$ 中，$g$ 的断点在 $B\cup qB$ 中，计算带内宽度时排除严格下边界 $t/q$。
+
+| $P$ | $q$ | 由 $c$ 得到的上界系数 | 由 $g$ 得到的下界系数 | 端点之比 |
+| --- | ---: | ---: | ---: | ---: |
+| $13,17,29,37$ | 41 | $319108/344565$ | $2164/2337$ | $3270857/3270345$ |
+| $13,17,29,37,41$ | 53 | $1524604/1646255$ | $13988/15105$ | $60603009/60599513$ |
+
+在 $d_5=2/M$ 中取倒数，质量范数的上界系数进入距离的下界。在首个允许的三素数乘积处，四素数分块给出的上下界重合，得到 $M(6409)=1230$。在 $X=9061$ 处，该分块给出 $1728\le M(9061)\le1732$。全部 183 个可行素数对与不属于任何可行对的 500 个素数构成一条反链，其权重 $4\cdot183+2\cdot500=1732$ 恰好达到上界。[四素数枚举与有限上下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329584537) · [Loning，trureturing-experiments 中 `hurwitz-four-prime-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-four-prime-cap.py)
+
+在带标号的五个坐标上，另一次有限枚举比较了局部反演范数与不加区间限制的最大反链权重。在含空下集的全部 7,581 个下集上二者相等，坐标置换下的 210 个代表覆盖了这 7,581 个下集。区间限制会改变这个有限问题的值。取 $t=11713$ 时，不限区间的反链权重和局部范数均为 40，而带区间限制的权重为 36。[五素数证明与精确系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329705241) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-five-prime-cap.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/94609f50a9e496341fed76c5ae51edc64d875634/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-five-prime-cap.cpp)
+
+对 $b=5$，取 $q=97$，其下九个允许素数为 $13,17,29,37,41,53,61,73,89$。合并两组截点所得的 $B\cup97B$ 共有 1,024 个不同的值。计算局部加权宽度时，将每个支撑 $S$ 替换为 $2^{|S|}$ 个互不可比的副本，把每个真子面的所有副本置于较大面的所有副本之下。由 Dilworth 定理与二部图匹配，宽度是总权重减去最大匹配数。将相同副本压缩后，顶点容量为 $2^{|S|}$，严格包含关系对应容量充分大的边。所得 $\kappa_5$ 的精确区间端点为 $88731700/95812041$ 和 $9833118193676/10617727404375$。若改取 $q=90$，下端点为 $14359588/15505425$。[R. P. Dilworth，*A Decomposition Theorem for Partially Ordered Sets*（1950）](https://doi.org/10.2307/1969503) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-antichain-width.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/f638cb55a4f51e622d6b7700a2f103c2112dd44f/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-antichain-width.cpp)
+
+### 高度规律以多快的速度趋近极限？ {#ou-hurwitz-height-rate-proof}
+
+记 $W_b(X)=W(D_X)$、$K_b=C_b\kappa_b>0$。上文的两个极限都可用一个对素数分块截点一致的误差来估计。取整数 $q\ge2$，令 $E$ 为小于 $q$ 的允许素数集，写 $n=ms$，其中 $s$ 的素因子属于 $E$，$m$ 不含 $E$ 中的素因子。取 $t=X/m$，记 $h(t)$ 为 $s\le t$ 的完整局部宽度，$g(t)$ 为 $t/q<s\le t$ 的带内宽度。取 $H=g,h$ 得到的两个和 $S_H(X)=\sum_m w(m)H(X/m)$ 夹住 $W_b(X)$。将删去的元素放回一块，其宽度的增加量至多是这些元素的总权重。因此 $0\le S_h(X)-S_g(X)\le A_b(X/q)$。对每个固定的 $q$，极限系数 $k_H(q)=\lim_{Y\to\infty}S_H(Y)/Y$ 夹住 $K_b$，且相差至多 $C_b/q$。这对每个整数 $q$ 都成立。
+
+令 $R_E(t)=\sum_{m\le t}w(m)$，其中 $m$ 遍历上述不含 $E$ 素因子的部分。其 Dirichlet 级数为 $\zeta(z)L(z,\chi_{-4})G_E(z)$。记 $v=p^{-z}$，则 $G_E$ 在 $2$ 处的因子为 $1-v$，在 $3\bmod4$ 素数处为 $1-v^2$，在 $b$ 与 $E$ 中素数处为 $(1-v)^2$，在其余分裂素数处为 $1-3v^2+2v^3$。写 $G_E(z)=\sum_n a_E(n)n^{-z}$。对 $3/4\le\sigma<1$，系数绝对值之和满足
+
+$$
+M_E(\sigma)=\sum_n |a_E(n)|n^{-\sigma}
+\ll_b \prod_{p\in E}(1+p^{-\sigma})^2 .
+$$
+
+在 $2,b$ 之外，未排除的局部因子的绝对系数范数为 $1+O(p^{-3/2})$，故其乘积有一致上界。与前文的计数 $\sum_{j\le y}(1*\chi_{-4})(j)=(\pi/4)y+O(\sqrt y)$ 卷积。对 $t\ge1$，平方根误差与线性主项省略的尾部之和至多为常数倍的 $t^\sigma M_E(\sigma)$。这是因为 $d\le t$ 时有 $\sqrt{t/d}\le(t/d)^\sigma$，而 $d>t$ 时有 $t/d\le(t/d)^\sigma$。因此 $R_E(t)=C_Et+O_b(M_E(\sigma)t^\sigma)$，其中 $C_E=C_b\prod_{p\in E}(1+2/p)^{-1}$。对 $0<t<1$，有 $R_E(t)=0$ 且 $C_E\le C_b$，同一估计也成立。
+
+加入或删去一个小素数乘积 $s$，局部宽度至多改变 $w(s)$。候选截点为 $s$ 与 $qs$。用三角不等式合计同一点的变化，得到 $\sum_u|\Delta H(u)|u^{-\sigma}\le 2\prod_{p\in E}(1+2p^{-\sigma})$。按有限个跳跃展开，有 $S_H(X)=\sum_u\Delta H(u)R_E(X/u)$，其线性系数为 $k_H(q)=C_E\sum_u\Delta H(u)/u$。代入 $R_E$ 的一致误差，再用两端极限系数的差界。令 $\ell=\log X$、$\delta=1-\sigma$，得到
+
+$$
+\left|W_b(X)/X-K_b\right|
+\ll_b q^{-1}+\exp\!\left(-\delta\ell+4\sum_{p\in E}p^{-1+\delta}\right).
+$$
+
+令 $Q=\sqrt{\ell\log\ell/2}$、$q=\lfloor e^Q\rfloor$、$V=\log q$、$\delta=Q/\ell+1/Q$。当 $X$ 充分大时，$\sigma=1-\delta\ge3/4$，且 $T=\delta V=\tfrac12\log\ell+1+o(1)$。对 Chebyshev 素数计数估计 $\pi(y)\ll y/\log y$ 应用分部求和，得到
+
+$$
+\sum_{p<q}p^{-1+\delta}\ll e^T/V+
+\int_{\log 2}^V e^{\delta v}\,\frac{dv}{v}
+\ll \log V+e^T/T .
+$$
+
+在 $1/\delta$ 以下，被积函数至多为 $e/v$。在其上方令 $y=\delta v$ 并在 $T/2$ 处拆分，两段分别是 $O(e^{T/2}\log T)$ 和 $O(e^T/T)$。因此素数和为 $O(\log\ell+\sqrt{\ell}/\log\ell)=o(\ell/Q)$。由 $\delta\ell=Q+\ell/Q$ 及 $1/q=O(e^{-Q})$ 得 $W_b(X)/X=K_b+O_b(e^{-Q})$。再由 $K_b>0$ 和 $d_b(X)=2/W_b(X)$，$Xd_b(X)$ 以同一速率趋向 $2/K_b$。此宽度的最优误差以及能否节省一个固定幂次仍未确定。[高度收敛速率的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331646880)
+
+取 $b=5$、$q=20$ 可以直接检验带的严格下边界。小素数乘积为 $1,13,17,221$。在 $X=4419.5$，下界之和、上界之和与真实宽度均为 $852$。到 $X=4420$ 时，条件 $X/q<s$ 从 $m=1$ 的块中删去 $s=221$。下界之和降至 $848$，上界之和与真实宽度仍为 $852$。
+
+## 立方根项的留数与四次根误差的障碍 {#ou-hurwitz-height-heat-proof}
+
+`MODEL / ARGUED` 对指数加权的高度计数，记 $\chi=\chi_{-4}$、$\beta(s)=L(s,\chi)$。本书引用的零点定位结论将 zeta 的非平凡零点及 Dirichlet $L$ 函数在开临界带内的零点置于直线 $\Re s=1/2$ 上，并给出 $\Re s>1/2$ 时的非消失性，其中主特征在 $s=1$ 处例外。这些输入在官方 Mathlib 后端的冻结登记列出 `Classical.choice`、`Quot.sound` 和 `propext`。下述分解与估计均为书面推导。[第 3.1 节的形式化输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [带量词的声明](https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/D5/S3/Zeros/GRH/Statements.lean#L20) · [官方冻结登记](https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+在 $\Re s>1$ 时，权重的 Dirichlet 级数为 $D(s)=\prod_{p\equiv1\ (4),\ p\ne5}(1+2p^{-s})$。写 $z=p^{-s}$，对这些素数取 $d_p(z)=1+2z$，其余素数取 $d_p(z)=1$。逐个比对 Euler 因子，得到
+
+$$
+D(s)=\frac{\zeta(s)\beta(s)\zeta(3s)\beta(3s)}{\zeta(2s)^2\beta(2s)}G(s),\qquad
+G_p(s)=d_p(z)\frac{(1-z)(1-\chi(p)z)(1-z^3)(1-\chi(p)z^3)}{(1-z^2)^2(1-\chi(p)z^2)}.
+$$
+
+每个保留的分裂素数处有 $G_p=1+O(z^4)$，惰性素数处有 $G_p=(1-z^6)/(1-z^4)$，所列局部公式也包括 2 和 5。因此 $G=\prod_pG_p$ 在 $\Re s>1/4$ 内局部绝对收敛，在实数 $s>1/4$ 处为正。分母在此半平面没有零点。其 zeta 因子在 $s=1/2$ 处的极点使商为零。$D$ 在该半平面内的两个简单极点为 $1$ 和 $1/3$。用核 $e^{-x}$ 作 Mellin 反演，分别将它们的留数乘以 $\Gamma(1)=1$ 和 $\Gamma(1/3)$。首个留数是高度计数的 $C_5$，另一个系数为
+
+$$
+B_5=\frac{\Gamma(1/3)\zeta(1/3)\beta(1/3)\beta(1)G(1/3)}{3\zeta(2/3)^2\beta(2/3)}<0 .
+$$
+
+beta 的交错级数在这里的正实参数处给出正值，交错 eta 级数给出 $\zeta(1/3)<0$。分母中的 3 来自 $\zeta(3s)$ 的极点。将反演积分从 $\Re s>1$ 移至 $1/4<\sigma<1/3$ 的直线。在 $1/2$ 右侧的每个固定闭竖带上，当 $|t|$ 足够大时，zeta 和 beta 的倒数至多按多项式增长。以 $2+it$ 为圆心，在无零半平面内部的圆盘上取解析对数，由绝对收敛的 Euler 乘积确定中心值。多项式增长给出其实部的上界 $O(\log(2+|t|))$。在覆盖所需直线的较小同心圆盘上，Borel–Carathéodory 不等式给出解析对数的模的同阶上界，更靠右的部分直接用绝对收敛。由 $\Gamma$ 沿竖直方向的指数衰减，移线后积分为 $O_\sigma(X^\sigma)$。取 $\sigma$ 充分靠近 $1/4$ 即得余项估计。[平滑计数与双尺度预测](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-height-heat)
+
+若要排除保留的分裂素数中的一个有限集合 $P$，先在 $G_p$ 的局部公式中对每个 $p\in P$ 置 $d_p(z)=1$，然后再移线。这样就在乘积中约去了被移除的 Euler 因子 $1+2p^{-s}$，包括它们的复零点。有限个改动后的因子都在 $\Re s>1/4$ 上全纯，因此同一移线估计适用于反演质量的有限分块上下界。写 $V_h(Y)=\sum_m a(m)h(Y/m)$，其中 $m$ 的素因子避开 $P$，$h$ 是高度证明里两个非零非负阶梯函数之一。在 $X^{-1}\int_0^\infty e^{-Y/X}V_h(Y)\,dY$ 中，对每个 $m$，函数在 $v$ 处的跳跃量 $\Delta h(v)$ 会在乘以 $a(m)$ 前贡献 $\Delta h(v)e^{-mv/X}$。因此在两个极点 $j\in\{1,1/3\}$ 处，完整计数的相应系数都要乘以
+
+$$
+\frac{\sum_v\Delta h(v)v^{-j}}{\prod_{p\in P}(1+2p^{-j})}.
+$$
+
+由分部求和，分子等于 $j\int_0^\infty h(t)t^{-j-1}\,dt>0$。两个五素数估计的指数平均都有负立方根项。两者的一次项系数不同，真最优值的次主项系数仍未确定。[有限分块估计](#ou-hurwitz-height-cap-proof)
+
+要看四次根指数的障碍，先展开 $G_p$。在保留的分裂素数处，$z^4$ 的系数为 $-3$，惰性素数处则为 $+1$。提取 $\zeta(4s)^{-1}\beta(4s)^{-2}$ 后，这些四次项消去，除有限个素数外，剩余因子为 $1+O(p^{-5s})$，乘积在 $\Re s>1/5$ 内局部绝对收敛。固定非实 zeta 零点 $\rho$，取 $s_0=\rho/2$，于是 $\Re s_0=1/4$。由开临界带的零点定位，$s_0$ 和 $3s_0$ 处的 zeta、beta 因子都非零。$4s_0$ 位于 $\Re s=1$ 的非实部分，该处的因子也非零。其余有限与一般局部因子在 $s_0$ 处同样非零，特别是 $1+2p^{-s_0}=0$ 将要求 $p^{1/4}=2$，即 $p=16$。因而绝对收敛的剩余乘积在此处非零。$\zeta(2s)$ 的零点使 $\Gamma(s)D(s)$ 在 $s_0$ 处有至少二阶的极点。
+
+当 $\Re s>1$ 时，Mellin 变换 $\int_0^\infty S(X)X^{-s-1}\,dX$ 等于 $\Gamma(s)D(s)$。由于指数衰减，$X<1$ 的积分为整函数。对 $X\ge1$，两个显式幂项的积分延拓为在 $s_0$ 处正则的有理函数。若剩余误差的上界为 $O(X^{1/4})$，将 $s=s_0+\delta$ 代入它的变换并令实数 $\delta\downarrow0$，增长至多为 $O(1/\delta)$。这与至少二阶的极点矛盾。[完整推导与 Euler 因子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329942427)
+
+## 删除正交接点时的有符号投影回路 {#ou-projector-cycle-right-join-coarsening}
+
+取至少三个单位射线组成有序回路，令 $P_j=q_jq_j^{\mathsf T}$，迹是相邻提升重叠的循环乘积，包含闭合一边。假设各重叠非零。记 $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$，以 $\tau_{\setminus i}$ 表示删除 $P_i$ 后的迹。第二个等号要求两条相接弧段的角长均在 $(0,\\pi/2)$。约去未受影响的边因子得
+
+$$
+\frac{\tau_{\setminus i}}{\tau}
+=\frac{q_{i-1}\cdot q_{i+1}}{(q_{i-1}\cdot q_i)(q_i\cdot q_{i+1})}
+=1-\tan\alpha_i\,\tan\beta_i\,t_i .
+$$
+
+最后一个式子对与 $q_i$ 重叠为正的两个相邻提升使用急角 $\alpha_i,\beta_i$。$t_i$ 是前向到达和出发单位切向的点积。写成 $q_{i-1}=\cos\alpha_i\,q_i-\sin\alpha_i\,u$、$q_{i+1}=\cos\beta_i\,q_i+\sin\beta_i\,v$，可知端点点积为 $\cos\alpha_i\cos\beta_i-\sin\alpha_i\sin\beta_i\,u\cdot v$。两个角均为正时，删除单个顶点保持有符号迹，当且仅当该接点正交。若其中一个角为零，删除仍保持有符号迹，但该边的单位切向无定义。
+
+若删除多个互不相邻的顶点，总因子是各局部因子的乘积。若各接点正交，因子均为一。非零缺陷也可在乘积中恰好补偿。例如取 $q_0\cdot q_2=1/2$，令 $q_1$ 与 $q_0,q_2$ 的重叠均为 $\sqrt{2/5}$，令 $q_3$ 与两者的重叠均为 $\sqrt{5/8}$。两个平方重叠均低于平分方向的平方读数 $3/4$，所以都能在单位球面实现。删除 $q_1,q_3$ 的两个因子分别为 $5/4$ 和 $4/5$。回路迹相同，但两个被删除的接点均有非零缺陷。
+
+范数十一的原生轨道有一个精确的八段负提升回路，相邻重叠交替为 $1/2$ 和 $7/11$。在相干提升中，所有跨两边重叠为乘积 $7/22$。细回路和两种隔点四顶点回路的有符号迹均为 $-(7/22)^4=-2401/234256$。 平方范数 $44$ 的带符号整数提升依次为 $(2,2,6,0)$、$(5,-3,3,-1)$、$(1,-3,3,-5)$、$(0,-6,-2,-2)$、$(0,-6,2,2)$、$(1,-3,-3,5)$、$(5,-3,-3,1)$、$(2,2,-6,0)$ 和 $(-2,-2,-6,0)$。八段双地址词依执行顺序为 $(1,15015),(3,66),(3,30030),(1,33),(6,10010),(1,55),(2,5005),(2,110)$。地址沿用[《量子几何》§38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) 的六素数约定。
+
+对角长已定的单点删除，读出比值的误差 $\delta$ 使 $t_i$ 的误差至多为 $\delta/(\tan\alpha_i\tan\beta_i)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高零点可写为 $1/2+i\gamma$。若两个角取自同一零点的 Cayley 标定，则反演因子渐近于 $\gamma^2$。同角的 $O(\gamma)$ 段回路满足 $|\tau|=(\cos\alpha_i)^n\to1$，所以有符号迹保持一阶量级时，局部反演仍会放大误差。
+
+若要辨别多个局部缺陷，在各标记接点设 $\lambda_i=\tan\alpha_i\tan\beta_i\in(0,1)$，并要求各标记点的三顶点邻域两两无公共顶点。对子集 $S$ 的删除读数取正比值的实对数，得到 $\sum_{i\in S}\log(1-\lambda_i t_i)$。固定各删除子集后，线性系统的矩阵就是子集关联的零一矩阵。在指定角小于 $\pi/4$ 时，各局部缺陷可独立变化。以同一点作为每个标记接点，独立选择两条切向并按指定角放置两邻点。各三点块可用急边连接，因为桥接端点距公共中心均小于 $\pi/4$。在此制备族上，仅从比值辨别全部缺陷当且仅当矩阵列满秩。逐点读出达到由此得到的最小读数，即每个标记接点一个。
