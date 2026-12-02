@@ -741,6 +741,16 @@ $$
 
 这是每段三态转移矩阵在常量方向上有特征值一、在零和子空间上有特征值 $(1+2\cos(3bs/n))/3$ 的结果。在固定 $s$ 下，$1-P_n(s)=2b^2s^2/n+O(n^{-2})$。此处“观察”的可执行含义是记录分支的投影仪器；它可让同一分支内的八个测站继续相干。单独读到终端频率 $11/27$，也与[其他相干损失机制](#mirror-native-three-axis-record-tomography)相容。
 
+<a id="mirror-native-bridge-signed-revival"></a>
+
+**任意多次分支读数都相同，两种传播还能在终点分开吗？** `MODEL` 在[24 个有符号测站](#mirror-quarter-native-bridge-observation)上比较两个作用。一个是双侧门 $Vx=\bar Hx\bar H$，满足 $V^3=I$。另一个是左乘 $Sx=Hx$，满足 $S^3=P$，其中 $P|x\rangle=|-x\rangle$ 对换对跖点。两者都将分支前移一位。对 $Z=V,S$ 分别取哈密顿量 $aA+b(Z+Z^{-1})$。初态位于一个给定分支，每次投影只读分支。
+
+`ARGUED` $P$ 与分支投影及两种演化均对易。在 $P=+I$ 的子空间上，$S$ 满足与 $V$ 相同的三循环恒等式。在 $P=-I$ 的子空间上改用 $-S$，它的立方也是 $I$，只把耦合 $b$ 的符号翻转。每段到各分支的概率仅依赖 $\sin^2(3bt/2)$，而分支探测消去两个奇偶子空间之间的交叉项对概率的贡献。每次分支记录后，给定结果的态又支撑在单一分支。因此两种传播在任意指定的读数时刻都给出相同的整串分支记录分布。
+
+改在终点分辨有符号测站。设 $a=0$、$b>0$，等待 $\tau=2\pi/(3b)$，中途保持相干。写 $\Pi_\pm=(I\pm P)/2$、$\omega=e^{2\pi i/3}$。双侧门演化为 $\omega I$，左乘演化为 $\omega\Pi_++\bar\omega\Pi_-$。输入 $|1\rangle$ 时，前者读到 $|-1\rangle$ 的概率为零，后者为 $|\omega-\bar\omega|^2/4=3/4$。等先验下，单次最优测量的错误率是 $(2-\sqrt3)/4$。理由是两输出态的内积绝对值最小为 $1/2$，由两个奇偶分量等重的输入达到，随后用二元纯态的 Helstrom 测量。
+
+两次并行调用还可完全区分。令 $|\pm\rangle=(|1\rangle\pm|-1\rangle)/\sqrt2$，制备 $(|++\rangle+|+-\rangle+|--\rangle)/\sqrt3$。两个探针各自在同一初始分支。忽略已知公共相位，三项在两种演化下的相对相位为 $1,\omega,\omega^2$，所以两输出的内积为零。这个检验要求保留对跖点的相干性，并在终点联合测量两个探针。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
