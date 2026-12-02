@@ -341,6 +341,31 @@ FLINT 3.6.0 将前 22,492 个正纵标隔离在依次排列且两两不交的球
 
 若上述某一方向的格点 $t$ 成为最大值，则 $K\ge[P_{20000}(g_n)-P_{20000}(t)]/|t-g_n|$。在严格凹邻域内，朝该方向的首步使这条割线斜率最小。对更远的格点令 $d=|g_n-\log n|\le h/2$、$x=|t-\log n|$。在 $\rho\le x<\delta$ 时，斜率下界为 $w_n[(x/\delta)^2-d^2/(\delta^2-d^2)]/(x+d)-0.00581$。在这一区间，下界随 $x$ 增大而增大，随 $d$ 增大而减小。代入 $x=10^{-4}$、$d=h/2$ 和 $w_n>1/3$，下界大于 $0.12$。在 $x\ge\delta$ 时，全谱峰已降为零，由高度界、$|t-g_n|\le0.35$ 与最小峰权 $\log2/2$ 得斜率大于 $0.97$。因此 $K<T_2$ 时负号保持。对 $K>T_2$，误差 $K\max(0,h-|s-t_2|)$ 在整个网格上只抬高第 2 峰的右邻点，使残差变正。取等时，该邻点与原峰并列。[有限谱上的三处相邻读数差](https://github.com/the-omega-institute/trureturing-experiments/blob/c63b23bc134dd5e5d56ac6a02619e760910e1f9e/experiments/ch39-omega-research/replay/ch39-prime-peak-shared-grid.c)
 
+<a id="prime-local-independent-phase-clock"></a>
+
+**只看三个峰各自的舍入分布，能识别它们是否共用相位吗？** `MODEL / ARGUED` 将前述共用相位的扫描与另一种扫描比较，后者在标签 $2,3,4$ 各自独立重抽均匀网格相位。两台仪器上，每个峰相对有效中心 $\log n+x_n$ 的位移都在宽度为 $h$ 的区间上均匀分布。各自重抽时，按真增益归一的残差满足
+$$
+R/A=b_H+hT,\qquad b_H=x_4+(\alpha-1)x_2-\alpha x_3,\qquad
+T=(\alpha-1)U_2-\alpha U_3+U_4,
+$$
+其中 $U_n$ 是相互独立的 $[-1/2,1/2]$ 均匀变量，残差的分布连续。全谱下 $b_\infty=0$，所以恰有一半残差为负。共用相位时，残差只有三种取值，约 $51.0810816\%$ 的扫描出现负号。
+
+在 $|t|\le\alpha-1$ 上，分布函数为
+$$
+\Pr(T<t)=\frac12+\frac{t}{\alpha}-\frac{t^3}{6\alpha(\alpha-1)}.
+$$
+事实上，对两个均匀密度做卷积，得 $V=(\alpha-1)U_2+U_4$ 在距左端点 $-\alpha/2$ 为 $0\le s\le\alpha-1$ 处的密度等于 $s/(\alpha-1)$。固定 $V$ 后对 $U_3$ 平均，得到将 $1/2+(t-V)/\alpha$ 截到 $[0,1]$ 的值。在 $0<t\le\alpha-1$ 时，超出 1 的部分积分为 $\int_0^t(t-s)s/[\alpha(\alpha-1)]\,ds$。负半轴的公式由对称性给出。
+
+`CERT` 在 $H=20000$，共用相位扫描中的 $R/A$ 均值给出 $b_H$。按表中次序将三个 $h(d_{42}-\alpha d_{32})$ 分别乘以概率 $1+\sigma_2-\sigma_4$、$\sigma_3-\sigma_2$、$\sigma_4-\sigma_3$，再求和。结果对每个切换点都是仿射函数。取三个二进有理区间的端点组合，并沿用前面的有理对数包络，得 $-7.363\times10^{-11}<b_H<-7.158\times10^{-11}$。在 $-b_H/h$ 处计算三次式，得到各自重抽时的负号概率介于 $0.50000418$ 与 $0.50000431$。共用相位时则大于 $0.51081627$。在指定窗口内，两个拟合增益都为正，故按拟合增益归一后的残差也具有上述符号概率。这些读数描述遵循相应联合抽样规则的重复扫描。[联合抽样推导与数值包络](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352870119) · [有限谱切换点证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352332304)
+
+**同样的三个边缘误差能产生哪些负号频率？** 固定三个均匀边缘，允许网格相位具有任意联合分布。每个舍入误差都是平移后的锯齿函数，故任意三个误差的耦合均可由相应的网格相位耦合实现。写成 $R/A=b_H+\alpha h S$，其中 $S=wU_2+(1-w)U_4-U_3$、$w=(\alpha-1)/\alpha$。全谱的负号概率可以取遍 $[0,1)$。截高 20,000 时可以取遍 $[t,1]$，其中 $t=-b_H/(\alpha h)$ 满足 $0.0000041877<t<0.0000043070$。
+
+对任一质量为 $q$ 的事件 $E$，均匀坐标在区间 $[-1/2,1/2]$ 最右端长度 $q$ 的一段上积分取最大值。由对称性得 $|\mathbb E[U_j{\bf1}_E]|\le q(1-q)/2$，因而 $|\mathbb E[S{\bf1}_E]|\le q(1-q)$。有限截高时取 $E=\{S\ge t\}$，质量为 $1-p$。若 $p<1$，上述界给出 $t(1-p)\le p(1-p)$。全谱下 $\mathbb E S=0$ 排除了 $p=1$。
+
+为实现各频率，取 $[0,1)$ 上的均匀变量 $X$，令 $U_2=U_4=X-1/2$、$U_3=\{X+1-p\}-1/2$。在 $X<p$ 时 $S=p-1$，其余情形 $S=p$。有限截高的最小值 $p=t$ 把质量 $1-t$ 恰好放在零残差处。三个坐标完全同取可在有限截高实现 $p=1$，在全谱实现 $p=0$。这些界统计严格负号，允许零残差具有正概率。[网格相位耦合的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
+
+即便逐对核实了独立性，三个相位仍可具有不同的联合律。令 $v=1-w$，独立均匀地从 $[0,1)$ 抽取 $X,Y$。取 $(U_2,U_4,U_3)=(X-1/2,Y-1/2,\{X+Y+d\}-1/2)$。固定任一输入后，圆上的平移仍均匀，故三对坐标各自都具有乘积律。记 $W=vX+wY$、$k=\lfloor X+Y+d\rfloor$，则 $S=k-d-W$。在 $k=0$ 时 $W<1-d$ 且几乎处处有 $S<0$。在 $k=2$ 时 $W\ge X+Y-1\ge1-d$ 且 $S>0$。相减这两个角部三角形的面积，并用 $W$ 与 $1-W$ 同分布，可得 $\Pr(S<0)=1/2-d+\Pr(W<d)$。在 $0\le d\le\min(v,w)$，最后一项由三角形面积给出，等于 $d^2/(2vw)$。因此取 $d=vw$ 与 $d=1-vw$，全谱负号概率分别为 $(1-vw)/2\approx0.3786093$ 与 $(1+vw)/2\approx0.6213907$。截高 20,000 时，每个概率至多增加 $t/\max(v,w)<0.000007363$，因为新增负读数只能来自 $k=1$，且 $W$ 的密度至多为 $1/\max(v,w)$。两台仪器的逐对相位数据相同，在这两个截高设置下仍分别读到相反的多数符号。[两两独立相位的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **四个素数幂能否检验一组未标记的观察者钟率？** `MODEL` 以主钟延迟 $t$ 为控制量。每次采集独立选取恒定钟率 $\nu=0,1,1/2,1/3$，与谱抽样独立。静止钟占比为 $w_0$，速率 $1/d$ 的占比为 $w_d$，各占比非负、和为一。对单位宽度的中心泊松制备，记 $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$，正纵标按重数计。仪器在已知延迟原点读出平均值 $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$。若仪器报归一化余弦平均，先乘以已标定的 $Y(0)$。所引冻结声明断定每个非平凡零点的实部均为 $1/2$。钟率目录与取样方式由实验设定。[临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
