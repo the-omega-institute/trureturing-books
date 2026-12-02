@@ -122,3 +122,87 @@ $$
 on bounded energy intervals. At fixed $\lambda>0$ the coefficient is positive. Here $\xi(-1/2)=\xi(3/2)>0$, and the functional equation gives $(\zeta'/\zeta)(-1/2)=\log(2\pi)-\pi/2-\psi(3/2)-(\zeta'/\zeta)(3/2)>0$. For the first three terms use $\log(2\pi)>7/4$, $\pi/2<11/7$ and $\psi(3/2)=2-\gamma_{\rm E}-2\log2<1/6$. The Mangoldt series makes the last term positive.
 
 For a finite integer implementation, truncate the shifts to $|t|\le L_X$ with $L_X=\log\log X+O(1)$. The doubly exponential tails make the error of renormalizing smaller than any prescribed inverse power. Interpolate positively between the two integers bracketing each retained $Y=Xe^t$, keeping mean mesh $Y$. The infinite prime sum has second derivative $O(\log(2Y)/Y^2)$ by the same differentiated-sum bounds as before, split at $n=Y$. The average interpolation error is $O(X^{-2}\log(2X))$ since the theta shift has all exponential moments. The smallest mesh has order $Xe^{-L_X}$. Truncating the prime powers at the square of each integer mesh therefore costs less than the indicated power error. The finite positive average of integer-mesh clocks preserves the coefficient and the remainder.
+
+## Scalar and tangent frames in one positive transfer {#ou-actual-positive-connection-transfer}
+
+`ARGUED` Keep the symmetric short-arc weight $W_h(x,y)$, row mass $d_h(x)$, and stationary measure above. Let $U_{xy}:T_yM\to T_xM$ be the tangent restriction of the minor normal-plane rotation, with $U_{yx}=U_{xy}^*$ on the reverse edge. When the entire minor normal arc lies in the Gauss image, this transports the tangent frame along its inverse path exactly. Sufficiently short links in every regular compact set meet this condition. Near a conical end one can also prescribe a path of meridian pieces and subdivided latitude normal arcs, and use the ordered product of its transports. [Normal transport on the actual arc body](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+Near one tip, let $r$ be the smaller meridian distance of the two endpoints to that tip, and let $\Theta$ be their angular separation. The warped radius is comparable to $r$ there. A linking path that enters radius $r/2$ has length at least $r/2$. Otherwise its angular variation gives a lower bound $c r\Theta$. Hence $r\Theta$ is controlled by endpoint distance. Join along a meridian to the smaller endpoint latitude, then subdivide its angular arc into pieces of size $\delta\le c'r$. Each minor normal arc has axial displacement $O(\delta^2)$, stays in the Gauss image and pulls back to length $O(r\delta)$. Rational angular points are available on the same rational latitude. Use this path when an endpoint's axial distance to the Gauss image boundary is of order $\sqrt h$ or smaller. On the remaining links the axial displacement is $O(d+d^2/r^2)=O(d)$, where $d\le h$ is the intrinsic endpoint distance. Every marked path then has length $O(d)$, and the local transport on regular compact sets keeps its original formula.
+
+For a finite-mesh experiment with physical lengths, select the meridian and subdivided latitude prescription when either endpoint has axial deficit $1-|n_0|\le\eta_h$, where $n=\sqrt2N$ is the cleared normal and $\sqrt h\le\eta_h\le2\sqrt h$. One may choose $\eta_h$ rational and compare these deficits exactly at rational sites. For small $h$, selected pairs lie in the same tip collar. In a collar put $r_*=\min(r_x,r_y)$ and let $\Theta$ be the shorter angular separation. A meridian joins the larger radius to $r_*$ in length $|r_x-r_y|$. A competitor reaching radius $r_*/2$ pays at least $r_*/2$, while any shorter competitor staying above that radius pays at least a constant times $r_*\Theta$, since $R(r)\asymp r$ in the collar. Hence $|r_x-r_y|+r_*\Theta\le C d_g(x,y)$. Subdivide the latitude into pieces of angular size $\delta\le c r_*$. On the minor normal arc over one such piece the axial coordinate and its derivative in a unit-interval parameter vary by $O(\delta^2)$, by normalizing the straight chord of the two normals. The derivative of the angular direction is $O(\delta)$. The inverse Gauss chart puts the path at radius comparable to $r_*$ and gives piece length $O(\delta^2+r_*\delta)$. Summing gives the uniform length bound for selected paths. For an unselected pair in a collar, $r_*\gtrsim\sqrt h$ because the axial deficit is comparable to $r_*$ there. Put $d=d_g(x,y)\le h$. The angular bound gives $\Theta\lesssim d/r_*$. In the normalized straight chord of its two normals, the axial coordinate varies by $O(d+\Theta^2)$ and has derivative of that order, by expanding the normalization factor. Since $d+\Theta^2=O(d)$, the margin of order $r_*$ keeps the whole arc in the belt. The inverse path has length $O(d+\Theta^2+r_*\Theta)=O(d)$. Away from the collars the smooth inverse Gauss chart gives the same bound. Thus every marked edge has length at most $C d_g(x,y)$. The selector is eventually inactive on each regular compact set, preserving the form limit below. Rational angles at the common latitude keep the replacement rotors rational.
+
+The one-leg vector transfer is
+
+$$
+(A_h^\nabla f)(x)=d_h(x)^{-1}\int W_h(x,y)U_{xy}f(y)\,d\mu(y).
+$$
+
+Reverse-edge adjoints and symmetric weights give self-adjointness. Convexity of squared norm and row normalization give contractivity. The two-leg transfer $(A_h^\nabla)^2$ is therefore positive. A scalar fiber with $U_{xy}=1$ recovers the scalar transfer above.
+
+In the fixed $L^2$ space write $v=\sqrt{\rho_h} f$ with $\rho_h=d_h/\int d_h\,d\mu$. Put $\tau_h=h^2/14$. The one-leg generator has form
+
+$$
+\frac{1}{2\tau_h\int d_h\,d\mu}\iint W_h(x,y)|f(x)-U_{xy}f(y)|^2\,d\mu(y)d\mu(x).
+$$
+
+In a regular orthonormal frame take $y=\exp_x(h\xi)$. The first-order short-arc matrix gives $U_{xy}f(y)=f(x)+h\nabla_\xi f(x)+O(h^2)$. Apply the weak difference quotient argument componentwise, pulling back the displacements against smooth tests and adding the connection term in the weak limit. The local covariance is still $I/7$, so the form limit is $\int|\nabla v|^2d\mu$. For recovery, truncate the fiber norm and then cut away the $\varepsilon$ neighborhoods of the tips. Their volume is $O(\varepsilon^3)$ and the added energy of a bounded section is $O(\varepsilon)$. Smooth approximation on the regular body then gives the Friedrichs form of the tangent connection Laplacian $K=\nabla^*\nabla$. The logarithm of the squared transfer uses the same bounded-band scalar limit as above.
+
+### Reflection with an oriented return record {#ou-actual-positive-connection-reflection}
+
+At each site of a finite arc graph attach an oriented frame $F\in SO(3)$. Keep the original scalar transition probabilities for $i\to j$ and update the frame by $U_{ji}F$. Haar invariance in each fiber and the stationary scalar weights make the one-leg process $B$ reversible. Site functions give the scalar sector. For a fixed unit vector $a$, the frame function $F\mapsto f_i\cdot Fa$ embeds the tangent sector. Its squared norm is $\sum_i\mu_i|f_i|^2/3$ and its conditional mean is the action of $A_h^\nabla$. One positive prime-power clock, built from powers of $B^2$ with positive weights, acts on both sectors.
+
+Reflection replaces each edge by its inverse and inverts the ordered product of a closed word. Put the reflection cut between two two-leg observations. The conditional score at the first state of the positive half is $u$ and its reflected pairing is $\|Bu\|^2$. Each half may retain its own sequence of frames in order. Two paths with equal endpoints and time can therefore agree in the scalar sector and give different oriented return readings in the retained frame record.
+
+### Detecting different returns after positive clock averaging {#ou-actual-clock-bridge-variance}
+
+`ARGUED` Work on a finite reversible graph with the same scalar transitions and tangent rotors. Let $S=\sum_n a_n A^n$ and $V=\sum_n a_n(A^\nabla)^n$, where $a_n\ge0$ and $\sum_n a_n\le1$. This includes jump-clock killing. If $S_{xy}>0$, give a path from $x$ to $y$ the weight $a_n$ times its $n$ scalar transition probabilities and divide by $S_{xy}$. Write $U$ for its ordered map from the fiber at $y$ to the fiber at $x$, and $M_{xy}=\mathbb E[U\mid x,y]$. Then $V_{xy}=S_{xy}M_{xy}$. Reversibility and edge adjoints give $M_{yx}=M_{xy}^*$ because reversal multiplies every path weight by the same ratio of stationary masses.
+
+At a root $x$ the difference between three copies of the scalar return and the sum over three orthonormal tangent probes is measured by
+$$
+\begin{aligned}
+D_x&=3(S^2)_{xx}-\operatorname{tr}((V^2)_{xx})\\
+&=\sum_y S_{xy}S_{yx}\bigl(3-\|M_{xy}\|_F^2\bigr)
+=\frac12\sum_y S_{xy}S_{yx}\,\mathbb E\!\left[\|U-U'\|_F^2\mid x,y\right].
+\end{aligned}
+$$
+The copies $U,U'$ are independent under the same conditioned path law. The last equality follows by expanding the squared difference and using $\|U\|_F^2=3$. Terms with zero scalar weight are omitted. In particular two paths at the same endpoints contribute at least the product of their conditional probabilities times their squared distance, before multiplication by $S_{xy}S_{yx}$. All other contributions are nonnegative. Changing the coordinate frames at the endpoints acts on both $U$ and $U'$ by the same orthogonal multipliers. It leaves this squared distance unchanged. Composing both paths with a common return likewise preserves the distance.
+
+Suppose the graph is connected, there is a positive identity hold at $x$, and positive $a_n$ occur at arbitrarily long lengths. Then $D_x=0$ exactly when every based closed transport at $x$ is the identity. An identity route and any finite based route can both be padded by the hold to a supported length and therefore have positive probability. The $y=x$ term forces their maps to agree. In the other direction, any two paths between fixed endpoints yield a based closed comparison by adding a path from the root and the reverse path back. Trivial closed transport forces each such comparison to vanish, so every conditional variance is zero. The same calculation in the real four-dimensional unit-quaternion representation of $\operatorname{Spin}(3)$ uses $4$ in place of $3$ and detects opposite central signs.
+
+The equal-duration one- and two-right-join paths furnish a direct witness. Close them with the same return and register their unit lifts $q_2=w+v_2$, $q_3=w+v_3$ at the base. Their imaginary norms are equal. For the endpoint axis $k$, $v_2\cdot k=0$ and $|v_3\cdot k|=a$ with $a^2=1/95626$. The skew part of the difference of their tangent rotations is $2w[v_2-v_3]_\times$, where $[b]_\times u=b\times u$. The symmetric and skew parts are orthogonal for the Frobenius norm. Since $\|[b]_\times\|_F^2=2|b|^2$, their squared distance is at least $8w^2a^2>0$. In a marked transfer that assigns positive weights to each of these two actual paths and its reverse, those two marks give this lower bound times their unconditioned weight product in $D_x$. Both paths carry the same duration even if the record conditions on that time. [Matched orthogonal return paths and their quaternion data](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)
+
+For a finite rational graph, take the two based triangles with cleared normals $(1,7,0,0)/5$, $(-1,7,0,0)/5$, $(1,0,7,0)/5$, and $(1,0,0,7)/5$. Keep each normal arc in the regular belt and subdivide it into four acute edges in its original plane. For an arc from $n$ to $p$, both of squared norm two, let $c_0=n\cdot p/2$ and $u=p-c_0n$. The five vertices are
+$$
+n(t)=\frac{(1-bt^2)n+2tu}{1+bt^2},\qquad
+b=1-c_0^2,\qquad t=\frac{j}{4(1+c_0)},\quad j=0,\ldots,4.
+$$
+The endpoint is $p$, and subdivision preserves the exact product because rotations in the same plane add their angles. Using the shared edge only once gives 19 vertices. Take $A=I-K_0/228$ and $A^\nabla=I-K/228$, with uniform site mass and unit edge conductance. Every non-hold step has probability $1/12$. The two 24-edge routes in opposite orders have the same original clock record and trace. Their two rotations have cosine $c=49/51$, sine $s=20/(51\sqrt2)$ and perpendicular axes. Multiplying the two plane rotations gives
+$$
+\|LR-RL\|_F^2=4s^2(1-c)^2+2s^4=\frac{83200}{6765201}.
+$$
+Their two unconditioned weights in the same $x$-to-$x$ record are at least $a_{24}12^{-24}$ each. Thus $D_x\ge(a_{24}12^{-24})^2\,83200/6765201$.
+
+For the prime-power clock at time $t>0$, the function $e^{-t\Phi_N(K)}$ is such a mixture of powers of $A^\nabla$. Each heat time $s>0$ has coefficients $e^{-228s}(228s)^n/n!$ by exponentiating $K=228(I-A^\nabla)$. The positive prime time law gives positive mass to $s>0$ whenever it has a nonzero jump rate. For the limiting exponent $\sqrt{m^2+\lambda}$, the same mixing law at time $t$ has density $t e^{-t^2/(4s)-m^2s}/(2\sqrt\pi\,s^{3/2})$ for $s>0$, by the Gaussian Laplace integral. Its $a_{24}$ is strictly positive. On this fixed finite graph the scalar and tangent matrices have bounded spectra. The RH square-root rate and the compensated theta estimate give errors $O(N^{-1/2})$ and $O(N^{-3/2})$ for $D_x$ relative to the strictly positive limit. For this step, apply spectral calculus to the first transfers and use contractivity when taking their squares. Arithmetic smoothing preserves the distinction measured by the paired registered return. [Raw prime-power clock](#ou-actual-prime-power-critical-line-error) · [Positive theta compensation](#ou-actual-positive-theta-clock)
+
+### An explicit continuum separation from the arc-body curvature {#ou-actual-tangent-curvature-clock-gap}
+
+For the regular warped metric $dr^2+R^2g_{S^2}$, $R''=-2R-1$, $(R')^2=1/2-2R-2R^2$, and $R\le(\sqrt2-1)/2$. The radial and tangential sectional curvatures are
+$$
+-\frac{R''}{R}=2+\frac1R,\qquad
+\frac{1-(R')^2}{R^2}=2+\frac2R+\frac1{2R^2}.
+$$
+Thus $\operatorname{Ric}\ge (8+4\sqrt2)g$. For a smooth compactly supported one-form $\alpha$, write $\nabla\alpha=B+C$ with $B$ symmetric and $C$ skew. Pointwise, $|d\alpha|^2=2|C|^2$ and $|\delta\alpha|^2=(\operatorname{tr} B)^2\le3|B|^2$. The integrated Weitzenböck identity gives
+$$
+(8+4\sqrt2)\|\alpha\|_2^2
+\le \|d\alpha\|_2^2+\|\delta\alpha\|_2^2-\|\nabla\alpha\|_2^2
+\le 2\|\nabla\alpha\|_2^2 .
+$$
+Closure of the compactly supported form extends the bound to the full tangent Friedrichs domain. Therefore $K\ge 4+2\sqrt2$. The scalar Friedrichs operator $H$ retains its constant mode. The $O(\varepsilon)$ tip cutoff energy above puts this mode in the scalar form domain.
+
+Use normalized volume and prepare three unit sections from any measurable orthonormal frame, with common scalar input $1$. Let $S=e^{-t\Phi(H)}$ and $V=e^{-t\Phi(K)}$ for an increasing clock exponent $\Phi$. Then
+$$
+3\|S1\|_2^2-\sum_{j=1}^3\|V e_j\|_2^2
+\ \ge\
+3\bigl(e^{-2t\Phi(0)}-e^{-2t\Phi(4+2\sqrt2)}\bigr).
+$$
+The bound applies to the raw prime-power clock, the compensated clock and the limiting relativistic clock. Its positivity uses a strictly increasing exponent and comes from the intrinsic curvature with the same clock applied to both sectors.
