@@ -1043,6 +1043,16 @@ Suppose the observer may report an inconclusive result but every direction label
 
 When the same route may be used twice, [two accepted memories](#mirror-hexagram-k-successful-bisector-memories) give a concrete procedure. Each bend detector succeeds with probability $3/4$. Given two successes, an error-free direction label is possible with conditional probability $1/2$. Each target therefore yields its correct bisector with probability $9/32$ per attempted pair, with no false reports on smooth paths or other directions.
 
+<a id="mirror-hexagram-first-hit-quarter-phase-catalogue"></a>
+
+**Which equator pulse best distinguishes the [twelve ordered-route classes](#mirror-hexagram-first-hit-all-ordered-classes) in one traversal?** `MODEL` Use a uniform prior and a pointer maximally entangled with a three-dimensional reference. Apply $z=e^{i\delta}$ on the first equator hit. Different coordinate planes have disjoint matrix-entry support, so the plane can be identified exactly. The four normalized process vectors for one plane are $(1,-s,-sz)/\sqrt3$ and $(1,-sz,-s)/\sqrt3$ with $s=\pm1$.
+
+`ARGUED` Put $c=\cos\delta$. Distinct outputs have overlap magnitudes within a plane of $1/3,|1+2c|/3$ or $|1-2c|/3$. Taking $c=0$ minimizes the largest overlap. Every within-plane pair then has trace distance $2\sqrt2/3$. The frame operator, the sum of the four state projectors, has eigenvalues $4/3,4(1+c)/3,4(1-c)/3$. Swapping the off-diagonal coordinates and flipping their signs together permute the inputs transitively. The [symmetric square-root measurement](#mirror-hexagram-k-successful-bisector-memories) therefore attains the best guessing probability
+$$
+P(\delta)=\frac{\bigl(1+\sqrt{1+c}+\sqrt{1-c}\bigr)^2}{12}.
+$$
+A quarter-cycle pulse $z=\pm i$ gives $P=3/4$. The four process states in each three-dimensional plane subspace form an equiangular tight frame. The information about waypoint order changes with the phase applied at the same cut. At $z=1$ or $z=-1$ there are six distinct processes for twelve equally likely route labels. The formula includes the ambiguity between labels sharing a process.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
