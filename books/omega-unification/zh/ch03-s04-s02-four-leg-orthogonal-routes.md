@@ -698,6 +698,17 @@ $$
 
 事实上，$\cos a\cos b=\cos c$，由积化和差即得 $\cos(a-b)=2\cos c-\cos L$。固定 $c$，将对数代价在两条腿之间连续分配。由于对数代价的反函数严格凹，两腿总长度在等分时最大，其中一条腿收缩时总长度趋于 $c$。在上端点，反演具有平方根灵敏度。若 $L=L_*-h$ 且 $h\downarrow0$，则 $D\sim\sqrt{2\sin(L_*)h}$。故由计时可以求得不计次序的两腿长度，接近等分时的分辨精度会降低。
 
+当两条腿的角长都超过四分之一周时，同一个积化和差公式仍能反演，角度误差的方向也可以确定。按角长从大到小记为 $P,Q$。定速计时给出 $L=P+Q$，端点方向给出中心角 $\eta=\arccos(\cos P\cos Q)$。例如 $L=3\pi/2$、$\cos\eta=\sqrt3/4$ 时，$\cos(P-Q)=\sqrt3/2$，故 $P=5\pi/6$、$Q=2\pi/3$。
+
+::: {.theorem #thm-ou-obtuse-clock-inverse title="由总角长与端点角恢复两段球面弧" lean="D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.inverse_order D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.sharp_box"}
+设 $\pi/2<Q\le P<\pi$，$D=\arccos(2\cos\eta-\cos L)$。则 $(P,Q)=((L+D)/2,(L-D)/2)$。在此范围内，若两个读数都不减，则 $P$ 不减、$Q$ 不增。只要有一项读数严格增加，两项腿长的不等式都严格。
+取两对容许腿长 $(P_l,Q_l),(P_u,Q_u)$，其读数满足 $L_l\le L_u$、$\eta_l\le\eta_u$。闭读数框 $[L_l,L_u]\times[\eta_l,\eta_u]$ 中每一点都唯一对应一对容许腿长。两角点本身属于框中，且达到 $P_l\le P\le P_u$、$Q_u\le Q\le Q_l$ 的各个端点。以逐坐标最大绝对误差计，两角点的坐标中点达到最小最坏误差 $R=(P_u-P_l)/2$。对任意实数 $r$，存在误差一致不超过 $r$ 的实数对估计当且仅当 $r\ge R$。全部最优估计为 $((P_l+P_u)/2,y)$，其中 $Q_l-R\le y\le Q_u+R$，此区间长 $L_u-L_l$。
+:::
+
+::: proof
+积化和差给出 $\cos(P-Q)=2\cos\eta-\cos L$。在两腿均为钝角的范围内，两项读数增加使腿长差不减。由总长知长腿不减，再用两腿余弦同负可知短腿不增。固定框中任一 $L$，让长腿从 $L-Q_l$ 走到 $L-Q_u$，相应端点角连续地经过目标值。反演式给出唯一性。长腿的跨度至少等于短腿的跨度。两个角点已迫使最优长腿估计落在中点，短腿估计只须同时落入两个半径 $R$ 的区间。完整证明由 Lean 内核检查。
+:::
+
 即使计时完全精确，中间顶点的位置仍有自由度。为 $a,b$ 指定次序，记 $u=\cos a$、$w=\cos c$、$z=\cos b$。将 $q$ 正交投影到 $p,r$ 的张成空间，所得为该平面内与两者内积分别为 $u,z$ 的唯一向量 $q_\parallel$。其垂直分量在二维正交补内构成一个圆，半径为
 
 $$
