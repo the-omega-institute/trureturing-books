@@ -147,6 +147,72 @@ $$
 $$
 At $k=1$ the limiting fraction is approximately $0.0774513$. The absolute lead $\tau_O-\tau_S=T\Delta_R$ tends to zero since $T=\pi R/v\to0$.
 
+## What does the greatest reunion reading reveal when each clock chooses its speed? {#ou-lapse-optimal-reunion-curve}
+
+`ARGUED` Set two clocks to zero at the event $(0,A)$ and agree to read them at $(T,B)$. Each clock follows its own prescribed route and can choose where to spend more time. Recording every feasible duration $T$ and the greatest arrival proper time $V(T)$ for that duration determines how much arclength each range of stationary clock rates occupies. Maximizing the reading loses the order in which the clock encounters those rates.
+
+The static metric $g=-c^2n^2dt^2+g_B$ prescribes the stationary clock rate $n$. Fix a route $\Gamma(s)$ from $A$ to $B$, parametrized by spatial arclength $0\le s\le L$, with $L>0$. Its lapse profile $N(s)=n(\Gamma(s))$ is positive and continuous. Write $M=\max N$. A schedule is a nondecreasing absolutely continuous function from $s(0)=0$ to $s(T)=L$, timelike almost everywhere, so $0\le v=\dot s<cN(s)$ almost everywhere. Waiting is allowed anywhere, including both endpoints, and acceleration is unrestricted. A clock that reaches $B$ early keeps ticking there until the agreed reading event. The endpoint clock records the potential difference $\int_\Gamma dU=U(B)-U(A)$. The carried clock ticks at $\dot\tau=\sqrt{N(s)^2-(v/c)^2}$, whose integral over coordinate time gives its reunion reading.
+
+Put $T_0=\int_0^L ds/(cN)$. Integrating $v/(cN(s))<1$ along the schedule and changing variables gives $T_0<T$. Equality would require the local speed of light almost everywhere. For any $T>T_0$, the speed $v=(T_0/T)cN$ completes the trip in time $T$, so the feasible domain is $(T_0,\infty)$.
+
+How should the clock distribute that time along the route? Take a parameter $E\ge M$ and put $x=v/(cN)$. Applying Cauchy–Schwarz to the unit vector $(\sqrt{1-x^2},x)$ and the vector $(N,\sqrt{E^2-N^2})$ gives
+
+$$
+\dot\tau+\frac{\sqrt{E^2-N^2}}{cN}\,v\le E,\qquad
+H(E)=\int_0^L\frac{\sqrt{E^2-N(s)^2}}{cN(s)}\,ds .
+$$
+
+Every schedule therefore gives a reading at most $ET-H(E)$, since the term containing $v$ integrates to the arclength integral. Equality holds exactly when the speed equals $v_E$ almost everywhere. The same calculation gives the local carried rate.
+
+$$
+v_E(s)=cN(s)\sqrt{1-N(s)^2/E^2},\qquad \dot\tau=N(s)^2/E .
+$$
+
+For $E>M$, the trip at speed $v_E$ takes $T_E=\int_0^L ds/v_E(s)$. This duration is continuous and strictly decreasing in $E$. It tends to $T_0$ as $E\to\infty$ and, by monotone convergence, to $T_*=\int_0^L ds/v_M(s)$ as $E\downarrow M$, with infinite integrand where $N=M$. For $T_0<T<T_*$ there is a unique $E$ with $T_E=T$. Inverting $t(s)=\int_0^s du/v_E(u)$ gives a schedule attaining the bound, so $V(T)=ET-H(E)$. Since $\dot\tau\le M^2/E$ on that schedule, the greatest reading tends to zero as $T\downarrow T_0$.
+
+If $T_*=\infty$, these moving schedules cover every finite feasible duration. If $T_*<\infty$, the set where $N=M$ has zero arclength and $1/v_M$ is integrable. Now $t(s)=\int_0^s du/v_M(u)$ is absolutely continuous and maps that set to a set of times of measure zero. Its inverse is Lipschitz since $v_M\le cM$, and has speed $v_M$ almost everywhere else. It attains the bound at $T_*$. For $T\ge T_*$, wait an additional $T-T_*$ at any point of maximum lapse. The clock ticks there at $\dot\tau=M$ and still attains equality, giving $V(T)=MT-H(M)$ on this part of the curve. For example, if $N(s)=M-as$ with $a>0$ and $M>aL$, then $1/v_M$ grows like $s^{-1/2}$ near the start, where the clock can spend the extra time. A plateau of positive length at the maximum gives $T_*=\infty$.
+
+Write $\mu=N_*ds$, so $\mu(I)$ is the length of the stretches with $N(s)\in I$ for each rate interval $I$. Its total mass is $L$, and continuity makes $M$ the upper endpoint of its support. The quantities $T_0,T_E,T_*,H(E)$ above are integrals against $\mu$. Thus equal measures give equal feasible domains and equal maximum readings throughout.
+
+Conversely, suppose both routes have the same feasible domain and reading curve. For each $E$ above both maximum lapses, the bound and its attainment at $T_E$ give
+
+$$
+H(E)=\inf_{T>T_0}\{ET-V(T)\},\qquad
+\frac{cH(E)}{E}=\int \sqrt{1-r^2/E^2}\,\frac{d\mu(r)}{r}.
+$$
+
+The right-hand integral agrees on both routes. Near $E^{-2}=0$ the square-root series converges uniformly over their lapse ranges and every coefficient is nonzero. Thus the integrals $\int r^{2k}\,d\mu(r)/r$ agree for every $k\ge0$. These are all the moments of the measure obtained by mapping $d\mu(r)/r$ under $r\mapsto r^2$. Polynomials are uniformly dense in the continuous functions on the common compact interval, so the two measures agree there. Taking the positive square root and multiplying back by the rate recovers the unnormalized $\mu$.
+
+Equality of the maxima at one specified duration supplies one scalar equation. For example, let both routes visit the same four distinct lapse plateaus with identical transitions between levels. At fixed $E>M$, preserving the total length, $T_E$ and $H(E)$ gives three linear constraints on the four plateau lengths. Starting with positive lengths, make a small change along a nonzero null vector and translate the intervening transitions. This changes $\mu$ while preserving the duration $T_E$ and its optimal reading. [Moment inversion for the constant-speed sweep](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+On the mirror arcs $\varphi_\pm(\lambda)=\pm b(1-\lambda^2/b^2)$ above, prescribe the single static field $n=1+(U-1/2)W_y$. Here $U-1/2=\sin\lambda/\sqrt2$ and $W_y=f\sin\varphi$, so the bound $|W_y|<1/4$ gives $n>0$ along the arcs. Switching arcs changes the sign of $W_y$, while reversing latitude changes the sign of $U-1/2$ and preserves arclength. Hence $N_-(s)=N_+(L-s)$. At corresponding positions with $0<\lambda<b$ we have $N_+>N_-$. For the same $E>M$ each clock uses its own optimal speed, and their local carried rates there are $N_+^2/E$ and $N_-^2/E$. The greatest reunion readings agree for every feasible $T$. The endpoint clocks also agree at each matched arclength because the arcs share $U$ there, and both integrals over the full route give $\sqrt2\sin b$. The two Clairaut routes that encounter the same lapse bump early and late give another instance of this reversal. [Endpoint clocks on the mirror arcs](#ou-lapse-single-speed-reunion) · [The lapse bump on the Clairaut routes](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
+### When can two clocks choose schedules that give the same reunion reading? {#ou-lapse-attainable-reunion-readings}
+
+`ARGUED` Fix the reunion event $(T,B)$. A clock can wait where the stationary rate is lowest, or spend more time on stretches where it is higher. Write $m=\min N$. With waits allowed as above, there is no feasible reading for $T\le T_0$. For $T>T_0$ the carried clock can attain exactly the readings in
+
+$$
+I(T)=\bigl(m(T-T_0),\,V(T)\bigr].
+$$
+
+Label each position by the coordinate time light needs to reach it along the route, $y(s)=\int_0^s du/(cN(u))$. Along a schedule, $x=\dot y=v/(cN)$ and $\int_0^T x\,dt=T_0$. The inequality $\sqrt{1-x^2}\ge 1-x$ gives $\dot\tau\ge m(1-x)$. Positive route length forces $0<x<1$ on a set of positive time measure, where the square-root inequality is strict. Integration gives the strict lower bound. For $T_0/T<q<1$, travel at $x=q$ and wait for $T-T_0/q$ at any minimum. The moving clock accumulates at most $M(T_0/q)\sqrt{1-q^2}$ during travel, so its total reading tends to the lower endpoint as $q\uparrow1$.
+
+Write this schedule and a maximizing schedule in the coordinate $y(t)$. Their pointwise convex combinations retain the endpoints $0,T_0$ and have derivative in $[0,1)$ almost everywhere. The Lipschitz inverse of $y(s)$ takes each combination back to an admissible arclength schedule of duration $T$. As the weight varies, $\dot\tau=N(s(t))\sqrt{1-\dot y^2}$ varies continuously almost everywhere and is bounded by $M$. Dominated convergence and the intermediate value theorem give every reading between the near-light-speed schedule's reading and the maximum.
+
+Now let the clocks choose their schedules independently and put $\ell_i(T)=m_i(T-T_{0,i})$. For $T>\max_i T_{0,i}$ the common readings form $I_1(T)\cap I_2(T)$. This intersection is nonempty exactly when $\max_i\ell_i(T)<\min_i V_i(T)$. Each clock can then choose a schedule attaining any specified value in the intersection. The geometric reading $\int dU=U(B)-U(A)$ depends only on the endpoints. Matching the carried readings leaves the local rates undetermined. Even the full family of intervals recovers exactly the lapse distribution $\mu$ above. The upper endpoints $V$ and the feasible domain determine $\mu$, which in turn gives $T_0,V$ and the lower end $m$ of its support. The rates can still occur in reverse order.
+
+In one static field, clocks whose readings agree can wait together at $B$ for any further duration and still agree. The attained upper bounds above give $V_i(T)=\inf_{E\ge M_i}(ET-H_i(E))$, a finite concave function, hence continuous on its feasible domain. The strict intersection condition therefore holds on an open ray $(T_c,\infty)$ or nowhere. If both light-travel times equal $T_0$, taking $x=T_0/T$ on each route gives $V_i(T)\ge m_i\sqrt{T^2-T_0^2}$. Close enough to $T_0$ from above, this exceeds both linear lower bounds, so $T_c=T_0$. If the light-travel times differ, as $T$ decreases to the larger one, the newly feasible route's maximum tends to zero while the other route's lower bound tends to a positive value. Any ray then starts at $T_c>\max_i T_{0,i}$.
+
+The route profiles alone decide whether the ray exists. For both ordered pairs $(i,j)=(1,2),(2,1)$ we have $M_i\ge n(B)\ge m_j$. Waiting an extra $h$ at a maximum on route $i$ gives $V_i(T+h)\ge V_i(T)+M_i h$. Thus $M_i>m_j$ ensures $V_i(T)>\ell_j(T)$ for all sufficiently large $T$. If $M_i=m_j=a$, this last strict inequality eventually holds exactly when
+
+$$
+H_i(a)<aT_{0,j}.
+$$
+
+Indeed, $aT-V_i(T)$ is nonincreasing and bounded below by $H_i(a)$. Take $E\downarrow a$ along the optimizing schedules on route $i$. At $T_E$ the difference is $H_i(E)-(E-a)T_E\le H_i(E)\to H_i(a)$, so its infimum is exactly $H_i(a)$. Equality in the criterion thus rules out a common reading. If both ordered pairs pass, their strict inequalities hold at the same sufficiently large durations.
+
+For an empty example, take the equal-length mirror arcs above in the smooth static field $n=1-2\chi/3$, with $0\le\chi\le1$. The closed middle segment of length $L/2$ on the first arc is disjoint from the second arc. Choose a smooth cutoff $\chi$ equal to $1$ on that segment with support disjoint from the second arc. Then $M_1=m_2=1$, but $H_1(1)\ge \frac{L}{2c}\sqrt{8}>L/c=T_{0,2}$. The geometric endpoint readings agree on the two arcs, yet their carried clocks cannot match at any feasible duration.
+
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
