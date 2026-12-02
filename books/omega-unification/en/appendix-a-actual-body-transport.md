@@ -653,6 +653,8 @@ such a pullback would preserve the strictly negative pairing.
 The stronger contract requiring all complete-ray cylinders is therefore excluded as well.
 This constraint concerns the full stated contract; coarser observations and geometric reflection $F$ require their own tests.
 
+After fixing one known complete orbit and specifying $P_O^{\mathrm{comp}}$, the [geometrically uniform certificate](appendix-h-native-uniform-reflection-certificate.md) gives four raw-clock readings, a negative margin uniform over all finite positive gains and weights, and the domain, error, and independent whole-record contracts for one lawful body-polynomial witness. It quantifies the intertwining obstruction at a prespecified observable while retaining the original selected spindle's nonclosure and future-tip information loss.
+
 ### Complete future prediction at a source-holding cut {#ou-native-raw-cut-prediction}
 
 `ARGUED` Under this raw-clock convention, what information predicts the complete future?

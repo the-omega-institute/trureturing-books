@@ -206,3 +206,135 @@ $$
 3\bigl(e^{-2t\Phi(0)}-e^{-2t\Phi(4+2\sqrt2)}\bigr).
 $$
 The bound applies to the raw prime-power clock, the compensated clock and the limiting relativistic clock. Its positivity uses a strictly increasing exponent and comes from the intrinsic curvature with the same clock applied to both sectors.
+
+## Two prime-clock scales on the same arc-body graph {#ou-actual-paired-theta-scale}
+
+`ARGUED` Let $\Phi_X(E)$ be the positive theta-compensated prime-power exponent at integer scale $X$, with mass $m>0$, and put $Q(E)=\sqrt{m^2+E}$. Write $c(E)$ for the positive residue coefficient in the preceding theta calculation. For any fixed $t>0$, put $F_X(E)=e^{-t\Phi_X(E)}$, $T(E)=e^{-tQ(E)}$, and $C(E)=-t c(E)e^{-tQ(E)}$. Use the same registered graph, edge transport, preparation, and observation window at the two arithmetic scales $X$ and $2X$.
+
+On $\Re z=-3/4$, the powers in the Mellin bracket have real exponent $9/4$ and the vertical integrand decays exponentially. After removing the explicit residue this bounds the remainder by $O_m((1+E)^{9/4}X^{-7/4})$. For the finite positive integer implementation, differentiating $f_E(s)=s^{-3/2}e^{-m^2s}(1-e^{-Es})$ gives $|s^j f_E^{(j)}(s)|\le C_m E s^{-1/2}e^{-m^2s/2}$ for $0\le j\le2$. In the prime sum $Y^{-1}\sum_{n\ge2}\Lambda(n)f_E(n/Y)$ the second derivative is bounded by $C_m E Y^{-3}\sum_n (n/Y)^{-1/2}e^{-m^2 n/(2Y)}\log n=O_m(EY^{-2}\log(2Y))$. The drift contributes $O_m(EY^{-5/2})$. Averaging the mesh interpolation bounds against the theta shift law incurs $O_m(EX^{-2}\log(2X))$, absorbed by the same Mellin remainder. Discarding the theta tails and the prime powers beyond the squared meshes costs less than any inverse power for $E\le bX$ with fixed $b$. Thus on this band
+
+$$
+\Phi_X(E)-Q(E)=X^{-3/2}c(E)+O_m((1+E)^{9/4}X^{-7/4}).
+$$
+
+Take $b>0$ sufficiently small. Dividing the energy bound by $Q$ gives $\Phi_X\ge Q/2$ on $E\le bX$ for all sufficiently large $X$. A second-order Taylor bound there uses at most $t^2e^{-tQ(E)/2}$ times the squared energy error. The exponential absorbs each polynomial in $E$. For $E>bX$, monotonicity gives $\Phi_X(E)\ge\Phi_X(bX)\ge Q(bX)/2$, so all the rescaled terms on this tail are exponentially small. This gives
+
+$$
+\sup_{E\ge0}\big|X^{3/2}(F_X(E)-T(E))-C(E)\big|=O_{m,t}(X^{-1/4}).
+$$
+
+Thus $X^{3/2}(F_X-F_{2X})/(1-2^{-3/2})\to C$ uniformly on $[0,\infty)$. This estimate applies in operator norm to every nonnegative self-adjoint graph generator, with the same error bound. The two transfers share exactly the term $T$ of that graph before subtraction.
+
+Let the spatial graphs converge in the common-space strong resolvent sense to the scalar or tangent Friedrichs generator $L$ of the arc body. Let the registered inputs $u_h$ converge in norm to $u$ and the uniformly bounded self-adjoint window operators $M_h$ converge strongly to $M$. For an indicator window one may take its average on each cell. The cell averages converge strongly as multiplication operators by approximation of bounded measurable functions in measure by continuous functions. Use $q_{X,h}=\langle F_X(L_h)u_h,M_h F_X(L_h)u_h\rangle$. For every joint refinement $h=h_X\to0$,
+
+$$
+\frac{X^{3/2}(q_{X,h}-q_{2X,h})}{1-2^{-3/2}}
+\longrightarrow 2\operatorname{Re}\langle T(L)u,M C(L)u\rangle.
+$$
+
+Indeed the normalized transfer difference converges in norm on the indicated inputs to $C(L)u$, by uniform spectral approximation and strong resolvent convergence for the continuous function $C$ vanishing at infinity. The two unscaled transfers converge on the same inputs to $T(L)u$. For the quadratic difference, pair the normalized vector difference with $M_h$ applied to the sum of the two vectors and take the real part. This proves the same formula term by term for any fixed signed sum of scalar and tangent readings. The positive-time restriction supplies the uniform spectral bound even for inputs with no finite energy moment.
+
+For an explicit sign, use the full window, the scalar constant $1$, and three registered unit tangent sections $u_j=N i_j$ in the Gauss quaternion gauge. Take the signed reading $3q^H(1)-\sum_j q^K(u_j)$, where $H$ is the scalar generator and $K$ the tangent generator. The scalar constant has zero energy and $c(0)=0$. The limiting coefficient is
+
+$$
+2t\sum_j\langle u_j,c(K)e^{-2tQ(K)}u_j\rangle>0.
+$$
+
+The curvature comparison puts the spectrum of $K$ strictly above zero, and the scalar multiplier in this integral is strictly positive at every positive energy. Thus any convergent family of registered graphs preserves a positive two-scale signed signal eventually, with no relation between its spatial refinement rate and $X$.
+
+The 19-vertex graph above gives a fixed finite witness. Use $L_h=K$ on its tangent sector and $L_h=K_0$ on its scalar sector. Let $\mathcal E$ be the tangent edge energy with unit conductances and $v$ the tangent value at the common root. The two simple length-12 loops have perpendicular rotation axes with cosine $49/51$. Their two squared displacements sum to at least $(4/51)|v|^2$ and at most $24\mathcal E$, by telescoping each 12-edge product and applying Cauchy–Schwarz. Every vertex is within six edges of the root on one of the loops. Thus $\|u\|\le(\sqrt{306}+\sqrt6)\sqrt{\mathcal E}<20\sqrt{\mathcal E}$ for the uniform site masses. The degrees are at most three, so $\mathcal E\le 114\|u\|^2$. The graph tangent spectrum lies in $[1/400,114]$. Since each of the three unit frame inputs has squared norm one, the two-scale coefficient on this graph is at least $6t c(1/400)e^{-2tQ(114)}>0$.
+
+### Rational realization using the original path edges {#ou-actual-paired-theta-rational}
+
+On one rational reversible graph, write $B=(I+A)/2$ for its lazy transfer and $L_h=(I-B)/\Delta$, with positive rational epoch $\Delta$. For each heat duration $s>0$ in the finite prime-power clock choose a positive rational $s'$, let $N=\lceil s'/\Delta\rceil$, and put $a=s'/(N\Delta)\le1$. The rational probability polynomial
+
+$$
+P_{s,K}(B)=\left(\frac{\sum_{j=0}^K a^j B^j/j!}{\sum_{j=0}^K a^j/j!}\right)^N
+$$
+
+obeys $\|P_{s,K}(B)-e^{-sL_h}\|\le |\log(s'/s)|/e+Na^{K+1}/(K+1)!$. The exponential of $-s'L_h$ is the $N$th power of the Poisson average of $B^j$ of mean $a$. The conditional averages over $j\le K$ and $j>K$ both have spectral values in $[0,1]$. Conditioning on $j\le K$ thus costs at most the deleted probability, bounded by $a^{K+1}/(K+1)!$ via the Poisson factorial moment. Telescope the $N$ factors. Differentiation in log duration gives $\sup_{E\ge0}sE e^{-sE}=1/e$, yielding the time approximation term. Each factor draws a finite rational count and follows that many original lazy steps with their ordered edge transports. The factor uses $K+1$ weights even when $N$ is large.
+
+Choose rational nonnegative drift $D'$ and rational positive rates $\nu_j'$ for the corresponding heat durations $s_j$. The generator
+
+$$
+G_0=\frac{D'}{\Delta}(I-B)+\sum_j\nu_j'(I-P_{s_j,K_j}(B))
+$$
+
+approximates $\Phi_X(L_h)-mI$ to any prescribed operator norm accuracy. The bound combines the heat average errors weighted by their rates, the total rate error, and $|D-D'|/\Delta$. The drift acts as an exact single lazy step in the generator. For $r=D'/\Delta+\sum_j\nu_j'>0$, write $G_0=r(I-B_0)$, where $B_0$ is the corresponding convex combination of $B$ and $P_{s_j,K_j}(B)$. It is rational, positive and preserves the scalar constant. The same Poisson polynomial with base $B_0$ and epoch $1/r$ approximates $e^{-tG_0}$ with any prescribed error. The scalar and tangent updates use the same choices of original paths.
+
+Multiplying by a common positive rational approximation to $e^{-tm}$ keeps the scalar constant readings exactly equal across the two clock scales. All operators in the generator approximation are functions of $B$, so the exponential error from approximating the generator is at most $t\|G_0-(\Phi_X(L_h)-mI)\|$. Take the generator, outer Poisson and mass-factor errors at most $X^{-2}$ for each scale. These bounds are $o(X^{-3/2})$ on the entire graph, independently of its maximum energy. The rational transfers realize the same normalized two-scale coefficient on the original spatial edges.
+
+## Recovering registered transport from the two-scale coefficient {#ou-actual-paired-theta-transport}
+
+`ARGUED` Take the actual paths with one and two right joins at equal geometric clock, and keep common source and target frames. Let $R_i$ carry a source vector to the target fiber along route $i$. Use the same injection $J$ from that target fiber into the prepared fields of a connection operator $L$ for each route, for example a fixed envelope in a registered target chart. To read the signed transport component for input $b$ and analyzer $a$, use the two full-window squared norms of $F_X(L)J(a+R_i b)$ and $F_X(L)J(a-R_i b)$, and divide their difference by four. Polarization gives $\langle Ja,F_X(L)^2 J R_i b\rangle$ in the real Hilbert space. [Matched physical right joins](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-matched-orthogonal-clocks)
+
+The normalized difference of these readings at scales $X$ and $2X$ tends to $-a^T B_t R_i b$, with
+
+$$
+B_t=J^*\big[2t c(L)e^{-2tQ(L)}\big]J.
+$$
+
+The time-$2t$ version of the preceding transfer expansion gives this formula, also under common strong resolvent refinement with converging basis preparations. The scalar multiplier vanishes at zero and is positive at every positive energy. Hence $B_t$ is positive definite exactly when $J^{-1}(\ker L)=\{0\}$. The tangent curvature comparison gives this condition for the actual body. On a connected signed spin graph it holds if some loop has coherent holonomy $q\ne1$. The kernel of the edge energy consists of parallel sections, and a nontrivial left quaternion multiplication fixes only zero. The matrix of all readings is $-B_tR_i$, so equality of readings in a complete common frame is equivalent to equality of registered transport. A signed spin frame distinguishes opposite central signs. A tangent frame distinguishes proper rotations and identifies the opposite lifts of each rotation.
+
+At finite $X$, the same polarization gives the two-scale route matrix $-A_{X,h}R_i$, where $A_{X,h}=J^*[F_{2X}(L_h)^2-F_X(L_h)^2]J$. Applying the identity in the same preparation gives the calibration matrix $-A_{X,h}$. In a common convergent graph family with fixed nondegenerate limit, $X^{3/2}A_{X,h}/(1-2^{-3/2})$ tends to $B_t$. In particular $A_{X,h}$ is eventually invertible, and dividing by the measured calibration matrix recovers $R_i$ exactly from exact data at the finite scales. If the route and calibration errors in operator norm are each at most $\eta<\sigma_{\min}(A_{X,h})$, the error in the recovered rotation is at most $2\eta/(\sigma_{\min}(A_{X,h})-\eta)$. This follows by subtracting the exact matrix product before multiplying by the perturbed inverse. Thus the positive-time arithmetic expansion sets the scale of the noise amplification.
+
+With all output components observed, two nonparallel tangent inputs suffice, since a proper rotation fixing both inputs also fixes their cross product. One input can lie on the axis of a relative rotation. For signed spin, any one nonzero quaternion input suffices since multiplication by it is invertible. In the actual small equal-clock pair the tangent transport discrepancy is of order $\varepsilon^2$ at path scale $\varepsilon$. At fixed graph, the normalized finite-$X$ discrepancy has error $O(X^{-1/4})\|R_1-R_2\|$, since a single compressed clock factor multiplies the route matrix difference. The raw signed gap is therefore of order $X^{-3/2}\varepsilon^2$ for exact registered paths and a sufficiently fine common graph whose compression is nondegenerate.
+
+### What an independent change of frame can remove {#ou-actual-paired-theta-frame-orbits}
+
+Close the two physical routes along the same short return chord. Changing the frame at the closed base conjugates its return. For two rotations of angles $\vartheta_1,\vartheta_2\in[0,\pi]$, the minimum Frobenius distance between their conjugates is $2\sqrt2\sin(|\vartheta_1-\vartheta_2|/2)$. To obtain it, write their quaternion lifts as $\cos(\vartheta_i/2)+u_i\sin(\vartheta_i/2)$ with unit imaginary axes $u_i$. The absolute real part of the relative lift is maximized by aligning the axes, since both cosine and sine factors are nonnegative. This yields the distance from the trace formula for a relative rotation.
+
+For the actual small one-join and two-join pair, the common closure gives $\vartheta_i=O(\varepsilon^2)$ and a normalized trace gap with leading term $ABC(A+B+C)\varepsilon^4/6$. The identity $1-\operatorname{tr}R/3=(4/3)\sin^2(\vartheta/2)$ turns that gap into $|\sin(\vartheta_1/2)-\sin(\vartheta_2/2)|\asymp\varepsilon^2$, by factoring the difference of squares and using the upper bound $O(\varepsilon^2)$ on the sum. Even independently rotated closed frames leave a discrepancy of order $\varepsilon^2$. The invariant $\|R-I\|_F=2\sqrt2\sin(\vartheta/2)$ reads it directly from the calibrated matrix and is 1-Lipschitz in Frobenius norm. For open routes with independently chosen frames at both ends, the independent left and right rotation actions are transitive, which makes the common closing path part of this observation protocol.
+
+After identity calibration one can read the angle with a scalar isotropic probe. Pick independent uniform unit tangent vectors $a,b$ and measure $|a^T(R-I)b|$. The two nonzero singular values of $R-I$ equal $2\sin(\vartheta/2)$. For any fixed vector $y$, the mean of $|a^Ty|$ is $|y|/2$. With $u$ the rotation axis, $u^Tb$ is uniform on $[-1,1]$, so the mean of $\sqrt{1-(u^Tb)^2}$ is $\pi/4$. Hence the mean absolute reading is $(\pi/4)\sin(\vartheta/2)$. This gives an order-$\varepsilon^2$ scalar gap without an external frame across trials. Each trial uses the same local preparation for its return and identity reading. Any fixed conjugation-invariant $C^2$ scalar has zero derivative at the identity because the rotation action on its tangent Lie algebra has no invariant linear functional. Its gap on the same small loops is at most order $\varepsilon^4$. The trace realizes that order.
+
+### A native Hopf readout on a rational signed arc graph {#ou-actual-paired-theta-native-spin}
+
+Let $m_0=(0,1,1,0)$, $m_1=(0,1,-1,0)$, $m_2=(1,0,0,1)$ and $m_3=(1,0,0,-1)$ be orthogonal cleared normal vectors of squared length two. Put $a=24/25$, $b=7/25$, $c=a^2-b^2=527/625$, and $s=2ab=336/625$. Use the four cyclic cleared vertices
+
+$$
+m_0,\quad cm_0+sm_1,\quad c^2m_0+csm_1+csm_2+s^2m_3,\quad cm_0+sm_2.
+$$
+
+The second quadrilateral swaps $m_2,m_3$. Each adjacent unit-normal dot is $c$, and the real coordinate of each cleared normal has absolute value at most $\max(s,cs+s^2)<a$. Normalizing a positive chord between adjacent unit normals divides by at least $a$. All minor arcs thus remain in the regular normal belt and pull back to actual paths. Reflection in the $k$ coordinate exchanges the two quadrilaterals. Their corresponding physical edge lengths agree, and both orders of visiting the two loops have equal overlap clocks edge by edge and equal elapsed time at common speed. This finite construction uses squares on the normal sphere and inverse Gauss paths on the body. The physical right-join paths in the preceding argument use induced geodesics. [Actual bilateral edge transport](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+In the registering gauge $X=NY$, the edge from cleared $n$ to $p$ transports signed spin by left multiplication by $\overline{2+\bar n p}/(4a)$. Indeed, writing $u=(1+\bar N P)/\sqrt{2+2c}$, the tangent action is $Y\mapsto u^{-1}Yu$ and the continuous spin path starts at identity. All edge factors are rational unit quaternions. Their chronological products give the two returns
+
+$$
+q_L=(385823,16464,-56448,-16464)/390625,\qquad
+q_R=(385823,56448,-16464,16464)/390625.
+$$
+
+The ordered returns $q_Lq_R$ and $q_Rq_L$ are conjugate by $q_L$, so their rotation angles are exactly equal. Their registered directions can be compared in one common root frame. The resulting distinction depends on that registration.
+
+The graph has six vertices, with unit edge conductances and uniform mass. For a root spinor $v$, the four-edge left loop gives $|1-q_L|^2|v|^2=(9604/390625)|v|^2\le4\mathcal E$, where $\mathcal E$ is the total edge energy. Each site is within two edges of the root. Telescoping along those paths gives $\|u\|\le(625/49+\sqrt2)\sqrt{\mathcal E}<15\sqrt{\mathcal E}$. The maximum degree is three, so the spin connection spectrum is in $[1/225,36]$.
+
+Let $J$ insert a spinor isometrically at the root. The spin operator and $J$ intertwine simultaneous right multiplication by unit quaternions. Hence $J^*F_X(L)J$ commutes with every right multiplication. On a single quaternion line this makes it left multiplication by its value on $1$. Self-adjointness makes that value a real scalar $\alpha_X$. By the transfer expansion,
+
+$$
+\alpha_X=\alpha_\infty-t\beta X^{-3/2}+O(X^{-7/4}),\qquad
+\alpha_\infty=\langle J1,e^{-tQ(L)}J1\rangle,\quad
+\beta=\langle J1,c(L)e^{-tQ(L)}J1\rangle>0.
+$$
+
+Prepare $q_Lq_R$ and $q_Rq_L$ with the same native address 55, whose left and right factors are $(1-i-j+k)/2$ and $(1-i+j-k)/2$. The two gate overlaps are both $20906042669546915181697/23283064365386962890625$. The $k$-coordinate of $H_i(z)=z i\bar z$ differs at their normalized outputs by $d_H=1717373006626987809792/23283064365386962890625$. These fractions follow by multiplying the displayed quaternions and taking dot products. After clock transfer take the Hopf coordinate of the coherent root amplitude. The coordinate gap is $\alpha_X^2 d_H$. Its normalized $X$ minus $2X$ difference tends to $-2t\alpha_\infty\beta d_H$, of magnitude at least $2t c(1/225)e^{-2tQ(36)}d_H$. The rational Poisson realization preserves the right-multiplication symmetry and the coefficient. The two routes and two arithmetic scales all use the same address and same Hopf coordinate.
+
+For a stochastic implementation, sample two independent copies of the rational clock path from the root with the same prepared spinor. Write $V,V'$ for their returned signed spinors, using zero for a killed path or a different endpoint. Reversibility gives the compressed transfer as their common mean. The $k$-coordinate of $(V i\bar V'+V'i\bar V)/2$ has expectation equal to the $k$-coordinate of $H_i(\mathbb E V)$ by independence. This implements the same coherent quadratic readout using the original path samples.
+
+### A finite positive clock at scales 16 and 32 {#ou-actual-paired-theta-finite-clock}
+
+`ARGUED` Change the spin gauge along a spanning tree so the shared edge has identity action and the return of each length-three alternative carries its original loop spinor. Write $D(z)=(2-z)^2-1$, $A(z)=(3-z)D(z)-2(2-z)$ and $q_L+q_R=w+v$ with $v$ imaginary. Eliminate the two interior vertices on each length-three branch of $L/6-zI$. Their inverse has diagonal $(2-z)/D(z)$ and off-diagonal $1/D(z)$. The two endpoint diagonal blocks after elimination are $A(z)/D(z)$, and the off-diagonal blocks are left multiplication by $-(D(z)+q_L+q_R)/D(z)$ and its quaternion conjugate. The root diagonal of the resolvent is therefore
+
+$$
+\frac{D(z)A(z)}{P(z)},\qquad P(z)=A(z)^2-(D(z)+w)^2-|v|^2.
+$$
+
+At a simple real root $z_j$ of $P$, the spectral energy is $E_j=6z_j$ and its root mass is $\omega_j=-D(z_j)A(z_j)/P'(z_j)$. Exact real root isolation finds six simple roots and positive masses. The least energy is between $0.01173378162099$ and $0.01173378162100$. This reduces the root amplitude to $\alpha_X=\sum_j\omega_j e^{-t\Phi_X(E_j)}$.
+
+For a concrete positive quadrature take $m=1$, $t=1/4$, and integrate in the mesh variable $Y$ on $[X/8,8X]$. The unnormalized shift weight is $e^{u/2}K(u)\,dY/Y$ with $u=\log(Y/X)$. Use the first eight terms of the positive theta series for $K(|u|)$ and two composite Simpson panels on each unit mesh interval. At each quadrature node split the weight between its adjacent integers by the linear interpolation weights, then normalize. Keep the prescribed positive drift and the prime-power cutoff at the square of each integer mesh. Evaluating the six terms by interval arithmetic gives the unnormalized two-scale gap
+
+$$
+-0.00164835643733661<d_H(\alpha_{16}^{2}-\alpha_{32}^{2})<-0.00164835643733649.
+$$
+
+For this enclosure one may sum only $n\le32N$ at mesh $N$. For $2\le N\le256$, the omitted jump rate is less than $e^{-32}$ by $\log n\le\sqrt{n}$ and $(1-e^{-1/N})^{-1}\le N+1$. This interval applies to the specified finite positive quadrature. It also implies a strict finite rational path gap after rationalizing the transfers with error at most $10^{-8}$ each in operator norm.

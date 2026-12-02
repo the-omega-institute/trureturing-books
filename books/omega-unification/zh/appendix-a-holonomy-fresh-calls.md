@@ -365,6 +365,171 @@ $$
 冻结经典 RH [@thm-ou-ch03-imported-rh] 提供实际零点的临界线输入；[固定频率 Landau 公式](appendix-c.md#尖截断的陆道和)随后给
 $m_p(T)=a_T\ell_p+O(e_T)$。因此充分高截窗的三个左校准坐标均非零，且 $|m_p(T)|\asymp a_T\asymp1/\log T$。例如固定 $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ 后，充分高的 $T$ 对每个单位方向 $q$ 都允许 $c=\lambda q$，因为 $\sum_p|q_p|\le\sqrt3$。在某个具体有限 $T$，仍须用 (FP1) 校准，不能用渐近主项替代 $m_p(T)$。非零性和尺度来自算术估计；(FP2)–(FP3) 的消去是有限概率代数。第 15 章的[共享三槽零点反例](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)与[原生地址的 Walsh 压缩](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression)分别改变槽间依赖或记录地址字符；这里保留独立基础槽，新增的是控制相位后仅记录一个总符号的精确选择。
 
+### 一个注册恒等参考校准全部九个矩阵元 {#ou-body-holonomy-single-reference}
+
+**MODEL / ARGUED** 无须把三个精确单坐标均值交给控制器，也能读出注册旋转 $G$ 的全部矩阵元。每槽直接用一个左坐标的私有相位开关作槽符号；三槽始终选三个不同坐标，于是所有设置共用一个未知乘积。另作一次已知注册恒等作用的参考实验，便能在总体均值层面消去该乘积。下面给出有限样本误差，而不是把有限读数当作精确均值。
+
+**不含未知参数的选择规则。** 令 $(p_1,p_2,p_3)=(2,3,5)$，$m_a=m_{p_a}(T)$，$e_1,e_2,e_3$ 是 G.12 的注册左坐标轴。沿用前述基础相位与抽样律。槽内选坐标 $a$ 后，直接置 $F_\tau=\varepsilon_{p_a}$，故
+
+$$
+\Pr(s,F_\tau=f)=2^{-7}(1+f m_a s_{p_a}).
+$$
+
+这是 (FP2) 的同一个开关积分：固定基础符号时 $F_\tau=s_{p_a}b_{p_a}$，平均后只留下 $m_a$。规则对 $m_a=0$ 也有定义。更一般地，已知 $|t|\le1$ 时取 $\Pr(F_\tau=f\mid\varepsilon)=(1+ft\varepsilon_{p_a})/2$，即得到系数 $tm_a$；这里取 $t=1$，条件概率在边界仍合法。控制器只需坐标、开关和这些有界概率。中槽仍在定义 $F_Y$ 后逆转全部六相位。所有基础抽样、开关、原生标签与槽符号保密，只公开 $F_XF_YF_Z$。
+
+令 $X,Y,Z$ 分别选坐标 $a,b,c$，且三者互异。三槽独立，在 (FP3) 中直接代入三个加权槽均值，得到信号的 Bloch 块
+
+$$
+\kappa_T[e_a]_\times[e_b]_\times^{\mathsf T}G[e_c]_\times,
+\qquad \kappa_T=\frac{m_1m_2m_3}{8}.
+\tag{FR1}
+$$
+
+这里的单坐标向量由真实均值描述，但没有用于编程。三槽、参考组、全部探针设置及重复调用须采用同一基础零点分布、截高、偏移律和基础相位；槽间及调用间重新独立抽样。仅有相同截高并不足以保证这些分布相同。同槽六符号仍可共享零点。这个共同律假设使坐标在槽间的排列不改变乘积。
+
+**九个有效设置和一个参考。** 要读 $G_{ad}=e_a^{\mathsf T}Ge_d$，选 $c\ne a,d$，再令 $b$ 为剩余坐标；$a=d$ 时任选 $c\ne a$。取 $r=e_d\times e_c$，制备左态 $(I_2+\sigma(r))/2$、右态 $I_2/2$，测量 $\sigma(-e_b)\otimes I_2$，其结果记为 $B\in\{\pm1\}$。下表给出一套完全固定的选择；槽栏按 $X,Y,Z$ 排列，实际执行顺序仍是 $Z,S,Y^{-1},X$。
+
+| 矩阵元 | 槽坐标 $(a,b,c)$ | 左探针 $r$ | 分析轴 |
+| :--- | :--- | :--- | :--- |
+| $G_{11}$ | $(1,3,2)$ | $e_3$ | $-e_3$ |
+| $G_{12}$ | $(1,2,3)$ | $e_1$ | $-e_2$ |
+| $G_{13}$ | $(1,3,2)$ | $-e_1$ | $-e_3$ |
+| $G_{21}$ | $(2,1,3)$ | $-e_2$ | $-e_1$ |
+| $G_{22}$ | $(2,1,3)$ | $e_1$ | $-e_1$ |
+| $G_{23}$ | $(2,3,1)$ | $e_2$ | $-e_3$ |
+| $G_{31}$ | $(3,1,2)$ | $e_3$ | $-e_1$ |
+| $G_{32}$ | $(3,2,1)$ | $-e_3$ | $-e_2$ |
+| $G_{33}$ | $(3,2,1)$ | $e_2$ | $-e_2$ |
+
+因为 $[e_a]_\times[e_b]_\times^{\mathsf T}=-e_be_a^{\mathsf T}$ 且 $e_c\times(e_d\times e_c)=e_d$，乘积读数的均值恰为
+
+$$
+\mu_{ad}(G)=\mathbb E(FB)=\kappa_TG_{ad}.
+$$
+
+增加的可信操作是：在相同注册坐标中，将 $S$ 换为已知恒等作用 $S_0=I$。它是原生 Hurwitz 对 $(1,1)$，在前面的[原生控制规定](#ou-body-holonomy-native-timing)中可由 $H_{1,1}=0$ 实现。用表中 $G_{11}$ 的设置作这一参考组，则 $\mu_0=\kappa_T$。所以同律的目标组与参考组给出
+
+$$
+G_{ad}=\frac{\mu_{ad}(G)}{\mu_0}\qquad(\mu_0\ne0).
+\tag{FR2}
+$$
+
+同一个参考设置可供九组共用；无须逐矩阵元重选参考。已知的是参考在注册坐标中的作用，以及探针和分析轴。参考是独立校准实验；目标组继续使用一次前向运输和原有等时路线规定。制备、原生槽及读出须服从上述共同设置时长假设。参考可在起点静止执行，它与路线实验没有相同固有时的要求。
+
+若任一 $m_a=0$，(FR1) 的全部九组及参考组都只有 $\mathcal D_4$ 和公平独立旗标，不能识别 $G$。未知的、随设置或槽变化的增益也不受 (FR2) 保护。对充分高的实际零点截窗，前述 RH 与 Landau 输入给 $m_a=a_T\ell_{p_a}+O(e_T)$，其中各 $\ell_{p_a}\ne0$ 且 $e_T=o(a_T)$，故 $|\kappa_T|\asymp a_T^3\asymp(\log T)^{-3}$。这给出非零性与样本尺度；某个有限截窗的参考仍须通过下述分母检查。
+
+**用测得的参考给出置信保证。** 预先固定 $n\ge1$ 和 $0<\delta<1$，参考组和九个目标组各作恰好 $n$ 次独立新鲜调用，总计 $10n$ 次。记十个 $FB$ 样本均值为 $\widehat\mu_0,\widehat\mu_{ad}$，置
+
+$$
+r_n=\sqrt{\frac{2\log(20/\delta)}n},\qquad
+L=|\widehat\mu_0|-r_n.
+$$
+
+对每组 $\{\pm1\}$ 读数，Hoeffding 不等式给偏差超过 $r_n$ 的概率至多 $2e^{-nr_n^2/2}$；十组取并集后，总概率至多 $\delta$。因此以至少 $1-\delta$ 的概率，十个误差同时不超过 $r_n$。在该事件且 $L>0$ 时，$|\kappa_T|\ge L$，并且逐项截断到 $[-1,1]$ 的估计满足
+
+$$
+\widehat G_{ad}=\operatorname{clip}_{[-1,1]}
+\frac{\widehat\mu_{ad}}{\widehat\mu_0},\qquad
+\max_{a,d}|\widehat G_{ad}-G_{ad}|
+\le\frac{2r_n}{|\widehat\mu_0|}\le\frac{2r_n}{L}.
+\tag{FR3}
+$$
+
+确实，分子 $\widehat\mu_{ad}-G_{ad}\widehat\mu_0$ 的绝对值至多 $r_n+|G_{ad}|r_n\le2r_n$；截断不增加到真实矩阵元的距离。若 $L\le0$，本保证不给比值精度。上述概率对预先固定样本量成立。对 $0<\epsilon\le1$，充分条件
+
+$$
+n\ge\frac{32}{|\kappa_T|^2\epsilon^2}\log\frac{20}{\delta}
+$$
+
+使高概率事件上 $L\ge|\kappa_T|/2$ 且 (FR3) 的误差至多 $\epsilon$。这是一个充分常数。由此得到每组 $O((\log T)^6\epsilon^{-2}\log(1/\delta))$ 的尺度；算术增益虽从总体比值中消去，测量成本仍含其平方倒数。
+
+**漂移、几何分离与校准范围。** 若参考的真实增益为 $\kappa_0\ne0$，各目标组增益为 $\kappa_{ad}$，并有已知绝对界 $|\kappa_{ad}-\kappa_0|\le d$，同样证明将 (FR3) 的分子界改为 $2r_n+d$。总体比值的系统偏差至多 $d/|\kappa_0|$。没有这样的匹配或误差界，参考无法消去未知漂移。[有限零窗的带符号读数与载频校准](appendix-a.md#sec-ou-appa-finite-sine-mask)已展示共同制备、带符号参考及载频失配的作用；这里将同律校准接入 G.12 的实际旗标运输，而不是从参考推断未给定的谱。[原有校准例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278372190)
+
+对实际路线对 $G_1,G_2$，共同非零增益保留每个线性对比：$\mu_{ad}(G_2)-\mu_{ad}(G_1)=\kappa_T(G_2-G_1)_{ad}$。令 $n_0=v\times w$，前述几何给 $|n_0\cdot(b_2-b_1)|=|w^{\mathsf T}(G_2-G_1)v|=k\eta^2+o(\eta^2)$。若同时估计十八个矩阵元并共用一组参考，每组仍取 $n$ 次，把 $r_n$ 中的 $20$ 换成 $38$，总计 $19n$ 次。逐项误差 $E$ 给任意单位 $v,w$ 的成对对比误差至多 $6E$，因为每个矩阵误差的算子范数至多 $3E$。取足够小的 $E=O(\eta^2)$ 可分辨该几何差，得到 $O(|\kappa_T|^{-2}\eta^{-4}\log(1/\delta))$ 的充分每组预算；恢复领先系数还要求 $E=o(\eta^2)$。漂移误差 $d/|\kappa_0|$ 也须至多为 $\eta^2$ 的充分小常数倍；保留领先系数则须为 $o(\eta^2)$。该保证不继承下文已知成对校准时的最优常数。
+
+参考提供增益的独立测量，不分别识别三个 $m_a$。与直接给定精确 $m_a$ 的校准相比，它增加参考样本及分母误差。若九个总体均值组成精确矩阵 $M=\kappa_TG$，且已知 $G\in SO(3)$，则 $\det M=\kappa_T^3$ 本已确定带符号增益 $\kappa_T=\sqrt[3]{\det M}$；恒等参考提供独立校准，而非在此完整总体模型中首次建立可识别性。以上均为所规定接口中的书面推导。
+
+### 四个固定标量同时恢复旋转与带符号增益 {#ou-body-holonomy-four-scalar-inverse}
+
+**MODEL / ARGUED** 若只需单位阵附近的完整旋转，可省去独立恒等参考。沿用上表的四个固定设置 $G_{11},G_{21},G_{31},G_{32}$，每个设置只保留一个总体均值。共同基础律、独立槽与新鲜调用、先定义中槽符号再反转全部六个相位的要求不变。记
+
+$$
+y=(a,b,c,d)=\kappa(G_{11},G_{21},G_{31},G_{32}),\qquad
+\kappa=\kappa_T=m_1m_2m_3/8\ne0,
+\qquad \mathcal U=\{G\in SO(3):G_{11}>0,\ G_{33}>0\}.
+\tag{FS1}
+$$
+
+这是 [#5709 的同增益设置](https://github.com/the-omega-institute/trureturing-books/pull/5709)的局部逆：第一列的单位长度给出增益大小，两项正号选择增益符号与剩余旋转分支。增益由数据估计，控制器不输入其值，也不分别恢复三个 $m_a$。
+
+**精确像与双向恢复。** 先把非零增益作为独立参数，允许它取任意给定集合 $K\subset\mathbb R\setminus\{0\}$。映射 (FS1) 在 $\mathcal U\times K$ 上恰好一一对应到
+
+$$
+\mathcal Y_K=\{(a,b,c,d):a\ne0,\ d^2<a^2+b^2,
+\ \operatorname{sgn}(a)\sqrt{a^2+b^2+c^2}\in K\}.
+$$
+
+物理均值模型要求 $|\kappa|\le1/8$；固定基础律更把 $K$ 限为单点 $\{\kappa_T\}$。上述较大的代数像不声称每种增益都由某个实际有限零点目录实现。对像中任意 $y$，定义
+
+$$
+\begin{aligned}
+h&=\sqrt{a^2+b^2+c^2},&\quad \kappa&=\operatorname{sgn}(a)h,\\
+u&=(u_1,u_2,u_3)=(a,b,c)/\kappa,& t&=d/\kappa,\\
+D&=1-u_3^2,& q&=\sqrt{1-u_3^2-t^2}>0,\\
+v&=\left(\frac{-u_1u_3t-u_2q}{D},
+\frac{-u_2u_3t+u_1q}{D},t\right),& G&=(u,\ v,\ u\times v).
+\end{aligned}
+\tag{FS2}
+$$
+
+这里括号内三项为矩阵的列。条件 $d^2<a^2+b^2$ 给 $q>0$ 与 $D>0$，而 $u_1=|a|/h>0$。直接代入有 $u\cdot v=0$、$\|u\|=\|v\|=1$、$(u\times v)_3=q$，所以所得 $G\in\mathcal U$，四个均值精确等于原 $y$。反过来，任意 $G\in\mathcal U$ 的第一列给 $h=|\kappa|$，$a$ 的符号给带符号增益。令第二列为 $v$，则 $v_3=t$、$u\cdot v=0$，且 $u_1v_2-u_2v_1=G_{33}>0$；正交单位列还给 $G_{33}^2=1-u_3^2-t^2$。这两个线性方程唯一解出 (FS2)，第三列由保向性确定。由此证明两个方向，而不需猜测平方根的符号。所有公式在所述开域上光滑。
+
+两个正号是分支信息。令 $H_1=\operatorname{diag}(-1,-1,1)$，则 $(G,\kappa)$ 与 $(GH_1,-\kappa)$ 的四个均值相同，但 $G_{11}$ 异号；第二分支是在 (FS2) 中把 $q$ 换成 $-q$；它保留第一列与 $v_3$，并使 $G_{33}<0$。在 $q=0$ 处两支相接，逆的导数可发散。$\kappa=0$ 时所有均值均为零，旋转不可恢复。
+
+**用实测第一列长度给出置信证书。** 预先固定 $n\ge1$、$0<\delta<1$，四组各作 $n$ 次独立新鲜调用，共 $4n$ 次；每次分数仍为 $FB\in\{\pm1\}$。设四个样本均值为 $\widehat y$，并定义
+
+$$
+r=\sqrt{\frac{2\log(8/\delta)}n},\qquad
+\widehat h=\sqrt{\widehat a^2+\widehat b^2+\widehat c^2},\qquad
+L=\widehat h-\sqrt3r.
+$$
+
+Hoeffding 不等式给每组失败概率至多 $2e^{-nr^2/2}$，四组合界给同时事件 $\|\widehat y-y\|_\infty\le r$ 的概率至少为 $1-\delta$。假设真实旋转属于明确的小邻域 $\|G-I\|_F\le1/4$。仅当
+
+$$
+|\widehat a|>r,\qquad L>0,\qquad
+\widehat u_3^2+\widehat t^2\le1/4
+\tag{FS3}
+$$
+
+时接受 (FS2) 的插值估计 $\widehat\kappa,\widehat G$，其中带帽变量按同一公式计算。以至少 $1-\delta$ 的概率，凡接受的输出同时满足
+
+$$
+\begin{aligned}
+|\widehat\kappa-\kappa|&\le\sqrt3r,&
+|\kappa|&\ge L,\\
+\operatorname{sgn}\widehat\kappa&=\operatorname{sgn}\kappa,&
+\|\widehat G-G\|_F&\le\frac{60r}{\widehat h},\qquad
+\frac{|\widehat\kappa-\kappa|}{|\kappa|}\le\frac{\sqrt3r}{L}.
+\end{aligned}
+\tag{FS4}
+$$
+
+这是预定样本数下的同时置信保证，不是以接受事件为条件重新归一化的概率；未通过 (FS3) 就不出具精度证书。
+
+常数可逐步核对。置 $E=r/\widehat h$。符号由 $|\widehat a|>r$ 保证，归一化第一列给 $\|\widehat u-u\|\le2\sqrt3E\le4E$，除法给 $|\widehat t-t|\le(1+\sqrt3)E\le3E$。真实与估计的 $(u_3,t)$ 均在半径 $1/2$ 的圆盘内，所以 $D,\widehat D\ge3/4$、$q,\widehat q\ge\sqrt3/2$，平方根的梯度范数至多 $1/\sqrt3$，从而 $|\widehat q-q|\le5E$。写 $p=(u_1,u_2)$、$Jp=(-u_2,u_1)$、$N=qJp-u_3tp$。利用 $\|p\|\le1$、$|u_3t|\le1/8$ 得 $\|\widehat N-N\|\le13E$，且 $|\widehat D-D|\le4E$。因 $N/D$ 是单位第二列的水平分量，水平误差至多 $(4/3)(13+4)E$；加上竖直误差得 $\|\widehat v-v\|\le26E$。叉积误差至多两列误差之和，故 Frobenius 误差至多 $2(4+26)E=60E$。
+
+当 $r\le|\kappa|/128$ 时，以上同时事件还保证 (FS3) 自动通过：$G_{11}\ge3/4$，$\widehat h\ge|\kappa|/2$，且
+$\| (\widehat u_3,\widehat t)\|\le\sqrt2/4+14/128<1/2$。于是 $\|\widehat G-G\|_F\le120r/|\kappa|$。对目标误差 $0<\epsilon\le1$，充分规则为 $r\le|\kappa|\min(1/128,\epsilon/120)$；实用证书仍是观测量 (FS3)–(FS4)。这给充分预算 $O(|\kappa|^{-2}\epsilon^{-2}\log(1/\delta))$。冻结 RH 与固定频率 Landau 输入只用于此前的 $|\kappa_T|\asymp(\log T)^{-3}$，故高截高族的充分预算为 $O((\log T)^6\epsilon^{-2}\log(1/\delta))$。在单位阵，令 $G=I+[\omega]_\times+O(\|\omega\|^2)$，四均值的一阶变化是 $(d\kappa,\kappa\omega_3,-\kappa\omega_2,\kappa\omega_1)$；旋转恢复的逆增益 $1/|\kappa|$ 因而已在微分中出现。
+
+**何种意义下四是最少？** 在包含单位阵的旋转开邻域与独立非零增益开区间 $J$ 上，任何固定的 $k$ 个连续标量均值，若允许同时精确恢复这两个参数，就必须是单射。局部旋转坐标与 $J$ 的乘积是 $\mathbb R^4$ 的开集。若 $k<4$，把输出补零嵌入 $\mathbb R^4$，便得到从该开集到 $\mathbb R^4$ 的连续单射。定义域不变定理要求其像是开集，但像包含在真线性子空间中，矛盾。[Hatcher, *Algebraic Topology*, §2.B, Theorem 2B.3, p. 172](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=181)。结合 (FS2)，四在这个独立增益的开放参数模型中恰好足够。
+
+固定算术目录的 $\kappa_T$ 是一个数，并不自动形成上述开区间；只辨别已知两条路线也不是四维重建问题。下界不涵盖自适应设置、跨调用相关观测或完整向量／联合分布所携带的信息；一个三维向量不是一个标量。相邻的[固定夹角探针](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-five-fixed-angular-probes)恢复旋转到取逆等价类，其观测函数不同；[双原生探针的标架校准](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)使用自身的报告与漂移假设。这里的用途是将同增益奇偶接口中的完整局部旋转恢复压到四个预选总体均值，不改变那些观测模型的最少数结论。
+
+实际 G.12 族已有 $G_j-I=O(\eta^2)$，所以充分小的 $\eta$ 自动落在上述小邻域与正号分支；本文不赋予全部旋转这个保证。固定可行有限 $T$ 仍须 $m_1m_2m_3\ne0$，共同基础律不能由相同截高替代，(FP1) 的多坐标选择域也保持原义。每次仍只有一次前向路线输运，四个设置按上表改变各槽所选的单坐标、已登记探针与分析轴；[完整前向日程](#ou-body-holonomy-full-forward-time)、中槽逆门哈密顿量与[平滑停点的自旋条件](#ou-body-holonomy-stopped-fermi-walker)原样保留。预选相同调用数时两路总时钟仍相等；这里没有额外参考输运，也不据此推断硬件标定或物理成本。
+
+### 已校准方向的实际分离与调用预算 {#ou-body-holonomy-calibrated-parity-budget}
+
 **固定可行 $T$ 的实际秩一分离。** 取前面实际等时路线的 $v,w,n=v\times w$ 与 $G_j$。固定某个 $T$ 和 $\lambda>0$，要求 $x=z=\lambda w$、$y=\lambda v$ 均满足 (FP1)，并仍记
 
 $$

@@ -366,6 +366,171 @@ Since $\mathbf1_{\{F=f\}}=(1+fF)/2$, each block has trace $\operatorname{Tr}(A)/
 The frozen classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line input for the actual zeros; the [fixed-frequency Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives
 $m_p(T)=a_T\ell_p+O(e_T)$. Hence all three left calibration coordinates are nonzero at sufficiently high cutoff, with $|m_p(T)|\asymp a_T\asymp1/\log T$. For example, fixing $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ makes $c=\lambda q$ feasible for every unit direction $q$ at sufficiently high $T$, since $\sum_p|q_p|\le\sqrt3$. A particular finite $T$ still requires calibration by (FP1), using the actual $m_p(T)$ rather than its asymptotic main term. Arithmetic estimates provide nonvanishing and scale; the cancellations in (FP2)–(FP3) are finite probability algebra. Chapter 15's [shared-ordinate obstruction across three slots](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) and [Walsh compression of native addresses](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression) change slot dependence or record address characters, respectively. Here the base slots remain independent; the addition is exact selection by controlled phases with only one recorded total sign.
 
+### One registered identity reference calibrates all nine entries {#ou-body-holonomy-single-reference}
+
+**MODEL / ARGUED** All entries of the registered rotation $G$ can be read without supplying the controller with the three exact singleton means. Each slot uses one left coordinate's private phase toggle as its slot sign. Choosing three distinct coordinates across the slots makes every setting share one unknown product. A separate experiment with a known registered identity action cancels that product at the population level. The finite-sample guarantee below accounts for estimating both means.
+
+**A controller without unknown parameters.** Write $(p_1,p_2,p_3)=(2,3,5)$, $m_a=m_{p_a}(T)$, and let $e_1,e_2,e_3$ be G.12's registered left axes. Retain the base phases and sampling law above. In a slot selecting coordinate $a$, set $F_\tau=\varepsilon_{p_a}$ directly. Then
+
+$$
+\Pr(s,F_\tau=f)=2^{-7}(1+f m_a s_{p_a}).
+$$
+
+This is the same toggle integration as (FP2): conditional on the base signs, $F_\tau=s_{p_a}b_{p_a}$, and averaging leaves just $m_a$. The rule remains defined at $m_a=0$. More generally, a supplied $|t|\le1$ allows $\Pr(F_\tau=f\mid\varepsilon)=(1+ft\varepsilon_{p_a})/2$, giving coefficient $tm_a$. Here $t=1$, including the valid probability boundary. The controller needs just coordinates, toggles and these bounded probabilities. The middle slot still inverts all six phases after defining $F_Y$. All base draws, toggles, native labels and individual slot signs stay private; only $F_XF_YF_Z$ is disclosed.
+
+Let $X,Y,Z$ select distinct coordinates $a,b,c$, respectively. Independence and the three weighted slot means in (FP3) give the signal Bloch block
+
+$$
+\kappa_T[e_a]_\times[e_b]_\times^{\mathsf T}G[e_c]_\times,
+\qquad \kappa_T=\frac{m_1m_2m_3}{8}.
+\tag{FR1}
+$$
+
+The singleton vectors here describe the actual means; they are not programming inputs. The three slots, reference group, all probe settings and repeated calls must use the same base zero distribution, cutoff, offset law and base phases, with fresh independent draws across slots and calls. Matching cutoffs alone does not ensure matching distributions. The six base signs within a slot may still share their zero. This common law makes the product invariant under coordinate permutations between slots.
+
+**Nine valid settings and one reference.** To read $G_{ad}=e_a^{\mathsf T}Ge_d$, choose $c\ne a,d$ and let $b$ be the remaining coordinate; when $a=d$, choose either $c\ne a$. Put $r=e_d\times e_c$, prepare left state $(I_2+\sigma(r))/2$ and right state $I_2/2$, and measure $\sigma(-e_b)\otimes I_2$, with outcome $B\in\{\pm1\}$. The table supplies fixed choices for every entry. Its slot column lists $X,Y,Z$; execution remains $Z,S,Y^{-1},X$.
+
+| Entry | Slot coordinates $(a,b,c)$ | Left probe $r$ | Analyzer axis |
+| :--- | :--- | :--- | :--- |
+| $G_{11}$ | $(1,3,2)$ | $e_3$ | $-e_3$ |
+| $G_{12}$ | $(1,2,3)$ | $e_1$ | $-e_2$ |
+| $G_{13}$ | $(1,3,2)$ | $-e_1$ | $-e_3$ |
+| $G_{21}$ | $(2,1,3)$ | $-e_2$ | $-e_1$ |
+| $G_{22}$ | $(2,1,3)$ | $e_1$ | $-e_1$ |
+| $G_{23}$ | $(2,3,1)$ | $e_2$ | $-e_3$ |
+| $G_{31}$ | $(3,1,2)$ | $e_3$ | $-e_1$ |
+| $G_{32}$ | $(3,2,1)$ | $-e_3$ | $-e_2$ |
+| $G_{33}$ | $(3,2,1)$ | $e_2$ | $-e_2$ |
+
+Since $[e_a]_\times[e_b]_\times^{\mathsf T}=-e_be_a^{\mathsf T}$ and $e_c\times(e_d\times e_c)=e_d$, the parity score has exact mean
+
+$$
+\mu_{ad}(G)=\mathbb E(FB)=\kappa_TG_{ad}.
+$$
+
+The additional trusted operation replaces $S$ by a known identity action $S_0=I$ in the same registered coordinates. This is the native Hurwitz pair $(1,1)$, realized by $H_{1,1}=0$ in the earlier [native control prescription](#ou-body-holonomy-native-timing). Run this reference with the table's $G_{11}$ setting, giving $\mu_0=\kappa_T$. Thus a target group and the reference group under the matched law give
+
+$$
+G_{ad}=\frac{\mu_{ad}(G)}{\mu_0}\qquad(\mu_0\ne0).
+\tag{FR2}
+$$
+
+The same reference setting serves all nine groups. Its registered action, the probe directions and the analyzer axes are known. The reference is a separate calibration experiment; target groups retain one forward transport and the existing equal-time route prescription. Preparation, native slots and readout obey the common setting-duration assumptions above. The reference may run at rest at the starting point; it need not share the route trials' proper time.
+
+If any $m_a=0$, all nine settings and the reference in (FR1) reduce to $\mathcal D_4$ with a fair independent flag and cannot identify $G$. Unknown gain changes between settings or slots also fall outside (FR2). For sufficiently high actual zero cutoffs, the RH and Landau inputs above give $m_a=a_T\ell_{p_a}+O(e_T)$, where every $\ell_{p_a}\ne0$ and $e_T=o(a_T)$. Hence $|\kappa_T|\asymp a_T^3\asymp(\log T)^{-3}$. This establishes nonvanishing and the sample scale; a particular finite cutoff still needs the denominator check below.
+
+**A confidence guarantee using the measured reference.** Fix $n\ge1$ and $0<\delta<1$ before sampling. Use exactly $n$ independent fresh calls in each of the reference and nine target groups, totaling $10n$. Denote the ten sample means of $FB$ by $\widehat\mu_0,\widehat\mu_{ad}$ and put
+
+$$
+r_n=\sqrt{\frac{2\log(20/\delta)}n},\qquad
+L=|\widehat\mu_0|-r_n.
+$$
+
+For each group of $\{\pm1\}$ scores, Hoeffding's inequality bounds a deviation exceeding $r_n$ by $2e^{-nr_n^2/2}$. A union bound over ten groups gives failure probability at most $\delta$. Thus with probability at least $1-\delta$, all ten deviations are at most $r_n$. On this event, whenever $L>0$, we have $|\kappa_T|\ge L$, and entrywise clipping to $[-1,1]$ gives
+
+$$
+\widehat G_{ad}=\operatorname{clip}_{[-1,1]}
+\frac{\widehat\mu_{ad}}{\widehat\mu_0},\qquad
+\max_{a,d}|\widehat G_{ad}-G_{ad}|
+\le\frac{2r_n}{|\widehat\mu_0|}\le\frac{2r_n}{L}.
+\tag{FR3}
+$$
+
+Indeed, the numerator $\widehat\mu_{ad}-G_{ad}\widehat\mu_0$ has absolute value at most $r_n+|G_{ad}|r_n\le2r_n$, and clipping cannot increase its distance from the true entry. If $L\le0$, this guarantee supplies no ratio precision. Its probability statement uses a predetermined sample count. For $0<\epsilon\le1$, the sufficient condition
+
+$$
+n\ge\frac{32}{|\kappa_T|^2\epsilon^2}\log\frac{20}{\delta}
+$$
+
+ensures $L\ge|\kappa_T|/2$ and error at most $\epsilon$ in (FR3) on the same event. This is a sufficient constant. Each group therefore has scale $O((\log T)^6\epsilon^{-2}\log(1/\delta))$: cancellation in the population ratio retains an inverse-square gain cost in sampling.
+
+**Drift, geometric separation and calibration scope.** Suppose the reference's true gain is $\kappa_0\ne0$ and target gains satisfy a supplied absolute bound $|\kappa_{ad}-\kappa_0|\le d$. The same proof replaces the numerator bound in (FR3) by $2r_n+d$. The population ratio has systematic error at most $d/|\kappa_0|$. Without matching or a bound, the reference cannot eliminate unknown drift. The earlier [signed readings and carrier calibration in a finite zero window](appendix-a.md#sec-ou-appa-finite-sine-mask) already exhibits common preparation, a signed reference and carrier mismatch. Here that calibration principle is applied to G.12's actual flagged transport; it does not infer an unspecified spectrum from the reference. [Earlier calibration example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278372190)
+
+For the actual pair $G_1,G_2$, a common nonzero gain preserves each linear contrast: $\mu_{ad}(G_2)-\mu_{ad}(G_1)=\kappa_T(G_2-G_1)_{ad}$. Put $n_0=v\times w$. The preceding geometry gives $|n_0\cdot(b_2-b_1)|=|w^{\mathsf T}(G_2-G_1)v|=k\eta^2+o(\eta^2)$. To estimate all eighteen entries with a shared reference, retain $n$ calls per group, replace $20$ by $38$ in $r_n$, and use $19n$ calls in total. Entrywise error $E$ bounds the paired contrast error by $6E$ for any unit $v,w$, since each matrix error has operator norm at most $3E$. A sufficiently small $E=O(\eta^2)$ resolves the geometric gap with sufficient per-group budget $O(|\kappa_T|^{-2}\eta^{-4}\log(1/\delta))$; recovering its leading coefficient requires $E=o(\eta^2)$. The drift error $d/|\kappa_0|$ must likewise be at most a sufficiently small constant times $\eta^2$; preserving the leading coefficient requires $o(\eta^2)$. This guarantee does not inherit the optimal constant below for supplied pair calibration.
+
+The reference supplies an independent measurement of the gain, not the three separate $m_a$. Compared with supplying their exact values, it adds reference samples and denominator uncertainty. In the exact all-entry population model $M=\kappa_TG$ with $G\in SO(3)$, the determinant promise already gives $\det M=\kappa_T^3$ and the signed gain $\kappa_T=\sqrt[3]{\det M}$. The identity reference provides independent calibration rather than first establishing identifiability in that complete population model. These are written deductions within the specified interface.
+
+### Four fixed scalars recover the rotation and signed gain {#ou-body-holonomy-four-scalar-inverse}
+
+**MODEL / ARGUED** Full rotation recovery near the identity can dispense with the separate identity reference. Retain the four fixed settings $G_{11},G_{21},G_{31},G_{32}$ in the table above, with one population mean per setting. The common base law, independent slots and fresh calls, and definition of the middle sign before inversion of all six phases remain required. Write
+
+$$
+y=(a,b,c,d)=\kappa(G_{11},G_{21},G_{31},G_{32}),\qquad
+\kappa=\kappa_T=m_1m_2m_3/8\ne0,
+\qquad \mathcal U=\{G\in SO(3):G_{11}>0,\ G_{33}>0\}.
+\tag{FS1}
+$$
+
+This is a local inverse for [#5709's common-gain settings](https://github.com/the-omega-institute/trureturing-books/pull/5709): the unit length of the first column determines the gain magnitude, and the two positive signs select the gain sign and remaining rotation branch. The data estimate the gain; the controller neither receives its value nor recovers the three $m_a$ separately.
+
+**Exact image and recovery in both directions.** First treat the nonzero gain as an independent parameter in any specified set $K\subset\mathbb R\setminus\{0\}$. The map (FS1) is a bijection from $\mathcal U\times K$ onto exactly
+
+$$
+\mathcal Y_K=\{(a,b,c,d):a\ne0,\ d^2<a^2+b^2,
+\ \operatorname{sgn}(a)\sqrt{a^2+b^2+c^2}\in K\}.
+$$
+
+The physical mean model requires $|\kappa|\le1/8$; a fixed base law further restricts $K$ to the singleton $\{\kappa_T\}$. The larger algebraic image does not assert that every gain is realized by an actual finite zero catalogue. For any $y$ in the image, define
+
+$$
+\begin{aligned}
+h&=\sqrt{a^2+b^2+c^2},&\quad \kappa&=\operatorname{sgn}(a)h,\\
+u&=(u_1,u_2,u_3)=(a,b,c)/\kappa,& t&=d/\kappa,\\
+D&=1-u_3^2,& q&=\sqrt{1-u_3^2-t^2}>0,\\
+v&=\left(\frac{-u_1u_3t-u_2q}{D},
+\frac{-u_2u_3t+u_1q}{D},t\right),& G&=(u,\ v,\ u\times v).
+\end{aligned}
+\tag{FS2}
+$$
+
+The three vectors in the final parentheses are matrix columns. The inequality $d^2<a^2+b^2$ gives $q>0$ and $D>0$, while $u_1=|a|/h>0$. Substitution gives $u\cdot v=0$, $\|u\|=\|v\|=1$, and $(u\times v)_3=q$, so the recovered $G\in\mathcal U$ reproduces all four means $y$. Conversely, the first column of any $G\in\mathcal U$ gives $h=|\kappa|$, and the sign of $a$ gives the signed gain. Its second column $v$ satisfies $v_3=t$, $u\cdot v=0$ and $u_1v_2-u_2v_1=G_{33}>0$; orthonormality also gives $G_{33}^2=1-u_3^2-t^2$. These two linear equations uniquely give (FS2), and orientation fixes the third column. This proves both directions with the square-root sign specified. All formulas are smooth on the stated open domain.
+
+The two positive signs supply branch information. With $H_1=\operatorname{diag}(-1,-1,1)$, the pairs $(G,\kappa)$ and $(GH_1,-\kappa)$ give the same four means but opposite $G_{11}$. The other rotation branch is obtained by replacing $q$ by $-q$ in (FS2): it preserves the first column and $v_3$, and has $G_{33}<0$. At $q=0$ the branches meet and inverse derivatives can diverge. At $\kappa=0$ all means vanish and the rotation cannot be recovered.
+
+**A confidence certificate from the measured first-column norm.** Fix $n\ge1$ and $0<\delta<1$ before sampling. Use $n$ independent fresh calls in each of the four groups, totaling $4n$; every score is still $FB\in\{\pm1\}$. Let $\widehat y$ be the four sample means and set
+
+$$
+r=\sqrt{\frac{2\log(8/\delta)}n},\qquad
+\widehat h=\sqrt{\widehat a^2+\widehat b^2+\widehat c^2},\qquad
+L=\widehat h-\sqrt3r.
+$$
+
+Hoeffding's inequality bounds each group's failure probability by $2e^{-nr^2/2}$. A union bound gives the simultaneous event $\|\widehat y-y\|_\infty\le r$ with probability at least $1-\delta$. Assume the true rotation lies in the explicit small neighborhood $\|G-I\|_F\le1/4$. Accept the plug-in estimate $\widehat\kappa,\widehat G$ from (FS2) only when
+
+$$
+|\widehat a|>r,\qquad L>0,\qquad
+\widehat u_3^2+\widehat t^2\le1/4
+\tag{FS3}
+$$
+
+where hatted variables use the same formulas. With probability at least $1-\delta$, every accepted output satisfies simultaneously
+
+$$
+\begin{aligned}
+|\widehat\kappa-\kappa|&\le\sqrt3r,&
+|\kappa|&\ge L,\\
+\operatorname{sgn}\widehat\kappa&=\operatorname{sgn}\kappa,&
+\|\widehat G-G\|_F&\le\frac{60r}{\widehat h},\qquad
+\frac{|\widehat\kappa-\kappa|}{|\kappa|}\le\frac{\sqrt3r}{L}.
+\end{aligned}
+\tag{FS4}
+$$
+
+This is a simultaneous guarantee at the predetermined sample count, not a probability renormalized conditional on acceptance. Failure of (FS3) supplies no precision certificate.
+
+The constant can be checked step by step. Put $E=r/\widehat h$. The condition $|\widehat a|>r$ certifies the sign. Normalizing the first column gives $\|\widehat u-u\|\le2\sqrt3E\le4E$, and division gives $|\widehat t-t|\le(1+\sqrt3)E\le3E$. Both true and estimated $(u_3,t)$ lie in the disk of radius $1/2$. Thus $D,\widehat D\ge3/4$ and $q,\widehat q\ge\sqrt3/2$. The square root has gradient norm at most $1/\sqrt3$ there, giving $|\widehat q-q|\le5E$. Write $p=(u_1,u_2)$, $Jp=(-u_2,u_1)$ and $N=qJp-u_3tp$. The bounds $\|p\|\le1$ and $|u_3t|\le1/8$ give $\|\widehat N-N\|\le13E$ and $|\widehat D-D|\le4E$. Since $N/D$ is the horizontal part of a unit second column, its error is at most $(4/3)(13+4)E$. Adding the vertical error gives $\|\widehat v-v\|\le26E$. The cross-product error is at most the sum of the two column errors, so the Frobenius error is at most $2(4+26)E=60E$.
+
+If $r\le|\kappa|/128$, the same simultaneous event guarantees acceptance in (FS3): $G_{11}\ge3/4$, $\widehat h\ge|\kappa|/2$, and
+$\| (\widehat u_3,\widehat t)\|\le\sqrt2/4+14/128<1/2$. Hence $\|\widehat G-G\|_F\le120r/|\kappa|$. For a target error $0<\epsilon\le1$, a sufficient rule is $r\le|\kappa|\min(1/128,\epsilon/120)$; the usable certificate remains the observed quantities (FS3)–(FS4). This gives sufficient budget $O(|\kappa|^{-2}\epsilon^{-2}\log(1/\delta))$. The frozen RH and fixed-frequency Landau inputs enter only through the previously established $|\kappa_T|\asymp(\log T)^{-3}$, giving sufficient budget $O((\log T)^6\epsilon^{-2}\log(1/\delta))$ along high-cutoff families. At the identity, writing $G=I+[\omega]_\times+O(\|\omega\|^2)$ gives first-order changes $(d\kappa,\kappa\omega_3,-\kappa\omega_2,\kappa\omega_1)$ in the four means. Thus inverse gain $1/|\kappa|$ for rotation recovery already appears in the differential.
+
+**In what sense is four minimal?** On a rotation neighborhood containing the identity and an independent open interval $J$ of nonzero gains, any fixed $k$ continuous scalar population means that permit exact joint recovery must give an injective map. Local rotation coordinates times $J$ form an open subset of $\mathbb R^4$. If $k<4$, pad the output with zeros in $\mathbb R^4$. This would be a continuous injection from that open set into $\mathbb R^4$. Invariance of domain requires its image to be open, contradicting its containment in a proper linear subspace. [Hatcher, *Algebraic Topology*, §2.B, Theorem 2B.3, p. 172](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=181). Together with (FS2), four is exactly sufficient in this open parameter model with independent gain.
+
+A fixed arithmetic catalogue supplies one number $\kappa_T$, not automatically an open interval; testing a known route pair is also not four-dimensional reconstruction. The lower bound does not cover adaptive settings, correlated observations across calls, or the information in a full vector or joint distribution; a three-dimensional vector is not one scalar. The adjacent [fixed angular probes](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-five-fixed-angular-probes) recover rotations up to inversion using different observation functions; [frame calibration with two native probes](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration) has its own report and drift assumptions. Here the useful reduction is full local rotation recovery from four preselected population means in the common-gain parity interface; the minimum counts in those other observation models retain their scopes.
+
+The actual G.12 family already satisfies $G_j-I=O(\eta^2)$, so sufficiently small $\eta$ places it inside the stated small neighborhood and positive branch. This gives no guarantee for all rotations. A fixed feasible finite $T$ still requires $m_1m_2m_3\ne0$, identical cutoffs cannot replace the common base law, and the multi-coordinate selector domain (FP1) retains its meaning. Each call still has one forward route transport; the four settings vary the selected singleton coordinates of the slots, the registered probes and the analyzer axes as prescribed in the table above. The [complete forward schedule](#ou-body-holonomy-full-forward-time), inverse-middle-slot Hamiltonian and [spin conditions for smooth stops](#ou-body-holonomy-stopped-fermi-walker) remain as specified. Equal predetermined call counts preserve the two routes' equal total clocks. No separate reference transport is needed, and this deduction assigns no hardware calibration or physical cost.
+
+### Actual separation and call budgets for calibrated directions {#ou-body-holonomy-calibrated-parity-budget}
+
 **Actual rank-one separation at fixed feasible $T$.** Take $v,w,n=v\times w$ and $G_j$ from the preceding actual equal-time routes. Fix $T$ and $\lambda>0$ such that $x=z=\lambda w$ and $y=\lambda v$ satisfy (FP1), and retain
 
 $$

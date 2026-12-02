@@ -34,6 +34,46 @@ $$
 
 若要求同一物理站点同时读两根接线，可把第一台固定在出去半臂的过去极。给素数 $2$ 接线指定射线目标 $\pm r$，给素数 $3$ 接线指定旗标目标 $\pm f$。沿途两根接线的预置角都减去同一个水平相位 $s\in[0,\alpha]$。在预置角对构成的环面上，精确达标的集合是四条斜线段，因而在正零点中的密度为零。两根接线各允许 $\varepsilon$ 弧度的角偏差时，每条线段沿两个坐标分别加宽，扫出的面积为 $4\varepsilon(\alpha+\varepsilon)$。四个区域首次相触前，共站达标的密度是 $16\varepsilon(\alpha+\varepsilon)/\pi^2$，公式在首触点 $\varepsilon=(\pi-2r-\alpha)/2$ 也成立。取 $1^\circ$ 容差，极限比例约为 $1.351\%$。前 $1024$ 个正零点中有 $16$ 个达标，其中第 $898$ 个所需的角容差最小，约为 $0.00978^\circ$。[共同站点的面积与逐零点核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
 
+## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
+
+`ARGUED` 对两条有次序的无向输入直线，夹角恰好变为直角时，观测能识别的有理旋转可以改变。取 $A=(1,-1,1)$、$B_t=(1,-1,-2)+tA$，其中 $t$ 为有理数。每个 $t\ne0$ 时，两直线唯一的非恒等稳定子是绕 $(1,1,0)$ 的原生半转，故读数能判定未知有理旋转是否原生。到 $t=0$ 两线垂直，绕两条输入轴的半转都保持原读数，其原始旋子平方范数分别为三和六。同一个恒等读数此时也能由非原生旋转产生。另取 $A=(1,-1,0)$、$B_t=(1,1,-2)+tA$，公共法线的平方范数为三，属于禁止情形。每个 $t\ne0$ 都能区分原生群中的全部旋转，而在直角处，绕 $A$ 的原生半转造成精确重合。 [无向直线的稳定子计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
+## 一个旋转可以多接近只改变一个输入的符号？ {#ou-native-projective-mixed-sign-tolerance}
+
+`ARGUED` 符号歧义出现时的最小角容差也能求出。选有向单位代表 $a,b$，使 $0<\theta=\angle(a,b)<\pi/2$，并给其平面定向，使从 $a$ 到 $b$ 的短转动是逆时针的。在 $SO(3,\mathbb R)$ 上极小化 $Ra$ 与 $a$ 的夹角和 $Rb$ 与 $-b$ 的夹角中的较大者。两条读数的最大角误差最小值为 $\pi/2-\theta$。两个输入之间的角距离和两个带符号目标之间的角距离相差该值的两倍。在输入平面中，取 $a$ 与 $b$ 顺时针垂线的角平分线作轴，绕它半转即可达到此界。对有理输入轴，有理旋转达到此实数最小值的充要条件是 $\sin\theta$ 为有理数。其余情形下，有理旋转的稠密性给出相同的下确界，唯一的实最优旋转为无理旋转。[稳定子与混合符号的最小误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
+## 两个有向输入的夹角收拢时，精度怎样变化？ {#ou-native-coalescing-input-power}
+
+`ARGUED` 本节及接下来的三节使用同一坐标标架，取 $a=e_1$、$b=(\cos\beta)e_1+(\sin\beta)e_2$。候选旋转 $Q$ 的高度 $h$ 是其本原整数四元数代表的欧氏范数，代表元相差整体符号。给定目标旋转 $R$，两轴的误差取 $\max(\|Qa-Ra\|_2,\|Qb-Rb\|_2)$。固定 $R$，令夹角 $\beta$ 随原生高度预算 $H$ 改变。固定 $\sigma\ge0$，若夹角为 $H^{-\sigma}$ 弧度，则对 Haar 测度下几乎所有目标，在每个充分大的预算上，两条读数的最佳共同弦误差都满足
+$$
+             H^{-\min(2,(4+\sigma)/3)+o(1)}.
+$$
+固定正交输入保留完整标架的精度，误差幂次为 $4/3$。夹角取 $H^{-1}$ 时幂次为 $5/3$，夹角减至 $H^{-2}$ 或更小时，幂次达到单轴的 $2$。固定 $0<\beta\le\pi/2$ 时，双轴最大弦误差与完整标架算子弦误差之比的精确下界为 $\sin(\beta/2)$。处理变化的夹角时，证明用一个复行列式和一个实行列式控制成对近邻整旋子的数目，再用素数范数的旋转控制未覆盖的 Haar 测度。[误差幂次](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332411438) · [角度体积与畸变](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332247965)
+
+## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
+
+`ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
+
+## 在反平方临界开角处，两种精度怎样区分？ {#ou-native-critical-opening-log-laws}
+
+`ARGUED` 当夹角按高度的平方反比收拢时，同一预算内的典型误差与目标在无穷多个高度能达到的误差有各自的对数阈值。取 $\beta(h)=h^{-2}(\log h)^b$，原生群记 $\delta=1/2$，全部有理旋转记 $\delta=0$。若对每个候选按它自己的高度 $h$ 选择夹角，则对 Haar 测度下几乎所有目标，两条有向读数无穷多次达到最大弦误差 $<h^{-2}(\log h)^{-a}$ 的充要条件是
+$$
+ a\le\min\left(\frac{1-\delta}{2},\frac{1-\delta-b}{3}\right).
+$$
+若两条轴按最终预算 $H$ 固定，再选取高度不超过 $H$ 的全部候选，则最佳误差的任一固定分位数（分位概率介于零与一之间）都与 $H^{-2}(\log H)^g$ 同阶，其中 $g=\max(\delta/2,(\delta+b)/3)$。特别地，在夹角 $h^{-2}$ 下，无穷次命中的端点对原生旋转是 $a=1/6$，对全部有理旋转是 $a=1/3$。在同一给定预算内，两者的分位数中 $\log H$ 的幂次分别为 $1/4$ 和零。[临界夹角的对数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332523828)
+
+## 达到临界开角前，怎样用对数幂区分两类门？ {#ou-native-slow-opening-log-law}
+
+`ARGUED` 固定 $0\le\sigma<2$，在每个候选自身的原始旋子高度 $h$ 取开角 $h^{-\sigma}$。对 Haar 几乎处处的目标旋转，双轴最大弦误差小于 $h^{-(4+\sigma)/3}(\log h)^{-a}$ 的候选有无穷多个，原生门恰需 $a\le1/6$，全部有理旋转恰需 $a\le1/3$。在同一预算 $H$ 和同一目标下，两组候选统一采用开角 $H^{-\sigma}$，则原生与全有理最佳误差比的对数除以 $\log\log H$ 依概率趋于 $1/6$。 [收拢双轴的对数律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332564496)
+
+## Dirichlet 零点定位怎样选出指定同余类中的原生素数壳？ {#ou-native-grh-progression-shell}
+
+`ARGUED` 仓库中已验证的 Dirichlet 零点位置结论可用于在指定算术级数中选取旋子素数壳。令 $X=3H^2/4,\ Y=H^2/4$。取四的倍数 $q$ 和其中满足 $a\equiv1\bmod4$ 的既约剩余类。若 $X\ge(23\varphi(q)\log q)^2,\ Y\ge\varphi(q)(\log X+8)\sqrt X$，则由 Dudek、Grenié 和 Molteni 的短区间定理，该类中存在 $H^2/2<p<H^2$ 的素数。该壳由欧氏高度为 $\sqrt p$ 的本原整数旋子构成。其 $4(p+1)$ 个原生旋转将第一坐标向量 $e_1$ 映到恰好 $2p$ 个不同的有向读数。例如 $H=1000,q=20,a=1$ 可取 $p=500041$，得到 $2000168$ 个旋转、$1000082$ 个方向。 钉版官方 Mathlib 后端对 `LFunction_eq_zero_re_of_isPrimitive` 记录的公理为 `Classical.choice`、`Quot.sound` 和 `propext`。该声明覆盖每个正导子的本原特征，断定实部严格介于零与一的零点位于临界线上。 [钉版 Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L26) · [公理记录](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [短区间定理](https://arxiv.org/abs/1606.08616)
+
+## 选定的素数壳可以达到怎样的双轴精度？ {#ou-native-prime-shell-two-readings}
+
+`ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则按 $SO(3)$ 上的 Haar 概率抽取目标，只在这一个壳上选取最佳旋转。对每个固定分位概率 $u\in(0,1)$，两条读数的最大弦误差的 $u$ 分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，对归一化的壳 Hecke 算子使用 Parzanchevski–Sarnak 的 Ramanujan 估计，结合双读数球的体积即可控制角覆盖。[Hecke 算子的归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057)所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
@@ -57,6 +97,34 @@ $$
 给定全体正偶数阶或全体正奇数阶的子列，可在右半平面作变换 $H_\lambda(z)=\int x^2z/(x^2+z^2)\,d\lambda(x)$ 来证明唯一性。对有限正测度有 $\operatorname{Re}H_\lambda\ge0$。若两个这样的测度在相应子列上的读数相同，则两者的有界 Cayley 变换在该子列的 $z=2n$ 处相同。映到单位圆盘后，因 $\sum_n 2/(2n+1)$ 发散，这些采样点违反 Blaschke 条件。因此变换在整个右半平面相同，再由 Stieltjes 变换的唯一性恢复测度。对奇数阶数据，将同一论证用于带符号差测度的正部和负部。逆平方零点律的二阶和四阶谐波分别为 $0.00430692514294113707\ldots$ 和 $0.00108516108685975824\ldots$。有限多个读数可以在支撑不交的两种速率律上精确相同。第一种在 $x=2,4$ 处取概率 $119/151,32/151$，第二种在 $x=1,3$ 处取概率 $1547/4832,3285/4832$。二阶、四阶谐波逐项相同，而六阶谐波相差的绝对值为 $4032/13771955$。
 
 允许次序依赖角度时，同一轨道律可以对应相距很远的正序概率。令 $f$ 为直达制备在坐标 $t=\arccos y$ 上的密度，记 $f^R(t)=f(\pi-t)$，以 $g$ 表示观测密度。若 $g+g^R=f+f^R$，可实现的正序先验恰是 $[\operatorname{TV}(g,f^R),\,1-\operatorname{TV}(g,f)]$。写出分给正序的质量密度 $h$，就可将其夹在 $(g-f^R)_+$ 与 $\min(f,g)$ 之间，两个端值都满足 $g=h+f^R-h^R$。在实际正零点律上，独立公平选序产生的精确报告也可由约 $0.01029687$ 到 $0.98970313$ 之间的任一正序先验实现。[正序先验的精确可辨区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321677558)
+
+## 单个素数壳会错过哪些目标旋转？ {#ou-native-prime-shell-radial-gap}
+
+`MODEL / ARGUED` 固定模四余一的素数 $p$，取所有平方范数为 $p$ 的整数四元数代表的旋转，相差整体符号的计作同一旋转。对目标旋转 $T$ 和夹角为 $\beta$ 的两根有向单位输入轴，用一个壳上旋转同时逼近两个目标像，记两根轴上较大弦误差的最小值为 $D$。令 $m=\lfloor\sqrt p\rfloor$，取 $a_j=2\arccos((m-j)/\sqrt p)$，其中 $j=0,1$。整数旋子的标量坐标只能取整数，所以壳上的旋转角避开整个区间 $(a_0,a_1)$。取这个区间的中间一半，按 Haar 测度均匀抽取的目标落入该环带的概率与 $p^{-3/4}$ 同阶。用夹角 $0<\beta\le\pi/2$ 的两根有向轴观测，每个这样的目标都有至少 $2\sin((a_1-a_0)/8)\sin(\beta/2)$ 的最大弦长误差。固定开角时，这个下界与 $p^{-1/4}$ 同阶，误差中位数则与 $p^{-1/3}$ 同阶。取 $p=500041$ 和两根正交轴，环带的概率为 $0.0000350055\ldots$，显式误差下界为 $0.01311258\ldots$。[径向空隙与 Haar 测度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332930104)
+
+## 哪些误差矩能测出径向空隙？ {#ou-native-prime-shell-error-moments}
+
+`MODEL / ARGUED` 固定 $0<\beta\le\pi/2$，按 Haar 测度均匀抽取目标旋转。单壳方差和双轴误差球体积给出 $\Pr(D>r)\ll_\beta\min(1,1/(pr^3))$，其中 $0<r\le1/4$。积分 $kr^{k-1}\Pr(D>r)$，再用中位数下界，可得 $0<k<3$ 时 $\mathbf E D^k\asymp_{\beta,k}p^{-k/3}$。当 $k>9$ 时，仅用径向空隙就有 $\mathbf E(p^{1/3}D)^k\gg_{\beta,k}p^{(k-9)/12}$。缩放误差的中位数有界，其高阶矩却发散。这些估计仍给不出 $3\le k\le9$ 时各阶矩的准确量级。 [径向空隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332930104) · [单壳方差与分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
+## 两个素数门依次作用后，能从终点读出顺序吗？ {#ou-native-prime-step-endpoint-law}
+
+`MODEL / ARGUED` 对本实验用到的正整数 $n$，令 $\mu_n$ 是平方范数为 $n$ 的原始整数四元数所代表的旋转上的均匀分布，相反符号计作同一旋转。每一步独立抽取。取两个不同的模四余一素数 $p,\ell$，两种顺序的终点分布都是 $\mu_{p\ell}$。若在同一素数壳上抽两次，则 $\mu_p*\mu_p=(\mu_1+p\mu_{p^2})/(p+1)$。平方范数为 $p\ell$ 或 $p^2$ 的原始乘积模 $p$ 后秩为一，其核线决定四个可能的范数 $p$ 的右旋转因子，每个右因子唯一确定左因子。两枚范数 $p$ 的旋子若相乘得到非原始乘积，它等于 $p$ 乘一个单位。四个单位旋转各有 $4(p+1)$ 种有序分解。固定具体的一对门，交换顺序可以改变第一轴读数。将旋子 $(1,2,0,0)$ 与 $(2,0,3,0)$ 依次相乘，两种顺序所得第一轴的既约分母分别为 $65$ 和 $13$。 [右因子与卷积分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
+## 一根有向轴可以区分一步和两步吗？ {#ou-native-prime-step-hopf-decision}
+
+`MODEL / ARGUED` 取相等先验概率，比较从 $\mu_p$ 抽一步与独立抽两步。完整终点确定其原始旋子高度，因此可以零误判地区分两种实验。两根不平行的精确有向输入轴就足以还原完整终点。若只观测精确方向 $Re_1$，取其三个坐标的最小公共正分母。一步后分母 $1,p,p^2$ 处的概率依次为 $(2,p-1,0)/(p+1)$，两步后为 $(p+3,2(p-1),p(p-1))/(p+1)^2$。固定一个有正概率的分母，各可达方向等概率。最优判别在分母为 $p^2$ 时判两步，其余判一步，误判率为 $(3p+1)/(2(p+1)^2)$。 [高斯提升与分母计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
+`CERT` 在 $p=5$ 时，误判率为 $2/9$。遍历全部 $24^2$ 个有序旋转对，得到四个单位终点各 24 次，120 个原始范数 25 终点各四次。取素数 5 与 13，两种顺序均得到 336 个范数 65 终点各四次，并给出 130 个有向第一轴读数。 [精确端点计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
+## 长程素数游走的终点还可以区分哪些步数？ {#ou-native-prime-walk-parity}
+
+`MODEL / ARGUED` 从恒等旋转出发，每一步独立地按素数壳上的均匀分布 $\mu_p$ 抽门。观测者知道 $p$、抽门分布、$k\ge1$ 和固定的步数差 $h\ge1$，以相等先验比较走了 $k$ 步和走了 $k+h$ 步两种假设。完整旋转确定步数的奇偶性。若 $h$ 为奇数，精确完整终点对每个 $k$ 都可零误判地区分两种假设。只观察精确的有向坐标轴 $Re_1$ 时，最优误判率在 $k\to\infty$ 时趋于 $2p/(p+1)^2$。若 $h$ 为偶数，任一观测的最优误判率均趋于 $1/2$。原始旋子平方高度的素数指数在零处必上升，其他位置以上升概率 $p/(p+1)$ 和下降概率 $1/(p+1)$ 移动。只读坐标轴时，提升到旋子所含的一部分 $p$ 因子会从分母中消失。在高壳上，分母丢失奇数个 $p$ 因子的概率趋于 $2p/(p+1)^2$。取 $p=5,h=1$，单轴误判率从 $k=1$ 时的 $2/9$ 趋于 $5/18$。 [径向游走与终点判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333249433)
+
+## 哪些单轴可以还原终点或判定奇偶性？ {#ou-native-prime-gate-three-axes}
+
+`MODEL / ARGUED` 以长度已知的原始整数向量 $W$ 表示有向标定轴，观测值取精确有理向量 $RW$。在范数为五的独立素数门模型里，一次精确的有向轴观测能保留多少信息，取决于输入轴 $W$。取 $(1,1,0)$ 可以确定整个终点。纯四元数 $W$ 的特征多项式 $X^2+2$ 在模五时不可约，本原旋子高度平方为 $5^e$ 时，读数分母恰为 $5^e$，只有恒等旋转固定这根有向轴。取 $(1,1,2)$ 可以确定步数奇偶性。把输出三坐标的乘积除以输入的坐标乘积，在三元域中所得恰为 $(-1)^k$。范数为 25 的旋子 $(1,2,2,4)$ 固定这根轴，因此同一读数可对应不同终点。取坐标轴 $(1,0,0)$ 连奇偶性也会丢失，单个范数为五的旋子 $(1,2,0,0)$ 就固定它。 有理观测的识别结论由算术推导给出。即使选用能识别整个终点或保留奇偶性的输入轴，各个高度也没有统一的正的弦距容差。范数五旋子 $(1,2,0,0)$ 的一列奇次幂趋向恒等旋转。 [三种算术观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333377027)
+
+`EXT-LEAN` 在 $\mathbb F_3$ 上，严格 Omega 证明平方范数为 $-1$ 的四元数门作一次归一化作用时，三坐标的乘积变号。对每个追加的门都具有平方范数 $-1$ 的有限门串，每步贡献一次这样的符号变化。两个根位于 `Omega.PrimeGateParity` 命名空间，分别为 `stepFlips` 和 `pathProduct`。后端 `3c2b408` 使用 Lean 4.35.0，在新空内核中重放包括这两个根在内的 54 条声明，公理数为零。导入模块为 `OmegaInit.Prelude` 和 `OmegaPrimeGateParity`。 [严格根声明](https://github.com/the-omega-institute/trureturing-experiments/blob/4e1b3ce8429b595356aa13ec20b6dec22138b775/experiments/ch39-omega-research/replay/native-axis-order/OmegaPrimeGateParity.lean) · [空内核重放](https://github.com/the-omega-institute/trureturing-experiments/blob/4e1b3ce8429b595356aa13ec20b6dec22138b775/experiments/ch39-omega-research/replay/native-axis-order/prime-gate-parity-replay.md)
 
 ## 第二拍能揭示首拍分子的哪些信息？ {#ou-native-hidden-lift-laws}
 
@@ -192,6 +260,36 @@ $$ \big[\,1/2,\;(1-i-j-k)/2\,\big] $$
 
 成员判据用于旋转。从给定整数状态执行分解出的指令词，还须逐步满足相应的整除条件。 [整数分解程序](https://github.com/the-omega-institute/trureturing-experiments/blob/8828906cb6e1501903121935981f0956e1496be3/experiments/ch39-omega-research/replay/native-axis-order/native-rotation-membership.py)
 
+## 单一素数的各层旋转中，哪些固定给定有向轴？ {#ou-native-prime-axis-class-order}
+
+`MODEL / ARGUED` 取素数 $p\equiv1\bmod4$，从一根有向整数轴 $W$ 的精确有理像 $RW$ 观察范数为 $p$ 的门所生成的旋转。设 $W$ 本原，$d=|W|^2>1$，$p\nmid d$，且 $-d$ 在模 $p$ 下是平方。记 $u$ 为 $p$ 上方任一素理想在二次序 $\mathbb Z[\sqrt{-d}]$ 的可逆真理想类群中的阶。固定 $W$ 的旋转，其本原旋子高度平方为 $p^e$ 时，所有正指数 $e$ 恰为 $u$ 的倍数。每个这样的指数上有两个旋转，将相反符号的旋子认同后，两个共轭理想各给出一个。这是因为固定该轴的本原旋子形如 $(s,tW)$，且 $s^2+dt^2=p^e$，其中 $s,t$ 互素。对应的主理想只能是恰好一侧素理想的幂。反过来，每个成为主理想的幂都给出固定该轴的旋子。[类阶与固定轴的旋转](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333738292)
+
+## 使用分裂素数时，多少步后单轴首次混淆终点？ {#ou-native-prime-camera-depth}
+
+`MODEL / ARGUED` 如果只考虑至多 $k\ge1$ 步能到达的终点，则一次这样的观测能确定终点，当且仅当 $2k<u$。它能确定步数奇偶性，当且仅当 $2k<u$ 或 $u$ 为偶数。读数相同的两个终点之相对旋转固定 $W$，且至多需要 $2k$ 步。反过来，将长度为 $u$ 的固定轴门串拆成长度至多相差一的两段 $FG$，终点 $F^{-1}$ 和 $G$ 就有相同读数。在 $p=5$ 时，三根轴 $(1,1,3),(1,2,3),(1,3,4)$ 的 $u$ 依次为 $3,4,6$，首次出现的正互素解 $(s,t)$ 依次为 $(9,2),(11,6),(109,12)$。它们首次不能区分终点的步数预算依次为二、二、三。第一根轴在此时也会混淆奇偶性，后两根轴则在任意步数下都能辨认奇偶性。[有限步数与算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333745551)
+
+## 三坐标乘积恒为零时，一根有向轴还保留步数奇偶性吗？ {#ou-native-class-parity-zero-product}
+
+`MODEL / ARGUED` 取 $p=89$ 和 $W=(0,1,4)$，这里 $d=17$，类阶为二。方程 $s^2+17t^2=89$ 的候选均满足 $|t|\le2$，逐一代入可见无解。下一壳上的互素对 $(64,15)$ 满足 $64^2+17\cdot15^2=89^2$。原始旋子 $(64,15W)$ 固定 $W$，所以完整终点可有歧义。所有固定轴的指数皆为偶数，故精确有理读数能确定步数奇偶性。由于 $89\equiv5\bmod12$，每一范数 89 的门模三后都按带符号置换作用。无论步数多少，$W$ 的像模三总有一个坐标为零。 [理想类群与坐标乘积恒零的例子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333738292)
+
+## 固定门素数时，能用轴的选择指定首次混淆终点的步数吗？ {#ou-native-prescribed-prime-camera-depth}
+
+`MODEL / ARGUED` 固定素数 $p\equiv1\bmod4$ 与整数 $m\ge2$。在范数为 $p$ 的门所生成的群内，可以选取一根本原整数轴，使固定它的非恒等旋转首次出现在本原旋子高度平方为 $p^m$ 的壳上。在首指数为 $m$ 且 $p\nmid |W|^2$ 的所有本原整数代表元 $W$ 中，最大的长度平方恰为 $p^m-4$。首次混淆终点的步数预算为 $k=\lceil m/2\rceil$。当 $m$ 为奇数，这也是首次混淆步数奇偶性的预算。当 $m$ 为偶数，任意预算下都能辨认奇偶性。
+
+取 $d=p^m-4$，它模八余一或五。由本原三平方定理，可选取 $W\in\mathbb Z^3$，使其长度平方为 $d$，且三个坐标的最大公因数为一。本原旋子 $(2,W)$ 固定此有向轴，范数为 $p^m$。对任一本原旋子 $Q$，若其范数为 $p^e$ 且 $e\ge2$，则它模 $p$ 的矩阵秩为一。取核直线相同的范数 $p$ 的门 $b$，则 $U=Q\bar b/p$ 为范数 $p^{e-1}$ 的整旋子，且 $Q=Ub$。若有素数整除 $U$ 的每个坐标，它也整除 $Q$ 的每个坐标，故 $U$ 仍为本原旋子。迭代到范数 $p$ 时，余下的旋子本身就是一个门，于是 $(2,W)$ 可写成长为 $m$ 的门串。此外 $-d\equiv4\bmod p$。由于 $d>p^{m-1}$，较低正指数壳上的方程 $s^2+dt^2=p^e$ 均无 $t\ne0$ 的解。由于 $d>1$，单位壳中固定此轴的旋转只有恒等旋转。再应用上文的理想类阶与有限步数判据即可。[本原三平方判据，§1](https://arxiv.org/abs/1411.1272) · [素数门分解](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
+为证上界，将首个固定轴的旋子写为 $(s,tW)$，其中 $t\ne0$。若 $|t|\ge2$，则 $|W|^2\le p^m/4<p^m-4$。当 $|t|=1$ 时，取 $s=0$ 与 $p\nmid |W|^2$ 矛盾。取 $|s|=1$ 将给出 $|W|^2=p^m-1\equiv0\bmod4$，迫使三个坐标全为偶数。因此 $|s|\ge2$，得到 $|W|^2\le p^m-4$，而 $|s|=2$、$|t|=1$ 达到等号。取 $p=5$，三根轴 $(1,2,4),(2,6,9),(2,16,19)$ 的长度平方依次为 $21,121,621$，分别实现首指数 $2,3,4$。[锐界与算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333974720)
+
+## 素数门相机忽略朝向时，单根轴损失哪些信息？ {#ou-native-prime-projective-axis}
+
+`MODEL / ARGUED` 固定素数 $p\equiv5\bmod24$，考虑由范数为 $p$ 的整数四元数生成的旋转。取 $A=(1,1,0)$，其有向像能确定旋转。由于 $X^2+2$ 在模 $p$ 下不可约，当本原旋子高度平方为 $p^e$ 时，该像的最简分母恰为 $p^e$。无向直线仍确定这个分母，因而能辨认步数奇偶性。在每个完整的正指数壳上，每条直线读数恰对应两个终点。绕第三坐标轴的半周旋转 $K$ 将 $A$ 送到 $-A$，且属于该群。任取范数为 $p$ 的旋子 $q$，范数同为 $p$ 的 $kq$ 与 $\bar q$ 的乘积是 $pk$，代表 $K$。有向稳定子平凡，因此直线稳定子恰由恒等与 $K$ 构成。右乘 $k$ 只是将四个整数坐标置换并改变其中的符号，保持本原高度，将不同终点两两配对。当预算 $h\ge2$ 时已包含整个单位壳，所有至多 $h$ 步可达的终点也按同样方式配对。[素数门的有向观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333738292) · [射影观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334190092)
+
+## 两根无向直线何时能共同确定旋转？ {#ou-native-prime-projective-pair}
+
+`MODEL / ARGUED` 在同一素数与门群下取 $B=(1,1,2)$。其有向像能辨认步数奇偶性，但其无向直线会将零步终点与某个一步终点混淆。事实上，$p=2a^2+3c^2$。由二次互反律，模 $p$ 时 $-1$ 是平方，$2$ 与 $3$ 都是非平方，故可取 $t^2\equiv-6\bmod p$。本原二次型 $[p,2t,(t^2+6)/p]$ 的判别式为 $-24$，并且表示 $p$。该判别式下的两个约化型是 $x^2+6y^2$ 与 $2x^2+3y^2$。第一个型无法表示 $p\equiv2\bmod3$。向量 $n=(a-c,-a-c,c)$ 垂直于 $B$ 且长度平方为 $p$，故纯旋子 $(0,n)$ 一步就将 $B$ 送到 $-B$。取 $p=5$ 时可以选 $n=(0,-2,1)$。
+
+同时读取 $A,B$ 的直线便能辨认终点。由于 $A\cdot B=2$，同时保持两条直线的旋转只能给两根向量相同的符号。正号给出恒等旋转。负号给出绕公共法向 $(1,-1,0)$ 的半周旋转，其本原旋子高度平方为二。该群的本原高度平方只能是奇素数 $p$ 的幂。若将整个范数二壳加入生成集，便纳入这个半周旋转，联合稳定子的阶成为二。为作有限核对，枚举相反符号视为相同的本原范数 $p$ 旋子，至多乘两步，将每个像化成忽略整体符号的本原整数直线。在 $p=5$ 时，$148$ 个终点在 $A$、$B$ 和双线上依次给出 $74$、$100$、$148$ 种读数。在 $p=29$ 时，对应四个计数为 $3604$、$1802$、$3364$、$3604$。[素数门分解](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881) · [射影稳定子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334190092)
+
 ## 有多少个有理观测平面允许原生半周转？ {#ou-native-ambiguous-plane-count}
 
 `MODEL / ARGUED` 令 $E(B)$ 为欧氏长度至多 $B$、平方范数不含高斯惰性素因子的带符号原始法向量数。采用覆盖全部导子的 Dirichlet GRH 输入，欧氏球中有 $E(B)\sim K B^3/\sqrt{\log B}$，其中
@@ -265,6 +363,40 @@ $$
 ## 怎样判定收缩观测球中有无穷多次命中？ {#ou-native-monotone-ball-law}
 
 `MODEL / ARGUED` 设目标误差半径 $\psi(h)$ 单调不增且趋于零。若禁用的奇素数在有限个例外以外构成固定模数的一组既约剩余类，占全部既约类的比例为 $\delta<1$，则判据为 $\sum_{h\ge2}h^3\psi(h)^3/(\log h)^\delta$。级数发散时，无穷多次命中的目标占全部 Haar 测度，收敛时其测度为零。原生群对应 $\delta=1/2$，所有有理旋转对应 $\delta=0$。每个二进高度壳内的中心数与 $H^4/(\log H)^\delta$ 同阶。对两个高度同时作上界筛，可控制造成观测球重叠的中心对数。与壳计数及旋转平移不变性相结合，这给出级数发散时的结论，并允许半径跳降。对 $0<s<3$，把判据中的 $\psi(h)^3$ 换成 $\psi(h)^s$，则发散和收敛分别对应每个非空球内的 Hausdorff $s$ 维测度为无穷和零。上述判据描述随高度增长反复逼近的目标。要在指定的有限高度控制所有目标的最大误差，另需覆盖估计。 [原生旋转对估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331501357) · [单调逼近定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331505749) · [素数剩余类对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331510180)
+
+## 保留一条有向坐标轴还能判定有理旋转的原生成员资格吗？ {#ou-native-coordinate-hopf-membership}
+
+`MODEL / ARGUED` 相机只保留一个有理标架的第一条有向轴，仍能判定原生门的素数限制。把单位方向约为 $(A,B,C)/d$，取 $d>0$。当且仅当 $d$ 没有 $3\bmod4$ 素因子，给出这个读数的所有有理旋转都属于原生群。该方向的最小整数旋子平方高度在 $A$ 为奇数时等于 $d$，在 $A$ 为偶数时等于 $2d$。在高斯整数上将射影旋子对 $[u:v]$ 约至互素，其余整数提升都是把两项同时乘一个高斯整数 $z$。原始整旋子要求 $z$ 的实、虚部互素，故其范数不含惰性素因子。最小提升的 Hopf 坐标在约分时至多约去一个 2。这使读数的最简分母足以判定整条有理纤维是否原生。例如最简分母为三的方向没有原生提升，而 $(3,4,0)/5$ 的每个有理提升都属于原生群。 [高斯整数提升与分母](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
+## 限定旋子高度后，有多少个不同的有向坐标轴读数？ {#ou-native-coordinate-hopf-height-count}
+
+`MODEL / ARGUED` 每个满足条件的奇分母 $d$ 恰有 $6\varphi(d)$ 个不同有向读数。其中 $2\varphi(d)$ 个的最小平方高度为 $d$，另有 $4\varphi(d)$ 个为 $2d$。旋子高度不超过 100 时，原生群有 $42\,246\,832$ 个旋转，这台相机能读出 $14\,879\,526$ 个方向。相机将相差一个绕输入轴的有理相位的旋转识别为同一方向。[纤维判据与计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
+`CERT` 在旋子高度十以内直接枚举整数四元数，逐壳核对两个计数、各提升的原生成员资格和各读数的最小平方高度。Jacobi 四平方公式与 Euler 函数复算得到高度一百的总数。[精确枚举与算术计数](https://github.com/the-omega-institute/trureturing-experiments/blob/ca78365b07de9a28ce13d97036d61cb53b629b1c/experiments/ch39-omega-research/replay/native-axis-order/native-coordinate-hopf-count.py)
+
+## 典型有向球面方向会反复达到怎样的收缩误差？ {#ou-native-coordinate-camera-log-precision}
+
+`MODEL / ARGUED` 对单条有向 Hopf 读数，记 $H$ 为实现候选方向所需的最小原始旋子高度。对球面均匀抽取的目标，几乎必然有无穷多个不同原生方向达到角误差 $<H^{-2}(\log H)^{-a}$ 的充要条件是 $a\le 1/4$。允许全部有理旋转时，临界条件变为 $a\le 1/2$。更一般地，对单调不增且趋于零的正半径 $\psi$，判据为 $\sum_{h\ge2} h^3\psi(h)^2/\sqrt{\log h}$。级数发散时无穷次命中的目标占全部球面面积，收敛时其面积为零。允许全部有理旋转的判据去掉对数分母。在高斯射影坐标中，两个邻近中心 $x/m,y/n$ 给出很小的非零行列式 $xn-my$。固定该行列式，用高斯整数上的 Kloosterman 和估计同时筛选两个范数，便能控制观测球重叠的对数目。 [高斯整数筛与收缩目标](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331914999)
+
+## 在同一固定高度预算下，最佳角误差相差多少？ {#ou-native-coordinate-camera-fixed-budget}
+
+`MODEL / ARGUED` 也可以在同一给定预算下比较两组门。高度不超过 $H$ 时，原生方向到球面目标的最小角误差，其任一介于零与一之间的固定分位数都与 $H^{-2}(\log H)^{1/4}$ 同阶。允许全部有理旋转时相应尺度为 $H^{-2}$。对同一个均匀抽取的目标方向，记两种最佳误差分别为 $D_{\rm n},D_{\rm q}$，则 $\log(D_{\rm n}/D_{\rm q})/\log\log H$ 依概率趋于 $1/4$。这个比值比较同一预算下各自的最佳近似。无穷次命中的判据允许每个目标在各自不同的高度达到给定精度。[逼近级数与固定预算估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331914999)
+
+## 一条轴的读数何时能判定成员资格或识别旋转？ {#ou-native-line-membership-and-injectivity}
+
+`MODEL / ARGUED` 当相机输入是一条无向直线，判定门的归属与识别具体旋转各有自己的条件。设 $J$ 为保持输入读数的有理旋转所成的群，$G$ 为原生群。共享同一读数的全部有理旋转构成陪集 $RJ$，其中 $R$ 为给出该读数的一个旋转，因此读数能判定未知有理旋转是否原生的充要条件是 $J\subseteq G$。已知旋转原生时，能从读数唯一识别它的充要条件是 $J\cap G=\{1\}$。对 $(1,\sqrt2,0)$ 所在直线，唯一的非平凡有理稳定子元素是绕第三轴的原生半转。因此读数能判定原生归属，却会将两个原生旋转识别为同一个读数。对 $(1,\sqrt2,-1-\sqrt2)$ 所在直线，绕 $(1,1,1)$ 的半转平方范数为三，属于原生门禁止的情形。这个读数能区分全部原生旋转，而恒等旋转与该非原生半转给出同一条直线。 [相机稳定子证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331938992)
+
+## 哪些有理轴可以保留原生成员资格？ {#ou-native-rational-membership-axes}
+
+`MODEL / ARGUED` 当输入轴由原始整向量 $w$ 张成时，有向读数和无向读数能判定原生归属的充要条件相同，即 $|w|$ 是整数且没有 $3\bmod4$ 的素因子。这些轴恰是坐标轴的原生轨道。在所有长度不超过 $X$ 的原始整向量中，它们所占比例的量级为 $1/(X\sqrt{\log X})$。[相机稳定子、两组实例与轴计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331938992)
+
+## 固定高度时完整标架能达到什么精度？ {#ou-native-full-frame-budget}
+
+`MODEL / ARGUED` 给定高度预算，可以在全部可用的门中取最佳误差。对完整旋转，设禁用的素数剩余类占比为 $\delta<1$，记高度不超过 $H$ 的最佳误差为 $D_H$，并令 $s_H=H^{-4/3}(\log H)^{\delta/3}$。均匀抽取目标旋转时，在 $1\le x\le H^{1/4}$ 上有 $\Pr(D_H\le s_H/x)\ll x^{-3}$ 和 $\Pr(D_H>x s_H)\ll x^{-3/2}$。因此固定同一高度和同一个 Haar 目标，原生群与全有理旋转群的最佳误差之比取对数，再除以 $\log\log H$，所得值依概率趋于 $1/6$。对几乎所有目标，每个充分大的预算给出的最佳误差都有幂次 $H^{-4/3+o(1)}$。在高度 $T$ 的一个二进壳内，以各壳上旋转为中心，取旋转角半径 $s_T=T^{-4/3}(\log T)^{\delta/3}$ 的球，其并集的 Haar 测度有一个正常数下界。用素数范数旋子平移这些球，度数为 $p+1$ 的四元数 Hecke 算子方差估计给出例外集测度的上界。[完整旋转的分位数与逐预算估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057)
+
+## 范数只允许有限多个素数时还能达到什么精度？ {#ou-native-finite-prime-budget}
+
+`MODEL / ARGUED` 若旋子的平方范数只允许含 2 和固定非空有限集合中的奇素数，完整旋转的误差幂次也会改变。对几乎所有目标，每个充分大的高度预算下，最佳误差为 $H^{-2/3+o(1)}$。只允许奇素数五就能达到这一幂次。给定 $\tau>0$，无穷多次达到误差 $<H^{-\tau}$ 的目标集具有 Hausdorff 维数 $\min(3,2/\tau)$。对 $k$ 个允许的奇素数，旋转数目的量级为 $H^2(1+\log H)^{k-1}$。这些解析结论用到 Jacobi 壳计数与 Ramanujan 谱界。[有限素数集合](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331964020)
 
 ## 固定有理平面与旋转轴上的原生方向怎样分布？ {#ou-native-fixed-plane-counts}
 

@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8fa7c0bbe73b1fb553b312b779eaf7846f218c9e",
-  "pinned_at": "2026-12-02T06:48:39Z",
+  "pinned_at": "2026-12-02T08:55:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -8251,6 +8251,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion.five_exposure_inverse": {
+      "module": "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion",
+      "name": "D5.S3.Geometry.AngularReadouts.SingleAxisPhaseInversion.five_exposure_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:ef5bd566762d3b9f60f91c8b5e55d2f9cfd159722aecd1bb786ea48d9779ffdd",
+      "line": 152,
+      "signature": "theorem five_exposure_inverse (r : Readings) (q : Rotation) : Classification r q (prediction r q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
       "name": "D5.S3.Geometry.BooleanRotationCodebook.finite_codebook_lower_bound",
@@ -14236,6 +14249,97 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin.pair_blind": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeQuarticMargin.pair_blind",
+      "kind": "theorem",
+      "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
+      "line": 515,
+      "signature": "theorem pair_blind (a b : Gate) : ∃ v : Triple ℤ, 0 < mass v ∧ score a (v.1,v.2.1,v.2.2) = 0 ∧ score b (v.1,v.2.1,v.2.2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin.triple_margin": {
+      "module": "D5/S3/Geometry/UnitQuaternions/NativeQuarticMargin",
+      "name": "D5.S3.Geometry.UnitQuaternions.NativeQuarticMargin.triple_margin",
+      "kind": "theorem",
+      "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
+      "line": 502,
+      "signature": "theorem triple_margin (a b c : Gate) : ((∀ n : Triple ℝ, margin*(mass n)^2 ≤ calibrated a b c n) ↔ wins (formClass a) (formClass b) (formClass c)=true) ∧ (∃ n : Triple ℝ, 0<mass n ∧ calibrated a b c n ≤ margin*(mass n)^2) ∧ Fintype.card OptimalSchedules=256",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse.plane_block_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedComplexSquareInverse.plane_block_law",
+      "kind": "theorem",
+      "statement_id": "sha256:40df37e13a31dfdf77fee1d5eb4d39e13ea7abfb8ee1a5c0d7ba01ac1aaef7e8",
+      "line": 313,
+      "signature": "theorem plane_block_law (q r : Spin) : BlockLaw q r (block r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport.paired_range": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedHopfSupport.paired_range",
+      "kind": "theorem",
+      "statement_id": "sha256:95df0b2e9cd6a9166d9e03a64e1ed098561d0595df17c3761f454a4958ae1450",
+      "line": 236,
+      "signature": "theorem paired_range : (∀ (g : Gate) (d : ℝ), (∀ x : Spin, paired g x = -2*dot (normal g) (pointer g x : Q)) ∧ ((∃ x : Spin, paired g x = d) ↔ d^2 ≤ (76/181)^2*((widthCode g:ℝ)/16))) ∧ (∀ g : Gate, widthCode g=0 ∨ widthCode g=8 ∨ widthCode g=16) ∧ (Finset.univ.filter (fun g : Gate => widthCode g=0)).card=16 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=8)).card=32 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=16)).card=16",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame.quartic_frame_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.QuaternionQuarticFrame.quartic_frame_law",
+      "kind": "theorem",
+      "statement_id": "sha256:50b29167a9c57aeb833f61f181621fc40f98f660674696ead131223f6587abc4",
+      "line": 350,
+      "signature": "theorem quartic_frame_law (q r : Spin) : FrameLaw q r (profile r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_ambiguity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner",
+      "name": "D5.S3.Geometry.UnitQuaternions.TwoFrameIntertwiner.native_ambiguity",
+      "kind": "theorem",
+      "statement_id": "sha256:87bd36f7f204baca2305827b2d3d5ca31b78bf5a90cf4209e896322c2bf45585",
+      "line": 314,
+      "signature": "theorem native_ambiguity {n : ℕ} (left right : Fin n → Address) : (∀ x y : Equiv.Perm Axis, agree rotationFiber (wordPerm n left) (wordPerm n right) x y ↔ y=x ∨ y=mirror halfTurn x ∧ transported halfTurn (wordPerm n left)*x=x*transported halfTurn (wordPerm n right)) ∧ (returned left ∧ returned right → ∀ x : Equiv.Perm Axis, agree rotationFiber (wordPerm n left) (wordPerm n right) x (mirror halfTurn x)) ∧ ((returned left ∧ ¬returned right ∨ ¬returned left ∧ returned right) → ∀ x y : Equiv.Perm Axis, agree rotationFiber (wordPerm n left) (wordPerm n right) x y → y=x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_word_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner",
+      "name": "D5.S3.Geometry.UnitQuaternions.TwoFrameIntertwiner.native_word_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:87bd36f7f204baca2305827b2d3d5ca31b78bf5a90cf4209e896322c2bf45585",
+      "line": 277,
+      "signature": "theorem native_word_counts (n : ℕ) : (∀ (w : Fin n → Address) (v : Axis) (i : Fin 3), (runAxis n w v i)^2=(v (i-offset w))^2) ∧ (∀ w : Fin n → Address, returned w ↔ offset w=0) ∧ 3*side n 0=(8:ℤ)^n+2*(-4)^n ∧ (∀ p q : Bool, bilateralCount n p q= (if p then side n 0 else (8:ℤ)^n-side n 0)* (if q then side n 0 else (8:ℤ)^n-side n 0))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap": {
       "module": "D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap",
       "name": "D5.S3.Geometry.WrappedGyroscope.CayleySharedLegGap.equal_setting_gap",
@@ -14282,6 +14386,32 @@
       "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
       "line": 104,
       "signature": "theorem readout_energy_peak (m : Frame) : meanSquare m=(energy m+diagonalEnergy m)/16 ∧ energy m≤10*(peak m)^2 ∧ (energy m=10*(peak m)^2 ↔ twoAt m.x m.y (third m) (peak m) ∧ oneAt m.a m.b m.c (2*peak m))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SingleCalibrationShell.inverse_discontinuous",
+      "kind": "theorem",
+      "statement_id": "sha256:b018e35012d6c1a35501421f3161b5b441612348bcb8c4d908098c33342636c0",
+      "line": 150,
+      "signature": "theorem inverse_discontinuous (N : ℚ) (hN : 0<N) : (∃ f : ℝ → ℝ, Decodes N f) ∧ ∀ (f : ℝ → ℝ), Decodes N f → ∀ a b : ℚ, a^2+b^2=N → ¬ ContinuousWithinAt f (shellReadings N) (measured N a b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.mirror_sequence": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SingleCalibrationShell.mirror_sequence",
+      "kind": "theorem",
+      "statement_id": "sha256:b018e35012d6c1a35501421f3161b5b441612348bcb8c4d908098c33342636c0",
+      "line": 98,
+      "signature": "theorem mirror_sequence (N a b : ℚ) (hN : 0 < N) (hab : a^2+b^2=N) : horizontal N a b ≠ 0 ∧ ∃ A B : ℕ → ℚ, (∀ k, (A k)^2 + (B k)^2=N) ∧ Tendsto (fun k => (measured N (A k) (B k):ℝ)) atTop (𝓝 (measured N a b:ℝ)) ∧ Tendsto (fun k => (horizontal N (A k) (B k):ℝ)) atTop (𝓝 (-(horizontal N a b:ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14537,6 +14667,32 @@
       "statement_id": "sha256:8cf91b89930d91f8568f679ac7e8e0b89625cbcd7d2c617588522b445419ea4f",
       "line": 315,
       "signature": "theorem result : ¬ claim"
+    },
+    "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.defect_bound": {
+      "module": "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect",
+      "name": "D5.S3.LinearAlgebra.Matrix.PhaseDualDefect.defect_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b2965c0da914c374178f5c1da27353be6230e918f8750aec10ad6490bfe17f55",
+      "line": 272,
+      "signature": "theorem defect_bound {n : ℕ} [NeZero n] (B : Mat n) (hB : B.PosDef) (d : ℝ) (diag : ∀ i, B i i = (d:ℂ)) : ∃ z : Vec n, phase z ∧ (∀ u, phase u → energy B⁻¹ u ≤ energy B⁻¹ z) ∧ ∀ r : ℝ, Feasible B r ↔ 0 ≤ r ∧ r ≤ d - 1 / energy B⁻¹ z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.phase_duality": {
+      "module": "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect",
+      "name": "D5.S3.LinearAlgebra.Matrix.PhaseDualDefect.phase_duality",
+      "kind": "theorem",
+      "statement_id": "sha256:b2965c0da914c374178f5c1da27353be6230e918f8750aec10ad6490bfe17f55",
+      "line": 80,
+      "signature": "theorem phase_duality {n : ℕ} [NeZero n] (B : Mat n) (hB : B.PosDef) : ∃ z : Vec n, phase z ∧ (B⁻¹ *ᵥ z) ≠ 0 ∧ (∀ u, phase u → energy B⁻¹ u ≤ energy B⁻¹ z) ∧ (∀ y : Vec n, mass y ^ 2 ≤ energy B⁻¹ z * energy B y) ∧ mass (B⁻¹ *ᵥ z) ^ 2 = energy B⁻¹ z * energy B (B⁻¹ *ᵥ z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Midline/Cayley/CanonicalZetaCayleyJUnitary.zeroCayleyOperator_j_unitary": {
       "module": "D5/S3/Midline/Cayley/CanonicalZetaCayleyJUnitary",
@@ -30972,6 +31128,19 @@
       "statement_id": "sha256:c515fe1a9de51ec51e8b15b3029a96a3f519bac7532087cce0ac77a016429138",
       "line": 346,
       "signature": "theorem uniform_completion_factor_mellin_error : ∃ K : ℝ, 0 < K ∧ ∀ ε k : ℝ, 0 ≤ ε → ε ≤ 1 / 8 → 0 ≤ k → k ≤ 1 → MemLp (correction ε k) 2 mellinMeasure ∧ Real.sqrt (∫ t, ‖correction ε k t‖ ^ 2 ∂mellinMeasure) ≤ K * ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight": {
+      "module": "D5/S3/Weil/Analytic/NymanContinuousRieszRate",
+      "name": "D5.S3.Weil.Analytic.NymanContinuousRieszRate.halfline_rate_continuous_weight",
+      "kind": "theorem",
+      "statement_id": "sha256:d8102056d5853b3670560bdfb8d46ac2b1eff3453d139704995a7ee934e40795",
+      "line": 236,
+      "signature": "theorem halfline_rate_continuous_weight {damping exponent : ℝ} (he : damping ≤ 1 / 4) (hb : 0 < exponent) (hbe : exponent < damping) : ∃ K : ℝ, 0 < K ∧ ∀ weight : ℝ, 0 ≤ weight → weight ≤ 1 → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * infinite damping x) 2 positiveMeasure ∧ ∀ cutoff : ℝ, 0 < cutoff → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * weighted damping cutoff x) 2 positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖((x ^ (weight * damping) : ℝ) : ℂ) * (infinite damping x - weighted damping cutoff x)‖ ^ 2) ≤ K * cutoff ^ (-2 * exponent)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -80,57 +80,109 @@ $$
 
 ## 四点团的一致系数显式改进 {#sec-appe-chordal-four-strict-gap}
 
-设有限弦图的最大团至多有四个顶点，圆度量下的 $\mathrm{SU}(2)$ 增益的三角缺陷至多为 $E$。则存在半径至多为 $CE$ 的拟合，其中 $C=9999/5000$。[附录 E.8.1.9.4](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md) 的有限路径幂见证又说明最优系数严格大于 $3308/2849$。上面的 Lean 定理给出 $2E$。以下书面证明处理的难点在 $E=\pi/4$ 附近，此时三个候选中心几乎能围住原点。转动新顶点的势，可以让下一次用到的三角面保留定量余量。
+设有限弦图的最大团至多有四个顶点，圆度量下的 $\mathrm{SU}(2)$ 增益的三角缺陷至多为 $E$。则存在半径至多为 $CE$ 的拟合，其中 $C=1249/625$。有限路径幂见证给出下界。[附录 E.8.1.9.4](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md)
 
-**谱不等式。** 按完美消去序的逆序插入顶点。设新顶点 $a$ 有三个旧邻点，按循环顺序编号，置 $c_i=x_i g_{ia}$、$h_{ij}=x_i g_{ij}x_j^{-1}$，并记 $h_i=h_{i,i+1}=\rho_i+v_i$，其中 $v_i$ 是虚部。在下文 $E<\pi$ 的范围内，面角余弦给出 $c_i\cdot(h_ic_{i+1})\ge k=\cos E$ 及 $f=\operatorname{Re}(h_0h_1h_2)\ge k$。设中心凸包中距零最近的点为 $p=\sum_i w_i c_i$，其中 $w_i\ge0$、$\sum_i w_i=1$。置 $t=|p|$、$s=\sum_i w_i^2$。投影给出 $p\cdot c_i\ge t^2$，且在每个正权重处取等。若 $t>0$，取 $p/t$ 即可使所有新边误差的余弦至少为 $t$。
+当所有顶点势均可自由选择时，最优统一系数 $C_*$ 满足
+$$
+ \frac{32028155}{27496138}<C_*\le\frac{1249}{625}.
+$$
+精确值仍待确定。以下是上界的书面证明。
 
-约定 $h_{ii}=1$，构造四元数 Hermite 矩阵 $H_{ij}=\sqrt{w_iw_j}h_{ij}$。它的前三次幂的实迹分别为 $1,1,1-6w_0w_1w_2(1-f)$。三次幂中指标重复的增益乘积为 $1$，指标各异的乘积的实部都是 $f$。四元数酉对角化与 Newton 恒等式给出三次多项式 $z^3-z^2+2w_0w_1w_2(1-f)$。常数项为正时，由迹与乘积知恰有一个负特征值。常数项为零时，三个根为 $1,0,0$。故对从大到小的特征值 $\lambda_1,\lambda_2,-a$ 有
-$$
- a^2(1+a)\le2(1-k)/27,\qquad \lambda_1+\lambda_2=1+a,\qquad
- \lambda_1-\lambda_2=\sqrt{1-2a-3a^2}\le1-a .
-$$
-列向量 $X_i=\sqrt{w_i}$、$Y_i=\sqrt{w_i}c_i$ 都是单位向量。由两列的 Gram 矩阵，$XX^*+YY^*$ 的特征值为 $1+t,1-t,0$。它与 $H$ 的实迹配对至多为 $(1+t)\lambda_1+(1-t)\lambda_2$。事实上，两组特征基的换基矩阵各项的模方组成双随机矩阵，重排不等式即给出此界。在原坐标中展开同一实迹并代入面角余弦，得
-$$
- k+(2-k)s+2\sum_i w_iw_{i+1}\rho_i\ \le\ 1+a+(1-a)t . \tag{1}
-$$
+**谱不等式。** 按完美消去序的逆序插入顶点。设新顶点 $a$ 有三个旧邻点，按循环顺序编号，置 $c_i=x_i g_{ia}$、$h_{ij}=x_i g_{ij}x_j^{-1}$，并记 $h_i=h_{i,i+1}=\rho_i+v_i$，其中 $v_i$ 是虚部。在 $E<\pi$ 时，面角条件给出 $c_i\cdot(h_ic_{i+1})\ge k=\cos E$ 及 $f=\operatorname{Re}(h_0h_1h_2)\ge k$。设三个中心的凸包中距零最近的点为 $p=\sum_i w_i c_i$，其中 $w_i\ge0$、$\sum_i w_i=1$。置 $t=|p|$、$s=\sum_i w_i^2$。投影给出 $p\cdot c_i\ge t^2$，且在每个正权重处取等。若 $t>0$，取 $p/t$ 可使所有新边误差的余弦至少为 $t$。
 
-**给三个新面同时保留余量。** 置 $b=\pi/4$、$k_0=1/\sqrt2$、$a_0=(\sqrt2-1)/3$、$\epsilon=1/6000$、$\tau=1/1000$、$m_0=1/100$、$\eta=1/24$。在 $b$ 附近保持边误差的余弦非负，同时在每个已拟合的面上保持
+约定 $h_{ii}=1$，构造四元数 Hermite 矩阵 $H_{ij}=\sqrt{w_iw_j}h_{ij}$。它的前三次幂的实迹分别为 $1,1,1-6w_0w_1w_2(1-f)$。四元数酉对角化与 Newton 恒等式给出谱多项式 $z^3-z^2+2w_0w_1w_2(1-f)$。常数项为正时，迹为正而特征值乘积为负，故恰有一个负特征值。常数项为零时，根为 $1,0,0$。将特征值记作 $\lambda_1\ge\lambda_2\ge0\ge -a$，则
 $$
- \max_i\rho_i\ge m_0 \quad\text{或}\quad |B-6|\ge\eta,\qquad
- B=\left|\sum_i v_i\right|^2 .
- \tag{2}
+ G(a)=a^2(1+a)\le2(1-k)/27,\qquad \lambda_1+\lambda_2=1+a,\qquad
+ D(a)=\lambda_1-\lambda_2=\sqrt{1-2a-3a^2}.
 $$
-循环改换编号保持 $B$，反向只将虚部之和在置换后取负。各势同时左平移时残差同时被共轭，也保持 $B$。
+两单位列向量 $X_i=\sqrt{w_i}$、$Y_i=\sqrt{w_i}c_i$ 的 Gram 矩阵给出 $XX^*+YY^*$ 的特征值 $1+t,1-t,0$。重排不等式将它与 $H$ 的实迹配对上界定为 $(1+t)\lambda_1+(1-t)\lambda_2$。在原坐标中展开同一个实迹，再代入面角条件，得到
+$$
+ k+(2-k)s+2\sum_i w_iw_{i+1}\rho_i\ \le\ 1+a+D(a)t. \tag{1}
+$$
+置 $b=\pi/4$、$k_0=1/\sqrt2$ 与 $a_0=(2k_0-1)/3$。有 $G(a_0)=2(1-k_0)/27$、$G'(a_0)=1/3$ 和 $k_0+(2-k_0)/3=1+a_0$。由 $G$ 的切线下界，若 $k\ge k_0-\epsilon$，则 $a\le A=a_0+2\epsilon/9$。这一估计也适用于 $\epsilon<0$。
 
-设 $E\le b+\epsilon$。令 $G(a)=a^2(1+a)$，则 $G(a_0)=2(1-k_0)/27$，$G'(a_0)=1/3$。因 $k\ge k_0-\epsilon$，由凸性得 $a\le a_0+2\epsilon/9$。在 (1) 中使用 $k_0+(2-k_0)/3=1+a_0$，得到
+**临界缺陷附近的三角分隔面。** 固定一组下表的预算，使旧边误差的余弦均至少为 $m$，且每个已拟合的三角面满足
 $$
- (2-k_0)(s-1/3)+2\sum_i w_iw_{i+1}\rho_i\le t+\epsilon . \tag{3}
+ \max_i\rho_i\ge M\quad\text{或}\quad B=\left|\sum_i v_i\right|^2\le B_0. \tag{2}
 $$
-若 $t\le m_0$，则 $\sum(w_i-1/3)^2=s-1/3<1/9$，所有权重均为正。若 $t\le\tau$，则由 (3) 进一步得 $3/10\le w_i\le11/30$ 且 $\sum\rho_i\le(50/9)(\tau+\epsilon)=7/1080<m_0$。这里用到 $2-k_0>6/5$ 及 $(5/6)(\tau+\epsilon)<1/900$。
+循环改换编号不改变虚部之和，反向使该和变号。各势同时左乘同一单位四元数时，残差同时被共轭，故 $B$ 不变。
 
-记 $q=\sqrt{1-t^2}$、$d_i=(c_i-p)/q$。它们是与 $p$ 正交的单位向量，且 $\sum_i w_i d_i=0$。两两内积为负，因为权重界给出 $2w_iw_j d_i\cdot d_j=w_\ell^2-w_i^2-w_j^2<0$。它们张成一个实平面。共同右乘 $\bar d_0$ 后即得到过 $1$ 的圆平面。原点在这个三角形内部，故沿循环顺序的相邻圆心角 $\theta_i$ 介于 $\pi/2$ 与 $\pi$ 之间，总和为 $2\pi$。选取虚单位 $I$ 的定向，使 $d_i\bar d_{i+1}=\cos\theta_i-I\sin\theta_i$。这些乘积在上述右平移下不变。由
+若 $t\le M$，由 $0<A<.14$、$.8<D(A)<.817$ 和 $1-(1+3A)M/.8>0$，可知 (1) 的右端在 $0\le a\le A$ 上随 $a$ 递增。左端 $k$ 的系数为 $1-s\ge0$，故可令 $k$ 降至 $k_0-\epsilon$。代入 $a\le A$，并用 $2\sum_i w_iw_{i+1}=1-s$，得
 $$
- c_i\bar c_j-d_i\bar d_j=(d_i-d_j)(q\bar c_j-\bar d_j),\qquad |q c_j-d_j|=t,
+ (2-k_0+\epsilon-m)(s-1/3)+2\sum_i w_iw_{i+1}(\rho_i-m)
+ \le F(t)=.817t+8\epsilon/9-2m/3 . \tag{3}
 $$
-可得 $h_i\cdot(d_i\bar d_{i+1})\ge k_0-\epsilon-2t$。因 $\rho_i\cos\theta_i\le0$，$\csc$ 的凸性给出 $-\sum_i v_i\cdot I\ge(k_0-\epsilon-2t)\sum_i\csc\theta_i\ge2\sqrt3(k_0-\epsilon-2t)$。故 $B\ge12(k_0-\epsilon-2t)^2>6-\eta$，其中 $12\sqrt2<17$、$17(\epsilon+2\tau)<\eta$。
+左端两项非负，且第一项的系数大于 $1.29$。可行时必有 $F(t)\ge0$。令 $S(t)=1/3+F(t)/1.29$。由 $(w_i-1/3)^2\le 2(s-1/3)/3$ 和 $s\le S(t)$，在 $t\le M$ 时各权重小于 $W_M<1/2$，所以都为正。在 $t\le T$ 时各权重还小于 $W_T$，由 $w_iw_j=1/2-w_\ell+w_\ell^2-s/2$（$\ell$ 为第三个指标）得 $w_iw_j>P_*$。因为 $2(M-m)P_*>F(T)$，(3) 强制每个 $\rho_i<M$。
 
-为给出另一侧的界，令 $V$ 以 $v_i$ 为列。取首向量为 $(1,1,1)/\sqrt3$ 的定义域标准正交基。第一个基向量的像的模方为 $B/3$，三个像的模方之和至多为三。由 Hadamard 不等式有 $|\det V|\le F(B)=\sqrt{B/3}(9-B)/6$。在 $B=6$ 时右端为 $k_0$，在 $B\ge6$ 时其导数 $(3-B)/(4\sqrt{3B})\le-1/(4\sqrt2)$。展开 $h_0h_1h_2$ 的实部，利用 $|\operatorname{Re}(h_1h_2)|\le1$ 及 $|v_i\cdot v_j|\le1$，得 $k_0-\epsilon\le f\le|\det V|+\sum_i\rho_i$。因 $6(\epsilon+7/1080)<\eta$，有 $B<6+\eta$。这使 (2) 的两项同时失效，故满足 (2) 的旧三角面必有 $t>\tau$。
-
-若 $t\ge m_0$，取 $z=p/t$，则每个新面都有余弦至少为 $m_0$ 的新边。若 $\tau<t<m_0$，选取垂直于三个中心的单位向量 $n$。对 $|\theta|\le\pi/3$ 取 $z=(p/t)\cos\theta+n\sin\theta$。因权重均正，各新边余弦同为 $t\cos\theta\ge t/2$。旧边 $i,i+1$ 上方三角面的三个残差为 $(h_i,c_{i+1}\bar z,z\bar c_i)$。两个中心的投影相等，故三个虚部之和为 $v_i+(c_{i+1}-c_i)\bar z$。其模方可写成 $\beta_i+A_i\cos(\theta-\phi_i)$，其中 $A_i\ge0$、$\beta_i=|v_i|^2+|c_{i+1}-c_i|^2<9/2$。事实上，由新面与旧边约束得 $d(c_i,c_{i+1})\le E+\pi/2$，故 $\beta_i\le3+2k_0+2\epsilon$。
-
-记 $y=6-\beta_i>3/2$。全圆上满足 $|A_i\cos(\theta-\phi_i)-y|\le\eta$ 的部分总长至多为 $2\arccos((y-\eta)/(y+\eta))$。当 $A_i\le y+\eta$ 时由余弦下门槛即得，$A_i<y-\eta$ 时该集合为空。若 $A_i>y+\eta$，令 $0<\alpha<\beta<\pi/2$ 满足 $A_i\cos\alpha=y+\eta$、$A_i\cos\beta=y-\eta$。由 $\cos\beta\le\cos\alpha\cos(\beta-\alpha)$ 得同一上界。每段总长至多为 $2\arccos(35/37)<2\pi/9$，因为 $x=35/37>\sqrt3/2$ 且 $4x^3-3x>1/2$。三个禁集不能覆盖长度为 $2\pi/3$ 的试探区间。所余方向使所有新三角面都满足 (2)，且新边的余弦均至少为 $\tau/2$。若有两个旧邻点，取两中心的中点，余弦至少为 $\cos(3\pi/8+\epsilon/2)>m_0$。若至多有一个旧邻点，则可精确传输或任选。由空图归纳即得 $E\le b+\epsilon$ 时的半径上界 $\pi/2-\tau/2$。
-
-**从临界带到全部缺陷。** 记 $\gamma=1/5000$，即 $C=2-\gamma$。因 $2\epsilon+(4/5)\gamma<\tau/2$ 且 $b<4/5$，在 $[b-\epsilon,b+\epsilon]$ 上刚得到的上界小于 $C(b-\epsilon)$。对 $E\ge b+\epsilon$，选取垂直于全部旧中心的单位向量即可得半径 $\pi/2\le C(b+\epsilon)$，这里 $2\epsilon>\gamma$ 且 $b+\epsilon<1$。在 $E=0$ 时，冻结定理给出精确拟合。
-
-对 $0<E\le b-\epsilon$，归纳保持所有旧边余弦至少为 $m=\cos(CE)$。置 $u=\cos(2E)$ 及 $\alpha=2-\sqrt2=1/(1+k_0)=1-3a_0$。若有三个旧邻点，由 $s\ge1/3$ 知 (1) 的左端至少为 $(2+2m+2k)/3$。若 $t\le m$，其右端至多为 $1+a+(1-a)m$。下界减上界的三倍等于
+在 $t\le M$ 时，置 $q=\sqrt{1-t^2}$ 与 $d_i=(c_i-p)/q$。它们是垂直于 $p$ 的单位向量，且 $\sum_i w_i d_i=0$。由
 $$
- \alpha[2(k-k_0)(1-k)-(m-u)]+3(a_0-a)(1-m).
+ 2w_iw_j(d_i\cdot d_j)=w_\ell^2-w_i^2-w_j^2
+ \le N=W_M^2-(1-W_M)^2/2<0
 $$
-这里 $a\le a_0$，且由 $[0,a_0]$ 上 $G'(a)\le1/3$ 得 $a_0-a\ge2(k-k_0)/9$。对 $E\le3/4$，有 $k-k_0\ge23/32-71/100>1/200$。又由 $0\le x\le1/2$ 时 $\sin x\ge0.9x$ 得 $1-k\ge(2/5)E^2$。积分正弦即有 $m-u\le2\gamma E^2<2(k-k_0)(1-k)$。对 $3/4\le E\le b-\epsilon$，在 $3/4$ 处用 Taylor 界可得 $\sin E>2/3$、$1-k>1/4$。又由 $3C/4>59/40$ 及此处的余弦四次上界得 $m<1/8$。因 $\alpha<3/5$ 且 $k-k_0\ge\epsilon\sin E$，
+及 $2w_iw_j\le1/2$，得 $d_i\cdot d_j\le2N$，故 $c_i\cdot c_j\le M^2+(1-M^2)2N<0$。三个 $d_i$ 张成实平面 $P$。共同右乘 $\bar d_0$ 将 $P$ 化为 $\operatorname{span}(1,I)$，且保持各乘积 $d_i\bar d_j$。以虚单位 $I$ 定向，使相邻角 $\theta_i\in(\pi/2,\pi)$ 的和为 $2\pi$，并有 $d_i\bar d_{i+1}=\cos\theta_i-I\sin\theta_i$。这里正权重使原点严格在三角形内，所以相邻角都小于 $\pi$。在右乘后的坐标中，$P^\perp$ 是垂直于 $I$ 的虚平面。若 $t>0$，用 $u=p/t$，此处的 $p$ 也取右乘后的坐标。若 $t=0$，任选 $P^\perp$ 中的单位向量 $u$。
+
+对 $j=i+1$，有 $c_i\bar c_j=t^2+q^2d_i\bar d_j+qt(d_i-d_j)\bar u$，最后一个乘积在虚平面 $I^\perp$ 中。记 $d=|d_i-d_j|$、$y=1+\cos\theta_i>0$，并记 $v_\perp$ 为 $v_i$ 在该平面上的投影。面角余弦为 $h_i\cdot(c_i\bar c_j)$，其中实部的贡献 $\rho_i(c_i\cdot c_j)\le0$。于是
 $$
- \bigl(2(1-k)+2(1-m)/(3\alpha)\bigr)(k-k_0)>(53/54)\epsilon>(4/5)\gamma>m-u .
+ q^2\sin\theta_i(-v_i\cdot I)\ge k-qt d\,|v_\perp|.
 $$
-两段都使差为正，故 $t>m$。取 $p/t$ 即能拟合新边。若有两个旧邻点，中点代价至多为 $(C+1)E/2\le CE$。至多一个旧邻点时仍能精确拟合。每个连通分量都可作上述归纳。
+先用 $d\,|v_\perp|\le2$ 得 $-v_i\cdot I\ge K_1/\sin\theta_i$，其中 $K_1=k_0-\epsilon-2M>0$。再用 $d^2=2(2-y)$、$\sin^2\theta_i=y(2-y)$ 和 $|v_i|\le1$ 得
+$$
+ d^2|v_\perp|^2\le2(2-y-K_1^2/y)\le4(1-K_1)<J^2.
+$$
+代回即有 $-v_i\cdot I\ge(k_0-\epsilon-Jt)/\sin\theta_i$，其中分子为正。由 $\csc$ 在 $(0,\pi)$ 上的凸性，$\sum_i\csc\theta_i\ge2\sqrt3$。若 $t\le T$，则 $B\ge12(k_0-\epsilon-JT)^2>B_0$，并且每个 $\rho_i<M$，与 (2) 矛盾。这也排除了 $t=0$。
+
+若 $t\ge M$，取 $z=p/t$，每个新面都有一条余弦至少为 $M$ 的新边。若 $T<t<M$，在 $P^\perp$ 取垂直于 $u$ 的单位向量 $n$。试探方向 $z=u\cos\psi+n\sin\psi$ 在 $|\psi|\le\arccos(m/t)$ 时，使所有新边的余弦同为 $t\cos\psi\ge m$。对旧边 $ij$ 上方的子面，残差为 $(h_i,c_j\bar z,z\bar c_i)$，后两项的虚部之和为 $(c_j-c_i)\bar z$。映射 $z\mapsto(d_j-d_i)\bar z$ 把 $u,n$ 映为虚平面 $I^\perp$ 中长度为 $d$ 的两个正交向量。因此
+$$
+ B_{\rm child}=\beta+A_i\cos(\psi-\phi_i),\qquad
+ \beta=|v_i|^2+q^2d^2\le5-2y,\qquad A_i=2qd\,|v_\perp|.
+$$
+取覆盖 $t$ 的表行 $[l,r]$，置 $K=k_0-\epsilon-Jr>0$。上面的轴向分量界给出 $A_i^2\le8(2-y-K^2/y)$。用 $A_i\le1+A_i^2/4$ 和算术–几何平均值不等式，得到
+$$
+ \beta+cA_i\le5+5c-4K\sqrt{c(1+c)}<B_0.
+$$
+所以全圆上每个子面的坏集 $B_{\rm child}>B_0$ 长至多 $2\arccos c$，在 $A_i=0$ 时为空。表中的 $c>\sqrt3/2$ 及 $4c^3-3c>m/l$ 蕴含 $3\arccos c<\arccos(m/t)$。三个坏集总长小于试探区间的长度，因此同一个 $z$ 能让三个子面都满足 (2)。
+
+若有两个旧邻点，两个中心相距至多 $E+\arccos m<.8+\pi/2$。取球面中点，其每条新边的余弦至少为 $1-(.8+11/7)^2/8>M$。若至多有一个旧邻点，可精确传输或任选。每个面在最后一个顶点插入时受到检验，故归纳得到半径至多为 $\arccos m$ 的拟合。
+
+**覆盖全部缺陷。** 若旧边半径至多为 $R_0$，则 $d(c_i,c_j)\le d(c_i,h_i c_j)+d(h_i c_j,c_j)\le E+R_0$。$E=0$ 时，在精确拟合的旧团上，各候选中心由零面缺陷而重合，故可以精确延拓。设 $H=.65$。在 $0<E\le H$ 时，归纳使用目标半径 $CE$。三个候选中心两两相距至多 $(C+1)E<\pi$，由 $s\ge1/3$ 得
+$$
+ t^2\ge1-\tfrac43\sin^2((C+1)E/2).
+$$
+由于 $x\cot x$ 在 $(0,\pi)$ 上递减且 $C>1$，$\sin(CE)/\sin((C+1)E/2)$ 在该段递减。在 $H$ 处它大于 $2/\sqrt3$。整个区间 $CE<\pi/2$，故 $t>\cos(CE)>0$。
+
+在 $H\le E\le U=.784824$ 时，置 $m_E=\cos(CE)$、$A(E)=a_0+2(k_0-\cos E)/9$。证书给出 $0<A(E)<.14$、$.8<D(A(E))<.86$、$0<m_E<.3$。若 $t\le m_E$，则 (1) 右端可用 $a=A(E)$、$t=m_E$ 得到上界，因为 $1-(1+3a)t/D(a)>0$。左端由 $\rho_i\ge m_E$ 得下界 $2(1+k+m_E)/3$，这里 $2-k-m_E>0$。因此必须有
+$$
+ \Delta(E)=1+A(E)+(D(A(E))-2/3)m_E-2(1+\cos E)/3\ \ge0.
+$$
+在 $\Delta'$ 中，含 $A'$ 的项为 $A'(1+D'(A)m_E)>0$。其余项之和大于 $(2/3)(.6)-2(.86-2/3)>0$，用到 $\sin E>.6$、$C<2$ 及 $D(A)>2/3$。证书给出 $\Delta(U)<0$，故整段均有 $t>m_E$。在这两个正缺陷区间，有两个旧邻点时中点半径至多为 $(C+1)E/2\le CE$。至多一个旧邻点时仍可精确拟合。
+
+取 $V=.7851$。下表中各有限小数都是精确有理数。
+
+| 参数 | $U\le E\le V$ | $V\le E\le b+.00063$ |
+|---|---:|---:|
+| $\epsilon$ | $-.00021$ | $.00063$ |
+| $m$ | $.002405$ | $.00186$ |
+| $T$ | $.0048$ | $.0042$ |
+| $M$ | $.0132$ | $.016$ |
+| $B_0$ | $5.911$ | $5.9$ |
+| $J$ | $1.130$ | $1.142$ |
+| $W_T$ | $.367$ | $.372$ |
+| $W_M$ | $.402$ | $.414$ |
+| $P_*$ | $.1001$ | $.0985$ |
+
+| 缺陷区间 | $l$ | $r$ | $c$ |
+|---|---:|---:|---:|
+| $[U,V]$ | $.0048$ | $.0052$ | $.93983$ |
+| $[U,V]$ | $.0052$ | $.0068$ | $.93472$ |
+| $[U,V]$ | $.0068$ | $.0118$ | $.91985$ |
+| $[U,V]$ | $.0118$ | $.0132$ | $.89819$ |
+| $[V,b+.00063]$ | $.0042$ | $.0051$ | $.93209$ |
+| $[V,b+.00063]$ | $.0051$ | $.0087$ | $.92139$ |
+| $[V,b+.00063]$ | $.0087$ | $.016$ | $.89968$ |
+
+第一段由 $\cos V>k_0+.00021$ 得 $k\ge k_0-\epsilon$，第二段由余弦的 $1$-Lipschitz 性得到同一条件。两个起点分别有 $\cos(CU)<.002405$、$\cos(CV)<.00186$。在每段内，只要 $CE\le\pi/2$，余弦单调性就给出 $\arccos m\le CE$，而 $CE>\pi/2$ 时该不等式由 $m>0$ 即得。对于 $E\ge b+.00063$，每次可取垂直于至多三个候选中心的单位向量，使半径至多为 $\pi/2$。最后的接缝由 $C(.00063)>(2-C)(22/7)/4>(2-C)b$ 保证。
+
+两组分隔三角形参数的有限数值条件可用 Python 3 复算，包括泰勒上下界、缺陷区间衔接、零投影排除和七行旋转不等式。所有判定均采用精确分数，打印的十进制裕量便于阅读。[核验脚本](../replay/chordal-separator-bound.py)
 
 ::: {.theorem #thm-appe-chordal-su2-clique-five title="团大小至多为五的闭半球重构界" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ChordalSU2SharpBounds.SimpleGraph.IsChordal.exists_cliqueFive_su2_gain_potential_half_pi"}
 设 $V$ 为有限类型，$G$ 为 $V$ 上的简单弦图，$g:V\times V\to U$ 在 $G$ 上反对称。若每个在 $G$ 中成团的有限顶点集至多有 $5$ 个元素，则存在势 $p:V\to U$，在 $G$ 上以误差至多 $\pi/2$ 拟合 $g$。

@@ -616,7 +616,7 @@ $Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]=\det H/R_h(2t)<0$�
 连续函数在其 $L^2$ 中稠密，而投影坐标分离点且含常数，Stone–Weierstrass 定理使其多项式一致稠密于连续函数。
 故可用这些多项式逼近 $h$，取该 $L^2$ 范数。平稳性给出各正、负测试时刻相同的逼近误差；
 Cauchy–Schwarz 不等式使有限个反射乘积收敛，足够好的有限次逼近仍有严格负配对。
-这个论证不要求跳跃路径连续。
+这个论证不要求跳跃路径连续。固定已知完整轨道时，[统一有限证书](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-certificate)将这个仿射证明推进为预定时间、系数与几何负裕量，并给出合法体多项式、读数／时间误差和独立整记录的置信界；任意轨道混合仍保留这里的存在性范围。
 
 **可逆例外也有显式负值。** 在有理单位载体上，例外为十二条 Hurwitz 射线。
 置 $h_H(x)=1_{\{x=[1]\}}$，它在其他原生轨道上为零。

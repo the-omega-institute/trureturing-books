@@ -26,6 +26,14 @@ $$
 $$
 更一般地，置 $Y_t=Z_{ht}-Z_0$。任取有限多个可正可负的时刻 $s,t$，全谱格拉姆矩阵元 $\langle Y_s,Y_t\rangle/[A hL]$ 趋于 $(|s|+|t|-|s-t|)/2$。固定频带后，矩阵元除以 $\mu_2h^2$ 则趋于 $st$。两式都来自 $D(hs)+D(ht)-D(h(t-s))$。这些量是指定仪器的二阶矩。若要解释为物理输运，还需要给出三次测量如何共用零点的测量规律。
 
+### 同一极限 Gram 矩阵下的相干前缀投影 {#ou-coherent-prefix-many-delays}
+
+取正时延并按各自的全谱范数归一化，上式给出相邻时延的相关。另一个具有同一极限 Gram 矩阵的实验把这些方向用作相干钟的前缀态。它在附录 D.9 中自由选取值域包含在频带内的正交投影，起点和各前缀的通过率取最小，再对投影优化。[两前缀的投影与带宽](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail)
+
+若须同时保住更多前缀，两个输出维度能接纳多少制备？固定 $m\ge2$ 与正时延 $a_1<\cdots<a_m$，让所有前缀与同一个起点的保真度分别精确保持。 `ARGUED` 先令 $q\downarrow0$，再将带宽参数 $R$ 送到无穷，归一化残差的 Gram 矩阵趋于 $B_{ij}=\min(a_i,a_j)/\sqrt{a_i a_j}$。写 $d_i=\tfrac14\log(a_{i+1}/a_i)$，记 $\rho_j$ 为秩至多 $j$ 的投影在这两个极限下能取得的最优共同通过率。则 $\rho_2=(1+\sum_i\tanh d_i)^{-1}$，$\rho_m=1-(1+\sum_i\coth d_i)^{-1}$，而 $\rho_{m+1}=1$。例如时延取 $1,4,16$，从两个输出维度增至三个、四个，最优通过率依次为 $3/5,6/7,1$。
+
+原因在于起点占用了一个输出方向。其余方向的残差 Gram 矩阵 $C$ 满足 $0\preceq C\preceq B$，对角元都等于通过率 $r$。令 $c_i=\sqrt{a_i/a_{i+1}}$，则 $z^*B^{-1}z=|z_1|^2+\sum_i |z_{i+1}-c_i z_i|^2/(1-c_i^2)$。只余一个方向时，$C=rzz^*$ 且各 $|z_i|=1$，所有相位相同使这个二次型最小。若余下 $m-1$ 个方向，$C$ 有非零核。令 $H=\max_{|z_i|=1}z^*B^{-1}z$。任意正维复正定矩阵 $B$ 的[相位对偶公式](lean:D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.phase_duality)给出 $H=\max_{x\ne0}(\sum_i|x_i|)^2/(x^*Bx)$。极大相位 $z$ 使非零向量 $B^{-1}z$ 取等。若 $B$ 的对角元同为 $d$，[共同对角元的可行区间](lean:D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.defect_bound)给出全部取值。存在 $0\preceq C\preceq B$，其核非零、对角元均为 $r$，当且仅当 $0\le r\le d-1/H$。此处 $d=1$。逐位交替相位实现最大值，取 $B-C=(1-r)zz^*$ 即可取等。固定首尾时延时，在对数坐标上等距排列使这两种秩限制下的最优通过率都取最小值。[时延间隔、容量与精确矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332407507)
+
 ## 分辨夹角所需的试验次数 {#cutoff-angle-trial-count}
 
 重复采集多少次才能分辨钝角？每次采集在 $0,h,2h$ 三个时刻共用一个纵坐标，$m$ 次采集之间独立抽取。置 $c=\cos(h\Gamma)$、$X=1-c$、$Y=2c(1-c)$，用横线表示样本均值。当 $\bar X>0$ 时，样本夹角余弦为 $\bar Y/(2\bar X)$。若在 $h\downarrow0$ 时反复使用同一组有限多个纵坐标，样本余弦几乎必然趋于 $1$。它是这些 $c$ 以 $1-c$ 为权的平均，而每个抽到的非零纵坐标在足够小的正 $h$ 下都有 $1-c>0$。
