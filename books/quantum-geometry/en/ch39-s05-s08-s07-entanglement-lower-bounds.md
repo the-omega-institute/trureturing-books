@@ -907,7 +907,7 @@ $$
  \liminf\frac{E_\alpha(n)}{\log L}\ \ge\ \frac{1+1/\alpha}{12}\qquad (0<\alpha\le\infty),
 $$
 
-with $1/\infty=0$. If $n(1-\rho)=o(\log n)$, the ratio converges to the displayed coefficient for each fixed order, uniformly over all hopping words. For example, every Tribonacci start attains it when $1-\rho=(\log\log n)/n$. In particular their macroscopic von Neumann lower edge satisfies $\liminf_{\rho\uparrow1}\bigl(\liminf_{n\to\infty}\inf_s E_s(n)\bigr)/\log(1/(1-\rho))\ge1/6$. Subtracting the bounded parity term preserves both bounds. The leading coefficient in the iterated limit remains open.
+with $1/\infty=0$. If $n(1-\rho)=o(\log n)$, the ratio converges to the displayed coefficient for each fixed order, uniformly over all hopping words. For example, every Tribonacci start attains it when $1-\rho=(\log\log n)/n$. For the actual Tribonacci chains put $\eta=-\log\rho$. Whenever $\eta\log^2 n\to0$, one has $E_\alpha(n)/\log n\to(1+1/\alpha)/12$. Taking the long-chain limit first, their minimum midpoint entropy grows at least on the scale $\eta^{-1/2}$. Subtracting the bounded parity term preserves these asymptotics.
 
 **A clean block within the physical cut.** Let $H_0$ be the homogeneous path, $H$ the given path, $N=2n+1$, and $\epsilon=2(1-\rho^2)$. Row sums give $\|H-H_0\|\le\epsilon$. Write $S=\operatorname{sgn}H$, $S_0=\operatorname{sgn}H_0$. For small $\epsilon>0$ every coordinate vector satisfies
 
@@ -965,9 +965,9 @@ For $\alpha\ne1,\infty$ the last integrand is $[\log(1+e^{-\alpha v})-\alpha\log
 
 Small singular values matter particularly at low Rényi orders. For every $p>0$ the full cut satisfies
 
-$
+$$
  \sum_i s_i(Z)^p\le C_p\bigl(1+\log n+n\log(1/\rho)\bigr).
-$
+$$
 
 To see this, order the sites by parity. The off-diagonal block of $H$ is bidiagonal, and its inverse entries are products of at most $n-1$ off-diagonal hoppings divided by at most $n$ diagonal hoppings. Thus their magnitudes are at most $\rho^{-2n}$, and all absolute energies lie in $[g,2]$ for $g=\rho^{2n}/n$.
 
@@ -976,4 +976,26 @@ In the sign integral, approximate each scalar integrand $\lambda/(\lambda^2+t^2)
 After integration, each finite interval gives a rational function of $H$ with poles at $\pm i\sqrt b$ of orders at most $k$. For either pole $z$ the cross block of $R=(H-z)^{-1}$ has rank at most one by Schur inversion across the single connecting bond. If $Q$ projects onto the left half, the ranges of $QR^j(1-Q)$ for $1\le j\le k$ lie in the span of $(QRQ)^h\operatorname{ran}(QR(1-Q))$, $0\le h<k$, by multiplying out once at each step. Partial fractions therefore give cross rank at most $2k$ per interval. The tail gives a polynomial of degree at most $2k-1$ in the tridiagonal $H$ and has cross rank at most $2k$ by bandwidth. With $D=O(1+\log(1/g))$ intervals, all singular values beyond index $2kD$ are at most $(3/5)^k$. Summing in groups of $2D$ proves the bound.
 
 Under the stated growth condition the right side is $O_p(\log n)$. Choose $0<p<\min(2,2\alpha)$, so $\varphi_\alpha(z)=o(z^p)$ at zero, including the logarithm at order one. For every $\eta>0$ the truncated-ratio approximation above gives a polynomial $P(0)=0$ with $|\varphi_\alpha(z)-P(z^2)|\le\eta z^p$ on $[0,1]$. Indeed a large truncation height affects only small $z$, and the uniform approximation to the truncated ratio contributes an error times $z^2$. The resulting trace error is $O_p(\eta\log n)$, and $\operatorname{sech}^p(\pi t)$ is integrable on the limiting side. Sending $\eta$ to zero gives the stated coefficient for every hopping word in this regime, including every Tribonacci start. Here $\log L/\log n\to1$. [Cross singular values and midpoint entropy](ch39-s05-s08-s07-s02-midpoint-clt.md)
+
+**How far the Tribonacci chain stays close to the homogeneous chain.** Write $\eta=-\log\rho$. On any segment of $m$ bonds choose positive numbers $d_i$ by taking $d_1=1$ at its first site and $d_{i+1}=t_i/d_i$ for hopping $t_i$. Each $\log d_i$ is, up to sign, $\eta$ times the alternating charge of a prefix of the segment. The frozen interval bound gives $|\log d_i|\le C\eta\log^2(m+2)$ at every start. [@thm-ch39-p2e-tribonacci-uniform-log-squared]
+
+On the full chain this writes $H=D H_0 D$, $D=\operatorname{diag}(d_i)$. Suppose $\delta=C\eta\log^2(2n+2)\to0$. Then $\|D^{\pm1}-I\|=O(\delta)$ and the gap is at least $c/n$ by $H^{-1}=D^{-1}H_0^{-1}D^{-1}$. In the preceding rational approximation use $g=c/n$, giving $\sum_i s_i(Z)^p=O_p(\log n)$ for every $p>0$. The two full cross blocks now differ in trace norm by $O(1+\delta\log n)$. Indeed
+
+$$
+ (H-it)^{-1}=D^{-1}(H_0-itD^{-2})^{-1}D^{-1}.
+$$
+
+On $1/n\le t\le1$ the middle inverse has norm at most $\|D\|^2/t$ by its imaginary part. The resolvent identity bounds the difference from the clean resolvent by $O(\delta/t)$, including the two outer factors. The real cross blocks have rank at most two each. Below $1/n$ the gaps bound both resolvent norms by $O(n)$, and above one their real parts have norm at most $2/t^2$. Integrating proves the trace-norm estimate. Telescoping moments of the two contractions now costs $o(\log n)$, so the entropy approximation gives $E_\alpha(n)/\log n\to(1+1/\alpha)/12$ uniformly in the start whenever $\eta\log^2 n\to0$.
+
+Even if the chain is arbitrarily long, the same control on a segment about the midpoint gives absolute constants $c,C'>0$ such that for small $\eta$
+
+$$
+ E_\alpha(n)\ \ge\ c\min\{\log n,\eta^{-1/2}\}-C' \qquad(0<\alpha\le\infty).
+$$
+
+To see this, fix an odd separation $l\ge3$ with $l\le n/3$ and $C\eta\log^2(3l+2)\le1$. For each pair $x\le n<y$ at this separation take the segment $[x-l,y+l]$. There $e^{-1}\le d_i\le e$. After the diagonal change above the interior hoppings are one and, at $1/l\le t\le2/l$, the diagonal imaginary masses $\tau_i=t/d_i^2$ lie between $e^{-2}/l$ and $2e^2/l$. Extend $D$ by one outside the segment. Eliminating either exterior adds a nonnegative mass at its boundary, by the positive determinant recurrence for the imaginary resolvent.
+
+Eliminating $l$ buffer sites towards $x$ or $y$ sends this arbitrary incoming mass into a bounded interval independent of $l$. For a unit bond the recursion is $v\mapsto1/(\tau_i+v)$, represented by $\left(\begin{smallmatrix}0&1\\1&\tau_i\end{smallmatrix}\right)$. A product of $l$ such matrices has norm at most $(1+2e^2/l)^l$. Pairing successive factors gives matrices with diagonal entries at least one and off-diagonals at least $e^{-2}/l$. The product of the $\lfloor l/2\rfloor$ pairs therefore has every entry bounded below by an absolute constant. A remaining factor interchanges the rows or columns and adds a nonnegative multiple of one to the other, preserving this bound. The ratio of the two output coordinates stays bounded for every nonnegative input.
+
+The interval $[x,y]$ now has bounded additional masses at both ends. Its positive determinant for the imaginary resolvent is bounded above independently of $l$: the interior continuant matrices $\left(\begin{smallmatrix}\tau_i&1\\1&0\end{smallmatrix}\right)$ have product norm at most $(1+2e^2/l)^{l+1}$, and the two endpoint factors are bounded. The endpoint cofactor has magnitude one since the interior bonds are one. Restoring $d_x^{-1}d_y^{-1}$ gives $|\operatorname{Re}(H-it)^{-1}_{xy}|\ge c_0>0$ on the chosen frequency interval. Here the odd separation makes the entry real, with the same sign at every positive frequency by the cofactor formula above. Integration yields $|S_{xy}|\ge c_1/l$. Exactly $l$ such pairs cross the midpoint at separation $l$. Summing their squares over the allowed odd separations gives $\|Z\|_2^2\ge c_2\min(\log n,\eta^{-1/2})-C_2$. Finally every order has $\varphi_\alpha(z)\ge\varphi_\infty(z)\ge z^2/4$. Thus the macroscopic Tribonacci lower edge divided by $\log(1/(1-\rho))$ diverges when the length limit is taken first. Its precise growth on the larger scale remains open.
 :::
