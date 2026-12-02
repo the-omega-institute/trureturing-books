@@ -41,6 +41,66 @@ $$
 
 在 $24$ 个保持取向的坐标轴旋转中，$8$ 个对所有输入保持这一等价，$16$ 个能区分两路。对后者中的每个旋转，八分球面路线中用于接受记录的探针的两路读数之差为 $\pm\sin\phi$，对接受的正负零点记录取均方，结果仍介于 $0.50399$ 与 $0.50401$ 之间。计数与拼接条件来自精确几何，均方值采用条件时钟分布。用路径等价来复合物理操作，需要指定观测量和允许续接的操作。
 
+<a id="orthogonal-comparison-equator-acceleration-limited-clock"></a>
+
+**一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？** `MODEL` 取[极小圆弧体的有理赤道预算](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)。在平直惯性实验室中，钟在 $0,T/2,T$ 三个时刻静止，位置依次为 $0,d,0$。只允许沿同一直线运动，固有加速度的大小几乎处处至多为 $a>0$，相对论动量随实验室时间绝对连续，允许瞬时切换加速度。取 $T>0$，记 $H=T/2$、$r=d/(cH)$ 和 $A=aT/(4c)$。无推力约束时，中点瞬时掉头的最大固有时比为 $q=\sqrt{1-r^2}$。
+
+`ARGUED` 每半程重新从 $t=0$ 起算，以指向该程目的地为正方向，写 $u=\gamma v/c$，则 $v/c=u/\sqrt{1+u^2}$ 且 $|\dot u|\le a/c$。因两端静止，$|u(t)|\le b(t)=(a/c)\min(t,H-t)$。给定 $0\le h\le A$，令 $u_h(t)=\min(h,b(t))$。将前后两段加减速和中间匀速段积分，得到每半程的归一化位移与固有时比
+
+$$
+r(h)=\frac{h}{\sqrt{1+h^2}}+\frac{1/\sqrt{1+h^2}-1}{A},
+\qquad Q(h)=\frac{\operatorname{arsinh}h}{A}+\frac{1-h/A}{\sqrt{1+h^2}}.
+$$
+
+峰值 $h$ 对应速率 $ch/\sqrt{1+h^2}$。由 $r'(h)=(1-h/A)/(1+h^2)^{3/2}$，函数 $r(h)$ 从零严格增加到 $r(A)=(\sqrt{1+A^2}-1)/A$。这也是可达最远赤道位置，因为 $u_A=b$ 在每一时刻都给出最大的前向速度。这与[静止到静止的最早到达时间](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)给出相同的可达范围 $0\le r\le r(A)<1$。对可达的 $r$，用 $r(h)=r$ 选定唯一的 $h$。在每个时刻，函数 $(1+hu)/\sqrt{1+u^2}$ 对 $u\le b(t)$ 恰在 $u_h(t)$ 最大。其积分是固有时加上 $h$ 倍的位移除以 $c$；后项在指定端点间固定。因此在回程反向重放这段运动，便取到全程固有时比的上界 $Q_a(r)=Q(h)$，对应的最大固有时为 $TQ_a(r)$。
+
+取 $\nu=1/3$，有 $r=3/5$。刚够到达这个赤道位置的推力满足 $aT/c=8r/(1-r^2)=15/2$，此时 $h=A=15/8$。钟可积累的最大固有时比为 $8\log(4)/15\simeq0.73936$。理想瞬时折返对应的有理数是 $4/5$。两个数的差可以在保持实验室总预算和中点不变时，由同一协议下的随行钟检验。
+
+<a id="orthogonal-comparison-equator-bounded-clock-range"></a>
+
+**在同样的加速度与赤道预算内，旅钟能读出哪些固有时？** `MODEL` 沿用[三个静止事件](#orthogonal-comparison-equator-acceleration-limited-clock)，要求每个半程沿直线朝其目的地单调运动，容许驻留。记 $H=T/2$、$A=aH/(2c)>0$、$r=d/(cH)$、$B(s)=s/\sqrt{1+s^2}$。以极限固有加速度从静止升到动量参数 $s$ 再减回零，两段占半程时间的比例为 $s/A$，产生归一化位移 $D(s)=(\sqrt{1+s^2}-1)/A$，使固有时相对于实验室时间损失比例 $F(s)=(s-\operatorname{arsinh}s)/A$。
+
+`ARGUED` 对 $0<r\le D(A)$ 令 $h=\sqrt{(1+Ar)^2-1}$，令 $p$ 为上一段达到最大固有时时的巡航参数，即 $D(p)+(1-p/A)B(p)=r$。整个往返的固有时比恰能取到闭区间
+$$
+1-F(h)\ \le\ \frac{\tau}{T}\ \le\ Q(p)
+=\frac{\operatorname{arsinh}p}{A}+\frac{1-p/A}{\sqrt{1+p^2}} .
+$$
+为证下界，考察一个半程，其峰值动量记为 $k$。对 $[0,k]$ 上任意连续非负函数 $f$，把积分在首次到达峰值时分开，两段均有 $\int f(u)|\dot u|\,dt\ge\int_0^k f(s)\,ds$。由 $|\dot u|\le 2A/H$，半程的时间平均满足 $\langle f(u)\rangle\ge A^{-1}\int_0^k f(s)\,ds$。取 $f=B$ 得 $D(k)\le r$，故 $k\le h$。令 $g(s)=s/(\sqrt{1+s^2}+1)$，则 $gB=1-1/\sqrt{1+s^2}$ 是瞬时钟损失。再取 $f(s)=[g(k)-g(s)]B(s)$，可得钟损失均值至多为 $F(k)+(r-D(k))g(k)$。此上界对 $k$ 的导数为 $(r-D(k))g'(k)\ge0$，因而损失最多为 $F(h)$。
+
+取任意 $p\le k\le h$，按极限加速度升降到峰值 $k$，并以该峰值巡航半程时间的 $C=(r-D(k))/B(k)$，将剩余时间用于驻留。因为 $D(k)\le r$ 且 $D(k)+(1-k/A)B(k)$ 随 $k$ 增加，故 $0\le C\le1-k/A$。所得钟读数连续地从 $Q(p)$ 变到 $1-F(h)$，在返程重复即可取遍整个区间。$r=0$ 时全程静止。$r=D(A)$ 时上下界重合，必以饱和加速、减速走完每个半程。
+
+`CERT` 取 $A=13/9,\ r=6/13$。最大、最小固有时两种半程的峰值速率分别为 $3c/5$ 和 $4c/5$，对应 $p=3/4,\ h=4/3$。两种钟比依次为 $(5+9\log2)/13$ 与 $(1+9\log3)/13$。两只旅钟一次同行，一只去程取最大、返程取最小，另一只交换顺序。把最小方案的驻留放在半程出发前；两钟均在规定时刻抵达赤道并静止。回到原点时两只钟同读 $T(6+9\log6)/26$，在赤道会合时却相差 $T[4-9\log(3/2)]/26\simeq0.013493T$。
+
+<a id="orthogonal-comparison-right-rail-equal-clock-threshold"></a>
+
+**同一时刻抵达，直达钟与直角折线钟要等多久才可能同读？** `MODEL` 在平直时空的惯性实验室内，直达导轨长 $\sqrt2\,\ell$，另一条导轨由两条互相垂直、各长 $\ell>0$ 的直线段组成。两钟在同一事件静止出发，在实验室时刻 $T$ 于同一终点静止会合。两者的固有加速度大小至多为 $a$，每段只朝目的地前进，允许驻留。折线钟必须在拐点静止，到达拐点的时刻可以自由选取。[单段可达钟区间](#orthogonal-comparison-equator-bounded-clock-range)
+
+`ARGUED` 对长度为 $\ell$、历时为 $H$ 的一段，设 $x=a\ell/(2c^2)$、$S=aH/c$，用 $2c/a$ 作时间单位来量度钟损失 $H-\tau$。单段的最大损失为 $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$。为得到最小损失，令 $z$ 为巡航峰值快度一半的双曲正切。把单段的加速、巡航、减速解写成此参数，可得
+$$
+S_x(z)=\frac{x}{z}+(x+2)z,\qquad J_x(z)=(x+2)z-2\operatorname{artanh}z,\qquad
+0<z\le z_0=\sqrt{\frac{x}{x+2}} .
+$$
+这里 $J_x$ 是最小损失。随着可用历时 $S$ 增加，$z$ 递减，$dJ_x/dS=-z^2/(1-z^2)$ 严格递增。因此损失对历时严格凸。由两腿等长，在总时 $T$ 固定时，各分得 $T/2$ 唯一地使折线钟的固有时最大。
+
+记 $S=aT/(2c)$ 且取 $S=S_x(z)$。当 $S\ge S_{\min}=2\sqrt{x(x+2)}$ 时两路均可走通；直达一段的最小可行历时满足 $2\sqrt{\sqrt2 x(\sqrt2 x+2)}<2S_{\min}$。折线钟的损失区间为 $[2J_x(z),2F(x)]$，等分时间已能取遍。直达钟的最大损失为 $F(\sqrt2 x)<2F(x)$，因为 $F'(x)=\sqrt{x/(2+x)}$ 给出 $F(kx)<k^{3/2}F(x)$，$k>1$。在直达路上加入驻留，就能在每个可行历时实现其最大损失。一旦折线损失的下端降至该值或更低，折线钟也能取到该值。故两钟能取到同一读数，当且仅当 $2J_x(z)\le F(\sqrt2 x)$。临界点 $z_*$ 唯一，因为 $J_x$ 从零严格增至 $F(x)$。在 $S_{\min}\le S<S_x(z_*)$ 期间，两钟虽能会合，折线钟的最大读数仍小于直达钟的最小读数。
+
+`CERT` 在 $x=1/4$ 时，$S_{\min}=1.5$，而 $1.64220<S_x(z_*)<1.64221$。校核可在 $0.21638873<z_*<0.21638875$ 代入临界方程。
+
+`ARGUED` 缩短导轨也留下相对时间差。令 $x\downarrow0$，以 $z=yz_0$ 展开，$2J_x(yz_0)/F(x)$ 在 $0\le y\le1$ 上一致趋于 $3y-y^3$，而 $F(\sqrt2 x)/F(x)\to2^{3/4}$。设 $y_*\in(0,1)$ 是 $3y_*-y_*^3=2^{3/4}$ 的唯一解。最早可能同读的时刻 $T_*$ 与折线最早抵达时刻 $T_{\min}$ 之比趋于 $(y_*+1/y_*)/2\simeq1.09171347$。这个比例针对有有限固有加速度上限、拐点必须停下的两条平直导轨。
+
+<a id="orthogonal-comparison-right-rail-midtime-clock-rate"></a>
+
+**在直达钟和折线钟首次能同读时，另读一次中途的钟能分清路线吗？** `MODEL` 在[首次同读的实验](#orthogonal-comparison-right-rail-equal-clock-threshold)取 $x=a\ell/(2c^2)=1/4$，安排两钟在 $T_*$ 重逢时确实同读。折线两腿取唯一的最大固有时方案并等分时长。直达钟则取最小固有时方案。其动量参数 $u=\gamma |v|/c$ 从零以最大斜率增至 $h=\sqrt{\sqrt2 x(\sqrt2 x+2)}$，再以最大斜率降至零，只能在两端分配驻留。这也由下界的等号条件得到：达到 $F(\sqrt2 x)$ 必须达到峰值 $h$，两段饱和穿越已用尽全部位移。如果直达钟把驻留平分在两端，两钟在 $T_*/2$ 的累计读数也都恰为终点读数的一半。
+
+`ARGUED` 用同步的实验室时标指定区间 $[T_*/2-\Delta t,T_*/2+\Delta t]$，每只钟记录此区间内的固有时增量，再除以 $2\Delta t$ 得到平均钟率。这样可以比较位于不同空间位置的两钟。写 $S=aT_*/(2c)$、$s=a(t-T_*/2)/c$、$w=a\Delta t/c$ 及 $m=2h-S$。折线钟在拐点静止，若 $w$ 小于该腿峰值动量，则窗口内 $u=|s|$。直达钟的峰值可移至 $s=b$，其中 $|b|\le S-h$，动量形状为 $u=(h-|s-b|)_+$。若 $0<w<\min(m,S-h)$，所有允许的直达方案都在该窗口内运动。其钟率 $1/\sqrt{1+u^2}$ 随 $|s-b|$ 增加，所以在中心对称的窗口上，最大平均值出现在 $|b|=S-h$。这给出可达到的两个界，
+$$
+B=\frac{\operatorname{arsinh}w}{w},\qquad D_{\max}
+=\frac{\operatorname{arsinh}(m+w)-\operatorname{arsinh}(m-w)}{2w},
+$$
+其中 $B$ 是折线的平均钟率，$D_{\max}$ 是直达路线的最大平均钟率。
+
+`CERT` 此例 $m\simeq0.18219494$、$S-h\simeq0.73000393$，折线的峰值动量大于 $0.45$。取 $w=1/10$ 得 $B\simeq0.99834079$，$D_{\max}\simeq0.98237534$。在这两种候选中，平均钟率读数的绝对误差严格小于 $(B-D_{\max})/2\simeq0.00798273$ 即能保证判别，等于此界时中间读数与两者均相容。如果只给两端固有时时戳的误差界 $\varepsilon$，而实验室定时准确，则平均钟率误差至多为 $\varepsilon/\Delta t$。此精度针对规定初态与严格终点同读的临界实验。
+
 ## 有理四分之一转与钟时比较 {#orthogonal-rational-quarter-turn-parity}
 
 `ARGUED` 若把每拍的轴扩展到固定定向正交坐标中的任意有理单位向量，单个有向探针仍会漏掉一拍。例如绕 $e_3$ 将 $e_1$ 送到 $e_2$，再绕 $e_2$ 转一拍，探针仍指向 $e_2$。若从同一个起始标架读出两个不平行的有向探针，旋转还须把它们的叉积送到末态叉积。这三个向量张成整个空间。将起、终正交标架的列向量都写在题定坐标中，分别记为 $F_0,F$，两个探针便唯一确定主动旋转 $R=FF_0^{\mathsf T}$。写 $Q_u=(1,u)$ 表示一拍。在 AXIOM-Ω 模型所用的有理四元数射线上，同一共轭作用的代表元只相差非零有理倍数。清分母即可由整四元数的模方乘法得到平方范数 $N$ 的乘法性。每拍 $N(Q_u)=2$，所以 $\ell$ 拍的射线平方类为 $[2^\ell]$。这里 $[s]$ 表示把正有理数 $s$ 模去有理平方所得的类。 [《OMEGA MATH》§3.2 的有理射线模型](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/zh/ch03-canonical-ternion-manifold.md#sec-ch03-canonical-ternions) · [§5.3 的有理共轭作用](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/zh/ch05-rational-cayley-rotations.md#def-ch05-rational-adjoint) · [整四元数模方乘法](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)
@@ -460,6 +520,90 @@ $$
 短弧还可以用来问仪器本身需要多少维。秩五的 Ω 比量在球面角距 $\alpha$ 处读作 $(1+\cos\alpha)/2$。现在要求同一小角距读作零。在有符号单位四元数上，保留连续性、双侧不变性、非负的正半定比较以及满刻度分点性，记容许这个零点的最小特征秩为 $R(\alpha)$。`ARGUED` 当 $\alpha\downarrow0$ 时，$\alpha^2R(\alpha)\to z^2+\pi^2\simeq30.06033$，其中 $z$ 是 $\tan z=z$ 的第一个正根。这个渐近系数来自两个维数随角距缩小而增大的不可约表示。为了在目标角处有零值和水平切线，一块的维数乘 $\alpha$ 必须超过 $z$。在证明最小秩下界时，只需考虑 $\alpha^2\operatorname{rank}<5.5^2$ 的候选。其余候选已超过目标系数 $z^2+\pi^2$。在这个秩范围内，结合中心符号分点性和反射角处的非负性，另一奇偶类也须有一块的维数乘 $\alpha$ 至少达到 $\pi$。渐近最优的序列最终都在此范围内。将这两块的特征标组合平移到最小值为零并归一化，便得到非负核。平移补入一维平凡表示，故两块维数为 $e,o$ 时构造秩为 $1+e^2+o^2$，常数项在乘以 $\alpha^2$ 后趋于零。在达到最优量级和系数的读头中，$1$ 与 $-1$ 的比较值也趋向满刻度。若实验要求两者始终有固定的读数差，便须付出额外的维数。[短弧锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266622822) · [中心符号的读数差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266656140)
 
 仪器通常只要求目标读数落进误差带。设短弧读数至多为 $\varepsilon>0$，而 $1$ 与 $-1$ 的读数差至少为 $2\varepsilon$。让 $\alpha$ 与 $\varepsilon$ 一起趋零，最小秩乘以 $\alpha^2$ 的极限降为 $z^2+v^2\simeq23.78363$，其中 $v\in(0,\pi)$ 满足 $\sin(v)/v=1/2$。这个额外的维数可以在另一处直接测到。将两种旋子符号在角距 $\alpha u$ 处的读数之差除以中心读数差，渐近最优的仪器都给出 $\sin(vu)/(vu)$ 的极限曲线。它的第一个零点意味着两种符号在约 $1.6574\,\alpha$ 的角距上再次给出相同读数。若用最低正零点驱动时钟，并把这个交点的时刻当作一个时间单位，谱的选择也会改变交点。以 $(1/4+\gamma^2)^{-1}$ 的归一化权重平均完整正纵坐标谱时，全谱读数的首次交点时刻相对该单位趋于 $0.8793$ 与 $0.8799$ 之间的一个值；在此时刻，最低零点单独仍能读出中心差值的约 $13.4\%$。 [有限精度的秩代价](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267360791) · [两种符号的首次交点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267382854) · [RH 时钟的单零点与全谱交点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267497100)
+
+<a id="orthogonal-comparison-minimal-arc-four-marker-loop-phase"></a>
+
+**四次相邻方向的条纹测量，能给闭环相位设下界吗？** `MODEL` 在[三方向标记实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-minimal-arc-clock-compatibility-overlap)中补入第四个方向。按 $e_1,e_2,-e_1,-e_2$ 排序，给每个方向一个归一化纯标记态 $\psi_j$。两对相反方向各自正交。沿环四个相邻重叠 $g_j=\langle\psi_j,\psi_{j+1}\rangle$ 的模均为 $v>0$，下标模四。四点 Bargmann 积的相位 $\Phi=\arg\prod_jg_j$ 取主值，改变各态的相位约定不会改变这个乘积。
+
+`ARGUED` 可给四个标记重新选取相位，使每个相邻重叠都为 $v e^{i\Phi/4}$。此时 Gram 矩阵为循环矩阵，傅里叶基给出的四个本征值是 $1\pm2v\cos(\Phi/4)$ 和 $1\pm2v\sin(\Phi/4)$。正半定足以实现对应的四个向量，故可行域准确等于
+
+$$
+ v\le\frac{1}{2\cos(|\Phi|/4)},\qquad |\Phi|\le\pi .
+$$
+
+因此测得共同可见度 $v>1/2$ 时，可以仅由四组条纹的对比度推出 $|\Phi|\ge4\arccos(1/(2v))$。零闭环相位允许的最大 $v$ 是 $1/2$，在等号处 Gram 矩阵秩为三。若测得 $v=1/\sqrt2$，相位必须为 $\pi$ 模 $2\pi$。二维标记 $\psi_j=(|0\rangle+i^j|1\rangle)/\sqrt2$ 即可实现，相邻重叠乘积为 $-1/4$。这里的闭环量由四个标记的相干读数组成，使用它需要标定两对相反方向确实正交。
+
+<a id="orthogonal-comparison-minimal-arc-rh-spectral-marker-loop"></a>
+
+**给四个方向接上同一套零点频谱，改动观测延迟能否翻转闭环相位？** `MODEL` 取[四方向实验](#orthogonal-comparison-minimal-arc-four-marker-loop-phase)的二维标记 $\psi_j=(|0\rangle+i^j|1\rangle)/\sqrt2$，另备一个谱寄存器。在本书采用的[经典 RH 冻结声明](https://github.com/the-omega-institute/trureturing/blob/3d1bd3def6806395390d4c4b684ffc6942076ee3/D5/S3/Zeros/GRH.lean)下，取前 $H\ge1$ 对共轭零点或全谱，正纵标 $\gamma_j$ 的成对权重为 $w_j=2/(1+\gamma_j^2)$，正负号各半，归一化为概率律 $\mu_H$。在 $L^2(\mu_H)$ 中令 $\chi_t(\Gamma)=e^{i\Gamma t}$。实偶函数 $M_H(t)=\mathbb E_{\mu_H}\cos(\Gamma t)$ 给出 $\langle\chi_a,\chi_b\rangle=M_H(b-a)$。每个方向制备 $\psi_j\otimes\chi_{t_j}$，整次比较使用同一谱截断。$t_j$ 是谱寄存器的控制延迟。
+
+`ARGUED` 取 $s=3/20$。按 $(0,s,0,s)$ 设置四个延迟，四点 Bargmann 积为 $-M_H(s)^4/4$。改用 $(0,s,2s,3s)$ 得 $-M_H(s)^3M_H(3s)/4$，因为回到第一个标记的延迟差为 $-3s$。两对相反方向始终正交。`CERT` 对每个非空前缀及全谱，$M_H(s)<-0.19$、$M_H(3s)>0.12$。故前一乘积为负，绝对值大于 $0.0003258$；后一乘积为正，绝对值大于 $0.0002057$。闭环相位分别为 $\pi$ 和 $0$ 模 $2\pi$。
+
+复算时将表中前 $10142$ 个正纵标各扩大 $3\cdot10^{-9}$，用向外舍入计算 $Z_n=\sum_{j\le n}w_j$ 及两组 $\sum_{j\le n}w_j\cos(t\gamma_j)$。逐个前缀相除给出 $M_n(s)<-0.20960$、$M_n(3s)>0.14030$。对更长前缀与全谱，采用[谱总质量上界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four) $Z_\infty<0.04614$。给两个分子各加区间 $[-R,R]$，其中 $R=0.04614-\inf Z_{10142}<0.000271$，再除以 $[\inf Z_{10142},0.04614]$，仍得上述符号界。两种延迟设置采用同一组几何方向；闭环乘积的差异来自标记态的谱相关。[Odlyzko 零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="orthogonal-comparison-minimal-arc-rh-spectral-loop-errors"></a>
+
+**若四个延迟各有误差，零点谱中还混入少量不对称频率，两种闭环仍能区分吗？** `MODEL` 在[零点谱四标记实验](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop)中，四个控制延迟各自偏离规定值至多 $0.0005$，所以每个延迟差的误差至多 $0.001$。谱律为 $(1-\eta)\mu_H+\eta\nu$，其中 $0\le\eta\le0.01$，$\nu$ 是实频率上的任意概率律。同一次闭环使用同一谱律。取 $s=3/20$，保留理想的二维方向标记。
+
+`CERT` 在 $[s-0.001,s+0.001]$ 上，所有非空截断及全谱都有 $M_H<-0.11$。在 $[3s-0.001,3s+0.001]$ 上，均有 $M_H>0.045$。用上一实验的零点表与总质量上界，把每个余弦的延迟参数换成相应闭区间再累加。前 $10142$ 个截断分别给出上界 $-0.12294$ 和下界 $0.05530$；把未计质量加入后，对更长截断及全谱仍得到上界 $-0.11636$ 和下界 $0.04911$。
+
+`ARGUED` 受污染的特征函数落在以 $(1-\eta)M_H$ 为中心、半径 $\eta$ 的复圆盘中。短延迟的模至少为 $l_1=0.0989$，离负实轴的角偏差至多 $\alpha=\arcsin(0.01/(0.99\cdot0.11))$。长延迟的模至少为 $l_3=0.03455$，离正实轴的偏差至多 $\beta=\arcsin(0.01/(0.99\cdot0.045))$。负延迟给出复共轭，仍服从对应的角界。记两种延迟设置实际测得的四点积为 $G_{\rm alt},G_{\rm stair}$。四个短因子与三个短因子加一个长因子分别给出
+
+$$
+ \Re G_{\rm alt}\le-\tfrac14 l_1^4\cos(4\alpha)<-2\cdot10^{-5},
+ \qquad
+ \Re G_{\rm stair}\ge\tfrac14 l_1^3l_3\cos(3\alpha+\beta)>7\cdot10^{-6}.
+$$
+
+因此对四点积实部作符号测量，若其绝对估计误差至多为 $7\cdot10^{-6}$，在上述延迟和污染范围内仍能区分两种设置。相位本身在这些误差下可以连续偏转。
+
+<a id="orthogonal-comparison-minimal-arc-sharp-spectral-staircase"></a>
+
+**四方向都已标定时，任意调节共同频谱，能把闭环实部翻到多大？** `MODEL` 沿用[四方向零点谱实验](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop)的标记与合束规则。允许谱寄存器使用任意实频率概率律。固定 $s>0$，写 $m_j=\mathbb E e^{ijs\Gamma}$、$A=|m_1|$。交替延迟给出 $G_{\rm alt}=-A^4/4$，阶梯延迟给出 $G_{\rm stair}=-m_1^3\overline{m_3}/4$。所有频率同加一个常数时，各个闭环的延迟差之和为零，两个乘积都保持原值。单频钟总给出 $-1/4$。
+
+`ARGUED` 若 $A>0$，取 $\delta=\arg m_1$、$X=\cos(s\Gamma-\delta)$。则 $\mathbb E X=A$，三倍角公式给出 $C=\Re(e^{-3i\delta}m_3)=\mathbb E(4X^3-3X)$，从而 $\Re G_{\rm stair}=-A^3C/4$。在给定 $A$ 时，$C$ 的全部可行值组成区间 $[\ell(A),1]$，其中
+
+$$
+ \ell(A)=
+ \begin{cases}
+ -1,&0\le A\le1/2,\\
+ 4A^3-3A,&1/2\le A\le1 .
+ \end{cases}
+$$
+
+多项式 $T_3(x)=4x^3-3x$ 在 $[-1,1]$ 上的下凸包，从 $-1$ 至 $1/2$ 恒为 $-1$，之后与 $T_3$ 一致。均值不超过 $1/2$ 时，混合 $X=-1,1/2$ 取到下界；均值更大时取 $X=A$。混合 $X=-1/2,1$ 对每个 $A\in[0,1]$ 都取到上界。每个所选的 $X$ 令相位等概率取 $\pm\arccos X$，就能制备上述矩，混合上下界的制备给出整个区间。$A=0$ 时两个闭环乘积均为零。
+
+正的阶梯实部能出现，当且仅当 $0<A<\sqrt3/2$。因此，交替延迟若已经给出 $|G_{\rm alt}|\ge9/64$，此标定下换用阶梯延迟也无从得到正实部。在所有谱律上，最大的正实部为 $1/16$。这是因为在 $1/2\le A\le\sqrt3/2$ 上需最大化 $(3A^4-4A^6)/4$，极值在 $A=1/\sqrt2$；其余区间给出的值更小。令频率等概率取 $\pm\pi/(4s)$ 即达此值。
+
+<a id="orthogonal-comparison-minimal-arc-closed-lag-moment-disk"></a>
+
+**再测一个三角闭环，能否判断几个延迟读数是否来自同一套频谱？** `MODEL` 对间距 $s>0$ 记 $m_j=\mathbb E e^{ijs\Gamma}$。交替延迟测得 $A=|m_1|$。在单独的谱寄存器上用时刻 $0,s,2s$ 做三角闭环，测得复数 $T=m_1^2\overline{m_2}$。用已标定的四方向阶梯闭环测得 $Q=-4G_{\rm stair}=m_1^3\overline{m_3}$。这三项观测都消去了共同的频率平移。[四方向标记与谱寄存器](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop)
+
+`ARGUED` 若 $0<A<1$，置 $b=\overline T/A^2$、$d=\overline Q/A^3$。这等于把第一矩转到正实轴后读取第二、第三矩。定义
+
+$$
+ u=\frac{b-A^2}{1-A^2},\qquad
+ c=A^3+(1-A^2)(2Au-Au^2),\qquad
+ R=(1-A^2)(1-|u|^2).
+$$
+
+三项观测能来自一个共同的频率概率律，当且仅当 $|u|\le1$ 且 $|d-c|\le R$。要看这个圆盘从哪里来，取四个延迟态 $v_0,\dots,v_3$，其 Gram 矩阵的前三条上对角线依次为 $A,b,d$。向 $\operatorname{span}(v_1,v_2)$ 正交投影 $v_0,v_3$，投影后两者的内积是 $c$，两个残差的模方都是 $R$，残差内积为 $d-c$。这给出上述条件；反过来，在圆盘内总能选取这两个残差。所得矩阵确实可由一个频谱实现，因为把 $v_0,v_1,v_2$ 分别送到 $v_1,v_2,v_3$ 保持全部内积。将这个等距映射在四向量的张成空间中延拓成酉算子，对其作谱分解，用 $v_0$ 在各本征空间的模方作为权重即可，最多只需四个频率。[有限钟记录的 Toeplitz 维数判据](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-finite-clock-resolution)
+
+例如，当 $A=1/2$ 且 $b=-1/2$ 时，圆盘缩成 $d=-1$ 一点。等概率的相位 $\pm\pi/3$ 可实现它。若 $b=1/4$，则圆心为 $1/8$、半径为 $3/4$，单独可能的 $d=1$ 与这个三角读数不相容。边界 $A=1$ 要求 $T=Q=1$；$A=0$ 要求 $T=Q=0$。此检验判定频谱的存在性，频率在采样间距下仍有 $2\pi/s$ 的混叠。
+
+<a id="orthogonal-comparison-minimal-arc-rh-clock-rank-resolution"></a>
+
+**一个采样间距能同时显出闭环翻号和四个线性独立的钟态吗？** `MODEL` 在[零点谱标记](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop)的纯谱寄存器上读取间距为 $s$ 的四个延迟态。使用同一个相位参考标定其复内积，置 $m_j=M_H(js)$。该谱律正负对称，所以三个真实矩均为实数。对照[有限维时钟判据](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-finite-clock-resolution)，四阶 Gram 矩阵对角为一、上对角线依次为 $m_1,m_2,m_3$。按指标反转的偶、奇子空间，它分解为两个矩阵
+
+$$
+ \begin{pmatrix}1\pm m_3&m_1\pm m_2\\m_1\pm m_2&1\pm m_1\end{pmatrix}.
+$$
+
+`CERT` 取 $s=1/8$。对任一至少含两对零点的截断和全谱，最小本征值均大于 $0.01719278$，其中最小者恰为前三对零点的截断。给前七个正纵标各加 $3\cdot10^{-9}$ 的区间余量，代入这两个小矩阵求特征值。对 $H=2,3,4,5,6$ 依次得到近似值 $0.020968,0.017193,0.021958,0.022431,0.027106$，每个显示值误差小于 $10^{-6}$。对 $H=3$ 更窄的区间为 $(0.01719278,0.01719280)$。对其余 $H\ge7$，未归一化 Gram 矩阵是每一对零点的正半定贡献之和。前七对已经给出统一下界 $\lambda_{\min}(G_7)Z_7/0.04614>0.03253$，其中 $Z_H=\sum_{j\le H}2/(1+\gamma_j^2)$。若只保留第一对，四个延迟态的秩为二。
+
+对每个非空截断和全谱，仍有 $M_H(s)<-0.18$、$M_H(3s)>0.07$。采用前述零点表的 $10142$ 个逐前缀区间和，得到 $M_n(s)<-0.19479$、$M_n(3s)>0.08538$。用未计总质量界 $0.04614-\inf Z_{10142}$ 扩充分子后，更长截断的两个界为 $-0.18857$ 与 $0.07902$，全谱也适用。这保留了交替与阶梯延迟的闭环符号差异。在同样能翻号的 $s=3/20$ 上，$H=2$ 的最小本征值却在 $(3.768,3.774)\cdot10^{-6}$ 内。把观察间距改到 $1/8$，所有 $H\ge2$ 的最坏间隔至少增大 $4500$ 倍。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+若三个复内积的绝对误差各至多 $0.0028$，保持单位对角与厄米对称，误差矩阵的最大绝对行和至多为 $0.0084$。在 $s=1/8$ 处，以重建矩阵最小本征值 $0.0085$ 为门槛，可把同样满足时移平稳、维数至多为三的标记制备与上述 $H\ge2$ 的制备区分开。若对照制备的平稳性未知，应独立测量四态的全部六对内积；只要每对误差仍在上述范围，绝对行和界就同样适用。
 
 ## 从端点观测辨识门作用 {#orthogonal-gate-identification}
 
