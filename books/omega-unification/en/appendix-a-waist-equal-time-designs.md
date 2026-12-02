@@ -206,7 +206,7 @@ For a complex angle $t+iy$ with $|y|\le s$, the cosine changes by at most $e^s-1
 $$
 M_s=2L\sqrt{\lambda[A_*+G_*(e^s-1)]^2+|C|},
 $$
-where $L$ is the common route length. Cauchy's integral formula on the period strip bounds the Fourier coefficient of order $j$ by $M_s e^{-s|j|}$.
+where $L$ is the common route length. Shifting the contour across the periodic strip by Cauchy's theorem bounds the Fourier coefficient of order $j$ by $M_s e^{-s|j|}$.
 
 Use $N\ge5$ angles with $m\vartheta=2\pi j/N$, and compute the discrete coefficient of order $2$. The terms of orders $2+\ell N$, $\ell\ne0$, contribute a difference from the continuous coefficient of at most $2M_s e^{-s(N-2)}/(1-e^{-sN})$. Each reading error of magnitude at most $\eta$ contributes at most $\eta$ to the normalized discrete average in total. If the resulting coefficient has magnitude at most $\delta$, the continuous coefficient has magnitude at most
 $$
