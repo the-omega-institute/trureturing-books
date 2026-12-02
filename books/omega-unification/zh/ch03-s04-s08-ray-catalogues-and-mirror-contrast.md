@@ -791,6 +791,18 @@ $$
 
 对第一式取 $L=\sqrt n$。[正纵标计数公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $N(T)\sim T\log T/(2\pi)$。在任意紧区间 $0<\varepsilon\le y\le R$，测度 $(L/\log L)\Pr(|\gamma|/L\in dy)$ 弱收敛到 $dy/(\pi Z y^2)$。令 $y=|\gamma|/L$，则 $1-\lambda(3sy/L)^n$ 局部一致趋于 $1-e^{-3s^2y^2}$。由 $|\lambda|\le1$ 及幂差分解，该核全局受 $\min(2,3s^2y^2)$ 控制。用同一计数公式分部求和，缩放后的两端积分分别为 $O_s(\varepsilon)$ 和 $O((1+\log R)/R)$。因而可取极限，使用 $\int_0^\infty(1-e^{-3s^2y^2})\,dy/y^2=|s|\sqrt{3\pi}$ 得首式。对第二式，将同一计数代入中心余弦核，得 $1-\mathbb E\cos(u\gamma)\sim |u|\log(1/|u|)/(2Z)$，其中 $\int_0^\infty(1-\cos y)\,dy/y^2=\pi/2$。代入 $u=3s/n$ 后取 $n$ 次幂即得。全程使用同一测量，极限的分化来自纵标跨时段的关联。
 
+<a id="mirror-quarter-zero-clock-memory-scale"></a>
+
+**记录次数增加时，同一个零点钟要保留多少段，才能在终点看出记忆？** `MODEL` 保持[逐段读取分支](#mirror-quarter-zero-clock-frequent-observation)的装置、完整配对谱和非零总时长 $s$。每 $k$ 段共用同一次纵标抽样，各块独立重抽，取 $k\mid n$。令 $\theta_{n,k}=\mathbb E[\lambda(3s\gamma/n)^k]$。全部 $n/k$ 个块的转移矩阵在零和子空间上相乘，返回概率为 $(1+2\theta_{n,k}^{\,n/k})/3$。
+
+`ARGUED` 记 $C_s=|s|\sqrt{3/\pi}/Z$。当 $k/(\log n)^2$ 分别趋于零、有限正数 $v$ 和无穷时，返回率分别趋于
+$$
+\frac13,\qquad \frac{1+2e^{-C_s/\sqrt v}}3,\qquad 1 .
+$$
+因此固定总时长和同一观测频率后，只改变跨段复用同一纵标的次数便能产生三种极限。
+
+对于 $k\to\infty$，取 $L=n/\sqrt k$。把纵标写为 $Ly$ 时，单块核为 $1-\lambda(3sy/\sqrt k)^k$。它局部一致趋于 $1-e^{-3s^2y^2}$，且受 $\min(2,3s^2y^2)$ 控制。用前节的缩放计数及尾界，得 $1-\theta_{n,k}\sim C_s\log(L)/L$。这是趋零量，取 $n/k$ 次幂后的指数主项为 $-C_s\log(n/\sqrt k)/\sqrt k$。在临界尺度上 $\log(n/\sqrt k)\sim\log n$。若 $k=K$ 固定，令 $S_K$ 为 $K$ 个独立均匀取值于 $\{-1,0,1\}$ 的整数之和，$\lambda(x)^K=\mathbb E\cos(x S_K)$。代入中心余弦核的短时式，得 $1-\theta_{n,K}\sim3|s|\mathbb E|S_K|\log n/(2Zn)$。因 $\mathbb E|S_K|>0$，有界块长也给出第一种极限。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
