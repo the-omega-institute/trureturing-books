@@ -944,8 +944,7 @@ $$
 **有限窗的界与取等。** 设 $x_i$ 的概率为 $p_i>0$，令 $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$。共享减独立的平方均值差可写成
 
 $$
-\delta\mathbb E[(n^{\mathsf T}Rv)^2]
-=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
 $$
 
 每个 $f_{ij}\in[0,1]$，故差的绝对值至多 $1-\sum_i p_i^2$。任意两点 $x_1<x_2$ 的正权窗都可取等。取 $a=\pi/[2(x_2-x_1)]$、$b=2a$，令 $u=(0,1,1)/\sqrt2$、$v=R_x(-ax_1)u$、$n=R_y(bx_1)u$。消去首相位后，有向读数的两行是 $(1,0)$ 和 $(0,-1)$。平方后共享均值为 $1$，独立均值为 $p_1^2+p_2^2$，而同一探针的有向均值均为 $p_1-p_2$。
@@ -964,15 +963,15 @@ $$
 
 `CERT` 只在对角线扫描，即使遍历全部增益，也可能漏掉通道间依赖的方向。把半宽为 $1/2$ 的中心泊松配备条件化在前三个正零点高度 $g_i$ 上，将 $p_i\propto(1/4+g_i^2)^{-1}$ 归一化。令 $T_{12}=T_{23}=T_{31}=1$，反向下标处取 $-1$，对角线取零。两张表 $pp^\mathsf T\pm\varepsilon T$ 取 $\varepsilon=\min_{i<j}(p_i p_j)/2$，均严格为正且有相同的边际。配上公平符号即保持单通道的中心对称律。写 $X_h=(X_h(g_i))_i$，在 $h=k$ 时，反对称性给出 $X_h^\mathsf T T X_h=0$。在 $h=\pi/g_1$、$k=\pi/g_2$ 时，用 $192$ 位区间包围三个纵坐标和相应的余弦，得到归一化读数之差（正扰动减负扰动）为 $2\varepsilon X_h^\mathsf T T X_k\in(0.025230,0.025232)$。因此这次扫描可以分辨两个幅值各自进入哪个通道，而符号仍不能从这些读数确定。
 
-**小增益下判别两路是否共用同一幅值。** `ARGUED` 设两路幅值有相同的已知边际分布，且当 $h\downarrow0$ 时联合分布固定。记 $D=D_1=D_2$。共用幅值时的读数为 $J(h)=\mathbb E X_h(\Gamma_1)^2=2D(h)-D(2h)/2$。由 $X_h^2=2X_h-X_{2h}/2$ 及边际分布相同可知，实测联合读数到这个上界的差满足
+**小增益下判别两路是否共用同一幅值。** `ARGUED` 设两路幅值有相同的已知边际分布，且当 $h\downarrow0$ 时联合分布固定。记 $D=D_1=D_2$。共用幅值时的读数为 $J(h)=\mathbb E X_h(\Gamma_1)^2=2D(h)-D(2h)/2$。由 $X_h^2=2X_h-X_{2h}/2$ 及边际分布相同可知，归一化亏量为 $\Delta(h)=J(h)-B(h,h)=\tfrac12\mathbb E\bigl[(\cos(h\Gamma_1)-\cos(h\Gamma_2))^2\bigr]$。
 
-$$
-\Delta(h)=J(h)-B(h,h)=\tfrac12\mathbb E\bigl[(\cos(h\Gamma_1)-\cos(h\Gamma_2))^2\bigr],\qquad \lim_{h\downarrow0}\frac{\Delta(h)}{h^4}=\tfrac18\mathbb E\bigl[(\Gamma_1^2-\Gamma_2^2)^2\bigr].
-$$
+当两路增益一起趋于零时，$\lim_{h\downarrow0}\frac{\Delta(h)}{h^4}=\tfrac18\mathbb E\bigl[(\Gamma_1^2-\Gamma_2^2)^2\bigr]$。两个余弦之差除以 $h^2$，逐点趋于 $(\Gamma_2^2-\Gamma_1^2)/2$。在 $s\ge0$ 上，函数 $s\mapsto\cos(h\sqrt{s})$ 的导数绝对值至多为 $h^2/2$，故该差商的绝对值对所有增益均至多为 $|\Gamma_1^2-\Gamma_2^2|/2$。右侧的期望有限时用支配收敛定理。期望无穷时由 Fatou 引理得到极限为 $+\infty$。
 
-两个余弦之差除以 $h^2$，逐点趋于 $(\Gamma_2^2-\Gamma_1^2)/2$。在 $s\ge0$ 上，函数 $s\mapsto\cos(h\sqrt{s})$ 的导数绝对值至多为 $h^2/2$，故该差商的绝对值对所有增益均至多为 $|\Gamma_1^2-\Gamma_2^2|/2$。上式右侧的期望有限时用支配收敛定理。期望无穷时由 Fatou 引理得到极限为 $+\infty$。两路边际分布不同时，同一证明适用于由标定读数算得的差值 $\Delta=D_1(h)+D_2(h)-[D_1(2h)+D_2(2h)]/4-B(h,h)$。若这五个读数各自的绝对误差至多为 $e(h)$，则差值误差至多为 $7e(h)/2$。因此，若差值的测量总绝对误差为 $o(h^4)$，则测得的差值为 $o(h^4)$ 当且仅当 $|\Gamma_1|=|\Gamma_2|$ 几乎处处成立。纵坐标的符号仍可不同。对尚未除以 $u/2$ 的平均提升亏量，相应的误差尺度为 $o(uh^4)$。
+两路边际分布不同时，同一证明适用于由标定读数算得的差值 $\Delta=D_1(h)+D_2(h)-[D_1(2h)+D_2(2h)]/4-B(h,h)$。若这五个读数各自的绝对误差至多为 $e(h)$，则差值误差至多为 $7e(h)/2$。因此，若差值的测量总绝对误差为 $o(h^4)$，则测得的差值为 $o(h^4)$ 当且仅当 $|\Gamma_1|=|\Gamma_2|$ 几乎处处成立。纵坐标的符号仍可不同。对尚未除以 $u/2$ 的平均提升亏量，相应的误差尺度为 $o(uh^4)$。
 
 在全谱中心泊松配备中，取质量分别为 $p_a,p_b$ 的两个不同正幅值 $a,b$。从共用幅值的耦合出发，把 $(a,a),(b,b)$ 上各 $0<\varepsilon\le\min(p_a,p_b)$ 的质量分别移至 $(a,b),(b,a)$。为两路各配上公平符号即可恢复原有的中心对称有符号边际分布。交换后 $\Delta(h)=\varepsilon(\cos(ha)-\cos(hb))^2$，其四阶系数为 $\varepsilon(a^2-b^2)^2/4$，严格为正且可任意小。因此这两种配备的读数都有相同主项 $Ch\log(1/h)$，而交换后的配备以 $2\varepsilon$ 的概率给出不同幅值。`CERT` 若将半宽 $1/2$ 的配备条件化在前两个正高度 $g_1,g_2$，则权重为 $p_i\propto(1/4+g_i^2)^{-1}$。取 $\varepsilon=p_2/2$，四阶系数落在 $(2282.77943,2282.77944)$ 内，而 $\Delta(10^{-4})/10^{-16}$ 落在 $(2282.77699,2282.77700)$ 内。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [四阶极限与双原子交换](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7340926711)
+
+**一个固定增益下的失配概率。** 本书引用的冻结黎曼猜想定理给出临界线前提。`MODEL` 设两路在全部有符号零点纵坐标上都服从半宽 $1/2$ 的中心泊松边际分布，允许任意耦合。`CERT` 取 $h=1/540$，前 $512$ 个正高度的相位均在第一象限内，余弦在此范围严格递减。最小余弦间距 $m>0.00027255458546$ 出现在第 $4$、$5$ 个高度之间。采用计入重数的全谱解析归一化，区间计算给出每路幅值超过截点的概率 $\tau=\Pr(|\Gamma_i|>\gamma_{512})$，满足 $0.04896727687<\tau<0.04896727688$。`ARGUED` 若两路幅值都在前 $512$ 个正高度之中且彼此不同，则余弦差的平方至少为 $m^2$。由归一化亏量等于余弦平方差期望的一半可知，该事件的概率至多为 $2\Delta(h)/m^2$。至少一路幅值超过截点的概率至多为 $2\tau$。设 $\widehat\Delta$ 为测得的归一化亏量，$E$ 为计入测量与标定不确定性的总绝对误差上界。若 $\widehat\Delta+E\le10^{-11}$，则 $\Pr(|\Gamma_1|\ne|\Gamma_2|)\le 2\tau+2(\widehat\Delta+E)/m^2<0.098204$。 [固定增益下的估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7341554351) · [区间计算脚本](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py)
 
 ### 全部零点能否共用一个辨识增益？ {#ou-cayley-full-spectrum-gain}
 
