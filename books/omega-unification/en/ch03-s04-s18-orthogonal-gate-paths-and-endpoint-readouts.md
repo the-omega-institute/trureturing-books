@@ -125,6 +125,29 @@ $$
 
 With only the line of $R_m i$, each fiber at fixed $g$ contains a whole midpoint parity class. The input sign means on the corresponding parity classes vanish for either order. Combining that line with the endpoint still gives $I=0$, and the probability difference between the orders is $O(R_H)$. Order information here comes from the registered midpoint and the prime distribution. The two paths still have equal arc lengths and total times in the specified constant-speed model. [First-order correction of six-prime frequencies](appendix-a-native-frame-return-tests.md#ou-native-prime-frequency-calibration)
 
+#### Near-axis midpoint lines with bounded measurement error {#ou-native-midpoint-resolution}
+
+Keep the endpoint $g$ exact and use the observation axis $n_t=(i+tj+tk)/\sqrt{1+2t^2}$ for $0<t\le1/4$. The instrument reports the unoriented line through $R_m n_t$. Its error is at most $\varepsilon$ in the quotient chord metric $d_\pm([v],[w])=\sqrt{2-2|v^\top w|}$ on unit representatives. Both orders use the same error mechanism, which may choose the report at random. Let $D(m,b)$ be the leading contrast on the full labels. The information coefficient $I_\varepsilon$ after the error is the mean square of this contrast's conditional mean given the report.
+
+Within a midpoint parity class, the relative rotations are the identity and the three coordinate half turns. In the frame of one midpoint, the four lines have representatives proportional to $(1,\pm t,\pm t)$. Adjacent lines have squared chord distance $4t^2/(1+2t^2)$, and opposite lines have squared distance $8t^2/(1+2t^2)$. A cross-parity relative rotation is a third turn about a body diagonal. Its inner product is between $-1/2$ and $(2t+t^2)/(1+2t^2)\le1/2$, so the cross-parity chord distance is at least 1.
+
+For two lines making an acute or right angle $\theta$, the least radius of a common admissible report is $\sqrt{2-2\cos(\theta/2)}$. The midpoint of a shortest arc between unit representatives attains it, and the triangle inequality for angular distance gives the lower bound. For adjacent and opposite lines the two thresholds are
+
+$$
+\varepsilon_1^2=2-2\sqrt{\frac{1+t^2}{1+2t^2}},\qquad
+\varepsilon_2^2=2-\frac{2}{\sqrt{1+2t^2}}.
+$$
+
+For $\varepsilon<\varepsilon_1$, each report determines the midpoint and preserves $I_{\mathrm{joint}}$. At $\varepsilon=\varepsilon_1$ two adjacent lines can give the same report. For $\varepsilon_1\le\varepsilon<\varepsilon_2$, a report can come from at most two adjacent midpoints in one parity class. Any three corners contain an opposite pair, and $2\varepsilon_2<1$ rules out cross-parity overlap. For $\varepsilon\ge\varepsilon_2$, the four lines in each class can all report their common coordinate axis $[R_m i]$. Parity cancellation gives $I_\varepsilon=0$ for this error mechanism.
+
+Some leading information survives throughout the intermediate interval. Write $w=c+d$. The three registered prime-weight sums lie in $(6/5,3/2)$, so they satisfy strict triangle inequalities. These intervals follow from the first 60 terms of $2\sum_{k\ge0}((p-1)/(p+1))^{2k+1}/(2k+1)$ for $\log p$, the geometric tail bound, and rational square-root brackets of width $10^{-6}$. At the identity endpoint $g=1$, each midpoint has baseline mass $1/64$ and contrast $2w^\top m$. In the class with an even number of negative signs, $m=(1,1,1)$ is the sole positive term and its opposite corner $(-1,-1,1)$ can share reports only with negative terms. In the other class, $m=(-1,-1,-1)$ is the sole negative term and its opposite corner $(1,-1,1)$ can share reports only with positive terms. Within each parity class, the reports reachable from the indicated opposite corner have absolute signed mass at least that corner's contrast magnitude divided by 64, since all contributing contrasts have the same sign. The class has zero total signed mass, so the complementary set has equal and opposite signed mass. The two sets have combined baseline mass $1/16$. Applying Cauchy–Schwarz to both sets and summing over the parity classes gives
+
+$$
+I_\varepsilon\ \ge\ \frac{(w_1+w_2-w_3)^2+(w_1-w_2+w_3)^2}{16}>0.
+$$
+
+Thus $\varepsilon_2$ is the minimum error radius that permits complete erasure of the leading contrast. As $t\downarrow0$, the two thresholds are asymptotic to $t$ and $\sqrt2\,t$, respectively. These precision bounds use the stated error model for the Hopf lines. The uniform address remainder still comes from frozen classical RH and the sharp-cutoff Landau estimate.
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
