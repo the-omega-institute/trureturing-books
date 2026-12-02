@@ -1040,6 +1040,17 @@ The two-step bridge has axis and body probabilities $2/3$ and $1/3$. Thus $\math
 
 These paths first hit the equator at $u$, travel $\pi/2$ along it and leave at $v$. The middle of the equatorial leg, $w=(u+v)/\sqrt2$, is uniform on the twelve oriented face diagonals. Each direction admits both waypoint orders. An ordinary endpoint pointer sees the [transport](#mirror-antipodes-right-joins-bisector-spin) $H_w=I-2ww^\mathsf T$ and thus retains only six unoriented bisector lines.
 
+<a id="mirror-hexagram-native-semicircle-pointer-gap"></a>
+
+**A smooth semicircle can reproduce the endpoint pointer of a [twice-orthogonal gate path](#mirror-hexagram-antipodal-two-right-count). Can native gates trace that semicircle?** `MODEL` Set $u=i,v=j$, giving $w=(i+j)/\sqrt2$. The comparison route must consist of native short great-circle arcs and follow one smooth semicircle to its first arrival at the south pole. Use common ambient coordinates at the two poles.
+
+`ARGUED` A gate cannot go directly from north to south, so the semicircle must contain an interior Hurwitz label. An equatorial label is a directed coordinate axis. A label with all four coordinates $\pm1/2$ fixes a unit body diagonal as equator direction. Each such direction is realizable in two steps through a corresponding intermediate point. The semicircle through the face diagonal $w$ contains no interior gate label. Write $n$ for an admissible smooth direction, with endpoint transport $H_n=I-2nn^\mathsf T$. The largest absolute dot product of $n$ with $w$ is $\sqrt{2/3}$, attained at $n_\pm=(i+j\pm k)/\sqrt3$. Hence
+$$
+\min_n\|H_n-H_w\|_{\rm op}
+=\min_n 2\sqrt{1-(w\cdot n)^2}=\frac{2}{\sqrt3}.
+$$
+A pointer initially aimed along $w$ attains the displayed operator norm as its final vector distance. Synchronizing endpoint clocks also preserves this discrepancy. The bound depends on the intermediate points the gate family supplies.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
