@@ -115,6 +115,25 @@ $$
 
 Writing $R=VV^\top$ for $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$ gives $V^\top V$ equal to the projector onto $\operatorname{ran}A$, since $BB^\top=A(I-A)$. The minimum real auxiliary dimension is the rank of the defect. For rational realization, fix orthonormal coordinates on $K\oplus L$, assume $A$ has rational entries, and require $R$ to have rational entries in these coordinates. Then $A^+$ is rational by a rational full-rank factorization, and the minimum auxiliary dimension is the fewest columns in a rational Gram factor. Rational $LDL^\top$ reduces the defect to positive rational pivots. For a pivot $a/b$ with positive integers $a,b$, write $ab$ as a sum of four integer squares and divide by $b^2$. This gives at most four columns per pivot, bounding the rational minimum by four times the real minimum. The factor four is sharp for $A=1/8$. Here $A(I-A)=7/64$ is a sum of four rational squares from $(2,1,1,1)/8$. A three-square representation would give $7d^2$ as three integer squares, impossible modulo eight after removing factors of four. The value $1/8$ occurs by applying coordinate projection onto $e_1$ and then projecting onto the rational ray $(1,2,1,1,1)$. [Four-square count in §23.5.1.1](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)
 
+### Minimum word depths and the uniform gate spectrum {#sec-ch38-12-memory-native-uniform-gate-walk}
+
+**Uniform gate model (`MODEL`).** At every step choose independently and uniformly among the 64 bilateral letters of §38.18. The two factors evolve as independent walks on the 24 Hurwitz units, each multiplying by a uniform choice of the eight units of real part $1/2$. The signed action quotient identifies simultaneous negation of the factors. The projective quotient identifies the two signs independently.
+
+**Depth and spectrum (`ARGUED`).** The ordered two-letter count on one side is $8$ at $1$, $0$ at $-1$, $4$ on each pure coordinate unit, $3$ on each positive-real-part half-unit and $1$ on each negative-real-part half-unit. For a half-unit $(s+m)/2$, a first letter $(1+n)/2$ leaves a second letter of real part $1/2$ exactly when $n\cdot m=2-s$. A pure unit fixes one sign, and the central values follow from inversion. Thus for a signed pair $[a,b]$ the two-step count is $n_2(a)n_2(b)+n_2(-a)n_2(-b)$. Only the negative identity requires three steps. The counts of new actions at depths $0,1,2,3$ are $1,64,222,1$ in the signed group and $1,64,79,0$ in its projective quotient.
+
+For the one-side adjacency, split functions by parity under central negation and choose one representative per sign pair. At $(g,h)$ the even count sums the indicators of $g^{-1}h$ and $-g^{-1}h$ in the alphabet. The odd count $O$ takes their difference. The even operator sums over the two nonidentity cosets of the four-element subgroup of diagonal sign changes in the tetrahedral quotient. It has eigenvalues $8,-4,-4$ on coset-constant functions and vanishes in nine remaining dimensions. The odd square subtracts the two-step counts at opposite signs, giving $O^2=8I+2O$. Its zero trace gives eigenvalues $4,-2$ with multiplicities four and eight. Normalize each by eight. The signed action quotient retains the even–even and odd–odd products. The projective quotient retains the even–even products.
+
+For $t\ge1$, the squared $L^2(\pi)$ distance of the $t$-step density from the uniform density on the respective action group is
+
+$$
+\begin{aligned}
+\text{signed}\quad &4\cdot4^{-t}+20\cdot16^{-t}+64\cdot64^{-t}+64\cdot256^{-t},\\
+\text{projective}\quad &4\cdot4^{-t}+4\cdot16^{-t}.
+\end{aligned}
+$$
+
+The walk starts at identity. Symmetry and transitivity identify the squared density norm with the trace of the transition operator to power $2t$. Removing the constant gives the displayed sums of spectral powers. **Finite replay (`CERT`).** The two twelve-dimensional integer characteristic polynomials and both density laws through eight steps agree with direct quaternion counting.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**

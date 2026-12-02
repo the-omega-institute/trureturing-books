@@ -691,9 +691,7 @@ For $0<z\le\pi/2$ exactly one finite positive width ratio gives $D_{\rm coh}=D_{
 `ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have acute leg lengths $0<a,b<\pi/2$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
 
 $$
-c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
-\{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad
-D=\arccos(2\cos c-\cos L).
+c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad \{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad D=\arccos(2\cos c-\cos L).
 $$
 
 Indeed $\cos a\cos b=\cos c$, and the product-to-sum identity gives $\cos(a-b)=2\cos c-\cos L$. At fixed $c$, split the log cost continuously between the two legs. The sum of their lengths is greatest at the equal split by strict concavity of the inverse log cost, and approaches $c$ when one leg shrinks. At the upper end the inverse has square-root sensitivity: if $L=L_*-h$ with $h\downarrow0$, then $D\sim\sqrt{2\sin(L_*)h}$. Thus the time measurement resolves the unordered leg lengths with a loss of precision near the equal split.
@@ -767,6 +765,12 @@ M(1/a)=\tfrac12\left(1-\frac{a Z'_a}{Z_a}\right).
 $$
 
 Indeed the two sums of reciprocal quadratics are $Z_a/a$ and $Z_b/b$. At equal widths the derivative limit gives the second expression. This choice of a centered preparation and randomized gain is an apparatus model; the formula evaluates its full-spectrum signal without selecting a finite list of zeros.
+
+`ARGUED` Even if the two routes can be retimed independently, two synchronized coordinates on a common orthographic screen distinguish them. On the unit sphere take $P=(0,\sin a,\cos a)$, $O=(0,0,1)$ and $Q=(\sin b,0,\cos b)$ with $0<a,b<\pi/2$. Compare the minor geodesic from $P$ to $Q$ with the two minor arcs through $O$. A continuous, order-preserving reparametrization that traverses the whole route preserves its projected image.
+
+Let $E$ be the screen plane through the origin and $C$ the great circle containing the direct arc. Two points of the sphere with the same screen coordinates can differ only by reflection across $E$, since the screen coordinates determine the square of the normal coordinate. If the projected images agreed, both legs would therefore lie in the union of $C$ and its reflected great circle. Distinct great circles meet in at most two points, so the great circle of each nonzero leg would have to be one of those two circles. The two leg circles are distinct from each other and from $C$, since $P,O,Q$ are linearly independent. This would force both legs onto the same reflected great circle, a contradiction.
+
+For fixed leg lengths $a,b$, the projected images are distinct compact sets and therefore have positive Hausdorff distance. The projection matrix varies continuously with its unit normal, and each projected image moves in Hausdorff distance by at most the operator norm of the change in the projection matrix. The unit normals form a compact sphere, so the minimum distance over all screen orientations is also positive. Any two independent linear readings amount to orthogonal projection onto the complement of their common kernel followed by an invertible change of planar coordinates, so they also distinguish the routes. The argument is independent of classical RH. [Proof for synchronized screen coordinates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300490214)
 
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
@@ -848,8 +852,7 @@ To see this, the positive zero count with multiplicities is asymptotic to $H\log
 If the retained ordinate heights grow on the same scale as the number of blocks, the exponent itself resolves the cutoff. For the same centered preparation suppose $H/k\to h$, with $0<h\leq\infty$. Then
 
 $$
-\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k}
-=\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
+\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k} =\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
 $$
 
 For finite $h$ the exponent is strictly increasing with $h$. As $h\to\infty$ the integral tends to $\pi S/2$, recovering the full-spectrum exponent $A_{\rm P}S/2$. As $h\downarrow0$ it is asymptotic to $S^2h/2$, in agreement with the coefficient obtained from the truncated second moment.
