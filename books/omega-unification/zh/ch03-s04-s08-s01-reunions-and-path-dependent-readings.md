@@ -415,6 +415,16 @@ $$
 
 ## D.5.17.12 圆周和四个方向上的素数幂信号 {#reunion-midpoint-window-and-sampling}
 
+<a id="reunion-route-four-midpoint-prime-corners"></a>
+
+**把连续中点圆换成四个方向，素数折点会呈现什么形状？** `MODEL` 在[零点钟的奇偶读数](#reunion-route-midpoint-rh-parity-clock)中，均匀相干制备四个带符号的中点角 $\theta_j=\delta+j\pi/2$，$j=0,1,2,3$。标定各点的延迟 $T+a\cos\theta_j$，测量四点傅里叶模式与圆偏振，再去掉已知的绕数和偏振模式平移。模四读数仍能判定余下模式的奇偶性。记 $R=2a$，$c=\cos\delta,\ s=\sin\delta$，取 $0\le\delta\le\pi/4$。半周平移交换两对相对中点，故
+
+$$
+G_{4,\delta}(R)=1-2P_{\rm odd}(R/2)=\tfrac12\bigl(M(cR)+M(sR)\bigr).
+$$
+
+`ARGUED` 在 $\delta=0$ 方位，$M(R)=2G_{4,0}(R)-1$；在 $\delta=\pi/4$ 方位，读数直接为 $M(R/\sqrt2)$。若 $c>s>0$，第一个素数折点位于 $R=(\log2)/c$，对应的右导数减左导数为 $cJ_2/2$，其中 $J_2=\log2/(Z\sqrt2)$。第二处是 $(\log2)/s$ 与 $(\log3)/c$ 中较早的一处；若重合则两项跃幅相加。例取 $c=4/5,\ s=3/5$，前两处依次为 $5\log2/4$ 和 $5\log2/3$，均来自素数二，第二处跃幅是第一处的 $3/4$。当两速率相等时，首处的完整跃幅为 $cJ_2$。相同的零点输入，连续圆给[二分之三次幂的起始项](#reunion-route-midpoint-parity-prime-abel)，四个方向给一阶导数跃变。差别可以通过改变同一实验的中点制备来检验。
+
 <a id="reunion-route-four-angle-clock-inverse"></a>
 
 **从一个固定的四方向观察角连续扫描，能否解开两种延迟的混合？** `MODEL` 在[四中点制备](#reunion-route-four-midpoint-prime-corners)中取 $0<s<c$，设 $q=s/c$，重新标定横轴得 $D(t)=G_{4,\delta}(t/c)=[M(t)+M(qt)]/2$。若 $M$ 在原点连续且 $M(0)=1$，逐次代入可得
@@ -457,16 +467,6 @@ $$
 $$
 
 来自远低于 $b$ 的延迟项在此处光滑，原点的对数也可积。因此 $G$ 的一阶导数在 $b$ 连续，而以 $b$ 为中心的二阶差分除以 $h^{3/2}$ 收敛到上述系数。仪器参数 $a$ 的首个素数位置为 $(\log2)/2$。
-
-<a id="reunion-route-four-midpoint-prime-corners"></a>
-
-**把连续中点圆换成四个方向，素数折点会呈现什么形状？** `MODEL` 在[零点钟的奇偶读数](#reunion-route-midpoint-rh-parity-clock)中，均匀相干制备四个带符号的中点角 $\theta_j=\delta+j\pi/2$，$j=0,1,2,3$。标定各点的延迟 $T+a\cos\theta_j$，测量四点傅里叶模式与圆偏振，再去掉已知的绕数和偏振模式平移。模四读数仍能判定余下模式的奇偶性。记 $R=2a$，$c=\cos\delta,\ s=\sin\delta$，取 $0\le\delta\le\pi/4$。半周平移交换两对相对中点，故
-
-$$
-G_{4,\delta}(R)=1-2P_{\rm odd}(R/2)=\tfrac12\bigl(M(cR)+M(sR)\bigr).
-$$
-
-`ARGUED` 在 $\delta=0$ 方位，$M(R)=2G_{4,0}(R)-1$；在 $\delta=\pi/4$ 方位，读数直接为 $M(R/\sqrt2)$。若 $c>s>0$，第一个素数折点位于 $R=(\log2)/c$，对应的右导数减左导数为 $cJ_2/2$，其中 $J_2=\log2/(Z\sqrt2)$。第二处是 $(\log2)/s$ 与 $(\log3)/c$ 中较早的一处；若重合则两项跃幅相加。例取 $c=4/5,\ s=3/5$，前两处依次为 $5\log2/4$ 和 $5\log2/3$，均来自素数二，第二处跃幅是第一处的 $3/4$。当两速率相等时，首处的完整跃幅为 $cJ_2$。相同的零点输入，连续圆给[二分之三次幂的起始项](#reunion-route-midpoint-parity-prime-abel)，四个方向给一阶导数跃变。差别可以通过改变同一实验的中点制备来检验。
 
 <a id="reunion-route-midpoint-prime-three-sample-noise"></a>
 
