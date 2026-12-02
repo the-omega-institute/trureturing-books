@@ -1,6 +1,6 @@
 # M.8 Complete error certificates for rational Nyman directions {#sec-appm-nyman-direction-certificates}
 
-[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. Here both enter one budget: recompute rational midpoints for eight and then nine functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Both constructions start at the first invertible cutoff; kernel positivity alone does not guarantee a small enough error.
+[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. Here both enter one budget: recompute rational midpoints for eight, nine and ten functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Each construction starts at its first invertible cutoff; kernel positivity alone does not guarantee a small enough error.
 
 All new calculations here are **manual derivations, not separately checked by Lean**. Retain $P_k=1+x+\cdots+x^{k-1}$, $R_k=\sum_{j=1}^{k-1}(j/k)x^{j-1}$, $S_7=P_3P_4P_5(1-x+x^2)P_7$, and the logarithmic kernel $K(x)=(\int_0^1x^s\,ds-x)/(1-x)$, with endpoint values $K(0)=0$ and $K(1)=1/2$. The seven-function reciprocal products $H_7^\pm$ retain their explicit factor definitions from the preceding section. Each new denominator factor is added below while both midpoint and width are recomputed.
 
@@ -329,3 +329,190 @@ $$
 $$
 
 The infinite tail uses energy control from a single certified finite kernel and requires no positivity assertion for every later kernel. The result is a complete error certificate, including the Gram tail, for a recomputed midpoint in the fixed nine-function space. The eight-function and nine-function directions, widths and target spaces differ, so their constants do not establish monotonicity of one actual error. Neither certificate supplies errors tending to zero as the number of functions grows, proves Nyman density or zero simplicity, or yields an independent proof of RH; those require additional arguments.
+
+## M.8.3 Ten functions: retain one omitted cell {#sec-appm-nyman-k10-direction}
+
+**Keep one direction of the tail (manual derivation, not formalized).** The nine-function construction bounds the entire Gram tail by a scalar matrix. After adding the tenth function, that budget exceeds $1$ at $M=12$. This only shows that the sufficient estimate is too coarse; it cannot imply that the actual error exceeds $1$. Retaining the first omitted residue cell exactly, while keeping the recomputed rational midpoint, gives actual squared direction error below $191/200$ for every integer $M\ge10$.
+
+**The period stays fixed, but the canceled denominator changes.** Define
+
+$$
+\begin{aligned}
+F_{10}(x)&=1-x+x^2-x^3+x^4,&S_{10}&=S_9F_{10},&g_{10}&=P_{2520}/S_{10},\\
+Q_{10,k}&=R_kS_{10}/P_k\quad(2\le k\le10),&
+v_j^{(10)}&=((j\bmod k)/k)_{k=2}^{10},\\
+V_{10}&=\sum_{j=1}^{2520}v_j^{(10)}x^{j-1}=g_{10}Q_{10},\\
+A_M^{(10)}&=\sum_{j=1}^{M-1}\frac{v_j^{(10)}(v_j^{(10)})^{\top}}{j(j+1)},&
+A^{(10)}&=A_\infty^{(10)},&\mathsf J_M^{(10)}&=(A_M^{(10)})^{-1},\\
+B_{10}&=\sum_{k=2}^{10}((k-1)/k)^2=\frac{7229081}{1270080}<\frac{57}{10},&
+0&\preceq A^{(10)}-A_M^{(10)}\preceq\frac{B_{10}}M I.
+\end{aligned}
+$$
+
+Since $P_{10}=P_2P_5F_{10}$ and $P_2\mid P_4$, all quotients are polynomials. The degree of $S_{10}$ is $31$, and each of the nine $Q_{10,k}$ has degree $30$. Periodic summation gives the displayed factorization; rational polynomial multiplication and division also check each component. The new factor satisfies
+
+$$
+z_{10}=x(1-x)(1+x^2),\qquad
+0\le z_{10}\le\frac12,\qquad F_{10}=1-z_{10}\ge\frac12
+\quad(0\le x\le1).
+$$
+
+Thus $S_{10},Q_{10,k},g_{10}$ are strictly positive on $[0,1]$. The first invertible cutoff is $10$: a vanishing linear combination of the first nine residue vectors gives $\sum_{j=1}^9jc_j=0$ in coordinate ten and $\sum_{j=1}^9\lfloor j/k\rfloor c_j=0$ in the other coordinates. Descending through $k=9,\ldots,2$ forces $c_9=\cdots=c_2=0$, then $c_1=0$. Hence $A_{10}^{(10)}$ and every later Gram matrix are positive definite; for $M<10$ the rank is at most $M-1<9$.
+
+**A midpoint and half-width of degree sixty-two.** Extend the previously defined products $H_9^\pm$ by
+
+$$
+\begin{aligned}
+h_{10}^-&=1+z_{10},&h_{10}^+&=1+z_{10}+2z_{10}^2,\\
+F_{10}h_{10}^-&=1-z_{10}^2,&
+F_{10}h_{10}^+-1&=z_{10}^2(1-2z_{10})\ge0,\\
+H_{10}^-&=H_9^-h_{10}^-,&H_{10}^+&=H_9^+h_{10}^+,&
+H_{10}^-&\le1/S_{10}\le H_{10}^+,\\
+D_{10}&=(H_{10}^+-xH_{10}^-)/4,&
+B_{10}^0&=(H_{10}^++xH_{10}^-)/4,\\
+b_{10}&=\int_0^1D_{10}Q_{10}\,dx,&
+\widehat q_{10}&=\int_0^1B_{10}^0Q_{10}\,dx,&
+q_{10}&=\int_0^1Q_{10}K/S_{10}\,dx.
+\end{aligned}
+$$
+
+The first two lines prove the new reciprocal bounds. All factors in the products are positive, so the bounds can be multiplied. The anchor has the same Laplace representation as for nine functions; the period remains $2520$ and cancellation gives $q_{10}$. Since $x/2\le K\le1/2$, the true integrand lies between $xH_{10}^-Q_{10}/2$ and $H_{10}^+Q_{10}/2$. Consequently
+
+$$
+e:=q_{10}-\widehat q_{10}\in\mathcal C_{10}
+ :=\left\{\int_0^1D_{10}Q_{10}\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+$$
+
+Both midpoint and half-width have degree $62$, and the eighteen component integrands have degree at most $92$. Replacing each integral of $x^n$ by $1/(n+1)$ completely determines the rational inputs below. Every midpoint component is recomputed for ten functions; no nine-function solve vector or energy is reused. We have $D_{10}>0$ on $[0,1)$, and all nine components of $b_{10}$ are positive.
+
+**Ninety continuum kernel certificates.** Write $Q_{10}=U_{10}(1,x,\ldots,x^{30})^{\top}$ and use the degree-thirty Bernstein basis:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{30}{i}x^i(1-x)^{30-i},&
+\mathcal R_{ki}&=\begin{cases}\binom{i}{k}/\binom{30}{k},&k\le i,\\0,&k>i,\end{cases}\\
+Z_{10}&=U_{10}\mathcal R,&H_M^{(10)}&=Z_{10}^{\top}\mathsf J_M^{(10)}Z_{10},\\
+\min_{i,j}(U_{10}^{\top}\mathsf J_{10}^{(10)}U_{10})_{ij}&=-\frac{174}{7},&
+\min_{i,j}(H_{10}^{(10)})_{ij}&=2,\\
+\min_{i,j}(H_M^{(10)})_{ij}&>\frac95\qquad(10\le M\le99).
+\end{aligned}
+$$
+
+These are exact rational matrix comparisons at each cutoff. They can be reproduced with the preceding inverse recurrence, using ten functions. Since $Q_{10}=Z_{10}\beta$, the nonnegative basis functions, whose sum is one, extend the coefficient bound to the whole square $[0,1]^2$; this is not finite sampling. The negative monomial coefficient again supplies no negative-kernel witness.
+
+Set $E_M^{(10)}=b_{10}^{\top}\mathsf J_M^{(10)}b_{10}$. The preceding Fubini energy-gap formula applies unchanged, with gap at least $\frac95[(\int_0^1D_{10})^2-(\int_0^1D_{10}\xi)^2]$. Thus, at every $10\le M\le99$, $E_M^{(10)}$ is the exact maximum energy on the shared set, attained precisely by $\pm b_{10}$. Equality requires $\xi$ to have one constant sign almost everywhere for $D_{10}(x)\,dx$.
+
+**From shared energy to the actual direction.** Use the ten-function versions of the preceding synthesis operator and $a,Z_0,H_0$, and define
+
+$$
+\begin{aligned}
+w_*^{(10)}&=T(e_1-Z_0(A^{(10)})^{-1}q_{10}),&
+r_M^{(10)}&=e_1-Z_0\mathsf J_M^{(10)}\widehat q_{10},\\
+y_M^{(10)}&=\mathsf J_M^{(10)}\widehat q_{10},&
+T_M&=A^{(10)}-A_M^{(10)}.
+\end{aligned}
+$$
+
+Normalization still means $a^{\top}c=1$, fixing the tail coefficient on $t>1$; it does not set the Hilbert norm of the direction to one. The constant values on reciprocal cells, the zero tail and stationarity give the same Gram identities and unique minimum-norm direction. Cell endpoints and $t=1$ have measure zero. The difference of two normalized directions vanishes on the tail, so in $L^2(0,\infty)$ we have
+
+$$
+\begin{aligned}
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ &=(e-T_My_M^{(10)})^{\top}(A^{(10)})^{-1}(e-T_My_M^{(10)})\\
+ &\le e^{\top}\mathsf J_M^{(10)}e+(y_M^{(10)})^{\top}T_My_M^{(10)}.
+\end{aligned}
+$$
+
+The variational split completes squares separately with $A_M^{(10)}$ and $T_M$, without assuming that the matrices commute. Applying the scalar tail bound immediately gives the finite budget
+
+$$
+C_M^{(10)}=E_M^{(10)}+\frac{B_{10}}M\lVert y_M^{(10)}\rVert_2^2,
+\qquad
+\frac{100145}{100000}<C_{12}^{(10)}<\frac{100146}{100000}.
+$$
+
+This value exceeds $1$, but it is only an upper bound on the actual error and hence cannot establish a counterexample. Retain the first omitted Gram cell instead:
+
+$$
+\begin{aligned}
+T_M&=\frac{v_M^{(10)}(v_M^{(10)})^{\top}}{M(M+1)}+T_{M+1}
+ \preceq\frac{v_M^{(10)}(v_M^{(10)})^{\top}}{M(M+1)}+\frac{B_{10}}{M+1}I,\\
+\widetilde C_M^{(10)}&=E_M^{(10)}+
+ \frac{((v_M^{(10)})^{\top}y_M^{(10)})^2}{M(M+1)}
+ +\frac{B_{10}}{M+1}\lVert y_M^{(10)}\rVert_2^2,\\
+C_M^{(10)}-\widetilde C_M^{(10)}
+ &=\frac{B_{10}\lVert y_M^{(10)}\rVert_2^2-
+ ((v_M^{(10)})^{\top}y_M^{(10)})^2}{M(M+1)}\ge0.
+\end{aligned}
+$$
+
+The final inequality is Cauchy–Schwarz. The midpoint, width and solve vector are unchanged; only the directional estimate of the tail improves. The eighteen rational moments, finite Gram sums and inverse recurrence give
+
+$$
+\begin{aligned}
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ &\le\widetilde C_M^{(10)}\qquad(10\le M\le99),\\
+\frac{95472}{100000}&<\widetilde C_{12}^{(10)}
+ <\frac{95473}{100000}<\frac{191}{200},\\
+\widetilde C_M^{(10)}&<\widetilde C_{12}^{(10)}
+ \qquad(10\le M\le99,\ M\ne12).
+\end{aligned}
+$$
+
+The last line comprises $89$ separate rational comparisons; the kernel certificates cover all $90$ cutoffs. The corrected budget is about $0.954725$, compared with about $1.001454$ before correction; the proof uses only strict rational bounds. This identifies the unique peak of the finite sufficient budgets, not the maximum of the unknown actual error.
+
+**Every later cutoff.** To control the infinite tail, set
+
+$$
+\begin{aligned}
+L_{256}^{(10)}&=(A_{256}^{(10)}+(B_{10}/256)I)^{-1},&
+\mathsf D_{64}&=\mathsf J_{64}^{(10)}-L_{256}^{(10)},\\
+L_{256}^{(10)}&\preceq(A^{(10)})^{-1}\preceq\mathsf J_M^{(10)}
+ \preceq\mathsf J_{64}^{(10)}\qquad(M\ge64),\\
+0&\preceq\Delta_M:=\mathsf J_{64}^{(10)}-\mathsf J_M^{(10)}
+ \preceq\mathsf D_{64}.
+\end{aligned}
+$$
+
+Four exact rational quantities satisfy
+
+$$
+\begin{aligned}
+\operatorname{tr}\mathsf D_{64}&<239,&
+\widehat q_{10}^{\top}\mathsf D_{64}\widehat q_{10}&<\frac1{50},\\
+\lVert y_{64}^{(10)}\rVert_2^2&<\left(\frac{87}{100}\right)^2,&
+E_{64}^{(10)}&<\frac{59}{200}.
+\end{aligned}
+$$
+
+The trace bound for a positive semidefinite matrix and the triangle inequality give
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q_{10}\rVert_2^2
+ &\le(\operatorname{tr}\mathsf D_{64})\widehat q_{10}^{\top}\mathsf D_{64}\widehat q_{10}
+ <\frac{239}{50}<\left(\frac{11}{5}\right)^2,\\
+\lVert y_M^{(10)}\rVert_2&<\frac{87}{100}+\frac{11}{5}=\frac{307}{100}.
+\end{aligned}
+$$
+
+The finite kernel certificate at $M=64$ and inverse order also give $e^{\top}\mathsf J_M^{(10)}e\le E_{64}^{(10)}$. The scalar tail bound is now sufficient: for every integer $M\ge100$,
+
+$$
+\begin{aligned}
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ &<\frac{59}{200}+\frac{57}{10M}\left(\frac{307}{100}\right)^2\\
+ &\le\frac{8322193}{10000000}<\widetilde C_{12}^{(10)}<\frac{191}{200}.
+\end{aligned}
+$$
+
+Combining this with the ninety finite cutoffs gives
+
+$$
+\lVert Tr_M^{(10)}-w_*^{(10)}\rVert_2^2
+ \le\widetilde C_{12}^{(10)}<\frac{191}{200}<1
+ \qquad\text{for every integer }M\ge10.
+$$
+
+One omitted cell repairs the failing sufficient budget without changing the midpoint or asserting positivity of every later kernel. The eight-, nine- and ten-function target directions differ, so their constants do not form a monotone improvement of one error and supply no sequence tending to zero as the function count grows. This remains a manual direction-error certificate in a fixed ten-function space; it proves neither Nyman density nor zero simplicity and does not give an independent RH route.
