@@ -164,6 +164,133 @@
           "gid": "D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity"
         }
       ]
+    },
+    {
+      "id": "phase-readouts",
+      "code": "OMEGA//PHASE",
+      "title": "相位与可观测量",
+      "title_en": "Reading a Phase",
+      "summary": "从四元数虚轴夹角、临界线上的凯莱像、有理旋转与重子三重对称，分别读出交换子亏量、模长、正交性与允许的重子数变化。",
+      "summary_en": "Read the commutator defect, Cayley modulus, rotated basis and allowed baryon-number changes from four phase experiments.",
+      "path": "phase-readouts/",
+      "thumbnail": "phase-readouts/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-01",
+      "tags": [
+        "四元数",
+        "凯莱变换",
+        "重子数"
+      ],
+      "tags_en": [
+        "quaternions",
+        "Cayley transform",
+        "baryon number"
+      ],
+      "theory": [
+        {
+          "label": "第二章 四元数双时钟、非交换逆谱与零点哈尔积分",
+          "label_en": "Chapter 2 Dual Quaternion Clocks, Non-Commutative Inverse Spectra, and Zero-Driven Haar Integration",
+          "href": "../zh/ch02-quaternion-clocks-and-haar-zeros.html#def-ou-ch02-dual-clocks",
+          "href_en": "../en/ch02-quaternion-clocks-and-haar-zeros.html#def-ou-ch02-dual-clocks"
+        },
+        {
+          "label": "第三章 黎曼零点谱底座：费耶尔碰撞、兰道围道与候选零点窗",
+          "label_en": "Chapter 3 The Riemann Zero Spectrum: Fejér Collisions, Landau Contours, and Candidate Zero Windows",
+          "href": "../zh/ch03-riemann-zeros-fejer-and-landau.html#thm-ou-ch03-fejer-gap",
+          "href_en": "../en/ch03-riemann-zeros-fejer-and-landau.html#thm-ou-ch03-fejer-gap"
+        },
+        {
+          "label": "第八章 轮换破缺、汤川层级障碍与夸克混合重构",
+          "label_en": "Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions",
+          "href": "../zh/ch08-flavor-hierarchy-and-ckm.html#thm-ou-ch08-cayley-orthogonal",
+          "href_en": "../en/ch08-flavor-hierarchy-and-ckm.html#thm-ou-ch08-cayley-orthogonal"
+        },
+        {
+          "label": "第九章 六维重子算符与重子三重对称选择定则",
+          "label_en": "Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules",
+          "href": "../zh/ch09-proton-stability-and-baryon-triality.html#def-ou-ch09-baryon-triality",
+          "href_en": "../en/ch09-proton-stability-and-baryon-triality.html#def-ou-ch09-baryon-triality"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "gauge-balance",
+      "code": "OMEGA//BALANCE",
+      "title": "阈值与谱配平",
+      "title_en": "Thresholds and Spectral Balance",
+      "summary": "扫过共同阈值、左右迹权与希格斯场值，观察三项投影的抵消、规范迹配平与等深势垒。",
+      "summary_en": "Vary a common threshold weight, a chiral trace weight and the Higgs field to inspect cancellation, trace balance and the barrier between degenerate minima.",
+      "path": "gauge-balance/",
+      "thumbnail": "gauge-balance/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-01",
+      "tags": [
+        "规范阈值",
+        "动能谱迹",
+        "希格斯势"
+      ],
+      "tags_en": [
+        "gauge thresholds",
+        "kinetic traces",
+        "Higgs potential"
+      ],
+      "theory": [
+        {
+          "label": "第四章 磁球壳质量算子、三力交汇阈值与单调质量障碍",
+          "label_en": "Chapter 4 Magnetic Shell Mass Operators, Gauge Crossing Thresholds, and Monotone Mass Obstructions",
+          "href": "../zh/ch04-gauge-crossings-and-monotone-barriers.html#ex-ou-ch04-gap-invariant",
+          "href_en": "../en/ch04-gauge-crossings-and-monotone-barriers.html#ex-ou-ch04-gap-invariant"
+        },
+        {
+          "label": "第五章 规范动能谱迹、双尺度配平与微扰紫外封顶",
+          "label_en": "Chapter 5 Gauge Kinetic Traces, Two-Scale Balancing, and Perturbative UV Ceilings",
+          "href": "../zh/ch05-kinetic-trace-and-uv-ceilings.html#def-ou-ch05-kinetic-trace",
+          "href_en": "../en/ch05-kinetic-trace-and-uv-ceilings.html#def-ou-ch05-kinetic-trace"
+        },
+        {
+          "label": "第六章 希格斯质量匹配、中性门户秩五界与低能实验约束",
+          "label_en": "Chapter 6 Higgs Mass Matching, the Rank-Five Neutral Portal Floor, and Low-Energy Experimental Bounds",
+          "href": "../zh/ch06-higgs-portals-and-electroweak-scale.html#ex-ou-ch06-rank-five-and-cubic",
+          "href_en": "../en/ch06-higgs-portals-and-electroweak-scale.html#ex-ou-ch06-rank-five-and-cubic"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "curvature-and-vacuum",
+      "code": "OMEGA//CURVATURE",
+      "title": "铰链曲率与真空抵消",
+      "title_en": "Hinge Curvature and Vacuum Cancellation",
+      "summary": "在等边四维单纯形铰链上读角亏，在四层真空模板上读有符号热迹。",
+      "summary_en": "Measure the deficit around an equilateral four-simplex hinge and the signed heat trace of the four-layer vacuum stencil.",
+      "path": "curvature-and-vacuum/",
+      "thumbnail": "curvature-and-vacuum/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-01",
+      "tags": [
+        "雷吉曲率",
+        "热迹"
+      ],
+      "tags_en": [
+        "Regge curvature",
+        "heat trace"
+      ],
+      "theory": [
+        {
+          "label": "第十章 四维单纯形雷吉作用、自旋二传播子与有限铰链负载",
+          "label_en": "Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads",
+          "href": "../zh/ch10-regge-gravity-and-spin2.html#def-ou-ch10-regge-action",
+          "href_en": "../en/ch10-regge-gravity-and-spin2.html#def-ou-ch10-regge-action"
+        },
+        {
+          "label": "第十一章 诱导引力、四层热核真空配平与暗能量敏感性",
+          "label_en": "Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity",
+          "href": "../zh/ch11-induced-gravity-and-dark-energy.html#def-ou-ch11-four-layer-vacuum",
+          "href_en": "../en/ch11-induced-gravity-and-dark-energy.html#def-ou-ch11-four-layer-vacuum"
+        }
+      ],
+      "lean": []
     }
   ]
 }
