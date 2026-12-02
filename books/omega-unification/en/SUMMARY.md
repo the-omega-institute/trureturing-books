@@ -110,6 +110,7 @@
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)
+    - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)

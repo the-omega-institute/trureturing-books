@@ -962,3 +962,28 @@ Gaussian noise adds to the second cumulant and leaves the fourth cumulant fixed.
 For $g\le0$ two allowed calibrations give equal variance. The sample fourth cumulant uses $\overline{Y^4}-3(\overline{Y^2})^2$, whose centered influence at the standard normal limit is $H_4(Y)=Y^4-6Y^2+3$ and has variance $24$. Its mean gap is asymptotically $\Delta_4\epsilon^4$, uniformly over the compact calibration band. At exactly matched variance, the two densities' relative Hermite expansions first differ in $H_4$, giving single-reading chi-squared leading term $\Delta_4^2\epsilon^8/24$. The independent likelihood limit meets the same error as the midpoint cumulant test. Thus the leading count is $96z^2\epsilon^{-8}/\Delta_4^2$, including variance bands that touch.
 
 If $c>0$ and $q=q(\epsilon)$ decreases to zero, the matched-variance density difference has a factor $q$, since the two laws coincide at $q=0$. The Hermite remainder after the fourth term can be bounded by $O(q\epsilon^6)$ in Gaussian weighted norms by differentiating the matched densities in $q$. The same threshold and likelihood comparisons give leading count $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$. When actual zero ordinates select the gate labels, use classical RH for the zero preparation and calibrate the sign-disagreement probability in that protocol. [Zero-window gate preparation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
+
+### A zero-increment reference for the variance calibration {#ou-orthogonal-variance-reference-clock}
+
+`ARGUED` Keep the two leg lengths and sign-disagreement probability $q>0$ fixed. Set $Q=q\Delta$, so the one-arc and two-leg signal variances are $S\epsilon^2$ and $(S-Q)\epsilon^2$. The Gaussian instrument variance is $1+\delta\epsilon^2$ with $|\delta|\le c$. In addition to $n$ signal reports, draw $m$ independent reports at zero increment with the same calibration. Both hypotheses may choose any allowed calibration, and each worst-setting error must satisfy the target.
+
+Suppose $n\epsilon^4\to N_s$, $m\epsilon^4\to N_r$, with $N_s+N_r>0$. With $\Phi$ the standard normal distribution function, the sharp limiting worst-setting error is $\Phi(-D/2)$, where
+
+$$
+D^2=\min_{|t|\le 2c}
+\left[\frac{N_s}{2}(Q+t)^2+\frac{N_r}{2}t^2\right].
+$$
+
+The centered empirical second moments divided by $\epsilon^2$ have mean segments $(S+\delta,\delta)$ and $(S-Q+\delta,\delta)$. Their limiting independent variances are $2/N_s$ and $2/N_r$ for positive allocated coordinates. After scaling to unit variances, a plane through the midpoint of the closest pair and perpendicular to its difference gives the limit uniformly over both segments. For the lower bound take that pair of settings. Each symmetric signal mixture is within squared Hellinger distance $O(\epsilon^8)$ of its variance-matched Gaussian. Taylor expansion of the Gaussian density cancels the odd terms by sign symmetry and matches the second term through the variance. The residual of order $\epsilon^4$ is square integrable with reciprocal Gaussian weight, uniformly over the compact calibration interval. The product approximation holds for $n=O(\epsilon^{-4})$. The closest pair of Gaussian likelihoods therefore has the same limiting error.
+
+The unconstrained minimizer is $-N_sQ/(N_s+N_r)$, clipped at $-2c$. For fixed total count, an optimal allocation uses all signal reports when $c<Q/4$, and half signal reports when $c>Q/4$. When $c=Q/4$, every signal fraction in $[1/2,1]$ is optimal. Indeed, with signal fraction $\beta$, the scaled separation equals $\beta(1-\beta)Q^2$ in the unclipped branch. On the clipped branch its slope in $\beta$ is $Q(Q-4c)$. For target error $\eta<1/2$ and $z=\Phi^{-1}(1-\eta)$ the leading total count is $8z^2/[(Q-2c)^2\epsilon^4]$ in the first regime and $32z^2/(Q^2\epsilon^4)$ in the second. The constants agree at the boundary.
+
+When $Q\le 2c$, take instead $n\epsilon^8\to N_4>0$ and $m\epsilon^4\to M_2\ge0$. The sharp limiting error is
+
+$$
+\Phi\!\left(-\frac12\sqrt{\frac{M_2Q^2}{2}+\frac{N_4\Delta_4^2}{24}}\right),
+$$
+
+with the fourth-cumulant gap $\Delta_4$ from the preceding section. The signal second moment minus the reference second moment cancels the calibration, and its scaled noise comes from the reference block. The scaled signal fourth cumulant uses the independent signal noise. Under a least favourable pair, the signal variances match exactly. The first likelihood then uses the Gaussian reference variance gap and the second uses the signal's fourth Hermite coefficient. Their information adds. If $M_2=0$, the fourth cumulant gives the same limit on its own. An actual-zero preparation also needs the proposed gate sign law and independent trials.
+
+At variance-band contact, let $(Q-2c_\epsilon)/\epsilon^2\to\lambda$ under the same count scaling. The squared separation acquires the additional term $N_4(\max(\lambda,0))^2/2$. At the least favourable pair the second Hermite coefficient measures the remaining positive variance gap and is orthogonal to the fourth Hermite coefficient. When $\lambda>0$, a signal second moment centered at the boundary contributes the additional independent Gaussian coordinate in the limit. Its correlation with the centered fourth cumulant vanishes, and the reference coordinate still gets its leading noise from the independent reference block.
