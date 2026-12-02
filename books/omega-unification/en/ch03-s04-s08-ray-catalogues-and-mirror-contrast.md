@@ -847,6 +847,18 @@ $$
 
 [With measurement error, when is the recovered path still unique?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-column-fourier-noise)
 
+<a id="mirror-reunion-four-strip-zero-sign-test"></a>
+
+**Is the sign difference resolvable at a specific delay and finite reading precision?** Set $s=3/20$ in the [four-column exchange probe](#mirror-reunion-zero-spectrum-field). With area normalization the signal for a single signed ordinate pair is
+
+$$
+K(t)=\frac{\sin t-2\sin(3t/4)+2\sin(t/4)}{4t},\qquad t=s|\gamma|.
+$$
+
+`CERT` At $\gamma_1=14.134725142\pm3\cdot10^{-9}$ the reading satisfies $-0.015994<K(s\gamma_1)<-0.015993$. At the same delay the full centered spectrum gives a reading in $(0.02240,0.02549)$. For a source promised to be one of these two preparations the intervals remain disjoint even with absolute measurement error at most $0.018$. A threshold of $0.003$ classifies the reading.
+
+For replication, enclose each of the first $10142$ positive ordinates within $3\cdot10^{-9}$ of its tabulated value and accumulate $Z_n=\sum 2/(1+\gamma^2)$ and $N_n=\sum 2K(s\gamma)/(1+\gamma^2)$ with outward rounding. This gives $0.04586940495<Z_n<0.04586940499$ and $0.00110121561<N_n<0.00110121563$. The signed four-column integral of a cosine gives $|K|\le1/4$. Bound the absolute omitted numerator by $(0.04614-\inf Z_n)/4$, then divide the whole numerator interval by $Z\in[\inf Z_n,0.04614]$. [Full centered spectral mass bound](#mirror-native-paired-heights-at-log-four)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
