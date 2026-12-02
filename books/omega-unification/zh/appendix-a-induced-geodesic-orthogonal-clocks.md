@@ -91,6 +91,59 @@ $$
 $$
 平面上以恒速 $v_-$ 走半径 $\Gamma_-^2v_-^2/a_*$ 的圆弧，在转角至多 $\pi$ 时取等。对[球面圆角](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，令 $b=a_*R\sin\delta$。同时满足加速度上限和最低速率的恒速必须满足 $v_-^2\le v^2\le b/(1+b)$，存在这样的速率当且仅当 $b\ge\Gamma_-^2v_-^2$。仅由加速度给出的速率上限在截角 $\delta$ 趋零时以 $\sqrt{a_*R\delta}$ 为首项。固定正的最低速率时，充分小的截角使圆角无法通过。
 
+## 用实际测地线腿测量角向环流 {#ou-induced-geodesic-angular-circulation}
+
+`MODEL / ARGUED` 在正则边界上用度量 $f(u(x))^2(dx^2+g_{S^2})$，其中 $dx=du/f(u)$。取标量时钟增量 $dF+\beta$，$\beta$ 为与 $x$ 无关的角向一形式，拐点没有额外读数。每条腿是诱导度量下的测地线，$x$ 递增且角速度满足 $|dn/dx|\le M$。对任意 $M>1$，一次与两次正交的路线能测出任意小角向三角形上的 $d\beta$ 积分，与恒角速度比较使用的是同一个环流量。[经向截面的角向时钟](appendix-a-meridian-clock-tomography.md#ou-forward-clock-hemisphere-kernel)
+
+若腿的角向投影沿大圆，其 Clairaut 常数大小记为 $p$，角速度为 $m_p(x)=p/\sqrt{f(u(x))^2-p^2}$。在 $x_i$ 以速率 $s_i$ 出发时，取 $p=f(u(x_i))s_i/\sqrt{1+s_i^2}$。对 $x$ 积分 $m_p$，便能由给定的充分小正角弧长确定该腿终点。取一族逐渐缩小的等腰球面三角形，底角 $\theta$ 趋于 $\theta_0$，使 $1<(\cos\theta_0)^{-1/2}<M$。第一腿以 $(\cos\theta_0)^{-1/2}$ 出发。在每个底角，若入腿速率为 $m_{\rm in}$，出腿初速取 $1/(m_{\rm in}\cos\theta)$，使两条实际切向正交。缩小三角形时，三腿的速率一致趋于 $(\cos\theta_0)^{-1/2}$，因而满足上限并留在正则坐标带内。三角投影在正跨度 $D$ 的末端回到同一角点。
+
+一次正交的对照路线在相同跨度 $[x_0,x_0+D]$ 内沿一条大圆往返。在候选折返点 $y$，两腿都取 Clairaut 常数的大小 $p_y=f(u(y))/\sqrt2$。两条腿在 $y$ 的角向速度为反向单位向量，因此实际相交为直角。两段无向角弧长分别是 $\int_{x_0}^y m_{p_y}(x)\,dx$ 与 $\int_y^{x_0+D}m_{p_y}(x)\,dx$。当 $D$ 充分小时，两积分随 $y$ 连续，其差在跨度两端异号，所以有一个内点使两段角弧长相等。在 $D$ 趋于零时，往返的速率一致趋于一。往返的角向积分相消，两条路线的读数差为 $\int_{\triangle}d\beta$。除以有向面积并缩小三角形，就得到曲率密度。
+
+在 $M=1$ 时，实际直角迫使折返点两侧的角速度大小都为一，故两腿的 Clairaut 常数大小均为 $f(u(y))/\sqrt2$。角速度上限要求 $y$ 两侧都有 $f(u(x))\ge f(u(y))$。正则弧体取 $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$，只有一个严格极大值且无局部极小值。因此在这个上限下，两条具有正宽度的前向测地线腿无法正交相接。[测地线构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349248557)
+
+### 同一到达读数下的沿途时钟速率 {#ou-induced-geodesic-endpoint-rate}
+
+`MODEL / ARGUED` 在上一节的实际测地线构造中，记三角路线与对照路线的角速大小为 $m_\triangle(x)$、$m_{\rm ref}(x)$。缩小三角形时，两者分别一致趋于 $s_0>1$ 和 $1$，所以足够短的构造在同一 $x$ 上有 $m_\triangle>m_{\rm ref}$。两路的因果坐标 $U=(1+\sqrt2\sin(\sqrt2u))/2$ 有同一端点增量 $\int dU=U(u(x_0+D))-U(u(x_0))$，但每单位实际弧长的速率为
+
+$$
+\frac{dU}{ds}=\frac{\cos(\sqrt2u)}{\sqrt{1+m^2}}.
+$$
+
+在同一 $x$ 上，对照路线的每单位弧长读数较高。两条路线也可在给定静态度量中让携带钟在会合时读数相等。先用 $g=-c^2dt^2+g_B$，让两路共享足够慢的前向时程 $x(t)$，共同出发并同时到达。运动时的空间速率为 $\dot x f(u)\sqrt{1+m^2}$。三角路线的速率较高，因而在整个行程中积累的固有时较少。
+
+在三角路线某条腿内部取一个对照路线未经过的点。三角形的边分属不同大圆，而对照路线只用一个大圆，因此能选出这样一点。取光滑非负函数 $\chi$，让其支撑位于该点附近，与整条对照路线分离，并在三角路线的一段开子弧上为正。使用静态度量 $g_\lambda=-c^2(1+\lambda\chi)^2dt^2+g_B$，其中 $\lambda\ge0$。对照钟读数不变，三角钟的读数随 $\lambda$ 连续严格增加且无界，因为它经过 $\chi>0$ 的一段。恰有一个正的 $\lambda$ 使两钟到达读数相同。经过这一局部区域之前，两路的固有时速率仍不同。此处两钟沿指定路线和时程受到外导。[端点积分与静态时钟构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350196988)
+
+### 到达固有时相等需要多大的静态校准？ {#ou-induced-geodesic-lapse-calibration}
+
+`ARGUED` 固定两条路线、共同坐标时程 $0\le t\le T$ 和局部凸起 $\chi$。记三角路线与对照路线的空间速率除以 $c$ 为 $\nu_\triangle(t)$ 和 $\nu_{\rm ref}(t)$。设 $q=\sup_t\nu_\triangle(t)<1$，并令 $J=\int_0^T \chi(\Gamma_\triangle(t))\,dt>0$。单位 lapse 下，对照钟的领先量为
+
+$$
+\Delta_0=\int_0^T
+\frac{\nu_\triangle^2-\nu_{\rm ref}^2}
+{\sqrt{1-\nu_{\rm ref}^2}+\sqrt{1-\nu_\triangle^2}}\,dt.
+$$
+
+设 $\chi_\triangle=\chi\circ\Gamma_\triangle$。对三角钟固有时求导得到
+$$
+\tau_\triangle'(\lambda)=\int_0^T
+\frac{\chi_\triangle(1+\lambda\chi_\triangle)}
+{\sqrt{(1+\lambda\chi_\triangle)^2-\nu_\triangle^2}}\,dt .
+$$
+
+当 $\lambda\ge0$ 时，被积函数中的倍率介于 $1$ 和 $1/\sqrt{1-q^2}$。从零积分到两钟恰好对齐的参数 $\lambda_*$，得到
+$$
+\frac{\sqrt{1-q^2}\,\Delta_0}{J}
+\le \lambda_*\le \frac{\Delta_0}{J}.
+$$
+
+取共同线性时程 $\dot x=D/T$，固定 $x_0,T,c$，令三角路线缩小。两路角速度分别一致趋于 $s_0>1$ 和 $1$，故 $q\to0$ 且 $\Delta_0/D^2\to f(u(x_0))^2(s_0^2-1)/(2c^2T)$。若选取随路线缩放的凸起，使 $J/T\to\bar\chi>0$，那么
+$$
+\frac{\lambda_*}{D^2}\longrightarrow
+\frac{f(u(x_0))^2(s_0^2-1)}{2c^2T^2\bar\chi}.
+$$
+
+对齐所需的局部 lapse 振幅因此随共同横跨度的平方缩小，系数由两条路线的速度差和凸起的沿程暴露量决定。[有限跨度界与缩放推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

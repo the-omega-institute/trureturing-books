@@ -776,6 +776,39 @@ def certify_planar_heptagon():
     print(f"Planar heptagon inner minimum margins: {minima}/{SCALE}.")
 
 
+def certify_quartic_obstruction():
+    """Check the strict comparisons for the two latitude circles."""
+    lower, upper = critical_height_bracket()
+    u = Interval.rational(lower, upper)
+    cap, latitude = Fraction(159, 200), Fraction(1, 4)
+    radius_squared = 1-latitude**2
+    radius = Interval.rational(radius_squared).sqrt()
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    cap_radius = Interval.rational(1-cap**2).sqrt()
+    polar_support = h*latitude + j*radius
+    high_support = cap*latitude + cap_radius*radius
+    assert max(polar_support.hi, high_support.hi) < cap*SCALE
+
+    # These even partial sums of the alternating cosine series bound it above.
+    half_sum, single = Fraction(61, 100), Fraction(68, 100)
+    assert cosine_partial(half_sum, 2)**2*radius_squared < cap**2
+    assert cosine_partial(single, 2)**2*radius_squared < cap**2-latitude**2
+    both, circumference_lower = 2*half_sum, 2*Fraction(157, 50)
+    assert 5*both < circumference_lower
+    assert 4*both+2*single < circumference_lower
+
+    latitude_bound = Fraction(389, 1000)
+    assert (cap_radius*radius-cap*latitude).hi < latitude_bound*SCALE
+    assert lower > latitude_bound**2
+    separation = Fraction(7, 5)
+    assert (lower-latitude_bound**2)/(1-latitude_bound**2) > cosine_partial(separation, 4)
+    assert circumference_lower-4*both >= separation
+
+    # The chord diameter of the cap containing a pair's intersection is < 1/2.
+    assert cap**2 > Fraction(15, 16)*(1+upper)/2
+    print("Quartic obstruction comparisons passed.")
+
+
 def main():
     left, right = Fraction(87401, 100000), Fraction(87402, 100000)
     assert crossover(left) > 0 > crossover(right)
@@ -799,9 +832,15 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the interval inequalities are checked.")
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--heptagon", action="store_true",
+    certificates = parser.add_mutually_exclusive_group()
+    certificates.add_argument("--quartic-obstruction", action="store_true",
+                              help="run only the two-latitude comparisons")
+    certificates.add_argument("--heptagon", action="store_true",
                         help="run only the planar heptagon certificate")
-    if parser.parse_args().heptagon:
+    args = parser.parse_args()
+    if args.quartic_obstruction:
+        certify_quartic_obstruction()
+    elif args.heptagon:
         certify_planar_heptagon()
     else:
         main()

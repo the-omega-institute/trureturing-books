@@ -183,6 +183,94 @@ Using all three positions, uniform discrimination is possible exactly for $\epsi
 
 `CERT` For $M=32$, enumerate $n=p^k\le32$ and group the ordered triples. Exactly five belong to $\mathcal A$. Comparing the two minima by integer cross multiplication gives $R_{32}=32/31$, attained by $(2,4,8)$ and $(8,16,31)$, and $D_{32}=289/288$, attained by $(9,17,32)$. At each threshold a midpoint record is compatible with both classes, so the bounds are sharp for their respective observables.
 
+<a id="prime-local-smooth-three-peak-cutoff"></a>
+
+**How precisely does a cutoff at 20,000 locate three smooth peaks?** A jump position can calibrate a clock. Smoothing the point mass behind the jump produces a peak, whose position can shift when the spectrum is truncated or the scan is sampled on a grid. Here the three search intervals and their labels are fixed in advance.
+
+`ARGUED` Use the half-width $\delta=1/64$ and set $\phi(x)=\exp(1-1/(1-x^2))$ for $|x|<1$, extended by zero. The window has unit peak height. Define $\Phi(y)=\int_{-1}^1\phi(x)\cos(yx)\,dx$ and use the positive-axis background $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$ from §G.5.2. In the angular-frequency convention the corrected reading is
+
+$$
+P_H(s)=\int_{-\delta}^{\delta}\phi(x/\delta)B(s+x)\,dx
+       -2\delta\sum_{0<\gamma\le H}\Phi(\delta\gamma)\cos(s\gamma).
+$$
+
+Take $H=20000$. The sum includes every actual positive ordinate up to and including $H$, counted with analytic multiplicity. The factor $2$ includes the conjugate zeros. The frozen classical RH gives real part $1/2$. The alternating $\eta$ series is positive at $1/2$, and $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$, so no ordinate zero contributes. Test the explicit formula against the average of the windows centered at $s$ and $-s$, $\bigl[\phi((u-s)/\delta)+\phi((u+s)/\delta)\bigr]/2$. The full-spectrum reading is
+$P_\infty(s)=\sum_{n=2}^4 w_n\phi((s-\log n)/\delta)$ with $w_n=\Lambda(n)/\sqrt n$. The von Mangoldt function is $\Lambda(p^k)=\log p$ for primes $p$ and integers $k\ge1$, and is zero otherwise. The test window is supported away from the origin. Its transform $\delta\Phi(\delta\gamma)\cos(s\gamma)$ is entire and rapidly decreasing in every fixed horizontal strip. The two half-weights give one mass per prime power. Only the bumps at $2,3,4$ enter the search range, and each is supported strictly inside its interval in the table. The pole and Gamma terms retain their exact integral at the cutoff. [Frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Positive-axis explicit formula in §G.5.2](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Carneiro, Chandee and Milinovich, 2013 preprint, Lemma 5](https://arxiv.org/abs/1309.1526v1)
+
+`ARGUED / CERT` Each closed interval has a unique continuous global maximum at $\widehat s_n$. Set $h=10^{-5}$ and sample the half-step grid $(k+1/2)h$ for $k\in\mathbb Z$ within each interval. Each interval also has a unique highest grid point $g_n$. Distances are in log units, and the height enclosures are for the grid points.
+
+| $n$ | Search interval | Strict bound on $\lvert\widehat s_n-\log n\rvert$ | $g_n$ | Enclosure for $P_H(g_n)$ |
+| --- | --- | ---: | ---: | --- |
+| $2$ | $[2/3,9/10]$ | $1.453\times10^{-6}$ | $0.693145$ | $[0.490128802,0.490129323]$ |
+| $3$ | $[9/10,5/4]$ | $1.140\times10^{-6}$ | $1.098615$ | $[0.634283821,0.634284342]$ |
+| $4$ | $[5/4,17/12]$ | $2.152\times10^{-6}$ | $1.386295$ | $[0.346573329,0.346573850]$ |
+
+`ARGUED` The Fourier decay of the window controls the omitted tail. For $y>0$, use the analytic extension of the window from the interior of the interval to deform the path in $\int_{-1}^1\phi(x)e^{iyx}\,dx$ to $z=x+i(1-|x|)$. The path lies in the closed unit disk and touches its boundary at $z=i$, where the extended integrand is analytic. Shrinking arcs at the endpoints have $|\phi(z)|$ uniformly bounded. Put $d=1-|x|$. In $2/(1-z^2)=1/(1-z)+1/(1+z)$, the real part of the term at the nearer endpoint is $1/(2d)$, and the real part of the other is at least $1/2$. Thus
+
+$$
+|\Phi(y)|\le 2\sqrt2\,e^{3/4}\int_0^1 e^{-1/(4d)-yd}\,dd
+\le \frac{2\sqrt\pi\,e^{3/4}e^{-q}}{q\sqrt{q-1}},\qquad q=\sqrt y>1.
+$$
+
+For the second inequality, extend the integral to $d>0$, substitute $d=e^u/(2q)$ and combine the two halves of the $u$-axis. The integral becomes $q^{-1}\int_0^\infty\cosh(u)e^{-q\cosh(u)}\,du$. The inequalities $1+u^2/2\le\cosh u\le e^{u^2/2}$ give the Gaussian bound.
+
+For $t\ge H$ we have $\sqrt{t/64}>17$ and $2\sqrt\pi\,e^{3/4}<8$. Set $f_j(t)=t^j e^{-\sqrt{t/64}}/\sqrt{t/64}$ for $j=0,1,2$. These functions are positive and decreasing. The tails are absolutely summable, which permits termwise differentiation up to order two. Let $N(t)$ count $0<\gamma\le t$ with multiplicity and set $M(t)=t(\log(t/(2\pi))-1)/(2\pi)$. Hasanalizade, Shen and Wong give $|N(t)-M(t)|\le C(t)=0.1038\log t+0.2573\log\log t+9.3675$ for $t\ge e$. Since $C(H)<12$ and $C(t)/t$ decreases on $[H,\infty)$, integrating by parts with the right-continuous count and using $C(t)\le12t/H$ gives
+
+$$
+\begin{aligned}
+\sup_s |(P_H-P_\infty)^{(j)}(s)|
+ &\le \frac1{16}\sum_{\gamma>H} f_j(\gamma)\\
+ &\le \frac1{16}\left[\int_H^\infty f_j(t)M'(t)\,dt
+         +24f_j(H)+\frac{12}{H}\int_H^\infty f_j(t)\,dt\right]
+ < E_j ,
+\end{aligned}
+$$
+
+where the supremum is over the whole search range and $(E_0,E_1,E_2)=(2.60\times10^{-7},0.00581,132)$. The counting error at $H$ contributes at most $12f_j(H)$. In the integral, the counting error is bounded using $\int_H^\infty t(-f_j'(t))\,dt$, which gives the other $12f_j(H)$ and the final integral. [Original zero-count estimate, Corollary 1.2](https://arxiv.org/abs/2107.06506v1)
+
+`CERT` To reproduce the tail constants in rational arithmetic, take $a=1767/100$ and $b_*=2119/10^{11}$. Check $64a^2<H$ and $b_*\sum_{k=0}^{80}a^k/k!>1$, so that $e^{-a}<b_*$. Substitute $t=64q^2$, lower the limit of integration to $a$ and use $M'(64q^2)\le(9+2(q-a)/a)/6$. Put $L_j=\sum_{k=0}^{2j}\binom{2j}{k}a^{2j-k}k!$ and let $U_j$ be the same sum with $(k+1)!$ in place of $k!$. Set
+
+$$
+I_j=128\cdot64^j b_*L_j,\qquad
+J_j=\frac{128\cdot64^j b_*}{6}(9L_j+2U_j/a),\qquad
+F_j=H^j b_*/a .
+$$
+
+It then suffices to compare $(J_j+24F_j+12I_j/H)/16<E_j$.
+
+`ARGUED / CERT` A second tail bound comes from integrating $\Phi$ by parts ten times. In $|z-x|<d=1-|x|$, the reciprocal term at the nearer endpoint has real part at least $1/(2d)$ and the other has real part at least $1/2$. Cauchy's estimate as the radius tends to $d$ gives $|\phi^{(10)}(x)|\le10!d^{-10}e^{3/4-1/(4d)}$. Substitute $u=1/(4d)$ and use $2e^{3/4}<5$ and $\int_0^\infty u^8e^{-u}\,du=8!$ to get $\|\phi^{(10)}\|_1\le D_{10}=5\cdot10!\cdot8!\cdot4^9$. All derivatives of the window vanish at the endpoints, so $|\Phi(y)|\le D_{10}|y|^{-10}$ for $y\ne0$. Apply the same right-closed partial summation with $f(t)=t^{-p}$ and use $2\pi>6$ and $\log(H/(2\pi))<9$ to get
+
+$$
+\sum_{\gamma>H}\gamma^{-p}
+<\frac{H^{1-p}}{6}\left(\frac{9}{p-1}+\frac{1}{(p-1)^2}\right)+\frac{36}{H^p},
+\qquad p=10-j,\quad j=0,1,2 .
+$$
+
+Multiplying by $2\delta^{-9}D_{10}$ bounds the height, slope and curvature tails by $2.302\times10^{-6}$, $0.0518$ and $1185$, respectively, with strict inequalities. The adjacent-grid comparisons below use the tighter contour bounds.
+
+`ARGUED` Put $\rho=10^{-4}$ and $v=(\rho/\delta)^2$. Within each search interval, at distance at least $\rho$ from $\log n$, the full-spectrum height drops by more than $v/3$, since $w_n>1/3$ and $1-e^{-v/(1-v)}\ge v$. This exceeds $2E_0$ plus the full-spectrum height loss at the nearest grid point, which is at most $z_h/(1-z_h)$ for $z_h=(h/(2\delta))^2$. The continuous and grid maxima therefore lie inside the $\rho$-neighborhood. This excludes the search endpoints as well. Since $\phi''(x)=\phi(x)(-2+6x^4)/(1-x^2)^4$, in these neighborhoods $-P_\infty''$ exceeds $m_n=4000,5100,2700$, respectively. For example, insert the lower weight bounds $0.49,0.63,0.34$ into $4096w_n(1-v/(1-v))(2-6v^2)$. As $E_2<m_n$, the truncated profile is strictly concave there. Its derivative vanishes at $\widehat s_n$, and $P_\infty'(\log n)=0$, giving $|\widehat s_n-\log n|<E_1/m_n$.
+
+`CERT` For $n=2,3,5$, compute $2\sum_{k=0}^{39}z^{2k+1}/(2k+1)$ with $z=(n-1)/(n+1)$ and a remainder below $2z^{81}/[81(1-z^2)]$. Use $\log4=2\log2$. These enclosures check the window boundaries and the nearest grid points. Write $d_n=|g_n-\log n|<h/2$. Symmetry and the curvature bound make the full-spectrum reading at $g_n$ at least $m_n h(h/2-d_n)$ higher than either neighbor. The slope tail can change each difference by at most $E_1h$. The remaining gaps strictly exceed $5.4677\times10^{-8},5.8622\times10^{-8},5.9650\times10^{-8}$, respectively. Local strict concavity rules out farther grid points in the neighborhood. To reproduce the peak heights, enclose $\sqrt n$ between $\lfloor\sqrt{n\,10^{40}}\rfloor/10^{20}$ and that value plus $10^{-20}$. Apply $1-x\le e^{-x}\le1-x+x^2/2$ at $x=(d_n/\delta)^2/[1-(d_n/\delta)^2]$ and multiply by $w_n$. Add and subtract $E_0$ and round outwards to the displayed precision. At 128-bit precision the Python interface `arb(20000).zeta_nzeros()` to FLINT 3.6.0 independently returns the exact count $N(20000)=22491$. [FLINT 3.6.0 zero-count program](https://github.com/flintlib/flint/blob/v3.6.0/src/acb_dirichlet/zeta_nzeros.c)
+
+Suppose the absolute reading error at each grid point is at most $10^{-6}$, with either sign allowed at each point. The height-loss comparison still confines the reported peak to the $\rho$-neighborhood after adding $2\times10^{-6}$. The exact grid point can change. Choose the neighbor closer to the center. Between that point and $g_n$, $-P_\infty''<8200$, so the difference in their $P_H$ values is below $8200h^2/2+E_1h<4.7\times10^{-7}$. Starting from exact readings, raising just that neighbor's reading by $10^{-6}$ makes it the highest reported point in its interval. To check the adjacent differences directly from the zeros, use a complete ordinate catalogue with certified analytic multiplicities, and evaluate the finite sum and background integral with error at most $2\times10^{-8}$ on each difference to a neighbor. Global grid optimality follows from the uniform localization and local strict concavity proved above.
+
+`MODEL / CERT` Prescribe clock reports $u_n=b+A g_n$ with $A>0$. Fit an affine clock using the reports at labels $2$ and $3$, with $\widehat A=(u_3-u_2)/\log(3/2)$ and $\widehat b=u_2-\widehat A\log2$. Writing $\alpha=\log2/\log(3/2)$, the held-out label $4$ gives
+
+$$
+\begin{aligned}
+R &= u_4-u_2-\alpha(u_3-u_2),\\
+\frac R{\widehat A}
+  &= \frac{g_4-g_2}{g_3-g_2}\log(3/2)-\log2
+ \in[-5.543238\times10^{-6},-5.543237\times10^{-6}] .
+\end{aligned}
+$$
+
+The same rational log enclosures give the last interval. The negative sign depends on selecting the grid points in the table. Raising just the exact reading at $0.693155$ by $10^{-6}$ moves the selected peak for label $2$ from $0.693145$ to $0.693155$, still within $10^{-4}$ of $\log 2$. Refitting with the selected points changes $R/\widehat A$ from about $-5.543237396\times10^{-6}$ to about $+1.551828189\times10^{-6}$.
+
+Substituting continuous peaks for grid points gives a two-sided bound $|R|/A<5.13\times10^{-6}$ from the location errors. If the three clock reports have additional absolute errors $\epsilon_n$, their contribution to the absolute error in $R$ is at most $(\alpha-1)\epsilon_2+\alpha\epsilon_3+\epsilon_4$, and the error in the fitted gain is at most $(\epsilon_2+\epsilon_3)/\log(3/2)$. The third peak is held out of the clock fit. Its location proof uses $\Lambda(4)=\log 2$.
+
+Using this arithmetic prediction on routes of the minimal arc body calls for independently measured route durations and calibration of the directed observation axis, the conversion to positive lag and the multiplicity-weighted spectral response. One ray class can contain opposite directed endpoints, so a directed reading uses the calibrated axis. The constant-speed law for equal arc lengths constrains the arc-length parametrization. Predicting joint peak shifts also requires the joint observation law for shared or independently redrawn spectral samples. [Directed endpoints and projective readings](appendix-a-cayley-label-information.md#ou-cayley-squared-orthogonal-projections)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **Can four prime powers test a population of unlabelled observer clocks?** `MODEL` Control the master delay $t$. Each acquisition draws a constant rate $\nu=0,1,1/2,1/3$ independently of the other acquisitions and of the spectral sample. Let $w_0$ be the fraction of stopped clocks and $w_d$ the fraction running at $1/d$. The fractions are nonnegative and sum to one. In the centered Poisson preparation of width one, set $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$, counting positive ordinates with multiplicity. With a known delay origin the instrument measures the mean $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$. Multiply a normalized cosine mean by the calibrated $Y(0)$ first. The cited frozen declaration places the real part of each nontrivial zero at $1/2$. The experiment specifies the rates and the sampling law. [Critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Explicit formula for paired zeros](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -418,58 +506,9 @@ Put $B_I=\sum_{n\ge2}\Lambda(n)(\log n)n^{-a}<\infty$. Choose a finite grid in $
 
 ## Complete delay curves, short intervals and finite samples {#prime-local-what-delay-data-identify}
 
-<a id="prime-local-all-delay-clock-law"></a>
-
-**What can the full delay curve recover when the possible clock rates are unknown?** `MODEL` On each preparation draw a rate $X$ in $[0,1]$, hold it fixed for that run, and draw the zero independently. Use the [centered Poisson spectrum](ch03-s04-s09-s01-prime-jump-calibration.md#jump-observer-clock-mixture) as a reference and put $Y(t)=\sum_{\gamma>0}2\cos(\gamma t)/(1+\gamma^2)$, counting positive ordinates with multiplicity. The frozen critical-line input supplies the zero interpretation of this spectral readout. The experiment supplies the exact mean $G(t)=\mathbb E Y(Xt)$ at every delay. For example, half the clocks stopped and half running at $1/4$ give $G(t)=[Y(0)+Y(t/4)]/2$.
-
-`ARGUED` For $0<a<1$ put $I_a(H)=\int_0^\infty [Y(0)-H(t)]t^{-1-a}\,dt$. The kernel integral $K_a=\int_0^\infty(1-\cos u)u^{-1-a}\,du$ is positive and finite because the numerator is bounded by $u^2/2$ near zero and by two at infinity. Changing variables in each nonnegative term and applying Tonelli's theorem to the sum and expectation gives
-$$
-I_a(Y)=K_a\sum_{\gamma>0}\frac{2\gamma^a}{1+\gamma^2},\qquad
-\frac{I_a(G)}{I_a(Y)}=\mathbb E X^a .
-$$
-The classical zero-counting bound $N(T)=O(T\log T)$ ensures convergence. The contribution on $2^k\le\gamma<2^{k+1}$ is $O((1+k)2^{-k(1-a)})$. A stopped clock contributes zero to the numerator. In the example the integral ratio at $a=1/2$ is $1/4$. [Fractional absolute moments from characteristic functions](https://arxiv.org/abs/1809.07460)
-
-Let $M(z)=\int_{(0,1]}x^z\,d\mu(x)$ for the probability law $\mu$ of the rates. It is holomorphic on $\operatorname{Re}z>0$ since $x^b|\log x|^k$ is bounded for each lower bound $b>0$ on the real part and each fixed $k$. Two laws giving the same complete delay curve agree on $M(a)$ for $0<a<1$, hence throughout the half-plane. All their positive integer moments agree, and their total probability fixes the zeroth moment. Uniform polynomial approximation of continuous functions on $[0,1]$ gives equality of the laws. The stopped fraction also equals $1-\lim_{a\downarrow0}M(a)$. This uniqueness result uses exact means over all delays.
-
-<a id="prime-local-finite-window-stopped-fraction"></a>
-
-**How much of the clock population is actually stopped if the main clock is observed only up to $T$?** `MODEL` Keep the independent sampling of the [full delay curve](#prime-local-all-delay-clock-law) and denote the stopped fraction by $p_0=\Pr(X=0)$. Divide the positive spectral weights $2/(1+\gamma^2)$ by $Y(0)$ and draw the ordinate $\gamma$ from this probability law. Then $F(t)=G(t)/Y(0)=\mathbb E\cos(\gamma Xt)$. Average under a triangular time window, defining $\operatorname{sinc}(u)=\sin(u)/u$ with value one at zero. Integrating each cosine gives
-$$
-A_T=\frac2T\int_0^T(1-t/T)F(t)\,dt
-=\mathbb E\operatorname{sinc}^2(\gamma XT/2).
-$$
-`ARGUED` Every stopped clock contributes one. Each running clock makes a nonnegative contribution tending to zero as $T\to\infty$. Bounded convergence gives $A_T\ge p_0$ and $A_T\to p_0$. If all running rates share a lower bound $\eta>0$ and $\gamma_1$ is the least positive ordinate, then
-$$
-0\le A_T-p_0\le(1-p_0)\min\left(1,\frac{4}{\gamma_1^2\eta^2T^2}\right).
-$$
-A uniform error $\epsilon$ in the normalized means introduces at most $\epsilon$ error in $A_T$, because the time window is nonnegative and integrates to one.
-
-Arbitrarily slow clocks give a finite-window ambiguity. Compare a population of stopped clocks with one running at a fixed small rate $x>0$. Their stopped fractions are one and zero. For any spectral cutoff $H>0$ the maximum separation of the normalized means satisfies
-$$
-\sup_{0\le t\le T}|1-\mathbb E\cos(\gamma xt)|
-\le \tfrac12 (xTH)^2+2\Pr(\gamma>H).
-$$
-First control the spectral tail by choosing $H$, then decrease $x$. The separation throughout the observation window can be made smaller than any positive error tolerance. For fixed $T$ and any such tolerance there is therefore a noisy record compatible with both populations. The worst-case absolute error in estimating the stopped fraction is at least $1/2$.
-
-<a id="prime-local-clock-law-local-logarithm"></a>
-
-**How much of the clock-rate law is present in an exact short-delay curve before the first prime-power jump?** `MODEL` Keep the [independently sampled rate](#prime-local-all-delay-clock-law) $X\in[0,1]$. On $0<s<\log2$ the [paired-zero explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives
-$$
-Y''(s)-Y(s)=-2\cosh(s/2)+\frac{e^{-s/2}}{1-e^{-2s}}.
-$$
-Subtracting $1/(2s)$ from the right side leaves a function analytic at zero. The same differential operator applied to $\sinh(s)\log s$ gives $2\cosh(s)/s-\sinh(s)/s^2=1/s+O(s)$ with analytic remainder. Subtract half this logarithmic solution from $Y$. The resulting linear ordinary differential equation has an analytic forcing term at zero, so its solution is an analytic particular solution plus a homogeneous one. Thus for small positive $s$,
-$$
-Y(s)=H(s)+\tfrac12\sinh(s)\log s,\qquad H(0)=Y(0),
-$$
-with $H$ analytic at zero.
-
-`ARGUED` Substituting $s=Xt$ and taking expectations gives $G(t)=A(t)+\tfrac12\log t\,\mathbb E\sinh(Xt)$. The function $A$ is analytic at zero. The series for $H(Xt)$ converges uniformly on a small disk, and boundedness of $X|\log X|$ controls the series for $\sinh(Xt)\log X$, using its continuous limit at $X=0$. The coefficient of $t^{2k+1}\log t$ is therefore
-$$
-\frac{\mathbb E X^{2k+1}}{2(2k+1)!},\qquad k=0,1,2,\ldots .
-$$
-For example, the $t\log t$ coefficient is half the mean rate. If a nonzero analytic coefficient starts at order $n$, multiplying it by $\log t$ produces an unbounded $n$th derivative. This makes the decomposition into analytic and logarithmic parts unique. The same ordinary differential equation extends $H(s)=Y(s)-\sinh(s)\log(s)/2$ real analytically throughout $0<s<\log2$. On each interior compact interval the bound $0\le X\le1$ also gives a real analytic mean. Exact readings on any nonempty open subinterval therefore determine the logarithmic coefficients near zero.
-
-These odd moments suffice to determine the rate law. Push the measure $x\,d\mu(x)$ forward under $x\mapsto x^2$ on $[0,1]$. Its $k$th moment is $\mathbb E X^{2k+1}$. Polynomial approximation on the compact interval determines that measure. It recovers $\mu$ on every interval bounded away from zero, and total probability determines the mass at zero. This conclusion uses an entire open interval of exact means. [Finite windows and readout error](#prime-local-finite-window-stopped-fraction)
+- <a id="prime-local-all-delay-clock-law"></a> [What can the full delay curve recover when the possible clock rates are unknown?](ch03-s04-s09-clock-duration-splits.md#duration-observation-all-delay-clock-law)
+- <a id="prime-local-finite-window-stopped-fraction"></a> [How much of the clock population is actually stopped if the main clock is observed only up to $T$?](ch03-s04-s09-clock-duration-splits.md#duration-observation-finite-window-stopped-fraction)
+- <a id="prime-local-clock-law-local-logarithm"></a> [How much of the clock-rate law is present in an exact short-delay curve before the first prime-power jump?](ch03-s04-s09-clock-duration-splits.md#duration-observation-clock-law-local-logarithm)
 
 <a id="prime-local-clock-finite-exact-alias"></a>
 
@@ -671,42 +710,9 @@ For a calibrated exact frequency and circular phase error at most $\epsilon$, th
 
 ## Measuring rate moments and detecting dark-port events {#prime-local-clock-moments-and-detection}
 
-<a id="prime-local-mean-clock-three-samples"></a>
-
-**How accurately can three noisy delay readings measure the mean clock rate?** `MODEL` Use the [logarithmic coefficient for the mean rate](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) and take the unnormalized readings $G(0),G(t),G(2t)$ with $0<t\le1/4$. The three delays give the estimator
-$$
-D_t=\frac{G(2t)-2G(t)+G(0)}{t\log2}.
-$$
-`ARGUED` On $0<s\le1/2$ the explicit formula gives $Y''(s)=1/(2s)+E(s)$ with $|E(s)|\le3$. In detail, $|Y(s)|<0.047$ and $2\cosh(s/2)\le2\cosh(1/4)$. The remaining difference satisfies
-$$
-\left|\frac{e^{s/2}}{2\sinh s}-\frac1{2s}\right|
-\le\frac{e^{1/4}}4+\frac{s\cosh(1/2)}{12},
-$$
-using $e^{s/2}-1\le se^{1/4}/2$ and $\sinh s-s\le s^3\cosh(1/2)/6$. The curve $Y(xs)$ for a running rate $x>0$ has singular curvature $x/(2s)$ and a remainder bounded by $3x^2$. The function $(x/2)s\log s$ extends continuously to zero and has three-point difference $xt\log2$. After its subtraction the remaining difference integrates the curvature against a triangle of base $2t$ and area $t^2$. A stopped clock has zero difference. It follows that
-$$
-|D_t-\mathbb E X|\le \frac{3t\,\mathbb E X^2}{\log2}.
-$$
-If all three absolute readout errors are at most $\epsilon$, the total error is at most $(3t+4\epsilon/t)/\log2$. Taking $\epsilon=10^{-6}$ and $t=2\sqrt{\epsilon/3}$ gives a bound below $0.0100$. The running rates may approach zero arbitrarily closely.
-
-<a id="prime-local-clock-shared-orthogonal-signs"></a>
-
-**Does the observer repeat a readout on a shared path or draw the path anew each time?** `MODEL` In the [flat-spacetime return protocol](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget), fix the laboratory duration $T$ and the midpoint time $T/2$. For each selected path setting $\nu$, set the midpoint displacement magnitude to $d=\nu cT/(1+\nu^2)$ and use constant straight-line velocity on each leg. Write $X=\tau/T=(1-\nu^2)/(1+\nu^2)$ for the route's proper-time fraction. Calibrate the axes in the [two ideal projective measurements](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-retained-clock-angle) so that the cosine of their angle is $n\cdot m=X$, and retain the sign product $U=st$. Several independently prepared qubits can use the same path setting, with identity evolution between each pair of measurements. The apparatus specifies the relation between the clock and the axes.
-
-`ARGUED` Each preparation has $\mathbb E[U\mid X]=X$. Two preparations sharing a path and independent conditional on it give $\mathbb E[U_1U_2]=\mathbb E X^2$. Redrawing the path independently for each gives $(\mathbb EX)^2$. The difference is the variance of clock rates across paths. Choosing $\nu=1/2$ and $\nu=1/3$ with equal probability gives rates $3/5$ and $4/5$. Both protocols have single-copy mean $7/10$, while their two-copy product means are $1/2$ and $49/100$. Recording only whether $U_1$ and $U_2$ agree gives a difference of $1/200$ in agreement probability.
-
-For $k$ preparations conditionally independent on a shared path, the same argument gives $\mathbb E\prod_{i=1}^kU_i=\mathbb E X^k$. If a separate experiment takes the same rate law and samples its zeros independently, the odd-$k$ readings can be checked against the [logarithmic coefficients before the first prime jump](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). In the example the three-copy product has mean $91/250$, predicting coefficient $91/3000$ for $t^3\log t$ in the zero curve.
-
-<a id="prime-local-six-delay-third-clock-moment"></a>
-
-**Can six delays distinguish the third rate moment from the mean rate?** `MODEL` Choose $t,2t,4t,8t,16t,32t$, all before the first prime-power jump. Define the dilation $(Ef)(t)=f(2t)$ and combine the [early-delay means](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) by $P(E)=(E-1)(E-2)^2(E-4)(E-8)$. Since $E(t^k)=2^kt^k$, this cancels all polynomials of degree at most three. On $t\log t$ the first factor $E-2$ leaves $2t\log2$, which the second copy cancels.
-
-`ARGUED` Apply $E-8$ first to $t^3\log t$, leaving $8t^3\log2$. The remaining factors multiply $t^3$ by $(8-1)(8-2)^2(8-4)=1008$. The original coefficient is $\mathbb E X^3/12$, so
-$$
-\frac{P(E)G(t)}{672(\log2)t^3}=\mathbb E X^3+O(t),\qquad t\downarrow0.
-$$
-The analytic terms of order four and higher contribute $O(t^4)$, and the next logarithmic remainder is $O(t^5(1+|\log t|))$. These bounds hold uniformly over rate laws on $[0,1]$. On a fixed small disk the series for $H(Xt)$ is uniformly bounded, and $X^k|\log X|\le1/(ke)$ for $k\ge1$, with $e$ the base of the natural logarithm.
-
-The absolute coefficients of the polynomial $P$ sum to $(1+1)(1+2)^2(1+4)(1+8)=810$. If each raw mean has absolute error at most $\epsilon$, the additional third-moment error is at most $810\epsilon/[672(\log2)t^3]$. For sufficiently small error, taking $t=\epsilon^{1/4}$ gives total error $O(\epsilon^{1/4})$ for this six-point estimator.
+- <a id="prime-local-mean-clock-three-samples"></a> [How accurately can three noisy delay readings measure the mean clock rate?](ch03-s04-s09-clock-duration-splits.md#duration-observation-mean-clock-three-samples)
+- <a id="prime-local-clock-shared-orthogonal-signs"></a> [Does the observer repeat a readout on a shared path or draw the path anew each time?](ch03-s04-s09-clock-duration-splits.md#duration-observation-clock-shared-orthogonal-signs)
+- <a id="prime-local-six-delay-third-clock-moment"></a> [Can six delays distinguish the third rate moment from the mean rate?](ch03-s04-s09-clock-duration-splits.md#duration-observation-six-delay-third-clock-moment)
 
 <a id="prime-local-clock-stopped-dark-port"></a>
 

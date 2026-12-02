@@ -132,6 +132,7 @@
     - [H.1.1 Rate Moments and Curvature Signs from Finite Volume Readings](appendix-h-regge-volume-readings.md)
   - [H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
     - [H.2.1 Reflection Positivity and Elapsed Time for Native Arc Paths](appendix-h-native-reflection-and-elapsed-time.md)
+      - [Pointwise Asymptotics of Native Source-Held Returns](appendix-h-native-pointwise-return.md)
     - [A Uniform Negative Reflection Certificate on a Fixed Native Orbit](appendix-h-native-uniform-reflection-certificate.md)
     - [H.2.2 A Randomized Hopf Readout with Positive Reflection Form](appendix-h-randomized-hopf-readout.md)
     - [H.2.3 Positive Transfer on the Intrinsic Arc Body](appendix-h-actual-guarded-intrinsic-epoch.md)

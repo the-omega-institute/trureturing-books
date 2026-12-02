@@ -449,6 +449,42 @@ $$
 
 图标架中的行列式联络为 $i\,d\arg\det B_W/2$。行列式相位沿每条闭路的绕数均为四的倍数，所以在每个连通分支上都可取连续平方根。将图标架的体积元除以这个单位平方根，就得到平行相位，每个分支尚可乘一个常相位。沿站点规范轨道，行列式恒定，且 $\det W(g)=1$ 保证连通的站点规范群保持参考体积元，故所得相位规范等变，也适用于由站点变换闭合的路径。其余时间动量成对给出互补行列式体积元，若出现时间动量 $\pi$，相应块的主对数给出平行相位。这里的 $s$ 标记静态构型。将[体积一致的局域性界](ch07-s02-lattice-weyl-and-taste-matching.md#ou-plaquette-frame-local-current)推广到自由轨道的一个全维邻域或整个容许小方格域，仍是开放问题。[有限格链构造与估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299681255)
 
+## Wilson 行列式的磁通扇区 {#ou-wilson-torus-flux-sectors}
+
+`ARGUED` **哪些环面磁通扇区具有有限体积相位？** 取质量 $-1$ 的 Wilson 算子的正谱投影，各权共用一个固定的标量边界特征标。对定义表示 $E$ 与格面 $P_{ij}(x)$，记 $S_*=\sum_{i<j}\max_x\|I-E(P_{ij}(x))\|_{\rm op}$。在有限矩形周期四维格上取 $T=U(1)^r$，整数物质权为 $\lambda$，重数为 $M_\lambda$。令 $L=\max(\{1\}\cup\{\|\lambda\|_1:M_\lambda>0\})$，并要求各定义圆特征标直和中的缺陷满足 $S_*<1/(5L)$。定义
+
+$$
+ B_1=\sum_\lambda M_\lambda\lambda,\qquad
+ T_3(A,B,C)=\sum_\lambda M_\lambda\lambda(A)\lambda(B)\lambda(C).
+$$
+
+在六个磁通向量为 $m_{ij}\in\mathbb Z^r$ 的非空扇区上，存在光滑、对站点规范群等变的行列式单位截面，当且仅当 $B_1=0$ 且对所有 $i<j$ 和所有 $A,B\in\mathbb R^r$ 均有 $T_3(m_{ij},A,B)=0$。由后两个变量的双线性，只需在整数余特征基上检验。特别地，零磁通扇区只要求一次荷和消失。例如电荷 $(1,1,-2)$ 在整个零磁通扇区上存在光滑有限体积相位，而在每个容许的非零磁通扇区上有非零第一 Chern 类。
+
+为将扇区约化到绕行角，记定义表示中的主值格面角为 $F$，其平移平均为 $\bar F$。每个立方胞六个面角的带号和的绝对值均小于 $2\pi$，因此 Bianchi 恒等式提升为实数上的 $dF=0$。差 $F-\bar F$ 的所有周期为零。在 $d$ 的像上选择固定的线性右逆，解 $dA=F-\bar F$。逐链乘以 $\exp(-isA_e)$、$0\le s\le1$，将面角插值到 $\bar F$，各面方向原有的最大缺陷始终仍是上界。这给出到常曲率场的规范等变形变收缩。两个常曲率场相差一个平坦余循环。在生成树上固定标架就能消去保持基点的规范变换，留下四个周期特征标构成的环面 $\mathcal T=T^4$ 及剩余常规范群 $T$。
+
+对单权记 $B_\lambda=\sum_{i<j}\lambda(m_{ij})x_i x_j$、$M_\lambda^{\rm mix}=\sum_j\alpha_j(\lambda)x_j$，其中 $x_i$ 与 $\alpha_j(\lambda)$ 分别为空间与周期特征标的归一化一次类。将光滑常曲率参考线与普适平坦族张量。插入站点并移至最终位置时，新矩形格面的面积均是旧面面积的一个比例，故 $R$ 的缺陷和仍由 $L S_*$ 控制，任意细的真实采样都具有相同的约化质量类。在指标比较中沿空间积分三次 Chern 特征得绕行环面上的普通行列式类 $c_1=-\frac12\sum_\lambda M_\lambda\int_{T^4}B_\lambda(M_\lambda^{\rm mix})^2$。在两个不同绕行方向的余特征 $A,B$ 上，其系数除定向符号外为 $T_3(m_{ij},A,B)$，其中 $i,j$ 是互补的两个空间方向。绕行环面的上同调无挠，故这些检验检出整数类。
+
+由各磁通扇区的正谱秩，剩余常规范群在行列式上的特征标为 $2|\Gamma|B_1-\sum_\lambda M_\lambda\lambda\,\operatorname{Pf}(\lambda(m))$，其中 $\operatorname{Pf}(\lambda(m))=\frac12\int_{T^4}B_\lambda^2$ 采用给定的空间定向。绕行环面上的类消失时，将 Pfaffian 和作用于余特征会得到若干含两个磁通向量的带号三次配对，它们均为零。这时行列式特征标平凡当且仅当 $B_1=0$。绕行环面切片上的普通单位截面可通过保基点规范作用和上述等变同伦延拓。该构造给出固定体积上的相位存在性，测度流的衰减界仍需额外分析。[逐磁通判据与常曲率约化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301648337)
+
+`ARGUED` **真空分支上的表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，存在一个充分小且依赖于表示的格面缺陷阈值，使所有有限矩形周期格的自由场分支都具有光滑、站点规范等变的 Wilson 行列式单位截面，当且仅当
+
+$$
+ \det R=1,\qquad
+ \operatorname{ch}_3(R)\in\mathbb Q\,u^3,\qquad u=c_1(C).
+$$
+
+这些条件在所有 $\det C$ 空间磁通为零的弱场扇区中也充分。特别地，纯中央三次迹可在此有限体积真空检验下保留。
+
+令 $\pi(g)=\det C(g)$。其群截面 $j(z)=(\operatorname{diag}(z,1,1),\operatorname{diag}(z^{-1},1))$ 把 $u$ 拉回为圆的生成元，并把 $b=c_2(C)$、$c=c_2(V)$ 和 $d=c_3(C)$ 拉回为零。表示 $R_{\rm ab}=(R\circ j)\circ\pi$ 由行列式线的各次幂组成。在上述条件下，$R-R_{\rm ab}$ 的第一及第三 Chern 特征均为零。在定义块 $E=C\oplus V$ 中，一个充分界为 $S_E<1/(5\max(1,L_R,3L_j))$，其中 $L_R$ 控制 $E,E^*$ 的张量长度，$L_j$ 控制 $R\circ j$ 各权的绝对值。因子三来自 $|\det C(g)-1|\le3\|E(g)-I\|_{\rm op}$。对这一虚表示仍可作同样的 $\operatorname{Sq}^2c_2$ 模二计算，并应用整数六维骨架论证。因此在所有充分弱的扇区上，两条 Wilson 行列式线之比具有等变单位截面。$R_{\rm ab}$ 的线从一次荷和为零的阿贝尔零磁通扇区拉回，由磁通环面判据可取等变截面。两者相乘即得所需截面。[磁通环面判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301648337) · [一般表示与整数六维骨架论证](ch07-s02-lattice-weyl-and-taste-matching.md#ou-wilson-general-matter-criterion)
+
+为证必要性，写 $\operatorname{ch}_3(R)=A d+B u b+C_0 u c+D u^3$。三个参数曲面可在空间丛平凡的条件下检测前三个系数。先在 $S^2\times T^4$ 上用度一压缩映射拉回 $S^6$ 的殆复切丛作为 $C$，并取 $V$ 平凡，得到积分 $2A$。余下两项取参数圆 $s,t$，用 $c_1(L)=v=ds\,dx_0$ 的 Poincaré 线 $L$，以及 $c_2(K)=k=dt\,dx_1dx_2dx_3$ 的四元数线 $K$。后者沿通向 $S^4$ 的度一压缩映射拉回。取 $C=L\oplus K$、$V=L^{-1}\oplus\mathbf1$ 时，$u=v$、$b=k$、$c=0$、$d=vk$，除定向符号外检测 $A+B$。取 $C=L^2\oplus\mathbf1^2$、$V=L^{-1}\otimes K$ 时，$u=2v$、$b=d=0$、$c=k$，检测 $2C_0$。各站点限制的行列式类都为零，在参数曲面上均为平凡 $G$ 丛。令压缩映射在基参数的空间切片上取常值，且令该处的竖直联络平坦、完整绕行的平行移动为恒等。此时在该参数取平行标架即可使链全为恒等。在每个紧参数族上，各空间格面的缺陷一致为 $O(N^{-2})$。由相对质量与族指标比较，这些积分在定向符号外就是普通第一 Chern 数。因此三个系数都须消失，而自由场稳定子又要求 $\det R=1$。[真空扇区判据与三个测试族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301769680) · [相对质量比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+`ARGUED` **经过指定光滑背景的分支。** 固定任意光滑空间 $G$ 丛 $P_0$ 及其联络，令 $m=c_1(C_0)$。固定依赖于表示的充分小的格面缺陷阈值。对每个充分细的周期 $N^4$ 格上含该背景真实采样的分支，若 $m=0$ 则适用真空判据，若 $m\ne0$ 则三次项须全部消失。两种情形都要求 $\det R=1$。事实上，常中央圆在两个定义表示块上按 $(z^2 I_3,z^{-3} I_2)$ 作用。采样场中电荷 $q$ 的正谱秩为 $2N^4\dim R_q-\operatorname{ind}D^+_{R_q(P_0)}$。连续体指标固定，因此非零的中央线性迹在大 $N$ 时给出非零行列式权。
+
+三个非中央系数也都能经过这个指定背景来检验。在 $S^2\times T^4$ 上，取一个避开基参数切片的六维球，用 $TS^6$ 的 $SU(3)$ 粘接映射在此球内重粘色丛。由切除原理，只有六次特征积分改变，于是检出 $2A$。再将 $P_0$ 在 $S^1_{x_0}\times B^3_{123}$ 上平凡化。在色块或弱块中使用度一映射 $B^3/\partial B^3\to SU(2)$ 构成规范变换，取其参数为 $t$ 的映射环面。在 $S^1_t\times T^3_{123}$ 上，由相对 $S^4$ 粘接可知受影响的第二 Chern 类增添周期 $\pm1$，另一块没有 $t$ 分量。令 $p=c_1(L)=ds\,dx_0$，将色块与弱块分别同 $L^2,L^{-3}$ 张量，以加入独立参数 $s$。新的行列式类为 $m+6p$。当 $A=0$ 时，两个混合检验分别读出 $\pm6B,\pm6C_0$，与原有空间瞬子数无关。
+
+若 $m_{kl}\ne0$，对互补方向 $i,j$ 同时取两个中央平坦扭转，使 $p=ds\,dx_i+dt\,dx_j$。此时 $|\int(m+6p)^3|=216|m_{kl}|$，故在该扇区还要求纯三次系数 $D$ 消失。这些测试曲面在所有站点处的 $G$ 丛均平凡，取站点标架后得到普通光滑弱链。可在基参数切片上指定原竖直联络，使测试族确实经过原采样配置。行列式磁通非零时，充分性来自一般表示的全扇区判据；磁通为零时，使用上文经过行列式圆的分解。充分细的格距阈值允许依赖给定的空间数据。[经过任意光滑背景的测试族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301830071) · [一般表示的全扇区判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301420068)
+
 ## 普通 Wilson 参数族的特征类 {#ou-ordinary-wilson-characteristics}
 
 固定站点指标比较计算原格上的约化类，下文的上界在原格上成立。达到上界的参数族取自固定光滑环面数据的充分细采样。[第 7.2 节的固定站点指标比较](ch07-s02-lattice-weyl-and-taste-matching.md#ou-ordinary-wilson-index)

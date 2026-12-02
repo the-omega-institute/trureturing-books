@@ -183,6 +183,94 @@ $$
 
 `CERT` 取 $M=32$，枚举所有 $n=p^k\le32$ 并将它们按三元组分组，恰有五组属于 $\mathcal A$。用整数交叉相乘比较上面两个最小值，得到 $R_{32}=32/31$，由 $(2,4,8)$ 与 $(8,16,31)$ 达到；$D_{32}=289/288$，由 $(9,17,32)$ 达到。两个阈值都允许在边界处构造无法判定的中点读数，对分别指定的观测量是锐的。
 
+<a id="prime-local-smooth-three-peak-cutoff"></a>
+
+**截高两万时，三处平滑峰能定位多准？** 跳跃的位置可以定钟的刻度。把跳跃对应的点质量用光滑窗展开成峰，还能问有限频带和采样网格各会把位置移开多少。以下三个搜索区间的标签预先给定，使用的是峰位。
+
+`ARGUED` 取半宽 $\delta=1/64$，令 $\phi(x)=\exp(1-1/(1-x^2))$（$|x|<1$），窗外取零。窗顶为一。定义 $\Phi(y)=\int_{-1}^1\phi(x)\cos(yx)\,dx$，沿用 §G.5.2 的正轴背景 $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$。在角频率约定下，校正读数为
+
+$$
+P_H(s)=\int_{-\delta}^{\delta}\phi(x/\delta)B(s+x)\,dx
+       -2\delta\sum_{0<\gamma\le H}\Phi(\delta\gamma)\cos(s\gamma).
+$$
+
+取 $H=20000$，求和包含截至 $H$ 的每个实际正纵标，按解析重数计，因子 $2$ 纳入了共轭零点。冻结的经典 RH 给出实部 $1/2$。在 $1/2$ 处交错 $\eta$ 级数为正，且 $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$，所以零纵标无贡献。在显式公式中用正负平移各半权的测试函数 $\bigl[\phi((u-s)/\delta)+\phi((u+s)/\delta)\bigr]/2$，得到完整谱的读数
+$P_\infty(s)=\sum_{n=2}^4 w_n\phi((s-\log n)/\delta)$，其中 $w_n=\Lambda(n)/\sqrt n$，von Mangoldt 函数在素数幂 $p^k$（$k\ge1$）处取值 $\log p$，其余取零。测试窗避开原点，其变换 $\delta\Phi(\delta\gamma)\cos(s\gamma)$ 是整函数，在每条固定水平带内快速衰减。正负两侧的半权重合起来，每个素数幂恰贡献一份质量。在整个搜索范围内只有 $2,3,4$ 的窗会进入，各自完整落在下表对应区间的内部。极点和 Gamma 背景在截断时仍用原积分。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [§G.5.2 正轴显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Carneiro、Chandee 与 Milinovich，2013 年预印本，引理 5](https://arxiv.org/abs/1309.1526v1)
+
+`ARGUED / CERT` 每个闭区间上的连续全局极大点 $\widehat s_n$ 唯一。固定 $h=10^{-5}$，只在落入各区间的半步网格 $(k+1/2)h$（$k\in\mathbb Z$）上取样，每个区间也只有一个最高格点 $g_n$。距离以对数单位计，峰高包围对应格点读数。
+
+| $n$ | 搜索区间 | $\lvert\widehat s_n-\log n\rvert$ 严格上界 | $g_n$ | $P_H(g_n)$ 的包围 |
+| --- | --- | ---: | ---: | --- |
+| $2$ | $[2/3,9/10]$ | $1.453\times10^{-6}$ | $0.693145$ | $[0.490128802,0.490129323]$ |
+| $3$ | $[9/10,5/4]$ | $1.140\times10^{-6}$ | $1.098615$ | $[0.634283821,0.634284342]$ |
+| $4$ | $[5/4,17/12]$ | $2.152\times10^{-6}$ | $1.386295$ | $[0.346573329,0.346573850]$ |
+
+`ARGUED` 由窗的傅里叶衰减控制被截去的尾项。对 $y>0$，用窗在区间内部的解析延拓，把 $\int_{-1}^1\phi(x)e^{iyx}\,dx$ 的积分路径移到 $z=x+i(1-|x|)$。路径位于闭单位圆盘，在 $z=i$ 处接触圆周，延拓的被积函数在该点解析。端点用趋于零的短弧连接，弧上 $|\phi(z)|$ 一致有界。令 $d=1-|x|$，在 $2/(1-z^2)=1/(1-z)+1/(1+z)$ 中，靠近端点的一项实部等于 $1/(2d)$，另一项实部至少为 $1/2$。于是
+
+$$
+|\Phi(y)|\le 2\sqrt2\,e^{3/4}\int_0^1 e^{-1/(4d)-yd}\,dd
+\le \frac{2\sqrt\pi\,e^{3/4}e^{-q}}{q\sqrt{q-1}},\qquad q=\sqrt y>1.
+$$
+
+第二步延长积分至 $d>0$，代入 $d=e^u/(2q)$ 并把 $u$ 的两半合并。积分化为 $q^{-1}\int_0^\infty\cosh(u)e^{-q\cosh(u)}\,du$，用 $1+u^2/2\le\cosh u\le e^{u^2/2}$ 即得高斯上界。
+
+对 $t\ge H$ 有 $\sqrt{t/64}>17$，且 $2\sqrt\pi\,e^{3/4}<8$。设 $f_j(t)=t^j e^{-\sqrt{t/64}}/\sqrt{t/64}$，$j=0,1,2$，各项均正且递减。尾部绝对可和，允许逐项求导至二阶。令 $N(t)$ 按重数计 $0<\gamma\le t$，$M(t)=t(\log(t/(2\pi))-1)/(2\pi)$。Hasanalizade、Shen 与 Wong 给出 $|N(t)-M(t)|\le C(t)=0.1038\log t+0.2573\log\log t+9.3675$（$t\ge e$）。由于 $C(H)<12$ 且 $C(t)/t$ 在 $[H,\infty)$ 递减，对右闭计数分部积分并用 $C(t)\le12t/H$，得
+
+$$
+\begin{aligned}
+\sup_s |(P_H-P_\infty)^{(j)}(s)|
+ &\le \frac1{16}\sum_{\gamma>H} f_j(\gamma)\\
+ &\le \frac1{16}\left[\int_H^\infty f_j(t)M'(t)\,dt
+         +24f_j(H)+\frac{12}{H}\int_H^\infty f_j(t)\,dt\right]
+ < E_j ,
+\end{aligned}
+$$
+
+其中上确界取整个搜索范围，$(E_0,E_1,E_2)=(2.60\times10^{-7},0.00581,132)$。计数在 $H$ 处的边界项最多为 $12f_j(H)$，积分中的计数余项由 $\int_H^\infty t(-f_j'(t))\,dt$ 给出第二个 $12f_j(H)$ 和最后的积分。[零点计数原文，推论 1.2](https://arxiv.org/abs/2107.06506v1)
+
+`CERT` 尾界可用有理数复算。取 $a=1767/100$、$b_*=2119/10^{11}$。检验 $64a^2<H$ 和 $b_*\sum_{k=0}^{80}a^k/k!>1$，故 $e^{-a}<b_*$。以 $t=64q^2$ 换元，将积分下限降至 $a$，用 $M'(64q^2)\le(9+2(q-a)/a)/6$。置 $L_j=\sum_{k=0}^{2j}\binom{2j}{k}a^{2j-k}k!$，$U_j$ 为同一和式将 $k!$ 换为 $(k+1)!$。定义
+
+$$
+I_j=128\cdot64^j b_*L_j,\qquad
+J_j=\frac{128\cdot64^j b_*}{6}(9L_j+2U_j/a),\qquad
+F_j=H^j b_*/a .
+$$
+
+比较 $(J_j+24F_j+12I_j/H)/16<E_j$ 即可。
+
+`ARGUED / CERT` 另一种尾界来自对 $\Phi$ 分部积分十次。在 $|z-x|<d=1-|x|$ 内，靠近端点的倒数项实部至少为 $1/(2d)$，另一项实部至少为 $1/2$。让 Cauchy 估计的半径趋于 $d$，得 $|\phi^{(10)}(x)|\le10!d^{-10}e^{3/4-1/(4d)}$。以 $u=1/(4d)$ 换元，再用 $2e^{3/4}<5$ 和 $\int_0^\infty u^8e^{-u}\,du=8!$，得 $\|\phi^{(10)}\|_1\le D_{10}=5\cdot10!\cdot8!\cdot4^9$。窗在端点的各阶导数均为零，故 $|\Phi(y)|\le D_{10}|y|^{-10}$（$y\ne0$）。以 $f(t)=t^{-p}$ 作同样的右闭计数分部求和，用 $2\pi>6$ 和 $\log(H/(2\pi))<9$，得
+
+$$
+\sum_{\gamma>H}\gamma^{-p}
+<\frac{H^{1-p}}{6}\left(\frac{9}{p-1}+\frac{1}{(p-1)^2}\right)+\frac{36}{H^p},
+\qquad p=10-j,\quad j=0,1,2 .
+$$
+
+乘以 $2\delta^{-9}D_{10}$，高度、斜率和曲率尾界分别小于 $2.302\times10^{-6}$、$0.0518$、$1185$。下述相邻格点比较用较紧的轮廓界。
+
+`ARGUED` 令 $\rho=10^{-4}$、$v=(\rho/\delta)^2$。在每个区间内，距 $\log n$ 至少 $\rho$ 时全谱高度损失大于 $v/3$，因为 $w_n>1/3$ 且 $1-e^{-v/(1-v)}\ge v$。这超过 $2E_0$ 加上离中心最近格点的全谱高度损失，后者至多为 $z_h/(1-z_h)$，其中 $z_h=(h/(2\delta))^2$。所以连续和网格的最高点都进入 $\rho$ 邻域，包括搜索区间两端在内的外部点都被排除。由 $\phi''(x)=\phi(x)(-2+6x^4)/(1-x^2)^4$，在各邻域内 $-P_\infty''$ 分别大于 $m_n=4000,5100,2700$。例如以 $w_n$ 的下界 $0.49,0.63,0.34$ 代入 $4096w_n(1-v/(1-v))(2-6v^2)$ 即可检验。因 $E_2<m_n$，截断峰局部严格凹。在 $\widehat s_n$ 处 $P_H'=0$，而 $P_\infty'(\log n)=0$，故 $|\widehat s_n-\log n|<E_1/m_n$。
+
+`CERT` 对 $n=2,3,5$，用 $z=(n-1)/(n+1)$ 计算 $2\sum_{k=0}^{39}z^{2k+1}/(2k+1)$，余量小于 $2z^{81}/[81(1-z^2)]$，并用 $\log4=2\log2$。这些区间核对了窗口边界和最近格点。记 $d_n=|g_n-\log n|<h/2$。偶对称与曲率界使全谱在 $g_n$ 比两个邻格各至少高 $m_n h(h/2-d_n)$。斜率尾界使此差改变至多 $E_1h$。余下差值严格超过 $5.4677\times10^{-8},5.8622\times10^{-8},5.9650\times10^{-8}$，局部严格凹性排除邻域内更远的格点。峰高用 $\lfloor\sqrt{n\,10^{40}}\rfloor/10^{20}$ 与其加 $10^{-20}$ 夹逼 $\sqrt n$，以 $x=(d_n/\delta)^2/[1-(d_n/\delta)^2]$ 代入 $1-x\le e^{-x}\le1-x+x^2/2$，乘上 $w_n$ 后再加减 $E_0$，向外舍入即可重算表中区间。另以 FLINT 3.6.0 在 128 位精度复核，Python 接口 `arb(20000).zeta_nzeros()` 返回精确计数 $N(20000)=22491$。[FLINT 3.6.0 的计数程序](https://github.com/flintlib/flint/blob/v3.6.0/src/acb_dirichlet/zeta_nzeros.c)
+
+若每个网点的读数绝对误差均不超过 $10^{-6}$，误差可取任意符号。上面的高度损失比较加上 $2\times10^{-6}$，仍把所选峰限制在 $\rho$ 邻域。精确格点则可能换位。在两个邻格中选离中心较近的一格。该点与 $g_n$ 之间，$-P_\infty''<8200$，故两点的 $P_H$ 高度差小于 $8200h^2/2+E_1h<4.7\times10^{-7}$。以精确读数为起点，只把该邻格的读数抬高 $10^{-6}$，它便成为该区间内读数最高的网点。从零点侧复验相邻差值时，用完备且已认证解析重数的纵标目录计算有限和及背景积分，使两侧各个相邻差值的计算误差均不超过 $2\times10^{-8}$。全局格点极大性由上面的统一定位和局部严格凹性判定。
+
+`MODEL / CERT` 规定钟报告 $u_n=b+A g_n$，$A>0$。用标签 $2$ 与 $3$ 的报告拟合仿射钟，取 $\widehat A=(u_3-u_2)/\log(3/2)$、$\widehat b=u_2-\widehat A\log2$。令 $\alpha=\log2/\log(3/2)$，则留出的标签 $4$ 给出
+
+$$
+\begin{aligned}
+R &= u_4-u_2-\alpha(u_3-u_2),\\
+\frac R{\widehat A}
+  &= \frac{g_4-g_2}{g_3-g_2}\log(3/2)-\log2
+ \in[-5.543238\times10^{-6},-5.543237\times10^{-6}] .
+\end{aligned}
+$$
+
+同一组有理对数包围给出最后的区间。这个负号依赖于选中表中的格点。若只把 $0.693155$ 处的精确读数抬高 $10^{-6}$，标签 $2$ 的所选峰就从 $0.693145$ 移到 $0.693155$，仍在 $\log 2$ 的 $10^{-4}$ 邻域内。用所选格点重新拟合，$R/\widehat A$ 从约 $-5.543237396\times10^{-6}$ 变为约 $+1.551828189\times10^{-6}$。
+
+若用连续峰代替格点，峰位误差给出 $|R|/A<5.13\times10^{-6}$ 的双侧界。若三次钟报告各另有绝对误差 $\epsilon_n$，则 $R$ 的额外绝对误差至多为 $(\alpha-1)\epsilon_2+\alpha\epsilon_3+\epsilon_4$，拟合增益的额外误差至多为 $(\epsilon_2+\epsilon_3)/\log(3/2)$。第三峰只在钟的拟合里留出，定位证明已用 $\Lambda(4)=\log 2$。
+
+极小圆弧体上的路线要使用这项算术预报，还需独立测量路线时长，标定有向观察轴、到正时延的换算以及按重数加权的谱响应。同一射线类允许相反的有向端点，有向读数应使用实际标定的轴。等弧长恒速律约束弧长参数化。应用于共享或独立重抽谱样本的实验时，还须确定联合读出律，才能预报联合峰移。[有向端点与投影读数](appendix-a-cayley-label-information.md#ou-cayley-squared-orthogonal-projections)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **四个素数幂能否检验一组未标记的观察者钟率？** `MODEL` 以主钟延迟 $t$ 为控制量。每次采集独立选取恒定钟率 $\nu=0,1,1/2,1/3$，与谱抽样独立。静止钟占比为 $w_0$，速率 $1/d$ 的占比为 $w_d$，各占比非负、和为一。对单位宽度的中心泊松制备，记 $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$，正纵标按重数计。仪器在已知延迟原点读出平均值 $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$。若仪器报归一化余弦平均，先乘以已标定的 $Y(0)$。所引冻结声明断定每个非平凡零点的实部均为 $1/2$。钟率目录与取样方式由实验设定。[临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -418,58 +506,9 @@ $$
 
 ## 整条延迟曲线、短区间与有限采样 {#prime-local-what-delay-data-identify}
 
-<a id="prime-local-all-delay-clock-law"></a>
-
-**若不事先列出可能的钟率，一条完整的延迟曲线能读出什么？** `MODEL` 每次制备独立抽取一个在 $[0,1]$ 上的钟率 $X$，在该次实验中保持恒定，并与抽取的零点独立。以[中心泊松谱](ch03-s04-s09-s01-prime-jump-calibration.md#jump-observer-clock-mixture)为标尺，记 $Y(t)=\sum_{\gamma>0}2\cos(\gamma t)/(1+\gamma^2)$，正纵标按重数计。冻结的临界线输入给出这项谱读数的零点解释。实验给出各个延迟的精确均值 $G(t)=\mathbb E Y(Xt)$。例如半数停钟、半数按 $1/4$ 走时，直接得到 $G(t)=[Y(0)+Y(t/4)]/2$。
-
-`ARGUED` 对 $0<a<1$ 定义 $I_a(H)=\int_0^\infty [Y(0)-H(t)]t^{-1-a}\,dt$。核 $K_a=\int_0^\infty(1-\cos u)u^{-1-a}\,du$ 为正且有限，因分子在零点附近至多为 $u^2/2$，在远处至多为二。对每个非负被积项换元，再用 Tonelli 定理求和与取期望，可得
-$$
-I_a(Y)=K_a\sum_{\gamma>0}\frac{2\gamma^a}{1+\gamma^2},\qquad
-\frac{I_a(G)}{I_a(Y)}=\mathbb E X^a .
-$$
-经典零点计数界 $N(T)=O(T\log T)$ 保证第一式收敛：在 $2^k\le\gamma<2^{k+1}$ 内，该和为 $O((1+k)2^{-k(1-a)})$。停钟样本对分子贡献为零。上例取 $a=1/2$ 时，积分比值为 $1/4$。[由特征函数求分数阶绝对矩](https://arxiv.org/abs/1809.07460)
-
-令 $M(z)=\int_{(0,1]}x^z\,d\mu(x)$，其中 $\mu$ 是钟率的概率分布。它在 $\operatorname{Re}z>0$ 上全纯，因为每个闭的正实部下界 $b>0$ 上，$x^b|\log x|^k$ 对任意固定 $k$ 均有界。两个给出同一条完整延迟曲线的分布，其 $M$ 在 $0<a<1$ 上相等，故在整个半平面相等。特别地，所有正整数阶矩吻合，同为概率测度又给出相同零阶矩。以多项式一致逼近 $[0,1]$ 上的连续函数，即得两分布相同。停钟占比也可直接写为 $1-\lim_{a\downarrow0}M(a)$。这一唯一性结论采用全部延迟的精确均值。
-
-<a id="prime-local-finite-window-stopped-fraction"></a>
-
-**只观察到主钟时刻 $T$，怎样估计真正停止的钟占多少？** `MODEL` 沿用[完整延迟曲线](#prime-local-all-delay-clock-law)的独立抽样。以 $p_0=\Pr(X=0)$ 记停钟占比。将正谱权重 $2/(1+\gamma^2)$ 除以 $Y(0)$ 归一化，把 $\gamma$ 看成从该谱抽出的随机纵标，$F(t)=G(t)/Y(0)=\mathbb E\cos(\gamma Xt)$。用三角时间窗平均，并令 $\operatorname{sinc}(u)=\sin(u)/u$ 在零点取一。对余弦积分得到
-$$
-A_T=\frac2T\int_0^T(1-t/T)F(t)\,dt
-=\mathbb E\operatorname{sinc}^2(\gamma XT/2).
-$$
-`ARGUED` 停钟的每条记录贡献一，运行钟的贡献非负且在 $T\to\infty$ 时趋于零。有界收敛给出 $A_T\ge p_0$ 及 $A_T\to p_0$。若每只运行钟的速率都有共同下界 $\eta>0$，记最小正纵标为 $\gamma_1$，则有可用的有限窗界
-$$
-0\le A_T-p_0\le(1-p_0)\min\left(1,\frac{4}{\gamma_1^2\eta^2T^2}\right).
-$$
-若全窗口的归一均值误差至多为 $\epsilon$，因三角权重非负且积分为一，所算 $A_T$ 的读出误差至多也是 $\epsilon$。
-
-若允许任意缓慢的钟，同一有限窗口内会出现实质性的歧义。比较全部停钟与全部按小速率 $x>0$ 运行的两种制备，它们的停钟占比分别为一和零。对任意谱截止 $H>0$，两条归一均值曲线的最大距离满足
-$$
-\sup_{0\le t\le T}|1-\mathbb E\cos(\gamma xt)|
-\le \tfrac12 (xTH)^2+2\Pr(\gamma>H).
-$$
-先取 $H$ 控制谱尾，再减小 $x$，便能使整个观测区间的差小于任何给定正误差。于是对固定 $T$ 和任意正误差容限，存在一条带误差的曲线与上述两类制备都相容，停钟占比的最坏绝对估计误差至少为 $1/2$。
-
-<a id="prime-local-clock-law-local-logarithm"></a>
-
-**在第一个素数幂跳跃之前，精确的短延迟曲线已经包含多少钟率信息？** `MODEL` 仍取[独立抽取的钟率](#prime-local-all-delay-clock-law) $X\in[0,1]$。在 $0<s<\log2$，[配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出
-$$
-Y''(s)-Y(s)=-2\cosh(s/2)+\frac{e^{-s/2}}{1-e^{-2s}}.
-$$
-右边在零点的奇项为 $1/(2s)$，减去它便在零点解析。对 $\sinh(s)\log s$ 作同样的二阶运算，得到 $2\cosh(s)/s-\sinh(s)/s^2=1/s+O(s)$，余项也解析。减去一半这个对数解后，所得线性常微分方程右端在零点解析，解是解析特解与齐次解的和。因此在零点右邻域
-$$
-Y(s)=H(s)+\tfrac12\sinh(s)\log s,\qquad H(0)=Y(0),
-$$
-其中 $H$ 在零点解析。
-
-`ARGUED` 将 $s=Xt$ 代入再取期望，得到 $G(t)=A(t)+\tfrac12\log t\,\mathbb E\sinh(Xt)$。函数 $A$ 在零点解析，因为 $H(Xt)$ 的幂级数在小圆盘上一致收敛，$\sinh(Xt)\log X$ 的级数可由有界的 $X|\log X|$ 控制。对 $X=0$ 取连续极限。于是 $t^{2k+1}\log t$ 的系数恰为
-$$
-\frac{\mathbb E X^{2k+1}}{2(2k+1)!},\qquad k=0,1,2,\ldots .
-$$
-例如 $t\log t$ 的系数是平均钟率的一半。两个解析函数在零点的展开中，若一个非零解析系数函数从第 $n$ 阶开始，乘以 $\log t$ 后第 $n$ 阶导数无界。因此解析部分和对数部分的分解唯一。在整个 $0<t<\log2$ 内，$H(s)=Y(s)-\sinh(s)\log(s)/2$ 由同一常微分方程实解析延拓；在任意内部紧区间，$0\le X\le1$ 使均值也实解析。该区间内任一非空开子区间上的精确读数均确定零点邻域的对数系数。
-
-这些奇数阶矩足以决定钟率分布。把测度 $x\,d\mu(x)$ 经 $x\mapsto x^2$ 推到 $[0,1]$，所得测度的第 $k$ 阶矩就是 $\mathbb E X^{2k+1}$。紧区间上的多项式逼近给出该测度的唯一性。由它可恢复任意远离零的区间上的 $\mu$，再由概率归一化确定零点的质量。这个推论使用一整个开区间上无限精度的均值。[有限窗与读数误差](#prime-local-finite-window-stopped-fraction)
+- <a id="prime-local-all-delay-clock-law"></a> [若不事先列出可能的钟率，一条完整的延迟曲线能读出什么？](ch03-s04-s09-clock-duration-splits.md#duration-observation-all-delay-clock-law)
+- <a id="prime-local-finite-window-stopped-fraction"></a> [只观察到主钟时刻 $T$，怎样估计真正停止的钟占多少？](ch03-s04-s09-clock-duration-splits.md#duration-observation-finite-window-stopped-fraction)
+- <a id="prime-local-clock-law-local-logarithm"></a> [在第一个素数幂跳跃之前，精确的短延迟曲线已经包含多少钟率信息？](ch03-s04-s09-clock-duration-splits.md#duration-observation-clock-law-local-logarithm)
 
 <a id="prime-local-clock-finite-exact-alias"></a>
 
@@ -671,42 +710,9 @@ $$
 
 ## 钟率矩的测量与暗端口检出 {#prime-local-clock-moments-and-detection}
 
-<a id="prime-local-mean-clock-three-samples"></a>
-
-**只用三个有误差的延迟读数，平均钟率可以测到多准？** `MODEL` 沿用[对数项给出平均钟率](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)的标尺，以未经归一化的 $G(0),G(t),G(2t)$ 为输入，取 $0<t\le1/4$。只需这三个延迟，便可以使用估计量
-$$
-D_t=\frac{G(2t)-2G(t)+G(0)}{t\log2}.
-$$
-`ARGUED` 在 $0<s\le1/2$，显式公式给出 $Y''(s)=1/(2s)+E(s)$，其中 $|E(s)|\le3$。具体地，$|Y(s)|<0.047$，$2\cosh(s/2)\le2\cosh(1/4)$。余下两项之差满足
-$$
-\left|\frac{e^{s/2}}{2\sinh s}-\frac1{2s}\right|
-\le\frac{e^{1/4}}4+\frac{s\cosh(1/2)}{12},
-$$
-可由 $e^{s/2}-1\le se^{1/4}/2$ 和 $\sinh s-s\le s^3\cosh(1/2)/6$ 得到。对速率 $x>0$ 的曲线 $Y(xs)$，曲率的奇项是 $x/(2s)$，余项绝对值至多为 $3x^2$。函数 $(x/2)s\log s$ 连续延拓至零，其三点差恰为 $xt\log2$。减去此项后，余下函数的三点差是其曲率对底宽 $2t$、面积 $t^2$ 的三角权积分。速率为零时三点差为零。因此
-$$
-|D_t-\mathbb E X|\le \frac{3t\,\mathbb E X^2}{\log2}.
-$$
-若三个读数的绝对误差均至多为 $\epsilon$，总误差至多为 $(3t+4\epsilon/t)/\log2$。取 $\epsilon=10^{-6}$ 和 $t=2\sqrt{\epsilon/3}$，该界小于 $0.0100$。最慢的运行钟可以任意接近零。
-
-<a id="prime-local-clock-shared-orthogonal-signs"></a>
-
-**观察者是在一条路径上重复读数，还是每次重新选择路径？** `MODEL` 在[平直时空折返协议](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)中，固定实验室总时长 $T$ 和中途时刻 $T/2$。每次选定路径参数 $\nu$ 后，将该路径的中途位移大小设为 $d=\nu cT/(1+\nu^2)$，使每半程作匀速直线运动，以 $X=\tau/T=(1-\nu^2)/(1+\nu^2)$ 记该路线的固有时比例。再校准[两次理想投影测量](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-retained-clock-angle)的读出轴，使轴夹角的余弦满足 $n\cdot m=X$，保留两个符号的乘积 $U=st$。同一路径可以供多份独立制备的量子比特共用，测量之间取恒等演化。这一装置规定了钟与读出轴之间的关系。
-
-`ARGUED` 每份制备上 $\mathbb E[U\mid X]=X$。同一条记录中若两份制备共享路径，并且在给定路径后独立，则 $\mathbb E[U_1U_2]=\mathbb E X^2$；若各自独立重抽路径，则该期望为 $(\mathbb EX)^2$。差值恰为路径钟率的方差。在等权选择 $\nu=1/2$ 与 $\nu=1/3$ 的例子中，两种钟率为 $3/5,4/5$。两种协议的单份乘积均值均为 $7/10$，双份乘积均值分别为 $1/2$ 和 $49/100$。只记录 $U_1,U_2$ 是否相等也可以检验，两种相等概率相差 $1/200$。
-
-对 $k$ 份共享路径的条件独立制备，同理得到 $\mathbb E\prod_{i=1}^kU_i=\mathbb E X^k$。若另用同一钟率分布独立抽取零点，则奇数 $k$ 的结果可以与[素数跳跃前的对数项](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)交叉核对。上例的三份乘积均值为 $91/250$，故零点曲线中 $t^3\log t$ 的系数应为 $91/3000$。
-
-<a id="prime-local-six-delay-third-clock-moment"></a>
-
-**只读六个延迟，能把钟率三阶矩与平均钟率分开吗？** `MODEL` 取 $t,2t,4t,8t,16t,32t$ 六个延迟，均在首个素数幂跳跃之前。定义倍增算子 $(Ef)(t)=f(2t)$，以 $P(E)=(E-1)(E-2)^2(E-4)(E-8)$ 对[短延迟曲线](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)作线性组合。因为 $E(t^k)=2^kt^k$，次数不超过三的多项式都被消去。对 $t\log t$，第一次施加 $E-2$ 留下 $2t\log2$，第二次又将其消去。
-
-`ARGUED` 对 $t^3\log t$ 先施加 $E-8$，留下 $8t^3\log2$。其余因子在 $t^3$ 上再乘以 $(8-1)(8-2)^2(8-4)=1008$。原曲线这一项的系数为 $\mathbb E X^3/12$，故
-$$
-\frac{P(E)G(t)}{672(\log2)t^3}=\mathbb E X^3+O(t),\qquad t\downarrow0.
-$$
-解析部分从四阶起的余量是 $O(t^4)$，下一项对数余量为 $O(t^5(1+|\log t|))$。这些界可对所有 $[0,1]$ 上的钟率分布统一选取：在固定小圆盘内 $H(Xt)$ 的级数一致有界，$X^k|\log X|\le1/(ke)$ 对 $k\ge1$ 成立，这里的 $e$ 为自然对数的底。
-
-将 $P$ 展开，其系数绝对值之和为 $(1+1)(1+2)^2(1+4)(1+8)=810$。若每个原始均值的误差至多为 $\epsilon$，三阶矩估计的额外误差至多为 $810\epsilon/[672(\log2)t^3]$。在足够小的误差下取 $t=\epsilon^{1/4}$，可得总误差 $O(\epsilon^{1/4})$。这个幂次是这项六点估计的保证。
+- <a id="prime-local-mean-clock-three-samples"></a> [只用三个有误差的延迟读数，平均钟率可以测到多准？](ch03-s04-s09-clock-duration-splits.md#duration-observation-mean-clock-three-samples)
+- <a id="prime-local-clock-shared-orthogonal-signs"></a> [观察者是在一条路径上重复读数，还是每次重新选择路径？](ch03-s04-s09-clock-duration-splits.md#duration-observation-clock-shared-orthogonal-signs)
+- <a id="prime-local-six-delay-third-clock-moment"></a> [只读六个延迟，能把钟率三阶矩与平均钟率分开吗？](ch03-s04-s09-clock-duration-splits.md#duration-observation-six-delay-third-clock-moment)
 
 <a id="prime-local-clock-stopped-dark-port"></a>
 
