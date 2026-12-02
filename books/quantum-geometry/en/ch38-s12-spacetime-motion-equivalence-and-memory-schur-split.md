@@ -433,6 +433,29 @@ Its determinant is $32$. The normalized comparison derivative has determinant $-
 
 The six local comparisons also vanish at the reflection that fixes $1,i,k$ and reverses $j$. It fixes the three transported first rays $[1],[i],[1+k]$, which are positive eigenrays of their respective words. Each chosen complementary direction remains orthogonal to that fixed first ray after reflection, so its two mirror readings still agree.
 
+### Seven comparisons for linear cosine inversion {#sec-ch38-12-memory-native-seven-linear-cosine}
+
+**Finite comparison design (`MODEL`).** For the rational eigenbasis with squared length ratios $1,3,2,6$, compare $e_1$ with $e_2,e_1+e_2,e_1-e_2$. Also compare the two signs in $3e_1\pm2e_3$, $5e_1\pm2e_4$ and $e_2\pm e_3$. The final pair is $2e_2+e_4$ versus $e_4$, with signed reference values $1/2,-1/2$. Let $\varepsilon$ be the maximum discrepancy of the absolute overlap on these pairs, and $\delta$ the operator distance of the conjugated positive-plane projector to its reference value.
+
+**Paired diagonal blocks (`ARGUED`).** Write the positive-plane projector of $N=H^*MH$ as $UU^*$ with $U=\binom{X}{Y}$ a two-column isometry. The two diagonal blocks are $XX^*$ and $YY^*$. Since the square matrices $XX^*,X^*X$ have the same spectrum, as do $YY^*,Y^*Y$, the identity $X^*X+Y^*Y=I$ pairs the block spectra by $\lambda\mapsto1-\lambda$. Thus the diagonal blocks $A,D$ of $N$ have equally large operator deviations from their scalar means $a,d$.
+
+On the first plane the three comparisons give $||C_j|-r|\le\varepsilon$ and $||m\pm v|-r|\le\varepsilon$, where $r=|C_i|$, $m=(C_i+3C_j)/4$ and $v=(\sqrt3/2)A_{12}$ in orthonormal coordinates. Hence $\min(|m|,|v|)\le\varepsilon$ and $r-\varepsilon\le |m|+|v|\le r+\varepsilon$. For equal diagonal signs, $|m|\ge r-3\varepsilon/4$. For opposite signs, $||m|-r/2|\le3\varepsilon/4$. If $|m|>\varepsilon$, the first inequality bounds $|v|$ by $\varepsilon$, and in the opposite-sign case $r\le11\varepsilon/2$. If $|m|\le\varepsilon$, the lower bounds on $|m|$ bound $r$ by $7\varepsilon/2$ in either sign case. Thus $|C_i-C_j|\le12\varepsilon$, $|A_{12}|\le3\sqrt3\varepsilon$, and both diagonal-block deviations are at most $8\varepsilon$.
+
+For $\varepsilon\le10^{-3}$ the three mixed midpoints are positive. Their positive-plane weights $9/17,25/49,3/5$ give scalar means at least $1/10$ under $a+d=1/2$ and $|a-d|\le3/2$, with deviation at most $8\varepsilon$. Their absolute differences bound the entries $13,14,23$ by $\varepsilon$. With cross block $B$, the spectral identity $BB^*=(I-A)(A+I/2)$ implies $\|B\|^2\le24\varepsilon+2\varepsilon^2$, using the first row of $B$ and the $3/2$ Lipschitz bound for the quadratic on $[-1/2,1]$. Each mean is within $17\varepsilon$ of a spectral endpoint. Thus $N$ is within $0.181$ of $M$ or $I/2-M$. The last pair has unit gap at the swapped assignment, so the small-error case selects $M$.
+
+The signed sum for the final pair near $M$ is $(2/3)N_{22}+(4/3)N_{44}+(2\sqrt2/3)N_{24}$. Its absolute value is at most $\varepsilon$. Each displayed diagonal differs from its reference by at most $23\varepsilon$, first giving $\delta\le51\varepsilon$. For a sharper estimate, the diagonal blocks of $(Q-P)^2$ are $I-Q_{++}$ and $Q_{--}$. The weighted diagonal contribution is thus at most $2\delta^2$. Using the exact weights of the three mixed comparisons gives the entrywise cross-block envelope
+
+$$
+|B|\le \varepsilon
+\begin{pmatrix}
+17/(24\sqrt2)&49/(40\sqrt6)\\
+5/(4\sqrt6)&3/(2\sqrt2)
+\end{pmatrix}
++\frac3{\sqrt2}\delta^2 E_{22}.
+$$
+
+Call the displayed matrix $C$. A nonnegative entrywise envelope bounds the operator norm. Hence $\delta\le(2/3)\|C\|_{\rm op}\varepsilon+(1+\sqrt2)\delta^2$. Since $(2/3)\|C\|_{\rm op}<0.906$, applying this twice with the preliminary bound yields $\delta\le0.909\varepsilon$. Globally $\delta\le1000\varepsilon$ follows from $\delta\le1$ above the small-error threshold. The forward bound is $\varepsilon\le3\delta$. The tangent whose cross derivative is $C$ makes the four mixed and collision derivatives have absolute magnitude one, while within-plane derivatives vanish. It attains the sharp limiting inverse factor $(2/3)\|C\|_{\rm op}$.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
