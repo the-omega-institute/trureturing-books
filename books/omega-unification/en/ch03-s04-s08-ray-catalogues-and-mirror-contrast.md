@@ -988,6 +988,14 @@ The complete set of exact terminal readings $R(c)$ therefore recovers this sign-
 
 The half-period sign reversal matters. For any $0<d_0<1$, the two histories $d(t)=\pm d_0\sin(4\pi t/T)$ have period $T/2$. Every moving window covers a whole period of $r$, and the two histories differ only by a translation within that period. Thus they produce the same constant $R(c)$ for every start. Together the two cases specify which interior rates these common-endpoint clock comparisons can resolve.
 
+<a id="mirror-arc-octant-clock-optimal-diagonal-recovery"></a>
+
+**Which two extra clock directions minimize the error in the diagonal metric components?** `MODEL` In the [octant clock calibration](#mirror-arc-eight-octant-clock-metric), take the rest clock and eight original squared clock rates as exact. The remaining parameter is a perturbation $h=(h_1,h_2,h_3)$ of the spatial diagonal with $h_1+h_2+h_3=0$. Both additional velocities have fixed laboratory magnitude $s>0$. Allow every direction and take $s$ small enough that all are timelike. The vector of the two additional squared rates has Euclidean error at most $\epsilon$. Measure the reconstruction error in $h$ in Euclidean norm.
+
+`ARGUED` For one unit direction $u$ put $\alpha_i=u_i^2$. The other gives $\beta_i$, so both rows are probability vectors. The reading perturbations are $-s^2(\alpha\cdot h,\beta\cdot h)$. The minimum gain on unit vectors in the traceless plane is at most $s^2/\sqrt3$. Each probability vector has at most one coordinate strictly greater than $2/3$, leaving an index $j$ for which both entries are at most $2/3$. For the unit traceless vector $h=(3e_j-\mathbf1)/\sqrt6$, each inner product has magnitude at most $1/\sqrt6$. Two distinct coordinate axes attain the bound. For example, for axes one and two the basis $(1,-1,0)/\sqrt2,(1,1,-2)/\sqrt6$ gives singular values $1,1/\sqrt3$ after removing the factor $s^2$.
+
+Thus the best inverse error factor over all two-direction designs is $\sqrt3/s^2$. Using the axes and inverting guarantees error at most $\sqrt3\,\epsilon/s^2$. Two sufficiently small opposite metric perturbations along the least singular direction have error balls meeting at their reading midpoint, making the local bound sharp. Tilted optima also exist. Choose squared coordinates $(0,t,1-t)$ and $(0,1-t,t)$ with $0\le t\le1$. Their singular values on the traceless plane, in units of $s^2$, are $1/\sqrt3,|2t-1|$. They attain the same optimal accuracy whenever $|2t-1|\ge1/\sqrt3$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
