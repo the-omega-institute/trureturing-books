@@ -846,6 +846,12 @@ $$
 $$
 当 $s,t>0$、$v\ne0$、$K>0$ 时，$4B_h/(Kh)$ 的极限为 $J(u)-J(v)$。在 $|z|=\log n$ 且 $n$ 为素数幂时，$J(z)=\Lambda(n)/(Z\sqrt n)$。在其余非零自变量处 $J(z)=0$。反射令负自变量处一阶导数右极限减左极限的跳变相同。因此两族斜线在混合读数中具有相反的符号。取交点 $u=\log4$、$v=\log2$，结果为 $(1/2-1/\sqrt2)\log2/Z<0$。改取 $u=\log3$、$v=\log2$ 后，因 $\log3/\sqrt3>\log2/\sqrt2$，结果为正。只有两项对角自变量中的原子贡献此极限。零延迟以外，来自极点和无穷处的光滑项在除以 $h$ 后趋于零。在两个正延迟相等时，$v=0$ 且 $D_hM(0)/h=Z^{-1}\log h+O(1)$，共享谱的归一化读数遂趋于 $+\infty$。平行轴上 $R$ 恒为零。[宽度为一的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
+<a id="mirror-two-delay-shifted-prime-crossing"></a>
+
+**两族斜线相交时，能否分开测出两个跳变？** `ARGUED` 取[双延迟实验](#mirror-inverse-leg-prime-diagonals)中的校准方窗 $B_h(s,t)$ 和 $K>0$。从内部延迟 $s,t>0$ 出发，令 $u=s+t$、$v=s-t\ne0$。将第一扇方窗中心移至 $(s+h,t-h)$，保留 $u$ 并令 $v$ 变为 $v+2h$。竞争自变量的窗口现在完全位于单侧 $[v+h,v+3h]$。当 $h$ 充分小时，其中无原子，且单侧二阶导数有界，故 $4B_h(s+h,t-h)/(Kh)\to J(u)$。第二扇方窗的中心取 $(s+h,t+h)$，令 $u$ 变为 $u+2h$ 而保留 $v$，得到 $4B_h(s+h,t+h)/(Kh)\to-J(v)$。即使两条原斜线上都有素数幂，这两组设置也能分别给出两个强度。若各次试验中固定比例 $\lambda$ 共享纵坐标，其余试验的两段从同一谱律独立抽取，则这两个极限都乘以 $\lambda$。独立部分的响应为 $K(1-M(s))(1-M(t))/2$。它的四角差分是两个一阶差分之积，量级为 $O(h^2)$，因为在正延迟 $s,t$ 附近，即使遇到素数幂折点，$M$ 也局部 Lipschitz 连续。参考制备使用相同的混合比例。
+
+在 $s=t>0$ 上情形不同。宽度为一的全谱给出 $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$，从而 $h\downarrow0$ 时有 $D_hM(0)/h=Z^{-1}\log h+O(1)$。对共享制备，未平移的归一化方窗读数因此趋向 $+\infty$。要读取 $u=2s$ 处的有限跳变，可将中心移至 $(s+\sqrt h,t-\sqrt h)$，在 $h$ 充分小时仍处于内部。此时 $v=2\sqrt h$，局部显式公式在零点右侧给出 $M''(v)=O(1/v)$，因此 $|D_hM(2\sqrt h)|/h=O(\sqrt h)$，所测极限为 $J(2s)$。若一个实际延迟恰为零，则 $R(s,0)=R(0,t)=0$。内部四角测量需要两个延迟均为正，才能实施正负偏移。上述极限均针对总体均值。[零延迟处的局部对数项](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
+
 <a id="mirror-unknown-axis-short-order-budget"></a>
 
 ### 两段越来越短时，至少观察多少次才能分辨次序？
