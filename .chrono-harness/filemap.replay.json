@@ -1,6 +1,7 @@
 {
   "files": [
     {"path": ".chrono-harness/filemap.replay.json", "owner": "maintenance", "surface": "membership", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "books/omega-unification/replay/waist-four-three-rational-scan.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]}
+    {"path": "books/omega-unification/replay/waist-four-three-rational-scan.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/quantum-geometry/assets/jung-five-shore-weights.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]}
   ]
 }
