@@ -110,6 +110,10 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+- <a id="ou-fiber-quarter-turn-threshold"></a> [两个四分之一转角分配的精确有限间隙临界点](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
+- <a id="ou-fiber-quarter-turn-reduction"></a> [约化平面盒距](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
+- <a id="ou-fiber-quarter-turn-loss"></a> [测地线上界何时开始失效](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
+
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
 推导与校准界见[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).

@@ -110,6 +110,10 @@ For a native gate word, write $R^{(m)}=R_m\cdots R_1$. Pulling a right phase ins
 
 For two boundaries whose pulled-back transverse axes are perpendicular, let $\eta_1,\eta_2$ bound the phase magnitudes. The allowed transverse angle in the relative spinor is $\Gamma=\arccos(\cos D\cos V)$, where $D=\min(2\eta_1,\pi/2)$ and $V=\min(2\eta_2,\pi/2)$. The minimum complete spinor chord is $2\sin(\max\{0,\gamma-\Gamma\}/2)$. With aligned axes, the phase angles can add directly. For small perpendicular budgets, the leading term is $2\sqrt{\eta_1^2+\eta_2^2}$. [Exact angle for two perpendicular transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+- <a id="ou-fiber-quarter-turn-threshold"></a> [The exact finite-gap threshold at the two quarter-turn allocations](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
+- <a id="ou-fiber-quarter-turn-reduction"></a> [Reducing the planar box distance](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
+- <a id="ou-fiber-quarter-turn-loss"></a> [The first loss of the geodesic bound](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
+
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
 For the derivation and calibration bounds, see [Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
