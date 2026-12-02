@@ -939,6 +939,19 @@ $$
 
 On the unit circle $|1+3z|=|3+z|$, so the return probabilities coincide at **every** $\theta$. Yet the middle clock has respective weights $5/12$ and $7/12$. Reading the middle path directly at the equator on separately prepared trials resolves the ambiguity. An alternative endpoint test requires a calibrated coherent phase reference. Apply the identity on one arm of a control qubit and the phase evolution on the other. Its bright-port probability is $(1+\operatorname{Re}A)/2$. At $\theta=5\pi$ the original return probability is $1/36$ in both cases, while the reference gives bright-port probabilities $5/12$ and $7/12$. The local clocks and the global beat are the same throughout. The additional measurement distinguishes the path populations hidden behind the coincident fringes.
 
+<a id="mirror-three-rational-clock-phase-inversion"></a>
+
+**Which single phase setting resolves all three path weights best?** `MODEL` Keep the [three rational clocks](#mirror-three-rational-clock-fringes) and read two referenced quadratures at the same $\theta$. They give the complex amplitude $A=\sum_jp_jv_j$, where $v_j=e^{i\theta q_j}$. One real quadrature is an affine function on the probability triangle and leaves indistinguishable interior populations. The two quadratures together locate the weighted centroid of the three phase points $v_j$.
+
+`ARGUED` At $\theta=10\pi/3$ the three phase points in order are $1,e^{2\pi i/3},e^{4\pi i/3}$. Inversion and error conversion then take the form
+
+$$
+p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
+\qquad \|\Delta p\|_2=\sqrt{2/3}\,|\Delta A|.
+$$
+
+The design maximizes the smallest amplitude response $|\Delta A|/\|\Delta p\|_2$ over real zero-sum perturbations. To bound this response, subtract their mean $\bar v$ from the three phase columns. The two squared singular values of the resulting real map on the zero-sum plane sum to $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$. The smaller squared value is at most $3/2$. The equilateral setting attains $3/2$ in both directions, giving the stated conversion. Equality requires the three unit phases to have zero sum, so they form an equilateral triangle. All optimal settings therefore satisfy $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$. This criterion concerns errors in calibrated complex amplitude. With finite quadrature counts their sampling variances must be propagated separately.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
