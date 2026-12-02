@@ -1006,6 +1006,19 @@ C(n)=n_1^2n_2^2(n_1^2-n_2^2)^2.
 $$
 在上述二十六个方向上，它逐点为零。在均匀赤道上，两项六二次混合矩各为 $15/945$，四四次混合矩为 $9/945$，所以 $\mathbb E C=4/315$。这个差别发生在同一起终点之间的首次穿越事件上；结论用到了门步的短弧插值和连续对照的旋转不变性。
 
+<a id="mirror-hexagram-first-equator-least-degree"></a>
+
+**[第一次穿过赤道](#mirror-hexagram-first-equator-26)时，八次读数一定要这么高吗？** `MODEL` 想找一个在全部二十六个可能方向上都消失、而在均匀赤道上平均非零的多项式。为检验能否降低次数，暂时容许给不同方向指定任意概率。
+
+`ARGUED` 分别给每个轴向、每个面对角和每个体对角 $1/21,4/105,9/280$ 的概率。这三组各有六、十二和八个方向，总权重为一。它们在坐标变号和置换下对称。直接求和，对不同坐标 $x,y,z$ 得
+$$
+\mathbb E x^2=\tfrac13,\quad \mathbb E x^4=\tfrac15,\quad
+\mathbb E x^2 y^2=\tfrac1{15},\quad
+\mathbb E x^6=\tfrac17,\quad \mathbb E x^4 y^2=\tfrac1{35},\quad
+\mathbb E x^2 y^2 z^2=\tfrac1{105}.
+$$
+它们逐项等于均匀赤道的矩；任一含奇数次坐标的单项式则两边都给零。因此一个次数不超过七、在全体门方向上为零的多项式，其均匀赤道平均也只能为零。前面的 $C$ 以八次取得 $4/315$，达到了最低次数。这里选择的方向权重用于证明下界。要预测均匀抽取门地址的真实读数，还应按实际到达每个方向的路径概率求和。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

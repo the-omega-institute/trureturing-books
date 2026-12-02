@@ -1006,6 +1006,19 @@ C(n)=n_1^2n_2^2(n_1^2-n_2^2)^2.
 $$
 It vanishes at each of the twenty-six gate directions. On the uniform equator the two moments with exponents six and two are each $15/945$, while the moment with exponents four and four is $9/945$. Hence $\mathbb E C=4/315$. The distinction is measured between identical endpoints at first passage. It uses the short-arc interpolation and rotational invariance of the continuous comparison.
 
+<a id="mirror-hexagram-first-equator-least-degree"></a>
+
+**Does the [first equator crossing](#mirror-hexagram-first-equator-26) really need an eighth-degree measurement?** `MODEL` Seek a polynomial that vanishes on all twenty-six attainable directions and has nonzero mean on the uniform equator. To test the lower degrees, allow arbitrary probabilities on the gate directions.
+
+`ARGUED` Give each axis direction weight $1/21$, each face diagonal $4/105$ and each body diagonal $9/280$. The three sets have six, twelve and eight directions respectively, and the weights sum to one. The result is invariant under coordinate sign changes and permutations. For distinct coordinates $x,y,z$, direct summation gives
+$$
+\mathbb E x^2=\tfrac13,\quad \mathbb E x^4=\tfrac15,\quad
+\mathbb E x^2 y^2=\tfrac1{15},\quad
+\mathbb E x^6=\tfrac17,\quad \mathbb E x^4 y^2=\tfrac1{35},\quad
+\mathbb E x^2 y^2 z^2=\tfrac1{105}.
+$$
+Every entry agrees with the uniform equator. A monomial containing any odd coordinate exponent averages to zero on both sides. A polynomial through degree seven vanishing on every gate direction must therefore have zero uniform equator mean. The preceding observable $C$ attains $4/315$ at degree eight, which proves minimality. The assigned weights establish the lower bound. Predictions for uniformly sampled gate addresses require the actual path probabilities of hitting each direction.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
