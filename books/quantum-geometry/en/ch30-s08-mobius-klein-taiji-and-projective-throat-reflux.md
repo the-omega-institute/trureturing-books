@@ -6,7 +6,7 @@ After [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md
 
 Interlocking the $720^\circ$ one-sided spinor double cover of [§38.3](ch39-s03-spinors-and-spacetime.md), the Möbius mirror unity of [§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md), the three-dimensional Clifford–Hopf *Taiji* manifold of [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md), and the self-contained "no-exterior" ternion particle of [§39.4](ch39-s27-self-contained-ternion-particle-and-no-exterior.md), we bring the two halves of the epigraph together. Homogeneous projective ternion space $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ supplies rational projective data, while continuous rotation loops run in $\mathbb{RP}^3$.
 
-Enforcing our four-tier epistemic contract at pinned `trureturing@dev` commit `97ee7a9e55ad`, we demarcate every claim upfront: unmasking the five Euclidean primitives as low-dimensional shadows of $\mathbb{T}_3(\mathbb{Q})$ and modeling the *Taiji* minimal circular-arc body as a boundaryless twin-Möbius Klein reflux cavity sewn along the `1/2` critical waist is designated **`MODEL` (interpretive model)** ([@def-ch30-mobius-klein-taiji-and-throat-reflux-model]); six pure `OmegaMath` theorems with strictly empty transitive axiom closure (`axioms = []`, earning the blue **`LEAN ✓ · Axiom-free`** badge) are grouped in [@thm-ch30-mobius-klein-omega-axiom-free-anchors], paired with eleven frozen theorems covering circle double-cover section nonexistence and history lifting, bilateral quaternion sign equivalence, six-beat and eight-beat spinor orbits, Cayley antipodal closure, positive homogeneous scaling, isotropic Schwarzschild throat inversion, spherical cycle two-sided separation, the Hopf ray kernel, and the rank-ten projective quaternion model in [@thm-ch30-mobius-klein-double-cover-throat-anchors] (green **`LEAN ✓`**); antipodal sign equivalence, Euler-characteristic additivity, Lawson's radial embedding, the fourth-coordinate embedding criterion for the laboratory bottle, the fixed-axis spinor endpoints, and the orientation-reversing integer Klein throat reflection $\mathcal{J}$ follow by manual derivation. The five reflux benchmarks appear in [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit], and the lab's crossing and near-pair readings are marked **`NUM`**; and Möbius bands, Klein bottles, Jordan–Brouwer–Samelson separation and orientability theorems, the hairy-ball theorem, Lawson's $\tau_{2,1}$ surface, and $4\pi$ neutron spinor interferometry are isolated in [@rem-ch30-mobius-klein-lawson-jordan-brouwer-literature] (**`Literature` / `OPEN`**), while continuum 4D spin-$2$ gravitational emergence, horizon unitarity, and wormhole–entanglement duality remain strictly **`OPEN`** ([@prob-ch34-gravity-dynamics-and-coupling], [@prob-appendix-d-time-horizon], [@conj-er-equals-epr]).
+Enforcing our four-tier epistemic contract at pinned `trureturing@dev` commit `97ee7a9e55ad`, we demarcate every claim upfront: unmasking the five Euclidean primitives as low-dimensional shadows of $\mathbb{T}_3(\mathbb{Q})$ and modeling the *Taiji* minimal circular-arc body as a boundaryless twin-Möbius Klein reflux cavity sewn along the `1/2` critical waist is designated **`MODEL` (interpretive model)** ([@def-ch30-mobius-klein-taiji-and-throat-reflux-model]); six pure `OmegaMath` theorems with strictly empty transitive axiom closure (`axioms = []`, earning the blue **`LEAN ✓ · Axiom-free`** badge) are grouped in [@thm-ch30-mobius-klein-omega-axiom-free-anchors], paired with eleven frozen theorems covering circle double-cover section nonexistence and history lifting, bilateral quaternion sign equivalence, six-beat and eight-beat spinor orbits, Cayley antipodal closure, positive homogeneous scaling, isotropic Schwarzschild throat inversion, spherical cycle two-sided separation, the Hopf ray kernel, and the rank-ten projective quaternion model in [@thm-ch30-mobius-klein-double-cover-throat-anchors] (green **`LEAN ✓`**); antipodal sign equivalence, Euler-characteristic additivity, Lawson's radial embedding, the laboratory bottle's transverse double circle, exact gap profile, and fourth-coordinate embedding criterion, the fixed-axis spinor endpoints, and the orientation-reversing integer Klein throat reflection $\mathcal{J}$ follow by manual derivation. The five reflux benchmarks appear in [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit], and the lab's crossing and near-pair readings are marked **`NUM`**; and Möbius bands, Klein bottles, Jordan–Brouwer–Samelson separation and orientability theorems, the hairy-ball theorem, Lawson's $\tau_{2,1}$ surface, and $4\pi$ neutron spinor interferometry are isolated in [@rem-ch30-mobius-klein-lawson-jordan-brouwer-literature] (**`Literature` / `OPEN`**), while continuum 4D spin-$2$ gravitational emergence, horizon unitarity, and wormhole–entanglement duality remain strictly **`OPEN`** ([@prob-ch34-gravity-dynamics-and-coupling], [@prob-appendix-d-time-horizon], [@conj-er-equals-epr]).
 
 ---
 
@@ -143,112 +143,78 @@ Checking the Klein-bottle deck generators $T_1, T_2$ directly, $\cos(-y) = \cos 
 
 For Lawson's round model $\tau_{2,1}=(e^{2ix}\cos y,e^{ix}\sin y)$, when $\sin y\ne0$ the twisted deck generator can bring the sines of two candidate preimages into agreement. The second complex coordinate then fixes $x$, and the first fixes $\cos y$, so the point of the quotient is unique. Its entire double locus is the great circle $z_2=0$, with preimages $(x,0)$ and $(x+\pi/2,\pi)$ and transverse $y$-tangents $(0,e^{ix})$ and $(0,-ie^{ix})$. The radial lift separates these sheets by their norms.
 
-**A fourth-coordinate embedding for the laboratory bottle (manual derivation).** The interactive card uses a three-dimensional bottle formula $B(u,v)$ (the bottle function in the laboratory's main.js) and takes the following fourth-coordinate graph on the same abstract Klein bottle:
-
-$$
-\widehat B_\lambda(u,v)=(B(u,v),\lambda\sin 2u).
-$$
-
-**This map is a smooth embedding if and only if $\lambda\ne0$.**
-
-Use representatives $0\le u<\pi$ and $v\bmod 2\pi$. Write $a=\sin u,\ c=\cos u,\ d=ac,\ q=3+5d,\ f=a^3(1-16c^4)$. Expanding the source formula gives
+**The laboratory bottle's double circle and fourth-coordinate lift (analytic derivation with an exact interval certificate).** Lawson's lift separates the two sheets by changing their norms. In the lab, the bottle neck passes through the wall, and we can ask where the fourth coordinate separates them most and least. Use the real-valued formula of the lab's $B(u,v)$ on the Klein bottle with $(u+\pi,v)\sim(u,\pi-v)$ and $v$ taken modulo $2\pi$. Put $a=\sin u$, $c=\cos u$, $f=a^3(1-16c^4)$ and $q=3+5ac$. Expansion gives
 
 $$
 \begin{aligned}
-P&=(4da^4(1+2c^2),4a^2),&
-H&=-\tfrac q{15}(2c,f),&
-R&=\tfrac{2q}{15},\\
-B(u,v)&=(P+H\cos v,R\sin v).
+B(u,v)&=(P+Rh\cos v,\ R\sin v),&
+P&=(4a^5c(1+2c^2),4a^2),\\
+h&=(-c,-f/2),&
+R&=2q/15,\qquad w=\sin 2u=2ac .
 \end{aligned}
 $$
 
-Each fixed-$u$ section is a regular ellipse because $q\ge1/2$ and $(2c,f)\ne0$. Under the twisted seam $u\mapsto u+\pi$, $P,R,d$ stay fixed and $H$ changes sign. Thus $B(u+\pi,v)=B(u,\pi-v)$, and the fourth coordinate agrees as well. These smooth identities match derivatives across the quotient charts. If two distinct sections intersect, put $C=\cos v,\ C'=\cos v'$. Their common points are determined by
+The seam fixes $P,R,w$ and reverses $h$, so the formula and the fourth coordinate descend smoothly. Each section at fixed $u$ is an embedded ellipse since $R\ge 1/15$ and $h\ne0$.
+
+Check regularity in the lab chart $0\le u<\pi$. Put $g=(2c,f),\ N=(-f,2c),\ \zeta=c^2,\ \mu=|g|^2=4\zeta+(1-\zeta)^3(1-16\zeta^2)^2$. Differentiation gives $P_u=4aN$ and $g_u\cdot N=2a^2J(\zeta)$, where $J(\zeta)=1+2\zeta+48\zeta^2-96\zeta^3$. For $0<u<\pi$,
 
 $$
-P+HC=P'+H'C',\qquad R^2(1-C^2)=R'^2(1-C'^2),\qquad |C|,|C'|\le1.
+(B_u)_{xy}\cdot N=4a\mu-\tfrac{2q}{15}a^2J(\zeta)\cos v>0.
 $$
 
-Recover the angles using the same sign of the third coordinate. These equations describe all coincident pairs, irrespective of how many branches the numerically traced neck crossing has.
+To check $30\mu>qa|J|$, split the range into four intervals. For $\zeta\le1/16$ use $\mu\ge(15/16)^5$ and $|J|\le21/16$. On $[1/16,1/4]$ and $[1/4,1/2]$, respectively, the following concave quadratics bound $30\mu-qa|J|$ from below and are positive at both endpoints:
 
-For $\lambda\ne0$, equality of lifted images requires $d=d'$. The two sections with $d=0$, at $u=0,\pi/2$, have second coordinates $0$ and $[19/5,21/5]$, respectively. Otherwise put $b=|c|,\ r=ab$. The common $d$ determines the sign of $c$ and the unordered pair $\{a,b\}$ because $a^2+b^2=1$. The only possible distinct section swaps $a,b$ with $a\ne b$. Equality of the third coordinate and $R=R'$ give $C'=\pm C$. With $f(a,b)=a^3(1-16b^4)$, the identities
+$$
+109\zeta-264\zeta^2-\tfrac{11}2,\qquad109\zeta-132\zeta^2-\tfrac{11}2.
+$$
+
+Finally, for $\zeta\ge1/2$ use $|J|\le48\zeta^2$ and $\zeta\sqrt{1-\zeta}\le2/(3\sqrt3)<5/11$. Since $B_v$ is nonzero and its horizontal component is orthogonal to $N$, the two derivatives are independent. At the seam $u=0$ their first and third coordinates give determinant $-4/15$, and the twisted identity carries rank two to $u=\pi$. Thus $B$ is an immersion on the entire quotient.
+
+**Finding all crossings.** In the signed chart $u=2\arctan t$, $-1\le t\le1$, use $a=2t/(1+t^2)$ and $c=(1-t^2)/(1+t^2)$. Subscripts $1,2$ denote sections at $t_1<t_2$. If they meet, $q_i=R_i\cos v_i$ obeys $h_1 q_1-h_2 q_2=K=P_2-P_1$ and $R_1^2-q_1^2=R_2^2-q_2^2$. With $D=\det(h_1,h_2)$, $N_1=\det(K,h_2)$ and $N_2=\det(K,h_1)$, coincidence requires
+
+$$
+|K_j|\le |R_1h_{1,j}|+|R_2h_{2,j}|,\qquad
+|N_i|\le R_i|D|,\qquad
+(R_1^2-R_2^2)D^2-N_1^2+N_2^2=0.
+$$
+
+These tests also apply at $D=0$. Near equal sections, project onto a horizontal normal $n$ to $h(t_1)$. If on the intervening interval $n\cdot P'$ has fixed sign and $|n\cdot P'|>|n\cdot(Rh)'|$, then the projection moves strictly monotonically at each fixed $v_2$, starting from a projected value common to the whole first ellipse. The same test across the seam uses $(t,v)\sim(-1/t,\pi-v)$ in the continued chart. Near $t=0$ use the $xz$ ellipse with horizontal semiaxis $A=Rc>0$. At a fixed $(x,z)$ its level function is $G(t)=((x-P_x)/A)^2+(z/R)^2$. At $G=1$, writing $C=(x-P_x)/A$, we have
+
+$$
+G'=-2\big[(P_x'/A)C+(A'/A)C^2+(R'/R)(1-C^2)\big].
+$$
+
+If $\min(A'/A,R'/R)>|P_x'/A|$, the level-one crossings are all strictly descending, hence there is at most one. With outward rounding on the $2^{-52}$ grid, closed bisection of $[-1,1]^2$ uses these tests, the order and the seam identification to confine every distinct coincident pair to a neck section $m\in M=[-5/16,-9/32]$ and a wall section $p\in T=[7/32,9/32]$. The cover visits $3655$ boxes and leaves only two terminal boxes inside $M\times T$.
+
+**Matching the two sheets.** On $M\times T$ the certificate bounds the whole neck ellipse at $x<0$, the wall center at $x>0$, and $h_x(p)<0$. Thus the wall angle must have positive cosine. The certificate also checks $R(p)^2>R(m)^2$. With signed neck angle $v_-$ and $k=\cos v_-$, matching the raw $z$ coordinates leaves two horizontal equations in $(m,p)$:
 
 $$
 \begin{aligned}
-a^4(1+2b^2)-b^4(1+2a^2)&=(a^2-b^2)(1+2r^2),\\
-f(a,b)-f(b,a)&=(a-b)(1+r+16r^3),\\
-f(a,b)+f(b,a)&=(a+b)(1-r-16r^3)
+Q&=\sqrt{R(p)^2-R(m)^2(1-k^2)},\\
+F(m,p;k)&=P(p)+h(p)Q-P(m)-R(m)h(m)k=0 .
 \end{aligned}
 $$
 
-allow substitution of the first-coordinate equality into the second. The two signs require, respectively,
+Conversely, any such root gives one match for each neck angle with cosine $k$. The wall angle $v_+$ is determined by $\cos v_+=Q/R(p)>0$ and $\sin v_+=R(m)\sin v_-/R(p)$.
+
+For each $k$, write $J=D_{(m,p)}F$ and take $A_0=\bigl(\begin{smallmatrix}-145&54\\115&76\end{smallmatrix}\bigr)/1000$. The certificate checks $\|I-A_0J\|_\infty<2/5$ throughout $M\times T\times[-1,1]$. Thus $J$ is invertible, and the derivative bound gives at most one fixed point of $(m,p)\mapsto(m,p)-A_0F$ in the rectangle. For existence, partition $[-1,1]$ into $128$ closed intervals. On each, the certificate uses a dyadic center near $(-0.29575+0.0087k_0,\,0.2490-0.0133k_0)$ with $k_0$ the interval midpoint. The closed box of radius $r=1/512$ is inside $M\times T$, and the derivative norm bound $L$ and center displacement bound $e$ satisfy $L<1$ and $e+Lr<r$ uniformly on that interval. The contraction theorem gives a root for every $k$. Uniqueness and the implicit function theorem give smooth $m(k),p(k)$, extending across both endpoints.
+
+Every self-intersection has exactly two preimages. Three would force two preimages in the same band, since each section is injective and every distinct coincidence joins the two bands. Therefore $\Gamma(v_-)=B(2\arctan m(\cos v_-),v_-)$ is one-to-one. The neck preimage curve has angular derivative $1$, and $B$ is an immersion. Thus $\Gamma$ is a one-to-one immersion of a compact circle and its image is a smooth embedded circle. Its neck and wall preimages trace two disjoint embedded circles in the domain. The *unordered* coincidence locus is one circle, and the *ordered* locus has two circle components, exchanged by swapping wall and neck. The matching equation for $z$ has derivative $Q>0$ in $v_+$, and eliminating it leaves the invertible $J$. Hence the derivative of the three coincidence equations has rank three, so the sheet tangent planes span $\mathbb R^3$ and the crossing is transverse everywhere. Along $\Gamma$, $z=R(m)\sin v_-$. The open halves $0<v_-<\pi$ and $\pi<v_-<2\pi$ have $z>0$ and $z<0$, respectively, and meet the raw waist plane $z=0$ transversely at $v_-=0,\pi$. The lab's world coordinates put this plane at world $y=0$.
+
+**The gap around the circle.** Write $w(t)=4t(1-t^2)/(1+t^2)^2$ in the signed chart. The wall-minus-neck difference $W(k)=w(p(k))-w(m(k))$ is positive since $w(p)>0>w(m)$. Differentiating $F=0$ gives $(m',p')^\mathsf{T}=-J^{-1}F_k$. Substitution into $W'=w'(p)p'-w'(m)m'$ on the $128$ proved solution boxes gives $-0.060<W'(k)<-0.027$. Thus the exact range is $[W(1),W(-1)]$, with endpoints defined by the unique matches $P(p)+R(p)h(p)=P(m)+kR(m)h(m)$ at $k=\pm1$. Refining those root boxes gives
 
 $$
 \begin{aligned}
-4&=-2r(1+2r^2)(1+r+16r^3),\\
-4&=2r(1+2r^2)(1-r-16r^3).
+1.69771152929 &< W(1) < 1.69771152932,\\
+1.77992246392 &< W(-1) < 1.77992246395 .
 \end{aligned}
 $$
 
-The first right-hand side is negative, and the second is at most $3/2$ since $0<r\le1/2$. Both are impossible. Each individual ellipse is already injective, so the lift separates every pair of distinct preimages with a common three-dimensional image.
+Each extreme occurs at one unordered preimage pair. Every interior value occurs at exactly two unordered pairs, one on each side of the raw waist, because each $-1<k<1$ has two neck angles with opposite signs of sine. Ordering wall before neck gives $W$, and reversing the order gives $-W$. The lab uses $u_2=\pi+2\arctan m$ and $v_2=\pi-v_-$ modulo $2\pi$ for the neck, so $k=-\cos v_2$. The gap therefore increases with $\cos v_2$. In that chart the minimum is at $v_2=\pi$ and the maximum at $v_2=0$, both with wall angle $v_1=0$.
 
-Regularity also needs checking. Put $h=(2c,f),\ N=(-f,2c),\ z=c^2,\ M=|h|^2=4z+(1-z)^3(1-16z^2)^2$. Differentiation gives $P_u=4aN$ and $h_u\cdot N=2a^2J(z)$, where $J(z)=1+2z+48z^2-96z^3$. For $0<u<\pi$,
+Consequently $\widehat B_\lambda=(B,\lambda w)$ is a smooth embedding exactly when $\lambda\ne0$. The lift is an immersion since $B$ is one, and for $\lambda\ne0$ it separates all coincident pairs of $B$. Compactness then gives an embedding. The absolute fourth-coordinate separation over these pairs is $|\lambda|W(k)$, so its minimum is $|\lambda|\eta$ with $\eta=W(1)$. When $\lambda=0$, all pairs have zero gap. The interval replay also checks the $1.698$ gap cutoff outside $[-0.620,-0.618]\times[0.553,0.555]$ in the centered chart $\tan((u-\pi/2)/2)$ used for the two original lab angles in wall–neck order. [Exact interval certificate](../replay/klein-bottle-crossing-gap.py)
 
-$$
-(B_u)_{xy}\cdot N=4aM-\tfrac{2q}{15}a^2J(z)\cos v>0.
-$$
-
-To check $30M>qa|J|$, split the range into four intervals. For $z\le1/16$ use $M\ge(15/16)^5$ and $|J|\le21/16$. On $[1/16,1/4]$ and $[1/4,1/2]$, respectively, the following concave quadratics bound $30M-qa|J|$ from below and are positive at both endpoints:
-
-$$
-109z-264z^2-\tfrac{11}2,\qquad109z-132z^2-\tfrac{11}2.
-$$
-
-Finally, for $z\ge1/2$ use $|J|\le48z^2$ and $z\sqrt{1-z}\le2/(3\sqrt3)<5/11$. Since $B_v$ is nonzero and its horizontal component is orthogonal to $N$, the two derivatives are independent. At the seam $u=0$ their first and third coordinates give determinant $-4/15$, and the twisted identity carries rank two to $u=\pi$. Hence $B$ and its lift are immersions everywhere. An injective immersion of the compact quotient is an embedding. At $\lambda=0$, the three-dimensional non-embedding result above rules out an embedding.
-
-Local injectivity prevents distinct coincident preimage pairs from accumulating on the diagonal, so their nonempty set $D_B$ is compact. Let $\eta$ be the minimum of $|\sin 2u-\sin 2u'|$ on $D_B$. The derivation and exact interval calculation give
-
-$$
-1.697711528<\eta<1.697711530.
-$$
-
-A unique unordered pair attains the minimum, with section angles $v=0$ and $v'=\pi$. The minimum fourth-coordinate separation in the lift over these coincident pairs is therefore $|\lambda|\eta$.
-
-Use the rational parameter $t=\tan((u-\pi/2)/2)\in[-1,1]$, so $a=(1-t^2)/(1+t^2)$, $c=-2t/(1+t^2)$, and $w(t)=2ac$. Write $(p,h,r)=15(P,H,R)$ so that $15B=(p+h\cos v,r\sin v)$, and use $s$ for the second section parameter. Each section is an injective ellipse, so it suffices to consider $t<s$. If $|t|,|s|\ge7/8$, use the twisted seam to place both sections at signed angles near zero, where $|\sin u|\le15/113<1/4$. There the projection of a section to the $xz$ plane is an ellipse centered at $(P_x,0)$ with semiaxes $A=cR$ and $R$. In any unit direction $\xi=(\xi_x,\xi_z)$ its filled ellipse has support function $P_x\xi_x+\sqrt{A^2\xi_x^2+R^2\xi_z^2}$. Since $c\ge15/16$, $R\le17/30$, $R_u\ge7/12$, $A_u=cR_u-aR$, and $|(P_x)_u|\le60/256$, the support derivative is at least
-
-$$
--\frac{60}{256}+\frac{15}{16}\left(\frac{15}{16}\frac{7}{12}-\frac{17}{120}\right)=\frac{149}{1024}>0.
-$$
-
-The radical is at most $R$, and its derivative has numerator $AA_u\xi_x^2+RR_u\xi_z^2$. The filled ellipses at distinct signed angles are therefore strictly nested with disjoint boundaries. Equal signed angles give the same section, with the two seam endpoints identified by $v\mapsto\pi-v$.
-
-Put $K=p(s)-p(t)$ and define
-
-$$
-\begin{aligned}
-D&=\det(h(t),h(s)), & N_1&=\det(K,h(s)), & N_2&=\det(K,h(t)),\\
-F&=r(t)^2(D^2-N_1^2)-r(s)^2(D^2-N_2^2), & W&=w(t)-w(s).
-\end{aligned}
-$$
-
-Coincidence requires $D\cos v=N_1$ and $D\cos v'=N_2$, hence $|N_i|\le |D|$ and $F=0$, including when $D=0$. Coordinatewise, $|K_j|\le |h_j(t)|+|h_j(s)|$. Near the diagonal, divide all three determinants by $s-t$ and bound the divided differences of $p$ and $h$ componentwise by their derivatives on the interval containing both parameters. The cosine bounds and homogeneous equality still hold. The certificate rounds intervals outward in units of $2^{-40}$ and bisects the longer side of boxes in $[-1,1]^2$, retaining both closed halves. It discards a box when the order or seam excludes it, $|W|\ge1698/1000$ throughout it, or a necessary coincidence condition fails. Of the 1,531 leaves, the 12 retained boxes all lie in the exact rectangle
-
-$$
-L=[-620/1000,-618/1000]\times[553/1000,555/1000].
-$$
-
-Let $E(t,s)=p(t)+h(t)-p(s)+h(s)$. On the rectangle centered at $(-680430878468,609195830182)/2^{40}$ with both half-widths $64/2^{40}$, the certificate checks that $x\mapsto x-A_0E(x)$ is a contraction into itself, with $A_0=\bigl(\begin{smallmatrix}1210&662\\-1378&440\end{smallmatrix}\bigr)/100000$ invertible. For each row of the map's derivative, the absolute row-sum bound is below one. Its product with the half-width plus the center displacement bound is below the half-width. This smaller rectangle lies in $L$ and gives the strict bounds above for $W$ at its root $(t_*,s_*)$. With $v=0$ and $v'=\pi$, $E=0$ equates the first two coordinates and both third coordinates are zero.
-
-On $L$ put $U=N_2+D$. The certificate gives $D<0$, $0<F_t<F_s$, $U_t<-800<U_s$, and $W_t>0>W_s$. Also $W>0$ since $t<0<s$. At the root $F=U=0$, and every coincidence must satisfy $U\le0$. Average the derivatives along the segment from the root to another coincident pair. The change in $F$ is zero, so $\Delta s=-\rho\Delta t$ with $\rho=\overline{F_t}/\overline{F_s}\in(0,1)$. Then
-
-$$
-\Delta U=(\overline{U_t}-\rho\,\overline{U_s})\Delta t,
-\qquad
-\Delta W=(\overline{W_t}-\rho\,\overline{W_s})\Delta t.
-$$
-
-The first coefficient is negative and the second positive. Thus $\Delta t<0$ contradicts $U\le0$, $\Delta t>0$ strictly increases $W$, and $\Delta t=0$ gives the root itself. Every coincident pair outside $L$ has gap at least $1698/1000$, so $\eta=W(t_*,s_*)$. Every root of $E=0$ in $L$ also gives $U=0$, so $(t_*,s_*)$ is the unique root in that rectangle. Since $D\ne0$, the cosine equations fix both section angles at this root. Run the script with Python 3 to replay the interval cover, derivative bounds, and contraction check. [Exact interval certificate](../replay/klein-bottle-crossing-gap.py)
-
-The experiment traces one crossing by floating-point Newton iteration in $96$ equal angular steps, with $97$ samples including both endpoints. The sampled $\Delta w=\sin 2u_1-\sin 2u_2$ ranges from about $1.6977$ to $1.7799$. The fourth-coordinate difference is $\lambda\Delta w$. The $360\times180$ near-pair grid compares only pairs in the same quantization bucket that pass its parameter-distance filter. For example, the grid indices $(58,3)$ and $(293,22)$ pass the parameter filter and have 3D distance about $0.01063<0.012$, yet occupy neighboring buckets and are skipped. The number and topology of the connected components of the full coincidence locus remain open. The magnifier represents displacement in the fourth coordinate using a three-dimensional view (`MODEL`).
+The Newton trace has $97$ floating-point samples in $96$ steps, with $v_2=0$ and $2\pi$ representing the same point. The $360\times180$ near-pair count is a separate grid measurement. For example, the grid indices $(58,3)$ and $(293,22)$ pass the parameter filter and have 3D distance about $0.01063<0.012$, yet lie in neighboring buckets and are omitted. The magnifier represents fourth-coordinate displacement in a three-dimensional view (`MODEL`). For a general smooth height over this same $B$, the graph is embedded precisely when the wall-minus-neck height has one strict sign around the circle. For the phased height $\sin(2u+\phi)$, the sign is that of $\cos(u_++u_-+\phi)$, where $u_+=2\arctan p(k)$ and $u_-=2\arctan m(k)$, because the other factor is $2\sin(u_+-u_-)>0$. Determining the sharp range of $u_++u_-$ and the gap extrema for the separating phases is a further question for this model. The argument here concerns the geometry of the laboratory map and its chosen height.
 
 Notice also the exact non-simply-connected 3-manifold embedding criterion (Bredon & Wood 1969, `Literature`): because $\mathbb{RP}^3 \cong L(2, 1)$ is parallelizable ($w_1 = w_2 = 0$), Whitney sum forces $\chi(\Sigma) \equiv 1 \pmod 2$ for every closed non-orientable surface embedded in $\mathbb{RP}^3$, so each individual Möbius half $\mathcal{M}_\pm \cong \mathbb{RP}^2 \setminus \operatorname{int}(D^2)$ and $\mathbb{RP}^2$ embed without self-intersection inside $\mathbb{RP}^3$, whereas the even-Euler-characteristic closed Klein bottle $\mathcal{K}_{\mathrm{Klein}}$ ($\chi = 0$) **embeds smoothly without self-intersection inside fourfold lens spaces $L(4n, 2n\pm 1)$ (such as $L(4, 1) = S^3/\mathbb{Z}_4$), $S^2 \times S^1$, and its 4D lift**!
 
@@ -351,7 +317,7 @@ Every claim in this section is partitioned strictly across four epistemic tiers:
 
 2. **Classical topological, differential-geometric, and spinor-interferometry literature (`Literature`, not formalized beyond the declarations above)**: The one-sided non-orientable band was discovered independently by A. F. Möbius (1858 Paris Academy memoir, in *Gesammelte Werke* II, 1886) and J. B. Listing (1858, *Abh. K. Ges. Wiss. Göttingen* **10**, 97–182, 1862); the closed boundaryless surface sewn from two Möbius bands was introduced by F. Klein (*Math. Ann.* **21**, 141–218, 1882); two-sided separation and orientability obstructions in simply connected $\mathbb{R}^3$ and $S^3$ stem from C. Jordan (*Cours d'analyse*, 1887), L. E. J. Brouwer (*Math. Ann.* **71**, 314–319, 1911), J. W. Alexander (*Proc. Natl. Acad. Sci. USA* **10**, 6–8, 1924), and H. Samelson (*Proc. Amer. Math. Soc.* **22**, 300–301, 1969), while smooth embeddings of non-orientable closed surfaces in $\mathbb{RP}^3$ (odd crosscap genus only) versus lens spaces $L(4n, 2n\pm 1)$ (embedding the Klein bottle) were classified by G. E. Bredon & J. W. Wood (*Invent. Math.* **7**, 83–110, 1969); tangent vector-field index theorems on $S^2$ versus $\chi = 0$ manifolds stem from H. Poincaré (*J. Math. Pures Appl.* (4) **1**, 167–244, 1885) and L. E. J. Brouwer (*Math. Ann.* **71**, 97–115, 1912); the immersed minimal Klein bottle $\tau_{2,1} \subset S^3$ was constructed by H. B. Lawson Jr. (*Ann. of Math.* **92**, 335–374, 1970); and the $720^\circ$ belt trick and neutron-interferometry $4\pi$ spinor sign flip stem from P. A. M. Dirac (*The Principles of Quantum Mechanics*, 1930), Y. Aharonov & L. Susskind (*Phys. Rev.* **158**, 1237–1238, 1967), and H. Rauch et al. (*Phys. Lett. A* **54**, 425–427, 1975);
 
-3. **Exact rational algebra and four-dimensional zero-crossing lift (`manual derivation`)**: Antipodal overlap invariance $\kappa(-p, -q) = \kappa(p, q)$, Euler additivity $\chi(\mathcal{K}_{\mathrm{Klein}}) = 0$, injectivity of $\Phi_\varepsilon(x, y) = (1 + \varepsilon\cos y)\tau_{2,1}(x, y)$ on $\mathbb{R}^2 / \langle T_1, T_2\rangle$, the smooth embedding criterion $\lambda\ne0$ for the laboratory bottle lift $\widehat B_\lambda$, the fixed-axis spinor endpoints, the orientation-reversing integer reflection $\mathcal{J}(q) = \overline{q}\mathbf{i}$ ($\det\mathcal{J} = -1$), and the spinor power tables and five-rung reflux ratios in [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit] follow by elementary exact arithmetic and analytic identities;
+3. **Exact rational algebra and four-dimensional zero-crossing lift (`manual derivation`)**: Antipodal overlap invariance $\kappa(-p, -q) = \kappa(p, q)$, Euler additivity $\chi(\mathcal{K}_{\mathrm{Klein}}) = 0$, injectivity of $\Phi_\varepsilon(x, y) = (1 + \varepsilon\cos y)\tau_{2,1}(x, y)$ on $\mathbb{R}^2 / \langle T_1, T_2\rangle$, the transverse double circle and fourth-coordinate gap profile of the laboratory bottle, the smooth embedding criterion $\lambda\ne0$ for its lift $\widehat B_\lambda$, the fixed-axis spinor endpoints, the orientation-reversing integer reflection $\mathcal{J}(q) = \overline{q}\mathbf{i}$ ($\det\mathcal{J} = -1$), and the spinor power tables and five-rung reflux ratios in [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit] follow by exact arithmetic and analytic identities, with interval bounds for the laboratory bottle's full double circle and gap profile;
 
 4. **Unified model and open frontiers (`MODEL` / `OPEN`)**: The *Taiji* Klein–throat reflux model $\mathfrak{K}_\Omega$ ([@def-ch30-mobius-klein-taiji-and-throat-reflux-model]) is a cross-domain **`MODEL`**; continuum 4D spin-$2$ Einstein gravitational dynamics ([@prob-ch34-gravity-dynamics-and-coupling]), black-hole horizon unitarity ([@prob-appendix-d-time-horizon]), and holographic Einstein–Rosen wormhole–entanglement equivalence $\mathrm{ER}=\mathrm{EPR}$ ([@conj-er-equals-epr]) remain strictly **`OPEN`**.
 :::
