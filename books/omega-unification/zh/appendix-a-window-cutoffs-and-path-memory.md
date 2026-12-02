@@ -527,8 +527,17 @@ $$
 
 `CERT` 取书中八个半宽 $10^{-6}$ 的纵标区间。把区间中心以 $10^{-6}$ 为单位写成整数向量 $c$，则 $10^6|\sum_i k_i\gamma_i|\ge|k\cdot c|-\|k\|_1$。对所有 $\|k\|_1\le17$ 且系数和不被 $4$ 整除的向量，这一整数下界最小为 $14$，共排除 $50{,}170{,}384$ 个向量。复算时把 $k$ 拆成两个四元组，将右组按范数及系数和模 $4$ 分桶，按与 $c$ 对应部分的点积排序。对每个左组，在每个容许桶中数入全桶，并以二分查找取最接近负左点积的值。若把范数上限增到 $18$，向量 $(-3,-2,-1,4,1,2,-4,1)$ 的区间为 $[-12,24]\times10^{-6}$，仍含零。全谱条件需要超出这个有限表的证据。[八个输入包围区间](https://github.com/the-omega-institute/trureturing-books/blob/6c7e8b2d7555bc553d444a4fb603d6e35acbc50a/books/omega-unification/zh/appendix-a-transfer-spectrum.md#L321)
 
+**有噪报告能分辨多少尾部方差？** `ARGUED` 记 $R(N,H,\eta)$ 为在 $0<h\le H$ 中选择步长、用前 $N$ 项余弦报告估计方差时的极小极大绝对误差。设 $g=\gamma_1$ 是第一正纵标，$0<\eta<1$。从 $\delta_g$ 移走质量 $\eta$，把它放在不超过 $X_\eta=(g^4+(M_4-g^4)/\eta)^{1/4}$ 的最大正纵标 $b_\eta$ 上。这样四阶矩至多为 $M_4$。黎曼–冯·芒戈尔特计数公式给出 $b_\eta/X_\eta\to1$，因为对每个固定 $0<\varepsilon<1$，对所有充分大的 $X$，区间 $((1-\varepsilon)X,X]$ 都含有纵标。移动后的二阶矩为 $g^2+O(\sqrt\eta)$，故对充分小的 $\eta$ 也满足 $M_2=247>g^2$ 的上界。任一余弦的期望最多改变 $2\eta$，两组读数的中点与两种分布都相容。它们的方差相差 $\eta(1-\eta)(b_\eta-g)^2$，所以一致于 $N,H$ 有
+
+$$
+R(N,H,\eta)\ \ge\ \left(\tfrac12\sqrt{M_4-g^4}-o(1)\right)\sqrt\eta
+\qquad (\eta\downarrow0).
+$$
+
+取 $h=\eta^{1/4}\le H$，$a=14$，$k=\lceil\log_2(1/\eta)\rceil$。当 $N\ge2k/(ah)$ 时，[折叠均值估计](#ou-app-cosine-support-gap)的截断误差至多为 $4\cdot2^{-k}/(\pi Nh)$，对充分小的 $\eta$，折叠偏差至多为 $M_4/(\pi/h-a)^3$。逐项报告误差给该均值另加至多 $\pi\eta/(2h)$，因为奇数平方倒数之和为 $\pi^2/8$。把均值截到 $[0,\sqrt{M_2}]$ 后平方，误差至多放大 $2\sqrt{M_2}$ 倍。二阶矩估计的误差至多为 $M_4h^2/12+2\eta/h^2$。在这个步长和测点预算下，两项合计给出 $R(N,H,\eta)=\Theta(\sqrt\eta)$。
+
 ::: {.problem #prob-ou-cosine-variance-budget title="实际正纵标上的有限时间与有限精度反演"}
-给定 $0<h\le H$ 且每项余弦报告的绝对误差至多 $\eta$，在两条原始矩上界下，实际正纵标可变权的最优最坏方差误差如何依赖 $N,H,\eta$？若全谱满足模 $4$ 条件，允许任意大步长时，两项精确读数的最坏误差对步长取下确界为零。 [双正交轴与同边缘制备的研究问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
+给定 $0<h\le H$ 且每项余弦报告的绝对误差至多 $\eta$，在两条原始矩上界下，实际正纵标可变权的最优最坏方差误差在上述测点预算之外如何依赖 $N,H,\eta$？在达到平方根误差阶的情形，首项锐常数是多少？若全谱满足模 $4$ 条件，允许任意大步长时，两项精确读数的最坏误差对步长取下确界为零。 [双正交轴与同边缘制备的研究问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
 :::
 
 ### 固定高斯窗的矩上界 {#ou-app-cosine-gaussian-moments}

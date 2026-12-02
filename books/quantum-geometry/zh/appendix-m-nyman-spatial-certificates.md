@@ -291,6 +291,98 @@ $$
 
 三个坐标常数分别为 $\beta_k+\mu_k/120+\max_{J\bmod k}(3G_{J,k}+3|D_{J,k}|/4+3|F_{J,k}|/2)$。能量界使用 $\mathsf J_M\preceq u_MI$ 和它们的平方和。前节的正项对数级数仍能在有限步内达到所需半宽；这个预算没有构造达到锐常数的原始试探序列。
 
+**完整周期尾也有收敛的有理包络。** 反复中心化在增大 $J$ 时压低余项；另一种选择是在固定 $J$ 下提高整个周期尾的精度。本段允许 $J=1$，此时没有保留的对数项。先把权重写成正的 Laplace 积分，再令 $x=e^{-\tau}$：
+
+$$
+\begin{aligned}
+w_j&=\int_0^\infty e^{-j\tau}
+             \frac{1-(1+\tau)e^{-\tau}}{\tau}\,d\tau
+     =\int_0^1x^{j-1}(1-x)K(x)\,dx,\\
+K(x)&=\frac{\int_0^1x^s\,ds-x}{1-x},&
+K(0)&=0,&K(1)&=\frac12.
+\end{aligned}
+$$
+
+第一式来自 $(j+t)^{-2}=\int_0^\infty\tau e^{-(j+t)\tau}\,d\tau$；积分非负，故可交换积分次序。端点取连续延拓。对整数 $a\ge1,p\ge2$，令
+
+$$
+\begin{aligned}
+P_p(x)&=\sum_{r=0}^{p-1}x^r,&
+T_{a,p}&=\sum_{n\ge0}w_{a+np}
+       =\int_0^1\frac{x^{a-1}K(x)}{P_p(x)}\,dx,\\
+Q_J&=\sum_{r=0}^{11}v_{J+r}T_{J+r,12}.
+\end{aligned}
+$$
+
+几何级数中的 $1-x$ 与 $1-x^p$ 相消，周期尾因此成为有限个正系数的和。下面同时包住对数核与周期分母，所有积分最后都只剩有理多项式。
+
+定义正有理数
+
+$$
+\gamma_n=(-1)^{n+1}\int_0^1\binom{s}{n}\,ds\quad(n\ge1),
+\qquad
+\gamma_1=\frac12,\quad\gamma_2=\frac1{12},\quad
+\gamma_3=\frac1{24},\quad\gamma_4=\frac{19}{720}.
+$$
+
+对 $0<s<1$，二项式级数 $(1-(1-y)^s)/y$ 的系数全为正；逐项积分并令 $y\uparrow1$，得到 $\sum_{n\ge1}\gamma_n=1$。所以对整数 $N\ge0$，有
+
+$$
+\begin{aligned}
+\mathcal U_N(x)&=\frac12-\sum_{m=1}^N\gamma_{m+1}(1-x)^m,&
+\mathcal R_N&=\frac12-\sum_{m=1}^N\gamma_{m+1},\\
+\mathcal L_N(x)&=\mathcal U_N(x)-\mathcal R_N(1-x)^{N+1},\\
+0&\le\mathcal L_N(x)\le K(x)\le\mathcal U_N(x)\le\frac12
+                   \qquad(0\le x\le1).
+\end{aligned}
+$$
+
+确切的遗漏项为 $\sum_{m>N}\gamma_{m+1}(1-x)^m$，不超过 $\mathcal R_N(1-x)^{N+1}$。此外 $\mathcal L_N\ge\mathcal R_N[1-(1-x)^{N+1}]\ge0$。上界随 $N$ 递减，下界随 $N$ 递增，因为 $\mathcal L_{N+1}-\mathcal L_N=\mathcal R_{N+1}x(1-x)^{N+1}\ge0$。
+
+对周期分母，取整数 $L\ge0$ 并写
+
+$$
+\begin{aligned}
+z_p(x)&=1-\frac{P_p(x)}p,&0&\le z_p(x)\le\frac{p-1}p,\\
+H_{p,L}^-(x)&=\frac1p\sum_{\ell=0}^Lz_p(x)^\ell,&
+H_{p,L}^+(x)&=H_{p,L}^-(x)+z_p(x)^{L+1},\\
+0&<H_{p,L}^-(x)\le P_p(x)^{-1}\le H_{p,L}^+(x)\le1.
+\end{aligned}
+$$
+
+等式 $P_pH_{p,L}^-=1-z_p^{L+1}$ 和 $P_pH_{p,L}^+-1=z_p^{L+1}(P_p-1)$ 直接证明这两个界。下界递增；上界的相邻差为 $z_p^{L+1}(P_p-1)/p\ge0$，因而递减。于是
+
+$$
+\begin{aligned}
+b_{a,p}^-(N,L)&=\int_0^1x^{a-1}\mathcal L_N(x)H_{p,L}^-(x)\,dx,\\
+b_{a,p}^+(N,L)&=\int_0^1x^{a-1}\mathcal U_N(x)H_{p,L}^+(x)\,dx,\\
+b_{a,p}^-(N,L)&\le T_{a,p}\le b_{a,p}^+(N,L),\\
+b_{a,p}^+(N,L)-b_{a,p}^-(N,L)
+&\le\mathcal R_N\frac{(a-1)!(N+1)!}{(a+N+1)!}
+       +\frac1{2a}\left(\frac{p-1}p\right)^{L+1}.
+\end{aligned}
+$$
+
+宽度估计把两个乘积之差界为 $\mathcal R_N(1-x)^{N+1}+z_p(x)^{L+1}/2$，再积分。每个端点都是有理数；例如多项式 $\sum_i c_ix^i$ 的相应矩为 $\sum_i c_i/(a+i)$。这些区间随 $N,L$ 增大而嵌套，并在固定 $a,p$ 下收敛到 $T_{a,p}$，因为 $0\le\mathcal R_N\le1/2$，阶乘比与几何项均趋零。这是收敛的精度控制，不声称给出更低的位复杂度或在每个小参数处优于中心化包络。
+
+取 $p=12$，将 $b_{J+r,12}^\pm(N,L)$ 的中点与半宽记为 $\overline t_r,\kappa_r$。则
+
+$$
+\begin{aligned}
+\widehat q^{\mathrm{Lap}}
+ &=\sum_{1\le j<J}v_j\left(m_j-\frac1{j+1}\right)
+                       +\sum_{r=0}^{11}\overline t_rv_{J+r},\\
+\mathcal Z^{\mathrm{Lap}}
+ &=\sum_{1\le j<J}[-h_jv_j,h_jv_j]
+                       +\sum_{r=0}^{11}[-\kappa_rv_{J+r},\kappa_rv_{J+r}],\\
+q-\widehat q^{\mathrm{Lap}}&\in\mathcal Z^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+两处半宽分别属于保留对数和周期尾，独立编号。整个包络现在只沿余数方向：合并平行线段后，方向恰在旧表的 $d_2,\ldots,d_{11}$ 中，$d_1$ 的系数为零。共同核使真实系数彼此相关；这里仍取其外包络，不假定它们能独立变化。
+
+**少一个法平面，只需三十一次能量比较。** 在旧排列中删去 $d_1^\perp$。其余平面在该平面上的截线只有七条不同直线：法向量的后二坐标分别沿 $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$。七条中心直线分出 $14$ 个区域；逐平面添加时的新区域数等于限制排列的区域数，故删去后剩 $76-14=62$ 个区域，成 $31$ 对相反区域。也可直接计数：新排列有 $18$ 条交轴，其中 $9,6,3$ 条分别属于 $2,3,4$ 个平面，故区域数为 $2+2[9+2\cdot6+3\cdot3]=62$。用下节同一法向量构造、只保留 $d_2,\ldots,d_{11}$，即得到至多 $31$ 个能量值；系数为零时仍然适用。旧的 $38$ 项表也仍有效，只会保留额外候选。
+
 ## M.6.2 用法平面枚举全部顶点
 
 用与误差向量配对的法向量 $n$ 看这个多面体。若 $d_i^{\top}n\ne0$ 对所有 $i$ 成立，其唯一支撑点为
@@ -456,6 +548,20 @@ J^8>\frac{47597101\,u_4}{8294400\eta^2},
 $$
 
 则 $M_0=4$ 已有严格正的锚点余量，以上 Gram 截断预算保证停止。提高锚点精度时须使用新数据重新开始固定包络的论证。
+
+完整周期尾方案也接入同一停止论证：固定 $J,N,L$、保留对数区间以及 $\widehat q^{\mathrm{Lap}},\mathcal Z^{\mathrm{Lap}}$，以至多 $31$ 项定义 $\mathcal E_M^{\mathrm{Lap}}$，并用新中点重算 $\mathcal F_M$。特别取 $J=1$，没有保留对数误差。令
+
+$$
+D_{N,L}=\frac{\mathcal R_N}{N+2}+\frac12\left(\frac{11}{12}\right)^{L+1}.
+$$
+
+各个周期系数区间的宽度不超过 $D_{N,L}$。由于 $\sum_{r=0}^{11}v_{1+r}=6\beta$，每个误差满足 $|e|\le3\beta D_{N,L}$，故
+
+$$
+\mathcal E_4^{\mathrm{Lap}}\le\frac{181}{16}u_4D_{N,L}^2.
+$$
+
+固定任意正有理容差 $\eta$，增大 $N,L$ 直到右端严格小于 $\eta^2$，就得到 $M_0=4$ 的正余量；随后固定该锚点，原有 Gram 截断预算保证有限停止。这里锚点精度可在固定胞元截断下收敛；它与中心化方案相比改变了中点和误差集合，不能沿用旧的求解能量，也不把包络能量当作实际误差。
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="同一 Gram 矩阵下的尾部包络（手工推导）"}
 取 $J=2$、$m_1=49/72$、$h_1=1/72$。正项对数级数给出 $2/3\le\log2\le25/36$，所以这些参数合法。此时只有三个尾部坐标线段和一条对数线段非零，恰有 $14$ 个几何顶点、$7$ 对相反顶点。实际矩阵及最大值为
