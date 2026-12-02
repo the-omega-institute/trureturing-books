@@ -686,7 +686,9 @@ $$
 
 <a id="mirror-inverse-leg-calibrates-order"></a>
 
-[两条轴都藏起来，怎样标定交换次序的差异？](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-inverse-leg-calibrates-order)
+### 两条轴都藏起来，怎样标定交换次序的差异？
+
+[推导与观测步骤](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-inverse-leg-calibrates-order)
 
 <a id="mirror-inverse-leg-prime-diagonals"></a>
 
@@ -722,7 +724,9 @@ $$
 
 <a id="mirror-unknown-axis-short-order-budget"></a>
 
-[两段越来越短时，至少观察多少次才能分辨次序？](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-unknown-axis-short-order-budget)
+### 两段越来越短时，至少观察多少次才能分辨次序？
+
+[推导与观测步骤](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-unknown-axis-short-order-budget)
 
 <a id="mirror-short-order-calibration-noise"></a>
 
