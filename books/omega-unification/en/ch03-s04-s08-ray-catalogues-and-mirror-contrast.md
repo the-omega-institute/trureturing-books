@@ -750,6 +750,23 @@ $$
 
 The single-interval transition matrix has eigenvalue one on constant vectors and $(1+2\cos(3bs/n))/3$ on the zero-sum subspace. At fixed $s$ this gives $1-P_n(s)=2b^2s^2/n+O(n^{-2})$. Observation here means a projective component record. It can preserve coherence among the eight stations within a component. The terminal fraction $11/27$ alone is also compatible with [other mechanisms of coherence loss](#mirror-native-three-axis-record-tomography).
 
+<a id="mirror-quarter-native-zero-clock-three-returns"></a>
+
+**Can a single time setting distinguish an intermediate observation from an ordinate redraw?** `MODEL` In the [bilateral gate component experiment](#mirror-quarter-native-bridge-observation), calibrate two equal durations $t$ and hopping amplitude $b=\gamma$. Draw from the width-one signed Poisson zero law independently on each trial and independently of the initial state and component measurement, keeping the preparation mechanism fixed. Write $F(u)=\mathbb E\cos(u\gamma)$, with total weight $2/((1+\gamma^2)Z)$ for each positive ordinate and its negative partner, counting multiplicities. The frozen classical RH declaration places the nontrivial zeros at real part $1/2$. The ordinates are their actual imaginary parts. Using an ordinate as a hopping amplitude is an additional preparation. Record whether the final component equals the initial one. [Frozen declaration](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18)
+
+Put $f=F(3t),g=F(6t)$. Keeping one draw across both intervals and observing only at the end gives return probability $P_0=(5+4g)/9$. With a projective component measurement halfway through and its result discarded, each interval has transition eigenvalue $\lambda=(1+2\cos(3\gamma t))/3$ on the zero-sum subspace. Retaining the same ordinate gives $P_1=(1+2\mathbb E\lambda^2)/3$. Independently redrawing the second ordinate gives $P_2=(1+2(\mathbb E\lambda)^2)/3$. Consequently
+$$
+ P_0-P_1=\frac8{27}(g-f),\qquad
+ P_1-P_2=\frac8{27}\operatorname{Var}(\cos(3\gamma t)).
+$$
+The second difference measures spectral correlation across the two projected intervals. The first compares the effect of a component measurement for a retained spectral draw. Its sign depends on the duration.
+
+`CERT` Set $t=\log(2)/3$. Enclose the [first 10142 tabulated positive heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) within $3\cdot10^{-9}$ of their entries and sum $Z_n=\sum w_\gamma$, $S_n(u)=\sum w_\gamma\cos(u\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. At each of the two arguments the omitted numerator has magnitude at most $0.04614-\inf Z_n$. Divide the resulting numerator intervals by $Z\in[\inf Z_n,0.04614]$ and substitute in the return probabilities to obtain
+$$
+ 0.53241<P_0<0.53777,\quad 0.43449<P_1<0.44042,\quad 0.33742<P_2<0.33846.
+$$
+At this one time setting, every pair of population return intervals is separated by more than $0.09198$. If the observed frequency differs from its true probability by less than $0.0459$, choosing the nearest interval identifies the preparation. Under ideal projection and independent repetitions, 880 return bits suffice for error probability below $5\%$, since $2\exp(-2\cdot880\cdot0.0459^2)<0.05$. This is a sufficient sample budget. [Complete spectral mass bound](#mirror-native-paired-heights-at-log-four)
+
 <a id="mirror-native-bridge-signed-revival"></a>
 
 **Can the endpoint distinguish two evolutions that agree on every sequence of component records?** `MODEL` Compare two actions on the [24 signed stations](#mirror-quarter-native-bridge-observation). The bilateral gate $Vx=\bar Hx\bar H$ satisfies $V^3=I$. Left multiplication $Sx=Hx$ satisfies $S^3=P$, where $P|x\rangle=|-x\rangle$ interchanges antipodes. Both advance the component label by one. For $Z=V,S$ choose the Hamiltonian $aA+b(Z+Z^{-1})$. Start within one component and initially allow only projective component readings.

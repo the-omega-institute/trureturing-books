@@ -750,6 +750,23 @@ $$
 
 这是每段三态转移矩阵在常量方向上有特征值一、在零和子空间上有特征值 $(1+2\cos(3bs/n))/3$ 的结果。在固定 $s$ 下，$1-P_n(s)=2b^2s^2/n+O(n^{-2})$。此处“观察”的可执行含义是记录分支的投影仪器；它可让同一分支内的八个测站继续相干。单独读到终端频率 $11/27$，也与[其他相干损失机制](#mirror-native-three-axis-record-tomography)相容。
 
+<a id="mirror-quarter-native-zero-clock-three-returns"></a>
+
+**同一段钟时能否分辨中途观测与重抽谱纵标？** `MODEL` 在[双侧卦门分支实验](#mirror-quarter-native-bridge-observation)中，校准两段相等的时长 $t$ 和跃迁系数 $b=\gamma$。每次试验从宽度一的带符号泊松零点律独立抽样，独立于初态和分支测量；固定制备机制。写 $F(u)=\mathbb E\cos(u\gamma)$，每个正零点及其负伴合计的权重为 $2/((1+\gamma^2)Z)$，计入重数。冻结的经典 RH 声明给出临界线实部 $1/2$，谱纵标采用实际虚部。把纵标作为跃迁系数是额外的制备。记录两段后是否回到初始分支。[冻结声明](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18)
+
+设 $f=F(3t),g=F(6t)$。同一抽样贯穿两段、只在终点观测时，返回概率为 $P_0=(5+4g)/9$。在中点作一次分支投影并丢弃结果时，每段的分支转移矩阵在零和子空间上的特征值为 $\lambda=(1+2\cos(3\gamma t))/3$。两段保持同一纵标时，返回概率为 $P_1=(1+2\mathbb E\lambda^2)/3$；第二段独立重抽纵标时为 $P_2=(1+2(\mathbb E\lambda)^2)/3$。因此
+$$
+ P_0-P_1=\frac8{27}(g-f),\qquad
+ P_1-P_2=\frac8{27}\operatorname{Var}(\cos(3\gamma t)).
+$$
+第二个式子度量投影后跨两段的谱关联。第一个式子比较保持同一谱样本时中途是否测量分支，其符号取决于时长。
+
+`CERT` 取 $t=\log(2)/3$。用[前 10142 个表列正高度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)，每个高度留 $3\cdot10^{-9}$ 半径，累加 $Z_n=\sum w_\gamma$、$S_n(u)=\sum w_\gamma\cos(u\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$。两种 $u$ 各自的遗漏分子绝对值都至多为 $0.04614-\inf Z_n$。将所得分子区间除以 $Z\in[\inf Z_n,0.04614]$，代入返回率后有
+$$
+ 0.53241<P_0<0.53777,\quad 0.43449<P_1<0.44042,\quad 0.33742<P_2<0.33846.
+$$
+在这一个时长设置下，机制的总体返回率区间相距均大于 $0.09198$。若返回频率与真概率之差小于 $0.0459$，取最近区间即可鉴别。在理想投影与独立重复试验的模型下，880 次返回比特已足以使误判概率小于 $5\%$，由 $2\exp(-2\cdot880\cdot0.0459^2)<0.05$。该次数是充分界。[完整谱质量界](#mirror-native-paired-heights-at-log-four)
+
 <a id="mirror-native-bridge-signed-revival"></a>
 
 **任意多次分支读数都相同，两种传播还能在终点分开吗？** `MODEL` 在[24 个有符号测站](#mirror-quarter-native-bridge-observation)上比较两个作用。一个是双侧门 $Vx=\bar Hx\bar H$，满足 $V^3=I$。另一个是左乘 $Sx=Hx$，满足 $S^3=P$，其中 $P|x\rangle=|-x\rangle$ 对换对跖点。两者都将分支前移一位。对 $Z=V,S$ 分别取哈密顿量 $aA+b(Z+Z^{-1})$。初态位于一个给定分支，每次投影只读分支。
