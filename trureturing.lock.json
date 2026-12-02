@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c19bf33056c0ea287c2487532dfac055050c88cd",
-  "pinned_at": "2026-12-02T02:27:18Z",
+  "commit": "16e7c342b89d321134d741b131168ac1dbf2b96b",
+  "pinned_at": "2026-12-02T03:22:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1426,6 +1426,32 @@
       "statement_id": "sha256:1d7f8cb7ed56db6dceac748033587dd1452f778f0fa71b815ae1035406d4659a",
       "line": 250,
       "signature": "theorem shifted_xi_scattering_norm_lt_one (ε : ℝ) (z : ℂ) (he : 0 < ε) (hz : 0 < z.im) : ‖shiftedXiScattering (ε : ℂ) z‖ < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order",
+      "kind": "theorem",
+      "statement_id": "sha256:d9606ae50e51d21514deaf44b924b84566fa8891c91caf0b59b4facdd69373a3",
+      "line": 303,
+      "signature": "theorem shifted_xi_interior_energy_dirac_fourth_order : Tendsto (fun ε : ℝ => (ε ^ 4)⁻¹ * ‖1 - shiftedXiScattering (ε : ℂ) (ε * I)‖ ^ 2) (𝓝[≠] 0) (𝓝 (16 * (∑' n : ℕ, if 0 < (actualData.gamma n).re then (actualData.multiplicity n : ℝ) / (actualData.gamma n).re ^ 2 else 0) ^ 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:d9606ae50e51d21514deaf44b924b84566fa8891c91caf0b59b4facdd69373a3",
+      "line": 357,
+      "signature": "theorem shifted_xi_interior_energy_first_order (a : ℝ≥0) : Tendsto (fun ε : ℝ => ε⁻¹ * (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) ((t : ℂ) + ε * I)‖ ^ 2 ∂cauchyMeasure 0 a)) (𝓝[>] 0) (𝓝 (4 * Real.pi * ∑' n : ℕ, (actualData.multiplicity n : ℝ) * (1 - b (actualData.multiplicity n)) * cauchyPDFReal 0 a (actualData.gamma n).re))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

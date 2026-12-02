@@ -2,6 +2,67 @@
 
 本附录沿用极小圆弧体的静态钟速模型。
 
+## 一次与两次直角折行的到站读数相等，能确定交点处的读数也相等吗？ {#ou-one-two-crossing-period}
+
+`ARGUED` 在端点钟的共形坐标图中，取空间坐标 $t=x/D$、$y=\varphi/D$。一形式 $\omega$ 给出可沿路径拼接相加的读数 $C(\gamma)=\int_\gamma\omega$。取 $\omega=dU$ 时，每段读数都是端点差 $\Delta U$。[沿路径积分的端点钟](appendix-a-arc-body-transport.md#ou-arc-body-path-integral-clock)
+
+两路均从 $A=(0,0)$ 到 $B=(1,0)$。路线 $P$ 在 $M=(1/2,1/2)$ 转弯，两段斜率依次为 $1,-1$。路线 $Q$ 在 $J=(1/10,1/5)$ 和 $K=(9/10,-1/5)$ 转弯，三段斜率依次为 $2,-1/2,2$。在 $AM$ 与 $JK$ 的交点处有 $t=1/4-t/2$，解得 $X=(1/6,1/6)$。到 $J$ 之前两条起始线段从 $A$ 分开，而在 $1/2\le t<1$ 上有 $y_P>0\ge y_Q$，故 $X$ 是唯一的内交点。两路在 $X$ 处的斜率之积为 $1\cdot(-1/2)=-1/2$，故只许直行或作直角转弯的前向路径经过此处时必须沿原路直行。
+
+在 $X$ 处分割两路。给每条边取前进方向，则两个区间上的有向链之差 $P-Q$ 分别为
+$$
+L=AX-(AJ+JX),\qquad R=XM+MB-(XK+KB).
+$$
+记相应的读数差为 $\ell=C(L)$ 和 $r=C(R)$。两路共有的顶点只有 $A,X,B$，故在所有标出的顶点间，同起点、同终点的不同容许路径只有下列三对。
+
+| 端点 | $P$ 的直角数 | $Q$ 的直角数 | 读数差 $P-Q$ |
+|---|---:|---:|---:|
+| $A\to X$ | 0 | 1 | $\ell$ |
+| $X\to B$ | 1 | 1 | $r$ |
+| $A\to B$ | 1 | 2 | $\ell+r$ |
+
+在底层无向图的七条边中删去 $AX$ 和 $MB$，余下的边构成覆盖六个顶点的生成树。分别补回这两条边就得到回路 $L$ 和 $R$，故整系数闭链群为 $\mathbb Z L\oplus\mathbb Z R$。一次与两次直角折行仅有一对可比，它们等时只给出 $\ell+r=0$。模去 $\mathbb Z(L+R)$ 所得的商群是无限循环群，由 $L$ 的类生成。在到站读数相等的前提下，前段 $A\to X$ 的读数相等是图上读数只依赖端点的充要条件。此时 $\ell=0$，从而 $r=0$，沿生成树积分即可定义顶点势，每条边的读数都等于两端的势差。
+
+即使要求钟光滑且沿途钟速为正，前段的比较仍有必要。取
+$$
+S=\{0,1/10,1/2,9/10,1\},\qquad H(t)=\prod_{a\in S}\frac{t-a}{1/6-a},
+\qquad \omega=dU+\varepsilon H'(t)\,dy .
+$$
+多项式 $H$ 在 $S$ 上为零，且 $H(1/6)=1$。在正则坐标图中，$dU/dt=D f(u)\cos(\sqrt2 u)$ 在 $[0,1]$ 上的最小值为 $\mu>0$。取 $0<\varepsilon<\mu/(2\max_{[0,1]}|H'|)$。每段的斜率 $m$ 都满足 $|m|\le2$，故沿各段的钟速 $dU/dt+\varepsilon m H'(t)$ 恒正。
+
+从 $t=a$ 到 $t=b$ 的直线段上，读数比 $\Delta U$ 多出 $\varepsilon m[H(b)-H(a)]$。原来五条线段的端点横坐标都在 $S$ 中，故每条整段上的差值均为零。到 $X$ 为止，$P$ 上的差值为 $\varepsilon$，而 $Q$ 上的 $AJ$ 段贡献为零，$JX$ 段贡献为 $-\varepsilon/2$。因此即使到站读数相等，仍有 $\ell=3\varepsilon/2$、$r=-3\varepsilon/2$。
+
+`ARGUED` 将原来的五段 $VW\in\{AM,MB,AJ,JK,KB\}$ 分别校准到 $\Delta_{VW}=U(W)-U(V)$。对光滑一形式 $\omega$，只要求它在图中各边的前进方向上满足 $\omega(\dot e)>0$。两路的到站读数于是同为 $\Delta_{AB}$。记 $P,Q$ 到 $X$ 的前段读数为 $p,q$，令 $\delta=p-q=\ell$，则 $r=-\delta$。在交点处分割 $AM$ 和 $JK$，各分段读数为正给出
+
+$$
+0<p<\Delta_{AM},\qquad \Delta_{AJ}<q<\Delta_{AK}.
+$$
+
+两处可独立分配，故读数差取遍 $J_0=(U(A)-U(K),\,U(M)-U(J))$。给定 $\delta\in J_0$，在上述区间内取 $p,q$ 使 $p-q=\delta$。令 $AX$ 的权重为 $p$，$JX$ 的权重为 $q-\Delta_{AJ}$，由校准条件即确定七条边的正权重 $w_e$。
+
+用截面的内蕴面积形式 $dA=f(u(x))^2\,dx\wedge d\varphi$ 定向。记左右两块区域为 $\Omega_L,\Omega_R$，用 $dA$ 量得的面积分别为 $a_L,a_R$。在交点左侧 $P$ 位于 $Q$ 下方，在右侧则位于上方，故 $\partial\Omega_L=L$、$\partial\Omega_R=-R$。设 $d\omega=k\,dA$，由斯托克斯公式得
+
+$$
+\int_{\Omega_L} k\,dA=\ell=\delta=-r=\int_{\Omega_R} k\,dA.
+$$
+
+令 $a=\min(a_L,a_R)$、$b=\max(a_L,a_R)$。在面积较小的一侧积分给出 $\|k\|_\infty\ge|\delta|/a$。若 $a=b$，取常数 $k=\delta/a$ 即达下界。若 $b>a$，用紧集从内部穷竭较大区域，可取光滑截断函数 $0\le\chi\le1$，其支撑紧含于该区域，且在面积大于 $b-a$ 的紧集上等于一。令 $I=\int\chi\,dA>b-a$，取
+
+$$
+k=\frac{\delta}{a}\left(1-\frac{b-a}{I}\chi\right).
+$$
+
+括号内的因子取值于 $(0,1]$，在较小区域恒为一，在较大区域的积分为 $b-(b-a)=a$。故两侧通量均为 $\delta$，而 $|k|$ 在整个坐标图上的上确界为 $|\delta|/a$。
+
+在坐标图上，$k\,dA$ 有原形式 $\beta=-\bigl(\int_0^\varphi k(x,z)f(u(x))^2\,dz\bigr)\,dx$。在每条边 $e$ 上取光滑截断函数 $0\le\eta_e\le1$，在两端附近均为一，支撑取得足够短，使 $\int_e\eta_e\,dU<w_e$。于是存在唯一的 $c_e>0$ 使 $q_e=[\eta_e+c_e(1-\eta_e)]\,dU$ 的积分为 $w_e$。这些正密度在 $L,R$ 上的周期为 $\delta,-\delta$，由斯托克斯公式，$\beta$ 也有这两个周期。故从 $A$ 出发逐边积分 $q_e-\beta|_e$，即可在图上定义单值函数 $F$。
+
+以每个顶点 $v$ 为原点，取各邻边所在的两条相交直线为坐标轴。从函数值 $F(v)$ 起沿两轴分别积分 $dU-\beta$，得 $g(s),h(t)$。因各边两端附近均有 $q_e=dU$，这两个函数延拓了每条邻边上的限制，在 $X$ 处也与每条直线两侧的限制吻合。故 $g(s)+h(t)-F(v)$ 在 $v$ 附近给出光滑延拓。在边的内部沿横向坐标作常值延拓。在图的补集上取零，用光滑单位分解拼接各局部函数。凡定义域与图相交处，各延拓在图上均取原值，故所得坐标图上的函数 $F$ 给出 $\omega=\beta+dF$，它在每条边上的限制为 $q_e$，曲率为 $k\,dA$。对于每个 $\delta\in J_0$，这个钟都达到最小值 $\min\|k\|_\infty=|\delta|/a$。给定曲率上限 $\|k\|_\infty\le C$，其中 $C\ge0$，可达的读数差恰为
+
+$$
+\delta\in (U(A)-U(K),\,U(M)-U(J))\cap[-Ca,Ca].
+$$
+
+下文的镜像路线讨论随行钟，其固有时取决于静态钟速和沿世界线行进的速率。
+
 ## 两只钟沿镜像路线行进，在哪个恒速下重逢时读数相等？ {#ou-lapse-single-speed-reunion}
 
 `ARGUED` 两只随行钟从同一事件调零出发。可以让它们沿光滑的镜像路线行进，使两种几何钟在每一处弧长的读数都相同，而随行钟的到站固有时仅在一个共同恒速下相等。在极小圆弧体的正则子午–方位截面上，令 $\lambda=\sqrt2\,u$，其中 $u$ 为从腰线量起的有符号子午弧长。截面半径为 $f=\cos\lambda/\sqrt2-1/2$，诱导度量为 $g_B=\tfrac12\,d\lambda^2+f^2d\varphi^2$。固定 $0<b\le\pi/12$，从 $A=(-b,0)$ 到 $B=(b,0)$ 取两条路线
@@ -53,6 +114,38 @@ $$
 x_*=\frac23-\frac{7 I_4}{36 I_2}b^2+O(b^4).
 $$
 前半程有 $h_--h_+=\sqrt2 f_0b^2t(1-t^2)+O(b^4)$。在 $x_*$ 下，$\partial_h f_x(1)=-\sqrt3+O(b^2)$，二阶导数在 $1$ 处为 $O(b^2)$。将前半程的钟速差积分并除以 $v_*$，得到腰线处的领先量为 $(3f_0/c)I_1 b^3+O(b^5/c)$。这一速度下，两钟到站时的读数差恰为零。
+
+### 外半圆上的钟比 S 弧上的钟多走了多少？ {#ou-s-arc-physical-clock}
+
+`ARGUED` 在选定弧体的垂直霍普夫坐标中，任取 $R>0$，让两只钟从 $-R$ 同时出发，在 $R$ 重逢。钟 $O$ 沿上半圆行进。钟 $S$ 沿实轴两侧各一个半径为 $R/2$ 的半圆行进，两段接于原点。两路的平面弧长均为 $\pi R$，平面速率同为常数 $v$，故共同历时 $T=\pi R/v$。这里分段引导钟 $S$ 直接通过过去尖点。若要求环境速度连续，则须另行安排，在尖点将速度降为零。[单位半径的比较与尖点复位](appendix-a-hopf-fiber-clocks.md#ou-s-arc-actual-spindle-metric)
+
+平面点写成 $z=\rho e^{i\phi}$ 时，弧体度量为 $g_B=d\theta^2/2+r(\theta)^2d\phi^2$，其中 $\theta=\arctan\rho$，$r(\theta)=(\cos\theta+\sin\theta-1)/2$。令 $q=\sqrt{1+\rho^2}$。沿径向和方位角方向，每单位平面长度对应的弧体长度分别为
+$$
+A(\rho)=\frac{1}{\sqrt2}\frac{d\theta}{d\rho}=\frac{1}{\sqrt2\,q^2},
+\qquad B(\rho)=\frac{r(\arctan\rho)}{\rho}=\frac{1}{q(1+\rho+q)}.
+$$
+因分母严格递增，$B$ 从尖点的连续延拓值 $B(0)=1/2$ 起严格递减，在腰部取值 $B(1)=(\sqrt2-1)/2$。再由 $1+\rho\ge q$ 得 $A/B=(1+(1+\rho)/q)/\sqrt2\ge\sqrt2$。
+
+以 $h=s/R\in[0,\pi]$ 表示缩放后的平面弧长。外半圆的切向沿方位角方向，长度倍率为 $B(R)$。从 S 弧上一点沿小半圆走到尖点，所对的圆心角为 $2|h-\pi/2|$，故弦长为 $\rho=R\sin|h-\pi/2|=R|\cos h|$。在每段半圆内部，$|d\rho/ds|=\sin h$，所以平面单位切向量的方位角分量大小为 $|\cos h|$。沿此切向的弧体长度倍率 $W$ 满足
+$$
+B(R)^2(1+\sin^2 h)\ \le\
+W^2=A(\rho)^2\sin^2 h+B(\rho)^2\cos^2 h\ \le\ \tfrac12 .
+$$
+下界用到 $A\ge\sqrt2 B$ 和 $B(\rho)\ge B(R)$，上界用到 $B\le A\le1/\sqrt2$。
+
+在超静态乘积度量 $-c^2dt^2+g_B$ 下，静态钟速为 $n=1$。取 $0<k=v/c<\sqrt2$，则两条世界线均类时，两钟的固有时率分别为 $F_O=\sqrt{1-k^2B(R)^2}$ 和 $F_S=\sqrt{1-k^2W^2}$。由 $dt/T=dh/\pi$，将 $F_O-F_S$ 有理化，再用 $F_O+F_S\le 2F_O$ 及 $\sin^2h$ 的均值 $\tfrac12$，得到
+$$
+\Delta_R=\frac{\tau_O-\tau_S}{T}
+=\frac1\pi\int_0^\pi\frac{k^2(W^2-B(R)^2)}{F_O+F_S}\,dh
+\ge\frac{k^2B(R)^2}{4\sqrt{1-k^2B(R)^2}}>0 .
+$$
+
+固定 $k$，令 $R\to0$，则在 $0\le\rho\le R$ 上两个倍率分别一致趋于 $A(0)=1/\sqrt2$ 和 $B(0)=1/2$。对极限固有时率取平均得
+$$
+\lim_{R\to0}\Delta_R=\sqrt{1-k^2/4}
+-\frac1\pi\int_0^\pi\sqrt{1-k^2(1+\sin^2h)/4}\,dh>0 .
+$$
+在 $k=1$ 时，这一极限比例约为 $0.0774513$。因 $T=\pi R/v\to0$，绝对领先量 $\tau_O-\tau_S=T\Delta_R$ 趋于零。
 
 ## 同一到达时刻下，哪些调速可以区分沿途钟速？ {#ou-lapse-common-schedule-rigidity}
 
