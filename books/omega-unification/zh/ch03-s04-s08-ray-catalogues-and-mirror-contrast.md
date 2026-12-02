@@ -963,6 +963,16 @@ $$
 
 在给定 $h$ 的同一实验内，上述两种轴都位于 $(w,h)$ 平面。把标记写成记忆和态乘 $I$ 加记忆差态乘泡利矩阵 $\sigma_n$，两个记忆分量因 $\kappa$ 实而正交。两臂的联合态重叠为 $\big[(1+\kappa)+(1-\kappa)\cos\alpha\big]/2$，因为 $n$ 与逆旋转后的轴相差 $\alpha$，两轴的叉积垂直于初始布洛赫向量 $w$。因此这两种轴给出相同的终点条纹，同时能在记忆中留下不同数量的可辨路径信息。例如 $\cos\alpha=3/5,\ \sin\alpha=4/5,\ \kappa=3/5$ 时，事先知道方位与预先固定纵轴的迹距离分别为 $4/(5\sqrt5)$ 与 $4/25$，两者的可见度同为 $23/25$。
 
+<a id="mirror-pole-marked-clock-two-calibrations"></a>
+
+**若[中途的记忆标记](#mirror-pole-midpoint-whichway-visibility)与钟差同时影响亮度，怎样分开测量？** `MODEL` 固定已知绕角 $\alpha$，让记忆只标记 $w$ 向自旋。令 $p=(1-\cos\alpha)/2$，则两臂的标记重叠给出可见度 $V=1-p(1-\kappa)>0$。再引入与自旋及记忆独立的标量相位延迟 $d$，在同一事件合束，匹配存储状态并校准其余相位。例如在赤道绕角为 $\pi/2$ 的等钟方案中，保持前半程与标记不变。直达钟后半程以 $v$ 走 $\pi/2$，另停留 $5\pi/4-\pi/(2v)$。首次到达仍对齐，直达减折行的固有时差为 $d=\pi/4-(\pi/2)q(v)$，其中 $q(v)=v/(1+\sqrt{1-v^2})$。速率 $3/5,4/5,12/13$ 分别给出 $+\pi/12,0,-\pi/12$。两路共享一次临界线零点抽样，用完整的正负零点谱、重数和 $1/[Z(1+\gamma^2)]$ 权重，记 $F(t)=\mathbb E\cos(\gamma t)$。可控增益 $g$ 下，暗端口读数为 $P(g)=[1-VF(gd)]/2$。[上游冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+`ARGUED` 先测零增益，就有 $V=1-2P(0)$、$\kappa=1-2P(0)/p$。当 $d\ne0$ 时，[显式公式的第一个素数折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出 $g_*=\log2/|d|$ 与导数跃量 $J=-V|d|\log2/(2Z\sqrt2)$。两次测量合在一起满足
+$$
+\frac{g_*J}{1-2P(0)}=-\frac{(\log2)^2}{2Z\sqrt2}.
+$$
+这分别读出了标记重叠与延迟大小。对称的零点谱使 $d$ 与 $-d$ 等读。若只在 $0<g<G$ 找尖点，首跳须满足 $|d|>\log2/G$；$d=0$ 时曲线为常量。零增益亮度上的绝对误差 $\epsilon$ 给 $\kappa$ 带来至多 $2\epsilon/p$ 的绝对误差，故短小绕角会降低标记重叠的反演精度。若能在零增益附近精确读取连续曲线，还可用短延迟式 $ZF(t)=Z+(|t|/2)\log|t|+O(|t|)$，直接得到 $\lim_{g\downarrow0}[P(g)-P(0)]/[g\log(1/g)]=V|d|/(4Z)$。这解释了只找素数尖点与测量整个曲线拥有不同的分辨能力。有限零点表的平滑响应还需单独校准。[短延迟推导](https://github.com/the-omega-institute/trureturing-books/blob/eb0754d540818334186b8b7bf522c16d4735b32f/books/omega-unification/zh/ch03-s04-s09-prime-power-local-recovery.md#prime-local-clock-law-local-logarithm)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
