@@ -1015,6 +1015,19 @@ $$
 $$
 For any two regional clock profiles the Euclidean distance between their calibrated contrast readings is exactly the distance between their mean-subtracted cell integrals. A single pair also gives $J=12(\tau_h+\tau_{-h})/25$. For exact recovery one can take one orientation of each nonconstant row and the reverse of one row, for $k$ crossings in total. The isometry concerns the orthogonal linear transform in the specified units. Noise in the original clocks enters through the differencing and calibration factors.
 
+<a id="mirror-arc-free-through-clock-lapse-histogram"></a>
+
+**If a clock crosses freely, can observers at the endpoints locate slower regions by varying its launch energy?** `MODEL` Use the [static strip in radar coordinates](#mirror-arc-static-lapse-radar-through-clocks), with metric $ds^2=N(x)^2(-dt^2+dx^2)$ and $N=1$ at both ends. Launch a free timelike clock to the right. Its conserved energy is $E=N^2\,dt/d\tau$, calibrated by the stationary observer at launch as $E=(1-v_0^2)^{-1/2}$ from the local speed $v_0$. Consider full crossings with $E>\max_x N(x)$. Synchronize the endpoints in the same static time and record both coordinate travel time $T$ and onboard proper time $U$.
+
+`ARGUED` Substituting the energy into the unit four-velocity condition and integrating along the right-moving branch gives
+$$
+T(E)=\int_0^L\frac{E\,dx}{\sqrt{E^2-N(x)^2}},\qquad
+U(E)=\int_0^L\frac{N(x)^2\,dx}{\sqrt{E^2-N(x)^2}} .
+$$
+Both entire reading curves are therefore determined by the distribution of $N^2$ under uniform radar length. Conversely, exact $T(E)$ on any known sequence $E\to\infty$ uniquely determines the distribution. At $z=E^{-2}$ near zero, $T/L$ is analytic and the coefficient of $z^n$ equals $\binom{2n}{n}4^{-n}$ times the $n$th moment of $N^2$. Analytic uniqueness gives every moment. Polynomial density on a compact interval then determines the distribution.
+
+Different spatial arrangements can realize that distribution. Take $N_j(x)=1+\epsilon\sin(2\pi jx/L)$ for $j=1,2$, with $0<\epsilon<1$. One profile runs through the same distribution once and the other twice, giving identical crossing data. A stationary clock at radar position $L/4$ has respective rates $1+\epsilon$ and $1$. The free crossings determine how much radar length each range of rates occupies. Locating the rates additionally requires position markers or intervention along the route.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
