@@ -833,6 +833,18 @@ An exact ambiguity follows. Take a native triple with $b_0=-1/27$ and put half t
 
 If the same partition law can be applied to a known native reference triple, it supplies $a=(27B_{\rm ref}-3+2R)/2$. For $a>0$ the sample gives $b_0=((27B-3+2R)/a-3)/27$. This calibration requires independent justification that the partition protocol transfers to the reference. Equal pair marginals alone leave $a$ undetermined. For $a=0$ every frame contains at most two of the three axes, and the full joint data of both reference and sample are independent of the intrinsic cycle.
 
+<a id="mirror-three-axis-serial-bell-return"></a>
+
+**Can an observer read the common-frame relation at the endpoint of a spin transported along all three paths?** `MODEL` Use the [three-axis preparations](#mirror-native-cyclic-test-three-path-frames). Rotate the three axes $n_j$ together. Both candidates have $(n_i\cdot n_j)^2=1/9$ for every pair. Write $q_j=c+\epsilon_j h n_j$, where $c^2+h^2=1$ and the signs $\epsilon_j$ are independent and fair. Send one spin of a maximally entangled pair through the three gates in sequence with direct transmission between gates. At the endpoint measure return to the original Bell state.
+
+`ARGUED` Write $z=c^2$ and $G_{ij}=n_i\cdot n_j$. For fixed senses the return probability is the squared real part of the three-rotor product. Its real part has constant term $c^3$, three pair-sign coefficients $-ch^2G_{ij}$, and a triple-sign coefficient of magnitude $|h|^3|\det(n_1,n_2,n_3)|$. Averaging over the eight sign choices makes the distinct sign terms orthogonal, giving
+$$
+p=z^3+z(1-z)^2\sum_{i<j}G_{ij}^2+(1-z)^3\det G .
+$$
+For third-turns, $z=1/4$. The native triple has $\det G=16/27$ and $p=5/16$. The triple whose three pairwise dot products can all be positive has $\det G=20/27$ and $p=3/8$. With equal priors, choose the latter on a click and the former otherwise. The success probability is $17/32$. Reversing the order of all three gates changes the sign of the triple-sign coefficient and preserves this endpoint probability after the sign average.
+
+The stated success probability is optimal for this composite serial channel with endpoint access. The common uniform rotation makes the vector part of the product rotor isotropic. Its averaged conjugation channel can be implemented by four Pauli operations with probabilities $p,(1-p)/3,(1-p)/3,(1-p)/3$. Conditional on the Pauli label, the operation is identical under the two hypotheses. The total variation of the label laws therefore bounds every endpoint experiment, and a Bell-pair readout attains that bound. Changing the probe route makes a measurable difference here. The optimal equal-prior success probability for [three independent Choi probes](#mirror-three-axis-helstrom) was $31/60$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
