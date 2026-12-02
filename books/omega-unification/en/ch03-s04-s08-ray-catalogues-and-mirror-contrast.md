@@ -1046,6 +1046,16 @@ $$
 $$
 For any positive measurement tolerance, choosing $m$ large puts both curves within that tolerance throughout the high-energy range, while the squared-lapse distributions remain $2\eta/\pi$ apart. The resolution statement uses total variation distance and crossings above a fixed energy threshold.
 
+<a id="mirror-arc-return-clock-abel-location"></a>
+
+**The [high-energy crossings](#mirror-arc-free-through-clock-lapse-histogram) measure a lapse distribution. Can free clocks that turn back locate those rates from the endpoints?** `MODEL` On the same static strip write $q=N^2$. Assume $q(0)=q(L)=1$, with a unique peak of height $M>1$ at $x_*$. The derivative is positive on the left slope and negative on the right. For $1<e<M$, launch a clock from the left endpoint at energy $E=\sqrt e$. It reaches the first point $x_L(e)$ with $q(x_L(e))=e$ and returns freely to its starting endpoint. The stationary clock there measures the round-trip time $T_L(e)$.
+
+`ARGUED` Set $H_L(e)=T_L(e)/(2\sqrt e)$. Integrating along the outgoing leg gives $H_L(e)=\int_0^{x_L(e)}[e-q(x)]^{-1/2}\,dx$. For any $1<u<M$ a second integration recovers the position in radar length,
+$$
+x_L(u)=\frac1\pi\int_1^u\frac{H_L(e)}{\sqrt{u-e}}\,de .
+$$
+After interchanging the integrals, every position with $q(x)<u$ on this slope contributes $\int_{q(x)}^u[(e-q(x))(u-e)]^{-1/2}\,de=\pi$. Launching from the right similarly recovers the distance $L-x_R(u)$ to the right turning point. Varying $u$ through all subpeak values determines both lapse profiles by strict monotonicity. If the calibrated $H_L$ has absolute error at most $\delta$ throughout $(1,u)$, the error in the recovered position at that level is at most $2\delta\sqrt{u-1}/\pi$, and likewise on the right. This is a position error measured in radar length.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
