@@ -321,32 +321,9 @@ For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The wo
 
 ### The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
 
-`ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
+[Single-side derivation](appendix-g-closed-gate-errors.md#ou-closed-error-exact-holonomy).
 
-$$
-L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
-$$
-
-Reparameterize by arc length so that minimizing $L$ is equivalent to minimizing the energy $\frac12\int_0^1|u|^2\,dt$. A bounded-energy sequence has weakly convergent controls and uniformly convergent rotations along a subsequence. Its integral equation and endpoint constraints pass to the limit. For a nonidentity terminal rotation, the derivatives of the joint constraints $\int u=0$ and $R(1)$ are onto. Otherwise a nonzero endpoint multiplier would give a constant vector of the form $R(t)R(1)^{-1}b$. Then $u(t)$ lies on its fixed axis and the zero integral forces $R(1)=I$.
-
-The energy multiplier therefore has the form $u=p+R(t)w$ for constant $p,w$. Differentiating gives $u'=p\times u$. A nontrivial closed control must lie perpendicular to $p$ and complete $k$ revolutions, with $|p|=2\pi k$ and $k\ge1$. In this case
-
-$$
-R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
-$$
-
-Its terminal rotation has unfolded angle $\sqrt{L^2+4\pi^2k^2}$. To have principal angle $\phi$, the smallest unfolded angle exceeding $2\pi k$ is $2\pi k+\phi$. Minimizing over $k$ gives the bound and a one-revolution control attains it. Conjugating the solution sets the prescribed axis. This argument also bounds every piecewise constant gate-error control. The small-budget maximum angle has leading coefficient $1/(4\pi)$ in $L^2$.
-
-The signed spinor equation $Q'=uQ/2$ has the same constraint derivative argument and rotating minimizers, now with $Q(1)=(-1)^k\exp((u(0)-p)/2)$. For signed angle $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$, the minimum length is $\sqrt{\psi(4\pi+\psi)}$. In particular, $Q(1)=-1$ first becomes possible at $L=2\pi\sqrt3$. The two signs yield identical Hopf readings on every axis, while the signed spinor comparison distinguishes them. [The native gate error model](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
-
-For a regular polygon of $m\ge3$ equal perturbations and total length $L$, put $A=\exp(p/(2m))$ and $B=\exp(u(0)/(2m))$, where $|p|=2\pi$. The signed product telescopes to $A^m(A^{-1}B)^m$. Perpendicular axes give $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$. At fixed $L$, write $S=\sqrt{4\pi^2+L^2}$. The unfolded angle, measured from the full turn, is
-
-$$
-2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
-=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
-$$
-
-The signed and projective principal angles use their respective branches. The correction describes the convergence of this polygon family. [Independent review and quaternion replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+[Bilateral derivation](appendix-g-closed-gate-errors.md#ou-bilateral-closed-error-length).
 
 ### Relative composition error between subdivision scales {#ou-clock-relative-subdivision}
 
@@ -931,6 +908,16 @@ One can also probe the relative rotation of the first two inputs directly. Let $
 A scalar instrument can read $d_j\cdot Ra$ along a unit detector direction $d_j\in u^\perp$. For a common $R$, one exact scalar can still admit two antipodal points on the probe circle, giving worst-case ambient error $r$ and worst-case unit-sphere chord $\sqrt{2-2|t|}$. With two nonparallel directions the readout matrix has smallest singular value $\sigma=\sqrt{1-|d_1\cdot d_2|}$. When the two errors together have Euclidean norm at most $\eta$, replacing $q_0$ in both formulas above by $q=\min(1,\eta/(s\sigma))$ gives the exact errors. A chord in the least singular direction gives two ideal readings that can share a noisy midpoint, yielding the lower bound. Perpendicular directions give $\sigma=1$ and minimize the error gain. [Matching bounds for scalar probes of one rotation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271832126)
 
 For detector directions spanning $u^\perp$ and separate bounds $|e_j|\le\eta$ on the scalars, let $M$ have rows $d_j^\top$ and put $\tau=\min_{\|z\|_2=1}\|Mz\|_\infty$ for $z\in u^\perp$. If the largest gap between detector axes modulo $\pi$ is $\Delta_{\max}$, then $\tau=\cos(\Delta_{\max}/2)$. Below the saturation threshold the two exact errors use $q=\eta/(s\tau)$. Find the threshold by taking three points of the probe circle whose convex hull contains its center and finding the widest coordinate range of their readings. Minimize this width over such triples and halve it. At and above the threshold the three points can share an observation, and the error uses $q=1$. Three equally spaced axes give threshold $3s/4$. For $r>0$, the worst Euclidean error jumps there from a left limit of $\sqrt3\,r/2$ to $r$. [Saturation under separate scalar error bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272230163)
+
+`ARGUED` A single pair of calibrated directions can serve both fidelity inversion and tangent readout. For a projective rotor $[w:x]$ about $i$, use the transverse probe $j$ to read the phase $e^{i\phi}=(w+ix)^2/(w^2+x^2)$. Write $v=(\cos\phi,\sin\phi)$ and take unit reference directions $u_0,u_\beta$ with shorter angular separation $0<\beta<\pi$. The fidelity readings are $\kappa_a=(1+u_a\cdot v)/2$. With the two directions as rows of $U$, we have $\Delta\kappa=U\Delta v/2$, and $UU^T$ has eigenvalues $1\pm\cos\beta$. Thus the worst gain from Euclidean fidelity differences to chord length is $2/\sqrt{1-|\cos\beta|}$. A unit-circle chord parallel to the least sensitive singular direction attains the gain.
+
+Use the same two directions for the tangent charts $x_a=\tan((\phi-a)/2)$, with the diameter as the unit of length. For a closed arc of length $d$ and midpoint phase $m$, let $\rho_a\in[0,\pi]$ be the circular distance from $m$ to the chart pole $a+\pi$. The chart covers the whole arc exactly when $\rho_a>d/2$. In that case the tangent subtraction identity gives the absolute endpoint coordinate difference $2\sin(d/2)/(\cos(d/2)-\cos\rho_a)$. Choose the chart with the farther pole. The poles are separated by $\beta$, so $\max(\rho_0,\rho_\beta)\ge\beta/2$, with equality at the midpoint of the shorter arc between them. Hence for $0<d<\beta$, the worst coordinate difference after choosing the better chart is $2\sin(d/2)/(\cos(d/2)-\cos(\beta/2))$.
+
+A finite fidelity inversion budget $K\ge2$ requires $|\cos\beta|\le1-4/K^2$. The worst tangent coordinate difference decreases strictly with $\beta$. On the real circle the optimal separation is therefore $\beta_*=\arccos(4/K^2-1)$, giving
+$$
+B_*(d)=\frac{2\sin(d/2)}{\cos(d/2)-\sqrt2/K},\qquad 0<d<\beta_*.
+$$
+Taking $d\downarrow0$ gives the worst local gain per radian, $1/(1-\sqrt2/K)$. For $\beta_*\le d\le\pi$, every feasible separation admits a closed arc of length $d$ containing both poles. With rational projective reference rotors, attaining the real-circle optimum additionally requires those rotors to realize $\beta_*$. [Derivation for the two calibrated directions](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280802)
 
 Sequential probes also need a drift bound. Keep the first scalar exact and take the target to be $Rw$ at that first reading. If the second rotation can drift only about $u$, through an angle of magnitude at most $\delta$, perpendicular detector directions still minimize the worst error. With perpendicular directions and scalar error at most $\eta$ in the second reading, the two exact error formulas use $q=\sin\min\{\pi/2,\,\delta+\arcsin\min(1,\eta/s)\}$. The first scalar fixes a mirror pair of phases. The second scalar cannot distinguish the two exactly when their feasible reading intervals intersect. For perpendicular directions with exact instruments, the worst Euclidean error is $r\sin\min(\delta,\pi/2)$. If the acute angle between the detectors is at most $\delta$, the allowed drift can align them and saturate the error. This comparison uses exact input directions and a calibrated drift axis. [Bounds and calibration conditions for sequential probes](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272569217)
 

@@ -106,6 +106,7 @@
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
     - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
+    - [Rotation Cost of Closed Gate Errors](appendix-g-closed-gate-errors.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
