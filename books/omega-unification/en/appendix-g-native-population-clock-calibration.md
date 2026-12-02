@@ -228,7 +228,7 @@ Set $F=P_3-P_1$ and $G=P_2-P_1$. Form the matrix with rows at $s,2s$ and columns
 
 <a id="jump-clock-prime-fractions-rational-certificate"></a>
 
-**Which two exposures give a certified numerical separation?** `CERT` In the [three-channel experiment](#jump-clock-triple-prime-fractions) take $x=1/120$ and $y=1/30$, or instrument settings $t=2,8$ since $\ell=t/240$. The following full-spectrum enclosures concern population probabilities. With rows at $x,y$ and columns $F=P_3-P_1$, $G=P_2-P_1$, they give $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$.
+**Which two exposures give a certified numerical separation?** `CERT` In the [three-channel experiment](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) take $x=1/120$ and $y=1/30$, or instrument settings $t=2,8$ since $\ell=t/240$. The following full-spectrum enclosures concern population probabilities. With rows at $x,y$ and columns $F=P_3-P_1$, $G=P_2-P_1$, they give $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$.
 
 | $\ell$ | $F(\ell)$ | $G(\ell)$ |
 |---|---|---|

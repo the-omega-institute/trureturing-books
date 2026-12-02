@@ -228,7 +228,7 @@ $$
 
 <a id="jump-clock-prime-fractions-rational-certificate"></a>
 
-**哪两次曝光能给出数值上可验证的区分？** `CERT` 在[三台仪器的实验](#jump-clock-triple-prime-fractions)中取 $x=1/120$ 和 $y=1/30$。由于 $\ell=t/240$，仪器曝光设为 $t=2,8$。下表给出完整零谱下总体概率的区间。以 $x,y$ 为两行，以 $F=P_3-P_1$、$G=P_2-P_1$ 为两列，得到 $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$。
+**哪两次曝光能给出数值上可验证的区分？** `CERT` 在[三台仪器的实验](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions)中取 $x=1/120$ 和 $y=1/30$。由于 $\ell=t/240$，仪器曝光设为 $t=2,8$。下表给出完整零谱下总体概率的区间。以 $x,y$ 为两行，以 $F=P_3-P_1$、$G=P_2-P_1$ 为两列，得到 $2.10\times10^{-6}<\det(F,G)<3.45\times10^{-6}$。
 
 | $\ell$ | $F(\ell)$ | $G(\ell)$ |
 |---|---|---|
