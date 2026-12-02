@@ -960,6 +960,14 @@ $$
 $$
 Both windows give nonnegative inverse Fourier weights. The triangle transforms back to a squared sinc and its convolution square to a positive multiple of the squared weight. At $r=1/10$ the first window loses $1/20$ of the aligned prime contribution and the smoothed window loses $57/4000$ at the same support width. The smoothed loss is strictly smaller throughout $0<r<1-1/\sqrt3$. An error estimate for the complete spectral reading must also include the calibration response of the pole and gamma terms.
 
+<a id="mirror-arc-native-hexagram-reflected-orders"></a>
+
+**Can the sixty-four native gates of §38.18 realize a time reflection with identical midpoint and endpoint on integer registers?** `MODEL` Write $G_{l,r}(q)=lq\bar r$. Take the native trigram rotors $a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$ and put $U=G_{a,b},\ V=G_{a,c}$. The inverse is $G_{\bar l,\bar r}$, another gate in the same table. Supply the gate order, assign each gate equal comparison budget, and check every step for integrality. Generating the order autonomously from a single fixed priority list would require a controller. [§38.18 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) · [Lab gate table](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+`ARGUED` From the positive scalar register $q=2$, the outgoing states are $U(2)=(1,1,1,-1)$ and $V(2)=(0,0,2,0)$. Each inverse gate returns its outgoing state to $2$. The two chronological schedules $V,V^{-1},U,U^{-1}$ and $U,U^{-1},V,V^{-1}$ therefore have identical signed integer state $2$ at the midpoint and end. Reading $I(q)=(\Re q)^2/\|q\|^2$ at one quarter and three quarters of the budget gives $(0,1/4)$ and $(1/4,0)$ respectively. On seed $1$, gate $U$ gives half-integer coordinates. Thus $2$ is the least positive integer scalar seed allowing both complete schedules.
+
+This seed also admits every one of the sixty-four possible first gates. Each coordinate of $2l\bar r$ is half a sum of four signed units and hence integral. If the three trigram signs differ in $k$ places, then $\Re(l\bar r)=1-k/2$. For each left trigram there are $\binom 3k$ right trigrams at that distance. Over the entire table the intensities $0,1/4,1$ occur $24,32,8$ times respectively, an exhaustive count with the same initial register and the same observation window.
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)

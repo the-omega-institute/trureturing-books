@@ -960,6 +960,14 @@ $$
 $$
 两种窗的逆傅里叶权重均非负，因为三角窗对应平方 sinc，卷积对应这些权重的平方乘正常数。以 $r=1/10$ 为例，相同支持宽度下，前一窗损失 $1/20$，平滑窗损失 $57/4000$。对全部 $0<r<1-1/\sqrt3$，平滑窗的损失严格更小。对完整谱读数的误差评估还须计入极点项与伽马项对校准的响应。
 
+<a id="mirror-arc-native-hexagram-reflected-orders"></a>
+
+**能用 §38.18 的六十四个原生门在整数寄存器上实现同端点、同半拍的时间反射吗？** `MODEL` 记 $G_{l,r}(q)=lq\bar r$。取三个原生卦旋子 $a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$，令 $U=G_{a,b},\ V=G_{a,c}$。逆门为 $G_{\bar l,\bar r}$，也在同一张表中。按给定次序施门，每门占同样的比较预算，并检查每步整除。这里的选择次序是输入。单个固定优先表如何自动产生这个次序另需控制器。[§38.18 双侧旋子](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) · [沙盘门表](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+`ARGUED` 从正整数标量 $q=2$ 出发，$U(2)=(1,1,1,-1)$，$V(2)=(0,0,2,0)$。各自紧随逆门就回到 $2$。两条四步记录 $V,V^{-1},U,U^{-1}$ 与 $U,U^{-1},V,V^{-1}$ 的半程和终点都是同一个带符号整数四元数 $2$。读窗口 $I(q)=(\Re q)^2/\|q\|^2$，在四分之一拍与四分之三拍分别得到 $(0,1/4)$ 和 $(1/4,0)$。种子 $1$ 在执行 $U$ 时产生半整数，故 $2$ 是让这两个完整程序均可执行的最小正整数标量种子。
+
+该种子也允许逐一测试全部六十四个首门。每个 $2l\bar r$ 的坐标都是四个带符号单位的和除以二，故为整数。若两卦三条符号中有 $k$ 条不同，则 $\Re(l\bar r)=1-k/2$。固定左卦时，有 $\binom 3k$ 个相应右卦。遍历门表后，强度 $0,1/4,1$ 分别出现 $24,32,8$ 次。这是在同一初值和同一观察窗下可以直接复算的全表计数。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
