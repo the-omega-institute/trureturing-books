@@ -338,3 +338,34 @@ $$
 $$
 
 For this enclosure one may sum only $n\le32N$ at mesh $N$. For $2\le N\le256$, the omitted jump rate is less than $e^{-32}$ by $\log n\le\sqrt{n}$ and $(1-e^{-1/N})^{-1}\le N+1$. This interval applies to the specified finite positive quadrature. It also implies a strict finite rational path gap after rationalizing the transfers with error at most $10^{-8}$ each in operator norm.
+
+## Four vertices suffice for an equal-clock signed order comparison {#ou-actual-theta-minimal-spin-carrier}
+
+`ARGUED` Work in the class of connected simple arc graphs with one prescribed minor normal arc per adjacent pair and the reversed lift on its reverse. Gauge the edges of a spanning tree to identity. Every based closed transport is then a word in the $E-V+1$ chord labels, where $E$ counts unoriented edges and $V$ counts vertices. With at most one chord all closed transports commute. A noncommuting order comparison thus requires $E-V+1\ge2$. Simplicity forces $V\ge4$, and then $E\ge5$.
+
+Reuse the orthogonal cleared basis $m_0,m_1,m_2,m_3$ of the six-vertex graph. Put $c=119/169$, $s=120/169$, $d=3713/4225$ and take
+
+$$
+n_0=m_0,\quad n_1=cm_0+sm_1,\quad
+n_2=cm_0+s(4273m_1+364m_2+3640m_3)/5625,
+$$
+
+with $n_3$ the reflection of $n_2$ in the $k$ coordinate. The identity $4273^2+364^2+3640^2=5625^2$ gives squared norm two. Let $L$ and $R$ be the triangles $0120$ and $0130$, with the common edge counted once. The normal dot list is $(c,d,c)$ on both triangles, since $c^2+s^2(4273/5625)=d$. The positive half-angle cosines are $12/13$ and $63/65$. The real coordinate of each cleared normal has absolute value at most $2464/4875<12/13$, so each minor arc is contained in the regular normal belt. Reflection matches the physical lengths of corresponding inverse Gauss arcs. The two orders therefore agree in both chronological overlap and physical elapsed time at common speed.
+
+Each signed edge quaternion follows from $\overline{2+\bar n p}/(4a_e)$ with the rational half-angle cosine $a_e$ of that edge. Chronological multiplication gives
+
+$$
+q_L=(403,40,-4,0)/405,\qquad q_R=(403,4,-40,0)/405,
+$$
+
+which do not commute. In the convention that the right factor acts first, $q_Lq_R$ and $q_Rq_L$ have integer numerators $(162089,17732,-17732,\mp1584)$ at denominator $164025$. Address 55 gives the same input–output overlap $8652806699/8968066875$ for both. Its Hopf $k$-coordinate gap in that order is $-114110656/2989355625$. The common frame makes the coordinate comparison well defined. These two returns have equal conjugacy class, since $q_L^{-1}(q_Lq_R)q_L=q_Rq_L$.
+
+In the signed quaternion model of AXIOM-Ω, the ternary operation is $[x,y,z]=xy^{-1}z$ and the reading kernel is $\kappa(x,y)=(1+x\cdot y)/2$, with feature vector $(1,x)/\sqrt2$. Associativity and cancellation follow by quaternion multiplication, and simultaneous left or right multiplication by a unit is an isometry. Here $[q_L,1,q_R]\ne[q_R,1,q_L]$ and the kernel between the two outputs is $1-(176/18225)^2$. The scalar clocks and conjugacy class agree while the registered Ω comparison has a strict deficit.
+
+Use the vertex Laplacian $L_{\rm arc}=6\Delta$ with uniform masses. Its smallest signed-spin energy is positive since a parallel section is fixed at the root by $q_L\ne1$ and hence vanishes. The scalar root compression of the signed spin clock follows from right-multiplication symmetry as above. Its resolvent uses $D=2-z$, $A=(3-z)D-2$ and $P=A^2-(D+w)^2-|v|^2$ with $w+v=q_L+q_R$. The one interior vertex on each length-two branch gives the stated $D$ in the elimination. The primitive polynomial is
+
+$$
+2025 z^4-20250 z^3+64800 z^2-64840 z+112.
+$$
+
+The root masses are $-D(z_j)A(z_j)/P'(z_j)$ and the corresponding energies are $6z_j$. At $m=1$, $t=1/4$, the same finite positive Simpson quadrature at $X=16,32$ gives the signed Hopf gap in $(0.00090749841190838,0.00090749841190847)$. It also has a nonzero limiting first two-scale coefficient, since its Hopf direction gap and positive spectral residue are both nonzero. This graph attains the vertex and edge minima with rational signed edge quaternions throughout.
