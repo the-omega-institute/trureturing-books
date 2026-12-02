@@ -889,6 +889,8 @@ $$
 
 对固定原点的门，仍可在给定高度逐个检验窗条件，再用全谱计数控制未检验的尾部。第十二章用这一方法给出起始高度 $H=100$ 时逆平方加权的共同钟读数的上下界，并从窗口计数余项推出按对数高度平均的一阶偏差（[@rem-ou-ch12-windowed-rate]、[@prob-ou-ch12-windowed-haar-rate]）。
 
+对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$；在 RH 下，同样的夹逼取更大带宽即得 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章采用的四维环面上，各原坐标傅里叶次数至多为 $K$ 时的最优单侧逐点平均误差 $E_K^\pm$ 满足 $K E_K^\pm\to C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73011721$（即 [附录 C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) 的方向边界通量常数）。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
+
 ## 2.4 最短原弧的无穷分裂素数细分与二维面积律密度坍缩 {#sec-ou-2-4}
 
 单靠十九点球壳的 $22$ 个原频率，只能驱动两个标准模型群元（一条两回路规范积分）。倘若要扩展到任意大规模有限格点规范场，新的独立频率从哪里来？难道必须丢弃原球壳吗？
@@ -965,6 +967,8 @@ $$
 将轻子衰减率 $e=\lambda_e$ 加入投影，只给此锥增加一个独立的高斯扩散坐标。对外张量积的关联亏量 $K_{eW}=\lambda_e+\lambda_W-\lambda_{eW}$ 和 $K_{eC}=\lambda_e+\lambda_C-\lambda_{eC}$，尖锐界为 $K_{eW}\le24D$ 和 $K_{eC}\le81D/4$。归一化关联量的尖锐联合界为 $(2/3)K+K_{eW}/24+4K_{eC}/81\le(4/3)D$。任一界取等时 Lévy 测度均为零。小跳跃在超荷与弱方向、超荷与归一化色方向、三个方向上的平方长度分别趋于相等，且其余方向可忽略时，依次逼近这三个常数。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
 
 把跑动耦合给出的归一化衰减率记为 $(r_C,1,r_e)$。统一裸扩散恰在 $0\le a\le5r_e/3$ 时可行。固定 $a$ 后，恰能实现满足 $0\le K\le9(1-2a)/8$ 和 $D>2K/3$ 的数对。若最小跳跃幅度为 $u_0$ 且测度可行，则有正下界 $D\ge u_0^2(r_C-3a)/27$。在每个可行的正跳跃间隙下，加入色弱混合跳跃可严格改进纯轴向跳跃的最优分配。端点 $u_0=2\sqrt6$ 与这些衰减率不相容。 [#3679](https://github.com/the-omega-institute/trureturing-books/issues/3679#issuecomment-7258772530)
+
+三重外张量积的关联亏量 $K_{eCW}=\lambda_e+\lambda_C+\lambda_W-\lambda_{eCW}$ 满足尖锐界 $K_{eCW}\le24D$。取等迫使 Lévy 测度为零，且超荷与弱方向平方长度相等、色方向可忽略的小跳跃逼近此界。在固定的跑动耦合比值以及上一段允许的任意裸扩散 $a\in[0,5r_e/3)$ 下，可行的忠实夸克 Hilbert–Schmidt 跳跃间隙 $u_0=\|Q-I\|_{\mathrm{HS}}$ 恰为 $0<u_0<2\sqrt6$：将小轴向跳跃乘以满足 $Q=-I$ 的中心类，三个衰减率亏量保持不变而跳跃幅度趋近端点。对每个可行的正间隙，至多三个跳跃类即可达到 $D$ 的最小值，而在 $u_0=\sqrt{12}$ 时一个跳跃类即可达到 $D=8(r_C-3a)/9$。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
 
 ::: {.example #ex-ou-ch02-commutator-and-wilson title="八分量夸克张量分解中 D = 0 的手算核验"}
 直接把纯二次卡西米尔谱 $\lambda_{q,j;p,r}$ 代回跳跃亏量公式，检验为何三个独立系数 $(a_Y, a_2, a_3)$ 的贡献全部精确相消。对夸克双重态 $Q = (1, \frac{1}{2}; 1, 0)$，有 $\lambda_Q = a_Y + \frac{3}{4}a_2 + \frac{4}{3}a_3$，故 $2\lambda_Q = 2a_Y + \frac{3}{2}a_2 + \frac{8}{3}a_3$。另一方面，$Q \otimes Q$ 拆为 $(q = 2,\; \mathbf{1}\oplus\mathbf{3},\; \bar{\mathbf{3}}\oplus\mathbf{6})$（维数 $3 + 6 + 9 + 18 = 36$），$Q \otimes \bar{Q}$ 拆为 $(q = 0,\; \mathbf{1}\oplus\mathbf{3},\; \mathbf{1}\oplus\mathbf{8})$（维数 $1 + 8 + 3 + 24 = 36$），总维数恰为 $72$。逐扇区加权求平均：
