@@ -434,3 +434,80 @@ The interval replay uses SymPy, mpmath and python-flint. Run it from the reposit
 ~~~sh
 python3 books/omega-unification/replay/rational-spin-resonant-clock.py
 ~~~
+
+## Locating critical-line ordinates with a finite positive clock scan {#ou-actual-rh-resonance-scan}
+
+`ARGUED` Fix a compact interval $I\subset(0,V]$, a mass $m>0$, time $t>0$, modulation $0<\varepsilon<1$, and a fixed finite nonnegative signed graph generator $L$ with spectrum in $[0,E_*]$. Use the frozen classical RH theorem to place the nontrivial zeta poles of $-\zeta'/\zeta$ on $\Re z=1/2$. Let $d\in(0,1/4]$ be a certified radius such that each trial $\nu\in I$ is within $d$ of at most one signed ordinate, and any such ordinate lies in $I$. The unmodulated trial $0$ has no ordinate within $d$. Let $M_*$ bound the multiplicities in $I$ and $\sigma$ bound the separation of distinct ordinates there from below. Isolation data can supply these bounds without entering the scan as trial frequencies. [Frozen critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For $H=\log N$ form the crossed products at meshes $N,2N$ with positive weights $1\pm\varepsilon\cos(\nu\log s+\phi)$. Set $C_N$ equal to $\sqrt N/H$ times the phase-$0$ difference plus $i$ times the phase-$\pi/2$ difference. Both products use the same spatial generator and total observation time. Write $G(E)=t\varepsilon E e^{-2t\sqrt{m^2+E}}/\sqrt\pi$, $S(x)=\int_0^1 e^{ixv}\,dv$, and $b(\nu)=1-2^{-1/2+i\nu}$. If an ordinate $\gamma$ of multiplicity $M$ lies within $d$ of the trial, the multiplier is
+$$
+C_N(\nu,E)=G(E)M e^{i\gamma H} b(\gamma) S((\nu-\gamma)H)+R_N,\qquad |R_N|\le C/H .
+$$
+At trials with no ordinate within $d$, the leading term is zero and the same bound holds. An explicit $C$ is given below. Compress to a unit root preparation with $g_*=\langle G(L)\rangle>0$. The demodulated reading $Z_N=e^{-i\nu H}\langle C_N\rangle/(g_*b(\nu))$ obeys
+$$
+\left|Z_N-M e^{-i(\nu-\gamma)H/2}\operatorname{sinc}((\nu-\gamma)H/2)\right|\le C_0/H,
+\qquad
+C_0=\frac{C/g_*+\sqrt 2 M_* \log 2}{1-1/\sqrt2}.
+$$
+Here $\operatorname{sinc}x=\sin(x)/x$ with value one at zero. The extra term uses $|(\nu-\gamma)S((\nu-\gamma)H)|\le2/H$ and $|b'|\le \log 2/\sqrt2$. A raw absolute measurement error $c_{\rm meas}/\sqrt N$ per real contrast increases $C_0$ by $\sqrt2 c_{\rm meas}/[g_*(1-1/\sqrt2)]$.
+
+Use a grid containing the endpoints with spacing at most $1/H$. Keep $|Z_N|\ge1/2$ and group consecutive retained trials with gaps at most $H^{-1/2}$. Put $W=6M_*$, $a=\operatorname{sinc}(1/2)$, and $\Delta=\operatorname{sinc}(1/4)-a$. Take
+$$
+H>\max\left\{\frac{1}{2d},\,4W^2,\,\frac{4}{\sigma^2},\,8 C_0,\,\frac{4 C_0}{\Delta},\,\frac{4}{a}(1+M_*/a)C_0\right\}.
+$$
+Omit the separation term if there is at most one ordinate. The bound $|S(x)|\le 2/|x|$ confines retained trials to windows of radius $W/H$. The nearest trial to every ordinate has magnitude at least $\operatorname{sinc}(1/4)-C_0/H$. The window widths and their mutual distances therefore give exactly one group per ordinate. In each group take a maximizer $\nu$. Since the largest magnitude over $|x|\ge1$ of $\operatorname{sinc}(x/2)$ is $a$, the gap $\Delta$ gives $|(\nu-\gamma)H|<1$. Hence
+$$
+\widehat\gamma=\nu+2\arg Z_N/H,\quad
+|\widehat\gamma-\gamma|\le 4C_0/(aH^2),\quad
+\widehat M=\operatorname{round}\frac{|Z_N|}{\operatorname{sinc}((\nu-\widehat\gamma)H/2)}=M.
+$$
+The phase error is at most $2C_0/(aH)$ since the main magnitude is at least $a$ and its phase lies in $(-1/2,1/2)$. The derivative of $x\mapsto\operatorname{sinc}(x/2)$ has modulus at most $1/4$ by its cosine integral. Consequently the denominator in the multiplicity estimator is at least $a/2$, and the error before rounding is at most $(2/a)(1+M_*/a)C_0/H<1/2$. The grid uses $O_I(H)$ trials. Each trial uses eight positive elementary transfers.
+
+### A uniform remainder constant {#ou-actual-rh-resonance-scan-constant}
+
+Let $J_N(\nu,E)$ denote $(2\sqrt\pi N)^{-1}$ times the sum up to $N^2$ of $\Lambda(n)g_E(n/N)e^{-i\nu\log(n/N)}$, where $g_E(s)=e^{-m^2s}(1-e^{-Es})s^{-3/2}$. Its Mellin factor is
+$$
+F_E(z)=\frac{K_E(z)}{z-1/2},\qquad K_E(z)=\Gamma(z+1/2)\int_0^E(m^2+u)^{1/2-z}\,du .
+$$
+For $w=z-1/2$ the centered Hadamard product gives $\xi'/\xi(z)=\sum_{\gamma>0}M_\gamma(1/(w-i\gamma)+1/(w+i\gamma))$. The functional equation and order one fix the exponential factor after pairing. The alternating eta series gives $\xi(1/2)\ne0$. Evaluating at $z=1$ and using the Laurent expansion gives $\sum_{\gamma>0}M_\gamma/(\gamma^2+1/4)=1+\gamma_{\rm Euler}/2-\log(4\pi)/2<3/125$. Thus use $A=3/125$ for the paired zero mass weighted by $(1+\gamma^2)^{-1}$.
+
+Put $U=1+V$, $\kappa=\pi/4$, $\ell=\max(|\log m^2|,|\log(m^2+E_*)|)$ and set
+$$
+\begin{aligned}
+B_d&=20U+10AU^2/d,\\
+P_d&=E_*[B_d+4\sqrt2 AU^2(1+4/(e^2\kappa^2))/d+M_*(2+\ell)],\\
+K_*&=E_*\Gamma(3/4)(\cos\kappa)^{-3/4}\max(1,(m^2+E_*)^{1/4}),\\
+J_*&=2U^2/\kappa+4U/\kappa^2+4/\kappa^3,\\
+A_0&=[P_d+4K_*(40A+20)J_* /(2\pi)+1/m^2]/(2\sqrt\pi).
+\end{aligned}
+$$
+Shift the Mellin line from $2$ to $1/4$. The pole at one gives $F_E(1-i\nu)/(2\sqrt\pi)$. With $\rho=1/2+i\gamma$ and $z_\nu=1/2+i\nu$, the product of the two singular factors $-ME/[(z-\rho)(z-z_\nu)]$ contributes
+$$
+-\frac{EM}{2\sqrt{\pi N}}e^{i\gamma H}H S((\nu-\gamma)H).
+$$
+At equality the same expression follows from the double pole. The remaining residues sum in modulus to at most $P_d/(2\sqrt{\pi N})$. To see this, regularize $-\zeta'/\zeta$ at $z_\nu$ by deleting the selected pole when present. Pair the ordinates. For $\gamma'\le2U$ each remaining reciprocal denominator is at most $1/d$ in modulus and $1+\gamma'^2\le5U^2$. For $\gamma'>2U$ the paired term has modulus at most $16U/(1+\gamma'^2)$. The rational terms in the completed zeta derivative and its digamma term cost at most $20U$. The bound $|\psi(a+iy)|\le1+(1+|y|)(1/a+1)$ for $0<a\le1$ follows by isolating the $n=0$ term in its reciprocal series and summing $\sum_{n\ge1}1/(n(n+1))$. This proves the bound $B_d$.
+
+Rotating Euler's Gamma integral by $\pm\kappa$ gives $|K_E(1/2+iv)|\le\sqrt2 E e^{-\kappa|v|}$. At other ordinates use $|\gamma'-\nu|\ge d$ and $1+\gamma'^2\le 2U^2(1+(\gamma'-\nu)^2)$. The resulting other residues cost the second term of $P_d$, using $(1+x^2)e^{-\kappa|x|}\le1+4/(e^2\kappa^2)$. On the half line $|\partial_v K_E(1/2+iv)|\le E(2+\ell)$ by differentiating the Gamma integral, which gives the third term after removing $K_E(1/2)=E$. On the shifted line the same zero split with denominator distance $1/4$ bounds $|\zeta'/\zeta(1/4+iv)|$ by $(40A+20)(1+|v|)^2$. The rotated integral bounds $|K_E(1/4+iv)|$ by $K_*e^{-\kappa|v|}$, and the integral of $(U+|v|)^2e^{-\kappa|v|}$ is $J_*$. The horizontal integrals vanish along heights at distance $\gg (1+|v|)^{-2}$ from the zeros. Such heights exist by the weighted zero mass bound on each unit band, and the Gamma factors decay exponentially there. The cutoff error after $N^2$ is at most $e^{-m^2N}/(2\sqrt\pi m^2\sqrt N)$ by $\Lambda(n)\le\log n\le\sqrt n$ and a geometric sum. Thus the remainder of $J_N$ after the continuum and displayed resonance is at most $A_0/\sqrt N$. This also applies to $\nu=0$ with the resonance absent.
+
+Write the positive products as $e^{-t(S_N\pm D_\phi)}$ with $S_N=2m+J_N(0)+J_{2N}(0)$ and $D_0+iD_{\pi/2}=\varepsilon(J_N(\nu)-J_{2N}(\nu))$. Set
+$$
+\begin{aligned}
+C_S&=(1+1/\sqrt2)A_0,\quad c=\varepsilon C_S,\quad
+D_*=\frac{\varepsilon E_*M_*(1+\sqrt2)}{2\sqrt\pi}+\frac{c}{\log2},\\
+Q&=\frac{\varepsilon E_*M_*\log2}{2\sqrt{2\pi}},\\
+C&=e^{-2tm}\left[2t(c+Q)+\sqrt2\left(\frac{4t^2 C_S D_*}{e}+\frac{9t^3 D_*^3}{e^3}\right)\right].
+\end{aligned}
+$$
+In fact $|S_N-2\sqrt{m^2+E}|\le C_S/\sqrt N$ and $|D_\phi|\le D_*H/\sqrt N$. After subtracting $-2t e^{-tS_N}D_\phi$, the odd Taylor remainder is at most $(t^3/3)e^{-2tm}|D_\phi|^3$, since both positive exponents are at least $2m$. Replacing the common damping by its continuum value costs at most $2t^2e^{-2tm}C_S|D_\phi|/\sqrt N$. Combine the two real errors and use $\sup_{H\ge0}H e^{-H/2}=2/e$ and $\sup_{H\ge0}H^3e^{-H}=27/e^3$. The two arithmetic remainders cost $c/H$ after scaling. The integral identity $HS(\delta H)=\int_0^H e^{i\delta u}du$ bounds the change from $H+\log2$ to $H$ by $\log2$, giving the scaled cost $Q/H$. These bounds give the stated constant.
+
+On a prepared eigenspace of known energy $E>0$, the two log transfers differ by exactly $-2tD_\phi$. This readout uses $t\varepsilon E/\sqrt\pi$ for calibration and the smaller raw constant $2t(c+Q)$. A product is bounded below by $\exp[-t(2\sqrt{m^2+E}+C_S/\sqrt N+D_*H/\sqrt N)]$. If the absolute transfer error is below half this lower bound, its log error is at most twice the absolute error divided by the lower bound. The explicit mesh threshold may be large. The finite tuned values in the preceding section record individual probes.
+
+### An interval check at meshes 35 and 70 {#ou-actual-rh-resonance-scan-finite}
+
+On the actual four-vertex graph take $m=1$, $t=1/4$, $\varepsilon=1/2$ and $N=35$. Arb gives zero positive ordinates below $14$ and one below $15$. Using all prime powers through each squared mesh and 1024 closed frequency cells, the replay encloses the difference between the complex root response and the first-ordinate template, extended across $[14,15]$, by $0.074573$ in modulus. On the whole interval $|Z_{35}|>0.6657$, so the threshold $1/2$ retains the entire interval. The derivative of $\Im Z_{35}$ lies between $-1.027$ and $-0.1249$. Its unique crossing is in $(14.1247859813,14.1247859815)$. The certified first ordinate lies higher by $(0.0099391602,0.0099391605)$. The phase crossing supplies a finite candidate with a measured center bias.
+
+Run the interval replay with SymPy and python-flint from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/rh-resonant-scan-finite-arb.py
+~~~

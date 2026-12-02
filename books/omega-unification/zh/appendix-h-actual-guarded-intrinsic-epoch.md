@@ -434,3 +434,80 @@ $$
 ~~~sh
 python3 books/omega-unification/replay/rational-spin-resonant-clock.py
 ~~~
+
+## 用有限正时钟扫频定位临界线零点 {#ou-actual-rh-resonance-scan}
+
+`ARGUED` 固定紧区间 $I\subset(0,V]$、质量 $m>0$、时间 $t>0$、调制幅度 $0<\varepsilon<1$，以及谱位于 $[0,E_*]$ 的有限非负有符号图生成元 $L$。用冻结的经典 RH 定理把 $-\zeta'/\zeta$ 的非平凡极点放在 $\Re z=1/2$。取经认证的半径 $d\in(0,1/4]$，使每个试探频率 $\nu\in I$ 的 $d$ 邻域至多含一个不同的带符号纵坐标，且该纵坐标属于 $I$。无调制的试探频率 $0$ 的 $d$ 邻域没有零点。以 $M_*$ 为 $I$ 内重数上界，以 $\sigma$ 为不同纵坐标间距下界。隔离数据可提供这些界，试探频率仍从网格选取。 [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+写 $H=\log N$。在网格 $N,2N$ 上用正权 $1\pm\varepsilon\cos(\nu\log s+\phi)$ 做交叉乘积。将相位 $0$ 的乘积差和相位 $\pi/2$ 的乘积差分别作实部与虚部，再乘 $\sqrt N/H$，记作 $C_N$。两次乘积用同一个空间生成元和相同总时长。写 $G(E)=t\varepsilon E e^{-2t\sqrt{m^2+E}}/\sqrt\pi$、$S(x)=\int_0^1e^{ixv}\,dv$、$b(\nu)=1-2^{-1/2+i\nu}$。若试探频率的 $d$ 邻域含重数为 $M$ 的纵坐标 $\gamma$，则
+$$
+C_N(\nu,E)=G(E)M e^{i\gamma H}b(\gamma)S((\nu-\gamma)H)+R_N,\qquad |R_N|\le C/H .
+$$
+邻域没有零点时主项为零，余项界仍成立。下文给出常数 $C$。压缩到满足 $g_*=\langle G(L)\rangle>0$ 的单位根制备。解调读数 $Z_N=e^{-i\nu H}\langle C_N\rangle/(g_*b(\nu))$ 满足
+$$
+\left|Z_N-M e^{-i(\nu-\gamma)H/2}\operatorname{sinc}((\nu-\gamma)H/2)\right|\le C_0/H,
+\qquad
+C_0=\frac{C/g_*+\sqrt2 M_*\log2}{1-1/\sqrt2}.
+$$
+其中 $\operatorname{sinc}x=\sin(x)/x$，在零处取一。额外误差项来自 $|(\nu-\gamma)S((\nu-\gamma)H)|\le2/H$ 与 $|b'|\le\log2/\sqrt2$。每个实乘积差若有至多 $c_{\rm meas}/\sqrt N$ 的绝对读数误差，则给 $C_0$ 加上 $\sqrt2 c_{\rm meas}/[g_*(1-1/\sqrt2)]$。
+
+以至多 $1/H$ 的间距取包含端点的网格。保留 $|Z_N|\ge1/2$ 的试探点。相邻保留点的间距至多 $H^{-1/2}$ 时归入同组。写 $W=6M_*$、$a=\operatorname{sinc}(1/2)$、$\Delta=\operatorname{sinc}(1/4)-a$。取
+$$
+H>\max\left\{\frac{1}{2d},\,4W^2,\,\frac{4}{\sigma^2},\,8 C_0,\,\frac{4 C_0}{\Delta},\,\frac{4}{a}(1+M_*/a)C_0\right\}.
+$$
+至多有一个零点时可略去间距项。由 $|S(x)|\le2/|x|$，保留点都集中在以零点为中心、半径为 $W/H$ 的窗口。每个零点的最近网格点读数至少为 $\operatorname{sinc}(1/4)-C_0/H$。窗口的宽度和相互距离保证每个零点恰有一组。各组取最大读数点 $\nu$。在 $|x|\ge1$ 上 $|\operatorname{sinc}(x/2)|$ 的最大值为 $a$，故差额 $\Delta$ 保证 $|(\nu-\gamma)H|<1$。由此
+$$
+\widehat\gamma=\nu+2\arg Z_N/H,\quad
+|\widehat\gamma-\gamma|\le4 C_0/(a H^2),\quad
+\widehat M=\operatorname{round}\frac{|Z_N|}{\operatorname{sinc}((\nu-\widehat\gamma)H/2)}=M.
+$$
+主项幅度至少为 $a$，相位落在 $(-1/2,1/2)$，因而相位误差至多 $2C_0/(aH)$。余弦积分给出 $x\mapsto\operatorname{sinc}(x/2)$ 的导数模长上界 $1/4$。重数估计的分母因此至少为 $a/2$，舍入前误差至多 $(2/a)(1+M_*/a)C_0/H<1/2$。网格用 $O_I(H)$ 个试探频率，每次试探用八次基本正转移。
+
+### 一致余项的显式常数 {#ou-actual-rh-resonance-scan-constant}
+
+以 $J_N(\nu,E)$ 表示 $\Lambda(n)g_E(n/N)e^{-i\nu\log(n/N)}$ 在 $n\le N^2$ 的和乘 $(2\sqrt\pi N)^{-1}$，其中 $g_E(s)=e^{-m^2s}(1-e^{-Es})s^{-3/2}$。其 Mellin 因子为
+$$
+F_E(z)=\frac{K_E(z)}{z-1/2},\qquad K_E(z)=\Gamma(z+1/2)\int_0^E(m^2+u)^{1/2-z}\,du .
+$$
+取 $w=z-1/2$。中心化 Hadamard 乘积给出 $\xi'/\xi(z)=\sum_{\gamma>0}M_\gamma(1/(w-i\gamma)+1/(w+i\gamma))$。函数方程与一阶增长确定配对后的指数因子。交错 eta 级数给出 $\xi(1/2)\ne0$。在 $z=1$ 代入并用 Laurent 展开，得到 $\sum_{\gamma>0}M_\gamma/(\gamma^2+1/4)=1+\gamma_{\rm Euler}/2-\log(4\pi)/2<3/125$。所以对按 $(1+\gamma^2)^{-1}$ 加权的零点总量可用上界 $A=3/125$。
+
+写 $U=1+V$、$\kappa=\pi/4$、$\ell=\max(|\log m^2|,|\log(m^2+E_*)|)$。取
+$$
+\begin{aligned}
+B_d&=20U+10AU^2/d,\\
+P_d&=E_*[B_d+4\sqrt2 AU^2(1+4/(e^2\kappa^2))/d+M_*(2+\ell)],\\
+K_*&=E_*\Gamma(3/4)(\cos\kappa)^{-3/4}\max(1,(m^2+E_*)^{1/4}),\\
+J_*&=2U^2/\kappa+4U/\kappa^2+4/\kappa^3,\\
+A_0&=[P_d+4K_*(40A+20)J_* /(2\pi)+1/m^2]/(2\sqrt\pi).
+\end{aligned}
+$$
+将 Mellin 积分线从 $2$ 移至 $1/4$。在一处的极点给出 $F_E(1-i\nu)/(2\sqrt\pi)$。设 $\rho=1/2+i\gamma$ 与 $z_\nu=1/2+i\nu$。两奇异因子的乘积 $-ME/[(z-\rho)(z-z_\nu)]$ 贡献
+$$
+-\frac{EM}{2\sqrt{\pi N}}e^{i\gamma H}H S((\nu-\gamma)H).
+$$
+两点重合时二重极点给出同一式子。其余留数的模长和至多为 $P_d/(2\sqrt{\pi N})$。若有选中的零点，从 $-\zeta'/\zeta$ 删去该极点后在 $z_\nu$ 计算。配对零点中，$\gamma'\le2U$ 时各个保留倒数的模长至多 $1/d$，且 $1+\gamma'^2\le5U^2$。$\gamma'>2U$ 时配对项模长至多 $16U/(1+\gamma'^2)$。完备 zeta 对数导数的有理项与 digamma 项合计至多 $20U$。对 $0<a\le1$，在 digamma 倒数级数中单独估计 $n=0$ 项并求和 $\sum_{n\ge1}1/(n(n+1))$，得到 $|\psi(a+iy)|\le1+(1+|y|)(1/a+1)$。这给出 $B_d$。
+
+将 Euler Gamma 积分旋转 $\pm\kappa$，得到 $|K_E(1/2+iv)|\le\sqrt2 E e^{-\kappa|v|}$。对其他纵坐标用 $|\gamma'-\nu|\ge d$ 与 $1+\gamma'^2\le 2U^2(1+(\gamma'-\nu)^2)$。因 $(1+x^2)e^{-\kappa|x|}\le1+4/(e^2\kappa^2)$，其余零点的留数由 $P_d$ 的第二项控制。对 Gamma 积分求导得到 $|\partial_v K_E(1/2+iv)|\le E(2+\ell)$，去掉 $K_E(1/2)=E$ 后相应的留数由第三项控制。移线后到零点的距离至少为 $1/4$，相同的分割使 $|\zeta'/\zeta(1/4+iv)|\le (40A+20)(1+|v|)^2$。旋转积分还给出 $|K_E(1/4+iv)|\le K_*e^{-\kappa|v|}$，而 $(U+|v|)^2e^{-\kappa|v|}$ 的积分是 $J_*$。可选离零点距离至少为常数乘 $(1+|v|)^{-2}$ 的水平线。每个单位带内的零点数受加权总量控制，而 Gamma 指数衰减使这些水平积分趋零。最后用 $\Lambda(n)\le\log n\le\sqrt n$ 与几何和，得到 $N^2$ 以后的截断误差至多 $e^{-m^2N}/(2\sqrt\pi m^2\sqrt N)$。所以 $J_N$ 除连续项和共振项外的余项至多为 $A_0/\sqrt N$。在无共振项的 $\nu=0$ 也有此界。
+
+把正乘积写作 $e^{-t(S_N\pm D_\phi)}$，其中 $S_N=2m+J_N(0)+J_{2N}(0)$，$D_0+iD_{\pi/2}=\varepsilon(J_N(\nu)-J_{2N}(\nu))$。取
+$$
+\begin{aligned}
+C_S&=(1+1/\sqrt2)A_0,\quad c=\varepsilon C_S,\quad
+D_*=\frac{\varepsilon E_*M_*(1+\sqrt2)}{2\sqrt\pi}+\frac{c}{\log2},\\
+Q&=\frac{\varepsilon E_*M_*\log2}{2\sqrt{2\pi}},\\
+C&=e^{-2tm}\left[2t(c+Q)+\sqrt2\left(\frac{4t^2 C_S D_*}{e}+\frac{9t^3 D_*^3}{e^3}\right)\right].
+\end{aligned}
+$$
+有 $|S_N-2\sqrt{m^2+E}|\le C_S/\sqrt N$ 和 $|D_\phi|\le D_*H/\sqrt N$。交叉差减去 $-2t e^{-tS_N}D_\phi$ 后，奇部 Taylor 余项至多为 $(t^3/3)e^{-2tm}|D_\phi|^3$，因为两个正指数都至少为 $2m$。以连续值替换共同阻尼的代价至多为 $2t^2e^{-2tm}C_S|D_\phi|/\sqrt N$。合并两个实误差，使用 $\sup_{H\ge0}He^{-H/2}=2/e$ 与 $\sup_{H\ge0}H^3e^{-H}=27/e^3$。两项算术余差在归一化后至多为 $c/H$。由 $HS(\delta H)=\int_0^He^{i\delta u}du$，将 $H+\log2$ 换成 $H$ 的积分变化至多为 $\log2$，归一化后的代价为 $Q/H$。合计得到所述常数。
+
+在可单独制备的已知正能量 $E$ 的特征空间上，两个转移的对数之差恰为 $-2tD_\phi$。此读数的校准量为 $t\varepsilon E/\sqrt\pi$，原始余项常数降为 $2t(c+Q)$。每个正乘积至少为 $\exp[-t(2\sqrt{m^2+E}+C_S/\sqrt N+D_*H/\sqrt N)]$。绝对读数误差小于该下界的一半时，对数误差至多为绝对读数误差的两倍除以下界。显式网格门槛可能很大，前一节的有限调谐数值对应单个试探点。
+
+### 网格 35 与 70 的区间复算 {#ou-actual-rh-resonance-scan-finite}
+
+在实际四顶点图上取 $m=1$、$t=1/4$、$\varepsilon=1/2$、$N=35$。Arb 给出低于 $14$ 的正纵坐标个数为零、低于 $15$ 的个数为一。复算使用各网格平方以内的全部素数幂，并将 $[14,15]$ 分成 1024 个闭频率区间。复根读数与首个纵坐标构成的全区间模板之差，模长小于 $0.074573$。在整个区间内 $|Z_{35}|>0.6657$，所以阈值 $1/2$ 保留整个区间。$\Im Z_{35}$ 的导数介于 $-1.027$ 与 $-0.1249$。唯一过零点在 $(14.1247859813,14.1247859815)$，经认证的首个纵坐标高出 $(0.0099391602,0.0099391605)$。这个相位过零点给出一个有限网格候选，其中心偏差已有区间界。
+
+从仓库根目录用 SymPy 和 python-flint 运行区间复算。
+
+~~~sh
+python3 books/omega-unification/replay/rh-resonant-scan-finite-arb.py
+~~~
