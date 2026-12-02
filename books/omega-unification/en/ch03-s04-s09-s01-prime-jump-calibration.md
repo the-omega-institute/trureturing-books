@@ -827,6 +827,16 @@ For schedule $A$, the probability of observing no triple click in $114$ independ
 
 Now allow absolute discrepancy error $1/1200$ on each reading. The triangle slope permits each threshold boundary to move by at most $1/120$. Each active cell has a central interval of width $1/40$ where firing is certain and one of width $7/120$ outside which firing is impossible. Inactive cells always stay below threshold. At $\delta=1/240$ one has $7/120+2\delta<1/12$, preventing neighboring cells from producing a spurious triple hit. Schedule $B$ still has zero probability, and for $A$ an origin fraction of at least $1/40-2\delta=1/60$ guarantees a triple hit. For $179$ independent, identically prepared three-cut records, the miss probability on $A$ is at most $(59/60)^{179}<0.05$. The error budgets use the master period as the unit. Each record must supply accumulated timing readings at the stated precision.
 
+<a id="jump-clock-one-bit-parity-memory"></a>
+
+**How much route information can one bit of memory retain from three port readings?** `MODEL` Compare three ideal dark ports at offsets $0,1/12,4/12$ on the twelve-cell schedules $A=\{0,1,4,6\}$ and $B=\{0,1,3,7\}$ at gain $240\pi$. A three-time record uses a common anonymous observation origin and preserves phase from the aligned cell boundary. Assign equal prior probabilities to the two routes. Every one- and two-channel distribution of the dark bits $X_1,X_2,X_3$ agrees between the schedules, while the probability of three ones differs by $d=5/192$. [Three-time port readings](#jump-clock-pair-law-triple-witness)
+
+`ARGUED` For each three-bit string replace the zero outcomes by factors $1-X_i$ and expand its probability. All terms of degree less than three cancel between the schedules. Each string with an odd number of clicks is more likely under $A$ by $d$, and each even string less likely by $d$. The total variation distance between the complete outcome laws is therefore $4d=5/48$. The optimal single-record decision retains only the parity of the dark counts, choosing $A$ on odd parity and $B$ on even. Its success probability is
+$$
+\tfrac12(1+4d)=\frac{53}{96}.
+$$
+The odd probabilities are $5/12$ and $5/16$ respectively, as follows from $\sum_i\mathbb EX_i-2\sum_{i<j}\mathbb E(X_iX_j)+4\mathbb E(X_1X_2X_3)$. The observer can initialize a memory bit to zero and flip it at every dark click. With no stored output the priors alone give chance performance. The one-bit optimum refers to equal priors and one record. When combining records, individual strings of the same parity can carry different likelihood ratios.
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
