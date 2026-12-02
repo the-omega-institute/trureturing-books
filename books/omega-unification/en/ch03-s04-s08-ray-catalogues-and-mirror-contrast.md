@@ -1070,6 +1070,16 @@ Q(\delta)=\frac{ab}{256}=\frac{3-\cos\delta-2\cos(2\delta)}{8192}.
 $$
 At the calibrated sign $\delta=0$, the accepted programs give zero antisymmetric outcomes. Now draw one signed ordinate $\gamma$ with the book's normalized Poisson weights and set $\delta=g\gamma$. The mean per attempt is $[3-F_\eta(g)-2F_\eta(2g)]/8192$. By the [classical RH zero clock and explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), the first positive prime corner occurs at $g=(\log2)/2$. Only the doubled frequency reaches the prime two there. The right derivative minus the left is $-\eta\log2/(2048Z\sqrt2)$. This corner belongs to the full spectrum. A finite table gives a smooth cosine sum.
 
+<a id="mirror-hexagram-all-equal-one-two-phase-masks"></a>
+
+**Which phase choices for the [uniformly controlled 64 gates](#mirror-hexagram-one-two-same-program-ray) give the same program ray after one and two steps?** `MODEL` Start at the identity label and read the program when every control erasure has succeeded. The phase depends only on the gate's increment $r=0,1,2$ in the cyclic quotient of order three and is the same at every step. Write $a_r$ for the three complex amplitudes. Their magnitudes are $1/2,1/4,1/4$, in that order. The comparison uses the whole ray on the twelve projective program labels.
+
+`ARGUED` Put $\omega=e^{2\pi i/3}$ and $\lambda_k=\sum_{r=0}^2 a_r\omega^{-kr}$. Amplitudes are uniform within each coset. The one- and two-step outputs thus define the same ray exactly when $\lambda_k^2=c\lambda_k$ for every $k$ and a common nonzero $c$. Every nonzero Fourier coefficient must equal $c$. A single nonzero coefficient gives three amplitudes of equal magnitude by Fourier inversion. Three nonzero coefficients give $a_1=a_2=0$. Both possibilities contradict the gate weights. Exactly one coefficient therefore vanishes. Calling its index $j$, inversion gives
+$$
+a_0=2c/3,\qquad a_r=-c\omega^{jr}/3\quad(r=1,2),\qquad |c|=3/4.
+$$
+Conversely every $j=0,1,2$ gives the required ray. Up to a common phase these are the three possible settings. In each one an additional step multiplies the success-branch amplitude by $c$, giving a two-to-one-step success probability ratio of $9/16$. Recording successes and failures distinguishes the step counts statistically.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

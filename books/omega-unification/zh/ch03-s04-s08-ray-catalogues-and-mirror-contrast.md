@@ -1070,6 +1070,16 @@ Q(\delta)=\frac{ab}{256}=\frac{3-\cos\delta-2\cos(2\delta)}{8192}.
 $$
 精确负号对应 $\delta=0$，此时成功程序给出零反对称事件。按书中[经典 RH 零点钟与显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的归一泊松权抽取一个带符号纵坐标 $\gamma$，令 $\delta=g\gamma$。全部试次的平均读数为 $[3-F_\eta(g)-2F_\eta(2g)]/8192$。首个正素数折点在 $g=(\log2)/2$，只有倍频项在此遇到素数二；读数右导数减左导数为 $-\eta\log2/(2048Z\sqrt2)$。这一折点属于全谱曲线；有限张零点表给出光滑的余弦和。
 
+<a id="mirror-hexagram-all-equal-one-two-phase-masks"></a>
+
+**给[六十四门的均匀控制](#mirror-hexagram-one-two-same-program-ray)加相位，哪些设置能让走一拍和两拍的程序态相同？** `MODEL` 从单位标签出发，仍只读所有控制擦除都成功的程序。相位只依赖门在三元循环商群中产生的增量 $r=0,1,2$，每一拍使用同一设置。令 $a_r$ 为三个增量的复振幅，其模按顺序为 $1/2,1/4,1/4$。这里比较十二个射影程序标签上的整条射线。
+
+`ARGUED` 令 $\omega=e^{2\pi i/3}$，定义 $\lambda_k=\sum_{r=0}^2 a_r\omega^{-kr}$。各陪集内部均匀，因此一拍和两拍的射线相同，当且仅当有同一个非零 $c$ 使每个 $\lambda_k^2=c\lambda_k$。每个非零频率系数于是都等于 $c$。若只有一个系数非零，傅里叶反演给出三个等模振幅；若三个都非零，反演给出 $a_1=a_2=0$。两种情形都与门权矛盾。故恰有一个系数消失。记其下标为 $j$，反演即得
+$$
+a_0=2c/3,\qquad a_r=-c\omega^{jr}/3\quad(r=1,2),\qquad |c|=3/4.
+$$
+反过来，每个 $j=0,1,2$ 都给出所需的射线。除去共同相位，恰有这三种设置。在每种设置下，追加一拍都把成功分支的振幅乘以 $c$，所以两拍与一拍的成功概率之比都是 $9/16$。若逐次保留成败记录，便能分辨拍数。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
