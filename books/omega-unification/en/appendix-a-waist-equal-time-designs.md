@@ -388,6 +388,33 @@ An adaptive fourth reference removes the separation condition on the coordinate 
 
 For three active coordinates with $m=\min a_i>0$, this design has an energy gap at least $8/D^2\ge 8m^2/21$, regardless of ties among the $a_i$. Compute the normal from the measured positive square roots under noise. For sufficiently small noise these remain positive, the normal changes by $O(\eta)$, and the actual fourth reading is taken using that same computed normal. Its sign-class predictions from the computed coordinates have gaps $8/\widehat D^2$ or larger, and the difference between the correct prediction and the true energy for that normal is $O(\eta)$. The closest class therefore remains correct. The subsequent ratio recovery uses one of the unchanged coordinate probes. With positive $m$ it gives the same profile noise exponent, without a lower bound on separation between coordinate magnitudes.
 
+### Can three adaptive reference circles determine every line profile? {#ou-clairaut-first-harmonic-three-adaptive-references}
+
+`ARGUED`. Consider exact projection energies at a single reference radius. The first normal is fixed. The second may depend on the first energy, and the third may depend on both earlier energies. Even with these choices, three references leave distinct nonzero reference vectors modulo sign with the same transcript. The four-reference adaptive design therefore has the minimum worst-case count for these projection readings.
+
+Fix a positive first energy $E_1$ and let $n_2$ be the second normal chosen after this value. If the first two normal lines coincide, take all lines in their common plane, with vector length $\sqrt{E_1}$ on each. This is a copy of $\mathbb{RP}^1$, hence a circle. Both measured energies equal $E_1$ throughout it. The third normal is fixed on that circle of candidates, and its projection energy is a continuous real function on a circle. Two distinct lines have the same value.
+
+If the normal lines differ, set $P_j=I_3-n_jn_j^\top$ and use the smooth ratio
+$$
+q([x])=\frac{x^\top P_1 x}{x^\top(P_1+P_2)x}
+\quad\text{on }\mathbb{RP}^2 .
+$$
+The denominator is positive because the two normals are distinct as lines. The ratio takes values zero on the first normal line and one on the second. Use the level $q=1/3$. Put $s=|n_1\times n_2|$ and write $x=a n_1+b n_2+z(n_1\times n_2)/s$. The two energies before normalization are $s^2b^2+z^2$ and $s^2a^2+z^2$. The relation $q=1/3$ forces $a\ne0$, and in the projective chart $a=1$ it gives the ellipse $2b^2+z^2/s^2=1$. This ellipse is a circle of projective directions. Scale each direction so $x^\top P_1 x=E_1$. The second energy is then $2E_1$ on the whole ellipse. This fixes the third normal for the entire set. Its energy on the ellipse is again a continuous real function on a circle, hence repeats. The continuous function may be constant, in which case the whole component gives the same value. Otherwise any value strictly between a minimum and maximum is taken on both arcs between them.
+
+The indistinguishable reference vectors can be realized by two constant analytic line profiles. For a reference radius $r_*>0$, divide each vector by the positive kernel mass $T1(r_*)$ to obtain its constant profile. Take a common angular mean larger than both profile norms to keep the common speed strictly timelike. The three-reference ambiguity is therefore realized by actual Clairaut route readings in the model.
+
+### What noise limitation remains near a coordinate axis? {#ou-clairaut-first-harmonic-line-axis-noise}
+
+`ARGUED`. Keep the first three coordinate reference circles, with two quarter-turn signed samples on each. Allow the fourth normal to depend on all six recorded samples. In a neighborhood of a nonzero coordinate-axis vector, bounded signed sample noise can hide a reference-vector discrepancy of order $\sqrt{\eta}$, whatever rule selects the fourth normal.
+
+Fix $a>0$ and set $h=\sqrt{a\eta}$. Feed the rule the pairs $(h,0)$ on the plane normal to $e_1$ and $(a,0)$ on each of the other two coordinate planes. Let $n$ be the normal it chooses. Select a unit vector $d$ in the span of $e_2,e_3$ with $n\cdot d=0$. Both candidate vectors
+$$
+v_\pm=a e_1\pm h d
+$$
+have projection length $h$ on the first plane. On either of the other coordinate planes the projection length is in $[a,\sqrt{a^2+h^2}]$, so its excess over $a$ is at most $h^2/(2a)=\eta/2$. Each unknown origin can put the first sample along that projected vector and the second one at zero. These exact samples therefore fit the prescribed first transcript within the signed error budget.
+
+The two candidates have equal lengths and equal normal components along $n$, so their fourth projection lengths agree exactly. If the fourth plane repeats an earlier plane, its existing quarter-turn samples already agree up to the same error budget. If it is a new plane, independent fixed origins can give identical exact samples there. This constructs one data transcript for two reference vectors separated modulo sign by $2\min(a,h)=2h$ for small $\eta$. At a fixed reference radius divide them by $T1(r_*)$ to realize constant analytic line profiles with a common strictly timelike margin. Thus the conditioned linear reference estimate away from the coordinate axes cannot hold uniformly near an axis for this three-coordinate-plus-one protocol.
+
 ### Can all the original comparisons miss a smooth angular variation? {#ou-clairaut-original-lapse-nonuniqueness}
 
 `ARGUED`. Consider the original one-turn and two-turn pair at every sufficiently small scale and every rotation. There is a smooth static lapse that gives the same arrival proper time on the two routes for every such comparison, while its angular dependence persists arbitrarily close to the waist. Use only a first spherical harmonic, writing $G(u,\omega)=G_0+g(u)(\omega\cdot e_0)$ for a fixed unit direction $e_0$. On every oriented great circle the angular factor is a first harmonic. Its difference at the two route azimuths is a constant depending on the rotation and mean azimuth times $\sin d_a(u)$. Thus all those comparisons reduce to the same radial equation.
