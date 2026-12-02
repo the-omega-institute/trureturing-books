@@ -133,6 +133,57 @@ $$
 
 Exactly $+++$ and $---$ have share $1/8$. The three angular corrections cancel for this pair even though every inner product between distinct normals is nonzero.
 
+The cuts in this example have integer normals. How restrictive is it to require all four representative cell shares to be rational? Take three planes through the center with linearly independent rational normals $v_i$, and set $n_i=v_i/\lVert v_i\rVert$. In the area simplex $q_k>0$, $\sum_k q_k=1/2$, exactly eight rational area types are attainable (manual derivation). The table lists the sorted values of $48q_k$. The signed permutations above realize every ordering of each row. For total shares of antipodal pairs, divide the last column by $24$.
+
+| $(g_{12}^2,g_{13}^2,g_{23}^2)$ | $v_1$ | $v_2$ | $v_3$ | Sorted $48q_k$ |
+| -------------------------- | ------------ | ------------ | ------------ | ---------------- |
+| $(0,0,0)$ | $(1,0,0)$ | $(0,1,0)$ | $(0,0,1)$ | $(6,6,6,6)$ |
+| $(1/4,0,0)$ | $(1,1,0)$ | $(1,0,1)$ | $(1,-1,-1)$ | $(4,4,8,8)$ |
+| $(1/2,0,0)$ | $(1,0,0)$ | $(1,1,0)$ | $(0,0,1)$ | $(3,3,9,9)$ |
+| $(3/4,0,0)$ | $(1,1,0)$ | $(1,2,-1)$ | $(-1,1,1)$ | $(2,2,10,10)$ |
+| $(1/4,1/4,0)$ | $(1,0,1)$ | $(1,1,0)$ | $(1,-1,0)$ | $(2,6,6,10)$ |
+| $(1/4,1/2,0)$ | $(1,0,1)$ | $(1,1,0)$ | $(0,0,1)$ | $(1,5,7,11)$ |
+| $(1/4,1/4,1/4)$ | $(1,1,0)$ | $(1,0,1)$ | $(0,1,1)$ | $(4,4,4,12)$ |
+| $(1/4,1/2,1/2)$ | $(1,1,0)$ | $(1,0,1)$ | $(1,0,0)$ | $(2,4,4,14)$ |
+
+By the inverse equation $\theta_{ij}/\pi=2(q_i+q_j)$ and the cell area formula, all four $q_k$ are rational if and only if all three $\theta_{ij}/\pi$ are rational. Put $r_{ij}=g_{ij}^2$. Then
+
+$$
+r_{ij}=\frac{(v_i\cdot v_j)^2}{(v_i\cdot v_i)(v_j\cdot v_j)}\in\mathbb Q.
+$$
+
+If $\theta_{ij}/\pi$ is rational, $z=e^{2\mathrm{i}\theta_{ij}}$ is a root of unity, so $z+z^{-1}=4r_{ij}-2$ is a rational algebraic integer between $-2$ and $2$. It must be one of the five integers in that interval. Independence rules out $r_{ij}=1$, leaving $0,1/4,1/2,3/4$. The corresponding values of $\arcsin(g_{ij})/\pi$ are $0,\pm1/6,\pm1/4,\pm1/3$, respectively, so these squared inner products also suffice for rational angles.
+
+Write $(a,b,c)=(r_{12},r_{13},r_{23})$ and $P=g_{12}g_{13}g_{23}$. Each $\lVert v_i\rVert$ occurs twice in the denominator of $P$, so $P$ is rational. Independence requires
+
+$$
+\det G=1-a-b-c+2P>0,\qquad P^2=abc.
+$$
+
+With at most one nonzero entry, all four patterns satisfy the determinant condition. With exactly two, their sum must be less than $1$, leaving $(1/4,1/4)$ and $(1/4,1/2)$. With three, $abc$ is a rational square. Among the factors $1/4,1/2,3/4$, only $1/2$ has an odd exponent of $2$ and only $3/4$ has an odd exponent of $3$, so each of those two factors must occur an even number of times. The triples are $(1/4,1/4,1/4)$, $(1/4,1/2,1/2)$, and $(1/4,3/4,3/4)$. The first two give determinants $1/2$ and $1/4$ when $P>0$, and nonpositive determinants when $P<0$. The third gives a determinant of at most zero.
+
+With one or two nonzero inner products, keep a normal common to those pairs fixed and orient the others to make the nonzero products positive. With all three nonzero, make $g_{12},g_{13}>0$. Then $P>0$ makes $g_{23}>0$ as well. Reordering the normals puts the squared inner products in the order shown. The integer normals in the table are independent and have the indicated nonnegative inner products. To compute the last column, the cell formula gives $48A_\sigma$ as $6$ plus three signed corrections. Their magnitudes are $0,2,3,4$ for the four respective values of $r_{ij}$, and their signs are $\sigma_i\sigma_j$.
+
+Even if just one cell share $A_\sigma$ is known to be rational, $48A_\sigma\in\mathbb Z$. Set
+
+$$
+\begin{aligned}
+z_{ij}&=e^{2\mathrm{i}\arcsin g_{ij}}
+       =1-2r_{ij}+2\mathrm{i}\,g_{ij}\sqrt{1-r_{ij}},\\
+e^{8\pi\mathrm{i} A_\sigma}&=-\prod_{i<j} z_{ij}^{\,\sigma_i\sigma_j}.
+\end{aligned}
+$$
+
+Each $z_{ij}$ has modulus one, and both its real part and the square of its imaginary part are rational. It is therefore $\pm1$ or lies in an imaginary quadratic field. Group the nonreal factors, with their exponents, by their fields $K_j$, and call the product in each group $w_j$. After dropping the factors $\pm1$, $W=\prod_j w_j$ is still a root of unity. Let $H$ be the Galois group over $\mathbb Q$ of the compositum of these fields. For $\tau\in H$, let $\chi_j(\tau)$ be $1$ if $\tau$ fixes $K_j$ and $-1$ if it acts on $K_j$ by complex conjugation. Since each $w_j$ has modulus one, $\tau(w_j)=w_j^{\chi_j(\tau)}$.
+
+Distinct fields give distinct quadratic characters. The product of two distinct characters sums to zero over $H$, since multiplication by an element where that product equals $-1$ negates the sum. Each character squares to $1$. Consequently,
+
+$$
+\prod_{\tau\in H}\tau(W)^{\chi_j(\tau)}=w_j^{|H|}.
+$$
+
+The left side is a root of unity, so each $w_j$ is a root of unity. Its trace $w_j+w_j^{-1}$ is an integer from $-2$ to $2$, giving orders $1,2,3,4$, or $6$. Thus the order of $e^{8\pi\mathrm{i} A_\sigma}$ divides $12$, giving $48A_\sigma\in\mathbb Z$. The row $(1/4,1/2,0)$ attains $A_\sigma=1/48$, so $48$ is the least common denominator for all rational cell shares.
+
 For linearly independent normals, each cell is a spherical triangle whose excess in turns is $\widehat E_\sigma=2A_\sigma$, as in the experiment. With the sphere oriented by its outward normal, positive boundary traversal gives a parallel-transport angle of $+4\pi A_\sigma\bmod 2\pi$. Reversing the traversal changes the sign. If the vertices are ordered by the cut opposite each one, their directions are the dual basis vectors multiplied by $\sigma_i$, so the traversal has orientation sign $\sigma_1\sigma_2\sigma_3\,\operatorname{sgn}\det[n_1,n_2,n_3]$. The areas thus give each excess, with the handedness of the triple fixing the sign for the indexed traversal. With all eight boundaries traversed positively, the signed excesses sum to $4\pi$, or zero modulo $2\pi$.
 
 The same formula applies to the first midpoint subdivision below, using the inward wall normals of each child. The central cell has the three coordinate permutations of $(-1,1,1)/\sqrt3$ as inward normals, with all three inner products equal to $-1/3$. The corner cell at $\mathbf e_1$ has inward normals $\mathbf e_2,\mathbf e_3,(1,-1,-1)/\sqrt3$, with inner products $0,-1/\sqrt3,-1/\sqrt3$. Their shared wall has opposite inward normals in the two cells. See the quantitative audit below [@ex-ch30-octant-extremality-and-dyadic-midpoint-audit].

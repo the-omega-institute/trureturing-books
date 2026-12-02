@@ -72,6 +72,28 @@ $$
 
 两端静止的锐时长为 $2\ell/C_*+C_*/A$，其中 $D_{2\ell}(C_*)=K$。在最大可行平台速度以下，$D_L$ 的导数为正的 $(Cd'(C)-d(C))(L/C^2-1/A)$，且速度趋零时亏损趋零。在长路的最短可行时间，亏损等于长度 $2\ell$ 可达的最大值，大于 $K$。若长路还要求在接合处停止，两条腿各长 $\ell$。最小亏损对时长严格凸，其导数 $d(C)-Cd'(C)$ 随时间递增，故两腿的最优时间分配相等。此时锐门槛为 $2(\ell/C_*+C_*/A)$，其中 $D_\ell(C_*)=K/2$。
 
+### 由首达双钟反演弧长与变速率 {#ou-native-slew-two-clock-inverse}
+
+`ARGUED` 在上节自由端速比较中，记录最早的共同等时首达时刻 $T$，以及在整个运行区间上固有时之差的绝对最大值 $G$。速率上限 $V$ 固定时，两读数确定弧长 $\ell$ 和标量变速率上限 $A$。记 $x=A\ell$、$s=\min(V,\sqrt{2x})$、$u=2\ell/T$ 与 $J(u)=ud(u)-I(u)$。在门槛处，严格 Jensen 不等式确定长路速率恒定。短路的一次交叉比较若取等，则速率分布必须由起始等待、跨越 $[0,s]$ 的完整斜坡和可能的限速平台组成。一次完整跨越已用尽斜坡所需的占据时间，并达到 Lipschitz 上限。反向斜坡会留下末段等待，故首达条件选定上升方向。
+
+固有时之差从零增至短路速率达到 $u$ 的时刻，随后降回零。其最大值恰为 $G=d(u)(T-\ell/s-s/(2A))+J(u)/A$。读数比 $R=G/T$ 仅依赖 $x$。在 $s=\sqrt{2x}$ 时，令 $m=I(s)/s^2$，则 $u=2m/(1+m^2)$，$R=d(u)(1-u/s)+uJ(u)/s^2$。由 $d(v)/v^2$ 的正项幂级数，$I(s)/s^3\le I(1)=1-\pi/4<1/4$，故 $u<s/2$。又因 $sd(s)>2I(s)$，$m$ 严格增加。$R$ 对 $s$ 的偏导为 $u[d(u)-2J(u)/s]/s^2>0$。设 $r=u/s$，由 $d(u)\le ud'(u)$，$R$ 对 $u$ 的偏导至少为 $d'(u)(1-r)^2+J(u)/s^2>0$。故未触及速率上限时 $R$ 严格增加。
+
+在 $s=V$ 时，令 $e=d(V)/V$、$E=(V/2)d(V)-I(V)$。门槛满足 $2d(u)/u=e-E/x$，且
+
+$$
+ R=d(u)(1-u/(2V))+\frac{uF(u)}{2x},\qquad F(u)=J(u)-(V/2)d(u).
+$$
+
+由 $u\le4e/(4+e^2)$ 与 $V=2e/(1+e^2)$ 得 $u/V<4/5$。利用 $d(u)\le ud'(u)/2$ 及 $2x\ge V^2$ 可得 $R_u\ge(2/5)d'(u)$。令 $r=u/V$，系数下界为 $1-3r/4+u(u-3V/4)/(2x)$。当 $r\le3/4$ 时它至少为 $1-3r/2+r^2$，当 $r\ge3/4$ 时至少为 $1-3r/4$。在 $v\le u$ 上，对数斜率 $v d'(v)/d(v)$ 至多为 $8/3$，故 $I(u)\ge3u d(u)/11$，从而 $F(u)\le(9/110)Vd(u)$。结合 $d(u)/d(V)\le(u/V)^2$ 与 $E\ge Vd(V)/6$，得 $F(u)<2E/5$。对门槛等式求导即有
+
+$$
+ \frac{dR}{dx}=\frac{u}{2x^2}\left[\frac{EuR_u}{ud'(u)-d(u)}-F(u)\right]>0.
+$$
+
+两式在 $x=V^2/2$ 一致。故整个可达读数范围内均可由 $R$ 反求 $x$。由门槛公式确定 $\kappa=k/\ell$，再得 $\ell=2\kappa T/(4+\kappa^2)$、$A=x/\ell$。
+
+当 $x\downarrow0$ 时，代入 $I(s)\sim s^3/6$ 与 $u\sim s/3$ 得 $T\sim3\sqrt{2\ell/A}$ 和 $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$。乘积 $TG\sim(40/27)\ell^2$ 在首项消去未知变速率。以经典黎曼猜想为条件，另将路线标定为正纵坐标 $\gamma$ 对应的 $\ell=\arctan(1/(2\gamma))$，则 $TG\sim(10/27)\gamma^{-2}$。沿固定正 $A$ 的高纵坐标族，联合反演对时间差分误差和整段钟差误差的放大分别为 $\gamma^{3/2}$ 与 $\gamma^{5/2}$ 阶。按首项幂次分解后对解析展开求导，可得 $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$，且 $d\log\gamma/d\log\ell\to-1$。
+
 ### 固定到达时刻的调速上限 {#ou-induced-geodesic-symmetric-speed-band}
 
 §H.2.3 的[两条有理逼近路径](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rational-swapped-closure)可在共同坐标时间 $T$ 内通过调速取得相同固有时。`ARGUED` 在同一超静态模型中，记长路恒速为 $v_l$，短路均速为 $v_s$，且 $0<v_s\le v_l<c$。短路速率保持在 $[v_s-a,v_s+a]\subset(0,c)$，其中 $a>0$。若端点速率自由且短路速率对坐标时间的 Lipschitz 常数至多为 $A>0$，令 $b=\min(a,AT/2)$ 及 $f(v)=\sqrt{1-v^2/c^2}$。短路的平均固有时率最小值为
@@ -603,6 +625,20 @@ $$
 ~~~sh
 python3 books/omega-unification/replay/prime-power-waist-turns.py
 ~~~
+
+## 子午线三元比较下的反射等价类 {#ou-actual-body-meridian-heap-classes}
+
+`ARGUED` 固定正则子午线 $q(\theta)=e^{i\theta}$，用 Omega 三元比较 $[x,y,z]=xy^{-1}z$。以腰部为角度原点，记三个输入为 $u,v,w$，并令 $|u|+|v|+|w|<\pi/4$，使各个输出都在正则子午线上。输出坐标为 $u-v+w$，同时反射三项输入使输出取反。三个各自的反射类恰在 $u,v,w$ 至多有一项非零时确定唯一输出类。若 $(s_1u-s_2v+s_3w)^2$ 对八种符号恒定，则三个不同的乘积符号的系数 $-2uv,2uw,-2vw$ 必须全为零。
+
+同时反射下不变的平方与两两乘积给出输出
+$$
+(u-v+w)^2=u^2+v^2+w^2-2uv+2uw-2vw.
+$$
+固定的有限频率高度空间可由圆盘观测恢复奇霍普夫高度的两两乘积。因高度 $Z$ 与角度满足 $u=-\arcsin Z/2$，只须将恢复的 $Z_iZ_j/4$ 乘上 $\arcsin(Z_i)/Z_i$ 和 $\arcsin(Z_j)/Z_j$ 两个偶因子，并取其零点处的极限值。在紧正则带上，这两个因子关于对应高度平方是 Lipschitz 的。因此相关核的线性误差给出三元输出平方的线性误差，而腰部的角度绝对值恢复为平方根阶。[子午线反射与相关量](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
+对正输入幅值 $a,b,c$，四个候选输出幅值为 $a+b+c$、$|a+b-c|$、$|a-b+c|$ 和 $|-a+b+c|$。后三项的平方两两相差 $4a(b-c)$、$4b(a-c)$ 和 $4c(a-b)$。三幅值互异时有四个类，恰两项相等时有三个，全相等时有两个。最小平方间隔还要与到最大项的三个差 $4a(b+c)$、$4b(a+c)$、$4c(a+b)$ 比较。误差小于最小间隔的一半即可按最近候选定类。[类别计数与间隔](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307074622)
+
+共同反射公式用到了同一子午线。对整个虚部空间上的弧体推广，普通射线 $2+i$、$1+i$、$1+j$ 的三元输出为 $3-i+3j-k$，其反射正比于 $11-3i+9j-3k$。若先反射三个输入，则输出为 $3+i+3j+k$。两种输出的有向虚方向不同，因此即使在反射商中仍然不同。[有理数重放](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
 
 ## 腰球面在锐几何容差处的精确有理修正 {#ou-rational-waist-sharp-equalization}
 
