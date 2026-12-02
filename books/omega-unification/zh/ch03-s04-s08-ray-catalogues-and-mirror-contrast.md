@@ -729,135 +729,18 @@ $$
 - <a id="mirror-hexagram-discrete-haar-endpoint-test"></a> [重复六十四门的路径求和，怎样检验端点能否替代连续旋子平均？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-discrete-haar-endpoint-test)
 - <a id="mirror-hexagram-input-odd-weight-optimum"></a> [怎样制备起点的两个符号，使一拍与两拍最容易分辨？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-input-odd-weight-optimum)
 
-<a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a>
+- <a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a> [把同一组端点从两个方位读取，能把连续平均的六次偏差消掉吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-two-rotor-cuts-seventh-moments)
+- <a id="mirror-hexagram-uniform-two-step-source"></a> [比较两个方位的端点平均需要均匀制备旋子，实际要走几次六十四门？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-uniform-two-step-source)
+- <a id="mirror-hexagram-rational-cut-signed-error"></a> [若只能用有理单位旋子逼近第二个观测方位，同一偏角在测量中有多大？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-rational-cut-signed-error)
+- <a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a> [若切面的微小转动来自零点钟，怎样从轴向偏差与混合矩读出参考方位？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-rotor-readout-paired-zero-corners)
+- <a id="mirror-hexagram-heat-endpoint-positive-time"></a> [从相同的单位旋子出发，要等多久才能分辨有限门路径和与连续扩散？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-heat-endpoint-positive-time)
 
-**把同一组端点从两个方位读取，能把[连续平均的六次偏差](#mirror-hexagram-discrete-haar-endpoint-test)消掉吗？** `MODEL` 在二十四个赫维茨端点 $G$ 上均匀制备 $q$。增加一个已标定的参考旋转 $h=(1+i)/\sqrt2$。以各半概率读取 $q$ 或 $hq$，并在同一坐标系中求平均。这里的等权制备和额外参考旋转均为实验设置。左乘 $h$ 将 $G$ 变为二十四个恰有两个非零坐标、且各为 $\pm1/\sqrt2$ 的点。
-
-`ARGUED` 两组分别对坐标置换与变号对称，且二、四次矩都与圆球相同。对不同下标 $i,j,k$，六次矩可逐点求和：
-
-| 端点读数 | $G$ | $hG$ | 各半平均 | 圆球 Haar 平均 |
-| --- | ---: | ---: | ---: | ---: |
-| $q_i^6$ | $3/32$ | $1/16$ | $5/64$ | $5/64$ |
-| $q_i^4q_j^2$ | $1/96$ | $1/48$ | $1/64$ | $1/64$ |
-| $q_i^2q_j^2q_k^2$ | $1/96$ | $0$ | $1/192$ | $1/192$ |
-
-故到七次为止，每个多项式端点平均都精确复现；第一行还说明，要得到圆球的六次矩，两种设置的权重必须各半。八次读数 $q_i^8$ 在合并样本中为 $15/256$，圆球则给出 $7/128$，仍相差 $1/256$。两个全等集合的观测方位足以消去一个确定阶数的偏差，下一阶可以用同一坐标直接检出。
-
-<a id="mirror-hexagram-uniform-two-step-source"></a>
-
-**[比较两个方位的端点平均](#mirror-hexagram-two-rotor-cuts-seventh-moments)需要均匀制备旋子，实际要走几次六十四门？** `MODEL` 从 $+1$ 出发，每一拍独立、等概率抽取一对左右卦，按 $q\mapsto lqr^{-1}$ 更新，并记录有序门地址。允许按整段地址记录接受或舍弃一次尝试。目标是让接受样本均匀覆盖所有二十四个带符号的端点。
-
-`ARGUED` 令 $N_0(+1)=1$，其余为零，逐拍计数 $N_{m+1}(q)=\sum_{l,r} N_m(l^{-1}qr)$。同一行各数都是**每个端点**的门词数。
-
-| $\operatorname{Re}q$ | $-1$ | $-1/2$ | $0$ | $1/2$ | $1$ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 端点个数 | 1 | 8 | 6 | 8 | 1 |
-| 一拍 $N_1(q)$ | 0 | 1 | 4 | 3 | 8 |
-| 两拍 $N_2(q)$ | 144 | 140 | 192 | 180 | 240 |
-
-一拍不能达到 $-1$。两拍共有 $4096$ 个等概率门词，各端点至少有 $140$ 个。按事先约定的地址顺序为每个端点保留最先的 $140$ 个门词，接受率为 $24\cdot140/4096=105/128$；独立重试即可得到均匀样本。任一只筛选门词、保持输出端点的两拍方案，要使各端点的接受质量相同，每个端点至多接受 $140$ 个等权门词的质量，故该接受率最优。若观测只记射影标签，一拍已足够：把 $q,-q$ 的计数相加，每个标签至少有四个地址，保留各四个，接受率为 $3/4$。
-
-<a id="mirror-hexagram-rational-cut-signed-error"></a>
-
-**若只能用有理单位旋子逼近[第二个观测方位](#mirror-hexagram-two-rotor-cuts-seventh-moments)，同一偏角在测量中有多大？** `MODEL` 两个设置仍各占一半，但第二个左旋子换成 $h=(c,s,0,0)$，其中 $c=\cos\theta,\ s=\sin\theta$。记读出的前两个坐标为 $x,y$。以圆球平均为参考，测轴向偏差 $B=\mathbb E x^6-5/64$ 和有方向的混合矩 $M=\mathbb E(x^5y)$。两个读数在旋子总变号时都不变。
-
-`ARGUED` 在转过的那一半，前两坐标变为 $cx-sy,sx+cy$。用原端点的矩 $\mathbb E x^6=3/32$、$\mathbb E(x^4y^2)=1/96$ 展开，得 $B=(c^2-s^2)^2/64$。对 $\theta$ 求导，因第一组的混合矩为零，有 $B'=-6M$，所以
-$$
-M=\frac{cs(c^2-s^2)}{48},\qquad 144M^2=B(1-64B).
-$$
-设实际方位为 $\theta=\pi/4+\epsilon$。轴向偏差从 $\epsilon^2/16$ 起步，混合矩却从 $-\epsilon/48$ 起步，微小偏转的方向可以直接由后者读出。取有理 $r\in[0,1]$，以 $c=(1-r^2)/(1+r^2)$、$s=2r/(1+r^2)$ 代入，两项均能精确用分数核算。令 $r$ 逼近 $\sqrt2-1$ 可使偏差任意小。指数二与指数一来自同一批端点的不同读法；几何校准的有理射影方向 $[1:1:0:0]$ 则本来就能精确写下。
-
-<a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a>
-
-**若切面的微小转动来自零点钟，怎样从[轴向偏差与混合矩](#mirror-hexagram-rational-cut-signed-error)读出参考方位？** `MODEL` 依[显式公式中的泊松权](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)抽取同一带符号零点纵坐标 $\gamma$。将第二个读出方位设为 $\theta=\pi/4+e+g\gamma$，其中 $e$ 为固定偏角，$g$ 为增益。对给定 $\gamma$，仍按各半概率读取均匀端点或其左转像。以 $\overline B,\overline M$ 表示连同零点一起平均的两项读数。
-
-`ARGUED` 由 $B=\cos^2(2\theta)/64$、$M=\sin(4\theta)/192$ 以及正负零点配对，有
-$$
-1-128\overline B-i\,192\overline M=e^{4ie}F_\eta(4g).
-$$
-在 $g=0$，两个实读数合起来能把固定偏角定到模 $\pi/2$。取已对准的 $e=0$，平均混合矩在所有增益上都为零。要读它的波动，可在同一个 $\gamma$ 下独立制备两个端点、各自独立选择读取方位，将两次实测的 $x^5y$ 相乘。条件独立使平均乘积等于 $\mathbb E_\gamma[M(\gamma)^2]$，于是
-$$
-\overline B=\frac{1-F_\eta(4g)}{128},\qquad
-\mathbb E_\gamma[M(\gamma)^2]=\frac{1-F_\eta(8g)}{73728}.
-$$
-全谱显式公式把两项读数的首个正素数折点分别放在 $(\log2)/4$ 与 $(\log2)/8$。如果让两次制备各抽独立的零点，乘积的期望只有 $\overline M^2=0$。能否读到第二个折点，因而取决于两次观测是否共享同一只钟。
-
-<a id="mirror-hexagram-heat-endpoint-positive-time"></a>
-
-**从相同的单位旋子出发，要等多久才能分辨[有限门路径和](#mirror-hexagram-discrete-haar-endpoint-test)与连续扩散？** `MODEL` 连续实验取单位 $S^3$ 上从 $q=(1,0,0,0)$ 出发的布朗路径，生成元为 $\Delta_{S^3}/2$，在给定热时间 $t$ 读取自由终点。这给出了一个有明确定义的欧氏时间路径测度。离散实验也在终点读取 $A(q)=q_2^2(q_0^2-q_1^2)^2$，每条容许门路径都给出零。
-
-`ARGUED` 记 $L$ 为四维环境空间的欧氏拉普拉斯算子。对 $d$ 次齐次多项式 $P$，在单位球面上有 $\Delta_{S^3}P=LP-d(d+2)P$。直接微分得到 $LA=2(q_0^2-q_1^2)^2+8q_2^2(q_0^2+q_1^2)$、$L^2A=32(q_0^2+q_1^2+q_2^2)$、$L^3A=192$。写 $b_j(t)=\mathbb E[(L^j A)(q_t)]$。初值为 $(0,2,32,192)$。按次数从零升到六解热方程，得到 $b_1=1+\tfrac12e^{-4t}+\tfrac12e^{-12t}$，以及
-$$
-b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
-$$
-因 $b_0'+24b_0=b_1/2>0$ 且 $b_0(0)=0$，积分因子给出每个 $t>0$ 都有 $b_0(t)>0$。它从斜率一开始上升，长期趋于均匀端点的 $1/48$。因此在同一组端点坐标下，任意加长门词、改变门概率或按门史筛选，所得分布都不能弱收敛到任一固定正时间的上述热核分布：有界连续读数 $A$ 已经将两者分开。
-
-<a id="mirror-hexagram-first-equator-26"></a>
-
-**把两端都固定为同一对极点，能在第一次穿过赤道时识别[六十四门的路径](#mirror-hexagram-coherent-path-sum)吗？** `MODEL` 在单位 $S^3$ 上从 $+1$ 走到 $-1$。门路径的每一步以端点间的短大圆弧连接，原地更新就停留。连续对照取一族连接相同极点的连续路径，其概率律在固定两极的所有空间旋转下不变。两边都记录第一次命中 $q_0=0$ 时的单位方向 $n=(n_1,n_2,n_3)$。
-
-`ARGUED` 一步门从任一赫维茨点 $q$ 可达除 $-q$ 外的所有赫维茨点。事实上卦集合在 $q$ 的共轭下不变，而[从单位点的一拍计数](#mirror-hexagram-uniform-two-step-source)只在 $-1$ 处为零。故非平凡步的短弧唯一。若首次命中落在门端点，它是六个有向坐标轴之一。若一步从半坐标点直接跨到另一半球的半坐标点，两个首坐标互为相反数，赤道交点的方向由两个空间符号三元组相加并归一化得到。与极点相接的跨越给出体对角线。因此全部首次命中方向是六个轴向、十二个面对角方向和八个体对角方向。反过来，给定任一这样的方向，可取两个空间符号三元组，让它们在目标的非零坐标上同号、其余坐标上异号。依次经过相应的北半点与南半点再到南极，就实现了该方向的首次命中。
-
-连续路径必经赤道。首次命中在旋转下随路径一起转动，所以连续对照的方向在 $S^2$ 上均匀分布。读取
-$$
-C(n)=n_1^2n_2^2(n_1^2-n_2^2)^2.
-$$
-在上述二十六个方向上，它逐点为零。在均匀赤道上，两项六二次混合矩各为 $15/945$，四四次混合矩为 $9/945$，所以 $\mathbb E C=4/315$。这个差别发生在同一起终点之间的首次穿越事件上；结论用到了门步的短弧插值和连续对照的旋转不变性。
-
-<a id="mirror-hexagram-first-equator-least-degree"></a>
-
-**[第一次穿过赤道](#mirror-hexagram-first-equator-26)时，八次读数一定要这么高吗？** `MODEL` 想找一个在全部二十六个可能方向上都消失、而在均匀赤道上平均非零的多项式。为检验能否降低次数，暂时容许给不同方向指定任意概率。
-
-`ARGUED` 分别给每个轴向、每个面对角和每个体对角 $1/21,4/105,9/280$ 的概率。这三组各有六、十二和八个方向，总权重为一。它们在坐标变号和置换下对称。直接求和，对不同坐标 $x,y,z$ 得
-$$
-\mathbb E x^2=\tfrac13,\quad \mathbb E x^4=\tfrac15,\quad
-\mathbb E x^2 y^2=\tfrac1{15},\quad
-\mathbb E x^6=\tfrac17,\quad \mathbb E x^4 y^2=\tfrac1{35},\quad
-\mathbb E x^2 y^2 z^2=\tfrac1{105}.
-$$
-它们逐项等于均匀赤道的矩；任一含奇数次坐标的单项式则两边都给零。因此一个次数不超过七、在全体门方向上为零的多项式，其均匀赤道平均也只能为零。前面的 $C$ 以八次取得 $4/315$，达到了最低次数。这里选择的方向权重用于证明下界。要预测均匀抽取门地址的真实读数，还应按实际到达每个方向的路径概率求和。
-
-<a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a>
-
-**[七次矩匹配的权重](#mirror-hexagram-first-equator-least-degree)与等概率抽取门地址得到的首次命中分布差多少？** `MODEL` 从 $+1$ 出发，每拍独立均匀抽取门地址，只接受指定拍数后到达 $-1$ 的桥。沿短大圆弧读取首次赤道命中的方向。
-
-`ARGUED` 设 $N_1$ 为[一拍地址计数](#mirror-hexagram-uniform-two-step-source)。从当前 $q$ 转到 $b$ 的地址数为 $N_1(bq^{-1})$。计数时同时登记当前点及首次命中的方向类。尚未穿越而下一点首次落在南半球时，将 $q_0 b_{\rm sp}-b_0 q_{\rm sp}$ 的非零坐标数登记为一、二或三，对应轴向、面对角或体对角；首次落在赤道端点则登记轴向。已经登记的类别继续沿用。每项乘以转移地址数并求和，在南极得到下表。
-
-| 桥的拍数 | 轴向门词 | 面对角门词 | 体对角门词 |
-| --- | ---: | ---: | ---: |
-| 两拍 | 96 | 0 | 48 |
-| 三拍 | 6744 | 864 | 2952 |
-
-两拍桥的轴向与体对角概率为 $2/3,1/3$。因此 $\mathbb E n_1^4=7/27$，均匀赤道为 $1/5$；前三次矩由变号与置换对称性全部相符。此处四次已能区分实际分布。三拍桥则每个具体轴向、面对角、体对角各有 $1124,72,369$ 个等权门词。若筛选后要实现七次精度，每个方向取用的门词数可按 $40:32:27$ 配置，分别对应三组规定权重。对这个指定目标，只依赖门词的确定性筛选最多可取两个整倍数，故在 $10560$ 条三拍桥中接受 $1680$ 条，比例 $7/44$。允许独立随机接受时，可用尽每个面对角的 $72$ 条配额，使每个轴向、面对角、体对角的接受质量相当于 $90,72,243/4$ 条门词，条件接受率提高到 $63/352$。
-
-<a id="mirror-hexagram-antipodal-two-right-count"></a>
-
-**在[三拍对极桥](#mirror-hexagram-antipodal-bridge-first-hit-counts)中，有多少条路线在两个接点都真的转过直角？** `MODEL` 从 $p=1$ 走到 $-p$，每拍独立均匀抽取六十四个门地址之一，端点间走短大圆弧。一个直角要求到达和离开的单位切向量存在且正交。令两个中间点依次为 $u,v$。
-
-`ARGUED` 由[两极间的切线条件](#mirror-antipodes-great-arc-right-join-classification)，两个接点必须都在赤道。门可达到的赤道点只有 $\{\pm i,\pm j,\pm k\}$。选定 $u$ 后，$v$ 可选另两条坐标轴上的四个点，故共 $24$ 对有序接点。三段都是四分之一大圆弧，每段的四种门地址给出 $4^3=64$ 条门词。在全部 $10560$ 条三拍对极门词里，恰有 $1536$ 条满足两个直角，条件概率为 $8/55$。
-
-这组路线首次在 $u$ 命中赤道，沿赤道走 $\pi/2$ 后从 $v$ 离开。中段弧长过半处 $w=(u+v)/\sqrt2$ 均匀落在十二个有向面对角方向，每个方向对应两种接点次序。若只读取末端普通指针，其[输运](#mirror-antipodes-right-joins-bisector-spin)为 $H_w=I-2ww^\mathsf T$，只留下六条无向平分轴。
-
-<a id="mirror-hexagram-native-semicircle-pointer-gap"></a>
-
-**[两个直角的门路径](#mirror-hexagram-antipodal-two-right-count)有平滑半圈给出相同的末端指针，这条半圈本身能否由原有门走出？** `MODEL` 取 $u=i,v=j$，故 $w=(i+j)/\sqrt2$。比较路线须由门的短大圆弧组成，并沿同一平滑大圆半圈首次到达南极。两极切空间沿用同一组环境坐标。
-
-`ARGUED` 一步门不能从北极直达南极，因此半圈内部至少有一个赫维茨端点。如果它在赤道，它是有向坐标轴；若其四个坐标均为 $\pm1/2$，它确定的赤道方向是单位体对角线。每个这样的方向都能借相应中间点用两步实现。面对角 $w$ 所在的直达半圈内部没有这样的门端点。记合法平滑半圈的方向为 $n$，其末端输运为 $H_n=I-2nn^\mathsf T$。面对角 $w$ 与各 $n$ 的最大绝对内积为 $\sqrt{2/3}$，在 $n_\pm=(i+j\pm k)/\sqrt3$ 处达到。因此
-$$
-\min_n\|H_n-H_w\|_{\rm op}
-=\min_n 2\sqrt{1-(w\cdot n)^2}=\frac{2}{\sqrt3}.
-$$
-把初始指针对准 $w$，两种输运所得向量之间的距离就等于式中的算子范数。让两条路线在终点对准时钟也保留这个差别。这个正下界来自门可提供的中间点。
-
-<a id="mirror-hexagram-native-semicircle-mixture-gap"></a>
-
-**如果每次从[可走的平滑半圈](#mirror-hexagram-native-semicircle-pointer-gap)里随机挑一条，只看平均指针，能否复现两个直角？** `MODEL` 折行目标的平分方向固定为 $w=(i+j)/\sqrt2$。将方向为 $n$ 的平滑半圈以概率 $p_n$ 混合，在相同端点参考系中读取三分量指针的均值。平均输运为 $\overline H=\sum_n p_n H_n$。
-
-`ARGUED` 把初始指针和读出轴都设为 $w$，所得偏差满足
-$$
-w^\mathsf T(\overline H-H_w)w=2\bigl(1-\mathbb E(n\cdot w)^2\bigr)\ \ge\ 2/3.
-$$
-在 $n_\pm=(i+j\pm k)/\sqrt3$ 两条线上等概率取样，二阶矩为 $(2/3)ww^\mathsf T+(1/3)kk^\mathsf T$。故 $\overline H-H_w=(2/3)(ww^\mathsf T-kk^\mathsf T)$，算子范数恰为 $2/3$。若想达到这一界，所有概率须放在这两条线上；两线权重不等会留下横向分量，此时沿 $w$ 的输入已给出更大的向量偏差。最优等权混合因而由读数确定到每条线的总概率。
+- <a id="mirror-hexagram-first-equator-26"></a> [把两端都固定为同一对极点，能在第一次穿过赤道时识别六十四门的路径吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-first-equator-26)
+- <a id="mirror-hexagram-first-equator-least-degree"></a> [第一次穿过赤道时，八次读数一定要这么高吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-first-equator-least-degree)
+- <a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a> [七次矩匹配的权重与等概率抽取门地址得到的首次命中分布差多少？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-antipodal-bridge-first-hit-counts)
+- <a id="mirror-hexagram-antipodal-two-right-count"></a> [在三拍对极桥中，有多少条路线在两个接点都真的转过直角？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-antipodal-two-right-count)
+- <a id="mirror-hexagram-native-semicircle-pointer-gap"></a> [两个直角的门路径有平滑半圈给出相同的末端指针，这条半圈本身能否由原有门走出？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-native-semicircle-pointer-gap)
+- <a id="mirror-hexagram-native-semicircle-mixture-gap"></a> [如果每次从可走的平滑半圈里随机挑一条，只看平均指针，能否复现两个直角？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-native-semicircle-mixture-gap)
 
 <a id="mirror-hexagram-coherent-pointer-half"></a>
 
