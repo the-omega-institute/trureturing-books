@@ -93,6 +93,23 @@ $$
 
 When any arm is constant, two-neighbor elimination gives $q=q_\triangle$. Every nonzero term in the analytic expansion therefore contains a variable from each arm. Since $v_a\le u_a$, the terms of degree four and higher sum to $O(u_1u_2u_3\max_a u_a)$. The positive coefficient of $u_1u_2u_3$ alone dominates this remainder.
 
+**Arms that reward only exact agreement.** `ARGUED` For three arms $(1+u_a,1,1)$ with $u_a\ge0$, the direction persists at every finite strength for which terminal edges in the cone fit the three tables. Set $D=12+\sum_a u_a$, $E=\sum_{a<b}u_au_b$ and $P=u_1u_2u_3$. Summing out the hidden ray gives $D$ for three distinct rays, $D+u_au_b$ when just $a,b$ agree, and $D+E+P$ for full agreement. Absorb the three pair factors $1+u_au_b/D$ into their respective terminal edges. Only full agreement receives a residual multiplier $r$, with
+
+$$
+r=\frac{1+(E+P)/D}{\prod_{a<b}(1+u_au_b/D)},\qquad
+(r-1)D^3\prod_{a<b}(1+u_au_b/D)=P(12D-P).
+$$
+
+The bare star has full-agreement probability $p=(D+E+P)/\prod_a(12+u_a)$, so $(12p-1)\prod_a(12+u_a)=11(P-12D)$. Adding terminal edges in the cone can only increase $p$ or leave it unchanged. The component bound below gives $p\le9/200<1/12$, hence $P<12D$. Thus $r>1$ whenever all three arms are nonconstant.
+
+For each intermediate $r>0$, the positive fit exists and is unique by the same convexity argument as for the triangle. Terminal symmetry makes its six class weights $w_k=n_{ij}x^iz^j r^{I_k}$, where $I$ indicates full agreement. Eliminating the full-agreement term from the two mean equations again gives $x(10-11z^2)=11z^3+14z-20$, which forces $z>4/5$ since $x>0$. At fixed means, the derivative of $q$ with respect to $\log r$ has the sign of the projected determinant above with $g=I$. Number the six table rows from zero. The four nonzero products of minors for row sets $0123,0134,0135,0234$ have coefficients $8,8,18,-4$. Inserting the table counts gives the determinant
+
+$$
+214990848\,r x^4 z^4(xz+3z^2+3z-4)>0.
+$$
+
+Indeed $3(4/5)^2+3(4/5)-4=8/25$. The reading therefore increases strictly from its triangle value at $r=1$. Equality holds exactly when some arm is constant. For arms that distinguish different cosets from distinct rays within a coset, the general finite-strength question remains open. [Elimination and the fixed-marginal derivative](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356321136)
+
 ## Strict bounds for all finite graphs {#ou-native-radial-three-terminal-bound}
 
 `ARGUED` Split each edge into three nonnegative terms and let $T$ record the edges on which the final term is chosen.

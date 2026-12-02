@@ -67,6 +67,7 @@ function allowedSquares(D, K, total) {
     return [low, high];
 }
 
+let fullProfiles = 0;
 function enumerate(D, n) {
     const K = (D + 5 * n) / 14;
     const total = 5 * K - n;
@@ -79,7 +80,11 @@ function enumerate(D, n) {
             if (remaining === 0 && low <= squares && squares <= high) {
                 ++tested;
                 const rows = shores.filter(s => shoreSum(profile, s) === K);
-                assert.ok(rankWithOnes(rows) < labels, 'full-rank profile in the open gap');
+                if (rankWithOnes(rows) === labels) {
+                    ++fullProfiles;
+                    assert.equal(D, 37 * n);
+                    assert.deepEqual(profile, [0,0,0,0,1,1,1,2,3,3,3].map(b => b * n));
+                }
             }
             return;
         }
@@ -110,11 +115,12 @@ function enumerate(D, n) {
 
 let tested = 0;
 for (let D = 1; D <= 500; ++D) {
-    for (let n = 1; 37 * n < D; ++n) {
+    for (let n = 1; 284 * n <= 9 * D; ++n) {
         if ((D + 5 * n) % 14 === 0) tested += enumerate(D, n);
     }
 }
-assert.equal(tested, 1291927);
+assert.equal(tested, 2428106);
+assert.equal(fullProfiles, 9);
 
 // At the endpoint the weights have common denominator 74. The ten listed
 // shores each have weight 37/74. Their indicators and the constant row are independent.
@@ -127,4 +133,94 @@ assert.equal(numerators.reduce((a, b) => a + b), 74);
 assert.ok(witness.every(s => shoreSum(numerators, s) === 37));
 assert.equal(new Set(witness.flat()).size, labels);
 assert.equal(rankWithOnes(witness), labels);
-console.log(tested, "profiles in the open gap, zero of full rank; endpoint rank 11");
+
+// Fraction-free Gauss-Jordan elimination on [A | I], with rows (1, s_i) in A.
+// The final right block is d A^{-1}. Used pivot columns can be discarded.
+function inverseColumns(selected) {
+    const size = labels;
+    const rows = Array.from({length: size}, (_, i) => [
+        1n, ...selected.map(shore => shore.includes(i) ? 1n : -1n),
+        ...ones.map((_, j) => i === j ? 1n : 0n)
+    ]);
+    let previous = 1n;
+    for (let col = 0; col < size; ++col) {
+        const idx = rows.findIndex((row, i) => i >= col && row[col] !== 0n);
+        if (idx < 0) return null;
+        [rows[col], rows[idx]] = [rows[idx], rows[col]];
+        const pivot = rows[col][col];
+        for (let i = 0; i < size; ++i) {
+            if (i === col) continue;
+            const multiplier = rows[i][col];
+            // Earlier pivot columns are no longer needed.
+            for (let j = col + 1; j < 2 * size; ++j) {
+                rows[i][j] = (pivot * rows[i][j] - multiplier * rows[col][j]) / previous;
+            }
+            rows[i][col] = 0n;
+        }
+        previous = pivot;
+    }
+    const factor = previous < 0n ? -1n : 1n;
+    const den = previous * factor;
+    const cols = numerators.map((weight, i) => {
+        assert.equal(rows[0][size + i] * factor * 74n, den * BigInt(weight));
+        return rows.slice(1).map(row => row[size + i] * factor);
+    });
+    // Verify the solved system against every original row and right-hand side.
+    for (let j = 0; j < size; ++j) {
+        const first = rows[0][size + j] * factor;
+        for (let i = 0; i < size; ++i) {
+            const value = selected.reduce((sum, shore, k) =>
+                sum + (shore.includes(i) ? cols[j][k] : -cols[j][k]), first);
+            assert.equal(value, i === j ? den : 0n);
+        }
+    }
+    return {den, cols};
+}
+
+const endpointShores = shores.filter(s => shoreSum(numerators, s) === 37);
+const forced = endpointShores.filter(s => s.some(i => numerators[i] === 5));
+const optional = endpointShores.filter(s => !forced.includes(s));
+assert.equal(forced.length, 3);
+assert.equal(optional.length, 18);
+let subsets = 0;
+let bases = 0;
+const abs = x => x < 0n ? -x : x;
+const norm = v => v.reduce((a, x) => a + abs(x), 0n);
+function checkBasis(selected) {
+    ++subsets;
+    const inverse = inverseColumns(selected);
+    if (!inverse) return;
+    ++bases;
+    const {den, cols} = inverse;
+    const norms = cols.map(norm);
+    const maxNorm = norms.reduce((a, b) => a > b ? a : b);
+    // ||z_i|| / min alpha <= 36 gives ||y_j - z_j|| <= 36 epsilon.
+    assert.ok(74n * maxNorm <= 36n * 5n * den);
+    // R = 33/37 - epsilon. At epsilon < 2/1295, every saturated
+    // column must have norm < 33/37 + 35*(2/1295), and every pair
+    // of saturated columns must be closer than 1 + 72*(2/1295).
+    const gapDen = 1295n;
+    for (let j = 0; j < 4; ++j) {
+        if (37n * gapDen * norms[j] >= (33n * gapDen + 37n * 70n) * den) return;
+        for (let k = 0; k < j; ++k) {
+            const dist = norm(cols[j].map((x, i) => x - cols[k][i]));
+            if (gapDen * dist >= (gapDen + 144n) * den) return;
+        }
+    }
+    assert.fail('endpoint basis survived the distance tests');
+}
+function chooseOptional(start, selected) {
+    if (selected.length === 10) {
+        checkBasis(selected);
+        return;
+    }
+    const needed = 10 - selected.length;
+    for (let i = start; i <= optional.length - needed; ++i) {
+        chooseOptional(i + 1, [...selected, optional[i]]);
+    }
+}
+chooseOptional(0, forced);
+assert.equal(subsets, 31824);
+assert.equal(bases, 11784);
+console.log(tested, 'weight profiles,', fullProfiles, 'scaled copies of one full-rank profile,',
+            bases, 'endpoint bases checked');
