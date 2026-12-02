@@ -787,6 +787,20 @@ $$
 $$
 The finite coefficients have absolute sum $(72/5)\sum_{\ell<h}(7/15)^\ell$. Unique factorization makes the delays distinct, so independent additive errors aligned with their coefficient signs attain this noise term. For the infinite linear inversion the corresponding amplification is $27$. Each difference comes from two probabilities, so an error bound $\varepsilon$ on each of those probabilities allows $\eta=2\varepsilon$.
 
+<a id="mirror-serial-bell-three-prime-readings"></a>
+
+**Can finite-delay measurements separate an upward, downward and absent jump?** `CERT` In the full-spectrum serial Bell experiment take $s_n=(\log n)/2$ for $n=2,4,6$ and $h=0.001$. At each center use the two path preparations to estimate $\Delta$ at $s_n-h,s_n,s_n+h$. Let
+$$
+ Q_n=\frac{\Delta(s_n+h)-2\Delta(s_n)+\Delta(s_n-h)}h .
+$$
+With calibrated delays and absolute error at most $10^{-5}$ in each of the six probability estimates per center, the observed values satisfy $Q_2>0.2$, $Q_4<-0.2$, and $|Q_6|<0.2$. [Prime-power slope classification](#mirror-serial-bell-prime-aliases)
+
+For the error bound all harmonic arguments $k(s_n\pm h)$, $1\le k\le3$, lie between $0.34$ and $2.70$. The only prime powers whose logarithms meet one of the corresponding intervals occur exactly at the centers. For $n=2$ only $k=2$ meets $2$, for $n=4$ the three harmonics meet $2,4,8$, and for $n=6$ none meets a prime power. Away from these atoms the width-one explicit formula and $0.0458<Z<0.04614$ give
+$$
+ |M''|\le1+\frac{2\cosh(1.35)+(1-e^{-0.68})^{-1}}{0.0458}<140 .
+$$
+Consequently $|\Delta''|<(15+6\cdot4+9)140/216<32$ on both open sides. Integrating the two one-sided Taylor remainders gives $|Q_n-J(s_n)|<32h$ before measurement error. The six probability errors add at most $8\cdot10^{-5}/h=0.08$. The exact jump classification gives $J(s_2)>0.590$, $J(s_4)<-0.394$ and $J(s_6)=0$, which proves the three measurement thresholds. [Local explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Normalization bounds](#mirror-native-paired-heights-at-log-four)
+
 <a id="mirror-three-axis-four-call-frame-calibration"></a>
 
 **Can the sample itself reveal how often three paths share an observation frame?** `MODEL` Use the [random frame partition](#mirror-native-redrawn-frame-three-path-law). Let $a$ be the probability of a single block, $r_{ij}$ the probability that $i,j$ share a block, and $R=\sum_{i<j}r_{ij}$. Redraw the partition and its independent uniform block rotations between trials. A repeated label within one trial supplies the same rotor with the same rotation sense. The intrinsic squared pair overlaps are $1/9$, and the intrinsic three-axis cycle $b_0$ is $+1/27$ or $-1/27$.
