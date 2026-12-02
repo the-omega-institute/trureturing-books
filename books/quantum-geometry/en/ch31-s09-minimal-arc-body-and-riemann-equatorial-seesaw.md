@@ -309,6 +309,28 @@ Take $K$ quartets with $\theta_j=(2j+1)\pi/(2K)$ for $0\le j<K$ and a common rad
 
 The first difference cannot be delayed further for $K$ quartets. The original and projected monic root polynomials have degree $4K$, constant coefficient one and reciprocal coefficients, since the quartets are closed under inversion. Newton identities recover the first $2K$ coefficients from the first $2K$ power sums. Reciprocity supplies the rest. Equality of those Li readings would make the multisets coincide.
 
+**Detecting off-circle rotors with a finite matrix (by hand).** For $K$ quartets counted with multiplicity, set $m_n=(4K)^{-1}\sum_z z^n$. The finite Li readings give $m_n=1-\Lambda_n/(4K)$, with $m_0=1$ and $m_{-n}=m_n\in\mathbb R$. Set $x=(z+z^{-1})/2$ and identify conjugate values of $x$, leaving $r\le K$ classes. Then $T=(m_{j-i})_{0\le i,j\le 2r}$ is positive semidefinite exactly when all rotors lie on the unit circle.
+
+For a real-coefficient polynomial $f(z)=\sum_{j=0}^{2r}c_jz^j$, the matrix gives
+
+$$
+c^{\mathsf T}Tc=\frac1{4K}\sum_z f(z)f(z^{-1}).
+$$
+
+When every rotor lies on the unit circle, this averages squared absolute values. If any $x$ is nonreal, take $f(z)=z^rP(x)$ with $P$ real and of degree at most $r$. Requiring $\operatorname{Re}P(x)=0$ at the $r$ representatives leaves a nonzero solution. If it vanished at all representatives, conjugation would give more than $r$ roots. Thus at least one value of $P(x)$ is nonzero and purely imaginary. Each quartet contributes $\operatorname{Re}(P(x)^2)/K$, and the sum is strictly negative.
+
+If all representatives are real and some $x_*\notin[-1,1]$, take a polynomial $Q$ of degree $r-1$ vanishing at the other representatives and set $f(z)=z^r(z-z^{-1})Q(x)$. Each term is $-4(x^2-1)Q(x)^2$, with a negative contribution at $x_*$ and zero elsewhere. In the remaining case all $x$ lie in $[-1,1]$, so the two roots of $z^2-2xz+1=0$ lie on the unit circle.
+
+The common-displacement example above gives $T_{2K-1}=I$. Adding lag $2K$ makes the quadratic form on the unit vector $(e_0+e_{2K})/\sqrt2$ equal to $1-\cosh(2K\eta)$, attaining the uniform $2K$ bound. In this example matrix positivity fails at lag $2K$, while the first negative scalar Li reading occurs at $4K$.
+
+When the actual phase differs from its calibrated value $\theta_j$ by $\Delta_j$, the same vector gives
+
+$$
+1+m_{2K}=1-\frac1K\sum_j\cos(2K\Delta_j)\cosh(2K\eta_j).
+$$
+
+Suppose the phase errors independently satisfy $|2K\Delta_j|\le q_j\le\pi/2$ and the model admits every preparation in those intervals. The largest quadratic form occurs at the edges of the intervals and replaces each cosine by $\cos q_j$. If the last moment is measured within $\varepsilon$, a recorded form below $-\varepsilon$ certifies negativity. At small offsets the leading term is $2K\sum_j(\Delta_j^2-\eta_j^2)$. Phase drift and radial displacement compete at the same order.
+
 The inverse map is $\rho=1/(1-z)$. For $z=e^\eta e^{i\theta}$ the half-plane offset and height are
 
 $$
