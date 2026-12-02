@@ -141,7 +141,19 @@ $$
 
 费马的面积定理排除上述有理三角形，因而排除有理刻度下的外腿精确匹配。取 $p=5$ 时两路余弦仍相差 $25/2197$；当 $|p|$ 增大，差值的四阶系数趋于 $8$。[费马的有理直角三角形定理](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
 
-这个角差也有一个全程可按分数核对的算例。取三腿角的半角正切为 $(1/18,1/21,11/24)$，两外腿伸向同侧。取两腿角的半角正切为 $(1/3,3/14)$，两条路线的总角半角正切均为 $23/39$，端点内积均为 $748/1025$。在上文的 $i,j,k$ 坐标中，从两路共同的初始单位指针 $j$ 出发。两腿路线选取端点两侧的两个镜像折点时，与三腿路线的终端指针弦距平方分别为 $17056900/1895470369$ 和 $1764/48841$。两种镜像都能分辨。[有理顶点与逐腿输运](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [用闭合路径的球面面积核对弦距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
+这个角差也有一个全程可按分数核对的算例。取三腿角的半角正切为 $(1/18,1/21,11/24)$，两外腿伸向同侧。取两腿角的半角正切为 $(1/3,3/14)$，两条路线的总角半角正切均为 $23/39$，端点内积均为 $748/1025$。在上文的 $i,j,k$ 坐标中，从两路共同的初始单位指针 $j$ 出发。两腿路线选取端点两侧的两个镜像折点时，与三腿路线的终端指针弦距平方分别为 $17056900/1895470369$ 和 $1764/48841$。取后一个折点，两个角向指针的内积为 $c=1-(1764/48841)/2=47959/48841$。[有理顶点与逐腿输运](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [用闭合路径的球面面积核对弦距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
+
+**共用续程上的子午份额（模型算例）。** 起点把指针改为 $(m+j)/\sqrt2$，其中 $m$ 是沿带符号子午弧长 $r$ 增大的单位方向。腰面上 $f'(0)=0$，两路都保持子午分量，故会合时子午分量的平方同为 $1/2$。若要实际记录该读数，可用相同制备另做一轮，让用于续程的全指针保持完整。以单转路线到达时的单位角向分量定一次共用方向 $a$。两路从会合点沿子午线到 $r=-\arcsin(3/5)/\sqrt2$，沿 $a$ 指定的大圆方向在该纬面走过角距 $5\pi/12$，再沿子午线回腰面。[弧体联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+该纬面上 $f'(r)=3/5$，故 $(m,a)$ 平面内的平行输运转角为 $-\pi/4$。终点取同一条子午记忆直线，读数为 $(x_m+x_a)^2/2$，其中 $x_m,x_a$ 是会合时在共用标架中的分量。代入两路的 $x_m=1/\sqrt2$ 和各自的 $x_a=1/\sqrt2,c/\sqrt2$，得到子午份额 $1$ 和 $(48400/48841)^2$。按同一恒定实际速率通过原路线和共用续程时，两路仍同时到达。在静态乘积时空中，取共同速率低于光速，两路固有时也相等。[续程推导与有理数复核](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329961579)
+
+::: {.theorem #thm-ou-equal-share-continuation title="同读指针在共用续程后的最大份额差" lean="D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap"}
+在三维实欧氏空间中，单位指针在线上的份额是其正交投影的平方范数。取两条直线，无向夹角为 $\beta\in[0,\pi/2]$。在第一条线上份额相同的所有单位指针对中，第二条线上份额之差的绝对值有可达最大值。当 $0\le\beta\le\pi/4$ 时为 $\sin(2\beta)$，当 $\pi/4\le\beta\le\pi/2$ 时为 $1$。每对同读指针都保持同读，当且仅当 $\beta=0$。
+:::
+
+对共用等距续程 $T$，取会合时的子午直线为第一条线，把终点子午直线用 $T^{-1}$ 拉回为第二条线。本例两线夹角是 $\pi/4$。若在会合点制备 $(m+a)/\sqrt2$ 与 $(m-a)/\sqrt2$，两者初始份额同为 $1/2$，终点份额恰为 $1$ 和 $0$，达到了上界。
+
+也可用独立标定的仪器读取会合时的这对指针。由经典 RH，零点 $\rho=1/2+i\gamma$ 的凯莱相位 $z_\gamma=1-1/\rho$ 在单位圆上。设仪器在两路上采用相同的标定，沿测量行 $(\Re z_\gamma,\Im z_\gamma,0)$ 取分量的平方，并对首对共轭零点等权平均。正负纵标抵消交叉项，单转减双转的平均读数差为 $(1-c^2)(\Im z_{\gamma_1})^2/2$，介于 $0.00008934780$ 与 $0.00008934783$ 之间。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [凯莱判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [首个正纵标的区间](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [谱读数复核](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329961579)
 
 这组读数还能反推出两转弯路线的哪段长度？固定一转弯参考的角长 $P,Q>0$、总角长 $L=P+Q<\pi$ 与端点余弦 $H=\cos P\cos Q$。用同一初始指针读两种镜像的较小端点夹角 $\delta=E_1-E_2$，其中 $E_1=2\arctan(\tan(P/2)\tan(Q/2))$。令 $c=\cos(L/2)$，$f=\sqrt{(1+H)/2}$，$x=f\cos((E_1-\delta)/2)$，$y=f\sin((E_1-\delta)/2)$。设三段角长为 $A,B,C$，外段同侧取 $\sigma=+1$、异侧取 $\sigma=-1$。旋量乘积给出 $\cos(B-L/2)=c+2g$，其中同侧取 $g=y$、异侧取 $g=x-c$。这给每种符号至多两个 $0<B<L$ 的根。对同侧根取 $d=2\arccos(x/\cos(B/2))$，对异侧根取 $d=2\arcsin(y/\sin(B/2))$。保留实数解 $0\le d<L-B$，两外段由 $(L-B\pm d)/2$ 配成一对。代回旋量坐标即可验证每个保留解都能实现。[四支重建与可行性条件](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317908150)
 

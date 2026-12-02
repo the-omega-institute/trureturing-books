@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "16e7c342b89d321134d741b131168ac1dbf2b96b",
-  "pinned_at": "2026-12-02T02:06:45Z",
+  "commit": "48514dcba1af569e9202c3e822c99178cc649437",
+  "pinned_at": "2026-12-02T02:42:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14080,6 +14080,19 @@
       "statement_id": "sha256:3cefd297fc5f427643857ba072098fbab364731b7df7905ca4df6052968cc3a8",
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
+    },
+    "D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap": {
+      "module": "D5/S3/Geometry/ProjectionRange/EqualShareContinuation",
+      "name": "D5.S3.Geometry.ProjectionRange.EqualShareContinuation.equal_share_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:e913b8631b24f6bc394435428509f6453524d95ca83a4438061b69f117a62892",
+      "line": 138,
+      "signature": "theorem equal_share_gap (t : Tilt) (p : EqualPair) : Separation t p (gap t p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/ProjectionRange/TwoVectorWidth.two_vector_width": {
       "module": "D5/S3/Geometry/ProjectionRange/TwoVectorWidth",
