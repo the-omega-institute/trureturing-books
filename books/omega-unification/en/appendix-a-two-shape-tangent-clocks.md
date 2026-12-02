@@ -829,6 +829,20 @@ Allow every basepoint and all acute lengths as before. If $W$ is jointly continu
 
 With a countable dense list and no regularity the ambiguity persists even for bounded measurable **perturbations**. Take the union of all the relative-endpoint graph surfaces for those frames and their inverses. It is a countable union of closed measure-zero subsets of the acute chart, and contains every sampled direct and radial leg. Its complement has full measure. Adding a positive constant times the indicator of that complement to the logarithmic clock preserves nonnegativity, reversal symmetry, and every sampled equality. Thus the passage from a dense frame list to all placements has a verifiable dependence on the assumed spatial regularity.
 
+## Timing Correlated Turns {#ou-isotropic-correlated-turns-details}
+
+`ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. Here $s=\cos^2 a>1/2$ with $a>0$, $k=(1-s)/s$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
+
+$$
+\frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
+$$
+
+The two bounds are attained by turn laws supported on $\{-v,1\}$ and $\{-1,v\}$, respectively, with the probabilities fixed by the zero mean. To obtain the lower bound, match a quadratic to $f$ and its derivative at $-v$ and to $f$ at $1$. The interpolation error has the sign of $f'''(z)(z+v)^2(z-1)$ with the third derivative evaluated at an intermediate point. It is nonnegative. Contact at $v$ and $-1$ gives the upper bound. Strict convexity of $f$ makes zero mean excess possible only if every pair turns exactly at a right angle almost surely. No independence between pairs is required here.
+
+`MODEL` Correlations do change the spectral signal. Take sufficiently large even $N$ at fixed $t>0$ and put $s=e^{-t/N}$, and prescribe opposite turn cosines $+z,-z$ in each consecutive pair of pairs, with $0<z\le1$. Their order may be chosen by a fair coin. Then $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$ on every record. The short-delay expansion for the same shared four-center clock gives mean phase deficit asymptotic to $(At^2z^2/4)(\log N)/N$. The preceding independent-turn experiment can have exactly the same single-turn distribution and a different rate of decay.
+
+[Return to the constant-speed clock and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+
 ## Directional rates at a fixed angle {#shape-ou-fixed-angle-direction-rate}
 
 `ARGUED` One can test an entire directional rate function with two legs at a fixed **nonzero** angle if a continuously rotating frame is available. Take two short round legs of length $0<a\leq\pi/6$ meeting at a right corner. Express the first direction $u$ and the second direction $v$ in the initial tangent frame by parallel transport back along the first leg. They are orthonormal. Write $s=\cos a$, $x=s/\sqrt{1+s^2}$ and $y=1/\sqrt{1+s^2}$. The initial direction of the direct arc is $w=xu+yv$, by projecting the final spinor onto the initial tangent plane. Assume a positive square-integrable directional rate $f$ in this transported frame multiplies each leg's nominal logarithmic time. In units of one leg time the broken-minus-direct defect is $D(R)=f(Ru)+f(Rv)-2f(Rw)$ for a uniformly random proper rotation $R$.
