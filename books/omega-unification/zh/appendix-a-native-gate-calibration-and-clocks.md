@@ -582,7 +582,7 @@ $$
 
 第二候选使绝对值为 $1/3$ 的横向分量换号，其余两个分量相同。左乘 $p$ 将两读数共同旋转，故候选中点相距 $2/3$。顶点读数都是带符号坐标轴，最小距离为 $\sqrt2$。欧氏读数误差小于 $1/3$ 时，逐段选最近候选即可恢复。上述两词有四对相距 $2/3$ 的中点读数，在允许报告值落在环境欧氏空间时达到该误差阈值。
 
-`ARGUED` 精确恢复可推广至任意已知带符号单位制备。对原生门 $q=u_ap\bar u_b$，若 $h_i(q)=h_i(p)$，则 $r=\bar p q=w+xi$。由 $ru_b=\bar p u_ap$ 的实部得 $w-b_1x=1$。单位圆与正重叠 $w>0$ 迫使 $r=1$。移动弧的 $p,q$ 在右乘的复数域 $\mathbb R+\mathbb R i$ 上线性独立。霍普夫读数相同的另一候选形如 $qc$，其中 $c$ 是单位右相位。两个短弧中点同读给出 $p+qc=(p+q)d$，非零复数 $d$ 吸收了归一化因子。线性独立迫使 $c=d=1$。从已知制备逐段递推即可恢复带符号轨迹。若测量体对角轴 $(i+j+k)/\sqrt3$，制备 $1$ 上的地址 $165$ 与 $455$ 产生不同的正重叠端点，但两条弧上的霍普夫读数各处相同。若用零点谱制备这些门词，还须以经典 RH 为输入，并验证制备规则能够依序实现这些地址。[任意制备的推导、独立复核与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300298124)
+`ARGUED` 精确恢复可推广至任意已知带符号单位制备。对原生门 $q=u_ap\bar u_b$，若 $h_i(q)=h_i(p)$，则 $r=\bar p q=w+xi$。由 $ru_b=\bar p u_ap$ 的实部得 $w-b_1x=1$。单位圆与正重叠 $w>0$ 迫使 $r=1$。移动弧的 $p,q$ 在右乘的复数域 $\mathbb R+\mathbb R i$ 上线性独立。霍普夫读数相同的另一候选形如 $qc$，其中 $c$ 是单位右相位。两个短弧中点同读给出 $p+qc=(p+q)d$，非零复数 $d$ 吸收了归一化因子。线性独立迫使 $c=d=1$。从已知制备逐段递推即可恢复带符号轨迹。若测量体对角轴 $(i+j+k)/\sqrt3$，制备 $1$ 上的地址 $165$ 与 $455$ 产生不同的正重叠端点，但两条弧上的霍普夫读数各处相同。若用零点谱制备这些门词，由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)可用临界线上的纵坐标标定相位，制备规则还须依序实现这些地址。[任意制备的推导、独立复核与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300298124)
 
 ### 两处局部直角的时钟与输运联合读数 {#ou-two-local-right-turn-transport}
 
@@ -676,6 +676,8 @@ $$
 等权表中的每条完整路线都可用零点纵坐标选出。设 $w$ 是表中长度为 $n$ 的前缀。在两对闭路各自的同钟构造中，$wgg,wgh,whg$ 共用此前缀，完整字长均为 $d=n+2$。对任一这样的二元词，$\log T\ge C2^{n+2}$ 即足以在高度 $T$ 内选到代表纵坐标。用整词总变差控制单词质量给出的充分门槛是 $\log T\ge C_0 4^{n+2}$。改进来自首个素数的二元选择，闭路的等时性仍由各自的几何构造给出。[单条门词的零点高度门槛](appendix-a-rational-orthogonal-gates.md#ou-s3-native-single-word-zero-height) · [圆角闭路的正有理权求积](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
 
 ## 有界加速度下的固有时采样 {#ou-two-axis-proper-time-acceleration}
+
+[双轴采样的可行区间与符号稳定性](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-two-axis-proper-time)允许运动仅受速率上限约束。
 
 `ARGUED` 对两个非平行有向 Hopf 轴精确采样，已知带符号初始旋子，固定实验室总时 $L$ 与速率上限 $0<v<1$。在单位空间球面上，设环境速度绝对连续且加速度范数至多为 $A$。若最大采样间隔 $\Delta$ 满足 $v\Delta<\pi/2$，逐段较近提升给出各采样的带符号旋子。记 $d_j$ 为时长 $\Delta_j$ 内的球面端点距离，则测地线估计满足
 
