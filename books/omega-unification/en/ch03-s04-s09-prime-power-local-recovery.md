@@ -12,7 +12,7 @@ H(x):=U(x)+x\log x-(1+\gamma_E)x
 U''=\sum_{n\ge 2}\frac{\Lambda(n)}n\,\delta_n-\frac{dx}{x}.
 $$
 
-`ARGUED` Only finitely many hinges contribute on each bounded interval. The first identity gives continuity of $U$. Each hinge has a step as its first derivative and a unit point mass at $n$ as its distributional second derivative, giving the second identity. The background curvature $-1/x$ is smooth everywhere. Each prime power contributes a definite jump in slope. The [Fejér remainder estimate](ch03-s04-s11-composable-smoothing-windows.md#ou-window-fejer-tails) uses the frozen classical RH theorem [@thm-ou-ch03-imported-rh] to bound the large-scale error. The local identity follows from the definition.
+`ARGUED` Only finitely many hinges contribute on each bounded interval. The first identity gives continuity of $U$. Each hinge has a step as its first derivative and a unit point mass at $n$ as its distributional second derivative, giving the second identity. The background curvature $-1/x$ is smooth everywhere. Each prime power contributes a definite jump in slope. The [Fejér remainder estimate](ch03-s04-s11-composable-smoothing-windows.md#ou-window-fejer-tails) uses the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) to bound the large-scale error. The local identity follows from the definition.
 
 Set $\Delta_h^2 f(x)=f(x+h)-2f(x)+f(x-h)$. A window of width parameter $h$ responds to a single hinge by $(h-|x-n|)_+$. At an integer $m\ge 2$, taking $0<h<1$ gives
 
