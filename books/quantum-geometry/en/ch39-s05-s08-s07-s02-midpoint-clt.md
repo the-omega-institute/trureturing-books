@@ -143,7 +143,7 @@ $$
 At every fixed start $s$, these functions have uniformly convergent subsequences as $j\to\infty$. Every limit $H_s$ has the same leading change at the phase
 
 $$
-\kappa=\frac{v\cdot{\bf1}}{v\cdot w},\qquad
+\kappa=\frac{v\cdot\mathbf{1}}{v\cdot w},\qquad
 u_*=\kappa(2+7\beta/2+4\beta^2)=24.9891\ldots .
 $$
 
@@ -244,7 +244,7 @@ $$
 
 The expectations are sums over first-return paths with geometric tails. The return-time iterated-logarithm argument and the strip estimate apply on every initial cell and hence on each clipped subinterval. In particular $\sigma\le\sigma_*\le3\sigma$.
 
-The fixed-start constant differs from the generic one for all sufficiently small positive $\rho$. As $\rho\downarrow0$ each normalized reward on a fixed return word tends to the indicator of a $B$ or $C$ child, by the strong-modulation scalar limit below. The graph law is independent of $\rho$ and $|Y|\le3(\log2)T_*$. Dominated convergence reduces the limiting normalized variance $\sigma_*^2/(\log2)^2$ to the variance per step of $f(X,Y,b)=2{\bf1}_{Y\ne A}-{\bf1}_{X\ne A}$. The calculation above encloses this limit in $[1.107283,1.107284]$ and the corresponding generic limit $5\sigma^2/(\log2)^2$ in $[1.138071,1.138072]$.
+The fixed-start constant differs from the generic one for all sufficiently small positive $\rho$. As $\rho\downarrow0$ each normalized reward on a fixed return word tends to the indicator of a $B$ or $C$ child, by the strong-modulation scalar limit below. The graph law is independent of $\rho$ and $|Y|\le3(\log2)T_*$. Dominated convergence reduces the limiting normalized variance $\sigma_*^2/(\log2)^2$ to the variance per step of $f(X,Y,b)=2\mathbf{1}_{Y\ne A}-\mathbf{1}_{X\ne A}$. The calculation above encloses this limit in $[1.107283,1.107284]$ and the corresponding generic limit $5\sigma^2/(\log2)^2$ in $[1.138071,1.138072]$.
 
 For either the combined observable or the first-coordinate indicator, let $P$ be the graph transition matrix and $\pi$ its stationary law. Every row of $P^6$ has mass at least $10^{-3}$ at the same checked state. Thus $\operatorname{osc}(P^{6j}g)\le(1-10^{-3})^j\operatorname{osc}(g)$, with $\operatorname{osc}(g)=\max g-\min g$. Including the variance and twice the covariances through lag $K-1$, $K=32$, gives $\pi(f^2+2f\sum_{j=1}^{K-1}P^jf)-(2K-1)(\pi f)^2$. Absolute summability makes the full covariance sum the variance per step. The remaining sum has magnitude at most $12000\,\operatorname{osc}(f)\operatorname{osc}(P^Kf)$ by grouping lags in sixes. Each stationary mean $\pi g$ lies between the smallest and largest entries of $P^{32}g$. These bounds give the two enclosures using outward-rounded integer intervals.
 
