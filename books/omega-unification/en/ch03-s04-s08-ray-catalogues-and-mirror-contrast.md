@@ -1039,6 +1039,16 @@ S_m=\frac14\sum_j\pi_j^2=\frac{1+2\cdot16^{-m}}{12}.
 $$
 In the retained subensemble, the three Hopf coordinate-line probabilities are $\pi_j^2/\sum_k\pi_k^2$. One step gives $S_1=3/32$ and line probabilities $(2/3,1/6,1/6)$. Two steps give $S_2=43/512$ and probabilities $(18/43,25/86,25/86)$. Tracing out the gate labels without coherent projection gives a probability mixture of label histories with line probabilities $\pi_j$. The specified gate weights and control readout define this finite path sum.
 
+<a id="mirror-hexagram-one-two-same-program-ray"></a>
+
+**Can one and two updates in the [finite 64-gate path sum](#mirror-hexagram-coherent-path-sum) give exactly the same program ray?** `MODEL` Apply a calibrated phase to the controlled gate label. Use a minus sign when the left and right trigrams have the same image in $A_4/H$ and a plus sign otherwise. Keep the uniform control preparation and projection at every step. Starting from the identity program, the signed one-step amplitude sums in the three cosets are $(-1/2,1/4,1/4)$.
+
+`ARGUED` This convolution kernel has eigenvalue zero on constants and $-3/4$ on each nontrivial character. For $m\ge1$ the coset amplitude sums therefore form the vector
+$$
+\frac{(-3/4)^m}{3}(2,-1,-1).
+$$
+Its amplitude in each coset is shared equally among four program labels. The probability of obtaining the uniform control output at every step is $S_m=(9/16)^m/6$. Conditional on those outcomes, the full normalized program changes only by a global sign, and its three line probabilities stay at $(2/3,1/6,1/6)$. Reading only the retained program therefore gives exact equivalence of one and two steps. Recording all success flags instead gives $S_2/S_1=9/16$. A coherent comparison of step counts with aligned reference arms, clocks and other phases can also read the relative minus sign supplied by the extra step.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
