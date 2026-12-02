@@ -1018,6 +1018,18 @@ P(g)=\frac{1-\alpha F_\eta(2g)-\beta-qF_\eta(g)^2}{2}.
 $$
 全谱曲线在 $g=(\log2)/2$ 处的右导数减左导数为 $-\alpha\eta\log2/(Z\sqrt2)$，因为独立项在此光滑。用此跃量定出 $\alpha$，再选一个 $F_\eta(g)^2\ne1$ 的增益，将测得的 $2P(g)-\alpha[1-F_\eta(2g)]$ 除以 $1-F_\eta(g)^2$ 就得到 $q$。从而三种份额都可辨认。这个比较需要确知是同一条先 $i$ 路线，并在两处按规定施加相位。
 
+<a id="mirror-hexagram-six-bisector-rays"></a>
+
+**[统一的赤道平分轴探测](#mirror-hexagram-unknown-bisector-universal-port)成功后，保留下来的联合态还能告诉我们是哪条线吗？** `MODEL` 六条轴先验等概率，以 $i+j,i-j,i+k,i-k,j+k,j-k$ 为代表，除以 $\sqrt2$ 后作为单位方向。在自旋 $3/2$ 实验的成功端口，记归一化残差为 $r_1,\ldots,r_6$。探测成功率对六条线相同，故没有改变先验。
+
+`ARGUED` 用上一节的 $G_1$ 减去平滑分量，再除以残差范数，得六个方向的格拉姆矩阵
+$$
+G=\frac12\begin{pmatrix}
+2&0&-1&-1&-1&-1\\0&2&-1&-1&1&1\\-1&-1&2&0&-1&1\\-1&-1&0&2&1&-1\\-1&1&-1&1&2&0\\-1&1&1&-1&0&2
+\end{pmatrix}.
+$$
+逐项相乘得 $G^2=2G$，且迹为六，所以六个态张成三维空间，满足 $\sum_a|r_a\rangle\langle r_a|=2I$。取六个测量效应 $|r_a\rangle\langle r_a|/2$，每个输入正确辨向的概率都是 $1/2$。任何六结果测量的平均正确率至多为各效应迹之和除以六，即 $3/6$。这就给出成功读出后的最佳正确率。把检出和辨向合并计数，每次尝试既确认转折、又正确猜中目标线的概率为 $3/8$；各接点的先后次序仍由同一条线共享。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
