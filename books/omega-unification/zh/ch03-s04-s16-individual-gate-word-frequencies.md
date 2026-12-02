@@ -27,7 +27,7 @@ $$
 
 <a id="ou-agreement-finite-walsh-moment"></a><a id="proof-ou-agreement-finite-walsh-moment"></a><a id="ou-agreement-finite-cell-recovery"></a><a id="proof-ou-agreement-finite-cell-recovery"></a><a id="ou-agreement-tensor-inverse-gain"></a><a id="proof-ou-agreement-tensor-inverse-gain"></a>
 
-比较两个门词时，还可以问每个位置是否复用了同一高度。保留素数标签时，相符矩给出完整掩码的读数；只保留相符总数时，可恢复的复用数分布取决于各门的翻转率。[从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md) 给出有限截高的矩公式、极限通道的误差增益与逐门标定方法。
+对成对门词重复抽样，便可从相符记录研究哪些位置倾向于复用同一高度。保留素数标签且标定信道为单射时，记录的总体分布决定复用掩码的分布。若只保留各次相符的总数，可辨认的复用数统计量取决于各门的翻转率。[从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md) 给出有限截高的矩公式、极限通道的误差增益与逐门标定方法。
 
 逐词频率可以用来统计终点固定坐标随高度变化且不受未知共同右相位影响的门词。在临界线制备中，读取终点 $H_i$ 向量的实验室 $i$ 坐标。合成右旋子须使有效输入轴为 $\pm i$，合成左旋子须使有效输出轴为 $\pm j$ 或 $\pm k$。体对角线转子在三根无向坐标轴上实现两个方向的三循环，均匀门词下各占一半。经过 $d$ 步，单侧回到无向 $i$ 轴的概率为 $r_d=1/3+(2/3)(-1/2)^d$。左右两侧独立，因此有用门词的比例为 $r_d(1-r_d)$。深度一时比例为零，深度二唯一达到最大值 $1/4$，之后趋于 $2/9$。在同一 $T,d$ 范围内，对这类门词求和可得零点频率 $r_d(1-r_d)(1+O(2^d/\log T))$。 [坐标轴判据与门词计数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287945755)
 
