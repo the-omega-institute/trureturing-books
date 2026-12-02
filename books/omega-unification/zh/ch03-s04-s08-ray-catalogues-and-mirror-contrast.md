@@ -866,6 +866,22 @@ $$
 
 只有次数可被 $b$ 整除的谐波有贡献。在 $\log p$ 的整数倍处三项同时重合，而 $5-4y+y^2=(2-y)^2+1$ 保证总跳变严格向下。在 $s=(\log n)/2$，若整数 $n>1$ 为素数的奇数次幂，则跳变向上。若为素数的偶数次幂，则向下。其余整数处跳变为零。取 $n=2,4,6$ 就能看到全部三种情况，且概率差 $\Delta$ 始终非负。有限谱前缀给出解析函数，其导数跳变为零。[泊松显式公式及斜率约定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
+<a id="mirror-serial-bell-spectrum-inversion"></a>
+
+**串联 Bell 概率差能否确定原来的零点余弦均值？** `ARGUED` 在多种延迟下分别使用同一对路径制备，并保持其谱律。写 $G(s)=1-M(s)$，定义 $Tf(s)=(2/5)f(2s)-(1/15)f(3s)$，则实测概率差满足 $G=(72/5)\Delta+TG$。在有界函数上有 $\|T\|_\infty\le7/15$，而 $0\le G\le2$。反复代入，按延迟加倍和变为三倍的次数收集各项，便得到对每个 $s>0$ 均成立的公式
+$$
+ G(s)=\frac{72}{5}\sum_{j,k\ge0}
+ \binom{j+k}{j}\left(\frac25\right)^j
+ \left(-\frac1{15}\right)^k\Delta(2^j3^k s).
+$$
+在这些延迟测得的串联概率差唯一确定有界解。全谱和有限目录均适用这一反演。[串联 Bell 概率差的三项谐波](#mirror-serial-bell-prime-aliases)
+
+若只保留 $j+k<h$，其中 $h$ 为正整数，便恰好使用 $h(h+1)/2$ 种不同延迟，最长为 $3^{h-1}s$。遗漏量为 $T^hG$，其绝对值至多为 $2(7/15)^h$。若每个 $\Delta$ 的测量误差至多为 $\eta$，总误差则至多为
+$$
+ 2(7/15)^h+27\bigl(1-(7/15)^h\bigr)\eta .
+$$
+有限和的系数绝对值之和为 $(72/5)\sum_{\ell<h}(7/15)^\ell$。由唯一分解，各项所用延迟互异，允许每个读数的加性误差分别取值时，使其符号与系数符号相同即可达到该噪声项。无穷线性反演的相应放大因子为 $27$。每个差由两个概率相减得到，若两项概率各有至多 $\varepsilon$ 的误差，可取 $\eta=2\varepsilon$。
+
 <a id="mirror-three-axis-four-call-frame-calibration"></a>
 
 **能否用样品自身判定三条路径有多少次共用坐标架？** `MODEL` 沿用[随机分组观测架](#mirror-native-redrawn-frame-three-path-law)。记 $a$ 为三路同组的概率，$r_{ij}$ 为两路同组概率，$R=\sum_{i<j}r_{ij}$。各轮重新抽分组与各组的均匀旋转；同一轮重复调用同一标签时，旋子和转向都固定。原来每两根轴的点积平方是 $1/9$，其内在三元积 $b_0$ 为 $+1/27$ 或 $-1/27$。
