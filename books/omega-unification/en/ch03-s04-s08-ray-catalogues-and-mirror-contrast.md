@@ -1002,6 +1002,19 @@ Setting $d=1/2$ on $I$ gives zero difference of the metric-connection integrals 
 
 Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every second-half vertex is adjacent to $r$, including the last bin via the last sliding exchange. Every other first-half vertex is adjacent to its second-half partner. At most two edges from $r$ therefore recover each $D_i-D_r$, with absolute error at most $4\eta/(\sqrt2s\Delta)$ per bin. For this phase-difference instrument, $K$ settings give at most $K-1$ independent real contrasts. All bin differences have dimension $2N-1$, so at least $2N$ settings are needed on any open set where phases unwrap locally. Taking $N=32$ gives an explicit 64-bin design. The waveform inside each bin enters only through its average.
 
+<a id="mirror-arc-clifford-clock-quadratic-invisibility"></a>
+
+**Does exact identification from common-endpoint clocks and phases guarantee uniform accuracy with finite precision?** `MODEL` The preceding joint identification argument gives injectivity for continuous nonconstant histories. Opposite constant histories give the same data. In the [joint readings on a single Hopf fibre](#mirror-arc-joint-clock-hopf-phase-history), put $u(t)=\cos(2\pi t/T)$. Fix $0<c<1$ and compare two smooth nonconstant metric histories $d_\pm(t)=\pm c+\epsilon u(t)$, where $0<\epsilon<1-c$. As before, $S$ ranges over finite unions of intervals with first-axis travel totaling half a run. Put $a=1-s^2$ and $g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$. Use the supremum of the terminal clock differences over all routes.
+
+`ARGUED` Every metric-connection endpoint phase agrees between the two preparations, since $\int_0^T(2\mathbf1_S-1)\,dt=0$ cancels the constant offset $2c$. The sum of the two axial rates is even in $d$. Since $u(t+T/2)=-u(t)$, its integral over a full period agrees exactly for both histories. Hence the clock difference on each route is $\int_0^T(\mathbf1_S-1/2)[g(c+\epsilon u)+g(c-\epsilon u)]\,dt$. For fixed $c,s,T$ and $\epsilon\downarrow0$ the bracket is uniformly $2g(c)+g''(c)\epsilon^2u^2+O(\epsilon^4)$. The weight removes the constant term. Since $u^2=(1+\cos(4\pi t/T))/2$, this gives
+
+$$
+\sup_{|S|=T/2}|R_{d_+}(S)-R_{d_-}(S)|
+ =\frac{T|g''(c)|}{2\pi}\epsilon^2+O(\epsilon^4).
+$$
+
+Choosing the portions with $\cos(4\pi t/T)>0$ attains the largest magnitude of the quadratic term and uses an allowed finite union of intervals. For $c>0$ we have $g''(c)<0$, so the coefficient is nonzero. The two histories themselves differ by $2c$ throughout. Allowing nonconstant histories arbitrarily close to constants therefore precludes a uniform recovery error tending to zero with the data error. In this example the phase channel agrees exactly and the best terminal clock contrast appears only at second order in the modulation amplitude.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
