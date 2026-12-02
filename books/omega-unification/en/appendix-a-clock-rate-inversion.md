@@ -151,7 +151,65 @@ $$
 
 Either bump pair can be swapped independently while preserving every multiset. Here the first swap changes the profile. The second pair still rises $3h$ above background at the peak of $b_2$, where reflecting the whole profile would give $4h$.
 
-On the domain of $U$, the integral $\int dU$ depends only on the endpoints and equals $U(B)-U(A)$ on both routes. If both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise equals $\Phi_A(B)-\Phi_A(A)$. The identification uses exact readings for the whole family of symmetric perturbations. For constant-speed sweeps, we next ask how measurement error limits recovery of the clock-rate distribution.
+On the domain of $U$, the integral $\int dU$ depends only on the endpoints and equals $U(B)-U(A)$ on both routes. If both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise equals $\Phi_A(B)-\Phi_A(A)$. The identification uses exact readings for the whole family of symmetric perturbations.
+
+## How accurately do noisy symmetric runs recover a pair of clock rates near the midpoint? {#ou-lapse-symmetric-pair-noise}
+
+`ARGUED` Let $D=L/2$ and sort $\{N(y),N(L-y)\}$ as $n_1(y)\le n_2(y)$ for $0\le y\le D$. Both branches are $K$-Lipschitz, being the minimum and maximum of two $K$-Lipschitz functions, and $n_1(D)=n_2(D)=N(D)$. Sorting matches the two rates with multiplicity and minimizes the maximum matching error. On each component of $\{n_1<n_2\}$ either assignment to the two route halves gives the same data. Continuity permits the assignment to switch only where the rates meet.
+
+Keep the preceding timelike band, $p_0=T/L$ in its interior, $\int_0^L p\,ds=T$ and $|p'|\le A p^3$ with $A>0$. Fix $K>0$ and a target $y_*=D-x$. Each of $q$ smooth symmetric schedules gives one reading $\tau_N(p_j)+e_j$, $|e_j|\le\varepsilon$. Let $\mathcal R_q(x,\varepsilon)$ be the infimum over schedules and estimators of the worst maximum coordinate error at $y_*$ over $m\le N\le M$, $\operatorname{Lip}(N)\le K$ and all such errors. For $q\ge6$ (already $q\ge4$ at $x=0$) and $0<\varepsilon\le\varepsilon_0$, the pointwise minimax error satisfies
+
+$$
+\mathcal R_q(x,\varepsilon)\asymp
+\max\!\left\{\varepsilon^{1/3},\,\min\{Kx,\varepsilon^{1/4}\}\right\}.
+$$
+
+The constants and small-noise threshold are uniform in $x\in[0,D]$ and $q$. The schedules may be chosen afresh for each $x,\varepsilon$ before any readings. A fixed list supplied independently of that choice could, for example, repeat $p_0$ and provide only one integral.
+
+**Inverting two sums.** Put $f=F_p$, $\Delta_h f(n,p)=f(n,p+h)-f(n,p)$ and, at $p=p_0$, take $u=-\Delta_h f/h$, $v=\Delta_h^2 f/h^2$. Smoothness on the compact timelike rectangle gives convergence in $C^2([m,M])$ as $h\downarrow0$. With $t=c^{-1}/F(n,p_0)$ and $z=t^2$, differentiation gives
+
+$$
+\begin{aligned}
+u&\longrightarrow -F_{pp}=\frac{X(t)}{c p_0^2}, & X(t)&=t+t^3,\\
+v&\longrightarrow F_{ppp}=\frac{3Y(t)}{c p_0^3}, & Y(t)&=t+2t^3+t^5,\\
+\frac{d}{dz}\!\left(\frac{Y'(t)}{X'(t)}\right)
+&=\frac{3+10z+15z^2}{(1+3z)^2}>0 .
+\end{aligned}
+$$
+
+Since $|t'(n)|$ is bounded away from zero and $2t/X'(t)>0$ on this compact interval, $d^2Y/dX^2$ has a positive minimum. Thus for all sufficiently small fixed $h>0$, $|u'|$ is bounded away from zero and $H=v\circ u^{-1}$ satisfies $H''\ge\lambda>0$.
+
+Write the two $u$ values as $\mu\pm d$, $d\ge0$. If two pairs differ by at most $E$ in each of $\sum u,\sum v$, their means differ by at most $E/2$. Extend $H$ beyond each endpoint by its quadratic Taylor polynomial. On the bounded range of comparisons, $S(\mu,d)=H(\mu+d)+H(\mu-d)$ is Lipschitz in $\mu$, and $S_d\ge2\lambda d$. Comparing at a common mean and integrating in $d$ gives $|d^2-\tilde d^2|\le CE$. Applying the Lipschitz inverse of $u$ in sorted order gives coordinate error $O(E+\sqrt E)$.
+
+**Measuring the sums.** Take a length-$r$ cell $I$ containing the target in one closed half of $[0,D]$. Choose a smooth $b$ equal to one on that half and zero on an interior interval $J$ of the other half, constant near both endpoints. Subtract a bump on a separate interval of the other half to make $\int_0^D b=0$. Choose a smooth unit-integral bump $\beta$ supported inside $J$. In the interior of $I$ scale a fixed nonnegative smooth bump to height $\kappa r$ and width proportional to $r$, giving $\eta$ of mass $W\asymp r^2$. Extend each of the following schedules by reflection across $D$.
+
+$$
+p_j^\pm=p_0+jhb\pm(\eta-W\beta),\qquad j=0,1,2.
+$$
+
+Both perturbations have zero integral. The two choices of half use reflected copies of the same shapes for $b,\beta$. Since $\|\eta'\|_\infty=O(\kappa)$, fixed small $h,\kappa>0$ keep all schedules in the band with $\|p'\|_\infty\le A p_-^3$. Their constant values near $D$ give smooth reflections even for a cell ending there.
+
+Denote the raw readings by $Y_j^\pm$ and the average with weight $\eta/W$ by $\langle\cdot\rangle$. Since $\tau_N(p)=\int_0^D\sum_i F(n_i(y),p(y))\,dy$, Taylor expansion in slowness gives
+
+$$
+Z_j=\frac{Y_j^+-Y_j^-}{2W}
+=B+\left\langle\sum_{i=1}^2 f(n_i,p_0+jh)\right\rangle
++O(r^2+\varepsilon/W).
+$$
+
+Here $B$ is the contribution from $J$, identical for every $j$ since $b=0$ there. On $I$ each branch contributes $2\eta f+O(\eta^3)$ to the raw difference integrand, and $|e_j^+-e_j^-|/(2W)\le\varepsilon/W$. Thus $-(Z_1-Z_0)/h$ and $(Z_2-2Z_1+Z_0)/h^2$ estimate $\langle\sum u\rangle,\langle\sum v\rangle$ within $E=C(r^2+\varepsilon/r^2)$.
+
+Set $\bar n_i=\langle n_i\rangle$. For $g=u,v$, Taylor expansion about $\bar n_i$ cancels the linear term, so $|\langle g(n_i)\rangle-g(\bar n_i)|\le \|g''\|_\infty(Kr)^2/2$. Fit a sorted pair in $[m,M]$ minimizing the maximum absolute sum residual. The sorted means are feasible, so the fitted sums differ from theirs by $O(E)$. The inverse bound and $|\bar n_i-n_i(y_*)|\le Kr$ give error $O(\varepsilon^{1/4})$ with $r\asymp\varepsilon^{1/4}$.
+
+Alternatively, place $I$ against $D$ and use only $j=0,1$. Both rates there are within $Kr$ of $N(D)$, so $-(Z_1-Z_0)/h$ estimates $2u(N(D))$ to $O(r+r^2+\varepsilon/r^2)$. Clip to the range of $2u$ and invert. With $r\asymp\varepsilon^{1/3}$, duplicating the fold estimate incurs error $O(\varepsilon^{1/3})+Kx$ at the target. Choosing the design in advance gives $O(\min\{\varepsilon^{1/4},\varepsilon^{1/3}+Kx\})$, which implies the displayed upper bound. Extra runs may use $p_0$.
+
+**Indistinguishable profiles.** Measure $y$ from the folded endpoint nearest the target, now at $t\le D/2$. For small $\delta>0$ put $w=2\delta/K\le D/8$, $z_1(y)=\delta(1-|y-t|/w)_+$, $a=\max(0,t-w)$, $b=t+w$ and $\ell=b-a$. On $[b,b+\ell]$ set $z_2(y)=z_1(a+|2(y-b)-\ell|)$ and set it to zero elsewhere. This traverses $[a,b]$ backward and forward at twice the speed, preserving its value distribution even for a truncated tent. Both joins have value $z_1(b)=0$, both functions are $K$-Lipschitz, and $b+\ell\le t+3w<D$. At the target $z_1(t)-z_2(t)=\delta$.
+
+Fix $n_*\in(m,M)$. For $i=1,2$ assign the two route halves the folded pair $(n_*+z_i,n_*+z_i)$. A second comparison uses $(n_*-z_i,n_*+z_i)$ when $3w<x$. All supports are within $3w$ of the target, so the second pair agrees at the fold as well. Unfolding gives $K$-Lipschitz profiles in range. Let $G(z,p)$ be the sum of the two kernel values less $2F(n_*,p)$. Taylor expansion of $F_p$ in $n$ bounds $|G_p|$ by $C\delta$ in the first comparison and $C\delta^2$ in the second, where the linear terms cancel. At constant $p(b)$ the integrals of $G$ agree by the equal distributions. On their supports $|p(y)-p(b)|\le A p_+^3\ell$, hence the raw reading gaps are $O(\delta w^2)=O(\delta^3)$ and $O(\delta^2 w^2)=O(\delta^4)$ respectively, for every admissible symmetric schedule.
+
+Choose $\delta$ a sufficiently small fixed multiple of $\varepsilon^{1/3}$ in the first comparison and of $\min\{Kx,\varepsilon^{1/4}\}$ in the second for $x>0$. Each raw reading gap is at most $2\varepsilon$. Even given all schedules, the midpoint of the two exact readings at each schedule is common admissible data. The target pairs are $\delta$ apart, so one incurs error at least $\delta/2$ in each comparison. Taking the larger lower bound proves the rate. If $K=0$, the profile is constant and the rate is $\Theta(\varepsilon)$. The positive lower and finite upper bounds on $F_n$ give a Lipschitz baseline inverse and common data for constants a small multiple of $\varepsilon$ apart.
+
+For constant-speed sweeps, we next ask how measurement error limits recovery of the clock-rate distribution.
 
 ## How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-lapse-speed-noise}
 
@@ -332,6 +390,26 @@ For this $x$, some $|x_i|=1$. At $s_i-\ell/4$ and $s_i+\ell/4$ one profile takes
 To realize the pair in one smooth static field, use the shared arclength coordinate $s(u)$ in the band of G.10. Multiply $N_x-m$ and $N_{-x}-m$ by the respective smooth angular cutoffs and add both to the background $m$. The cutoffs have disjoint supports and each equals one on its own track.
 
 **A fixed menu of speed schedules.** Fix a menu of $H\ge1$ admissible slowness schedules. A controller can choose its next entry from earlier readings and reuse an entry. The construction above with $H+1$ cells gives two profiles with the same entire constant-speed sweep and the same reading at every menu entry. Starting from that common data, any deterministic controller therefore selects the same entries and receives the same readings on both profiles, one run at a time. Even an unlimited number of runs leaves worst-case uniform error at least $\tfrac12\min\{M-m,KB/[D(H+1)]\}$. For example, take $H=64$ if each of the 64 hexagram addresses is assigned one fixed schedule in advance. If the controller can synthesize new slowness functions from its readings, the number of available schedules depends on the synthesis rule.
+
+**Basis readings for closed gate words.** `ARGUED` Let the $d$ successive beats traverse fixed arclength intervals $I_0,\ldots,I_{d-1}$ partitioning the route. Assume the instrument uses a prescribed slowness $p_{j,a}(s)$ on $I_j$ whenever the true address at beat $j$ is $a$. All templates are fixed before any readings. For each admitted word $w$, the pieces $p_{j,w_j}$ must join to a Lipschitz schedule $p_w>1/(cm)$ with $\int_0^L p_w\,ds=T$ and $|p_w'|/p_w^3\le a_{\max}$ almost everywhere for the specified acceleration cap.
+
+Each of the 64 divisor addresses of $30030$ selects a left and a right trigram rotor from $\{(1\pm i\pm j\pm k)/2\}$. Each beat multiplies both accumulated factors on the left. Their final values $g,h$ act by $x\mapsto gx\bar h$. A word closes if it fixes every spinor. Testing $x=1$ forces $g=h$, and fixing every $x$ then forces this common unit into the centre. Thus closure is exactly $(g,h)=(1,1)$ or $(-1,-1)$. The word count and rank below are independent of RH. Sampling words at actual zeta zeros uses Chapter 3's sharp-cutoff law and its RH input. [Native gate words and their endpoint maps](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-native-gate-endpoint-observation)
+
+For a fixed catalog $W$ of admitted closing words, add the proper times along the segments to obtain
+$$
+C_{w,(j,a)}=\mathbf 1_{\{w_j=a\}},\qquad
+u_{j,a}(N)=\int_{I_j}F(N(s),p_{j,a}(s))\,ds,\qquad
+\bigl(\tau_N(p_w)\bigr)_{w\in W}=C u(N).
+$$
+If $r=\operatorname{rank}_{\mathbb Q}C$, the readings on $r$ words whose rows form a basis determine all readings by the same row combinations. The 64 columns at each position sum to the all-ones column. Equating each later sum to the first gives $d-1$ independent relations, so $r\le64d-(d-1)=63d+1$.
+
+At depth three take the full catalog, assuming all closing schedules are admissible. Number the trigrams $0,\ldots,7$ by their sign triples in lexicographic order with $-1<+1$. In doubled coordinates $Q_i=2u_i=(1,\sigma_1,\sigma_2,\sigma_3)$ for rotor $u_i$, set $X\star Y=\operatorname{Ham}(X,Y)/2$ using the integer Hamilton product. Enumerate $(i,j,k)\in\{0,\ldots,7\}^3$ in lexicographic order. Append the triple to $E_s$ if $Q_k\star(Q_j\star Q_i)=(2s,0,0,0)$ for $s=\pm1$. With $\chi(i)=\sigma_1\sigma_2\sigma_3$, the enumeration gives $|E_+|=24$, $|E_-|=8$ and $\chi(i)=\chi(j)=\chi(k)$ on both lists. Pairing left and right triples from the same list gives $24^2+8^2=640$ closing words.
+
+Each address has one of four colors $(\chi(i_{\rm left}),\chi(i_{\rm right}))$. In a closing word all three addresses have the same color. The sum of the columns of a given color at any position is therefore the indicator of the words of that color. Equating its three sums gives two independent relations. The four colors partition the columns, so all eight relations are independent and $r\le192-8=184$.
+
+For the reverse bound, visit $s=+1,-1$ in that order and the ordered pairs $(L,R)\in E_s^2$ in lexicographic order. Start each row $v$ at zero and set $v_{64j+8L_j+R_j}=1$ for $j=0,1,2$. Keep a table of normalized rows $P_h$ over $\mathbb F_{101}$, initially empty. While $v\ne0$, take the smallest $h$ with $v_h\ne0$. If $P_h$ exists, replace $v$ by $v-v_hP_h$ and repeat. Otherwise store $P_h=v/v_h$, record the original row at $h$ and proceed to the next pair. This gives $64,60,60$ pivots in the three position blocks. The minor on the recorded original rows and pivot columns, both ordered by $h$, has determinant $13\bmod 101$. Its integer determinant is nonzero, proving $r=184$ over $\mathbb Q$.
+
+Apply the moving-bump construction above to the $r$ basis words, using $r+1$ cells and writing $b=\beta$, $D=\|b'\|_\infty$. Borsuk–Ulam gives two antipodal profiles with equal basis readings, hence equal readings on every word in $W$. Translating the bumps preserves their entire common constant-speed sweep. The two profiles differ in sup norm by $\min\{M-m,KB/[(r+1)D]\}$. By the triangle inequality, any estimate from the common data misses one profile by at least half this distance. For the 640 words, $r+1=185$ gives a worst-case lower bound of $\tfrac12\min\{M-m,KB/(185D)\}$. A controller choosing adaptively from this catalog receives the same reading after each common choice, so its entire history agrees on the pair.
 
 **Locating the rates with the same clock.** For $q\ge3$, divide $J$ into $k=\lfloor(q-1)/2\rfloor$ cells of width $\ell'=B/k$ with midpoints $z_i$. Make one baseline run at $p_0=T/L$ and two runs per cell at $p_0\pm d_i$. Take $r=\ell'/2$ and set $d_i(s)=\kappa r\psi((s-z_i)/r)$, where $\psi$ is smooth and compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$.
 The zero mean gives the same coordinate arrival $T$ for all $1+2k\le q$ runs. Fix $p_*\in(1/(cm),p_0)$ and a longitudinal coordinate acceleration cap $a_{\max}>0$. Choose $\kappa>0$ with $\kappa B\|\psi\|_\infty/2\le p_0-p_*$ and $\kappa\|\psi'\|_\infty\le a_{\max}p_*^3$. Then all slownesses lie in $[p_*,2p_0-p_*]$ and $|dv/dt|=|p'|/p^3\le a_{\max}$. The same $p_*,\kappa,\psi$ work at every budget.

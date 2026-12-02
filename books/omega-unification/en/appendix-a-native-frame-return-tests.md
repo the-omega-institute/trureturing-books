@@ -326,6 +326,73 @@ The same bound holds on the right, and the fourth square inferred from unit norm
 
 For the six-prime schedule, estimate the original 64 readings separately by address, then assign the six supplemental gates to six distinct addresses in a second exposure. When both exposures have the depth-one frequency coverage above, every required address occurs at a sufficiently large cutoff. Averaging within each address preserves the displayed error bound. The frozen classical RH and the book's smoothing and remainder estimates supply address coverage. The measurement count and stability bound follow from the finite calibrated transport model.
 
+### Calibration error at a signed endpoint {#ou-native-squared-trace-endpoint-error}
+
+In the registered frame, let $q,q'$ be the reported signed unit endpoints and put $W(x)=\overline{q'}xq$. For $T(x)=ax\bar b$, the endpoint residual $\|Tq-q'\|$ equals $\|b-Wa\|$ because $Tq-q'=q'(Wa-b)\bar b$. Exact endpoints give $b=Wa$. If two pairs of factor rays give the same initial squared table, then both $X=aa^{\mathsf T}-cc^{\mathsf T}$ and $WXW^{\mathsf T}$ are diagonal. For $X\ne0$, trace zero and rank at most two force $X=\lambda(E_{ii}-E_{jj})$, where $E_{ii}=e_i e_i^{\mathsf T}$. The two distinct nonzero eigenvalues of the right-hand matrix have eigenlines $We_i,We_j$, so both must be coordinate axes.
+
+Write $\gamma_W=\min_{i<j}\|\operatorname{off}(W(E_{ii}-E_{jj})W^{\mathsf T})\|_F$. When $W$ sends at most one input axis to a coordinate axis, $\gamma_W>0$ and exact endpoints and the initial table determine the signed transport. If $r$ input axes have coordinate-axis images, the minimum worst-case number of native supplemental measurements is $\max(0,r-1)$. The $r$ coordinate candidates share one initial table, and each native measurement picks out at most one of them. Testing left axes one by one reduces that list to a single candidate. A ray with exactly two nonzero coordinates has at most one rival, formed by exchanging the coordinate squares. This ambiguity occurs only when both support axes map to coordinate axes. A single left axis distinguishes the two, using a positive right marginal from the initial table for normalization.
+
+For candidate transports $T(x)=ax\bar b$ and $S(x)=cx\bar d$, let $\rho=\|Tq-q'\|+\|Sq-q'\|$ be the sum of their endpoint residuals. Write $s=\|\operatorname{off}(aa^{\mathsf T}-cc^{\mathsf T})\|_F$ and $t=\|\operatorname{off}(bb^{\mathsf T}-dd^{\mathsf T})\|_F$, which the marginal differences in the initial table determine. The inequality $\|uu^{\mathsf T}-vv^{\mathsf T}\|_F\le\sqrt2\|u-v\|$ for unit vectors gives $\|\operatorname{off}(WXW^{\mathsf T})\|_F\le t+\sqrt2\rho$. For $\gamma_W>0$,
+$$
+\|X\|_F\le\sqrt3\,s+\frac{\sqrt2}{\gamma_W}(t+\sqrt3\,s+\sqrt2\rho),
+\qquad
+\|T-S\|_F\le2\|X\|_F+2\rho .
+$$
+Choose the two largest diagonal magnitudes of $X$ and set $D_0=(X_{ii}-X_{jj})(E_{ii}-E_{jj})/2$. On two orthonormal vectors in the kernel of $X$, the squared norms of the diagonal part sum to at most $s^2$ and at least the sum of its two smallest squared entries. Trace zero now gives $\|X-D_0\|_F\le\sqrt3s$. Applying $W$ to $D_0$ and using $\gamma_W$ gives the first bound. For the second, replace the right factors by $Wa,Wc$. These replacements cost at most $2\rho$ in total. The bilateral trace identity gives exactly $2\|X\|_F$ for the distance between the resulting transports.
+
+If the two initial tables differ entrywise by at most $\epsilon$, the half-row and half-column sums differ by at most $4\epsilon$, and Walsh orthogonality gives $s,t\le8\sqrt2\,\epsilon$. With exact endpoints, a coordinate pair minimizing $\gamma_W$ gives $s=0,t=\gamma_W$, a transport distance $2\sqrt2$, and a root-mean-square discrepancy of $\gamma_W/(8\sqrt2)$ over the normalized squared table. Thus inverse error amplification can reach $32/\gamma_W$ as a calibration approaches $\gamma_W=0$. For the two transport signs associated with one pair of factor rays, the squared endpoint residuals sum to $4$. A common residual limit below $\sqrt2$ admits at most one sign, and orthogonal endpoints attain the threshold. These bounds use the finite model in one frame. The frozen classical RH, smoothing and remainder estimates supply six-prime address coverage.
+
+### First-order correction of six-prime frequencies {#ou-native-prime-frequency-calibration}
+
+An instrument that keeps a weighted moment for each address can correct the table frequency bias using the prime terms. Sample positive zero ordinates $0<\gamma\le H$ uniformly by analytic multiplicity, with total multiplicity $N(H)$. Use the [independent phase offsets in D.8](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-repeated-arc-parity). At each $p\in\{2,3,5,7,11,13\}$, add an independent offset of circle density $1+\cos(2\pi v)$ to $\gamma\log p/(2\pi)$, then take the cosine sign. Conditional on $\gamma$, the probability of address $\omega=(\omega_p)_p$ is
+$$
+2^{-6}\prod_p\left(1+\frac{2}{\pi}\omega_p\cos(\gamma\log p)\right).
+$$
+Integrating the density on the two half-circles and multiplying gives this identity. Expanding the product labels frequencies by prime exponents $m_p\in\{-1,0,1\}$. One nonzero exponent gives $\pm\log p$. With several nonzero exponents, unique factorization gives a nonzero logarithm of a rational that is neither a prime power nor the reciprocal of one. The frozen classical RH converts the [sharp-cutoff Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) into a phase average. With $L_H=H/(2\pi N(H))$, the mean of $\cos(\gamma\log p)$ is $-L_H\log p/\sqrt p$ with remainder $O(\log^2(3H)/N(H))$. Each mixed term has only a remainder of the same order. Hence the address probability $P_H$ satisfies
+$$
+64P_H(\omega)=w_\omega+O\!\left(\frac{\log^2(3H)}{N(H)}\right),\qquad
+w_\omega=1-\sum_p\omega_p\beta_p,\qquad
+\beta_p=\frac{2L_H}{\pi}\frac{\log p}{\sqrt p}.
+$$
+The remainder is uniform over addresses. For large enough $H$, $w_\omega\ge1/2$. Suppose the recorded $Y_\omega$ measures the weighted moment $64P_H(\omega)K_\omega$ with entrywise error at most $\eta$, and put $R_H=\max_\omega|64P_H(\omega)-w_\omega|$. Since $0\le K_\omega\le1$, dividing each entry by $w_\omega$ gives a squared trace to within $2(\eta+R_H)$. Two candidate tables that meet this corrected error budget differ by at most $4(\eta+R_H)$. Using that value as $\epsilon$ in the preceding section propagates the arithmetic cutoff and recording errors to the endpoint recovery bound. When the instrument records per-address counts and conditional means separately, the conditional mean gives the squared trace at that address directly.
+
+For the identity transport the squared trace is $1/16$ at every address. Taking half-row sums from the uncorrected weighted moments with no recording error gives Walsh coefficient $-\beta_p/4+O(R_H)$ for each left prime sign $\omega_p$. Half-column sums give the corresponding right coefficients. The uncorrected readings therefore have a bias of order $1/\log H$. The corrected arithmetic error is $O(\log^2(3H)/N(H))$ and enters the finite quaternion bound in the same calibrated frame.
+
+### Finite-sample bounds for complementary addresses {#ou-native-paired-sample-bound}
+
+Each independent trial draws one zero and its six offsets to obtain address $A$, then separately prepares $A$ and $-A$ on the same registered transport. Write $Q_\omega=P_H(\omega)+P_H(-\omega)$ for the probability that a trial visits address $\omega$. Equal-weight pairing multiplies each Walsh character by $(1+(-1)^{|S|})/2$ and cancels all the one-prime main terms from the preceding section. Consequently
+$$
+B_H=\max_\omega|32Q_\omega-1|=O\!\left(\frac{\log^2(3H)}{N(H)}\right).
+$$
+The arithmetic input is the frozen classical RH and the same sharp-cutoff Landau remainder. Put $Q_*=\min_\omega Q_\omega$. For $B_H<1$, we have $Q_*\ge(1-B_H)/32$.
+
+Suppose trials are independent given their addresses, with readouts in $[0,1]$ and conditional mean equal to the normalized squared trace $K_\omega$ at each address. The two readouts within a trial may be correlated. After $n$ trials, compute a separate conditional sample mean $\widehat K_\omega$ for each address. The visit count $M_\omega$ has law $\operatorname{Bin}(n,Q_\omega)$. Given the addresses, readouts at that address are independent across trials. Including unvisited addresses, Hoeffding's inequality and the binomial moment formula give
+$$
+\Pr\bigl(\text{an address is missing or an entry error exceeds }\varepsilon\bigr)
+\le128\left[1-Q_*(1-e^{-2\varepsilon^2})\right]^n .
+$$
+For one address, the conditional failure probability is bounded by $2e^{-2M_\omega\varepsilon^2}$, including $M_\omega=0$. Average over the count and sum over 64 addresses. Thus $n\ge\log(128/\alpha)/[Q_*(1-e^{-2\varepsilon^2})]$ suffices for failure probability at most $\alpha$. Each trial uses two preparations. The frequency law controls visit counts, and the conditional means target $K_\omega$. Two candidate tables fitting the estimates to entrywise accuracy $\varepsilon$ differ by at most $2\varepsilon$, so the preceding signed endpoint bound controls the transport error.
+
+With conditionally independent Bernoulli readouts at each address, the trial count can grow as $\gamma_W^{-2}$ when the calibration gap is small. Take exact endpoint frames $W$ tending to the identity and the coordinate pair attaining the positive minimum $\gamma_W$. The transports have distance $2\sqrt2$, with $\sum_\omega(K_\omega-K'_\omega)^2=\gamma_W^2/2$. Near the identity both tables have entries in $[1/32,1/8]$. The relative entropy of the two Bernoulli laws at one address is at most $(256/7)(K_\omega-K'_\omega)^2$ by $\log x\le x-1$. Apply the entropy chain rule to the recorded address and both outcomes. The per-trial relative entropy is at most $4(1+B_H)\gamma_W^2/7$. A test that succeeds with probability at least $3/4$ under each transport requires total variation distance at least $1/2$ between the two $n$-trial laws. Pinsker's inequality then gives $n\ge7/[8(1+B_H)\gamma_W^2]$. For fixed confidence and an address coverage lower bound, the upper estimate has the same inverse-square order when the entrywise precision is a sufficiently small fixed multiple of $\gamma_W$.
+
+### First-order directions and second-order loss of the calibration gap {#ou-native-gap-directional-order}
+
+Let the orthogonal calibration curve be $W(h)=I+hA+h^2 C+o(h^2)$ as $h$ tends to zero. Orthogonality makes both $A$ and $B=C-A^2/2$ skew-symmetric. Put $D_{ij}=E_{ii}-E_{jj}$ and $r_i=\sum_k A_{ik}^2$. The first-order off-diagonal term of $W(h)D_{ij}W(h)^{\mathsf T}$ is $h[A,D_{ij}]$, with
+$$
+c_{ij}^2=\|[A,D_{ij}]\|_F^2
+=2(r_i+r_j)+4 A_{ij}^2,\qquad
+\lim_{h\to0}\frac{\gamma_{W(h)}}{|h|}=\min_{i<j}c_{ij}.
+$$
+The $i,j$ entry has a diagonal difference of $2$, and the other entries incident to either index have differences of absolute value $1$. Each off-diagonal entry counts twice in the squared Frobenius norm. The first-order gap vanishes exactly when two coordinate axes satisfy $Ae_i=Ae_j=0$.
+
+At fixed $\|A\|_F$, the greatest first-order gap coefficient is $2\|A\|_F/\sqrt3$. The six $c_{ij}^2$ sum to $8\|A\|_F^2$, so their minimum is at most their mean. If all six are equal, comparing complementary pairs gives $A_{ij}^2=A_{kl}^2$ because $r_i+r_j-r_k-r_l=2(A_{ij}^2-A_{kl}^2)$. The four row sums of squares then agree, so all six $A_{ij}^2$ must agree. That condition also attains the upper bound. Left multiplication by the pure imaginary quaternion $i+j+k$ gives an attaining velocity.
+
+When $A\ne0$ and the first-order gap vanishes, $A$ rotates only the remaining coordinate plane. For the unique stationary pair $i,j$, the commutation relation $[A,D_{ij}]=0$ leaves only $[B,D_{ij}]$ at second order. Thus
+$$
+\lim_{h\to0}\frac{\gamma_{W(h)}}{h^2}=\|[B,D_{ij}]\|_F.
+$$
+If this limit is positive, the paired Bernoulli model requires $\Theta(h^{-4})$ trials at fixed confidence and with visitation probabilities bounded below. This applies the preceding sample bounds to the minimizing coordinate pair. For example, let $u_h=(1-h^2+2hi)/(1+h^2)$ and $W(h)(x)=u_hu_{h^2}\,x\,u_h\overline{u_{h^2}}$. The two coordinate-plane angles are $4\arctan h$ and $4\arctan h^2$, giving $\gamma_{W(h)}\sim8\sqrt2\,h^2$. This curve comes from signed rational endpoints. The quaternion calibration controls the order of rotation, and the frozen classical RH and sharp-cutoff remainder supply six-prime address coverage.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)

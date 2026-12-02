@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "93394d06a301dd998426a4ae852714d756ead3f8",
-  "pinned_at": "2026-12-01T22:13:58Z",
+  "commit": "5c9d6426bb1db08c26b23bdc7a1c90acfd061bd4",
+  "pinned_at": "2026-12-01T23:33:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14132,6 +14132,19 @@
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
+    "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
+      "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
+      "kind": "theorem",
+      "statement_id": "sha256:e50fedff70b25f3a51247ce8f7a3cab7e8e464cf6e428bd12a3e87c83b4a3084",
+      "line": 305,
+      "signature": "theorem joint_readout_law (u v : State) : JointLaw u v (profile v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment.native_coincidence_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment",
       "name": "D5.S3.Geometry.UnitQuaternions.HurwitzEndpointMoment.native_coincidence_iff",
@@ -14165,6 +14178,32 @@
       "statement_id": "sha256:5e41ae46a9e548db85c0f00ced7ebd87fb9e5e40233b21ec82c75861aef62b0d",
       "line": 56,
       "signature": "theorem shared_leg_criterion (a b c : ℚ) (same : Bool) (ha : 0<a) (ha' : a≤1) (hb : 0<b) (hc : c≠0) : outerEndpoint a b c-twoEndpoint a b c same = -cayleySin c*(cayleyCos a*cayleySin b+(if same then 1 else -1)*cayleySin a) ∧ middleEndpoint a b c-twoEndpoint a b c same = -(cayleyCos b+(if same then 1 else -1))*cayleySin a*cayleySin c ∧ middleEndpoint a b c ≠ twoEndpoint a b c same ∧ (outerEndpoint a b c=twoEndpoint a b c same ↔ same=false ∧ cayleySin a=cayleyCos a*cayleySin b) ∧ (outerEndpoint a b c=twoEndpoint a b c same → AreaOneTriangle)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame.block_extremizer": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame",
+      "name": "D5.S3.Geometry.WrappedGyroscope.EightRowWaistFrame.block_extremizer",
+      "kind": "theorem",
+      "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
+      "line": 161,
+      "signature": "theorem block_extremizer (t : ℝ) : energy (block t)=10*t^2 ∧ peak (block t)=|t| ∧ (∀ m : Frame, energy m=10*t^2 → |t|≤peak m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame.readout_energy_peak": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame",
+      "name": "D5.S3.Geometry.WrappedGyroscope.EightRowWaistFrame.readout_energy_peak",
+      "kind": "theorem",
+      "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
+      "line": 104,
+      "signature": "theorem readout_energy_peak (m : Frame) : meanSquare m=(energy m+diagonalEnergy m)/16 ∧ energy m≤10*(peak m)^2 ∧ (energy m=10*(peak m)^2 ↔ twoAt m.x m.y (third m) (peak m) ∧ oneAt m.a m.b m.c (2*peak m))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

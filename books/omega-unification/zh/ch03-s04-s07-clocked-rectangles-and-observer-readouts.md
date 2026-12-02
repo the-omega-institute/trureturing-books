@@ -56,9 +56,42 @@ $$
 
 设三次实数读数的绝对误差各至多为 $\delta$，增益、$Z$ 和背景积分已校准。统计量的误差上界为 $(2Z/\eta)[1+\cosh(\eta d)]\delta$。空窗口与中心单原子各自的误差区间严格分离的条件为 $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$。这是该统计量在三个误差可独立取任意符号时的阈值；有限实验还需使三次扫描落在所指定的滞后值上。
 
+<a id="ou-native-rh-area-cosine-inversion"></a>
+
+**只读零点加权余弦，能恢复直角两腿的长度吗？** `MODEL` 在单位布洛赫球上取两条垂直相接的短弧，腿长 $0<a,b<\pi/2$。对两端射线作 §38.18 的比较，令 $q=2\kappa_{\rm ray}-1=\cos a\cos b$。这使用与 64 门读头相同的射线比较，门地址 $11$ 和 $2$ 可给出已标定的坐标参考。令 $E$ 为正的球面盈余，闭路的霍普夫纤维相位幅值为 $\theta=E/2$。设仪器把主值范围内的 $\theta$ 转换为实延迟 $s=g\theta$，$g>0$ 已知，然后用选定的实际零点测余弦。这一增益是额外的仪器标定。单一正纵坐标 $\gamma$ 的读数 $\cos(\gamma s)$ 在 $[0,\pi/\gamma]$ 上严格递减，在此区间取反余弦即可。对支撑在 $0<\gamma\le H$ 的非负归一权重，所有参与的余弦在 $[0,\pi/H]$ 都严格递减，其均值也严格递减。[原生射线比较与地址](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
+
+`ARGUED` 直角恒等式 $\tan(E/2)=\tan(a/2)\tan(b/2)$ 给出 $(1+q)\cos E=\cos a+\cos b$。因此一旦从读数确定 $E$，$\cos a,\cos b$ 就是 $X^2-(1+q)\cos(E)X+q=0$ 的两根，可恢复无序腿长。镜像和交换两腿均保留这些观测。
+
+`CERT` 对宽度一、中心为零的全谱泊松制备，取
+$$
+ Y(s)=2\sum_{\gamma>0}\frac{\cos(\gamma s)}{1+\gamma^2},\qquad M(s)=Y(s)/Y(0),
+$$
+按重数计正纵坐标。在首个素数幂位置之前，显式公式给出 $Y''=Y-B$，其中 $B=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$。对 $0<s\le0.12$，以右端点估计第一项的上界和第二项的下界得 $B<-2.41$。又 $|Y(s)|\le Y(0)<0.04614$，故 $Y''>2.36$。下面的包围区间计入全谱尾项。
+
+| $s$ | $Y(s)$ |
+|---|---|
+| $0.10$ | $(-0.007181,-0.006647)$ |
+| $0.12$ | $(-0.008957,-0.008422)$ |
+| $0.15$ | $(-0.009882,-0.009348)$ |
+| $0.25$ | $(-0.005254,-0.004720)$ |
+
+对 $H=10000$ 以下的 $10142$ 个纵坐标各取表值加减 $3\cdot10^{-9}$，累加相应的余弦区间，再对每个和加入半径 $2L_H<0.000266610$ 的尾界，在 $s=0$ 也同样计算。凸性使 $0<s\le0.10$ 的导数不大于 $[Y(0.12)-Y(0.10)]/0.02<-0.062$。因此 $M$ 在 $[0,0.10]$ 严减，内部有 $-M'>1.34$。给定读数绝对误差 $\epsilon$，此分支的相容 $E$ 区间直径至多为 $4\epsilon/(1.34g)$。[该探测器的显式公式](#clock-ou-native-rectangle-prime-slopes) · [有限目录所用尾界](ch03-s04-s09-s01-prime-jump-calibration.md#jump-native-lap-finite-zero-certificate) · [冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [纵坐标表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [正纵坐标尾界](https://doi.org/10.1090/mcom/3652)
+
+在 $(0.10,0.15)$ 与 $(0.15,0.25)$ 内分别至少有一个延迟给出 $Y=-0.008$。取 $q=1/4,\ g=1$。在该端点内积下，令 $\cos b=q/\cos a$ 连续变化，$\theta$ 的可达值从趋近零到等腿时的 $\arctan[(1-\sqrt q)/(1+\sqrt q)]=\arctan(1/3)>0.25$。两段延迟因而都可由连续的底球直角三角形实现，端点读数和归一余弦均相同，而无序腿长不同。这个反例的连续制备范围与给定门字可达的离散轨道须分别核验。
+
+<a id="ou-native-rh-area-hurwitz-orbit"></a>
+
+**六十四门能制备哪一种直角三角形？** `CERT` 从 §38.18 的初态 $p=1$ 出发，每条地址施行 $p\mapsto u_\alpha p\bar u_\beta$，其中 $u_\alpha=(1+\alpha_1 i+\alpha_2j+\alpha_3 k)/2$，三符号独立取 $\pm1$。一条地址可达除 $-1$ 外的全部 $23$ 个有符号 Hurwitz 单位。按两卦的汉明距离 $0,1,2,3$，像分别为 $1$、八个 $u_\alpha$、六个纯虚坐标单位及八个 $-u_\alpha$。从某个 $u_\alpha$ 再用同卦左因子和反号卦右因子便得到 $u_\alpha^3=-1$，而 Hurwitz 单位对乘法封闭。因此任意门字的霍普夫方向 $H(p)=pi\bar p$ 恰为 $S=\{\pm i,\pm j,\pm k\}$。其球心夹角只有 $0,\pi/2,\pi$，射线读数 $\kappa_{\rm ray}=(1+q)/2$ 只有 $1,1/2,0$。上文反例的目标读数 $5/8$ 距最近值 $1/8$。[§38.18 的汉明距离分层](https://github.com/the-omega-institute/trureturing-books/blob/20f9753ab890b93f730eaf55e4c30022eba1658d/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+寄存器 $42=2\cdot3\cdot7$ 对应 $(++-\mid+--)$。重复三次的旋量依次为 $1,(1+i+j+k)/2,(1+i-j+k)/2,1$，霍普夫方向为 $i,j,k,i$。将这三个方向沿最短大圆弧连接，得到面积 $E=\pi/2$ 的八分球面三角形，水平提升的返回相位幅角绝对值为 $\pi/4$。实际的三次门操作精确返回有符号单位 $+1$。从 $1$ 出发的门字在方向 $i$ 上方只能取 $\{1,i,-1,-i\}$，故这里的水平提升需要另行实施。[寄存器编码与四元数乘法](https://github.com/the-omega-institute/trureturing-books/blob/20f9753ab890b93f730eaf55e4c30022eba1658d/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js#L419)
+
+`ARGUED` 更换初态 $p$ 后，记 $O_p$ 为其共轭旋转，$T$ 为有符号 Hurwitz 单位通过共轭产生的十二个正四面体旋转。全部可达方向为 $\{UO_p e:U\in T,\ e\in S\}$，任意两方向夹角的余弦恰取 $e^\mathsf{T}O_p^\mathsf{T}UO_p f$（$U\in T,\ e,f\in S$）。确实，复合一条地址与另一条同右因子地址的逆，其左因子遍历上述 $23$ 个单位，右因子为 $1$。同理可单独生成右乘。每条地址的逆也在门集中（同时反转两卦的三个符号）。
+
+若 $p$ 由一个非零有理四元数归一化得到，门字保持此性质，所得 $H(p)$ 均为有理单位向量。将其写为 $(x,y,z)/d$ 并取最小公分母。若 $d$ 为偶数，从 $x^2+y^2+z^2=d^2$ 模 $4$ 即得三分子皆偶，故 $d$ 必为奇数。任意两方向内积的既约分母仍是奇数，从而每个这样的初态都排除 $q=1/4$。这一排除对可变初态没有统一正误差裕量。取 $p=(1+ri)/\sqrt{1+r^2}$，施行 $(+++\mid+++)$ 后与原方向的内积为 $(1-r^2)/(1+r^2)$。有理 $r$ 趋近 $\sqrt{3/5}$ 时内积趋近 $1/4$，在这个无理比值上精确达到 $1/4$。这一步只实现了所需的端点读数。
+
 **用移动窗心消去零点截断首项（手工推导，`ARGUED`）。** 若能读取到两个相邻的素数幂地址 $\log8=a$、$\log9=b$，还可以把频窗随截高移动。令 $B=b-a$，取 $m=2,4$。频窗轮廓 $F_2(z)=1-|z|$（$|z|\le1$），$F_4(z)=1-6z^2+6|z|^3$（$|z|\le1/2$），$F_4(z)=2(1-|z|)^3$（$1/2\le|z|\le1$），窗外置零。这两形状来自 $m$ 个 $[-1,1]$ 均匀变量的平均密度除以峰值 $p_m(0)$，其中 $p_2(0)=1,\ p_4(0)=4/3$。它们对应的实偶零点测试为 $h_{m,c}(t)=B\operatorname{sinc}^m(Bt/m)\cos(ct)/(\pi p_m(0))$，取 $\operatorname{sinc}(x)=\sin(x)/x$ 并在零处连续延拓。角频率傅里叶变换为 $F_m((u-c)/B)+F_m((u+c)/B)$。
 
-保持经典 RH 与按重数计的右闭高度截断。记 $\mathcal B(u)=2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$，由同一显式公式，背景校准后的读数为
+由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\zeta$ 的每个非平凡零点的实部都是 $1/2$。取不超过截断高度的全部正纵标，按重数计入。记 $\mathcal B(u)=2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$，由同一显式公式，背景校准后的读数为
 
 $$
 Y_{m,H}(c)=\int F_m((u-c)/B)\mathcal B(u)\,du
