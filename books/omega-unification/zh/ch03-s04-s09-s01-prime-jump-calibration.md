@@ -538,7 +538,7 @@ $$
 
 若准确频率下的相位读数有圆周角误差 $\epsilon$，条件 $\gamma\ell+2\epsilon\le2\pi$ 确保相容延迟位于同一段整周分支内，区间直径至多 $2\epsilon/\gamma$。相邻整周候选区间相距 $(2\pi-2\epsilon)/\gamma$，同一半开平台内任意两点的距离严格小于 $\ell$，所以等号也成立。对首个零点，$\epsilon\le0.2760$ 弧度已经覆盖 $s\ge\log2$ 的全部平台。若只有中心频率 $\widehat\gamma$ 及误差半径 $\eta$，可在已解出的平台左端点按同一增益与相位基准，用同一物理零点另测参考相位，再取两相位之商。此时待估的是 $u=s-\log q\in[0,\ell)$，频率误差带来的角偏差至多 $\eta\ell$。设两次测相的角误差上界之和为 $\epsilon_0$，取 $E=\epsilon_0+\eta\ell$。只要 $\widehat\gamma\ell+2E<2\pi$，相容区域钟速的直径至多为 $2E/(\widehat\gamma gT)$。
 
-## C.9.7.7 一次完整的素数读数何时能标定整只钟？ {#jump-clock-law-identification}
+## C.9.7.7 哪些观测能辨识钟律？ {#jump-clock-law-identification}
 
 `MODEL` 令 $K_t$ 是实线上只依赖几何钟时 $t=-\log\cos a$ 的中心化有限方差位移分布，独立各段以卷积拼接。对任意 $s,t>0$，单位球上取 $P=(1,0,0)$、$A=(\cos a,\sin a,0)$、$B=(\cos b,0,\sin b)$，其中 $\cos a=e^{-s}$、$\cos b=e^{-t}$。在 $P$ 处两腿正交，端点点积为 $e^{-(s+t)}$，所以直达短弧 $AB$ 的钟时是 $s+t$。这使任意一对正时长都能由一个实际三角形检验。
 
