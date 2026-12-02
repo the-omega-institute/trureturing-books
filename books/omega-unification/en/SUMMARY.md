@@ -95,6 +95,7 @@
   - [G.4 Periodic Probes and Rotation Axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
   - [G.5 Clocked Rectangles and Observer Readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
   - [G.6 Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
+  - [Haar moment denominators for equal-weight native gates](appendix-a-native-haar-moment-denominators.md)
   - [G.7 Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
