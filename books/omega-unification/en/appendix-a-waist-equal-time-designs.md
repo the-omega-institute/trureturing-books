@@ -251,6 +251,23 @@ The four-pair witness also gives an explicit local design for five-circle unique
 
 The Jacobian of the four-pair constraints at $I_3$ leaves only the $32$ entry free. The fifth length constraint has nonzero derivative in that entry, so the five-pair Jacobian has full column rank, also at $-I_3$. Uniqueness persists for pairs in a neighborhood of the witness. The row matrix $B$ stays of full column rank, and exact solutions satisfy $\|BX\|_{\mathrm F}=\sqrt5$, which bounds $X$ uniformly. Thus solutions for pairs approaching the witness can only accumulate at $I_3$ and $-I_3$. In each such neighborhood the implicit function theorem on nine independent constraints gives a unique local solution, which must be the corresponding sign of $I_3$. Arbitrarily small rotations of the repeated-normal pairs give five distinct normal lines inside this neighborhood.
 
+### Is the five-circle minimum stable under small signed readout errors? {#ou-clairaut-first-harmonic-five-signed-stability}
+
+`ARGUED`. Keep a fixed five-circle design and choose three calibration radii with independent reading columns. Assume the five-circle equations have exactly the two solutions $\pm I_3$ among real matrices in the true tangent coordinates, and their Jacobian has full column rank there. These properties hold together generically in the five-pair model. The exceptional set for the first property was counted using all real matrices. For the second, rank failure is a polynomial condition and the five-pair witness has full rank.
+
+Let $Y=B V_0$ be the exact calibration matrix, $S_*=V_0^{-1}$, and $\widehat Y$ the matrix obtained with absolute signed-reading error at most $\eta$. Minimize the Euclidean norm of
+$$
+F_{\widehat Y}(S)
+=\bigl((\widehat Y_{j,:}S n_j)_j,\;(\|\widehat Y_{j,:}S\|^2-1)_j\bigr)
+$$
+over real matrices $S$. For small noise $\widehat Y$ has full column rank. Thus $\|\widehat Y S\|_{\rm F}$ grows at least proportionally to $\|S\|_{\rm F}$ and some squared row length grows with it. The residual is coercive, so it has a minimizer. At $S_*$ it is $O(\eta)$, giving the same bound at a minimizer. The same row-length argument bounds all such minimizers uniformly as $\eta\to0$. Any limit point solves $F_Y(S)=0$, whose only solutions are $\pm S_*$. Therefore all minimizers lie near one of these two points at sufficiently small noise.
+
+Write $\mu>0$ for the smallest singular value of the Jacobian of $F_Y$ at $S_*$ with the Frobenius norm on the input. The value is the same at $-S_*$ because only the length rows change sign. The affine and quadratic terms give in either neighborhood
+$$
+\|F_Y(S)\|\ge \mu\|S\mp S_*\|_{\rm F}-C\|S\mp S_*\|_{\rm F}^2 .
+$$
+On the bounded set of minimizers $F_{\widehat Y}-F_Y$ is uniformly $O(\eta)$. Absorbing the quadratic term gives distance $O(\eta/\mu)$ to the corresponding $S_*$ sign, with constants depending on the exact calibrated data. The recovered tangent matrix $\widehat Y S$ has a perturbation of the same order up to this sign. Least-squares recovery of the original and reflected radial vectors therefore has error $O(\eta)$ for fixed calibration. Minimizing the larger of the two supremum residuals over the same closed bounded Hölder ball and one common sign gives the supremum rate of order $\eta^{\beta/(\beta+2)}$. The folded perturbation with zero outputs at the three calibration radii gives the matching lower exponent. Both route pairs use the same per-circle origin in this noisy model.
+
 ### How does noise affect the eight-circle calibration? {#ou-clairaut-first-harmonic-origin-noise}
 
 `ARGUED`. In the linear eight-circle design use both the original and reflected pairs with the same fixed origin on each circle. Compensate the known azimuth in each comparison so that the same row $a_j^\top$ reads each radial vector. Every signed sample, after division by two, has absolute error at most $\eta$. Fix three calibration radii whose exact matrix is $Y=B V_0$ with $V_0$ invertible. Put $t=\|V_0^{-1}\|_{\mathrm F}$, let $\sigma$ be the smallest singular value of $B$, and let $\gamma$ be the smallest positive singular value of
