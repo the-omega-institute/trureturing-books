@@ -711,6 +711,19 @@ $$
 
 来自远低于 $b$ 的延迟项在此处光滑，原点的对数也可积。因此 $G$ 的一阶导数在 $b$ 连续，而以 $b$ 为中心的二阶差分除以 $h^{3/2}$ 收敛到上述系数。仪器参数 $a$ 的首个素数位置为 $(\log2)/2$。
 
+<a id="mirror-finite-aperture-right-turn-continuation"></a>
+
+**两条路线在观察窗内投影出相同的方向，再走一步还能分辨它们吗？** `MODEL` 沿用[有限开口的中点路径实验](#mirror-quarter-hop-finite-aperture)。两步路线从 $p$ 经 $v$ 到 $w$，通过条件为 $|t|\le\varepsilon$，其中 $t=p\cdot w$，$0<\varepsilon\le1$。仪器显示 $w$ 在 $p^\perp$ 内的归一化投影，旅者实际仍在 $w$。从实际终点再走一段四分之一大圆，要求转向与来路切线正交。新终点 $z$ 均匀取自 $v^\perp\cap w^\perp$ 的单位圆。一条直接路线的前站是 $p$，用同一续接规则得到 $p\cdot z=0$。
+
+`ARGUED` 对两步路线，$p\perp v$，故 $p$ 在续接平面内的投影长为 $\sqrt{1-t^2}$。设 $\phi$ 为均匀圆周角，则 $p\cdot z$ 条件于 $t$ 的分布是 $\sqrt{1-t^2}\cos\phi$。在通过者中 $t$ 均匀分布于 $[-\varepsilon,\varepsilon]$，所以
+
+$$
+\mathbb E\!\left[(p\cdot z)^2\,\middle|\,|t|\le\varepsilon\right]
+=\frac12\left(1-\frac{\varepsilon^2}{3}\right).
+$$
+
+完全放开观察窗时该读数为 $1/3$。把开口收窄到零时，通过率趋于零，条件读数趋于 $1/2$。因此即使投影方向在任意开口下都与直接路线同分布，一次共同续接仍能测出路线记忆。这里必须保留旅者的实际终点和来路，才能规定下一步所用的平面。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
