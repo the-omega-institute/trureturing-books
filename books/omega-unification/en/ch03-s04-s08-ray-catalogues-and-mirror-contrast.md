@@ -946,6 +946,16 @@ v=\cos(\beta/2)w-\sin(\beta/2)h,\qquad h\in p^\perp\cap w^\perp,\quad \|h\|=1 .
 $$
 The unit circle in this plane is the remaining freedom. Measuring the components of $u$ along two calibrated orthogonal directions in the plane recovers $h$. Measuring one component generally leaves two reflected routes. A finite zero table smooths the corner used by this inversion.
 
+<a id="mirror-pole-circle-four-coherent-memory-copies"></a>
+
+**How many directional memories distinguish preparations on the [unresolved circle of pole-to-pole paths](#mirror-pole-clock-spin-circle-of-routes)?** `MODEL` Take $p=1,\ w=i$ and set $u=(4i+3h)/5,\ v=(4i-3h)/5$, with $h=(\cos\phi)j+(\sin\phi)k$. The first preparation chooses uniformly from $\phi=0,\pi/2,\pi,3\pi/2$. The second rotates all four choices through $\theta$ with $(\cos\theta,\sin\theta)=(3/5,4/5)$. All eight directions are distinct and rational. Terminal transport, proper time and any zero clock coupled only to proper time agree. From one selected classical direction prepare $n$ fresh memories, each in $|\phi\rangle=(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2$. Give the two preparations equal prior probabilities.
+
+`ARGUED` A computational-basis matrix element of the $n$-memory state carries the factor $e^{i(k-\ell)\phi}$, where $k,\ell$ are the excitation counts of its basis vectors. The four directions leave only terms with $4\mid k-\ell$. With $n\le3$ this requires $k=\ell$, so the two density matrices agree. With $n=4$ their difference contains only $|0000\rangle\langle1111|$ and its adjoint, with single coefficient of modulus $|1-e^{4i\theta}|/16$. The Hermitian two-state block has opposite eigenvalues. Its optimal equal-prior binary measurement gives success
+$$
+\frac12+\frac{|1-e^{4i\theta}|}{32}=\frac{14}{25}.
+$$
+If each new memory instead uses an independent fresh direction draw, both models produce $(I/2)^{\otimes n}$ and the best success is one half for every $n$. The four-memory difference comes from retaining the same route choice across the four preparations.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
