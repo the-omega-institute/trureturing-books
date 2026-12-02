@@ -641,6 +641,33 @@ Here $h_j(p)$ is the limiting frequency norm from the growing-cutoff expansion. 
 
 After dividing the leading block by its lowest power of $b$, its top singular value has a simple positive limit and a relative correction $-C_k b^2$. Reflection leaves the next error in this block of order $b^4$. Bounded support gives a uniform bound for the series remainder, and the fixed-degree moment Gram determinants are bounded away from zero for large $n,T$. The other block has order $b$ after the same division. The consecutive squared singular-value product ratio therefore contributes $-2(C_{j+1}-C_j)b^2$. The actual frequency recurrence sums differ from the limiting ones by $O_{r,j}(L^{-1})$, which contributes the mixed error $O_{r,j}(b^2/L)$. The factor $h_j^{(n)}$ and the time recurrence sums retain the finite midpoint dependence exactly.
 
+**The smooth counting law and relative error.** All corrections from the smooth zero-counting density can be kept together. Set $\eta=(L+1/p)^{-1}$, let $d\mu_p=(p/2)|u|^{p-1}\,du$ on $[-1,1]$, and replace the actual frequency law $\nu_T$ by the probability law
+
+$$
+d\bar\nu_T=\frac{L-\log|u|}{L+1/p}\,d\mu_p
+=d\mu_p-\eta\,\partial_p(d\mu_p).
+$$
+
+The density is positive for $L>0$ and has total mass one because $\int-\log|u|\,d\mu_p=1/p$. For any nonnegative integer $d$, the moment difference between the two laws is $O_r(T^{-1})$ uniformly in $d$. For even $d$, the unnormalized zero-counting test is $f(t)=(t^2+1/4)^{-r}[Ta(t)]^d$. This is decreasing and at most $t^{-2r}$. Strict-tail Stieltjes integration by parts bounds the error by a constant times $f(T)\log T+\int_T^\infty(-f')\log t\,dt$. A further integration by parts gives the uniform bound $O_r(T^{-2r}\log T)$. In the smooth integral put $y=T/t$. The bound $0\le y^d-[Ta(t)]^d=O(dy^d/t^2)$ and the weight error $O_r(t^{-2r-2})$ together contribute $O_r(T^{-2r-1}\log T)$ because $(1+d)/(2r+d+1)$ is bounded. Changing variables to $y$ gives the displayed law after division by the total mass, of order $T^{1-2r}\log T$. Odd moments vanish.
+
+Let $K_{\sigma,b}=F_{\sigma,b}^*F_{\sigma,b}$ denote the trace-one midpoint matrix with frequency law $\sigma$. For fixed $k$, the exterior power $\bigwedge^k K_{\sigma,b}$ is a double series in increasing degree sets $\alpha,\beta$ from the two Fourier expansions. Each term is a bounded time rank-one operator times the frequency determinant $\det(\int u^{\alpha_i+\beta_\ell}\,d\sigma)_{i,\ell=1}^k$ and a coefficient of magnitude $b^{|\alpha|+|\beta|}/(\alpha!\beta!)$. Here $|\alpha|$ is the sum of the degrees and $\alpha!$ is the product of their factorials. The determinant difference between the two laws is $O_{r,k}(T^{-1})$ by expanding the determinant and telescoping each product. The first power of $b$ is $b^{k(k-1)}$, and division by that power leaves an absolutely summable series for $0<b\le1$. Thus the exterior-power difference in trace norm is $O_{r,k}(b^{k(k-1)}T^{-1})$.
+
+For sufficiently small $b$, the largest eigenvalue of the effective exterior power is bounded below by a positive constant times $b^{k(k-1)}$. Its lowest term is rank one and proportional to the two moment Gram determinants, which stay positive for fixed $k$ and large $n,T$. The largest exterior-power eigenvalue is the product of the first $k$ eigenvalues. Taking consecutive product ratios therefore gives, for every fixed $j$,
+
+$$
+\lambda_j(K_{\nu_T,b})
+=\lambda_j(K_{\bar\nu_T,b})\bigl(1+O_{r,j}(T^{-1})\bigr).
+$$
+
+The relative estimate holds even when $b$ tends to zero rapidly. Let $P_j(p)$ be the monic degree-$j$ orthogonal polynomial under $\mu_p$. Differentiating its orthogonality shows that the first change of the monic polynomial under $d\mu_p-\eta\,\partial_p(d\mu_p)$ is $-\eta\partial_pP_j$. Substitution in the norm gives the frequency factor
+
+$$
+h_j(p)-\eta h_j'(p)-\eta^2\|\partial_pP_j\|_{\mu_p}^2
++O_{r,j}(\eta^3+T^{-1}).
+$$
+
+The quadratic coefficient is zero for $j=0,1$ and strictly negative for $j\ge2$, since the coefficient $-S^u_{j-1}$ of $u^{j-2}$ has a nonzero $p$ derivative. Put $D_j=C_{j+1}-C_j$ and $G_j=h_j'/h_j$. In the eigenvalue divided by its leading factor $b^{2j}h_j^{(n)}h_j(p)/(j!)^2$, the $\eta b^2$ coefficient is $2(\partial_pD_j+G_jD_j)$. This follows by changing the frequency moments by $-\eta$ times their $p$ derivatives in the bandwidth term and multiplying by the frequency norm. With the displayed quadratic term retained, the relative remainder is $O_{r,j}(\eta^3+\eta^2b^2+b^4+T^{-1})$.
+
 ## 30.3.3 Zero-Error Finite-Mesh Stokes Exactness on `1—3—3—1`, a Three-Line Gauss–Bonnet Proof, and Non-Abelian Surface Whiskering {#sec-ch34-30-3}
 
 Conventional numerical analysis teaches a deeply ingrained habit of thought: *"Continuum calculus is exact, whereas partitioning a curved surface into a finite mesh makes the discretized Stokes's theorem $\int_{\partial\Sigma}\omega = \int_\Sigma d\omega$ carry an $\mathcal{O}(h^2)$ error that disappears only in the infinite-refinement limit $h \to 0, M \to \infty$."*
