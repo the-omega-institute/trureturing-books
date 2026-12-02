@@ -154,6 +154,22 @@ $$
 
 `CERT` 取 $M=32$，枚举所有 $n=p^k\le32$ 并将它们按三元组分组，恰有五组属于 $\mathcal A$。用整数交叉相乘比较上面两个最小值，得到 $R_{32}=32/31$，由 $(2,4,8)$ 与 $(8,16,31)$ 达到；$D_{32}=289/288$，由 $(9,17,32)$ 达到。两个阈值都允许在边界处构造无法判定的中点读数，对分别指定的观测量是锐的。
 
+<a id="jump-observer-clock-mixture"></a>
+
+**四个素数幂能否检验一组未标记的观察者钟率？** `MODEL` 以主钟延迟 $t$ 为控制量。每次采集独立选取恒定钟率 $\nu=0,1,1/2,1/3$，与谱抽样独立。静止钟占比为 $w_0$，速率 $1/d$ 的占比为 $w_d$，各占比非负、和为一。对单位宽度的中心泊松制备，记 $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$，正纵标按重数计。仪器在已知延迟原点读出平均值 $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$。若仪器报归一化余弦平均，先乘以已标定的 $Y(0)$。冻结声明 给出零点实部，钟率目录与取样方式由实验设定。[临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` 令 $t_n=n\log2$，$J_n=2^{n/2}[G'(t_n+)-G'(t_n-)]/\log2$。速率 $1/d$ 把素数幂 $p^k$ 的延迟 $k\log p$ 移到 $dk\log p$，导数跳高变为 $(\log p)p^{-k/2}/d$。唯一分解给出
+$$
+J_n=\sum_{\substack{d\in\{1,2,3\}\\ d\mid n}}\frac{w_d}{d}\,2^{(n-n/d)/2}.
+$$
+在 $2,4,8$ 三处依次得到 $w_1=J_1$、$w_2=\sqrt2(J_2-J_1)$、$w_3=\tfrac32(J_3-J_1)$，于是 $w_0=1-w_1-w_2-w_3$。四个结果均须非负。$64$ 处的独立读数另须满足 $R=J_6-2J_2-2J_3+3J_1=0$。若另有占比 $h$ 的钟以 $1/6$ 运行，原目录中各占比此时满足 $w_0+w_1+w_2+w_3=1-h$，则 $R=2\sqrt2\,h/3$。偏离零也可能来自其他仪器误差。仅凭这四个跳高，额外的 $1/5$ 钟与同占比的静止钟给出相同结果。[Guinand–Weil 显式公式，Carneiro 与 Milinovich，引理 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
+
+`CERT` 对每个 $t_n$ 取三点差 $D_n=[G(t_n-\delta)-2G(t_n)+G(t_n+\delta)]/\delta$，替代跳高并按同一因子换算为 $\widehat J_n$。取 $0<\delta\le0.01$，即使加入 $1/6$ 钟，各窗内也只有中心可能有跳跃，因为所有跳跃都落在整数的对数上，且 $\log(65/64)>0.01$。全谱常数满足 $|Y(s)|\le Y(0)<0.04614$。在这些窗内，$Y''$ 的连续部分为 $Y-B$，其中 $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$。对 $d\le3$ 有 $0.22<t/d<4.17$，故 $|Y-B|\le0.047+2\cosh(4.17/2)+(1-e^{-0.44})^{-1}<12$。对 $d=6$ 有 $t/d>0.11$，同样的估计改用 $0.22$ 替代分母指数中的 $0.44$，再乘以 $d^{-2}$，界仍小于 $12$。把三角窗对连续部分积分，误差至多 $12\delta$。若十二次原始读数各与真实均值相差至多 $\epsilon$，则
+$$
+|\widehat R-R|\le \frac{12+7\sqrt2}{\log2}\left(12\delta+\frac{4\epsilon}{\delta}\right).
+$$
+记上界为 $E$。若 $|\widehat R|>E$，即可排除原目录。对于仅额外含 $1/6$ 钟的模型，$h>3E/\sqrt2$ 足以保证即使取最不利误差也可检出。取 $\delta=10^{-5}$、$\epsilon=3\cdot10^{-10}$，右端小于 $0.007583$。额外 $10\%$ 的 $1/6$ 钟给出 $R=\sqrt2/15>0.09428$，两种模型的误差区间互不相交。若唯一误差来自独立抽取的余弦记录，每个设置取 $m$ 次，单次读数位于 $[-Y(0),Y(0)]$。由 Hoeffding 界与十二项并集界，$m\ge 2Y(0)^2\epsilon^{-2}\log(24/\alpha)$ 足以让十二个均值同时达到该精度的概率至少为 $1-\alpha$。取 $\alpha=0.05$ 并代入 $Y(0)<0.04614$，每个设置 $3\cdot10^{17}$ 次是一个保守的充分预算。[全谱归一常数界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+
 ## C.9.7.4 非线性时钟的曲率能否由两个素数幂读出？ {#jump-nonlinear-clock-curvature}
 
 `MODEL` 现在允许延迟为单调光滑函数 $s(u)>0$，在观测窗内 $s'(u)>0$。幅度 $a>0$ 恒定，背景仍有连续的一阶导数。对已经独立确定标号为 $n_i=p_i^{k_i}$ 的两个跳跃，令 $D_i=H_i\sqrt{n_i}/\log p_i$。对 $aF_\eta(s(u))$ 求导可得 $D_i=(a\eta/Z)s'(u_i)$。因此
