@@ -537,6 +537,31 @@ To compute the coefficient, write $J_v(w)=v\times w$. The uniform mean of a sing
 
 The quadratic coefficients of the full projective report determine $sI_3-dc^\top$. Its trace is $2s$, which gives the outer product $dc^\top$. With magnitudes fixed at the registered prime weights, the outer product determines the six signs up to simultaneous reversal of both arms. Reporting only seed fidelity groups the endpoints into the identity, the three half turns, and the other eight rotations. Their quadratic probability increments are $\lambda_H^2(s,-s,0)/8$. The mod-four divisibility flag merges the first two classes and cancels the quadratic term. More precisely, if $\mu_L,\mu_R$ are the means of the products of the three signs on each arm, independence gives pass probability $(1+\mu_L\mu_R)/2=1/2+O(R_H^2)$. These comparisons use the fixed unit-seed readout. The arithmetic remainder comes from frozen classical RH and the Landau estimate. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
+#### Sample size for the quadratic endpoint signal {#ou-native-projective-quadratic-testing}
+
+With independent zero-ordinate preparation and a fixed sign orientation on each arm, there are 32 leading classes. Simultaneously reversing the two triples leaves the outer product unchanged. For a pair of candidates write $X=dc^\top-d'c'^\top$ and $A=(\operatorname{tr}X)I-X$. Their leading probability difference is $\lambda_H^2\operatorname{tr}(AM_g^\top)/16$. Weighting the squared coefficient by the reciprocal baseline gives
+$$
+I(X)=\sum_g\frac{\bigl(\operatorname{tr}(AM_g^\top)/16\bigr)^2}{p_0(g)}
+=\frac{2\|X\|_F^2-\|\operatorname{diag}X\|_2^2+(\operatorname{tr}X)^2}{8}.
+$$
+The matrix entries have squared sum $4$ on $A_4$. On $V_4$ only the diagonal entries survive, also with squared sum $4$. Thus the weighted sum is $(2\|A\|_F^2-\|\operatorname{diag}A\|_2^2)/8$. The trace transformation adds $(\operatorname{tr}X)^2$ to the diagonal norm square and leaves the off-diagonal squares fixed.
+
+The sharp minimum over distinct classes is
+$$
+I_*=\frac{\log^2 2}{2}\sum_{q\in\{7,11,13\}}\frac{\log^2 q}{q}.
+$$
+Equality holds precisely for flipping the prime-$2$ bit, modulo simultaneous reversal. A single flip changes one row or column of the outer product. Its trace-square term cancels the diagonal subtraction, giving $c_i^2\|d\|_2^2$ for a left flip and $d_j^2\|c\|_2^2$ for a right flip.
+
+For multiple flips choose the representative of the relative mask with at most three bits. Each matrix entry with one of its two bits flipped changes by twice its magnitude. The first two terms of $I$ contribute $d_i^2c_j^2$ for each changed off-diagonal entry and half that for each changed diagonal entry. With at least five changed entries, use $I\ge(5-3/2)(0.490\cdot0.710)^2$. The remaining case flips one bit on each arm. Four entries change, at most two on the diagonal, and at least one changed off-diagonal entry lies outside the first column. If the flipped column is the first, use the two other columns of the flipped row. Otherwise use the two other rows of the flipped column. Thus $I\ge(2\cdot0.490^2+0.630^2)0.710^2$. Both bounds and the right-flip bound $0.710^2(0.490^2+0.630^2+0.710^2)$ exceed $3(0.491\cdot0.736)^2$, which bounds $I_*$ from above. The decimals follow from the positive series for $\log p$ with ratio $(p-1)/(p+1)$ and a geometric tail bound.
+
+For two distinct leading classes the affinity is
+$$
+\sum_g\sqrt{P(g)Q(g)}=1-\frac{\lambda_H^4}{8}I(X)+o(\lambda_H^4).
+$$
+This follows from the squared difference of the square roots and $R_H=o(\lambda_H^k)$ for each fixed $k$. Let $A_{\max}$ be the largest affinity across classes. Maximum likelihood over the 64 oriented laws returns a wrong class with probability at most $62A_{\max}^n$, by the square-root likelihood ratio bound. The closest pair gives a minimax lower bound $A_{\max}^{2n}/4$. For large $H$ and $0<\varepsilon\le1/8$, the required number of trials therefore has order $(\log H)^4\log(1/\varepsilon)$.
+
+For shared-ordinate preparation the difference between candidates is $O(R_H)$ on the positive baseline. The corresponding affinity deficit is $O(R_H^2)$. Distinguishing such a pair at error $\varepsilon$ requires at least order $R_H^{-2}\log(1/\varepsilon)$ samples whenever the pair is distinguishable. The same lower bound applies to simultaneous reversal within one class under independent preparation. These estimates use the fixed unit-seed readout, with classical RH and the sharp-cutoff Landau bound only for the upstream arithmetic remainder.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset) [Six-prime orthogonality calibration](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
@@ -632,6 +657,33 @@ Take both seeds within chord distance $1/2$ of the identity, with all three imag
 ```sh
 python3 books/omega-unification/replay/native-long-wall-word-certificate.py
 ```
+
+### Exact preparation at two-wall intersections {#ou-native-rational-wall-intersections}
+
+`ARGUED` The single-wall construction extends to every $F_4$ wall. Choose a Hurwitz unit $q_0$ in the wall. For a half-unit short normal, reverse two of its signs. For a coordinate normal or a long normal $e_a\pm e_b$, choose an orthogonal coordinate unit. Left multiplication by $q_0^{-1}$ permutes the short normals and the long normals, which are sums of two orthogonal short unit normals. In the translated wall through $1$, reflection fixes the real coordinate and reverses multiplication. Every point has a square root on the wall, including $-1$ by taking a purely imaginary unit. The preceding construction gives chord accuracy $\delta$ with $O(\log(1/\delta))$ letters.
+
+Two independent wall equations constrain a unit spinor to a circle. The table uses representatives under symmetry of the arrangement. A symmetry sends $1$ to a Hurwitz unit. Composing with left multiplication by its inverse gives a map fixing $1$ that permutes the signed imaginary axes. These operations preserve the pure-factor preparation group and the exponent of $5$ in the least common denominator.
+
+| Incident walls | Unit circle model | Count | Signed endpoints of extended words |
+| --- | --- | ---: | --- |
+| Mixed $B_2$ | $(w,x,0,0)$ | 18 | $i^j g^{2m}$ with $0\le j<4$ and $m\in\mathbb Z$ |
+| Mixed orthogonal | $(w,x,x,0)$ | 72 | $\pm1$ |
+| Long $A_2$ | $(w,x,x,x)$ | 16 | $\pm1$ and four half-units with a common imaginary sign |
+| Short $A_2$ | $(x+y,x,y,0)$ | 16 | Empty |
+
+Here $g=(3+4i)/5$. Moving a generic point on a circle to the closed fundamental chamber reduces its normal plane to the span of two simple normals. In the order $e_2-e_3$, $e_3-e_4$, $e_4$ and $(e_1-e_2-e_3-e_4)/2$, the pairs $(2,3),(1,3),(1,2),(3,4)$ give the four rows. Exact reflection enumeration places the remaining pairs $(1,4),(2,4)$ in the mixed orthogonal orbit.
+
+The least common denominator has the form $D=2^r5^s$. In the mixed orthogonal and long $A_2$ cases the norm equation is $A^2+dB^2=D^2$ for $d=2,3$. Both $-2$ and $-3$ are nonsquares modulo $5$, so a primitive representation has $s=0$. For $d=2$, reduction modulo $4$ forces $r=0$. For $d=3$ and $r\ge2$, primitivity forces both numerators odd, giving $4\bmod8$ on the left. When $r=1$ both numerators are $\pm1$. The short $A_2$ form $2(A^2+AB+B^2)=D^2$ also excludes $5$ by reduction modulo $5$. Its left side is even, so the denominator is even. Division by $2$ and reduction modulo $2$ force both numerators even, contrary to primitivity.
+
+On the coordinate circle, reduction modulo $4$ excludes $2$ and Gaussian factorization at $5=(2+i)(2-i)$ gives $i^j g^m$ with denominator exponent $|m|$. In each factor word move the Hurwitz factors to the right and cancel adjacent inverse connectors. The remaining numerators $3+4\eta$, with $\eta$ a signed coordinate axis, give rank-one matrices modulo $5$ under $i=\operatorname{diag}(2,-2)$ and $j=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. The product of two vanishes precisely for opposite axes. A reduced product stays nonzero, including after the final invertible Hurwitz factor. Each remaining connector therefore contributes one to the denominator exponent. The two factors of each bilateral word have equal parity of connector count, so its output from $1$ has even denominator exponent. Every listed even power is attainable using the pure connector $g^2$.
+
+The $B_2$ endpoints are dense because $g$ has infinite order. Through word length $L$, the denominator exponent is at most $2L$, so at most $O(L)$ points lie on the exact circle. Chord balls of radius $\delta$ about those points cover arclength $O(L\delta)$. Thus uniform preparation on the exact circle requires $\Omega(1/\delta)$ letters.
+
+`CERT` Run the normal-plane and arithmetic checks from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/native-wall-intersection-certificate.py
+~~~
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
