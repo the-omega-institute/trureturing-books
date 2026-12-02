@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "23358dcfdaaf2c194b0f816c26833ccb9ee542e5",
-  "pinned_at": "2026-12-02T05:12:23Z",
+  "commit": "a6b8961118b25e11f0d597c1571a0c0b3a48fcc3",
+  "pinned_at": "2026-12-02T06:11:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14511,6 +14511,32 @@
       "statement_id": "sha256:8cf91b89930d91f8568f679ac7e8e0b89625cbcd7d2c617588522b445419ea4f",
       "line": 315,
       "signature": "theorem result : ¬ claim"
+    },
+    "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.defect_bound": {
+      "module": "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect",
+      "name": "D5.S3.LinearAlgebra.Matrix.PhaseDualDefect.defect_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b2965c0da914c374178f5c1da27353be6230e918f8750aec10ad6490bfe17f55",
+      "line": 272,
+      "signature": "theorem defect_bound {n : ℕ} [NeZero n] (B : Mat n) (hB : B.PosDef) (d : ℝ) (diag : ∀ i, B i i = (d:ℂ)) : ∃ z : Vec n, phase z ∧ (∀ u, phase u → energy B⁻¹ u ≤ energy B⁻¹ z) ∧ ∀ r : ℝ, Feasible B r ↔ 0 ≤ r ∧ r ≤ d - 1 / energy B⁻¹ z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect.phase_duality": {
+      "module": "D5/S3/LinearAlgebra/Matrix/PhaseDualDefect",
+      "name": "D5.S3.LinearAlgebra.Matrix.PhaseDualDefect.phase_duality",
+      "kind": "theorem",
+      "statement_id": "sha256:b2965c0da914c374178f5c1da27353be6230e918f8750aec10ad6490bfe17f55",
+      "line": 80,
+      "signature": "theorem phase_duality {n : ℕ} [NeZero n] (B : Mat n) (hB : B.PosDef) : ∃ z : Vec n, phase z ∧ (B⁻¹ *ᵥ z) ≠ 0 ∧ (∀ u, phase u → energy B⁻¹ u ≤ energy B⁻¹ z) ∧ (∀ y : Vec n, mass y ^ 2 ≤ energy B⁻¹ z * energy B y) ∧ mass (B⁻¹ *ᵥ z) ^ 2 = energy B⁻¹ z * energy B (B⁻¹ *ᵥ z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Midline/Cayley/CanonicalZetaCayleyJUnitary.zeroCayleyOperator_j_unitary": {
       "module": "D5/S3/Midline/Cayley/CanonicalZetaCayleyJUnitary",
