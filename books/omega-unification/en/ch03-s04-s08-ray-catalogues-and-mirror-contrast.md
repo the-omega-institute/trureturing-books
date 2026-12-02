@@ -991,6 +991,18 @@ b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
 $$
 Since $b_0'+24b_0=b_1/2>0$ and $b_0(0)=0$, the integrating factor gives $b_0(t)>0$ for every $t>0$. Its initial slope is one and its long-time limit is the uniform endpoint value $1/48$. In these fixed endpoint coordinates, arbitrarily long gate words, reweighting and selection by gate history therefore cannot give weak convergence to the heat-kernel law at any fixed positive time. The bounded continuous observable $A$ separates the distributions.
 
+<a id="mirror-hexagram-first-equator-26"></a>
+
+**With both poles fixed, can a first equator crossing identify the [64-gate paths](#mirror-hexagram-coherent-path-sum)?** `MODEL` Travel from $+1$ to $-1$ on the unit $S^3$. Join successive gate labels by their shorter great-circle arc, keeping a repeated label stationary. For comparison take a probability law on continuous paths between the same poles that is invariant under all spatial rotations fixing them. In both experiments record the unit direction $n=(n_1,n_2,n_3)$ at the first hit of $q_0=0$.
+
+`ARGUED` From any Hurwitz point $q$ a gate can reach every Hurwitz point except $-q$. Conjugation by $q$ preserves the trigram set, and the [one-step counts from the identity](#mirror-hexagram-uniform-two-step-source) vanish only at $-1$. Thus each moving step has a unique short arc. A first hit at a gate endpoint lies on one of the six directed coordinate axes. A step crossing from one half-coordinate point to another has opposite first coordinates, so its equator direction is the normalized sum of the two spatial sign triples. A crossing edge incident to a pole gives a body diagonal. The possible first hits comprise six axis directions, twelve face diagonals and eight body diagonals. Conversely, choose spatial sign triples agreeing on the desired nonzero coordinates and opposing on the remaining ones. A path through the corresponding northern and southern half-coordinate points to the south pole realizes the specified first hit.
+
+Every continuous bridge meets the equator. Rotating a path rotates its first hit, so the comparison gives uniform direction on $S^2$. Read
+$$
+C(n)=n_1^2n_2^2(n_1^2-n_2^2)^2.
+$$
+It vanishes at each of the twenty-six gate directions. On the uniform equator the two moments with exponents six and two are each $15/945$, while the moment with exponents four and four is $9/945$. Hence $\mathbb E C=4/315$. The distinction is measured between identical endpoints at first passage. It uses the short-arc interpolation and rotational invariance of the continuous comparison.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
