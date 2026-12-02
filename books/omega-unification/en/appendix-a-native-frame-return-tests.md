@@ -486,6 +486,36 @@ For the exit time conditional on exiting first, discount one step by $z=e^{-t\mu
 python3 books/omega-unification/replay/native-long-wall-escape-certificate.py
 ~~~
 
+### Exit laws at the two ends of the dominant-axis range {#ou-native-rational-wall-endpoint-escape}
+
+`MODEL` Keep the signed long-wall walk and stop at the first nonaxial move. The axial walk may pass through a collapsed registration. Write $u_*=B/25$ for the highest off-axis overlap. The negative-log overlap and minor arc length of the exit edge give two readings.
+
+`ARGUED` First fix $0<s<1/2$ and take $a_j$ approaching $25/32$. Let $q_j$ be convergent denominators of $\theta/(\pi/2)$ and choose the half-width $w_j$ of each positive off-axis window with $q_jw_j\to c\in(0,\pi/8)$. Thus $\sin^2 w_j=1/K_j$ and $r_j\asymp q_j^{-2}$. Index a reference site by zero and take its displacement $\phi_j$ from the center with $\sin\phi_j/\sin w_j\to u\in(-1,1)$. Put $p_j^*=r_j^s/(1+r_j^s)$ for the peak hazard. The hazard $p_j$ at index zero satisfies $p_j/p_j^*\to(1-u^2)^s$. If the walk starts at index $k_j$ with $p_j^*k_j\to x$, its first nonaxial move satisfies
+$$
+\lim_j\mathbb E e^{-t(p_j^*)^2T_j}
+=\frac{e^{-|x|\sqrt{2t}}}{1+\sqrt{2t}/(1-u^2)^s},\qquad t\ge0 .
+$$
+
+For $0<|n|<q_j$, the preceding convergent gives phase separation modulo $\pi/2$ greater than $\pi/(4q_j)$, eventually exceeding $2w_j$. Hence only index zero has positive departure probability among $|n|<q_j$. The probability that the latent symmetric walk leaves this interval within $M(p_j^*)^{-2}$ moves is $O(M(p_j^*)^{-2}/(q_j-|k_j|)^2)=o(1)$. At a single killing site with probability $p$, the origin return series is $F(z)=1-\sqrt{1-z^2}$. The first exit series from $k$ is
+$$
+\left[\frac{F(z)}{z}\right]^{|k|}\frac{zp}{1-(1-p)F(z)} .
+$$
+The first factor counts the first visit and the second sums independent trials on successive returns. Evaluating at $z=e^{-t(p_j^*)^2}$ gives the limit. For $t>0$ the transform beyond the coupling horizon is bounded by $e^{-tM+o(1)}$. The limiting transform is continuous at zero.
+
+The exit is at the reference site with probability tending to one. Its raw overlap $U_j$ has ratio $U_j/u_j^*\to1-u^2$ in probability. The negative-log excess therefore tends to $-\log(1-u^2)$, and the arc-length excess divided by $u_j^*$ tends to $u^2$. The two outgoing signs are equiprobable. On the central half of each window the hazard is comparable to $r_j^s$, while the whole window has length $O(q_j^{-1})$ and hazard at most $r_j^s$. This gives circle average $\mu_j\asymp q_j^{-2s-1}$. The aligned starts have $\mu_jT_j\to0$ in probability. For a uniform initial phase, time $N=\lfloor t/\mu_j\rfloor$ permits an index range of size $o(q_j)$ with probability tending to one. The union of shifted windows across this range has circle measure $o(1)$, so the same time scale gives $\mu_j T_j\to\infty$ in probability.
+
+Now let $s\to\infty$ with $s(a_s-1/2)\to\lambda\in[0,\infty)$. Take a reference phase with $\sqrt{s}\phi_s\to u$ and start at fixed axial index $k$. Since $K_s\to16/9$ and $r_s^s\to e^{-64\lambda/9}$, the reference hazard tends to $p=\xi/(1+\xi)$, with $\xi=e^{-(64\lambda+16u^2)/9}$. At every other fixed index the hazard tends to zero by irrationality of $\theta/(\pi/2)$. On every finite time interval the first-exit law converges to the single-site law above with this $p$. Recurrence makes that law have total mass one. The arc- and log-clock excesses multiplied by $s$ tend respectively to $(9/\sqrt{544})(16u^2/9)$ and $16u^2/9$. This regime includes the calibrated sequence $s=\kappa\gamma$ at positive ordinates supplied by [@thm-ou-ch03-imported-rh].
+
+In this second limit the circle-average hazard is of order $s^{-1/2}$. After the change of coordinate $v=\sqrt{s}\phi$ at each maximum, its scaled limit is $2/\pi$ times the integral of $e^{-(64\lambda+16v^2)/9}/(1+e^{-(64\lambda+16v^2)/9})$ over $\mathbb R$. The integrand is bounded by an integrable Gaussian. With a uniform initial phase, the chance of entering distance $W$ of any peak within $N$ steps is $O(W\sqrt{N+1})$, by the expected axial range. The probability of an exit outside these windows is bounded by $O(N s^{-1/2}e^{-c' sW^2})$ from the Gaussian hazard bound. Taking $W$ a sufficiently large multiple of $\sqrt{\log s/s}$ yields $\Pr(T_s\le N_s)\to0$ whenever $N_s=o(s/\log s)$. In particular the time divided by the reciprocal of the circle-average hazard diverges.
+
+Both families of starting points admit rational approximants in the signed connector orbit. The three irrational coordinate rotations generate a dense subgroup of the spatial rotations. For the first limit, approximate the target axial square to $o(q_j^{-2})$ and the phase to $o(q_j^{-1})$ before translating by $k_j$. In the second, use $o(s^{-1})$ and $o(s^{-1/2})$ respectively, retaining $a_s>1/2$. Each approximant takes a finite preparation word.
+
+`CERT` The exact replay compares the first-exit series with the direct axial probability recursion and checks separation of the positive windows using rational rotations.
+
+~~~sh
+python3 books/omega-unification/replay/native-long-wall-endpoint-escape-certificate.py
+~~~
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
