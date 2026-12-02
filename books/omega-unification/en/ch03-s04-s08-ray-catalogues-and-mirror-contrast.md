@@ -948,6 +948,16 @@ All $h$ are equally probable. The optimal sign guess therefore succeeds with pro
 
 Suppose $k$ disjoint two-step blocks each lose their midpoint and every other boundary is recorded. Given the quotient increments $h_j$, the block signs are conditionally independent. Relative to the product of the selected positive representatives, the conditional mean of the final sign is $\prod_{j=1}^{k}\frac{2c_{h_j}-12}{12}$. The table gives a mean absolute conditional bias of $1/3$ for one block, and quotient increments on disjoint blocks are independent. The optimal endpoint sign guess thus succeeds with probability exactly $(1+3^{-k})/2$. The sampling rule is known. The loss quantified here comes solely from the deleted midpoint records.
 
+<a id="mirror-minimal-arc-time-profile"></a>
+
+**How far apart can two clocks read if they start together, pass the midpoint of the same spatial arc together, and reunite at its endpoint?** `MODEL` Set $c=1$ in a static product spacetime and choose an oriented arc of length one on a compact round sphere. Both clocks have coordinate duration $T=5/3$. Clock A travels throughout at speed $3/5$. Clock B moves at speed $4/5$ and pauses for $5/24$ at each of the quarter and three-quarter marks along the arc. Both cross its midpoint at $t=5/6$ and first reach the endpoint at $t=5/3$, where they compare readings.
+
+`ARGUED` Integrating $d\tau=dt\sqrt{1-v^2}$ gives $(5/3)(4/5)=4/3$ for A and $5/12+(5/4)(3/5)=7/6$ for B. The difference is $1/6$ although the spatial trace, its maximum transverse radius and the three common events were fixed. More generally fix a duration $T$ and a length $L<T$ traversed without backtracking. Strict concavity of $v\mapsto\sqrt{1-v^2}$ gives
+$$
+\int_0^T\sqrt{1-v(t)^2}\,dt\ \le\ \sqrt{T^2-L^2}.
+$$
+Equality requires almost everywhere constant speed. Using a transverse radius $R(\nu)$ in a unit-circle identity for the clock rate requires a physical law relating that radius to speed relative to the chosen observer. Coupling phase to proper time further requires a coupling constant and an interference readout.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
