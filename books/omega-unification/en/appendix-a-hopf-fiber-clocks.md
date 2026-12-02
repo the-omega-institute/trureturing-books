@@ -169,6 +169,8 @@ Squaring and using $K=h+m$ gives $4\beta-2K+\gamma m>0$, equivalent to $\sqrt2\c
 
 For $t>t_*$, the planar distance cannot decrease with $t$ because the balls are nested, so it is at least $2\sin t_*>1$. The balance pair uses the first rotor on the geodesic and the second with $a=a_+$, $b=B$, and $v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$. Its axial differences are at most one. Thus the full aligned-frame distance equals $L/\sqrt2$ for every gap. Above $t_*$ this frame falls strictly below the geodesic bound. Continuity in the design on the compact space of probe pairs and orthogonal frames makes the optimum strictly smaller as well.
 
+At $\alpha=t=\pi/4$ the first ball is the identity, $\beta=1/2$, $h=0$, and $m=1$. The balance root satisfies $2a_+=1/2-a_+^2$. Substituting it gives the exact aligned-frame box distance $(2+\sqrt2)(\sqrt3-1)/2$. As $t$ decreases from $\pi/4$, the second ball still contains the minimizing witness from this gap and the first ball still contains the identity. This gives the same upper bound for that frame. [An alternative singleton calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298479126)
+
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
 For the derivation and calibration bounds, see [Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
@@ -764,6 +766,21 @@ Across the $64$ gates, continuation requires $H_v(X)=u_a$. Given one solution $X
 A meeting specifies the images of two nonparallel signed axes. Those axes and their cross product determine a proper rotation uniquely from their images, so distinct circles meet in at most one projective point. For each dot product $+1/3$ or $-1/3$ there are $8\cdot3=24$ ordered pairs of signed diagonals. The $3!\,2^2=24$ proper signed coordinate permutations of the cube act freely on each set, since a rotation fixing a pair is the identity. The action is therefore transitive. Every compatible pair of axis correspondences is realized by exactly one cube rotation.
 
 Conversely, each cube rotation selects one target for each of the four source axes, so four circles pass through it. Conjugation sends $X$ and $-X$ to the same rotation, and these are its two lifts. The $24$ projective nodes thus lift to $48$ signed seeds on $S^3$. Transitivity on the eight signed diagonals gives $24/8=3$ projective nodes (six signed points) per circle. Each node contributes three other circles, all distinct across the three nodes. Each circle meets nine others, giving $32\cdot9/2=144$ intersecting pairs. A seed off the circles, on just one circle, or at a node admits $0,2,8$ same-oriented gate labels, respectively.
+
+**Continuation with a finite turn tolerance.** Allow a turn at most $\theta$ and put $r=\theta/2$. A seed then qualifies for a gate when its projective distance to the corresponding continuation circle is at most $r$. One tube has Haar probability $\sin^2r$. If $0\le\theta<\arcsin(1/3)$, tubes for incompatible pairs remain disjoint. All overlaps lie in disjoint neighborhoods of the $24$ cube rotations. In each neighborhood count the nearest of its four incident directions once and subtract the remaining multiplicity. The nearest body-diagonal line is selected by the signs of the three imaginary coordinates at the node. In round Hopf coordinates the volume element is $\rho\,d\rho\,dt\,da$. Integrating one tube outside its two nearest octants, then summing the four directions, gives the exact probability
+$$
+P(\theta)=32\sin^2r-\frac{24}{\pi^2}E(r),\qquad
+E(r)=24\int_0^{\sin r}\rho\,d\rho
+ \int_{-\pi/3}^{\pi/3}
+ \arcsin\!\left(\frac{\sqrt2\,\rho\cos a}{\sqrt{1-\rho^2}}\right) da.
+$$
+In particular, $P(\theta)=32\sin^2(\theta/2)-(24\sqrt6/\pi^2)\theta^3+O(\theta^5)$. The cubic correction measures how often the same seed qualifies near a node for more than one continuation circle. [Tube geometry and volume calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
+**Preparing the seed from actual zeros.** Assume classical RH. Draw three independent positive zero ordinates $\gamma\le T$ uniformly with multiplicity and set $U=\{\gamma\log6/(2\pi)\}$ for each. The uniform Landau formula at the non-prime powers $6^j$ and the Erdős–Turán inequality give interval discrepancy $D_T=O(1/\log T)$. Use the three draws as the squared plane radius and two phases of the Hopf chart. Premultiply by a fixed unit quaternion $A$ with $Ai\bar A=(i+j+k)/\sqrt3$. Both pole fibers are then separated from every continuation circle. For each of the three coordinates, the angle inequalities with the other two fixed give only a bounded number of interval pieces. The set of the other two coordinates with a nonempty section lies within $O(r)$ of finitely many projected curves. Replacing the three marginal laws in turn therefore gives
+$$
+|P_T(\theta)-P(\theta)|=O\bigl(D_T(r+D_T)\bigr).
+$$
+For $\theta\to0$ with $\theta^2\log T\to\infty$, the actual-zero preparation retains the Haar cubic correction. The estimate uses independent draws and this specific seed map. [Proof of the zero-sampling transfer](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
 
 `ARGUED` Fix a known seed $X$ and write $R=\operatorname{Ad}_X$. Allow a turn of at most $\delta$ between the oriented round arcs at $P$. A gate label $(a,b)$ then passes exactly when $\angle(Rv,u_a)\le\delta$, with $v=-u_b$. Suppose $0\le\delta<\delta_0=\arcsin(1/3)$ and put $\gamma=\arccos(1/3)=\pi/2-\delta_0$. Distinct signed targets are separated by at least $\gamma$. Since $2\delta<2\delta_0=\pi-2\gamma<\gamma$, each signed source can pass for at most one target. Reversing source and target together preserves the turn, so passing labels come in pairs.
 
