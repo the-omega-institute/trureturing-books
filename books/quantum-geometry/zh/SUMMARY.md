@@ -305,6 +305,8 @@
         - [E.8.1.18.3 为何至少需要九页才能达到四次阶](appendix-e-s08-s01-s18-s03-quartic-obstruction.md)
         - [E.8.1.18.4 单页在固定端点的带符号拟合高度](appendix-e-s08-s01-s18-s04-signed-pin.md)
         - [E.8.1.18.5 三张临界末组页的衰减阶](appendix-e-s08-s01-s18-s05-three-critical-terminal.md)
+        - [E.8.1.18.6 八页能以多快的速度逼近固定边半径](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md)
+      - [E.8.1.19 实 $\ell_1$ 的精确 Jung 常数与弦图三次间隙](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md)
     - [E.8.2 玻恩权重、动力学与系综](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 轨道、观察者与复结构](appendix-e-s08-s03-orbits-and-structure.md)
 - [附录 F 排除球、面极性与自旋因子定向分类](appendix-f.md)

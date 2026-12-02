@@ -2,6 +2,8 @@
 # Site configuration (owned by the downstream repository; template updates never overwrite it).
 
 [site]
+# 共用影片字体，并压缩网页公式和搜索索引，使整站可部署至 GitHub Pages。
+post_build = ["node", "publishing/compact-pages.mjs"]
 # PDF 随 GitHub Release 发布，站点使用已发布的附件链接。
 pdf_release_only = true
 # EPUB 随 GitHub Release 发布，站点按书籍版本和语言链接附件。
