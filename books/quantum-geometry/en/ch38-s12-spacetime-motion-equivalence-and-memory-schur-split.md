@@ -57,7 +57,7 @@ There exists a rational input with equal, strictly positive retained energies if
 :::
 
 ::: proof
-Projection onto $u$ gives $(u\cdot x)u/A$. The next projection onto $v$ gives $k(u\cdot x)v/(AB)$. Squaring its length, dividing by $x\cdot x$, and subtracting the reversed order gives the formula. A positive tie forces $(u\cdot x)^2/(v\cdot x)^2=A/B$. Conversely, if $q^2=A/B$ for rational $q$, choose its sign so that $qk>0$. The rational vector $x=u+qv$ satisfies $u\cdot x=q(v\cdot x)=A+qk>0$, giving a positive tie.
+Projection onto $u$ gives $(u\cdot x)u/A$. The next projection onto $v$ gives $k(u\cdot x)v/(AB)$. Squaring its length, dividing by $x\cdot x$, and subtracting the reversed order gives the formula. A positive tie forces $(u\cdot x)^2/(v\cdot x)^2=A/B$. Conversely, if $q^2=A/B$ for rational $q$, choose its sign so that $qk>0$. The rational vector $x=u+qv$ satisfies $u\cdot x=q(v\cdot x)=A+qk>0$, giving a positive tie. The full proof is checked by the Lean kernel.
 :::
 
 Take the anchor window $u=(1,0)$ and the half-step window $v=(1,1)$. Here $A/B=1/2$. The two lines of equal energy in the real plane have slopes $-1\pm\sqrt2$, so every rational input ray distinguishes the orders. Represent the ray by coprime integers $(a,b)$ and call $a^2+b^2$ its height. The bound below gives a worst-case precision guarantee for rays of bounded height.
@@ -67,7 +67,7 @@ For a nonzero integral input $(a,b)$ write $H=a^2+b^2$. The absolute energy diff
 :::
 
 ::: proof
-Here the signed difference is $(a^2-2ab-b^2)/(4H)$. Its numerator is a nonzero integer because a rational ray cannot lie on either equal-energy line. The recurrence negates this numerator and preserves the greatest common divisor since $\gcd(2a+b,a)=\gcd(b,a)$. Starting from $(1,0)$, the first coordinate at least doubles at each step, so the heights grow without bound while the numerator alternates between $1$ and $-1$.
+Here the signed difference is $(a^2-2ab-b^2)/(4H)$. Its numerator is a nonzero integer because a rational ray cannot lie on either equal-energy line. The recurrence negates this numerator and preserves the greatest common divisor since $\gcd(2a+b,a)=\gcd(b,a)$. Starting from $(1,0)$, the first coordinate at least doubles at each step, so the heights grow without bound while the numerator alternates between $1$ and $-1$. The full proof is checked by the Lean kernel.
 :::
 
 The first three heights $1,5,29$ give differences $1/4,-1/20,1/116$. At these heights and every subsequent height in the sequence, allowing rays of lower height cannot reduce the minimum absolute difference.
