@@ -62,3 +62,62 @@ The switch slopes in $\varepsilon$ for the union and the enlarged ball are $(\co
 For $z=1/2+x+\mathrm{i}T$ with $T>0$ and $|x|\le1/2$, use $R=|(z-1)/z|$. Use the signed center displacement $\delta\phi=-\pi x/(T^2+x^2+1/4)$ in the chosen axis orientation. At known height, the angular error gain near the critical line is $(T^2+1/4)/\pi$ for the inverse. For an unknown height, a nonzero offset can admit a continuum of $(T,x)$ pairs. [Critical-line calibration and its inverse](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 For $0<\theta=|\delta\phi|\le\pi/2$, the half-turn report and one displaced report have clean box distance $\sin\theta$ in the native axes. The two symmetric displacements have distance $2\sin\theta$. Their closed common-radius error boxes first intersect at radii $\sin\theta/2$ and $\sin\theta$, respectively. For fixed nonzero $x$ both scales decay as $T^{-2}$. For the zero inputs the same arithmetic theorem gives $x=0$, yielding the reference half-turn exactly under this calibration.
+
+## Mixed axial calibration and the switch of the closest pair {#ou-native-mixed-axial-calibration}
+
+`ARGUED` Keep the native probes $j,k$ and the two rotation-angle balls of radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$ about $I$ and the half-turn about $i$. Add a shared axial offset $s\in[-e,e]$ and independent offsets of magnitude at most $2v,2u$ to the respective centers. For a fixed $s$ the common rotation carries the comparison into a frame whose azimuth is shifted by $-s$. [One-center and shared calibration](https://github.com/the-omega-institute/trureturing-books/pull/4975)
+
+### Exact mixed-error distance near the nominal switch {#ou-native-mixed-axial-distance}
+
+Write $c=\cos\phi$, $s_\phi=\sin\phi$, $U=c+s_\phi$, $C=c-s_\phi$, $h=\sin(r_1+2v)$, $K=\cos(r_1+2v)$, and $B=\cos(r_2/2)$. Set $S=1-b^2-a^2$, $m(b)=K+2b^2-1$, $p=m(b)+S$, and $q=2ba-h$. Near the central nominal balanced pair, the real and axial coordinates $a,b$ are the unique simultaneous solution near their nominal values of
+
+$$
+qU=(1+C)S+m(b)C,\qquad b\cos u+a\sin u=B.
+$$
+
+Let $F(t,u,v,e)=p s_\phi+q c$ at $\phi=\pi/4-e$, with the dependence on $\alpha$ understood. For small budgets and near the nominal tie, the exact optimal distance is the smaller of $F(t,u,v,e)$ and
+
+$$
+G=2\sin(t-u-v)\cos\bigl(|\alpha+v-u-\pi/4|+e\bigr).
+$$
+
+The diagonal frame attains the optimum. At each fixed nominal strict balanced gap the distance is locally $F(t,u,v,e)$. At strict geodesic gaps it is locally $G$ for $t>u+v$, including arbitrarily small positive gaps. For $t\le u+v$ the independent unions already meet on the axis for every common offset.
+
+Enlarge the first cap to radius $r_1+2v$ for the lower bound. Its relevant axial endpoints remain attainable with independent shifts when constructing upper-bound witnesses. Near the positive nominal balance, the true second cap condition is $b\cos u+a\sin u\ge B$. At fixed signed $q$ and $b$, replacing the first lift by its axial endpoint increases $a$ and preserves this cap condition. The replacement decreases both positive planar components and the smallest available transverse-square radius. The optimized phase objective is nondecreasing in all three, so it cannot increase under the replacement.
+
+At fixed $b$, the planar objective decreases with $a$ to its balance root and then increases. The balanced value increases with $b$, and the root first becomes feasible at the simultaneous solution above. Below that feasible axial component, the least feasible real coordinate is $(B-b\cos u)/\sin u$. Along this cap boundary the derivative of the planar maximum is $2(b s_\phi+a c)-2(bc-a s_\phi)\cot u<0$ for sufficiently small positive $u$. The boundary segment from a local feasible point to the simultaneous root remains local by monotonicity of the boundary coordinate. The axial readout terms stay slack. Reflection exchanges azimuths $\phi$ and $\pi/2-\phi$, so the increasing balanced value in the positive branch takes its robust minimum at an extreme drift.
+
+At the extreme drift, varying the second lift's real coordinate and transverse-square phase equalizes the three active report entries. The cap equation keeps this witness feasible and has a persistent Jacobian for equalization. Conjugation by the axial quarter-turn and by a transverse half-turn carries these witnesses to the signed derivative orbit, reversing the drift at the other extreme. The orbit gives uniform strict linear decrease away from the nominal diagonal frame, and compactness confines the maximizing frames to its signed-permutation neighborhoods.
+
+For the axial witnesses, the two enlarged caps have effective parameters $\alpha+v-u,t-u-v$. Both nearest signed axial pairs are feasible in the true unions. The antisymmetric projection gives the diagonal lower bound in their neighborhoods, and the projective triangle argument gives their upper bound in every frame. As the nominal gap tends to zero, the two native reports reconstruct the rotation, so coalescing reports force a common contact of the two nominal balls. Their radii sum to the half-turn distance, and equality in that triangle inequality leaves precisely the two axial contacts. The same local projection then covers arbitrarily small positive effective gaps. [Nominal contact geometry and frame comparison](https://github.com/the-omega-institute/trureturing-books/pull/4940)
+
+### Cancelling the first-order motion of the switch {#ou-native-mixed-axial-cancellation}
+
+At $\alpha=\pi/4$ let $t_*$ be the nominal switch gap in $(\pi/6,\pi/4)$ and denote the independent angular slopes by $\lambda_1=(1+t_c'(\pi/4))/2$ and $\lambda_2\in(1.18637,1.18638)$. The mixed switch expands as
+
+$$
+t_{\rm mix}=t_*+2\lambda_1v+2\lambda_2u-\cos(\pi/8)e+O((u+v+e)^2).
+$$
+
+The balanced branch is smooth as a continuation in the budgets. The geodesic cosine contributes no term of degree one at zero, and the gap derivative of the nominal balanced-minus-geodesic difference is strictly negative. The coefficients therefore follow from the single-budget switches. [Independent and common switch slopes](https://github.com/the-omega-institute/trureturing-books/pull/4975)
+
+Write $D=F-2\sin(t-u-v)\cos e\cos(v-u)$, and let $T_{\rm sm}$ be the nearby smooth root of $D=0$. The exact geodesic angle yields an additional term $2\sin(t-u-v)\sin e\,|\sin(v-u)|$ in the balanced-minus-geodesic difference. Dividing this term by the absolute gap derivative gives
+
+$$
+t_{\rm mix}=T_{\rm sm}+\frac{2\sin t_*}{-D_t(t_*,0)}e|v-u|+O((u+v+e)^3).
+$$
+
+The remainder is uniform through $u=v$. The different quadratics on the two sides preclude one quadratic Taylor polynomial for $t_{\rm mix}$, even in the nonnegative budgets.
+
+On the first-order cancellation plane put $e_{\rm lin}=(2\lambda_1 v+2\lambda_2 u)/\cos(\pi/8)$. For $u\ge v$, the remaining homogeneous quadratic is $Q(u,v)=A u^2+C_2 uv+Jv^2$, with
+
+$$
+A\in(9.68052,9.68053),\qquad C_2\in(-10.75212,-10.75211),\qquad
+J\in(-3.55420,-3.55419).
+$$
+
+For $v\ge u$, the coefficients in the same order lie in $(-1.15645,-1.15644)$, $(-2.31290,-2.31289)$, and $(-1.15645,-1.15644)$. The unique positive zero direction is at $v/u\in(0.72607,0.72608)$. Below the zero direction the second-order switch motion is positive. Above it the motion is negative.
+
+One can reproduce the enclosures by scaling the budgets by $\tau$ at fixed $t=t_*$. Write $a=a_0+\tau a_1+\tau^2a_2+O(\tau^3)$ and obtain $b=B-\tau a_0u+\tau^2(Bu^2/2-a_1u)+O(\tau^3)$. In the balance equation the coefficients multiplying $a_1$ in degree one and $a_2$ in degree two are both $2\sqrt2B+2a_0$. Substitute into $F$. If $F_2$ is its degree-two coefficient, the smooth quadratic is $[F_2+\sin t_*((u+v)^2+e^2+(v-u)^2)]/(-D_t(t_*,0))$. Evaluating at $(u,v)=(1,0),(0,1),(1,1)$ recovers the smooth quadratic coefficients. Adding the absolute-value term gives the two displayed enclosures.
+
+For small nonzero independent budgets, there is a unique small positive shared drift that keeps the switch exactly at $t_*$. At $e=0$, the balanced-minus-geodesic difference at $t_*$ is positive to first order and decreases strictly with $e$ near zero. The small root satisfies $e=e_{\rm lin}+Q(u,v)/\cos(\pi/8)+O((u+v)^3)$. Thus the signed quadratic shift also gives the direction of the correction to the shared drift prescribed by the linear rule.

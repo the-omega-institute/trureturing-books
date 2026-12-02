@@ -521,7 +521,7 @@ $$
 \begin{pmatrix}w+5x&y+5z\\-y+5z&w-5x\end{pmatrix},
 $$
 
-where $i\mapsto\operatorname{diag}(5,-5)$, $j\mapsto\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$ and $k=ij$. These two basis matrices square to $-I$ and anticommute, so $\rho$ preserves multiplication. The four basis images are independent and $\det\rho(q)=N(q)$ modulo $13$. In particular, $u$, every $C_s$, every $P_k$ and $25$ are invertible in this quotient. The two right factors split as
+where $i\mapsto\operatorname{diag}(5,-5)$, $j\mapsto\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and $k=ij$. These two basis matrices square to $-I$ and anticommute, so $\rho$ preserves multiplication. The four basis images are independent and $\det\rho(q)=N(q)$ modulo $13$. In particular, $u$, every $C_s$, every $P_k$ and $25$ are invertible in this quotient. The two right factors split as
 
 $$
 \rho(X_A)=(0,1)^{\mathsf T}(0,6),\qquad
