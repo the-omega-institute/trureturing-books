@@ -906,6 +906,19 @@ N_{\min}\sim\frac{\log(1/\sqrt\delta)}{\theta_0}.
 $$
 For instance, suppose both legs have small spatial angle $t$ and their axes stay at least a fixed $\beta_{\min}\in(0,\pi/2]$ away from both parallel and antiparallel alignment. A universal instrument for testing reversed order may use the half-angle floor $\theta_0=2\arcsin(\sin^2(t/2)\sin\beta_{\min})$. Covering the entire band from this floor to $\pi/2$ takes asymptotically $\log(1/\delta)/(t^2\sin\beta_{\min})$ calls on each side.
 
+<a id="mirror-three-rational-clock-fringes"></a>
+
+**Can a full fringe scan tell the observer how much weight each equal-budget path carries?** `MODEL` Choose three arcs $\nu=(1/2,1/3,0)$ with the same master beat. Their [rational equatorial clock readings](#mirror-s-arc-rational-equatorial-budget) are $q=(3/5,4/5,1)$. Prepare a pure state with probabilities $p_j$ on three orthogonal path labels, apply phases $\theta q_j$ and project back onto the prepared state. The return probability is $|A_p(\theta)|^2$, with $A_p(\theta)=\sum_jp_j e^{i\theta q_j}$. This specifies both the phase coupling and the output measurement.
+
+`ARGUED` Compare the preparations $p=(1,5,6)/12$ and $w=(3,7,2)/12$. Set $z=e^{i\theta/5}$. Removing the common factor $e^{3i\theta/5}$ from the amplitudes leaves
+
+$$
+F(z)=\frac{(1+2z)(1+3z)}{12},\qquad
+G(z)=\frac{(1+2z)(3+z)}{12}.
+$$
+
+On the unit circle $|1+3z|=|3+z|$, so the return probabilities coincide at **every** $\theta$. Yet the middle clock has respective weights $5/12$ and $7/12$. Reading the middle path directly at the equator on separately prepared trials resolves the ambiguity. An alternative endpoint test requires a calibrated coherent phase reference. Apply the identity on one arm of a control qubit and the phase evolution on the other. Its bright-port probability is $(1+\operatorname{Re}A)/2$. At $\theta=5\pi$ the original return probability is $1/36$ in both cases, while the reference gives bright-port probabilities $5/12$ and $7/12$. The local clocks and the global beat are the same throughout. The additional measurement distinguishes the path populations hidden behind the coincident fringes.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
