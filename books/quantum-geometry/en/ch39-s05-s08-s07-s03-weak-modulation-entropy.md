@@ -322,35 +322,41 @@ Continuity at zero gives $C_*>0$, and the tail bound gives finiteness and a trun
 
 ### A numerical enclosure for the coefficient
 
-Put
+In nats, $1.45\times10^{-5}<C_*<1.417$. The enclosure applies to the physical window limits and both long-length lower envelopes above, including the parity-adjusted versions.
+
+In the exact mass recurrence, the extra terms after the common $BCB$ repeat all three common pair terms in the $A$ row, scaled by $\rho^4v_k$, and the last two in the $B$ row, scaled by $\rho^2v_k$, where $v_k=\rho^{4k+4}$. Thus $m_k/2\le u_k(X)\le m_k$. For $\rho^2\ge1/2$, the first $A$ and $BA$ terms give $m_{k+1}/m_k\ge2$, and the four terms of the $C$ row are bounded by $2,4,3,4$ in units of $u_k(C)$, giving $m_{k+1}/m_k\le14$. Two-sided junction masses are in $[m_k,2m_k]$ and one-sided masses in $[m_k/2,2m_k]$. The letter weights give $\Lambda^k/2\le |R^k(X)|\le2\Lambda^k$ and, by summing the lengths of $R^i(P_0)=R^{i+1}(C)$, $|D_k|<3\Lambda^k$.
+
+For the physical lower estimate at $x=\eta k\le1/5$, number the nine consecutive tiles $0,\ldots,8$ around the cut tile $4$. Use the interiors of the eight tile pairs
 $$
- a_1=\frac2\pi\frac{5/e-785/e^{27}}{4\cdot27^3},\qquad
- C_-=\frac{a_1^2\log 2}{200}.
+ \mathcal R=\bigl(\{1,2,3\}\times\{5,6,7\}\bigr)\setminus\{(3,5)\}.
 $$
-Then $7.66\cdot10^{-13}<C_-\le C_*<1.89314$. The bounds hold for the physical window minima and the two long-length lower envelopes above.
+Each pair crosses the cut and has at least one coordinate outside $J_k$. Each parent has at least seven children, so all eight rectangles lie in $J_{k+1}^2\setminus J_k^2$. Their entries are disjoint within each scale and across scales.
 
-**Mass bounds.** Write $s_0=\rho^2$ and $v_j=\rho^{4j+4}$. In the exact recurrence for $u_j$, the extra pairs beyond $BCB$ in the $A$ row repeat the three common contributions with factor $s_0^2v_j$. The extra pairs in the $B$ row repeat the last two common contributions with factor $s_0v_j$. Hence $m_j/2=u_j(C)\le u_j(X)\le m_j$. The $C$ row gives $2\le m_{j+1}/m_j\le14$ for $\rho^2\ge1/2$. The lower bound uses the first $A$ and $BA$ pair, and the upper bound follows by bounding its four contributions in units of $u_j(C)$ by $2,4,3,4$. In particular, a two-sided junction mass lies in $[m_j,2m_j]$ and a one-sided mass in $[m_j/2,2m_j]$. The letter weights in the tile geometry bound each length between $\Lambda^j/2$ and $2\Lambda^j$, and $|D_j|<3\Lambda^j$ by summing the lengths of $R^i(P_0)=R^{i+1}(C)$.
-
-**Lower bound.** At scale $k$, take the crossed tile and four neighbors on each side. On their segment choose positive $d_i$ with $d_i d_{i+1}$ equal to the bare hopping. If $d_*$ is the square root of the level-$k$ $C$ hopping, the signed seed deviations $\ell_i=(-1)^i\log(d_{\rm seed,i}/d_*)$ have alternating increments since the $C$ hopping is largest. Their magnitudes are bounded by the largest log ratio $\Delta$ of the three effective hoppings. Over nine steps their range is at most $5\Delta$. Adjust the initial $d$ to center this range at zero. For $D=d_*^{-2}$ this gives $|\log(d_{\rm seed,i}^{-2}/D)|\le5\Delta$. In the physical path take $4\le k\le\lfloor1/(25\eta)\rfloor$, with $\eta\le1/2048$. Then $\Delta=\eta(2k+2)$ and $5\Delta\le 2/5+10/2048<\log(3/2)$. Put $M_k'=Dm_k$ and assign half of each terminal seed's weight to its tile. The assigned weight on one parity is exactly $d_{\rm seed}^{-2}u_k(X)$.
-
-The same estimates hold in the frozen matrix for $0\le x\le1/25$ and $2\le k\le L-2$. Write $T=G^{-1/2}B G^{-1/2}$ with $G=\operatorname{diag}g_i$ and bare hoppings $B_X=e^{-3x}$ for $A,B$ and $e^{-x}$ for $C$. Their alternating exponents in the three images are $7,7,5$, so at scale $k$ the exponents are $4k+3,4k+3,4k+1$. Take $D=e^{(4k+1)x}$ and $M_k'=D\mu^k$. Assign each elementary incident weight $r_X$ to its own tile. The mass of one parity is $d_{\rm seed}^{-2}\mu^k r_X$: at each parent the first $A$ and the subsequent $YA$ pairs give exactly $P(v)r=\mu r$, since the squared amplitude multiplier is $1$ for $B$ and $v$ for $C$. Each interior shared seed carries the two incident weights and an outer seed carries one. The largest log ratio is $2x$, so the centered seed deviation is at most $10x$. The row comparison $P_C\le P_B\le P_A\le2P_C$ gives $1/2\le r_X\le1$, and $\mu\ge3+4v\ge6$.
-
-In either case the assigned mass per tile and parity is between $M_k'/3$ and $3M_k'/2$, and the nine-tile total is at most $27M_k'$. Omitting terminal seeds costs at most $3D/4$ per parity in the physical case and $3D/2$ in the frozen case, since the two ends have opposite parities. As $m_k\ge16$ and $\mu^k\ge36$ in the respective ranges, the interior mass per parity is at least $M_k'/4$.
-
-Put $u=tM_k'$ and take $1/27\le u\le1$. After diagonal congruence by $d$ the internal bonds are one. The assigned imaginary masses $\tau_i$ sum to at most $27u$. Elimination adds nonnegative imaginary masses at the outer seeds, with the recursion $b^2/(\tau+w)$ across a bond of magnitude $b$. Any unassigned endpoint weight adds to this mass. Measure the interiors of tiles $-2$ and $+2$. Each lead to a measured site has two complete buffer tile interiors in its paired portion. For $U(a)=\left(\begin{smallmatrix}0&1\\1&a\end{smallmatrix}\right)$ one has $U(b)U(a)=\left(\begin{smallmatrix}1&a\\b&1+ab\end{smallmatrix}\right)$. Thus the diagonal entries of the paired product are at least one, and its off-diagonal entries dominate the two alternating mass sums, each at least $u/2$. A leftover factor dominates the coordinate swap. The full transfer sends a nonnegative input of coordinate sum one to a vector with each entry at least $u/2$ and sum at most $e^{S}$, where $S$ is the lead's total assigned mass $\sum\tau_i$. The induced mass $w$ therefore satisfies $1+w\le e^S/(u/2)$. On the intervening interval the positive continuant matrices $\left(\begin{smallmatrix}\tau_i&1\\1&0\end{smallmatrix}\right)$ have column-sum norm at most $1+\tau_i$. Including the two endpoint factors gives determinant magnitude at most $e^{27u}/(u/2)^2$. The endpoint inverse cofactor has unit magnitude.
-
-For a positive bare path with imaginary diagonal $-itG$, the determinant on $N$ sites is $(-i)^N$ times a positive continuant, from the recurrence $F_j=tg_jF_{j-1}+b_{j-1}^2F_{j-2}$. The inverse cofactor between $i<j$ uses the two exterior determinants and the product of the intervening hoppings, giving phase $i^{1+i-j}$. Thus for opposite parities the real entry has fixed sign over all positive frequencies. Converting the determinant bound back to the original coordinates and integrating in $u$ gives entry magnitude at least $a_1\sqrt{g_i g_j}/(M_k'd_i d_j)$, with $g_i=1$ in the physical chain. Indeed $a_1=(2/\pi)\int_{1/27}^{1}(u/2)^2 e^{-27u}\,du$. The frozen filter contains the entire band because $M_k'=e^x q^{-k}\ge1$ and $q^L\le q^k/36<e^{-x}q^k/27$.
-
-Both interiors belong to the respective sides of $J_{k+1}\setminus J_k$. Each parent has at least seven children, so the second neighbors lie in the three parent tiles making up $J_{k+1}$. The measured interiors have both incident weights in their shell, and the frozen compression weights there are one. The shells are nested and disjoint as differences, so the squares of these entries add across scales. The two opposite-parity rectangles at each scale contribute at least $2a_1^2/16$ to the squared Hilbert–Schmidt norm. The function $y\mapsto\phi(\sqrt y)$ is concave, since its derivative is $\operatorname{atanh}(\sqrt{1-y})/(2\sqrt{1-y})$. Hence $\phi(z)\ge(\log2)z^2$. This gives $\Psi_L(x,p)\ge (L-3)a_1^2\log 2/8$ for every legal $p$ when $0\le x\le1/25$. Minimize over paths, divide by $L$, pass to the limit, and integrate in $x$ over this interval to get $C_-$. For the physical estimate all the chosen collars fit once $n\ge32\Lambda^{\lfloor1/(25\eta)\rfloor+1}+2$, uniformly in the start. Summing the shell contributions and multiplying by $\eta$ gives the same lower constant in the physical limit.
-
-The bounds $2718281828/10^9<e<2718281829/10^9$, $\pi<3141593/10^6$, and $\log2>693/1000$, with $785/e^{27}<785/2^{27}$, give $C_->7.66\cdot10^{-13}$.
-
-For the actual half-filled open chains, the coefficient in nats satisfies
+Choose positive site factors $d_\ell$ with $d_\ell d_{\ell+1}$ equal to the physical hopping. Set $D=\rho^{-c_k}$ and $M'_k=Dm_k$. The product of the normalized weights $d_{\rm seed}^{-2}/D$ at the ends of tile $i$ is $\rho^{-2(e_k(X_i)-c_k)}$, where $e_k(A),e_k(B),e_k(C)=a_k,b_k,c_k$, respectively. The limit weights are $e^{4xz_i}$, with $z_{i+1}=\mathbf1_{X_i\ne C}-z_i$. Start at $z_0=0$ and add $(-1)^ib$ to the sequence to center the range of $(-1)^iz_i$, then use the shifted initial weight $e^{4xz_0}$ at finite $k$. All tiles have odd length, so their seeds alternate in parity relative to the first seed. Assign half of each terminal seed to its incident tile. The parity-$p$ mass of tile $i$, divided by $M'_k$, tends to
 $$
- C_*\le F(B)\quad(B\ge1),\qquad
- F(B)=\frac{2\log2}{\pi}\left[B^2+\frac{B\log3}{2}+\frac{1-e^{-4B}}4+\frac{17}{6}e^{-B}+\frac49e^{-3B}+\frac9{10}e^{-5B}+\frac{91}{30}e^{-2B}\left(2B+1+\frac{\log3}{2}+\frac1{50}\right)\right].
+ m_{i,p}=r_{X_i}(x)e^{4xz_{i+\mathbf1_{p\ne i\bmod2}}}.
 $$
-The estimate is uniform over starts for the fixed proportional-window minima, in the long-chain-first limit and in the joint limit $\eta\log M\to\infty$. It also bounds both long-length lower envelopes.
+Actual interiors drop the assigned half seed of each parity. The normalized cost is $O(m_k^{-1})$. The compact-interval contraction for $u_k/m_k$ and the seed recurrence together bound the total mass error by $O(\eta+\theta^k+m_k^{-1})$ for some $\theta<1$.
+
+For a rectangle $(i,j)$ use a subcollar $a<i<j<b$. Let $L$ and $R$ be the smaller of the two parity sums on tiles $a,\ldots,i-1$ and $j+1,\ldots,b$, respectively. Let $S$ sum both parities on $a,\ldots,b$, and put $P_{ij}=\sum_{p=0}^1 m_{i,p}m_{j,1-p}$. After diagonal congruence the segment has unit hopping and imaginary weights $\tau_\ell=t d_\ell^{-2}$, with half weights at its outer seeds. The exterior adds nonnegative imaginary weights at these seeds by the Schur recursion, including the unassigned halves. A missing exterior contributes zero before adding that half. Normalize the two nonnegative boundary vectors independently in Euclidean norm. Their normalization cancels in the continuant ratio. With $u=tM'_k$ and $A(\tau)=\left(\begin{smallmatrix}\tau&1\\1&0\end{smallmatrix}\right)$, the denominator is the contraction of the full transfer product between those unit vectors, so it is at most $e^{u(S+o(1))/2}$ by $\|A(\tau)\|\le e^{\tau/2}$. The numerator is the product of the leading coordinates of the two transfers up to the measured sites, excluding the sites themselves. Pair the factors from each measured end, leaving any unpaired factor at the outer seed. Each pair dominates the identity plus its two off-diagonal weights, and a leftover factor dominates the coordinate swap. The paired portions contain the entire buffer interiors, so the two coordinates of each transfer are bounded below by $\min(1,u(L-o(1)))$ or $\min(1,u(R-o(1)))$, respectively.
+
+For physical sites $\ell<h$, the positive path continuants give the inverse entry a constant phase $\mathrm i^{1+\ell-h}$ at every $t>0$. Opposite parities therefore have fixed real sign in the physical sign integral. Negative frequencies give the same real part by conjugation. Returning to the physical coordinates and integrating $0\le u\le2$ bounds the magnitude of each opposite-parity sign entry from below by
+$
+ \frac{2d_\ell^{-1}d_h^{-1}}{\pi M'_k}
+ \left[\int_0^2\min(1,uL)\min(1,uR)e^{-uS/2}\,du-o(1)\right].
+$
+The fixed entry signs allow frequency intervals of different rectangles or scales to overlap. Squaring these bounds and summing over opposite parities cancels $M'_k$ against the two interior masses. If $Z$ is the cross block of the physical sign, concavity of $y\mapsto\phi(\sqrt y)$ on $[0,1]$ gives $E_s(n)\ge(\log2)\|Z\|_{\rm HS}^2$. The resulting bound is
+$$
+ C_*\ \ge\ \frac{4\log2}{\pi^2}\int_0^{1/5}
+ \min_{w\in\mathcal S}\sum_{(i,j)\in\mathcal R}P_{ij}
+ \left[\max_{0\le a<i<j<b\le8}
+ \int_0^2\min(1,uL)\min(1,uR)e^{-uS/2}\,du\right]^2 dx,
+$$
+where $\mathcal S$ consists of the 19 legal nine-letter words enumerated above. Each maximum is taken for its own rectangle before summing.
+
+Indeed, for $K=\lfloor1/(5\eta)\rfloor$ and $n\ge32\Lambda^{K+1}+2$, the length and prefix bounds place all collars inside the physical chain uniformly in the start. Sum from $k=\lceil\eta^{-1/2}\rceil$ through $K$. The errors per scale tend uniformly to zero, and the mesh $\eta$ gives the displayed integral. This length condition holds in both physical window limits and for the two long-length lower envelopes. The parity adjustment costs at most $\eta\log2$ after rescaling.
+
+The certificate uses 40 bins in $x$. The recurrence is positive and increasing in $v=e^{-4x}$. Bounding numerator and denominator at opposite bin endpoints gives fractional-linear functions of the Perron ratios, whose extrema over the current interval box occur at vertices. With these enclosures the certificate rounds mass bounds outward and integrates over 256 subintervals in $u$. The two increasing factors use the left endpoints and the exponential uses the right endpoints, with a degree-five Taylor lower bound for each decay step. The exact rational sum with $\pi<22/7$ and $\log2>69/100$ exceeds $1.45\times10^{-5}$ nats. [Python certificate](../replay/tribonacci-midpoint-weak-bounds.py)
 
 **Physical witness and resolvent comparison.** Use the fixed chapter's $m_j,a_j,b_j,c_j,t_j$. For a fixed window ratio $\delta>0$, set $\kappa=\min(1,\delta)/32$, $K=\lfloor\log_\Lambda(\kappa M)\rfloor$ and $D_\delta=(1+\delta)\Lambda/\kappa$. Each window of midpoint bonds contains a full $R^K(A)$ tile uniformly in the start, since it begins beyond $D_K$ and the initial fragment and the next two tiles cost at most $6\Lambda^K$ bonds. Each non-$A$ root is followed by $A$. Follow child 4 at each descent, with indices starting at zero. The physical ends enclose the full tile, and $n\le D_\delta\Lambda^K$. At level $k$ eliminate only the complete level-$k$ tile interiors inside this root tile. Keep its terminal seeds and every physical exterior site. Use frequencies $\tau_k=2t_k$, with $\tau_0=2$.
 
@@ -362,41 +368,52 @@ Both outer factors have norm at most one by the spectral theorem, so $\|R-L\|\le
 
 The physical complex cross resolvent has rank one, and spectral centering at $i/(2t)$ bounds its norm by $1/(2t)$. Averaging with its conjugate bounds the trace norm of the real cross resolvent by the same complex cross operator norm. Also $\phi$ is convex on $[0,1]$, since $\phi'(z)=u/\sinh u$ for $z=\operatorname{sech}u$, and hence $\phi(z)\le z\log2$. We may bound the entropy by $\log2$ times the sum of the trace norms of the frequency pieces, including the factor $2/\pi$ in the sign integral.
 
-**The bands above the cutoff.** Put $x=\eta k,\ v=e^{-4x},\ w=e^{-2x}$, and use the chapter's Perron root $\mu=\mu(x)$ and $q=v/\mu$. The least and greatest row sums give $3+4v\le\mu\le3+6v+4v^2\le3e^{2v}$. On positive compact $x$-intervals the fixed mass recurrence gives $m_{k+1}/m_k\to\mu(x)$, and $\tau_{k+1}/\tau_k\to q(x)$. For $\rho^2\ge1/2$, $2\le m_{k+1}/m_k\le14$ and $\tau_{k+1}/\tau_k=\rho^{4k+5}m_k/m_{k+1}$. With $N=\lceil B/\eta\rceil$, the unnormalized trace integral on $[\tau_N,2]$, multiplied by $\eta$, has upper limit
-$$
- \tfrac12\int_0^B(4x+\log\mu(x))\,dx
- \le B^2+\tfrac12 B\log3+\tfrac14(1-e^{-4B}) .
-$$
-Here and below an unnormalized trace integral omits $2/\pi$. The Riemann sum down to $x=0$ follows by boundedness of the log ratios on a compact interval.
+**Finite-scale comparison.** On the band $[\tau_{k+1},\tau_k]$ set $u=t/t_k$. For the scaling limit write $x=\eta k$, $z=e^{-x}$, $w=z^2$, $v=z^4$ and $\mu_0=3+4v$. The Perron root satisfies $\mu_0\le\mu(x)\le3+6v+4v^2\le3e^{2v}$. The mass recurrence gives $m_{k+1}/m_k\to\mu(x)$, so the band in $u$ tends to $[2q(x),2]$, where $q=v/\mu$. The exact ratio is $\tau_{k+1}/\tau_k=\rho^{4k+5}m_k/m_{k+1}$.
 
-**The bands below the cutoff.** The exact row repetition gives $m_i/2\le u_i(Y)\le(1+\rho^{4i})m_i/2$. This bounds each squared lift mass by $(1+\rho^{4i})m_i$, including one-sided seeds. The even level-$i$ pivots have normalized bidiagonal inverse entries bounded by $w_i^{\# C}$, where $w_i=\rho^{2i+1}$ and the $C$'s are counted in the segment of the diagonal pair list. The factor from each shift is at most one. The lists are $BCBBCB,BCBCB,BCB$, and their maximum row and column sums are at most $2+2w_i$ for $w_i\le1/2$. In particular the only length-six row requiring comparison with that bound is bounded by $1+3w_i+2w_i^2\le2+2w_i$. The general bound is six. The inverse expansion over pivots therefore yields, in the limit $\eta k\to x\ge1$,
+The repeated terms of the mass recurrence give $m_i/2\le u_i(Y)\le(1+\rho^{4i})m_i/2$. Thus a two-sided seed has squared mass in $[m_i,(1+\rho^{4i})m_i]$, and a one-sided seed obeys the same upper bound. In the bidiagonal inverse of an even pivot, after dividing by $\rho^{-b_i}$, entries are bounded by $w_i^{\#C}$, where $w_i=\rho^{2i+1}$ and $\#C$ counts the $C$'s in the corresponding segment of the diagonal pair list. The lists are $BCBBCB,BCBCB,BCB$. Both row and column sums are at most six, and at most $2+2w_i$ when $w_i\le1/2$. The additional comparison for the longest list is $1+3w_i+2w_i^2\le2+2w_i$. For $i=k-1-j$ the mass ratio tends to $\mu^{-j-1}$, the factor $\rho^{b_{k-1}-b_i}$ tends to $v^j$, and $t_km_k\rho^{-b_{k-1}}\to z$. The pivot expansion is dominated by $12\,2^{-j-1}$, so
 $$
- \limsup t_k\|D^{-1}\|
- \le e^{-x}\frac{(2+2w)(1+v)}{\mu-v}
- \le \tfrac23(1+w)e^{-x}.
+ \limsup t_k\|D^{-1}\|\le \frac{J_x(1+v)z}{\mu-v}
+ \le A(x):=\frac{J_x(1+v)z}{3+3v},\qquad
+ J_x=\begin{cases}2+2w,&w\le1/2,\\6,&w>1/2.\end{cases}
 $$
-For a pivot $i=k-1-j$, the relative mass tends to $\mu^{-j-1}$, the relative factor $\rho^{b_{k-1}-b_i}$ to $v^j$, and $t_k m_k\rho^{-b_{k-1}}$ to $e^{-x}$. Summing is justified uniformly on compact $x$-intervals by $12\,2^{-j-1}$. Integrating $\|D^{-1}\|$ over $[\tau_{k+1},\tau_k]$ thus costs at most $\tfrac43(1+w)e^{-x}$ per band in the limit.
+Either one-sided value at $w=1/2$ gives the same integral.
 
-The coarse cut crosses the right attachment of the child-3 $C$ dimer, whose two sites are on the left. Its hopping satisfies $f\ge\rho^{c_k}/[(1+\rho^{4k})m_k]$. Each attachment, and their joint operator, has norm at most $a=\rho^{a_k}/m_k$ because the incident regular seeds have mass at least $m_k$ and the two attachments have distinct ends. On the complement of the dimer, the Schur self-energy has norm at most $a^2/f$. Comparing the compressed full resolvent to the detached complement resolvent bounds the complement cross block by $a^2/(ft^2)$. The block from the dimer to the right has norm at most $a/(ft)$ by block inversion. These are the two parts of the coarse cross block.
+**Weyl formula after cutting the coarse bond.** In $T/t_k$ label the crossed $A$ bond $(0,1)$ and the preceding $C$ dimer $(-1,0)$. In these units both dimer attachments have hopping at most $a_k^\circ=\rho^{3k+2}$, and the dimer hopping is at least $f_k^\circ=\rho^k/(1+\rho^{4k})$. These bounds tend to $a=z^3$ and $f=z/(1+v)$, respectively. Cut $(0,1)$ and denote the two resolvents at $\mathrm i u$ by $F_L,F_R$, with terminal diagonal entries $\mathrm i\ell,\mathrm i r$. The parity symmetry of the zero-diagonal path makes the diagonal entries purely imaginary, with $0<\ell,r\le1/u$. Eliminating sites to the left gives the recursion $h=1/(u+\gamma^2h_{\rm next})$ for the imaginary diagonal value, where $\gamma$ is the hopping in coarse units. The response at $-1$ looking left is at least $u/(u^2+(a_k^\circ)^2)$. Thus $u\ell\le d_k^2$, where
+$$
+ d_k^2=\frac{u^2+(a_k^\circ)^2}{u^2+(a_k^\circ)^2+(f_k^\circ)^2}.
+$$
+Rejoining the coarse bond adds a nonnegative term to the denominator at 0, so the joined diagonal obeys the same bound. For $\mathcal R=(T/t_k-\mathrm i u)^{-1}$ the identity $u\|\mathcal R e_j\|^2=\operatorname{Im}\mathcal R_{jj}$ gives $u\|\mathcal R e_0\|\le d_k$ and $u\|\mathcal R e_1\|\le1$.
 
-Clip each lift column to the side of its seed. The clipped columns have disjoint supports and norm at most one. For the two straddling columns, the first two finer junctions from each end lie wholly on the seed's side. Their raw magnitudes from either end, in order, are
+If the restored bond has hopping $b$, the Schur equations at the two ends give
 $$
- 1,\ \rho,\ \rho^{2k+1},\ \rho^{2k+2},\ \rho^{2k+3},\
- \rho^{4k+3},\ \rho^{4k+4}.
+ \mathcal R_{LR}=\frac{-b}{1+b^2\ell r}(F_L e_0)(e_1^*F_R).
 $$
-The finer squared masses are at most $(1+\rho^{4(k-1)})m_{k-1}$. The straddling seeds are two-sided, with mass at least $m_k$. Disjoint supports give a clip error in operator norm with upper limiting bound
-$$
- \xi(x)\le w\sqrt{(3+2v)(1+v)/\mu}
- \le w(1+v/3).
-$$
-Restoring the clipped pieces costs at most $2\xi/t$ in the resolvent norm. Combining this with the coarse cross bound suffices because the actual physical cross resolvent has rank one.
+The denominator is $1-b^2(\mathrm i\ell)(\mathrm i r)$. The same resolvent identity gives the terminal column and row norms on the detached chains, so $u\|\mathcal R_{LR}\|=R_0/(1+R_0^2)$ with $R_0=b\sqrt{\ell r}\le a_k^\circ d_k/u$. Define $g(h)=h/(1+h^2)$ for $0\le h\le1$ and $g(h)=1/2$ for $h>1$. This is the maximum of the ratio on $[0,h]$.
 
-Integrating the complement term gives upper limiting band cost $\tfrac12(1+v)(\mu-v)e^{-x}$, using $\tau_k=2t_k$ and $2a_k-c_k-(c_{k+1}-(k+1))=k-1$. Since $v\le e^{-4}<1/50$, one has $(1+v)(\mu-v)\le3+8v+9v^2+4v^3\le3+9v$. The dimer-to-right term plus the clip term contribute at most $(3+\tfrac53 v)w(4x+\log\mu)$. Using the row-sum bounds yields the following sum of upper limiting costs per band:
+**Lift mass on the opposite side of the cut.** Number the level-$(k-1)$ junctions of the crossed $R^k(A)$ span from 0 to 13, left to right. Repeating child 4 places the physical cut in the span between junctions 4 and 5. The left coarse seed is junction 0 and the right seed is junction 13. The raw lift magnitudes from either end tend in order to $1,1,w,w,w,v,v$. The first two finer columns from the left are at 0 and 2, reaching at most junction 3. Those from the right are at 13 and 11, reaching no farther left than junction 10. The ratio of a finer column's squared mass to its coarse seed's squared mass is at most $(1+\rho^{4(k-1)})m_{k-1}/m_k$, which tends to $(1+v)/\mu$. Disjoint supports therefore bound the squared leakage in either direction by $p$. For the right seed, the finer columns at $13,11,9,7$ all lie on the right. The column at 5 extends left only into the crossed $A$ child, where it is the right endpoint lift and the next choice is again child 4. At most a fraction $p$ of its mass can be on the left. Count all the mass at 3 and 1. The limiting squared leakage fractions from left to right and right to left are bounded, respectively, by
 $$
- \tfrac{17}{6}e^{-x}+\tfrac43 e^{-3x}+\tfrac92 e^{-5x}
+ p=\min\!\left(1,\frac{v(3+2v)(1+v)}{\mu_0}\right),\qquad
+ s_{\rm R}=\min\!\left(1,\frac{v(2v+p)(1+v)}{\mu_0}\right).
+$$
+
+Let $U_L,U_R$ be diagonal with entries equal to the square roots of the squared mass fractions of each normalized lift on the physical left and right. On each side the restricted columns have disjoint supports, so the lifted cross norm times $t$ equals $u\|U_L\mathcal R U_R\|$. First remove the part of $U_L$ at right seed 1, then remove the part of $U_R$ at left seed 0. The joined row and column bounds at 1 and 0 give limiting errors at most $\sqrt{s_{\rm R}}$ and $\sqrt p\,d$, respectively, where $d=\sqrt{(u^2+a^2)/(u^2+a^2+f^2)}$. The remaining block is bounded by the coarse cross norm. Combining the Schur comparison and the rank-one bound on the physical cross block gives the limiting upper bound on $t$ times the trace norm of its real part,
+$$
+ H(x,u)=\min\!\left(\tfrac12,\ A(x)u+g(ad/u)+\sqrt p\,d+\sqrt{s_{\rm R}}\right).
+$$
+After multiplication by $\eta$, the band sum is a Riemann sum in $x$. Within each band $dt/t=d\log u$, so the bound for $x\le B$, with $B\ge1$, is $\int_0^B\int_{2q(x)}^2 H(x,u)\,d\log u\,dx$. The mass and hopping bounds are uniform on positive compact scale intervals. Use the cap $1/2$ around the jump in $J_x$ and near zero, where the log band widths stay uniformly bounded, and shrink these intervals to zero. The first two bands also cost only $O(1)$.
+
+**Large-scale tail.** For $x\ge B$ use the coarser comparison that detaches the whole dimer. In physical frequency units put $\alpha_k=\rho^{a_k}/m_k$ and $\gamma_k=\rho^{c_k}/[(1+\rho^{4k})m_k]$ for the attachment upper bound and dimer hopping lower bound. After both attachments are cut, the complement has zero cross block. The Schur self-energy has norm at most $\alpha_k^2/\gamma_k$, so the complement cross block is bounded by $\alpha_k^2/(\gamma_k t^2)$ and the block from the dimer to the right by $\alpha_k/(\gamma_k t)$. Clip the lifts to their seed sides. Each clipping error in operator norm has limiting bound $\xi=w\sqrt{(3+2v)(1+v)/\mu}\le w(1+v/3)$, so restoring the two sides costs at most $2\xi/t$. The limiting band integral of the complement term is at most $(1+v)(\mu-v)z/2$, using $2a_k-c_k-(c_{k+1}-(k+1))=k-1$. The dimer-to-right term and the two clipping terms together cost at most $(3+5v/3)w(4x+\log\mu)$. The pivot comparison contributes at most $4(1+w)z/3$.
+
+Since $v\le e^{-4}<1/50$, one has $(1+v)(\mu-v)\le3+9v$ and $\log\mu\le\log3+1/25$. The sum of these three terms is bounded by
+$$
+ \tfrac{17}{6}e^{-x}+\tfrac43e^{-3x}+\tfrac92e^{-5x}
  +\tfrac{91}{30}e^{-2x}(4x+\log3+1/25).
 $$
-These limits are uniform on compact $x$-intervals. The full sum after multiplication by $\eta$ is bounded by the integral of this expression over $[B,\infty)$. To justify the infinite upper limit, the finite bounds with pivot norm $6\rho^{-b_i}$, lift mass at most $2m_i$, and $2\le m_{i+1}/m_i\le14$ dominate every band by a constant times $(1+\eta k)e^{-\eta k}$, independently of the physical exterior. Integrating gives the four exponential terms in $F$.
+For the finite chains the bounds $6\rho^{-b_i}$ on the pivot norm, $2m_i$ on the lift mass and $2\le m_{i+1}/m_i\le14$ dominate each band by a constant times $(1+\eta k)e^{-\eta k}$. This bound is independent of the physical exterior and allows integration to infinity. With $z_B=e^{-B}$, the integrated tail is at most
+$$
+ \mathcal T(B)=\tfrac{17}{6}z_B+\tfrac49z_B^3+\tfrac9{10}z_B^5
+ +\tfrac{91}{30}z_B^2(2B+1+\tfrac12\log3+\tfrac1{50}).
+$$
 
 **The two physical frequency endpoints.** Above $2$, the real trace norm bound is $\min(1/(2t),4/t^2)$, so the sign filter on this interval costs at most $(1+\log4)/\pi$ in cross trace norm. Below $\tau_K$, put $g_j=\rho^{b_{j-1}}/(24m_j)$ for $j\ge1$ and $h=\lceil K/2\rceil$. Placing a recurrent copy of the physical word inside whole level-$j$ tiles and zeroing their $l$ seeds costs rank at most $2l+4$, including the two cuts that isolate the physical chain. There are at most $l\le3+4n/\Lambda^j$ seeds. The even interiors have gap at least $2g_j$ from the bound $\|D^{-1}\|\le12m_j\rho^{-b_{j-1}}$, and there are exactly $l$ reference zeros. Two rank interlacings give at most $5l+8\le23(1+n/\Lambda^j)$ physical eigenvalues in $[-g_j,g_j]$.
 
@@ -407,7 +424,16 @@ $$
  +96D_\delta e^{K\log\Lambda-\eta K^2},
  \qquad 2\eta K>\log\Lambda .
 $$
-Indeed for $g_{j+1}<|\lambda|\le g_j$ use $m_{j+1}\le m_K$ and $c_K-K-b_j\ge K+3+2K(K-1-j)$. For the last range use $2n\le2D_\delta\Lambda^K$ and $c_K-K-b_{h-1}\ge K^2$. Both physical endpoint estimates vanish after multiplication by $\eta\log2$ in the two stated limits. The repeated child-4 address covers all the bands $N\le k<K$. Subtracting the parity term changes the rescaled value by at most $\eta\log2$. Uniformity of the witnesses gives the upper bound for the fixed-start and moving-start long-length lower envelopes.
+Indeed for $g_{j+1}<|\lambda|\le g_j$ use $m_{j+1}\le m_K$ and $c_K-K-b_j\ge K+3+2K(K-1-j)$. For the last range use $2n\le2D_\delta\Lambda^K$ and $c_K-K-b_{h-1}\ge K^2$. The cross trace bounds at the two physical frequency endpoints vanish after multiplication by $\eta\log2$. In the first limit, take $M\to\infty$ at fixed $\eta$ and then $\eta\downarrow0$. In the joint limit take $\eta\downarrow0$ with $\eta\log M\to\infty$. In both, $\eta K\to\infty$. The repeated child-4 address supplies the witnesses for the bands above, uniformly in the start, so the bounds also apply to the fixed-start and moving-start long-length lower envelopes. The parity adjustment changes the rescaled value by at most $\eta\log2$. Restoring $2/\pi$ from the sign filter and $\log2$ from the entropy bound gives the upper bound in nats
+$$
+ C_*\le\frac{2\log2}{\pi}
+ \left[\int_0^B\int_{2q(x)}^2 H(x,u)\,d\log u\,dx+\mathcal T(B)\right].
+$$
 
-At $B=9/8$ these estimates give $F(9/8)<189314/100000$. To check the comparison with rationals, bound $e^x$ by the degree-28 Taylor sum with remainder at most $x^{29}/[29!(1-x/30)]$ and take reciprocals. For $\log2$ and $\log3$, use the first 24 terms of $2\operatorname{atanh}z$ at $z=1/3,1/2$, with remainder at most $2z^{49}/[49(1-z^2)]$. The alternating series for $16\arctan(1/5)-4\arctan(1/239)$ bounds $\pi$. The sharp $C_*$, the minimizing addresses at positive scales, and the crossover at bounded $\eta\log M$ remain open.
+**Integer certificate.** Set $\lambda=\log(129/128)$, $B=515\lambda$ and $y=u/2$. Use the grid endpoints $(128/129)^j$ for both $z=e^{-x}$ and $y$. Each rectangle has area $\lambda^2$ in the measure $dx\,d\log u$, bounded above by $(1/128-1/(2\cdot128^2)+1/(3\cdot128^3))^2$ from the alternating series. For each $x$ row, bound $q$ below by $v_{\rm lo}/(3+6v_{\rm hi}+4v_{\rm hi}^2)$ and include every whole cell whose upper $y$ endpoint bound reaches this lower bound. Round the upper bound for $H$ outward on each cell. Since $B<515/128$ and $\log3<1.10$, the tail satisfies $\mathcal T(B)\le3z_B+z_B^3+z_B^5+31z_B^2$. The inequalities $\log2<0.694$ and $\pi>3.141$ give $2\log2/\pi<442/1000$. The logarithm bounds follow from five terms of $2\operatorname{atanh}z$ and the geometric remainder. The lower bound for $\pi$ follows from the alternating series in Machin's formula.
+
+The final line of the certificate gives the cell count, the sum of cell bounds, the tail bound and the coefficient bound. The last three entries are scaled by $10^{16}$. The output is $611667$, $518403667425413903822$, $647641979203338$ and $14163033379204759$, giving $C_*\le1.4163033379204759<1.417$. [Integer certificate for the frequency integral](../replay/tribonacci-midpoint-weak-bounds.py)
+
+
+The sharp $C_*$, the minimizing addresses at positive scales, and the crossover at bounded $\eta\log M$ remain open.
 :::

@@ -342,13 +342,13 @@ $$
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
 
-为确保跨平台复现无静默偏差，所有脚本遵循五条审计规程：
+以下规程适用于本归档快照索引中的证书。正文直接链接到某次提交中的复算文件时，请使用该提交。正文引用的研究议题提供相应推导或支持数据。
 
-1. **快照或离线包一致**：通过固定提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 或离线压缩包 `ch39-omega-math-replay.zip` 获取完全一致的脚本与 JSON 参考输入；
+1. 获取本索引所列证书的脚本与 JSON 参考输入时，可使用提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 或配套的离线包 `ch39-omega-math-replay.zip`。
 2. **先探测、后严包**：凡使用 `NumPy` 搜寻试探解、极值点或系数向量的步骤，其最终不等式与符号判定均由 `python-flint` 的有向舍入球算术独立复核，不采信裸浮点输出；
 3. **断言失败即中止**：每个证书脚本均内嵌严格 `assert` 校验，一旦区间重叠、惯性计数翻转或精确分式不相等，进程即刻抛出异常并以非零状态码退出；
 4. **公理表显式打印**：重放 `ShellProjection.lean` 时，终端末尾的三条 `#print axioms` 输出须确认除 `Init` 内置定义外不引入任何经典公理；
-5. **跨库分账留痕**：组织实验库 `the-omega-institute/trureturing-experiments` 的提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 作为本书第一版全部 `NUM` 证书的不可变基准，与 `trureturing@dev` 冻结声明独立核算。
+5. 实验仓库 `the-omega-institute/trureturing-experiments` 的提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 固定本索引所列 `NUM` 证书的版本。`trureturing@dev` 中冻结声明的来源独立记录。
 
 可在本地通过以下命令检出固定快照并运行代表性核验：
 
@@ -364,10 +364,10 @@ python3 -m pip install "python-flint==0.9.0" "numpy>=2,<3" "sympy==1.14.*"
 # 3. 进入复算目录，运行纯标准库精确证书（零浮点误差，失败即触发异常）
 cd experiments/ch39-omega-research/replay
 python3 ch39-native-hypercharge-filter.py
-python3 ch39-heldout-schur-threshold.py
 python3 ch39-baryon-triality-operator-floor.py
 
 # 4. 运行 python-flint (Arb / fmpq_mat) 严格区间与有理矩阵证书
+python3 ch39-heldout-schur-threshold.py
 python3 ch39-shared-clock-checks.py
 python3 ch39-fixed-vacuum-weight-dimension.py
 python3 ch39-three-clock-minimal-memory.py
