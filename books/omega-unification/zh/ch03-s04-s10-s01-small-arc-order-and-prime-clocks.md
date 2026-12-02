@@ -146,6 +146,20 @@ $2\arctan u$ 的角区间长度小于 $\pi$，所以该差至多有一个零点�
 
 对临界线输入所给的算术包络 $E=E_n$，若 $\delta/g_*=o(n^{-3/2}\log^2 n)$，三个经此校准的有理参考可将斜率恢复到 $o(E_n)$。这里使用射影射线的平方 Gram 读数。
 
+### 三个聚拢的有理参考能否达到全角度的精度？ {#ou-native-rh-gram-clustered-references}
+
+`MODEL / ARGUED`。沿用共同未知增益与偏置的模型，其中正整数 $n\ge5$，$0<E\le n/2$，$g_*>0$，每次读数的绝对误差至多为 $\delta\ge0$。考察两条斜率 $u,v$，写 $t(u)=\arctan(1/u)$，$p(t)=(-\cos2t,\sin2t)$ 和 $q_\theta=(\cos2\theta,\sin2\theta)$。两组理想读数之差为 $C-\mathbf d\cdot q_\theta/2$，其中 $\mathbf d=g p(t(u))-g' p(t(v))$，而两个偏置之差可令 $C$ 任取实数。在全角度上，对 $C$ 取最小后的最大差是 $\|\mathbf d\|_2/2$。再在 $g,g'\ge g_*$ 上取最小，得到 $g_*|\sin(t(u)-t(v))|$，因为
+$$
+\|\mathbf d\|_2^2=(g-g')^2+4gg'\sin^2(t(u)-t(v)),
+$$
+且 $g=g'=g_*$ 取等。
+
+令 $t_0=t(n)$，$a=\arctan(E/(1+n(n-E)))$。整个斜率包络都满足 $|t(u)-t_0|\le a$。取角 $\omega$ 使 $2a\le\omega\le3a$ 且 $\tan\omega$ 为有理数。三个参考角为 $\theta_0+\pi/2,\theta_0+\omega,\theta_0-\omega$，其中 $\theta_0=\pi/4-t_0$。由 $\tan\theta_0=(n-1)/(n+1)$ 及正切加法公式，三个参考都是有理射线。三个双角方向是同一单位圆上的不同点，故精确读数确定偏置与两个双角坐标。
+
+写 $r=q_{\theta_0}$。两个靠近 $r$ 的双角方向与 $-r$ 相减，分别给出 $2\cos\omega$ 倍的两个单位向量，其方向相对 $r$ 为 $\pm\omega$。对 $t=t(u)>t'=t(v)$，令 $m=(t+t')/2$、$\Delta=t-t'$。单位向量 $p'(m)/2$ 相对 $r$ 偏转 $-2(m-t_0)$，因此夹在这两个单位向量之间。沿 $r$ 的坐标给出一个非负线性组合，其两个系数之和至多为 $\sec\omega$。于是三参考的双角读数极差至少为 $2\cos^2\omega$ 倍的 $\mathbf d\cdot p'(m)/2$。这个投影恰为 $(g+g')\sin\Delta$，与增益之差无关。优化共同常数 $C$ 后，最大读数差为双角读数极差的四分之一。因此两斜率的三参考最小差至少为 $g_*\cos^2\omega\sin\Delta$。
+
+设 $U=n+E$，$G(h)=g_*\sin(\arctan U-\arctan(U-h))$。在斜率差固定为 $h$ 的所有候选配对中，全角度读数差的最小值为 $G(h)$，对应包络上端。令 $h_*$ 为满足 $G(h)\le2\delta$ 的最大 $h\in[0,2E]$。这对斜率可以在每个参考上给出相同的中点读数，因而任意自适应策略的最坏误差至少为 $h_*/2$。反过来，与任一组三参考含噪读数相容的斜率，其直径至多 $h_*\sec^2\omega$。这是因为 $G$ 在包络内递增且凸，$G(0)=0$，未饱和时 $G(h_*)=2\delta$。凸性可由 $V=U-h$ 及 $\Delta=\arctan U-\arctan V$ 时 $G''(h)=g_*(2V\cos\Delta-\sin\Delta)/(1+V^2)^2>0$ 直接检验。取相容斜率上下确界的中点，最坏误差至多为 $\min\{E,h_*\sec^2\omega/2\}$。由于 $\omega\le3a=O(E/n^2)$，相对因子至多为 $1+O(E^2/n^4)$。若 $2\delta\ge G(2E)$，两端斜率给出共同读数，最坏误差恰为 $E$。
+
 ## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
 
 `ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
