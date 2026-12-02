@@ -856,6 +856,17 @@ g_X=\frac{\log2}{d_X},\qquad J_X=-\frac{d_X\log2}{2Z\sqrt2}.
 $$
 故 $g_t/g_\tau=J_\tau/J_t=7/5$，且两个通道都满足 $g_XJ_X=-(\log2)^2/(2Z\sqrt2)$。固有时通道给出 $m=12\log2/(7g_\tau)$，两个镜像站位 $x,L-x$ 仍给出相同读数。若仪器只在开区间 $0<g<G$ 记录尖点，须有 $m>12\log2/(7G)$ 才能检出这个素数折点。弧长中点最早可检出，条件为 $G>24\log2/(7L)$。有限零点截断给出的光滑曲线需要另行规定有限精度下的检测程序。
 
+<a id="mirror-shell-finite-echo-volume-blindness"></a>
+
+**若在有限多个已知半径测量[壳上钟速与径向光回波](#mirror-arc-shell-static-clocks-radar)，两个观测站之间的空间还能怎样变化？** `MODEL` 保持面积半径 $r$ 和静止钟速 $N(r)=\sqrt{1-r^2}$。令 $q(r)=\sqrt{A(r)}/N(r)>0$，中心的往返回波时长为 $E(r)=2\int_0^r q(u)\,du$。在 $0<r<\sqrt{2/3}$ 内取一个没有观测站的开区间 $I$，在其中放入非负、非零且支撑紧含于 $I$ 的光滑函数 $b$。
+
+`ARGUED` 取充分小的 $\eta>0$，把 $q$ 换为 $q_\eta=q+\eta b'$，并令 $A_\eta=(Nq_\eta)^2$。新密度仍为正。回波时间的改动恰为 $2\eta b(r)$，所以所有原有站点的回波均相同，每个半径的静止钟速也相同。若零点相位钟只按这些站点的回波时长取相位，则全谱上逐个零点的相位也一致。可是区间 $I$ 的径向固有厚度和空间体积发生了方向相反的变化：
+$$
+\Delta\ell=-\eta\int_I N'b\,dr>0,\qquad
+\Delta V=-4\pi\eta\int_I (r^2N)'b\,dr<0 .
+$$
+第一式用到 $N'=-r/N$，第二式用到 $(r^2N)'=r(2-3r^2)/N$。两个式子都来自一次分部积分，边界项为零。相同壳面积、钟速和有限次回波，允许中间的壳层变厚而总体积减少。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
