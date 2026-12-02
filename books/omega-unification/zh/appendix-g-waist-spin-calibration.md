@@ -135,14 +135,18 @@ $$
 在此区间，令 $H=\sqrt{3/4-\ell^2}$、$V=\phi_{\rm low}^{-1}(\phi(\ell)+2D_*)$。因 $w\le H$、$x_i\ge\ell$、$v\le V$，零和给出 $v\ge3\ell-H$，所以 $G(\ell)=\phi(3\ell-H)-\phi(\ell)\le2D_*$。把三个 $x_i$ 超出 $\ell$ 的总量放到一项上，可得 $5/4\le F(\ell)=(H+V-2\ell)^2+2\ell^2+V^2+H^2$。在 $100$ 个等长闭区间上计算导数，分别给出 $G'>1.63$、$F'>0.47$。令 $s=\sqrt{3/[4(1+t^2)]}$，此时 $H=ts$、$V=(3-t)s$，有 $G(s)=2D_*$、$F(s)=5/4$。前一界排除 $\ell>s$，后一界排除 $\ell<s$。当 $\ell=s$，约束迫使 $v=V,w=H,x_1=x_2=x_3=s$，恰为上述安装。这里两台仪器可以分别选择测线，原生门的两条行则由同一地址联动。[单形平方读数的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339402707) · [四次响应的最优安装与锐半径](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339656033)
 
 `ARGUED / CERT` 把这两台仪器放到其他维数时，甚至可能完全同读。设单形有 $N=d+1$ 个单位顶点，其有向分量 $v_i$ 满足 $\sum v_i=0,\ \sum v_i^2=N/(N-1)$。奇维 $d$ 可让一半分量为 $1/\sqrt d$、一半为 $-1/\sqrt d$。偶维中恰有 $d=2,26$ 能完全同读。因为四次概率 $f(z)=8(1+3z-4z^2)/15$ 对不同平方幅度 $x>y$ 相等时必有 $x+y=3/4$。当 $N=3$，取 $(0,1,-1)\sqrt{3/4}$。奇数 $N\ge5$ 时，固定平方和只容许一个高幅度。其余分量须以偶整数倍的低幅度抵消它，所以
+
 $$ r^2=x/y=3N-19+\frac{60}{N+3},\qquad r\in 2\mathbb N. $$
+
 这要求 $N+3$ 整除 60，检查候选只得 $N=27,r=8$。此时把一个 $8$、九个 $1$ 与十七个 $-1$ 同乘 $\sqrt{3/260}$，每次报告 $34952/63375$。[维数分类、构造与整数核查](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339859560)
 
 `ARGUED` 对偶维 $d$，即奇数 $N=d+1$，两台仪器仍按相同的标签一一比较。让重复单位行和正则单形各自独立选择单位安装。记 $G_N$ 为所有这样选出的有序安装对中，$N$ 个对应标签的最大点击概率差的最小值，$T_N=\sqrt{3N-19+60/(N+3)}$。当奇数 $N$ 趋大，
+
 $$ G_N=\frac4{5N^2}\operatorname{dist}(T_N,2\mathbb Z)\,[1+O(N^{-1})]. $$
+
 令 $z_i=v_i^2$、$m=\min z_i\le1/(N-1)$。恒等式 $|f(z)-f(m)|=(32/15)|(z-m)(3/4-z-m)|$ 把每个 $z_i$ 限制在 $m$ 或 $3/4-m$ 的 $O(G_N)$ 邻域内。两个高平方已超过总平方 $N/(N-1)$。若全是低平方，低区导数为 $8/5+O(N^{-1})$，而平方半全距至少为 $2N/[(N-1)^2(N+1)]$，将给 $N^2G_N\ge16/5-o(1)$。取最近偶整数的构造给 $N^2G_N\le4/5+o(1)$，故恰有一个高平方 $X$。[平方读数的最小半全距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339402707)
 
-置 $n=N-1$，$u,L$ 为低平方的均值和全距，$y=(N/(N-1)-3/4)/(n-1)$。高低两根的比较给 $u=y+O(G_N/N)$、$|\sqrt{X/u}-T_N|=O(\sqrt N G_N)$。低区导数给 $L\le(5/4+O(N^{-1}))G_N$。低分量的符号不平衡为偶整数 $r'$。将低幅度在 $u$ 处展开，由低平方偏差和为零，其带符号和至多为 $nL/2$，故 $|\sqrt{X/u}-r'|\le nL/(4u)+O(nL^2/u^2)$。因 $u\sim1/(4N)$ 且 $G_N=O(N^{-2})$，二次余项为 $N^2G_N$ 的 $O(N^{-1})$ 倍，得到一致的相对下界。反向取离 $T_N$ 最近的偶整数 $r$ 并记 $d_N=|r-T_N|$。令 $\beta/\sqrt y=\sqrt{(n^2-T_N^2)/(n^2-r^2)}=1+O(d_NN^{-3/2})$。保留一个高分量 $\sqrt{3/4-y}$，把低幅度 $\pm\beta$ 同时平移 $c=(r\beta-\sqrt{3/4-y})/n$，取 $(n-r)/2$ 个正号。总和与总平方于是精确满足约束，且 $c=\sqrt y(r-T_N)[1+O(N^{-1})]/n$。其点击概率半全距为 $2\beta|c|(8/5+O(N^{-1}))$，给出同一个主项。若两台都允许各坐标有界误差，首次共报的半径为 $G_N/2$。[真实安装与锐下极限](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341483170)
+置 $n=N-1$，$u,L$ 为低平方的均值和全距，$y=(N/(N-1)-3/4)/(n-1)$。高低两根的比较给 $u=y+O(G_N/N)$、$|\sqrt{X/u}-T_N|=O(\sqrt N G_N)$。低区导数给 $L\le(5/4+O(N^{-1}))G_N$。取高分量为正，记每个低分量的符号为 $\sigma_i$。低分量中负号比正号多出的个数为偶整数 $r'=-\sum_i\sigma_i$。将低幅度在 $u$ 处展开，由低平方偏差和为零，其带符号和至多为 $nL/2$，故 $|\sqrt{X/u}-r'|\le nL/(4u)+O(nL^2/u^2)$。因 $u\sim1/(4N)$ 且 $G_N=O(N^{-2})$，二次余项为 $N^2G_N$ 的 $O(N^{-1})$ 倍，得到一致的相对下界。反向取离 $T_N$ 最近的偶整数 $r$ 并记 $d_N=|r-T_N|$。令 $\beta/\sqrt y=\sqrt{(n^2-T_N^2)/(n^2-r^2)}=1+O(d_NN^{-3/2})$。保留一个高分量 $\sqrt{3/4-y}$，把低幅度 $\pm\beta$ 同时平移 $c=(r\beta-\sqrt{3/4-y})/n$，取 $(n-r)/2$ 个正号。总和与总平方于是精确满足约束，且 $c=\sqrt y(r-T_N)[1+O(N^{-1})]/n$。其点击概率半全距为 $2\beta|c|(8/5+O(N^{-1}))$，给出同一个主项。若两台都允许各坐标有界误差，首次共报的半径为 $G_N/2$。[真实安装与锐下极限](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341483170)
 
 在维数间，$N^2G_N$ 按奇数 $N$ 的自然密度均匀分布在 $[0,4/5]$。这是因为 $T_N=\sqrt{3N}+O(N^{-1/2})$，对 $0\le a<b\le2$，使 $2k+a\le\sqrt{3N}<2k+b$ 的奇数 $N$ 有 $[(2k+b)^2-(2k+a)^2]/6+O(1)$ 个。在 $N\le M$ 的奇数中求比例，末个不完整周期只涉及 $O(\sqrt M)$ 个值。因此模二后的均匀坐标 $s\in[0,2]$ 经 $s\mapsto\min(s,2-s)$ 折叠得到 $[0,1]$ 上的均匀距离。特别接近偶数的维数有更小的间隔，$\liminf N^{5/2}G_N=4/(5\sqrt3)$。取 $r\equiv2,4\pmod6$、$N=(r^2+17)/3$ 即渐近达到这个常数。下界用到 $3N-19$ 是模三余二的偶数，与任一偶平方至少相差二。[各个维数的相对界与极限分布](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341588442)
 
