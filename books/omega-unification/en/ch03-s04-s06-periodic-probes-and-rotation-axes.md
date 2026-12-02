@@ -1,8 +1,8 @@
-# 3.4.1.1.6 Periodic Probes and Rotation Axes
+# G.4 Periodic Probes and Rotation Axes
 
 The [repeated S-arc readings](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-s-arc-repeated-observations) record a phase modulo its period. Which arithmetic observations survive this identification? After treating rotations about one axis, the calculation compares independent and coupled choices of axes.
 
-## 3.4.1.1.6.1 Arithmetic probes on a projective phase {#periodic-ou-projective-periodic-harmonics}
+## G.4.1 Arithmetic probes on a projective phase {#periodic-ou-projective-periodic-harmonics}
 
 `ARGUED` Which arithmetic probe is a well-defined function of the projective transport phase? Write $F(t)=\mathbb E e^{it\Gamma}$ for the full centered Poisson distribution of signed zero ordinates, with positive weight at each ordinate. We have $|F(t)|<1$ at every fixed $t\ne0$. To see this take $x=e^{|t|}>1$. Landau's fixed-$x$ explicit formula gives
 
@@ -62,7 +62,7 @@ The difference can thus be tested on a closed out-and-back path with phase incre
 
 `ARGUED` Fix the observation section with normal $m=(0,1,2)$ and start at $e_1=(1,0,0)$ on the great circle $C=\{v:\|v\|=1,\ m\cdot v=0\}$. Choose rational $t,h$ with $t^4+5h^2=1$ and $0<|t|<1$. At each tick the endpoint becomes $w=R(v)=t^2v+h(m\times v)$. The turn on the circle has angle $\theta$ with $\cos\theta=t^2$ and $\sin\theta=\sqrt5h$. The actual step is a positive $90^\circ$ rotation about the rational unit axis $a=[t(v+w)+v\times w]/(1+t^2)$. Since $v\cdot w=t^2$, we get $\|a\|=1$ and $a\cdot v=t$. The quarter-turn formula then gives $a\times v+ta=w$. Recompute the axis from the current endpoint at each tick. The path between ticks may leave the section. [One-step construction](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298342225)
 
-First fix the angle and let the observation window grow. If $e^{i\theta}$ were a root of unity, $2t^2$ would be a rational algebraic integer strictly between $0$ and $2$. Its only possible value would be $1$, which is impossible for rational $t$. Thus $\theta/(2\pi)$ is irrational. Vinogradov's equidistribution theorem along the primes gives equidistribution of $p\theta/(2\pi)$ modulo $1$. The equal-weight average of any continuous $f$ over the prime ticks $R^p(e_1)$ therefore tends to the integral of $f$ against normalized arc length on $C$. The result is unconditional. [Vinogradov, Chapter XI, for qualitative equidistribution](https://books.google.com/books?id=VT0sA-gE6f4C) · [Quantitative interval counts in R. C. Vaughan, *On the distribution of αp modulo 1* (1977), Corollary 2.2, p. 136](https://personal.science.psu.edu/rcv4/personal/Publications/on_the_distribution_of_p_modulo_1.pdf#page=2)
+First fix the angle and let the observation window grow. If $e^{i\theta}$ were a root of unity, $2t^2$ would be a rational algebraic integer strictly between $0$ and $2$. Its only possible value would be $1$, which is impossible for rational $t$. Thus $\theta/(2\pi)$ is irrational. Vinogradov's equidistribution theorem along the primes gives equidistribution of $p\theta/(2\pi)$ modulo $1$. The equal-weight average of any continuous $f$ over the prime ticks $R^p(e_1)$ therefore tends to the integral of $f$ against normalized arc length on $C$. The result is unconditional. [I. M. Vinogradov, *The Method of Trigonometrical Sums in the Theory of Numbers* (Dover, 2004 reprint of the 1954 edition), Chapter XI](https://books.google.com/books?id=VT0sA-gE6f4C) · [Quantitative interval counts in R. C. Vaughan, *On the distribution of αp modulo 1* (1977), Corollary 2.2, p. 136](https://personal.science.psu.edu/rcv4/personal/Publications/on_the_distribution_of_p_modulo_1.pdf#page=2)
 
 Now fix the integer $N\ge2$ first and choose one reachable angle on the same section for the whole window. The first harmonic satisfies
 
@@ -74,11 +74,43 @@ where the sum runs over primes and $\pi(N)$ counts them. The triangle inequality
 
 For example, take $(t,h)=(1/3,4/9)$. In the orthonormal frame $e_1,(m\times e_1)/\sqrt5$ of the section, each tick multiplies the complex coordinate by $(1+4\sqrt{-5})/9$. Write the coordinate at tick $n$ as $(a_n+b_n\sqrt{-5})/9^n$. Starting at $(1,0)$, apply $(a,b)\mapsto(a-20b,4a+b)$ to get real parts $-79/81$ and $-239/729$ at ticks $2$ and $3$. Thus the real part of the first harmonic at $N=3$ is $-475/729$.
 
+`ARGUED` On the same section, write $z=t^2+i\sqrt5\,h$ and let $D$ be the least common denominator of $t^2,h$. Fix $A>0$. For each $N$, consider all reachable angles with $D\le N^A$, holding the chosen angle fixed throughout the window. As $N$ grows, the fraction of prime ticks in a half-open arc approaches its normalized length uniformly over these angles and all half-open arcs. This is unconditional. The slow turns above let the first-harmonic modulus exceed any fixed threshold $0<\varepsilon<1$ in each finite window. The least denominator $D_{\min}(N,\varepsilon)$ for which the modulus is at least that threshold satisfies $D_{\min}(N,\varepsilon)/N^A\to\infty$ for every fixed $A>0$. [Derivation of the arc limit and least-denominator bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300890938)
+
+If the mean of a fixed harmonic $k$ stays bounded away from zero in modulus along a sequence of growing windows, prime exponential-sum estimates first put the phase of $z^k$, in turns, close to a rational with small denominator. The Ramanujan factor in the Siegel–Walfisz main term restricts these denominators to a finite set. Thus $z$ must lie within $O((\log N)^{20}/N)$ of one of finitely many roots of unity. Taking $t>0$, send $z$ to $(-5t^2,25th)$ on the same elliptic curve. Each relevant root of unity gives an algebraic point on the curve. The distance between the two curve points is at most a constant times the square root of the chord distance on the circle. The logarithmic height of the rational point's $x$-coordinate is at most $\log(5D)$. After fixing the root along a subsequence, Siegel's approximation theorem for elliptic curves makes the logarithm of the inverse distance $o(\log N)$, though the approximation requires at least $(\tfrac12-o(1))\log N$. This argument gives an asymptotic limit. It supplies no computable uniform starting window for a prescribed tolerance or denominator budget, even with the GRH counting estimate below. Every fixed harmonic therefore tends to zero uniformly, and the Erdős–Turán inequality turns these limits into a bound for all arcs. [Montgomery and Vaughan, *Multiplicative Number Theory II: Primes and Sieves*, linked Penn State MATH 571 course edition, Lemma 18.2 and equation (18.7)](https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf#page=120) · [Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed. (2009), Theorem IX.3.1](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=290) · [Erdős–Turán inequality, Theorem F.3](https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf#page=386)
+
+For the major-arc count, classical Dirichlet GRH also supplies a route to a square-root error bound. The statement `LFunction_eq_zero_re` puts the zeros of Dirichlet $L$-functions in the open critical strip on the line with real part $1/2$. With that input, Ernvall-Hytönen and Palojärvi’s Corollary 2 gives an error of $O(\sqrt u\log N)$ for the number of primes up to $u$ in each reduced residue class modulo $q$ once $N$ is large, for $3\le q\le(\log N)^{20}$ and $\sqrt N\le u\le N$. The residue-class bound comes from the paper’s written proof. Partial summation, the passage to the elliptic curve, and the uniformity over all arcs are likewise written derivations. [Dirichlet GRH in §3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Ernvall-Hytönen and Palojärvi, *Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis*, arXiv v4 (2022), Corollary 2](https://arxiv.org/pdf/2003.01925v4#page=2)
+
 Here the endpoints at integer prime ticks carry equal weights. The character reading modulo $3$ for a fixed native bilateral gate uses prime powers with weights $\Lambda(p^k)=\log p$. Classical RH and Dirichlet GRH [@thm-ou-ch03-imported-rh] control the corresponding zero terms in its explicit formula. The derivation appears in [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md). [Original worked example](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
-## 3.4.1.1.6.2 From a single phase axis to arbitrary frame rotations {#periodic-ou-periodic-so3-extension}
+### What can a spectral clock recover from intermediate time markers? {#periodic-ou-finite-timed-markers}
 
-For the comparison of one turn with two, start with the [native words and constant-speed clock](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), then apply the [spinor-sphere right-angle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) to a particular input. When the two legs have different observers, the [cost of coupling their axis laws](#periodic-ou-axis-law-transport) quantifies the residual loss.
+`MODEL` Give the two routes a common time origin and rate. At elapsed times $t_j$ let the instrument add known complex amplitudes $c_j$ to its record. Combine all amplitudes at a repeated time to obtain a finite measure $\mu=\sum_j c_j\delta_{t_j}$. In one comparison both routes use the same signed zero ordinate $\Gamma$ from the centered Poisson preparation, which gives positive mass to every ordinate. A phase-stable instrument returns $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$. An intensity instrument returns $|A_\mu(\Gamma)|^2$. Compare either pair of returns at the common ordinate before averaging the squared difference. The [phase transport at a right junction](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport) supplies the direct and broken routes compared below.
+
+`ARGUED` The coherent comparison has zero mean-square difference exactly when the two finite measures coincide. For distinct real times $s_j$ and complex $b_j$, the frozen classical RH input and Landau's fixed-frequency estimate from the beginning of this section imply
+$$
+\frac1{N(T)}\sum_{0<\gamma\le T}\left|\sum_j b_j e^{i\gamma s_j}\right|^2
+\longrightarrow\sum_j |b_j|^2 .
+$$
+Indeed for $s_j\ne s_k$ the cross term involves a phase sum of size $O_{s_j-s_k}(T)$, while $N(T)\sim T\log T/(2\pi)$ counts the positive ordinates with multiplicity. Zero mean-square difference under the Poisson weights forces equality at every ordinate. Applying this limit to the atoms of $\mu-\nu$ proves the claim. [Landau estimate for the spectral phase](#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For the intensity comparison, define $\widetilde\mu(E)=\overline{\mu(-E)}$. The intensity is the amplitude of $\mu*\widetilde\mu$, with coefficients $c_j\overline{c_k}$ at differences $t_j-t_k$. The same proof shows that zero mean-square intensity difference is equivalent to equality of the two autocorrelation measures. If one direct arc and two orthogonal legs have common endpoints and duration $T$, identical markers only at times $0,T$ give identical readings in both channels. A positive marker at the junction $0<s<T$, together with positive endpoint markers, creates the positive lag $s$ in the two-leg autocorrelation. The direct record has only the lags $0,\pm T$, so the intensity channel also distinguishes the marked junction. On a regular time grid, the expansion of the squared modulus into pairs also has a frozen Lean proof. [Finite-signal autocorrelation identity](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq)
+
+`CERT` Longer time lists can share every lag. Take unit amplitudes at the times in either of Bloom's two sets, scaled by any $\varepsilon>0$,
+$$
+\varepsilon(0,1,4,10,12,17),\qquad
+\varepsilon(0,1,8,11,13,17).
+$$
+Both have the positive differences $\varepsilon\{1,2,\ldots,13,16,17\}$, each once. They have common endpoints, and reflection about the temporal midpoint does not map one list to the other. Their intensities agree at every frequency.
+
+`ARGUED` The unweighted positive-zero average of their squared amplitude difference tends to $6$ for every fixed $\varepsilon>0$, since exactly six coefficients of the difference measure have magnitude one.
+
+`CERT` At $\varepsilon=1/7$, evaluating at the first positive zero with $192$-bit intervals gives an amplitude separation in $(2.25904,2.25906)$.
+
+`ARGUED` For the centered Poisson law write $1-\Re F(t)\sim c|t|\log(1/|t|)$ as $t\to0$. If $d_i$ are the signed coefficients at the unscaled times $x_i$, then $\sum_i d_i=0$ and $-\sum_{i,j}d_i d_j|x_i-x_j|=12$. Expanding the weighted mean square over these finitely many delays gives a separation of $12c\varepsilon\log(1/\varepsilon)(1+o(1))$ as $\varepsilon\downarrow0$. These two finite timing records illustrate the readout ambiguity without requiring prescribed native paths through all six times. [Bloom's six-point example](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [Poisson clock at short delays](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+## G.4.2 From a single phase axis to arbitrary frame rotations {#periodic-ou-periodic-so3-extension}
+
+For the comparison of one turn with two, start with the [native words and constant-speed clock](#periodic-ou-native-orthogonal-turn-clock), then apply the [spinor-sphere right-angle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) to a particular input. When the two legs have different observers, the [cost of coupling their axis laws](#periodic-ou-axis-law-transport) quantifies the residual loss.
 
 `ARGUED` Let an axis probe have response $H(\theta)=\sum_{j\in\mathbb Z}p_j e^{ij\theta}$ with nonnegative weights summing to one. When can these same readings describe rotations about every axis through a continuous, conjugation-invariant positive-definite function $K$ on $SO(3)$? Positive definiteness requires the matrix with entries $K(A_i^{-1}A_j)$ to be positive semidefinite for every finite list of frame rotations. The extension exists exactly when
 
@@ -107,6 +139,38 @@ $$
 $$
 
 Indeed $\int_0^1u\,du=1/2$ and $u\log(1/u)$ is integrable. Compared at the same gain, the equiweighted multiplet gives half the axial coefficient. Doubling $\kappa$ in this multiplet preparation matches the axial leading coefficient. The complete rotation response still depends on which preparation is used.
+
+`MODEL / ARGUED` Can this paired-zero instrument read the order of the two calibrated corner transports? Suppose an unknown reduced word $W$ has length at most $d\ge1$. Compare it with each candidate $V$ by applying the inverse reference transport in the same frame and measuring $K(V^{-1}W)$. A correct candidate gives $1$. For a different word the relative principal angle is at least $a_d=2\arcsin(17^{-d})$, by the integer quaternion separation. Reading each arm separately can lose the order, as the example of $AB$ and $BA$ below shows. [Recovering the two-corner word from its frame](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding)
+
+Define $m_d=\min_{a_d\le\theta\le\pi}(1-K(\theta))$. The $j=\pm1$ modes give the explicit bound $m_d\ge4c\,17^{-2d}$. At fixed positive gain the full paired-zero multiplet gives a stronger asymptotic. With $C=A_{\rm P}\kappa/4$ as above,
+$$
+m_d\sim 2C\,d\log(17)\,17^{-d}.
+$$
+Indeed the loss is strictly positive away from zero. Near zero it is asymptotic to $C\theta\log(1/\theta)$, whose leading term is increasing there. Bounding the loss above at $a_d$ and below on $[a_d,\pi]$ gives the claimed equivalent. This minimizes over all angles in the interval, and supplies a lower bound for the actual catalogue. At fixed finite height keep whole multiplets, with positive probability of at least one $L\ge1$. This retains both $j=\pm1$ with positive weight, giving a strictly positive loss throughout $(0,\pi]$. Then $\mathbb E j^2>0$ and the corresponding minimum satisfies $m_d\sim 2\mathbb E j^2\,17^{-2d}$ by Taylor expansion.
+
+For words of length at most one, the empty word and four letters give exactly three nonzero relative angles, $\phi=2\arctan(1/4)$, $2\phi$ and $2\arccos(16/17)$. The last comes from the inner product $16/17$ of lifts on different axes. Calibrating the losses at these three angles gives the exact catalogue minimum.
+
+For a detector with click probability $(1-K)/2$ and independent repeats on each comparison, a correct reference never clicks. Retain every candidate with zero clicks after $r$ trials. There are $M=2\cdot3^d-1$ reduced words including the empty one. A union bound puts the probability of retaining any wrong one at most $(M-1)\exp(-r m_d/2)$. For a fixed error target, $O(17^d)$ trials **per reference** suffice in the full preparation, with $O(d\,17^{2d})$ sufficient at fixed finite cutoff. These guarantees use the specified detector without background clicks. The constants depend on the gain and the preparation.
+
+### Does folding the actual zero ordinates at the principal angle preserve positive definiteness? {#periodic-ou-finite-zero-angle-fold}
+
+`MODEL` Retain the positive zeta ordinates through a finite height and combine repetitions into weights $w_j>0$. The [frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) fixes the real part of the zeros. Their ordinates $\gamma_j$ and the chosen gain $g>0$ give the distinct frequencies $\lambda_j=g\gamma_j$. Feed the principal angle $\theta(t)=\arccos(\cos t)$ of a rotation about one fixed axis into the unrounded spectrum. The response $K(t)=c+\sum_jw_j\cos(\lambda_j\theta(t))$ is periodic and agrees with the original cosine sum, including its constant $c$, throughout $|t|\le\pi$.
+
+`ARGUED` For any integer $n>\max_j\lambda_j$, the complex Fourier coefficient is
+$$
+ \widehat K(n)=\frac1\pi\int_0^\pi K(t)\cos(nt)\,dt
+ =\frac{(-1)^n}{\pi}\sum_j\frac{w_j\lambda_j\sin(\pi\lambda_j)}{\lambda_j^2-n^2}.
+$$
+This follows by integrating the product of two cosines. Each noninteger $\lambda_j$ gives a distinct pole with nonzero residue in the rational function of $n^2$ on the right after the factor $(-1)^n/\pi$ is removed. If any such frequency occurs, the rational function has a fixed nonzero sign for all sufficiently large $n$. The Fourier coefficients then alternate in sign, whereas positive definiteness on the circle requires every coefficient to be nonnegative. An added constant changes only the zero mode, and any nonzero real rescaling of the common contrast still leaves negative coefficients. The argument uses the frequencies at the specified gain and requires no arithmetic hypothesis about ratios of zero ordinates.
+
+If all $\lambda_j$ are integers and $c\ge0$, the axis response is positive definite. For these integer frequencies the zero mode also makes $c\ge0$ necessary. Its Fourier masses are $p_0=c$ and $p_{\pm m}=w_j/2$ at each retained integer $m=\lambda_j$, with zero mass at missing modes. Dividing by $K(0)$ normalizes the masses. A conjugation-invariant positive-definite extension to $SO(3)$ exists precisely when $p_0\ge p_1\ge p_2\ge\cdots$, by the [axis character criterion](#periodic-ou-periodic-so3-extension). For one pair with normalized response $1-v+v\cos(m\theta)$, $0\le v\le1$, mode $m=1$ therefore allows visibility through $v=2/3$. For any $m\ge2$ the intervening missing mode forces $v=0$.
+
+`CERT` At unit gain retain only the first zero pair and take $c=0$, $w_1=1$. Use five rotations about the calibrated axis at $t_j=2\pi j/5$, $0\le j<5$. The matrix $K(t_j-t_k)/5$ has eigenvector $(e^{4\pi i j/5})_j$. Its eigenvalue is
+$$
+ \frac{1+2\cos(4\pi/5)\cos(2\pi\gamma_1/5)
+        +2\cos(8\pi/5)\cos(4\pi\gamma_1/5)}5.
+$$
+Using $\gamma_1\in14.134725142\pm0.000000003$ gives an eigenvalue between $-0.020616$ and $-0.020615$. The same five rotations detect the failure at every positive visibility after adding a constant, since the test vector sums to zero. [First positive zero ordinate](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
 `ARGUED` Which observation can distinguish doing two frame transports in opposite orders? Let $A,B$ be rotations through principal angles $a,b$ about axes with angle $\beta$. The two products $AB$ and $BA$ are conjugate, so every central spectrometer gives $K(AB)=K(BA)$ when each arm is read on its own. Comparing the arms in a common frame instead samples $K((BA)^{-1}AB)$. Put
 
@@ -204,7 +268,7 @@ $$
 \lim\frac{Y_i^{(T)}}{Y_0^{(T)}}=r\,\frac{J(rb)}{J(b)},\qquad
 J(b)=\frac2\pi\int_0^b\frac{1-\cos u}{u^2}\,du.
 $$
-After pairing with multiplicity, the weight at each positive ordinate $\gamma$ is proportional to $1/(a^2+\gamma^2)$ for fixed $a>0$. Put $s=g\lambda q_j$. Replacing this factor by $1/\gamma^2$ in the unnormalized deficit incurs $O(s^2)$, using $1-\cos(s\gamma)\le s^2\gamma^2/2$ and $\sum_{\gamma>0}1/\gamma^2<\infty$. For the remaining sum use the smooth zero-count density $\log(t/(2\pi))/(2\pi)$. When $sT$ tends to a positive finite limit, integrating the counting remainder $O(\log(2+t))$ by parts gives an error $O(s^2\log(1/s))$. Indeed the kernel is $s^2 f(st)$ with $f(u)=(1-\cos u)/u^2$ and bounded derivative on the relevant compact interval. Substituting $u=st$ in the smooth integral gives the leading term $s\log(1/s)J(sT)/4$ with remainder $O(s)$. The common weight and normalization factors cancel in the ratio. The limits $J(b)\sim b/\pi$ at zero and $J(\infty)=1$ give the two endpoint ratios above. [Derivation of the bandwidth integral](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-tent-cusp-route-sampling)
+After pairing with multiplicity, the weight at each positive ordinate $\gamma$ is proportional to $1/(a^2+\gamma^2)$ for fixed $a>0$. Put $s=g\lambda q_j$. Replacing this factor by $1/\gamma^2$ in the unnormalized deficit incurs $O(s^2)$, using $1-\cos(s\gamma)\le s^2\gamma^2/2$ and $\sum_{\gamma>0}1/\gamma^2<\infty$. For the remaining sum use the smooth zero-count density $\log(t/(2\pi))/(2\pi)$. When $sT$ tends to a positive finite limit, integrating the counting remainder $O(\log(2+t))$ by parts gives an error $O(s^2\log(1/s))$. Indeed the kernel is $s^2 f(st)$ with $f(u)=(1-\cos u)/u^2$ and bounded derivative on the relevant compact interval. Substituting $u=st$ in the smooth integral gives the leading term $s\log(1/s)J(sT)/4$ with remainder $O(s)$. The common weight and normalization factors cancel in the ratio. The limits $J(b)\sim b/\pi$ at zero and $J(\infty)=1$ give the two endpoint ratios above. [Derivation of the bandwidth integral](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts)
 
 This ratio can change direction as bandwidth increases, even for fixed paths. For $r=\sqrt{117/37}>1$, $J'(2\pi)=0$ and $J'(2\pi r)>0$, giving a positive derivative of the ratio at $b=2\pi$. Yet its limits at zero and infinity are $r^2>r$. Hence one positive directional ratio can correspond to different effective bandwidths.
 
@@ -227,6 +291,39 @@ $$
 D=T\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&-1\end{pmatrix}.
 $$
 The constant matrix has determinant $-4$. An outer-product difference has rank at most two, forcing $T=0$ and recovering a unique input up to sign. The count refers to the seven lines available to the instrument when preparing and reading directions in a common frame.
+
+### How many angular readings survive missing or incorrect records? {#ou-native-frame-angular-record-errors}
+
+Compare a [direct arc and two orthogonal legs](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias). Suppose the same relative frame rotation can be prepared repeatedly. On each trial the instrument reports the angle between one chosen unit vector transported along the two routes. Use the [three coordinate rays and four body diagonals](#periodic-ou-five-fixed-angular-probes). Choose the number of trials on each ray in advance. We ask to recover an arbitrary relative rotation up to inversion. All correctly retained angles are read exactly.
+
+For these seven rays a subset distinguishes all such rotations precisely when it contains at least two coordinate rays and three diagonals. The successful five-ray sets above prove sufficiency. Rotations of the same nonzero angle about coordinate axes $i$ and $j$ have identical readings on all diagonals and on the third coordinate axis. For a pair of retained diagonals choose coordinates in which their lines are $(1,1,1)$ and $(1,1,-1)$. Compare equal-angle rotations about the unit vectors proportional to $(1,-1,1)$ and $(1,-1,-1)$. Their squared projections agree on the three coordinates and on the two retained diagonals. They differ on both other diagonals. Signed permutations produce such a pair for any choice of two retained diagonals.
+
+Sort the three coordinate repetition counts as $c_1\le c_2\le c_3$, and the four diagonal counts as $b_1\le b_2\le b_3\le b_4$, allowing zero counts. The least number of trial positions on which distinct inverse classes differ is
+$$
+d_{\min}=\min(c_1+c_2,\ b_1+b_2).
+$$
+Indeed, the agreeing rays must omit at least two coordinate rays or at least two diagonals. The examples above attain each bound by choosing the two least-repeated rays as the differing pair. This also covers an inadequate set of probes, for which $d_{\min}=0$.
+
+Suppose at most $e$ entries are marked missing and at most $r$ of the remaining entries report arbitrary incorrect angles. Uniform recovery is possible exactly when $d_{\min}\ge L=2r+e+1$. After deleting the marked entries, distinct lists then still differ in more than $2r$ places. Below the threshold, erase up to $e$ positions of disagreement in a closest pair of lists and split the remaining disagreements into two sets of size at most $r$. A received list can match each candidate within its error allowance.
+
+For $L=2k$ the smallest total number of trials is $7k$. For $L=2k+1$ it is $7k+5$. In each family of $m$ rays, let $a$ be the smallest count. If $a\le\lfloor L/2\rfloor$, the other $m-1$ counts must be at least $L-a$, giving a total of at least $a+(m-1)(L-a)$, minimized on this range at its largest $a$. Larger $a$ makes every count at least $\lceil L/2\rceil$. Thus for even $L$ use $k$ trials per ray. For odd $L$ use $k$ on one ray of each family and $k+1$ on all others. Seven trials tolerate one marked loss. Twelve tolerate one incorrect angle at an unknown position. These counts concern repeatable rotations and errors in individual records. A calibration bias shared by a whole ray changes that error model.
+
+What angular precision remains if honest records also have measurement noise? Use the same repetitions, with $d_{\min}>2r+e$, and report $h_v=\sin^2(\beta_v/2)$ for the measured separation $\beta_v$. Allow each honest record absolute error at most $\varepsilon$ in $h_v$. Take two rotations consistent with one received list, represented by $x,y$ as in the [five-direction construction](#periodic-ou-five-fixed-angular-probes). Delete the marked entries and the suspect records in either fit. This removes at most $e+2r$ trials. The surviving rays still contain two coordinate axes and three diagonals. On those five rays the two predicted losses differ by at most $2\varepsilon$ each.
+
+Set $D=xx^\mathsf{T}-yy^\mathsf{T}$, $P_v=I-vv^\mathsf{T}$ and $\mathcal A(D)_v=\operatorname{tr}(P_vD)$ on a surviving set of five rays. Their Gram matrix has entries $1+(v\cdot w)^2$. In the coordinate and diagonal groups the contrast eigenvalues are $1$ and $8/9$ (twice), respectively. On the two normalized group means the block is
+$$
+\begin{pmatrix}3&4\sqrt6/3\\4\sqrt6/3&38/9\end{pmatrix}.
+$$
+Its determinant is $2$ and its smaller eigenvalue is $\ell=(65-\sqrt{3577})/18$. Signed permutations give the same spectrum for every successful native set of five.
+
+For the representative set in the preceding calculation the kernel matrix has eigenvalues $2,1,-2$. Normalize it to $K$ of Frobenius norm one. Then $\|Kw\|\ge1/3$ for every unit $w$. Take a unit vector in the null space of $D$, which has rank at most two. With $P=I-ww^\mathsf{T}$, the identity $DP=D$ gives $|\langle D,K\rangle_F|\le\|D\|_F\|KP\|_F\le\sqrt{8/9}\|D\|_F$. The component perpendicular to $K$ therefore has norm at least $\|D\|_F/3$. Combining the Gram bound with the five honest comparisons gives
+$$
+\|xx^\mathsf{T}-yy^\mathsf{T}\|_F\le\frac3{\sqrt\ell}\|\mathcal A(D)\|_2
+\le6\sqrt{5/\ell}\,\varepsilon.
+$$
+To read the half-angle vector error from this matrix bound, choose the sign of $y$ so that $x\cdot y\ge0$. Put $r=\|x\|$, $s=\|y\|$, $b=x+y$ and $d=\|x-y\|$. Expanding $2D=b(x-y)^\mathsf T+(x-y)b^\mathsf T$ gives $2\|D\|_F^2=\|b\|^2d^2+[b\cdot(x-y)]^2$. Since $\|b\|\ge d$, this yields $d\le2^{1/4}\sqrt{\|D\|_F}$. If $r,s\ge m>0$, then $\|b\|^2\ge2m^2$ and $d\le\|D\|_F/m$. For nonzero $r,s$ the smaller angle $\gamma$ between the two unoriented axis lines satisfies $\|D\|_F^2=(r^2-s^2)^2+2r^2s^2\sin^2\gamma$. Thus $\sin\gamma\le\|D\|_F/(\sqrt2\,rs)$. The identity rotation has no distinguished axis.
+
+For the principal rotation angles $\theta=2\arcsin r$ and $\phi=2\arcsin s$, the largest-eigenvalue bound gives $|r^2-s^2|\le\|D\|_{\rm op}$. Also $|r^2-s^2|=\sin((\theta+\phi)/2)\sin(|\theta-\phi|/2)\ge\sin^2(|\theta-\phi|/2)$ for $\theta,\phi\in[0,\pi]$. Consequently $|\theta-\phi|\le2\arcsin\sqrt{\min(1,\|D\|_{\rm op})}$. At a common unit axis $n$, take $x=n$ and $y=\sqrt{1-\xi}\,n$ with $0<\xi<1$. Every reported loss changes by at most $\xi$, while the principal angles differ by exactly $2\arcsin\sqrt\xi$. The analogous square-root loss at the identity occurs for $x=0$, $y=\sqrt{\xi}\,n$. Repetition under a deterministic error bound permits the same error on every trial. On an interior band $m\le r,s\le M<1$ with $m>0$, differentiation of $2\arcsin\sqrt z$ instead gives the linear angle bound $|\theta-\phi|\le\|D\|_{\rm op}/[m\sqrt{1-M^2}]$.
 
 ### How does a spectral clock record a right-angle junction? {#periodic-ou-spectral-clock-corners}
 
@@ -462,7 +559,7 @@ Choose the finite list to leave arbitrarily small tail mass. Then along a sequen
 
 The set of $k$ admitting a negative value is open by continuity at its witnessing $u$, and its complement lies in the countable set $E$. Its inverse image under the continuous bijection $t\mapsto k$ with continuous inverse is open and dense in $(0,1)$. Every open subinterval of native input parameters consequently contains rational $t$ admitting an exact agreement. This argument proves existence for rational spinors without having to decide membership in $E$ for a particular rational input. For any sequence of these agreements with $\ell\downarrow0$, the positive pre-prime excess forces $w=\sqrt2 g\sin\ell>\log2$. Therefore the gains must diverge at least as fast as $(\log2)/(\sqrt2\sin\ell)$. At bounded gain the short-arc separation persists.
 
-### 3.4.1.1.6.2.3 At what delay can the raw losses first agree? {#periodic-ou-first-agreement}
+### G.4.2.3 At what delay can the raw losses first agree? {#periodic-ou-first-agreement}
 
 `CERT` What is the earliest direct delay at which an acute equal-leg right corner can have exactly additive raw losses? Allow the gain and the real input $0<t<1$ of the native family to vary. For a given direct delay $w$, the available leg delays are $w/\sqrt2<u<w$. The first agreement occurs at
 $$
@@ -530,7 +627,7 @@ $$
 $$
 Below it at least one pair of error caps is disjoint. At equality, at the worst orientation, the two routes can report a common midpoint for each labelled direction. The interval bounds use the full-clock enclosures for $U,W$. They describe a tangent-frame experiment with this specified connection and readout.
 
-### 3.4.1.1.6.2.4 How does a finite zero spectrum shift the first agreement? {#periodic-ou-truncated-first-agreement}
+### G.4.2.4 How does a finite zero spectrum shift the first agreement? {#periodic-ou-truncated-first-agreement}
 
 `ARGUED` How accurately can a finite zero spectrum locate this first agreement? Require each leg delay to be at least $1/8$ and let $\tau$ be the omitted Poisson probability. Renormalize the remaining spectrum and assume $0<\tau\le10^{-4}$. Its earliest agreeing direct delay $W_N$ over this range exists and obeys
 $$
@@ -566,7 +663,7 @@ To see this, integrate $\gamma a_\gamma\sin(s\gamma)$ against the zero count. Ab
 
 For bounded $vT$ and $uT\to\infty$, let $M$ bound $vT$. Ordinates below $T/(2+M)$ give $D_T(v)\ge c_M v^2T\log T$ by the same positive quadratic bound. Meanwhile the derivative estimate and $w-u\le v^2/(2u)$ give $D_T(w)-D_T(u)=O(v^2\log T/u)=o(D_T(v))$. Finally if $vT\to\infty$, omission and renormalization give $|D_T(v)-D(v)|\le2\tau_T$. Since $\log(1/v)\ge\log(1/\delta_T)\sim\frac12\log T$, this error is $o(v\log(1/v))$. The full cusp gives $D_T(v)\sim Cv\log(1/v)$, whereas $w-u\le(\sqrt2-1)v$ bounds the direct increment by $(\sqrt2-1+o(1))Cv\log(1/v)$. This rules out a sequence of small-delay agreements in all three regimes. Thus, for all sufficiently large height cutoffs, the bounds $|W_T-W|\le\tau_T$ and $(u-U)^2+(v-U)^2\le0.9\tau_T$ hold for the global earliest agreement over all positive acute legs. The argument gives an asymptotic bandwidth guarantee.
 
-### 3.4.1.1.6.2.5 Which frame observations survive repeated route substitutions? {#periodic-ou-frame-substitutions}
+### G.4.2.5 Which frame observations survive repeated route substitutions? {#periodic-ou-frame-substitutions}
 
 `ARGUED` Suppose the first spectrally agreeing pair of routes is treated as interchangeable under path concatenation. What information could then remain in a scalar depending only on the final transported frame? Express all relative transports in one calibrated tangent frame. First allow every spatial orientation of the triangle. Its relative Levi-Civita rotations are all the $R_n(\alpha)$ with unit axis $n$ and the same angle $1.19523<\alpha<1.19524$. Reversing the axis supplies the inverse. These rotations generate the entire rotation group, and exactly three factors suffice in the worst case.
 
@@ -579,6 +676,10 @@ In a model that identifies these comparisons after **every** preceding rotation 
 Let $H$ be the closure in $SO(3)$ of the subgroup generated by these rotations. Since $\pi/3<\alpha<2\pi/5$, each generator has order at least six or infinite order. The finite rotation groups are cyclic, dihedral, tetrahedral, octahedral and icosahedral. In a cyclic or dihedral group the rotations of order greater than two have a common axis, and in the remaining three groups the maximal orders are three, four and five. Hence $H$ is infinite. Its Lie algebra has positive dimension since it is a compact closed Lie subgroup. Under the cross-product description of the Lie bracket in $\mathfrak{so}(3)$ there is no two-dimensional subalgebra. If the dimension were one, each element of $H$ would preserve its axis line by conjugation. A rotation through an angle strictly between zero and $\pi$ preserves only its own real axis line, contradicting the two nonparallel axes. Thus $H=SO(3)$.
 
 If $f(QR_{gn}(\alpha))=f(Q)$ for all frames $Q$ and all these native orientations, the same equation also holds for inverse generators and their products. Continuity then forces $f$ to be constant. The continuity matters for this discrete set of allowed substitutions. Its finite words form a countable subgroup, and the indicator of that subgroup is an invariant discontinuous function. The preparation assumption is that the whole comparison can be oriented by a native frame change and used after any prior frame transport.
+
+At the rational native corner $t=1/2$, each route has the same endpoint and logarithmic duration. Appending the direct return gives $I$ or $H_k$, a rotation about $k$ through a signed angle of magnitude $\theta=2\arctan(1/4)$. The unit phase $e^{i\theta}=(15+8i)/17$ has infinite order because the only roots of unity in $\mathbb Q(i)$ are $1,-1,i,-i$. With only a terminal substitution about $k$, a continuous reading obeys $F(R)=F(RH_k)$ for every initial frame $R$. Powers of $H_k$ are dense in the circle $C_k$ of rotations fixing $k$. Its orbits $RC_k$ consist exactly of the frames with the same vector $Rk$, so every such reading factors through this direction. [Direct and broken native routes](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-direct-broken-biased-trace)
+
+For substitution inside a longer word, the continuation matters. If $B$ is a permitted suffix, replacing $AIB$ by $AH_kB$ gives the terminal generator $B^{-1}H_kB$ at $R=AB$. Conjugation by the native rotor $(1+i+j+k)/2$ cycles the three coordinate axes. If this relabeling is available as a suffix in the common frame space, the same substitution rule imposes invariance under a second perpendicular axial circle. Euler-angle decomposition then makes the reading constant on $SO(3)$. The calculation uses arbitrarily many repetitions and identifies precisely how the allowed positions of a single replacement affect the surviving frame information.
 
 `ARGUED` How strong is this approximate compositional invariance if the observer has angular Lipschitz constant $L$? Use the principal-angle distance on $SO(3)$ and permit arbitrary orientations as in the three-factor calculation. Suppose a single allowed substitution changes a real reading by at most $\epsilon$. The largest possible oscillation over all such $L$-Lipschitz observations is exactly
 $$
@@ -603,7 +704,7 @@ Linear readings attain equality. A small mean squared change under this specifie
 
 Use this fixed $t$, vary the common gain, and evaluate $2D(u)-D(ku)$ at $u=1.78107925046$ and $1.78107925048$. The finite prime formula with $200$-bit intervals gives a positive value at the first endpoint and a negative value at the second. At an intervening exact agreement the direct delay $w=ku$ satisfies $5.8\times10^{-7}<w-W<6.3\times10^{-7}$, using the enclosure of $W$ above. Thus in this model a small change of preparation and gain can give both exact spectral agreement and zero mean in every off-diagonal quadratic frame channel. The underlying rotation angle is positive and the linear and diagonal quadratic channels retain a signal for inputs in their respective subspaces.
 
-## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
+## G.4.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the [isotropic multiplet cusp](#periodic-ou-periodic-so3-extension) gives
 
@@ -624,7 +725,7 @@ $$
 
 Indeed, $\int|u\cdot v|\,d\sigma(u)=|v|/2$. Write the distance between projections as the integral of the indicator that they fall on opposite sides of a threshold. Expanding for the signed measure $\mu-\sigma$ of total mass zero gives the displayed square. Each uniform projection is uniform on $[-1,1]$, and the mean chord distance from any fixed point is $4/3$. Equality forces almost every directional projection to agree with the uniform sphere's projection. Continuity of the characteristic function in the direction gives agreement for every projection, hence $\mu=\sigma$. This uniqueness concerns the loss measured with two independently chosen axes. [Bilyk, Dai & Matzke](https://arxiv.org/abs/1611.04420)
 
-## 3.4.1.1.6.4 Which native frames give the smallest loss? {#periodic-ou-native-axis-cusp-minimum}
+## G.4.4 Which native frames give the smallest loss? {#periodic-ou-native-axis-cusp-minimum}
 
 `ARGUED` Suppose the axis law has zero mean and isotropic second moment, so $\mathbb EX=0$ and $\mathbb E[XX^\top]=I/3$. Take four alternating corners of a cube centered at the origin and normalize them. Equal mass on these four directions gives the regular tetrahedron as a reference law. For any independent axes $X,Y$ obeying the moment conditions, write $t=X\cdot Y$. Then $\mathbb Et=0$ and $\mathbb Et^2=1/3$, the latter from $\mathrm{tr}[(I/3)^2]$. The following remainder is nonnegative,
 
@@ -645,7 +746,7 @@ $$
 
 Averaging gives $D(\mu)\geq(1+2\sqrt2)/3$. Equality requires $t^2\in\{0,1\}$, so the support consists of mutually orthogonal lines. Isotropy requires exactly three lines of mass $1/3$ each, and antipodal symmetry assigns mass $1/6$ to each direction. Both configurations are native tetrahedral rotation orbits, starting at a body diagonal or a coordinate axis, respectively. Their second moments agree. Each orbit minimizes the leading inverse-pair loss in its specified class of axis laws.
 
-## 3.4.1.1.6.5 Can two observers recover the inverse pair by sharing their random frames? {#periodic-ou-axis-law-transport}
+## G.4.5 Can two observers recover the inverse pair by sharing their random frames? {#periodic-ou-axis-law-transport}
 
 `MODEL` Allow the two legs to share randomness, with axis laws $\mu,\nu$. Let $\pi$ be the joint distribution of their axis choices and $\Pi(\mu,\nu)$ the set of couplings with these marginals. Keep one spin for the pair and read at its endpoint. The relative-angle formula holds for each pair, so the small-angle loss satisfies
 
@@ -665,4 +766,63 @@ $$
 
 Given a tetrahedral vertex, choose one of the three coordinate directions whose sign matches that vertex, uniformly. The cost is always $d_-$. Each coordinate direction matches exactly two vertices, so the reverse leg has the required uniform marginal. Choosing the opposite signs instead always costs $d_+$. The minimum, independent, and maximum loss factors are therefore $d_-$, $(d_-+d_+)/2$, and $d_+$. Even optimal coordination leaves a positive leading coefficient for these distinct orbits.
 
-Continue with [two orthogonal turns on one clock](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock).
+## Clock calibration for one turn and two orthogonal turns {#periodic-ou-direct-orthogonal-calibration}
+
+### One clock for two rotations about orthogonal axes {#periodic-ou-native-orthogonal-turn-clock}
+
+`MODEL` Give the one-step and two-step comparison an explicit frame calibration. The single leg turns through $0<\theta\leq\pi$ in time $T$ at constant angular speed about a freely chosen axis. The other path uses the same speed and total time, turning for half the time about each of the perpendicular coordinate axes $i,j$. Start both at the same frame and measure the relative rotation of their endpoints. Orthogonality here refers to the two oriented rotation axes. The discrete gates of §38.18 supply reference directions and the angle along each leg is continuously adjustable.
+
+`ARGUED` The real part of the quaternion for the two legs is $\cos^2(\theta/4)$, giving principal angle $\beta$. Choosing the composite axis for the single leg attains the minimum relative angle $\delta_{\min}$. The reverse triangle inequality for rotation distance supplies the lower bound for every axis. Explicitly,
+
+$$
+\beta(\theta)=2\arccos(\cos^2(\theta/4)),\qquad
+\delta_{\min}=\theta-\beta(\theta)
+\sim (1-1/\sqrt2)\theta .
+$$
+
+Since $\cos^2(\theta/4)=(1+\cos(\theta/2))/2>\cos(\theta/2)$, a positive gap remains at every positive angle. For the full-spectrum Poisson preparation with unbiased harmonic rounding and equal weights across each angular-momentum multiplet, take $K$ from the [isotropic multiplet readout](#periodic-ou-periodic-so3-extension). Then $[1-K(\delta_{\min})]/[\theta\log(1/\theta)]$ tends to $(A_{\rm P}\kappa/4)(1-1/\sqrt2)$. The geometric gap is determined before a Riemann zero is sampled.
+
+For matching endpoints alone, assign angle $\alpha$ to each orthogonal leg and use the composite axis for the single turn. Then
+
+$$
+\alpha=2\arccos\sqrt{\cos(\theta/2)},\qquad
+q_j(\alpha)q_i(\alpha)=c^2+sc(i+j)-s^2 k,\quad
+c=\cos(\alpha/2),\ s=\sin(\alpha/2).
+$$
+
+Now $2\alpha/\theta\to\sqrt2$. At fixed angular speed the total duration of the two legs divided by the duration of the single leg also tends to $\sqrt2$. Within $0<\alpha<\pi$, the composite axis is a body diagonal exactly at $\alpha=\pi/2$, when $\theta=2\pi/3$. At $\alpha=\pi$ it is the coordinate axis $-k$. Matching these directions is a geometric check. Implementing a particular intermediate angle with a single native discrete gate requires a separate gate-word check.
+
+`ARGUED` At the endpoint $\alpha=\pi$ the equivalence can be tested with the addresses of §38.18 itself. Write $C_u(q)=u q u^{-1}$ and use native gates with equal left and right rotors. Execute each address pair from left to right,
+
+$$
+W_i=(1,33),\qquad W_j=(1,65),\qquad W_k=(1,14).
+$$
+
+giving $-i,-j,-k$ in both rotor factors, respectively. Executing $W_i$ and then $W_j$ gives $(-j)(-i)=-k$ on each side, exactly as for $W_k$. Reversing the order gives $(-i)(-j)=k$. Both orders act as the same $C_k(q)$ on every input quaternion, while an observer who can track one rotor factor's sign can distinguish them. Enumeration of the eight diagonal addresses gives eight two-instruction realizations of each coordinate half-turn conjugation within this set. Every elementary gate has order three, so the order-two coordinate half-turn needs at least two instructions.
+
+`MODEL` If every address takes a common duration $\tau>0$, the direct program $W_k$ takes $2\tau$ on the instruction clock and the two-leg program takes $4\tau$. These words witness endpoint gate equivalence for a single turn and a pair about orthogonal axes. Measuring a single-sided lift, instruction time, or an intermediate vertex adds an observable absent from the endpoint action.
+
+`ARGUED` The same gates test whether the endpoint and the instruction clock can be matched together. Flipping every sign in the six lines inverts both rotor factors. Address $n$ thus has inverse address $30030/n$. Compare the following two four-instruction programs,
+
+$$
+(1,33,1,65),\qquad(1,14,30030,1).
+$$
+
+The first turns about $i$ and then about $j$, through a half-turn each. The second turns through a half-turn about $k$ and applies a gate followed by its inverse. Both have the signed rotor pair $(-k,-k)$ and finish at $4\tau$ for a common instruction duration $\tau$. Any address followed by its inverse can fill the last two slots of the second program, giving $64$ ordered paddings with the same endpoint and duration.
+
+For the rational input $q=(3+4i)/5$, the first route returns to $q$ at $2\tau$, while the second reaches $(3-4i)/5$. Their real inner product is $-7/25$, so even after identifying overall signs the projective midpoint distance is $\arccos(7/25)>0$. The terminal state and total instruction time give identical observations for the two programs. A midpoint reading distinguishes them. Padding inserts an observable excursion and its return into the route. The unpadded single constant-speed arc has its own duration.
+
+### Can the nineteen-site shell realize equal clock readings with shortest lifts? {#periodic-ou-fixed-shell-log-clock-gap}
+
+Use the [nineteen-site shell of Chapter One](ch01-behrend-shell-and-frequencies.md#def-ou-ch01-behrend-shell), with squared radius $R=867$, retaining edges of squared chord length at most $804$. On each edge choose the shortest rotor generating the spherical rotation, take its spinor angle $\alpha$ to be half the central angle, and use the clock $T(\alpha)=-K\log\cos\alpha$ with $K>0$. For the direct route $AC$ and the broken route $ABC$ on a retained triangle, let $x,y,z$ be the squared chord lengths of $AB,BC,AC$ in that order. No triple gives equal clock readings under this prescription.
+
+`ARGUED` The half-angle identity $\cos^2\alpha=1-x/(4R)$ gives
+
+$$
+\frac{T_{AB}+T_{BC}-T_{AC}}{K}=-\frac12\log r,\qquad
+r=\frac{(4R-x)(4R-y)}{4R(4R-z)}.
+$$
+
+If $r=1$, then $4R(x+y-z)=xy$, so $3\cdot17^2$ divides $xy$. The only retained squared chords divisible by $17$ are $68,136,544$. Each contains a single factor of $17$ and none is divisible by $3$. Each chord would therefore have to supply one factor of $17$, leaving the product without a factor of $3$. The same divisibility obstruction rules out a right angle at $B$ on the spherical shell triangle, whose condition is $2R(x+y-z)=xy$.
+
+`CERT` Exact comparison gives the size of the gap. Enumerate all triples of shell vertices and retain the $529$ whose three edges satisfy the chord bound. Taking each vertex as the middle site gives $1587$ comparisons. The least value of $\max(r,1/r)$ for the rational numbers above is $868/867$, attained in $6$ cases. The least absolute clock discrepancy is therefore $(K/2)\log(868/867)$. One witness is $A=(1,5,29), B=(13,13,23), C=(17,7,23)$ with $(x,y,z)=(244,52,296)$. This quantifies the restriction imposed by the fixed discrete shell, shortest lifts and the chosen timing law.

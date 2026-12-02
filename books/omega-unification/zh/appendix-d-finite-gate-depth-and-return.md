@@ -1,0 +1,75 @@
+# D.8.3 有限零点样本中的门深度与首返拍
+
+## 有限零点前缀改变门深度的判别边界 {#ou-finite-signed-depth-and-noise}
+
+`ARGUED` 由 [@thm-ou-ch03-imported-rh]，等权抽取前 $N$ 枚正零点中的一个，按解析重数计。分别以 $\gamma$ 和 $2\gamma$ 给六个素数取余弦符号，组成先后两道门。若早门为 $(a_0,b_0)$、晚门为 $(a_1,b_1)$，一步报告使用 $[a_0,b_0]$，两步报告使用 $[a_1a_0,b_1b_0]$。比较一步和两步时取等先验。给定合并后的动作标签 $g$，最优规则比较两类计数 $n_1(g),n_2(g)$。给定整道动作标签时，总成功率为 $1-\sum_g\min(n_1(g),n_2(g))/(2N)$。
+
+在 $N=4096$ 时，保留整体符号的 64 道一步算子都仍偏向一步，最小计数优势为四，最优成功率为 $7489/8192$。有向双轴保留射影类，在该商上有两道在均匀门律下偏向一步的标签改判两步，计数分别是 $21$ 对 $27$ 和 $13$ 对 $14$。由两项计数差得到最优成功率 $7169/8192$。这两个标签有相同右旋子，左旋子的相对标量部绝对值为 $1/2$。
+
+这个有限修正改变了仪器要分开的相对动作。理想均匀律下，一步支持的右稳定子是两个克莱因四元群的直积。去掉上述两道改判标签后，能保持剩余一步判别集的非恒等右平移必须交换这两道标签。两者的相对动作已在原稳定子之外，故稳定子缩为恒等元。于是全部 143 个非恒等射影相对动作都跨越判别边界。在符号商欧氏距离下，最大跨界平方距为 $1/(4+\sqrt5)$，由 $(\phi+3,\phi,1,0)$ 的归一化达到，其中 $\phi=(1+\sqrt5)/2$。若扩大到前 16384 枚零点，两种报告的严格判别都恢复理想均匀律的标签，射影跨界最大平方距回到 $1-1/\sqrt2$。在这两个前缀上，保持各自最优成功率的误差上限分别是对应弦长的一半，且必须取严格不等式。 [计数、稳定子证明与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287435509)
+
+若符号参考以已知概率 $\eta\in[0,1/2]$ 独立翻转报告，记中心翻号为 $z=-I$。原判别余量为 $m_g=n_1(g)-n_2(g)$ 时，翻转后的余量是 $(1-\eta)m_g+\eta m_{zg}$。两种深度随后共用一个作用于翻转后报告的扰动通道，报告误差按 $\mathbb R^4$ 的欧氏范数计。在理想均匀门律下，一步对两步的最优成功率在 $\eta\le1/10$ 时为 $59/64-15\eta/32$，其后恒为 $7/8$。在 $\eta=1/10$，一步标签的相反符号恰好平局，严格跨界动作的集合缩小。追加噪声的锐半径在这个点由 $1/(2\sqrt{4+\sqrt5})$ 变为 $\sqrt{1-1/\sqrt2}/2$，保留对应最优率须严格小于半径。 [符号参考的概率与误差证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287791598)
+
+前 4096 枚实际零点的余量只有 61 个有理切点，计入两端。对每个切点和每个相邻开区间进行整数四元数复算，得到全部 286 个非中心有符号相对动作始终跨越严格判别边界。中心翻号在 $\eta=9/19$ 时退出边界，它的距离恒为二。因而这个零点前缀在所有翻转概率下都保留同一个最优平方分辨距 $1/(4+\sqrt5)$。 [实际零点的符号翻转复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287859348)
+
+## 零点高度有标定误差时辨认起始标架 {#ou-depth-four-height-calibration}
+
+`MODEL` 每次试验的六个素数时钟共用一个正零点纵标 $g$。给定 $g$ 与估计值 $\hat g$，按相对于六维环面归一化 Haar 测度 $\mu$ 的密度 $1+\epsilon\cos(n\cdot v+\hat g\log X)$ 抽取相位偏移向量 $v$。其中素数依次为 $(2,3,5,7,11,13)$，$n=(a,b,0,-c,-e,0)$，$X=2^a3^b/(7^c11^e)$，$a,b,c,e\in\{1,\ldots,8\}$，振幅 $0<\epsilon\le1$ 已知。第 $j=0,1,2,3$ 步从总相位 $t_p=v_p+g\log p$ 读取 $\cos(2^jt_p)$ 的符号，遇零取正。前三个与后三个符号分别按 $(u_1,u_2,u_3)\mapsto(1+u_1\mathbf i+u_2\mathbf j+u_3\mathbf k)/2$ 给出单位四元数 $A_j$ 与 $B_j$。从 $L_0=R_0=1$ 出发，取 $L_{j+1}=A_jL_j$ 与 $R_{j+1}=B_jR_j$。把同一次抽样所得的门词 $q\mapsto L_4q\overline{R_4}$ 作用两次。对起始 Hurwitz 射线 $F$，以 $Y_F(t)$ 表示该射线与两次所得的像两两正交这一事件的指示量。解码器只接收精确的无条件事件概率。估计误差可服从支撑在 $[-H,H]$ 上的任意分布。
+
+`ARGUED` 定义 $C_F=\int_{\mathbb T^6}Y_F(t)\cos(n\cdot t)\,d\mu(t)$ 与 $\lambda=|\log X|>0$。以总相位表示的密度为 $1+\epsilon\cos(n\cdot t-(g-\hat g)\log X)$。门所用的符号关于每个坐标均为偶函数，事件的正弦系数因此为零。概率等于 $75/512+\epsilon C_F m$，其中 $m=\mathbb E\cos(\lambda(g-\hat g))$。取常值误差便可实现区间 $[\cos(\min(\lambda H,\pi)),1]$ 内的每个衰减因子。存在同一个解码器，对所有标架和所有容许误差律都有效，当且仅当所得十二个概率区间两两不交。两个候选标架可以采用不同的容许误差律。相等的系数在 $H=0$ 已重合。两个同号非零系数若有绝对值 $u<v$，则首次相交于 $H=\arccos(u/v)/\lambda$。绝对值较小者取零误差，较大者取临界误差。两系数异号，或其中恰有一个为零时，首次相交于 $H=\pi/(2\lambda)$。
+
+`CERT` 完美标定且各阶数在 $\{1,\ldots,8\}$ 内时，十二条射线两两之间的最小概率间距最大约为 $9.77508590512\times10^{-7}\epsilon$。$(a,b,c,e)=(3,6,5,7)$ 达到该值，交换两侧或在两侧同时互换前两轴可得到其余三个最优设定。误差律未知时，最能容忍高度误差的唯一设定为 $(5,3,1,2)$，此时 $X=864/847$。首次相交半径为 $H_*=16.770154471713936\ldots$。当 $0\le H<H_*$ 时，十二个标架全能辨认。在等号处，$(0,0,0,1)$ 与 $(1,1,-1,1)$ 所代表的两条射线分别取临界误差和零误差，即得相同概率。次优设定 $(1,5,2,1)$ 首次相交于 $5.699542729100342\ldots$。取 $H=5.69$，除最优和次优外的 4094 个设定中，有 4053 个允许衰减为零。在该误差界下，尚未归类的设定中有 23 个存在两个同号非零系数，其概率区间严格重叠。最后 18 个在 $H=0$ 时已有系数精确相等。有界误差复算用 192 位 Arb 算术比较带符号区间，并用 $z=e^{i\pi/16}$ 的整数多项式模 $z^{16}+1$ 证实最后一类系数相等。[完美标定，Loning 的 `depth-four-frame-gap.py` 中的 `main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/060cb3a882fd75d67c807f1db478b6f0dc1b29bb/experiments/ch39-omega-research/replay/native-axis-order/depth-four-frame-gap.py#L94) · [有界误差，Loning 的 `depth-four-height-tolerance.py` 中的 `main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5739ca26f8f70c9ebb0f77c5fa8bdf6446b4f609/experiments/ch39-omega-research/replay/native-axis-order/depth-four-height-tolerance.py#L94)
+
+`ARGUED` 固定参考值 $\hat g=0$，按解析重数对截至 $T$ 的所有正零点纵标取平均。令 $x=\max(X,X^{-1})$，[钉版临界线声明](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $x^\rho/\sqrt x=e^{i\gamma\log x}$。由于分子、分母的素因子互不相同且各阶数为正，$x>1$ 且为非整数，故 $\Lambda(x)=0$。经典定频 Landau 公式给出 $\sum_{0<\gamma\le T}x^\rho=O_x(\log T)$。由 $N(T)\sim T\log T/(2\pi)$，除以 $\sqrt x N(T)$ 后取实部，得概率偏离 $75/512$ 的量为 $O_{x,F}(\epsilon/T)$。在补偿模型中，素数 $5$ 和 $13$ 的时钟仍参与门词，其在偏移密度中的阶数为零。改变这两个时钟的高度并平移各自独立均匀的偏移，可保持整个总相位分布。检验这两个时钟的同步性需要对它们的高度敏感的观测。 [K. Ford 与 A. Zaharescu，*On the distribution of imaginary parts of zeros of the Riemann zeta function*（2004 年预印本），式 (1.1) 和 (1.6)](https://arxiv.org/abs/math/0405459v2) · [高度平移论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354520331)
+
+## 从标量读数辨认首返拍 {#ou-finite-scalar-first-return}
+
+[有理单位探针的奇偶判据与 Pell 边界](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)说明怎样从一拍读数判断是否回整。若只读到前 $m$ 拍，能否提前辨认整个 $d$ 拍窗口的首返标签？从 $q_0=1$ 出发，允许半整中间态。第 $b$ 拍按 $p=2,3,5,7,11,13$ 的顺序读取 $\cos(2^{b-1}\gamma\log p)$ 的符号，零归正号，前三位和后三位分别选定左右三爻门。每条轨迹固定一个高度 $\gamma$。标签为窗口内首次到达整态的正拍号，若没有则记为 $>d$。
+
+两种探针每拍各读一个标量。设 $R_qx=qx\bar q$。同轴用 $v=(2,3,6)/7$，读 $v\cdot R_qv$。对任意 $v$，将旋转换成逆旋转只会转置矩阵，点积不变。这个探针恰好分开四个整态和四对互逆半整态，共八类。异轴用 $s=(1,4,8)/9$ 发射、$w=(4,7,4)/9$ 接收，读 $w\cdot R_qs$。转置会交换发射与接收方向，因此不再强制互逆态同值。直接代入十二个端态，此异轴读数各不相同，可以确定射影态 $[q]=\{q,-q\}$。每拍报告与精确读数的绝对误差至多为 $1/242$，等号允许。即使改读绝对值，两种探针的最小间距仍分别为 $1/49$ 与 $1/81$，都大于两倍误差半径 $2/242$。因此两条记录可以共用一份带噪报告，当且仅当逐拍同类。[读数与分离间距](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297401093)
+
+`CERT` 对 Odlyzko 的两张一万行表分别取 $d=12$。将每张原表表头的整数基数加上该行的印刷偏移，得到印刷高度。用表头给出的可能精度 $\pm10^{-6}$ 作为每行印刷高度周围的闭敏感性区间。每份允许目录在各行自己的闭区间内独立选定一个高度，该行全程使用这个固定值。解码器只收到所抽中行前 $m$ 拍的标量报告，行号隐藏。表中给出在相应目录信息下，对每个可能抽中的行及其每份允许报告都能辨认首返标签的最少观测拍数。
+
+| 解码器掌握的目录信息 | zeros4 同轴 | zeros4 异轴 | zeros5 同轴 | zeros5 异轴 |
+| --- | ---: | ---: | ---: | ---: |
+| 高度取印刷值 | 9 | 7 | 8 | 7 |
+| 知道该次实际目录，拍数须适用于每份允许目录 | 9 | 7 | 8 | 7 |
+| 只知道印刷值与高度带 | 12 | 12 | 12 | 12 |
+
+用有理区间定位前十二拍余弦的全部变号点，把每段允许高度的门字乘到第十二拍并记下标签，再查同一读数前缀下是否有不同标签。知道实际目录时，两个不同标签的候选必须来自该目录中不同的数据行。逐行独立选定高度使不同行的盒内候选能在同一份允许目录中同时实现。只知道高度带时，取 zeros4 第 2956 个数据行和 zeros5 第 1587 个数据行（从 1 起算）。对每一行，将印刷高度减去或加上 $10^{-6}$，前十一拍的带符号四元数逐拍相同，标签却分别为 $>12$ 和 $12$。每对高度都是同一行在两份可能目录中的两种解释。读完十二拍就能逐拍分开整态和半整态，得到标签。[zeros4 原表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros4)、[zeros5 原表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros5)、[精确枚举与最短性见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297401093)
+
+`ARGUED` 由经典临界线定理 [@thm-ou-ch03-imported-rh]，取 $0<\gamma\le T$ 的正零点纵坐标，按解析重数编号，记总索引数为 $N(T)$。当 $N(T)\ge2$ 时，从所有索引互异的有序对中等权抽取一对。对任意固定 $1\le m\le d$，记 $F$ 为前 $m$ 拍报告相容且 $d$ 拍首返标签不同的极限频率。沿用以上两种探针和误差半径，得到
+
+$$
+F_\parallel=\frac1{16}\left(\frac9{64}\right)^{m-1} B_{d-m},\qquad
+F_\times=\frac1{32}\left(\frac5{64}\right)^{m-1} B_{d-m},\qquad
+B_k=\frac67\left[1-\left(\frac9{16}\right)^k\right].
+$$
+
+相容的两条路径若在已观测段回整，首返必在同一拍。故前两个因子只数“报告仍相容，且两路都还未回整”的前缀。均匀门对的首拍有 $128$ 对落在相同半整态，另有 $128$ 对落在不同而互逆的半整态，共有 $64^2$ 对可选。随后同轴在“相同、互逆”两类间的保留转移为 $\left(\begin{smallmatrix}5&4\\4&5\end{smallmatrix}\right)/64$，行和为 $9/64$。异轴只保留相同态，故每拍乘 $5/64$。剩余 $k=d-m$ 拍里，只要路径仍在半整态，下一拍的回整概率就是 $1/4$。$B_k$ 是它们首返标签不同的概率，已扣除同一拍回整和两路均未回整。若 $m=d$，混淆精确为零。
+
+当 $\log T\ge C2^d$ 时，逐词估计给每个长度为 $d$ 的门词质量 $64^{-d}(1+O(2^d/\log T))$，其中 $C$ 和误差常数对门词与深度一致。[逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)将两个词的质量相乘，再对目标词对求和。同一门词的首返标签相同，去掉同一索引的配对只需乘归一化因子 $N(T)/(N(T)-1)$。因此在有限 $T$ 下，当 $1\le m<d$、$\log T\ge C2^d$ 且 $N(T)\ge2$ 时，实际频率等于上式乘 $1+O(2^d/\log T+1/N(T))$，误差对 $m,d$ 一致。在 $2^d=o(\log T)$ 时也允许 $d$ 增长。RH 用于零点位置和逐词估计，配对因子来自书面组合计数。[配对计数与相对误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297434323)
+
+## 深度二时，四个相位足以分辨两个原生标架 {#ou-even-depth-four-phase-orthogonality-detail}
+
+`MODEL` 按素数 $2,3,5,7,11,13$ 的顺序取六个圆周相位。深度二时，每轴给出 $\cos\theta,\cos 2\theta$ 的符号 $s_0,s_1$，恰为零时取正。前三轴驱动左侧四元数门字 $L$，后三轴驱动右侧门字 $R$。每步由三轴符号 $u,v,w$ 取得单位门 $(1+ui+vj+wk)/2$，后一步从左相乘。沿用同一次抽样，将 $F(x)=Lx\bar R$ 连用两次。令 $Y_x$ 表示 $x,F(x),F^2(x)$ 两两正交这一事件的指示量。换射线代表元保持零内积，所以这个事件定义在射线上。[三点正交与深度一制备](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
+
+`CERT` 在乘积 Haar 测度下，每轴四种符号对各以 $1/4$ 的概率出现。要让**两个原生起始标架**的事件概率不同，偏移密度至少须依赖四个相位坐标。下界可用整数复算。地址位按左第一步、左第二步、右第一步、右第二步排列，每组按 $i,j,k$ 轴顺序占三位，从最低位数起；置一表示负号。枚举 $2^{12}$ 个地址及 $1,i,j,k,(1\pm i\pm j\pm k)/2$ 代表的十二条射线。对每个标架取整数 Walsh 变换 $W_x(h)=\sum_zY_x(z)(-1)^{\operatorname{popcount}(z\mathbin{\&}h)}$。各行都有 $W_x(0)=384$。按掩码涉及的不同相位坐标数 $0,\ldots,6$ 分组，系数随标架改变的掩码数依次为 $0,0,0,0,162,108,18$。对未选的 Haar 坐标积分，含其符号的 Walsh 项全部消去。这个下界对所选坐标上的任意高次谐波也成立。[整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1ec35a2af690c88b639d0bc6eb5e7b1478bc803a/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
+
+`ARGUED / CERT` 达到下界的制备是在载波上加偏移 $v$，相对于归一化 Haar 测度取密度 $1+\epsilon\cos(v_2+v_3-v_7-v_{11})$，其中 $0<\epsilon\le1$，下标为素数。各单坐标边缘均匀。将圆分成八段积分，单轴四个 Walsh 函数 $1,s_0,s_1,s_0s_1$ 对 $e^{i\theta}$ 的积分为 $0,a,0,b$，其中 $a=2/\pi$、$b=2(\sqrt2-1)/\pi$。对所选四轴，把能留下的乘积按其中 $s_0s_1$ 的个数分组，整数系数差 $W_k-W_1$ 的组内总和为 $0,0,256,0,0$。故固定载波 $\theta$ 时，以 $[k]$ 的事件概率减去 $[1]$ 的事件概率，得 $\epsilon D\cos(\theta_2+\theta_3-\theta_7-\theta_{11})$，其中 $D=256a^2b^2/4096=(\sqrt2-1)^2/\pi^4>0$。
+
+`MODEL / ARGUED` 令 $\theta_p=\gamma\log p$，一次试验内共用同一正零点纵标。取 $\omega=\log(77/6)$，在 $0<\gamma<T$ 上按解析重数和权重 $w_\gamma=(\gamma/T)^2(1-\gamma/T)^2$ 抽样，记 $\langle f\rangle=\sum w_\gamma f(\gamma)/Z_T$、$Z_T=\sum w_\gamma>0$。原始概率差为 $\epsilon D\langle\cos(\omega\gamma)\rangle$。另取随机符号，给定 $\gamma$ 时与门偏移独立，条件均值为 $\cos((\omega+\log2)\gamma)$。报告该符号与 $2Y_x-1$ 是否相同，所得一致概率差为 $\epsilon D\langle\cos(\gamma\log2)+\cos(\gamma\log(5929/18))\rangle/2$。在所引临界线结论下，定频 Landau 公式与分部求和给出 $T\to\infty$ 时带标记的概率差 $-\epsilon D T\log2/(120\pi\sqrt2\,Z_T)+O(\epsilon D\log^2(3T)/Z_T)$。只有频率所对应的 $2$ 贡献素数幂主项，权函数在单位区间的积分为 $1/30$。`NUM` 取 $T=284,\epsilon=1$，目录内 128 个经舍入的纵标给出原始概率差 $0.00008357446$、带标记概率差 $-0.00016886290$。这些概率差对应于上述两种观察律。比较实际路线的用时，还需在路线上测量时钟。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Landau 和](appendix-c.md#尖截断的陆道和) · [纵标目录](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限样本读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351701327)
+
+## 偶数深度下，两个标架的四相位读数至少能相差多少？ {#ou-even-depth-matched-harmonic-bound}
+
+`ARGUED` 固定正偶数深度 $d$，记 $m=2^d$。仍用同一门字连续作用两次，读出起始射线和两次到达的射线是否两两正交。对整数 $1\le a,b<m$，取偏移密度 $1+\epsilon\cos(a v_2+b v_3-a v_7-b v_{11})$，其中 $0<\epsilon\le1$。四个指定相位的每个真子集均服从乘积 Haar 分布。载波为零时，以起点 $[k]$ 的正交概率减去起点 $[1]$ 的正交概率，记作 $\epsilon C_{ab}$。这组有限阶数中至少有一对满足 $C_{ab}\ge 1/[8m^2(m-1)^4]$。深度 $d$ 的完整地址有 $2^{6d}$ 个相位格。
+
+固定单侧前两轴的相位 $t,u$，对第三轴取平均，记虚四元数上的平均旋转矩阵为 $B(t,u)$。投影 $\Pi$ 只保留第 $13,23,31,32$ 项。若前两轴在所有步取正号，第三轴在各步的符号独立且等概率，故这块相位格上的 $B=(A/2)^d$，其中 $A$ 的三行为 $(0,1,1),(1,0,-1),(-1,1,0)$。模二约化后 $A^2=A$，四个所选分子均为奇数，所以 $\|\Pi B(0,0)\|_F\ge2/m$。仅固定一根轴 $i$ 的相位时，平均旋转是 $J_i^d$ 的标量倍数，$J_i z=e_i\times z$。偶数次幂为对角阵，所以 $\Pi B$ 对任何一个变量积分都得零。[单轴条件旋转](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-rational-seed-parity)
+
+令 $K_{ab}=\mathbb E[B(t,u)\cos(at)\cos(bu)]$。各相位单独反号保持门字，所以积分中可用四个余弦的乘积。左右端点各自在 $A_4$ 上得到同一有符号测度 $\mu$。一个三分之一转端点取实部为正的四元数代表，用虚部的三个符号标记。对左右两个标记，正交事件恰好接受同一符号乘积类中相差两位的情形，也就是该类中除相同标记以外的全部配对。起点改成 $[k]$，左标记在各类内发生置换，恒等元和三个半转逐个固定。因此两概率的余弦系数之差为 $C_{ab}=\|\mu-\mu^k\|_2^2/2$，此处在 $A_4$ 上取计数范数。共轭对一维特征无影响，旋转表示中的矩阵之差为 $K_{ab}-O K_{ab}O$，其中 $O=\operatorname{diag}(-1,-1,1)$。Plancherel 公式的系数为 $3/12$，得到 $C_{ab}=\|\Pi K_{ab}\|_F^2/2$。
+
+每轴的符号把 $[0,\pi]$ 分成 $m$ 个等长格。$\cos(at)$ 的格均值等于中点值乘以 $\operatorname{sinc}(\pi a/(2m))$，其中 $\operatorname{sinc}(s)=\sin(s)/s$，并连续延拓到零。用格中点上的二维离散余弦反变换恢复全正格的 $\Pi B$。含零阶的项全消失。在该格的中点，除正阶的因子二外，单轴反演因子为 $\cos(s)/\operatorname{sinc}(s)=s\cot s\le1$，其中 $s=\pi a/(2m)$ 或 $\pi b/(2m)$。三角不等式给出 $\|\Pi B(0,0)\|_F\le4(m-1)^2\max_{a,b}\|\Pi K_{ab}\|_F$，与全正格下界合用即得首段估计。若只用中点余弦的绝对值至多为一，则得到复算程序输出的较弱下界 $2/[\pi^4m^2(m-1)^4]$。
+
+`CERT` 折叠倍角映射在单轴的两个逆分支是 $t'/2$ 和 $\pi-t'/2$。逐轴代入复指数的积分，选定一对阶数后，每个深度层只需保留四种频率符号组合的 $3\times3$ 矩阵。对 $(d,a,b)=(2,1,1)$，Arb 区间包含前段的 $(\sqrt2-1)^2/\pi^4$。在 $(4,8,15)$ 处系数位于 $(0.00014698443986414112,0.00014698443986414114)$，在 $(32,1,1)$ 处位于 $(5.35756071987003,5.35756071987004)\times10^{-40}$。在深度二直接枚举全部 4096 个地址，所得 $(d,a,b)=(2,1,1)$ 系数与此相同。原始计算报告还记录了逐对枚举的结果，深度二的 9 对和深度四的 225 对均与递推一致。[枚举结果记录](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352949325)。[区间复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/64a1ccdd064a46471477048ddc4ad522860c06e1/experiments/ch39-omega-research/replay/native-axis-order/even-depth-matched-harmonics.py) · [深度二的地址枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/cf65d4afd1b9d365edbeaeac36c20fc742574e92/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
+
+`MODEL / ARGUED` 在同一次试验中令 $\theta_p=\gamma\log p$，固定一对满足上述下界的阶数并置 $x=(7/2)^a(11/3)^b$。原始条件概率差为 $\epsilon C_{ab}\cos(\gamma\log x)$。令 $Y$ 表示正交事件的示性变量。给定 $\gamma$，取一个与门偏移独立的随机符号，其均值为 $\cos(\gamma\log(2x))$。它等于 $2Y-1$ 的条件概率差为 $\epsilon C_{ab}[\cos(\gamma\log2)+\cos(\gamma\log(2x^2))]/2$。$x$ 和 $2x^2$ 的分母都留有因子三，所以只剩 $2$ 贡献素数幂主项。将 $0<\gamma<T$ 内的正纵标按解析重数逐个计入，对每一项以概率 $w_\gamma/Z_T$ 抽取共用纵标，其中 $w_\gamma=(\gamma/T)^2(1-\gamma/T)^2$、$Z_T=\sum_{0<\gamma<T}w_\gamma>0$。对频率对应的底数 $y>1$，临界线定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+i\gamma$，从而 $y^\rho/\sqrt y=\exp(i\gamma\log y)$。对带标记的两个频率应用[尖截断的陆道和](appendix-c.md#尖截断的陆道和)，再作分部求和。固定 $d,a,b$，令 $T\to\infty$，带标记的平均概率差为 $-\epsilon C_{ab}T\log2/(120\pi\sqrt2\, Z_T)+O_{a,b}(\epsilon C_{ab}\log^2(3T)/Z_T)$。这里 $\int_0^1u^2(1-u)^2\,du=1/30$，换到高度区间 $(0,T)$ 上积分为 $T/30$。固定阶数时，余项常数与深度无关。当阶数随高度变化时，还须对相应频率给出一致的误差界。这一读数比较的是两个标架的事件概率。若要从中推知路线耗时，还须指定时钟规律。[推导与核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352949325)

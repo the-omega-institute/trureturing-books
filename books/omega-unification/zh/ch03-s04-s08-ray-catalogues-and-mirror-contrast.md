@@ -1,8 +1,8 @@
-# 3.4.1.1.8 射线目录与镜像对比度
+# D.5 射线目录与镜像对比度
 
 [矩形上的三元比较](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-ternary-rectangle)引出一个更一般的问题。给定一组射线，观察者可以恢复哪些符号，需要多少次运算？答案取决于射线目录、所要求的对比度，以及最终读数所用的参照。
 
-## 3.4.1.1.8.1 有符号旋量与射线的次序比较 {#mirror-ou-native-ternary-projective-reading}
+## D.5.1 有符号旋量与射线的次序比较 {#mirror-ou-native-ternary-projective-reading}
 
 `MODEL` 若仪器只读旋量射线，可用射影重叠 $P(U,V)=\langle U,V\rangle^2$ 比较两个终点。三元运算在射线上良定义，因为任一输入变号只会使输出整体变号。用上式两种次序的结果分别与 $C$ 比较，得到
 
@@ -15,7 +15,7 @@ $$
 
 在上述原生矩形上令 $h=\sin^2a\sin^2b$。正确补角和反向补角的射影读数差的模为 $4h(1-h)$。因此每个严格锐角的非退化矩形都可由此读数辨别两种补角。当 $a=b=\pi/2$ 时，极限矩形的四个顶点两两正交，射影差又降为零。对于两条都很短的边，差的首项为 $4a^2b^2$，给出读出次序所需分辨的尺度。
 
-## 3.4.1.1.8.2 射线目录缺少哪些符号？ {#mirror-ou-ray-gram-cycle-signs}
+## D.5.2 射线目录缺少哪些符号？ {#mirror-ou-ray-gram-cycle-signs}
 
 若两个带标签镜像目录属于不同的保定向类，[一次与两次运算的判据](#mirror-ou-ray-ternary-depth-classification)决定取得正分离量所需的最少运算数。[有限程序的同余障碍](#mirror-ou-ray-congruence-obstruction)检验分离量能否达到一。
 
@@ -70,7 +70,7 @@ $$
 
 内，两个已知镜像可由这次嵌套检验分辨；任意只做一次运算的目录内比较，其误差区间均有交集。随着 $\theta$ 趋零，单次检验最优间隔与这个两次检验间隔之比为 $\tan\theta$。所以判断原生正交的可观测等价性时，允许多少次合成与仪器的绝对分辨率须一并给定。
 
-## 3.4.1.1.8.3 多一次三元运算能提高多少分辨率？ {#mirror-ou-ray-three-step-optimum}
+## D.5.3 多一次三元运算能提高多少分辨率？ {#mirror-ou-ray-three-step-optimum}
 
 `MODEL` 取星形目录的有理射线 $h=(1+2i+3j+4k)/\sqrt{30}$ 与四条坐标射线。一次操作可取任意三个可重复制备的现有操作数，允许重复选同一射线，最后与一个原目录射线比较。比较的两种输入为原目录及其四元数共轭。这里统计三元操作的总次数，每次已经制备的中间射线可在后续步骤中复用。
 
@@ -84,7 +84,7 @@ $$
 
 为核对最优性，每个可用状态记录为一对射线，分别是同一程序在两个镜像上的输出。非零整四元数可代表射线，消去坐标公因子并统一整体符号即可精确去重。一次运算在原有五对之外产生 $26$ 个新状态对。枚举可以在前两步中同时制备的两个新状态，消去存放顺序得到 $1051$ 种组合。每个组合均与原目录合用，遍历第三次的三个操作数和最后的比较对象。至多两次和至多三次可达的不同输出对分别有 $200$ 与 $3364$ 个。这种计数保留了两个中间结果能否在同一程序预算中制备的信息。
 
-## 3.4.1.1.8.4 两个镜像上的联合可达闭包 {#mirror-ou-mirror-joint-reachability}
+## D.5.4 两个镜像上的联合可达闭包 {#mirror-ou-mirror-joint-reachability}
 
 `ARGUED` 在允许重复使用精确制备并取任意有限个三元操作的模型中，还可以求出两个镜像输出的联合闭包。以标量射线为基点，旋量射线构成旋转群 $SO(3)$，乘法和取逆分别由 $[X,1,Y]$ 和 $[1,X,1]$ 实现。把中心 $h=\cos\theta+n\sin\theta$ 看作绕单位轴 $n$ 的空间旋转 $R$，转角为 $2\theta$。设 $n$ 的三个坐标都非零，且 $\theta/\pi$ 无理。一个程序在两个镜像上的成对输出所生成的群，其闭包是整个 $SO(3)\times SO(3)$。
 
@@ -99,168 +99,27 @@ $$
 
 在 $h=(1+2i+3j+4k)/\sqrt{30}$ 上，$2\cos(2\theta)=-28/15$。若 $\theta/\pi$ 有理，它就会是一个有理代数整数，须为整数，因此这个例子满足无理性条件。给定任意正容差，都有一个有限程序使两个输出分别接近标量射线与 $i$ 射线，使相对标量参照的射影间隔接近一。达到这种精度所需的操作次数及是否存在精确满幅程序，还须另行分析。
 
-## 3.4.1.1.8.5 只能逼近满幅的有理射线例子 {#mirror-ou-ray-congruence-obstruction}
+## D.5.5 只能逼近满幅的有理射线例子 {#mirror-ou-ray-congruence-obstruction}
 
-`ARGUED` 在同一个三元模型中，能够严格区分“任意逼近”和“有限步精确达到”。把中心选为
+[只能逼近满幅的有理射线例子](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-ray-congruence-obstruction)。
 
-$$
-h=\frac{1+2i+3j+5k}{\sqrt{39}},\qquad
-2\cos(2\theta)=4/39-2 .
-$$
+## D.5.6 平方范数为三十时，读数能精确相差一吗？ {#mirror-ou-norm30-mod-four}
 
-三个轴分量都非零，所给有理数不是整数，所以前面的联合稠密结论适用。用同一段程序比较两个镜像，它们对标量参照的射影间隔可以任意接近一。下面的整除性给出有限步内的限制。
+[平方范数为三十时，读数能精确相差一吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-norm30-mod-four)。
 
-计算时用整四元数 $(1,2,3,5)$ 代表中心。每次三元运算都直接取 $A\bar Q B$，暂不约去公因子。所有生成元的平方范数是 $1$ 或 $39$，任何所得四元数的平方范数都是 $39$ 的非负整数次幂，故在模 $5$ 时仍可作为射线使用。取共同变换 $T(p)=kp\bar k$。在模 $5$ 的坐标中，$T(h)$ 与 $\bar h$ 的整代表一致，因为最后一个分量为零；对四个坐标种子，两者也都对应同一射线。$T$ 保持三元运算、内积及范数。因此在每一条有限程序上，即便两个镜像都用同一办法另行合成参照，两次射影读数仍模 $5$ 同余。精确间隔一需要其中一个读数为一、另一个为零，这与同余性矛盾。
+## D.5.7 按整数高度计数，哪些中心只能逼近满幅？ {#mirror-integer-hub-height}
 
-更具体地，设输出与参照完全展开后一共出现 $m$ 次中心输入，两个概率可用相同分母 $39^m$ 表示。于是 $1-|P_+-P_-|\geq39^{-m}$。如果允许重用中间制备，这里的 $m$ 须按展开后的出现次数计算。这给出了忽略仪器噪声时也成立的有限表达式下界。
+[按整数高度计数，哪些中心只能逼近满幅？](ch03-s04-norm-thirty-ray-contrast.md#hub-integer-hub-height)。
 
-`ARGUED` 前面用到的展开次数也控制制备误差。取射影角距 $d(X,Y)=\arccos|\langle X,Y\rangle|$。左右乘单位旋量与取逆均保距，逐个替换操作数并用三角不等式即得
+## D.5.8 缩短中心弧时，需要多少次操作才能分辨镜像？ {#mirror-shrinking-arc-cost}
 
-$$
-d([A,Q,B],[A',Q',B'])\leq d(A,A')+d(Q,Q')+d(B,B').
-$$
+[缩短中心弧时，需要多少次操作才能分辨镜像？](ch03-s04-norm-thirty-ray-contrast.md#hub-shrinking-arc-cost)。
 
-若只有中心输入的角误差至多 $\delta$，其余种子与各门精确，完全展开的输出中出现 $m$ 次中心，则输出角误差至多为 $m\delta$。若参照也需合成，把它的中心出现次数一并计入 $m$。由于 $|\cos^2u-\cos^2v|\leq|u-v|$，每个射影概率的绝对误差仍至多为 $m\delta$。两个镜像各自允许这一制备误差时，预测间隔的误差至多为 $2m\delta$。
+## D.5.9 有限次能恰好分辨的中心，也可以任意靠近恒等射线吗？ {#mirror-finite-unit-contrast}
 
-这个对展开次数线性的角距界确实可达到。以 $W_0=h$ 开始，执行 $W_{r+1}=[W_r,1,W_r]$，则 $W_r=h^{2^r}$。把 $h$ 沿同一轴改动旋量角 $\delta$，只要 $2^r\delta<\pi/2$，最终射线的角距恰为 $2^r\delta$。一次外部固定门对两个输入保距，同一中间量被重复使用则可在少数指令内积累许多次同向误差；两种说法对应的计数单位分别是门的作用与输入的实际出现次数。
+[有限次能恰好分辨的中心，也可以任意靠近恒等射线吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-finite-unit-contrast)。
 
-`ARGUED` 对整数坐标中心 $(w,x,y,z)$ 与四条带标签坐标射线，还能同时处理所有与范数互素的奇素数。任取一个内生三元程序，最终将它的输出与按同一规则制备的参照比较。设 $m$ 是两者完全展开后中心出现的总次数。原目录与其镜像的射影概率差有如下形式，其中 $C$ 依赖于程序，
-
-$$
-P_+-P_-=\frac{wxyz}{N^m}\,C(w^2,x^2,y^2,z^2),\qquad
-N=w^2+x^2+y^2+z^2,\quad C\in\mathbb Z[X_0,X_1,X_2,X_3].
-$$
-
-直接计算整四元数时，分子是整系数多项式。将中心的任一个坐标变号，是对四维空间施加一次反射，四条坐标射线仍被固定。两次反射的乘积是保定向变换，保三元运算与全部射影比较；一次反射则交换原目录和镜像的角色。所以概率差的分子对每个坐标分别为奇函数。它的每个非零单项式必须含四个坐标的奇次幂，提出 $wxyz$ 后便只剩平方的整系数多项式。
-
-当四个坐标非零且奇素数 $p\nmid N$ 时，所有有限程序的非零概率差的 $p$ 进赋值至少为 $v_p(wxyz)$。两次共轭检验已给出概率差 $16wxyz/N^2$，因此这一共同下界恰可取得。特别地，取整数中心 $(1,1,1,p)$，其中 $p\geq5$ 为素数。其范数平方为 $p^2+3$，角度满足 $2\cos(2\theta)=4/(p^2+3)-2$，是非整数有理数。联合输出因而稠密，但每个有限程序的间隔都在模 $p$ 时为零。这给出无穷多组能任意逼近满幅而无法精确达到满幅的制备。
-
-`CERT` 回到平方范数为 $39$ 的具体中心，有限步的实际间隔可与普适同余界直接核对。在允许复用已制备射线、终点与原目录射线比较时，至多两次三元操作的最大间隔为 $160/507$，至多三次为 $661120/771147$。两个既约分数的分母均与 $5$ 互素，分子均可被 $5$ 整除。按镜像同时推进并保留可共同制备的中间状态，得到 $200$ 个至多两步的输出对和 $3364$ 个至多三步的输出对。对更长程序的稠密性与不可精确满幅由前面的闭包和同余论证给出。
-
-## 3.4.1.1.8.6 平方范数为三十时，读数能精确相差一吗？ {#mirror-ou-norm30-mod-four}
-
-`ARGUED` 回到 $h=(1+2i+3j+4k)/\sqrt{30}$。上文已由联合稠密性得到间隔的上确界为一。要判定有限程序能否取到它，用单位旋量诱导的空间旋转 $R_h$ 代替旋量坐标。其分母是奇数，因此可以在模 $4$ 的意义下运算。令 $D$ 为绕 $i$ 轴的半周旋转，直接得到
-
-$$
-R_h=\frac1{15}\begin{pmatrix}-10&2&11\\10&-5&10\\5&14&2\end{pmatrix},
-\qquad D=\operatorname{diag}(1,-1,-1),\qquad R_h^\top\equiv D R_h D\pmod 4 .
-$$
-
-共轭镜像的中心旋转是 $R_h^\top$。四个坐标种子的旋转均为对角矩阵，镜像给出同一旋转，并且它们与 $D$ 交换。故同一程序的两个旋转输出总满足这个固定的模 $4$ 共轭关系，取逆与乘法都保持它。将参照的逆乘入输出，得到相对旋转 $S$ 与 $\widetilde S$，仍有 $\widetilde S\equiv D S D\pmod4$。射影概率满足 $4P=1+\operatorname{tr}S$。
-
-若其中一个读数为一，其相对旋转即为单位阵，另一个相对旋转便满足 $\widetilde S\equiv I\pmod4$。要使另一个读数为零，该旋转必须是半周旋转，$\Pi=(I+\widetilde S)/2$ 此时是秩一正交投影。因同余性，$\Pi$ 的元素都有奇分母并且 $\Pi\equiv I\pmod2$，其行列式应是模二的一；秩一却要求行列式为零。由此，任何有限程序都无法达到满幅间隔。
-
-若输出与参照完全展开后共含 $m$ 次中心，两个相对旋转的矩阵元可用共同分母 $15^m$。迹差在模 $4$ 时为零，故 $15^m(P-\widetilde P)$ 是整数。结合刚得到的不取等结论，有 $1-|P-\widetilde P|\geq15^{-m}$。
-
-`CERT` 对中心 $h=(1+2i+3j+4k)/\sqrt{30}$，至多三次三元运算的最大间隔为 $27008/28125$，至多四次为 $94392704/94921875$，约为 $0.994425$。一个只需目录参照的最优程序是
-
-$$
-U=[h,k,h],\quad V=[j,U,k],\quad W=[V,h,V],\quad X=[W,i,W],
-$$
-
-将 $X$ 与坐标射线 $i$ 比较。在原目录与镜像上的概率分别为 $7086104041/7119140625$ 与 $6651241/7119140625$。允许选择任一已制备的中间射线作参照时，四步最大值相同。
-
-穷举时先选择可共同制备的中间状态，每个状态用两个镜像上的射线对表示。前三步的三个不同新状态共有 $71432$ 种无序组合。对第四次操作用到的每个中间状态集合，合并能与它一起制备的参照集合；随后穷举有序操作数，包括重复使用同一状态的情形。这样得到 $98984$ 个输出，与各自可用参照形成 $3052944$ 个不同的比较组合。以整四元数计算所有间隔，两个参照约定都取到上式的值。
-
-`ARGUED` 对本原整数中心 $(w,x_1,x_2,x_3)$，有限程序能精确输出满幅间隔的一个必要条件是四个坐标全奇。设 $N=w^2+\sum_i x_i^2$。若 $N$ 为奇数，两个镜像的原始整四元数在模二时相同，因而任何程序和参照的整坐标计算也相同。概率分母 $N^m$ 为奇数，所以两概率模二相同，排除了零与一。
-
-若 $N$ 为偶数但坐标中含偶数，本原性迫使恰有两个奇坐标。这时 $n=N/2$ 为奇数，旋转矩阵的元素均可用分母 $n$ 表示。对互异的轴指标 $i,j,\ell$ 有
-
-$$
-(R_h)_{ij}=(x_i x_j-\epsilon_{ij\ell}w x_\ell)/n,\qquad
-(R_h)_{ji}=(x_i x_j+\epsilon_{ij\ell}w x_\ell)/n,\qquad n=N/2 .
-$$
-
-其中 $\epsilon_{ij\ell}$ 是排列符号。若 $w$ 为偶数，转置前后非对角分子的差为 $\pm 2\epsilon_{ij\ell}w x_\ell$，故 $R_h^\top\equiv R_h\pmod4$。若 $w$ 为奇数，恰有一个空间坐标为奇数，记其指标为 $k$。选择一个正对角元为一的坐标半周旋转 $D$，其旋转轴取在另外两根轴中的任意一根。对于横跨这两根轴的矩阵元素，$D$ 的两个符号相反，转置与共轭的分子差为正负 $2x_ix_j$，可被四整除。其余元素在同号情形用 $2wx_\ell$、异号情形用 $2x_ix_j$ 检验，同样可被四整除，因为相应乘积含偶坐标。故 $R_h^\top\equiv D R_h D\pmod4$。沿用秩一投影的行列式论证就排除了所有有限程序的满幅。这一必要条件还需与奇素数的整除性联合检验。
-
-`CERT` 四个奇坐标确实可以给出有限步满幅。取 $h=(1+i+j+3k)/\sqrt{12}$。至多两次三元运算、终点与任何当时可用射线比较时，最大间隔为 $1/3$。三次即可达到一。取
-
-$$
-U=[k,h,k],\qquad V=[1,h,U],\qquad W=[i,V,U],
-$$
-
-最后与中心射线比较。在原目录上，$W$ 有整代表 $(3,1,-1,-1)$，与 $(1,1,1,3)$ 内积为零；镜像上 $W$ 的整代表为 $(1,-1,-1,-3)$，即镜像中心本身。两次运算的上界是逐一选择第一步输出、以它和全部种子共同生成第二步、再比较所有可用参照得到的。
-
-`ARGUED` 此例同样具有联合稠密性，因为中心轴的三个分量均非零，且 $2\cos(2\theta)=4/12-2=-5/3$ 是非整数有理数。在同一观测定义下，联合稠密的平方范数 $12$ 与 $30$ 两种制备有相同的极限最佳间隔，能否用有限步骤达到这个值却取决于所选中心。
-
-## 3.4.1.1.8.7 按整数高度计数，哪些中心只能逼近满幅？ {#mirror-integer-hub-height}
-
-`MODEL` 在正整数盒子 $1\leq w,x,y,z\leq H$ 中等权计数，令 $N=w^2+x^2+y^2+z^2$ 并将每个向量归一化为中心射线。也可以只数坐标互素的向量，使每个方向只计一次。以下密度指盒子中所占比例随 $H$ 增大的极限。
-
-`ARGUED` 在这两种计数下，密度为一的中心满足同一对性质：镜像读数差的上确界为一，每个有限程序所得的差都严格小于一。先看有限可达性。对任一素数 $p\geq7$，若恰有一个坐标被 $p$ 整除且 $p\nmid N$，则前面的整系数公式排除了差值 $\pm1$。设 $b_p$ 为这些模类占全部模类的比例。选择零坐标，再给另两个坐标指定非零值。最后一个非零坐标至多有两个取值会让平方和为零。因此
-
-$$
-\frac{4(p-1)^2(p-3)}{p^4}\leq b_p\leq \frac4p .
-$$
-
-对任何有限素数集 $S\subseteq\{p\geq7\}$，中国剩余定理给出避开所有这些障碍的极限比例 $\prod_{p\in S}(1-b_p)$。因素数倒数之和发散，该乘积可任意小。发散性也可从欧拉乘积看出：取素数到 $H$ 的乘积 $\prod_{p\leq H}(1-1/p)^{-1}$，展开后至少覆盖调和和 $\sum_{n\leq H}1/n$，而 $\sum_p1/p$ 收敛会使乘积有界。
-
-再看逼近性。若中心角 $\theta$ 是 $\pi$ 的有理倍数，则 $2\cos(2\theta)=4w^2/N-2$ 同时是有理数和代数整数。给定 $w,x,y$，条件 $4w^2/N\in\{1,2,3\}$ 至多允许三个正整数 $z$，故异常点至多有 $3H^3$ 个。其余中心的轴有三个非零分量，并满足前述联合稠密条件。最后，非互素四元组的比例至多为 $\sum_{d\geq2}d^{-4}\leq5/48$。限制到互素向量仍保留正比例，两个零密度例外集也就仍为零密度。
-
-这项计数也适用于向恒等射线收缩的角域。取整数 $H,L$，约束 $H/2\leq w\leq H$ 与 $1\leq x,y,z\leq L$，并令 $L\to\infty$、$L/H\to0$。每个中心到恒等射线的角距离都至多为 $\arctan(2\sqrt3\,L/H)$。对任意固定模数，四个坐标区间的长度仍各自趋于无穷，故每个剩余类仍等频。上面的有限素数筛原样适用，能在有限次操作中取得满幅的比例趋于零。另一方面，最终对**所有**这些中心都有 $1<4w^2/N-2<2$，轴的三个分量也都非零，故它们全都能任意逼近满幅。
-
-若只计互素方向，设 $W$ 为允许的 $w$ 的个数。四个坐标同时被 $d$ 整除的比例至多为 $(1/d+1/W)d^{-3}$，而 $d>L$ 时比例为零。对 $2\leq d\leq L$ 求和，非互素比例至多为 $5/48+O(1/W)$。因此只计互素方向也得到相同结论。这是以整数方向为观测对象的极小弧极限，横向取样宽度 $L$ 趋于无穷是这里使用筛法的条件。
-
-## 3.4.1.1.8.8 缩短中心弧时，需要多少次操作才能分辨镜像？ {#mirror-shrinking-arc-cost}
-
-`ARGUED` 取素数 $p\geq5$ 和中心 $h_p=(p+i+j+k)/\sqrt{p^2+3}$。它离恒等射线的角距离为 $\theta_p=\arctan(\sqrt3/p)$。素数 $p$ 整除中心坐标之积且与 $p^2+3$ 互素，故有限程序的镜像读数差绝对值都小于一。可以写出一个接近一的程序，并算出它的成本。以 $j$ 为参照，比较 $h_p^k i h_p^{-k}$ 在两个镜像下的射影概率。绕轴 $(1,1,1)/\sqrt3$ 转过 $t=2k\theta_p$ 后，$i$ 的 $j$ 分量为 $(1-\cos t)/3+\sin t/\sqrt3$。镜像将正弦项反号。两个分量平方之差为
-
-$$
-f(t)=\frac{4}{3\sqrt3}(1-\cos t)\sin t,\qquad
-f(2\pi/3)=1,\qquad f'(2\pi/3)=0 .
-$$
-
-令 $k$ 为离 $\pi/(3\theta_p)$ 最近的整数，则 $|t-2\pi/3|\leq\theta_p$。由 $|f''|\leq4/\sqrt3$ 得 $1-f(t)\leq 2\theta_p^2/\sqrt3$。所以这个程序有 $2k=O(p)$ 次展开的中心出现，距满幅的缺口是 $O(p^{-2})$。反过来，两镜像中心的距离正好是 $2\theta_p$。若输出与参照合计有 $m$ 次展开出现，前面的角距离界给出 $|P_+-P_-|\leq2m\theta_p$。因此要维持任一固定读数差 $0<c<1$，最小展开次数的量级是 $\Theta(p)$。
-
-允许重复使用中间结果时，可以用 $[u,1,v]=uv$ 作二进制乘方。得到 $h_p^k$ 至多需要 $2\lfloor\log_2 k\rfloor$ 次操作，再用两次得到共轭。反过来，任何至多 $d$ 次三元操作得到的输出与参照，展开后合计至多有 $2\cdot3^d$ 次中心出现。因此固定 $c$ 所需的最少操作数为 $\Theta(\log p)$。这些是理想复用模型下的计数；物理耗时还需要每项操作的时间与可用性。
-
-设 $C_d(p)$ 是至多 $d$ 次操作能取得的最大绝对读数差。固定 $d$ 并缩小弧，所有这类读数差一起趋于零。固定 $p$ 时，$2\cos(2\theta_p)=4p^2/(p^2+3)-2$ 介于一和二之间且为有理数，所以 $\theta_p/\pi$ 无理。整数倍 $2k\theta_p$ 模 $2\pi$ 稠密，由上式知 $C_d(p)$ 随预算增加趋于 $1$。沿素数取极限，有
-
-$$
-\lim_{d\to\infty}\lim_{p\to\infty}C_d(p)=0,\qquad
-\lim_{p\to\infty}\lim_{d\to\infty}C_d(p)=1 .
-$$
-
-`MODEL` 若仪器得到的是 $h_p$ 或 $\bar h_p$ 的未知纯态副本，可另行计算辨识成本。两候选先验等概率，每份独立制备，允许联合投影测量。设 $s_p=(p^2-3)/(p^2+3)$。两种 $n$ 份张量积纯态的内积为 $s_p^n$。在它们张成的平面上，两态的单位迹投影之差具有迹零、行列式 $-(1-s_p^{2n})$，故其正负特征值给出最优二元判断成功率 $(1+\sqrt{1-s_p^{2n}})/2$。若要求成功率至少为 $(1+a)/2$，其中 $0<a<1$ 固定，则
-
-$$
-n_{\min}=\left\lceil\frac{\log(1-a^2)}{2\log s_p}\right\rceil
-\sim\frac{-\log(1-a^2)}{12}\,p^2 .
-$$
-
-仅逐份使用 §38.18 的固定卦门和标量参照，也能达到这个份数量级。取前述参照 $(1+i+j+k)/2$。两种候选的点击概率为 $(p\pm3)^2/[4(p^2+3)]$，差为 $3p/(p^2+3)$。以两概率的中点为阈值，$n$ 个独立比特的样本均值方差至多为 $1/(4n)$，切比雪夫不等式给出误判概率至多为 $1/[n(3p/(p^2+3))^2]$。因此固定成功率所需份数的量级也是 $\Theta(p^2)$。上一种二进制乘方的预算以可复用的旋量制备为前提；这里的副本预算刻画只能接收未知输入时所需的资源。
-
-对这枚固定卦门，还可以不借助方差上界，直接算出成功率的极限。令份数 $n$ 与素数 $p$ 一同增大，使 $n/p^2\to t>0$。上述两种点击概率都趋于 $1/4$。把点击总数减去两种预测均值的中点，再除以 $\sqrt{3n}/4$；在两个候选下，其极限分布分别是均值为 $\pm2\sqrt{3t}$、方差为一的正态分布。这是独立有界伯努利变量的中心极限定理。于是中点判决的成功率趋于 $\Phi(2\sqrt{3t})$，其中 $\Phi$ 是标准正态分布函数。允许联合测量时，则由 $s_p^{2n}\to e^{-12t}$ 得到极限成功率 $(1+\sqrt{1-e^{-12t}})/2$。这样，同样按 $p^2$ 增加份数时，给定的原生逐份读出与联合测量各有一条可检验的成功率曲线。
-
-## 3.4.1.1.8.9 有限次能恰好分辨的中心，也可以任意靠近恒等射线吗？ {#mirror-finite-unit-contrast}
-
-`ARGUED` 固定轴 $n=(i+j+3k)/\sqrt{11}$，记 $h(t)=\cos t+n\sin t$，按射线取 $t$ 模 $\pi$。取 $t_*=\arccos(1/\sqrt{12})$，则 $h(t_*)$ 正是上述三次操作取得满幅的中心。对任意正整数 $q$ 和整数 $a$，取
-
-$$
-t=\frac{t_*+a\pi}{q}.
-$$
-
-把 $h(t)$ 乘方到 $q$ 次便恢复 $h(t_*)$ 的射线；在镜像制备上，同一程序恢复共轭射线。此后将三步构造中的每处中心（包括最后的参照）换成这条已制备的射线，就能取得恰好为一的差值。在固定 $q$ 时，这些角按 $\pi/q$ 等距排列，随 $q$ 增大可逼近此弧上任一中心。特别地，取 $a=0$ 就给出趋于恒等射线的满幅例子。每个构造的 $t/\pi$ 都是无理数，因为 $t_*/\pi$ 无理；它们也都满足联合稠密条件。
-
-然而，这条弧上所有有限可达满幅的中心合起来至多可数。固定一个由三元操作和参照选择组成的有限程序，其带符号读数差 $D(t)$ 是有限三角多项式，因为单位四元数的乘法、共轭和射影内积的平方都是坐标多项式。在 $t=0$ 处两套输入逐射线相同，故 $D(0)=0$，方程 $D(t)^2=1$ 每周期只有有限个解。有限程序可数，取并集即得。因而在这条固定轴的任意开角区间内，恰好满幅的中心稠密且为零测集，几乎每个角都只能逼近满幅。有限分辨率的角度标定单独无法判定精确可达性。
-
-一项恰好取得满幅的制备，对小标定误差有多敏感？设程序与参照合计有 $m$ 次展开的中心出现，每个镜像的中心角距误差均至多为 $\delta$，其他种子与运算精确。在理想读数为一的那侧，输出与参照的角距至多变为 $m\delta$；在读数为零的那侧，角距仍至少为 $\pi/2-m\delta$。只要 $m\delta\leq\pi/4$，实际读数差就至少为 $\cos(2m\delta)$。角距误差可以一阶累积，满幅处的概率损失至多为 $2\sin^2(m\delta)$。
-
-在上述固定轴上可直接算出二次项。令 $x=\tan(t)/\sqrt{11}$，取代表元 $(1,x,x,3x)$。对三步程序 $U,V,W$ 及其中心参照，以镜像侧减原侧，归一化后的带符号差是
-
-$$
-D(t)=\frac{3456x^5(7x^2-1)}{(11x^2+1)^4}.
-$$
-
-在 $t=t_*$ 处有 $x=1$。把右式视为 $x$ 的函数，在此处的一阶、二阶导数分别为 $0,-2$，而 $dx/dt=12/\sqrt{11}$。在先作 $q$ 次幂的程序中，若给根角增加同轴误差 $\epsilon$，所得读数差为
-
-$$
-D(t_*+q\epsilon)=1-\frac{144}{11}(q\epsilon)^2+O(|q\epsilon|^3).
-$$
-
-该展开适用于 $q|\epsilon|\to0$；对任意方向的角距误差，前述下界可取 $m=4q$，因为三步输出中有三次展开的中心，参照再占一次。沿 $t_*/q$ 趋近恒等射线时，足够小的固定相对角误差仍容许一致的正读数差。如果允许的绝对误差区间包含零，则恒等中心就在区间内，对每个程序都给出零差值。
-
-## 3.4.1.1.8.10 原始读数已经相差一时，算术探针能保留多少？ {#mirror-ou-ray-rh-binary-transport}
+## D.5.10 原始读数已经相差一时，算术探针能保留多少？ {#mirror-ou-ray-rh-binary-transport}
 
 `MODEL` 让有序旋量比较先生成经典比特 $X$，镜像上其点击概率为 $P_+,P_-$。用同一增益 $g>0$ 把该比特转换为时钟滞后 $gX$，再从全带宽中心泊松谱抽取独立的带符号零点纵坐标 $\Gamma$。探针以概率 $(1-\cos(gX\Gamma))/2$ 输出点击 $Y=1$。只看算术探针时，两种输入的间隔满足
 
@@ -292,7 +151,17 @@ $$
 
 若先以 $O(\log p)$ 次可复用的三元操作执行上述乘方测试，则 $\Delta\to1$，全带宽点击概率趋于 $(1-F_\eta(g))/2>0$。此时足够的独立读出次数对 $p$ 有一致上界。有界谱满足 $F_B(g)<1$ 时也有这个结论。这里假设仪器能实现给定的增益和依赖预测值的偏置；所计数的是独立读出，物理时长还取决于制备、标定及每次读出的耗时。
 
-## 3.4.1.1.8.11 原生四面体中心的精确满幅读数 {#mirror-ou-ray-native-joint-subgroup}
+### 粗刻度能保留高度阈值吗？ {#ou-gate-spread-rounded-grid}
+
+`MODEL / ARGUED` 为了从射线读数恢复个别零点的高度，在六素数高斯射线实验中按重数等权抽取一个正 ζ 零点纵坐标，在整数截止 $n$ 处记 $U=\gamma/n$，只读取格号 $\lfloor(S_b(\gamma)-D_n)/h_n\rfloor$。在截高 $n$，风险是根据格号预测 $U$ 的最小期望平方误差。估计者知道截高、按重数加权的目录、格宽及该实验的偏移律；在记录实际偏移量的实验中，估计者也能读取它。格宽 $h_n$ 趋于零，且 $nh_n$ 趋于无穷。已知原点 $D_n=0$ 时，遍取这种刻度，恢复 $U$ 的最优均方风险所能达到的最小极限为 $1/12-24025/829952$，最大为 $1/12$。两种刻度都可取 $h_n\sim1/(5\sqrt n)$。 [高斯展开度与六素数门字频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-gate-selected-projective-spread)
+
+`ARGUED` 在每个固定高区间 $U\ge\varepsilon>0$，中、高两组都满足 $S_g=\ell_g-a_g/(nU)+O_\varepsilon(n^{-2})$，其中 $(\ell_m,a_m)=(4/125,22/125)$，$(\ell_h,a_h)=(1/5,2/5)$。对于渐近均匀的组内高度，位于 $\ell_g-d/n$ 的格线在 $d>a_g$ 时给出阈值 $r_g=a_g/d$。每组在这个高区间至多占相邻两格，其余格线在 $1/n$ 尺度上远离读数。阈值 $r$ 使组内方差下降 $r(1-r)/4$。取零原点时，若中、高两组都出现切分，由 $25\ell_m=4\ell_h$ 与 $nh_n\to\infty$ 必有 $r_m=11r_h/4$。按 $26/64,6/64$ 的组权重最大化方差降幅，得到 $r_h=310/1621$。偶数组的展开度 $1/(1+4\gamma^2)$ 在高区间落入零号格。舍去的低区间质量趋于 $\varepsilon$，最后可令它趋于零。[取到上下界的刻度与有限目录风险](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344638181)
+
+`ARGUED` 允许共同原点移动。取 $K_n=25\lfloor\sqrt n/25\rfloor$，在充分大的 $n$ 上用上述最优 $r_h$ 令 $h_n=(\ell_h-a_h/(nr_h))/K_n$。将原点从零移至 $1/n^2$，中、高两组的极限阈值保持，偶数组又在 $U\to1/2$ 处切分，多得的方差降幅为 $1/32$。这给出了所有已知确定性原点和粗格宽上的最小风险极限。事实上，偶数组若保留一个切分，则沿所取子列，离零最近的格线位于 $c/n^2+o(n^{-2})$，$c>1/4$。当另外两组也切分时，这个位移保持它们的极限阈值比。只有两组切分时，总降幅至多 $58/(64\cdot16)$，三组同时切分可以超过此值。若改在任意给定中心周围独立均匀抽取半宽为 $a_n$ 的原点偏移，且 $na_n\to\infty$，即使同时记录了实际偏移量，风险仍趋于 $1/12$。在高区间，格线落在展开度与其极限原子之间的概率为 $O_\varepsilon((nh_n)^{-1}+(na_n)^{-1})$。[移动原点的锐误差与 $1/n$ 尺度的极限律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344889876)
+
+`MODEL / ARGUED` 相同的格号频率可以伴随不同的高度联合分布。保持上述调好的格宽，将原点移至 $v/n$ 并隐去 $v$。用上述最优 $r_h$ 记 $v(r)=a_h/r_h-a_h/r$。一种模型固定取 $v(1/2)$，另一种依已知的等权二点分布，在 $v(1/3)$ 与 $v(2/3)$ 之间独立于所抽零点地选取位移。两者的高组在极限下都等概率占两格，另两组各自集中在两种模型共有的一个格号。两个整数格号分布的总变差距离趋于零，其高度恢复风险却分别趋于 $119/1536$ 与 $17/216$。在第二种模型中，一并记录偏移量可把极限风险降至 $5/64$。[给定格号的条件均值与记录偏移量的收益](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345237780)
+
+## D.5.11 原生四面体中心的精确满幅读数 {#mirror-ou-ray-native-joint-subgroup}
 
 `ARGUED` 对原生中心 $H=(1+i+j+k)/2$ 还可精确描述全部成对输出。在射线群中令 $K=\{1,i,j,k\}$，整体符号按同一射线识别，则 $K$ 是克莱因四元群。四面体旋转群是 $G=K\rtimes\langle H\rangle$，商 $G/K$ 为三阶循环群。每个种子对在两个商分量中互逆，因此成对输出落在
 
@@ -304,7 +173,7 @@ $$
 
 `CERT` 从同一个输入 $1$ 出发，§38.18 的地址 $(1,6,15,10,42)$ 分别单独制备出 $1,i,j,k,H$ 的射线。以这些带标签的射线及其镜像为种子，精确四元数遍历给出上述 $48$ 对。特别地，$K\times K$ 的每一对都精确可达，可在标量读数上得到一与零的完全分离。
 
-## 3.4.1.1.8.12 哪些四维射线目录确实需要第二次合成？ {#mirror-ou-ray-ternary-depth-classification}
+## D.5.12 哪些四维射线目录确实需要第二次合成？ {#mirror-ou-ray-ternary-depth-classification}
 
 `ARGUED` 固定有限个带标签的射线，并将重复射线合为一个顶点。比较这个目录与其指定的镜像，允许对已有制备执行三元运算并与原目录中的射线比较。若张成空间为四维且镜像属于不同的保定向等价类，那么一次运算足够，唯一的例外形状是**一条中心射线连向三条或四条彼此正交的叶射线**。在例外形状中恰需两次。这里的“连向”指实内积非零。
 
@@ -316,7 +185,7 @@ $$
 
 `CERT` 作为有限复算，取全部 $12$ 条 Hurwitz 单位射线，四条来自坐标轴，八条来自模整体符号的半整数单位。逐一检查所有子集，满秩子集中有 $3410$ 个只需一次，$120$ 个恰需两次，另有 $3$ 个与其镜像保定向等价。
 
-## 3.4.1.1.8.13 成对零点的算术投影能否读出镜像符号？ {#mirror-ou-ray-rh-biased-comparison}
+## D.5.13 成对零点的算术投影能否读出镜像符号？ {#mirror-ou-ray-rh-biased-comparison}
 
 `MODEL` 由 [@thm-ou-ch03-imported-rh]，使用本章全带宽、以零为中心的带符号零点泊松谱 $F_\eta(t)=\mathbb E\cos(t\Gamma)$。在星形目录上，设接口能把有序射影读数相对两种预测平均值的偏差直接转成带符号滞后。增益为 $g>0$，两个镜像给出相反的滞后 $\pm\lambda$，其中 $\lambda=8g|wxyz|$。零点配对使 $F_\eta$ 为偶函数，因此从零开始的这一个谱读数对两个符号完全相同。
 
@@ -335,34 +204,573 @@ $$
 
 在矩形星形例 $h=q_+$ 及其镜像上，$xy=wz$ 给出一种制备的单次概率为 $p=\sin^2a\sin^2b$，另一种为零。$M$ 次原始点击的全变差距离恰为 $1-(1-p)^M$：除全零记录外的每个记录都只可能来自第一种制备。如果要求另一种制备下绝不误报，“至少一次点击”便使漏检概率达到可取的最小值 $(1-p)^M$。因此当 $a=b$ 趋零，固定漏检水平的样本量按 $a^{-4}$ 增长。前段中泊松谱给出的对数因子对应能直接控制连续滞后的仪器；它的增益和该控制精度是额外的物理输入。
 
-## 3.4.1.1.8.14 有符号旋量比较的原生参照 {#mirror-ou-native-signed-spinor-reference}
+<a id="mirror-octahedral-phase-readout"></a>
 
-`ARGUED` 若能另外制备一个参照旋量，最灵敏的有符号比较可用两条原生指令达到。记两个有序补角为 $U,V$，$p=\sin a\sin b>0$。对任一单位参照 $E$，两次 $\kappa_\Omega$ 读数之差的模至多为 $|U-V|/2=p$。取 $E$ 平行于 $U-V$ 即可取等。用实际第四角 $C$ 作参照时差为 $p^2$，因而选择参照能改变短边实验中的首项阶数。
+**配对零点能分辨几种八面体闭路？** `MODEL / ARGUED` 取 §38.18 从 $1$ 可达的六条带符号坐标轴作为顶点。用短大圆弧连接相邻正交顶点，并沿每条弧水平输运。所得八面体球面上的每条整系数闭边链都界定一个整系数面链，两种填充相差整个球面的整数倍。每个有向面的面积为 $\pm\pi/2$，故面积模 $4\pi$ 的类给出恰好八个霍普夫相位 $e^{ik\pi/4}$，$0\le k<8$。取使一个面贡献正相位的绕向，重复寄存器 $42$ 所给的顶点回路即可达到各类。覆盖八个面的有向整球面在相位中回到 $1$。这套输运使用六十四门制备的顶点和另行实施的水平提升。[六轴可达轨道与寄存器 42](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-hurwitz-orbit)
 
-在 $q_+=e^{iu}e^{jv}$ 上，差向量正交于 $Q,A,B$，这一点在将 $Q$ 左移到单位旋量后就是叉积的正交性。$iQj$ 也正交于这三个向量。具体地，$e^{iu}e^{jv}$ 的四个坐标是两对圆坐标 $(\cos u,\sin u),(\cos v,\sin v)$ 的乘积；在 $iQj$ 中，两对因子各自旋转了一个直角。$Q,A,B$ 分别保留原先的两对因子、第一对因子和第二对因子，因此三个内积均为零。三者线性无关，故 $iQj$ 张成所需法线。地址 $(1,39)$ 实现 $Q\mapsto-iQj$，达到最优差。在 $q_-$ 上交换两因子，地址 $(1,55)$ 给出参照 $-jQi$。这里需要能从同一输入另行制备参照，且知道所用的乘法次序。
+`CERT` 设仪器将返回相位 $e^{i\phi}$ 的主角大小 $d(\phi)=\arccos(\cos\phi)$ 转为实延迟 $gd(\phi)$，读取对称零点分布的余弦均值。无论采用多少个无偏置增益，$k$ 与 $-k$ 的读数始终相同。取实际第一对零点 $\pm\gamma_1$，标定 $g=1/\gamma_1$ 后单次均值只取 $1,1/\sqrt2,0,-1/\sqrt2,-1$。如需恢复八个方向类，在第二次制备中先接上同向两次面回路，再取主角并测均值。两种制备给出 $(\cos\phi,-\sin\phi)$。枚举正八边形的八个坐标对，最大范数下最小间隔为 $1/\sqrt2$，故每坐标的绝对误差严格小于 $1/(2\sqrt2)$ 即可唯一定类，等号时最近两点的中点可同时相容。若用表值 $\widehat\gamma_1=14.134725142$ 的倒数标定，每坐标额外误差至多为 $\pi(3\times10^{-9})/\widehat\gamma_1<6.7\times10^{-10}$。冻结的临界线声明给出实部，纵标精度取自零点表。[冻结的临界线声明](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) · [Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-`CERT` 若只准使用该输入的原生轨道作参照，则在 $q=(4+2i+2j+k)/5$ 上，枚举 $288$ 个旋量得到有符号最佳差 $16/25$，第四角的差为 $256/625$。在相同轨道上，以射影重叠比较时最佳差为 $377856/390625$，实际第四角本身即达到该值。
+对宽度一的全谱中心泊松权，可用同一个几何参考，取 $g=0.1/\pi$。设 $d_k=\min(k\bmod8,(-k)\bmod8)$。两次延迟为 $(d_k,d_{k+2})/40$。八种整数对依次为 $(0,2),(1,3),(2,4),(3,3),(4,2),(3,1),(2,0),(1,1)$。每对不同类至少有一个坐标相差 $1/40$，且每个延迟都在 $[0,0.10]$ 内。由该区间的斜率界，两个归一均值组成的最大范数间隔大于 $1.34/40$，每坐标绝对误差小于 $1.34/80$ 足够。[全谱斜率的有限零点与谱尾证书](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
 
-`ARGUED` 如果制备装置没有说明采用哪种乘法次序，仍可预先固定一份参照门字目录。对任一锐角矩形，坐标直接给出
+<a id="mirror-s-arc-octant-clock-grid"></a>
+
+**恒速 S 弧能否精确给出一个八分体的返回相位？** `MODEL / ARGUED` 把 §38.18 的平面截面置于以外圆圆心为原点的复坐标中。外半圆半径为 $R$，内侧 S 弧的两段半径为 $pR,(1-p)R$。在同一平面弧速 $v$ 下，两条路径均用时 $\pi R/v$，首段占 S 弧时长的比例为 $p$。现在测量 S 弧的水平提升相对于外弧的纤维相位，取其主角大小。这个测量需要选定霍普夫联络及坐标尺度。对于等分 $p=1/2$，已有通量公式给出 $\Phi_R=\pi R^2/(1+R^2)$。故单位直径截面按原尺度 $R=1/2$ 给出 $\pi/5$，将坐标半径标定为 $1/\sqrt3$ 后精确给出一个八分体的 $\pi/4$。这两种标定下，S 弧与各自的外弧均同时到达。[S 弧的相对通量](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration) · [一个八分体的水平提升](#mirror-octahedral-phase-readout)
+
+若改用本章的 Cayley 标定 $R=|(\rho-1)/\rho|=1$，该等式由冻结的临界线声明给出。令 $x=2p-1$，相对角为 $\Phi_1(p)=(\pi/2)(1-\sqrt2\,x/\sqrt{1+x^2})$。在 $0<p<1$ 上严格递减，因此精确匹配 $\pi/4$ 的换向时刻唯一，$p_*=(1+1/\sqrt7)/2$。这匹配的是两个实验的纤维相位幅角，平面恒速是 S 弧实验的时钟约定。[冻结的临界线声明](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
+
+`ARGUED` 若控制器在 $N$ 个等时间隔中只能在第 $m$ 拍换向，相应设置两段半径使 $p=m/N$，两路总用时仍相等。设 $e_N=\min_{1\le m<N}|\Phi_1(m/N)-\pi/4|$。每个有限 $N\ge2$ 都有 $e_N>0$，且 $\liminf_{N\to\infty}N^2e_N=7\pi/32$。为见此，令 $j=2m-N$。$N,j$ 同奇偶。两者皆奇时 $N^2-7j^2\equiv2\pmod8$，皆偶时其差被 $4$ 整除，并且无理性排除零。对满足 $m/N\to p_*$ 的序列，
+$$
+N^2|m/N-p_*|=\frac{|N^2-7j^2|}{2\sqrt7\,|1+\sqrt7 j/N|},\qquad |\Phi'_1(p_*)|=\frac{7\sqrt7\pi}{16}.
+$$
+任何 $N^2 e_N$ 有界的子序列都要求最优分点趋于 $p_*$，故由分子至少为 $2$ 得下界。取 $N+j\sqrt7=(3+\sqrt7)(8+3\sqrt7)^k$，其范数恒为 $2$，两分量皆奇且 $j/N\to1/\sqrt7$，从而达到极限下界。`CERT` 第 $31$ 拍换向、共 $45$ 拍时，残差约为 $0.000339485$ 弧度。这个二次阶是特定拍数子序列的最优尺度。
+
+<a id="mirror-s-arc-rational-clock-split"></a>
+
+[同一圆弧展度、端点与实验室总时能给出哪些随行钟读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
+
+<a id="mirror-s-arc-fixed-clock-field"></a>
+
+[同一对端点的全部 S 弧能测出空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-fixed-clock-field)
+
+<a id="mirror-s-arc-translated-clock-field"></a>
+
+[分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
+
+<a id="mirror-s-arc-translated-orthogonal-response"></a>
+
+[平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
+
+<a id="mirror-s-arc-reunion-gyroscope"></a>
+
+[两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
+
+<a id="mirror-s-arc-proper-speed-budget"></a>
+
+[速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
+
+<a id="mirror-s-arc-reunion-clock-field"></a>
+
+[只读重逢时的钟，沿途的哪一项区域差异会消失？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
+
+<a id="mirror-s-arc-rindler-reunion"></a>
+
+[加速实验室中的两只钟何时给出不同的读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
+
+<a id="mirror-s-arc-local-speed-reunion"></a>
+
+[沿途只维持当地静止观察者测得的恒速，怎样在同一事件对钟？](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
+
+<a id="mirror-s-arc-two-speed-curvature"></a>
+
+[同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
+
+<a id="mirror-s-arc-planar-tidal-clock"></a>
+
+[只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
+
+<a id="mirror-s-arc-two-speed-all-radii"></a>
+
+[如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
+
+<a id="mirror-s-arc-finite-radii-rms"></a>
+
+[只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
+
+<a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
+
+[在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
+
+<a id="mirror-s-arc-absolute-ring-lapse"></a>
+
+[如果保留两个绝对钟面读数，是否还需要一系列半径？](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
+
+<a id="mirror-s-arc-null-speed"></a>
+
+[能否在一个固定半径上找出让两路恰好等时的速度？](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
+
+<a id="mirror-s-arc-rational-equatorial-budget"></a>
+
+[极小圆弧体的有理时间—空间分配，何时能由随行钟实际读出？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
+
+<a id="mirror-s-arc-unmatched-clock-laws"></a>
+
+[丢掉逐条配对后，圆弧展度与走钟率还能检验同一组路线吗？](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
+
+<a id="mirror-s-arc-sharp-velocity-dispersion"></a>
+
+[一条已配对的钟记录至少需要多少速度变化？](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
+
+<a id="mirror-s-arc-unpaired-clock-confidence"></a>
+
+[计时有误差、两批样本数不等时，能以多大置信度检出不相容？](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
+
+<a id="mirror-s-arc-three-preparation-measures"></a>
+
+[相同到达时刻能否确定观察者读到的钟率分布？](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
+
+<a id="mirror-s-arc-preparation-threshold-spacing"></a>
+
+[两道不同的钟率阈值是否总能区分三种制备，间距又影响哪种误差？](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
+
+<a id="mirror-s-arc-observer-window-lune"></a>
+
+[转动记忆窗、反转球面月牙和记录路径，会分别改变哪个读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
+
+<a id="mirror-s-arc-lune-gram-width"></a>
+
+[知道实 Gram 行列式和手性，还能否把窄月牙误判成宽月牙？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
+
+<a id="ou-memory-lune-assisted-fringes"></a>
+
+[只读记忆窗内的标记，还能测到月牙的相位吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
+
+<a id="mirror-s-arc-stationary-meridian-pin"></a>
+
+[相同到时与驻作用能否一起选出唯一经线？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
+
+<a id="mirror-s-arc-unread-cut"></a>
+
+[终点只读一次，中途多作一次正交标记，什么条件能保证两种读数等价？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
+
+<a id="mirror-s-arc-ordered-luders-cuts"></a>
+
+[沿两条读出轴各切一次，互换次序能在终点看出来吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
+
+<a id="mirror-s-arc-retained-clock-angle"></a>
+
+[观察者若把两次选择都记下来，能从记录中标定圆弧展度吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
+
+<a id="mirror-s-arc-two-cut-transport"></a>
+
+[若两次切割之间存在未知输运，记录保留到哪一步才能区分旋转方向？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
+
+<a id="mirror-s-arc-two-cut-affine-transport"></a>
+
+[中间装置也能重置状态时，怎样分清它传递的信息与自身偏置？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
+
+<a id="mirror-s-arc-fractran-click-memory"></a>
+
+[整除门能生成给定的点击频率，连续两次点击会有怎样的关联？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
+
+<a id="mirror-s-arc-hexagram-click-memory"></a>
+
+[只用六十四卦门改变旋子，一个九次点击的二十五拍周期需要多少记忆？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
+
+<a id="mirror-s-arc-rotor-finite-click-test"></a>
+
+[观察多少拍，能排除旋子只凭当前状态生成这条记录？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
+
+<a id="mirror-s-arc-click-bit-errors"></a>
+
+[如果观察者会记错一位，排除无辅助记忆的门表还需要读多久？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
+
+<a id="mirror-s-arc-reunion-spin-fringe"></a>
+
+[等固有时的两条路线会产生多深的干涉条纹？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
+
+<a id="mirror-s-arc-speed-permutation-spin"></a>
+
+[在同一条 S 导轨对调快段的位置，两只钟和矢量陀螺都能相同吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
+
+<a id="mirror-native-cyclic-spin-clock"></a>
+
+[读数从门字的哪一拍开始，会改变干涉仪对输运次序的判断吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
+
+<a id="mirror-native-three-axis-clock-semigroup"></a>
+
+[若把一次与两次的等价要求放在不同长度的弧上，可以得到哪些连续的三轴读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
+
+<a id="mirror-native-cyclic-corner-time"></a>
+
+[两种门词对所有输入的末端作用都相同，其较长路线的中点也能成为有限钟时的直角吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-corner-time)
+
+<a id="mirror-native-correlated-step-directions"></a>
+
+[两步共用一次方向选择时，什么条件能让同一观察者把它们读作一步？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-correlated-step-directions)
+
+<a id="mirror-native-one-two-random-frames"></a>
+
+[只记录一个端点时重合的一步门和两步门，可以用一根坐标轴分辨吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-random-frames)
+
+<a id="mirror-native-one-two-chiral-readout"></a>
+
+[同一个双侧输运若由一门或两门实现，哪一种相位测量还能看出差别？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-chiral-readout)
+
+<a id="mirror-native-three-axis-coherent-cut"></a>
+
+**两段正交弧与直达弧等时，在接缝读取一次路径标号，会改变末端概率吗？** `MODEL` 使用[三轴的对数弧钟](#mirror-native-three-axis-clock-semigroup)。等长的两段锐角短弧在中点正交，直达弧角满足 $\cos c=\cos^2a$，故 $T(c)=2T(a)$。现在另行制备三个正交模式作为坐标轴标号 $0,1,2$ 的相干载体。令 $S$ 将标号循环前移一位，$S^{-1}=S^2$。只给正反两个移位指派复振幅 $u,v$，则 $uS+vS^{-1}$ 的酉性要求 $u\bar v=0$ 且 $|u|^2+|v|^2=1$。这是因为其伴随乘积中 $I,S,S^2$ 线性无关。要让两个方向在这个三模式空间内相干分支，可以再给保持原标号的振幅。
+
+`ARGUED` 等权模式上的正交投影为 $\Pi=(I+S+S^2)/3$。选定耦合频率 $\omega>0$，令传播算符为 $U(t)=I+(e^{-i\omega t}-1)\Pi$。选 $\cos a=e^{-\pi/(K\omega)}$，每段弧钟 $T(a)=-K\log\cos a=\pi/\omega$。每半程于是施以有理矩阵 $I-2\Pi$，整程为恒等。以模式 $0$ 入射，中点到三个模式的振幅为 $1/3,-2/3,-2/3$。若中点保持相干，回到 $0$ 的三条路线振幅相加为 $1$。若在中点理想测量标号并舍弃读数，第二段的条件返回率与第一段的相应到达率相同，最终返回率为
 
 $$
-iQj=(z,-y,-x,w),\qquad jQi=(-z,-y,-x,-w),\qquad
-|\langle iQj,jQi\rangle|=\cos a\cos b .
+\left(\frac19\right)^2+2\left(\frac49\right)^2=\frac{11}{27}.
 $$
 
-等式来自 $1-2(x^2+y^2)=\cos a\cos b$。因此固定只执行 $(1,39)$，在其中一种制备上得到最优差 $p=\sin a\sin b$，在另一种上得到 $p\cos a\cos b$。短边极限中，这一条固定门字对两种制备的分辨率与最优值之比都趋于一。要在每个有限正尺度上都精确取到最优差，可在独立制备上分别执行 $(1,39)$、$(1,55)$，取两次测得的差的模中较大者。
+若中点操作为 $\rho\mapsto\lambda\rho+(1-\lambda)\operatorname{diag}\rho$，$0\le\lambda\le1$，返回率为 $(11+16\lambda)/27$。外部钟时、两段传播与初末探针均固定。这个有限路径振幅和采用指定的三模式耦合与中点操作，原生门给出其中的循环标号。
 
-两条是达到这种逐点最优性的最小固定目录。每个参照门字都是实线性正交映射 $Q\mapsto H Q$，这里 $H$ 指其四维矩阵。在 $q_+$ 开参数区中，取等要求 $HQ=\pm iQj$。两个单位向量都连续，符号在连通开区内恒定。任选两个不同的 $u$ 与两个不同的 $v$，四个输入是两组圆坐标基向量的张量乘积，张成整个实四维空间。因此这样一个 $H$ 已在整个空间等于固定符号的 $Q\mapsto iQj$。在 $q_-$ 上，所需法线与它的内积绝对值为 $\cos a\cos b<1$，不可能处处取等。目录的最小性限于固定线性门字和这两种未标明的制备。
+<a id="mirror-native-three-mode-prime-visibility"></a>
 
-`ARGUED` 同一个定向符号可用于整份有符号旋量目录。已知有限个带标签制备的全部两两 $\kappa_\Omega$，把它们换成实内积矩阵 $G$。若旋量张成四维，取有序四元组 $I$，使其主子式 $\det G_{I,I}$ 在所有四元组中最大。记 $M_I$ 为这些行组成的四维坐标矩阵。一次有序三元比较选定 $D_I$ 的符号后，对任何其他有序四元组 $J$ 均有
+**素数回声能区分谱相位平均和中点记录吗？** `MODEL` 采用上面的等时三模耦合器，三条路径对返回振幅的权重为 $w=(1,4,4)/9$。在中点给模式 $j$ 施加相位 $e^{id_j\Gamma_j}$，带符号纵坐标取自居中、宽度为一的泊松零点谱。记 $M(s)=\mathbb E\cos(s\Gamma)=Y(s)/Z$。每轮随机选定共享分组，同组使用一次抽取，各组独立抽取。记模式 $i,j$ 同组的概率为 $c_{ij}$。另以概率 $1-\lambda$ 独立测量中点模式标签并丢弃结果。取 $(d_0,d_1,d_2)=(0,s,-s)$，固定几何钟时，扫描相位增益。中点操作将第 $i,j$ 个非对角元乘以 $\lambda\mathbb E e^{i(d_i\Gamma_i-d_j\Gamma_j)}$，因此返回概率为
+$$
+ P(s)=\frac{11}{27}+\frac{\lambda}{81}
+ \left(16M(s)+32\bigl(c_{12}M(2s)+(1-c_{12})M(s)^2\bigr)\right).
+$$
+零延迟值 $P(0)=(11+16\lambda)/27$ 标定剩余可见度。若仪器保留每轮实际抽取的纵坐标，在第二段前施加相应逆相位，则所有延迟都恢复这个返回概率。中点标签若被完整测量并丢弃，即使逆转相位，返回概率仍为 $11/27$。[等时耦合器与中点测量](#mirror-native-three-axis-coherent-cut)
+
+`ARGUED` 在 $s_*=\log(2)/2$ 处，仅共享对所对应的项到达首个素数。斜率右限减左限为 $(64/81)\lambda c_{12}J$，其中 $J=\log(2)/(\sqrt2 Z)$。一般地，给模式 $i,j$ 施加相反延迟，剩余模式的延迟置零，斜率跳跃为 $4\lambda w_iw_j c_{ij}J$。当 $\lambda>0$ 时，轮换三次即可恢复三个两两共享率。共享率描述的是抽取机制，独立抽取时恰好抽中同一纵坐标也已计入独立项。[配对零点显式公式与斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`CERT` 对模式 $1,2$，取 $d=10^{-3}$，用 $(P(s_*+d)-2P(s_*)+P(s_*-d))/d$ 估计跳跃。只要每个概率的绝对误差至多为 $10^{-4}$，跳幅误差就小于 $0.93$。由 $0.04586<Z<0.04614$ 及显式公式，在 $[0.28,0.73]$ 避开素数回声的位置，有 $|M''|\le(Z+2\cosh(0.365)+(1-e^{-0.56})^{-1})/Z<110$。在 $s_*$ 两旁 $0.01$ 之内取半宽 $0.05$ 的对称割线，由 $|M|\le1$ 得 $|M'|\le20+110(0.05)/2<23$。代入返回概率公式，这个邻域中跳点两侧的 $|P''|<527$。三点跳幅估计的总误差至多为 $527d+4\times10^{-4}/d$。当 $\lambda=1$ 时，$c_{12}=0$ 的跳幅为零，$c_{12}=1$ 的跳幅大于 $8$，阈值 $4$ 可区分这两种制备。[完整零谱的归一化界](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate)
+
+对一个三模输入只施加一次这样的对角相位通道，即使遍历全部延迟和末端测量，结果也只依赖两两共享率。当 $\lambda=0$ 时，每种分组混合对应的平均通道都会完全消去模式间的相干性。单凭该通道，三者全共享比例 $q$ 的可行区间是 $[0,1]$。可见度为正时，通道能确定三个两两共享率。固定一组可行的两两共享率后，$q$ 的精确可行区间为
+$$
+\max\!\left(0,\frac{c_{01}+c_{02}+c_{12}-1}{2}\right)\le q\le\min_{i<j}c_{ij}.
+$$
+因为仅一对共享的三个比例为 $c_{ij}-q$，全独立比例为 $1-\sum_{i<j}c_{ij}+2q$。例如，$1/4$ 全共享、$3/4$ 全独立，与三种仅一对共享各占 $1/4$、全独立占 $1/4$，会产生完全相同的通道。这个歧义针对一次相位通道读出。[三台探测器的实验](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions)还测量三台联合点击的概率。
+
+<a id="mirror-native-three-mode-joint-phase"></a>
+
+**同一轮内的两枚探针能确定剩余的三者全共享比例吗？** `MODEL` 将两枚可区分的三模探针制备在 $(|0,1\rangle+|2,2\rangle)/\sqrt2$。对两探针分别施加同一个对角相位变换，模式 $j$ 的相位为 $s\Gamma_j$，在同一轮内两者使用**同一组实际抽取的纵坐标** $(\Gamma_0,\Gamma_1,\Gamma_2)$。联合投影回制备的叠加态，成功概率为 $(1+C)/2$，其中 $C=\mathbb E\cos(s(\Gamma_0+\Gamma_1-2\Gamma_2))$。这里需要相干制备和联合测量。若两条历史的相干项具有固定的已知可见度 $v>0$，则实测对比为 $vC$，零延迟可标定 $v$。
+
+`ARGUED` 记 $a=M(s)$、$b=M(2s)$。五种分组按全共享、仅 $01$ 共享、仅 $02$ 共享、仅 $12$ 共享、全独立排列，各自的对比为 $1,b^2,a^2,a^2,a^2b$。代入[两两共享率](#mirror-native-three-mode-prime-visibility)得
+$$
+ C=a^2b+c_{01}(b^2-a^2b)+(c_{02}+c_{12})(a^2-a^2b)+qA,\qquad
+ A=(1-b)(1+b-2a^2).
+$$
+由于 $1+b=2\mathbb E\cos^2(s\Gamma)$，该系数等于 $2(1-b)\operatorname{Var}(\cos(s\Gamma))$，由此可以直接判定本探针是否退化。如果为第二枚探针独立重抽整组三个纵坐标，得到的是两份单次通道的乘积，单次读出的歧义依然存在。
+
+`CERT` 在 $s=1/20$ 处，[完整零谱插值](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate)给出 $0.0892<a<0.1021$、$-0.1566<b<-0.1440$。取 $h=1/10$，在 $h/2,h$ 两处代入已有的 $1-M$ 界，并使用相同的 $Z$ 和 $Y(h)$ 标定区间。由端点代入得 $0.94<A<0.98$。两两共享率和谱标定精确时，若 $C$ 的绝对误差至多为 $\eta$，则 $q$ 的误差至多为 $\eta/0.94$。对于 $c_{01}=c_{02}=c_{12}=1/4$、$q$ 各为 $1/4$ 与 $0$ 的两种制备，联合投影概率相差 $vA/8>0.1175v$。将这一组联合读数与三个两两共享率结合，即可确定全部五种分组的比例。
+
+<a id="mirror-native-three-mode-partition-visibility"></a>
+
+**若每种分组的可见度都未知，要用几枚探针才能确定共享比例？** `MODEL` 每轮以概率 $p_\pi$ 选择分组 $\pi$，按上述方式抽取三个带符号的纵坐标。同轮所有探针使用这一组纵坐标。给定 $\pi$，每枚探针以概率 $v_\pi$ 保留相干性，否则其模式完全退相干。给定分组后，各探针的退相干事件相互独立，也独立于纵坐标。每种分组的可见度对所有模式对和延迟都相同，包括零延迟。若两条模式历史恰在 $r$ 枚探针上不同，则它们的非对角元乘以各分组相位因子的加权和，权重为 $p_\pi v_\pi^r$。因为每一处标签不同都需要该探针的非对角元得以保留。
+
+`CERT` 即使所有可见度都严格为正，也有两种制备使**至多两枚并行探针的全部实验**得到相同结果。按全共享、仅 $01$ 共享、仅 $02$ 共享、仅 $12$ 共享、全独立排序，分别取 $m=(4,2,2,2,5)$ 和 $m=(2,4,4,4,1)$，并令
+$$
+p_\pi=m_\pi^2/53,\qquad v_\pi=1/m_\pi.
+$$
+在 $r=1$ 时，两种制备的总权重均为 $15/53$，共享任一指定模式对的分组权重和均为 $6/53$。这两个数确定任意延迟下仅一个标签不同的相干项。在 $r=2$ 时，两种制备的每个分组权重均为 $1/53$。对角元也相同，所以任意并行输入态和末端测量都无法区分两者。取三探针叠加态 $(|0,0,0\rangle+|1,1,1\rangle)/\sqrt2$，将延迟全设为零，再投影回制备态。对比为 $\sum_\pi p_\pi v_\pi^3$，两种制备的投影概率恰好相差 $3/1060$。
+
+`ARGUED` 在可见度均为正的一般情形下，三枚并行探针也足够。对 $r=2,3$ 各做五种设置，分别重建五个权重 $x_\pi=p_\pi v_\pi^r$。每次使用在**全部** $r$ 枚探针上标签都不同的两条历史的等幅叠加。需要将较短的相位实验扩展到 $r$ 枚时，在每枚新增探针上为两条历史分配相异标签，延迟置零。这些探针仍经历退相干。所有延迟均为零时，由对比 $2P-1$ 读出总量 $X=\sum x_\pi$。依次选三个模式对，在第一枚探针的两个标签上施加相反延迟 $s,-s$，其余探针的延迟为零。记 $a=M(s)$、$b=M(2s)$、$B_{ij}=\sum_{\pi:i\sim_\pi j}x_\pi$，则对比为 $a^2X+(b-a^2)B_{ij}$。最后对两枚探针使用[两历史的联合设置](#mirror-native-three-mode-joint-phase)，其余探针延迟为零，得到对比
+$$
+ a^2bX+B_{01}(b^2-a^2b)+(B_{02}+B_{12})(a^2-a^2b)
+       +(1-b)(1+b-2a^2)x_{\rm all}.
+$$
+在 $s=1/20$，完整零谱的界给出 $|b-a^2|>0.15$ 和 $(1-b)(1+b-2a^2)>0.94$。三组两两共享权重与 $x_{\rm all}$ 通过减法确定五个权重。将两次重建的结果记为 $y_\pi=p_\pi v_\pi^2$ 和 $z_\pi=p_\pi v_\pi^3$。当 $y_\pi>0$ 时，得到 $v_\pi=z_\pi/y_\pi$、$p_\pi=y_\pi^3/z_\pi^2$。若所有可见度均为正，这十种设置可确定全部分组概率及每个正概率分组的可见度。此时 $y_\pi=0$ 意味着该分组的概率为零，其可见度可以取任意正值。若允许零可见度，剩余质量 $1-\sum_{y_\pi>0}p_\pi$ 可以任意分配给 $y_\pi=0$ 的分组，其中分到正质量的分组必有零可见度。
+
+<a id="mirror-native-three-mode-dictionary-tags"></a>
+
+**若不同抽取可以相关，观测到相同纵坐标就能确认它们共用一次抽取吗？** `MODEL` 取一个有限的带符号零点纵坐标表，三个模式的边缘分布均为 $\mu(g)>0$，并设完整的三元联合分布 $P$ 已知。比例为 $q$ 的试验把从 $\mu$ 抽取的一项同时赋给三个模式。其余试验分别为三个模式赋值，允许使用具有这些边缘分布的任意联合分布。此时精确可行区间是
+$$
+ 0\le q\le\min_g P(g,g,g)/\mu(g).
+$$
+从每个对角原子减去 $q\mu(g)$ 后须有非负剩余测度。反之，若 $q<1$，将剩余测度除以 $1-q$，即得所需的联合分布。若 $q=1$，则全部质量必落在对角线上并服从 $\mu$。例如，将带符号的泊松零点谱限制到首对 $\pm\gamma_1$。三次独立公平符号抽取，与在 $1/4$ 的试验中共享同一公平符号、其余试验均匀取六种非恒定符号三元组，有相同的三元分布。可行区间为 $[0,1/4]$。凡使用这一组三元值且只响应其数值的相位探针，无论有多少枚，其统计量在这两种制备中均相同。
+
+`ARGUED` 即使不同组所赋的纵坐标彼此相关，仍可在制备源标定全部五种共享比例。对每次实际抽取独立生成一个已知偏置 $p$ 的伯努利标签，它与纵坐标及共享分组均独立。凡使用同一次抽取的模式都复制该标签。每轮标定都读出三个源端标签 $T_i$，保留全部试验。记 $X_i=T_i-p$。设模式 $i,j$ 同组的概率为 $c_{ij}$，三者全共享的概率为 $q$，则
+$$
+ \mathbb E(X_iX_j)=p(1-p)c_{ij},\qquad
+ \mathbb E(X_0X_1X_2)=p(1-p)(1-2p)q.
+$$
+当仅一对共享或全部分开时，三重积中总有一个独立且均值为零的单项。三者全共享时，得到伯努利变量的三阶中心矩。对每次抽取取两个新公平比特的逻辑与即可实现 $p=1/4$，两个系数为 $3/16$ 和 $3/32$。三个仅一对共享的比例为 $c_{ij}-q$，全部分开的比例为 $1-\sum_{i<j}c_{ij}+2q$。这种标定须在源端取得抽取与模式之间的分配信息，相干路径中不必测量实际占据的模式。
+
+对于公平标签，令 $S_i=2T_i-1$。三个符号同时翻转保持其联合律，得到
+$$
+ \Pr(S=s)=\frac18\left(1+\sum_{i<j}c_{ij}s_i s_j\right),\qquad s_i\in\{-1,1\}.
+$$
+故两两共享率相同的制备用公平标签产生完全相同的三标签记录。引入偏置即可得到所缺的三阶矩。[固定两两共享率时的单次读出歧义](#mirror-native-three-mode-prime-visibility)
+
+<a id="mirror-native-three-record-phase-mixtures"></a>
+
+**即使读到了三条路径的全部记录内积，仅凭一次接缝前后的路径测量，能断定是哪种机制产生了它们吗？** `MODEL` 在[等时三模式接缝](#mirror-native-three-axis-coherent-cut)处，标号 $j$ 保持不变，同时环境进入单位态 $e_j$。实验可任意制备和测量路径，环境在这次使用后被舍弃。若 $G_{jk}=\langle e_j,e_k\rangle$ 对第二变量线性，路径输入矩阵的 $jk$ 元就乘以 $G_{kj}$。对于一组随机的单位复数 $z_j$，逐路施加相位 $z_j$，再对随机选择取平均，也得到这种形式，其中 $G_{jk}=\mathbb E(\bar z_j z_k)$。
+
+`ARGUED` 对三个标号，每一个正半定、对角为一的复相关矩阵都有单位相位的概率混合分解。取书中给出的分解后，随机相位通道在每个矩阵单位 $|j\rangle\langle k|$ 上和环境模型给出相同的系数 $G_{kj}$。这组矩阵单位是整个算子空间的一组基，两种演化因此在任意路径输入上相等。张量恒等通道后仍相等，故带辅助量子系统的实验也有同样的统计。[三阶相位分解](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-omega-phase-correlation)
+
+因此即使探针带辅助量子系统，任意只经过一次接缝的路径实验也能由相应的随机相位模型重现。给定具体的相位噪声分布时，观测到的内积仍可能排除该分布。重复使用同一环境时，跨次相关需要另行测量。[复相关矩阵的极点，Li 与 Tam](https://doi.org/10.1137/S0895479892240683) · [低维退相干通道，Buscemi 等](https://doi.org/10.1103/PhysRevLett.95.090501)
+
+<a id="mirror-native-three-axis-record-tomography"></a>
+
+**两段演化结束后，若返回原端口的概率为 $11/27$，能据此判定观察者在中点保存了路径标号吗？** `MODEL` 在[等时三模式接缝](#mirror-native-three-axis-coherent-cut)处，让标号 $j$ 留下单位环境记录 $e_j$，装置保持该模式。返回同一端口的三条路径具有正振幅 $w=(1,4,4)/9$。取内积对第二个变量线性，记 $G_{jk}=\langle e_j,e_k\rangle$。正交记录给出返回率 $11/27$。另一种制备取 $e_0=e_1=e$、$e_2=e^{i\phi}e$，$\cos\phi=-1/5$。其返回率也是 $|5+4e^{i\phi}|^2/81=11/27$。后一制备的三种环境态共用一条射线，校正第三路相位便可恢复满幅返回。
+
+`ARGUED` 增加三块标定的相位片，给三个标号分别加相位 $0,t,3t$，逐次制备同一组记录。令 $m=(0,1,3)$，返回率成为
 
 $$
-D_I=\det M_I,\qquad D_J=\frac{\det G_{I,J}}{D_I},\qquad
-|D_I|=\sqrt{\det G_{I,I}} .
+P(t)=\left\|\sum_{j=0}^2 w_j e^{im_jt}e_j\right\|^2
+=\frac{11}{27}+2\operatorname{Re}\sum_{j<k}w_jw_kG_{jk}e^{i(m_k-m_j)t}.
 $$
 
-因为交叉子矩阵 $G_{I,J}=M_I M_J^\top$，所以可以用两两读数以及这一个符号求出所有有序三元终点读数。若目录张成空间的维数小于四，所有有向四体积都为零，无需选定定向。
+三个正差频是 $1,2,3$，各只出现一次。记 $t_r=2\pi r/7$。在 $r=1,\ldots,6$ 六处测量，由 $P(0)=7(11/27)-\sum_{r=1}^6P(t_r)$ 补齐零点。对七个值作离散傅里叶平均，在频率 $m_k-m_j$ 处再除以 $w_jw_k$，便得到复数 $G_{jk}$。若六个实测概率的绝对误差各至多 $\eta$，代入补齐式后各误差系数为 $(e^{-i(m_k-m_j)t_r}-1)/(7w_jw_k)$，故每一项复内积的误差至多 $12\eta/(7w_jw_k)$。
 
-若已精确给定 $G$ 而每个有序读数有绝对误差至多 $\delta$，则 $\delta<|D_I|/2$ 保证这一次测量区分两个镜像目录。在 $2\delta\geq |D_I|$ 时，原目录中任何四元组的两种镜像预测之差都至多为 $2\delta$。逐次报告其两预测的中点，即使查询按先前结果自适应选择，也始终能同时符合两个镜像。这是限制为目录内四元组且每次误差可任取的精确可分阈值。
+六是这个测量类中辨识任意三记录矩阵的最少预设标量读数。三个复内积有六个实坐标，单位矩阵附近所有充分小的厄米零对角扰动仍为正定相关矩阵。各设置的返回率是这六个坐标的仿射函数，少于六行时沿其公共核作小扰动，便有不同记录矩阵给出相同的全部读数。
+
+<a id="mirror-quarter-equal-clock-onboard-turn"></a>
+
+**一次正交与两次正交可以同地、同时、等钟重逢。再给双方同一条行进指令，会走到哪里？** `MODEL` 取静态乘积时空 $dt^2-R^2ds^2_{S^3}$，$c=1$、$R=2/\pi$，所以每条大圆的四分之一弧长为一。沿用[两条路线的等钟标定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)，从 $1$ 前往 $i$。直接路线先静止 $9/4$，再以速率 $12/13$ 走一段。折线经 $j$，以速率 $3/5$ 走两段，允许在转角瞬时换向。双方都在实验室时刻 $10/3$ 抵达。直接钟记录 $9/4+(13/12)(5/13)=8/3$，折线钟记录 $(10/3)(4/5)=8/3$。这些等式规定了速率与等待时间。
+
+`ARGUED` 先用随空间 Levi-Civita 连接平行输运的有向指针。沿一段正交弧 $x\to y$，初始切向 $y$ 变为 $-x$，与 $x,y$ 都垂直的方向保持固定。若初始指针是 $j$，直接路线把它送为 $j$；折线第一段把它送为 $-1$，第二段仍为 $-1$。令双方从重逢点 $i$ 出发，沿各自指针走相同圆心角 $\theta$。两个末端是
+
+$$
+x_{\rm direct}=i\cos\theta+j\sin\theta,\qquad
+x_{\rm via}=i\cos\theta-1\sin\theta .
+$$
+
+再走一个象限，双方分别到 $j$ 和 $-1$，其方向点的内积为零。若由外部标架直接指向同一目标 $j$，两者都到 $j$。指令所用的参照系是这里可检验的差别。
+
+任意单位初始指针 $a i+b j+d k$ 在两条路线后分别为 $-a+bj+dk$ 和 $-b-aj+dk$，二者内积恰为 $d^2$。同样续行后，两末端内积为 $\cos^2\theta+d^2\sin^2\theta$。当 $\sin\theta=0$ 时，一切指针都给出相同位置。其余角度恰有 $+k,-k$ 两个有向指针给出相同位置。沿 $j$ 的指针给出上面的直角结果。这里计算的是圆球的平行输运。两路的几何末端不同时，要复现两个末端，确定性控制器就必须能区分在 $i$ 的两个状态，例如读取随身指针或一位路线记录。固定的原生门字以 $i$ 为输入时，只给出一个带符号的输出。初始指针为 $j$ 且续行一个象限时，直达分支选用原生地址 $65$，折行分支选用地址 $10$，即可分别复现带符号的末端 $j$ 与 $-1$。从 $i$ 出发，原生门字的末端限于 24 个带符号的 Hurwitz 单位。连续圆弧及其计时由几何模型给出。
+
+<a id="mirror-quarter-midpoint-three-first-arrivals"></a>
+
+**观察者只接收闪光，能读出折线经过了赤道的哪一侧吗？** `MODEL` 在静态圆球乘积时空中，半径为 $R$，取 $c=1$。折线的中点为 $m=bj+ck$。携初始指针 $+i$，在重逢点 $i$ 沿随身方向续行已知角 $0<\theta\le\pi/2$，在 $x=i\cos\theta-m\sin\theta$ 发出一次闪光。接收站位于 $j,-j,k$，共享时钟零点，发射时刻未知。最早光信号走最短大圆弧。令 $s=\sin\theta$，$t_0$ 为发射时刻加 $R\pi/2$，则三个首达时刻分别为
+
+$$
+t_j=t_0+R\arcsin(bs),\quad t_{-j}=t_0-R\arcsin(bs),\quad t_k=t_0+R\arcsin(cs).
+$$
+
+从前两站的平均值读出 $t_0$。于是 $b=\sin((t_j-t_0)/R)/s$，$c=\sin((t_k-t_0)/R)/s$。同一次闪光就确定有向中点。
+
+`ARGUED` 对整个实赤道圆，未知公共时移使两座固定接收站只留下一个连续的到时差 $D(m)$。函数 $D(m)-D(-m)$ 在半圈后变号，故至少一对对径点无法区分。上述三站达到了最少站数。若每个时间戳的绝对误差至多 $\eta$，两个扣除基准后的时间误差 $u,v$ 满足 $|u|\le\eta,\ |u|+|v|\le2\eta$，因为前两站的半差绝对值与半和绝对值之和至多 $\eta$。正弦函数为 $1$-Lipschitz，故原始重建在 $(b,c)$ 平面的欧氏误差至多 $2\eta/(R\sin\theta)$。续行角趋于零时，同一时间分辨率对应更大的方向误差。
+
+<a id="mirror-quarter-receiver-first-prime"></a>
+
+**两只钟同读之后，怎样把一个可测的路线差接到素数谱上？** `MODEL` 仍取 $R=2/\pi$。从 $i$ 沿两条路线带来的 $j,-1$ 指针各走同一角 $\theta\in[0,\pi/2]$，两端在同一实验室时刻发光。静止于 $j$ 的接收站与两个光源的圆心角分别为 $\pi/2-\theta$ 和 $\pi/2$，测得首达时差 $\delta=R\theta$。保存两个时间戳，再用共用相位参考制备两个等幅、同时到达合束器的相干通道。把两时间戳之差按单位增益转成相位差 $\Gamma\delta$。这是由读出装置施加的耦合。
+
+`ARGUED` 用书中[经典临界线声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出的有符号零点纵坐标 $\gamma$。每次独立抽取一个 $\Gamma$，两通道共用此次抽样。按重数给每个条目概率 $1/[Z(1+\gamma^2)]$，$Z=\sum_\gamma(1+\gamma^2)^{-1}$。写 $F(u)=\mathbb E\cos(\Gamma u)$，则平衡合束器的暗端概率为 $P(\theta)=(1-F(R\theta))/2$。[显式公式的斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出 $F'(\log m+)-F'(\log m-)=\Lambda(m)/(Z\sqrt m)$。扫描覆盖 $0\le R\theta\le1$，而 $\log2<1<\log3$，故内部只有一处素数幂折点：
+
+$$
+\theta_0=\tfrac{\pi}{2}\log2,\qquad P'(\theta_0+)-P'(\theta_0-)=-\frac{R\log 2}{2Z\sqrt2}.
+$$
+
+任意有限零点表产生光滑的余弦和。观测到有限差分时，要判定折点还需给出尾项与测量误差界。
+
+<a id="mirror-arc-same-path-memory-different-clocks"></a>
+
+**同一赤道展度、同一记忆标记、同一条纹，是否固定了运动钟走过的时间？** `MODEL` 在平直实验室中，从同一事件同时发出两只钟，让它们沿互为镜像的路线运动，在实验室时间 $T/2$ 到达坐标 $\pm d$，其中 $d=(3/5)cT/2$，再于 $T$ 返回原点。考虑两种速度安排。第一种在前半程以 $3c/5$ 匀速向外，后半程原路返回。第二种在前半程用 $7/8$ 的时间以 $4c/5$ 向外，再用 $1/8$ 的时间以相同速率向内，后半程按相反顺序折返。两者都满足中点条件，因为 $(7/8-1/8)(4/5)=3/5$。允许理想瞬时换向。每种安排内两只钟读数相等。用始终留在实验室的钟作参考，第一种的固有时为 $4T/5$，第二种为 $3T/5$。
+
+`ARGUED` 单独用两路相干制备读取记忆。在两种速度安排中都指定等幅和纯标记 $d_0=(1,0)$、$d_1=(3/5,4/5)$，匹配其他自由度并扫描已标定的相对相位 $\phi$。平衡合束的亮端概率都是 $(1+(3/5)\cos\phi)/2$。若对每一轮的两路取相同先验，只读标记，最佳识路成功率为 $(1+\sqrt{1-|\langle d_0,d_1\rangle|^2})/2=9/10$。每种安排内与固有时成比例的共同相位在两路相减时消失。实验室比钟能读出两种安排相差的 $T/5$；条纹与这对标记给出同样的统计。这里的钟、路线标记和末端合束是三个独立指定的观测步骤。
+
+<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
+
+[三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+
+<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
+
+[由掠射回波直接测量整个壳层的体积](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+
+<a id="mirror-arc-shell-volume-and-local-noise"></a>
+
+[计时误差对体积和局部尺规的影响](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
+
+- <a id="mirror-equator-acceleration-limited-clock"></a> [一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
+- <a id="mirror-equator-bounded-clock-range"></a> [在同样的加速度与赤道预算内，旅钟能读出哪些固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
+
+<a id="mirror-right-rail-equal-clock-threshold"></a>
+
+**同一时刻抵达，直达钟与直角折线钟要等多久才可能同读？** `MODEL` 在平直时空的惯性实验室内，直达导轨长 $\sqrt2\,\ell$，另一条导轨由两条互相垂直、各长 $\ell>0$ 的直线段组成。两钟在同一事件静止出发，在实验室时刻 $T$ 于同一终点静止会合。两者的固有加速度大小至多为 $a$，每段只朝目的地前进，允许驻留。折线钟必须在拐点静止，到达拐点的时刻可以自由选取。[单段可达钟区间](#mirror-equator-bounded-clock-range)
+
+`ARGUED` 对长度为 $\ell$、历时为 $H$ 的一段，设 $x=a\ell/(2c^2)$、$S=aH/c$，用 $2c/a$ 作时间单位来量度钟损失 $H-\tau$。单段的最大损失为 $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$。为得到最小损失，令 $z$ 为巡航峰值快度一半的双曲正切。把单段的加速、巡航、减速解写成此参数，可得
+$$
+S_x(z)=\frac{x}{z}+(x+2)z,\qquad J_x(z)=(x+2)z-2\operatorname{artanh}z,\qquad
+0<z\le z_0=\sqrt{\frac{x}{x+2}} .
+$$
+这里 $J_x$ 是最小损失。随着可用历时 $S$ 增加，$z$ 递减，$dJ_x/dS=-z^2/(1-z^2)$ 严格递增。因此损失对历时严格凸。由两腿等长，在总时 $T$ 固定时，各分得 $T/2$ 唯一地使折线钟的固有时最大。
+
+记 $S=aT/(2c)$ 且取 $S=S_x(z)$。当 $S\ge S_{\min}=2\sqrt{x(x+2)}$ 时两路均可走通；直达一段的最小可行历时满足 $2\sqrt{\sqrt2 x(\sqrt2 x+2)}<2S_{\min}$。折线钟的损失区间为 $[2J_x(z),2F(x)]$，等分时间已能取遍。直达钟的最大损失为 $F(\sqrt2 x)<2F(x)$，因为 $F'(x)=\sqrt{x/(2+x)}$ 给出 $F(kx)<k^{3/2}F(x)$，$k>1$。在直达路上加入驻留，就能在每个可行历时实现其最大损失。一旦折线损失的下端降至该值或更低，折线钟也能取到该值。故两钟能取到同一读数，当且仅当 $2J_x(z)\le F(\sqrt2 x)$。临界点 $z_*$ 唯一，因为 $J_x$ 从零严格增至 $F(x)$。在 $S_{\min}\le S<S_x(z_*)$ 期间，两钟虽能会合，折线钟的最大读数仍小于直达钟的最小读数。
+
+`CERT` 在 $x=1/4$ 时，$S_{\min}=1.5$，而 $1.64220<S_x(z_*)<1.64221$。校核可在 $0.21638873<z_*<0.21638875$ 代入临界方程。
+
+`ARGUED` 缩短导轨也留下相对时间差。令 $x\downarrow0$，以 $z=yz_0$ 展开，$2J_x(yz_0)/F(x)$ 在 $0\le y\le1$ 上一致趋于 $3y-y^3$，而 $F(\sqrt2 x)/F(x)\to2^{3/4}$。设 $y_*\in(0,1)$ 是 $3y_*-y_*^3=2^{3/4}$ 的唯一解。最早可能同读的时刻 $T_*$ 与折线最早抵达时刻 $T_{\min}$ 之比趋于 $(y_*+1/y_*)/2\simeq1.09171347$。这个比例针对有有限固有加速度上限、拐点必须停下的两条平直导轨。
+
+### D.5.13.1 四面体路径记录及其判别 {#mirror-tetrahedral-path-discrimination}
+
+从[四路见证](#mirror-native-four-path-phase-witness)出发，[三相位可见度阈值](#mirror-tetra-three-phase-threshold)和[可行混合](#mirror-tetra-native-mask-weights)刻画哪些标量相位制备可以重现这些记录。要在实验中区分制备，可把[单次通过](#mirror-tetra-single-use-distance)与[重复二元读出](#mirror-tetra-repeated-binary-readout)相比较。
+
+<a id="mirror-native-tetra-record-phase-threshold"></a>
+
+**同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？** `MODEL` 四条等时路径分别在同一二能级环境留下 $e_1=(1,0)$ 以及 $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$，$k=0,1,2$。记 $G_{ij}=e_i^*e_j$。把这次制备与完全去相干的记录混合，得到 $C(p)=pG+(1-p)I$，其中 $0\le p\le1$。实验用同一相位参考测量成对复内积，并假定对角已归一。四面体记录在相位阻尼中的几何见 [Kayser、Luoma 与 Strunz](https://doi.org/10.1103/PhysRevA.92.052117)。
+
+`ARGUED` 逐项计算得 $\sum_j e_je_j^*=2I_2$，故 $G^2=2G$，且 $i\ne j$ 时 $|G_{ij}|=1/\sqrt3$。取投影 $P=G/2$，以 $F(C)=\operatorname{tr}(PC)/4$ 作为读数，则 $F(C(p))=(1+p)/2$。遍历单位模长的标量相位向量 $z$，对二能级单位向量 $\psi$ 先对齐四项的相位，可得
+
+$$
+\max_{|z_j|=1}F(zz^*)=\frac18\left(\max_{\|\psi\|=1}\sum_j|e_j^*\psi|\right)^2
+=\frac{2+\sqrt3}{4}.
+$$
+
+为验证第二个等号，设 $x_j=|e_j^*\psi|^2$。四个布洛赫单位向量 $n_j$ 是正四面体顶点，满足 $\sum n_j=0,\ \sum n_j n_j^\top=4I_3/3$。以 $\psi$ 的布洛赫单位向量 $u$ 写 $x_j=(1+n_j\cdot u)/2$，得到 $\sum x_j=2,\ \sum x_j^2=4/3$。若一项为 $0$ 或 $1$，其余三项由这两式强制相等。在 $0<x_j<1$ 的约束极值上，$1/(2\sqrt{x_j})$ 是 $x_j$ 的仿射函数；严格凸性使四项至多取两个不同值。若一值只有一项，两约束会使单项达到边界。余下内点只须比较两两相等的情形，两个取值为 $(1\pm1/\sqrt3)/2$。这时 $\bigl(\sum\sqrt{x_j}\bigr)^2=4+4\sqrt{2/3}$；两种边界的平方分别为 $6$ 和 $4+2\sqrt3$。最大值在 $\psi=e_1$ 达到。
+
+反过来，令 $A=\sqrt3G+(1-\sqrt3)I$。四列的每一项模长都为一。等概率使用这四个相位向量给出 $AA^*/4=C(\sqrt3/2)$。独立公平符号的相关矩阵为 $I$，与它继续混合就覆盖全部 $0\le p\le\sqrt3/2$。故在这族制备中，允许任意相关的随机标量相位恰好能解释 $p\le\sqrt3/2$。若实验给每个非对角复内积的误差模界 $\epsilon$，十二项对 $F$ 的总误差至多为 $\sqrt3\,\epsilon/2$。实测读数减去这一项后仍超过 $(2+\sqrt3)/4$，即可排除整类相位噪声。
+
+<a id="mirror-native-four-path-phase-witness"></a>
+
+**增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？** `MODEL` 在接缝处制备四个可匹配时序的模式。以共同相位参考测量两两条纹，读取四个单位环境记录的复内积。对第二变量线性的内积记为 $G_{jk}$。第四模式和相位校准是附加的仪器条件。将这组可测内积组合成
+
+$$
+W=\left\|e_3-\frac{e_1+e_2}{\sqrt2}\right\|^2+
+  \left\|e_4-\frac{e_1+i e_2}{\sqrt2}\right\|^2 .
+$$
+
+取 $e_1,e_2$ 为同一二能级环境中的正交单位向量，按式中两种叠加制备 $e_3,e_4$，便有 $W=0$。这是四条路径与二维记录系统的指定耦合。[低维退相干的四态算例，Buscemi 等](https://doi.org/10.1103/PhysRevLett.95.090501)
+
+`ARGUED` 这里 $W$ 等于前文四路线性读数的一半，所以任何相关的随机标量相位混合均有 $W\ge 3-2\sqrt2$，且存在取等的制备。若对角已归一，每个复内积的误差模至多为 $\epsilon$，则展开第一个平方可见 $G_{12},G_{31},G_{32}$ 的实部误差分别最多贡献 $\epsilon,\sqrt2\epsilon,\sqrt2\epsilon$。第二个平方使用 $G_{12}$ 的另一正交分量。合并两项后，该内积的误差系数模为 $\sqrt2$，其余四个内积的误差系数模也各为 $\sqrt2$。因此实测 $\widehat W+5\sqrt2\,\epsilon<3-2\sqrt2$ 时，全部随机标量相位混合都与读数不符。其他类型的噪声需要独立控制。[四路相位界的推导](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-four-path-psd-obstruction)
+
+<a id="mirror-tetra-three-phase-threshold"></a>
+
+**如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？** `MODEL` 在[四面体记录的坐标系](#mirror-native-tetra-record-phase-threshold)中，将每条路径的标量相位限制为 $1,\omega,\omega^2$，其中 $\omega=e^{2\pi i/3}$。三相开关是此实验外加的标定。令 $C_{jk}=\mathbb E(\bar z_jz_k)$，去掉共同相位后设 $z_1=1$。目标 $C(p)=(1-p)I+pG$ 要求第一行三个非对角元都等于 $t=p/\sqrt3$，而有向循环 $23,34,42$ 的三个相关都等于 $it$。定义每轮的两个平均值
+
+$$
+X=(z_2+z_3+z_4)/3,\qquad D=(\bar z_2z_3+\bar z_3z_4+\bar z_4z_2)/3.
+$$
+
+`ARGUED` 每种三相制备都满足 $L=2\operatorname{Re}X+\operatorname{Im}D/\sqrt3-\operatorname{Re}D\le1$。后三条路径相位全相等时，$D=1$ 且 $\operatorname{Re}X\le1$。恰有两个相等时，$D=0$ 且 $\operatorname{Re}X\le1/2$。三者全异时，$X=0$ 且 $D=\omega$ 或 $\omega^2$。逐种代入便得上界。取期望后在目标矩阵上得到 $(2+1/\sqrt3)t\le1$，即 $p\le p_3=3/(1+2\sqrt3)$。
+
+这个界可以达到。设 $b=1/(1+2\sqrt3)$。以概率 $b$ 取 $(z_2,z_3,z_4)=(1,1,1)$；以概率 $1-3b$ 等权取 $(1,1,\omega)$ 及其共轭的全部循环移位；以概率 $2b$ 等权取 $(1,\omega,\omega^2)$ 的三个循环移位。循环对称性使每个首行相关等于 $\mathbb E X=(1-b)/2$，每个有向边相关等于 $\mathbb E D=b+2b\omega=i\sqrt3 b$。因 $(1-b)/2=\sqrt3 b$，得到完整的目标矩阵。与独立均匀三相产生的 $I$ 再混合便可取遍 $[0,p_3]$。数值上 $p_3\simeq0.67203$。若六项复相关的误差模各至多为 $\epsilon$，则 $\mathbb E L$ 的误差至多为 $(2+2/\sqrt3)\epsilon$；实测值减去该界仍大于一即可排除此三相制备。
+
+<a id="mirror-native-fiber-slice-phase-threshold"></a>
+
+**从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？** `MODEL` 从 §38.18 的起点 $1$ 取全部可达的 $24$ 个有符号 Hurwitz 单位。固定纯虚单位方向 $n$，只准用其中落在圆 $S^1_n=\{\cos\theta+n\sin\theta\}$ 上的参考态。把 $n$ 标定为同一复测量仪的正虚方向，保持四臂相位约定，允许将各个参考相位按路径标号独立施加。这里使用的是从 $1$ 可制备的相位和另行规定的路径控制。[原生有符号端点轨道](#mirror-octant-native-endpoint-length)
+
+`ARGUED` 有符号轨道由 $\{\pm1,\pm i,\pm j,\pm k\}$ 和十六个 $(\pm1\pm i\pm j\pm k)/2$ 组成。在三条无向坐标轴上，各交圆只有四次单位根；在四条无向体对角线上，各交圆给出六次单位根；其余轴向均只有实符号。对[四面体目标矩阵](#mirror-native-tetra-record-phase-threshold) $C(p)$，其中第一行的三个非对角元为 $t=p/\sqrt3$，定向循环 $23,34,42$ 的三个条目为 $it$。四相能实现前文给出的四个边界掩码，故其最高 $p$ 为 $\sqrt3/2$。实符号只能产生实相关，故其最高 $p$ 为零。
+
+六相的锐阈值是 $p_6=3/(2+\sqrt3)\simeq0.80385$。去掉共同相位，把后三臂写成 $\zeta^{a_1},\zeta^{a_2},\zeta^{a_3}$，其中 $\zeta=(1+i\sqrt3)/2$。令 $X$ 为这三个相位的平均，$D$ 为三个定向边 $\bar z_2z_3,\bar z_3z_4,\bar z_4z_2$ 的平均。对每一种掩码都有 $\operatorname{Re}X+2\operatorname{Im}D/\sqrt3\le1$。下表给出可直接用整数复算的枚举。取 $c=(2,1,-1,-2,-1,1)$、$s=(0,1,1,0,-1,-1)$，以 $0$ 起编号，对 $a_1,a_2,a_3=0,\ldots,5$ 分别求 $m=\sum_j c_{a_j}=6\operatorname{Re}X$ 和 $k=\sum_j s_{(a_{j+1}-a_j)\bmod6}=6\operatorname{Im}D/\sqrt3$，令 $a_4=a_1$。
+
+| $k$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 三元组个数 | 6 | 36 | 18 | 96 | 18 | 36 | 6 |
+| 最大 $m$ | 0 | 2 | 4 | 6 | 4 | 2 | 0 |
+
+于是 $m+2k\le6$。在目标上取期望，得到 $t(1+2/\sqrt3)\le1$。为达到此界，置 $b=2-\sqrt3$，按概率 $b,\ 3-9b,\ 8b-2$ 选择指数三元组 $(0,0,0),(0,1,4),(0,2,4)$，再均匀作循环移位。三组的 $(6\operatorname{Re}X,6\operatorname{Re}D,k)$ 依次为 $(6,6,0),(2,-2,2),(0,-3,3)$，且 $X$ 均为实数。因此所有首行相关都等于 $\sqrt3 b$，所有定向边相关都等于 $i\sqrt3 b$，故 $p=3b=p_6$。与逐臂独立的均匀六相混合即可降低 $p$。例如 $p=5/6$ 在坐标轴切片上可实现，在体对角线切片上已超过上界。
+
+<a id="mirror-tetra-native-mask-weights"></a>
+
+**四条等时路径的相位读数达到标量上界时，还剩多少种解释？** `ARGUED` 沿用[四面体记录的标量上界](#mirror-native-tetra-record-phase-threshold)。置 $P=G/2$、$A=\sqrt3G+(1-\sqrt3)I$，以 $a_k$ 表示 $A$ 的第 $k$ 列。采用矩阵约定 $\rho=zz^*/4$；若接缝以 $\bar z_j z_k$ 记录相关，则相位向量取共轭。使 $\operatorname{tr}(P\rho)$ 达到 $(2+\sqrt3)/4$ 的标量相位混合，恰好由四个纯态 $R_k=a_ka_k^*/4$ 混合而成。前文极值计算中，两两相等的内点和含零的边界均严格低于最大值。因此取等的 $\psi$ 必有 $|e_k^*\psi|=1$，与某个 $e_k$ 共线。四个重叠全部非零，相位对齐的取等条件就把各臂的相对相位唯一固定成 $a_k$。混合达到上界时，其组成必须以概率一达到上界。
+
+每次只测一个二元投影 $R_k$，得到点击概率 $s_k=\operatorname{tr}(R_k\rho)$。当 $\rho$ 已在上述边界上，四个概率给出唯一的掩码权重。事实上 $A^*A/4=(\sqrt3/2)G+(1-\sqrt3/2)I$，故 $j\ne k$ 时 $\operatorname{tr}(R_j R_k)=1/4$。对 $\rho=\sum_k w_kR_k$，便有 $w_k=(4s_k-1)/3$。特别地，在对称边界 $C(\sqrt3/2)/4$ 处四个权重各为 $1/4$。[四面体相位阻尼制备](https://doi.org/10.1103/PhysRevA.92.052117)
+
+`MODEL` 在已固定各臂相位的四面体坐标中，直接计算 $G_{23}=G_{34}=G_{42}=i/\sqrt3$ 和 $G_{1j}=1/\sqrt3$（$j=2,3,4$）。于是四个掩码只用 $1,i,-i$ 三个值。§38.18 的门字 $(1,330)$ 提供右乘 $i$ 的纤维参考，重复三次给出 $-i$。若仪器另能按路径标号相干地控制这些旋转，并保持共同的相位参考，就能合成边界掩码。若只给各臂施加随机实符号，即使加上任意逐臂固定的标定相位，也无法重现 $C(p)$ 的任意 $p>0$。这是因为实符号的三个成对相关之积为实数，逐臂固定相位在循环积中相消，而 $C_{12}C_{23}C_{31}=i(p/\sqrt3)^3$。[原生参考的制备](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts)
+
+<a id="mirror-tetra-single-use-distance"></a>
+
+**只让四条路径经过一次接缝，能以多大把握认出四面体记录？** `MODEL` 对[四面体记录制备](#mirror-native-tetra-record-phase-threshold)，记 $C(p)=(1-p)I+pG$、$P=G/2$ 和 $p_*=\sqrt3/2$。固定各臂的复相位约定，使路径矩阵单位 $|j\rangle\langle k|$ 乘以 $C_{jk}$。若接线读出共轭矩阵，则测量投影也取共轭。两种待辨情形等先验。其一为给定 $p$ 的制备，另一种容许任一相关的随机标量相位混合，探针与装置最初独立。
+
+`ARGUED` 输入四臂等幅同相纯态，末端测量 $\{P,I-P\}$。目标制备在第一个端口的概率为 $(1+p)/2$，标量相位的概率至多为 $(1+p_*)/2$。当 $p>p_*$ 时，此实验给出的最坏情形成功率为 $1/2+(p-p_*)/4$。这个概率即使可带辅助系统也已经最优。取能以标量相位制备的边界 $C(p_*)$ 作为对手。任一纯联合输入可写成 $\sum_j\sqrt{d_j}|j\rangle|u_j\rangle$，其中 $\sum d_j=1$，非零分量对应的 $u_j$ 已归一。因 $|j\rangle|u_j\rangle$ 彼此正交，两个输出的差在其支撑空间中为 $(p-p_*)D^{1/2}(G-I)D^{1/2}$，$D=\operatorname{diag}(d_j)$。由 $G^2=2G$，$G-I$ 为酉矩阵。希尔伯特–施密特不等式给出
+
+$$
+\|D^{1/2}(G-I)D^{1/2}\|_1\le \|D^{1/2}\|_2\,\|(G-I)D^{1/2}\|_2=1 .
+$$
+
+凸性将上界推广到混合输入。等先验二元态判别的成功率是 $1/2$ 加上输出差迹范数的四分之一，故任何单次实验的最坏情形成功率都无法超过上述端口实验。当 $p\le p_*$ 时，标量相位模型可重现整个通道，最坏情形成功率为 $1/2$。例如 $p=1$ 时最优也只有约 $53.35\%$。这个值刻画单轮判别；通过许多次制备估计端口概率是另一项统计量。[Watrous，量子态与通道的判别，第 3 章](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+<a id="mirror-tetra-repeated-binary-readout"></a>
+
+**一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？** `MODEL` 取[四面体相位记录](#mirror-native-tetra-record-phase-threshold)，令 $p_*=\sqrt3/2$、$p>p_*$、$q=(1+p)/2$、$q_*=(1+p_*)/2$。目标装置在每一轮独立实现同一通道。另一种装置在每一轮对四条路径施加一组标量相位，各轮相位可以经典相关。两种装置等先验。相位和投影的读出约定与前文一致。每轮用新探针，记录等幅输入在投影 $P=G/2$ 的端口是否点击。
+
+`ARGUED` 两个矩阵 $G$ 和 $2I-G$ 都是对角为一的半正定矩阵，均能作为逐项乘在路径密度矩阵上的通道。由于 $G^2=2G$，对等幅输入它们的输出 $G/4$ 和 $(2I-G)/4$ 支撑正交。对任意 $p$，目标相关矩阵恰为 $C(p)=qG+(1-q)(2I-G)$。因此一枚取一概率为 $q$ 的比特足以选择每轮的通道分量，端口投影又能无误读回这枚比特。
+
+记 $B_{n,x}(k)=\binom nk x^k(1-x)^{n-k}$。实验共用 $n$ 轮，点击 $k$ 次时若 $B_{n,q}(k)>B_{n,q_*}(k)$ 就判为目标，等号可任意打破。该规则在点击次数的上端接受目标。任一标量掩码在任何一轮的点击率都至多为 $q_*$。即使各轮相关，给定先前点击后，下一轮新探针的点击概率仍至多为 $q_*$；用同一串独立均匀数分别生成点击和成功率 $q_*$ 的硬币，即可逐轮将总点击数压在这串硬币的成功数之下。最不利标量装置可独立重复制备边界通道 $C(p_*)$，达到二项分布 $B_{n,q_*}$。于是这一规则的最坏等先验平均误判率为
+
+$$
+e_n=\frac12\sum_{k=0}^{n}\min\{B_{n,q}(k),B_{n,q_*}(k)\}.
+$$
+
+允许探针带辅助系统、在各轮之间按结果调整操作，也无法改进此最坏误差。对边界装置和目标装置，给定全部隐藏比特后，实验面对的是完全相同的一串通道分量。取得整串比特的观察者总可以模拟这种实验，整串比特的最小误差就是上式。在 $p=1$ 时目标每轮都点击，故 $e_n=q_*^n/2$；$e_{56}\simeq0.0102961$，$e_{57}\simeq0.0096064$，首次低于百分之一需 $57$ 轮。
+
+
+### D.5.13.2 观察窗与六拍输运 {#mirror-observer-window-and-six-beat-transport}
+
+[两个原生方向首次进入同一窗口](#mirror-native-first-overlapping-slices)给出观察窗的宽度。固定窗口后，可比较[每拍都作切口](#mirror-native-sixfold-projection-transport)与[保留全部试次并丢弃中途记录](#mirror-native-sixbeat-unread-all-trials)的读数。
+
+<a id="mirror-native-first-overlapping-slices"></a>
+
+**记忆窗容许多大的正交残差，才会把两种原生方向都收进来？** `MODEL` 取 §38.18 的 [24 个有符号单位](#mirror-octant-native-endpoint-length)。用无向纯虚轴 $n$ 张成平面 $V_n=\operatorname{span}_{\mathbb R}(1,n)$，记 $P_n$ 为欧氏正交投影。设装置接受满足 $\|q-P_nq\|\le\epsilon$ 的参考态。两个实单位在所有窗口内，以下考察非实单位所沿的不同虚轴。
+
+`ARGUED` 若 $q=a+v$，其残差为 $|v|\sin\beta$，其中 $\beta\in[0,\pi/2]$ 是 $v$ 所在直线与 $n$ 的夹角。坐标轴上 $|v|=1$，体对角线上 $|v|=\sqrt3/2$。给定两轴间距 $\theta$，若窗口与两者的夹角分别为 $x,y$，则 $x+y\ge\theta$。沿连接两轴的最短射影弧可使 $x+y=\theta$。故两种残差的最大值在该弧上、两残差相等时最小。两条坐标轴相距 $\pi/2$，所得最小值为 $1/\sqrt2$。两条不同体对角线相距 $\arccos(1/3)$，最小值为 $1/2$。坐标轴与体对角线相距 $\theta=\arccos(1/\sqrt3)$，最优夹角满足
+
+$$
+\sin x=\frac{\sqrt3}{2}\sin(\theta-x),\qquad
+\tan x=\frac{\sqrt2}{3},\qquad \epsilon_*=\sqrt{2/11}.
+$$
+
+所以任何 $\epsilon<\epsilon_*$ 的窗口至多容许一种非实轴向。在首次取等处，选择 $n=(3i+j+k)/\sqrt{11}$，则原生参考 $i$ 与 $(1+i+j+k)/2$ 的正交残差均为 $\sqrt{2/11}$。若探测器在这个平面上作投影测量，并按范数平方计概率，两个参考的窗外概率都为 $2/11$。误差阈值使用的是振幅，概率阈值则须平方。
+
+<a id="mirror-native-sixfold-projection-transport"></a>
+
+**同一串卦门回到恒等时，途中每拍都用记忆窗切一次，末端也会回到原方向吗？** `MODEL` 取 §38.18 的 $q=(1+i+j+k)/2$，从单位态 $1$ 出发，每拍右乘 $q$。这拍可由地址 $7$ 后接 $330$ 实现。第一个门的左右因子为 $\bar q,(1+i-j-k)/2$，第二个为 $q,(1-i+j-k)/2$。依次作用 $x\mapsto Lx\bar R$ 后左因子乘积为一，右因子乘积为 $\bar q$。设仪器能对实四维振幅（嵌入复四维希尔伯特空间）作二元投影，保留平面 $V=\operatorname{span}_{\mathbb R}(1,n)$，其中 $n=(3i+j+k)/\sqrt{11}$。记正交投影为 $P$，测量时按范数平方计概率。两次实验给予门字相同的计时，在相应时刻选择是否启用投影。
+
+`ARGUED` $V$ 内任一数的左乘均保持 $V$ 和 $V^\perp$，故对 $x\in V$ 有 $P(xq)=xP(q)$。逐拍投影给出
+
+$$
+P(q)=\frac12+\frac{5n}{2\sqrt{11}},\qquad
+s=\|P(q)\|^2=\frac9{11},\qquad z=\frac{P(q)}{\sqrt s}=\frac{\sqrt{11}+5n}{6}.
+$$
+
+因 $q^3=-1$，连走六拍再投影必被保留，末态为 $1$。若每拍均投影，六次全部保留的概率为 $(9/11)^6$，条件末态为 $z^6=(679-80\sqrt{11}\,n)/729$。即使末端只测起始射线，全保留样本中的返回概率也从一变成 $(679/729)^2$。完全相同的六拍，由于插入的观察操作不同，给出两组可以分别计数的结果。
+
+任意 $m$ 次都保留时，条件态为 $z^m$。这些条件态在相位圆上稠密。若 $z$ 是单位根，$(z+\bar z)^2$ 必为代数整数；这里该数为有理非整数 $11/9$，故转角是整圈的无理倍。取得第 $m$ 个条件态的成功概率为 $(9/11)^m$。相位的可达性与能积累多少有效样本可由同一模型分别计算。
+
+<a id="mirror-native-sixbeat-unread-all-trials"></a>
+
+**中途确实测量，但保留所有试次、忽略所有中途结果，末端还能看出切割时机吗？** `MODEL` 仍从 $1$ 出发，六拍中每拍右乘 $q=(1+i+j+k)/2$，比较分段 $(1,1,4)$ 与 $(2,2,2)$。每个段末都对同一平面 $V=\operatorname{span}_{\mathbb R}(1,n)$ 及其正交补作理想投影测量，$n=(3i+j+k)/\sqrt{11}$。每次的两个结果都进入总样本。最后探测固定射线 $(1+n)/\sqrt2$，末段的平面测量与这项更细的读出相容。
+
+`ARGUED` 取纯虚单位 $m$ 沿 $q$ 的垂直于 $n$ 的虚部。写 $q=A+B m$，其中 $s=9/11$、$z=(\sqrt{11}+5n)/6$、$A=\sqrt s\,z$、$B=\sqrt{1-s}$。对 $a,b\in V$，态 $a+bm$ 右乘 $q$ 将两个平面分量变为 $(aA-bB,\ aB+b\bar A)$。所以从其中任一平面出发，下一次仍在原平面的概率均为 $s$。段长是三的倍数时，该段只乘实符号，留在原平面的概率为一；其余段均为 $s$。若有 $R$ 段长度不是三的倍数，窗内、窗外的概率差便依次乘 $2s-1$，最后窗内概率为 $[1+(2s-1)^R]/2$。本例两种分段均给出 $837/1331$。
+
+因 $q^4=-q$，第一种分段在密度矩阵上等效于连续三次右乘 $q$ 并在每次操作后测量。第二种则由 $q^2=-q^{-1}$ 等效于三次右乘 $q^{-1}$。对第一种，三次都留在窗内的权重为 $s^3$，末端射线为 $z^3$。另有三种先离开再返回的历史，每种权重为 $w=s(1-s)^2$。依次在段末 $1,2$ 或 $1,3$ 或 $2,3$ 切换平面，所得射线为 $z,\bar z,z$。反向操作给出对应的共轭射线。射线 $e^{n\theta}$ 在指定端口的点击率为 $(1+\sin2\theta)/2$。合计全部试次后，两种分段的点击率分别为
+
+$$
+p_{(1,1,4)}=\frac{837-70\sqrt{11}}{2662},\qquad
+p_{(2,2,2)}=\frac{837+70\sqrt{11}}{2662}.
+$$
+
+两者相差 $70\sqrt{11}/1331$。端口差包含所有返回窗内的历史；窗外终止的试次对该端口贡献零，也计入总次数。
+
+<a id="mirror-s-arc-reunion-spin-reference"></a>
+
+**合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
+
+`ARGUED` 比值 $C_-/C_+=e^{i\Delta}$ 消去共同因子，确定向量转角模 $2\pi$。变换 $(\Delta,A)\mapsto(\Delta+2\pi,-A)$ 保留上述所有读数，故即使三种制备都可用，仍有两个可能的旋子符号。加入一次对照，使两臂自旋演化相同，并实际保持同一装置因子 $A$；该次读数为 $C_0=A$。这时 $C_-/C_0=e^{i\Delta/2}$ 将转角确定到模 $4\pi$，可区分门字的 $+1$ 与 $-1$ 终点。
+
+若每个极化读数的复平面绝对误差至多 $\epsilon<\eta$，从 $C_-/C_+$ 估出的转角在模 $2\pi$ 圆上的误差至多 $2\arcsin(\epsilon/\eta)$。因为从原点到半径 $\epsilon$、中心模长 $\eta$ 的误差圆画切线，其张角的一半正是 $\arcsin(\epsilon/\eta)$；两读数沿相反切线偏移时取等。若对照读数有独立误差 $\epsilon_0<\eta$，由 $C_-/C_0$ 恢复的转角在模 $4\pi$ 圆上的误差至多 $2[\arcsin(\epsilon/\eta)+\arcsin(\epsilon_0/\eta)]$。若此界小于 $\pi$，在两个相距 $2\pi$ 的候选提升中可保证选出正确的一个。两次扫描间的相位漂移须计入这些误差，或另行测定。
+
+**各次扫描允许有不同相位漂移时，两个候选转角何时还能区分？** 在上述模型中，设共同对比因子的模长至少为 $\eta$。两次极化扫描各允许至多 $b$ 弧度的相位漂移和模长至多 $\epsilon$ 的复加性误差。对照扫描的对应界为 $b_0,\epsilon_0$。各次漂移可在界内分别变化。记
+$$
+r=\min\{\pi,\,2b+2\arcsin\min(1,\epsilon/\eta)\},\qquad
+r_0=\min\{\pi,\,2b_0+2\arcsin\min(1,\epsilon_0/\eta)\}.
+$$
+`ARGUED` 令 $D\in[0,2\pi]$ 为两个候选转角在模 $4\pi$ 圆上的距离，$\delta=D/2$。同一判决对两种候选的所有允许参数均正确，当且仅当 $r<\delta<2\pi-r-r_0$。两种候选的读数能否相同，取决于它们的共同对比相位差能否落在三个闭圆弧的交集，极化弧的中心为 $\pm\delta$、半宽为 $r$，对照弧的中心为零、半宽为 $r_0$。在对照弧内，两极化距离中较大者的最小值为 $\min(\delta,2\pi-\delta-r_0)$，分别在零点或对照弧边界取到。特别地，两个候选只差旋子符号时，恰在 $r+r_0<\pi$ 时可以区分，等号处存在共报。[闭圆弧判据的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7341823643)
+
+**若相位随扫描时刻线性漂移，对照应放在哪个位置？** 仍用两次极化和一次对照，但三次扫描等间隔，每次实验的共同相位增量呈线性，每个间隔的相位变化绝对值至多为 $B$。比较向量转动相同、旋子符号相反的两个候选。用上式的 $r,r_0$ 只计加性误差，即取 $b=b_0=0$，另记 $X=2B$ 与 $p=\pi-r_0$。当 $r$ 达到相应顺序的下列阈值时，两种候选可以共报。
+$$
+m_{\mathrm{middle}}=\min\{\max(\pi-X,0),p\},\qquad
+m_{\mathrm{end}}=\max\{p-X,p/3\}.
+$$
+`ARGUED` 对照置于中间时，漂移之差 $x\in[-X,X]$ 把两个极化相位偏移移到相反方向，折合成间距参数 $\delta=\pi-|x|$（先将 $|x|$ 折到 $[0,\pi]$），故可用前述闭圆弧判据取最小值。对照放在一端时，两个极化相位差分别为 $\theta+x-\pi$ 与 $\theta+2x-\pi$。后者减去前者的两倍，模 $2\pi$ 等于 $\pi-\theta$。若这两个相位差都能落在半宽 $r$ 内，就需 $3r\ge p$，而第一项还要求 $r\ge p-X$。令 $\theta=r_0$、$x=\min(X,2p/3)$ 同时达到阈值。若对照精确且斜率无上界，居中的对照仍会共报，放在一端则可在 $\epsilon<\eta/2$ 时保证区分。[两种顺序的推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342335009)
+
+**怎样消去共同线性漂移，读出完整的有符号转角？** 把对照置于时刻 $0$，两次极化置于 $1,2$，极化符号为 $s_1,s_2=\pm1$。对比因子与漂移斜率 $\beta$ 分别贡献到系数 $C_0=A$、$C_j=Ae^{i(j\beta+s_j\Delta/2)}$，其中 $j=1,2$。于是无误差读数满足
+$$
+\frac{C_0 C_2}{C_1^2}=e^{i(s_2-2s_1)\Delta/2}.
+$$
+`ARGUED` 取同一极化两次，可读出模 $4\pi$ 的有符号转角。取相反极化时，读数只确定模 $4\pi/3$ 的转角。若斜率任意，或其每间隔绝对值至多为 $B\ge\pi/2$，两个候选能保证区分恰在 $(s_2-2s_1)(\Delta'-\Delta)/2$ 到零的圆周距离大于 $r_0+3r$ 时。消去两候选的斜率之差后，该相位须等于对照残差加第二次极化残差、再减第一次极化残差的两倍（模 $2\pi$）。三个残差可分别在半宽 $r_0,r,r$ 内取值，故合成区间恰为 $[-r_0-3r,r_0+3r]$，等号处仍可共报。[相位消元与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342924283)
+
+<a id="mirror-octant-native-endpoint-length"></a>
+
+**八分体闭路的水平输运端点，需要几条原生门指令才能复现？** 从旋量 $1$ 出发，按给定方向绕[八分体三角形](#mirror-octahedral-phase-readout) $m$ 圈。记该方向的返回旋量为 $\exp(im\pi/4)$，反向则取共轭。比较整条指令对这个输入的有符号旋量输出。由 §38.18 的六十四门轨道，在基点 $i$ 上方可达的旋量恰为 $\{1,i,-1,-i\}$。因此 $m$ 为奇数时无法用任意原生门字精确得到目标。$m$ 模八为零时最少需要零条，为二或六时需要一条，为四时需要两条。一条指令从 $1$ 可达的 23 个有符号单位包含 $\pm i$ 且缺少 $-1$；用两条则可到达 $-1$。
+
+`ARGUED` 即使整圈端点可以复现，单条边上的提升也受到距离限制。取正向短弧 $i\to j$，其从 $1$ 出发的水平终点为 $r=(1+k)/\sqrt2$。路径 $\exp(k\theta/2)$ 将 $i$ 共轭转到 $\cos\theta\,i+\sin\theta\,j$，且生成方向与霍普夫纤维垂直。对 24 个可达单位 $p$，其实四维内积为 $\langle p,r\rangle=(p_0+p_3)/\sqrt2\le1/\sqrt2$。坐标单位与半整数单位均满足此界，$p=(1+i+j+k)/2$ 取等且确实投影到 $j$。于是任何原生门字在这一个指定顶点处逼近规定水平旋量，最小球面角误差均为 $\pi/4$，最小弦距为 $\sqrt{2-\sqrt2}$。只记录基底方向 $j$ 时，这项误差完全消失。
+
+## D.5.14 有符号旋量比较的原生参照 {#mirror-ou-native-signed-spinor-reference}
+
+[有符号旋量比较的原生参照](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-native-signed-reference)
+
+### D.5.14.1 带标签卦门的旋子读出 {#mirror-labeled-gate-spinor-readout}
+
+[带标签卦门的旋子读出](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-labeled-gate-spinor)
+
+## D.5.15 用三个标定标架恢复平方读数中的旋转 {#mirror-three-common-calibrations}
+
+[用三个标定标架恢复平方读数中的旋转](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-three-frame-calibration)
+
+### D.5.15.1 恒等旋转附近的误差放大 {#mirror-common-frames-near-identity}
+
+[恒等旋转附近的误差放大](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-calibration-near-identity)
+
+## D.5.16 用四项标量读数辨认门作用 {#mirror-four-projective-continuation-readings}
+
+[用四项标量读数辨认门作用](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
 
 [带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)。

@@ -822,7 +822,7 @@ $$
 
 ## 8.2 汤川层级障碍图谱：单希格斯、密度势、输运顶角与最小站点支撑 {#sec-ch08-yukawa-nogo}
 
-既然精确轮换必须破缺，最自然的物理猜测是：直接把十九点壳的轻夸克模与壳上的希格斯模或近邻输运耦合起来，让质量层级自然涌现。然而，跨越单枚零点与千枚连续零点窗的全面证书，把整整五类直觉机制逐一封死：
+既然精确轮换必须破缺，最自然的物理猜测是：直接把十九点壳的轻夸克模与壳上的希格斯模或近邻输运耦合起来，让质量层级自然涌现。然而，跨越单枚零点与千枚连续零点窗的全面证书，把整整五类直觉机制逐一封死。复算见 [`ch39-positive-orbit-yukawa.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-positive-orbit-yukawa.py)、[`ch39-minimum-flavor-support.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-minimum-flavor-support.py) 与 [Ω 复算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/Ω复算说明.md)。
 
 | 被检机制 | 检验零点与模型口径 | 精确禁行上界 / 强制代价 | 参考目标与出处 |
 | :--- | :--- | :--- | :--- |
@@ -834,12 +834,12 @@ $$
 
 ### 8.2.1 单希格斯与任意密度势为何集体失灵
 
-每一行数字背后都有硬核的变分几何理由（复算证书见 [`ch39-positive-orbit-yukawa.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-positive-orbit-yukawa.py)、[`ch39-minimum-flavor-support.py`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-minimum-flavor-support.py) 与 [Ω 复算说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/Ω复算说明.md)）：
-
 - **单希格斯与重模脱耦势同水火**：在不外加味拟合系数的十九站点共享局域顶角下，前三轻希格斯模的任意复叠加都压不低粲顶比（$m_c/m_t > 0.0272$）。若硬把全部十九个希格斯分量都拉进来凑足上下型夸克整体范数比，至少要把希格斯真空期望平方范数的 **$99.858\%$** 倾泻到十六个重模上！对应的裸 Rayleigh 能标至少 $1.279 \times 10^{14}\,\mathrm{GeV}$，若要求该真空同时充当 $125.25\,\mathrm{GeV}$ 物理希格斯方向，原壳质量平方的厄米改动必须超过 **$2.015 \times 10^{28}\,\mathrm{GeV}^2$**（至少沿一方向负改动超 $1.63 \times 10^{28}\,\mathrm{GeV}^2$）——轻希格斯瞬间被重壳撕碎。即便只在右手夸克上加入任意共同非增拉普拉斯谱响应，两枚零点上的轻希格斯仍只能给出上下范数比 $< 1.557$。
 - **任意密度势的相位盲区**：任意仅依赖各站密度 $|h_i|^2$ 的势能（哪怕非凸、哪怕跨站耦合）对站点相对相位浑然不觉；在 #11431 上，任何能凑出实测顶底层级的剖面都在保密度相位变分方向上带有严格负曲率（二阶变分小于 $-0.006\|h\|^2$），因此永远无法成为局部极小，所有真正的局部真空都被压在 $m_t / m_b < 2.690$（齐次凸势下甚至 $< 1.796$）。这一障碍绝非 #11431 的孤例：在连续区间 $[10855, 12092]$ 的**全部 $1238$ 枚实际零点**上，经 $1231$ 份单点证书与另 $7$ 枚的 $180$ 个方向分区认证，荷三动能加任意密度势的非零局部真空逐枚严格满足 $m_t / m_b < 30$。即便把 #11431 的 $117$ 条非树边权压到千分之一做对照，也只有单独篡改希格斯动能才能调到 $60.80$；若五荷共用同一两档边权，密度势局部真空仍被压死在 $3$ 以下，且一切回路相位均为 $\pm 1$ 时上下型奇异值直接逐项相等！
 
-希格斯凝聚后，三代是否就能混合？取十九站的荷三磁拉普拉斯、均匀负二次项和站点上的正四次势，令 $\mu$ 为与拉普拉斯同单位的二次项系数的绝对值。全双钟环面的区间证书给出，当 $4\le\mu\le6.5$ 时真空具有非零场值，而每个驻点都在坐标轮换下不变。在上一节四个质量检验高度，把 $\mu$ 从 6.5 增至 100.5，逐高度的全局真空在整体相位外仍然唯一，且保持轮换。这样的局域希格斯场在三个内站取同一个值。若其余耦合保留轮换，它就无法连通两个不同的代际字符。[全相位驻点判据](https://github.com/the-omega-institute/trureturing-experiments/blob/e9f9e7a00b977d9244e2c0c57e8fdcca04aa55ab/experiments/ch39-omega-research/replay/ch39-higgs-character-stationarity.py) · [四个高度的全局真空检验](https://github.com/the-omega-institute/trureturing-experiments/blob/e9f9e7a00b977d9244e2c0c57e8fdcca04aa55ab/experiments/ch39-omega-research/replay/ch39-higgs-vacuum-density-gap.py)
+- 希格斯凝聚后，三代是否就能混合？取十九站的荷三磁拉普拉斯、均匀负二次项和站点上的正四次势，令 $\mu$ 为与拉普拉斯同单位的二次项系数的绝对值。全双钟环面的区间证书给出，当 $4\le\mu\le6.5$ 时真空具有非零场值，而每个驻点都在坐标轮换下不变。在上一节四个质量检验高度，把 $\mu$ 从 6.5 增至 100.5，逐高度的全局真空在整体相位外仍然唯一，且保持轮换。这样的局域希格斯场在三个内站取同一个值。若其余耦合保留轮换，它就无法连通两个不同的代际字符。[全相位驻点判据](https://github.com/the-omega-institute/trureturing-experiments/blob/e9f9e7a00b977d9244e2c0c57e8fdcca04aa55ab/experiments/ch39-omega-research/replay/ch39-higgs-character-stationarity.py) · [四个高度的全局真空检验](https://github.com/the-omega-institute/trureturing-experiments/blob/e9f9e7a00b977d9244e2c0c57e8fdcca04aa55ab/experiments/ch39-omega-research/replay/ch39-higgs-vacuum-density-gap.py)
+- 在连续四环面的荷三不可约自对偶味块上，将动能归一化，让希格斯只占据唯一的最低内平面波，每支只用一个代际普适的局域汤川系数。若希格斯几何质量 $h\le130\,\mathrm{GeV}$，且上型或下型三代树级零模质量满足 $m_{\min}/m_{\max}\le1/20$（$m_{\max}>0$），则在未破缺背景中，夸克双重态 $Q$ 和该支相应的单态 $u^c$ 或 $d^c$ 的最低正 Dirac 质量都低于 $131\,\mathrm{GeV}$，即两个表示各含一个额外的轻矢量型夸克模。质量比本身不能确定 CKM 混合角。在另一种小位移情形，将两支左手质量平方矩阵分别除以各自的整体系数后，若共同二阶系数的谱隙足以使不同本征子空间在微扰下保持分离，就能约束跨隙混合。精确简并的质量子空间内仍可自由换基。 `CERT` · [两端的正 Dirac 质量](https://github.com/the-omega-institute/trureturing-experiments/blob/edcbb173c6d91db2be6ea5daeeb570ecc08b00e7/experiments/ch39-omega-research/replay/ch39-stable-kernel-light-higgs-yukawa-gap.md) · [代际谱隙与混合](https://github.com/the-omega-institute/trureturing-experiments/blob/edcbb173c6d91db2be6ea5daeeb570ecc08b00e7/experiments/ch39-omega-research/replay/ch39-stable-nahm-quantum-metric-ckm.md)
+- 第 7 章的相邻步族在半周 $d=1/2$ 约束了三代质量比。取正则归一的动能，各部门的局域汤川顶角均为一个常数乘味空间恒等矩阵。对整数超荷 $q=6Y=3$ 的味单态希格斯，无论其共同的复剖面如何，上型、下型和带电轻子的非零树级矩阵按各自最大奇异值归一后都有相同的奇异值谱。对满秩的九味数据，这要求 $(y_\mu/y_\tau)/(y_c/y_t)=1$。从 $1\,\mathrm{TeV}$ 的九味汤川输入区间出发，只用轻标准模型的一圈汤川顶角跑到原一圈规范交点 $\mu_*=6.6994323374\ldots\times10^{14}\,\mathrm{GeV}$，即使允许任意 CKM 混合，并让正费米子谱阈值仅通过全程正而有限的一圈规范耦合进入，该比值仍大于 $15.9632$。 [半周谱形与九味跑动](https://github.com/the-omega-institute/trureturing-experiments/blob/ef1e3696abe7e4eb4ccf2be584f2c446c69fac10/experiments/ch39-omega-research/replay/ch39-half-turn-flavor-shape-obstruction-after-yukawa-running.md)
 
 ### 8.2.2 输运顶角的反噬与最小站点支撑阶梯
 
@@ -852,11 +852,7 @@ $$
 因此三个 $H_f=M_fM_f^*$ 的九个非首项特征多项式系数、四个混合迹 $\operatorname{tr}(H_u^iH_d^j)$（$i,j\in\{1,2\}$）和 $\operatorname{Im}\det[H_u,H_d]$ 都是 $X_{ab}=\eta_0^{a_1-b_1}\eta_1^{a_2-b_2}$ 的实线性读数。部门内质量互异且混合角在内点时，两次 Vandermonde 反演恢复 CKM 模平方，行列式给出 CP 分支。循环块经酉重定相后，完整顶角 $\widetilde Y$ 对 $\eta_k$ 所对应的矩及其共轭实仿射，共同上限 $\tau$ 遂在每处给出三条三十八阶约束 $\left(\begin{smallmatrix}\tau I_{19}&\widetilde Y\\\widetilde Y^*&\tau I_{19}\end{smallmatrix}\right)\succeq0$。
 在松弛中，令 $X\succeq0$、对角为一、同差指标的矩阵元相等。若 $X_{(1,0),0}$ 和 $X_{(0,1),0}$ 均为单位模，$E$ 中每条坐标单位步都使 Cauchy–Schwarz 取等。单位步连通全部指标，故这两个矩阵元恢复整张相位矩阵。取 $\phi_0=0$，解 $\phi_1+\phi_2=\arg\eta_0$、$-2\phi_1+\phi_2=\arg\eta_1$ 即得 Higgs 相角。因此加入两项单位模等式后，固定方向与权重的判据是精确的非凸判据。能否用共用系数在 $4\pi$ 内命中全部 39 项原始读数，仍是开放问题。
 
-在第 $11661$、$11934$、$22027$ 个正零点，沿用每腿至多两次邻边输运的二十七项字典。三处共用一组复系数，轻希格斯方向分别归一化。记 $T$ 为三处、三部门共九个完整 $19\times19$ 汤川顶角的最大谱范数。为在改变 $|V_{ub}|$ 时仍能固定 PDG 相位，记 $x=|V_{us}|^2$、$y=|V_{cb}|^2$、$c=|V_{ub}|^2$、$Q=V_{us}V_{cb}\overline{V_{ub}V_{cs}}$。把 $V_{cs}=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}$ 代入 $Q$，实常数项在下式中抵消
-
-$$
-(1-c)Q+xyc=s_{12}c_{12}s_{23}c_{23}s_{13}c_{13}^4e^{i\delta},
-$$
+在第 $11661$、$11934$、$22027$ 个正零点，沿用每腿至多两次邻边输运的二十七项字典。三处共用一组复系数，轻希格斯方向分别归一化。记 $T$ 为三处、三部门共九个完整 $19\times19$ 汤川顶角的最大谱范数。为在改变 $|V_{ub}|$ 时仍能固定 PDG 相位，记 $x=|V_{us}|^2$、$y=|V_{cb}|^2$、$c=|V_{ub}|^2$、$Q=V_{us}V_{cb}\overline{V_{ub}V_{cs}}$。把 $V_{cs}=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}$ 代入 $Q$，实常数项在下式中抵消 $(1-c)Q+xyc=s_{12}c_{12}s_{23}c_{23}s_{13}c_{13}^4e^{i\delta}$，
 
 其中 $s_{ij},c_{ij}$ 是混合角的正弦、余弦。各角在 $(0,\pi/2)$ 内时，右侧振幅为正，辐角即为所求相位。
 
@@ -899,6 +895,10 @@ $$
 第一条直接展开 `Cayley s` 的去分母有理分子矩阵与公分母 $1 + s_1^2 + s_2^2 + s_3^2$，逐元核对乘积 $\operatorname{Cayley}(s)^\top \operatorname{Cayley}(s)$ 的九个有理矩阵元：对角三元交叉相乘后恒等于公分母平方，非对角六元恒归零，由多项式环恒等式直接闭合。第二条利用四元数乘法的结合律与共轭反同态性 $\overline{pq} = \bar{q}\bar{p}$，配合四平方模方的乘法性 $\|pq\|^2 = \|p\|^2 \|q\|^2$，在有理等价意义下约去非零范数因子，把 $\operatorname{Ad}(pq)(v)$ 化归为嵌套伴随作用 $\operatorname{Ad}(p)(\operatorname{Ad}(q)(v))$。完整证明由 Lean 内核检查。
 :::
 
+::: {.viz src="phase-readouts" preset="cayley-fold" height="500"}
+固定旋转轴，调节半角参数 $t$。看两根基向量一起转过 $2\arctan t$，并检查旋转后的夹角。
+:::
+
 ::: {.theorem #thm-ou-ch08-gram-unitary title="复格拉姆矩阵相等下的左幺正扩张定理" lean="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq"}
 设 $m$ 为有限可判定指标集、$n$ 为有限指标集，设复矩阵 $A, B \in M_{m \times n}(\mathbb{C})$ 具有完全相同的厄米格拉姆矩阵，即 $B^* B = A^* A$。则存在幺正矩阵 $U \in \mathrm{U}(m, \mathbb{C})$，使得 $B = U A$。
 :::
@@ -914,9 +914,9 @@ $$
 
 ## 8.4 正向夸克混合重构、最小定向耦合与跨零点刚性 {#sec-ch08-ckm-reconstructions}
 
-清楚界定输入，才能判断壳层弧相位与边界端口重构了什么。即使知道共同左手代空间上所有实线性组合 $xA+yB$ 的谱，并另外给定带符号的 $J$，三代混合仍可能有两个解（手工推导）。取 $A=H_u$、$B=H_d$，两套质量平方谱都非简并，并按递增排序。在 $A$ 的本征基中，组合谱确定 $B$ 的对角元，并固定三个非对角模平方 $q=(|B_{23}|^2,|B_{31}|^2,|B_{12}|^2)$ 的两道独立线性约束。记 $z=B_{12}B_{23}B_{31}$。沿这条直线，$\operatorname{Re}z$ 由 $\det B$ 给出，$\operatorname{Im}z$ 由 $J$ 和下型谱隙给出。只需再指定任意一个 CKM 模平方，便能定出在线上的位置，因为下型谱投影是 $B$ 的二次多项式，其第 $i$ 个对角元随 $q_i$ 严格线性变化。 设 $P_i$ 为 $A$ 的本征线投影。取共同复厄米空间上的加权边配对，闭环量就是 $z=\operatorname{tr}(P_1BP_2BP_3B)$。 [投影闭环与双解的推导](https://github.com/the-omega-institute/trureturing-books/issues/1849#issuecomment-7250709936)
+同一零点高度确定原规范角，也确定素数 2、3 的相位。要重构夸克混合，还须指定三个左手特征标怎样耦合到两个素数源。取各源相位的 0、1、2 次幂作为三个特征标的相位，若上型质量平方在特征标基中非简并且对角，对下型质量平方以正权相加各源的秩一投影并加非负共同标量移量，则任意多个素数共用同一振幅轮廓的方案均被 $1\,\mathrm{TeV}$ 参考质量谱与 CKM 区间排除。若改用各素数的 Dirichlet 单项为三行赋予等步长的幂次，经典 RH 的冻结定理给出临界线上的 $\lvert p^{-ks}\rvert^2=p^{-k}$，于是每个源的首尾振幅乘积等于中行振幅的平方，归一化的正权 Gram 和必有 $\lvert B_{02}\rvert\le B_{11}$。取校准的质量平方差比，将表 2 的质量界与非负质量平方基线独立用于限制归一化移量 $\beta$ 后，按 $(t,c,u)$ 排列的 $1\,\mathrm{TeV}$ 参考矩阵仍要求 $\lvert G_{tu}\rvert>G_{cc}+\beta$，排除了用这些算术振幅直接重构混合。允许双素数各有三个独立的严格正振幅后，第 8,533,062,591 个实际正零点可同时重构参考 CKM 中央矩阵（允许重相位）和给定的下型质量平方差比 $1/2500$，并满足原五塔规范流容差。六个振幅由观测输入反演，原样用于另外三个规范合格的留出零点时，质量平方差比全部超出 $1\%$ 容差。从同一作用导出振幅并判定该编号是否对应基态，仍是开放问题。 在另外两枚既有的高位规范锚上，双素数源的归一相干项是实际临界线零点窗内单位相位的加权重心，每枚零点的相位取决于它与锚的高度差。两条拟合得到的对角强度给定后，以锚为中心的七枚连续编号中，取同三枚零点并随目标选取正权，就足以恢复整个 1 TeV 参考区间内的相容 CKM 交叉项。实际零点的高度间距不等，若制备按离锚的编号距离给左右零点等重，并让权重随编号距离不增，则在锚点两侧各取 609 枚的整个窗口内，可达域仍与相容集严格分离，因此从共同作用预言质量矩阵，还须导出这些权重与对角强度。 在这两枚原锚上，固定各自的双素数源，并共用等权十九态壳的三档权数 (6, 7, 6)、步长和源强。给两锚各自的三处目标高度加同一个有理平移，再分别取最近的实际零点，可以使两锚的四个 CKM 角都落在 1 TeV 参考区间，质量平方差比也都落在目标值的 ±1% 内。把两路相位放在有限方格上，两次采样若落在同一格，取两次平移量之差便使两路相位同时近乎回到原位。冻结的经典 RH 提供显式零点计数界所需的前提，计数界保证在足够高处，每锚三处目标高度的舍入误差都落在证书留出的余量内。原标定直接舍入时，第二锚的质量平方差比偏高约 28%。证书保证这样的共同平移存在于一个有限但极大的范围内，微观作用能否选定它仍是开放问题。 [共同轮廓排除](https://github.com/the-omega-institute/trureturing-experiments/blob/a7427e61d8b64069f921b8165cbd7aaa4b6ea859/experiments/ch39-omega-research/replay/ch39-common-amplitude-prime-clock.md) · [正振幅证书](https://github.com/the-omega-institute/trureturing-experiments/blob/146a94c865c4976f48228af7f29e95b347d55c03/experiments/ch39-omega-research/replay/ch39-independent-prime-clock-ckm.md) · [固定振幅留出](https://github.com/the-omega-institute/trureturing-experiments/blob/7ef93fa36cbb5316d4ee5e39c6146128472933aa/experiments/ch39-omega-research/replay/ch39-frozen-prime-amplitude-holdouts.md) · [素数幂振幅的有理证书](https://github.com/the-omega-institute/trureturing-experiments/blob/448eb3738c55ee2056b390635a8eef9ffc9fcedb/experiments/ch39-omega-research/replay/ch39-rh-prime-power-ckm.md) [三点配权的区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/73cd2502654e2a61155e2048a3b48f486d18028f/experiments/ch39-omega-research/replay/ch39-adjacent-zero-coherent-kernel.md) · [对称单调窗的排除证书](https://github.com/the-omega-institute/trureturing-experiments/blob/cab0a4d8aecccd6aa8d10daee7c370fcfd08454d/experiments/ch39-omega-research/replay/ch39-actual-zero-phase-windows.md) · [经典 RH 的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [共同平移的有限证书](https://github.com/the-omega-institute/trureturing-experiments/blob/b58d737957628f7dda655639776515d1ab172c89/experiments/ch39-omega-research/replay/ch39-fixed-anchor-actual-zero-translation.md) · [原标定的最近零点复算](https://github.com/the-omega-institute/trureturing-experiments/blob/66c1bbffc7a339e4d17bcd1f539b3874b58a4080/experiments/ch39-omega-research/replay/ch39-common-three-height-nearest.md)
 
-例如取
+即使知道共同左手代空间上所有实线性组合 $xA+yB$ 的谱，并另外给定带符号的 $J$，三代混合仍可能有两个解（手工推导）。取 $A=H_u$、$B=H_d$，两套质量平方谱都非简并，并按递增排序。在 $A$ 的本征基中，组合谱确定 $B$ 的对角元，并固定三个非对角模平方 $q=(|B_{23}|^2,|B_{31}|^2,|B_{12}|^2)$ 的两道独立线性约束。记 $z=B_{12}B_{23}B_{31}$。沿这条直线，$\operatorname{Re}z$ 由 $\det B$ 给出，$\operatorname{Im}z$ 由 $J$ 和下型谱隙给出。只需再指定任意一个 CKM 模平方，便能定出在线上的位置，因为下型谱投影是 $B$ 的二次多项式，其第 $i$ 个对角元随 $q_i$ 严格线性变化。 设 $P_i$ 为 $A$ 的本征线投影。取共同复厄米空间上的加权边配对，闭环量就是 $z=\operatorname{tr}(P_1BP_2BP_3B)$。 [投影闭环与双解的推导](https://github.com/the-omega-institute/trureturing-books/issues/1849#issuecomment-7250709936) 例如取
 
 $$
 A=\operatorname{diag}(1,2,3),\qquad
@@ -996,4 +996,4 @@ $$
 
 把此检验用于三零点拟合，仍须在同一标定下取得精确矩阵，并从壳动力学导出拍数。物理模型还须在同一动力学下满足重块微扰界。
 
-关于轻子–中微子见证、协变泛函演算障碍、多特征标希格斯谱门控以及动力学 $\mathbb{Z}_3$ 破缺球壳四次势的补充边界核验（第 8.4.3–8.4.6 节），收录于[味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)。
+关于轻子–中微子见证、协变泛函演算障碍、多特征标希格斯谱门控以及动力学 $\mathbb{Z}_3$ 破缺球壳四次势的补充边界核验（第 8.5.1–8.5.4 节），收录于[第 8.5 节 味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)。
