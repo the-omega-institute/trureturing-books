@@ -721,7 +721,7 @@ $$
 \tau\ge\frac{k\log2-\log(2+(1+2R/A)^2)}{2(A+2R)}.
 $$
 
-由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，在书中所用的临界线前提下，带高度截断的 Landau 估计给出每个固定非零频率的相位和界 $O_\lambda(T)$，其中包括素数幂共振。除以量级为 $T\log T$ 的计重数正纵标总数，便得平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[已有的时钟分割论证](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](appendix-c.md#尖截断的陆道和)
+由临界线单零点所占的正比例及黎曼–冯·曼戈尔特计数公式，固定 $A$ 时，精确匹配高度 $T$ 以内的全部纵标要求 $\tau$ 至少按 $\log T$ 的量级增长。对于更简单的 $m$ 个互异固定时延平面，若各平面的相干制备权重为 $p_j$，结合[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与带高度截断的 Landau 估计，可以给出每个固定非零频率的相位和界 $O_\lambda(T)$，其中包括素数幂共振。除以量级为 $T\log T$ 的计重数正纵标总数，便得平均有符号超额的极限为 $\sum_j p_j^2\ge1/m$。每个非平凡特征标的均值都趋于零，因此相位向量在时延环面相应单参数子群的闭包上等分布。单位元邻域具有正测度，绝对误差的上极限因而为一。[已有的时钟分割论证](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/zh/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [单零点密度，定理 1.1](https://arxiv.org/pdf/1002.4127) · [固定频率估计](appendix-c.md#尖截断的陆道和)
 
 ### 一次角度切分保留了频率源的哪些信息？ {#ou-angular-sector-frequency-source}
 

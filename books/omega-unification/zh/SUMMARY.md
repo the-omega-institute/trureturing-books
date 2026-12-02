@@ -46,6 +46,7 @@
 - [第十五章 四问全景总账、五重结构张力与第一性原理未解路线](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
     - [同一个零点制备种子和门址](ch15-s05-s01-one-zero-gate-and-seed.md)
+    - [三个切面的观测历史能辨认什么？](ch15-s05-s02-prime-octant-records.md)
 
 # 终章与附录
 
@@ -79,6 +80,7 @@
   - [C.12 第一频带稳定性、第二频带命中下界与方向通量](appendix-c-band-stability-and-flux.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
   - [D.5 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
+    - [零点谱闭环与原生门序辨认](ch03-s04-s08-s01-spectral-loops-and-gate-order.md)
   - [有限门词的镜像对比度与整数中心](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
@@ -140,6 +142,9 @@
     - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
     - [由重逢阈值的二阶响应恢复慢路钟速](appendix-a-clock-threshold-second-response.md)
     - [腰部等时设计](appendix-a-waist-equal-time-designs.md)
+    - [G.12.2 尖点的等时折点与联合读数](appendix-a-tip-joint-clock-and-transport.md)
+    - [G.12.3 端点轴等价类与迹噪声](appendix-a-endpoint-axis-and-trace-noise.md)
+    - [G.12.4 腰部设计界与输运修正](appendix-a-waist-design-corrections.md)
     - [腰面等长路径与有理输运闭合](appendix-a-waist-rational-closure.md)
 - [附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性](appendix-h.md)
   - [H.1 雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)

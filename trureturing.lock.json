@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "be40a4220c84fb57c0f003ab8f6ae5072f41af6b",
-  "pinned_at": "2026-12-02T21:39:42Z",
+  "pinned_at": "2026-12-02T22:28:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1575,6 +1575,58 @@
       "statement_id": "sha256:5efad769127f8ace00639dd55a073ea23e070d1d6bba56b16639ce60869189c2",
       "line": 336,
       "signature": "theorem bounded_moment_coefficient_instability (n q : ℕ) (hn : 2 ≤ n) : ∃ w v : ℕ → ℝ, (∀ i, 0 ≤ w i ∧ 0 ≤ v i) ∧ (∀ i, 2 * n ≤ i → w i = 0 ∧ v i = 0) ∧ (∑' i, w i) = 1 ∧ (∑' i, v i) = 1 ∧ (∑' i : ℕ, (i + 1 : ℝ) * w i) = (∑' i : ℕ, (i + 1 : ℝ) * v i) ∧ (∑' i : ℕ, w i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, v i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, (i + 1 : ℝ) * |w i - v i|) = 3 * (n : ℝ) / ((2 * n : ℕ) : ℝ)^q ∧ ∀ k ∈ Icc (0 : ℝ) 1, |multiplicityCoefficient w k - multiplicityCoefficient v k| ≤ 2 * Real.pi / (((2 * n : ℕ) : ℝ)^q * (8 : ℝ)^(n-1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_inverse_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 658,
+      "signature": "theorem translated_endpoint_inverse_norm (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) (hsingular : translationCoeff n u (1 - u (Fin.last (n + 1))) = 0) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_sqrt_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_sqrt_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 123,
+      "signature": "theorem translated_endpoint_sqrt_slope (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_interior_inverse_norm": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_interior_inverse_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 596,
+      "signature": "theorem translated_interior_inverse_norm (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) (1 - u (Fin.last (n + 1)))) (hsingular : translationCoeff n u c = 0) : let sample (t : ℝ) (w : Fin (n + 2) → ℝ) (i : Fin (n + 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_scaled_inverse_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_scaled_inverse_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 549,
+      "signature": "theorem translated_scaled_inverse_limit (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) {c : ℝ} (hc : c ∈ Ioc (0 : ℝ) (1 - u (Fin.last (n + 1)))) (hsingular : translationCoeff n u c = 0) : let D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

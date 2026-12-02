@@ -46,6 +46,7 @@
 - [Chapter 15 The Four-Question Balance Sheet, Five Structural Tensions, and the Open Roadmap](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
     - [Using One Zero to Prepare the Seed and Gate Address](ch15-s05-s01-one-zero-gate-and-seed.md)
+    - [What can a history of three cuts detect?](ch15-s05-s02-prime-octant-records.md)
 
 # Coda and Appendices
 
@@ -79,6 +80,7 @@
   - [C.12 First-Band Stability, Second-Band Hit Minimum, and Directional Flux](appendix-c-band-stability-and-flux.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
   - [D.5 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
+    - [Spectral Loops and Native Gate Order](ch03-s04-s08-s01-spectral-loops-and-gate-order.md)
   - [Mirror contrast for finite gate programs and integer hubs](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
@@ -140,6 +142,9 @@
     - [Recovering Clock Rates from Arrival Proper Time](appendix-a-clock-rate-inversion.md)
     - [Recovering the Slow-Route Lapse from Threshold Curvature](appendix-a-clock-threshold-second-response.md)
     - [Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)
+    - [G.12.2 Equal-Time Tip Corners and Joint Readouts](appendix-a-tip-joint-clock-and-transport.md)
+    - [G.12.3 Endpoint-Axis Classes and Trace Noise](appendix-a-endpoint-axis-and-trace-noise.md)
+    - [G.12.4 Waist Design Bounds and Transport Corrections](appendix-a-waist-design-corrections.md)
     - [Matched waist paths and rational transport closure](appendix-a-waist-rational-closure.md)
 - [Appendix H Discrete Regge Gravity Stability, Four-Graviton Vertices, and Transfer-Spectrum Reflection Positivity](appendix-h.md)
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
