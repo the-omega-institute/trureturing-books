@@ -254,6 +254,20 @@ c_n\sim \frac{(-1)^{n-1}\sqrt{2\lambda b g_0\sinh s_*}}
 $$
 This is a pointwise coefficient for positive angular amplitude. Any constant phase multiplies it by the corresponding unit complex factor.
 
+When $C>0$, the two nearest zeros contribute at the same exponential scale. Put $b=\sqrt{C/\lambda}$, and take the root $r$ with $|r|<1$ of $r+r^{-1}=2(A-ib)/g_0$. Set $R=|r|$, $D_0=\sqrt{\lambda}\,g_0/(2R)$, and $P(z)=\sqrt{(1+rz)(1+\overline r z)}$ normalized by $P(0)=1$. The conjugate factors again give the density $D_0P(z)P(z^{-1})$. Splitting the binomial convolution at its midpoint now leaves a contribution from each half. After extracting $R^n n^{-3/2}$, the absolute summability of the binomial coefficients allows termwise limits on each half. Thus
+$$
+p_n=\frac{(-1)^{n-1}}{2\sqrt{\pi}n^{3/2}}
+\left[r^n\sqrt{1-\overline r/r}+\overline r^{\,n}\sqrt{1-r/\overline r}\right]
++o(R^n n^{-3/2}).
+$$
+The square roots use the boundary values of the binomial expansions. The same splitting bounds $|p_n|$ by $K_0R^n(1+n)^{-3/2}$. In the Laurent coefficient sum, each of the leading terms gains the factor $P(-r)$ or its conjugate. This gives
+$$
+c_n=\frac{(-1)^{n-1}D_0}{\sqrt{\pi}n^{3/2}}
+\operatorname{Re}\!\left[r^n\sqrt{1-\overline r/r}\,P(-r)\right]
++o(R^n n^{-3/2}).
+$$
+Here $R=e^{-s_*}$. The equation for $r$ implies $0<\arg r<\pi/2$. The mean square of the cosine in the leading real part tends to $1/2$, by summing the geometric series for its doubled phase. Consequently the leading term may be small at some indices, while the limit superior of $|c_n|^{1/n}$ equals $e^{-s_*}$.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
