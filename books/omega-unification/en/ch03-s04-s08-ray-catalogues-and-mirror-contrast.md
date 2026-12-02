@@ -859,6 +859,17 @@ g_X=\frac{\log2}{d_X},\qquad J_X=-\frac{d_X\log2}{2Z\sqrt2}.
 $$
 Thus $g_t/g_\tau=J_\tau/J_t=7/5$ and both channels satisfy $g_XJ_X=-(\log2)^2/(2Z\sqrt2)$. The proper-time channel gives $m=12\log2/(7g_\tau)$, leaving the reflected station locations $x,L-x$ indistinguishable. An instrument recording corners only in the open interval $0<g<G$ sees this prime precisely when $m>12\log2/(7G)$. The midpoint permits the earliest detection, which requires $G>24\log2/(7L)$. A finite zero cutoff gives a smooth curve and calls for a separate finite-precision detection rule.
 
+<a id="mirror-shell-finite-echo-volume-blindness"></a>
+
+**What spatial changes can remain between finitely many stations measuring [stationary shell clocks and radial light echoes](#mirror-arc-shell-static-clocks-radar)?** `MODEL` Hold fixed the areal radius $r$ and stationary rate $N(r)=\sqrt{1-r^2}$. Write $q(r)=\sqrt{A(r)}/N(r)>0$. The central round-trip travel time is $E(r)=2\int_0^r q(u)\,du$. Choose an open interval $I$ inside $0<r<\sqrt{2/3}$ containing no station, and a nonzero, nonnegative smooth function $b$ compactly supported inside $I$.
+
+`ARGUED` Replace $q$ by $q_\eta=q+\eta b'$ for sufficiently small $\eta>0$ and set $A_\eta=(Nq_\eta)^2$. The new density stays positive. The exact change in echo time is $2\eta b(r)$, so all original stations give identical echoes, and stationary clock rates agree at every radius. A zero clock coupled only to these sampled echo times gives identical phases at every individual ordinate of the full spectrum. Yet the proper radial thickness and spatial volume of $I$ change in opposite directions:
+$$
+\Delta\ell=-\eta\int_I N'b\,dr>0,\qquad
+\Delta V=-4\pi\eta\int_I (r^2N)'b\,dr<0 .
+$$
+Here $N'=-r/N$ and $(r^2N)'=r(2-3r^2)/N$. Both formulas follow by integration by parts with zero boundary terms. With identical shell areas, stationary rates and finite echo records, the intervening shell can become thicker while its total volume decreases.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
