@@ -825,6 +825,18 @@ $$
 
 取消分母上限后，这个精确离散标签无法由连续角度函数读出。将有理三元组 $t=(2u,2v,2w)/m$（$m$ 为正奇数）代入球极参数 $((1-\lVert t\rVert^2),2t)/(1+\lVert t\rVert^2)$，得到的单位四元数分母为奇数。这些 $t$ 在 $\mathbb R^3$ 稠密，所以 $K$ 在实单位球面稠密；左乘 $H$ 或 $H^2$ 使其余两个分支也稠密。任何在每条有理正交边上取值不变、又能连续延拓到整个实球面的实标量，都因在稠密分支上恒定而处处恒定。实验若比较两侧都含误差的方向，判断阈值还要计入双方的角误差。
 
+<a id="mirror-quarter-class-two-station-distance"></a>
+
+**如果出发与到达的有理测站都可选择，哪两个不同正交分支能靠得最近？** `ARGUED` 记三个分支为 $C_0=K,C_1=HK,C_2=H^2K$。对 $j\ne k$，指定两端公分母的奇数部分 $d,e$。在 $C_0$ 中分母为该奇数，在 $C_1,C_2$ 中为它的两倍。取 $p\in C_j,q\in C_k$，则两点间最小弦长平方恰为 $1/(de)$。事实上，相对四元数 $r=\bar p q$ 属于非平凡分支，约分分母只含一个因子二，其奇数部分整除 $de$。于是 $\operatorname{Re}r<1$ 且 $1-\operatorname{Re}r\ge1/(2de)$，弦长平方是后者的两倍。
+
+为达到此界，令 $M=2de$，如[固定端点构造](#mirror-quarter-class-finite-resolution)那样取 $x^2+y^2+z^2=2M-1$ 的奇数解。目标相对单位为 $r=(M-1,x,y,z)/M$。必要时取共轭，便可指定它的分支为 $C_{k-j}$，下标按模三计算。Hurwitz 整环 $R=\mathbb Z^4\cup(\mathbb Z+1/2)^4$ 中的 $\alpha=de\,r$ 具有范数 $N(\alpha)=(de)^2$。对每个奇素数 $\ell\mid de$，$\ell$ 均不能整除 $\alpha$，因为两倍实部 $M-1$ 与 $\ell$ 互素。
+
+可在 $R$ 中写 $\alpha=\beta\delta$，其中 $N(\beta)=d^2$、$N(\delta)=e^2$。理由如下。$R$ 按范数可作欧几里得除法：将商的四坐标舍入到整数，平方误差至多一；若等于一，商本身就是半整数格点，可精确选取。对于 $\ell\mid N(a)$ 且 $a\notin\ell R$，右理想 $aR+\ell R=gR$ 的生成元是公共左因子，故 $N(g)\mid\ell^2$。若 $N(g)=1$，有 $au+\ell v=1$，取范数模 $\ell$ 得矛盾。若 $N(g)=\ell^2$，则 $\ell$ 为 $g$ 乘以一个单位，迫使 $a\in\ell R$。所以 $N(g)=\ell$。按重数剥下 $d^2$ 的每个素因子即可；若余因子可被 $\ell$ 整除，中心性将推出 $\alpha$ 也可被整除。此步骤也适用于 $d,e$ 含有公共素因子。
+
+现在取 $p_0=\bar\beta/d,\ q_0=\delta/e$，其相对单位正是 $r$。同时左乘 $H$ 的同一次幂，把两点移入 $C_j,C_k$。两端的奇分母部分各自整除 $d,e$，而相对实部 $(M-1)/M$ 已约分，迫使两者恰为 $d,e$。这同时验证了所需高度和最小弦长。
+
+若只规定两个高度均至多为 $B\ge2$，令 $O$ 为不超过 $B$ 的最大奇数，$T$ 为不超过 $B$ 的最大模四余二整数。$C_0$ 到另一类的最小弦长为 $\sqrt{2/(OT)}$，两个非平凡类之间为 $2/T$。例如 $B=14$，测站 $(12,5,0,0)/13$ 到 $(13,5,1,1)/14$ 的弦长平方为 $1/91$。将后一测站的第三坐标变号，则两个分母为 14 的测站弦长平方为 $1/49$。两个测站可变时的最小距离随 $1/B$ 缩小，而固定在 $1$ 的标定距离随 $1/\sqrt B$ 缩小。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
