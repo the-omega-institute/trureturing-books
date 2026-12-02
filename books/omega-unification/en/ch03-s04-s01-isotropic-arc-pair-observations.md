@@ -825,17 +825,7 @@ $$
 $$
 In the oriented three-space $(p,U,V)$ the center's cross products with the cut points point along the required tangents. The fillet length is $R\sin\rho\,\phi$, and its geodesic curvature is $1/(Rs)$. The paths are $C^1$ and piecewise analytic.
 
-If $\ell$ is the common dimensionless length before rounding, each new loop has length $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$. Choose the common speed $v=\sin\rho$, so its Lorentz factor satisfies $\Gamma v=s$. At length $n$ all words have the same terminal point and velocity, coordinate time $n\ell_\delta/v$, and proper time $n\ell_\delta/s$. Proper acceleration is $s/R$ on the fillets and zero on the geodesic pieces, with possible jumps at the joins. A common rescaling of the proper clock matches the additive log-clock labels on this family.
-
-`ARGUED` In an ultrastatic product, write $E$ for the spatial unit tangent, $\kappa$ for geodesic curvature, and $\dot v$ for the speed derivative with respect to coordinate time. Covariantly differentiating the four-velocity $\Gamma(\partial_t+vE)$ with respect to proper time gives
-$$
-a_{\rm prop}^2=\Gamma^6\dot v^2+\Gamma^4v^4\kappa^2.
-$$
-The temporal and spatial tangential components combine into the first term. The spatial normal component has magnitude $\Gamma^2v^2\kappa$. Suppose $a_{\rm prop}\le a_*$ with $a_*>0$ and a speed of at least $v_->0$, with $\Gamma_-=(1-v_-^2)^{-1/2}$. When parallel-transported back along the path to the start, the tangent moves on the unit tangent sphere at speed $v\kappa$. The angle $\theta$ between the initial and transported final tangents thus bounds the coordinate duration $\Delta t$ by
-$$
-\Delta t\ \ge\ \frac{\theta\Gamma_-^2v_-}{a_*}.
-$$
-A planar circular arc of radius $\Gamma_-^2v_-^2/a_*$ traveled at speed $v_-$ attains equality for angles up to $\pi$. On the spherical fillet above, a constant speed $v$ is feasible exactly when $v^2\le a_*R\sin\delta/(1+a_*R\sin\delta)$. As the cut shrinks, the maximum constant speed scales at most as $\sqrt{\delta}$. The turn therefore imposes a duration budget on the equal-clock construction.
+If $\ell$ is the common dimensionless length before rounding, each new loop has length $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$. Choose the common speed $v=\sin\rho$, so its Lorentz factor satisfies $\Gamma v=s$. At length $n$ all words have the same terminal point and velocity, coordinate time $n\ell_\delta/v$, and proper time $n\ell_\delta/s$. Proper acceleration is $s/R$ on the fillets and zero on the geodesic pieces, with possible jumps at the joins. A common rescaling of the proper clock matches the additive log-clock labels on this family. The [turn-duration bound](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-vector-acceleration) gives the fillet speeds allowed by a prescribed acceleration budget.
 
 `ARGUED` Let $T$ denote the spatial unit tangent. Remove the canonical boost along $T$ from the space-time gyroscope to obtain the spatial rest vector $w$. The boosted spin has time component $\Gamma v(w\cdot T)$ and spatial component $w+(\Gamma-1)(w\cdot T)T$. Substitution into Fermi–Walker transport with constant $v$ gives the derivative per spatial arclength
 $$

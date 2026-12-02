@@ -79,6 +79,18 @@ $$
 
 In this limit the ramp fills the time window. Integrating over its uniform speed interval gives $m_A=f(v_s)+f''(v_s)(AT)^2/24+O((AT)^4)$. Equating it to $f(v_l)$ yields the expansion. The cap here governs the change in speed along a route. Vector acceleration on bends or at right-angle joins also depends on how the direction of travel changes.
 
+### Turn duration under a proper-acceleration cap {#ou-induced-geodesic-vector-acceleration}
+
+`ARGUED` In an ultrastatic product with unit light speed, write $E$ for the spatial unit tangent, $\kappa$ for geodesic curvature, and $\dot v$ for the speed derivative with respect to coordinate time. Covariantly differentiating the four-velocity $\Gamma(\partial_t+vE)$ with respect to proper time gives
+$$
+a_{\rm prop}^2=\Gamma^6\dot v^2+\Gamma^4v^4\kappa^2.
+$$
+The temporal and spatial tangential components combine into the first term. The spatial normal component has magnitude $\Gamma^2v^2\kappa$. Suppose $a_{\rm prop}\le a_*$ with $a_*>0$ and a speed of at least $v_->0$, with $\Gamma_-=(1-v_-^2)^{-1/2}$. When parallel-transported back along the path to the start, the tangent moves on the unit tangent sphere at speed $v\kappa$. The angle $\theta$ between the initial and transported final tangents thus bounds the coordinate duration $\Delta t$ by
+$$
+\Delta t\ \ge\ \frac{\theta\Gamma_-^2v_-}{a_*}.
+$$
+A planar circular arc of radius $\Gamma_-^2v_-^2/a_*$ traveled at speed $v_-$ attains equality for angles up to $\pi$. On the [spherical fillet](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words), put $b=a_*R\sin\delta$. The acceleration cap and the speed floor require $v_-^2\le v^2\le b/(1+b)$. Such a constant speed exists exactly when $b\ge\Gamma_-^2v_-^2$. As the cut angle $\delta$ tends to zero, the cap alone gives a speed ceiling asymptotic to $\sqrt{a_*R\delta}$. With a fixed positive speed floor, sufficiently small cuts admit no traversal.
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

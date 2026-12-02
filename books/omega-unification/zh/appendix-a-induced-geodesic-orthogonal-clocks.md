@@ -79,6 +79,18 @@ $$
 
 在这个极限，升速段占满时窗。对均匀速率区间积分给出 $m_A=f(v_s)+f''(v_s)(AT)^2/24+O((AT)^4)$，与 $f(v_l)$ 配平即得上式。这里的上限只约束沿路径改变速率的快慢。经过曲线或直角接合时，向量加速度还取决于路径怎样改变方向。
 
+### 固有加速度上限下的转向时间 {#ou-induced-geodesic-vector-acceleration}
+
+`ARGUED` 在光速取一的超静态模型中，记单位切向为 $E$、测地曲率为 $\kappa$、速率对坐标时间的导数为 $\dot v$。四速度为 $\Gamma(\partial_t+vE)$，沿固有时对它求协变导数，得到固有加速度的平方
+$$
+a_{\rm prop}^2=\Gamma^6\dot v^2+\Gamma^4v^4\kappa^2.
+$$
+时间分量与空间切向分量合成第一项，空间法向分量的模为 $\Gamma^2v^2\kappa$。若要求 $a_{\rm prop}\le a_*$、$a_*>0$，且全段速率至少为 $v_->0$，令 $\Gamma_-=(1-v_-^2)^{-1/2}$。把沿程切向平行移回起点，它在单位切向球上的速率为 $v\kappa$，因此起末切向的夹角 $\theta$ 和坐标用时 $\Delta t$ 满足
+$$
+\Delta t\ \ge\ \frac{\theta\Gamma_-^2v_-}{a_*}.
+$$
+平面上以恒速 $v_-$ 走半径 $\Gamma_-^2v_-^2/a_*$ 的圆弧，在转角至多 $\pi$ 时取等。对[球面圆角](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，令 $b=a_*R\sin\delta$。同时满足加速度上限和最低速率的恒速必须满足 $v_-^2\le v^2\le b/(1+b)$，存在这样的速率当且仅当 $b\ge\Gamma_-^2v_-^2$。仅由加速度给出的速率上限在截角 $\delta$ 趋零时以 $\sqrt{a_*R\delta}$ 为首项。固定正的最低速率时，充分小的截角使圆角无法通过。
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

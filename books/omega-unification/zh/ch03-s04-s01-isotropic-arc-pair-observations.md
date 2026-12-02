@@ -825,17 +825,7 @@ $$
 $$
 在定向基 $(p,U,V)$ 下，圆心与两切点的叉积沿所需切向。圆角弧长为 $R\sin\rho\,\phi$，测地曲率为 $1/(Rs)$。所得路线切向连续，各段解析。
 
-若原矩形的共同无量纲弧长为 $\ell$，每条圆角闭路的长度为 $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$。选共同速率 $v=\sin\rho$，其洛伦兹因子满足 $\Gamma v=s$。长度为 $n$ 的选路词具有同一终点和速度，坐标用时均为 $n\ell_\delta/v$，固有时均为 $n\ell_\delta/s$。圆角上的固有加速度模为 $s/R$，测地段为零，接合时刻可发生跳变。在这族路线上，共同重标固有时即可与可加对数钟的标签对齐。
-
-`ARGUED` 在一般超静态空间中，记单位切向为 $E$、测地曲率为 $\kappa$、坐标加速度的切向分量为 $\dot v$。四速度为 $\Gamma(\partial_t+vE)$，沿固有时对它求协变导数，得到固有加速度的平方
-$$
-a_{\rm prop}^2=\Gamma^6\dot v^2+\Gamma^4v^4\kappa^2.
-$$
-时间分量与空间切向分量合成第一项，空间法向分量的模为 $\Gamma^2v^2\kappa$。若要求 $a_{\rm prop}\le a_*$、$a_*>0$，且全段速率至少为 $v_->0$，令 $\Gamma_-=(1-v_-^2)^{-1/2}$。把沿程切向平行移回起点，它在单位切向球上的速率为 $v\kappa$，因此起末切向的夹角 $\theta$ 和坐标用时 $\Delta t$ 满足
-$$
-\Delta t\ \ge\ \frac{\theta\Gamma_-^2v_-}{a_*}.
-$$
-平面上以恒速 $v_-$ 走半径 $\Gamma_-^2v_-^2/a_*$ 的圆弧，在转角至多 $\pi$ 时取等。对这里的球面圆角，恒速 $v$ 可行当且仅当 $v^2\le a_*R\sin\delta/(1+a_*R\sin\delta)$。缩小截长时，可行的恒速至多按 $\sqrt{\delta}$ 衰减。这个约束给等钟构造加上了空间转向所需的时间预算。
+若原矩形的共同无量纲弧长为 $\ell$，每条圆角闭路的长度为 $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$。选共同速率 $v=\sin\rho$，其洛伦兹因子满足 $\Gamma v=s$。长度为 $n$ 的选路词具有同一终点和速度，坐标用时均为 $n\ell_\delta/v$，固有时均为 $n\ell_\delta/s$。圆角上的固有加速度模为 $s/R$，测地段为零，接合时刻可发生跳变。在这族路线上，共同重标固有时即可与可加对数钟的标签对齐。 在[转向时间下界](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-vector-acceleration)中可见给定加速度预算所允许的圆角速率。
 
 `ARGUED` 以 $T$ 记空间单位切向。从陀螺量消去沿 $T$ 的规范助推，得到空间静止向量 $w$。助推后的陀螺量时间分量为 $\Gamma v(w\cdot T)$，空间分量为 $w+(\Gamma-1)(w\cdot T)T$。代入恒速下的 Fermi–Walker 方程，按空间弧长求导得
 $$
