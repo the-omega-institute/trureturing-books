@@ -1046,6 +1046,16 @@ $$
 
 当同一路线可走两次，[双份成功记忆](#mirror-hexagram-k-successful-bisector-memories)给出一种具体办法。每次转折检测以 $3/4$ 成功，两次都成功后，六个方向以 $1/2$ 的条件概率无误标出。因此对任一目标，每对尝试能以 $9/32$ 的概率报出正确平分轴，对平滑路线和其他方向均无误报。
 
+<a id="mirror-hexagram-first-hit-quarter-phase-catalogue"></a>
+
+**在[十二类有序路线](#mirror-hexagram-first-hit-all-ordered-classes)之间辨认，一次穿越时给指针加多少相位最好？** `MODEL` 十二类先验相等。把指针与三维参考制成最大纠缠态，首次到达赤道时加 $z=e^{i\delta}$。输出中的三个坐标平面有互不相交的矩阵元支撑，可以准确读出平面。每个平面的四个归一化过程向量可写为 $(1,-s,-sz)/\sqrt3$ 和 $(1,-sz,-s)/\sqrt3$，其中 $s=\pm1$。
+
+`ARGUED` 置 $c=\cos\delta$。任意两种不同制备的内积绝对值只可能是 $1/3,|1+2c|/3,|1-2c|/3$。选 $c=0$ 使最大重叠最小，此时每对同平面过程态的迹距离为 $2\sqrt2/3$。四个态的框架算子，也就是四个秩一态投影之和，其三个本征值为 $4/3,4(1+c)/3,4(1-c)/3$。交换两个非对角坐标、或同时翻转它们的符号，都会置换输入。因此[对称平方根测量](#mirror-hexagram-k-successful-bisector-memories)达到最佳猜测概率
+$$
+P(\delta)=\frac{\bigl(1+\sqrt{1+c}+\sqrt{1-c}\bigr)^2}{12}.
+$$
+四分之一周相位 $z=\pm i$ 给出 $P=3/4$。每个平面的四个过程态在三维子空间内形成等角紧框架。同一个赤道切口用不同相位照明，读出的次序信息会随之改变。 在 $z=1$ 或 $z=-1$ 时，十二个等概率路线标号只对应六个不同的过程，式中的正确率也计入同一过程代表两个标号所带来的歧义。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
