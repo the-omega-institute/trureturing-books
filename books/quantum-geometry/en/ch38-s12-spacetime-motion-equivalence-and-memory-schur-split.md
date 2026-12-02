@@ -388,6 +388,22 @@ Suppose instead that any native word $G$ and four integer coordinates bounded by
 
 For the complete RH height catalogue $Z_T$, let $b_T=C/\log\log T$ be the covering radius above for sufficiently large $T$. Distance to $D_B$ is $1$-Lipschitz, so the catalogue's worst error differs from the band error by at most $b_T$. The $T/B$ estimate transfers when $b_T=o(T/B)$. For finer resolution the error depends on the actual locations of the ordinates relative to $D_B$. The height-dependent rounding specifies a preparation for the native letter.
 
+### Height precision with four integer quaternion coordinates {#sec-ch38-12-memory-rh-four-coordinate-budget}
+
+**Conditional projection model (`MODEL`).** For the real band $[T,2T]$ let $E(T,B)$ be the largest distance from a height to the finite set of heights decoded from any native word and an integer input of coordinate bound $B$. Use classical RH when the target heights are actual ordinates. For $T\ge2$ and integer $B\ge96T$,
+
+$$
+\frac{T}{72B^2}\le E(T,B)\le\frac{4608T}{B^{3/2}}.
+$$
+
+**Longitudinal rounding (`ARGUED`).** Use conjugation by $(1+i+j+k)/2$ on $x=q+b(i+j+k)+p(i-j)$. The fixed-plane square norm is $q^2+3b^2$, and the complementary square norm is $2p^2$. Put $r=(q^2+3b^2)/p^2$. For $r>1$ the overlap is $(r-1)/(r+2)$, and the decoded height is $G(r)=(r-1)/(2\sqrt{6r+3})$.
+
+For a target $\gamma$ choose $r=G^{-1}(\gamma)$. The bounds $\sqrt r/12\le G(r)\le\sqrt r/(2\sqrt6)$ for $r\ge2$ give $24T^2\le r\le576T^2$. Choose $p=\lfloor B/(96T)\rfloor$ and set $R=p\sqrt r$, $q=\lfloor R\rfloor$. With $D=R^2-q^2\le2R$, take $b$ nearest to $\sqrt{D/3}$. Then $|q^2+3b^2-R^2|\le4\sqrt R$. We have $R\le B/4$, $0\le b\le R$, and $q^2+3b^2\ge R^2/2$. Thus all four input coordinates are within budget. The new ratio is at least $r/2$ and $G'\le1/(16T)$ between the two ratios. The height error is at most $\sqrt B/(8Tp^2)\le4608T/B^{3/2}$.
+
+**Denominator gap (`ARGUED`).** Each column of a native word matrix is a Hurwitz unit and therefore half-integral. For a finite prepared height, the reciprocal acute deficit is $z=2\|x\|^2/K$ with $K=2(\|x\|^2-|\langle x,Gx\rangle|)$ a positive integer. In the band the deficit is at most $1/(8T^2)$, so $K\le B^2/T^2$. Write $K_0=\lfloor B^2/T^2\rfloor$. No such rational $z$ lies strictly between $n$ and $n+1/K_0$ for integer $n$. The ideal value $z(\gamma)=1+4\gamma^2+2\gamma\sqrt{1+4\gamma^2}$ has derivative between $8\gamma$ and $18\gamma$ on the band. Its range contains a whole gap of this form. The gap in height has length at least $1/(36TK_0)$, giving the lower bound by its midpoint.
+
+The upper bound applies to the actual RH catalogue. Its covering radius in a band of length $T$ is at least of order $1/\log T$ by the zero count $O(T\log T)$. The continuous-band estimate here is $O(T^{-1/2})$ for $B\ge96T$, so the covering-radius comparison alone gives a zero lower bound asymptotically. The sharp continuous-band exponent and a positive quantified lower bound on actual ordinates remain open.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
