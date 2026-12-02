@@ -285,6 +285,24 @@ At $U=V$, the derivative in a matrix direction $D$ is $-2a^\top D c$, where $c=(
 
 Each nearby fitting matrix $U$ has fixed unit tangents delivering the same data and is the image of $V$ under a linear spatial map arbitrarily near $I_3$. Applying that map to the original analytic profile realizes $Uc(r)$ at all radii and preserves the strict timelike margin. By analyticity, every reflected vector lies in the same column plane. A linear functional annihilating the original vectors also annihilates their continuation. The transformed profile and tangents therefore preserve the reflected data. Distinct nearby matrices yield distinct profiles up to sign because the two calibration vectors are independent.
 
+Six circles already admit ambiguity on an open set of fixed designs and origins. For a witness use $V=(e_1,e_2)$ and $V'=(2e_1,e_2/2)$. For each tuple $(i,j,s,t)$ in
+$$
+(1,1,1,1),\ (1,2,1,-1),\ (2,1,-1,1),\
+(2,3,1,1),\ (3,1,-1,-1),\ (3,2,1,-1),
+$$
+put $x=i/10$, $y=j/10$ and use the unit tangents
+$$
+a=(x,y,s\sqrt{1-x^2-y^2}),\qquad
+a'=(x/2,2y,t\sqrt{1-x^2/4-4y^2}).
+$$
+Choose the normal along $a\times a'$. Its third component before normalization is $3xy/2$, so both ellipses are nondegenerate. The two tangents give the same row $(x,y)$. The six normal lines are distinct.
+
+Both candidate matrices are regular roots of the six row-fit equations. To check this, for a candidate with columns $s_1 e_1,s_2 e_2$ and measured tangent $z$ use
+$$
+c_i=\frac{z_i-n_i z_3/n_3}{s_i}\quad(i=1,2).
+$$
+The derivative rows after removing the common factor $-2$ are the row-major entries of $z c^\top$. Exact rational interval arithmetic gives determinant in $(314,315)$ at $V$ and in $(293,294)$ at $V'$. These bounds can be reproduced by enclosing each square root between consecutive multiples of $10^{-38}$ and evaluating the derivative rows and determinant with outward bounds. Nonzero components of the pairwise normal cross products are certified in the same calculation. As the six true pairs vary, the implicit function theorem continues the fitting branch near $V'$. It stays distinct from $\pm V$ and corresponds to actual fixed unit tangents. An orthogonal change of physical axes and an invertible common change of the two coordinates transfer the witness to any fixed full-rank $V$. The two analytic profiles can share an angular mean larger than their amplitudes on the short belt, giving a strict timelike margin. The open ambiguity suffices to obstruct almost-everywhere uniqueness at six circles. If six-circle designs are judged by uniqueness for almost every normal and origin tuple, seven is the minimum.
+
 A one-dimensional radial family can keep its amplitude ambiguous for every circle design. Take $\mathbf p(u)=f(u)e$ in a fixed unit direction with a strict timelike margin. Replace it by $k f(u)e$ for $k>1$ sufficiently close to one. On each circle the possible unit tangent components along $e$ fill $[-|P_ne|,|P_ne|]$. Choose a fixed new tangent with component $(a_j\cdot e)/k$ in the same interval. The rescaled profile and new origins give exactly the same data for both route pairs at every radius.
 
 ### Can all the original comparisons miss a smooth angular variation? {#ou-clairaut-original-lapse-nonuniqueness}
