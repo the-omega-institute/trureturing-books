@@ -721,6 +721,19 @@ $$
 
 `MODEL` 在已固定各臂相位的四面体坐标中，直接计算 $G_{23}=G_{34}=G_{42}=i/\sqrt3$ 和 $G_{1j}=1/\sqrt3$（$j=2,3,4$）。于是四个掩码只用 $1,i,-i$ 三个值。§38.18 的门字 $(1,330)$ 提供右乘 $i$ 的纤维参考，重复三次给出 $-i$。若仪器另能按路径标号相干地控制这些旋转，并保持共同的相位参考，就能合成边界掩码。若只给各臂施加随机实符号，即使加上任意逐臂固定的标定相位，也无法重现 $C(p)$ 的任意 $p>0$。这是因为实符号的三个成对相关之积为实数，逐臂固定相位在循环积中相消，而 $C_{12}C_{23}C_{31}=i(p/\sqrt3)^3$。[原生参考的制备](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts)
 
+<a id="mirror-native-first-overlapping-slices"></a>
+
+**记忆窗容许多大的正交残差，才会把两种原生方向都收进来？** `MODEL` 取 §38.18 的 [24 个有符号单位](#mirror-octant-native-endpoint-length)。用无向纯虚轴 $n$ 张成平面 $V_n=\operatorname{span}_{\mathbb R}(1,n)$，记 $P_n$ 为欧氏正交投影。设装置接受满足 $\|q-P_nq\|\le\epsilon$ 的参考态。两个实单位在所有窗口内，以下考察非实单位所沿的不同虚轴。
+
+`ARGUED` 若 $q=a+v$，其残差为 $|v|\sin\beta$，其中 $\beta\in[0,\pi/2]$ 是 $v$ 所在直线与 $n$ 的夹角。坐标轴上 $|v|=1$，体对角线上 $|v|=\sqrt3/2$。给定两轴间距 $\theta$，若窗口与两者的夹角分别为 $x,y$，则 $x+y\ge\theta$。沿连接两轴的最短射影弧可使 $x+y=\theta$。故两种残差的最大值在该弧上、两残差相等时最小。两条坐标轴相距 $\pi/2$，所得最小值为 $1/\sqrt2$。两条不同体对角线相距 $\arccos(1/3)$，最小值为 $1/2$。坐标轴与体对角线相距 $\theta=\arccos(1/\sqrt3)$，最优夹角满足
+
+$$
+\sin x=\frac{\sqrt3}{2}\sin(\theta-x),\qquad
+\tan x=\frac{\sqrt2}{3},\qquad \epsilon_*=\sqrt{2/11}.
+$$
+
+所以任何 $\epsilon<\epsilon_*$ 的窗口至多容许一种非实轴向。在首次取等处，选择 $n=(3i+j+k)/\sqrt{11}$，则原生参考 $i$ 与 $(1+i+j+k)/2$ 的正交残差均为 $\sqrt{2/11}$。若探测器在这个平面上作投影测量，并按范数平方计概率，两个参考的窗外概率都为 $2/11$。误差阈值使用的是振幅，概率阈值则须平方。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
