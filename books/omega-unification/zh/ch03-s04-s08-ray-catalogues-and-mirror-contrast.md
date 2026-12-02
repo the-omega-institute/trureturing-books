@@ -734,6 +734,16 @@ $$
 - <a id="mirror-reunion-study-parity-loss"></a> [谱奇偶、模式漏失与有限次观测](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-midpoint-zero-clock-spectrum)
 - <a id="mirror-reunion-study-prime-responses"></a> [圆周和四个方向上的素数幂信号](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-midpoint-window-and-sampling)
 
+<a id="mirror-quarter-midpoint-three-first-arrivals"></a>
+
+**观察者只接收闪光，能读出折线经过了赤道的哪一侧吗？** `MODEL` 在静态圆球乘积时空中，半径为 $R$，取 $c=1$。折线的中点为 $m=bj+ck$。携初始指针 $+i$，在重逢点 $i$ 沿随身方向续行已知角 $0<\theta\le\pi/2$，在 $x=i\cos\theta-m\sin\theta$ 发出一次闪光。接收站位于 $j,-j,k$，共享时钟零点，发射时刻未知。最早光信号走最短大圆弧。令 $s=\sin\theta$，$t_0$ 为发射时刻加 $R\pi/2$，则三个首达时刻分别为
+$$
+t_j=t_0+R\arcsin(bs),\quad t_{-j}=t_0-R\arcsin(bs),\quad t_k=t_0+R\arcsin(cs).
+$$
+从前两站的平均值读出 $t_0$。于是 $b=\sin((t_j-t_0)/R)/s$，$c=\sin((t_k-t_0)/R)/s$。同一次闪光就确定有向中点。
+
+`ARGUED` 对整个实赤道圆，未知公共时移使两座固定接收站只留下一个连续的到时差 $D(m)$。函数 $D(m)-D(-m)$ 在半圈后变号，故至少一对对径点无法区分。上述三站达到了最少站数。若每个时间戳的绝对误差至多 $\eta$，两个扣除基准后的时间误差 $u,v$ 满足 $|u|\le\eta,\ |u|+|v|\le2\eta$，因为前两站的半差绝对值与半和绝对值之和至多 $\eta$。正弦函数为 $1$-Lipschitz，故原始重建在 $(b,c)$ 平面的欧氏误差至多 $2\eta/(R\sin\theta)$。续行角趋于零时，同一时间分辨率对应更大的方向误差。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
