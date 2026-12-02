@@ -261,6 +261,35 @@ $$
 
 给定粗格上，同一批链接可以有两种光滑延拓。取一个避开全部空间格边的球，在球外令光滑映射 $g:T^3\to SU(2)$ 等于单位元，并选取 $\int\operatorname{tr}(g^{-1}dg)^3/(24\pi^2)=1$ 的定向。把这个双重态嵌入色群。置 $a=g^{-1}dg$，取联络 $f(s)a$，其中 $f$ 在两端邻域分别等于 $0,1$，以 $g$ 粘合两端。曲率为 $f'ds\wedge a+(f^2-f)a^2$，由此得 $-\int\operatorname{tr}(F\wedge F)/(8\pi^2)=1$。全部采样链接和站点接缝均为单位元，与 $Q=0$ 的平凡联络给出的读数相同。因此光滑定理的网格尺度依赖给定数据。本附录末节表明，只要 $W$ 中每个空间小面偏差都严格小于 $1/15$，静态裸链接闭路在 $W$ 中的绕数就是四的倍数。[方格标架坐标域](ch07-s02-lattice-weyl-and-taste-matching.md#ou-plaquette-frame-local-current)在受限的时变链域上给出局域测度。[静态小方格域上的指标](#ou-bare-static-wilson-index)[光滑丛比较与粗格算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299531670)
 
+## 测度流依赖范围的有限格下界 {#ou-wilson-current-link-range}
+
+在周期 $2^4$ 格子上，取超荷背景 $t(1,(-1)^{x_0},(-1)^{x_3},1)$ 及质量 $-1$ 的 Wilson 正谱投影。对分别从 $0000$、$0111$ 出发的第 $0$ 轴前向链 $a,b$ 加上独立的角度 $\xi,\eta$。两条链端点之间的最小周期格图距离为三。两个起点各自的 $01$ 方格角为 $\xi-2t$ 和 $\eta-2t$。在充分小的非零 $t$ 处，连基本表示迹的实部也给出两个局部独立读数，因为对基本超荷 $x_j$，函数 $\sum_j\cos(x_j r)$ 在 $r=-2t$ 的导数非零。
+
+记单位超荷的 $F_{ab}(t)=\operatorname{Tr}(P[\partial_\xi P,\partial_\eta P])(t,0,0)/i$。电荷 $q$ 的贡献为 $q^2F_{ab}(qt)$，故用 $G_{ab}(t)=\sum M_q q^2F_{ab}(qt)$ 表示完整一代的曲率实系数，其中超荷为 $(-2,3,4,-1,-6)$，重数为 $(3,2,3,6,1)$。按 $d\xi\wedge d\eta$ 定向，至三阶的精确系数（`CERT`）为
+
+$$
+\begin{aligned}
+F_{ab}(t)&=-\frac{36563612167}{568995840000}t^3+O(t^4),\\
+G_{ab}(t)&=\frac{36563612167}{131712000}t^3+O(t^4).
+\end{aligned}
+$$
+
+在自由场的 Walsh 与自旋基下展开 $P^2=P$ 和 $[H,P]=0$，并对两个链角分别求一阶导数即可计算上述系数。以 $P_j,A_k,B_\ell$ 分别表示 $P,\partial_\xi P,\partial_\eta P$ 的振幅展开系数，则 $[t^n]F_{ab}=i^{-1}\sum_{j+k+\ell=n}\operatorname{Tr}([P_j,A_k]B_\ell)$。两条第 $0$ 轴前向链的背景链角相同，故将变分链的起点从原点移到 $x$ 时，Wilson 核 $H$ 对单链角的导数在此基下的相应矩阵元乘以 Walsh 因子 $(-1)^{(p+p')\cdot x}$。两个投影导数须在同一非均匀背景中分别求解。高斯有理数精确计算（`CERT`）给出所列结果，以 $\sum M_q q^5=-4320$ 求和即得完整一代的系数。
+
+`CERT` 在 $|z|\le1/20$ 上，单位超荷的围道投影及两个单链导数的范数分别至多为 $8$ 和 $96,96$。事实上，在围绕四个正自由能级的半径 $1/2$ 圆上，预解算子的范数至多为四，每个 Wilson 单链导数的范数至多为 $2e^{1/20}<3$。这些界与矩阵阶数 $64$、$\sum M_q q^2=120$ 一起给出 $|t|\le1/120$ 上的 $|G_{ab}|\le M=1132462080$。当 $t=10^{-16}$，除以 $t^3$ 后的 Cauchy 余项界为 $M120^4t/(1-120t)<23.49$。所以 $254<G_{ab}(t)/t^3<302$。
+
+`ARGUED` 在检验点附近的双链平面上取光滑实测度一形式 $\ell=j_a\,d\xi+j_b\,d\eta$，要求曲率恒等式 $d\ell=i^{-1}\operatorname{Tr}(P_W\,dP_W\wedge dP_W)$ 在该平面上成立。其旋度要求
+
+$$
+ \partial_{\alpha_a}j_b-\partial_{\alpha_b}j_a=G_{ab}(t).
+$$
+
+因此在 $t=10^{-16}$ 处，至少一个交叉导数的绝对值大于 $127t^3$，加上恰当一形式后仍须满足这个下界。若测度流在一条链上的值只依赖端点距离至多为二的链，便无法通过这项双链检验。任何具有所需旋度的完整 $S(U(3)\times U(2))$ 测度流，只要其定义域包含检验背景及两个超荷变分方向，限制到该平面后便满足同一下界。指数局域性允许距离三处有非零响应。Lüscher 在大格上的阿贝尔测度以及零阿贝尔磁通下直积群提升的电弱测度要求指数局域性及各自的重构条件。[Lüscher，式 (3.12) 及第 4、5.4 节](https://arxiv.org/pdf/hep-lat/9811032) · [Kadoh 与 Kikukawa，第 3.3、4.5 节](https://arxiv.org/pdf/0709.3658)
+
+`ARGUED` 为检验 Ward 响应，假设在包含检验点的完整阿贝尔链角空间的一个开坐标图上，有光滑实流一形式 $\ell=\sum_e j_e\,d\alpha_e$，在整个图上满足同一曲率恒等式，并在局部站点规范变换下不变。一个站点的规范切向会改变所有与该站点相接的链，因而伸出双链平面。以 $\Pi_x$ 表示站点投影，令 $D_x=\sum M_q q\,\operatorname{Tr}(\Pi_x P_q)$。在站点 $x$ 作规范角变化时，投影的变化是 $[iq\Pi_x,P_q]$，物理变化 $\partial_\xi P_q$ 在 $P_q$ 的分次中则是非对角的。分块相乘给出 $i^{-1}\operatorname{Tr}(P_q[\partial_\xi P_q,[iq\Pi_x,P_q]])=q\operatorname{Tr}(\Pi_x\partial_\xi P_q)$。规范切向在链角坐标中为常向量，且测度流规范不变，故将旋度沿该规范方向求值，即得 $\partial_\xi(\sum_{\mathrm{out}\,x}j_e-\sum_{\mathrm{in}\,x}j_e)=\partial_\xi D_x$。完整群的测度流在其阿贝尔限制满足上述坐标图及规范不变性条件时，也受下述 Ward 界约束。站点 $0111,1111$ 与链 $a$ 的距离都为三，其单位超荷密度响应的精确三阶系数（`CERT`）分别为 $+930109/25804800$ 及其相反数，只需对前面算得的 $\partial_\xi P$ 在这两处取站点迹。二者在零至二阶均为零。完整一代的相应三阶系数依次为 $-2790327/17920$ 及其相反数。由单位超荷投影导数的范数至多为 $96$，同一 Cauchy 圆盘上有 $|\partial_\xi D_x|\le120\cdot4\cdot96=46080$。由此所得的认证区间（`CERT`）表明，在 $t=10^{-16}$ 处，第一个有向响应除以 $t^3$ 后介于 $-155.712$ 和 $-155.709$ 之间，第二个落在关于零对称的区间内。第七章的射线积分也用到了这些站点迹的响应。[远处的规范 Ward 响应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300648471) · [第七章射线定相讨论](ch07-s02-lattice-weyl-and-taste-matching.md)
+
+`ARGUED` 若 $X,Y,Z$ 为彼此交换的无迹 Cartan 方向，以 $X$ 给定背景，以 $Y,Z$ 给定两条链上的变化。设三者的基本实权分别为 $x_j,y_j,z_j$。单位超荷三阶系数所乘的群因子是 $\sum_{\lambda\in W}\lambda(X)^3\lambda(Y)\lambda(Z)=3\sum_{j\ne k}y_jz_k\prod_{\ell\ne j,k}x_\ell$。这是将 $\sum_\lambda\lambda(X)^5=60\prod_jx_j$ 沿 $Y,Z$ 求混合导数并除以二十得到的。只要这个因子非零，就有同样的严格依赖半径障碍。[双链精确系数与支撑范围下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300585756)
+
 ## 静态小方格域上的指标 {#ou-bare-static-wilson-index}
 
 `ARGUED` 前面自旋一色表示的例子与光滑丛比较留下的静态奇偶性问题，可由以下整数公式解答。在有限周期空间矩形格上取质量 $-1$、周期自旋、恒等时间链和结构群 $S(U(3)\times U(2))$。记 $E=E_3\oplus E_2$、$W=E\oplus(\Lambda^2E)^*$，以 $\nu_R=\operatorname{wind}_s\det B_R(s)$ 表示空间 Wilson 块在表示 $R$ 中的行列式绕数。连续参数 $s$ 遍历静态构型的闭路，两端也可由一个固定的站点规范变换粘合。用 $W$ 中的平移定义

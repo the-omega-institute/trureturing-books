@@ -105,6 +105,225 @@ How much of the fiber motion survives in the full record? On a leg with $B'\ne0$
 
 The constant-rate S-arc in the same section supplies a different clock experiment. Its two semicircles have half the diameter of the reference semicircle. Each takes half its time at a common speed, giving equal total times. This ratio uses no numerical value for $\pi$. In the gate experiment $210$ and $143$ label two distinct instructions. The equality holds for the resulting rotation, while a clock that advances once per instruction reads $2$ or $1$. Exact enumeration of the $64^2$ ordered pairs gives $287$ distinct composite rotations. Exactly $640$ words equal a single hexagram gate, with $10$ words per gate. Of those words, $144$ carry the input $1$ through three pairwise perpendicular spinors. These counts concern the bilateral rotations and the specified starting spinor.
 
+### Order information along equal-length bilateral paths {#ou-native-ordered-midpoint}
+
+At the unit seed, split the bilateral gate of §38.18 into left multiplication by $u_a$ and right multiplication by $\bar u_b$, where $u_a=(1,a)/2$ and $a,b\in\{-1,1\}^3$. Both orders reach the same spinor $u_a\bar u_b$ because the two actions commute. Join each pair of successive spinors by its short great-circle arc on the unit three-sphere. Left and right multiplications are isometries, and the endpoint inner product on each leg is $1/2$. With the same constant speed, the two paths have equal total clock times. The endpoint alone gives an identical report under every address distribution.
+
+**Preparing both gate addresses from zeros in one window.** Scan the height $t$ uniformly and, conditional on $t$, draw six independent signs with means $\cos(t\log p_j)$ for $p_j=2,3,5,7,11,13$. The first three signs address the left gate and the other three address the right. Can a device reproduce every address probability by dwelling at a few actual zeros within the same window? The number of preparations made at one height matters. For a single preparation, fix any positive window width. Under [@thm-ou-ch03-imported-rh], in every sufficiently high window one can select at most 64 actual zeros and give them positive dwell weights to reproduce all 64 probabilities exactly. At sufficiently high centers the minimum is 64, apart from an exceptional set that is finite on each bounded interval. [Existence of positive weights in the same window](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7334714716) · [Lower bound including resonant widths](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7334742587)
+
+Each of the 63 nonempty subsets of primes contributes the mean of a product of cosines. Walsh inversion recovers all address probabilities from these means. Unique prime factorization gives each subset its own nonzero signed log frequencies. The continuous mean lies in the interior of the convex hull of the moment vectors. As the window moves, compactness of the phase torus gives a uniform margin at fixed width. Under RH, zero counts on short intervals make the actual zeros sufficiently dense in every high window to retain the mean in their convex hull. Carathéodory's theorem in 63 dimensions gives the 64-node bound. In $[600,1400]$ a selection of 64 among 642 positive zeros works, with smallest weight about $0.000218$. The eight subset moments on each arm form an $8\times8$ matrix. Splitting the six signs into two triples in all ten possible ways gives ten such matrices, and all must arise from the same node weights. Their rank conditions exclude every selection of ten or fewer actual zeros. The minimum for this particular window is between 11 and 64 inclusive. [Rank test for the fixed window](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335127885) · [Ten-node exclusion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335601079)
+
+A second independent preparation at the same height also probes the second moment of each cosine. For instance, the 64 weights above give a mean of about $0.4882034$ for the product of the two signs at prime 2, while a continuous scan gives $0.4994065$. The full two-preparation law requires all $3^6=729$ moments of degree at most two in each variable, including the constant. For each fixed positive width, at most 729 actual zeros suffice in every sufficiently high window, and this many are necessary except at a locally finite set of centers. Four preparations can read the mean of every pairwise product of these 729 functions. Their continuous Gram matrix on any positive-width window has full rank, while each discrete height contributes at most rank one. Four preparations therefore require at least 729 distinct heights on every such window. Even all 642 zeros in $[600,1400]$ fall short. [Repeated preparations at a shared height and numerical checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335169839)
+
+Use the same six-prime address preparation to apply gates to two equal-time waist routes. Their terminal spins are $(745,144,0,0)/\sqrt{575761}$ for one right-angle turn and $(756,65,0,0)/\sqrt{575761}$ for two. If both the height and the address are erased, what is left in the order of the clicks? Initially draw the Haar mounting and the prepared height independently. At every gap use fresh independent retention decisions and fresh independent draws for either refresh. At each exposure draw an independent address conditional on the current height. Given the mounting, height and address sequences, the clicks are independent. For terminal unit spin $q$ after the gate and a Haar-distributed unit reference $h$ set by the mounting, put $u=\langle h,q\rangle^2$. The click probability is $8(1+3u-4u^2)/15$. Between exposures retain the mounting with probability $\rho\in(0,1]$ and the height with probability $\eta\in[0,1]$, redrawing each from its stationary law otherwise. The decisions are independent and each route may fit its own rates. [Waist inputs and the click instrument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336103764) · [Mounting and clock transitions](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336678507)
+
+`ARGUED` A single click has mean $2/3$. For mounting $h$ and height $t$, let $F_t(h)$ be the address-averaged click probability minus this mean. Set $a=\mathbb E_h[(\mathbb E_tF_t(h))^2]$, $m=\mathbb E_{h,t}F_t(h)^2$ and $b=m-a$. An intervening mounting refresh eliminates the lag-$k$ covariance for $k\ge1$. If the mounting survives, refreshing the height leaves $a$ and retaining it leaves $m$, giving $C_k=\rho^k(a+b\eta^k)$. Two clicks reveal only $X=C_1$, and both routes can fit the same sufficiently small $X>0$. Three clicks also give $C_2$ and the third centered joint moment $T$. Together with the mean and adjacent covariance these determine all eight ordered report probabilities.
+
+`ARGUED / CERT` Prepare either a uniform scan on $[992,1008]$ or a fixed positive mixture of the zeros with positive-ordinate indices 644, 649, 651, 652 and 653 in that window. The weights reproduce the uniform scan probabilities of the five address classes formed by the squared scalar parts of the two terminal spins. For all four route and preparation combinations, interval bounds give $a>0.00032$ and $b>0.0013$. Put $J=C_2/X^2$, $K=T/X^2$ and $L=C_3/X^3$. For each calibration $J$ ranges from $1/m$ to $1/a$ and determines $z=\sqrt{(mJ-1)/(ab)}$ and $\eta=(1-az)/(1+bz)$. Then $X$ fixes $\rho$. Write $\Delta$ for the one-turn value minus the two-turn value at a common $J$. With identical preparations, 192-bit ball arithmetic covers the whole overlap in $J$ with 67 subintervals for the uniform scan and 113 for the five zeros. On each subinterval $\Delta K>1/4$. Thus three clicks suffice when the common preparation is known.
+
+If each route may choose its preparation, comparing the uniform one-turn and five-zero two-turn curves gives opposite signs of $\Delta K$ at the ends of an interval around $J\approx650.23885644588$. At $X=10^{-4}$ the two fits $(\eta,\rho)$ at the crossing are approximately $(0.25173675,0.11954372)$ and $(0.35148693,0.08822913)$. All eight three-click probabilities agree there, while the fourth click reveals a difference of about $1.11513\times10^{-7}$ in $C_3$. Across the full overlap for each mixed preparation, 23 subintervals for this assignment and 22 for its reverse certify that $|\Delta K|>1/4$ or $|\Delta L|>1$ everywhere. The cover encloses the moments and rounding errors in 192-bit balls and includes a Taylor remainder for positive-weight quadrature over continuous heights. A direct sum for the five-zero preparation independently checks all eight raw report probabilities. Four clicks are therefore necessary and sufficient to distinguish the route laws. The distance between the laws can still approach zero as $\rho$ tends to zero. [Moment equations, crossings and independent integration of the eight reports](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336987798)
+
+Return to the asymptotic comparison with prime weights, preparing both addresses from the same zero ordinate for six primes. Let $c,d$ be the prime-weight vectors on the two arms. The leading correction relative to uniform address probability is $-\lambda_H(c^\top a+d^\top b)$, with remainder $O(R_H)$. For a fixed readout let $I$ be the mean square of the difference of leading scores under the two orders, evaluated at their common baseline. Write $m$ for the midpoint's sign triple. Left first gives $m=a$, and right first gives $m=-b$. The midpoint alone therefore gives $I_{\mathrm{mid}}=\|c+d\|^2$.
+
+Recording both the projective endpoint $g=[u_a\bar u_b]$ and the midpoint $[u_m]$ gives a bijection from the 64 addresses to a common set of 64 reports under either order. In the left-first coordinates $(m,b)$, the right-first input is $(-R_m b,-m)$, where $R_m$ is the rotation of imaginary quaternions by conjugation with $u_m$. This follows from $u_{-R_m b}=u_m\bar u_b\bar u_m$. The score difference is $(c+d)^\top m+(d+R_m^\top c)^\top b$. Uniform $m,b$ are independent with zero mean, and the mean of $R_m$ is zero. Hence
+
+$$
+I_{\mathrm{joint}}=\|c+d\|^2+\|c\|^2+\|d\|^2.
+$$
+
+The oriented midpoint Hopf vector $R_m i$ takes values $\pm j,\pm k$. The two triples giving each vector differ by right multiplication of their projective rotors by $[i]$. At fixed endpoint this pairs both $m$ and $b$ by $(x,y,z)\mapsto(-x,-xz,xy)$. The parity $p=xyz$ stays fixed, and each of $m,b$ retains one transverse component on averaging the pair. For the right-first left word, the average first applies a half turn about $i$ to the second $b$ in the pair, leaving the complementary transverse component. The rotation $R_m$ sends this component to a transverse axis if the two parities coincide and to $i$ if they differ. The parities are independent and balanced, and the complementary components are orthogonal within each parity class. This gives
+
+$$
+I_{(g,R_m i)}=\tfrac12c_1^2+\tfrac34(c_2^2+c_3^2)+(d_2^2+d_3^2)+c_2d_2+c_3d_3 .
+$$
+
+With only the line of $R_m i$, each fiber at fixed $g$ contains a whole midpoint parity class. The input sign means on the corresponding parity classes vanish for either order. Combining that line with the endpoint still gives $I=0$, and the probability difference between the orders is $O(R_H)$. Order information here comes from the registered midpoint and the prime distribution. The two paths still have equal arc lengths and total times in the specified constant-speed model. [First-order correction of six-prime frequencies](appendix-a-native-frame-return-tests.md#ou-native-prime-frequency-calibration)
+
+#### Near-axis midpoint lines with bounded measurement error {#ou-native-midpoint-resolution}
+
+Keep the endpoint $g$ exact and use the observation axis $n_t=(i+tj+tk)/\sqrt{1+2t^2}$ for $0<t\le1/4$. The instrument reports the unoriented line through $R_m n_t$. Its error is at most $\varepsilon$ in the quotient chord metric $d_\pm([v],[w])=\sqrt{2-2|v^\top w|}$ on unit representatives. Both orders use the same error mechanism, which may choose the report at random. Let $D(m,b)$ be the leading contrast on the full labels. The information coefficient $I_\varepsilon$ after the error is the mean square of this contrast's conditional mean given the report.
+
+Within a midpoint parity class, the relative rotations are the identity and the three coordinate half turns. In the frame of one midpoint, the four lines have representatives proportional to $(1,\pm t,\pm t)$. Adjacent lines have squared chord distance $4t^2/(1+2t^2)$, and opposite lines have squared distance $8t^2/(1+2t^2)$. A cross-parity relative rotation is a third turn about a body diagonal. Its inner product is between $-1/2$ and $(2t+t^2)/(1+2t^2)\le1/2$, so the cross-parity chord distance is at least 1.
+
+For two lines making an acute or right angle $\theta$, the least radius of a common admissible report is $\sqrt{2-2\cos(\theta/2)}$. The midpoint of a shortest arc between unit representatives attains it, and the triangle inequality for angular distance gives the lower bound. For adjacent and opposite lines the two thresholds are
+
+$$
+\varepsilon_1^2=2-2\sqrt{\frac{1+t^2}{1+2t^2}},\qquad
+\varepsilon_2^2=2-\frac{2}{\sqrt{1+2t^2}}.
+$$
+
+For $\varepsilon<\varepsilon_1$, each report determines the midpoint and preserves $I_{\mathrm{joint}}$. At $\varepsilon=\varepsilon_1$ two adjacent lines can give the same report. For $\varepsilon_1\le\varepsilon<\varepsilon_2$, a report can come from at most two adjacent midpoints in one parity class. Any three corners contain an opposite pair, and $2\varepsilon_2<1$ rules out cross-parity overlap. For $\varepsilon\ge\varepsilon_2$, the four lines in each class can all report their common coordinate axis $[R_m i]$. Parity cancellation gives $I_\varepsilon=0$ for this error mechanism.
+
+Some leading information survives throughout the intermediate interval. Write $w=c+d$. The three registered prime-weight sums lie in $(6/5,3/2)$, so they satisfy strict triangle inequalities. These intervals follow from the first 60 terms of $2\sum_{k\ge0}((p-1)/(p+1))^{2k+1}/(2k+1)$ for $\log p$, the geometric tail bound, and rational square-root brackets of width $10^{-6}$. At the identity endpoint $g=1$, each midpoint has baseline mass $1/64$ and contrast $2w^\top m$. In the class with an even number of negative signs, $m=(1,1,1)$ is the sole positive term and its opposite corner $(-1,-1,1)$ can share reports only with negative terms. In the other class, $m=(-1,-1,-1)$ is the sole negative term and its opposite corner $(1,-1,1)$ can share reports only with positive terms. Within each parity class, the reports reachable from the indicated opposite corner have absolute signed mass at least that corner's contrast magnitude divided by 64, since all contributing contrasts have the same sign. The class has zero total signed mass, so the complementary set has equal and opposite signed mass. The two sets have combined baseline mass $1/16$. Applying Cauchy–Schwarz to both sets and summing over the parity classes gives
+
+$$
+I_\varepsilon\ \ge\ \frac{(w_1+w_2-w_3)^2+(w_1-w_2+w_3)^2}{16}>0.
+$$
+
+Thus $\varepsilon_2$ is the minimum error radius that permits complete erasure of the leading contrast. As $t\downarrow0$, the two thresholds are asymptotic to $t$ and $\sqrt2\,t$, respectively. These precision bounds use the stated error model for the Hopf lines. The uniform address remainder still comes from frozen classical RH and the sharp-cutoff Landau estimate.
+
+**When can one instrument erase order for every address distribution?** Allow the instrument to read the exact endpoint $g$. At a fixed address the left-first midpoint $M$ and right-first midpoint $N$ satisfy $MN=g$, so $T_g(M)=M^{-1}g$ pairs their labels. A common instrument gives the same report law for both orders under every common address distribution exactly when it does so on each individual address. The channel must therefore assign one report law to all midpoints in a cycle of $T_g$. That law must be concentrated on the intersection of the cycle's error balls. When the intersection is nonempty, choosing one line per cycle suffices.
+
+Throughout $0<t\le 1/4$, the smallest feasible error radius satisfies
+
+$$
+\varepsilon_{\mathrm{cyc}}^2
+=2-2\sqrt{\frac{1-2t+3t^2}{2(1+2t^2)}}.
+$$
+
+The cycles that determine the radius occur at the half turn about $i$. One has four unnormalized line representatives $(t,\pm t,1)$ and $(-t,1,\pm t)$. Within each group the representatives are less than $1$ apart, so a report with absolute overlaps of at least $1/2$ has consistent signs within the group. Keep the signs of the second group and reverse the first. Averaging the two limiting representatives gives $(-t,(1-t)/2,-(1-t)/2)$, whose direction attains the best minimum overlap. Normalization yields the square root in the formula. With the same signs in both groups, the corresponding average has squared norm $(1-t)^2/2$. Pair averages or a common coordinate axis suffice for the remaining cycles. The radius concerns exact equality for every address distribution. At this radius the common channel can make the two orders indistinguishable for any six-prime preparation and any trial count. [Cycle table and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7335587183)
+
+**When does a fixed six-prime preparation lose order exactly?** Let the instrument read the endpoint and choose a common channel for the specified height window. Write $B_g(H)$ for the left-first probability minus the right-first probability of the positive parity class at endpoint $g$. Only the projective endpoints $1,i,j,k$ have both parities. At each of these endpoints the negative parity class has probability difference $-B_g(H)$. The first radius at which lines from the two classes can share a report satisfies
+
+$$
+\varepsilon_\times^2
+=2-2\sqrt{\frac{1+(2t+t^2)/(1+2t^2)}{2}} .
+$$
+
+The largest absolute cross-class inner product before normalization is $2t+t^2$. For $\varepsilon_2\le\varepsilon<\varepsilon_\times$, the report still determines the parity class, so the minimum total variation is exactly $\sum_{g=1,i,j,k}|B_g(H)|$. Reporting each class on its coordinate axis attains this value.
+
+For sufficiently large $H$, the minimum radius for exact erasure takes one of two values. It is $\varepsilon_2$ if all four $B_g(H)$ vanish and $\varepsilon_\times$ if any is nonzero. Below $\varepsilon_2$, the identity endpoint's sole corner of one sign cannot share a report with its opposite corner. The height-window error preserves those leading signs. At $\varepsilon_\times$, rational bounds certify cross-parity cancellation in both directions at every endpoint carrying both parities. The two corners on each chosen edge carry signed mass of order $\lambda_H$, enough to cancel the class imbalance of order $O(R_H)$. Send that amount to a common cross-parity report, then report what remains in each class on its coordinate axis.
+
+At $g=1$, the two trigrams of an address coincide. The contribution to $B_1$ at zero ordinate $\gamma$ is $\prod_{r=1}^3(x_r+y_r)/8$, where $x_r,y_r$ are the two arms' corresponding prime phase cosines multiplied by $2/\pi$. Frozen classical RH and the Landau estimate give equidistribution of the six phases along the zero ordinates, so this product is strictly positive at arbitrarily large ordinates. The accumulated imbalance has a nonzero jump at those ordinates, so height windows with erasure radius $\varepsilon_\times$ occur arbitrarily high. Simultaneous vanishing of all four imbalances above the onset height remains open. [Derivation and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336101699)
+
+**Exact minimum inside the intermediate error interval.** For $\varepsilon_1\le\varepsilon<\varepsilon_2$, the four lines at a fixed endpoint and midpoint parity form a square in which only adjacent corners can share a report. For any common error channel, assign each report to an edge containing its support. A singleton can be assigned to either incident edge. Merging reports can only decrease the squared conditional mean, and each edge's arc bisector is admissible within the error bound. Thus the minimum depends only on the square's adjacency and is constant over this interval of $\varepsilon$ and $t$.
+
+Within one class let $D_i$ be the four leading contrasts, each with baseline mass $1/64$, and $\sum_iD_i=0$. When two positive corners and two negative corners alternate, match positive and negative signed mass along edges. Every resulting posterior mean is zero. When the two positive corners are adjacent, merge the endpoints of each of the two opposite-sign edges. Write $\Delta$ for the sum of the two contrasts on one such edge. The two means are $\pm\Delta/2$, giving contribution $\Delta^2/64$. For the lower bound use a test value $\phi$ equal to the mean on each opposite-sign edge. On the same-sign edges use $\pm|\Delta|/2$ with the sign of that edge, and on singletons use their opposite-sign edge's mean. For each corner, $2\phi D_i-\phi^2$ on any admissible edge is at least its value on the opposite-sign edge. Completing the square gives a lower bound equal to the pairing construction.
+
+The remaining squares have one corner of a strict sign opposite to the other nonzero corners. Reverse all signs if needed to make it positive. If the zero corner lies opposite it, matching along its two incident edges cancels the contrast. If the zero is adjacent and the opposite magnitude is $a>0$, pair the zero with that opposite corner and pair the remaining two corners. Their means are $\pm a/2$, giving $a^2/64$. Reports reachable from the opposite corner carry absolute signed mass at least $a/64$. Their complement carries equal and opposite signed mass, and the two sets have combined baseline mass $4/64$. Cauchy–Schwarz gives the matching lower bound. Both identity-endpoint classes have no zero corner. For exceptional contrast $p=a+b+c$, opposite contrast $-a$, and neighbors $-b,-c$ with $b,c\ge a/3$, keep the opposite corner separate. Send $p$ to its two incident edges in fractions $(b+a/3)/(p-a/3)$ and $(c+a/3)/(p-a/3)$. The resulting edge means are both $a/3$. Test with $-a$ on reports reachable from the opposite corner and $a/3$ elsewhere to obtain the matching lower bound $a^2/48$.
+
+Group $D=(c+d)^\top m+(d+R_m^\top c)^\top b$ by $g=[u_m\bar u_b]$ and midpoint parity into 16 classes. The opposite corner is given by right multiplication by $[i]$. Of the six half-turn classes, only the negative-parity class about $j$ and the positive-parity class about $k$ contribute, with $c_3^2/4$ and $c_2^2/4$, respectively. Of the eight third-turn classes, five have nonzero opposite contrasts of magnitude $2|\ell_j|$, where
+
+$$
+\begin{aligned}
+\ell_1&=c_1+c_3+d_1-d_2,&\ell_2&=-c_2+c_3-d_1-d_2,\\
+\ell_3&=-c_2+c_3+d_1+d_3,&\ell_4&=-c_1-c_2-d_1+d_3,\\
+\ell_5&=c_2-c_3+d_1-d_3 .
+\end{aligned}
+$$
+
+The classification can be replayed by substituting all 64 addresses and checking the signs with rational brackets. At the identity endpoint put $w=c+d$. The two opposite magnitudes are $2(w_1+w_2-w_3)$ and $2(w_1-w_2+w_3)$. The exact minimum of the sum is
+
+$$
+I_*=\frac{(w_1+w_2-w_3)^2+(w_1-w_2+w_3)^2}{12}
+     +\frac{c_2^2+c_3^2}{4}+\frac1{16}\sum_{j=1}^5\ell_j^2 .
+$$
+
+For the six registered primes, 90 terms of the logarithm series, its geometric tail bound, and square-root brackets of width $10^{-10}$ give $0.9220014521<I_*<0.9220014524$. This is the least leading information over the admissible common bounded-error channels. The classification uses the finite unit-seed quaternion model, and the arithmetic remainder uses frozen classical RH and the sharp-cutoff Landau estimate.
+
+**Trial counts for a calibrated instrument.** Fix the intermediate error interval and prepare independent addresses through the same known report channel $K$. Write $P_{L,H}$ and $P_{R,H}$ for the two orders' report laws, and let $Q_K$ be the report law under uniform addresses. If $s_L,s_R$ are the full-label leading scores and $\mu_L,\mu_R$ their conditional means given the report, the densities relative to $Q_K$ are $1-\lambda_H\mu_L+O(R_H)$ and $1-\lambda_H\mu_R+O(R_H)$. The error bounds are uniform over the allowed channels because conditional averaging preserves the uniform full-label error bound. The information coefficient is $I(K)=\mathbb E_{Q_K}[(\mu_L-\mu_R)^2]$.
+
+Expand the single-trial log likelihood ratio $\log(dP_{L,H}/dP_{R,H})$. Its means under the two orders are respectively $\pm\lambda_H^2 I(K)/2+o(\lambda_H^2)$, and both variances are $\lambda_H^2 I(K)+o(\lambda_H^2)$. Normalization cancels the leading linear term in the means. The log ratios are uniformly $O(\lambda_H)$. Since $I(K)\ge I_*>0$, their standardized third absolute moments are uniformly bounded. For trial counts satisfying $n\lambda_H^2\to a>0$, the normal approximation to the independent sum is uniform in $K$. A likelihood ratio test at threshold zero succeeds under either order with probability $\Phi(\sqrt{a I(K)}/2)+o(1)$, where $\Phi$ is the standard normal distribution function. This threshold also maximizes average success under equal prior weights.
+
+Let $n_{75}(H,K)$ be the least number of trials giving at least $75\%$ success under each order. Over the allowed randomized instruments the worst-case count satisfies
+
+$$
+\lambda_H^2\sup_K n_{75}(H,K)\ \longrightarrow\
+\frac{4\bigl(\Phi^{-1}(3/4)\bigr)^2}{I_*}.
+$$
+
+The channel attaining $I_*$ and optimality under equal prior weights give the lower bound. The zero-threshold test for each known channel attains the upper bound uniformly. The fraction lies in $(1.9736907004,1.9736907014)$. For deterministic reports a minimum on each square is attained by one of its two perfect matchings. Each matching's two edge score sums are negatives of one another, giving the square of either sum divided by 64 as its contribution. Minimizing per square gives $1.6228475201<I_{\rm det}<1.6228475205$. Substituting $I_{\rm det}$ in the same fraction gives a trial coefficient in $(1.1213288182,1.1213288188)$. The intervals can be replayed with the alternating series for the integral of the normal density and rational brackets for $\pi$.
+
+**Sharp trial counts from the two parity classes.** For $\varepsilon_2\le\varepsilon<\varepsilon_\times$, every admissible report determines its endpoint and parity class. The decoder uses the fixed line model and the error bound. Reporting each class on its coordinate axis yields exactly this coarser observation. Its trial count is therefore the worst case over all common memoryless report channels in the interval.
+
+Let $Q$ be the average of the two coarse laws and $b$ their difference. Each of the 16 coarse labels has four addresses, so its mass in $Q$ tends to $1/16$. The information $J_H=\sum_x b(x)^2/Q(x)$ is $(32+o(1))\sum_g B_g(H)^2$, since the four pairs of class differences are $B_g(H)$ and $-B_g(H)$. Along any sequence of heights $H\to\infty$ for which some difference is nonzero, the worst-case count for at least $75\%$ success under each order satisfies
+
+$$
+n_{75}(H)\sum_{g=1,i,j,k} B_g(H)^2
+\ \longrightarrow\ \frac{(\Phi^{-1}(3/4))^2}{8}.
+$$
+
+With $z=b/Q$, the single-trial log likelihood ratio is $z+O(z^3)$ and $\|z\|_\infty=O(\sqrt{J_H})$. Its two means are $\pm J_H/2+O(J_H^{3/2})$ and its variances are $J_H+O(J_H^{3/2})$. The preceding normal approximation thus applies, and equal-prior optimality gives the matching trial constant. If all four differences vanish, the axis report has identical laws and the worst-case trial count is infinite. Frozen classical RH and the Landau estimate give $B_g(H)=O(R_H)$, so any finite worst-case count is $\Omega(R_H^{-2})$. [Coarse label count and likelihood bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336257700)
+
+**What remains when the endpoint can also be noisy?** Allow endpoint reports within projective quaternion chord distance $\eta$ of the true endpoint. The midpoint report still has error bound $\varepsilon$, and the two reports may be chosen jointly at random. Distinct nominal endpoints have absolute inner product $0$ or $1/2$. Every coordinate-axis endpoint has absolute inner product $1/2$ with every third-turn endpoint. The midpoint of their short arc gives a shared report at the first feasible radius $\eta_1=\sqrt{2-\sqrt3}$.
+
+Keep $\varepsilon_2\le\varepsilon<\varepsilon_\times$. At sufficiently large six-prime cutoffs, the minimum total variation over common channels chosen for the given window is
+
+$$
+\begin{cases}
+\displaystyle\sum_{g=1,i,j,k}|B_g(H)|,& \eta<\eta_1,\\[4pt]
+\displaystyle\left|\sum_{g=1,i,j,k}B_g(H)\right|,& \eta\ge\eta_1.
+\end{cases}
+$$
+
+Below $\eta_1$ every report still determines the endpoint and parity. At $\eta_1$ and above the midpoint report still determines parity, giving the second lower bound. To attain it, choose one third-turn endpoint per parity. Rational bounds certify signed masses of order $\lambda_H$ of both signs at each chosen endpoint. Pair each coordinate endpoint's class imbalance with opposite signed mass at the chosen endpoint for that parity. The total paired mass needed is only $O(R_H)$. Use the endpoint arc midpoint and the common midpoint axis for each paired report. Report the remaining mass at its own endpoint and parity axis to obtain the stated residual.
+
+At one zero ordinate, let $x_r,y_r$ be the arms' corresponding prime phase cosines multiplied by $2/\pi$. Left first reads the product of the left signs, and right first reads the negative of the product of the right signs. Thus the global parity contrast $\sum_g B_g(H)$ is the height-window mean of $(x_1x_2x_3+y_1y_2y_3)/2$. The equidistributed phases give positive jumps in the accumulated contrast at arbitrarily high ordinates. Hence even with shared endpoint reports, midpoint parity retains order information at arbitrarily large cutoffs. [Endpoint distances and signed-mass replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336903659)
+
+Global parity also gives the complete statistical observation of a worst-case instrument in this range. Put $S=\sum_g B_g(H)$ and let $Q_p$ be the average probability of parity $p=\pm1$ under the two orders. From each label's probability difference subtract $pS/Q_p$ times its average probability. The adjusted differences sum to zero in each parity, and each endpoint's net difference remains $O(R_H)$. Within that parity, join the chosen third-turn endpoint to the four coordinate axes and join the identity endpoint to the other three third-turn endpoints. Every edge of this tree can share a report. Its two internal vertices retain adjusted signed mass of order $\lambda_H$ of both signs.
+
+Root the tree at the identity. On each edge cancel the absolute net difference of the child subtree using the opposite sign at the parent. The finitely many demands are $O(R_H)$ and fit within the capacities of the internal vertices. Report the rest at its own endpoint and parity axis. Each report's probability difference divided by its average probability is now the class value $pS/Q_p$. Given parity, the remaining report has exactly the same conditional law under either order.
+
+For $\eta\ge\eta_1$ and $\varepsilon_2\le\varepsilon<\varepsilon_\times$, the trial count based on parity alone is therefore the worst-case count. The two average probabilities tend to $1/2$, giving information $(4+o(1))S(H)^2$. Along cutoffs with $S(H)\ne0$, the worst-case count for at least $75\%$ success under each order satisfies
+
+$$
+n_{75}(H) S(H)^2\ \longrightarrow\ (\Phi^{-1}(3/4))^2 .
+$$
+
+If $S(H)=0$, a worst-case channel gives identical report laws under the two orders. [Shared reports and the trial bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336955504)
+
+**How much order information survives finer midpoint measurements?** Keep the endpoint error at $\eta\ge\eta_1$. In the two midpoint error intervals below, the minimum total variation is $\lambda_H C+O(R_H)$, with
+
+$$
+C=\begin{cases}
+\displaystyle\frac14\sum_{r=1}^3(c_r+d_r),&0\le\varepsilon<\varepsilon_1,\\[5pt]
+\displaystyle\frac{16c_1+6c_2+2c_3+14d_1-2d_2-4d_3}{64},
+    &\varepsilon_1\le\varepsilon<\varepsilon_2 .
+\end{cases}
+$$
+
+Below $\varepsilon_1$, the report determines the full midpoint label. At the same midpoint, any coordinate-axis endpoint and third-turn endpoint can share a report. Rational bounds show that the leading residuals in the two directions of this pairing have the same sign, attaining the lower bound from reading the midpoint alone.
+
+At $\varepsilon_1$ and above, adjacent midpoints in a parity class can also share a report. Pair signed label weights of opposite signs along admissible edges. The remaining mass equals the maximum cut deficit. Even if any two endpoints of the same parity could share a report, positive mass at one midpoint could not cancel negative mass at its opposite corner. One such cut in each parity gives the lower bound. Exhausting the positive-label subsets in the actual endpoint graph gives the same maximum deficit. The second coefficient is about $0.298321$. The arithmetic remainder changes the minimum total variation by at most $R_H$. [Shared-report graph and rational cut certificate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337421956)
+
+**How many independent trials do finer midpoint measurements require?** Keep the endpoint error at $\eta\ge\eta_1$ and give the tester the common memoryless channel $K$ and the two preparation laws. Under the uniform input law, let $D_i$ denote the leading signed contrast of a full label. Let $I_{\min}$ be the minimum of $\mathbb E[(\mathbb E[D_i\mid Y])^2]$ over admissible channels, with $Y$ their report. The worst-case count for at least $75\%$ success under each order satisfies
+
+$$
+\lambda_H^2\sup_K n_{75}(H,K)\ \longrightarrow\
+\frac{4(\Phi^{-1}(3/4))^2}{I_{\min}} .
+$$
+
+For $0\le\varepsilon<\varepsilon_1$, $I_{\min}=\sum_r(c_r+d_r)^2$ and the trial coefficient is about $0.337457117$. The report identifies the midpoint, giving the lower bound from its conditional mean. At each midpoint, subtract this common mean from the scores of all its endpoints. Rational bounds certify that the positive mass at coordinate-axis endpoints matches the negative mass at third-turn endpoints in both sign directions. A shared report for each matched pair attains the lower bound.
+
+For $\varepsilon_1\le\varepsilon<\varepsilon_2$, define
+
+$$
+\begin{aligned}
+U&=8c_1+10c_2-6c_3+6d_1+6d_2-8d_3,\\
+V&=8c_1-4c_2+6c_3+10d_1-8d_2+4d_3 .
+\end{aligned}
+$$
+
+Then $I_{\min}=[(1/12+1/20)U^2+(1/18+1/14)V^2]/64$, about $0.372100$, with trial coefficient about $4.890476$. In each parity, place one midpoint and its opposite in separate groups and assign the remaining two corners' labels by score. The group sizes are $12,20$ in positive parity and $18,14$ in negative parity. For the lower bound, complete the square for each report using one of the group means. Opposite corners cannot share a report, so their rows are forced to use their group's mean. The other rows take the smaller of the two lower bounds. To attain the bound, subtract each group's mean from its scores. Rational cut checks certify complete matching of the centered signed mass along shared-report edges. The information-minimizing channels have leading TV coefficient $(U+V)/64$, exceeding the minimum TV coefficient above by $(d_1-c_3)/32>0$. The trial limit uses the preceding likelihood-ratio normal approximation, with the height-window remainder from the Landau estimate and frozen classical RH. [Square bound, shared-report construction, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337939579)
+
+#### Order testing without calibrating the midpoint instrument {#ou-native-midpoint-uncalibrated}
+
+The decoder retains the exact projective endpoint. Suppose the error instrument sees only the nominal midpoint line and its reporting law is unknown. Trials are independent with the same law. For error below the opposite-corner threshold, coarsen every possible report to an edge containing all its compatible corners. This uses only the reported line and the geometric error bound. The same coarsening works when the radius is too small for any pair to share a report.
+
+Use the midpoint word $m_*=(-1,-1,1)$ in positive parity. Its two adjacent edges $e_j,e_k$ correspond to right multiplication of $u_{m_*}$ by $[j]$ and $[k]$. At each compatible endpoint write $g=[u_{m_*}\bar u_b]$ to recover the reference word $b$. Define $\phi$ on the two incident edges and set it to zero elsewhere.
+
+$$
+\phi(g,e_j)=\frac{c_1b_1+c_2b_3}{c_1d_1+c_2d_3},
+\qquad
+\phi(g,e_k)=\frac{c_3b_1+c_2b_2}{c_3d_1+c_2d_2}.
+$$
+
+For each edge $\phi$ has zero uniform mean over the eight endpoints. At $m_*$ its uniform inner product with the left-first score is one. Its inner product with the right-first score vanishes because that score has nonconstant part $c^\top(b_3,-b_1,b_2)$. At the other corner of $e_j$, the right word at the same endpoint is $(b_2b_3,-b_2,-b_1b_2)$. Both order scores are affine functions of this word. The only linear coordinate in the original $b$ is $b_2$, so the inner product with $\phi(g,e_j)$ is zero. At the other corner of $e_k$ the word is $(-b_2b_3,b_1b_3,-b_3)$, with only $b_3$ linear, and the same cancellation holds.
+
+The unknown allocation is common across endpoints, so it preserves these inner products. The two incident probabilities for $m_*$ sum to one and the uniform mass of that corner over its endpoints is $1/8$. Using the registered expansion $1-\lambda_H h_O+O(R_H)$ for order $O$, the mean of $\phi$ is $-\lambda_H/8+O(R_H)$ under left first and $O(R_H)$ under right first, uniformly over the allowed laws. Frozen classical RH and the sharp-cutoff Landau estimate give $R_H=o(\lambda_H)$.
+
+The trial mean compared to $-\lambda_H/16$ has both errors at most $\delta$ with $O(\lambda_H^{-2}\log(1/\delta))$ trials. Indeed, for sufficiently large $H$ the means are each at least $\lambda_H/32$ from the threshold and $\phi$ is bounded. For a matching lower order, fix one common instrument. The input laws have densities near one relative to the uniform baseline and differ by $O(\lambda_H)$, so the per-trial relative entropy is $O(\lambda_H^2)$ before and after the instrument. A binary decision with both errors at most $\delta\le1/4$ requires relative entropy at least $(1-2\delta)\log((1-\delta)/\delta)$. At the opposite-corner threshold a line-only instrument can instead report one axis for each parity and cancel the leading contrast. For that instrument the same argument uses $O(R_H^2)$ relative entropy per trial.
+
+If an unknown instrument can use the exact endpoint, the leading trial order can already be lost in the intermediate interval, where all square edges are feasible. In each occupied endpoint and parity block let $p_i$ be the four probabilities conditional on that block. They satisfy $p_i=1/4+O(\lambda_H+R_H)$ under either order. Send mass $f_i$ from corner $i$ to edge $i(i+1)$ and the rest of $p_i$ to its other edge. Set $f_0=1/8$ and $f_{i+1}-f_i=p_{i+1}-1/4$ cyclically. Since the $p_i$ sum to one, the recurrence is consistent and yields nonnegative flows bounded by $p_i$ for sufficiently large $H$. The conditional report is then uniform over the four edge bisectors.
+
+For a test required to work uniformly over unknown instruments, the two orders can be compared at their respective instruments from that construction. Their laws agree conditional on each block and differ only in block probabilities, where the leading contrasts cancel and the difference is $O(R_H)$. Those block probabilities stay bounded below. Thus the two observation laws have relative entropy $O(R_H^2)$ per trial, requiring at least order $R_H^{-2}\log(1/\delta)$ trials at error $\delta\le1/4$. Each instrument in this comparison is fixed during its trials.
+
+**What can be tested when an unknown instrument reports both coordinates?** For a fixed height window, the instrument can read the full label and report its endpoint and midpoint jointly within their error bounds. It stays fixed across independent trials. The tester knows the preparation laws and the error bounds, and may use a randomized test. The test must meet the target error for each order under every admissible instrument.
+
+Join two full labels when they can share a report. All labels compatible with a given report lie in one connected component, so the component can be read from the report. Conversely, choose a spanning tree within each component and one shared report per edge. Start with a positive allocation of each uniform input row's mass to its incident tree edges. For each edge, sum the conditional probability shifts from uniform over the child subtree. Add that sum to the child's allocation on the edge and subtract it from the parent's allocation on the same edge. The total mass of the edge report is preserved. The two preparation laws are close enough to uniform at large heights for every allocation to stay nonnegative. Thus each order admits an instrument with exactly the same report law conditional on the component. The error pairs attainable uniformly over instruments are precisely those attainable from component observations.
+
+For $\eta\ge\eta_1$ and $\varepsilon<\varepsilon_1$, the eight components are the exact midpoints. The trial count for $75\%$ success under each order still satisfies $\lambda_H^2 n_{75}\to 0.337457117\ldots$. For $\varepsilon_1\le\varepsilon<\varepsilon_2$, the two components are the parity classes. The positive-parity probability gap is $S(H)=\sum_g B_g(H)$ from above. Along windows with $S(H)\neq 0$, we have $n_{75}S(H)^2\to(\Phi^{-1}(3/4))^2$. When $S(H)=0$, the component laws agree and no trial count achieves $75\%$ success under both orders uniformly over instruments. The frozen theorem establishing classical RH [@thm-ou-ch03-imported-rh] places every nontrivial zeta zero on the line of real part $1/2$. The [sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives the preparation remainder $R_H=o(\lambda_H)$. [Spanning tree construction and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338387957)
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
@@ -222,6 +441,44 @@ E^2=4\sin^2\theta\,[1+(u\cdot(i\times n))^2],\qquad
 $$
 
 Both bounds are attained, and $E=0$ at $\theta=0$. This calibrates observation error against projective angular distance. `CERT` For example, the outputs of gates $910$ and $1430$ always differ by right multiplication by $i$, giving the same first Hopf direction. After any known native gate their directions are antipodal, at vector distance $2$. Comparing these candidates uses the same continuation gate and oriented frame for both endpoints.
+
+### How many shared-address endpoint readings determine the 64 gate probabilities? {#ou-native-address-moment-recovery}
+
+ARGUED. Choose a native address $(\alpha,\beta)$ with an arbitrary probability law on the 64 pairs of trigrams. In each experimental block, apply the same draw to each freshly prepared input. For the whole signed spinor let $Gq=u_\alpha q\bar u_\beta$. Write $e_0=1,e_1=i,e_2=j,e_3=k$, set $\alpha_0=\beta_0=1$, and let $E_{ij}q=e_i q\bar e_j$. The $E_{ij}$ form a Frobenius orthogonal basis of squared norm four, because the real trace of $q\mapsto pqr$ is $4\operatorname{Re}p\operatorname{Re}r$. Expanding the half-units gives
+$$
+\langle E_{ij},G\rangle_F=\alpha_i\beta_j.
+$$
+Thus the entries of $G^{\otimes k}$ span exactly the Walsh characters $\chi_{A,B}=\prod_{i\in A}\alpha_i\prod_{j\in B}\beta_j$ with $|A|,|B|\le k$. Each entry in the $E$ basis contributes at most one sign per trigram per copy. Conversely pair the ordered indices of $A,B$ and pad each list with zeros to length $k$ to read this character with one tensor probe. Orthogonality of distinct Walsh characters gives dimensions $16,49,64$ for one, two and three signed copies. Invert the Walsh transform of the three-copy moments to recover the entire address law.
+
+The twice-applied gate has label $(-\alpha,-\beta)$ since $u_\alpha^2=-u_{-\alpha}$. Consider the strictly positive probabilities $(1+\eta\alpha_1\alpha_2\alpha_3)/64$, with $0<\eta<1$. The doubled law reverses the cubic character, and both agree on the whole two-copy signed transfer. Three copies are necessary in this experiment and suffice for every law. At three copies the two depths agree exactly when the address law is invariant under simultaneous trigram sign reversal.
+
+#### Reading the law with calibrated Hopf axes {#ou-native-address-hopf-moment-recovery}
+
+When all three Hopf axes are available, record the oriented rotation $R_q$ defined by $n\mapsto qn\bar q$ for unit $q$. A gate acts on this matrix by $R_q\mapsto R_{u_\alpha}R_q R_{u_\beta}^{\mathsf T}$. Its full channel is $R_{u_\beta}\otimes R_{u_\alpha}$ in column coordinates. To measure it, use nine input spinors represented by
+$$
+1,\ i,\ j,\ 1+i,\ 1+j,\ 1+k,\ i+j,\ i+k,\ j+k.
+$$
+Divide each by its norm. The first three rotations span the diagonals. The next three supply each skew off-diagonal direction after a diagonal is removed. The last three supply each symmetric off-diagonal direction after the diagonal is removed. The corresponding rotation matrices therefore span the nine-dimensional matrix space. For two copies choose the two inputs independently and retain the same gate address, so the input products span the tensor square.
+
+For a single trigram $\alpha$, all diagonal entries of $R_{u_\alpha}$ are zero. For distinct $i,j$, the sum of entries $ij$ and $ji$ is $\alpha_i\alpha_j$. Their difference is the remaining sign up to the known orientation sign. Thus one Hopf channel has exactly 36 independent address features, with degree one or two in each trigram, and the probability normalization adds one coordinate. Any subset of a three-sign set is the symmetric difference of two subsets of sizes one or two. The empty set uses two identical singleton subsets. The full set uses a singleton and its complementary pair. Tensoring two Hopf channels with the same draw therefore recovers all 64 Walsh characters. The cubic counterexample above has the same single Hopf channel at both depths. Two shared-address Hopf copies are necessary and sufficient in this all-axis experiment. Drawing a new address on each copy gives products of first moments and loses the extra information.
+
+The number of distinct mounted axes and the number of preparations can trade off. Fix one Hopf axis $n$ and allow arbitrary calibrated input spinors and output analyzers. Put $b_\beta=R_{u_\beta}^{\mathsf T}n$. A one-copy record reads products of left rotation entries and components of $b_\beta$. A two-copy record reads products of two such right components. For a single fixed axis, the quadratic right space has dimension at most six. The left cubic Walsh character is absent from the one-copy data, so two copies cannot recover its coefficient against every function of $\beta$. In fact, choose a nonzero function of $\beta$ orthogonal to the quadratic right space, multiply it by the left cubic character, and perturb the uniform law in opposite directions by a sufficiently small amount. Both strictly positive laws give the same data.
+
+Two tilted perpendicular axes attain two-copy recovery. Use the directions represented by $n=(1,2,3)$ and $m=(2,-1,0)$, normalized to unit length. Write $(x,y,z)=R_{u_\beta}^{\mathsf T}n$ and $(u,v,w)=R_{u_\beta}^{\mathsf T}m$ using the unnormalized vectors for this calculation. In lexicographic order on $\beta\in\{-1,1\}^3$, the eight feature rows $x^2,xy,xz,xu,xv,xw,yz,yw$ have determinant $-74649600$. This exact determinant follows by substituting the half-unit rotation entries above. Normalizing the axes multiplies each row by a known positive factor. The right quadratic features thus span all eight right address values. The left degree-two features already span all eight left values, so the two-copy observations with these two perpendicular mounts recover the full joint law.
+
+Three copies suffice with the single tilted axis $n=(1,2,3)/\sqrt{14}$ when the record includes its two-copy and three-copy moments. With the same unnormalized $x,y,z$ as above, the rows $x^2,xy,xz,y^2,yz,x^3,x^2y,x^2z$ have determinant $6642155520$ in the same column order. The left features span all eight characters at each of degrees two and three, giving recovery from these mixed-degree right features. A single fixed coordinate axis behaves differently. The eight right signs yield only the four vectors along the two other coordinate axes with either sign, so even arbitrarily many copies keep the pairs of right addresses that share that vector indistinguishable.
+
+With a separately allowed central sign $\sigma$, the action is $\sigma G$ and the marks have 128 possible probabilities. The two-copy Hopf data recover the sum of probabilities at the two signs for each address. To recover their difference, use one full signed spinor copy and one all-axis Hopf copy with the same draw. On either trigram, the signed copy contributes degree zero or one and the Hopf copy contributes a feature of degree one or two. Products span all eight Walsh characters. The mixed moments therefore recover every signed probability difference. The full third signed moment gives the same odd information by its Walsh probes.
+
+#### A positive prime clock preserves the calibrated moments {#ou-native-address-prime-moment-recovery}
+
+On a finite reversible marked graph, place a native address law on a directed edge and the inverse law on its reverse. Keep the common scalar conductances and use the same positive clock in the tensor representation. In stationary orthonormal coordinates the generator block on the edge is $-w$ times its moment matrix, with known scalar weight $w>0$. Let $M$ bound the spectra and let $F(E)=e^{-t\Phi(E)}$ be the calibrated transfer at fixed $t>0$. The raw and compensated prime-power exponents are strictly increasing on $[0,M]$, so the generator is $F^{-1}$ of the observed transfer. This recovers the address moments at a single calibrated clock time. [Positive prime-power clock on the actual arc body](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-prime-power-critical-line-error)
+
+For an error bound put $\mu_F=\min_{[0,M]}|F'|>0$. In the crossed eigenbases of self-adjoint $A,B$, the squared Frobenius difference of $F(A),F(B)$ is the sum of $|F(a_i)-F(b_j)|^2$ weighted by squared overlaps of their eigenvectors. The scalar lower derivative bound makes this at least $\mu_F^2\|A-B\|_F^2$. Symmetrize noisy data and clamp its eigenvalues to the calibrated interval, both of which contract distance to the true transfer in Frobenius norm.
+
+There is a sharp Frobenius constant for decoding the third matrix moment. The inner product of two underlying gate matrices is $4(1-d_\alpha/2)(1-d_\beta/2)$, where each $d$ is a Hamming distance between trigrams. Cubing gives the third-moment Gram matrix $64B\otimes B$, with $B_{\alpha\alpha'}=(1-d_\alpha/2)^3$. The Walsh eigenvalue in degree $s$ is $1+(3-2s)/8-(-1)^s/8$. Degrees zero and one give $5/4$, and degrees two and three give $3/4$. Thus the singular values of the full moment map are $6,\sqrt{60},10$, with multiplicities $16,32,16$. Least squares followed by Euclidean projection onto the probability simplex gives $\ell^2$ error at most $\varepsilon_3/6$ and total variation error at most $2\varepsilon_3/3$ for third-moment Frobenius error $\varepsilon_3$. Both constants are sharp: perturb the uniform law in opposite directions by a small multiple of $\alpha_1\alpha_2\alpha_3\beta_1\beta_2$, a minimum-singular-value direction with equal absolute entries. The common midpoint report gives the matching lower bounds.
+
+A Frobenius error $\varepsilon$ in the full calibrated clock transfer gives self-adjoint generator error at most $\varepsilon/\mu_F$. Its two adjoint off-diagonal blocks contribute equally to the squared norm, so the normalized ordered edge moment has error at most $\varepsilon/(\sqrt2\,\mu_F w)$. The resulting address probability errors are at most $\varepsilon/(6\sqrt2\,\mu_F w)$ in $\ell^2$ and $2\varepsilon/(3\sqrt2\,\mu_F w)$ in total variation. These bounds use the full signed tensor transfer, the common stationary coordinates, and a known nonzero edge weight.
 
 ## Native right corners and the fixed memory reading {#orthogonal-native-memory}
 
