@@ -256,6 +256,22 @@ $$
 $$
 For one fixed rotation an unknown phase can make $b=0$, in which case both arguments of $F$ agree at every position. At this scale, two disjoint smooth bumps with opposite coefficients can satisfy the single linear baseline moment for any $m$. The smooth first-harmonic field invisible at the first speed gives a nonzero admissible profile, even when first-speed equality is imposed at all sufficiently small scales. Its angular orientation can realize that phase on the chosen circle.
 
+### How does error in the first-speed calibration affect the test? {#ou-clairaut-second-speed-calibration-error}
+
+`ARGUED`. Use the same two rotations separated by $\pi/(4m)$, with $mI\le1/(4\sqrt2)$. At each rotation record the signed arrival differences $\Delta_v,\Delta_w$ at the two speeds. For a constant angular mean $A$, form $P=\Delta_w-F'(A)\Delta_v$. This cancels the term proportional to the first-speed difference for every profile. At the rotation with $|\sin b\cos b|\ge1/(2\sqrt2)$, the divided-difference estimate gives
+$$
+|P|\ge K S,\qquad
+K=\frac{k}{2\sqrt2},\quad S=\int\rho_a(u)g(u)^2\sin x\,du .
+$$
+If the two corrected observations each have magnitude at most $\delta$ and the absolute errors at speeds $v,w$ are at most $\varepsilon_v,\varepsilon_w$, then $S\le(\delta+\varepsilon_w+|F'(A)|\varepsilon_v)/K$.
+
+For a varying angular mean $A(u)$, use a fixed scalar $c_0$ in the correction and put $\mu=\sup_u|F'(A(u))-c_0|$. Write $W=\int\rho_a(u)\sin x\,du$. Compared with subtracting the local $F'(A(u))$, the corrected gap changes by at most $2\mu\sqrt{WS}$ by Cauchy–Schwarz. With $\eta=\delta+\varepsilon_w+|c_0|\varepsilon_v$ we obtain
+$$
+K S\le\eta+2\mu\sqrt{WS},\qquad
+S\le\frac{2\eta}{K}+\frac{4\mu^2W}{K^2}.
+$$
+Thus the first-speed readout error enters linearly into the weighted-square bound, while a small uniform error in the derivative used for correction contributes quadratically.
+
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
 `ARGUED`. Fix one angular Fourier mode $m>0$, one reflection parity, and a sufficiently short measurement interval $[0,R_m]$ in the [reflected construction](#ou-clairaut-reflected-lapse-rigidity). Let $q$ be the radial profile of that mode and write $J(r)$ for the corresponding normalized arrival difference. Suppose $\|q\|_{C^\beta}\le L$, where $0<\beta\le1$ and the norm includes the supremum, and that each reading of $J(r)$ has absolute error at most $\delta$. As $\delta/L\to0$, the optimal worst-case supremum error for $q$ has order
