@@ -173,19 +173,7 @@ Put $G=m-2\eta>0$ and $D=M+\eta$. A unit projection direction $\phi$ gives the p
 $$
 K_Q=\max_{-1\le x\le1}\sqrt{1-x^2}\,R_Q'(x).
 $$
-The absolute angular derivative for any direction is at most $K_Q$. The admissible pair $\eta,m-\eta$ for the direct and positive folded routes therefore gives $\Delta_Q\le K_QG$. At an $x$ attaining the maximum, choose $\phi=\arccos x$. Then $F_{\phi,Q}'(0)=K_Q$ and $F_{\phi,Q}''(0)=0$. With sufficiently small $D$, this direction gives a strictly increasing score throughout the registered angle interval.
-
-The two squared sinc windows give a uniformly bounded third derivative on $[-1,1]$. Put $v=\gamma-Y$ and use $d=6g$ and $s(x)=\log2+3g+gx$. The third derivative introduces $g^3v^3\sin(s(x)v)$. Multiplying by the windows turns it into a linear combination of $\sin(tv)/v$, with $t=s(x)+jd+kg$ and $j,k\in\{-1,0,1\}$. The frequencies lie strictly between $\log(3/2)$ and $\log3$ and stay at least $g$ from $\log2$. The uniform Landau formula and classical RH therefore give $\sum_{0<\gamma\le T}e^{it\gamma}=O(\log(eT))$ on these bands. Summation by parts against $(\gamma-Y)^{-1}$, and conjugation for negative ordinates, bound the third derivative uniformly and give its cutoff tail $O(\log(eQ)/Q)$. Terms with $\gamma$ near $Y$ are evaluated before expanding the sinc windows.
-
-By the chain rule, $F_{\phi,Q}'''$ is uniformly bounded. At the maximizing axis, integrating from $F_{\phi,Q}''(0)=0$ bounds the slope loss by $C\psi^2$. For sufficiently small $D$, the smallest score gap is attained at one of the two adjacent pairs. It integrates the slope over $[\eta,m-\eta]$ or $[-m+\eta,-\eta]$. The mean of $\psi^2$ on either interval equals $(m^2-m\eta+\eta^2)/3$. Consequently,
-$$
-0\le K_Q-\frac{\Delta_Q}{G}\le C'(m^2-m\eta+\eta^2).
-$$
-This estimate is uniform for $Q\ge4096$, including $Q=\infty$, and for $G>0$ arbitrarily close to zero.
-
-The same bound holds for every $m\le1/16$ and $m\le M<\pi/2$. In units of the prime-term slope $q_0$, the background slope contributes less than $0.07025$ on $[-1,1]$. The cutoff contributes less than $0.08457$ for $Q\ge4096$. The background estimate expands $B(u)$ into real exponentials and evaluates their complex moments under both tents. Hence $|R_Q'/q_0-1|<31/200$. At a maximizing axis, comparison with $\phi=\pi/2$ gives $\sin\phi\ge169/231>\sin(\pi/4+1/32)$. Thus both $\phi$ and $\pi-\phi$ are above the midpoint $(m+M)/2$ of the positive fold interval. The two folds have their nearest scores at the inner endpoints, and the direct score increases on its interval. The same two adjacent integrals control the gap with $M$ anywhere in the stated range. [Slope bounds, interval replay and endpoint comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298977368)
-
-The absolute reporting error must be less than $\Delta_Q/2$ to guarantee classification. At equality the midpoint score makes the closest labels ambiguous. The earlier derivative tail gives $|K_Q-K_\infty|=O(Q^{-2}\log Q)$. The prime window uses the frozen classical RH theorem. The spherical lift, oriented reference, and projection-to-lag conversion are model data. [Original gap comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481) · [Landau estimate and cutoff proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298792066)
+The absolute angular derivative for any direction is at most $K_Q$. The admissible pair $\eta,m-\eta$ for the direct and positive folded routes therefore gives $\Delta_Q\le K_QG$. At an $x$ attaining the maximum, choose $\phi=\arccos x$. Then $F_{\phi,Q}'(0)=K_Q$ and $F_{\phi,Q}''(0)=0$. With sufficiently small $D$, this direction gives a strictly increasing score throughout the registered angle interval. The uniform Landau estimate gives $0le K_Q-Delta_Q/Gle C'(m^2-mta+ta^2)$, including the infinite cutoff. [Uniform Landau remainder for the folded-route phase margin](appendix-c-band-stability-and-flux.md#ou-appc-uniform-landau-fold-margin)
 
 <a id="ou-prime-window-sine-axis-tilt"></a>
 
