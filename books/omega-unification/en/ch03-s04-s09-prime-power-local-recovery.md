@@ -75,6 +75,16 @@ $$
 
 The same proof works for the full spectrum $J_\infty$. Since $P_p-B=-J_\infty+O(L^2/T)$, the prime remainder satisfies the same mean-square bound. At threshold $L^{-1/2}$, the set of shifts that exceed it has measure $O(L^4/T)$, summable along $T=2^j$. Borel–Cantelli gives the eventual bound along the sequence for the same fixed shift. For any $\epsilon>0$, the smaller threshold $T^{-1/2}L^{2+\epsilon}$ gives a set of measure $O(L^{-1-2\epsilon})$ at each $j$. Apply the argument for a countable sequence of positive $\epsilon$ tending to zero. Then for almost every fixed shift, both readings eventually satisfy this smaller threshold for each $\epsilon>0$.
 
+**How far can the center move under a uniform bound?** Move the same window to $c=\log x$, keeping $H=T/L$ and the cutoff $U$. For any fixed $a,A>0$, the prime remainder $P_p(c)-B(c)$ is $O_{a,A}(L^{-1/2})$ throughout the real interval
+$$
+aL(\log L)^2\le x\le A H^2/L=A T^2/L^3 .
+$$
+Under the critical-line hypothesis used above, the same bound holds for $J_U(c)$ over the actual zeros. The absolute spectral tail estimate is independent of $c$. In the explicit formula, $B\asymp\sqrt{x}/H$ and the contribution from trivial zeros is $O(x^{-5/2}/H)$. It remains to bound the prime-power atoms.
+
+On the integer axis the window has length $2x\sinh b\asymp x/H$. For $x\le H^{3/2}$, counting integers gives $P_\Lambda\ll(\log x)/\sqrt{x}+\sqrt{x}\log x/H$. The first term is $O_a(L^{-1/2})$ above the stated lower endpoint, and the second is $O(H^{-1/4}\log H)$. For $x\ge H^{3/2}$ the logarithm of the window length is comparable to $\log x$. The Brun–Titchmarsh inequality bounds the number of primes in the window by $O(x/(H\log x))$, giving $P_p\ll\sqrt{x}/H$. For $k\ge2$ at most $O(1+bx^{1/k}/k)$ integer bases have their $k$th powers in the window. Multiplying by $O(\log x/(k\sqrt{x}))$ per base and summing gives $P_\Lambda-P_p\ll(\log x)\log\log x/\sqrt{x}+(\log x)/H$. These bounds hold up to the stated upper endpoint. [Short-interval sieve bound](https://doi.org/10.1112/S0025579300004708)
+
+One prime determines the constant at the lower end. Take $X\sim aL(\log L)^2$. For $X\le x\le2X$ each window contains at most one integer, and both $B$ and the spectral tail are $o(L^{-1/2})$. The window attains its maximum $w(0)=1/6$ at the center. By the prime number theorem one can choose a prime $p\in[X,2X]$ with $p/X\to1$. Centering at $x=p$ assigns this prime the peak weight. For each of the two readings, the supremum of its absolute value on this interval, multiplied by $\sqrt L$, thus tends to $1/(6\sqrt a)$. At the upper end, $B\asymp\sqrt{x}/H$ itself reaches the target scale when $x\asymp H^2/L$. To reach the prescribed center $3L$ from here requires cancellation between the atoms and the continuous main term. [Uniform moving band and sharp lower-end asymptotics](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356067886)
+
 **Energy of the cumulative remainder after subtracting its mean.** `ARGUED` Return to $c=3L$. Let $D(v)$ accumulate the prime atoms $\log(p)/\sqrt p$ at $v=\log(p/x)$ over $(-b,v]$, and subtract the integral of the density $\sqrt x\,e^{v/2}$ over that interval. Let $P$ subtract the mean on $[-b,b]$, and write $\|f\|_T^2=T\int_{-b}^b|f(v)|^2\,dv$. Define
 
 $$
