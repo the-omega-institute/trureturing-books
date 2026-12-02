@@ -1,4 +1,4 @@
-# 3.2.1 Zero Real-Part Weights and Phase Cancellation
+# C.6 Zero Real-Part Weights and Phase Cancellation
 
 Fix $X=e^\lambda>1$ and assume the von Mangoldt function satisfies $\Lambda(X)=0$, so $X$ is not a prime power. Write $\rho=\beta+i\gamma$ and $\delta_\rho=\beta-1/2$, and count zeros with multiplicity. The weighted sum $W_\lambda$, the unweighted sum $S_\lambda$, and their difference $C_\lambda=W_\lambda-S_\lambda$ are defined in [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2).
 
@@ -21,7 +21,7 @@ Here the bandwidth is fixed at $B=1$. The unconditional Guinand–Weil formula s
 
 On the real axis, integration by parts against the zero-counting formula isolates the upper-endpoint term $e^{it\lambda}S(t)$. The remaining terms consist of bounded terms and a convolution of $S_1(t)=\int_0^t S(u)\,du$ against a finite measure. The measure has an atom at zero and a density that decays cubically. Selberg's mean-square bound for $S_1$ controls the convolution, and his second moment for $S$ supplies the asymptotic constant. Thus for fixed $\varepsilon>0$, the fraction of heights in $[U,2U]$ with error greater than $\varepsilon\log t$ is at most $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$. A bound at every height requires further control of the error at those exceptional heights.  [Selberg (1946), Theorems 6 and 7, as stated by Chirre and Quesada-Herrera in *The Second Moment of $S_n(t)$ on the Riemann Hypothesis* (2021), Eqs. (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
 
-Keeping the imaginary part of the complex readings reveals a higher-order endpoint fluctuation (direct derivation, `ARGUED`). Assume classical RH from [@thm-ou-ch03-imported-rh]. Fix $h=\log 6$ and set $U_j(T)=e^{-ijhT}R_{6^j}(T)$ for $j=1,2$, with a shared right-closed cutoff $T$. Let $S_n$ denote the standardized $n$-fold primitive of $S$, with the integration constants in Carneiro and Chirre's Eq. (1.1). The third primitive also has the horizontal-integral representation $S_3(t)=-\frac{1}{2\pi}\int_{1/2}^\infty(\sigma-1/2)^2\log|\zeta(\sigma+it)|\,d\sigma$. At every sufficiently large real height $T$,
+Keeping the imaginary part of the complex readings reveals a higher-order endpoint fluctuation (direct derivation, `ARGUED`). By the critical-line theorem [@thm-ou-ch03-imported-rh], every nontrivial zero has real-part weight one. Fix $h=\log 6$ and set $U_j(T)=e^{-ijhT}R_{6^j}(T)$ for $j=1,2$, with a shared right-closed cutoff $T$. Let $S_n$ denote the standardized $n$-fold primitive of $S$, with the integration constants in Carneiro and Chirre's Eq. (1.1). The third primitive also has the horizontal-integral representation $S_3(t)=-\frac{1}{2\pi}\int_{1/2}^\infty(\sigma-1/2)^2\log|\zeta(\sigma+it)|\,d\sigma$. At every sufficiently large real height $T$,
 
 $$
 \operatorname{Im}\bigl(U_2(T)-2U_1(T)\bigr)
@@ -50,6 +50,48 @@ $$
 Use the unit-integral even kernel $K(u)=\frac{3}{8\pi}(\sin(u/4)/(u/4))^4$, with bandwidth one. Set $q(u)=\mathbf1_{u>0}-\int_{-\infty}^uK(v)\,dv$. The hard window minus its smoothed version is $q(x)-q(x-T)$. The prime-power side of the Guinand–Weil formula retains only terms with $|\pm\log n-\lambda|\le1$. The time integral of each term is at most $2/|\lambda\mp\log n|$ in modulus. Since $\Lambda(X)=0$, the prime-power and pole terms together contribute $O_X(1)$. In restoring the hard window, integration by parts against the counting formula gives $S(T+)$ at the moving endpoint. The remaining moving term integrates the odd extension of the argument against $L(u)=e^{i\lambda u}(i\lambda q(u)-K(u))$. A second integration by parts integrates the even extension of $S_1$, evaluated at $T+u$, against the finite measure $-dL(u)$. Its atom at zero is $-i\lambda\delta_0$ and its continuous part decays as $(1+|u|)^{-3}$. On $|u|\le T/2$ apply the pointwise bound for $S_1$ that follows from the classical critical-line theorem. The outer portion contributes $O_X(T^{-2}\log T)$. At a zero ordinate, the phase-demodulated hard sum and $S(T+)$ both jump by the full multiplicity at that height. [The RH input in Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Carneiro, Chandee, and Milinovich, Theorem 1](https://arxiv.org/pdf/1309.1526#page=2)
 
 Thus two fixed nonresonant readings taken at the same cutoff lose the argument term when each is demodulated and the two are subtracted. If the absolute error of each reading is at most $\eta$, the additional error in their difference is at most $2\eta$. The comparison uses a common cutoff and the same multiplicity convention.
+
+**Optimal window length for an integer endpoint reading (hand derivation, `ARGUED`).** A single channel can retain the jump at the cutoff. By [@thm-ou-ch03-imported-rh], the real-part weight of each zero is one. Multiplying the jump of the right-closed hard sum at $T$ by $e^{-i\lambda T}$ gives the analytic multiplicity $J$ at that ordinate. Consider a local readout with phase origin $T$ and a calibrated subtraction of the response to the left of $T$. Write $x=\gamma-T$. Take the causal difference kernel $k(s)=e^{-as}-e^{-bs}$ for $s\ge0$ and zero for $s<0$, with $0<a<b$. The real reading at delay $u$ is $Jk(u)+\int k(u-x)\cos(\lambda x)\,\mathrm d\mu_+(x)$, where $\mu_+$ is a model spectrum of integer multiplicities on $x>0$. The two exponential weights use a fixed spectrum, as do the [positive heat traces in Chapter 5](ch05-kinetic-trace-and-uv-ceilings.md#def-ou-ch05-kinetic-trace). Here the exponent uses an ordinate delay. In Chapter 5 it uses squared mass.
+
+Suppose $\mu_+((0,s])\le Ms^\alpha$, where $M,\alpha>0$, and set $d=M^{-1/\alpha}$. The first and second right-hand atoms can arrive no earlier than $d$ and $2^{1/\alpha}d$, respectively. Suppose $d<\log(b/a)/(b-a)$ and write $A=e^{-ad}$, $B=e^{-bd}$ and $c=|\cos(\lambda d)|$. If $0<c<(bB-aA)/(b-a)$, set
+
+$$
+t_p=d+\frac{1}{b-a}\log\frac{b(B-c)}{a(A-c)} .
+$$
+
+Require $t_p\le2^{1/\alpha}d$ and suppose $\cos(\lambda x)$ has a fixed weak sign and magnitude at most $c$ throughout $[d,t_p]$. For any window length $H\ge d$, put $h=\min(H,t_p)$. The minimum uniform distance between records with different endpoint multiplicities is
+
+$$
+D_H=k(h)-c\,k(h-d).
+$$
+
+Exact integer recovery is guaranteed precisely when the pointwise absolute error bound is strictly less than $D_H/2$. As the window extends beyond $d$, the distance increases up to $t_p$ and stays constant thereafter.
+
+At $h$, at most one right-hand atom contributes. Since $t_p\le\log(b/a)/(b-a)$, the kernel increases over the required delays. Its fixed sign and the increase of the kernel put its reading in a one-sided interval of length $c\,k(h-d)$, so a single reading gives the stated separation bound. Subtracting the midpoint of the tail interval, dividing by $k(h)$ and rounding gives exact recovery below the sharp threshold. Take two spectra with adjacent multiplicities and put one atom at $d$ in whichever spectrum reduces the difference. Their difference is $k(u)$ for $u\le d$ and $(A-c)e^{-a(u-d)}-(B-c)e^{-b(u-d)}$ thereafter. Since $0<c<(bB-aA)/(b-a)<B<A$, the latter stays positive. Differentiation gives its unique peak at $t_p$, followed by decay. The midpoint of the two records is compatible with both at error radius $D_H/2$.
+
+For example, take $b=2a$, $\lambda=\log(3/2)$, $\lambda d=\pi/3$, $e^{-ad}=41/50$ and $\alpha=1$. Then $t_p<3d/2$ and both the phase and counting conditions hold. With $z=e^{-a(u-d)}$, the quadratic $(8/25)z-(431/2500)z^2$ peaks at $z=400/431$. The minimum distance grows from $369/2500$ at $H=d$ to $64/431$ at $H=t_p$. This sharp value applies to the model class defined by the envelope. Applying it to actual zeros requires independent checks of the local counts and the phase window. [Endpoint research](https://github.com/the-omega-institute/trureturing-books/issues/1927)
+
+**When does a longer window help recover integer multiplicity? (`MODEL / ARGUED`).** At a cutoff $T$, the critical-line theorem makes the jump of $R_X$, multiplied by $e^{-i\lambda T}$, equal to the analytic multiplicity $J$. Suppose the response from before the cutoff has been calibrated and subtracted. Compare positive integer atomic spectra on the right satisfying $\mu_+((0,s])\le Ms^\alpha$, where $M,\alpha>0$ and the bound holds throughout the observation window. The delay is $x=\gamma-T>0$. Use a common phase to measure
+$$
+F(u)=Jk(u)+\int_{(0,u]}k(u-x)\cos(\lambda x)\,d\mu_+(x),
+\qquad
+k(s)=
+\begin{cases}
+e^{-as}-e^{-bs},&s\ge 0,\\
+0,&s<0,
+\end{cases}
+\quad 0<a<b .
+$$
+
+Put $d=M^{-1/\alpha}<\log(b/a)/(b-a)$. The integer count bound excludes atoms from $(0,d)$, and $k(0)=0$, so $F(d)=Jk(d)$. On $[0,d]$, the minimum uniform distance between records with different endpoint counts is $k(d)$, attained by adjacent counts with empty right tails. The single-sample inverse amplifies error by $1/k(d)$. Rounding guarantees recovery at error strictly below $k(d)/2$.
+
+For any extended window $[0,H]$ with $H>d$, this minimum distance is still $k(d)$ if and only if $|\cos(\lambda d)|\ge k'(d)/(b-a)$. To attain equality, take adjacent endpoint counts and give one spectrum an extra atom at delay $d$, choosing the spectrum according to the sign of the cosine. Write $A=e^{-ad}$, $B=e^{-bd}$ and $c=|\cos(\lambda d)|$. At delay $d+w$ the signed difference is $(A-c)e^{-aw}+(c-B)e^{-bw}$. For $c\le A$ above the stated threshold, this difference is nonnegative and decreases with $w$. For $c>A$, its positive values are bounded by the difference at $c=A$. Its negative values are bounded below by the difference at $c=1$, whose minimum has magnitude at most $(1-a/b)(1-A)(a/b)^{a/(b-a)}\le A-B$. The last inequality follows from $A\ge(a/b)^{a/(b-a)}$ and convexity of $z^{b/a}$. The uniform distance is therefore $k(d)$, and the closed error balls meet at radius $k(d)/2$.
+
+If $c<k'(d)/(b-a)$, take $v>0$ small enough that $r=d+v\le H$ and $Mr^\alpha<2$. At most one right atom contributes to each record at $r$. The cosine keeps its sign on $[d,r]$, so the contributions lie in an interval of length $\ell(r)=\max_{d\le x\le r}|\cos(\lambda x)|k(r-x)$. Readings for adjacent endpoint counts are separated at $r$ by at least
+$$
+k(r)-\ell(r)=k(d)+[k'(d)-(b-a)c]v+O(v^2)>k(d).
+$$
+On the short window $[0,r]$, adjacent counts and one right atom attaining $\ell(r)$ realize this distance. The record difference increases before the atom enters, and its derivative after entry tends uniformly to the positive value $k'(d)-(b-a)c$, so its maximum is at $r$. For $ad=\log(4/3)$, $b=2a$ and $\alpha=1$, the noise radius on $[0,d]$ is $3/32$. If $\lambda d=2\pi/3$, it stays $3/32$ for every $H>d$. If $\lambda d=\pi/2$ and $e^{-a(r-d)}=99/100$, then $k(r)=30591/160000$ and the range of right-tail contributions has length less than $11/17500$. The sharp noise radius on $[0,r]$ is thus greater than $213433/2240000$. The guarantee uses the common phase, the calibrated response from before the cutoff, and the independently specified bound on right-hand counts.
 
 The same $S_1$ gives a horizontal integral for the error from dropping the real-part weights. Set $J(t)=\int_{1/2}^{\infty}\log|\zeta(\sigma+it)|\,d\sigma$. At the fixed nonresonant frequency, a direct derivation (`ARGUED`) gives the following formula with the upper endpoint included.
 

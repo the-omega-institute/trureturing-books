@@ -16,6 +16,7 @@
  "scenes": [
   {
    "id": "hook",
+   "chapter": {"zh": "比较通道与时钟", "en": "Comparison channels and clocks"},
    "name": "SIX TWO FOUR",
    "lead": 1.9,
    "tail": 0.5,
@@ -127,6 +128,7 @@
   },
   {
    "id": "schur",
+   "chapter": {"zh": "隐藏模式的响应", "en": "Response of hidden modes"},
    "name": "TWO HIDDEN MODES",
    "lead": 0.5,
    "tail": 0.6,
@@ -195,6 +197,7 @@
   },
   {
    "id": "stair",
+   "chapter": {"zh": "记忆秩与弦距截止", "en": "Memory rank and chord cutoff"},
    "name": "MEMORY RANK",
    "lead": 0.5,
    "tail": 0.6,
