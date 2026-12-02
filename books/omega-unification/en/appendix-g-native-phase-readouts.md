@@ -27,6 +27,44 @@ For a native gate word, write $R^{(m)}=R_m\cdots R_1$. Pulling a right phase ins
 
 For two boundaries whose pulled-back transverse axes are perpendicular, let $\eta_1,\eta_2$ bound the phase magnitudes. The allowed transverse angle in the relative spinor is $\Gamma=\arccos(\cos D\cos V)$, where $D=\min(2\eta_1,\pi/2)$ and $V=\min(2\eta_2,\pi/2)$. The minimum complete spinor chord is $2\sin(\max\{0,\gamma-\Gamma\}/2)$. With aligned axes, the phase angles can add directly. For small perpendicular budgets, the leading term is $2\sqrt{\eta_1^2+\eta_2^2}$. [Exact angle for two perpendicular transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## How can two Hopf directions share one preparation error? {#ou-fiber-shared-rotor-two-directions}
+
+### A common rotor and the joint box distance {#ou-fiber-shared-rotor-box}
+
+Use the [off-fiber Hopf readout of the equal-clock Taiji paths](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398), with calibrated endpoints $1,-i$. Take two orthogonal reports $H_j,H_k$ of the same rotor preparation. A three-cycle from a right Hurwitz factor changes the $j$ probe to $k$ in the same laboratory frame. Both reports of a candidate share a single $\operatorname{SO}(3)$ rotation-angle error. The centers are the identity and a half-turn about $i$, with radii $\alpha-\nu/2$ and $\pi-\alpha-\nu/2$. In the axial coordinates $i,j,k$, the joint error uses the maximum absolute value of the six coordinates. Put $s=\sin\alpha$ and $c=\cos\alpha$.
+
+The clean joint box distance satisfies $D_{\rm joint}/\nu\to\max(s,|c|)$. A single direction projects a rotation ball onto the entire spherical cap. Its clean distance therefore has linear coefficient $\max(s,|c|/\sqrt2)$. When $s<|c|/\sqrt2$, the two orthogonal reports improve the closed-error threshold by a factor of $\sqrt2$ at leading order. Two boundary reports on a geodesic about $i$ give the upper bound. For the lower bound, the two reported columns recover the third. A closest pair approaches one of the contacts at rotation angles $\pm\alpha$ about $i$. The $i$ component of the relative rotation must account for the angle gap $\nu$. The $jk$ block gives the matching linear lower bound. When $s\ge|c|$, the diagonal gaps in that block give the exact finite distance $2s\sin(\nu/2)$. [Joint lower bound and diagonal attainment](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297045597)
+
+### Quadratic correction with shared preparation {#ou-fiber-shared-rotor-quadratic}
+
+Take $0<\alpha<\pi/4$, and write $C=\cos(\alpha/2)$, $r=\tan(\alpha/2)$, and $P=r^{-1}-r$. The off-diagonal readouts give linear coefficient $c$, and transverse rotor components can reduce the quadratic term. The transverse difference between the reports is $O(\nu)$. Completing the square in the off-diagonal boundary gap shows that both transverse vectors are $O(\nu)$. Divide them by $\nu$ to obtain $u,v$. Put $w=v-u$ and $K=r^{-1}+r$. The first two coordinate budgets constrain a rotated $w$, with matrix rows $(\sin(\alpha/2),-C)$ and $(C,\sin(\alpha/2))$. Write the absolute value in the off-diagonal difference as a maximum over $|z|\le1$. The quadratic minimax formula then lets us complete the square in $u$ at fixed $w$. The resulting objective is $[-(1+z^2)\|w\|^2+2Kzw_1w_2]/P$. [Quadratic minimax derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
+Let $\xi$ be the ratio of the smaller absolute transverse component to the larger. Comparing signs and coordinate swaps gives an optimum with $0<\xi<r$. The ratio is the unique root of $r(r^2-\xi^2)(1+\xi^2)=\xi(1+r^2)(1-r^2\xi^2)$ in that interval. Then
+
+$$
+D_{\rm joint}
+=2c\sin(\nu/2)
+-\frac{c^2}{4C^2P}\,
+\frac{1+r\xi}{1-r\xi}\frac{1-\xi^2/r^2}{1+\xi^2}\,\nu^2
++O(\nu^3).
+$$
+
+The root comes from the logarithmic derivative of the positive rational factor. That derivative decreases strictly from a positive value to minus infinity. For $\alpha>3\pi/4$, exchange the preparations and left-multiply by the half-turn, replacing $\alpha$ in the formula by $\pi-\alpha$. If $\alpha-\pi/4=O(\nu)$, the diagonal and off-diagonal readouts constrain the error at the same order. Both terms then enter the minimum under the same transverse box constraint. [Quartic root](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297196180) · [Transition with both blocks active](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297286062)
+
+### Probe tilt at a finite angular gap {#ou-fiber-taiji-finite-probe}
+
+For a single tiltable geometric probe keep the radii $\alpha-\nu/2,\pi-\alpha-\nu/2$. Take nominal directions $\pm n\cos\epsilon+l\sin\epsilon$, with $\epsilon=\lambda\nu/2$ and $0\le\lambda\le1$. Let $F(\lambda)$ be the linear coefficient from the limiting contact circle. Project the closest pair's midpoint to that circle. Projecting its report difference to the tangent plane changes it by $O(\nu^2)$. Conversely a tangent difference with a quadratic height margin yields an admissible pair of cap reports. Hence $D_3=\nu F(\lambda)+O(\nu^2)$ uniformly on the closed interval.
+
+Take $n=(a,b,0),l=(b,-a,0)$ with $a>b>0$ and $a^2+b^2=1$. If $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$ and $0<\alpha<\pi/2$, $F$ decreases at least linearly on either side of its optimum $\lambda_*=sb/(ca)$. Every optimum physical angle at finite gap is therefore $\lambda_*\nu/2+O(\nu^2)$. For sufficiently small $\nu$, the planar box distance is exactly
+
+$$
+D_{\rm p}
+=\frac{2\sin(\nu/2-\epsilon)\sin(\alpha+\epsilon)}
+       {(a+b)\cos\epsilon+(a-b)\sin\epsilon}.
+$$
+
+A closest planar pair consists of a short-arc boundary point of the first cap and a point on the projected chord of the second. The negative term $-\cot(\nu/2-\epsilon)$ dominates the logarithmic derivative, so the optimal planar tilt is exactly zero. [Finite tilt and exact planar formula](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
 ## What survives several intermediate phase boundaries? {#ou-fiber-checkpoint-report-equivalence}
 
 Pull each intermediate phase back to the preparation frame. Let $P$ be the set of all ordered disturbance products and $A=\{e^{i\alpha}\}$ the initial-phase subgroup. After undoing the known gate factors, the complete spinors at height $h$ form $q_hAP$. Put $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$, the geodesic distance of a unit spinor from $A$. Comparing the two candidates reduces to the distance from their relative spinor to $APP^{-1}A$. The set $PP^{-1}$ is connected and contains the identity, so its transverse angles fill the interval from zero to $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$. The initial phases on the two sides fill out both complex coordinate phases at each transverse angle. For nominal Hopf half-angle $\gamma$, the clean full-spinor chord is therefore $2\sin(\max\{0,\gamma-\Gamma\}/2)$. When the gate axes and the cosines of the phase budgets are real algebraic, maximize the sum of the two transverse coordinate squares of the difference product over the compact semialgebraic parameter domain to obtain $\sin^2\Gamma$. [Full-spinor separation for finitely many boundaries](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)
