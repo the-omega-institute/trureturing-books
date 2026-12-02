@@ -424,6 +424,30 @@ $$
 
 即便逐对核实了独立性，三个相位仍可具有不同的联合律。固定 $0\le d<1$，令 $v=1-w$，独立均匀地从 $[0,1)$ 抽取 $X,Y$。取 $(U_2,U_4,U_3)=(X-1/2,Y-1/2,\{X+Y+d\}-1/2)$。固定任一输入后，圆上的平移仍均匀，故三对坐标各自都具有乘积律。记 $W=vX+wY$、$k=\lfloor X+Y+d\rfloor$，则 $S=k-d-W$。在 $k=0$ 时 $W<1-d$ 且几乎处处有 $S<0$。在 $k=2$ 时 $W\ge X+Y-1\ge1-d$ 且 $S>1-d$。相减这两个角部三角形的面积，并用 $W$ 与 $1-W$ 同分布，可得 $\Pr(S<0)=1/2-d+\Pr(W<d)$。在 $0\le d\le\min(v,w)$，最后一项由三角形面积给出，等于 $d^2/(2vw)$。因此取 $d=vw$ 与 $d=1-vw$，全谱负号概率分别为 $(1-vw)/2\approx0.3786093$ 与 $(1+vw)/2\approx0.6213907$。截高 20,000 时，每个概率至多增加 $t/\max(v,w)<0.000007363$，因为对这两个偏移均有 $t<1-d$，新增负读数只能来自 $k=1$，且 $W$ 的密度至多为 $1/\max(v,w)$。两台仪器的逐对相位数据相同，在全谱和截高 20,000 时都给出相反的多数符号。[两两独立相位的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
 
+<a id="prime-local-cyclic-phase-moments"></a>
+
+**能从时钟残差恢复隐藏的相位偏移吗？** `MODEL / ARGUED` 在上述两两独立的循环相位族中，令仪器保留重复扫描的标量残差，并固定真增益。写 $S=(R/A-b_H)/(\alpha h)$、$w=(\alpha-1)/\alpha$、$v=1-w$，记 $m_j=\mathbb E S^j$。对 $[0,1)$ 上两个独立均匀变量 $X,Y$，三个误差分别为 $U_2=X-1/2$、$U_4=Y-1/2$ 和 $U_3=\{X+Y+d\}-1/2$，其中 $d\in[0,1)$ 为固定偏移。此时 $S=wU_2+vU_4-U_3$。任意偏移下，其均值为零，方差为 $(w^2+v^2+1)/12$。[三处相位两两独立的观测](#prime-local-independent-phase-clock)
+
+令 $q=d(1-d)$、$C=(1+w^4+v^4)/80+(w^2v^2+w^2+v^2)/24$。三阶与四阶总体矩为
+
+$$
+m_3=-wvq(1/2-d),\qquad m_4=C+2wv(q^2-1/30).
+$$
+
+在 $d=wv$ 与 $d=1-wv$ 处，偏度分别约为 $-0.2560645$ 与 $+0.2560645$。这两个矩足以确定该族中的每个偏移。取非负平方根 $q=\sqrt{(m_4-C)/(2wv)+1/30}$。若 $q=0$ 则偏移模一为零，否则 $d=1/2+m_3/(wvq)$。公式使用精确总体矩。对有限截高 $H\ge20{,}000$，沿用前文的有效中心舍入模型，从 $R/A$ 中扣除该截高的总体均值 $b_H$。全谱下 $b_\infty=0$。
+
+为核对公式，令 $B_1(x)=x-1/2$、$B_2(x)=x^2-x+1/6$、$B_3(x)=x(x-1/2)(x-1)$、$B_4(x)=x^2(1-x)^2-1/30$。在跳点处分开单位区间积分，有 $\int_0^1B_1(y)B_1(\{y+s\})\,dy=B_2(\{s\})/2$。用 $B_3'=3B_2$ 分部积分得 $\mathbb E[U_2U_4U_3]=B_3(d)/6$。两次分部积分得 $\int_0^1B_2(x)B_2(\{x+d\})\,dx=-B_4(d)/6$。由 $B_1^2=B_2+1/12$，在含三个坐标的四阶混合矩中，平方 $U_2$ 或 $U_4$ 时均得 $-B_4(d)/12$。已知 $\{X+Y\}=s$ 后，圆上的反射给出 $\mathbb E[U_2U_4\mid s]=-B_2(s)/2$，故平方 $U_3$ 时得到 $B_4(d)/12$。展开 $S$ 的三次和四次幂即得上述两式。[矩的推导与有限谱负号概率的精确公式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354644064)
+
+在整个相位圆上，反演具有统一的稳定界。令 $u(d)=e^{2\pi i d}$、$Z(d)=-\pi^4B_4(d)/3+i\,2\pi^3B_3(d)/3$。分部积分给出两个多项式的傅里叶展开，即 $Z(d)=\sum_{n\ge1}[\cos(2\pi nd)/n^4+i\sin(2\pi nd)/n^3]$。第一谐波等于 $u(d)$。第 $n$ 个谐波在相位 $d,e$ 之间的差至多为 $n^{-3}|u(d)^n-u(e)^n|\le n^{-2}|u(d)-u(e)|$。从 $n=2$ 开始求和，得尾部的差至多为 $(\pi^2/6-1)|u(d)-u(e)|$。因而
+
+$$
+(2-\pi^2/6)|u(d)-u(e)|\le |Z(d)-Z(e)|\le(\pi^2/6)|u(d)-u(e)|.
+$$
+
+即使在三阶矩为零的相位，这个下界也成立。
+
+固定一个偏移做 $N$ 次独立扫描，设 $b_H,A,w,v$ 已知，以 $S^3,S^4$ 的样本均值估计总体矩，记为 $\widehat m_3,\widehat m_4$。取 $0<\delta<1$ 与 $L=\log(4/\delta)$。由 $-1\le S^3\le1$、$0\le S^4\le1$，应用 Hoeffding 不等式，以至少 $1-\delta$ 的概率，两项估计误差同时至多为 $\eta_3=\sqrt{2L/N}$ 与 $\eta_4=\sqrt{L/(2N)}$。构造复观测值 $\widehat Z=-\pi^4(\widehat m_4-C)/(6wv)-i\,2\pi^3\widehat m_3/(3wv)$。在同一事件上，$|\widehat Z-Z(d)|\le\epsilon$，其中 $\epsilon=\sqrt{(\pi^4\eta_4/6)^2+(2\pi^3\eta_3/3)^2}/(wv)$。选择使 $|Z(\widehat d)-\widehat Z|$ 最小的偏移 $\widehat d$。三角不等式给出 $|Z(\widehat d)-Z(d)|\le 2\epsilon$。圆周距离 $r\le1/2$ 对应的弦长为 $2\sin(\pi r)\ge4r$，因此在同一事件上，圆周误差至多为 $\min(1/2,\epsilon/[2(2-\pi^2/6)])$。[全局稳定性与有限次扫描误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355194494)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **四个素数幂能否检验一组未标记的观察者钟率？** `MODEL` 以主钟延迟 $t$ 为控制量。每次采集独立选取恒定钟率 $\nu=0,1,1/2,1/3$，与谱抽样独立。静止钟占比为 $w_0$，速率 $1/d$ 的占比为 $w_d$，各占比非负、和为一。对单位宽度的中心泊松制备，记 $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$，正纵标按重数计。仪器在已知延迟原点读出平均值 $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$。若仪器报归一化余弦平均，先乘以已标定的 $Y(0)$。所引冻结声明断定每个非平凡零点的实部均为 $1/2$。钟率目录与取样方式由实验设定。[临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
