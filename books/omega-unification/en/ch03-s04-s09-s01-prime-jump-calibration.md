@@ -820,6 +820,19 @@ D_2=\frac{r_3}{16\sqrt2\,Z}+\frac{[1-M(L/2)]r_2}{48\sqrt2\,Z}.
 $$
 The full-spectrum cosine loss at the positive delay $L/2$ is strictly positive. Hence the first jump fixes $r_3$, the second fixes $r_2$, and the remainder gives $r_1$. If every record shares one ordinate, the jump ratio is $D_2/D_3=-8/3$. The criterion uses jumps of an ideal population curve. Applying it at finite resolution also requires an error bound for the instrument's derivative estimates. [Prime-power jump readout](#jump-prime-power-clock)
 
+<a id="jump-clock-prime-fractions-two-exposures"></a>
+
+**If all three pure sampling preparations can be calibrated, how many exposure settings identify the mixture?** `MODEL` Write $P_3,P_2,P_1$ for the [three-channel](#jump-clock-triple-prime-fractions) all-dark probabilities under full sharing, one shared pair, and independent draws. Hold the mixing fractions fixed across settings. With $F=P_3-P_1$ and $G=P_2-P_1$, the mixture satisfies $P-P_1=r_3F+r_2G$.
+
+`ARGUED` Choose any positive exposure interval containing $\log(2)/3$ and $\log(2)/2$ in its interior. If every vector $(F(s),G(s))$ in it lay on a single line through the origin, some $(a,b)\ne(0,0)$ would satisfy $aF+bG=0$. At the first exposure only $F$ has a nonzero second-derivative jump, forcing $a=0$. The jump of $G$ at the second exposure then forces $b=0$. Thus there are settings $x,y$ with $\Delta=F(x)G(y)-F(y)G(x)\ne0$. Continuity allows both exposures to be rational. The two linear equations determine $r_3,r_2$ and the remainder $r_1$. One scalar mean cannot identify an unrestricted mixture: at an interior point of the probability triangle a sufficiently small displacement in either direction along the kernel leaves the mean fixed.
+
+In a calibration experiment, let the estimated probabilities for all three pure preparations at both settings have absolute errors at most $\delta$. Form $\widetilde F,\widetilde G,\widetilde\Delta$ from those estimates and select settings with $|\widetilde\Delta|>0$. Suppose the mixture readings have absolute errors at most $\eta$. At the true fractions the residual in each mixture equation is bounded by $\eta+\delta$, since the calibration errors are weighted by nonnegative fractions summing to one. Solving the estimated system gives
+$$
+|\widehat r_3-r_3|\le(\eta+\delta)\frac{|\widetilde G(x)|+|\widetilde G(y)|}{|\widetilde\Delta|},\qquad
+|\widehat r_2-r_2|\le(\eta+\delta)\frac{|\widetilde F(x)|+|\widetilde F(y)|}{|\widetilde\Delta|}.
+$$
+The sum bounds the error in the remaining fraction. The measured denominator and the precision of the calibration determine the precision required of the mixture readings.
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
