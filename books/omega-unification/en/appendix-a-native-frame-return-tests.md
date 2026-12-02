@@ -516,6 +516,50 @@ Both families of starting points admit rational approximants in the signed conne
 python3 books/omega-unification/replay/native-long-wall-endpoint-escape-certificate.py
 ~~~
 
+### Critical cap scaling from the continued-fraction lattice {#ou-native-rational-wall-critical-cap}
+
+`MODEL` In the signed first-switch walk let $p_j/q_j$ be successive convergents of $\alpha=\theta/(\pi/2)$. Approach $a_j=25/32$ from below with window half-widths satisfying $q_jw_j\to c\in(0,\pi/8)$. Allow marks with $(s_j-1/2)\log q_j\to\sigma\in\mathbb R$. For marks set by positive critical-line ordinates this uses a varying calibration $\kappa_j=s_j/\gamma_j$. Take reference phases with $q_j\phi_j/(\pi/2)\to\beta$ and start at axial indices $k_j/q_j\to x$. This signed model counts steps before the first nonaxial move, including visits to a collapsed registration.
+
+Near the cap the transverse square $1-a_j$ is less than $14/32$, so at most one transverse axis passes the threshold $7/32$. Its two signs have equal overlap, as do the two axial signs. These multiplicities cancel in $h_j=Z_j/(1+Z_j)$, where $Z_j=r_j^{s_j}(1-\sin^2\varphi/\sin^2w_j)_+^{s_j}$ at displacement $\varphi$ from the nearest phase maximum. Conditional on survival the two axial signs are equiprobable, which realizes the latent axial walk with an independent departure trial at each visit.
+
+`ARGUED` Put $e_j=q_j\alpha-p_j$. The lattice of $(n/q_j,q_j(n\alpha-m))$ for integers $n,m$ has consecutive-convergent columns
+$$
+(1,q_j e_j),\qquad (q_{j-1}/q_j,q_j e_{j-1}).
+$$
+Their entries are bounded and their determinant has absolute value one. Choose a subsequence on which the columns converge to a basis of $\mathcal L$. With $d=2c/\pi$ and $A=c\sqrt{7/18}\,e^{-2\sigma}$, set
+$$
+\nu=A\sum_{(y,v)\in\mathcal L}
+\left(1-\frac{(v+\beta)^2}{d^2}\right)_+^{1/2}\delta_y .
+$$
+For standard Brownian motion $X$ started at $x$, let $L_t^y$ denote the local time normalized by Tanaka's formula for absolute value. Then the survival probability converges along the chosen subsequence as
+$$
+\Pr(T_j>q_j^2t)\longrightarrow
+\mathbb E_x\exp\!\left(-\int_{\mathbb R} L_t^y(X)\,\nu(dy)\right).
+$$
+
+Indeed the hazard $h_j(n)$ is positive exactly when the lattice point at index $n$ lies in the shifted strip of width $2q_jw_j/(\pi/2)$. Distinct positive sites are at least $q_j$ apart by the convergent bound on phase difference. As $r_j\sim(7/18)w_j^2$, one has $q_j r_j^{s_j}\to A$. The local positive overlap relative to its peak is $1-(\sin\phi/\sin w_j)^2$, where $\phi$ measures displacement from the nearer window center. This gives the square-root weight in the limit, with zero weight at the strip boundary. Also $q_j[-\log(1-h_j(n))]-q_jh_j(n)=O(q_j^{-1})$ uniformly. On a bounded axial interval, bounded matrices and inverses restrict contributing lattice points to a finite list of integer column coefficients. Matching them proves convergence of the weighted atomic measures on compactly supported continuous tests.
+
+Up to $N=\lfloor q_j^2t\rfloor$ the negative log of the conditional survival on the latent axial walk $S$ is its weighted local-time sum, with discrete local time $q_j^{-1}\sum_{i<N}\mathbf1_{S_i=n}$. The exact increments of $|S_i-n|$ give this sum after subtracting the martingale with increments $\operatorname{sgn}(S_i-n)(S_{i+1}-S_i)$. Smooth the sign within rescaled distance $\varepsilon$ of the site. The binomial mass bound $C/\sqrt{i+1}$ and the martingale isometry bound the squared error after dividing by $q_j$ by $C(\varepsilon+q_j^{-1})\sqrt t$. For a smooth approximation $g$, the rescaled sum equals the endpoint difference of its primitive minus the Riemann sum of $g'/2$, with remainder $O(q_j^{-1})$ for a fixed approximation and time. Donsker convergence applies jointly at the finitely many moving sites. The Brownian isometry gives the same smoothing bound in the limit. Letting $\varepsilon\downarrow0$ identifies the joint limits by Tanaka's formula. The maximal inequality bounds the probability of leaving a large rescaled interval by the reciprocal square of its distance from the starting point times $t$. This removes the spatial cutoff in the bounded survival expectation.
+
+If $|\beta|<d$, the origin gives a positive atom. Any nonzero limiting measure gives a finite lifetime with an exponential tail. Horizontal translation on the lattice torus returns to a small neighborhood of zero with bounded gaps. Adding one interior trap to such near-horizontal vectors gives a relatively dense family of traps with weights bounded below. Brownian motion can reach a nearby trap and build a fixed amount of local time there within a fixed block with uniformly positive probability. When the limiting lattice has no horizontal period, the flow is dense on the full torus. A finite cover by flow translates of a small ball inside the strip persists for the approximating lattices. Their traps are uniformly within distance $O(q_j)$, with strength bounded below by a multiple of $1/q_j$. A random-walk crossing and the single-site formula give a uniform exponential bound on $T_j/q_j^2$.
+
+For a horizontal-period limit of period $P$, change basis so the first column is $(P_j,b_j)\to(P,0)$ and the second is $(Q_j,c_j)$. The determinant gives the rows $y=P_j n+Q_j m$, $v=(b_j/P_j)y\pm m/P_j$. Irrationality gives $b_j\ne0$. Neighboring intersections of these rows with the line $v=-\beta_j$ are $1/|b_j|$ apart in $y$. Taking a nearest point on the corresponding row gives a trap with probability at least a constant times $1/q_j$ within $O(q_j/|b_j|)$ axial steps of any start. The same block argument bounds the normalized $p$-th moment from any start by $O(|b_j|^{-2p})$.
+
+If the limit measure is positive, one row stays strictly inside the strip along an interval of rescaled radius $\epsilon/|b_j|$ about the initial index, for some fixed $\epsilon>0$. Its points have trap probabilities at least a constant times $1/q_j$ and gaps $P_jq_j$. Stop also on leaving this interval. The block argument bounds the stopped normalized time by a uniform exponential tail. From a trap of probability $p_j$, the chance to first reach a target at distance $D_j=P_jq_j$ before being killed at the starting trap is at most $(1-p_j)/(2D_jp_j+1-p_j)$. Summing the independent trials uses the probability $1/(2D_j)$ of hitting the target before returning after survival. This bound is strictly below one uniformly. To leave the interval alive requires crossing order $1/|b_j|$ such sites, so the continuation probability is exponentially small in $1/|b_j|$. Its product with the coarse global moment bound tends to zero at every order. In both lattice cases, all positive moments converge when the limiting measure is nonzero. For a zero limiting measure the normalized times tend to infinity in probability.
+
+The periodic measure $a\sum_{n\in\mathbb Z}\delta_n$, $a>0$, provides a normalization check. An axial walk with traps at $q\mathbb Z$ and strengths $p_q$ with $qp_q\to a$ has exactly this limit. For $0<z<1$ and $\cosh\eta=1/z$, the transform to the endpoints of $[0,q]$ from $k$ is $g(k)=\cosh(\eta(k-q/2))/\cosh(\eta q/2)$. The first-return transform from a trap is $zg(1)=1-z\sinh\eta\tanh(\eta q/2)$. Summing the trials and putting $z=e^{-t/q^2}$ yields the Brownian Laplace transform at $x\in[0,1]$,
+$$
+\frac{\cosh((x-1/2)\sqrt{2t})}{\cosh(\sqrt{2t}/2)}
+\frac{a}{a+\sqrt{2t}\tanh(\sqrt{2t}/2)} .
+$$
+The mean is $a^{-1}+x(1-x)$. Occurrence of the corresponding square limit lattice for the specified irrational angle remains open here. For a fixed mark $s>1/2$ on the same geometric cap, the separated trap weights $q_j[-\log(1-h_j(n))]$ tend to zero uniformly, so $T_j/q_j^2\to\infty$ in probability.
+
+`CERT` The replay checks the periodic recurrence and the discrete Tanaka identity with exact arithmetic and compares the periodic Laplace transforms on a finite grid.
+
+~~~sh
+python3 books/omega-unification/replay/native-long-wall-critical-cap-certificate.py
+~~~
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
