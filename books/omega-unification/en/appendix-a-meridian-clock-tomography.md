@@ -187,7 +187,26 @@ For small circles at a fixed cap height $t\in(0,1)$, take each oriented axis $v$
 
 For $M>1$, choose an arbitrarily small isosceles spherical triangle $PQR$ with vertex at any prescribed $P$. Fix its vertex angle just below $\pi$ and shorten the two equal sides until the base angle $\theta$ satisfies $\cos\theta>M^{-2}$. Traverse $P\to Q\to R\to P$ with angular speed $s=(\cos\theta)^{-1/2}$ on each leg. At $Q$ and $R$ the actual inner product of the two forward tangents is $f^2(1-s^2\cos\theta)=0$. Over the same span in $x$, go out and back at unit angular speed along one great circle. This gives a one-join route with the same endpoints, and its angular integrals cancel. Subtracting its reading from the two-join reading gives $\int_{\triangle PQR}d\beta$. Divide by the signed area and shrink the triangle to recover the circulation density at $P$. If all these comparisons agree, then $d\beta=0$. A closed one-form on the sphere has a global potential, so readings throughout the regular band depend only on their endpoints. Conversely, an endpoint potential makes all the readings agree.
 
-At $M=1$, a right join forces the two angular velocities to be opposite unit vectors. Each turn stays on the same great circle. The preceding $\beta=Z(X\,dY-Y\,dX)$ is invisible to these comparisons despite its nonzero $d\beta$. The strict threshold is $M>1$. [Spherical-triangle derivation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348816989)
+At $M=1$, the right-angle condition $1+\langle v_-,v_+\rangle=0$ forces adjacent angular velocities to be opposite unit vectors. Each route alternates directions along a single great circle. Let $D$ be the common horizontal span. Orient the circle and lift its angular coordinate to the real line. Every leg has positive width, and the route travels in both directions, so its net displacement $\Delta$ satisfies $|\Delta|<D$. If $D\le\pi$, the angular endpoints cannot be antipodal. Distinct endpoints determine a unique great circle, and exactly one displacement in $(-\pi,\pi)$ connects them on that circle. Coincident endpoints give zero displacement on either route. The restriction of $\beta$ to each circle has a primitive on the real line, so retraced arcs cancel. The one-join and two-join readings therefore agree even when $d\beta\ne0$. The strict threshold for recovering angular curvature from arbitrarily short comparisons is $M>1$. [Spherical-triangle derivation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348816989)
+
+Suppose $[x_0,x_0+D]\subset I$ with $D>\pi$, and allow a leg to traverse more than half a circle. We can now compare routes from $(x_0,P)$ to $(x_0+D,-P)$. For each route independently, choose an oriented semicircle from $P$ to $-P$ and travel at unit angular speed on its great circle. Give the one-join and two-join routes the respective signed leg lengths
+
+$$
+\left(\frac{D+\pi}{2},-\frac{D-\pi}{2}\right),\qquad
+\left(\frac{D+\pi}{4},-\frac{D-\pi}{2},\frac{D+\pi}{4}\right).
+$$
+
+In both lists the absolute lengths sum to $D$ and the signed lengths sum to $\pi$. Each reversal gives a genuine right angle. After retraced arcs cancel, the angular reading is exactly the integral of $\beta$ along the chosen semicircle. If all comparisons agree, then for every $P$ this integral is independent of the initial direction. For opposite initial directions the difference of the two integrals is a full great-circle period, so every period vanishes. Write $d\beta=k\,d\mathrm{area}$. The hemisphere multipliers then imply that $k$ is antipodally even. [Great-circle periods and hemisphere multipliers](#ou-forward-clock-hemisphere-kernel)
+
+Fix $P$ and rotate the initial direction of a unit-speed semicircle $\gamma(t)$ about $P$. At distance $t$ from $P$, the transverse arc length swept per radian of rotation is $\sin t$. The difference of the semicircle integrals is the curvature integral over the spherical lune between them. Differentiating in the rotation angle gives $\int_0^\pi k(\gamma(t))\sin t\,dt=0$. Extend $\gamma$ to the full great circle and move the starting point to $\gamma(a)$. Then $G(a)=\int_0^\pi k(\gamma(a+t))\sin t\,dt=0$. Two integrations by parts and antipodal evenness give
+
+$$
+0=G''(a)+G(a)=k(\gamma(a))+k(\gamma(a+\pi))=2k(\gamma(a)).
+$$
+
+Thus $d\beta=0$. In this case $\beta$ has a global potential on $S^2$, so all same-endpoint readings agree. Applying the criterion to the difference of two angular one-forms shows that all antipodal comparisons at any one available span $D>\pi$ uniquely determine the angular curvature.
+
+For example, take $P=(1,0,0)$ and the preceding $\beta=Z(X\,dY-Y\,dX)$. Its equatorial semicircle integral is zero. On the tilted semicircle $\gamma(t)=(\cos t,\sin t/\sqrt2,\sin t/\sqrt2)$, the pullback is $\gamma^*\beta=\tfrac12\sin t\,dt$, with integral $1$ from $0$ to $\pi$. At $D=2\pi$, take the one-join route on the equator and the two-join route on the tilted great circle. The second reading minus the first is exactly $1$. [Proof of the short-span threshold and antipodal comparison](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349008077)
 
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
