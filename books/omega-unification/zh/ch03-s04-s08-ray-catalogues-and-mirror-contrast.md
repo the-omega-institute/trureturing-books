@@ -893,6 +893,14 @@ $$
 
 例如 $a=0,\ b=4/5$ 时，若 $u=4/5$，则 $24/125\le w\le36/125$ 给出极限范围。为在逼近边界时精确保留这个内点均值，可在均值两侧各取相邻的光滑近似，再以正系数调节到指定均值。即使已取得径向厚度，体积还有一段可以量化的余量。
 
+<a id="mirror-shell-quarter-and-rational-oblique-sector"></a>
+
+**把[正交扇区](#mirror-shell-radial-angular-sector-holonomy)从四分之一圈加到两次四分之一圈，能读出全部输运系数吗？** `MODEL` 两壳之间有未知实数 $D=C(a)-C(b)$。把孔径角为 $\theta$ 的有向指针差读成单位复数 $z_\theta=\exp(i\theta D)$。四分之一圈与半圈给出的两个端口读数在 $D\mapsto D+4k$ 下同时保持不变，$k\in\mathbb Z$。
+
+`ARGUED` 再选有理单位方向 $(\cos\theta,\sin\theta)=(3/5,4/5)$。若 $\theta/\pi$ 有理，则 $e^{i\theta}$ 是单位根，而 $2\cos\theta=e^{i\theta}+e^{-i\theta}$ 应是有理代数整数，即整数，与 $6/5$ 矛盾。若两组参数给出相同的四分之一圈读数，差必为 $4k$；偏角读数也相同则 $4k\theta\in2\pi\mathbb Z$，故 $k=0$。两种精确孔径读数合起来就能唯一确定实数 $D$。
+
+若四分之一圈读数精确，先验又限定任意两个候选相差 $4k$ 且 $|k|\le K$，$K\ge1$，偏角复读数的候选间距至少为 $2\min_{1\le k\le K}|\sin(2k\theta)|>0$。绝对误差严格小于该下界的一半即可判别。随候选范围无界扩大，整数倍 $2k\theta/\pi$ 可任意接近整数，故没有统一的正间距。选择观测方向能解除精确值的模糊；实际分辨能力还取决于仪器误差与参数范围。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
