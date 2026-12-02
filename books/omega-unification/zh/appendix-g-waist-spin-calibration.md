@@ -16,7 +16,7 @@
 相同的纵坐标只允许单位圆上两种水平坐标 $X,-X$。若两个同壳有理相位给出镜像，则两个未取四次方的有理相位的乘积经 $N$ 归一化后，有一个有理坐标的平方为 $1/2$，与 $\sqrt2$ 的无理性矛盾。因而每个可达读数决定唯一水平分量。取趋于 $\pi/4$ 的有理 Cayley 旋转作用于 $a-ib$。所得壳点的归一化四次相位趋于 $-X+iY$，而 $X\ne0$，这就排除了相对连续性。完整证明由 Lean 内核检查。
 :::
 
-在给正号的门上，已知 $\delta_p\ne0$ 时，首次读数给出 $\sin(4\alpha)$。若装置还能重放相对自旋 $e^{i\beta}=(180+19i)/181$，第二次读数给出 $\sin(4\alpha+4\beta)$。由 $\sin(4\beta)=438293520/1073283121\ne0$ 可解出 $\cos(4\alpha)$。对两路恢复的单位向量 $v=(\cos4\alpha,\sin4\alpha)$ 作保真比较，$(1+v_1\cdot v_2)/2=(32039/32761)^2$。这也就是沿同一条横向参考线直接量得的末端线平方保真度。[相位标定的有理反演](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323116393) · [横向参考线的直接计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322331470)
+在给正号的门上，已知 $\delta_p\ne0$ 时，首次读数给出 $\sin(4\alpha)$。若装置还能重放相对自旋 $e^{i\beta}=(180+19i)/181$，第二次读数给出 $\sin(4\alpha+4\beta)$。由 $\sin(4\beta)=438293520/1073283121\ne0$ 可解出 $\cos(4\alpha)$。将两次原始读数的误差合为向量 $e$。从原始读数到平面相位向量的线性反演将欧氏误差至多放大 $16/(|\delta_p|\sqrt{1-|\cos4\beta|})$ 倍。这是精确的算子范数，因为扣除偏置、除以增益后的两行都是单位向量，内积为 $\cos4\beta$。对两路恢复的单位向量 $v=(\cos4\alpha,\sin4\alpha)$ 作保真比较，$(1+v_1\cdot v_2)/2=(32039/32761)^2$。这也就是沿同一条横向参考线直接量得的末端线平方保真度。[相位标定的有理反演](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323116393) · [横向参考线的直接计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322331470)
 
 离开共同法向的复平面后，可以把四条坐标轴当作探针一起运输。对单位四元数 $q$，令 $T(q)=\sum_{e\in\{1,i,j,k\}}(qe)^{\otimes4}$。原始四阶张量抹去了每条轴的符号和四轴的次序。一次额外的已知右乘标定能消除多少歧义？
 
