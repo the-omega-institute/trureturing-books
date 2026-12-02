@@ -733,6 +733,18 @@ Let $D_*$ be the largest $D$ under the cap with $D\equiv2\bmod4$ and $D^2-2$ a s
 
 Since $F_{t+1}-F_t=O(\sqrt{F_t})$, the minimum angle is $\sqrt8/B+O(B^{-3/2})$. At the same fixed reference the [full rotor angle](#mirror-quarter-class-finite-resolution) has scale $B^{-1/2}$. Both readings encode the exact class, while the single-axis projection places different components closer in real angular distance.
 
+<a id="mirror-quarter-hopf-two-station-resolution"></a>
+
+**With both stations free to move, how close can different components come in a single-axis reading?** `ARGUED` In the [single-axis angle formula](#mirror-quarter-hopf-fixed-resolution) use the relative rotor $r=\bar p q=(a+bi+cj+fk)/m$. If $d,e$ are the odd parts of the two heights, then $m\mid M=2de$. All four numerators are odd, so the shorter chord between the two unoriented axes is at least $\sqrt8/M$. With both heights at most $B$, the least axis angle from $C_0$ to either nontrivial class is $(\sqrt8+o(1))/B^2$. Between the two nontrivial classes it is $(2\sqrt8+o(1))/B^2$.
+
+For attainment of the leading terms, choose $b^2+3=4de$. Then $r=(M-1+bi+j+k)/M$ has norm one and angle $2\arcsin(\sqrt2/M)$. Its scalar part has full denominator $M$. The [Hurwitz factor construction](#mirror-quarter-class-two-station-distance) therefore splits it between the prescribed station heights, with conjugation interchanging the nontrivial relative classes. For the pair of nontrivial classes take $d=n^2+n+1,\ e=n^2-n+1,\ b=2n^2+1$. Use the largest $n$ with $2d\le B$. Both heights are $B-O(\sqrt B)$, giving $M\sim B^2/2$.
+
+For an odd-height and an even-height station, take positive odd solutions of $u^2-2v^2=-1$ with $v$ of order $B^{1/6}$. Starting at $(1,1)$, the recurrence $(u,v)\mapsto(3u+4v,2u+3v)$ supplies these at bounded ratios. Since $u,v$ are coprime, $xv-yu=2$ has odd solutions recurring at step $(2u,2v)$. Put
+$$
+d=(x^2+3u^2)/4,\qquad e=(y^2+3v^2)/4,\qquad b=(xy+3uv)/2.
+$$
+Then $4de-b^2=3$ and $d,e$ are odd. Along the progression take the largest positive $x$ keeping both $d,2e$ at most $B$. From $y=(vx-2)/u$ and $u^2=2v^2-1$ the two heights differ by $O(B/v^2+\sqrt B/v+1)$. One step increases each height by $O(v\sqrt B)$, so both are $B-O(B^{2/3})$. This gives $M\sim B^2$. The chord divided by its small angle tends to one, yielding the claimed constants. For example, $p=(6-2j+3k)/7$ and $q=(5+i-j+3k)/6$ give $r=(41+9i+j+k)/42$ with oriented axis dot product $440/441$.
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [Three-station clock calibration and spectral drift](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [Static clock rates and tidal shear along a route](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [Orthogonal apertures, returns and transported directions](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
