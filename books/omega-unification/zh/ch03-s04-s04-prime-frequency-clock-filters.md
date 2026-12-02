@@ -108,6 +108,106 @@ $$
 
 为包络 $M$，以 $d\gamma$ 为相位变量，在一圈上取 $8192$ 个等距网格点。由于 $2Q_0-1$ 的阶数为 $4$ 且模至多为一，伯恩斯坦不等式给出对这一变量的导数界 $|Q_0''|\le8$。在最大值处一阶导数为零，因而网格最大读数与最大值之差至多为 $4(\pi/8192)^2$，由此得到 $0.509520<M<0.509522$。这一 `CERT` 针对指定的步长与阶数。[伯恩斯坦导数界](https://doi.org/10.1017/S1446788700038052)
 
+<a id="ou-prime-pair-signed-tail"></a>
+
+**相邻素数幂的同响应窗。** `MODEL` 在[可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)中，斜坡上的平均取值只取决于位移均值。
+
+取 $\ell=\log8$、$d=\log(9/8)/8$、$b=7d$，窗心为 $c_L=\ell+2d$、$c_R=\ell+6d$。令
+
+$$
+T_b(x)=(1-|x|/b)_+,\qquad
+p_k(x)=\frac{k+1}{2d}(1-|x|/d)_+^k,\qquad
+W_k=T_b*p_k,\quad k=1,2 .
+$$
+
+这里 $y_+=\max(y,0)$。两种 $p_k$ 都是支撑在 $[-d,d]$ 上的偶概率密度。两处正频窗的联合支撑是 $[\ell-6d,\ell+14d]$。由 $8^7>7^4\,9^3$、$10^4\,8^3>9^7$，支撑严格位于 $(\log 7,\log 10)$。 (`CERT` [144 位区间证书和输出](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540))
+
+`ARGUED` 在偏移 $2d$ 与 $6d$ 处，概率平均分别取自三角形在 $[d,3d]$ 与 $[5d,7d]$ 上的仿射段，故 $W_k(2d)=5/7$、$W_k(6d)=1/7$。把两路按窗心排序，完整读数及逆矩阵是
+
+$$
+Y=Aw,\quad w=(w_8,w_9)^{\mathsf T},\quad w_n=\frac{\Lambda(n)}{\sqrt n},
+\qquad
+A=\frac17\begin{pmatrix}5&1\\1&5\end{pmatrix},\qquad
+A^{-1}=\frac1{24}\begin{pmatrix}35&-7\\-7&35\end{pmatrix}.
+$$
+
+这一步适用于已知两个地址上的任意权重。只保留无序的两路读数，所得信息是权重之和与差的绝对值。若每路的误差至多为 $\eta$，一个权重向量与其置换的两个闭误差盒严格分离，恰当且仅当 $2\eta<(4/7)|w_8-w_9|$。
+
+`ARGUED` 现在取经典 RH [@thm-ou-ch03-imported-rh] 下实际 $\zeta$ 的零点。投影 $\rho\mapsto\gamma$ 可由 $\rho=1/2+i\gamma$ 反解，按解析重数保留各次出现。偶检验将共轭两侧折合，纵坐标 $0$ 由 $\zeta(1/2)\ne0$ 排除。以角频率约定 $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$，取
+
+$$
+\begin{aligned}
+V_{k,c}(s)&=W_k(s-c)+W_k(s+c),\\
+h_{k,c}(t)&=\frac b\pi\cos(ct)\operatorname{sinc}^2(bt/2)\phi_k(t),\\
+\phi_1(t)&=\frac{2(1-\cos z)}{z^2},\qquad
+\phi_2(t)=\frac{6(1-\operatorname{sinc}z)}{z^2},\qquad z=dt .
+\end{aligned}
+$$
+
+其中 $\operatorname{sinc}z=\sin z/z$，原点处取一。由卷积公式，$\phi_k$ 是 $p_k$ 的特征函数。对 $(k+1)\int_0^1(1-u)^k\cos(zu)\,du$ 分部积分即得上式，原点处两式皆连续取一。两种 $h_{k,c}$ 都是整函数，在每个固定水平条带内为 $O((1+|\Re t|)^{-4})$。
+
+`ARGUED` Guinand–Weil 公式给出 $Y_{k,c}=\sum_{n\ge2}w_n W_k(\log n-c)=C_{k,c}-\pi\sum_\gamma h_{k,c}(\gamma)$。背景 $C_{k,c}$ 包含两个极点及伽马项。
+
+因 $\int h_{k,c}(t)\,dt=V_{k,c}(0)=0$，常数项为零。在 $\psi=\Gamma'/\Gamma$ 的级数中用 Laplace 积分表示 $(j+1/4+it/2)^{-1}$，把积分变量换为 $2s$，以偶性取实部。极点用 Fourier 反演代入 $t=\pm i/2$，于是
+
+$$
+C_{k,c}=\int_0^\infty V_{k,c}(s)
+\left[e^{s/2}+e^{-s/2}-\frac{e^{-s/2}}{1-e^{-2s}}\right]\,ds .
+$$
+
+伽马级数的有限和在实轴上由 $O(\log(2+|t|))$ 控制，与 $h_{k,c}$ 的乘积可积。变换支撑远离零点，频率侧的指数级数一致收敛。[Guinand–Weil 公式，引理 5](https://arxiv.org/pdf/1309.1526v1#page=6) · [Digamma 级数，式 5.7.6](https://dlmf.nist.gov/5.7.E6)
+
+**哪些频率留下三次项？** `ARGUED` 保留 $|\gamma|\le H$，用同一背景得截断读数 $Y_{k,c,H}$。记 $E_{k,c}=Y_{k,c,H}-Y_{k,c}$，等于 $\pi\sum_{|\gamma|>H}h_{k,c}(\gamma)$。单位高度零点计数为 $O(\log(2+|t|))$，给两核的绝对值尾和界 $O(H^{-3}\log(2H))$。有符号的和还可利用各项的相位。
+
+固定 $\lambda>0$，记 $D_\lambda=\Lambda(e^\lambda)e^{-\lambda/2}$，非素数幂处取零。将固定频率的兰道公式除以 $e^{\lambda/2}$，得 $S_\lambda(t)=\sum_{0<\gamma\le t}e^{i\lambda\gamma}=-D_\lambda t/(2\pi)+R_\lambda(t)$，其中 $R_\lambda(t)=O_\lambda(\log(2t))$。对右闭前缀分部求和，对于 $m>1$ 有
+
+$$
+\sum_{\gamma>H}\frac{e^{i\lambda\gamma}}{\gamma^m}
+=-\frac{D_\lambda}{2\pi(m-1)H^{m-1}}
+ -\frac{R_\lambda(H)}{H^m}
+ +m\int_H^\infty \frac{R_\lambda(t)}{t^{m+1}}\,dt .
+$$
+
+末两项之和为 $O_\lambda(H^{-m}\log(2H))$，即使 $H$ 恰等于一个纵坐标，端点也由 $R_\lambda(H)$ 正确计入。线性密度项为实数，只有余弦尾含该项。[固定频率兰道和，Gonek 式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1) · [本书硬端点问题的原讨论 #1927](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7290785838)
+
+将正负谱合并，得 $E_{k,c}=(4/b)\sum_{\gamma>H}(1-\cos b\gamma)\cos(c\gamma)\phi_k(\gamma)/\gamma^2$。对 $p_1$，尾和是
+
+$$
+E_{1,c}=\frac8{bd^2}\sum_{\gamma>H}
+\frac{(1-\cos b\gamma)(1-\cos d\gamma)\cos(c\gamma)}{\gamma^4}.
+$$
+
+展开分子，频率为 $c$、$c\pm b$、$c\pm d$、$c\pm b\pm d$，都落在 $\ell+jd$ 的网格上，其中 $-6\le j\le14$。与素数幂匹配只需检查 $j=0,8$。左窗仅有 $c_L+b-d=\log 9$，右窗仅有 $c_R-b+d=\log 8$，两项余弦系数均为 $1/4$。
+
+对 $p_2$，$\phi_2$ 中的常数分子只留下 $c,c\pm b$，左窗的 $j=-5,2,9$ 和右窗的 $j=-1,6,13$ 全避开这两个地址。平方密度在中心仍有折点，因而 $\phi_2$ 的二次衰减首项仍在。
+
+含 $\operatorname{sinc}(d\gamma)$ 的项多一因子 $1/\gamma$，且是同一组固定频率上的正弦组合，由上式的虚部得到 $O(H^{-5}\log(2H))$。因此，以左右顺序记偏差向量，
+
+$$
+E_1(H)=-\frac{(w_9,w_8)^{\mathsf T}}{3\pi bd^2 H^3}
+       +O(H^{-4}\log(2H)),\qquad
+E_2(H)=O(H^{-4}\log(2H)).
+$$
+
+固定两窗及其背景时，第一种窗的恢复偏差有非零三次首项。第二种的恢复偏差与第一种之比为 $O(\log(2H)/H)$，这里比较两者的最大范数。
+
+若报告再加误差 $e$，满足 $\|e\|_\infty\le\eta$，则用 $A^{-1}$ 恢复的最坏误差恰为 $\|A^{-1}E_k(H)\|_\infty+7\eta/4$。在截断偏差绝对值最大的恢复坐标上，取两路误差与逆矩阵相应行同号或整体反号即可达到。
+
+`CERT` 取 $w=(\log 2/\sqrt 8,\log 3/3)^{\mathsf T}$，外加误差置零。用 python-flint 0.9.0 的 $144$ 位 Arb 球算术，取实际正纵坐标的右闭前缀，按重数计。 [144 位区间证书和输出](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
+
+背景积分在 $s=c+du$ 的折点 $u=-8,-7,-6,-1,0,1,6,7,8$ 间分段，再减去有限零点和与精确素数侧读数。下表为 $\|A^{-1}E_k(H)\|_\infty$ 的舍入值。
+
+| 截高 $H$ | 正纵坐标数 | 线性密度 $p_1$ | 平方密度 $p_2$ |
+| ---: | ---: | ---: | ---: |
+| 128 | 42 | $3.80163748\times10^{-3}$ | $4.86480999\times10^{-3}$ |
+| 256 | 111 | $2.08240941\times10^{-4}$ | $4.54990211\times10^{-4}$ |
+| 512 | 278 | $8.66065399\times10^{-6}$ | $3.85650966\times10^{-5}$ |
+| 1024 | 668 | $2.99785059\times10^{-6}$ | $2.92774175\times10^{-6}$ |
+
+两种密度在 $H=512$ 与 $1024$ 处的偏差大小次序相反。
+
+`MODEL` 对圆弧路径，也可分别读取径向端点和霍普夫纤维。固定两条锐角腿及各向同性制备时，正交折路与指定直弧有同一径向端点分布。若用同一对数钟 $t(a)=-K\log\cos a$，$K>0$，折路两段钟时的和也等于直弧钟时。将这个几何读出接到算术双窗，仍需把时钟与纤维输运标定到两处对数频率及各路误差单位。[附录 G.1 的端点与纤维观察](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations) [对数钟的标定](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+
 紧傅里叶支撑也能用来标定时钟的输入。若要定位一枚零点，可以设计一个只在目标开区间内可能为正的检验窗。谱上求和若为正，框里就必有零点。再用一个覆盖低高度的非负窗检查是否漏数，便能把两个位置框变成带重数的标定。
 
 ::: {.example #ex-ou-first-two-ordinates-prime-certificate title="用九个素数幂标定首两枚正纵标"}
