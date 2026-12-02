@@ -456,6 +456,19 @@ $$
 
 Call the displayed matrix $C$. A nonnegative entrywise envelope bounds the operator norm. Hence $\delta\le(2/3)\|C\|_{\rm op}\varepsilon+(1+\sqrt2)\delta^2$. Since $(2/3)\|C\|_{\rm op}<0.906$, applying this twice with the preliminary bound yields $\delta\le0.909\varepsilon$. Globally $\delta\le1000\varepsilon$ follows from $\delta\le1$ above the small-error threshold. The forward bound is $\varepsilon\le3\delta$. The tangent whose cross derivative is $C$ makes the four mixed and collision derivatives have absolute magnitude one, while within-plane derivatives vanish. It attains the sharp limiting inverse factor $(2/3)\|C\|_{\rm op}$.
 
+### Six global equality comparisons and their inverse exponent {#sec-ch38-12-memory-native-six-exact-cosine}
+
+Keep the seven-pair design and remove the mixed comparison of $e_2+e_3$ and $e_2-e_3$. Exact equality on the three first-plane pairs still makes the first diagonal block scalar. Its paired block is also scalar. The two remaining mixed midpoints are positive, and equality of their absolute readings forces the first row of $B$ to vanish. The identity $BB^*=(1-a)(a+1/2)I$ implies $B=0$. The final pair rules out the swapped spectral assignment, so the exact zero set remains $N=M$.
+
+For $\varepsilon\le10^{-3}$ the previous bound on diagonal deviations and the first-row estimates still give
+
+$$
+\delta\le\frac23\bigl(25\varepsilon+\sqrt{24\varepsilon+2\varepsilon^2}\bigr)
+\le4\sqrt\varepsilon.
+$$
+
+To attain the exponent, rotate the line of $e_2$ into that of $e_3$ by $\theta$. With $s=\sin\theta$, the three within-plane residuals are $(3/2)s^2,(9/8)s^2,(9/8)s^2$ for small $|s|$. Both mixed comparisons remain equal. The collision pair has signed values $1/2-s^2,-1/2$, with absolute discrepancy $s^2$. Thus $\varepsilon=(3/2)s^2$ while $\delta=|s|$. These six comparisons have a sharp square-root inverse.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
