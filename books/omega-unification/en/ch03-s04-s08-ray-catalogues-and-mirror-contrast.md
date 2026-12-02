@@ -920,6 +920,18 @@ $$
 
 At $w=12/13,\ T=10L/3$ the proper-time intervals touch. The optimum auxiliary setting is $\lambda_*=23/36$, giving the exact gap $(27-3\sqrt{77})/40$. Admissible routes attain both nearest readings. Absolute error strictly below half the gap allows reliable classification, while errors equal to half the gap permit identical observations for the two classes.
 
+<a id="mirror-arc-klein-prime-endpoint-history-multiplicity"></a>
+
+**When every instruction history is equally likely, how many histories reach a given projective endpoint?** `MODEL` In the [prime-rotor and throat experiment on the meridian](#mirror-arc-klein-word-growth-and-octree), fix $S$ rotations $A$ and $M\ge1$ throat operations $J$. Start at $1$ and choose uniformly among all distinct orderings. This specifies a sampling protocol. Using $JA=A^{-1}J$, write the endpoint as $A^eJ^{M\bmod2}(1)$. Distinct exponents give distinct projective rays. The coordinate-square window resolves $|e|$.
+
+`ARGUED` Write each ordering as an operator product acting from right to left. The $M$ throats leave $M+1$ slots for rotations. Moving all the throats to the right gives the rotation exponents alternating signs, starting with a positive sign at the left. There are $p=1+\lfloor M/2\rfloor$ positive slots and $q=\lceil M/2\rceil$ negative slots. If $k$ rotations occupy negative slots, the resulting exponent is $e=S-2k$. Counting weak compositions in each group gives the number of histories at that endpoint,
+$$
+N_{S-2k}=\binom{S-k+p-1}{p-1}\binom{k+q-1}{q-1},\qquad 0\le k\le S.
+$$
+The total is $\binom{S+M}{M}$. Under uniform ordering, symmetry among the slots gives a mean of $S/(M+1)$ rotations per slot, so the signed exponent has mean $(p-q)S/(M+1)$.
+
+Each endpoint ray at the first level $(7,1)$ has one history. At the second level $(55,8)$, the mean signed exponent rises to $55/9$. The extreme pair alone gives $N_{55}/N_{-55}=\binom{59}{4}/\binom{58}{3}=59/4$. For $e>0$ the square window gives probability $(N_e+N_{-e})/\binom{S+M}{M}$ for $|e|$, counting $e=0$ just once if present. To estimate the two frequencies separately, keep each sampled schedule on record. Repeat it on independent preparations to estimate the coordinate-square and diagonal projection probabilities, identify the endpoint from this calibrated pair, and then count schedules. Pooling one diagonal port across schedules gives only a weighted mean of the endpoint projection probabilities. These are counts of abstract gate orderings. A physical interference prediction also requires complex amplitudes for the histories and their relative phases.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
