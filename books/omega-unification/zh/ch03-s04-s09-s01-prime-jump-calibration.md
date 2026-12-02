@@ -164,6 +164,23 @@ $$
 $$
 记上界为 $E$。若 $|\widehat R|>E$，即可排除原目录。对于仅额外含 $1/6$ 钟的模型，$h>3E/\sqrt2$ 足以保证即使取最不利误差也可检出。取 $\delta=10^{-5}$、$\epsilon=3\cdot10^{-10}$，右端小于 $0.007583$。额外 $10\%$ 的 $1/6$ 钟给出 $R=\sqrt2/15>0.09428$，两种模型的误差区间互不相交。若唯一误差来自独立抽取的余弦记录，每个设置取 $m$ 次，单次读数位于 $[-Y(0),Y(0)]$。由 Hoeffding 界与十二项并集界，$m\ge 2Y(0)^2\epsilon^{-2}\log(24/\alpha)$ 足以让十二个均值同时达到该精度的概率至少为 $1-\alpha$。取 $\alpha=0.05$ 并代入 $Y(0)<0.04614$，每个设置 $3\cdot10^{17}$ 次是一个保守的充分预算。[全谱归一常数界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
 
+<a id="jump-observer-clock-spectral-sampling"></a>
+
+**同一观察者重复读数能否降低四跳检验的采样预算？** `MODEL` 仍估计[四种钟率的残差](#jump-observer-clock-mixture)。每条成组记录固定同一未知钟率 $\nu\in[0,1]$ 和同一有编号的零点，在十二个控制延迟 $u$ 上读出条件余弦 $\cos(\nu\gamma u)$。不同记录独立，钟率与纵标独立。改变零点制备的宽度，取 $\kappa=2/\delta$、$T(a)=\sum_\gamma(a^2+\gamma^2)^{-1}$，按 $Q_\kappa(\gamma)=1/[T(\kappa)(\kappa^2+\gamma^2)]$ 抽取纵标，两种符号均按重数计。复读器必须能给出同一记录内的余弦值。若独立输出二值点击，下面的逐条消去估计还需另计点击误差。
+
+`ARGUED` 对 $n=(6,2,3,1)$ 取 $b_n=(8,-4,-4\sqrt2,3\sqrt2)/\log2$，记 $A=\sum|b_n|$。令 $C(u)=\cos(\nu\gamma u)$、$\Delta_\delta^2 C(t)=C(t-\delta)-2C(t)+C(t+\delta)$。每条记录返回
+$$
+Z=\frac{T(\kappa)(\kappa^2+\gamma^2)}{1+\gamma^2}\sum_n b_n\frac{\Delta_\delta^2 C(t_n)}{\delta}.
+$$
+取期望时 $Q_\kappa$ 恰好消去新增因子，故 $\mathbb EZ$ 等于单位谱宽的三点差残差 $R_\delta$。由 $|\Delta_\delta^2 C|\le4\min(1,\gamma^2/\kappa^2)\le8\gamma^2/(\kappa^2+\gamma^2)$，得 $|Z|\le8AT(\kappa)/\delta$，计算时无须给钟率贴标签。取 $s=a+1/2>1$，记 $U(a)=1/s+1/(s-1)+\tfrac12\log(s/(2\pi))$。配对 Hadamard 乘积给 $aT(a)=(\xi'/\xi)(s)\le U(a)$，上界依次用到 $\zeta'(s)/\zeta(s)\le0$ 和 $\psi(s/2)\le\log(s/2)$。于是 $|Z|\le4AU(\kappa)$，随 $1/\delta$ 仅按对数增长。[素数侧的归一常数估计](#readout-ou-local-prime-jump-density)
+
+`CERT` 取 $\delta=10^{-5}$、$\kappa=200000$，则 $|Z|<655.154$。对 $2\cdot10^9$ 条独立成组记录，Hoeffding 界给出 $|\overline Z-R_\delta|\le0.04$ 的概率超过 $0.95$。若改用截至 $|\gamma|\le H$ 的完整目录，按条件律抽样，同时把 $Z$ 中的 $T(\kappa)$ 换成同范围的和 $T_H(\kappa)$。此时均值为未归一化的截断残差，所遗漏的绝对值至多
+$$
+\frac{4A}{\delta}\sum_{|\gamma|>H}\frac{1}{1+\gamma^2}
+\le\frac{8A\,T(H)}{\delta}\le\frac{8A\,U(H)}{H\delta}.
+$$
+第一步用到 $|\Delta_\delta^2 C|\le4$，第二步用到 $\gamma^2>H^2$。$H=10^{11}$ 时尾界小于 $0.002969$，四窗的曲率偏差至多 $12A\delta<0.003792$。两界加上 $0.04$ 仍小于 $\sqrt2/30$，恰为原目录与掺入一成 $1/6$ 钟时残差之差的一半。以该中点为阈值，即得两类的 $95\%$ 检验。尚余约 $0.0003804$ 的残差误差空间。若各余弦的绝对误差至多 $e$ 且权重准确，只需为它们另计 $4Ae\,\max_{|\gamma|\le H}[T_H(\kappa)(\kappa^2+\gamma^2)/(1+\gamma^2)]/\delta$。这个预算以同一记录可复读、余弦校准和上述完整目录或全谱抽样器为条件。冻结声明给出零点实部，目录与读数属于独立输入。
+
 ## C.9.7.4 非线性时钟的曲率能否由两个素数幂读出？ {#jump-nonlinear-clock-curvature}
 
 `MODEL` 现在允许延迟为单调光滑函数 $s(u)>0$，在观测窗内 $s'(u)>0$。幅度 $a>0$ 恒定，背景仍有连续的一阶导数。对已经独立确定标号为 $n_i=p_i^{k_i}$ 的两个跳跃，令 $D_i=H_i\sqrt{n_i}/\log p_i$。对 $aF_\eta(s(u))$ 求导可得 $D_i=(a\eta/Z)s'(u_i)$。因此
