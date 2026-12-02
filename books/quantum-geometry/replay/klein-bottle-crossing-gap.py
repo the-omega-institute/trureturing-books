@@ -395,6 +395,61 @@ def check_original_cutoff(neck, wall, gap):
     print("Original minimum root box and gap cutoff > 1.698 outside L verified")
 
 
+def check_phase_profile():
+    """Enclose S'(k) for S = 2 atan(m(k)) + 2 atan(p(k))."""
+    lower, upper = SCALE, -SCALE
+    for k in split(SIGNED_CHART, 256):
+        mid = k.midpoint()
+        m = (Interval.rational(-29575, 100000) + Interval.rational(87, 10000) * mid).midpoint()
+        p = (Interval.rational(2490, 10000) - Interval.rational(133, 10000) * mid).midpoint()
+        # Center selection only. The subsequent uniform contraction proves existence.
+        for _ in range(8):
+            residual = match(m, p, mid)
+            m = (m - dot(PRECONDITIONER[0], residual)).midpoint()
+            p = (p - dot(PRECONDITIONER[1], residual)).midpoint()
+        neck, wall, matrix = enclose_root(m, p, k, SCALE // 2048)
+        (a, b), (c, d) = matrix
+        horizontal_k = match(Differential(neck), Differential(wall), Differential(k, 1))
+        e, f = (-entry.slope for entry in horizontal_k)
+        area = determinant(*matrix)
+        neck_k = (e * d - b * f) / area
+        wall_k = (a * f - e * c) / area
+        slope = 2 * neck_k / (1 + neck.square()) + 2 * wall_k / (1 + wall.square())
+        require(-13429 * SCALE < 1000000 * slope.lower
+                and 1000000 * slope.upper < -5305 * SCALE,
+                f"Strictly decreasing angle sum at {k.decimal()}")
+        lower = min(lower, slope.lower)
+        upper = max(upper, slope.upper)
+    print("S'(k) over 256 refined solution boxes:", Interval(lower, upper).decimal())
+
+
+def atan_nonnegative(x):
+    """Alternating series on 0 <= x < 1, including the positive remainder."""
+    require(0 <= x.lower <= x.upper < SCALE, "arctan series requires 0 <= x < 1")
+    square = x.square()
+    power = x
+    result = Interval.rational(0)
+    for j in range(16):
+        result += (-1)**j * power / (2 * j + 1)
+        power *= square
+    return result + Interval(0, (power / 33).upper)
+
+
+def check_phase_endpoint(neck, wall, k):
+    """Outward phase bounds from endpoint root boxes and Machin's identity."""
+    pi = 16 * atan_nonnegative(Interval.rational(1, 5)) - 4 * atan_nonnegative(Interval.rational(1, 239))
+    h = -(neck + wall) / (1 - neck * wall)
+    require(0 < h.lower <= h.upper < SCALE, "Signed sum is strictly negative")
+    minus_sum = 2 * atan_nonnegative(h)
+    phase = pi / 2 + minus_sum
+    require(pi.lower > 0 and phase.upper < pi.lower, "Critical phase below pi")
+    slope = 2 * h / (1 - h.square())
+    print(f"S at k = {k}:", (-minus_sum).decimal())
+    print(f"Critical phase at k = {k} (radians):", phase.decimal())
+    print(f"Critical phase at k = {k} (degrees):", (180 * phase / pi).decimal())
+    print(f"Ratio -tan(S) at k = {k}:", slope.decimal())
+
+
 def check_extrema():
     """Enclose the endpoint roots and the corresponding extrema of W."""
     for label, cosine, m_guess, p_guess, lower, upper in (
@@ -414,6 +469,7 @@ def check_extrema():
         require(lower * SCALE < 10**11 * gap.lower and 10**11 * gap.upper < upper * SCALE,
                 f"Strict {label} gap bound")
         print(f"W {label} at k = {cosine}: {gap.decimal()}")
+        check_phase_endpoint(neck, wall, cosine)
         if cosine == 1:
             check_original_cutoff(neck, wall, gap)
 
@@ -422,8 +478,9 @@ def main():
     check_global_cover()
     check_solution_rectangle()
     check_gap_profile()
+    check_phase_profile()
     check_extrema()
-    print("PASS: full coincidence cover, transverse matching, and monotone gap profile")
+    print("PASS: full coincidence cover, transverse matching, monotone gap profile, and complete degree-two phase interval")
 
 
 if __name__ == "__main__":
