@@ -159,6 +159,26 @@ Now collect another unordered pair at $q+1$, keeping the clock labels and using 
 
 In the actual two measurements the middle phase advances with the clock. Write $e^{i\tau}=(3060+869i)/3181$. The phase pair $(x,y)=(q\alpha,q\tau)$ at $q$ becomes $(x+j\alpha,y+j\tau)$ at $q+j$. `CERT` The supremum $G_j$ of uniformly tolerable errors per reading is the minimum over the phase torus of the larger of the two half-separations. The integer lap counts give a dense set of phase pairs. Every error below $G_j$ distinguishes the histories at every integer clock, and every error above $G_j$ produces ambiguity at some clocks. A 150-bit interval cover by closed boxes gives strict lower bounds, and explicit pairs of phases supply strict upper bounds. The results are $0.001040<G_1<0.001043$ and $0.008900<G_2<0.008905$. [Full phase cover and upper-bound witnesses](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332499487)
 
+## Repeated readings with erased mounting labels {#ou-waist-erased-angle-risk}
+
+`ARGUED` In the [zero window for the equal-time waist routes](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint), fix the randomized angle selection and the angle-dependent bit flip, and retain only the output bit. Let $p$ be the first route's minimum probability of output one over the allowed heights, and $q$ the second route's maximum, with $0<q<p<1$. The height may depend on earlier bits. Choose it before drawing the current mounting independently. Draw a fresh gate address and click conditional on the height. The first route then has conditional probability at least $p$ for every past history, and the second at most $q$. The allowed preparations include independent repetitions at the heights that attain these extrema.
+
+With equal prior probabilities, the least worst-case error after $n$ exposures is
+
+$$
+\mathcal R_n=\frac12\sum_{k=0}^n
+  \min\!\left\{\binom nk p^k(1-p)^{n-k},
+               \binom nk q^k(1-q)^{n-k}\right\}.
+$$
+
+The independently repeated extreme preparations give the lower bound. Their likelihood ratio increases strictly with the count of ones, so the optimal decision uses a count threshold. Generate each conditional bit with a fresh uniform draw, and use that same draw to generate an independent baseline bit with probability $p$ or $q$. At every exposure the first route's bit is at least its baseline bit, while the second route's bit is at most its own. The same count threshold therefore achieves the upper bound. If the two routes admit a common single-bit preparation, independent repetitions of that preparation give worst-case error $1/2$ for every $n$.
+
+`CERT` In the window containing positive zero ordinates 593 through 706, the existing certificate gives $p>0.45535933942314$ and $q<0.45464121639550$. At $n=5210000$, select the first route when the count reaches $2370552$. Replacing the extreme probabilities by the stated rational bounds gives an average of the two error tails below $0.0499$. For a reproducible enclosure, normalize the weight at the binomial mode $\lfloor(n+1)p\rfloor$ or $\lfloor(n+1)q\rfloor$ to one. Compute $12000$ weights on each side by the ratio of successive weights, rounding outwards to multiples of $10^{-32}$. The last weight and the next ratio bound the omitted terms on each side by a geometric series. Divide the upper error weight by the lower total weight. [Mounting weights and certified probabilities in the zero window](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344589641)
+
+`ARGUED` For a fixed pair of independently repeated preparations, the mounting label also has an exact effect on the optimal error exponent. Let $\lambda_j$ be the probability of mounting $j$, and $p_j,q_j$ the output-one probabilities after the designated flip, both in $(0,1)$ at every mounting with positive weight. Write $\bar p=\sum_j\lambda_jp_j$ and $\bar q=\sum_j\lambda_jq_j$. For $0<s<1$, applying Hölder's inequality to each output bit shows that erasing the mounting label weakly increases the Chernoff coefficient from
+$\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
+to $\bar p^s\bar q^{1-s}+(1-\bar p)^s(1-\bar q)^{1-s}$. If $\bar p\ne\bar q$, the erased coefficient attains its minimum at an interior $s$. The two records then have the same optimal error exponent exactly when $p_j/q_j$ and $(1-p_j)/(1-q_j)$ are both constant across the positive-weight mountings. Variation in either ratio gives a strictly larger exponent with the label retained.
+
 ## Paired exposures at the same zero phase {#ou-waist-correlated-exposures}
 
 A common-axis rotation also admits a directional reading. Put $f(t)=\cos t+\cos 2t$. Both exposures share the zero phase $t_i=\gamma_i\log x+\alpha$, with an unknown mounting offset $\alpha$. The known waist reference has $e^{i\eta}=(32039+6840i)/32761$. Wind the reference through $k$ turns and record $f(t_i+k\eta)f(t_i+\theta)$. If the weights sum to one and cancel the first four complex phase moments, the product-to-sum identity gives the labeled correlation mean $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$ for every mounting offset. [Paired exposures and finite phase calibration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
