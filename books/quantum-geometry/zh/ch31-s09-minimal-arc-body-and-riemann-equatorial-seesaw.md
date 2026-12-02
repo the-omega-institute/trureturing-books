@@ -55,7 +55,7 @@ $$
 =-\frac{2\delta}{(1/2+\delta)^2+t^2}.
 $$
 
-对固定的非零 $\delta$，偏差幅度随 $|t|$ 增大按 $|t|^{-2}$ 衰减。以经典 RH 为输入只约束零点的这个轴向读出，将 $\delta$ 固定为零。三锚对应比较两个轴向区间及其反射。要同时记下谱高，可在旋转体的每个横截面外圆上选取一个坐标图。对 $0<u<1$、$t\in\mathbb R$，设
+对固定的非零 $\delta$，偏差幅度随 $|t|$ 增大按 $|t|^{-2}$ 衰减。[@conj-riemann-hypothesis] 只约束零点的这个轴向读出，将 $\delta$ 固定为零。三锚对应比较两个轴向区间及其反射。要同时记下谱高，可在旋转体的每个横截面外圆上选取一个坐标图。对 $0<u<1$、$t\in\mathbb R$，设
 
 $$
 q(t)=1-\frac{1}{1/2+it},
@@ -71,7 +71,7 @@ m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
 $$
 权的绝对值随谱高按 $|t|^{-4}$ 衰减。对固定滞后，零点计数使这项和绝对收敛。利用 $\rho\mapsto1-\rho$ 及复共轭，得到 $m_{-n}=m_n\in\mathbb R$。对 $n\ge2$，逐零点展开五项差分，得 $m_n=-(\lambda_{n+2}-4\lambda_{n+1}+6\lambda_n-4\lambda_{n-1}+\lambda_{n-2})$，其中 $\lambda_j$ 采用导数定义，并由零点实部和 $\sum_\rho(1-\operatorname{Re}z_\rho^j)$ 给出，$\lambda_0=0$。有限零点和按共同的对称截止 $|\operatorname{Im}\rho|\le T$ 取极限，两侧都保留重数和端点。 [李系数零点和](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/CanonicalLiZeroSum.lean#L472)
 
-以经典 RH 为输入，四阶权为 $(t^2+1/4)^{-2}$，于是各 $m_n$ 是正单位圆测度的矩，$|m_n|\le m_0$，所有滞后的绝对截断尾界统一为 $O(\log T/T^3)$。具体地，$T\ge5$ 时用 $|\rho^2(1-\rho)^2|^{-1}\le |t|^{-4}$，在参数 $A=128$、$L=\log(T+4)$ 下应用两侧逆四次幂尾界。不预设 RH 时，正负滞后都可给同一尾界乘上 $(1+1/T)^{|n|}$，因为 $z_\rho$ 和 $z_\rho^{-1}$ 的模均不超过 $1+1/T$。 [逆四次幂尾界](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Weil/BurnolGram/ExplicitWeilFourthMomentTail.lean#L199)反向可从有界性检验径向信息。若有离线零点，反射给出最大凯莱模 $R>1$。由于 $z_\rho\to1$，外层只有有限个互异相位，并与其余模之间有严格间隔。把 $m_n$ 除以 $R^n$。同一外层相位对应唯一零点，先以解析重数乘上该点的权。所得有限相位和的平方模作算术平均，趋于合并后权模方的正和，其余项趋零。因此 $\limsup |m_n|^{1/n}=R$，并有任意大的滞后使两点托普利茨主子式 $m_0^2-|m_n|^2$ 为负。由此，所有两点主子式非负与 RH 等价。改用 $q(t)$ 会把同一检验的径向输入固定在单位圆上。
+应用 [@conj-riemann-hypothesis]，四阶权为 $(t^2+1/4)^{-2}$，于是各 $m_n$ 是正单位圆测度的矩，$|m_n|\le m_0$，所有滞后的绝对截断尾界统一为 $O(\log T/T^3)$。具体地，$T\ge5$ 时用 $|\rho^2(1-\rho)^2|^{-1}\le |t|^{-4}$，在参数 $A=128$、$L=\log(T+4)$ 下应用两侧逆四次幂尾界。不预设 RH 时，正负滞后都可给同一尾界乘上 $(1+1/T)^{|n|}$，因为 $z_\rho$ 和 $z_\rho^{-1}$ 的模均不超过 $1+1/T$。 [逆四次幂尾界](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Weil/BurnolGram/ExplicitWeilFourthMomentTail.lean#L199)反向可从有界性检验径向信息。若有离线零点，反射给出最大凯莱模 $R>1$。由于 $z_\rho\to1$，外层只有有限个互异相位，并与其余模之间有严格间隔。把 $m_n$ 除以 $R^n$。同一外层相位对应唯一零点，先以解析重数乘上该点的权。所得有限相位和的平方模作算术平均，趋于合并后权模方的正和，其余项趋零。因此 $\limsup |m_n|^{1/n}=R$，并有任意大的滞后使两点托普利茨主子式 $m_0^2-|m_n|^2$ 为负。由此，所有两点主子式非负与 RH 等价。改用 $q(t)$ 会把同一检验的径向输入固定在单位圆上。
 
 **有限滞后的噪声检验（手工推导）。** 实测矩 $a_0,\ldots,a_L$ 给出矩阵 $T(a)_{ij}=a_{|i-j|}$。设每条滞后允许校正至多 $\eta$，同一滞后的条目共用一个校正。令 $c_k(v)=\sum_{i=0}^{L-k}v_iv_{i+k}$，其中 $v\in\mathbb R^{L+1}$。存在半正定校正恰好要求对每个 $v$ 都有
 $$
@@ -79,7 +79,29 @@ v^{\mathsf T}T(a)v+\eta\left[c_0(v)+2\sum_{k=1}^L |c_k(v)|\right]\ge0 .
 $$
 误差盒和半正定锥的分离给出对半正定检验矩阵的判据。实 Fejér–Riesz 分解把该矩阵的对角线和化为一个实向量的自相关，得到同一个预算。两点子式可能全部通过，完整记录仍可排除校正。例如 $(1,3/4,-3/4)$ 需要至少 $\eta=1/6$。用 $v=(1,-1,1)$ 得下界，用 $(1/6,-1/6,1/6)$ 校正可达到。 [有限矩的精确噪声界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270521528)
 
-对固定正预算 $\eta$，可在质量有统一上限的正背景上加入一个合成共轭反射四元组。若离线点为 $1/2-\delta+it$，其中 $0<\delta<1/2$ 固定，固定整数 $r\ge1$，令每个谱点的权为 $[\rho(1-\rho)]^{-r}$。首次不可修复所需的最大滞后为 $(2r/\delta)t^2\log t+O(t^2)$。下界来自噪声可逐滞后抵消整个四元组。上界在相隔约 $\pi t/2$ 的两条滞后中挑出一个外侧相位贡献，超出背景质量和噪声的总预算。四阶差分的情形取 $r=2$。经典 RH 条件下，真实正谱的截断尾界可以计入观测预算。 [高谱尺度与合成谱复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
+对固定正预算 $\eta$，可在质量有统一上限的正背景上加入一个合成共轭反射四元组。若离线点为 $1/2-\delta+it$，其中 $0<\delta<1/2$ 固定，固定整数 $r\ge1$，令每个谱点的权为 $[\rho(1-\rho)]^{-r}$。首次不可修复所需的最大滞后为 $(2r/\delta)t^2\log t+O(t^2)$。下界来自噪声可逐滞后抵消整个四元组。上界在相隔约 $\pi t/2$ 的两条滞后中挑出一个外侧相位贡献，超出背景质量和噪声的总预算。四阶差分的情形取 $r=2$。由临界线定理得到的真实正谱截断尾界可以计入观测预算。 [高谱尺度与合成谱复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
+
+**原始李系数上的误差（手工推导）。** 若仪器先读 $\lambda_j$ 再作中心差分，令 $D_r$ 为从原始系数到矩的线性映射。固定 $\lambda_0=0$，负指标按 $\lambda_{-j}=\lambda_j$ 折回。对 $\|e\|_\infty\le\eta$ 的原始误差，证人 $v$ 的修正预算为 $\eta\|D_r^{\mathsf T}d(v)\|_1$，其中 $d(v)=(c_0(v),2c_1(v),\ldots,2c_L(v))$。用这项替换上式的误差项，仍得到精确的半正定修复判据。重叠差分进入同一个原始坐标的贡献先相加，再取绝对值。例如四阶差分、$L=1$ 时，$v=(1,1)$ 对应的原始系数权为 $(2,4,-2)$。矩记录 $(5/8,-7/8)$ 所需的原始系数修正半径恰为 $1/16$，由原始修正 $(1,1,-1)/16$ 达到。
+
+对同一份原始读数和共同对称截断，相邻两阶满足
+$$
+T_L(m^{(r+1)})=G^{\mathsf T}T_{L+1}(m^{(r)})G,
+$$
+其中 $G$ 的列为 $e_j-e_{j+1}$。因此在原始系数的最大指标相同、两阶共用可选的原始修正和截断时，高阶判据拒绝半正定修复，低阶判据也会拒绝。提高差分阶数可减小谱尾，同时把低阶矩阵的检验限制到 $G$ 的像。 [共同误差、截断条件和取等复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276428505)
+
+若合成离轴谱有两个同偏移的四元组，高度分别为 $t,t+b$，其增长项可近乎反相。固定 $\delta$、逐滞后正误差预算和背景质量上界，让 $0\le b\le B$，其中 $B>0$ 固定。四阶权下最坏情形的首次不可修复滞后为
+$$
+\frac{t^2}{\delta}\left(4\log t+\log\log t\right)+O(t^2).
+$$
+取 $b\sim\pi\delta/(4\log t)$，可让两个增长项在目标滞后反相。在此前 $xt^2$ 个滞后，合并的信号至多为 $O(xe^{-\delta x/2})+o(1)$，因而整段较早记录都可在预算内修复。反方向可在相隔 $O(t^2)$ 的两个短窗中寻找载波峰值，其中一个保留至少 $1/\log t$ 阶的增长振幅。若 $b$ 有固定正下界，保留的比例有正常数下界，此时无需额外的 $\log\log t$ 项。 [双四元组的统一界与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276761775)
+
+对一串等距高度，把四元组的重数写成固定非零多项式 $P(z)=\sum_j c_jz^j$，其中 $c_j$ 是放在 $t+jb$ 的四元组个数。**手工推导。** 在同一偏移、误差预算和背景质量上界下，对固定 $B>0$ 允许 $0\le b\le B$，最坏首次不可修复滞后为
+$$
+\frac{t^2}{\delta}\left(4\log t+m\log\log t\right)+O(t^2),
+$$
+其中 $m$ 是 $P$ 在单位圆上的最大根重数。若无单位圆根，则 $m=0$。误差项对允许的 $b$ 和背景一致。
+
+外侧凯莱因子的相角从高度 $t$ 到 $t+b$ 的变化记为 $\Delta$。临界尺度上，增长项的复振幅含有 $P(e^{in\Delta})$。若 $m>0$，调节 $b$ 使目标滞后的相位落在一个 $m$ 重根上，便可在此前足够早的整个前缀内把残差压进预算。若 $m=0$，直接用 $P$ 在单位圆上的有界性。若零阶质量须精确保留，可用等质量的均匀圆周测度代替四元组簇。反方向，若相位步长太小，振幅便留在 $P(1)>0$ 附近。其余间隔可在两个相隔 $O(t^2)$ 的短窗中选一个远离全部根的载波峰值，保留至少 $(\log t)^{-m}$ 阶的振幅。于是 $1+z+z^2$ 有与双四元组相同的一倍 $\log\log t$ 项，而 $(1+z+z^2)^2$ 有两倍。这些离轴簇用于检验有限滞后的分辨代价。由 [@conj-riemann-hypothesis] 确定真实零点的位置，上文的正圆周测度与对各滞后量一致的尾界随之成立。 [根重数、前缀修复及统一上界的证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7277184702)
 
 同一截面上的欧氏弦长可以直接衡量这次读出的精度。令 $D(t)=t^2+1/4$。将两个 $q$ 的倒数项通分，得到
 
@@ -122,6 +144,30 @@ $
 **`0 · 1/2 · 1` 极小圆弧体赤道腰环与临界线驻波本征模实验卡（`equatorial-waist-standing-wave-modes`）。** 沿墨色轴向基线连接过去极点 `0` 与未来极点 `1`（标示 $\xi(0) = \xi(1) = 1/2$），紫色母球内的三维极小圆弧时空体 $\mathcal{B}_\Omega$ 及其共轭圆弧 $\Gamma_+, \Gamma_-$ 在自对偶赤道 `u = 1/2`（$\operatorname{Re}(\rho) = 1/2$）处光滑撑开零斜率腰环（$w_+'(1/2) = 0$）与前六阶临界线零点青色驻波模；拖动琥珀色手柄切换 $\gamma_1 \dots \gamma_6$，实时核验单位凯莱模长与闭环归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
 :::
 
+### 31.9.1.1 腿长未知时，两项差值能否识别谱高？ {#sec-ch31-9-unknown-leg-scale}
+
+`ARGUED` 沿用步长标定 $\ell=2\arctan(1/(2t))$，但让正则边界上的比较点也未知。以带符号子午弧长 $s$ 标记比较点，固定一条角向射线。腰部为 $s=0$，在此前的轴向投影中对应 $u=1/2$。已冻结的经典 RH 定理给出每个非平凡泽塔零点的实部 $\operatorname{Re}\rho=1/2$。[§22.4 的冻结声明](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) 这里的 $s$ 是几何探针的位置，与零点实部是两个输入。度规为 $ds^2+f(s)^2g_{S^2}$，其中 $f=(\sqrt2\cos(\sqrt2s)-1)/2>0$。从比较顶点发出等长为 $\ell$ 的正交双腿，记 $A_+,A_-$ 为正、负子午腿分别配合同一角向腿所得的内禀对角线平方，$B$ 为两个互相正交的角向腿所得的对角线平方。设 $J=(A_++A_-)/2-B$、$D=A_+-A_-$。过去—未来反射保持 $J$、翻转 $D$。
+
+**手工推导。** 子午截面曲率 $K_m=2+1/f$，纯角向截面曲率 $K_t=(2+1/f)^2/2$，令 $G=K_t-K_m$。法坐标中，沿两外端点间的坐标弦积分 Jacobi 度规展开，给出对角线平方的四阶项 $-K\ell^4/3$。五阶项来自沿和向量的曲率导数，子午截面的两项之差为 $-\ell^5K_m'(s)/6$。角向反射消去 $J$ 的奇次与 $D$ 的偶次。于是紧致正则带内有 $J=\ell^4[G/3+O_{C^2}(\ell^2)]$、$D=\ell^5[-K_m'/6+O_{C^2}(\ell^2)]$，余项范数对 $s$ 取。
+
+固定一项充分小的偶读数 $J=j>0$。以 $j^{1/4}$ 作尺度，隐函数定理给出唯一短腿分支 $\ell=j^{1/4}[(3/G)^{1/4}+O_{C^2}(\sqrt j)]$。正半带上的另一项读数满足
+
+$$
+\frac{-D}{j^{5/4}}=6^{1/4}\,\frac{\sqrt{f(1/2-2f-2f^2)}}{(1+2f)^{5/4}}+O_{C^2}(\sqrt j).
+$$
+
+极限读数对 $f$ 的对数导数符号由 $1-11f-8f^2-4f^3$ 决定。此多项式有唯一正根 $f_*\approx0.085381$，对应 $s_*\approx0.421100$ 的非退化极大。若固定正则带把 $s_*$ 包在内部，那么所有充分小的正 $j$ 仍有一个极大，两侧可选两个不同的正 $s$ 精确共用 $J,D$。固定 $J$ 时 $\ell$ 在正半带严格递减，因为 $\partial_\ell J>0$ 且 $J$ 为偶、$\partial_s^2J>0$。故两种状态也有不同的连续高度 $t=1/[2\tan(\ell/2)]$。
+
+两个高度也可预先指定。取 $s_*$ 两侧的两个固定位置，并在该正半带内让 $\Psi(s,\xi)=J(s,\sqrt{\xi})/\xi^2$ 光滑延拓至 $\xi=0$。$\Psi$ 与 $\partial_s\Psi$ 在这段紧带上有正下界。给定充分小的 $\ell_1>\ell_2$，令 $r=\ell_1/\ell_2$、$\xi=\ell_2^2$。只要 $r-1$ 小于一个固定常数，对折叠点附近移动的每个 $s_1$ 都可唯一选 $s_2>s_1$ 使 $\Psi(s_2,\xi)=r^4\Psi(s_1,r^2\xi)$。右侧对 $r$ 的导数一致有界且为正，故 $s_2-s_1=O(r-1)$，在 $r$ 任意接近 $1$ 时仍成立。沿共同的 $J$ 切片，两点在折叠点左侧时第二项归一化读数增加，在右侧时减少。让 $s_1$ 从左端移动到右端，介值定理得到同一 $D$。这个比较只用切片导数的符号，任意小的正腿长比差都适用。
+
+固定 $\delta>0$。黎曼–冯·曼戈尔特公式保证两个不相交相对短窗 $[T,(1+\delta)T]$、$[(1+2\delta)T,(1+3\delta)T]$ 对充分大的 $T$ 各含一个非平凡泽塔零点的正虚部。先在两个窗中分别固定 $\gamma_1,\gamma_2$。反正切的凹性给出 $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$，可选固定 $\delta$ 使该比满足上述局部条件。以经典 RH 作临界线标定的输入，便得到两个不同真实零点高度的精确读数碰撞。两个零点固定，变化的是边界上的比较点。
+
+保留纯角向对角线平方 $B$ 就能消去这项歧义。先由 $B=2\ell^2-K_t\ell^4/3+O_{C^2}(\ell^6)$ 确定每个 $s$ 对应的短腿分支。保持 $B$ 固定时，$J/B^2=G/12+O_{C^2}(B)$。因 $G=1/f+1/(2f^2)$ 的二阶子午导数为正，该偶函数在正半带严格递增。于是 $B,J$ 已确定 $|s|,\ell$，再通过步长标定得到高度。若同时保留带方向的 $D$，它还确定比较点的子午符号。
+
+以下最小最坏误差估计允许腿长及其标定高度连续变化。固定紧致正则带 $|s|\le U$ 并限制腿长 $\tau\le\ell\le2\tau$。若 $B,J,|D|$ 三项报告各允许绝对误差 $\eta$，则恢复 $|s|$ 的最小最坏误差与 $\min\{U,\sqrt{\eta/\tau^4},\eta/\tau^5\}$ 同阶，恢复 $t$ 的最小最坏误差与 $\min\{\tau^{-1},\eta/\tau^3\}$ 同阶。各常数独立于足够小的 $\tau$ 和任意 $\eta\ge0$。
+
+在 $B$ 坐标中，短腿分支可延拓到 $B\in[\tau^2,10\tau^2]$，仍有 $\ell\asymp\tau$。用同一报告兼容的任意两组参数时，三项真读数各相差至多 $2\eta$。先比较同一 $B$ 上的两点，补偿 $B$ 变化只引入 $O(\tau^2\eta)$ 的 $J$ 差与 $O(\tau^3\eta)$ 的 $|D|$ 差。固定 $B$ 的两个子午割线分别给出 $\big||s_1|^2-|s_2|^2\big|\lesssim\eta/\tau^4$ 与 $\big||s_1|-|s_2|\big|\lesssim\eta/\tau^5$。隐式反演满足 $|\partial_B\ell|\lesssim\tau^{-1}$、$|\partial_s\ell|\lesssim\tau^3|s|$，因此腿长相差至多 $O(\eta/\tau)$。因 $|dt/d\ell|\asymp\tau^{-2}$，得到高度上界。各目标可用其相容极值的中点估计。下界分别取同一 $B=B(0,3\tau/2)$ 的腰部与邻近点，以及同一比较点的两条略有不同的腿长。按上述误差量乘充分小的常数分离时，两组真读数可共用中点报告。
+
 ---
 
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
@@ -135,7 +181,7 @@ $
 
 2. **凯莱比单位圆临界线充要判据与有限幂和托普利茨半正定圆周锁**（[`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)、[`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)）：对任意 $s \in \mathbb{C}$，凯莱比 $\operatorname{cayleyRatio}(s) = \frac{s - 1}{s}$（按 Lean 全函数除法在 $s = 0$ 处取值 $0$）满足 $\lVert\operatorname{cayleyRatio}(s)\rVert = 1 \iff \operatorname{Re}(s) = \frac{1}{2}$；对满足倒共轭置换不变 $u(\sigma(j)) = (\overline{u(j)})^{-1}$ 的任意有限非零复数族 $u : \operatorname{Fin}\,m \to \mathbb{C}$ 及满足 $\lvert\operatorname{range}(u)\rvert \le N + 1$ 的 $N \in \mathbb{N}$，幂和托普利茨矩阵 $[p_{j-k}]_{0 \le j,k \le N}$（$p_n = \sum_j u_j^n$）半正定当且仅当对一切 $j$ 有 $\lVert u(j)\rVert = 1$；
 
-3. **无条件积分显式公式与 `RiemannHypothesis` 前提下的平方根幂次门槛**（[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)）：对一切实数 $y > 0$，按重数遍历全体非平凡零点的积分显式和 $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ 无条件恒等于 $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$；且在 Mathlib 命题 `hRH : RiemannHypothesis`（即 `riemannZeta` 除负偶数 $-2(n+1)$ 与 $1$ 外的全体零点均满足 $\operatorname{Re}(\rho) = \frac{1}{2}$）前提下，对一切实数 $\theta \in \mathbb{R}$ 有 $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$；
+3. **积分显式公式与平方根幂次门槛**（[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)）：对一切实数 $y > 0$，按重数遍历全体非平凡零点的积分显式和 $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ 无条件恒等于 $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$；用 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 填入幂次门槛定理的参数 `hRH : RiemannHypothesis`（即 `riemannZeta` 除负偶数 $-2(n+1)$ 与 $1$ 外的全体零点均满足 $\operatorname{Re}(\rho) = \frac{1}{2}$），对一切实数 $\theta \in \mathbb{R}$ 有 $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$；
 
 4. **非零有理数阿代尔有限乘积守恒公式**（[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)）：对一切非零有理数 $x \in \mathbb{Q} \setminus \{0\}$，其实绝对值与遍历全体素数的有限支撑乘积 `finprod` 满足 $\lvert x\rvert \cdot \prod^{\mathrm{fin}}_{p : \mathrm{Nat.Primes}} \operatorname{padicNorm}(p, x) = 1$；
 
@@ -213,7 +259,7 @@ $$
 
 ## 31.9.3 极小圆弧体与黎曼临界线的四重对偶总表及离轴破缺定量审计 {#sec-ch31-9-3}
 
-我们将极小圆弧体与黎曼临界线赤道谱守恒及 $m$ 步拉锯平衡模型、四重对偶总表、外部形式化与经典文献边界及精确有理对账算例正式汇总如下：
+我们将极小圆弧体与黎曼临界线赤道谱守恒及 $m$ 步拉锯平衡模型、四重对偶总表、冻结定理与经典文献边界及精确有理对账算例正式汇总如下：
 
 ::: {.definition #def-ch31-arc-body-riemann-seesaw-duality title="极小圆弧体与黎曼临界线赤道自对偶谱守恒及 m 步拉锯平衡模型（MODEL）"}
 在三元流形 $\mathbb{T}_3 \cong S^3(1)$ 与原初极小圆弧时空体 $\mathcal{B}_\Omega$ 上，定义**赤道自对偶谱守恒与拉锯平衡综合模型**（`MODEL`）$\mathfrak{S}_{\mathrm{ARC\text{-}RH}} = \bigl(\mathcal{B}_\Omega,\; \{0, \frac{1}{2}, 1\},\; k_{\mathrm{ramp}},\; \det\mathbf{G},\; \mathcal{E}_{\mathrm{total}}(m; x)\bigr)$：
@@ -234,8 +280,8 @@ $$
 | **3. 最优步数与 `1/2` 起源** | 琴森凸性使 $m$ 段圆弧链在对称等分步角处最小化累积正矢 | $m$ 步 $\theta$-提升拉锯对偶：入口残差 $\frac{x}{m}$ 加分母税 $m$ 在 $m_* \asymp x^{1/2}$ 锁死 $2x^{1/2}$ | 边界切向误差发散（$m \ll \sqrt{x}$）或中间素分母复杂度雪崩（$m \gg \sqrt{x}$） |
 | **4. 各向同性谱磨光** | 赫维茨／LPS 素旋子（`hurwitz_core_unit`、`lps_hecke_traces`）编织无折角圆弧纺锤 | 狄利克雷 GRH 保证全部模 $q$ 互素同余类 $\pi(X; q, a)/X$ 一致 $O(X^{-1/2}\ln(qX))$ 平方根相消 | 素数分布出现方向性偏聚褶皱，流形退化出 $90^\circ$ 光锥小菱形折角尖刺 |
 
-::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="外部形式化证明凭据、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
-为严守本书认识论分层契约，我们将外部形式化事实、经典数学文献与未决开放边界明确区分如下：
+::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="冻结的 RH 与狄利克雷 GRH、经典数论与自守提升文献及未决开放前沿边界（文献结果 / OPEN）"}
+为严守本书认识论分层契约，我们将冻结定理、经典数学文献与未决开放边界明确区分如下：
 
 1. **经典解析数论、行列式与自守拉锯对偶文献（`文献结果`，超出 [@thm-ch31-arc-rh-omega-axiom-free-anchors]–[@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 的部分未在本书锁文件形式化）**：完备 $\xi(s)$ 函数方程与临界线猜想源于 B. Riemann（1859）；非负系数狄利克雷级数在收敛横坐标实轴点必有奇点的单侧正性引理源于 E. Landau（*Math. Ann.* **61**, 527–550, 1905）；正定格拉姆行列式对角积上界源于 J. Hadamard（*Bull. Sci. Math.* **17**, 240–246, 1893）；正交—辛／酉群对偶约化对的 $\theta$-提升拉锯恒等式（seesaw dual reductive pairs）源于 S. S. Kudla（*Progr. Math.* **46**, 244–268, 1984）；紧致四元数拉马努金素旋子图源于 A. Lubotzky, R. Phillips & P. Sarnak（*Combinatorica* **8**, 261–277, 1988）。
 
