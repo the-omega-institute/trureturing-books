@@ -1,0 +1,222 @@
+# E.8.1.15 Improved $\ell_p^d$ Hull Radii and a Strict Projection Gap for Chordal Reconstruction {#sec-appe-universal-lp-hull-proj-gap}
+
+Suppose the skew gains on a finite chordal graph have triangle defects of norm at most $1$. How small can one vertex potential make the residuals on all edges? The predecessors of a vertex supply a cloud of candidate potentials. Choosing a center in its convex hull turns a radius bound for the cloud into a reconstruction bound for the graph. In real $\ell_p^d$, this gives a reconstruction bound strictly below the absolute projection constant for $d\ge23$ and $1\le p\le2$, including both endpoints.
+
+Let $V$ be a finite vertex set, and let $G$ be a simple chordal graph on $V$, with adjacency written $x\sim_G y$. For a real normed space $E$, call a gain $g:V\times V\to E$ admissible if $g(y,x)=-g(x,y)$ for all $x,y\in V$ and $\|g(x,y)+g(y,z)-g(x,z)\|\le1$ on every ordered triangle. The triangle condition is $x\sim_G y$, $y\sim_G z$, and $x\sim_G z$. For a potential $u:V\to E$, put $R_u(x,y)=g(x,y)+u(x)-u(y)$. Throughout, $d$ is a natural number and $p$ is real. The real coordinate space $\ell_p^d$ has norm $\|x\|_p=(\sum_i |x_i|^p)^{1/p}$. For $d\ge1$ and $1\le p\le2$, put $C_{d,p}=2(2d/(d+1))^{1/p}$. Write $\lambda(E)$ for the absolute projection constant of the real normed space $E$, defined below.
+
+::: {.theorem #thm-appe-lp-hull-chordal-projection-gap title="A Strict Projection Gap for Chordal Reconstruction" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_strictly_below_absProjConst"}
+Let $d\ge23$ and $1\le p\le2$. Let $V$ be finite, let $G$ be a simple chordal graph on $V$, and let $g$ be an admissible gain with values in $\ell_p^d$. There exists a potential $u:V\to\ell_p^d$ such that $\|R_u(x,y)\|_p\le C_{d,p}$ on every directed edge and $C_{d,p}<\lambda(\ell_p^d)$, where $\lambda$ is the absolute projection constant.
+:::
+
+::: {.proof #pf-appe-lp-hull-chordal-projection-gap}
+By [@thm-appe-lp-hull-chordal-cap], there is a potential with residual bound $C_{d,p}$. The sign-moment estimates give $C_{d,p}<\lambda(\ell_p^d)$ throughout $1\le p\le2$. [Comparison with the projection constant](#sec-appe-lp-hull-fourth-moment)
+:::
+
+## E.8.1.15.1 From Hull Centers to Edge Residuals
+
+::: {.theorem #thm-appe-lp-hull-chordal-transfer title="From Hull Radius to Chordal Reconstruction" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.chordal_reconstruction_le_four_mul_hull_radius"}
+Let $E$ be a real normed space, let $V$ be finite, let $G$ be a simple chordal graph on $V$, and let $g$ be an admissible gain with values in $E$. Let $r\in\mathbb R$ satisfy $r\ge1/2$. Assume that every nonempty finite set $S\subset E$ with $\|x-y\|\le2$ for all $x,y\in S$ admits a center $c\in\operatorname{conv}S$ with $\|y-c\|\le2r$ for all $y\in S$. Then there exists a potential $u:V\to E$ such that $\|R_u(x,y)\|\le4r$ on every directed edge.
+:::
+
+::: {.proof #pf-appe-lp-hull-chordal-transfer}
+Root each connected component and group its vertices into breadth-first layers. Consider a component of the subgraph on layers $k$ and higher. Its neighbors in layer $k-1$ form its shadow. Two nonadjacent shadow vertices would have a shortest path through the component and a shortest path with interior in layers at most $k-2$, using their paths to the root for the latter. The interiors are separated by at least two layers, so the paths together give an induced cycle of length at least four. Hence the shadow is a clique.
+
+For adjacent vertices in a layer, their predecessor sets lie in the shadow of the same component and are nested. Two exclusive predecessors would be adjacent in the shadow, giving a chordless quadrilateral with the original edge. For $k\ge2$, the vertices of the current shadow lie in the same parent component and are pairwise adjacent. Their nonempty predecessor sets are nested, so a vertex $a$ in the smallest set is a common predecessor in the parent's shadow. Use the root for the first layer. Let $A$ be the gain accumulated from the root along the chain of anchors up to $a$. At a vertex $x$, a predecessor $q$ gives the candidate $A+g(a,q)+g(q,x)$. Subtracting two candidates at $x$ leaves the difference of two triangle defects. A defect with repeated vertices vanishes, so the cloud has diameter at most $2$. Use a convex-hull center as the potential and set the root potential to $0$.
+
+An edge out of the root has residual norm at most $2r$. On any other edge between layers, the candidate at the farther vertex obtained through this edge is the candidate at the nearer vertex through the farther component’s anchor, translated by the edge gain. The residual is the difference of the two centering errors, giving the bound $4r$. For a same-layer edge, translate the convex combination from the smaller predecessor set along the edge. Each of its candidates differs from the corresponding candidate in the larger cloud by at most one triangle defect. The convex combination therefore has error at most $1+2r\le4r$. Reversing an edge negates its residual, and the potentials on the components combine to give the result.
+:::
+
+For the radius estimate, first consider clouds of at most $d+1$ points. Suppose the weighted sum of $p$th powers of distances at the barycenter is at most $B$ for every probability vector. Then some point in the hull has every $p$th power of distance at most $B$. Indeed, the coordinatewise upper bounds of the powered distance vectors on the hull form a closed convex upper set. If the constant vector $(B,\ldots,B)$ lies outside it, strict separation gives a functional with nonnegative coefficients because the set is upward closed. Normalize the coefficients to a probability vector. The bound at its barycenter contradicts strict separation. Finally, intersect each powered-distance ball of threshold $B$ with the original hull and apply Helly's theorem. Any at most $d+1$ of these convex sets intersect at a center in the hull of their sites, so the full family intersects.
+
+::: {.theorem #thm-appe-lp-hull-chordal-cap title="The Chordal Reconstruction Bound for $1\le p\le2$" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_le"}
+Let $d\ge1$ and $1\le p\le2$. Let $V$ be finite, let $G$ be a simple chordal graph on $V$, and let $g$ be an admissible gain with values in $\ell_p^d$. There exists a potential $u:V\to\ell_p^d$ such that $\|R_u(x,y)\|_p\le C_{d,p}$ on every directed edge.
+:::
+
+::: {.proof #pf-appe-lp-hull-chordal-cap}
+For $1<p\le2$, put $a=p-1$ and $f(t)=\operatorname{sgn}(t)|t|^a$. For inputs of the same sign, subadditivity of $t^a$ gives $|f(x)-f(y)|\le|x-y|^a$. For opposite signs, concavity at their mean gives $|f(x)-f(y)|\le2^{1-a}|x-y|^a$. If $\sum_i w_i z_i=0$, expanding the pair sum of $(z_i-z_k)(f(z_i)-f(z_k))$ with weights $w_iw_k$ gives $2\sum_i w_i|z_i|^p$. The bound on $|f(x)-f(y)|$ thus gives $\sum_{i,k}w_iw_k|z_i-z_k|^p\ge2^{p-1}\sum_i w_i|z_i|^p$. At $p=1$, the same inequality follows by writing $z_i=\sum_k w_k(z_i-z_k)$ and using the triangle inequality.
+
+Sum the scalar weighted pair inequality over the coordinates. The weighted pair cost, the sum of pairwise distances raised to $p$, bounds $2^{p-1}$ times the weighted cost at the barycenter. If the diameter is at most $D$, the pair cost is at most $(1-\sum_i w_i^2)D^p$ since the diagonal terms vanish. For at most $d+1$ weights, Cauchy–Schwarz gives $\sum_i w_i^2\ge1/(d+1)$. Convex separation and Helly's theorem now give the powered hull-radius bound $2^{1-p}dD^p/(d+1)$. Set $D=2$ and take the $p$th root to obtain the radius bound $2r=(2d/(d+1))^{1/p}$. Since $d\ge1$, we have $2r\ge1$, so [@thm-appe-lp-hull-chordal-transfer] gives the residual bound $4r=C_{d,p}$.
+:::
+
+## E.8.1.15.2 Radius Savings on Both Sides of $2$
+
+For $1<p<2$, a barycenter cost close to the upper bound forces nearly uniform weights and nearly constant absolute values within each centered coordinate. These conditions force a square sign matrix with nearly orthogonal columns. For $p>2$, the least site weight enters a dual pair estimate, and the saving comes from combining that estimate with the loss when the weights deviate from uniformity.
+
+Put $m=d+1$ and $B_{d,p}=2^{1-p}(1-1/m-(p-1)(2-p)/(280m^2))$.
+
+::: {.theorem #thm-appe-lp-hull-strict-chordal-cap title="A Strict Improvement in Subquadratic Chordal Reconstruction" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_strict_lt_two"}
+Let $d+1\ge6$, $4\nmid d+1$, and $1<p<2$. Let $V$ be finite, let $G$ be a simple chordal graph on $V$, and let $g$ be an admissible gain with values in $\ell_p^d$. Set $r=B_{d,p}^{1/p}$. There exists a potential $u:V\to\ell_p^d$ such that $\|R_u(x,y)\|_p\le4r$ on every directed edge and $4r<C_{d,p}$.
+:::
+
+::: {.proof #pf-appe-lp-hull-strict-chordal-cap}
+First establish the radius bound. Let $D$ be an upper bound for the diameter of a nonempty finite set $S\subset\ell_p^d$, so $D\ge0$. If $D=0$, its sole point is the center. If $D>0$, scale the diameter to at most $1$. By the reduction in the preceding section, it suffices to treat at most $m$ sites, repeating sites to obtain exactly $m$ indices. Let $H$ be the barycenter cost for arbitrary probability weights $w_i$ and let $P=\sum_{i,k}w_iw_k D_{ik}$ be the pair cost, with $D_{ik}=\|v_i-v_k\|_p^p$.
+
+Write $h=(p-1)(2-p)$ and $\tau=h/(280m^2)$. Let $A_j$ be the largest absolute displacement from the barycenter in coordinate $j$. Divide that coordinate's centered values by $A_j$ to obtain $x_{ij}$ and put $b_j=(2A_j)^p$. If $A_j=0$, set $x_{ij}=0$. Then $|x_{ij}|\le1$, $\sum_i w_i x_{ij}=0$, and when $b_j>0$ some row has $|x_{ij}|=1$. Put $\mu_j=\sum_iw_i|x_{ij}|$ and $v_j=\sum_i w_i(|x_{ij}|-\mu_j)^2$. We have
+
+$$
+\begin{aligned}
+D_{ik}&=\sum_j b_j(|x_{ij}-x_{kj}|/2)^p,\\
+2^{p-1}H&=\tfrac12\sum_j b_j\sum_i w_i|x_{ij}|^p,\qquad
+P-2^{p-1}H\ge\tfrac h4\sum_j b_jv_j.
+\end{aligned}
+$$
+
+For the last inequality, use the signed power $f$ from the preceding section. For $a=p-1$ and $x,y\in[-1,1]$,
+
+$$
+|x-y|^p-2^{a-1}(x-y)(f(x)-f(y))
+\ge h\,2^{p-3}(|x|-|y|)^2.
+$$
+
+For opposite signs, put $s=|x|+|y|>0$ and $t=(|x|-|y|)/s$. The left side equals $s^p(1-((1+t)^a+(1-t)^a)/2)$. By convexity of $u^{a-2}$, the function in parentheses has second derivative at least $h$ on $-1<t<1$. Its value and first derivative at $0$ are zero, so it is at least $ht^2/2$, including the endpoints by continuity. Now use $s\le2$. For equal signs, subadditivity of the power gives a lower bound of $(1-2^{a-1})|x-y|^p$. Convexity of the exponential gives $1-2^{a-1}\ge(1-a)/2\ge h2^{p-3}$, and here $|x-y|\le1$. Equality holds when both inputs are zero. In the weighted sum the centering condition cancels the cross terms, and the weighted pairwise squared difference of the magnitudes equals $2v_j$. This gives the vector estimate.
+
+If $H>B_{d,p}$, then $1-1/m-2^{p-1}H<\tau$. The left side is the sum of three nonnegative terms, namely $\sum_i(w_i-1/m)^2$, $\sum_{i\ne k}w_iw_k(1-D_{ik})$, and $P-2^{p-1}H$. Each term is at most $\tau$, so
+
+$$
+\begin{aligned}
+w_i&\ge c/m,\qquad c=97/100,\\
+\sum_j b_jv_j&\le V_0,\qquad V_0=4\tau/h=1/(70m^2),\\
+\sum_j b_j\sum_i w_i|x_{ij}|^p&\le2.
+\end{aligned}
+$$
+
+The first line uses $h\le1/4$ and $\sqrt{\tau}\le(1-c)/m$. Set $\theta=67/100$ and retain the coordinates with $\mu_j\ge\theta$. Jensen's inequality bounds the retained sum of $b_j\mu_j^p$ by $2$, so the retained sum of $b_j$ is at most $2/\theta^2$. Each discarded coordinate of positive weight has some row with $|x_{ij}|=1$, so $v_j\ge(c/m)(1-\theta)^2$. The discarded sum of $b_j$ is at most $mV_0/(c(1-\theta)^2)$.
+
+Let $e_{ij}$ be the sign of $x_{ij}$, with positive sign at zero. In a retained column set $T_{ij}=e_{ij}\sqrt{b_j\mu_j^p}/2$, and in a discarded column set $T_{ij}=0$. Write $\widehat D$ for the squared distance matrix of the rows of $T$, $J$ for the matrix with zeros on the diagonal and ones elsewhere, and $\|\cdot\|_F$ for the Frobenius norm. The function $t^p$ is Lipschitz on $[0,1]$ with constant at most $2$. In each retained coordinate, replacing $x_{ij}$ by $e_{ij}\mu_j$ therefore changes the normalized powered distance by at most $\bigl||x_{ij}|-\mu_j\bigr|+\bigl||x_{kj}|-\mu_j\bigr|$. Let $u_i$ be the sum of $b_j\bigl||x_{ij}|-\mu_j\bigr|$ over retained coordinates. Cauchy–Schwarz and $w_i\ge c/m$ give $\sum_i u_i^2\le(2/\theta^2)mV_0/c$. The error from retained coordinates is bounded entrywise by $u_i+u_k$, and the contribution from discarded coordinates is bounded entrywise by their total weight. The norm $\|D-J\|_F$ is at most the unweighted sum of off-diagonal shortfalls, which is at most $m^2\tau/c^2$. Combining these bounds gives
+
+$$
+\|\widehat D-J\|_F\le 2E_0
+=\frac{2m}{c}\sqrt{\frac{2V_0}{\theta^2}}
+ +\frac{m^2V_0}{c(1-\theta)^2}
+ +\frac{m^2\tau}{c^2}.
+$$
+
+Let $\bar T$ be the mean of the rows of $T$ and put $Z=m\|\bar T\|_2^2$. In each retained column, $\sum_i w_i x_{ij}=0$ gives $|\sum_i w_i e_{ij}|\le\sqrt{v_j}/\mu_j$. Changing the weighted sign mean to the uniform mean costs at most $\sqrt{m\tau}$ by Cauchy–Schwarz. Multiply by the column scales and use the Euclidean triangle inequality, $\mu_j^{p-2}\le1/\theta$, and the bound $2$ for the retained sum of $b_j\mu_j^p$ to obtain
+
+$$
+Z\le\frac m4\left(\sqrt{\frac{V_0}{\theta}}+\sqrt{2m\tau}\right)^2.
+$$
+
+Center both rows and columns of $\widehat D$ and $J$, then multiply by $-1/2$. Expanding the squared distances gives the row Gram matrix of the centered matrix $T_c$ in the first case and $(I-\mathbf{1}\mathbf{1}^{\mathsf T}/m)/2$ in the second, where $\mathbf{1}$ is the all-ones column. Orthogonal projection contracts the Frobenius norm, so these matrices differ by at most $E_0$. On the orthogonal complement of $\mathbf{1}$, the eigenvalues of $T_cT_c^{\mathsf T}$, including zeros, agree with those of $T_c^{\mathsf T}T_c$. Thus $\|T_c^{\mathsf T}T_c-I/2\|_F\le E_0$. Restoring the row mean adds a rank-one term of norm $Z$ to the column Gram matrix. Append the column $\mathbf{1}/\sqrt{2m}$ to obtain the square matrix $M$. The new column has squared norm $1/2$, and the sum of squared inner products with the old columns is $Z/2$, counted twice in the Gram matrix. Hence
+
+$$
+\|M^{\mathsf T}M-I/2\|_F^2\le(E_0+Z)^2+Z<5/44.
+$$
+
+For the final inequality, $m\ge6$ and $h\le1/4$ give $E_0<329/1000$ and $Z<27/10000$ from the bounds above. Substituting yields the stated strict comparison.
+
+Every column of $M$ is a scaled sign column. Let $\rho_{jk}$ be the inner product of the unscaled sign columns divided by $m$, and put $S_0=\sum_{j\ne k}\rho_{jk}^2$. If $m$ is odd, each inner product is odd, so $S_0\ge(m-1)/m\ge5/6$. If $m\equiv2\pmod4$, group columns by the parity of their negative signs. Columns in the same group have even Hamming distance, so their inner product is $2$ modulo $4$. There are at least $m(m-2)/2$ ordered pairs in the same group, giving $S_0\ge 2(m-2)/m\ge5/6$. Let $t$ be the minimum of the squared column norms and $1/2$. The diagonal part of the squared Gram error is at least $(1/2-t)^2$ and its off-diagonal part is at least $t^2 S_0$, including columns scaled to zero. Completing the square gives a lower bound of $S_0/(4(1+S_0))\ge5/44$, contradicting the upper bound.
+
+Thus $H\le B_{d,p}$ for every probability vector. Convex separation and Helly's theorem give a convex-hull center for the normalized cloud. Rescaling gives $\|y-c\|_p^p\le B_{d,p}D^p$ for every $y\in S$.
+
+Put $b_0=1-1/m-(p-1)(2-p)/(280m^2)$. Since $m\ge6$ and $(p-1)(2-p)\le1/4$, we have $b_0\ge1/2$ and hence $(2r)^p=2b_0\ge1$. Apply the radius estimate with $D=2$ and then [@thm-appe-lp-hull-chordal-transfer]. Since $(p-1)(2-p)>0$, we have $2b_0<2d/(d+1)$. Taking $p$th roots gives the strict comparison.
+:::
+
+For $p>2$ and $d\ge1$, use the same $m$ and define
+
+$$
+\begin{aligned}
+A&=1-1/m,\qquad \delta=1/(md),\\
+b&=(p-1)(1-2^{p/(p-1)-2})/m,\\
+Q(y)&=\frac{A-\delta y^2}{2(1+b-by)}.
+\end{aligned}
+$$
+
+If $2\delta\le b(A-\delta)$, take $y_*=1$. Otherwise use the formula below. Put $R=Q(y_*)$.
+
+$$
+y_*=\frac{bA}{\delta(1+b)+\sqrt{\delta^2(1+b)^2-b^2 A\delta}}.
+$$
+
+Let $d\ge1$ and $p>2$. Suppose $S\subset\ell_p^d$ is nonempty and finite and $D\in\mathbb R$ satisfies $\|x-y\|_p\le D$ for all $x,y\in S$. There exists $c\in\operatorname{conv}S$ such that $\|y-c\|_p^p\le RD^p$ for all $y\in S$. Moreover, $R<A/2$, and if $D>0$ then $RD^p<(A/2)D^p$.
+
+Pad the small cloud to $m$ indices and choose probability weights. Let $\tau$ be the least weight and set $y=1-m\tau$.
+
+Here is the dual estimate for the pair cost. Put $q=p/(p-1)$ and $k=1-2^{q-2}$. For real $u_i$, the weighted sum of $|u_i-u_j|^q$ is at most the weighted sum of $|u_i+u_j|^q$, both with weights $w_iw_j$. Indeed, $|s|^q$ is a positive constant times
+
+$$
+\int_0^\infty (1-\cos(ts))\,t^{-1-q}\,dt.
+$$
+
+The integral converges by the quadratic bound at zero and boundedness at infinity, and scaling from $|s|=1$ gives the formula, including $s=0$. In the difference of the two weighted sums the cosine subtraction gives the nonnegative integrand $2(\sum_i w_i\sin(tu_i))^2t^{-1-q}$.
+
+For $x\ge z\ge0$, the function $(x+z)^q+(x-z)^q-2x^q$ decreases weakly with $x$, since $x^{q-1}$ is concave. Its value at $x=z$ is $(2^q-2)z^q$. Applying this to the two magnitudes gives
+
+$$
+|u_i+u_j|^q+|u_i-u_j|^q
+\le 2(|u_i|^q+|u_j|^q)-(4-2^q)\min(|u_i|,|u_j|)^q.
+$$
+
+Average and use the cosine inequality. Keeping the diagonal terms in the subtracted sum bounds that sum below by $\sum_i w_i^2|u_i|^q\ge\tau\sum_i w_i|u_i|^q$. Thus the weighted difference cost is at most $2(1-k\tau)\sum_i w_i|u_i|^q$.
+
+For centered scalar displacements $z_i$, take $u_i=\operatorname{sgn}(z_i)|z_i|^{p-1}$. Writing $H_0=\sum_i w_i|z_i|^p$ and $P_0=\sum_{i,j}w_iw_j|z_i-z_j|^p$, the weighted sum of $(z_i-z_j)(u_i-u_j)$ equals $2H_0$. Hölder's inequality bounds this by $P_0^{1/p}(2(1-k\tau)H_0)^{1/q}$. For $H_0>0$, rearrangement and the tangent inequality for the convex function $(1-t)^{-(p-1)}$ give
+
+$$
+P_0\ge 2H_0(1-k\tau)^{-(p-1)}\ge 2H_0(1+(p-1)k\tau).
+$$
+
+If $H_0=0$, the last bound holds by nonnegativity. Summing over the coordinates gives the factor $2(1+b-by)$ for the cloud.
+
+Fixing a least weight and applying Cauchy–Schwarz to the other weights gives $\sum_i w_i^2\ge1/m+\delta y^2$. The diagonal terms vanish, so the pair cost is at most $(A-\delta y^2)D^p$ and the barycenter cost is at most $Q(y)D^p$.
+
+The sign of the derivative of $Q$ is the sign of $bA-2\delta(1+b)y+b\delta y^2$. This polynomial is strictly decreasing on $[0,1]$ and positive at $0$. If its value at $1$ is nonnegative, the maximum is at $1$. Otherwise the smaller quadratic root is the unique maximizer, and rationalizing its numerator gives the displayed $y_*$. Since $b,\delta>0$ and $A\ge\delta$, for $y<1$ the denominator exceeds $2$ and the numerator is strictly below $A$ at $y=1$. Hence $R<A/2$. Convex separation and Helly reduction give the center. Multiplication by $D^p$ preserves strictness if $D>0$. If $D=0$, the cloud is a singleton and both scaled bounds are $0$.
+
+## E.8.1.15.3 Projection Constants and Sign Averages
+
+Let $X,Y$ be real normed spaces. Given a linear isometric embedding $e:X\to Y$, a projection onto $e(X)$ is a bounded linear operator $P:Y\to Y$ with $P(e(x))=e(x)$ and $P(y)\in e(X)$. The relative projection constant $\lambda(e)$ is the infimum of these operator norms. The absolute projection constant $\lambda(X)$ is the relative constant of the canonical embedding $J_X:X\to\ell_\infty(B_{X^*})$. Here $B_{X^*}$ is the closed unit ball of the continuous dual, $(J_X x)(f)=f(x)$, and $\ell_\infty(I)$ is the space of bounded real functions on $I$ with the supremum norm. Hahn–Banach ensures that $J_X$ is an isometry.
+
+Let $X,Y$ be real normed spaces, let $I$ be any index set, and let $e:X\to Y$ and $i:X\to\ell_\infty(I)$ be linear isometric embeddings. If $P:\ell_\infty(I)\to\ell_\infty(I)$ is a projection onto $i(X)$, then there exists a projection $Q:Y\to Y$ onto $e(X)$ with $\|Q\|\le\|P\|$.
+
+Extend each coordinate of $i\circ e^{-1}$ from $e(X)$ by Hahn–Banach. Each extended functional has norm at most $1$, so together they give a contraction $S:Y\to\ell_\infty(I)$ with $S\circ e=i$. Put $T=i^{-1}\circ P$. Then $T\circ i=\operatorname{id}_X$ and $\|T\|=\|P\|$. The operator $Q=e\circ T\circ S$ takes values in $e(X)$ and fixes that subspace. Submultiplicativity gives the norm bound. The coordinate extension also applies to an empty index set.
+
+Let $X$ be a finite-dimensional real normed space, let $Y$ be a real normed space, and let $e:X\to Y$ be a linear isometric embedding. Then $\lambda(e)\le\lambda(X)$.
+
+A finite-dimensional subspace admits a bounded projection. Extend the coordinate functionals of a basis to the ambient space and combine them with the basis vectors. Thus both sets of projection norms are nonempty and bounded below by $0$. Transfer each projection onto $J_X(X)$ to $e(X)$ to bound $\lambda(e)$ by its norm, then take the infimum.
+
+Let $\Sigma_d=\{-1,1\}^d$ and let $\mathbb E$ denote the uniform average over it. For $x\in\mathbb R^d$, write $Z_x(\varepsilon)=\sum_i\varepsilon_i x_i$ and $M_d(x)=\mathbb E|Z_x|$, and write $\mathbf{1}$ for the all-ones vector. The sign embedding $i_d:\ell_1^d\to\ell_\infty(\Sigma_d)$ is given by $(i_dx)(\varepsilon)=Z_x(\varepsilon)$. Choosing $\varepsilon_i$ to match the sign of $x_i$ attains the $\ell_1$ norm.
+
+For every natural number $d$, $\lambda(i_d)=\lambda(\ell_1^d)$.
+
+Transfer projections in both directions between $J_{\ell_1^d}$ and $i_d$ to get both inequalities between their infima. The finite product with the supremum norm is linearly isometric to the bounded functions on the same index set, and conjugating a projection by that isometry preserves its norm. This also covers the zero space at $d=0$.
+
+A trace bound turns sign averages into lower bounds for projection constants. For $d>0$ and $p\ge1$, suppose $L>0$ satisfies $L\|x\|_p\le d^{1/p}M_d(x)$ for every $x$. Put $X=\ell_p^d$ and use the sign functionals of norm at most $1$ $\xi_\varepsilon=d^{1/p-1}Z_{(\cdot)}(\varepsilon)$. The sum of their absolute evaluations is at least $c\|x\|_p$, where $c=2^d L/d$. For $f\in B_{X^*}$, this makes $cf$ a contraction on the image of the sign evaluation map in $\ell_1(\Sigma_d)$. Hahn–Banach extension gives coefficients $a_\varepsilon(f)$ with $|a_\varepsilon(f)|\le1$ and $cf(x)=\sum_\varepsilon a_\varepsilon(f)\xi_\varepsilon(x)$.
+
+If $P$ projects onto the canonical copy, let $T=J_X^{-1}P$. Applying $T$ to the function identity just obtained gives $c\operatorname{id}_X=\sum_\varepsilon T(a_\varepsilon)\xi_\varepsilon$, a sum of rank-one operators. Taking traces gives $cd\le2^d\|T\|=2^d\|P\|$, hence $L\le\lambda(X)$.
+
+For every natural number $d>0$, the sign mean gives the exact constant
+
+$$
+\lambda(\ell_1^d)=d\,2^{1-d}\binom{d-1}{\lfloor(d-1)/2\rfloor}.
+$$
+
+Put $A_d=M_d(\mathbf{1})$. Sign changes preserve the sign average, so first take $|x_i|$. Average over all coordinate permutations and use convexity of $M_d$ to get $M_d(x)\ge(A_d/d)\|x\|_1$. The trace estimate gives the lower bound $A_d$.
+
+For the upper bound, define the $i$th coordinate of $Tf$ to be $\mathbb E[\varepsilon_i f(\varepsilon)]$. The signs have identity covariance, so $Ti_d=\operatorname{id}$. Maximizing the sign evaluations of $Tf$ gives $\|Tf\|_1\le A_d\|f\|_\infty$. Thus $i_dT$ is a projection of norm at most $A_d$. Since the sign embedding computes the absolute constant, it equals $A_d$. Grouping by the number $k$ of positive signs gives $A_d=2^{-d}\sum_{k=0}^d\binom{d}{k}|2k-d|$. Symmetry about $d/2$ and the identity $(d-2k)\binom{d}{k}=d(\binom{d-1}{k}-\binom{d-1}{k-1})$ reduce the sum to a telescoping sum over one half.
+
+## E.8.1.15.4 From the Fourth Moment to the Strict Gap {#sec-appe-lp-hull-fourth-moment}
+
+Let $d>0$ be a natural number and let $x\in\mathbb R^d$. Then
+
+$$
+\frac{\sqrt{\sum_i x_i^2}}{\sqrt{3-2/d}}\le M_d(x).
+$$
+
+Put $S_2=\sum_i x_i^2$. Terms with any odd power of a sign vanish upon averaging, so $\mathbb E Z_x^2=S_2$ and $\mathbb E Z_x^4=3S_2^2-2\sum_i x_i^4\le (3-2/d)S_2^2$. The last inequality uses $\sum_i x_i^4\ge S_2^2/d$. Two applications of Cauchy–Schwarz give $S_2^2\le M_d(x)\mathbb E|Z_x|^3$ and $(\mathbb E|Z_x|^3)^2\le S_2\mathbb E Z_x^4$. If $S_2>0$, combine the inequalities and cancel positive factors. If $S_2=0$, both sides vanish.
+
+Let $d\ge23$ and $1\le p\le2$. Then $C_{d,p}<\lambda(\ell_p^d)$.
+
+Put $a=2d/(d+1)$ and $K=3-2/d$. The $\ell_1$ lower bound for sign averages gives $A_d\|x\|_1\le dM_d(x)$, and the fourth-moment estimate gives $(d/K)\|x\|_2^2\le dM_d(x)^2$. Raise these inequalities to the powers $2-p$ and $p-1$, respectively, and multiply. Using Hölder's inequality in the form $\|x\|_p^p\le\|x\|_1^{2-p}\|x\|_2^{2(p-1)}$ gives $L\|x\|_p\le d^{1/p}M_d(x)$, where $L=(A_d^{2-p}(d/K)^{p-1})^{1/p}$. At each endpoint use the corresponding original inequality. The trace estimate gives $\lambda(\ell_p^d)\ge L$.
+
+For $23\le d\le24$, we have $2a\le96/25<A_{23}\le A_d$. For $d\ge25$, we have $2a<4\le A_{25}\le A_d$. The numerical comparisons follow from the binomial formula. Monotonicity of $A_d$ follows because adding an independent sign cannot decrease the absolute mean. Also $K<3$ and $d+1\ge24$ give $4a<d/K$. Both endpoint comparisons are strict, and the nonnegative interpolation exponents $2-p$ and $p-1$ sum to $1$. Hence $L^p>(2a)^{2-p}(4a)^{p-1}=2^p a$, so $L>C_{d,p}$.
+
+::: {.remark #rem-appe-euclidean-endpoint-projection-gap title="A Low-Dimensional Projection Gap from the Euclidean Endpoint"}
+In dimension $d=9$, the hull argument gives the Euclidean reconstruction bound $C_{9,2}=6/\sqrt5$. For the same problem, [@thm-appe-hilbert-global-sub-jung] gives $R=241361/100000$. The absolute projection constant lies between them, with $R<315/128<C_{9,2}$. Its exact value follows from Rutovitz's formula for real Euclidean space (literature result, not formalized in this book). Writing $H_d=\lambda(\ell_2^d)$, the formula gives $H_d=d\,\Gamma(d/2)/(\sqrt\pi\,\Gamma((d+1)/2))$. [Rutovitz, 1965](https://doi.org/10.1112/jlms/s1-40.1.241) · [Defant et al., Eq. (5)](https://arxiv.org/abs/2405.12123)
+
+**Hand derivation.** For $1\le p\le2$ put $D=d^{1/p-1/2}$. Since $\|x\|_2\le\|x\|_p\le D\|x\|_2$, every triangle defect of $\ell_p^d$ norm at most $1$ also has Euclidean norm at most $1$. Take the potential provided by the Hilbert bound and measure its edge residuals in $\ell_p^d$. This gives a reconstruction bound of $DR$. In the other direction, $\lambda(\ell_p^d)\ge H_d/D$. To see this, let $J_2,J_p$ be the embeddings in the respective canonical $\ell_\infty$ spaces. Extend the maps $J_2x\mapsto J_px$ and $J_px\mapsto J_2x$ coordinatewise by Hahn–Banach to operators $A,B$ of norms at most $D,1$, respectively. Given any projection $P$ onto $J_p(\ell_p^d)$, the operator $BPA$ maps into $J_2(\ell_2^d)$ and fixes that subspace. Thus $H_d\le D\|P\|$, and taking the infimum gives the claimed estimate.
+
+Consequently, whenever $d^{2/p-1}R<H_d$, this potential has a residual bound strictly below $\lambda(\ell_p^d)$. The formula gives $H_9=315/128$, $H_{10}=512/(63\pi)$, and $H_{d+2}/H_d=(d+2)/(d+1)$. Both initial values exceed $R$. Hence in each dimension $d\ge9$ there is a projection gap at $p=2$ and throughout the left neighborhood specified by the strict inequality.
+:::
+
+::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
+For $5\le d\le22$ and $1\le p\le2$, which sharper reconstruction bounds can establish a strict gap at parameters still uncovered by the hull bounds and the Euclidean comparison above?
+:::

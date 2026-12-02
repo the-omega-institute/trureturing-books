@@ -296,6 +296,8 @@ Compared with the [address-55 loops with identical per-leg clocks](appendix-g-s-
 
 In the later [exact flagged TFT identity (FP3)](#ou-body-holonomy-finite-phase-parity), under the original coherent spin interface, retaining the same arithmetic base law, calibration, slot targets and registered frame makes words of equal length share $G=G_0^m$ and hence the entire $\Theta_G$, including its action with arbitrary auxiliary systems. Its $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ depends on the path through $G$. Even the [seven global linear means](#ou-body-holonomy-seven-linear-global), which recover the full matrix with its signed gain, cannot separate these histories; (PO7) adds a record of the route. The frozen classical critical-line theorem [@thm-ou-ch03-imported-rh] supplies $\operatorname{Re}\rho=1/2$ for the arithmetic law. Equations (PO1)–(PO8) use the actual metric, waist symmetry and the specified schedule. [Common RH arithmetic investigation](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
+The [three-mark readout](#ou-body-holonomy-path-fed-parity) uses these local forms to set the three slots, turning (PO6) into an exact finite experiment with only total parity disclosed.
+
 ## The fixed pair and the call-budget theorem {#ou-body-holonomy-call-theorem}
 
 Use G.12's actual one- and two-join routes and their common direct return, with $X=1$ and $M=Y=1/10$. At each scale $\eta$ fix the two registered alternatives $G_1,G_2$. Choose known orthogonal unit vectors $v,w$ with $n=v\times w=L^{-1}d/\|L^{-1}d\|$. Fix an admissible $\lambda>0$ and set $y_0=v,z_0=w$ in the forward composite $XY^{-1}(S_jZ)$: use left slot coefficients $x=\lambda w$, $y=\lambda v$, $z=\lambda w$, keeping all right phases at $\pi/2$ before inversion of the middle label. These phases are common to both alternatives. Put
@@ -515,6 +517,85 @@ Since $\mathbf1_{\{F=f\}}=(1+fF)/2$, each block has trace $\operatorname{Tr}(A)/
 
 The frozen classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line input for the actual zeros; the [fixed-frequency Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives
 $m_p(T)=a_T\ell_p+O(e_T)$. Hence all three left calibration coordinates are nonzero at sufficiently high cutoff, with $|m_p(T)|\asymp a_T\asymp1/\log T$. For example, fixing $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ makes $c=\lambda q$ feasible for every unit direction $q$ at sufficiently high $T$, since $\sum_p|q_p|\le\sqrt3$. A particular finite $T$ still requires calibration by (FP1), using the actual $m_p(T)$ rather than its asymptotic main term. Arithmetic estimates provide nonvanishing and scale; the cancellations in (FP2)–(FP3) are finite probability algebra. Chapter 15's [shared-ordinate obstruction across three slots](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) and [Walsh compression of native addresses](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression) change slot dependence or record address characters, respectively. Here the base slots remain independent; the addition is exact selection by controlled phases with only one recorded total sign.
+
+### Three local path marks drive the three-slot readout {#ou-body-holonomy-path-fed-parity}
+
+`ARGUED / MODEL` Feeding the third-order integral in (PO6) into the slot coefficients of (FP3) recovers the earliest separating fixed-spatial-form degree on the equal-clock, equal-full-spin-return pair $ABBA/BAAB$. Use a commonly calibrated private local sensor and a two-qubit spin register stationary at $P$. The sensor stores three chronological marks along the path. After return they set $Z,Y^{-1},X$ in order, with only total parity and the final quantum output disclosed.
+
+**Common sampling and the ordered moment.** Choose $\alpha,\beta$ in (PO4) as $J$-mirrored forms, nonnegative along their respective paths. For any positive word $W$ of length $m$, put $a_W(t)=\alpha(\dot\gamma_W(t))$ and $b_W(t)=\beta(\dot\gamma_W(t))$. The common block schedule makes $a_W+b_W$ the same function for every word, with integral $m$. Draw three independent times from the common density $\rho(t)=(a_W(t)+b_W(t))/m$ and sort them as $t_1<t_2<t_3$. The density is continuous, so ties have probability zero. Mark $A$ where $a_W>0$ and $B$ where $b_W>0$, assigning zero-density points arbitrarily. For the ordered marks $L_1,L_2,L_3$, set $r_1=\mathbf1_{L_1=A}$, $r_2=\mathbf1_{L_2=B}$ and $r_3=\mathbf1_{L_3=A}$. Then
+
+$$
+q_W=\mathbb E(r_1r_2r_3)
+=\frac{6}{m^3}I_{\alpha\beta\alpha}(\gamma_W),
+\qquad q_{ABBA}=\frac3{16},\quad q_{BAAB}=0.
+\tag{PF1}
+$$
+
+The sorted density is $6\prod_i\rho(t_i)$. Multiplication by the three mark indicators replaces its numerator by $a_W(t_1)b_W(t_2)a_W(t_3)$, proving (PF1) from (PO4). In $ABBA$ the first and last $A$ contribute $1$ each and the middle two $B$ blocks contribute $2$, giving the value $2$ in (PO6). Both paths use the same sensor, normalization, time density and starting event.
+
+**Conditional slots and the complete channel.** Fix a left prime $p$ and its registered axis $e$, and write $\mu=m_p(T)$, using the same finite base law and calibration for both paths. In slot $i$ set
+
+$$
+\Pr(F_i=f\mid\varepsilon,L_1,L_2,L_3)
+=\frac{1+f\operatorname{sgn}(\mu)r_i\varepsilon_p}{2},
+\qquad \operatorname{sgn}(0)=0.
+\tag{PF2}
+$$
+
+This is the singleton target $c_i=|\mu|r_i e/a_T$ in (FP1). When $\mu\ne0,r_i=1$, it lies exactly on the feasibility boundary, with conditional probabilities $0$ or $1$. Use a private fair sign when $r_i=0$ or $\mu=0$. Draw the base zero, offsets, toggles and auxiliary randomness independently across slots and independently of the route, times and input. Conditional on the marks, this gives the independent slot laws of (FP3). Define $F_2$ before inverting all six middle phases. The register has identity evolution during the route and executes the three native slots after return, each for the common positive duration $\delta_{\rm nat}$.
+
+By (FP2), each sign-weighted slot has Bloch block $|\mu|r_i[e]_\times/2$, transposed in the middle slot. Since $[e]_\times[e]_\times^{\mathsf T}[e]_\times=[e]_\times$, the channel conditional on the marks and total parity $F=F_1F_2F_3=f$ is
+
+$$
+\mathcal C_{r,f}(A)=\mathcal D_4(A)
++f\frac{|\mu|^3r_1r_2r_3}{8}
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A).
+\tag{PF3}
+$$
+
+Apply slot independence conditional on the marks and then average (PF1). The complete output on arbitrary inputs and ancillary systems is
+
+$$
+\begin{aligned}
+\Upsilon_W(A)&=\frac12\sum_{f=\pm1}|f\rangle\langle f|\otimes
+\left[\mathcal D_4(A)+f d_W
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A)\right],\\
+d_W&=\frac{|\mu|^3q_W}{8}
+=\frac{3|\mu|^3}{4m^3}I_{\alpha\beta\alpha}(\gamma_W),\\
+d_{ABBA}&=d=\frac{3|m_p(T)|^3}{128},\qquad d_{BAAB}=0.
+\end{aligned}
+\tag{PF4}
+$$
+
+Total parity is fair for every input, and discarding it gives $\mathcal D_4$. The joint law of the three times is independent of the path. The returns and complete clock profiles agree separately by (PO1)–(PO3), and (FP2) also makes native labels uniform conditional on the marks. The register's total proper and reference times are both $t_{\rm p}+mD+3\delta_{\rm nat}+t_{\rm r}$, and the carrier's proper time is $t_{\rm p}+\int_0^{mD}\sqrt{1-v(t)^2/c^2}\,dt+3\delta_{\rm nat}+t_{\rm r}$. These times are independent of marks and native labels. The model places private sensing, buffering and setting within this common schedule, and supplies the observer with total parity and the final output. Equal predetermined call counts preserve equal total times.
+
+**An exactly accessible ternary experiment.** Choose unit axes $a,b$ with $e\times a=b$, and let the known channel $Q$ rotate Bloch vectors through $\pi/2$ about $e$. On the left register the $f=+1$ conditional channel is $Q\circ\Psi_d$, where $\Psi_d$ has Bloch matrix $\operatorname{diag}(d,d,0)$ in $(a,b,e)$. This is the Pauli mixture with probabilities $1/4+d/2,1/4-d/2,1/4,1/4$ for $I,\sigma(e),\sigma(a),\sigma(b)$, respectively. For $f=-1$ add output conjugation by $\sigma(e)$. Thus drawing
+
+$$
+P_d(+)=\frac14+\frac d2,\qquad
+P_d(-)=\frac14-\frac d2,\qquad P_d(0)=\frac12
+\tag{PF5}
+$$
+
+exactly simulates (PF4) by path-independent processing. The signs $+,-$ select the first two Pauli operations, and $0$ selects fairly between the other two. Generate a fair flag, apply its conjugation and then $Q$, and depolarize the right subsystem. Here $0\le d\le3/(16\pi^3)<1/2$, since $|m_p(T)|\le2/\pi$, so every probability is valid. Conversely, prepare a Bell state of the left register and an auxiliary qubit on each call, undo the flag conjugation and $Q$, measure in the Bell basis, and merge the two outcomes for $\sigma(a),\sigma(b)$ into $0$. This extracts (PF5) exactly. The right register may start in $I_2/2$. This preparation and readout make the ternary variable accessible.
+
+**Optimal risk at every finite call count.** Redraw the three times and all arithmetic randomness independently on every call, retaining the same unknown path. The simulator turns any policy with at most $n$ calls, arbitrary ancillas, entanglement, adaptation and stopping into common processing of $P_d^{\otimes n}$ or $P_0^{\otimes n}$. Pad a stopped policy with unused samples. The Bell experiment extracts every ternary sample, attaining the data-processing bound. The optimal equal-prior average error is exactly
+
+$$
+\begin{aligned}
+R_n^*&=\frac{1-\operatorname{TV}(P_d^{\otimes n},P_0^{\otimes n})}{2}\\
+&=\frac12\sum_{k_++k_-+k_0=n}
+\frac{n!}{k_+!k_-!k_0!}\,4^{-(k_++k_-)}2^{-k_0}
+\min\{1,(1+2d)^{k_+}(1-2d)^{k_-}\}.
+\end{aligned}
+\tag{PF6}
+$$
+
+In particular, $R_0^*=1/2$ and $R_1^*=1/2-d/4$. Scoring the ternary variable as $+1,-1,0$ gives means $d,0$. A sample-mean threshold at $d/2$ and Hoeffding give $R_n\le\exp(-nd^2/8)$. Also $\chi^2(P_d\Vert P_0)=2d^2$, so $\operatorname{TV}\le\tfrac12\sqrt{(1+2d^2)^n-1}$. For fixed $0<\delta<1/2$, this requires $n\ge\log(1+4(1-2\delta)^2)/\log(1+2d^2)$, and the Hoeffding bound gives the sufficient budget $n\ge8\log(1/\delta)/d^2$. Thus the required budget is $\Theta(d^{-2})$ as $d\downarrow0$. At $d=0$ every budget has risk $1/2$. At $d>0$ the two laws have common support at every finite budget, and their optimal error tends to zero with the call count. For $\delta\ge1/2$, zero calls suffice.
+
+**A finite arithmetic origin and the cutoff scale.** The [positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) gives the first two simple zeros and exhausts the positive zeros below $285$, hence $N(15)=1$. Using the [first-zero interval](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) $14.134725139<\gamma_1<14.134725145$ and $p=2$ gives $m_2(15)=(2/\pi)\cos(\gamma_1\log2)\approx-0.59292196$ and $d\approx0.00488544$, rounded to the displayed digits. Frozen classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line input. The [fixed-frequency Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and [zero counting and normalization](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) give $m_p(T)=a_T\ell_p+O(e_T)$, where $\ell_p=-2\log p/(\pi\sqrt p)\ne0$, $e_T=o(a_T)$ and $a_T\sim1/\log T$. For a fixed prime and path pair, $d\sim3|\ell_p|^3a_T^3/128$, giving call order $(\log T)^6$ at fixed target error. A coordinate with $m_p(T)=0$ gives the baseline channel.
+
+This deduction composes the explicit ordered moment of the [path-order result](https://github.com/the-omega-institute/trureturing-books/pull/5786) with the [three-slot flagged identity](https://github.com/the-omega-institute/trureturing-books/pull/5674). The [seven-mean terminal tomography](https://github.com/the-omega-institute/trureturing-books/pull/5756) reads the shared terminal rotation. The present slot coefficients receive local path marks. Exact simulation and extraction use the environment-parametrized channel method of Wilde, Berta, Hirche and Kaur, *Amortized Channel Divergence for Asymptotic Quantum Channel Discrimination*, [Section VII.2, equations (239)–(249)](https://arxiv.org/html/1808.01498#S7.SS2), [DOI 10.1007/s11005-020-01297-7](https://doi.org/10.1007/s11005-020-01297-7). The TFT working manuscript [*Ordered Rotor Attention on Lifted Affine Triples*, Sections 3–4](https://github.com/the-omega-institute/ternion-field-transformer/blob/abf01150ec56e2dd57547e9f79a4cd697df868dc/paper/main.tex#L103) studies ordered rotor updates in supervised learning. The quantum register, private sensor, storage and common schedule here are explicit `MODEL` assumptions, with (PF1)–(PF6) giving their mathematical consequences. [Common research question](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
 ### One registered identity reference calibrates all nine entries {#ou-body-holonomy-single-reference}
 

@@ -825,7 +825,7 @@ $$
 $$
 在定向基 $(p,U,V)$ 下，圆心与两切点的叉积沿所需切向。圆角弧长为 $R\sin\rho\,\phi$，测地曲率为 $1/(Rs)$。所得路线切向连续，各段解析。
 
-若原矩形的共同无量纲弧长为 $\ell$，每条圆角闭路的长度为 $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$。选共同速率 $v=\sin\rho$，其洛伦兹因子满足 $\Gamma v=s$。长度为 $n$ 的选路词具有同一终点和速度，坐标用时均为 $n\ell_\delta/v$，固有时均为 $n\ell_\delta/s$。圆角上的固有加速度模为 $s/R$，测地段为零，接合时刻可发生跳变。在这族路线上，共同重标固有时即可与可加对数钟的标签对齐。
+若原矩形的共同无量纲弧长为 $\ell$，每条圆角闭路的长度为 $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$。选共同速率 $v=\sin\rho$，其洛伦兹因子满足 $\Gamma v=s$。长度为 $n$ 的选路词具有同一终点和速度，坐标用时均为 $n\ell_\delta/v$，固有时均为 $n\ell_\delta/s$。圆角上的固有加速度模为 $s/R$，测地段为零，接合时刻可发生跳变。在这族路线上，共同重标固有时即可与可加对数钟的标签对齐。 在[转向时间下界](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-vector-acceleration)中可见给定加速度预算所允许的圆角速率。
 
 `ARGUED` 以 $T$ 记空间单位切向。从陀螺量消去沿 $T$ 的规范助推，得到空间静止向量 $w$。助推后的陀螺量时间分量为 $\Gamma v(w\cdot T)$，空间分量为 $w+(\Gamma-1)(w\cdot T)T$。代入恒速下的 Fermi–Walker 方程，按空间弧长求导得
 $$

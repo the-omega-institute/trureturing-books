@@ -539,3 +539,74 @@ The exact rational products and positive Gram pivots are checked by the followin
 ~~~sh
 python3 books/omega-unification/replay/rational-spin-context.py
 ~~~
+
+### Six equal-clock traces determine tangent transport {#ou-actual-six-tangent-traces}
+
+`ARGUED` Use the actual four inverse-Gauss vertices with unit normals $N_i/\sqrt{50}$, where $N_i$ are $(1,7,0,0)$, $(-1,7,0,0)$, $(1,0,7,0)$, and $(1,0,0,7)$. Write $L=0120$ and $R=0130$. Reflection exchanging the third and fourth coordinates fixes the common edge and maps $L$ to $R$. It preserves each corresponding physical leg duration at common constant speed and each corresponding normal overlap. Thus the six words
+$$
+LLLL,\quad LLRR,\quad LRRR,\quad RLRL,\quad RRLL,\quad RRLR
+$$
+have identical ordered physical and normal clock data. [Actual inverse-Gauss loops and bilateral rotation](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+For a leg $i\to j$ use the positive normalization of $50+\overline{N_j}N_i$. In the closed based tangent coordinate $X=(N_0/\sqrt{50})Y$, the ambient bilateral product $X\mapsto AXB$ becomes $Y\mapsto B^{-1}YB$, since the base normal is fixed. Thus later factors multiply on the left in the lift. The unnormalized leg products for $L,R$ are $9800 A,9800 B$ with $A=(50,0,7,1)$ and $B=(50,0,-1,7)$. Both have norm squared $2550$. The integer word products $D_i$ using $A,B$ therefore give unit lifts $D_i/2550^2$.
+
+For a registered based unit return $q$, appending the $i$th control gives normalized tangent trace $[4(c_i\cdot q)^2-1]/3$, with $c_i=\overline{D_i}/2550^2$. The trace identity follows from the rotation of the imaginary quaternion space by conjugation. Exact rational calculation shows every four-row set spans. Every pair of complementary triples has normal lines with nonzero mutual inner product. The replay checks the fifteen four-row determinants and ten complementary cofactor-normal dot products modulo $101$. Conjugating all rows is a common orthogonal transformation, so those tests can use the $D_i$ directly.
+
+If $q,r$ have the same six traces, set $u=q-r$, $v=q+r$. Then $u\cdot v=0$ and $(c_i\cdot u)(c_i\cdot v)=0$ for each row. If both vectors are nonzero, assign every row to one of the vectors to which it is perpendicular. Each side has at most three rows by the four-row spanning property, so the two groups have three rows each. The two vectors then lie on complementary normal lines, which have nonzero mutual inner product. It follows that $r=\pm q$. This is precisely equality of registered tangent transport. For open paths with common endpoints, apply the same test after a shared closure.
+
+Six is minimal for fixed scalar continuation traces on the full unit-quaternion carrier modulo sign. Given at most five rows, split them into groups of sizes at most two and three. Choose nonzero $v$ perpendicular to the three-row group and nonzero $u$ perpendicular to $v$ and to the other group. The two vectors $(v+u)/\sqrt{|u|^2+|v|^2}$ and $(v-u)/\sqrt{|u|^2+|v|^2}$ give equal squared measurements and represent different rays.
+
+The same certificate gives a uniform separation bound. For orthogonal unit vectors $u_0,v_0$, write $b=\max_i|(c_i\cdot u_0)(c_i\cdot v_0)|$. Assign each row to a factor of magnitude at most $\sqrt b$. The replay bounds all three-row and four-row smallest nonzero singular values from below by $s_3=1/173$ and $s_4=1/700$. It bounds all complementary unit normal dot magnitudes from below by $c=3/100$. If a group has at least four rows then $s_4\le 2\sqrt b$. In a $3+3$ partition each assigned vector is within Euclidean distance $\sqrt{6b}/s_3$ of a choice of unit normal, by projecting onto the normal line and choosing its closest sign. Since $u_0,v_0$ are perpendicular, $c\le2\sqrt{6b}/s_3$. Thus $b\ge\min(s_4^2/4,c^2s_3^2/24)>1/900000000$. Applying this to the normalized difference and sum of $q,r$ gives
+$$
+\max_i\big|\operatorname{tr}(U_iU_q)/3-\operatorname{tr}(U_iU_r)/3\big|
+\ \ge\ \frac{\min(\|q-r\|,\|q+r\|)}{500000000}.
+$$
+Here $\|q-r\|\|q+r\|\ge\sqrt2\min(\|q-r\|,\|q+r\|)$ and the trace factor is $4/3$. The bound includes coincident rays by continuity.
+
+Twelve forward triangles per control give a stronger bound with the same six scalar readings. In chronological order take $(RRRRRRRLRRRR,RRRRLLLLLLLL,LRRRRRLLLLLR,LLRLLLLLRRLR,RRRRRRRRRRLL,LLLLLRRLRRRL)$. The rational Gram tests improve $s_3$ to $7/50$, $s_4$ to $1/25$ and $c$ to $13/20$. In the same formula the output gap is at least the projective chord divided by $1600$.
+
+For integer quaternions $X,Y\ne0$, the same observations give a direct ray test. Their equalities take the form $(D_i\cdot X)^2N(Y)=(D_i\cdot Y)^2N(X)$, using conjugated rows in the observation convention and squared norm $N$. Pick a row with $\beta=D_i\cdot X\ne0$ and let $\alpha=D_i\cdot Y$. Then $\alpha^2N(X)=\beta^2N(Y)$ and $\alpha\ne0$. The integer vectors $\alpha X-\beta Y$ and $\alpha X+\beta Y$ are orthogonal. Each row evaluates to zero on one of them by the same difference-of-squares identity. The complementary row proof implies one vector vanishes, giving integer ray multipliers. The converse follows by quadratic scaling.
+
+~~~sh
+python3 books/omega-unification/replay/rational-six-tangent-traces.py
+~~~
+
+## Exact aggregate clocks for rational marked closures {#ou-actual-rational-swapped-closure}
+
+`ARGUED` In the actual induced-geodesic pair let $\varepsilon$ be its small path scale and $U_1,U_2$ its common-frame transports. The relative matrix has form $U_1^{-1}U_2=I+\varepsilon^2A+O(\varepsilon^3)$, with $A\ne0$ for the matched shape $(1,1,4)$. In the normal chart, the leading three-leg polygon is built from orthogonal chords $u,v,z$ with these lengths. Its oriented area vector is $(u\times v+u\times z+v\times z)/2$, with projection $ABC/(2\sqrt{A^2+B^2+C^2})=\sqrt2/3$ along the common chord $u+v+z$. The area of the closed two-leg path is perpendicular to this chord. The Gauss normal connection coincides with ambient tangential projection, so these area vectors are the second-order transport generators. [Matched induced-geodesic paths](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-matched-orthogonal-clocks)
+
+Sample every smooth physical leg at arclength steps at most $\delta=\varepsilon^2$, keeping all joins. Replace each segment by the inverse Gauss path of the minor arc between its sampled normals. In the regular neighborhood their transport difference is $O(\delta^2)$ per segment by the parallel-transport equation. The length difference is also $O(\delta^2)$. In regular coordinates the two curves have the same endpoints and their unit-interval derivatives differ by $O(\delta^2)$ by bounded Christoffel symbols and bounded derivatives of the Gauss map. Perturb the sampled vertices by $O(\eta)$ with $\eta=\varepsilon^4$ to rational registered cleared normals, sharing the rational endpoint choices. The acute rotor formula and normalized chord curves are uniformly Lipschitz in the endpoint normals, including in their first parameter derivatives. This gives an extra $O(\eta)$ error in length and transport per segment. The common endpoint registrations can be continued to the nearby rational normals along the same short normal connector. Summing over $O(\varepsilon/\delta)$ segments gives errors $O(\varepsilon^3)$ in both length and transport.
+
+Call the new spatial transports $V_1,V_2$ and lengths $L_1,L_2$. Walk route 2 forward followed by route 1 backward, or route 1 forward followed by route 2 backward. Their exact length is $L_1+L_2$ in both orders. A common constant subluminal speed therefore gives the same coordinate and proper elapsed time. Their aggregate products of positive normal overlaps are equal because edge reversal preserves overlap and the two paths use the same edge multiset. The transports are $W=V_1^{-1}V_2$ and $W^{-1}$, giving
+$$
+W-W^{-1}=2\varepsilon^2A+O(\varepsilon^3).
+$$
+The chronological overlap lists follow the order of the two blocks. The construction realizes the relative information of the two intrinsic geodesics through rational marked paths. The tangent matrices are rational, and the coherent signed lift can keep its exact algebraic half-angle factors.
+
+There is an explicit rational check of the chord-projected component. In the cleared normal basis of the four-vertex graph, use stereographic normals
+$$
+n(x)=\frac{(1-|x|^2/4)m_0+\sum_j x_jm_j}{1+|x|^2/4}.
+$$
+For the three-leg path take vertices with coordinates $0,\varepsilon(1,0,0),\varepsilon(1,1,0),\varepsilon(1,1,4)$. For the two-leg path take $0,\varepsilon(2,-1,2),\varepsilon(1,1,4)$. The signed chord projection matches the leading component above since the two-leg oriented area is perpendicular to the chord. Probe the swapped difference with the unit input $(1,-1,0)/\sqrt2$ and analyzer $(2,2,-1)/3$. After multiplying the scalar reading by $\sqrt2/\varepsilon^2$, the limit is $4/3$. Exact rational rotor evaluations at $\varepsilon=1/20,1/40,1/80,1/160$ verify belt admissibility and place each scaled reading within $10\varepsilon$ of $4/3$.
+
+Adjusting the speeds on the two forward approximants can match both coordinate time and proper time. Fix $0<v_0<c$ and use the common coordinate time $T=L_0/v_0$, where $L_0$ is the original common continuum length. Write $v_s=L_s/T$ and $v_l=L_l/T$ for the mean speeds, and travel at constant $v_l$ on the longer route. Give the shorter route a symmetric speed interval $[v_s-a,v_s+a]\subset(0,c)$ and keep its mean speed at $v_s$. Put $f(v)=\sqrt{1-v^2/c^2}$. With piecewise constant speeds, the attainable proper time divided by $T$ fills exactly the interval
+
+$$
+\left[\frac{f(v_s-a)+f(v_s+a)}{2},\,f(v_s)\right].
+$$
+
+The chord of the concave function $f$ gives the lower bound, attained by spending half the time at each endpoint speed. Constant speed attains the upper bound. Decreasing the two deviations from the mean continuously sweeps the interval. For $v_l>v_s$ sufficiently close to $v_s$, the lower endpoint decreases strictly with $a$. Equating it to $f(v_l)$ gives the minimum amplitude
+
+$$
+a_{\min}^2=\frac{(c^2-v_l^2)(v_l^2-v_s^2)}{c^2-v_l^2+v_s^2}.
+$$
+
+Squaring the equation $f(v_s-a)+f(v_s+a)=2f(v_l)$ twice gives this expression. Equal mean speeds permit constant speed on both routes. For smooth speed profiles, $a_{\min}$ is the infimum. At any slightly larger admissible amplitude a smooth, mean-preserving approximation of the two constant segments puts the average proper-time rate below the target. Continuously reducing the amplitude then reaches the exact target.
+
+Here $v_l-v_s=O(\varepsilon^2)$, so $a_{\min}=O(\varepsilon)$. For instance, the profile $v_s+a\cos(2\pi t/T)$ has average proper-time rate $f(v_s)+a^2 f''(v_s)/4+O(a^4)$. It also needs an amplitude of order at most $\varepsilon$, with ratio to $a_{\min}$ tending to $\sqrt2$ as the positive speed gap goes to zero. The tangential acceleration of this smooth profile is $O(1)$. Spatial transport follows the geometry of each route.
+
+The rational arc readouts can be reproduced by the following replay.
+
+~~~sh
+python3 books/omega-unification/replay/rational-swapped-arc-replay.py
+~~~

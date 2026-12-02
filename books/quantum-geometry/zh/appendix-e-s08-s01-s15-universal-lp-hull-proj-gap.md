@@ -1,0 +1,222 @@
+# E.8.1.15 $\ell_p^d$ 凸包半径的改进与弦图重构的严格投影间隙 {#sec-appe-universal-lp-hull-proj-gap}
+
+给定有限弦图上的反对称增益，若每个三角形的回路缺陷至多为 $1$，一个顶点势能把全部边的残差压到多小？把前驱给出的候选势看成点云，在其凸包内取中心，就能把半径界转化为重构界。对于实 $\ell_p^d$，这个方法给出低于绝对投影常数的重构上界，适用于 $d\ge23$、$1\le p\le2$，包括两个端点。
+
+设 $V$ 为有限顶点集，$G$ 为其上的简单弦图，邻接记为 $x\sim_G y$。对实赋范空间 $E$，本节称 $g:V\times V\to E$ 为容许增益，如果对所有 $x,y\in V$ 都有 $g(y,x)=-g(x,y)$，且每个有序三角形都满足 $\|g(x,y)+g(y,z)-g(x,z)\|\le1$。这里的三角形条件是 $x\sim_G y$、$y\sim_G z$、$x\sim_G z$。对势 $u:V\to E$，记 $R_u(x,y)=g(x,y)+u(x)-u(y)$。以下 $d$ 为自然数，$p$ 为实数。实坐标空间 $\ell_p^d$ 取范数 $\|x\|_p=(\sum_i |x_i|^p)^{1/p}$。当 $d\ge1$、$1\le p\le2$ 时，记 $C_{d,p}=2(2d/(d+1))^{1/p}$。$\lambda(E)$ 表示实赋范空间 $E$ 的绝对投影常数，其定义见下文。
+
+::: {.theorem #thm-appe-lp-hull-chordal-projection-gap title="弦图重构的严格投影间隙" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_strictly_below_absProjConst"}
+设 $d\ge23$，$1\le p\le2$，$V$ 为有限集，$G$ 为其上的简单弦图，$g$ 为取值于 $\ell_p^d$ 的容许增益。存在势 $u:V\to\ell_p^d$，使得对每条有向边都有 $\|R_u(x,y)\|_p\le C_{d,p}$，且 $C_{d,p}<\lambda(\ell_p^d)$，其中 $\lambda$ 为绝对投影常数。
+:::
+
+::: {.proof #pf-appe-lp-hull-chordal-projection-gap}
+由 [@thm-appe-lp-hull-chordal-cap] 得到残差上界为 $C_{d,p}$ 的势。符号矩估计给出 $C_{d,p}<\lambda(\ell_p^d)$，覆盖 $1\le p\le2$ 的整个区间。[与投影常数的比较](#sec-appe-lp-hull-fourth-moment)
+:::
+
+## E.8.1.15.1 凸包中心如何控制边残差
+
+::: {.theorem #thm-appe-lp-hull-chordal-transfer title="从凸包半径到弦图重构" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.chordal_reconstruction_le_four_mul_hull_radius"}
+设 $E$ 为实赋范空间，$V$ 为有限集，$G$ 为其上的简单弦图，$g$ 为取值于 $E$ 的容许增益。设 $r\in\mathbb R$ 且 $r\ge1/2$。假定每个非空有限集 $S\subset E$ 只要满足 $\|x-y\|\le2$（对所有 $x,y\in S$），就存在 $c\in\operatorname{conv}S$，使 $\|y-c\|\le2r$ 对所有 $y\in S$ 成立。则存在势 $u:V\to E$，使 $\|R_u(x,y)\|\le4r$ 对每条有向边成立。
+:::
+
+::: {.proof #pf-appe-lp-hull-chordal-transfer}
+在每个连通分量内从根做广度优先分层。考察由第 $k$ 层及更外层诱导的子图的一个连通块。其在第 $k-1$ 层的邻居构成影子。若两个影子顶点不相邻，可分别取内部经过该块的最短路，和内部完全位于第 $k-2$ 层以内的最短路。后者可由两端到根的最短路得到一条候选路。两条路的内部至少相隔两层，故合起来形成长度至少为四的无弦环。因此影子是团。
+
+对于同层相邻顶点，其前驱集均在同一块的影子中，且必有一方包含于另一方。否则两个独有前驱在影子团中相邻，加上原边就形成无弦四边形。当 $k\ge2$ 时，当前影子的顶点同属一个父块，且两两相邻。它们的非空前驱集按包含关系排成一列，故最小集合中的任一顶点 $a$ 都是在父块影子中的共同前驱。第一层用根作锚点。令 $A$ 为沿锚点链从根累积到 $a$ 的增益。对顶点 $x$ 的任一前驱 $q$，候选势为 $A+g(a,q)+g(q,x)$。同一顶点的两个候选势之差是两个三角缺陷之差，重合顶点的缺陷为零，故点云直径至多为 $2$。以其凸包中心作为该顶点的势，根的势取 $0$。
+
+跨层边从根出发时，误差至多为 $2r$。对于其余跨层边，后一层点云中经该边得到的候选值，是前一层点云中以后一块锚点为前驱的候选值平移该边增益的结果。残差是两个中心误差之差，范数至多为 $4r$。对同层边，取较小前驱集的凸组合。每个候选值沿边平移后，与较大点云的对应候选值相差至多一个三角缺陷。因此凸组合的误差至多为 $1+2r\le4r$。反向边的残差互为相反数，各连通分量的势可直接合并。
+:::
+
+求半径时先处理至多 $d+1$ 个点。对这些点，若每组概率权重对应的重心都满足加权 $p$ 次距离和至多为 $B$，则有一个凸包中心到每个点的 $p$ 次距离都至多为 $B$。理由是，凸包上距离幂的逐坐标上界构成闭凸上集。若常向量 $(B,\ldots,B)$ 落在外面，分离泛函的系数因上闭性而非负，归一化后就是一组概率权重。在这组权重的重心处，加权界与严格分离矛盾。最后对各点以 $B$ 为距离幂上界的球与原凸包取交，用 Helly 定理。任意至多 $d+1$ 个这样的凸集都有共同点，即所选点的凸包中心，故全体凸集也有交点。
+
+::: {.theorem #thm-appe-lp-hull-chordal-cap title="$1\le p\le2$ 的弦图重构界" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_le"}
+设 $d\ge1$，$1\le p\le2$，$V$ 为有限集，$G$ 为其上的简单弦图，$g$ 为取值于 $\ell_p^d$ 的容许增益。存在势 $u:V\to\ell_p^d$，使每条有向边都满足 $\|R_u(x,y)\|_p\le C_{d,p}$。
+:::
+
+::: {.proof #pf-appe-lp-hull-chordal-cap}
+对 $1<p\le2$，令 $a=p-1$、$f(t)=\operatorname{sgn}(t)|t|^a$。同号时，$t^a$ 的次可加性给出 $|f(x)-f(y)|\le|x-y|^a$。异号时，对两个绝对值取中点并用凹性，得 $|f(x)-f(y)|\le2^{1-a}|x-y|^a$。若 $\sum_i w_i z_i=0$，以 $w_iw_k$ 为权重展开 $(z_i-z_k)(f(z_i)-f(z_k))$ 的两两求和，得到 $2\sum_i w_i|z_i|^p$。再用 $|f(x)-f(y)|$ 的上界，得 $\sum_{i,k}w_iw_k|z_i-z_k|^p\ge2^{p-1}\sum_i w_i|z_i|^p$。在 $p=1$ 时，写成 $z_i=\sum_k w_k(z_i-z_k)$ 并应用三角不等式，即得同一不等式。
+
+将标量的加权两点估计逐坐标相加，得到 $2^{p-1}$ 倍的重心加权代价至多为加权两两距离幂和。若云的直径至多为 $D$，后者至多为 $(1-\sum_i w_i^2)D^p$，因为对角项为零。由柯西–施瓦茨不等式，至多 $d+1$ 个权重时有 $\sum_i w_i^2\ge1/(d+1)$。凸分离和 Helly 归约于是给出凸包内的半径幂上界 $2^{1-p}dD^p/(d+1)$。令 $D=2$ 并取 $p$ 次根，得到半径上界 $2r=(2d/(d+1))^{1/p}$。由 $d\ge1$ 得 $2r\ge1$，可用 [@thm-appe-lp-hull-chordal-transfer]，其残差界 $4r$ 即 $C_{d,p}$。
+:::
+
+## E.8.1.15.2 指数 $2$ 两侧的半径改进
+
+对 $1<p<2$，若上面的重心代价逼近其上界，则权重接近均匀，各坐标的中心化绝对值也接近常数。这会逼出一个近乎正交的方形符号矩阵。对 $p>2$，最小点权重则进入对偶的两点估计，与权重偏离均匀时的损失共同决定改进量。
+
+记 $m=d+1$，并令 $B_{d,p}=2^{1-p}(1-1/m-(p-1)(2-p)/(280m^2))$。
+
+::: {.theorem #thm-appe-lp-hull-strict-chordal-cap title="次二次弦图重构的严格改进" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_strict_lt_two"}
+设 $d+1\ge6$，$4\nmid d+1$，$1<p<2$，$V$ 为有限集，$G$ 为其上的简单弦图，$g$ 为取值于 $\ell_p^d$ 的容许增益。令 $r=B_{d,p}^{1/p}$。存在势 $u:V\to\ell_p^d$，使每条有向边都满足 $\|R_u(x,y)\|_p\le4r$，且 $4r<C_{d,p}$。
+:::
+
+::: {.proof #pf-appe-lp-hull-strict-chordal-cap}
+先证半径界。设 $D$ 是非空有限点集 $S\subset\ell_p^d$ 的直径上界，则 $D\ge0$。若 $D=0$，唯一的点就是中心。若 $D>0$，缩放到直径至多为 $1$。由前一节的归约，只需处理至多 $m$ 个点，允许重复点以补到恰好 $m$ 个指标。设 $H$ 为任意概率权重 $w_i$ 下的重心代价，$P=\sum_{i,k}w_iw_k D_{ik}$ 为两两代价，其中 $D_{ik}=\|v_i-v_k\|_p^p$。
+
+记 $h=(p-1)(2-p)$、$\tau=h/(280m^2)$。设 $A_j$ 是第 $j$ 个坐标的中心化绝对值的最大值。将该坐标的中心化数值除以 $A_j$ 得到 $x_{ij}$，令 $b_j=(2A_j)^p$。若 $A_j=0$，令 $x_{ij}=0$。于是 $|x_{ij}|\le1$，$\sum_i w_i x_{ij}=0$，并且 $b_j>0$ 时有某个 $|x_{ij}|=1$。记 $\mu_j=\sum_iw_i|x_{ij}|$、$v_j=\sum_i w_i(|x_{ij}|-\mu_j)^2$。有
+
+$$
+\begin{aligned}
+D_{ik}&=\sum_j b_j(|x_{ij}-x_{kj}|/2)^p,\\
+2^{p-1}H&=\tfrac12\sum_j b_j\sum_i w_i|x_{ij}|^p,\qquad
+P-2^{p-1}H\ge\tfrac h4\sum_j b_jv_j.
+\end{aligned}
+$$
+
+最后一步来自标量估计。对 $a=p-1$ 和 $x,y\in[-1,1]$，将前一节的带符号幂记为 $f$，则
+
+$$
+|x-y|^p-2^{a-1}(x-y)(f(x)-f(y))
+\ge h\,2^{p-3}(|x|-|y|)^2.
+$$
+
+异号时，令 $s=|x|+|y|>0$、$t=(|x|-|y|)/s$。左侧等于 $s^p(1-((1+t)^a+(1-t)^a)/2)$。由 $u^{a-2}$ 的凸性，括号内函数在 $-1<t<1$ 的二阶导数至少为 $h$，在 $0$ 处的值和一阶导数均为零，故它至少为 $ht^2/2$，端点由连续性得到。再用 $s\le2$。同号时，幂函数的次可加性给出左侧至少为 $(1-2^{a-1})|x-y|^p$。由指数函数的凸性，$1-2^{a-1}\ge(1-a)/2\ge h2^{p-3}$，且此时 $|x-y|\le1$。两数均为零时等式成立。按权重求和时，中心化条件消去交叉项，且绝对值的加权两两平方差为 $2v_j$，从而得到所需的向量估计。
+
+若 $H>B_{d,p}$，则 $1-1/m-2^{p-1}H<\tau$。将左侧写成三项非负量之和，分别是 $\sum_i(w_i-1/m)^2$、$\sum_{i\ne k}w_iw_k(1-D_{ik})$ 和 $P-2^{p-1}H$。因此每一项至多为 $\tau$，并且
+
+$$
+\begin{aligned}
+w_i&\ge c/m,\qquad c=97/100,\\
+\sum_j b_jv_j&\le V_0,\qquad V_0=4\tau/h=1/(70m^2),\\
+\sum_j b_j\sum_i w_i|x_{ij}|^p&\le2.
+\end{aligned}
+$$
+
+第一行用到 $h\le1/4$ 和 $\sqrt{\tau}\le(1-c)/m$。令 $\theta=67/100$，保留 $\mu_j\ge\theta$ 的坐标。由 Jensen 不等式，保留的 $b_j\mu_j^p$ 之和至多为 $2$，故保留的 $b_j$ 之和至多为 $2/\theta^2$。每个舍弃的正权坐标在某一行取到 $|x_{ij}|=1$，故 $v_j\ge(c/m)(1-\theta)^2$。舍弃的 $b_j$ 之和至多为 $mV_0/(c(1-\theta)^2)$。
+
+取 $e_{ij}$ 为 $x_{ij}$ 的符号，零取正号。保留的列令 $T_{ij}=e_{ij}\sqrt{b_j\mu_j^p}/2$，舍弃的列令 $T_{ij}=0$。记 $\widehat D$ 为 $T$ 各行的平方距离矩阵，$J$ 为对角为零、其余为一的矩阵，$\|\cdot\|_F$ 为 Frobenius 范数。函数 $t^p$ 在 $[0,1]$ 上的 Lipschitz 常数至多为 $2$，所以在保留的坐标上，舍入 $x_{ij}$ 为 $e_{ij}\mu_j$ 带来的归一化距离幂误差至多为 $\bigl||x_{ij}|-\mu_j\bigr|+\bigl||x_{kj}|-\mu_j\bigr|$。记 $u_i$ 为保留坐标上 $b_j\bigl||x_{ij}|-\mu_j\bigr|$ 的和。柯西–施瓦茨不等式与 $w_i\ge c/m$ 给出 $\sum_i u_i^2\le(2/\theta^2)mV_0/c$。保留坐标的误差矩阵逐项受 $u_i+u_k$ 控制，舍弃坐标的距离贡献逐项受舍弃权重总和控制。而 $\|D-J\|_F$ 至多为非对角短差的不加权和，后者至多为 $m^2\tau/c^2$。合并得到
+
+$$
+\|\widehat D-J\|_F\le 2E_0
+=\frac{2m}{c}\sqrt{\frac{2V_0}{\theta^2}}
+ +\frac{m^2V_0}{c(1-\theta)^2}
+ +\frac{m^2\tau}{c^2}.
+$$
+
+令 $\bar T$ 为 $T$ 的行均值，$Z=m\|\bar T\|_2^2$。在保留的列中，由 $\sum_i w_i x_{ij}=0$ 得 $|\sum_i w_i e_{ij}|\le\sqrt{v_j}/\mu_j$。把加权符号均值换成均匀均值时，柯西–施瓦茨给出的误差至多为 $\sqrt{m\tau}$。乘以各列的系数，再用欧氏三角不等式、$\mu_j^{p-2}\le1/\theta$ 和保留的 $b_j\mu_j^p$ 总和至多为 $2$，得到
+
+$$
+Z\le\frac m4\left(\sqrt{\frac{V_0}{\theta}}+\sqrt{2m\tau}\right)^2.
+$$
+
+对 $\widehat D$ 和 $J$ 同时作行与列中心化，并乘以 $-1/2$。展开平方距离后，前者是中心化矩阵 $T_c$ 的行 Gram 矩阵，后者是 $(I-\mathbf{1}\mathbf{1}^{\mathsf T}/m)/2$，其中 $\mathbf{1}$ 为全一列向量。正交投影不增大 Frobenius 范数，故这两个矩阵相差至多 $E_0$。在 $\mathbf{1}$ 的正交补内，$T_cT_c^{\mathsf T}$ 的特征值（含零）与 $T_c^{\mathsf T}T_c$ 相同，因此 $\|T_c^{\mathsf T}T_c-I/2\|_F\le E_0$。恢复行均值给列 Gram 矩阵加上范数为 $Z$ 的秩一项。再添加一列 $\mathbf{1}/\sqrt{2m}$，得到方阵 $M$。新列的平方范数为 $1/2$，新列与旧列的内积的平方和为 $Z/2$，在 Gram 矩阵中出现两次。于是
+
+$$
+\|M^{\mathsf T}M-I/2\|_F^2\le(E_0+Z)^2+Z<5/44.
+$$
+
+最后一个不等式由 $m\ge6$、$h\le1/4$ 和上述界得到 $E_0<329/1000$、$Z<27/10000$，再代入即可。
+
+另一方面，$M$ 的每列都是缩放后的符号列。令 $\rho_{jk}$ 为未缩放符号列的内积除以 $m$，$S_0=\sum_{j\ne k}\rho_{jk}^2$。若 $m$ 为奇数，每个内积为奇数，故 $S_0\ge(m-1)/m\ge5/6$。若 $m\equiv2\pmod4$，按负号个数的奇偶性分组，同组列的 Hamming 距离为偶数，内积模 $4$ 余 $2$。至少有 $m(m-2)/2$ 个同组有序对，故 $S_0\ge 2(m-2)/m\ge5/6$。令 $t$ 为各列平方范数与 $1/2$ 的最小值。Gram 误差平方的对角部分至少为 $(1/2-t)^2$，非对角部分至少为 $t^2 S_0$，包括缩放为零的列。将两项之和配方，得到下界 $S_0/(4(1+S_0))\ge5/44$，与上界矛盾。
+
+所以 $H\le B_{d,p}$ 对所有概率权重成立。凸分离和 Helly 定理给出归一化点云的凸包中心，恢复尺度后即有 $\|y-c\|_p^p\le B_{d,p}D^p$ 对所有 $y\in S$ 成立。
+
+设 $b_0=1-1/m-(p-1)(2-p)/(280m^2)$。由 $m\ge6$ 和 $(p-1)(2-p)\le1/4$ 得 $b_0\ge1/2$，因而 $(2r)^p=2b_0\ge1$。在半径估计中取 $D=2$，再用 [@thm-appe-lp-hull-chordal-transfer]。由于 $(p-1)(2-p)>0$，有 $2b_0<2d/(d+1)$，取 $p$ 次根即得严格比较。
+:::
+
+对于 $p>2$ 和 $d\ge1$，用同一个 $m$，定义
+
+$$
+\begin{aligned}
+A&=1-1/m,\qquad \delta=1/(md),\\
+b&=(p-1)(1-2^{p/(p-1)-2})/m,\\
+Q(y)&=\frac{A-\delta y^2}{2(1+b-by)}.
+\end{aligned}
+$$
+
+若 $2\delta\le b(A-\delta)$，令 $y_*=1$。否则取下式。记 $R=Q(y_*)$。
+
+$$
+y_*=\frac{bA}{\delta(1+b)+\sqrt{\delta^2(1+b)^2-b^2 A\delta}}.
+$$
+
+设 $d\ge1$，$p>2$，$S\subset\ell_p^d$ 为非空有限集，$D\in\mathbb R$ 且 $\|x-y\|_p\le D$ 对所有 $x,y\in S$ 成立。存在 $c\in\operatorname{conv}S$，使 $\|y-c\|_p^p\le RD^p$ 对所有 $y\in S$ 成立。并且 $R<A/2$，若 $D>0$，则 $RD^p<(A/2)D^p$。
+
+把小点云补到 $m$ 个指标并取概率权重，令 $\tau$ 为最小权重、$y=1-m\tau$。
+
+先推导两两代价的对偶估计。令 $q=p/(p-1)$、$k=1-2^{q-2}$。对实数 $u_i$，以 $w_iw_j$ 为权重，$|u_i-u_j|^q$ 的加权和至多为 $|u_i+u_j|^q$ 的加权和。为此，将 $|s|^q$ 写成下列积分的正倍数。
+
+$$
+\int_0^\infty (1-\cos(ts))\,t^{-1-q}\,dt.
+$$
+
+余弦差在零点有二次上界，在无穷处有界，故积分收敛。由 $|s|=1$ 缩放得到表示式，$s=0$ 也直接成立。两组加权和相减时，余弦相减给出非负被积函数 $2(\sum_i w_i\sin(tu_i))^2t^{-1-q}$。
+
+对 $x\ge z\ge0$，函数 $(x+z)^q+(x-z)^q-2x^q$ 随 $x$ 非增，因为 $x^{q-1}$ 是凹函数。在 $x=z$ 处，它等于 $(2^q-2)z^q$。将此估计用于两个绝对值，得到
+
+$$
+|u_i+u_j|^q+|u_i-u_j|^q
+\le 2(|u_i|^q+|u_j|^q)-(4-2^q)\min(|u_i|,|u_j|)^q.
+$$
+
+取加权平均并使用余弦积分所得的不等式。被减去的和保留对角项即有下界 $\sum_i w_i^2|u_i|^q\ge\tau\sum_i w_i|u_i|^q$。因此加权差代价至多为 $2(1-k\tau)\sum_i w_i|u_i|^q$。
+
+对中心化标量 $z_i$，取 $u_i=\operatorname{sgn}(z_i)|z_i|^{p-1}$。记 $H_0=\sum_i w_i|z_i|^p$、$P_0=\sum_{i,j}w_iw_j|z_i-z_j|^p$，则 $(z_i-z_j)(u_i-u_j)$ 的加权和为 $2H_0$。Hölder 不等式给出上界 $P_0^{1/p}(2(1-k\tau)H_0)^{1/q}$。若 $H_0>0$，整理后由凸函数 $(1-t)^{-(p-1)}$ 的切线下界得到
+
+$$
+P_0\ge 2H_0(1-k\tau)^{-(p-1)}\ge 2H_0(1+(p-1)k\tau).
+$$
+
+若 $H_0=0$，最后的界由非负性成立。对各坐标求和，就得到点云估计中的因子 $2(1+b-by)$。
+
+固定一个最小权重后，对其余权重用柯西–施瓦茨不等式，得到 $\sum_i w_i^2\ge 1/m+\delta y^2$。去掉对角项后，两两距离幂和至多为 $(A-\delta y^2)D^p$，故代价至多为 $Q(y)D^p$。
+
+$Q$ 的导数与 $bA-2\delta(1+b)y+b\delta y^2$ 同号。该多项式在 $[0,1]$ 严格递减，在 $0$ 处为正。若在 $1$ 处非负，最大值在 $1$ 处取得。否则较小的二次方程根是唯一的最大值点，将其分子有理化即得上式中的 $y_*$。由于 $b,\delta>0$ 且 $A\ge\delta$，在 $y<1$ 时分母大于 $2$，在 $y=1$ 时分子严格小于 $A$，故 $R<A/2$。凸分离和 Helly 归约给出所求中心。$D>0$ 时可乘以正数 $D^p$ 保持严格性，$D=0$ 时点云只有一点，两项乘积皆为 $0$。
+
+## E.8.1.15.3 投影常数与符号平均
+
+设 $X,Y$ 为实赋范空间。给定线性等距嵌入 $e:X\to Y$，到 $e(X)$ 的投影是有界线性算子 $P:Y\to Y$，满足 $P(e(x))=e(x)$ 且 $P(y)\in e(X)$。相对投影常数 $\lambda(e)$ 是这些算子范数的下确界。绝对投影常数 $\lambda(X)$ 取的是典范嵌入 $J_X:X\to\ell_\infty(B_{X^*})$ 的相对投影常数。其中 $B_{X^*}$ 为连续对偶的闭单位球，$(J_X x)(f)=f(x)$，$\ell_\infty(I)$ 为指标集 $I$ 上的有界实函数空间，取上确界范数。Hahn–Banach 定理保证 $J_X$ 等距。
+
+设 $X,Y$ 为实赋范空间，$I$ 为任意指标集，$e:X\to Y$ 与 $i:X\to\ell_\infty(I)$ 为线性等距嵌入。若 $P:\ell_\infty(I)\to\ell_\infty(I)$ 是到 $i(X)$ 的投影，则存在到 $e(X)$ 的投影 $Q:Y\to Y$，满足 $\|Q\|\le\|P\|$。
+
+在 $e(X)$ 上逐坐标用 Hahn–Banach 延拓 $i\circ e^{-1}$，各坐标泛函的范数至多为 $1$，因此合成收缩算子 $S:Y\to\ell_\infty(I)$，满足 $S\circ e=i$。令 $T=i^{-1}\circ P$，则 $T\circ i=\operatorname{id}_X$ 且 $\|T\|=\|P\|$。取 $Q=e\circ T\circ S$，其值域包含于 $e(X)$，在 $e(X)$ 上为恒等，范数界来自算子范数的次乘性。若指标集为空，坐标延拓同样成立。
+
+设 $X$ 是有限维实赋范空间，$Y$ 是实赋范空间，$e:X\to Y$ 是线性等距嵌入。则 $\lambda(e)\le\lambda(X)$。
+
+有限维子空间有有界投影，可将一组基的坐标泛函延拓到环境空间，再用基向量合成投影。因而两个投影范数集合都非空，且以 $0$ 为下界。将到 $J_X(X)$ 的每个投影转移到 $e(X)$，得到 $\lambda(e)$ 至多为该投影的范数，再取下确界。
+
+令 $\Sigma_d=\{-1,1\}^d$，$\mathbb E$ 表示其上的均匀平均。对 $x\in\mathbb R^d$，记 $Z_x(\varepsilon)=\sum_i\varepsilon_i x_i$、$M_d(x)=\mathbb E|Z_x|$，并记 $\mathbf{1}$ 为全一向量。符号嵌入 $i_d:\ell_1^d\to\ell_\infty(\Sigma_d)$ 的值为 $(i_dx)(\varepsilon)=Z_x(\varepsilon)$。逐坐标选取与 $x_i$ 同号的 $\varepsilon_i$，即可达到 $\ell_1$ 范数。
+
+对每个自然数 $d$，都有 $\lambda(i_d)=\lambda(\ell_1^d)$。
+
+对 $J_{\ell_1^d}$ 与 $i_d$ 双向应用上述转移方法，两个下确界互为上下界。有限指标上的上确界范数积与同一指标集的有界函数空间线性等距，沿此等距共轭投影保持范数。论证也适用于 $d=0$ 的零空间。
+
+接下来用迹估计把符号平均转化为投影常数下界。对于 $d>0$、$p\ge1$，设 $L>0$ 满足 $L\|x\|_p\le d^{1/p}M_d(x)$ 对所有 $x$ 成立。令 $X=\ell_p^d$，取范数至多为 $1$ 的符号泛函 $\xi_\varepsilon=d^{1/p-1}Z_{(\cdot)}(\varepsilon)$。其绝对值之和至少为 $c\|x\|_p$，其中 $c=2^d L/d$。于是对 $f\in B_{X^*}$，$cf$ 在符号评价映射的像上可视为 $\ell_1(\Sigma_d)$ 的收缩泛函。由 Hahn–Banach 延拓得到系数 $a_\varepsilon(f)$，满足 $|a_\varepsilon(f)|\le1$ 且 $cf(x)=\sum_\varepsilon a_\varepsilon(f)\xi_\varepsilon(x)$。
+
+若 $P$ 是典范嵌入上的投影，取 $T=J_X^{-1}P$。对上式所表示的函数恒等式应用 $T$，得到 $c\operatorname{id}_X=\sum_\varepsilon T(a_\varepsilon)\xi_\varepsilon$，右边是秩一算子之和。取迹得 $cd\le2^d\|T\|=2^d\|P\|$，故 $L\le\lambda(X)$。
+
+对每个自然数 $d>0$，符号平均给出精确常数。
+
+$$
+\lambda(\ell_1^d)=d\,2^{1-d}\binom{d-1}{\lfloor(d-1)/2\rfloor}.
+$$
+
+令 $A_d=M_d(\mathbf{1})$。坐标换号保持符号平均，故可先取 $|x_i|$。再对所有坐标排列取平均，由 $M_d$ 的凸性得 $M_d(x)\ge(A_d/d)\|x\|_1$。上面的迹估计给出下界 $A_d$。
+
+反过来，定义 $Tf$ 的第 $i$ 个坐标为 $\mathbb E[\varepsilon_i f(\varepsilon)]$。符号协方差为单位阵，故 $Ti_d=\operatorname{id}$。对 $Tf$ 取所有符号评价的最大值，得 $\|Tf\|_1\le A_d\|f\|_\infty$。所以 $i_dT$ 是范数至多为 $A_d$ 的投影。由符号嵌入给出的常数等式，绝对常数恰等于 $A_d$。按正号数 $k$ 分组，$A_d=2^{-d}\sum_{k=0}^d\binom{d}{k}|2k-d|$。利用关于 $d/2$ 的对称性及 $(d-2k)\binom{d}{k}=d(\binom{d-1}{k}-\binom{d-1}{k-1})$，半边求和望远镜消去，即得公式。
+
+## E.8.1.15.4 从四阶矩到严格间隙 {#sec-appe-lp-hull-fourth-moment}
+
+设 $d>0$ 为自然数，$x\in\mathbb R^d$。则
+
+$$
+\frac{\sqrt{\sum_i x_i^2}}{\sqrt{3-2/d}}\le M_d(x).
+$$
+
+设 $S_2=\sum_i x_i^2$。展开并对符号取平均，所有带奇次符号的项消失，所以 $\mathbb E Z_x^2=S_2$，且 $\mathbb E Z_x^4=3S_2^2-2\sum_i x_i^4\le (3-2/d)S_2^2$。最后一步用 $\sum_i x_i^4\ge S_2^2/d$。两次柯西–施瓦茨给出 $S_2^2\le M_d(x)\mathbb E|Z_x|^3$ 及 $(\mathbb E|Z_x|^3)^2\le S_2\mathbb E Z_x^4$。若 $S_2>0$，合并并约去正因子即得结论。若 $S_2=0$，两边均为零。
+
+设 $d\ge23$，$1\le p\le2$。则 $C_{d,p}<\lambda(\ell_p^d)$。
+
+令 $a=2d/(d+1)$、$K=3-2/d$。符号平均的 $\ell_1$ 下界给出 $A_d\|x\|_1\le dM_d(x)$，而四阶矩估计给出 $(d/K)\|x\|_2^2\le dM_d(x)^2$。分别取 $2-p$ 和 $p-1$ 次幂相乘，结合 Hölder 不等式 $\|x\|_p^p\le\|x\|_1^{2-p}\|x\|_2^{2(p-1)}$，得 $L\|x\|_p\le d^{1/p}M_d(x)$，其中 $L=(A_d^{2-p}(d/K)^{p-1})^{1/p}$。端点直接用相应的原不等式。由迹估计得 $\lambda(\ell_p^d)\ge L$。
+
+对 $23\le d\le24$，有 $2a\le96/25<A_{23}\le A_d$，而对 $d\ge25$，有 $2a<4\le A_{25}\le A_d$。两处数值比较来自二项式公式，$A_d$ 的单调性来自加一个独立符号后绝对值平均不会下降。又由 $K<3$ 及 $d+1\ge24$，得 $4a<d/K$。两端都严格，且插值指数 $2-p$ 和 $p-1$ 非负、和为 $1$，故 $L^p>(2a)^{2-p}(4a)^{p-1}=2^p a$，即 $L>C_{d,p}$。
+
+::: {.remark #rem-appe-euclidean-endpoint-projection-gap title="从欧氏端点得到的低维投影间隙"}
+维数 $d=9$ 时，凸包给出的欧氏重构界是 $C_{9,2}=6/\sqrt5$。沿用 [@thm-appe-hilbert-global-sub-jung] 对同一问题给出的界 $R=241361/100000$，两个界把绝对投影常数夹在中间，$R<315/128<C_{9,2}$。中间这个精确值来自 Rutovitz 对实欧氏空间的公式（文献结果，未在本书形式化）。记 $H_d=\lambda(\ell_2^d)$，则 $H_d=d\,\Gamma(d/2)/(\sqrt\pi\,\Gamma((d+1)/2))$。[Rutovitz，1965](https://doi.org/10.1112/jlms/s1-40.1.241)；[Defant 等，式 (5)](https://arxiv.org/abs/2405.12123)
+
+**手工推导。** 对 $1\le p\le2$ 令 $D=d^{1/p-1/2}$。由 $\|x\|_2\le\|x\|_p\le D\|x\|_2$，每个单位预算的 $\ell_p^d$ 三角缺陷在欧氏范数下也至多为 $1$。取上述 Hilbert 定理给出的势，再用 $\ell_p^d$ 范数度量边残差，所得上界为 $DR$。相反方向的比较给出 $\lambda(\ell_p^d)\ge H_d/D$。具体地，用 $J_2,J_p$ 记两空间到各自典范 $\ell_\infty$ 空间的嵌入。把 $J_2x\mapsto J_px$ 和 $J_px\mapsto J_2x$ 逐坐标作 Hahn–Banach 延拓，得算子 $A,B$，其范数分别至多为 $D,1$。对任一到 $J_p(\ell_p^d)$ 的投影 $P$，$BPA$ 的像落在 $J_2(\ell_2^d)$ 上且固定该子空间，故 $H_d\le D\|P\|$。取下确界即得所需估计。
+
+因此，只要 $d^{2/p-1}R<H_d$，这个势的残差界就严格低于 $\lambda(\ell_p^d)$。公式给出 $H_9=315/128$、$H_{10}=512/(63\pi)$ 及 $H_{d+2}/H_d=(d+2)/(d+1)$。两个初值均大于 $R$，故对每个 $d\ge9$，在 $p=2$ 及其下方满足该严格不等式的整个邻域都有投影间隙。
+:::
+
+::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="较低维数的投影间隙"}
+对 $5\le d\le22$ 及 $1\le p\le2$，在上述凸包界与欧氏比较均未给出严格间隙的参数处，哪些更精细的重构界能够建立这一间隙？
+:::
