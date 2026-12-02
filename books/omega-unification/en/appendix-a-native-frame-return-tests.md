@@ -291,6 +291,26 @@ $$
 
 giving exact minimax error $\tfrac12[p_* /(1-A)-A/(1-p_*)]$. Holding $p-a$ fixed makes the overlap gap decrease with $a$. At $a=A$, a one-variable stationary point and the interval endpoints determine the largest gap. [Interchange ambiguity and midpoint witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
 
+## What can squared traces of bilateral gates recover? {#ou-native-bilateral-squared-trace}
+
+`MODEL / ARGUED` Two routes can share endpoints and clock duration while carrying different transports in the same oriented frame. Write the calibrated map as $T(x)=a x\bar b$ for unit quaternions $a,b$. Use the bilateral gates of *Quantum Geometry* `38.18, $G_{\sigma,\tau}(x)=u_\sigma x\bar u_\tau$, where $u_\sigma=(1,\sigma_1,\sigma_2,\sigma_3)/2$. Expansion on the quaternion basis shows that only the scalar term on each side contributes to the trace, so $\operatorname{tr}(G_{\sigma,\tau}T)=4\operatorname{Re}(u_\sigma a)\operatorname{Re}(u_\tau b)$.
+
+Put $K_{\sigma,\tau}=(\operatorname{tr}(G_{\sigma,\tau}T)/4)^2$ and $v_\sigma=\bar u_\sigma$. Since $\sum_\sigma v_\sigma v_\sigma^{\mathsf T}=2I$, halving the row and column sums gives the eight readings $f_\sigma(a)=(v_\sigma\cdot a)^2$ on each side. On one side six Walsh coefficients give the six pairwise coordinate products. With at least three nonzero coordinates, $a_i^2=(a_i a_j)(a_i a_k)/(a_j a_k)$ recovers the ray. With exactly two, their locations and signed product are fixed and their squares can be exchanged. With one, all four coordinate axes give the same readings. In particular, the identity and $x\mapsto i x\bar i$ both fix $1$ and give identical squared-trace tables.
+
+Take a second exposure after appending one known gate. Use the same factor $u=(1,1,1,1)/2$ on both sides, so each side is multiplied by the orthogonal matrix $H=L_u$, whose entries all have magnitude $1/2$. To compare one pair of candidates $a,a'$, put $X=aa^{\mathsf T}-a'a'^{\mathsf T}$. Let $E$ be the sum of the mean squared marginal discrepancies in the two exposures. Orthogonality of the six Walsh characters gives
+$$
+8E=\|\operatorname{off}X\|_F^2+\|\operatorname{off}(HXH^{\mathsf T})\|_F^2 .
+$$
+Here $\operatorname{off}$ retains only off-diagonal entries. Let $D$ be the traceless diagonal subspace. Since $H_{ij}^2=1/4$, $D$ and $H^{\mathsf T}DH$ are orthogonal. The two removed diagonal projections thus account for at most $\|X\|_F^2$, giving
+$$
+\|X\|_F^2\le8E\le2\|X\|_F^2 .
+$$
+The pair $a=1,a'=i$ attains the lower bound. The pair $a=(1,1,1,1)/2$, $a'=(1,1,-1,-1)/2$ attains the upper bound because their squared coordinates agree both before and after multiplication by $H$.
+
+Two exposures recover both factor rays and determine the map up to its overall sign. A registered signed endpoint $Tq=q'$ with $q\ne0$ determines that sign. Alternatively, retain one signed reading at an address maximizing the absolute trace in the first table. The mean square of the raw signed traces over all addresses is one, so the two sign candidates at that address differ by at least two. The identity map attains this uniform lower bound.
+
+For a schedule in which actual positive zeros choose the six prime address bits, use the [depth-one gate frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words). That estimate uses the frozen classical RH, prime phase smoothing and cutoff remainder control. At height $T$, the labeled frequencies $P_T$ counted with analytic multiplicity satisfy $|64P_T-1|\le\varepsilon_T=O(1/\log T)$. At sufficiently large heights every address occurs, so the labels give the original row and column marginals. If the same squared marginal discrepancies in the two exposures are averaged with the schedule frequencies, each summand is nonnegative. The resulting energy obeys $(1-\varepsilon_T)E\le E_T\le(1+\varepsilon_T)E$. Quaternion recovery uses the common frame, and the zero frequencies supply the arithmetic schedule.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)

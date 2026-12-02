@@ -291,6 +291,26 @@ $$
 
 达到，精确极小极大误差为 $\tfrac12[p_* /(1-A)-A/(1-p_*)]$。固定差 $p-a$ 后，轴点积差随 $a$ 递减。取 $a=A$ 后，只需在允许区间内比较单变量驻点及端点。 [交换歧义及中点见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
 
+## 双侧卦门平方迹能恢复什么？ {#ou-native-bilateral-squared-trace}
+
+`MODEL / ARGUED` 两条路线即使共享端点与总钟时，仍可比较它们在同一定向标架中的输运算子。把算子写成 $T(x)=a x\bar b$，其中 $a,b$ 是单位四元数。用《量子几何》`38.18 的双侧门 $G_{\sigma,\tau}(x)=u_\sigma x\bar u_\tau$，其中 $u_\sigma=(1,\sigma_1,\sigma_2,\sigma_3)/2$。在四元基上展开迹，只有两侧均为标量的项有贡献，故 $\operatorname{tr}(G_{\sigma,\tau}T)=4\operatorname{Re}(u_\sigma a)\operatorname{Re}(u_\tau b)$。
+
+记 $K_{\sigma,\tau}=(\operatorname{tr}(G_{\sigma,\tau}T)/4)^2$，$v_\sigma=\bar u_\sigma$。因为 $\sum_\sigma v_\sigma v_\sigma^{\mathsf T}=2I$，行和与列和各除以二，就分别得到两侧八个读数 $f_\sigma(a)=(v_\sigma\cdot a)^2$。在单侧，六个 Walsh 系数给出六组坐标乘积。若有至少三个非零坐标，由 $a_i^2=(a_i a_j)(a_i a_k)/(a_j a_k)$ 恢复射线。若只有两个非零坐标，其位置和带符号乘积已定，而两个平方值可以互换。若只有一个非零坐标，四条坐标轴的全部读数相同。因而恒等映射和 $x\mapsto i x\bar i$ 都固定 $1$，且给出同一张平方迹表。
+
+再用同一个已知门追加一次曝光。取两侧旋子都为 $u=(1,1,1,1)/2$，两侧于是各乘同一个正交矩阵 $H=L_u$，其矩阵项的绝对值均为 $1/2$。比较一侧的候选 $a,a'$，写 $X=aa^{\mathsf T}-a'a'^{\mathsf T}$。记 $E$ 为两次曝光的边际读数均方差之和。由六个 Walsh 特征标的正交性，
+$$
+8E=\|\operatorname{off}X\|_F^2+\|\operatorname{off}(HXH^{\mathsf T})\|_F^2 .
+$$
+这里 $\operatorname{off}$ 只取非对角项。设 $D$ 为无迹对角矩阵空间。因 $H_{ij}^2=1/4$，$D$ 与 $H^{\mathsf T}DH$ 正交。两次删除的对角投影能量之和至多为 $\|X\|_F^2$，故
+$$
+\|X\|_F^2\le8E\le2\|X\|_F^2 .
+$$
+取 $a=1,a'=i$ 达到下界。取 $a=(1,1,1,1)/2$、$a'=(1,1,-1,-1)/2$ 达到上界，因为两组在乘 $H$ 前后各坐标平方都相同。
+
+两次曝光恢复左右旋子各自的射线，因而把算子确定到整体符号。若已登记带符号的端点 $Tq=q'$，其中 $q\ne0$，这条关系确定符号。也可在第一张表中选一个绝对迹最大的地址，再保留一次带符号读数。所有地址的原始带符号迹均方为一，故该地址的两个符号候选相差至少二。恒等映射达到这个统一下界。
+
+若由实际正零点调度六个素数的地址位，沿用 [深度一的门词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)。该估计使用已冻结的经典 RH、素数相位平滑及截断余项控制。到高度 $T$，按解析重数计的标记地址频率 $P_T$ 满足 $|64P_T-1|\le\varepsilon_T=O(1/\log T)$。充分大时，每个地址都出现，故可按标记恢复原来的行列边际。若按调度频率对同样的两次边际读数差平方取平均，因每项非负，新能量 $E_T$ 满足 $(1-\varepsilon_T)E\le E_T\le(1+\varepsilon_T)E$。四元数反演使用共同标架，零点频率提供算术调度。
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
