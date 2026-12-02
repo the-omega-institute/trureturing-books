@@ -211,6 +211,22 @@ Two rotations suffice when the harmonic phase is known. Choose $\vartheta$ so th
 
 If the harmonic has an unknown constant phase $\chi$, use two pairs of rotations separated within each pair by $\pi/m$, with the second pair offset by $\pi/(4m)$ from the first. For one of the two pairs the absolute factor $|\sin(2m(I+\vartheta)-2\chi)|$ is at least $1/\sqrt2$. That factor multiplies $\sin(2md_a)$ with a common sign over the split. If all four arrival differences have magnitude at most $\delta$, the weighted integral is at most $2\sqrt2\,\delta/k$.
 
+Equally spaced rotations estimate the doubled coefficient with a bounded number of readings. Put $\lambda=v^2/w^2$ as above, let $G_*=\sup_u|g(u)|$ and $A_*=\sup_u(|A(u)|+|g(u)|)$ on the split, and let $b_*>0$ be a lower bound on $\lambda(A(u)+g(u)\cos t)^2+C$ for real $t$. Choose $s>0$ such that
+$$
+\lambda G_*(e^s-1)[2A_*+G_*(e^s-1)]\le b_*/2.
+$$
+For a complex angle $t+iy$ with $|y|\le s$, the cosine changes by at most $e^s-1$. The complex squared input to the square root therefore stays within $b_*/2$ of its value at real angle $t$. Its real part stays positive, so the principal square root gives an analytic continuation of the arrival difference as a $2\pi$-periodic function of $t=m\vartheta$. On that strip its magnitude is at most
+$$
+M_s=2L\sqrt{\lambda[A_*+G_*(e^s-1)]^2+|C|},
+$$
+where $L$ is the common route length. Shifting the contour across the periodic strip by Cauchy's theorem bounds the Fourier coefficient of order $j$ by $M_s e^{-s|j|}$.
+
+Use $N\ge5$ angles with $m\vartheta=2\pi j/N$, and compute the discrete coefficient of order $2$. The terms of orders $2+\ell N$, $\ell\ne0$, contribute a difference from the continuous coefficient of at most $2M_s e^{-s(N-2)}/(1-e^{-sN})$. Each reading error of magnitude at most $\eta$ contributes at most $\eta$ to the normalized discrete average in total. If the resulting coefficient has magnitude at most $\delta$, the continuous coefficient has magnitude at most
+$$
+\delta+\eta+\frac{2M_s e^{-s(N-2)}}{1-e^{-sN}} .
+$$
+Substituting this quantity into the doubled-coefficient bound controls the same weighted square integral. A constant unknown phase shifts the Fourier phase and leaves these bounds valid.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
