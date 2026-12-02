@@ -727,6 +727,20 @@ $$
 
 [Pell 路径](#mirror-hurwitz-hub-midpoint-height)给出一个可以计时的区别。若一条路有 $t=1/(2D)$，另一条路便有 $t'=-(3D+2)/(2(2D+1))$。增大 $D$ 时，第一条的第二段趋于四分之一大圆，另一条的第二段趋于 $\arccos(-3/4)$，约 $138.6^\circ$。每一对的全标架输运都相同。测量第二段端点的有符号内积或已校准的弧长，就能区分两路。
 
+<a id="mirror-quarter-native-bridge-observation"></a>
+
+**在相同总时长内，中途记录一次正交连通分支，会改变最后重逢的概率吗？** `MODEL` 把[三模相干结点](#mirror-native-three-axis-coherent-cut)放到双侧旋子门可以执行的整数壳上。取 24 个有符号 Hurwitz 单位作为正交量子基。在整数寄存器中用 $2x$ 表示测站 $x$。令 $A$ 为实内积为零的测站之间的邻接矩阵，它在[三个正交分支](#mirror-rational-quarter-path-three-classes)之内移动。在 §38.18 的六素数编码中，地址 $1001=7\cdot11\cdot13$ 的左右旋子为 $(\bar H,H)$，地址 $30=2\cdot3\cdot5$ 给出逆门。前者在归一化测站上执行 $Vx=\bar Hx\bar H$，其中 $H=(1+i+j+k)/2$。双倍测站的中间和最终旋子乘积均为整数坐标，因为 Hurwitz 单位在乘法下封闭。$V^3=I$，每步的分支标签前进一位，24 个点组成八个三循环。
+
+规定哈密顿量 $\mathsf H=aA+b(V+V^{-1})$，$a,b$ 为实数，取 $\hbar=1$。这里选定的跃迁振幅和探测器给出了有限路径求和实验。任取初态支撑在一个分支上。每个分支含有八个模式。$A$ 保持分支又与等距变换 $V$ 对易，其演化不影响分支概率。置 $B=V+V^{-1}$，则 $B^2=B+2I$。故 $e^{-ibtB}$ 中 $I$ 的系数为 $(e^{-2ibt}+2e^{ibt})/3$，$V,V^{-1}$ 的系数各为 $(e^{-2ibt}-e^{ibt})/3$。三个像分别位于三个分支，对任意初始内部态，到另两个分支的概率各为 $c(t)=4\sin^2(3bt/2)/9$，留在原分支的概率为 $1-2c(t)$。
+
+`ARGUED` 设 $b\ne0$，在 $T=2\pi/(3|b|)$ 读出分支。只在终点探测时，返回原分支的概率为一。若在 $T/2$ 再作一次分支投影并丢弃结果，走完半程后各分支的概率为 $(1,4,4)/9$，以初始分支居首。每个被选中的态又支撑在单个分支上，所以第二程服从相同转移律。重逢时返回原分支的概率为 $(1^2+4^2+4^2)/81=11/27$，另两支各为 $8/27$。推广至任意总时长 $s$ 和 $n$ 个等时段，每段后读取分支，共有 $n-1$ 次中途记录和一次终端读数，最终返回概率为
+
+$$
+P_n(s)=\frac{1+2\big[(1+2\cos(3bs/n))/3\big]^n}{3}.
+$$
+
+这是每段三态转移矩阵在常量方向上有特征值一、在零和子空间上有特征值 $(1+2\cos(3bs/n))/3$ 的结果。在固定 $s$ 下，$1-P_n(s)=2b^2s^2/n+O(n^{-2})$。此处“观察”的可执行含义是记录分支的投影仪器；它可让同一分支内的八个测站继续相干。单独读到终端频率 $11/27$，也与[其他相干损失机制](#mirror-native-three-axis-record-tomography)相容。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
