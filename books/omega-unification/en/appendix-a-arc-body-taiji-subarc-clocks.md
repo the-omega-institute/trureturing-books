@@ -448,6 +448,36 @@ The native gates lie in the bilateral action group of the 24 Hurwitz units. The 
 
 If $1148d<\sqrt2$, each image has positive inner product with $q_0$. Their average is a nonzero fixed vector. All five endpoints must then have the same inner product with that vector, contradicting the affine span. In the RH-conditioned Cayley preparation, $d=2/\sqrt{4\gamma^2+1}<1/\gamma$. Thus $\gamma>1148/\sqrt2$ precludes placing even the first four legs of either six-leg optimum in a common native orbit, including when several gates are allowed between consecutive endpoints. The optimal angle threshold remains open. [64 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
+## Denominator depth of an odd cyclic right return {#ou-odd-right-return-denominator-bounds}
+
+Consider an acute round route on a common integer shell of squared norm $N$, with unit vertices $q_i=Q_i/\sqrt N$. Choose lifts with consecutive overlap $c\in(0,1)$, so a cyclic projective return may end at either sign of its initial lift. A right turn means the two-step overlap is $c^2$ in these lifts, including across the cyclic junction. At each odd prime $p$ in the reduced denominator of $c$, put $d=-\nu_p(c)>0$. Any cyclic return of length at least five needs at least two relative quaternions with a coordinate of valuation below $-d$. An **odd** cyclic return also requires $\nu_p(N)\ge3d$.
+
+For the step bound, call a relative unit quaternion $g_i=\bar q_{i-1}q_i$ ordinary at $p$ if $p^d g_i$ has integral coordinates. Reduce these scaled steps in the split quaternion algebra $M_2(\mathbb F_p)$. Each reduced matrix has rank one and trace $2C$, where $C=p^dc\bmod p$. Consecutive ordinary matrices have product trace $2C^2$. This is nonzero, and it differs from $4C^2$, the trace of their product if they shared an image or a kernel. An ordinary block product is therefore rank one with the image of its first matrix and the kernel of its last matrix. Its trace vanishes exactly when those lines coincide.
+
+An entirely ordinary cyclic product would reduce to a nonzero matrix, while the scaled return $\pm p^{nd}$ reduces to zero. With only one deeper step, cyclically place it last after an ordinary block of length $m\ge4$. Closure makes the block trace $\pm2c$ and the suffix trace after dropping the first factor $\pm2c^2$. The latter follows because the omitted cyclic pair is a right join. Their reductions both have trace zero since the scaling powers are $p^{md}$ and $p^{(m-1)d}$. They have the same last kernel, which would coincide with both first images. The first two ordinary steps cannot share an image. Four legs can have just one deeper step. For $X=c+s i$ and $Y=c+s j$ with $c,s>0$ rational and $c^2+s^2=1$, the vertices $1,X,XY,Y,1$ give depths $(d,d,3d,d)$ at every such $p$. The $k$-coordinate of $\bar Y\bar X Y$ is $-2cs^2$, of valuation $-3d$.
+
+For the shell bound, write $h=\nu_p(N)$. The gap-two integer inner products imply $h\ge2d$. Suppose $h=2d+t$ with $0\le t<d$. The content $k_i$, the minimum coordinate valuation of vertex $Q_i$, satisfies $k_i+k_{i+2}\le t$. Use the integral split quaternion basis over $\mathbb Z_p$, obtained by lifting any solution of $a^2+b^2=-1$ modulo $p$. After dividing the matrix of $Q_i$ by $p^{k_i}$, a unit-entry pivot writes it as $u_i v_i^{\mathsf T}$ plus an error divisible by $p^{h-2k_i}$, with both vectors primitive. Indeed, after putting the unit pivot in the upper left corner, the error in the opposite corner is the determinant divided by the pivot.
+
+The polarized determinant of two rank-one matrices is $(u_i\wedge u_j)(v_i\wedge v_j)$. For the raw matrices, the error in using this product times $p^{k_i+k_j}$ has valuation at least $h-|k_i-k_j|>h-d$. Since the polarized determinant is twice the quaternion inner product, the two wedge valuations $a_{ij},b_{ij}$ sum to $d+t-k_i-k_j$ for adjacent vertices, and $t-k_i-k_j$ at gap two. Each valuation obeys the ultrametric inequality for primitive projective lines.
+
+Label an edge by the larger of $a,b$ and choose either label on a tie. Suppose consecutive edges $AB,BC$ both have label $a$, reversing the cyclic order if necessary so that $a_{AB}\le a_{BC}$. Use the vertex names also for their contents in scalar expressions. The gap-two bound gives
+
+$$
+\frac{d+t-A-B}{2}\le a_{AB}\le a_{AC}\le t-A-C,
+$$
+
+so $B>A$. Also $b_{AB}\ge d+C-B>t-B$. If $D$ precedes $A$, then $b_{DB}\le t-D-B<b_{AB}$ forces $b_{DA}\le t-D-B$. Hence $a_{DA}\ge d+B-A>t$, and $DA$ also has label $a$. For the pair $DA,AB$ the smaller chosen valuation is again $a_{AB}$, so the first inequality now implies $A>B$. This rules out two consecutive edges with label $a$. The same argument with the wedges exchanged rules out two label-$b$ edges. The labels must alternate, forcing even length under $h<3d$.
+
+The two-adic integrality of $c$ at a rational right join makes its reduced denominator $D$ odd, so an odd return requires $D^3\mid N$. In the exact rational Cayley setting $\tan(\alpha/2)=r/s$ in lowest terms, with $\gamma=s/(2r)$, the reduced denominator of $c$ is at least $(r^2+s^2)/2>2\gamma^2$. Thus $N>8\gamma^6$ on this rational calibration.
+
+Under RH take an actual positive zero ordinate $\gamma>1/2$ and the target overlap $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$. If an exact odd return with rational overlap $c'$ matches the per-leg clock $T_\gamma=-\log c_\gamma$ up to relative tolerance $\eta\ge0$, then $c'\ge c_\gamma^{1+\eta}$. Convexity gives $1-c'\le(1+\eta)(1-c_\gamma)$. The reduced denominator of $c'$ is at least $1/(1-c')$, so
+
+$$
+N\ge\left(\frac{4\gamma^2+1}{2(1+\eta)}\right)^3.
+$$
+
+This conditional comparison permits an irrational target ordinate. Each leg of the rational route can share its clock $-\log c'$, while the shell norm still pays the indicated arithmetic cost. The existence of rational odd returns in the allowed shell range remains open. [Cayley critical-line criterion](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)
+
 ## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
 
 Consider seven equal acute legs on the round unit quaternion sphere, written $g_i=\cos\alpha+\sin\alpha\,u_i$ with unit imaginary directions $u_i$. The cyclic joins are right, so $u_i\cdot u_{i+1}=0$. The Hopf axis $\mathbf k$ is fixed in left coordinates. Let $H=\max_i|u_i\cdot\mathbf k|$, $s=\sin(\pi/14)$, $a=\sqrt{s/(1+s)}$ and $\phi=\arcsin\sqrt{s}$. Projective closure allows $g_0\cdots g_6=\pm1$. The sharp bound is $H\ge a$. Equality at a projective return occurs at exactly these angles.
