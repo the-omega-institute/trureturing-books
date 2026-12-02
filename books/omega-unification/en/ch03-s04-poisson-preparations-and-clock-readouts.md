@@ -218,6 +218,22 @@ $$
 
 The cut angle admits an exact preparation. For any integer $n\ge5$ take $a=2\arctan\sqrt{\tan(\pi/n)}$. Then $nE/2=\pi$ and $a\sim2\sqrt{\pi/n}$ as $n$ increases. Since $0<E/2<\pi/4$, five is the minimum number of laps attaining this cut angle. Keeping the three specified base segments per lap gives native clock cost $4nT(a)\to8\pi K$. This budget counts the base laps. The optical mean time of the actual guide in class $m$ is $\sqrt{(n\ell)^2+L^2\phi_m^2}/c$. At fixed $u$, the finite moment $\mathbb E\phi_m^2$ is independent of $n$. Applying $\sqrt{x^2+y^2}\le x+y^2/(2x)$ shows that the ensemble mean time is asymptotic to $n\ell/c\sim2R(2+\sqrt2)\sqrt{\pi n}/c$. This preparation selects a guide with a positive probability and then averages its phase. Feynman's real-time path integral assigns action-dependent amplitudes to histories. Using it to model such an experiment requires a choice of those amplitudes and a coherent recombination protocol. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
 
+<a id="ou-native-compact-rational-path-integral"></a>
+
+**When do equal-budget arcs define a path integral?** `MODEL` In the [rational-clock budget experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget), first select two allowed paths at $\nu=0,1/2$, give them one common arrival tick and take rational clock readings $q_0=1,\ q_1=3/5$. Send equal path amplitudes, prescribe action phase $\theta q_j$ on path $j$ and recombine coherently. The bright-port probability is
+$$
+P_+(\theta)=\tfrac12[1+\cos(2\theta/5)].
+$$
+At $\theta=0$ this port fires with certainty, while at $\theta=5\pi/2$ it is dark. Both runs use identical routes, ticks and rational allocations. The specified action phase and recombination readout determine the difference. A continuum path model also requires path weights or a limiting construction. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
+
+`ARGUED` The short-time behavior is explicit on a compact circle of circumference $2\pi$. With heat generator $\partial_x^2$, its diagonal heat kernel satisfies
+$$
+K_t(0,0)=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{-tn^2}
+=\frac1{\sqrt{4\pi t}}\sum_{k\in\mathbb Z}e^{-\pi^2 k^2/t}
+\sim (4\pi t)^{-1/2}\quad(t\downarrow0).
+$$
+The first expression expands in circular Fourier modes and the second follows by Poisson summation. At each $t>0$ the midpoint integral $\int K_t(x,z)K_t(z,y)\,dz=K_{2t}(x,y)$ ranges over the entire circle. Recording a particular intermediate point defines a different experiment. Compactness bounds the position range, while the integer frequencies $n$ are unbounded. In this free model the real-time kernel at $s$ is the distributional limit of $K_{\varepsilon+is}$ as $\varepsilon\downarrow0$. At $s=2\pi$, for example, every Fourier multiplier equals one and the kernel is the periodic Dirac delta. [Circle winding and heat-kernel preparations](#ou-native-hopf-winding-heat-sum)
+
 <a id="ou-native-radar-moving-clock-inverse"></a>
 
 **Can a clock that travels out and returns recover the clock rates along a light guide?** `MODEL` Place instant reflectors at a family of endpoints along one prescribed, non-self-intersecting stationary guide from $p$. Each experiment uses the segment from $p$ to its endpoint $q$. For a reflection event let $\tau_e$ and $\tau_r$ be emission and reception times on the source clock. Define radar distance $r=c(\tau_r-\tau_e)/2$ and radar time $s=(\tau_r+\tau_e)/2$. Integrate the future light-segment formula in both directions, choosing a common zero for the source clock, to obtain
@@ -775,7 +791,7 @@ $$
 $$
 If the input log-scale standard deviation is $\sigma_T$, then $s=T\sigma_T$. Even a vanishing $\sigma_T$ erases the normalized peak in the limit when $T\sigma_T\to\infty$. Fixed $s$ retains the positive height given by the integral above.
 
-On the same $T=10000$ table, summing the $10142$ positive ordinates with half-width $3\cdot10^{-9}$ at $s=0,1,3,10$ gives central normalized readings of $1.17710,0.61482,0.20907,0.05994$, respectively, rounded to five decimal places. These differences arise by attenuating the same cosine components.
+`CERT` On the same $T=10000$ table, summing the $10142$ positive ordinates with half-width $3\cdot10^{-9}$ at $s=0,1,3,10$ gives central normalized readings of $1.17710,0.61482,0.20907,0.05994$, respectively, rounded to five decimal places. These differences arise by attenuating the same cosine components.
 
 <a id="ou-native-jitter-spectrum-aperture"></a>
 
@@ -823,23 +839,7 @@ X=|\sqrt2 z_3-z_1-z_2|^2+|\sqrt2 z_4-z_1-i z_2|^2.
 $$
 Expanding the squares and averaging uses only the real and imaginary parts of $\mathbb E(\bar z_i z_j)$, accessible to signed pair comparisons. On the vector Gram matrix the same linear reading is zero by its two column relations.
 
-Every scalar phase assignment satisfies $X\ge6-4\sqrt2$. Put $a=z_2/z_1$ and $r_3=|1+a|,\ r_4=|1+ia|$. The reverse triangle inequality gives $X\ge(\sqrt2-r_3)^2+(\sqrt2-r_4)^2$. Rationalizing the two squares gives numerators $4(\operatorname{Re}a)^2$ and $4(\operatorname{Im}a)^2$, both with denominators at most $(2+\sqrt2)^2$. Since $|a|=1$, the sum is at least $4/(2+\sqrt2)^2=6-4\sqrt2$. The assignment $(1,1,1,(1+i)/\sqrt2)$ attains the bound, which also holds for every mixture of assignments. A measured phase correlation matrix thus admits a direct test of whether four routes can all be represented by scalar phases on one common circle.
-
-<a id="ou-native-compact-rational-path-integral"></a>
-
-**When do equal-budget arcs define a path integral?** `MODEL` First select two allowed paths at $\nu=0,1/2$, give them one common arrival tick and take rational clock readings $q_0=1,\ q_1=3/5$. Send equal path amplitudes, prescribe action phase $\theta q_j$ on path $j$ and recombine coherently. The bright-port probability is
-$$
-P_+(\theta)=\tfrac12[1+\cos(2\theta/5)].
-$$
-At $\theta=0$ this port fires with certainty, while at $\theta=5\pi/2$ it is dark. Both runs use identical routes, ticks and rational allocations. The specified action phase and recombination readout determine the difference. A continuum path model also requires path weights or a limiting construction. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
-
-`ARGUED` The short-time behavior is explicit on a compact circle of circumference $2\pi$. With heat generator $\partial_x^2$, its diagonal heat kernel satisfies
-$$
-K_t(0,0)=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{-tn^2}
-=\frac1{\sqrt{4\pi t}}\sum_{k\in\mathbb Z}e^{-\pi^2 k^2/t}
-\sim (4\pi t)^{-1/2}\quad(t\downarrow0).
-$$
-The first expression expands in circular Fourier modes and the second follows by Poisson summation. At each $t>0$ the midpoint integral $\int K_t(x,z)K_t(z,y)\,dz=K_{2t}(x,y)$ ranges over the entire circle. Recording a particular intermediate point defines a different experiment. Compactness bounds the position range, while the integer frequencies $n$ are unbounded. In this free model the real-time kernel at $s$ is the distributional limit of $K_{\varepsilon+is}$ as $\varepsilon\downarrow0$. At $s=2\pi$, for example, every Fourier multiplier equals one and the kernel is the periodic Dirac delta. [Circle winding and heat-kernel preparations](#ou-native-hopf-winding-heat-sum)
+Every scalar phase assignment satisfies $X\ge6-4\sqrt2$. Put $a=z_2/z_1$ and $r_3=|1+a|,\ r_4=|1+ia|$. The reverse triangle inequality gives $X\ge(\sqrt2-r_3)^2+(\sqrt2-r_4)^2$. Rationalizing the two squares gives numerators $4(\operatorname{Re}a)^2$ and $4(\operatorname{Im}a)^2$, both with denominators at most $(2+\sqrt2)^2$. Since $|a|=1$, the sum is at least $4/(2+\sqrt2)^2=6-4\sqrt2$. The assignment $(1,1,1,(1+i)/\sqrt2)$ attains the bound, which also holds for every mixture of assignments. A measured witness value below $6-4\sqrt2$ rules out scalar phases on a common circle for these four routes. A larger value does not settle whether such a representation exists.
 
 <a id="ou-native-affine-timestamp-transfer"></a>
 
