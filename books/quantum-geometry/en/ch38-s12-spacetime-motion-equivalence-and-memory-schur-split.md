@@ -45,6 +45,33 @@ $$
 The two-zero phase average is smooth at the origin. With the entire positive spectrum, the high-frequency tail gives $1-\operatorname{Re}F(t)$ a leading term $t\log(1/t)/(4W)$. Once the linear variation shared by the four samples is removed, their departure from an affine function determines the worst resolution. Thus halving a short sampling interval cuts the smallest reading difference relative to window distance to about one quarter of its value for two zeros, and to about one half for the full positive spectrum. [Two-zero calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264136371) · [Full positive-spectrum derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264561982)
 :::
 
+Send the same rational ray through two windows and then reverse their order. In a finite-dimensional rational coordinate space, let the windows project onto the lines spanned by nonorthogonal rational vectors $u,v$, and write $A=u\cdot u$, $B=v\cdot v$, and $k=u\cdot v$. Let $E_{uv}(x)$ be the squared length retained after projection onto $u$ followed by $v$, divided by the squared length of the input $x$.
+
+::: {.theorem #thm-rational-window-order-tie title="A positive-energy tie between rational windows" lean="D5/S3/Geometry/Distances/RationalWindowOrder.rational_order"}
+For every nonzero rational input $x$,
+$$
+E_{uv}(x)-E_{vu}(x)=\frac{k^2}{AB(x\cdot x)}
+\left(\frac{(u\cdot x)^2}{A}-\frac{(v\cdot x)^2}{B}\right).
+$$
+There exists a rational input with equal, strictly positive retained energies if and only if $A/B$ is a rational square.
+:::
+
+::: proof
+Projection onto $u$ gives $(u\cdot x)u/A$. The next projection onto $v$ gives $k(u\cdot x)v/(AB)$. Squaring its length, dividing by $x\cdot x$, and subtracting the reversed order gives the formula. A positive tie forces $(u\cdot x)^2/(v\cdot x)^2=A/B$. Conversely, if $q^2=A/B$ for rational $q$, choose its sign so that $qk>0$. The rational vector $x=u+qv$ satisfies $u\cdot x=q(v\cdot x)=A+qk>0$, giving a positive tie. The full proof is checked by the Lean kernel.
+:::
+
+Take the anchor window $u=(1,0)$ and the half-step window $v=(1,1)$. Here $A/B=1/2$. The two lines of equal energy in the real plane have slopes $-1\pm\sqrt2$, so every rational input ray distinguishes the orders. Represent the ray by coprime integers $(a,b)$ and call $a^2+b^2$ its height. The bound below gives a worst-case precision guarantee for rays of bounded height.
+
+::: {.theorem #thm-rational-window-half-step title="A sharp height bound for the half-step window" lean="D5/S3/Geometry/Distances/RationalWindowOrder.sharp_half_step"}
+For a nonzero integral input $(a,b)$ write $H=a^2+b^2$. The absolute energy difference is at least $1/(4H)$. Starting from $(1,0)$, iterate $(a,b)\mapsto(2a+b,a)$. The resulting pairs have coprime coordinates and unbounded heights. Each attains the bound, with the signed difference alternating from positive to negative.
+:::
+
+::: proof
+Here the signed difference is $(a^2-2ab-b^2)/(4H)$. Its numerator is a nonzero integer because a rational ray cannot lie on either equal-energy line. The recurrence negates this numerator and preserves the greatest common divisor since $\gcd(2a+b,a)=\gcd(b,a)$. Starting from $(1,0)$, the first coordinate at least doubles at each step, so the heights grow without bound while the numerator alternates between $1$ and $-1$. The full proof is checked by the Lean kernel.
+:::
+
+The first three heights $1,5,29$ give differences $1/4,-1/20,1/116$. At these heights and every subsequent height in the sequence, allowing rays of lower height cannot reduce the minimum absolute difference.
+
 Over the rational carrier $\mathbb{Q}^d$ of $\mathbf{Math}_\Omega$, choosing any pairwise-orthogonal nonzero rational basis $\{u_1, \dots, u_M\}$ of $\mathcal{W}_M$ ($i \neq j \implies \langle u_i, u_j\rangle = 0$) yields $P_{\mathcal{W}_M}\psi = \sum_{j=1}^M \frac{\langle \psi, u_j\rangle}{\langle u_j, u_j\rangle} u_j$ and the exact rational memory share
 
 $$

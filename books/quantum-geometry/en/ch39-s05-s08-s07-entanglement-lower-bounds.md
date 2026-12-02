@@ -288,6 +288,8 @@ Here the eigenvalue inequality used in the trace estimate bounds the normalized 
 For each $s$ the union of the selected half-lengths has natural density zero. The count up to $x$ is at most the sum of $2^K$ over $K\le \log x/\log\Lambda+O(1)$, which is $O(x^{\log 2/\log\Lambda})$ with $\Lambda>2$. These lengths refute divergence through all even lengths at every start. The density-one divergence in Appendix O.2.6 still holds, and the logarithmic midpoint lower subsequence above gives unbounded entropy at the same start. The logarithmic order at typical half-lengths is established below. [@rem-ch39-p2e-tribonacci-typical-midpoint-order]
 
 As the hoppings approach equality, even the bounded-entropy subsequences have a growing lower edge. [Midpoint entropy near the homogeneous chain](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
+
+At Rényi order comparable to the reciprocal half-length, even very small occupation weights affect the entropy density. [Midpoint entropy density at vanishing Rényi order](ch39-s05-s08-s07-s04-vanishing-renyi-entropy.md)
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="Midpoint Entropy Alternates with the Substitution Index on the Prescribed Even Prefixes"}

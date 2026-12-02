@@ -932,6 +932,8 @@ $$
 
 精确有理样本另有固定原生门的可达条件。有理立体投影点 $z$ 的登记逆像为 $[1-(\Im z)i+(\Re z)j]$。两路的起点为 $1-j$，平方范数为 $2$。S 弧点 $z=(-4+2i)/5$ 得到射线 $5-2i-4j$，平方范数 $45$ 属于不同的有理平方类。外半圆点 $z=(-3+4i)/5$ 的平方范数为 $2$ 的代表是 $\pm(1-4i/5-3j/5)$。任意原生门词保持起始范数与二进有理坐标环。因此这两个精确样本均不能从字面的 64 门字母到达。若允许状态依赖的有理左因子，$p\bar q/N(q)$ 将指定代表 $q$ 送至 $p$，因子的平方范数为 $N(p)/N(q)$。这给出实现有理边所需的算术条件。[精确有理核验](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306246063)
 
+[S 弧限域急性门词、最短时钟及其谱](appendix-g-s-arc-common-native-readout.md#ou-s-arc-confined-acute-words)。
+
 ## 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
 
 `ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，冻结定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+ih$。代入已标定的霍普夫读数即得 $W(h)$。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
