@@ -129,7 +129,126 @@ All bounds are uniform in the start. In each retained tile the conditional sampl
 
 For $L\ge K/2$, the tile estimate compares $(S_L-\mu L)/(\sigma\sqrt L)$ to $\Phi$. The scale change to $\sqrt K$ changes the normal distribution function by $O(i/K)$ uniformly in its argument, using boundedness of $|x|\Phi'(x)$. The center change and the deterministic comparison (4) shift the normalized variable by at most $C_\rho(1+i)/\sqrt K$. Bounding the distribution of a pointwise perturbed variable between the two shifted distributions and using the bounded normal density gives a conditional error $C_\rho(1+i)/\sqrt K$ for $(E_s(n)-\mu K)/(\sigma\sqrt K)$. The total weight of $L<K/2$ is exponentially small. Summing by (10) gives $C_\rho/\sqrt K$.
 
-For the second moment, (8) and (10) give mean $O_\rho(1)$ and second moment $K\sigma^2+O_\rho(1)$ for the mixture of $S_L-\mu K$. The mean within depth $L$ is $-\mu i+O_\rho(1)$, and its conditional variance is $L\sigma^2+O_\rho(1)$. The difference in (4) has bounded $L^2$ norm under the mixture, so by Cauchy–Schwarz the physical second moment differs by $O_\rho(\sqrt K)$ and its mean is still $O_\rho(1)$. These bounds also imply $E_s(n)/\log n\to\mu/\log\Lambda$ in probability uniformly over starts. The density limit in O.2.7 identifies this with $c(\rho)$. Finally, $\log n=K\log\Lambda+O(1)$ and $E_s(n)=O_\rho(K)$ give a uniform pointwise difference $O_\rho(K^{-1/2})$ upon changing the normalization and center to those in (1). The same change preserves the second-moment limit. This proves (1) and the variance claim. The bounded physical error leaves the order-one fluctuation law and any phase-dependent bounded term in the mean open. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+For the second moment, (8) and (10) give mean $O_\rho(1)$ and second moment $K\sigma^2+O_\rho(1)$ for the mixture of $S_L-\mu K$. The mean within depth $L$ is $-\mu i+O_\rho(1)$, and its conditional variance is $L\sigma^2+O_\rho(1)$. The difference in (4) has bounded $L^2$ norm under the mixture, so by Cauchy–Schwarz the physical second moment differs by $O_\rho(\sqrt K)$ and its mean is still $O_\rho(1)$. These bounds also imply $E_s(n)/\log n\to\mu/\log\Lambda$ in probability uniformly over starts. The density limit in O.2.7 identifies this with $c(\rho)$. Finally, $\log n=K\log\Lambda+O(1)$ and $E_s(n)=O_\rho(K)$ give a uniform pointwise difference $O_\rho(K^{-1/2})$ upon changing the normalization and center to those in (1). The same change preserves the second-moment limit. This proves (1) and the variance claim. The bounded mean correction is analyzed below. The order-one fluctuation law remains open. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+### A logarithmic cusp in the mean as the length window moves
+
+Write $M_j(u)=\lceil u\Lambda^j\rceil$, $20\le u\le30$, and average the residual entropy over the actual chains in that window,
+
+$$
+H_{s,j}(u)=\frac{1}{M_j(u)}\sum_{M_j(u)\le n<2M_j(u)}
+                    [E_s(n)-c(\rho)\log n].
+$$
+
+At every fixed start $s$, these functions have uniformly convergent subsequences as $j\to\infty$. Every limit $H_s$ has the same leading change at the phase
+
+$$
+\kappa=\frac{v\cdot{\bf1}}{v\cdot w},\qquad
+u_*=\kappa(2+7\beta/2+4\beta^2)=24.9891\ldots .
+$$
+
+Put $a_5=(1+(1+2\rho^2)^{-1/2})/2$, $P_\rho=2h((1-a_5)/2)$ with $h$ the binary entropy, and $\mu=c(\rho)\log\Lambda$. For either sign of $\delta$,
+
+$$
+H_s(u_*+\delta)-H_s(u_*)=
+\frac{2(b_0+P_\rho)/3-\mu}{u_*\log\Lambda}\,
+              \delta\log(1/|\delta|)+O_\rho(|\delta|).
+$$
+
+The coefficient is positive. Thus even after subtracting the logarithmic mean, arbitrarily close phases give different limiting offsets. The existence of a single limiting profile along all depths remains open.
+
+**Control on short intervals.** Throughout $20\Lambda^j\le n\le 61\Lambda^j$ we can use the common buffer depth $K=j$ in (4). Write $F_s(n)=E_s(n)-c(\rho)\log n$. Any interval of $m$ successive half-lengths in this range, with $1\le m\le\Lambda^j$, has
+
+$$
+\left|\operatorname{avg} F_s\right|\le C_\rho[1+\log(\Lambda^j/m)] .
+$$
+
+Indeed, begin with tiles of depth $L=\min(j-1,\lfloor\log_\Lambda m\rfloor)$. Boundedly many meet the interval since $\ell_L(X)\asymp\Lambda^L$. Retain complete tiles and subdivide the two endpoint fragments as in (10). At depth $L-i$ their total retained fraction is $O(\Lambda^{-i})$. The mean internal score on each complete tile is $\mu(L-i)+O_\rho(1)$ by (8), uniformly in its incoming state. Formula (4) costs $O_\rho(1+j-L+i)$, and $c(\rho)\log n=\mu j+O_\rho(1)$. Summation gives the bound.
+
+For integers $M<N<2M$, shifting $[M,2M)$ to $[N,2N)$ removes $[M,N)$ and adds $[2M,2N)$. If their respective averages of $F_s$ are $A_I,A_J$, and $H(M)$ denotes the original full-window average, the change is
+
+$$
+H(N)-H(M)=\frac{N-M}{N}\,[2A_J-A_I-H(M)] .
+$$
+
+Here $H(M)=O_\rho(1)$ by (8)–(10). The short-interval estimate bounds the modulus at grid phase separation $\eta\le1/2$ by $C_\rho\eta(1+\log(1/\eta))$. Linear interpolation on the mesh $\Lambda^{-j}$ has the same bound up to a constant, by concavity, and changes the step functions by $O_\rho((j+1)\Lambda^{-j})$. Arzelà–Ascoli gives the claimed subsequences. One can take the same subsequence for all integer starts by diagonal extraction.
+
+**Two periodic addresses.** Measure length in units of $\kappa\Lambda^j$. Perron convergence gives $\ell_j(X)/(\kappa\Lambda^j)\to w_X$ and $|D_j|/(\kappa\Lambda^j)\to d=w_C\Lambda/(\Lambda-1)=(\beta^2-1)/4$. In these coordinates child $i$ of $X$ sends the coordinate $x$ relative to its parent to $\Lambda x-\sum_{h<i}w_{R(X)_h}$. Put $y=u_*/\kappa$, $a=(1+2\beta-\beta^2)/4$, $b=(-3+4\beta-\beta^2)/4$. Counting from zero, $W_{24}=A$, $W_{49}=B$, and
+
+$$
+y=d+\sum_{i<24}w_{W_i}+a,\qquad 2y=d+\sum_{i<49}w_{W_i}+b .
+$$
+
+These equalities follow by summing the first $24$ and $49$ letters of $W$ and using $\beta^3=\beta^2+\beta+1$. From $(A,a)$, index $4$ returns to $(A,a)$. From $(B,b)$, indices $2,12,5$ pass through $(A,(1-4\beta+3\beta^2)/4)$ and $(A,(5-\beta^2)/4)$ and return to $(B,b)$. In particular $a$ and $b$ are more than $2/100$ from the ends of their respective tiles, as follows from $1.83928<\beta<1.83929$.
+
+For small $|\delta|>0$ let $r$ be the largest multiple of three with $|\delta|\Lambda^r\le\kappa/100$. At phases $u_*$ and $2u_*$ both displaced endpoints by $\delta$ and $2\delta$ lie strictly inside the same respective depth-$r$ address cylinders. Fix $\delta$ first. Physical endpoints and their fixed-depth descendant boundaries converge in the scaled coordinates, including the shift $(s-1)/(\kappa\Lambda^j)$ and the integer rounding. Thus for all large $j$ each of the two short intervals lies in a single depth-$(j-r)$ tile. Its relative length there is bounded below independently of $r$, since $|\delta|\Lambda^r>\kappa/(100\Lambda^3)$. Decomposing either interval into complete descendants as above, the mean of the remaining $j-r$ score steps is $\mu(j-r)+O_\rho(1)$. A retained tile reached after $i$ extra steps contributes at most $ib_0$ before its internal score, and the weights $O(\Lambda^{-i})$ make this error summable.
+
+Use (4) at $L=j-1$ to keep the $r-1$ known prefix rewards with a bounded physical error. At the lower endpoint child $4$ is a detached $A$ at every step, with reward zero. Each upper cycle begins with the detached child $2$ of $B$. Its right endpoint response is zero, since the reflected index $8$ in $R(B)$ is a whole-component query. Child $12$ of $A$ then cuts the final $A$ bond and queries that right endpoint. Its pair increment is exactly $\Delta_A(0)=P_\rho$. Child $5$ cuts an outer $BAB$ bond and contributes $b_0$. The first step omitted at grid $j$ affects only a bounded number of rewards, since the next detached child $2$ fixes the needed right response again. The lower and upper interval averages are consequently $-\mu r+O_\rho(1)$ and $[(b_0+P_\rho)/3-\mu]r+O_\rho(1)$, respectively. [Boundary queries and slice increments in O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md)
+
+For $\delta<0$ the same interval identity uses the two strips to the left of the endpoints with the opposite sign. Pass to any uniformly convergent subsequence at fixed $\delta$, use $r=\log(1/|\delta|)/\log\Lambda+O(1)$ and $1/(u_*+\delta)=1/u_*+O(\delta)$. This gives the stated expansion. Finally, the detached indices of $A,B,C$ number $4,4,2$, respectively. Each has stationary weight $v_X/(\Lambda\,v\cdot w)$ in parent $X$, and every reward is at most $b_0$. Therefore
+
+$$
+\frac23-\frac{\mu}{b_0}\ \ge\
+\frac{4v_A+4v_B+2v_C}{\Lambda\,v\cdot w}-\frac13
+=\frac{3\beta^2-4\beta-1}{3\Lambda\,v\cdot w}>0 .
+$$
+
+**Which part of a profile can depend on the subsequence?** Consider two uniform phase limits along independently chosen depths. Even the starting sites may move, provided both normalized starts $s_j/\Lambda^j$ tend to the same finite value $\xi$. The two profiles then differ by a Lipschitz function on $[20,30]$. In particular this holds for any two fixed starting sites.
+
+To see this, form the primitives $G_j(x)=\Lambda^{-j}\sum_{M_j(20)\le n<M_j(x)}F_{s_j}(n)$ on $[20,60]$. The short-interval estimate gives uniform boundedness and the same modulus of continuity up to a vanishing mesh error. Extract uniformly convergent primitives along further subsequences, without changing the prescribed profile limits. For a limiting primitive $G$, its phase profile is $[G(2u)-G(u)]/u$. The integer endpoints $2M_j(u)$ and $M_j(2u)$ differ by at most one, costing $O_\rho(j\Lambda^{-j})$.
+
+In the half-length coordinate the limiting root tiles start at $\kappa(d+\sum_{i<k}w_{W_i})-\xi$. Fix any complete cylinder $C=[a,b)$ of relative depth $r\ge1$ inside $(20,60)$. The corresponding finite tiles have endpoints tending to $a,b$ in both sequences. The three-tile model in (4) starts with the fixed pair sign on grid $j-1$. Its cut index after the first child $i_1$ is $|R(W_{k-1})|+i_1$ measured from the start of that buffer. The pair is cut at even index and whole at odd index, giving both input responses $1$ or both $0$, respectively. All three images have odd length. Thus the next $r-1$ indexed rewards have the same sum $P_C$ in both sequences, using the scalar updates of O.2.7.1. On the complete tile the mean suffix is $\mu(j-r)+O_\rho(1)$ by (8). Using (4) with $L=j-1$ gives mean residual $P_C-\mu r+O_\rho(1)$ with a constant uniform in $r$ and $C$. The modulus of continuity allows the rescaled finite endpoints to be replaced by $a,b$ in each primitive limit. For the difference $B$ of the two limits it follows that $|B(b)-B(a)|\le C_\rho(b-a)$. In an arbitrary interior interval sum this estimate over its complete depth-$r$ cylinders and let $r\to\infty$. The two endpoint fragments shrink to zero, so continuity gives the Lipschitz bound everywhere. It passes to $[B(2u)-B(u)]/u$.
+
+The normalized start matters. Take $\xi=\kappa(5+4\beta+7\beta^2)/4$ and $s_j=\lfloor\xi\Lambda^j\rfloor$. With $\tau=\xi/\kappa$, the phase endpoints now have bond coordinates $y+\tau$ and $2y+\tau$. Their root indices are $34$ of type $C$ and $59$ of type $A$. The two prefix counts of $(A,B,C)$ are $(19,10,5)$ and $(32,18,9)$. Subtracting the root origins gives local coordinates $w_C/2$ and $z=(1-2\beta+\beta^2)/2$. In the first tile child $3$ fixes $w_C/2$ and cuts a dimer with reward $b_0$. In the second, children $4,8$ alternate between $z$ and $1-z$, each with reward zero. These identities follow from the child coordinate formula, and all three positions are more than $2/100$ from the tile ends. Repeating the two-strip argument with $r$ even gives the cusp coefficient $(-b_0-\mu)/(u_*\log\Lambda)$ for this moving start. It has the opposite sign to the fixed-start coefficient, even on a common depth subsequence.
+
+**How rough is a typical phase?** Fix $\rho$ and a finite normalized start $\xi$, and let $H$ be any physical limit profile above. Put $h_m=\Lambda^{-m}$. For a given increment $h$ write $m=\lfloor\log_\Lambda(1/|h|)\rfloor$ and $D_hH(u)=[H(u+h)-H(u)]/h$. For Lebesgue-almost every $u\in(20,30)$ and each sign $q=\pm1$,
+
+$$
+ \frac{\sigma}{u}\ \le\ \limsup_{h\to0}
+ \frac{q\,D_hH(u)}{\sqrt{2m\log\log m}}\ \le\ \frac{3\sigma}{u}.
+$$
+
+Thus at a typical phase the slopes oscillate in both directions on the indicated iterated-logarithm scale. At almost every phase the coefficient on the larger $|h|\log(1/|h|)$ scale is zero. For every fixed $\varepsilon>0$ the phases with $\limsup_{h\to0}|H(u+h)-H(u)|/(|h|\log(1/|h|))\ge\varepsilon$ have Hausdorff dimension strictly below one. These conclusions hold simultaneously for all limit profiles at the given $\xi$, since their differences are Lipschitz.
+
+Let $T_m(x)=P_C-m\mu$ on each depth-$m$ cylinder $C$ of the limiting tape. Its length is $\kappa w_X\Lambda^{-m}$ for its last type $X$. The preceding estimate for the primitive $G$ gives mean slope $T_m+O_\rho(1)$ on every complete cylinder. Linear interpolation of $G$ at the depth-$m$ endpoints therefore has uniform error $O_\rho(\Lambda^{-m})$ on compact interior intervals. Indeed a child adds one bounded centered reward to $T_m$, so its interpolation slope differs from its parent's by $O_\rho(1)$. Consecutive interpolants coincide at the parent endpoints, differ by $O_\rho(\Lambda^{-m})$ inside, and converge to $G$ by continuity. Summing this geometric bound proves the error estimate. Consequently an increment of $G$ across any strip of length $O(h_m)$ equals the integral of $T_m$ there up to $O_\rho(h_m)$.
+
+Under uniform phase in a complete cylinder the digit transitions have exactly the indexed law, by the child lengths. For almost every $x$, the sequence $T_m(x)/\sqrt{2m\log\log m}$ has upper and lower limits $\sigma$ and $-\sigma$. Indeed after the first reset the pairs $(T,R_T)$ of (6) are independent and identically distributed. The centered cycle rewards $Y=R_T-\mu T$ have mean zero and variance $\sigma^2\mathbb E T>0$. The Hartman–Wintner law of the iterated logarithm applies to their partial sums. The time of the $j$th return is asymptotic to $j\mathbb E T$ by the strong law. The exponential tail and Borel–Cantelli give $T_j=O_\rho(\log j)$ almost surely for the $j$th cycle length, so the unfinished cycle changes the centered sum by only $O_\rho(\log m)$. The initial wait is finite almost surely. This proves the stated limits at all depths. [Hartman and Wintner, *On the Law of the Iterated Logarithm*](https://doi.org/10.2307/2371287)
+
+On the bounded tape the indexed exponential moment in (7) with terminal observable one gives constants $C,c,a_0>0$ with
+
+$$
+ |\{x:|T_m(x)|\ge a m\}|\le C\exp(-ca^2m),\qquad 0<a\le a_0 .
+$$
+
+Indeed $\psi(t)-\mu t=O_\rho(t^2)$ near zero. Use opposite real tilts of magnitude proportional to $a$ on each of the finitely many initial cylinders.
+
+Put $k=\lceil3\log_\Lambda m\rceil$. The phases for which $u$ or $2u$ lies within $2h_m$ of a depth-$(m-k)$ endpoint have measure $O(\Lambda^{-k})$. These measures are summable. Outside those sets, for every $h_m/\Lambda<|h|\le h_m$ both endpoint strips stay within their respective depth-$(m-k)$ cylinders. Along each strip $T_m$ therefore varies by $O_\rho(k)$. Interpolation, boundedness of $G$ and the formula for $H$ give
+
+$$
+ u\,D_hH(u)=2T_m(2u)-T_m(u)+O_\rho(\log m)
+$$
+
+for almost every $u$ and all sufficiently large $m$, uniformly within each scale. At almost every $u$ the preceding iterated-logarithm limits hold at both $u$ and $2u$. Divide by $\sqrt{2m\log\log m}$. The three terms counted with multiplicity are each bounded in absolute value by $\sigma+o(1)$. On a subsequence where the normalized score at $2u$ tends to $q\sigma$, the signed difference has upper limit at least $2\sigma-\sigma=\sigma$. Taking $h=h_m$ realizes these subsequences. At a specified normalized start the constants depend on the joint endpoint fluctuations.
+
+For Lebesgue-almost every normalized start $\xi\ge0$ the two signed upper limits above equal $\sqrt5\,\sigma/u$ at almost every phase. In the coordinates of the original tape the two evaluation points are $x=u+\xi$ and $y=2u+\xi$. The linear change $(u,\xi)\mapsto(x,y)$ has absolute Jacobian one. On any product of initial cylinders endowed with product Lebesgue measure the digit sequences at $x$ and $y$ are independent indexed chains. Their two first-child states are fixed after conditioning on those children. Two independent copies have a simultaneous marked return with exponential tail: from every pair of vertices both copies can take the prescribed two-edge bridge and then their common mark at the third step with probability at least $p^2$. After a simultaneous mark both full states are fixed. Thus the combined reward $2r_y-r_x$ has independent return cycles, and its exponential return identity has limiting logarithmic moment per step $\psi(2t)+\psi(-t)$ by independence and (8) with terminal observable one. Its first and second derivatives at zero are $\mu$ and $5\sigma^2$, respectively. Equivalently the cycle mean and centered second moment per expected cycle length have those values, by the same differentiation as in (6). The preceding return-time proof of the iterated-logarithm law now gives limsup and liminf $\pm\sqrt5\,\sigma$ for the centered combined score, including along the return times. Countably many cylinder rectangles cover the relevant part of the tape up to endpoints. The unit-Jacobian change and Fubini give the almost-every-start statement, and the strip estimate transfers it to the physical difference quotients.
+
+For a fixed physical starting site the normalized start is zero. The joint return law can then be found from a finite graph. In units divided by $\kappa$ let $a_i=d+\sum_{l<i}w_{W_l}$ be the root origins. For the roots of $u/\kappa$ and $2u/\kappa$ the two local coordinates satisfy $v_2=2v_1+b$ with $b=2a_i-a_j$. A state $(X,Y,b)$ represents the interval $I=[0,w_X]\cap[-b/2,(w_Y-b)/2]$ up to its endpoints. For child indices whose preceding sums of child weights are $p,q$, the next offset is $\Lambda b+2p-q$. Retain each labelled transition with positive child interval length. The probability is $|I'|/(\Lambda |I|)$ because the first local coordinate updates to $\Lambda v_1-p$.
+
+The bounds $0\le i\le60$, $0\le j\le120$ include all roots needed on $20<u<30$, since $\kappa\ge1$, $w_X>1/2$ and $d>0$. Enumerating their full positive intersections gives a covering set of $59$ distinct seed states before clipping to the phase window. Refinement reaches $90$ states and $977$ labelled edges. Every state reaches every other, and four edges carry child index $3$ in both coordinates. The finite enumeration represents offsets in $\tfrac14\mathbb Z[\beta]$, testing signs by enclosing $\beta$ between consecutive rationals with denominator $10^{19}$. [Exact graph and variance calculation](../replay/tribonacci-phase-slope.py)
+
+Mark one specific simultaneous index-$3$ edge. Both paths then end on a split $C$ dimer with response pair $(1,1)$, and the carry is fixed. By finite strong connectivity this edge is reached within bounded time with uniformly positive probability from every state. Its return time $T_*$ has an exponential tail. A complete return earns $Y=2R_y-R_x$, where the two scores follow the scalar rules of O.2.7.1 along the labelled edges. The pairs $(T_*,Y)$ of successive cycles are independent and identically distributed. Each marginal coordinate is uniform on a subinterval, so both obey the marginal strong law. Comparing with the cycle strong law yields $\mathbb E Y=\mu\mathbb E T_*$. The exact constant at every fixed starting site is therefore $\sigma_*/u$ for both signed upper limits, where
+
+$$
+ \sigma_*^2=\frac{\mathbb E[(Y-\mu T_*)^2]}{\mathbb E T_*}.
+$$
+
+The expectations are sums over first-return paths with geometric tails. The return-time iterated-logarithm argument and the strip estimate apply on every initial cell and hence on each clipped subinterval. In particular $\sigma\le\sigma_*\le3\sigma$.
+
+The fixed-start constant differs from the generic one for all sufficiently small positive $\rho$. As $\rho\downarrow0$ each normalized reward on a fixed return word tends to the indicator of a $B$ or $C$ child, by the strong-modulation scalar limit below. The graph law is independent of $\rho$ and $|Y|\le3(\log2)T_*$. Dominated convergence reduces the limiting normalized variance $\sigma_*^2/(\log2)^2$ to the variance per step of $f(X,Y,b)=2{\bf1}_{Y\ne A}-{\bf1}_{X\ne A}$. The calculation above encloses this limit in $[1.107283,1.107284]$ and the corresponding generic limit $5\sigma^2/(\log2)^2$ in $[1.138071,1.138072]$.
+
+For either the combined observable or the first-coordinate indicator, let $P$ be the graph transition matrix and $\pi$ its stationary law. Every row of $P^6$ has mass at least $10^{-3}$ at the same checked state. Thus $\operatorname{osc}(P^{6j}g)\le(1-10^{-3})^j\operatorname{osc}(g)$, with $\operatorname{osc}(g)=\max g-\min g$. Including the variance and twice the covariances through lag $K-1$, $K=32$, gives $\pi(f^2+2f\sum_{j=1}^{K-1}P^jf)-(2K-1)(\pi f)^2$. Absolute summability makes the full covariance sum the variance per step. The remaining sum has magnitude at most $12000\,\operatorname{osc}(f)\operatorname{osc}(P^Kf)$ by grouping lags in sixes. Each stationary mean $\pi g$ lies between the smallest and largest entries of $P^{32}g$. These bounds give the two enclosures using outward-rounded integer intervals.
+
+For arbitrary $h$ choose $m$ with $\Lambda^{-m-1}<|h|\le\Lambda^{-m}$. Unless an endpoint strip meets a depth-$m$ cylinder with $|T_m|\ge am$, interpolation bounds the absolute profile increment by $3am|h|/u+O_\rho(|h|)$. Choose $a>0$ small enough that $a\le a_0$ and $3a/(20\log\Lambda)<\varepsilon$. The exponential bound and the minimum cylinder length give at most $C\Lambda^m e^{-ca^2m}$ exceptional cylinders. Enlarging each by $2h_m$ and taking its inverse image under either $u\mapsto u$ or $u\mapsto2u$ covers the exceptional phases at this scale by that many intervals up to a constant factor, of length $O(h_m)$. The limsup cover gives dimension at most $1-ca^2/\log\Lambda$ after decreasing $c$ if needed. The countable thresholds $\varepsilon=1/j$ give the almost-everywhere assertion. The exact dimension at a fixed threshold remains open.
 
 ### How does the variance depend on the hopping ratio?
 
