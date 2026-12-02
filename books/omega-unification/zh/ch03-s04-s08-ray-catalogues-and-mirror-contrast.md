@@ -692,20 +692,7 @@ $$
 
 <a id="mirror-inverse-leg-calibrates-order"></a>
 
-### 两条轴都藏起来，怎样标定交换次序的差异？
-
-`MODEL` 给两段固定旋子 $A,B$ 各标上已知的空间转角 $t_1,t_2\in[0,\pi]$。观察者看不到轴 $n,m$，但能重复实现 $AB$ 和把第二段反走的 $AB^{-1}$。记 $p_+,p_-$ 为这两个操作作用于最大纠缠比特对的一半后，投回原 Bell 态的概率。每种操作都须在各次试验中保持同一对轴。两项读数能标定正走时两种拼接次序的有符号重叠
-
-$$
- r=\tfrac12\operatorname{tr}((AB)^\dagger BA)
-   =p_++p_--\cos t_1\cos t_2 .
-$$
-
-$r$ 对给任一基本旋子换升举符号保持不变。作为通常的量子通道，两种拼接的相对半角是 $\theta=\arccos |r|$。这项标定预测它们能分开多远。要判断一次未知拼接实际取了哪种次序，还需与带次序标签的参照比较。
-
-`ARGUED` 写 $C=\cos(t_1/2)\cos(t_2/2)$，$S=\sin(t_1/2)\sin(t_2/2)$，$d=n\cdot m$。正走与反走的标量部为 $C-Sd,C+Sd$，各自平方即 $p_+,p_-$。交换两段时，两四元数仅在叉积分量上相差 $2S(n\times m)$。两个单位四元数的内积因此为 $1-2S^2(1-d^2)$。消去 $d^2$，再用 $2(C^2+S^2)=1+\cos t_1\cos t_2$，即得上式。
-
-若 $t_1+t_2\le\pi$，正走的标量部 $x$ 落在 $[l,u]=[\cos((t_1+t_2)/2),\cos((t_1-t_2)/2)]\subset[0,1]$，只测正走即可取 $x=\sqrt{p_+}$，从而 $r=1-2(u-x)(x-l)$。跨过这个符号边界，一次读数可能对应两种不同的通道间距。例如 $t_1=t_2=2\pi/3$ 时，$x=1/4$ 与 $x=-1/4$ 都给 $p_+=1/16$，相应 $r$ 却为 $-1/8$ 与 $3/8$。这个例子允许轴在单位球上连续变化。
+[两条轴都藏起来，怎样标定交换次序的差异？](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-inverse-leg-calibrates-order)
 
 <a id="mirror-inverse-leg-prime-diagonals"></a>
 
@@ -741,22 +728,7 @@ $r$ 对给任一基本旋子换升举符号保持不变。作为通常的量子�
 
 <a id="mirror-unknown-axis-short-order-budget"></a>
 
-### 两段越来越短时，至少观察多少次才能分辨次序？
-
-`MODEL` 每段的空间转角均为 $0<t\le\pi/3$，两轴夹角为 $\beta$。在整个实验中，两段门与轴均固定。观察者持有带标签的 $AB$ 参照，另有重复调用的样本，承诺为 $AB$ 或 $BA$。目标是在相同次序时从不误报，在交换次序时漏报概率至多为固定的 $0<\delta<1$。若已知 $|\sin\beta|\ge b>0$，记 $\theta_L=2\arcsin(b\sin^2(t/2))$。设 $k$ 为使用未知样本的次数，则
-
-$$
- k\ge\frac{\arccos\sqrt{\delta}}{\theta_L},
- \qquad
- (k+1)\sin\theta_L\ge\delta^{-1/2}
- \ \Longrightarrow\ \text{存在使用各 }k\text{ 次样本与参照的检验。}
-$$
-
-对固定的 $b,\delta$，两界给出相同的 $t^{-2}$ 次数尺度。若只知道两轴不平行也不反平行，却允许 $|\sin\beta|$ 任意接近零，任何有限次数的无误报检验，其最坏漏报概率的上确界都是 $1$。
-
-`ARGUED` 两种次序的内积为 $1-2\sin^4(t/2)\sin^2\beta$，相对半角 $\theta=2\arcsin(\sin^2(t/2)|\sin\beta|)$ 在所取短弧范围内小于 $\pi/2$。相对门的两个特征值为 $e^{\pm i\theta}$。在任意输入及辅助系统上，将一次 $AB$ 换成 $BA$ 所产生的纯态射线距离 $\arccos|\langle\psi|\phi\rangle|$ 至多为 $\theta$，因为相对门的期望值位于连接两特征值的线段上。把中途读数连同记录一起纯化，从头到尾逐次替换，三角不等式给出最终距离至多 $k\theta$。无误报要求“相同”效应在零假设输出上取值一，故要使另一输出以至多 $\delta$ 通过，距离至少须为 $\arccos\sqrt\delta$。取允许的最小夹角读数 $\theta_L$ 即得下界。给观察者额外提供任何与所选次序无关的标定操作，此论证仍成立。
-
-上界用两个自旋 $k/2$ 系统组成单态，一侧并行送入 $k$ 次参照，另一侧并行送入 $k$ 次样本。相同次序必回返。交换次序时的回返概率等于归一化特征标的平方 $[\sin((k+1)\theta)/((k+1)\sin\theta)]^2$，至多为 $[(k+1)\sin\theta_L]^{-2}$。这里计量的是辨认未知输运次序所需的门调用次数。将观测次数换算成物理钟时，还需给定每次调用的持续时间及并行条件。
+[两段越来越短时，至少观察多少次才能分辨次序？](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-unknown-axis-short-order-budget)
 
 <a id="mirror-short-order-calibration-noise"></a>
 
