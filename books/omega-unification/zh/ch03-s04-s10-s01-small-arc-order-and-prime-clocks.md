@@ -54,14 +54,34 @@ $$
 
 若共同无平方因子部分为 $1$，写成 $p^2=u^2+w^2$ 和 $9p^2=4u^2+z^2$。第二式模三迫使 $3\mid u,z$，再除以九得到另一组以 $p$ 为斜边、偶直角边为 $2u/3$ 的勾股数。两个正偶边都小于素数 $p$，两组均本原。素数斜边的本原勾股数的偶边唯一，因为互素的共轭高斯因子分别是 $p$ 上方两个共轭高斯素元平方的相伴元。因此 $u=2u/3$，与 $u>0$ 矛盾。
 
-复合范数壳的选定端点弧可以等时。取平方范数为 $450$ 的四个端点
+`MODEL` 沿用前面的两处直角转向，现在允许从同一平方范数 $N$ 的整数四元数壳上自由选取端点。相邻内积 $m,n,r$ 在连续提升下均属于 $(0,N)$。给定起点代表后，逐点取正重叠，就确定了直达内积 $k=Q_0\cdot Q_3$。共同的对数幅度钟取 $T=-\tfrac12\log\kappa=-\log(|Q\cdot R|/N)$，其中 $\kappa=(Q\cdot R/N)^2$。零重叠对应无穷时，此处比较有限等时。 [射影保真度](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/omega-math/zh/ch03-canonical-ternion-manifold.md?plain=1#L106) · [对数幅度钟](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-clock-prime-rank)
+
+`ARGUED` 两个切空间直角给出隔点内积 $mn/N,nr/N$。三段对数时相加就是三段重叠积的负对数，与直达时相等恰当 $mnr=N^2|k|$。给定 $m,n,r$ 和 $k$ 的符号便得到整个 Gram 矩阵。若四点有整坐标，Gram 行列式就是整数坐标矩阵行列式的平方，容许为零。反向走可取 $m\le r$。 [切向投影与 Gram 筛选条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343685677)
+
+`CERT` 对 $1\le N<15$，整除和平方检验只留下 $N=10$ 的一组与 $N=12$ 的两组。对 $2\le N<30$ 且 $N\equiv2\pmod4$，只留下 $N=10,26$ 各一组。在 $N=15$ 固定 $Q_1=(1,1,2,3),Q_2=(-1,3,2,1)$。取两端 $(-1,1,-2,3),(-3,-1,2,1)$ 得 $(m,n,r,k)=(5,9,5,1)$，两个隔点内积都是 $3$。改用 $(3,2,1,1),(-3,1,1,2)$ 得 $(10,9,10,-4)$，两个隔点内积都是 $6$。 [完整整数筛选与直接见证复算中的 gram_candidates、lower、half 和见证循环](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343685677)
+
+`ARGUED` 在 $N=12$，每个向量有零个或四个奇坐标，任意两点内积为偶数，筛表中的两组都要求奇内积。在 $N=10,26$，每点恰有两个奇坐标。两组的 $n$ 都是偶数，故 $Q_1,Q_2$ 的奇坐标集合相同或互补，这使 $Q_0$ 与它们的内积同奇偶，与筛表的 $m$ 奇、$mn/N$ 偶矛盾。因此自由选点时两种直达符号的最小平方范数都是 $15$。同时右乘 $1+i$ 把内积和平方范数都加倍，保留归一化内积，于是 $N\equiv2\pmod4$ 的最小平方范数对两种符号均为 $30$。 [奇偶排除与倍增恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343685677)
+
+`MODEL` 若要逐腿制备这四个端点，每拍允许从 $8\times8$ 个双侧门 $Q\mapsto h_aQ\bar h_b/4$ 中选择一个，$h_a,h_b$ 的形式均为 $(1,\pm1,\pm1,\pm1)$。仅当分子的四个坐标均被 $4$ 整除时才执行该拍。整体反号给出同一射影态。每腿容许有限门字，仍在四个选定端点读钟。 [双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L237-L241) · [同壳整除模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343629218)
+
+`CERT` 在 $N=15$ 和 $N=30$，这些门与反号把带符号整数态分别分成两个 $96$ 元类和两个 $288$ 元类。逐类按上述六个点积检查，每类的等时路线计数均为零。对 $1\le N\le430$ 扫描同一制备条件，第一条可制备的等时路线出现在 $N=430$。取四点 $(-1,-2,-8,-19),(-19,-8,-2,-1),(-5,-12,-15,6),(-7,14,-13,4)$。按 $(-,-,-),(-,-,+),\ldots,(+,+,+)$ 将两侧的符号组各编号 $0$ 到 $7$，三腿依次使用门字 $[(0,0),(1,2)]$、$[(0,0),(7,3)]$、$[(7,3)]$。邻积为 $70,215,86$，隔点内积为 $35,43$，直达内积为 $7$。三段端点重叠积为 $7/430$。 [小壳证书中的 partition 与 count_paths](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343629218) · [首壳证书中的 C++ 整数搜索、门字与 Python 字长复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343816061)
+
+`MODEL` 固定 $N=430$ 上一条合格路线的四个端点，保持每拍整除的制备条件，改为在每个原生门前后取射影重叠绝对值。逐拍钟读数是这些重叠积的负对数。 [逐拍读出约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344136987)
+
+`CERT` 上述五拍门字的重叠分子为 $207,123,387,86,86$，重叠积为 $229149/46225000$。在 $N=430$，所有合格的四端点路线分布在四个各含 $288$ 个带符号态的可达类，直达重叠均为 $7/430$。对这四个类中的每个态和每个可执行门，绝对内积分子 $s$ 的模七余数集合恰为 $\{1,2,3,4,5\}$。 [逐拍整数证书中的 qualifying_orbits、steps 和五拍分数断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344136987)
+
+`ARGUED` 对 $N=430$ 的任一合格四端点路线，重选有限制备字仍留在该路线的可达类内。由模七证书，所有实际读到的 $s$ 都与 $7$ 互素，且 $7\nmid430$。因此每拍重叠 $s/430$ 在 $7$ 处的赋值为零，任意有限积的赋值也为零。直达重叠 $7/430$ 的赋值为一，所以两个重叠积不同，取负对数仍不同。 [模七证书与赋值论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344136987)
+
+`CERT` 回到自由选点，平方范数 $450$ 的四个端点给出另一条负直达内积的等时路线。直接代入
 
 $$
 Q_0=(-1,11,18,2),\quad Q_1=(1,5,10,18),\quad
 Q_2=(-6,10,5,17),\quad Q_3=(-2,-2,-9,19).
 $$
 
-三条腿的重叠分子为 $270,400,270$，两个隔点分子均为 $240$，直达分子为 $-144$。两处转向均为直角，三条腿归一化重叠的乘积等于直弧绝对重叠 $8/25$。若用实际零点目录选壳或制备，临界线仍取经典黎曼猜想为输入。 [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+三个邻积为 $270,400,270$，两个隔点内积均为 $240$，直达内积为 $-144$。两处转向均为直角，三段端点重叠积等于直达绝对重叠 $8/25$。 [四点坐标与直接复算](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/omega-unification/zh/ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md?plain=1#L59-L64)
+
+`MODEL` 若用实际零点目录选壳或制备，临界线仍取经典黎曼猜想为输入。 [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
 
