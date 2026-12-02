@@ -43,6 +43,91 @@ The one-instruction obstruction persists on this carrier. The full $G$ orbit of 
 
 For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
 
+<a id="ou-native-body-support-retention-detail"></a>
+
+**Which actual body information survives on the positive support?** `ARGUED` On the [two complete constant-duration exception components](appendix-a-actual-body-transport.md#ou-native-exception-body-algebras), the maximal isometrically reconstructable body-reading algebras are the Hurwitz three-class algebra $\mathcal A_H\cong\mathbb C^3$ and the constants $\mathcal A_R=\mathbb C1$ on the second real component. The mechanism intersects the support of the positive-support logarithm above with the actual registration fibers. Positive two-instruction transfer alone does not preserve all equal-time information. The [shared-clock zero-spectral-atom criterion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890) gives the general mechanism; the following finite argument supplies the complete application and exact loss.
+
+Fix one complete component $O$, retaining its twenty-four signed unit states, all 64 addresses and multiplicities, strict signed guard, finite strictly positive weights and original persistent-mark preparation. Body readings are antipodal-even, so compute on the twelve rays with the original component probability $\pi(x)=1/12$ and inner product $\langle f,g\rangle_\pi=\frac1{12}\sum_{x\in O}\bar f(x)g(x)$. Let $P$ be this projective transfer, $T=P^2$, and $\mathcal B=\{f\circ\rho:f:\rho(O)\to\mathbb C\}$ the space of all body pullbacks. Use the same symbol for a reading and its pullback. The original duration is constantly $\ell=\log2$. For any finite effective mark $z=\kappa\lambda$, every legal weight shares the positive factor $w(1/2)e^{-z\ell}$, which cancels from each row; the entire original persistent-mark mixture therefore has the same kernel on these components, also at $z=0$. The original stationary source-holding ray process $X(t)$ advances two $P$ transitions at spacing $a=2\ell$, also at a stationary random phase. Put $Y(t)=\rho(X(t))$.
+
+The exact retention contract asks, for a unital conjugation-closed subalgebra $\mathcal A\subseteq\mathcal B$, for a linear isometry $J$ into a Hilbert space $\mathscr H$ and a strongly continuous semigroup $S(t)$, $t\ge0$, of positive self-adjoint contractions with $S(0)=I$, such that every $f,g\in\mathcal A$ and $n\in\mathbb Z$ satisfy
+
+$$
+\langle Jf,S(|n|a)Jg\rangle_{\mathscr H}
+=\mathbb E[\overline{f(Y(0))}g(Y(na))]
+=\langle f,T^{|n|}g\rangle_\pi.
+$$
+
+The case $n=0$ preserves the original equal-time inner product; stationary reversibility supplies the same formula for negative sampled lags. This is a two-time reconstruction contract. An autonomous Markov factor for the observed process and identification of its unsampled paths are separate requirements.
+
+**The three-class transfer from literal addresses.** At the Hurwitz input $1$, every legal successor $h=(1+\epsilon_1i+\epsilon_2j+\epsilon_3k)/2$ has overlap $1/2$. For right factor $B=(1+\beta_1i+\beta_2j+\beta_3k)/2$, the left factor must be $A=hB$. The condition $\operatorname{Re}A=1/2$ is $\sum_j\epsilon_j\beta_j=-1$, with exactly three sign-triple solutions; each resulting $A$ is a literal half-unit factor. Left multiplication by any Hurwitz unit conjugates and permutes the left-factor alphabet, transporting these counts to every state. The three cosets of $H/Q_8$ are exactly $C_0,C_+,C_-$, and the eight legal increments reach each ray of the other two classes. Every different-class successor therefore has three addresses and probability $3/24=1/8$, with no within-class transition.
+
+The signed unit lifts of the second real orbit are $rH$, where $r=(1+i)/\sqrt2$. Conjugation by $r$ is a signed coordinate-axis permutation and preserves the Hurwitz factors and alphabet. Left multiplication by $r$ therefore transports the same address counts and overlaps to this orbit. Direct multiplication sends the three classes to $D_1,D_2,D_3$, the three complementary coordinate-support matchings, each with four rays. This comparison does not adjoin $r$ as a native gate. Both components consequently have the same complete-tripartite transfer. Let $\mathcal Q$ be the orthogonal projection averaging within each four-ray class and $\Pi$ the mean over all twelve rays. Then
+
+$$
+P=\frac{3\Pi-\mathcal Q}{2},\qquad
+T=\frac{3\Pi+\mathcal Q}{4}
+=\Pi+\frac14(\mathcal Q-\Pi),\qquad
+\operatorname{ran}T=\operatorname{ran}\mathcal Q.
+$$
+
+Here $P$ has eigenvalues $1,-1/2,0$ with multiplicities $1,2,9$. This is the antipodal-even twelve-ray spectrum, rather than the spectrum of the complete twenty-four-state signed operator. All original signed paths and address multiplicities remain in the process.
+
+**Necessity and sufficiency for isometric retention.** For $R=S(a)$ in the contract, $Rv=0$ implies $\|S(a/2)v\|^2=\langle v,Rv\rangle=0$. Repeated halving and strong continuity give $v=0$, so $R$ is injective. Take the real polynomial $h(t)=(t-1)(t-1/4)$. The displayed transfer satisfies $Th(T)=0$ and $h(T)=(I-\mathcal Q)/4$. The sampling contract supplies all nonnegative integer moments, so for every $v=Jf$,
+
+$$
+\|Rh(R)v\|^2=\|Th(T)f\|_\pi^2=0,\qquad
+\|h(R)v\|^2=\|h(T)f\|_\pi^2
+=\frac1{16}\|(I-\mathcal Q)f\|_\pi^2.
+$$
+
+These identities follow by expanding the squares of the real polynomials. Injectivity first forces $h(R)v=0$ and then $(I-\mathcal Q)f=0$. Enlarging the target Hilbert space therefore cannot retain a body reading with a zero-mode component. Conversely, on $\operatorname{ran}\mathcal Q$ the positive-support logarithm in the original inner product gives
+
+$$
+S(t)=\Pi+e^{-t}(I-\Pi),\qquad
+\mathsf H=I-\Pi,\qquad e^{-a}=1/4.
+$$
+
+With $J$ the inclusion, this satisfies the entire contract. Exact retention is thus equivalent to $\mathcal A\subseteq\mathcal B\cap\operatorname{ran}\mathcal Q$. Hurwitz registration fibers lie within the classes, so this intersection is the three-class function algebra. On the second real component the future-tip fiber meets all three classes, so the intersection is exactly the constants. This proves both maximality statements. The Hurwitz retained energies in raw-clock units are $0,1,1$; on constants $S(t)=I$.
+
+**Exact loss of the equal-time Gram matrix.** Orthogonal support projection, before applying the logarithm, deletes exactly
+
+$$
+\begin{aligned}
+L(f,g)&=\langle f,g\rangle_\pi-\langle\mathcal Qf,\mathcal Qg\rangle_\pi
+=\langle(I-\mathcal Q)f,(I-\mathcal Q)g\rangle_\pi,\\
+D(f)&=L(f,f)=\frac1{12}\sum_{E}\sum_{x\in E}|f(x)-m_E|^2,
+\qquad m_E=\frac14\sum_{x\in E}f(x).
+\end{aligned}
+$$
+
+Here $E$ ranges over the three classes of the selected component. Every positive sampled lag has $\langle f,T^ng\rangle=\langle\mathcal Qf,T^n\mathcal Qg\rangle$, $n\ge1$, whereas the difference at $n=0$ is exactly $L(f,g)$. For any finite list of readings the loss Gram matrix $[L(f_i,f_j)]$ is positive semidefinite and vanishes exactly when every $f_i$ is class constant. On the second real component $\mathcal Qf$ need not itself be a body reading: it can distinguish hidden representatives of the same future tip. Isometric retention holds on the intersection computed above.
+
+On the Hurwitz body let $p,c$ be the past- and future-tip values, $b_\epsilon$ the octant values, and $m_\sigma=\frac14\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}b_\epsilon$. Since the four ray values in $C_0$ are $p,c,c,c$, the exact loss is
+
+$$
+D_H(f)=\frac{|p-c|^2}{16}
++\frac1{12}\sum_{\sigma=\pm1}\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}|b_\epsilon-m_\sigma|^2.
+$$
+
+Thus the ten-dimensional body space has seven independent lost directions. Zero loss requires exactly $p=c$ and equality of the four values in each sign-product group, or $f\in\mathcal A_H$.
+
+On the second real body put $c=f(C)$, $x_{j,\pm}=f(\rho[1\pm e_j])$, $u_j=(x_{j,+}+x_{j,-})/2$, $d_j=(x_{j,+}-x_{j,-})/2$, and $\bar u=\frac13\sum_j u_j$, and write $\operatorname{Var}_\pi(f)=\|f-\Pi f\|_\pi^2$. The class mean is $m_j=(u_j+c)/2$. Substituting each class's four values gives
+
+$$
+\begin{aligned}
+D_R(f)&=\frac1{12}\sum_j|u_j-c|^2+\frac16\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)&=\frac16\sum_j|u_j-\bar u|^2+\frac16\sum_j|d_j|^2+\frac14|\bar u-c|^2,\\
+D_R(f)-\tfrac12\operatorname{Var}_\pi(f)&=\frac18|\bar u-c|^2+\frac1{12}\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)-D_R(f)&=\frac1{12}\sum_j|u_j-\bar u|^2.
+\end{aligned}
+$$
+
+Hence $\operatorname{Var}_\pi(f)/2\le D_R(f)\le\operatorname{Var}_\pi(f)$. Lower equality holds exactly when each ordinary pair has equal values and $\bar u=c$; upper equality holds exactly when the three pair means agree. Zero loss occurs exactly for constants. Within the seven-dimensional body space, $u_j=-c$ with arbitrary $d_j$ describes four completely zero-transfer directions. The further two-dimensional centered space $c=0,d_j=0,\sum_j u_j=0$ retains exactly half its squared norm under support projection. The loss form thus has rank six; the six nonconstant body directions are not all transfer zero modes.
+
+Both components have the same actual coordinate witness: the [continuous body reading](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies) $k=(1+|W|-U)^2=q_0^2/\|q\|^2$. On Hurwitz its values are $1,0,0,0$ on the axial class and constantly $1/4$ on the half-unit classes. On the second real component each class has values $1/2,1/2,0,0$. Both therefore satisfy $\mathcal Qk=1/4$, $\|k-1/4\|_\pi^2=1/16$, and $P(k-1/4)=0$. This $1/16$ of equal-time information disappears at every positive sampled lag, excluding isometric reconstruction of either full body algebra.
+
+Further even blocking retains the same zero modes. A nonzero centered retained Hurwitz reading $g$, with $\Pi g=0$, has original correlation $-\|g\|^2/2$ at raw time $\ell$, whereas $S(\ell)$ gives $+\|g\|^2/2$. The semigroup therefore interpolates precisely the stipulated even-epoch correlations; it does not identify the source-holding native path between samples with that semigroup. These are written deductions on the original `MODEL`. Classical RH remains the proved frozen input [@thm-ou-ch03-imported-rh], and a complete intertwiner between the original process and actual-body dynamics still requires a separate construction.
+
 <a id="ou-native-endpoint-continuous-limit-detail"></a>
 
 **Continuous limits of finite endpoint ranges.** `ARGUED` A static observation of a native endpoint path
@@ -572,6 +657,64 @@ The last expectation uses $\|f\|^2=2$ and $\langle f,P_\lambda^2 f\rangle=1/2$ a
 The specified rational height law and real Haar law both have $\mathbb E k=1/4$ and $\mathbb E(k\circ F)=3/4$. The [native path test of geometric reflection](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection) proves these means from $G$-invariance and gives the complete fixed two-instruction link pairing $-\|Ph\|^2<0$ for the full-support rational law, with $h=k-1/2$, including the persistent RH-mark extension. Ordinary time-index link reflection positivity remains as proved in this section.
 
 There is a separate exact vertex constraint for the selected minimal circular-arc body. The literal projective map from rational unit quaternions omits the two named half-beat rays $[1:1:0:0]$ and $[1:0:1:0]$, whose normalization would require a rational $c$ with $2c^2=1$. More generally the squared-norm square class of a rational ray is invariant under all 64 native orthogonal gates. Starting from $[1:0:0:0]$, of square class one, cannot reach either half-beat ray, of square class two, even on the entire rational projective carrier. The original selected meridians therefore require a vertex and connector map accounting for this square class and intertwining their stipulated past–future involution with the physical reflection. The block model, the Haar measure on the real carrier, and the elapsed-time obstruction provide concrete constraints on such a map.
+
+## Antipodal joining and the three possible spectral bands {#ou-boundary-native-acute-three-bands}
+
+`ARGUED` On a fixed complete signed orbit, the first threshold joining a spinor to its antipode is the whole-orbit connectivity threshold $B$. Before connection the signed components occur in antipodal pairs. On a free orbit, the component counts can decrease from $288$ through $96$ and $24$ to $1$. A fixed nonfree orbit can omit further decreases. Thus at most three overlap layers lower the component count and produce spectral bands. [Overlap levels and return probabilities](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-levels)
+
+Use the four tetrahedral vectors $\alpha_i$ of sign product $+1$, with squared norm three. If $R$ is the rotation by quaternion conjugation, set $D_{ij}=\alpha_i^\mathsf{T}R\alpha_j$ and $O_{ij}=(1+D_{ij})/4$. The matrix with rows $(1,\alpha_i^\mathsf{T})/2$ is orthogonal. It conjugates $\operatorname{diag}(1,R)$ to $O$, so $O$ is orthogonal of determinant one with row and column sums one. At cutoff $v>1/2$ a position contributes one inverse pair if $O_{ij}\ge v$ or $O_{ij}\le 1/2-v$. The first case has equal left and right sign products. The second uses the opposite right sign and overlap $1/2-O_{ij}$. The overlap-one addresses can be included here as self-loops. With a right increment in group coordinates, its action on the actual orbit is unchanged because it fixes the seed.
+
+Two occupied positions in a row or column force both types there. With two entries of one type, the sum of one forces an entry of the opposite type among the other two. Two occupied positions in one row also force an occupied position in a different row. Indeed, let $c=(4v-1)/3$. All rows and columns of $D/3$ have sum zero and squared norm $4/3$. If the other rows were empty, their entries would have modulus below $c$, giving $c^2>1/3$. In the occupied row, the smaller remaining entry $p$ after removing two qualifying entries has $p^2\le2/3-c^2<c^2$. The other three entries of its column lie in $(-c,c)$ and sum to $-p$. Their sum of squares is strictly below $2c^2+p^2$. On the closed cube the maximum at this sum occurs at a vertex with two entries $c,-c$. The column norm and the bound on $p$ instead give a sum of squares $4/3-p^2\ge2c^2+p^2$, a contradiction. The column version follows by transposition.
+
+If both types occur and there are two distinct axes on each side, the group generated by the qualifying addresses is the whole group. Take the ratio of two addresses of opposite types, after choosing the positive sign product on the left in each inverse pair. Its left factor lies in $Q_8$ and its right factor lies outside $Q_8$. The fourth power therefore gives identity on the left and an element outside $Q_8$ on the right. Each side generates $H$, since two different axes give distinct order-three subgroups of $A_4$. The conjugates of an element outside $Q_8$ normally generate $H$. Its commutator with a coordinate unit gives a noncentral element of $Q_8$, and conjugation supplies the other axes. Thus the right factor is in the generated subgroup, and the surjective left projection gives the full product. This handles repeated rows or columns and mixed types in a matching.
+
+A matching of one type extends to an orientation-preserving map of the four tetrahedral axes with their prescribed signs. Equal signs require an even permutation. Opposite signs require an odd permutation followed by negating all four vectors. With at most two matches, either parity can be chosen on the unused positions. For three or four matches of the wrong parity, reorder the columns by the forced permutation and, in the opposite-sign case, interchange $O$ with $J/2-O$ for the all-one matrix $J$. The result $F$ is orthogonal with determinant minus one and fixes the all-one vector. Its matched diagonal entries are at least $v$. Its trace is at most two, so four matches are impossible. With three, the fourth row is unoccupied. The centered entries of that row have absolute value below $v-1/4$ and squared sum $3/4$. This gives $v>(1+\sqrt3)/4>2/3$.
+
+Write $u$ for a unit $-1$ eigenvector of $F$ perpendicular to the all-one vector, and $t$ for the rotation cosine on the remaining two-plane. Its diagonal is
+$$
+F_{ii}=(1+3t)/4-(1+t)u_i^2.
+$$
+The three matched entries imply $u_i^2\le(1-v)/2<1/6$ there. Set $m=\max_{i\le3}|u_i|$. The first three coordinates have the same weak sign. With mixed signs, their magnitudes lie in $[0,m]$ and the zero sum would give $\|u\|^2\le6m^2<1$, by taking the maximum of the squared norm over the eight corners. With a shared sign, $u_4^2+m^2\ge5/6$. In fact, after choosing the first three magnitudes as $m,a,b$, this is equivalent to $2m^2-4(a^2+b^2)+2m(a+b)+2ab\ge0$. The expression is concave separately in $a,b$ and nonnegative at all four corners of $[0,m]^2$. It follows that the smallest matched diagonal plus $F_{44}$ is at most $(1+3t)/2-(5/6)(1+t)\le1/3$. Thus $F_{44}\le1/2-v$ and gives the opposite type. This excludes the wrong parity.
+
+The resulting axis map lifts to a normalizer of $H$, since it permutes the eight literal half-units. It turns the matched addresses into diagonal ones. A single inverse pair has order three and cannot exchange antipodes. Two matched axes generate the diagonal copy of $A_4$ and determine the axis map. Their conjugation action preserves the real coordinate of the transformed seed. This coordinate is nonzero. For a purely imaginary unit seed $p$, two matching overlaps above $1/2$ would require two squared projections $|\langle p,\alpha_i\rangle|^2>2$, since $4u_a-1=-3+2|\langle p,\alpha_i\rangle|^2$. Their sum is at most four by the largest eigenvalue of the two rank-one forms. Hence no disconnected threshold component contains an antipodal pair, including in nonfree orbits.
+
+The connectivity bound $B\ge1/2$ covers the last joining level. Before it the generated group can pass only from the trivial group to order three and then to the diagonal group of order twelve. A change of component count on the actual orbit requires one of these inclusions to be strict. At every disconnected level the signed and projective return plateaus agree because the projective component and vertex counts are both halved. For the free seed $(6,3,1,0)/\sqrt{46}$, exact quaternion multiplication gives all three drops at $44/46$, $40/46$ and $39/46$.
+
+### Return curves on a free orbit with all three bands {#ou-boundary-native-acute-three-band-return}
+
+`ARGUED` Suppose that adding the overlap layers $U,V,B$, in decreasing order, gives the three decreases in component count and the subgroup chain $1<C_3<D<G$, with $D$ a twisted diagonal $A_4$. The top layer consists of one inverse pair. Its components are triangles, so at fixed time $\tau$ the return tends to $1/3+(2/3)e^{-3\tau/2}$ in both the signed and projective representations.
+
+At $V$ the four $C_3$ components within each $D$ component form the natural four-point carrier of $A_4$. Its stabilizer of one point cycles the other three. Each of the $r$ critical addresses outside $C_3$ always leaves its current component, so the compressed adjacency has off-diagonal weight $r/3$. The counting Laplacian has eigenvalue $4r/3$ with multiplicity three in each $D$ component. The top row multiplicity is two, giving return limit $1/12+(1/4)e^{-2r\tau/3}$ at time $\tau(U/V)^s$ in both representations.
+
+At $B$, turn $D$ into the ordinary diagonal by the normalizer. The component of $(l,r)$ is given by $x=l\bar r\in H$. A critical increment $(a,b)$ after mixing within this component sends $x$ to $l k a\bar b\bar k\bar r$, with $k$ uniform in $H$. This is left multiplication by a uniform conjugate of $a\bar b$. Let $r_d$ count critical literal addresses with Hamming distance $d$ between the two sign triples in the new coordinates. For $d=1,2,3$, the real part of $a\bar b$ is $1/2,0,-1/2$, respectively. Distance zero contributes holding.
+
+| Antipodal parity | Representation | Counting Laplacian eigenvalue | Multiplicity |
+| --- | --- | --- | --- |
+| Even | Constant | $0$ | 1 |
+| Even | Nontrivial quotient characters | $3(r_1+r_3)/2$ | 2 |
+| Even | Adjoint | $r_1+4r_2/3+r_3$ | 9 |
+| Odd | Natural spinor | $r_1/2+r_2+3r_3/2$ | 4 |
+| Odd | Two quotient twists | $5r_1/4+r_2+3r_3/4$ | 8 |
+
+Uniform conjugacy-class averaging acts by character divided by dimension. The two nontrivial $H/Q_8$ characters give ratio $-1/2$ at odd distance after pairing inverses and ratio one at even distance. The adjoint and natural spinor ratios are $(4x^2-1)/3$ and $x$ for real part $x$. The two quotient twists multiply the spinor ratio by the quotient character. Subtracting the weighted ratios from the row sum gives the displayed eigenvalues. The listed representations exhaust the regular representation since their squared dimensions sum to $24$.
+
+For $q=(6,3,1,0)/\sqrt{46}$, the first two levels use respectively one and two opposite-sign pairs. They are the positions $(3,2)$ and $(1,3),(2,4)$ in the tetrahedral order $(-1,-1,1),(-1,1,-1),(1,-1,-1),(1,1,1)$. Their common normalizer extends the match by the permutation $(3,4,2,1)$ with signs reversed. At $39/46$ the same-sign positions $(1,1),(4,4)$ add four distance-one addresses in these diagonal coordinates. The intermediate return is $1/12+(1/4)e^{-8\tau/3}$. At time $\tau(U/B)^s$, the even and odd heat traces tend to $T_+=1+2e^{-3\tau}+9e^{-2\tau}$ and $T_-=4e^{-\tau}+8e^{-5\tau/2}$. The signed return tends to $(T_++T_-)/288$ and the projective return to $T_+/144$. The probability of returning with opposite sign conditional on return to the ray tends to $(1-T_-/T_+)/2$.
+
+### The first sign-return term after a diagonal stage {#ou-boundary-native-acute-critical-sign-onset}
+
+`ARGUED` Whenever the stronger subgroup is diagonal after the normalizer change, only Hamming-distance-one addresses move between its components at $B$. At least two entries on the same-sign diagonal of $O$ then exceed $B$, and all stronger addresses belong to that diagonal. A distance-two address would give $O_{ij}=B$ off the diagonal. If $i$ or $j$ has a stronger diagonal entry, the corresponding row or column has two entries of sum greater than $2B$. One other entry is then below $1/2-B$, giving a stronger off-diagonal address. Otherwise $i,j$ are the two other axes. Their rows are unoccupied above $B$, so the centered squared norm gives $B\ge(1+\sqrt3)/4>2/3$. Swap columns $i,j$. This gives the improper orthogonal matrix used above with three diagonal entries at least $B$. Its fourth diagonal is at most $1/3-B<1/2-B$, again yielding a stronger off-diagonal address.
+
+A distance-three address at $B$ would give $O_{ii}=1/2-B$. That row is unoccupied above $B$ and also gives $B\ge(1+\sqrt3)/4$. Write the transformed unit spinor as $w+\mathbf v$ and $r=\|\mathbf v\|$. The sum of the two stronger diagonal overlaps is at most $2-r^2$, since the sum of the corresponding two rank-one forms has top eigenvalue four. As both overlaps exceed $B$, every diagonal entry is at least $1-3r^2/2>3B-2>1/2-B$. Thus distance three is also excluded.
+
+This compression applies to a nonfree orbit with the diagonal stage as well. Its stabilizer normalizes the stronger subgroup because it preserves all address overlaps by conjugation. A pair normalizing the diagonal must have factors differing by a central sign. The pairs that differ by a minus sign negate the nonzero real coordinate of the transformed seed, so the signed stabilizer lies in the diagonal. The contracted signed carrier still has $24$ equally weighted components. At the $B$ time scale, use $\theta=\tau r_1/m_U$. The contracted walk jumps uniformly among the eight positive-real half-units at unit rate in $\theta$.
+
+The limiting opposite-sign probability conditional on return to the ray is
+$$
+\frac12\left(1-\frac{4e^{-\theta/2}+8e^{-5\theta/4}}{1+2e^{-3\theta/2}+9e^{-\theta}}\right)
+=\frac{\theta^3}{384}+O(\theta^4)
+\qquad(\theta\downarrow0).
+$$
+The formula uses the odd heat trace divided by the even one. Geometrically, after mixing within the diagonal components, a sign flip requires three positive half-unit jumps. Each of the eight triples made of three copies of the same half-unit has product $-1$. Any pair that can be completed to product $-1$ by a third positive-real half-unit must have real part $-1/2$, which requires that the first two sign triples agree. The cubic coefficient is therefore $(8/8^3)/3!$.
 
 ## The exact elapsed-time renewal law of the native Pell class contrast {#ou-pell-elapsed-renewal-law-detail}
 

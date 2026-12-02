@@ -235,7 +235,7 @@ On the exceptional event the distance between two unit phases is at most two. At
 
 <a id="ou-native-hopf-full-poisson-spectrum"></a>
 
-**Can a single spherical guide preparation approximate the phase averaged over all zero ordinates?** `MODEL` Fix the bridge duration $T>0$, the calibrated gain $g\ne0$ and a Poisson width $w>0$. Independently of the bridge, draw a signed zero ordinate $\Gamma=\gamma$ with normalized mass proportional to $(w^2+\gamma^2)^{-1}$, counting both signs and multiplicities. The [book's frozen RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the critical-line ordinates. Use the same stereographic scale $\rho$ and $n$ time intervals for every label. From the fiber return $P_{\rho,n}$ read its integer power $\operatorname{sgn}(g\gamma)m_\gamma$, where $\delta=2\rho^2$ and $m_\gamma$ is the nearest integer to $|g\gamma|/\delta$ with a fixed tie rule. The target is the population mean $\mathbb E_\Gamma F(T|g\Gamma|/2)$, with $F(z)=z/\sinh z$ and $F(0)=1$.
+**Can a single spherical guide preparation approximate the phase averaged over all zero ordinates?** `MODEL` Fix the bridge duration $T>0$, the calibrated gain $g\ne0$ and a Poisson width $w>0$. Independently of the bridge, draw a signed zero ordinate $\Gamma=\gamma$ with normalized mass proportional to $(w^2+\gamma^2)^{-1}$, counting both signs and multiplicities. By the [book's frozen RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero of $\zeta$ has real part $1/2$. The preparation samples the imaginary parts of these zeros with the weights specified above. Use the same stereographic scale $\rho$ and $n$ time intervals for every label. From the fiber return $P_{\rho,n}$ read its integer power $\operatorname{sgn}(g\gamma)m_\gamma$, where $\delta=2\rho^2$ and $m_\gamma$ is the nearest integer to $|g\gamma|/\delta$ with a fixed tie rule. The target is the population mean $\mathbb E_\Gamma F(T|g\Gamma|/2)$, with $F(z)=z/\sinh z$ and $F(0)=1$.
 
 `ARGUED` For each label the [edge error estimate](#ou-native-hopf-polygon-martingale) bounds the difference from the planar polygon mean $F_n(Tm_\gamma\delta/2)$ by $\sqrt7\,m_\gamma\rho^4T^2+8e^{-1/(\delta T)}$. Reflection of the bridge makes the mean real for either sign. The zeroth power gives one exactly. Rounding the frequency costs at most $\delta\,\mathbb E|A_n|/2$, where $A_n$ is the polygon area. Given the nodes, each segment has its chord's mean signed area. Indeed its centered bridge fluctuation has mean zero and reflection changes the sign of its own area. Thus $A_n=\mathbb E(A\mid\text{nodes})$ for the continuous area $A$. Expanding the [two area characteristic functions](#ou-native-bridge-polygon-area-spectrum) at zero and subtracting their variances gives
 $$
@@ -312,7 +312,7 @@ $$
 
 `ARGUED` The first term uses $H(kb)=Z_{kb}/(4kb)$. If the instrument gives the same error bound $\epsilon_H$ on each normalized value $H(kb)$, that term becomes $\epsilon_H\sum|\mu(k)|$. The latter finite sum counts the odd squarefree integers up to $K$. Counting with $|\mu(k)|=\sum_{d^2\mid k}\mu(d)$ gives the main term $(K/2)\prod_{p>2}(1-p^{-2})=4K/\pi^2$. Integer rounding and the tail of the product's series contribute $O(\sqrt K)$. Partial summation gives $(4/\pi^2)\log K+O(1)$ for the sum with weight $1/k$. At fixed $b$ and in fixed reading units, as $\epsilon\to0$ choose an odd cutoff near $\log(1/\epsilon)/(ab)$. The resulting bound on the combined raw-trace noise and truncation is $O(\epsilon\log\log(1/\epsilon))$. This bound allows measurement errors at different gains to be correlated.
 
-For instance, suppose the estimates at $b,2b$ have absolute error bounds $D_b,D_{2b}$ and $\widehat G(2b)>D_{2b}$. Substituting the ratio lower bound $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ in the negative logarithm above gives an upper bound on the first positive ordinate. Fine structure high in a spectrum can be much smaller than the measurement precision. In a model spectrum, inserting one pair of ordinates $\pm Y$ changes every raw trace with $b\ge b_0$ by at most $2b_0Y/\sinh(b_0Y)$, which decays exponentially with $Y$. This compares candidate spectra at a specified observational precision. The Riemann ordinates used in the book are fixed by the imported arithmetic input.
+For instance, suppose the estimates at $b,2b$ have absolute error bounds $D_b,D_{2b}$ and $\widehat G(2b)>D_{2b}$. Substituting the ratio lower bound $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ in the negative logarithm above gives an upper bound on the first positive ordinate. Fine structure high in a spectrum can be much smaller than the measurement precision. In a model spectrum, inserting one pair of ordinates $\pm Y$ changes every raw trace with $b\ge b_0$ by at most $2b_0Y/\sinh(b_0Y)$, which decays exponentially with $Y$. This compares candidate spectra at a specified observational precision. The book uses the imaginary parts of the actual nontrivial zeros of $\zeta$. Their real part is $1/2$ by the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis).
 
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
@@ -560,19 +560,114 @@ Decompose $j=t i+h$ with $h$ orthogonal to $i$ in $G$. Apply convexity of $x\map
 
 If the two legs are also orthogonal in the timing metric, their length ratio lies between $1/\sqrt K$ and $\sqrt K$. The Pythagorean identity improves the sharp lower bound to $(1+\sqrt K)/\sqrt{1+K}$, attained with the two legs along the principal axes. For this microarc a bounded condition number in a positive definite local metric thus leaves a relative time gap as the paths shrink. Changing the clock law changes the conclusion. For example, the maximum norm on the tangent plane assigns one unit to each leg and two to the direct displacement $-2i$, giving exact equality of tangent times. Determining the law for realized paths requires an observation.
 
-<a id="ou-fiber-clock-affine-references-calculation"></a>[Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fiber-clock-affine-references-calculation).
+<a id="ou-fiber-clock-affine-references-calculation"></a>[Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
 
-<a id="ou-fiber-reference-errors-calculation"></a>[Errors in the reference rays](appendix-a-native-frame-return-tests.md#ou-fiber-reference-errors-calculation).
+<a id="ou-fiber-reference-errors-calculation"></a>[Errors in the reference rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-reference-errors).
 
-<a id="ou-fiber-common-reference-rotation-calculation"></a>[Reference rays rotating together](appendix-a-native-frame-return-tests.md#ou-fiber-common-reference-rotation-calculation).
+<a id="ou-fiber-common-reference-rotation-calculation"></a>[Reference rays rotating together](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
 
-<a id="ou-two-shape-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-two-shape-three-exposure-affine-phase).
+<a id="ou-two-shape-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-affine-phase-calibration).
 
-<a id="ou-three-exposure-signed-tent"></a>[Signed triangular windows](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-signed-tent).
+<a id="ou-three-exposure-signed-tent"></a>[Signed triangular windows](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-signed-window).
 
-<a id="ou-three-exposure-calibrated-zero"></a>[Calibrating the zero](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-calibrated-zero).
+<a id="ou-three-exposure-calibrated-zero"></a>[Calibrating the zero](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-zero-calibration).
 
-<a id="ou-three-exposure-doubled-delay"></a>[Doubling the delay](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-doubled-delay).
+<a id="ou-three-exposure-doubled-delay"></a>[Doubling the delay](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-double-delay).
+
+## The sharp quadratic loss for two calibrated transverse probes {#ou-fiber-transverse-quadratic-loss-derivation}
+
+`ARGUED` Let the two candidates be rotation-angle balls of radii $\alpha-t$ and $\pi-\alpha-t$ about the identity and the half-turn about $i$. Choose any two transverse unit probes and a common orthogonal laboratory frame. Denote the largest achievable clean box distance by $D_{\rm free}(\alpha,t)$. Interchange the balls and rotate the laboratory frame if needed to take $0<\alpha<\pi/2$. For $\alpha\ne\pi/4$, put $a=\sin(2\alpha)$ and $r=\cos(2\alpha)$. Then
+
+$$
+\lim_{t\downarrow0}\frac{2\sin t-D_{\rm free}(\alpha,t)}{t^2}
+=\frac{2\cos\alpha}{a}\,V(a,r).
+$$
+
+The optimizing designs align the two contact tangents with either the same laboratory line or two different lines. In the first family the probe separation is $2\alpha$ modulo $\pi$. The laboratory plane orthogonal to the common line may turn through an angle $\theta$ from the axial frame, with $0\le\theta\le\pi/4$ after changes of coordinate signs and labels. In the second family the probe separation is $2\alpha+\pi/2$ modulo $\pi$, and the third laboratory line is axial.
+
+For $r>0$, the normalized coefficient $V$ and the corresponding design are given below. Define $F_{\rm diag}(a,r)=\max_{0\le y\le\sqrt2}y(\sqrt2-a-r y)$.
+
+| Range | $V(a,r)$ | Aligned laboratory lines |
+|---|---:|---|
+| $a\le(\sqrt2-1)/2$ | $a(1+a)/r$ | Different lines |
+| $(\sqrt2-1)/2\le a\le\sqrt2-1$ | $1/(4r)$ | Same line, $\theta=0$ |
+| $a\ge\sqrt2-1$ | $F_{\rm diag}(a,r)$ | Same line, $\theta=\pi/4$ |
+
+For $r<0$, let $b=-r$, and let $b_0\in(1/5,1/4)$ be the positive root of $4b_0^4+4b_0-1=0$. In the second row below, $\sin\theta=(1+b-\sqrt{2b(1+b)})/a$.
+
+| Range | $V(a,r)$ | Aligned laboratory lines |
+|---|---:|---|
+| $0<b\le1/17$ | $2(1+b)-\sqrt2a$ | Same line, $\theta=\pi/4$ |
+| $1/17\le b\le b_0$ | $(1+b+\sqrt{2b(1+b)})/2$ | Same line, variable $\theta$ |
+| $b\ge b_0$ and $a\ge1/2$ | $1/(4b)$ | Different lines |
+| $a\le1/2$ | $a(1-a)/b$ | Different lines |
+
+### The contact problem {#ou-fiber-transverse-quadratic-contact-derivation}
+
+The axial geodesic pairs use angles $\pm(\alpha-t)$ and $\pm(\alpha+t)$ with the same sign in each pair. Their report differences are $2\sin t$ times the corresponding directed contact tangent, which is independent of $t$. A design with leading coefficient one must have a saturated laboratory coordinate at each contact. If one probe supplies both, or if two probes saturate at one contact and either saturates at the other, then $2\alpha$ is a multiple of $\pi/2$. In the given angle range, the two contacts have different saturated probes. Comparing their tangent directions yields the two families above.
+
+In coordinates based on the saturated probe, remove the common axial quaternion phase. Let $X,Y$ be the transverse parts of the two lifts, and let $\lambda=\cot(\alpha/2)$. At the positive contact, the saturated readout above the axial witness has transverse quadratic part
+
+$$
+\lambda |X|^2+\lambda^{-1}|Y|^2+\operatorname{Im}(Y^2-X^2).
+$$
+
+The two ball boundaries fix the first real part at $\cos((\alpha-t)/2)$ and the second axial part at $\sin((\alpha+t)/2)$. Near the positive contact, the remaining real or axial part is a positive square root. Its expansion gives the limiting coefficients $\lambda,\lambda^{-1}$. The horizontal readout block $z\mapsto w^2z+v^2\bar z$ contributes the last two terms. Deviations $\rho_1,\rho_2\ge0$ in the fixed components towards the interiors enter with strictly positive coefficients. The square roots are smooth in $|X|^2,|Y|^2,\rho_1,\rho_2$ near the contact, so the remainder after the linear and quadratic terms is $o(|X|^2+|Y|^2+\rho_1+\rho_2)$ as $t,X,Y,\rho_1,\rho_2$ tend to zero. For fixed $Y-X$, minimizing over $X$ gives $\cos\alpha\operatorname{Im}((Y-X)^2)$. The two quadratic matrices $\lambda I-J$ and $\lambda^{-1}I+J$ have sum $(\lambda+\lambda^{-1})I$ and product $(\lambda-\lambda^{-1})J$, where $J$ has off-diagonal entries one and diagonal entries zero.
+
+The geodesic witness bounds the minimum report difference by $2\sin t$. Two nonparallel probes recover the rotation continuously with a local Lipschitz bound by taking the cross product of their reports. Thus the rotations in a minimizing pair are $O(t)$ apart and along any convergent subsequence have a common limit at one of the two contacts. Their transverse difference is $O(t)$. Completing the square gives a lower bound with a positive term of order $|X|^2$ plus the inward contributions, up to $O(t|X|+t^2)$ and a remainder that can be absorbed in the positive terms. Comparing with the geodesic bound gives transverse components $O(t)$ and inward deviations $O(t^2)$.
+
+Write $Y-X=t(x+\mathrm{i}y)$ and let $d\in(0,\pi)$ be the probe separation in one family. The axial differences divided by $2t$ are $-y$ at the saturated probe and $u=x\sin d-y\cos d$ at the other. The geodesic displacement of the latter in the complementary transverse direction is $\sin d$ at this scale. For the same-line family with $c=\cos\theta$, $s=\sin\theta$, the non-saturated coordinate constraints are
+
+$$
+|y|\le1/c,\qquad |c\sin d+s u|\le1,\qquad |-s\sin d+c u|\le1.
+$$
+
+The largest absolute endpoint for $u$ is
+
+$$
+U=\max\left\{\frac{1-s\sin d}{c},
+\min\left(\frac{1-c\sin d}{s},\frac{1+s\sin d}{c}\right)\right\},
+$$
+
+with $U=1$ at $\theta=0$. Because the quadratic term is invariant under simultaneous sign reversal of $x,y$, the worst quadratic loss at this contact is
+
+$$
+\frac{2\cos\alpha}{\sin d}\max_{0\le y\le1/c}y(U-y\cos d).
+$$
+
+In the different-line family the third line is axial, so $|y|\le1$ and $|u|\le1$. Here $\sin d=|r|$ and $\cos d=-\operatorname{sgn}(r)a$. The coefficient normalized by $2\cos\alpha/a$ is $(a/|r|)\max_{0\le y\le1}y(1+\operatorname{sgn}(r)a y)$.
+
+An interior point of the constraints gives a feasible witness on the ball boundaries for small $t$. Boundary points are limits of interior points, since the geodesic witness has strict slack in each non-saturated entry. Together with the localization of minimizing pairs this gives the coefficient for a fixed design.
+
+### Gap-dependent frames {#ou-fiber-transverse-quadratic-moving-frame-derivation}
+
+For a sequence of optimizing designs, take a convergent subsequence. The fixed-frame $O(t^2)$ loss forces its limit to have leading coefficient one. At each contact its saturated coordinate is unique, while all other coordinates have first-order slack. The geodesic witnesses force those saturated laboratory lines to be aligned within $O(\sqrt t)$. The axial component of each line is $O(t)$. A larger component would allow a transverse change of size $t$ with the appropriate sign to yield a loss larger than order $t^2$, while the other entries retain their first-order slack.
+
+After dividing by $t^2$, the limiting axial tilt contributes a linear term in $y$. The nonnegative loss $2\sin t$ times one minus the alignment dot product can also survive at this order. In the different-line family the constraint set at either contact is centrally symmetric, so the larger loss over a point and its negative is at least the untilted loss. In the same-line family the negative contact is obtained by conjugating with a half-turn in the probe plane and exchanging the roles of the two probes. Its directed saturated tangent and its normalized axial direction both reverse, so the coefficient of the linear tilt term is the same. Its complementary transverse direction stays fixed, which reflects the permissible axial interval. Therefore pairing $(x,y)$ at the positive contact and $(-x,-y)$ at the negative contact makes the larger linear contribution nonnegative. Taking the worst pair gives the same lower bound on the loss as at zero tilt. Fixed frames attain the resulting coefficient.
+
+### Minimizing over the laboratory complement {#ou-fiber-transverse-quadratic-tilt-derivation}
+
+In the same-line family put $d=2\alpha$, so that the normalized objective is $\max_{0\le y\le1/c}y(U-r y)$. The budget $U$ is $(1+as)/c$ when $c-s\ge a$, $(1-ac)/s$ when $c-s\le a$ and $(c+s)a\le1$, and $(1-as)/c$ when $(c+s)a\ge1$. The first region gives $U\ge1$, so its best value is at $\theta=0$.
+
+For $r>0$, in the second and third regions the unconstrained quadratic maximum $U^2/(4r)$ decreases as $U$ decreases. In the second region $c\ge a$ because reaching $c=a$ for $a>1/\sqrt2$ would already give $a(c+s)\ge1$. In the third region $a\ge1/\sqrt2\ge s$. The derivatives of the two budget formulas then give the stated decrease. For the endpoint value $U/c-r/c^2$, put $z=\tan\theta$. The derivative in the second region has the sign of $z^2-1+a/\sqrt{1+z^2}-2r z^3$. The bounds $a/\sqrt{1+z^2}\le1/(1+z)$ and $r\ge\sqrt{2z}/(1+z)$ make this nonpositive. In the third region the derivative with respect to $s$ has numerator $-a(1+s^2)+2s(1-r)\le-a(1-s)^2$. Hence it suffices to compare $\theta=0,\pi/4$. The frames tie at $a=\sqrt2-1$, where $U(\pi/4)=1$. Comparing with the different-line coefficient gives a tie at $a=(\sqrt2-1)/2$ from $1=4a(1+a)$.
+
+For $r=-b<0$ the optimizing $y$ is $1/c$. Since $U\ge(1-as)/c\ge b$, the same-line value is at least $2b$. The different-line value is already better for $b\ge1/(2\sqrt2)$. For the remaining $b$, the second region ends before $z=1/5$, and its derivative is negative since $z(z+z^2-1)/(1+z)+2b z^3<0$ there. The third region begins at $s<1/5$, where $(1+b-as)/(1-s^2)$ is less than $1+b$ and still decreasing. Its minimum occurs at $s=1/\sqrt2$ up to $b=1/17$. Beyond that value it occurs at the smaller root of $a s^2-2(1+b)s+a=0$. The resulting value meets the different-line value $1/(4b)$ at $b_0$. This yields the listed phases of the optimum.
+
+### What the native gate alphabet preserves {#ou-fiber-transverse-native-mixtures-derivation}
+
+The native bilateral words in Quantum Geometry §38.18 act by $q\mapsto Lq\bar R$ with Hurwitz unit factors. The common left factor can be absorbed into the laboratory frame. Each right factor sends the Hopf axis to a signed coordinate axis, so the available transverse directions are $\pm j,\pm k$. A mean of tags independent of the rotor, with a common left factor and a transverse mean direction, is $v=u j+w k$ with $|u|+|w|\le1$. For every pair of candidate rotations and every fixed laboratory coordinate, the absolute report difference on $v$ is bounded by the larger absolute report difference on $j,k$. The two unmixed axes are themselves admissible, so the optimum over fixed mixtures equals that for the two unmixed axes at every gap. [Native gate addresses](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+The two native axes have best first-order coefficient $\cos(\operatorname{dist}(2\alpha,(\pi/2)\mathbb Z)/2)$ relative to $2\sin t$. At a generic angle this gives a first-order deficit, while freely calibrated transverse probes have the quadratic deficit above. The calibrated same-clock comparison in §38.18 uses classical RH for the unit Cayley radius. The deficit calculation applies to its two rotation-angle candidate sets once their observation geometry is specified. [Native frame calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297632925)
+
+## A binary reading for octant arcs {#ou-octant-binary-spin-readout}
+
+The [two octant routes](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) can be compared using one bit per trial. With a co-mounted spin reference, a combination of three delay settings cancels the sum phase from the shared origin. Take the direct great-circle arc from $i$ to $k$ and the two arcs through $j$. Their signed Hopf endpoints coincide at $k$, while transport of the initial vector $k$ gives $-i$ and $-j$. These octant routes have different lengths. Take a level-$J$ packet under the compatible weights, strict rank bound $2|n|<|m|$, edge condition and sharp data of [@thm-ou-ch03-rallis-sharp-control]. The lift $L$ is injective there. Suppose this packet carries an irreducible spin-$8$ action and $L$ intertwines it with a Petersson-unitary action on the target, with invariant source inner product. Then $L^*L$ commutes with the spin action, and Schur's lemma and injectivity give $L^*L=\kappa I$ with $\kappa>0$. In the readout model the relative quarter turn acts about the packet's internal $i$ axis. Assume a co-mounted spin-$8$ pilot, calibrated preparation, coherent controlled powers and a binary measurement (`MODEL`).
+
+For the two spins together, the eigenvalues of the rotation generator $J_a$ along an axis $a$ range from $-16$ to $16$. With rotor phase $q=(3+4i)/5$, the register with exponents $-17,\ldots,17$ can accept weight $m$ with probability $m^2/256$ and zero first derivative in the spatial rotation angle. The exponent span is the largest exponent minus the smallest, here $34$ for $35$ exponents. To verify the register, write $D=\operatorname{diag}(p_k)$ for its branch probabilities and $z_k(t)=e^{ikt}$. The certificate constructs $0\le X\le D$ so that the acceptance $z(t)^*Xz(t)$ has the required values and zero slopes at $t=2m\arg q$. For span at most $33$, the overlap with the weight $-16$ pointer bounds a weighted sum at seven lags by $909/4$. The same sum exceeds $909/4$ at each possible exponent, ruling out even the nominal probabilities. [Pointer and overlap certificates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307633355) An angular offset $\xi$ at a fixed axis, repeated coherently in each power, changes the local effect by at most $55808\xi^2$ in operator norm (`CERT`).
+
+Each arm draws a uniform axis from its own orthonormal triad, independently of the other draw, the delays and the preparation. Let the two arms share an origin and have matched absolute ordinates. Draw a fresh common sign with conditional probabilities $1/2,1/2$ given the origin, ordinate pair and mounts. Conditional on these variables and the sign, use product preparations and local measurements. In a calibrated basis with $J_i e_j=(8-j)e_j$, put $r=+1$ on the direct route and $r=-1$ on the broken route. For offsets $a,b$ and common origin $\tau$, set $Z=e^{-i\gamma(\tau+a)}$ and $U=e^{-i\eta(\tau+b)}$, with $|\eta|=|\gamma|$. In the signal arm prepare $(e_8+\sigma(r+i)Z e_9/\sqrt2)/\sqrt2$. The reference arm uses $e_8/\sqrt2+\sigma U(e_7+e_9)/2$. Each pilot is fully polarized along its calibrated transverse axis. At a chosen axis $a$ the acceptance effect is $J_a^2/256$ for the collective generator. Averaging over the triad gives $\mathbf J_{\rm tot}^2/768$. The two spin-$8$ Casimirs sum to $144$, so on a product with data spin mean $x$ along the pilot the acceptance probability is $(144+16x)/768$. The transverse spin ladder gives $x=3\sigma(r\Re Z-\Im Z)$ on the signal arm and $x=6\sigma\Re U$ on the reference arm. For the resulting local probabilities $p,q'$, average $pq'+(1-p)(1-q')$ over the fair sign to obtain the equal-bit probability $89/128+(r\Re Z-\Im Z)\Re U/64$. Let $p_B,p_L,p_R$ be the equal-bit probabilities at delays $(s/2,s/2),(s,0),(0,s)$. Draw the delay setting independently of the common origin, ordinate pair, sign and mounts. Use the same conditional preparations at all three settings and the same marginal ordinate law on the two routes. Choose these settings with probabilities $1/2,1/4,1/4$ and flip the equal-bit indicator at $L,R$. The common total delay gives all three settings the same sum-phase term. The opposite delay differences cancel the sine terms, leaving $p_B-(p_L+p_R)/2=\pm(1-\cos(\gamma s))/128$ at each matched ordinate. The score probability is $1/2+[p_B-(p_L+p_R)/2]/2$.
+
+For a worked trial with half-delay phase $(3+4i)/5$, the full-delay cosine is $-7/25$. In the calibrated preparation the raw contrast is $\pm(1+7/25)/128=\pm1/100$, with plus for the direct arc. The scored probabilities are $101/200$ and $99/200$. In the full signed zero law the cosine is averaged with weights proportional to $h\,\operatorname{sinc}^2(h\gamma/2)$, counting multiplicity. With classical RH [@thm-ou-ch03-imported-rh], $h=2^{-24}$ and $s=\log 2$, the prime-$2$ term makes this cosine average negative. Fixed-axis errors of at most $1/5500$ rad per arm still put the score probabilities on opposite sides of $1/2$. An automorphic implementation of the controls remains open. [Register certificate, preparations and error bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307633355)
 
 ## Clock calibration with finite frames {#shape-ou-finite-frame-clock}
 

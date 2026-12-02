@@ -66,6 +66,155 @@ On the lower side mix a boundary measure with an arbitrarily small positive frac
 
 For fixed $0<\varepsilon<\min(c,b_*-c)$ the two-sided deviation is the disjoint union of its two tails, so its counting exponent is $\max\{D_-(c-\varepsilon),D_+(c+\varepsilon)\}$. One lower bound also follows directly from the explicit bounded addresses. In an $A$ tile choose index $4$ or $8$ independently with equal probabilities. Parity is preserved, and this stationary law has entropy rate $\log 2$. Every such word satisfies the bounded-midpoint estimate, so the law has $e_\rho=0$. Thus $D_-(a)\ge\log 2/\log\Lambda$, in agreement with the explicit low-entropy witnesses in every length window. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
+**Physical pressure at every real tilt**
+
+Fix $0<\rho<1$ and sample $n$ uniformly from $[M,2M)\cap\mathbb Z$. The pressure $\psi$ of O.2.7.2 extends real analytically to $\mathbb R$, satisfies $\psi''(t)>0$, and $\psi'(\mathbb R)=(0,b_0)$ where $b_0=\log 2$. For the depth $K$ used above,
+
+$$
+\log\mathbb E e^{tE_s(n)}=K\psi(t)+O(1),\qquad
+\mathbb E e^{tR_T-\psi(t)T}=1 .
+$$
+
+The error is uniform over starts $s$ and over $t$ in compact real intervals. The second expectation uses the first-return law of O.2.7.2 and uniquely determines $\psi(t)$. [@rem-ch39-p2e-tribonacci-midpoint-clt]
+
+**Dependence on the incoming state.** Fix an indexed word of length $m$ and its initial type and parity. On an admissible finite grid the composed unrotated sign has the form $X=D+J\Sigma J^*$ with $J^*D=0$, $D^2=I-JJ^*$ and coarse pure chiral sign $\Sigma$. Its entropy increment $S_m$ telescopes to the refined cut entropy minus the coarse cut entropy. In each refinement the kernel columns have disjoint supports, lie strictly between the neighboring retained seeds on their incident spans, and have a nonzero entry at their own seed. At a grid end the support extends inward only. Composing preserves disjointness and the nonzero anchor. The support of each original column also stays in its two original incident spans: every interior descendant refines inside the same spans, since its neighboring finer seeds are still within their endpoints. Consequently only the two endpoints of the root bond can give columns crossing the fine cut. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+Restrict each crossing column to its own seed side and renormalize it. In the plane of each old and new column take the rotation carrying the former to the latter. These planes are orthogonal, so their direct sum extended by the identity is a unitary $U$ with $\operatorname{rank}(U-I)\le4$ and $\|U-I\|\le2$. Conjugation changes the cross block by trace norm at most $2\|U-I\|_1\le16$ and hence changes the entropy by at most $16$, by the 1-Lipschitz singular-value formula in O.2.7.2. If $Q_f,Q_c$ denote the two cut projections, $Q_fUJ=UJQ_c$. The range of $UJ$ and its orthogonal complement therefore reduce $Q_f$. The cut entropy of $UXU^*$ splits exactly into the coarse cut entropy and the cut entropy of $UDU^*$ on that complement. The second summand is independent of $\Sigma$.
+
+On the same grid choose a reference coarse sign pairing the two root endpoints across the cut and matching the remaining opposite parities. Such a matching exists because a pure chiral sign identifies the two parity spaces and the root endpoints have opposite parity. Both endpoint responses of this reference are identically one. Its score depends only on the indexed word and initial vertex by the scalar rules of O.2.7.1, including the reflected boundary rules. On each grid the actual and reference scores differ by at most $32$ by the preceding entropy split. Thus two realizable incoming states at the same vertex, even on different coarse grids, give word scores differing by at most $64$, independently of $m$. This also applies to the reset reached by a marked transition on a buffered grid.
+
+**Partition sums and the mark.** Under the indexed Markov law set $Z_m(\xi)=\mathbb E_\xi e^{tS_m}$ for incoming state $\xi$, and $B=|t|b_0$. At the same vertex the ratio of two such sums is at most $e^{64|t|}$. Between any two vertices there is a prescribed two-edge path of probability at least $p_0^2$, where $p_0$ is the smallest positive indexed probability. Following that path, comparing the remaining $m-2$ steps at the common vertex, and using $e^{-2B}Z_{m-2}\le Z_m\le e^{2B}Z_{m-2}$ by dropping the last two steps, bounds all ratios between states by a common $C\ge1$, including the two short lengths. Conditioning at time $m$ now puts $Z_{m+n}(\xi)/(Z_m(\xi)Z_n(\xi))$ in $[C^{-1},C]$. Applying the subadditive and superadditive limits to $\log Z_m\pm\log C$ gives $C^{-1}e^{m\psi(t)}\le Z_m(\xi)\le Ce^{m\psi(t)}$ for all $m$ and $\xi$. The constants are uniform on each compact set of $t$.
+
+Give a finite path of $m$ steps density $e^{tS_m}/Z_m$. Conditional on any prefix with at least three remaining steps, the specified two-edge path to $(A,0)$ followed by its marked index $4$ has probability at least $p_0^3e^{-6B}/C$. Indeed its weight is at least $p_0^3e^{-3B}$ times its remaining partition sum, while the denominator is at most $e^{3B}$ times the largest partition sum of that remaining length. Iterating gives probability $O(\theta^m)$ of no mark, $\theta<1$, locally uniformly in real $t$. Thus the original weighted no-mark coefficients are $O(e^{m\psi(t)}\theta^m)$, also with the positive bounded terminal weight of the complete-tile law. First-mark coefficients obey the same bound up to a constant by removing their last step.
+
+**Analyticity and slopes.** At any fixed real $t$ these last estimates make the no-mark and first-mark series in O.2.7.2 (7) holomorphic on a disk of radius greater than $z_0=e^{-\psi(t)}$. They persist for nearby complex parameters by $|S_m|\le b_0m$. The full generating function at the marked state tends to infinity as $z\uparrow z_0$ by the two-sided partition bounds. The no-mark numerator stays finite and positive, so the first-return series $F(z,t)=\mathbb E[z^T e^{tR_T}]$ satisfies $F(z_0,t)=1$. This root is simple and unique on $|z|\le z_0$ by positivity and the return $T=1$. The implicit function theorem and pole subtraction in O.2.7.2 (7) therefore extend the analytic pressure and complete-tile moment formula to a neighborhood of each real $t$. In that formula at a general tilt the analytic prefactor is uniformly bounded above and away from zero at the real parameter by the partition bounds and the positive terminal weight. Cauchy's estimates control its derivatives on a smaller disk.
+
+Write $\mathbb E_t$ for the return law tilted by $e^{tR_T-\psi(t)T}$. Differentiation of its normalization gives $\psi'=\mathbb E_t R_T/\mathbb E_t T$ and $\psi''=\mathbb E_t[(R_T-\psi'T)^2]/\mathbb E_t T>0$. Strictness follows from the two returns $4$ and $3344$, with $(T,R_T)=(1,0),(4,2b_0)$. Repeating index $4$ at type $A$ or index $3$ at type $C$ gives reward respectively zero or $b_0$ per step and individual word probability $\Lambda^{-m}$. Together with $0\le r\le b_0$, this gives $\max(0,tb_0)-\log\Lambda\le\psi(t)\le\max(0,tb_0)$ and the asserted slope limits by convexity.
+
+**Physical windows and tails.** Split the bounded number of depth-$K$ tiles meeting the $M$ midpoint bonds once. Each resulting depth-$K-1$ subtile has length comparable to $M$, and at least one whole such subtile is inside the window, since the window contains a whole depth-$K$ tile. On the sampled portion of each subtile O.2.7.2 (4) gives $|E_s(n)-S_{K-1}|\le2C_\rho$ with the same incoming state for all its bonds. For an upper bound on the positive exponential sum extend each sampled portion to its whole model subtile. For a lower bound retain a whole subtile inside the window. The uniform complete-tile density (5) relative to the indexed law is bounded above and below. Dividing by $M$ proves the physical log moment estimate for every real $t$.
+
+Given any fixed $x\in(0,b_0)$ different from $\psi'(0)$, let $\psi'(t)=x$, $q=\operatorname{sgn}t$ and $I(x)=tx-\psi(t)$. For uniformly bounded shifts $b=b_{M,s,n}$, including either convention at the threshold,
+
+$$
+\mathbb P\{q(E_s(n)-Kx-b)\ge0\}
+\asymp_{\rho,x,\sup|b|} K^{-1/2}e^{-KI(x)} .
+$$
+
+Indeed the analytic moment formula at this fixed tilt gives the complete-tile tilted Berry–Esseen bound $O_{\rho,t}(L^{-1/2})$ by the proof of O.2.7.2 (8), centered at $Lx$ with variance scale $L\psi''(t)$. Here $L=K-1$. Beyond the threshold, each unit interval of oriented model displacement has tilted mass $O(L^{-1/2})$. Undo the tilt and sum the geometric weights $e^{-|t|j}$, allowing the bounded threshold and comparison shifts. Extending to the full subtiles gives the physical upper bound. On the subtile contained in the window, put an interval wholly beyond the threshold and both shifts, at bounded distance from $Lx$. Its fixed width can be chosen so that its normal mass exceeds twice the two-endpoint Berry–Esseen error plus a positive multiple of $L^{-1/2}$. Undoing the tilt there gives the matching lower bound. In particular throughout each respective open threshold range $D_\pm(a)=1-I(a\log\Lambda)/\log\Lambda$, with the fixed-threshold count bounded above and below by constants times $M^{D_\pm(a)}/\sqrt{\log M}$.
+
+**Dependence of the prefactor on the length window.** Fix $\rho$, an integer start $s$, and an atypical interior threshold $\alpha=x/\log\Lambda$. Write $N_s(M,\alpha)$ for the corresponding upper or lower count, and $D=1-I(x)/\log\Lambda$. The normalized count $\sqrt{\log M}\,M^{-D}N_s(M,\alpha)$ has distinct positive subsequential limits. This already happens within windows of the same hierarchy depth. The argument applies separately to a strict or closed threshold.
+
+Take even $j$ and write the half-length as $n\simeq u\Lambda^j$. Along a common sequence $j\to\infty$, there is a finite atomless measure $\nu$ on $[18,64]$, singular with respect to Lebesgue measure, such that uniformly for $20\le u\le30$,
+$$
+ \sqrt j\,\Lambda^{-jD} N_s(\lceil u\Lambda^j\rceil,\alpha)
+ \longrightarrow F(u)=\nu([u,2u])>0 .
+$$
+The two-sided count bound above gives uniform positive lower and finite upper bounds on $F$. Its distributional derivative on $(20,30)$ is the difference of the image of $\nu$ under $y\mapsto y/2$ and $\nu$ itself, both restricted to this interval. This derivative is singular. Since $0<D<1$, $F(u)/u^D$ cannot be constant on any nonempty open subinterval. Here $I(x)>0$ by strict convexity, and $I(x)<\log\Lambda$ follows from $\psi(t)\ge\max(0,tb_0)-\log\Lambda$ and $0<x<b_0$, $t\ne0$. The limiting factor for normalization by $\sqrt{\log M}\,M^{-D}$ is $\sqrt{\log\Lambda}\,F(u)/u^D$.
+
+To construct $\nu$, put $t=(\psi')^{-1}(x)$ and $q=\operatorname{sgn}t$. For any model starting state $\xi$ write $P_\xi$ for the indexed Markov law and $S_m$ for its reward in $m$ steps. The pole formula with terminal weight one gives $h_t(\xi)=\lim_m e^{-m\psi(t)}\mathbb E_\xi e^{tS_m}$, uniformly bounded above and away from zero. The same first-mark argument applies with this weight because the original terminal weight is also positive and bounded above and away from zero. The one-step recurrence for $h_t$ defines a probability law $Q_{\xi,t}$ whose density on any length-$r$ cylinder of endpoint state $\xi_r$ is
+$$
+ e^{tS_r-r\psi(t)}\,h_t(\xi_r)/h_t(\xi)
+$$
+relative to $P_\xi$. The complete-tile tilted Berry–Esseen bound gives mass $O(m^{-1/2})$ to each unit interval under the finite tilt. Undoing the tilt and summing consecutive intervals in the tail gives, uniformly in the real shift $B$ and in $\xi$,
+$$
+ P_\xi\{q(S_m-mx-B)\ge0\}
+ \le C m^{-1/2}e^{-mI(x)-tB},\qquad m\ge1 .
+$$
+
+For $18\le n/\Lambda^j\le64$ the common buffer depth is $j$, since $11<\Lambda<12$. The shift of the midpoint bond from $n$ is the fixed integer $s-1$. Only a bounded initial list of regular depth-$j$ tiles can meet this interval, since each tile has length at least $\Lambda^j/\beta$. Subdivide each once and use each depth-$(j-1)$ subtile as a root. After passing to a subsequence their types and parities are fixed. Their model scores have bounded difference from the physical entropies in this interval by the three-tile comparison. For each root fix one admissible incoming state of the same type and parity. The wordwise oscillation estimate above absorbs any difference from the physical comparison's incoming model state into the same bounded error. Also $\alpha\log n=jx+O(1)$ here.
+
+Give each physical half-length in this scaled interval that passes the threshold mass $\sqrt j\,\Lambda^{-jD}$ at its root address, extended arbitrarily to an infinite allowed path. For a fixed prefix of length $r$, the model suffix of length $m=j-1-r$ must satisfy the last tail condition with $B=(r+1)x-S_r-qC_0$ for a uniform comparison constant $C_0$. Bond counting in a full root tile differs from $\Lambda^{j-1}P_\xi$ by bounded factors. Thus the normalized mass on this cylinder is at most
+$$
+ C\sqrt{j/m}\,P_\xi(\text{prefix})\,e^{tS_r-(r+1)\psi(t)} .
+$$
+This follows by substituting $j(1-D)\log\Lambda=jI(x)$. The empty prefix bounds total mass. On the compact path spaces of the finitely many roots take a common weakly convergent subsequence. For each fixed $r$, $\sqrt{j/m}\to1$. The limit on every cylinder is bounded by a fixed constant times its $Q_{\xi,t}$ mass. Cylinder sets generate the Borel sets, so the domination holds for the entire limit measure.
+
+There is a matching lower comparison on every cylinder whose limiting geometric interval lies inside $(18,64)$. For a fixed prefix take $B=(r+1)x-S_r+qC_0$, with $C_0$ large enough for the strict physical threshold. Under the finite $t$-tilt restrict $q(S_m-mx-B)$ to $[1,1+L]$. For any fixed $B$, the Gaussian mass of this interval times $\sqrt m$ tends to $L/\sqrt{2\pi\psi''(t)}$. Choose $L$ once so this exceeds twice the sum of the Berry–Esseen errors at its endpoints after multiplication by $\sqrt m$. Undoing the tilt gives a lower bound $c m^{-1/2}e^{-mI(x)-tB}$ for all sufficiently large $m$, with $c$ independent of the prefix. The needed starting value of $m$ may depend on $B$. The whole cylinder lies inside the physical counting range for all sufficiently large $j$. Sending $j$ to infinity with that prefix fixed gives lower domination by a positive multiple of its $Q_{\xi,t}$ mass. Thus the two measures are comparable in the interior of each limiting root.
+
+Under $Q_{\xi,t}$ the normalized score $S_r/r$ tends almost surely to $\psi'(t)=x$. Indeed the moment bound at $t+v$ gives $\mathbb E_{Q_{\xi,t}}e^{vS_r}\le C e^{r(\psi(t+v)-\psi(t))}$ for small $v$ of either sign. Chernoff bounds and Borel–Cantelli give the limit. The same argument under $P_\xi$ gives $\psi'(0)\ne x$, proving singularity. Under $Q_{\xi,t}$ every allowed indexed edge has conditional probability bounded below by a positive constant by the cylinder formula. Each state has at least two choices, so this law and each dominated limit are atomless.
+
+Finally code the infinite paths into the rescaled length axis. Perron convergence gives $|R^j(X)|/\Lambda^j\to c w_X$ with $c=(\sum v_i)/(v\cdot w)>0$. The initial prefix $D_j$ has a limiting rescaled length as well, by the geometric sum of the lengths of $R^k(C)$ for $1\le k\le j$. Thus each root has limiting endpoints. Its depth-$r$ cylinder ending in type $Y$ occupies relative length $w_Y/(\Lambda^r w_X)$ in a root of type $X$. The nested intervals shrink uniformly, and their physical order makes the coding one-to-one off their countably many endpoints, each of which has at most two addresses. The coding sends $P_\xi$ to normalized length measure, so it sends the dominated limits to atomless singular measures. Finite-depth physical positions converge uniformly to the coding by fixing $r$, taking the limit of its endpoints, and then shrinking the cylinder diameter. Summing over roots gives $\nu$. Weak convergence to this atomless measure gives uniform convergence of the cumulative masses by partitioning $[18,64]$ into intervals of arbitrarily small limiting mass. Rounding the window endpoints therefore leaves the displayed limit intact. A unique profile for each prescribed phase across all depths remains open.
+
+The phase measure is exact-dimensional. At $\nu$-almost every $y$ in $(18,64)$,
+
+$$
+ \lim_{\epsilon\downarrow0}\frac{\log\nu([y-\epsilon,y+\epsilon])}{\log\epsilon}
+ =1-\frac{I(x)}{\log\Lambda}=D .
+$$
+
+Indeed, the depth-$r$ cylinder $C_r(y)$ has length comparable to $\Lambda^{-r}$. Its tilted mass has logarithm $-r\log\Lambda+tS_r-r\psi(t)+O(1)$, so the almost-sure score limit and the two measure bounds give $\log\nu(C_r(y))=-rD\log\Lambda+o(r)$. To pass to balls, a ball of radius $\Lambda^{-r}$ meets at most a fixed number of neighboring cylinders. At a fixed depth the total mass of cells for which this neighborhood has more than $e^{\eta r}$ times the cell's mass is at most $C e^{-\eta r}$, by summing the neighboring masses. Borel–Cantelli applies for every positive rational $\eta$. A cylinder a fixed number of levels deeper fits inside the ball at $y$. These bounds prove the limit, since consecutive radii have fixed ratio. In particular the dimension of the measure equals the exponent counting the physical lengths, even though the prefactor varies. On common limiting root intervals, measures for distinct thresholds are mutually singular because $S_r/r$ tends to the corresponding distinct $x$; changing its incoming state of the same type and parity changes $S_r$ by a bounded amount. The normalized phase profile also has derivative $-D\sqrt{\log\Lambda}\,F(u)/u^{D+1}$ for Lebesgue-almost every $u$, since $F$ has singular distributional derivative.
+
+The same comparison gives all positive Rényi dimensions of the phase measure. Restrict $\nu$ to a complete cylinder inside $(18,64)$ and normalize its mass to one. For $p>0$, $p\ne1$, partition that interval into cells of size $\epsilon$. The limit of $\log\sum_J\nu(J)^p/[(p-1)\log\epsilon]$ exists and equals
+
+$$
+ D_p=1+\frac{p\psi(t)-\psi(pt)}{(p-1)\log\Lambda}.
+$$
+
+Indeed a depth-$r$ cylinder has mass within fixed factors of $\Lambda^{-r}e^{tS_r-r\psi(t)}$. Raising these masses to $p$ and summing over descendants gives a sum comparable to $\Lambda^{(1-p)r}e^{r[\psi(pt)-p\psi(t)]}$ by the partition estimate at tilt $pt$. A regular mesh of scale $\Lambda^{-r}$ and the depth-$r$ partition have bounded overlap with each other. Splitting a mass into a bounded number of pieces changes its power sum by a bounded factor, so both partitions give the same exponent. This comparison also covers intermediate scales. At $p=1$ the continuous limit is $D$. Strict convexity of $\psi$ and $t\ne0$ make $D_p$ strictly decreasing with $p$.
+
+**Moderate deviations of the physical midpoint entropy**. Equations (1), (4), (8) and (10) below refer to the [midpoint fluctuation formulas of Appendix O.2.7.2](ch39-s05-s08-s07-s02-midpoint-clt.md).
+
+Fix $0<\rho<1$ and sample $n$ uniformly from $[M,2M)\cap\mathbb Z$. Use the depth $K$ and the pressure $\psi$ of (8), with $\mu=\psi'(0)$ and $\sigma^2=\psi''(0)>0$. Let $x_K\to\mu$ with $\sqrt K\,|x_K-\mu|\to\infty$. For large $K$ there is a unique $t=t_K$ near zero satisfying $\psi'(t)=x_K$. Write $q=\operatorname{sgn}t$ and $I(x_K)=tx_K-\psi(t)$. Uniformly in the starting site $s$,
+
+$$
+\mathbb P\{q(E_s(n)-Kx_K)\ge0\}
+\sim \frac{\exp[-K I(x_K)]}{|t|\sqrt{2\pi K\psi''(t)}} .
+$$
+
+The same formula holds for a strict inequality and for thresholds $Kx_K+b_{M,s,n}$ with $|t|\sup_{s,M\le n<2M}|b_{M,s,n}|\to0$. In particular $a_M\log n$ qualifies when $a_M=x_K/\log\Lambda$, since $\log n=K\log\Lambda+O(1)$ throughout the window.
+
+On a complete tile of depth $L$, tilt its uniform law by $e^{tS_L}/\mathbb E e^{tS_L}$. Write $v_t=\psi''(t)$ and let $F$ be the tilted distribution function of $Z=q(S_L-L\psi'(t))/\sqrt{Lv_t}$. Uniformly over admissible initial states and real $t$ in a fixed neighborhood of zero, $\|F-\Phi\|_\infty\le C_\rho/\sqrt L$. Indeed the tilted moment is the ratio of (8) at $t+z$ and at $t$. On a smaller disk $v_t$ is bounded away from zero for real $t$, and the holomorphic amplitudes satisfy $a_{\xi,L}(t+z)/a_{\xi,L}(t)=1+O_\rho(|z|)$ by Cauchy's estimate. The same characteristic-function expansion and smoothing as for (1), centered now at $L\psi'(t)$, gives the stated bound.
+
+For a deterministic score threshold $Y=Kx_K+b$, put $i=K-L$, $z_*=q(Y-Lx_K)/\sqrt{Lv_t}$ and $H=|t|\sqrt{Lv_t}$. Undoing the tilt gives
+
+$$
+\mathbb P\{q(S_L-Y)\ge0\}
+=a_{\xi,L}(t)e^{-KI(x_K)-i\psi(t)-tb}
+\int_{[z_*,\infty)} e^{-H(z-z_*)}\,dF(z).
+$$
+
+Replacing $F$ by $\Phi$ costs at most $2C_\rho/\sqrt L$, since the integrand extended by zero has total variation two. The same bound holds for the open half-line, including when there is an atom at $z_*$. With $\phi$ the standard normal density, the resulting integral is $H^{-1}\int_0^\infty e^{-u}\phi(z_*+u/H)\,du$. It is at most $1/(H\sqrt{2\pi})$ and is asymptotic to this bound when $z_*\to0$ and $H\to\infty$. The error relative to $1/H$ is $O_\rho(|t|)$.
+
+Write $B_M=\sup|b_{M,s,n}|$. By (4) each physical tile probability lies between the two score probabilities with $b=\pm[B_M+C_\rho(1+i)]$, with their order determined by $q$. For bounded $i$, $|tb|\to0$, $L/K\to1$, $z_*\to0$ and $H\to\infty$ because $t\sim(x_K-\mu)/\sigma^2$. Both bounds therefore give the claimed equivalent uniformly on these tiles. For $L\ge K/2$ the normal-integral upper bound and its error bound give a ratio to the claimed equivalent of at most $C_\rho\exp[C_\rho|t|(1+i)+|t|B_M]$, using $\psi(t)=O(t)$. Multiplying by $p_i\le C\Lambda^{-i}$ leaves a summable bound $C_\rho\Lambda^{-i/2}$ for large $M$. For $L<K/2$ the entire mass is $O(\Lambda^{-K/2})$, negligible relative to the displayed tail because $I(x_K)\to0$. Truncating the tile sum at any fixed deficit and then letting that deficit tend to infinity proves the uniform equivalent.
+
+The fixed-threshold counting exponents of O.2.9 have a common analytic extension near $c=c(\rho)$. For $a$ on its respective side of $c$ and sufficiently close to $c$, one has
+
+$$
+D_\pm(a)=1-\frac{I(a\log\Lambda)}{\log\Lambda}
+=1-\frac{(a-c)^2}{2V_\rho}+O_\rho(|a-c|^3).
+$$
+
+The analytic inverse of $\psi'$ gives $I'(\mu)=0$ and $I''(\mu)=1/\sigma^2$. Since $V_\rho=\sigma^2/\log\Lambda$, the common curvature at $c$ is $-1/V_\rho$.
+
+**The cubic tail correction and growing entropy windows**
+Let $Z=(E_s(n)-c(\rho)\log n)/\sqrt{V_\rho\log n}$, $q\in\{-1,1\}$, and $\kappa_3=\psi'''(0)$. For $y=y_K\to\infty$ with $y=o(K^{1/4})$, uniformly in the starting site,
+
+$$
+\frac{\mathbb P(qZ\ge y)}{1-\Phi(y)}
+=\exp\!\left(\frac{q\kappa_3 y^3}{6\sigma^3\sqrt K}+o(1)\right).
+$$
+
+Indeed put $x=\mu+q\sigma y/\sqrt K$. The difference between the physical threshold and $Kx$ is uniformly $O_\rho(1+y/\sqrt K)$. Analytic inversion of $\psi'(t)=x$ gives $I(\mu+d)=d^2/(2\sigma^2)-\kappa_3d^3/(6\sigma^6)+O_\rho(d^4)$, while $|t|\sqrt{K\psi''(t)}=y(1+O_\rho(y/\sqrt K))$. In the tail formula the fourth-order error in the exponent is $O_\rho(y^4/K)=o(1)$. Mills' ratio gives the result, also for a strict inequality. Thus Gaussian relative tails hold for $y=o(K^{1/6})$ with $y\to\infty$. At $y\sim\alpha K^{1/6}$, $\alpha>0$, the limiting ratio is $\exp(q\alpha^3\kappa_3/(6\sigma^3))$.
+
+The cubic term is positive for sufficiently small positive $\rho$. With $Y=R_T-\mu T$, differentiating the return identity $\mathbb E e^{tR_T-\psi(t)T}=1$ three times gives $\kappa_3=(\mathbb E Y^3-3\sigma^2\mathbb E[TY])/\mathbb E T$. On each return word $R_T$ converges as $\rho\downarrow0$ to $b_0$ times its count of $B,C$ children. The parameter-independent exponential tail of $T$ and $|R_T|\le b_0T$ justify passage to this endpoint in all three moments. For the count define $x(u)$ by $P(x(u),e^u)=0$, $x(0)=\Lambda$, with $P(x,z)=x^3-(7+4z)x^2-(4z+z^2)x-z^2$ from the three-type substitution matrix. At the endpoint $\sigma^2=b_0^2 A$, $\kappa_3=b_0^3 B$, where
+
+$$
+A=(\log x)''(0)=\frac{65\Lambda-300-37/\Lambda}{1936},\qquad
+B=(\log x)'''(0)=\frac{1175\Lambda-8960-2791/\Lambda}{85184}.
+$$
+
+For example, put $v=x'(0)$, $w=x''(0)$, $l=\Lambda$, $D=3l^2-22l-5$. The third derivative of $P(x(u),e^u)=0$ gives $Dx'''(0)=4l^2+12l+8+(24l+24)v+24v^2-6v^3-3((6l-22)v-8l-6)w$. Substitute the first two derivatives from the endpoint calculation and reduce powers by $l^3=11l^2+5l+1$. Since $11<l<12$, $B>0$, and the iterated strong-modulation limit of $\kappa_3/(6\sigma^3)$ is $B/(6A^{3/2})\approx0.07645575$.
+
+A growing bin resolves the probability of an actual entropy interval around the center or in either moderate tail. Let $x_K\to\mu$, $t=(\psi')^{-1}(x_K)$, $h=|t|$, and take $q=\operatorname{sgn}t$ when $t\ne0$, either sign when $t=0$. If $d=d_K\to\infty$ in raw entropy units and $d=o(\sqrt K)$, then uniformly in $s$,
+
+$$
+\mathbb P\{0\le q(E_s(n)-Kx_K)<d\}
+\sim\frac{e^{-KI(x_K)}}{\sqrt{2\pi K\psi''(t)}}\,Q(h,d),\qquad
+Q(h,d)=\int_0^d e^{-h v}\,dv .
+$$
+
+Here $Q(0,d)=d$. In the tilted tile integral of the preceding proof, restrict the oriented displacement $v=q(S_L-Kx_K)$ to the bin. The physical comparison moves either endpoint by at most $C_i=C_\rho(1+i)$, where $L=K-i$. For fixed $i$, the normal density in the integral tends uniformly to $1/\sqrt{2\pi}$ on the expanded bin since $d=o(\sqrt K)$. Expanding or contracting by $C_i$ changes its weighted length by $O(C_i e^{hC_i})$. The tilted Kolmogorov error costs at most $O_\rho(e^{hC_i}/\sqrt L)$ before restoring the exponential prefactor. Both errors are relatively negligible because $Q(h,d)\to\infty$. For $L\ge K/2$ the expanded weighted length is at most $e^{hC_i}(Q(h,d)+2C_i)$. Including the tilt factor gives a ratio to the displayed equivalent of at most $C_\rho(1+i)e^{C_\rho h(1+i)}$, summable against $p_i\le C\Lambda^{-i}$. The smaller tiles again have exponentially small total mass. This proof also covers either convention at either bin endpoint.
+
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-midpoint-low-endpoint title="Four Address Choices at the Low-Entropy Endpoint and the Count of Bounded Entropies"}
