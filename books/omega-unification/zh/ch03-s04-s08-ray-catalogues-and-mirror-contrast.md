@@ -878,6 +878,17 @@ $$
 
 对双侧门可在同三次调用中分别投影左右 Choi 因子，任一手告警就记录下来。即使两手抽样相关，总体告警概率为零也等价于所抽旋转几乎必为原生双侧旋转。有限次无告警的记录仍需给出统计误差。
 
+<a id="mirror-native-choi-prime-harmonics"></a>
+
+**三次旋子调用的告警概率在哪里读到素数幂？** `MODEL` 从居中、宽度为一的泊松零点律抽取一个带符号纵坐标 $\gamma$，总配对权重为 $Z=\sum_{\gamma>0}2/(1+\gamma^2)$，按重数计。指定已标定的单位纯虚轴 $u$，每轮在三个 Choi 探针上复用同一旋子 $q=\cos(s\gamma/2)+u\sin(s\gamma/2)$。记 $M(t)=Z^{-1}\sum_{\gamma>0}2\cos(t\gamma)/(1+\gamma^2)$，坐标轴和体对角轴的平均告警概率分别为
+$$
+ P_i(s)=\frac{1-M(2s)}4,\qquad
+ P_{(i+j+k)/\sqrt3}(s)=\frac{1-M(3s)}9.
+$$
+将旋子坐标平方代入 $F=5\sum q_j^4-4\sum q_j^6-1$ 即可复算。角度为 $\theta=s\gamma$ 时，沿 $i$ 轴得到 $(\sin^2\theta)/2$，沿体对角轴得到 $(1-\cos3\theta)/9$。后一方向是原生因子 $(1+i+j+k)/2$ 的转轴。延迟扫描要求制备端能绕已标定的轴连续调节角度。[三次调用的 Hurwitz 告警](#mirror-native-three-uses-hurwitz-membership)
+
+`ARGUED` 在 $k=2,3$ 时，相应的曲线为 $(1-M(ks))/k^2$。全谱显式公式给出，对于每个素数幂 $n$，$M'$ 在 $\log n$ 处的右极限减左极限为 $\Lambda(n)/(Z\sqrt n)$。所以在 $s=(\log n)/k$，所测概率的一阶导数**向下跳变**，幅度为 $\Lambda(n)/(kZ\sqrt n)$。其他正延迟处曲线光滑。第一个素数沿坐标轴出现在 $(\log2)/2$，沿体对角轴出现在 $(\log2)/3$。每个有限纵坐标目录给出的都是有限三角多项式，其导数连续。该跳变描述全谱总体均值。[显式公式及导数符号约定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
 <a id="mirror-native-complete-common-frame"></a>
 
 **半转与三分之一转混在同一份记录时，如何为两手选择一个共同的观测架？** `MODEL` 将射影单位旋子写成实部与三维虚部。重叠平方 $z=(\operatorname{Re}q)^2$ 为 $1$ 时是恒等。其余原生候选只能是 $z=0$ 的半转与 $z=1/4$ 的三分之一转，把它们的无向轴分别收在 $C,D$。在各类内部合并重合的线。坐标架的三根轴不带标签。
