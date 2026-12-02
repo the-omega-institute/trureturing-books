@@ -1024,6 +1024,8 @@
   const lamText = (g) => (g.st === g.v ? `λ = ${fstr(Qf(g.st, 4))}` : `λ ${approx(g.lam, 2)}`);
   const phaseText = (g) => (g.st != null ? `θ = ${180 * g.st}°` : `θ ≈ ${fix(g.phase, 0)}°`);
   const dimText = (g) => (g.st != null ? `d = ${2 + g.st}` : `d ≈ ${fix(2 + g.v, 1)}`);
+  const chairSubstitution = (D) => `${D.chair} + 1`;
+  const chairEquation = (D) => `${chairSubstitution(D)} = ${D.sup.pieces.length}`;
   const cnt = (k) => COUNTS[k].map(String);
   function regimeOf(m) {
     const g = m[state.scene];
@@ -1047,7 +1049,8 @@
       default: {
         const g = m.audit,
           D = DIMS[clamp(Math.round(g.v), 0, 2)];
-        return `${dimText(g)} · ${D.d === 2 ? '7 + 1 = 8' : `${D.chair} + 1 = ${D.chair + 1}`}`;
+        const name = D.d === 2 ? L('L 椅 ', 'L-chair ') : '';
+        return `${dimText(g)} · ${name}${chairEquation(D)}`;
       }
     }
   }
@@ -1085,20 +1088,25 @@
     if (s === 'solenoid') {
       const g = m.solenoid,
         sum = g.shown.reduce((x, y) => x + y, 0);
-      if (g.fold === 'untwisted') return L(`${sum} 个标记排在同一高度的方格中。`, `${sum} marks are drawn on a square grid at one height.`);
+      if (g.fold === 'untwisted') {
+        return sum === 1
+          ? L('同高方格中有一个紫色标记。', 'One violet mark is drawn on the grid.')
+          : L(`${sum} 个紫色标记排在同一高度的方格中。`, `${sum} violet marks are drawn on a square grid at one height.`);
+      }
       if (g.st == null) return L(`${phaseText(g)}：行者沿喉环前进，法向 n · n₀ ${approx(g.ndot, 2)}。`, `${phaseText(g)}: the walker moves along the throat ring, normal n · n₀ ${approx(g.ndot, 2)}.`);
-      if (tiny) return `${phaseText(g)} · ${g.shown.filter((x) => x).join(' + ')} = ${sum}`;
       const ret = g.st === 0 ? L('在起点，法向为 n₀', 'at the start with normal n₀') : g.st === 2 ? L('回到起点、法向反号', 'back at the start with the normal reversed') : g.st === 4 ? L('回到起点、法向复原', 'back at the start with the normal restored') : L('行者在半路', 'the walker is halfway');
+      if (sum === 1) return L(`${phaseText(g)}，${ret}。画布上只有一个青色标记。`, `${phaseText(g)}. The walker is ${ret}. The canvas shows one cyan mark.`);
+      if (tiny) return `${phaseText(g)} · ${g.shown.filter((x) => x).join(' + ')} = ${sum}`;
       return L(`${phaseText(g)}：${ret}；地面的螺壳 ${g.shown.filter((x) => x).join(' + ')} = ${sum} 个记号，奇数层反向旋转。`, `${phaseText(g)}: ${ret}; the shells on the canvas hold ${g.shown.filter((x) => x).join(' + ')} = ${sum} marks, the odd shells turning the other way.`);
     }
     const g = m.audit,
       D = DIMS[clamp(Math.round(g.v), 0, 2)];
     if (g.st == null) return L(`${dimText(g)}：在两座底座之间。`, `${dimText(g)}: between two pedestals.`);
-    if (D.d === 2) return L('d = 2：幽灵砖 14 条 S 弧，7 + 1 = 8，det M = 1。', 'd = 2: the Spectre has 14 S-arcs, 7 + 1 = 8 and det M = 1.');
+    if (D.d === 2) return L('底座上的幽灵砖有 14 条 S 弧。其代换为 7 + 1 = 8 个超砖单元，det M = 1。', 'The Spectre on the pedestal has 14 S-arcs. Its substitution has 7 + 1 = 8 metatiles and det M = 1.');
     return L(`d = ${D.d}：椅子 ${D.chair} 个方块、${D.panels} 个面板，${D.chair} + 1 = ${D.chair + 1} 把拼成两倍大的椅子（已逐格核对）。`, `d = ${D.d}: the chair has ${D.chair} cubes and ${D.panels} panels, and ${D.chair} + 1 = ${D.chair + 1} chairs make one twice the size (checked cell by cell).`);
   }
   const HANDLE_ITEM = () => (TRV.still ? ['ik', L('墨色圆环 · 当前', 'ink ring · current')] : ['am', L('琥珀手柄 · 当前', 'amber handle · current')]);
-  function legendItems() {
+  function legendItems(m) {
     switch (state.scene) {
       case 'stripes':
         return [['cy', L('Tile(1, 1) · 一种手性', 'Tile(1, 1) · one hand')], ['mg', L('镜像砖', 'mirror tile')], ['vi', L('转过 30° 的同手性砖', 'same hand turned by 30°')], ['ik', L('平直参考滑移轴 g', 'flat-reference glide axis g')], HANDLE_ITEM()];
@@ -1106,8 +1114,16 @@
         return [['cy', L('幽灵 S', 'Spectre S')], ['vi', L('神秘 M（两块）', 'Mystic M (two tiles)')], ['mg', L('奇数层轮廓', 'odd-level outline')], HANDLE_ITEM()];
       case 'chair':
         return [['cy', L('外椅 · 7', 'outer chairs · 7')], ['vi', L('中心椅 · 1', 'central chair · 1')], ['mg', L('镜像椅', 'mirror chair')], ['ik', L('手性旗', 'hand flags')], HANDLE_ITEM()];
-      case 'solenoid':
-        return [['cy', L('ℳ₊ · 偶数层', 'ℳ₊ · even shells')], ['mg', L('ℳ₋ · 奇数层', 'ℳ₋ · odd shells')], ['vi', L('喉环与提升螺线', 'throat ring and lift helix')], ['ik', L('行者 · 法向 n · 辅助线', 'walker · normal n · guide line')], HANDLE_ITEM()];
+      case 'solenoid': {
+        const twisted = m.solenoid.fold === 'twisted';
+        return [
+          ['cy', twisted ? L('阳半 · ℳ₊ 偶数层', 'yang half · ℳ₊ even shells') : L('阳半', 'yang half')],
+          ['mg', twisted ? L('阴半 · ℳ₋ 奇数层', 'yin half · ℳ₋ odd shells') : L('阴半', 'yin half')],
+          ['vi', twisted ? L('喉环与提升螺线', 'throat ring and lift helix') : L('同高方格标记 · 喉环与提升螺线', 'grid marks · throat ring and lift helix')],
+          ['ik', L('行者 · 法向 n · 辅助线', 'walker · normal n · guide line')],
+          HANDLE_ITEM()
+        ];
+      }
       default:
         return [['cy', L('当前维数的砖', 'tile of the current d')], ['vi', L('d = 4 的 w = 1 层与 w 连线', 'slice w = 1 of d = 4 and the w link')], ['ik', L('其他维数 · 缺口 · 当前底座', 'other d · notches · current pedestal')]];
     }
@@ -1127,17 +1143,19 @@
           k = g.k,
           next = mysticPatchLevel(g),
           [S, M] = cnt(next),
+          spectres = S === '1' ? 'Spectre' : 'Spectres',
+          pairs = M === '1' ? 'Mystic pair' : 'Mystic pairs',
           col = k % 2 ? two('品红', 'magenta') : two('青色', 'cyan'),
           sign = k % 2 ? '−1' : '+1';
         if (g.f > 0) {
           return {
-            long: two(`${levelText(g)}。${col[0]}轮廓标出已完成的第 ${k} 层理想边界（相对于根标架 ${sign}）。正在组装第 ${next} 层，共 ${S} 块幽灵与 ${M} 对神秘砖。`, `${levelText(g)}. The ${col[1]} outline marks the ideal boundary of completed level ${k} (root-relative sign ${sign}). Level ${next} is assembling with ${S} Spectres and ${M} Mystic pairs.`),
-            fig: two(`第 ${k} 层${col[0]}轮廓（${sign}）。第 ${next} 层组装中，共 ${S} 块幽灵、${M} 对神秘砖。`, `Level ${k} has a ${col[1]} outline (${sign}). Level ${next} is assembling with ${S} Spectres, ${M} Mystic pairs.`)
+            long: two(`${levelText(g)}。${col[0]}轮廓标出已完成的第 ${k} 层理想边界（相对于根标架 ${sign}）。正在组装第 ${next} 层，共 ${S} 块幽灵与 ${M} 对神秘砖。`, `${levelText(g)}. The ${col[1]} outline marks the ideal boundary of completed level ${k} (root-relative sign ${sign}). Level ${next} is assembling with ${S} ${spectres} and ${M} ${pairs}.`),
+            fig: two(`第 ${k} 层${col[0]}轮廓（${sign}）。第 ${next} 层组装中，共 ${S} 块幽灵、${M} 对神秘砖。`, `Level ${k} has a ${col[1]} outline (${sign}). Level ${next} is assembling with ${S} ${spectres} and ${M} ${pairs}.`)
           };
         }
         return {
-          long: two(`L = ${k}：${S} 块青色幽灵与 ${M} 对紫色神秘砖。${col[0]}轮廓标示本层理想边界及相对于根标架的定向符号 ${sign}。`, `L = ${k}: ${S} cyan Spectres and ${M} violet Mystic pairs. The ${col[1]} outline marks the ideal boundary and this level’s orientation sign relative to the root frame, ${sign}.`),
-          fig: two(`L = ${k}：${S} 块幽灵加 ${M} 对神秘砖，${col[0]}轮廓（${sign}）。`, `L = ${k}: ${S} Spectres and ${M} Mystic pairs, ${col[1]} outline (${sign}).`)
+          long: two(`L = ${k}：${S} 块青色幽灵与 ${M} 对紫色神秘砖。${col[0]}轮廓标示本层理想边界及相对于根标架的定向符号 ${sign}。`, `L = ${k}: ${S} cyan ${spectres} and ${M} violet ${pairs}. The ${col[1]} outline marks the ideal boundary and this level’s orientation sign relative to the root frame, ${sign}.`),
+          fig: two(`L = ${k}：${S} 块幽灵加 ${M} 对神秘砖，${col[0]}轮廓（${sign}）。`, `L = ${k}: ${S} ${spectres} and ${M} ${pairs}, ${col[1]} outline (${sign}).`)
         };
       }
       case 'chair': {
@@ -1157,18 +1175,29 @@
       }
       case 'solenoid': {
         const g = m.solenoid,
-          sum = g.shown.reduce((x, y) => x + y, 0);
+          sum = g.shown.reduce((x, y) => x + y, 0),
+          markWord = sum === 1 ? 'mark' : 'marks';
+        const normal = g.st === 2 ? two('与出发时相反', 'reversed')
+          : g.st === 4 ? two('复原', 'restored')
+          : g.st === 0 ? two('为初始法向', 'at its initial value')
+          : two('在转', 'turning');
+        const layout = g.fold === 'untwisted'
+          ? two(`${sum} 个紫色标记排在同高方格中。`, `The grid at one height has ${sum} violet ${markWord}.`)
+          : sum === 1
+            ? two('画布上只有一个青色标记。', 'The canvas shows one cyan mark.')
+            : two(`画布上的螺壳共 ${sum} 个标记，偶数层为青色、奇数层为品红，各层高度不同。`, `The spiral shells have ${sum} marks at distinct heights, with cyan even shells and magenta odd shells.`);
         return {
-          long: g.fold === 'untwisted' ? two(`${sum} 个紫色标记排在同一高度的方格中。`, `${sum} violet marks are drawn on a square grid at one height.`) : two(`${phaseText(g)}：墨色行者在紫色喉环上，墨色法向 ${g.st === 2 ? '与出发时相反' : g.st === 4 ? '复原' : g.st === 0 ? '为初始法向' : '在转'}；地面上青、品红螺壳共 ${sum} 个记号，一层比一层高。`, `${phaseText(g)}: the ink walker on the violet throat ring, its ink normal ${g.st === 2 ? 'reversed' : g.st === 4 ? 'restored' : g.st === 0 ? 'at its initial value' : 'turning'}; on the canvas the cyan and magenta shells hold ${sum} marks, each shell above the last.`),
-          fig: two(`${phaseText(g)}：${sum} 个记号，法向${g.st === 4 ? '复原' : g.st === 2 ? '反号' : g.st === 0 ? '为初始法向' : '在转'}。`, `${phaseText(g)}: ${sum} marks, normal ${g.st === 4 ? 'restored' : g.st === 2 ? 'reversed' : g.st === 0 ? 'at its initial value' : 'turning'}.`)
+          long: two(`${phaseText(g)}。墨色行者在紫色喉环上，墨色法向${normal[0]}。${layout[0]}`, `${phaseText(g)}. The ink walker is on the violet throat ring with its ink normal ${normal[1]}. ${layout[1]}`),
+          fig: two(`${phaseText(g)}，${sum} 个标记，法向${normal[0]}。`, `${phaseText(g)} · ${sum} ${markWord} · normal ${normal[1]}.`)
         };
       }
       default: {
         const g = m.audit,
-          D = DIMS[clamp(Math.round(g.v), 0, 2)];
+          D = DIMS[clamp(Math.round(g.v), 0, 2)],
+          equation = chairEquation(D);
         return {
           long: two(`${dimText(g)}：当前底座着色；小图比较二维幽灵砖的 8 个子超砖单元、三维椅的 8 把子椅和四维超椅的 16 把子椅。`, `${dimText(g)}: the current pedestal in colour; the plot compares 8 Spectre metatiles in 2D, 8 child chairs in 3D, and 16 child chairs in 4D.`),
-          fig: two(`${dimText(g)}：${D.d === 2 ? '7 + 1 = 8' : `${D.chair} + 1 = ${D.chair + 1}`}。`, `${dimText(g)}: ${D.d === 2 ? '7 + 1 = 8' : `${D.chair} + 1 = ${D.chair + 1}`}.`)
+          fig: two(`${dimText(g)} · ${D.d === 2 ? 'L 椅 ' : ''}${equation}。`, `${dimText(g)} · ${D.d === 2 ? 'L-chair ' : ''}${equation}.`)
         };
       }
     }
@@ -1211,18 +1240,25 @@
       const g = m.solenoid;
       N('klein', offOut(fig8(PI * 0.62, PI), [0, 0, Z8], 24), lens ? L('克莱因瓶参数化', 'Klein-bottle parametrization') : '𝒦 · χ = 0', 'c-mg');
       N('n', add(fig8(g.v * PI, 0), scale(fig8Normal(g.v * PI, 0), 0.62)), g.st === 2 ? 'n = −n₀' : g.st === 4 || g.st === 0 ? 'n = n₀' : 'n', 'c-ik');
-      if (!tiny) N('canvas', [PLATE_R * 0.72, -PLATE_R, PLATE_Z], g.fold === 'twisted' ? `${SHELLS.join(' → ')}` : L('同高方格', 'grid at one height'), g.fold === 'twisted' ? 'c-cy' : 'c-vi');
+      if (!tiny) {
+        const twisted = g.fold === 'twisted';
+        const marks = twisted ? g.shown.filter(Boolean).join(' + ') : L('同高方格', 'grid at one height');
+        N('canvas', [PLATE_R * 0.72, -PLATE_R, PLATE_Z], marks, twisted ? 'c-ik' : 'c-vi');
+      }
     }
     if (s === 'audit') {
-      const lab = [['d = 2 · 7 + 1', 'd = 2 · 7 + 1'], ['d = 3 · 7 + 1', 'd = 3 · 7 + 1'], ['d = 4 · 15 + 1', 'd = 4 · 15 + 1']];
-      AU_X.forEach((x, i) => N('au' + i, [x, 1.3, 0.05], L(...lab[i]), abs(m.audit.v - i) < 0.5 ? 'c-cy' : 'c-ik'));
+      const labels = DIMS.map((D) => {
+        const name = D.d === 2 ? L('L 椅 ', 'L-chair ') : '';
+        return `d = ${D.d} · ${name}${chairSubstitution(D)}`;
+      });
+      AU_X.forEach((x, i) => N('au' + i, [x, 1.3, 0.05], labels[i], abs(m.audit.v - i) < 0.5 ? 'c-cy' : 'c-ik'));
     }
   }
   const ACTS = { stripes: ['下一个 σ ▸', 'Next σ ▸'], mystic: ['下一层 ▸', 'Next level ▸'], chair: ['下一个 λ ▸', 'Next λ ▸'], solenoid: ['下一个半圈 ▸', 'Next half lap ▸'], audit: ['下一维 ▸', 'Next d ▸'] };
   function hud(m) {
     $('hudBig').innerHTML = bigline(m);
     $('hudSub').innerHTML = kept(subline(m));
-    $('legend').innerHTML = legendItems()
+    $('legend').innerHTML = legendItems(m)
       .map(([k, s]) => `<span><i class="sw ${k}"></i>${s}</span>`)
       .join('');
     const b = $('stageAct'),
@@ -1583,7 +1619,7 @@
     put('roInfl', `${countedLevel} · (${cnt(bk).join(', ')}) · ${Number(COUNTS[bk][0] + COUNTS[bk][1])} · ${mstr(PELL[bk])}`);
     put('roChair', `${lamText(c)} · 7 + 1 = 8 · 8 × 7 = 56 · ${DIMS[1].panels}`);
     put('roSol', `${phaseText(d)} · ${d.st === 2 ? '−1' : d.st === 4 || d.st === 0 ? '+1' : fix(d.ndot, 3)} · ${d.shown.filter((x) => x).join(' + ')}`);
-    put('roAudit', `${dimText(e)} · ${DIMS.map((D) => `${D.chair} + 1`).join(' · ')}`);
+    put('roAudit', `${dimText(e)} · ${DIMS.map(chairSubstitution).join(' · ')}`);
     put('roNote', readNote());
     put('scenePill', `${L(...LENS_NAME[state.lens])} <strong>${L(...SCENE_NAME[s][state.lens])}</strong>`);
     const pill = {
@@ -1600,7 +1636,7 @@
       stripes: L('Tile(1, 1): 8 + 6 = 14 · κ([1:1]) = 1/2 · hσ(1 − t) = −hσ(t) · 最大法向错开 = σ/2', 'Tile(1, 1): 8 + 6 = 14 · κ([1:1]) = 1/2 · hσ(1 − t) = −hσ(t) · max normal separation = σ/2'),
       mystic: 'M = [[7, 6], [1, 1]] · Tr M = 8 · det M = 1 · μ<sub>±</sub> = 4 ± √15',
       chair: 'C₃ = [0, 2]³ \\ (1, 2]³ · 8 − 1 = 7 · 24 − 3 + 3 = 24',
-      solenoid: 'F(u + 2π, v) = F(u, −v) · 1 → 8 → 63 → 496',
+      solenoid: 'F(u + 2π, v) = F(u, −v) · (S<sub>L</sub> + M<sub>L</sub>)<sub>L=0…3</sub> = (1, 8, 63, 496)',
       audit: L('无修饰椅 · 2<sup>d</sup> − 1 + 1 = 2<sup>d</sup> · d · 2<sup>d</sup> 个边界单元', 'Undecorated chairs · 2<sup>d</sup> − 1 + 1 = 2<sup>d</sup> · d · 2<sup>d</sup> boundary cells')
     }[s];
     for (const id of ['lens', 'lensMirror']) $(id).setAttribute('aria-pressed', String(state.lens === 1));

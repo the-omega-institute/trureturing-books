@@ -186,8 +186,10 @@ Smith 等人的 `Spectre` 论证依赖实际边界匹配及可唯一合成的超
 第三张实验卡逐格核对 `Chair44` 的无修饰骨架与二倍超椅。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="chair44-seven-eighths-octant-superchair" height="540"}
-**七卦限椅的 `7 + 1 = 8` 组装（`chair44-seven-eighths-octant-superchair`）。** 推动 $\lambda\in[0,1]$ 可观察七把外椅的凹口让给紫色中心子椅，在 $0\le\lambda<1$ 时八把椅均未就位。同手性模式在 $\lambda=1$ 时八把椅恰覆盖二倍超椅的 $56$ 个单位立方体；镜像模式在 $\lambda=1$ 时有六把外椅和中心椅就位，另一把外椅仍在座位外。小图当前圆环标在镜像终点的 $114$ 块外露面板，$96$ 保留为同手性参考。移开该外椅断开九处共面邻接，外露面板增至 $96+2\cdot9=114$。标架旗与位移是模型标记。$2{,}388\to44\to30$ 的接触筛选与 $2{,}187$ 选 $1$ 的标架锁定见 Tsiokos 的文献枚举。
+**七卦限椅的 `7 + 1 = 8` 组装（`chair44-seven-eighths-octant-superchair`）。** 推动 $\lambda\in[0,1]$ 可观察七把外椅的凹口让给紫色中心子椅，在 $0\le\lambda<1$ 时八把椅均未就位。同手性模式在 $\lambda=1$ 时八把椅恰覆盖二倍超椅的 $56$ 个单位立方体。
 :::
+
+要比较两种终点，在图下选择“全屏打开”，把组装进度推到 $\lambda=1$，再选择“镜像缺陷”。此时六把外椅和中心椅就位，品红外椅仍在座位外。小图的当前圆环标在 $114$ 块外露面板，同手性参考值为 $96$。移开该外椅断开九处共面邻接，外露面板增至 $96+2\cdot9=114$。标架旗与位移是模型标记。$2{,}388\to44\to30$ 的接触筛选与 $2{,}187$ 选 $1$ 的标架锁定见 Tsiokos 的文献枚举。
 
 ::: {.example #ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit title="定量核验：Spectre—Mystic 五阶渐近比与佩尔不变量恒等式及 Chair44 跨维组合账本"}
 以下用整数矩阵核验 `Spectre` 的聚合代换计数，并用单位立方体及其高维对应物核对无修饰椅形骨架（`手工推导` / `NUM`）。
@@ -224,16 +226,20 @@ Smith 等人的 `Spectre` 论证依赖实际边界匹配及可唯一合成的超
 第四张实验卡对照克莱因瓶的八字形参数化、有限螺壳与方格。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="klein-solenoid-frustration-aperiodic-projection" height="540"}
-**克莱因瓶喉环的法向与有限螺壳示意（`klein-solenoid-frustration-aperiodic-projection`）。** 八字形参数化满足 $F(u+2\pi,v)=F(u,-v)$。沿正则喉环 $v=0$ 选取连续单位法向，它与初始法向的点积在 $0^\circ$、$360^\circ$、$720^\circ$ 依次为 $+1$、$-1$、$+1$。与物理自旋-$\frac12$ 的对应属于 MODEL 类比。下方从四级计数 $S_L+M_L$ 取得 $1,8,63,496$ 共 $568$ 个标记。螺壳模式按沃格尔坐标绘制，奇数层反向排列，相邻层的绘图高度差为 $0.045$。方格模式将相同的标记画在同一高度。
+**克莱因瓶喉环的法向与有限螺壳示意（`klein-solenoid-frustration-aperiodic-projection`）。** 八字形参数化满足 $F(u+2\pi,v)=F(u,-v)$。沿正则喉环 $v=0$ 选取连续单位法向，它与初始法向的点积在 $0^\circ$、$360^\circ$、$720^\circ$ 依次为 $+1$、$-1$、$+1$。与物理自旋-$\frac12$ 的对应属于 MODEL 类比。在 $\theta=720^\circ$ 时，下方从四级计数 $S_L+M_L$ 取得 $1,8,63,496$ 共 $568$ 个标记。螺壳模式按沃格尔坐标绘制，奇数层反向排列，相邻层的绘图高度差为 $0.045$。
 :::
+
+在图下选择“全屏打开”，将 $\theta$ 设为 $720^\circ$，再选择“同高方格”。相同的 $568$ 个标记会以紫色画在同一高度。
 
 无修饰 L 椅能用四枚同形子椅拼成二倍椅，即使平面旋转群 $\mathrm{SO}(2)$ 是交换群。具体到 `Spectre`，接边规则和超砖合成决定了 `Mystic` 的角色。具体到 `Chair44`，带浮雕的接触约束决定了哪个 $\mathrm{SO}(3)$ 标架指派可以实现。旋转群的差别提供 MODEL 对照。四维无修饰椅 $C_4=[0,2]^4\setminus(1,2]^4$ 也有 $15+1=16$ 的精确代换，共覆盖 $240$ 个单位超立方体。Kamenetsky 报告的粗粒化障碍限于所检验的对称锁标族，一般四维锁标仍属 OPEN。半单分解 $\mathfrak{so}(4)\cong\mathfrak{su}(2)_L\oplus\mathfrak{su}(2)_R$ 是另一项结构对照。
 
 第五张实验卡并列展示弯边 Spectre、七立方体椅和分成两片的四维超椅。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="dimension-three-homochiral-lock-vs-4d-obstruction" height="540"}
-**跨维代换比较（`dimension-three-homochiral-lock-vs-4d-obstruction`）。** 切换 $d\in\{2,3,4\}$ 会突出对应的单砖。小图并列 $8$ 个 Spectre 子超砖单元、$8$ 把三维子椅、$16$ 把四维子椅，以及各自单砖的 $14$、$24$、$64$ 个边界单元。依据栏的逐格计算另行核对无修饰 L 椅、三维椅与四维超椅的代换，分别以 $4$、$8$、$16$ 把子椅恰好覆盖二倍椅的 $12$、$56$、$240$ 格。
+**跨维代换比较（`dimension-three-homochiral-lock-vs-4d-obstruction`）。** 切换 $d\in\{2,3,4\}$ 会突出对应的单砖。
 :::
+
+在图下选择“全屏打开”可查看小图与读数。小图并列 $8$ 个 Spectre 子超砖单元、$8$ 把三维子椅、$16$ 把四维子椅，以及各自单砖的 $14$、$24$、$64$ 个边界单元。依据栏的逐格计算另行核对无修饰 L 椅、三维椅与四维超椅的代换，分别以 $4$、$8$、$16$ 把子椅恰好覆盖二倍椅的 $12$、$56$、$240$ 格。
 
 ---
 

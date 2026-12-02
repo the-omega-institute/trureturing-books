@@ -210,15 +210,16 @@ for (const lang of ['zh', 'en']) {
     const fig = await lab.evaluate((t) => window.SPECTRE_KLEIN_DEBUG.noteAt(t).fig, v);
     const stage = await lab.locator('#stage').textContent();
     const expectedLevel = next === k ? `L = ${k}` : lang === 'zh' ? `组装第 ${next} 层` : `Assembling level ${next}`;
-    const expectedCounts = `${spectres} ${lang === 'zh' ? '块幽灵' : 'Spectres'}`;
-    const expectedPairs = `${mystics} ${lang === 'zh' ? '对神秘砖' : 'Mystic pairs'}`;
+    const expectedCounts = lang === 'zh' ? new RegExp(`${spectres} 块(?:青色)?幽灵`) : new RegExp(`\\b${spectres} (?:cyan )?Spectre${spectres === 1 ? '' : 's'}\\b`);
+    const expectedPairs = lang === 'zh' ? new RegExp(`${mystics} 对(?:紫色)?神秘砖`) : new RegExp(`\\b${mystics} (?:violet )?Mystic pair${mystics === 1 ? '' : 's'}\\b`);
     check(`Mystic ${lang} at L = ${v} shows the completed outline and actual patch counts`,
       actualLang === lang && mystic.k === k && mystic.level === next
       && mystic.outline === [14, 46, 182, 758][k]
       && mystic.tiles === spectres + 2 * mystics && same(mystic.counts, [spectres, mystics].map(String))
       && note.includes(col) && note.includes(sign) && stage.includes(lang === 'zh' ? `相对根标架 · ${sign}` : `Relative to root frame · ${sign}`)
-      && fig[lang].includes(col) && fig[lang].includes(sign) && fig[lang].includes(expectedCounts) && fig[lang].includes(expectedPairs)
-      && (next === k || (note.includes(lang === 'zh' ? `第 ${next} 层` : `Level ${next} is assembling`) && note.includes(expectedCounts)))
+      && fig[lang].includes(col) && fig[lang].includes(sign) && expectedCounts.test(fig[lang]) && expectedPairs.test(fig[lang])
+      && expectedCounts.test(note) && expectedPairs.test(note)
+      && (next === k || note.includes(lang === 'zh' ? `第 ${next} 层` : `Level ${next} is assembling`))
       && (await readout('roInfl')).startsWith(`${expectedLevel} · (${spectres}, ${mystics}) · ${spectres + mystics} · ${pell[next]}`),
       JSON.stringify({ v, note, fig, level: mystic.level, outline: mystic.outline, counts: mystic.counts }));
   }
@@ -298,7 +299,40 @@ const untwisted = await click('[data-fold="untwisted"]');
 check('the comparison grid draws the same marks at one height',
   untwisted.solenoid.fold === 'untwisted' && untwisted.solenoid.phase === 720
   && same(untwisted.solenoid.shown, shells)
-  && untwisted.hud.sub.includes(`${marks} marks are drawn on a square grid at one height.`), untwisted.hud.sub);
+  && untwisted.hud.sub.includes(`${marks} violet marks are drawn on a square grid at one height.`), untwisted.hud.sub);
+
+const stageLabels = () => lab.locator('#stage .tag:not([hidden])').allTextContents();
+const legendText = (colour) => lab.locator(`#legend span:has(.sw.${colour})`).textContent();
+for (const lang of ['zh', 'en']) {
+  await click(`[data-lang-set="${lang}"]`);
+  const zh = lang === 'zh';
+  const even = zh ? '偶数层' : 'even shells';
+  const odd = zh ? '奇数层' : 'odd shells';
+  const grid = zh ? '同高方格标记' : 'grid marks';
+  await click('[data-fold="twisted"]');
+  await click('[data-phase="0"]');
+  const startLabels = await stageLabels();
+  const startNote = await readout('presetNote');
+  await click('[data-phase="4"]');
+  const endLabels = await stageLabels();
+  const shellLegend = [(await legendText('cy')).includes(even), (await legendText('mg')).includes(odd), (await legendText('vi')).includes(grid)];
+  await click('[data-fold="untwisted"]');
+  const gridLegend = [(await legendText('cy')).includes(even), (await legendText('mg')).includes(odd), (await legendText('vi')).includes(grid)];
+  check(`the ${lang} shell labels and legend follow the phase and selected layout`,
+    startLabels.includes('1') && !startLabels.some((label) => label.includes('496'))
+    && startNote.includes(zh ? '一个青色标记' : 'one cyan mark')
+    && endLabels.includes(shells.join(' + ')) && same(shellLegend, [true, true, false])
+    && same(gridLegend, [false, false, true]), JSON.stringify({ startLabels, endLabels, startNote, shellLegend, gridLegend }));
+
+  const { hud } = await click('[data-dim="0"]');
+  const lChair = zh ? 'L 椅' : 'L-chair';
+  const tag = `d = 2 · ${lChair} 3 + 1`;
+  const { fig } = await lab.evaluate(() => window.SPECTRE_KLEIN_DEBUG.noteAt(0));
+  check(`the ${lang} audit distinguishes the L-chair substitution from the Spectre`,
+    (await stageLabels()).includes(tag) && hud.big.includes(`${tag} = 4`)
+    && fig[lang].includes(`${tag} = 4`)
+    && hud.sub.includes(zh ? '7 + 1 = 8 个超砖单元' : '7 + 1 = 8 metatiles'), JSON.stringify({ hud, fig }));
+}
 
 for (const [station, { d, chair: cells, unitBox: box, doubled: target, panels: faces, outside }] of dimensions.entries()) {
   const { audit } = await click(`[data-dim="${station}"]`);
