@@ -78,3 +78,17 @@ $$
 固定制备尺度。若任一点对满足 $\gamma_i\le\delta$，两球冠相交，最坏标量间距为零。若所有 $\gamma_i>\delta$，允许选择平面探测轴，且名义方向全落在宽度至多 $\pi/2$ 的圆弧上，则用比例 $\sin(\gamma_i-\delta)/\sin\gamma_i$ 缩短各有向弦。固定尺度的最佳标量间距等于这些新弦的凸包到原点的距离。任一投影的球冠间距至多是对应缩短弦的投影幅度。最近凸包点给出的方向让各点对均处于同一投影半圆，因此在同一探测轴上同时达到上界。 [球冠投影和缩短弦凸包](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
 
 七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
+
+## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
+
+`MODEL` 按解析重数均匀抽取正零点高度 $\gamma\le T$，对 $(p_j)=(2,3,5,7,11,13)$ 取 $\theta_j=\gamma\log p_j$。等概率选无序对 $a,b$，以 $(1+\cos(\theta_a-\theta_b))/2$ 的概率接收第一次比较。再独立地等概率选一个时钟，以 $(1+\cos\theta_j)/2$ 的概率接收第二次比较。给定高度与选中的时钟，两次比较的接收结果用相互独立的伯努利抽样生成。对两次都通过的试验，测量原来的深度一重复门字正交事件。给定高度后，其相关门偏移与两次比较独立生成。`CERT` 在 $T=284$ 以内有 128 个正零点高度。接收概率介于 $0.18682281670224314$ 和 $0.18682281670224315$ 之间。十二个标架的条件正交概率两两不同，最小间距介于 $0.00000545379605506208$ 和 $0.00000545379605506209$ 之间。
+
+`ARGUED` 写 $V=1+\sum_{a<b}\cos(\theta_a-\theta_b)/15$、$M=1+\sum_j\cos\theta_j/6$。给定 $\theta$ 时的接收概率是 $VM/4$。对 $h=\cos(\theta_a-\theta_b+\delta)$，Haar 积分给出 $\int VM=1$、$\int VMh=\cos\delta/30$。展开三个有限多项式，$VMh$ 在 $e_j$ 的傅里叶系数实部在 $j$ 是端点时为 $\cos\delta/20$，其余为 $\cos\delta/180$。令 $P_-$、$P_+$ 分别为符号 $(-1,-1,1)$、$(1,-1,-1)$ 的循环位移一标架在通过两次比较的条件下的正交概率。二者的 Haar 极限相等。令 $c=1/(18\pi^2)$、$w(p)=\log(p)/\sqrt p$，临界线上的含高度端点 Landau 公式给出
+
+$$
+ \lim_{T\to\infty}\frac{2\pi N(T)}T(P_--P_+)
+ =-\frac{8c}{45}\cos(43\pi/32)\{w(2)+w(11)-w(5)-w(7)\}
+ =-0.00011421751831542566\ldots .
+$$
+
+`CERT` 在 $T=284$，概率差介于 $-0.00015575329052460$ 和 $-0.00015575329052459$ 之间。`ARGUED / CERT` 对每个实数 $T\ge10^{20}$，该概率差严格为负。上述多项式中每个有理频率的最简分子与分母之积至多为 $13^5$。按上文次序将六个素数从一开始编号，记 $h_{ab,\delta}=\cos(\theta_a-\theta_b+\delta)$，置 $g=2cVM(h_{1,5,-43\pi/32}-h_{3,4,43\pi/32})$。用常数 $10^6$ 的含端点尖锐截断估计，将 $(2\pi/T)\sum_{0<\gamma\le T}g(\gamma)$ 与上式极限值之差的绝对值控制在 $1.4\cdot10^{-8}$ 以内。再将此带因子的和除以 $\langle VM\rangle_T=N(T)^{-1}\sum_{0<\gamma\le T}VM(\gamma)$，即得 $(2\pi N(T)/T)(P_--P_+)$。因 $VM\ge0$ 且前 128 个纵标的总权重已为正，分母严格为正。这里使用原生门的相关偏移和上文的共同高度。[区间枚举、系数与高度界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302786694) [含端点的尖截断估计](appendix-c.md#尖截断的陆道和) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) [按高度标定的原生事件](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-height-coded-bit)

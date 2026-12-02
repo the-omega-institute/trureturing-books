@@ -539,7 +539,7 @@ E^2=4\sin^2\theta\,[1+(u\cdot(i\times n))^2],\qquad
 2\sin\theta\le E\le 2\sqrt2\sin\theta .
 $$
 
-Both bounds are attained, and $E=0$ at $\theta=0$. This calibrates observation error against projective angular distance. `CERT` For example, the outputs of gates $910$ and $1430$ always differ by right multiplication by $i$, giving the same first Hopf direction. After any known native gate their directions are antipodal, at vector distance $2$. Comparing these candidates uses the same continuation gate and oriented frame for both endpoints.
+Both bounds are attained, and $E=0$ at $\theta=0$. This calibrates observation error against projective angular distance. `CERT` For example, the outputs of gates $910$ and $1430$ always differ by right multiplication by $i$, giving the same first Hopf direction. After any known native gate their directions are antipodal, at vector distance $2$. Comparing these candidates uses the same continuation gate and oriented frame for both endpoints. <a id="ou-even-depth-four-phase-orthogonality"></a>At depth two a four-phase offset changes the orthogonality probability between two starting frames. [Exact address count and tagged zero readout](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
 
 ### How many shared-address endpoint readings determine the 64 gate probabilities? {#ou-native-address-moment-recovery}
 
