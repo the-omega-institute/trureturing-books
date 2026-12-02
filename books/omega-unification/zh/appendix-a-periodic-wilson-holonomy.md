@@ -334,6 +334,46 @@ $$
 
 `ARGUED` 若 $X,Y,Z$ 为彼此交换的无迹 Cartan 方向，以 $X$ 给定背景，以 $Y,Z$ 给定两条链上的变化。设三者的基本实权分别为 $x_j,y_j,z_j$。单位超荷三阶系数所乘的群因子是 $\sum_{\lambda\in W}\lambda(X)^3\lambda(Y)\lambda(Z)=3\sum_{j\ne k}y_jz_k\prod_{\ell\ne j,k}x_\ell$。这是将 $\sum_\lambda\lambda(X)^5=60\prod_jx_j$ 沿 $Y,Z$ 求混合导数并除以二十得到的。只要这个因子非零，就有同样的严格依赖半径障碍。[双链精确系数与支撑范围下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300585756)
 
+### 链间距离与一致衰减指数 {#ou-wilson-current-strict-range}
+
+`ARGUED` **每个规范不变的测度流都必须具有远距离导数。** 取质量为 $-1$ 的正谱 Wilson 投影，自旋在三个空间方向和时间方向均满足周期边界条件。在 $L\ge4$ 的周期 $N^3\times L$ 格子上，若光滑流在各站点独立规范变换下不变，且其曲率为所需的整代 Wilson 行列式曲率，则在真空分支的某处，存在端点距离至少为 $\lfloor L/2\rfloor-1$ 的非零链导数。六平面格面缺陷之和可任意小。特别地，在四维立方格 $N=L$ 上不存在与体积无关的严格依赖半径。有限体积的非零下界容许指数衰减。整个弱场真空分支上是否存在一致指数局域的流仍是开放问题。
+
+取常空间弱链 $V_j=\exp(i\alpha_j\sigma_j)$，空间色链平凡，常时间链为 $z(\phi/L)$，其中 $z(\theta)=\operatorname{diag}(e^{2i\theta}I_3,e^{-3i\theta}I_2)$。只有空间对易子格面具有缺陷，这些格面缺陷在空间角趋于零时趋于零。对空间变分 $\partial_{\alpha_1},\partial_{\alpha_2}$，记一个弱双重态在空间动量 $k$、时间动量 $p$ 处的曲率为 $f_k(p)$。弱单态贡献为零。三个电荷 $+1$ 和一个电荷 $-3$ 的双重态给出总曲率
+
+$$
+ F(\alpha,\phi)=\sum_{k}\sum_{l=0}^{L-1}
+ \left[3f_k((2\pi l+\phi)/L)+f_k((2\pi l-3\phi)/L)\right].
+$$
+
+对 $T_j=e^{ik_j}V_j$，记 $A_k=\sum(1-\Re T_j)$、$C_k=A_k+i\sum\sigma_j^{\rm spin}\Im T_j$。时间矩阵平方的两个对角块是 $I+C_k^*C_k-2x A_k$ 与 $I+C_k C_k^*-2x A_k$，其中 $x=\cos p$。在 $k=0$，三个自旋与弱 Pauli 矩阵的张量积相互对易，同时本征值为 $\delta_j=\pm1$，满足 $\delta_1\delta_2\delta_3=-1$。取 $A=\sum(1-\cos\alpha_j)$、$S_\delta=\sum\delta_j\sin\alpha_j$，对应二能级曲率为
+
+$$
+ \frac{\sin p\,(\sin\alpha_1\,\delta_2\cos\alpha_2-\sin\alpha_2\,\delta_1\cos\alpha_1)}
+ {2(1+A^2+S_\delta^2-2A\cos p)^{3/2}} .
+$$
+
+令 $\alpha=(t,2t,4t)$，当 $t$ 从正侧趋零时，四个比值 $S_\delta^2/t^2$ 趋于 $1,9,25,49$。最大的根 $x_*=(1+A^2+S_\delta^2)/(2A)$ 对应三个负号，分子因子 $\sin(\alpha_2-\alpha_1)\ne0$。四个根均趋于正无穷。对每个非零空间动量，$A_k$ 在 $t=0$ 已正定，故固定 $N$ 时取 $t$ 充分小，两个矩阵束的根均有界。令 $x_*$ 超过这些根。在 $\phi_*=iL\operatorname{arcosh}x_*$ 处，$k=l=0$ 的三个电荷 $+1$ 副本有相同的 $3/2$ 阶奇性，其他项在此点附近均可解析延拓。事实上，使 $\phi$ 的实部为小正数，在其虚部为正时两个矩阵束的虚部定号，从而确定逆平方根的延拓。在终点，其他块的自变量取非实值、负实值或已越过正根；$l=0$ 的电荷 $-3$ 块取值 $\cosh(3\operatorname{arcosh}x_*)>x_*$。在非零谱附近选取局部分支即保持解析性。故曲率确实随实的时间环绕相位变化。
+
+将流作用到空间角度上，得到各空间链在固定 Pauli 方向的流系数之和。外微分给出 $F$，故在所选角度附近，至少一条空间链的系数对 $\phi$ 有非零导数。对这条链作随时间变化的中心站点规范变换，把环绕相位移至时间圆周对侧的接缝。它保持各空间链及所测生成元不变。由规范不变性，流系数在接缝规范下相同，而此时只有接缝上的时间链随 $\phi$ 变化。从该空间链所在的零号时间片计数。取 $s=\lfloor(L-1)/2\rfloor$，接缝两端位于第 $s$ 与 $s+1$ 片，到零号片的时间距离分别为 $s$ 和 $\min(s+1,L-s-1)$，故端点距离至少为 $s$。链式法则要求接缝上至少一条时间链的导数非零，从而得到奇、偶周长均适用的上述下界。[完整 Wilson 块计算与半周长下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303009608)
+
+`ARGUED` 对于 $N,L$ 可独立取充分大值的周期长方格，若在整个弱场真空分支上有体积一致界 $|D_fj_e|\le C e^{-\mu d(e,f)}$，其中 $d$ 是未缩放的端点图距离，则必须有 $\mu\le\log4$。固定较大奇数 $N$，取 $\alpha=(\pi+t,2t,4t)$，它趋向平坦的弱中心空间环绕。于 $t=0$ 置 $a_1=1+\cos k_1$、$a_{2,3}=1-\cos k_{2,3}$，自由平方矩阵束的根为
+
+$$
+ x_k=1+\frac{1+2\sum_{i<j}a_i a_j}{2\sum_i a_i}\ge5/4 .
+$$
+
+在 $[0,2]^3$ 的八个顶点检验多重仿射式 $2+4\sum_{i<j}a_i a_j-\sum_i a_i$ 即得此界。仅一个分量为二、其余为零的三个顶点取等号；$N$ 为奇数时只有 $k=0$ 实现其中一个。对充分小的正 $t$，四个零动量 Bell 根分离，对应的曲率分子均非零，其他根在所固定的 $N$ 处都比它们大。单个双重态的函数 $f_N(p)=\sum_k f_k(p)$ 在 $p=i b(t)$ 有奇点，其中 $b(t)$ 是最小 Bell 根的反双曲余弦，且 $b(t)\to\log2$。对其时间 Fourier 系数 $c_m$，由实性与解析延拓得到 $\limsup_{m\to\infty}|c_m|^{1/m}\ge e^{-b(t)}$。
+
+记流在 $\partial_{\alpha_j}$ 上取值的第一环绕角谐波为 $\widehat J_j$。把环绕相位移至对侧接缝得到 $|\widehat J_j|\le C_NL e^{-\mu L/2}$。曲率的第一谐波恰为 $3L c_L$，因为电荷 $-3$ 项的谐波数均被三整除。为控制旋度中的角度导数，在两个角度变量上用尺度 $\delta$ 的紧支测试函数取平均，使其积分为一且从一次至 $r-1$ 次的矩均为零。固定 $N$ 后，由有隙围道投影公式，曲率除以 $L$ 后任意固定阶的角度导数关于 $L$ 一致有界。用 Taylor 定理并对流作一次分部积分得到
+
+$$
+ |c_L|\le C_{N,r}\bigl(\delta^r+\delta^{-1}e^{-\mu L/2}\bigr).
+$$
+
+取 $\delta=e^{-\mu L/(2(r+1))}$，得到 $\mu r/(2(r+1))\le b(t)$。再令 $r\to\infty$、$t\downarrow0$，便有 $\mu\le2\log2$。此数值上界使用固定奇数 $N$ 而改变 $L$ 的体积族。[周期长方格的必要衰减指数界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303090815)
+
+这些障碍同样适用于流值有界的普通全局光滑参考截面，起初可不要求站点等变。独立站点平均仅在原链处共轭各链变分，整数单链修正的流系数与场无关，因而保持严格依赖半径及给定的指数导数界。若有更小半径或更快一致衰减指数的普通参考，它就会在真空分支上给出具有相同性质的等变流。[独立站点平均](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302778374)
+
 ## 静态小方格域上的指标 {#ou-bare-static-wilson-index}
 
 `ARGUED` 前面自旋一色表示的例子与光滑丛比较留下的静态奇偶性问题，可由以下整数公式解答。在有限周期空间矩形格上取质量 $-1$、周期自旋、恒等时间链和结构群 $S(U(3)\times U(2))$。记 $E=E_3\oplus E_2$、$W=E\oplus(\Lambda^2E)^*$，以 $\nu_R=\operatorname{wind}_s\det B_R(s)$ 表示空间 Wilson 块在表示 $R$ 中的行列式绕数。连续参数 $s$ 遍历静态构型的闭路，两端也可由一个固定的站点规范变换粘合。用 $W$ 中的平移定义

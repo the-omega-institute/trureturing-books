@@ -307,7 +307,7 @@ Chen 拼接与有界变差路径的签名背景见 Hambly–Lyons，*Uniqueness 
 
 在后面的[精确旗标 TFT 恒等式 (FP3)](#ou-body-holonomy-finite-phase-parity)中，在原相干自旋接口下保持同一个算术基础律、校准、槽目标与注册基，等长字的共同 $G=G_0^m$ 给出相同的整个 $\Theta_G$，包括任意辅助系统上的作用。其 $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ 通过 $G$ 依赖路径。故即使[全局七个线性均值](#ou-body-holonomy-seven-linear-global)恢复完整带增益矩阵，也不能区分本节的两条历史；(PO7) 增加的是沿途记录。冻结经典临界线定理 [@thm-ou-ch03-imported-rh] 为算术律提供 $\operatorname{Re}\rho=1/2$。式 (PO1)–(PO8) 使用实际度量、腰球对称性和指定日程。 [共同 RH 算术问题](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
-[三标记读数](#ou-body-holonomy-path-fed-parity)把这里的局部形式直接用于设置三个槽，将 (PO6) 转成仅公开总旗标的精确有限实验。
+[三标记读数](#ou-body-holonomy-path-fed-parity)把这里的局部形式直接用于设置三个槽，将 (PO6) 转成仅公开总旗标的精确有限实验。[首个可见顺序阶与原生槽最优值](appendix-a-ordered-mark-native-optimum.md)给出 PO8 全族的完整标记律、中央秩最优设置与精确自适应风险。
 
 ### 用同一对钟测量输运定律 {#ou-body-holonomy-torsion-clocks}
 

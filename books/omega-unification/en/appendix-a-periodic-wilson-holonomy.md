@@ -334,6 +334,46 @@ At $t=10^{-16}$ at least one cross derivative therefore has magnitude greater th
 
 `ARGUED` For commuting traceless Cartan directions $X,Y,Z$, use $X$ in the background and $Y,Z$ on the two varied links. With real defining weights $x_j,y_j,z_j$, the multiplier of the unit-charge cubic coefficient is $\sum_{\lambda\in W}\lambda(X)^3\lambda(Y)\lambda(Z)=3\sum_{j\ne k}y_jz_k\prod_{\ell\ne j,k}x_\ell$. This follows by taking the mixed derivative in $Y,Z$ of $\sum_\lambda\lambda(X)^5=60\prod_jx_j$ and dividing by twenty. It gives the same strict-range obstruction whenever this multiplier is nonzero. [Exact two-link coefficients and support bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300585756)
 
+### Link distance and the uniform decay exponent {#ou-wilson-current-strict-range}
+
+`ARGUED` **A remote derivative is necessary for every gauge-invariant measure current.** Use the positive Wilson projector at mass $-1$ with periodic spin boundary conditions in all three spatial directions and in time. On a periodic $N^3\times L$ lattice with $L\ge4$, a smooth current invariant under independent site transformations and with the requisite full-generation Wilson determinant curvature has a nonzero link derivative at endpoint distance at least $\lfloor L/2\rfloor-1$ somewhere in the vacuum component. The six-plane plaquette sum can be made arbitrarily small. In particular on the four-cubes $N=L$ no strict volume-independent dependence radius suffices. The finite lower bound permits exponential decay. Existence of a uniformly exponentially local current throughout the weak vacuum component remains open.
+
+Take constant spatial weak links $V_j=\exp(i\alpha_j\sigma_j)$, trivial spatial colour and constant temporal links $z(\phi/L)$ with $z(\theta)=\operatorname{diag}(e^{2i\theta}I_3,e^{-3i\theta}I_2)$. Only the spatial commutator plaquettes have defects, and these defects tend to zero with the spatial angles. For the two spatial variations $\partial_{\alpha_1},\partial_{\alpha_2}$ let $f_k(p)$ denote the curvature of one weak doublet at spatial momentum $k$ and temporal momentum $p$. Weak singlets give zero. The three charge $+1$ and one charge $-3$ doublets give total curvature
+
+$$
+ F(\alpha,\phi)=\sum_{k}\sum_{l=0}^{L-1}
+ \left[3f_k((2\pi l+\phi)/L)+f_k((2\pi l-3\phi)/L)\right].
+$$
+
+For $T_j=e^{ik_j}V_j$ write $A_k=\sum(1-\Re T_j)$ and $C_k=A_k+i\sum\sigma_j^{\rm spin}\Im T_j$. The two squared temporal blocks are $I+C_k^*C_k-2x A_k$ and $I+C_k C_k^*-2x A_k$, $x=\cos p$. At $k=0$ the three commuting spin-weak products have simultaneous signs $\delta_j=\pm1$, $\delta_1\delta_2\delta_3=-1$. With $A=\sum(1-\cos\alpha_j)$ and $S_\delta=\sum\delta_j\sin\alpha_j$, the corresponding two-level curvature is
+
+$$
+ \frac{\sin p\,(\sin\alpha_1\,\delta_2\cos\alpha_2-\sin\alpha_2\,\delta_1\cos\alpha_1)}
+ {2(1+A^2+S_\delta^2-2A\cos p)^{3/2}} .
+$$
+
+For $\alpha=(t,2t,4t)$ and positive $t\to0$ the four ratios $S_\delta^2/t^2$ approach $1,9,25,49$. The largest root $x_*=(1+A^2+S_\delta^2)/(2A)$ comes from the three negative signs and has numerator factor $\sin(\alpha_2-\alpha_1)\ne0$. All four roots go to infinity. At each nonzero spatial momentum $A_k$ is positive definite already at $t=0$, so its two pencils have bounded roots for small $t$ with $N$ fixed. Choose $x_*$ beyond those roots. At $\phi_*=iL\operatorname{arcosh}x_*$ the three charge $+1$ copies with $k=l=0$ have the same singularity of order $3/2$. All other terms extend locally across this point. Indeed a small positive real part of $\phi$ keeps the two pencils' imaginary parts definite for positive imaginary part of $\phi$, defining the continued inverse square root. At the endpoint the remaining arguments are nonreal, negative real, or beyond the positive roots. The charge $-3$ argument at $l=0$ is $\cosh(3\operatorname{arcosh}x_*)>x_*$. Local branches at the nonzero spectra preserve analyticity. Thus the curvature varies with the real temporal toron.
+
+The current evaluated on each spatial angle is the sum of its spatial link coefficients in a fixed Pauli direction. Its exterior derivative gives $F$, so some spatial link coefficient near the chosen angles has nonzero $\phi$ derivative. For that edge use a time-dependent central site transformation to move the toron to the opposite temporal seam. It preserves every spatial link and the tested generator. Gauge invariance gives the same coefficient in the seam gauge, where only the temporal links on that seam vary. Measure time slices from the spatial edge at slice zero. The seam between slices $s=\lfloor(L-1)/2\rfloor$ and $s+1$ has endpoint distance at least $s$, since its endpoints are at temporal distances $s$ and $\min(s+1,L-s-1)$. The chain rule forces a nonzero derivative on that seam, which gives the stated bound for both parities. [Full Wilson block computation and half-circumference bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303009608)
+
+`ARGUED` For periodic rectangles with independent sufficiently large $N,L$, a volume-uniform bound $|D_fj_e|\le C e^{-\mu d(e,f)}$ on the whole weak vacuum component must satisfy $\mu\le\log4$ in unscaled endpoint graph distance. Fix a large odd $N$ and now take $\alpha=(\pi+t,2t,4t)$, which approaches a flat central weak spatial holonomy. At $t=0$ put $a_1=1+\cos k_1$, $a_{2,3}=1-\cos k_{2,3}$. The free squared pencil has root
+
+$$
+ x_k=1+\frac{1+2\sum_{i<j}a_i a_j}{2\sum_i a_i}\ge5/4 .
+$$
+
+The inequality follows by testing the multi-affine expression $2+4\sum_{i<j}a_i a_j-\sum_i a_i$ at the eight vertices of $[0,2]^3$. Only its three single-doubler vertices give equality, and only $k=0$ realizes one at odd $N$. For small positive $t$ the four zero-momentum Bell roots split, with nonzero curvature numerators, while all other roots remain above them at this fixed $N$. The one-doublet function $f_N(p)=\sum_k f_k(p)$ has a singularity at $p=i b(t)$, where $b(t)$ is the inverse hyperbolic cosine of the least Bell root and $b(t)\to\log2$. For its temporal Fourier coefficients $c_m$, reality and analytic continuation give $\limsup_{m\to\infty}|c_m|^{1/m}\ge e^{-b(t)}$.
+
+Write $\widehat J_j$ for the first toron harmonic of the current evaluated on $\partial_{\alpha_j}$. Moving the toron to the opposite seam gives $|\widehat J_j|\le C_NL e^{-\mu L/2}$. The first harmonic of the curvature is exactly $3L c_L$, since the charge $-3$ term has only harmonics divisible by three. To control the angle derivative in its curl, average on the two angle variables at scale $\delta$ against a compact test function of integral one and moments zero through order $r-1$. All fixed angle derivatives of the curvature divided by $L$ are bounded uniformly in $L$ by its gapped contour projector formula at fixed $N$. Taylor's theorem and one integration by parts against the current give
+
+$$
+ |c_L|\le C_{N,r}\bigl(\delta^r+\delta^{-1}e^{-\mu L/2}\bigr).
+$$
+
+Taking $\delta=e^{-\mu L/(2(r+1))}$ forces $\mu r/(2(r+1))\le b(t)$. Letting $r\to\infty$ and $t\downarrow0$ gives $\mu\le2\log2$. This numerical ceiling uses variation of $L$ at fixed odd $N$. [Necessary decay exponent on periodic rectangles](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303090815)
+
+These obstructions also apply to a globally smooth ordinary reference section with bounded current, without imposing site equivariance at the start. The independent-site average conjugates each link variation at the same link, and its integer one-link correction has field-independent current coefficients. Consequently it preserves a strict dependence radius and every stated exponential derivative exponent. An ordinary reference with a smaller radius or a faster uniform exponent would give the corresponding equivariant current on the vacuum component. [Independent-site averaging](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302778374)
+
 ## The index on the static small-plaquette domain {#ou-bare-static-wilson-index}
 
 `ARGUED` The static parity questions raised by the spin-one colour example and the smooth comparison have an integer answer. On a finite periodic spatial rectangle take mass $-1$, periodic spin, identity temporal links and structure group $S(U(3)\times U(2))$. Write $E=E_3\oplus E_2$, $W=E\oplus(\Lambda^2E)^*$, and $\nu_R=\operatorname{wind}_s\det B_R(s)$ for the spatial Wilson block in representation $R$. The continuous parameter $s$ runs around a loop of static configurations, possibly closed by a fixed site gauge transformation. For the shifts in $W$ put
