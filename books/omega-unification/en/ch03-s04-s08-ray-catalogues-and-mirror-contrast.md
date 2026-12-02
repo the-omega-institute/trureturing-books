@@ -933,6 +933,21 @@ If the multisets differ, the total variation distance at the most informative st
 
 At a common endpoint, $F\oplus G=\mathbf1_{C_0}$. Starting anywhere in $C_0$, the probability of that event is $1/2$ after one tick and $1/3+(2/3)4^{-2}=3/8$ after two. The joint readings thus have total variation distance $1/8$. Conditional on the XOR result, $F$ is fair and the remaining distribution of $(F,G)$ is independent of the tick count, so the distance is exactly $1/8$. If the instruments read independently repeated preparations, their joint law instead assigns equal weight to all four pairs after either number of ticks. Here two observation slices of the same space carry information through an experimentally testable condition: whether the two readings come from the same endpoint.
 
+<a id="mirror-arc-prime-clocks-reused-trigram-returns"></a>
+
+**When one zeta zero drives two native gate ticks, what returns to its starting value if the trigrams swap sides?** `MODEL` Use the book’s [frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis). For a positive ordinate $\gamma$ and the first twelve primes $p=2,3,\ldots,37$, record the sign $2(\lfloor\gamma\log(p)/\pi\rfloor\bmod2)-1$. Group the primes in increasing order in triples to obtain four trigram rotors $L,R,U,V$. Three signs $(a,b,c)$ encode $(1+ai+bj+ck)/2$. Start at $q=1$ and apply one [native bilateral gate](#mirror-arc-native-fractional-clock-gate-law) $q\mapsto lqr^{-1}$ per tick. Use $(L,R)$ first. Test three returns in order: the projective endpoint is in the four-element identity coset $H$, the projective endpoint is $[1]$, and the signed spinor is $+1$. Each gate takes one tick of the program clock.
+
+| Second address | Three return counts among 4096 equally weighted tuples | Three return counts for the first 128 positive ordinates |
+| --- | --- | --- |
+| $(U,V)$ | $1536,\ 384,\ 240$ | $48,\ 11,\ 6$ |
+| $(L,V)$ | $1024,\ 256,\ 64$ | $35,\ 10,\ 1$ |
+| $(L,R)$ | $2048,\ 512,\ 512$ | $62,\ 11,\ 11$ |
+| $(R,L)$ | $4096,\ 1024,\ 1024$ | $128,\ 24,\ 24$ |
+
+`ARGUED` For the first count column enumerate all $8^4$ tuples, including unused rotors. With second address $(A,B)$ form the integer quaternion $W=(2A)(2L)\overline{(2R)}\,\overline{(2B)}$. The output is $W/16$. The three tests require, respectively, exactly one nonzero coordinate of $W$, three zero imaginary coordinates, and $W=(16,0,0,0)$. For the second count column use the first 128 positive ordinates in increasing order with analytic multiplicity as the loop inputs. At 128-bit working precision `acb.zeta_zeros(1, 129)` encloses ordinates 128 and 129 on opposite sides of 284 and certifies a unique integer in each floor operation above. By [joint equidistribution of the prime clocks](#mirror-arc-proper-time-prime-snapshot-probability), these address cells are products of half-period intervals with boundaries of zero measure. The counts divided by 4096 therefore also give limiting frequencies along the positive zeros. [Zero enclosure routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
+
+Swapping addresses gives the commutator $RLR^{-1}L^{-1}$. The three cosets form the abelian group $A_4/H$, so the coset always returns. The signed spinor returns to $+1$ precisely when the trigrams commute, which requires parallel imaginary vectors. For every $L$ exactly two of the eight choices for $R$ qualify. A return to $-1$ would require anticommutation. As both real parts equal $1/2$, this would force opposite imaginary vectors, in which case their product is $1$. Projective and signed identity thus coincide for the swapped protocol. Its coset closes on every input, while the spinor closes on one quarter of the equally weighted inputs.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
