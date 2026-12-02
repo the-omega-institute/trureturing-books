@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from fractions import Fraction
 from functools import lru_cache
-from itertools import combinations
+from itertools import combinations, product
 from math import factorial, isqrt, sqrt
 
 SCALE = 10**14
@@ -295,13 +295,18 @@ def cube_direction(face, sign, x, y):
     return direction
 
 
-def eight_page_cover(frames, h, j, face, sign, outer):
-    """Cover one closed chart, accepting only boxes excluded by a single page."""
+def eight_page_cover(frames, h, j, face, sign, outer, *, full_chart=False, weak_ratio=None):
+    """Cover a closed chart with single-page exclusions.
+
+    Full charts allow arbitrary frames. An optional (kappa, ratio) also
+    requires the selected weak quadratic form to be below -ratio*c at w=0.
+    """
     side = 2**16
     beta = h/j
     w_max = Interval.rational(Fraction(1, 8)).sqrt()
     dimensions = 2 if outer else 3
-    stack = [((0, side),)*dimensions]
+    free_range = (-side, side) if full_chart else (0, side)
+    stack = [(free_range, free_range) + ((0, side),)*(dimensions-2)]
     visited = 0
     smallest_margin = None
     while stack:
@@ -309,7 +314,11 @@ def eight_page_cover(frames, h, j, face, sign, outer):
         visited += 1
         coordinates = [Interval.rational(Fraction(lo, side), Fraction(hi, side))
                        for lo, hi in box]
-        direction = cube_direction(face, sign, *coordinates[:2])
+        if full_chart:
+            direction = coordinates[:2]
+            direction.insert(face, Interval.rational(sign))
+        else:
+            direction = cube_direction(face, sign, *coordinates[:2])
         norm = sum(x.square() for x in direction).sqrt()
         if not outer:
             w = coordinates[2]*w_max
@@ -326,6 +335,10 @@ def eight_page_cover(frames, h, j, face, sign, outer):
                 q = dot(normal, direction)/norm
                 bounds = critical_weighted_margins(c, p.square(), q.square(), w, beta)
                 margin = min(c.lo, *(bound.lo for bound in bounds))
+                if weak_ratio is not None and box[2][0] == 0:
+                    kappa, ratio = weak_ratio
+                    quadratic = q.square()-p.square()-kappa*c.square()
+                    margin = min(margin, (-ratio*c-quadratic).lo)
             best = max(best, margin)
         if best > 0:
             smallest_margin = best if smallest_margin is None else min(smallest_margin, best)
@@ -362,7 +375,7 @@ def certify_eight_critical_pages(u, frames=None):
 
 def certify_quartic_nine_pages(u):
     """Certify the critical cover for the shifted nine-page construction."""
-    from itertools import combinations
+    from itertools import combinations, product
 
     h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
     beta = h/j
@@ -1165,6 +1178,149 @@ def certify_cubic_coefficient():
     certify_sharper_cubic_family(u)
 
 
+DOUBLE_TRIANGLE_SEEDS = (
+    ((132, 991), (81, -997)),
+    ((-1, 0), (-733, -681)),
+    ((132, -991), (-81, 997)),
+    ((1, 0), (-733, -681)),
+    ((-132, 991), (81, -997)),
+    ((-132, -991), (81, -997)),
+    ((1, 0), (586, -810)),
+    ((-1, 0), (1000, -29)),
+)
+
+# Integer private vectors in the symmetric frame (1, I, I', II').
+DOUBLE_TRIANGLE_PRIVATE_PAIRS = (
+    ((-4445, -67720, 49279, 54460), (-55042, -57312, -34363, 50049)),
+    ((2457, 0, 0, -99970), (-63708, 0, 0, -77080)),
+    ((-458, -59506, 37783, 70931), (-45957, -57872, -46502, 48748)),
+    ((-1737, 64629, -49407, 58129), (-48360, 52612, 35104, 60506)),
+    ((-4537, 71034, -56219, 42106), (-55210, 52215, 23742, 60513)),
+)
+DOUBLE_TRIANGLE_POLES = (
+    (-1, (2, 8), (1, None, 1, 2, 3, 4, 2, None)),
+    (1, (4, 7), (4, 2, 4, None, 5, 1, None, 2)),
+)
+
+
+def cross(a, b):
+    return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+
+def interval_unit(vector):
+    norm = Interval.rational(dot(vector, vector)).sqrt()
+    return tuple(Interval.rational(x)/norm for x in vector)
+
+
+def double_triangle_frames():
+    zero, one = map(Interval.rational, (0, 1))
+    for i, (angle, roll) in enumerate(DOUBLE_TRIANGLE_SEEDS):
+        c, s = interval_unit(angle)
+        d, l = interval_unit(roll)
+        p, q = (one, zero) if i < 3 else interval_unit((610, 793))
+        axis = (c, s*p, s*q)
+        transverse = (-d*s, d*c*p-l*q, d*c*q+l*p)
+        yield axis, transverse, cross(axis, transverse)
+
+
+def certify_double_triangle_hull(frames, h, j):
+    vertices = [tuple(h*a+sign*j*b for a, b in zip(axis, roll))
+                for axis, roll, _ in frames for sign in (-1, 1)]
+    polar_quads = tuple(frozenset(2*(page-1)+side for page in pages for side in (0, 1))
+                        for _, pages, _ in DOUBLE_TRIANGLE_POLES)
+    deep = separated = flat = 0
+    minimum = SCALE
+    for triple in combinations(range(len(vertices)), 3):
+        if any(quad.issuperset(triple) for quad in polar_quads):
+            flat += 1
+            continue
+        first, second, third = (vertices[i] for i in triple)
+        offsets = [tuple(x-y for x, y in zip(v, first)) for v in vertices]
+        normal = cross(offsets[triple[1]], offsets[triple[2]])
+        normal_sq = sum(component.square() for component in normal)
+        assert normal_sq.lo > 0, (first, second, third)
+        sides = [dot(normal, offset) for i, offset in enumerate(offsets) if i not in triple]
+        if any(side.lo > 0 for side in sides) and any(side.hi < 0 for side in sides):
+            separated += 1
+            continue
+        margin = dot(normal, first).square()/normal_sq-h.square()
+        assert margin.lo > 0, (triple, margin)
+        minimum = min(minimum, margin.lo)
+        deep += 1
+    assert (flat, separated, deep) == (8, 528, 24)
+    assert minimum > Fraction("0.0232785")*SCALE
+    print(f"Double-triangle hull: {flat} polar triples, {separated} split planes, {deep} deeper planes.")
+    print(f"Double-triangle squared-distance surplus: {minimum}/{SCALE}.")
+
+
+def certify_double_triangle_poles(frames, u, h, j, K, H):
+    private_margin = Fraction("0.0200789")
+    for sign, pages, fits in DOUBLE_TRIANGLE_POLES:
+        first, second = (frames[page-1][1] for page in pages)
+        assert cross(first, second)[0].square().lo > 0
+        assert tuple(i for i, fit in enumerate(fits, 1) if fit is None) == pages
+        for frame, fit in zip(frames, fits):
+            if fit is None:
+                continue
+            a, b, n = frame  # endpoint_centers uses the opposite normal II'.
+            c, p, q = sign*a[0], sign*b[0], -sign*n[0]
+            assert (h*c+j*p.square().sqrt()-h).hi < 0
+            centers = endpoint_centers(c, p, q, h, j, h, j, K, H)
+            pair = DOUBLE_TRIANGLE_PRIVATE_PAIRS[fit-1]
+            assert certifies_private_pair(pair, centers, u+private_margin, 0), (sign, fit)
+    minus, plus = (pages for _, pages, _ in DOUBLE_TRIANGLE_POLES)
+    for i, j_page in product(minus, plus):
+        roll_dot = dot(frames[i-1][1], frames[j_page-1][1])
+        assert roll_dot.square().lo > Fraction("0.5624")**2*SCALE
+    print(f"Double-triangle private surplus at both poles: > {float(private_margin):.7f}.")
+
+
+def certify_double_triangle_constants(u, h, j, K, H):
+    k = 2*K.square()-1
+    u_derivative = (1-u)/(8*u+1+k)
+    d_derivative = 4/(1-k).square()
+    gamma = 4*j.square()/(K+4*j)
+    lam = gamma*H*h
+    beta = (2/h.square()+2*j.square())/(4*(1+4*j/K))
+    weak = H*(u_derivative+d_derivative)/((4+K/j)*2*j*h)
+    mean_derivative = H*(u_derivative+d_derivative)/(4*j*h)
+    pole_ratio = 2*mean_derivative.square()/((2*K*H)*(2*j*h)*(K/(2*H)))
+    assert pole_ratio.hi < 8*SCALE
+    assert (-k-(1-2*u.square())*u).lo > 0
+    assert (-2*j.square()-2*u.square()/h.square()+8*u).lo > 0
+    assert (2/h.square()-6*j.square()).lo > 0
+    assert 3*lam.lo > SCALE and 100*beta.hi < 17*SCALE
+    assert 5*weak.hi < 2*SCALE and (Fraction(12, 5)*beta-weak).lo > 0
+    assert (weak*4096).lo > Fraction("1567.08")*SCALE
+    assert (weak*4096).hi < Fraction("1567.09")*SCALE
+    print(f"Double-triangle height coefficient for A=8192: [{(weak*4096).lo}, {(weak*4096).hi}]/{SCALE}.")
+
+
+def certify_double_triangle():
+    lower, upper = critical_height_bracket()
+    check_critical_outer_threshold(lower, upper)
+    for _ in range(34):
+        midpoint = (lower+upper)/2
+        if critical_height_polynomial(midpoint) > 0:
+            lower = midpoint
+        else:
+            upper = midpoint
+    u = Interval.rational(lower, upper)
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    K = u/j
+    H = (1-K.square()).sqrt()
+    kappa = (1-u.square())/(5-u.square())
+    frames = tuple(double_triangle_frames())
+    certify_double_triangle_hull(frames, h, j)
+    certify_double_triangle_poles(frames, u, h, j, K, H)
+    certify_double_triangle_constants(u, h, j, K, H)
+    charts = [eight_page_cover(frames, h, j, face, sign, False,
+                              full_chart=True, weak_ratio=(kappa, Fraction(1, 32)))
+              for face, sign in product(range(3), (-1, 1))]
+    print(f"Double-triangle inner cover: {sum(count for count, _ in charts)} boxes.")
+    print(f"Double-triangle inner minimum margin: {min(margin for _, margin in charts)}/{SCALE}.")
+
+
 def main():
     left, right = Fraction(87401, 100000), Fraction(87402, 100000)
     assert crossover(left) > 0 > crossover(right)
@@ -1195,6 +1351,8 @@ if __name__ == "__main__":
                         help="run only the planar heptagon certificate")
     certificates.add_argument("--cubic-coefficient", action="store_true",
                               help="run only the eight-page cubic coefficient certificate")
+    certificates.add_argument("--double-triangle", action="store_true",
+                              help="run only the double-triangle eight-page certificate")
     args = parser.parse_args()
     if args.quartic_obstruction:
         certify_quartic_obstruction()
@@ -1202,6 +1360,8 @@ if __name__ == "__main__":
         certify_planar_heptagon()
     elif args.cubic_coefficient:
         certify_cubic_coefficient()
+    elif args.double_triangle:
+        certify_double_triangle()
     else:
         main()
         certify_critical_book()

@@ -542,6 +542,50 @@ $$
 
 Consequently, every nonzero $h\in C_c^\infty((0,10);\mathbb C)$ with zero integral on each of these $524288$ cells satisfies $\mathcal W_{\rho,5}(h)>\|h\|_2^2/2$. This is a complement bound for the complete form; the continuous proof remains a manual derivation (`ARGUED`), and the rational calculation assembles or certifies no huge finite matrix. The finite block and all its coupling to the complement still require control, so positivity on the entire length-ten test class and on arbitrary support has not followed. The fixed truncated operator used in the [cell Schur comparison](appendix-b-cm-schur-inverses.md) requires its own positivity test.
 
+**Arithmetic crossings without a carrier-count loss.** Taking absolute block bounds and summing them incurs a harmonic loss; retaining endpoint phases gives a uniform bound. The following manual derivation (`ARGUED`) controls only the arithmetic blocks between distinct carriers. In $\mathcal H_{10}=L^2((0,10);\mathbb C)$, continue to use $Q_m$ for the preceding fine-cell-average complement projection. Put $N=256$, $m=524288$, $\Delta=10/N$, $t_1=m\pi/5$, choose any finite set $\mathcal P\subset\mathbb Z_{>0}$, and define
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipt_1x},
+\qquad p\in\mathcal P,\quad0\le j<N.
+$$
+
+Each fine cell contains exactly $p$ periods, and each envelope cell exactly $2048p$. These functions are therefore orthonormal, and their synthesis map $U$ is an isometric embedding into $Q_m\mathcal H_{10}$; each carrier has $N$ independently chosen complex coefficients. For $0<r<10$, take the directed translation $T_rf(x)=f(x+r)$ on the original interval, with zero extension outside it. Write $r=(d+\theta)\Delta$, where $0\le d<N$, $0\le\theta<1$, and set $(\mathsf S_dx)_j=x_{j+d}$, taking out-of-range components as zero and $\mathsf S_N=0$. Define
+
+$$
+\begin{aligned}
+\mathsf H_{pq}&=\begin{cases}(p-q)^{-1},&p\ne q,\\0,&p=q,\end{cases}&
+\mathsf Z_r&=\operatorname{diag}_{p\in\mathcal P}(e^{ipt_1r}),\\
+\mathsf D_r&=\mathsf S_d-\mathsf S_{d+1},&
+\|\mathsf D_r\|&\le2.
+\end{aligned}
+$$
+
+For $p\ne q$, integrate directly over the intersection of two cells. Every carrier phase is $1$ at every cell endpoint, giving
+
+$$
+\langle\psi_{p,i},T_r\psi_{q,j}\rangle
+ =\frac{e^{ipt_1r}-e^{iqt_1r}}{i(q-p)\Delta t_1}
+   \bigl(\mathbf1_{j=i+d}-\mathbf1_{j=i+d+1}\bigr).
+$$
+
+The two possible intersections are the complementary pieces offset by $\theta$; their endpoint phase differences have opposite signs. Cells beyond the right endpoint remain zero, with no periodic wraparound. Thus removing the same-carrier blocks from $U^*T_rU$ gives exactly
+
+$$
+\mathsf C_r=\frac{i}{\Delta t_1}
+  (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)\otimes\mathsf D_r.
+$$
+
+The discrete Hilbert matrix satisfies $\|\mathsf H\|\le\pi$, independently of the size or gaps of $\mathcal P$: in the circle Fourier representation, the multiplier $i(\pi-u)$ for $0<u<2\pi$ has, at every $k\ne0$, Fourier coefficient $1/k$ and has zero constant coefficient. Extend a finite coefficient sequence by zero on the integer lattice, then use Parseval's identity and $|i(\pi-u)|\le\pi$ to obtain the compressed matrix bound. Since $\mathsf Z_r$ is unitary, its commutator has norm at most $2\pi$, so $\|\mathsf C_r\|\le4\pi/(\Delta t_1)$.
+
+Now sum $V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*)$, where $r_n=\log n$, retaining all $322$ signed terms and the primitive corrections at $25,625,15625$. Write $V_{\rm cross}$ for the off-diagonal carrier part of $U^*V_{10}U$. The [complete rational coefficient enumeration](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) gives $A=\sum_n|a_n|<97$, hence
+
+$$
+\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta t_1}
+ =\frac A{1024}<\frac{97}{1024}<\frac1{10}.
+$$
+
+This holds for every finite set of positive integer carriers and extends by continuity to the closed span of all positive integer carriers; absolute values enter only this error bound. It does not control same-carrier arithmetic blocks or the complete Gamma coupling, and it does not exhaust $Q_m$. The continuous mixed tail floor, complete residual Gram acceptance and [$17/2$ gap with its finite-rank Schur correction](appendix-b-cm-multilevel-schur.md#sec-ou-appb-cm-signed-residual-certificate) each still require their own proofs.
+
 Returning to length nine, we now complete the exact block decomposition of one bounded truncated operator. The complete-tail estimate above does not automatically provide a complement bound for that truncation.
 
 **The Exact Schur Remainder of One Truncated Operator.** Let $Ux=\sum_{j=-3}^3x_jp_j$, so $U^*U=B$ and the orthogonal projection is $P=UB^{-1}U^*$. For $0\le\lambda\le9/100000$, take $J=2048$ and define
