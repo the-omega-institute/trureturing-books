@@ -1024,6 +1024,12 @@ The series converges for each $s>0$. The limit follows from a Riemann sum of mes
 
 If each station's clock deficit has absolute error at most $\epsilon$, the difference estimate has midpoint error at most $Kh/4+2\epsilon/h$. For $K,\epsilon>0$ the spacing $h=\sqrt{8\epsilon/K}$ minimizes this bound at $\sqrt{2K\epsilon}$ when that spacing is available. Forward averaging preserves a uniform input error bound. Recovering speed differences the two clock readings and divides by $h$, so a smaller spacing increases that part of the error.
 
+<a id="mirror-arc-clock-schedule-hexagram-parity"></a>
+
+**If [both clocks agree at every station](#mirror-clock-stations-invisible-speed-orders), how can the apparatus record the order of the two speeds?** `MODEL` Trigger one bilateral gate on each slow half and another on each fast half, once per half. Take the trigrams $a=(1+i+j+k)/2$ and $b=(1+i+j-k)/2$. Couple a slow half to $p\mapsto apa^{-1}$ and a fast half to $p\mapsto bpb^{-1}$. Each gate uses an identical left and right trigram. Triggering these gates by speed is an extra apparatus coupling. [The 64 gates in *Quantum Geometry*, §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`ARGUED` Multiplication gives $ab=j$ and $ba=i$. Slow then fast acts by conjugation with $i$. Fast then slow acts by conjugation with $j$. An initial oriented pointer $i$ stays at $i$ in the first case and ends at $-i$ in the second. Its unoriented axis agrees in both. Among $N\ge1$ successive blocks, let $r$ count the fast-then-slow order. The terminal pointer is $(-1)^r i$. The two half-turn conjugations around $i,j$ commute and each squares to the identity. For fixed $N$ the whole terminal transformation therefore depends only on the parity of $r$. Each terminal reading represents $2^{N-1}$ histories. Recording the oriented pointer after each block and comparing successive signs recovers the speed order in every block.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
