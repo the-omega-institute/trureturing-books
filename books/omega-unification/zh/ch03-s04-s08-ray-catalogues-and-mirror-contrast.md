@@ -964,6 +964,14 @@ $$
 
 有限精度仍须另计。取 $6\alpha/\pi$ 的连分数收敛分母 $q$，令 $t=12q$。全部原生路径读数与 $t=0$ 相同，第二条闭路到恒等的四元数距离却可小至 $2\pi/q$ 以内，因为 $12q\alpha$ 与某个 $2\pi$ 的整数倍相差至多 $2\pi/q$。当 $q$ 增大，曲率系数 $t(t-1)$ 可以无界。两个有理三角形给出精确辨识；要把仪器容差换成曲率上界，还需掌握参数范围或更多测量。
 
+<a id="mirror-arc-rational-waypoint-random-spin-test"></a>
+
+**在[有理中点的检验](#mirror-arc-two-rational-triangles-exact-flatness)中，若观察者每次随机选一个中点，有限精度能否稳定识别所有原生平坦假象？** `MODEL` 已知全部原生回指精确平凡，所以 $t=12k$ 或 $t=1+12k$，$k\in\mathbb Z$。相对直达路，经过 $m=\exp(j\alpha)$ 的绕行在这两类里都有闭路 $\exp(-12kj\alpha)$。相对于标定参照作相干比较，暗端口概率为 $p(\alpha)=[1-\cos(12k\alpha)]/2$。
+
+`ARGUED` 若在 $(0,\pi/6)$ 上连续均匀采样，则 $k=0$ 时暗端口恒零，每个非零 $k$ 却都有 $\mathbb E p=1/2$，因为积分正好覆盖整数个余弦周期。对任意固定的可数离散取样律，包括只支持有理坐标中点的律，存在任意大的 $k$ 使 $\mathbb E p$ 任意接近零。取有限多个中点使剩余概率小于 $\delta$。由有限维环面上的同时逼近，存在任意大的 $k$ 使所有选中相位 $12k\alpha$ 同时接近 $2\pi$ 的倍数；若它们有共同精确周期，取其倍数即可。未选中点对均值的贡献至多为 $\delta$。
+
+若已知 $|k|\le K$，$K\ge1$ 为整数，则可改用有限有理标定。取 $M=K+1$ 个目标角 $\alpha_r=(r+1/2)\pi/(6M)$，$0\le r<M$，等权采样。单位根求和使每个 $1\le|k|\le K$ 的平均暗端口概率为 $1/2$。在同一圆弧上各选一个角度相差至多 $\varepsilon$ 的有理坐标点，两种平均读数之差至多 $6K\varepsilon$。故 $\varepsilon\le1/(24K)$ 即可为所有这些非零参数保证至少 $1/4$ 的暗端口概率。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
