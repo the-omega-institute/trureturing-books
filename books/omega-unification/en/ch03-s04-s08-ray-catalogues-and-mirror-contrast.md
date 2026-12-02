@@ -640,6 +640,27 @@ The endpoint distributions bracket the latent empirical distributions. The two-s
 
 `CERT` Give each ceiling $Q=3/5,4/5$ equal weight and each ratio $B=1/2,17/20$ equal weight. Allow absolute measurement errors of at most $0.01$ and report intervals of half-width $0.01$ about each reading. Each interval has width at most $0.02$. At $x=0.825$ the difference $F_Q(0.805)-F_B(0.845)=1/2$. For $m=800,n=200,\alpha=0.05$, one has $E<0.157$, satisfying the detection criterion. If each realized sample contains equal counts at its two respective levels, then $D_-=1/2$ for any allowed measurement errors, and the reported $95\%$ confidence lower bound exceeds $0.343$. Conversely, at fixed $Q=0.80$, constant true clock ratios $0.79$ and $0.81$ can both produce the reading $0.80$ on every trial. Their minimum violation fractions are zero and one. Repetition at this precision cannot distinguish them.
 
+<a id="mirror-s-arc-three-preparation-measures"></a>
+
+**Does a common arrival time determine the clock-rate distribution an observer reads?** `MODEL` In the three-event experiment, use routes with constant velocity on each half. All routes reunite at laboratory time $T$, with clock ratio $X=\tau/T=(1-\nu^2)/(1+\nu^2)$ and relative midpoint displacement $r=2\nu/(1+\nu^2)$. For other routes $X$ gives a ceiling on the proper-time ratio. On the continuous completion $[0,1]$ of the rational parameters $\nu$, use $(r\cos\phi,r\sin\phi,X)$ as coordinates on the upper unit hemisphere. Draw one route per trial with an independent uniform azimuth $\phi$. Consider uniform sampling with respect to length in the parameter interval, area of the projected equatorial disk, or surface area of the hemisphere. [Three-event proper-time bound](#mirror-s-arc-rational-equatorial-budget)
+
+`ARGUED` Write $F(x)=\Pr(X\le x)$. The first row follows from $\nu=\sqrt{(1-X)/(1+X)}$. The disk gives $\Pr(r\le a)=a^2$, and the hemisphere has area element $|dX|\,d\phi$, giving the next two rows. The means follow by integrating $1-F(x)$ over $[0,1]$.
+
+| Preparation measure | $F(x)$ for $0\le x\le1$ | $\Pr(X\le3/5)$ | $\Pr(X\le4/5)$ | $\mathbb E X$ |
+|---|---:|---:|---:|---:|
+| Parameter interval length | $1-\sqrt{(1-x)/(1+x)}$ | $1/2$ | $2/3$ | $\pi/2-1$ |
+| Projected disk area | $x^2$ | $9/25$ | $16/25$ | $2/3$ |
+| Hemisphere surface area | $x$ | $3/5$ | $4/5$ | $1/2$ |
+
+Mix the three preparations with classical probabilities $u,d,1-u-d$, and denote the measured fractions at the two thresholds by $P_1,P_2$. Then
+$$
+\binom{P_1-3/5}{P_2-4/5}
+=\begin{pmatrix}-1/10&-6/25\\-2/15&-4/25\end{pmatrix}\binom{u}{d}.
+$$
+The determinant is $-2/125$, so the two fractions identify the mixture within this three-preparation family. The inferred weights are nonnegative and sum to one exactly when the observation lies in the closed triangle spanned by the three probability pairs in the table. These weights describe route selection on repeated trials. A prediction for coherent recombination additionally requires complex route amplitudes, propagation phases, and the recombiner.
+
+`CERT` Finitely many rational clock ratios reproduce both threshold fractions exactly. Divide $[0,1]$ into $m$ equal cells with $6\mid m$, choosing the left endpoint of each cell as its rational preparation parameter. For the three rows respectively, assign the cell the increment of $v$, $r(v)^2$ or $1-X(v)$ between its endpoints. These rational weights are nonnegative and sum to one. Both thresholds are grid points in parameter space, at $\nu=1/2,1/3$, so this assignment preserves the mass on each side. Since $|X'(\nu)|=4\nu/(1+\nu^2)^2\le2$, each rounded reading moves by at most $2/m$. Thus the finite mean converges to its value in the table with the same bound. Clock readings are independent of azimuth, so finitely many equally weighted azimuths suffice to reproduce the same threshold statistics.
+
 <a id="mirror-s-arc-observer-window-lune"></a>
 
 **Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?** `MODEL` At $\nu=1/2$ the [rational budget](#mirror-s-arc-rational-equatorial-budget) gives the unit vector $u=(3/5,4/5)$. Use the line spanned by a unit vector $m$ as a Euclidean memory window and record the squared projection $|\langle u,m\rangle|^2$ and the squared orthogonal remainder. The window $m=(1,0)$ gives $(9/25,16/25)$, while $m=(4/5,3/5)$ gives $(576/625,49/625)$. Both pairs sum to one. Rotating this readout leaves the proper time of the same worldline unchanged. A clock interpretation of the projection calls for a physical calibration such as the preceding protocol.
