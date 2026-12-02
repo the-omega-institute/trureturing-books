@@ -39,6 +39,18 @@ The right-hand side exceeds $2\ell/V$ and tends to $5\ell/2$ as $V$ increases to
 python3 books/omega-unification/replay/native-inverse-two-step-clock-certificate.py
 ~~~
 
+### Timing a native orthogonal triple with a fixed Hamiltonian {#ou-native-autonomous-orthogonal-clock}
+
+`MODEL` Give the complexified quaternion state space a calibrated time-independent Hermitian Hamiltonian. Let $W>0$ bound its spectral diameter, and let $t$ denote laboratory time in $U(t)=e^{-itH/\hbar}$. For the native order-three letter above choose $q$ so that $q,Gq,G^2q$ are mutually orthogonal. Each minimum below ranges over Hamiltonians satisfying the same bandwidth cap. Choose a time-independent generator separately for each task and, when switching is allowed, separately for each leg. A generator for which $q$ is an eigenvector leaves its ray fixed. One example of the native triple is $q=1$, $u_a=(1+i+j+k)/2$ and $u_b=(1-i-j+k)/2$, for which the successive signed states are $1,j,-i,1$. An endpoint transfer only specifies $q\mapsto G^2q$. Specifying the inverse gate also prescribes its action on the other inputs.
+
+`ARGUED` One orthogonal transfer requires $t\ge\pi\hbar/W$. Center the occupied energies at the middle of their range. For $Wt/\hbar<\pi$ all centered spectral phases have positive real part, so their weighted sum cannot vanish. In the plane of $q,G^2q$, the Hamiltonian $i(W/2)(|G^2q\rangle\langle q|-|q\rangle\langle G^2q|)$ attains the bound, including the endpoint sign. For a single Hamiltonian producing three pairwise orthogonal states at $0,t,2t$, the stronger sharp bound is $t\ge4\pi\hbar/(3W)$. To see this, let $x$ be the centered energy times $t/\hbar$, sampled with the input state's spectral weights. Orthogonality gives $\mathbb E e^{-ix}=\mathbb E e^{-2ix}=0$, hence $\mathbb E\cos x=0$ and $\mathbb E\cos^2x=1/2$. If $Wt/\hbar\le4\pi/3$, put $a=\cos(Wt/(2\hbar))$. Then $a\le\cos x\le1$ gives
+$$
+0\le\mathbb E[(\cos x-a)(1-\cos x)]=-1/2-a .
+$$
+Thus $a\le-1/2$. At equality the occupied phases are $0,\pm2\pi/3$ after centering, with total weight $1/3$ each by the first complex moment. Conversely these weights give both cancellations. This characterizes saturation, including degenerate energy eigenspaces. A test for each of the two consecutive overlaps measures the same first moment. Testing the overlap of the initial and final states also checks the second moment.
+
+Implementing the inverse gate on this input's three-dimensional cyclic subspace therefore takes at least $4\pi\hbar/(3W)$, since repeating the same evolution samples the orthogonal triple in reverse order. The cyclic shift and its inverse have eigenvalues $1,e^{2\pi i/3},e^{-2\pi i/3}$. Assign energy $0$ to phase $1$, $-W/2$ to phase $e^{2\pi i/3}$, and $W/2$ to phase $e^{-2\pi i/3}$. The remaining fixed direction also has zero energy. Exponentiation realizes each entire gate at the bound. Two identical forward steps reach the same endpoint in a minimum total time of $8\pi\hbar/(3W)$. The shortest endpoint-only transfer, whole inverse gate and repeated forward gate thus take $1,4/3,8/3$ in units of $\pi\hbar/W$. For two separately controlled orthogonal transfers through the same middle state, the single-transfer bound is attainable on each leg, giving $2\pi\hbar/W$ in total. These minima constrain gate actions and sampled states. For a guided material route, specify the spatial trajectory between samples and synchronize the drive to its coordinate time. The carried clock then integrates proper time along that worldline. [Geodesic clocks and the speed schedule](#ou-native-inverse-two-step-arrival) · [N. Margolus and L. B. Levitin, *The maximum speed of dynamical evolution* (1998), §2.2, Eq. (13), orthogonal cycles at fixed mean energy](https://arxiv.org/abs/quant-ph/9710043) · [Derivation and calibration sources](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355749443)
+
 ### Common first arrival with a bound on speed change {#ou-native-inverse-two-step-speed-change}
 
 `ARGUED / CERT` Keep the round short-arc lengths $\ell,2\ell$ with $\ell>0$ and the flat static-product proper-time rate $\sqrt{1-v^2}$. On both routes require $0\le v\le V$ with $0<V<1$ and $|v(t)-v(t')|\le A|t-t'|$ for $A>0$. The bound controls the scalar coordinate speed. Write $d(v)=1-\sqrt{1-v^2}$, $I(s)=\int_0^s d(v)\,dv$ and $s=\min(V,\sqrt{2A\ell})$. With free endpoint speeds the exact earliest common first arrival at equal elapsed proper time is
@@ -200,6 +212,23 @@ $$
 $$
 
 The required lapse amplitude therefore shrinks with the square of the common span. Its coefficient is set by the route speeds and the time spent in the bump. [Finite-span bound and scaling derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
+
+## Endpoint residual and clock range for two local right angles {#ou-two-local-right-turn-clock}
+
+`ARGUED` Take the three short arc lengths in $0<a_j<\pi/2$. Suppose a three-leg route has right angles at its two adjacent turns. Write $s_j=\cos a_j$ and let $u=q_0-s_1q_1$, $w=q_3-s_3q_2$. The two right angles give $q_0\cdot q_2=s_1s_2$ and $q_1\cdot q_3=s_2s_3$. Thus $u,w$ lie in $\operatorname{span}(q_1,q_2)^\perp$, and the endpoint residual is
+
+$$
+q_0\cdot q_3-s_1s_2s_3=u\cdot w.
+$$
+
+After replacing the first two legs by their direct arc, the unnormalized tangents at $q_2$ pointing toward $q_0$ and $q_3$ also have inner product $u\cdot w$. The remaining turn is therefore right exactly when $u\perp w$. For $q_0\cdot q_3>0$, use the clock $T(x)=-K\log\cos x$ with $K>0$. The sum of the three leg readings minus the direct reading is
+
+$$
+K\log(1+\eta\cos\theta),\qquad
+\eta=\frac{\tan a_1\tan a_3}{\cos a_2},
+$$
+
+where $\theta$ is the angle between $u$ and $w$, and the clocks agree at $\cos\theta=0$. For fixed leg lengths the middle two vertices have a two-dimensional orthogonal complement, so every $\theta$ can be realized. If $\eta<1$, the exact range of the time difference is $[K\log(1-\eta),K\log(1+\eta)]$. If $\eta\ge1$, the exact range with positive endpoint inner product is $(-\infty,K\log(1+\eta)]$. [A native rotor phase witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
@@ -488,6 +517,45 @@ If $R_0\ne R_1$, the positive denominator makes algebraicity of the transport co
 Any finite product of algebraic bilateral quaternion gates has algebraic full-frame coefficients in algebraic frames. Its signed lift is algebraic as well, since the spin covering has finite algebraic fibres. Therefore the oblique waist-departure case prevents exact one-leg reproduction by such gates even for double-rational endpoints. A mixed leg arriving at the waist can be followed by one or two algebraic waist geodesics with actual right joins by using successive perpendicular angular directions. Their algebraic factors preserve the obstruction to the full route transport when there is just one nonalgebraic factor. Products of several oblique corrections can have other cancellation conditions.
 
 The cancellation case also gives an exact rational signed family. At opposite latitudes $-\lambda,+\lambda$ with angular separation $\Phi$, the normal-minor signed denominator squared is $2+2\langle N_0,N_1\rangle=4\cos^2\lambda\cos^2(\Phi/2)$. Choose $\lambda=2\arctan a$ and $\Phi=4\arctan q$ for small positive rational $a,q$. Both endpoint normals and their registered body rays are rational, and the positive denominator and the signed step are rational. The actual oblique leg shares this exact signed step even with its transcendental momentum. The earlier Clairaut obstruction separates the two geometric trajectories.
+
+## Single-axis registration and proper-time sampling
+
+### One Hopf direction on the regular spindle {#ou-actual-body-one-axis-meridian}
+
+`ARGUED` In the three-dimensional spindle the registered unit spinor has positive scalar representative $q=a+bi+cj$. Keep only the observed Hopf direction $H_i(q)=qi\bar q$. It has coordinates $(1-2c^2,2bc,-2ac)$ in $i,j,k$. For $c\ne0$ the first coordinate gives $|c|$, the last gives its sign, and the two transverse coordinates recover $a,b$. The regular meridian $c=0$ has the single common report $i$.
+
+Put $(a,b)=\sqrt{1-c^2}(\cos\phi,\sin\phi)$. The round carrier has line element $dc^2/(1-c^2)+(1-c^2)d\phi^2$, and the observed direction has line element $4dc^2/(1-c^2)+4c^2(1-c^2)d\phi^2$. Thus the singular values are $2$ and $2|c|$ relative to the round carrier. On a compact regular registration patch the body and carrier metrics are uniformly equivalent, so inverse conditioning grows as $1/|c|$ near the meridian.
+
+The finite same-sign bound has the same sharp gain. For $|c|,|c'|\ge c_*>0$, put $\lambda=\arcsin|c|$, $r=\cos\lambda$ and $u=(\cos\phi,\sin\phi)$, with primed variables for the other spinor. The squared spinor chord is
+$$
+4\sin^2((\lambda-\lambda')/2)+rr'|u-u'|^2,
+$$
+and for $cc'>0$ the squared report chord is
+$$
+4\sin^2(\lambda-\lambda')+4|cc'|rr'|u-u'|^2.
+$$
+The radial chord quotient is $2\cos((\lambda-\lambda')/2)\ge2c_*$, and the angular quotient is $2\sqrt{|cc'|}\ge2c_*$. Varying $\phi$ at fixed $|c|=c_*$ attains the bound. On a patch with $a\ge a_*>0$, opposite signs at the same cutoff differ in the last reported coordinate by at least $4a_*c_*$.
+
+In the static product clock with the registered body metric, the paths $q(t)=e^{i\phi_0}$ and $q(t)=e^{i(\phi_0+\eta\sin^2(\pi t/L))}$ share signed endpoints and every timed $H_i$ report. On a regular meridian compactly inside $0<\phi<\pi/2$, body speed is $|\dot\phi|/\sqrt2$. The first path has proper time $L$, and the second has strictly smaller proper time with a fixed subluminal margin for small $\eta>0$. For nonzero fixed $c$ replace each spinor by $\sqrt{1-c^2}q+cj$. Their report chords are $2|c|$ times their spinor chords, while their body proper-time gap converges to the same positive gap as $c\to0$. This gives poor uniform conditioning on regular patches that permit arbitrarily small transverse separation. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304482613)
+
+Which one-axis report collapses depends on the analyzer. For a unit imaginary axis $n$ put $Jq=qn$, $e=-Jn_0$ with $n_0=k$ normal to the selected carrier, and $c_n(q)=\langle q,e\rangle$. The right phase circle $q\cos t+Jq\sin t$ meets the carrier only at an antipodal pair when $c_n\ne0$. Otherwise the circle lies in the carrier. The smaller singular value is $2|c_n|$ because it is twice the normal component of the fiber tangent. The same finite secant bound follows from $|H_n(q)-H_n(q')|^2=4(1-\langle q,q'\rangle^2-\langle Jq,q'\rangle^2)$ by splitting the carrier into $e$ and its perpendicular two-plane. For $n=k$, $e=1$ and $c_k=a>0$, so a single perpendicular analyzer suffices on the selected spindle. Its inverse gain is at most $1/(2a_*)$ on a patch with $a\ge a_*>0$. An analyzer with a nonzero in-plane component has regular zeroes of $c_n$ and a collapsed fiber. [General-axis gain](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304578529)
+
+### Fourth-order sampling in the actual body metric {#ou-actual-body-intrinsic-proper-time}
+
+`ARGUED` Use the static product $dt^2-g$ with the actual body metric $g$ on a compact regular patch and impose a fixed speed cap $v<1$. Two oriented nonparallel Hopf readings recover the spinor ray at each timed sample. The regular registration turns these rays into positions in the body metric. The perpendicular calibrated direction also supplies these positions on the selected three-dimensional spindle. Assume a bounded $C^{3,1}$ path norm in local charts, with gaps short enough to fit in common convex normal charts. For a gap of duration $\ell$ and endpoint distance $d$, set $\tau_{\mathrm{geo}}=(\ell^2-d^2)^{1/2}$. At the gap midpoint let $V$ be the velocity and $A$ its covariant acceleration. Then the geodesic estimate has the leading discrepancy
+$$
+\tau_{\mathrm{geo}}-\tau_{\mathrm{gap}}
+=\frac{\ell^3}{24}\left(
+\frac{\|A\|_g^2}{\sqrt{1-\|V\|_g^2}}+
+\frac{\langle V,A\rangle_g^2}{(1-\|V\|_g^2)^{3/2}}
+\right)+O(\ell^5).
+$$
+
+To see why this uses intrinsic acceleration, take normal coordinates $y$ at the path midpoint. For bounded coordinate vectors $z$, the difference between metric and Euclidean squared lengths is bounded by $C|y\wedge z|^2$. The Gauss lemma annihilates the radial component, and the metric is Euclidean to second order at the chart origin. The true path is $y(t)=tV+O(\ell^2)$ with velocity $V+O(\ell)$, so the correction to its lapse integral is $O(\ell^5)$. The straight coordinate chord and the constant-speed minimizing geodesic have the same position and velocity estimates. Comparing their energies bounds $d^2/\ell^2-|\overline{y'}|^2$ by $O(\ell^4)$, since the straight chord minimizes Euclidean energy. Taylor expansion of $\sqrt{1-|y'|^2}$ about its mean velocity gives the stated coefficient. The centered covariance contributes $\ell^3 A\otimes A/12$, and the leading terms of odd order in the midpoint coordinate integrate to zero.
+
+Compute a correction using only retained samples on a mesh with gaps between fixed positive multiples of a common spacing $H$. In the normal chart at the first sample of each gap, use the chord velocity for $V$ and the midpoint second derivative of the cubic through the gap endpoints and their immediate neighbors for $A$. At either end of the full mesh use the nearest three samples and their interpolating quadratic. The metric there is Euclidean up to $O(H^2)$. In that chart the true midpoint differs from half a chord by $O(H^2)$, and the connection vanishes on the radial velocity along the chord. The interior coefficient error is therefore $O(H^2)$, and the two end coefficient errors are $O(H)$. Subtract these sampled coefficients with the indicated $\ell^3/24$ weights and sum to obtain absolute error $O(H^4)$.
+
+Reflection of the whole sampled path is an isometry of the actual metric. Each normal-coordinate stencil transforms by the differential of the same isometry at its basepoint, so both the geodesic estimates and the sampled corrections are exactly reflection invariant. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304391236)
 
 ## The least prime-power shell for two consecutive waist turns {#ou-prime-power-waist-turns}
 

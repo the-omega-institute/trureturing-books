@@ -776,97 +776,91 @@ $$
 
 This bounds every complex linear combination in the specified carrier space, including all cross terms. It still does not exhaust $Q_m$: envelopes vary only on $512$ cells and carriers are restricted to the listed positive integers. The full continuous mixed tail floor, actual complete residual Gram acceptance, and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. This independent CM positivity route does not extend the [scope of the compact Dirichlet GRH proof or the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), or prove general Hecke, Dedekind or Artin GRH, or zero simplicity.
 
-### A Mixed Lower Bound on the Positive-Integer Carrier Closure {#sec-ou-appb-cm-positive-carrier-closure}
+### The Signed Integer Carrier Closure and Its Missing Directions {#sec-ou-appb-cm-positive-carrier-closure}
 
-Adding carriers at fixed support and exhausting the entire continuous complement are separate questions. The first needs no carrier cutoff: growth of the complete Gamma energy controls high carriers, while a finite signed certificate controls low carriers. The following is a manual derivation (`ARGUED`), with no new Lean verification.
+Adding negative carriers requires more than conjugating the positive-carrier result: the two signs retain complete Gamma coupling. The following manual derivation (`ARGUED`) controls that coupling before letting the carrier count tend to infinity. Keep the preceding $N=512$, $m=524288$, $\Delta=10/N$, $T=m\pi/5$ and $\psi_{p,j}$, but now take $p\in\mathbb Z\setminus\{0\}$. These functions remain orthonormal with zero mean on every fine cell. Write $U$ for their isometric synthesis map and $\mathcal S_{\pm}\subset Q_m\mathcal H_{10}$ for their closed span; every carrier has an arbitrary independent complex $512$-cell envelope.
 
-In $\mathcal H_{10}=L^2((0,10);\mathbb C)$, put $N=512$, $m=524288$, $\Delta=10/N$, $T=m\pi/5$, and define
-
-$$
-\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipTx},
-\qquad p\ge1,\quad0\le j<N.
-$$
-
-These functions are orthonormal and have zero integral on each fine cell: each fine cell contains exactly $p$ periods and each envelope cell exactly $1024p$. Write $\mathcal S_+$ for their closed span and $U:\ell^2(\mathbb Z_{>0};\mathbb C^N)\to\mathcal S_+\subset Q_m\mathcal H_{10}$ for the isometric synthesis map. Each carrier has an independently chosen complex envelope. Let $\mathfrak g$ denote the complete Gamma form and retain all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$ in $V_{10}$. Then every nonzero $h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g$ satisfies
+**Opposite-sign Gamma blocks.** The preceding complete triangle and rectangle formulas remain valid for all nonzero signed $p,q$. In particular, for $p\ne q$ their contribution to $K_\alpha$ from the two same-cell triangles is $-2\operatorname{Re}(u_\alpha z_{pq}(\alpha))/\Delta$, including when $q=-p$. The absolute bound uses only
 
 $$
-\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|_2^2}
- >-\frac{8393}{3200}>-\frac{21}{8}>-\frac{121}{40}.
+|z_{pq}(\alpha)|=
+ \frac1{\sqrt{(\alpha^2+p^2T^2)(\alpha^2+q^2T^2)}}.
 $$
 
-**A uniform budget for all coupling.** First take a finite carrier combination. Put $\alpha_\ell=\ell+1/2$ and write the complete Gamma compression as $D+E$, where $D=\operatorname{diag}_p(\tau_0(pT)I_N)$. For any finite Gamma partial sum, the carrier phases equal one at every cell endpoint. Integrating cell by cell and summing the geometric series in cell distance gives the error blocks
+Thus the preceding block bound applies with $|p|,|q|$ in place of $p,q$. With Schur weights $|p|^{-1/2}$, every absolute frequency occurs twice, doubling the row budget. For every finite signed carrier set and every Gamma partial sum,
 
 $$
-\|E_J^{pq}\|\le\frac4\Delta\sum_{\ell<J}
- \frac1{\sqrt{(\alpha_\ell^2+p^2T^2)(\alpha_\ell^2+q^2T^2)}}
-\le\frac4\Delta\left(\frac1{T^2pq}
- +\frac{2+|\log(p/q)|}{T\max(p,q)}\right).
+\|E\|\le\varepsilon_{\pm}
+ :=\frac{128}{\Delta T}+\frac{24}{\Delta T^2}
+ <\frac1{50}+\frac3{262144000}<\frac1{32},
+\qquad
+G=\operatorname{diag}_{p\ne0}(\tau_0(|p|T)I_N)+E.
 $$
 
-The second step bounds a decreasing function's half-integer sum by its value at zero plus its integral, split at $T\min(p,q)$ and $T\max(p,q)$. With Schur weights $p^{-1/2}$, the logarithmic term's weighted row sums over $q\le p$ and $q>p$ are each at most $8/T$, from $\int_0^1(2-\log x)x^{-1/2}\,dx=8$ and $\int_1^\infty(2+\log x)x^{-3/2}\,dx=8$. Use $\sum_{q\ge1}q^{-3/2}<3$ for the discrete correction. Thus for every $J$ and carrier set, including the complete limit,
+The numerical comparison uses only $\pi>25/8$. For partial sums, the diagonal entries also use the corresponding partial sums, with the same error constant.
+
+**The arithmetic budget does not double.** Regard the preceding $\mathsf H$ as the compression to $\mathbb Z\setminus\{0\}$ of the discrete Hilbert transform on all integers. Its norm remains $\|\mathsf H\|\le\pi$. The same endpoint-phase commutator formula gives $\|V_{\rm cross}\|<97/512<1/5$, including opposite-sign crossings. Since $V_{10}$ is real, $V^{-p,-p}=\overline{V^{pp}}$, so for $1\le|p|\le4096$ the bound $\|V^{pp}\|<257/20$ remains valid; for higher carriers use the complete bound $\|V_{10}\|<1269/50$. All $322$ signed terms and the primitive corrections at $25,625,15625$ remain.
+
+**Complete Gamma growth at high carriers.** For $|p|\ge4097$, we have $|p|T>s_0=4097\cdot327680=1342504960$. Retain the first $64$ terms and an integral lower bound for the complete remaining tail:
 
 $$
-\|E_J\|,\ \|E\|\le\varepsilon_\Gamma
- :=\frac{64}{\Delta T}+\frac{12}{\Delta T^2}
- <\frac1{100}+\frac3{524288000}<\frac1{64}.
-$$
-
-Retain the arithmetic crossing as well. For the directed translation $T_rf(x)=f(x+r)$ with zero extension outside the interval, write $r=(d+\theta)\Delta$ and set $(\mathsf S_dx)_j=x_{j+d}$, taking out-of-range components as zero. Its off-carrier part is exactly
-
-$$
-\mathsf C_r=\frac{i}{\Delta T}
- (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)
- \otimes(\mathsf S_d-\mathsf S_{d+1}),\qquad
-\mathsf Z_r=\operatorname{diag}_p(e^{ipTr}),\quad
-\mathsf H_{pq}=\begin{cases}(p-q)^{-1},&p\ne q,\\0,&p=q.\end{cases}
-$$
-
-Direct integration gives opposite endpoint phase differences on the two intersecting subcells, with no periodic wraparound. The circle Fourier multiplier $i(\pi-u)$ gives $\|\mathsf H\|\le\pi$, and the shift difference has norm at most two. The [complete coefficient enumeration](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) gives $A=\sum_n|a_n|<97$, hence
-
-$$
-\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta T}
- =\frac A{512}<\frac{97}{512}<\frac15.
-$$
-
-Absolute values enter only the error budget. The same-carrier blocks $V^{pp}$ retain the original signs; the [exact integer certificate](https://gist.github.com/AlyciaBHZ/e0f05523842220e3f37ff61b1115532e/8e5a7f2a88bf428c9e65cb4d8f881f8ef4213711) retains finite Toeplitz-square endpoint corrections and gives $\|V^{pp}\|\le1682489/131072<257/20$ for $1\le p\le4096$, together with $\tau_0(T)>2933/100$. For all remaining carriers, use the complete operator bound above, $\|V^{pp}\|\le\|V_{10}\|<1269/50$.
-
-**Complete Gamma growth controls high carriers.** The function $\tau_0(t)$ increases for $t>0$. Since $\pi>25/8$, every $p\ge4097$ has $pT>s_0=4097\cdot327680=1342504960$. Retain the first $64$ terms and the logarithmic lower bound for the complete remaining tail to obtain
-
-$$
-\tau_0(pT)>\sum_{\ell=0}^{63}
- \frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
+\tau_0(|p|T)>
+ \sum_{\ell=0}^{63}\frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
  +\log\left(1+\frac{4s_0^2}{129^2}\right)
  >\frac{3061}{250}+\frac{16851}{500}
  =\frac{22973}{500}>\frac{4593}{100}.
 $$
 
-Both rational lower bounds can be checked directly. Put $x=1+4s_0^2/129^2$ and $y=x/2^{48}$, so $1<y<2$. The positive series $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$ gives $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$; the preceding finite rational sum exceeds $3061/250$. No Gamma tail has been discarded.
+Both rational lower bounds are directly reproducible. Put $x=1+4s_0^2/129^2$, $y=x/2^{48}\in(1,2)$ and $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$. The finite rational sum exceeds $3061/250$, while the positive logarithm series gives $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$.
 
-**The precise form domain in the closure.** Finite combinations have jumps producing only an $O(v)$ squared translation increment, so they belong to the complete Gamma form domain. Convergence in $L^2$ alone does not extend the energy. Let $\mathfrak g_J$ be the nonnegative Gamma form retaining the first $J$ terms, and put
-
-$$
-d_J(p)=2\sum_{\ell<J}\frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
-$$
-
-For fixed $J$, both the form and diagonal operator are bounded. Density of finite sequences therefore extends the estimate to every $z\in\ell^2(\mathbb Z_{>0};\mathbb C^N)$:
+**The exact form domain in the closure.** Let $\mathfrak g_J$ retain the first $J$ nonnegative Gamma terms, and put
 
 $$
-\left|\mathfrak g_J(Uz)-\sum_{p\ge1}d_J(p)\|z_p\|^2\right|
- \le\varepsilon_\Gamma\|z\|^2.
+d_J(p)=2\sum_{\ell<J}
+ \frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
 $$
 
-Both nonnegative energies increase to their respective limits. Hence $Uz\in\operatorname{Dom}\mathfrak g$ if and only if $\sum_{p\ge1}\tau_0(pT)\|z_p\|^2<\infty$. On this domain, the Gamma energy of a carrier cutoff's remainder is bounded by its weighted tail sum plus $\varepsilon_\Gamma$ times its squared norm, which tends to zero. Thus finite combinations form a core for this restricted form, and the bounded budgets for all cross terms extend to its domain.
-
-Finally, for every nonzero $z_p$, the same-carrier diagonal energy strictly exceeds $(2933/200-257/20)\|z_p\|^2$ for $p\le4096$ and $(4593/200-1269/50)\|z_p\|^2$ for $p\ge4097$. Subtracting every cross budget gives the uniform lower bound
+For fixed $J$, both the form and diagonal operator are bounded, so density of finite sequences extends the same error estimate to every $c\in\ell^2(\mathbb Z\setminus\{0\};\mathbb C^N)$:
 
 $$
-\min\left\{\frac{2933}{200}-\frac{257}{20},
-             \frac{4593}{200}-\frac{1269}{50}\right\}
- -\frac1{128}-\frac15=-\frac{8393}{3200}.
+\left|\mathfrak g_J(Uc)-\sum_{p\ne0}d_J(p)\|c_p\|^2\right|
+ \le\varepsilon_{\pm}\|c\|^2,
+\qquad
+Uc\in\operatorname{Dom}\mathfrak g
+ \iff\sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty.
 $$
 
-The carrier count is now infinite, but the space is still incomplete: $\Delta^{-1/2}\mathbf1_{(0,\Delta)}e^{-iTx}$ is a unit vector in $Q_m\mathcal H_{10}\cap\operatorname{Dom}\mathfrak g$ orthogonal to $\mathcal S_+$. The remaining directions and all their coupling, the mixed floor on the entire continuous tail, complete residual Gram acceptance, and the $17/2$ gap with its finite-rank Schur correction still require proofs. This is an independent CM positivity argument; it leaves unchanged the [scope of the compact Dirichlet GRH proof and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), and the separate frontiers of general Dedekind, Hecke and Artin GRH and zero simplicity.
+The equivalence follows by monotone convergence of the two nonnegative energies. A carrier cutoff's remainder has Gamma energy at most its weighted tail sum plus $\varepsilon_{\pm}$ times its squared norm, both tending to zero. Thus finite carrier combinations form a core for this restricted form; convergence in $L^2$ alone has not been used to extend an unbounded energy.
 
+Low carriers retain $\tau_0(T)>2933/100$; high carriers use the growth bound just proved. Subtracting the complete Gamma and arithmetic crossing budgets gives, for every nonzero $h\in\mathcal S_{\pm}\cap\operatorname{Dom}\mathfrak g$,
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\min\left\{\frac{2933}{200}-\frac{257}{20},
+              \frac{4593}{200}-\frac{1269}{50}\right\}
+  -\frac1{64}-\frac15
+ =-\frac{4209}{1600}>-\frac{53}{20}>-\frac{121}{40}.
+$$
+
+Restricting to positive carriers halves the Schur row budget, restoring the complete Gamma error $64/(\Delta T)+12/(\Delta T^2)<1/64$. The same form-domain argument therefore retains the stronger positive-carrier bound
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >-\frac{8393}{3200}>-\frac{21}{8}
+ \qquad(0\ne h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g),
+$$
+
+where $\mathcal S_+$ is the closed span using only $p>0$.
+
+**Infinitely many carriers still leave continuous tail directions.** Put $\delta=10/m$. Then
+
+$$
+f(x)=\frac{\bigl(\mathbf1_{(0,\delta)}(x)
+             -\mathbf1_{(\delta,2\delta)}(x)\bigr)e^{iTx}}
+            {\sqrt{2\delta}}
+$$
+
+is a unit vector in $Q_m\mathcal H_{10}\cap\operatorname{Dom}\mathfrak g$. Every fine-cell mean vanishes because $T\delta=2\pi$. Its pairing with each carrier $p\ne1$ vanishes separately on each fine cell; for $p=1$ the two cell contributions cancel. Hence $f\perp\mathcal S_{\pm}$. Taking every signed carrier therefore still leaves actual directions and their coupling. The mixed floor on the entire continuous tail, complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
 
 ### A Suitable Target for Support Exhaustion
 
