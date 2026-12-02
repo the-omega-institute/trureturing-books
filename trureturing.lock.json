@@ -15526,6 +15526,19 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Conditioning/TwoSignGateImage.coefficient_body": {
+      "module": "D5/S3/Observer/Conditioning/TwoSignGateImage",
+      "name": "D5.S3.Observer.Conditioning.TwoSignGateImage.coefficient_body",
+      "kind": "theorem",
+      "statement_id": "sha256:59f2aa50f07dd68c3cc2bf59f7aaaba0f72701b51df48df82e647e6077232d75",
+      "line": 82,
+      "signature": "theorem coefficient_body (m a b c : ℝ) : ((∃ z, admissible z a b c) ↔ body a b c) ∧ (admissible m a b c ↔ m ∈ Set.Icc (floorOffset a b c) (ceilingOffset a b c)) ∧ (deterministic m a b c ↔ binaryParameters m a b c)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection": {
       "module": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection",
       "name": "D5.S3.Observer.Conditioning.UnreadStateOrthogonalProjection.unread_state_orthogonal_projection",
