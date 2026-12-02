@@ -62,7 +62,7 @@
   - [C.7 Poisson Preparations and Clock Readouts](ch03-s04-poisson-preparations-and-clock-readouts.md)
     - [Optical returns of the Hopf fiber](ch03-s04-optical-hopf-fiber-return.md)
     - [Recovering a stationary clock rate from radar and travel times](ch03-s04-radar-clock-inversion.md)
-    - [Finite resolution of a local clock from six reunion readings](ch03-s04-mirror-clock-resolution.md)
+    - [Reunion readings of a local clock field](ch03-s04-mirror-clock-resolution.md)
     - [Finite Signed Hopf Transport from Two Comparisons](ch03-s04-s01-finite-signed-hopf-grid.md)
     - [C.7.2 Orthogonal Gate Paths and Endpoint Readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
     - [C.7.3 Three Exposures, Finite Spectral Windows and Clock Sharing](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
