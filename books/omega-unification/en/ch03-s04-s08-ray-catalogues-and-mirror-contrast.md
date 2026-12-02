@@ -610,6 +610,18 @@ Thus the two unpaired second moments give the population mean of the sum of the 
 
 `CERT` Take $\nu=1/2,1/3$ with equal weights, giving ceilings $Q=3/5,4/5$. If the two equally weighted readings are $B=1/2,17/20$, the mean test passes with $\mathbb EB=27/40<7/10=\mathbb EQ$. So does the second-moment test, since $\mathbb EB^2=389/800<1/2=\mathbb EQ^2$. Yet the threshold $x=4/5$ gives $p_*=1/2$, so at least half the records violate the three-event geometry. Changing $17/20$ to $3/4$ gives $p_*=0$ and a mean combined dispersion of exactly $1/2-13/32=3/32$.
 
+<a id="mirror-s-arc-sharp-velocity-dispersion"></a>
+
+**How much velocity variation does a paired clock record require?** `MODEL / ARGUED` In the [three-event variance identity](#mirror-s-arc-unmatched-clock-laws), fix the relative midpoint displacement $r$ and the measured proper-time ratio $B$, with $r^2+B^2\le1$. Write $V=\langle|w-\mu|^2\rangle_t$ for the dispersion of the velocity vector about its mean on each half. For $B>0$ put $k=\min\{1,(1-r)/B\}$ and $g(y)=2y/(1+y^2)$. With piecewise light rays and ideal turns allowed, the exact range is
+$$
+1-r^2-Bg(k)\le V\le1-r^2-B^2.
+$$
+When $B=0$ the only value is $V=1-r^2$. For the lower bound reweight laboratory time by $f/B$, where $f=\sqrt{1-|w|^2}$. Set $y=f/(1+|w|)\in[0,1]$, so $g(y)=f$ and $fy=1-|w|$. The reweighted mean of $y$ is $(1-\langle|w|\rangle_t)/B\le k$, since the mean velocity on each half has magnitude $r$. The function $g$ is increasing and concave on $[0,1]$, hence $\langle f^2\rangle_t/B\le g(k)$. Substituting in $V=1-r^2-\langle f^2\rangle_t$ gives the lower bound. The upper bound follows from $\langle f^2\rangle_t\ge B^2$.
+
+Constant speed magnitude with timed reversals realizes the upper endpoint. For the lower endpoint when $k<1$, spend a fraction $B/g(k)$ of each half moving at relative speed $(1-k^2)/(1+k^2)$ and the rest following a light ray in the same direction. Reverse the direction for the return half. The condition $B^2\le1-r^2$ gives $B/g(k)\le1$. When $k=1$, spend fraction $B$ at rest and fractions $(1-B+r)/2,(1-B-r)/2$ on forward and backward rays relative to each half's displacement. Both fractions are nonnegative. Each construction gives the prescribed half-displacements and total proper time. Rescale and concatenate the two endpoint schedules in each half in any fixed proportion to reach every intermediate value. Light rays contribute zero proper time. A material clock with a speed cap below $c$ still satisfies the lower bound, with attainability depending on the cap.
+
+`CERT` The rational parameter $\nu=1/3$ gives $r=3/5$. If the clock reads $B=2/3$, then $k=3/5$, $g(k)=15/17$ and $22/425\le V\le44/225$. The lower-endpoint route spends $34/45$ of each half moving at $8c/17$ and the remaining $11/45$ on a forward light ray. The two routes share all three events and the proper time between adjacent events, although their velocity dispersions differ.
+
 <a id="mirror-s-arc-observer-window-lune"></a>
 
 **Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?** `MODEL` At $\nu=1/2$ the [rational budget](#mirror-s-arc-rational-equatorial-budget) gives the unit vector $u=(3/5,4/5)$. Use the line spanned by a unit vector $m$ as a Euclidean memory window and record the squared projection $|\langle u,m\rangle|^2$ and the squared orthogonal remainder. The window $m=(1,0)$ gives $(9/25,16/25)$, while $m=(4/5,3/5)$ gives $(576/625,49/625)$. Both pairs sum to one. Rotating this readout leaves the proper time of the same worldline unchanged. A clock interpretation of the projection calls for a physical calibration such as the preceding protocol.
