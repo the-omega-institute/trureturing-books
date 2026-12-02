@@ -898,6 +898,16 @@ $$
 
 `ARGUED` 若每项所测概率的加性误差绝对值至多为 $\varepsilon$，此反演的最大误差为 $C_N\varepsilon$，其中 $C_1=2$、$C_2=17/2$，$N\ge3$ 时 $C_N=2N^2+1$。这些常数是所测概率系数的绝对值之和，零次调用的读数精确已知。若一个仿射恒等式要求对全泊松零点律的所有延迟都成立，则再添加有限多个同延迟阶数也不能降低系数绝对值之和。事实上，$1,M(s),\ldots,M(Ks)$ 作为正延迟的函数线性无关。最高的非常数谐波是唯一在 $(\log2)/K$ 处发生斜率跳变的一项。由高阶向低阶递推，任何恒为零的组合中各项系数都须为零。因此由三角形公式，反演中各阶系数均唯一，常数项由 $P_0$ 固定。[全谱斜率跳变](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
+<a id="mirror-singlet-positive-law-minimax"></a>
+
+**相位概率律的正性或非线性处理，能否改善同一延迟的最坏误差？** `ARGUED` 固定非零延迟，允许共用相位服从圆上任意偶概率律。各阶单态回返均可测量，每项回返概率分别允许至多 $\varepsilon$ 的绝对误差。当 $N\ge3$、$0<\varepsilon\le1/[4(3N^2+2)]$ 时，估计第 $N$ 个余弦矩的最小最坏误差恰为 $(2N^2+1)\varepsilon$，允许非线性估计也一样。上界由[三个相邻阶数](#mirror-singlet-fejer-harmonic-difference)给出。
+
+从圆周均匀相位律出发，其第 $j$ 阶回返为 $1/(j+1)$。令 $d_N=d_{N-2}=\varepsilon$、$d_{N-1}=-\varepsilon$，其余 $d_j=0$。写 $D_j=(j+1)^2d_j$，对 $k\ge1$ 令 $b_k=(D_k-2D_{k-1}+D_{k-2})/2$，负下标的 $D_j$ 延拓为零。只有 $k\le N+2$ 各项可能非零。两个偶密度
+$$
+ \frac{1\pm2\sum_{k=1}^{N+2}b_k\cos(k\theta)}{2\pi}
+$$
+均已归一化，且由 $2\sum_k|b_k|\le4\varepsilon(3N^2+2)\le1$ 知它们处处非负。由余弦正交性，二者的余弦矩分别为 $\pm b_k$。用三角形权重对二阶差分求和即恢复 $D_j$，故两种相位律在所有阶数的回返概率与均匀律之差恰为 $\pm d_j$。均匀律的整组读数与两者同时相容，而二者的第 $N$ 个余弦矩分别为 $\pm(2N^2+1)\varepsilon$。该下界针对允许任意偶相位律的未知制备。零点目录确定时，其余弦矩也可直接按目录权重计算。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
