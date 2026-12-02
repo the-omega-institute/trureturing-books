@@ -243,6 +243,16 @@ For rational references of slope $p/q$ with $0\le p\le q\le H$, choose $q=H$ and
 
 For $H=1$ the available slopes are $0,1$. Take $[L,U]=[7/4,4]$ and $\delta=7/85$. The larger gap between slopes $2$ and $4$ is $14/85$, attained by slope $1$. Hence $h_\Theta=2$ and the exact error is $1$.
 
+### When do two available references improve on every single reference? {#ou-projective-spread-two-reference-threshold}
+
+`ARGUED`. Let $u\in[1,3]$ and allow only the two reference slopes $0$ and $1$, with spread functions $S_0,S_1$. Given $0<\delta\le29/2740$, let $0<h\le1/4$ solve $S_1(3)-S_1(3-h)=2\delta$. Two fixed readings attain the smallest worst-case error $h/2$. Either single reference has strictly greater worst-case error.
+
+The derivatives are $S_0'(u)=2u/(1+u^2)^2$ and $S_1'(u)=(u^2-1)/(1+u^2)^2$. Since $S_1'>S_0'$ on $[11/4,3]$, the slopes $3-h$ and $3$ can give identical midpoint readings under either reference. This gives the lower bound even for adaptive reference selection.
+
+For a gap $h$ beginning at $x\le2$, the reading difference under reference $0$ is at least $hS_0'(9/4)=1152h/9409$. This exceeds $hS_1'(11/4)=1680h/18769$, an upper bound on the gap for reference $1$ at the top. For a gap beginning at $x\ge2$, concavity of $S_1$ puts its smallest reading difference at the top. Thus every pair separated by $h$ has at least one reading difference of $2\delta$ or greater. Every wider pair has a strictly larger difference for one reference. Taking the midpoint of the interval compatible with both readings gives error at most $h/2$.
+
+With only reference $0$, the upper pair at gap $h$ has a reading difference strictly below $2\delta$, so a slightly wider pair is still indistinguishable. With only reference $1$, the lower pair $1,1+h$ has a gap at most $h^2/4\le h/16$, strictly below $2h/25\le S_1(3)-S_1(3-h)$. Again a wider pair is indistinguishable. At $\delta=29/2740$, the top gaps for the two references are $23/1370$ and $29/1370$, and the lower gap for reference $1$ is $1/82$. The exact two-reading error is $1/8$.
+
 ## 6.4 Rational Spherical Excess, Vertex Spreads, and Worked Triads
 
 Whenever $\mathbf{a}, \mathbf{b}, \mathbf{c}$ are not collinear on any great circle (linearly independent), $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ is a strictly positive rational number measuring the squared curvature volume spanned by the triad. Even better, this single closure determinant unifies the rational spherical sine, cosine, and Pythagorean laws.
