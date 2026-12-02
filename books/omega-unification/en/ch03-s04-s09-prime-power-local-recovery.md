@@ -79,7 +79,7 @@ The same proof works for the full spectrum $J_\infty$. Since $P_p-B=-J_\infty+O(
 $$
 aL(\log L)^2\le x\le A H^2/L=A T^2/L^3 .
 $$
-Under the critical-line hypothesis used above, the same bound holds for $J_U(c)$ over the actual zeros. The absolute spectral tail estimate is independent of $c$. In the explicit formula, $B\asymp\sqrt{x}/H$ and the contribution from trivial zeros is $O(x^{-5/2}/H)$. It remains to bound the prime-power atoms.
+By [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) used above, the same bound holds for $J_U(c)$ over the actual zeros. The absolute spectral tail estimate is independent of $c$. In the explicit formula, $B\asymp\sqrt{x}/H$ and the contribution from trivial zeros is $O(x^{-5/2}/H)$. It remains to bound the prime-power atoms.
 
 On the integer axis the window has length $2x\sinh b\asymp x/H$. For $x\le H^{3/2}$, counting integers gives $P_\Lambda\ll(\log x)/\sqrt{x}+\sqrt{x}\log x/H$. The first term is $O_a(L^{-1/2})$ above the stated lower endpoint, and the second is $O(H^{-1/4}\log H)$. For $x\ge H^{3/2}$ the logarithm of the window length is comparable to $\log x$. The Brun–Titchmarsh inequality bounds the number of primes in the window by $O(x/(H\log x))$, giving $P_p\ll\sqrt{x}/H$. For $k\ge2$ at most $O(1+bx^{1/k}/k)$ integer bases have their $k$th powers in the window. Multiplying by $O(\log x/(k\sqrt{x}))$ per base and summing gives $P_\Lambda-P_p\ll(\log x)\log\log x/\sqrt{x}+(\log x)/H$. These bounds hold up to the stated upper endpoint. [Short-interval sieve bound](https://doi.org/10.1112/S0025579300004708)
 

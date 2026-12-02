@@ -170,7 +170,7 @@ $$
 \frac{(1+c_p)(1+c_q)}{s_ps_q}\,\delta .
 $$
 
-The bound is attained by aligning the signs of the errors with the four coefficients. Drop the contributions of calibrated adjacent overlaps and empty intervals. Two legs give the factor $1/(s_ps_q)$, three give $(1+c_p+c_q)/(s_ps_q)$, and four or more give the displayed factor. When classical RH is the input for actual zeros and height $\gamma_i>0$ supplies the Cayley leg angle $\alpha_i=2\arctan(1/(2\gamma_i))$, the three factors are asymptotic to $1$, $3$, and $4$ times $\gamma_p\gamma_q$, respectively, as both endpoint heights grow. If the perturbed overlaps must themselves come from a second route, its Gram matrix imposes further constraints on the feasible errors.
+The bound is attained by aligning the signs of the errors with the four coefficients. Drop the contributions of calibrated adjacent overlaps and empty intervals. Two legs give the factor $1/(s_ps_q)$, three give $(1+c_p+c_q)/(s_ps_q)$, and four or more give the displayed factor. For actual zeros on the line given by [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), if height $\gamma_i>0$ supplies the Cayley leg angle $\alpha_i=2\arctan(1/(2\gamma_i))$, the three factors are asymptotic to $1$, $3$, and $4$ times $\gamma_p\gamma_q$, respectively, as both endpoint heights grow. If the perturbed overlaps must themselves come from a second route, its Gram matrix imposes further constraints on the feasible errors.
 
 ## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
 

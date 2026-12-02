@@ -394,7 +394,7 @@ $$U=\tfrac14K^2\max\{K^2-4,(K-1-D)_+^2\},\qquad L=\frac{P^2(K-D)_+^2}{16(P^2-1)}
 
 固定正则腰部起点，取经向物理坐标 $h\lambda$ 与角向坐标 $R\exp_{\omega_0}^{-1}\omega$，其中 $h=1/\sqrt2$、$R=h-1/2$。诱导度量为 $h^2\,d\lambda^2+(h\cos\lambda-1/2)^2\,d\omega^2$。定向正交基记为 $e_m,e_a,e_z$。置 $\sigma=(1+x^2)^{-1/2}$、$\kappa=-x\sigma$、$m=\kappa e_m+\sigma e_a$、$p=\sigma e_m-\kappa e_a$。三腿路线要求两个实际直角，以及三段连续法向重叠的乘积等于端点法向重叠。一次接合先走腰部再走经线，其实际与法向接合都严格正交。所有弧取在测地凸的腰部邻域。各路沿同一直接测地线返回起点。设 $D$ 为规一端点，$\mathcal L$ 为腰部作用于定向面积的曲率算子，分析轴沿 $\mathcal L^{-1}D$。$\mathcal L$ 在经向轴与角向轴的特征值分别为 $1/R^2$、$1/(hR)$。
 
-每个条件黎曼正纵坐标的端点法向重叠取 $w_\gamma=2\gamma/\sqrt{1+4\gamma^2}$，记 $g=\gamma^{-2}$。若 $Q=D_m^2/h^2+|D_{\rm ang}|^2/R^2$，几何尺度 $\varepsilon$ 的二阶亏损为 $\varepsilon^2Q/2$，所以 Cayley 标度满足 $\varepsilon^2=g/(4Q)+O(g^2)$。外腿和为 $p$、差为 $d_\perp$ 时，三腿闭路首面积是 $d_\perp\times(zm+p/2)/2$。面积与 $D=p+zm$ 的点积为 $-x\beta z/4$，曲率标定缩并的分母为 $\|\mathcal L^{-1}D\|=hR^2\sqrt Q$。因此在 $d_\perp=\xi p+x\beta e_z$ 下，端点轴带符号系数为 $-x\beta z/(16hR^2Q^{3/2})$。该式也给下文塌缩路形的规一导数。正标量四元数 lift $(w_i,v_i)$ 的 $SO(3)$ 反对称向量为 $2w_i v_i$，其首项是四元数虚部首项的两倍。
+对[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)所定位的每个正纵标零点，端点法向重叠取 $w_\gamma=2\gamma/\sqrt{1+4\gamma^2}$，记 $g=\gamma^{-2}$。若 $Q=D_m^2/h^2+|D_{\rm ang}|^2/R^2$，几何尺度 $\varepsilon$ 的二阶亏损为 $\varepsilon^2Q/2$，所以 Cayley 标度满足 $\varepsilon^2=g/(4Q)+O(g^2)$。外腿和为 $p$、差为 $d_\perp$ 时，三腿闭路首面积是 $d_\perp\times(zm+p/2)/2$。面积与 $D=p+zm$ 的点积为 $-x\beta z/4$，曲率标定缩并的分母为 $\|\mathcal L^{-1}D\|=hR^2\sqrt Q$。因此在 $d_\perp=\xi p+x\beta e_z$ 下，端点轴带符号系数为 $-x\beta z/(16hR^2Q^{3/2})$。该式也给下文塌缩路形的规一导数。正标量四元数 lift $(w_i,v_i)$ 的 $SO(3)$ 反对称向量为 $2w_i v_i$，其首项是四元数虚部首项的两倍。
 
 ### 短外腿先走时的共轭类同报 {#ou-body-waist-endpoint-and-radius-null}
 
@@ -431,7 +431,7 @@ x(g)=\frac{C_*q}{1-q}g+O(g^2),\qquad
 z(g)=\frac{C_*^2q}{1-q}g^2+O(g^3).
 $$
 
-高条件纵坐标下，两条短腿均为正长，分别是 $\gamma^{-3}$ 和 $\gamma^{-5}$ 阶，长腿是 $\gamma^{-1}$ 阶。两路线共享端点、实际弧长、恒速时长、端点法向乘积、带符号轴量与闭环共轭类。角先闭环位于经线与端点角方向所张的反射固定面，该面全测地且包含 $u$。闭环旋转轴垂直于此面，所以端点轴虚分量恒零。正标量 lift 的精确反对称向量同报又使另一闭环的轴虚分量为零。因此两条闭环对任意 $s_\theta=(\cos\theta,\sin\theta u)$ 的概率严格相同。在同一物理标架内，两虚向量除以 $xg$ 后趋于正交轴，因此完整输运差仍为 $g^2=\gamma^{-4}$ 阶。
+当正零点纵坐标充分大时，两条短腿均为正长，分别是 $\gamma^{-3}$ 和 $\gamma^{-5}$ 阶，长腿是 $\gamma^{-1}$ 阶。两路线共享端点、实际弧长、恒速时长、端点法向乘积、带符号轴量与闭环共轭类。角先闭环位于经线与端点角方向所张的反射固定面，该面全测地且包含 $u$。闭环旋转轴垂直于此面，所以端点轴虚分量恒零。正标量 lift 的精确反对称向量同报又使另一闭环的轴虚分量为零。因此两条闭环对任意 $s_\theta=(\cos\theta,\sin\theta u)$ 的概率严格相同。在同一物理标架内，两虚向量除以 $xg$ 后趋于正交轴，因此完整输运差仍为 $g^2=\gamma^{-4}$ 阶。
 
 ### 共同物理标架中的相对输运 {#ou-body-waist-double-null-relative}
 
