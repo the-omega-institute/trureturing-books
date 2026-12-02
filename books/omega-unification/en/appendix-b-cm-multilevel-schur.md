@@ -414,23 +414,23 @@ $$
 
 The first line can be checked by rounding each summand down to a multiple of $10^{-12}$ before summing. The complete Gamma tail is retained. The relative comparison $E_{2048}\succeq(5/8)A_{2048}$ would imply $E_{2048}\succeq(335/32)I$, allowing residual coefficient $c=32/335$. However, a finer signed probe excludes this gap and hence the relative comparison at this level. The fixed trial's matrix margin below cannot supply continuous positivity through this bound.
 
-**An exact $8192$-cell gap obstruction.** This is a written derivation with a rational certificate (`ARGUED`), not Lean verification. The [complete integer vector, kernel sources and exact acceptance](https://github.com/the-omega-institute/trureturing-books/issues/5883) supply $8192$ integers $Y_j$. In the orthonormal cell basis $e_j^{(8192)}$, put
+**Exact signed-cell witnesses exclude the gap $10$.** This is a written derivation with rational certificates (`ARGUED`), not Lean verification. Take $n\in\{8192,16384\}$ and put $r=n/2048$. Each source in the table supplies $n$ integers $Y_j$. In the orthonormal cell basis $e_j^{(n)}$, put
 
 $$
 \begin{aligned}
-y&=\sum_{j=0}^{8191}Y_je_j^{(8192)},&
+y&=\sum_{j=0}^{n-1}Y_je_j^{(n)},&
 v&=T_{2048}y,& a&=J_{2048}^*y,\\
-\sum_{j=32k}^{32k+31}Y_j&=0\quad(0\le k<256),&
-s_k&=\sum_{j=4k}^{4k+3}Y_j\quad(0\le k<2048).
+\sum_{j=8rk}^{8r(k+1)-1}Y_j&=0\quad(0\le k<256),&
+s_k&=\sum_{j=rk}^{r(k+1)-1}Y_j\quad(0\le k<2048).
 \end{aligned}
 $$
 
-The coarse constraints hold exactly, so $y\in(P_{8192}-P_{256})\mathcal H_{10}$. Integer arithmetic gives the high component's norm:
+The coarse constraints hold exactly, so $y\in(P_n-P_{256})\mathcal H_{10}$. The high component has norm $\|v\|^2=\sum_jY_j^2-r^{-1}\sum_ks_k^2$. Integer arithmetic and complete energy enclosures give:
 
-$$
-\|v\|^2=\sum_jY_j^2-\frac14\sum_ks_k^2
-        =\frac{562949943358645}{2}>0.
-$$
+| Cells $n$ and complete certificate | $\|v\|^2$ | Strict enclosure of $\mathfrak w(y)/\|v\|^2$ |
+| --- | --- | --- |
+| [$8192$](https://github.com/the-omega-institute/trureturing-books/issues/5883) | $562949943358645/2$ | $(10084/1000,10085/1000)$ |
+| [$16384$](https://github.com/the-omega-institute/trureturing-books/issues/5901) | $1125899894983301/4$ | $(9424/1000,9425/1000)$ |
 
 Complete the square using the established $H_{2048}\succ0$, retaining the entire finite-rank correction:
 
@@ -441,27 +441,23 @@ $$
    +\bigl\|H_{2048}^{1/2}
        (a+H_{2048}^{-1}F_{2048}^*v)\bigr\|^2,\\
 \frac{\langle v,E_{2048}v\rangle}{\|v\|^2}
- &\le\frac{\mathfrak w(y)}{\|v\|^2}
- <\frac{101}{10}<\frac{335}{32}.
+ &\le\frac{\mathfrak w(y)}{\|v\|^2}.
 \end{aligned}
 $$
 
-Acceptance of the second line requires no numerical inverse or eigenvalue. Let $b_d$ be the dyadic coefficient candidates of the existing complete $65536$-cell Toeplitz kernel, whose operator error is below $10^{-13}$. Combining groups of eight cells gives the exact compressed coefficients $\widehat t_d=\tfrac18\sum_{r,s=0}^7b_{|8d+r-s|}$. Orthogonal compression does not increase the error. Use the integer correlations $C_d=\sum_{j=0}^{8191-d}Y_jY_{j+d}$ to compute
+Acceptance of the table's enclosures requires no numerical inverse or eigenvalue. Let $b_d$ be the dyadic coefficient candidates of the existing complete $65536$-cell Toeplitz kernel, whose operator error is below $10^{-13}$. Put $q=65536/n$; combining groups of $q$ cells gives the exact compressed coefficients $\widehat t_d=q^{-1}\sum_{i,j=0}^{q-1}b_{|qd+i-j|}$. Orthogonal compression does not increase the error. Use the integer correlations $C_d=\sum_{j=0}^{n-1-d}Y_jY_{j+d}$ to compute
 
 $$
 \begin{aligned}
 \widehat W&=\widehat t_0C_0+
-                   2\sum_{d=1}^{8191}\widehat t_dC_d,\\
-|\mathfrak w(y)-\widehat W|&\le10^{-13}C_0,\\
-\frac{10084}{1000}
- &<\frac{\widehat W-10^{-13}C_0}{\|v\|^2}
- \le\frac{\mathfrak w(y)}{\|v\|^2}
- \le\frac{\widehat W+10^{-13}C_0}{\|v\|^2}
- <\frac{10085}{1000}.
+                   2\sum_{d=1}^{n-1}\widehat t_dC_d,\\
+|\mathfrak w(y)-\widehat W|&\le10^{-13}C_0.
 \end{aligned}
 $$
 
-Every acceptance comparison uses exact rational arithmetic; the kernel retains the complete Gamma tail, all $322$ signed arithmetic terms and the three primitive corrections. This positive-energy witness excludes $E_{2048}\succeq(335/32)I$ and therefore also $E_{2048}\succeq(5/8)A_{2048}$; it supplies no negative direction for the complete Weil form. The general residual identity remains valid, but its continuous lower bound needs a separate proof. A smaller lower bound and larger $c$ also require checking the fixed trial's matrix margin again.
+Divide $\widehat W\pm10^{-13}C_0$ by the exact norm in the table and compare with its rational endpoints to obtain each strict enclosure. The $16384$-cell acceptance also checks every correlation independently by polynomial multiplication with arbitrary-precision integers. The kernel retains the complete Gamma tail, all $322$ signed arithmetic terms and the three primitive corrections.
+
+The $8192$-cell witness excludes $E_{2048}\succeq(335/32)I$ and hence $E_{2048}\succeq(5/8)A_{2048}$. The $16384$-cell witness gives $\mathfrak w(y)/\|v\|^2<19/2<10$, so lowering the proposed gap to $10$ still fails. Any positive scalar lower bound $E_{2048}\succeq\gamma I$ used in the residual certificate must satisfy $\gamma<19/2$, forcing $c=\gamma^{-1}>2/19>1/10$; the matrix margin must also be checked with a valid coefficient. Both witnesses have positive Weil energy. They supply no negative direction for the complete form and do not invalidate the general residual identity. Continuous positivity still needs an independent proof.
 
 Finite-precision acceptance follows the preceding Gamma trial-solve argument. Suppose
 
@@ -590,5 +586,5 @@ S_{2048}-\mathsf J_Z-\frac{32}{335}\widehat\Gamma
  \succeq\frac1{2000000}I.
 $$
 
-This residual acceptance and its continuous error proof remain manual derivations (`ARGUED`), not Lean verification. They supply the fixed trial's complete Gram upper bound and finite-solve error control, but do not complete the continuous lift: the $8192$-cell witness excludes the accompanying gap $E_{2048}\succeq(335/32)I$ and the stronger continuous $5/8$ comparison. The general residual method needs a viable continuous lower bound and a matrix margin checked with the corresponding coefficient. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
+This residual acceptance and its continuous error proof remain manual derivations (`ARGUED`), not Lean verification. They supply the fixed trial's complete Gram upper bound and finite-solve error control, but do not complete the continuous lift: the $8192$- and $16384$-cell witnesses exclude the accompanying gap $E_{2048}\succeq(335/32)I$ and the weaker replacement $E_{2048}\succeq10I$, respectively; the stronger continuous $5/8$ comparison is also excluded. The general residual method needs a viable continuous lower bound and a matrix margin checked with the corresponding coefficient. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
 

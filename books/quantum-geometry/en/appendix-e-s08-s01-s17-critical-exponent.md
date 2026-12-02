@@ -339,6 +339,8 @@ For fixed sufficiently small $\epsilon>0$, the Lipschitz cost $O(\epsilon v^2)$ 
 
 The exact eight-page exponent remains open in $[3,4]$. The nine-page construction below attains quartic order, so the minimum page count for that order is eight or nine.
 
+When exactly four pages have slack order at least the gap exponent $p$, each semialgebraic arc satisfies $p<7/2$. Distinct limiting lines for the two interval pairs give $p\le13/4$. Both fitting branches have positive quadratic gain near either normal of a critical terminal page. This excludes the allocation with seven critical limiting pages in which the second pair shares its line with two critical terminals. The two- and three-terminal allocations remain open. [The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
+
 ## Nine pages with a quartic deficit
 
 The innermost displacement need only be controlled in one axial coordinate. Two opposite shifted pages control that coordinate, and two unshifted pages on the same axes control its small values, including the equator. This gives a physical nine-page book of exact defect $e$ and free radius $R_9(e)$ with

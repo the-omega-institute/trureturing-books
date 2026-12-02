@@ -353,6 +353,78 @@ $$
 `OPEN` 能否沿用这套居中高斯抽样和带标签的平方读头，用有限原生门字使两种制备的对应臂仍有相同边缘，各自的平方差均值都落在上述误差预算内，且每次试验都具有经认证的同一总钟时？这需要门址抽样、端姿、定向标架和从弧长到读钟的标定。[双轴与同边缘时钟问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
 :::
 
+::: {.example #ex-ou-three-axis-gaussian-counts title="高斯零点窗中的三轴计数"}
+`MODEL` 保持上例的高斯权，改用三只带符号的坐标轴探针。按解析重数 $n_\gamma$ 给每个正纵坐标 $\gamma$ 权重 $n_\gamma e^{-\gamma^2/128}$，归一化后抽取。取 $a=(\log 2)/2$、$b=(\log 3)/2$，在固定右手标架中先主动绕 $x$ 轴转 $a\gamma$，再绕 $y$ 轴转 $b\gamma$。每组分别沿 $e_x,e_y,e_z$ 制备三个探针，各用原入射方向分析。对单位纯虚四元数方向 $n,u$，规定通过概率为 $\kappa(n,u)=(1+n\cdot u)/2$。这组实角读数采用有向的实四元数比较核。经典 RH 提供临界线上的零点位置。[@thm-ou-ch03-imported-rh] · [实四元数比较核](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L72)
+
+在共用制备 $P$ 中，三只探针共用一个纵坐标。在重抽制备 $Q$ 中，每只探针独立从同一纵坐标律抽取一次，并用自己的纵坐标驱动两段旋转。给定所有抽到的高度后，三次点击独立。每组提交三位的通过数 $K$、全通过指示量，或奇数指示量。同一种制备贯穿所有独立组，先验各半。
+
+`CERT` 使最优平均误判率不超过 $5\%$ 的最少组数如下。Haar 栏在每次抽取时以一对独立均匀的圆周相位替代一个纵坐标所给的两角，组内仍按上述规则复用或重抽整对相位。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+
+| 每组保留的报告 | 高斯零点窗 | 双角乘积 Haar |
+| --- | ---: | ---: |
+| 完整计数 $K$ | 17,578 | 169 |
+| 全通过指示量 | 37,562 | 1,336 |
+| 奇偶 | 79,561 | 169 |
+
+高斯窗里，$K=0$ 较支持共用制备，$K=2$ 较支持重抽制备。两格同为偶数，合并它们已经改变单组的最优判定。Haar 栏中，见到奇数或偶数就已确定该格的似然比。
+
+`ARGUED` 写 $x=\cos(a\gamma)$、$y=\cos(b\gamma)$。矩阵 $R_y(b\gamma)R_x(a\gamma)$ 的对角元是 $(y,x,xy)$。第一只探针在第一段保持原轴，第二段留一个余弦因子。第二只探针在第一段留一个余弦因子，第二段保留它在 $e_y$ 上的投影。第三只探针在两段中各留一个余弦因子。故有向点击 $S_i=2B_i-1$ 的条件均值依次为 $y,x,xy$，其中 $B_i$ 为通过位。交换两次旋转保留这三个对角元，角次序和路径须用别的探针读取。在半转例中，端点 $+k,-k$ 在 `RayEquiv` 下合并，以 $e_z$ 分析时的有向比较概率分别为 $1,0$。[半转例的四种端姿](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+
+令 $\phi(t)=\mathbb E\cos(t\gamma)$，$A=\phi(a)$、$B=\phi(b)$、$C=[\phi(a+b)+\phi(a-b)]/2$。两律的有向点击均值之和都是 $s=A+B+C$。设 $u=\sum_{i<j}\mathbb E(S_iS_j)$，$d=\mathbb E(S_1S_2S_3)$。共用时，$u$ 来自 $xy+xy^2+x^2y$，$d$ 来自 $x^2y^2$。积化和差给出
+
+$$
+\begin{aligned}
+u_P &= C+(A+B)/2+
+ [\phi(2a+b)+\phi(2a-b)+\phi(a+2b)+\phi(a-2b)]/4,\\
+d_P &= [1+\phi(2a)+\phi(2b)+(\phi(2(a+b))+\phi(2(a-b)))/2]/4,\\
+u_Q &= AB+(A+B)C,\qquad d_Q=ABC .
+\end{aligned}
+$$
+
+给定高度后乘开三个 Bernoulli 生成因子，再取平均，得到 $8\mathbb E z^K=(1+z)^3+s(z-1)(1+z)^2+u(z-1)^2(1+z)+d(z-1)^3$。因此 $K=0,1,2,3$ 的概率依次为
+
+$$
+\tfrac18(1-s+u-d,\ 3-s-u+3d,\ 3+s-u-3d,\ 1+s+u+d).
+$$
+
+奇数率为 $(1+d)/2$，只读三阶矩。完整计数还用到 $u$，其中包含四个混合频率 $2a\pm b,a\pm 2b$。若纵坐标律集中在一点，两律对每个有标签位串的概率都相同，任意组数的最优平均误判率都是 $1/2$。
+
+在乘积 Haar 下，两种制备的每个单轴和任意两轴的有向矩皆为零，$d_P=1/4$、$d_Q=0$。四格分别为 $(3,15,9,5)/32$ 和 $(4,12,12,4)/32$，似然比在同一奇偶类内相同。奇数率为 $5/8,1/2$，全通过率为 $5/32,1/8$。由实际零点得到这一 Haar 比照时，按重数等权抽取 $0<\gamma\le T$ 后令 $T\to\infty$。唯一分解保证 $ma+nb\ne0$ 对每个非零整数对 $(m,n)$ 成立，固定频率 Landau 和与 Weyl 判据遂给出双角等分布。固定高斯窗则逐频取实际谱的加权均值。[固定频率 Landau 和](appendix-c.md#尖截断的陆道和)
+
+`CERT` 在这个高斯窗中，共用制备 $P$ 的前两轴有向点击协方差为 $C-AB\approx0.0114640582745633$，独立重抽制备 $Q$ 的该协方差为零。下表每格的误差小于 $2\times10^{-18}$。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+
+| 制备 | $K=0$ | $K=1$ | $K=2$ | $K=3$ |
+| --- | ---: | ---: | ---: | ---: |
+| 共用 $P$ | 0.084772031665472205 | 0.319660123176474596 | 0.408753404702090602 | 0.186814440455962597 |
+| 重抽 $Q$ | 0.081117231094508716 | 0.320399290051266640 | 0.418239472665396980 | 0.180244006188827664 |
+
+`ARGUED` 任取一种报告，记两种制备的格概率为 $p_j,q_j$。在 $m$ 组中，每个格分别出现 $n_j$ 次时，选似然较大的一律。误判率是两种观测质量逐项取小再求和，各乘相同先验，故为
+
+$$
+E_m=\tfrac12\sum_{\sum_j n_j=m}\frac{m!}{\prod_j n_j!}
+    \min\left(\prod_j p_j^{n_j},\prod_j q_j^{n_j}\right).
+$$
+
+可以忽略最后一组，故 $E_m$ 随 $m$ 非增。完整计数先固定 $K=0,3$ 的出现数 $i,j$。在 $P$ 下，余下 $m-i-j$ 组中 $K=1$ 的次数服从参数 $p_1/(p_1+p_2)$ 的二项律，$Q$ 下同理。对数似然比关于该次数是线性的，可对两律分别求判错的一侧二项尾。全通过和奇偶各直接用两格求和。若两种制备的单组报告律在总变差内各偏离至多 $\delta$，则乘积耦合和有界损失给出最优风险的偏差至多 $m\delta$。
+
+`CERT` 表中高斯窗的三个最少组数，在前一组及该组的风险中心依次为 $(0.0500042667934,0.0499994411656)$、$(0.0500009605023,0.0499971745943)$、$(0.0500008415630,0.0499993745542)$，每项半宽可取 $10^{-7}$。完整计数保留 $981\le i\le1935$、$2547\le j\le3905$。每条条件二项尾保留在均值的下取整两侧各 $470$ 步内的整数。边缘与条件二项尾的 Hoeffding 界合计给出不足 $2\times10^{-10}$ 的遗漏风险，区间运算同时核对了全部用到的似然分界取整。Haar 的奇偶与全通过两对相邻风险分别为 $(0.050296794389,0.049982730732)$ 和 $(0.050014714399,0.049900402426)$，各取半宽 $10^{-11}$。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+
+`ARGUED / CERT` 复算时用 D.9 的 $Z_0(t)$ 作 $W(t)$，以 $W(t)/W(0)$ 归一化十二个频率。对偶测试 $h_t(u)=e^{-u^2/128}\cos(tu)$，文献的吉南–韦伊公式给出
+
+$$
+\begin{aligned}
+2W(t)&=2e^{1/512}\cosh(t/2)
+ +\frac1\pi\int_0^\infty h_t(u)[\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du\\
+ &\quad-\sum_{n=p^k\ge2}\frac{\log p}{\sqrt n}
+       [L(t-\log n)+L(t+\log n)],\qquad L(z)=\frac{8e^{-32z^2}}{\sqrt{2\pi}} .
+\end{aligned}
+$$
+
+素数幂保留到 $404$。余项有 $\ell=\log n>6$、$|t|<1.8$，故 $32(\ell-|t|)^2>16\ell+450$。用 $\log n\le\sqrt n$ 放大权重，再用 $\sum_{n>404}n^{-16}\le\int_{404}^{\infty}x^{-16}\,dx$，双侧素数尾小于 $10^{-200}$。在 $[0,96]$ 上用步长 $1/64$ 的梯形和。沿用 D.9 的 digamma 条带界，乘入 $\cos(tu)$ 后两侧边界积分之和仍小于 $10^{10}$，无限网格误差至多 $10^{10}/(e^{32\pi}-1)$。实轴余节点及末节点半权由 $(14+u)e^{-u^2/128}$ 的尾积分与首项界定。每项 $W(t)$ 扩大 $10^{-21}$ 足以覆盖这些误差，$W(0)\approx0.250113858767854421352$。冻结的紧支撑显式公式要求两个收敛输入，积分 Mangoldt 接口要求 $y>0$。此处高斯代入使用文献公式。[D.9 的归一化与条带界](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments) · [Carneiro、Chandee 和 Milinovich（2013），引理 5](https://arxiv.org/abs/1309.1526v1) · [紧支撑接口](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138) · [积分 Mangoldt 接口](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280)
+
+用 Python 和 python-flint 0.9.0 运行 `three-axis-gaussian-count-certificate.py`。程序另从光谱端直接展开八个有标签事件。第 $14,15$ 枚正零点夹住 $T=64$，而 $\gamma^2e^{-\gamma^2/128}$ 在 $\gamma\ge64$ 递减。用 $1/\gamma^2$ 求和上界乘 $T^2e^{-T^2/128}$，未归一化的高斯尾权小于 $4.60\times10^{-13}$。这个独立包围覆盖表中每格，较窄的区间来自素数侧。三次点击的联合律和组间独立都是制备条件。原生门的有向平均值标定只约束一阶读数，实现这里的试验还需标定联合点击和同一钟时。[证书程序](../assets/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent、Platt 和 Trudgian，引理 1 与例 1](https://doi.org/10.1090/mcom/3652) · [原生门的一阶标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+:::
+
 回到上文抹去中心标签的四因子接受律，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
 **有限个余弦读数能把短时方差定到多准？** `MODEL` 沿用右手标架、先绕 $x$ 后绕 $y$ 的顺序和两种同边缘制备。两臂都用转角增益 $t$，以 $e_y$ 入射，沿有向轴 $e_x$ 分析。分析轴换号也会使单次投影换号，因此探针保留轴的方向标记。选中的矩阵元为 $\sin(tG_2)\sin(tG_1)$。于是，共用减独立的平均投影差为 $\operatorname{Var}(\sin(tG))$（`ARGUED`）。若 $\mathbb E G^2<\infty$，除以 $t^2$ 后趋于 $\operatorname{Var}(G)$。若另有 $\mathbb E G^4\le M_4$，这个商与方差相差至多 $2M_4t^2/3$。
@@ -523,6 +595,28 @@ $$
 
 `ARGUED` 换用从 $e_y$ 到 $e_x$ 的投影，两臂取相同时延 $t$。共用高度与独立重抽的均值之差给出单个实读数 $C_{11}(t)=\operatorname{Var}(\sin(tG))$。在全正高度第一 Li 制备下，固定中心 $a>0$，对每个 $0<h<a/2$ 取 $a,a\pm h,a\pm2h$ 五个时延，并在 $u=h,2h$ 处计算中心差 $D(u)=C_{11}(a+u)+C_{11}(a-u)-2C_{11}(a)$。当 $h\downarrow0$ 时，$-D(h)/h$ 的极限给出倍时延 $2a$ 的素数幂权。$D(2h)-2D(h)$ 消去线性项，其 $h^2\log^2h$ 项的系数为 $-4J(a)^2/\pi^2$，其中 $J(a)$ 是时延 $a$ 的非负素数幂权，在其他时延取零。即使平均相量 $m(a)$ 为零，这两个极限仍成立。例如 $a=\log2$ 时，倍时延与原时延的权分别为 $\log 2/(2M)\approx7.50299$ 和 $\log 2/(\sqrt2 M)\approx10.61083$，对应 $4$ 与 $2$。[五时延极限、读数误差与高度截断](appendix-a-window-cutoffs-and-path-memory.md#ou-li-five-delay-prime-weights)
 
+`MODEL` 每次制备中，两臂共用从平滑零点窗抽出的纵坐标 $\gamma$。冻结的经典 RH 使显式公式的取样点 $(\rho-1/2)/i=\gamma$ 为实数，因而可对带符号的纵坐标按重数赋予非负概率权 $W_T(\gamma)/D_T$。取 $H=\sqrt T$、$W_T(t)=w((t-T)/H)+w((t+T)/H)$、$D_T=\sum_\gamma W_T(\gamma)$。窗形 $w$ 是固定的偶对称非负 Schwartz 函数，按 $\widehat w(v)=\int w(t)e^{-ivt}\,dt$ 取 $\widehat w(0)=1$、$\operatorname{supp}\widehat w\subset[-1,1]$。例如取支撑在 $(-1/2,1/2)$ 内的非零实偶光滑函数，将其傅里叶变换取模平方，再把积分归一为一。对两侧窗积分黎曼–冯·曼戈尔特计数的主密度，并对计数余项分部积分，得 $D_T=HL/\pi+O(\log T+H^2/T)$，其中 $L=\log(T/(2\pi))$。[冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/e1c12e772422a580c82f3d526230fcf6e55837b4/D5/S3/Zeros/GRH.lean)
+
+记 $F_T(s)=\mathbb E\cos(s\gamma)$。当 $s>1/H$ 时，正频率显式公式给出
+
+$$
+D_TF_T(s)=\int_0^\infty\varphi_s(v)B(v)\,dv-\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\varphi_s(\log m),\qquad
+\varphi_s(v)=\frac H\pi\widehat w(H(v-s))\cos(T(v-s)),
+$$
+
+其中 $B(v)=2\cosh(v/2)-e^{-v/2}/(1-e^{-2v})$，$\Lambda(p^k)=\log p$，其余权为零。取 $n=\lfloor\log T/(8\log3)\rfloor$，令 $\lambda_i=\log(5\cdot3^i)$、$\mu_j=\log(2/(5\cdot3^j))$，其中 $1\le i,j\le n$。两臂分别读 $U_i=\cos(\lambda_i\gamma)$、$V_j=\cos(\mu_j\gamma)$。由余弦的偶性，边缘频率及和差频率都可取绝对值。对角和频为 $\lambda_i+\mu_i=\log2$，其余这些绝对频率的指数是半整数或至少有两个不同素因子的整数。写成既约分数 $u/v$ 时，$u\le25T^{1/4}$。若整数 $m\ne u/v$ 与它的对数相距不到一，由 $|u-mv|\ge1$ 得对数距离至少为 $1/(eu)$。故在充分大的 $T$ 下，只有对角和频窗含素数幂。所用正频率满足 $\log(3/2)\le s\le\tfrac14\log T+\log25$。令 $x=H(v-s)$ 后分部积分一次，平滑背景积分一致为 $O((H/T)e^{s/2})=O(T^{-3/8})$。[正频率显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` 由余弦积化和差，
+
+$$
+C_{ij}=\operatorname{Cov}(U_i,V_j)=\frac{F_T(\lambda_i+\mu_j)+F_T(\lambda_i-\mu_j)}2-F_T(\lambda_i)F_T(\mu_j),\qquad
+C=-\beta_T I_n+E_T,\qquad \beta_T=\frac{H\log2}{2\pi\sqrt2\,D_T}.
+$$
+
+每项余量为 $O(T^{-3/8}/D_T)$，故算子范数 $\|E_T\|_2=O(T^{-7/8})$。由 $\beta_T\sim\log2/(2\sqrt2 L)$，最小奇异值与 $1/\log T$ 同阶。若另一种制备在所有设置对上共用同一共享状态律，且每臂的条件均值只依赖本臂设置和共享状态 $S$，则 $R$ 个正概率状态对应的左臂中心化条件均值向量按状态概率加权后和为零。条件均值之间的混合协方差因此至多有 $R-1$ 秩。给定 $S$ 后两臂独立时，这就是全部协方差，复现 $C$ 须有 $R\ge n+1$。若允许条件相关且 $R\le n$，沿条件均值协方差的单位右零向量比较，平均条件协方差的算子范数至少为 $\beta_T-\|E_T\|_2$。
+
+用两枚相互独立且独立于 $\gamma$ 的单位哈尔旋子标定时，记各旋子的标量部平方为 $\kappa$。由 $\chi_0=1$、$\chi_1=4\kappa-1$、$\chi_2=16\kappa^2-12\kappa+1$ 的哈尔正交归一性和 $\kappa^2=(\chi_2+3\chi_1+2)/16$，有 $\mathbb E_{\rm Haar}[\chi_2(a+b\kappa+u\kappa^2)]=u/16$。令每臂二次读数的系数 $u$ 等于该臂的余弦读数，再以 $\chi_2$ 加权。给定 $\gamma$ 后的独立性使加权混合协方差恰为 $C/256$。第一问仍须由球壳作用量导出这套共同抽样律、外源耦合及可测的混合响应。选出单枚真空零点还需动力学机制。[Omega Math §11.3 的哈尔特征标正交归一性](https://github.com/the-omega-institute/trureturing-books/blob/39cbe373469ad6f6a11c3ed50e24f19435af0664/books/omega-math/zh/ch11-pi-free-haar-integration.md#L141) · [第一问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q1-action-and-ew)
+
 个别零点相对平滑计数的偏移，在辨认球壳时也能直接看见。取第一章中含正对角点且至少有两站的完整非负整点壳，把点投影到单位球面，并给每个无序不同点对相同权重。对夹角 $\theta$，用载频 $f=\log 2-\theta/(32s)$、$s=19/160$，取十二次窗 $W(t)=[\sin(t/384)/(t/384)]^{12}$。带内唯一可能的素数幂是 $2$。在窗心零处，从极点与无穷位项中减去高度 $56000$ 以内正负零点的窗加权余弦和，再对点对取均值，记所得实数为 $R$。逐枚核验截止内的 $72152$ 枚正零点都在临界线上，并在整个临界带控制截止外的尾项，得到误差小于 $4.8140\times10^{-23}$。因此，$10^{-22}<R<10^{-16}$ 恰好选出原十九点壳及其整体二倍幂伸缩。原壳用实际零点算得 $R\approx3.31\times10^{-22}$，沿用同一壳、窗、非素数项和高度截止，用 光滑计数 $\bar N$ 的上升支上满足 $\bar N(g_n)=n-1/2$ 的 $72151$ 个正中点及其负镜像求和，得到 $R\approx0.53744$，超出了识别区间。 [完整壳定义](ch01-behrend-shell-and-frequencies.md#sec-ou-1-1) · [素数 2 单窗的临界带尾界](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E7%B4%A0%E6%95%B0%E4%BA%8C%E5%8D%95%E7%AA%97%E6%95%B4%E5%A3%B3%E5%88%A4%E5%AE%9A%E5%8F%AA%E9%9C%80%E6%9C%89%E9%99%90%E4%B8%B4%E7%95%8C%E7%BA%BF%E8%AE%A4%E8%AF%81.md) · [同窗的光滑计数对照](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E4%B8%A4%E9%A1%B9%E6%9C%89%E9%99%90%E9%9B%B6%E7%82%B9%E8%AF%BB%E6%95%B0%E8%AF%86%E5%88%AB%E5%AE%8C%E6%95%B4%E5%8D%81%E4%B9%9D%E7%82%B9%E5%A3%B3.md)
 
 在显式公式中代入临界线上的零点，再用平滑窗，就能从零点和的复相位还原壳的两只钟。取傅里叶半带宽 $1/32$，在窗心 $T$ 记两只钟为 $Z_j=e^{i\omega_jT}$，其中 $\omega_1=\theta_{724}-\theta_{244}$、$\omega_2=\theta_{804}-\theta_{244}$。扣除极点与无穷位项后，两轴上只含 $27=3^3$ 的复谐波各除以已知幅度，再相除便得 $U=Z_1^8Z_2^{-7}$。在含 $41,43$ 的频带，把窗心再平移 $\pi/\log(43/41)$，将两次读数的 $41$ 项调到同相后相加，$43$ 项恰好抵消。与另一轴的 $41$ 项同法比较，得到 $V=Z_1^9Z_2^{-8}$。两行指数的行列式为 $-1$，故 $Z_1=U^8V^{-7}$、$Z_2=U^9V^{-8}$，无需拟合源强。在有限零点和中，$8,4,27$ 的强频带用三十二次 sinc 窗，$41$ 带用同带宽的四次 sinc 窗确定平方根的符号。取高度 $22000$ 以下全部 $25074$ 枚正零点及其负镜像，将窗尾误差传入五种超荷的标量弧谱。沿用第四章的实一次质量分裂，在各质量处连续作阶跃匹配，Yukawa 耦合取零。给定重质量单位 $M$ 与匹配能标 $Q$ 的关系 $Q=32M$，再用纯规范两圈流求 $Q$。在一座第 $35$ 枚参考塔和十二座同谱目标塔的模型中，第 $36$ 与第 $8359$ 枚各自的小参数盒都含唯一交点，匹配能标分别约为 $2.733280922\times10^{15}$ 和 $2.413192275\times10^{15}\,\mathrm{GeV}$。保留第 $35$ 枚实际零点作参考，仅将第 $36$ 枚的实际纵坐标换成黎曼–冯·曼戈尔特光滑计数 $\bar N$ 的中点高度 $g_{36}$（$\bar N(g_{36})=35.5$），同一模型的匹配能标就从约 $2.73328\times10^{15}$ 降至 $2.38010\times10^{15}\,\mathrm{GeV}$。算术读数给出模型的几何相位，决定物质作用仍是开放问题。 [双钟反演](https://github.com/the-omega-institute/trureturing-experiments/blob/1e4c0be3c98ed462fd9a8c05d094b83f118baffc/experiments/ch39-omega-research/replay/ch39-rh-prime-two-clock-inversion.py) · [有限零点与两圈根盒](https://github.com/the-omega-institute/trureturing-experiments/blob/1e4c0be3c98ed462fd9a8c05d094b83f118baffc/experiments/ch39-omega-research/replay/ch39-finite-zero-two-loop-roots.py) · [第四章的物质模型](ch04-gauge-crossings-and-monotone-barriers.md#sec-ou-ch04-s03) · [光滑计数中点对照](https://github.com/the-omega-institute/trureturing-experiments/blob/835bb92c147d40babed0f4d4da4a7b91d2f4ec84/experiments/ch39-omega-research/replay/ch39-smooth-count-gauge-control.py)
@@ -676,79 +770,9 @@ $$
 
 `CERT` 取 $\eta=g=K=W=1$，每腿内匀角速，$t=1/32$、$H=1024$。截断内的 $668$ 个正纵坐标在 $p=2$ 时给出 $0.788<I/(b_2m)<0.790$、$0.0791<II/(b_2m)<0.0792$。在 $p=3$ 时，对应区间为 $(0.770,0.772)$ 和 $(0.0786,0.0787)$。这些都是有限谱的数值。复算时，对每个表列纵坐标取 $3\cdot10^{-9}$ 的误差半径，令 $\ell=2\arctan t$、$R_j=4t/(1+t^2)^2$。将大圆插值积分，得 $m=TR_j(1+\sin\ell/\ell)/(4\cos^2(\ell/2))$。计算 $I$ 时在每腿的 $v\in[0,1]$ 上取 $1024$ 个中点小区间。二次型 $R=2w(x-y)$ 的算子范数为 $\sqrt2$，故 $|R'|\le2\sqrt2\,\ell$、$|R''|\le4\sqrt2\,\ell^2$。每个余弦均值的中点积分误差至多为 $\ell^2(8\gamma^2+4\sqrt2\,\gamma)/(24\cdot1024^2)$，随后乘以该纵坐标的谱系数和运动时间占比 $T/W$。[Odlyzko 零点目录及纵坐标精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-<a id="filter-shutter-critical-retention"></a>
-
-**要保留给定比例的信号，需要多高的零点？** `ARGUED` 沿用上文覆盖整段行程的均匀定宽快门。对 $p=2,3$，分别以自己的全谱首项 $b_pm$ 归一化。先测谱时取 $z=4gHt$，在 $z$ 有界的区间内，得到
-$$
- \frac{I}{b_pm}=Q(z)+O_{p,\eta,g}(t\log(2/t)),\qquad
- Q(z)=2\int_0^1 uJ(zu)\,du
-     =J(z)-\frac{2}{\pi z}\left(1-\frac{\sin z}{z}\right),\qquad Q(0)=0 .
-$$
-在行程的两腿上各均匀采时，首项的延迟除以 $4gt$ 分别为 $u=f_0(v)$ 和 $u=1-f_0(v)$。匀角速时两者本来都是均匀分布。对每腿重置的对数钟，$f_0(v)=\sqrt v$，两腿的密度分别为 $2u$ 和 $2(1-u)$，等时混合后又是均匀分布。因此按信号幅度加权后，两种钟律都给出积分中的密度 $2u$。分部积分给出闭式。误差来自上文按素数加权的求和估计及一致的 $O(t^2)$ 段内轮廓误差。先平均延迟时，已有截断核直接给 $II/(b_pm)=J(Hm)+O_{p,\eta}(m\log(2/m))$。
-
-由于 $Q'(z)=4(1-\sin z/z)/(\pi z^2)>0$ 对所有 $z>0$ 成立，$Q$ 从零严格增加至一。目标比例 $0<q<1$ 所需的临界高度首项分别为 $Q^{-1}(q)/(4gt)$ 和 $J^{-1}(q)/m$，其中 $m\sim(8Kg/W)t^3$。例如对 $q=1/2,0.9,0.95$，将闭式用 $160$ 位球算术在 $[0.1,128]$ 上二分，$Q^{-1}(q)$ 依次落在 $(2.63196225,2.63196226)$、$(12.65679038,12.65679039)$、$(25.42645279,25.42645280)$。相应的 $J^{-1}(q)$ 约为 $1.69957,5.33148,13.02469$。按此渐近标定时，有限 $t$ 的余项、目录和测量误差均须计入比例误差。[原截断核及其数值反演](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
-
-在临界参数 $z_0=2\pi$ 附近，两种读数对高度误差的敏感度也不同。由 $Q'(2\pi)=1/\pi^3$ 和 $J'(z)=2(1-\cos z)/(\pi z^2)$ 得
-$$
- Q(z_0+y)-Q(z_0)=y/\pi^3+O(y^2),\qquad
- J(z_0+y)-J(z_0)=y^3/(12\pi^3)+O(y^4).
-$$
-若归一化读数区间以各自的临界值为中心、总半径为 $\epsilon$，用 $Q$ 反演时，区间两端的参数偏差均渐近于 $\pi^3\epsilon$。用 $J$ 反演时则渐近于 $(12\pi^3\epsilon)^{1/3}$。这些是各自缩放高度的误差。两个素数在上述归一化下共享同一条标定曲线。
-
-<a id="filter-shutter-shared-prime-records"></a>
-
-**素数 2、3 两个通道能否识别所抽的是不是同一零点？** `MODEL` 每次在固定宽度 $W$ 的快门内均匀抽一个时刻。两个通道使用同一延迟 $h=gR$，停在端点时 $h=0$。对 $p=2,3$，由半宽 $\eta$、归一化常数 $Z$ 的零中心泊松律抽取带符号纵坐标 $\Gamma_p$。每个通道用自己的同一标签计算三个余弦。通道间有两种制备，共用同一抽取记为 $S$，独立抽取记为 $I$，两种情况下所抽纵坐标均独立于快门时刻。记录给定标签时的实余弦值，取乘积
-$$
- X_p=-2\cos(\Gamma_p\log p)(1-\cos(\Gamma_p h)),\qquad Y=X_2X_3 .
-$$
-每条联合记录都重新抽取时刻和标签，各记录独立。$h=0$ 时乘积恒为零。
-
-`ARGUED` 记 $F=F_\eta$ 为全谱归一化特征函数，$\Delta_h^2$ 为对称二阶差分。共用标签时，由余弦积公式得到精确条件均值
-$$
- \mathbb E_S[Y\mid h]=\tfrac12(\Delta_h^2)^2 F(\log6)
-                  +\tfrac12(\Delta_h^2)^2 F(\log(3/2)).
-$$
-两个中心都处于相邻素数幂位置之间，显式公式在其邻域内光滑。因此首项为 $c_4h^4$，其中 $c_4=[F^{(4)}(\log6)+F^{(4)}(\log(3/2))]/2$。独立抽取时条件均值分解为两个因子，两个导数跳高 $j_p=(\eta/Z)\log(p)/\sqrt p$ 给出首项 $j_2j_3h^2$。取 $\eta=1/2$，由半宽显式公式得 $142.34870<c_4<142.34873$、$145.70406<j_2j_3<145.70409$。具体可在无原子区间用光滑强迫项 $B$ 计算 $F^{(4)}=\eta^4F-(\eta/Z)(\eta^2 B+B'')$，无须对谱矩级数逐项求四阶导数。[半宽公式与素数幂项](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
-
-记 $L=\log(1/t)$、$a=\eta/Z$。对于两种已标定的钟律，运动时间占比均为 $(4K/W)t^2+O(t^6)$，这段时间内 $h/(4gt)$ 的极限分布均匀。取 $\eta=1/2$，整个快门上的均值与方差满足
-$$
-\begin{aligned}
- \mathbb E_S Y&\sim(4K/W)c_4(4g)^4t^6/5,&
- \operatorname{Var}_S Y&\sim(40Kg/W)a\,t^3L,\\
- \mathbb E_I Y&\sim(4K/W)j_2j_3(4g)^2t^4/3,&
- \operatorname{Var}_I Y&\sim(64Kg^2/(3W))a^2 t^4L^2 .
-\end{aligned}
-$$
-先固定 $h$ 求二阶矩，再令 $h\downarrow0$。在 $(0,\infty)$ 的紧子区间上，正负成对的泊松权在 $y=h|\Gamma|$ 坐标中的首项密度为 $(a/\pi)h\log(1/h)\,dy/y^2$。在读值的平方中，$\cos^2(\Gamma\log p)$ 与 $\cos^2(\Gamma\log2)\cos^2(\Gamma\log3)$ 的极限相位均值分别为 $1/2,1/4$。每个非常数模的频率都非零，Landau 公式给出其累计余弦和为 $O(H)$，零点计数则为 $H\log H$ 阶。展开余弦即可得到 $(1-\cos y)^2/y^2$、$(1-\cos y)^4/y^2$ 在 $(0,\infty)$ 上的积分分别为 $\pi/2,5\pi/4$。分子的幂次控制小 $y$ 端，$y^{-2}$ 控制大 $y$ 端。由此 $\mathbb E[X_p^2\mid h]\sim a h\log(1/h)$，$\mathbb E_S[Y^2\mid h]\sim5a h\log(1/h)$。独立制备的条件二阶矩是两个单通道二阶矩之积。对快门时刻积分即得所列方差。[定频显式公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
-
-两模型的均值之差为 $t^4$ 阶。若要求 $Y$ 的样本均值的均方根误差至多为该间隙的固定比例，所需联合记录数在 $S$ 下为 $t^{-5}L$ 阶，在 $I$ 下为 $t^{-4}L^2$ 阶。各通道改用条件 $|\Gamma|\le H=t^{-5}$ 的截断分布时，上述阶数仍成立。被截掉的泊松质量为 $O((\log H)/H)$，一、二阶矩的被积函数有界且在停驻时为零，故绝对误差为 $O(t^2(\log H)/H)=o(t^6)$。
-
-`CERT` 取 $t=1/32$、$\eta=1/2$、$K=g=W=1$，每腿内匀角速，以 $H=1024$ 内的 $668$ 个正纵坐标及其负配对为条件制备。共用和独立两种模型的 $Y$ 均值分别落在 $(0.0009132,0.0009151)$、$(0.0018529,0.0018544)$，相应二阶矩分别小于 $0.03265$、$0.01921$。样本均值高于 $0.001384$ 时判为独立。采集 $3{,}000{,}000$ 条独立联合记录，切比雪夫不等式给出每种模型下的误判率均低于 $5\%$。这是对给定标签直接读取余弦时的充分记录数。
-
-复算时，正配对权取 $(1/4+\gamma^2)^{-1}$ 后归一化，每个表列纵坐标的误差半径取 $3\cdot10^{-9}$。在第一腿的匀角时间上取 $2048$ 个中点小区间并乘 $T/W$，第二腿的延迟轮廓是第一腿的时间反转。令 $u_\gamma=1-\cos(\gamma h(v))$，有 $|u_\gamma|\le2$、$|u_\gamma'|\le\gamma|h'|$、$|u_\gamma''|\le\gamma^2|h'|^2+\gamma|h''|$。用上文有限算例的大圆插值导数界、乘积法则及中点积分余项 $\sup|f''|/(24\cdot2048^2)$，即可给四个积分逐一包围。[Odlyzko 纵坐标精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
-
-<a id="filter-fresnel-prime-tag"></a>
-
-**素数幂相位能检验中间切口是否沿用同一零点吗？** `MODEL` 取原生直角切口和随机正负相位梯度，匹配孔宽 $\sigma^2=a$。在上一实验的标定单位中取 $M=L=\hbar=K=g=1$，于是 $a=\operatorname{artanh}(t^2)$，$d=\sqrt2\,t/(1+t^2)$。给定正纵坐标 $\gamma$，在孔径中心 $d,0$ 分别以相位关闭时本处的强度作除数，然后将两处归一强度相减，得到
-$$
- W_t(\gamma)=e^{-a\gamma^2/2}\bigl(\cosh(d\gamma)-1\bigr).
-$$
-按中心宽度为一的泊松律抽取纵坐标，正负合并后第 $\gamma$ 项的权重正比于 $2m_\gamma/(1+\gamma^2)$，$m_\gamma$ 为重数。对整数 $x>1$，同步记录余弦 $\cos(\Gamma'\log x)$，以切口强度差加权，读 $Q_x=\mathbb E[W_t(\Gamma)\cos(\Gamma'\log x)]/\mathbb E W_t(\Gamma)$。余弦与强度差均为偶函数，故两路沿用同一绝对纵坐标即可。这个统计量取两个总体均值之比。若独立重抽，读数恰为 $\mathbb E\cos(\Gamma'\log x)$，与弧参数无关。[匹配孔宽处的相位读数](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-paired-phase-cut)
-
-`ARGUED` 共用全谱抽样时，
-$$
- \lim_{t\downarrow0}\log(1/t)\,Q_x=-\frac{\Lambda(x)}{\sqrt x}.
-$$
-具体地，把分子与分母都写成未归一的正纵坐标和。以 $\gamma^{-2}$ 代替 $(1+\gamma^2)^{-1}$ 各只产生 $O(t^2)$ 误差，因为 $W_t(\gamma)\le C t^2\gamma^2$ 且 $\sum_\gamma(1+\gamma^2)^{-1}<\infty$。置 $u=t\gamma$，$f_t(u)=e^{-a u^2/(2t^2)}(\cosh(du/t)-1)/u^2$ 并在零处连续延拓。$f_t,f_t'$ 在 $[0,1]$ 上一致有界，在无穷远处有共同的高斯衰减上界。令 $I=\int_0^\infty e^{-u^2/2}(\cosh(\sqrt2 u)-1)u^{-2}\,du>0$。由 $a/t^2=1+O(t^4)$、$d/t=\sqrt2+O(t^2)$，积分 $\int f_t=I+O(t^2)$。将 $2t^2 f_t(t\gamma)$ 分部求和，黎曼–冯·曼戈尔特零点计数给出分母 $(t/\pi)[I\log(1/t)+O(1)]$。相应的朗道余弦计数主项为 $-H\Lambda(x)/(2\pi\sqrt x)$，其 $O_x(\log(2+H))$ 余项经分部求和贡献 $O_x(t^2\log(2/t))$，故分子为 $-tI\Lambda(x)/(\pi\sqrt x)+O_x(t^2\log(2/t))$。因此非素数幂处有更强的 $Q_x=O_x(t)$。若固定有限目录再缩弧，$W_t(\gamma)/t^2\to\gamma^2$，共用读数趋于以 $m_\gamma\gamma^2/(1+\gamma^2)$ 加权的有限余弦均值。[冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [朗道固定频率公式，式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
-
-`CERT` $t=1/64$ 时，以下区间包含全谱的总体读数。
-
-| $x$ | 共用绝对纵坐标 | 独立重抽 |
-|---|---:|---:|
-| $2$ | $(-0.234440,-0.234439)$ | $(-0.3825,-0.3686)$ |
-| $6$ | $(0.040865,0.040866)$ | $(0.2843,0.2977)$ |
-
-共用时取 $H=1024$ 以下的 $668$ 个正纵坐标，独立时取 $H=10000$ 以下的 $10142$ 个。对各纵坐标加减 $3\cdot10^{-9}$ 作区间运算。以本页已有的 $\sum_{\gamma>H}\gamma^{-2}\le L_H$ 为界，独立时未归一的分母尾项在 $[0,2L_H]$，分子尾项绝对值不超过 $2L_H$。共用时上述两界再乘 $e^{-aH^2/2+dH}$，因为 $H>d/a$ 后该包络递减。上述尾界作用于未归一的和。从有限目录的条件均值出发时，须先乘回其保留权重。对扩大后的正分母和带符号分子作区间除法，就把未列出的全部零点纳入表中。[Odlyzko 零点表与精度说明](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [正纵坐标尾项估计](https://doi.org/10.1090/mcom/3652)
+- <a id="filter-shutter-critical-retention"></a> [要保留给定比例的信号，需要多高的零点？](ch03-s04-s09-prime-power-local-recovery.md#prime-window-shutter-critical-retention)
+- <a id="filter-shutter-shared-prime-records"></a> [素数 2、3 两个通道能否识别所抽的是不是同一零点？](ch03-s04-s09-prime-power-local-recovery.md#prime-window-shutter-shared-prime-records)
+- <a id="filter-fresnel-prime-tag"></a> [素数幂相位能检验中间切口是否沿用同一零点吗？](ch03-s04-s09-prime-power-local-recovery.md#prime-window-fresnel-prime-tag)
 
 <a id="filter-fresnel-finite-mark-couplings"></a>
 

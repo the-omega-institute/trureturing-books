@@ -58,7 +58,7 @@ $$
 
 ## 联合标定增益与门权重 {#ou-population-calibrating-gain-and-weights}
 
-**准备、核与读数。** `MODEL` 固定上述完整 $G$ 轨道 $O$，每条路径从一个已知射线的指令历元独立开始，初始射线的选取与标记独立。用当前射线的单位提升 $q$ 和原双侧门 $g_\alpha$，保留全部 64 地址及严格守卫 $0<u_\alpha(q)=q\cdot g_\alpha q<1$，每个合法地址的原时长为 $\tau_\alpha(q)=-\log u_\alpha(q)$。在轨道所取重叠处要求 $0<w(u)<\infty$。每条路径只抽一次隐藏标记 $\Lambda$，此后一直保留。固定且已知的 Poisson 宽度 $a>0$ 与中心 $u_0\in\mathbb R$ 给出
+**准备、核与读数。** `MODEL` 固定已知的非例外完整有限原生 $G$ 轨道 $O$，其合法时长有 $m\ge2$ 个不同值，且增益 $\kappa>0$。令 $N=2m-2$，保留每条独立制备路径的前 $N$ 次指令完成记录。每条路径从一个已知射线的指令历元独立开始，初始射线的选取与标记独立。用当前射线的单位提升 $q$ 和原双侧门 $g_\alpha$，保留全部 64 地址及严格守卫 $0<u_\alpha(q)=q\cdot g_\alpha q<1$，每个合法地址的原时长为 $\tau_\alpha(q)=-\log u_\alpha(q)$。在轨道所取重叠处要求 $0<w(u)<\infty$。每条路径只抽一次隐藏标记 $\Lambda$，此后一直保留。固定且已知的 Poisson 宽度 $a>0$ 与中心 $u_0\in\mathbb R$ 给出
 
 $$
 p_\lambda=\Pr(\Lambda=\lambda)

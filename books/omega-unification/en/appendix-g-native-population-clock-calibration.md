@@ -58,7 +58,7 @@ If one additionally assumes error at most $\delta$ in each reported duration, th
 
 ## Joint calibration of gain and gate weights {#ou-population-calibrating-gain-and-weights}
 
-**Preparation, kernel and readings.** `MODEL` Fix the complete $G$-orbit $O$ above. Start each independent path at an instruction epoch from a known ray, with the initial ray chosen independently of the mark. Use a unit lift $q$ of the current ray and the original bilateral gate $g_\alpha$. Keep all 64 addresses and the strict guard $0<u_\alpha(q)=q\cdot g_\alpha q<1$; the original duration of a legal address is $\tau_\alpha(q)=-\log u_\alpha(q)$. Require $0<w(u)<\infty$ at each attained overlap. Each path draws its hidden mark $\Lambda$ once and retains it thereafter. The fixed, known Poisson width $a>0$ and center $u_0\in\mathbb R$ give
+**Preparation, kernel and readings.** `MODEL` Fix a known, nonexceptional complete finite native $G$-orbit $O$ with $m\ge2$ distinct legal durations and strictly positive gain $\kappa$. Set $N=2m-2$ and retain the first $N$ completions of each independently prepared path. Start each independent path at an instruction epoch from a known ray, with the initial ray chosen independently of the mark. Use a unit lift $q$ of the current ray and the original bilateral gate $g_\alpha$. Keep all 64 addresses and the strict guard $0<u_\alpha(q)=q\cdot g_\alpha q<1$; the original duration of a legal address is $\tau_\alpha(q)=-\log u_\alpha(q)$. Require $0<w(u)<\infty$ at each attained overlap. Each path draws its hidden mark $\Lambda$ once and retains it thereafter. The fixed, known Poisson width $a>0$ and center $u_0\in\mathbb R$ give
 
 $$
 p_\lambda=\Pr(\Lambda=\lambda)
