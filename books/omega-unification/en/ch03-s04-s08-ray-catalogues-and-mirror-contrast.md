@@ -971,6 +971,16 @@ The conditional mean for one block belongs to $\{-1/6,1/6,3/6,5/6\}$, and $B$ is
 
 For every $0<G<2\log2$, choose $0<\epsilon<1/2$ so that $(1/2+\epsilon)G<\log2$. Both $(1,1/2,1/2)$ and $(1,1/2+\epsilon,1/2-\epsilon)$ come from unit pointers. Throughout $0<g<G$, only their shared unit-deficit channel can contribute jumps. Their jump records therefore agree exactly. This lower bound applies to an instrument recording jump locations and heights. Values of the curve on smooth intervals supply different data.
 
+<a id="mirror-arc-rational-travelling-clock-range"></a>
+
+**Which clock readings occur in the [two-clock experiment on a single spatial arc](#mirror-minimal-arc-time-profile)?** `MODEL` Keep the length $L=1$, coordinate duration $T=5/3$ and first midpoint crossing time $5/6$ fixed. Travel forward with speed at most $4/5$ and set $c=1$. Write $\nu=v/(1+\sqrt{1-v^2})$. Then $v=2\nu/(1+\nu^2)$ and $\dot\tau=(1-\nu^2)/(1+\nu^2)$. Integrating $1-\dot\tau=\nu v$ in coordinate time gives
+$$
+T-\tau=\int_{\rm arc}\nu\,d\ell .
+$$
+Here the local travel speed fixes $\nu$, and waiting adds no arclength. A single clock deficit thus measures an arclength integral of the speed parameter.
+
+`ARGUED` The full attainable proper-time interval is $[7/6,4/3]$. The speed cap gives $\nu\le1/2$, bounding the clock deficit by $1/2$. Constant speed maximizes proper time at the other end. To realize any target $\tau_*$ inside, take the moving parameter $q=T-\tau_*\in[1/3,1/2]$ and travel at $v_q=2q/(1+q^2)$. Split the remaining time $T-1/v_q$ equally between pauses at the quarter and three-quarter marks. Each half takes exactly $T/2$. The transported spatial trace stays fixed and the clock deficit is exactly $q$. Every rational reading in the interval can be realized with rational speed and rational waits. Predicting a particular reading from the equatorial width of the minimal arc body requires a rule that fixes the local speed from that width.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
