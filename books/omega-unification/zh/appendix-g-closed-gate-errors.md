@@ -2,6 +2,21 @@
 
 [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
 
+## 一阶门误差抵消后留下的二阶转角 {#clock-ou-native-second-order-area}
+
+`ARGUED` 沿用[门字模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)的输运误差向量 $z_j=H_jZ_j$。设 $\sum_jz_j=0$，记 $E=\sum_j|z_j|^2$。相对误差是有序乘积 $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$。展开乘积及其对数得
+
+$$
+\log(\widehat P P^{-1})=\epsilon^2[B]_\times+O((|\epsilon|\sqrt{mE})^3),
+\qquad B=\frac12\sum_{j>i}z_j\times z_i.
+$$
+
+由于 $\sum_j|z_j|\le\sqrt{mE}$，当 $|\epsilon|\sqrt{mE}$ 充分小时余项界一致。以 $p_0=0$ 和 $p_j=\sum_{i\le j}z_i$ 定义顶点，一阶抵消使误差多边形闭合，其有向面积向量为 $-B$。
+
+当 $m\ge3$，锐界为 $|B|\le(E/4)\cot(\pi/m)$。把多边形投影到垂直于 $B$ 的平面，将平面顶点表示成复数周期序列 $p_j$，Fourier 系数记作 $\widehat p_k$。有向面积为 $(m/2)\sum_k|\widehat p_k|^2\sin(2\pi k/m)$，投影边平方能量为 $4m\sum_k|\widehat p_k|^2\sin^2(\pi k/m)$。每个非常数模的面积与能量之比为 $\cot(\pi k/m)/4$。平面正 $m$ 边形取到最大的绝对比值。反向遍历会反转二阶转轴。若仅有两条互相抵消的误差向量，两次误差旋转恰为互逆。
+
+对正多边形，令 $C$ 绕法向旋转 $\theta=2\pi/m$，$A_0$ 是首条边的误差旋转，角长为 $a=|\epsilon|\sqrt{E/m}$。各条边的误差旋转由 $C$ 的幂共轭得到。由于 $C^m=1$，其有序乘积是 $(C^{-1}A_0)^m$。两轴垂直，充分小的 $a$ 下，净主角为 $m(\beta-\theta)$，其中 $\cos(\beta/2)=\cos(\pi/m)\cos(a/2)$。展开得 $ma^2\cot(\pi/m)/4+O_m(a^4)$。在这项比较中，共同的标量时钟保留用时，标架读数还能保留门序所给的面积方向。
+
 ## 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
 
 `ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
