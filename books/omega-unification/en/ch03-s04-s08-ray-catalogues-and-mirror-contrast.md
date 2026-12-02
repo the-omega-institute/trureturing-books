@@ -741,6 +741,16 @@ $$
 
 The single-interval transition matrix has eigenvalue one on constant vectors and $(1+2\cos(3bs/n))/3$ on the zero-sum subspace. At fixed $s$ this gives $1-P_n(s)=2b^2s^2/n+O(n^{-2})$. Observation here means a projective component record. It can preserve coherence among the eight stations within a component. The terminal fraction $11/27$ alone is also compatible with [other mechanisms of coherence loss](#mirror-native-three-axis-record-tomography).
 
+<a id="mirror-native-bridge-signed-revival"></a>
+
+**Can the endpoint distinguish two evolutions that agree on every sequence of component records?** `MODEL` Compare two actions on the [24 signed stations](#mirror-quarter-native-bridge-observation). The bilateral gate $Vx=\bar Hx\bar H$ satisfies $V^3=I$. Left multiplication $Sx=Hx$ satisfies $S^3=P$, where $P|x\rangle=|-x\rangle$ interchanges antipodes. Both advance the component label by one. For $Z=V,S$ choose the Hamiltonian $aA+b(Z+Z^{-1})$. Start within one component and initially allow only projective component readings.
+
+`ARGUED` The antipode $P$ commutes with the component projections and both evolutions. On its even subspace, $S$ satisfies the same three-cycle identity as $V$. On the odd subspace, use $-S$, whose cube is again $I$, reversing the sign of the coupling $b$. Each component probability depends on $\sin^2(3bt/2)$ and component detection makes the cross terms between parity sectors vanish from the probabilities. Conditional on any recorded label the new state is again supported in one component. Thus the two evolutions agree on the joint distribution of component records at every prescribed sequence of reading times.
+
+Now resolve the signed station at the endpoint. Take $a=0$, $b>0$, and evolve coherently for $\tau=2\pi/(3b)$. Set $\Pi_\pm=(I\pm P)/2$ and $\omega=e^{2\pi i/3}$. The bilateral gate evolves as $\omega I$, whereas left multiplication evolves as $\omega\Pi_++\bar\omega\Pi_-$. With input $|1\rangle$ the probability at $|-1\rangle$ is zero in the former experiment and $|\omega-\bar\omega|^2/4=3/4$ in the latter. The optimal one-use error with equal priors is $(2-\sqrt3)/4$. Indeed, the least possible absolute output overlap is $1/2$, attained by equal weights in the parity sectors, followed by the binary pure-state Helstrom measurement.
+
+Two parallel uses can distinguish the evolutions perfectly. Write $|\pm\rangle=(|1\rangle\pm|-1\rangle)/\sqrt2$ and prepare $(|++\rangle+|+-\rangle+|--\rangle)/\sqrt3$. Both probes are localized in the same initial component. Up to a common phase, the relative phases on the three terms are $1,\omega,\omega^2$, so the output states are orthogonal. This test preserves coherence between antipodes and uses a joint terminal measurement.
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [Three-station clock calibration and spectral drift](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [Static clock rates and tidal shear along a route](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [Orthogonal apertures, returns and transported directions](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
