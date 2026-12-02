@@ -104,6 +104,21 @@ If $D_n$ has absolute error at most $\delta$ and an exact sign bit is retained, 
 
 Substituting $E_n$, an inversion error of order $o(E_n)$ requires a squared reading error of $o(n^{-3}\log^4 n)$ or a signed-sine error of $o(n^{-3/2}\log^2 n)$, according to the measurement used. The lower bounds concern measurement of an unknown slope within that envelope. The arithmetic sequence $u_n$ is defined by the rational least-common-multiple approximation. [Gram projection precision derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
 
+### How much precision does the fixed rational reference $(1,1)$ retain? {#ou-native-rh-separated-gram}
+
+`ARGUED`. Keep classical RH as the input for the arithmetic slope envelope. Write $L=n-E_n$ and $U=n+E_n$. For sufficiently large $n$, $L\ge n/2\ge\sqrt3$. Relative to the fixed rational ray $(1,1)$ the squared Gram reading is
+$$
+D(u)=\frac{(u-1)^2}{2(1+u^2)},\qquad
+D'(u)=\frac{u^2-1}{(1+u^2)^2}.
+$$
+The derivative is positive and comparable to $n^{-2}$ on the envelope. With absolute error at most $\delta$, clipping to attainable readings and inverting gives worst-case error of order at most $\min\{E_n,n^2\delta\}$. For any reference angle $\theta$, the derivative magnitude of $\sin^2(\arctan u-\theta)$ is at most $(1+u^2)^{-1}\le4/n^2$. Two slopes at separation of order $\min\{E_n,n^2\delta\}$ can therefore receive the same midpoint replies under every reference, including when later choices depend on earlier readings. This gives a matching lower bound for the unknown-slope model.
+
+The fixed ray is also close to optimal at finite noise. For a slope gap $h$ put $V=U-h$, $A(u)=\arctan u$, and $G(h)=\sin(A(U)-A(V))$. The unrestricted endpoint gap is $G(h)$. The gap for the fixed ray is
+$$
+D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
+$$
+Since $U,V\ge n/2$, the cosine factor is at least $\cos(4/n)$. The exact endpoint-gap criteria for unrestricted and finite references, together with convexity of $G$ and $G(0)=0$, place the fixed ray's minimax error between the unrestricted value and that value times $\sec(4/n)=1+O(n^{-2})$. The bound includes saturation at the envelope radius. To recover the slope to $o(E_n)$, the required accuracy is $\delta=o(n^{-3/2}\log^2 n)$. [Exact spread thresholds in Omega Math](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
+
 ## How large is the set of exceptionally well approximated targets? {#ou-native-coalescing-input-dimension}
 
 `ARGUED` Fix $\sigma\ge0$ in the coordinate frame above. Measure Hausdorff dimension in the ordinary rotation-angle metric. At each candidate's own height $h$, take the two inputs at opening $h^{-\sigma}$ and require the maximum two-input chord error $<h^{-\tau}$ infinitely often, with $\tau>0$. Put $v=\max(0,\tau-\sigma)$. The Hausdorff dimension of the target set is $\min(3,4/v,1+(4-v)/\tau)$, with $4/0=+\infty$, for both native and unrestricted rational candidates. Locally the first-axis reading supplies two coordinates of width $h^{-\tau}$; the residual rotation phase supplies the third coordinate, with width of power $h^{-v}$. [Dimension and rectangular mass transference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
@@ -509,6 +524,29 @@ The remainder is uniform in $0\le t\le1$, since all five derivatives in $L$ are 
 For the specified inverse-square zero law, the Fourier series of $m^2-1/30$, the fourth Bernoulli polynomial, has cosine coefficients $-3/(\pi^4 n^4)$. At $k=\pi A/\gamma$ the conditional folded clock gives mean $k^2/(k^2+4\pi^2 n^2)$ to $\cos(2\pi nt)$. Averaging the complementary fractions therefore gives $\mathbb E[m^2]=3\sum_{n\ge1} H(A^2/(4n^2))/(\pi^4 n^4 H(0))$. The finite prime-power calculation above gives $-0.03307019642<D_4<-0.03307019625$. [Prime-power interval and rational identities](https://github.com/the-omega-institute/trureturing-experiments/blob/4eb9dacd0a6cd77889e96440fc2716927784996f/experiments/ch39-omega-research/replay/native-axis-order/prime-small-arc-quartic.py)
 
 A second native reference $U'=(1-i-j+k)/2$ has contrast $\Delta_{U'}=(w-\sin L)z/2$, where both contrasts compare direct and fair-order probabilities with the same split law. Since $w-z=\cos L$, the combination $\Delta_U+\Delta_{U'}-\cot L\,(\Delta_U-\Delta_{U'})$ equals $z^2$ pointwise. Divide its mean by $L^4$ to measure $\mathbb E[m^2]$ with a downward bias of at most $L^2/48$. Indeed $0\le m-z/L^2\le m(1-2m)L^2/6$ follows from $0\le x-\sin x\le x^3/6$ on the leg range. An absolute measurement error in the difference of contrasts enters this combination with factor $|\cot L|$. [Derivation and readout protocol](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322853739)
+
+## Two readings separate one right turn from two {#ou-one-two-right-turn-separation}
+
+`ARGUED` On the signed unit rotor sphere, compare each three-leg route with two local right turns to a two-leg route with one right turn and the same endpoints. Let $g>0$ be the endpoint overlap for each pair. Read the normalized logarithmic time difference $X=\log(g/\prod_i\cos a_i)$, where $a_i$ are the leg angles, and the transverse exchange transport $\chi$ around the route closed by the direct short return arc. Both readings vanish for the two-leg route. The cosine product gives $X=0$, and the loop lies in a three-dimensional linear subspace, so its normal is parallel along the loop and $\chi=0$. Such a route exists for every $0<g<1$. Choose its corner in the span of the endpoint bisector and a unit normal to the endpoint plane, with overlap $\sqrt g$ with each endpoint.
+
+For three equal legs take $0<a\le\pi/6$ and write $s=\cos a$, $t=\sin a$, $\lambda=t^2/s^3$, and $\rho=(1+s+s^2)/(1+s)$. Let $\theta$ be the oriented angle between the endpoint residuals in the common orthogonal complement of the middle vertices, with $x=\cos\theta$ and $y=\sin\theta$. Endpoint overlap and transport give
+
+$$
+X=\log(1+\lambda x),\qquad \chi=t^2 f_a(x)y,\qquad
+f_a(x)=\frac{1+[(1-s)/(1+s)]x}{2\sqrt{(\rho-x)(1+s^3+t^2x)}}.
+$$
+
+The least maximum coordinate gap is $-\log(1-\lambda n_*)$, where $n_*\in(0,1/3)$ is the unique solution of $-\log(1-\lambda n)/t^2=f_a(-n)\sqrt{1-n^2}$. On the negative-residual side the time magnitude strictly increases and the transport magnitude strictly decreases, giving the minimum at their crossing. At $n=1/3$ the normalized time difference is at least $1/3$, while $f_a(-1/3)\le f_a(0)\le4/\sqrt{143}$ gives a transport magnitude below $1/3$ after multiplication by $\sqrt{8/9}$. A point on the positive side that matches the time magnitude at $n\le n_*$ must have $p=n/(1-\lambda n)$. Since $\lambda<2/5$, we have $p<2/5$ and $p-n\le(p+n)/14$. The bounds $(\log f_a)'\ge6/55$ and $|[\log\sqrt{1-z^2}]'|\le10/21$ for $0\le z\le2/5$ give a log ratio of transport magnitudes at least $6(p+n)/55-10(p-n)/21$. This is positive at a matching $p>0$. The zero-residual reading also exceeds the negative-side minimum. Exactly the two mirror orientations attain the least separation. [Three-leg transport formula and replay](https://github.com/the-omega-institute/trureturing-books/pull/4957)
+
+With absolute error $\epsilon$ allowed in each coordinate of each route, guaranteed separation requires $2\epsilon$ strictly below that minimum separation. At equality the two closed error boxes intersect. Dividing the reading pair by $a^2$ gives $(x,y/[2\sqrt{3-2x}])+O(a^2)$ uniformly. The sharp equal-leg error radius is therefore $ma^2/2+O(a^4)$, where the unique positive root of $8m^3+13m^2=1$ is $m\approx0.257672247842$.
+
+With total angle $\sigma$ fixed, optimize the leg lengths. Write $a_i=\sigma u_i$, $\sum_i u_i=1$, $w=u_1u_3$, and $S=\sum_i u_i^2$. The quadratic reading is $\sigma^2 w(x,u_2y/[2\sqrt{S-2wx}])$. The least separation occurs on the negative half of the circle where $x=-z$. At fixed $u_2$ both coordinate magnitudes increase with $w$ in the interior, so the best quadratic allocation has equal outer legs. Write $R$ for the ratio of the middle leg to the first leg. Balancing the readings gives $R=2\sqrt{2}\,z\sqrt{(1+z)/(1-5z^2)}$. The unique maximum of $z/(2+R)^2$ on $0<z<1/\sqrt5$ satisfies
+
+$$
+R\left(1+\frac{z}{1+z}+\frac{10z^2}{1-5z^2}\right)=2.
+$$
+
+On the negative half of the circle $S-2wx\ge1/3$, so the remainder is uniform over all leg proportions. At the fixed optimal proportions the squared denominator is bounded below on the whole circle. Thus the best worst-case separation over all proportions is $0.0286601581155\,\sigma^2+O(\sigma^4)$. The proportions attaining its leading term are approximately $(0.3389070083,0.3221859834,0.3389070083)$, with sharp error radius equal to half the separation.
 
 ## Sharp clock errors for five and six equal short legs {#ou-short-orthogonal-clock-minimax}
 

@@ -104,6 +104,21 @@ $$
 
 代入 $E_n$，使最坏反演误差比黎曼猜想给出的斜率包络低一个渐近阶，平方读数绝对误差须为 $o(n^{-3}\log^4 n)$，有符号正弦误差须为 $o(n^{-3/2}\log^2 n)$。这里的误差下界适用于包络内的未知斜率测量。算术序列 $u_n$ 由最小公倍数的有理近似定义。[Gram 投影精度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
 
+### 固定有理参考 $(1,1)$ 能保留多少精度？ {#ou-native-rh-separated-gram}
+
+`ARGUED`。仍以经典 RH 作为算术斜率包络的输入。记 $L=n-E_n$、$U=n+E_n$。当 $n$ 充分大时，$L\ge n/2\ge\sqrt3$。相对固定有理射线 $(1,1)$，平方 Gram 读数为
+$$
+D(u)=\frac{(u-1)^2}{2(1+u^2)},\qquad
+D'(u)=\frac{u^2-1}{(1+u^2)^2}.
+$$
+导数在包络内为正且与 $n^{-2}$ 同阶。绝对误差至多为 $\delta$ 时，把读数裁剪到可行区间再求逆，最坏误差至多为 $\min\{E_n,n^2\delta\}$ 的常数倍。任意参考角 $\theta$ 的读数 $\sin^2(\arctan u-\theta)$ 导数的绝对值至多为 $(1+u^2)^{-1}\le4/n^2$。因此可选两个间距与 $\min\{E_n,n^2\delta\}$ 同阶的斜率，使每条参考都能回复两个真实值的同一中点。即使后续参考取决于先前读数也一样。这给出未知斜率模型中的同阶下界。
+
+有限噪声下，这条固定射线也接近最优。给定斜率间距 $h$，令 $V=U-h$、$A(u)=\arctan u$、$G(h)=\sin(A(U)-A(V))$。不限制参考时最大端点读数差为 $G(h)$。固定射线的读数差为
+$$
+D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
+$$
+由于 $U,V\ge n/2$，余弦因子至少为 $\cos(4/n)$。对不受限参考和有限参考分别应用精确的端点差判据，再用 $G$ 的凸性与 $G(0)=0$，可知固定射线的极小极大误差介于不受限误差与其 $\sec(4/n)=1+O(n^{-2})$ 倍之间。此界包括误差达到包络半径的情况。要把斜率恢复到 $o(E_n)$，需要 $\delta=o(n^{-3/2}\log^2 n)$。 [《OMEGA MATH》的精确散度界](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
+
 ## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
 
 `ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
@@ -509,6 +524,29 @@ $$
 对指定的零点逆平方加权律，四次伯努利多项式 $m^2-1/30$ 的傅里叶余弦系数为 $-3/(\pi^4 n^4)$。记 $k=\pi A/\gamma$，则折叠钟给 $\cos(2\pi nt)$ 的条件均值为 $k^2/(k^2+4\pi^2 n^2)$。将一减去该分式后对频率取平均，得到 $\mathbb E[m^2]=3\sum_{n\ge1}H(A^2/(4n^2))/(\pi^4 n^4 H(0))$。上述有限素数幂计算给出 $-0.03307019642<D_4<-0.03307019625$。[素数幂区间与有理恒等式](https://github.com/the-omega-institute/trureturing-experiments/blob/4eb9dacd0a6cd77889e96440fc2716927784996f/experiments/ch39-omega-research/replay/native-axis-order/prime-small-arc-quartic.py)
 
 另取原生参考 $U'=(1-i-j+k)/2$，其命中概率差为 $\Delta_{U'}=(w-\sin L)z/2$。两种读数都用同一分割比律比较直达与公平双序。因为 $w-z=\cos L$，逐点有 $\Delta_U+\Delta_{U'}-\cot L\,(\Delta_U-\Delta_{U'})=z^2$。将这一组合的均值除以 $L^4$，对 $\mathbb E[m^2]$ 的向下偏差至多为 $L^2/48$。事实上，由两腿范围上的 $0\le x-\sin x\le x^3/6$ 可得 $0\le m-z/L^2\le m(1-2m)L^2/6$。两种概率差相减时的绝对测量误差，在该组合中的系数为 $|\cot L|$。[推导与读出协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322853739)
+
+## 一次与两次直角转弯的双读数分离 {#ou-one-two-right-turn-separation}
+
+`ARGUED` 在带符号单位旋子球上，对每条有两处局部直角的三段路径，选一条起终点与它相同、只有一处直角的两段路径来比较。记每对路径的首末内积为 $g>0$。第一个读数是归一化对数时差 $X=\log(g/\prod_i\cos a_i)$，其中 $a_i$ 是逐段角长。第二个是沿路径前进并沿端点短弧返回的横向交换输运 $\chi$。对两段路径，两者均为零。余弦乘积律给出 $X=0$，回路位于三维线性子空间内，垂直于该空间的向量始终平行，故 $\chi=0$。任意 $0<g<1$ 均可实现这样的比较路径。取转角点在两个端点的角平分方向与端点平面的单位法向所张成的平面内，使它与两个端点的内积均为 $\sqrt g$。
+
+对三段等长路径取 $0<a\le\pi/6$，记 $s=\cos a$、$t=\sin a$、$\lambda=t^2/s^3$、$\rho=(1+s+s^2)/(1+s)$。两端余向量在中间两点的公共正交补内，设其有向夹角为 $\theta$，且 $x=\cos\theta$、$y=\sin\theta$。端点重叠和输运给出
+
+$$
+X=\log(1+\lambda x),\qquad \chi=t^2 f_a(x)y,\qquad
+f_a(x)=\frac{1+[(1-s)/(1+s)]x}{2\sqrt{(\rho-x)(1+s^3+t^2x)}}.
+$$
+
+最小的最大坐标差恰为 $-\log(1-\lambda n_*)$，其中 $n_*\in(0,1/3)$ 是 $-\log(1-\lambda n)/t^2=f_a(-n)\sqrt{1-n^2}$ 的唯一解。负余量一侧的时差幅值严格递增，输运幅值严格递减，故极小值在交点取得。在 $n=1/3$，归一化时差至少为 $1/3$，而 $f_a(-1/3)\le f_a(0)\le4/\sqrt{143}$，乘 $\sqrt{8/9}$ 后小于 $1/3$。正余量一侧若要匹配某个 $n\le n_*$ 的时差幅值，必须取 $p=n/(1-\lambda n)$。由 $\lambda<2/5$ 得 $p<2/5$ 且 $p-n\le(p+n)/14$。利用 $(\log f_a)'\ge6/55$ 和 $|[\log\sqrt{1-z^2}]'|\le10/21$（$0\le z\le2/5$），两侧输运幅值之比的对数至少为 $6(p+n)/55-10(p-n)/21$。它在 $p>0$ 时为正。零余量处的幅值也超过负侧极小。因此恰有两个镜像取向达到最小分离。[三段输运公式与复算](https://github.com/the-omega-institute/trureturing-books/pull/4957)
+
+两路各自的每个坐标若可有绝对误差 $\epsilon$，保证区分要求 $2\epsilon$ 严格小于上述最小分离值。边界处两个闭误差盒相交。读数除以 $a^2$ 一致趋于 $(x,y/[2\sqrt{3-2x}])$，余项为 $O(a^2)$。因此等长时的锐误差半径为 $ma^2/2+O(a^4)$，其中 $8m^3+13m^2=1$ 的唯一正根 $m$ 约为 $0.257672247842$。
+
+总角长固定为 $\sigma$ 时，可优化各腿长。令 $a_i=\sigma u_i$、$\sum_i u_i=1$、$w=u_1u_3$、$S=\sum_i u_i^2$。二阶读数为 $\sigma^2 w(x,u_2y/[2\sqrt{S-2wx}])$。最小分离出现在 $x=-z$ 的负半圆。在那里固定 $u_2$，两坐标幅值随 $w$ 增大，故最优二阶分配的首末腿等长。记中腿与首腿的比值为 $R$。平衡两读数给出 $R=2\sqrt{2}\,z\sqrt{(1+z)/(1-5z^2)}$。在 $0<z<1/\sqrt5$ 上，$z/(2+R)^2$ 的唯一最大点满足
+
+$$
+R\left(1+\frac{z}{1+z}+\frac{10z^2}{1-5z^2}\right)=2.
+$$
+
+负半圆上 $S-2wx\ge1/3$，展开可对所有腿长比例取一致余量。固定最优比后，全圆的分母平方也有统一正下界。由此得到跨所有比例的最优最坏分离 $0.0286601581155\,\sigma^2+O(\sigma^4)$。达到该首项的比例约为 $(0.3389070083,0.3221859834,0.3389070083)$，对应的噪声半径是分离值的一半。
 
 ## 五、六条等长短腿的锐钟差 {#ou-short-orthogonal-clock-minimax}
 

@@ -66,6 +66,7 @@
     - [Reunion readings of a local clock field](ch03-s04-mirror-clock-resolution.md)
     - [Finite Signed Hopf Transport from Two Comparisons](ch03-s04-s01-finite-signed-hopf-grid.md)
     - [C.7.2 Orthogonal Gate Paths and Endpoint Readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
+      - [Midpoint Reports with a Limited Endpoint Label](ch03-s04-s18-s01-midpoint-endpoint-label-budget.md)
     - [C.7.3 Three Exposures, Finite Spectral Windows and Clock Sharing](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
   - [C.8 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
   - [C.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
