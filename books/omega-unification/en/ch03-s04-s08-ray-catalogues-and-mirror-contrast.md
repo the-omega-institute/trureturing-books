@@ -911,6 +911,20 @@ To see this domination, write $v=q^{\otimes k}$ for the $k$ normalized Choi vect
 
 The single-trial mixtures $p_\pm=(1-a)p_0+a s_\pm$ thus obey $\mathrm{KL}(p_+\Vert p_-)\le\chi^2(p_+\Vert p_-)\le288a^2/(1-a)$. On records where the laws differ, use $(s_+-s_-)^2\le s_+^2+s_-^2$, apply domination, and integrate. The relative-entropy chain rule for classical inter-trial records and Pinsker's inequality then require at least $(1-a)(1-2\delta)^2/(144a^2)$ independent preparations for equal-prior average error at most $\delta<1/2$. This lower bound uses a fixed trial cap and allows each trial's measurement to depend on its classical history.
 
+<a id="mirror-three-axis-fixed-trial-frame-sign"></a>
+
+**How should a fixed trial budget be divided among the three settings for the frame-sign decision?** `MODEL` Use the [sign statistic for rare shared frames](#mirror-three-axis-rare-frame-sample-cost). Keep every trial. For the pair swap, the real part of the three-path cycle, and the four-call swap product, score a failed filter as zero. Denote the three independent sample means by $\bar X_2,\bar X_3,\bar X_4$. The pass rates are $9/16,27/64,81/256$, respectively. The statistic
+$$
+D=3+192\bar X_2+2048\bar X_3-3840\bar X_4
+$$
+therefore has mean $32a(27b_0)=\pm32a$. Choose the sign of $D$, breaking a tie randomly.
+
+`ARGUED` The three raw score ranges have lengths $2,3/2,2$ because the real part of the cyclic permutation has eigenvalues $1$ and $-1/2$. Weighting the ranges gives lengths $384,3072,7680$. The denominator in Hoeffding's exponent for independent trials involves the sum of their squared lengths divided by their respective sample counts. For a fixed total count, Cauchy–Schwarz minimizes that sum at the allocation $1:8:20$. With $N=29m$ trials, take $m,8m,20m$ in the three settings. The one-sided error probability is at most
+$$
+\exp\!\left(-\frac{2N(32a)^2}{(384+3072+7680)^2}\right)=\exp(-Na^2/60552).
+$$
+Completing every scheduled call takes $106m$ unknown-gate invocations. The allocation optimizes this bounded-range guarantee for a fixed number of preparations.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
