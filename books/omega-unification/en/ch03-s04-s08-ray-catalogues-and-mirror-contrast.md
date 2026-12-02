@@ -932,6 +932,19 @@ The total is $\binom{S+M}{M}$. Under uniform ordering, symmetry among the slots 
 
 Each endpoint ray at the first level $(7,1)$ has one history. At the second level $(55,8)$, the mean signed exponent rises to $55/9$. The extreme pair alone gives $N_{55}/N_{-55}=\binom{59}{4}/\binom{58}{3}=59/4$. For $e>0$ the square window gives probability $(N_e+N_{-e})/\binom{S+M}{M}$ for $|e|$, counting $e=0$ just once if present. To estimate the two frequencies separately, keep each sampled schedule on record. Repeat it on independent preparations to estimate the coordinate-square and diagonal projection probabilities, identify the endpoint from this calibrated pair, and then count schedules. Pooling one diagonal port across schedules gives only a weighted mean of the endpoint projection probabilities. These are counts of abstract gate orderings. A physical interference prediction also requires complex amplitudes for the histories and their relative phases.
 
+<a id="mirror-arc-klein-prime-zero-pair-quadrature"></a>
+
+**Does a prime clock read at conjugate zeros retain the directional bias of the throat order?** `MODEL` In the [meridian gate experiment](#mirror-arc-klein-word-growth-and-octree), sample uniformly among orderings of $S\ge1$ rotations and $M\ge1$ throats. Write $p_e$ for the probability of signed endpoint exponent $e$. For each recorded schedule assign the unit phase $\exp(iet)$ and read its average $F(t)=\sum_e p_e\exp(iet)$. This is a phase average over labeled histories. Set $C(t)=\operatorname{Re}F(t)$.
+
+`ARGUED` An odd number of throats leaves equally many positive and negative slots. Exchanging the two groups gives $p_e=p_{-e}$. If $M=2h$, there are $h+1$ positive slots and $h$ negative slots. Write $e=S-2k>0$. Distributing rotations among the two groups gives $p_e/p_{-e}=(S-k+h)/(k+h)$, hence
+$$
+p_e-p_{-e}=\frac{e}{S+M}(p_e+p_{-e}),\qquad
+\operatorname{Im}F(t)=-\frac{C'(t)}{S+M}.
+$$
+The second identity follows by differentiating the finite cosine sum term by term. It gives a calibration check for the uniform preparation: the slope measured by scanning the cosine reading predicts the sine reading at the same setting.
+
+Fix a prime $\ell$. By [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), write a nontrivial zero as $\rho=1/2+i\gamma$. Use the normalized prime factor $\ell^{\rho-1/2}$ as the clock, giving $t=\gamma\log\ell$. The conjugate zero supplies $-t$. The equal-weight pair average is exactly $[F(t)+F(-t)]/2=C(t)$, so it loses the signed sine reading even when the gate distribution is biased. Keeping the two signed readings separately tests the bias at settings with a nonzero sine component. The calculation uses one zero pair at a time.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
