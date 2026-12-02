@@ -988,10 +988,8 @@ With inputs fixed in advance and signs read in parallel, the difference can be c
 
 ## Resolving a small phase in repeated trials {#ou-native-phase-trials}
 
-To detect a small nonzero Hopf phase at the first click, the required record count scales differently when each trial draws a fresh ordinate and when the whole run shares one. [Detection probabilities and trial counts for the two sampling rules](ch03-s04-s17-paired-first-click-detectors.md#ou-small-phase-detector-trials)
-
 ### First clicks and observation length {#ou-first-click-refreshed-zero}
 
-In the single-detector model, the probability of redrawing the ordinate between trials is proportional to the square of the delay. [Single-detector refresh rule and survival estimates](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+<a id="ou-first-click-log-horizon"></a>
 
-<a id="ou-first-click-log-horizon"></a>High ordinates can change the first-click rate at the logarithmic observation horizon. [Derivation for the single-detector logarithmic horizon](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [Two detectors with different gains on one route](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [Return to the constant-speed timing and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[Read the small-phase detection analysis](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details).

@@ -987,11 +987,4 @@ $$
 
 ## C.5 十九零点窗的读数阈值与切换 {#sec-ou-appc-harmonic-switches}
 
-同一十九零点窗的轴向读数还能辨认窗内质量。校准误差会改变最先共享报告的两种制备。 [同一十九零点窗的轴向读数](appendix-a-transfer-spectrum.md#ou-axial-nineteen-window-switch)
-
-同一个窗口也可用[第 3.4 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4)的费耶尔读数考察。下面沿用完整读数 $I_\eta$ 和保留中点配对的读数 $J_\eta$。
-
-改用局部调和权，将 $\gamma_j/(1/4+\gamma_j^2)$ 在十九零点窗内归一化，并以相应的占据对角为阈值。在 $\eta=10^{-3}$ 时，完整读数与仅保留对角及中点配对的读数分别首次严格过阈于 $111532$ 和 $111535$。把带宽降至 $0.000999992750$ 的过程中，完整读数先切换，次序与等权情形相反。两处临界带宽分别为 $\eta_I^{\mathrm{harm}}\in(0.000999997267,0.000999997268)$ 与 $\eta_J^{\mathrm{harm}}\in(0.000999992819,0.000999992820)$。在 $\eta\le\eta_I^{\mathrm{harm}}$ 时，完整读数的首过半径升至 $111533$。在 $\eta\le\eta_J^{\mathrm{harm}}$ 时，中点读数的首过半径升至 $111536$。两次切换之间（$\eta_J^{\mathrm{harm}}<\eta\le\eta_I^{\mathrm{harm}}$），首过半径只差两个单位，整线孤立配对依旧相同。 若把严格阈值提高到 $[I_{0.001}(111532),J_{0.001}(111535))$ 内，完整读数的首过半径从 $111533$ 起步。带宽降至 $\ell=0.000999988$ 时，阈值低于 $I_\ell(111535)$ 则恰有两次切换，首过半径为 $111535$。阈值达到或超过 $I_\ell(111535)$ 则恰有三次切换，首过半径为 $111536$，相等时第三次切换恰在 $\ell$ 发生。半径 $111536$ 的读数随带宽严格递增，即使在 $\ell$ 处也比阈值区间的上端高出 $1.77569\times10^{-10}$ 以上。[首过半径区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3292#issuecomment-7250260870) [局部调和权区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241230555)
-
-固定这些局部调和权，把共同阈值提高到 $B+\epsilon$，也能把第一次与第二次切换的次序分开。记 $h=0.001$、$\ell=0.000999988$、$a=I_h(111532)-B$、$b=J_h(111535)-B$。当 $a\le\epsilon<b$ 时，完整读数与中点读数的起始半径分别为 $111533$ 和 $111535$。把带宽从 $h$ 降到 $\ell$，中点读数先完成第一次切换。若 $\epsilon\ge d=J_\ell(111536)-B\approx1.273323064\times10^{-10}$，两个读数都会完成第二次切换，此时完整读数先切换，两处临界带宽相差超过 $2.48\times10^{-9}$。在 $\epsilon=d$ 处，中点读数恰在 $\ell$ 切换，因为等于阈值不算严格通过。若 $a\le\epsilon<d$，完整读数仍会完成第二次切换，而中点读数在 $\ell$ 处仍以 $111536$ 为首过半径。整线积分始终只保留同一非对角碰撞。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3216)
-[C.11 双钟共同真空的绕数证书与临界计数](appendix-c-winding-vacua.md)
+[阅读十九零点窗的阈值推导](appendix-c-band-stability-and-flux.md#sec-ou-appc-harmonic-switches-details)。

@@ -988,10 +988,8 @@ $$
 
 ## 重复试次中的小相位辨识 {#ou-native-phase-trials}
 
-以首次点击辨认非零的小霍普夫相位时，独立重抽纵标与整次实验共用纵标所需的记录数有不同量级。 [两种抽样规则的检出概率与记录数](ch03-s04-s17-paired-first-click-detectors.md#ou-small-phase-detector-trials)
-
 ### 首次点击与观测时长 {#ou-first-click-refreshed-zero}
 
-在单探测器模型中，试验之间重抽纵坐标的概率与时延的平方成正比。[单探测器的重抽规则与生存概率估计](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+<a id="ou-first-click-log-horizon"></a>
 
-<a id="ou-first-click-log-horizon"></a>观测时长达到对数尺度时，高处零点可能改变首次点击的速率。[单探测器的对数时长推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [回到恒速计时与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[阅读重复试次的小相位辨识](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details)。

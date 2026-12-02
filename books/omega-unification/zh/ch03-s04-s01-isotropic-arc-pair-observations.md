@@ -989,6 +989,4 @@ $$
 
 ## 相关转角的计时 {#ou-isotropic-correlated-turns}
 
-转角余弦均值为零时，相关性仍允许直接计算平均钟差的上下界。将相继两对的余弦取为相反数，又能改变同一谱钟的读数。 [平均钟差的锐界与相关转角的谱读数](appendix-a-two-shape-tangent-clocks.md#ou-correlated-turn-clock-bounds)
-
-[回到恒速时钟与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[阅读相关转角的计时推导](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details)。

@@ -989,6 +989,4 @@ With an unknown preparation phase, whether a known gate preserves the clock equi
 
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns}
 
-When the mean turn cosine is zero, the mean clock excess admits sharp upper and lower bounds. Opposite cosines in consecutive pairs also change the spectral reading. [Sharp mean bounds and the signal from correlated turns](appendix-a-two-shape-tangent-clocks.md#ou-correlated-turn-clock-bounds)
-
-[Return to the constant-speed clock and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[Read the correlated-turn timing derivation](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details).
