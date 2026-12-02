@@ -112,3 +112,128 @@ N_-^2=1/2&:\quad q_-=1/3,\qquad R_-=5/3 .
 $$
 
 前一种测量给出 $N=\sqrt{3/8}\sqrt{4}=\sqrt{3/2}$，后一种给出 $N=\sqrt{3/8}\sqrt{4/3}=\sqrt{1/2}$。在 $x=1/2$，$p=0$，两剖面相接，测得的 $R=1$ 恰好恢复共同的钟速 $1$。
+
+## 七次有误差的阈值读数能确定什么？ {#ou-threshold-curvature-finite-probes}
+
+`ARGUED` 固定上述 $a<b<T$、$E>M$ 的模型，设慢路钟速 $N$ 对弧长 Lipschitz 连续。固定单位，假设可以准确施加正负振幅的仿射相对扰动。一次读数 $Y(f)$ 测量扰动场 $n(1+f)$ 的读齐预算下确界，绝对误差至多为 $\delta$。以下界对每组这样的误差都成立，常数可依赖于模型、严格间隙、Lipschitz 常数和探针形状。
+
+选一段含待测点 $s$、长为 $w$ 的慢路区间。把固定的单位高帐篷函数 $h$ 缩放到区间中间一半，令 $J=\int h^2\,ds\asymp w$。即使 $s$ 是端点，探针也支撑在慢路内部。以振幅 $u>0$ 估计 $Z=-D(h^2)$ 和 $B=B(h,h)$，再取比值与密度。
+
+$$
+\begin{aligned}
+\widehat Z_u&=\frac{Y(-u h^2)-Y(u h^2)}{2u},\\
+\widehat B_u&=\frac{Y(u h)-2Y(0)+Y(-u h)}{u^2},\\
+\widehat R&=\widehat B_u/\widehat Z_u,\qquad
+\widehat\rho=\widehat Z_u/J .
+\end{aligned}
+$$
+
+$Z=\int \rho h^2\,ds\asymp w$。因 $q,\rho$ 对弧长 Lipschitz 连续，$Z/J$ 与 $\rho(s)$ 相差 $O(w)$，$B/Z$ 的局部加权平均项与 $R(s)=2-q(s)$ 也相差 $O(w)$。上文的柯西–施瓦茨界使比值中的秩一项至多为 $O(w)$，故 $B=O(w)$。
+
+为何振幅差分的截断误差也含一个 $w$？取 $\psi=h$ 或 $h^2$，写 $H(e,t)=H(e,N(1+t\psi))$。消去阈值得标量方程
+
+$$
+F(e,t)=(e-m)H_e-H+ma=0,\qquad T(t)=H_e(e(t),t).
+$$
+
+在基点 $F_e=(E-m)H_{EE}=-(E-m)Q/E\ne0$。因 $\|\psi\|_\infty\le1$，严格间隙允许取与窗口无关的小振幅邻域，使被积式的各个固定阶导数有界且 $|F_e|$ 有正下界。固定 $e$ 时，含一次或多次 $t$ 微分的偏导只在窗口内积分，为 $O(w)$，纯 $e$ 偏导为 $O(1)$。沿 $F(e(t),t)=0$ 微分 $j$ 次，提出 $F_e e^{(j)}$ 后，每项都含显式 $t$ 偏导或较低阶的正阶 $e$ 导数。归纳得 $e^{(j)}=O(w)$，代回 $H_e$ 得 $T^{(j)}=O(w)$，对每个固定 $j\ge1$ 成立。
+
+因此两个中心差分的泰勒余项均为 $O(wu^2)$。按差分系数绝对值求和，读数误差分别至多为 $\delta/u$ 和 $4\delta/u^2$。当 $u$ 和 $\delta/(wu)$ 足够小时，$\widehat Z_u\ge Z/2$，故
+
+$$
+\begin{aligned}
+|\widehat R-R(s)|&\le C\bigl(w+u^2+\delta/(wu^2)\bigr),\\
+|\widehat\rho-\rho(s)|&\le C\bigl(w+u^2+\delta/(wu)\bigr).
+\end{aligned}
+$$
+
+用慢路内部的连续紧支撑截断函数 $0\le\chi\le1$ 标定 $\beta$。除去总长 $O(w)$ 的两端小段，令 $\chi=1$。因 $\int\rho\,ds=\beta T$ 且 $T>0$，取
+
+$$
+\widehat\beta=\frac{Y(-u\chi)-Y(u\chi)}{2uY(0)},\qquad
+\widehat N(s)=\frac{\widehat\beta}{c\widehat\rho}\sqrt{3-\widehat R}.
+$$
+
+截断函数损失的质量为 $O(w)$，全程中心差分的截断误差为 $O(u^2)$，故 $\widehat\beta-\beta=O(w+u^2+\delta/u+\delta)$。取 $w\asymp\delta^{1/3}$、$u\asymp\delta^{1/6}$。由于 $\rho$ 有正下界且 $3-R=1+q\ge1$，对充分小的 $\delta>0$，单点误差为 $O(\delta^{1/3})$。四次局部读数、一次基准读数，加上两次截断标定，共七次。若 $E$ 已知，用上文只含 $E,R$ 的逆式即可省去两次标定，因为固定模型上 $\min q>0$。
+
+全程取 $K$ 个等长区间，$w=L/K$，每段共用该段的一次估计，误差界覆盖整段及端点。三次全程读数可复用，故共需 $4K+3$ 次。取 $K=\lceil L\delta^{-1/3}\rceil$ 即得同阶一致误差。对小容差 $\eta$，按模型常数取 $K=O(\eta^{-1})$、$\delta\le c_0\eta^3$ 即可达到 $\eta$。
+
+若每个局部探针还可用精确半振幅测量，对 $\widehat Z,\widehat B$ 各用固定的 Richardson 组合 $(4C_{u/2}-C_u)/3$。上述隐式微分给出一阶差分所需的五阶和二阶差分所需的六阶振幅导数界 $O(w)$。组合消去 $u^2$ 项，截断误差降为 $O(wu^4)$，两种噪声放大率仍分别为 $O(1/u)$、$O(1/u^2)$。取 $w\asymp\delta^{2/5}$、$u\asymp\delta^{1/10}$，全程截断标定仍用普通中心差分，振幅改为 $\sqrt w$。所得单点及全程一致误差均为 $O(\delta^{2/5})$，单点共十一次，全程共 $8K+3$ 次，其中 $K=\lceil L\delta^{-2/5}\rceil$。
+
+## 固定振幅的三次读数能分辨多小的钟速差？ {#ou-threshold-curvature-fixed-amplitude}
+
+`ARGUED` 保持振幅不变，只缩小探针覆盖的弧段。提高与降低钟速所得的两个阈值差对局部钟速有不同的依赖。两者之比给出钟速与能量的比值，其中一个差再给出钟速本身。
+
+固定两弧、弧长、$c$、单位和整条已知快路剖面，因而 $a,m$ 及两个端点钟速已知。取一个正的 Lipschitz 参考剖面 $N_*$，其端点与快路相接，且有严格运动交点 $a<b_*<T_*$、$E_*>\max N_*$。前面的两根例子中任一候选均可作参考。选定 $\Lambda>\operatorname{Lip}(N_*)$ 和 $r>0$，未知慢路剖面的类为
+
+$$
+\mathcal N=\{N:N(0)=N_*(0),\ N(L)=N_*(L),\
+\|N-N_*\|_\infty\le r,\ \operatorname{Lip}(N)\le\Lambda\}.
+$$
+
+每次从同一 $N$ 出发，准确施加已知的仿射相对控制 $f$。允许慢路内部一切紧支撑连续函数 $\|f\|_\infty\le\varepsilon<1$，在快路上置零。唯一的观测是一个数 $Y(f)$，与剖面 $P=N(1+f)$ 的读齐阈值 $T_N(f)$ 相差至多 $\delta$。误差可逐次任取。此阈值是允许两钟独立选择日程时的预算下确界。以 $b(P)=\int ds/(cP)$ 记此时的慢路光行时。$t\le b(P)$ 时两路不能都走完，$b(P)<t\le T_N(f)$ 时都能走完但任何两表读数都不齐，$t>T_N(f)$ 时存在读齐的一对日程。
+
+如何使每个控制都可用？在 $E_*$ 两侧取已知的 $e_-<E_*<e_+$，使 $e_->\max(m,\max N_*)$。写 $F(e,P)=(e-m)H_e(e,P)-H(e,P)+ma$。因 $F(E_*,N_*)=0$ 且 $F_e=(e-m)H_{ee}<0$，在两端有 $F(e_-,N_*)>0>F(e_+,N_*)$。固定充分小的 $r,\varepsilon>0$，使 $n_-=\min N_*-r>0$、$n_+=\max N_*+r$ 满足 $(1+\varepsilon)n_+<e_-$，并使每个 $P$ 都保留上述两端异号和 $b(P)>a$，各不等式均留一致正余量。这种选择存在，因为 $\|P-N_*\|_\infty\le r+\varepsilon n_+$，而各积分的被积式在此能量区间上一致连续。下文固定这些已知界，令噪声趋零。
+
+每个 $P$ 都在 $(e_-,e_+)$ 内有唯一根 $E_P$。在整个能量区间上，$-H_{ee}=\int P\,ds/[c(e^2-P^2)^{3/2}]$ 有一致正下界，故 $-F_e$ 也如此。运动日程给出 $T_N(f)=H_e(E_P,P)>b(P)$。时间差有一致正下界，因为 $P\ge(1-\varepsilon)n_->0$ 且 $E_P\le e_+$。前述穿越论证将此根确定为读齐阈值。
+
+取 $0<u\le\varepsilon$ 并固定。将中间一半支撑的单位高非负帐篷 $\psi$ 从 $[0,1]$ 缩放到长 $w$ 的区间 $I$，得探针 $h$。测 $Y(0),Y(uh),Y(-uh)$。写 $E=E_N$ 为未扰动根，并令 $P_\pm=N(1\pm uh)$。为看清全程能量调整的影响，定义
+
+$$
+J(e,P)=\frac{H(e,P)-ma}{e-m},\qquad
+J_e=\frac{F(e,P)}{(e-m)^2}.
+$$
+
+在各自的根处 $J(E_P,P)=T_N(f)$ 且 $J_e(E_P,P)=0$。固定 $E$ 时，$F(E,P_\pm)-F(E,N)=O(w)$，因为只在 $I$ 上改变了有界的被积式。由 $-F_e$ 的下界，$|E_{P_\pm}-E|=O(w)$。在扰动后的根处展开 $J$，一次项消失，$J_{ee}$ 一致有界。因此
+
+$$
+T_N(\pm uh)-T_N(0)=J(E,P_\pm)-J(E,N)+O(w^2).
+$$
+
+右边的差只需在 $I$ 上积分。任选 $s\in I$，置 $n=N(s)$、$p=(n/E)^2$ 和 $S=E/[cn(E-m)]$。窗口内以 $n$ 代替 $N$ 的点态误差至多 $\Lambda w$，冻结能量的被积式对钟速的导数有界，故积分只再损失 $O(w^2)$。令 $\phi(k,p)=\sqrt{k^{-2}-p}$，以 $x$ 为单位区间坐标，定义两个已知函数
+
+$$
+\begin{aligned}
+A_+(p)&=\int_0^1[\phi(1,p)-\phi(1+u\psi(x),p)]\,dx,\\
+A_-(p)&=\int_0^1[\phi(1-u\psi(x),p)-\phi(1,p)]\,dx .
+\end{aligned}
+$$
+
+将 $H(E,kn)$ 的被积式写成 $E\phi(k,p)/(cn)$ 即得
+
+$$
+\begin{aligned}
+D_+&=\frac{Y(0)-Y(uh)}{w}=S A_+(p)+O(w+\delta/w),\\
+D_-&=\frac{Y(-uh)-Y(0)}{w}=S A_-(p)+O(w+\delta/w).
+\end{aligned}
+$$
+
+每个差的读数误差至多 $2\delta/w$，共用基准读数也满足此界。两项信号均保留对固定振幅 $u$ 的精确依赖。
+
+为何比值能分辨折点两侧？$p$ 落在已知紧区间 $I_p=[(n_-/e_+)^2,(n_+/e_-)^2]\subset(0,(1+u)^{-2})$。令 $W(k,p)=-\partial_k\phi=k^{-3}/\sqrt{k^{-2}-p}$。两个差分别在 $[1,1+u\psi(x)]$、$[1-u\psi(x),1]$ 上积分正核 $W$，再对 $x$ 积分。因此 $A_+,A_-$ 的对数导数各是 $\partial_p\log W=1/[2(k^{-2}-p)]$ 的加权平均。此量随 $k$ 严格递增，且 $\psi>0$ 的集合有正测度，故前一个平均严格大于后一个。于是 $R_u=A_+/A_-$ 在 $I_p$ 上有连续且严格为正的导数，其最小值为正。$S A_\pm$ 同样有一致正下界。
+
+当 $w+\delta/w$ 足够小时，两观测差均为正。令 $\Pi$ 为到闭区间 $R_u(I_p)$ 的最近点投影，将含噪比值截到可取范围，再由 $1/(cS)=n-m\sqrt p$ 还原钟速，得到
+
+$$
+\widehat p=R_u^{-1}\!\left(\Pi(D_+/D_-)\right),\qquad
+\widehat n=m\sqrt{\widehat p}+\frac{A_+(\widehat p)}{cD_+}.
+$$
+
+投影不扩大误差。由逆函数的 Lipschitz 界、$p$ 的正下界及两差的正下界，$|\widehat n-N(s)|\le C(w+\delta/w)$ 对整段的每个 $s$ 成立。即使 $p=1/2$ 也用同一逆式，无需另测 $E$。取 $w\asymp\sqrt\delta$，仅用三次读数即可将单个内部点的误差控制在 $O(\sqrt\delta)$。全程分为 $K=\lceil L/\sqrt\delta\rceil$ 个等长区间，取 $w=L/K$，各段使用自己的常值估计，两端直接填入快路的已知值。一次基准读数及每段两次带符号的读数，共 $2K+1$ 次，在 $[0,L]$ 上给出同阶的一致误差。
+
+## 自适应测量能否改进噪声指数？ {#ou-threshold-curvature-noise-lower-bound}
+
+固定内部点 $s_0$。钟速在该点可相差 $d$，而受影响弧段的长度只需与 $d$ 成正比。为估计任何一次阈值读数能看见多大变化，对类中两剖面置 $\Delta=N_1-N_0$、$N_t=N_0+t\Delta$，$0\le t\le1$。类是凸的。固定同一个允许控制 $f$，记 $P_t=N_t(1+f)$，$E_t$ 为其交点能量，$v_t=cP_t\sqrt{1-P_t^2/E_t^2}$。$P_t$ 的相对导数为 $\Delta/N_t$。沿驻值微分时能量导数项消失，故
+
+$$
+\begin{aligned}
+\frac{d}{dt}T_{N_t}(f)&=-\frac{E_t}{E_t-m}\int_0^L\frac{\Delta}{N_t v_t}\,ds,\\
+|T_{N_1}(f)-T_{N_0}(f)|&\le C_1\|\Delta\|_{L^1(ds)} .
+\end{aligned}
+$$
+
+可取 $C_1$ 为 $E_t/[(E_t-m)N_t v_t]$ 在上述范围的一致上界。正钟速和能量间隙使它有限，控制的支撑和振荡均不影响此界。
+
+取 $N_0=N_*$，选 $0<\kappa\le\Lambda-\operatorname{Lip}(N_*)$，加上帐篷 $\Delta(s)=\max\{d-\kappa|s-s_0|,0\}$ 得 $N_1$。当 $d\le r$ 且 $d/\kappa<\min(s_0,L-s_0)$ 时，两剖面均在类内，端点相同，帐篷面积恰为 $d^2/\kappa$。取 $d=\sqrt{2\kappa\delta/C_1}$，对充分小的 $\delta>0$，每个允许控制下的两个真阈值相差至多 $2\delta$。对每个 $f$ 总返回两阈值的中点，就得到两剖面共用的合法读数函数。任何确定性自适应方法在相同历史后选择同一控制，收到同一答复，归纳可知连停止时刻也相同。其共同估计在 $s_0$ 对至少一个剖面误差达 $d/2$，全程上确界误差也至少如此。
+
+因此在这个固定的非退化类上，对所有剖面和允许误差取最坏情形、再对仅询问阈值的确定性方法取下确界，所得误差在固定内部点和全程上确界范数下均为 $\Theta(\sqrt\delta)$。端点已知，那里单点误差为零。一致常数依赖于所固定的类、控制幅值和探针形状。

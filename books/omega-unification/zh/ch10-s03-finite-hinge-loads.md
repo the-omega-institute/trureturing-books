@@ -28,6 +28,8 @@ $$
 
 **PROVED / CERT.** 在常系数仿射度量变分下，每个铰链亏角始终为零。对任一常系数正定度量，经线性等距坐标变换，平直坐标链铺砌仍是欧氏铺砌。因此仿射亏角梯度的秩为 $0$，非负驻点锥为 $\mathbb R_{\ge0}^{50}$。均匀正负载可由有理振幅实现，并可由一个副本上的有理检验选出。下文的统一短边位移在仿射度量族之外联合改变环境独立的平方边长坐标。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
 
+**PROVED / CERT.** 对二维法向 Gram 矩阵求导可精确得到亏角的二阶导数。全部 $5000$ 个仿射—仿射分量为零。按每个铰链计入一个 $10\times5$ 混合块，以边掩码 $(7,11,13,14,15)$ 为重模坐标时，混合块和重模块分别有 $1668$ 与 $842$ 个非零分量。对于正价数权重 $w_4,w_6$，加权亏角平方泛函 $S_{\delta^2}=\frac12\sum_h w_h\delta_h^2$ 的 Hessian 的核恰是仿射空间，并在重模补空间上正定，其中三个重模特征值等于 $24w_4+18w_6$。同一补空间上的归一化雷吉 Hessian 有五个负特征值，行列式为 $-81/16$。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
+
 在平直四维坐标链胞（$30$ 个四价面、$20$ 个六价面）上，把全部平方长为 $4/5$ 的短边统一增加 $\eta$ 而保持长边不变。逐面微分二面角得四价面 $d\delta/d\eta = 3$、六价面 $d\delta/d\eta = -3\sqrt{3}$，因此沿此形状变分的作用一阶导数（除去 $1/(8\pi)$）精确等于（[铰链负载驻点证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-hinge-load.py)）
 
 $$
@@ -202,6 +204,8 @@ $$
 三条辐射支在任意小的非零动量处均满足径向群速度 $d\Omega/dq = 1 + \tfrac{3}{2}\gamma q^2 + O(q^4) > 1$（超光速；轴向与对角线实分支碰撞端点分别为 $c = 4/5, c_A \approx 0.80890, c_D \approx 0.96098$）。泛型空间方向上的完整碰撞轨迹、留数符号分区以及相互作用洛伦兹量子化仍属开放问题（OPEN）。
 
 **PROVED / CERT / OPEN.** 在未修正的 $\alpha=2$ 背景上，时间反射使规范商成为关于 $W=2\cos(\omega+(k_1+k_2+k_3)/2)$ 的次数至多为三的实多项式。记 $c=\cos(\theta/2)$，其中 $\theta$ 为坐标轴 $(\theta,0,0)$ 或体对角线 $(\theta,\theta,\theta)$ 上共用的非零空间坐标。沿坐标轴，两条辐射支分别在 $c=4/5$ 和 $808901/10^6<c_A<808902/10^6$ 到达 $W=-2$。沿体对角线，两种偏振同时在 $960979/10^6<c_D<960980/10^6$ 到达 $W=-2$。沿面对角线 $(\theta,\theta,0)$，首次交叉发生于 $\cos\theta=13/18$，其物理半径严格小于轴向和体对角线的首次交叉半径。在这些直线上，正共动开弧上的简单时间交叉具有正动能斜率，时间反射使其符号反转。全方向的极值仍是开放问题。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
+
+**PROVED / CERT.** 面对角线上的 $W=-2$ 接触点在附近方向中给出严格的端点半径局部极小值，且 $1.52757298<2\arccos(13/18)<1.52757300$。沿体对角线，两个辐射偏振在存续区间内共有一个多项式根，因此三次判别式在任意小的正半径处恒为零而两个偏振仍在单位圆上。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
 
 ## 10.3.5 周期洛伦兹 $A_4^*$ 时延相图、未修改零移位稳定见证 $g_*$ 与局部稳定化的鬼模代价 {#sec-ou-ch10-lorentzian-lapse-phases-and-gstar}
 

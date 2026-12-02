@@ -146,6 +146,156 @@ Both carriers leave the same $A$ and reunite there at rest at the same event, us
 
 For a coherent two-dimensional internal spin space, one must additionally stipulate that propagation in the common rest Pauli frames follows the local equation of the [continuous spatial spin lift](#ou-body-holonomy-spin-timing), up to a scalar phase. Transport and stationary storage must introduce no decoherence, extra nonscalar rotation or residual entanglement with motion, and the right subsystem must undergo identity evolution. This condition gives the channel $\operatorname{Ad}(S_j)\otimes\operatorname{id}_R$ on arbitrary inputs and ancillas, with $S_j=\widehat S_0^\dagger\widehat S_j$; its overall sign and scalar phase cancel in that channel. The original $Z,S_j,Y^{-1},X$ construction, cubic population readout and fresh-call argument then apply exactly, still using one forward $S_j$ per call. Equality of classical gyroscope directions alone does not imply this coherent quantum interface or calibrate relative scalar phases in a path-superposition experiment. The result is an exact classical realization on the actual stopped geodesic loops and conditional reuse under the stated interface. Rounded round-sphere results retain their own curves and speed prescription; a physical qubit device requires independent dynamical justification.
 
+## Path order at equal clocks and full return {#ou-body-holonomy-path-order}
+
+`ARGUED / MODEL` Two actual waist loops generate paths with identical endpoints, complete clock profiles and signed $\operatorname{Spin}(3)$ returns at a shared base. Among iterated integrals of fixed spatial one-forms, the first separating degree is two for $AB,BA$ and three for $ABBA,BAAB$.
+
+### Actual geometry, common schedule and signed return
+
+Use the regular metric from the [totally geodesic waist and parallel meridian direction](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls).
+
+$$
+g_B=du^2+f(u)^2g_{S^2},\quad |u|<\frac{\pi}{4\sqrt2},\qquad
+f(u)=\frac{\sqrt2\cos(\sqrt2u)-1}{2}>0,\qquad
+r=f(0)=\frac{\sqrt2-1}{2}.
+$$
+
+Reflection $u\mapsto-u$ makes the waist sphere $u=0$ totally geodesic, and $f'(0)=0$ makes $e_0=\partial_u$ parallel along it. Choose orthonormal unit vectors $v_0,v_1,v_2$ in the direction sphere and fix $0<\epsilon<\pi/4$. At the common registered base $P=(0,v_0)$, let $A$ follow the short waist geodesics through
+
+$$
+v_0,\quad q=\cos\epsilon\,v_0+\sin\epsilon\,v_1,
+\quad z=\cos\epsilon\,v_0+\sin\epsilon\,v_2,\quad v_0.
+$$
+
+Set $Jv_0=v_0,Jv_1=-v_1,Jv_2=-v_2$ and $B=JA$, with orientation and leg order pushed forward by $J$. Letters here denote actual body paths. Read each word in chronological order from left to right. The triangles meet only at $P$ and lie in a small convex cap where $v_0\cdot v>0$. Their normal leg angles are $(\epsilon,b,\epsilon)$, where $b=\arccos(\cos^2\epsilon)<\pi/2$, and their actual leg lengths are $h=(r\epsilon,rb,r\epsilon)$. These are actual spatial geodesics, and the unit outward normal on the waist is $N=(0,v)$. The waist sphere has intrinsic curvature $r^{-2}$. Orient it so that $A$ has positive transport angle $\Omega$; Gauss–Bonnet gives $\Omega=r^{-2}\operatorname{Area}(A)$. Since $J$ preserves orientation and fixes $P$, both returns fix $e_0$ and rotate the same registered tangent plane through the same angle $\Omega$.
+
+The lift's sign also needs fixing. Choose a spin frame adapted to the meridian direction on the same regular coordinate neighborhood, continuously shrink both loops to the constant path as $\epsilon\downarrow0$, and lift from $+1$. Along the waist the connection preserves the parallel $e_0$, so the lifts lie in the same axial $\operatorname{Spin}(2)$ subgroup. Their projections agree and both start continuously at $+1$; hence exactly
+
+$$
+G_A=G_B=G_0,\qquad S_A=S_B=S_0,
+\qquad G_W=G_0^m,\quad S_W=S_0^m\quad(|W|=m).
+\tag{PO1}
+$$
+
+All terminal maps are expressed in the shared reference frame at $P$.
+
+`MODEL / ARGUED` Use the same smooth-stop schedule on each letter's three legs. On leg $k$ take $s_k(t)=h_k\sigma((t-t_k)/d_k)$ with the same $\sigma,K_1,K_2,V_*,A_*,\Gamma_*$ defined there, and set
+
+$$
+d_k=\max\{K_1h_k/V_*,\sqrt{\Gamma_*^3K_2h_k/A_*}\},
+\qquad D=\sum_{k=1}^3d_k.
+$$
+
+Stop smoothly at every vertex and letter junction, with speed and all its derivatives zero. The time-parametrized path is smooth and its spatial image piecewise regular. The schedule obeys the speed and proper-acceleration caps. The torque-free gyroscope's rest-frame map is exactly (PO1). [Smooth-stop schedule and gyroscope transport](#ou-body-holonomy-stopped-fermi-walker) In the ultrastatic model $-c^2dt^2+g_B$, any two positive words of length $m$ have the same speed $v(t)$ at every common time $0\le t\le mD$. Their complete reference and moving-clock profiles are therefore
+
+$$
+t_{\rm ref}(t)=t,\qquad
+\tau(t)=\int_0^t\sqrt{1-v(a)^2/c^2}\,da.
+\tag{PO2}
+$$
+
+Normal clocks also agree pointwise in time. List all legs chronologically; let $k$ be the current leg, $\theta_k(t)$ its traversed normal angle, and $\theta_j\in\{\epsilon,b\}$ the completed leg angles. The per-leg reset clock and fixed-base potential are
+
+$$
+C_{\rm leg}(t)=\sum_{j<k}-\log\cos\theta_j
+-\log\cos\theta_k(t),\qquad
+U_P(t)=-\log\bigl(N_P\cdot N_{\gamma_W(t)}\bigr).
+\tag{PO3}
+$$
+
+$J$ preserves arc length, the normal overlap with each leg's start, and $N_P$. Equal-length words run at the same progress within their current blocks at each time, so both profiles in (PO3) agree. Every overlap is positive. Each completed letter adds $-4\log\cos\epsilon>0$ to $C_{\rm leg}$ and resets $U_P$ to zero.
+
+### Normalized order integrals and a four-dimensional recorder
+
+Inside one leg of $A$, choose a small tubular neighborhood disjoint from $B$, a forward coordinate $\xi$ along the leg, and a nonnegative smooth cutoff $\chi$ with $\int_A\chi\,d\xi>0$. Extend $\widetilde\alpha=\chi\,d\xi$ by zero to the spatial neighborhood. Choose $\widetilde\beta$ likewise on a private leg segment of $B$. Fix once and for all
+
+$$
+\alpha=\frac{\widetilde\alpha}{\int_A\widetilde\alpha},\qquad
+\beta=\frac{\widetilde\beta}{\int_B\widetilde\beta},\qquad
+\int_A(\alpha,\beta)=(1,0),\quad
+\int_B(\alpha,\beta)=(0,1).
+$$
+
+The same dimensionless calibration applies to every candidate word. For fixed smooth spatial one-forms $\omega_1,\ldots,\omega_d$ define
+
+$$
+I_{i_1\cdots i_k}(\gamma)=
+\int_{0<t_1<\cdots<t_k<T}
+\omega_{i_1}(\dot\gamma(t_1))\cdots
+\omega_{i_k}(\dot\gamma(t_k))\,dt_1\cdots dt_k,
+\qquad I_\varnothing=1.
+\tag{PO4}
+$$
+
+Assemble these coefficients into the noncommutative word series $\mathcal S_\omega(\gamma)$. Splitting the integration simplex gives Chen's concatenation identity $\mathcal S(\gamma\delta)=\mathcal S(\gamma)\mathcal S(\delta)$. For the fixed $(\alpha,\beta)$, write $X,Y$ for the formal letters. The other form vanishes on each entire block, so single-variable integration gives $\mathcal S(A)=e^X,\mathcal S(B)=e^Y$, with coefficient $1/k!$ for a letter repeated $k$ times. Thus $I_{\alpha\beta}(AB)=1$ and $I_{\alpha\beta}(BA)=0$, although all the specified clocks and full returns agree. Degree-one integrals of any fixed forms simply add, so they cannot distinguish $AB/BA$.
+
+The words $ABBA$ and $BAAB$ agree through degree two for every fixed family of spatial one-forms. For any such finite family, write the two block series as $1+a+a_2+\cdots$ and $1+b+b_2+\cdots$, with subscripts indicating homogeneous degree. Both $ABBA$ and $BAAB$ have degree-one part $2(a+b)$ and degree-two part
+
+$$
+2(a_2+b_2)+a\otimes a+b\otimes b
++2(a\otimes b+b\otimes a).
+\tag{PO5}
+$$
+
+This identity holds for arbitrary fixed forms and retains the within-block degree-two integrals. For the chosen local forms the series are $e^Xe^{2Y}e^X$ and $e^Ye^{2X}e^Y$, giving exactly
+
+$$
+I_{\alpha\beta\alpha}(ABBA)=2,\qquad
+I_{\alpha\beta\alpha}(BAAB)=0.
+\tag{PO6}
+$$
+
+`MODEL / ARGUED` Let $E_{ij}$ denote the $4\times4$ matrix units and put $M_\alpha=E_{12}+E_{34}$ and $M_\beta=E_{23}$. The mathematical recorder has $H(0)=I_4$ and the right-multiplication equation
+
+$$
+dH=H(M_\alpha\alpha+M_\beta\beta),\qquad
+H_{14}(T)=I_{\alpha\beta\alpha}(\gamma).
+$$
+
+All products of four generator matrices vanish, and the only nonzero triple product is $M_\alpha M_\beta M_\alpha=E_{14}$, so there is no higher-order remainder. Multiply the block outputs $I_4+M_\alpha,I_4+M_\beta$ in chronological order to obtain
+
+$$
+H_{ABBA}=\begin{pmatrix}1&2&2&2\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix},\qquad
+H_{BAAB}=\begin{pmatrix}1&2&2&0\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix}.
+\tag{PO7}
+$$
+
+The recorder samples $\alpha,\beta$ along the route. A cyclic shift of two letters exchanges $ABBA$ and $BAAB$ when the start can be reset at $P$. Equation (PO7) uses a fixed start event, initial state and spatial registration.
+
+### No fixed truncation degree suffices at unbounded word length
+
+Take the positive Thue–Morse words $U_0=A,V_0=B$ and recursively $U_{n+1}=U_nV_n,V_{n+1}=V_nU_n$. Write $[w]F$ for the coefficient of word $w$ in series $F$, and $[a,b]=ab-ba$ for the commutator. For each $n\ge1$ both words have length $2^n$, and every fixed finite family of spatial one-forms has identical iterated integrals through degree $n$. For the chosen $(\alpha,\beta)$, the first separating degree is exactly $n+1$, with
+
+$$
+[X^nY]\bigl(\mathcal S(U_n)-\mathcal S(V_n)\bigr)
+=(-1)^{n-1}2^{(n-1)(n-2)/2}\ne0.
+\tag{PO8}
+$$
+
+Here is a proof retaining the within-block integrals. Write $P_n=\mathcal S(U_n),Q_n=\mathcal S(V_n),D_n=P_n-Q_n$. Concatenation gives
+
+$$
+D_{n+1}=P_nQ_n-Q_nP_n=D_nQ_n-Q_nD_n.
+$$
+
+$D_1$ has no degree-one part and degree-two part $[a,b]$. If $D_n$ has degree at least $n+1$, the formula raises the degree again: constant terms cancel and the remaining products have degree at least $n+2$. This proves the common lower degrees for any fixed family. For the local forms, $(Q_n)_1=2^{n-1}(X+Y)$. With $d_n=(D_n)_{n+1}$,
+
+$$
+d_1=[X,Y],\qquad d_{n+1}=2^{n-1}[d_n,X+Y].
+$$
+
+Each word contains $2^{n-1}$ copies of $A$, so all pure $X$ coefficients agree. If $c_n=[X^nY]d_n$, the pure $X^{n+1}$ term from right multiplication vanishes, and left multiplication contributes only $-2^{n-1}c_n$. Starting from $c_1=1$ proves (PO8), including equality at every lower degree and a nonzero difference at this degree. Thus for any fixed $k$, choosing $n\ge\max(1,k)$ gives distinct actual paths matching endpoints, (PO1)–(PO3), and all fixed-form integrals through degree $k$. The paths stay in the same cap. Their lengths and durations are $2^n$ times the single-block values. This also gives an obstruction for recorders whose generator products vanish beyond degree $k$.
+
+### Equivalence scope, sources and the TFT interface
+
+Orientation-preserving reparametrization preserves (PO4) by change of variables. Stationary intervals contribute zero. For a fixed sequence $i_1,\ldots,i_k$, use the $(1,k+1)$ entry of transport for the connection $\sum_{j=1}^k E_{j,j+1}\omega_{i_j}$. The sole product contributing to that entry uses the $k$ consecutive matrix units in order. Under a smooth homotopy with differential of rank at most one, the connection pulled back to the homotopy rectangle has zero curvature. Flat transport on the rectangle and constant endpoint tracks give the same entry along both paths. Thus (PO6) and (PO8) separate their respective pairs even up to endpoint-fixed thin homotopy.
+
+For Chen concatenation and the signature background for bounded-variation paths, see Hambly–Lyons, *Uniqueness for the signature of a path of bounded variation and the reduced path group*, *Annals of Mathematics* **171** (2010), 109–167, [DOI:10.4007/annals.2010.171.109](https://doi.org/10.4007/annals.2010.171.109). The related $k$-binomial Thue–Morse separation is due to Ochsenschläger; see Lejeune–Leroy–Rigo, [arXiv:1812.07330, Lemma 30](https://arxiv.org/abs/1812.07330), *JCTA* **176** (2020), 105284, [DOI:10.1016/j.jcta.2020.105284](https://doi.org/10.1016/j.jcta.2020.105284). That lemma concerns scattered subsequences. Formula (PO8) includes within-block integrals with factorial denominators.
+
+Compared with the [address-55 loops with identical per-leg clocks](appendix-g-s-arc-common-native-readout.md#ou-actual-rational-loop-order-address) and the [minimal four-vertex, five-edge graph with noncommuting returns](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-theta-minimal-spin-carrier), the return matrices themselves agree here. The [coherent central transfer](appendix-a-actual-normal-frame-dynamics.md#ou-actual-central-transfer) retains a sign missed by the projected frame; this construction matches that sign too. The [finite Stokes test for directed transfer](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-bend-redshift-potential) reads a one-form's loop period; (PO5) further matches degrees one and two for every fixed one-form family.
+
+In the later [exact flagged TFT identity (FP3)](#ou-body-holonomy-finite-phase-parity), under the original coherent spin interface, retaining the same arithmetic base law, calibration, slot targets and registered frame makes words of equal length share $G=G_0^m$ and hence the entire $\Theta_G$, including its action with arbitrary auxiliary systems. Its $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ depends on the path through $G$. Even the [seven global linear means](#ou-body-holonomy-seven-linear-global), which recover the full matrix with its signed gain, cannot separate these histories; (PO7) adds a record of the route. The frozen classical critical-line theorem [@thm-ou-ch03-imported-rh] supplies $\operatorname{Re}\rho=1/2$ for the arithmetic law. Equations (PO1)–(PO8) use the actual metric, waist symmetry and the specified schedule. [Common RH arithmetic investigation](https://github.com/the-omega-institute/trureturing-books/issues/3967)
+
 ## The fixed pair and the call-budget theorem {#ou-body-holonomy-call-theorem}
 
 Use G.12's actual one- and two-join routes and their common direct return, with $X=1$ and $M=Y=1/10$. At each scale $\eta$ fix the two registered alternatives $G_1,G_2$. Choose known orthogonal unit vectors $v,w$ with $n=v\times w=L^{-1}d/\|L^{-1}d\|$. Fix an admissible $\lambda>0$ and set $y_0=v,z_0=w$ in the forward composite $XY^{-1}(S_jZ)$: use left slot coefficients $x=\lambda w$, $y=\lambda v$, $z=\lambda w$, keeping all right phases at $\pi/2$ before inversion of the middle label. These phases are common to both alternatives. Put
@@ -449,6 +599,196 @@ ensures $L\ge|\kappa_T|/2$ and error at most $\epsilon$ in (FR3) on the same eve
 For the actual pair $G_1,G_2$, a common nonzero gain preserves each linear contrast: $\mu_{ad}(G_2)-\mu_{ad}(G_1)=\kappa_T(G_2-G_1)_{ad}$. Put $n_0=v\times w$. The preceding geometry gives $|n_0\cdot(b_2-b_1)|=|w^{\mathsf T}(G_2-G_1)v|=k\eta^2+o(\eta^2)$. To estimate all eighteen entries with a shared reference, retain $n$ calls per group, replace $20$ by $38$ in $r_n$, and use $19n$ calls in total. Entrywise error $E$ bounds the paired contrast error by $6E$ for any unit $v,w$, since each matrix error has operator norm at most $3E$. A sufficiently small $E=O(\eta^2)$ resolves the geometric gap with sufficient per-group budget $O(|\kappa_T|^{-2}\eta^{-4}\log(1/\delta))$; recovering its leading coefficient requires $E=o(\eta^2)$. The drift error $d/|\kappa_0|$ must likewise be at most a sufficiently small constant times $\eta^2$; preserving the leading coefficient requires $o(\eta^2)$. This guarantee does not inherit the optimal constant below for supplied pair calibration.
 
 The reference supplies an independent measurement of the gain, not the three separate $m_a$. Compared with supplying their exact values, it adds reference samples and denominator uncertainty. In the exact all-entry population model $M=\kappa_TG$ with $G\in SO(3)$, the determinant promise already gives $\det M=\kappa_T^3$ and the signed gain $\kappa_T=\sqrt[3]{\det M}$. The identity reference provides independent calibration rather than first establishing identifiability in that complete population model. These are written deductions within the specified interface.
+
+### Four fixed scalars recover the rotation and signed gain {#ou-body-holonomy-four-scalar-inverse}
+
+**MODEL / ARGUED** Full rotation recovery near the identity can dispense with the separate identity reference. Retain the four fixed settings $G_{11},G_{21},G_{31},G_{32}$ in the table above, with one population mean per setting. The common base law, independent slots and fresh calls, and definition of the middle sign before inversion of all six phases remain required. Write
+
+$$
+y=(a,b,c,d)=\kappa(G_{11},G_{21},G_{31},G_{32}),\qquad
+\kappa=\kappa_T=m_1m_2m_3/8\ne0,
+\qquad \mathcal U=\{G\in SO(3):G_{11}>0,\ G_{33}>0\}.
+\tag{FS1}
+$$
+
+This is a local inverse for [#5709's common-gain settings](https://github.com/the-omega-institute/trureturing-books/pull/5709): the unit length of the first column determines the gain magnitude, and the two positive signs select the gain sign and remaining rotation branch. The data estimate the gain; the controller neither receives its value nor recovers the three $m_a$ separately.
+
+**Exact image and recovery in both directions.** First treat the nonzero gain as an independent parameter in any specified set $K\subset\mathbb R\setminus\{0\}$. The map (FS1) is a bijection from $\mathcal U\times K$ onto exactly
+
+$$
+\mathcal Y_K=\{(a,b,c,d):a\ne0,\ d^2<a^2+b^2,
+\ \operatorname{sgn}(a)\sqrt{a^2+b^2+c^2}\in K\}.
+$$
+
+The physical mean model requires $|\kappa|\le1/8$; a fixed base law further restricts $K$ to the singleton $\{\kappa_T\}$. The larger algebraic image does not assert that every gain is realized by an actual finite zero catalogue. For any $y$ in the image, define
+
+$$
+\begin{aligned}
+h&=\sqrt{a^2+b^2+c^2},&\quad \kappa&=\operatorname{sgn}(a)h,\\
+u&=(u_1,u_2,u_3)=(a,b,c)/\kappa,& t&=d/\kappa,\\
+D&=1-u_3^2,& q&=\sqrt{1-u_3^2-t^2}>0,\\
+v&=\left(\frac{-u_1u_3t-u_2q}{D},
+\frac{-u_2u_3t+u_1q}{D},t\right),& G&=(u,\ v,\ u\times v).
+\end{aligned}
+\tag{FS2}
+$$
+
+The three vectors in the final parentheses are matrix columns. The inequality $d^2<a^2+b^2$ gives $q>0$ and $D>0$, while $u_1=|a|/h>0$. Substitution gives $u\cdot v=0$, $\|u\|=\|v\|=1$, and $(u\times v)_3=q$, so the recovered $G\in\mathcal U$ reproduces all four means $y$. Conversely, the first column of any $G\in\mathcal U$ gives $h=|\kappa|$, and the sign of $a$ gives the signed gain. Its second column $v$ satisfies $v_3=t$, $u\cdot v=0$ and $u_1v_2-u_2v_1=G_{33}>0$; orthonormality also gives $G_{33}^2=1-u_3^2-t^2$. These two linear equations uniquely give (FS2), and orientation fixes the third column. This proves both directions with the square-root sign specified. All formulas are smooth on the stated open domain.
+
+The two positive signs supply branch information. With $H_1=\operatorname{diag}(-1,-1,1)$, the pairs $(G,\kappa)$ and $(GH_1,-\kappa)$ give the same four means but opposite $G_{11}$. The other rotation branch is obtained by replacing $q$ by $-q$ in (FS2): it preserves the first column and $v_3$, and has $G_{33}<0$. At $q=0$ the branches meet and inverse derivatives can diverge. At $\kappa=0$ all means vanish and the rotation cannot be recovered.
+
+**A confidence certificate from the measured first-column norm.** Fix $n\ge1$ and $0<\delta<1$ before sampling. Use $n$ independent fresh calls in each of the four groups, totaling $4n$; every score is still $FB\in\{\pm1\}$. Let $\widehat y$ be the four sample means and set
+
+$$
+r=\sqrt{\frac{2\log(8/\delta)}n},\qquad
+\widehat h=\sqrt{\widehat a^2+\widehat b^2+\widehat c^2},\qquad
+L=\widehat h-\sqrt3r.
+$$
+
+Hoeffding's inequality bounds each group's failure probability by $2e^{-nr^2/2}$. A union bound gives the simultaneous event $\|\widehat y-y\|_\infty\le r$ with probability at least $1-\delta$. Assume the true rotation lies in the explicit small neighborhood $\|G-I\|_F\le1/4$. Accept the plug-in estimate $\widehat\kappa,\widehat G$ from (FS2) only when
+
+$$
+|\widehat a|>r,\qquad L>0,\qquad
+\widehat u_3^2+\widehat t^2\le1/4
+\tag{FS3}
+$$
+
+where hatted variables use the same formulas. With probability at least $1-\delta$, every accepted output satisfies simultaneously
+
+$$
+\begin{aligned}
+|\widehat\kappa-\kappa|&\le\sqrt3r,&
+|\kappa|&\ge L,\\
+\operatorname{sgn}\widehat\kappa&=\operatorname{sgn}\kappa,&
+\|\widehat G-G\|_F&\le\frac{60r}{\widehat h},\qquad
+\frac{|\widehat\kappa-\kappa|}{|\kappa|}\le\frac{\sqrt3r}{L}.
+\end{aligned}
+\tag{FS4}
+$$
+
+This is a simultaneous guarantee at the predetermined sample count, not a probability renormalized conditional on acceptance. Failure of (FS3) supplies no precision certificate.
+
+The constant can be checked step by step. Put $E=r/\widehat h$. The condition $|\widehat a|>r$ certifies the sign. Normalizing the first column gives $\|\widehat u-u\|\le2\sqrt3E\le4E$, and division gives $|\widehat t-t|\le(1+\sqrt3)E\le3E$. Both true and estimated $(u_3,t)$ lie in the disk of radius $1/2$. Thus $D,\widehat D\ge3/4$ and $q,\widehat q\ge\sqrt3/2$. The square root has gradient norm at most $1/\sqrt3$ there, giving $|\widehat q-q|\le5E$. Write $p=(u_1,u_2)$, $Jp=(-u_2,u_1)$ and $N=qJp-u_3tp$. The bounds $\|p\|\le1$ and $|u_3t|\le1/8$ give $\|\widehat N-N\|\le13E$ and $|\widehat D-D|\le4E$. Since $N/D$ is the horizontal part of a unit second column, its error is at most $(4/3)(13+4)E$. Adding the vertical error gives $\|\widehat v-v\|\le26E$. The cross-product error is at most the sum of the two column errors, so the Frobenius error is at most $2(4+26)E=60E$.
+
+If $r\le|\kappa|/128$, the same simultaneous event guarantees acceptance in (FS3): $G_{11}\ge3/4$, $\widehat h\ge|\kappa|/2$, and
+$\| (\widehat u_3,\widehat t)\|\le\sqrt2/4+14/128<1/2$. Hence $\|\widehat G-G\|_F\le120r/|\kappa|$. For a target error $0<\epsilon\le1$, a sufficient rule is $r\le|\kappa|\min(1/128,\epsilon/120)$; the usable certificate remains the observed quantities (FS3)–(FS4). This gives sufficient budget $O(|\kappa|^{-2}\epsilon^{-2}\log(1/\delta))$. The frozen RH and fixed-frequency Landau inputs enter only through the previously established $|\kappa_T|\asymp(\log T)^{-3}$, giving sufficient budget $O((\log T)^6\epsilon^{-2}\log(1/\delta))$ along high-cutoff families. At the identity, writing $G=I+[\omega]_\times+O(\|\omega\|^2)$ gives first-order changes $(d\kappa,\kappa\omega_3,-\kappa\omega_2,\kappa\omega_1)$ in the four means. Thus inverse gain $1/|\kappa|$ for rotation recovery already appears in the differential.
+
+**In what sense is four minimal?** On a rotation neighborhood containing the identity and an independent open interval $J$ of nonzero gains, any fixed $k$ continuous scalar population means that permit exact joint recovery must give an injective map. Local rotation coordinates times $J$ form an open subset of $\mathbb R^4$. If $k<4$, pad the output with zeros in $\mathbb R^4$. This would be a continuous injection from that open set into $\mathbb R^4$. Invariance of domain requires its image to be open, contradicting its containment in a proper linear subspace. [Hatcher, *Algebraic Topology*, §2.B, Theorem 2B.3, p. 172](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=181). Together with (FS2), four is exactly sufficient in this open parameter model with independent gain.
+
+A fixed arithmetic catalogue supplies one number $\kappa_T$, not automatically an open interval; testing a known route pair is also not four-dimensional reconstruction. The lower bound does not cover adaptive settings, correlated observations across calls, or the information in a full vector or joint distribution; a three-dimensional vector is not one scalar. The adjacent [fixed angular probes](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-five-fixed-angular-probes) recover rotations up to inversion using different observation functions; [frame calibration with two native probes](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration) has its own report and drift assumptions. Here the useful reduction is full local rotation recovery from four preselected population means in the common-gain parity interface; the minimum counts in those other observation models retain their scopes.
+
+The actual G.12 family already satisfies $G_j-I=O(\eta^2)$, so sufficiently small $\eta$ places it inside the stated small neighborhood and positive branch. This gives no guarantee for all rotations. A fixed feasible finite $T$ still requires $m_1m_2m_3\ne0$, identical cutoffs cannot replace the common base law, and the multi-coordinate selector domain (FP1) retains its meaning. Each call still has one forward route transport; the four settings vary the selected singleton coordinates of the slots, the registered probes and the analyzer axes as prescribed in the table above. The [complete forward schedule](#ou-body-holonomy-full-forward-time), inverse-middle-slot Hamiltonian and [spin conditions for smooth stops](#ou-body-holonomy-stopped-fermi-walker) remain as specified. Equal predetermined call counts preserve the two routes' equal total clocks. No separate reference transport is needed, and this deduction assigns no hardware calibration or physical cost.
+
+### Global recovery from seven fixed linear means {#ou-body-holonomy-seven-linear-global}
+
+**MODEL / ARGUED; derived by hand, not formalized in this book.** Removing the local positive-branch promise changes the question: for $M=gG$, $G\in SO(3)$ and an independent unknown $g\in\mathbb R\setminus\{0\}$, how many fixed homogeneous linear scalars $L_i(M)$ permit global recovery of $(g,G)$? The answer is seven. We classify all differences, construct a two-dimensional kernel avoiding them, and prove that a three-dimensional kernel cannot do so. The count concerns reported scalar population means; primitive settings and finite-sample costs have separate counts.
+
+**Complete classification of differences.** Put $\mathcal S=\{gG:g\ne0,\ G\in SO(3)\}$, with singular values ordered as $s_1\ge s_2\ge s_3\ge0$. Then
+
+$$
+(\mathcal S-\mathcal S)\setminus\{0\}
+=\{A\ne0:s_1(A)=s_2(A)\ \text{or}\ s_2(A)=s_3(A)\}.
+\tag{GL1}
+$$
+
+For necessity, write $A=gR-hS$ and $Q=R^{\mathsf T}S\in SO(3)$. On its rotation axis and perpendicular plane, $(gI-hQ)^{\mathsf T}(gI-hQ)$ has eigenvalues $(g-h)^2$ and $g^2+h^2-2gh\cos\theta$, the latter twice. Thus two singular values agree. The gains $g,h$ may have opposite signs, in which case the repeated pair may be the smaller one.
+
+Conversely, if $A\ne0$ has repeated singular value $b\ge0$, an oriented singular value decomposition gives
+
+$$
+A=U\operatorname{diag}(b,b,a)V^{\mathsf T},\qquad U,V\in SO(3),\quad a\in\mathbb R.
+$$
+
+To obtain it, move the repeated pair to the first two positions and absorb the determinant signs of the two orthogonal factors of an ordinary singular value decomposition into the third diagonal entry. Thus $|a|$ is the remaining singular value, including at deficient rank. Set $H=\operatorname{diag}(-1,-1,1)\in SO(3)$. If $a\ne\pm b$, then
+
+$$
+\operatorname{diag}(b,b,a)=gI-hH,
+\qquad g=(a+b)/2,\quad h=(b-a)/2,
+$$
+
+Both gains are nonzero, and multiplication by $U,V^{\mathsf T}$ gives a difference of two signed scaled proper rotations. This includes rank one, $b=0,a\ne0$, and rank two, $a=0,b>0$. A rank-two matrix with unequal nonzero singular values is outside the difference set. In the remaining cases $a=\pm b$, necessarily $b>0$: the diagonal matrix is $bI$ or $-bH$, respectively. Each is some $sR$, which equals $2sR-sR$. Nonzero matrices with all three singular values equal therefore belong as well. This proves both directions of (GL1).
+
+**Seven forms that can be measured as means.** Define
+
+$$
+\begin{aligned}
+L(M)&=(M_{13},M_{23},M_{31},M_{32},M_{33},L_6,L_7),\\
+L_6&=(M_{11}-2M_{22})/3,\qquad
+L_7=(M_{21}+2M_{12})/3.
+\end{aligned}
+\tag{GL2}
+$$
+
+Its kernel is exactly the two-plane
+
+$$
+K=\left\{\begin{pmatrix}2a&-b&0\\2b&a&0\\0&0&0\end{pmatrix}:a,b\in\mathbb R\right\}.
+\tag{GL3}
+$$
+
+For $r=\sqrt{a^2+b^2}$, the first two columns are orthogonal with lengths $2r,r$. Every nonzero kernel element therefore has strictly distinct singular values $2r,r,0$. By (GL1), $L$ is injective on $\mathcal S$. Once $M$ is recovered, $g=\sqrt[3]{\det M}$ is the real cube root and $G=M/g$, without a positive-branch promise.
+
+**Why six fixed homogeneous linear scalars cannot suffice.** If a linear map $\mathbb R^{3\times3}\to\mathbb R^k$ is injective on $\mathcal S$, every nonzero matrix in its kernel must have three distinct singular values. Suppose the kernel contains a three-dimensional subspace $W$. Over $P(W)\simeq\mathbb{RP}^2$, let $\lambda$ be the tautological line bundle. The three everywhere distinct eigenvalues of $A^{\mathsf T}A$ have continuous spectral projections after normalization, giving eigenline bundles $V_1,V_2,V_3$ splitting the trivial rank-three bundle; rescaling a representative $A$ does not change these lines. The first two singular values are everywhere positive, so $U_i=A(V_i)$ for $i=1,2$ are also continuous line bundles. Set $U_3=(U_1\oplus U_2)^\perp$ to obtain another splitting of the trivial rank-three bundle. These definitions remain valid when $s_3=0$.
+
+The literature inputs are [Hatcher, *Vector Bundles & K-Theory*, Theorem 3.1 (naturality, the Whitney product formula and $w_1$ of the tautological line), Proposition 3.10 (classification of real line bundles by $w_1$, with tensor product corresponding to addition)](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf), and [*Algebraic Topology*, Theorem 3.19](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf):
+
+$$
+H^*(\mathbb{RP}^2;\mathbb F_2)=\mathbb F_2[x]/(x^3),\qquad w_1(\lambda)=x.
+$$
+
+Here is their precise use. In any splitting of a trivial rank-three bundle into three real lines, write their first classes as $a_ix$ with $a_i\in\{0,1\}$. The product formula requires
+
+$$
+\prod_{i=1}^3(1+a_ix)=1,
+\qquad \sum_i a_i=0,\qquad\sum_{i<j}a_ia_j=0.
+$$
+
+The degree-one coefficient permits zero or two ones; the degree-two coefficient excludes two. Hence all three $a_i$ vanish. Applied separately to the $V_i$ and $U_i$ splittings, this makes all their first classes zero. But evaluation $A\otimes v\mapsto Av$ gives a bundle isomorphism $\lambda\otimes V_1\simeq U_1$, since the largest singular value never vanishes. Consequently $w_1(U_1)=x+w_1(V_1)=x\ne0$, a contradiction. All bundles lie over the compact CW space $\mathbb{RP}^2$, satisfying the cited hypotheses. Thus the kernel has dimension at most two, and rank-nullity gives $k\ge9-2=7$. Construction (GL2) attains this bound.
+
+**Global stability and the zero-gain boundary.** Use Frobenius norm on matrices and Euclidean norm on outputs. For any allowed $M,N$, the stated normalization satisfies the sharp inequality
+
+$$
+\frac{1}{3\sqrt2}\|M-N\|_F
+\le\|L(M)-L(N)\|_2\le\|M-N\|_F.
+\tag{GL4}
+$$
+
+To derive the constant, let $\mathcal C$ be the repeated-singular-value set including zero. For any $A,B$, ordered singular values obey
+
+$$
+\sum_i(s_i(A)-s_i(B))^2\le\|A-B\|_F^2.
+$$
+
+Expand both sides and apply the trace inequality $\operatorname{Tr}(A^{\mathsf T}B)\le\sum_i s_i(A)s_i(B)$, obtained from singular value decompositions: absolute products of the cross-coefficients of two orthogonal matrices form a nonnegative matrix with row and column sums at most one by Cauchy–Schwarz; rearrangement then bounds the weighted sum. For $B$ in (GL3), the nearest repeated ordered triple averages an adjacent pair. Hence $\operatorname{dist}(B,\mathcal C)=r/\sqrt2=\|B\|_F/\sqrt{10}$. The displayed inequality gives the lower bound; matching singular vectors and replacing $(2r,r,0)$ by $(3r/2,3r/2,0)$ attains it.
+
+Put $A=M-N\in\mathcal C$ and $B=P_KA$, the orthogonal projection onto $K$. For every real $t$,
+
+$$
+\|A-tB\|_F^2\ge\frac{t^2}{10}\|B\|_F^2.
+$$
+
+Taking $t=10/9$ and using $\langle A,B\rangle=\|B\|_F^2$ gives $\|B\|_F^2\le(9/10)\|A\|_F^2$. Thus $\|P_{K^\perp}A\|_F\ge\|A\|_F/\sqrt{10}$. The seven orthonormal coordinates of $K^\perp$ are the first five entries and $3L_6/\sqrt5,3L_7/\sqrt5$. Therefore
+
+$$
+\|L(A)\|_2\ge\frac{\sqrt5}{3}\|P_{K^\perp}A\|_F
+\ge\frac{\|A\|_F}{3\sqrt2}.
+$$
+
+Every coordinate scale is at most one, also proving the upper bound in (GL4). The legal difference $A=\operatorname{diag}(1,1,0)=\tfrac12I-\tfrac12H$ has only its sixth output nonzero, equal to $-1/3$. Thus the lower constant cannot be improved.
+
+While (GL4) controls matrix recovery uniformly, rotation recovery requires gains bounded away from zero. For example, let two candidates $M=gG,N=hR$ satisfy $|g|,|h|\ge g_0>0$ and $e=\|M-N\|_F<g_0$. The segment joining them is invertible, since its operator perturbation from $M$ is smaller than $|g|$. Their determinants therefore have the same sign and $gh>0$. The identity
+
+$$
+e^2=3(g-h)^2+gh\|G-R\|_F^2
+$$
+
+gives $|g-h|\le e/\sqrt3$ and $\|G-R\|_F\le e/g_0$. If the observed vector has error at most $\epsilon$, any feasible fit whose residual is no larger than the true parameter's residual satisfies $e\le6\sqrt2\epsilon$ by (GL4). If only the true gain satisfies $|g|\ge g_0$, the condition $e<g_0/2$ still first ensures equal signs; the same identity then gives $|h|\ge g_0/2$ and $\|G-R\|_F\le\sqrt2e/g_0$. This states stability without prescribing another controller or optimization algorithm. As $g\to0$, the means for different rotations all approach zero, precluding a uniform rotation error bound across zero gain.
+
+**Bounded scores from the existing primitive settings.** Under the common base law and independent fresh calls, each entry score $S_{ad}=FB\in\{\pm1\}$ in the table above has mean $M_{ad}=\kappa_TG_{ad}$. The first five groups use their corresponding settings directly. Before each call in group six, independently select setting $11$ with probability $1/3$ and report $S_{11}$, or setting $22$ with probability $2/3$ and report $-S_{22}$. Group seven selects $21$ with probability $1/3$ or $12$ with probability $2/3$, reporting the unchanged score in either case. Conditional expectation gives exactly (GL2); every reported score remains in $\{\pm1\}$. The mixture selection may remain private. Apart from the seven group identities and final scores, native labels, phase toggles and individual slot signs remain hidden. This does not require first estimating and subtracting nine entry means, or knowing $\kappa_T$ to program the probabilities.
+
+Thus seven counts scalar means in this fixed homogeneous linear model, while this implementation's primitive menu still uses nine entry settings. Each call retains one forward transport, definition of the middle sign before inversion of all six phases, the common preparation/gate/readout durations and the coherent spin interface. Equal predetermined call counts preserve the actual routes' equal clocks. With a predetermined $n$ calls per group, Hoeffding and a union bound over seven groups bound the output error by $\sqrt{14\log(14/\delta)/n}$ with probability at least $1-\delta$. Together with (GL4), this gives a sufficient rotation-accuracy budget $O(|\kappa_T|^{-2}\epsilon^{-2}\log(1/\delta))$ for fixed group count and gains away from zero. The actual RH/Landau inputs still supply only $\kappa_T\ne0$ and its high-cutoff scale $|\kappa_T|\asymp(\log T)^{-3}$. Identical cutoffs cannot replace a common base law, and a fixed arithmetic catalogue does not automatically realize an arbitrary independent gain.
+
+**Comparison with established rotation representations.** With the gain sign known, six linear entries from the first two columns suffice: their lengths give $|g|$, the sign gives $g$, and a cross product completes the normalized rotation. They also suffice for a known nonzero gain. With both signs allowed, $(g,G)$ and $(-g,G\operatorname{diag}(-1,-1,1))$ have the same first two columns, so these six entries fail injectivity. The six-dimensional representation of [Zhou et al., *On the Continuity of Rotation Representations in Neural Networks*, Section 4.2, Cases 3–4](https://arxiv.org/html/1812.07035#S4.SS2) uses two columns and orthogonalization; its five-dimensional reduction also uses a nonlinear projection. These do not supply five or six homogeneous linear means on the full signed-gain domain. The present result connects the [nine-entry common-gain interface](#ou-body-holonomy-single-reference) to the [local four-mean branch](#ou-body-holonomy-four-scalar-inverse). Seven is a lower bound for this global fixed linear population model, without imposing a hardware-setting, adaptive-experiment, general nonlinear-observation or universal physical-interface lower bound.
 
 ### Actual separation and call budgets for calibrated directions {#ou-body-holonomy-calibrated-parity-budget}
 
