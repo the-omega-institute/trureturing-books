@@ -188,6 +188,34 @@ Substitution in the equation for $B$ gives $\ell(t_*)-\ell(t_2)=[K_t(U)-K_t(0)]\
 
 ---
 
+### Finite radial witnesses and the least Toeplitz eigenvalue {#sec-ch31-9-cayley-toeplitz-resolution}
+
+`ARGUED` Suppose a Cayley spectrum as above has maximal modulus $R>1$ at $k$ distinct nodes $Re^{i\theta_j}$ with aggregate weights $\alpha_j$. Let the other moduli be at most $r<R$ and their absolute weights sum to at most $M$. The radial gap exists because the nodes tend to $1$ at large height. Put $A^2=\sum_j|\alpha_j|^2$ and, for $k\ge2$, $d=\min_{i\ne j}|1-e^{i(\theta_i-\theta_j)}|$. Take $L=\max(1,\lceil4(k-1)/d\rceil)$, or $L=1$ for a singleton. In every block of $L$ consecutive lags starting at $K\ge0$, some $n$ satisfies
+
+$$
+|m_n|\ge R^n\left(A/\sqrt2-M(r/R)^K\right).
+$$
+
+The averaged Gram matrix of the outer phase exponentials has diagonal one and off-diagonal magnitudes at most $2/(Ld)$ by geometric summation. Its least eigenvalue is at least $1/2$ by the row-sum bound. At least one exponential sum therefore has magnitude at least $A/\sqrt2$. The rest of the spectrum contributes at most $MR^n(r/R)^K$. In particular, if $M(r/R)^K\le A/(2\sqrt2)$ and $R^KA/(2\sqrt2)>|m_0|+4\eta$, then one lag no later than $K+L-1$ certifies failure of the true two-point test for every reported entry error bounded by $\eta$. The observed certificate compares $|\widehat m_n|-\widehat m_0$ to $2\eta$. If the true gap exceeds just $2\eta$, every perturbed two-point inequality still fails, although this observed certificate may need a larger margin.
+
+Take classical RH as input, using the frozen declaration in [@conj-riemann-hypothesis] to write each nontrivial zero as $\rho=1/2+i\gamma$. Let $\mu_n$ be the least eigenvalue of $(m_{j-k})_{0\le j,k<n}$. The node measure has positive weights and infinitely many distinct nodes, so each $\mu_n>0$. The ordinary zero count gives the upper bound
+
+$$
+\log\mu_n\le-2n\log n+2n\log\log n+O(n).
+$$
+
+For the upper bound put $H=\lfloor n/\log n\rfloor$. Annihilate all distinct conjugate pairs through height $H$ with a polynomial $P$ of degree $n-1$, and put its remaining order at $z=1$. The positive-ordinate count with multiplicity guarantees the degree budget. There is no central ordinate, since the positive alternating Dirichlet eta sum at $1/2$ equals $(1-\sqrt2)\zeta(1/2)$. For a conjugate pair at height $\gamma$ the two Cayley distances multiply to at most $1/(\gamma^2+1/4)$ on the tail, and to $4\gamma^2/(\gamma^2+1/4)$ at $z=-1$. Each zero factor at $1$ costs at most $(2H)^{-1}$ in the normalized ratio $|P(z_\rho)/P(-1)|$. Hence the squared ratio is at most $(2H)^{-2(n-1)}\exp(4\sum_{\gamma\le H}\log(H/\gamma))$, summing distinct positive ordinates. The exponent is $O(H\log H)=O(n)$ by partial summation. The total tail weight is $O(\log H/H^3)$ and $|P(-1)|^2\le n\|\operatorname{coeff}(P)\|_2^2$. This gives the upper Rayleigh bound.
+
+For the lower bound use [the band-limited Montgomery formula (1.5)](https://arxiv.org/abs/1406.5462). Its RH asymptotic for the fixed nonnegative test $f(u)=(\sin(\pi u/2)/(\pi u/2))^2$ gives only $O(V\log V)$ ordered pairs of ordinates through $2V$ separated by at most $h=2\pi/\log(2V)$. The test has Fourier support $[-1/2,1/2]$ and is at least $4/\pi^2$ on $[-1,1]$. The Montgomery weight is bounded below on these pairs. Both the pair sum and the zero count retain multiplicity, including pairs of equal ordinates.
+
+Partition $(V,2V]$ into successive bins of width $h$, with a possibly shorter last bin. For bin counts $b_j$, the ordinary zero count gives $\sum_j b_j\asymp V\log V$, while the pair bound gives $\sum_j b_j^2=O(V\log V)$. By Cauchy–Schwarz there are $\gg V\log V$ occupied bins. Keep one ordinate per occupied bin in the more frequent parity class. The selected ordinates are distinct and spaced at least $h$ apart. Taking $V=Cn/\log n$ with sufficiently large fixed $C$ supplies $n$ ordered Cayley nodes with distances at least $c|i-j|\log n/n^2$ and weights at least $cn^{-4}$. The $j$-th Lagrange coefficient norm is at most $2^{n-1}(n^2/(c\log n))^{n-1}/((j-1)!(n-j)!)$, which is bounded by $(C'n/\log n)^{n-1}$. Interpolation gives $\mu_n\ge cn^{-5}(C'n/\log n)^{-2(n-1)}$. Thus
+
+$$
+\log\mu_n=-2n\log n+2n\log\log n+O(n).
+$$
+
+Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses a proved restricted-support correlation formula under RH.
+
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
 As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:

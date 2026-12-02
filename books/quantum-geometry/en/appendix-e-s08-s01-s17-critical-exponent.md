@@ -9,7 +9,7 @@ $$
  \qquad (0<\delta<\delta_m).
 $$
 
-For seven and nine pages the lower bounds sharpen to $c_7\delta^3$ and $c_9\delta^4$, respectively. The nine-page construction below makes the latter order exact. For eight pages the optimized exponent lies in $[3,4)$.
+For seven and nine pages the lower bounds sharpen to $c_7\delta^3$ and $c_9\delta^4$, respectively. The nine-page construction below makes the latter order exact. For eight pages the optimized exponent lies in $[3,11/3]$.
 
 ## Maximizing books and orders of slack
 
@@ -273,7 +273,7 @@ $$
  \qquad (0<\delta<\delta_0).
 $$
 
-The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$ and $3\le p_8<4$. The exact exponent $p_8$ and its leading coefficient $a_8$ remain open. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$ and $3\le p_8\le11/3$. The exact exponent $p_8$ and its leading coefficient $a_8$ remain open. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
 ## Necessary limits for an eight-page deficit smaller than cubic order
 
@@ -344,6 +344,8 @@ At quartic order the pinned slacks would force two pairs of opposite critical pa
 For a semialgebraic eight-page arc with $p>3$, a page belongs to the terminal group when its pinned slack has order $a_i\ge p$. With exactly four terminal pages, the two limiting unoriented interval-pair lines make an angle strictly greater than $1/25$ radian and $p\le13/4$. The separation follows from the cap constraint on two latitudes at a finite shared endpoint. Two critical terminals have opposite orientations on the first pair's line, a critical terminal lies on the second pair's line, and the fourth terminal is noncritical. [The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
 
 With exactly three critical terminals, $p\le7/2$, including when the noncritical eighth page lies outside the terminal group. Thus $p>7/2$ requires two critical terminals with opposite axes, with at most one additional terminal, which is noncritical. Whether the optimized eight-page exponent exceeds three remains open. [The rate with three critical terminal pages](appendix-e-s08-s01-s18-s05-three-critical-terminal.md#sec-appe-round-k4-three-critical-terminal)
+
+If $p>7/2$, all eight limiting pages are critical. Three slack orders lie in $[p-2,2]$, three in $[p-1,p)$, and the two terminal axes are opposite. A right singular vector for the smallest singular value of the three actual early axes controls their pinned slacks simultaneously. For $p>11/3$ a turn near this direction improves all eight pages at one endpoint. Hence $p_8\le11/3$. [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 
 At the critical defect, seven planar critical pages on a regular heptagon and an axial page along the normal attain the pinned radius. The heptagon has no opposite pair of oriented axes, so this book cannot occur as a limit of a subcritical sequence with deficit $o(\delta^3)$. [The heptagonal construction](appendix-e-s08-s01-s18-s02-planar-heptagon.md#sec-appe-round-k4-planar-heptagon)
 
