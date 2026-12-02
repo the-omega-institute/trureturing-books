@@ -426,6 +426,21 @@ From $P$, address $273$ prepares $D$. Starting again at $P$, addresses $1,2310$ 
 
 One common gate and a fixed analyzer axis distinguish the two preparations when the instrument retains the full spinor until it applies the bilateral gate. If the instrument stores only the original qubit ray, its two input density matrices are identical and every measurement on that stored state has the same statistics. Apply address $1$ to each endpoint. The new Hopf directions are $(4i-3k)/5$ and $(4i+3k)/5$, respectively. A spin port along $+k$ has click probabilities $1/5$ and $4/5$. An absolute probability error below $3/10$ distinguishes them. At $3/10$ the midpoint reading $1/2$ fits both. A majority vote over seven independent ideal trials misclassifies either route with probability $521/15625$. This measurement compares geometric arcs between the specified native preparations. Physical time per instruction requires separate calibration.
 
+<a id="ou-fiber-twin-coordinate-decisions"></a>
+
+**How many copies distinguish the two routes if the observer can change native gates and coordinate probes after each reading?** `MODEL` Choose $Q=D$ or $E$ once with equal priors in the [direct-arc and right-corner experiment](#ou-fiber-right-corner-two-lifts). Each independent preparation repeats that same route, and each copy gives one port reading. Previous outcomes may select any native word $T(q)=Lq\bar R$, followed by measurement of $H_i(T(Q))$ along a signed coordinate axis. The click probability is always $(1+n\cdot Qm\bar Q)/2$ for signed coordinate axes $n,m$. Conjugation by a native rotor permutes these axes, so both word factors can be absorbed into the probe choices.
+
+`ARGUED` In the ordered basis $i,j,k$, the three columns of each conjugation $v\mapsto Qv\bar Q$ are
+
+$$
+R_D=\frac15\begin{pmatrix}0&-3&4\\0&4&3\\-5&0&0\end{pmatrix},\qquad
+R_E=\frac15\begin{pmatrix}0&3&4\\0&4&-3\\-5&0&0\end{pmatrix}.
+$$
+
+Corresponding entries are equal or have opposite signs with magnitude $3/5$. Each setting therefore produces a route-independent bit or the bit from a probe clicking with probabilities $1/5,4/5$, up to reversing the labels. Independent randomness simulates the first type, and a fresh outcome from the fixed probe supplies the second. Applying that simulation successively to the settings specified by each history reproduces any adaptive coordinate-probe experiment using the same number of fixed-probe copies. Address $1$ and the fixed $+k$ detector attain these probabilities.
+
+The equal-prior decision uses a majority vote with random tie breaking. Six copies give conditional error $181/3125$ on either route. Seven give $521/15625$. Extra copies may always be discarded, so seven is the minimum in this measurement class for error at most $5\%$ on both routes.
+
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
 Two spinors can point in the same direction on the base sphere while retaining a free fiber phase. Now suppose their base curves are already distinct. How much can a camera see if it records only some coordinates? `MODEL` Fix the instrument's fiber axis, or undo the action of a known right trigram on that axis. Write the outer semicircle at Cayley radius $R$ on the base sphere as $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$, where $c=(1-R^2)/(1+R^2)$, $s=\sqrt{1-c^2}$ and $-\pi/2\le\phi\le\pi/2$. Compare it with the equatorial trajectory $p_0$ at the same progress. Frozen classical RH sets $c=0$ at actual nontrivial zeros. Complex points away from the line serve as calibration inputs.
