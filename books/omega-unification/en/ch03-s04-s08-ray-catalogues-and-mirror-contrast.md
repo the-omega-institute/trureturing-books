@@ -863,6 +863,22 @@ where $M$ is the normalized width-one zero cosine mean. [Serial Bell return](#mi
 
 Indeed a harmonic contributes precisely when $b$ divides its order. At integral multiples of $\log p$, all three overlap and $5-4y+y^2=(2-y)^2+1$ keeps the net jump strictly downward. At $s=(\log n)/2$ an integer $n>1$ gives an upward jump for an odd prime-power exponent, a downward jump for an even prime-power exponent, and zero otherwise. Thus $n=2,4,6$ give all three outcomes even though the probability difference $\Delta$ is nonnegative throughout. Finite spectral prefixes are analytic and have zero derivative jump. [Poisson explicit formula and slope convention](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
+<a id="mirror-serial-bell-spectrum-inversion"></a>
+
+**Does the serial Bell contrast determine the original zero cosine mean?** `ARGUED` Use the same two path preparations at several delays and keep their spectral law fixed. Write $G(s)=1-M(s)$ and $Tf(s)=(2/5)f(2s)-(1/15)f(3s)$. The measured difference obeys $G=(72/5)\Delta+TG$. On bounded functions $\|T\|_\infty\le7/15$, and $0\le G\le2$. Iterating and collecting the orders of doubling and tripling gives, at each $s>0$,
+$$
+ G(s)=\frac{72}{5}\sum_{j,k\ge0}
+ \binom{j+k}{j}\left(\frac25\right)^j
+ \left(-\frac1{15}\right)^k\Delta(2^j3^k s).
+$$
+Thus the serial contrast at these delays determines the bounded solution uniquely. The calculation holds for finite catalogues as well as the full spectrum. [Three harmonics of the serial Bell contrast](#mirror-serial-bell-prime-aliases)
+
+Keeping $j+k<h$ for a positive integer $h$ uses exactly $h(h+1)/2$ distinct delays and the longest is $3^{h-1}s$. The omitted term is $T^hG$, of magnitude at most $2(7/15)^h$. If each measured difference $\Delta$ has absolute error at most $\eta$, the total error is at most
+$$
+ 2(7/15)^h+27\bigl(1-(7/15)^h\bigr)\eta .
+$$
+The finite coefficients have absolute sum $(72/5)\sum_{\ell<h}(7/15)^\ell$. Unique factorization makes the delays distinct, so independent additive errors aligned with their coefficient signs attain this noise term. For the infinite linear inversion the corresponding amplification is $27$. Each difference comes from two probabilities, so an error bound $\varepsilon$ on each of those probabilities allows $\eta=2\varepsilon$.
+
 <a id="mirror-three-axis-four-call-frame-calibration"></a>
 
 **Can the sample itself reveal how often three paths share an observation frame?** `MODEL` Use the [random frame partition](#mirror-native-redrawn-frame-three-path-law). Let $a$ be the probability of a single block, $r_{ij}$ the probability that $i,j$ share a block, and $R=\sum_{i<j}r_{ij}$. Redraw the partition and its independent uniform block rotations between trials. A repeated label within one trial supplies the same rotor with the same rotation sense. The intrinsic squared pair overlaps are $1/9$, and the intrinsic three-axis cycle $b_0$ is $+1/27$ or $-1/27$.
