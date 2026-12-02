@@ -45,6 +45,25 @@ $$
 两个零点的相位平均在原点光滑。完整正谱的高频尾部使 $1-\operatorname{Re}F(t)$ 的首项变为 $t\log(1/t)/(4W)$。四个采样位置共用的线性变化消去后，四点相对直线的偏离决定最难分辨的窗对。因此在短时间距下，把间隔减半，两零点实验的最小读数差相对于窗距约缩至四分之一，全正谱实验则约缩至一半。[两零点算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264136371) · [全正谱推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264561982)
 :::
 
+让同一条有理射线依次通过两扇窗，再交换窗的次序。在有限维有理坐标空间内，设两窗分别投到非正交有理向量所张成的直线。记其方向向量为 $u,v$，并令 $A=u\cdot u$、$B=v\cdot v$、$k=u\cdot v$。以输入 $x$ 的平方长度归一化，记先过 $u$ 再过 $v$ 的保留能量为 $E_{uv}(x)$。
+
+::: {.theorem #thm-rational-window-order-tie title="有理双窗的正能量同读" lean="D5/S3/Geometry/Distances/RationalWindowOrder.rational_order"}
+对每个非零有理输入 $x$，
+$$
+E_{uv}(x)-E_{vu}(x)=\frac{k^2}{AB(x\cdot x)}
+\left(\frac{(u\cdot x)^2}{A}-\frac{(v\cdot x)^2}{B}\right).
+$$
+存在使两次序保留相同正能量的有理输入，当且仅当 $A/B$ 是有理数的平方。
+:::
+
+取锚窗 $u=(1,0)$ 和半步窗 $v=(1,1)$。这时 $A/B=1/2$，实平面中的两条同读线斜率为 $-1\pm\sqrt2$，每条有理输入射线都能区分次序。区分所需的精度由射线的高度决定。
+
+::: {.theorem #thm-rational-window-half-step title="半步窗的高度锐界" lean="D5/S3/Geometry/Distances/RationalWindowOrder.sharp_half_step"}
+取非零整数输入 $(a,b)$，记 $H=a^2+b^2$。两次序的能量差绝对值至少为 $1/(4H)$。从 $(1,0)$ 出发迭代 $(a,b)\mapsto(2a+b,a)$，所得各对坐标互素，高度无界，并且每步都达到等号，有符号差依次正负交替。
+:::
+
+前三个高度 $1,5,29$ 分别给出能量差 $1/4,-1/20,1/116$。高度取这些值或递推的任一后续值时，即使允许使用高度更低的射线，也得不到更小的绝对差。
+
 在 $\mathbf{Math}_\Omega$ 的有理射线载体 $\mathbb{Q}^d$ 上，若取 $\mathcal{W}_M$ 的一组两两正交有理基 $\{u_1, \dots, u_M\}$（$i \neq j \implies \langle u_i, u_j\rangle = 0$，$u_j \neq 0$），则窗内投影分量 $P_{\mathcal{W}_M}\psi = \sum_{j=1}^M \frac{\langle \psi, u_j\rangle}{\langle u_j, u_j\rangle} u_j$ 与归一化记忆份额
 
 $$
