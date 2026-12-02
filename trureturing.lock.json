@@ -8342,6 +8342,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/AngularReadouts/StaggeredPulseCollision.pulse_collision": {
+      "module": "D5/S3/Geometry/AngularReadouts/StaggeredPulseCollision",
+      "name": "D5.S3.Geometry.AngularReadouts.StaggeredPulseCollision.pulse_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:6ee904d47640772b5a93b820bdb43c896b8fab7ad864877653dab867343f992c",
+      "line": 165,
+      "signature": "theorem pulse_collision (x v : ℝ) : CollisionLaw x v (firstHistory x v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
       "name": "D5.S3.Geometry.BooleanRotationCodebook.finite_codebook_lower_bound",
@@ -14314,6 +14327,45 @@
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
+    "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.frame_recovery": {
+      "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
+      "name": "D5.S3.Geometry.UnitQuaternions.BlindAxisFidelity.frame_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:67b65bcfb15ad81dcfd0b7b290e7e3a9d2ed7796faeb79ff62ffd46774ac83ab",
+      "line": 112,
+      "signature": "theorem frame_recovery (R : Table) (orth : Rᵀ * R = 1) : (∀ q : ℍ[ℝ], ∑ i, radius q (R i)=Quaternion.normSq q+2*q.re^2) ∧ ∀ q p : ℍ[ℝ], Quaternion.normSq q=Quaternion.normSq p → (∀ i, blindEq q p (R i)) → q.re^2=p.re^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.native_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
+      "name": "D5.S3.Geometry.UnitQuaternions.BlindAxisFidelity.native_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:67b65bcfb15ad81dcfd0b7b290e7e3a9d2ed7796faeb79ff62ffd46774ac83ab",
+      "line": 159,
+      "signature": "theorem native_obstruction : (∀ i, oblique i ⬝ᵥ oblique i=1) ∧ Matrix.det (oblique : Table)≠0 ∧ (∃ w v : List Address, (native w).re^2=1/4 ∧ (native v).re^2=0 ∧ ∀ i, blindEq (native w) (native v) (oblique i) ∧ radius (native w) (oblique i)=(![1/3,1/3,9/35] : Axis) i) ∧ ¬∃ decode : Axis → ℝ, ∀ w : List Address, decode (fun i => radius (native w) (oblique i))=(native w).re^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.phase_criterion": {
+      "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
+      "name": "D5.S3.Geometry.UnitQuaternions.BlindAxisFidelity.phase_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:67b65bcfb15ad81dcfd0b7b290e7e3a9d2ed7796faeb79ff62ffd46774ac83ab",
+      "line": 66,
+      "signature": "theorem phase_criterion (q p : ℍ[ℝ]) (n : Axis) : blindEq q p n ↔ radius q n=radius p n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
@@ -14404,6 +14456,28 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration",
+      "name": "D5.S3.Geometry.UnitQuaternions.TetrahedralLineCalibration.line_calibration_law",
+      "kind": "theorem",
+      "statement_id": "sha256:e9b149b325c593966f6ea946d6fdfafd5889b0a604f649a3cb38af9055cc0912",
+      "line": 357,
+      "signature": "theorem line_calibration_law (n : Axis) (p : Pose) : Calibration n p (reading n p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance",
+      "name": "D5.S3.Geometry.UnitQuaternions.TetrahedralMirrorVariance.mirror_variance_law",
+      "kind": "theorem",
+      "statement_id": "sha256:9957d3f17f2ed6c4ce52b74551a2f02dc4280cf0d48f537403d99b36add0fae1",
+      "line": 140,
+      "signature": "public theorem mirror_variance_law (s : Channel) : Agrees s (readout s)",
+      "axioms": []
     },
     "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_ambiguity": {
       "module": "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner",
