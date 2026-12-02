@@ -297,6 +297,7 @@
       - [E.8.1.13 Exact Octagon Reconstruction and Projection Constants and the Strict Finite-Graph Gap](appendix-e-s08-s01-s13-exact-octagon-constant.md)
       - [E.8.1.14 The König–Lewis–Lin Bound and Strict Gaps for Chordal Reconstruction](appendix-e-s08-s01-s14-all-dim-kll-chordal-gap.md)
       - [E.8.1.15 Round Quaternion Reconstruction on Four Vertices with and without an Exact Edge](appendix-e-s08-s01-s15-round-k4-fit.md)
+      - [E.8.1.16 Local stability of the shared edge](appendix-e-s08-s01-s16-round-k4-local-stability.md)
     - [E.8.2 Born weights, dynamics, and ensembles](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 Orbits, observers, and complex structure](appendix-e-s08-s03-orbits-and-structure.md)
 - [Appendix F Exclusion Balls, Face Polarity, and Spin-Factor Orientation Classification](appendix-f.md)

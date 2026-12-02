@@ -539,3 +539,34 @@ The exact rational products and positive Gram pivots are checked by the followin
 ~~~sh
 python3 books/omega-unification/replay/rational-spin-context.py
 ~~~
+
+### Six equal-clock traces determine tangent transport {#ou-actual-six-tangent-traces}
+
+`ARGUED` Use the actual four inverse-Gauss vertices with unit normals $N_i/\sqrt{50}$, where $N_i$ are $(1,7,0,0)$, $(-1,7,0,0)$, $(1,0,7,0)$, and $(1,0,0,7)$. Write $L=0120$ and $R=0130$. Reflection exchanging the third and fourth coordinates fixes the common edge and maps $L$ to $R$. It preserves each corresponding physical leg duration at common constant speed and each corresponding normal overlap. Thus the six words
+$$
+LLLL,\quad LLRR,\quad LRRR,\quad RLRL,\quad RRLL,\quad RRLR
+$$
+have identical ordered physical and normal clock data. [Actual inverse-Gauss loops and bilateral rotation](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+For a leg $i\to j$ use the positive normalization of $50+\overline{N_j}N_i$. In the closed based tangent coordinate $X=(N_0/\sqrt{50})Y$, the ambient bilateral product $X\mapsto AXB$ becomes $Y\mapsto B^{-1}YB$, since the base normal is fixed. Thus later factors multiply on the left in the lift. The unnormalized leg products for $L,R$ are $9800 A,9800 B$ with $A=(50,0,7,1)$ and $B=(50,0,-1,7)$. Both have norm squared $2550$. The integer word products $D_i$ using $A,B$ therefore give unit lifts $D_i/2550^2$.
+
+For a registered based unit return $q$, appending the $i$th control gives normalized tangent trace $[4(c_i\cdot q)^2-1]/3$, with $c_i=\overline{D_i}/2550^2$. The trace identity follows from the rotation of the imaginary quaternion space by conjugation. Exact rational calculation shows every four-row set spans. Every pair of complementary triples has normal lines with nonzero mutual inner product. The replay checks the fifteen four-row determinants and ten complementary cofactor-normal dot products modulo $101$. Conjugating all rows is a common orthogonal transformation, so those tests can use the $D_i$ directly.
+
+If $q,r$ have the same six traces, set $u=q-r$, $v=q+r$. Then $u\cdot v=0$ and $(c_i\cdot u)(c_i\cdot v)=0$ for each row. If both vectors are nonzero, assign every row to one of the vectors to which it is perpendicular. Each side has at most three rows by the four-row spanning property, so the two groups have three rows each. The two vectors then lie on complementary normal lines, which have nonzero mutual inner product. It follows that $r=\pm q$. This is precisely equality of registered tangent transport. For open paths with common endpoints, apply the same test after a shared closure.
+
+Six is minimal for fixed scalar continuation traces on the full unit-quaternion carrier modulo sign. Given at most five rows, split them into groups of sizes at most two and three. Choose nonzero $v$ perpendicular to the three-row group and nonzero $u$ perpendicular to $v$ and to the other group. The two vectors $(v+u)/\sqrt{|u|^2+|v|^2}$ and $(v-u)/\sqrt{|u|^2+|v|^2}$ give equal squared measurements and represent different rays.
+
+The same certificate gives a uniform separation bound. For orthogonal unit vectors $u_0,v_0$, write $b=\max_i|(c_i\cdot u_0)(c_i\cdot v_0)|$. Assign each row to a factor of magnitude at most $\sqrt b$. The replay bounds all three-row and four-row smallest nonzero singular values from below by $s_3=1/173$ and $s_4=1/700$. It bounds all complementary unit normal dot magnitudes from below by $c=3/100$. If a group has at least four rows then $s_4\le 2\sqrt b$. In a $3+3$ partition each assigned vector is within Euclidean distance $\sqrt{6b}/s_3$ of a choice of unit normal, by projecting onto the normal line and choosing its closest sign. Since $u_0,v_0$ are perpendicular, $c\le2\sqrt{6b}/s_3$. Thus $b\ge\min(s_4^2/4,c^2s_3^2/24)>1/900000000$. Applying this to the normalized difference and sum of $q,r$ gives
+$$
+\max_i\big|\operatorname{tr}(U_iU_q)/3-\operatorname{tr}(U_iU_r)/3\big|
+\ \ge\ \frac{\min(\|q-r\|,\|q+r\|)}{500000000}.
+$$
+Here $\|q-r\|\|q+r\|\ge\sqrt2\min(\|q-r\|,\|q+r\|)$ and the trace factor is $4/3$. The bound includes coincident rays by continuity.
+
+Twelve forward triangles per control give a stronger bound with the same six scalar readings. In chronological order take $(RRRRRRRLRRRR,RRRRLLLLLLLL,LRRRRRLLLLLR,LLRLLLLLRRLR,RRRRRRRRRRLL,LLLLLRRLRRRL)$. The rational Gram tests improve $s_3$ to $7/50$, $s_4$ to $1/25$ and $c$ to $13/20$. In the same formula the output gap is at least the projective chord divided by $1600$.
+
+For integer quaternions $X,Y\ne0$, the same observations give a direct ray test. Their equalities take the form $(D_i\cdot X)^2N(Y)=(D_i\cdot Y)^2N(X)$, using conjugated rows in the observation convention and squared norm $N$. Pick a row with $\beta=D_i\cdot X\ne0$ and let $\alpha=D_i\cdot Y$. Then $\alpha^2N(X)=\beta^2N(Y)$ and $\alpha\ne0$. The integer vectors $\alpha X-\beta Y$ and $\alpha X+\beta Y$ are orthogonal. Each row evaluates to zero on one of them by the same difference-of-squares identity. The complementary row proof implies one vector vanishes, giving integer ray multipliers. The converse follows by quadratic scaling.
+
+~~~sh
+python3 books/omega-unification/replay/rational-six-tangent-traces.py
+~~~

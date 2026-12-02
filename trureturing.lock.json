@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e1c12e772422a580c82f3d526230fcf6e55837b4",
-  "pinned_at": "2026-12-02T10:46:07Z",
+  "pinned_at": "2026-12-02T11:03:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14425,6 +14425,19 @@
       "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
       "line": 104,
       "signature": "theorem readout_energy_peak (m : Frame) : meanSquare m=(energy m+diagonalEnergy m)/16 ∧ energy m≤10*(peak m)^2 ∧ (energy m=10*(peak m)^2 ↔ twoAt m.x m.y (third m) (peak m) ∧ oneAt m.a m.b m.c (2*peak m))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision.aligned_collision": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision",
+      "name": "D5.S3.Geometry.WrappedGyroscope.MatchedRowCollision.aligned_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:dbf113224caaa0b9e61d2c152fec07626b4453a549ce51f2f5b26fbdbc09dfb8",
+      "line": 22,
+      "signature": "theorem aligned_collision (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (m : ℕ) (a b : E) (A B : Fin m → E) (hab : ‖a‖ = ‖b‖) (hdim : m < finrank ℝ E) : ∃ (R : E ≃ₗᵢ[ℝ] E) (K : Submodule ℝ E), R a = b ∧ finrank ℝ E ≤ finrank ℝ K + m ∧ (∃ x ∈ K, ‖x‖ = 1) ∧ ∀ x ∈ K, inner ℝ a x = inner ℝ b (R x) ∧ ∀ i, inner ℝ (A i) x = inner ℝ (B i) (R x)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31180,6 +31193,32 @@
       "statement_id": "sha256:d8102056d5853b3670560bdfb8d46ac2b1eff3453d139704995a7ee934e40795",
       "line": 236,
       "signature": "theorem halfline_rate_continuous_weight {damping exponent : ℝ} (he : damping ≤ 1 / 4) (hb : 0 < exponent) (hbe : exponent < damping) : ∃ K : ℝ, 0 < K ∧ ∀ weight : ℝ, 0 ≤ weight → weight ≤ 1 → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * infinite damping x) 2 positiveMeasure ∧ ∀ cutoff : ℝ, 0 < cutoff → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * weighted damping cutoff x) 2 positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖((x ^ (weight * damping) : ℝ) : ℂ) * (infinite damping x - weighted damping cutoff x)‖ ^ 2) ≤ K * cutoff ^ (-2 * exponent)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanMellinArithmetic.actual_mellin_limit": {
+      "module": "D5/S3/Weil/Analytic/NymanMellinArithmetic",
+      "name": "D5.S3.Weil.Analytic.NymanMellinArithmetic.actual_mellin_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:6e471f69a6d0494fc28cfb5516a272faa19225a282411f26d6916b7a3e6ed71e",
+      "line": 423,
+      "signature": "theorem actual_mellin_limit {e k : ℝ} (he0 : 0 < e) (he1 : e ≤ 1 / 4) (hk0 : 0 ≤ k) (hk1 : k ≤ 1) : ∃ hmem : MemLp (continuousSynthesis e k) 2 positiveMeasure, ∀ᵐ t ∂(volume : Measure ℝ), (𝓕 (logarithmicEquiv (hmem.toLp (continuousSynthesis e k))) : Lp ℂ 2 volume) (-t / (2 * Real.pi)) = mellinSymbol e k t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanMellinArithmetic.arithmetic_residual_norm_sq": {
+      "module": "D5/S3/Weil/Analytic/NymanMellinArithmetic",
+      "name": "D5.S3.Weil.Analytic.NymanMellinArithmetic.arithmetic_residual_norm_sq",
+      "kind": "theorem",
+      "statement_id": "sha256:6e471f69a6d0494fc28cfb5516a272faa19225a282411f26d6916b7a3e6ed71e",
+      "line": 454,
+      "signature": "theorem arithmetic_residual_norm_sq {e k : ℝ} (he0 : 0 < e) (he1 : e ≤ 1 / 4) (hk0 : 0 ≤ k) (hk1 : k ≤ 1) : ∃ hg : MemLp (continuousSynthesis e k) 2 positiveMeasure, ‖hg.toLp (continuousSynthesis e k) + target‖ ^ 2 = ∫ t, ‖1 / line 0 t + mellinSymbol e k t‖ ^ 2 ∂mellinMeasure",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

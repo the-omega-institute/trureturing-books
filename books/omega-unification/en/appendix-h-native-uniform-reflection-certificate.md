@@ -2,7 +2,7 @@
 
 The [short-lag affine proof for ordinary elapsed-time reflection](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-holding-reflection-detail) already gives a negative two-time pairing for every specified stationary component mixture. The [registered-body argument](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail) extends existence to polynomials in body coordinates, with times, coefficients, and degree allowed to depend on the preparation. Here we fix the same finite test on one known complete finite orbit before choosing the gain and weights. Select one distinguishable state, schedule four readings using the shortest holding time, and calibrate the coefficient using the longest holding time. This gives a strictly positive negative margin computable from the geometry.
 
-The following is `ARGUED` written mathematics within the existing `MODEL`. The proved frozen classical RH declaration in [@thm-ou-ch03-imported-rh] supplies the critical-line identity of the actual zeros. We reuse the affine proof, arbitrary-mixture existence result, and Hurwitz witness cited above. The additional results are uniform constants on the fixed orbit, exact finite interpolation, and consequences for errors, statistics, and correspondence maps. Physical preparation, instrument calibration, data, and independent experimental repetitions are not supplied.
+The following is `ARGUED` written mathematics within the existing `MODEL`. The proved frozen classical RH declaration in [@thm-ou-ch03-imported-rh] supplies the critical-line identity of the actual zeros. We reuse the affine proof, arbitrary-mixture existence result, and Hurwitz witness cited above. The additional results are uniform constants on the fixed orbit, exact finite interpolation, and consequences for errors, statistics, and correspondence maps. Finally, we construct a positive companion retaining the complete original addressed event law and recover the specified original time law exactly, explaining why this record correspondence still fails the full future-algebra intertwining requirement. Physical preparation, instrument calibration, data, and independent experimental repetitions are not supplied.
 
 ## The known orbit and the specified stationary preparation {#ou-native-uniform-preparation}
 
@@ -303,3 +303,225 @@ $$
 Thus $2c\varepsilon+\varepsilon^2<\Gamma$ suffices. Approximate probability, raw-clock, or reflection preservation requires its own proved errors for this same pairing, added to the total budget. Coordinate closeness alone cannot replace these contracts.
 
 Coarser observable algebras omitting the witness, other preparations, age-zero starts, other clocks, geometric $F$ or spatially twisted reflections, and targets without OS positivity pose different correspondence questions. AXIOM-$\Omega$ equal-time Gram positivity is likewise a different condition from elapsed-time reflection positivity. This result quantitatively excludes a specified unification route. A viable target correspondence, with an explicit account of which observable structures it preserves, still needs to be constructed and tested. The [randomized Hopf reading with positive reflection form](appendix-h-randomized-hopf-readout.md) and [positive transfer on the intrinsic body](appendix-h-actual-guarded-intrinsic-epoch.md) provide comparisons with different preparations and dynamics. They do not replace the unchanged original process here. This finite certificate does not complete physical unification.
+
+## A positive companion retaining the original event law, with exact recovery {#ou-native-marked-companion}
+
+Can complete event records survive in an auxiliary continuous-time process with ordinary reflection positivity? On the known finite orbit above, they can. Use the same original addressed kernel, replace actual holding durations by exponential waits, and match both the original event intensity and the complete normalized Palm word law. A change of time-cut preparation and a random clock then recover the entire $P_O^{\mathrm{comp}}$. We specify the probability, reflection, decoder, and clock below. Recovering original records and simultaneously preserving probability, the raw clock, ordinary reflection, and the full future algebra are different contracts.
+
+Keep the finite positive weights and finite gain above. To keep signs and multiplicities explicit, expand the original prior into the countable set $\Xi$ of all signed zero occurrences. Index each multiplicity copy separately, with ordinate $\gamma_\xi$ and original probability
+
+$$
+\rho_\xi=\frac{a_0}{Z_{a_0}(u_0)}
+\frac1{a_0^2+(u_0-\gamma_\xi)^2},\qquad
+\sum_{\xi\in\Xi}\rho_\xi=1.
+$$
+
+Summing over $|\gamma_\xi|=\lambda$ gives exactly the earlier $p_\lambda$. Draw $\xi$ once per path and keep it throughout. Below we extend $P_O^{\mathrm{comp}}$ to retain this static occurrence record; for functions not reading $\xi$, the summation identity gives exactly the original law above. Write $K_\xi=K_{\kappa|\gamma_\xi|}$, $Q_\xi=Q_{O,|\gamma_\xi|}$, and $m_\xi=m_{\kappa|\gamma_\xi|}$ without changing the original kernel. The [frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the critical-line identity of these actual zeros; prior normalization uses Chapter 3's zero-counting argument. The companion probability and cut choices below are separately declared `MODEL` assumptions. All new deductions are `ARGUED`, with no new Lean result.
+
+### Lossless event coordinates and the actual probability {#ou-native-marked-companion-law}
+
+For an original literal address $b=(\alpha,\beta)$, put $b^\dagger=(-\alpha,-\beta)$, so $g_{b^\dagger}=g_b^{-1}$. A legal directed event and its inverse are
+
+$$
+e=(x,b,y,\tau_b(x)),\qquad
+e^\dagger=(y,b^\dagger,x,\tau_b(x)),\qquad y=g_bx.
+$$
+
+The inverse edge has the same signed positive overlap, hence the same duration and weight. Use the unordered pair $c(e)=\{e,e^\dagger\}$ as the event mark, together with the complete ray state path. Since every legal edge has $x\ne y$, the ordered states immediately before and after a jump select exactly one member of the pair. This recovers every original literal address, actual duration, and parallel-address multiplicity, without averaging addresses. The token is the whole edge pair; distinct addresses with the same endpoints need not be merged into one mark.
+
+Conditional on $\xi$, take the two-sided stationary addressed skeleton $Q_\xi$ and an independent stationary two-sided Poisson event set of rate
+
+$$
+r_\xi=\frac1{m_\xi},\qquad \frac1L\le r_\xi\le\frac1\delta.
+$$
+
+Pair the skeleton and event set in order, with $T_0<0<T_1$. On $[T_n,T_{n+1})$ hold $Z(s)=x_n$; at $T_{n+1}$ report $c(e_n)$. The resulting state paths are càdlàg jump paths. This defines the stationary probability $\widetilde P_\xi$; put $\widetilde P=\sum_\xi\rho_\xi\widetilde P_\xi$. The source/mark law at the cut is $\pi(x)\rho_\xi$, where $\pi(x)=1/d$. Exponential gaps are auxiliary waiting times. Each event's $\tau_b(x)$ remains the original $-\log u_b$ datum, retained separately.
+
+Let $\mathsf P_\xi(x,y)=\sum_{b:g_bx=y}K_\xi(x,b)$. The state generator is $r_\xi(\mathsf P_\xi-I)$, with nonnegative Hamiltonian and transfer
+
+$$
+\mathcal H_\xi=\frac{I-\mathsf P_\xi}{m_\xi},\qquad
+0\le\mathcal H_\xi\le\frac2\delta I,\qquad
+\widetilde T_\xi(s)=e^{-s\mathcal H_\xi}.
+$$
+
+Inverse-address balance gives self-adjointness, and the Markov contraction gives the spectral bound. Uniformly bounded rates ensure nonexplosion and norm continuity after taking the direct sum over the full prior, without an ordinate moment. Original acute reachability makes the graph connected. For every nonconstant $f$,
+
+$$
+\langle f,\mathcal H_\xi f\rangle_\pi
+=\frac1{2dm_\xi}\sum_{x,b\ {\rm legal}}
+K_\xi(x,b)|f(g_bx)-f(x)|^2>0.
+$$
+
+The companion therefore has nontrivial state dynamics. The exponential clock and generator use standard Poissonization, as in Kyle Siegrist's [*Chains Subordinate to the Poisson Process*, construction and generator sections](https://www.randomservices.org/random/markov/Poisson.html#int3). Full marked positivity and recovery of the specified original law still require proof; neither follows from the state-generator formula alone.
+
+### Ordinary reflection positivity on the full marked future algebra {#ou-native-marked-companion-rp}
+
+Define ordinary reflection $\widetilde\Theta$ by $Z(s)\mapsto Z((-s)-)$ and event time $s\mapsto-s$, fixing $c(e)$, $\xi$, its sign, and its occurrence index. No spatial $F$ is inserted, and $\xi$ is not exchanged with its conjugate zero; that exchange could alter the original prior when $u_0\ne0$. In decoded directed coordinates the reflection is exactly
+
+$$
+(s,x,b,y,\tau,\xi)\longmapsto
+(-s,y,b^\dagger,x,\tau,\xi).
+$$
+
+Word order reverses and every address is inverted. A reflection fixing the numerical directed address is a different contract. Since $L_\alpha^3=R_\beta^3=-1$, these letters satisfy $g_b^3=I$; if the same letter also sent $y$ back to $x$, its projective action would fix $x$, contradicting the fact that a legal edge changes its ray. Thus fixing $b$ cannot replace inverse-address reflection.
+
+Let $\widetilde{\mathscr F}_+$ be generated by static $\xi$, state readings at $s\ge0$, and restrictions of the event-mark measure to bounded windows in $(0,\infty)$, as a $\sigma$-algebra. The admitted future algebra is $\mathscr A_+=L^\infty(\widetilde{\mathscr F}_+)$, including joint address/duration event functions and bounded functions of any event counts. Almost surely there is no event at the cut. The whole exponential interval spanning the cut, past age, a held previous-address register, and a pending-edge register are not additionally supplied in $\mathscr A_+$.
+
+Addresswise balance gives
+
+$$
+\pi(x)r_\xi K_\xi(x,b)
+=\pi(y)r_\xi K_\xi(y,b^\dagger).
+$$
+
+In a finite window of length $t$, a marked route with $k$ events has density equal to its starting mass times $e^{-r_\xi t}r_\xi^k$ and the product of its $K_\xi$ factors. Reversal leaves the exponential factor unchanged, and the displayed balance telescopes edge by edge, proving reversal invariance of complete marked routes. This is marked detailed balance; for the state reversibility criterion see also Siegrist's [*Time Reversal in Continuous-Time Chains*, reversible-chain section](https://www.randomservices.org/random/markov/TimeReversal2.html#rev1).
+
+More strongly, given the boundary $B=(\xi,Z(0))$, the Poisson half-lines are independent, and the addressed Markov skeleton's past and future are conditionally independent. Inverse-address balance identifies the reflected negative-half conditional law with the positive-half conditional law. For $F,G\in\mathscr A_+$, write $M_F(\xi,x)=\mathbb E_{\widetilde P}[F\mid B=(\xi,x)]$. Then
+
+$$
+\mathbb E_{\widetilde P}[\overline{F\circ\widetilde\Theta}\,G]
+=\sum_\xi\rho_\xi\sum_x\pi(x)
+\overline{M_F(\xi,x)}M_G(\xi,x).
+$$
+
+Taking $G=F$ proves ordinary OS positivity on the full marked future. The conditional-independence argument includes all finite marked cylinders. Conditional expectations on increasing windows and finite readings converge in $L^2$; their contraction property extends the identity to the entire future $L^2$ space. The reflection null space is exactly $M_F=0$ almost everywhere. Hiding $\xi$ or applying measurable processing within one half restricts the algebra and preserves positivity. This does not authorize adding registers spanning the cut.
+
+### Exact matching of original intensity and the complete Palm word law {#ou-native-marked-companion-palm}
+
+Use the [existing component/Palm occupation formulas](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations). The original $P_O^{\mathrm{comp}}$, conditional on $\xi$, has event intensity $1/m_\xi$, and the companion has $r_\xi=1/m_\xi$. Both therefore have
+
+$$
+J=\sum_\xi\frac{\rho_\xi}{m_\xi}=\beta\in[1/L,1/\delta],\qquad
+\widehat\rho_\xi=\frac{\rho_\xi}{m_\xi J}.
+$$
+
+The normalized event-Palm occurrence law is $\widehat\rho$; the time-cut occurrence law is $\rho$. Conditional on occurrence $\xi$, the entire two-sided addressed skeleton has law $Q_\xi$ in both processes. Thus the complete normalized event-Palm word laws of original states, literal addresses, multiplicities, and native-duration annotations agree, rather than merely their one-edge marginals. Auxiliary exponential gaps between events have not been identified with original inter-event gaps.
+
+Within the exponential companion family whose rate is constant at each $\xi$ and whose waits are independent of addresses, general rates $r_\xi>0$ give Palm occurrence weights proportional to $\rho_\xi r_\xi$. Matching the normalized Palm law above forces $r_\xi=c/m_\xi$; matching total intensity $J$ then forces $c=1$. This is uniqueness within the selected record-calibration contract, not a derivation of physical time. If instead the prescribed epoch-Palm prior were $\rho$, the original suspension would require time weights proportional to $\rho_\xi m_\xi$, the different preparation $P^{\mathrm{Palm}}$ described earlier.
+
+### A bounded change of cut recovers the entire original law {#ou-native-marked-companion-recovery}
+
+At a stationary cut under $\widetilde P_\xi$, set
+
+$$
+A=-T_0,\qquad R=T_1,\qquad D_0=A+R,\qquad U=A/D_0.
+$$
+
+The variables $A,R$ are independent $\operatorname{Exp}(r_\xi)$ variables, independent of the two-sided addressed skeleton rooted at $x_0=Z(0)$. The change $(A,R)=(uD,(1-u)D)$ has Jacobian $D$, giving joint density
+
+$$
+r_\xi^2D e^{-r_\xi D}\,dD\,du,
+\qquad D>0,\quad 0<u<1.
+$$
+
+Thus $U$ is uniform and independent of the skeleton, $D_0$, and $\xi$. The gap $D_0$, conditional on $\xi$, has a Gamma law with shape two. Let $e_0$ be the current original outgoing edge, and change preparation by
+
+$$
+d\nu=W\,d\widetilde P,\qquad
+W=\frac{\tau_0}{m_\xi},\qquad
+\frac\delta L\le W\le\frac L\delta,\qquad
+\mathbb E_{\widetilde P}[W\mid\xi]=1.
+$$
+
+This is a normalized probability change preserving each original occurrence weight $\rho_\xi$, without resampling. Every source has the same conditional mean duration, so the cut source/mark marginal under $\nu$ is still $\pi\rho$, while the current outgoing edge becomes length biased.
+
+Define native epochs by $S_0=-U\tau_0$ and, for every integer $n$, $S_{n+1}-S_n=\tau_n$. The decoder $\mathcal R$ assigns to $[S_n,S_{n+1})$ the state $x_n$; at $S_{n+1}$ it reports original $b_n,\tau_n$ and retains $\xi$. Since $\tau_n\ge\delta$, epoch sums diverge in both directions, giving records on the whole real line. For every bounded measurable functional $G$ of the complete native record, uniform phase gives
+
+$$
+\begin{aligned}
+\mathbb E_\nu[G\circ\mathcal R]
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\left[\tau_0\int_0^1
+G(\Phi_{u\tau_0}\omega)\,du\right]\\
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\int_0^{\tau_0}G(\Phi_a\omega)\,da
+=P_O^{\mathrm{comp}}(G).
+\end{aligned}
+$$
+
+Thus $\mathcal R_*\nu=P_O^{\mathrm{comp}}$ is an identity of complete record laws. It uses the existing suspension's length bias and uniform phase while preserving every occurrence identity and address exactly. It is neither an age-zero start nor the preparation with a prescribed global Palm prior. We have $W=1$ almost surely exactly when $T_O$ contains one duration, because every legal address has positive probability at every finite mark. In general the positivity proof applies to $\widetilde P$, not to the changed probability $\nu$.
+
+### A random clock with the same origin, and future information {#ou-native-marked-companion-clock}
+
+Write $D_n=T_{n+1}-T_n$. On each auxiliary interval define
+
+$$
+C_\omega(s)=S_n+\frac{\tau_n}{D_n}(s-T_n),
+\qquad T_n\le s\le T_{n+1}.
+$$
+
+This map is continuous at endpoints, has strictly positive finite slopes, and satisfies $C_\omega(0)=0$. Both Poisson and native epochs diverge in both directions, so $C_\omega:\mathbb R\to\mathbb R$ is an increasing homeomorphism. It obeys $\mathcal R\omega(C_\omega(s))=Z(s)$ and matches events one by one. For time translation $\sigma_s\omega(t)=\omega(s+t)$, with records reindexed at the new cut,
+
+$$
+C_{\sigma_s\omega}(t)=C_\omega(s+t)-C_\omega(s),\qquad
+\mathcal R(\sigma_s\omega)
+=\sigma_{C_\omega(s)}\mathcal R(\omega).
+$$
+
+The new root's phase fraction is exactly $(s-T_n)/D_n$; substitution proves both path identities. This is a random clock cocycle with the same origin. Its slope requires the whole auxiliary interval and the corresponding outgoing edge. It is neither a physical clock adapted to the auxiliary past nor an intertwiner by a constant time rescaling.
+
+The cut speed $V=C_\omega'(0)=\tau_0/D_0$ can be unbounded but is integrable. The Gamma density above gives $\mathbb E[D_0^{-1}\mid\xi]=r_\xi$, hence $\mathbb E[V\mid\xi]=r_\xi m_\xi=1$. The decoder $\mathcal R$ uses the skeleton and $U$, not $D_0$, so
+
+$$
+\mathbb E_{\widetilde P}[V\,G\circ\mathcal R]
+=\mathbb E_{\widetilde P}[W\,G\circ\mathcal R].
+$$
+
+The bounded density $W$ is precisely the preparation after integrating out the irrelevant auxiliary gap. An unbounded speed need not be added as a register.
+
+This particular decoder fails measurability even with respect to the entire auxiliary future. Fix $0<2h<\delta$ and take the actual native future cylinder
+
+$$
+F(X)=\mathbf1_{\{X(h)\ne X(2h)\}},\qquad
+F\circ\mathcal R=\mathbf1_{\{h<R_{\rm raw}\le2h\}},\qquad
+R_{\rm raw}=\frac{\tau_0R}{A+R}.
+$$
+
+Since $2h<\delta$, the native window crosses at most one instruction, which changes the ray. Given the whole auxiliary future and $\xi$, the variables $R,\tau_0$ are known, while $A$ remains independent $\operatorname{Exp}(r_\xi)$. This also holds under $\nu$, since $W$ depends only on that future outgoing edge and $\xi$. Therefore
+
+$$
+\Pr_\nu(F\circ\mathcal R=1\mid\widetilde{\mathscr F}_+)
+=e^{-r_\xi R(\tau_0/(2h)-1)}
+-e^{-r_\xi R(\tau_0/h-1)}\in(0,1).
+$$
+
+The two thresholds are finite and strictly ordered, so the conditional probability is neither zero nor one. The pullback of this native two-time cylinder is therefore not auxiliary-future measurable. This failure persists for constant durations.
+
+### Reflection, the constant-duration boundary, and another phase preparation {#ou-native-marked-companion-contracts}
+
+Ordinary auxiliary reflection exchanges $A,R$, so $U\mapsto1-U$. The current state's next original outgoing edge becomes the inverse of its preceding edge. Thus the first native residual under $\mathcal R\widetilde\Theta$ is $U\tau_{-1}$, whereas under $\Theta\mathcal R$ it is $U\tau_0$, and
+
+$$
+W\circ\widetilde\Theta=\frac{\tau_{-1}}{m_\xi}.
+$$
+
+If $T_O$ contains two durations, durations conditional on $\xi$ have the original nondegenerate IID law: the conditional duration histogram is the same at each step, so successive conditioning gives the product law. Adjacent unequal durations therefore have positive probability. Since $\nu$ and $\widetilde P$ are equivalent, both reflection intertwining and reflection invariance of the density fail. If $T_O=\{\ell\}$, then $m_\xi=\ell$, $r_\xi=1/\ell$, and $W=1$. This decoder does commute with ordinary reflection, including inverse-address events, while its future-measurability failure and random-clock distinction remain.
+
+Even after matching event intensity, the raw clocks are directly distinguishable. For $0<t<\delta$, the probabilities of no completed event are respectively
+
+$$
+\Pr_{P_O^{\mathrm{comp}}}(N(0,t]=0)=1-Jt,\qquad
+\Pr_{\widetilde P}(\widetilde N(0,t]=0)
+=\sum_\xi\rho_\xi e^{-t/m_\xi}>1-Jt.
+$$
+
+The native formula comes from the remaining length $\tau_0-t$ in each occupation integral; the strict inequality follows from $e^{-v}>1-v$. Under $\nu$, the auxiliary no-event probability is still the latter expression, since $W$ is independent of auxiliary waiting conditional on the persistent occurrence $\xi$, and the conditional mean-one normalization $\mathbb E_{\widetilde P}[W\mid\xi]=1$ preserves the mixture weights $\rho_\xi$. Finite native durations and exponential waits cannot be identified as one clock, even for constant native duration.
+
+**An independent visible phase gives a valid alternative decoder.** Enlarge $\widetilde P$ by an independent static seed $U_*\sim\operatorname{Unif}(0,1)$, fixed by reflection. The boundary becomes $(\xi,Z(0),U_*)$, so the same conditional square-norm proof applies. Keep the density $W$ and replace only $S_0$ by $-U_*\tau_0$, obtaining $\mathcal R^{\rm seed}$. The same phase integral proves $(\mathcal R^{\rm seed})_*(W\widetilde P\,du)=P_O^{\mathrm{comp}}$.
+
+Now every native future pullback belongs to the full auxiliary future $\sigma$-algebra: $U_*$, $x_0$, and the positive event sequence suffice for decoding. A finite native horizon needs at most $\lfloor t/\delta\rfloor+2$ future events, but the corresponding auxiliary horizon is random and unbounded. Restrict to $[0,H]$ and let $H\to\infty$. The Poisson waiting tail tends to zero, and bounded $W$ gives $L^2$ approximation by finite-window functions. This is inclusion in the full future algebra, not a correspondence between fixed windows. The previous decoder's future failure cannot be extended to all decoders.
+
+This alternative has different reflection and clock contracts. The first residual under $\Theta\mathcal R^{\rm seed}$ is $U_*\tau_0$, while that under $\mathcal R^{\rm seed}\widetilde\Theta$ is $(1-U_*)\tau_{-1}$. Given the edges, equality holds at just one value of $U_*$, so the residuals differ almost surely, even for constant duration. Changing reflection to $U_*\mapsto1-U_*$ would give the static future function $f(U_*)=U_*-1/2$ pairing $-1/12$, destroying positivity on the full visible-seed algebra. One can map $T_n$ to the alternative $S_n$, interpolating separately on $[T_0,0]$ and $[0,T_1]$ to preserve zero, to obtain a path homeomorphism. Since static $U_*$ does not update to the current gap fraction under translation, this is not the preceding clock cocycle with the same origin.
+
+### The full prior, existing positive models, and the unification boundary {#ou-native-marked-companion-boundaries}
+
+Every sum retains the entire signed occurrence prior. Nonnegative quantities use Tonelli's theorem. Bounded record functionals are controlled by $\sum\rho_\xi=1$, $\delta\le m_\xi\le L$, and bounded $W$; dominated convergence handles limits of finite occurrence subsets. No ordinate cutoff, spectral moment, stepwise mark refresh, or uniform positive spectral gap is used. Hiding the occurrence register leaves a positive subalgebra and the correctly recovered marginal, but a state kernel depending only on $|\gamma_\xi|$ cannot identify hidden signs or equal-ordinate multiplicity copies.
+
+The OS null space was characterized exactly by the boundary conditional mean. At each $\xi$, zero state energy means a constant function on the connected orbit; in the full direct sum these constants may depend on static $\xi$. A single mark, $\kappa=0$, and finite-gain limits retaining positive weights use the same construction. Zero weights removing edges, infinite tilts, or a changed guard require a newly specified process. The boundaries $U=0,1$, $U_*=0,1$, and deterministic-time event coincidences have probability zero; half-open intervals and left-limit reversal settle their conventions.
+
+Broader original-orbit mixtures may use these formulas componentwise only under the [established measurable orbit disintegration and normalization conditions](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations). They require measurable kernels, measurable $m_i$, and $0<m_i<\infty$. Comparing normalized global Palm laws additionally requires $0<J_\alpha=\int m_i^{-1}\alpha(di)<\infty$. A single orbit's $\delta,L$ imply no cross-orbit rate bound, globally bounded density, or finite global intensity. A selected Haar-null orbit is not treated as an ordinary post hoc conditioning event.
+
+The construction reuses component/Palm suspensions and standard Poisson theory. Its additional content is lossless marked positivity for the original 64 addresses, matching intensity and complete word laws, exact cut recovery of the specified original law, and explicit failures of the maps. The [positive spectral and two-step blocked models](appendix-h-native-reflection-and-elapsed-time.md), [intrinsic Friedrichs and positive theta clocks](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-guarded-friedrichs-limit), [equal-clock four-vertex signed comparison](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-theta-minimal-spin-carrier), [positive RH resonance clock](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-rh-resonance), and [normal-frame refresh/path Grams](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh) each retain their own graph, dynamics, preparation, and clock contracts. The [endpoint-clock characterization](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock) concerns additive scalar readings on all local orthogonal broken paths; it does not select these auxiliary exponential waits either.
+
+The uniform negative certificate still excludes a positive target correspondence simultaneously preserving the specified probability, raw clock, ordinary reflection, and coverage of its future witness. Here the two-sided decoder recovers the original law using a bounded cut change and a random clock but fails future inclusion. The independent-phase decoder preserves full future inclusion but fails ordinary-reflection intertwining. Event/Palm record retention and exact original-law recovery have been achieved within this `MODEL`. Physical selection of clocks, weights, and gains, and a complete correspondence with actual arc-body connection dynamics, require independent arguments.
