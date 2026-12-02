@@ -485,7 +485,7 @@ section: "第六部 · 定理"
 <Source>第二十一章（DiagonalTopologicalEscape）· 第二十二章（ZetaIdentities）</Source>
 
 ---
-# 28 第六部 · 文献、外部证明与开放问题
+# 28 第六部 · 文献、冻结定理与开放问题
 section: "第六部 · 依据"
 ---
 

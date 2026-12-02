@@ -1,0 +1,61 @@
+# G.8.4 原生门间相位与有限目录读数
+
+## 两道门之间的相位误差会留下什么读数？ {#ou-fiber-intergate-phase-drift-details}
+
+用六爻门 $1\to1001$ 从未知初相 $q_he^{i\alpha}$ 制备。若两门之间多出相位 $q\mapsto qe^{i\beta}$，且 $|\beta|\le\eta$，则有效输入轴在以 $i$ 为中心、半径 $\delta=\min\{2\eta,\pi\}$ 的闭球冠上取遍。第一道门的右因子把中途转轴搬回 $i$ 的横轴，转角 $2\beta$ 给出极角，未知初相补齐方位。令 $s=\lambda/2$、$\Theta(h)=2\arctan(s/h)$。在临界线校准下，名义终点标量是 $W_k=\cos\Theta$。闭球冠在实验室轴上的投影区间为
+
+$$
+\bigl[\cos\min\{\pi,\Theta(h)+\delta\},\
+\cos\max\{0,\Theta(h)-\delta\}\bigr].
+$$
+
+对 $x<y$，令 $\gamma=(\Theta(x)-\Theta(y))/2$、$\mu=(\Theta(x)+\Theta(y))/2$。清洁标量间距是 $2\sin\mu\,\sin(\max\{0,\gamma-\delta\})$。在 $[H,2H]$ 内要求分辨间距至少 $Hd$ 时，尺度 $s=H\sqrt{4-2d}$ 使顶端对的 $\mu=\pi/2$，并最大化其 $\gamma$。全带达到相同保证。设 $t=\sin(\min\{\arcsin(1/3),\,\delta+\arcsin(\min\{\epsilon,1\})\})$，逐项闭误差半径为 $\epsilon$ 时，最小最坏高度误差为 $2Ht/(1+t)$。 [球冠报告与二比一带的最坏误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293534708)
+
+在任意带 $[H,KH]$ 内，固定目标差 $Hd$ 后，最小清洁标量间距由顶端或底端的合格对给出。固定长度的割线差乘上相位因子 $\cos\delta-\cot\gamma\sin\delta$，正间距在带内至多先升后降。因此只需比较两端。若在顶端对最佳尺度 $H\sqrt{K(K-d)}$ 处，底端间距至少等于顶端间距，则该尺度已最优。否则在两端各自的最佳尺度之间，取两者距离相等且为正的唯一尺度。 [任意带宽的端点化与尺度方程](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293591932)
+
+在 §38.18 的 4096 个有序两道门词中，512 个给出 $W_k$ 的球冠投影，512 个给出 $W_j$ 的球冠投影。两类门词的有效输入轴都返回 $\pm i$，有效输出分别落在 $\pm k$ 和 $\pm j$。其余词允许每个高度产生零报告。$W_j=\sin\Theta$ 对应的中心夹角为 $|\Theta-\pi/2|$，折叠会减小或保留两高度的夹角差。当最优间距为正时，$W_k$ 型词达到任意单点对的最优标量间距，也达到整个二比一带的最优保证。 [门词枚举和分类](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293650185)
+
+### 完整方向和完整旋子能分开同一组高度吗？ {#ou-fiber-intergate-full-reports-details}
+
+若保留完整终点霍普夫向量，两个候选的球冠中心相距 $2\gamma$。沿两中心之间的最短弧取点，得到最小清洁欧氏间距 $2\sin(\max\{0,\gamma-\delta\})$。若保留完整旋子，撤掉已知的左右门因子后，候选集合是 $q_he^{i\alpha}e^{v\beta}$，其中 $v\perp i$。两个候选的相对旋子可分解为两个 $\mathbb C_i$ 坐标，模长为 $\cos\gamma,\sin\gamma$。两侧自由初相对齐两个坐标的相位，中间横轴角差至多 $2\eta$，故最小旋子弦距为 $2\sin(\max\{0,\gamma-2\eta\}/2)$。两种读数的零误差分辨条件相同。 $\eta\ge\pi/4$ 时，任意两高度已可共享完整旋子。 [完整霍普夫向量](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293680416) · [完整旋子](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293681030)
+
+在 $[H,KH]$ 内，两种完整读数的最小半夹角都由顶端对决定，其最佳尺度为 $H\sqrt{K(K-d)}$。设 $\xi=\sin(\min\{\arcsin((K-1)/(K+1)),\omega\})$。若报告欧氏误差半径为 $\epsilon$，完整霍普夫读数取 $\omega=\delta+\arcsin(\min\{\epsilon,1\})$，完整旋子取 $\omega=2\eta+2\arcsin(\min\{\epsilon,1\})$。最小最坏高度误差均为 $HK\xi/(1+\xi)$，两种公式分别以各自的报告单位计量误差。
+
+### 哪些门间边界可以重置相位？ {#ou-fiber-intergate-checkpoints-details}
+
+对六爻门词，令 $R^{(m)}=R_m\cdots R_1$。在第 $m$ 道门后插入的右相位搬回制备坐标，其轴为 $\overline{R^{(m)}}iR^{(m)}$。若每个重置边界的轴都平行于 $i$，重置相位可合并到初相。若某处横轴允许任意重置，则根据 $i$ 轴、该横轴、$i$ 轴的三因子分解，任意两个高度都可产生同一个完整终点旋子。要容纳 $r$ 个任意重置边界并使终点输入轴返回 $\pm i$，每个非空区段至少需要两门。互逆右因子配对给出 $2(r+1)$ 道门，其中最后一对可用 $1\to1001$ 保留 $W_k$ 读数。 [边界条件与最短门数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293764411)
+
+若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
+
+## 怎样核定有限次自适应曝光的闭误差阈值？ {#ou-fiber-finite-adaptive-threshold}
+
+固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。实际临界线零点的制备采用经典 RH。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。
+
+一份报告前缀对某个候选是否可行，可以枚举重置位置并检验单位相位与报告误差不等式。若还剩 $m$ 次曝光，把前缀称为失败状态的充要条件是，每种下一设置都能续出一份进入失败状态的报告。剩余次数为零时，失败恰为前缀对两个候选均兼容。对固定设置，续报的绝对值至多 $1+\epsilon$。相位集合紧致，重置切分有限，闭误差约束也保留于极限，所以每层失败状态都是闭集。空前缀的失败预算是闭射线 $[E_n,\infty)$，确定辨别要求 $\epsilon<E_n$。当列坐标为实代数数时，报告与单位相位约束为多项式关系，可由实闭域量词消元求得代数端点 $E_n$。若给定有界角位移，这一步还能纳入精确代数的余弦约束。 [有限次失败状态和闭端点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292591359)
+
+如果校准改变每个候选的列增益至多 $\eta$，锐半径改变至多 $\eta$。给定相位与重置安排，清洁报告逐项改变至多 $\eta$，扩大误差预算可保留同一份报告。相同前缀也使自适应策略沿用同一设置。如果各非重置间隙的二倍角上界从 $\delta_i'$ 收紧到 $\delta_i$，可把每一步相位沿最短弧投影到可达范围。累积角差至多 $A=\sum_i(\delta_i'-\delta_i)_+$，而逐项读数偏差至多 $2M\sin(\min(A/2,\pi/2))$，其中 $M$ 是最大列幅值。交换校准给出反向界。 [增益与角位移的稳定性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292599806)
+
+区段内相位固定时，有限相位集合可以在无需量词消元的情形下夹住 $E_n$。把圆周等分为 $N$ 个闭弧。若每个区段的相位只能取各弧中点，得到阈值 $E_n^{\rm pt}$。若固定一个闭弧，且每次报告都可在该弧的相应坐标区间独立取值，则得到阈值 $E_n^{\rm arc}$。每种设置的有限续报按区间端点与开区间划分。以弧中点代替弧内相位，每项偏差至多 $2M\sin(\pi/(2N))$，故
+
+$$
+E_n^{\rm arc}\le E_n\le E_n^{\rm pt}
+\le E_n^{\rm arc}+2M\sin\frac{\pi}{2N}.
+$$
+
+例如两列等幅 $b=1/\sqrt2$ 时，用整数端点递归和 Arb 包围圆弧坐标，可以在一次隐藏重置、五次曝光下核定 $0.185<E_5/b<0.212501$。下界使用向外包围的 160 个相位圆弧，上界使用相位 $2\pi j/128$（$0\le j<128$），将坐标舍入到分母 $10^{12}$ 并以 Arb 核验舍入误差。点网格在归一化误差 $0.2125$ 时已无法辨别。 [相位点与圆弧的有限递归](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292805895)
+
+对互反高度，若两列幅值为 $a\ge b>0$ 并令 $\rho=b/a$，必要时整体反转某一候选的相位向量，把两候选的反号置于小列。把报告按各列幅值归一化后，大列的误差半径是 $\rho\epsilon/b$，小列是 $\epsilon/b$。因此归一化锐阈值 $E_n/b$ 随 $\rho$ 非增，并连续延伸至大列相位报告精确的 $\rho=0$。归一化误差约束对两参数连续，失败预算闭集的极限保留了 $\rho=0$ 的临界端点。在精确大列、一次隐藏重置的条件下，五次曝光能保证辨别任意归一化预算 $\epsilon/b<1/\sqrt{10}$。先查询大列确定一行的幅值。若该行幅值较大，在同一行查询两列。幅值偏小则转到另一行。闭误差的强弱分支让每次仍兼容两候选的读数变化都消耗可追踪的重置次数。 [增益比的单调性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [五次策略](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
+
+## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
+
+把各中途相位搬回制备坐标，令 $P$ 为所有允许扰动因子的有序乘积集合，$A=\{e^{i\alpha}\}$ 为初相子群。撤去已知门因子后，高度 $h$ 的完整旋子集合为 $q_hAP$。记 $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$，即单位旋子到 $A$ 的测地距离。两个候选的比较化为相对旋子到 $APP^{-1}A$ 的距离。$PP^{-1}$ 连通且含恒等元，其横向角 $\tau$ 取遍从零到 $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$ 的区间。两侧初相在同一横向角上补齐两个复坐标的相位。因此，若名义霍普夫方向的半夹角为 $\gamma$，完整旋子的清洁弦距恰为 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。各门轴与相位界的余弦为实代数数时，可在紧半代数参数域上最大化差乘积的两个横坐标平方和，先求 $\sin^2\Gamma$。 [有限边界的旋子间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)
+
+若终点有效输入沿 $\pm i$，完整霍普夫方向的清洁报告是一块角半径 $\delta_H=2\max_{p\in P}\tau(p)$ 的闭球冠。六爻门的搬回轴或平行于 $i$，或垂直于 $i$。对称相位预算使集合 $\{\bar p i p:p\in P\}$ 在绕 $i$ 转半周后保持不变。最外点与其半周旋转点给出直径 $2\delta_H$，直到球冠达到赤道。超过时，赤道上的两对径点给出直径 $\pi$。因此 $\Gamma=\min\{\delta_H,\pi/2\}$。完整终点方向与完整旋子都在 $\gamma\le\Gamma$ 时可共报。一个另行校准的斜轴可以破坏该等价。若其垂直分量长度为 $\sigma\in(0,1)$，相位上界 $0<\eta<\pi/4$，则 $\Gamma=\arcsin(\sigma\sin2\eta)$ 严格小于 $\delta_H=2\arcsin(\sigma\sin\eta)$。选取名义半角介于两者的正高度对，完整方向可以共报，旋子仍有正间距。 [原生边界的等价与斜轴反例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294004434)
+
+### 有限零点目录接近相位饱和时怎样选尺度和方向？ {#ou-fiber-catalogue-phase-saturation}
+
+在固定目录中，记 $\gamma_i(s)$ 为第 $i$ 个合格点对的半夹角，$\gamma_*=\max_s\min_i\gamma_i(s)$。相位角预算 $\delta<\gamma_*$ 当且仅当存在一个尺度可保持全部点对的正间距。对每个点对，$W_k$ 标量的正间距随尺度严格先增后减，峰在其互反尺度。有限目录的最大最小间距若为正，最佳尺度唯一，或者等于某一对的互反尺度，或者是两对在相反单调支上给出相等正间距的尺度。后者可由次数至多六的方程求出。 [有限目录的尺度分支](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
+
+固定制备尺度。若任一点对满足 $\gamma_i\le\delta$，两球冠相交，最坏标量间距为零。若所有 $\gamma_i>\delta$，允许选择平面探测轴，且名义方向全落在宽度至多 $\pi/2$ 的圆弧上，则用比例 $\sin(\gamma_i-\delta)/\sin\gamma_i$ 缩短各有向弦。固定尺度的最佳标量间距等于这些新弦的凸包到原点的距离。任一投影的球冠间距至多是对应缩短弦的投影幅度。最近凸包点给出的方向让各点对均处于同一投影半圆，因此在同一探测轴上同时达到上界。 [球冠投影和缩短弦凸包](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
+
+七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)

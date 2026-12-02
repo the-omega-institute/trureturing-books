@@ -18,7 +18,7 @@ The Riemann hypothesis holds if and only if there exists $N\in\mathbb N$ such th
 :::
 
 ::: proof
-Under RH, every sufficiently large $x$ satisfies $\lvert U(x)\rvert<\sqrt{x}$. Setting $x=n^4$ gives the strict sample bound.
+For the forward implication, every sufficiently large $x$ satisfies $\lvert U(x)\rvert<\sqrt{x}$. Setting $x=n^4$ gives the strict sample bound.
 
 Conversely, assume the sample bound. For sufficiently large $n\ge1$ put $a=n^4$ and $b=(n+1)^4$. Each Mangoldt weight is nonnegative, so multiplying the convex ramp $\max(x/j-1,0)$ by the weight preserves convexity. The sum of the ramps lies below its endpoint chord on $[a,b]$. The remainder $U$ also contains $-x\ln x$ and a linear term. Subtract the tangent to $x\ln x$ at $a$ from $x\ln x$. The difference is nonnegative, and $\ln(b/a)\le b/a-1$ bounds its value at $b$ by $(b-a)^2/a$. Thus for $a\le x\le b$,
 
@@ -45,7 +45,7 @@ Fix a real $b>1$. The Riemann hypothesis holds if and only if for every $\kappa>
 :::
 
 ::: proof
-Under RH, [@thm-ch31-mangoldt-pointwise-power-window] supplies the bound throughout the window and hence at the samples. Conversely, given a loss $\kappa>0$, use $\delta=\min\{\kappa/2,1/2\}$ at the samples and put $p=1/2+\delta\le1$. For $x\in[Y,Z]$, bracket $x$ between consecutive fourth powers $n^4,(n+1)^4$ with $n\ge1$ and intersect this bracket with $[Y,Z]$ to get $[a,z]$. Both endpoints lie in $S(Y,Z)$. The chord bound for the ramps and the tangent estimate for the logarithmic term give an error at most $(z-a)^2/a\le225n^2$, since $a\ge n^4$ and $z-a\le15n^3$. Each endpoint raised to the power $p$ is at most $16x^p$, and $n^2\le x^p$, so $U(x)\le241x^p$. Choose a sufficiently late sample window to ensure $x^{\kappa-\delta}\ge241$ throughout it. This gives the pointwise bound of [@thm-ch31-mangoldt-pointwise-power-window]. The full proof is checked by the Lean kernel.
+For the forward implication, [@thm-ch31-mangoldt-pointwise-power-window] supplies the bound throughout the window and hence at the samples. Conversely, given a loss $\kappa>0$, use $\delta=\min\{\kappa/2,1/2\}$ at the samples and put $p=1/2+\delta\le1$. For $x\in[Y,Z]$, bracket $x$ between consecutive fourth powers $n^4,(n+1)^4$ with $n\ge1$ and intersect this bracket with $[Y,Z]$ to get $[a,z]$. Both endpoints lie in $S(Y,Z)$. The chord bound for the ramps and the tangent estimate for the logarithmic term give an error at most $(z-a)^2/a\le225n^2$, since $a\ge n^4$ and $z-a\le15n^3$. Each endpoint raised to the power $p$ is at most $16x^p$, and $n^2\le x^p$, so $U(x)\le241x^p$. Choose a sufficiently late sample window to ensure $x^{\kappa-\delta}\ge241$ throughout it. This gives the pointwise bound of [@thm-ch31-mangoldt-pointwise-power-window]. The full proof is checked by the Lean kernel.
 :::
 
 When the endpoints are themselves fourth powers, integer indices enumerate every sample.
@@ -59,7 +59,7 @@ $$
 :::
 
 ::: proof
-Under RH, [@thm-ch31-mangoldt-quartic-sampling] gives $U(n^4)<n^2$ for every sufficiently large $n$. Choose $k\ge\max\{A,2\}$ past that threshold. Every $n$ in the block satisfies $n\ge k^3\ge k$, so $U(n^4)<n^2=(n^4)^{1/2}\le(n^4)^{1/2+\kappa}$.
+For the forward implication, [@thm-ch31-mangoldt-quartic-sampling] gives $U(n^4)<n^2$ for every sufficiently large $n$. Choose $k\ge\max\{A,2\}$ past that threshold. Every $n$ in the block satisfies $n\ge k^3\ge k$, so $U(n^4)<n^2=(n^4)^{1/2}\le(n^4)^{1/2+\kappa}$.
 
 Conversely, given a loss $\kappa>0$ and any real starting bound $R$, take a natural number $A\ge R$ and choose $k$ from the block condition. Set $Y=k^{12}$. Then $Y\ge R$ and $Y^{4/3}=k^{16}$. The endpoints are $(k^3)^4$ and $(k^4)^4$. Since fourth powers are strictly increasing on the natural numbers, the endpoints and all fourth powers between them are precisely the values $n^4$ in this integer block. Applying [@thm-ch31-quartic-power-windows] with $b=4/3$ gives RH. The full proof is checked by the Lean kernel.
 :::
@@ -86,12 +86,12 @@ $$
 On each interval between successive fourth powers, the positive parts at the endpoints and the chord error bound the positive part of $U$. Integrating and adding over the cells gives coefficient $135$ at interior samples and $120$ at the final sample, leaving $15s_b$ on the left. The Chebyshev bound for the contribution of higher prime powers transfers the estimate from the complete tail to the prime tail by increasing the uniform coefficient of the logarithmic error. The full proof is checked by the Lean kernel.
 :::
 
-::: {.theorem #thm-ch31-quartic-mass-log title="A logarithmic bound for the weighted sample sum under RH" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.eventual_logarithmic_bound"}
+::: {.theorem #thm-ch31-quartic-mass-log title="A logarithmic bound for the weighted sample sum" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.eventual_logarithmic_bound"}
 The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. For every sufficiently large natural number $a$ and every natural number $b\ge a$, one has $M(a,b)<1/a+\ln b-\ln a$.
 :::
 
 ::: proof
-Under RH, $U(n^4)<n^2$ for all sufficiently large $n$, so $s_n<1/n$. Keep the first term $1/a$ and bound the remaining harmonic sum by $\int_a^b dt/t$. The full proof is checked by the Lean kernel.
+Applying [@conj-riemann-hypothesis], $U(n^4)<n^2$ for all sufficiently large $n$, so $s_n<1/n$. Keep the first term $1/a$ and bound the remaining harmonic sum by $\int_a^b dt/t$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-ch31-quartic-mass-zero title="A zero right of the critical line forces power growth of the sample sum" lean="D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampleMass.off_line_zero_forces_sample_mass"}
@@ -107,7 +107,7 @@ RH holds if and only if, for every real $\eta>0$ and every natural number $A$, t
 :::
 
 ::: proof
-Under RH, [@thm-ch31-quartic-mass-log] gives $M(k^3,k^4)<k^{-3}+\ln k$ for large $k$, which is eventually bounded by $k^\eta$. Conversely, if a zero has real part $\beta>1/2$, take $\eta=4(\beta-1/2)$. With $\varepsilon=\eta$, [@thm-ch31-quartic-mass-zero] gives the eventual lower bound $k^{3\eta}$, contradicting the upper bound on arbitrarily late blocks. Reflection in the critical strip then gives RH. The full proof is checked by the Lean kernel.
+For the forward implication, [@thm-ch31-quartic-mass-log] gives $M(k^3,k^4)<k^{-3}+\ln k$ for large $k$, which is eventually bounded by $k^\eta$. Conversely, if a zero has real part $\beta>1/2$, take $\eta=4(\beta-1/2)$. With $\varepsilon=\eta$, [@thm-ch31-quartic-mass-zero] gives the eventual lower bound $k^{3\eta}$, contradicting the upper bound on arbitrarily late blocks. Reflection in the critical strip then gives RH. The full proof is checked by the Lean kernel.
 :::
 
 The joint external Lean environment also checks a finite set of same-host tests. The set `samples Y Z` enumerates $0\le n\le\lfloor\sqrt{\sqrt Z}\rfloor$, keeps the fourth powers inside the window, and includes both endpoints. Fix $b>1$. For each $\kappa>0$ first choose $\varepsilon>0$ and real constants $e_D,e_L,K,c_{HH},e_K$ with $(e_D+e_L+7)\varepsilon\le\kappa$. Beyond any starting bound, choose a window. Each sampled $t$ may have its own frame, host $H$ and finite set $T$. At that point `EAtH` for the unit character with coefficient $4$ and `CoreAtH` must use the same $H,T$. The reference consumer `of_unit_family` extracts these data from `FamilyClassConnected ((GChi PChar.one).cls b)`, and `rh_of_finite_hosts` deduces RH from them. There are finitely many tests on each window. For every fixed loss the arithmetic hypothesis must still supply windows arbitrarily far out and the witnesses on them. [Pointwise comparison on a common host](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061455789) · [Kernel replay for finite samples and the host implication](https://github.com/the-omega-institute/trureturing/issues/32551#issuecomment-7061515678)
@@ -255,7 +255,7 @@ $$
 A(Y)=\int_Y^{Y^{3/2}}\frac{Q^-(x)}{\sqrt{x}}\,dx .
 $$
 
-RH holds if and only if for every $\eta>0$ and every $Y_0\ge2$ there is a $Y\ge Y_0$ with $A(Y)\le Y^\eta$. Under RH, the bound above gives $Q^-(x)\le x^{-1/2}$ for all sufficiently large $x$. Consequently $A(Y)\le\tfrac12\ln Y\le Y^\eta$ for all sufficiently large $Y$.
+RH holds if and only if for every $\eta>0$ and every $Y_0\ge2$ there is a $Y\ge Y_0$ with $A(Y)\le Y^\eta$. By [@conj-riemann-hypothesis], the bound above gives $Q^-(x)\le x^{-1/2}$ for all sufficiently large $x$. Consequently $A(Y)\le\tfrac12\ln Y\le Y^\eta$ for all sufficiently large $Y$.
 
 Conversely, put $g(u)=U(e^u)$ in logarithmic coordinates $u=\ln x$. The external window hypothesis asks for a nonnegative majorant $R\ge g$ with suitably small integral $\int R(u)e^{-\theta u}\,du$. The least such majorant is $R(u)=\max\{g(u),0\}$, which is continuous on compact windows because $U$ there is a finite sum of continuous ramps and elementary corrections. Since $U(x)=-xQ(x)$, the substitution gives the least integral as $I_\theta(Y)=\int_Y^{Y^{3/2}}Q^-(x)x^{-\theta}\,dx$. At $\theta=1/2$ it equals $A(Y)$. Apply the external pole data for the modulus-one character family and its window criterion with $\delta=1/2$. Every zeta zero of positive real part then satisfies $\operatorname{Re}(\rho)\le1/2$. Reflection across the critical line gives RH. [Window hypothesis](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean#L25-L29) · [Pole data for the modulus-one specialization](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean#L248-L261) · [Landau criterion](https://github.com/the-omega-institute/riemann-hypothesis/blob/ddf1d5f8a3acc1a641acba5ad7009c1fae6c1dd9/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean#L83-L90)
 
@@ -370,7 +370,7 @@ $$
 
 The quantity $A_\vartheta$ above is $A_{\vartheta,3/2}$.
 
-::: {.theorem #thm-ch31-prime-window-mean title="The logarithmic main term of the window mass under RH" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
+::: {.theorem #thm-ch31-prime-window-mean title="The logarithmic main term of the window mass" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowMean.prime_tail_logarithmic_mass_of_rh"}
 The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There is a constant $C\ge0$ such that every pair of real cutoffs $B\ge A\ge2$ satisfies
 
 $$
@@ -379,13 +379,13 @@ $$
 :::
 
 ::: proof
-In the prime-power layers, higher powers bound the difference between $\psi(x)-\vartheta(x)$ and $\psi(\sqrt{x})$. Apply Schoenfeld's bound at $\sqrt{x}$ and integrate to obtain $\sqrt{x}(Q(x)-Q_\vartheta(x))=2+O(x^{-1/12})$. This error is absolutely integrable on the tail after setting $y=\ln x$. The normalized complete remainder consists of the zero series and an exponentially decaying term. Under RH the series has absolutely summable coefficients, modulus less than $2$, and frequencies of absolute value greater than $10$. Integrating each mode divides its coefficient by the frequency, giving a common bound for integrals of the zero series over every interval. Adding $2$ to the real part of this series gives a nonnegative approximation to $\max\{-\sqrt{x}Q_\vartheta(x),0\}$. Taking positive parts preserves the bound on the integrable error. Continuity bounds the error over the finite initial interval. Integrating the constant $2$ gives the logarithmic main term, and the other contributions are bounded uniformly in both endpoints. The full proof is checked by the Lean kernel.
+In the prime-power layers, higher powers bound the difference between $\psi(x)-\vartheta(x)$ and $\psi(\sqrt{x})$. Apply Schoenfeld's bound at $\sqrt{x}$ and integrate to obtain $\sqrt{x}(Q(x)-Q_\vartheta(x))=2+O(x^{-1/12})$. This error is absolutely integrable on the tail after setting $y=\ln x$. The normalized complete remainder consists of the zero series and an exponentially decaying term. By [@conj-riemann-hypothesis], the series has absolutely summable coefficients, modulus less than $2$, and frequencies of absolute value greater than $10$. Integrating each mode divides its coefficient by the frequency, giving a common bound for integrals of the zero series over every interval. Adding $2$ to the real part of this series gives a nonnegative approximation to $\max\{-\sqrt{x}Q_\vartheta(x),0\}$. Taking positive parts preserves the bound on the integrable error. Continuity bounds the error over the finite initial interval. Integrating the constant $2$ gives the logarithmic main term, and the other contributions are bounded uniformly in both endpoints. The full proof is checked by the Lean kernel.
 :::
 
 In particular, $A_{\vartheta,b}(Y)=2(b-1)\ln Y+O(1)$ with the same error bound even when $b>1$ varies. Zhao's equation (14) expresses this $Q_\vartheta$ in terms of the cumulative first Mertens error and an endpoint correction. The main term here results from a further weighted window integral and uses RH. [Zhao, equation (14)](https://arxiv.org/html/2411.18903v2#S2.E14)
 
 ::: {.theorem #thm-ch31-rh-prime-window-remainder title="The endpoint remainder and cluster set on the critical line" lean="D5/S3/Weil/Mertens/IntegratedExplicit/RHPrimeWindowRemainder.prime_window_remainder_of_rh"}
-Under RH, write $E(a,B)=N(a,B)-2\ln(B/a)$ for the prime-tail negative mass with its main term removed. Here $N(a,B)=\int_a^B\max(-Q_\vartheta(x),0)x^{-1/2}\,dx$. Enumerate the nontrivial zeros with multiplicity as $\rho_k=1/2+i\gamma_k$ and put $c_k=1/[\rho_k(1-\rho_k)]$. Let $\phi(u)_k=e^{i\gamma_k u}$ and let $H$ be the closure of this real-parameter orbit in the product of circles. Define the continuous function
+With `RiemannHypothesis` supplied by [@conj-riemann-hypothesis], write $E(a,B)=N(a,B)-2\ln(B/a)$ for the prime-tail negative mass with its main term removed. Here $N(a,B)=\int_a^B\max(-Q_\vartheta(x),0)x^{-1/2}\,dx$. Enumerate the nontrivial zeros with multiplicity as $\rho_k=1/2+i\gamma_k$ and put $c_k=1/[\rho_k(1-\rho_k)]$. Let $\phi(u)_k=e^{i\gamma_k u}$ and let $H$ be the closure of this real-parameter orbit in the product of circles. Define the continuous function
 
 $$
 P(h)=\operatorname{Re}\sum_k\frac{c_k h_k}{i\gamma_k}.

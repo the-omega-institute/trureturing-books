@@ -67,7 +67,11 @@ $$
 
 在超静态圆球模型中，还可沿途比较两路的累计固有时（手工推导）。令两路在共同坐标历时 $T$ 内从静止出发并以静止到达，弧长分别为 $L_0<L_1$。若无量纲速率 $u_i=v_i/c_{\rm light}$ 满足 $|u_i'|\le A$，令 $d=(L_1-L_0)/(c_{\rm light}T)$。两路累计钟读数的最大绝对差至少为 $d^3/(12A)$。速率差在某时刻至少为 $d$，其两侧由斜率 $2A$ 的三角下界控制。对相应的固有时速率差积分，即得到此界。同终钟的行程也受此界约束。
 
-当 $T,A$ 固定、$L_1/L_0$ 保持在 $\sqrt2$ 附近且原胞缩小时，三角速率脉冲给出同阶上界。每个时段内通过脉冲的峰值和占用时长配平两路的钟亏；时段数取偶数，折路在墙角静止。于是等终钟方案的最佳沿途读数差是 $\Theta(d^3/A)$。按经典 RH 条件下的实际谱高 $h_0$ 标定步角，固定其余实验参数时，这给出高谱的 $\Theta(h_0^{-3})$。 [沿途钟读数的上下界与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270926858)
+当 $T,A$ 固定、$L_1/L_0$ 保持在 $\sqrt2$ 附近且原胞缩小时，三角速率脉冲给出同阶上界。每个时段内通过脉冲的峰值和占用时长配平两路的钟亏；时段数取偶数，折路在墙角静止。于是等终钟方案的最佳沿途读数差是 $\Theta(d^3/A)$。按实际谱高 $h_0$ 标定步角，固定其余实验参数时，这给出高谱的 $\Theta(h_0^{-3})$。 [沿途钟读数的上下界与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270926858)
+
+若仪器在起点与半程各记录两根有序正交轴，便可直接比较两个姿态间的转角（手工推导）。取标准 Hopf 联络，沿每段大圆水平搬运同一初始姿态。一次试验内固定 [§38.18 的双侧卦门](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)、初始纤维相位和实验室标架。三者的未知取值可以随试验改变。令 $d=\arccos(\cos^2\epsilon)$ 为直弧长。各走自身总长的一半时，直路的姿态转过 $d/2$，墙路转过 $\epsilon$。若给每次姿态报告同样的转角误差上限，严格小于 $(\epsilon-d/2)/4$ 就能判路。两次报告最多把内部转角改动两倍误差上限。选取初相对齐两次试验的转轴，再选取固定标架把角差均摊到起点和半程，临界误差就能让两路给出同一对报告。
+
+若两路以同一速率走过同样的实际弧长 $s$，在墙路转弯前，两个水平姿态都绕各自的固定轴转过 $s$，一次标定便能使这一整段记录逐时重合。墙路转弯后，$\epsilon<s\le d$，其起点到此处的姿态转角变为 $b=2\arccos[\cos(\epsilon/2)\cos((s-\epsilon)/2)]$。两段正交旋子的积给出这个半角余弦，直达路则已转过 $s$。此时仅凭起点和此处两次读数判路，逐次角误差的锐界是 $(s-b)/4$。当 $\epsilon=\pi/2$ 时直弧长恰等于一条墙边，直路到达终点时，墙路才刚抵达转角。[原生门的取等构造与共钟复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296401941)
 
 **位置读出（手工推导）。** 如果观察仪的空间装架未知，还能分辨直弧与两段墙弧吗？以各自路径的累计弧长除以该路径的总弧长，得到归一化时间 $t\in[0,1]$。取这个参数，使直弧匀速扫过 $d(\epsilon)=\arccos(\cos^2\epsilon)$，两段墙弧各在半个时段内匀速扫过 $\epsilon$。这是位置读出的时间标定，可把 [§38.18 的等长太极双弧](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2) 的归一化弧长用作共同参数。每条候选路径内所有读出共用一个未知的保向旋转。若只读起止位置，两条路径完全等价。若保留间隔为 $0<f<1$ 的两次有序位置读出，直路两方向的夹角是 $f\,d(\epsilon)$，墙路的最小夹角是 $d(f\epsilon)$，由跨枢点且对称的时间窗达到。因为 $d$ 严格凹，两角严格不同。把两组方向各自的和与差对齐，得两种读出的最小联合欧氏距离 $2\sqrt2\sin((d(f\epsilon)-f\,d(\epsilon))/4)$。当 $\epsilon$ 趋零，其首项是 $f(1-f^2)\epsilon^3/12$，联合噪声小于此距离的一半即可区分。
 
@@ -134,7 +138,7 @@ $$
 
    若中间角本身取凯莱相位，未知高度也会改变两路的可分性。将不同高度的终点及直达标架注册到同一观察框架，并设中间角为固定参考角加 $\theta(h)=2\arctan(1/(2h))$。取步长 $\epsilon=\theta(h)$，折行多出的角为 $\Omega(h)=2\arctan(1/(4h^2))$。令 $u_h=1/(2h)$，则高度 $h(1-u_h^3)/(1+u_h)$ 的直达角与高度 $h$ 的折行角完全相同。两高度相差不到 $1/2$，并趋向这个值。 [高度相容条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7269772380)
 
-   把 $[T,2T]$ 的实际零点用作高度，以经典 RH 为输入。若另有绝对误差至多 $d$ 的独立高度读数，对固定 $0<d<1/4$，两路在高度读数相容时的最小角差为 $(1/2-2d)/(4T^2)+O_d(T^{-2}/\log T)$。逐对下界来自高度差至多 $2d$。匹配的上界把 Chan 的移位零点对公式用在两个累积截断上，使用同一个对数尺度和支撑在 $[-1/2,1/2]$ 的傅里叶检验函数，再作差。在带顶长 $O(T/\log T)$ 的区间内得到高度差从下方逼近 $2d$ 的实际零点对，偏差为 $O(1/\log T)$。当 $d=0$，两路只能用同一个高度，最小角差为 $1/(8T^2)+O(T^{-3}/\log\log T)$。 [Chan 定理 1.1](https://www.impan.pl/shop/en/publication/transaction/download/product/82545) · [带顶的实际零点见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270044136)
+   把 $[T,2T]$ 的实际零点用作高度。若另有绝对误差至多 $d$ 的独立高度读数，对固定 $0<d<1/4$，两路在高度读数相容时的最小角差为 $(1/2-2d)/(4T^2)+O_d(T^{-2}/\log T)$。逐对下界来自高度差至多 $2d$。匹配的上界把 Chan 的移位零点对公式用在两个累积截断上，使用同一个对数尺度和支撑在 $[-1/2,1/2]$ 的傅里叶检验函数，再作差。在带顶长 $O(T/\log T)$ 的区间内得到高度差从下方逼近 $2d$ 的实际零点对，偏差为 $O(1/\log T)$。当 $d=0$，两路只能用同一个高度，最小角差为 $1/(8T^2)+O(T^{-3}/\log\log T)$。 [Chan 定理 1.1](https://www.impan.pl/shop/en/publication/transaction/download/product/82545) · [带顶的实际零点见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270044136)
 
    对 $d_T=1/4-\rho/T$ 和固定 $\rho$，在同一对数窗口中选高度差从下方逼近 $1/2$ 的零点对，仍能满足高度约束。实际角差于是至多 $O(T^{-2}/\log T)$。允许 $d\ge1/4$ 或省去高度读数，也可使用这对见证。取 $a=\sigma/T$，对固定 $d<1/4$，最差与最佳方向的时钟混淆半径分别为 $T^{-3}$ 与 $T^{-2}$ 阶。时间模型由已注册的同时面和有序探针给定，经典 RH 用于零点对的选取与赤道解释。 [临界高度读数的误差界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7269976021)
 
@@ -164,6 +168,18 @@ $$
 ::: {.viz src="spherical-trihedron-cell" preset="cap-excess" height="520"}
 **品红球面帽比青色平削面多出的角超 $\Omega(\epsilon)$，让绕行一圈的箭头转着回来。** 沿测地回路 $A \to B \to C \to A$ 拖动回路滑块 $t$：切向量平行移动一周精确偏转吉拉尔角超 $\Omega(\epsilon) = 2\arctan(\tan^2(\epsilon/2))$，旋量闭环相位精确记下一半 $-\Omega(\epsilon)/2$（高斯—博内与贝里和乐标 `ARGUED`）。
 :::
+
+沿两条路线输运切向后，若共同方位未知，怎样让同一组设置在每个方位都给出相同的平方读数？设制备方向为 $\beta$，两条路线的点击率差为 $d(\beta)=C\sin(s+2\beta)$。其中 $s$ 是未知的共同角，$C>0$ 是固定振幅。从 $N>0$ 个标签中等概率取一个，每个标签指定一个有理单位方向 $(\cos\beta,\sin\beta)$。固定该标签，独立重复两次成对测量。两次点击差乘积的条件均值为 $d(\beta)^2$。由 $\sin^2 t=(1-\cos 2t)/2$，标签平均恰在 $\mathbb E e^{4i\beta}=0$ 时对所有 $s$ 都相同，此时均值为 $C^2/2$。[成对切向测量与方位平均](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292727276)
+
+::: {.theorem #thm-ch34-rational-tangent-panel-fourth-harmonic title="四次谐波相消时有理方向标签数的锐整除界" lean="D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size"}
+给定正整数 $r$、有限列整点 $(a_j,b_j)$ 与非负整数重数 $w_j$，满足每点 $a_j^2+b_j^2=r^2$。若 $\sum_j w_j(a_j+i b_j)^4$ 的实部与虚部均为零，则 $2304\mid \sum_j w_j$。在半径 $5$ 上，点 $(5,0),(3,4),(3,-4)$ 分别取重数 $1054,625,625$，两项均消去，重数之和恰为 $2304$。
+:::
+
+::: proof
+写 $H+iK=(a+ib)^4$。当 $r$ 与 $6$ 互素时，圆方程给出 $12\mid ab$ 且 $a^2-b^2$ 为奇数。由 $r^4-H=8(ab)^2$ 与 $K=4ab(a^2-b^2)$ 得 $2304\mid r^4-H-24K$。按重数求和，利用两谐波分量相消，再约去与 $2304$ 互素的 $r^4$。若 $2$ 或 $3$ 整除 $r$，圆方程迫使它也整除每点的两个坐标；同时约去此因子可降至互素情形。半径 $5$ 的三点给出实部 $625,-527,-527$ 与虚部 $0,-336,336$，按所列重数两和均为零。完整证明由 Lean 内核检查。
+:::
+
+有限组有理方向可以通分到同一个整数半径。因此要使上述平方均值与方位无关，最少需要 $2304$ 个等概率标签。达到下界的装置只需三个不同的方向。
 
 三个内积与品红帽还能装进同一个复数。把三根射线代入[§29.7](ch34-s06-berry-sectors-and-path-integrals.md#sec-ch34-berry-sector-volume-and-path-integral)的单比特三点巴格曼迹（[@thm-ch34-berry-sector-holonomy-and-bargmann-lift] 第 1 款），得到 $\operatorname{Tr}\bigl(P(\mathbf{A})P(\mathbf{B})P(\mathbf{C})\bigr) = \frac{(1+\cos\epsilon)^2}{4} + i\,\frac{\sin^2\epsilon}{4}$：实部只含三个内积，其中一步直达的 $\cos^2\epsilon$ 恰是两步内积 $\cos\epsilon$ 之积；虚部是有向体积 $\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C}) = \sin^2\epsilon$ 的四分之一；辐角满足 $\tan(\arg) = \tan^2\frac{\epsilon}{2}$，恰为角超的一半 $\frac{1}{2}\Omega(\epsilon)$（手工推导）。
 

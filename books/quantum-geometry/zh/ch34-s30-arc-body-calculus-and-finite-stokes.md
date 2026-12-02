@@ -185,7 +185,7 @@ $$
 后者正是伊藤漂移项；涨落为：对二进划分，$2^{n/2}\bigl(\sum_k v_k - \frac{3}{2}T\bigr)$ 依分布收敛到 $N\bigl(0, \frac{3}{2}T^2\bigr)$（J. Jacod & P. Protter, *Discretization of Processes*, Springer, 2012，`文献结果`）。这把 [@thm-ch34-accumulated-sagitta-phases] 的等步长情形推广到任意划分与一般路径；上文圆周上的常数 $\frac{1}{2}\sigma_0^2 T$ 是一维情形 $d[x]_t = \sigma_0^2\,dt$ 的读法。
 :::
 
-把 [§22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4) 的凯莱比 $w=(s-1)/s$ 用本节的话重说一遍：它是一个旋子。对临界线上的点 $\rho=\tfrac12+i\gamma$（$\gamma>0$），$u_\rho:=1-\tfrac1\rho$ 落在单位圆上，割弦 $\Delta_\rho=u_\rho-1=-\tfrac1\rho$ 的长度是 $1/\lvert\rho\rvert$，矢高是 $v_\rho=\operatorname{Re}\tfrac1\rho=\tfrac{2}{1+4\gamma^2}$，两者满足 §30.3.1 的弦—矢高恒等式 $\lvert\Delta_\rho\rvert^2=2v_\rho$（手工推导）。对 $\zeta$ 的全体非平凡零点（按重数，不论是否在临界线上）把 $1-u_\rho^{\,n}$ 加起来，得到的数在解析数论里有名字：Li 系数（文献结果，见下文 [@rem-ch34-li-criterion-sagitta-literature]）。零点在临界线上时，这一项的实部 $1-\operatorname{Re}u_\rho^{\,n}$ 正是旋子 $u_\rho$ 的 $n$ 次幂的矢高；所有非平凡零点均落在临界线上的外部证明见 [@conj-riemann-hypothesis]。所钉仓库冻结的是按导数定义的 Li 系数，与它有关的事实如下。
+把 [§22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4) 的凯莱比 $w=(s-1)/s$ 用本节的话重说一遍：它是一个旋子。对临界线上的点 $\rho=\tfrac12+i\gamma$（$\gamma>0$），$u_\rho:=1-\tfrac1\rho$ 落在单位圆上，割弦 $\Delta_\rho=u_\rho-1=-\tfrac1\rho$ 的长度是 $1/\lvert\rho\rvert$，矢高是 $v_\rho=\operatorname{Re}\tfrac1\rho=\tfrac{2}{1+4\gamma^2}$，两者满足 §30.3.1 的弦—矢高恒等式 $\lvert\Delta_\rho\rvert^2=2v_\rho$（手工推导）。对 $\zeta$ 的全体非平凡零点（按重数，不论是否在临界线上）把 $1-u_\rho^{\,n}$ 加起来，得到的数在解析数论里有名字：Li 系数（文献结果，见下文 [@rem-ch34-li-criterion-sagitta-literature]）。零点在临界线上时，这一项的实部 $1-\operatorname{Re}u_\rho^{\,n}$ 正是旋子 $u_\rho$ 的 $n$ 次幂的矢高；冻结定理 [@conj-riemann-hypothesis] 将所有非平凡零点定位在临界线。所钉仓库冻结的是按导数定义的 Li 系数，与它有关的事实如下。
 
 ::: {.proposition #prop-ch34-li-sagitta-frozen title="凯莱结点的弦—矢高恒等式、导数定义的 Li 系数及其与 `RiemannHypothesis` 的两条关系" lean="D5/S3/Weil/FiniteSpectralCayleyIdentity.cayleyNode_normSq D5/S3/Weil/FiniteSpectralCayleyIdentity.cayleyNode_one_sub_normSq D5/S3/Weil/FiniteSpectralCayleyIdentity.finiteLiCoefficient_eq_diagonalHilbertSchmidtDefect D5/S3/Zeros/Endpoints/CanonicalLiLocalExpansion.canonical_li_one D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum D5/S3/Weil/Probability/CanonicalLiNonnegativeConverse.canonical_li_nonnegative_implies_rh D5/S3/Weil/Probability/CanonicalLiDiskEquivalence.rh_iff_canonical_li_disk_summable D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.zetaZeroData_representation_iff"}
 记 $\xi$ 为 [@def-xi-reading] 的 $\operatorname{xiReading}$，`RiemannHypothesis` 为 Mathlib 的命题（内容见 [@thm-cayley-critical-line-criterion] 结论 2），$\gamma_{\mathrm{EM}}$ 为欧拉—马斯刻若尼常数。
@@ -206,7 +206,7 @@ $$
 第 1 款把 $c(\gamma)$ 的实部与虚部平方相加，用 $\bigl(\sqrt{x(1-x)}\bigr)^2=x(1-x)$（$0<x\le1$）；求和恒等式逐项展开 $\lvert1-w\rvert^2=1-2\operatorname{Re}w+\lvert w\rvert^2$ 并代入 $\lvert c^n\rvert=1$。第 2 款：$n=0$ 时定义化为 $\xi'(1)/\xi(1)$ 的实部，其闭式是同一仓库的冻结结论，用到 Mathlib 中 ζ 在 $s=1$ 附近的渐近式。第 3 款把 $\xi'/\xi$ 关于零点的部分分式展开在 $s=1$ 处取值，再用反射 $\xi'/\xi(0)=-\xi'/\xi(1)$ 与第 2 款的闭式。第 4 款：$\lambda_{n+1}$ 是 $(1-z)^{-2}\,(\xi'/\xi)\bigl(\tfrac{1}{1-z}\bigr)$ 在 $z=0$ 处的泰勒系数；系数非负的幂级数在正实轴上的收敛半径处必有奇点，而这个函数在实线段 $0\le z<1$ 上处处解析，因为 $\xi$ 的零点都在临界带内，$\tfrac{1}{1-z}\ge1$ 不是零点；于是收敛半径不小于 $1$，幂级数的和 $L(z)$ 在单位圆盘内解析；$\varphi(z)=\xi\bigl(\tfrac1{1-z}\bigr)$ 在原点附近满足 $\varphi'=L\varphi$，这一等式由解析延拓在整个圆盘内成立；若 $\varphi$ 在圆盘内某点为零，它在该点的各阶导数都为零，$\varphi$ 恒为零，与 $\varphi(0)=\tfrac12$ 矛盾；所以 $\xi\bigl(\tfrac1{1-z}\bigr)$ 在单位圆盘内无零点，即 $\xi$ 在 $\operatorname{Re}s>\tfrac12$ 内无零点，再由右半带归约得到 `RiemannHypothesis`。第 5 款的正向由 `RiemannHypothesis` 推出该函数在单位圆盘内解析，反向与第 4 款的最后一步相同。完整证明由 Lean 内核检查。
 :::
 
-第 1 款中的 $c(\gamma)$ 就是零点旋子：$\gamma\ge0$ 时 $c(\gamma)=u_\rho=1-\tfrac{1}{1/2+i\gamma}$；$\gamma<0$ 时 $c(\gamma)=c(-\gamma)=\overline{u_\rho}$（定义中的平方根取非负值）；两种情形都有 $x(\gamma)=\tfrac12v_\rho$（手工推导）。所以第 1 款的求和恒等式读作“$n$ 次幂的矢高之和的两倍，等于 $n$ 次幂的割弦平方之和”，它是弦—矢高恒等式对 $u^n$ 的应用，对任意一组**实的** $\gamma_j$ 成立，与 $\zeta$ 的零点在哪里无关。第 3 款的和恰是第 2 款闭式的两倍，所以 $\lambda_1=\sum_k m_k\cdot\tfrac{1}{2\rho_k(1-\rho_k)}$（手工推导）。第 4 款给出 `RiemannHypothesis` 的一个充分条件，第 5 款给出它的一个等价写法；这两条结果自身没有给出前提（一切 $\lambda_n\ge0$、对每个 $r<1$ 可和）的证明。黎曼猜想的外部证明见 [@conj-riemann-hypothesis]。
+第 1 款中的 $c(\gamma)$ 就是零点旋子：$\gamma\ge0$ 时 $c(\gamma)=u_\rho=1-\tfrac{1}{1/2+i\gamma}$；$\gamma<0$ 时 $c(\gamma)=c(-\gamma)=\overline{u_\rho}$（定义中的平方根取非负值）；两种情形都有 $x(\gamma)=\tfrac12v_\rho$（手工推导）。所以第 1 款的求和恒等式读作“$n$ 次幂的矢高之和的两倍，等于 $n$ 次幂的割弦平方之和”，它是弦—矢高恒等式对 $u^n$ 的应用，对任意一组**实的** $\gamma_j$ 成立，与 $\zeta$ 的零点在哪里无关。第 3 款的和恰是第 2 款闭式的两倍，所以 $\lambda_1=\sum_k m_k\cdot\tfrac{1}{2\rho_k(1-\rho_k)}$（手工推导）。第 4 款给出 `RiemannHypothesis` 的一个充分条件，第 5 款给出它的一个等价写法；这两条结果自身没有给出前提（一切 $\lambda_n\ge0$、对每个 $r<1$ 可和）的证明。经典 RH 的冻结定理见 [@conj-riemann-hypothesis]。
 
 ::: {.remark #rem-ch34-li-criterion-sagitta-literature title="Li 判据的矢高读法（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 按阿达马乘积，[@prop-ch34-li-sagitta-frozen] 第 2 款的 $\lambda_n$ 等于对全体非平凡零点按重数求和的 $\sum_\rho\bigl[1-(1-\tfrac1\rho)^n\bigr]$，求和按 $\lvert\operatorname{Im}\rho\rvert\le H$ 对称截断后令 $H\to\infty$（X.-J. Li, *J. Number Theory* **65**, 325–333, 1997）。函数方程把 $\rho$ 与 $1-\rho$ 配成一对，它们的旋子互为倒数：$u_{1-\rho}=u_\rho^{-1}$。记 $v_\rho:=1-\tfrac12\bigl(u_\rho+u_\rho^{-1}\bigr)=\dfrac{1}{2\rho(1-\rho)}$；在临界线上它就是前文的 $\operatorname{Re}\tfrac1\rho$，离线时是复数。这一对的贡献是 $2\bigl[1-T_n(1-v_\rho)\bigr]$，$T_n$ 为第一类切比雪夫多项式，于是
@@ -337,7 +337,7 @@ $$
 c^{\mathrm{Li}}_k=\sum_\rho\frac{v_\rho}{\lambda_1}\cos k\theta_\rho ,
 $$
 
-它是单位圆上概率测度 $\sum_\rho\frac{v_\rho}{\lambda_1}\delta_{u_\rho}$ 的圆周矩：每个零点旋子按自己的矢高加权。由第 2 款，一切 $T_N(c^{\mathrm{Li}})$ 半正定（以黎曼猜想为前提的推导，并用到上述文献结果）。两个方向合起来，黎曼猜想等价于“一切 $T_N(c^{\mathrm{Li}})$ 半正定”：“半正定蕴含猜想”是第 5 款；“猜想蕴含半正定”依赖零点和表示，在所钉仓库中没有冻结。所钉仓库另有一条对任意数列的条件等价式 [`li_curvature_criterion_without_herglotz`](lean:D5/S3/Weil/Probability/LiCurvatureProbabilityCompletion.li_curvature_criterion_without_herglotz)，它把完整的 Li 判据（含没有冻结的“猜想蕴含非负”方向）、二阶差分递推，以及“猜想成立时 $c$ 是单位圆上某个概率测度的矩”都列为显式前提；圆周上的表示定理（一切 $T_N$ 半正定且 $c_0=1$ 的数列恰是单位圆上唯一一个概率测度的矩）已冻结为 [`circle_herglotz_iff`](lean:D5/S3/Weil/Probability/CircleHerglotzCompletion.circle_herglotz_iff)，不再是前提。那些显式前提对 $\lambda_n$ 没有在仓库中被证明。这又是一个等价改写，外部证明见 [@conj-riemann-hypothesis]。另一种不同的等价改写见 M. Suzuki, *Li coefficients as norms of functions in a model space*, [arXiv:2301.05779](https://arxiv.org/abs/2301.05779)（2023）：黎曼猜想等价于每个 $\lambda_n$ 都是某个具体函数的范数（文献结果）。
+它是单位圆上概率测度 $\sum_\rho\frac{v_\rho}{\lambda_1}\delta_{u_\rho}$ 的圆周矩：每个零点旋子按自己的矢高加权。由第 2 款，一切 $T_N(c^{\mathrm{Li}})$ 半正定（由已证的黎曼猜想与上述文献结果推出）。两个方向合起来，黎曼猜想等价于“一切 $T_N(c^{\mathrm{Li}})$ 半正定”：“半正定蕴含猜想”是第 5 款；“猜想蕴含半正定”依赖零点和表示，在所钉仓库中没有冻结。所钉仓库另有一条对任意数列的条件等价式 [`li_curvature_criterion_without_herglotz`](lean:D5/S3/Weil/Probability/LiCurvatureProbabilityCompletion.li_curvature_criterion_without_herglotz)，它把完整的 Li 判据（含没有冻结的“猜想蕴含非负”方向）、二阶差分递推，以及“猜想成立时 $c$ 是单位圆上某个概率测度的矩”都列为显式前提；圆周上的表示定理（一切 $T_N$ 半正定且 $c_0=1$ 的数列恰是单位圆上唯一一个概率测度的矩）已冻结为 [`circle_herglotz_iff`](lean:D5/S3/Weil/Probability/CircleHerglotzCompletion.circle_herglotz_iff)，不再是前提。那些显式前提对 $\lambda_n$ 没有在仓库中被证明。这又是一个等价改写，冻结定理见 [@conj-riemann-hypothesis]。另一种不同的等价改写见 M. Suzuki, *Li coefficients as norms of functions in a model space*, [arXiv:2301.05779](https://arxiv.org/abs/2301.05779)（2023）：黎曼猜想等价于每个 $\lambda_n$ 都是某个具体函数的范数（文献结果）。
 
 第 6 款也可以读成旋子的话。旋子 $u$ 的凯莱坐标 $w=i\,\dfrac{1+u}{1-u}$ 把单位圆（去掉 $u=1$）送到实轴，把 $u\mapsto1/\overline u$ 送到复共轭；对零点旋子 $u_\rho=1-\tfrac1\rho$，$w_\rho=i(2\rho-1)$，它是实数当且仅当 $\operatorname{Re}\rho=\tfrac12$，并且 $\overline{w_\rho}=w_{1-\overline\rho}$。所以对任意在 $\rho\mapsto1-\overline\rho$ 下封闭的有限点列，第 6 款给出：以 $r_k=i(2\rho_k-1)$ 作的矩阵 $H$ 半正定，当且仅当这些点全在临界线上（手工推导，由第 6 款代换得到）。
 
@@ -408,12 +408,12 @@ $$
 **亏格 2 曲线。** $y^2=x^5+2x+1$ 在 $\mathbb{F}_3$ 上：$N_1,N_2,N_3,N_4=7,15,19,83$（逐点计数），$L$ 多项式为 $1+3T+7T^2+9T^3+9T^4$，由它预言的 $N_3,N_4$ 与计数一致。只用 $N_1,N_2,N_3$ 作出的 $4\times4$ 矩阵 $\bigl(p_{\lvert j-k\rvert}\bigr)$ 的特征值为 $0.185386$、$2.26672$、$5.73328$、$7.81461$，全为正。对照：形如 $1+15T^2+25T^4$（$q=5$）的多项式给出旋子 $\pm i\varphi$、$\pm i\varphi^{-1}$，$\varphi=\tfrac{1+\sqrt5}{2}$；$p_1=p_3=0$，$p_2=-6$，矩阵的特征值恰为 $10,10,-2,-2$，两个负特征值对应两对离开单位圆的旋子，Li 和在 $n=4$ 第一次为负（$\Lambda_4=-10$）。由韦伊定理，没有曲线以它为 $L$ 多项式（手工推导）。
 :::
 
-::: {.remark #rem-ch34-li-curvature-wiener-and-sign-changes title="RH 下 Li 系数与 Li 曲率托普利茨谱的精确推论：严格正定性、线性对数渐近、Wiener 均方非衰减律与无穷次变号（手工推导、经典文献与 70 位数值核验）"}
+::: {.remark #rem-ch34-li-curvature-wiener-and-sign-changes title="由冻结 RH 定理得到的 Li 系数与 Li 曲率托普利茨谱推论：严格正定性、线性对数渐近、Wiener 均方非衰减律与无穷次变号（手工推导、经典文献与 70 位数值核验）"}
 **来源。** 本注记结合 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 与 [@rem-ch34-li-criterion-sagitta-literature] 所列对称高度截断阿达马零点和表示 $\lambda_n = \lim_{H\to\infty}\sum_{\lvert\operatorname{Im}\rho\rvert \le H} \bigl[1 - (1 - 1/\rho)^n\bigr]$（配对写成绝对收敛和 $\sum_\rho [1 - T_n(1 - v_\rho)]$；X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, *J. Number Theory* **65**, 325–333, 1997，Theorem 1，[10.1006/jnth.1997.2137](https://doi.org/10.1006/jnth.1997.2137)；E. Bombieri & J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, *J. Number Theory* **77**, 274–287, 1999，§1 与 Theorem 1，[10.1006/jnth.1999.2392](https://doi.org/10.1006/jnth.1999.2392)），推导 Li 系数 $\lambda_n$ 与 Li 曲率数列 $c^{\mathrm{Li}}_k$ 的四组精确结构推论。记 $\zeta$ 在临界线上的互异非平凡零点为 $\rho = \tfrac12 + i\gamma$（$\gamma \in \mathbb{R} \setminus \{0\}$，按共轭 $\pm\gamma$ 成对出现），解析重数为 $m_\rho \ge 1$，零点旋子为 $u_\rho := 1 - \tfrac{1}{\rho} = e^{i\theta_\rho} \in S^1 \setminus \{1, -1\}$（因 $\tfrac{1}{\rho} \neq 0$ 且由 [@prop-zeta-real-axis-sign] 知 $\zeta(\tfrac12) \neq 0$，且映射 $\rho \mapsto u_\rho$ 单射），矢高为 $v_\rho := \tfrac{2}{1 + 4\gamma^2} \in (0, 2)$，归一化原子权重为 $w_\rho := \tfrac{m_\rho v_\rho}{\lambda_1} > 0$。由 [@prop-ch34-li-sagitta-frozen] 第 2–3 款可知 $\sum_{\rho\;\text{互异}} w_\rho = 1$，从而 $\mu_{\mathrm{Li}} := \sum_{\rho\;\text{互异}} w_\rho\,\delta_{u_\rho}$ 是单位圆上的**纯原子博雷尔概率测度**，其傅里叶—斯蒂尔切斯矩恰为 $c^{\mathrm{Li}}_k = \int_{S^1} z^{-k}\,d\mu_{\mathrm{Li}}(z) = \sum_{\rho\;\text{互异}} w_\rho \cos(k\theta_\rho) = \sum_{\rho\;\text{互异}} w_\rho u_\rho^k$（$k \in \mathbb{Z}$）。
 
 1. **全阶托普利茨严格正定与 $\lambda_n$ 严格为正（手工推导，用到 $\zeta$ 有无穷多零点的经典事实）**：对任意 $N \ge 1$ 与任意 $a = (a_0, \dots, a_{N-1})^\top \in \mathbb{C}^N$，令多项式 $P_a(z) := \sum_{j=0}^{N-1} a_j z^j$，则 $a^* T_N(c^{\mathrm{Li}}) a = \sum_{\rho\;\text{互异}} w_\rho \lvert P_a(u_\rho)\rvert^2 \ge 0$。由于 $\zeta$ 拥有无穷多个互异非平凡零点（文献结果）且 $\rho \mapsto u_\rho$ 单射，$\operatorname{supp}(\mu_{\mathrm{Li}})$ 为无穷集；次数小于 $N$ 的多项式 $P_a$ 在一切 $u_\rho$ 处为零必迫使 $a = 0$。故**对一切 $N \ge 1$ 严格成立 $T_N(c^{\mathrm{Li}}) \succ 0$**，取全一向量 $a = \mathbf{1}_n$ 即得**对一切 $n \ge 1$ 严格成立 $\lambda_n > 0$**（同时由 [@rem-ch34-li-toeplitz-superexponential-collapse] 可知，最小特征值 $\lambda_{\min}(T_N(c^{\mathrm{Li}}))$ 仍随 $N \to \infty$ 超指数塌缩趋零）。
 
-2. **线性对数渐近与二次上界 $\lambda_n \le n^2\lambda_1$ 的反差（文献结果）**：虽然单位圆矢高不等式给出 $0 < \lambda_n \le n^2\lambda_1$，但由 J. C. Lagarias（*Li coefficients for automorphic $L$-functions*, *Ann. Inst. Fourier* **57**(5), 1689–1740, 2007，[10.5802/aif.2311](https://doi.org/10.5802/aif.2311)，§1 与 Theorem 1.1 特化至次数 $N = 1$ 的 $\zeta(s)$，文献结果），在 RH 下 $\lambda_n$ 仅呈线性对数增长：
+2. **线性对数渐近与二次上界 $\lambda_n \le n^2\lambda_1$ 的反差（文献结果）**：虽然单位圆矢高不等式给出 $0 < \lambda_n \le n^2\lambda_1$，但由 J. C. Lagarias（*Li coefficients for automorphic $L$-functions*, *Ann. Inst. Fourier* **57**(5), 1689–1740, 2007，[10.5802/aif.2311](https://doi.org/10.5802/aif.2311)，§1 与 Theorem 1.1 特化至次数 $N = 1$ 的 $\zeta(s)$，文献结果），由已证的黎曼猜想，$\lambda_n$ 仅呈线性对数增长：
    $$
    \lambda_n \;=\; \frac{n}{2}\ln n + \frac{\gamma_{\mathrm{EM}} - 1 - \ln(2\pi)}{2}\,n + O\!\bigl(\sqrt{n}\ln n\bigr) \qquad (n \to \infty),
    $$
@@ -454,7 +454,7 @@ $$
      $$
      2\sum_{j=1}^{\infty} \left(\frac{v_j}{\lambda_1}\right)^2 \;\in\; \bigl[\,0.0347766320,\; 0.0347769668\,\bigr]
      $$
-     （从而在 RH 下无需假设零点单重即有 $W_{\mathrm{Li}} \ge 2\sum_{j=1}^\infty a_j^2 \ge 0.0347766320$ 与 $\liminf_{k\to\infty} c^{\mathrm{Li}}_k \le -0.0347766320$；等式 $W_{\mathrm{Li}} = 2\sum_{j=1}^\infty a_j^2$ 成立当且仅当全体非平凡零点单重，特别地若全体非平凡零点单重，则 $W_{\mathrm{Li}}$ 落入上述认证区间）。作为一致性检验，切萨罗均值与均方值随 $N$ 分别由精确 Li 系数在 $N = 20, 50, 100$ 处的 $(0.907776,\, 0.830813) \to (0.588295,\, 0.437957) \to (0.379936,\, 0.235461)$ 持续下降，由前 $1{,}000$ 对零点余弦和在 $N = 500, 2000$ 处继续收束至 $(0.071121,\, 0.062603) \to (0.005747,\, 0.040972)$，清晰指向均值极限 $0$ 与单重零点基准值 $2\sum_{j=1}^\infty a_j^2 \approx 0.034777$。
+     （从而无需假设零点单重即有 $W_{\mathrm{Li}} \ge 2\sum_{j=1}^\infty a_j^2 \ge 0.0347766320$ 与 $\liminf_{k\to\infty} c^{\mathrm{Li}}_k \le -0.0347766320$；等式 $W_{\mathrm{Li}} = 2\sum_{j=1}^\infty a_j^2$ 成立当且仅当全体非平凡零点单重，特别地若全体非平凡零点单重，则 $W_{\mathrm{Li}}$ 落入上述认证区间）。作为一致性检验，切萨罗均值与均方值随 $N$ 分别由精确 Li 系数在 $N = 20, 50, 100$ 处的 $(0.907776,\, 0.830813) \to (0.588295,\, 0.437957) \to (0.379936,\, 0.235461)$ 持续下降，由前 $1{,}000$ 对零点余弦和在 $N = 500, 2000$ 处继续收束至 $(0.071121,\, 0.062603) \to (0.005747,\, 0.040972)$，清晰指向均值极限 $0$ 与单重零点基准值 $2\sum_{j=1}^\infty a_j^2 \approx 0.034777$。
 :::
 
 在 [@ex-ch34-toeplitz-versus-li-numbers] 中离线旋子都离单位圆很近，Li 和要等很久才变负。对单独一对旋子，等待的时间可以精确估计。
@@ -509,12 +509,164 @@ $$
 
 **与 [@prop-ch34-fermat-weil-bound-frozen] 的关系（手工推导，用到文献结果）。** 设 $d\ge3$，$d\mid q-1$；这时 $\mathbb{F}_q$ 的特征不整除 $d$，平面曲线 $x^d+y^d=z^d$ 光滑，亏格 $g=\tfrac{(d-1)(d-2)}2$（文献结果）。由 $d\mid q^n-1$，该命题对每个 $\mathbb{F}_{q^n}$ 成立，给出 $\lvert p_n\rvert\le2g$（$n\ge1$）。由 $\zeta$ 函数的有理性（F. K. Schmidt, *Math. Z.* **33**, 1–32, 1931；文献结果），$\sum_{n\ge1}p_nz^n=\sum_i\dfrac{u_iz}{1-u_iz}$；左端系数有界，所以右端在 $\lvert z\rvert<1$ 内没有极点，$\lvert u_i\rvert\le1$；再由 $u\mapsto1/\overline u$ 下的封闭得 $\lvert u_i\rvert=1$，于是由 [@prop-ch34-finite-toeplitz-circle-criterion] 第 2 款，每个 $\bigl(p_{\lvert j-k\rvert}\bigr)_{j,k<N}$ 半正定。这条路走雅可比和，不经过霍奇指标定理，也只覆盖这一族曲线。
 
-**$\zeta$ 缺什么（文献结果与评注）。** 对 $\zeta$，没有已知的曲面扮演 $\overline C\times\overline C$ 的角色：没有已知的带相交形式的格，使 $-T_N(c^{\mathrm{Li}})$ 成为其中某组类的格拉姆矩阵，也没有相应的霍奇指标定理（外部证明 [@conj-riemann-hypothesis] 并非通过构造 $\overline C\times\overline C$ 的曲面类比获得，而是借助定正幺正群上的 $\theta$-提升链与 Bost 斜率正性不等式建立）。韦伊证明了黎曼猜想等价于由显式公式作出的一个二次泛函的正性（A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Comm. Sém. Math. Univ. Lund, 1952；文献结果）；这又是一个等价改写，外部证明见 [@conj-riemann-hypothesis]。上面的有限域论证只说明正性在那里从何而来，不提供 $\zeta$ 的证明途径。
+**$\zeta$ 缺什么（文献结果与评注）。** 对 $\zeta$，没有已知的曲面扮演 $\overline C\times\overline C$ 的角色：没有已知的带相交形式的格，使 $-T_N(c^{\mathrm{Li}})$ 成为其中某组类的格拉姆矩阵，也没有相应的霍奇指标定理（冻结定理 [@conj-riemann-hypothesis] 并非通过构造 $\overline C\times\overline C$ 的曲面类比获得，而是借助定正幺正群上的 $\theta$-提升链与 Bost 斜率正性不等式建立）。韦伊证明了黎曼猜想等价于由显式公式作出的一个二次泛函的正性（A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Comm. Sém. Math. Univ. Lund, 1952；文献结果）；这又是一个等价改写，冻结定理见 [@conj-riemann-hypothesis]。上面的有限域论证只说明正性在那里从何而来，不提供 $\zeta$ 的证明途径。
 :::
 
-以上各条要么只涉及有限族，要么是对 $\zeta$ 的等价改写；它们都不判定 $\zeta$ 的零点是否全在临界线上，外部证明见 [@conj-riemann-hypothesis]。
+以上各条要么只涉及有限族，要么是对 $\zeta$ 的等价改写；它们都不判定 $\zeta$ 的零点是否全在临界线上，冻结定理见 [@conj-riemann-hypothesis]。
 
 单步导数与一维路径乘积积分各就各位之后，我们迎来了微积分大厦最壮丽的穹顶：高维流形上的外微分与广义斯托克斯定理。
+
+### 高位 Li–Cayley 尾矩的积分算子极限 {#sec-ch34-li-cayley-tail-operator}
+
+**尾部核的手工推导。** 由冻结声明 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写为 $\rho=1/2+i\gamma$，故 $1-1/\rho$ 位于单位圆。按重数计正高度 $\gamma$，令 $a(\gamma)=2\arctan(1/(2\gamma))$。固定整数 $r\ge1$ 和截断比 $\Lambda>0$，对 $0\le j,k<n$ 构造矩阵
+
+$$
+M_{n,\Lambda}^{(r)}[j,k]
+=2\sum_{\gamma>\Lambda n}(\gamma^2+1/4)^{-r}\cos((j-k)a(\gamma)).
+$$
+
+$r=1$ 的权重与 [@prop-ch34-li-curvature-toeplitz] 的 Li 曲率权重成比例。每个正高度贡献两个实秩一矩阵之和，所以该矩阵半正定。用正交归一向量 $\sqrt n\,1_{[j/n,(j+1)/n)}$ 将 $n^{2r-2}M_{n,\Lambda}^{(r)}/\log n$ 嵌入 $L^2[0,1]$，在它们张成空间的正交补上取零。所得算子在迹范数下等于
+
+$$
+\mathcal K_{r,\Lambda}+\frac{1}{\log n}\mathcal L_{r,\Lambda}
++O_{r,\Lambda}(n^{-1}),
+$$
+
+其中写 $h=x-y$，两个积分核分别为
+
+$$
+K(h)=\frac{1}{\pi}\int_0^{1/\Lambda}v^{2r-2}\cos(hv)\,dv,\qquad
+L(h)=\frac{1}{\pi}\int_0^{1/\Lambda}v^{2r-2}
+\log\!\frac{1}{2\pi v}\cos(hv)\,dv.
+$$
+
+两个网格基向量的乘积多出一个 $n$，所以阶梯核的缩放是 $n^{2r-1}/\log n$。高度 $t$ 对应的阶梯核由单位函数 $x\mapsto e^{\mathrm{i}\lfloor nx\rfloor a(t)}$ 及其共轭的两个秩一投影给出。单位函数 $u,v$ 的投影差可拆为两个秩一算子，所以迹范数至多为 $2\|u-v\|_2$。由此可把加权投影和的导数迹范数控制在 $O_r(t^{-2r-1}+nt^{-2r-2})$。
+
+由经典 Riemann–von Mangoldt 公式，按重数计的正高度零点数为 $N(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$。对计数余项作 Stieltjes 分部积分，得到归一化前的迹范数误差 $O_{r,\Lambda}(n^{-2r}\log n)$。严格截断的边界项以 $N(\Lambda n)$ 计算。在光滑计数密度下，把权重换为 $t^{-2r}$，把两个函数换为 $e^{\pm\mathrm{i}nx/t}$。指数误差对 $x$ 一致为 $O(t^{-1}+nt^{-3})$。由同一投影估计，归一化误差为 $O_{r,\Lambda}(1/n)$。换元 $v=n/t$ 即得到两项积分核。
+
+对频域的正弦、余弦特征积分取迹，首项算子的迹为 $\Lambda^{1-2r}/[\pi(2r-1)]$。在 $r=1$ 时，核为 $\sin(h/\Lambda)/(\pi h)$，对角处取连续延拓。这是单位时间区间上的标准时频限制核。对任一固定序号，算子范数估计给出缩放矩阵特征值向首项算子同序特征值的收敛。
+
+**小频带的特征值。** 以迹归一化 $\mathcal K_{r,\Lambda}$，把时间区间移到零点为中心。记 $b=1/\Lambda$，在 $[-1,1]$ 上取频率律 $d\mu_r(u)=(2r-1)|u|^{2r-2}\,du/2$。迹一算子是 $F_b^*F_b$，其中 $F_b$ 以 $e^{-\mathrm{i}bux}$ 对时间函数作 Fourier 积分。记时间 Lebesgue 测度及频率律 $\mu_r$ 的首一 $j$ 次正交多项式范数平方为 $h_j^{\rm time}$ 和 $h_j^{\rm freq}$。对每个固定 $j\ge0$，按降序排列的第 $j+1$ 个特征值为
+
+$$
+\frac{h_j^{\rm time}h_j^{\rm freq}}{(j!)^2}\,
+b^{2j}\bigl(1+O_{r,j}(b^2)\bigr),\qquad
+h_j^{\rm time}=\frac{1}{(2j+1)\binom{2j}{j}^2}.
+$$
+
+将 Fourier 算子展开为秩一项 $(-\mathrm{i}b)^m\,|u^m\rangle\langle x^m|/m!$。它的第 $k$ 外幂范数是最大的 $k$ 个奇异值的乘积。唯一最低阶项使用次数 $0,\ldots,k-1$，两侧外积的范数分别是相应矩 Gram 行列式的平方根。唯一高一阶的项将 $k-1$ 换为 $k$。时间与频率反射使该项在两侧均落入相反的奇偶块，因此它在相对 $b$ 阶上不改变首项范数。其余项由秩一级数的绝对收敛控制。取相邻外幂范数之比便得到所示公式。
+
+频率的 $2m$ 阶矩为 $(2r-1)/(2r-1+2m)$，奇数阶矩为零。于是第二特征值为 $C_rb^2+O_r(b^4)$，其中 $C_r=(2r-1)/(12(2r+1))$，第三特征值的首项是 $(2r-1)b^4/[180(2r+3)(2r+1)^2]$。最大特征值为 $1-C_rb^2+O_r(b^4)$。可把归一核展开到 $b^2$ 并对常数向量取二次型核对该系数。$(x-y)$ 在单位方形上的二阶矩为 $1/6$，而 $b=0$ 的常数特征值与其余谱相距一。
+
+**增长截断时各个特征值的相对误差。** 改把实际零点尾部截在 $T$，令 $n,T\to\infty$ 且 $b=n/T\to0$。记 $p=2r-1$、$L=\log(T/(2\pi))$。时间取 $x_j=(j-(n-1)/2)/n$ 上的均匀点测度。频率在 $u=\pm T a(\gamma)$ 上取尾部概率测度 $\nu_T$，按 $\gamma>T$ 的 $(\gamma^2+1/4)^{-r}$ 加权。这两个测度的 $F_b^*F_b$ 恰为实际尾矩阵除以迹。在时间基 $\sqrt n\,1_{\{x_j\}}$ 下，矩阵元为 $n^{-1}\int e^{\mathrm{i}b(x_j-x_k)u}\,d\nu_T(u)$。
+
+对固定整数 $m\ge0$，同一计数估计给出未归一的 $2m$ 阶频率矩
+
+$$
+\frac{T^{-p}}{\pi}
+\left(\frac{L}{p+2m}+\frac{1}{(p+2m)^2}\right)
++O_{r,m}(T^{-p-1}\log T).
+$$
+
+除以 $m=0$ 的式子，得到 $p/(p+2m)$ 加上其对 $p$ 的负导数除以 $L$，误差为 $O_{r,m}(L^{-2}+T^{-1})$。固定次数的首一正交多项式范数平方是相邻正 Gram 行列式之比，随矩光滑变化。其频率因子因此为 $h_j(p)-h'_j(p)/L+O_{r,j}(L^{-2}+T^{-1})$。极限范数平方为
+
+$$
+h_j(p)=\frac{p}{p+2j}\binom{j+p/2-1}{\lfloor j/2\rfloor}^{-2}.
+$$
+
+对 $j=2k+e$、$e\in\{0,1\}$，首一多项式写成 $u^eQ_k(u^2)$。换元 $v=u^2$ 后在 $[0,1]$ 的权为 $(p/2)v^{p/2+e-1}$，用移位 Jacobi 多项式的范数即得公式。
+
+由于支撑有界，且固定阶的极限 Gram 行列式为正，外幂估计对这些时间及频率测度一致。时间中点矩与连续矩相差 $O_j(n^{-2})$。所以实际迹归一矩阵的第 $j+1$ 个特征值为
+
+$$
+\frac{h_j^{\rm time}h_j(p)}{(j!)^2} b^{2j}
+\left[
+1-\frac{h_j'(p)}{Lh_j(p)}
++O_{r,j}\!\left(b^2+n^{-2}+L^{-2}+T^{-1}\right)
+\right].
+$$
+
+第二特征值可保留精确的时间中点因子 $(1-n^{-2})/12$，相对对数修正为 $-2/[p(p+2)L]$。即使特征值小于固定截断比极限的一般绝对核误差，这里仍给出单个特征值的相对误差。
+
+**Li–Cayley 尾矩的精确中点因子与带宽次项。** 固定谱序号 $j\ge0$，令 $n,T\to\infty$ 且 $b=n/T\to0$。记 $p=2r-1$ 和 $L=\log(T/(2\pi))$。在 $j<n$ 时，均匀时间中点律下首一 $j$ 次正交多项式的范数平方 $h_j^{(n)}$ 恰为
+
+$$
+h_j^{(n)}
+=\frac{(j!)^4}{(2j)!(2j+1)!}
+\prod_{\ell=1}^j\left(1-\frac{\ell^2}{n^2}\right).
+$$
+
+先在未缩放的整数节点 $x=0,\ldots,n-1$ 上工作。令 $Q_j(x)=(x)_{\downarrow j}(x-n)_{\downarrow j}$，下标表示下降阶乘。多项式 $P_j=j!\Delta^j Q_j/(2j)!$ 为首一。离散分部求和将 $j$ 次前向差分移为测试多项式的 $j$ 次后向差分。由于 $Q_j$ 在 $0,\ldots,j-1$ 和 $n,\ldots,n+j-1$ 处为零，边界项消失，由此得到与所有低次多项式的正交性。取 $P_j$ 本身作测试多项式，后向差分等于 $j!$。权重之和为
+
+$$
+\sum_{y=j}^{n-1}(-1)^jQ_j(y)
+=(j!)^2\sum_{y=j}^{n-1}\binom{y}{j}\binom{n+j-1-y}{j}
+=(j!)^2\binom{n+j}{2j+1}.
+$$
+
+整数节点上的范数再乘 $n^{-2j-1}$，纳入首一多项式缩放和概率权重。展开二项式系数即得上述乘积。
+
+对偶对称的时间律或频率律，以 $S_k$ 表示前 $k$ 个首一递推系数 $h_\ell/h_{\ell-1}$ 的和。分别取中点时间律及极限频率律 $(p/2)|u|^{p-1}\,du$，得到
+
+$$
+\begin{aligned}
+S_k^x(n)
+&=\left(1-\frac{1}{4n^2}\right)\frac{k(k+1)}{8(2k+1)}
+-\frac{k(k+1)(2k+1)}{96n^2},\\
+S_k^u(p)&=\frac{m(k+p/2-m)}{k+p/2},
+\qquad m=\left\lfloor\frac{k+1}{2}\right\rfloor,\qquad
+A_k=S_k^x(n)S_k^u(p).
+\end{aligned}
+$$
+
+第一式由 $h_\ell^{(n)}$ 的乘积求和，相邻范数之比为 $(1-\ell^2/n^2)\ell^2/[4(4\ell^2-1)]$。第二式用 $u^2$ 上的移位 Jacobi 多项式读出首一 $(k+1)$ 次多项式的 $u^{k-1}$ 项。两侧递推都给出该项系数 $-S_k$。定义
+
+$$
+C_0=0,\qquad C_1=A_1/2,\qquad
+C_k=\frac{A_k}{k(k+1)}+\frac{A_{k-1}}{(k-1)k}\quad(k\ge2).
+$$
+
+真实尾矩经迹归一后，第 $(j+1)$ 大特征值为
+
+$$
+\lambda_j
+=\frac{b^{2j}h_j^{(n)}h_j(p)}{(j!)^2}
+\left[
+1-\frac{h'_j(p)}{Lh_j(p)}-2(C_{j+1}-C_j)b^2
++O_{r,j}\left(b^4+\frac{b^2}{L}+L^{-2}+T^{-1}\right)
+\right].
+$$
+
+其中 $h_j(p)$ 为增长截断展开中的极限频率范数。为求带宽修正，展开 Fourier 算子的第 $k$ 外幂。次数集合 $0,\ldots,k-1$ 给出最低阶秩一项。高一阶项位于反射奇偶性相反的分块。高两阶时，或者把次数 $k-1$ 换成 $k+1$，或者把两个次数 $k-2,k-1$ 换成 $k-1,k$。它们在两侧的主楔方向上投影系数分别为 $S_k$ 和 $-S_{k-1}$。对应阶乘之比分别为 $1/[k(k+1)]$ 和 $1/[(k-1)k]$，共同的相对 Fourier 相位为 $-1$。当 $k=1$ 时只有第一种替换。
+
+主分块除以最低次的 $b$ 幂后，最大奇异值有单根正极限，相对修正为 $-C_k b^2$。由反射奇偶性，该块余项从 $b^4$ 阶开始。支撑有统一界，给出级数余量的一致上界。充分大的 $n,T$ 保证固定次数的矩 Gram 行列式有正下界。另一分块除以同次幂后是 $b$ 阶。取相邻奇异值平方乘积的比便得到 $-2(C_{j+1}-C_j)b^2$。实际频率递推和与极限值相差 $O_{r,j}(L^{-1})$，给出混合误差 $O_{r,j}(b^2/L)$。因子 $h_j^{(n)}$ 与时间递推和精确保留了有限中点网格的影响。
+
+**光滑计数律与相对误差。** 光滑零点计数密度所产生的修正可合为一个概率律。记 $\eta=(L+1/p)^{-1}$，在 $[-1,1]$ 上令 $d\mu_p=(p/2)|u|^{p-1}\,du$。以如下概率律近似真实频率律 $\nu_T$。
+
+$$
+d\bar\nu_T=\frac{L-\log|u|}{L+1/p}\,d\mu_p
+=d\mu_p-\eta\,\partial_p(d\mu_p).
+$$
+
+当 $L>0$ 时，密度为正，且由 $\int-\log|u|\,d\mu_p=1/p$ 得到单位质量。任给非负整数 $d$，两律的矩差为对 $d$ 一致的 $O_r(T^{-1})$。当 $d$ 偶时，未归一的零点计数测试函数是 $f(t)=(t^2+1/4)^{-r}[Ta(t)]^d$，它单调递减且至多为 $t^{-2r}$。严格尾截断的 Stieltjes 分部积分将误差控制在 $f(T)\log T+\int_T^\infty(-f')\log t\,dt$ 的常数倍内。再作分部积分得一致界 $O_r(T^{-2r}\log T)$。在光滑积分中令 $y=T/t$。利用 $0\le y^d-[Ta(t)]^d=O(dy^d/t^2)$ 及权重误差 $O_r(t^{-2r-2})$，合计贡献 $O_r(T^{-2r-1}\log T)$，因为 $(1+d)/(2r+d+1)$ 有界。换元至 $y$ 并除以 $T^{1-2r}\log T$ 量级的总质量即得上式。奇数次矩恒为零。
+
+令 $K_{\sigma,b}=F_{\sigma,b}^*F_{\sigma,b}$ 表示频率律为 $\sigma$ 的迹一中点矩阵。对固定 $k$，外幂 $\bigwedge^k K_{\sigma,b}$ 的两重级数来自两份 Fourier 展开的递增次数集 $\alpha,\beta$。各项为有界时间秩一算子乘频率行列式 $\det(\int u^{\alpha_i+\beta_\ell}\,d\sigma)_{i,\ell=1}^k$ 及绝对值为 $b^{|\alpha|+|\beta|}/(\alpha!\beta!)$ 的系数。这里 $|\alpha|$ 为次数和，$\alpha!$ 为各次数阶乘之积。展开行列式并对各乘积逐因素做差，得到两律的行列式差为 $O_{r,k}(T^{-1})$。最低带宽幂为 $b^{k(k-1)}$，除以该幂后级数在 $0<b\le1$ 绝对可和。因此两外幂的迹范数差为 $O_{r,k}(b^{k(k-1)}T^{-1})$。
+
+在 $b$ 充分小时，有效外幂的最大特征值下界为 $b^{k(k-1)}$ 的正倍数。最低阶项为秩一，系数正比于两侧矩 Gram 行列式。在固定 $k$ 且 $n,T$ 充分大时，这两个行列式保持正下界。外幂的最大特征值是原矩阵前 $k$ 个特征值之积。取相邻乘积之比，每个固定谱序号 $j$ 均满足
+
+$$
+\lambda_j(K_{\nu_T,b})
+=\lambda_j(K_{\bar\nu_T,b})\bigl(1+O_{r,j}(T^{-1})\bigr).
+$$
+
+即使 $b$ 快速趋零，上式仍给出相对估计。令 $P_j(p)$ 为 $\mu_p$ 的首一 $j$ 次正交多项式。对正交条件求导，得在 $d\mu_p-\eta\,\partial_p(d\mu_p)$ 下首一多项式的一阶改变量为 $-\eta\partial_pP_j$。代回范数平方得到频率因子
+
+$$
+h_j(p)-\eta h_j'(p)-\eta^2\|\partial_pP_j\|_{\mu_p}^2
++O_{r,j}(\eta^3+T^{-1}).
+$$
+
+二阶系数在 $j=0,1$ 时为零，在 $j\ge2$ 时严格为负，因为 $u^{j-2}$ 的系数 $-S^u_{j-1}$ 对 $p$ 的导数非零。记 $D_j=C_{j+1}-C_j$ 与 $G_j=h_j'/h_j$。将谱值除以主因子 $b^{2j}h_j^{(n)}h_j(p)/(j!)^2$，得到 $\eta b^2$ 项系数为 $2(\partial_pD_j+G_jD_j)$。在带宽次项中将频率矩改动为其 $p$ 导数的 $-\eta$ 倍，再乘频率范数便得此式。保留所示二阶项后，相对余项为 $O_{r,j}(\eta^3+\eta^2b^2+b^4+T^{-1})$。
 
 ## 30.3.3 `1—3—3—1` 有限网格零误差斯托克斯定理、三行高斯—博内证明与非阿贝尔面和乐锚定 {#sec-ch34-30-3}
 
