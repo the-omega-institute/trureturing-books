@@ -936,6 +936,14 @@ $$
 
 For $p=2$, 128-bit interval arithmetic on the first 128 positive ordinates puts the two mean conditional return probabilities in $(0.246910,0.246912)$ and $(0.368944,0.368946)$ respectively. The sample size counts zero rows. Randomness in the sign draws has already been averaged within each row.
 
+<a id="mirror-arc-swapped-prime-conjugate-optimal-probe"></a>
+
+**After the two addresses swap sides, which probe best resolves the directional difference between conjugate zeros?** `MODEL` In the [two-tick swapped-address experiment](#mirror-arc-prime-clocks-reused-trigram-returns), use the first six primes at one positive zero to encode $L,R$. Prepare separate runs with this zero and its conjugate. Suppose none of the values $\gamma\log(p)/\pi$ is integral. Replacing $\gamma$ by $-\gamma$ then flips every bit, conjugating each trigram rotor. Fix a signed quaternion frame. To distinguish a known pair of candidate outputs use just one real reading $\langle a,\operatorname{Im}q\rangle$, with the same unit direction $a$ for every address.
+
+`ARGUED` The candidates are $C=RLR^{-1}L^{-1}$ and $C'=R^{-1}L^{-1}RL$. They are $(RL)(R^{-1}L^{-1})$ and the reversed product, hence conjugate, with equal real parts. Of the 64 ordered pairs $(L,R)$, 16 give identical outputs, 24 give opposite purely imaginary outputs, and 24 give distinct coordinate axes. To reproduce these counts, run the integer quaternion product above over the two independent choices of a sign triple. The nonzero imaginary differences are exactly $\pm2e_i$ and $\pm e_i\pm e_j$ ($i<j$). Each signed axial difference occurs four times and each signed two-axis difference twice. For the first 128 positive ordinates, interval arithmetic places all six prime phases strictly off their bit boundaries on every row. The three counts in this sample are $24,53,51$ respectively.
+
+Sort the absolute coordinates of $a$ as $0\le x\le y\le z$. A gap of at least $d$ for every distinct pair requires $2x\ge d,\ y-x\ge d,\ z-y\ge d$. The complete difference list also makes these conditions sufficient. They imply $1\ge(1^2+3^2+5^2)d^2/4$. Taking $a=(1,3,5)/\sqrt{35}$ attains the optimum $d=2/\sqrt{35}$. An absolute error strictly less than $1/\sqrt{35}$ in a single scalar reading therefore distinguishes the sign for every distinct candidate pair. At the threshold the midpoint of a closest pair is ambiguous. This decoding uses the known candidate addresses and a signed reference.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
