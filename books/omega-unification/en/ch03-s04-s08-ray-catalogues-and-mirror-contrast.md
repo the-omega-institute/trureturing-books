@@ -705,228 +705,29 @@ Thus $g_t/g_\tau=J_\tau/J_t=7/5$ and both channels satisfy $g_XJ_X=-(\log2)^2/(2
 - <a id="mirror-pole-circle-memory-error-exponent"></a> [How does the error change when the four records of one waypoint direction are extended to any number $n$?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-circle-memory-error-exponent)
 - <a id="mirror-round-one-two-join-detuning-first-prime"></a> [How sensitively can a zero phase clock detect a departure from the equal-clock one- and two-turn itineraries?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-round-one-two-join-detuning-first-prime)
 
-<a id="mirror-poles-equal-clock-midpoint-transport"></a>
-
-**If two paths leave the same pole, meet at the equator and meet again at the antipode with equal proper-time phases at both events, what can still be measured in transit?** `MODEL` In the ultrastatic time product with the unit $S^3$, take $p=1,\ u=i,\ v=j,\ w=(i+j)/\sqrt2$. The broken route $p\to u\to v\to-p$ travels three great-circle quadrants at constant speed $3/5$, making two right-angle joins. The direct route follows the smooth great semicircle through $w$, moving at $4/5$ and waiting $5\pi/8$ at each of the arclengths $\pi/4$ and $3\pi/4$. Light speed is one. Pointers undergo spatial parallel transport with no extra rotation during waits or at corners.
-
-`ARGUED` The central equatorial arc of the broken route has midpoint $w$. Both clocks first reach $w$ at $t=5\pi/4$ with proper time $\pi$. The broken clock runs at $4/5$, while the direct clock accumulates $3\pi/8+5\pi/8$ on its first half. Both first reach $-p$ at $t=5\pi/2$ with proper time $2\pi$. Any zero clock coupled only to proper time therefore agrees entry by entry at both common events. Every terminal oriented pointer and coherently referenced spin also agrees because $w$ is the [positive bisector](#mirror-antipodes-right-joins-bisector-spin).
-
-At the common equatorial event $w$, however, the two first halves enclose the spherical triangle $p,u,w$. Its angles are $\pi/4,\pi/2,\pi/2$, so parallel transport on the unit sphere differs by $\pi/4$. A pointer in the triangle's tangent plane distinguishes the routes at the exact event where the clocks agree. The second halves cancel this angular difference at the antipode.
-
-<a id="mirror-pole-midpoint-clock-speed-threshold"></a>
-
-**With a speed cap, how large a detour can still [match both clocks at the equator and the antipode](#mirror-poles-equal-clock-midpoint-transport)?** `MODEL` Let the broken route have length $L=\pi+\beta$ with $0<\beta<\pi$ and constant speed $3/5$. The direct semicircle has length $\pi$ and permits forward travel and waits with maximum speed $V<1$. On the broken route, coordinate duration minus proper time equals $L/3$. With $q(v)=v/(1+\sqrt{1-v^2})$, the direct-route deficit is $\int q(v)\,d\ell$, bounded above by $\pi q(V)$.
-
-`ARGUED` The necessary condition $q(V)\ge L/(3\pi)$ also suffices for the clocks to first reach $w$ and the antipode together and to show equal proper time at both events. Put $x=L/\pi$ and $q=x/3$. Move the direct clock at constant speed $v_q=2q/(1+q^2)$ whenever it is travelling. The broken route takes coordinate time $5L/3$. Divide the following waiting time equally between the quarter and three-quarter marks on the direct route:
-$$
-W=\frac{5L}{3}-\frac{\pi}{v_q}=\frac{3\pi}{2}(x-x^{-1}) .
-$$
-Symmetry gives the same first-arrival time for each half and a clock deficit of $L/6$ on each half. Proper times therefore match at both events. The minimum cap is exactly $v_q$. A cap of $4/5$ admits precisely $\beta\le\pi/2$, including equality. Admitting every $0<\beta<\pi$ requires $V\ge12/13$. These bounds use the prescribed broken-route speed and the permission for the direct clock to wait.
-
-<a id="mirror-pole-midpoint-pointer-reconstructs-waypoints"></a>
-
-**How much of the route can a single intermediate reading recover in the [experiment with equal clocks at the equator and antipode](#mirror-poles-equal-clock-midpoint-transport)?** `MODEL` On the unit three-sphere let $\alpha=\beta/2\in(0,\pi/2)$ and take orthonormal $w,h\in p^\perp$. The two equatorial waypoints are $u=\cos\alpha\,w+\sin\alpha\,h$ and $v=\cos\alpha\,w-\sin\alpha\,h$. The broken route runs from $p$ through $u$ to the midpoint $w$ of its equatorial segment, then goes through $v$ to $-p$. Write $B$ for spatial parallel transport on $p\to u\to w$ and $D$ for transport on the direct arc $p\to w$. Use the known direct reference to express the midpoint output in the starting frame, measuring $R=D^{-1}B$.
-
-`ARGUED` An initial vector pointing along $u$ reaches $-p$ after the first quadrant and stays at $-p$ on the equator, so $Bu=-p=Dw$. The map $R$ fixes the normal to $w,h$ and preserves orientation. It therefore rotates exactly by $-\alpha$ in the ordered plane $(w,h)$. Prepare a single directed pointer along $w$. Its calibrated reading is precisely the second waypoint:
-$$
-y=Rw=\cos\alpha\,w-\sin\alpha\,h=v,\qquad
-u=2(w\cdot y)w-y,\qquad \beta=2\arccos(w\cdot y).
-$$
-The arc angle $\beta$ may be unknown. This three-component midpoint observation determines the full ordered pair of waypoints. Waiting until the antipode to compare frames loses the intervening equatorial direction. The derivation uses a readable classical pointer and a calibrated oriented bisector $w$.
-
-<a id="mirror-pole-midpoint-pointer-angular-resolution"></a>
-
-**How does finite precision of the [midpoint pointer](#mirror-pole-midpoint-pointer-reconstructs-waypoints) affect the recovered waypoints?** `MODEL` Calibrate $w$ and first fix $\alpha=\beta/2\in(0,\pi/2)$. Prepare a unit pointer along $w$. Allow ambient Euclidean error at most $\epsilon$ in its calibrated reading $y$, so the reported three components may lie off the unit sphere. Estimate the second waypoint by the reported vector and the first by $2(w\cdot y)w-y$. The latter is an orthogonal linear map, so each waypoint estimate has error at most $\epsilon$.
-
-`ARGUED` For the unit transverse direction $h$, routes separated by azimuth $\delta\in[0,\pi]$ have pointer chord distance $2\sin\alpha\sin(\delta/2)$. Two closed error balls of radius $\epsilon$ intersect exactly when this distance is at most $2\epsilon$. The greatest angular separation compatible with a common report is therefore $2\arcsin(\min\{1,\epsilon/\sin\alpha\})$. As the detour angle shrinks, the waypoint estimates keep their absolute precision while the unit transverse direction becomes harder to resolve.
-
-One can also optimize the preparation before the direction is known. For opposite orders $h,-h$, any initial unit pointer $r$ yields midpoint outputs separated by $2\sin\alpha\sqrt{(r\cdot w)^2+(r\cdot h)^2}$. In the transverse plane one may choose $h$ perpendicular to the transverse projection of $r$, giving worst-case separation $2\sin\alpha|r\cdot w|$. Only $r=\pm w$ achieves the guarantee $2\sin\alpha$.
-
-<a id="mirror-pole-midpoint-spin-two-passes"></a>
-
-**If a spin replaces the [oriented midpoint pointer](#mirror-pole-midpoint-pointer-reconstructs-waypoints), how well can one measurement identify opposite waypoint orders?** `MODEL` The two equally likely preparations choose $h$ and $-h$, with the labelled direction $h$ defining the possible answers. This label is available to the measurement. Preparation only needs $w$. The two midpoint transports calibrated against the direct reference are inverses, rotating by $\mp\alpha$ in the plane $(w,h)$, where $\alpha=\beta/2$.
-
-`ARGUED` Prepare a pure spin with Bloch vector $w$. The two output Bloch vectors are separated by $2\alpha$, so the pure-state overlap has modulus $\cos\alpha$ and optimal equal-prior success is $(1+\sin\alpha)/2$. The relative unitary has eigenvalues $e^{\pm i\alpha}$. For any input and retained quantum reference, purify the input. The overlap of the outputs is a convex combination of the two eigenvalues and has modulus at least $\cos\alpha$. This bounds single-use performance even with an ancilla.
-
-For $\beta=\pi/2$ one has $\alpha=\pi/4$, giving single-use success $(2+\sqrt2)/4$. Keep the selected itinerary fixed over two calls. Coherently return the calibrated spin to its input frame and apply the same midpoint transport a second time. The successive rotations now turn by $\mp2\alpha$. The output Bloch vectors are the antipodal $h$ and $-h$, which a single final measurement distinguishes perfectly. The two calls share the route label and a reusable frame calibration.
-
-<a id="mirror-pole-tilted-spin-four-way-record"></a>
-
-**How does a [four-direction memory](#mirror-pole-circle-four-coherent-memory-copies) perform when spatial transport itself prepares the spin records?** `MODEL` Take $w=i$ and $h=(\cos\phi)j+(\sin\phi)k$. Compare four equally spaced, equiprobable azimuths with a second square rotated by $\theta$, where $(\cos\theta,\sin\theta)=(3/5,4/5)$. Each route preparation draws $\phi$ once. Prepare each spin with Bloch vector $w$, apply the same midpoint transport and calibrate against the direct frame. For $\alpha=\beta/2$, each output Bloch vector is $\cos\alpha\,w-\sin\alpha\,h$. In the $w$ eigenbasis the state can be written as $\cos(\alpha/2)|0\rangle-e^{i\phi}\sin(\alpha/2)|1\rangle$.
-
-`ARGUED` The four azimuths leave only matrix elements whose excitation counts differ by a multiple of four. Up to three spins give the same averaged state. With four spins only $|0000\rangle\langle1111|$ and its adjoint differ. Each coefficient difference has modulus $(\sin\alpha)^4|1-e^{4i\theta}|/16$. The optimal joint measurement of these four spins has equal-prior success
-$$
-P_4=\tfrac12+\frac{(\sin\alpha)^4|1-e^{4i\theta}|}{32}
-=\tfrac12+\tfrac3{50}\sin^4\alpha .
-$$
-For instance $\beta=\pi/2$ gives $103/200$. Changing the detour angle changes the transverse radius of the spin's Bloch circle and thus the contrast in this fourth-order reading. The rate applies to the specified $w$ inputs and shared direction draw.
-
-<a id="mirror-pole-midpoint-whichway-visibility"></a>
-
-**If an observer marks the spin at the [shared equatorial clock event](#mirror-poles-equal-clock-midpoint-transport) and both arms continue coherently to the antipode, what appears at the terminal port?** `MODEL` Calibrate the midpoint frame against the direct route. The direct and broken midpoint spin transports are $I,R$, with relative rotation $-\alpha$ in the Bloch plane $(w,h)$. The two routes originally have equal signed total transport. Prepare a pure spin along $w$ and apply the same marker to both arms at the midpoint, with $M|\pm w\rangle=|\pm w\rangle|m_\pm\rangle$. The normalized records have calibrated real overlap $\kappa\in[0,1]$. Balance the path weights, compensate other phases and align the final modes.
-
-`ARGUED` After undoing the common total transport, the two joint states are obtained by applying $M$ and $(R^\dagger\otimes I)MR$ to $|+w\rangle$. Write $p=(1-\cos\alpha)/2$. The direct arm leaves record $m_+$. The reduced broken-arm marker is a mixture of $m_+,m_-$ with weights $1-p,p$. Their marker-only trace distance is $D_{\rm mem}=p\sqrt{1-\kappa^2}$. The joint branch overlap is $V=1-p(1-\kappa)$: on projecting onto the original spin and $m_+$, the two broken-arm projections contribute $1-p$ and $p\kappa$. The calibrated dark-port probability is $P_{\rm dark}=(1-V)/2$, giving
-$$
-\left(1-\frac{2P_{\rm dark}}{p}\right)^2+\left(\frac{D_{\rm mem}}{p}\right)^2=1 .
-$$
-At $\alpha=\pi/4$ with orthogonal records, $P_{\rm dark}=(1-1/\sqrt2)/4$. Marking the spin changes the terminal reading even though the clock times and the unmarked terminal transports were separately matched.
-
-<a id="mirror-pole-midpoint-detector-axis-knowledge"></a>
-
-**Can changing the direction of the memory measurement reveal more route information at the same [terminal fringe visibility](#mirror-pole-midpoint-whichway-visibility)?** `MODEL` Prepare a pure spin along $w$. At the midpoint the direct and broken Bloch vectors are $w$ and $v=\cos\alpha\,w-\sin\alpha\,h$. Record the two spin eigenstates along a unit axis $n$ in two marker states with fixed overlap $\kappa\in[0,1)$. The reduced marker mixtures differ only in their weights, so their trace distance is
-$$
-D_n=\tfrac12 |n\cdot(w-v)|\sqrt{1-\kappa^2}.
-$$
-
-`ARGUED` If $h$ is calibrated, choose $n$ parallel to $w-v$ to attain the maximum $\sin(\alpha/2)\sqrt{1-\kappa^2}$. If one deterministic axis must be chosen before $h$ is known, write $n_\parallel=n\cdot w$ and $n_\perp=n-n_\parallel w$. Over the transverse circle the minimum of $|n\cdot(w-v)|$ is $\max\{0,(1-\cos\alpha)|n_\parallel|-\sin\alpha\|n_\perp\|\}$. Only $n=\pm w$ maximizes the worst-case distance, at $\sin^2(\alpha/2)\sqrt{1-\kappa^2}$.
-
-In the same experiment at a given $h$, both specified axes lie in the plane $(w,h)$. Write the marker as a sum-record component multiplying $I$ and a difference-record component multiplying the Pauli operator $\sigma_n$. The two record components are orthogonal because $\kappa$ is real. The branch overlap is $\big[(1+\kappa)+(1-\kappa)\cos\alpha\big]/2$. The axis and its inverse-rotated image differ by $\alpha$, and their cross product is perpendicular to the initial Bloch vector $w$. The two axis choices therefore give the same terminal fringe while leaving different amounts of route information in the marker. For example, with $\cos\alpha=3/5$, $\sin\alpha=4/5$ and $\kappa=3/5$, the calibrated-direction and fixed longitudinal markers give distances $4/(5\sqrt5)$ and $4/25$, respectively, at the same visibility $23/25$.
-
-<a id="mirror-pole-marked-clock-two-calibrations"></a>
-
-**When both the [midpoint marker](#mirror-pole-midpoint-whichway-visibility) and a clock delay affect port brightness, how can they be measured separately?** `MODEL` Fix a known detour angle $\alpha$ and mark spin only along $w$. Write $p=(1-\cos\alpha)/2$, giving branch visibility $V=1-p(1-\kappa)>0$. Introduce a scalar phase delay $d$ independent of the spin and record. Recombine at one event with storage states matched and other phases calibrated. For example, for equatorial detour $\beta=\pi/2$ retain the first half and its marker. Move the direct clock at speed $v$ along its remaining $\pi/2$ and wait $5\pi/4-\pi/(2v)$ inside this half. First arrivals still agree. The direct-minus-broken proper-time difference is $d=\pi/4-(\pi/2)q(v)$, where $q(v)=v/(1+\sqrt{1-v^2})$. The speeds $3/5,4/5,12/13$ give $+\pi/12,0,-\pi/12$, respectively. The two arms share one critical-line zero draw. Use the full signed spectrum with multiplicity and weights $1/[Z(1+\gamma^2)]$, and set $F(t)=\mathbb E\cos(\gamma t)$. At controlled gain $g$ the dark-port reading is $P(g)=[1-VF(gd)]/2$. [Upstream frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
-
-`ARGUED` Measuring zero gain gives $V=1-2P(0)$ and $\kappa=1-2P(0)/p$. For $d\ne0$, the [first prime corner in the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives $g_*=\log2/|d|$ with slope jump $J=-V|d|\log2/(2Z\sqrt2)$. The two measurements must satisfy
-$$
-\frac{g_*J}{1-2P(0)}=-\frac{(\log2)^2}{2Z\sqrt2}.
-$$
-The readings recover the marker overlap and the magnitude of the delay separately. The symmetric zero spectrum gives identical curves for $d$ and $-d$. A scan restricted to $0<g<G$ contains the first corner only when $|d|>\log2/G$. At $d=0$ the curve is constant. Absolute error $\epsilon$ in zero-gain brightness gives at most $2\epsilon/p$ absolute error in $\kappa$, reducing overlap resolution for a small detour angle. With an exact continuous trace at arbitrarily small gains, the short-delay law $ZF(t)=Z+(|t|/2)\log|t|+O(|t|)$ gives $\lim_{g\downarrow0}[P(g)-P(0)]/[g\log(1/g)]=V|d|/(4Z)$. This distinguishes what can be resolved from the whole trace and from its prime corners alone. A finite zero table has a smooth response and requires a separate calibration. [Short-delay derivation](https://github.com/the-omega-institute/trureturing-books/blob/eb0754d540818334186b8b7bf522c16d4735b32f/books/omega-unification/en/ch03-s04-s09-prime-power-local-recovery.md#prime-local-clock-law-local-logarithm)
-
-<a id="mirror-pole-marker-random-axis-disclosure"></a>
-
-**When a [midpoint analyzer axis](#mirror-pole-midpoint-detector-axis-knowledge) can be randomized and logged, when should it lie in the transverse plane?** `MODEL` Fix the unknown route direction $h$ first. Independently draw an axis $n$ and retain its label. After marking, disclose $h$ to the decoder for equal-prior discrimination of the direct and broken routes. Write $A=1-\cos\alpha$ and $B=\sin\alpha$. For a given $h$, marker trace distance with the axis log available is $\sqrt{1-\kappa^2}\,\mathbb E_n|n\cdot(Aw+Bh)|/2$.
-
-`ARGUED` Randomly rotating the choice of axis about $w$ equalizes performance across $h$ at the original strategy's azimuthal average. It suffices to use a fixed polar angle $\delta\in[0,\pi/2]$ and uniform azimuth, then optimize that angle. Put $a=A\cos\delta,\ b=B\sin\delta$. The quantity to maximize is the uniform azimuthal mean of $|a+b\cos\phi|$. For $a\ge b$ it equals $a$. For $0\le t=a/b\le1$ the integral gives
-$$
-\frac{2AB}{\pi}\frac{\sqrt{1-t^2}+t\arcsin t}{\sqrt{A^2+B^2t^2}} .
-$$
-The derivative has the sign of $A^2\arcsin t-B^2t\sqrt{1-t^2}$. With $x=\arcsin t$, the ratio $t\sqrt{1-t^2}/\arcsin t=\sin(2x)/(2x)$ decreases strictly, so any interior critical point is a minimum. Comparing the longitudinal and transverse endpoints gives optimal worst-case trace distance $\sqrt{1-\kappa^2}\max\{A/2,B/\pi\}$. The crossover is $\tan(\alpha/2)=2/\pi$. Small detours favor uniform transverse axes.
-
-If the decoder never receives $h$, a uniform direction prior bounds worst-case discrimination from above. The transverse component averages to zero. Every logged axis law then yields trace distance at most $\sqrt{1-\kappa^2}\,A/2$, attained for every $h$ by $n=w$. The disclosure time of the path label determines whether axis randomization improves the result.
-
-<a id="mirror-pole-complex-marker-phase-disk"></a>
-
-**Can a terminal fringe change when the midpoint marker states differ only by phase and their record alone cannot identify the route?** `MODEL` In the [midpoint spin marker on matched-clock routes](#mirror-pole-midpoint-whichway-visibility), now allow a complex overlap $\kappa=\langle m_+|m_-\rangle$, with $|\kappa|\le1$, in the marking isometry. The relative controlled phase is an apparatus calibration. Specifying the two marker rays alone leaves that phase undetermined. Put $p=(1-\cos\alpha)/2$ for $0<\alpha<\pi/2$.
-
-`ARGUED` The joint branch overlap is $\zeta=1-p+p\kappa$, and the marker-only trace distance is $D_{\rm mem}=p\sqrt{1-|\kappa|^2}$. They satisfy
-$$
-D_{\rm mem}^2+|\zeta-(1-p)|^2=p^2 .
-$$
-A two-dimensional marker can realize every allowed $\kappa$. Thus $\zeta$ fills the disk of center $1-p$ and radius $p$, with $|\zeta|\ge\cos\alpha>0$. For example, $\kappa=-1$ gives the same marker ray and $D_{\rm mem}=0$, yet $\zeta=\cos\alpha$ and the dark-port probability at zero reference phase is $p$. The relative phase induced between the spin sectors is measurable at the terminal port.
-
-With an [independent zero-clock delay](#mirror-pole-marked-clock-two-calibrations), vary the reference phase $\vartheta$ to obtain $P_\vartheta(g)=[1-\mathrm{Re}(e^{i\vartheta}\zeta)F(gd)]/2$. Then $(1-2P_0(g))+i(2P_{\pi/2}(g)-1)=\zeta F(gd)$. Its two components at zero gain measure $\zeta$. Dividing the complex reading at any gain by the zero-gain reading recovers $F(gd)$ independently of the marker phase.
-
-<a id="mirror-pole-marker-optimal-finite-axis-catalogue"></a>
-
-**If a [random transverse axis](#mirror-pole-marker-random-axis-disclosure) must come from $K$ settings, how much worst-case resolution remains?** `MODEL` Disclose $h$ after marking. Draw an unoriented transverse unit axis $n_j$ with probability $p_j$ and log its label. Choose both directions and weights freely, with at most $K\ge2$ settings. Worst-case trace distance with the log available is $\sin\alpha\sqrt{1-\kappa^2}/2$ times $\min_{\|h\|=1}\sum_j p_j|n_j\cdot h|$, with $h$ in the transverse plane.
-
-`ARGUED` The last factor is the centered inradius of the planar segment sum $Z=\sum_j p_j[-n_j,n_j]$. Collinear axes give zero. Otherwise $Z$ has perimeter $4\sum_jp_j=4$ and at most $m\le2K$ sides, since each generating segment is traversed in each direction along the boundary. If $Z$ contains a disk of radius $r$, move all support lines inward until they touch the disk. Their polygon lies inside the original one. The angles $\delta_j$ between successive outward normals sum to $2\pi$, so its perimeter is $2r\sum_j\tan(\delta_j/2)\ge2mr\tan(\pi/m)$. The factor $m\tan(\pi/m)$ decreases for $m\ge3$, yielding
-$$
-r\le \frac1K\cot\!\left(\frac{\pi}{2K}\right).
-$$
-Equally spaced unoriented axes with equal probabilities give the regular $2K$-gon and attain the bound. For two orthogonal axes the worst-case distance is $\sin\alpha\sqrt{1-\kappa^2}/4$. As the number of settings grows, it tends to $\sin\alpha\sqrt{1-\kappa^2}/\pi$.
-
-<a id="mirror-pole-marking-hexagram-hours"></a>
-
-**When the 64 hexagram gates choose the midpoint spin analyzer, do one and two updates supply the same route information?** `MODEL` Set $w=i,\ q_0=1$. At each step independently draw left and right trigrams $l,r$ uniformly from $\{(1\pm i\pm j\pm k)/2\}$. Update $q\mapsto l q r^{-1}$ and use $n=q i q^{-1}$ as the signed marking axis. The decoder retains the axis label and learns $h=h_jj+h_kk$ after marking. [Bilateral gates in *Quantum Geometry*, §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
-
-`ARGUED` Of the 64 first-step choices, 16 give each of $+i,-i$ and eight give each of $+j,-j,+k,-k$. On unoriented coordinate lines every trigram shifts cyclically by one, with four choices for each direction. The difference of left and right exponents has expectation $1/4$ under either nontrivial character of the cyclic group of order three. After $m$ independent updates the line probabilities are $P_i=(1+2\cdot4^{-m})/3$ and $P_j=P_k=(1-4^{-m})/3$. For $m\ge1$ both signs on each line are equiprobable. Within either cyclic class the four rotations cover all four orientation-preserving diagonal sign changes, and multiplication by independent rotations preserves uniformity within the resulting class.
-
-Put $A=1-\cos\alpha,\ B=\sin\alpha$. The [marker with logged axes](#mirror-pole-marker-random-axis-disclosure) gives trace distance $\sqrt{1-\kappa^2}[A P_i+B P_j(|h_j|+|h_k|)]/2$ at fixed $h$. The worst azimuth makes the sum of absolute components one. An extra step improves worst-case distance for $B>2A$ and lowers it for $B<2A$. At $\tan(\alpha/2)=1/2$ the pair $(\cos\alpha,\sin\alpha)$ equals $(3/5,4/5)$, and every step count has worst-case distance $\sqrt{1-\kappa^2}/5$. If the signed axis labels are discarded with the apparatus's original positive and negative marker labels left in place, sign symmetry gives identical memory mixtures on both routes for every $m\ge1$.
-
-<a id="mirror-pole-hexagram-minimum-axis-labels"></a>
-
-**Can the six signed outcomes of the [hexagram-generated analyzer](#mirror-pole-marking-hexagram-hours) be compressed into fewer log labels?** `MODEL` After at least one update, every $n\in\{\pm i,\pm j,\pm k\}$ has positive probability $\mu_n$. Allow deterministic processing of the classical axis label alone while preserving the already prepared marker state. Take $0\le\kappa<1$, $0<\alpha<\pi/2$, $A=1-\cos\alpha$ and $B=\sin\alpha$. Grouping axes into log classes $b$ gives the following marker trace distance at a disclosed $h$:
-$$
-\frac{\sqrt{1-\kappa^2}}2\sum_b\left|\sum_{n\in b}\mu_n\,n\cdot(Ai+Bh)\right|.
-$$
-
-`ARGUED` Preserving all six-label information for every previously unknown $h$ requires equality in the absolute-value triangle inequality within each class. The six signed terms are proportional to $\pm A,\ \pm B h_j,\ \pm B h_k$. For any two distinct labels one can choose a unit azimuth $h$ making their contributions strictly opposite in sign. Merging any two therefore loses distinction for some azimuth. The smallest log preserving the full distance in every direction has six labels.
-
-If the particular $h$ is disclosed before compression, one bit suffices. Group the axes by the sign of $n\cdot(Ai+Bh)$, assigning zero terms arbitrarily. The triangle inequality is now an equality for this $h$. With no axis label retained the two marker mixtures agree by sign symmetry. The six-label and one-bit requirements correspond to different disclosure times.
-
-<a id="mirror-hexagram-coherent-path-sum"></a>
-
-**What endpoints do one and two rounds of the [64 gates](#mirror-pole-marking-hexagram-hours) give when the gate labels remain coherent and are then erased?** `MODEL` Use the 12 projective Hurwitz rotor classes, forming the tetrahedral group $A_4$, as an orthonormal program basis. Start at its identity. At each step prepare a fresh control in the uniform superposition of the 64 left and right trigram labels, apply the controlled update $q\mapsto lqr^{-1}$ and project that control back onto its initial superposition. Read the program conditioned on success at every projection. The unnormalized one-step operator is $K=(1/64)\sum_{l,r}U_{l,r}$.
-
-`ARGUED` Let $H$ be the Klein four subgroup of $A_4$. The eight projective trigram rotors uniformly fill the two nonidentity cosets of $A_4/H$. For $m\ge1$ put $t=4^{-m}$. The sums of amplitudes in the three cosets are $\pi_0=(1+2t)/3$ and $\pi_1=\pi_2=(1-t)/3$. Amplitudes add over ordered gate histories. The one-step quotient increment has mean $1/4$ under either nontrivial character, and the four program labels within each coset have equal weight. Each actual label has amplitude $\pi_j/4$. The probability of successful erasure at every step is therefore
-$$
-S_m=\frac14\sum_j\pi_j^2=\frac{1+2\cdot16^{-m}}{12}.
-$$
-In the retained subensemble, the three Hopf coordinate-line probabilities are $\pi_j^2/\sum_k\pi_k^2$. One step gives $S_1=3/32$ and line probabilities $(2/3,1/6,1/6)$. Two steps give $S_2=43/512$ and probabilities $(18/43,25/86,25/86)$. Tracing out the gate labels without coherent projection gives a probability mixture of label histories with line probabilities $\pi_j$. The specified gate weights and control readout define this finite path sum.
-
-<a id="mirror-hexagram-one-two-same-program-ray"></a>
-
-**Can one and two updates in the [finite 64-gate path sum](#mirror-hexagram-coherent-path-sum) give exactly the same program ray?** `MODEL` Apply a calibrated phase to the controlled gate label. Use a minus sign when the left and right trigrams have the same image in $A_4/H$ and a plus sign otherwise. Keep the uniform control preparation and projection at every step. Starting from the identity program, the signed one-step amplitude sums in the three cosets are $(-1/2,1/4,1/4)$.
-
-`ARGUED` This convolution kernel has eigenvalue zero on constants and $-3/4$ on each nontrivial character. For $m\ge1$ the coset amplitude sums therefore form the vector
-$$
-\frac{(-3/4)^m}{3}(2,-1,-1).
-$$
-Its amplitude in each coset is shared equally among four program labels. The probability of obtaining the uniform control output at every step is $S_m=(9/16)^m/6$. Conditional on those outcomes, the full normalized program changes only by a global sign, and its three line probabilities stay at $(2/3,1/6,1/6)$. Reading only the retained program therefore gives exact equivalence of one and two steps. Recording all success flags instead gives $S_2/S_1=9/16$. A coherent comparison of step counts with aligned reference arms, clocks and other phases can also read the relative minus sign supplied by the extra step.
-
-<a id="mirror-hexagram-signed-lift-parity"></a>
-
-**What remains of the [coincident one- and two-step rays](#mirror-hexagram-one-two-same-program-ray) if the observer can compare separate labels for $q$ and $-q$ coherently?** `MODEL` Use the twenty-four Hurwitz unit rotors as orthogonal program labels and start at $|+1\rangle$. Each of the 64 bilateral gates still receives a minus sign for quotient increment zero and a plus sign otherwise. Project every control back onto its uniform state. Measure the parity of central inversion $J|q\rangle=|-q\rangle$.
-
-`ARGUED` The calculation uses quaternion multiplication. Write $T$ for the eight trigrams and $\epsilon_{lr}$ for the sign on a gate address. A step sends an amplitude array $f$ to $(Kf)(q)=\sum_{l,r\in T}\epsilon_{lr} f(l^{-1}qr)/64$. Take $f=K|+1\rangle$, $e=(f+Jf)/2$ and $o=(f-Jf)/2$. In order of $\operatorname{Re}q=-1,-1/2,0,1/2,1$, the values of $64e$ per label are $(-4,2,-4,2,-4)$, and those of $64o$ are $(4,-1,0,1,-4)$. Substitution in the same sum gives $Ke=-3e/4$ and $Ko=-3o/16$. At step $m\ge1$, the success probability and the conditional probability of odd parity are therefore
-$$
-S_m=\frac{(9/16)^m}{12}(1+4\,16^{-m}),\qquad
-P_m(J=-1\mid\text{success})=\frac{4\,16^{-m}}{1+4\,16^{-m}}.
-$$
-Odd parity occurs in one fifth of accepted one-step trials and one in 65 accepted two-step trials. Preparing $(|+1\rangle+|-1\rangle)/\sqrt2$ instead keeps the evolution in the even subspace and recovers the twelve-label program. The step-count distinction depends on the signed information in the preparation.
-
-<a id="mirror-hexagram-one-two-rh-swap-prime"></a>
-
-**How can a zeta-zero clock reveal a phase error when the [one- and two-step program rays coincide](#mirror-hexagram-one-two-same-program-ray)?** `MODEL` Start two programs at the identity label. Apply one step to the first and two to the second. Each step gives quotient increment zero a phase $-e^{i\delta}$ and gives the other two increments a positive sign. Each program has fresh independent controls. The same $\delta$ applies to the whole pair. When all control erasures succeed, measure the swap of the two programs. Let $Q$ be the probability per attempted pair of both successful erasure and an antisymmetric outcome.
-
-`ARGUED` The three Fourier coefficients are $x=(1-e^{i\delta})/2$ and $y=-(1+2e^{i\delta})/4$ with multiplicity two. Set $a=|x|^2=\sin^2(\delta/2)$ and $b=|y|^2=(9-8a)/16$. Including the normalization of the inverse Fourier transform and the four equal-amplitude labels per coset gives success probabilities $(a+2b)/12$ and $(a^2+2b^2)/12$ at one and two steps. The Gram determinant of the two unnormalized outputs is $2ab|x-y|^2/12^2$. The antisymmetric projection takes half this value. Since $x-y=3/4$,
-$$
-Q(\delta)=\frac{ab}{256}=\frac{3-\cos\delta-2\cos(2\delta)}{8192}.
-$$
-At the calibrated sign $\delta=0$, the accepted programs give zero antisymmetric outcomes. Now draw one signed ordinate $\gamma$ with the book's normalized Poisson weights and set $\delta=g\gamma$. The mean per attempt is $[3-F_\eta(g)-2F_\eta(2g)]/8192$. By the [classical RH zero clock and explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), the first positive prime corner occurs at $g=(\log2)/2$. Only the doubled frequency reaches the prime two there. The right derivative minus the left is $-\eta\log2/(2048Z\sqrt2)$. This corner belongs to the full spectrum. A finite table gives a smooth cosine sum.
-
-<a id="mirror-hexagram-all-equal-one-two-phase-masks"></a>
-
-**Which phase choices for the [uniformly controlled 64 gates](#mirror-hexagram-one-two-same-program-ray) give the same program ray after one and two steps?** `MODEL` Start at the identity label and read the program when every control erasure has succeeded. The phase depends only on the gate's increment $r=0,1,2$ in the cyclic quotient of order three and is the same at every step. Write $a_r$ for the three complex amplitudes. Their magnitudes are $1/2,1/4,1/4$, in that order. The comparison uses the whole ray on the twelve projective program labels.
-
-`ARGUED` Put $\omega=e^{2\pi i/3}$ and $\lambda_k=\sum_{r=0}^2 a_r\omega^{-kr}$. Amplitudes are uniform within each coset. The one- and two-step outputs thus define the same ray exactly when $\lambda_k^2=c\lambda_k$ for every $k$ and a common nonzero $c$. Every nonzero Fourier coefficient must equal $c$. A single nonzero coefficient gives three amplitudes of equal magnitude by Fourier inversion. Three nonzero coefficients give $a_1=a_2=0$. Both possibilities contradict the gate weights. Exactly one coefficient therefore vanishes. Calling its index $j$, inversion gives
-$$
-a_0=2c/3,\qquad a_r=-c\omega^{jr}/3\quad(r=1,2),\qquad |c|=3/4.
-$$
-Conversely every $j=0,1,2$ gives the required ray. Up to a common phase these are the three possible settings. In each one an additional step multiplies the success-branch amplitude by $c$, giving a two-to-one-step success probability ratio of $9/16$. Recording successes and failures distinguishes the step counts statistically.
-
-<a id="mirror-hexagram-signed-phase-fidelity-bound"></a>
-
-**Can retuning the three gate phases erase the step-count difference in the [twenty-four-label program](#mirror-hexagram-signed-lift-parity)?** `MODEL` Start at $|+1\rangle$. Allow arbitrary phases depending only on the increment in the quotient of order three and reuse the setting at each step. Let $F_{\rm s}$ and $F_{\rm p}$ denote the fidelities between the accepted one- and two-step states in the signed and projective programs, respectively. Fidelity is the squared modulus of the normalized inner product.
-
-`ARGUED` The eight trigrams occupy two conjugacy classes of size four. Their class averages act as $\omega^{\pm j}$ in the quotient characters $\chi_j$ and as $\omega^{\pm j}/2$ in the defining two-dimensional rotor representation twisted by $\chi_j$. Each trigram has real part $1/2$, so its two-dimensional trace is one. Its trace in the three-dimensional rotation representation is zero. The three characters, three doublets and one triplet exhaust the irreducible representations of the binary tetrahedral group, with squared dimensions summing to twenty-four. Each step uses one left class average and one inverse right class average. Consequently a one-dimensional step coefficient $\lambda_j$ is paired with $\lambda_j/4$ in the corresponding doublet. The triplet coefficient vanishes.
-
-Starting from the identity label gives each representation a norm weight equal to its squared dimension divided by the group order. Relative to the projective program, the squared unnormalized norm at step $m\ge1$ gains a factor $(1+4/16^m)/2$. The unnormalized overlap at steps one and two gains a factor $(1+4/64)/2$. Normalization gives
-$$
-F_{\rm s}=\frac{289}{325}\,F_{\rm p}\ \le\ \frac{289}{325}.
-$$
-Each of the [three projective phase settings](#mirror-hexagram-all-equal-one-two-phase-masks) attains the bound. Even at the optimum the trace distance between the two pure signed programs is $6/\sqrt{325}$. The bound is sharp over all three phases with the specified gate weights, input and success readout.
-
-<a id="mirror-hexagram-discrete-haar-endpoint-test"></a>
-
-**How can an endpoint measurement test whether the [64-gate path sum](#mirror-hexagram-coherent-path-sum) reproduces a continuous rotor average?** `MODEL` Start at $+1$ and write a unit quaternion as $q=(q_0,q_1,q_2,q_3)$. Take normalized round Haar measure on $S^3$ as the continuous benchmark. Read the program's endpoint label and evaluate
-$$
-A(q)=q_2^2(q_0^2-q_1^2)^2.
-$$
-The bilateral gates preserve the group of Hurwitz units. Its twenty-four points consist of eight signed coordinate vectors and sixteen points with all coordinates $\pm1/2$. In the first set either $q_2=0$ or $q_0=q_1=0$. In the second $q_0^2=q_1^2$. Every endpoint thus reads zero for any number of steps, gate weights or postselection on gate labels. The observable is invariant under $q\mapsto-q$, so it also works on projective labels.
-
-`ARGUED` Under the round measure, distinct-coordinate moments give $\mathbb E(q_0^4q_2^2)=3/192$ and $\mathbb E(q_0^2q_1^2q_2^2)=1/192$. Expanding gives $\mathbb E A=1/48$. Six is the least degree of any polynomial vanishing at all gate endpoints with nonzero continuous mean. Indeed, coordinate sign symmetry makes every monomial with an odd exponent average to zero under the uniform gate distribution. At degrees two and four the remaining moments are $\mathbb E q_i^2=1/4$, $\mathbb E q_i^4=1/8$ and $\mathbb E q_i^2q_j^2=1/24$ for $i\ne j$, all equal to their round values. The test distinguishes the specified endpoint measures. An integral on whole paths also needs path weights and a readout.
-
-<a id="mirror-hexagram-input-odd-weight-optimum"></a>
-
-**Which preparation of the two signs at the starting rotor best distinguishes [one successful step from two](#mirror-hexagram-signed-lift-parity)?** `MODEL` Use the minus sign for quotient increment zero. Prepare a coherent superposition of the even state $(|+1\rangle+|-1\rangle)/\sqrt2$ and the odd state $(|+1\rangle-|-1\rangle)/\sqrt2$ with even probability $E$. Use the same relative preparation phase in the two runs. Compare each program conditional on its success.
-
-`ARGUED` The surviving eigenvalues of the filter in the even and odd sectors are $-3/4$ and $-3/16$. The [two rational amplitude arrays](#mirror-hexagram-signed-lift-parity) give squared projections $1/6$ and $2/3$ from the pure even and odd inputs onto their respective surviving eigenspaces. Set $\rho=4(1-E)/E$. After $m$ successful steps the odd-to-even odds are $\rho/16^m$. The ray within either sector is fixed, so the pure-state trace distance between one and two steps is
-$$
-D=\frac{12\sqrt{\rho}}{\sqrt{(\rho+16)(\rho+256)}}.
-$$
-Differentiating $D^2$ gives the maximum at $\rho=64$, or $E=1/17$. The conditional odd probabilities are then $4/5$ and $1/5$. A parity measurement alone attains the maximum distance $D=3/5$. A pure parity input gives coincident accepted rays at the two depths. This comparison is per accepted preparation. The number of trials needed also depends on the erasure success rates.
+- <a id="mirror-poles-equal-clock-midpoint-transport"></a> [If two paths leave the same pole, meet at the equator and meet again at the antipode with equal proper-time phases at both events, what can still be measured in transit?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-poles-equal-clock-midpoint-transport)
+- <a id="mirror-pole-midpoint-clock-speed-threshold"></a> [With a speed cap, how large a detour can still match both clocks at the equator and the antipode?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-clock-speed-threshold)
+- <a id="mirror-pole-midpoint-pointer-reconstructs-waypoints"></a> [How much of the route can a single intermediate reading recover in the experiment with equal clocks at the equator and antipode?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-pointer-reconstructs-waypoints)
+- <a id="mirror-pole-midpoint-pointer-angular-resolution"></a> [How does finite precision of the midpoint pointer affect the recovered waypoints?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-pointer-angular-resolution)
+- <a id="mirror-pole-midpoint-spin-two-passes"></a> [If a spin replaces the oriented midpoint pointer, how well can one measurement identify opposite waypoint orders?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-spin-two-passes)
+- <a id="mirror-pole-tilted-spin-four-way-record"></a> [How does a four-direction memory perform when spatial transport itself prepares the spin records?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-tilted-spin-four-way-record)
+- <a id="mirror-pole-midpoint-whichway-visibility"></a> [If an observer marks the spin at the shared equatorial clock event and both arms continue coherently to the antipode, what appears at the terminal port?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-whichway-visibility)
+- <a id="mirror-pole-midpoint-detector-axis-knowledge"></a> [Can changing the direction of the memory measurement reveal more route information at the same terminal fringe visibility?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-midpoint-detector-axis-knowledge)
+- <a id="mirror-pole-marked-clock-two-calibrations"></a> [When both the midpoint marker and a clock delay affect port brightness, how can they be measured separately?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marked-clock-two-calibrations)
+- <a id="mirror-pole-marker-random-axis-disclosure"></a> [When a midpoint analyzer axis can be randomized and logged, when should it lie in the transverse plane?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marker-random-axis-disclosure)
+- <a id="mirror-pole-complex-marker-phase-disk"></a> [Can a terminal fringe change when the midpoint marker states differ only by phase and their record alone cannot identify the route?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-complex-marker-phase-disk)
+- <a id="mirror-pole-marker-optimal-finite-axis-catalogue"></a> [If a random transverse axis must come from $K$ settings, how much worst-case resolution remains?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marker-optimal-finite-axis-catalogue)
+- <a id="mirror-pole-marking-hexagram-hours"></a> [When the 64 hexagram gates choose the midpoint spin analyzer, do one and two updates supply the same route information?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-marking-hexagram-hours)
+- <a id="mirror-pole-hexagram-minimum-axis-labels"></a> [Can the six signed outcomes of the hexagram-generated analyzer be compressed into fewer log labels?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-hexagram-minimum-axis-labels)
+
+- <a id="mirror-hexagram-coherent-path-sum"></a> [What endpoints do one and two rounds of the 64 gates give when the gate labels remain coherent and are then erased?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-coherent-path-sum)
+- <a id="mirror-hexagram-one-two-same-program-ray"></a> [Can one and two updates in the finite 64-gate path sum give exactly the same program ray?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-one-two-same-program-ray)
+- <a id="mirror-hexagram-signed-lift-parity"></a> [What remains of the coincident one- and two-step rays if the observer can compare separate labels for $q$ and $-q$ coherently?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-signed-lift-parity)
+- <a id="mirror-hexagram-one-two-rh-swap-prime"></a> [How can a zeta-zero clock reveal a phase error when the one- and two-step program rays coincide?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-one-two-rh-swap-prime)
+- <a id="mirror-hexagram-all-equal-one-two-phase-masks"></a> [Which phase choices for the uniformly controlled 64 gates give the same program ray after one and two steps?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-all-equal-one-two-phase-masks)
+- <a id="mirror-hexagram-signed-phase-fidelity-bound"></a> [Can retuning the three gate phases erase the step-count difference in the twenty-four-label program?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-signed-phase-fidelity-bound)
+- <a id="mirror-hexagram-discrete-haar-endpoint-test"></a> [How can an endpoint measurement test whether the 64-gate path sum reproduces a continuous rotor average?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-discrete-haar-endpoint-test)
+- <a id="mirror-hexagram-input-odd-weight-optimum"></a> [Which preparation of the two signs at the starting rotor best distinguishes one successful step from two?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-hexagram-input-odd-weight-optimum)
 
 <a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a>
 
