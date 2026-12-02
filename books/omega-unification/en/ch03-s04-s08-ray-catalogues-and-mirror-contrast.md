@@ -592,6 +592,24 @@ The displacement fixes the mean velocity vector on each half, with magnitude $rc
 
 For $\nu=1/3$ we have $r=3/5,\ q=4/5$. Now travel a full circle of diameter $d$ at constant speed, passing the start, its antipode and the start again at exactly the same three times. The required speed is $\pi r c/2$, giving $\tau/T=\sqrt{1-9\pi^2/100}\simeq0.33427$. At $\nu=1/2$ the rational upper bound is $3/5$, while completing this circle on time would require $2\pi c/5>c$. Interpreting equality as the reading of a particular clock therefore requires its path and speed protocol. The specified equatorial displacement and reunion event give the sharp bound above. [Reunion clocks on equal-length Taiji paths](#mirror-s-arc-reunion-gyroscope)
 
+<a id="mirror-s-arc-unmatched-clock-laws"></a>
+
+**Can unpaired arc spreads and clock rates test whether they describe the same routes?** `MODEL` Use the [proper-time bound for the three prescribed events](#mirror-s-arc-rational-equatorial-budget). Each trial has rational parameter $\nu$, relative midpoint displacement $r=2\nu/(1+\nu^2)$ and geometric ceiling $Q=\sqrt{1-r^2}$. Keep the distributions of the geometric ceiling and the proper-time ratio $B=\tau/T$ from the same population, discarding the record identifiers. If spread is measured by a disk area fraction, it is $r^2=1-Q^2$. A spectral detector of $B$ requires its constant rate for each trial to be calibrated to that trial’s $\tau/T$. Take the two marginal laws as inputs. Allow piecewise causal trajectories in flat spacetime with ideal instantaneous turns, constrained by the three events. [Recovering a clock-rate law from all-delay zero readings](ch03-s04-s09-s01-prime-jump-calibration.md#jump-all-delay-clock-law)
+
+`ARGUED` Write $F_X(x)=\Pr(X\le x)$. Among all pairings with these marginals, the smallest fraction violating $B\le Q$ is
+$$
+p_*=\sup_x [F_Q(x)-F_B(x)]_+.
+$$
+At each threshold, $\Pr(Q\le x<B)$ is at least $F_Q(x)-F_B(x)$. Conversely, take $U$ uniform on $(0,1)$ and set $B=F_B^{-1}(U)$ and $Q=F_Q^{-1}((U+p_*)\bmod 1)$, using left quantiles and ignoring null endpoints. For $0<U<1-p_*$, the inequality $F_B\ge F_Q-p_*$ gives $B\le Q$. Thus $p_*=0$ is exactly the criterion for a compatible pairing. It also suffices for geometric realization. Given $0\le B\le Q$, let $a=\sqrt{1-B^2}\ge r$. During the outward half, use velocities $+ac,-ac$ along the displacement axis for fractions $(1+r/a)/2,(1-r/a)/2$ of that half, then retrace the route in reverse. The three events are attained at constant speed magnitude. Stay at rest if $a=0$. For $B=0$ use piecewise light rays and their vanishing proper time. A prescribed circular guide or a bound on acceleration can further restrict feasibility. [Minimum disagreement probability for stochastic order, del Barrio et al.](https://arxiv.org/abs/1804.02905)
+
+`ARGUED` Along each feasible trajectory let $w=\boldsymbol v/c$, $f=\sqrt{1-|w|^2}$ and let $\mu$ be the mean of $w$ on the current half. Write $\langle\cdot\rangle_t$ for the average over the full laboratory duration. Since $|\mu|=r$ on both halves and $\langle f\rangle_t=B$, expanding the squares gives
+$$
+\left\langle|w-\mu|^2\right\rangle_t+\operatorname{Var}_t(f)=Q^2-B^2.
+$$
+Thus the two unpaired second moments give the population mean of the sum of the two dispersions as $\mathbb E Q^2-\mathbb E B^2$. In a feasible population it vanishes exactly when almost every trajectory has constant velocity vector on each half, up to zero time. The constant-speed construction above puts the entire difference into the first term. The outgoing azimuth remains free. [Scalar speed variance at fixed path length](#mirror-s-arc-proper-speed-budget)
+
+`CERT` Take $\nu=1/2,1/3$ with equal weights, giving ceilings $Q=3/5,4/5$. If the two equally weighted readings are $B=1/2,17/20$, the mean test passes with $\mathbb EB=27/40<7/10=\mathbb EQ$. So does the second-moment test, since $\mathbb EB^2=389/800<1/2=\mathbb EQ^2$. Yet the threshold $x=4/5$ gives $p_*=1/2$, so at least half the records violate the three-event geometry. Changing $17/20$ to $3/4$ gives $p_*=0$ and a mean combined dispersion of exactly $1/2-13/32=3/32$.
+
 <a id="mirror-s-arc-observer-window-lune"></a>
 
 **Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?** `MODEL` At $\nu=1/2$ the [rational budget](#mirror-s-arc-rational-equatorial-budget) gives the unit vector $u=(3/5,4/5)$. Use the line spanned by a unit vector $m$ as a Euclidean memory window and record the squared projection $|\langle u,m\rangle|^2$ and the squared orthogonal remainder. The window $m=(1,0)$ gives $(9/25,16/25)$, while $m=(4/5,3/5)$ gives $(576/625,49/625)$. Both pairs sum to one. Rotating this readout leaves the proper time of the same worldline unchanged. A clock interpretation of the projection calls for a physical calibration such as the preceding protocol.
