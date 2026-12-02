@@ -140,9 +140,41 @@ That solution is smooth and has all derivatives zero at $0$. To see this, put $T
 
 The combined reading and its first derivative vanish at $r=0$, so the zero second derivative makes the reading identically zero. Choose $G_0>\|g\|_\infty$ and set $n=v\sqrt{G^2+c^{-2}}$ to realize the field at the common timelike speed. On the negative meridian side $f(s)>0$ for every $s>0$, so stationary rates vary with angular position at points arbitrarily close to the waist.
 
+### Can a change of speed expose the angular variation missed by the original routes? {#ou-clairaut-second-speed-angular-mode}
+
+`ARGUED`. Fix an oriented angular great circle. At a timelike coordinate speed $v$, suppose the proper time per unit arclength on that circle is $G_v(u,\varphi)=A(u)+g(u)\cos(m\varphi)$, where $m\ge1$ is an integer and $A,g$ are continuous. This includes the preceding first-harmonic construction on a great circle containing $e_0$. Use the same spatial routes at a second common timelike speed $w\ne v$. Set $\lambda=v^2/w^2$ and $C=(\lambda-1)c^{-2}$. The same static lapse gives
+$$
+G_w=F(G_v),\qquad F(x)=\sqrt{\lambda x^2+C},\qquad
+F''(x)=\frac{\lambda C}{(\lambda x^2+C)^{3/2}}.
+$$
+Assume that both coordinate speeds $v,w$ are timelike at every angle $\varphi$ on the chosen circle for every $u\in[-a,b(a)]$ in the split. Then $F''$ has a fixed nonzero sign.
+
+The $2m$-th Fourier coefficient of $G_w$ at $u$ is real. Integrating by parts twice in the angular variable, after substituting the $m$-fold angle, gives
+$$
+c_{2m}(u)=\frac{g(u)^2}{6\pi}
+\int_0^{2\pi}F''(A(u)+g(u)\cos t)\sin^4t\,dt .
+$$
+The first integration uses $\sin(2t)=2\sin t\cos t$, and the second uses $(\sin^3t)'=3\sin^2t\cos t$. Thus $c_{2m}$ has the sign of $C$ wherever $g\ne0$ and vanishes exactly where $g=0$. If a constant $k>0$ satisfies $|F''(x)|\ge k$ for every $u\in[-a,b(a)]$ and every $x\in[A(u)-|g(u)|,A(u)+|g(u)|]$, then $|c_{2m}(u)|\ge k g(u)^2/8$.
+
+Rotate the original pair on the chosen circle and take the $2m$-th coefficient of the arrival difference at speed $w$. The route azimuths $I\pm d_a(u)$ on the split portion give a common phase $2i e^{2imI}$ times
+$$
+\int_{-a}^{b(a)}\rho_a(u)\sin(2m d_a(u))c_{2m}(u)\,du.
+$$
+Choose the scale small enough that $2mI<\pi$. The sine weight is positive on the open split portion. All contributions to this coefficient then have the same sign after removing the common phase. Exact equality at every rotation forces $g=0$ on that portion. With an absolute arrival gap at most $\delta$ at every rotation, the same calculation bounds
+$$
+\int_{-a}^{b(a)}\rho_a(u)\sin(2m d_a(u))g(u)^2\,du\le 4\delta/k .
+$$
+The part before the first split is shared by both routes. For the preceding hidden first-harmonic field, changing speed exposes the angular variation at every sufficiently small comparison scale.
+
+Two rotations suffice when the harmonic phase is known. Choose $\vartheta$ so that $m(I+\vartheta)=\pi/4$, and use $\vartheta$ and $\vartheta+\pi/m$. Averaging the two arrival differences replaces the density $F(A+gz)$ on each route by $B(z)=[F(A+gz)+F(A-gz)]/2$, with $z=\cos(m\varphi)$ at the first rotation. This function is even. For $0<z\le1$ and $g\ne0$, $B'(z)$ has the sign of $C$. For $0\le z\le1$, $|B'(z)|\ge kg^2z$. The two squared cosine values differ by $-\sin(2md_a)$. Thus the averaged arrival difference has magnitude at least $(k/2)\int_{-a}^{b(a)}\rho_a\sin(2md_a)g^2\,du$, because all pointwise contributions have the same sign. If each of these two arrival differences has magnitude at most $\delta$, the weighted integral is at most $2\delta/k$.
+
+If the harmonic has an unknown constant phase $\chi$, use two pairs of rotations separated within each pair by $\pi/m$, with the second pair offset by $\pi/(4m)$ from the first. For one of the two pairs the absolute factor $|\sin(2m(I+\vartheta)-2\chi)|$ is at least $1/\sqrt2$. That factor multiplies $\sin(2md_a)$ with a common sign over the split. If all four arrival differences have magnitude at most $\delta$, the weighted integral is at most $2\sqrt2\,\delta/k$.
+
+At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
+
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
-`ARGUED`. Fix one angular Fourier mode $m>0$, one reflection parity, and a sufficiently short measurement interval $[0,R_m]$ in the preceding construction. Let $q$ be the radial profile of that mode and write $J(r)$ for the corresponding normalized arrival difference. Suppose $\|q\|_{C^\beta}\le L$, where $0<\beta\le1$ and the norm includes the supremum, and that each reading of $J(r)$ has absolute error at most $\delta$. As $\delta/L\to0$, the optimal worst-case supremum error for $q$ has order
+`ARGUED`. Fix one angular Fourier mode $m>0$, one reflection parity, and a sufficiently short measurement interval $[0,R_m]$ in the [reflected construction](#ou-clairaut-reflected-lapse-rigidity). Let $q$ be the radial profile of that mode and write $J(r)$ for the corresponding normalized arrival difference. Suppose $\|q\|_{C^\beta}\le L$, where $0<\beta\le1$ and the norm includes the supremum, and that each reading of $J(r)$ has absolute error at most $\delta$. As $\delta/L\to0$, the optimal worst-case supremum error for $q$ has order
 $$
 L^{2/(2+\beta)}\delta^{\beta/(2+\beta)} .
 $$
