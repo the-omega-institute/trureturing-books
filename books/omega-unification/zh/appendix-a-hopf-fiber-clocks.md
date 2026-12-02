@@ -110,6 +110,72 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## 两个四分之一转角分配的精确有限间隙临界点 {#ou-fiber-quarter-turn-threshold}
+
+`ARGUED` 比较以恒等与绕 $i$ 半转为球心、半径分别为 $\alpha-t$ 和 $\pi-\alpha-t$ 的两个转角球。每个候选旋子在共同正交实验室标架下报告两条横向单位探针 $Rp,Rq$。当 $\alpha=\pi/4$ 或 $3\pi/4$ 时，最佳清洁盒距恰在 $0<t\le t_*$ 取得测地线上界 $2\sin t$。临界点是下式在 $(0,\pi/4)$ 的唯一解。
+
+$$
+\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1,\qquad t_*=0.5400195394\ldots.
+$$
+
+两对轴向测地线见证给出上界。取等要求每处接触至少有一个饱和的实验室坐标。两条探针不平行时，只有一个坐标饱和的接触允许用横向扰动降低盒距。两条探针平行时，可在单个读数的不同子午线中选取避开各坐标轴的报告差。因此只有两条正交探针的接触切向都对准实验室坐标轴，才可能取等。在 $\alpha=\pi/4$，可取探针 $j,k$，把实验室横向坐标轴绕 $i$ 转 $\pi/4$。左乘半转交换两球，得到 $3\pi/4$ 的结论。[饱和坐标与扰动](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+### 约化平面盒距 {#ou-fiber-quarter-turn-reduction}
+
+把旋子提升写成 $a+bi+xj+yk$，两个复坐标记为 $w=a+\mathrm{i}b$ 与 $v=x+\mathrm{i}y$。旋转的平面块是 $z\mapsto w^2z+v^2\bar z$。令 $\ell=\alpha-t$、$A=\cos(\ell/2)$、$B=\sin((\alpha+t)/2)$、$\beta=B^2$、$m=\sqrt2\sin t$。选择满足 $a_1\ge A$、$b_2\ge B$ 的提升。用绕 $j$ 的半转共同共轭会交换两条实验室平面坐标轴，允许改号。再改第二个提升的符号，即可取 $a_2\ge0$。
+
+令 $P_r=\operatorname{Re}w_r^2$、$Q_r=\operatorname{Im}w_r^2$、$S_r=|v_r|^2$，并记 $p=P_1-P_2$、$q=|Q_2-Q_1|$、$s=|S_2-S_1|$。平面报告差的四个分量按两条对角线分组，得到最大值 $|\operatorname{Re} c|+|\operatorname{Re} d|$ 与 $|\operatorname{Im} c|+|\operatorname{Im} d|$。这里 $c,d$ 是旋转后的 $w^2,v^2$ 差。取这两个最大值的平均可得，平面盒范数乘以 $\sqrt2$ 至少是 $\max(p,q)+s/\sqrt2$。同时有
+
+$$
+p=m+S_1+S_2+2(a_1^2-A^2+b_2^2-\beta).
+$$
+
+仅 $w^2$ 差的最大坐标就有 $(p+q)/\sqrt2$。因此盒距若严格低于 $2\sin t$，必有 $q<m\le p$。固定 $w_1,w_2$，可选横向相位使 $v^2$ 差沿任意方向取最小半径 $s$。当 $p\ge q$ 时，缩放后的平面范数最小值为 $p+g(s,q)$，其中
+
+$$
+g(s,q)=
+\begin{cases}
+q,&s\le\sqrt2q,\\
+\sqrt{s^2-q^2},&s\ge\sqrt2q .
+\end{cases}
+$$
+
+半径落在较小分量最大值的余量内时，把它分给该分量。半径较大时，在半径 $s$ 的圆上平衡两个最大值。所得范数随 $s$ 弱增。
+
+令 $h=\sin\ell=1-2\beta$、$K=\cos\ell=h+m$、$k=1+1/\sqrt2$。对 $Y=b_2^2\ge\beta$，写 $S_Y(a)=1-Y-a^2$，并用下式定义正侧平衡根 $a_+(Y)$。
+
+$$
+2\sqrt Y\,a_+(Y)-h=\frac{S_Y(a_+(Y))}{\sqrt2}.
+$$
+
+当 $Y=\beta$，根在 $(0,\sqrt{1-\beta})$ 内。测地线对和平衡点分别给出缩放后的平面值 $2m$ 和 $m+kS_\beta(a_+(\beta))$，记其较小值为 $L$。
+
+若有一对旋子的值严格低于 $L$，取对角线最大值平均的下界给出 $kS_2+2(Y-\beta)<kS_\beta(a_+(\beta))$，所以
+
+$$
+a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).
+$$
+
+因为 $a_+(\beta)/B\ge h/(2\beta)\ge\tan(\ell/2)$，且 $\sqrt2-1\ge\tan(\ell/2)$，可得 $a_2/\sqrt Y\ge\tan(\ell/2)$。把第一提升换成轴向测地线上转角为 $\ell$ 的提升，在固定 $Y$ 下增大 $a_2$ 以保持 $Q_2-Q_1$。由 $p+q<L\le2m$，新的 $Q_2$ 至多为 $h+q<K-2(Y-\beta)$。这一步可行，因为 $2\sqrt{Y(1-Y)}+2Y$ 在 $[\beta,1]$ 上凹，且两端值都至少为 $K+2\beta=1+m$。
+
+当 $\ell>0$，用固定 $A$ 的平方根差估计，$Q_1$ 至少增加 $S_1\cot(\ell/2)$。因而 $a_2^2$ 至少增加 $S_1$，使 $p$ 与 $s$ 都弱减。当 $\ell=0$，第一球已只含恒等。因此若平面值能严格低于 $L$，第一提升在轴向测地线上时也能做到。
+
+### 测地线上界何时开始失效 {#ou-fiber-quarter-turn-loss}
+
+第一提升固定后，可能低于 $L$ 的缩放平面目标是 $K+2Y-1+S_Y(a)+g(S_Y(a),|2\sqrt Y\,a-h|)$。当 $Y\ge A^2$，首项 $K+2Y-1$ 已至少为 $2K\ge2m$。当 $Y\in[\beta,A^2]$，在 $a\in[0,\sqrt{1-Y}]$ 中的平衡区是区间。由两个非负凹函数 $S_Y(a)\pm(2\sqrt Y\,a-h)$ 的几何平均知，目标在平衡区上凹。区间外各段也凹，因此只需比较 $a$ 的两个端点和平衡点。
+
+当 $a=0$，目标至少为 $K+2Y-1+k(1-Y)$，随 $Y$ 增大且在 $\beta$ 已大于 $L$。当 $a=\sqrt{1-Y}$，目标为 $K+2Y-1+2\sqrt{Y(1-Y)}-h$，对 $Y$ 凹且两端值都至少为 $2m$。各平衡点中，最大根 $a_+(Y)$ 的 $S_Y$ 最小。由平衡方程知 $a_+(Y)$ 随 $Y$ 减小，故 $S_Y(a_+(Y))$ 在内部的导数至少为 $-1$。因而平衡值 $K+2Y-1+kS_Y(a_+(Y))$ 随 $Y$ 增大，在 $\beta$ 取最小值。对准切向的标架中，平面距离最小值即为 $L/\sqrt2$。
+
+令 $\gamma=1/k=2-\sqrt2$、$C^2=1-\beta$、$a_+=a_+(\beta)$。当 $C^2>\gamma m$ 时，在 $a=\sqrt{C^2-\gamma m}$ 比较平衡方程两侧可得，$S_\beta(a_+)<\gamma m$ 等价于
+
+$$
+2B\sqrt{C^2-\gamma m}<K-\gamma m .
+$$
+
+平方后利用 $K=h+m$，化为 $4\beta-2K+\gamma m>0$，即 $\sqrt2\cos t-(\sqrt2-1)\sin t<1$。当 $C^2\le\gamma m$ 时，由 $a_+>0$ 直接得到 $S_\beta(a_+)<\gamma m$。三角式严格下降，并在 $\pi/6$ 与 $\arctan(2/3)$ 之间穿过一。当 $t\le t_*$，有 $C^2>\gamma m$，故平面盒距最小值等于 $2\sin t$。
+
+当 $t>t_*$，由于两个球随 $t$ 增大而缩小，平面距离不会减小，故它至少为 $2\sin t_*>1$。平衡见证的第一旋子在轴向测地线上，第二旋子取 $a=a_+$、$b=B$、$v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$。轴向读数差的绝对值至多为一。因此切向对准标架对每个间隙的完整盒距都是 $L/\sqrt2$。当 $t>t_*$，此标架严格低于测地线上界。盒距关于探针与正交标架连续，设计空间紧，故最佳设计的盒距也严格较小。
+
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
 推导与校准界见[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
