@@ -881,6 +881,17 @@ Two calls do not suffice to test the property for arbitrary populations. The uni
 
 For a bilateral gate, project the left and right Choi factors in the same three calls and flag when either side flags. Even for correlated factors, zero population flag probability is equivalent to almost-sure membership in the native bilateral set. A finite sequence of trials without a flag still carries sampling uncertainty.
 
+<a id="mirror-native-choi-prime-harmonics"></a>
+
+**Where do the prime powers enter a three-use rotor flag?** `MODEL` Draw one signed zero ordinate $\gamma$ from the centered width-one Poisson law, with total pair weight $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ counting multiplicities. At a calibrated unit imaginary axis $u$ use the same rotor $q=\cos(s\gamma/2)+u\sin(s\gamma/2)$ in all three Choi probes in a trial. With $M(t)=Z^{-1}\sum_{\gamma>0}2\cos(t\gamma)/(1+\gamma^2)$, the mean flag probabilities on a coordinate axis and on a body diagonal satisfy
+$$
+ P_i(s)=\frac{1-M(2s)}4,\qquad
+ P_{(i+j+k)/\sqrt3}(s)=\frac{1-M(3s)}9.
+$$
+Indeed substitute the squared rotor coordinates in $F=5\sum q_j^4-4\sum q_j^6-1$. At angle $\theta=s\gamma$ this gives $(\sin^2\theta)/2$ on $i$ and $(1-\cos3\theta)/9$ on the body diagonal. The latter is the axis of the native factor $(1+i+j+k)/2$. The delay sweep assumes a source with a continuously adjustable angle about that calibrated axis. [Three-use Hurwitz flag](#mirror-native-three-uses-hurwitz-membership)
+
+`ARGUED` For $k=2,3$ the corresponding curve is $(1-M(ks))/k^2$. The full-spectrum explicit formula gives a right-minus-left jump of $\Lambda(n)/(Z\sqrt n)$ in $M'$ at $\log n$ for each prime power $n$. Thus at $s=(\log n)/k$ the first derivative of the measured probability jumps **downward** by magnitude $\Lambda(n)/(kZ\sqrt n)$. Away from these points at positive delays the curve is smooth. In particular the first prime appears at $(\log2)/2$ on the coordinate axis and at $(\log2)/3$ on the body diagonal. Any finite catalogue gives a finite trigonometric polynomial with continuous derivative. The jump describes the full-spectrum population mean. [Explicit formula and derivative convention](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
 <a id="mirror-native-complete-common-frame"></a>
 
 **Can both hands use one observation frame when a record contains half-turns and third-turns?** `MODEL` Write each projective unit rotor in real and imaginary components. Squared overlap $z=(\operatorname{Re}q)^2=1$ gives identity. The remaining native candidates are half-turns at $z=0$ and third-turns at $z=1/4$. Put their unoriented axis lines into $C,D$, respectively, merging coincident lines within each type. The three coordinate axes are unlabeled.
