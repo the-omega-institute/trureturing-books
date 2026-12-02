@@ -8,7 +8,7 @@ $$
  G=\max_W B(W)-u\sim g\tau^p,\qquad g>0,\quad p>3.
 $$
 
-Write $a_i$ for the order of $s_i$, taking the order of an identically zero slack to be $+\infty$. The terminal pages are precisely those with $a_i\ge p$, equivalently $s_i=O(G)$. With exactly four terminal pages, every such arc satisfies $p<7/2$. If the two interval pairs have distinct limiting lines, then $p\le13/4$, and any such arc has seven critical limiting pages with two critical terminals on the first pair's line. Since the derivative of $\arccos$ at $u_b$ is finite and nonzero, these exponents apply to the radius deficit of the individual book as well. [Height gaps and slack orders](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+Write $a_i$ for the order of $s_i$, taking the order of an identically zero slack to be $+\infty$. A page is terminal exactly when $a_i\ge p$, or equivalently $s_i=O(G)$. With exactly four terminal pages, the angle between the two limiting unoriented interval-pair lines is strictly greater than $1/25$ radian and $p\le13/4$. Two critical terminals have opposite orientations on the first pair's line, a third critical terminal lies on the second pair's line, and the fourth terminal is noncritical. Since $\tau\sim\sin(e_b)(e_b-e)$ and the derivative of $\arccos$ at $u_b$ is finite and nonzero, the same exponent applies to the radius deficit of the individual book. [Height gaps and slack orders](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 ## The two interval groups and the terminal lines
 
@@ -31,6 +31,25 @@ All eight limiting pages have zero pinned slack. If eight are critical, their or
 
 If all eight limiting pages are critical, each interval-pair line can occur only once in the terminal group. Indeed, if two terminal pages lie on the same interval-pair line, the rank-three terminal group requires the other two terminal axes together with this line to span three-space. If both interval pairs attach to the repeated line, take a direction perpendicular to that line with strictly positive projections on both remaining terminal axes. If the other pair attaches to a different line, that line must belong to one of the two remaining terminal axes. Take a direction perpendicular to the two interval-pair lines and choose its sign to give a positive projection on the last terminal axis. In either case every limiting page has a positive strong linear gain or a strictly positive critical equatorial quadratic gain. At a sufficiently small fixed turn the heights of every page of the limiting book and the shared score would thus exceed $u_b$. By continuity the improving endpoint would give a fixed positive gain along the arc, contradicting $G\to0$. [The quadratic gain on the critical equator](appendix-e-s08-s01-s16-round-k4-local-stability.md#sec-appe-round-k4-local-stability)
 
+## How close can the interval-pair lines be? {#both-interval-pairs-share-a-limiting-line}
+
+First consider a more general configuration. Suppose all eight limiting pages are pinned-active and $G\to0$. Five critical lines cannot all make angles at most $1/50$ radian with the same unoriented line $L$ if at least one of the other three pages is critical. This follows from the six-cap argument on two latitudes. [Outer endpoint fits and the two-latitude argument](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
+
+Right-multiply the centers on each pinned-active limiting page to write them as $K_b\pm H_bU$ and $-K_b\pm H_bV$, where $U,V$ are unit imaginary quaternions with $U\cdot V\ge-u_b$. Apply the same right multiplication to that page's private points. This preserves the scores and commutes with left multiplication by the common endpoint $W$. Set $q=159/200$. If a direction $t$ avoids all sixteen closed caps centered at the page vectors $-U,V$ with dot-product threshold $q$, the strict fit certificate at $W=\exp(r(e_b)t)$ gives five private cosines above $u_b$ on every page, including an axial page with $U=V$. Return the private points to their original coordinates and hold them fixed while slightly shortening the common turn. The private cosines stay strictly above $u_b$, and the shared cosine rises strictly above $u_b$. Applying the same endpoint and private points to the approaching books preserves a fixed positive margin by continuity, contradicting $u+G\to u_b$. The sixteen caps must therefore cover the unit sphere. [Strict outer endpoint fit certificate](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+Take $L$ as vertical and use the latitudes at heights $\pm1/4$ with horizontal radius $\sqrt{15}/4$. The two cap centers of a critical page are $h_b a\pm j_b I'$, where $a=-I$ is orthogonal to $I'$. If the unoriented page line makes angle at most $1/50$ with $L$, rotate $a$ to the nearer pole through an angle at most $1/50$. Each cap center moves by a chord of length at most $2\sin(1/100)\le1/50$. After rotation, each center has height $\pm h_b$ and horizontal component of length $j_b$. Its original dot product on either latitude is therefore bounded above by
+
+$$
+ \frac{h_b}{4}+\frac{j_b\sqrt{15}}{4}+\frac1{50}
+ <\frac{79420579}{100000000}<\frac{159}{200}.
+$$
+
+For the first strict inequality, bracket $u_b$ by $0.30089<u_b<0.30090$. The cubic $2u_b^3-5u_b^2-2u_b+1$ has opposite signs at these rational endpoints and is strictly decreasing on $[0,1]$. Squaring gives $h_b<0.8066$, $j_b<0.5913$ and $\sqrt{15}/4<0.9683$. Substitution of these rational bounds gives the displayed fraction. Thus all ten caps of the five pages miss both latitudes, for either orientation of each axis and every roll.
+
+The six remaining caps include both caps of a critical page, whose centers have dot product $u_b$. The two-latitude argument applies to any such six centers. If they cover both circles, each halfwidth is less than $0.68$ and a cap's two halfwidths sum to less than $1.22$. The length and adjacent-gap bounds force every minimal cover to use all six centers, with every longitude gap less than $1.22$. A complete critical pair has smaller longitude separation less than $1.4$. Since $2\pi-4(1.22)>1.4$, its centers are consecutive, so their intervals intersect on both circles. But the intersection of the two spherical caps has chord diameter at most $2\sqrt{1-q^2/h_b^2}<1/2$, and the circles are at distance at least $1/2$. This rules out the cover. In the quartic argument the pole test removes two more caps from the latitude covers. Here the support bound already removes ten. [Length, longitude and diameter bounds for the six-cap cover](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
+
+If the two limiting lines of $\mathcal A,\mathcal B$ made angle at most $1/25$, choose unit representatives realizing the smaller angle and let $L$ be their bisector line. The four interval pages and one critical terminal on either interval-pair line would lie within $1/50$ radian of $L$. At least two of the other three pages are critical, which gives the excluded configuration. This proves strict separation.
+
 ## A turn that preserves the slack of the interval pages
 
 All axes $I_i$ below are the actual reference axes at the current $\tau$. On each critical interval page, select a smooth fitting branch attaining $F_i(1)$ at the pin. The Taylor estimate from the preceding section gives
@@ -42,7 +61,7 @@ $$
 
 where $t$ is a unit imaginary quaternion and the signed reference derivative coefficient $\alpha_i$ is uniformly bounded. For any critical page the weak trial gives the lower bound $u+c\tau v|I_i\cdot t|-C(s_i+v^2)$, and on the side $I_i\cdot t\ge0$ the strong trial gives $u+cv(I_i\cdot t)-C(s_i+v^2)$. For the noncritical terminal page, the ordinary trial gives the gain $cv|I_i\cdot t|$ with error $C(s_i+v^2)$, including at an axial limit. The constants $c>0$ and $C>0$ can be chosen uniformly along a sufficiently short arc. Whenever every page exceeds $u+G$ and $v\to0$, the shared score $\cos v\to1>u_b$ exceeds the target as well. This contradicts the definition of the optimal height. [Private fitting trials and the smooth branches](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
-Suppose the limiting lines of $\mathcal A$ and $\mathcal B$ are distinct. Then
+The limiting lines of $\mathcal A$ and $\mathcal B$ are distinct. We will use the bound
 
 $$
  2b\le a_++3 .
@@ -62,7 +81,7 @@ The resulting direction retains the projection margins on both members of $\math
 
 ## Quadratic gains near both normals of a critical terminal page
 
-Let $T$ be a critical terminal page and let $I_T$ be its current reference axis. At its limiting reference page use $I,I',N=II'$ and the critical values $D=h$, $E=j$, $Hj=K$, and $Kj=u_b=1-2j^2$. The strong branch starts at the private pair $j-hN,-j-hN$, and the weak branch starts at $j+hN,-j+hN$. At $t=N$ the strong branch has $v^2$ coefficient $(2/h^2-6j^2)/[4(1+4j/K)]>0$, since $6j^2h^2\le3/2<2$. [The strong trial on the critical equator](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+Let $T$ be a critical page of slack order $a_T>2$ and let $I_T$ be its current reference axis. At its limiting reference page use $I,I',N=II'$ and the critical values $D=h$, $E=j$, $Hj=K$, and $Kj=u_b=1-2j^2$. The strong branch starts at the private pair $j-hN,-j-hN$, and the weak branch starts at $j+hN,-j+hN$. At $t=N$ the strong branch has $v^2$ coefficient $(2/h^2-6j^2)/[4(1+4j/K)]>0$, since $6j^2h^2\le3/2<2$. [The strong trial on the critical equator](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 An explicit pair of unit private points gives a positive quadratic gain for the weak branch as well. Put $\ell=\sin(v/2)$ and $\gamma=\cos(v/2)$, and write $U=hI+jI'$ and $V=-hI+jI'$. Left multiply all centers and private points by $W^{-1/2}$. In this frame the pair means are $\gamma K-\ell HNU$ and $-\gamma K-\ell HNV$, and the half-differences are $\gamma HU-\ell KN$ and $\gamma HV+\ell KN$. Use the unit private points
 
@@ -85,7 +104,7 @@ Apply the inverse rotation to obtain private points in the original frame. They 
 
 The quadratic coefficients of both smooth branches are even quadratic forms in $t$. They have a common positive lower bound in two fixed open neighborhoods of $N$ and $-N$, and a positive lower bound persists for the actual centers at small $\tau$. The change from the current reference centers to the actual centers is $O(\sqrt{s_T})$. At the pin, the first-order change in each branch height is the corresponding $L_\pm/(4+K/j)=O(s_T)$, and the Taylor remainder in the center variables is $O(s_T)$. Hence both actual pinned branch heights are $u+O(s_T)$.
 
-The actual directional derivatives differ by $O(\sqrt{s_T})$ from their signed reference values $\alpha_{\rm str} I_T\cdot t$ and $\alpha_{\rm weak} I_T\cdot t$. The bound $d+u\ge c'\tau-C\sqrt{s_T}$ and the estimate $\sqrt{s_T}=O(\tau^{p/2})=o(\tau)$ give $\alpha_{\rm str}\ge c>0$ and $\alpha_{\rm weak}\le-c\tau$ for small $\tau$. Use the strong branch when $I_T\cdot t\ge0$ and the weak branch otherwise. The reference linear term is then nonnegative, so in both neighborhoods the uniform Taylor bound is
+The actual directional derivatives differ by $O(\sqrt{s_T})$ from their signed reference values $\alpha_{\mathrm{str}} I_T\cdot t$ and $\alpha_{\mathrm{weak}} I_T\cdot t$. The bound $d+u\ge c'\tau-C\sqrt{s_T}$ and the estimate $\sqrt{s_T}=o(\tau)$ give $\alpha_{\mathrm{str}}\ge c>0$ and $\alpha_{\mathrm{weak}}\le-c\tau$ for small $\tau$. Use the strong branch when $I_T\cdot t\ge0$ and the weak branch otherwise. The reference linear term is then nonnegative, so in both neighborhoods the uniform Taylor bound is
 
 $$
  F_T(\exp(vt))\ge u+c_1v^2-C_1(s_T+v\sqrt{s_T}+v^3),
@@ -144,18 +163,8 @@ $$
  2p\le4+b.
 $$
 
-When the pair lines are distinct, the preceding turn rules out a repeated terminal line for $\mathcal B$, so this estimate applies. The disk estimate gives $b\le5/2$, and hence $p\le13/4$. The line of $\mathcal A$ must then occur more than once among the critical terminals, which excludes the case of eight critical pages. Exactly two of the three critical terminals lie on the line of $\mathcal A$, and the third lies on the line of $\mathcal B$. The two on the first line have opposite orientations. Otherwise one direction would make a positive projection on all three critical terminals, contrary to the terminal-group scale argument.
+The second pair's line occurs exactly once in the terminal group. This already follows from the limiting geometry when all eight pages are critical. With seven critical pages, repetition on the second line would force the first pair onto the other terminal line, where the turn near the two normals excludes it. We can therefore combine $2p\le4+b$ with the disk estimate $2b\le a_++3$. Since $a_+\le2$, we obtain $b\le5/2$ and $p\le13/4$. Equality requires $b=5/2$ and $a_+=2$.
 
-## Both interval pairs share a limiting line
+The first pair's line must occur more than once in the terminal group, since otherwise the turn near the two normals again gives an improvement. There are therefore seven critical limiting pages. Two critical terminals lie on the line of $\mathcal A$ and the third lies on the line of $\mathcal B$. The two axes on the first line are oppositely oriented. Equal orientations would admit one direction with positive projections on all three critical terminals, contrary to the terminal scale test. The fourth terminal is noncritical.
 
-In this case the critical terminal on the common line is unique. This was established above when all eight pages are critical. If seven are critical, a repeated terminal line shared by both pairs would place all but at most one of the seven critical axes on that line, precluding positive spanning of the plane.
-
-The estimate for a unique terminal line then gives $2p\le4+b\le7$. The inequality can be made strict. Apply the two-equator argument to $\mathcal B$ again, this time at $x=2-\varepsilon$ with sufficiently small $\varepsilon>0$ and $2x>p$. By semialgebraicity the unoriented actual reference lines of the two members of $\mathcal A$ approach the actual line of either the selected member of $\mathcal B$ or $T$ at distance $O(\tau^r)$ for some common $r>0$. Require $\varepsilon<r$ as well. On either initial equator, the reference derivative costs on the first pair are $O(v\tau^r)=o(\tau^2)$, the final perturbations cost $O(G)$, and the Taylor errors are $o(s_i)$. Since the orders in $\mathcal A$ are at most $2$, the first pair still exceeds the target.
-
-The equatorial ratio for $\mathcal B$ again has order $b+x+2-2p$. If $2p\ge4+b$, the order is strictly negative, yielding a common improving endpoint. Thus the common-line case requires
-
-$$
- 2p<4+b\le7 .
-$$
-
-Among arcs with exactly four terminal pages, only a common pair line can still give $p>13/4$. For eight-page books with $p>3$, the scale count allows two, three, or four terminal pages. The two- and three-terminal allocations remain open, and the optimized eight-page exponent $p_8$ is still bounded by $3\le p_8\le4$.
+It remains open whether a physical four-terminal arc attains $13/4$ or has any exponent $p>3$. Across all allocations the optimized eight-page exponent satisfies $3\le p_8<4$. [Why eight pages cannot attain quartic order](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)

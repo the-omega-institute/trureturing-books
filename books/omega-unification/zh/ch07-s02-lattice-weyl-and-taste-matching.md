@@ -371,6 +371,20 @@ $$
 
 `ARGUED` 取质量为 $-1$ 的正谱 Wilson 投影，自旋在三个空间方向和时间方向均满足周期边界条件。在 $L\ge4$ 的周期 $N^3\times L$ 格子上，若光滑流在各站点独立的规范变换下不变，且具有整代 Wilson 行列式曲率，则在真空分支的某处，存在端点距离至少为 $\lfloor L/2\rfloor-1$ 的非零链导数。在 $N,L$ 可独立取充分大值的周期长方格上，若整个弱场真空分支满足一致界 $|D_fj_e|\le C e^{-\mu d(e,f)}$，且 $d$ 为未缩放的端点图距离，则 $\mu\le\log 4$。 [链间距离与一致衰减指数](appendix-a-periodic-wilson-holonomy.md#ou-wilson-current-strict-range)
 
+`ARGUED` **$SU(2)$ 物质的挠性检验。** 对普通自旋结构与独立的 $SU(2)$ 规范群，以 $V$ 为定义双重态，写 $R=\bigoplus_n m_n\operatorname{Sym}^n V$。厄米 Wilson 核取无量纲质量 $-1$、Wilson 参数 $1$，所有物质分量共用周期自旋边界条件。对 $A=V,R$，令 $S_A$ 为六个坐标平面各自的格面缺陷最大值之和，其中 $U_p$ 是格面 $p$ 的和乐，缺陷取算子范数 $\|1-A(U_p)\|_{\mathrm{op}}$。体积一致的界是指一个与体积无关的格面缺陷阈值 $\delta(R)>0$，使得在每个有限四维周期格上，核的正谱子空间的行列式线在整个 $S_V<\delta(R)$ 域上都有光滑、对格点规范变换等变的单位截面。这样的阈值存在当且仅当 $I(R)$ 为偶数，其中
+
+$$
+I(R)=\sum_n m_n\binom{n+2}{3} \equiv\sum_{n\equiv1\!\!\!\pmod4}m_n\pmod2 .
+$$
+
+在同位旋 $j=n/2$ 下，上式给出通常的 $SU(2)$ 反常奇偶条件。$\operatorname{Sym}^n V$ 的二次迹除以 $V$ 的二次迹为 $\frac12\sum_{k=0}^n(n-2k)^2=\binom{n+2}{3}$，故 $c_2(R)=I(R)c_2(V)$。因 $H^*(BSU(2);\mathbb Z)=\mathbb Z[c_2(V)]$，秩及 $c_2(V)$ 的系数决定普适复 $K$ 类模八次滤过的值。在偶性条件下，该类在六维骨架上等于 $\operatorname{rank}R+\frac12 I(R)(2[V]-4)$。因 $V$ 为四元数型，此为虚实丛的复化。令 $L\ge1$，且在 $m_n>0$ 时要求 $L\ge n$，由张量积差的逐项展开得 $S_R\le L S_V$。细化时在 $R$ 中作副本旋转，在 $V$ 中对链作主对数插值。十六顶点的双重态重构保持四元数结构，因而给出 $SU(2)$ 联络。紧参数的整数行列式比较及等变下降于是表明，偶性时 $S_V<1/(5L)$ 是充分条件。[Juven Wang、Xiao-Gang Wen 与 Edward Witten，*A New SU(2) Anomaly*，arXiv:1810.00844v4，第 2.3 节式 (2.9)](https://arxiv.org/pdf/1810.00844v4) · [Joe Davighi、Ben Gripaios 与 Nakarin Lohitsiri，*Global anomalies in the Standard Model(s) and Beyond*，arXiv:1910.11277v3，第 4.6 节式 (4.53)](https://arxiv.org/pdf/1910.11277v3) · [整代物质的有限体积整数比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301191917) · [独立 $SU(2)$ 表示的细化与阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301486309)
+
+奇性情形的普通复线丛障碍已能在单一规范轨道内出现。在单位欧氏四环面 $T^4=\mathbb R^4/\mathbb Z^4$ 上取均匀周期网格，格距为 $a=1/N$。将 Hopf 线沿到 $S^4$ 的度一映射拉回，取满足 $\int c_2(V_0)=1$ 的光滑四元数线 $V_0$。令 $\lambda$ 为 $Z=\mathbb{RP}^2$ 上的重言实线。外积 $\lambda\boxtimes V_0$ 为四元数丛，承载原有的空间联络。因 $BSp(1)$ 三连通，它在每个空间站点上限制为 $Z$ 上的平凡四元数线。取整体站点标架后，其输运成为真实链矩阵族。在 $\lambda$ 上局部选择单位向量，链场就与同一固定联络的采样规范等价。换取相反的单位向量仅引入规范中心的负号。因此所有场规范等价，格面缺陷均为 $O(N^{-2})$。在充分细的网格上，记固定场在 $\operatorname{Sym}^n V_0$ 中的 Wilson 正谱秩为 $r_n$。Wilson 质量比较给出 $r_n\equiv\binom{n+2}{3}\pmod2$，因为正物理质量端点的秩为偶数，而连续体指标具有这一奇偶性。在 $Z$ 上的正谱丛是常正谱空间与 $\lambda_\mathbb C^{\otimes n}$ 的张量积。整条行列式等于 $\lambda_\mathbb C$ 的 $\sum_n m_n n r_n$ 次张量幂，其指数与 $I(R)$ 同奇偶。整数 Bockstein 将 $w_1(\lambda)$ 送到 $H^2(\mathbb{RP}^2;\mathbb Z)=\mathbb Z/2$ 的生成元 $c_1(\lambda_\mathbb C)$。因此 $I(R)$ 为奇数时，每个充分细的网格在该规范轨道上均有非平凡复行列式，规范中心稳定子也按 $-1$ 作用。[挠性族及阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301486309)
+
+含自由场的分支也有这一挠性障碍。取空间四元数线 $V_+,V_-$，其第二 Chern 数分别为 $+1,-1$，并在 $\mathbb{RP}^2\times T^4$ 上取 $\mathcal B=(\lambda\boxtimes V_+)\oplus(\mathbf1\boxtimes V_-)$。此四元数秩二丛的单位球纤维为 $S^7$，在六维底上存在单位截面。去掉它张成的平凡四元数线，得到一个真正的双重态 $\mathcal V$，满足 $\mathbf1_{\mathbb H}\oplus\mathcal V\simeq\mathcal B$。每个空间限制的 $c_2=0$，因此空间丛平凡。选取竖直联络，使它在某个基参数切片上的限制平坦且具有平凡和乐。在该切片取与平坦标架一致的站点标架，得到恒等链。在同一四环面上以格距 $a=1/N$ 采样，格面缺陷一致趋于零，所得紧族在每个充分细的网格上均位于真空分支。
+
+两个空间实指标分别为 $-1,+1$，第一项在参数空间上与 $\lambda$ 张量，去掉的平凡双重态指标为零。因此 $\operatorname{Ind}_{\mathbb R}D^+_{\mathcal V}=1-[\lambda]$，其复化的第一 Chern 类为 $\beta(w_1(\lambda))$。对任意同位旋，应用六维骨架上的恒等式 $[R]-\operatorname{rank}R=I(R)([V]-2)$，在同一族上得到连续体指标行列式的整数类 $I(R)\beta(w_1(\lambda))$。网格充分细时，紧参数 Wilson 质量比较将相对质量类与复指标族类等同。正物理质量端点的行列式平凡，负质量端点有隙地连到无量纲质量 $-1$。该整数类的两倍为零，故有限格质量 $-1$ 的正谱行列式及其对偶均具有此类。对基本双重态，实质量比较还给出沿 $\pi_1(\mathbb{RP}^2)$ 生成元的 Kato 符号 $-1$。真空分支中每个场的各不可约正谱秩均取自由场的偶数值，故规范中心保持行列式。由基于同一点的格面及周期输运的共同中心化子，其余可能的稳定子为一个极大圆或整个 $SU(2)$。自旋荷共轭使相反环面权的秩相等，$SU(2)$ 本身也没有非平凡特征标，故各点稳定子均平凡地作用于行列式。若 $I(R)$ 为奇数，此真空族的普通行列式线非平凡，且对于任意给定的正阈值，该族在所有充分细的网格上均落在阈值以下。[真空分支的挠性族与稳定子检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301531528)
+
 用三条链绕过一条边，可以从规范场本身构造参考测度。取第一轴长度为偶数的矩形周期格，沿用质量 $-1$ 的整代 Wilson 核和共同实自旋边界。保留第一方向的所有链及偶层出发的横向链。对奇层出发的横向链 $(x,j)$，令 $a=x-\hat 1$，取
 $$
 F_{x,j}=U_{a,1}^{-1}U_{a,j}U_{a+\hat j,1}.
@@ -498,7 +512,7 @@ $N_t$ 为奇数时，唯一剩下的是 $p=\pi$。用 $\gamma_5$ 识别 $C$ 的�
 
 上文的方格标架坐标域在周期自旋条件下允许时间—空间混合方格有曲率，并给出体积一致的局域测度。能否把体积一致的局域性推广到自由轨道的一个全维邻域或整个小方格域，仍是开放问题。
 
-`ARGUED` **完整物理群的一般物质表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，厄米 Wilson 核 $H_{-1,R}$ 取质量 $-1$。当且仅当下列条件成立，才存在一个依赖于表示且与体积无关的正的方格缺陷阈值，使任意体积在此阈值下的每个扇区上，正谱子空间 $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ 的行列式线丛都有光滑、对站点规范群等变的单位截面
+<a id="ou-wilson-general-matter-criterion"></a>`ARGUED` **完整物理群的一般物质表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，厄米 Wilson 核 $H_{-1,R}$ 取质量 $-1$。当且仅当下列条件成立，才存在一个依赖于表示且与体积无关的正的方格缺陷阈值，使任意体积在此阈值下的每个扇区上，正谱子空间 $\operatorname{Ran}\mathbf1_{(0,\infty)}(H_{-1,R})$ 的行列式线丛都有光滑、对站点规范群等变的单位截面
 
 $$
  \det R=1,\qquad \operatorname{Tr}\!\left(dR(X)^3\right)=0
@@ -507,7 +521,7 @@ $$
 
 记有限四维周期格为 $\Gamma=\mathbb Z^4/\Lambda$，其中周期格 $\Lambda$ 满秩，对应平坦欧氏四维环面 $T_\Lambda=\mathbb R^4/\Lambda$。Wilson 参数取 $1$，核取周期自旋边界，也允许沿 $\Lambda$ 采用各物质分量共用的固定标量边界特征标。扇区指容许链场域的连通分支，方格缺陷取算子范数。一个充分的条件是 $S_E<1/(5L)$，其中 $S_E$ 为定义表示 $E=C\oplus V$ 中六个坐标平面各自的方格最大缺陷之和，$S_R$ 为表示 $R$ 中的相应和。$L\ge1$ 为 $R$ 的各不可约成分出现在 $E,E^*$ 张量积中所需因子数的共同上界。由忠实性与 Peter–Weyl 定理，这样的 $L$ 存在。
 
-沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+沿 $\operatorname{Hom}(\Lambda,U(1))$ 将共用特征标连续变形至平凡特征标。沿途每个方格的标量平行移动之积都是一，方格缺陷不变，且 $H_{-1,R}^2\ge(1-5S_R)I>0$ 保持严格谱隙，沿此同伦可识别两端的等变行列式线丛。以下指标论证取周期自旋边界。所得单位截面给出有限体积相位。行列式线丛的 Kato 联络仍可能有曲率，相应测度流的体积一致局域性仍需估计。[共用标量边界特征标与 Wilson 谱隙](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) 在非空的弱场环面扇区上，一次荷和须为零，三次荷张量与六个磁通中的每一个收缩也须为零。对行列式特征标平凡的物理群表示，弱场真空分支容许纯中央三次项。在行列式磁通非零的固定光滑背景上，充分细的采样能检出这一项。 [Wilson 行列式的磁通扇区](appendix-a-periodic-wilson-holonomy.md#ou-wilson-torus-flux-sectors)
 
 为看清三次条件的整数信息，令 $u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$。色块的行列式映射给出底为 $BU(1)$、纤维为 $BSU(3)\times BSU(2)$ 的纤维化。$b,c,d$ 的单项式限制到纤维后构成整系数基，由 Leray–Hirsch 定理得到 $H^*(BG;\mathbb Z)=\mathbb Z[u,b,c,d]$。在 $c_1(R)=0$ 时，三次迹消失推出 $c_3(R)=0$。写 $c_2(R)=A u^2+B b+C' c$。由 Cartan 公式及模二恒等式 $\operatorname{Sq}^2c_i=c_1c_i+(i-1)c_{i+1}$，$\operatorname{Sq}^2$ 将 $u^2,b,c$ 分别送到 $0,ub+d,uc$，在 $c_2(R)$ 上的值为 $c_1(R)c_2(R)+c_3(R)=0$。[Joe Davighi、Ben Gripaios 与 Nakarin Lohitsiri，*Global anomalies in the Standard Model(s) and Beyond*，arXiv:1910.11277v3，第 3 节式 (3.16) 与第 4.3 节式 (4.32)](https://arxiv.org/pdf/1910.11277v3)
 

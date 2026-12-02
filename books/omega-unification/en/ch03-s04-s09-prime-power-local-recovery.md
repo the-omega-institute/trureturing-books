@@ -183,6 +183,94 @@ Using all three positions, uniform discrimination is possible exactly for $\epsi
 
 `CERT` For $M=32$, enumerate $n=p^k\le32$ and group the ordered triples. Exactly five belong to $\mathcal A$. Comparing the two minima by integer cross multiplication gives $R_{32}=32/31$, attained by $(2,4,8)$ and $(8,16,31)$, and $D_{32}=289/288$, attained by $(9,17,32)$. At each threshold a midpoint record is compatible with both classes, so the bounds are sharp for their respective observables.
 
+<a id="prime-local-smooth-three-peak-cutoff"></a>
+
+**How precisely does a cutoff at 20,000 locate three smooth peaks?** A jump position can calibrate a clock. Smoothing the point mass behind the jump produces a peak, whose position can shift when the spectrum is truncated or the scan is sampled on a grid. Here the three search intervals and their labels are fixed in advance.
+
+`ARGUED` Use the half-width $\delta=1/64$ and set $\phi(x)=\exp(1-1/(1-x^2))$ for $|x|<1$, extended by zero. The window has unit peak height. Define $\Phi(y)=\int_{-1}^1\phi(x)\cos(yx)\,dx$ and use the positive-axis background $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$ from §G.5.2. In the angular-frequency convention the corrected reading is
+
+$$
+P_H(s)=\int_{-\delta}^{\delta}\phi(x/\delta)B(s+x)\,dx
+       -2\delta\sum_{0<\gamma\le H}\Phi(\delta\gamma)\cos(s\gamma).
+$$
+
+Take $H=20000$. The sum includes every actual positive ordinate up to and including $H$, counted with analytic multiplicity. The factor $2$ includes the conjugate zeros. The frozen classical RH gives real part $1/2$. The alternating $\eta$ series is positive at $1/2$, and $\zeta(1/2)=\eta(1/2)/(1-\sqrt2)$, so no ordinate zero contributes. Test the explicit formula against the average of the windows centered at $s$ and $-s$, $\bigl[\phi((u-s)/\delta)+\phi((u+s)/\delta)\bigr]/2$. The full-spectrum reading is
+$P_\infty(s)=\sum_{n=2}^4 w_n\phi((s-\log n)/\delta)$ with $w_n=\Lambda(n)/\sqrt n$. The von Mangoldt function is $\Lambda(p^k)=\log p$ for primes $p$ and integers $k\ge1$, and is zero otherwise. The test window is supported away from the origin. Its transform $\delta\Phi(\delta\gamma)\cos(s\gamma)$ is entire and rapidly decreasing in every fixed horizontal strip. The two half-weights give one mass per prime power. Only the bumps at $2,3,4$ enter the search range, and each is supported strictly inside its interval in the table. The pole and Gamma terms retain their exact integral at the cutoff. [Frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Positive-axis explicit formula in §G.5.2](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Carneiro, Chandee and Milinovich, 2013 preprint, Lemma 5](https://arxiv.org/abs/1309.1526v1)
+
+`ARGUED / CERT` Each closed interval has a unique continuous global maximum at $\widehat s_n$. Set $h=10^{-5}$ and sample the half-step grid $(k+1/2)h$ for $k\in\mathbb Z$ within each interval. Each interval also has a unique highest grid point $g_n$. Distances are in log units, and the height enclosures are for the grid points.
+
+| $n$ | Search interval | Strict bound on $\lvert\widehat s_n-\log n\rvert$ | $g_n$ | Enclosure for $P_H(g_n)$ |
+| --- | --- | ---: | ---: | --- |
+| $2$ | $[2/3,9/10]$ | $1.453\times10^{-6}$ | $0.693145$ | $[0.490128802,0.490129323]$ |
+| $3$ | $[9/10,5/4]$ | $1.140\times10^{-6}$ | $1.098615$ | $[0.634283821,0.634284342]$ |
+| $4$ | $[5/4,17/12]$ | $2.152\times10^{-6}$ | $1.386295$ | $[0.346573329,0.346573850]$ |
+
+`ARGUED` The Fourier decay of the window controls the omitted tail. For $y>0$, use the analytic extension of the window from the interior of the interval to deform the path in $\int_{-1}^1\phi(x)e^{iyx}\,dx$ to $z=x+i(1-|x|)$. The path lies in the closed unit disk and touches its boundary at $z=i$, where the extended integrand is analytic. Shrinking arcs at the endpoints have $|\phi(z)|$ uniformly bounded. Put $d=1-|x|$. In $2/(1-z^2)=1/(1-z)+1/(1+z)$, the real part of the term at the nearer endpoint is $1/(2d)$, and the real part of the other is at least $1/2$. Thus
+
+$$
+|\Phi(y)|\le 2\sqrt2\,e^{3/4}\int_0^1 e^{-1/(4d)-yd}\,dd
+\le \frac{2\sqrt\pi\,e^{3/4}e^{-q}}{q\sqrt{q-1}},\qquad q=\sqrt y>1.
+$$
+
+For the second inequality, extend the integral to $d>0$, substitute $d=e^u/(2q)$ and combine the two halves of the $u$-axis. The integral becomes $q^{-1}\int_0^\infty\cosh(u)e^{-q\cosh(u)}\,du$. The inequalities $1+u^2/2\le\cosh u\le e^{u^2/2}$ give the Gaussian bound.
+
+For $t\ge H$ we have $\sqrt{t/64}>17$ and $2\sqrt\pi\,e^{3/4}<8$. Set $f_j(t)=t^j e^{-\sqrt{t/64}}/\sqrt{t/64}$ for $j=0,1,2$. These functions are positive and decreasing. The tails are absolutely summable, which permits termwise differentiation up to order two. Let $N(t)$ count $0<\gamma\le t$ with multiplicity and set $M(t)=t(\log(t/(2\pi))-1)/(2\pi)$. Hasanalizade, Shen and Wong give $|N(t)-M(t)|\le C(t)=0.1038\log t+0.2573\log\log t+9.3675$ for $t\ge e$. Since $C(H)<12$ and $C(t)/t$ decreases on $[H,\infty)$, integrating by parts with the right-continuous count and using $C(t)\le12t/H$ gives
+
+$$
+\begin{aligned}
+\sup_s |(P_H-P_\infty)^{(j)}(s)|
+ &\le \frac1{16}\sum_{\gamma>H} f_j(\gamma)\\
+ &\le \frac1{16}\left[\int_H^\infty f_j(t)M'(t)\,dt
+         +24f_j(H)+\frac{12}{H}\int_H^\infty f_j(t)\,dt\right]
+ < E_j ,
+\end{aligned}
+$$
+
+where the supremum is over the whole search range and $(E_0,E_1,E_2)=(2.60\times10^{-7},0.00581,132)$. The counting error at $H$ contributes at most $12f_j(H)$. In the integral, the counting error is bounded using $\int_H^\infty t(-f_j'(t))\,dt$, which gives the other $12f_j(H)$ and the final integral. [Original zero-count estimate, Corollary 1.2](https://arxiv.org/abs/2107.06506v1)
+
+`CERT` To reproduce the tail constants in rational arithmetic, take $a=1767/100$ and $b_*=2119/10^{11}$. Check $64a^2<H$ and $b_*\sum_{k=0}^{80}a^k/k!>1$, so that $e^{-a}<b_*$. Substitute $t=64q^2$, lower the limit of integration to $a$ and use $M'(64q^2)\le(9+2(q-a)/a)/6$. Put $L_j=\sum_{k=0}^{2j}\binom{2j}{k}a^{2j-k}k!$ and let $U_j$ be the same sum with $(k+1)!$ in place of $k!$. Set
+
+$$
+I_j=128\cdot64^j b_*L_j,\qquad
+J_j=\frac{128\cdot64^j b_*}{6}(9L_j+2U_j/a),\qquad
+F_j=H^j b_*/a .
+$$
+
+It then suffices to compare $(J_j+24F_j+12I_j/H)/16<E_j$.
+
+`ARGUED / CERT` A second tail bound comes from integrating $\Phi$ by parts ten times. In $|z-x|<d=1-|x|$, the reciprocal term at the nearer endpoint has real part at least $1/(2d)$ and the other has real part at least $1/2$. Cauchy's estimate as the radius tends to $d$ gives $|\phi^{(10)}(x)|\le10!d^{-10}e^{3/4-1/(4d)}$. Substitute $u=1/(4d)$ and use $2e^{3/4}<5$ and $\int_0^\infty u^8e^{-u}\,du=8!$ to get $\|\phi^{(10)}\|_1\le D_{10}=5\cdot10!\cdot8!\cdot4^9$. All derivatives of the window vanish at the endpoints, so $|\Phi(y)|\le D_{10}|y|^{-10}$ for $y\ne0$. Apply the same right-closed partial summation with $f(t)=t^{-p}$ and use $2\pi>6$ and $\log(H/(2\pi))<9$ to get
+
+$$
+\sum_{\gamma>H}\gamma^{-p}
+<\frac{H^{1-p}}{6}\left(\frac{9}{p-1}+\frac{1}{(p-1)^2}\right)+\frac{36}{H^p},
+\qquad p=10-j,\quad j=0,1,2 .
+$$
+
+Multiplying by $2\delta^{-9}D_{10}$ bounds the height, slope and curvature tails by $2.302\times10^{-6}$, $0.0518$ and $1185$, respectively, with strict inequalities. The adjacent-grid comparisons below use the tighter contour bounds.
+
+`ARGUED` Put $\rho=10^{-4}$ and $v=(\rho/\delta)^2$. Within each search interval, at distance at least $\rho$ from $\log n$, the full-spectrum height drops by more than $v/3$, since $w_n>1/3$ and $1-e^{-v/(1-v)}\ge v$. This exceeds $2E_0$ plus the full-spectrum height loss at the nearest grid point, which is at most $z_h/(1-z_h)$ for $z_h=(h/(2\delta))^2$. The continuous and grid maxima therefore lie inside the $\rho$-neighborhood. This excludes the search endpoints as well. Since $\phi''(x)=\phi(x)(-2+6x^4)/(1-x^2)^4$, in these neighborhoods $-P_\infty''$ exceeds $m_n=4000,5100,2700$, respectively. For example, insert the lower weight bounds $0.49,0.63,0.34$ into $4096w_n(1-v/(1-v))(2-6v^2)$. As $E_2<m_n$, the truncated profile is strictly concave there. Its derivative vanishes at $\widehat s_n$, and $P_\infty'(\log n)=0$, giving $|\widehat s_n-\log n|<E_1/m_n$.
+
+`CERT` For $n=2,3,5$, compute $2\sum_{k=0}^{39}z^{2k+1}/(2k+1)$ with $z=(n-1)/(n+1)$ and a remainder below $2z^{81}/[81(1-z^2)]$. Use $\log4=2\log2$. These enclosures check the window boundaries and the nearest grid points. Write $d_n=|g_n-\log n|<h/2$. Symmetry and the curvature bound make the full-spectrum reading at $g_n$ at least $m_n h(h/2-d_n)$ higher than either neighbor. The slope tail can change each difference by at most $E_1h$. The remaining gaps strictly exceed $5.4677\times10^{-8},5.8622\times10^{-8},5.9650\times10^{-8}$, respectively. Local strict concavity rules out farther grid points in the neighborhood. To reproduce the peak heights, enclose $\sqrt n$ between $\lfloor\sqrt{n\,10^{40}}\rfloor/10^{20}$ and that value plus $10^{-20}$. Apply $1-x\le e^{-x}\le1-x+x^2/2$ at $x=(d_n/\delta)^2/[1-(d_n/\delta)^2]$ and multiply by $w_n$. Add and subtract $E_0$ and round outwards to the displayed precision. At 128-bit precision the Python interface `arb(20000).zeta_nzeros()` to FLINT 3.6.0 independently returns the exact count $N(20000)=22491$. [FLINT 3.6.0 zero-count program](https://github.com/flintlib/flint/blob/v3.6.0/src/acb_dirichlet/zeta_nzeros.c)
+
+Suppose the absolute reading error at each grid point is at most $10^{-6}$, with either sign allowed at each point. The height-loss comparison still confines the reported peak to the $\rho$-neighborhood after adding $2\times10^{-6}$. The exact grid point can change. Choose the neighbor closer to the center. Between that point and $g_n$, $-P_\infty''<8200$, so the difference in their $P_H$ values is below $8200h^2/2+E_1h<4.7\times10^{-7}$. Starting from exact readings, raising just that neighbor's reading by $10^{-6}$ makes it the highest reported point in its interval. To check the adjacent differences directly from the zeros, use a complete ordinate catalogue with certified analytic multiplicities, and evaluate the finite sum and background integral with error at most $2\times10^{-8}$ on each difference to a neighbor. Global grid optimality follows from the uniform localization and local strict concavity proved above.
+
+`MODEL / CERT` Prescribe clock reports $u_n=b+A g_n$ with $A>0$. Fit an affine clock using the reports at labels $2$ and $3$, with $\widehat A=(u_3-u_2)/\log(3/2)$ and $\widehat b=u_2-\widehat A\log2$. Writing $\alpha=\log2/\log(3/2)$, the held-out label $4$ gives
+
+$$
+\begin{aligned}
+R &= u_4-u_2-\alpha(u_3-u_2),\\
+\frac R{\widehat A}
+  &= \frac{g_4-g_2}{g_3-g_2}\log(3/2)-\log2
+ \in[-5.543238\times10^{-6},-5.543237\times10^{-6}] .
+\end{aligned}
+$$
+
+The same rational log enclosures give the last interval. The negative sign depends on selecting the grid points in the table. Raising just the exact reading at $0.693155$ by $10^{-6}$ moves the selected peak for label $2$ from $0.693145$ to $0.693155$, still within $10^{-4}$ of $\log 2$. Refitting with the selected points changes $R/\widehat A$ from about $-5.543237396\times10^{-6}$ to about $+1.551828189\times10^{-6}$.
+
+Substituting continuous peaks for grid points gives a two-sided bound $|R|/A<5.13\times10^{-6}$ from the location errors. If the three clock reports have additional absolute errors $\epsilon_n$, their contribution to the absolute error in $R$ is at most $(\alpha-1)\epsilon_2+\alpha\epsilon_3+\epsilon_4$, and the error in the fitted gain is at most $(\epsilon_2+\epsilon_3)/\log(3/2)$. The third peak is held out of the clock fit. Its location proof uses $\Lambda(4)=\log 2$.
+
+Using this arithmetic prediction on routes of the minimal arc body calls for independently measured route durations and calibration of the directed observation axis, the conversion to positive lag and the multiplicity-weighted spectral response. One ray class can contain opposite directed endpoints, so a directed reading uses the calibrated axis. The constant-speed law for equal arc lengths constrains the arc-length parametrization. Predicting joint peak shifts also requires the joint observation law for shared or independently redrawn spectral samples. [Directed endpoints and projective readings](appendix-a-cayley-label-information.md#ou-cayley-squared-orthogonal-projections)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **Can four prime powers test a population of unlabelled observer clocks?** `MODEL` Control the master delay $t$. Each acquisition draws a constant rate $\nu=0,1,1/2,1/3$ independently of the other acquisitions and of the spectral sample. Let $w_0$ be the fraction of stopped clocks and $w_d$ the fraction running at $1/d$. The fractions are nonnegative and sum to one. In the centered Poisson preparation of width one, set $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$, counting positive ordinates with multiplicity. With a known delay origin the instrument measures the mean $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$. Multiply a normalized cosine mean by the calibrated $Y(0)$ first. The cited frozen declaration places the real part of each nontrivial zero at $1/2$. The experiment specifies the rates and the sampling law. [Critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Explicit formula for paired zeros](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -197,7 +285,7 @@ The jumps at $2,4,8$ yield $w_1=J_1$, $w_2=\sqrt2(J_2-J_1)$ and $w_3=\tfrac32(J_
 $$
 |\widehat R-R|\le \frac{12+7\sqrt2}{\log2}\left(12\delta+\frac{4\epsilon}{\delta}\right).
 $$
-Call this bound $E$. An observation with $|\widehat R|>E$ rejects the catalogue. In the model with a single extra rate $1/6$, the condition $h>3E/\sqrt2$ guarantees detection even at the worst allowed error. At $\delta=10^{-5}$ and $\epsilon=3\cdot10^{-10}$, we have $E<0.007583$ and $3E/\sqrt2<0.016086$. A $10\%$ fraction at rate $1/6$ gives $R=\sqrt2/15>0.09428$, so the error intervals of the two models are disjoint. If the only error comes from independently sampled cosine records, each of the $m$ observations per setting lies in $[-Y(0),Y(0)]$. Hoeffding’s inequality and a union bound over the twelve means give joint success probability at least $1-\alpha$ when $m\ge 2Y(0)^2\epsilon^{-2}\log(24/\alpha)$. At $\alpha=0.05$ and $Y(0)<0.04614$, a conservative sufficient budget is $3\cdot10^{17}$ records per setting. [Full-spectrum normalization bound](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+Call the bound $E$. The catalogue has $R=0$, so an observation with $|\widehat R|>E$ rules it out. If the only extra rate is $1/6$, then $R=2\sqrt2\,h/3$. The two error intervals are disjoint when $R>2E$, equivalently when the fraction $h>3E/\sqrt2$. At equality the closed intervals meet at $\widehat R=E$, so this bound alone cannot guarantee detection. At $\delta=10^{-5}$ and $\epsilon=3\cdot10^{-10}$, the residual error bound is $E=24\cdot10^{-5}(12+7\sqrt2)/\log2\approx0.00758263$. The corresponding fraction threshold is $3E/\sqrt2\approx0.01608519$ (about $1.61\%$). A $10\%$ fraction at rate $1/6$ gives $R=\sqrt2/15>0.09428$, so the error intervals of the two models are disjoint. If the only error comes from independently sampled cosine records, each of the $m$ observations per setting lies in $[-Y(0),Y(0)]$. Hoeffding’s inequality and a union bound over the twelve means give joint success probability at least $1-\alpha$ when $m\ge 2Y(0)^2\epsilon^{-2}\log(24/\alpha)$. At $\alpha=0.05$ and $Y(0)<0.04614$, a conservative sufficient budget is $3\cdot10^{17}$ records per setting. [Full-spectrum normalization bound](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
 
 <a id="prime-local-clock-prime-divisor-inverse"></a>
 

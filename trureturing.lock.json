@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "97ee7a9e55ad5a7e24f24212b091759ac14b6af6",
-  "pinned_at": "2026-12-02T13:53:28Z",
+  "commit": "856829aa1fd7065ff79300b7768a5ad7afc00f4f",
+  "pinned_at": "2026-12-02T14:34:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3632,6 +3632,162 @@
       "statement_id": "sha256:d8aa36b335e7b9cd5d7262269ca9d3ebeb2e6219c5d7ad883e5f261d14d59868",
       "line": 50,
       "signature": "theorem kll_chordal_dim_two_tight {ε : ℝ} (hε : 0 < ε) : Module.finrank ℝ pathHexagon = 2 ∧ ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (g : Fin n → Fin n → pathHexagon), G.IsChordal ∧ (∀ i j, g j i = -g i j) ∧ (∀ i j k, G.Adj i j → G.Adj j k → G.Adj i k → ‖g i j + g j k + g k i‖ ≤ 1) ∧ ∀ u : Fin n → pathHexagon, ∃ x y, G.Adj x y ∧ (4 / 3 : ℝ) - ε < ‖g x y + u x - u y‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_eight": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_eight",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 92,
+      "signature": "theorem chordal_reconstruction_eight (hG : G.IsChordal) (g : V → V → CoordinateSpace 1 8) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 8, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_even": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_even",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 116,
+      "signature": "theorem chordal_reconstruction_even (hG : G.IsChordal) {h : ℕ} {κ : ℝ} (hh : 7 ≤ h) (hodd : Odd h) (hκ : κ = 1 / 10 ∨ 13 ≤ h ∧ κ = 1 / 4) (g : V → V → CoordinateSpace 1 (2 * h)) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 (2 * h), ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ evenJungCap h κ / (1 - evenJungCap h κ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_nine": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_nine",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 100,
+      "signature": "theorem chordal_reconstruction_nine (hG : G.IsChordal) (g : V → V → CoordinateSpace 1 9) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 9, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_ten": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.chordal_reconstruction_ten",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 108,
+      "signature": "theorem chordal_reconstruction_ten (hG : G.IsChordal) (g : V → V → CoordinateSpace 1 10) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) : ∃ u : V → CoordinateSpace 1 10, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 25 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_eight_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.finiteJungBound_eight_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 41,
+      "signature": "theorem finiteJungBound_eight_iff (r : ℝ) : FiniteJungBound 8 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_nine_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.finiteJungBound_nine_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 47,
+      "signature": "theorem finiteJungBound_nine_iff (r : ℝ) : FiniteJungBound 9 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_ten_interval": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.finiteJungBound_ten_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 62,
+      "signature": "theorem finiteJungBound_ten_interval : FiniteJungBound 10 (25 / 28) ∧ (∀ r, FiniteJungBound 10 r → 7 / 8 ≤ r) ∧ (25 / 28 : ℝ) < 17 / 19",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_eight_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_eight_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 53,
+      "signature": "theorem jungBound_eight_iff (r : ℝ) : JungBound 8 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_even": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_even",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 75,
+      "signature": "theorem jungBound_even {h : ℕ} (hh : 7 ≤ h) (hodd : Odd h) : JungBound (2 * h) (evenJungCap h (1 / 10))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_even_sharp": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_even_sharp",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 80,
+      "signature": "theorem jungBound_even_sharp {h : ℕ} (hh : 13 ≤ h) (hodd : Odd h) : JungBound (2 * h) (evenJungCap h (1 / 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_nine_iff": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_nine_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 57,
+      "signature": "theorem jungBound_nine_iff (r : ℝ) : JungBound 9 r ↔ 7 / 8 ≤ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_ten": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap",
+      "name": "SimpleGraph.L1JungGap.jungBound_ten",
+      "kind": "theorem",
+      "statement_id": "sha256:13ff2d8efc47e55a2f2c7a3d16bc2f508e141dbe2bb8fdc96d7c3a48433ea21b",
+      "line": 68,
+      "signature": "theorem jungBound_ten : JungBound 10 (25 / 28) ∧ (∀ r, JungBound 10 r → 7 / 8 ≤ r) ∧ (25 / 28 : ℝ) < 17 / 19",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -8362,6 +8518,19 @@
       "statement_id": "sha256:e809c73655db7f08cde2de4be72fd2187fb585914bf9cc0f59cb85bd02e71c27",
       "line": 69,
       "signature": "theorem collision_threshold {ι : Type*} (A B : ι → ℝ) (S : ℝ) (hA : ∀ i, 0<A i) (hS : IsLUB (range (fun i => B i/A i)) S) : IsGLB (collisions A B) (angle S) ∧ (∀ i E, E ∈ Icc 0 π → (reading (A i) (B i) E < cos E ↔ E < angle (B i/A i)) ∧ (reading (A i) (B i) E = cos E ↔ E = angle (B i/A i))) ∧ (∀ i, reading (A i) (B i) (angle S) = cos (angle S) ↔ B i/A i=S) ∧ ((¬∃ i, B i/A i=S) → (∀ i, reading (A i) (B i) (angle S) < cos (angle S)) ∧ ∀ ε>0, ∃ E ∈ collisions A B, angle S<E ∧ E<angle S+ε) ∧ (0<S → angle S=arctan (1/S))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ClockWindowPulseMeans.window_separation": {
+      "module": "D5/S3/Geometry/AngularReadouts/ClockWindowPulseMeans",
+      "name": "D5.S3.Geometry.AngularReadouts.ClockWindowPulseMeans.window_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:adb4fb52ed7fa57de6357a390919be6a4b58a14a3de4e5c6f1b91b4050a29b4d",
+      "line": 245,
+      "signature": "theorem window_separation (w : Window) (p : Phase) : ProfileLaw w p (readings w p)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14283,6 +14452,19 @@
       "statement_id": "sha256:e913b8631b24f6bc394435428509f6453524d95ca83a4438061b69f117a62892",
       "line": 138,
       "signature": "theorem equal_share_gap (t : Tilt) (p : EqualPair) : Separation t p (gap t p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProjectionRange/ProjectionToleranceEnvelope.tolerance_envelope": {
+      "module": "D5/S3/Geometry/ProjectionRange/ProjectionToleranceEnvelope",
+      "name": "D5.S3.Geometry.ProjectionRange.ProjectionToleranceEnvelope.tolerance_envelope",
+      "kind": "theorem",
+      "statement_id": "sha256:f76d8b6251ae5deec7088a9b8a92933475b97b72f107c5fd4d08ef0d440e039b",
+      "line": 226,
+      "signature": "theorem tolerance_envelope (u : Setting) (p : Pair u) : Envelope u p (discrepancy u p)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31420,14 +31602,9 @@
       "module": "D5/S3/Weil/Analytic/NymanCompletionFactorError",
       "name": "D5.S3.Weil.Analytic.NymanCompletionFactorError.uniform_completion_factor_mellin_error",
       "kind": "theorem",
-      "statement_id": "sha256:c515fe1a9de51ec51e8b15b3029a96a3f519bac7532087cce0ac77a016429138",
+      "statement_id": "sha256:bc9ab2ab344cdc6e981fb5e8ab106a6be3832156f47f12191e0c63c27e97d7ec",
       "line": 346,
-      "signature": "theorem uniform_completion_factor_mellin_error : ∃ K : ℝ, 0 < K ∧ ∀ ε k : ℝ, 0 ≤ ε → ε ≤ 1 / 8 → 0 ≤ k → k ≤ 1 → MemLp (correction ε k) 2 mellinMeasure ∧ Real.sqrt (∫ t, ‖correction ε k t‖ ^ 2 ∂mellinMeasure) ≤ K * ε",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem uniform_completion_factor_mellin_error : ∃ K : ℝ, 0 < K ∧ ∀ ε k : ℝ, 0 ≤ ε → ε ≤ 1 / 8 → 0 ≤ k → k ≤ 1 → MemLp (correction ε k) 2 mellinMeasure ∧ Real.sqrt (∫ t, ‖correction ε k t‖ ^ 2 ∂mellinMeasure) ≤ K * ε"
     },
     "D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight": {
       "module": "D5/S3/Weil/Analytic/NymanContinuousRieszRate",
@@ -31436,6 +31613,32 @@
       "statement_id": "sha256:d8102056d5853b3670560bdfb8d46ac2b1eff3453d139704995a7ee934e40795",
       "line": 236,
       "signature": "theorem halfline_rate_continuous_weight {damping exponent : ℝ} (he : damping ≤ 1 / 4) (hb : 0 < exponent) (hbe : exponent < damping) : ∃ K : ℝ, 0 < K ∧ ∀ weight : ℝ, 0 ≤ weight → weight ≤ 1 → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * infinite damping x) 2 positiveMeasure ∧ ∀ cutoff : ℝ, 0 < cutoff → MemLp (fun x : ℝ => ((x ^ (weight * damping) : ℝ) : ℂ) * weighted damping cutoff x) 2 positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖((x ^ (weight * damping) : ℝ) : ℂ) * (infinite damping x - weighted damping cutoff x)‖ ^ 2) ≤ K * cutoff ^ (-2 * exponent)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.halfline_poisson_gap_uniform_little_o": {
+      "module": "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer",
+      "name": "D5.S3.Weil.Analytic.NymanHalflinePoissonTransfer.halfline_poisson_gap_uniform_little_o",
+      "kind": "theorem",
+      "statement_id": "sha256:5249c2ed85fd040aa6cca864180731c7cc36093194cb44b16347d2c8fbc33064",
+      "line": 847,
+      "signature": "theorem halfline_poisson_gap_uniform_little_o : TendstoUniformlyOn (fun e k => (halflineEnergy e k - poissonEnergy e k) / (e * Real.sqrt e)) (fun _ => 0) (𝓝[>] (0 : ℝ)) (Icc 0 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.weighted_nyman_halfline_first_order": {
+      "module": "D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer",
+      "name": "D5.S3.Weil.Analytic.NymanHalflinePoissonTransfer.weighted_nyman_halfline_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:5249c2ed85fd040aa6cca864180731c7cc36093194cb44b16347d2c8fbc33064",
+      "line": 503,
+      "signature": "theorem weighted_nyman_halfline_first_order : TendstoUniformlyOn (fun e k => halflineEnergy e k / e) (fun k => (1 + k) * poissonCoefficient (k / (1 + k))) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

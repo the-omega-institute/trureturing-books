@@ -473,6 +473,72 @@ Divide $\widehat W\pm10^{-13}C_0$ by the exact norm in the table and compare wit
 
 The $8192$-cell witness excludes $E_{2048}\succeq(335/32)I$ and hence $E_{2048}\succeq(5/8)A_{2048}$. The $16384$-cell witness gives $\mathfrak w(y)/\|v\|^2<19/2<10$, so lowering the proposed gap to $10$ still fails. Any positive scalar lower bound $E_{2048}\succeq\gamma I$ used in the residual certificate must satisfy $\gamma<19/2$, forcing $c=\gamma^{-1}>2/19>1/10$; the matrix margin must also be checked with a valid coefficient. Both witnesses have positive Weil energy. They supply no negative direction for the complete form and do not invalidate the general residual identity. Continuous positivity still needs an independent proof.
 
+**The interval support is part of the gap condition.** For every $\gamma>0$, square completion above gives the exact equivalence
+
+$$
+E_{2048}\succeq\gamma I
+\quad\Longleftrightarrow\quad
+\mathfrak w(y)\ge\gamma\|T_{2048}y\|^2
+\quad(y\in Q_{256}\mathcal H_{10}\cap\mathcal Q).
+$$
+
+Here $\mathcal Q$ is the closed form domain. The forward implication follows from the nonnegative square; for the converse, take $a=-H_{2048}^{-1}F_{2048}^*v$ for each $v\in T_{2048}\mathcal H_{10}\cap\mathcal Q$. Thus the target is nonnegativity of $\mathcal L-(17/2)Q_{2048}$ on the original interval's $Q_{256}$ subspace; the retained low details receive no $17/2$ shift.
+
+Replacing this target by the same inequality on the whole real line fails. Extend only the existing length-ten arithmetic operator
+
+$$
+V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*),
+\qquad r_n=\log n,
+$$
+
+together with $a_0I$ and the complete Gamma form to $L^2(\mathbb R)$, and denote the auxiliary form by $\widetilde{\mathfrak w}_{10}$. Its symbol is
+
+$$
+\begin{aligned}
+\ell(t)&=a_0+\tau_0(t)+\sum_n a_n\cos(tr_n),\\
+\tau_0(t)&=2\sum_{j=0}^\infty
+ \frac{t^2}{\alpha_j(\alpha_j^2+t^2)},
+\qquad \alpha_j=j+\tfrac12.
+\end{aligned}
+$$
+
+Take $h=5/1024$, $t_*=(370688/5)\pi$, $L=80$, and put
+
+$$
+f_*(x)=L^{-1/2}e^{it_*x}\mathbf1_{[0,L]}(x).
+$$
+
+It has norm one and occupies $16384$ fine cells. Every $h$-cell contains exactly $181$ complete periods, so its whole-line cell-average projections at widths $h$ and $8h$ both vanish exactly. This uses neither numerical means nor an approximate plane wave.
+
+**Retain the signed boundary correction.** The autocorrelation is $C(v)=(1-|v|/L)_+e^{it_*v}$. With $K(v)=1/(2\sinh(v/2))$, the complete Gamma energy is $2\int_0^\infty K(v)(1-\operatorname{Re}C(v))\,dv$, giving
+
+$$
+\begin{aligned}
+\widetilde{\mathfrak w}_{10}(f_*)
+ &=\ell(t_*)-\frac1L\sum_n a_nr_n\cos(t_*r_n)+\varepsilon_\Gamma,\\
+\varepsilon_\Gamma
+ &=\frac2L\int_0^L vK(v)\cos(t_*v)\,dv
+     +2\int_L^\infty K(v)\cos(t_*v)\,dv,\\
+|\varepsilon_\Gamma|
+ &\le\frac2{Lt_*}+2\log\coth(L/4)
+ <\frac1{9000000}.
+\end{aligned}
+$$
+
+The first line uses $r_n<10<L$ for every retained shift. In the first integral on the second line, $g(v)=vK(v)$ decreases from $1$ to $0$; integration by parts gives $|\int_0^L g(v)\cos(t_*v)\,dv|\le1/t_*$. The tail integral is bounded by $\int_L^\infty K(v)\,dv=\log\coth(L/4)$. Thus the boundary error includes the complete Gamma tail. Near zero the autocorrelation defect is $O(v)$, whose product with $K(v)=O(1/v)$ is integrable, so this compact test belongs to the form domain.
+
+The [exact program, inputs and rational receipt](https://gist.github.com/AlyciaBHZ/ec3539108f1a62efe950c8e4c3fbee19/403436f14472491791af66009a6bed95dc40b3aa) retain all $322$ signs and the three primitive corrections, certifying
+
+$$
+\frac{8473}{1000}
+ <\widetilde{\mathfrak w}_{10}(f_*)
+ <\frac{339}{40}<\frac{17}{2}.
+$$
+
+Acceptance encloses logarithms, $\pi$ and cosines with integer interval endpoints. Beyond the first $2048$ Gamma terms, set $a=2048+1/2$; the complete tail lies between $\log(1+t_*^2/a^2)$ and that value plus $2t_*^2/(a(a^2+t_*^2))$. All final comparisons are exact rational arithmetic; the continuous argument remains a manual derivation (`ARGUED`).
+
+This excludes a $17/2$ lower bound for the auxiliary whole-line form on the zero-coarse-mean subspace, even if required only for compact tests of length eighty. The test is not supported in $(0,10)$; the actual length-eighty CM form would also add arithmetic terms. It neither refutes the original length-ten gap nor supplies a negative direction for the actual CM form. The continuous $17/2$ bound with the original support remains unproved, and the residual acceptance below remains conditional on it.
+
 Finite-precision acceptance follows the preceding Gamma trial-solve argument. Suppose
 
 $$
