@@ -454,6 +454,33 @@ Take both seeds within chord distance $1/2$ of the identity, with all three imag
 python3 books/omega-unification/replay/native-long-wall-word-certificate.py
 ```
 
+### Exact preparation at two-wall intersections {#ou-native-rational-wall-intersections}
+
+`ARGUED` The single-wall construction extends to every $F_4$ wall. Choose a Hurwitz unit $q_0$ in the wall. For a half-unit short normal, reverse two of its signs. For a coordinate normal or a long normal $e_a\pm e_b$, choose an orthogonal coordinate unit. Left multiplication by $q_0^{-1}$ permutes the short normals and the long normals, which are sums of two orthogonal short unit normals. In the translated wall through $1$, reflection fixes the real coordinate and reverses multiplication. Every point has a square root on the wall, including $-1$ by taking a purely imaginary unit. The preceding construction gives chord accuracy $\delta$ with $O(\log(1/\delta))$ letters.
+
+Two independent wall equations constrain a unit spinor to a circle. The table uses representatives under symmetry of the arrangement. A symmetry sends $1$ to a Hurwitz unit. Composing with left multiplication by its inverse gives a map fixing $1$ that permutes the signed imaginary axes. These operations preserve the pure-factor preparation group and the exponent of $5$ in the least common denominator.
+
+| Incident walls | Unit circle model | Count | Signed endpoints of extended words |
+| --- | --- | ---: | --- |
+| Mixed $B_2$ | $(w,x,0,0)$ | 18 | $i^j g^{2m}$ with $0\le j<4$ and $m\in\mathbb Z$ |
+| Mixed orthogonal | $(w,x,x,0)$ | 72 | $\pm1$ |
+| Long $A_2$ | $(w,x,x,x)$ | 16 | $\pm1$ and four half-units with a common imaginary sign |
+| Short $A_2$ | $(x+y,x,y,0)$ | 16 | Empty |
+
+Here $g=(3+4i)/5$. Moving a generic point on a circle to the closed fundamental chamber reduces its normal plane to the span of two simple normals. In the order $e_2-e_3$, $e_3-e_4$, $e_4$ and $(e_1-e_2-e_3-e_4)/2$, the pairs $(2,3),(1,3),(1,2),(3,4)$ give the four rows. Exact reflection enumeration places the remaining pairs $(1,4),(2,4)$ in the mixed orthogonal orbit.
+
+The least common denominator has the form $D=2^r5^s$. In the mixed orthogonal and long $A_2$ cases the norm equation is $A^2+dB^2=D^2$ for $d=2,3$. Both $-2$ and $-3$ are nonsquares modulo $5$, so a primitive representation has $s=0$. For $d=2$, reduction modulo $4$ forces $r=0$. For $d=3$ and $r\ge2$, primitivity forces both numerators odd, giving $4\bmod8$ on the left. When $r=1$ both numerators are $\pm1$. The short $A_2$ form $2(A^2+AB+B^2)=D^2$ also excludes $5$ by reduction modulo $5$. Its left side is even, so the denominator is even. Division by $2$ and reduction modulo $2$ force both numerators even, contrary to primitivity.
+
+On the coordinate circle, reduction modulo $4$ excludes $2$ and Gaussian factorization at $5=(2+i)(2-i)$ gives $i^j g^m$ with denominator exponent $|m|$. In each factor word move the Hurwitz factors to the right and cancel adjacent inverse connectors. The remaining numerators $3+4\eta$, with $\eta$ a signed coordinate axis, give rank-one matrices modulo $5$ under $i=\operatorname{diag}(2,-2)$ and $j=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. The product of two vanishes precisely for opposite axes. A reduced product stays nonzero, including after the final invertible Hurwitz factor. Each remaining connector therefore contributes one to the denominator exponent. The two factors of each bilateral word have equal parity of connector count, so its output from $1$ has even denominator exponent. Every listed even power is attainable using the pure connector $g^2$.
+
+The $B_2$ endpoints are dense because $g$ has infinite order. Through word length $L$, the denominator exponent is at most $2L$, so at most $O(L)$ points lie on the exact circle. Chord balls of radius $\delta$ about those points cover arclength $O(L\delta)$. Thus uniform preparation on the exact circle requires $\Omega(1/\delta)$ letters.
+
+`CERT` Run the normal-plane and arithmetic checks from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/native-wall-intersection-certificate.py
+~~~
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
