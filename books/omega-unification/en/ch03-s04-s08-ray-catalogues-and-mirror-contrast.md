@@ -488,6 +488,16 @@ $$
 $$
 Sum the first $10142$ pair weights times the two cosines, enlarging each numerator by $\pm(0.04614-Z_{10142})$, and divide by $Z\in[Z_{10142},0.04614]$. This gives $-0.05208<a<-0.04003$ and $-0.000038<b<0.01177$. Each finite-height cosine sum is analytic. If the omitted mass fraction is $t$, then $\sup_s|M_H(s)-M_\infty(s)|\le2t$ by conditioning and $\sup_s|A_H(s)-A_\infty(s)|\le24t$ by the displayed polynomial. At any fixed positive amplitude tolerance, sufficiently high finite cutoffs therefore fit the complete curve even though their exact slope jumps vanish. [Prime-power jumps of the paired explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
+<a id="mirror-native-prime-four-independent-drift"></a>
+
+**Can the two laboratories use different cutoffs and still apply a single probability threshold?** `CERT` Keep the unit-visibility two-probe projection, and allow each laboratory to choose any prefix containing at least two zero pairs and its own delay $|s-\log4|\le0.001$. All three pairwise sharing rates are $1/4$. For the preparation with all-shared fraction $1/4$ the joint projection probability is $P_+=(1+(1+3a^2b)/4)/2$. For all-shared fraction zero it is $P_0=(1+(b^2+2a^2+a^2b)/4)/2$. Here $a=M_H(s)$ and $b=M_H(2s)$ refer to the laboratory making that measurement. Over all allowed cutoffs and delays,
+$$
+ P_+>0.62400,\qquad P_0<0.52414.
+$$
+Consequently a single threshold $0.574$ distinguishes the preparations with an absolute probability error up to $0.0498$ even if the two cutoff heights and timing offsets are unreported.
+
+Use the [eight delay intervals and first 256 pairs](#mirror-native-paired-heights-at-log-four). For each prefix with $2\le n\le256$ accumulate both cosine numerators directly, using $\cos(s\gamma_j)$ and $\cos(2s\gamma_j)$. Divide by $Z_n$, substitute the resulting intervals into the two probability polynomials and take the least lower endpoint of $P_+$ and the greatest upper endpoint of $P_0$ independently. For larger cutoffs, add $\pm(0.04614-Z_{256})$ to each of the two numerators and use a denominator in $[Z_{256},0.04614]$. This includes the full spectrum and makes no assumption on the phases in the omitted tail. The resulting global bounds before rounding outwards are respectively above $0.6240019$ and below $0.5241364$. The error budget is for an estimate of the population probability and can include finite-sample and instrumental errors.
+
 <a id="mirror-native-tetra-record-phase-threshold"></a>
 
 **How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?** `MODEL` Four paths with matched clocks leave records $e_1=(1,0)$ and $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$ for $k=0,1,2$ in the same two-level environment. Write $G_{ij}=e_i^*e_j$. Mixing this preparation with complete dephasing gives $C(p)=pG+(1-p)I$ for $0\le p\le1$. Measure the pairwise complex overlaps in a common phase reference with normalized diagonal. Tetrahedral records in phase damping are studied by [Kayser, Luoma and Strunz](https://doi.org/10.1103/PhysRevA.92.052117).
