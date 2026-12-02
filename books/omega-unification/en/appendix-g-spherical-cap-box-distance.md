@@ -86,3 +86,42 @@ The cap constraints impose a midpoint height interval centered at $(A+B)/2$ with
 For equal error units, exchange the candidates if needed to take $\alpha\le\pi/2$. Aligning the nominal axis with a coordinate axis gives full box distance $2\sin t\max(s,\cos\alpha/\sqrt2)$ over the entire angular range. For body-diagonal alignment define $\mu(s)=\sqrt{(1-3s^2)/2}$ for $s\le1/3$ and $\mu(s)=s/\sqrt3+\sqrt{1-s^2}/\sqrt6$ for $s\ge1/3$. When $s\le1/3$ the distance is $2\sin t\,\mu(s)$. When $s\ge1/3$ it is the smaller of $2\sin t\,\mu(s)$ and $2\cos(\alpha-t)/\sqrt3$. Log concavity along the allowed difference directions reduces this comparison to the direction of height $s$ and the nominal axis. [Full angular ranges for both frames](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296041567)
 
 At $s=1/2$ the body-diagonal frame increases the distance divided by $2\sin t$ from $\sqrt6/4$ to $(3\sqrt2+2\sqrt3)/12$, about $4.88\%$. The angular budgets coincide. The change comes from the box defined by the coordinate error units. [Crossover between frame coefficients](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295654466)
+
+## How much separation survives projecting an endpoint cap? {#ou-fiber-cap-projection-distances}
+
+Let the nominal endpoint Hopf directions lie in a plane, with the clean reports filling a cap of radius $\delta$ about each nominal direction. Suppose the nominal directions occupy an arc of width $L<\pi$, and the specified pairs have minimum half-angle $g>\delta$. The full directions have minimum Euclidean separation $2\sin(g-\delta)$. A planar axis perpendicular to the midpoint direction of the arc retains at least a fraction $\cos(L/2-g)$ of this separation. The midpoint of a chord with half-angle $\gamma$ is within $L/2-\gamma$ of the arc midpoint, and the shortened chord has length at least $2\sin(g-\delta)$. Sliding chords of equal half-angle along the arc gives the sharpness construction with minimum direction-covering radius $L/2-g$. [Sharp fraction of the full-direction separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294536510)
+
+At a fixed scale with nominal arc width at most $\pi/2$, divide the best scalar separation by the full-direction separation. This ratio is nondecreasing in $\delta$. The relative shortened length of pair $i$ is $\sin(\gamma_i-\delta)/\sin(g-\delta)$. It stays one for the shortest chords and increases for every other chord. The extreme directions among the shortest chords enclose an angle $w$ and fix a plateau at $\cos(w/2)$. The optimal ratio remains at that value once all other normalized projections along the bisector reach it. For the ten-zero catalogue at its full half-angle optimum $\lambda\approx103.9218409663$, the ratio is about $0.9976296363908173$ throughout the positive-separation regime. [Plateau threshold and ten-zero replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294672688)
+
+### Two planar coordinates of one endpoint {#ou-fiber-cap-planar-coordinate-distance}
+
+Take two nominal directions with half-angle $\gamma>\delta$ and unit chord direction $u$. Reading the two planar coordinates of the same endpoint projects each cap to the intersection of a unit disk and a supporting half-plane. The scalar support along $u$ bounds the distance from below, and the nearest cap points on the nominal short arc attain it. The planar Euclidean separation therefore equals the full-direction separation $D_0=2\sin(\gamma-\delta)$. For maximum absolute error on two fixed orthogonal coordinates, let $\beta\in[0,\pi/4]$ be the angle from $u$ to the nearest coordinate axis and put $t_0=\pi/2-\gamma$. The exact box distance is
+
+$$
+D_\infty=
+\begin{cases}
+D_0\cos\beta,&\beta\le t_0,\\
+2\sin\gamma\cos(\beta+\delta),&\beta>t_0,\ \beta+\delta\le\pi/4,\\
+\dfrac{D_0\sin\gamma}{\cos(\beta-t_0)+\sin(\beta-t_0)},&\beta>t_0,\ \beta+\delta>\pi/4 .
+\end{cases}
+$$
+
+The first two branches use a coordinate direction in the dual support calculation, and the third uses a cap-center direction. A closed per-entry error radius guarantees separation exactly when $\epsilon<D_\infty/2$. For $\gamma\le\pi/4$, the first branch applies to every planar orthogonal frame. [Euclidean separation and the three box-distance branches](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294673170)
+
+When every qualifying pair meets this half-angle bound, reduce its chord direction $\alpha_i$ to a direction circle of circumference $\pi/2$. A target box separation gives a closed arc of admissible frame directions according to that pair's full separation. A common frame attains the target exactly when all such arcs share a point. If the full separations all equal $D$ and the largest gap between consecutive directions is $G$, the optimal box distance is $D\cos((\pi/2-G)/2)$. [Covering the probe-frame directions](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294721255)
+
+### Unequal cap radii and three-coordinate box error {#ou-fiber-cap-asymmetric-and-full-box}
+
+Let the cap radii be $\delta_1,\delta_2$ and their nominal center angle $a>\delta_1+\delta_2$. The plane preserves the full Euclidean separation exactly when $a+|\delta_1-\delta_2|\le\pi$. Beyond that limit, the ratio of planar to full separation is $\sin((a+|\delta_1-\delta_2|)/2)$. The larger cap can have a closest planar point in the interior of its projected chord. For planar box distance, the support formula takes the maximum of the two coordinate separations and two normalized separations along the nominal directions. [Euclidean separation with unequal radii](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294779301) · [Box distance with unequal radii](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294820110)
+
+For $0<a<\pi$, when does the positive planar box distance $D$ equal the full three-coordinate box distance? Take a planar dual direction $v$ with $\|v\|_1=1$ attaining $D$. Every closest planar pair $p,q$ attains both support values, since $D\le v\cdot(q-p)\le\|q-p\|_\infty=D$. Each support face is a point on the unit circle or a chord. A chord requires $v$ to be parallel to the associated nominal center, so there is at most one chord. If both faces are points on the unit circle, they already lie on the sphere. If one face is a chord $F$ and the other a point $q$ on the unit circle, the chord member of a closest planar pair lies on the segment $F\cap\{p:\|p-q\|_\infty\le D\}$. Lifting such a $p$ to the sphere gives an absolute normal-coordinate difference of $\sqrt{1-\|p\|_2^2}$. The two distances are equal exactly when at least one endpoint of that segment satisfies $\|p\|_2^2\ge1-D^2$, since squared norm can attain its maximum at an endpoint. [Equality of planar and full box distances](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294996851)
+
+With equal radii and $\pi/2-\gamma<\beta<\pi/4$, set $\nu=\gamma-\delta$, $A=\cos\beta\cot\gamma$, and $B=\sin\beta$. As $\nu$ goes to zero, the minimum box distance of all three endpoint coordinates is
+
+$$
+2\nu\cos\beta-\frac{(B^2-A^2)\cos^2\beta}{A}\nu^2+O(\nu^3).
+$$
+
+The third coordinate keeps the difference in the normal components of the two nearest reports on the scale of the box distance. The two planar coordinates can therefore have a strictly smaller first-order box separation even when they preserve the exact Euclidean separation. [First-order comparison for three coordinates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294820656) · [Second-order correction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294853333)
+
+For any two caps, to test whether the three-dimensional box distance is at most $b$, seek a report difference $d$ in $[-b,b]^3$. The midpoint $m$ of two unit reports satisfies $m\cdot d=0$ and $\|m\|^2=1-\|d\|^2/4$. For $0<\|d\|<2$, the cap conditions give admissible arcs on this midpoint circle. An intersection yields the reports $m\mp d/2$. The zero and antipodal differences can be checked directly in the midpoint conditions. The test can be evaluated exactly with real algebraic data. [Midpoint test for the full box distance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294937882)

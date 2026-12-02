@@ -135,6 +135,27 @@ To see the upper bound, differentiate the arrival integral twice. The coefficien
 
 For the lower bound take opposite perturbations $A\psi((u-u_0)/h)$, with $u_0$ interior, $A$ a constant times $Lh^\beta$, and a nonzero smooth $\psi$ supported in $(-1,1)$ of integral zero. For the original kernel $K(a,u)=\rho_a(u)\sin(m d_a(u))$, each piece has $|\partial_u K|\le |\partial_u\rho_a|+m\rho_a H_a$, bounded on the fixed regular belt. The same bounds up to a factor of two apply to the parity kernels. They match at the split and vanish at the outer moving endpoint, so their zero extensions to $[0,R_m]$ are uniformly Lipschitz. Subtract their values at $u_0$ under the integral and use the mean-zero bump. The two profiles then differ in their readings by at most $CAh^2$ on the whole interval. Taking $h$ to be a sufficiently small multiple of $(\delta/L)^{1/(2+\beta)}$, midpoint replies make them indistinguishable at every scale, including adaptively chosen scales. On the positive side set the Fourier coefficient $g_m=q/2$ and extend it by the chosen parity. Use $G=G_0+2g_m(u)\operatorname{Re}((\omega_x+i\omega_y)^m)$ on the sphere, with $G_0>2\|g_m\|_\infty$. Then $n=v\sqrt{G^2+c^{-2}}$ realizes both profiles while keeping the speed strictly timelike.
 
+### How does the inverse error depend on the angular mode? {#ou-clairaut-reflected-lapse-mode-noise}
+
+`ARGUED`. Keep the previous bounded-error model and choose the scale interval $[0,R_m]$ with $R_m=\varepsilon/m$, where $\varepsilon>0$ is a sufficiently small geometric constant. Put $E=L^{2/(2+\beta)}(\delta/m)^{\beta/(2+\beta)}$. Uniformly for $m\ge1$, the optimal worst-case error has order
+$$
+\begin{cases}
+\min\{L,\max(E,m\delta)\}, & \text{even profile},\\
+\min\{Lm^{-\beta},E\}, & \text{odd profile}.
+\end{cases}
+$$
+The constants can depend on the fixed geometry and on $\beta,\varepsilon$. The transition occurs when $\delta$ has order $Lm^{-(1+\beta)}$. In the odd case, $q(0)=0$ limits the size of the entire profile on the short interval.
+
+Write $J''=Bq+Dq\circ\alpha+\mathcal A q$ using the two derivatives of the moving-boundary formula. Geometry makes $B(r)=m\rho_{\alpha(r)}(r)H_{\alpha(r)}(r)$ comparable to $m$. The first three scale derivatives of each piece of the original kernel are bounded by constants times $m,m^2,m^3$, respectively, by the chain rule for $\sin(md_a)$ and smoothness of $\alpha,\rho_a,H_a$. Thus the ratio $D/B$ differs from its value at zero by $O(mr)$, and the integral operator after division by $B$ has norm $O(mR_m)$. Taking $\varepsilon$ small gives $\|q\|_\infty\le C m^{-1}\|J''\|_\infty$ with a constant independent of $m$.
+
+Let $Q=\|q\|_\infty$. For two scales separated by $h$, the change in $J''$ is at most $C(mLh^\beta+m^2hQ)$. The first two terms in $J''$ use the Hölder bound on $q$ and the smooth motion of $\alpha$. The integrated terms use a third scale derivative of order $m^3$ over length $R_m$, plus the $O(h)$ change of the integration intervals. For two profiles that fit the observations at a grid of mesh comparable to $h$, the centered second differences and the supremum inverse bound give
+$$
+Q\le C\bigl(\delta/(mh^2)+Lh^\beta\bigr)+CmhQ
+$$
+for the profile difference, with $L$ and $\delta$ doubled in the constants. Absorb the last term by using a sufficiently small multiple of $R_m$ as the largest mesh. If $\delta\le Lm^{-(1+\beta)}$, take $h$ comparable to $(\delta/(mL))^{1/(2+\beta)}$ with a fixed small multiplier. Otherwise take $h$ comparable to $R_m$. The cap $L$ in the even case and $L R_m^\beta$ in the odd case follow from the prior.
+
+For the lower bound at small noise, use the interior mean-zero perturbations above. The kernel is $O(m)$-Lipschitz in $u$, including at the split and the zero extension, so a bump of width $h$ and amplitude $A$ changes every reading by at most $CmAh^2$. Taking $A$ comparable to $Lh^\beta$ yields the order $E$. At larger noise, an even constant profile of magnitude comparable to $\min(L,m\delta)$ changes each reading by at most a constant times its magnitude divided by $m$. In the odd case take a ramp proportional to $L R_m^\beta\,u/R_m$, with a small fixed multiplier to satisfy the Hölder bound. Its readings are $O(Lm^{-(1+\beta)})$. In both cases opposite profiles with a common midpoint observation give the lower bound.
+
 ## Endpoint-axis and conjugacy measurements in one equal-time comparison
 
 Fix the regular waist point and use the physical chart with meridian coordinate $h\lambda$ and angular coordinate $R\exp_{\omega_0}^{-1}\omega$, where $h=1/\sqrt2$ and $R=h-1/2$. The induced metric is $h^2\,d\lambda^2+(h\cos\lambda-1/2)^2\,d\omega^2$. Write $e_m,e_a,e_z$ for the oriented orthonormal frame. Set $\sigma=(1+x^2)^{-1/2}$, $\kappa=-x\sigma$, $m=\kappa e_m+\sigma e_a$ and $p=\sigma e_m-\kappa e_a$. The scope is two actual right joins and equality of the product of their three consecutive normal overlaps with the endpoint normal overlap. The one-join competitor follows the waist and then a meridian. Both the actual and normal joins of that competitor are orthogonal. Work in a geodesically convex waist neighborhood. Close each path by the common direct geodesic to its start and use the axis in the direction $\mathcal L^{-1}D$, where $D$ is the scaled endpoint and $\mathcal L$ is the waist curvature operator on oriented areas. The eigenvalues of $\mathcal L$ on the meridian and angular axes are $1/R^2$ and $1/(hR)$ respectively.

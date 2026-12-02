@@ -55,3 +55,29 @@ $$
 首项控制水平速率之差。单位 Hopf 连接的曲率绝对值为面积形式的一半。把两条球面曲线作归一化直线插值，其跨越面积的曲率积分把所需相位差控制在 $\epsilon vL/(1-\epsilon^2/4)$。比较可行相位速度时，把一条轨迹的极优解裁到另一条的容量，再调整积分至所需净相位。余下代价由容量改变量绝对值的积分乘二控制。分部积分给出 $\int|\dot h_1-\dot h_2|^2\le\epsilon B$，容量的平方根律再给出容量改变量的上界 $\sqrt{LvJ}$。
 
 固定变差预算时，$\epsilon^{1/4}$ 的指数可取锐。第一单位实验室时间内沿同一大圆，第一迹的水平速率在 $v$ 与 $v-2\delta$ 间作 $n$ 个等周期交替，$\delta=v/(4n)$，第二迹以恒速 $v-\delta$ 行进。后一单位时间两投影均静止。两水平提升的末端相同，投影最大差为 $\delta^2$ 阶。选择共同带符号末端相位，使第一路线用尽容量。第二路线在移动时多出 $\sqrt{\delta}$ 阶的相位容量，可在末段降低相位速率，从而按同阶增加固有时。[末端相位估计、取锐构造与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721)
+
+## 有速率余量时的固有时稳定性 {#ou-native-proper-time-speed-margin}
+
+对相容的带符号端点，沿用[最长固有时问题](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756)与[一般变差估计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721)。两条绝对连续的计时 Hopf 迹时长均为 $L$，统一弦差至多为 $\epsilon<2$，导数全变差之和至多为 $B$。
+
+`ARGUED` 保持相同的带符号端点和变差预算 $B$，再要求两迹的水平速率至多为 $v_*<v$。令 $s_v=\sqrt{1-v^2}$，则最长固有时满足
+
+$$
+|V_1-V_2|
+\le \frac{v^3\epsilon B}{8s_v(v^2-v_*^2)^{3/2}}
++\frac{\epsilon v^2L}{s_v(1-\epsilon^2/4)}.
+$$
+
+对 $z=\dot h$，设 $R=\sqrt{1-|z|^2/4}$、$W=\sqrt{v^2-|z|^2/4}$。最长固有时是 $\int\Phi_\mu(z)\,dT-\mu D$ 在 $0\le\mu\le v/s_v$ 上的下确界，其中 $\Phi_\mu=\max_{0\le u\le W}[\sqrt{R^2-u^2}+\mu u]$，$D$ 为绝对值最小的净相位。选取乘子可满足相位的积分约束。$\Phi_\mu$ 的两段分别为 $R\sqrt{1+\mu^2}$ 与 $s_v+\mu W$，两梯度在 $\mu=W/s_v$ 一致。在 $|z|\le2v_*$ 上，其 Hessian 范数均有上界 $v^3/[4s_v(v^2-v_*^2)^{3/2}]$。沿用变差分部积分与曲率界即得线性估计。[对偶公式与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301642579)
+
+统一线性界的速度余量必须含 $3/2$ 次幂。交替速率例的移动段改用 $v_*$、$v_*-2\delta$ 与两者均值 $v_*-\delta$，其中 $\delta=v_*/(4n)$。两条路径要求相同的带符号末端相位，导数全变差之和至多为 $8v^2+6v$。固定 $v_*$，相位容量增益渐近 $v^2\delta^2/[2(v^2-v_*^2)^{3/2}]$。将相应固有时增益除以最大投影弦差，极限是 $v_*v^3/[8s_v(v^2-v_*^2)^{3/2}]$，由此得到 $v_*$ 趋近 $v$ 时的发散阶。[饱和条件与锐阶](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301871846)
+
+在速度上限处，四分之一次锐例可在全部周期数上固定同一带符号起终点。取 $0<a<b<v<1/2$ 与 $W(c)=\sqrt{v^2-c^2}$。交替例的首个移动单位之后，两路再用共同水平速率 $a+\xi,b+\delta-\xi$ 各走一个单位，最后一单位投影静止。选 $\xi$ 使 $W(a+\xi)+W(b+\delta-\xi)+\sqrt{v\delta-\delta^2}=W(a)+W(b)$。因 $W'(a)-W'(b)>0$，对 $\sqrt\delta$ 可用隐函数定理。累计水平路长固定为 $v+a+b$，所需相位固定为 $v+W(a)+W(b)$。第一路用尽相位容量，第二路能在末段少用 $\sqrt\delta$ 阶的相位速率，投影弦差仍为 $\delta^2$ 阶。因此固定整个比较序列的带符号端点仍能取得四分之一次下界。[固定端点构造与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301987204)
+
+实验室总时为二，导数变差预算固定且至少为 $8v^2+6v$ 时，两种规律有统一的锐阶。对水平速率上界 $b\in[v/2,v]$，令 $\eta=v^2-b^2$。当弦误差容限 $\epsilon$ 充分小时，两条路径最长固有时的最大差值为下式的量级，且常数对 $b$ 一致。
+
+$$
+\frac{\epsilon}{(\eta+\sqrt{\epsilon})^{3/2}}.
+$$
+
+上界取线性与四分之一次估计中较小的一项。下界在交替速率构造中取 $b,b-2\delta$ 及两者均值 $b-\delta$，其中 $\delta=b/(4n)$。由 $W$ 的对称二次差分，相位容量增益至少为 $v^2\delta^2/[2(\eta+4v\delta)^{3/2}]$。弦差 $2\sin(\delta/(2n))$ 是 $\delta^2$ 阶，相邻 $n$ 对应的误差容限之比有界，故下界覆盖任意充分小的容限。[统一锐阶与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302153812)

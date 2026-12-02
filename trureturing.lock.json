@@ -15351,6 +15351,19 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Conditioning/BinaryRefreshExactImage.attainable_interval": {
+      "module": "D5/S3/Observer/Conditioning/BinaryRefreshExactImage",
+      "name": "D5.S3.Observer.Conditioning.BinaryRefreshExactImage.attainable_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:9575424a995292db71f94d3cc8fbacf3a66eeaafc97a9eba4301f1bca9b075d4",
+      "line": 73,
+      "signature": "theorem attainable_interval (a b r y : ℝ) (ha : 0<a) (hb : 0≤b) (hu : b≤a) (hr : 0<r) : ((∃ z w, domain z w ∧ posterior a b r z w=y) ↔ 2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ∧ ((2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ↔ ∃! z, z ∈ Set.Icc (vertex a b r) 1 ∧ posterior a b r z (z^2)=y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent": {
       "module": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence",
       "name": "D5.S3.Observer.Conditioning.FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent",
