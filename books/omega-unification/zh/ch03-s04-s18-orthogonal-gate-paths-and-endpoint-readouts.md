@@ -931,3 +931,38 @@ Q|P-R|\ge\min(P,R),\qquad
 $$
 
 这里 $Q\le(N-\sqrt{N-1})^2$，加强了一般整数壳下界。$D=5$ 时由法线 $a=(1,2,3,6)$、$b_0=(1,0,0,7)$、$c=(1,-3,2,6)$ 达到等号，此时 $N=50,U=V=43,W=37$ 且 $R/P=1850/1849$。每个法线以 $X=3,Y=4$ 及长度为七的整数横向向量注册。更一般地，若 $m^2=2D^2-1$ 且 $2m-1=r^2+s^2$ 有整数解，则注册例可取 $b_0=(1,0,0,m)$、$a=(1,r,s,m-1)$、$c=(1,-s,r,m-1)$，其中 $X=(m-1)/2,Y=(m+1)/2$。此时 $P=(N-m)^2$、$R=P+1$，达到整数下界。$D=5,29,169,985$ 壳均有这样的例。该证书使用普通有理归一标架数据。有理投影的腰部例可能具有无理的归一旋量坐标，需使用相应的分母约定。
+
+## 读出共振相位符号的等钟控制 {#orthogonal-resonant-clock-controls}
+
+<a id="orthogonal-phase-resonant-clock-inverse-pair-trace"></a>
+
+**等钟共同延续之后，哪些零点探测器读数恰好保留输入的共轭类？** `MODEL` 在四顶点有理图上，给定已配准的单位旋子 $q=w+\boldsymbol v$ 以及延续控制 $C=c+\boldsymbol u$。用首个零点附近的有理调谐和交叉网格 $N=35$，根探测器的原始实读数为 $Y_C=\beta\operatorname{Re}(Cq)$，其中 $0.0798<\beta<0.0799$。这是该图已校准的标量响应。[正向三角及反向路径](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/replay/rational-spin-shared-triangles.py) · [检测器标定与等钟输运](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/zh/appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-equal-clock-trace-basis)
+
+`ARGUED` 以已知概率选择已标定、等钟的延续，只保留原始读数的算术均值。写 $\mathbb EC=\bar c+\bar{\boldsymbol u}$，则总体读数为 $\beta(\bar c w-\bar{\boldsymbol u}\cdot\boldsymbol v)$。对全部单位旋子，此读数在每个输入共轭类上恒定，当且仅当 $\bar{\boldsymbol u}=0$。若平均虚部非零，取沿其正反方向的两个纯单位旋子，同属一个共轭类而读数不同。平均虚部为零时，若还满足 $\bar c\ne0$，一次总体均值就确定整类，因为 $2w$ 是 $\mathrm{SU}(2)$ 迹，$w$ 完全标记共轭类。若平均虚部与平均实部均为零，则总体读数恒为零。这里比较固定在仪器上的延续控制，对输入单独实施共轭。
+
+把根、共享顶点、左尖、右尖依次标为 $0,1,2,3$。走六条边的路线 $0120310$，再测其原路反向 $0130210$。交换 $2,3$ 的反射将前一路线各边依次映到后一路线的对应边，保持实际长度与法线端点重叠。因此以相同实际恒速行进时，逐腿用时也相等。若正向三角的回返为 $L,R$，两种控制给出 $C=R^{-1}L$ 及 $C^{-1}=L^{-1}R$，实部同为 $L\cdot R=2009/2025$。对这两次报告取半和。两读数的半和等于 $\beta(2009/2025)w$；若各原始误差至多为 $\epsilon$，半和误差也至多为 $\epsilon$。在独立取得 $\widehat\beta$ 且 $|\widehat\beta-\beta|\le\eta<0.0798$ 时，按 $\widehat w=(Y_C+Y_{C^{-1}})/(2\widehat\beta\,(2009/2025))$ 估计，有
+$$
+ |\widehat w-w|\le\frac{2025\epsilon/2009+\eta}{0.0798-\eta}.
+$$
+若只辨 $q$ 的中心符号与 $-q$（二者先验已知且 $w\ne0$），正增益无需精确求值。$\epsilon<0.0798(2009/2025)|w|$ 保证读数半和的符号正确。对 $w=0$，$q$ 与 $-q$ 本身共轭，任何仅保留此共轭类的测量都给出同一结果。
+
+<a id="orthogonal-phase-resonant-clock-order-k-sign"></a>
+
+**两条迹相同的实际路径，怎样用同钟控制读出它们相反的旋子分量？** `CERT` 在[四顶点图的正向三角](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/replay/rational-spin-shared-triangles.py)上，取 $L=(403,40,-4,0)/405$，$R=(403,4,-40,0)/405$。右因子先作用。输入 $a=LR$ 和 $b=RL$ 共轭，标定标架下的 $k$ 分量分别为 $-1584/164025$ 与 $+1584/164025$。测试两种延续 $C=L^n R^n$、$D=R^n L^n$，$n$ 为正整数。每条延续都由 $2n$ 个正向三角组成，两种三角的边长及钟序逐腿相等。两读都取[同一调谐和根增益](#orthogonal-phase-resonant-clock-inverse-pair-trace)，$Y_C=\beta\operatorname{Re}(Cq)$。
+
+令 $\theta=\arccos(403/405)$。两单位轴的叉积是 $-(99/101)\boldsymbol k$。交换两块次序只改变乘积的 $k$ 分量，故对任何 $q$ 都有
+$$
+ \frac{Y_C-Y_D}{2}=\beta\,\kappa_n q_k,
+ \qquad \kappa_n=\frac{99}{101}\sin^2(n\theta).
+$$
+对命题“输入是 $a$ 或 $b$”，两份有标号的原始报告在两种输入下逐项互换。各报告绝对误差至多为 $\epsilon$ 时，半差的符号能保证识别的充要条件是 $\epsilon<\beta\kappa_n(1584/164025)$。在等号处，取逐项平均即得两种输入都相容的记录。若抹掉两次控制的标签，只保留无序报告对，这两个输入即使在零误差下也无法区分。
+
+取 $n=16$。由 $x_0=403/405,\ x_{j+1}=2x_j^2-1$ 精确算得 $\kappa_{16}=(99/101)(1-x_4^2)\in(0.97980,0.97982)$。已认证的 $\beta>0.0798$ 给出充分原始误差 $\epsilon<0.00075507$。与每种三角各走一圈的同类半差相比，检测余量扩大 $101.46$ 倍以上，每条延续由两个三角增加到三十二个。此读数给出所选标架的 $k$ 分量；两条输入的本征迹仍相同。
+
+<a id="orthogonal-phase-resonant-clock-shortest-positive-control"></a>
+
+**达到指定原始噪声余量，最少需多少个正向三角？** `CERT` 用[次序探针](#orthogonal-phase-resonant-clock-order-k-sign)的两个候选 $a=LR,b=RL$，设 $d=1584/164025$。每种控制 $C$ 只用正向 $L,R$，每次原始实读数的误差分别至多为 $\epsilon$。同长度的词逐腿物理等钟。两个无噪声读数的距离恰为 $2\beta d|C_k|$，因为 $a,b$ 只在 $k$ 坐标上不同。给定任意一组已标号控制，已知增益时其精确判别阈值为 $\epsilon<\beta d\max_C |C_k|$。在边界及其以上，逐项取两预测的中点就是共同记录。同样的中点可以逐问返回给自适应选择控制的实验。
+
+对每个长度 $0\le n\le32$ 作了有限整数穷举。每个长度的最大 $|C_k|$ 都由两块词 $L^{\lfloor n/2\rfloor}R^{\lceil n/2\rceil}$ 达到。以下规则可复算这个有限证书。取整四元数生成元 $A=(403,40,-4,0),B=(403,4,-40,0)$，递推 $P_0=\{1\},\ P_{j+1}=\{pA,pB:p\in P_j\}$，每项保留四个整数。令 $m=\lfloor n/2\rfloor$，对每个后缀 $q=(w,x,y,z)\in P_{n-m}$ 取 $t=(z,y,-x,w)$，在 $P_m$ 上求最大的 $p\cdot t$。它正是未归一化乘积的 $k$ 坐标。逆序写字会只翻转 $k$ 坐标，因为 $k$ 反射是固定 $A,B$ 的反自同构，故求正的最大值即可。为加速，对前缀集逐次按坐标跨度最大的方向排序并从中间分半。设一簇的各坐标端点为 $l_j,u_j$，则 $\sum_j\max(t_j l_j,t_j u_j)$ 是整数上界。以两块词的绝对值为现有下界，只剪除上界不超过它的簇，其余簇分至八项以内逐点比较。最后除以 $405^n$。算法覆盖每一对前后缀，所有剪枝都用整数比较。
+
+在 $n\le31$ 内最优值由 $15+16$ 个三角达到，在 $(0.97690995,0.97690996)$ 内。即使用增益上界 $\beta<0.0799$，可耐受的原始误差也小于 $0.00075379$。在 $n=32$，$16+16$ 个三角配上 $\beta>0.0798$ 给出大于 $0.00075507$ 的余量。因此对这个二选一实验，要保证处理所有 $\epsilon<0.00075507$ 的读数，按每次延续的最坏长度计，**32 个正向三角已经最短**。上述两块词的最优性只逐长度核验到 32；更长的预算及其他控制字母需要各自的分析。
