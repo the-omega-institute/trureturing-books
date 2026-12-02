@@ -1074,6 +1074,23 @@ $$
 
 这样，全部 $64^2$ 对中恰有 $704$ 对容许某个非退化直角重逢起点。各个运动段在自身生成流下速率恒定，每个门字都各用两拍走 $A$ 与 $B$。因此选足够长的 $D$ 使速度均小于一时，两条路线在乘积度规 $-dt^2+d\ell^2$ 中累积相同的固有时，即使两轴速度彼此不同也成立。
 
+<a id="mirror-arc-native-suffix-traces-compose"></a>
+
+**同端点、同钟而末标架不同的两条路，拼接同一个卦门后还能怎样比较？** `MODEL` 取[四拍重逢](#mirror-arc-native-gate-right-turn-clock-reunion)的末端算子 $P=T(-j,-j)$ 与 $Q=T(-i,-i)$，其中 $T(l,r)x=lx\bar r$。从 $-k$ 出发的单个末态在两路上都是 $k$，因此再施加同一实验室门 $S$ 后，单个末态仍相同。考察另一种可实际标定的整体读数。依次用 $1,i,j,k$ 作基准输入，各取输出沿同名基准的带符号分量并求和，就是复合算子 $SP$ 或 $SQ$ 的四维实迹。
+
+`ARGUED` 四元数乘法给出 $\operatorname{tr} T(l,r)=4\operatorname{Re}(l)\operatorname{Re}(r)$。原来两条路的迹都为零。拼接 $S=T(u_\sigma,u_\tau)$ 后，两个迹分别为 $\sigma_j\tau_j$ 和 $\sigma_i\tau_i$，下标指三爻的相应虚部符号。64 个后缀中，有 32 个仍给相同读数，另外各有 16 个给出迹差 $+2$ 或 $-2$。例如左侧 $(+++)$、右侧 $(-++)$ 使两迹分别为 $+1,-1$。原有共轭类读数相等，在这一后续实验中已可区别。
+
+对任一真正的四维实线性输运 $M$，只用 16 个这类后缀就可完全重建它。令两侧三爻各从 $(+++),(+--),(-+-),(--+)$ 四个取值中选择。对应四元数构成 $\mathbb R^4$ 的标准内积下的一组正交单位基。对两侧的所有组合组成集合 $\mathcal S$，由上述迹公式得到 $\operatorname{tr}(S^T S')=4\delta_{SS'}$。于是
+
+$$
+\begin{aligned}
+M&=\tfrac14\sum_{S\in\mathcal S}\operatorname{tr}(SM)S^T,\\
+\sum_{S\in\mathcal S}\big|\operatorname{tr}(S(M-N))\big|^2&=4\|M-N\|_F^2 .
+\end{aligned}
+$$
+
+这一实验允许把“对所有后续拼接可互换”落实为一组有限的标定读数。若目标包括所有四维实线性算子，其空间有 16 维，少于 16 个固定的实迹线性读数不足以辨认全部参数。式中的精确比例也给出该线性读出在这套范数下的误差倍率。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
