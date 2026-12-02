@@ -2,6 +2,8 @@
 
 ## 六次重逢读数的有限钟速分辨率 {#clock-field-six-reunion-readings}
 
+<a id="六次重逢读数的有限钟速分辨率"></a>
+
 <a id="ou-c7-mirror-clock-einstein-hessian"></a>
 
 **把两段正交弧的顺序对换，两份读数的和还能测出什么？** `MODEL` 考虑更广的定常时空 $g=\Omega(\mathbf x)^2\eta$，其中 $\eta$ 为闵可夫斯基度量，$\Omega>0$ 有三阶连续导数。保持同一套标记的光学直角坐标，在出发点 $p$ 用该点静止钟标定，令 $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$。沿用[直角钟实验](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-einstein-right-turn-clock-slice)的时间表，$R$ 在固定光学坐标中计量。将各路固有时除以 $\Omega(p)T\sqrt{1-v^2/c^2}$，读数为沿路平均 $M=\int_0^1 f(\mathbf x(u))du$。这里 $u=t/T$。取正交单位向量 $e,j$，直达路为 $\mathbf x_D=p+Ru(e+j)$。两条折行路分别先走 $e$、先走 $j$。置 $w=e-j$ 和 $m(u)=\min(u,1-u)$，两路坐标便是 $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$。
