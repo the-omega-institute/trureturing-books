@@ -1,5 +1,7 @@
 # Local prime-power jumps and the curvature of a nonlinear clock
 
+<a id="local-recovery-of-prime-power-jumps-from-integrated-readings"></a>
+
 ## Recovering jumps from integrated readings
 
 The local second difference measures how the integrated reading changes across an isolated prime power.
