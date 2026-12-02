@@ -242,6 +242,12 @@ $$
 
 The limit is the same when the heights are restricted to actual zeros in the window and the axes remain continuously preparable. The zero count makes the scaled height grid dense in the limit. Approaching the two heights from the feasible side and recomputing the smaller axis difference at their actual calibrated values preserves both trace error bounds. [Exact interval, matching pair, and zero-window limit](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7287992745)
 
+### From one directed axis to a common change of frame {#ou-body-holonomy-common-frame}
+
+`MODEL / ARGUED` When two routes show the same elapsed time, how can we tell whether their full transports differ only by the choice of frame? Use the one-join route $AKD$ and the two-join route $ABCD$ from the waist construction, both returning along $DA$. Choose a temporary identity in any fixed AXIOM-Ω carrier and write its ternary operation as $xy^{-1}z$. Noncommutativity guarantees some $g^2\ne1$, since if every element were its own inverse, inverting any product would give commutativity. Along the short route use successive left multiplications by $g,g^{-1}$ or by $g,g$, and label the long route and the return with identities. For every starting state $x$, symmetry and invariance of fidelity under both translations give $\kappa(x,gx)=\kappa(x,g^{-1}x)$. Yet in the second installation the short route takes $x$ to $g^2x$. By separation its fidelity to the long-route endpoint is strictly below one. The carrier and all the geometric clocks are common to both installations.
+
+Even if the endpoints give the same reading against a common reference, a single directed axis can miss a difference. Take the native rotors $g=(1+i+j+k)/2$, $b=(1+i+j-k)/2$, $c=(1+i-j+k)/2$, and $d=(1-i-j+k)/2$. In edge order $AK,KD,AB,BC,CD,AD$, assign $(g,g,g,b,c,g)$ in the first installation and replace only the first entry by $d$ in the second. Later crossings multiply on the left. Use the signed spinor fidelity $\kappa(x,y)=(1+x\cdot y)/2$. Each edge gives fidelity $3/4$ between its input and output for every input state, and each route gives fidelity $3/4$ to the direct reference. All four outbound transports send probe $i$ to $k$. With a transverse probe $j$, both routes in the first installation give $i$, while those in the second give $-i$ and $i$. The commutator of the two fundamental loops is respectively $1$ and $-i$, giving the identity and a half-turn in three dimensions. Changing the vertex frames only conjugates the two loops together at their common base, so this difference persists. Conversely, align the frames along a spanning tree. Each remaining edge is then determined by the fundamental loop it closes. A consistent group-valued change of frame therefore exists exactly when the two sets of fundamental loops are simultaneously conjugate at the base. When the frame at each vertex may be any unit quaternion, the three signed half-traces from Chapter 2, $(\operatorname{Re}U,\operatorname{Re}V,\operatorname{Re}(UV^{-1}))$, decide this test for two loops. They determine the Gram matrix of the two imaginary vectors. The vectors span at most a plane, and an isometry between their spans extends to a proper three-dimensional rotation. The loop pairs $(g,g)$ and $(d,g)$ agree at $1/2$ on the first two half-traces, while their third readings are $1$ and $0$, respectively. Reading each loop alone misses the difference, and the relative-product reading detects it. The edge labels here specify an additional transport law. [The three half-traces in Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1) [Mother-law derivation and rational check of the native labels](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344604755)
+
 ### Optimal Common Registration Near a Half-Turn {#frame-ou-s3-native-full-angle-registration}
 
 `ARGUED` When $\theta+\theta'$ exceeds $\pi$, the quaternion lifts of corresponding rotations can have a negative inner product. The rotation distance uses the absolute value of that product. Let the two ordered pairs still have common angles $\theta,\theta'\in(0,\pi]$ and oriented axis separations $\alpha,\alpha'\in(0,\pi)$. A half-turn axis can be given either orientation. Put $a=\cos(\theta/2)\cos(\theta'/2)$, $b=\sin(\theta/2)\sin(\theta'/2)$ and $\gamma=|\alpha+\alpha'-\pi|$. The smallest possible maximum rotation distance under a common registration is $2\arccos(\max(m_{\mathrm{same}},m_{\mathrm{mixed}}))$, where
@@ -501,9 +507,34 @@ To compute the coefficient, write $J_v(w)=v\times w$. The uniform mean of a sing
 
 The quadratic coefficients of the full projective report determine $sI_3-dc^\top$. Its trace is $2s$, which gives the outer product $dc^\top$. With magnitudes fixed at the registered prime weights, the outer product determines the six signs up to simultaneous reversal of both arms. Reporting only seed fidelity groups the endpoints into the identity, the three half turns, and the other eight rotations. Their quadratic probability increments are $\lambda_H^2(s,-s,0)/8$. The mod-four divisibility flag merges the first two classes and cancels the quadratic term. More precisely, if $\mu_L,\mu_R$ are the means of the products of the three signs on each arm, independence gives pass probability $(1+\mu_L\mu_R)/2=1/2+O(R_H^2)$. These comparisons use the fixed unit-seed readout. The arithmetic remainder comes from frozen classical RH and the Landau estimate. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
+#### Sample size for the quadratic endpoint signal {#ou-native-projective-quadratic-testing}
+
+With independent zero-ordinate preparation and a fixed sign orientation on each arm, there are 32 leading classes. Simultaneously reversing the two triples leaves the outer product unchanged. For a pair of candidates write $X=dc^\top-d'c'^\top$ and $A=(\operatorname{tr}X)I-X$. Their leading probability difference is $\lambda_H^2\operatorname{tr}(AM_g^\top)/16$. Weighting the squared coefficient by the reciprocal baseline gives
+$$
+I(X)=\sum_g\frac{\bigl(\operatorname{tr}(AM_g^\top)/16\bigr)^2}{p_0(g)}
+=\frac{2\|X\|_F^2-\|\operatorname{diag}X\|_2^2+(\operatorname{tr}X)^2}{8}.
+$$
+The matrix entries have squared sum $4$ on $A_4$. On $V_4$ only the diagonal entries survive, also with squared sum $4$. Thus the weighted sum is $(2\|A\|_F^2-\|\operatorname{diag}A\|_2^2)/8$. The trace transformation adds $(\operatorname{tr}X)^2$ to the diagonal norm square and leaves the off-diagonal squares fixed.
+
+The sharp minimum over distinct classes is
+$$
+I_*=\frac{\log^2 2}{2}\sum_{q\in\{7,11,13\}}\frac{\log^2 q}{q}.
+$$
+Equality holds precisely for flipping the prime-$2$ bit, modulo simultaneous reversal. A single flip changes one row or column of the outer product. Its trace-square term cancels the diagonal subtraction, giving $c_i^2\|d\|_2^2$ for a left flip and $d_j^2\|c\|_2^2$ for a right flip.
+
+For multiple flips choose the representative of the relative mask with at most three bits. Each matrix entry with one of its two bits flipped changes by twice its magnitude. The first two terms of $I$ contribute $d_i^2c_j^2$ for each changed off-diagonal entry and half that for each changed diagonal entry. With at least five changed entries, use $I\ge(5-3/2)(0.490\cdot0.710)^2$. The remaining case flips one bit on each arm. Four entries change, at most two on the diagonal, and at least one changed off-diagonal entry lies outside the first column. If the flipped column is the first, use the two other columns of the flipped row. Otherwise use the two other rows of the flipped column. Thus $I\ge(2\cdot0.490^2+0.630^2)0.710^2$. Both bounds and the right-flip bound $0.710^2(0.490^2+0.630^2+0.710^2)$ exceed $3(0.491\cdot0.736)^2$, which bounds $I_*$ from above. The decimals follow from the positive series for $\log p$ with ratio $(p-1)/(p+1)$ and a geometric tail bound.
+
+For two distinct leading classes the affinity is
+$$
+\sum_g\sqrt{P(g)Q(g)}=1-\frac{\lambda_H^4}{8}I(X)+o(\lambda_H^4).
+$$
+This follows from the squared difference of the square roots and $R_H=o(\lambda_H^k)$ for each fixed $k$. Let $A_{\max}$ be the largest affinity across classes. Maximum likelihood over the 64 oriented laws returns a wrong class with probability at most $62A_{\max}^n$, by the square-root likelihood ratio bound. The closest pair gives a minimax lower bound $A_{\max}^{2n}/4$. For large $H$ and $0<\varepsilon\le1/8$, the required number of trials therefore has order $(\log H)^4\log(1/\varepsilon)$.
+
+For shared-ordinate preparation the difference between candidates is $O(R_H)$ on the positive baseline. The corresponding affinity deficit is $O(R_H^2)$. Distinguishing such a pair at error $\varepsilon$ requires at least order $R_H^{-2}\log(1/\varepsilon)$ samples whenever the pair is distinguishable. The same lower bound applies to simultaneous reversal within one class under independent preparation. These estimates use the fixed unit-seed readout, with classical RH and the sharp-cutoff Landau bound only for the upstream arithmetic remainder.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
-`MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
+`MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset) [Six-prime orthogonality calibration](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
 
 Fix one of the twelve Hurwitz ray frames and write $O$ for its signed matrix. On each trial draw a single set of offsets $(v,w)$ independently of $\theta$ and retain it for both applications of the same depth-one word. Use the same correlated density for every frame, with respect to normalized Haar measure,
 
@@ -528,6 +559,34 @@ To see the criterion, let $\Lambda=A^\top\mathbb Z^m$, where $m$ is the number o
 Put two phase coordinates in the same block if their difference belongs to $\Lambda$. A left-right pair is visible within a block. Each frame has a cyclic support $j=i+k\pmod3$ with three signs whose product is one. At least two visible pairs on **each** of the three supports are necessary and sufficient. Two signs determine the third. With only one, two frames on that support have identical joint laws. A block containing $a$ left and $b$ right coordinates contributes $ab$ pairs. The within-block differences have rank $r_0=6-\#\{\text{blocks}\}\le\operatorname{rank}A$. Taking differences from one reference coordinate in each block realizes that partition at rank $r_0$. For $r_0\le3$ there are at most four visible pairs. At $r_0=4$, the partitions $4+2$ and $3+3$ allow at most five and four pairs respectively. A $5+1$ partition leaves two pairs on each support. Its internal differences generate the saturated rank-four sum-zero lattice on those five coordinates. Any rank-four row lattice containing it equals it, which proves the classification.
 
 `CERT` Enumeration of the 203 partitions gives the maximum distinguishable frame counts **1, 3, 5, 8, 12** at measurement ranks zero through four. If the decoder can use arbitrarily many independent trials, the best limiting worst-frame success probabilities at those ranks are $1/12,1/8,1/4,1/2,1$. The upper bounds for measurement rank $r$ come from all partitions with $r_0\le r$. Both optima are attained at $r_0=r$. These two statistics measure different properties of the partition into equal laws. In particular, eight distinct laws at rank three still leave a pair of frames indistinguishable. The scope is the Haar experiment. A finite list of exact heights can allow additional recovery by lookup. [Proof, rank table and exhaustive comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301940809)
+
+## How far apart can twelve signed frame readings be? {#ou-signed-frame-gap-readout}
+
+`MODEL` In the two-common-carrier preparation, let $A$ be real, with input axes indexing rows. The joint offset density is $1+\operatorname{Re}(u^*Az)$ on two phase triples. Write $N(A)=\max_{|z_j|=1}\|Az\|_1$. Choosing the three phases of $u$ independently shows that the density is nonnegative exactly when $N(A)\le1$. For cyclic shift $k=0,1,2$ and $s$ in $S=\{(+,+,+),(+,−,−),(−,+,−),(−,−,+)\}$, the frame score is $f_{k,s}=\sum_{i=0}^2s_i A_{i,i+k}$, with indices modulo three. Let $\Delta$ be the minimum pairwise score gap. At odd depth the corresponding probability gap is $B_d|C_7|\Delta$ with the calibrated moment and coefficient of the paired-axis law. [Orthogonality event and the feasible $8/69$ construction](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
+
+`ARGUED` The norm ball $N(A)\le1$ is compact, and the minimum of the finitely many pairwise score distances is continuous in $A$. Its maximum satisfies $46800/403619<\Delta_{\rm opt}<2/(11\sqrt2-3)$. For the lower bound, the integer matrix $M_0$ below has spacing two. In its tangent bound for $N(M_0)$, equality of the second and third square-root terms would require $x=19/96$ and $x=7/32$, respectively. By compactness $N(M_0)<403619/23400$, so $M_0/N(M_0)$ gives spacing strictly greater than $46800/403619$. For the upper bound take $\Delta>0$, scale to $M=2A/\Delta$, and sort its scores $x_1<\cdots<x_{12}$. The four signs on each cyclic support give sum zero and sum of squares four times that support's squared Euclidean norm. Hence $\sum x_i=0$ and $\sum x_i^2=4\|M\|_F^2\le4N(M)^2$, since independent uniform phases give $\mathbb E\|Mz\|_2^2=\|M\|_F^2$. Equality $N(M)=\|M\|_F$ requires at most one nonzero entry. Indeed equality forces $\|Mz\|_1=\|Mz\|_2$ for every $z$ by continuity. Two nonzero rows are simultaneously nonzero on a dense open set of phases, and for a single row its $\ell^1$ and $\ell^2$ norms agree only when it has at most one nonzero entry.
+
+`ARGUED` Put $q_i=2i-13$, $e_i=x_i-q_i$, $d_j=e_{j+1}-e_j\ge0$. Then $\sum e_i=0$ and $D=\sum q_i e_i=\sum_{j=1}^{11}j(12-j)d_j$. A single nonzero entry would give repeated scores, so $\|M\|_F<N(M)$. Expanding the sum of squares gives $D<2(N(M)^2-143)$. If $J$ has size $r=3$ or $4$ and $a_j=|J\cap\{1,\ldots,j\}|$, then $\sum_{i\in J}e_i=\sum_j(rj/12-a_j)d_j$. At the endpoints of $\max(0,r+j-12)\le a_j\le\min(r,j)$ one obtains $|rj-12a_j|\le j(12-j)$ for $1\le j\le11$. Thus the absolute value of the sum of any three or four errors is at most $D/12$.
+
+`ARGUED` Suppose $N(M)\le11\sqrt2-3$. Then $D/12<4$. Replace each actual score by the odd integer at the same rank. Each of the three quadruples on a support had sum zero. Its new sum is even and has magnitude less than four. Since the total is zero, the three sums sort to $(0,0,0)$ or $(-2,0,2)$. For $u,v\in S$, the real test $u^TMv$ is a sum of three scores, using the label $s_i=u_i v_{i+k}$ on support $k$. Its difference from the corresponding integer sum has magnitude at most $D/12$.
+
+`CERT` Partition $\{-11,-9,\ldots,11\}$ into three unordered quadruples with either sum pattern. Taking the least unused integer in the next quadruple counts 32 and 155 partitions respectively. For each partition assign its three sets to the supports, then permute each set among the four labels in the displayed order of $S$. Column shifts and simultaneous reversal of rows and columns realize all permutations of the supports. Row and column sign changes act transitively on the first two support labels because $(u,v)\mapsto((u_i v_i)_i,(u_i v_{i+1})_i)$ is a bijection on $S^2$ (its kernel is trivial). Thus the first two quadruples may each put their minimum at the first label. For each of the resulting $6\cdot6\cdot24$ assignments per partition, take the maximum absolute sum of the three assigned integers over the 16 tests $(u,v)\in S^2$. The minimum of these maxima is 15 in each pattern. Consequently $N(M)\ge15-D/12>15-(N(M)^2-143)/6$, hence $(N(M)+3)^2>242$. This contradicts the supposition and gives the stated bound. In an arithmetic progression $e_i=0$ throughout, so the same tests give $N(M)\ge15$ and $\Delta\le2/15$. `OPEN` The sharp unrestricted signed spacing remains undetermined. [Exact spacing certificate](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-spacing.py)
+
+### Equal spacing and repeated binary observations {#ou-signed-frame-chernoff}
+
+`CERT` Complex phase tests sharpen the arithmetic-progression bound to $\Delta<2000/17247$. For each of the 32 zero-sum partitions and its label assignments above, reconstruct $M_{i,i+k}=(v_0+v_{i+1})/2$ from each quadruple's ordered scores $(v_0,v_1,v_2,v_3)$. Keeping the assignments with real-test maximum at most 17 leaves 540. For each surviving matrix, test it and its transpose at $z=(1,(x+iy)/u,(v+iw)/t)$, using independently the unit rational points given by $(1,0,1),(3,4,5),(5,12,13),(9,40,41),(273,136,305)$ with coordinate swaps and independent signs in the first two entries. With $L=ut$ and $Q_i=|(LMz)_i|^2$, each matrix has a test satisfying $1000\sum_i\lfloor\sqrt{4096^2Q_i}\rfloor>17247\cdot4096L$. Transposition preserves the norm by its bilinear phase formula. The discarded integer maxima are at least 18. Thus every equal-grid shape has $N(M)>17.247$. [Exact spacing certificate](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-spacing.py)
+
+`MODEL` At depth one sample uniformly among the first 128 positive zero occurrences, counting analytic multiplicity. Across trials independently redraw the ordinate and all six offsets, retaining the draw across both applications of the word. For $A=4M_0/69$ with rows of $M_0$ equal to $(-10,-3,1),(0,0,0),(-4,4,-1)$, the Bernoulli probabilities are $P+hm$ for the twelve odd integers $m$ above, where $P=3/8$ and $h=-2C_7/(69\pi^2)>0$. `ARGUED` Under positive fixed class priors the worst-pair Chernoff information is the asymptotic error exponent of the finite-class test. A binary restriction gives the upper bound on the exponent and a union bound on the maximum-likelihood comparisons gives the lower bound. For $p<q$ put $a=\log(q/p)$, $b=\log((1-p)/(1-q))$ and $r=b/(a+b)$. The log likelihood ratio vanishes at frequency $r$, giving $C(p,q)=r\log(r/p)+(1-r)\log((1-r)/(1-p))$. [Chernoff’s binary error exponent](https://doi.org/10.1214/aoms/1177729330)
+
+`CERT` At 160-bit Arb precision, take the imaginary parts $\gamma_n$ returned by `acb.zeta_zeros(1,128)` in python-flint 0.9.0. Form $C_7=\frac1{128}\sum_{n=1}^{128}\cos(\gamma_n\log7)$, compute $P+hm$ for each score, and evaluate $C(p,q)$ for all 66 unordered pairs with $p<q$. Comparing the interval endpoints gives the unique minimum at scores $(9,11)$, between $1.21291473$ and $1.21291475$ in units of $10^{-6}$ nats per trial. Add $1/2000$ to $(M_0)_{00}$ and subtract $1/2000$ from $(M_0)_{22}$. The norm of the perturbed matrix is at most $403619/23400+1/1000<69/4$ by the signed-density certificate. Its minimum probability gap falls from $2h$ to $1.999h$, while its minimum exponent, at $(7,8.999)$, lies between $1.21354110$ and $1.21354111$ in those units. Every equal-grid design has probabilities $P+h'm$ with $0\le h'<h\,17250/17247$. Passing each bit through a channel that sometimes replaces it by an independent $\operatorname{Ber}(P)$ contracts $h'$ and cannot increase Chernoff information. Evaluating just the pair $(9,11)$ at the upper endpoint gives less than $1.21333515$ in the same units. The perturbed design therefore exceeds the worst-pair exponent of every equal-grid design. [Signed density and finite zero sample](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples) [Arb probability certificate](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-readouts.py)
+
+### Two probability readings with an unknown carrier phase {#ou-signed-frame-two-quadratures}
+
+`MODEL` Keep depth one. In radians let the common left and right carriers be $\gamma\log2$ and $\gamma\log14+\phi$, with calibrated amplitude and phase orientation and one unknown fixed $\phi$. Both labeled preparations draw the ordinate from the same known law. Their offset densities are $1+\sum W_{ji}\cos(v_i-w_j)$ and $1+\sum W_{ji}\sin(v_i-w_j)$ respectively. The rows of $45W$ are $(4,2,1),(12,2,1),(20,2,1)$, with right axes indexing rows. These nonnegative weights sum to one, so each density is nonnegative with unit mass and uniform single offsets. Draw the offsets independently of the ordinate and retain them through the repeated gate.
+
+`ARGUED` Write $M_7=\mathbb E e^{i\gamma\log7}$ and $s_W=\sum_{ji}W_{ji}O_{ji}$. The mixed first mode of the sign of the cosine contributes $(2/\pi)^2$ to either quadrature. Shifting offsets to the incoming phases gives $Z=(P-p_{\cos})+i(P-p_{\sin})=s_W M_7 e^{i\phi}/(2\pi^2)$. On support $k$, the integer $45s_W$ is $(4+8k)s_0+2s_1+s_2$ with $s_0s_1s_2=1$. The twelve absolute values are $1,3,\ldots,23$. Thus for known $M_7\ne0$ the radius identifies the projective frame, and $2\pi^2Z/(s_WM_7)$ recovers $e^{i\phi}$. A single fixed preparation's continuous real event probability cannot inject the phase circle, even for a known frame. Two therefore suffice and are necessary for these population probability readings. The earlier weights with absolute-score collisions can identify a frame with known phase, while a sign reversal and a phase shift of $\pi$ yield the same two quadratures for opposite scores.
+
+`CERT` For the first two positive ordinates with equal weight, $0.9139<|M_7|<0.9140$. The radial gap is $|M_7|/(45\pi^2)>0.00204$. Euclidean error below $0.00102$ in the two reported probabilities guarantees recovery of the frame. Given the correct radius $R$, error $E<R$ bounds the circular phase error by $\arcsin(E/R)$, from the tangent to the radius-$E$ error disk. [Certified first two ordinate intervals](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) [Arb probability certificate](https://github.com/the-omega-institute/trureturing-books/blob/39c7a04ebcce1f8200bb569592b5f5fb29eab037/books/omega-unification/replay/signed-frame-readouts.py)
 
 ## Independent calibration errors and a shared axial drift {#frame-ou-native-independent-and-shared-calibration}
 
@@ -596,6 +655,33 @@ Take both seeds within chord distance $1/2$ of the identity, with all three imag
 ```sh
 python3 books/omega-unification/replay/native-long-wall-word-certificate.py
 ```
+
+### Exact preparation at two-wall intersections {#ou-native-rational-wall-intersections}
+
+`ARGUED` The single-wall construction extends to every $F_4$ wall. Choose a Hurwitz unit $q_0$ in the wall. For a half-unit short normal, reverse two of its signs. For a coordinate normal or a long normal $e_a\pm e_b$, choose an orthogonal coordinate unit. Left multiplication by $q_0^{-1}$ permutes the short normals and the long normals, which are sums of two orthogonal short unit normals. In the translated wall through $1$, reflection fixes the real coordinate and reverses multiplication. Every point has a square root on the wall, including $-1$ by taking a purely imaginary unit. The preceding construction gives chord accuracy $\delta$ with $O(\log(1/\delta))$ letters.
+
+Two independent wall equations constrain a unit spinor to a circle. The table uses representatives under symmetry of the arrangement. A symmetry sends $1$ to a Hurwitz unit. Composing with left multiplication by its inverse gives a map fixing $1$ that permutes the signed imaginary axes. These operations preserve the pure-factor preparation group and the exponent of $5$ in the least common denominator.
+
+| Incident walls | Unit circle model | Count | Signed endpoints of extended words |
+| --- | --- | ---: | --- |
+| Mixed $B_2$ | $(w,x,0,0)$ | 18 | $i^j g^{2m}$ with $0\le j<4$ and $m\in\mathbb Z$ |
+| Mixed orthogonal | $(w,x,x,0)$ | 72 | $\pm1$ |
+| Long $A_2$ | $(w,x,x,x)$ | 16 | $\pm1$ and four half-units with a common imaginary sign |
+| Short $A_2$ | $(x+y,x,y,0)$ | 16 | Empty |
+
+Here $g=(3+4i)/5$. Moving a generic point on a circle to the closed fundamental chamber reduces its normal plane to the span of two simple normals. In the order $e_2-e_3$, $e_3-e_4$, $e_4$ and $(e_1-e_2-e_3-e_4)/2$, the pairs $(2,3),(1,3),(1,2),(3,4)$ give the four rows. Exact reflection enumeration places the remaining pairs $(1,4),(2,4)$ in the mixed orthogonal orbit.
+
+The least common denominator has the form $D=2^r5^s$. In the mixed orthogonal and long $A_2$ cases the norm equation is $A^2+dB^2=D^2$ for $d=2,3$. Both $-2$ and $-3$ are nonsquares modulo $5$, so a primitive representation has $s=0$. For $d=2$, reduction modulo $4$ forces $r=0$. For $d=3$ and $r\ge2$, primitivity forces both numerators odd, giving $4\bmod8$ on the left. When $r=1$ both numerators are $\pm1$. The short $A_2$ form $2(A^2+AB+B^2)=D^2$ also excludes $5$ by reduction modulo $5$. Its left side is even, so the denominator is even. Division by $2$ and reduction modulo $2$ force both numerators even, contrary to primitivity.
+
+On the coordinate circle, reduction modulo $4$ excludes $2$ and Gaussian factorization at $5=(2+i)(2-i)$ gives $i^j g^m$ with denominator exponent $|m|$. In each factor word move the Hurwitz factors to the right and cancel adjacent inverse connectors. The remaining numerators $3+4\eta$, with $\eta$ a signed coordinate axis, give rank-one matrices modulo $5$ under $i=\operatorname{diag}(2,-2)$ and $j=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. The product of two vanishes precisely for opposite axes. A reduced product stays nonzero, including after the final invertible Hurwitz factor. Each remaining connector therefore contributes one to the denominator exponent. The two factors of each bilateral word have equal parity of connector count, so its output from $1$ has even denominator exponent. Every listed even power is attainable using the pure connector $g^2$.
+
+The $B_2$ endpoints are dense because $g$ has infinite order. Through word length $L$, the denominator exponent is at most $2L$, so at most $O(L)$ points lie on the exact circle. Chord balls of radius $\delta$ about those points cover arclength $O(L\delta)$. Thus uniform preparation on the exact circle requires $\Omega(1/\delta)$ letters.
+
+`CERT` Run the normal-plane and arithmetic checks from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/native-wall-intersection-certificate.py
+~~~
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
@@ -897,68 +983,3 @@ The equalized witness changes by $\ell(\omega)=(-H'L_{\rm fr}+L'H_{\rm fr})/(L'-
 Conjugating the witness by quarter turns about $i$ preserves the candidate balls and permutes and signs the probe and laboratory coordinates. Its four copies rotate the transverse part of $\ell$ and preserve its axial part. Conjugating by the half-turn about $j$ reverses the axial part. For $\omega_3\ne0$, the average of the four copies with axial sign opposite $\omega_3$ is negative. For $\omega_3=0$, one of the four rotated transverse parts is negative on $\omega$. On the unit sphere the smallest orbit functional is therefore bounded above by a negative constant. The resulting smooth test pairs give distance at most $F-c\|\omega\|+O(\|\omega\|^2)$ with $c>0$ uniform near the tie.
 
 By continuity and the central equality-frame characterization, every maximizing frame is near the canonical frame up to signed permutations when the parameters approach the tie. The geodesic upper bound gives optimality when its branch is smaller. When the balanced branch is smaller, the strict local descent of its witness bound gives optimality as well. The exact maximum over frames is therefore $(M+\min(N,\kappa S_+))/\sqrt2$ throughout this neighborhood.
-
-## Planar comparisons at a right-angle join {#ou-fiber-planar-comparison-fibers}
-
-**ARGUED.** Use the directed orthonormal axes $i,j,k$ of the Clifford–Hopf model in Quantum Geometry §38.18, with $k=i\times j$. A unit rotor $q$ and its negative both give the attitude $R(v)=qv\bar q$. Use the signed AXIOM-Ω comparison $\kappa(u,v)=(1+\langle u,v\rangle)/2$ on directed unit axes. The four reports $\kappa(u,Rv)$ with $u,v\in\{i,j\}$ give the planar block $A$ of $R$. Write
-
-$$
-R=\begin{pmatrix}A&b\\c^{\mathsf T}&d\end{pmatrix},\qquad
-d=\det A,\qquad bb^{\mathsf T}=I_2-AA^{\mathsf T},\qquad
-c=-\operatorname{adj}(A)b.
-$$
-
-The two cofactor identities use $R^{-1}=R^{\mathsf T}$ and $\det R=1$. Row orthogonality gives the middle identity. These formulas hold also at $\det A=0$. For a realizable block $A$, the only choices are $b$ and $-b$. Conjugating by the half-turn $D=\operatorname{diag}(-1,-1,1)$ exchanges them. They coincide if $b=0$. The trace $\operatorname{tr}A+\det A$ already determines the principal angle, so a report of that angle leaves the same ambiguity.
-
-At each fixed principal angle $\theta\in(0,\pi)$, a single continuous scalar report has a collision. Take the axis $n$ around the unit circle in the $i,j$ plane. The two candidate rotations $R_n(\theta),R_{-n}(\theta)$ are distinct throughout this circle. The difference between their scalar reports is continuous and odd in $n$, so it vanishes somewhere. The two reports $\kappa(i,Rk),\kappa(j,Rk)$ read out $b$ and always resolve the ambiguity at zero noise. If $A$ is known exactly and $b\ne0$, the two supplemental report vectors are a distance $\|b\|_2$ apart. Their closed Euclidean error balls first meet at radius $\|b\|_2/2=\sqrt{1-(\det A)^2}/2$.
-
-This ambiguity occurs among the 64 native gate addresses of §38.18. Put $u_\sigma=(1+\sigma_1i+\sigma_2j+\sigma_3k)/2$ and apply the bilateral gate to the identity rotor. With $\tau=(-,+,-)$ and $\sigma=(-,+,+)$ or $(-,-,-)$, the outputs $u_\sigma\bar u_\tau$ are $(1+i+j+k)/2$ and $(1-i-j+k)/2$. These are related by conjugation by $k$. Both have $\det A=0$, so the sharp radius for the supplemental reports is $1/2$.
-
-For identity input and native gates only, one scalar supplemental report suffices for the terminal attitude. The eight projective trigrams lie in the two nonidentity cosets of the diagonal subgroup $V_4$ in the tetrahedral group. In the quotient of order three, translating those two cosets preserves both for an element of $V_4$ and preserves one in their intersection for any other element. Thus the four diagonal attitudes have eight addresses each, and the eight others have four each. The diagonal attitudes have $b=0$. Each remaining attitude sends $k$ to $\pm i$ or $\pm j$, and conjugation by $k$ pairs opposite signs at fixed $A$. There are eight planar reports with eight addresses each.
-
-For the scalar $\kappa(a,Rk)$ with a fixed unit reference $a=a_1i+a_2j$, the two kinds of mirror pairs differ by $|a_1|$ and $|a_2|$, respectively. The largest worst-case noise radius before their closed error intervals meet is $1/(2\sqrt2)$, attained at $a=(i+j)/\sqrt2$. With rational unit references this is a supremum, since equality requires both component magnitudes to be $1/\sqrt2$. The rational reference $(3i+4j)/5$ gives radius $3/10$.
-
-As in the constant-rate model of §38.18, use arclength as the parameter along each leg. Choose two equal angular lengths $a\in(0,\pi/4)$ for the rotor inputs. Their right-angle product is
-
-$$
-q=(\cos a+i\sin a)(\cos a+j\sin a)=s+xi+yj+zk,\quad
-s=\cos^2a,\quad x=y=\cos a\sin a,\quad z=\sin^2a .
-$$
-
-Reversing both directed axes gives the same planar block. Exchanging their order changes the sign of $z$ and is visible in the skew part of $A$. Compare with a single-axis rotor $p=s+ui+vj$ that has the same terminal polar angle and is restricted to the reference plane. Write $\rho^2=x^2+y^2+z^2=u^2+v^2$, $w=(x,y)^{\mathsf T}$ and $h=(u,v)^{\mathsf T}$. With $J$ the positive quarter-turn in the plane, the blocks are
-
-$$
-A_q=(1-2\rho^2)I_2+2ww^{\mathsf T}+2szJ,\qquad
-A_p=(1-2\rho^2)I_2+2hh^{\mathsf T}.
-$$
-
-The symmetric and skew parts are Frobenius-orthogonal. The least $\|ww^{\mathsf T}-hh^{\mathsf T}\|_F^2$ is $z^4$, attained by making $h$ parallel to $w$. Therefore the minimum Euclidean gap between the four $\kappa$ reports is $|z|\sqrt{z^2+2s^2}$. Half of this gap is the first radius allowing a common noisy report. If the single axis can point in any direction, choosing the axis of $q$ gives identical attitudes at the same polar angle.
-
-By the frozen statement of classical RH [@thm-ou-ch03-imported-rh], write a nontrivial zeta zero as $\rho=1/2+i\gamma$, with $\gamma>0$. Define the observation angle by $a=2\arctan(1/(2\gamma))$. As $\gamma$ increases the minimum gap for the planar single axis is asymptotic to $\sqrt2/\gamma^2$. With exact planar data, the supplemental reports have a reflection threshold asymptotic to $\sqrt2/\gamma$. These comparisons use terminal rotor data. A proper-time comparison also requires a spacetime metric and a speed profile.
-
-### Sharp inverse bound for noisy planar reports {#ou-fiber-planar-comparison-inverse}
-
-Write the spinor coordinates as $w=s+\mathrm{i}z$, $v=x+\mathrm{i}y$. On a planar vector with complex coordinate $\zeta$, the block acts as $A\zeta=w^2\zeta+v^2\bar\zeta$. The global rotor sign changes both coordinates. Conjugation by $k$ changes the sign of $v$. Thus the squared chord distance between their comparison classes is $X=x_++x_-$, where $x_+=\min_\pm|w\pm w'|^2$ and $x_-=\min_\pm|v\pm v'|^2$. It ranges from $0$ to $2$.
-
-Put $r=\|A-A'\|_F$ and $S=|w|^2+|w'|^2$. Multiplication by a complex coefficient and conjugation followed by multiplication are Frobenius-orthogonal. Factoring the two differences of squares gives
-
-$$
-\frac{r^2}{2}=x_+(2S-x_+)+x_-(4-2S-x_-),\qquad
-x_+\le S\le 2-x_- .
-$$
-
-After exchanging the two coordinate pairs if needed, take $x_+\ge x_-$. The right side is minimized over $S$ at $S=x_+$. With $X$ fixed it becomes $X^2+4(1-X)x_-+2x_-^2$ on $0\le x_-\le X/2$. Its minimizer is $x_-=\max(0,X-1)$. For equality, choose $|w|=|w'|=\sqrt{x_+/2}$ with $w'=\mathrm{i}w$. Choose $|v|=|v'|=\sqrt{(2-x_+)/2}$ with relative phase having cosine $1-x_-/(2-x_+)$. The sharp minimum at squared distance $X$ is therefore
-
-$$
-r_{\min}^2(X)=
-\begin{cases}
-2X^2, & 0\le X\le 1,\\
-4-2(2-X)^2, & 1\le X\le 2 .
-\end{cases}
-$$
-
-Two states can share a four-channel $\kappa$ report corrupted on each state by joint Euclidean noise of size at most $\varepsilon$ exactly when $r\le4\varepsilon$. For small $\varepsilon$, the largest compatible chord distance is $2^{3/4}\sqrt{\varepsilon}$. This square-root dependence persists at any fixed principal angle $\theta\in(0,\pi)$. For small $t>0$ use $w=w'=\cos(\theta/2)+\mathrm{i}\sqrt{\sin^2(\theta/2)-t^2}$, $v=t$, and $v'=\mathrm{i}t$. These states have the same angle, $X=2t^2$, and $r=\sqrt2 X$. The angle may in particular be fixed by an RH ordinate.
-
-If all four coordinate magnitudes $|w|,|w'|,|v|,|v'|$ are at least $m>0$, the larger signed distance in each coordinate pair is at least $\sqrt2m$. Factoring the differences of squares then gives $\sqrt X\le r/(2m)$. The linear coefficient is sharp for $0<m\le1/\sqrt2$ by taking $w=w'=\sqrt{1-m^2}$, $v=m$, $v'=\mathrm{i}m$.
-
-See also [Hopf fiber clocks](appendix-a-hopf-fiber-clocks.md#ou-fiber-planar-navigation).

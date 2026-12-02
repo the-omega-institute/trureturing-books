@@ -81,3 +81,5 @@ $$
 均值来自 Gram 恒等式，二阶矩用到 $|Z|^2=4$。选择模较大的坐标并将其归一化到单位模。这给出两个单位坐标圆的并集上的最近点，误差至多是原估计误差的两倍。弦误差至多为 $\varepsilon\leq1/2$ 时，类型必然正确。由 Markov 不等式，在固定失败概率下，$D_q^2/(r\varepsilon^2)$ 的量级已足够。
 
 若候选相位在 $\varepsilon$ 尺度上有近邻，则同一量级也是必要的。固定类型，弦距离为 $d$ 的两个相位的条件 Bernoulli 相对熵至多为 $d^2|F_j(x)|^2/[D_q^2(1-a^2)]$。结合链式法则、$\lambda_{\max}(G)$ 的界与 Pinsker 不等式，取大于 $2\varepsilon$ 且与 $\varepsilon$ 同阶的 $d$ 即得 $D_q^2/(r\varepsilon^2)$ 量级的下界。对黎曼 ζ 函数全部非平凡零点的带符号纵坐标，取 $[1/(2\varepsilon),3/(4\varepsilon)]$ 内某个纵坐标的两个符号。当 $\varepsilon$ 充分小时，Riemann–von Mangoldt 计数保证该窗口非空。两个 Cayley 相位的弦距离介于 $(32/15)\varepsilon$ 和 $4\varepsilon$。固定有限相位表有正的最小间距，低于该间距的精度要求归为有限判别问题。
+
+`ARGUED` **四阶矩与多个类型。** 带符号四阶矩按有序对的和计数，两种轨道内的和与混合和的系数依次为 $+1,+1,-2$。当秩为 $r=3$ 且 $q\ge5$ 时，四阶矩最小为 $54$，故正则椭圆类的读数差至少为 $3/D_q$，且每对容许参数 $(q\ge128,r\ge3)$ 的峰值都严格超过其正则均方。将上文的两类型均方误差公式推广到同一标量中心特征下的 $M$ 个标签，当 $r$ 为素数时正则 Gram 矩阵为 $G_M=(rI_M-r^2\beta\mathbf1\mathbf1^{\mathsf T})/(1-\beta)$，同一随机正交分量估计量的均方误差为 $(4D_q^2\mathrm{tr}(G_M^{-1})-1)/n$。若共同相位可任取，单个共轭类上的类型分离由特征值模之差决定，该差可能在所有类上恒为零（例如 $q=131,r=4$）。 [#5745](https://github.com/the-omega-institute/trureturing-books/issues/5745#issuecomment-7342709878)

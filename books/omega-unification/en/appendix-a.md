@@ -342,13 +342,13 @@ To bound $d_I$ start with the following trial coefficients divided by $10^{32}$.
 
 Scripts fall into two dependency tiers: purely integer, rational, and combinatorial certificates require only the **Python 3 standard library**, whereas rigorous real/complex ball enclosures (Arb) and exact rational-matrix linear algebra (FLINT `fmpq_mat`) require **`python-flint 0.9.0`**. Selected polyhedral finite-element checks and trial-function fits additionally invoke **`NumPy 2.x`** (with final inequalities independently certified by `python-flint`), octahedral chiral operator matrices use **`SymPy 1.14`**, and `ShellProjection.lean` replays under **Lean `v4.35.0`**.
 
-To guarantee drift-free cross-platform reproduction, every replay run follows five audit rules:
+The following instructions cover the certificates indexed in this archive snapshot. Where a chapter links a replay file at a specific commit, use that commit. A linked research issue supplies the derivation or supporting data described in the chapter.
 
-1. **Snapshot or archive parity**: obtain identical scripts and JSON reference tables either from pinned commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` or from the bundled `ch39-omega-math-replay.zip` archive;
+1. For the indexed certificates, obtain the scripts and JSON reference tables from commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` or the corresponding `ch39-omega-math-replay.zip` archive.
 2. **Search separated from certification**: whenever `NumPy` discovers candidate optima or trial vectors, all final inequalities and sign tests are independently enclosed via directed-rounding `python-flint` ball arithmetic rather than trusting raw floats;
 3. **Fail-fast assertions**: every certificate embeds explicit `assert` checks that abort immediately with a non-zero exit status if any interval enclosure, inertia count, or exact fraction identity fails;
 4. **Explicit axiom printing**: replaying `ShellProjection.lean` prints three `#print axioms` diagnostics confirming zero classical axioms beyond Lean `Init`;
-5. **Immutable archival baseline**: commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` in `the-omega-institute/trureturing-experiments` serves as the immutable baseline for all first-edition `NUM` certificates, tracked separately from `trureturing@dev` frozen declarations.
+5. Commit `ba0ac9539cdb641744054bf3a0398494f4cba1c8` in `the-omega-institute/trureturing-experiments` fixes the version of the `NUM` certificates in this index. The frozen declarations in `trureturing@dev` have their own provenance.
 
 To check out the pinned snapshot locally and execute representative certificates:
 
@@ -364,10 +364,10 @@ python3 -m pip install "python-flint==0.9.0" "numpy>=2,<3" "sympy==1.14.*"
 # 3. Run zero-dependency standard-library exact certificates (fail-fast assertions)
 cd experiments/ch39-omega-research/replay
 python3 ch39-native-hypercharge-filter.py
-python3 ch39-heldout-schur-threshold.py
 python3 ch39-baryon-triality-operator-floor.py
 
 # 4. Run python-flint (Arb / fmpq_mat) rigorous interval and rational-matrix certificates
+python3 ch39-heldout-schur-threshold.py
 python3 ch39-shared-clock-checks.py
 python3 ch39-fixed-vacuum-weight-dimension.py
 python3 ch39-three-clock-minimal-memory.py
