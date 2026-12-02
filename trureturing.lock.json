@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4398dc83da4ed8b17245ce1906d4159337f86d0f",
-  "pinned_at": "2026-12-02T06:59:30Z",
+  "commit": "5e6df37e302b2f81b15b018557359a9284e46ae4",
+  "pinned_at": "2026-12-02T08:58:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1491,6 +1491,19 @@
       "statement_id": "sha256:e15b8b4c5b31b029d337a032683c9ca127275c7355af12460b47a3b39de7741e",
       "line": 310,
       "signature": "theorem cauchy_poisson_energy (a : NNReal) (ha : 0 < a) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f {z : ℂ | 0 < z.im}) (hc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hbound : ∀ z : ℂ, 0 ≤ z.im → ‖f z‖ ≤ 1) : (∫ t : ℝ, ‖1 - f (t : ℂ)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (f (I * (a : ℝ))).re) - (∫ t : ℝ, (1 - ‖f (t : ℂ)‖ ^ 2) ∂cauchyMeasure 0 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityAbelComposition.profile_integral_abel_composition",
+      "kind": "theorem",
+      "statement_id": "sha256:5bbe67fb2afda4532ed899bf52ae6cdf54c1d406180534831dbee08fa3acad24",
+      "line": 413,
+      "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
