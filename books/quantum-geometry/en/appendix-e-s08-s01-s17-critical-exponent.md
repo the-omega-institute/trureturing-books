@@ -9,7 +9,7 @@ $$
  \qquad (0<\delta<\delta_m).
 $$
 
-For seven and nine pages the lower bounds sharpen to $c_7\delta^3$ and $c_9\delta^4$, respectively. The nine-page construction below makes the latter order exact. For eight pages the optimized exponent lies in $[3,4]$.
+For seven and nine pages the lower bounds sharpen to $c_7\delta^3$ and $c_9\delta^4$, respectively. The nine-page construction below makes the latter order exact. For eight pages the optimized exponent lies in $[3,11/3]$.
 
 ## Maximizing books and orders of slack
 
@@ -145,6 +145,8 @@ $$
 
 Set the five cosines equal to a common height. The first four private variations are independent, and the positive weights give the unique relation among all five private derivatives. Including the height variable gives full constraint rank. On the equality tangent space the height derivative is zero. A null vector of the weighted Hessian would have $\dot y=\dot z$ perpendicular to $1,U,V,J$, forcing both private variations to vanish. Thus the linearized equality and stationarity system is invertible. The implicit function theorem gives two smooth feasible branches, allowing the four centers and $W$ to vary independently. Compactness sends all nearby maximizers into neighborhoods of the two pinned pairs. Constraint independence persists, so their stationary multipliers, extended by zeros on slack constraints, converge to the unique strictly positive multipliers at the pin. All five constraints are therefore active at nearby optima, and the private height is the greater of the two branch heights.
 
+Near a critical page, a higher-branch pin height of $u+s$ gives an exact reflected lower bound for the other branch. Symmetric physical pages attain it. [The two signed fitting heights at the pin](appendix-e-s08-s01-s18-s04-signed-pin.md#sec-appe-round-k4-signed-pin)
+
 On each interval page, select a branch attaining $u+s_i$ at its actual pin. At each current parameter the two signed reference pairs still satisfy the equality and stationarity conditions at the reference centers. By the derivative sum and the weight relation above, the branch derivative with respect to $W$ there is parallel to its oriented axis $I_i$. Smoothness gives a derivative difference of $O(\sqrt{s_i})$ at the actual centers and a uniform quadratic Taylor remainder.
 
 Choose a unit direction on the first page's limiting equator with nonzero projection onto every line to the right. Each distinct right-hand line excludes only two points on this equator. Project the chosen direction onto the first page's reference equator at the current $\tau$ and normalize. Choose its sign so that the reference directional derivative of the selected branch on the second page is nonnegative. The reference derivative on the first page is zero, and the absolute projections on all right-hand axes stay bounded below. For $v=\tau^x$, both interval pages now satisfy
@@ -229,7 +231,7 @@ $$
  \max(a_{i_1},a_{i_2})-x<\nu<1.
 $$
 
-The direction can be chosen with $|t\cdot I_{\rm extra}|\ge\tau^\nu/3$. If the original projection is smaller, add $\tau^\nu I_{\rm extra}$ with the sign of the original projection, taking either sign at zero, and normalize. The height cost on the pair is $O(v\tau^\nu)=o(s_i)$ by Lipschitz continuity in $W$. The later critical projection margins persist. The noncritical opposed trial gains a positive multiple of $v\tau^\nu$, which dominates its $s_i+v^2$ and $G$. This argument applies even if the extra page tends to an axial page and tends to have zero projection on $t_0$.
+The direction can be chosen with $|t\cdot I_{\mathrm{extra}}|\ge\tau^\nu/3$. If the original projection is smaller, add $\tau^\nu I_{\mathrm{extra}}$ with the sign of the original projection, taking either sign at zero, and normalize. The height cost on the pair is $O(v\tau^\nu)=o(s_i)$ by Lipschitz continuity in $W$. The later critical projection margins persist. The noncritical opposed trial gains a positive multiple of $v\tau^\nu$, which dominates its $s_i+v^2$ and $G$. This argument applies even if the extra page tends to an axial page and tends to have zero projection on $t_0$.
 
 All other pages clear $u+G$ by the same scale estimates as in the even case. In particular, every later critical page has a projection bounded away from zero and uses the weak gain. The shared cosine clears the target. The strict improvement contradicts optimality, proving both assertions about later lines.
 
@@ -271,11 +273,13 @@ $$
  \qquad (0<\delta<\delta_0).
 $$
 
-The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$ and $3\le p_8\le4$. The exact exponent $p_8$ and its leading coefficient $a_8$ remain open. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$ and $3\le p_8\le11/3$. The exact exponent $p_8$ and its leading coefficient $a_8$ remain open. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
 ## Necessary limits for an eight-page deficit smaller than cubic order
 
-Consider any sequence of eight-page books with defects tending to $e_b$ from below and free radius $R$ such that $r(e)-R=o(\delta^3)$. At every accumulation point of the normalized centers, all eight pages have zero pinned slack and at least seven are critical. If all eight are critical, their oriented axes must positively span imaginary three-space, meaning that every vector is a nonnegative linear combination of the axes. If exactly seven are critical, their oriented axes must positively span a plane $\Pi$. Let $n$ be either unit normal to $\Pi$. An axial eighth page must have $U=V$ parallel to $n$. A nonaxial eighth page must have $I$ in $\Pi$ and its strong-branch equatorial trial must satisfy
+Consider any sequence of physical eight-page books with defects tending to $e_b$ from below and free radius $R$ satisfying $r(e)-R=o(\delta^3)$. At every accumulation point of the normalized centers, all eight pages are pinned-active and critical, and their oriented axes positively span imaginary three-space. The scale and local turn arguments below establish that at least seven pages are critical and determine the geometry required if exactly seven are critical. The open semicircles and slack orders then exclude that allocation. [Exclusion of seven critical limiting pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
+
+First consider the intermediate case of seven critical pages. Then their oriented axes must positively span a plane $\Pi$. Let $n$ be either unit normal to $\Pi$. An axial eighth page must have $U=V$ parallel to $n$. A nonaxial eighth page must have $I$ in $\Pi$ and its strong-branch equatorial trial must satisfy
 
 $$
  Q_n=C_p(n\cdot I')^2+C_q(n\cdot N)^2<0.
@@ -337,7 +341,13 @@ $$
 
 For fixed sufficiently small $\epsilon>0$, the Lipschitz cost $O(\epsilon v^2)$ on each of the seven critical pages preserves a strict quadratic margin. The eighth page now gains at leading order $\lambda\epsilon v^2>0$. This again gives a common improving endpoint, forcing $Q_n<0$. Since $C_q>0$, this requires $C_p<0$. The positive root of the first coefficient formula is the stated threshold for $X$. It exceeds $1$ because $L>0$ and $B+2h/j-L=2B-3-A/B+2h/j>0$, using $B>13/20$, $A/B<7/13$, and $h/j>13/10$.
 
-The exact eight-page exponent remains open in $[3,4]$. The nine-page construction below attains quartic order, so the minimum page count for that order is eight or nine.
+At quartic order the pinned slacks would force two pairs of opposite critical pages onto one axis. Testing both poles of that axis removes two cap vertices from the latitude covers. If the remaining caps covered both circles at heights $\pm1/4$, one critical pair would overlap on both circles, beyond the diameter of its intersection. This rules out $p_8=4$. [Why eight pages cannot attain quartic order](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
+
+On a semialgebraic eight-page arc the terminal group comprises the pages with pinned slack orders $a_i\ge p$. When $p>3$, the two order windows require at least four nonterminal pages. Four terminal pages give $p\le3$, with equality attained by the shifted eight-page construction. Thus an arc with $p>3$ has two or three terminal pages, all critical. Three critical terminals imply $p\le7/2$, so for $p>7/2$ the terminal group consists of one opposite pair. [The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal) · [The rate with three critical terminal pages](appendix-e-s08-s01-s18-s05-three-critical-terminal.md#sec-appe-round-k4-three-critical-terminal)
+
+If $p>7/2$, all eight limiting pages are critical. Three slack orders lie in $[p-2,2]$, three in $[p-1,p)$, and the two terminal axes are opposite. A right singular vector for the smallest singular value of the three actual early axes controls their pinned slacks simultaneously. For $p>11/3$ a turn near this direction improves all eight pages at one endpoint. Hence $p_8\le11/3$. [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
+
+At the critical defect, seven planar critical pages on a regular heptagon and an axial page along the normal attain the pinned radius. The heptagon has no opposite pair of oriented axes, so this book cannot occur as a limit of a subcritical sequence with deficit $o(\delta^3)$. [The heptagonal construction](appendix-e-s08-s01-s18-s02-planar-heptagon.md#sec-appe-round-k4-planar-heptagon)
 
 ## Nine pages with a quartic deficit
 
@@ -440,20 +450,20 @@ Choose a fixed sufficiently small $v_*>0$. Fix a sufficiently large $C_0$, then 
 
 - For $C_0\delta\le v\le v_*$, choose a page from the critical inner cover. The direction changes by $O(s_i/v)=O(\delta)$ and $v/2\le v'\le2v$. On that page the first branch is at most $u_a+C' \delta v'-\eta' v'^2\le u_a$ for large $C_0$, and the second is at most $u_a$ by its strictly negative linear slope.
 - For $LA\delta^2\le v\le C_0\delta$, positive spanning supplies a page among $1$–$4$ with $a_i\cdot X\ge\kappa v$ for some fixed $\kappa>0$. With $L$ large, $x_i'\ge\kappa v/2$ and $v'\le2v$. Both branches are bounded by $u-\alpha A\delta^2+C'(\delta v+v^2)\le u$ for sufficiently large $A$.
-- Put $V_0=LA$, $s_{\rm in}=B\delta^3$. For $v\le V_0\delta^2$ and $|X\cdot e_2|\ge2s_{\rm in}$ choose the shifted polar page $6$ or $8$ whose $a_i$ has positive projection on $X$. Then $x_i'\ge s_{\rm in}/2$, $v'\le2v$, and both branches are at most $u-\alpha B\delta^3+C''V_0\delta^3+O(\delta^4)\le u$ with $B>C''V_0/\alpha$.
-- For $v\le V_0\delta^2$ and $|X\cdot e_2|<2s_{\rm in}$ choose the unshifted polar page $5$ or $7$ with $x_i'=|X\cdot e_2|$. The strong branch has nonpositive linear change, and both branches are bounded by $u+C\delta|X\cdot e_2|+Cv^2=u+O(\delta^4)$. This also handles the equator and $X=0$.
+- Put $V_0=LA$, $s_{\mathrm{in}}=B\delta^3$. For $v\le V_0\delta^2$ and $|X\cdot e_2|\ge2s_{\mathrm{in}}$ choose the shifted polar page $6$ or $8$ whose $a_i$ has positive projection on $X$. Then $x_i'\ge s_{\mathrm{in}}/2$, $v'\le2v$, and both branches are at most $u-\alpha B\delta^3+C''V_0\delta^3+O(\delta^4)\le u$ with $B>C''V_0/\alpha$.
+- For $v\le V_0\delta^2$ and $|X\cdot e_2|<2s_{\mathrm{in}}$ choose the unshifted polar page $5$ or $7$ with $x_i'=|X\cdot e_2|$. The strong branch has nonpositive linear change, and both branches are bounded by $u+C\delta|X\cdot e_2|+Cv^2=u+O(\delta^4)$. This also handles the equator and $X=0$.
 
 The constants in these bounds are uniform, using $s_i\le\delta$ for small $\delta$. Thus $\cos R_9(e)\le u+C_1\delta^4$.
 
-**A common improving endpoint.** Take $X=(s_{\rm in}/20)e_2$ for all nine pages. Every shifted page has $s_i\ge s_{\rm in}$ for small $\delta$, hence $x_i'\le-19s_i/20+O(s_i v)$. If $u'_b$ denotes the derivative of $u(a)$ at $K(e_b)$, the strong branch on that page has height at least
+**A common improving endpoint.** Take $X=(s_{\mathrm{in}}/20)e_2$ for all nine pages. Every shifted page has $s_i\ge s_{\mathrm{in}}$ for small $\delta$, hence $x_i'\le-19s_i/20+O(s_i v)$. If $u'_b$ denotes the derivative of $u(a)$ at $K(e_b)$, the strong branch on that page has height at least
 
 $$
  u+s_i\left(\tfrac{19}{20}\lambda_-^b-\tfrac18u'_b\right)-O(\delta s_i+s_i^2).
 $$
 
-The critical ratio $\lambda_-^b/u'_b=Hh>1/2$ makes this gain at least a positive multiple of $s_i$. On page $5$ the weak branch gains at order $\delta s_{\rm in}$, since $(hE-jD)(hE+jD)=(d_{\min}+u)/2$ has a simple zero in $e$ at $e_b$ and $\lambda_+\asymp\delta$ on the left. On page $7$ the strong branch gains at order $s_{\rm in}$. The $O(s_{\rm in}^2)$ remainders are smaller than both gains.
+The critical ratio $\lambda_-^b/u'_b=Hh>1/2$ makes this gain at least a positive multiple of $s_i$. On page $5$ the weak branch gains at order $\delta s_{\mathrm{in}}$, since $(hE-jD)(hE+jD)=(d_{\min}+u)/2$ has a simple zero in $e$ at $e_b$ and $\lambda_+\asymp\delta$ on the left. On page $7$ the strong branch gains at order $s_{\mathrm{in}}$. The $O(s_{\mathrm{in}}^2)$ remainders are smaller than both gains.
 
-For the axial page, the pinned private points $y=j+hJ$, $z=-j+hJ$ allow any unit imaginary $J\perp U_9$. Choose it to maximize the first variation in direction $t=e_2$. The sum of the four center cosine derivatives with respect to $W$ is $2Hh|e_2\times U_9|>0$, with only $Q,T$ moving. The four independent private tangent derivatives and the mutual derivative relation of Section E.8.1.16.7 make all five derivatives equal to this sum divided by $4+K/j$. The transverse factor is fixed and nonzero, so this page admits a gain of order $s_{\rm in}$ at the same endpoint. The shared cosine tends to $1>u(e_b)$, and private choices on different pages are independent once $W$ is fixed. Consequently $\cos R_9(e)\ge u+c_1\delta^4$ for some $c_1>0$.
+For the axial page, the pinned private points $y=j+hJ$, $z=-j+hJ$ allow any unit imaginary $J\perp U_9$. Choose it to maximize the first variation in direction $t=e_2$. The sum of the four center cosine derivatives with respect to $W$ is $2Hh|e_2\times U_9|>0$, with only $Q,T$ moving. The four independent private tangent derivatives and the mutual derivative relation of Section E.8.1.16.7 make all five derivatives equal to this sum divided by $4+K/j$. The transverse factor is fixed and nonzero, so this page admits a gain of order $s_{\mathrm{in}}$ at the same endpoint. The shared cosine tends to $1>u(e_b)$, and private choices on different pages are independent once $W$ is fixed. Consequently $\cos R_9(e)\ge u+c_1\delta^4$ for some $c_1>0$.
 
 **The quartic coefficient.** Fix $A,B$ as in the localization estimates. Choose $v_*,C_0,L$ first, then take $A$ sufficiently large, and for this $A$ take $B$ sufficiently large. Hold them fixed as $\delta\downarrow0$. In formulas for critical constants, evaluate $K,H,j,h,k$ at $e=e_b$. Set
 
@@ -656,4 +666,4 @@ $$
 
 Both coefficients are positive. Using $\sin e_b=2KH$, the critical root bracket and outward rational square-root bounds give $0.18187121883<c_A<0.18187121886$ and $0.28821870051<c_B<0.28821870054$. For example, with integer endpoints in units of $10^{-14}$, the square root of a nonnegative interval $[p,q]10^{-14}$ is enclosed by endpoints $\lfloor\sqrt{p10^{14}}\rfloor$ and $\lfloor\sqrt{q10^{14}}\rfloor+1$ in the same units.
 
-Maximizing the radius over all physical nine-page books and applying the uniform lower bound still gives $c_9\delta^4\le r(e)-M_9(e)\le C_2\delta^4$. Thus the optimized deficit has leading term $a_9\delta^4$ with $a_9>0$. The calculation above determines the coefficient of the displayed family at fixed $A,B$, and the optimized $a_9$ remains open. Repeating a page preserves the defect and free radius, so the seven-page bound also excludes quartic decay at every smaller page count. The minimum count for quartic decay is eight or nine. The exact eight-page exponent and its optimized leading coefficient remain open.
+Maximizing the radius over all physical nine-page books and applying the uniform lower bound still gives $c_9\delta^4\le r(e)-M_9(e)\le C_2\delta^4$. Thus the optimized deficit has leading term $a_9\delta^4$ with $a_9>0$. The calculation above determines the coefficient of the displayed family at fixed $A,B$, and the optimized $a_9$ remains open. Repeating a page preserves the defect and free radius. Quartic decay with fewer than eight pages would therefore give it with eight, contradicting $p_8<4$. The minimum count for quartic decay is nine. The exact eight-page exponent and its optimized leading coefficient remain open.

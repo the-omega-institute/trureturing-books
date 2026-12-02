@@ -381,7 +381,333 @@ $$
 
 两处半宽分别属于保留对数和周期尾，独立编号。整个包络现在只沿余数方向：合并平行线段后，方向恰在旧表的 $d_2,\ldots,d_{11}$ 中，$d_1$ 的系数为零。共同核使真实系数彼此相关；这里仍取其外包络，不假定它们能独立变化。
 
+**通过同一核耦合留数误差（手工推导）。** 区间包络允许各留数系数分别变化。在 $J=1$ 时，十二个系数实际共享同一个未知函数，因此可以在不改中点的前提下耦合误差。令
+
+$$
+\begin{aligned}
+B^-&=\mathcal L_NH_{12,L}^-,&
+B^+&=\mathcal U_NH_{12,L}^+,\\
+B^0&=\frac{B^-+B^+}{2},&
+D&=\frac{B^+-B^-}{2},\\
+V(x)&=\sum_{r=0}^{11}v_{1+r}x^r,&
+q&=\int_0^1V(x)\frac{K(x)}{P_{12}(x)}\,dx,\\
+\widehat q^{\mathrm{Lap}}&=\int_0^1V(x)B^0(x)\,dx.
+\end{aligned}
+$$
+
+多项式 $D$ 非负。将 $[0,1]$ 按有理端点分为区间 $I_1,\ldots,I_m$，记此分割为 $\mathcal P$；选定正有理分配量 $t_i$，使 $\sum_i t_i=1$，并定义
+
+$$
+\begin{aligned}
+\alpha_i&=\int_{I_i}D(x)\,dx,&
+C_i&=\alpha_i\int_{I_i}D(x)V(x)V(x)^{\top}\,dx,\\
+C_{\mathcal P}&=\sum_{i=1}^m\frac{C_i}{t_i},&
+e&=q-\widehat q^{\mathrm{Lap}},\\
+ee^{\top}&\preceq C_{\mathcal P}.
+\end{aligned}
+$$
+
+为证矩阵不等式，写 $K/P_{12}-B^0=D\xi$，其中 $|\xi|\le1$，在 $D=0$ 处取 $\xi=0$，再令 $e_i=\int_{I_i}VD\xi$。对任意实向量 $y$，加权柯西不等式给出
+
+$$
+\begin{aligned}
+(y^{\top}e_i)^2&\le\alpha_i\int_{I_i}D(x)(y^{\top}V(x))^2\,dx
+                     =y^{\top}C_iy,\\
+(y^{\top}e)^2&\le\sum_i\frac{(y^{\top}e_i)^2}{t_i}
+                     \le y^{\top}C_{\mathcal P}y.
+\end{aligned}
+$$
+
+因此，同一个共享误差在所有方向上同时受控。各 $C_i$ 及 $C_{\mathcal P}$ 都是有理半正定矩阵；积分只是多项式矩。某段的误差宽度为零也不影响结论。对任意有理半正定矩阵 $W$ 取迹，即得 $e^{\top}We\le\operatorname{tr}(WC_{\mathcal P})$。特别地，
+
+$$
+\mathcal H_M:=\operatorname{tr}(\mathsf J_MC_{\mathcal P}),\qquad
+ e^{\top}\mathsf J_Me\le\mathcal H_M.
+$$
+
+预先备好 $C_{\mathcal P}$ 的六个不同矩阵元后，每次更新 Gram 矩阵只需计算一个矩阵迹。这个备选预算是上界，不是共享误差集合上的精确最大值。单段积分或任意分配量未必优于区间证书；应保留两项已证上界中的较小者。
+
+取 $N=L=0$，并使用 [@ex-appm-nyman-spatial-four-generators] 中列出的实际 $\mathsf J_4$，便有一个具体比较。此时
+
+$$
+D(x)=\frac{12-2x-x^2-\cdots-x^{11}}{48}.
+$$
+
+将积分分为四段。直接积分多项式可得，以下有理平方根上界满足 $\operatorname{tr}(\mathsf J_4C_i)<s_i^2$：
+
+| $i$ | $I_i$ | $s_i$ |
+| --- | --- | --- |
+| $1$ | $[0,1/4]$ | $90/1000$ |
+| $2$ | $[1/4,1/2]$ | $107/1000$ |
+| $3$ | $[1/2,3/4]$ | $157/1000$ |
+| $4$ | $[3/4,1]$ | $187/1000$ |
+
+固定 $t_i=s_i/(\sum_j s_j)$，即 $(t_1,t_2,t_3,t_4)=(90,107,157,187)/541$。区间证书与共享核证书于是满足
+
+$$
+\begin{aligned}
+\mathcal H_4
+ &<\left(\frac{541}{1000}\right)^2
+   =\frac{292681}{1000000}<\frac3{10}\\
+ &<\frac{3365097145805036581}{10805126043814502400}
+   =\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+区间最大值在由 $n=(1,3,-3)$ 暴露的顶点达到。两个预算使用完全相同的 $\widehat q^{\mathrm{Lap}}$ 和 Gram 逆矩阵。共享核迹本身约为 $0.29061547$，四舍五入到八位小数。单段积分的迹超过 $2/5$，而分配 $t_i=1/4$ 所得值也大于 $\mathcal E_4^{\mathrm{Lap}}$：改进依赖保留分段内的相关性并选择分配量。这些数值都不是真实锚误差。
+
+
+**四次余数核的最坏能量可精确求出（手工推导）。** 先求首个 Gram 截断处的精确最坏能量，再在下文推广到所有截断点。取 $J=1$，保留上面的多项式 $D$，写成
+
+$$
+\begin{aligned}
+g(x)&=(1-x+x^2)(1-x^2+x^4),&
+V(x)&=g(x)Q(x),\\
+Q(x)&=\begin{pmatrix}
+(1+x^2)(1+x+x^2)/2\\
+(1+2x)(1+x)(1+x^2)/3\\
+(1+2x+3x^2)(1+x+x^2)/4
+\end{pmatrix},\\
+\mathcal C_D&=\left\{\int_0^1D(x)V(x)\xi(x)\,dx:
+                  \xi:[0,1]\to\mathbb R\text{ measurable},\ |\xi|\le1\right\},&
+b_D&=\int_0^1D(x)V(x)\,dx.
+\end{aligned}
+$$
+
+$g$ 的两个因子在 $[0,1]$ 上均至少为 $3/4$，故 $g>0$。因此，任意方向 $n$ 的支撑值为 $\int_0^1Dg|n^{\top}Q|\,dx$：取 $\xi=\operatorname{sgn}(n^{\top}Q)$ 即可达到。符号变化由次数至多为四的多项式控制。对实际逆矩阵 $\mathsf J_4$，另一个正性使求根也可以省去。
+
+令 $a(x)=(1,x,x^2,x^3,x^4)^{\top}$，以 $Q(x)=Ua(x)$ 定义有理系数矩阵 $U$。直接相乘得到
+
+$$
+C:=U^{\top}\mathsf J_4U
+ =\frac19\begin{pmatrix}
+18&18&18&6&12\\
+18&72&72&78&48\\
+18&72&180&150&84\\
+6&78&150&146&76\\
+12&48&84&76&44
+\end{pmatrix}.
+$$
+
+每个条目都为正。对 $e\in\mathcal C_D$，令 $\mu_i=\int_0^1Dg x^i\xi\,dx$、$\tau_i=\int_0^1Dg x^i\,dx$，其中 $0\le i\le4$。则 $e=U\mu$、$b_D=U\tau$，且 $|\mu_i|\le\tau_i$。逐项正性给出
+
+$$
+\begin{aligned}
+e^{\top}\mathsf J_4e
+ &=\sum_{i,j=0}^4C_{ij}\mu_i\mu_j
+ \le\sum_{i,j=0}^4C_{ij}\tau_i\tau_j
+ =b_D^{\top}\mathsf J_4b_D,\\
+\max_{e\in\mathcal C_D}e^{\top}\mathsf J_4e
+ &=b_D^{\top}\mathsf J_4b_D
+ =:\mathcal K_D.
+\end{aligned}
+$$
+
+取 $\xi\equiv1$ 或 $\xi\equiv-1$ 即达到此界。这求出了共享误差集合上的最大值，而不仅是矩阵上界；真实核误差只是该集合中的一个成员。对每组固定的 $N,L$，五个矩与 $\mathcal K_D$ 都是有理数。这一步计算用到了实际的 $M=4$ 逆矩阵；半正定本身并不蕴含逐项为正。
+
+对前述 $N=L=0$ 例，精确积分给出
+
+$$
+\begin{aligned}
+b_D&=\left(\frac{1670604911}{11174042880},
+           \frac{700643407}{4190266080},
+           \frac{1224383071}{7449361920}\right)^{\top},\\
+\mathcal K_D
+ &=\frac{17674711289416249763}{70233319284794265600}
+ <\frac{13}{50}<\mathcal H_4<\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+这里 $\mathcal H_4$ 采用上表的四个区间及分配量。共享集合的精确最大值约为 $0.25165707$，保留小数点后八位。这在完全相同的锚点中点下改进了证书，并未求出真实锚点误差。
+
+**每个 Gram 截断处都由同一常符号达到最坏能量（手工推导）。** 半正定序控制能量，却不保留单个非对角条目的大小关系。为推广精确等式，令 $C_M=U^{\top}\mathsf J_MU$，指标为 $0\le i,j\le4$。对整数 $4\le s\le M\le t$，定义
+
+$$
+\begin{aligned}
+p_i(s,t)&=(C_s)_{ii}-(C_t)_{ii},&
+\ell(s,t)&=\min_{i,j}\left\{(C_t)_{ij}
+                          -\frac{p_i(s,t)+p_j(s,t)}2\right\},\\
+(C_M)_{ij}&\ge\ell(s,t).
+\end{aligned}
+$$
+
+事实上，$0\preceq C_M-C_t\preceq C_s-C_t$。对半正定矩阵 $E$，有 $|E_{ij}|\le\sqrt{E_{ii}E_{jj}}\le(E_{ii}+E_{jj})/2$。此处其对角条目至多为 $p_i(s,t)$，因而得到所述下界，无须假设逐项单调。
+
+再用一个有限矩阵覆盖全部更大的截断点。M.6.3 的 Gram 尾界给出 $0\preceq A-A_T\preceq(B/T)I$，其中 $B=181/144$。令
+
+$$
+\begin{aligned}
+L_T&=(A_T+(B/T)I)^{-1},&
+p_i^{\mathrm{tail}}&=\bigl[U^{\top}(\mathsf J_T-L_T)U\bigr]_{ii},\\
+\ell_T^{\mathrm{tail}}
+ &=\min_{i,j}\left\{(C_T)_{ij}
+                    -\frac{p_i^{\mathrm{tail}}+p_j^{\mathrm{tail}}}2\right\}.
+\end{aligned}
+$$
+
+对 $M\ge T$，有 $L_T\preceq\mathsf J_M\preceq\mathsf J_T$。对 $U^{\top}(\mathsf J_T-\mathsf J_M)U$ 应用同一条目界，即得 $(C_M)_{ij}\ge\ell_T^{\mathrm{tail}}$。下表所需的矩阵均为有理矩阵：先形成 $A_m=\sum_{1\le j<m}v_jv_j^{\top}/[j(j+1)]$，求其三阶逆矩阵，再计算上述最小值。末列给出有理数下界，并非小数估计。
+
+| 覆盖的截断点 | 所计算的量 | 下界 |
+| --- | --- | --- |
+| $M=4$ | $\min_{i,j}(C_4)_{ij}$ | $666/1000$ |
+| $M=5$ | $\min_{i,j}(C_5)_{ij}$ | $660/1000$ |
+| $M=6$ | $\min_{i,j}(C_6)_{ij}$ | $596/1000$ |
+| $M=7$ | $\min_{i,j}(C_7)_{ij}$ | $756/1000$ |
+| $8\le M\le12$ | $\ell(8,12)$ | $187/1000$ |
+| $12\le M\le24$ | $\ell(12,24)$ | $202/1000$ |
+| $24\le M\le48$ | $\ell(24,48)$ | $381/1000$ |
+| $48\le M\le96$ | $\ell(48,96)$ | $468/1000$ |
+| $96\le M\le192$ | $\ell(96,192)$ | $510/1000$ |
+| $M\ge192$ | $\ell_{192}^{\mathrm{tail}}$ | $116/1000$ |
+
+因此，对每个整数 $M\ge4$，$C_M$ 的每个条目都大于 $1/10$。重复上述非负矩论证，对每个固定的非负多项式宽度 $D$ 得到
+
+$$
+\mathcal K_{D,M}:=\max_{e\in\mathcal C_D}e^{\top}\mathsf J_Me
+                =b_D^{\top}\mathsf J_Mb_D\qquad(M\ge4).
+$$
+
+两种常符号仍达到最大值，包括退化情形 $D=0$。准备好 $b_D$ 后，每次 Gram 更新只需求一个有理二次型。对上面相同的 $N=L=0$ 中点，精确有理代入给出 $19/100<\mathcal K_{D,192}<1/5<1/4<\mathcal K_{D,4}$；新值约为 $0.19517067$，四舍五入至小数点后八位。这个下降针对已认证的共享误差集合，并非未知的真实误差。
+
 **少一个法平面，只需三十一次能量比较。** 在旧排列中删去 $d_1^\perp$。其余平面在该平面上的截线只有七条不同直线：法向量的后二坐标分别沿 $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$。七条中心直线分出 $14$ 个区域；逐平面添加时的新区域数等于限制排列的区域数，故删去后剩 $76-14=62$ 个区域，成 $31$ 对相反区域。也可直接计数：新排列有 $18$ 条交轴，其中 $9,6,3$ 条分别属于 $2,3,4$ 个平面，故区域数为 $2+2[9+2\cdot6+3\cdot3]=62$。用下节同一法向量构造、只保留 $d_2,\ldots,d_{11}$，即得到至多 $31$ 个能量值；系数为零时仍然适用。旧的 $38$ 项表也仍有效，只会保留额外候选。
+
+**四维误差在每个截断都由常号达到最大值（手工推导）。** 增加第五个 Nyman 函数后，误差空间变成四维，余数周期从 $12$ 升到 $60$。先算出首个格拉姆截断的精确最大值，再用一致正性覆盖所有后续截断。为与上文的三维矩阵区分，定义
+
+$$
+\begin{aligned}
+v_j^{(5)}&=\left(\frac{j\bmod k}{k}\right)_{k=2}^5,&
+A_M^{(5)}&=\sum_{j=1}^{M-1}\frac{v_j^{(5)}(v_j^{(5)})^{\top}}{j(j+1)},&
+\mathsf J_M^{(5)}&=(A_M^{(5)})^{-1}\quad(M\ge5),\\
+V_5(x)&=\sum_{j=1}^{60}v_j^{(5)}x^{j-1},&
+S(x)&=P_3(x)P_4(x)P_5(x),&
+g_5(x)&=\frac{P_{60}(x)}{S(x)}.
+\end{aligned}
+$$
+
+因为 $P_3,P_4,P_5$ 两两互素且都整除 $P_{60}$，$g_5$ 是多项式；在 $[0,1]$ 上分子与分母都为正，故 $g_5>0$。每个坐标满足 $V_{5,k}=R_kP_{60}/P_k$，其中 $R_k(x)=\sum_{r=1}^{k-1}rx^{r-1}/k$。因此共同因子消去后，最高次数只有八次：
+
+$$
+\begin{aligned}
+V_5(x)&=g_5(x)U_5a_8(x),&
+a_8(x)&=(1,x,\ldots,x^8)^{\top},\\
+U_5&=\operatorname{diag}(1/2,1/3,1/4,1/5)
+\begin{pmatrix}
+1&2&4&5&6&5&4&2&1\\
+1&4&7&10&12&11&8&5&2\\
+1&4&10&15&18&17&14&8&3\\
+1&4&10&19&25&26&20&11&4
+\end{pmatrix},\\
+\mathsf J_5^{(5)}&=\frac1{18}
+\begin{pmatrix}
+252&-36&-180&15\\
+-36&360&-144&-150\\
+-180&-144&720&-390\\
+15&-150&-390&625
+\end{pmatrix}.
+\end{aligned}
+$$
+
+最后一个矩阵直接乘以定义中的四项格拉姆和即得单位矩阵。令 $C_5=U_5^{\top}\mathsf J_5^{(5)}U_5$。逐行最小值给出一个有限有理正性证书：
+
+$$
+\left(\min_{0\le j\le8}(C_5)_{ij}\right)_{i=0}^8
+ =\frac1{18}(21,72,108,108,123,81,54,27,21)^{\top}.
+$$
+
+特别地，每项至少为 $7/6$，从而 $V_5(x)^{\top}\mathsf J_5^{(5)}V_5(y)>0$ 对所有 $x,y\in[0,1]$ 成立。这依赖实际逆矩阵及其系数，不能只由半正定性推出。
+
+现在允许任意非负可积宽度 $D$，并定义
+
+$$
+\begin{aligned}
+\mathcal C_D^{(5)}&=\left\{\int_0^1D(x)V_5(x)\xi(x)\,dx:
+                 \xi\text{ measurable},\ |\xi|\le1\right\},&
+b_D^{(5)}&=\int_0^1D(x)V_5(x)\,dx,\\
+\mu_i&=\int_0^1Dg_5x^i\xi\,dx,&
+\tau_i&=\int_0^1Dg_5x^i\,dx\quad(0\le i\le8).
+\end{aligned}
+$$
+
+与三维情形一样，$e=U_5\mu$、$b_D^{(5)}=U_5\tau$ 且 $|\mu_i|\le\tau_i$。于是
+
+$$
+e^{\top}\mathsf J_5^{(5)}e
+ \le\sum_{i,j=0}^8(C_5)_{ij}\tau_i\tau_j
+ =(b_D^{(5)})^{\top}\mathsf J_5^{(5)}b_D^{(5)},\qquad
+\max_{e\in\mathcal C_D^{(5)}}e^{\top}\mathsf J_5^{(5)}e
+ =(b_D^{(5)})^{\top}\mathsf J_5^{(5)}b_D^{(5)}.
+$$
+
+常号 $\xi\equiv\pm1$ 达到等号。若 $D$ 不几乎处处为零，每个求和差项都非负，等号特别迫使 $|\mu_0|=\tau_0$。因为 $g_5>0$，这又迫使 $\xi$ 在测度 $D(x)\,dx$ 下几乎处处为同一个符号；因此最大化向量恰为 $\pm b_D^{(5)}$。
+
+把上文的拉普拉斯端点改用 $p=60$，取 $D=(\mathcal U_NH_{60,L}^+-\mathcal L_NH_{60,L}^-)/2$，就得到有理多项式宽度及有理最大值。实际锚点及同一端点中点满足
+
+$$
+q^{(5)}=\int_0^1V_5\frac{K}{P_{60}}\,dx,\qquad
+\widehat q^{(5)}=\frac12\int_0^1V_5
+ (\mathcal U_NH_{60,L}^++\mathcal L_NH_{60,L}^-)\,dx,\qquad
+q^{(5)}-\widehat q^{(5)}\in\mathcal C_D^{(5)}.
+$$
+
+最粗的 $N=L=0$ 情形已有完全显式的检验：
+
+$$
+\begin{aligned}
+D_0(x)&=\frac{60-2x-\sum_{r=2}^{59}x^r}{240},\\
+b_{D_0}^{(5)}&=\frac1{240}\sum_{j=1}^{60}v_j^{(5)}
+ \left(\frac{60}{j}-\frac2{j+1}-\sum_{r=2}^{59}\frac1{j+r}\right),\\
+\frac{447}{500}&<(b_{D_0}^{(5)})^{\top}\mathsf J_5^{(5)}b_{D_0}^{(5)}
+ <\frac{179}{200}.
+\end{aligned}
+$$
+
+其精确有理值约为 $0.89474832$，保留小数点后八位。这个最大值针对整个共享集合；真实核误差只是其中一个成员。下面进一步证明每个后续截断都有同样形式的精确最大值。
+
+**四维系数在全部截断处一致为正（手工推导）。** 首截断计算还能升级成每次更新都精确的证书。令
+
+$$
+\begin{aligned}
+C_M^{(5)}&=U_5^{\top}\mathsf J_M^{(5)}U_5,&
+B_5&=\sum_{k=2}^5\left(\frac{k-1}{k}\right)^2=\frac{6829}{3600},\\
+A^{(5)}&=\sum_{j=1}^{\infty}\frac{v_j^{(5)}(v_j^{(5)})^{\top}}{j(j+1)},&
+0&\preceq A^{(5)}-A_T^{(5)}\preceq\frac{B_5}{T}I.
+\end{aligned}
+$$
+
+尾界来自 $\lVert v_j^{(5)}\rVert_2^2\le B_5$ 及 $\sum_{j\ge T}1/[j(j+1)]=1/T$。$A_5^{(5)}$ 正定，因为前四个余数向量线性无关；以后添加的都是半正定项。在前面端点定义 $p_i(s,t),\ell(s,t),L_T,\ell_T^{\mathrm{tail}}$ 中，分别代入 $U_5,A_M^{(5)},\mathsf J_M^{(5)},B_5$，并把指标改为 $0\le i,j\le8$；所得下界记为 $\ell_5(s,t)$ 与 $\ell_5^{\mathrm{tail}}(T)$。同一个半正定夹逼证明逐项下界，完全不要求系数随截断单调。
+
+| 覆盖的截断 | 计算量 | 严格下界 |
+| --- | --- | --- |
+| $5\le M\le15$ | $\min_{5\le m\le15}\min_{i,j}(C_m^{(5)})_{ij}$ | $1048/1000$ |
+| $16\le M\le24$ | $\ell_5(16,24)$ | $435/1000$ |
+| $24\le M\le48$ | $\ell_5(24,48)$ | $242/1000$ |
+| $48\le M\le96$ | $\ell_5(48,96)$ | $965/1000$ |
+| $96\le M\le192$ | $\ell_5(96,192)$ | $982/1000$ |
+| $192\le M\le384$ | $\ell_5(192,384)$ | $991/1000$ |
+| $M\ge384$ | $\ell_5^{\mathrm{tail}}(384)$ | $551/1000$ |
+
+每行只需定义中的有限有理格拉姆和、四阶逆矩阵及九阶系数矩阵；最后一行对 $A_{384}^{(5)}+(B_5/384)I$ 求逆。因而这张有限表覆盖所有整数 $M\ge5$，并给出 $(C_M^{(5)})_{ij}>1/5$。由于 $g_5>0$ 且 $a_8$ 的坐标非负，实际核也在整个 $[0,1]^2$ 上严格为正。
+
+于是对每个固定的非负可积宽度 $D$，前面的非负矩论证及等号条件在每个截断都成立：
+
+$$
+\begin{aligned}
+\mathcal K_{D,M}^{(5)}
+ &:=\max_{e\in\mathcal C_D^{(5)}}e^{\top}\mathsf J_M^{(5)}e
+   =(b_D^{(5)})^{\top}\mathsf J_M^{(5)}b_D^{(5)}\quad(M\ge5),\\
+\mathcal K_{D,M}^{(5)}
+ &\downarrow(b_D^{(5)})^{\top}(A^{(5)})^{-1}b_D^{(5)}.
+\end{aligned}
+$$
+
+若 $D$ 不几乎处处为零，最大化向量仍恰为 $\pm b_D^{(5)}$；$D=0$ 时集合退化为零向量。极限也由同样两个向量达到：逆矩阵连续收敛，故可对每个固定误差取极限，并用常号取得界。预备好 $b_D^{(5)}$ 后，每次格拉姆更新只需求一个有理二次型。对同一个 $D_0$ 和中点，精确代入给出
+
+$$
+\frac7{10}<\mathcal K_{D_0,384}^{(5)}<\frac{701}{1000}
+ <\frac{447}{500}<\mathcal K_{D_0,5}^{(5)}.
+$$
+
+新最大值约为 $0.70016145$，保留小数点后八位。单调性始终固定同一个宽度与中点；提高精度后仍须重新计算中点与求解能量。这是共享误差集合的手工精确最大化，不是实际锚误差的测量，也不是独立的 RH 证明。上文的 $31$ 次与 $38$ 次比较表仍只用于 $K=4$。
 
 ## M.6.2 用法平面枚举全部顶点
 
@@ -562,6 +888,41 @@ $$
 $$
 
 固定任意正有理容差 $\eta$，增大 $N,L$ 直到右端严格小于 $\eta^2$，就得到 $M_0=4$ 的正余量；随后固定该锚点，原有 Gram 截断预算保证有限停止。这里锚点精度可在固定胞元截断下收敛；它与中心化方案相比改变了中点和误差集合，不能沿用旧的求解能量，也不把包络能量当作实际误差。
+
+对 $J=1$ 的共享核备选界，还须固定有理分割与正分配量。因 $C_{\mathcal P}\succeq0$ 固定，逆序关系使 $\mathcal H_M$ 单调不增，并收敛到 $\operatorname{tr}(A^{-1}C_{\mathcal P})$。定义
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{shared}}
+ &:=\min\{\mathcal E_M^{\mathrm{Lap}},\mathcal H_M\},&
+\mathcal S_M^{\mathrm{shared}}
+ &:=\mathcal E_M^{\mathrm{shared}}+\vartheta_M\mathcal F_M,\\
+\mathcal E_M^{\mathrm{shared}}
+ &\downarrow\min\{\mathcal E_\infty^{\mathrm{Lap}},
+                    \operatorname{tr}(A^{-1}C_{\mathcal P})\},&
+\mathcal S_M^{\mathrm{shared}}
+ &\downarrow\mathcal E_\infty^{\mathrm{shared}}.
+\end{aligned}
+$$
+
+其中 $\mathcal E_\infty^{\mathrm{shared}}$ 表示上一行的最小值。两项能量界控制同一个真实锚误差，因此能量分拆与有限停止论证可直接将 $\mathcal E_M^{\mathrm{sp}}$ 换为 $\mathcal E_M^{\mathrm{shared}}$；在 Gram 截断公式中使用 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$ 即可。极限值是已证上界，未必等于真实能量或共享误差集合上的精确最大值。最小值不超过 $\mathcal E_M^{\mathrm{Lap}}$，故原有精度保证仍然成立。改动 $N,L$ 会改变中点，须重算 $\mathcal F_M$；改动分割或分配量后，也须先固定新数据才能使用单调性。
+
+
+对同一固定的 $D$，精确最大值 $\mathcal K_{D,M}$ 不超过前面的任一预算：区间包络包含 $\mathcal C_D$，面板矩阵界也适用于 $\mathcal C_D$ 的每个成员。将固定的首截断上界替换为当前最大值，定义
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{pos}}
+ &:=\mathcal K_{D,M},&
+\mathcal S_M^{\mathrm{pos}}
+ &:=\mathcal E_M^{\mathrm{pos}}+\vartheta_M\mathcal F_M,\\
+\mathcal S_M^{\mathrm{pos}}
+ &\downarrow b_D^{\top}A^{-1}b_D.
+\end{aligned}
+$$
+
+固定锚点时，逆序性使 $\mathcal K_{D,M}$ 单调不增，$A_M\to A$ 给出所述极限。沿用上面的有限停止式，改取 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$ 即可。极限锚点项是 $\mathcal C_D$ 在 $A^{-1}$ 能量下的精确最大值，未必等于真实误差。当 $N,L\to\infty$ 时，$\int_0^1D\,dx\to0$，于是五个非负矩与 $\mathcal K_D$ 均趋零，任意正容差最终都有正锚点余量。精度改变后仍须重新计算中点与 $\mathcal F_M$，再固定数据使用停止式。
+
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="同一 Gram 矩阵下的尾部包络（手工推导）"}
 取 $J=2$、$m_1=49/72$、$h_1=1/72$。正项对数级数给出 $2/3\le\log2\le25/36$，所以这些参数合法。此时只有三个尾部坐标线段和一条对数线段非零，恰有 $14$ 个几何顶点、$7$ 对相反顶点。实际矩阵及最大值为

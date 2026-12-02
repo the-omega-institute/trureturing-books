@@ -247,7 +247,7 @@ $$
 
 ### 完整 Poisson 标记下的轨道回返松弛 {#ou-native-poisson-return-relaxation}
 
-`ARGUED` 隐去一个始终不重抽的零点标记后，原生源状态能否在指令历元趋向均匀，而路径仍保留该标记的记忆？答案是可以。固定一条完整有限有符号轨道或完整射线轨道 $O$，大小为 $d$，始终保留全部 64 地址、严格守卫与地址重数。下文给出历元回返的精确慢首项、同一源保持钟的 Abel 回返首项，以及一个有界跳跃读数的非零长期平均协方差。全部结论在固定轨道上条件化；没有对不同轨道交换极限。
+`ARGUED` 隐去一个始终不重抽的零点标记后，原生源状态能否在指令历元趋向均匀，而路径仍保留该标记的记忆？答案是可以。固定一条完整有限有符号轨道或完整射线轨道 $O$，大小为 $d$，始终保留全部 64 地址、严格守卫与地址重数。下文给出历元回返的精确慢首项、同一源保持钟的 Abel 回返首项，以及一个有界跳跃读数的非零长期平均协方差；[真实时间的逐点证明](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)给出相同慢首项。全部结论在固定轨道上条件化；没有对不同轨道交换极限。
 
 **先确定实际标记尾。** 沿用[完整有符号 Poisson 准备](ch03-s04-poisson-preparations-and-clock-readouts.md)，固定 $a>0$、$u\in\mathbb R$。若正纵坐标 $\lambda$ 的重数为 $m_\lambda$，则绝对标记的质量为
 
@@ -348,7 +348,7 @@ $$
 \end{aligned}
 $$
 
-这是 Abel 时间平均的首项；以下证明不作逐点锐衰减的 Tauberian 推断。
+这是 Abel 时间平均的首项；[逐点回返](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)由真实时长层的独立乘积估计证明，以下 Abel 证明不承担 Tauberian 推断。
 
 **精确持时变换。** 令 $Q_z(t)_{xy}$ 为从 $x$ 以时长 $t$ 到 $y$ 的单步概率，逐一累加地址。每个 $Q_z(t)$ 对称且行和为 $f_{O,z}(t)$。定义
 
@@ -404,7 +404,7 @@ $$
 \sim\frac{\tau_{\min}}{\bar m_O}q(T).
 $$
 
-用 $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ 直接控制差即可，不需谱矩。所有拉普拉斯积分和标记求和因转移概率有界且 $\sum\alpha_\lambda=1$ 可交换。顶层连通时，一致正谱隙还给 $\mathcal A_\alpha(s)=O(s)$；此结论同样没有给出逐点时间衰减率。
+用 $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ 直接控制差即可，不需谱矩。所有拉普拉斯积分和标记求和因转移概率有界且 $\sum\alpha_\lambda=1$ 可交换。顶层连通时，一致正谱隙还给 $\mathcal A_\alpha(s)=O(s)$；其逐点指数界另由[停止乘积证明](appendix-h-native-pointwise-return.md#ou-native-pointwise-boundaries)给出。
 
 ### 源状态松弛之后仍可见的跳跃记忆 {#ou-native-window-memory}
 
@@ -429,7 +429,7 @@ $$
 
 第二式的证明只需将第一式乘以 $J_h(0)$，以有界收敛取期望，再用条件均值 $h/m_z$，减去无条件均值的平方。因此无需假定逐点混合或非算术持时，也不把 Cesàro 协方差误作逐点极限。原完整多标记律在非恒定时长轨道上给严格正值：有限和微分得 $m'_z=-\operatorname{Var}_z(\tau)<0$，两种 $\alpha$ 都保留全部标记。常时长例外、单标记准备或边界 $\kappa=0$ 时方差为零；一般准确判据是 $m_{\kappa\lambda}$ 在所用 $\alpha$ 下是否几乎处处恒定。
 
-这给[持久后验](#ou-native-persistent-posterior-detail)与[平稳路径记忆](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory)一个显式观测后果：历元回返超额与 Abel 回返平均消失，并不使相隔很远的跳跃窗失去共同标记。结论针对完整射线与固定轨道；圆弧体注册可隐藏跳跃，不同轨道也没有共同正的时长下界。源保持规则、正权 $w$、增益 $\kappa$、时间准备及物理钟校准都是既定 `MODEL` 合同。RH 提供算术谱的位置，不选择这些动力学合同，也不由此推出物理统一。
+这给[持久后验](#ou-native-persistent-posterior-detail)与[平稳路径记忆](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory)一个显式观测后果：历元与[真实时间逐点回返](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)的超额消失，并不使相隔很远的跳跃窗失去共同标记。结论针对完整射线与固定轨道；圆弧体注册可隐藏跳跃，不同轨道也没有共同正的时长下界。源保持规则、正权 $w$、增益 $\kappa$、时间准备及物理钟校准都是既定 `MODEL` 合同。RH 提供算术谱的位置，不选择这些动力学合同，也不由此推出物理统一。
 
 <a id="ou-native-censored-epoch-filter-detail"></a>
 
