@@ -10,6 +10,10 @@ $$
 
 `ARGUED` 在局部平面取 $N=1$，$h$ 为欧氏度量，$\beta=\kappa(x\,dy-y\,dx)/2$。三点依次是 $(0,0),(a,0),(a,a)$，闭合边为直达路的逆向。各地的驻留钟等速，而正向减反向的返回时差恰为 $\kappa a^2$。平均光行时为 $(2+\sqrt2)a/c$。若同样绕行 $n$ 次，两项都乘以 $n$。把总平均光行时限制为 $T$，则总时差至多为 $|\kappa|caT/(2+\sqrt2)$，随弧缩小而趋零。若要在此模型中维持固定的非零时差，所需总平均光行时至少按 $1/a$ 增长。
 
+<a id="ou-c7-regional-clock-experiments"></a>
+
+`ARGUED` 读数都集中在两端时，空间分辨率取决于实验怎样采样路径。在一段静止导轨上，[匀速穿越](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-static-lapse-radar-through-clocks)只测出钟速的空间平均，[逐格改变规定的速度](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-static-lapse-clock-cell-reconstruction)可以测出每格的平均钟速。让钟自由运动，[高能穿越](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-free-through-clock-lapse-histogram)测出各钟速占据的雷达长度。若钟速曲线只有一座峰且两坡严格单调，[两端发射的折返回波](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-return-clock-abel-location)还能定位每个钟速所在的位置。[第二道势垒](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-two-barrier-free-clock-blind-region)可能遮住中间一段。
+
 <a id="ou-c7-radar-moving-clock-inverse"></a>
 
 **在光路上添一只可带回来的钟，能恢复沿途的钟速吗？** `MODEL` 从 $p$ 沿一条固定的无自交导路布置一族可即时反光的终点。每次比较同一条路线从 $p$ 到 $q$ 的一段。一次反光事件的去程发射和回程接收都由起点钟记时，读数为 $\tau_e,\tau_r$。定义雷达距离 $r=c(\tau_r-\tau_e)/2$ 和雷达时间 $s=(\tau_r+\tau_e)/2$。沿路积分未来光段公式，并统一起点钟的零时刻，得到
