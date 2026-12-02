@@ -65,9 +65,44 @@ $$
 
 平面最近对由第一球冠的短弧边界点与第二球冠的投影弦取得。对数导数由 $-\cot(\nu/2-\epsilon)$ 项支配，故平面最优倾角恰为零。 [有限倾角和精确平面式](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
 
+## 怎样同时选择两条探针和实验室标架？ {#ou-fiber-shared-single-rotor-frame}
+
+在同一旋子制备中读取 $Rj,Rk$，两转角球仍以恒等与绕 $i$ 的半转为中心，半径分别为 $\alpha-t,\pi-\alpha-t$。实验室的三条坐标轴共用于两条报告。把两份六坐标报告的最大绝对差最小化，得到该标架的清洁盒距。再在所有标架上取最大值，记为 $D_{\rm best}(\alpha,t)$。
+
+### 任意正交标架的首阶系数 {#ou-fiber-joint-frame-linear}
+
+两个球在 $t=0$ 时接触于绕 $i$ 的 $\pm\alpha$ 转角。记接触列为 $p_\sigma=R_i(\sigma\alpha)j$ 和 $r_\sigma=R_i(\sigma\alpha)k$，$\sigma=\pm1$。对任意实验室标架令 $N_i(x)=\inf_{z\in\mathbb R}\|x+zi\|_\infty$。固定标架的联合盒距除以 $2t$ 的极限是
+
+$$
+\min_{\sigma=\pm1}\max\{N_i(p_\sigma),N_i(r_\sigma)\}.
+$$
+
+两个已测列确定完整旋转。最近报告对的相对转动为 $O(t)$，两中心距离的微分要求沿 $i$ 的归一化分量绝对值至少为一。若相对扰动写为 $\xi i+A p_\sigma+B r_\sigma$，两列的一次变化为 $\xi r_\sigma-Bi$ 和 $-\xi p_\sigma+Ai$。两个多余的 $i$ 分量可独立调整，所以出现商范数。取所需径向速度略大于一并对称扰动两个球面报告，最后让余量趋零，可达到此界。 [任意标架的下界与构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297555412)
+
+令 $d=\operatorname{dist}(2\alpha,(\pi/2)\mathbb Z)$。最优首阶系数为 $\cos(d/2)$。将 $i$ 对准一条坐标轴，在其垂直平面内，把坐标轴相位取在两接触标架模 $\pi/2$ 的最短弧中点。两个接触标架离最近轴均为 $d/2$。若任意标架在两个接触点都超过该值，每个接触点必有一条报告方向距某个坐标轴小于 $d/2$。跨接触方向之间的射影夹角距 $\{0,\pi/2\}$ 至少为 $d$，与角距三角不等式矛盾。
+
+### 有限角间隙的中心带和两侧 {#ou-fiber-joint-frame-finite}
+
+两接触测地线上的试验对也给出有限上界 $2\sin t\cos(d/2)$。对每个固定 $\alpha\in[\pi/8,7\pi/8]$，充分小的 $t>0$ 下有等号。在 $[3\pi/8,5\pi/8]$ 选原生轴向列。在其余中心带内绕 $i$ 将实验室标架转 $\pi/4$。转后 $jk$ 块的两个非对角元之差的一半读取 $2ab\cos(\pi/4)-(a^2-b^2)\sin(\pi/4)$，其中 $a,b$ 是旋子的实部和 $i$ 分量。横向项在该读数中消去。在正接触附近，两个球的角预算分别给出该读数的上界和下界，差恰为 $2\sin t\cos(\alpha-\pi/4)$。负接触由带符号置换处理。对 $\alpha>\pi/2$，交换两球并左乘半转，归到 $\pi-\alpha$ 的计算。 [中心带的精确有限值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297632925)
+
+当 $0<\alpha<\pi/8$ 时，所有 $0<t\le\alpha$ 都严格低于 $2\sin t\cos\alpha$。要达到测地线试验的上界，标架中必须有 $j$ 或 $k$ 坐标线。只需将第二球的试验旋子 $a+bi$ 换成 $\sqrt{a^2-x^2}+bi+xj$，即可保持同一转角预算并缩小所有饱和差值。若令 $x$ 与 $t$ 同阶，并同时允许沿 $j$ 或 $k$ 和两个符号作扰动，邻近这些标架的一致下界给出损失 $\Theta(t^2)$。固定原生标架的展开给出同阶上界。交换两球得到 $\alpha>7\pi/8$ 的对应陈述。 [有限严格损失](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297700724) · [二阶损失](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297786872)
+
+### 允许非正交探针时 {#ou-fiber-joint-probe-spacing}
+
+把 $j,k$ 换成 $i^\perp$ 内夹角为 $\delta\in(0,\pi)$ 的两个单位方向。两个报告依旧确定共同旋转。横向扰动到两条报告法向分量的线性映射有行列式绝对值 $\sin\delta$，所以首阶商范数仍可独立取到。最佳标架的系数为
+
+$$
+\cos(d_\delta/2),
+\qquad
+d_\delta=\min_{\eta\in\{0,\delta,-\delta\}}
+\operatorname{dist}(2\alpha+\eta,(\pi/2)\mathbb Z).
+$$
+
+三个相位差来自跨接触选择同一探针或交换探针。若探针夹角也可校准，取 $\delta$ 为 $2\alpha$ 模 $\pi/2$ 在 $[\pi/4,3\pi/4)$ 内的代表，便达到系数一，并有 $\sin\delta\ge1/\sqrt2$。若两旋转的相对转角为 $\theta$，两组报告的盒距 $D$ 满足 $6D^2\ge4\sin^2(\theta/2)(1-|\cos\delta|)$，所以该探针选择同时给出统一的旋转恢复误差界。 [非正交探针和条件数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297876739)
+
 ## 怎样核定有限次自适应曝光的闭误差阈值？ {#ou-fiber-finite-adaptive-threshold}
 
-固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。实际临界线零点的制备采用经典 RH。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。
+固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。对实际零点，[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出临界线坐标。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。
 
 一份报告前缀对某个候选是否可行，可以枚举重置位置并检验单位相位与报告误差不等式。若还剩 $m$ 次曝光，把前缀称为失败状态的充要条件是，每种下一设置都能续出一份进入失败状态的报告。剩余次数为零时，失败恰为前缀对两个候选均兼容。对固定设置，续报的绝对值至多 $1+\epsilon$。相位集合紧致，重置切分有限，闭误差约束也保留于极限，所以每层失败状态都是闭集。空前缀的失败预算是闭射线 $[E_n,\infty)$，确定辨别要求 $\epsilon<E_n$。当列坐标为实代数数时，报告与单位相位约束为多项式关系，可由实闭域量词消元求得代数端点 $E_n$。若给定有界角位移，这一步还能纳入精确代数的余弦约束。 [有限次失败状态和闭端点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292591359)
 
@@ -83,6 +118,41 @@ $$
 例如两列等幅 $b=1/\sqrt2$ 时，用整数端点递归和 Arb 包围圆弧坐标，可以在一次隐藏重置、五次曝光下核定 $0.185<E_5/b<0.212501$。下界使用向外包围的 160 个相位圆弧，上界使用相位 $2\pi j/128$（$0\le j<128$），将坐标舍入到分母 $10^{12}$ 并以 Arb 核验舍入误差。点网格在归一化误差 $0.2125$ 时已无法辨别。 [相位点与圆弧的有限递归](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292805895)
 
 对互反高度，若两列幅值为 $a\ge b>0$ 并令 $\rho=b/a$，必要时整体反转某一候选的相位向量，把两候选的反号置于小列。把报告按各列幅值归一化后，大列的误差半径是 $\rho\epsilon/b$，小列是 $\epsilon/b$。因此归一化锐阈值 $E_n/b$ 随 $\rho$ 非增，并连续延伸至大列相位报告精确的 $\rho=0$。归一化误差约束对两参数连续，失败预算闭集的极限保留了 $\rho=0$ 的临界端点。在精确大列、一次隐藏重置的条件下，五次曝光能保证辨别任意归一化预算 $\epsilon/b<1/\sqrt{10}$。先查询大列确定一行的幅值。若该行幅值较大，在同一行查询两列。幅值偏小则转到另一行。闭误差的强弱分支让每次仍兼容两候选的读数变化都消耗可追踪的重置次数。 [增益比的单调性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [五次策略](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
+
+## 用一次符号比较读出共同素数相位 {#ou-shared-phase-cycle-agreement}
+
+`MODEL` 在同一试验内，将同一深度二双侧门字作用两次。初始射线 $[x]$ 取十二条射线之一，其代表元为 $1,i,j,k$ 和 $1\pm i\pm j\pm k$，三个符号独立选取。用 $Y_x$ 表示这条射线与两个后继射线两两正交的事件。取 $0<\epsilon\le1$，将六个门偏移相对于六维环面上归一化 Haar 测度的密度设为 $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$。六个时钟共用正零点纵标 $g$，令 $A=g\log(77/6)$。载波相位为 $\theta_p=g\log p$，故 $\theta_2+\theta_3-\theta_7-\theta_{11}=-A$。以实际相位 $t=\theta+v$ 换元，密度中的余弦成为 $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$。正交事件关于各个相位是偶函数，故
+
+$$
+\Pr(Y_x=1\mid A,\phi)=P_0+\epsilon h_x\cos(A-\phi),\qquad
+P_0=384/4096=3/32,\qquad h_k=-h_1=D/2,\quad D=(\sqrt2-1)^2/\pi^4 .
+$$
+
+最后一个系数关系比较 $[k]$ 与 $[1]$。按二倍角符号因子个数归组，两标架在 Walsh 收缩中的整数系数分别为 $(0,0,128,0,0)$ 与 $(0,0,-128,0,0)$。[深度二的四相位计数](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail) · [整数枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/1ec35a2af690c88b639d0bc6eb5e7b1478bc803a/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
+
+同一次试验取参考载波 $B$。独立于两个载波抽取设定角 $\phi$，记 $m_j=\mathbb E e^{ij\phi}$。给定载波与设定角时，保持上述门概率，另用独立随机数生成均值为 $\cos(B-\phi)$ 的参考符号 $R$。唯一报告的比特是 $R=2Y_x-1$ 是否成立。`ARGUED` 条件符号均值相乘，再用积化和差公式，对设定角取平均后，一致概率为
+
+$$
+\tfrac12+(P_0-\tfrac12)\Re(e^{iB}\bar m_1)
++\tfrac{\epsilon h_x}{2}\bigl[\cos(A-B)+\Re(e^{i(A+B)}\bar m_2)\bigr].
+$$
+
+若 $m_1=m_2=0$，匹配参考 $B=A$ 在每个高度都保留标架概率差 $\epsilon D/2$。失谐参考 $B=A+g\log2$ 给出 $\epsilon D\cos(g\log2)/2$。门与参考均使用同一 $g,\phi$。取第 $1,2,6,7,11$ 个正纵标的素数二相位，沿用使这两个矩为零的正权重，独立抽取一次作为设定角，即可实现上述消去。[五个真实纵标的相位制备](appendix-a-transfer-spectrum.md#ou-five-prime-station-registers)
+
+若要求在该余弦参考族中，对任意两个载波角都得到单一标架的一致概率 $1/2+(\epsilon h_x/2)\cos(A-B)$，且 $P_0\ne1/2$、$\epsilon h_x\ne0$，则上述两个矩都必须为零。固定 $B$ 改变 $A$ 迫使 $m_2=0$，再改变 $B$ 迫使 $m_1=0$。正权离散设定至少有三个不同的角。令 $z_j=e^{i\phi_j}$，以 $\sqrt{w_j}(1,z_j,z_j^2)$ 为各行的矩阵有三个正交归一的列。只有三行时，各行亦正交归一，故 $w_j=1/3$，不同 $z_j$ 的比值均为本原三次单位根。反过来，任一旋转后的等权正三角形均可实现。若只取两标架的概率差，共同的一阶矩项相消，面向任意 $A,B$ 的充要条件为 $m_2=0$。最少只需两点，权重相等，角度之差为 $\pi/2$ 模 $\pi$。这是因为两个单位复数的正权均值为零时，它们必为等权对跖点。两种最少设定数均针对上述一致比特及载波变化范围。
+
+在设定律有误差时，遍历两个载波角，条件标架差相对理想值的最大绝对误差恰为 $\epsilon D|m_2|/2$。若两点的权重为 $w,1-w$，角距为 $\pi/2+\delta$，则 $|m_2|^2=(2w-1)^2+4w(1-w)\sin^2\delta$。将 $w-(1-w)e^{2i\delta}$ 取模平方即可得到。
+
+对失谐参考在 $0<g<T$ 内按解析重数和权重 $w_g=(g/T)^2(1-g/T)^2$ 求平均，令 $Z_T=\sum w_g>0$。冻结的临界线输入给出 $2^\rho=\sqrt2\,e^{ig\log2}$。在附录 C.1 的尖截断估计中取素数二，分部求和并用 $\int_0^1u^2(1-u)^2\,du=1/30$，即得平均概率差
+
+$$
+-\frac{\epsilon D T\log2}{120\pi\sqrt2\,Z_T}
++O\!\left(\frac{\epsilon D\log^2(3T)}{Z_T}\right),\qquad T\to\infty .
+$$
+
+固定取 $\phi=0$ 时，附录 D 的失谐标架概率差还含有 $\epsilon D\cos(g\log(5929/18))/2$，因为 $2(77/6)^2=5929/18$。对共用的设定角求平均，$m_2=0$ 在每个高度都消去这一项。固定设定角再对高度求平均时，因 $5929/18$ 严格介于整数 $329$ 与 $330$ 之间，这一项只贡献陆道余项。两种读数因此有相同的素数二首项。[固定设定角的比较](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
+
+`NUM` 取 $T=284$、$\epsilon=1$，目录中 128 个舍入纵标的匹配和失谐概率差分别为 $0.000880682046370391$ 和 $-0.000142560778390712$。固定设定角的失谐概率差为 $-0.000168862902638948$。这些数值对应指定重复门读出的概率差。要由它们推出两条物理路线的用时相等，仍需建立实测时钟之间的关系。[冻结的 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [尖截断估计](appendix-c.md#尖截断的陆道和) · [舍入输入](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [推导与有限窗口读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
 
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
@@ -172,7 +242,7 @@ $$
 
 ## 重置右相位后要重复多少次曝光？ {#ou-fiber-clock-exposure-resets}
 
-`ARGUED` 在固定尺度 $s=\lambda/2$，四种单门设置经符号校正，读取 $uW(h)^{\mathsf T}$ 的四项。这里 $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$，$u$ 是单位相位向量。把两行的设置分别记为 $A,B$ 和 $C,D$。至多有 $r$ 个重新制备边界，每个区段内相位固定，跨边界可重新选择相位。对实际零点采用经典 RH 作为条件。 [临界线读数与原生曝光](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+`ARGUED` 在固定尺度 $s=\lambda/2$，四种单门设置经符号校正，读取 $uW(h)^{\mathsf T}$ 的四项。这里 $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$，$u$ 是单位相位向量。把两行的设置分别记为 $A,B$ 和 $C,D$。至多有 $r$ 个重新制备边界，每个区段内相位固定，跨边界可重新选择相位。对实际零点应用同一经典 RH 定理。 [临界线读数与原生曝光](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
 
 若候选含相异互反高度 $xy=s^2$，则两高度的第一列反号，第二列同号，列幅值分别为 $k,j>0$。同一区段内，若某行读齐两列，而两个互反候选的报告完全一致，该行的相位分量必同时为零。区段至多读三种设置时，将相位取在缺项所在行的轴上。该行最多读一列，可用相位符号使报告一致。因而边界已记录时，至少要有一个区段读齐四项。周期顺序 $A,C,B,D$ 取 $3r+4$ 次即可，任意更短序列都可分为每段至多三次。
 

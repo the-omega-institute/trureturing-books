@@ -191,7 +191,7 @@ $$
 **极小圆弧体无源流群等价（$\sim_\Omega$）与“一次正交即空间、两次正交即时间”实验卡（`heap-equivalence-double-orthogonality`）。** 在外边界对径点粘合（紫色外球壳 `κ = 0 · 对径点粘合`）的射影四元数转动向量球内，中心 $\mathbf{q}_0 = [1:0:0:0]$ 出发沿青色首段弧抵达青色同心内壳 $\kappa = 1/2$ 上的琥珀色当前站 $\mathbf{q}_1 = [1:r\mathbf{u}]$（$r = 1$ 时对应 $\perp^1$ 空间切面），再沿品红色第二步倍弧 $\mathbf{q}_1 \to \mathbf{q}_2 = [\mathbf{q}_1, \mathbf{q}_0, \mathbf{q}_1]$ 闭合至 $\kappa = 0$ 外边界 $\mathbf{q}_2 = [0:\mathbf{u}]$（$\perp^2$ 完整时间拍）；紫色虚线圆弧与圆珠同步画出平移对搬运后的等保真三点 `[q₀, g, h]`（锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]）。
 :::
 
----
+[三个切面的观测历史与素数幂采样](ch15-s05-s02-prime-octant-records.md#ou-prime-octant-itinerary)
 
 ## 15.5.3 三维真太极克利福德—霍普夫流形与 64 卦双侧旋子模 4 整除门分裂 {#sec-ou-ch15-5-3}
 

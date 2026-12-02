@@ -6,13 +6,13 @@ Three orthogonal cuts give the one-eighth spherical cell $\mathcal{E}_{1/8}$ in 
 
 Smith and coauthors and Tsiokos establish Euclidean tiling results for `Spectre` and `Chair44`, respectively. Their matching rules and hierarchies motivate an unfolding model for the proposed Taiji–Klein solenoid cell $\mathcal K_{\mathrm{sol}}$. Closing and embedding the cell and defining how to read out a full Euclidean tiling remain open. See the cut-and-project windows in [§35.6](ch39-s05-pisot-clifford-rauzy.md), the solenoidal lifts in [§31.5](ch39-s32-holographic-arc-manifold-and-solenoid-unity.md), and the rational projective ternion background in [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md).
 
-Enforcing our four-tier epistemic contract at pinned `trureturing@dev` commit `97ee7a9e55ad`, we demarcate every claim upfront: unifying `Spectre`, `Chair44`, and the intrinsic *Taiji* Klein-solenoid prototile into the topological-frustration unfolding triad $\mathfrak{A}_\Omega$ is designated **`MODEL` (interpretive model)** ([@def-ch30-spectre-chair44-klein-solenoid-duality]); eight pure `OmegaMath` theorems with strictly empty transitive axiom closure (lockfile `declarations[<gid>].axioms = []` and zero axioms in the strict kernel, earning the blue **`LEAN ✓ · Axiom-free`** badge) are grouped in [@thm-ch30-spectre-klein-omega-axiom-free-anchors], paired with twelve frozen theorems covering projective circle overlap–spread unity and the Cayley unit circle, $2\times 2$ integer determinant multiplicativity and Cayley–Hamilton, continued-fraction convergent determinants, Minkowski cut-and-project model sets, Tribonacci Rauzy three-branch self-coverage and null frontier measure, the universal solenoid throat transition 1-cocycle, circle double-cover section obstruction and history lifting, and two-step golden-helix orientation restoration without state repetition in [@thm-ch30-spectre-klein-cut-project-double-cover-anchors] (green **`LEAN ✓`**); equilateral `Tile(1, 1)` reduction, the periodic $\mathcal{K}^2$ glide-reflection quotient, the chord-normal separation of S/Z arcs, the `Mystic` unimodular matrix $\mathbf{M} = \begin{pmatrix}7&6\\1&1\end{pmatrix}$ with Pell invariant $(S_n - 3M_n)^2 - 15M_n^2 \equiv 1$, and the $7$-octant $24$-panel count of `Chair44` carry **`manual derivation` / `NUM`** ([@ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit]); and `Hat`/`Spectre`, $\mathbb{C}^2$ solenoidal cohomology, and the 2026 `Chair44` enumeration are isolated in [@rem-ch30-spectre-chair44-baake-sadun-literature] (**`Literature` / `OPEN`**), while fractal-horizon entanglement scaling, continuum 4D gravity, horizon unitarity, and wormhole–entanglement duality remain strictly **`OPEN`** ([@prob-ch39-p2e-fractal-horizon], [@prob-ch34-gravity-dynamics-and-coupling], [@prob-appendix-d-time-horizon], [@conj-er-equals-epr]).
+Frozen declarations give identities for closed chains, matrices and double covers. The literature establishes the aperiodicity of the Spectre and Chair44. The nine-type strip counterexample and the inradius criterion are manual derivations. Reading a full Euclidean tiling from a Taiji–Klein solenoid cell is a MODEL whose construction remains OPEN. [@thm-ch30-spectre-klein-omega-axiom-free-anchors] · [@thm-ch30-spectre-klein-cut-project-double-cover-anchors] · [@rem-ch30-spectre-chair44-baake-sadun-literature]
 
 ---
 
-## 30.9.1 Klein Stripes from the Flat Parent Tile and S-Arc Matching in the Spectre {#sec-ch30-9-1}
+## 30.9.1 Klein Stripes and S-Arc Matching {#sec-ch30-9-1}
 
-We first record the eight strictly zero-axiom `OmegaMath` theorems at pinned `trureturing@dev` commit `97ee7a9e55ad` (with lockfile `declarations[<gid>].axioms = []` and zero axioms in the strict kernel, each carrying the blue **`LEAN ✓ · Axiom-free`** badge) anchoring the `[1:1]` self-dual waist rational 2-jet, orthogonal triad excess, doubled Hurwitz core norm four, FRACTRAN post-halting stability, and simplicial two-cochain exactness:
+The lockfile identifies the version of these eight OmegaMath declarations. [{commit}](trureturing:)
 
 ::: {.theorem #thm-ch30-spectre-klein-omega-axiom-free-anchors title="Zero-Axiom Self-Dual Waist Rational 2-Jet, Orthogonal-Triad Excess, Hurwitz Core Doubled Norm Four, FRACTRAN Post-Halting Stability, and Simplicial Two-Cochain Exactness" lean="D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
 Across the zero-axiom rational jet calculus, Bargmann–Gram geometry, Hurwitz lattice and FRACTRAN machine, and simplicial coboundary modules of `OmegaMath`, the following three groups of eight axiom-free propositions hold:
@@ -28,44 +28,50 @@ Across the zero-axiom rational jet calculus, Bargmann–Gram geometry, Hurwitz l
 Clause 1 reduces by finite integer cross-multiplication under `Jet2.Equivalent` and `IntRatio.Equivalent`; Clause 2 checks `u.doubled.normSq = 2 * 2 = 4` across the finite constructors of `Hurwitz.Core` and inducts on `extra : Nat` once halted; Clause 3 cancels alternating coboundary terms via `G.Laws` to obtain $d_1 d_0 = 0$ and $d_2 d_1 = 0$, inducts on finite closed vertex chains for loop vanishing, and witnesses choice-free exactness via $e(x, y) := F(\mathrm{base}, x, y)$ and $d_1 H_2 + H_3 d_2 = \mathrm{id}$. The full proof is checked by the Lean kernel.
 :::
 
-Start with the equal-edge member of the Smith et al. family `Tile(a,b)`, then consider the lab's Klein-bottle stripes. Inside the twelfth-cyclotomic ring $\mathbb{Z}[\zeta_{12}] = \mathbb{Z}[\zeta_6] \oplus \hat{\mathbf{i}}\mathbb{Z}[\zeta_6]$ (Minkowski-embedded into $\mathbb{C}^2 \cong \mathbb{R}^4$), the closed $14$-step boundary walk of each polykite monotile ($\sum_{m=1}^{14}\Delta z_m = 0$, discrete counterpart [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)) uses two orthogonal hexagonal channels with **$8$ even-parity base-channel edges** and **$6$ $90^\circ$-rotated ($\hat{\mathbf{i}}$-multiplied) odd-parity orthogonal-channel edges** ($8 + 6 = 14$ edges). On the irrational $\sqrt{3}$ wings, under `OmegaCircleClosure` fidelity $\kappa(a, b) = \frac{b^2}{a^2 + b^2}$, both the `Hat = Tile(1, √3)` ($\kappa = \frac{3}{4}$, $\operatorname{spread} = \frac{1}{4}$) and the `Turtle = Tile(√3, 1)` ($\kappa = \frac{1}{4}$, $\operatorname{spread} = \frac{3}{4}$) **require mirror-reflected tiles in golden-ratio fourth-power proportion $1 : \varphi^4$** ($\varphi^4 = \frac{7+3\sqrt{5}}{2}$, irrational reflected share $\frac{1}{1+\varphi^4} = \frac{3-\sqrt{5}}{6} \approx 12.73\%$, e.g. $1$ reflected tile per $7$-/$8$-hat metacluster) to tile the plane; only when the quadratic surd $\sqrt{3}$ collapses onto the **`[1:1]` self-dual Taiji waist** ($a : b = 1 : 1,\; \kappa = 1 - \kappa = \frac{1}{2}$, locked by [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)) do the two wings merge into the pure-rational equilateral $14$-gon `Tile(1, 1)`:
+The Smith et al. family Tile(a,b) has eight $a$ edges and six $b$ edges. The model readout $\kappa(a,b)=b^2/(a^2+b^2)$ gives $\kappa=3/4$ for the Hat with $(a,b)=(1,\sqrt3)$, $\kappa=1/4$ for the Turtle with $(a,b)=(\sqrt3,1)$ and $\kappa=1/2$ for the flat parent Tile(1, 1), whose $14$ edges are unit length. Walking once around the boundary gives zero total displacement. The discrete closed-chain identity appears in [@thm-ch30-spectre-klein-omega-axiom-free-anchors].
 
 $$
 \begin{aligned}
-\mathrm{Hat}\;\mathrm{Tile}(1, \sqrt{3})\;\Bigl(\kappa = \tfrac{3}{4}\Bigr) \;\oplus\; \mathrm{Turtle}\;\mathrm{Tile}(\sqrt{3}, 1)\;\Bigl(\kappa = \tfrac{1}{4}\Bigr) &\;\xrightarrow{\;a : b \,\to\, [1 : 1]\;}\; \mathrm{Tile}(1, 1)\;\Bigl(\kappa = 1 - \kappa = \tfrac{1}{2},\; 8 + 6 = 14\;\text{equal edges}\Bigr), \\
-T_1(x, y) \;=\; (x + \ell_\parallel,\, -y), \qquad T_2(x, y) \;=\; (x,\, y + \ell_\perp), &\qquad T_1 T_2 T_1^{-1} \;=\; T_2^{-1} \;\Longrightarrow\; \mathbb{E}^2 / \langle T_1, T_2\rangle \;\cong\; \mathcal{K}^2.
+& T_1(x,y)=(x+\ell_\parallel,-y),\\
+& T_2(x,y)=(x,y+\ell_\perp),\\
+& T_1T_2T_1^{-1}=T_2^{-1},\\
+& \mathbb E^2/\langle T_1,T_2\rangle\cong\mathcal K^2.
 \end{aligned}
 $$
 
-Flat-edged `Tile(1, 1)` admits a periodic mixed-hand tiling. In the construction shown in the lab, the fundamental translation cell consists of one positive-handed tile and one mirror image. The glide reflection $T_1(x,y)=(x+\ell_\parallel,-y)$ and transverse translation $T_2(x,y)=(x,y+\ell_\perp)$ satisfy $T_1T_2T_1^{-1}=T_2^{-1}$, giving these stripes the compact Klein-bottle quotient $\mathbb E^2/\langle T_1,T_2\rangle\cong\mathcal K^2$. The same flat tile also admits homochiral aperiodic tilings (Smith et al., literature result).
+Flat Tile(1, 1) admits a periodic mixed-hand tiling. The lab builds a translation cell from one tile and its mirror. In the display, $\ell_\parallel,\ell_\perp>0$. The translation subgroup is generated by $T_1^2$ and $T_2$. Taking the quotient by the glide as well gives the Klein bottle. The same flat tile also admits homochiral aperiodic tilings (Smith et al., literature result).
 
-Smith and coauthors obtain the strictly chiral aperiodic `Spectre` by modifying the edges of the flat parent tile. The lab uses two tangent Taiji semicircular arcs to illustrate local matching. Let $t\in[0,1]$ be the coordinate along the unit chord, $h_\sigma(t)$ the signed height of the S-arc normal to the chord, and $\sigma\in[0,1]$ the scale factor. The S-arc is $(t,h_\sigma(t))$, and reflection across the chord gives the Z-arc $(t,-h_\sigma(t))$. The half-turn $(t,y)\mapsto(1-t,-y)$ takes the S-arc to itself. The mirror separation is measured at matched chord coordinates.
+Smith and coauthors obtain the strictly chiral aperiodic Spectre by modifying the edges of the flat parent. The lab illustrates local matching with the signed heights of two semicircular lobes. Let $t\in[0,1]$ be the coordinate along the unit chord, $h_\sigma(t)$ the signed normal height of the S-arc and $\sigma\in[0,1]$ the height scale. Reflection in the chord sends $(t,h_\sigma(t))$ to the Z-arc $(t,-h_\sigma(t))$. The half-turn $(t,y)\mapsto(1-t,-y)$ preserves the original profile. Write $d_\sigma(t)$ for the normal separation at the same chord coordinate.
 
 $$
-h_\sigma(1-t)=-h_\sigma(t), \qquad \max_{t\in[0,1]}\lvert h_\sigma(t)-(-h_\sigma(t))\rvert=\frac{\sigma}{2}.
+\begin{aligned}
+& h_\sigma(1-t)=-h_\sigma(t),\\
+& d_\sigma(t)=2|h_\sigma(t)|,\\
+& \max_{t\in[0,1]}d_\sigma(t)=\frac{\sigma}{2}.
+\end{aligned}
 $$
 
-The profiles meet at $t=0,\tfrac12,1$ and reach the maximum separation at $t=\tfrac14,\tfrac34$. At $\sigma=0$ they coincide along the whole chord. At $\sigma>0$ they separate everywhere else. Each unscaled semicircle has radius $\tfrac14$, so the area between the profiles is $2\int_0^1 |h_\sigma(t)|\,dt=\sigma\pi/8$. The full tiling result uses the actual matching rules and substitution hierarchy in the literature.
+The ideal profiles meet at $t=0,\tfrac12,1$ and reach the maximum separation at $t=\tfrac14,\tfrac34$. At $\sigma=0$ they coincide along the chord. For $\sigma>0$ the signed difference changes sign, giving a gap on one lobe and an overlap on the other. Each unscaled semicircle has radius $\tfrac14$, so the absolute area between the profiles is $2\int_0^1|h_\sigma(t)|\,dt=\sigma\pi/8$. Approximating each lobe by four segments preserves the maximum matched-coordinate separation $\sigma/2$. The absolute area between the polylines before the stage applies its transforms is $\sigma\sqrt2/4$. The full tiling result uses the actual matching rules and substitution hierarchy in the literature.
 
 The chiral and topological bifurcation across `Tile(a, b)`, flat `Tile(1, 1)`, and curved-arc `Spectre` is summarized below:
 
 | Monotile variant and channel ratio | Fidelity reading $\kappa$ | Reflected-tile share | Tiling result and model reading of structural time |
 | --- | --- | --- | --- |
-| **`Hat` `Tile(1, √3)` / `Turtle` `Tile(√3, 1)`** | $\frac{3}{4}$ and $\frac{1}{4}$ (off-waist) | Mandatory $1 : \varphi^4$ reflected share ($\frac{3-\sqrt{5}}{6} \approx 12.73\%$) | Aperiodic quasicrystal, but heterochiral mixture |
+| **Hat / Turtle** | $3/4$ and $1/4$ | Mixed hands | Aperiodic (Smith et al., literature result) |
 | **Flat-edged self-dual `Tile(1, 1)`** | $\mathbf{\frac{1}{2}}$ (`[1:1]` self-dual waist) | Each hand has share $\frac12$ in the exhibited stripes | The stripes have a glide reflection and Klein-bottle quotient $\mathcal K^2$ ($\Delta\tau=0$ is a MODEL reading) |
 | **`Spectre`** | $\mathbf{\frac12}$ (fidelity of the flat parent) | Strictly homochiral | No nonzero translation period (Smith et al., literature result). $\Delta\tau>0$ is a MODEL reading with derivation OPEN |
 
 The first card compares the periodic stripes of the flat tile with the S/Z-arc mismatch at the same seam.
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="tile11-klein-stripes-to-spectre-s-arc-lock" height="540"}
-**Periodic Klein stripes and the S/Z-arc mismatch (`tile11-klein-stripes-to-spectre-s-arc-lock`).** At $\sigma=0$ the left panel shows the mixed-hand stripes. The square of the glide $g$ belongs to the translation lattice $\Lambda$. Increase the arc height scale $\sigma$ to see the reflected arcs separate at the selected seam. The strip plot shows its mismatch area $\sigma\pi/8$, and the right panel shows the same-hand comparison.
+**Periodic Klein stripes and S/Z arcs.** At $\sigma=0$ the left panel shows the mixed-hand stripes. The square of the glide $g$ belongs to the translation lattice $\Lambda$. The ink axis and arrow always refer to the flat reference. The arrow shows one glide step of length $\ell_\parallel$, along the positive $x$ direction chosen in the formulas above. Increasing $\sigma$ lifts the mirrored tiles in the drawing, with a same-hand comparison on the right. Both drawings space the meshes apart and use four line segments per half-arc. Some stage readouts and the full lab's plot give the absolute area $\sigma\pi/8$ between the ideal profiles.
 :::
 
 ---
 
-## 30.9.2 The `7 + 1 = 8` Mystic Cluster, Its Incidence Matrix, and Orientation Signs Across Levels {#sec-ch30-9-2}
+## 30.9.2 The Mystic Substitution and Strip Translation Groups {#sec-ch30-9-2}
 
-We next assemble the twelve general frozen theorems at pinned `trureturing@dev` commit `97ee7a9e55ad` (each carrying the green **`LEAN ✓`** badge) certifying projective circle closure, $2\times 2$ unimodular integer algebra, cut-and-project and Rauzy fractal windows, the universal solenoid throat cocycle, circle double-cover sheet reversal, and two-step helical orientation restoration:
+The next declarations concern circle closure, integer matrices, cut-and-project, solenoid lifts and double covers.
 
 ::: {.theorem #thm-ch30-spectre-klein-cut-project-double-cover-anchors title="Circle Overlap–Spread Unity & Cayley Circle, 2x2 Determinant & Cayley–Hamilton & Convergent Determinant, Minkowski Cut-and-Project & Rauzy Null Frontier, Universal Solenoid Cocycle, and Double-Cover Two-Step Orientation Restoration" lean="D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant D5/S1/Scale/MinkowskiModelSet.minkowski_model_set_spec D5/S3/Geometry/Rauzy/TribonacciRegularClosure.rauzyFractal_prefix_cover D5/S3/Geometry/Rauzy/TribonacciNullBoundary.rauzyFractal_frontier_volume_zero D5/S1/Solenoid/ThroatTransitionCocycle.three_lift_difference_cocycle D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift D5/S3/CompletionDynamics/GoldenMobius/GoldenHelixParityReadout.golden_helix_two_step_orientation_complete_state_distinct"}
 Across the frozen projective-circle, $2\times 2$ integer matrix and continued-fraction, cut-and-project and Rauzy fractal, universal-solenoid, and double-cover dynamics modules, the following four groups of twelve theorems hold:
@@ -93,7 +99,11 @@ The **cross-dimensional aperiodic unfolding triad** $\mathfrak A_\Omega=(\mathrm
 1. **Planar substitution and the scale throat (MODEL).** The matrix on the left counts single tiles $S$ and two-tile compounds $M$ in the `Spectre` substitution. The matrix on the right counts them by sign when each parent-to-child step reverses relative orientation. The model compares this discrete reversal to passage through a Klein scale throat.
 
    $$
-   \mathbf{M} \;:=\; \begin{pmatrix}7 & 6 \\ 1 & 1\end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z}), \qquad \boldsymbol{\Sigma}_{\mathrm{Klein}} \;:=\; \begin{pmatrix}\mathbf{0} & \mathbf{M} \\ \mathbf{M} & \mathbf{0}\end{pmatrix}.
+   \begin{aligned}
+   & \mathbf M=\begin{pmatrix}7&6\\1&1\end{pmatrix}\in\mathrm{SL}(2,\mathbb Z),\\
+   & \boldsymbol\Sigma_{\mathrm{Klein}}
+   =\begin{pmatrix}\mathbf 0&\mathbf M\\\mathbf M&\mathbf 0\end{pmatrix}.
+   \end{aligned}
    $$
 
 2. **Three-dimensional chair comparison.** The undecorated `Chair44` carrier $C_3=[0,2]^3\setminus(1,2]^3$ has seven unit cubes and $24$ unit-square panels. In the doubled chair, a translated central child fills the inward notches of the seven outer children. The literature supplies the contact rules and frame lock for the relief-marked `Chair44`.
@@ -101,9 +111,10 @@ The **cross-dimensional aperiodic unfolding triad** $\mathfrak A_\Omega=(\mathrm
 3. **Tiling readout from an unfolded Klein cell (MODEL / OPEN).** Suppose the proposed cell $\mathcal K_{\mathrm{sol}}$ gives rise to an extended configuration $X$ and a chirality-preserving readout $\pi_\parallel^\chi$ takes $X$ to a decorated tiling $\mathcal T$ of all of $\mathbb E^d$ ($d\in\{2,3\}$). A continuous Euclidean image of a compact cell is compact, so producing a full tiling requires additional unfolding structure. The **projection hierarchy hypothesis** requires $\mathcal T$ to determine its level partitions uniquely and equivariantly under translation. The supertiles are bounded and have disjoint interiors within each level, and supertiles containing arbitrarily large open balls occur across the hierarchy. We show that
 
    $$
-   \mathcal T=\pi_\parallel^\chi(X)\text{ satisfies the projection hierarchy hypothesis}
-   \quad\Longrightarrow\quad
-   (\mathcal T+p=\mathcal T\ \Longrightarrow\ p=0).
+   \begin{aligned}
+   & \mathcal T=\pi_\parallel^\chi(X),\\
+   & \mathcal T+p=\mathcal T\ \Longrightarrow\ p=0.
+   \end{aligned}
    $$
 
    To apply the conclusion to an undecorated tiling, its translation periods must also preserve the decorations. Translation-equivariant recovery of the decorations from the underlying tiling suffices. Klein-bottle nonorientability $w_1(\mathcal K)\ne0$ motivates the model. The cell's closure and embedding in the proposed lift, the unfolding and readout, the identification with either actual tiling, and the derivation of structural time $\Delta\tau>0$ remain OPEN.
@@ -113,16 +124,20 @@ In the `Spectre` hierarchy described by Smith and coauthors and by Baake, Gähle
 
 $$
 \begin{aligned}
-\operatorname{Tr}(\mathbf{M}) &\;=\; 7 + 1 \;=\; \mathbf{8}, \qquad \det(\mathbf{M}) \;=\; 7\cdot 1 - 6\cdot 1 \;=\; \mathbf{+1}, \qquad \mathbf{M}^2 - 8\mathbf{M} + \mathbf{I}_2 \;=\; \mathbf{0}_2, \\
-\mu_\pm &\;=\; 4 \pm \sqrt{15}\;\;(\mu_+\mu_- = 1), \qquad \boldsymbol{\Sigma}_{\mathrm{Klein}}\begin{pmatrix}\mathbf{v}_+ \\ \mathbf{v}_-\end{pmatrix} \;=\; \begin{pmatrix}\mathbf{M}\mathbf{v}_- \\ \mathbf{M}\mathbf{v}_+\end{pmatrix}, \qquad \boldsymbol{\Sigma}_{\mathrm{Klein}}^2 \;=\; \begin{pmatrix}\mathbf{M}^2 & \mathbf{0} \\ \mathbf{0} & \mathbf{M}^2\end{pmatrix}.
+& \operatorname{tr}(\mathbf M)=8,\qquad \det(\mathbf M)=1,\\
+& \mathbf M^2-8\mathbf M+\mathbf I_2=\mathbf 0_2,\\
+& \mu_\pm=4\pm\sqrt{15},\qquad \mu_+\mu_-=1,\\
+& \boldsymbol\Sigma_{\mathrm{Klein}}
+\binom{\mathbf v_+}{\mathbf v_-}
+=\binom{\mathbf M\mathbf v_-}{\mathbf M\mathbf v_+},\\
+& \boldsymbol\Sigma_{\mathrm{Klein}}^2
+=\begin{pmatrix}\mathbf M^2&\mathbf 0\\\mathbf 0&\mathbf M^2\end{pmatrix}.
 \end{aligned}
 $$
 
 The trace $7+1=8$ echoes the octant count in [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md). The determinant $\det(\mathbf M)=1$ gives unit product for the two eigenvalues $\mu_+=4+\sqrt{15}\approx7.872983$ and $\mu_-=4-\sqrt{15}\approx0.127017$. The signed matrix $\boldsymbol{\Sigma}_{\mathrm{Klein}}$ exchanges relative orientation signs at each step. After two steps the sign recurs at a new level, with dominant count growth factor $\mu_+^2=31+8\sqrt{15}$. Reading the steps as $360^\circ$ and $720^\circ$ is a MODEL analogy. Continuous circle lifting and the discrete helical state have their own theorems ([@thm-ch30-spectre-klein-cut-project-double-cover-anchors]).
 
-**Signed substitution and spatial aperiodicity (manual derivation).** In the Klein deck group, $T_1T_2T_1^{-1}=T_2^{-1}$, while $T_1^2$ and $T_2$ are both nonzero translations. Orientation reversal itself is thus compatible with periodicity. Even all nine ordered child words from the experiment and genuinely reversing frames at successive levels can be realized by a planar tiling with a translation period.
-
-Use RULES in the laboratory's main.js and denote its nine metatile types by $\Gamma,\Delta,\Theta,\Lambda,\Xi,\Pi,\Sigma,\Phi,\Psi$. Delete only the null slot of the $\Gamma$ rule (its original third slot remains identifiable from the parent type). The nine nonempty words in slot order are as follows.
+**A periodic counterexample with all nine child words (manual derivation).** The square of the Klein stripe glide is a nonzero translation. Even recognizable ordered child words and reversing parent-to-child frames can coexist with a translation period. Read the lab's nine rules in slot order as a substitution $\sigma$, dropping only the third, empty slot of the $\Gamma$ rule. [The lab's RULES](https://github.com/the-omega-institute/trureturing-books/blob/06e8efd21c3ff5129fdd334732e7b5353318fcad/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js#L374-L386)
 
 | Parent | Child word |
 | --- | --- |
@@ -136,60 +151,84 @@ Use RULES in the laboratory's main.js and denote its nine metatile types by $\Ga
 | $\Phi$ | $\Psi\Delta\Psi\Phi\Sigma\Pi\Phi\Gamma$ |
 | $\Psi$ | $\Psi\Delta\Psi\Phi\Sigma\Psi\Phi\Gamma$ |
 
-Give $\Gamma$ width $m=\sqrt{15}-3$ and each of the other eight types width $1$, and let $\mu=4+\sqrt{15}$. Since $7+m=\mu$ and $6+m=\mu m$, each word exactly subdivides its parent's interval enlarged horizontally by $\mu$. The nine words are distinct and each contains precisely one $\Gamma$, at its end. Cutting immediately after each $\Gamma$ therefore recovers the parent type and boundaries uniquely from the row. Repeating this recognition uses a finite neighborhood at any fixed level and commutes with translations.
+Give $\Gamma$ width $m=\sqrt{15}-3$ and each of the other eight types width $1$. Set $\mu=4+\sqrt{15}$. Each word ends in its only $\Gamma$, preceded by six or seven long tiles. The identities $6+m=\mu m$ and $7+m=\mu$ make each word fill its parent's interval expanded horizontally by $\mu$. Cutting at the right endpoint of each short tile recovers the parent intervals from the widths. The nine words are distinct, so the labels also recover the parent type. Repeating the rule recovers any fixed level and commutes with horizontal translation.
 
-Start with $\Delta$ and successively place the current level-$n$ $\Delta$ in the second slot of a larger $\Delta$. Each step gains a $\Xi$ of width $\mu^n$ on the left and at least one child of width $m\mu^n$ on the right. These nested intervals exhaust the real line. Taking the product of each interval with $[j,j+1]$ for every $j\in\mathbb Z$ yields a rectangular tiling of the entire plane by identical rows.
-
-Give each level-$n$ rectangle the local frame $(e_x,(-1)^ne_y)$ at its center and read its type in the $+x$ direction. The relative parent-child frame is the reflection $\operatorname{diag}(1,-1)$. Subdivision takes place in coordinates that stretch horizontally and reflect across the strip's midline. The frames and types can be marked inside the rectangles, with all base rectangles bearing the same hand. Count $\Gamma$ as $M$ (two primitive marks) and the other types as $S$ (one mark). The level-$n$ counts starting from $\Delta$ are exactly
+Start with $\Delta$ on $[0,1]$ and put the current $\Delta$ in slot two of an expanded parent $\Delta$ at each step. The nested level-$n$ interval has width $\mu^n$, and its left endpoint $L_n$ moves left by the width of the first child $\Xi$ at each step. The right endpoint advances by at least $m\mu^n$. The nested intervals thus exhaust the real line and define a two-sided row $R$. Write $P_1(R)$ for its first parent tiling. On a finite nested patch, recognizing one level replaces the child word by the preceding word with all widths multiplied by $\mu$, positioned at $L_{n+1}=\mu L_n-1$. Taking the union gives
 
 $$
-(S_n,M_n)^\mathsf{T}=\mathbf M^n(1,0)^\mathsf{T},\qquad T_n=S_n+2M_n.
+\begin{aligned}
+& L_n=-\frac{\mu^n-1}{\mu-1},\\
+& P_1(R)=\mu R-1.
+\end{aligned}
 $$
 
-Each child frame has the opposite sign to its parent, so $\boldsymbol\Sigma_{\mathrm{Klein}}$ governs the signed counts and the sign recurs after two levels. The identical-row construction keeps a common base hand and the nonzero period $(0,1)$ at every decorated level. A second construction takes row $j$ to be the image of the first row under $g^j$, where $g(x,y)=(-x,y+1)$. The type label travels with the tile, while the frame and reading arrow transform by $Dg^j$. Odd rows therefore read in the global $-x$ direction and have the opposite base hand to even rows. Reading along the transported arrows and cutting at terminal $\Gamma$ makes the parent partition equivariant under $g$. The relative sign stays $-1$ because both frames transform by the same $Dg^j$. The resulting decorated tiling has the orientation-reversing symmetry $g$ and the translation period $(0,2)$ from $g^2$. Both rectangular constructions preserve the nine words and the signed counts relative to each row's root frame. Actual Spectre tiles have specific shapes and edge-matching constraints.
+If $R+a=R$ for $a\ne0$, take $n$ with $m\mu^n>|a|$. The interior of any recognized level-$n$ interval $C$ meets the interior of the same-level interval $C+a$. They must coincide, which contradicts boundedness.
 
-**A geometric condition excluding translation periods (manual derivation).** Suppose a decorated tiling $\mathcal T$ uniquely determines partitions $\mathcal P_n(\mathcal T)$ into bounded supertiles with disjoint interiors, and every translation $p$ satisfies $\mathcal P_n(\mathcal T+p)=\mathcal P_n(\mathcal T)+p$. Suppose also that, for every $R>0$, some supertile $C$ at some level contains an open ball of radius greater than $R$. If $p\ne0$ were a period, choose $R=|p|/2$. The two balls in $C$ and $C+p$ overlap in their interiors. These same-level supertiles must therefore coincide. Iterating $C+p=C$ contradicts boundedness. Hence $\mathcal T$ has no nonzero translation period. The rectangular counterexample has supertiles of unbounded diameter whose inradii never exceed $1/2$.
+The unlabelled row also has no reflection symmetry. If $H_c(x)=2c-x$ preserves $R$, its center $c$ is unique because distinct reflections compose to a nonzero translation. Let $E$ be the right endpoints of the short tiles. Then $H_c(E)=E-m$, the set of their left endpoints. Thus $H_{c+m/2}$ preserves the parent boundaries $E$. Applying $x\mapsto(x+1)/\mu$ to the parent tiling gives a reflection of $R$ with center $c'=(c+m/2+1)/\mu$. Hence $c=c'$ gives
 
-The Spectre proof of Smith and coauthors uses the actual boundary matching and uniquely composed supertile hierarchy (arXiv:2305.17743v2, Theorem 5.1). Tsiokos's Chair44 proof uses integer lattice registration and a translation-equivariant parent partition. Successive normalization divides a period $p\in\mathbb Z^3$ by $2$, and $p/2^n\in\mathbb Z^3$ for every $n$ forces $p=0$ (arXiv:2609.19214v1, §7). If the proposed Klein unfolding readout satisfies the projection hierarchy hypothesis, the inradius criterion gives a separate way to exclude nonzero translations.
+$$
+c=\frac{1+m/2}{\mu-1}\in(0,1/2).
+$$
 
-The second card shows the substitution levels and their local frame signs.
+The center lies in the interior of the initial interval $[0,1]$. Reflection must preserve this interval, whose center is $1/2$.
+
+Take the product of the intervals of $R$ with a strip of unit height. Give each level-$n$ rectangle the centered frame $(e_x,(-1)^ne_y)$ and read labels in the $+x$ direction. The relative parent-child frame is the reflection $\operatorname{diag}(1,-1)$, and all base tiles have the same hand. Counting $\Gamma$ as an $M$ with two primitive marks and every other type as $S$ gives $(S_n,M_n)^\mathsf T=\mathbf M^n(1,0)^\mathsf T$ from the $\Delta$ seed. The relative sign reverses at each step and recurs after two. The signed counts therefore follow $\boldsymbol\Sigma_{\mathrm{Klein}}$.
+
+Let $T$ repeat the strip at every integer height. In $T_g$, put the image of the first strip under $g^j$ in row $j$, where $g(x,y)=(-x,y+1)$. Carry the labels, frames and reading directions with each strip. The odd rows read along $-x$, and the relative parent-child sign is still $-1$. Cutting after each short tile in its row’s reading direction recovers the same hierarchy. In both tilings, horizontal tile edges occur exactly at integer heights, so any period $(a,b)$ has $b\in\mathbb Z$. A period of the repeated rows, or a period of the glide rows with even $b$, requires $R+a=R$, hence $a=0$. Odd $b$ in the glide rows would require $R+a=-R$, giving a reflection of $R$. Conversely, every integer vertical shift is a period of the repeated rows, and even shifts of the glide rows come from $g^2(x,y)=(x,y+2)$. The full translation groups are
+
+$$
+\begin{aligned}
+\operatorname{Per}(T)&=\{0\}\times\mathbb Z,\\
+\operatorname{Per}(T_g)&=\{0\}\times 2\mathbb Z.
+\end{aligned}
+$$
+
+Both groups have rank one. The glide $g$ is itself an orientation-reversing symmetry of $T_g$. At every fixed level $n$ the row is a scaled translate of $R$ by iterating $P_1(R)=\mu R-1$. The group calculation applies at each level, with or without the frame and type marks.
+
+**A geometric condition excluding translation periods (manual derivation).** Suppose a tiling $\mathcal T$ determines a translation-equivariant hierarchy, with $\mathcal P_n(\mathcal T+p)=\mathcal P_n(\mathcal T)+p$. Suppose the supertiles are bounded, their interiors at each level are disjoint, and for every $r>0$ some supertile at some level contains an open ball of radius greater than $r$. If $p\ne0$ is a translation period, take $r=|p|/2$. The supertile $C$ containing that ball and the same-level supertile $C+p$ have overlapping interiors, so $C=C+p$. Iteration contradicts boundedness. The rectangular counterexamples have arbitrarily large supertile diameters and inradii at most $1/2$.
+
+The literature proof for the Spectre uses its actual edge matching and unique composition into supertiles. The Chair44 proof uses integer-lattice registration and a translation-equivariant parent partition. Successive normalization requires $p/2^n\in\mathbb Z^3$ for every $n\ge0$, forcing $p=0$. For the Taiji–Klein model, a readout tiling the whole space with the hierarchy above would exclude nonzero translations by the ball argument. Constructing that readout remains OPEN. [Smith et al., Theorem 5.1](https://arxiv.org/abs/2305.17743v2) · [Tsiokos, §7](https://arxiv.org/abs/2609.19214v1)
+
+The second card shows how the lab draws the finite substitution patches.
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="mystic-seven-plus-one-chiral-scale-flip" height="540"}
-**Mystic substitution and orientation signs across levels (`mystic-seven-plus-one-chiral-scale-flip`).** Step through $L\in\{0,1,2,3\}$ to see the accumulated determinant sign relative to the root frame alternate between $-1$ at odd levels and $+1$ at even levels. The world frame that aligns successive levels follows the same parity, so the displayed base tiles retain a common hand. The basis panel links independent frozen results on the matrix identities and two-step orientation restoration.
+**Mystic substitution and orientation signs.** At each $L\in\{0,1,2,3\}$ the card shows the $(S,M)$ counts and the outline color. Between integer levels $k$ and $k+1$, the counts refer to the assembling level $k+1$ while the outline still marks completed level $k$. A magenta outline marks an odd level with negative determinant relative to the root frame. The world frame has the same parity and cancels that sign, so the displayed base tiles all have one hand. The full lab also shows the plot of $S_L/M_L$ and the sources for the matrix identities.
 :::
 
 ---
 
-## 30.9.3 Contact Locking in the 3D Chair44 and the Taiji–Klein Unfolding Model {#sec-ch30-9-3}
+## 30.9.3 Chair44 Contacts and the Klein Throat {#sec-ch30-9-3}
 
-The epigraph asks whether "the Spectre is a two-dimensional projection, and there ought to be a three-dimensional counterpart, or something analogous to a Klein-bottle counterpart." `Chair44` supplies an independent result on aperiodic tiling in Euclidean three-space. The Taiji–Klein unfolding model proposes a possible geometric connection.
+Chair44 supplies an independent result on aperiodic tiling in Euclidean three-space. The Taiji–Klein model asks whether a common geometric construction can recover it and the Spectre.
 
 1. **The three-dimensional Euclidean monotile `Chair44` (literature result).** The Schmitt–Conway–Danzer convex biprism rules out pure translation periods but permits periodic stacks under a screw motion. Tsiokos's `Chair44` construction gives a strictly chiral strongly aperiodic monotile in three dimensions, excluding infinite-order Euclidean isometries, including translations and screw motions. Its carrier $C_3$ shares the eight-minus-one count of the octant decomposition in [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md). Removing $(1,2]^3$ takes away one unit cube and replaces three exterior panels with three newly exposed interior panels.
 
    $$
    \begin{aligned}
-   C_3 &\;:=\; [0, 2]^3 \setminus (1, 2]^3, \qquad \operatorname{Vol}(C_3) \;=\; 2^3 - 1^3 \;=\; \mathbf{7}\;\Bigl(\tfrac{7}{8}\;\text{octant share}\Bigr), \qquad F_\square(C_3) \;=\; 24 - 3 + 3 \;=\; \mathbf{24}, \\
-   \text{Literature enumeration}\qquad 2{,}388\;\text{raw contacts} &\;\longrightarrow\; \mathbf{44}\;\text{legal local contacts} \;\longrightarrow\; \mathbf{30}\;\text{realized}, \qquad \text{one valid assignment out of }3^7=2{,}187.
+   & C_3=[0,2]^3\setminus(1,2]^3,\\
+   & \operatorname{Vol}(C_3)=2^3-1=7,\\
+   & F_\square(C_3)=24-3+3=24.
    \end{aligned}
    $$
 
-   The carrier of `Superchair44` is $[0,4]^3\setminus(2,4]^3$. The seven unit cubes of the translated central child $[1,3]^3\setminus(2,3]^3$ fill the seven inward notches, one per outer child. The deleted corner $(2,4]^3$ of the parent stays empty. Tsiokos enumerates the contact rules with reliefs. The literature reports that mixing in a mirrored tile produces a contradiction in the second coordination shell and that only one of the $3^7$ homochiral assignments of outer frames relative to the central child is legal. Iterating the eight-child substitution gives $8^L$ base tiles.
+   The carrier of `Superchair44` is $[0,4]^3\setminus(2,4]^3$. The seven unit cubes of the translated central child $[1,3]^3\setminus(2,3]^3$ fill the seven inward notches, one per outer child. The deleted corner $(2,4]^3$ of the parent stays empty. Tsiokos enumerates the contact rules with reliefs. The literature reports that mixing in a mirrored tile produces a contradiction in the second coordination shell and that only one of the $3^7$ homochiral assignments of outer frames relative to the central child is legal. Iterating the eight-child substitution gives $8^L$ base tiles. Tsiokos reports the reduction from $2{,}388$ candidate contacts to $44$ legal local contacts, of which $30$ occur in the tilings.
 
 2. **The Taiji–Klein solenoid cell (MODEL / OPEN).** Gluing two Möbius strips gives a compact Klein bottle. The lab draws it with a figure-eight parametrization in $\mathbb R^3$ and tracks a normal along the regular throat loop. A closed Klein bottle embeds smoothly in $\mathbb R^4$ and in the lens space $L(4,1)$. Its nonorientability precludes a smooth embedding in $\mathbb R^3$ (see [§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)). The construction of the proposed $\mathcal K_{\mathrm{sol}}$, its embedding in $L(4,1)$ or a solenoidal lift, and its unfolding readout remain OPEN. The frozen transition cocycle for the universal solenoid satisfies the following identity ([@thm-ch30-spectre-klein-cut-project-double-cover-anchors]).
 
    $$
-   k_{\alpha\gamma}(u)=k_{\alpha\beta}(u)+k_{\beta\gamma}(u)\in\ker\pi_{\mathrm{sol}}.
+   \begin{aligned}
+   & k_{\alpha\gamma}(u)=k_{\alpha\beta}(u)+k_{\beta\gamma}(u),\\
+   & k_{\alpha\gamma}(u)\in\ker\pi_{\mathrm{sol}}.
+   \end{aligned}
    $$
 
    An extended configuration and readout satisfying the hierarchy hypothesis in §30.9.2 would yield a tiling with no nonzero translation period. The transition relation is an independent topological identity. The unfolding readout and throat dynamics remain open.
 
-The third card checks the undecorated `Chair44` carrier and its doubled chair cell by cell.
+The third card shows the plain chair assembly. The full lab checks its cover cell by cell.
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="chair44-seven-eighths-octant-superchair" height="540"}
-**The `7 + 1 = 8` assembly of seven-octant chairs (`chair44-seven-eighths-octant-superchair`).** Move $\lambda\in[0,1]$ to see the violet central child fit into the inward notches of the seven outer children. All eight children are off their seats for $0\le\lambda<1$. At $\lambda=1$ in the homochiral mode they cover the $56$ unit cubes of the doubled chair exactly.
+**Assembling seven-octant chairs.** For $0\le\lambda<1$ all eight carriers are offset from their seats. The full lab’s plot compares the $192$ exposed panels of the separated reference at $\lambda=0$ with the two assembly endpoints, at a constant total child volume of $56$. In the same-hand mode all eight seat at $\lambda=1$, forming a superchair with $96$ exposed unit-square panels. At the endpoint of the full lab's mirror mode, one outer chair has its flags reversed and is shifted out. The six other outer chairs and the central chair seat. Moving the outer chair breaks nine face contacts, exposing two panels per contact and bringing the total to $114$. The flags and displacement are drawing choices. Tsiokos enumerates the relief contacts.
 :::
-
-The linked lab’s seven-octant chair experiment (card 3) compares the two endpoints at $\lambda=1$. In the mirror-defect case, six outer chairs and the central chair are seated, while the magenta outer chair remains off its seat. The plot’s current marker shows $114$ exposed panels and the homochiral reference remains at $96$. Moving that outer chair removes nine face adjacencies, giving $96+2\cdot9=114$ exposed panels. The frame flags and displacement are model markers. The $2{,}388\to44\to30$ contact counts and the one-in-$2{,}187$ frame lock come from Tsiokos's enumeration.
 
 ::: {.example #ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit title="Quantitative Audit: Five-Step Spectre–Mystic Convergents, Exact Pell Invariant, and Cross-Dimensional Chair44 Ledger"}
 Integer matrix arithmetic checks the aggregated `Spectre` substitution counts. Unit cubes and their higher-dimensional counterparts check the undecorated chair carriers (`manual derivation` / `NUM`).
@@ -198,48 +237,51 @@ Integer matrix arithmetic checks the aggregated `Spectre` substitution counts. U
 
    $$
    \begin{aligned}
-   \begin{pmatrix}X_{n+1} \\ M_{n+1}\end{pmatrix} &\;=\; \begin{pmatrix}4 & 15 \\ 1 & 4\end{pmatrix}\begin{pmatrix}X_n \\ M_n\end{pmatrix}, \qquad X_{n+1}^2 - 15M_{n+1}^2 \;=\; (4X_n + 15M_n)^2 - 15(X_n + 4M_n)^2 \;=\; X_n^2 - 15M_n^2 \;\equiv\; \mathbf{1}, \\
-   T_n &\;:=\; S_n + 2M_n, \qquad\qquad\quad\; \lim_{n\to\infty}\frac{S_n}{M_n} \;=\; \frac{6}{\mu_+ - 7} \;=\; \mu_+ - 1 \;=\; 3 + \sqrt{15} \;\approx\; \mathbf{6.872983} \quad (\mu_+ = 4 + \sqrt{15}).
+   & \binom{X_{n+1}}{M_{n+1}}
+   =\begin{pmatrix}4&15\\1&4\end{pmatrix}\binom{X_n}{M_n},\\
+   & X_{n+1}^2-15M_{n+1}^2=X_n^2-15M_n^2=1,\\
+   & T_n=S_n+2M_n,\\
+   & \lim_{n\to\infty}\frac{S_n}{M_n}=3+\sqrt{15}.
    \end{aligned}
    $$
 
+   Set $q_n=S_n/M_n$ for $n\ge1$ and let $\alpha=3+\sqrt{15}$. The recurrence gives $q_{n+1}=7-1/(q_n+1)$. Starting from $q_1=7>\alpha$, every $q_n>\alpha$ gives $\alpha<q_{n+1}<q_n$, so the ratios decrease to $\alpha$ from above. The relative orientation signs in the table alternate.
+
 2. **Substitution counts, orientation relative to the root frame, and the Pell invariant at the first five levels ($n=0,\ldots,4$).**
 
-| Substitution level $n$ | Metatile pair $(S_n : M_n)$ | Raw tile count $T_n = S_n + 2M_n$ | Convergent ratio $S_n / M_n$ (6 decimals) | Orientation sign relative to the root frame | Exact Pell invariant $(S_n - 3M_n)^2 - 15M_n^2$ |
+| Level $n$ | $(S_n:M_n)$ | $T_n$ | $S_n/M_n$ | Relative sign | Pell invariant |
 | --- | --- | --- | --- | --- | --- |
-| $n = 0$ | $(1 : 0)$ | $\mathbf{1}$ | Undefined ($M_0=0$) | $+$ | $1^2 - 15\cdot 0^2 = 1 - 0 = \mathbf{1}$ |
-| $n = 1$ | $(7 : 1)$ | $\mathbf{9}$ | $7.000000$ (first `7 + 1 = 8` shell) | $-$ | $4^2 - 15\cdot 1^2 = 16 - 15 = \mathbf{1}$ |
-| $n = 2$ | $(55 : 8)$ | $\mathbf{71}$ | $6.875000$ | $+$ | $31^2 - 15\cdot 8^2 = 961 - 960 = \mathbf{1}$ |
-| $n = 3$ | $(433 : 63)$ | $\mathbf{559}$ | $6.873016$ | $-$ | $244^2 - 15\cdot 63^2 = 59{,}536 - 59{,}535 = \mathbf{1}$ |
-| $n = 4$ | $(3409 : 496)$ | $\mathbf{4{,}401}$ | $6.872984$ | $+$ | $1921^2 - 15\cdot 496^2 = 3{,}690{,}241 - 3{,}690{,}240 = \mathbf{1}$ |
+| $n = 0$ | $(1 : 0)$ | $\mathbf{1}$ | Undefined ($M_0=0$) | $+$ | $\mathbf{1}$ |
+| $n = 1$ | $(7 : 1)$ | $\mathbf{9}$ | $7.000000$ | $-$ | $\mathbf{1}$ |
+| $n = 2$ | $(55 : 8)$ | $\mathbf{71}$ | $6.875000$ | $+$ | $\mathbf{1}$ |
+| $n = 3$ | $(433 : 63)$ | $\mathbf{559}$ | $6.873016$ | $-$ | $\mathbf{1}$ |
+| $n = 4$ | $(3409 : 496)$ | $\mathbf{4{,}401}$ | $6.872984$ | $+$ | $\mathbf{1}$ |
 
 3. **Volumes, boundary panels, and substitutions of the chair $[0,2]^N\setminus(1,2]^N$ for $N=1,2,3,4$.**
 
 | Spatial dimension $N$ | Chair volume $2^N - 1$ | Unit $(N-1)$-panels | Geometric substitution and contact constraints |
 | --- | --- | --- | --- |
-| $N = 1$ (line) | $2^1 - 1 = \mathbf{1}$ | $2$ endpoints | Every 1D single-tile packing is strictly periodic (no chiral freedom) |
+| $N = 1$ (line) | $2^1 - 1 = \mathbf{1}$ | $2$ endpoints | A tiling of the line by unit intervals has period $1$ |
 | $N=2$ | $2^2-1=3$ (L-tromino) | $8$ unit edges | Four copies of the plain L-chair give an exact $3+1=4$ substitution. The `Spectre` uses `Mystic` under separate matching rules |
 | $N=3$ | $2^3-1=\mathbf7$ ($\frac78$ of the cube) | $24-3+3=\mathbf{24}$ unit-square panels | The plain carrier has an exact $7+1=8$ substitution. The frame lock of the relief-marked `Chair44` is a literature result |
 | $N = 4$ (hyperchair) | $2^4 - 1 = \mathbf{15}$ ($+1 = 16$) | $8\times 8 - 4 + 4 = \mathbf{64}$ cubic cells | Undecorated $15 + 1 = 16$ holds; tested symmetric lock families fail coarsening, general 4D open (`Literature` / `OPEN`) |
 :::
 
-The fourth card compares a figure-eight parametrization of a Klein bottle, a finite spiral-shell drawing, and a grid.
+The same counts describe a one-dimensional readout experiment. Start from $S$ and substitute $S\mapsto S^7M$ and $M\mapsto S^6M$. Both images contain both letters, so the letter frequencies of the infinite fixed word are given by the positive leading eigenvector of the count matrix. The ratio above gives $M$ frequency $1/(4+\sqrt{15})$. Its irrationality rules out eventual periodicity. Whether this is visible in a record of individual letters depends on their encoding. Assign the rays $(3,4,12)$ and $(3,-4,12)$ to $S,M$. Both have normalized squares $(9,16,144)/169$. Taking $s=\sqrt{P_z/P_x}$ in the [throat fidelity](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3) produces the constant record $25/34$, also produced by the periodic all-$S$ word. With rays $(1,2,1)$ and $(1,4,1)$ and scale $s=\sqrt{P_y/P_x}$, the readings are $9/10$ for $S$ and $25/34$ for $M$. When the absolute error at every position is below half their difference, $7/85$, a threshold at the midpoint $139/170$ recovers this one-dimensional word letter by letter. [Exact verification for the two letter readouts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356430763)
+
+Along the regular throat $v=0$, $F_u$ is azimuthal. The radial and axial components of $F_v$ have a common scale factor multiplying $\cos(u/2)-2\sin(u/2)$ and $\sin(u/2)+2\cos(u/2)$, whose squares sum to $5$. The seam identity $F(u+2\pi,v)=F(u,-v)$ preserves $F_u$ and reverses $F_v$ after one lap. The continuous unit normal $n$ therefore reverses after one lap and returns after two. The comparison with physical spin $1/2$ is a MODEL analogy.
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="klein-solenoid-frustration-aperiodic-projection" height="540"}
-**Klein-bottle throat normal and finite spiral-shell drawing (`klein-solenoid-frustration-aperiodic-projection`).** The figure-eight parametrization satisfies $F(u+2\pi,v)=F(u,-v)$. Choose a continuous unit normal along the regular throat loop $v=0$. Its dot product with the initial normal is $+1$, $-1$, and $+1$ at $0^\circ$, $360^\circ$, and $720^\circ$, respectively. The comparison with physical spin-$\frac12$ is a MODEL analogy. At $\theta=720^\circ$, the four counts $S_L+M_L$ give $1,8,63,496$ marks, $568$ in all. The spiral mode draws them at Vogel coordinates, with odd shells winding in the opposite direction and a drawing height step of $0.045$.
+**Klein-bottle throat normal and finite spiral shells.** The card shows $1$, $72$ and $568$ marks at $0^\circ$, $360^\circ$ and $720^\circ$. The onstage readout and the full lab's plot give the normal dot products $+1,-1,+1$ there. The four shells contain $1,8,63,496$ marks, positioned by an independent drawing rule. The full lab switches between Vogel shells, with cyan even shells, magenta odd shells winding in the opposite direction and a height step of $0.045$, and violet marks on a grid at one height. The throat loop and its normal are the same at a given phase in both layouts.
 :::
-
-In the linked lab’s Klein-bottle throat experiment (card 4), the grid at one height shows the same $568$ marks in violet at $\theta=720^\circ$.
 
 Four congruent copies of the undecorated L-chair make a doubled chair even though $\mathrm{SO}(2)$ is Abelian. The `Spectre` matching rules and composition determine the role of `Mystic`. The relief contact constraints of `Chair44` determine which $\mathrm{SO}(3)$ frame assignment is legal. The group comparison is a MODEL analogy. The undecorated four-dimensional chair $C_4=[0,2]^4\setminus(1,2]^4$ has an exact $15+1=16$ substitution covering $240$ unit hypercubes. Kamenetsky's coarsening obstruction concerns the symmetric lock-marking families examined there. General four-dimensional lock marking remains OPEN. The splitting $\mathfrak{so}(4)\cong\mathfrak{su}(2)_L\oplus\mathfrak{su}(2)_R$ supplies a further structural comparison.
 
 The fifth card shows a curved Spectre, a seven-cube chair, and a four-dimensional hyperchair shown in two slices.
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="dimension-three-homochiral-lock-vs-4d-obstruction" height="540"}
-**Substitutions across dimensions (`dimension-three-homochiral-lock-vs-4d-obstruction`).** Switching among $d\in\{2,3,4\}$ highlights the corresponding single tile.
+**Substitutions across dimensions.** Switch among $d\in\{2,3,4\}$ to highlight the corresponding single tile. The 2D pedestal labels the Spectre substitution with $7+1=8$ metatiles. The plot in the full lab compares $8$ Spectre metatiles, $8$ three-dimensional child chairs and $16$ four-dimensional child chairs, alongside the $14$, $24$ and $64$ boundary cells of the respective single tiles. Its evidence panel separately checks the plain chairs cell by cell. The $4$, $8$ and $16$ children cover the $12$, $56$ and $240$ unit cells of the doubled chairs, respectively.
 :::
-
-The linked lab’s cross-dimensional substitution experiment (card 5) plots $8$ Spectre metatiles, $8$ three-dimensional child chairs, and $16$ four-dimensional child chairs, alongside the $14$, $24$, and $64$ boundary cells of the corresponding single tiles. The evidence readout separately checks the undecorated L-chair, chair, and hyperchair substitutions cell by cell. Their $4$, $8$, and $16$ children cover the $12$, $56$, and $240$ cells of the doubled chairs, respectively.
 
 ---
 
@@ -263,9 +305,9 @@ We close by sealing every formal declaration, monotile and solenoid citation, an
 ::: {.remark #rem-ch30-spectre-chair44-baake-sadun-literature title="Literature Lineage and Four-Tier Epistemic Audit for Spectre, Chair44 (2026), Baake–Gähler–Sadun Solenoidal Hulls, and Cut-and-Project Quasicrystals (Literature / OPEN)"}
 Every claim in this section is partitioned strictly across four epistemic tiers:
 
-1. **Machine-checked Lean 4 kernel anchors (pinned `trureturing@dev` commit `97ee7a9e55ad`)**: The $8$ pure `OmegaMath` theorems in [@thm-ch30-spectre-klein-omega-axiom-free-anchors] satisfy lockfile map `declarations[<gid>].axioms = []` (and zero axioms in the strict kernel, earning blue **`LEAN ✓ · Axiom-free`**); among the $12$ frozen theorems in [@thm-ch30-spectre-klein-cut-project-double-cover-anchors], `kappa_add_spread_eq_one`, `cayley_circle_unit`, `mat2_det_mul`, `cayley_hamilton`, and `cf_convergent_determinant` record only `["propext"]` in the lockfile (zero axioms in the strict kernel), while the remaining seven omit the lockfile `axioms` field with `{propext, Classical.choice, Quot.sound}` as upper bound, each carrying green **`LEAN ✓`**;
+1. **Lean declarations.** The eight OmegaMath declarations have empty axiom lists in the lockfile. The twelve further declarations give the results cited in §30.9.2. [@thm-ch30-spectre-klein-omega-axiom-free-anchors] · [@thm-ch30-spectre-klein-cut-project-double-cover-anchors]
 
-2. **Two-dimensional `Hat`/`Spectre` monotiles and $\mathbb{C}^2$ solenoidal hull literature (`Literature`, not formalized beyond the declarations above)**: The `Tile(a, b)` continuum, `Hat = Tile(1, √3)` (reflected share $1 : \varphi^4$), periodic Klein-bottle glide stripes of flat `Tile(1, 1)`, and strictly chiral curved-edge `Spectre` monotile (with `Mystic` matrix $\mathbf{M} = \begin{pmatrix}7&6\\1&1\end{pmatrix}$) were established by D. Smith, J. S. Myers, C. S. Kaplan & C. Goodman-Strauss (*Combinatorial Theory* **4**(1), #6, 2024 [arXiv:2303.10798, 2023]; *Combinatorial Theory* **4**(2), #13, 2024 [arXiv:2305.17743, 2023]); the $\mathbb{C}^2$ lifted control points, `CASPr` cut-and-project reprojections, inverse-limit solenoidal hulls, pure-point diffraction, and integer Čech cohomology of `Hat` and `Spectre` were proved by M. Baake, F. Gähler & L. Sadun (arXiv:2305.05639, 2023; *Israel J. Math.* **270**, 449–485, 2025) and M. Baake, F. Gähler, J. Mazáč & L. Sadun (arXiv:2411.15503, 2024; cf. M. Baake, F. Gähler, J. Mazáč & A. Mitchell, arXiv:2502.03268, 2025);
+2. **Two-dimensional `Hat`/`Spectre` monotiles and $\mathbb{C}^2$ solenoidal hull literature (`Literature`, not formalized beyond the declarations above)**: The `Tile(a, b)` continuum, `Hat = Tile(1, √3)` (mixed-hand tilings), periodic Klein-bottle glide stripes of flat `Tile(1, 1)`, and strictly chiral curved-edge `Spectre` monotile (with `Mystic` matrix $\mathbf{M} = \begin{pmatrix}7&6\\1&1\end{pmatrix}$) were established by D. Smith, J. S. Myers, C. S. Kaplan & C. Goodman-Strauss (*Combinatorial Theory* **4**(1), #6, 2024 [arXiv:2303.10798, 2023]; *Combinatorial Theory* **4**(2), #13, 2024 [arXiv:2305.17743, 2023]); the $\mathbb{C}^2$ lifted control points, `CASPr` cut-and-project reprojections, inverse-limit solenoidal hulls, pure-point diffraction, and integer Čech cohomology of `Hat` and `Spectre` were proved by M. Baake, F. Gähler & L. Sadun (arXiv:2305.05639, 2023; *Israel J. Math.* **270**, 449–485, 2025) and M. Baake, F. Gähler, J. Mazáč & L. Sadun (arXiv:2411.15503, 2024; cf. M. Baake, F. Gähler, J. Mazáč & A. Mitchell, arXiv:2502.03268, 2025);
 
 3. **Three-dimensional chair tilings, screw-periodic precursors, and the 2026 `Chair44` monotile (`Literature`)**: Classical aperiodic and self-similar chair tilings stem from R. M. Robinson (*Invent. Math.* **12**, 177–209, 1971), R. Ammann, B. Grünbaum & G. C. Shephard (*Discrete Comput. Geom.* **8**, 1–25, 1992), and J.-Y. Lee, R. V. Moody & B. Solomyak (*Ann. Henri Poincaré* **3**, 1003–1018, 2002; *Discrete Comput. Geom.* **29**, 525–560, 2003); the screw-periodic 3D convex biprism is due to P. Schmitt (1988) and J. H. Conway & L. Danzer (1993; L. Danzer, 1995); non-embeddability of closed non-orientable hypersurfaces in $\mathbb{R}^n$ is due to H. Samelson (*Proc. Amer. Math. Soc.* **22**, 300–301, 1969); and the 3D strongly aperiodic strictly chiral monotile `Chair44` ($2{,}388 \to 44$ legal contacts and $30$ realized contacts across $24$ sculpted panels on $C_3 = [0, 2]^3 \setminus (1, 2]^3$, unique $1$-of-$2{,}187$ outer homochiral `7 + 1 = 8` `Superchair44` frame lock around the translated central child) was constructed and proved via enumeration by I. Tsiokos (arXiv:2609.19214, September 2026), independently verified and analyzed by F. Flicker (arXiv:2609.23783, September 2026) and C. Goodman-Strauss (arXiv:2609.24779, September 2026), with D. Kamenetsky (arXiv:2610.00916, October 2026) proving coarsening failure across tested symmetric lock-marked $N = 4$ frame families while unrestricted 4D lock-marked monotiles remain open;
 
@@ -274,21 +316,21 @@ Every claim in this section is partitioned strictly across four epistemic tiers:
 5. **Unified model and open frontiers (`MODEL` / `OPEN`)**: The cross-dimensional unfolding triad $\mathfrak{A}_\Omega$ ([@def-ch30-spectre-chair44-klein-solenoid-duality]) and the 4D semisimple-splitting structural parallel belong to **`MODEL`**; fractal-horizon entanglement scaling on Pisot/Rauzy windows ([@prob-ch39-p2e-fractal-horizon]), continuum 4D spin-$2$ Einstein gravitational emergence ([@prob-ch34-gravity-dynamics-and-coupling]), black-hole horizon unitarity ([@prob-appendix-d-time-horizon]), and wormhole–entanglement duality $\mathrm{ER}=\mathrm{EPR}$ ([@conj-er-equals-epr]) remain strictly **`OPEN`**.
 :::
 
-Chapter 30 moves from interior-chord instanton tunneling ([§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)), attosecond temporal double slits, rotor sagitta calculus, and finite-grid Stokes exactness, through the corner-free primordial spacetime body $\mathcal{B}_\Omega$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)), transcendental-free rational path integrals with volume–clock reciprocity, and $p = 5$ prime-rotor completeness ([§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)), to the $\mathcal{E}_{1/8}$ octant atom ([§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)), and the twin-Möbius *Taiji* Klein throat reflux ([§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)). The unbounded-inradius criterion gives a condition for a hierarchy to exclude nonzero translations. The rectangular counterexample shows how relative orientation reversal can coexist with a period.
+The strip construction realizes the substitution counts and relative orientation signs while retaining a rank-one translation group. A Euclidean readout of the proposed Klein cell still needs its own mechanism to exclude periods in every direction.
 
-The next chapter uses prime minimal circular-arc bodies $\Delta\mathcal T_p$ to explore a geometric relation between the equatorial waist and zeros. The MODEL / OPEN spectral-lock question asks for a construction that reads the zeros of $\xi$ from these prime cells and accounts for the unit modulus of the Cayley ratio. The functional equation pairs $\rho$ with $1-\rho$. For example, $(s-\tfrac14)(s-\tfrac34)$ is also symmetric under $s\mapsto1-s$ and has two off-line zeros. The book's frozen critical-line theorem independently locates the nontrivial Riemann zeros ([@conj-riemann-hypothesis]). The Cayley equivalence is [@thm-cayley-critical-line-criterion].
+The next chapter uses prime minimal circular-arc bodies $\Delta\mathcal T_p$ to explore a geometric relation between the equatorial waist and zeros. The MODEL / OPEN spectral-lock question asks for a construction that reads the zeros of $\xi$ from these prime cells and accounts for the unit modulus of the Cayley ratio. The functional equation pairs $\rho$ with $1-\rho$. For example, $(s-\tfrac14)(s-\tfrac34)$ is also symmetric under $s\mapsto1-s$ and has two off-line zeros. The book's frozen critical-line theorem independently locates the nontrivial Riemann zeros ([@conj-riemann-hypothesis]). The Cayley equivalence assumes $\rho\ne0$. [@thm-cayley-critical-line-criterion]
 
 $$
 \begin{aligned}
-\text{Chapter 30 MODEL} &\quad \mathcal B_\Omega,\ \kappa=\tfrac12,\ \mathcal K_{\mathrm{sol}}\quad \text{proposed readout of }\mathrm{Spectre}_{2\mathrm D},\ \mathrm{Chair44}_{3\mathrm D}, \\
-\text{Chapter 31 MODEL / OPEN} &\quad \prod_{p\in\mathbb P}\Delta\mathcal T_p \quad \text{proposed geometric spectral lock}, \\
-\text{Functional equation} &\quad \xi(s)=\xi(1-s), \\
-\text{Cayley equivalence }(\rho\ne0) &\quad \left\lVert\frac{\rho-1}{\rho}\right\rVert=1 \ \Longleftrightarrow\ \operatorname{Re}(\rho)=\frac12.
+& \xi(s)=\xi(1-s),\\
+& \left|\frac{\rho-1}{\rho}\right|=1
+\ \Longleftrightarrow\ \operatorname{Re}(\rho)=\frac12
+.
 \end{aligned}
 $$
 
 The laboratory below gathers the seams, substitutions, superchair assembly, and spiral-shell drawing. [Chapter 31](ch31-arc-calculus-and-riemann-hypothesis.md) continues with [prime-arc path integrals](ch34-s28-riemann-path-integral-and-prime-arcs.md) and [the equatorial waist and Riemann spectrum](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md).
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" height="620"}
-**Laboratory for the Spectre, Chair44, and the Taiji–Klein unfolding model (`spectre-chair44-taiji-klein-sandbox`).** The five cards let you adjust the arc height scale $\sigma\in[0,1]$, `Mystic` substitution level $L\in\{0,1,2,3\}$, `Chair44` carrier assembly $\lambda\in[0,1]$, Klein-bottle throat phase $\theta\in[0^\circ,720^\circ]$, and dimension $d\in\{2,3,4\}$. The assembly card can show the homochiral or mirror-defect drawing. The throat card can switch between finite spiral shells and a grid at one height.
+**Laboratory for the Spectre, Chair44, and the Taiji–Klein unfolding model (`spectre-chair44-taiji-klein-sandbox`).** In the HTML edition, the five cards let you adjust the arc height scale $\sigma\in[0,1]$, `Mystic` substitution level $L\in\{0,1,2,3\}$, `Chair44` carrier assembly $\lambda\in[0,1]$, Klein-bottle throat phase $\theta\in[0^\circ,720^\circ]$, and dimension $d\in\{2,3,4\}$. The individual embedded cards provide the stage and transport controls. Open the full lab for the plots and evidence panel, the homochiral and mirror-defect assembly modes, and the finite spiral shells and grid at one height. PDF and EPUB show fixed preset views for the individual cards and a cover thumbnail for this full-lab figure.
 :::

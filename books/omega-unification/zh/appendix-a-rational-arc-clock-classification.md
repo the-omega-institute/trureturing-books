@@ -24,7 +24,7 @@ $$
 
 例如取 $G=15$，沿单位坐标轴 $a$ 取有理单位旋子 $(1+xa)/(1-xa)$，其中 $x=9/(25m)$，$m$ 与 $15$ 互素。它模 $9$ 余 $+1$，模 $25$ 余 $-1$。全局符号的两种选择各有一个素数检验不通过。这一旋转属于 $H_{15}$ 且随 $m$ 增长趋于恒等，可在任意窄的带内单独实现。按同样的顶点同余条件，它与恒等旋转无法共用逐腿钟。
 
-## 哪些整数状态可以依次执行两种四分之一转？ {#ou-registered-quarter-turn-integer-words}
+## 哪些正整数标量输入能按两种次序执行四分之一转？ {#ou-registered-quarter-turn-integer-words}
 
 `MODEL` 在有理直角回路 $t=m/n$ 的切标架内，取本原高斯步 $U=1+i$、$V=1+j$、$X=n+mi$、$Y=n+mj$，其中 $0<m<n$ 互素，$S=n^2+m^2$。正向字母使整数四元数状态右乘相应步；逆字母使状态右乘其共轭，再除以平方范数，四个坐标均须整除。给定当前状态 $\psi$、整数四元数分子 $G$、正整数分母 $p$ 和下一整数状态 $z$，一步满足 $\psi G=pz$。[整数右乘步骤的原定义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean#L25)
 
@@ -36,7 +36,7 @@ $$
 \frac{D}{S^2}\bigl(S^2,-2mn(n^2-m^2),2mnS,(n^2-m^2)^2\bigr).
 $$
 
-若 $S$ 为奇数，$D$ 为偶数，故 $D/S^2$ 为偶数。若 $S$ 为偶数，则 $m,n$ 均为奇数，括号内四个分量全为偶数。因此随后都可执行 $A$ 的首个逆步。对这些斜率，四元数乘法给出 $D(AB-BA)=2Db(i+aj)$。两个端点的标量部同为 $D(1+a^2)>0$，平方范数同为 $4D^2$。由 $b>0$ 可知两条射线不同。取 $t=1/2$，最小输入为 $50$，$AB,BA$ 的端点分别为 $(68,16,64,-32)$ 与 $(68,-64,16,-32)$。二者平方范数同为 $10{,}000$，射线不同。该最小值针对这里写出的两个词及标量输入。[推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [分母不超过 64 的全部 1,259 个既约斜率的整数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py)
+若 $S$ 为奇数，$D$ 为偶数，故 $D/S^2$ 为偶数。若 $S$ 为偶数，则 $m,n$ 均为奇数，括号内四个分量全为偶数。因此随后都可执行 $A$ 的首个逆步。对这些斜率，四元数乘法给出 $D(AB-BA)=2Db(i+aj)$。两个端点的标量部同为 $D(1+a^2)>0$，平方范数同为 $4D^2$。由 $b>0$ 可知两条射线不同。取 $t=1/2$，最小输入为 $50$，$AB,BA$ 的端点分别为 $(68,16,64,-32)$ 与 $(68,-64,16,-32)$。二者平方范数同为 $10{,}000$，射线不同。该最小值针对这里写出的两个词及标量输入。[推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [分母不超过 64 的全部 1,259 个既约斜率的整数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py) 在程序目录运行 `python3 registered-quarter-turn-guards.py --max-denominator 64` 即可核验全部 1,259 个斜率。
 
 ## 每对只读一次轴向即可恢复相对有符号旋量 {#ou-axial-paired-signed-spin}
 
@@ -200,7 +200,7 @@ $$
 
 ## 删除正交接点时的有符号投影回路 {#ou-projector-cycle-right-join-coarsening}
 
-取至少三个单位射线组成有序回路，令 $P_j=q_jq_j^{\mathsf T}$，迹是相邻提升重叠的循环乘积，包含闭合一边。假设各重叠非零。记 $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$，以 $\tau_{\setminus i}$ 表示删除 $P_i$ 后的迹。第二个等号要求两条相接弧段的角长均在 $(0,\\pi/2)$。约去未受影响的边因子得
+取至少三个单位射线组成有序回路，令 $P_j=q_jq_j^{\mathsf T}$，迹是相邻提升重叠的循环乘积，包含闭合一边。假设各重叠非零。记 $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$，以 $\tau_{\setminus i}$ 表示删除 $P_i$ 后的迹。第二个等号要求两条相接弧段的角长均在 $(0,\pi/2)$。约去未受影响的边因子得
 
 $$
 \frac{\tau_{\setminus i}}{\tau}
