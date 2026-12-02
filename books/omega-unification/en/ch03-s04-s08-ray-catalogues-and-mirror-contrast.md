@@ -1092,6 +1092,16 @@ F_{\rm s}=\frac{289}{325}\,F_{\rm p}\ \le\ \frac{289}{325}.
 $$
 Each of the [three projective phase settings](#mirror-hexagram-all-equal-one-two-phase-masks) attains the bound. Even at the optimum the trace distance between the two pure signed programs is $6/\sqrt{325}$. The bound is sharp over all three phases with the specified gate weights, input and success readout.
 
+<a id="mirror-hexagram-discrete-haar-endpoint-test"></a>
+
+**How can an endpoint measurement test whether the [64-gate path sum](#mirror-hexagram-coherent-path-sum) reproduces a continuous rotor average?** `MODEL` Start at $+1$ and write a unit quaternion as $q=(q_0,q_1,q_2,q_3)$. Take normalized round Haar measure on $S^3$ as the continuous benchmark. Read the program's endpoint label and evaluate
+$$
+A(q)=q_2^2(q_0^2-q_1^2)^2.
+$$
+The bilateral gates preserve the group of Hurwitz units. Its twenty-four points consist of eight signed coordinate vectors and sixteen points with all coordinates $\pm1/2$. In the first set either $q_2=0$ or $q_0=q_1=0$. In the second $q_0^2=q_1^2$. Every endpoint thus reads zero for any number of steps, gate weights or postselection on gate labels. The observable is invariant under $q\mapsto-q$, so it also works on projective labels.
+
+`ARGUED` Under the round measure, distinct-coordinate moments give $\mathbb E(q_0^4q_2^2)=3/192$ and $\mathbb E(q_0^2q_1^2q_2^2)=1/192$. Expanding gives $\mathbb E A=1/48$. Six is the least degree of any polynomial vanishing at all gate endpoints with nonzero continuous mean. Indeed, coordinate sign symmetry makes every monomial with an odd exponent average to zero under the uniform gate distribution. At degrees two and four the remaining moments are $\mathbb E q_i^2=1/4$, $\mathbb E q_i^4=1/8$ and $\mathbb E q_i^2q_j^2=1/24$ for $i\ne j$, all equal to their round values. The test distinguishes the specified endpoint measures. An integral on whole paths also needs path weights and a readout.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
