@@ -92,7 +92,7 @@ $$
 3. **保正球面核同时消除平直吉布斯过冲与高维球面硬截断对径重聚焦**：平直傅里叶级数在有限带宽硬截断时，狄利克雷核出现负旁瓣，在阶跃不连续处残留随带宽逼近 $\frac{\operatorname{Si}(\pi)}{\pi} - \frac{1}{2} \approx \mathbf{8.9490\%}$ 的吉布斯越界伪影（例如平直指示帽在 $2J_{\max}=24$ 时越出 $[0,1]$ 区间达 $\approx 9.65\%$），而在三维球面 $S^3$ 上对球冠指示函数直接作硬截断甚至会在球冠中心 $+\mathbf{1}$ 与对径极 $-\mathbf{1}$ 发生重聚焦发散（Pinsky 1994；M. Taylor 1997, 2002，`文献结果` / `NUM`）；反之，在紧群特征标核半正定充要定理 [`posSemidef_sum_character_kernel_iff`](lean:D5/S3/FiniteGroups/GroupAlgebra/UnitaryCharacterKernel.posSemidef_sum_character_kernel_iff)（`LEAN ✓`）下，采用非负权重的球面费耶尔/杰克逊（Fejér / Jackson）有理保正核（凸组合单调保界在 $[0,1]$ 内，越界过冲严格为 **`0.0000%`**）配 $\sigma = \frac{1}{2}$ 半密度谱胶合，同时根除两类硬截断伪影，平滑逼近磨光流形 $\widetilde{\mathcal{M}}_\Omega$（[§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md)，`MODEL`）！
 
 ::: {.viz src="spherical-fourier-peter-weyl-sandbox" preset="gibbs-overshoot-vs-positive-spherical-smoothing" height="500"}
-**球面保正谱重构对比硬截断过冲与重聚焦伪影实验卡（`gibbs-overshoot-vs-positive-spherical-smoothing`）。** 拖动观察者最高频带分辨率 $2J_{\max}$，同屏对比硬截断产生的品红过冲／对径重聚焦尖刺（平直吉布斯极限过冲 `8.95%`）与 $\mathbb{T}_3$ 有理保正费耶尔/杰克逊球面核合成的青色零过冲（`0.00%`）光滑包络及 $\sigma = \frac{1}{2}$ 梅林幺正凯莱环（右栏红色 `OPEN` 框显式标明高阶自守 `Grand RH` / `ERH` 未决边界）。
+**球面保正谱重构对比硬截断过冲与重聚焦伪影实验卡（`gibbs-overshoot-vs-positive-spherical-smoothing`）。** 拖动观察者最高频带分辨率 $2J_{\max}$，同屏对比硬截断产生的品红过冲／对径重聚焦尖刺（平直吉布斯极限过冲 `8.95%`）与 $\mathbb{T}_3$ 有理保正费耶尔/杰克逊球面核合成的青色零过冲（`0.00%`）光滑包络及 $\sigma = \frac{1}{2}$ 梅林幺正凯莱环（右栏红色 `OPEN` 框分别标明自守 $L$ 函数的 `Grand RH` 与一般代数数域戴德金 $\zeta$ 函数的 `ERH`）。
 :::
 
 ### 39.7.2.4 观察者结构与 TFT 架构 $\equiv$ 有限带宽谱寄存器与球面快速傅里叶变换（$S^3\text{-FFT}$） {#sec-ch39-37-2-4}
