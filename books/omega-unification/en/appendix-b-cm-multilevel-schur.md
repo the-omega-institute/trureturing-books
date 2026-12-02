@@ -1,6 +1,6 @@
 # I.6 CM Multilevel Elimination and Signed Gamma Comparison
 
-The [cell Schur reduction](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur) leaves an inverse-operator cost between finite-cell positivity and continuous Weil positivity. Enlarging the finite space must also update the remaining operator. This page derives the complete two-level elimination identity, certifies the corrected $5/8$ Gamma comparison in a $2048$-cell probe, then uses finer probes to exclude every scalar Gamma sufficient certificate for this fixed split. It then retains the signed inverse response and applies the Gamma bound only to the trial solve's complete residual. A fine-cell projection plus an explicit error matrix certifies the actual trial's complete residual upper bound; the continuous gap remains to be proved. All continuous arguments below are manual derivations (`ARGUED`); finite computation is not Lean verification.
+The [cell Schur reduction](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur) leaves an inverse-operator cost between finite-cell positivity and continuous Weil positivity. Enlarging the finite space must also update the remaining operator. This page derives the complete two-level elimination identity, certifies the corrected $5/8$ Gamma comparison in a $2048$-cell probe, then uses finer probes to exclude every scalar Gamma sufficient certificate for this fixed split. It then retains the signed inverse response and applies the Gamma bound only to the trial solve's complete residual. A fine-cell projection plus an explicit error matrix certifies the actual trial's complete residual upper bound. An exact $8192$-cell witness then excludes the accompanying $335/32$ continuous gap; the general residual method still needs a viable continuous lower bound. All continuous arguments below are manual derivations (`ARGUED`); finite computation is not Lean verification.
 
 We study the length-ten CM form, retaining the complete Gamma kernel, all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$, without assuming RH or CM zero location. Its status differs from the [RH and Dirichlet GRH verification](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) discussed in Chapter 3, whose baseline is the compact edition of about $76\,000$ lines and the Brox and Rubinstein simplifications: a new certificate at finite support does not extend to general Hecke, Dedekind or Artin GRH, or prove zero simplicity.
 
@@ -412,7 +412,56 @@ A_{2048}&\succeq\tau_0(\pi\cdot2048/10)I\succ\frac{67}{4}I.
 \end{aligned}
 $$
 
-The first line can be checked by rounding each summand down to a multiple of $10^{-12}$ before summing. The complete Gamma tail is retained. A separate proof of $E_{2048}\succeq(5/8)A_{2048}$ would give $E_{2048}\succeq(335/32)I$, allowing residual coefficient $c=32/335$. The weaker floor $A_{2048}\succeq16I$ would give $1/10$. Proving this continuous gap directly also suffices; it is weaker than the relative Gamma comparison.
+The first line can be checked by rounding each summand down to a multiple of $10^{-12}$ before summing. The complete Gamma tail is retained. The relative comparison $E_{2048}\succeq(5/8)A_{2048}$ would imply $E_{2048}\succeq(335/32)I$, allowing residual coefficient $c=32/335$. However, a finer signed probe excludes this gap and hence the relative comparison at this level. The fixed trial's matrix margin below cannot supply continuous positivity through this bound.
+
+**An exact $8192$-cell gap obstruction.** This is a written derivation with a rational certificate (`ARGUED`), not Lean verification. The [complete integer vector, kernel sources and exact acceptance](https://github.com/the-omega-institute/trureturing-books/issues/5883) supply $8192$ integers $Y_j$. In the orthonormal cell basis $e_j^{(8192)}$, put
+
+$$
+\begin{aligned}
+y&=\sum_{j=0}^{8191}Y_je_j^{(8192)},&
+v&=T_{2048}y,& a&=J_{2048}^*y,\\
+\sum_{j=32k}^{32k+31}Y_j&=0\quad(0\le k<256),&
+s_k&=\sum_{j=4k}^{4k+3}Y_j\quad(0\le k<2048).
+\end{aligned}
+$$
+
+The coarse constraints hold exactly, so $y\in(P_{8192}-P_{256})\mathcal H_{10}$. Integer arithmetic gives the high component's norm:
+
+$$
+\|v\|^2=\sum_jY_j^2-\frac14\sum_ks_k^2
+        =\frac{562949943358645}{2}>0.
+$$
+
+Complete the square using the established $H_{2048}\succ0$, retaining the entire finite-rank correction:
+
+$$
+\begin{aligned}
+\mathfrak w(y)
+ &=\langle v,E_{2048}v\rangle
+   +\bigl\|H_{2048}^{1/2}
+       (a+H_{2048}^{-1}F_{2048}^*v)\bigr\|^2,\\
+\frac{\langle v,E_{2048}v\rangle}{\|v\|^2}
+ &\le\frac{\mathfrak w(y)}{\|v\|^2}
+ <\frac{101}{10}<\frac{335}{32}.
+\end{aligned}
+$$
+
+Acceptance of the second line requires no numerical inverse or eigenvalue. Let $b_d$ be the dyadic coefficient candidates of the existing complete $65536$-cell Toeplitz kernel, whose operator error is below $10^{-13}$. Combining groups of eight cells gives the exact compressed coefficients $\widehat t_d=\tfrac18\sum_{r,s=0}^7b_{|8d+r-s|}$. Orthogonal compression does not increase the error. Use the integer correlations $C_d=\sum_{j=0}^{8191-d}Y_jY_{j+d}$ to compute
+
+$$
+\begin{aligned}
+\widehat W&=\widehat t_0C_0+
+                   2\sum_{d=1}^{8191}\widehat t_dC_d,\\
+|\mathfrak w(y)-\widehat W|&\le10^{-13}C_0,\\
+\frac{10084}{1000}
+ &<\frac{\widehat W-10^{-13}C_0}{\|v\|^2}
+ \le\frac{\mathfrak w(y)}{\|v\|^2}
+ \le\frac{\widehat W+10^{-13}C_0}{\|v\|^2}
+ <\frac{10085}{1000}.
+\end{aligned}
+$$
+
+Every acceptance comparison uses exact rational arithmetic; the kernel retains the complete Gamma tail, all $322$ signed arithmetic terms and the three primitive corrections. This positive-energy witness excludes $E_{2048}\succeq(335/32)I$ and therefore also $E_{2048}\succeq(5/8)A_{2048}$; it supplies no negative direction for the complete Weil form. The general residual identity remains valid, but its continuous lower bound needs a separate proof. A smaller lower bound and larger $c$ also require checking the fixed trial's matrix margin again.
 
 Finite-precision acceptance follows the preceding Gamma trial-solve argument. Suppose
 
@@ -532,7 +581,7 @@ $$
 
 The lower-bound direction of the finite projected Gram has therefore been respected: an explicit positive error matrix supplies the entire unprojected residual.
 
-**Conditional acceptance at length ten.** The [rational candidate, complete programs and acceptance receipts](https://github.com/the-omega-institute/trureturing-books/issues/5836) use $q=16$, $n=65536$, and $\eta=\xi=1$. The denominator of $X_0$ is $2^{40}$; each group of $16$ rows sums exactly to $4$ times its coarse coordinate. The program certifies $H_{2048}\succeq4I$ and $\|r\|<1/250000000$, and encloses all error weights using $B<81/10$, $\pi>25/8$ and rational intervals.
+**The fixed trial's residual margin and its limitation.** The [rational candidate, complete programs and acceptance receipts](https://github.com/the-omega-institute/trureturing-books/issues/5836) use $q=16$, $n=65536$, and $\eta=\xi=1$. The denominator of $X_0$ is $2^{40}$; each group of $16$ rows sums exactly to $4$ times its coarse coordinate. The program certifies $H_{2048}\succeq4I$ and $\|r\|<1/250000000$, and encloses all error weights using $B<81/10$, $\pi>25/8$ and rational intervals.
 
 Gamma cell coefficients are recomputed by integrating the singular logarithm analytically and enclosing the smooth remainder with degree-$23$ polynomials. Every one of the $322$ signed arithmetic terms and the corrections at $25,625,15625$ is enumerated afresh. Convolution uses a binary transform with rational root-of-unity enclosures and explicit forward errors under IEEE binary64 rounding to nearest; numerical eigenvalues play no role in acceptance. For the final candidate matrix, residual checks of a triangular factor and its candidate inverse prove a factor floor above $11/10^8$, factor residual below $1/(5\cdot10^{10})$, and total kernel, projection, matrix-arithmetic and finite-solve correction error below $1/(2\cdot10^7)$. The first bound strictly exceeds the other two combined. Thus a complete enclosure $\widehat\Gamma\succeq\mathcal E_Z^*\mathcal E_Z$ satisfies
 
@@ -541,5 +590,5 @@ S_{2048}-\mathsf J_Z-\frac{32}{335}\widehat\Gamma
  \succeq\frac1{2000000}I.
 $$
 
-This residual acceptance and its continuous error proof remain manual derivations (`ARGUED`), not Lean verification. They supply the fixed trial's complete Gram upper bound and finite-solve error control. The continuous gap $E_{2048}\succeq(335/32)I$ and the stronger continuous $5/8$ comparison remain unproved. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
+This residual acceptance and its continuous error proof remain manual derivations (`ARGUED`), not Lean verification. They supply the fixed trial's complete Gram upper bound and finite-solve error control, but do not complete the continuous lift: the $8192$-cell witness excludes the accompanying gap $E_{2048}\succeq(335/32)I$ and the stronger continuous $5/8$ comparison. The general residual method needs a viable continuous lower bound and a matrix margin checked with the corresponding coefficient. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
 
