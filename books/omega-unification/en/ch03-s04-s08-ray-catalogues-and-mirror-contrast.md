@@ -817,6 +817,14 @@ $$
 
 For $N=2B+1$ report each residue as its representative in $[-B,B]$. Inside the window the reported mass at each point is at least $p_r$, and outside the window it is zero. Its total variation distance from the full mode law is therefore exactly $\sum_{|k|>B}p_k$. By the [full paired-spectrum window tail](#mirror-rh-midpoint-mode-tail), at fixed $0<2a<\log2$ this is asymptotic to $2a\log B/(\pi^2 ZB)$. This distance compares the distributions of the two measurements. Keeping the same grid orientation across trials retains coherent cross terms.
 
+<a id="mirror-native-fixed-endpoint-midpoint-circle"></a>
+
+**Which orientations of the midpoint window can the 64 addresses of §38.18 reach while keeping both endpoints fixed?** `MODEL` Take signed endpoints $1,i$ and the [midpoint circle](#mirror-right-turn-midpoint-vector) $m=j\cos\theta+k\sin\theta$. Compare [native bilateral rotor](#mirror-ou-ray-native-joint-subgroup) addresses in a fixed external frame. Each step is $x\mapsto u_s x\bar u_t$, where $u_s=(1+s_1i+s_2j+s_3k)/2$ with each sign equal to $\pm1$. A word therefore acts as $x\mapsto Lx\bar R$ with both factors in the group of 24 Hurwitz units.
+
+`ARGUED` Fixing $1$ requires $L=R$. Fixing $i$ further requires $Ri=iR$. The only units in $\operatorname{span}(1,i)$ are $\pm1,\pm i$. A signed midpoint consequently stays at $m$ or goes to $-m$. If both endpoints are preserved as labeled rays, $L=\pm R$ and $Ri\bar R=\pm i$. The anticommuting units lie in $\operatorname{span}(j,k)$ and are just $\pm j,\pm k$. The allowed $R$ thus belong to the quaternion group of order eight. On the $j,k$ plane the actions change the two coordinate signs separately. On midpoint rays, where $\theta$ is taken modulo $\pi$, only $\theta$ and $-\theta$ remain.
+
+Legal addresses realize all these actions. Left multiplication by $u_{+++}$ sends $u_{+-+},u_{++-},u_{-++}$ to $i,j,k$, respectively. Choosing the same two factors on both sides implements each conjugation. A factor and its inverse implement the identity in two steps. A single address fixing $[1]$ must have equal factors because both real parts are positive. Conjugation by any such factor takes the $i$ axis to a different coordinate axis. Thus no single address preserves both labeled endpoint rays. Even with arbitrarily many steps, a word fixing the endpoints cannot move the midpoint $j$ onto $[k]$. An additional rotation of the observation window requires a calibrated operation that implements it.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
