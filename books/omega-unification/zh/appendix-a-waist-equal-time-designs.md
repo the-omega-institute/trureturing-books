@@ -214,6 +214,22 @@ $$
 $$
 只取一个固定转角时，未知相位可以使 $b=0$，此时 $F$ 的两个输入在每处都相同。对任意 $m$，固定尺度下可取两个互不相交的光滑凸起，用异号系数消去唯一的基准矩。前面在基准速度下不可见的光滑一阶谐波场给出非零剖面，并且在所有充分小的尺度都满足基准速度的同报条件。调整它在所选大圆上的角向方向即可实现这个相位。
 
+### 基准速度的校准误差怎样影响判别？ {#ou-clairaut-second-speed-calibration-error}
+
+`ARGUED`。仍取相隔 $\pi/(4m)$ 的两个转角，并设 $mI\le1/(4\sqrt2)$。每次在两种速度下分别记录有符号的到达差 $\Delta_v,\Delta_w$。角向均值 $A$ 恒定时，取 $P=\Delta_w-F'(A)\Delta_v$。这对每个剖面都消去与第一次速度的到达差成比例的项。在满足 $|\sin b\cos b|\ge1/(2\sqrt2)$ 的转角上，差商估计给出
+$$
+|P|\ge K S,\qquad
+K=\frac{k}{2\sqrt2},\quad S=\int\rho_a(u)g(u)^2\sin x\,du .
+$$
+若两个校正后的观测绝对值都至多为 $\delta$，且速度 $v,w$ 下的绝对误差分别至多为 $\varepsilon_v,\varepsilon_w$，则 $S\le(\delta+\varepsilon_w+|F'(A)|\varepsilon_v)/K$。
+
+若角向均值 $A(u)$ 随经向位置变化，校正时用固定标量 $c_0$，并记 $\mu=\sup_u|F'(A(u))-c_0|$。令 $W=\int\rho_a(u)\sin x\,du$。相对于减去局部 $F'(A(u))$ 所得的差，由柯西–施瓦茨不等式，校正后的到达差至多改变 $2\mu\sqrt{WS}$。令 $\eta=\delta+\varepsilon_w+|c_0|\varepsilon_v$，则
+$$
+K S\le\eta+2\mu\sqrt{WS},\qquad
+S\le\frac{2\eta}{K}+\frac{4\mu^2W}{K^2}.
+$$
+基准速度的读数误差线性进入加权平方界，而校正系数的小幅一致误差以二次项进入。
+
 ### 到达读数的噪声怎样限制角向钟速的恢复？ {#ou-clairaut-reflected-lapse-noise}
 
 `ARGUED`。在[镜像路线的构造](#ou-clairaut-reflected-lapse-rigidity)中，固定一个角向傅里叶模式 $m>0$、一种反射奇偶性和充分短的测量区间 $[0,R_m]$。记 $q$ 为该模式的经向剖面，$J(r)$ 为相应归一化到达差。设 $\|q\|_{C^\beta}\le L$，其中 $0<\beta\le1$，范数包含上确界，并设每次读取 $J(r)$ 的绝对误差至多为 $\delta$。当 $\delta/L\to0$ 时，$q$ 的最优最坏一致误差与下式同阶
