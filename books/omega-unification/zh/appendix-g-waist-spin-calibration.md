@@ -18,6 +18,14 @@
 
 在给正号的门上，已知 $\delta_p\ne0$ 时，首次读数给出 $\sin(4\alpha)$。若装置还能重放相对自旋 $e^{i\beta}=(180+19i)/181$，第二次读数给出 $\sin(4\alpha+4\beta)$。由 $\sin(4\beta)=438293520/1073283121\ne0$ 可解出 $\cos(4\alpha)$。将两次原始读数的误差合为向量 $e$。从原始读数到平面相位向量的线性反演将欧氏误差至多放大 $16/(|\delta_p|\sqrt{1-|\cos4\beta|})$ 倍。这是精确的算子范数，因为扣除偏置、除以增益后的两行都是单位向量，内积为 $\cos4\beta$。对两路恢复的单位向量 $v=(\cos4\alpha,\sin4\alpha)$ 作保真比较，$(1+v_1\cdot v_2)/2=(32039/32761)^2$。这也就是沿同一条横向参考线直接量得的末端线平方保真度。[相位标定的有理反演](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323116393) · [横向参考线的直接计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322331470)
 
+**只保存平方孔径时，能否辨认路线？** 对上述共同安装中的两条同端等时路线，设终端自旋为 $s=A+Bi$。从高度 $t$ 生成一个原生双侧门：六个符号给定 $t$ 后独立，第 $j$ 个均值为 $\cos(t\log p_j)$，其中 $p_j=2,3,5,7,11,13$。左右各三位指定半单位 $l,r$。仪器报告 $\operatorname{Re}(ls\bar r)^2$，随后擦去地址。64 种地址按读数依次为 $0,B^2,(A-B)^2/4,(A+B)^2/4,A^2$ 分成五类，大小为 $16,8,16,16,8$。两条路线的分类相同，精确读数只共享零。在 $[992,1008]$ 均匀扫描高度时，12 个实际零点中恰需五个配正权，就能复现全部五项类别概率。[平方孔径与五点校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7334916816)
+
+两路线等先验，组内保持同一条路线。设每次报告的绝对误差至多 $\epsilon$，扰动可依路线与地址选择。记 $p_i(t)$ 为第 $i$ 类的条件概率，编号从零开始。当 $\epsilon<16511/1151522$ 时，令 $a(t)=p_0(t)$。从此阈值起至 $\epsilon<14535/575761$ 时，令 $a(t)=p_0(t)+p_1(t)+p_4(t)$。达到后一阈值则令 $a(t)=1$。这些类能在两路上报出共同数值。观测 $n$ 次，若各次重新独立抽高，最优最坏误判概率恰为 $(\mathbb E a)^n/2$。若全组共用一个隐藏高度、各次只重抽门，风险为 $\mathbb E[a^n]/2$，因为各次都落入模糊类才无法排除另一条路线。以两次、中等精度为例，两个值分别约为 $0.116475$ 和 $0.118193$。[精度阈值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7334957128) · [组内时钟与风险矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335104556)
+
+原窗口的 12 个零点即使全用，精确匹配单次五项概率后，中档共高双次风险也至多约 $0.118023$。保持连续扫描的目标区间 $[992,1008]$，只扩大取样零点的允许范围。以 1000 为中心，半宽第一次达到 $\gamma_{657}-1000\approx9.806591$ 时，恰需七个零点即可同时重现五项概率和低、中两档双次风险。一般地，固定正窗宽与正整数 $N$，在 [@thm-ou-ch03-imported-rh] 下，每个充分高的窗口都能用至多 $2N+3$ 个正权零点，重现这两条路线全部五项概率和至多 $N$ 次共高观测的各档风险。除局部有限的例外中心外，所需节点数恰为 $2N+3$。五项单次概率之外，每个次数 $k=2,\ldots,N$ 新增低档和中档的两个矩。[最小采样半宽](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335154330) · [各观测次数的节点数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335189479)
+
+若只指定某一个组长 $n$ 的两档风险，权重可按这个组长另选。对 $1\le n\le16$，十二个零点中恰需三个就能匹配两项风险。自 $n=17$ 起，连续扫描的两项风险各自超过所有候选零点可达的值。两档的最大条件模糊概率都出现在约 $995.794$ 的高度，落在候选零点之间。组长增大时，窗内任意零点加权所得的共高风险与连续扫描之比均趋于零。[首次失效的组长](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335454505) · [两种采样的衰减速率](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7335357458)
+
 离开共同法向的复平面后，可以把四条坐标轴当作探针一起运输。对单位四元数 $q$，令 $T(q)=\sum_{e\in\{1,i,j,k\}}(qe)^{\otimes4}$。原始四阶张量抹去了每条轴的符号和四轴的次序。一次额外的已知右乘标定能消除多少歧义？
 
 ::: {.theorem #thm-ou-waist-quaternion-quartic-frame title="四阶标架的距离与双标定" lean="D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame.quartic_frame_law"}
