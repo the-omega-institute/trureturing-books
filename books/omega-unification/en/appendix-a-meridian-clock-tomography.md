@@ -220,6 +220,14 @@ Lr+\frac{C\delta}{r^2\sqrt{M-1}}.
 $$
 When the balancing scale $r\asymp(\delta/[L\sqrt{M-1}])^{1/3}$ is small enough for the regular band, this single comparison gives an error bound of order $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$. [Triangle area and measurement error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350118952)
 
+### How accurate can one reading on a fixed triangle be? {#ou-forward-clock-angular-join-noise-lower}
+
+`ARGUED` Fix a radius $r$ in the isosceles triangle family above and write $A_r$ for its spherical area. Its planar projection has vertices $0,U,V$, with $|U|=|V|=\tan r$ and $U\cdot V=-(\tan r)^2\cos(2\alpha)$. Integrating in barycentric coordinates gives the planar mean of $|z|^2$ as $(\tan r)^2(1/3-\cos(2\alpha)/6)$. The upper and lower bounds on spherical area density give a spherical mean $a_r\asymp r^2$ with constants independent of $M$.
+
+Multiply $a_r-|z|^2$ by a smooth cutoff equal to one on the triangle, supported within angular distance $2r$ of $P$, with gradient bounded by a constant times $1/r$. Scale the product by a sufficiently small constant times $L/r$, then use a fixed distant smooth bump to make its full sphere mean zero. The local term has size $O(Lr)$ and support area $O(r^2)$, so the distant correction has size $O(Lr^3)$. The resulting smooth density $k$ can have Lipschitz constant at most $L$ and magnitude comparable to $Lr$ at $P$, while its triangle integral vanishes. Its sphere mean is zero, so the two-form $k\,d\mathrm{area}$ is the exterior derivative of an angular one-form. Both signs give the same exact reading, yielding worst-case pointwise error at least a constant times $Lr$ for any estimator.
+
+Next choose a fixed smooth density equal to one at $P$ and on the triangle, with a distant compensation that makes its mean zero. Scale it by a sufficiently small constant times $\min(L,\delta/A_r)$. Both signs can return a zero reading within the allowed error, giving a noise lower bound of that order. With $A_r\asymp r^2\sqrt{M-1}$, when the balancing radius is available, the best single-reading worst-case error over this triangle family is of order $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$. [Single-reading lower bound on a fixed triangle](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350699073)
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
