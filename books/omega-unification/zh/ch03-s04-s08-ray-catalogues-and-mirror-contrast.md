@@ -860,6 +860,20 @@ $$
 
 转角的极值还标出了反演的精度限制。保持 $q$ 不变，把 $\cos\Omega$ 从可行最小值 $2\sqrt q/(1+q)$ 提高 $\varepsilon$，两率之差恰为 $\sqrt{4(1+q)\sqrt q\,\varepsilon+(1+q)^2\varepsilon^2}$。在平衡点附近，余弦读数的线性小变化可对应平方根量级的两段率差。恢复两段的先后次序还需要方向标签。
 
+<a id="mirror-two-boost-angle-from-reversal"></a>
+
+**若不知道两根助推轴是否正交，能否把轴角与两段钟率分别测出来？** `MODEL` 保留[末态标准标架](#mirror-orthogonal-boost-clock-and-frame)。第一段沿 $x$ 轴，两次实验使用同一对有限正快度 $\alpha,\beta$ 和同一非共线的有向轴角 $\phi$。第二次只把第二段反走。两次实验各自消去到其末态四速度的标准助推，测得标记轴的有向转角 $\Omega_+,\Omega_-$；另测正走时末态钟率 $1/g_+$。写 $\nu_1=\tanh(\alpha/2),\nu_2=\tanh(\beta/2)$，令 $d+ie=\nu_1\nu_2 e^{i\phi}$。
+
+`ARGUED` 在平面洛伦兹群的圆盘表示中，方向为 $\theta$、半快度参数为 $\nu$ 的助推矩阵在对角线上取 $1/\sqrt{1-\nu^2}$，左上行的另一项为 $\nu e^{i\theta}/\sqrt{1-\nu^2}$，左下项为其共轭。两段相乘后左上元为 $(1+d+ie)/\sqrt{(1-\nu_1^2)(1-\nu_2^2)}$。任一标准助推乘以一个旋转时，左上元相位等于该旋转的半角；其模平方等于 $(g_++1)/2$。反走第二段使 $d,e$ 同时反号。因此令 $t_\pm=\tan(\Omega_\pm/2)$，则 $t_+=e/(1+d),\ t_-=-e/(1-d)$。由此得到
+
+$$
+d=\frac{t_++t_-}{t_--t_+},\qquad
+e=\frac{-2t_+t_-}{t_+-t_-},\qquad
+R=\frac{2((1+d)^2+e^2)}{g_++1}.
+$$
+
+这里 $R=(1-\nu_1^2)(1-\nu_2^2)$，$P=d^2+e^2=\nu_1^2\nu_2^2$。所以 $\nu_1^2,\nu_2^2$ 恰是 $z^2-(1+P-R)z+P$ 的两根，$\phi$ 由 $d+ie$ 的辐角给出。所得两段钟率无序。举例取 $\nu_1=1/2,\nu_2=1/3$ 和 $(\cos\phi,\sin\phi)=(3/5,4/5)$，三项仪器读数为 $t_+=4/33,\ t_-=-4/27,\ g_+=161/60$。若两轴共线，两次转角都为零，正走的唯一钟率只约束两段带符号快度的合成值。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
