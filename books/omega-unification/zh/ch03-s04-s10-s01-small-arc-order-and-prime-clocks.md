@@ -220,6 +220,36 @@ $$ \big[\,1/2,\;(1-i-j-k)/2\,\big] $$
 
 成员判据用于旋转。从给定整数状态执行分解出的指令词，还须逐步满足相应的整除条件。 [整数分解程序](https://github.com/the-omega-institute/trureturing-experiments/blob/8828906cb6e1501903121935981f0956e1496be3/experiments/ch39-omega-research/replay/native-axis-order/native-rotation-membership.py)
 
+## 单一素数的各层旋转中，哪些固定给定有向轴？ {#ou-native-prime-axis-class-order}
+
+`MODEL / ARGUED` 取素数 $p\equiv1\bmod4$，从一根有向整数轴 $W$ 的精确有理像 $RW$ 观察范数为 $p$ 的门所生成的旋转。设 $W$ 本原，$d=|W|^2>1$，$p\nmid d$，且 $-d$ 在模 $p$ 下是平方。记 $u$ 为 $p$ 上方任一素理想在二次序 $\mathbb Z[\sqrt{-d}]$ 的可逆真理想类群中的阶。固定 $W$ 的旋转，其本原旋子高度平方为 $p^e$ 时，所有正指数 $e$ 恰为 $u$ 的倍数。每个这样的指数上有两个旋转，将相反符号的旋子认同后，两个共轭理想各给出一个。这是因为固定该轴的本原旋子形如 $(s,tW)$，且 $s^2+dt^2=p^e$，其中 $s,t$ 互素。对应的主理想只能是恰好一侧素理想的幂。反过来，每个成为主理想的幂都给出固定该轴的旋子。[类阶与固定轴的旋转](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333738292)
+
+## 使用分裂素数时，多少步后单轴首次混淆终点？ {#ou-native-prime-camera-depth}
+
+`MODEL / ARGUED` 如果只考虑至多 $k\ge1$ 步能到达的终点，则一次这样的观测能确定终点，当且仅当 $2k<u$。它能确定步数奇偶性，当且仅当 $2k<u$ 或 $u$ 为偶数。读数相同的两个终点之相对旋转固定 $W$，且至多需要 $2k$ 步。反过来，将长度为 $u$ 的固定轴门串拆成长度至多相差一的两段 $FG$，终点 $F^{-1}$ 和 $G$ 就有相同读数。在 $p=5$ 时，三根轴 $(1,1,3),(1,2,3),(1,3,4)$ 的 $u$ 依次为 $3,4,6$，首次出现的正互素解 $(s,t)$ 依次为 $(9,2),(11,6),(109,12)$。它们首次不能区分终点的步数预算依次为二、二、三。第一根轴在此时也会混淆奇偶性，后两根轴则在任意步数下都能辨认奇偶性。[有限步数与算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333745551)
+
+## 三坐标乘积恒为零时，一根有向轴还保留步数奇偶性吗？ {#ou-native-class-parity-zero-product}
+
+`MODEL / ARGUED` 取 $p=89$ 和 $W=(0,1,4)$，这里 $d=17$，类阶为二。方程 $s^2+17t^2=89$ 的候选均满足 $|t|\le2$，逐一代入可见无解。下一壳上的互素对 $(64,15)$ 满足 $64^2+17\cdot15^2=89^2$。原始旋子 $(64,15W)$ 固定 $W$，所以完整终点可有歧义。所有固定轴的指数皆为偶数，故精确有理读数能确定步数奇偶性。由于 $89\equiv5\bmod12$，每一范数 89 的门模三后都按带符号置换作用。无论步数多少，$W$ 的像模三总有一个坐标为零。 [理想类群与坐标乘积恒零的例子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333738292)
+
+## 固定门素数时，能用轴的选择指定首次混淆终点的步数吗？ {#ou-native-prescribed-prime-camera-depth}
+
+`MODEL / ARGUED` 固定素数 $p\equiv1\bmod4$ 与整数 $m\ge2$。在范数为 $p$ 的门所生成的群内，可以选取一根本原整数轴，使固定它的非恒等旋转首次出现在本原旋子高度平方为 $p^m$ 的壳上。在首指数为 $m$ 且 $p\nmid |W|^2$ 的所有本原整数代表元 $W$ 中，最大的长度平方恰为 $p^m-4$。首次混淆终点的步数预算为 $k=\lceil m/2\rceil$。当 $m$ 为奇数，这也是首次混淆步数奇偶性的预算。当 $m$ 为偶数，任意预算下都能辨认奇偶性。
+
+取 $d=p^m-4$，它模八余一或五。由本原三平方定理，可选取 $W\in\mathbb Z^3$，使其长度平方为 $d$，且三个坐标的最大公因数为一。本原旋子 $(2,W)$ 固定此有向轴，范数为 $p^m$。对任一本原旋子 $Q$，若其范数为 $p^e$ 且 $e\ge2$，则它模 $p$ 的矩阵秩为一。取核直线相同的范数 $p$ 的门 $b$，则 $U=Q\bar b/p$ 为范数 $p^{e-1}$ 的整旋子，且 $Q=Ub$。若有素数整除 $U$ 的每个坐标，它也整除 $Q$ 的每个坐标，故 $U$ 仍为本原旋子。迭代到范数 $p$ 时，余下的旋子本身就是一个门，于是 $(2,W)$ 可写成长为 $m$ 的门串。此外 $-d\equiv4\bmod p$。由于 $d>p^{m-1}$，较低正指数壳上的方程 $s^2+dt^2=p^e$ 均无 $t\ne0$ 的解。由于 $d>1$，单位壳中固定此轴的旋转只有恒等旋转。再应用上文的理想类阶与有限步数判据即可。[本原三平方判据，§1](https://arxiv.org/abs/1411.1272) · [素数门分解](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881)
+
+为证上界，将首个固定轴的旋子写为 $(s,tW)$，其中 $t\ne0$。若 $|t|\ge2$，则 $|W|^2\le p^m/4<p^m-4$。当 $|t|=1$ 时，取 $s=0$ 与 $p\nmid |W|^2$ 矛盾。取 $|s|=1$ 将给出 $|W|^2=p^m-1\equiv0\bmod4$，迫使三个坐标全为偶数。因此 $|s|\ge2$，得到 $|W|^2\le p^m-4$，而 $|s|=2$、$|t|=1$ 达到等号。取 $p=5$，三根轴 $(1,2,4),(2,6,9),(2,16,19)$ 的长度平方依次为 $21,121,621$，分别实现首指数 $2,3,4$。[锐界与算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333974720)
+
+## 素数门相机忽略朝向时，单根轴损失哪些信息？ {#ou-native-prime-projective-axis}
+
+`MODEL / ARGUED` 固定素数 $p\equiv5\bmod24$，考虑由范数为 $p$ 的整数四元数生成的旋转。取 $A=(1,1,0)$，其有向像能确定旋转。由于 $X^2+2$ 在模 $p$ 下不可约，当本原旋子高度平方为 $p^e$ 时，该像的最简分母恰为 $p^e$。无向直线仍确定这个分母，因而能辨认步数奇偶性。在每个完整的正指数壳上，每条直线读数恰对应两个终点。绕第三坐标轴的半周旋转 $K$ 将 $A$ 送到 $-A$，且属于该群。任取范数为 $p$ 的旋子 $q$，范数同为 $p$ 的 $kq$ 与 $\bar q$ 的乘积是 $pk$，代表 $K$。有向稳定子平凡，因此直线稳定子恰由恒等与 $K$ 构成。右乘 $k$ 只是将四个整数坐标置换并改变其中的符号，保持本原高度，将不同终点两两配对。当预算 $h\ge2$ 时已包含整个单位壳，所有至多 $h$ 步可达的终点也按同样方式配对。[素数门的有向观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333738292) · [射影观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334190092)
+
+## 两根无向直线何时能共同确定旋转？ {#ou-native-prime-projective-pair}
+
+`MODEL / ARGUED` 在同一素数与门群下取 $B=(1,1,2)$。其有向像能辨认步数奇偶性，但其无向直线会将零步终点与某个一步终点混淆。事实上，$p=2a^2+3c^2$。由二次互反律，模 $p$ 时 $-1$ 是平方，$2$ 与 $3$ 都是非平方，故可取 $t^2\equiv-6\bmod p$。本原二次型 $[p,2t,(t^2+6)/p]$ 的判别式为 $-24$，并且表示 $p$。该判别式下的两个约化型是 $x^2+6y^2$ 与 $2x^2+3y^2$。第一个型无法表示 $p\equiv2\bmod3$。向量 $n=(a-c,-a-c,c)$ 垂直于 $B$ 且长度平方为 $p$，故纯旋子 $(0,n)$ 一步就将 $B$ 送到 $-B$。取 $p=5$ 时可以选 $n=(0,-2,1)$。
+
+同时读取 $A,B$ 的直线便能辨认终点。由于 $A\cdot B=2$，同时保持两条直线的旋转只能给两根向量相同的符号。正号给出恒等旋转。负号给出绕公共法向 $(1,-1,0)$ 的半周旋转，其本原旋子高度平方为二。该群的本原高度平方只能是奇素数 $p$ 的幂。若将整个范数二壳加入生成集，便纳入这个半周旋转，联合稳定子的阶成为二。为作有限核对，枚举相反符号视为相同的本原范数 $p$ 旋子，至多乘两步，将每个像化成忽略整体符号的本原整数直线。在 $p=5$ 时，$148$ 个终点在 $A$、$B$ 和双线上依次给出 $74$、$100$、$148$ 种读数。在 $p=29$ 时，对应四个计数为 $3604$、$1802$、$3364$、$3604$。[素数门分解](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333029881) · [射影稳定子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334190092)
+
 ## 有多少个有理观测平面允许原生半周转？ {#ou-native-ambiguous-plane-count}
 
 `MODEL / ARGUED` 令 $E(B)$ 为欧氏长度至多 $B$、平方范数不含高斯惰性素因子的带符号原始法向量数。采用覆盖全部导子的 Dirichlet GRH 输入，欧氏球中有 $E(B)\sim K B^3/\sqrt{\log B}$，其中
