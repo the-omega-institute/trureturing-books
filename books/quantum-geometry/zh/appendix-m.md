@@ -132,7 +132,9 @@ F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
 G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du.
 $$
 
-逐零点极限对 $k$ 一致，因为缩放后的亏损不超过 $m_\gamma/(1+u^2)$。有限不同零点间的交叠仍为 $O(\epsilon^3)$。取 $h=(1+k)\epsilon$、$r=4k/(1+k)^2$，卷积先将余下的亏损积分除以 $\epsilon$ 后控制在 $4\pi k/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_{a+h}(\gamma)$ 以内，再由一致界得 $4\pi k(1+h/a)/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，此界对 $k$ 一致控制尾项。由于 $h/\epsilon=1+k\in[1,2]$，无穷亏损乘积的一致首项极限同时控制所有深度 $r=4k/(1+k)^2$。结合前述移位商与 Mellin 比较的书面推导，在 $a=1/2$ 时，对全部 $k\in[0,1]$ 一致有
+[一般高度的 Poisson 能量恒等式](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy)适用于非负位移和高度 $\epsilon,y$，要求 $h=y+\epsilon>0$ 和固定非负 Cauchy 尺度 $a$。位移商的模平方乘积在每个带符号纵坐标 $\gamma$ 处取因子 $((t-\gamma)^2+(y-\epsilon)^2)/((t-\gamma)^2+h^2)$，指数为解析重数。在这里取 $y=k\epsilon$、$h=(1+k)\epsilon$，再令 $\lambda=y/h=k/(1+k)$，给出深度 $4\lambda(1-\lambda)=4k/(1+k)^2$。
+
+[实际移位商能量的一致首项](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order)给出实际移位商的 Poisson 能量 $E_a(h,\lambda)/h$ 在 $h\to0^+$ 时对 $\lambda\in[0,1]$ 的一致极限。对每个固定 $a>0$，极限为 $4\pi(1-\lambda)S_1-G(4\lambda(1-\lambda))$。当 $a=0$ 时，测度是在零处的 Dirac 测度，一致极限为零。由于 $h/\epsilon=1+k$ 介于一与二之间，改用 $\epsilon$ 归一化后仍对 $k\in[0,1]$ 一致。取 $a=1/2$，再用书面的 Mellin 范数比较传回算术误差，得到
 
 $$
 \|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2

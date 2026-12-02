@@ -39,6 +39,27 @@ The right-hand side exceeds $2\ell/V$ and tends to $5\ell/2$ as $V$ increases to
 python3 books/omega-unification/replay/native-inverse-two-step-clock-certificate.py
 ~~~
 
+### Common first arrival with a bound on speed change {#ou-native-inverse-two-step-speed-change}
+
+`ARGUED / CERT` Keep the round short-arc lengths $\ell,2\ell$ with $\ell>0$ and the flat static-product proper-time rate $\sqrt{1-v^2}$. On both routes require $0\le v\le V$ with $0<V<1$ and $|v(t)-v(t')|\le A|t-t'|$ for $A>0$. The bound controls the scalar coordinate speed. Write $d(v)=1-\sqrt{1-v^2}$, $I(s)=\int_0^s d(v)\,dv$ and $s=\min(V,\sqrt{2A\ell})$. With free endpoint speeds the exact earliest common first arrival at equal elapsed proper time is
+
+$$
+k=\left(\ell-\frac{s^2}{2A}\right)\frac{d(s)}s+\frac{I(s)}{A},\qquad
+T_A=\frac{4\ell^2+k^2}{2k}.
+$$
+
+The short route maximizes its proper-time deficit by waiting at the start, ramping from zero to $s$ at slope $A$, and holding at $s$ through arrival when there is distance left. Increasing rearrangement preserves elapsed deficit, length and the speed-change bound. Crossing any two attained speed levels requires time at least their difference divided by $A$, so the increasing quantile function is still $A$-Lipschitz. Against the proposed schedule, the difference of any increasing speed crosses at most once from positive to negative. Before the ramp the proposed speed is zero, within the ramp its derivative is $A$, and any final plateau is at $V$. The convexity of $d$ bounds the deficit difference on both sides by the speed difference times $d'$ evaluated at the crossing speed. The integral of the speed difference is zero, proving maximality. The ramp and plateau together fit once $T\ge\ell/s+s/(2A)$.
+
+The long route minimizes its deficit at constant speed and gives $T-\sqrt{T^2-4\ell^2}$. The short constant speed has smaller deficit. Interpolate between that short constant schedule and its maximizing schedule to obtain exactly the long deficit whenever it is at most $k$. Solving gives $T\ge T_A$. There is room for the ramp at the threshold since $k\le\ell s$ implies $T_A\ge2\ell/s$. Below the ramp footprint, either the long route exceeds the speed cap or $s<V$ and $T<\sqrt{2\ell/A}$. In the latter case every short schedule satisfies $\max v\le\ell/T+AT/2<2\ell/T$ by integrating its Lipschitz lower bound from a peak. Since $d(v)/v$ is increasing, its deficit is less than half the minimum long-route deficit. These schedules first reach the common endpoint at the end of their assigned time.
+
+With both endpoints at rest, let $K$ denote the short maximal deficit, given by the same $k$ formula with $A/2$ in place of $A$. Each attained speed interval is now crossed twice, so the increasing rearrangement has slope bound $A/2$. The bound is attained by waiting, ramping up, holding if needed, and ramping down to rest precisely at arrival. For a length $L$, the rest schedule minimizing the deficit at a given time is $\min(C,At,A(T-t))$. Its plateau speed satisfies $T=L/C+C/A$ and $C\le\min(V,\sqrt{AL})$. Use the tangent of $d$ at $C$ to compare any competitor with this schedule. On the endpoint ramps both speeds are at most $C$, and the ramp bounds the competitor from above. On the plateau the tangent inequality is immediate. Integrating proves the minimum is
+
+$$
+D_L(C)=L d(C)/C-[Cd(C)-2I(C)]/A.
+$$
+
+The rest-to-rest threshold is $2\ell/C_*+C_*/A$, where $D_{2\ell}(C_*)=K$. The function $D_L$ is strictly increasing below its maximal feasible plateau speed, since its derivative is $(Cd'(C)-d(C))(L/C^2-1/A)$. Its value tends to zero as $C$ tends to zero. At the minimum feasible long-route time it equals the largest deficit for length $2\ell$, greater than $K$. If the long route must also stop at its join, its two lengths are both $\ell$. The minimal deficit as a function of time is strictly convex, with derivative $d(C)-Cd'(C)$ increasing in time. The optimal allocation is equal time in both legs. The sharp threshold in that case is $2(\ell/C_*+C_*/A)$ with $D_\ell(C_*)=K/2$.
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

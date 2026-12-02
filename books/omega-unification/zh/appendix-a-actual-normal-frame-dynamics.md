@@ -305,6 +305,8 @@ $$
 
 在同一隐藏路线下独立重抽已构造的三槽复合，只需上述平均分离条件，就有精确的自适应判别下界。校准两备择后，最小固定置信度预算有阶 $a_T^{-6}\eta^{-4}$ 及精确渐近常数，固定几何分析轴也达到同阶。[定理与完整证明](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
 
+另一个观察接口只增加一个公开的总相位奇偶符号，在精确有限校准的加权 $\ell^1$ 域内给出无加性 Landau 余项的同一次前向三次信道。其固定可行 $T$ 的实际路线分离、新鲜调用下界与完整等时控制见[有限高度的精确旗标读数](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-finite-phase-parity)。
+
 ### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
 
 [阅读推导](appendix-a-clock-rate-inversion.md#ou-lapse-speed-noise)

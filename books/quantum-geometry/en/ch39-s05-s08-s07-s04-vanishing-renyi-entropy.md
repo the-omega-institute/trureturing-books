@@ -126,7 +126,7 @@ $$
 In particular, as $a\to\infty$ after the length limit,
 $$
  \mathcal H_1(a)=\frac{\log(8a)+\gamma_{\rm E}-\zeta'(2)/\zeta(2)}{12a}
-                  +O\!\left(\frac{\log a}{a^3}\right).
+                  -\frac{7\pi^2}{34560a^3}+O(a^{-5}).
 $$
 
 For the variational problem one may impose $\nu(dx)+\nu(-dx)=2\omega_1(dx)$ on the positive half-axis (here $2\omega_1(dx)=d\mu_1(x)$). Indeed the involution $\nu\mapsto 2\omega_1-\nu(-\cdot)$ preserves the negative mass and the energy, since the full potential is constant. Averaging the two measures can only raise the energy by concavity. Write $\nu(-dx)=(1+g(x))\,d\mu_1(x)/2$ and $\nu(dx)=(1-g(x))\,d\mu_1(x)/2$ for $0<x<2$, with $|g|\le1$. The objective is $b/2$ plus one half of
@@ -144,5 +144,33 @@ $$
 $$
 with derivative $(4/\pi)K(c/2)$ and value zero at $c=0$. On the saturated region $b-2U_c\ge0$; elsewhere $b-2U_c=0$. These first-variation inequalities and concavity prove maximality. The strict negativity of log energy for a nonzero signed measure of mass zero gives uniqueness.
 
-Write $m(c)=\int g_c\,d\mu_1$. The optimized negative mass is $F_1'(b(c))=(1+m(c))/2$, since the maximizer is unique. There is no jump at either endpoint by continuity, and the measure is saturated for $b\ge b(2)$. Differentiating the explicit profile, the two contributions from the moving boundary cancel. Thus $m'(c)=(4/\pi^2)\int_c^2[(4-x^2)(x^2-c^2)]^{-1/2}dx=(2/\pi^2)K(\sqrt{1-c^2/4})$. Symmetry of the signed log-occupations gives the stated quadrature. For the tail use $b(c)=2c+O(c^3)$ and $K(\sqrt{1-c^2/4})=\log(8/c)+O(c^2\log(1/c))$. The density of the absolute log-occupation near $b=0$ is consequently $\pi^{-2}\log(16/b)+O(b^2\log(1/b))$. Scaling $t=ab$, the constant and logarithmic integrals of $\log(1+e^{-t})$ are the value and derivative at $s=1$ of $\Gamma(s)(1-2^{-s})\zeta(s+1)$. This gives the two displayed terms and the error.
+Write $m(c)=\int g_c\,d\mu_1$. The optimized negative mass is $F_1'(b(c))=(1+m(c))/2$, since the maximizer is unique. There is no jump at either endpoint by continuity, and the measure is saturated for $b\ge b(2)$. Differentiating the explicit profile, the two contributions from the moving boundary cancel. Thus $m'(c)=(4/\pi^2)\int_c^2[(4-x^2)(x^2-c^2)]^{-1/2}dx=(2/\pi^2)K(\sqrt{1-c^2/4})$. Symmetry of the signed log-occupations gives the stated quadrature. To compute the tail, set $q=c/2$, $b=b(2q)$ and $Q(q)=K(\sqrt{1-q^2})/K(q)$. The density of the absolute scaled logit at $b$ is $Q(q)/(2\pi)$. Both elliptic integrals satisfy $(1-q^2)y''+(1-3q^2)y'/q-y=0$, from the hypergeometric equation in $q^2$. Their Wronskian gives $Q'(q)=C/[q(1-q^2)K(q)^2]$. Since $K(\sqrt{1-q^2})=\log(4/q)+O(q^2\log(1/q))$ and $K(q)=(\pi/2)(1+q^2/4+O(q^4))$, comparison of the leading logarithm after integration gives $C=-\pi/2$. Expanding $Q'$ and integrating the remainder then yields
+$$
+ Q(q)=\frac2\pi[\log(4/q)-q^2/4+O(q^4)],\qquad
+ b=4q(1+q^2/12+O(q^4)).
+$$
+Thus the density is $\pi^{-2}[\log(16/b)-b^2/96+O(b^4)]$. After setting $t=ab$, the zeroth and logarithmic moments of $\log(1+e^{-t})$ are the value and derivative at $s=1$ of $\Gamma(s)(1-2^{-s})\zeta(s+1)$, and its second moment is $7\pi^4/360$. Integrating the remainder costs $O(a^{-5})$. This gives the displayed expansion.
+
+**How accurately does the limiting curve predict a finite clean chain?** For every $n\ge1$ and $0<a\le n/2$ there is an absolute bound
+$$
+ \left|\frac{E_{a/n}(n)}{n}-\mathcal H_1(a)\right|\le C\frac an .
+$$
+Thus the leading $\log(a)/(12a)$ still describes the physical density when $a\to\infty$ and $a^2=o(n\log a)$. The constant term of order $1/a$ is retained when $a^2=o(n)$, and the term of order $a^{-3}$ when $a^4=o(n)$.
+
+Write $N=2n+1$, $\theta_i=\pi i/N$, $1\le i\le2n$, and divide $[0,\pi]$ into $2n$ equal cells of width $h=\pi/(2n)$. For any choice $I$ of $n$ energies, put mass $1/n$ uniformly in each selected angular cell. Its density is bounded by $2/\pi$, the angular cap in the variational formula. The sign boundary lies exactly between the two middle cells. The first $n$ rows of the orthogonal sine matrix give
+$$
+ |\det U_{L,I}|^2=(2/N)^n\prod_{i\in I}\sin^2\theta_i
+ \prod_{i<j\in I}|2\cos\theta_i-2\cos\theta_j|^2 .
+$$
+This follows because $\sin(k\theta)/\sin\theta$ is monic of degree $k-1$ in $2\cos\theta$. Uniformly in the selection, the logarithm of this minor squared differs by $O(n)$ from $n^2$ times the continuum log energy of the smeared measure.
+
+To see the cancellation at coincident nodes, split the cosine difference into its two log-sine terms, at half the angular difference and half the angular sum. For cells separated by $d\ge2$ index steps, averaging the difference term over both cells differs from its value at their centers by $O((d-1)^{-2})$. The linear Taylor term integrates to zero. For adjacent cells the error is $O(1)$ by rescaling the integrable logarithm. The actual node differences are $2n/N$ times the center differences, changing the logarithms by $O(1/n)$ uniformly since $s\cot s$ is bounded for $0<s\le\pi/2$. All off-diagonal errors for this term total $O(n)$. For the sum term the variation between a distinct cell pair and the two nodes is $O(1/l)$, where $l=\min(i+j-2,4n-i-j)\ge1$. There are $O(l)$ such pairs for each $l$, giving another $O(n)$. On the diagonal the difference term contributes $-\log n+O(1)$ per selected cell. The diagonal sum terms total $O(n)$ by summing the integrable endpoint logarithms, including their cell averages in the first and last cells. Thus the diagonal contributes $-n\log n+O(n)$, exactly the scale of $n\log(2/N)$. Also $\sum_{i\in I}|\log\sin\theta_i|=O(n)$. This proves the stated $O(n)$ minor estimate.
+
+Conversely, for any capped angular probability measure $\nu$, round $n$ times its cumulative mass down to integers at successive cell boundaries. Each increment is zero or one and the total is $n$. The resulting smeared selection has cumulative distribution differing by $O(1/n)$ uniformly. Its mass to the right of $\pi/2$ can only increase, which matters for arbitrarily large positive fields. The two energies differ by $O(1/n)$. Indeed put $a_j=\int\cos(j\theta)d\nu(\theta)$ and let $\Delta_j$ be the difference of the two cosine moments. The log energy is $-2\sum_{j\ge1}a_j^2/j$ by the two log-sine Fourier series; Abel regularization converges under the bounded angular densities. Both moment sequences have bounded $\ell^2$ norm by Parseval. Integration by parts gives $\Delta_j/j$ as a sine coefficient of the difference of the cumulative distributions, so this sequence has $\ell^2$ norm $O(1/n)$. Cauchy–Schwarz yields the claimed energy error.
+
+Consequently $Q_n(t)=n^{-2}\log\det[I+(e^{nt}-1)P_{LL}]$ differs from $F_1(t)$ by at most $C/n$ uniformly for all $t\ge0$. Apply the minor bound to every term of Cauchy–Binet for the upper estimate and round a continuum maximizer for the lower one. The logarithm of the number of terms costs at most $2n\log2$ before normalization. The scaled occupation logits occur in opposite pairs. If $b_j=n^{-1}|\log((1-\nu_j)/\nu_j)|$, replacing each log-sum by its positive part therefore gives
+$$
+ Q_n(t)=t/2+(2n)^{-1}\sum_j(t-b_j)_++O(1/n).
+$$
+The corresponding limiting hinge average is $2F_1(t)-t$. For $f_a(t)=\log(1+e^{-at})$ one has $f_a(b)=\int_0^\infty f_a''(t)(t-b)_+dt$ and $\int_0^\infty f_a''(t)dt=a/2$. Thus averaging $f_a(b_j)$ differs from $\mathcal H_1(a)$ by $O(a/n)$. The exact single-mode entropy at order $\alpha=a/n$ is $[f_a(b_j)-\alpha f_n(b_j)]/(1-\alpha)$. For $\alpha\le1/2$ its difference from $f_a(b_j)$ is bounded by $2\alpha\log2$. This proves the finite-chain estimate.
 :::

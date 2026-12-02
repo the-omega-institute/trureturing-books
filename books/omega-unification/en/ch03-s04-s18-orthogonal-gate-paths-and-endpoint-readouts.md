@@ -148,6 +148,30 @@ $$
 
 Thus $\varepsilon_2$ is the minimum error radius that permits complete erasure of the leading contrast. As $t\downarrow0$, the two thresholds are asymptotic to $t$ and $\sqrt2\,t$, respectively. These precision bounds use the stated error model for the Hopf lines. The uniform address remainder still comes from frozen classical RH and the sharp-cutoff Landau estimate.
 
+**When can one instrument erase order for every address distribution?** Allow the instrument to read the exact endpoint $g$. At a fixed address the left-first midpoint $M$ and right-first midpoint $N$ satisfy $MN=g$, so $T_g(M)=M^{-1}g$ pairs their labels. A common instrument gives the same report law for both orders under every common address distribution exactly when it does so on each individual address. The channel must therefore assign one report law to all midpoints in a cycle of $T_g$. That law must be concentrated on the intersection of the cycle's error balls. When the intersection is nonempty, choosing one line per cycle suffices.
+
+Throughout $0<t\le 1/4$, the smallest feasible error radius satisfies
+
+$$
+\varepsilon_{\mathrm{cyc}}^2
+=2-2\sqrt{\frac{1-2t+3t^2}{2(1+2t^2)}}.
+$$
+
+The cycles that determine the radius occur at the half turn about $i$. One has four unnormalized line representatives $(t,\pm t,1)$ and $(-t,1,\pm t)$. Within each group the representatives are less than $1$ apart, so a report with absolute overlaps of at least $1/2$ has consistent signs within the group. Keep the signs of the second group and reverse the first. Averaging the two limiting representatives gives $(-t,(1-t)/2,-(1-t)/2)$, whose direction attains the best minimum overlap. Normalization yields the square root in the formula. With the same signs in both groups, the corresponding average has squared norm $(1-t)^2/2$. Pair averages or a common coordinate axis suffice for the remaining cycles. The radius concerns exact equality for every address distribution. At this radius the common channel can make the two orders indistinguishable for any six-prime preparation and any trial count. [Cycle table and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7335587183)
+
+**When does a fixed six-prime preparation lose order exactly?** Let the instrument read the endpoint and choose a common channel for the specified height window. Write $B_g(H)$ for the left-first probability minus the right-first probability of the positive parity class at endpoint $g$. Only the projective endpoints $1,i,j,k$ have both parities. At each of these endpoints the negative parity class has probability difference $-B_g(H)$. The first radius at which lines from the two classes can share a report satisfies
+
+$$
+\varepsilon_\times^2
+=2-2\sqrt{\frac{1+(2t+t^2)/(1+2t^2)}{2}} .
+$$
+
+The largest absolute cross-class inner product before normalization is $2t+t^2$. For $\varepsilon_2\le\varepsilon<\varepsilon_\times$, the report still determines the parity class, so the minimum total variation is exactly $\sum_{g=1,i,j,k}|B_g(H)|$. Reporting each class on its coordinate axis attains this value.
+
+For sufficiently large $H$, the minimum radius for exact erasure takes one of two values. It is $\varepsilon_2$ if all four $B_g(H)$ vanish and $\varepsilon_\times$ if any is nonzero. Below $\varepsilon_2$, the identity endpoint's sole corner of one sign cannot share a report with its opposite corner. The height-window error preserves those leading signs. At $\varepsilon_\times$, rational bounds certify cross-parity cancellation in both directions at every endpoint carrying both parities. The two corners on each chosen edge carry signed mass of order $\lambda_H$, enough to cancel the class imbalance of order $O(R_H)$. Send that amount to a common cross-parity report, then report what remains in each class on its coordinate axis.
+
+At $g=1$, the two trigrams of an address coincide. The contribution to $B_1$ at zero ordinate $\gamma$ is $\prod_{r=1}^3(x_r+y_r)/8$, where $x_r,y_r$ are the two arms' corresponding prime phase cosines multiplied by $2/\pi$. Frozen classical RH and the Landau estimate give equidistribution of the six phases along the zero ordinates, so this product is strictly positive at arbitrarily large ordinates. The accumulated imbalance has a nonzero jump at those ordinates, so height windows with erasure radius $\varepsilon_\times$ occur arbitrarily high. Simultaneous vanishing of all four imbalances above the onset height remains open. [Derivation and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336101699)
+
 **Exact minimum inside the intermediate error interval.** For $\varepsilon_1\le\varepsilon<\varepsilon_2$, the four lines at a fixed endpoint and midpoint parity form a square in which only adjacent corners can share a report. For any common error channel, assign each report to an edge containing its support. A singleton can be assigned to either incident edge. Merging reports can only decrease the squared conditional mean, and each edge's arc bisector is admissible within the error bound. Thus the minimum depends only on the square's adjacency and is constant over this interval of $\varepsilon$ and $t$.
 
 Within one class let $D_i$ be the four leading contrasts, each with baseline mass $1/64$, and $\sum_iD_i=0$. When two positive corners and two negative corners alternate, match positive and negative signed mass along edges. Every resulting posterior mean is zero. When the two positive corners are adjacent, merge the endpoints of each of the two opposite-sign edges. Write $\Delta$ for the sum of the two contrasts on one such edge. The two means are $\pm\Delta/2$, giving contribution $\Delta^2/64$. For the lower bound use a test value $\phi$ equal to the mean on each opposite-sign edge. On the same-sign edges use $\pm|\Delta|/2$ with the sign of that edge, and on singletons use their opposite-sign edge's mean. For each corner, $2\phi D_i-\phi^2$ on any admissible edge is at least its value on the opposite-sign edge. Completing the square gives a lower bound equal to the pairing construction.
@@ -172,6 +196,45 @@ I_*=\frac{(w_1+w_2-w_3)^2+(w_1-w_2+w_3)^2}{12}
 $$
 
 For the six registered primes, 90 terms of the logarithm series, its geometric tail bound, and square-root brackets of width $10^{-10}$ give $0.9220014521<I_*<0.9220014524$. This is the least leading information over the admissible common bounded-error channels. The classification uses the finite unit-seed quaternion model, and the arithmetic remainder uses frozen classical RH and the sharp-cutoff Landau estimate.
+
+**Trial counts for a calibrated instrument.** Fix the intermediate error interval and prepare independent addresses through the same known report channel $K$. Write $P_{L,H}$ and $P_{R,H}$ for the two orders' report laws, and let $Q_K$ be the report law under uniform addresses. If $s_L,s_R$ are the full-label leading scores and $\mu_L,\mu_R$ their conditional means given the report, the densities relative to $Q_K$ are $1-\lambda_H\mu_L+O(R_H)$ and $1-\lambda_H\mu_R+O(R_H)$. The error bounds are uniform over the allowed channels because conditional averaging preserves the uniform full-label error bound. The information coefficient is $I(K)=\mathbb E_{Q_K}[(\mu_L-\mu_R)^2]$.
+
+Expand the single-trial log likelihood ratio $\log(dP_{L,H}/dP_{R,H})$. Its means under the two orders are respectively $\pm\lambda_H^2 I(K)/2+o(\lambda_H^2)$, and both variances are $\lambda_H^2 I(K)+o(\lambda_H^2)$. Normalization cancels the leading linear term in the means. The log ratios are uniformly $O(\lambda_H)$. Since $I(K)\ge I_*>0$, their standardized third absolute moments are uniformly bounded. For trial counts satisfying $n\lambda_H^2\to a>0$, the normal approximation to the independent sum is uniform in $K$. A likelihood ratio test at threshold zero succeeds under either order with probability $\Phi(\sqrt{a I(K)}/2)+o(1)$, where $\Phi$ is the standard normal distribution function. This threshold also maximizes average success under equal prior weights.
+
+Let $n_{75}(H,K)$ be the least number of trials giving at least $75\%$ success under each order. Over the allowed randomized instruments the worst-case count satisfies
+
+$$
+\lambda_H^2\sup_K n_{75}(H,K)\ \longrightarrow\
+\frac{4\bigl(\Phi^{-1}(3/4)\bigr)^2}{I_*}.
+$$
+
+The channel attaining $I_*$ and optimality under equal prior weights give the lower bound. The zero-threshold test for each known channel attains the upper bound uniformly. The fraction lies in $(1.9736907004,1.9736907014)$. For deterministic reports a minimum on each square is attained by one of its two perfect matchings. Each matching's two edge score sums are negatives of one another, giving the square of either sum divided by 64 as its contribution. Minimizing per square gives $1.6228475201<I_{\rm det}<1.6228475205$. Substituting $I_{\rm det}$ in the same fraction gives a trial coefficient in $(1.1213288182,1.1213288188)$. The intervals can be replayed with the alternating series for the integral of the normal density and rational brackets for $\pi$.
+
+**Sharp trial counts from the two parity classes.** For $\varepsilon_2\le\varepsilon<\varepsilon_\times$, every admissible report determines its endpoint and parity class. The decoder uses the fixed line model and the error bound. Reporting each class on its coordinate axis yields exactly this coarser observation. Its trial count is therefore the worst case over all common memoryless report channels in the interval.
+
+Let $Q$ be the average of the two coarse laws and $b$ their difference. Each of the 16 coarse labels has four addresses, so its mass in $Q$ tends to $1/16$. The information $J_H=\sum_x b(x)^2/Q(x)$ is $(32+o(1))\sum_g B_g(H)^2$, since the four pairs of class differences are $B_g(H)$ and $-B_g(H)$. Along any sequence of heights $H\to\infty$ for which some difference is nonzero, the worst-case count for at least $75\%$ success under each order satisfies
+
+$$
+n_{75}(H)\sum_{g=1,i,j,k} B_g(H)^2
+\ \longrightarrow\ \frac{(\Phi^{-1}(3/4))^2}{8}.
+$$
+
+With $z=b/Q$, the single-trial log likelihood ratio is $z+O(z^3)$ and $\|z\|_\infty=O(\sqrt{J_H})$. Its two means are $\pm J_H/2+O(J_H^{3/2})$ and its variances are $J_H+O(J_H^{3/2})$. The preceding normal approximation thus applies, and equal-prior optimality gives the matching trial constant. If all four differences vanish, the axis report has identical laws and the worst-case trial count is infinite. Frozen classical RH and the Landau estimate give $B_g(H)=O(R_H)$, so any finite worst-case count is $\Omega(R_H^{-2})$. [Coarse label count and likelihood bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336257700)
+
+**What remains when the endpoint can also be noisy?** Allow endpoint reports within projective quaternion chord distance $\eta$ of the true endpoint. The midpoint report still has error bound $\varepsilon$, and the two reports may be chosen jointly at random. Distinct nominal endpoints have absolute inner product $0$ or $1/2$. Every coordinate-axis endpoint has absolute inner product $1/2$ with every third-turn endpoint. The midpoint of their short arc gives a shared report at the first feasible radius $\eta_1=\sqrt{2-\sqrt3}$.
+
+Keep $\varepsilon_2\le\varepsilon<\varepsilon_\times$. At sufficiently large six-prime cutoffs, the minimum total variation over common channels chosen for the given window is
+
+$$
+\begin{cases}
+\displaystyle\sum_{g=1,i,j,k}|B_g(H)|,& \eta<\eta_1,\\[4pt]
+\displaystyle\left|\sum_{g=1,i,j,k}B_g(H)\right|,& \eta\ge\eta_1.
+\end{cases}
+$$
+
+Below $\eta_1$ every report still determines the endpoint and parity. At $\eta_1$ and above the midpoint report still determines parity, giving the second lower bound. To attain it, choose one third-turn endpoint per parity. Rational bounds certify signed masses of order $\lambda_H$ of both signs at each chosen endpoint. Pair each coordinate endpoint's class imbalance with opposite signed mass at the chosen endpoint for that parity. The total paired mass needed is only $O(R_H)$. Use the endpoint arc midpoint and the common midpoint axis for each paired report. Report the remaining mass at its own endpoint and parity axis to obtain the stated residual.
+
+At one zero ordinate, let $x_r,y_r$ be the arms' corresponding prime phase cosines multiplied by $2/\pi$. Left first reads the product of the left signs, and right first reads the negative of the product of the right signs. Thus the global parity contrast $\sum_g B_g(H)$ is the height-window mean of $(x_1x_2x_3+y_1y_2y_3)/2$. The equidistributed phases give positive jumps in the accumulated contrast at arbitrarily high ordinates. Hence even with shared endpoint reports, midpoint parity retains order information at arbitrarily large cutoffs. [Endpoint distances and signed-mass replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336903659)
 
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
