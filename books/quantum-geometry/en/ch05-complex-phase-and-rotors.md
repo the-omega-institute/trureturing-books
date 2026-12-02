@@ -254,6 +254,16 @@ Geometrically, [@prop-phase-locked-overlap] says that multiplying by $u^{-1}$ ro
 **A phase-locked overlap lies on the line of $u$.** The cyan line runs through the origin and the unit phase $u$. The amber $z = u \cdot r$ lies on it: its mirror image in the line is itself, which is $\overline{z} = (u^{-1})^2 z$, and the area it spans with $u$ is zero ([@prop-phase-locked-overlap]). The grey $z'$ is off the line: its mirror image (the dashed arrow) is a different point, and with $u$ it spans a magenta parallelogram.
 :::
 
+A reference direction also lets a scalar detector measure a rotation within the plane. Prepare orthogonal unit pointers $w,Jw$ and use the reference transport to set the terminal basis. At terminal coordinates $(x,y)$ the detector reports $z+ax+by$, with all three coefficients fixed and unknown. Passing $w,-w,Jw$ along the reference gives $r_+,r_-,r_J$. Passing $w,Jw$ along the unknown route gives $t,t_J$. This experiment measures the relative rotation of the transported frames.
+
+::: {.theorem #five-exposures-single-axis-phase lean="D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion.five_exposure_inverse"}
+For any five real readings define $z=(r_++r_-)/2$, $a=(r_+-r_-)/2$, $b=r_J-z$, $u=t-z$, $v=t_J-z$, $G=a^2+b^2$ and $H=u^2+v^2$. Any fit has these detector coefficients. An oriented rotation with cosine and sine $(C,S)$ fits exactly when its predicted terminal pair $(z+aC+bS,z+bC-aS)$ agrees with $(t,t_J)$. Some rotation fits exactly when $H=G$. There is exactly one fit when and only when $H=G\ne0$, and then $(C,S)=((au+bv)/G,(bu-av)/G)$. Every rotation fits exactly when $G=H=0$.
+:::
+
+::: proof
+The three reference readings give $z,a,b$ directly. On subtracting $z$ from the terminal readings, the matrix sending $(C,S)$ to $(u,v)$ has rows $(a,b)$ and $(b,-a)$. Its square is $G$ times the identity. For $G>0$ this yields the inverse, with recovered squared length $H/G$. For $G=0$ both outputs equal the bias for every rotation, including the half turn. The full proof is checked by the Lean kernel.
+:::
+
 ## 5.4 Pure Geometric Rotor Atlas of Standard Single-Qubit Gates ($X, Y, Z, H, S, T$) {#sec-single-qubit-gates-as-rotors}
 
 We are now ready to bring the six workhorse single-qubit gates of quantum computing — the Pauli gates $X, Y, Z$, the Hadamard gate $H$, the phase gate $S$, and the $\pi/8$ gate $T$ — down from their abstract matrix pedestal and assemble their **three-dimensional Bloch rotor atlas**.

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "23358dcfdaaf2c194b0f816c26833ccb9ee542e5",
-  "pinned_at": "2026-12-02T05:12:23Z",
+  "commit": "a452889fa2b6ca97d0e58bcb3d783ae6c7f70c4f",
+  "pinned_at": "2026-12-02T05:59:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -8245,6 +8245,19 @@
       "statement_id": "sha256:e809c73655db7f08cde2de4be72fd2187fb585914bf9cc0f59cb85bd02e71c27",
       "line": 69,
       "signature": "theorem collision_threshold {ι : Type*} (A B : ι → ℝ) (S : ℝ) (hA : ∀ i, 0<A i) (hS : IsLUB (range (fun i => B i/A i)) S) : IsGLB (collisions A B) (angle S) ∧ (∀ i E, E ∈ Icc 0 π → (reading (A i) (B i) E < cos E ↔ E < angle (B i/A i)) ∧ (reading (A i) (B i) E = cos E ↔ E = angle (B i/A i))) ∧ (∀ i, reading (A i) (B i) (angle S) = cos (angle S) ↔ B i/A i=S) ∧ ((¬∃ i, B i/A i=S) → (∀ i, reading (A i) (B i) (angle S) < cos (angle S)) ∧ ∀ ε>0, ∃ E ∈ collisions A B, angle S<E ∧ E<angle S+ε) ∧ (0<S → angle S=arctan (1/S))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion.five_exposure_inverse": {
+      "module": "D5/S3/Geometry/AngularReadouts/SingleAxisPhaseInversion",
+      "name": "D5.S3.Geometry.AngularReadouts.SingleAxisPhaseInversion.five_exposure_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:ef5bd566762d3b9f60f91c8b5e55d2f9cfd159722aecd1bb786ea48d9779ffdd",
+      "line": 152,
+      "signature": "theorem five_exposure_inverse (r : Readings) (q : Rotation) : Classification r q (prediction r q)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
