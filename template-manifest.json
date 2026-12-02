@@ -760,7 +760,7 @@
       "mode": "100644"
     },
     "tools/ci/harness_check.py": {
-      "sha256": "7e95a9fe05ad8c3e0ed824afa91c3d3f707b6e5708c8545ef72da903cc8cb68b",
+      "sha256": "a313f78a6c742d3f0228479d6f8b05dd04a170d088c0befb1b2f096827765fcd",
       "mode": "100644"
     },
     "tools/ci/harness_release.py": {
