@@ -133,7 +133,7 @@ $$
 
 <a id="ou-native-conformal-clock-degeneracy"></a>
 
-**即使在出发地量遍所有光路的返回时间，能从中算出沿途各地的静止钟速吗？** `MODEL` 取一只位于 $p$ 的静止钟，给定导路的几何轨迹，以同一只钟发光和接收。沿路使用理想反射镜或导路接缝，忽略装置的驻留时延。对任意光滑正函数 $\Omega(q)$，要求 $\Omega(p)=1$，将定常时空的度量 $g$ 改为 $g'=\Omega^2 g$。在上文的记号中，$N'=\Omega N$，$h'=\Omega^2h$，$\beta'=\beta$。每个未来指向的光段满足
+**即使在出发地量遍所有光路的返回时间，能从中算出沿途各地的静止钟速吗？** `MODEL` 取一只位于 $p$ 的静止钟，给定导路的几何轨迹，以同一只钟发光和接收。沿路使用理想反射镜或导路接缝，忽略装置的驻留时延。对任意光滑正函数 $\Omega(q)$，要求 $\Omega(p)=1$，将定常时空的度量 $g$ 改为 $g'=\Omega^2 g$。采用[定常光路度规的记号](ch03-s04-radar-clock-inversion.md#ou-c7-stationary-light-reciprocity)，$N'=\Omega N$，$h'=\Omega^2h$，$\beta'=\beta$。每个未来指向的光段满足
 
 $$
 dt=\beta+\frac{ds_{h'}}{cN'}=\beta+\frac{ds_h}{cN}.
