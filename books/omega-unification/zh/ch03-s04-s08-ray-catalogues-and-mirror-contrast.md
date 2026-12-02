@@ -996,6 +996,14 @@ $$
 
 因此全部两方向设计中，最好的逆误差因子是 $\sqrt3/s^2$。对轴向选取，通过反演可保证误差至多 $\sqrt3\,\epsilon/s^2$。沿最小奇异方向取两个对称的小度规扰动，两个误差球在读数中点相交，说明这个局部界是精确的。最优选择也可以是斜向的：令两方向的坐标平方分别为 $(0,t,1-t)$ 与 $(0,1-t,t)$，$0\le t\le1$。在迹零平面上，去掉 $s^2$ 后的奇异值为 $1/\sqrt3,|2t-1|$；只要 $|2t-1|\ge1/\sqrt3$，它们达到同一最优精度。
 
+<a id="mirror-arc-prime-clock-octant-design-frequency"></a>
+
+**用共轭零点与用一对正交方向补测局部钟，能得到同样的度规信息吗？** `MODEL` 在[八分球钟的两方向补测](#mirror-arc-octant-clock-optimal-diagonal-recovery)中，设静止和八个原读数精确，实验室补测速率的模长固定为 $s$，仅余空间对角线的迹零部分待定。给定非平凡零点的正纵标 $\gamma$ 和素数 $p$，令 $\theta=\gamma\log p$，取单位方向 $u(\theta)=(0,\cos\theta,\sin\theta)$。若第二方向用共轭纵标得到的 $u(-\theta)$，则两方向的坐标平方逐一相同，补测至多给出一个独立方程。若在同一平面改用 $u(\theta+\pi/2)$ 配对，两个坐标平方互换。
+
+`ARGUED` 正交配对的两个奇异值为 $s^2/\sqrt3$ 和 $s^2|\cos(2\theta)|$。当且仅当 $\cos^2(2\gamma\log p)\ge1/3$ 时，它达到所有两方向方案中最好的逆误差因子 $\sqrt3/s^2$。沿正纵标按解析重数计数，依据[书中的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[固定频率的素数钟等分布](#mirror-arc-proper-time-prime-snapshot-probability)，对每个固定素数，达到最优的极限比例为 $P=2\arccos(1/\sqrt3)/\pi$。两个不同素数的相位联合均匀，角度边界为零测集。若在读钟前按已知纵标从素数二、三中选择较好的配对，每行仍只做两次补测，达到最优的极限比例升为 $1-(1-P)^2$，约为 $0.84647$。
+
+`CERT` 取 python-flint 的 128 位工作精度，用 `acb.zeta_zeros(1, 129)` 确认高度 284 包含前 128 个正纵标。对前 128 项及 $p=2,3$ 用区间算术判断 $\cos^2(2\gamma\log p)-1/3$ 的符号，256 个区间到零的距离均大于 $0.00247$。两素数都达到最优的有 44 行，只素数二达到的 32 行，只素数三达到的 36 行，两者都未达到的 16 行。因此可在 112 行上选得最优配对。这里用零点相位选择方向；钟率依然来自所测的局部度规。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
