@@ -167,6 +167,31 @@ Consequently $|cA-B|\le(1+c)\epsilon$. Any nonidentity short-window centre in th
 
 If the pointer's absolute angular speed is at most $\pi/T$, finitely many preassigned starts suffice. A window passes if the angular distance of its report from the chosen centre plus the calibrated bound on instrumental angular error is at most $0.004$ radians. This bounds the total deviation of the true increment from that centre. Start at $t=7/10$. If $t<c$, record a short window and set $t\gets t+1$. Otherwise record the forward long window starting at $t-c$ and set $t\gets t-c$. Take $169$ steps in all. Adjacent starts for each duration are close enough for the speed bound to keep the selected centre fixed. Adding the increments of the $99$ short windows and subtracting those of the $70$ long windows on this single record leaves endpoints only $|99-70c|T$ apart. Accounting for the speed and readout bounds gives $|cA-B|<0.010111$. A nonidentity short-window centre requires a mismatch of at least $0.0126637$, so if every window passes this total-error test, all the short windows must read near the identity. [Finite sampling times and the error calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
 
+### The compensating turn and how many legs can share an additive clock {#ou-horizontal-clock-compensation-and-length}
+
+`ARGUED` For two acute horizontal round legs on the unit $S^3$, write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $C=c_1c_2$, and $u=s_1s_2/C$. Let $t$ be the inner product of the two forward body directions, with $t=0$ for a right join. The product of the two unit quaternion factors has scalar $C-s_1s_2t$ and vertical magnitude $s_1s_2\sqrt{1-t^2}$. The horizontal representative of their terminal Hopf fiber therefore has nonnegative scalar $M$ satisfying
+
+$$
+M^2=C^2(1+u^2-2ut).
+$$
+
+For $0<M<1$ this is the unique acute horizontal endpoint in the fiber. At $M=1$ the same-fiber replacement is the constant arc, and at $M=0$ its log clock diverges. For scale $\kappa>0$, the two-leg log clock minus the replacement clock is $D(t)=(\kappa/2)\log(1+u^2-2ut)$. The clocks agree exactly at $t=u/2$, which is available if $u\le2$. For $u<2$ both turn orientations are possible, while $u=2$ requires a collinear forward join. At fixed $u$, a finite clock tolerance $\delta$ permits exactly the cosines in
+
+$$
+[-1,1]\cap\left[\frac{1+u^2-e^{2\delta/\kappa}}{2u},
+                 \frac{1+u^2-e^{-2\delta/\kappa}}{2u}\right].
+$$
+
+The derivative of the recovered cosine with respect to $D$ at the equal-clock point is $-1/(\kappa u)$. Under classical RH use the prescribed critical-line Cayley angles $\alpha_i=2\arctan(1/(2\gamma_i))$. For both positive heights large, the compensating cosine is asymptotic to $1/(2\gamma_1\gamma_2)$, and the absolute error factor is asymptotic to $\gamma_1\gamma_2/\kappa$. These clocks use the overlap reading. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+Now require every join of a horizontal route to be right, and within every contiguous block compare the product of leg overlaps with the absolute endpoint overlap. The body axes alternate between two perpendicular directions, up to signs $\sigma_i$. The two-leg comparisons agree. For a three-leg block the signed overlap is $c_{i+1}(c_ic_{i+2}-\sigma_i\sigma_{i+2}s_is_{i+2})$. Its magnitude equals the product exactly when the repeated axes have the same sign and $\tan\alpha_i\tan\alpha_{i+2}=2$. Thus three legs are attainable with $\tan\alpha_1=\tan\alpha_3=\sqrt2$ and any acute middle angle. In four legs the two three-leg constraints force both tangent products to be two. The signed four-leg overlap divided by the leg product would be $1-2-2-4=-7$, using the negative scalar of the four alternating axes. Four legs are impossible.
+
+For a rational three-leg attempt put $a=c_1,b=c_3$. The condition becomes $b^2=(1-a^2)/(1+3a^2)$. With $z=b(1+3a^2)$, $X=-3a^2$, and $Y=3az$, the putative solution lies on $E\colon Y^2=X(X-1)(X+3)$. Its $2$-isogenous curve is $Y^2=X(X^2-4X+16)$. The descent square classes on $E$ are $1,-1,3,-3$. The three nontrivial classes are supplied by $X=-1,3$ and the point $(0,0)$. On the isogenous curve $X\ge0$ and the only candidates are $1,2$. Class two would require coprime $U,V$ with $N^2=2U^4-4U^2V^2+8V^4$. Odd $U$ fails modulo eight. Even $U$ forces odd $V$ and fails modulo sixteen. Thus the rank formula gives rank zero.
+
+The reductions at five and seven each have eight points. Torsion injection therefore leaves precisely the point at infinity, $(0,0),(1,0),(-3,0),(-1,\pm2),(3,\pm6)$. The interval $-3<X<0$ gives only $X=-1$, requiring $a^2=1/3$. Hence the maximum is two when adjacent overlaps are rational. In coordinate horizontal axes, two legs use the rational pair $(3/5,4/5)$ and give a common integer shell by clearing the shared denominator.
+
+A right-joined pair exists on some common integer shell exactly when its Hopf axis is parallel to a rational direction. The orthogonal imaginary parts of the relative steps on a shell are rational, so their cross product supplies this direction. Conversely choose nonzero orthogonal rational vectors $p_i$ in the axis's perpendicular plane, scaled to norms smaller than one. The rational unit factors $(1-\|p_i\|^2+2p_i)/(1+\|p_i\|^2)$ give acute steps with the required axes. Clearing the common denominator of their successive products gives the integer shell.
+
 ### Native gate words and the planar clock {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` Use the directed Hopf quotient $\pi_i(q)=qi\bar q$ and the 64 bilateral gates $H(q)=aq\bar b$, where the left and right spinors are independently chosen from the eight trigrams. For a fixed gate word the same form holds with the corresponding ordered products $a,b$. The output of the Hopf quotient is $\operatorname{Ad}_a(q\bar b i b\bar q)$. It is constant on each right fibre $qS^1_i$ exactly when $\bar b i b=\epsilon i$, $\epsilon=\pm1$. The descended map is $G(N)=\epsilon\operatorname{Ad}_a N$ and preserves round lengths. For the connection $A_i=\langle i,q^{-1}dq\rangle$ the word satisfies $H^*A_i=\epsilon A_i$. A transported horizontal loop has its phase multiplied by $\epsilon$ modulo $2\pi$. [Native bilateral gates, §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
@@ -297,3 +322,45 @@ $$
 All raw radii guarantee recovery for strict error bounds. A midpoint of closest candidates is ambiguous at equality. The reports recover the induced base map, whose ordered word realizations may have identical reports.
 
 Ignoring the overall sign of an image identifies $G$ and $-G$. The twelve quotient actions have the same sharp single-probe radius in the raw Euclidean sign quotient. For the same permutation, flipping one coordinate up to overall sign has distance twice the smaller of that coordinate magnitude and the norm of the other two. For different permutations the best absolute dot product is again the aligned sum. A signed nonzero phase resolves the last antipodal choice. An unknown positive image gain bounded below by $g_0$ multiplies the raw error radii by $g_0$, since two unit centers $u,v$ satisfy $\|gu-hv\|^2=(g-h)^2+2gh(1-u\cdot v)\ge g_0^2\|u-v\|^2$, with equality at $g=h=g_0$.
+
+## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
+
+Consider seven equal acute legs on the round unit quaternion sphere, written $g_i=\cos\alpha+\sin\alpha\,u_i$ with unit imaginary directions $u_i$. The cyclic joins are right, so $u_i\cdot u_{i+1}=0$. The Hopf axis $\mathbf k$ is fixed in left coordinates. Let $H=\max_i|u_i\cdot\mathbf k|$, $s=\sin(\pi/14)$, $a=\sqrt{s/(1+s)}$ and $\phi=\arcsin\sqrt{s}$. Projective closure allows $g_0\cdots g_6=\pm1$. The sharp bound is $H\ge a$. Equality at a projective return occurs at exactly these angles.
+
+| Common angle $\alpha$ | Lift of the return |
+| --- | --- |
+| $\arccos(\sqrt{2}\,s)-\phi$ | $-1$ |
+| $2\phi$ | $+1$ |
+| $\arccos(-\sqrt{2}\,s)-\phi$ | $+1$ |
+
+Project the direction lines to $\mathbf k^\perp$ and let $\varepsilon_i\in[-\pi/2,\pi/2]$ be their deviations from consecutive right angles, taken modulo $\pi$. Their sum lies in $\pi/2+\pi\mathbb Z$. When $H<1$, the right-join equation gives $|\sin\varepsilon_i|\le H^2/(1-H^2)$, so $H\ge a$. At equality the deviations are all $\pi/14$ or all $-\pi/14$, and every axial magnitude is $a$. Orient the lines towards positive axial component. Their oriented planar angles advance by $4\pi/7$ throughout, or by $-4\pi/7$ throughout.
+
+Set $h=\cos(2\pi/7)+\mathbf k\sin(2\pi/7)$ and $u=(\mathbf i+\sqrt{s}\,\mathbf k)/\sqrt{1+s}$. A common axial rotation puts the first positively oriented line at $u$. The successive signed directions are $u_i=e_i h^i u h^{-i}$, where $e_i\in\{-1,1\}$. Conjugation by $\mathbf j$ sends $h$ to $h^{-1}$ and $u$ to $-u$, covering the opposite planar advance. The unit product is scalar precisely when the product of $(1+e_i\tan\alpha\,u)h$ is scalar, since $h^7=1$.
+
+To test mixed signs, write $A=\cos(2\pi/7)$, $B=\sin(2\pi/7)$, $L=A^2/B^2=(1-s)/(1+s)$ and $y=(aB/A)\tan\alpha$. Put $I=(A/(B\sqrt{s}))\mathbf i$, $K=(B/A)\mathbf k$ and $J=IK$. The squares of these three imaginary basis elements are $-L/s,-1/s,-1/L$, respectively. Each factor divided by $A$ has coordinates
+
+$$
+(1-e_i y)+e_i y I+e_i y J+(1+e_i Ly)K .
+$$
+
+The cubic $8s^3-4s^2-4s+1$ has a simple root $3$ modulo $13$, inducing an embedding of $\mathbb Q(s)$ into $\mathbb Q_{13}$. For each of the 18 mixed words up to cyclic shift, the three imaginary polynomials divided by $y$ retain degree six under reduction and have gcd one in $\mathbb F_{13}[y]$. The replay multiplies the factors with $L=6$ and imaginary squares $11,4,2$. Making one of the three polynomials monic with a unit leading coefficient makes any monic common divisor integral over $\mathbb Z_{13}$. Reduction would preserve its degree, proving that no positive $y$ gives a scalar mixed product.
+
+For a constant sign $e$ the product is the seventh power of a unit quaternion of angle $\beta$, where $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$. Scalarity requires $\beta$ to be an integer multiple of $\pi/7$. For $e=+1$ the possible interior cosines on the acute interval are $s,-s$. For $e=-1$ the only eligible cosine is $\cos(2\pi/7)$, reached at the positive angle $2\phi$. This gives the three angles and return signs in the table.
+
+### A margin at small conditional RH angles
+
+Put $E=43\pi/588$. If $\tan\alpha\le1/256$, an exact projective return requires $H^2>\sin E/(1+\sin E)$. Otherwise all deviations would satisfy $|\varepsilon_i|\le E$. Orient their sum to $+\pi/2$. Each deviation is then at least $\pi/2-6E=(36/42)(\pi/14)$. The right-join products, together with the decrease of $\sin x/x$, give $|u_i\cdot\mathbf k|\ge(36/43)H$. Since seven signs have a majority of at least four, $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$. But the imaginary part of $\prod_i(1+\tan\alpha\,u_i)$ vanishes at a projective return. Its higher terms bound $\|\sum_i u_i\|$ by $21/256+99/256^2<5/43$, a contradiction.
+
+Using the classical RH input [@thm-ou-ch03-imported-rh], a nontrivial zero $\rho=1/2+i\gamma$ with $\gamma>0$ has Cayley phase $\alpha=\arg(1-1/\rho)$ with $\tan(\alpha/2)=1/(2\gamma)$. Every $\gamma\ge257$ satisfies the small-angle bound. This supplies an axial requirement beyond the overlap clock $-\log\cos\alpha$ for exact odd transport at that height. [Taiji Clifford–Hopf geometry and registered bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+### Recovering the angle near the minimum vertical component
+
+Let $\mathcal A$ be the three angles in the table. For a sequence of equal acute legs with exact cyclic right joins, put $d=H^2-a^2$. If $d\le1/128$, then for some absolute constant $C$,
+
+$$
+\operatorname{dist}(\alpha,\mathcal A)\le C\left(d+\frac{\|\operatorname{Im}(g_0\cdots g_6)\|}{\alpha}\right).
+$$
+
+Write $e_0=\pi/14$. On $0\le x\le1/4$ the derivative of $\arcsin(x/(1-x))$ is below two. The projected deviations therefore have magnitude at most $e_0+2d$. Orient their sum to $\pi/2$. Each deviation is then in $[e_0-12d,e_0+2d]$. The right-join products give $|u_i\cdot\mathbf k|/H\ge(e_0-12d)/(e_0+2d)$. Hence the axial magnitudes differ from $a$ by at most $35d$. After choosing the positive axial orientations, the azimuth error from the regular progression is at most $72d$ over six increments. The planar radius $\sqrt{1-z^2}$ is 1-Lipschitz on $0\le z\le1/2$. This places each direction within $150d$ of a direction in the equality normal form with the same sign.
+
+For each word in that normal form, the imaginary norm of its product is at least $k\alpha\operatorname{dist}(\alpha,\mathcal A)$ for a common $k>0$. The mixed words have no interior zeros and have a nonzero leading imaginary coefficient at the right endpoint. The constant words have the simple interior zeros given by the seventh-power formula, and nonzero imaginary norms at $\pi/2$. At zero angle the first variation has axial magnitude at least $a$, since the sign sum of seven terms is odd. Compactness gives a positive common $k$. The differences of the unit products telescope to at most $1050d\sin\alpha\le1050d\alpha$, which gives the stated estimate.

@@ -40,6 +40,11 @@ A single gate preserves timing within a factor $C$ at every starting point, for 
 
 <a id="ou-fiber-native-all-frame-quarter-turn"></a>[Quarter-turn laboratory frames](appendix-a-native-frame-return-tests.md#ou-fiber-native-all-frame-quarter-turn) · <a id="ou-fiber-native-frame-cover-chart"></a>[reduction of frame space](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-chart) · <a id="ou-fiber-native-frame-cover-outer"></a>[outer interval witnesses](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-outer) · <a id="ou-fiber-native-frame-cover-local"></a>[local derivative bound](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-local)
 
+- <a id="ou-fiber-antipodal-exact-box"></a> [When does antipodal cap separation obey an exact sine law?](appendix-a-complementary-calibration-design.md#frame-test-antipodal-exact-box)
+- <a id="ou-fiber-antipodal-sine-sharp"></a> [Sharp uniform threshold](appendix-a-complementary-calibration-design.md#frame-test-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a> [Midpoint test for a finite angular gap](appendix-a-complementary-calibration-design.md#frame-test-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a> [Axis and body-diagonal frames](appendix-a-complementary-calibration-design.md#frame-test-antipodal-frame-comparison)
+
 ## Shrinking a three-gate circuit {#ou-fiber-clock-shrinking}
 
 `ARGUED` Can a shrinking closed route resolve the fiber timing scale? Start at $q_0=w+ri$ with $w=\sqrt{1-r^2}$, $0<r<1$, and apply address $30030$ three times. Its vertices are $w+ri,w+rj,w+rk$ and back to the start. Join them by the prescribed short round great-circle arcs. The body angle of each leg is $\alpha=\arccos(1-r^2)$. Its body axis is the normalized imaginary part of $\bar q_{\rm start}q_{\rm end}$. The squared vertical components of these axes in order are $u,h,u$, where $u=(1-r^2)/(2-r^2)$ and $h=r^2/(2-r^2)$.
@@ -82,6 +87,22 @@ At a generic allocation angle the loss in resolution is quadratic when both tran
 ## What do three circuits with separate leg timings recover? {#ou-fiber-clock-local-metric}
 
 Three circuits with separate leg timings supply the six directional readings needed to recover the local timing metric. [Calculation and conditioning](appendix-a-two-shape-tangent-clocks.md#ou-three-circuit-metric-recovery)
+
+## What does phase error between two gates leave in the report? {#ou-fiber-intergate-phase-drift}
+
+See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-phase-drift-details).
+
+### Do the full direction and the full spinor distinguish the same heights? {#ou-fiber-intergate-full-reports}
+
+See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-full-reports-details).
+
+### At which gate boundaries can the phase be reset? {#ou-fiber-intergate-checkpoints}
+
+See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-checkpoints-details).
+
+- <a id="ou-fiber-quarter-turn-threshold"></a> [The exact finite-gap threshold at the two quarter-turn allocations](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
+- <a id="ou-fiber-quarter-turn-reduction"></a> [Reducing the planar box distance](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
+- <a id="ou-fiber-quarter-turn-loss"></a> [The first loss of the geodesic bound](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
 
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
@@ -380,46 +401,8 @@ The preceding observations concern persistent spectral marks and their common ca
 
 <a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
 
-## How do three native right-corner phases determine one Hopf axis? {#ou-fiber-three-scale-corner-axis}
-
-`MODEL` Use the same oriented unit axis $n$ in three independently prepared trials, with common quaternion coordinates $i,j,k$ fixed by left translation and a consistent phase sign. Give both legs of the right corner length $h$, $2h$ and $3h$ in the three respective trials. Start each trial at $q_t=(1+ti+tj+t^2k)/(1+t^2)$, where $t$ is the tangent of half that trial's leg length. The word endpoints of $W_i=(1,33)$ and $W_j=(1,65)$ specify the two short arcs. Close them with the reverse of the direct arc specified by $W_k=(1,14)$. Take the connection $\langle q^{-1}dq,n\rangle$. At leg length $s$ the signed phase integral is $J_n(s)=V(s)\cdot n$, where
-$$
-V(s)=(f-s\cos s,\ f\cos s-s,\ s\sin s),\qquad
-f=\frac{\arccos(\cos^2 s)}{\sqrt{1+\cos^2 s}} .
-$$
-Even if the detector records only the complex phase $e^{-iJ_n}$, all three integrals lie in $(-\pi,\pi)$ for sufficiently small $h$, uniformly over unit axes. The principal argument then recovers the signed value with the specified convention. [Loop, connection and edge calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
-
-`ARGUED` Form the matrix $A_h$ with rows $V(mh)^\mathsf{T}$ for $m=1,2,3$. The three readings are $A_h n$. Write $v_r=(1,2^r,3^r)^\mathsf{T}$. In the orthonormal basis $k,(2i-j)/\sqrt5,(i+2j)/\sqrt5$, the edge formula above gives the three columns
-$$
-h^2v_2+O(h^4),\qquad
-\frac{\sqrt5}{3}h^3v_3+O(h^5),\qquad
--\frac{1}{5\sqrt5}h^5v_5+O(h^7).
-$$
-Since $v_2\times v_3=(36,-18,4)$ and $(v_2\times v_3)\cdot v_5=432$, the determinant satisfies $|\det A_h|\sim144h^{10}/5$. The cross product of the first two columns has order five, and both other column pairs have higher orders. The operator norm of the second exterior power, the product of the two largest singular values, is therefore asymptotic to $(\sqrt5/3)\|v_2\times v_3\|h^5$. Dividing the absolute determinant by that product gives
-$$
-\sigma_{\min}(A_h)\sim\frac{216}{5\sqrt{2045}}\,h^5 .
-$$
-
-Thus the three readings determine $n$ uniquely for every sufficiently small positive $h$. If the three phase integrals have a joint Euclidean error of at most $\varepsilon$, linear inversion has axis error at most $\varepsilon/\sigma_{\min}(A_h)$. Knowing that the axis has unit length still gives the same worst-case error order. Choose a right singular vector $v$ for the smallest singular value and a unit vector $w$ perpendicular to it. The two unit axes $\sqrt{1-r^2}\,w\pm rv$ have readings exactly $2r\sigma_{\min}(A_h)$ apart. At $r=\min(1,\varepsilon/\sigma_{\min}(A_h))$ both allow the same noisy record, giving every estimator a worst-case error of at least $r$. Uniform recovery as $h\to0$ therefore requires and is ensured by $\varepsilon=o(h^5)$. If only two scales $ah,bh$ are retained, their row cross product has leading term $(\sqrt5/3)a^2b^2(b-a)h^5(i+2j)/\sqrt5$. Thus they are independent for sufficiently small positive $h$. The two unit axes along $V(ah)\times V(bh)$ both give two zero readings. This line tends to the line through $i+2j$ as $h\to0$.
-
-`MODEL` If the base scale has rational $t=\tan(h/2)$ with $0<t<2-\sqrt3$, the three preparations use $t$, $2t/(1-t^2)$ and $(3t-t^3)/(1-3t^2)$, all rational and in $(0,1)$. For example, $t=1/20$ gives $40/399$ and $1199/7940$ for the other two settings. This constructs the three initial states, gate endpoints and their inner products exactly. Each initial state is supplied by the preparation. The phase values come from the chosen connection and the signed readout along the arcs.
-
-### Can squared phases from twelve native loops at one scale determine the axis line? {#ou-fiber-tetrahedral-squared-phase-axis}
-
-`MODEL` Keep the detector axis $n$ fixed and prepare twelve conjugates of the preceding right corner with the same leg length $h$. Address $30030$ cycles $i,j,k$. The words $W_i=(1,33)$ and $W_j=(1,65)$ give half-turns about the corresponding axes and generate the even coordinate sign changes. Write $P$ for one of the twelve resulting rotations. For the chosen native conjugation $q\mapsto u q\bar u$, prepare the conjugated initial state and word endpoints and traverse the conjugated short arcs. Conjugation is an isometry, so it preserves leg lengths, endpoint overlaps and logarithmic times. It sends $q^{-1}dq$ to $u(q^{-1}dq)\bar u$, so the loop integral vector becomes $PV(h)$. Rational initial coordinates give rational conjugated endpoints. The experiment rotates each loop with the detector calibration held fixed across trials. Rotating the detector axis along with the loop would preserve every inner product. [Native conjugations and edge convention](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
-
-Suppose the detector reports the square of the real phase integral, $y_P=(n\cdot PV)^2$, where $V=(a,b,c)=V(h)$. A calibrated cosine detector also yields this reading at small phase. With $x=J^2$, the response $2(1-\cos J)=2(1-\cos\sqrt{x})=x+O(x^2)$ has a smooth inverse near zero. These readings require the specified detector response. [Frame readout with seven fixed rays](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)
-
-`ARGUED` Give symmetric matrices the Frobenius norm and the twelve raw readings the Euclidean norm. Set $(\mathcal L_h D)_P=(PV)^\mathsf T D(PV)$. For each cyclic permutation, averaging over its four even sign changes applies one cyclic permutation of $(a^2,b^2,c^2)$ to the diagonal of $D$. If $C$ has these three rows, the map from the diagonal to all twelve readings has the singular values of $2C$. Since $a\sim2h^3/3$, $b\sim-h^3/3$ and $c\sim h^2$, the matrix $C/h^4$ tends to a permutation matrix. All three singular values of the diagonal map are therefore asymptotic to $2h^4$.
-
-Across each group of four readings, the sign functions of the three cross terms are orthogonal to each other and to the constant. Write $E_{ij}$ for a matrix unit. Each off-diagonal basis direction $(E_{ij}+E_{ji})/\sqrt2$ has coefficient $\sqrt2(PV)_i(PV)_j$. Summing its square over the twelve readings gives each of the three off-diagonal columns the same length
-$$
-\lambda_h=\sqrt{8(a^2b^2+b^2c^2+c^2a^2)}
-\sim \frac{2\sqrt{10}}{3}\,h^5 .
-$$
-These three columns are mutually orthogonal and orthogonal to all diagonal columns. For every sufficiently small $h>0$, the least singular value is therefore exactly $\lambda_h$. The twelve readings determine $nn^\mathsf T$. Its two signed unit representatives give identical data.
-
-Actual axis lines attain this weakest gain. The lines through $(i+j)/\sqrt2$ and $(i-j)/\sqrt2$ have a purely off-diagonal projector difference of Frobenius length $\sqrt2$. Their readings are exactly $\sqrt2\lambda_h$ apart. More generally, the lines through $\cos\beta\,i\pm\sin\beta\,j$ have projector distance $\sqrt2|\sin(2\beta)|$ and reading distance exactly $\lambda_h$ times this value. At total measurement error at most $\varepsilon$, linear inversion estimates the projector with error at most $\varepsilon/\lambda_h$. Any two lines with reading distance at most $2\varepsilon$ allow the same midpoint record. Uniform recovery of the axis line as $h\to0$ is therefore possible precisely when $\varepsilon=o(h^5)$. This bound concerns absolute squared-phase errors on the twelve shrinking loops.
+- <a id="ou-fiber-three-scale-corner-axis"></a> [How do three native right-corner phases determine one Hopf axis?](appendix-a-complementary-calibration-design.md#calibration-three-scale-corner-axis)
+- <a id="ou-fiber-tetrahedral-squared-phase-axis"></a> [Can squared phases from twelve native loops at one scale determine the axis line?](appendix-a-complementary-calibration-design.md#calibration-tetrahedral-squared-phase-axis)
 
 ## How much uncertainty does one Hopf direction leave in a signed comparison? {#ou-fiber-clock-signed-score-interval}
 
@@ -814,6 +797,30 @@ O_H=(T,\tau(T),H_i(q(T))),\qquad
 O_S=(T,\tau(T),q_0^{-1}q(T)),
 $$
 where $H_i(q)=qi\bar q$ and $\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$. The common left action $q\mapsto gq$ is an isometry. When base coordinates are conjugated by the same $g$, $O_H$ is only transported in that common coordinate frame, while the relative spinor in $O_S$ is unchanged. The level set of the endpoint map $H_i$ is the whole fiber $qU(1)_i$. At fixed initial state $q_0$, coordinate time $T$ and proper time $\tau$, the possible endpoints for $O_H$ form the intersection of this fiber with the reachable set for that triple. Right multiplication transports the initial state together with the path. The signed relative spinor in $O_S$ recovers the endpoint from $q_0$. A projective reading identifies $q$ with $-q$ whenever both are reachable. Write a bilateral gate as $q\mapsto Lq\bar R$. Requiring its action on every input to equal right multiplication by $-i$ leaves only $(L,R)=(1,i)$ and $(-1,-i)$, which are the same action. A single fixed input has a larger stabilizer family. Thus uniqueness refers to the full-input operator class. The comparison below uses the same $T$, the same calibrated endpoint fiber, the same $\tau(T)$, and the signed terminal spinor. Base position and $\tau(t)$ along the route are finer observations.
+
+### Which signed phases recover a bilateral gate address? {#ou-native-triangle-phase-address}
+
+`ARGUED / CERT` Use a single native letter $G(q)=u q\bar v$ from the bilateral gate encoding, with $u=(1+b_L)/2$, $v=(1+b_R)/2$ and $b_L,b_R\in\{-1,1\}^3$ in the imaginary quaternion coordinates. The triple $q_0=q,q_1=Gq,q_2=G^2q$ has a common signed overlap $c$ because $G$ is orthogonal and $G^3=I$. One inverse letter and two forward letters end at $q_2$. Take the minor round arc directly or the two successive minor arcs through $q_1$. Work in the range $0\le c<1$, and write $\ell=\arccos c$. Here each arc has length $\ell$. The planar zero–$\pi$ S-arc comparison motivates keeping the arc calibration separate from the carried comparison. [Bilateral letters and the S-arc (§38.18)](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+For a unit imaginary Hopf axis $n$, use $H_n(q)=qn\bar q$. On a round minor arc from $x$ to $y$ the tangent connection coefficient is constant, with value $n\cdot\operatorname{Im}(\bar xy)/\sin\ell$. Indeed the arc is $x\cos s+(y-cx)\sin s/\sin\ell$ and its left-trivialized tangent is constant. Canceling the vertical phase along each leg and comparing the two endpoint lifts gives, in a fixed order of subtraction,
+
+$$
+\Delta(n)=\frac{\ell}{\sin\ell}\,n\cdot A,\qquad A=\operatorname{Im}(\bar q_0q_1+\bar q_1q_2-\bar q_0q_2).
+$$
+
+Left translate by $\bar q$ and put $d=\bar q b_L q$ and $U=(1+d)/2$. The translated vertices are $1,U\bar v,\bar U v$. The first and last terms in $A$ have imaginary difference $(d-b_R)/2$. The middle product is $v\bar U^2v=-vUv$, with imaginary part $-d/2-(1-d\cdot b_R)b_R/4$. Since $c=(1+d\cdot b_R)/4$, we obtain $A=-(1-c)b_R$ and $\Delta(n)=-a\,n\cdot b_R$, where $a=\ell\tan(\ell/2)$.
+
+The endpoint horizontal lifts and their induced rotation frames agree exactly when $n\cdot b_R=0$. In this range the phase has magnitude at most $\sqrt3\pi/2<\pi$. The right address sets its direction even when the seed and arc length vary.
+
+For real signed phase representatives with calibrated branch, let $M$ have $m$ unit axes as rows. Reversing the fixed subtraction sign gives clean vector $aMb_R$. A nearest-angle decoder uses the direction alone. For code vectors $p=Mb$, $q=Mb'$ with angle $\theta$, their equal-angle plane has distances $\|p\|\sin(\theta/2)$ and $\|q\|\sin(\theta/2)$ from the two vectors. The smaller distance is at most $\|p-q\|/2$, with equality only when the lengths match. If the words differ in one coordinate this latter number is the corresponding column norm. The shortest column bound is $\sqrt{m/3}$ because the three squared column norms sum to $m$.
+
+For $m\ge3$, a tight frame $M^{\mathsf T}M=(m/3)I$ attains that bound. All code lengths are $\sqrt m$ and the squared sine of the half-angle for Hamming distance $h$ is $h/3$. At the optimum every one-coordinate flip must join equal length vectors. This makes $\|Mb\|^2$ constant on the sign cube, and its $b_i b_j$ coefficients force the off-diagonal entries of $M^{\mathsf T}M$ to vanish. Unit tight frames exist for all $m\ge3$ by taking equally spaced rows on the latitude of height $1/\sqrt3$. Hence the exact Euclidean radius is $a\sqrt{m/3}$. A shortest-edge midpoint gives the same upper bound for any decoder given the amplitude. When noise is intrinsically circular, $k$ copies of the three coordinate axes attain $a\sqrt{k}$ for $m=3k$. Reports of different words at amplitudes $a,a'\le\pi/2$ are at least $\sqrt{k}(a+a')$ apart, so the open balls at the respective radii do not intersect.
+
+Two axes suffice for the right word alone. For $n_\pm=(9,\pm5,\pm8)/\sqrt{170}$, taking the sum and difference divided by $\sqrt2$ gives $(9b_1,5b_2+8b_3)/\sqrt{85}$ per unit amplitude. Set $\beta=\arctan(1/3)$. The four directions in one half-plane are $-3\beta,-\beta,\beta,3\beta$. The three successive gaps are $2\beta$ and the closing gap before the opposite half is $\pi-6\beta$. The smallest bisector distance is $3/\sqrt{85}$. Thus these two axes tolerate Euclidean error below $3a/\sqrt{85}$. Optimizing over all two-axis designs remains open.
+
+The full bilateral letter also needs just two signed readings if one measures each connection. Conjugating all triangle vertices exchanges $u$ and $v$, so a right phase on the conjugated triangle reads $b_L$ with the same $a$. Use axes parallel to $(4,7,21)$ for $b_L$ and $(7,9,20)$ for $b_R$. The absolute dot products are $2\{5,9,12,16\}/\sqrt{506}$ and $2\{2,9,11,18\}/\sqrt{530}$. The sixteen positive ratios are distinct. With both signs, the 64 possible letters give distinct oriented rays. The replay checks all 2,016 pairs and certifies nearest-angle identification for errors below $19a/1000$. When the report consists of one signed phase from a fixed side and the common overlap $c$, and the seed may vary, the opposite address remains ambiguous. Each letter admits a real unit seed at that same $c$, since conjugating $b_L$ sweeps the sphere of radius $\sqrt3$.
+
+Use classical RH explicitly to prescribe the Cayley half-angle $\ell=\arctan(1/(2\gamma))$ at a positive zero ordinate $\gamma$. Then $a=1/(8\gamma^2)+O(\gamma^{-4})$. The round arcs have size of order $\gamma^{-1}$, while their address-sensitive phase tolerances have size of order $\gamma^{-2}$. Exact rational preparations at the prescribed ordinate remain subject to the separate arithmetic constraints.
 
 ## A common-clock interval with finite fiber slew {#ou-fiber-clock-finite-slew}
 

@@ -691,9 +691,7 @@ For $0<z\le\pi/2$ exactly one finite positive width ratio gives $D_{\rm coh}=D_{
 `ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have acute leg lengths $0<a,b<\pi/2$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
 
 $$
-c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
-\{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad
-D=\arccos(2\cos c-\cos L).
+c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad \{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad D=\arccos(2\cos c-\cos L).
 $$
 
 Indeed $\cos a\cos b=\cos c$, and the product-to-sum identity gives $\cos(a-b)=2\cos c-\cos L$. At fixed $c$, split the log cost continuously between the two legs. The sum of their lengths is greatest at the equal split by strict concavity of the inverse log cost, and approaches $c$ when one leg shrinks. At the upper end the inverse has square-root sensitivity: if $L=L_*-h$ with $h\downarrow0$, then $D\sim\sqrt{2\sin(L_*)h}$. Thus the time measurement resolves the unordered leg lengths with a loss of precision near the equal split.
@@ -767,6 +765,12 @@ M(1/a)=\tfrac12\left(1-\frac{a Z'_a}{Z_a}\right).
 $$
 
 Indeed the two sums of reciprocal quadratics are $Z_a/a$ and $Z_b/b$. At equal widths the derivative limit gives the second expression. This choice of a centered preparation and randomized gain is an apparatus model; the formula evaluates its full-spectrum signal without selecting a finite list of zeros.
+
+`ARGUED` Even if the two routes can be retimed independently, two synchronized coordinates on a common orthographic screen distinguish them. On the unit sphere take $P=(0,\sin a,\cos a)$, $O=(0,0,1)$ and $Q=(\sin b,0,\cos b)$ with $0<a,b<\pi/2$. Compare the minor geodesic from $P$ to $Q$ with the two minor arcs through $O$. A continuous, order-preserving reparametrization that traverses the whole route preserves its projected image.
+
+Let $E$ be the screen plane through the origin and $C$ the great circle containing the direct arc. Two points of the sphere with the same screen coordinates can differ only by reflection across $E$, since the screen coordinates determine the square of the normal coordinate. If the projected images agreed, both legs would therefore lie in the union of $C$ and its reflected great circle. Distinct great circles meet in at most two points, so the great circle of each nonzero leg would have to be one of those two circles. The two leg circles are distinct from each other and from $C$, since $P,O,Q$ are linearly independent. This would force both legs onto the same reflected great circle, a contradiction.
+
+For fixed leg lengths $a,b$, the projected images are distinct compact sets and therefore have positive Hausdorff distance. The projection matrix varies continuously with its unit normal, and each projected image moves in Hausdorff distance by at most the operator norm of the change in the projection matrix. The unit normals form a compact sphere, so the minimum distance over all screen orientations is also positive. Any two independent linear readings amount to orthogonal projection onto the complement of their common kernel followed by an invertible change of planar coordinates, so they also distinguish the routes. The argument is independent of classical RH. [Proof for synchronized screen coordinates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300490214)
 
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
@@ -848,8 +852,7 @@ To see this, the positive zero count with multiplicities is asymptotic to $H\log
 If the retained ordinate heights grow on the same scale as the number of blocks, the exponent itself resolves the cutoff. For the same centered preparation suppose $H/k\to h$, with $0<h\leq\infty$. Then
 
 $$
-\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k}
-=\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
+\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k} =\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
 $$
 
 For finite $h$ the exponent is strictly increasing with $h$. As $h\to\infty$ the integral tends to $\pi S/2$, recovering the full-spectrum exponent $A_{\rm P}S/2$. As $h\downarrow0$ it is asymptotic to $S^2h/2$, in agreement with the coefficient obtained from the truncated second moment.
@@ -922,29 +925,7 @@ On the full zero-ordinate distribution, the same argument gives a test for a pro
 
 ## Phase transport at a right junction {#ou-right-phase-transport}
 
-`ARGUED` Which phase transports preserve every local right replacement? Take smooth unitary parallel transport in a complex line bundle over the projective spinor space, using the unique short geodesic on each leg. The transport from start to finish composes at intermediate vertices, and geometric subdivision and immediate retracing already hold for parallel transport. Agreement of the two-leg transport with the direct transport on every sufficiently small right triangle is equivalent to zero curvature. In a local unitary frame the holonomy around the triangle is the exponential of the integral of the imaginary-valued curvature over a filling disk. If all these holonomies are the identity, the integrals vanish for sufficiently small triangles by continuity. Divide by their areas and shrink right triangles in each tangent two-plane to recover every curvature component. Conversely zero curvature gives trivial holonomy on contractible triangles, so every acute right replacement within a common lifted hemisphere preserves the transport.
-
-For such a flat clock phase the holonomy of a closed route is therefore a character of the two based homotopy classes. Its value on the negative lift is a number $h$ of absolute value one satisfying $h^2=1$, so it is $+1$ or $-1$. Both occur. Take the product connection over the covering spinor sphere and identify $(q,z)$ with $(-q,hz)$. It descends to the desired flat line bundle. At input $q=1$, when $h=-1$, the closed route repeating gate $2$ three times has holonomy $+1$ and the route repeating gate $30$ three times has holonomy $-1$. The two routes built from $L$ and $J$ at the rational preparation above both lift to the antipode, so both have holonomy $h$. On a globally trivial line bundle a flat connection has a global closed connection form. Twice a generator is contractible, so twice the period of this form is zero as a real or imaginary number. Its period vanishes, and only $h=+1$ is then possible. The sign detector thus requires an observer sensitive to the global identification of the phase fiber.
-
-Now compare the two-leg route through a local junction with the direct leg, using an ordinate drawn from the zero spectrum. Choose lifts so that the two leg overlaps adjacent to $q$ are positive. Let their lengths be $a,b>0$, let $e$ be the cosine between the directions from $q$ to its two neighbors, and assume the direct overlap is also positive. The two-leg clock time is $t=-K\log(\cos a\cos b)$ and the direct clock time is $t-\delta$ with
-
-$$
-\delta=K\log(1+\tan a\tan b\,e).
-$$
-
-Here $K>0$. Prepare a signed ordinate $\Gamma$ from the full Poisson distribution on the zero ordinates of [@thm-ou-ch03-imported-rh] and write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
-
-$$
-1-\Re F(\delta)\sim \tfrac A2 K\tan a\tan b\,|e|\log(1/|e|).
-$$
-
-The factor $\tan a\tan b$ ties the arithmetic sensitivity to the actual geometry of the two legs. If the apparatus independently redraws the ordinate for the direct route, at the same right junction its loss is $1-|F(t)|^2$, strictly positive for $t>0$. Indeed $|F(t)|=1$ would put all positive-mass ordinates on one shifted lattice of spacing $2\pi/t$, contradicting the superlinear count of distinct positive ordinates. For shrinking positive right legs $1-|F(t)|^2\sim A t\log(1/t)$, since $\Im F(t)=O(t)$ in this preparation. The two protocols have identical marginal ordinate distributions. Their different right-junction baselines determine whether the measurement can be interpreted as the loss of a geometric equivalence. A finite ordinate approximation with finite variance instead has shuffled loss $\operatorname{Var}(\Gamma)t^2+o(t^2)$.
-
-The same ensemble also permits a comparison of signed clocks using two cosine expectations. Let $a,b$ be the durations of two positive arcs at the common speed, with $S=a+b$ and $d=|a-b|$. Given the hidden preparation, the first spin measurement is unbiased and the two signs disagree with probability $\beta$. The direct reading takes $\pm S$ with equal probabilities, and on opposite signs the broken route takes $\pm d$ with equal probabilities. A spectral reading $H$ strictly decreasing on $[0,B]$ gives a criterion for every preparation with $S\le B$. The expected broken-minus-direct difference is $\mathbb E[\beta(H(d)-H(S))]$, which vanishes exactly when the signs agree almost surely. Using only the first positive ordinate $g=\gamma_1$ and $H(x)=\cos(gx)$ gives a maximum budget $\pi/g\approx0.222261$.
-
-How far can adding the fourth ordinate extend that range? Retain the single reading $H(x)=(1-w)\cos(gx)+w\cos(rgx)$, with $r=\gamma_4/g\approx2.15249$ and probability $w$ of drawing the fourth ordinate. Put $y=gx$ and $k=rw/(1-w)$. For $H$ to decrease we need $\sin y+k\sin(ry)\ge0$. On $\pi/r<y<2\pi/r$, the second term limits $k$ to at most the minimum of $-\sin y/\sin(ry)$ on that interval. After $\pi$ the two sines exchange signs until $3\pi/r$, and the same ratio increases from zero to infinity, determining the endpoint. The optimal probability of the fourth ordinate is about $0.258721$, yielding a maximum budget $B\approx0.273889$. Among all nonnegative mixtures of these two ordinates this reaches $1.23229$ times the single-ordinate budget. Any longer interval contains some $d<S$ on opposite sides of the first minimum that give equal readings. Even at the optimal setting, an interior stationary point near $d=0.170630$ reduces sensitivity. With $d$ at this point and $S=d+\delta$, the reading difference starts at order $\delta^3$. [Monotonicity interval, optimal weight and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7285483141)
-
-Allowing arbitrary nonnegative weights on the first seven positive ordinates leaves the first and fourth as the unique optimal pair. Write $y_*,y_e$ for the interior stationary point and endpoint of the optimal reading above in dimensionless coordinates, and put $\lambda=-\sin y_e/\sin y_*>0$. Monotonicity requires a nonnegative weighted sum of the derivative factors at these two points. Its coefficients vanish for the first and fourth settings and are strictly negative for each of the other five, forcing their optimal weights to vanish. The eighth ordinate is the first addition that extends the interval. For the first eight ordinates the unique optimum assigns probabilities of approximately $0.699857,\ 0.275039,\ 0.025104$ to the first, fourth and eighth, respectively, with zero mass elsewhere. The maximum budget becomes $0.274588$. The new interior stationary point is near $0.162531$ in clock units. The same two-point test and derivative bounds on the whole interval certify the optimum. [Weights for the actual ordinates and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7285742909)
+[Phase transport and its measurement at a right junction](ch03-s04-s04-prime-frequency-clock-filters.md#filter-phase-at-right-junction)
 
 ## Which ordinate do the two legs share? {#ou-right-spectral-coupling}
 
@@ -982,16 +963,8 @@ With inputs fixed in advance and signs read in parallel, the difference can be c
 
 ## Resolving a small phase in repeated trials {#ou-native-phase-trials}
 
-`MODEL` To distinguish a shrinking nonzero Hopf phase from the direct return, the number of experimental records depends on when the ordinate is drawn. For an individually prepared route phase $J$, put $\tau=2\lambda|\sin(J/2)|$ and let a binary detector click with conditional probability $p_g(\tau)=\sin^2(g\tau/2)$ at ordinate $g$. The direct return has zero click probability. Under the alternative, declare a detection on the first click and fix a target miss probability $0<\varepsilon<1$.
-
-If each record draws an independent full-Poisson ordinate and makes an independent detector trial, the short-delay expansion gives a mean click probability of $[1-\Re F(\tau)]/2\sim(A/4)\tau\log(1/\tau)$. The least number of records for the target satisfies $N_\varepsilon\sim4\log(1/\varepsilon)/(A\tau\log(1/\tau))$. If instead one ordinate $\Gamma$ is retained for the whole run, make the detector trials independent **conditional on that ordinate**. At $N\tau^2\to c>0$ the miss probability $\mathbb E(1-p_\Gamma(\tau))^N$ tends to $\mathbb E e^{-c\Gamma^2/4}$ by bounded convergence. This last function decreases continuously and strictly from one to zero since the signed zeta ordinates have no mass at zero. Thus $N_\varepsilon\sim c_\varepsilon/\tau^2$, where $c_\varepsilon$ is the unique solution of $\mathbb E e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$.
-
-Use the full signed Poisson law $\mu$ from the preceding calculation for two detector trials at the same $\tau$. Assume that, given the first ordinate $g$, the instrument redraws independently from $2w\,d\mu$ with probability $w(g)$ and otherwise retains $g$. The detector trials are independent conditional on the two ordinates. Choose $B>0$ with $\rho=\mu(|g|>B)<1/4$. Set $w_0=1/[2(1-\rho)]$ on $|g|\le B$ and zero in the tail, and compare $w_0$, the constant $1/2$, and $1-w_0$. Each rule has mean redraw probability $1/2$ and gives each record marginal law $\mu$. Let $m$ be the single-trial click probability and $M$ the probability of two clicks in the shared-ordinate protocol above, and put $V=M-m^2$. If the calibrated values satisfy $8m^2+B^4\tau^4/16<V$, then, writing $P_{00}$ for the probability that both trials miss, the normalized reduction in the miss probability $(1-2m+M-P_{00})/V$ lies in $[0,1/8)$, $\{1/2\}$, and $(7/8,1]$ for the three rules, respectively.
-
-For the two-gate phase with $\tau\sim\lambda(1+\sqrt5)a^2/4$, these two record counts have orders $1/[a^2\log(1/a)]$ and $a^{-4}$ respectively. They refer to the stated ideal binary detector with no background clicks and the same one-record spectral law. Either protocol uses the geometric phase as an extra clock input.
-
 ### First clicks and observation length {#ou-first-click-refreshed-zero}
 
-In the single-detector model, the probability of redrawing the ordinate between trials is proportional to the square of the delay. [Single-detector refresh rule and survival estimates](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+<a id="ou-first-click-log-horizon"></a>
 
-<a id="ou-first-click-log-horizon"></a>High ordinates can change the first-click rate at the logarithmic observation horizon. [Derivation for the single-detector logarithmic horizon](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [Two detectors with different gains on one route](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [Return to the constant-speed timing and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[Read the small-phase detection analysis](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details).

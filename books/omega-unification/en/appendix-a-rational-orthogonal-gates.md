@@ -150,6 +150,28 @@ In the order direct, two-leg, relative, a $1$ marks the existence of a rational 
 
 The endpoint inner product $K=2R-1$ for the same unit tangent probe transported along the two routes cannot distinguish all lift patterns. Take $(s,t)=(1/4,1/4)$ and $(1/2,1/8)$. Both have $st=1/16$, giving $R=256/257$ and $K=255/257$. Substitution gives $(D,F)=(257/289,256/289)$ and $(257/325,256/325)$, respectively. The latter two fractions are reduced and their denominator $325$ is nonsquare, so the second sample has pattern `000`. [Proof of the equal-leg classification and equal-reading counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
 
+### Recovering orthogonality from four endpoint overlaps {#ou-four-overlap-tangent-comparison}
+
+Take short geodesic legs on the unit sphere $S^3$. Write $\alpha_i\in(0,\pi/2)$ for the $i$th length, $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, and $F_{pq}=\langle q_{p-1},q_q\rangle$ for the signed real endpoint overlap across legs $p$ through $q$. An empty interval has overlap one. The incoming tangent $v_p=(c_pq_p-q_{p-1})/s_p$ and the outgoing tangent $w_q=(q_q-c_qq_{q-1})/s_q$ are compared in the common ambient $\mathbb R^4$.
+
+**Calculation.** Expanding the inner product of these tangents gives
+
+$$
+-s_ps_q\langle v_p,w_q\rangle=F_{pq}-c_pF_{p+1,q}-c_qF_{p,q-1}+c_pc_qF_{p+1,q-1}.
+$$
+
+The cosine products give zero in the same four-term expression. Substituting in order of increasing interval length shows that every endpoint overlap equals its product of leg cosines exactly when all these tangent readings vanish for $p<q$. If the total route is shorter than $\pi/2$, the direct overlaps are positive. The condition then gives equality of the direct and segmented unit logarithmic clock $T(P)=-\log P$ on each interval.
+
+For adjacent legs the formula reduces to $F_{p,p+1}-c_pc_{p+1}=-s_ps_{p+1}\langle v_p,w_{p+1}\rangle$, the right-angle test at one join. If both local turns of a three-leg route are right, $\langle v_1,w_3\rangle$ remains to be tested. Write $u_i$ for the directions transported back along the prefix to the same initial frame. The second leg's rotation fixes $u_3$, so the third defect is exactly $-s_1s_3\,u_1\cdot u_3$. For two legs each of length $\pi/3$, tangent products $0$ and $2/3$ give signed direct overlaps $+1/4$ and $-1/4$. The routes have the same absolute overlap and projective clock. Distinguishing the tangent products requires a sign reference.
+
+These formulas quantify the precision of the test. Suppose the leg lengths are calibrated and each endpoint overlap used in a reading may independently err by up to $\delta$. If all four entries carry error, the worst error of the recovered tangent product is
+
+$$
+\frac{(1+c_p)(1+c_q)}{s_ps_q}\,\delta .
+$$
+
+The bound is attained by aligning the signs of the errors with the four coefficients. Drop the contributions of calibrated adjacent overlaps and empty intervals. Two legs give the factor $1/(s_ps_q)$, three give $(1+c_p+c_q)/(s_ps_q)$, and four or more give the displayed factor. When classical RH is the input for actual zeros and height $\gamma_i>0$ supplies the Cayley leg angle $\alpha_i=2\arctan(1/(2\gamma_i))$, the three factors are asymptotic to $1$, $3$, and $4$ times $\gamma_p\gamma_q$, respectively, as both endpoint heights grow. If the perturbed overlaps must themselves come from a second route, its Gram matrix imposes further constraints on the feasible errors.
+
 ## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
 
 Use the [two native right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order) based at the same point. Each of $A,B$ takes time $4\tau$.
@@ -904,6 +926,14 @@ Polarize $E_F$. The tensor square of the standard representation splits into a s
 The adjoint of the spin-two right map sends a symmetric traceless matrix $Y$ to the symmetric matrix $B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$. If the sum vanishes, both summands have range in the shared line $\mathbb R\nu$ of the two planes perpendicular to the axes and equal $\pm t\nu\nu^{\mathsf T}$. On the plane perpendicular to its axis, $B_r$ is invertible and $\nu^{\mathsf T}B_r^{-1}\nu=1/2$. Evaluating $\nu^{\mathsf T}Y\nu$ using both planes gives $t/4=-t/4$. The quadratic form of $Y$ therefore vanishes on both planes and is a multiple of $(u\cdot x)(v\cdot x)$. For the unrounded rational pair, the unit axes satisfy $u\cdot v=662/1187$. For the fixed rounded pair, the two relative skew-axis vectors reduce to $(599,215,304)$ and $(201,428,598)$ modulo $1009$ under the specialization $\sqrt3\mapsto149$, $\sqrt{14}\mapsto425$, $\sqrt{1+s^2}\mapsto229$. The denominators in the fillet and geodesic formulas are invertible at this specialization. The dot product reduces to $701$, so the rounded axes also have nonzero dot product. In either case the trace of the quadratic form forces the multiple to vanish. All twenty-five spin-two moments are visible. Together with the constant and the six spin-one moments, they give thirty-two visible dimensions, leaving three first moments in the right direction $\nu$.
 
 Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` from the repository root to reconstruct the rounded axes.
+
+### Independent highest-weight replay and moment stability {#ou-s3-native-top-weight-exactness}
+
+`ARGUED` An independent check of the proof above verifies the two extremal left-weight spaces for both loop pairs at every integer $2\le L\le504$. The input top-row degrees $(2L,2L)$ and $(2L,2L-2)$ give output degrees $4L$ and $4L-2$. Work modulo $1009$, with imaginary unit $469$. For output degree $k\le1008$, use $k+1$ distinct evaluation points. For higher degrees, take values at all field elements and a formal derivative at the first $k+1-1009$ points. Vanishing on these coordinates would force $k+1$ roots counted with their specified multiplicities, so the evaluation map is invertible. All $2012$ matrices for the two models have full rank. [Evaluation and Hermite replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282200854)
+
+For each fixed $L\ge2$, the rotation pairs for which the summed energy determines all moments form a nonempty Zariski-open set. The coefficient matrix is polynomial in the unit quaternions $g,h$. At $g=1$ with $h$ of infinite order, the two comparisons coincide and the single-energy argument gives full rank. The corresponding maximal minor is a nonzero function on $S^3\times S^3$, whose zero set has Haar measure zero. Taking the countable intersection over integer bandwidths and passing through the double cover to $SO(3)^2$ gives the property at every integer $L\ge2$ for almost every rotation pair. [Almost-everywhere argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280711793)
+
+For the two fixed pairs in this appendix, let $\nu$ be a candidate probability measure minus Haar probability. If $|\nu(Q(f,f))|\le\epsilon\|f\|_2^2$ for all real $f\in V_L$, then $|\nu(F)|\le C(L+1)^{3/2}\epsilon\|F\|_2$ for $F\in V_{2L}$. The constant $C$ depends only on the loop pair. In the symmetric tensor norm, construct right inverses for graph isolation and antisymmetric contraction. A Bézout right inverse for the fixed coprime factors extends to higher degrees by symmetric tensor multiplication with bounded norm. For the highest weight, division by the common quadratic costs $O(\sqrt L)$. The tensor nuclear norm and Haar normalization supply a compensating $O(L^{-1/2})$ factor. At the next weight, using input weights that differ by one or two keeps the phase denominators fixed and nonzero. This gives top-row functional norm $O(\epsilon)$ in each spin. Left translation and Schur orthogonality give the bound $O((2J+1)\epsilon)$ on the Haar-normalized spin-$J$ moments. Applying Cauchy–Schwarz to these blocks gives the stated polynomial bound. [Norm estimates and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282505760)
 
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 
