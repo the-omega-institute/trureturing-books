@@ -48,6 +48,24 @@ $$
 
 In the axial RH preparation, $a$ can be fixed as $h$ decreases, giving $O(h^{-2}\varepsilon^{-2}\log(1/\delta))$ trials for signed-spin error $\varepsilon$. If the arms receive different axial phases $m_A,m_B$, write $z=Eg_B$. Then the pointwise denominator is $g_B\bar z$ and the numerator is $g_A m_A\bar m_B\bar z$. With the same retained weights in the two means, the exact mean ratio is $g_A\mathbb E[m_A\bar m_B]\bar g_B$. The bias in quaternion norm is $|\mathbb E[m_A\bar m_B]-1|$. Its vanishing requires equality of the signed phases almost surely under the retained weighting, because $1-\Re(m_A\bar m_B)$ is nonnegative and vanishes only at phase agreement. This includes agreement modulo the period of a retained ordinate.
 
+### Reading an endpoint sign from a cycle of projectors {#ou-projector-cycle-signed-clock}
+
+Represent the ray of each real unit spinor $q_i$ by $P_i=q_iq_i^{\mathsf T}$. Expanding the ordered matrix product gives
+
+$$
+\operatorname{tr}(P_{i_0}\cdots P_{i_m})
+=\left(\prod_{k=0}^{m-1}\langle q_{i_k},q_{i_{k+1}}\rangle\right)
+\langle q_{i_m},q_{i_0}\rangle.
+$$
+
+Each vertex sign occurs twice, so the trace is unchanged by flipping any spinor. Choose the lift with positive edges along a calibrated tree of nonzero overlaps. The choice at the root leaves one overall sign. If the apparatus reads the ordered cycle trace, dividing by the calibrated path product gives the signed closing chord in this lift. A zero overlap on the path removes its ability to distinguish the chord sign.
+
+With exact path overlaps and trace error at most $\varepsilon$, division amplifies the error to $\varepsilon/A$, where $A$ is the product of absolute path overlaps. When every available path has the same trace error bound, the path maximizing $A$ is a shortest path with edge costs $-\log|\langle q_i,q_j\rangle|$. A reported trace of absolute value greater than $\varepsilon$ confines the true trace to one sign.
+
+For two acute legs of lengths $a,b$ in the positive lift, the feasible signed direct overlaps fill $[\cos(a+b),\cos(a-b)]$. A positive absolute overlap $r$ admits both signs exactly when $r\le-\cos(a+b)$. If the direct projective clock agrees with the segmented clock, then $r=\cos a\cos b$. The signs give tangent inner products $0$ and $2\cot a\cot b$, with the second feasible exactly when $2\cot a\cot b\le1$. For equal legs the critical angle is $\arccos(1/\sqrt3)$.
+
+For example, take both legs of length $\pi/3$. Two routes can give signed direct overlaps $+1/4$ and $-1/4$. The segmented clock and direct projective clock agree on both routes, and the three-projector traces are $+1/16$ and $-1/16$. With trace error strictly below $1/16$ in the same units, the two report intervals are disjoint and the right-angled route can be identified.
+
 ## Divisor tests under a finite height limit {#ou-hurwitz-height-cap-proof}
 
 `MODEL / ARGUED` Let $I_X$ be the squarefree products in the height experiment and put $w(n)=2^{\omega(n)}$. For a signed difference $\mu$ of two input laws, set $F(t)=\sum_{n\in I_X:t\mid n}\mu(n)$, so $F(1)=0$. The inverse is $(JF)(s)=\sum_{s\mid t}(-1)^{\omega(t/s)}F(t)$, since the divisor family is closed downward. Fixing the common unit and observer seed turns all feasible prefixes into nested divisibility requirements. Subtracting successive survival masses and counting the terminal cell gives the chain formula from the one-run experiment. Any divisibility chain $t_1\mid\cdots\mid t_j$ is realized using the successive scalar instructions $1/t_1,t_1/t_2,\ldots,t_{j-1}/t_j$. Thus the largest half-variation of $0,F(t_1),\ldots,F(t_j),0$, denoted $D(F)$, equals the optimal transcript distance. In particular $|F(t)|\le D(F)$. [One-run model and the height cap](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-height-cap)

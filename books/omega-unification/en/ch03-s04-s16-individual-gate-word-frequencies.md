@@ -262,6 +262,14 @@ See [gate depth and first return in finite zero samples](appendix-d-finite-gate-
 
 See [first return from scalar observations](appendix-d-finite-gate-depth-and-return.md#ou-finite-scalar-first-return).
 
+### Holding both gate marginals fixed {#ou-projective-gate-depth-fixed-marginals}
+
+Keep the equal-prior comparison of one step with two. Suppose the early and late gates are each uniform on the 64 gates and may be correlated. Write $t$ for the total variation of their joint word law from the independent law. Each one-step label has fixed one-step probability $1/64$ and original two-step probability $1/256$. Every original strict one-step decision therefore persists for $t<3/256$. The smallest original two-step probability outside that support is $1/128$. The sharp condition for retaining every strict decision is $t<1/128$.
+
+Both critical values are attained by exchanges that preserve the marginals. For a given one-step action, the 16 two-step words that produce it use distinct early gates and distinct late gates. In the submatrix of these gates, increase the weights of the 16 words and remove the same total mass uniformly from the other entries. Each row and column sum is preserved. Moving mass $3/256$ into those words makes the one-step label a tie. Reversing the same kind of exchange can reduce a two-step probability outside the support to zero at total variation $1/128$.
+
+At total variation at most $3/256$, the relative actions across strict decisions are still those under the independent law. At most one original strict label can disappear from each class, and each original crossing relative action pairs at least 32 labels. Just above $3/256$, the exchange can flip one label inside the support to a two-step decision, making all 143 nonidentity projective relative actions cross the boundary. In the sign-quotient Euclidean metric with a common perturbation channel, the optimum squared separation can therefore drop from $1-1/\sqrt2$ to $1/(4+\sqrt5)$. [Proof and counts with fixed marginals](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7289761152)
+
 ## Gate-Word Frequencies and Stability in a Finite Height Interval {#ou-poisson-stable-words-in-finite-window}
 
 `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Let $T\le U\le2T$, $0<a\le\sqrt T$ and $I=[U-a,U+a]$. At width $w$, the Poisson kernel is $P_w(t)=w/[\pi(w^2+t^2)]$ and the bandwidth is $H_w=\lfloor\log(w/(48\log\log T))/\log 30030\rfloor$. Suppose $H=H_a\ge C2^d$ for a sufficiently large fixed constant $C$. For a prescribed complete word of depth $d$, take $E$ to be its full phase event or the stable part obtained by keeping the middle half of each of its six folded intervals. Their Haar masses $m$ are $64^{-d}$ and $2^{-6}64^{-d}$, respectively. Write $\nu_E$ for the counting measure on signed zero ordinates whose phases lie in $E$, with analytic multiplicity. Then
