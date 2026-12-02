@@ -482,6 +482,21 @@ $$
 
 四份也达到这个误差目标的副本数下界。两纯态重叠平方为 $16/25$。在两个乘积态的张成平面上，对角化等先验密度矩阵之差，任意联合测量的最低平均误判率为 $(1-\sqrt{1-(16/25)^n})/2$，三份时超过 $0.05$。这个下界适用于指定的纯比特输出。探针的斜轴是相对于共同标架标定的，副本序号由实验时钟提供。[两纯态的自适应逐份判别，Acín 等](https://doi.org/10.1103/PhysRevA.71.032338) · [书中的两态联合测量下界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
 
+<a id="ou-fiber-two-clock-phase-law"></a>
+
+**同一纤维上的末态每次都重新制备，两只参考钟能恢复整个相位分布吗？** `MODEL` 固定末方向 $h$，令[纤维半径](#ou-fiber-right-corner-two-lifts) $R>0$ 已知。相位 $\theta$ 在完整圆周上服从固定概率律 $\mu$。把已标定的起点换成 $P e^{i\beta}$，端点内积除以 $R$ 得 $X_\beta=\cos(\theta-\beta)$。每个设置独立重复制备，读取带符号的 $X_\beta$。用弧钟实现时，可用互为相反数的两个参考，记录哪一侧为正，并从该侧钟时恢复内积绝对值；零读数单列。所有记录均计入概率。两设置之间只比较总体分布。
+
+`ARGUED` 记 $C_n=\int\cos(n\theta)\,d\mu$、$S_n=\int\sin(n\theta)\,d\mu$，并用切比雪夫多项式 $T_n(\cos u)=\cos(nu)$。在参考角 $0,\alpha$，两台钟分别给出
+
+$$
+\mathbb E T_n(X_0)=C_n,\qquad
+\mathbb E T_n(X_\alpha)=C_n\cos(n\alpha)+S_n\sin(n\alpha).
+$$
+
+当 $\alpha/\pi$ 无理时，可逐阶求出所有 $S_n$。三角多项式在连续圆周函数中稠密，因此这些矩唯一确定 $\mu$，包括带原子的分布。外部参考旋子 $(3+4i)/5$ 就有此性质。若其相位为有理倍 $\pi$，它将为单位根，从而它与共轭之和 $6/5$ 是有理代数整数，矛盾。
+
+反过来，在均匀圆周测度上取密度 $1\pm\eta\sin(n\theta)$，$0<\eta\le1$。两种制备的总变差为 $2\eta/\pi$。第一只钟的两种输出律相同，而第二只钟相对于反正弦分布的密度为 $1\pm\eta\sin(n\alpha)T_n(x)$，所以输出总变差为 $(2\eta/\pi)|\sin(n\alpha)|$。当 $\alpha/\pi$ 有理，可选 $n$ 使其为零；无理时也有任意接近零的值。两个理想参考因而可以唯一确定相位律，而任意有限精度都可能漏过某个高阶相位差。 [第二章的圆周航向反演](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-three-lap-heading-tomography) · [二次曲面上两投影的唯一性，Gröchenig 与 Jaming](https://arxiv.org/abs/1608.06738)
+
 ### 从一根霍普夫方向读取半径 {#ou-hopf-radius-camera}
 
 两个旋子可以在基球上指向同一点，纤维相位仍有自由。反过来，基球上的两条曲线已经分开时，一架只读坐标的相机会看见多少？`MODEL` 固定仪器的纤维轴，或用已知的右卦把该轴换回标定位置。在基球上把 Cayley 半径为 $R$ 的外半圆写作 $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$，其中 $c=(1-R^2)/(1+R^2)$，$s=\sqrt{1-c^2}$，$-\pi/2\le\phi\le\pi/2$。与同一进度的赤道轨迹 $p_0$ 比较。冻结经典 RH 使实际非平凡零点取 $c=0$；偏离中线的复数用作标定输入。

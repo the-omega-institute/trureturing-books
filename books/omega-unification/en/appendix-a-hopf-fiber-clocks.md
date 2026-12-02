@@ -482,6 +482,21 @@ $$
 
 Four copies also attain the minimum copy count for this error goal. The two pure states have squared overlap $16/25$. Diagonalizing the equal-prior density-matrix difference on the span of the two product states gives minimum average error $(1-\sqrt{1-(16/25)^n})/2$ for arbitrary joint measurements. For three copies it exceeds $0.05$. The bound applies to the specified pure-qubit outputs. The tilted probes require calibration in a common frame, and the experimental clock supplies the copy index. [Acín et al. on adaptive individual measurements](https://doi.org/10.1103/PhysRevA.71.032338) · [Two-state collective bound in the text](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
 
+<a id="ou-fiber-two-clock-phase-law"></a>
+
+**Can two reference clocks determine a full phase distribution when each measurement uses a fresh preparation?** `MODEL` Fix a terminal direction $h$ with known [fiber radius](#ou-fiber-right-corner-two-lifts) $R>0$. The fiber angle $\theta$ has a fixed probability law $\mu$ on the whole circle. Referencing the endpoint to $P e^{i\beta}$ and dividing the inner product by $R$ gives $X_\beta=\cos(\theta-\beta)$. Repeat each setting on independent preparations and retain the signed value. An arc-clock implementation can use opposite references, recording which overlap is positive and recovering its magnitude from that clock. Record zero overlaps separately. All trials count in the probabilities. The two settings supply population laws.
+
+`ARGUED` Set $C_n=\int\cos(n\theta)\,d\mu$, $S_n=\int\sin(n\theta)\,d\mu$, and use the Chebyshev polynomial $T_n(\cos u)=\cos(nu)$. At reference angles $0,\alpha$ the clocks yield
+
+$$
+\mathbb E T_n(X_0)=C_n,\qquad
+\mathbb E T_n(X_\alpha)=C_n\cos(n\alpha)+S_n\sin(n\alpha).
+$$
+
+If $\alpha/\pi$ is irrational, this determines every $S_n$. Trigonometric polynomials are dense in continuous functions on the circle, so these moments uniquely determine $\mu$, including atoms. The external reference rotor $(3+4i)/5$ has such an angle. A rational multiple of $\pi$ would give a root of unity, making its sum with its conjugate, $6/5$, a rational algebraic integer.
+
+For the converse, use densities $1\pm\eta\sin(n\theta)$ relative to the uniform circle law, where $0<\eta\le1$. The two preparations have total variation distance $2\eta/\pi$. Their first-clock laws coincide. At the second clock the output densities relative to the arcsine law are $1\pm\eta\sin(n\alpha)T_n(x)$, so the output distance is $(2\eta/\pi)|\sin(n\alpha)|$. For rational $\alpha/\pi$ some $n$ makes this zero. For irrational $\alpha/\pi$ these values still get arbitrarily close to zero. Thus exact identification by two references coexists with arbitrarily poor sensitivity to high-order phase differences. [Circular heading reconstruction in Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-three-lap-heading-tomography) · [Gröchenig and Jaming on projections of quadratic surfaces](https://arxiv.org/abs/1608.06738)
+
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
 Two spinors can point in the same direction on the base sphere while retaining a free fiber phase. Now suppose their base curves are already distinct. How much can a camera see if it records only some coordinates? `MODEL` Fix the instrument's fiber axis, or undo the action of a known right trigram on that axis. Write the outer semicircle at Cayley radius $R$ on the base sphere as $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$, where $c=(1-R^2)/(1+R^2)$, $s=\sqrt{1-c^2}$ and $-\pi/2\le\phi\le\pi/2$. Compare it with the equatorial trajectory $p_0$ at the same progress. Frozen classical RH sets $c=0$ at actual nontrivial zeros. Complex points away from the line serve as calibration inputs.
