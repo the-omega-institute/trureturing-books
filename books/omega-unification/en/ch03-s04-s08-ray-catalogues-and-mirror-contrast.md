@@ -956,6 +956,16 @@ Every polynomial endpoint average through degree seven is therefore exact. The f
 
 One step cannot reach $-1$. Among the $4096$ equally likely two-step words, at least $140$ lead to each endpoint. Fix an address ordering and retain the first $140$ words at each endpoint. Acceptance is $24\cdot140/4096=105/128$. Independent retries yield uniform samples. Any two-step filter that keeps the endpoint and accepts equal mass there is limited by the mass of $140$ words at the least frequent endpoint. This proves optimality for the specified filter. If only projective labels are read, a single step suffices. Pooling $q$ and $-q$ supplies at least four addresses per label. Keeping four at each gives acceptance $3/4$.
 
+<a id="mirror-hexagram-rational-cut-signed-error"></a>
+
+**If a rational unit rotor approximates the [second reading orientation](#mirror-hexagram-two-rotor-cuts-seventh-moments), how large does the angular error look to an observer?** `MODEL` Mix the two settings equally and take the second left rotor to be $h=(c,s,0,0)$ with $c=\cos\theta$, $s=\sin\theta$. Write $x,y$ for the first two observed coordinates. Use the round average as reference and measure the axial bias $B=\mathbb E x^6-5/64$ and the signed mixed moment $M=\mathbb E(x^5y)$. Both readings are invariant under a global rotor sign change.
+
+`ARGUED` In the rotated half the first two coordinates become $cx-sy,sx+cy$. Expanding with the original moments $\mathbb E x^6=3/32$ and $\mathbb E(x^4y^2)=1/96$ gives $B=(c^2-s^2)^2/64$. Differentiation in $\theta$ gives $B'=-6M$ because the unrotated mixed moment vanishes. Hence
+$$
+M=\frac{cs(c^2-s^2)}{48},\qquad 144M^2=B(1-64B).
+$$
+Put $\theta=\pi/4+\epsilon$. The leading axial bias is $\epsilon^2/16$, while the mixed moment starts at $-\epsilon/48$ and resolves the direction of a small misalignment. For a rational $r\in[0,1]$, take $c=(1-r^2)/(1+r^2)$ and $s=2r/(1+r^2)$. Both readings then use exact fractions and their errors can be made arbitrarily small by taking $r$ close to $\sqrt2-1$. The two orders of error come from reading the same endpoints in different ways. The calibrated homogeneous direction $[1:1:0:0]$ itself has an exact rational description.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
