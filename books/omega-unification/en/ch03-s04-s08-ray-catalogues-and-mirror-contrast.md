@@ -823,6 +823,24 @@ Both numerators are even and their sum is $2a\equiv2\bmod4$, so exactly one is d
 
 The relative spinor of each step belongs to $K$, so its coset label stays fixed along any path of rational quadrants. Among the 24 native units each class has eight elements. The relative spinor of a pair in one class then lies in the quaternion group of order eight, and at most two native quadrants connect them. For general rational units the argument gives equality of labels as a necessary condition.
 
+<a id="mirror-hub-two-paths-same-transport"></a>
+
+**Can a traveling clock distinguish two routes when the endpoints and the entire directional transport already agree?** `MODEL` On the unit round $S^3$ fix $p=1,\ q=H=(1+i+j+k)/2$. Use either $m=i$ or $m'=-(i+2j+2k)/3$ as midpoint and follow the shorter great-circle arc on each leg. Both first legs are quadrants. The second-leg endpoint overlaps are $1/2$ and $-5/6$, giving respective total lengths $L=\pi/2+\pi/3$ and $L'=\pi/2+\arccos(-5/6)$.
+
+`ARGUED` For nonantipodal $x,y$, round parallel transport is $P_{xy}(v)=v-\langle v,y\rangle(x+y)/(1+\langle x,y\rangle)$ for $v\perp x$. Applying this formula first to the incoming and then to the outgoing leg gives the same matrix for both midpoints on the initial tangent basis $i,j,k$. In ambient coordinates ordered as $1,i,j,k$ its three columns are
+
+$$
+\frac16
+\begin{pmatrix}
+-5 &-1 &-1\\
+3 &-3 &-3\\
+1 &5 &-1\\
+1 &-1 &5
+\end{pmatrix}.
+$$
+
+Thus even a full frame carried from start to finish has the same transport on both routes. For a timing experiment choose the static product spacetime $dt^2-ds_{S^3}^2$. Prescribe common departure and reunion times with total laboratory duration $T>L'$, and traverse each route at its own constant spatial speed, allowing an instantaneous change of direction at the corner. The clocks accumulate $\sqrt{T^2-L^2}$ and $\sqrt{T^2-(L')^2}$ respectively, with the smaller reading on the longer route. This clock difference uses the specified metric, itinerary and speed protocol.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
