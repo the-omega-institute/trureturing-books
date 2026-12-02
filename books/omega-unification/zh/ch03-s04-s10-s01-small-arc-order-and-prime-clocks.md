@@ -110,7 +110,7 @@ $$
 
 ### 固定有理参考 $(1,1)$ 能保留多少精度？ {#ou-native-rh-separated-gram}
 
-`ARGUED`。仍以经典 RH 作为算术斜率包络的输入。记 $L=n-E_n$、$U=n+E_n$。当 $n$ 充分大时，$L\ge n/2\ge\sqrt3$。相对固定有理射线 $(1,1)$，平方 Gram 读数为
+`ARGUED`。沿用上文由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)导出的算术斜率包络。记 $L=n-E_n$、$U=n+E_n$。当 $n$ 充分大时，$L\ge n/2\ge\sqrt3$。相对固定有理射线 $(1,1)$，平方 Gram 读数为
 $$
 D(u)=\frac{(u-1)^2}{2(1+u^2)},\qquad
 D'(u)=\frac{u^2-1}{(1+u^2)^2}.

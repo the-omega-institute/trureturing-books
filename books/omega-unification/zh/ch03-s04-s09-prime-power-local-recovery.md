@@ -79,7 +79,7 @@ $$
 $$
 aL(\log L)^2\le x\le A H^2/L=A T^2/L^3
 $$
-上，$P_p(c)-B(c)$ 一致为 $O_{a,A}(L^{-1/2})$。在上述临界线假设下，实际零点的 $J_U(c)$ 也满足这一界。谱尾的绝对估计与 $c$ 无关。显式公式中 $B\asymp\sqrt{x}/H$，平凡零点项为 $O(x^{-5/2}/H)$，其余只需估计素数幂原子和。
+上，$P_p(c)-B(c)$ 一致为 $O_{a,A}(L^{-1/2})$。由上文所用的[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，实际零点的 $J_U(c)$ 也满足这一界。谱尾的绝对估计与 $c$ 无关。显式公式中 $B\asymp\sqrt{x}/H$，平凡零点项为 $O(x^{-5/2}/H)$，其余只需估计素数幂原子和。
 
 窗口在整数轴上的长度为 $2x\sinh b\asymp x/H$。在 $x\le H^{3/2}$ 时，窗内整数个数直接给出 $P_\Lambda\ll(\log x)/\sqrt{x}+\sqrt{x}\log x/H$。第一项在所设低端以后为 $O_a(L^{-1/2})$，第二项至多为 $O(H^{-1/4}\log H)$。在 $x\ge H^{3/2}$ 时，窗长的对数与 $\log x$ 同阶，由 Brun–Titchmarsh 不等式，窗内素数个数为 $O(x/(H\log x))$。于是 $P_p\ll\sqrt{x}/H$。对 $k\ge2$，窗内 $k$ 次幂的底数至多有 $O(1+bx^{1/k}/k)$ 个，分别乘以 $O(\log x/(k\sqrt{x}))$ 再求和，得 $P_\Lambda-P_p\ll(\log x)\log\log x/\sqrt{x}+(\log x)/H$。这些量在给定上沿以内都满足目标界。[短区间筛上界](https://doi.org/10.1112/S0025579300004708)
 
