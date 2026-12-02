@@ -56,6 +56,20 @@ $$
 
 取 $r^2=1/2$ 则三段权重都为 $1/3$，而 $\alpha=\pi/3$。用前述水平半圈时间 $T_H=\pi a/v$ 对照，在齐性模型中单次闭路的精确反演为 $b/a=\sqrt{3(T_3/T_H)^2-2}$。这提供了无需趋向零半径的独立标定。
 
+## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
+
+把各中途相位搬回制备坐标，令 $P$ 为所有允许扰动因子的有序乘积集合，$A=\{e^{i\alpha}\}$ 为初相子群。撤去已知门因子后，高度 $h$ 的完整旋子集合为 $q_hAP$。记 $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$，即单位旋子到 $A$ 的测地距离。两个候选的比较化为相对旋子到 $APP^{-1}A$ 的距离。$PP^{-1}$ 连通且含恒等元，其横向角 $\tau$ 取遍从零到 $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$ 的区间。两侧初相在同一横向角上补齐两个复坐标的相位。因此，若名义霍普夫方向的半夹角为 $\gamma$，完整旋子的清洁弦距恰为 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。各门轴与相位界的余弦为实代数数时，可在紧半代数参数域上最大化差乘积的两个横坐标平方和，先求 $\sin^2\Gamma$。 [有限边界的旋子间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)
+
+若终点有效输入沿 $\pm i$，完整霍普夫方向的清洁报告是一块角半径 $\delta_H=2\max_{p\in P}\tau(p)$ 的闭球冠。六爻门的搬回轴或平行于 $i$，或垂直于 $i$。对称相位预算使集合 $\{\bar p i p:p\in P\}$ 在绕 $i$ 转半周后保持不变。最外点与其半周旋转点给出直径 $2\delta_H$，直到球冠达到赤道。超过时，赤道上的两对径点给出直径 $\pi$。因此 $\Gamma=\min\{\delta_H,\pi/2\}$。完整终点方向与完整旋子都在 $\gamma\le\Gamma$ 时可共报。一个另行校准的斜轴可以破坏该等价。若其垂直分量长度为 $\sigma\in(0,1)$，相位上界 $0<\eta<\pi/4$，则 $\Gamma=\arcsin(\sigma\sin2\eta)$ 严格小于 $\delta_H=2\arcsin(\sigma\sin\eta)$。选取名义半角介于两者的正高度对，完整方向可以共报，旋子仍有正间距。 [原生边界的等价与斜轴反例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294004434)
+
+### 有限零点目录接近相位饱和时怎样选尺度和方向？ {#ou-fiber-catalogue-phase-saturation}
+
+在固定目录中，记 $\gamma_i(s)$ 为第 $i$ 个合格点对的半夹角，$\gamma_*=\max_s\min_i\gamma_i(s)$。相位角预算 $\delta<\gamma_*$ 当且仅当存在一个尺度可保持全部点对的正间距。对每个点对，$W_k$ 标量的正间距随尺度严格先增后减，峰在其互反尺度。有限目录的最大最小间距若为正，最佳尺度唯一，或者等于某一对的互反尺度，或者是两对在相反单调支上给出相等正间距的尺度。后者可由次数至多六的方程求出。 [有限目录的尺度分支](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
+
+固定制备尺度。若任一点对满足 $\gamma_i\le\delta$，两球冠相交，最坏标量间距为零。若所有 $\gamma_i>\delta$，允许选择平面探测轴，且名义方向全落在宽度至多 $\pi/2$ 的圆弧上，则用比例 $\sin(\gamma_i-\delta)/\sin\gamma_i$ 缩短各有向弦。固定尺度的最佳标量间距等于这些新弦的凸包到原点的距离。任一投影的球冠间距至多是对应缩短弦的投影幅度。最近凸包点给出的方向让各点对均处于同一投影半圆，因此在同一探测轴上同时达到上界。 [球冠投影和缩短弦凸包](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
+
+七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
+
 ## 两条闭路测出纤维钟的梯度 {#ou-fiber-clock-gradient}
 
 `ARGUED` 从同一条霍普夫纤维上取两个初态 $w\pm ri$。它们投到同一点 $i$，沿闭路行进时却从两侧采样基球。要测纤维钟在哪个方向变快，分别连续使用三次门 $30030$ 与三次门 $910$。前者把虚轴按 $i,j,k,i$ 排列，后者按 $i,k,-j,i$ 排列。沿用上面的短大圆路径、公共度量速率 $v$ 与水平尺度 $a$，记基球上的正纤维比为 $\kappa=f/a$，在极点的值为 $\kappa_0$。令 $B_m^\pm=vT_m^\pm/(a\alpha)$，$D_m=(B_m^+-B_m^-)/(2r)$。若 $\kappa$ 在极点附近为 $C^3$，则
