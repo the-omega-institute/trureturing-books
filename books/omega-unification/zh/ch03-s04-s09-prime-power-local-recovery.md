@@ -85,6 +85,15 @@ $$
 
 低端的常数可以从一个素数读出。取 $X\sim aL(\log L)^2$。在 $X\le x\le2X$ 上，每个窗口至多含一个整数，$B$ 与谱尾都是 $o(L^{-1/2})$。窗权最大值为 $w(0)=1/6$，素数定理保证可取 $p\in[X,2X]$ 使 $p/X\to1$。令 $x=p$，该素数恰处于窗顶。因此两种读数的绝对值在该区间的上确界分别乘以 $\sqrt L$ 后，都趋于 $1/(6\sqrt a)$。在高端，$B\asymp\sqrt{x}/H$ 到 $x\asymp H^2/L$ 才达到目标尺度。要从这个频带走到指定中心 $3L$，就须估计原子和与连续主项的抵消。[连续频带与低端的精确标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356067886)
 
+有多少中心会达到这样的读数？令 $S=L(\log L)^2$，在固定区间 $aS\le x=e^c\le AS$ 上取阈值 $\lambda/\sqrt L$，其中 $0<a<A$、$\lambda>0$。对 $P_p-B$ 与实际零点的 $J_U$ 分别记绝对值超过阈值的中心集为 $E$。设 $r(t)=\sqrt{\max(0,1-(6\lambda\sqrt t)^{1/3})}$，则
+
+$$
+\frac{\int_E dc}{bL\log L}\longrightarrow 2\int_a^A r(t)\,dt,\qquad
+\frac{\int_E e^c\,dc}{bSL\log L}\longrightarrow 2\int_a^A t\,r(t)\,dt .
+$$
+
+在素数 $p$ 附近写 $c=\log p+bs$。窗内只有这个整数时，绝对读数乘 $\sqrt L$ 等于 $(p/S)^{-1/2}(1-s^2)^3/6+o(1)$，误差对 $|s|\le1$ 一致。用 $\lambda\pm\epsilon$ 夹逼后，每个素数的超标对数宽度为 $2b(r(p/S)+o(1))$。换回 $x$ 轴的宽度还要乘 $p(1+O(b))$。实际零点读数包含的高次素数幂只增加 $O(\sqrt S\log S)$ 个响应窗。由素数定理，求和给出两式。把范围扩展到 $2\le x\le\delta_\lambda H^2/L$，取足够小的 $\delta_\lambda>0$，前面的整数计数与短区间筛界排除 $KS$ 以上的超标中心，其中 $K$ 充分大。此时对数测度的归一化极限为 $2\int_0^{1/(36\lambda^2)}r(t)\,dt=512/(27027\lambda^2)$。[阈值反演及两种中心测度的推导](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7360885025)
+
 **去常数的累计能量。** `ARGUED` 回到 $c=3L$。令 $D(v)$ 为区间 $(-b,v]$ 上素数原子 $\log(p)/\sqrt p$ 的累计值减去密度 $\sqrt x\,e^{v/2}$ 的累计值，其中素数原子的位置为 $v=\log(p/x)$。令 $P$ 减去 $[-b,b]$ 上的平均，记 $\|f\|_T^2=T\int_{-b}^b|f(v)|^2\,dv$。定义
 
 $$

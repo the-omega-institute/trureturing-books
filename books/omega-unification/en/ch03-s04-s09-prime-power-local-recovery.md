@@ -85,6 +85,15 @@ On the integer axis the window has length $2x\sinh b\asymp x/H$. For $x\le H^{3/
 
 One prime determines the constant at the lower end. Take $X\sim aL(\log L)^2$. For $X\le x\le2X$ each window contains at most one integer, and both $B$ and the spectral tail are $o(L^{-1/2})$. The window attains its maximum $w(0)=1/6$ at the center. By the prime number theorem one can choose a prime $p\in[X,2X]$ with $p/X\to1$. Centering at $x=p$ assigns this prime the peak weight. For each of the two readings, the supremum of its absolute value on this interval, multiplied by $\sqrt L$, thus tends to $1/(6\sqrt a)$. At the upper end, $B\asymp\sqrt{x}/H$ itself reaches the target scale when $x\asymp H^2/L$. To reach the prescribed center $3L$ from here requires cancellation between the atoms and the continuous main term. [Uniform moving band and sharp lower-end asymptotics](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356067886)
 
+How often does a center give a reading this large? Put $S=L(\log L)^2$ and scan $aS\le x=e^c\le AS$, with $0<a<A$ fixed. For each of $P_p-B$ and the sum $J_U$ over the actual zeros, let $E$ be the set of centers at which the absolute reading exceeds $\lambda/\sqrt L$, where $\lambda>0$ is fixed. With $r(t)=\sqrt{\max(0,1-(6\lambda\sqrt t)^{1/3})}$, the two measures of these centers satisfy
+
+$$
+\frac{\int_E dc}{bL\log L}\longrightarrow 2\int_a^A r(t)\,dt,\qquad
+\frac{\int_E e^c\,dc}{bSL\log L}\longrightarrow 2\int_a^A t\,r(t)\,dt .
+$$
+
+Near a prime $p$, write $c=\log p+bs$. With just this integer in the window, the absolute reading times $\sqrt L$ is $(p/S)^{-1/2}(1-s^2)^3/6+o(1)$, uniformly for $|s|\le1$. Bracketing the threshold by $\lambda\pm\epsilon$ gives a logarithmic width of $2b(r(p/S)+o(1))$ per prime. Width on the $x$ axis carries the additional factor $p(1+O(b))$. Higher prime powers add only $O(\sqrt S\log S)$ response windows to the reading over the actual zeros. The prime number theorem then gives the two integrals. Extend the scan to $2\le x\le\delta_\lambda H^2/L$ with $\delta_\lambda>0$ sufficiently small. The integer count and short-interval sieve bounds above exclude readings above threshold for $x\ge KS$ once $K$ is large enough. The normalized logarithmic measure over the extended scan tends to $2\int_0^{1/(36\lambda^2)}r(t)\,dt=512/(27027\lambda^2)$. [Threshold inversion and the two measures of centers](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7360885025)
+
 **Energy of the cumulative remainder after subtracting its mean.** `ARGUED` Return to $c=3L$. Let $D(v)$ accumulate the prime atoms $\log(p)/\sqrt p$ at $v=\log(p/x)$ over $(-b,v]$, and subtract the integral of the density $\sqrt x\,e^{v/2}$ over that interval. Let $P$ subtract the mean on $[-b,b]$, and write $\|f\|_T^2=T\int_{-b}^b|f(v)|^2\,dv$. Define
 
 $$
