@@ -2,6 +2,10 @@
 
 Write $\gamma_n$ for the height of the $n$th positive zeta zero, counted with multiplicity. The starting point is the finite window around $\gamma_{11431}$ in [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4). Here the preparation draws from the full spectrum of signed zero ordinates. At a chosen center it uses the normalized Poisson weights below. For several centers, first draw the center, then draw the signed ordinate conditional on it. Flavor probabilities and clock intensities are averaged over that same draw.
 
+<a id="ou-native-bridge-weil-prime-trace"></a>
+
+[The closed-loop area phase and the Weil prime trace](appendix-a-two-shape-tangent-clocks.md#ou-native-bridge-weil-prime-trace)
+
 For geometric tests, compare [constant-speed timing and parallel transport](#ou-isotropic-speed-transport) with [observations of isotropic arc pairs](ch03-s04-s01-isotropic-arc-pair-observations.md). For the passage from frame transport to arithmetic readings, see [zero-spectrum readouts and prime smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md). For ordered transport and endpoint identification, see [spinor clocks and native gate readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md). For prime readings under independent subdivision, see [composable smoothing windows](ch03-s04-s11-composable-smoothing-windows.md).
 
 **How much of the full zero spectrum can a positive kernel assign to the chosen shell?** The classical Riemann Hypothesis [@thm-ou-ch03-imported-rh] puts every nontrivial zero on the critical line, at $1/2+i\gamma$ ([frozen Lean declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis)). Count each zero with its multiplicity. For $a>0$ and a real center $u$, pair the zeros of the completed function $\xi$ at heights $\gamma$ and $-\gamma$. Logarithmic differentiation of the paired Hadamard product gives the exact normalization
