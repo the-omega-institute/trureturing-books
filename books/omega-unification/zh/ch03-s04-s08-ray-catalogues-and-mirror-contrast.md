@@ -985,6 +985,18 @@ $$
 
 若解码者始终收不到 $h$，以均匀方位作先验便给最坏情形判别率一个上界。此时横向分量平均为零，任意已记入日志的轴分布都有迹距离至多 $\sqrt{1-\kappa^2}\,A/2$；选 $n=w$ 对每个 $h$ 都能取到。路径标签何时进入记忆，决定了随机选轴能否带来增益。
 
+<a id="mirror-pole-complex-marker-phase-disk"></a>
+
+**若两种中点记忆只相差一个相位，单看记忆辨不出路径，终点条纹还会变化吗？** `MODEL` 沿用[等钟路线的中点自旋标记](#mirror-pole-midpoint-whichway-visibility)，现在允许等距标记作用中的 $\kappa=\langle m_+|m_-\rangle$ 为复数，$|\kappa|\le1$。相对的受控相位属于装置的标定。只给出两条记忆射线还不足以固定这个相位。令 $p=(1-\cos\alpha)/2$，其中 $0<\alpha<\pi/2$。
+
+`ARGUED` 两臂联合态重叠为 $\zeta=1-p+p\kappa$，记忆单独可见的迹距离为 $D_{\rm mem}=p\sqrt{1-|\kappa|^2}$。两者满足
+$$
+D_{\rm mem}^2+|\zeta-(1-p)|^2=p^2 .
+$$
+在二维记忆中任意容许的 $\kappa$ 都可实现，故 $\zeta$ 填满以 $1-p$ 为圆心、$p$ 为半径的圆盘，且 $|\zeta|\ge\cos\alpha>0$。例如 $\kappa=-1$ 时两份记忆为同一射线，$D_{\rm mem}=0$，而 $\zeta=\cos\alpha$，零参考相位下的暗端口概率为 $p$。标记作用在两个自旋分量间留下的相位可以在终点测得。
+
+若同时有[独立的零点相位延迟](#mirror-pole-marked-clock-two-calibrations)，调节参考相位 $\vartheta$ 可测 $P_\vartheta(g)=[1-\mathrm{Re}(e^{i\vartheta}\zeta)F(gd)]/2$。于是 $(1-2P_0(g))+i(2P_{\pi/2}(g)-1)=\zeta F(gd)$。取零增益即可读出 $\zeta$ 的两个分量；再将各增益的复读数除以零增益读数，就得到与标记相位无关的 $F(gd)$。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
