@@ -730,6 +730,25 @@ This function decreases continuously from $1/2$ to zero. At fixed $k$ its deriva
 
 Check each endpoint with $\Pr_\lambda(K<k)=e^{-\lambda}\sum_{a=0}^{k-1}\lambda^a/a!$. These are asymptotic constants scaled by $p_r$. For instance the full spectrum with overlap delay takes about $7.5435/p_r$ records at risk $5\%$, compared with $\log10/p_r$ for the zero-delay reference.
 
+<a id="mirror-hurwitz-pell-full-spectrum-sample-bracket"></a>
+
+**How can the full-spectrum sample requirement be certified at a small squared delay?** `ARGUED` For the [Pell midpoint dark-port experiment](#mirror-hurwitz-pell-zero-dark-samples), write $Y=ZM$ for the complete spectrum and $p=(1-M)/2$. Take $S=1/8$ and use the [explicit equation before the first prime](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) on $0<s<S$. Write $V(x)=Y(x)-\tfrac12\sinh x\log x$. Then $V(0)=Z$ and $V''-V=f$ with
+$$
+ f(x)=-2\cosh(x/2)+\frac{e^{x/2}}{2\sinh x}
+             -\frac{\cosh x}{x}+\frac{\sinh x}{2x^2}.
+$$
+On $(0,S]$ one has $-2<f<-3/2$. To bound the regular terms, first cancel $1/(2x)$, then use $x\le\sinh x\le x\cosh S$, $0\le\sinh x-x\le x^3\cosh S/6$, $0\le\cosh x-1\le x^2\cosh S/2$, and $x/2\le e^{x/2}-1\le x e^{S/2}/2$.
+
+Put $r=\sinh s/\sinh S$ and $J=1-\cosh s+r(\cosh S-1)$. The zero-boundary Green kernel $G(s,x)$ of $-\partial_x^2+1$ on this interval is nonnegative and integrates in $x$ to $J$, since $J$ vanishes at both ends and $-J''+J=1$. Expressing the solution as the homogeneous interpolation of its boundary values minus $\int Gf$ yields
+$$
+ p(s)=\frac J2+rp(S)+
+ \frac{\tfrac12\sinh s\log(S/s)+E}{2Z},
+ \qquad -2J\le E=\int_0^S G(s,x)f(x)\,dx\le-3J/2 .
+$$
+One spectral calibration suffices at $S$. Use $Z_n,P_n(S)$ from the first 10142 positive ordinates and $Z<0.04614$. The omitted dark numerator lies in $[0,Z-Z_n]$, so $P_n(S)/0.04614\le p(S)\le1-(Z_n-P_n(S))/0.04614$. Outward rounding gives $0.59428546<p(S)<0.60015014$. [Complete mass bound](#mirror-native-paired-heights-at-log-four)
+
+`CERT` With squared delay $s=1/(4D_r^2)$ and equal-prior risk $5\%$, insert $\inf Z_n\le Z\le0.04614$ into the displayed bounds. Convert probabilities to sample budgets using $\lceil\log10/[-\log(1-p)]\rceil$. For $D_r=17,99,577$ the full-spectrum minimum record counts belong respectively to the closed intervals $[85,87]$, $[1801,1824]$ and $[44231,44724]$. At $D_r=99$ the dark probability lies in $(0.00126161,0.00127822)$. The same finite catalogue normalized on its own requires 32,075 trials at that denominator. The interval calculation uses both the spectral mass and the explicit equation. It applies to a detector independently sampling the stated zero law.
+
 <a id="mirror-native-register-axis-ambiguity"></a>
 
 **Does adding the exponents of each of the six address primes determine whether its axis returns after three steps?** `MODEL` Use the §38.18 squarefree address $N\mid30030$ for each selected bilateral rotor. Read the three unoriented axes of $i,j,k$. The right factor induces one of two opposite three-cycles on these axes. Write $\chi(N)=(N\mid71)$ for the Legendre symbol modulo 71. Its values on the address primes $2,3,5,7,11,13$ are $+,+,+,-,-,-$, respectively. For right-trigram signs $\beta_l$ this gives $\chi(N)=-\beta_1\beta_2\beta_3$. Direct conjugation of $i$ takes it to the $j$ axis precisely when $\beta_1\beta_2\beta_3=1$. After choosing which three-cycle to call positive, the steps are thus $\chi(N)$ up to a common sign. The final axis returns exactly when their sum vanishes modulo three.
