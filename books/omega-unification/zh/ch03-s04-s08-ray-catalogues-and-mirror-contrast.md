@@ -1043,6 +1043,17 @@ $$
 
 这里完整联络服从 $d\omega+\omega\wedge\omega=0$。对两个左不变向量场 $X,Y$，标量分量却有 $d\alpha_a(X,Y)=-\langle a,[X,Y]\rangle$，取括号在固定标架中的分量。选定标架并读取一种标量联络，是明确另加的测量操作。它与先完成矩阵输运再看终点指针，给出两种可分别检验的预言。
 
+<a id="mirror-arc-orthogonal-four-native-detour-azimuths"></a>
+
+**两步[正交绕行](#mirror-arc-orthogonal-octant-clock-matching)若都能与直达路对时，终点的指针能看出中途到底有多少种方向吗？** `MODEL` 固定 $p=1,q=i$，在与两者正交的圆中取 $m(\phi)=j\cos\phi+k\sin\phi$。二十四个带符号的赫维茨标签里，此圆上恰有 $\pm j,\pm k$。比较两种制备：均匀选这四个中点，或在整圆均匀选方位。每趟选定一次中点，沿同一绕行输运多枚自旋指针，输入的布洛赫矢量都为 $i$。在终点用直达输运的逆作标定，输出指向 $-m(\phi)$。在以 $i$ 为极轴的基底中，这是方位 $\phi+\pi$ 的赤道纯态。
+
+`ARGUED` $h$ 枚指针的联合密度矩阵中，比特串 $a,b$ 的矩阵元含相位 $e^{i(|a|-|b|)(\phi+\pi)}$，其中 $|a|$ 为一的个数。四个等分方位与连续圆平均在一至三阶傅里叶谐波上全都为零，所以 $h\le3$ 时，任何终点联合测量都给出相同分布。$h=4$ 时，两种平均态相减为
+$$
+\rho_{\rm native}-\rho_{\rm circle}
+=\frac{|0000\rangle\langle1111|+|1111\rangle\langle0000|}{16}.
+$$
+迹距离为 $1/16$，等先验的一次最优判别正确率为 $17/32$。在这两个比特串的对称和反对称叠加上作投影即可达到。若每枚指针各自重新抽方向，终点态是同一个单枚平均态的张量积，任意份数都给出相同统计。四枚的门槛对应同一方向驱动、同一初始极化的制备。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
