@@ -665,6 +665,14 @@ $$
 
 因此测得共同可见度 $v>1/2$ 时，可以仅由四组条纹的对比度推出 $|\Phi|\ge4\arccos(1/(2v))$。零闭环相位允许的最大 $v$ 是 $1/2$，在等号处 Gram 矩阵秩为三。若测得 $v=1/\sqrt2$，相位必须为 $\pi$ 模 $2\pi$。二维标记 $\psi_j=(|0\rangle+i^j|1\rangle)/\sqrt2$ 即可实现，相邻重叠乘积为 $-1/4$。这里的闭环量由四个标记的相干读数组成，使用它需要标定两对相反方向确实正交。
 
+<a id="mirror-minimal-arc-rh-spectral-marker-loop"></a>
+
+**给四个方向接上同一套零点频谱，改动观测延迟能否翻转闭环相位？** `MODEL` 取[四方向实验](#mirror-minimal-arc-four-marker-loop-phase)的二维标记 $\psi_j=(|0\rangle+i^j|1\rangle)/\sqrt2$，另备一个谱寄存器。在本书采用的[经典 RH 冻结声明](https://github.com/the-omega-institute/trureturing/blob/3d1bd3def6806395390d4c4b684ffc6942076ee3/D5/S3/Zeros/GRH.lean)下，取前 $H\ge1$ 对共轭零点或全谱，正纵标 $\gamma_j$ 的成对权重为 $w_j=2/(1+\gamma_j^2)$，正负号各半，归一化为概率律 $\mu_H$。在 $L^2(\mu_H)$ 中令 $\chi_t(\Gamma)=e^{i\Gamma t}$。实偶函数 $M_H(t)=\mathbb E_{\mu_H}\cos(\Gamma t)$ 给出 $\langle\chi_a,\chi_b\rangle=M_H(b-a)$。每个方向制备 $\psi_j\otimes\chi_{t_j}$，整次比较使用同一谱截断。$t_j$ 是谱寄存器的控制延迟。
+
+`ARGUED` 取 $s=3/20$。按 $(0,s,0,s)$ 设置四个延迟，四点 Bargmann 积为 $-M_H(s)^4/4$。改用 $(0,s,2s,3s)$ 得 $-M_H(s)^3M_H(3s)/4$，因为回到第一个标记的延迟差为 $-3s$。两对相反方向始终正交。`CERT` 对每个非空前缀及全谱，$M_H(s)<-0.19$、$M_H(3s)>0.12$。故前一乘积为负，绝对值大于 $0.0003258$；后一乘积为正，绝对值大于 $0.0002057$。闭环相位分别为 $\pi$ 和 $0$ 模 $2\pi$。
+
+复算时将表中前 $10142$ 个正纵标各扩大 $3\cdot10^{-9}$，用向外舍入计算 $Z_n=\sum_{j\le n}w_j$ 及两组 $\sum_{j\le n}w_j\cos(t\gamma_j)$。逐个前缀相除给出 $M_n(s)<-0.20960$、$M_n(3s)>0.14030$。对更长前缀与全谱，采用[谱总质量上界](#mirror-native-paired-heights-at-log-four) $Z_\infty<0.04614$。给两个分子各加区间 $[-R,R]$，其中 $R=0.04614-\inf Z_{10142}<0.000271$，再除以 $[\inf Z_{10142},0.04614]$，仍得上述符号界。两种延迟设置采用同一组几何方向；闭环乘积的差异来自标记态的谱相关。[Odlyzko 零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
