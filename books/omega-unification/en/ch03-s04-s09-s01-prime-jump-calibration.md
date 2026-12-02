@@ -804,6 +804,14 @@ $$
 $$
 For the first inequality apply Cauchy–Schwarz to $\mathbf1_{[0,a]}-a$ and $v-S$. Rates $0,1$ on successive half intervals attain equality at $a=1/2$. The second bound uses $a(1-a)\le1/4$ and the window variance bound at $n=0$. Let $b=2^{-n}$ be the cell width and $Q_n$ the linear interpolant at its endpoints. At relative cell position $z$, the difference $Q-Q_n$ equals $bz(1-z)$ times the difference between the mean rates in the two subintervals. Thus $|Q-Q_n|\le b/4$. Applying the preceding bound to the cell averages and using the triangle inequality gives $(\mathbb E\sup_a|Q(a)-aS|^2)^{1/2}\le\sqrt{D_n/(2mt^2)}+b/4$. The zero-to-one switch in every cell attains the $b/4$ term when $D_n=0$. [Explicit formula before the first prime](#jump-clock-law-local-logarithm)
 
+<a id="jump-clock-two-rate-single-zero-switch"></a>
+
+**Can one coherent detection reveal a rate switch when only two rates are allowed?** `MODEL` In the equal-duration passive clock experiment the rates take two known values $x<y$. Put $d=y-x$ and $S=(X_1+X_2)/2$. Select a calibrated pair of zero ordinates $\pm g$, keeping the same signed ordinate through both legs and in a reference arm running at rate $x$. A balanced recombiner reads their relative phase. One port has probability $p=(1-\cos[gt(S-x)])/2$. This assumes coherent arms, unit visibility and a calibrated zero phase at the port. Both ordinate signs give the same probability. [Clock composition and zero preparation](#jump-native-two-gate-clock-coupling)
+
+`ARGUED` Set $gt=2\pi/d$. A matched pair has $S=x$ or $y$ and gives zero probability at this port. A mismatched pair has $S=(x+y)/2$ and gives probability one. Thus the binary outcome records the switch on each trial, for any joint law of the two rates. The direct gate also gives zero counts at this port even when its rate is redrawn from the two values on every trial. For the rational arc rates $4/5,3/5$ at $\nu=1/3,1/2$, the setting is $gt=10\pi$.
+
+Allow an error $|\delta|\le\eta$ in the realized gain-delay product, tracked by the reference arm. The phase error is at most $d\eta$. If $d\eta\le\pi$, the misclassification probability on each trial is at most $\sin^2(d\eta/2)$. For the rational pair above and $\eta=0.1$, this is below $10^{-4}$. Suppose the port records zero events in $300$ independent, identically prepared trials. Using the zero-count probability $(1-p)^{300}$ gives a one-sided $95\%$ confidence upper limit on the switch fraction of $1-0.05^{1/300}+10^{-4}<0.01004$. The experiment selects the same ordinate pair so that this gain calibration applies to every record.
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
