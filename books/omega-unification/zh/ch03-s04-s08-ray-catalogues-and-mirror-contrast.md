@@ -924,6 +924,14 @@ $$
 
 调至 $\phi=\pi/2$，原有两条历程抵达的正号标签在这个端口完全变暗。若预先对历程寄存器作完全消相干，同两个联合概率为 $2/9,1/9$，且与旋钮无关。两套制备编码相同的三拍指令字及其端点重数，制备和探测所花的时间另计。区分两套制备的实验读数来自相位扫描及指定的合束端口。
 
+<a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a>
+
+**固定两只素数钟，能否保证每对非实零点都有一只有方向读数？** `MODEL` 在[子午线门实验](#mirror-arc-klein-word-growth-and-octree)中等概率选取 $AJJ,JAJ,JJA$。只含一旋转、一喉口时，两种排列的指数一正一负。这里用三个指令，已能得到有向偏差。从 $1$ 出发，其有向端点指数依次为 $+1,-1,+1$。对记录下来的指数 $e$，素数钟 $\ell$ 取相位 $\exp(ie\gamma\log\ell)$。这里 $\gamma>0$ 是非平凡零点的纵坐标。[书中采用的经典 RH 冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)使 $\ell^{\rho-1/2}$ 本身成为单位相位。
+
+`ARGUED` 等权相位平均为 $F(t)=\cos t+i\sin(t)/3$，其中 $t=\gamma\log\ell$。若 $\ell=2,3$ 两只钟的虚部同时为零，就会有正整数 $m,n$ 满足 $\gamma\log 2=m\pi$、$\gamma\log 3=n\pi$。消去 $\gamma$ 得 $2^n=3^m$，与唯一素因数分解矛盾。因此对于每个正纵坐标，至少有一只钟的虚部非零。保留其正、负纵坐标标签，两次读数的虚部相反；将两次钟读数等权平均，则 $[F(t)+F(-t)]/2=\cos t$。
+
+非共振证明只用了有向权重和实数 $\gamma>0$。在 $\gamma=0$ 处两只钟的虚部都为零。在指定紧窗 $0<a\le\gamma\le b<\infty$ 上，两只钟虚部绝对值的最大值是连续正函数，故有依赖窗口的正下界。在实际零点上也能量化两只钟同时接近实轴的频率。取 $0<\epsilon<1/3$，对 $0<\gamma\le T$ 按重数计数。对非零整数对 $(r,s)$，唯一分解给出 $\lambda=r\log2+s\log3\ne0$。在 $x=\exp|\lambda|$ 处使用[附录 C.1 的 Landau 公式](appendix-c.md)，并用临界线位置归一化，每个这样的相位和均为 $O_\lambda(T)$。除以 $N(T)\sim T\log T/(2\pi)$ 后极限为零。由 Weyl 判据，两相位在二维环面上等分布。单个均匀相位满足 $|\sin t|\le3\epsilon$ 的份额为 $2\arcsin(3\epsilon)/\pi$，边界为零测集。两只钟虚部的绝对值同时至多为 $\epsilon$ 的极限份额因而为 $[2\arcsin(3\epsilon)/\pi]^2$。每个正阈值都有正份额，所以存在无界的实际零点纵坐标序列，使两只钟虚部绝对值的最大值趋于零。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
