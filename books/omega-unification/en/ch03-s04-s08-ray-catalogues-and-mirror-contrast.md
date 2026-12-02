@@ -1035,6 +1035,26 @@ The integers can be reproduced by rational interval arithmetic. Enclose each $u$
 
 To enclose a phase, use $\log\ell=2\operatorname{atanh}z$ for $z=(\ell-1)/(\ell+1)$. Sum the first $36$ series terms with remainder bounded by $2z^{73}/[73(1-z^2)]$. For $\pi=16\arctan(1/5)-4\arctan(1/239)$, take the first $18$ alternating terms for each arctangent and bracket the remainder by the next term. Both endpoints of each phase quotient have the same integer part. Subtract it and round outward onto the grid. This computation certifies the stored decimals. A finite-height certificate for actual zeros additionally requires certified ordinate enclosures and a zero count.
 
+<a id="mirror-orthogonal-clock-matched-band-dwell"></a>
+
+**If snapshots only resolve positions well inside the endpoint circle, how long must a clock-matched detour be visible?** `MODEL` In the [clock-matched orthogonal-arc experiment](#mirror-orthogonal-equal-proper-time-hidden-gap) put $D=2L=\pi R$ and take laboratory duration $T\ge H_*$. Require $x(0)=Rp$ and $x(T)=Rq$. Each endpoint hold is optional and may have zero duration. All waiting counts toward $T$. Select the central band extending a distance $R\eta$ on either side of the detour waypoint, with $0<\eta<\pi/2$. Its length is $d=2R\eta$. The projected radius in the band is at most $R\sin\eta$, while the direct guide has projected radius $R$. A per-snapshot position error strictly below $R(1-\sin\eta)/2$ separates every in-band reading from a direct reading.
+
+`ARGUED` Let $h$ be the detour time in the band. Its minimum lies in $d/w\le h\le Td/D$. On this interval the remaining distance $D-d$ can be covered in the remaining time. At fixed $h$, concavity gives the largest possible detour proper time as
+
+$$
+P(h)=\sqrt{h^2-d^2}+\sqrt{(T-h)^2-(D-d)^2}.
+$$
+
+Cruise at $d/h$ in the band and at $(D-d)/(T-h)$ on both exterior legs to attain this value with zero detour waiting time. The direct route may choose its own waits. The direct route has minimum proper time $Q=T-aL$, with $a=(1-\sqrt{1-w^2})/w$. The detour maximum is at most $\sqrt{T^2-D^2}$, strictly below the direct maximum. Since the direct route can attain every intermediate proper time, a match at this $h$ exists exactly when $P(h)\ge Q$. As $h$ increases from $d/w$ to $Td/D$, the in-band speed falls and the exterior speed rises to the same overall mean. Differentiating $P$ gives strict increase up to the upper endpoint, where the derivative vanishes. Thus the minimum is $d/w$ if $P(d/w)\ge Q$. Otherwise it is the unique root of $P(h)=Q$ on this interval.
+
+For example, take $w=12/13,\ T=6L,\ \eta=\pi/4$. The two distances are both $L$ and $Q=16L/3$. Write $h=3L+x$. The squares of the two radicals in $P(h)=Q$ differ by $12Lx$. Using their sum and difference to eliminate them gives the smaller root
+
+$$
+h_{\min}=L\left(3-\frac83\sqrt{\frac8{17}}\right).
+$$
+
+It strictly exceeds the speed-cap bound $13L/12$. The extra dwell time is enforced by the equality of the two proper times.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
