@@ -473,6 +473,72 @@ $$
 
 $8192$ 格见证排除 $E_{2048}\succeq(335/32)I$，因而也排除 $E_{2048}\succeq(5/8)A_{2048}$。$16384$ 格见证进一步给出 $\mathfrak w(y)/\|v\|^2<19/2<10$，所以把谱隙降为 $10$ 仍不可行。若通过正标量下界 $E_{2048}\succeq\gamma I$ 使用残差证书，则必须有 $\gamma<19/2$，从而 $c=\gamma^{-1}>2/19>1/10$；矩阵余量也须按可行系数重新验算。两个见证的 Weil 能量均为正，没有给出完整形式的负方向，也没有否定通用残差恒等式。连续正性仍需独立证明。
 
+**区间支撑是谱隙条件的一部分。** 对任意 $\gamma>0$，上述平方完成给出精确等价
+
+$$
+E_{2048}\succeq\gamma I
+\quad\Longleftrightarrow\quad
+\mathfrak w(y)\ge\gamma\|T_{2048}y\|^2
+\quad(y\in Q_{256}\mathcal H_{10}\cap\mathcal Q).
+$$
+
+这里 $\mathcal Q$ 是闭形式的定义域。正向由平方项非负得到；反向对每个 $v\in T_{2048}\mathcal H_{10}\cap\mathcal Q$ 取 $a=-H_{2048}^{-1}F_{2048}^*v$ 即得。因而待证目标是 $\mathcal L-(17/2)Q_{2048}$ 在原区间的 $Q_{256}$ 子空间上非负；保留的低层细节不减去 $17/2$。
+
+不能把这个目标替换成整条实轴上的同样不等式。仅将现有的长度十算术算子
+
+$$
+V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*),
+\qquad r_n=\log n,
+$$
+
+连同 $a_0I$ 与完整 Gamma 形式延拓到 $L^2(\mathbb R)$，记所得辅助形式为 $\widetilde{\mathfrak w}_{10}$。其符号为
+
+$$
+\begin{aligned}
+\ell(t)&=a_0+\tau_0(t)+\sum_n a_n\cos(tr_n),\\
+\tau_0(t)&=2\sum_{j=0}^\infty
+ \frac{t^2}{\alpha_j(\alpha_j^2+t^2)},
+\qquad \alpha_j=j+\tfrac12.
+\end{aligned}
+$$
+
+取 $h=5/1024$、$t_*=(370688/5)\pi$、$L=80$，并令
+
+$$
+f_*(x)=L^{-1/2}e^{it_*x}\mathbf1_{[0,L]}(x).
+$$
+
+它的范数为一，支撑占 $16384$ 个细格。每个 $h$ 格恰含 $181$ 个整周期，故全实轴上宽度 $h$ 与 $8h$ 的格均值投影都精确为零。这不依赖数值均值或近似平面波。
+
+**保留带符号边界修正。** 自相关为 $C(v)=(1-|v|/L)_+e^{it_*v}$。令 $K(v)=1/(2\sinh(v/2))$，完整 Gamma 能量是 $2\int_0^\infty K(v)(1-\operatorname{Re}C(v))\,dv$，从而
+
+$$
+\begin{aligned}
+\widetilde{\mathfrak w}_{10}(f_*)
+ &=\ell(t_*)-\frac1L\sum_n a_nr_n\cos(t_*r_n)+\varepsilon_\Gamma,\\
+\varepsilon_\Gamma
+ &=\frac2L\int_0^L vK(v)\cos(t_*v)\,dv
+     +2\int_L^\infty K(v)\cos(t_*v)\,dv,\\
+|\varepsilon_\Gamma|
+ &\le\frac2{Lt_*}+2\log\coth(L/4)
+ <\frac1{9000000}.
+\end{aligned}
+$$
+
+第一行用到全部 $r_n<10<L$。第二行的第一个积分中，$g(v)=vK(v)$ 从 $1$ 单调降至 $0$；分部积分给出 $|\int_0^L g(v)\cos(t_*v)\,dv|\le1/t_*$。尾积分由 $\int_L^\infty K(v)\,dv=\log\coth(L/4)$ 控制。因此边界误差包含完整 Gamma 尾。原点附近的自相关亏损为 $O(v)$，与 $K(v)=O(1/v)$ 相乘可积，故该紧支撑测试属于形式定义域。
+
+[精确程序、输入与有理收据](https://gist.github.com/AlyciaBHZ/ec3539108f1a62efe950c8e4c3fbee19/403436f14472491791af66009a6bed95dc40b3aa)保留全部 $322$ 个符号及三个本原修正，认证
+
+$$
+\frac{8473}{1000}
+ <\widetilde{\mathfrak w}_{10}(f_*)
+ <\frac{339}{40}<\frac{17}{2}.
+$$
+
+验算以整数端点区间包围对数、$\pi$ 与余弦；Gamma 前 $2048$ 项之外，令 $a=2048+1/2$，完整尾被夹在 $\log(1+t_*^2/a^2)$ 与该值加 $2t_*^2/(a(a^2+t_*^2))$ 之间。最终比较均为精确有理数，连续论证仍为手工推导（`ARGUED`）。
+
+这排除了辅助整轴形式在零粗格均值子空间上的 $17/2$ 下界，即使只要求它覆盖长度八十的紧支撑测试。该测试不支撑在 $(0,10)$ 内；真实长度八十 CM 形式还会增加算术项。它既不反驳原来的长度十谱隙，也不提供真实 CM 形式的负方向。保持原支撑的连续 $17/2$ 下界仍待证明，下面的残差验收依然以它为条件。
+
 具体有限精度验收与前面的 Gamma 试解类似。设
 
 $$
