@@ -267,7 +267,7 @@ $$
 r=2\operatorname{arsinh}\!\left(\frac{\sqrt Q}{2\sqrt m}\right).
 $$
 
-固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。经典 RH 作为显式输入把真实非平凡零点置于该线上。是否属于零点及其重数由指定的谱目录提供。
+固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)将每个实际非平凡零点定位在这条线上。是否属于零点及其重数由指定的谱目录提供。
 
 再假定有向正交轴 $I,J$ 已标定，且对选定竖直轴 $K$ 有 $IJ=K$。恢复的两个角可以分配到任一轴，任一腿都可先走。令 $a=\tan\alpha_1$、$b=\tan\alpha_2$、$\theta=\arctan(b/a)$、$\phi=\arctan(ab)$、$d=|\theta-\pi/4|$。路线端点为 $m+U\pm VK$，第一次角分配时 $U=m(aI+bJ)$，且 $V=\sin\alpha_1\sin\alpha_2>0$。换序翻转竖直符号，交换角分配则把 $U$ 的方位由 $\theta$ 变成 $\pi/2-\theta$。纤维内转到急角水平代表，会再把该方向旋转 $+\phi$ 或 $-\phi$。因此四个完整底空间端点的方位是 $\theta\pm\phi$、$\pi/2-\theta\pm\phi$，相差一个共用的参考偏移。
 
@@ -323,6 +323,18 @@ $$
 
 商去像的整体符号会识别 $G$ 与 $-G$。十二个商作用在原始欧氏符号商上具有相同的锐单探针半径。同一置换内，单坐标换号的符号商距离是该坐标绝对值与另两个分量范数的较小者乘二。不同置换间的最大绝对内积仍由对齐符号取得。非零有向相位可区分最后的反足选择。若未知图像正增益的下界为 $g_0$，上述原始误差半径乘以 $g_0$，因为两个单位中心满足 $\|gu-hv\|^2=(g-h)^2+2gh(1-u\cdot v)\ge g_0^2\|u-v\|^2$，等号由 $g=h=g_0$ 取得。
 
+### 固定轴霍普夫读数判别门深 {#ou-fiber-fixed-axis-gate-depth}
+
+另取独立均匀的卦门制备。一道与两道门各占一半先验，两侧三爻分别独立，两道门也彼此独立。对两次制备 $q,qi$ 重用同一枚未知门或同一个未知两门序列，仪器读取有向 $i$-霍普夫向量，并擦去门名。令 $A$ 是总左因子的共轭旋转，$v=B^{-1}iB$ 是总右因子给出的轴。固定轴的任意输入读数都由 $(A,v)$ 给出。对 $q,qi$，当 $v$ 为 $\pm i$ 时两读同向，当 $v$ 为 $\pm j,\pm k$ 时两读反向。一次门始终反向，两次门反向和同向各占一半。
+
+左三爻的共轭旋转均匀分布在四面体群 $A_4$ 的八个三循环上，即 $A_4/V_4$ 的两个非平凡陪集。两步后由商群 $C_3$ 的独立相加得三个陪集质量 $1/2,1/4,1/4$，每个陪集内均匀。右轴在反向记录中均匀分布于 $\pm j,\pm k$。左右独立，所以两步在一步的完整 $(A,v)$ 支持上具有四分之一的质量，且与一步成比例。两种律的公共质量为 $1/4$，故使用固定轴读数判别的等先验成功率至多 $7/8$。
+
+取有理制备 $q=(1+2i+2j+4k)/5$。共轭 $R_q$ 送 $i,j,k$ 到 $(-15,16,12)/25$、$(0,-15,20)/25$ 和 $(20,12,9)/25$。三个绝对坐标多重集各异，每个向量内的绝对坐标也各不相同。一次读出便可由多重集识别右轴类型，再由坐标的循环位置识别左因子所属陪集。这在取向量的整体符号商后仍成立，故单向量和同纤维双向量都可达到 $7/8$。若只保留双读同向或反向，成功率为 $3/4$。 [群结构与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292753389)
+
+在有向双读中，把两个向量合为六维记录。允许报告取 $\mathbb{R}^6$ 中距理想记录至多 $\eta$ 的任一原始向量。按两个等先验取平均成功率，再在这些误差中求最坏值。此制备的最坏最优成功率在 $\eta<\sqrt{17/125}$ 时为 $7/8$，在 $\sqrt{17/125}\le\eta<1$ 时为 $3/4$，在 $\eta\ge1$ 时为 $1/2$。第一个阈值是两理想判决集合间最小距离的一半，第二个来自同向和反向记录的距离 $2$。在第一个阈值，将两步独有的反向记录按 $j,k$ 轴型互换，与一步支持中的循环置换记录配对，并匹配两处共有的非零符号。首向量内积为 $108/125$，拼接平方距离为 $68/125$。用 4096 作公共分母的整数容量匹配能够抵消全部 1024 单位新增反向质量。半径达到一时，再把余下净正质量与全部同向记录配对。每对送到欧氏中点，同一噪声核即可在两个阈值实现较低的成功率。 [误差界与配对复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292798002)
+
+若改用实际零点制备，就从有限高度窗按解析重数抽取一枚纵标，按两种假设分别读深度一或二的六素数门词，并在两个输入上重用同一门词。以经典 RH 为输入，[有限窗门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)给出这两种门词分布与其均匀模型的总变差 $O(1/H+1/\log T)$，其中 $H$ 是窗的带宽。读出与同一个容许噪声核都压缩总变差，所以最优等先验成功率及其在误差预算内的最坏值，与均匀模型相差至多同阶。
+
 ## 七段正交路径的最小竖向分量 {#ou-seven-leg-sharp-clock}
 
 在圆度量的单位四元数球面上取七段等长急弧，写成 $g_i=\cos\alpha+\sin\alpha\,u_i$，其中 $u_i$ 为单位纯虚四元数。所有循环接点都正交，即 $u_i\cdot u_{i+1}=0$。在左坐标中固定 Hopf 轴 $\mathbf k$。令 $H=\max_i|u_i\cdot\mathbf k|$、$s=\sin(\pi/14)$、$a=\sqrt{s/(1+s)}$ 及 $\phi=\arcsin\sqrt{s}$。射影闭合允许 $g_0\cdots g_6=\pm1$。锐界为 $H\ge a$。在下列三个角上，射影闭合路径恰能取等。
@@ -347,11 +359,11 @@ $$
 
 当符号恒为 $e$ 时，乘积是某个转角为 $\beta$ 的单位四元数的七次幂，其中 $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$。乘积为标量要求 $\beta$ 是 $\pi/7$ 的整数倍。对 $e=+1$，急角区间只有 $s,-s$ 两个余弦值满足条件。对 $e=-1$，唯一适用的余弦值为 $\cos(2\pi/7)$，在正角 $2\phi$ 处取得。由此得到表中三个角及各自的闭合符号。
 
-### 条件 RH 小角的竖向余量
+### 小 Cayley 相位的竖向余量 {#条件-rh-小角的竖向余量}
 
 设 $E=43\pi/588$。若 $\tan\alpha\le1/256$，精确射影闭合要求 $H^2>\sin E/(1+\sin E)$。若此不等式失效，则各偏差满足 $|\varepsilon_i|\le E$。将其和定向为 $+\pi/2$，每个偏差至少为 $\pi/2-6E=(36/42)(\pi/14)$。由正交乘积关系和 $\sin x/x$ 递减可得 $|u_i\cdot\mathbf k|\ge(36/43)H$。七个符号中至少四个同号，故 $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$。而射影闭合使 $\prod_i(1+\tan\alpha\,u_i)$ 的虚部为零。高阶项给出 $\|\sum_i u_i\|\le21/256+99/256^2<5/43$，矛盾。
 
-使用经典 RH 条件 [@thm-ou-ch03-imported-rh]，对非平凡零点 $\rho=1/2+i\gamma$，$\gamma>0$，其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高度的非平凡零点可写为 $\rho=1/2+i\gamma$。其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ### 接近最小竖向分量时恢复共同转角
 
