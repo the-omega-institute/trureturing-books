@@ -727,7 +727,7 @@
         y = E.b * sn(u) * sn(w);
       return formPoint(x * E.e[0] + y * E.f[0], x * E.e[1] + y * E.f[1], 0.14 * cs(u));
     };
-    sc.surface('form' + (a * exact < 0.99 ? '~' : ''), at, { u: [0, PI], v: [0, TAU], nu: 18, nv: 48, colors: [P.stage, P.cyan], range: [-0.9, 1.1], value: (u) => -cs(u), alpha: a * exact < 0.99 ? a * exact : 1, grid: { every: [6, 8], alpha: 0.16 }, pick: false, occlude: false });
+    sc.surface('form' + (a * exact < 0.99 ? '~' : ''), at, { u: [0, PI], v: [0, TAU], nu: 18, nv: 48, colors: [P.stage, P.cyan], range: [-0.6, 1], value: (u) => -cs(u), alpha: a * exact < 0.99 ? a * exact : 1, grid: { every: [6, 8], alpha: 0.16 }, pick: false, occlude: false });
     const section = (val, d) => {
       const e = ellipse(val);
       return sample(64, (u) => formPoint(e.a * cs(TAU * u) * e.e[0] + e.b * sn(TAU * u) * e.f[0], e.a * cs(TAU * u) * e.e[1] + e.b * sn(TAU * u) * e.f[1], d));
