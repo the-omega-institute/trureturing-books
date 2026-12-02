@@ -15,6 +15,7 @@
  "scenes": [
   {
    "id": "hook",
+   "chapter": {"zh": "共享算术钟", "en": "The shared arithmetic clock"},
    "name": "ONE CLOCK",
    "lead": 1.2,
    "tail": 0.4,
@@ -130,6 +131,7 @@
   },
   {
    "id": "seventh",
+   "chapter": {"zh": "留出的第七次读数", "en": "The held-out seventh reading"},
    "name": "THE SEVENTH TICK",
    "lead": 0.5,
    "tail": 0.4,
@@ -202,6 +204,7 @@
   },
   {
    "id": "bands",
+   "chapter": {"zh": "三条高度带", "en": "Three height bands"},
    "name": "THREE BANDS",
    "lead": 0.5,
    "tail": 0.4,

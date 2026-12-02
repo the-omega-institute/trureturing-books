@@ -6,8 +6,8 @@
       "code": "OMEGA//UNIFY",
       "title": "OMEGA 统一交互实验室",
       "title_en": "Omega Unification Laboratory",
-      "summary": "同一个十九点贝伦德球壳 x² + y² + z² = 867 上的五张卡。球壳枚举、弦距、三角形、24 × 24 相位网格上的五荷谱、第七时间的大整数括号与 W_K 和乐由脚本现算（NUM）；三条高度带的份额、绕数门槛、记忆秩阶梯与 ShellProjection.lean 的摘要是随页面打包、取自 trureturing-experiments 的第四层复算证书（NUM），不由脚本现算，也未在 trureturing 冻结。球壳：枚举得到恰好 19 个正整点，极点 (17, 17, 17) 加六条坐标轮换轨道；30 种平方弦距中 d² ≤ 804 的 23 种给出 135 条边与 529 个三角形，两只弦钟的频率是 θ₇₂₄ − θ₂₄₄ 与 θ₈₀₄ − θ₂₄₄，三点组给出 det G₃ = det(a, b, c)²/867³ 与有向立体角。谱隙：五种荷 q = 1, 2, −3, −4, 6 的磁拉普拉斯按循环特征标分块对角化，每荷三个轻模各带 1、ω、ω²，λ₃ < 8.685 < 9.6 < λ₄；站点方差分界 T = 10 在部分相位放进第四个模。算术钟：六个 44 位输入格用大整数分数给出 2³⁵F₇ 的括号，落在同一个整数格 32071996606，43 位时跨两格；三条高度带的算术权按证书标出。绕数阶梯：证书门槛 18、19、21、27、31、36、105 与 529 个三角面第 K 圈威尔逊项。记忆秩：弦距截止 D 从 0 到 1600，证书给出的辅助记忆秩从 38 降到 19，512 处时钟数从 9 变为 10。三点组读数旁的两个绿色框是正文引用的冻结定理：三枚非零整四元数的 detGram3 ≥ 0，以及三向量格拉姆行列式的展开；文献结果与手工推导标 ARGUED，画法标 MODEL，未决问题标 OPEN。",
-      "summary_en": "Five cards on one 19-point Behrend shell x² + y² + z² = 867. The shell enumeration, chords, triangles, five-charge spectra on a 24 × 24 grid of phases, big-integer brackets of the seventh time and W_K holonomies are computed live by the script (NUM); the three-band shares, winding thresholds, memory-rank staircase and the summary of ShellProjection.lean are bundled Tier-4 replay certificates from trureturing-experiments (NUM), not computed by the script and not frozen in trureturing. Shell: the enumeration gives exactly 19 positive integer points, the pole (17, 17, 17) and six orbits of the cyclic shift; of 30 squared chord lengths the 23 with d² ≤ 804 give 135 edges and 529 triangles, the two chord clocks run at θ₇₂₄ − θ₂₄₄ and θ₈₀₄ − θ₂₄₄, and a triad gives det G₃ = det(a, b, c)²/867³ and its signed solid angle. Gap: the magnetic Laplacians of the five charges q = 1, 2, −3, −4, 6 are diagonalised block by block in the cyclic characters; each charge keeps three light modes carrying 1, ω, ω², with λ₃ < 8.685 < 9.6 < λ₄, while the site-variance cut T = 10 admits a fourth mode at some phases. Arithmetic clock: six 44-bit input cells bracket 2³⁵F₇ in big-integer fractions inside the single integer cell 32071996606, two cells at 43 bits; the arithmetic weights of the three height bands are shown as certified. Winding ladder: the certified thresholds 18, 19, 21, 27, 31, 36, 105 beside the K-th winding term of the 529 triangles. Memory rank: as the chord cutoff D runs from 0 to 1600 the certified auxiliary memory rank falls from 38 to 19, and at 512 the clock count changes from 9 to 10. The two green boxes beside the triad readings are frozen theorems the text cites: detGram3 ≥ 0 for three nonzero integer quaternions and the expansion of the Gram determinant of three vectors; literature results and hand derivations are marked ARGUED, drawing conventions MODEL and unsettled questions OPEN.",
+      "summary": "围绕十九点贝伦德球壳 x² + y² + z² = 867 的六张卡。球壳枚举、弦距、三角形、24 × 24 相位网格上的五荷谱、第七时间的大整数括号、W_K 和乐以及整壳 u = 15、17、41 的整点与最近点对由脚本现算（NUM）；三条高度带的份额、绕数门槛、记忆秩阶梯、对全部候选壳的最短弦判定与 ShellProjection.lean 的摘要是随页面打包、取自 trureturing-experiments 的第四层复算证书（NUM），不由脚本现算，也未在 trureturing 冻结。球壳：枚举得到恰好 19 个正整点，极点 (17, 17, 17) 加六条坐标轮换轨道；30 种平方弦距中 d² ≤ 804 的 23 种给出 135 条边与 529 个三角形，两只弦钟的频率是 θ₇₂₄ − θ₂₄₄ 与 θ₈₀₄ − θ₂₄₄，三点组给出 det G₃ = det(a, b, c)²/867³ 与有向立体角。最近点对：x² + y² + z² = 3u² 在 u = 15、17、41 时有 28、19、43 个非负整点，逐对整数比较得全壳最近点对的 d²/R = 8/675、4/289、24/1681（各 3、3、6 对），平方弦长阈值 τ 扫过时依次亮起；证书给出的开区间 (8/675, 24/1681) 在含正对角点且至少两个站点的候选壳中只认出原壳及其坐标乘以 2 的幂的伸缩，物质作用如何选定这项全局观测仍是开放问题。谱隙：五种荷 q = 1, 2, −3, −4, 6 的磁拉普拉斯按循环特征标分块对角化，每荷三个轻模各带 1、ω、ω²，λ₃ < 8.685 < 9.6 < λ₄；站点方差分界 T = 10 在部分相位放进第四个模。算术钟：六个 44 位输入格用大整数分数给出 2³⁵F₇ 的括号，落在同一个整数格 32071996606，43 位时跨两格；三条高度带的算术权按证书标出。绕数阶梯：证书门槛 18、19、21、27、31、36、105 与 529 个三角面第 K 圈威尔逊项。记忆秩：弦距截止 D 从 0 到 1600，证书给出的辅助记忆秩从 38 降到 19，512 处时钟数从 9 变为 10。三点组读数旁的两个绿色框是正文引用的冻结定理：三枚非零整四元数的 detGram3 ≥ 0，以及三向量格拉姆行列式的展开；文献结果与手工推导标 ARGUED，画法标 MODEL，未决问题标 OPEN。",
+      "summary_en": "Six cards around the 19-point Behrend shell x² + y² + z² = 867. The shell enumeration, chords, triangles, five-charge spectra on a 24 × 24 grid of phases, big-integer brackets of the seventh time, W_K holonomies, and the integer points and closest pairs of the whole shells u = 15, 17, 41 are computed live by the script (NUM); the three-band shares, winding thresholds, memory-rank staircase, the shortest-chord verdict over all candidate shells and the summary of ShellProjection.lean are bundled Tier-4 replay certificates from trureturing-experiments (NUM), not computed by the script and not frozen in trureturing. Shell: the enumeration gives exactly 19 positive integer points, the pole (17, 17, 17) and six orbits of the cyclic shift; of 30 squared chord lengths the 23 with d² ≤ 804 give 135 edges and 529 triangles, the two chord clocks run at θ₇₂₄ − θ₂₄₄ and θ₈₀₄ − θ₂₄₄, and a triad gives det G₃ = det(a, b, c)²/867³ and its signed solid angle. Closest pairs: for u = 15, 17, 41 the shell x² + y² + z² = 3u² has 28, 19 and 43 nonnegative integer points, and integer comparison gives closest pairs on the whole shell with d²/R = 8/675, 4/289 and 24/1681 (3, 3 and 6 pairs), lit in turn as the squared-chord cutoff τ sweeps; among the candidate shells with a positive diagonal point and at least two sites, the certified open window (8/675, 24/1681) singles out the original shell and its copies with coordinates multiplied by a power of 2, and how the matter action would select this global observation remains open. Gap: the magnetic Laplacians of the five charges q = 1, 2, −3, −4, 6 are diagonalised block by block in the cyclic characters; each charge keeps three light modes carrying 1, ω, ω², with λ₃ < 8.685 < 9.6 < λ₄, while the site-variance cut T = 10 admits a fourth mode at some phases. Arithmetic clock: six 44-bit input cells bracket 2³⁵F₇ in big-integer fractions inside the single integer cell 32071996606, two cells at 43 bits; the arithmetic weights of the three height bands are shown as certified. Winding ladder: the certified thresholds 18, 19, 21, 27, 31, 36, 105 beside the K-th winding term of the 529 triangles. Memory rank: as the chord cutoff D runs from 0 to 1600 the certified auxiliary memory rank falls from 38 to 19, and at 512 the clock count changes from 9 to 10. The two green boxes beside the triad readings are frozen theorems the text cites: detGram3 ≥ 0 for three nonzero integer quaternions and the expansion of the Gram determinant of three vectors; literature results and hand derivations are marked ARGUED, drawing conventions MODEL and unsettled questions OPEN.",
       "path": "behrend-unification-lab/",
       "thumbnail": "behrend-unification-lab/thumb.jpg",
       "status": "live",
@@ -17,6 +17,7 @@
         "整点",
         "坐标轮换",
         "双弦钟",
+        "全壳最近点对",
         "巴格曼相位",
         "磁拉普拉斯",
         "共同谱隙",
@@ -31,6 +32,7 @@
         "integer points",
         "cyclic shift",
         "dual chord clocks",
+        "closest pair on the whole shell",
         "Bargmann phase",
         "magnetic Laplacian",
         "common spectral gap",
@@ -162,6 +164,133 @@
           "gid": "D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity"
         }
       ]
+    },
+    {
+      "id": "phase-readouts",
+      "code": "OMEGA//PHASE",
+      "title": "相位与可观测量",
+      "title_en": "Reading a Phase",
+      "summary": "从四元数虚轴夹角、临界线上的凯莱像、有理旋转与重子三重对称，分别读出交换子亏量、模长、正交性与允许的重子数变化。",
+      "summary_en": "Read the commutator defect, Cayley modulus, rotated basis and allowed baryon-number changes from four phase experiments.",
+      "path": "phase-readouts/",
+      "thumbnail": "phase-readouts/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-01",
+      "tags": [
+        "四元数",
+        "凯莱变换",
+        "重子数"
+      ],
+      "tags_en": [
+        "quaternions",
+        "Cayley transform",
+        "baryon number"
+      ],
+      "theory": [
+        {
+          "label": "第二章 四元数双时钟、非交换逆谱与零点哈尔积分",
+          "label_en": "Chapter 2 Dual Quaternion Clocks, Non-Commutative Inverse Spectra, and Zero-Driven Haar Integration",
+          "href": "../zh/ch02-quaternion-clocks-and-haar-zeros.html#def-ou-ch02-dual-clocks",
+          "href_en": "../en/ch02-quaternion-clocks-and-haar-zeros.html#def-ou-ch02-dual-clocks"
+        },
+        {
+          "label": "第三章 黎曼零点谱底座：费耶尔碰撞、兰道围道与候选零点窗",
+          "label_en": "Chapter 3 The Riemann Zero Spectrum: Fejér Collisions, Landau Contours, and Candidate Zero Windows",
+          "href": "../zh/ch03-riemann-zeros-fejer-and-landau.html#thm-ou-ch03-fejer-gap",
+          "href_en": "../en/ch03-riemann-zeros-fejer-and-landau.html#thm-ou-ch03-fejer-gap"
+        },
+        {
+          "label": "第八章 轮换破缺、汤川层级障碍与夸克混合重构",
+          "label_en": "Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions",
+          "href": "../zh/ch08-flavor-hierarchy-and-ckm.html#thm-ou-ch08-cayley-orthogonal",
+          "href_en": "../en/ch08-flavor-hierarchy-and-ckm.html#thm-ou-ch08-cayley-orthogonal"
+        },
+        {
+          "label": "第九章 六维重子算符与重子三重对称选择定则",
+          "label_en": "Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules",
+          "href": "../zh/ch09-proton-stability-and-baryon-triality.html#def-ou-ch09-baryon-triality",
+          "href_en": "../en/ch09-proton-stability-and-baryon-triality.html#def-ou-ch09-baryon-triality"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "gauge-balance",
+      "code": "OMEGA//BALANCE",
+      "title": "阈值与谱配平",
+      "title_en": "Thresholds and Spectral Balance",
+      "summary": "扫过共同阈值、左右迹权与希格斯场值，观察三项投影的抵消、规范迹配平与等深势垒。",
+      "summary_en": "Vary a common threshold weight, a chiral trace weight and the Higgs field to inspect cancellation, trace balance and the barrier between degenerate minima.",
+      "path": "gauge-balance/",
+      "thumbnail": "gauge-balance/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-01",
+      "tags": [
+        "规范阈值",
+        "动能谱迹",
+        "希格斯势"
+      ],
+      "tags_en": [
+        "gauge thresholds",
+        "kinetic traces",
+        "Higgs potential"
+      ],
+      "theory": [
+        {
+          "label": "第四章 磁球壳质量算子、三力交汇阈值与单调质量障碍",
+          "label_en": "Chapter 4 Magnetic Shell Mass Operators, Gauge Crossing Thresholds, and Monotone Mass Obstructions",
+          "href": "../zh/ch04-gauge-crossings-and-monotone-barriers.html#ex-ou-ch04-gap-invariant",
+          "href_en": "../en/ch04-gauge-crossings-and-monotone-barriers.html#ex-ou-ch04-gap-invariant"
+        },
+        {
+          "label": "第五章 规范动能谱迹、双尺度配平与微扰紫外封顶",
+          "label_en": "Chapter 5 Gauge Kinetic Traces, Two-Scale Balancing, and Perturbative UV Ceilings",
+          "href": "../zh/ch05-kinetic-trace-and-uv-ceilings.html#def-ou-ch05-kinetic-trace",
+          "href_en": "../en/ch05-kinetic-trace-and-uv-ceilings.html#def-ou-ch05-kinetic-trace"
+        },
+        {
+          "label": "第六章 希格斯质量匹配、中性门户秩五界与低能实验约束",
+          "label_en": "Chapter 6 Higgs Mass Matching, the Rank-Five Neutral Portal Floor, and Low-Energy Experimental Bounds",
+          "href": "../zh/ch06-higgs-portals-and-electroweak-scale.html#ex-ou-ch06-rank-five-and-cubic",
+          "href_en": "../en/ch06-higgs-portals-and-electroweak-scale.html#ex-ou-ch06-rank-five-and-cubic"
+        }
+      ],
+      "lean": []
+    },
+    {
+      "id": "curvature-and-vacuum",
+      "code": "OMEGA//CURVATURE",
+      "title": "铰链曲率与真空抵消",
+      "title_en": "Hinge Curvature and Vacuum Cancellation",
+      "summary": "在等边四维单纯形铰链上读角亏，在四层真空模板上读有符号热迹。",
+      "summary_en": "Measure the deficit around an equilateral four-simplex hinge and the signed heat trace of the four-layer vacuum stencil.",
+      "path": "curvature-and-vacuum/",
+      "thumbnail": "curvature-and-vacuum/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-01",
+      "tags": [
+        "雷吉曲率",
+        "热迹"
+      ],
+      "tags_en": [
+        "Regge curvature",
+        "heat trace"
+      ],
+      "theory": [
+        {
+          "label": "第十章 四维单纯形雷吉作用、自旋二传播子与有限铰链负载",
+          "label_en": "Chapter 10 Four-Dimensional Simplicial Regge Action, Spin-2 Propagators, and Finite Hinge Loads",
+          "href": "../zh/ch10-regge-gravity-and-spin2.html#def-ou-ch10-regge-action",
+          "href_en": "../en/ch10-regge-gravity-and-spin2.html#def-ou-ch10-regge-action"
+        },
+        {
+          "label": "第十一章 诱导引力、四层热核真空配平与暗能量敏感性",
+          "label_en": "Chapter 11 Induced Gravity, Four-Layer Heat-Kernel Cancellation, and Dark-Energy Sensitivity",
+          "href": "../zh/ch11-induced-gravity-and-dark-energy.html#def-ou-ch11-four-layer-vacuum",
+          "href_en": "../en/ch11-induced-gravity-and-dark-energy.html#def-ou-ch11-four-layer-vacuum"
+        }
+      ],
+      "lean": []
     }
   ]
 }

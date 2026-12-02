@@ -15,6 +15,7 @@
  "scenes": [
   {
    "id": "gap",
+   "chapter": {"zh": "投影能看见哪些阈值", "en": "Which thresholds survive projection?"},
    "name": "THE MISS · 错身",
    "lead": 1.8,
    "tail": 0.5,
@@ -110,6 +111,7 @@
   },
   {
    "id": "walls",
+   "chapter": {"zh": "单调质量障碍", "en": "The monotone mass barrier"},
    "name": "FOUR WALLS · 四道墙",
    "lead": 0.5,
    "tail": 0.5,
@@ -196,6 +198,7 @@
   },
   {
    "id": "keys",
+   "chapter": {"zh": "有条件的交汇", "en": "Conditional crossings"},
    "name": "CONDITIONAL CROSSINGS · 条件交汇",
    "lead": 0.5,
    "tail": 0.5,

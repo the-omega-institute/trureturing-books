@@ -707,7 +707,7 @@ and moving right from the midpoint $\psi_0(8)$ contributes the remaining half-ju
    $$
 
    (the same inequality with $\lvert\gamma\rvert > 10$ also establishes the absolute convergence of $\sum_\rho x^\rho/(\rho(1-\rho))$ for every $x > 1$). For every $x > 1$ and every admissible $(n, h)$, two rigorous computable remainder certificates follow immediately:
-   - **RH track (invoking the external headline theorem `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine` recorded in [@conj-riemann-hypothesis], so every omitted zero satisfies $\operatorname{Re}(\rho) = \frac{1}{2}$, $\lvert x^\rho\rvert = \sqrt{x}$, and $\frac{1}{\lvert\rho(1-\rho)\rvert} = \operatorname{Re}\!\left(\frac{1}{\rho(1-\rho)}\right) = \frac{1}{\frac{1}{4}+\gamma^2}$)**:
+   - **RH track (invoking the frozen classical RH theorem `riemannHypothesis` in [@conj-riemann-hypothesis], so every omitted zero satisfies $\operatorname{Re}(\rho) = \frac{1}{2}$, $\lvert x^\rho\rvert = \sqrt{x}$, and $\frac{1}{\lvert\rho(1-\rho)\rvert} = \operatorname{Re}\!\left(\frac{1}{\rho(1-\rho)}\right) = \frac{1}{\frac{1}{4}+\gamma^2}$)**:
 
      $$
      \lvert U(x) - U_K(x)\rvert \;\le\; \sqrt{x}\,R_K,
@@ -789,7 +789,7 @@ and moving right from the midpoint $\psi_0(8)$ contributes the remaining half-ju
    $$
 
    Put $C(T) := \sqrt{1 + T^{-2}}$ (which equals $C_K$ at $T = T_K$) and $S_p(n,\eta;q) := \sum_{j=-q}^{q}\binom{2q}{q+j}(n + j\eta)^p$ for the binomial-weighted node power sum (for the integer exponent $m = 2q - 1$, $S_m = \left.\frac{d^m}{dz^m}\bigl[e^{nz}(2\cosh(\eta z/2))^{2q}\bigr]\right|_{z=0}$ is a polynomial in $(n, \eta^2)$ with integer coefficients, hence an exact rational for every rational step $\eta \in \mathbb{Q}$ used below, and obeys $4^q n^m \le S_m < 4^q (n + 1)^m$). Applying the triangle inequality to every omitted zero $\rho = \beta + i\gamma$ ($0 < \beta < 1$, $\lvert\gamma\rvert > T$) yields two rigorous computable tail certificates valid for every height $T > 0$:
-   - **RH track (invoking the external headline theorem `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine` recorded in [@conj-riemann-hypothesis], so $\beta = \frac{1}{2}$, $\lvert x_j^{\rho+m-1}\rvert = x_j^{m-1/2}$, and $\lvert\rho + \ell\rvert = \sqrt{(\ell + \frac{1}{2})^2 + \gamma^2} > \sqrt{T^2 + (\ell + \frac{1}{2})^2}$)**:
+   - **RH track (invoking the frozen classical RH theorem `riemannHypothesis` in [@conj-riemann-hypothesis], so $\beta = \frac{1}{2}$, $\lvert x_j^{\rho+m-1}\rvert = x_j^{m-1/2}$, and $\lvert\rho + \ell\rvert = \sqrt{(\ell + \frac{1}{2})^2 + \gamma^2} > \sqrt{T^2 + (\ell + \frac{1}{2})^2}$)**:
 
      $$
      \lvert\Lambda(n) - \Lambda^{(q)}(n,\eta;T)\rvert \;\le\; B_{\mathrm{RH}}^{(q)}(n,\eta;T) \;:=\; \frac{n\,R(T)}{c_q\,\eta^{2q-1}}\,S_{2q-3/2}(n,\eta;q)\,\prod_{\ell=1}^{2q-2}\!\bigl(T^2 + (\ell + \tfrac{1}{2})^2\bigr)^{-1/2}.

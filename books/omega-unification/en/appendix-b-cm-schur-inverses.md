@@ -1,4 +1,4 @@
-# CM Cell Schur Certificates and Inverse Bounds
+# I.5 CM Cell Schur Certificates and Inverse Bounds
 
 [The seven-packet complement obstruction](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) requires us to retain the directional relation between energy and residual coupling. Starting from the same truncated operator $L=L_{2048}=sI+V-K$, this page separates the infinite remainder by cell averages. When fixed truncations fail on longer support, explicit boundary residuals of the complete Gamma form give a Schur reduction. Affine and quadratic inverse bounds and Gram forms then control continuous projection errors at length nine, first on two directions and then on the entire coarse cell space. All continuous arguments remain manual derivations (`ARGUED`).
 

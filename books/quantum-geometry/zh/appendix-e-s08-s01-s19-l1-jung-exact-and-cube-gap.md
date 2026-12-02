@@ -1,0 +1,181 @@
+# E.8.1.19 实 $\ell_1$ 的精确 Jung 常数与弦图三次间隙 {#sec-appe-l1-jung-exact-cube-gap}
+
+给定实坐标空间 $\ell_1^d$ 中直径至多为 $1$ 的点云，容纳它所需的最小半径可以有多大？在八维和九维，精确的 Jung 常数都是 $7/8$。十维的常数落在 $[7/8,25/28]$ 内。对于半维数 $h\ge7$ 为奇数的 $2h$ 维空间，符号分割给出三次量级的半径改进。把这些半径界用于弦图重构，就能控制三角缺陷在边上留下的残差。[凸包半径与弦图重构](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+
+实空间 $\ell_1^d$ 的范数为 $\|x\|_1=\sum_{k=1}^d |x_k|$。记 $F_d(r)$ 为如下断言。每个非空、直径至多为 $1$ 的有限点云 $S\subset\ell_1^d$ 都有中心 $c\in\ell_1^d$，使所有 $y\in S$ 都满足 $\|y-c\|_1\le r$。把有限点云换成任意非空、直径至多为 $1$ 的点云，得到断言 $A_d(r)$。记 $J(\ell_1^d)=\inf\{r:A_d(r)\}$。正直径的点云可以缩放到直径 $1$，直径为零时取该点为中心即可。
+
+## E.8.1.19.1 符号接触与精确半径
+
+取有限点云的最小包围球，平移其中心至原点，记半径为 $R$。最大距离是有限个仿射函数的最大值，因为 $\|y-c\|_1=\max_{s\in\{-1,1\}^d}s\cdot(y-c)$。若活跃符号向量的凸包不含原点，沿一个严格分离方向移动中心就会同时降低所有活跃值，而非活跃值与最大值之间有正间隙。这与半径最小矛盾。取支撑最小的凸表示，得到 $n\le d+1$ 个仿射无关的符号向量 $s_i$、相应接触点 $y_i$ 和正权重 $\alpha_i$，满足 $s_i\cdot y_i=R$、$\sum_i\alpha_i=1$ 及 $\sum_i\alpha_i s_i=0$。
+
+每个坐标把标签分成正负两个符号组，各组权重均为 $1/2$。对任一标签 $j$，符号平衡给出 $R=\sum_i\alpha_i s_i\cdot(y_i-y_j)$。其中 $i=j$ 的项为零，其余内积至多为 $1$，故 $\alpha_j\le1-R$。由 $1\le n(1-R)$ 得到一般上界 $R\le d/(d+1)$。更具体地，每个符号组至少有 $h$ 个标签，只要 $(h-1)(1-R)<1/2$。
+
+八阶 Sylvester 矩阵给出反向估计。删去全为 $1$ 的一列，其余各列缩放为原来的 $1/8$。任意两行恰在四个坐标不同，距离等于 $1$。各列正负号等多，对任意中心，两种符号对应的平均绝对偏差至少为 $1/8$。七列相加得到半径下界 $7/8$，原点恰好达到该值。补零保留这个半径与直径。更一般地，若存在 $N\ge2$ 阶 Hadamard 矩阵，把一列归一化为全 $1$ 后删去，再按 $1/N$ 缩放，同一论证在 $N-1$ 维达到一般上界 $(N-1)/N$。
+
+当 $2h$ 个接触标签在每个坐标上均分成两组时，均匀权重也使活跃符号平衡。设 $\Phi$ 是各接触点到逐坐标中位数的距离和，$T$ 是无序点对的距离和，$W$ 是恰好把标签均分的坐标间隙长度之和。对每个坐标排序后，一个长度为 $g$、较小侧有 $b$ 个标签的间隙对 $\Phi$ 与 $T$ 分别贡献 $bg$ 和 $b(2h-b)g$。因此 $T\ge(h+1)\Phi-hW$，且 $W\le\Phi/h$。活跃符号平衡给出 $2hR\le\Phi$。
+
+取最长的均分间隙，用其分割的正负符号向量 $v$ 检验距离矩阵。对任一个间隙，若其一侧为 $U$，则该间隙对二次型 $-v^{\mathsf T}Dv/2$ 的贡献为 $g(\sum_{i\in U}v_i)^2$，其中 $D$ 的元素为两点距离。若 $h$ 为奇数，每个均分间隙的符号和平方至少为 $1$，所取间隙的平方为 $h^2$，且其长度至少为 $W/d$。由于该二次型也等于跨越所取分割的距离之和的两倍减去 $T$，令 $c=1+(h^2-1)/d$，便有 $T+cW\le2h^2$。当 $c\le h$ 时，合并不等式得到 $(h+c/h)\Phi\le2h^2$，从而 $R\le h^2/(h^2+c)$。若 $W=0$，取任意均分标签的符号向量即可得到同一结论。
+
+::: {.theorem #thm-appe-l1-jung-finite-eight title="八维有限点云的精确半径" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_eight_iff"}
+对任意实数 $r$，$F_8(r)$ 当且仅当 $7/8\le r$。
+:::
+
+::: {.proof #pf-appe-l1-jung-finite-eight}
+Sylvester 点云说明下界，因为任意可行中心到其某一行的距离至少为 $7/8$。反向蕴含中，把任意八坐标点云补上零坐标，应用 [@thm-appe-l1-jung-finite-nine]，再把中心投影回前八个坐标。投影不会增加 $\ell_1$ 距离。因此 $7/8$ 同时是必要且充分的半径。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-finite-nine title="九维有限点云的精确半径" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_nine_iff"}
+对任意实数 $r$，$F_9(r)$ 当且仅当 $7/8\le r$。
+:::
+
+::: {.proof #pf-appe-l1-jung-finite-nine}
+同一个 Sylvester 点云给出下界。对于上界，若半径超过 $7/8$，接触证书中的每个活跃坐标符号组 都必须包含至多十个接触标签中的至少五个。于是每个坐标都把接触标签分成五与五。平衡距离估计进一步给出 $75/86$ 的上界，与半径超过 $7/8$ 矛盾。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-bounded-eight title="八维有界点云的精确半径" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_eight_iff"}
+对任意实数 $r$，$A_8(r)$ 当且仅当 $7/8\le r$。
+:::
+
+::: {.proof #pf-appe-l1-jung-bounded-eight}
+固定点云中的一个点，把以它为中心的半径 $r$ 闭球与其余各点的半径 $r$ 闭球求交。由 [@thm-appe-l1-jung-finite-eight]，任意有限个闭球都有公共点。固定的闭球是紧集，故所有闭球也有公共点。有限 Sylvester 点云仍然是下界见证，所以有界点云的 Jung 常数正好为 $7/8$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-bounded-nine title="九维有界点云的精确半径" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_nine_iff"}
+对任意实数 $r$，$A_9(r)$ 当且仅当 $7/8\le r$。
+:::
+
+::: {.proof #pf-appe-l1-jung-bounded-nine}
+对 [@thm-appe-l1-jung-finite-nine] 使用同一紧性论证。Sylvester 见证给出相同的下界。因此九维有界点云的 Jung 常数正好为 $7/8$。完整证明由 Lean 内核检查。
+:::
+
+## E.8.1.19.2 十维的覆盖情形
+
+若十维最小半径超过 $25/28$，每个符号组至少含有五个标签，所以 $n$ 为 $10$ 或 $11$。当 $n=10$ 时，偶数标签的平衡估计给出 $R\le125/142$。当 $n=11$ 时，逐坐标翻转符号使正组均含五个标签。若某标签未被任何正组覆盖，把它删去便还原为十个标签的平衡估计。剩下的情形中，五标签正组覆盖全部十一标签。
+
+记 $u=1-R$、$\varepsilon_i=u-\alpha_i$、$\lambda=5u-1/2$ 和 $t=u-\lambda$。每个正组的亏量之和为 $\lambda$，故覆盖性推出 $0\le\varepsilon_i\le\lambda$ 和 $\alpha_i\ge t$。若 $\lambda=0$，则所有亏量均为零，因而 $11u=1$，但此时 $\lambda=0$ 又给出 $5u=1/2$。所以 $\lambda>0$，可将亏量除以 $\lambda$，使每组质量为 $1$，总质量为 $(11u-1)/\lambda>5$。
+
+最小覆盖恰有六组。总质量排除了五组覆盖。若每对不同的组都至少相交于四个标签，则两个组的四标签交集会被所有组共享，与符号向量互异矛盾。因此可从两个并集至少有七个标签的组出发，最多再加四组。最小覆盖中的每一组都有独占标签，计数表明独占标签的总数为六或七。利用各组质量均为 $1$，这两种结构给出一个集合 $B$，每个正组至多漏掉其中一个标签。$B$ 或含五个标签且归一化质量至多为 $2$，或含四个标签且归一化质量至多为 $1$。
+
+下面的距离比较同时用于十维和偶数维。设共有 $2h+1$ 个标签，每个正组有 $h$ 个标签。记 $m=|B|$、$L=\sum_{i\in B}\varepsilon_i/(2t)$。对固定标签 $j$，其余标签的加权符号余量之和为 $\varepsilon_j$。逐坐标展开余量 $1-s_i\cdot(y_i-y_j)$，得到点对距离距 $1$ 的差，加上同号坐标中定向超出的两倍。由于各权重至少为 $t$，在 $B$ 内对无序点对求和后，异号坐标的距离总和至少为 $\binom m2-L$。
+
+在一个坐标中，若 $B$ 内有 $k$ 个负号标签，则异号距离总和为 $k(m-k)$ 乘以 $B$ 内正负两侧的均值之差。将组外正侧低于正均值的坐标值上移到该均值，把组外负侧高于负均值的值下移到该均值。移动后，跨组的异号距离至少为 $G(k)=(m-k)(h+1-k)+k(h-m+k)$ 乘以同一个均值之差。每次移动由定向超出的平均值控制，每项超出在异号距离中至多被计 $m-1$ 次。若每个非平凡分割都满足 $G(k)\ge\rho k(m-k)$，把各坐标相加并扣除移动代价，得到
+
+$$
+m(2h+1-m)\ge\rho\left(\binom m2-L\right)-(m-1)L.
+$$
+
+左侧来自跨组点对的距离各至多为 $1$。单一符号的坐标对组内异号距离贡献为零。
+
+::: {.theorem #thm-appe-l1-jung-finite-ten title="十维有限点云的审计区间" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.finiteJungBound_ten_interval"}
+$F_{10}(25/28)$ 成立。每个满足 $F_{10}(r)$ 的实数 $r$ 都满足 $7/8\le r$。此外， $25/28<17/19$。
+:::
+
+::: {.proof #pf-appe-l1-jung-finite-ten}
+若 $R>25/28$，则 $\lambda<1/28$ 且 $t>1/14$。五标签组有 $L\le1/2$，可取 $\rho=21/4$。四标签组有 $L\le1/4$，可取 $\rho=17/3$。两种情形均有 $k\le1$，代入跨组不等式分别得到 $30\ge383/8$ 或 $28\ge191/6$，均矛盾。把 Sylvester 下界见证嵌入十维，得到每个可行半径至少为 $7/8$。最后的严格不等式由精确有理数算术得到。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-bounded-ten title="十维有界点云的审计区间" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_ten"}
+$A_{10}(25/28)$ 成立。每个满足 $A_{10}(r)$ 的实数 $r$ 都满足 $7/8\le r$。此外， $25/28<17/19$。
+:::
+
+::: {.proof #pf-appe-l1-jung-bounded-ten}
+由紧性，[@thm-appe-l1-jung-finite-ten] 的上界适用于所有直径至多为 $1$ 的点云。Sylvester 见证为每个有界点云半径上界提供下界。与 $17/19$ 的严格比较沿用审计后的有限点云陈述。完整证明由 Lean 内核检查。
+:::
+
+## E.8.1.19.3 半维数为奇数时的三次改进
+
+设 $h$ 为自然数，且 $h\ge7$。令 $H=h^2-h-1$、$u_0=(h-1)/(2H)$，并写
+
+$$
+Q_{h,\kappa}=1-u_0-\frac{\kappa}{h^3}.
+$$
+
+若 $R>Q_{h,\kappa}$，则 $u=1-R<u_0+\kappa/h^3$，由权重界可知每个符号组至少含 $h$ 个标签。于是 $n=2h$ 或 $2h+1$。前一种情形应用平衡距离估计。后一种情形把各较小的组定为正组，若某标签不在其中任何一组，就删去它再用平衡估计。当 $h$ 为奇数时，这两种平衡情形的半径上界至多为 $1-u_0-1/(4h^2)$，足以得到所需的三次改进。
+
+余下的 $2h+1$ 个标签由含 $h$ 个标签的正组覆盖。此时取 $\lambda=hu-1/2$、$t=u-\lambda$，并选一个正组 $B$。每个标签亏量至多为 $\lambda$，所以其权重至少为 $t$。若 $B$ 中有 $k$ 个标签落在另一坐标的负组，则该负组的总亏量 $(h+1)u-1/2$ 至多为 $(h+2-k)\lambda$。整理得到 $k\lambda\le2\lambda+H(u-u_0)$。这个对整数 $k$ 的限制决定了比较组内与跨组距离时可以统一采用的系数。
+
+::: {.theorem #thm-appe-l1-jung-even title="偶数维度中的三次 Jung 改进" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_even"}
+设 $h\ge7$ 且 $h$ 为奇数自然数，则 $A_{2h}(Q_{h,1/10})$ 成立。
+:::
+
+::: {.proof #pf-appe-l1-jung-even}
+若接触配置违反 $Q_{h,1/10}$，则每个坐标符号组 至少含有 $h$ 个接触点。平衡约化与删去一个标签的论证留下一个由 $h$ 标签符号组 覆盖的 $2h+1$ 接触配置。选定的正组满足 $m=h$ 和 $L=\lambda/(2t)\le21/(16h)$。亏量比较给出 $k\le h/3$，其中 $h=7,9,11$ 用整数界核对。因此对每个分割均可取 $\rho=5/2+3/h$。代入 $\rho$ 和 $L$ 的界，跨组不等式右侧严格大于 $h(h+1)$。再由紧性延伸到 $A_{2h}$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-even-sharp title="大偶数维度中更尖锐的三次 Jung 改进" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.jungBound_even_sharp"}
+设 $h\ge13$ 且 $h$ 为奇数自然数，则 $A_{2h}(Q_{h,1/4})$ 成立。
+:::
+
+::: {.proof #pf-appe-l1-jung-even-sharp}
+证明仍然是从接触配置到夹紧组的约化，但系数提升为 $1/4$。对 $13$ 到 $29$ 之间的有限个奇数，逐一使用精确有理数的划分界。对 $h\ge31$ 的奇数，亏量比较给出 $k\le2h/5$，可取 $\rho=13/6+5/(2h)$。扣除含 $L$ 的两项之前，右侧超过 $h(h+1)$ 的量大于 $2$，而这两项总损失小于 $2$。再由紧性延伸到 $A_{2h}$。完整证明由 Lean 内核检查。
+:::
+
+## E.8.1.19.4 从半径界到弦图重构
+
+设 $G=(V,E)$ 为有限简单弦图，增益 $g:V\times V\to\ell_1^d$ 满足 $g(y,x)=-g(x,y)$。假设每个有序三角形上的回路缺陷 $g(x,y)+g(y,z)-g(x,z)$ 的范数至多为 $1$。沿完美消去序的反向插入顶点，已插入的邻点构成团。为新顶点 $x$ 选势时，每个旧邻点 $y$ 给出候选 $c_y=u(y)+g(y,x)$。若旧边残差范数至多为 $C$，则 $c_y-c_z$ 等于旧边残差 $g(y,z)+u(y)-u(z)$ 减去三角缺陷 $g(y,z)+g(z,x)-g(y,x)$，所以候选点云的直径至多为 $C+1$。
+
+若 $0\le q<1$ 且 $F_d(q)$ 成立，缩放后可取半径至多为 $q(C+1)$ 的中心。令 $C=q/(1-q)$，则 $q(C+1)=C$，新边继承同一残差界。没有旧邻点时可将新势取为零。反向边的残差互为相反数。
+
+::: {.theorem #thm-appe-l1-jung-chordal-eight title="八维弦图重构界" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_eight"}
+设 $G$ 为 $V$ 上的有限简单弦图，$g:V\times V\to\ell_1^8$ 反对称，且三角回路缺陷 的范数至多为 $1$。则存在势 $u:V\to\ell_1^8$，使每条有向边满足
+
+$$
+\lVert g(x,y)+u(x)-u(y)\rVert_1\le7
+$$
+
+:::
+
+::: {.proof #pf-appe-l1-jung-chordal-eight}
+使用[@thm-appe-l1-jung-finite-eight] 给出的环境上界 $q=7/8$，代入弦图延拓。固定点公式给出 $q/(1-q)=7$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-chordal-nine title="九维弦图重构界" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_nine"}
+设 $G$ 为 $V$ 上的有限简单弦图，$g:V\times V\to\ell_1^9$ 反对称，且三角回路缺陷 的范数至多为 $1$。则存在势 $u:V\to\ell_1^9$，使每条有向边满足
+
+$$
+\lVert g(x,y)+u(x)-u(y)\rVert_1\le7
+$$
+
+:::
+
+::: {.proof #pf-appe-l1-jung-chordal-nine}
+由 [@thm-appe-l1-jung-finite-nine]，环境半径上界为 $q=7/8$。代入 $q/(1-q)$ 得到边残差界 $7$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-chordal-ten title="十维弦图重构界" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_ten"}
+设 $G$ 为 $V$ 上的有限简单弦图，$g:V\times V\to\ell_1^{10}$ 反对称，且三角回路缺陷 的范数至多为 $1$。则存在势 $u:V\to\ell_1^{10}$，使每条有向边满足
+
+$$
+\lVert g(x,y)+u(x)-u(y)\rVert_1\le25/3
+$$
+
+:::
+
+::: {.proof #pf-appe-l1-jung-chordal-ten}
+由 [@thm-appe-l1-jung-finite-ten] 取 $q=25/28$。固定点换算给出 $q/(1-q)=(25/28)/(3/28)=25/3$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-l1-jung-chordal-even title="由偶数维度三次界得到的弦图重构" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/L1JungExactAndCubeGap.chordal_reconstruction_even"}
+设 $h\ge7$ 为奇数。取 $\kappa=1/10$，或在 $h\ge13$ 时取 $\kappa=1/4$。设 $G$ 为 $V$ 上的有限简单弦图，$g:V\times V\to\ell_1^{2h}$ 反对称且三角回路缺陷 的范数至多为 $1$。则存在势 $u:V\to\ell_1^{2h}$，使每条有向边满足
+
+$$
+\lVert g(x,y)+u(x)-u(y)\rVert_1\le\frac{Q_{h,\kappa}}{1-Q_{h,\kappa}}
+$$
+
+:::
+
+::: {.proof #pf-appe-l1-jung-chordal-even}
+当 $\kappa=1/10$ 时用 [@thm-appe-l1-jung-even]，当 $\kappa=1/4$ 时用 [@thm-appe-l1-jung-even-sharp]。给定范围内 $Q_{h,\kappa}$ 非负且严格小于一，因此弦图延拓适用，并给出固定点残差界 $Q_{h,\kappa}/(1-Q_{h,\kappa})$。完整证明由 Lean 内核检查。
+:::
+
+## E.8.1.19.5 十维的开放问题
+
+::: {.problem #prob-appe-l1-jung-ten-exact title="确定十维 $\ell_1$ 的 Jung 常数"}
+十维 Jung 常数 $J(\ell_1^{10})$ 的精确值是多少？已知
+
+$$
+\frac78\le J(\ell_1^{10})\le\frac{25}{28}<\frac{17}{19}<\frac9{10}.
+$$
+
+下端点由 Sylvester 点云见证，上界由 [@thm-appe-l1-jung-bounded-ten] 给出。八维和九维的精确值均为 $7/8$，在奇半维数下偶维上界为 $Q_{h,\kappa}$。弦图重构的残差上界在八维和九维为 $7$，十维为 $25/3$，相应偶维为 $Q_{h,\kappa}/(1-Q_{h,\kappa})$。
+:::
