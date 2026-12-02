@@ -1,6 +1,6 @@
 # Appendix F Finite-Spectrum Heat and Vacuum Ambiguities
 
-Matching the full Euclidean gauge response constrains the short-time heat trace. In four dimensions, take minimally coupled complex scalars and Dirac fields in the same charged representation. Write $x=M_*^2/m^2\in[a,1]$ with $0<a<1$, and weight their spectra $S,D$ by their ultraviolet gauge slopes. Let the scalar reference $S_0$ have total slope one. With $h=z(1-z)$ and $r=p_E^2x/M_*^2$, the slope-normalized one-loop kernels subtracted at zero momentum are
+[The Chapter 11 experiment and film](ch11-induced-gravity-and-dark-energy.md) show how signed spectral layers cancel. Matching the full Euclidean gauge response constrains the short-time heat trace. In four dimensions, take minimally coupled complex scalars and Dirac fields in the same charged representation. Write $x=M_*^2/m^2\in[a,1]$ with $0<a<1$, and weight their spectra $S,D$ by their ultraviolet gauge slopes. Let the scalar reference $S_0$ have total slope one. With $h=z(1-z)$ and $r=p_E^2x/M_*^2$, the slope-normalized one-loop kernels subtracted at zero momentum are
 $$
 K_S(r)=3\int_0^1(1-2z)^2\log(1+rh)\,dz,\qquad K_D(r)=6\int_0^1h\log(1+rh)\,dz.
 $$

@@ -28,6 +28,8 @@ $$
 
 **PROVED / CERT.** 在常系数仿射度量变分下，每个铰链亏角始终为零。对任一常系数正定度量，经线性等距坐标变换，平直坐标链铺砌仍是欧氏铺砌。因此仿射亏角梯度的秩为 $0$，非负驻点锥为 $\mathbb R_{\ge0}^{50}$。均匀正负载可由有理振幅实现，并可由一个副本上的有理检验选出。下文的统一短边位移在仿射度量族之外联合改变环境独立的平方边长坐标。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
 
+**PROVED / CERT.** 对二维法向 Gram 矩阵求导可精确得到亏角的二阶导数。全部 $5000$ 个仿射—仿射分量为零。按每个铰链计入一个 $10\times5$ 混合块，以边掩码 $(7,11,13,14,15)$ 为重模坐标时，混合块和重模块分别有 $1668$ 与 $842$ 个非零分量。对于正价数权重 $w_4,w_6$，加权亏角平方泛函 $S_{\delta^2}=\frac12\sum_h w_h\delta_h^2$ 的 Hessian 的核恰是仿射空间，并在重模补空间上正定，其中三个重模特征值等于 $24w_4+18w_6$。同一补空间上的归一化雷吉 Hessian 有五个负特征值，行列式为 $-81/16$。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
+
 在平直四维坐标链胞（$30$ 个四价面、$20$ 个六价面）上，把全部平方长为 $4/5$ 的短边统一增加 $\eta$ 而保持长边不变。逐面微分二面角得四价面 $d\delta/d\eta = 3$、六价面 $d\delta/d\eta = -3\sqrt{3}$，因此沿此形状变分的作用一阶导数（除去 $1/(8\pi)$）精确等于（[铰链负载驻点证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-hinge-load.py)）
 
 $$
@@ -103,6 +105,8 @@ $$
 $$
 
 从而在这一阶可通过反演分离全部 $20$ 个曲率分量与 $5$ 个非度量分量（[二十五角亏反演证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-hinge-curvature-inverse.py)）。在主阶对角立方假设中，所有四价铰链共用一个 $\delta_h^3$ 系数，所有六价铰链共用另一个系数。两组共线引力波洛伦兹助推检验迫使这两个系数均为零（两列矩阵的行列式为 $16{,}777{,}216\sqrt{3}/625$）。利用这一反演矩阵构造跨面三标记正概率分布，可使零点时钟直接耦合至洛伦兹不变量曲率算子立方迹 $\operatorname{tr}(\mathcal{R}^3)$，在复化在壳三波上把 #11366 与 #11431 分离出 $-3.7816\times 10^{-9}$（[协变曲率立方证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-clock-covariant-cubic.py)）。若把三个标记分散到沿格向排列的三座胞上，则一切单胞与双胞完整边缘概率都保持不变，三胞相关却仍能改变 $\operatorname{tr}(\mathcal{R}^3)$ 耦合，且三位全一概率足以分辨全部 $1{,}238$ 枚零点（最小间隔约 $4.48\times 10^{-13}$，出现在 #11870 与 #11943 之间，见[三胞边缘证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-gravity-three-cell-marginals.py)）。
+
+<a id="watch-deficit-angles-and-spin-two"></a>
 
 ::: {.film src="deficit-angles-and-spin-two"}
 **角亏就是曲率：它在长波里承载两个自旋二螺旋度，落到整数铰链负载上却撞上 $\sqrt{3}$ 墙（2 分 51 秒）。** 青色楔子以二面角 $\theta = \arccos(1/4) \approx 75.52^\circ$ 围着铰链展开，四个留下 $+57.91^\circ$ 的品红缺口，五个多出 $-17.61^\circ$；从 $(6, 20)$ 经两次帕赫纳移动到 $(10, 30)$ 与 $(12, 34)$ 的计数在屏幕上由顶点集算出，第一步减两倍第二步得 $G = A/(2(d_1 - 2d_2))$。源椭圆转过 $\theta$ 时，品红箭头 $(T^{11} - T^{22}, 2T^{12})$ 转过 $2\theta$；$16\times 16$ 点阵逐一点亮 $255$ 个非零动量，琥珀色条标出唯一反号的共形模；佩尔卡片给出 $3\cdot 2911^2 - 4\cdot 2521^2 = -1$ 与第 $11366$ 枚零点的 $5432$ 槽整数基态。这些是屏幕计算或本章离散模型内的复算证书（青色 NUM）。绿色 LEAN ✓ 只给三角形上的上边缘恒等式 [@thm-ou-ch10-coboundary-zero] 与紫色圆周上八拍闭合的直角旋量 [@thm-ou-ch10-sqrt2-spinor]；红色 OPEN 标出从单一极小圆弧导出雷吉作用仍未解决。
@@ -200,6 +204,8 @@ $$
 三条辐射支在任意小的非零动量处均满足径向群速度 $d\Omega/dq = 1 + \tfrac{3}{2}\gamma q^2 + O(q^4) > 1$（超光速；轴向与对角线实分支碰撞端点分别为 $c = 4/5, c_A \approx 0.80890, c_D \approx 0.96098$）。泛型空间方向上的完整碰撞轨迹、留数符号分区以及相互作用洛伦兹量子化仍属开放问题（OPEN）。
 
 **PROVED / CERT / OPEN.** 在未修正的 $\alpha=2$ 背景上，时间反射使规范商成为关于 $W=2\cos(\omega+(k_1+k_2+k_3)/2)$ 的次数至多为三的实多项式。记 $c=\cos(\theta/2)$，其中 $\theta$ 为坐标轴 $(\theta,0,0)$ 或体对角线 $(\theta,\theta,\theta)$ 上共用的非零空间坐标。沿坐标轴，两条辐射支分别在 $c=4/5$ 和 $808901/10^6<c_A<808902/10^6$ 到达 $W=-2$。沿体对角线，两种偏振同时在 $960979/10^6<c_D<960980/10^6$ 到达 $W=-2$。沿面对角线 $(\theta,\theta,0)$，首次交叉发生于 $\cos\theta=13/18$，其物理半径严格小于轴向和体对角线的首次交叉半径。在这些直线上，正共动开弧上的简单时间交叉具有正动能斜率，时间反射使其符号反转。全方向的极值仍是开放问题。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
+
+**PROVED / CERT.** 面对角线上的 $W=-2$ 接触点在附近方向中给出严格的端点半径局部极小值，且 $1.52757298<2\arccos(13/18)<1.52757300$。沿体对角线，两个辐射偏振在存续区间内共有一个多项式根，因此三次判别式在任意小的正半径处恒为零而两个偏振仍在单位圆上。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
 
 ## 10.3.5 周期洛伦兹 $A_4^*$ 时延相图、未修改零移位稳定见证 $g_*$ 与局部稳定化的鬼模代价 {#sec-ou-ch10-lorentzian-lapse-phases-and-gstar}
 

@@ -66,6 +66,10 @@
 第三款先用 $\zeta$ 在 $0$ 附近的连续性与非零性给出全部 $|\rho_n|$ 的一致正下界，从而使凯莱系数有界；逐坐标取共轭得到伴随与缺陷公式。当全部 $|c_n|=1$ 时，共轭系数还给出双侧逆，因此这里的等距条件确实推出酉性。反向在每个零点的任一重数坐标上测试范数，并用额外的完整覆盖假设回到 RH 的全部量化域。完整证明由 Lean 内核检查。
 :::
 
+::: {.viz src="phase-readouts" preset="cayley-circle" height="500"}
+让测试点 $s=\beta+i$ 穿过临界线。在 $\beta=1/2$ 处，像点 $(s-1)/s$ 恰好落在单位圆上。
+:::
+
 **用三次读数限制失效时刻的直径（手工推导，`ARGUED`）。** 仍用上面的完整余项 $U$ 与第一李质量 $M$。令 $d(y)=ye^{-y/2}$、$A(y)=yd(y)$，取共同漂移 $q(y)=A(y)/(65536M)$。三个标称偏移为 $s_j=-1/4,0,1/4$，相应权重为 $p_j=1/4,1/2,1/4$。在 $t_j(y)=y+q(y)+d(y)(s_j+e_j(y))$ 读数，允许各 $e_j(y)\to0$，增益仍取 $e^{-s_jd(y)/2}$。
 
 合成读数为 $V(y)=E(y)+\sum_j p_j e^{-s_jd(y)/2}U(e^{t_j(y)})$，其中向上误差 $E(y)\le y^2/192$。令 $S_Y$ 为单位窗 $[Y,Y+1]$ 内满足 $M e^{y/2}-V(y)<y^2/32$ 的失效时刻集合。
@@ -92,11 +96,7 @@ $$
 费耶尔与凯莱判据刻画零点应满足的条件；算术证明还需要把可构造的形式同可估计的范数连接起来。Theta 提升提供一种具体机制：用 Weil 表示的 theta 核对源空间上的自守形式积分，得到目标空间上的形式。Rallis 倍增公式把两个提升的内积还原为源群上的矩阵系数积分。这里的 Weil 表示与显式公式中的 Weil 二次型是不同对象，不能仅凭同名互换正性结论。
 
 ::: {.theorem #thm-ou-ch03-rallis-bridge title="Rallis 倍增内积公式" lean="D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula"}
-设 $E$ 带有所引库的域、CM 型及 Weil 数据结构，$n,m$ 为有限指标类型，$S=\operatorname{Space}(E,n,s)$、$T=\operatorname{Space}(E,m,t)$ 为相应空间。取自守特征 $a,b$、Schwartz 数据 $f,f'$ 与源空间上的自守形式 $y,y'$。假设 $2|n|<|m|$，$f$ 满足库中洁净条件 `IsClean`，且 $y,y'$ 属于 `S.rapidFunctions`，即快速衰减自守形式。记 $R(g)$ 为右平移，$\omega_{1,b}$ 为相应 Weil 表示，$\langle\cdot,\cdot\rangle_S$、$\langle\cdot,\cdot\rangle_T$ 为库中的 Petersson 内积，则
-
-$$
-k(g)=\langle f',\omega_{1,b}(g,1)f\rangle\,\langle y',R(g)y\rangle_S
-$$
+设 $E$ 带有所引库的域、CM 型及 Weil 数据结构，$n,m$ 为有限指标类型，$S=\operatorname{Space}(E,n,s)$、$T=\operatorname{Space}(E,m,t)$ 为相应空间。取自守特征 $a,b$、Schwartz 数据 $f,f'$ 与源空间上的自守形式 $y,y'$。假设 $2|n|<|m|$，$f$ 满足库中洁净条件 `IsClean`，且 $y,y'$ 属于 `S.rapidFunctions`，即快速衰减自守形式。记 $R(g)$ 为右平移，$\omega_{1,b}$ 为相应 Weil 表示，$\langle\cdot,\cdot\rangle_S$、$\langle\cdot,\cdot\rangle_T$ 为库中的 Petersson 内积，则 $k(g)=\langle f',\omega_{1,b}(g,1)f\rangle\,\langle y',R(g)y\rangle_S$
 
 在 $U(S)(\mathbb A)$ 上可积，且参数为 $a,b$ 的 theta 提升满足
 
@@ -318,7 +318,7 @@ $$
 在第一款中，借助 $\zeta$ 函数的函数方程将 $-\zeta'(s)/\zeta(s)$ 拆成 $\log(\frac{3}{4} + iu) + r(u)$；由双伽马递推、Binet 估计与反射直线 $\operatorname{Re}(1 - s) = \frac{5}{4}$ 上的绝对收敛级数可得一致界 $|r(u)| \le 80$。提出 $x^{-1/4}$ 后，余项积分至多为 $80(V - 1)$，而对数项用原函数 $e^{iu\log x}/(i\log x)$ 分部积分并利用 $|\frac{d}{du}\log(\frac{3}{4} + iu)| \le 1/u$ 给出 $\frac{20(1+\log V)}{\log x}$。在第二款中，在绝对收敛半平面 $\operatorname{Re} s = c > 1$ 逐项积分冯·曼戈尔特级数：最接近 $x$ 的整数项由区间长度控制（$n = 1$ 时 $\Lambda(1) = 0$）；$[x/2, 2x]$ 内其余整数以 $|\log x - \log n| \ge |x - n|/(2x)$ 化为两段调和和；区间外则 $|\log x - \log n| \ge 1/2$ 由积分判别控制，最后代入 $x^c \le 3x$ 即得统一界。完整证明由 Lean 内核检查。
 :::
 
-记 $N(t)$ 为正零点纵坐标的计数，按解析重数计并纳入上端点。令 $L(t)=\frac{t}{2\pi}(\log\frac{t}{2\pi}-1)+\frac78$，$Q(t)=N(t)-L(t)$。黎曼–冯·曼戈尔特公式给出 $Q(t)=S(t+0)+O(1/t)$，其中 $S(t+0)$ 是计数公式中辐角项的右极限，且 $S(t+0)=O(\log t)$。Littlewood 的积分界给出 $\int_1^T Q(t)\,dt=O(\log T)$。同一零点计数也可用热权与等距能级作比较。由 [@thm-ou-ch03-imported-rh]，在逆截止 $\tau>0$ 处令 $Z(\tau)=\sum_{\gamma>0}m_\gamma e^{-\tau\gamma^2}$。归一化热权下，$\tau\gamma^2$ 的累积量 $k_j$ 由 $\log[Z((1-s)\tau)/Z(\tau)]$ 在 $s=0$ 的第 $j$ 阶导数给出。当 $k_3\ne0$ 时，取比值 $R=k_2k_4/k_3^2$。[Brent、Platt 与 Trudgian，*Accurate Estimation of Sums over Zeros of the Riemann Zeta-Function*（2021），§2，引理 2 与式 (12)](https://doi.org/10.1090/mcom/3652)
+记 $N(t)$ 为正零点纵坐标的计数，按解析重数计并纳入上端点。令 $L(t)=\frac{t}{2\pi}(\log\frac{t}{2\pi}-1)+\frac78$，$Q(t)=N(t)-L(t)$。黎曼–冯·曼戈尔特公式给出 $Q(t)=S(t+0)+O(1/t)$，其中 $S(t+0)$ 是计数公式中辐角项的右极限，且 $S(t+0)=O(\log t)$。Littlewood 的积分界给出 $\int_1^T Q(t)\,dt=O(\log T)$。在四次窗 $W(u)=30u^2(1-u)^2$ 下，按同编号实际与平滑高度之差作泰勒展开，取指数并就近取整，$T=32768$ 时一阶只恢复 $2\le m\le64$ 的 $63$ 个跳比 $J_m=\operatorname{lcm}(1,\ldots,m)/\operatorname{lcm}(1,\ldots,m-1)$ 中的 $6$ 个，八阶首次全对（两列高度各保留 $24$ 位二进制小数仍足够），而在留出的 $65\le m\le128$ 上，$T=32768$ 和 $56000$ 均是八阶首次全对、九阶又有误、十阶起始终全对。 `CERT` · [有限窗取整](https://github.com/the-omega-institute/trureturing-experiments/blob/63eb236741bb0fbce6dc736e86fb39928588eb46/experiments/ch39-omega-research/replay/ch39-tapered-residual-taylor-order.md) · [24 位精度](https://github.com/the-omega-institute/trureturing-experiments/blob/ac2dd734e6859087b4d44953693e1a3221219b27/experiments/ch39-omega-research/replay/ch39-rational-tapered-eighth-order.md) · [留出段](https://github.com/the-omega-institute/trureturing-experiments/blob/1a7b42e5da49862fa5d6571f7a17b1ccdbfce972/experiments/ch39-omega-research/replay/ch39-tapered-order-holdout-128.md) 同一零点计数也可用热权与等距能级作比较。由 [@thm-ou-ch03-imported-rh]，在逆截止 $\tau>0$ 处令 $Z(\tau)=\sum_{\gamma>0}m_\gamma e^{-\tau\gamma^2}$。归一化热权下，$\tau\gamma^2$ 的累积量 $k_j$ 由 $\log[Z((1-s)\tau)/Z(\tau)]$ 在 $s=0$ 的第 $j$ 阶导数给出。当 $k_3\ne0$ 时，取比值 $R=k_2k_4/k_3^2$。[Brent、Platt 与 Trudgian，*Accurate Estimation of Sums over Zeros of the Riemann Zeta-Function*（2021），§2，引理 2 与式 (12)](https://doi.org/10.1090/mcom/3652)
 
 **MODEL**　对间距为 $\delta>0$、各层简并度相同的单一无限朗道能级阶梯，令 $q=e^{-\tau\delta}$。层号服从几何分布，由 $\log[(1-q)/(1-qe^s)]$ 求导得 $R=\frac32-\frac{(1-q)^2}{2(1+q)^2}$。例如 $q=1/2$ 时，层号的二至四阶累积量为 $2,6,26$，比值为 $13/9$。
 
@@ -815,7 +815,7 @@ $$
 
 ## 3.4 有限候选零点窗：第 $11431$ 枚的中点隔离与第 $8236$ / $8359$ 枚的三窗筛选 {#sec-ou-3-4}
 
-现在把视角从 $T \to \infty$ 的全局渐近切回十九点贝伦德球壳实际读取的**具体有限零点窗口**。全书后续卷目中反复出现两组最具代表性的零点地标——**第 $11431$ 枚周围的十九零点局部窗**，以及**第 $8236$ / $8359$ 枚首次通过三物理窗口的零点**。让我们用严格区间算术（`CERT`）看清它们为何脱颖而出，以及各自的准确边界。
+现在把视角从 $T \to \infty$ 的全局渐近切回十九点贝伦德球壳实际读取的**具体有限零点窗口**。以从 $2$ 到 $23$ 的九个素数构造有限狄利克雷和，用显式余项认证 Hardy 函数 $Z$ 在临界线上的 $36$ 个互不相交的变号区间，再与全临界带的总重数 $N(116)=36$ 核对，便能定位前 $36$ 枚正零点，并确定它们都是单零点。将第 $35$ 和第 $36$ 枚的高度区间分别作为参考与目标，固定十三塔模型在每个反馈强度 $t\in[0,1]$ 下都有三支规范耦合的共同交点，而磁端另取绕数 $h=75$ 时，目标相位的一至四倍角对应的完整 Wilson 核均可逆，重叠指数依次为 $(3,3,0,1)$。 [零点区间与模型读数的区间证书（`CERT`）](https://github.com/the-omega-institute/trureturing-experiments/blob/f7d01c2b03a298d9daf33bd9b6ab6600b0e01149/experiments/ch39-omega-research/replay/ch39-first36-nine-primes-to-wilson.md) 全书后续卷目中反复出现两组最具代表性的零点地标——**第 $11431$ 枚周围的十九零点局部窗**，以及**第 $8236$ / $8359$ 枚首次通过三物理窗口的零点**。让我们用严格区间算术（`CERT`）看清它们为何脱颖而出，以及各自的准确边界。
 
 ### 3.4.1 第 $11431$ 枚零点在 $[10000, 12999]$ 中的中点隔离、费耶尔份额与有限观察半径
 
@@ -983,7 +983,7 @@ $$
 
   若同一谱可在两个已知相位原点读数，设一个正频模态的复矩为 $X+iY$。原点平移 $t$ 后的实读数为 $X\cos(\lambda t)+Y\sin(\lambda t)$，其中 $\lambda$ 为该模态频率。只要正弦非零，就能用两次读数解出 $Y$。例如，对四阶的所有模态用同一个位移 $t=3\pi/(5\tau_1)$，若两次实读数逐项误差均至多 $\eta$，重建后的每个复矩误差模至多为 $16.818\eta$。[双原点读数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262420979)
 
-- **有限精度。** 对任意有限阶数和正误差容限，都可在任意给定高度以上选十九枚互异的实际零点作替换，保留各自对应的原权重，使所有相位对读数同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
+- **有限精度。** 对任意有限阶数和正误差容限，都可在任意给定高度以上选十九枚互异的实际零点作替换，保留各自对应的原权重，使所有相位对读数同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746) 若同时在同一制备上读取一道固定窗心的平滑高度均值，四阶双钟可对支撑在十九点窗的参考谱给出线性误差界。 [固定窗的稳定界](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
   加入随高度变化的读数后，可以分别问窗口内共有多少质量、其中一枚零点至少占多少。若制备允许重新分配全谱正权，完整的固定带宽扫描加上任意预定的有限组复矩也可精确同读，而十九点窗的总质量不同。有限支撑参考则可由精确全扫描辨识。在允许高斯因子的配对整函数类中，另可移动零点并保持两处振幅和导数及核矩阵不变。[附录 H.2 的零点质量与核读数](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
