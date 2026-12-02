@@ -76,6 +76,75 @@ $$
 
 观察者仅得到复合信道及其规定的读出，不得到标签、抽样记录、控制场或路线轨迹。计时前的私有抽样和校准成本不含在上述时间中；若纳入它们，须另给共同日程。上述等式适用于同一设置的一次调用，也适用于相同预定调用数的重复块。后面的预算允许自适应停止；不同停止次数及策略自身处理时间不由此获得等时保证。
 
+## 在实际测地回路上光滑停稳的陀螺实现 {#ou-body-holonomy-stopped-fermi-walker}
+
+`MODEL / ARGUED` G.12 的实际回路本身可以承载无力矩的经典陀螺，且精确保留原空间输运。沿每条实际测地腿只作纵向加减速，在所有转向处光滑停稳；方向在共同静止端标架中比较。这里沿用超静态度量 $g=-c^2dt^2+g_B$，并规定引导力不对陀螺施加力矩。以下论证结合[共同停稳剖面](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-smooth-traversal)与[圆球圆角回路的静止向量计算](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，但保持 G.12 的原测地腿、顶点和共同直达返回。
+
+### 任意纵向速率下的精确输运
+
+取一条单位速率空间测地线 $\gamma(s)$，切向为 $T$。令 $e_0=c^{-1}\partial_t$，$v=ds/dt\in[0,c)$，$\chi=\operatorname{artanh}(v/c)$，$\Gamma=\cosh\chi$，并以 $u$、$a=\nabla_u u$ 记四速度、四加速度。对任意沿空间腿平行的向量 $w=w_\perp+qT$，$q=\langle w,T\rangle$ 为常数。将它作无旋助推得到陀螺四向量
+
+$$
+u=c(\cosh\chi\,e_0+\sinh\chi\,T),\qquad
+\mathcal S=w_\perp+q(\sinh\chi\,e_0+\cosh\chi\,T).
+$$
+
+$e_0,T,w_\perp$ 沿该时空腿平行，因此以点表示对固有时间求导，有
+
+$$
+\begin{aligned}
+a&=c\dot\chi(\sinh\chi\,e_0+\cosh\chi\,T),\\
+\nabla_u\mathcal S&=q\dot\chi\,u/c
+=\frac{g(a,\mathcal S)}{c^2}u,\qquad g(u,\mathcal S)=0.
+\end{aligned}
+$$
+
+这正是无力矩 Fermi–Walker 方程；采用 $g(u,u)=-c^2$ 的约定，参见 [Klein–Collas，第 2 节式 (1)](https://arxiv.org/html/0712.3838#S2)。该线性输运方程的初值唯一性给出反向结论：任意初始静止向量的 Fermi–Walker 解，去除上述助推后，精确为空间 Levi–Civita 平行向量。这里没有恒速或低速近似，任意光滑亚光速纵向剖面均适用。
+
+在每个腿端令 $v$ 及其全部时间导数为零。虽然空间多边形的切向改变，按时间参数化的空间路径仍为 $C^\infty$；助推在接合点为恒等，四加速度为零。故同一个 $\mathcal S$ 连续穿过停点，不需旋转脉冲，也不将来向切向人为对齐到去向切向。静止等待时 $a=0$，方向不变。逐腿应用初值唯一性，去程给出 $P_j$，沿共同直达线反向实际旅行给出 $P_0^{-1}$。整次往返的经典静止向量映射因而恰为 $G_j=P_0^{-1}P_j$。这也处理了 $D$ 处的掉头以及在 $A$ 的最终停稳；无需额外掉头旋转。
+
+### 有限固有加速度与共同完整时间
+
+固定速度上限 $0<V_*<c$ 和固有加速度上限 $0<A_*<\infty$，均独立于尺度 $\eta$。记完整空间长度 $L_\eta=\ell(\eta)+\ell_0(\eta)$。在共同去程弧长轴上取两路全部内顶点的并集，加入 $A,D$，再接上共同返回。这样得到至多 $m\le5$ 个正长度区间 $h_k$，满足 $\sum_k h_k=L_\eta$；同一弧长处即使另一条路线没有顶点，也一起停稳。无须假设不同停点之间有统一的相对间距。
+
+在上述停稳构造中，具体取 $\rho(z)=C_\rho\exp[-1/(z(1-z))]$ 于 $0<z<1$，其余处为零，以 $C_\rho>0$ 归一化积分为一。令 $\sigma(z)=\int_0^z\rho(y)\,dy$、$K_1=\|\sigma'\|_\infty$、$K_2=\|\sigma''\|_\infty$ 及 $\Gamma_*=(1-V_*^2/c^2)^{-1/2}$。对长度 $h_k$ 的区间取共同持续时间
+
+$$
+d_k=\max\left\{\frac{K_1h_k}{V_*},
+\sqrt{\frac{\Gamma_*^3K_2h_k}{A_*}}\right\},\qquad
+s(t)=a_k+h_k\sigma\!\left(\frac{t-t_k}{d_k}\right).
+$$
+
+这里 $a_k,t_k$ 是该区间的起始累计弧长和时间。于是 $v\le K_1h_k/d_k\le V_*$，$|dv/dt|\le K_2h_k/d_k^2$。在超静态测地腿上，上述四加速度公式精确给出 $|a|_g=\Gamma^3|dv/dt|\le A_*$，在停点也成立。两个回路使用同一个 $s(t)$，故在每个坐标时刻速率相同，包含整次共同返回。若另插共同静止等待总长 $W\ge0$，定义
+
+$$
+\begin{aligned}
+T_{\rm mov}&=\sum_kd_k,\qquad
+\tau_{\rm mov}=\int_0^{T_{\rm mov}}\sqrt{1-v(t)^2/c^2}\,dt,\\
+t_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}+T_{\rm mov}+W+t_{\rm r},\\
+\tau_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}+\tau_{\rm mov}+W+t_{\rm r}.
+\end{aligned}
+$$
+
+两式对 $j=1,2$ 精确相同，且 $T_{\rm mov}/\Gamma_*\le\tau_{\rm mov}\le T_{\rm mov}$。右子系统留在 $A$，其钟读 $t_{\rm full}^{(j)}$。这给出前面瞬时启停日程的光滑替代，保持原有三个正时长原生槽、私有预抽样和仅复合信道观测的合同。
+
+移动时间的阶也可以双边确定。对任何满足这些上限、完整往返初末静止的日程，纵向速率满足 $|dv/dt|\le A_*$。由两端积分，$v(t)\le\min\{V_*,A_*t,A_*(T_{\rm mov}-t)\}$，故 $L_\eta\le A_*T_{\rm mov}^2/4$ 且 $L_\eta\le V_*T_{\rm mov}$。对刚构造的日程，用 $\max(a,b)\le a+b$ 与 Cauchy–Schwarz 得到
+
+$$
+\max\left\{\frac{L_\eta}{V_*},2\sqrt{\frac{L_\eta}{A_*}}\right\}
+\le T_{\rm mov}
+\le\frac{K_1L_\eta}{V_*}
++\sqrt{\frac{\Gamma_*^3K_2mL_\eta}{A_*}}.
+$$
+
+G.12 给出 $\ell(\eta)/\eta\to6/5$，强凸邻域中的共同返回有 $\ell_0(\eta)=O(\eta)$，因而 $L_\eta=\Theta(\eta)$。所以在充分小的正尺度、固定上述正上限及有限停点数下，该日程及最短可行移动时间的下确界均为 $\Theta(\sqrt\eta)$；没有声称最优常数或下确界的光滑达到性。有限加速度和端点静止排除了 $O(\eta)$ 的移动时间：若强行令 $T_{\rm mov}\le C\eta$，上式要求 $A_*\ge4L_\eta/(C^2\eta^2)=\Omega(\eta^{-1})$。取 $W=0$ 且固定制备、读出和门时隙时，完整调用趋于 $t_{\rm p}+3\delta_{\rm nat}+t_{\rm r}$，而不是零。
+
+### 共同观测几何与量子接口的条件
+
+两个载体在同一 $A$ 出发并静止重逢于同一事件，使用同一径向登记的空间标架；在 $D$ 也共同停稳。原顶点、实际测地线与正法向重叠保持不变，故 G.12 的去程法向钟 $-\log(N_A\cdot N_D)$ 及曲率分离原样适用。它是去程端点几何钟；沿返回作带符号积分会抵消，不能用它代替上述正的往返固有时间。对 G.12 的制备轴、分析轴 $v,w$，经典读数仍为 $\langle w,G_jv\rangle$，不读取控制器的路线记录。
+
+若携带的是相干二维内部自旋空间，还须另行规定其在共同静止 Pauli 标架中的传播，除标量相位外，正是[连续空间自旋提升](#ou-body-holonomy-spin-timing)的局部方程；输运和静止存储不引入退相干、额外非标量旋转或与运动自由度的残留纠缠，右子系统保持恒等。此条件给出对任意输入及辅助系统的信道 $\operatorname{Ad}(S_j)\otimes\operatorname{id}_R$，其中 $S_j=\widehat S_0^\dagger\widehat S_j$；其整体符号和标量相位在该信道中消失。于是原 $Z,S_j,Y^{-1},X$ 构造、三次平均读数和新鲜调用数论证精确复用，且每次仍只有一次前向 $S_j$。经典陀螺方向相等本身不推出这一相干量子接口，也不校准路径叠加实验的相对标量相位。这里建立的是实际停稳测地回路的经典精确实现及所述接口下的条件性复用；圆球圆角回路的结果仍针对其自己的曲线和速度处方，实际量子比特装置仍需独立动力学依据。
+
 ## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
 
 沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，在前向复合 $XY^{-1}(S_jZ)$ 中取 $y_0=v,z_0=w$，即左系数 $x=\lambda w$、$y=\lambda v$、$z=\lambda w$，中槽标签求逆前的右相位仍全为 $\pi/2$。这些相位对两备择相同。设

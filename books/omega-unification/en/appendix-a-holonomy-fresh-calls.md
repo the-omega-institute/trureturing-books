@@ -77,6 +77,75 @@ Integrate $d\tau=dt\sqrt{1-|\dot\gamma|_{g_B}^2/c^2}$ on each segment; at rest $
 
 The observer receives only the composite channel and its prescribed readout, without labels, sampling records, control fields or route trajectories. Private sampling and calibration before timing are excluded from these totals; including them requires a further common schedule. The equalities apply to one call at a fixed setting and to repeated blocks with the same predetermined call count. The budget below permits adaptive stopping. Different stopping counts and a policy's own processing time receive no equality guarantee from this schedule.
 
+## A gyroscope realization with smooth stops on the actual geodesic loops {#ou-body-holonomy-stopped-fermi-walker}
+
+`MODEL / ARGUED` G.12's actual loops themselves can carry a torque-free classical gyroscope with exactly the original spatial transport. Accelerate and brake longitudinally on each actual geodesic leg, stop smoothly at every change of direction, and compare directions in the common spatial rest frames. Retain the ultrastatic metric $g=-c^2dt^2+g_B$ and assume that the guiding force exerts no torque on the gyroscope. The argument combines the [common stop profile](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-smooth-traversal) with the [rest-vector calculation for rounded round-sphere loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words), while retaining G.12's original geodesic legs, vertices and common direct return.
+
+### Exact transport at arbitrary longitudinal speed
+
+Take a unit-speed spatial geodesic $\gamma(s)$ with tangent $T$. Put $e_0=c^{-1}\partial_t$, $v=ds/dt\in[0,c)$, $\chi=\operatorname{artanh}(v/c)$ and $\Gamma=\cosh\chi$, and denote the four-velocity and four-acceleration by $u$ and $a=\nabla_u u$. For any spatially parallel vector $w=w_\perp+qT$, the coefficient $q=\langle w,T\rangle$ is constant. Its rotation-free boost is the gyroscope four-vector
+
+$$
+u=c(\cosh\chi\,e_0+\sinh\chi\,T),\qquad
+\mathcal S=w_\perp+q(\sinh\chi\,e_0+\cosh\chi\,T).
+$$
+
+The fields $e_0,T,w_\perp$ are parallel along this spacetime leg. With a dot denoting a proper-time derivative, this gives
+
+$$
+\begin{aligned}
+a&=c\dot\chi(\sinh\chi\,e_0+\cosh\chi\,T),\\
+\nabla_u\mathcal S&=q\dot\chi\,u/c
+=\frac{g(a,\mathcal S)}{c^2}u,\qquad g(u,\mathcal S)=0.
+\end{aligned}
+$$
+
+This is the torque-free Fermi–Walker equation, with convention $g(u,u)=-c^2$; see [Klein–Collas, Section 2, equation (1)](https://arxiv.org/html/0712.3838#S2). Uniqueness for this linear transport equation gives the converse: removing the displayed boost from the Fermi–Walker solution for any initial rest vector yields exactly the spatial Levi–Civita parallel vector. No constant-speed or low-speed approximation enters; every smooth subluminal longitudinal profile is allowed.
+
+At every leg endpoint let $v$ and all its time derivatives vanish. Although the spatial polygon changes tangent, its time-parametrized path is $C^\infty$. The boost is the identity at the join and the four-acceleration is zero. The same $\mathcal S$ therefore continues through the stop without a rotation pulse or an imposed alignment of the incoming and outgoing tangents. During a stationary wait $a=0$ and its direction stays fixed. Apply uniqueness leg by leg: outward travel gives $P_j$, and actual reverse travel on the common direct geodesic gives $P_0^{-1}$. The full round trip acts on classical rest vectors by exactly $G_j=P_0^{-1}P_j$. This includes the turnaround at $D$ and the final stop at $A$, with no extra turnaround rotation.
+
+### Finite proper acceleration and common complete times
+
+Fix a speed cap $0<V_*<c$ and a proper-acceleration cap $0<A_*<\infty$, both independent of scale $\eta$. Write $L_\eta=\ell(\eta)+\ell_0(\eta)$ for the complete spatial length. On the common outward arclength axis take the union of both routes' internal vertices and add $A,D$, then append the common return. This gives at most $m\le5$ positive intervals $h_k$ with $\sum_k h_k=L_\eta$. At each listed arclength both carriers stop, even if one route has no vertex there. No uniform relative separation between distinct stops is assumed.
+
+Use the stop construction with $\rho(z)=C_\rho\exp[-1/(z(1-z))]$ for $0<z<1$ and zero elsewhere, choosing $C_\rho>0$ to normalize its integral to one. Put $\sigma(z)=\int_0^z\rho(y)\,dy$, $K_1=\|\sigma'\|_\infty$, $K_2=\|\sigma''\|_\infty$ and $\Gamma_*=(1-V_*^2/c^2)^{-1/2}$. For an interval of length $h_k$ choose the common duration
+
+$$
+d_k=\max\left\{\frac{K_1h_k}{V_*},
+\sqrt{\frac{\Gamma_*^3K_2h_k}{A_*}}\right\},\qquad
+s(t)=a_k+h_k\sigma\!\left(\frac{t-t_k}{d_k}\right).
+$$
+
+Here $a_k,t_k$ are the interval's starting accumulated arclength and time. Thus $v\le K_1h_k/d_k\le V_*$ and $|dv/dt|\le K_2h_k/d_k^2$. On an ultrastatic geodesic leg the four-acceleration formula above gives exactly $|a|_g=\Gamma^3|dv/dt|\le A_*$, also at the stops. Both loops use the same $s(t)$, hence the same speed at every coordinate time, including the complete common return. If common stationary waits of total duration $W\ge0$ are inserted, define
+
+$$
+\begin{aligned}
+T_{\rm mov}&=\sum_kd_k,\qquad
+\tau_{\rm mov}=\int_0^{T_{\rm mov}}\sqrt{1-v(t)^2/c^2}\,dt,\\
+t_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}+T_{\rm mov}+W+t_{\rm r},\\
+\tau_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}+\tau_{\rm mov}+W+t_{\rm r}.
+\end{aligned}
+$$
+
+Both formulas are exactly the same for $j=1,2$, and $T_{\rm mov}/\Gamma_*\le\tau_{\rm mov}\le T_{\rm mov}$. The right subsystem stays at $A$ and its clock reads $t_{\rm full}^{(j)}$. This supplies a smooth replacement for the preceding instantaneous-start schedule, preserving the three positive-duration native slots, private presampling and observation of only the composite channel.
+
+The order of the movement time has matching bounds. For any schedule satisfying these caps and starting and ending the complete round trip at rest, the longitudinal speed obeys $|dv/dt|\le A_*$. Integration from both ends gives $v(t)\le\min\{V_*,A_*t,A_*(T_{\rm mov}-t)\}$, hence $L_\eta\le A_*T_{\rm mov}^2/4$ and $L_\eta\le V_*T_{\rm mov}$. For the constructed schedule, $\max(a,b)\le a+b$ and Cauchy–Schwarz give
+
+$$
+\max\left\{\frac{L_\eta}{V_*},2\sqrt{\frac{L_\eta}{A_*}}\right\}
+\le T_{\rm mov}
+\le\frac{K_1L_\eta}{V_*}
++\sqrt{\frac{\Gamma_*^3K_2mL_\eta}{A_*}}.
+$$
+
+G.12 gives $\ell(\eta)/\eta\to6/5$, and the common return in the strongly convex neighborhood has $\ell_0(\eta)=O(\eta)$, so $L_\eta=\Theta(\eta)$. At sufficiently small positive scales, with the stated fixed positive caps and finitely many stops, both this schedule and the infimum of feasible movement times therefore have order $\Theta(\sqrt\eta)$. This asserts neither an optimal constant nor smooth attainment of the infimum. Finite acceleration and endpoint rests exclude an $O(\eta)$ movement time: imposing $T_{\rm mov}\le C\eta$ would require $A_*\ge4L_\eta/(C^2\eta^2)=\Omega(\eta^{-1})$. With $W=0$ and fixed preparation, readout and native slots, the complete call tends to $t_{\rm p}+3\delta_{\rm nat}+t_{\rm r}$, rather than zero.
+
+### Common observation geometry and the quantum interface condition
+
+Both carriers leave the same $A$ and reunite there at rest at the same event, using the same radially registered spatial frame; they also stop together at $D$. The original vertices, actual geodesics and positive normal overlaps are unchanged. G.12's outward normal clock $-\log(N_A\cdot N_D)$ and curvature separation therefore apply unchanged. This is an outward endpoint geometry clock: its signed integral cancels along the return and cannot replace the positive round-trip proper time above. For G.12's preparation and analyzer axes $v,w$, the classical reading remains $\langle w,G_jv\rangle$, without observing the controller's route record.
+
+For a coherent two-dimensional internal spin space, one must additionally stipulate that propagation in the common rest Pauli frames follows the local equation of the [continuous spatial spin lift](#ou-body-holonomy-spin-timing), up to a scalar phase. Transport and stationary storage must introduce no decoherence, extra nonscalar rotation or residual entanglement with motion, and the right subsystem must undergo identity evolution. This condition gives the channel $\operatorname{Ad}(S_j)\otimes\operatorname{id}_R$ on arbitrary inputs and ancillas, with $S_j=\widehat S_0^\dagger\widehat S_j$; its overall sign and scalar phase cancel in that channel. The original $Z,S_j,Y^{-1},X$ construction, cubic population readout and fresh-call argument then apply exactly, still using one forward $S_j$ per call. Equality of classical gyroscope directions alone does not imply this coherent quantum interface or calibrate relative scalar phases in a path-superposition experiment. The result is an exact classical realization on the actual stopped geodesic loops and conditional reuse under the stated interface. Rounded round-sphere results retain their own curves and speed prescription; a physical qubit device requires independent dynamical justification.
+
 ## The fixed pair and the call-budget theorem {#ou-body-holonomy-call-theorem}
 
 Use G.12's actual one- and two-join routes and their common direct return, with $X=1$ and $M=Y=1/10$. At each scale $\eta$ fix the two registered alternatives $G_1,G_2$. Choose known orthogonal unit vectors $v,w$ with $n=v\times w=L^{-1}d/\|L^{-1}d\|$. Fix an admissible $\lambda>0$ and set $y_0=v,z_0=w$ in the forward composite $XY^{-1}(S_jZ)$: use left slot coefficients $x=\lambda w$, $y=\lambda v$, $z=\lambda w$, keeping all right phases at $\pi/2$ before inversion of the middle label. These phases are common to both alternatives. Put
