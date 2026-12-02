@@ -311,6 +311,21 @@ Two exposures recover both factor rays and determine the map up to its overall s
 
 For a schedule in which actual positive zeros choose the six prime address bits, use the [depth-one gate frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words). That estimate uses the frozen classical RH, prime phase smoothing and cutoff remainder control. At height $T$, the labeled frequencies $P_T$ counted with analytic multiplicity satisfy $|64P_T-1|\le\varepsilon_T=O(1/\log T)$. At sufficiently large heights every address occurs, so the labels give the original row and column marginals. If the same squared marginal discrepancies in the two exposures are averaged with the schedule frequencies, each summand is nonnegative. The resulting energy obeys $(1-\varepsilon_T)E\le E_T\le(1+\varepsilon_T)E$. Quaternion recovery uses the common frame, and the zero frequencies supply the arithmetic schedule.
 
+### A sharp bound of six adaptive supplemental readings {#ou-native-six-adaptive-squared-traces}
+
+Six more native bilateral squared traces suffice to complete the original table of 64. Choose a largest right marginal $m_b=(v_\tau\cdot b)^2\ge1/4$. Hold that probe fixed on the right and use three distinct coordinate axes on the left. Each new reading is $m_b a_i^2$. Dividing by $m_b$ gives three coordinate squares, and the unit norm gives the fourth. Use a largest left marginal to make the three corresponding measurements on the right. The original off-diagonal entries and the recovered diagonals give both ray projectors. The axes and the original probes are Hurwitz units obtainable by composing native trigrams.
+
+Even with adaptive choices, six is the minimum in the worst case when the probe choices and ray reconstruction use the initial table and earlier squared traces alone. Take a coordinate ray on each side. All sixteen pairs share the same initial table. On the four-by-four table of candidates, a probe using an axis tests a row, a column or one cell, and a pair of flat probes gives a constant. Follow a zero-response branch whenever it exists. If all surviving candidates give the same nonzero response, keep them all. After removing $r$ rows, $c$ columns and $k$ individual cells, with $r,c\le3$, at least $(4-r)(4-c)-k\ge7-r-c-k$ candidates survive. After five measurements at least two remain. A known signed endpoint or an additional signed reading still determines the overall sign.
+
+Suppose the absolute error of every normalized squared trace is at most $\eta<1/16$. A half-row or half-column sum from the initial table has error at most $4\eta$, so the largest measured marginal satisfies $\widehat m\ge1/4-4\eta$. Write $\widehat k$ for the new axis reading. Since $k=ma_i^2$ and $a_i^2\le1$, each directly recovered coordinate square satisfies
+$$
+\left|\frac{\widehat k}{\widehat m}-a_i^2\right|\le
+\frac{5\eta}{1/4-4\eta}.
+$$
+The same bound holds on the right, and the fourth square inferred from unit norm has at most three times this error.
+
+For the six-prime schedule, estimate the original 64 readings separately by address, then assign the six supplemental gates to six distinct addresses in a second exposure. When both exposures have the depth-one frequency coverage above, every required address occurs at a sufficiently large cutoff. Averaging within each address preserves the displayed error bound. The frozen classical RH and the book's smoothing and remainder estimates supply address coverage. The measurement count and stability bound follow from the finite calibrated transport model.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
