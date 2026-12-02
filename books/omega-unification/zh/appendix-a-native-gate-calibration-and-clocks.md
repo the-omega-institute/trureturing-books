@@ -681,6 +681,8 @@ $$
 
 ## 有界加速度下的固有时采样 {#ou-two-axis-proper-time-acceleration}
 
+[双轴采样的可行区间与符号稳定性](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-two-axis-proper-time)允许运动仅受速率上限约束。
+
 `ARGUED` 对两个非平行有向 Hopf 轴精确采样，已知带符号初始旋子，固定实验室总时 $L$ 与速率上限 $0<v<1$。在单位空间球面上，设环境速度绝对连续且加速度范数至多为 $A$。若最大采样间隔 $\Delta$ 满足 $v\Delta<\pi/2$，逐段较近提升给出各采样的带符号旋子。记 $d_j$ 为时长 $\Delta_j$ 内的球面端点距离，则测地线估计满足
 
 $$
