@@ -107,6 +107,8 @@ $$
 - <a id="ou-fiber-quarter-turn-reduction"></a> [约化平面盒距](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
 - <a id="ou-fiber-quarter-turn-loss"></a> [测地线上界何时开始失效](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
 
+当 $\alpha=t=\pi/4$ 时，第一球只有恒等，$\beta=1/2$、$h=0$、$m=1$。于是平衡根满足 $2a_+=1/2-a_+^2$，代入得对准标架的精确盒距为 $(2+\sqrt2)(\sqrt3-1)/2$。在 $t$ 从 $\pi/4$ 下降时，第二球包含这个角隙的最优见证，第一球仍含恒等，故该数值也是同一标架上的上界。[单点端点的另一种计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298479126)
+
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
 推导与校准界见[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
@@ -684,6 +686,21 @@ $$
 一个交点指定两条不平行的有向源轴及其像。两轴和它们的叉积唯一确定一个保定向旋转，所以每对不同的圆至多有一个射影交点。对点积 $+1/3$ 或 $-1/3$ 分别计数，有向体对角线组成的有序对各有 $8\cdot3=24$ 个。立方体的 $3!\,2^2=24$ 个保定向带符号坐标置换在每组上自由作用，因为固定一对轴的旋转必为恒等。因此作用也传递，任一可相交的两组轴对应都由唯一一个立方体旋转实现。
 
 反过来，每个立方体旋转都为四条源轴各选定一个目标，故有四条圆经过它。共轭作用把 $X$ 与 $-X$ 映到同一旋转，每个旋转恰有这两个提升，因此 $24$ 个射影交点对应 $S^3$ 上的 $48$ 个有符号种子。旋转群在八条有向体对角线上传递，故每条圆经过 $24/8=3$ 个射影交点（六个有符号点）。每点遇到的另外三条圆在各点间互不重复，所以每条圆与九条别的圆相交，共 $32\cdot9/2=144$ 对。圆外、仅在一条圆上、在交点处的种子，其同向续行的门标签数依次为 $0,2,8$。
+
+**有限转角容差下的续行。** 允许转角至多为 $\theta$，令 $r=\theta/2$。种子满足某门的容差条件，当且仅当到相应续接圆的射影球面距离至多为 $r$。单个圆管的 Haar 概率为 $\sin^2r$。当 $0\le\theta<\arcsin(1/3)$ 时，不相容圆管两两不交，所有交叠都落在 $24$ 个立方体旋转各自独立的邻域。每个交叠点将最近的入射方向计一次，再扣除其余重复计入的方向。最近的体对角线由节点处三个虚部坐标的符号决定。圆度量的 Hopf 坐标体积元为 $\rho\,d\rho\,dt\,da$。将一个圆管在其最近的两个八分体以外积分，再对四个方向求和，得到精确概率
+$$
+P(\theta)=32\sin^2r-\frac{24}{\pi^2}E(r),\qquad
+E(r)=24\int_0^{\sin r}\rho\,d\rho
+ \int_{-\pi/3}^{\pi/3}
+ \arcsin\!\left(\frac{\sqrt2\,\rho\cos a}{\sqrt{1-\rho^2}}\right) da.
+$$
+特别地，$P(\theta)=32\sin^2(\theta/2)-(24\sqrt6/\pi^2)\theta^3+O(\theta^5)$。三次修正来自节点附近同一个种子同时满足多条续接圆的容差。 [圆管几何与体积计算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
+**从实际零点制备种子。** 假设经典 RH。从正纵标 $\gamma\le T$ 中按重数均匀、独立抽取三次，各令 $U=\{\gamma\log6/(2\pi)\}$。对非素数幂 $6^j$ 应用一致 Landau 公式，再用 Erdős–Turán 不等式，得到区间差异 $D_T=O(1/\log T)$。将三次读数用作 Hopf 坐标的平方平面半径和两个相位，再左乘一个固定的单位四元数 $A$，使 $Ai\bar A=(i+j+k)/\sqrt3$。这样两条极纤维都与全部续接圆分离。固定其中两个坐标，角度不等式沿第三个坐标只给出有界个数的区间。使截面非空的另外两个坐标落在有限条投影曲线的 $O(r)$ 邻域内。逐次替换三个边缘分布，得到
+$$
+|P_T(\theta)-P(\theta)|=O\bigl(D_T(r+D_T)\bigr).
+$$
+若 $\theta$ 趋零且 $\theta^2\log T\to\infty$，实际零点制备仍保留 Haar 概率的三次修正。估计使用独立抽样及上述种子映射。 [零点抽样迁移的证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
 
 `ARGUED` 对已知种子 $X$，令 $R=\operatorname{Ad}_X$。把两段有向圆弧在 $P$ 处的转角放宽到 $\theta\le\delta$，门标签 $(a,b)$ 便在 $\angle(Rv,u_a)\le\delta$ 时通过，其中 $v=-u_b$。设 $0\le\delta<\delta_0=\arcsin(1/3)$，记 $\gamma=\arccos(1/3)=\pi/2-\delta_0$。不同有向目标之间至少相隔 $\gamma$。由于 $2\delta<2\delta_0=\pi-2\gamma<\gamma$，每个有向源至多有一个目标通过。源与目标同时反向保持转角，故通过的标签成对出现。
 

@@ -160,6 +160,160 @@ $$
  \qquad 1567.08<\frac{\mu A}{2}<1567.09 \quad (A=8192).
 $$
 
-该高度系数对应这里选定的位移幅度。相应的半径差与 $G/\sqrt{1-u_b^2}$ 渐近等价。在仓库根目录运行下述命令，即可复现向外舍入的整数区间检查。 [整数区间证书](../replay/two-page-quaternion-check.py)
+该高度系数对应这里选定的位移幅度。相应的半径差与 $G/\sqrt{1-u_b^2}$ 渐近等价。重新选取这六张页的二次位移幅度，再给两张末组页作三次平移，可将半径系数降至 $0.472286$ 以下。
+
+## 双极点位移怎样把三次半径差系数压到 $0.472286$ 以下？
+
+沿用上表的八个页标架。存在一个物理八页族，对每个充分接近 $e_b$ 的 $e<e_b$，每页四个面的缺陷都恰为 $e$。以弧度计，记 $\delta=e_b-e$，并令 $R(e)$ 为在整个单位四元数球面上优化共享端点所得的自由半径。下述平衡位移达到
+
+$$
+\begin{aligned}
+ r(e)-R(e)&=C_{\mathrm{bal}}\,\delta^3+o(\delta^3),\\
+ 0.47228542&\le C_{\mathrm{bal}}\le0.47228543,\\
+ \limsup_{e\uparrow e_b}\frac{r(e)-M_8(e)}{\delta^3}
+   &\le C_{\mathrm{bal}}<0.472286 .
+\end{aligned}
+$$
+
+这里 $M_8(e)$ 是所有精确缺陷八页书图的最大自由半径。三次系数以下均按 $\delta$ 计。沿用 $\tau=k-k_b$，置 $s_b=\sin e_b=2K_bH_b$，$\eta=\tau/s_b$。于是 $\tau=s_b\delta+O(\delta^2)$，$\eta=\delta+O(\delta^2)$，且临界点处 $dk/d\delta=s_b$。按弧度计的弱斜率为 $\mu_\delta=s_b\mu$，其中 $\mu$ 是前述六页位移构造中按 $\tau$ 计的系数。
+
+### 精确面缺陷与位移幅度
+
+在第 $i$ 页绕 $I_i=-a_i$ 施加有符号位移 $\sigma_i$。取
+
+$$
+\begin{aligned}
+ b_m&=\sqrt{1-m^2},&
+ d&=\frac{k+m^2}{1-m^2},&
+ D&=\sqrt{(1-d)/2},&
+ E&=\sqrt{(1+d)/2},\\
+ U&=DI_i+Eb_i,& V&=-DI_i+Eb_i,&
+ R_i&=\exp(\sigma_i I_i),\\
+ P&=m+b_mU,& Q&=R_i(m-b_mU),&
+ S&=-m+b_mV,& T&=R_i(-m-b_mV).
+\end{aligned}
+$$
+
+令 $m$ 为靠近 $K$ 的根，满足 $z_m\cos\sigma_i+y_m\sin\sigma_i=k$，其中 $z_m=2m^2-1$，$y_m=2mb_mD$。在 $\sigma_i=0$ 处，左边对 $m$ 的导数是 $4K>0$，故小的正、负位移均有唯一的局部根。页内两组中心对的面余弦由该方程给出，两项跨对面余弦均为 $-m^2+b_m^2d=k$。辐条增益取单位元，周边增益取 $QP^{-1},PS^{-1},ST^{-1}$，反向边取逆。位移用半角正切给出时，旋转及局部根使所得页族关于 $\eta$ 半代数。[精确面方程与两条拟合分支](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+
+由前文 $B_e=H(hE_e-jD_e)$ 的因式分解，在临界点有 $h_bE_b+j_bD_b=2j_bh_b$。对 $4u^2+(1+k)u-(1+k)=0$ 与 $d_{\min}=(1+3k)/(1-k)$ 求导，再乘以 $dk/d\delta=s_b$，得到
+
+$$
+\begin{aligned}
+ B_e&=b_0\delta+O(\delta^2),\\
+ b_0&=\frac{s_b H_b}{4j_bh_b}
+   \left(\frac{1-u_b}{8u_b+1+k_b}+\frac{4}{(1-k_b)^2}\right),\\
+ \Lambda&=u_bK_bh_b,\qquad A_0=b_0^2/\Lambda,\\
+ \lambda&=\frac{4j_b^2H_bh_b}{K_b+4j_b},&
+ \mu_\delta&=\frac{2b_0}{4+K_b/j_b},&
+ \beta&=\frac{2/h_b^2+2j_b^2}{4(1+4j_b/K_b)} .
+\end{aligned}
+$$
+
+这里 $\mu_\delta$ 是弱分支斜率对 $\delta$ 的导数。若对 $\tau$ 求导，所得系数为 $\mu_\delta/s_b$。取固定的 $\xi\ge0$，令
+
+$$
+ 2\tan(\sigma_i/2)=
+ \begin{cases}
+    5200\,\eta^2 & i=1,3,5,6,\\
+    A_0\eta^2+\eta^{5/2} & i=2,4,\\
+    (2\xi/\lambda)\eta^3 & i=7,8.
+ \end{cases}
+$$
+
+### 非零转角的两个极点怎样排除？
+
+页面 $2,8$ 接触负极点，页面 $4,7$ 接触正极点。设 $a=\pm x$ 为该极点的共同轴。对任一接触页，若 $W=\exp(vt)$、$|t|=1$，两组移动后中心对的均值范数平方中较小者为
+
+$$
+ \mathcal D(v,t)=\frac{1+k\cos v-\sin e\,\sin v
+             \left(D_s\,a\cdot t+E_s|b_s\cdot t|\right)}{2},
+ \qquad
+ \begin{aligned}
+ b_s&=\cos\sigma_i\,b_i+\sin\sigma_i\, I_i b_i,\\
+ D_s&=(y_m\cos\sigma_i-z_m\sin\sigma_i)/\sin e,\\
+ E_s&=\sqrt{1-D_s^2}.
+ \end{aligned}
+$$
+
+这是将 $QP^{-1}$ 与 $TS^{-1}$ 的虚部分别写成 $\sin e\,(D_s a\mp E_s b_s)$ 后所得。若该页达到高度 $u$，必有 $\mathcal D(v,t)\ge u^2$。当 $t=a$ 时，在左乘 $W^{-1/2}$ 的坐标系中，该平方范数为
+
+$$
+ \mathcal D(v,a)=
+ \left[m\cos\frac{v-\sigma_i}{2}-b_mD\sin\frac{v-\sigma_i}{2}\right]^2
+   +K^2\sin^2\frac{v-\sigma_i}{2}.
+$$
+
+第二项用到了 $b_m E=K$。在 $\sigma_i=0$、$v=r(e)$ 时，上式等于 $u^2+B_e^2$。临界点处第一项是一个在零点取值的平方，故其一阶导数为零。第二项在临界点的径向导数为 $K_b^2 j_bh_b=u_bK_bh_b$。于是 $\partial_v\mathcal D=\Lambda$，$\partial_{\sigma_i}\mathcal D=-\Lambda$，且在 $|\sigma_i|=O(\delta^2)$ 时
+
+$$
+ \mathcal D(r(e),a)-u^2=b_0^2\delta^2-\Lambda\sigma_i+O(\delta^3).
+$$
+
+共享边要求 $v\le r(e)$。在极点的固定小邻域内写 $t=a\sqrt{1-|z|^2}+z$，其中 $z\perp a$。由轴上径向导数的严格正性及 $\sin e\,\sin v\,E_s/2$ 的统一正下界，有与 $e$ 无关的常数 $c,C>0$ 使每张接触页满足
+
+$$
+ \mathcal D(v,t)\le
+ \mathcal D(r(e),a)-c\bigl(r(e)-v\bigr)-c|b_s\cdot z|+C|z|^2 .
+$$
+
+同极点的两根滚转轴在临界点线性无关。其两项绝对投影之和统一控制 $|z|$。若两页都达到 $u$，将这两个不等式相加，吸收 $O(|z|^2)$ 项，并利用两个轴上余量均为 $O(\delta^2)$，得 $r(e)-v+|z|=O(\delta^2)$。这一估计也涵盖另一张接触页上任意固定的有符号三次位移。对第 $2$ 或第 $4$ 页，轴上余量为 $-\Lambda\delta^{5/2}+O(\delta^3)$，角向二次项最多补回 $O(\delta^4)$。因此这两个极点邻域均无端点能达到 $u$。临界书图只有前面证出的三个最大点。由紧性和连续性，达到 $u$ 的其余端点都落在 $1$ 的任意预定邻域内，只要 $e$ 足够接近 $e_b$。
+
+在同一轴和同一配对方式下，若某个极点的标记页位移满足 $\sigma_i/\delta^2\to A<A_0$，且其配对页位移为 $O(\delta^3)$，则取 $t=a$、$v=r(e)-\varepsilon\delta^2$，其中 $\varepsilon>0$ 固定且充分小。两页的较小均值范数平方此时都超过 $u^2$ 一个正的二阶量。各自归一化的均值给出四个私有中心余弦，其相互余弦趋于 $1$。另外六页在临界极点的私有余量均大于 $0.0200789$，沿此试探端点仍有严格余量，共享边也得到二阶增益。故此时 $G\ge c_0\delta^2$，其中 $c_0>0$。这给出该极点位移方式的首阶阈值 $A_0$。所选的正 $\eta^{5/2}$ 修正确保在达到这个首阶幅度时仍能排除极点。
+
+### 固定端点附近，哪些转角能达到 $u$？
+
+写 $W=\exp X$，$L_i(X)=a_i\cdot X$，记前文的弱二次型为 $Q_i(X)$。参考页看到的对数为 $X_i'=\log(\exp X\,R_i)=X-\sigma_i a_i+O(|\sigma_i||X|)$。两条光滑分支的较大值就是该页的实际最优拟合。面方程给出 $m=K-H_bh_b\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$。对 $u_m=1-2(u_m/m)^2$ 关于 $m$ 求导，得到临界导数 $4j_b^2/(K_b+4j_b)$。所以参考页在 $X_i'=0$ 的高度为 $u-\lambda\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$。沿 $a_i$ 的强斜率为 $-\lambda+O(\delta+|\sigma_i|)$，弱斜率由 $2B_e/(4+K/j)$ 给出首阶项 $\mu_\delta\delta$。代入 $X_i'$ 后，强、弱分支满足
+
+$$
+\begin{aligned}
+ F_{i,-}-u
+   &=\lambda\sigma_i/2-(\lambda+O(\delta+|\sigma_i|))L_i(X)
+        +O(\delta|\sigma_i|+\sigma_i^2+|X|^2),\\
+ F_{i,+}-u
+   &=-\lambda\sigma_i/2+\mu_\delta\delta L_i(X)+\beta Q_i(X)\\
+   &\quad+O\bigl(\delta|\sigma_i|+\sigma_i^2+
+            (\delta^2+|\sigma_i|)|X|+\delta |X|^2+|X|^3\bigr).
+\end{aligned}
+$$
+
+余项在这八个固定标架及其给定小位移下统一成立。弱分支对应参考页的 $+N_i$ 私有解，强分支对应 $-N_i$。上式保留了位移在强、弱分支截距上相反的符号。[符号分支、二次型与局部最优性](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+
+先设 $v=|X|\ge70\delta$，且 $X$ 在固定端点的充分小邻域内。用前文 $w=0$ 的方向证书选一页，使 $L_i(X/v)>0$ 且 $Q_i(X/v)<-L_i(X/v)/32$。闭区间盒上的严格证书给所选投影一个统一正下界。强分支损失为 $v$ 的正倍数。弱分支的非正位移截距可舍去，其角向主项至多为 $vL_i(X/v)(\mu_\delta\delta-\beta v/32)$。因为 $\beta>0.16$，$\mu_\delta<0.34$，且 $0.16(70)/32>0.34$，这是一个统一的严格二次损失。其余项除 $O(v^3)$ 外均为 $o(v^2)$，缩小固定邻域即可吸收 $O(v^3)$ 项。因此这些端点达不到 $u$。若三次位移带负号，其额外截距为 $O(\delta^3)$，同样可被吸收。
+
+再设 $v\le70\delta$。正交标架与 $0<\kappa<1$ 给出 $|Q_i(X)|\le v^2$。对四个非极点页，弱分支除以 $\delta^2$ 后的增益至多为
+
+$$
+ -\lambda\,5200/2+70\mu_\delta+70^2\beta+o(1)
+ < -858+856.8+o(1),
+$$
+
+其中 $\lambda>0.33$，$\beta<0.17$。故只须考虑这些页的强分支。其余量若非负，就要求各自的 $L_i(X)\le C_1\delta^2$。这四根轴张成三维空间且和为零，所以其最大投影至少为 $|X|$ 的一个固定正倍数。由此对每个达到 $u$ 的端点统一得到 $|X|=O(\delta^2)$。在这一尺度，第 $2,4$ 页的弱分支均有严格的二阶损失，其相反的强分支投影约束进一步给出
+
+$$
+ q=|x\cdot X|\le (A_0/2+o(1))\delta^2 .
+$$
+
+### 固定端点与移动端点怎样决定系数？
+
+在 $X=0$，第 $7,8$ 页的强分支各给出 $\xi\delta^3+O(\delta^4)$，其余六页有严格的二阶正余量。若 $\xi=0$，两张末端页无位移，在固定端点恰好达到 $u$。因此当 $\delta$ 充分小时 $G\ge0$。对任一最大点，从第 $7,8$ 页选出满足 $L_i(X)=q$ 的一页。其强余量至多为 $\xi\delta^3-(\lambda+O(\delta))q+O(\delta^4)$，弱余量为 $-\xi\delta^3+\mu_\delta\delta q+O(\delta^4)$。令 $g=\mu_\delta A_0/2$。这给出 $G/\delta^3\le\max(\xi,g-\xi)+o(1)$，也涵盖 $q$ 为三次或更小量的端点。
+
+另取 $X=\pm(1-\varepsilon)(A_0/2)\delta^2 x$，其中 $0<\varepsilon<1$ 固定。两张标记极点页的强分支余量为正的二阶量。四张非极点页也有二阶正余量，因为 $A_0<6<5200$。投影为负的末端页在强分支上有 $\lambda(1-\varepsilon)(A_0/2)\delta^2+O(\delta^3)$ 的余量，投影为正的末端页在弱分支上给出 $[(1-\varepsilon)g-\xi]\delta^3+O(\delta^4)$。这些试探端点的共享边余弦趋于 $1$。先令 $\delta\downarrow0$，再令 $\varepsilon\downarrow0$，得到
+
+$$
+ \frac{G}{\delta^3}\longrightarrow\max(\xi,g-\xi).
+$$
+
+取 $\xi=g/2$。由 $G=\cos R(e)-u$，且 $\arccos$ 在 $u_b$ 处的导数为 $-1/\sqrt{1-u_b^2}$，得 $C_{\mathrm{bal}}=g/(2\sqrt{1-u_b^2})$，恰为 $\xi=0$ 时系数的一半。固定其余六页的位移，令第 $7,8$ 页各有独立的有限有符号系数，即 $\tan(\sigma_i/2)=(\xi_i/\lambda)\eta^3+o(\eta^3)$。在 $X=\delta^3(\xi_7-\xi_8)x/(2\lambda)$ 处，两张末端页的强分支都有三次系数 $(\xi_7+\xi_8)/2$。两个收缩后的二次尺度试探分别给出 $g-\xi_7$ 和 $g-\xi_8$ 的极限下界。因此
+
+$$
+ \liminf_{\delta\downarrow0}\frac{G}{\delta^3}\ge
+ \max\left(\frac{\xi_7+\xi_8}{2},\,g-\min(\xi_7,\xi_8)\right)
+ \ge \frac g2 .
+$$
+
+等号只可能在 $\xi_7=\xi_8=g/2$ 时成立，且上面的对称位移达到了它。这个最优性限于上述两个有符号三次系数。因为 $M_8(e)\ge R(e)$，所得构造给出本节开头的全局单侧界。无约束的最优系数和超三次精确缺陷族是否存在，仍是开放问题。
+
+在仓库根目录运行下述命令，可复算临界方向证书、极点私有余量以及 $C_{\mathrm{bal}}$ 的向外舍入区间。[整数区间证书](../replay/two-page-quaternion-check.py)
 
     python3 books/quantum-geometry/replay/two-page-quaternion-check.py --double-triangle
