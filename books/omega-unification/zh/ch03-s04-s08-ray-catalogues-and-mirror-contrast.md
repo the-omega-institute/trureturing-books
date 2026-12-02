@@ -728,151 +728,43 @@ $$
 
 <a id="mirror-three-axis-serial-bell-return"></a>
 
-**让同一个自旋走完三条路径，终点能读出三轴的共同坐标架吗？** `MODEL` 使用[三轴制备](#mirror-native-cyclic-test-three-path-frames)。三根轴 $n_j$ 共同旋转，两个候选制备的每对轴都有 $(n_i\cdot n_j)^2=1/9$。将每个旋子写成 $q_j=c+\epsilon_j h n_j$，其中 $c^2+h^2=1$，$\epsilon_j$ 是独立公平符号。取一个最大纠缠自旋对，将其中一个自旋连续通过三个门，中途直接传递，最后测量是否回到原来的贝尔态。其余控制均已知。
-
-`ARGUED` 记 $z=c^2,\ G_{ij}=n_i\cdot n_j$。给定转向时，返回概率为三门四元数乘积实部的平方。实部展开中，常数项是 $c^3$，三项成对转向系数为 $-ch^2G_{ij}$，三符号项系数的绝对值是 $|h|^3|\det(n_1,n_2,n_3)|$。在八种转向上平均使不同符号项正交，从而
-$$
-p=z^3+z(1-z)^2\sum_{i<j}G_{ij}^2+(1-z)^3\det G .
-$$
-取三分之一转 $z=1/4$。共有原生坐标架的三轴给出 $\det G=16/27$ 和 $p=5/16$；两两点积可全取正的三轴给出 $\det G=20/27$ 和 $p=3/8$。两组等先验时，点击就选后一组，未点击就选前一组，正确率为 $17/32$。反转三个门的次序会改变三符号项的符号，公平转向平均后的这个端点概率仍相同。
-
-这个正确率对所指定的整段串联通道和只在端点实施的测量已经最优。共同均匀旋转使总旋子的虚部各向同性，平均共轭通道可按四个泡利操作的概率 $p,(1-p)/3,(1-p)/3,(1-p)/3$ 实现。掷出泡利标签后的操作在两个候选制备下相同，故任何端点实验的可分辨度都受这两份标签分布的全变差限制。用贝尔对读出可达到此界。它也给出了改变探针走法后的具体增益：此前[三份独立 Choi 探针](#mirror-three-axis-helstrom)的最佳等先验正确率是 $31/60$。
+[让同一个自旋走完三条路径，终点能读出三轴的共同坐标架吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-serial-bell-return)
 
 <a id="mirror-three-axis-adaptive-success"></a>
 
-**在三次调用之间控制探针，能把串联自旋读出的成功率提高多少？** `MODEL` 沿用[三轴实验](#mirror-three-axis-serial-bell-return)，三个带标签的自旋通道各可调用一次。轴点积之积 $B=\pm1/27$ 的两种制备等先验，共享按 Haar 测度抽取的空间标架，每个门独立等概率选取转向。允许任意输入、辅助量子存储、中途量子操作和测量，以及末端判决。每轮调用具有确定的时间次序。两个假设下标签均可交换，依经典测量结果选择下一个未用标签，等价于对未用时隙重命名。门序的相干叠加需要另立模型。
-
-`CERT` 记单轮最优成功率为 $p_*$。有理证书给出
-$$
-\frac{112682188401179}{210000000000000}\ \le p_*\le\
-\frac{214632771581}{400000000000}.
-$$
-区间宽度小于 $8\times10^{-8}$。其下端已比只读取串联末端的 $17/32$ 高出 $0.00533$ 以上。
-
-`ARGUED` 以 $Y_3X_3Y_2X_2Y_1X_1$ 排列六个量子位，$Y_i$ 为输出，$X_i$ 为输入。令 $\Delta$ 是两种制备的平均**未归一化** Choi 算子之差，轴点积之积为正的制备列在前。判决器的两个正算子 $E,F$ 满足 $E+F=I_{Y_3}\otimes S_2$、$\operatorname{Tr}_{X_3}S_2=I_{Y_2}\otimes S_1$、$\operatorname{Tr}_{X_2}S_1=I_{Y_1}\otimes S_0$ 和 $\operatorname{Tr}S_0=1$。每个这样的判决器均可实现，成功率为 $(1+\operatorname{Tr}E\Delta)/2$。取 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_3}U\preceq I_{X_3}\otimes V$、$\operatorname{Tr}_{Y_2}V\preceq I_{X_2}\otimes W$ 和 $\operatorname{Tr}_{Y_1}W\preceq uI_{X_1}$，沿三个约束依次取迹即得成功率上界 $(1+u)/2$。[判决器的实现与归一化，定理 12](https://arxiv.org/abs/0904.4483)
-
-在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。每个门在两个转向平均后贡献半转权重 $3/4$，三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
+[在三次调用之间控制探针，能把串联自旋读出的成功率提高多少？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-adaptive-success)
 
 <a id="mirror-three-axis-parallel-success"></a>
 
-**把三个并行输入纠缠起来，能否达到串联探针的识别率？** `MODEL` 使用相同的[三个带标签门和等先验制备](#mirror-three-axis-adaptive-success)。在调用前，将三个输入与任意参考系统联合制备，末端对三个输出和参考系统作一次联合测量。`CERT` 最优成功率恰为 $101/192$，比三个独立纠缠对的最优值 $31/60$ 高出 $3/320$。将一个门的输出送入下一个门即能达到 $17/32$，比所有并行制备的最优值再高 $1/192$。
-
-`ARGUED` 在 Choi 算子之差 $\Delta$ 中，将三个输出量子位排在三个输入量子位之前。令 $P_s=\frac16\sum_{\pi\in S_3}U_\pi$ 投影到输入的对称子空间，$P_m=I-P_s$ 的秩为四。在判决器的转置约定下，并行判决算子满足 $0\preceq E\preceq I_{\rm out}\otimes\rho$，其中 $\rho$ 是输入密度算子。点击概率之差至多为 $\operatorname{Tr}[(I_{\rm out}\otimes\rho)\Delta_+]$，而
-$$
-\operatorname{Tr}_{\rm out}\Delta_+=\frac{7}{480}P_s+\frac5{96}P_m.
-$$
-故最大点击差至多为 $5/96$。制备 $P_m/4$ 的一个纯化。在除以四之前，压缩算子 $(I_{\rm out}\otimes P_m)\Delta(I_{\rm out}\otimes P_m)$ 的正本征值为 $1/240,1/36,1/12$，重数分别为 $10,3,1$。加权和除以四恰为 $5/96$，投影至正本征空间即达到此值。等先验成功率为 $(1+5/96)/2=101/192$。
-
-有理复算可取 $\Delta$ 的不同本征值集合 $S=\{-1/24,-1/420,0,1/120,1/30,1/12\}$。对每个 $a\in S$，将 $\prod_{b\in S\setminus\{a\}}(\Delta-bI)/(a-b)$ 作用于单位矩阵，所得投影按 $\max(a,0)$ 加权求和，即得 $\Delta_+$，其输出偏迹如上。压缩矩阵另有两个本征值 $-5/144$ 和 $0$，重数为 $6$ 和 $44$，用同一插值对各投影取迹可得重数。[精确 Choi 矩阵的构造](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py)
+[把三个并行输入纠缠起来，能否达到串联探针的识别率？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-parallel-success)
 
 <a id="mirror-three-axis-two-stages"></a>
 
-**若只在两批门之间控制一次，应把两个并行门放在前还是放在后？** `MODEL` 将[三轴实验](#mirror-three-axis-adaptive-success)的三次普通门调用分到两个时刻。同批的门各有独立输入端口，在任一输出可用之前备好这一批的联合输入。两批之间可以保留量子存储，并施加任意量子操作和测量。两种调度的随机公共标架及各门独立转向具有相同分布。
-
-`CERT` 将有理证书向外舍入，得等先验单轮成功率的区间。
-
-| 第一批门数 | 第二批门数 | 最优成功率 |
-| --- | --- | --- |
-| 2 | 1 | $[0.5365818493,\ 0.5365819181]$ |
-| 1 | 2 | $[0.5336671926,\ 0.5336672511]$ |
-
-两个并行门先行，成功率严格高出 $0.00291459$ 以上。这种调度可在 $8\times10^{-8}$ 以内逼近一般[三阶段上界](#mirror-three-axis-adaptive-success)。两门先行的最优值与允许三个阶段的最优值是否严格相等，仍待确定。
-
-`ARGUED` 将每批量子位合成一个输入寄存器和一个输出寄存器。依时间先后，两批寄存器维数 $(d_1,d_2)$ 分别为 $(4,2)$ 或 $(2,4)$。按 $Y_2X_2Y_1X_1$ 排列，判决算子及辅助算子满足 $E+F=I_{Y_2}\otimes S$、$\operatorname{Tr}_{X_2}S=I_{Y_1}\otimes R$、$\operatorname{Tr}R=1$。对偶上界采用 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_2}U\preceq I_{X_2}\otimes V$ 和 $\operatorname{Tr}_{Y_1}V\preceq uI_{X_1}$。两个算例只需更换寄存器分组。在书库中运行 `python3 books/omega-unification/replay/three-axis-two-stage-certificate.py`，即可用整数消元核验两种可行判决器及两个上界。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-witness.json)
+[若只在两批门之间控制一次，应把两个并行门放在前还是放在后？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-two-stages)
 
 <a id="mirror-serial-bell-prime-aliases"></a>
 
-**素数幂重叠能否消除或反转串联 Bell 概率差的斜率跳变？** `MODEL` 对锐角三元组和原生三元组使用同一种三次旋转串联的端点测量。每轮抽取同一个带符号的泊松零点纵坐标 $\gamma$，三次旋转的角度均为 $s\gamma$，转向分别独立公平选取。令 $z=\cos^2(s\gamma/2)$，两个 Gram 行列式之差为 $4/27$。因此，锐角制备的 Bell 回返概率减去原生制备的回返概率为 $\Delta(s)=(4/27)\mathbb E\sin^6(s\gamma/2)$。由六次幂公式得到
-$$
- 216\Delta(s)=10-15M(s)+6M(2s)-M(3s),
-$$
-其中 $M$ 为宽度为一的归一化零点余弦均值。[串联 Bell 回返](#mirror-three-axis-serial-bell-return) · [三次登记切割的六次幂恒等式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-shared-spectral-draw)
-
-`ARGUED` 对全谱记 $J(s)=\Delta'(s+)-\Delta'(s-)$。谐波 $M(ks)$ 在 $ks=m\log p$ 处的斜率跳变为 $k\log p/(Zp^{m/2})$。由整数唯一分解，每个可能的跳变位置都唯一写成 $s=(a/b)\log p$，其中 $p$ 为素数，$a,b$ 是互素正整数，$b=1,2,3$。令 $y=p^{-a/2}$，总跳变如下。
-
-| 最简分母 $b$ | 有贡献的谐波次数 | $72ZJ(s)/\log p$ |
-|---|---|---:|
-| $1$ | $1,2,3$ | $-y(5-4y+y^2)$ |
-| $2$ | $2$ | $4y$ |
-| $3$ | $3$ | $-y$ |
-
-只有次数可被 $b$ 整除的谐波有贡献。在 $\log p$ 的整数倍处三项同时重合，而 $5-4y+y^2=(2-y)^2+1$ 保证总跳变严格向下。在 $s=(\log n)/2$，若整数 $n>1$ 为素数的奇数次幂，则跳变向上。若为素数的偶数次幂，则向下。其余整数处跳变为零。取 $n=2,4,6$ 就能看到全部三种情况，且概率差 $\Delta$ 始终非负。有限谱前缀给出解析函数，其导数跳变为零。[泊松显式公式及斜率约定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+[素数幂重叠能否消除或反转串联 Bell 概率差的斜率跳变？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-prime-aliases)
 
 <a id="mirror-serial-bell-spectrum-inversion"></a>
 
-**串联 Bell 概率差能否确定原来的零点余弦均值？** `ARGUED` 在多种延迟下分别使用同一对路径制备，并保持其谱律。写 $G(s)=1-M(s)$，定义 $Tf(s)=(2/5)f(2s)-(1/15)f(3s)$，则实测概率差满足 $G=(72/5)\Delta+TG$。在有界函数上有 $\|T\|_\infty\le7/15$，而 $0\le G\le2$。反复代入，按延迟加倍和变为三倍的次数收集各项，便得到对每个 $s>0$ 均成立的公式
-$$
- G(s)=\frac{72}{5}\sum_{j,k\ge0}
- \binom{j+k}{j}\left(\frac25\right)^j
- \left(-\frac1{15}\right)^k\Delta(2^j3^k s).
-$$
-在这些延迟测得的串联概率差唯一确定有界解。全谱和有限目录均适用这一反演。[串联 Bell 概率差的三项谐波](#mirror-serial-bell-prime-aliases)
-
-若只保留 $j+k<h$，其中 $h$ 为正整数，便恰好使用 $h(h+1)/2$ 种不同延迟，最长为 $3^{h-1}s$。遗漏量为 $T^hG$，其绝对值至多为 $2(7/15)^h$。若每个 $\Delta$ 的测量误差至多为 $\eta$，总误差则至多为
-$$
- 2(7/15)^h+27\bigl(1-(7/15)^h\bigr)\eta .
-$$
-有限和的系数绝对值之和为 $(72/5)\sum_{\ell<h}(7/15)^\ell$。由唯一分解，各项所用延迟互异，允许每个读数的加性误差分别取值时，使其符号与系数符号相同即可达到该噪声项。无穷线性反演的相应放大因子为 $27$。每个差由两个概率相减得到，若两项概率各有至多 $\varepsilon$ 的误差，可取 $\eta=2\varepsilon$。
+[串联 Bell 概率差能否确定原来的零点余弦均值？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-spectrum-inversion)
 
 <a id="mirror-serial-bell-three-prime-readings"></a>
 
-**有限延迟的测量能否区分向上跳变、向下跳变和零跳变？** `CERT` 对全谱的串联 Bell 试验，取 $n=2,4,6$、中心 $s_n=(\log n)/2$、步长 $h=0.001$。在每个中心附近用两种路径制备，分别估计 $s_n-h,s_n,s_n+h$ 三处的 $\Delta$。记
-$$
- Q_n=\frac{\Delta(s_n+h)-2\Delta(s_n)+\Delta(s_n-h)}h .
-$$
-若延迟经精确标定，每个中心的六项概率估计各有至多 $10^{-5}$ 的绝对误差，则观测所得 $Q_2>0.2$、$Q_4<-0.2$、$|Q_6|<0.2$。[素数幂斜率分类](#mirror-serial-bell-prime-aliases)
-
-在误差估计中，所有谐波自变量 $k(s_n\pm h)$、$1\le k\le3$ 均在 $0.34$ 与 $2.70$ 之间。在相应各区间内遇到的素数幂对数都恰好位于中心。$n=2$ 时仅 $k=2$ 遇到 $2$，$n=4$ 时三个谐波分别遇到 $2,4,8$，$n=6$ 时没有素数幂。在这些原子以外，宽度为一的显式公式与 $0.0458<Z<0.04614$ 给出
-$$
- |M''|\le1+\frac{2\cosh(1.35)+(1-e^{-0.68})^{-1}}{0.0458}<140 .
-$$
-因此中心两侧的开区间上均有 $|\Delta''|<(15+6\cdot4+9)140/216<32$。积分两侧的单侧 Taylor 余项可知，计入测量误差前有 $|Q_n-J(s_n)|<32h$。六个概率误差再贡献至多 $8\cdot10^{-5}/h=0.08$。精确跳变分类给出 $J(s_2)>0.590$、$J(s_4)<-0.394$、$J(s_6)=0$，从而得到上述三个读数阈值。[局部显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [归一化常数界](#mirror-native-paired-heights-at-log-four)
+[有限延迟的测量能否区分向上跳变、向下跳变和零跳变？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-three-prime-readings)
 
 <a id="mirror-three-axis-four-call-frame-calibration"></a>
 
-**能否用样品自身判定三条路径有多少次共用坐标架？** `MODEL` 沿用[随机分组观测架](#mirror-native-redrawn-frame-three-path-law)。记 $a$ 为三路同组的概率，$r_{ij}$ 为两路同组概率，$R=\sum_{i<j}r_{ij}$。各轮重新抽分组与各组的均匀旋转；同一轮重复调用同一标签时，旋子和转向都固定。原来每两根轴的点积平方是 $1/9$，其内在三元积 $b_0$ 为 $+1/27$ 或 $-1/27$。
-
-`ARGUED` 将第一路调用两次，另两路各调用一次。四份独立的 Choi 探针全通过虚部筛选的概率为 $81/256$。在通过的试验中，把第一路的两个副本分别与第二路和第三路作交换测量。两次交换本征值之积的条件均值，等于旋转后单位轴的统计量
-$$
-K=\mathbb E[(n_1\cdot n_2)^2(n_1\cdot n_3)^2].
-$$
-在三路同组、仅 $12$ 同组、仅 $13$ 同组、仅 $23$ 同组、全部分开的情形中，五个均值依次为 $1/81,1/27,1/27,11/135,1/9$。第四项用到均匀轴 $u$ 的四阶球面矩 $\mathbb E[(u\cdot v)^2(u\cdot w)^2]=(1+2(v\cdot w)^2)/15$，其中 $v,w$ 为单位轴。将五个条件均值按分组概率相加即得
-$$
-32a=405K-45+30(r_{12}+r_{13})+12r_{23}.
-$$
-两路交换读数已经给出各 $r_{ij}$。其余四种分组的概率随之确定：只共享 $ij$ 的概率是 $r_{ij}-a$，全分开是 $1-R+2a$。当 $a>0$ 时，原有循环读数 $B$ 给出 $b_0=((27B-3+2R)/a-3)/27$。当 $a=0$ 时，各组最多容纳两条路径；即使反复调用同一轮的固定门，两个内在三轴制备的完整通道分布仍相同。
-
-对任意分组律，识别全部五个分组概率所需的最小最坏情形单轮调用上限是四次。三路同组概率 $a>0$ 时，这些读数连同循环读数还确定内在三元积 $b_0$。在 $a=0$ 这一层，任意调用次数下两个 $b_0$ 的完整数据分布相同。前述重合制备的 $r_{ij}$ 都是 $1/2$，原生与锐角两组的 $K$ 却分别为 $5/81$ 和 $17/405$。若每轮至多调用三次，访问全部标签的记录每路恰用一次，已由联合 Choi 态重合覆盖。只访问两个或一个标签时，抽到的通道本身就有相同的联合分布，重复调用也保持相同。对依赖早期结果的选择可按整条标签次序分别计算未归一化记录概率。四次调用方案从多轮读数中识别五个分组概率。单轮的带符号交换读数有抽样波动。
+[能否用样品自身判定三条路径有多少次共用坐标架？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-four-call-frame-calibration)
 
 <a id="mirror-three-axis-rare-frame-sample-cost"></a>
 
-**三路共架的比例很小时，判定内在三轴关系要观察多少轮？** `MODEL` 使用[四次调用的自行标定](#mirror-three-axis-four-call-frame-calibration)，各轮独立，只在轮间传递经典记录。设全共享比例满足 $a\ge a_0>0$。令 $S$ 为均匀选一对标签时的投影重叠均值，$K$ 为均匀选择重复标签时的四次交换乘积均值，$B$ 为三路循环积均值。这三项都在相应的虚部筛选通过后读取；$B$ 可测循环置换的厄米实部。
-
-`ARGUED` 将自行标定式对三个重复标签平均，代入 $R=9/2-27S/2$，得到不含除以 $a$ 的判定量
-$$
-3+108S+864B-1215K=32a(27b_0).
-$$
-固有循环积 $b_0=\pm1/27$，故左端符号就是待测符号。若三个样本均值的误差均不超过 $e<32a_0/2187$，判定正确。每个通过的读数都在 $[-1,1]$ 内，每种设置取得 $n$ 个通过样本时，三项中任一均值超出该误差的概率至多为 $6\exp(-ne^2/2)$。各设置的通过率至少为 $81/256$，每个通过样本所需的平均制备次数有固定上界。
-
-对于固定的目标误判率，$a_0^{-2}$ 的试验数量级有相应下界，即使每轮允许量子辅助和经典反馈。取子模型：以概率 $a=a_0<1$ 让三根轴同架，否则给它们独立均匀的架。设三种条件记录律为 $s_+,s_-,p_0$，分别表示两种固有循环的全共享试验和全独立试验。在至多四次普通调用的一轮中，若记录的标签次序只访问两条或更少路径，则 $s_+=s_-$。若访问三条，调用数的分配是 $1+1+1$ 或 $2+1+1$ 的排列。在这些记录上有 $s_\pm\le144p_0$。
-
-为验证这个支配界，将同一标签的 $k$ 份归一化 Choi 向量记作 $v=q^{\otimes k}$，并令 $\mu_k=\mathbb E vv^*$ 为均匀转架后的矩。旋转在轨道上传递，$v^*\mu_k^+v$ 是常数，其中 $+$ 取支撑上的逆。取均值即知该常数等于 $\operatorname{rank}\mu_k$，故 $vv^*\le(\operatorname{rank}\mu_k)\mu_k$。一次的秩为 $4$，两次的秩至多为 $9$，后者因为 $q_0^2=1/4$ 且 $\sum_{i=1}^3q_i^2=3/4$ 给出一条对称二次关系。逐标签相乘并施加该标签次序的正检验算子，得到 $9\cdot4\cdot4=144$，其中已计入本轮各步的中间记录。
-
-于是单轮两份混合律 $p_\pm=(1-a)p_0+a s_\pm$ 满足 $\mathrm{KL}(p_+\Vert p_-)\le\chi^2(p_+\Vert p_-)\le288a^2/(1-a)$：在有差异的记录上用 $(s_+-s_-)^2\le s_+^2+s_-^2$ 和上述支配界，再对全部记录积分即可。对轮间经典记录用相对熵链式法则和 Pinsker 不等式，等先验平均误判率至多为 $\delta<1/2$ 至少需要 $(1-a)(1-2\delta)^2/(144a^2)$ 个独立制备。此处轮数上界指固定实验轮数，下界允许按以往的经典记录选择下一轮的测量。
+[三路共架的比例很小时，判定内在三轴关系要观察多少轮？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-rare-frame-sample-cost)
 
 <a id="mirror-three-axis-fixed-trial-frame-sign"></a>
 
-**若实验必须在预定轮数内结束，三种探针该各做多少次？** `MODEL` 使用[共架稀少时的符号判定量](#mirror-three-axis-rare-frame-sample-cost)。保留包括筛选未通过在内的每一轮。对两路交换、三路循环置换实部、四路交换乘积的设置，都在筛选未通过时记零。三份独立样本的均分依次记为 $\bar X_2,\bar X_3,\bar X_4$。通过率依次为 $9/16,27/64,81/256$，故原来的判定量由
-$$
-D=3+192\bar X_2+2048\bar X_3-3840\bar X_4
-$$
-无偏估计，其均值为 $32a(27b_0)=\pm32a$。选择 $D$ 的符号作为决定，恰好为零时可随机选。
-
-`ARGUED` 三个原始分数的取值区间长度依次为 $2,3/2,2$，因为循环置换的实部本征值为 $1$ 或 $-1/2$。乘权后的区间长度为 $384,3072,7680$。对独立样本应用 Hoeffding 界，指数分母中出现三项长度平方分别除以各自轮数的和。固定总轮数时由柯西–施瓦茨不等式，轮数按长度之比 $1:8:20$ 分配使该和最小。取 $N=29m$，分别做 $m,8m,20m$ 轮，单侧误判概率至多为
-$$
-\exp\!\left(-\frac{2N(32a)^2}{(384+3072+7680)^2}\right)=\exp(-Na^2/60552).
-$$
-按排定方案全部执行时共调用未知门 $106m$ 次。这个分配优化的是给定制备轮数下的量程界。
+[若实验必须在预定轮数内结束，三种探针该各做多少次？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-fixed-trial-frame-sign)
 
 <a id="mirror-native-parallel-angle-comparator"></a>
 
