@@ -1068,6 +1068,16 @@ $$
 $$
 Independent zero draws on the two segments give zero mean product. By the [full-spectrum explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), the shared-clock covariance meets its first positive prime corner at $g=5\log2$, with right-minus-left derivative jump $\eta\log2/(10Z\sqrt2)$. This test uses paired records from each trial. Averaging the two segments separately discards their correlation.
 
+<a id="mirror-arc-palindrome-clock-order-moment"></a>
+
+**If even the [signed area in the time–distance plane](#mirror-arc-clock-spatial-signed-order-area) agrees, what can a clock record during the trip?** `MODEL` Take a unit laboratory beat and two settings $a=(r,q)=(3/5,4/5)$ and $b=(4/5,3/5)$. Schedule A uses $a$ for a quarter beat, $b$ for half a beat and $a$ for the last quarter. Schedule B interchanges $a$ and $b$. Both spend half a beat at each setting and end at $(X,\Theta)=(7/10,7/10)$. Both schedules are symmetric about half time. Each term in the signed-area composition sum has a partner of opposite order, giving zero area for both.
+
+`ARGUED` Set $U(t)=5[X(t)-\Theta(t)]$. The readings also recover laboratory time as $t=5[X(t)+\Theta(t)]/7$. On A the three values of $U'$ are $-1,+1,-1$, and on B their signs reverse. Accumulate the time-weighted reading $C=\int_0^1t\,U(t)\,dt$. Since $U(0)=U(1)=0$, integration by parts gives
+$$
+C=-\tfrac12\int_0^1t^2 U'(t)\,dt.
+$$
+This gives $C=1/32$ on A and $-1/32$ on B. A time-resolved weighted reading thus separates two schedules that agree in total arclength, total proper time, time spent at each speed and signed area.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
