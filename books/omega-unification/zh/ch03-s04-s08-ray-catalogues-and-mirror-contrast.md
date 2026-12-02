@@ -854,6 +854,19 @@ $$
 
 若只规定两个高度均至多为 $B\ge2$，令 $O$ 为不超过 $B$ 的最大奇数，$T$ 为不超过 $B$ 的最大模四余二整数。$C_0$ 到另一类的最小弦长为 $\sqrt{2/(OT)}$，两个非平凡类之间为 $2/T$。例如 $B=14$，测站 $(12,5,0,0)/13$ 到 $(13,5,1,1)/14$ 的弦长平方为 $1/91$。将后一测站的第三坐标变号，则两个分母为 14 的测站弦长平方为 $1/49$。两个测站可变时的最小距离随 $1/B$ 缩小，而固定在 $1$ 的标定距离随 $1/\sqrt B$ 缩小。
 
+<a id="mirror-quarter-zero-clock-joint-resolution"></a>
+
+**频繁测量时，谱带变窄和同一零点被多次复用，都能增加返回率。怎样区分两者？** `MODEL` 同时调节[探测高度](#mirror-quarter-zero-clock-height-scale)和[零点复用段数](#mirror-quarter-zero-clock-memory-scale)。总时长为 $s$，每段结束都记录分支。每 $k$ 段独立抽取一次截至高度 $H$ 的纵标，$k\mid n$。考虑 $k\sim v(\log n)^2$、$H\sim c\,n/\log n$，其中 $c,v$ 有限且为正。令 $P(s)$ 为极限返回率，其对比度的负对数为
+$$
+D(s)=-\log\frac{3P(s)-1}{2}
+=\frac{I_s(c\sqrt v)}{\pi Z\sqrt v},\qquad
+I_s(b)=\int_0^b\frac{1-e^{-3s^2y^2}}{y^2}\,dy.
+$$
+
+`ARGUED` 在块长计算中令 $L=n/\sqrt k$，谱只截取到 $y=H/L\to c\sqrt v$。缩放零点计数的极限密度连续，截点没有原子，而 $Z_H\to Z$。单块损失与 $(\log L/L)I_s(c\sqrt v)/(\pi Z)$ 等价，乘以 $n/k$ 后得到上式。固定 $v$ 增加 $c$ 至无穷时，积分趋于 $|s|\sqrt{3\pi}$。固定 $c$ 令 $v\downarrow0$，则 $D(s)\to3cs^2/(\pi Z)$，与单独调节两个参数的极限相接。
+
+若 $Z$ 已知，两个绝对值不同且非零的时长足以求回 $c,v$。取 $0<s_1<s_2$，观察比值 $D(s_2)/D(s_1)=I_{s_2}(b)/I_{s_1}(b)$，其中 $b=c\sqrt v$。对 $a_i=3s_i^2$，函数 $(1-e^{-a_2z})/(1-e^{-a_1z})$ 在 $z>0$ 上严格递减，因为其对数导数为 $a_2/(e^{a_2z}-1)-a_1/(e^{a_1z}-1)<0$。积分之比是被积函数之比在 $(0,b)$ 上的正权平均，也随 $b$ 严格下降，端值分别为 $(s_2/s_1)^2$ 和 $s_2/s_1$。测得内点比值便唯一确定 $b$，继而 $\sqrt v=I_{s_1}(b)/(\pi ZD(s_1))$，$c=b/\sqrt v$。这一反演使用已标定的极限返回率。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
