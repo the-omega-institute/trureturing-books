@@ -346,6 +346,28 @@ $$
 
 当 $\eta\ge\eta_1$ 时，$\varepsilon<\varepsilon_1$ 的八个分量就是八个精确中点，达到两种次序均有 $75\%$ 成功率的试验数仍满足 $\lambda_H^2 n_{75}\to 0.337457117\ldots$。当 $\varepsilon_1\le\varepsilon<\varepsilon_2$，分量只剩正负奇偶类，正类的概率差就是上文的 $S(H)=\sum_g B_g(H)$。沿 $S(H)\neq 0$ 的高度窗，$n_{75}S(H)^2\to(\Phi^{-1}(3/4))^2$。若 $S(H)=0$，两个分量律相同，任何试验数都无法统一达到两种次序各 $75\%$ 的成功率。仓库冻结的经典黎曼猜想定理 [@thm-ou-ch03-imported-rh] 确立非平凡零点的实部为 $1/2$，并与[尖截断的陆道和](appendix-c.md#尖截断的陆道和)给出制备余项 $R_H=o(\lambda_H)$。[生成树构造与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338387957)
 
+### 水平直达弧何时能保住端点或钟读数 {#ou-hopf-right-join-one-horizontal-leg}
+
+`ARGUED` 在 $q\mapsto qK\bar q$ 的水平分布内取两条角长为 $\alpha_1,\alpha_2$ 的急角圆弧，以直角相接。从 $1$ 出发，取体坐标轴 $I,J$ 使 $IJ=\epsilon K$，其中 $\epsilon=\pm1$。记 $c_i=\cos\alpha_i$、$s_i=\sin\alpha_i$、$m=c_1c_2$、$V=s_1s_2$，以及 $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$。依序相乘得
+
+$$
+p=(c_1+s_1 I)(c_2+s_2 J)=m+c_2s_1 I+c_1s_2J+\epsilon V K.
+$$
+
+选定的圆球直达弧角长为 $\arccos m$，其负对数钟 $-\kappa\log m$ 等于逐腿读数之和。它的初始单位切向有竖直分量 $\epsilon V/\sqrt{1-m^2}$。从 $1$ 出发的所有圆球水平弧都在 $\operatorname{span}(1,I,J)$ 内。投影到该空间表明，水平弧在总空间能达到的最小端点误差是 $\arcsin V$。若水平弧还保持同一钟读数，其端点标量为 $m$，四元数的水平分量长度为 $\sqrt{1-m^2}$。令水平分量与 $p$ 的对应分量同向，得到锐总空间端点距离 $\arccos(m^2+H\sqrt{1-m^2})$。
+
+若保持 Hopf 端点，则施加右侧纤维旋转。同一纤维上唯一急角水平端点是 $p_{\rm hor}=p\exp(-\epsilon K\phi)$，其中 $\phi=\arctan(V/m)=\arctan(\tan\alpha_1\tan\alpha_2)$。它的竖直分量为零，标量为 $\sqrt{m^2+V^2}$。它的钟比 $-\kappa\log m$ 短
+
+$$
+\Delta=\frac{\kappa}{2}\log\!\left(1+\tan^2\alpha_1\tan^2\alpha_2\right).
+$$
+
+AXIOM-Ω 的带号比较核 $\kappa_\Omega(x,y)=(1+\langle x,y\rangle)/2$ 给出 $\kappa_\Omega(p,p_{\rm hor})=(1+\cos\phi)/2$。共同的 Hopf 端点固定底空间读数。核亏损为 $\sin^2(\phi/2)$，首项为 $\phi^2/4$，纤维修正的两个方向给出同样的亏损。
+
+取半径 $1/2$ 的圆球 Hopf 底空间，目标点离初始底点的距离是 $\beta_{\rm hor}=\arccos\sqrt{m^2+V^2}$。标量为 $m'$ 的水平端点布满距离为 $\arccos m'$ 的底空间纬圈。钟容差 $\delta\in[0,\Delta]$ 允许标量至多为 $m e^{\delta/\kappa}$。三角不等式给出锐底空间端点误差 $\arccos(m e^{\delta/\kappa})-\beta_{\rm hor}$，在目标方位取该标量时达到。若 $\delta\ge\Delta$，误差为零。误差对 $\delta$ 的初始导数绝对值为 $m/(\kappa\sqrt{1-m^2})$，短角极限按 $1/(\kappa\sqrt{\alpha_1^2+\alpha_2^2})$ 增大。
+
+经典 RH 给出正零点在临界线的条件，由高度 $\gamma_i$ 取 $\alpha_i=2\arctan(1/(2\gamma_i))$。两高度均趋大时，$\phi\sim1/(\gamma_1\gamma_2)$，$\Delta\sim\kappa/(2\gamma_1^2\gamma_2^2)$。这里的钟使用选定的重叠读数。太极 S 弧的恒速计时使用其指定弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## 整数可执行性与钟脉冲的次序 {#orthogonal-integer-execution}
 
 把两条旋子指令编成一条时，可执行的输入是否也相同？《Omega 数学》§16.2 的右乘门通过逐坐标整除条件决定整数旋子能否执行。把这一检验推广到双侧作用，规定仅当卦门把 $v\in\mathbb Z^4$ 送到整数坐标时才允许执行，整个指令序列固定输入尺度。这里的单门及双门乘积，矩阵要么各项均为整数，要么每项均为奇数的一半。在后者的情形，精确定义域是 $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$。每个门都保持 $D_4$，因为整数输出的模方不变，坐标平方和与坐标和同奇偶。

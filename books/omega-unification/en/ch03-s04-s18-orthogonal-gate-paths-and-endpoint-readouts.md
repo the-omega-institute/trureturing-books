@@ -346,6 +346,28 @@ Join two full labels when they can share a report. All labels compatible with a 
 
 For $\eta\ge\eta_1$ and $\varepsilon<\varepsilon_1$, the eight components are the exact midpoints. The trial count for $75\%$ success under each order still satisfies $\lambda_H^2 n_{75}\to 0.337457117\ldots$. For $\varepsilon_1\le\varepsilon<\varepsilon_2$, the two components are the parity classes. The positive-parity probability gap is $S(H)=\sum_g B_g(H)$ from above. Along windows with $S(H)\neq 0$, we have $n_{75}S(H)^2\to(\Phi^{-1}(3/4))^2$. When $S(H)=0$, the component laws agree and no trial count achieves $75\%$ success under both orders uniformly over instruments. The frozen theorem establishing classical RH [@thm-ou-ch03-imported-rh] places every nontrivial zeta zero on the line of real part $1/2$. The [sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives the preparation remainder $R_H=o(\lambda_H)$. [Spanning tree construction and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338387957)
 
+### When a direct horizontal arc keeps the endpoint or the clock {#ou-hopf-right-join-one-horizontal-leg}
+
+`ARGUED` Consider two acute round legs of lengths $\alpha_1,\alpha_2$ in the horizontal distribution of $q\mapsto qK\bar q$, with a right join. Start at $1$ and use body axes $I,J$ with $IJ=\epsilon K$, $\epsilon=\pm1$. Write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $m=c_1c_2$, $V=s_1s_2$, and $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$. Ordered multiplication gives
+
+$$
+p=(c_1+s_1 I)(c_2+s_2 J)=m+c_2s_1 I+c_1s_2J+\epsilon V K.
+$$
+
+The selected direct round arc has angle $\arccos m$ and gives the same negative-log clock $-\kappa\log m$ as the sum of the legs. Its initial unit tangent has vertical component $\epsilon V/\sqrt{1-m^2}$. Every horizontal round arc from $1$ stays in $\operatorname{span}(1,I,J)$. Projection onto this plane shows that the least total-space endpoint error of a horizontal arc is $\arcsin V$. If the horizontal arc also keeps the clock fixed, its scalar is $m$ and its horizontal length in the quaternion coordinates is $\sqrt{1-m^2}$. Aligning its horizontal part with that of $p$ gives the sharp total-space endpoint distance $\arccos(m^2+H\sqrt{1-m^2})$.
+
+To keep the Hopf endpoint instead, rotate by the right fiber action. The unique acute horizontal endpoint in the same fiber is $p_{\rm hor}=p\exp(-\epsilon K\phi)$, where $\phi=\arctan(V/m)=\arctan(\tan\alpha_1\tan\alpha_2)$. This makes its vertical component zero and its scalar $\sqrt{m^2+V^2}$. Its clock therefore falls short of $-\kappa\log m$ by
+
+$$
+\Delta=\frac{\kappa}{2}\log\!\left(1+\tan^2\alpha_1\tan^2\alpha_2\right).
+$$
+
+The signed AXIOM-Ω kernel $\kappa_\Omega(x,y)=(1+\langle x,y\rangle)/2$ gives $\kappa_\Omega(p,p_{\rm hor})=(1+\cos\phi)/2$. The common Hopf endpoint fixes the base reading. The kernel deficit is $\sin^2(\phi/2)$, with leading term $\phi^2/4$, and the two orientations of the fiber correction give the same deficit.
+
+With the round Hopf base of radius $1/2$, the target lies at distance $\beta_{\rm hor}=\arccos\sqrt{m^2+V^2}$ from the initial base point. Horizontal endpoints of scalar $m'$ fill the base latitude at distance $\arccos m'$. A clock tolerance $\delta\in[0,\Delta]$ allows scalar at most $m e^{\delta/\kappa}$. The triangle inequality gives the sharp base endpoint error $\arccos(m e^{\delta/\kappa})-\beta_{\rm hor}$, attained at the target azimuth with that scalar. For $\delta\ge\Delta$ the error is zero. The magnitude of the initial derivative in $\delta$ is $m/(\kappa\sqrt{1-m^2})$, which grows like $1/(\kappa\sqrt{\alpha_1^2+\alpha_2^2})$ in the short-angle limit.
+
+Classical RH supplies the critical-line condition for $\alpha_i=2\arctan(1/(2\gamma_i))$ from positive zero heights. As both heights grow, $\phi\sim1/(\gamma_1\gamma_2)$ and $\Delta\sim\kappa/(2\gamma_1^2\gamma_2^2)$. The clock here is the selected overlap reading. The constant-speed Taiji S-arc uses its specified arclength. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
