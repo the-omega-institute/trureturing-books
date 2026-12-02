@@ -529,6 +529,117 @@ A fixed arithmetic catalogue supplies one number $\kappa_T$, not automatically a
 
 The actual G.12 family already satisfies $G_j-I=O(\eta^2)$, so sufficiently small $\eta$ places it inside the stated small neighborhood and positive branch. This gives no guarantee for all rotations. A fixed feasible finite $T$ still requires $m_1m_2m_3\ne0$, identical cutoffs cannot replace the common base law, and the multi-coordinate selector domain (FP1) retains its meaning. Each call still has one forward route transport; the four settings vary the selected singleton coordinates of the slots, the registered probes and the analyzer axes as prescribed in the table above. The [complete forward schedule](#ou-body-holonomy-full-forward-time), inverse-middle-slot Hamiltonian and [spin conditions for smooth stops](#ou-body-holonomy-stopped-fermi-walker) remain as specified. Equal predetermined call counts preserve the two routes' equal total clocks. No separate reference transport is needed, and this deduction assigns no hardware calibration or physical cost.
 
+### Global recovery from seven fixed linear means {#ou-body-holonomy-seven-linear-global}
+
+**MODEL / ARGUED; derived by hand, not formalized in this book.** Removing the local positive-branch promise changes the question: for $M=gG$, $G\in SO(3)$ and an independent unknown $g\in\mathbb R\setminus\{0\}$, how many fixed homogeneous linear scalars $L_i(M)$ permit global recovery of $(g,G)$? The answer is seven. We classify all differences, construct a two-dimensional kernel avoiding them, and prove that a three-dimensional kernel cannot do so. The count concerns reported scalar population means; primitive settings and finite-sample costs have separate counts.
+
+**Complete classification of differences.** Put $\mathcal S=\{gG:g\ne0,\ G\in SO(3)\}$, with singular values ordered as $s_1\ge s_2\ge s_3\ge0$. Then
+
+$$
+(\mathcal S-\mathcal S)\setminus\{0\}
+=\{A\ne0:s_1(A)=s_2(A)\ \text{or}\ s_2(A)=s_3(A)\}.
+\tag{GL1}
+$$
+
+For necessity, write $A=gR-hS$ and $Q=R^{\mathsf T}S\in SO(3)$. On its rotation axis and perpendicular plane, $(gI-hQ)^{\mathsf T}(gI-hQ)$ has eigenvalues $(g-h)^2$ and $g^2+h^2-2gh\cos\theta$, the latter twice. Thus two singular values agree. The gains $g,h$ may have opposite signs, in which case the repeated pair may be the smaller one.
+
+Conversely, if $A\ne0$ has repeated singular value $b\ge0$, an oriented singular value decomposition gives
+
+$$
+A=U\operatorname{diag}(b,b,a)V^{\mathsf T},\qquad U,V\in SO(3),\quad a\in\mathbb R.
+$$
+
+To obtain it, move the repeated pair to the first two positions and absorb the determinant signs of the two orthogonal factors of an ordinary singular value decomposition into the third diagonal entry. Thus $|a|$ is the remaining singular value, including at deficient rank. Set $H=\operatorname{diag}(-1,-1,1)\in SO(3)$. If $a\ne\pm b$, then
+
+$$
+\operatorname{diag}(b,b,a)=gI-hH,
+\qquad g=(a+b)/2,\quad h=(b-a)/2,
+$$
+
+Both gains are nonzero, and multiplication by $U,V^{\mathsf T}$ gives a difference of two signed scaled proper rotations. This includes rank one, $b=0,a\ne0$, and rank two, $a=0,b>0$. A rank-two matrix with unequal nonzero singular values is outside the difference set. In the remaining cases $a=\pm b$, necessarily $b>0$: the diagonal matrix is $bI$ or $-bH$, respectively. Each is some $sR$, which equals $2sR-sR$. Nonzero matrices with all three singular values equal therefore belong as well. This proves both directions of (GL1).
+
+**Seven forms that can be measured as means.** Define
+
+$$
+\begin{aligned}
+L(M)&=(M_{13},M_{23},M_{31},M_{32},M_{33},L_6,L_7),\\
+L_6&=(M_{11}-2M_{22})/3,\qquad
+L_7=(M_{21}+2M_{12})/3.
+\end{aligned}
+\tag{GL2}
+$$
+
+Its kernel is exactly the two-plane
+
+$$
+K=\left\{\begin{pmatrix}2a&-b&0\\2b&a&0\\0&0&0\end{pmatrix}:a,b\in\mathbb R\right\}.
+\tag{GL3}
+$$
+
+For $r=\sqrt{a^2+b^2}$, the first two columns are orthogonal with lengths $2r,r$. Every nonzero kernel element therefore has strictly distinct singular values $2r,r,0$. By (GL1), $L$ is injective on $\mathcal S$. Once $M$ is recovered, $g=\sqrt[3]{\det M}$ is the real cube root and $G=M/g$, without a positive-branch promise.
+
+**Why six fixed homogeneous linear scalars cannot suffice.** If a linear map $\mathbb R^{3\times3}\to\mathbb R^k$ is injective on $\mathcal S$, every nonzero matrix in its kernel must have three distinct singular values. Suppose the kernel contains a three-dimensional subspace $W$. Over $P(W)\simeq\mathbb{RP}^2$, let $\lambda$ be the tautological line bundle. The three everywhere distinct eigenvalues of $A^{\mathsf T}A$ have continuous spectral projections after normalization, giving eigenline bundles $V_1,V_2,V_3$ splitting the trivial rank-three bundle; rescaling a representative $A$ does not change these lines. The first two singular values are everywhere positive, so $U_i=A(V_i)$ for $i=1,2$ are also continuous line bundles. Set $U_3=(U_1\oplus U_2)^\perp$ to obtain another splitting of the trivial rank-three bundle. These definitions remain valid when $s_3=0$.
+
+The literature inputs are [Hatcher, *Vector Bundles & K-Theory*, Theorem 3.1 (naturality, the Whitney product formula and $w_1$ of the tautological line), Proposition 3.10 (classification of real line bundles by $w_1$, with tensor product corresponding to addition)](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf), and [*Algebraic Topology*, Theorem 3.19](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf):
+
+$$
+H^*(\mathbb{RP}^2;\mathbb F_2)=\mathbb F_2[x]/(x^3),\qquad w_1(\lambda)=x.
+$$
+
+Here is their precise use. In any splitting of a trivial rank-three bundle into three real lines, write their first classes as $a_ix$ with $a_i\in\{0,1\}$. The product formula requires
+
+$$
+\prod_{i=1}^3(1+a_ix)=1,
+\qquad \sum_i a_i=0,\qquad\sum_{i<j}a_ia_j=0.
+$$
+
+The degree-one coefficient permits zero or two ones; the degree-two coefficient excludes two. Hence all three $a_i$ vanish. Applied separately to the $V_i$ and $U_i$ splittings, this makes all their first classes zero. But evaluation $A\otimes v\mapsto Av$ gives a bundle isomorphism $\lambda\otimes V_1\simeq U_1$, since the largest singular value never vanishes. Consequently $w_1(U_1)=x+w_1(V_1)=x\ne0$, a contradiction. All bundles lie over the compact CW space $\mathbb{RP}^2$, satisfying the cited hypotheses. Thus the kernel has dimension at most two, and rank-nullity gives $k\ge9-2=7$. Construction (GL2) attains this bound.
+
+**Global stability and the zero-gain boundary.** Use Frobenius norm on matrices and Euclidean norm on outputs. For any allowed $M,N$, the stated normalization satisfies the sharp inequality
+
+$$
+\frac{1}{3\sqrt2}\|M-N\|_F
+\le\|L(M)-L(N)\|_2\le\|M-N\|_F.
+\tag{GL4}
+$$
+
+To derive the constant, let $\mathcal C$ be the repeated-singular-value set including zero. For any $A,B$, ordered singular values obey
+
+$$
+\sum_i(s_i(A)-s_i(B))^2\le\|A-B\|_F^2.
+$$
+
+Expand both sides and apply the trace inequality $\operatorname{Tr}(A^{\mathsf T}B)\le\sum_i s_i(A)s_i(B)$, obtained from singular value decompositions: absolute products of the cross-coefficients of two orthogonal matrices form a nonnegative matrix with row and column sums at most one by Cauchy–Schwarz; rearrangement then bounds the weighted sum. For $B$ in (GL3), the nearest repeated ordered triple averages an adjacent pair. Hence $\operatorname{dist}(B,\mathcal C)=r/\sqrt2=\|B\|_F/\sqrt{10}$. The displayed inequality gives the lower bound; matching singular vectors and replacing $(2r,r,0)$ by $(3r/2,3r/2,0)$ attains it.
+
+Put $A=M-N\in\mathcal C$ and $B=P_KA$, the orthogonal projection onto $K$. For every real $t$,
+
+$$
+\|A-tB\|_F^2\ge\frac{t^2}{10}\|B\|_F^2.
+$$
+
+Taking $t=10/9$ and using $\langle A,B\rangle=\|B\|_F^2$ gives $\|B\|_F^2\le(9/10)\|A\|_F^2$. Thus $\|P_{K^\perp}A\|_F\ge\|A\|_F/\sqrt{10}$. The seven orthonormal coordinates of $K^\perp$ are the first five entries and $3L_6/\sqrt5,3L_7/\sqrt5$. Therefore
+
+$$
+\|L(A)\|_2\ge\frac{\sqrt5}{3}\|P_{K^\perp}A\|_F
+\ge\frac{\|A\|_F}{3\sqrt2}.
+$$
+
+Every coordinate scale is at most one, also proving the upper bound in (GL4). The legal difference $A=\operatorname{diag}(1,1,0)=\tfrac12I-\tfrac12H$ has only its sixth output nonzero, equal to $-1/3$. Thus the lower constant cannot be improved.
+
+While (GL4) controls matrix recovery uniformly, rotation recovery requires gains bounded away from zero. For example, let two candidates $M=gG,N=hR$ satisfy $|g|,|h|\ge g_0>0$ and $e=\|M-N\|_F<g_0$. The segment joining them is invertible, since its operator perturbation from $M$ is smaller than $|g|$. Their determinants therefore have the same sign and $gh>0$. The identity
+
+$$
+e^2=3(g-h)^2+gh\|G-R\|_F^2
+$$
+
+gives $|g-h|\le e/\sqrt3$ and $\|G-R\|_F\le e/g_0$. If the observed vector has error at most $\epsilon$, any feasible fit whose residual is no larger than the true parameter's residual satisfies $e\le6\sqrt2\epsilon$ by (GL4). If only the true gain satisfies $|g|\ge g_0$, the condition $e<g_0/2$ still first ensures equal signs; the same identity then gives $|h|\ge g_0/2$ and $\|G-R\|_F\le\sqrt2e/g_0$. This states stability without prescribing another controller or optimization algorithm. As $g\to0$, the means for different rotations all approach zero, precluding a uniform rotation error bound across zero gain.
+
+**Bounded scores from the existing primitive settings.** Under the common base law and independent fresh calls, each entry score $S_{ad}=FB\in\{\pm1\}$ in the table above has mean $M_{ad}=\kappa_TG_{ad}$. The first five groups use their corresponding settings directly. Before each call in group six, independently select setting $11$ with probability $1/3$ and report $S_{11}$, or setting $22$ with probability $2/3$ and report $-S_{22}$. Group seven selects $21$ with probability $1/3$ or $12$ with probability $2/3$, reporting the unchanged score in either case. Conditional expectation gives exactly (GL2); every reported score remains in $\{\pm1\}$. The mixture selection may remain private. Apart from the seven group identities and final scores, native labels, phase toggles and individual slot signs remain hidden. This does not require first estimating and subtracting nine entry means, or knowing $\kappa_T$ to program the probabilities.
+
+Thus seven counts scalar means in this fixed homogeneous linear model, while this implementation's primitive menu still uses nine entry settings. Each call retains one forward transport, definition of the middle sign before inversion of all six phases, the common preparation/gate/readout durations and the coherent spin interface. Equal predetermined call counts preserve the actual routes' equal clocks. With a predetermined $n$ calls per group, Hoeffding and a union bound over seven groups bound the output error by $\sqrt{14\log(14/\delta)/n}$ with probability at least $1-\delta$. Together with (GL4), this gives a sufficient rotation-accuracy budget $O(|\kappa_T|^{-2}\epsilon^{-2}\log(1/\delta))$ for fixed group count and gains away from zero. The actual RH/Landau inputs still supply only $\kappa_T\ne0$ and its high-cutoff scale $|\kappa_T|\asymp(\log T)^{-3}$. Identical cutoffs cannot replace a common base law, and a fixed arithmetic catalogue does not automatically realize an arbitrary independent gain.
+
+**Comparison with established rotation representations.** With the gain sign known, six linear entries from the first two columns suffice: their lengths give $|g|$, the sign gives $g$, and a cross product completes the normalized rotation. They also suffice for a known nonzero gain. With both signs allowed, $(g,G)$ and $(-g,G\operatorname{diag}(-1,-1,1))$ have the same first two columns, so these six entries fail injectivity. The six-dimensional representation of [Zhou et al., *On the Continuity of Rotation Representations in Neural Networks*, Section 4.2, Cases 3–4](https://arxiv.org/html/1812.07035#S4.SS2) uses two columns and orthogonalization; its five-dimensional reduction also uses a nonlinear projection. These do not supply five or six homogeneous linear means on the full signed-gain domain. The present result connects the [nine-entry common-gain interface](#ou-body-holonomy-single-reference) to the [local four-mean branch](#ou-body-holonomy-four-scalar-inverse). Seven is a lower bound for this global fixed linear population model, without imposing a hardware-setting, adaptive-experiment, general nonlinear-observation or universal physical-interface lower bound.
+
 ### Actual separation and call budgets for calibrated directions {#ou-body-holonomy-calibrated-parity-budget}
 
 **Actual rank-one separation at fixed feasible $T$.** Take $v,w,n=v\times w$ and $G_j$ from the preceding actual equal-time routes. Fix $T$ and $\lambda>0$ such that $x=z=\lambda w$ and $y=\lambda v$ satisfy (FP1), and retain
