@@ -113,7 +113,7 @@ $$
 
 去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
-**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。在 $(0,1]$，乘 $x^{k\epsilon}$ 保留原有的固定阻尼尾界。在 $(1,\infty)$，用绝对和控制 $x^{-1-\beta\epsilon}N^{-2\epsilon}$。因此 $L^2$ 极限的变换为
+**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。[连续权重下的 Riesz 截断速率](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight)对每个固定 $0<b<\epsilon\le1/4$ 给出同一个常数 $K_{\epsilon,b}$。将有限 Riesz 合成与无穷合成同乘 $x^{k\epsilon}$ 后，二者都在正半轴的 $L^2(dx)$ 中，且平方距离至多为 $K_{\epsilon,b}X^{-2b}$，适用于所有 $k\in[0,1]$ 与 $X>0$。在 $0<x\le1$，乘子至多为一。在 $x>1$，第 $n$ 项的 Riesz 亏损为 $\min(1,n/X)$，包括截断留下的权重偏差和截去的尾项，两部分由 $(n/X)^b$ 一并控制。接下来的书面 Mellin 推导给出 $L^2$ 极限加上 $\chi$ 的变换
 
 $$
 \frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
