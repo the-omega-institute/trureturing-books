@@ -296,7 +296,7 @@ Compared with the [address-55 loops with identical per-leg clocks](appendix-g-s-
 
 In the later [exact flagged TFT identity (FP3)](#ou-body-holonomy-finite-phase-parity), under the original coherent spin interface, retaining the same arithmetic base law, calibration, slot targets and registered frame makes words of equal length share $G=G_0^m$ and hence the entire $\Theta_G$, including its action with arbitrary auxiliary systems. Its $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ depends on the path through $G$. Even the [seven global linear means](#ou-body-holonomy-seven-linear-global), which recover the full matrix with its signed gain, cannot separate these histories; (PO7) adds a record of the route. The frozen classical critical-line theorem [@thm-ou-ch03-imported-rh] supplies $\operatorname{Re}\rho=1/2$ for the arithmetic law. Equations (PO1)–(PO8) use the actual metric, waist symmetry and the specified schedule. [Common RH arithmetic investigation](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
-The [three-mark readout](#ou-body-holonomy-path-fed-parity) uses these local forms to set the three slots, turning (PO6) into an exact finite experiment with only total parity disclosed.
+The [three-mark readout](#ou-body-holonomy-path-fed-parity) uses these local forms to set the three slots, turning (PO6) into an exact finite experiment with only total parity disclosed. The [first visible order and optimal native slots](appendix-a-ordered-mark-native-optimum.md) give the full mark law, an optimal central rank, and exact adaptive risk for the entire PO8 family.
 
 ### Reading the transport law with the same two clocks {#ou-body-holonomy-torsion-clocks}
 
