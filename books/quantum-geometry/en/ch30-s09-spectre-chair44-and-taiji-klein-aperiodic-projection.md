@@ -227,7 +227,7 @@ Chair44 supplies an independent result on aperiodic tiling in Euclidean three-sp
 The third card shows the plain chair assembly. The full lab checks its cover cell by cell.
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="chair44-seven-eighths-octant-superchair" height="540"}
-**Assembling seven-octant chairs.** At $\lambda=0$ all eight carriers are offset from their seats. In the same-hand mode all eight seat at $\lambda=1$. At the endpoint of the full lab's mirror mode, one outer chair has its flags reversed and is shifted out. The six other outer chairs and the central chair seat. At the mirror endpoint the full lab plot still shows $96$, the exposed-panel count for the complete plain assembly. Moving the outer chair removes nine face adjacencies and gives $114$ exposed panels. The flags and displacement are drawing choices. Tsiokos enumerates the relief contacts.
+**Assembling seven-octant chairs.** At $\lambda=0$ all eight carriers are offset from their seats. In the same-hand mode all eight seat at $\lambda=1$, forming a superchair with $96$ exposed unit-square panels. At the endpoint of the full lab's mirror mode, one outer chair has its flags reversed and is shifted out. The six other outer chairs and the central chair seat. Moving the outer chair breaks nine face contacts, exposing two panels per contact and bringing the total to $114$. The flags and displacement are drawing choices. Tsiokos enumerates the relief contacts.
 :::
 
 ::: {.example #ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit title="Quantitative Audit: Five-Step Spectre–Mystic Convergents, Exact Pell Invariant, and Cross-Dimensional Chair44 Ledger"}
