@@ -506,7 +506,7 @@ $$
 =\sum_\xi\rho_\xi e^{-t/m_\xi}>1-Jt.
 $$
 
-The native formula comes from the remaining length $\tau_0-t$ in each occupation integral; the strict inequality follows from $e^{-v}>1-v$. Under $\nu$, the auxiliary no-event probability is still the latter expression, since $W$ is independent of auxiliary waiting. Finite native durations and exponential waits cannot be identified as one clock, even for constant native duration.
+The native formula comes from the remaining length $\tau_0-t$ in each occupation integral; the strict inequality follows from $e^{-v}>1-v$. Under $\nu$, the auxiliary no-event probability is still the latter expression, since $W$ is independent of auxiliary waiting conditional on the persistent occurrence $\xi$, and the conditional mean-one normalization $\mathbb E_{\widetilde P}[W\mid\xi]=1$ preserves the mixture weights $\rho_\xi$. Finite native durations and exponential waits cannot be identified as one clock, even for constant native duration.
 
 **An independent visible phase gives a valid alternative decoder.** Enlarge $\widetilde P$ by an independent static seed $U_*\sim\operatorname{Unif}(0,1)$, fixed by reflection. The boundary becomes $(\xi,Z(0),U_*)$, so the same conditional square-norm proof applies. Keep the density $W$ and replace only $S_0$ by $-U_*\tau_0$, obtaining $\mathcal R^{\rm seed}$. The same phase integral proves $(\mathcal R^{\rm seed})_*(W\widetilde P\,du)=P_O^{\mathrm{comp}}$.
 
