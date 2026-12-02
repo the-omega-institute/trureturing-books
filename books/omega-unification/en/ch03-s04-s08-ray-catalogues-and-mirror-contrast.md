@@ -981,6 +981,14 @@ g_*=\frac{3\log2}{8|\xi|},\qquad P'(g_*+)-P'(g_*-)=\frac{4|\xi|\log2}{3Z\sqrt2}.
 $$
 A corner search on the open interval $0<g<G$ thus misses the first prime jump whenever $|\xi|\le3\log2/(8G)$. This bound describes full-spectrum corner observations. Evaluating a finite-precision experiment also requires spectral truncation and gain-resolution errors.
 
+<a id="mirror-poles-equal-clock-midpoint-transport"></a>
+
+**If two paths leave the same pole, meet at the equator and meet again at the antipode with equal proper-time phases at both events, what can still be measured in transit?** `MODEL` In the ultrastatic time product with the unit $S^3$, take $p=1,\ u=i,\ v=j,\ w=(i+j)/\sqrt2$. The broken route $p\to u\to v\to-p$ travels three great-circle quadrants at constant speed $3/5$, making two right-angle joins. The direct route follows the smooth great semicircle through $w$, moving at $4/5$ and waiting $5\pi/8$ at each of the arclengths $\pi/4$ and $3\pi/4$. Light speed is one. Pointers undergo spatial parallel transport with no extra rotation during waits or at corners.
+
+`ARGUED` The central equatorial arc of the broken route has midpoint $w$. Both clocks first reach $w$ at $t=5\pi/4$ with proper time $\pi$. The broken clock runs at $4/5$, while the direct clock accumulates $3\pi/8+5\pi/8$ on its first half. Both first reach $-p$ at $t=5\pi/2$ with proper time $2\pi$. Any zero clock coupled only to proper time therefore agrees entry by entry at both common events. Every terminal oriented pointer and coherently referenced spin also agrees because $w$ is the [positive bisector](#mirror-antipodes-right-joins-bisector-spin).
+
+At the common equatorial event $w$, however, the two first halves enclose the spherical triangle $p,u,w$. Its angles are $\pi/4,\pi/2,\pi/2$, so parallel transport on the unit sphere differs by $\pi/4$. A pointer in the triangle's tangent plane distinguishes the routes at the exact event where the clocks agree. The second halves cancel this angular difference at the antipode.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
