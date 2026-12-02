@@ -271,6 +271,98 @@ To find the scans responsible for this error, extend the velocity periodically a
 
 An estimator free to choose its interpolant can take the midpoint of this interval at each position and add it to $\ell$. Since $F$ is concave, the largest half-width is $F(d/2)$. Centering the triangular velocity on the first and second semicircles gives two clocks with identical endpoint speeds and midpoint readings separated by $2F(d/2)$. Mixing both velocities with an arbitrarily small fraction of the constant speed $v$ makes both strictly positive. The same instrument amplitude then gives the same positive endpoint heights for both clocks. Thus $F(d/2)$ is the minimax uniform error with unknown overall amplitude. It equals $vd/2$ for $0<v\le Ld/16$ and $d(H-v)/2-Ld^2/16$ for $Ld/16\le v\le Ld/4$. For instance, at $L=d=1$ and $v=1/64$, the worst error drops from $49/4096$ for the straight interpolant to $1/128$ for the pointwise midpoint. The bounds describe the closure of the possible readings. When an extreme velocity vanishes on an interval, mixing it with the constant speed approaches the bound with positive speeds. For any prescribed equal positive readings, a single positive gain can match both velocities in each mixed pair.
 
+<a id="prime-local-prime-two-three-common-gain"></a>
+
+**Can we calibrate on prime $2$ and test the same gain on prime $3$?** `MODEL` Choose routes with one and two orthogonal joins and measure their total durations $t_1,t_2$ independently with an external clock. In the round $S^3$ example, equal lengths at a common constant speed give equal durations. On the actual arc body, the registered normal clock $-k\log c$ retains its scale $k$. Here the quantity under test is a common positive gain $g$ from external duration to spectral delay. Fix the window origins, backgrounds and amplitudes in advance. The two routes drive spectral readouts centered at $y_2=\log 2+gt_1$ and $y_3=\log 3+gt_2$, respectively. Use the prime $2$ report to constrain $g$, then test the held-out prime $3$ report. The route itself must drive the spectral phase while the external clock records the time separately. Programming the phase from the fitted $gt_i$ would build the gain under test into the report. [Equal-length orthogonal routes](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [Registered normal clock](appendix-a-actual-body-transport.md#ou-normal-clock-selection)
+
+`ARGUED` Set $h=1/10$. Let $W(u)=(1-u^2)^4$ for $|u|\le1$, extend it by zero, and put $K_h(s)=W(s/h)/h$. For $p=2,3$ take $A_p=\log(p)/\sqrt p$ and put the center on the right of the peak at $y=\log p+hu$, $0\le u\le1$. The union of the window supports, $[\log p-h,\log p+2h]$, lies in the positive half-line and contains exactly one prime-power location, $\log p$. The von Mangoldt measure $\mu=\sum_{n\ge2}\Lambda(n)\delta_{\log n}/\sqrt n$ therefore gives the exact response
+
+$$
+\frac h{A_p}(\mu*K_h)(y)=R(u),\qquad R(u)=(1-u^2)^4 .
+$$
+
+The frozen classical RH theorem places the nontrivial zeros on the critical line. The positive-axis explicit formula gives $\mu=B-\sum_\gamma m_\gamma e^{i\gamma s}$, with $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$, signed ordinates $\gamma$ and multiplicities $m_\gamma$. With $\widehat K_h(\gamma)=\int_{\mathbb R}K_h(s)e^{-i\gamma s}\,ds$, the cutoff readout is
+
+$$
+S_{p,T}(y)=\frac h{A_p}\left[(B*K_h)(y)-
+\sum_{|\gamma|\le T}m_\gamma\widehat K_h(\gamma)e^{i\gamma y}\right].
+$$
+
+This sum retains every zero up to the cutoff with its explicit-formula weight. Pairing makes it real. The report $r_p$ differs from $S_{p,T}$ by at most $m_p$, an additional error allowance in normalized units covering numerical spectral evaluation, background and reporting. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Positive-axis explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+The endpoint values of $W,W',W'',W'''$ all vanish. Inside the window, $W^{(4)}(u)=144-1440u^2+1680u^4$ takes the values $144,-1152/7,384$ at $0,\sqrt{3/7},1$, respectively. Including the jumps to zero at both ends gives total variation $C=17376/7$. Four integrations by parts followed by a Stieltjes integration by parts give $|\widehat K_h(\gamma)|\le C/(h|\gamma|)^5$. Smooth the translated window by compactly supported mollification within the positive half-line. The same summable majorant controls the transforms, so the explicit formula extends to this $C^3$ window.
+
+The count $N_+(v)$ of positive ordinates with multiplicity satisfies $N_+(v)\le v\log v$ for $v\ge4096$. Partial summation gives $\sum_{\gamma>T}m_\gamma\gamma^{-5}\le 5\int_T^\infty N_+(v)v^{-6}\,dv$. Accounting for both signs, for $T\ge4096$ we obtain
+
+$$
+|S_{p,T}(y)-R(u)|\le E_p(T),\qquad
+E_p(T)=\frac{10C}{A_p h^4 T^4}\left(\frac{\log T}{4}+\frac1{16}\right).
+$$
+
+The counting bound follows from a main term at most $v\log v/6+7/8$ and an error at most $\log v+10$. [Hasanalizade, Shen and Wong, *Counting zeros of the Riemann zeta function*, Corollary 1.2](https://arxiv.org/abs/2107.06506v1)
+
+Let $t_i\in[a_i,b_i]$ with $a_i>0$, and set the total error $e_p=E_p(T)+m_p$. If the calibration band $[r_2-e_2,r_2+e_2]$ lies within $(0,1)$, the decreasing inverse $U(r)=\sqrt{1-r^{1/4}}$ gives
+
+$$
+\begin{aligned}
+u_-&=U(r_2+e_2),& u_+&=U(r_2-e_2),\\
+g&\in[hu_-/b_1,hu_+/a_1],\\
+v_-&=u_-a_2/b_1,& v_+&=u_+b_2/a_1 .
+\end{aligned}
+$$
+
+If $v_+\le1$, the held-out report $r_3$ lies in $[R(v_+)-e_3,R(v_-)+e_3]$. When both durations and both additive errors can vary independently throughout their intervals, the endpoints are attainable and continuity gives the whole interval. A common zero catalogue or a deterministic tail can constrain the error combinations, so the interval serves as an enclosure in that case. For positive gain and positive duration the right half-window has $0<u\le1$ and response range $[0,1)$. Intersect the calibration band with this range before inversion. An empty intersection excludes the model, including a band touching the range closure only at $1$. If feasible responses approach $1$, zero is an unattained lower bound for the offset. The window edge $u=1$ is included. If $v_->1$, the second route cannot reach the prescribed half-window. If $v_-\le1<v_+$, replace $v_+$ in the enclosure by $1$, where the edge response is $R(1)=0$.
+
+Inside the half-window write $q=t_2/t_1$ and $u=gt_1/h$. For first-order changes $\delta R_2,\delta R_3$ of the ideal responses, we have $\delta R_3=R'(qu)\big[q\,\delta R_2/R'(u)+u\,\delta q\big]$. The slope vanishes at both the peak and the edge, so the interior linear estimate applies only away from those endpoints. The numerical example below uses the exact inverse bounds.
+
+<a id="prime-local-prime-two-three-common-gain-replay"></a>
+
+`CERT` Take $T=4096$, $t_1,t_2\in[0.999,1.001]$, $m_2,m_3\le0.001$, and suppose the calibration report is $r_2=81/256$. The tail errors are below $4\times10^{-6}$ and $3.1\times10^{-6}$, respectively, so $0.001004$ bounds the total error in either window. The comparisons $R(0.4994)>r_2+0.001004$ and $R(0.5006)<r_2-0.001004$ bracket the inverse. The duration ratio lies between $999/1001$ and $1001/999$. The resulting outer enclosure for the held-out report is $[0.31270,0.32012]$. This exclusion tests the common gain jointly with the prescribed right branch, fixed origins and common response, independent duration records, complete cutoff preparation with signed spectral coefficients, and verified instrumental allowances. A report outside the enclosure is inconsistent with these assumptions together. A passing report also permits unequal route gains. A route timing discrepancy and a prime-channel offset can give the same pair of readings. [Primary zero-count bound, Corollary 1.2](https://arxiv.org/abs/2107.06506v1)
+
+The rational calculation uses $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$, with $z=(x-1)/(x+1)$. It keeps the first $20$ terms and bounds the remainder by a geometric series. The last check fixes both durations at $1$ and assigns gains $g_1=1/20$ and $g_2=3/40$. With those same routes and durations, the ideal calibration is $81/256$ and the held-out value is $2401/65536$, outside the acceptance interval throughout the allowed error budget.
+
+```python
+from fractions import Fraction as Q
+
+def log_bounds(x):
+    z = (x - 1) / (x + 1)
+    lower = 2 * sum(z**(2*j + 1) / (2*j + 1) for j in range(20))
+    return lower, lower + 2*z**41 / (41*(1 - z*z))
+
+def response(u):
+    return (1 - u*u)**4
+
+h, T = Q(1, 10), 4096
+log2_lo, log2_hi = log_bounds(Q(2))
+log3_lo, _ = log_bounds(Q(3))
+assert log2_lo > h and 12*log2_hi < Q(42, 5)
+assert min(log_bounds(Q(3, 2))[0], log_bounds(Q(4, 3))[0]) > 2*h
+
+variation = 2*(144 + 384 + 2*Q(1152, 7)) + 768
+assert variation == Q(17376, 7)
+for p, lower, amplitude, limit in (
+    (2, log2_lo, Q(49, 100), Q(4, 10**6)),
+    (3, log3_lo, Q(63, 100), Q(31, 10**7)),
+):
+    assert lower**2 > p*amplitude**2
+    tail = 10*variation*(Q(42, 20) + Q(1, 16)) / (amplitude*h**4*T**4)
+    assert tail < limit
+
+r, e = Q(81, 256), Q(1004, 10**6)
+lo, hi = Q(4994, 10000), Q(5006, 10000)
+assert 0 < r - e < r + e < 1
+assert response(lo) > r + e and response(hi) < r - e
+v_min, v_max = lo*Q(999, 1001), hi*Q(1001, 999)
+assert 0 < v_min < v_max < 1
+left, right = response(v_max) - e, response(v_min) + e
+assert Q(31270, 10**5) < left <= right < Q(32012, 10**5)
+assert response(Q(1, 2)) == r and response(Q(3, 4)) == Q(2401, 65536)
+assert response(Q(3, 4)) + e < Q(31270, 10**5)
+assert response(Q(0)) == 1 and response(Q(1)) == 0
+```
+
+Whether an independent instrument passes the test remains an empirical question. The enclosure uses the arithmetic response of actual prime powers and the specified error budget. The example supplies a hypothetical calibration report. An instrument test requires the two external durations, the prime $2$ calibration report and the held-out prime $3$ report.
+
 ## At which weights is recovery from the prime-power reading stable? {#prime-local-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
@@ -714,13 +806,13 @@ Use the $668$ positive ordinates below $H=1024$ for the common draw and the $101
 $$
 \mathbb E(R-S)^2=6\,\mathbb E\int_0^1 |Q(a)-aS|^2\,da .
 $$
-Hold the selected rate throughout a probe or probe the whole-path mean rate for the same delay. Each record independently samples a signed ordinate from the complete width-one spectral law. At $t=1/10$ the difference of unnormalized population readings $D=\mathbb E[Y(tR)-Y(tS)]$ satisfies $D\ge3mt^2\,\mathbb E\int_0^1|F(a)|^2da$, where $m=2.942$ bounds $Y''$ below. Thus $D=0$ precisely when almost every path keeps its own constant rate almost everywhere. Indeed $F$ is absolutely continuous and $F'=v-S$ almost everywhere. [Spectral curvature and clock preparation](ch03-s04-s09-s01-prime-jump-calibration.md#jump-native-single-delay-clock-sharing)
+Hold the selected rate throughout a probe or probe the whole-path mean rate for the same delay. Each record independently samples a signed ordinate from the complete width-one spectral law. At $t=1/10$ the difference of unnormalized population readings $D=\mathbb E[Y(tR)-Y(tS)]$ satisfies $D\ge3mt^2\,\mathbb E\int_0^1|F(a)|^2da$, where $m=2.942$ bounds $Y''$ below. Thus $D=0$ precisely when almost every path keeps its own constant rate almost everywhere. Indeed $F$ is absolutely continuous and $F'=v-S$ almost everywhere. [Spectral curvature and clock preparation](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
 
 For instance, take arc parameter $\nu=1/3$ in the first half and $\nu=1/2$ in the second. The rates are $4/5,3/5$, giving $S=7/10$ and $F(a)=\min(a,1-a)/10$. Then $\int F^2=1/1200$ and the selected segment rate has mean-square discrepancy $1/200$. In this model the accumulated clocks differ by $1/20$ at the equator and agree at the endpoint.
 
 <a id="prime-exposure-moving-window-blindness"></a>
 
-**Does sliding the start of a memory window reveal every variation missed by a fixed cut?** `MODEL` Suppose the same path repeats exactly with master period one and rate $v(u)\in[0,1]$. Repetition is a separate preparation assumption. The whole-period average is $S=\int_0^1 v$. Starting at a time $U$ chosen uniformly and independently of the path, read the mean $R_h=h^{-1}\int_U^{U+h}v(u)\,du$ over width $h\in(0,1)$, continuing into the next period if necessary. The reference holds that measured rate throughout its run. The moving clock accumulates a full period. Each preparation independently samples a signed ordinate from the centered width-one full spectrum and keeps it throughout the record. Compare the unnormalized population means by $D_h=\mathbb E[Y(tR_h)-Y(tS)]$ at $t=1/10$. [One-delay readout](ch03-s04-s09-s01-prime-jump-calibration.md#jump-native-single-delay-clock-sharing)
+**Does sliding the start of a memory window reveal every variation missed by a fixed cut?** `MODEL` Suppose the same path repeats exactly with master period one and rate $v(u)\in[0,1]$. Repetition is a separate preparation assumption. The whole-period average is $S=\int_0^1 v$. Starting at a time $U$ chosen uniformly and independently of the path, read the mean $R_h=h^{-1}\int_U^{U+h}v(u)\,du$ over width $h\in(0,1)$, continuing into the next period if necessary. The reference holds that measured rate throughout its run. The moving clock accumulates a full period. Each preparation independently samples a signed ordinate from the centered width-one full spectrum and keeps it throughout the record. Compare the unnormalized population means by $D_h=\mathbb E[Y(tR_h)-Y(tS)]$ at $t=1/10$. [One-delay readout](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
 
 `ARGUED` On each path $\mathbb E_U R_h=S$. Write $\widehat v_k=\int_0^1 v(u)e^{-2\pi iku}\,du$ and $\operatorname{sinc}(z)=\sin(z)/z$. Integrating each Fourier mode over the window, then using Parseval's identity and the curvature bound $m=2.942$, gives
 $$
@@ -765,7 +857,7 @@ $$
 =3\int_0^1\!\int_0^1 |F(u+h)-F(u)|^2\,du\,dh
 =6V,\qquad V=\int_0^1(F-\bar F)^2\,du,\quad\bar F=\int_0^1F\,du .
 $$
-The width density cancels the squared denominator from averaging over the window. Integration over a full period gives the second equality. The period and held-window experiments use the same population of profiles and probe duration. Each record independently samples a signed ordinate from the centered width-one full spectrum and holds it fixed. At $t=1/10$ the gap in the unnormalized readings satisfies $D=\mathbb E[Y(tR)-Y(tS)]\ge3mt^2\,\mathbb E V$ with $m=2.942$. It vanishes precisely when almost every path keeps a constant rate almost everywhere. [One-delay strong convexity bound](ch03-s04-s09-s01-prime-jump-calibration.md#jump-native-single-delay-clock-sharing)
+The width density cancels the squared denominator from averaging over the window. Integration over a full period gives the second equality. The period and held-window experiments use the same population of profiles and probe duration. Each record independently samples a signed ordinate from the centered width-one full spectrum and holds it fixed. At $t=1/10$ the gap in the unnormalized readings satisfies $D=\mathbb E[Y(tR)-Y(tS)]\ge3mt^2\,\mathbb E V$ with $m=2.942$. It vanishes precisely when almost every path keeps a constant rate almost everywhere. [One-delay strong convexity bound](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
 
 `ARGUED` Write $B=\max F-\min F$. For $0<S<1$, the derivative of $F$ lies between $-S$ and $1-S$. On the way from the minimum to the maximum, the time spent crossing a height interval is at least its width divided by $1-S$. The return journey adds at least its width divided by $S$. Backtracking is allowed. Integrate a nonnegative continuous weight $w(F)$ against $F'\le1-S$ on the outward arc and against $-F'\le S$ on the return. Taking $w(y)=(y-\bar F)^2$ gives
 $$
@@ -789,7 +881,7 @@ For a fixed finite catalogue, normalize by the retained mass and denote its seco
 
 <a id="prime-exposure-cut-ordinate-maximal-drift"></a>
 
-**Two clocks agree on arrival but once differed by $A$. What is the least chance a random inspection detects it?** `MODEL` Fix a path with rate $v\in[0,1]$ and whole-path mean $0<S=\int_0^1v<1$. At an independent uniform cut $u$, compare the accumulated clock with a reference calibrated to the same path's mean. Put $F(u)=\int_0^u(v-S)$ and $A=\max|F|$. Both arms use the same signed ordinate. After subtracting the common phase, an ideal balanced interferometer gives conditional dark-port probability $\sin^2(\theta F(u)/2)$, where $\theta$ is the selected absolute ordinate times the calibrated gain and exposure. This requires coherent arms, known $S$ and unit visibility. Reading the output at the endpoint requires preserving the relative phase after the cut. [Accumulated timing on the path](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-integrated-memory-partitions)
+**Two clocks agree on arrival but once differed by $A$. What is the least chance a random inspection detects it?** `MODEL` Fix a path with rate $v\in[0,1]$ and whole-path mean $0<S=\int_0^1v<1$. At an independent uniform cut $u$, compare the accumulated clock with a reference calibrated to the same path's mean. Put $F(u)=\int_0^u(v-S)$ and $A=\max|F|$. Both arms use the same signed ordinate. After subtracting the common phase, an ideal balanced interferometer gives conditional dark-port probability $\sin^2(\theta F(u)/2)$, where $\theta$ is the selected absolute ordinate times the calibrated gain and exposure. This requires coherent arms, known $S$ and unit visibility. Reading the output at the endpoint requires preserving the relative phase after the cut. [Accumulated timing on the path](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
 
 `ARGUED` Write $c=S(1-S)$. Then $A\le c$. For a positive peak $A$, the slope bounds $F'\le1-S$ and $-F'\le S$ require at least $A/(1-S)$ to reach it and $A/S$ to return to zero. A negative peak exchanges the two durations. Integrating a nonnegative continuous weight $w(F)$ against these slope bounds shows that its time integral on the two sides of a positive peak is at least $\int_0^A w(z)\,dz/c$, even with backtracking. At a negative peak the corresponding weight is $w(-z)$. The even weight $w(z)=\sin^2(\theta z/2)$ therefore gives the exact least dark-port probability
 $$
@@ -836,7 +928,7 @@ Under an instrument cost of $t|\gamma|$ per record, partial summation against th
 
 `ARGUED` Suppose $|F|\le\delta$ at every mark and endpoint. On a gap of width $b$, the upper discrepancy at distance $x$ from the left endpoint is at most $\delta+\min((1-S)x,S(b-x))$. For negative drift exchange $S$ and $1-S$. Thus $|F|\le\delta+cb$ throughout the gap. In particular, when every mark reads zero and the longest gap has width $b_{\max}$, a peak of height $cb_{\max}$ can still occur. On that gap alone take rate $1$ for time $Sb_{\max}$ and rate $0$ for time $(1-S)b_{\max}$, using rate $S$ elsewhere. A timelike worldline approximates the model's zero rate in the light-speed limit.
 
-Equal spacing minimizes $b_{\max}$ at $1/(n+1)$. For $0<A\le c$, the least number of marks guaranteeing a nonzero exact reading on every path with peak at least $A$ is therefore $\lfloor c/A\rfloor$. When $c/A$ is an integer, one fewer mark leaves just enough room to hide a peak of height $A$. Even if the observer chooses the next mark from earlier exact readings, the partition generated by an all-zero history admits the same counterexample. [Accumulated timing within a memory window](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-integrated-memory-partitions)
+Equal spacing minimizes $b_{\max}$ at $1/(n+1)$. For $0<A\le c$, the least number of marks guaranteeing a nonzero exact reading on every path with peak at least $A$ is therefore $\lfloor c/A\rfloor$. When $c/A$ is an integer, one fewer mark leaves just enough room to hide a peak of height $A$. Even if the observer chooses the next mark from earlier exact readings, the partition generated by an all-zero history admits the same counterexample. [Accumulated timing within a memory window](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
 
 For example, at $S=1/2,A=1/20$ four equally spaced interior marks can miss the excursion. Five equally spaced interior marks guarantee $|F|\ge1/120$ at some mark. At each mark make $N$ independent coherent probes with phase gain $\theta=4\pi$, giving conditional dark-port probability $\sin^2(2\pi F)$. Since $|F|\le1/4$, the probability of zero counts at all marks is at most $[1-\sin^2(\pi/60)]^N$. This bound assumes a calibrated phase reference and known mean rate.
 
@@ -850,4 +942,4 @@ $$
 $$
 This includes any observation depending only on the current discrepancy, at any gain and under any independent zero preparation. If the two-block profile repeats periodically, an observer can make several readings at fixed offsets from one anonymous uniform start. The second periodic profile is a translate of the first by $1/3$, so even the joint law of all the ordered readings agrees. This multiple-time statement uses the repeated preparation.
 
-Retaining the initial pole as a time mark gives a decisive test. At $u=1/3$ the first path has $F=0$ and the second $F=1/30$. Drive the mean-rate reference and moving clock with the same selected ordinate and use phase gain $\theta=30\pi$. The ideal balanced recombiner gives respective dark-port probabilities $\sin^2(\theta F/2)$ of $0$ and $1$. The pole mark specifies which pair of events the observer compares. [Accumulated timing discrepancy](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-integrated-memory-partitions)
+Retaining the initial pole as a time mark gives a decisive test. At $u=1/3$ the first path has $F=0$ and the second $F=1/30$. Drive the mean-rate reference and moving clock with the same selected ordinate and use phase gain $\theta=30\pi$. The ideal balanced recombiner gives respective dark-port probabilities $\sin^2(\theta F/2)$ of $0$ and $1$. The pole mark specifies which pair of events the observer compares. [Accumulated timing discrepancy](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)

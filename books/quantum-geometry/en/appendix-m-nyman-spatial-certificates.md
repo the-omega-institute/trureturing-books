@@ -457,6 +457,69 @@ $$
 The interval maximum is attained at the vertex exposed by $n=(1,3,-3)$. Both budgets use exactly the same $\widehat q^{\mathrm{Lap}}$ and Gram inverse. The shared-kernel trace itself is approximately $0.29061547$, rounded to eight decimal places. The single-panel trace exceeds $2/5$, and allocating $t_i=1/4$ also gives a larger value than $\mathcal E_4^{\mathrm{Lap}}$: the improvement depends on preserving the local correlations and choosing the allocations. None of these values is the actual anchor error.
 
 
+**The quartic residue kernel has an exact worst energy (manual derivation).** The complete shared-error set has an exact worst energy at the first Gram cutoff. For $J=1$, retain the polynomial $D$ above and write
+
+$$
+\begin{aligned}
+g(x)&=(1-x+x^2)(1-x^2+x^4),&
+V(x)&=g(x)Q(x),\\
+Q(x)&=\begin{pmatrix}
+(1+x^2)(1+x+x^2)/2\\
+(1+2x)(1+x)(1+x^2)/3\\
+(1+2x+3x^2)(1+x+x^2)/4
+\end{pmatrix},\\
+\mathcal C_D&=\left\{\int_0^1D(x)V(x)\xi(x)\,dx:
+                  \xi:[0,1]\to\mathbb R\text{ measurable},\ |\xi|\le1\right\},&
+b_D&=\int_0^1D(x)V(x)\,dx.
+\end{aligned}
+$$
+
+Both factors of $g$ are at least $3/4$ on $[0,1]$, so $g>0$. Hence the support in any direction $n$ is $\int_0^1Dg|n^{\top}Q|\,dx$: choose $\xi=\operatorname{sgn}(n^{\top}Q)$ to attain it. Its sign changes are governed by a polynomial of degree at most four. For the actual inverse $\mathsf J_4$, an additional positivity removes even this root calculation.
+
+Let $a(x)=(1,x,x^2,x^3,x^4)^{\top}$ and let $U$ be the rational coefficient matrix defined by $Q(x)=Ua(x)$. Direct multiplication gives
+
+$$
+C:=U^{\top}\mathsf J_4U
+ =\frac19\begin{pmatrix}
+18&18&18&6&12\\
+18&72&72&78&48\\
+18&72&180&150&84\\
+6&78&150&146&76\\
+12&48&84&76&44
+\end{pmatrix}.
+$$
+
+Every entry is positive. For $e\in\mathcal C_D$, put $\mu_i=\int_0^1Dg x^i\xi\,dx$ and $\tau_i=\int_0^1Dg x^i\,dx$ for $0\le i\le4$. Then $e=U\mu$, $b_D=U\tau$, and $|\mu_i|\le\tau_i$. Entrywise positivity therefore gives
+
+$$
+\begin{aligned}
+e^{\top}\mathsf J_4e
+ &=\sum_{i,j=0}^4C_{ij}\mu_i\mu_j
+ \le\sum_{i,j=0}^4C_{ij}\tau_i\tau_j
+ =b_D^{\top}\mathsf J_4b_D,\\
+\max_{e\in\mathcal C_D}e^{\top}\mathsf J_4e
+ &=b_D^{\top}\mathsf J_4b_D
+ =:\mathcal K_D.
+\end{aligned}
+$$
+
+The choices $\xi\equiv1$ and $\xi\equiv-1$ attain the bound. This proves the maximum over the shared-error set, rather than only a matrix majorant; the true kernel error is one particular member of that set. All five moments and $\mathcal K_D$ are rational for every fixed $N,L$. The actual $M=4$ inverse is essential to this positive coefficient calculation; positive semidefiniteness alone does not imply entrywise positivity.
+
+For the preceding $N=L=0$ example, exact integration gives
+
+$$
+\begin{aligned}
+b_D&=\left(\frac{1670604911}{11174042880},
+           \frac{700643407}{4190266080},
+           \frac{1224383071}{7449361920}\right)^{\top},\\
+\mathcal K_D
+ &=\frac{17674711289416249763}{70233319284794265600}
+ <\frac{13}{50}<\mathcal H_4<\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+Here $\mathcal H_4$ uses the four panels and allocations displayed above. The exact shared-set maximum is approximately $0.25165707$, rounded to eight decimal places. This improves the certificate with precisely the same anchor midpoint; it does not evaluate the actual anchor error.
+
 **One fewer normal plane leaves thirty-one energy comparisons.** Delete $d_1^\perp$ from the old arrangement. The other planes restrict to seven distinct lines in that plane: their last two normal coordinates follow $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$. Seven central lines have $14$ regions. Adding a plane creates as many regions as its restriction arrangement has, so deletion leaves $76-14=62$ regions, or $31$ antipodal pairs. A direct count gives the same result: the new arrangement has $18$ intersection axes, of which $9,6,3$ belong to $2,3,4$ planes, respectively, hence $2+2[9+2\cdot6+3\cdot3]=62$ regions. Apply the next section's normal construction to $d_2,\ldots,d_{11}$ alone to obtain at most $31$ energy values; vanishing coefficients remain allowed. The old $38$-entry table also remains valid, with extra candidates.
 
 ## M.6.2 Enumerating every vertex through normal planes
@@ -656,6 +719,22 @@ $$
 $$
 
 Here $\mathcal E_\infty^{\mathrm{shared}}$ denotes the minimum in the preceding line. Both energy bounds control the same actual anchor error, so the energy splitting and finite-stopping argument apply with $\mathcal E_M^{\mathrm{shared}}$ in place of $\mathcal E_M^{\mathrm{sp}}$. Use the same formula for the Gram cutoff with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$. The limiting value is a certified upper bound, not necessarily the actual energy or the exact shared-error maximum. The original precision guarantee still applies because the minimum cannot exceed $\mathcal E_M^{\mathrm{Lap}}$. Altering $N,L$ changes the midpoint and requires recomputing $\mathcal F_M$; changing the partition or allocations also requires fixing the new data before invoking monotonicity.
+
+
+For the same fixed $D$, inverse order gives $\mathsf J_M\preceq\mathsf J_4$, so $\mathcal K_D$ is also a valid anchor-energy bound for every $M\ge4$. Define
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{pos}}
+ &:=\min\{\mathcal E_M^{\mathrm{shared}},\mathcal K_D\},&
+\mathcal S_M^{\mathrm{pos}}
+ &:=\mathcal E_M^{\mathrm{pos}}+\vartheta_M\mathcal F_M,\\
+\mathcal S_M^{\mathrm{pos}}
+ &\downarrow\min\{\mathcal E_\infty^{\mathrm{shared}},\mathcal K_D\}.
+\end{aligned}
+$$
+
+With the anchor fixed, $\mathcal K_D$ is independent of $M$, so taking this minimum preserves monotonicity. Use the same finite-stopping formula with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$. The exact maximum identity concerns $\mathsf J_4$; at larger Gram cutoffs this argument uses an inverse-order upper bound. As $N,L\to\infty$, $\int_0^1D\,dx\to0$, so the five nonnegative moments and $\mathcal K_D$ tend to zero, eventually providing a positive anchor margin for every positive tolerance. After changing precision, recompute the midpoint and $\mathcal F_M$, then fix the data before using the stopping formula.
 
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="Tail enclosures for the same Gram matrix (Manual derivation)"}

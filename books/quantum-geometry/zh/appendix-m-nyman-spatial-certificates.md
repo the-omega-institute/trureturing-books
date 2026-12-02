@@ -457,6 +457,69 @@ $$
 区间最大值在由 $n=(1,3,-3)$ 暴露的顶点达到。两个预算使用完全相同的 $\widehat q^{\mathrm{Lap}}$ 和 Gram 逆矩阵。共享核迹本身约为 $0.29061547$，四舍五入到八位小数。单段积分的迹超过 $2/5$，而分配 $t_i=1/4$ 所得值也大于 $\mathcal E_4^{\mathrm{Lap}}$：改进依赖保留分段内的相关性并选择分配量。这些数值都不是真实锚误差。
 
 
+**四次余数核的最坏能量可精确求出（手工推导）。** 在首个 Gram 截断处，可以精确求出整个共享误差集合的最坏能量。取 $J=1$，保留上面的多项式 $D$，写成
+
+$$
+\begin{aligned}
+g(x)&=(1-x+x^2)(1-x^2+x^4),&
+V(x)&=g(x)Q(x),\\
+Q(x)&=\begin{pmatrix}
+(1+x^2)(1+x+x^2)/2\\
+(1+2x)(1+x)(1+x^2)/3\\
+(1+2x+3x^2)(1+x+x^2)/4
+\end{pmatrix},\\
+\mathcal C_D&=\left\{\int_0^1D(x)V(x)\xi(x)\,dx:
+                  \xi:[0,1]\to\mathbb R\text{ measurable},\ |\xi|\le1\right\},&
+b_D&=\int_0^1D(x)V(x)\,dx.
+\end{aligned}
+$$
+
+$g$ 的两个因子在 $[0,1]$ 上均至少为 $3/4$，故 $g>0$。因此，任意方向 $n$ 的支撑值为 $\int_0^1Dg|n^{\top}Q|\,dx$：取 $\xi=\operatorname{sgn}(n^{\top}Q)$ 即可达到。符号变化由次数至多为四的多项式控制。对实际逆矩阵 $\mathsf J_4$，另一个正性使求根也可以省去。
+
+令 $a(x)=(1,x,x^2,x^3,x^4)^{\top}$，以 $Q(x)=Ua(x)$ 定义有理系数矩阵 $U$。直接相乘得到
+
+$$
+C:=U^{\top}\mathsf J_4U
+ =\frac19\begin{pmatrix}
+18&18&18&6&12\\
+18&72&72&78&48\\
+18&72&180&150&84\\
+6&78&150&146&76\\
+12&48&84&76&44
+\end{pmatrix}.
+$$
+
+每个条目都为正。对 $e\in\mathcal C_D$，令 $\mu_i=\int_0^1Dg x^i\xi\,dx$、$\tau_i=\int_0^1Dg x^i\,dx$，其中 $0\le i\le4$。则 $e=U\mu$、$b_D=U\tau$，且 $|\mu_i|\le\tau_i$。逐项正性给出
+
+$$
+\begin{aligned}
+e^{\top}\mathsf J_4e
+ &=\sum_{i,j=0}^4C_{ij}\mu_i\mu_j
+ \le\sum_{i,j=0}^4C_{ij}\tau_i\tau_j
+ =b_D^{\top}\mathsf J_4b_D,\\
+\max_{e\in\mathcal C_D}e^{\top}\mathsf J_4e
+ &=b_D^{\top}\mathsf J_4b_D
+ =:\mathcal K_D.
+\end{aligned}
+$$
+
+取 $\xi\equiv1$ 或 $\xi\equiv-1$ 即达到此界。这求出了共享误差集合上的最大值，而不仅是矩阵上界；真实核误差只是该集合中的一个成员。对每组固定的 $N,L$，五个矩与 $\mathcal K_D$ 都是有理数。此处系数正性的计算用到了实际的 $M=4$ 逆矩阵；半正定本身并不蕴含逐项为正。
+
+对前述 $N=L=0$ 例，精确积分给出
+
+$$
+\begin{aligned}
+b_D&=\left(\frac{1670604911}{11174042880},
+           \frac{700643407}{4190266080},
+           \frac{1224383071}{7449361920}\right)^{\top},\\
+\mathcal K_D
+ &=\frac{17674711289416249763}{70233319284794265600}
+ <\frac{13}{50}<\mathcal H_4<\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+这里 $\mathcal H_4$ 采用上表的四个区间及分配量。共享集合的精确最大值约为 $0.25165707$，保留小数点后八位。这在完全相同的锚点中点下改进了证书，并未求出真实锚点误差。
+
 **少一个法平面，只需三十一次能量比较。** 在旧排列中删去 $d_1^\perp$。其余平面在该平面上的截线只有七条不同直线：法向量的后二坐标分别沿 $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$。七条中心直线分出 $14$ 个区域；逐平面添加时的新区域数等于限制排列的区域数，故删去后剩 $76-14=62$ 个区域，成 $31$ 对相反区域。也可直接计数：新排列有 $18$ 条交轴，其中 $9,6,3$ 条分别属于 $2,3,4$ 个平面，故区域数为 $2+2[9+2\cdot6+3\cdot3]=62$。用下节同一法向量构造、只保留 $d_2,\ldots,d_{11}$，即得到至多 $31$ 个能量值；系数为零时仍然适用。旧的 $38$ 项表也仍有效，只会保留额外候选。
 
 ## M.6.2 用法平面枚举全部顶点
@@ -656,6 +719,22 @@ $$
 $$
 
 其中 $\mathcal E_\infty^{\mathrm{shared}}$ 表示上一行的最小值。两项能量界控制同一个真实锚误差，因此能量分拆与有限停止论证可直接将 $\mathcal E_M^{\mathrm{sp}}$ 换为 $\mathcal E_M^{\mathrm{shared}}$；在 Gram 截断公式中使用 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$ 即可。极限值是已证上界，未必等于真实能量或共享误差集合上的精确最大值。最小值不超过 $\mathcal E_M^{\mathrm{Lap}}$，故原有精度保证仍然成立。改动 $N,L$ 会改变中点，须重算 $\mathcal F_M$；改动分割或分配量后，也须先固定新数据才能使用单调性。
+
+
+对同一固定的 $D$，逆序性给出 $\mathsf J_M\preceq\mathsf J_4$，故 $\mathcal K_D$ 也是所有 $M\ge4$ 的有效锚点能量上界。定义
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{pos}}
+ &:=\min\{\mathcal E_M^{\mathrm{shared}},\mathcal K_D\},&
+\mathcal S_M^{\mathrm{pos}}
+ &:=\mathcal E_M^{\mathrm{pos}}+\vartheta_M\mathcal F_M,\\
+\mathcal S_M^{\mathrm{pos}}
+ &\downarrow\min\{\mathcal E_\infty^{\mathrm{shared}},\mathcal K_D\}.
+\end{aligned}
+$$
+
+固定锚点时，$\mathcal K_D$ 与 $M$ 无关，因此取此最小值保留单调性。沿用上面的有限停止式，改取 $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$ 即可。精确最大值等式针对 $\mathsf J_4$；在更大的 Gram 截断处，此处用的是逆序上界。当 $N,L\to\infty$ 时，$\int_0^1D\,dx\to0$，于是五个非负矩与 $\mathcal K_D$ 均趋零，任意正容差最终都有正锚点余量。精度改变后仍须重新计算中点与 $\mathcal F_M$，再固定数据使用停止式。
 
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="同一 Gram 矩阵下的尾部包络（手工推导）"}

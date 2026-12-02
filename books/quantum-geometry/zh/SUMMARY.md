@@ -301,6 +301,7 @@
       - [E.8.1.17 公共边的局部稳定性](appendix-e-s08-s01-s16-round-k4-local-stability.md)
       - [E.8.1.18 有限页能以多快的速度逼近固定边半径](appendix-e-s08-s01-s17-critical-exponent.md)
         - [E.8.1.18.1 四张末组页的衰减阶](appendix-e-s08-s01-s18-s01-four-terminal.md)
+        - [E.8.1.18.2 正七边形八页书在临界点达到固定边半径](appendix-e-s08-s01-s18-s02-planar-heptagon.md)
     - [E.8.2 玻恩权重、动力学与系综](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 轨道、观察者与复结构](appendix-e-s08-s03-orbits-and-structure.md)
 - [附录 F 排除球、面极性与自旋因子定向分类](appendix-f.md)
