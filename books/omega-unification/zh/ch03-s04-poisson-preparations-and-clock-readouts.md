@@ -144,7 +144,25 @@ $$
 
 <a id="ou-native-hopf-optical-fiber-return"></a>
 
-[旋子终点、绕数与钟相位](ch03-s04-optical-hopf-fiber-return.md)。
+**沿霍普夫底球面绕一圈回到起点后，旋子也回到了初态吗？** §38.18 把旋子投到球面方向。这次把上例的三角形画在霍普夫底球面。写 $z=(z_1,z_2)\in S^3\subset\mathbb C^2$，取投影 $\pi(z)=(2\Re(\bar z_1z_2),2\Im(\bar z_1z_2),|z_1|^2-|z_2|^2)$，纤维作用为 $z\mapsto e^{i\chi}z$。定义一形式 $\eta=\Im(\bar z_1dz_1+\bar z_2dz_2)$。在北极邻域写 $z=e^{i\chi}(\cos(\theta/2),e^{i\varphi}\sin(\theta/2))$，便有
+
+$$
+\eta=d\chi+\tfrac12(1-\cos\theta)d\varphi,\qquad
+d\eta=\tfrac12\pi^*\omega ,
+$$
+
+其中 $\omega$ 是单位球面上向外定向的面积形式。球面总面积为 $4\pi$。若 $\xi\ne0$，全局光滑的一形式 $\beta$ 无法在整个底球面满足 $d\beta=\xi R^2\omega$，因为闭曲面上恰当二形式的积分为零。旋子三球面上则有全局光滑的 $2\xi R^2\eta$。
+
+`MODEL` 在旋子空间为导引光另选空间度量 $h=R^2\pi^*g_{S^2}+L^2\eta^2$ 和偏移形式 $\beta=2\xi R^2\eta$，其中 $g_{S^2}$ 为单位底球度量，$L>2c|\xi|R^2$。探针的时空度量为 $-c^2(dt-\beta)^2+h$。沿正向三角圈 $B,A,C,B$ 作水平提升，即要求 $\eta=0$。由上式积分及斯托克斯公式，终态比初态多一个相位 $-E/2$（模 $2\pi$），其中 $E$ 为上例的球面角超。补一段沿纤维单调走过 $\Phi_m=E/2+2\pi m$ 的路线，就回到同一个带符号旋子，$m\in\mathbb Z$。在同一起点同时发出两束光，沿这条完整导路相向传播。出发钟只登记两束光分别完成指定路线后的到达时刻，包括预定的全部纤维圈数。即使光束提前经过接收器，也让它继续走完。所测正向减反向的时差及两者平均时长为
+
+$$
+\Delta\tau_m=4\xi R^2\Phi_m,\qquad
+\bar T_m=\frac{R(2a+d)+L|\Phi_m|}{c}.
+$$
+
+纤维绕数 $m$ 每增加一，投影导路相同，正向减反向的完成时差变化量为 $8\pi\xi R^2$。平均时长公式采用了指定的水平段和纤维段。
+
+`ARGUED` 用书中经典 RH 输入的一对零点纵坐标 $\pm\gamma$（$\gamma>0$）标记同一时差。设增益 $g$ 把时差换算为谱变量。正高度的复相位 $e^{ig\gamma\Delta\tau_m}$ 对所有绕数相同，当且仅当 $4g\gamma\xi R^2\in\mathbb Z$。例如 $\xi\ne0$ 时取 $g=(4\gamma|\xi|R^2)^{-1}$，相位为 $e^{i\,\operatorname{sgn}(\xi)E/2}$。对正、负纵坐标对应的复相位取等权平均，得到 $\cos(E/2)$。取 $\tan(a/2)=1/2$，同一仪表对每个 $m$ 都读到 $4/\sqrt{17}$，而出发钟仍能分辨绕数。这个数值依赖探针的耦合和增益标定。
 
 <a id="ou-native-hopf-optimal-return-cut"></a>
 
@@ -218,7 +236,25 @@ $$
 
 <a id="ou-native-radar-moving-clock-inverse"></a>
 
-[导路上的反演与稳定性](ch03-s04-radar-clock-inversion.md)。
+**在光路上添一只可带回来的钟，能恢复沿途的钟速吗？** `MODEL` 从 $p$ 沿一条固定的无自交导路布置一族可即时反光的终点。每次比较同一条路线从 $p$ 到 $q$ 的一段。一次反光事件的去程发射和回程接收都由起点钟记时，读数为 $\tau_e,\tau_r$。定义雷达距离 $r=c(\tau_r-\tau_e)/2$ 和雷达时间 $s=(\tau_r+\tau_e)/2$。沿路积分未来光段公式，并统一起点钟的零时刻，得到
+$$
+r=N(p)\int_p^q\frac{ds_h}{N},\qquad
+s=N(p)\left(t-\int_p^q\beta\right).
+$$
+反向时 $\beta$ 变号，因此在这条导路张成的二维时空上，度量化为 $f(r)^2(-c^2ds^2+dr^2)$，其中 $f(r)=N(q)/N(p)$。
+
+`ARGUED` 把一只理想随行钟以固定雷达速度 $|dr/ds|=v$ 送到距离 $r$ 后原路送回，$0<v<c$。假定转向所用的时间可忽略。设它从出发到返回的读数增量为 $C(r)$。由固有时沿世界线积分，
+$$
+C(r)=A\int_0^r f(x)\,dx,\qquad A=\frac{2}{v}\sqrt{1-v^2/c^2},\qquad f(r)=C'(r)/A .
+$$
+例如 $v=3c/5$ 且 $f(r)=1+kr>0$ 时，$C(r)=8(r+kr^2/2)/(3c)$。各趟雷达回波都给出相同的往返光时 $2r/c$，随行钟读数中的二次项则测出 $k$。
+
+当每趟 $C$ 的绝对读数误差至多为 $\epsilon$，且 $f$ 对雷达距离的利普希茨常数至多为 $H$，在能取到 $r\pm h$ 的内点，用两趟读数作差可得
+$$
+\left|\frac{C_{\rm obs}(r+h)-C_{\rm obs}(r-h)}{2hA}-f(r)\right|
+\le \frac{\epsilon}{Ah}+\frac{Hh}{2}.
+$$
+后一项是区间内 $H|x-r|$ 的平均值。若 $H,\epsilon>0$ 且可达到所需间距，取 $h=\sqrt{2\epsilon/(AH)}$ 给出误差上界 $\sqrt{2\epsilon H/A}$。恢复的是这条导路上相对于起点钟的静止钟速。所需额外观测为随行钟在不同折返点的实际累计读数。
 
 <a id="ou-native-radar-optimal-clock-error"></a>
 
