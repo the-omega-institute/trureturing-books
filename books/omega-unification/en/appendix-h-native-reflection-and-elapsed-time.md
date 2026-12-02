@@ -138,6 +138,10 @@ blocking and stopping preserve this pathwise bound when the observation is fixed
 The [complete finite-range proof and native instantiation](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
 give the exact sampling hypotheses, signed acute guard, and scope for body registration and interpolation.
 
+Can an observer start a tick anywhere while timing one continuous pointer? Take the positive zeros with indices $1,2,6,7,11$ and their prime-two phases $z_j$ with weights satisfying $E z=E z^2=0$. Each tick waits with probability one half and otherwise takes the phase difference of two independent draws. Write $U_t$ for the circle-valued pointer, $T$ for the tick length, and $R_t=U_{t+T}\bar U_t$ for the increment over a sliding tick. Suppose every starting time gives the same phase-difference law, whose support $D$ contains only twenty-one points. With probability one, the increments $R_t$ at all rational starting times belong to $D$. A continuous visible pointer then has continuous sliding increments, which must keep one random value $A$ along the entire time axis.
+
+The first harmonic over two ticks is now $E A^2=1/2$. Repeating the whole tick independently gives $(E A)^2=1/4$. When readings are taken only at a predetermined clock edge, one may move at constant speed along a fresh, independently sampled short arc in each interval and reproduce the independent ticks exactly. Moving the starting time uniformly across a tick usually makes the window straddle two arcs with different angular velocities. For the actual five station weights, the sliding increment lies outside $D$ with probability about $0.610721$. Even on the same circle, retaining the position of the clock edge changes the predicted reading. [Five-station law, sliding time window, and speed-limited error bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334353954)
+
 **The quotient transition of the boundary observation.** The [complete registration-fiber proof](appendix-a-actual-body-transport.md#ou-boundary-native-observation) shows that for every strictly positive acute weight and finite $n\ge1$, this full rational kernel $P^n$ fails strong lumpability and the boundary observation of the specified full-support stationary law is non-Markov. The same proof retains the lumpable twelve-Hurwitz-ray exception and the almost-everywhere Markov factor for the real Haar preparation. With addresses and the actual acute raw clocks retained, the coarsest refinement is projective equality, by the complete [guarded return tomography argument](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state).
 
 <a id="ou-raw-duration-coarsening-detail"></a>
@@ -641,7 +645,7 @@ Approximate $h$ by these polynomials in that $L^2$ norm.
 Stationarity gives the same approximation error at every positive and reflected test time;
 Cauchy–Schwarz makes the finitely many reflection products converge.
 A sufficiently good finite-degree approximation retains a strictly negative pairing.
-No continuity of the jump paths is required.
+No continuity of the jump paths is required. On a fixed known complete orbit, the [uniform finite certificate](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-certificate) extends this affine proof to prespecified times, coefficient, and geometric negative margin, with a lawful body polynomial, readout/timing errors, and independent whole-record confidence bounds. Arbitrary orbit mixtures retain the existence scope proved here.
 
 **An explicit negative value in the reversible exception.** On the rational-unit carrier the exception consists of twelve Hurwitz rays.
 Set $h_H(x)=1_{\{x=[1]\}}$, which vanishes on every other native orbit.

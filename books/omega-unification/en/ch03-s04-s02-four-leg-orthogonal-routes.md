@@ -698,6 +698,17 @@ $$
 
 Indeed $\cos a\cos b=\cos c$, and the product-to-sum identity gives $\cos(a-b)=2\cos c-\cos L$. At fixed $c$, split the log cost continuously between the two legs. The sum of their lengths is greatest at the equal split by strict concavity of the inverse log cost, and approaches $c$ when one leg shrinks. At the upper end the inverse has square-root sensitivity: if $L=L_*-h$ with $h\downarrow0$, then $D\sim\sqrt{2\sin(L_*)h}$. Thus the time measurement resolves the unordered leg lengths with a loss of precision near the equal split.
 
+When both legs exceed a quarter circle, the same product-to-sum identity also determines how leg errors vary with the two readings. Label their angular lengths $P,Q$ in decreasing order. Timing at a known constant speed gives $L=P+Q$, and the endpoint directions give the central angle $\eta=\arccos(\cos P\cos Q)$. For example, $L=3\pi/2$ and $\cos\eta=\sqrt3/4$ give $\cos(P-Q)=\sqrt3/2$, hence $P=5\pi/6$ and $Q=2\pi/3$.
+
+::: {.theorem #thm-ou-obtuse-clock-inverse title="Recovering two spherical legs from their total length and endpoint angle" lean="D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.inverse_order D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.sharp_box"}
+Assume $\pi/2<Q\le P<\pi$ and let $D=\arccos(2\cos\eta-\cos L)$. Then $(P,Q)=((L+D)/2,(L-D)/2)$. Within this domain, increasing both readings weakly increases $P$ and weakly decreases $Q$. Both leg inequalities are strict whenever at least one reading increases strictly.
+Take two admissible pairs $(P_l,Q_l),(P_u,Q_u)$ with readings $L_l\le L_u$, $\eta_l\le\eta_u$. Each point of the closed rectangle $[L_l,L_u]\times[\eta_l,\eta_u]$ has a unique admissible inverse. The two given corners belong to the rectangle and attain all four bounds $P_l\le P\le P_u$, $Q_u\le Q\le Q_l$. In maximum absolute coordinate error, the coordinatewise midpoint of the two corner routes attains the least worst-case error $R=(P_u-P_l)/2$. For every real $r$, a real pair estimates every route within error $r$ exactly when $r\ge R$. All optimal estimates have the form $((P_l+P_u)/2,y)$ with $Q_l-R\le y\le Q_u+R$. This interval has length $L_u-L_l$.
+:::
+
+::: proof
+The product-to-sum identity gives $\cos(P-Q)=2\cos\eta-\cos L$. On the obtuse branch, increasing the readings weakly increases the leg difference. The sum then bounds the longer leg from below, and the two negative leg cosines bound the shorter leg from above. Fix a clock value $L$ in the rectangle and vary the longer leg from $L-Q_l$ to $L-Q_u$. The endpoint angle varies continuously through the target, and the inverse formula gives uniqueness. The longer leg spans at least as much as the shorter one. The two corners force the longer-leg estimate to its midpoint. The shorter-leg estimate can be any point in the intersection of the two radius-$R$ intervals. The full proof is checked by the Lean kernel.
+:::
+
 Even perfect timing leaves the placement of the middle vertex undetermined. Choose an order for $a,b$ and put $u=\cos a$, $w=\cos c$, $z=\cos b$. The orthogonal projection of $q$ onto the span of $p,r$ is the unique vector $q_\parallel$ there with inner products $u,z$. The possible perpendicular components form a circle in the complementary two-plane of radius
 
 $$
