@@ -41,6 +41,66 @@ Return to the [octant routes](#orthogonal-octant-frame-routes) on the unit two-s
 
 Among the $24$ orientation-preserving rotations of the coordinate axes, $8$ preserve this equivalence for all inputs and $16$ separate the routes. For each of the latter rotations the two readings on the accepted-record octant probe differ by $\pm\sin\phi$. The mean squared difference on the accepted signed-zero records is again between $0.50399$ and $0.50401$. The counting and gluing criterion are exact geometry. The average uses the conditional clock law. A path equivalence used to compose physical operations needs a specified set of observable quantities and allowed subsequent operations.
 
+<a id="orthogonal-comparison-equator-acceleration-limited-clock"></a>
+
+**If the clock must stop at the equator before returning, how far can it travel and how much proper time can it accumulate?** `MODEL` Use the [rational equatorial budget](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget). In an inertial laboratory in flat spacetime a clock is at rest at times $0,T/2,T$, at positions $0,d,0$. Its motion is confined to a line. Its proper acceleration has magnitude at most $a>0$ almost everywhere, with momentum absolutely continuous in laboratory time and instantaneous switches of acceleration allowed. Take $T>0$ and set $H=T/2$, $r=d/(cH)$ and $A=aT/(4c)$. With an instantaneous unrestricted turnaround the greatest proper-time ratio is $q=\sqrt{1-r^2}$.
+
+`ARGUED` Reset laboratory time to zero on each half, take the positive direction toward that leg's destination and put $u=\gamma v/c$. Then $v/c=u/\sqrt{1+u^2}$ and $|\dot u|\le a/c$. Rest at both ends gives the pointwise upper bound $|u(t)|\le b(t)=(a/c)\min(t,H-t)$. For $0\le h\le A$ put $u_h(t)=\min(h,b(t))$. Integration over the acceleration, cruise and deceleration intervals gives the normalized displacement and proper-time ratio on each leg,
+
+$$
+r(h)=\frac{h}{\sqrt{1+h^2}}+\frac{1/\sqrt{1+h^2}-1}{A},
+\qquad Q(h)=\frac{\operatorname{arsinh}h}{A}+\frac{1-h/A}{\sqrt{1+h^2}}.
+$$
+
+The peak $h$ corresponds to speed $ch/\sqrt{1+h^2}$. Since $r'(h)=(1-h/A)/(1+h^2)^{3/2}$, the function $r(h)$ increases strictly from zero to $r(A)=(\sqrt{1+A^2}-1)/A$. This is also the farthest reachable equator since $u_A=b$ gives the largest forward velocity at every time. The [earliest rest-to-rest arrival](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes) gives the same feasible range $0\le r\le r(A)<1$. For feasible $r$, choose the unique $h$ with $r(h)=r$. At each time the maximum of $(1+hu)/\sqrt{1+u^2}$ over $u\le b(t)$ is attained at $u_h(t)$. Its integral is proper time plus $h$ times displacement divided by $c$. The displacement is fixed. Reversing this motion on the return leg therefore attains the greatest round-trip proper-time ratio $Q_a(r)=Q(h)$, giving elapsed proper time $TQ_a(r)$.
+
+Take $\nu=1/3$, so $r=3/5$. The smallest acceleration limit permitting this excursion satisfies $aT/c=8r/(1-r^2)=15/2$, giving $h=A=15/8$. The maximum proper-time ratio is $8\log(4)/15\simeq0.73936$. The ideal instantaneous reversal gives $4/5$. This difference can be tested with a traveling clock while the laboratory time budget and the midpoint event are held fixed.
+
+<a id="orthogonal-comparison-equator-bounded-clock-range"></a>
+
+**Which proper times can a traveling clock attain under the same acceleration cap and equatorial budget?** `MODEL` Keep the [three rest events](#orthogonal-comparison-equator-acceleration-limited-clock) and require monotone motion toward the destination on each straight half-trip, allowing time at rest. Write $H=T/2$, $A=aH/(2c)>0$, $r=d/(cH)$ and $B(s)=s/\sqrt{1+s^2}$. Accelerating from rest to momentum parameter $s$ at the allowed limit and decelerating to rest at the opposite limit consumes a fraction $s/A$ of the leg. The two ramps contribute normalized displacement $D(s)=(\sqrt{1+s^2}-1)/A$ and fractional proper-time loss $F(s)=(s-\operatorname{arsinh}s)/A$ relative to laboratory time on the leg.
+
+`ARGUED` For $0<r\le D(A)$ put $h=\sqrt{(1+Ar)^2-1}$. Let $p$ be the cruise parameter of the preceding maximum-time schedule, determined by $D(p)+(1-p/A)B(p)=r$. The attainable round-trip proper-time ratios fill the closed interval
+$$
+1-F(h)\ \le\ \frac{\tau}{T}\ \le\ Q(p)
+=\frac{\operatorname{arsinh}p}{A}+\frac{1-p/A}{\sqrt{1+p^2}} .
+$$
+For the lower bound, let $k$ be the peak momentum parameter on one leg. For any continuous nonnegative $f$ on $[0,k]$, split at the first time the peak is reached. On each portion, $\int f(u)|\dot u|\,dt\ge\int_0^k f(s)\,ds$. The bound $|\dot u|\le2A/H$ thus gives the leg average $\langle f(u)\rangle\ge A^{-1}\int_0^k f(s)\,ds$. Taking $f=B$ yields $D(k)\le r$ and hence $k\le h$. Set $g(s)=s/(\sqrt{1+s^2}+1)$, so $gB=1-1/\sqrt{1+s^2}$ is the instantaneous clock loss. Taking $f(s)=[g(k)-g(s)]B(s)$ bounds the average loss above by $F(k)+(r-D(k))g(k)$. Its derivative with respect to $k$ is $(r-D(k))g'(k)\ge0$, so the loss is at most $F(h)$.
+
+For each $p\le k\le h$, use the two saturated ramps, cruise at their peak $k$ for a fraction $C=(r-D(k))/B(k)$ of the leg, and spend the remaining time at rest. Since $D(k)\le r$ and $D(k)+(1-k/A)B(k)$ increases with $k$, the cruise fraction satisfies $0\le C\le1-k/A$. The resulting clock ratio varies continuously from $Q(p)$ to $1-F(h)$. Repeating the schedule on the return gives every value in the interval. At $r=0$ the clock stays at rest. At $r=D(A)$ the endpoints coincide and both saturated ramps occupy the whole leg.
+
+`CERT` Take $A=13/9$ and $r=6/13$. The maximum- and minimum-time legs reach peak speeds $3c/5$ and $4c/5$, corresponding to $p=3/4$ and $h=4/3$. Their respective clock ratios are $(5+9\log2)/13$ and $(1+9\log3)/13$. Send two clocks on the same trip. Give one the maximum-time leg outbound and the minimum-time leg home, and interchange the schedules for the other. Place the rest interval of each minimum-time leg before departure so both clocks arrive at rest at the equator at the stated event. At the final reunion they both read $T(6+9\log6)/26$. At the equatorial meeting they differ by $T[4-9\log(3/2)]/26\simeq0.013493T$.
+
+<a id="orthogonal-comparison-right-rail-equal-clock-threshold"></a>
+
+**How soon can a clock on a diagonal rail and one on a right-angle rail arrive together with equal readings?** `MODEL` In an inertial laboratory in flat spacetime the diagonal rail has length $\sqrt2\,\ell$, and the other rail consists of two perpendicular straight legs, each of length $\ell>0$. Both clocks depart at rest at the same event and reunite at rest at the same endpoint at laboratory time $T$. Their proper acceleration has magnitude at most $a$. Motion is monotone on each leg and time at rest is allowed. The clock on the bent rail must stop at the corner, with its corner arrival time free. [Attainable clock interval on one leg](#orthogonal-comparison-equator-bounded-clock-range)
+
+`ARGUED` For a leg of length $\ell$ and duration $H$, write $x=a\ell/(2c^2)$ and $S=aH/c$. Measure clock loss $H-\tau$ in units of $2c/a$. Its maximum is $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$. For the minimum let $z$ be the hyperbolic tangent of half the peak cruise rapidity. Expressing the acceleration, cruise and deceleration solution in this parameter gives
+$$
+S_x(z)=\frac{x}{z}+(x+2)z,\qquad J_x(z)=(x+2)z-2\operatorname{artanh}z,\qquad
+0<z\le z_0=\sqrt{\frac{x}{x+2}} .
+$$
+Here $J_x$ is the minimum loss. As the available duration $S$ grows, $z$ decreases and $dJ_x/dS=-z^2/(1-z^2)$ strictly increases. The loss is strictly convex in duration. Since the two legs have equal lengths, giving each $T/2$ uniquely maximizes the proper time on the bent rail.
+
+Put $S=aT/(2c)$ and take $S=S_x(z)$. Both routes are feasible for $S\ge S_{\min}=2\sqrt{x(x+2)}$. The diagonal needs only $2\sqrt{\sqrt2 x(\sqrt2 x+2)}<2S_{\min}$ units of $c/a$. The loss interval on the bent rail is $[2J_x(z),2F(x)]$, all of it attainable with the equal split. The largest loss on the diagonal is $F(\sqrt2 x)<2F(x)$, since $F'(x)=\sqrt{x/(2+x)}$ gives $F(kx)<k^{3/2}F(x)$ for $k>1$. The diagonal can attain its largest loss at every feasible duration by adding rest time. Once the lower end of the bent-rail interval falls to or below that loss, the bent rail can attain the very same value. Thus equal readings are possible exactly when $2J_x(z)\le F(\sqrt2 x)$. The equality defines a unique $z_*$ because $J_x$ increases from zero to $F(x)$. Throughout $S_{\min}\le S<S_x(z_*)$ both clocks can reach the reunion event, yet even the largest reading on the bent rail falls below the smallest one on the diagonal.
+
+`CERT` At $x=1/4$, $S_{\min}=1.5$ and $1.64220<S_x(z_*)<1.64221$. The critical equation brackets $z_*$ between $0.21638873$ and $0.21638875$.
+
+`ARGUED` Shortening the rails leaves a relative time gap. As $x\downarrow0$, expanding at $z=yz_0$ gives $2J_x(yz_0)/F(x)\to3y-y^3$ uniformly on $0\le y\le1$, while $F(\sqrt2 x)/F(x)\to2^{3/4}$. Let $y_*\in(0,1)$ be the unique solution to $3y_*-y_*^3=2^{3/4}$. The earliest possible equal reading $T_*$ divided by the earliest feasible arrival $T_{\min}$ on the bent rail tends to $(y_*+1/y_*)/2\simeq1.09171347$. This ratio applies to straight rails with a finite proper acceleration bound and mandatory rest at the corner.
+
+<a id="orthogonal-comparison-right-rail-midtime-clock-rate"></a>
+
+**When the diagonal and bent rails first allow equal endpoint readings, can a further clock reading distinguish the paths?** `MODEL` In the [first-equality experiment](#orthogonal-comparison-right-rail-equal-clock-threshold) take $x=a\ell/(2c^2)=1/4$ and require equal readings at the reunion time $T_*$. The two legs on the bent rail must then use the unique maximum-proper-time schedule and equal durations. The diagonal must minimize proper time. Its momentum parameter $u=\gamma |v|/c$ rises from zero to $h=\sqrt{\sqrt2 x(\sqrt2 x+2)}$ at the maximum slope and falls to zero at the opposite limit, allowing waits at either endpoint. This follows from the equality conditions for the lower clock bound. Attaining $F(\sqrt2 x)$ requires reaching $h$, and the two saturated crossings already exhaust the available displacement. If the diagonal clock splits its wait equally between the endpoints, both cumulative readings at $T_*/2$ are exactly half their common terminal reading.
+
+`ARGUED` Use synchronized laboratory time tags to mark $[T_*/2-\Delta t,T_*/2+\Delta t]$. Each clock reports its proper-time increment divided by $2\Delta t$, so their rates can be compared at different spatial locations. Write $S=aT_*/(2c)$, $s=a(t-T_*/2)/c$, $w=a\Delta t/c$ and $m=2h-S$. The clock on the bent rail stops at the corner and has $u=|s|$ within the window if $w$ is below its peak momentum parameter. On the diagonal the peak can shift to $s=b$ with $|b|\le S-h$, giving $u=(h-|s-b|)_+$. For $0<w<\min(m,S-h)$ every diagonal schedule is moving throughout the window. Its rate $1/\sqrt{1+u^2}$ increases with $|s-b|$, so its average over the symmetric window is largest at $|b|=S-h$. The resulting values are
+$$
+B=\frac{\operatorname{arsinh}w}{w},\qquad D_{\max}
+=\frac{\operatorname{arsinh}(m+w)-\operatorname{arsinh}(m-w)}{2w},
+$$
+where $B$ is the rate on the bent rail and $D_{\max}$ is the attainable maximum on the diagonal.
+
+`CERT` Here $m\simeq0.18219494$, $S-h\simeq0.73000393$, and the peak momentum parameter on the bent rail exceeds $0.45$. Taking $w=1/10$ gives $B\simeq0.99834079$ and $D_{\max}\simeq0.98237534$. An absolute error strictly below $(B-D_{\max})/2\simeq0.00798273$ in the reported mean rate guarantees discrimination between the two routes. At equality the midpoint report fits both. If the laboratory time tags are exact and each of the two proper-time stamps has absolute error at most $\varepsilon$, the rate error is at most $\varepsilon/\Delta t$. The threshold applies to the specified preparation and exact terminal equality at $T_*$.
+
 ## Rational quarter turns and clock comparisons {#orthogonal-rational-quarter-turn-parity}
 
 `ARGUED` Allow each beat to use any unit axis with rational components in a fixed oriented orthonormal basis. A single oriented probe can still miss a beat. A turn about $e_3$ sends $e_1$ to $e_2$, and a second turn about $e_2$ leaves that probe at $e_2$. Read two nonparallel oriented probes from the same initial frame and the rotation must also carry their cross product to the final cross product. The three vectors span space. Express both the initial and final orthonormal frames as column matrices $F_0,F$ in the prescribed coordinates. The two probes then determine the active rotation $R=FF_0^{\mathsf T}$. Write $Q_u=(1,u)$ for one beat. On the rational quaternion rays used in the AXIOM-Ω model, representatives of the same conjugation differ by a nonzero rational factor. Clearing denominators extends multiplicativity of the squared norm $N$ to these rational representatives. Each beat has $N(Q_u)=2$. The ray for an $\ell$-beat word therefore has square class $[2^\ell]$, where $[s]$ denotes a positive rational number $s$ modulo rational squares. [The rational ray model in Omega Math, §3.2](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/en/ch03-canonical-ternion-manifold.md#sec-ch03-canonical-ternions) · [Rational adjoint action in §5.3](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/en/ch05-rational-cayley-rotations.md#def-ch05-rational-adjoint) · [Squared norm multiplicativity for integer quaternions](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)
@@ -464,6 +524,90 @@ For these local data to guarantee vanishing global error, $\epsilon=o(\rho^2)$ s
 A short arc also lets us ask how many dimensions the instrument itself needs. The rank-five Ω comparison reads $(1+\cos\alpha)/2$ at spherical angle $\alpha$. Suppose we require it to read zero at that small angle. On signed unit quaternions retain continuity, left and right invariance, a nonnegative positive-semidefinite comparison, and the requirement that only identical points read one. Write $R(\alpha)$ for the least feature rank admitting the prescribed zero. `ARGUED` As $\alpha\downarrow0$, $\alpha^2R(\alpha)\to z^2+\pi^2\simeq30.06033$, where $z$ is the first positive root of $\tan z=z$. Two growing irreducible representations determine the asymptotic coefficient. A zero with a horizontal tangent forces one dimension times $\alpha$ above $z$. For the lower bound on minimum rank it suffices to consider candidates with $\alpha^2\operatorname{rank}<5.5^2$, since a larger value already exceeds $z^2+\pi^2$. Under this ceiling, central-sign separation and nonnegativity at the reflected angle force a block of the opposite parity to have dimension times $\alpha$ at least $\pi$. Every asymptotically optimal sequence eventually satisfies the ceiling. Shift the mixture of their characters to make its minimum zero and normalize it. The shift adds the one-dimensional trivial representation. For block dimensions $e,o$, the resulting nonnegative kernel has rank $1+e^2+o^2$, and the constant term vanishes after multiplication by $\alpha^2$. At the optimal rate and coefficient the comparison of $1$ with $-1$ tends to one. An experiment that must maintain a fixed gap between those two readings needs additional dimensions. [Sharp short-arc bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266622822) · [Central-sign contrast](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266656140)
 
 An instrument usually only needs to place the target reading within a tolerance. Suppose the short arc reads at most $\varepsilon>0$, while the central sign must produce a gap of at least $2\varepsilon$. As $\alpha$ and $\varepsilon$ tend to zero, the least rank times $\alpha^2$ tends to $z^2+v^2\simeq23.78363$, where $v\in(0,\pi)$ satisfies $\sin(v)/v=1/2$. That extra dimension cost has a measurable consequence elsewhere on the arc. At angle $\alpha u$, divide the difference between the two spinor-sign readings by their gap at the center. Every asymptotically rank-optimal instrument gives the same limiting curve, $\sin(vu)/(vu)$. Its first zero places the first angle where the two signs read alike at about $1.6574\,\alpha$. If the lowest positive zero drives the clock, take its crossing time as one time unit. Averaging the full spectrum of positive ordinates with normalized weights proportional to $(1/4+\gamma^2)^{-1}$ moves the first crossing to a limiting time between $0.8793$ and $0.8799$ in these units. At that time the lowest zero alone still resolves about $13.4\%$ of the central gap. [Rank cost at finite precision](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267360791) · [First crossing of the two sign readings](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267382854) · [Single-zero and full-spectrum crossings on the RH clock](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267497100)
+
+<a id="orthogonal-comparison-minimal-arc-four-marker-loop-phase"></a>
+
+**Can four adjacent fringe measurements put a lower bound on a loop phase?** `MODEL` Add a fourth direction to the [three-marker experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-minimal-arc-clock-compatibility-overlap). In the order $e_1,e_2,-e_1,-e_2$, assign each direction a normalized pure marker $\psi_j$. Each pair of opposite markers is orthogonal. The four adjacent overlaps $g_j=\langle\psi_j,\psi_{j+1}\rangle$, with indices modulo four, have common modulus $v>0$. Use a principal value for the phase $\Phi=\arg\prod_j g_j$ of the four-point Bargmann product. Changing the phase convention of any marker leaves the product invariant.
+
+`ARGUED` Rephase the four markers so that every adjacent overlap is $v e^{i\Phi/4}$. The resulting Gram matrix is circulant. Its Fourier modes have eigenvalues $1\pm2v\cos(\Phi/4)$ and $1\pm2v\sin(\Phi/4)$. Positive semidefiniteness suffices to realize a Gram matrix by four vectors, giving the precise feasible region
+
+$$
+ v\le\frac{1}{2\cos(|\Phi|/4)},\qquad |\Phi|\le\pi .
+$$
+
+For measured common visibility $v>1/2$, the four fringe contrasts alone yield $|\Phi|\ge4\arccos(1/(2v))$ under the stated calibrations. At zero loop phase the greatest possible $v$ is $1/2$, with a rank-three Gram matrix at equality. Measuring $v=1/\sqrt2$ forces phase $\pi$ modulo $2\pi$. The two-mode markers $\psi_j=(|0\rangle+i^j|1\rangle)/\sqrt2$ achieve it with adjacent-overlap product $-1/4$. This loop quantity uses the coherent readouts of four markers and requires calibrated orthogonality of the two opposite pairs.
+
+<a id="orthogonal-comparison-minimal-arc-rh-spectral-marker-loop"></a>
+
+**Can changing the observation delays reverse a loop phase when all four directions carry the same zero spectrum?** `MODEL` Take the two-mode markers $\psi_j=(|0\rangle+i^j|1\rangle)/\sqrt2$ from the [four-direction experiment](#orthogonal-comparison-minimal-arc-four-marker-loop-phase) and add a spectral register. Using the book's [frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/3d1bd3def6806395390d4c4b684ffc6942076ee3/D5/S3/Zeros/GRH.lean), retain the first $H\ge1$ conjugate pairs or the full spectrum. The pair at positive ordinate $\gamma_j$ has weight $w_j=2/(1+\gamma_j^2)$, divided equally between the signs and normalized over the retained pairs to give $\mu_H$. In $L^2(\mu_H)$ put $\chi_t(\Gamma)=e^{i\Gamma t}$. The real even transform $M_H(t)=\mathbb E_{\mu_H}\cos(\Gamma t)$ gives $\langle\chi_a,\chi_b\rangle=M_H(b-a)$. Prepare $\psi_j\otimes\chi_{t_j}$ on direction $j$ and use the same cutoff around the loop. The $t_j$ are calibrated delays on the spectral register.
+
+`ARGUED` Put $s=3/20$. The delays $(0,s,0,s)$ give four-point Bargmann product $-M_H(s)^4/4$. Changing the delays to $(0,s,2s,3s)$ gives $-M_H(s)^3M_H(3s)/4$ because the closing delay difference is $-3s$. Both opposite-direction overlaps stay zero. `CERT` Every nonempty prefix and the full spectrum satisfy $M_H(s)<-0.19$ and $M_H(3s)>0.12$. The first product is negative with magnitude above $0.0003258$, and the second is positive with magnitude above $0.0002057$. Their loop phases are $\pi$ and $0$ modulo $2\pi$.
+
+For verification, enclose each of the first $10142$ tabulated positive ordinates within $3\cdot10^{-9}$. Using outward rounding accumulate $Z_n=\sum_{j\le n}w_j$ and the two sums $\sum_{j\le n}w_j\cos(t\gamma_j)$. Dividing for every prefix gives $M_n(s)<-0.20960$ and $M_n(3s)>0.14030$. For longer prefixes and the full spectrum, use the [total spectral mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four) $Z_\infty<0.04614$. Enlarge each numerator by $[-R,R]$, where $R=0.04614-\inf Z_{10142}<0.000271$, and divide by $[\inf Z_{10142},0.04614]$. The stated sign bounds follow. The two delay schedules use identical geometric directions and differ in the spectral correlations of their markers. [Odlyzko's table and its accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="orthogonal-comparison-minimal-arc-rh-spectral-loop-errors"></a>
+
+**Can the two loops be distinguished when each delay drifts and a small part of the spectrum has asymmetric frequencies?** `MODEL` In the [four-marker zero-spectrum experiment](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop), let each controlled delay depart from its specified value by at most $0.0005$. Each lag can then be in error by up to $0.001$. Use the spectral law $(1-\eta)\mu_H+\eta\nu$, where $0\le\eta\le0.01$ and $\nu$ is any probability law on real frequencies. Use one common law around each loop, set $s=3/20$, and keep the ideal two-mode direction markers.
+
+`CERT` Every nonempty prefix and the complete spectrum have $M_H<-0.11$ on $[s-0.001,s+0.001]$ and $M_H>0.045$ on $[3s-0.001,3s+0.001]$. Use the table and total mass bound from the preceding experiment, substituting the indicated closed interval for the lag in every cosine. For the first $10142$ prefixes the short-lag upper bound is $-0.12294$ and the long-lag lower bound is $0.05530$. Including all possible omitted mass still gives respective bounds of $-0.11636$ and $0.04911$ for longer prefixes and the full spectrum.
+
+`ARGUED` The contaminated characteristic function lies in the complex disk of radius $\eta$ about $(1-\eta)M_H$. A short lag has modulus at least $l_1=0.0989$ and angular deviation from the negative real axis at most $\alpha=\arcsin(0.01/(0.99\cdot0.11))$. A long lag has modulus at least $l_3=0.03455$ and deviation from the positive real axis at most $\beta=\arcsin(0.01/(0.99\cdot0.045))$. A negative lag conjugates the characteristic function and obeys the same angular bound. Write $G_{\rm alt},G_{\rm stair}$ for the actual four-point products. Four short factors versus three short factors and one long factor give
+
+$$
+ \Re G_{\rm alt}\le-\tfrac14 l_1^4\cos(4\alpha)<-2\cdot10^{-5},
+ \qquad
+ \Re G_{\rm stair}\ge\tfrac14 l_1^3l_3\cos(3\alpha+\beta)>7\cdot10^{-6}.
+$$
+
+The sign of the real part therefore distinguishes the two settings even with an absolute estimation error of up to $7\cdot10^{-6}$ throughout these delay and contamination ranges. The phase itself may shift continuously under those errors.
+
+<a id="orthogonal-comparison-minimal-arc-sharp-spectral-staircase"></a>
+
+**How large a positive loop reading can an arbitrary common frequency spectrum produce with the four direction markers calibrated?** `MODEL` Use the markers and recombination from the [four-direction zero-spectrum experiment](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop). Allow any probability law on real frequencies in the spectral register. At fixed $s>0$ let $m_j=\mathbb E e^{ijs\Gamma}$ and $A=|m_1|$. Alternating delays give $G_{\rm alt}=-A^4/4$, and staircase delays give $G_{\rm stair}=-m_1^3\overline{m_3}/4$. Shifting every frequency by a common constant preserves both products because the signed lags sum to zero. A single frequency gives $-1/4$ in both settings.
+
+`ARGUED` For $A>0$, put $\delta=\arg m_1$ and $X=\cos(s\Gamma-\delta)$. Then $\mathbb EX=A$. The triple-angle formula gives $C=\Re(e^{-3i\delta}m_3)=\mathbb E(4X^3-3X)$, so $\Re G_{\rm stair}=-A^3C/4$. At fixed $A$ the exact attainable interval for $C$ is $[\ell(A),1]$, where
+
+$$
+ \ell(A)=
+ \begin{cases}
+ -1,&0\le A\le1/2,\\
+ 4A^3-3A,&1/2\le A\le1 .
+ \end{cases}
+$$
+
+The lower convex envelope of $T_3(x)=4x^3-3x$ on $[-1,1]$ is constant at $-1$ from $-1$ to $1/2$ and agrees with $T_3$ thereafter. Mixing $X=-1,1/2$ attains the minimum for means up to $1/2$. For larger means take $X=A$. Mixing $X=-1/2,1$ attains the maximum at every $A\in[0,1]$. For each selected $X$, assign the phases $\pm\arccos X$ with equal probabilities. This realizes the required moments, and mixing the two extremal preparations gives the full interval. At $A=0$ both loop products vanish.
+
+A positive staircase real part is possible exactly when $0<A<\sqrt3/2$. Thus an alternating reading with $|G_{\rm alt}|\ge9/64$ excludes a positive real part under the staircase delays in this calibration. Over all spectral laws the largest positive real part is $1/16$. On $1/2\le A\le\sqrt3/2$ the objective is $(3A^4-4A^6)/4$ and peaks at $A=1/\sqrt2$. The other intervals give smaller values. Equal masses at frequencies $\pm\pi/(4s)$ attain the bound.
+
+<a id="orthogonal-comparison-minimal-arc-closed-lag-moment-disk"></a>
+
+**Can an additional triangular loop determine whether several lag readings fit one spectrum?** `MODEL` At spacing $s>0$ write $m_j=\mathbb E e^{ijs\Gamma}$. The alternating setting measures $A=|m_1|$. On the spectral register alone, a triangle with times $0,s,2s$ measures the complex product $T=m_1^2\overline{m_2}$. The calibrated four-direction staircase measures $Q=-4G_{\rm stair}=m_1^3\overline{m_3}$. All three readings cancel a common frequency translation. [Direction markers and spectral register](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop)
+
+`ARGUED` For $0<A<1$, set $b=\overline T/A^2$ and $d=\overline Q/A^3$. These are the second and third moments after rotation of the first moment onto the positive real axis. Define
+
+$$
+ u=\frac{b-A^2}{1-A^2},\qquad
+ c=A^3+(1-A^2)(2Au-Au^2),\qquad
+ R=(1-A^2)(1-|u|^2).
+$$
+
+The three observations come from a common frequency law exactly when $|u|\le1$ and $|d-c|\le R$. To obtain the disk, take four delay states $v_0,\dots,v_3$ with Gram superdiagonals $A,b,d$. Project $v_0,v_3$ onto $\operatorname{span}(v_1,v_2)$. The projected inner product is $c$ and both residuals have squared norm $R$. Their inner product $d-c$ yields the stated conditions. Conversely, residuals with that inner product exist throughout the disk. The resulting Gram matrix has a frequency realization. Mapping $v_0,v_1,v_2$ to $v_1,v_2,v_3$ preserves their inner products. Extend this isometry to a unitary on the span of the four vectors. Its spectral decomposition with weights given by the squared components of $v_0$ uses at most four frequencies. [Toeplitz dimension test for finite clock records](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-finite-clock-resolution)
+
+For $A=1/2$ and $b=-1/2$ the disk reduces to the single value $d=-1$, attained by equiprobable phases $\pm\pi/3$. At $b=1/4$ its center is $1/8$ and radius $3/4$. The individually attainable value $d=1$ is inconsistent with this triangular reading. The boundary $A=1$ requires $T=Q=1$, and $A=0$ requires $T=Q=0$. The test decides existence of a frequency law. Frequencies retain their $2\pi/s$ sampling ambiguity.
+
+<a id="orthogonal-comparison-minimal-arc-rh-clock-rank-resolution"></a>
+
+**Can one sampling interval show the loop sign reversal and resolve four linearly independent clock states?** `MODEL` Read the four delay states of the [pure spectral register](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop) at equal spacing $s$. Calibrate their complex inner products against a common phase reference and put $m_j=M_H(js)$. The sign-symmetric law has real moments. In the [finite clock dimension test](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-finite-clock-resolution) the four-state Gram matrix has unit diagonal and superdiagonals $m_1,m_2,m_3$. Its even and odd subspaces under index reversal give the blocks
+
+$$
+ \begin{pmatrix}1\pm m_3&m_1\pm m_2\\m_1\pm m_2&1\pm m_1\end{pmatrix}.
+$$
+
+`CERT` Take $s=1/8$. Over all prefixes of at least two zero pairs and the full spectrum, the smallest eigenvalue exceeds $0.01719278$. Its minimum occurs at the three-pair prefix. Enclose each of the first seven positive ordinates within $3\cdot10^{-9}$ and evaluate the two blocks. For $H=2,3,4,5,6$ the approximate minima are $0.020968,0.017193,0.021958,0.022431,0.027106$, each within $10^{-6}$ of the displayed value. At $H=3$ a tighter enclosure is $(0.01719278,0.01719280)$. For every $H\ge7$ the unnormalized Gram matrix sums positive semidefinite contributions from individual pairs. The first seven alone give the uniform lower bound $\lambda_{\min}(G_7)Z_7/0.04614>0.03253$, where $Z_H=\sum_{j\le H}2/(1+\gamma_j^2)$. Retaining only the first pair gives four states of rank two.
+
+Every nonempty prefix and the complete law still satisfy $M_H(s)<-0.18$ and $M_H(3s)>0.07$. Interval summation on each of the tabulated first $10142$ prefixes gives $M_n(s)<-0.19479$ and $M_n(3s)>0.08538$. Enlarging the sums by the remaining mass bound $0.04614-\inf Z_{10142}$ gives bounds of $-0.18857$ and $0.07902$ for all larger prefixes and the complete law. Thus the alternating and staircase delay settings retain opposite loop signs. At the other sign-reversing interval $s=3/20$, the two-pair smallest eigenvalue lies in $(3.768,3.774)\cdot10^{-6}$. Changing to $1/8$ improves the worst gap over $H\ge2$ by a factor exceeding $4500$. [Odlyzko's zero tables](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+Suppose the three calibrated complex lags each have absolute error at most $0.0028$. Holding the diagonal at one and imposing Hermitian symmetry bounds the maximum absolute row sum of the error by $0.0084$. At $s=1/8$, thresholding the smallest reconstructed eigenvalue at $0.0085$ separates stationary markers of dimension at most three from the stated $H\ge2$ preparations. For a comparison preparation of unknown stationarity, measure all six pairwise inner products of the four states independently. The same row-sum bound then applies if each pair meets the stated error tolerance.
 
 ## Gate identification from endpoint observations {#orthogonal-gate-identification}
 
