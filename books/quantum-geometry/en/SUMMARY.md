@@ -349,6 +349,7 @@
   - [M.5 Nyman projection balancing and rational certificates](appendix-m-nyman-gram-certificates.md)
     - [M.5.1 Polygon certificates for planar anchor errors](appendix-m-nyman-planar-certificates.md)
   - [M.6 Spatial Nyman error geometry with 38 energy comparisons](appendix-m-nyman-spatial-certificates.md)
+  - [M.7 Shared Nyman kernel positivity and exact error energy](appendix-m-nyman-kernel-positivity.md)
   - [Recovery and Sampling of Nyman Multiplicity Weights](appendix-m-nyman-multiplicity-sampling.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)
