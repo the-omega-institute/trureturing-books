@@ -273,6 +273,72 @@ $$
 
 The optimized eight-page deficit has leading term $a_8\delta^{p_8}$ with $a_8>0$ and $3\le p_8\le4$. The exact exponent $p_8$ and its leading coefficient $a_8$ remain open. [The shifted eight-page construction](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
+## Necessary limits for an eight-page deficit smaller than cubic order
+
+Consider any sequence of eight-page books with defects tending to $e_b$ from below and free radius $R$ such that $r(e)-R=o(\delta^3)$. At every accumulation point of the normalized centers, all eight pages have zero pinned slack and at least seven are critical. If all eight are critical, their oriented axes must positively span imaginary three-space, meaning that every vector is a nonnegative linear combination of the axes. If exactly seven are critical, their oriented axes must positively span a plane $\Pi$. Let $n$ be either unit normal to $\Pi$. An axial eighth page must have $U=V$ parallel to $n$. A nonaxial eighth page must have $I$ in $\Pi$ and its strong-branch equatorial trial must satisfy
+
+$$
+ Q_n=C_p(n\cdot I')^2+C_q(n\cdot N)^2<0.
+$$
+
+In particular, with $A=j^2$, $B=h^2$, $X=E/D$, and $L=3+A/B-B$ at $e_b$, the nonaxial page must satisfy
+
+$$
+ X>\frac{h/j+\sqrt{B/A+LB}}{L}>1,
+ \qquad d=U\cdot V>0.
+$$
+
+For each book use its own height gap $G=\max_W B(W)-u$. The derivative of $\arccos$ at $u_b$ and $\tau\sim\sin(e_b)\delta$ give $G=o(\tau^3)$. Write $\mathcal C$ for the ordered tuple of normalized centers. At any prescribed accumulation point, apply semialgebraic curve selection to the graph of $(\tau,\mathcal C,G/\tau^3)$. This gives a semialgebraic arc approaching the same center data with $G/\tau^3\to0$. Parametrize it by the eventually monotone positive coordinate $\tau$. Strict subcritical improvement gives $G>0$, so its Puiseux leading term is $G\sim g\tau^p$ with $g>0$ and $p>3$. This lets the preceding order argument treat every accumulation point of an arbitrary sequence.
+
+Choose two separated open unit intervals in $(1,p)$ whose endpoints avoid the finite slack orders $a_i$. By the scale argument above, the critical axes in each interval group and in the terminal group $a_i\ge p$ have no common positive open hemisphere. Each group therefore has at least two critical pages. In a group with exactly two critical pages the axes are opposite. In a group with exactly three critical pages the axes span at most a plane. An interval pair must share its limiting line with a later critical page. If an interval triple spans a plane, that plane must contain a later critical line. Here later means $a_i>x+1$ for the current interval $(x,x+1)$.
+
+To see these two restrictions, use the preceding choice of direction. If the restriction fails for a pair, start on the first page's limiting equator away from every later critical equator, then project onto the first page's actual reference equator and normalize. For a triple, take the normalized cross product of two reference axes with independent limits. In each case choose the sign to give the remaining current critical page a nonnegative reference derivative on its selected maximizing branch. The resulting direction $t_0(\tau)$ has absolute projections bounded below on all later critical axes. It is semialgebraic and independent of $x$ while group membership is fixed. At $v=\tau^x$, the current critical pages retain their slack up to $O(v\sqrt{s_i}+v^2)=o(s_i)$ since $a_i<x+1<2x$. Also $G=o(s_i)$.
+
+For every noncritical page in the current interval, apply the pinned maximizing trial and the absolute-slope estimate derived above. These give the respective lower bounds $s_i+v g_i(t_0)$ and $c v|g_i(t_0)|-O(s_i)$, both with error $O(v\sqrt{s_i}+v^2)$. These estimates include axial limits. For each $|g_i(t_0)|$ that is not identically zero near $\tau=0$, let $b_i$ be its order. Choose $x$ within the open range preserving all group memberships and avoid the finitely many equalities $x+b_i=a_i$. If $v|g_i(t_0)|=o(s_i)$, including when the slope vanishes identically, the first trial retains the slack. If $s_i=o(v|g_i(t_0)|)$, the second trial gains much more than the slack. Both cases clear $u+G$.
+
+To handle all later noncritical pages at once, take $\max_{x<a_i<x+1}(a_i-x)<\nu<1$. In a spherical disk of radius $\varepsilon=\tau^\nu$ about $t_0$, choose a direction with $|t\cdot I_i|\ge c_0\varepsilon$ for each of those reference axes. Near zero each projection has a tangential gradient bounded away from zero, so each excluded strip occupies at most $O(c_0\varepsilon^2)$ of the disk. With small $c_0$ their union leaves room for a direction. The perturbation costs $O(v\varepsilon)=o(s_i)$ on every current page and preserves the later critical projection margins. The later noncritical pages gain at least $c v\varepsilon-O(s_i+v^2)$, with $v\varepsilon\gg\tau v\gg s_i,v^2,G$. The later critical pages use the weak gain, the earlier pages clear $u+G$ by slack, and the shared cosine satisfies $\cos v>u+G$. Thus one $W$ would exceed the book's optimum, a contradiction.
+
+With six critical pages all three groups are pairs. Descending from the terminal pair puts every critical axis on its line. With seven, if the three groups are pairs, the descent keeps all pairs in the span of the terminal line and the ungrouped critical axis. If the terminal group is a triple, earlier pairs take lines in its span. If an interval group is a triple, the later pairs all lie on the terminal line. A rank-two triple then contains that line in its plane. A collinear triple and the terminal line also span at most a plane. Earlier pairs take lines in the resulting span. Thus seven critical axes span at most a plane.
+
+Every equatorial direction gives a strict quadratic gain on a critical page. If all critical axes are collinear, their common equator is a full circle. A limiting page with positive slack stays strict under a small turn. An axial page requires avoiding only two poles, and a nonaxial noncritical page with a different equator requires avoiding only its two intersections with the circle. For a nonaxial page with the same equator, the strong-branch trial in direction $t=\xi I'+\zeta N$ equalizes the five cosines through second order with coefficient $(C_p\xi^2+C_q\zeta^2)/[4(1+4j/K)]$ in $v^2$. At $e_b$, substituting $Hj=K$, $D^2=1/(1+X^2)$, and $E=XD$ into the equatorial formulas gives
+
+$$
+ \frac{1+X^2}{2}C_p=B+2(h/j)X-LX^2,\qquad
+ \frac{C_q}{2}=B+X^2-2jhX .
+$$
+
+[Equatorial coefficients in the local stability of the shared edge](appendix-e-s08-s01-s16-round-k4-local-stability.md#sec-appe-round-k4-local-stability)
+
+The latter expression is $(X-jh)^2+B^2$, so $C_q>0$. Adding and expanding gives
+
+$$
+ \frac{1+X^2}{2}(C_p+C_q)
+ =X^4-2jhX^3-(2A+A/B)X^2+(2hB/j)X+1+u_b
+ \ \ge\ f(X),
+$$
+
+where $f(X)=X^4-X^3-5X^2/4+7X/4+13/10$. The bound uses $3/10<u_b<301/1000$, $A=(1-u_b)/2$, and $B=(1+u_b)/2$. On $0\le X\le1$, $X^4-X^3\ge-1$ and the linear and quadratic terms sum to a nonnegative value, so $f(X)\ge3/10$. The coefficients of $f(1+Y)$ in ascending order are $9/5,1/4,7/4,3,1$, giving positivity for $X\ge1$ as well. Thus each coincident equator has positive gain on a neighborhood of $\zeta^2\ge1/2$, which occupies strictly more than half the circle. At most two such pages still leave a common open arc, from which isolated exceptional directions can be removed.
+
+Whenever a direction improves all limiting pages, one sufficiently small fixed $v>0$ makes their heights and the shared cosine at $W=\exp(vt)$ strictly greater than $u_b$. By continuity, that same endpoint along the convergent subsequence gives a height above $u_b$ by a fixed positive amount. This contradicts the optimum $u+G\to u_b$. Hence six critical pages are impossible, and seven cannot be collinear. In the planar case a normal gives every critical page a quadratic gain. A remaining page with positive slack would also clear $u_b$, so all eight limiting pages have zero slack.
+
+If eight critical axes fail to positively span three-space, there is a nonzero $t$ with nonnegative projection onto every axis. After normalization, use the first-order trial on positive projections and the equatorial quadratic trial on zero projections. This improves all eight pages. If seven axes fail to positively span $\Pi$, there is likewise a nonzero $w\in\Pi$ with $w\cdot I_i\ge0$. Every direction on the unit semicircle in $\operatorname{span}(n,w)$ with nonnegative $w$ component improves the seven critical pages. If the remaining page is axial, choose a direction away from its poles. If it is nonaxial and its equator lies in a different plane, avoid the intersections with that equator. If the planes coincide, the semicircle contains $N$ or $-N$ of that page, giving a gain since $C_q>0$. Once the seven axes positively span a plane, the two normal rays are the only directions with nonnegative projection onto every axis.
+
+The normal $n$ improves all seven critical pages, so the eighth must have zero first-order gain there. This requires $U=V$ parallel to $n$ for an axial page or $I$ in $\Pi$ for a nonaxial page. In the latter case, $Q_n>0$ is already enough for the equatorial trial. If $Q_n=0$, change the logarithm of the shared endpoint from $vn$ to $vn+r I$, with $r=\epsilon v^2$. In the strong branch starting at $J=-N$, a shared turn in direction $I$ gives a sum $2H(jD+hE)$ of the four center-score derivatives, to which only $Q,T$ contribute. The positive weight relation above and four independent private tangent variations equalize the five derivatives at
+
+$$
+ \lambda=\frac{2H(jD+hE)}{4+K/j}>0.
+$$
+
+Express the two equatorial trial paths in the original frame, add $r$ times these private tangent variations, and normalize. Smoothness gives each cosine as
+
+$$
+ u_b+\frac{Q_n v^2}{4(1+4j/K)}+\lambda r+O(v^3+v|r|+r^2).
+$$
+
+For fixed sufficiently small $\epsilon>0$, the Lipschitz cost $O(\epsilon v^2)$ on each of the seven critical pages preserves a strict quadratic margin. The eighth page now gains at leading order $\lambda\epsilon v^2>0$. This again gives a common improving endpoint, forcing $Q_n<0$. Since $C_q>0$, this requires $C_p<0$. The positive root of the first coefficient formula is the stated threshold for $X$. It exceeds $1$ because $L>0$ and $B+2h/j-L=2B-3-A/B+2h/j>0$, using $B>13/20$, $A/B<7/13$, and $h/j>13/10$.
+
+The exact eight-page exponent remains open in $[3,4]$. The nine-page construction below attains quartic order, so the minimum page count for that order is eight or nine.
+
 ## Nine pages with a quartic deficit
 
 The innermost displacement need only be controlled in one axial coordinate. Two opposite shifted pages control that coordinate, and two unshifted pages on the same axes control its small values, including the equator. This gives a physical nine-page book of exact defect $e$ and free radius $R_9(e)$ with

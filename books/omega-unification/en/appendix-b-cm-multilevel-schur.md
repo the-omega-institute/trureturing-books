@@ -280,7 +280,7 @@ $$
 
 The incompatible bounds exclude every positive scalar Gamma sufficient certificate for this fixed split, including $\theta=5/8$. The finite $2048$-cell $5/8$ comparison remains valid; the new obstruction uses $4096$-cell directions it did not test. It proves neither that either condition is individually impossible nor that the complete Weil form has a negative direction.
 
-### The Smallest Eigenvalue of the Complete 4096-Cell Compression {#sec-ou-appb-cm-4096-toeplitz}
+### Smallest Eigenvalues of the Complete Dyadic Cell Compressions {#sec-ou-appb-cm-4096-toeplitz}
 
 The complete signed matrix $\mathsf T_{4096}$ itself has a positive but smaller margin than the one certified on $1024$ cells. In the orthonormal cell basis, the bounds are
 
@@ -305,6 +305,14 @@ $$
 The last coordinate of the extended action is exactly $s_m$. Reversal commutes with each leading Toeplitz block $T_{m+1}$. A bound $e$ for the previous maximum coordinate error therefore grows by at most $(1+|k_m|/Q)e$ before rounding. Start at $e=0$, and at each step replace it by $\lceil(1+|k_m|/Q)e\rceil+\lceil(|d_0|+2\sum_{j>0}|d_j|)/2\rceil+1$. The second term covers rounding the entries of $p_m$, and the last term covers rounding the action entries. This encloses $T_{m+1}p_m$ around $r_m$ at every order.
 
 Use $Jp_m/Q$ as column $m$ of an upper triangular basis, padding with zeros. Its diagonal is one. An off-diagonal Gram entry is bounded by the earlier column's absolute sum times a bound for the later column's action on the earlier coordinates. All these bounds use the complete signed matrix. In the original coefficient units, the Gram diagonal is greater than $0.4589$ throughout and each off-diagonal absolute row sum is below $0.001291$. Strict diagonal dominance proves positive definiteness. For the upper bound, run the same rounded recurrence on the midpoint shifted only by $3080/10^9$, stopping when the first component of $r_m$ is nonpositive. It stops at order $4095$. Direct evaluation of this integer vector against the original coefficient intervals gives a Rayleigh quotient between $3.0796736\cdot10^{-6}$ and $3.0796739\cdot10^{-6}$. The same lower bound holds on the detail subspace $P_{4096}-P_{256}$. The signed residual criterion below can therefore use $H_{4096}\succ0$ as its finite input.
+
+Bisecting each cell gives another complete Toeplitz matrix with smallest eigenvalue satisfying
+
+$$
+\frac{2118}{10^9}<\lambda_{\min}(\mathsf T_{8192})<\frac{2119}{10^9}.
+$$
+
+Recompute the cell integral enclosures of the complete Gamma kernel at $\Delta=10/8192$ and add all $322$ signed arithmetic terms, including the three primitive corrections. With $Q=2^{96}$, the same rounded recurrence after subtracting $2118/10^9$ and the coefficient error gives Gram diagonals above $0.3676$ and absolute off-diagonal row sums below $5.31\cdot10^{-7}$. The upper-bound recurrence subtracts only $2119/10^9$ and stops at order $8191$. Evaluating the integer vector directly in the original coefficient intervals gives a Rayleigh quotient strictly between $2.1182959\cdot10^{-6}$ and $2.1182961\cdot10^{-6}$. Thus $H_{8192}\succ0$, and the $4096$-cell lower bound fails on the finer grid. Positivity of the continuous complement and its inverse cost still require separate bounds. [8192-cell rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/5860)
 
 The scalar obstruction concerns the sufficient conditions that replace the entire inverse cost by $\theta^{-1}\mathsf C$. A trial solve for the signed operator, followed by a bound on its remaining error, can retain the actual response in different coarse-cell directions. We now derive this alternative condition and its complete residual.
 

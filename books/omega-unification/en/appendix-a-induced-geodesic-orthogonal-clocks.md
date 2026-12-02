@@ -60,6 +60,25 @@ $$
 
 The rest-to-rest threshold is $2\ell/C_*+C_*/A$, where $D_{2\ell}(C_*)=K$. The function $D_L$ is strictly increasing below its maximal feasible plateau speed, since its derivative is $(Cd'(C)-d(C))(L/C^2-1/A)$. Its value tends to zero as $C$ tends to zero. At the minimum feasible long-route time it equals the largest deficit for length $2\ell$, greater than $K$. If the long route must also stop at its join, its two lengths are both $\ell$. The minimal deficit as a function of time is strictly convex, with derivative $d(C)-Cd'(C)$ increasing in time. The optimal allocation is equal time in both legs. The sharp threshold in that case is $2(\ell/C_*+C_*/A)$ with $D_\ell(C_*)=K/2$.
 
+### A rate-of-change cap at a fixed arrival time {#ou-induced-geodesic-symmetric-speed-band}
+
+The [two rational approximants](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rational-swapped-closure) in §H.2.3 can match proper time by varying speed over a common coordinate duration $T$. `ARGUED` In the same ultrastatic model, let $v_l$ be the long route's constant speed and $v_s$ be the short route's mean speed, with $0<v_s\le v_l<c$. Confine the latter to $[v_s-a,v_s+a]\subset(0,c)$ with $a>0$. Suppose the endpoints have free speeds and the short route's speed is $A$-Lipschitz in coordinate time, with $A>0$. Put $b=\min(a,AT/2)$ and $f(v)=\sqrt{1-v^2/c^2}$. The least average proper-time rate on the short route is
+
+$$
+m_A=\frac1{AT}\int_{v_s-b}^{v_s+b} f(v)\,dv+
+\left(\frac12-\frac b{AT}\right)\bigl(f(v_s-b)+f(v_s+b)\bigr).
+$$
+
+An attaining schedule rises from $v_s-b$ to $v_s+b$ at slope $A$ and spends half of the remaining time at each endpoint speed. To see why it is optimal, first rearrange any admissible schedule by increasing speed. Crossing any two speeds in its range takes at least their difference divided by $A$, so the increasing quantile remains $A$-Lipschitz. The attaining schedule minus this quantile is nonpositive on its lower plateau, nonnegative on its upper plateau, and nondecreasing over the ramp. If the schedules differ, compare the derivatives of $f$ at their crossing speed. Both speeds lie below that value before the crossing and above it afterwards. By concavity, the difference in their $f$ values on either side is at most the derivative at the crossing times their speed difference. Integration makes this bound zero because the means agree.
+
+Jensen's inequality makes the constant speed $v_s$ the maximizer. Convex combinations of the minimizing and maximizing schedules keep both the cap and the mean, so exact clock matching is possible precisely when $f(v_l)\ge m_A$. With $a>0$ fixed and $\Delta=v_l-v_s$ approaching zero from above, the least required acceleration $A_{\min}$ satisfies
+
+$$
+A_{\min}T=\sqrt{24v_s(1-v_s^2/c^2)\Delta}+O(\Delta^{3/2}).
+$$
+
+In this limit the ramp fills the time window. Integrating over its uniform speed interval gives $m_A=f(v_s)+f''(v_s)(AT)^2/24+O((AT)^4)$. Equating it to $f(v_l)$ yields the expansion. The cap here governs the change in speed along a route. Vector acceleration on bends or at right-angle joins also depends on how the direction of travel changes.
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
@@ -381,4 +400,22 @@ The exact integer replay checks the two-turn construction and the single-shell c
 
 ~~~sh
 python3 books/omega-unification/replay/prime-power-waist-turns.py
+~~~
+
+## Exact rational waist corrections at the sharp geometric tolerance {#ou-rational-waist-sharp-equalization}
+
+`ARGUED` Take two rational vertex paths on the actual round waist with the same endpoints and equal angular length $S<\pi$. Each leg is acute and each interior join is right. Use the same rational short closing arc to register their signed based returns. Suppose the relative spin is $W=\cos\theta+u\sin\theta$, with $0\le\theta<\pi/2$ and positively registered scalar part. Then the exact smallest maximum principal rotation angle needed in two rational correcting returns that equalize the signed outputs is $\theta$. The correcting returns can have identical physical lengths and adjacent-overlap clocks. [Actual waist and its right turns](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+To see the arithmetic, at a rational corner $B$ the neighboring tangent projections are $A-(A\cdot B)B$ and $C-(C\cdot B)B$. The second is a rational multiple of the cross product of $B$ with the first, because these are nonzero rational vectors along the same line. Their lengths are the corresponding positive sines. Hence along each path all sines have rational ratios. All half-angle tangents are rational multiples of a common $r$ with $r^2\in\mathbb Q$. In the factors $1+i\tan(\theta_j/2)$ the product has rational real part because every even power of $r$ is rational. Multiplying that real part by $\prod_j\cos(\theta_j/2)$ gives $\cos(S/2)$.
+
+Each unnormalized leg spin $1+\overline{N_{j+1}}N_j$ has norm squared $(2\cos(\theta_j/2))^2$. Thus its path norm product times a nonzero rational square equals $\cos^2(S/2)$. The two path products are in the same rational square class, and the common closing factor preserves this equality. For rational closed numerators $A_0,B_0$, the denominator $\sqrt{N(A_0)N(B_0)}$ in $W=\bar A_0 B_0/\sqrt{N(A_0)N(B_0)}$ is rational. The meridian vector is parallel along the totally geodesic waist, and in the registered tangent coordinates it is rational. Both returns fix it, so $u$ can be chosen as a signed rational unit meridian. It follows that $\tan(\theta/2)=\sin\theta/(1+\cos\theta)$ is rational.
+
+For $\theta>0$ choose positive rationals $a,b<1$ with $ab=\tan(\theta/2)$. In mounted unit normal coordinates $1,j,k$ take $U=c_a+s_a j$, $V=c_b+s_b k$ with $c_a=(1-a^2)/(1+a^2)$ and $s_a=2a/(1+a^2)$, and the corresponding $b$ formulas. Choose the orientation so $jk=u$. These are rational waist vertices and all overlaps are positive. The triangle $1\to U\to V\to1$ has unnormalized spin $2[(1+c_a)(1+c_b)+s_a s_b u]$. Its signed unit spin is $h=\exp(u\theta/2)$ because the axial to scalar ratio is $ab$. The reverse triangle gives $h^{-1}$ with precisely the same length and adjacent clock. Prepending them gives adjusted relative spin $h^{-1}Wh^{-1}=1$. At the same constant physical speed the adjusted paths retain the common coordinate and proper times. When $\theta=0$ the corrections can be empty.
+
+The initial relative tangent rotation has principal angle $2\theta$. Two corrections of angle at most $r$ can decrease it by at most $2r$ by the triangle inequality for the invariant distance on $\mathrm{SO}(3)$. Thus the exact rational construction attains the lower bound. The published matched waist example with half-angle tangents $(1/18,1/21,11/24)$ and $(1/3,3/14)$ gives $W=(220+21u)/221$ in one mounting. The replay checks exact equal angular lengths and rational equality after corrections with $a=1/4$, $b=4/21$.
+
+At total angle $S=\pi$ the cosine condition has a genuine obstruction even with common rational endpoints. For a rational unit vertex $A$ and rational perpendicular tangent $V$ of squared norm $d$, a half-angle tangent $a\sqrt d$ gives next vertex $B=cA+kV$, where $c=(1-da^2)/(1+da^2)$ and $k=2a/(1+da^2)$. The forward tangent at $B$ of squared norm $d$ is $cV-dkA$. Use either signed cross product with $B$ to turn right. Starting at $(1,0,0)$, take $(d,V,a_1,a_2,a_3)=(2,(0,1,1),1/4,1/2,1/2)$ and $(5,(0,1,2),1/5,2/5,1/5)$, choosing the negative then positive cross signs. All legs are acute. Each total is $\pi$ because $d(a_1a_2+a_1a_3+a_2a_3)=1$ and the half-angle product is positive imaginary. The final normals are $(-41,64,28)/81$ and $(-41,68,16)/81$. The rational rotation about the starting axis with cosine $60/61$ and sine $11/61$ aligns them. Subdivide their common minor return into rational positive-overlap legs. The two forward norm products are $2(32/9)^2$ and $5(20/9)^2$, and the common return changes them by the same factor. Their signed or tangent outputs cannot be equalized by rational corrections of equal norm square class. This boundary example uses two right turns in each route.
+
+~~~sh
+python3 books/omega-unification/replay/rational-waist-sharp-equalization.py
 ~~~
