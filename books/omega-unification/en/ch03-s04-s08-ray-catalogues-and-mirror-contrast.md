@@ -994,6 +994,17 @@ P(\text{all erasures succeed and guess is correct})=\frac1{12}.
 $$
 One and two steps give conditional success probabilities $8/9$ and $128/129$. Counting every preparation multiplies this probability by the erasure success rate $(1+2\cdot16^{-m})/12$. A rejected trial gives no identification result under this scoring rule.
 
+<a id="mirror-arc-antipodal-winding-dark-readout"></a>
+
+**When do opposite windings from a point on a circle to its antipode give a perfectly dark output?** `MODEL` On the unit circle let the integer $k$ label the lift from $0$ to $(2k+1)\pi$. Choose heat time $s>0$ and assign the orthogonal winding labels weights $h_k=(4\pi s)^{-1/2}\exp[-\pi^2(2k+1)^2/(4s)]$. Prepare the normalized superposition with amplitudes $\sqrt{h_k/\sum_l h_l}$, imprint the phase $e^{i\alpha(k+1/2)}$, and project back onto the prepared state. Adjacent windings acquire a relative phase $e^{i\alpha}$. The heat weights specify the preparation. [Path weights and action phases on a compact circle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-compact-rational-path-integral)
+
+`ARGUED` Put $q=e^{-\pi^2/s}$. The return amplitude and probability are
+$$
+A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}}
+=\frac{\vartheta_2(\alpha/2,q)}{\vartheta_2(0,q)},\qquad P_s=|A_s|^2 .
+$$
+At $\alpha=\pi$, the labels $k$ and $-k-1$ have equal weights and opposite phases, so each pair cancels. This step holds for any normalizable nonnegative weights with that symmetry. For the specified heat weights, every factor in the Jacobi product apart from $\cos(\alpha/2)$ is strictly positive on the real axis and their product converges to a nonzero value. Thus the dark settings are exactly $\alpha=\pi\bmod 2\pi$, all simple zeros of the amplitude. Increasing $\alpha$ by $2\pi$ reverses the amplitude's sign and preserves the return probability. Even with common endpoints, the measurement depends on the winding preparation, the relative phases and the state used for the final projection. [NIST, Jacobi product for the second theta function](https://dlmf.nist.gov/20.5.E2)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

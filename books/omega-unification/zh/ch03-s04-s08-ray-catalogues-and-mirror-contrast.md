@@ -994,6 +994,17 @@ P(\text{每步擦除成功且猜对})=\frac1{12}.
 $$
 一步和两步的有条件正确率分别为 $8/9$ 与 $128/129$。每次制备都计入分母时，还要乘以擦除成功率 $(1+2\cdot16^{-m})/12$。这个约定把投影失败的试验计为未获得识别结果。
 
+<a id="mirror-arc-antipodal-winding-dark-readout"></a>
+
+**从圆的一端走到对径点，两种方向在什么相位下会完全相消？** `MODEL` 在单位圆上，以整数 $k$ 标记从 $0$ 到 $\pi$ 的提升，终点坐标为 $(2k+1)\pi$。取热时间 $s>0$，给正交绕数标签分配权重 $h_k=(4\pi s)^{-1/2}\exp[-\pi^2(2k+1)^2/(4s)]$。制备振幅为 $\sqrt{h_k/\sum_l h_l}$ 的归一化叠加，施加相位 $e^{i\alpha(k+1/2)}$，再投回同一制备。相邻绕数的相对相位为 $e^{i\alpha}$。这里的热权重规定了制备。[紧致圆上的路径权重与作用相位](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-compact-rational-path-integral)
+
+`ARGUED` 记 $q=e^{-\pi^2/s}$。投回振幅与概率分别为
+$$
+A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}}
+=\frac{\vartheta_2(\alpha/2,q)}{\vartheta_2(0,q)},\qquad P_s=|A_s|^2 .
+$$
+在 $\alpha=\pi$ 时，$k$ 与 $-k-1$ 的权重相同、相位相反，每对均相消。这一步对任意可归一化的非负对称权重都成立。对这里选取的热权重，雅可比乘积中除 $\cos(\alpha/2)$ 外的各因子在实轴上严格为正，乘积收敛到非零值。因此全部暗点恰是 $\alpha=\pi\bmod 2\pi$，振幅在各暗点均为一阶零点。增加一圈相位周期 $2\pi$ 会改变振幅的符号，投回概率保持原值。给定共同终点后，实验仍须指明绕数如何制备、获得何种相对相位，以及最后投到哪个态上。[NIST，雅可比第二 theta 函数乘积式](https://dlmf.nist.gov/20.5.E2)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
