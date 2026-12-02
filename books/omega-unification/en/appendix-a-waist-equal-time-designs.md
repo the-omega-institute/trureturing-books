@@ -241,6 +241,19 @@ For a complex cosine value $z$, the least absolute imaginary part of a preimage 
 
 The radicand has a holomorphic square root inside the zero-free strip, which is simply connected. Choosing its positive value on the real axis fixes the branch and makes it periodic. At the nearest zero both the input and the derivative of the cosine are nonzero because $C\ne0$ and the zero is off the real axis. The radicand thus has a simple zero, across which the square root cannot be holomorphic. For the route integral one may use any $s<\inf_u s_*(u)$, with pointwise bound $\sqrt{\lambda (A+g_0\cosh s)^2+|C|}$ in place of the earlier strip estimate. This controls the sampling error without requiring a claim about which singularities survive route integration.
 
+For $C<0$, the pointwise Fourier tail also has a sharp power prefactor. Keep $A-g_0>b>0$ and $g_0>0$. Define $r=e^{-s_*}$ and $q=\exp[-\operatorname{arcosh}((A+b)/g_0)]$, so $0<q<r<1$. With $z=e^{it}$ and $P(z)=\sqrt{(1+rz)(1+qz)}$ normalized by $P(0)=1$, factoring the radicand gives
+$$
+F(A+g_0\cos t)=\frac{\sqrt{\lambda}\,g_0}{2\sqrt{rq}}P(z)P(z^{-1}) .
+$$
+The factors are complex conjugates on the unit circle and their product is positive. Write $p_j$ for the Taylor coefficients of $P$. The coefficients of $(1+rz)^{1/2}$ have asymptotic value $(-1)^{j-1}r^j/(2\sqrt{\pi}j^{3/2})$. Convolution with the coefficients of $(1+qz)^{1/2}$ multiplies this leading value by $\sqrt{1-q/r}$. To justify the limit, split the convolution at $j/2$. Up to that index the ratios of the binomial coefficients after removing the sign are uniformly bounded, so the geometric factor $(q/r)^\ell$ gives domination. The other half is exponentially small after dividing by $r^j j^{-3/2}$. This also gives a uniform bound $|p_j|\le K_0r^j(1+j)^{-3/2}$ with $K_0$ depending on $q,r$.
+
+The coefficient $c_n$ of $e^{int}$ in the density is $\sqrt{\lambda}\,g_0/(2\sqrt{rq})$ times $\sum_{j\ge0}p_{n+j}p_j$. The same bound allows passage to the limit term by term and gives the factor $\sum_j(-r)^jp_j=P(-r)$. In terms of the geometric strip parameter the result is
+$$
+c_n\sim \frac{(-1)^{n-1}\sqrt{2\lambda b g_0\sinh s_*}}
+{2\sqrt{\pi}\,n^{3/2}}\,e^{-n s_*}.
+$$
+This is a pointwise coefficient for positive angular amplitude. Any constant phase multiplies it by the corresponding unit complex factor.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
