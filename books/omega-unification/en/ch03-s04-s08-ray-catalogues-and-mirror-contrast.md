@@ -909,6 +909,14 @@ A shutter succeeds for all errors exactly when $u\in(s+\eta,s+b-\eta)$. Its true
 
 A discontinuous direction bit behaves differently. In a fixed coordinate order, let $\sigma(x)$ be the sign of the first nonzero coordinate of a unit quaternion. Then $\sigma(-x)=-\sigma(x)$ at every point. The one-step and two-step endpoint distributions are each antipodally symmetric. At every start, both give precisely half their mass to each of $+1$ and $-1$. This sign slice gives a nonconstant instrument with identical full readout laws and shows the role of continuity.
 
+<a id="mirror-arc-one-two-orthogonal-inverse-gain"></a>
+
+**When does orthogonal averaging suppress an error, and how much can reconstruction amplify it?** `MODEL` In the [one-step and two-step endpoint experiment](#mirror-arc-all-starts-even-readout), write $D=(P-P^2)f$ for the difference of the mean readings at each start. Measure errors across all starts in $L^2$ for normalized spherical measure. Reconstruct an even readout with its constant term removed and a prescribed maximum even harmonic degree $N\ge2$. Each retained degree can then be recovered from $D$.
+
+`ARGUED` In positive even degree $n$, put $\lambda_n=(-1)^{n/2}/(n+1)$. The magnitude of the multiplier for the difference of means is $a_n=|\lambda_n(1-\lambda_n)|$. The sharp forward norm is $4/9$, attained in degree two. The sharp inverse error factor is $1/\min_{2\le n\le N,\ n\ {\rm even}} a_n$. This is $9/4$ at $N=2$. For $N=4j$ or $4j+2$ with $j\ge1$, the factor is $(4j+1)^2/(4j)$. Extending from degree four to degree six therefore leaves the worst inverse error factor at $25/4$. Including degree eight raises it to $81/8$.
+
+Indeed, for $n=4j>0$ we have $a_n=n/(n+1)^2$ and $a_{n+2}=(n+4)/(n+3)^2$. Subtracting the former from the latter over a common denominator gives numerator $4$. The first value of each pair, $n/(n+1)^2$, decreases strictly for $n\ge4$. The separate degree-two value is $4/9$, larger than every higher-degree value. Distinct degrees are orthogonal in $L^2$, so an error supported in one extremizing degree attains each bound. In this experiment the forward linear average comparison contracts perturbations. Reconstructing finer spatial variation from the difference produces an inverse error that grows with bandwidth.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
