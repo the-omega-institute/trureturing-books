@@ -860,6 +860,23 @@ Both preparations reunite at every half-cell endpoint, accumulate proper time $7
 
 `ARGUED` Retain a calibrated positive ordinate and set the port reference phase so that a binary $\pm1$ output has conditional mean $\sin(\theta F)$. Align three copies at the same cell boundary. Draw an observation time $U$ on the running preparation and register readings at $U,U+1/12,U+4/12$ with $U$ uniform. Use $\theta=\pi/(2a)=120\pi$ and independent detections given the origin. Active cells give positive drift and the other cells negative drift. Of the twelve starting cells, ten in $A$ and six in $B$ give a positive triple sign product. The within-cell factor is $\mathbb E\sin^3(\theta |F|)=4/(3\pi)$, so the mean triple products are $8/(9\pi)$ and zero respectively. If the common ordinate instead has equally probable unrecorded signs, the triple sine product flips with the sign and its directional signal vanishes. Here the ordinate calibrates the interferometer phase, and the flat spacetime metric determines proper time.
 
+<a id="jump-clock-three-cut-calibration-sign"></a>
+
+**Can the twelve-cell order still be identified when some copies lose their relative timing?** `MODEL` Read dark bits $X_i$ at offsets $0,1/12,4/12$ from a common observation origin in the two homometric schedules, using gain $240\pi$. Each running copy has been aligned with its reference at a common cell boundary. Under either schedule the single-channel mean is $m=1/6$, and the mean product of any two distinct channels is $b=1/32$. The first is the active-cell fraction $1/3$ times the within-cell mean $1/2$ of $\sin^2$. The second is the active-pair fraction $1/12$ times the within-cell mean $3/8$ of $\sin^4$. Each pair covariance is thus $c=b-m^2=1/288$. The triple dark probabilities are $5/192$ on $A$ and zero on $B$. [Three-time joint records](#jump-clock-pair-law-triple-witness)
+
+`ARGUED` Write $K=\mathbb E\prod_i(X_i-m)$ for the third joint cumulant. Substitution in $K=\mathbb E(X_1X_2X_3)-3bm+2m^3$ gives $K_A=17/864$ and $K_B=-11/1728$. Each channel independently retains its registered time with probability $r_i>0$ and otherwise draws its own independent uniform origin. It then passes through an independent binary readout channel with output mean $a_i+b_i x$ at input $x$, where $b_i>0$. Put $\lambda_i=r_i b_i$. Every term with a reset copy contains an independent centered factor. Hence $K'=(\prod_i\lambda_i)K$ and $c'_{ij}=\lambda_i\lambda_j c$. The sign of $K'$ identifies the schedule. The normalized values are
+$$
+\frac{K'}{\sqrt{c'_{12}c'_{23}c'_{31}}}
+=68\sqrt2\quad(A),\qquad -22\sqrt2\quad(B).
+$$
+Correlations in registration errors or electronics require a separate calibration.
+
+One can estimate the sign directly from three independent, identically distributed complete output records $J,K,L$. Form
+$$
+W=(X'_{1J}-X'_{1K})(X'_{2J}-X'_{2K})(X'_{3J}-X'_{3L}).
+$$
+Expansion using independence between records yields $\mathbb EW=K'$. If every $\lambda_i\ge1/2$, then $|K'|\ge11/13824$. With $10^7$ independent groups of three distinct records and no reuse, $|W|\le1$ and Hoeffding's inequality bound the probability of taking the wrong sign by $\exp[-10^7(11/13824)^2/2]<0.05$. This is a conservative sufficient sample count.
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
