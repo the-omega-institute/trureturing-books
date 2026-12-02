@@ -801,6 +801,21 @@ The six-phase threshold is $p_6=3/(2+\sqrt3)\simeq0.80385$. Remove the common ph
 
 Thus $m+2k\le6$. Averaging on the target gives $t(1+2/\sqrt3)\le1$. To attain the bound set $b=2-\sqrt3$, select exponent triples $(0,0,0),(0,1,4),(0,2,4)$ with probabilities $b,\ 3-9b,\ 8b-2$, and apply a uniform cyclic shift. Their triples $(6\operatorname{Re}X,6\operatorname{Re}D,k)$ are $(6,6,0),(2,-2,2),(0,-3,3)$, respectively, with $X$ real in each case. All first-row correlations therefore equal $\sqrt3 b$ and all directed edges equal $i\sqrt3 b$, attaining $p=3b=p_6$. Mixing with independent uniform six-phase masks covers all lower $p$. For example, $p=5/6$ is achievable on a coordinate-axis slice and exceeds the body-diagonal bound.
 
+<a id="mirror-native-sixfold-projection-transport"></a>
+
+**When a native gate sequence returns to the identity, does cutting with the memory window on every beat return the same direction?** `MODEL` Let $q=(1+i+j+k)/2$ in §38.18. Start at $1$ and multiply on the right by $q$ each beat. Address $7$ followed by $330$ implements this operation. Their left and right factors are $\bar q,(1+i-j-k)/2$ and $q,(1-i+j-k)/2$, respectively. In the composed action $x\mapsto Lx\bar R$, the left factors multiply to one and the right factors to $\bar q$. Allow a binary projective measurement on the real four-dimensional amplitudes embedded in a complex four-dimensional Hilbert space. Its retained real plane is $V=\operatorname{span}_{\mathbb R}(1,n)$, where $n=(3i+j+k)/\sqrt{11}$. Write $P$ for its orthogonal projection and use squared norms for probabilities. Assign equal gate times in both experiments and switch the projection on at the specified instants.
+
+`ARGUED` Left multiplication by an element of $V$ preserves both $V$ and $V^\perp$, so $P(xq)=xP(q)$ for $x\in V$. On each projected beat,
+
+$$
+P(q)=\frac12+\frac{5n}{2\sqrt{11}},\qquad
+s=\|P(q)\|^2=\frac9{11},\qquad z=\frac{P(q)}{\sqrt s}=\frac{\sqrt{11}+5n}{6}.
+$$
+
+Since $q^3=-1$, projection only at the end of six beats accepts with certainty and leaves the state $1$. With projection on every beat, all six accept with probability $(9/11)^6$ and the conditional output is $z^6=(679-80\sqrt{11}\,n)/729$. Even a final measurement of just the initial ray gives return probability $(679/729)^2$ among the fully retained runs. The six gate beats are identical. Their different observation schedules yield separate predictions for the number of retained runs and their endpoint counts.
+
+Conditioning on $m$ acceptances gives $z^m$. These conditional states are dense on the phase circle. If $z$ were a root of unity then $(z+\bar z)^2$ would be an algebraic integer. Its value here is the rational noninteger $11/9$, so the angle is an irrational multiple of a turn. The probability of obtaining the $m$th conditional state is $(9/11)^m$, giving the sample cost alongside phase reachability.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
