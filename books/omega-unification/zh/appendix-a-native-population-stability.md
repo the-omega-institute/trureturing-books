@@ -1,0 +1,518 @@
+# G.8.2 原生总体校准的稳定性
+
+`ARGUED` [有限总体识别论证](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration)已经说明，最短时长的前 $2m-2$ 个前缀概率能同时确定正增益和轨道内的相对权重。这些概率有小误差时，参数会偏离多少？在任一预先声明的正参数紧盒上，逆映射满足统一 Lipschitz 界。下面证明全正域上的光滑性和处处满列秩，再用近、远两类割线建立紧盒逆界，并将它传到原路径的有限时域概率预测。逆常数的存在性有完整证明；其数值尚未确定。
+
+增益趋零时，若比较方可重新标定同一组未知相对权重，还剩多少可见差异？[零增益边界的完整记录展开](#ou-native-zero-record-law)给出两个尺度：单次完成的 $\kappa\log^2(1/\kappa)$ 漂移被零增益权重精确吸收；每个固定长度至少为二的联合记录留下 $\kappa\log(1/\kappa)$ 的依赖信号。因此[独立路径的检测尺度](#ou-native-zero-detection)是 $n\kappa^2\log^2(1/\kappa)$，正参数紧盒的联合逆界不能对趋零的增益下界保持一致。以下均为既定 `MODEL` 内的 `ARGUED` 书面推导。
+
+## 原实验、参数与结论 {#ou-native-stability-setting}
+
+`MODEL` 固定一个已知、非例外的完整有限原生轨道 $O$。保留全部 64 地址、严格守卫 $0<u_\alpha(q)=q\cdot g_\alpha q<1$、原时长 $\tau_\alpha(q)=-\log u_\alpha(q)$ 和所有地址重数。设轨道的不同时长与原合法地址数为
+
+$$
+T_O=\{t_1<\cdots<t_m\},\qquad m\ge2,\qquad c_j=c_O(t_j)>0.
+$$
+
+共轭保持时长直方图，故 $c_j$ 不随当前轨道点改变。各个被取到的权重均严格正且有限。令
+
+$$
+b_j=c_jw(e^{-t_j}),\quad r_j=b_j/b_1,\quad
+d_j=t_j-t_1>0\quad(2\le j\le m),\qquad d_1=0.
+$$
+
+每条路径从已知射线的指令历元开始，起始射线与标记独立。独立制备之间相互独立；一条路径只抽一次隐藏标记 $\Lambda$，此后一直保留。使用原有的完整、已知 Poisson 律
+
+$$
+p_\lambda=\frac{a m_\lambda}{Z_a(u_0)}
+\left[\frac1{a^2+(u_0-\lambda)^2}+\frac1{a^2+(u_0+\lambda)^2}\right],
+\qquad a>0,
+$$
+
+其中 $\lambda$ 遍历全部不同的正零点纵坐标，$m_\lambda$ 是重数；两种符号已合并，$\sum_\lambda p_\lambda=1$，支撑无限且各质量为正。[经典 RH 的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，即 `D5/S3/Zeros/GRH.riemannHypothesis`，给出这些零点的临界线位置。制备、持久性和原始钟单位仍是上述实验的独立前提。
+
+令 $\eta_j=\log r_j$，使用固定原始时长单位中的欧氏坐标
+
+$$
+\theta=(\kappa,\eta_2,\ldots,\eta_m)\in
+\mathcal D=(0,\infty)\times\mathbb R^{m-1},\qquad N=2m-2.
+$$
+
+原条件时长概率和总体矩映射为
+
+$$
+\begin{aligned}
+S_\theta(\lambda)&=\sum_{j=2}^m e^{\eta_j-\kappa d_j\lambda},\qquad
+x_\theta(\lambda)=(1+S_\theta(\lambda))^{-1},\\
+f_{\theta,\lambda}(t_1)&=x_\theta(\lambda),\qquad
+f_{\theta,\lambda}(t_j)=x_\theta(\lambda)e^{\eta_j-\kappa d_j\lambda}\quad(j\ge2),\\
+F_h(\theta)&=\sum_\lambda p_\lambda x_\theta(\lambda)^h
+=\Pr_\theta(\tau_1=\cdots=\tau_h=t_1),\quad 1\le h\le N,\\
+F(\theta)&=(F_1(\theta),\ldots,F_N(\theta)).
+\end{aligned}
+$$
+
+对时长类 $j$ 中的每个地址，记原地址核为 $K_{\theta,\lambda}(q,\alpha)=f_{\theta,\lambda}(t_j)/c_j$。给定标记时，时长序列条件独立同分布，这是[原核的直方图论证](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)的结论；射线序列不必独立。这里没有谱截断、标记刷新或地址删除。
+
+**紧盒稳定性结论（书面推导）。** $F$ 在 $\mathcal D$ 上为 $C^\infty$、单射，且每点 $\operatorname{rank}DF=m$。任取非空盒
+
+$$
+B=[\kappa_-,\kappa_+]\times\prod_{j=2}^m[\eta_j^-,\eta_j^+],
+\qquad 0<\kappa_-\le\kappa_+<\infty,
+\qquad -\infty<\eta_j^-\le\eta_j^+<\infty,
+$$
+
+存在有限常数 $L_B$，使所有 $\theta,\theta'\in B$ 满足
+
+$$
+\|\theta-\theta'\|_2\le L_B\|F(\theta)-F(\theta')\|_2.
+$$
+
+参数和矩向量都取欧氏范数。常数依赖固定轨道、完整先验、盒端点及单位选择，覆盖盒的所有面、棱和角，也允许某些区间退化。以下各节给出它的全部依赖。
+
+## 全谱求导为何不需要谱矩 {#ou-native-stability-smoothness}
+
+取 $\mathcal D$ 内任一紧邻域，将增益下界记为 $a_*>0$；各权重比在该邻域有有限上界。每个正阶参数导数 $\partial^\alpha(x_\theta^h)$ 都是有限项之和；各项分母为 $(1+S_\theta)$ 的正整数次幂，分子至少含一个 $e^{\eta_j-\kappa d_j\lambda}$，并可能含 $\lambda$ 的有限次幂。增益求导引入 $-d_j\lambda$，对数比求导只保留相应指数项；反复使用乘积及链式法则便得到这一结构。因分母至少为一，其他指数因子在该邻域有界，存在与 $\lambda$ 无关的 $C_{\alpha,h}$ 和非负整数 $q$，使
+
+$$
+|\partial^\alpha(x_\theta(\lambda)^h)|
+\le C_{\alpha,h}(1+\lambda^q)e^{-a_*d_2\lambda}.
+$$
+
+右端在 $\lambda\ge0$ 上有有限上界。乘上 $p_\lambda$ 后得到可求和的一致控制；零阶函数本身在 $[0,1]$ 内。支配收敛因而允许逐项求任意有限阶导数，并证明各阶导数连续。对差商可先在稍大的正邻域内用均值定理控制，再应用同一支配界。这证明 $F\in C^\infty(\mathcal D)$，也使下文导数与无限和的交换合法。
+
+[原律尾估计](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)为 $\Pr(\Lambda>T)\sim A\log T/T$，$A=a/(\pi Z_a(u_0))>0$。Tonelli 恒等式 $\mathbb E\Lambda=\int_0^\infty\Pr(\Lambda>T)\,dT$ 给出 $\mathbb E\Lambda=\infty$。所需控制来自正增益的指数衰减，不能改用有限一阶谱矩这一不成立的前提。
+
+## 切向零点界与满列秩 {#ou-native-stability-rank}
+
+先证明要用的零点界。若 $a_1,\ldots,a_k$ 是不同实数，$P_j$ 是非零的一次以下实多项式，则非零函数
+
+$$
+G(\lambda)=\sum_{j=1}^kP_j(\lambda)e^{-a_j\lambda}
+$$
+
+至多有 $2k-1$ 个不同实零点。这些函数块线性无关：按 $a_j$ 递增排列，将恒等式除以衰减最慢的指数，令 $\lambda\to\infty$。其余多项式乘指数趋零，故第一个多项式也必须趋零，只能恒为零；逐项重复即可。
+
+零点界按块数归纳。$k=1$ 时就是一次多项式的零点界。$k>1$ 时将 $G$ 除以 $e^{-a_1\lambda}$ 并求两次导数，第一个多项式消失。其余每个多项式被送到 $(D+a_1-a_j)^2P_j$，其中 $D=d/d\lambda$。对非零 $b$，$D+b$ 在一次以下多项式空间可逆，故这些块仍非零，指数仍不同。归纳假设使新函数至多有 $2k-3$ 个不同零点。若原函数有 $2k$ 个不同零点，连续两次 Rolle 定理会给出至少 $2k-2$ 个新零点，矛盾。任取有限个零点的同一论证也排除无限多个零点。
+
+现在固定 $\theta\in\mathcal D$ 和方向 $v=(v_0,v_2,\ldots,v_m)$。置
+
+$$
+\begin{aligned}
+H_v(\lambda)&=\sum_{j=2}^m r_j(v_j-v_0d_j\lambda)e^{-\kappa d_j\lambda},\\
+\dot x(\lambda):=D_vx_\theta(\lambda)&=-x_\theta(\lambda)^2H_v(\lambda),\\
+(DF(\theta)v)_h&=h\sum_\lambda p_\lambda
+x_\theta(\lambda)^{h-1}\dot x(\lambda).
+\end{aligned}
+$$
+
+不同 $d_j$ 给出不同指数。由块线性无关，$H_v\equiv0$ 会迫使全部 $v_0d_jr_j=0$ 和 $v_jr_j=0$，即 $v=0$。若 $v\ne0$，删去零块后应用上界，$H_v$ 至多有 $2(m-1)-1=N-1$ 个不同实零点。
+
+反设 $v\ne0$ 而 $DF(\theta)v=0$。只列出 $\lambda>0$ 中 $\dot x$ 真正变号的零点 $\ell_1<\cdots<\ell_k$；$k\le N-1$。又因
+
+$$
+\frac{d}{d\lambda}x_\theta(\lambda)
+=\kappa x_\theta(\lambda)^2\sum_{j=2}^m r_jd_je^{-\kappa d_j\lambda}>0,
+$$
+
+可选择一次整体符号，使多项式
+
+$$
+Q(s)=\varepsilon\prod_{i=1}^k(s-x_\theta(\ell_i)),\qquad
+\varepsilon\in\{1,-1\},
+$$
+
+满足 $Q(x_\theta(\lambda))\dot x(\lambda)\ge0$，在 $H_v$ 的有限零点以外严格为正。空乘积取一；跨过每个真变号点，两个因子同时变号，相切零点不改变符号。因 $\deg Q\le N-1$，可写 $Q(s)=\sum_{h=1}^N a_hh s^{h-1}$，于是
+
+$$
+\sum_\lambda p_\lambda Q(x_\theta(\lambda))\dot x(\lambda)
+=\sum_{h=1}^N a_h(DF(\theta)v)_h=0.
+$$
+
+左端绝对收敛，因为 $Q$ 在 $[0,1]$ 上有界而 $\dot x$ 已有一致界。无限正质量支撑不能全落在有限零点内，故左端至少一项严格正、其余非负，矛盾。因此 $\ker DF(\theta)=\{0\}$，列秩为参数维数 $m$。
+
+## 从局部导数到紧盒全局割线 {#ou-native-stability-secants}
+
+单射性使用[已有多项式分隔证明](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration)。该证明实际上只使用 $F_1,\ldots,F_N$ 相等：两组指数和之差若非零，至多有 $N-1$ 个零点；对它们最短时长概率的变号交点构造次数至多 $N$ 的多项式 $P$，使 $P(x)-P(y)$ 处处非负且在 $x\ne y$ 时严格正。等矩使其全谱平均为零，无限正质量支撑迫使指数和恒等。再由指数线性无关及系数正性，最小指数 $\kappa d_2=\kappa'd_2$ 给出相同增益，其余系数给出相同的 $r_j$。所以 $F(\theta)=F(\theta')$ 当且仅当 $\theta=\theta'$；这里不从导数满秩推出全局单射。
+
+在固定紧盒 $B$ 上，连续性和满秩给出
+
+$$
+\sigma_B=\min_{\theta\in B}\sigma_{\min}(DF(\theta))>0,
+$$
+
+其中 $\sigma_{\min}$ 是最小奇异值。若 $B$ 只有一点，逆界显然成立。否则令 $D_B=\operatorname{diam}B>0$。$DF$ 在 $B$ 上一致连续，可取 $0<\rho\le D_B$，使距离至多 $\rho$ 的点满足 $\|DF(\theta)-DF(\theta')\|_{\rm op}\le\sigma_B/2$。盒是凸集，对 $h=\theta'-\theta$ 且 $\|h\|_2\le\rho$，积分 Taylor 公式给出
+
+$$
+\begin{aligned}
+F(\theta')-F(\theta)
+&=DF(\theta)h+\int_0^1[DF(\theta+sh)-DF(\theta)]h\,ds,\\
+\|F(\theta')-F(\theta)\|_2&\ge(\sigma_B/2)\|h\|_2.
+\end{aligned}
+$$
+
+较远点对属于紧集 $\{(\theta,\theta')\in B^2:\|\theta-\theta'\|_2\ge\rho\}$。它不含对角线，连续性与单射性使
+
+$$
+\delta_B(\rho)=\min_{\substack{\theta,\theta'\in B\\
+\|\theta-\theta'\|_2\ge\rho}}
+\|F(\theta)-F(\theta')\|_2>0.
+$$
+
+故可取 $L_B=\max\{2/\sigma_B,D_B/\delta_B(\rho)\}$；若选用的远点对集合为空，就省略后一项。盒边界仍在开域 $\mathcal D$ 内，所用邻域导数和线段公式也覆盖所有边界点。远点对这一步保证全局结论；单独把最小奇异值下界沿线段积分不能控制向量积分中的抵消。
+
+这构造了有限的实数 $L_B$，但尚未给出 $\sigma_B$ 或 $\delta_B(\rho)$ 的认证数值下界。浮点 Jacobian、有限网格或一个拟合点的满秩不能替代这些全盒界。
+
+## 报告误差、拟合残差与独立路径 {#ou-native-stability-errors}
+
+设真实 $\theta\in B$，报告 $y\in\mathbb R^N$ 满足 $\|y-F(\theta)\|_2\le\epsilon$。对任意 $\widehat\theta\in B$，将实际拟合残差记为 $\xi=\|F(\widehat\theta)-y\|_2$。三角不等式和紧盒逆界给出
+
+$$
+\|\widehat\theta-\theta\|_2\le L_B(\epsilon+\xi)=:E.
+$$
+
+报告若在 $F(B)$ 之外就没有字面意义的逆像，必须声明所选拟合及其残差。紧性保证最小残差拟合存在；真实参数是候选，所以其残差至多 $\epsilon$，参数误差至多 $2L_B\epsilon$。若优化只达到最小残差加 $\tau\ge0$，则上界为 $L_B(2\epsilon+\tau)$。若 $y\in F(B)$ 且精确反演，则 $\xi=0$，没有因子二。这些是拟合的数学性质，不指定求解算法。
+
+每个矩概率误差至多 $\delta$ 时，可取 $\epsilon=\sqrt N\delta$。若同一带标签时长记录的两个总体律满足 $\operatorname{TV}(Q_N,\widetilde Q_N)\le\delta$，每个最短前缀事件的误差也至多 $\delta$，故同样适用。这里及下文约定 $\operatorname{TV}(P,Q)=\sup_A|P(A)-Q(A)|$；在离散共同字母表上等于概率质量差的 $\ell^1$ 范数的一半。
+
+参数界直接给出 $|\widehat\kappa-\kappa|\le E$ 和 $|\widehat\eta_j-\eta_j|\le E$，从而
+
+$$
+e^{-E}\le\widehat r_j/r_j\le e^E.
+$$
+
+因 $r_j=(c_j/c_1)w(e^{-t_j})/w(e^{-t_1})$，已知的重数相消，同一乘性界适用于物理权重比的估计。增益相对误差至多 $E/\kappa_-$。所有等矩情形在原权重中恰对应同一增益和轨道内一个共同正倍数；共同权重尺度、轨道外权重、纵坐标符号与同一纵坐标内的出现标签仍不可见。
+
+**有限独立制备。** 对 $n$ 条独立、各保留前 $N$ 次完成的原路径，令 $I_{i,h}$ 指示第 $i$ 条路径的前 $h$ 个时长均为 $t_1$，并令 $\widehat M_h=n^{-1}\sum_iI_{i,h}$。对固定 $h$，这是均值 $F_h(\theta)$ 的独立 Bernoulli 观测；同一路径中的不同 $h$ 无需独立。
+
+为明确概率界，Bernoulli 变量 $I$ 的中心化对数矩母函数在零处及其一阶导数均为零，二阶导数是指数倾斜后的 Bernoulli 方差，至多 $1/4$。积分两次得 $\mathbb E e^{s(I-\mathbb EI)}\le e^{s^2/8}$。独立相乘并用指数 Markov 不等式，在正负两侧各取 $|s|=4\delta$，得单个频率的偏差概率至多 $2e^{-2n\delta^2}$。再对 $N$ 个频率用并集界，便有
+
+$$
+\Pr\!\left(\max_{1\le h\le N}|\widehat M_h-F_h(\theta)|>\delta\right)
+\le2N e^{-2n\delta^2}.
+$$
+
+因此 $0<\alpha<1$ 时，对 $\widehat M$ 作紧盒最小残差拟合，以至少 $1-\alpha$ 的概率满足
+
+$$
+\|\widehat\theta-\theta\|_2
+\le2L_B\sqrt{\frac{N\log(2N/\alpha)}{2n}}.
+$$
+
+独立性来自不同制备，不能把同一路径的连续完成当作独立的总体重抽。上述条件概率界尚含未定数值的 $L_B$，没有给出认证的数值样本量；共同正支撑也仍排除有限数据的普遍零错误参数证书。
+
+## 原路径的有限时域预测 {#ou-native-stability-prediction}
+
+参数误差如何影响同一原过程？令
+
+$$
+R_B=\sum_{j=2}^m e^{\eta_j^+},\qquad
+A_B=\frac{R_B}{e\kappa_-},\qquad
+K_B=\sqrt{A_B^2+\frac{m-1}{16}},
+$$
+
+其中 $e$ 是自然对数的底数。固定当前状态和有限标记 $\lambda$，记 $f_j=f_{\theta,\lambda}(t_j)$，并用 $\mathbb E_f$ 表示对这一个时长类分布取平均。地址条件分布在每类内均匀。增益方向的单步总变差导数为
+
+$$
+\frac12\sum_\alpha|\partial_\kappa K_{\theta,\lambda}(q,\alpha)|
+=\frac\lambda2\mathbb E_f|d-\mathbb E_fd|
+\le\lambda\mathbb E_fd
+\le\sum_{j=2}^m r_j\lambda d_je^{-\kappa d_j\lambda}
+\le A_B.
+$$
+
+第一个不等式由 $d\ge0$ 及 $|d-\mathbb E_fd|\le d+\mathbb E_fd$ 得到；最后用 $s e^{-\kappa_-s}\le1/(e\kappa_-)$，$s=d_j\lambda$。每个 $\eta_j$ 方向的相应导数为 $f_j(1-f_j)\le1/4$。沿盒内线段积分，再用 Cauchy–Schwarz，得到对所有状态、所有有限标记一致的界
+
+$$
+\operatorname{TV}(K_{\theta,\lambda}(q,\cdot),K_{\theta',\lambda}(q,\cdot))
+\le A_B|\kappa-\kappa'|+\frac14\sum_{j=2}^m|\eta_j-\eta_j'|
+\le K_B\|\theta-\theta'\|_2.
+$$
+
+令 $\mathcal P_\theta^{(\ell)}$ 为从同一个已知历元起点开始的前 $\ell$ 次完成的完整地址路径律。先在两过程抽取同一个原始标记，再在路径尚未分歧时逐步最大耦合单步地址选择；每步分歧概率至多上述界。对有限步用并集界，再对同一个完整 $p$ 混合，得到
+
+$$
+\operatorname{TV}(\mathcal P_\theta^{(\ell)},\mathcal P_{\widehat\theta}^{(\ell)})
+\le\min\{1,\ell K_BE\}.
+$$
+
+这保持每条路径的持久标记，也保留全部地址。完整射线、原始时长和源保持时钟记录都是同一地址记录的确定函数，故总变差在这些读出下不增。在历元开始的固定原始钟预算 $T$ 内，$\ell=\lfloor T/t_1\rfloor+1$ 次选择足以包含跨预算指令，所以同一有限界适用。对取值于 $[a_g,b_g]$ 的可测读数 $g$，层析积分 $\mathbb Eg=a_g+\int_{a_g}^{b_g}\Pr(g>s)\,ds$ 进而给出
+
+$$
+|\mathbb E_\theta g-\mathbb E_{\widehat\theta}g|
+\le(b_g-a_g)\min\{1,\ell K_BE\}.
+$$
+
+这是固定制备下未条件化的有限记录预测。任意罕见历史的后验条件化可能放大误差，需要额外的正似然下界；整个无限未来也没有由此获得统一总变差界。$K_B$ 是给定盒端点后的显式前向界，组合后的矩到预测界仍含未定数值的 $L_B$。
+
+## 概率误差与计时误差的接口 {#ou-native-stability-observation}
+
+最短前缀事件要求每次原完成均被看见，并正确识别同一个时长标签。[完整射线及跳跃时刻合同](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)能提供精确时长；仅有端点快照、漏掉中间跳跃、选择性保留或平稳／Palm 隐藏年龄起始，均不自动提供上述总体律。
+
+小的加性时长误差本身不是小的事件概率误差：将每个真实 $t_1$ 都报告为 $t_1+\varepsilon$，其中 $\varepsilon\ne0$ 任意小，就会使按字面相等判断的最短前缀频率为零。一个充分的附加解码合同是已知有限时长集合，令 $g=\min_{j<m}(t_{j+1}-t_j)>0$，每个时长误差严格小于 $g/2$，再按最近时长分类；此时标签精确。若每个完成时刻的误差至多 $\delta_t$，时长差的误差至多 $2\delta_t$，故 $2\delta_t<g/2$ 足够。
+
+更一般地，若读出合同给出前 $h$ 次完成中任一标签错误的概率至多 $\beta_h$，将真实和报告记录耦合即得 $|M_h^{\rm report}-M_h|\le\beta_h$。先把这一偏差与频率估计误差合并，再形成矩向量的误差预算；无需假定标签错误彼此独立。这里没有给出实际仪器的此类预算。带噪射线同样需要已声明的度量、误差和解码间隔。
+
+未知外部时钟比例也须另行处理。若标签独立于该钟而正确解码，$F$ 仍以固有 $d_j$ 识别固有增益；若把报告间隔 $s d_j$ 代入同一指数族，匹配参数就是 $\kappa/s$。概率稳定性不能代替单位换算或物理时钟标定。
+
+## 非紧饱和与零增益边界 {#ou-native-stability-boundaries}
+
+固定有限对数比 $\eta$，比较 $\theta_k=(k,\eta)$ 与 $\theta_k'=(k+1,\eta)$。两参数距离恒为一，而每个有限 $\lambda>0$ 都满足 $x_{\theta_k}(\lambda),x_{\theta_k'}(\lambda)\to1$。由 $0\le x^h\le1$ 的支配收敛，两矩向量都趋向 $(1,\ldots,1)$，相互距离趋零。这反驳全域 $\mathcal D$ 上存在统一逆 Lipschitz 常数的说法，甚至排除全域逆的一致连续性。每个有限 $k$ 仍使用全部原标记和合法边，极限只用于比较。固定增益并将所有 $\eta_j$ 同时趋于 $+\infty$，再比较相差一的共同平移，也使两矩向量同趋于零而参数距离保持 $\sqrt{m-1}$。移动紧盒可以有越来越差但仍有限的条件常数。
+
+在 $\kappa\downarrow0$ 时，支配收敛只先给出连续延拓
+
+$$
+x_0=(1+\sum_{j=2}^m r_j)^{-1},\qquad
+F_h(0,\eta)=x_0^h.
+$$
+
+当 $m\ge3$，不同的正比值向量可以有同一个和，因此这个 $F$ 丢失个别比值；$m=2$ 没有这项和的歧义。较丰富的完整时长行仍满足 $r_j=f_0(t_j)/f_0(t_1)$，所以零增益并不抹掉该行中的权重比。并且 $F_2-F_1^2$ 在零增益为零，在正增益因 $x_\theta(\Lambda)$ 非常数而严格正，故精确总体矩能区分这一边界。
+
+正域上的光滑性不能延到这个重尾边界。对每个有限标记，$\kappa$ 方向的右差商趋向
+
+$$
+h\lambda x_0^{h+1}\sum_{j=2}^m r_jd_j.
+$$
+
+因差商非负，Fatou 引理和 $\mathbb E\Lambda=\infty$ 使 $F_h$ 在零处的右差商趋于 $+\infty$；没有有限的增益导数，更不能将该列写成零。$m=1$ 的常时长轨道则是另一情形：增益始终不可见。零权重、无限权重、改变或未知的先验及改变的制备均在本结论之外。
+
+### 零增益附近的完整有限记录 {#ou-native-zero-record-law}
+
+现在固定真实的正有限权重，让增益 $k=\kappa\downarrow0$；比较的零增益权重可随 $k$ 改变，但对所有独立路径共用一组。仍用上述轨道的实际 $t_j,c_j$、固定原始单位和完整先验 $p$。例如，[完整 Pell 轨道的直方图](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)给出
+
+$$
+\begin{array}{c|rrrrrrrr}
+e^{-t_j}&17/18&8/9&5/6&2/3&5/9&1/2&5/18&2/9\\
+c_j&4&2&4&8&4&2&8&8
+\end{array}.
+$$
+
+这里的推导保留实际全部时长类，不用两时长替身。对 $z\ge0$，定义零增益行、有限指数族和它在零处的导数
+
+$$
+\pi_j=\frac{b_j}{\sum_i b_i},\qquad
+f_j(z)=\frac{\pi_j e^{-d_jz}}{\sum_i\pi_i e^{-d_iz}},\qquad
+\bar d=\sum_i\pi_i d_i,\qquad v_j=f_j'(0)=\pi_j(\bar d-d_j).
+$$
+
+于是 $\sum_jv_j=0$，$f(k\lambda)$ 就是原条件时长行。对固定整数 $\ell\ge1$，在字母表 $\{1,\ldots,m\}^{\ell}$ 上置
+
+$$
+G_\ell(z)=f(z)^{\otimes\ell},\qquad
+P_\ell=\pi^{\otimes\ell},\qquad
+Q_\ell(k)=\mathbb E_pG_\ell(k\Lambda).
+$$
+
+这就是前 $\ell$ 次完整完成的精确总体概率向量。对 $\sum_jh_j=0$ 定义乘积族切向量
+
+$$
+T_\ell(h)=\sum_{r=1}^{\ell}
+\pi^{\otimes(r-1)}\otimes h\otimes\pi^{\otimes(\ell-r)},
+\qquad G_\ell'(0)=T_\ell(v).
+$$
+
+[原完整先验的尾式](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)不仅给出等价，还给出可积余项：
+
+$$
+\begin{aligned}
+\overline p(T):=\Pr(\Lambda>T)
+&=A\frac{\log T+b_0}{T}+O\!\left(\frac{\log T}{T^2}\right),\\
+A&=\frac{a}{\pi Z_a(u_0)}>0,\qquad b_0=1-\log(2\pi),\\
+L&=\log(1/k),\qquad \beta=\frac A2 kL^2,\qquad \epsilon=AkL.
+\end{aligned}
+$$
+
+**完整向量的两项展开。** 对每个固定 $\ell$，在任一有限维范数下都有
+
+$$
+\begin{aligned}
+Q_\ell(k)&=P_\ell+\beta T_\ell(v)+\epsilon B_\ell+O(k),\\
+B_\ell&=b_0G_\ell'(0)
++\int_0^1\frac{G_\ell'(z)-G_\ell'(0)}z\,dz
++\int_1^\infty\frac{G_\ell'(z)}z\,dz.
+\end{aligned}
+$$
+
+所有向量积分逐坐标理解。为证明收敛和余项，取 $G_\ell$ 的一个坐标 $g$。单行归一化分母至少为 $\pi_1>0$，有限指数和直接给出：$g'$ 有界，$g'(z)-g'(0)=O(z)$ 于零附近，$g'(z)=O(e^{-d_2z})$ 于无穷远。因而 $g'$ 绝对可积。由 $g(k\lambda)-g(0)=\int_0^{k\lambda}g'(z)\,dz$，绝对积分界 $\int_0^\infty|g'(z)|\overline p(z/k)\,dz\le\int_0^\infty|g'(z)|\,dz$ 允许交换原无限和与积分，得到
+
+$$
+\mathbb E_pg(k\Lambda)-g(0)
+=\int_0^\infty g'(z)\overline p(z/k)\,dz.
+$$
+
+选固定 $T_0>1$，使尾式在 $T\ge T_0$ 成立。区间 $0<z<kT_0$ 贡献 $O(k)$；尾式余项贡献的绝对值至多
+
+$$
+Ck\|g'\|_\infty\int_{T_0}^\infty\frac{\log T}{T^2}\,dT=O(k).
+$$
+
+剩余主项是 $Ak\int_{kT_0}^\infty g'(z)(L+\log z+b_0)\,dz/z$。在此积分中写 $g'(z)=g'(0)\mathbf1_{z<1}+r(z)$。常数部分的积分等于 $g'(0)(L^2/2+b_0L+O(1))$。又因 $r(z)=O(z)$ 于零附近、在 $z>1$ 指数衰减，$\int|r(z)|/z\,dz$ 和 $\int|r(z)\log z|/z\,dz$ 都有限。将其积分下端补到零，在乘上 $k$ 后的误差为 $O(k^2L)$；其余不带 $L$ 的积分是 $O(k)$。这就给出所示 $B_\ell$ 和 $O(k)$。拆分点 $z=1$ 是固定单位中的积分补偿，不改变任何谱质量。整个证明没有对无限的一阶谱矩求导。
+
+### 精确拟合单次完成，保留联合依赖 {#ou-native-zero-residual}
+
+令 $\mu_k=Q_1(k)$ 为精确单次完成行。每个分量严格正。任意正概率行 $q$ 都可由合法零增益权重实现：在有限个不同的 $e^{-t_j}$ 上取 $w_0(e^{-t_j})=Cq_j/c_j$，$C>0$，其他位置保持原正有限函数。此有限修改给出一份对全轨道共用的正有限权重函数；若原函数可测，修改后仍可测。故零增益比较族恰是全部 $q^{\otimes\ell}$，其中 $q_j>0$、$\sum_jq_j=1$。特别地，$q=\mu_k$ 在 $\ell=1$ 时对任意增益精确匹配，任意多个独立的单次完成路径也无法区分两者。
+
+记 $\Delta(z)=f(z)-\pi$，并置
+
+$$
+\begin{aligned}
+H_\ell(z)&=G_\ell(z)-P_\ell-T_\ell(\Delta(z)),\\
+R_\ell&=\int_0^\infty\frac{H_\ell(z)}{z^2}\,dz.
+\end{aligned}
+$$
+
+$H_\ell(z)=O(z^2)$ 于零附近，在无穷远有界，故该积分绝对收敛。单次展开给出 $\mu_k-\pi=\beta v+\epsilon B_1+O(k)$；乘积展开的二阶余项是 $O(\beta^2)=o(k)$。因 $H_\ell(0)=H_\ell'(0)=0$，分部积分时两端 $H_\ell(z)/z$ 均趋零，从而
+
+$$
+B_\ell-T_\ell(B_1)
+=\int_0^\infty\frac{H_\ell'(z)}z\,dz
+=R_\ell,\qquad
+Q_\ell(k)-\mu_k^{\otimes\ell}=\epsilon R_\ell+O(k).
+$$
+
+$H_\ell$ 的总质量和每个单坐标边缘恒为零，所以 $R_\ell$ 也有这些性质。$R_1=0$；对两次完成，
+
+$$
+R_2=\int_0^\infty\frac{\Delta(z)\Delta(z)^{\mathsf T}}{z^2}\,dz,
+\qquad
+C_{11}:=(R_2)_{11}=\int_0^\infty\frac{(f_1(z)-\pi_1)^2}{z^2}\,dz>0.
+$$
+
+这是半正定矩阵。因 $m\ge2$ 且各权重正，$f_1(z)$ 从 $\pi_1$ 严格增加，故所示严格不等式成立。任意固定 $\ell\ge2$ 的 $R_\ell$ 都以 $R_2$ 为任意一对坐标的边缘，因而非零。特别地，现有前缀读数满足
+
+$$
+V_k:=F_2(k,\eta)-F_1(k,\eta)^2
+=\operatorname{Var}_p(f_1(k\Lambda))
+=\epsilon C_{11}+O(k).
+$$
+
+对每个 $k>0$，$f_1(k\lambda)$ 在无限正质量支撑上非常数，故 $V_k>0$；任一零增益乘积律的该协方差为零。这证明两次完成已足以区分零与正增益，而不是声称两次完成识别所有正参数；原 $N=2m-2$ 的识别结论保持原范围。一个孤立的标量 $F_h$ 则可由零增益行的 $q_1=F_h^{1/h}$ 匹配。
+
+较长记录不能只保留二阶交互：展开 $(\pi+\Delta(z))^{\otimes\ell}$，$H_\ell$ 恰为所有至少两个位置放置 $\Delta(z)$、其他位置放置 $\pi$ 的张量之和。各项在除以 $z^2$ 后均可积，全部进入同一 $\epsilon$ 阶的 $R_\ell$，不能按 $k$ 的更高次幂删掉。
+
+### 允许全部权重重新标定后的信息距离 {#ou-native-zero-profiles}
+
+以下所有下确界遍历全部正概率行 $q$，允许 $q=q(k)$。对同一有限字母表上的正概率向量 $U,W$，约定自然对数和
+
+$$
+\begin{aligned}
+D(U\|W)&=\sum_J U_J\log(U_J/W_J),\\
+\chi^2(U\|W)&=\sum_J (U_J-W_J)^2/W_J,\\
+H^2(U,W)&=\frac12\sum_J(\sqrt{U_J}-\sqrt{W_J})^2
+=1-\sum_J\sqrt{U_JW_J}.
+\end{aligned}
+$$
+
+总变差仍是 $\|U-W\|_1/2$。对固定 $\ell\ge2$，定义有限正数
+
+$$
+I_\ell=\sum_J\frac{R_\ell(J)^2}{P_\ell(J)},\qquad
+c_\ell=\frac12\min_{\sum_jh_j=0}\|R_\ell-T_\ell(h)\|_1.
+$$
+
+精确的首项为
+
+$$
+\begin{aligned}
+\inf_qD(Q_\ell(k)\|q^{\otimes\ell})
+&=\frac{\epsilon^2}{2}I_\ell+o(\epsilon^2),\\
+\inf_qD(q^{\otimes\ell}\|Q_\ell(k))
+&=\frac{\epsilon^2}{2}I_\ell+o(\epsilon^2),\\
+\inf_q\chi^2(Q_\ell(k)\|q^{\otimes\ell})
+&=\epsilon^2I_\ell+o(\epsilon^2),\\
+\inf_qH^2(Q_\ell(k),q^{\otimes\ell})
+&=\frac{\epsilon^2}{8}I_\ell+o(\epsilon^2),\\
+\inf_q\operatorname{TV}(Q_\ell(k),q^{\otimes\ell})
+&=\epsilon c_\ell+o(\epsilon).
+\end{aligned}
+$$
+
+反向 $\chi^2$ 也有同一首项。$\ell=1$ 时所有这些下确界精确为零。
+
+**全局优化为何能局部化。** $q=\mu_k$ 已分别给出 $O(\epsilon^2)$ 的四种二次距离上界和 $O(\epsilon)$ 的总变差上界。记亲和度为 $\mathcal A(U,W)=\sum_J\sqrt{U_JW_J}$。Jensen 不等式给出 $D(U\|W)\ge-2\log\mathcal A(U,W)\ge2H^2(U,W)$；Cauchy–Schwarz 给出 $\operatorname{TV}^2\le2H^2$ 和 $\operatorname{TV}\le\sqrt{\chi^2}/2$。故对任一达到上述量级的候选，边缘化不增总变差，迫使 $\|q-\mu_k\|_1=O(\epsilon)$。这同时排除远处和单纯形边界的候选，而不是预先把未知权重限制在一个盒内。
+
+因此只需写 $q=\mu_k+\epsilon h$，其中 $h$ 有界、和为零；有界 $h$ 的所有这些行在充分小 $k$ 时均为正。乘积的有限 Taylor 展开一致给出
+
+$$
+Q_\ell(k)-q^{\otimes\ell}
+=\epsilon\{R_\ell-T_\ell(h)\}+o(\epsilon).
+$$
+
+对趋于严格正 $P_\ell$ 的两向量，各坐标的对数、平方根和倒数的 Taylor 公式分别给出差向量的二次型系数 $1/2,1/8,1$，权重均为 $1/P_\ell(J)$；余项对有界 $h$ 一致为 $o(\epsilon^2)$。这里展开的是两向量的差，不将较大的共同 $\beta$ 漂移误算为残差。Fisher 内积 $\langle U,W\rangle_{P_\ell}=\sum_JU_JW_J/P_\ell(J)$ 满足
+
+$$
+\langle R_\ell,T_\ell(h)\rangle_{P_\ell}=0,\qquad
+\|T_\ell(h)\|_{P_\ell}^2=\ell\sum_jh_j^2/\pi_j.
+$$
+
+第一式逐位置等于 $\sum_j(h_j/\pi_j)$ 乘以 $R_\ell$ 的相应零边缘；第二式中的交叉项因 $\sum_jh_j=0$ 消失。故二次型的最小值是 $I_\ell>0$，在 $h=0$ 处取得。前向 KL 更有精确恒等式
+
+$$
+D(Q_\ell(k)\|q^{\otimes\ell})
+=D(Q_\ell(k)\|\mu_k^{\otimes\ell})+\ell D(\mu_k\|q),
+$$
+
+所以其唯一精确最优行就是 $\mu_k$。总变差则必须单独取所示 $\ell^1$ 最小值，不能沿用 KL 的最优性。$T_\ell(h)$ 的一个单坐标边缘是 $h$，故 $\|T_\ell(h)\|_1\ge\|h\|_1$，最小化是强制有界的，有限维连续性保证取得最小值。若最小值为零，边缘化迫使 $h=0$，又会迫使 $R_\ell=0$，与两坐标边缘矛盾。因此 $c_\ell>0$。将实际近最优候选局部化、取其有界 $h$ 的收敛子列给出下界；取任一切向最小值的 $h$ 给出上界，完成全部下确界渐近的证明。
+
+### 独立路径、置信水平与概率噪声 {#ou-native-zero-detection}
+
+用已有的前两个最短前缀频率 $\widehat M_1,\widehat M_2$，设 $\widehat V=\widehat M_2-\widehat M_1^2$。每条路径至少保留两次完成，独立样本单位是路径。由[前述 Bernoulli 证明](#ou-native-stability-errors)及两项并集界，对 $0<\alpha<1$，令
+
+$$
+\delta_n=\sqrt{\frac{\log(4/\alpha)}{2n}},\qquad
+\Pr(|\widehat V-V_k|>3\delta_n)\le\alpha.
+$$
+
+这是因为两个频率各偏差至多 $\delta_n$ 时，平方项误差至多 $2\delta_n$。以 $\widehat V>3\delta_n$ 拒绝零增益，对每一零增益权重行的第一类错误至多 $\alpha$；若实际 $V_k>6\delta_n$，第二类错误也至多 $\alpha$。充分的符号样本界是 $n>18\log(4/\alpha)/V_k^2$。常数 $C_{11}$ 是未求值的收敛模型积分，这不是仪器的认证数值样本量。
+
+更明确地，若在看数据前声明信号下界 $s_n>0$，对备择要求 $V_k\ge s_n$，以 $\widehat V>s_n/2$ 拒绝，则两类错误各至多 $4e^{-ns_n^2/18}$。因此 $ns_n^2\to\infty$ 给出一致检测。对固定真实权重的趋零备择，$V_k\sim\epsilon C_{11}$；选择相应的预声明信号下界便得到 $n\epsilon^2\to\infty$ 的充分尺度。这不声称一个未经调节的消失显著性水平能同时适配每种未知的趋零速度。
+
+该平方尺度也是必要的。取合法且跨路径共用的零行 $\mu_k$，一条路径的亲和度为
+
+$$
+\mathcal A_k=\mathcal A(Q_\ell(k),\mu_k^{\otimes\ell})
+=1-\epsilon^2I_\ell/8+o(\epsilon^2).
+$$
+
+独立 $n$ 条路径使亲和度精确变成 $\mathcal A_k^n$。把 $U-W=(\sqrt U-\sqrt W)(\sqrt U+\sqrt W)$ 代入 Cauchy–Schwarz 可得 $\operatorname{TV}(U,W)\le\sqrt{1-\mathcal A(U,W)^2}$。简单两点检验的最小等先验平均错误是 $(1-\operatorname{TV})/2$，因为逐记录选择似然较大的一方使两类错误之和为 $\sum\min(U,W)=1-\operatorname{TV}$。故 $n\epsilon^2\to0$ 时平均错误趋于 $1/2$；$n\epsilon^2$ 有界时，$\mathcal A_k^{2n}$ 保持正下界，错误不能趋零。这一合法零增益序列已经给出整个复合零族的检测下界。共同正支撑还保证任何有限 $n$ 都没有普遍零错误证书。
+
+若概率报告有已声明的每记录总变差误差 $\rho$，则前两个前缀各偏差至多 $\rho$，协方差偏差至多 $3\rho$。若报告路径也独立、具有这一共同报告律，以上风险界用 $\delta_n+\rho$ 替换 $\delta_n$ 即可。仅给出单条路径误差而允许跨路径报告任意相关，不足以使用独立路径集中界。若只讨论总体概率向量，记 $\Delta_k=\inf_q\operatorname{TV}(Q_\ell(k),q^{\otimes\ell})$：半径 $\rho$ 的两族报告球在 $2\rho<\Delta_k$ 时不交，在 $2\rho>\Delta_k$ 时可取某个零律与备择的中点使其相交。在充分小 $k$ 时，闭单纯形上的总变差最小值存在，且边缘下界排除边界最优行，故 $2\rho=\Delta_k$ 时也取得中点。锐首项阈值是 $\epsilon c_\ell/2$。时间误差须先满足[时长标签解码合同](#ou-native-stability-observation)，不能直接充当此概率误差。
+
+### 两个正增益之间也不存在趋零一致的联合逆界 {#ou-native-zero-inverse}
+
+这个结论不需要把一个比较参数放在定义域外。保持真实 $\eta_j=\log(\pi_j/\pi_1)$，定义 $\eta_j^0(k)=\log(\mu_{k,j}/\mu_{k,1})$，比较
+
+$$
+\theta_k=(k,\eta),\qquad \theta_k'=(k^2,\eta^0(k)).
+$$
+
+单次展开和对数的有限 Taylor 公式给出
+
+$$
+\eta_j^0(k)-\eta_j=-\beta d_j+O(\epsilon),\qquad
+\|\theta_k-\theta_k'\|_2\sim\beta\|(d_2,\ldots,d_m)\|_2.
+$$
+
+此处 $v_j/\pi_j-v_1/\pi_1=-d_j$，$\beta^2=o(k)$，$k=o(\beta)$。两行始终处于同一正内点邻域。还须控制第二个正增益相对其零行的变化。记 $f_{q,j}(z)=q_je^{-d_jz}/\sum_iq_ie^{-d_iz}$。由 $f_{q,j}'=f_{q,j}(\sum_i f_{q,i}d_i-d_j)$，有 $\|f_q'\|_1\le2d_m$，乘积导数的 $\ell^1$ 范数至多 $2\ell d_m$。积分此界，并用两概率向量距离至多二，得 $\|f_q(z)^{\otimes\ell}-q^{\otimes\ell}\|_1\le C\min(z,1)$，可取 $C=2\max\{\ell d_m,1\}$，对所有正行 $q$ 一致。用尾积分恒等式，
+
+$$
+\mathbb E_p\min(k^2\Lambda,1)
+=k^2\int_0^{1/k^2}\overline p(T)\,dT=O(k^2L^2)=o(k).
+$$
+
+因此第二个正增益记录律为 $\mu_k^{\otimes\ell}+O(k^2L^2)$；两正参数记录律之差为 $\epsilon R_\ell+O(k)$。对固定 $\ell\ge2$，其任一固定概率向量范数为 $\Theta(kL)$，而参数距离是 $\Theta(kL^2)$。参数距离与记录距离之比按 $L$ 发散。现有 $N$ 维前缀向量也保留这一阻碍：第一分量之差是 $o(\epsilon)$，第二分量之差是 $\epsilon C_{11}+O(k)$，其他有限个分量均为 $O(\epsilon)$。所以即使权重留在正内点邻域，$L_B$ 也不能对趋零的增益下界一致有界。每个固定正紧盒的证明仍完整有效；这里研究的是增益与未知权重的联合反演，不是已知权重条件下的增益单参数阻碍。
+
+### 完整记录、制备方式与边界 {#ou-native-zero-record-contract}
+
+统计比较没有改变原生动力学。从已知起点递归跟随一个合法地址词 $\boldsymbol\alpha$，设其时长类词为 $J=(j_1,\ldots,j_\ell)$。每步该类有 $c_{j_h}$ 个地址，故精确地址似然为
+
+$$
+\Pr_{k,w}(\boldsymbol\alpha)
+=\frac{Q_\ell(k)(J)}{\prod_{h=1}^{\ell}c_{j_h}}.
+$$
+
+每个类词恰有 $\prod_hc_{j_h}$ 个兼容地址词。给定类词，逐步在实际当前状态的该类地址中均匀选择，得到一个与参数无关的重建核；反过来地址词确定类词。按这些有限纤维求和，所有上述距离在两种记录之间精确相等，故其权重下确界也相等。[完整射线及精确跳跃时刻](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)既是地址记录的函数，又恢复时长词，同样保留这些距离。端点稀疏读出、隐藏完成或未知噪声解码则可能丢失信号。
+
+主要公式始终从普通指令历元制备，固定完成次数后停止。为与[既有平稳／Palm 制备](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)比较，记 $m_t(z)=\sum_jt_jf_j(z)$、$\bar m_k=\mathbb E_pm_t(k\Lambda)$。以 $p$ 为历元 Palm 标记律的平稳悬挂，在随机时间截面的标记律是 $p_\lambda m_t(k\lambda)/\bar m_k$；若从时间分量混合的标记律 $p$ 出发再汇集事件，其历元标记律反而正比于 $p_\lambda/m_t(k\lambda)$。包含截面的指令还按时长加权，且有隐藏年龄；其剩余时长不是一个完整的 $t_j$。这些均值时长倾斜和初始剩余段要求各自的似然，不能沿用上面的普通历元系数。
+
+在精确零增益处，完整时长行仍识别权重比，前缀摘要则保留前述 $m\ge3$ 的和歧义。常时长 $m=1$ 时 $v=R_\ell=0$，任意增益和记录长度均不可见；非例外轨道的正权重与完整先验使每个固定 $\ell\ge2$ 的系数严格正。结论固定轨道、先验、真实内点权重和有限 $\ell$，不涉及随 $k$ 增长的记录长度。也不能对全部正权重给出统一检测保证：令 $\pi_1\uparrow1$，因 $f_1(z)\ge\pi_1$，任何增益下前 $\ell$ 次全为最短时长的概率至少为 $\pi_1^\ell\to1$，所有这些律都趋向同一点质量，虽然每个有限参数仍保留全部合法地址。零或无限权重、改变或未知的先验、标记刷新和选择性保留不满足本实验。
+
+这些结果依赖原核和完整谱概率律。经典 RH 给出所用零点的临界线位置；静态 Omega、Hopf 或 Gram 恒等式并不给出抽样、持久性或物理增益。从极小圆弧体到这些路径的保域、保连接及保时钟识别，以及物理制备与校准，仍须各自的论证或观测；此处的书面渐近和风险界不是完整统一或数值条件证书。
