@@ -966,6 +966,21 @@ M=\frac{cs(c^2-s^2)}{48},\qquad 144M^2=B(1-64B).
 $$
 Put $\theta=\pi/4+\epsilon$. The leading axial bias is $\epsilon^2/16$, while the mixed moment starts at $-\epsilon/48$ and resolves the direction of a small misalignment. For a rational $r\in[0,1]$, take $c=(1-r^2)/(1+r^2)$ and $s=2r/(1+r^2)$. Both readings then use exact fractions and their errors can be made arbitrarily small by taking $r$ close to $\sqrt2-1$. The two orders of error come from reading the same endpoints in different ways. The calibrated homogeneous direction $[1:1:0:0]$ itself has an exact rational description.
 
+<a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a>
+
+**If a zeta-zero clock turns the observer's cut, how do the [axial and mixed moments](#mirror-hexagram-rational-cut-signed-error) locate the reference orientation?** `MODEL` Draw a signed zero ordinate $\gamma$ with the [Poisson weights of the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). Set the second reading orientation to $\theta=\pi/4+e+g\gamma$, where $e$ is a fixed offset and $g$ is the gain. Conditional on $\gamma$, read a uniform endpoint or its left-rotated image with equal probability. Let $\overline B,\overline M$ include averaging over the clock.
+
+`ARGUED` Using $B=\cos^2(2\theta)/64$, $M=\sin(4\theta)/192$ and the pairing of positive and negative ordinates gives
+$$
+1-128\overline B-i\,192\overline M=e^{4ie}F_\eta(4g).
+$$
+At $g=0$ the two real readings together determine the fixed offset modulo $\pi/2$. Set the calibrated offset $e=0$. The mean mixed moment vanishes at every gain. To read its fluctuations, prepare two independent endpoints and two independent choices of orientation conditional on a single common $\gamma$, then multiply the two observed values of $x^5y$. Conditional independence gives the expectation $\mathbb E_\gamma[M(\gamma)^2]$. Hence
+$$
+\overline B=\frac{1-F_\eta(4g)}{128},\qquad
+\mathbb E_\gamma[M(\gamma)^2]=\frac{1-F_\eta(8g)}{73728}.
+$$
+In the full-spectrum explicit formula the first positive prime corners of these readings occur at $(\log2)/4$ and $(\log2)/8$, respectively. Drawing the two zeros independently would give mean product $\overline M^2=0$. Seeing the second corner thus depends on sharing a clock across the two observations.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
