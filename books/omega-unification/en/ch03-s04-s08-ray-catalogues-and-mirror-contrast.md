@@ -1088,6 +1088,18 @@ W(x,y)=c+\phi(y)-\phi(x).
 $$
 Conversely any $m$-step route then takes time $mc+\phi(\mathrm{end})-\phi(\mathrm{start})$. This proves both directions of the two-step criterion. Requiring reciprocal edge times in addition makes the vertex potential constant and all steps equally long. If inserting one wait must also preserve the duration, then $c=0$. With nonnegative costs in both directions every step would then have zero cost. Applying this test to one versus two orthogonal turns requires specifying the duration of a turn and its relation to a gate step.
 
+<a id="mirror-arc-arbitrary-finite-clock-signature"></a>
+
+**Can the [signed area and higher records](#mirror-arc-palindrome-clock-order-moment) determine every schedule up to some fixed order?** `MODEL` Use a beat of duration one and the constant settings $a=(3/5,4/5)$ and $b=(4/5,3/5)$ for $(r,q)$. Start with $P_0,Q_0$ using $a,b$ respectively. To make the next pair, fit each old schedule into half a beat at the original speeds and concatenate in the orders $P_m Q_m$ and $Q_m P_m$. Record the time-ordered iterated integrals of $dX,d\Theta$, with degree-zero component one.
+
+`ARGUED` Splitting the ordered integration domain shows that the integral series multiply under concatenation. Half-beat compression scales each degree-$j$ component by $2^{-j}$. If two series $S,T$ agree through degree $m$, their commutator $ST-TS=(S-T)(T-1)-(T-1)(S-T)$ vanishes through degree $m+1$. Induction gives equality of all readings of order at most $m$ for $P_m,Q_m$.
+
+For a separating reading put $u=5(r-q)$. On cell $j$ of $P_m$ its value is $-(-1)^{b(j)}$, where $b(j)$ counts the ones in the binary expansion. The identity $\sum_{j<2^m}(-1)^{b(j)}z^j=\prod_{k=0}^{m-1}(1-z^{2^k})$ has a zero of order $m$ at one. Integrating cell by cell gives
+$$
+\int_0^1 t^m u_{P_m}(t)\,dt=(-1)^{m+1}m!\,2^{-m(m+3)/2}.
+$$
+For $Q_m$ the sign reverses. Since $dt=5(dX+d\Theta)/7$ and $u\,dt=5(dX-d\Theta)$, this is a linear combination of readings of degree $m+1$. For every prescribed finite order one can therefore construct two different schedules agreeing through that order with rational speeds and dyadic switching times.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
