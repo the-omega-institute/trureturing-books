@@ -231,7 +231,7 @@ S\le\frac{2\eta}{K}+\frac{4\mu^2W}{K^2}.
 $$
 Thus the first-speed readout error enters linearly into the weighted-square bound, while a small uniform error in the derivative used for correction contributes quadratically.
 
-If the constant mean $A$ is unknown, measure one route's individual proper times at the first speed in two rotations separated by $\pi/m$. Let $L$ be its actual length. The angular term in the density changes sign pointwise, so the sum of the two readings is $2AL$. If each reading has absolute error at most $\varepsilon_\tau$, the mean estimated from the sum has error at most $\varepsilon_\tau/L$. If $|F''|\le B$ over the interval between the true and estimated means, the resulting coefficient error is at most $B\varepsilon_\tau/L$. Every first-speed route difference cancels the common term $AL$. The individual readings retain it.
+If the same constant-mean model holds along the full route and $A$ is unknown, measure one route's individual proper times at the first speed in two rotations separated by $\pi/m$. Let $L$ be its actual length. The angular term in the density changes sign pointwise, so the sum of the two readings is $2AL$. If each reading has absolute error at most $\varepsilon_\tau$, the mean estimated from the sum has error at most $\varepsilon_\tau/L$. If $|F''|\le B$ over the interval between the true and estimated means, the resulting coefficient error is at most $B\varepsilon_\tau/L$. Every first-speed route difference cancels the common term $AL$. The individual readings retain it.
 
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
