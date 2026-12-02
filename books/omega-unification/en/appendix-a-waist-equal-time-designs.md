@@ -241,6 +241,50 @@ For a complex cosine value $z$, the least absolute imaginary part of a preimage 
 
 The radicand has a holomorphic square root inside the zero-free strip, which is simply connected. Choosing its positive value on the real axis fixes the branch and makes it periodic. At the nearest zero both the input and the derivative of the cosine are nonzero because $C\ne0$ and the zero is off the real axis. The radicand thus has a simple zero, across which the square root cannot be holomorphic. For the route integral one may use any $s<\inf_u s_*(u)$, with pointwise bound $\sqrt{\lambda (A+g_0\cosh s)^2+|C|}$ in place of the earlier strip estimate. This controls the sampling error without requiring a claim about which singularities survive route integration.
 
+For $C<0$, the pointwise Fourier tail also has a sharp power prefactor. Keep $A-g_0>b>0$ and $g_0>0$. Define $r=e^{-s_*}$ and $q=\exp[-\operatorname{arcosh}((A+b)/g_0)]$, so $0<q<r<1$. With $z=e^{it}$ and $P(z)=\sqrt{(1+rz)(1+qz)}$ normalized by $P(0)=1$, factoring the radicand gives
+$$
+F(A+g_0\cos t)=\frac{\sqrt{\lambda}\,g_0}{2\sqrt{rq}}P(z)P(z^{-1}) .
+$$
+The factors are complex conjugates on the unit circle and their product is positive. Write $p_j$ for the Taylor coefficients of $P$. The coefficients of $(1+rz)^{1/2}$ have asymptotic value $(-1)^{j-1}r^j/(2\sqrt{\pi}j^{3/2})$. Convolution with the coefficients of $(1+qz)^{1/2}$ multiplies this leading value by $\sqrt{1-q/r}$. To justify the limit, split the convolution at $j/2$. Up to that index the ratios of the binomial coefficients after removing the sign are uniformly bounded, so the geometric factor $(q/r)^\ell$ gives domination. The other half is exponentially small after dividing by $r^j j^{-3/2}$. This also gives a uniform bound $|p_j|\le K_0r^j(1+j)^{-3/2}$ with $K_0$ depending on $q,r$.
+
+The coefficient $c_n$ of $e^{int}$ in the density is $\sqrt{\lambda}\,g_0/(2\sqrt{rq})$ times $\sum_{j\ge0}p_{n+j}p_j$. The same bound allows passage to the limit term by term and gives the factor $\sum_j(-r)^jp_j=P(-r)$. In terms of the geometric strip parameter the result is
+$$
+c_n\sim \frac{(-1)^{n-1}\sqrt{2\lambda b g_0\sinh s_*}}
+{2\sqrt{\pi}\,n^{3/2}}\,e^{-n s_*}.
+$$
+This is a pointwise coefficient for positive angular amplitude. Any constant phase multiplies it by the corresponding unit complex factor.
+
+When $C>0$, the two nearest zeros contribute at the same exponential scale. Put $b=\sqrt{C/\lambda}$, and take the root $r$ with $|r|<1$ of $r+r^{-1}=2(A-ib)/g_0$. Set $R=|r|$, $D_0=\sqrt{\lambda}\,g_0/(2R)$, and $P(z)=\sqrt{(1+rz)(1+\overline r z)}$ normalized by $P(0)=1$. The conjugate factors again give the density $D_0P(z)P(z^{-1})$. Splitting the binomial convolution at its midpoint now leaves a contribution from each half. After extracting $R^n n^{-3/2}$, the absolute summability of the binomial coefficients allows termwise limits on each half. Thus
+$$
+p_n=\frac{(-1)^{n-1}}{2\sqrt{\pi}n^{3/2}}
+\left[r^n\sqrt{1-\overline r/r}+\overline r^{\,n}\sqrt{1-r/\overline r}\right]
++o(R^n n^{-3/2}).
+$$
+The square roots use the boundary values of the binomial expansions. The same splitting bounds $|p_n|$ by $K_0R^n(1+n)^{-3/2}$. In the Laurent coefficient sum, each of the leading terms gains the factor $P(-r)$ or its conjugate. This gives
+$$
+c_n=\frac{(-1)^{n-1}D_0}{\sqrt{\pi}n^{3/2}}
+\operatorname{Re}\!\left[r^n\sqrt{1-\overline r/r}\,P(-r)\right]
++o(R^n n^{-3/2}).
+$$
+Here $R=e^{-s_*}$. The equation for $r$ implies $0<\arg r<\pi/2$. The mean square of the cosine in the leading real part tends to $1/2$, by summing the geometric series for its doubled phase. Consequently the leading term may be small at some indices, while the limit superior of $|c_n|^{1/n}$ equals $e^{-s_*}$.
+
+A minimum strip width at the turn gives a sharp Fourier coefficient for the arrival difference itself. Work with one harmonic in the angle $t=m\vartheta$. Fix the route scale $a$, take $C<0$, and assume $A,g$ are smooth and $g>0$ throughout the split interval. Put $s(u)=s_*(u)$ and suppose it has its unique minimum $s_0$ at $u=a$, with $s''(a)>0$. Write
+$$
+Q(u)=\frac{\sqrt{2\lambda b_{\rm root}\,g(u)\sinh s(u)}}{2\sqrt{\pi}},
+\qquad b_{\rm root}=\sqrt{-C/\lambda}.
+$$
+Let $c_n(u)$ be the local coefficient with intrinsic phase zero, and write the arrival coefficient as $2i e^{in(mI-\chi)}J_n$, where $J_n=\int \rho_a c_n\sin(nm d_a)\,du$ on the split. Then
+$$
+J_n=(-1)^n
+\frac{2\rho_a(a)Q(a)}{mH_a(a)}
+\cos(nmI)\,n^{-5/2}e^{-ns_0}
++O(n^{-3}e^{-ns_0}) .
+$$
+
+The preceding real-root coefficient estimate is uniform on the compact split interval, with relative error $O(n^{-1})$. In the binomial convolution the compact interval bounds $q/r$ away from one. For indices $\ell\le n/2$, Stirling's formula gives a relative error $O((1+\ell)/n)$ in the binomial estimate for $n-\ell$. This is summable with the geometric weight. The other half is exponentially small. The Laurent coefficient sum has the same $O(n^{-1})$ relative accuracy since its tail weights are geometric. Integrating that error near the minimum, of Gaussian width $O(n^{-1/2})$, contributes $O(n^{-3}e^{-ns_0})$.
+
+To integrate the main term, use $e^{inm d_a}$ and take its imaginary part. A smooth cutoff near $a$ changes the integral only by an exponentially smaller term. On the two sides the phase derivatives are $+mH_a$ and $-mH_a$. Integration by parts on each side gives the same boundary value $\rho_a(a)Q(a)e^{inmI}e^{-ns_0}/(inmH_a(a))$. A second integration by parts bounds the remaining integral by $O(n^{-3/2}e^{-ns_0})$ before the prefactor $n^{-3/2}$, since the $L^1$ norm of the second derivative of the localized weight times a smooth bounded factor is $O(n^{1/2})$. Taking the imaginary part yields the stated sign and power. The limit superior of $|J_n|^{1/n}$ is $e^{-s_0}$, because $|\cos(nmI)|$ is bounded below on infinitely many indices. A fixed $g>0$ and $A(u)=b_{\rm root}+g\cosh(s_0+\kappa(u-a)^2)$ with $\kappa>0$ realize these hypotheses.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
@@ -390,6 +434,19 @@ Put $x=\tan^2\epsilon$. Exact elimination among the homogeneous quartic coeffici
 Narrower windows that still contain a height have two different resolution scales. Write $R$ for the half-width. For each pair of preparations take the supremum of the single-click probability difference in absolute value over all mountings, and let $D$ be the minimum over the pairs. The first usable height enters at $R_0=1000-\gamma_{649}\approx0.20842844$. For $R_0\le R<\gamma_{657}-1000$ one has $0.0001172x<D<1.334x$. From the entry of zero 657 until just before the entry of zero 701, one has $0.00658x^2<D<20.020x^2$. In both regimes a linear combination of readings at 21 physical mountings separates the preparations. A shared height suffices for the first upper bound. For the second, ten and eleven heights on the respective routes match the first 19 coordinates exactly, leaving the two coordinates of second order.  Each preparation ranges over the probability simplex on the available heights, and the mounting over all unit quaternions. For the first lower bound, multiply the separating combination by $x$ and express it in physical probabilities. Its coefficient absolute-value sum, after removing the common factor $2/15$, is at most $0.92517$, and the original rescaled margin exceeds $0.00081326$. For the second bound multiply by $x^2$, with coefficient sum at most $0.053437$. For normalized margin $M$ and the corresponding coefficient absolute-value sum $W$, some mounting has a raw probability gap of at least $(2/15)xM/W$ in the first window and at least $(2/15)x^2M/W$ in the second. [Physical probability bounds in all three windows](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341030465)
 
 Fix a worst-case error probability $0<\delta<1/2$ and choose each route's preparation before any observations. As the outer legs shrink, the required exposure counts in the first two regimes are $\Theta_\delta(\epsilon^{-4})$ and $\Theta_\delta(\epsilon^{-8})$, respectively. For the upper bounds, take independent exposures at the 21 mountings and apply a concentration bound to the empirical click rates. The preparations for each lower bound have Bernoulli probabilities greater than $3.8\times10^{-9}$ and at most $5/6$ at every mounting. The relative entropy of one observation is at most a constant times the squared probability-gap bound. The chain rule for relative entropy carries this lower bound on sample size over to mountings chosen adaptively from the past. Once zero 701 enters, preparations matching every mounting have identical laws for every finite adaptive history under independent height draws. [Two-sided bounds for resolution and exposure counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7340935278) · [Linear separation and sampling bounds in the narrow window](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341030465)
+
+### Can the doubled arrival coefficient recover the squared amplitude with unknown phase? {#ou-clairaut-reflected-squared-amplitude}
+
+`ARGUED`. Use the original and reflected Clairaut comparisons, a known angular mean $A(u)$, and a single real angular profile $g(u)$ with unknown constant phase $\chi$. Use a known closed amplitude interval at each position, with both common speeds strictly timelike throughout the corresponding angular range and one curvature lower bound $k>0$ on those ranges. Put $c(u)=\operatorname{sgn}(C)c_{2m}(u)$ for the local doubled coefficient with phase zero. Then $c\ge0$, and the local secant estimate shows that the map from $g^2$ to $c$ has inverse Lipschitz constant at most $8/k$ at each $u$.
+
+Use radii small enough that $2mI<\pi$. The original arrival coefficient has magnitude
+$$
+2J_+(r),\qquad
+J_+(r)=\int_{-a}^{b(a)} \rho_a(u)\sin(2m d_a(u))\,c(u)\,du,\qquad r=b(a).
+$$
+Every integrand is nonnegative. The unknown phase multiplies the Fourier coefficient by a complex number of modulus one. The reflected comparison likewise has coefficient magnitude $2J_-(r)$, with $c(-u)$ in place of $c(u)$. The magnitude therefore gives each integral directly. Their sum and difference are the two real parity operators at index $2m$, acting on $c(u)+c(-u)$ and $c(u)-c(-u)$ on the positive side.
+
+Suppose the two estimated complex coefficients have absolute errors at most $\eta$, including both measurement and finite-angle sampling error. Taking magnitudes changes each normalized integral by at most $\eta/2$, so each parity reading has error at most $\eta$. On a sufficiently short fixed radial interval assume the two parity profiles have Hölder exponent $\beta$ and norm at most $L$. The preceding arrival inverse estimates recover each profile to supremum error of order at most $L^{2/(2+\beta)}\eta^{\beta/(2+\beta)}$ at small noise. Recover $c$ by taking half the sum or half the difference, then clip the estimate at each $u$ to the closed coefficient interval given by the amplitude prior and invert the local map. The squared amplitude inherits the same error order with an additional constant $8/k$. The absolute value $|g|$ then has error at most the square root of the squared-amplitude error.
 
 ## Endpoint-axis and conjugacy measurements in one equal-time comparison
 

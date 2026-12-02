@@ -46,6 +46,7 @@
 - [Chapter 15 The Four-Question Balance Sheet, Five Structural Tensions, and the Open Roadmap](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
     - [Using One Zero to Prepare the Seed and Gate Address](ch15-s05-s01-one-zero-gate-and-seed.md)
+    - [What can a history of three cuts detect?](ch15-s05-s02-prime-octant-records.md)
 
 # Coda and Appendices
 

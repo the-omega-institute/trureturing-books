@@ -191,7 +191,7 @@ For $p\perp u$, the discrepancy satisfies $\Delta_p=\lVert Aw\times p\rVert\ge\l
 **Origin-Free Heap Equivalence ($\sim_\Omega$) and the First-vs-Second Orthogonality Spacetime Law (`heap-equivalence-double-orthogonality`).** Inside the projective quaternion rotation-vector ball (violet outer shell `κ = 0 · antipodes glued`, inner cyan shell $\kappa = 1/2$), the cyan first step carries $\mathbf{q}_0 = [1:0:0:0]$ to the amber current station $\mathbf{q}_1 = [1:r\mathbf{u}]$ ($\perp^1$ spatial slice at $r = 1$), and the magenta second step $\mathbf{q}_1 \to \mathbf{q}_2 = [\mathbf{q}_1, \mathbf{q}_0, \mathbf{q}_1]$ reaches the $\kappa = 0$ boundary $\mathbf{q}_2 = [0:\mathbf{u}]$ ($\perp^2$ full time beat), while the dashed violet arc and beads plot the heap-transported triple `[q₀, g, h]` preserving $\kappa$ (anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-heap-orthogonality-taiji-anchors]).
 :::
 
----
+[Histories of three cuts and prime-power sampling](ch15-s05-s02-prime-octant-records.md#ou-prime-octant-itinerary)
 
 ## 15.5.3 The 3D True Taiji Clifford–Hopf Manifold and the 64 = 8 + 24 + 32 Bilateral Mod-4 Gate Split {#sec-ou-ch15-5-3}
 
