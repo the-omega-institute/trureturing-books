@@ -253,6 +253,36 @@ For a gap $h$ beginning at $x\le2$, the reading difference under reference $0$ i
 
 With only reference $0$, the upper pair at gap $h$ has a reading difference strictly below $2\delta$, so a slightly wider pair is still indistinguishable. With only reference $1$, the lower pair $1,1+h$ has a gap at most $h^2/4\le h/16$, strictly below $2h/25\le S_1(3)-S_1(3-h)$. Again a wider pair is indistinguishable. At $\delta=29/2740$, the top gaps for the two references are $23/1370$ and $29/1370$, and the lower gap for reference $1$ is $1/82$. The exact two-reading error is $1/8$.
 
+### Can three references attain the exact minimax error at a known noise level? {#ou-projective-spread-calibrated-minimax}
+
+`MODEL / ARGUED`. Let the slope $u$ lie in $[L,U]$ with $2\le L<U$. A reference at angle $\theta$ gives the ideal reading $B+g\sin^2(\arctan u-\theta)$. The unknown offset $B\in\mathbb R$ and gain $g\ge g_*>0$ are fixed across readings. Each reading has absolute error at most $\delta$.
+
+Set $t(u)=\arctan(1/u)$ and $p(t)=(-\cos2t,\sin2t)$. For two slopes, the ideal reading difference is $C-\mathbf d\cdot(\cos2\theta,\sin2\theta)/2$, with $\mathbf d=g p(t(u))-g' p(t(v))$. The offsets let $C$ take any real value. For a finite library, optimizing $C$ gives a maximum absolute difference equal to one quarter of the range of the doubled-angle projections. Over all angles that difference is $\|\mathbf d\|_2/2$. Since $\|\mathbf d\|_2^2=(g-g')^2+4gg'\sin^2(t(u)-t(v))$, the smallest difference occurs at equal gains $g_*$. For a fixed slope gap, the smallest angular gap occurs at the upper endpoint because $|t'(u)|$ decreases with $u$.
+
+Let $h_*$ be the largest $h\in[0,U-L]$ satisfying $g_*\sin(t(U-h)-t(U))\le2\delta$. The slopes $U-h_*$ and $U$ can give the same midpoint reading at every angle. Every adaptive procedure therefore incurs worst-case error at least $h_*/2$. When $h_*=U-L$, the midpoint of the entire interval attains this bound. At zero noise, three distinct doubled-angle directions determine the shared constant and both coordinates, hence the slope.
+
+In the noisy, unsaturated case $0<h_*<U-L$, the critical slopes are $V_*=U-h_*$ and $U$. Their mean angle is $m_*=(t(V_*)+t(U))/2$, and their angular gap is $\Delta_*=t(V_*)-t(U)$, so $g_*\sin\Delta_*=2\delta$. Use doubled-angle references $r_*=p'(m_*)/2$ and $-r_*$. Rotate $r_*$ clockwise through $2\omega$ for the third doubled-angle direction, where $2(t(L)-m_*)<\omega<2t(L)$. These three fixed references attain worst-case slope error $h_*/2$.
+
+For a pair of slopes $u\ge v$ with $u-v>h_*$, write $t=t(v),\ t'=t(u),\ m=(t+t')/2$, and $\Delta=t-t'$. The angular separations satisfy
+$$
+\frac{\sin\Delta}{\sin\Delta_*}
+=\frac{u-v}{h_*}\frac{\sin t\,\sin t'}{\sin t(V_*)\,\sin t(U)}
+> \exp\big(2L(m-m_*)\big).
+$$
+Indeed $t\ge t(V_*)$ and $t'\ge t(U)$, and the derivative of $\log\sin t$ is $\cot t\ge L$ throughout the two integration intervals. Set $\varepsilon=2(m-m_*)$, so $0\le\varepsilon<\omega$. The chords from $-r_*$ to the other two references, divided by two, are vectors at clockwise angles $0$ and $\omega$ with lengths $1$ and $\cos\omega$. The unit tangent $p'(m)/2$ at angle $\varepsilon$ is their nonnegative linear combination with coefficient sum $\cos\varepsilon+\sin\varepsilon\tan\omega$. Thus the optimized maximum discrepancy of the three readings is at least
+$$
+\frac{g_*\sin\Delta}{\cos\varepsilon+\sin\varepsilon\tan\omega}>g_*\sin\Delta_*.
+$$
+The last inequality uses $\cos\varepsilon+\sin\varepsilon\tan\omega\le1+\varepsilon\tan\omega\le e^{L\varepsilon}$, since $\tan\omega<\tan(2t(L))=2L/(L^2-1)<L$. No pair of slopes more than $h_*$ apart shares compatible noisy readings. The midpoint of the compatible slope bounds gives the upper bound, and the critical pair gives the matching lower bound.
+
+A fixed finite rational library attains this exact error if and only if the ray at $\theta_*=\pi/4-m_*$ is rational, meaning $\tan\theta_*\in\mathbb Q$. For necessity, set both gains to $g_*$ in the critical pair. Then $\mathbf d$ points along $r_*$. If the doubled-angle library lacks either $r_*$ or $-r_*$, its range is strictly smaller than the all-angle range. Optimizing the two offsets gives a maximum discrepancy strictly below $2\delta$. The finite maximum depends continuously on the slopes, so a slightly larger slope gap still has compatible readings. Conversely, if the ray at $\theta_*$ is rational, its orthogonal ray is rational as well. A third rational ray exists in the open interval of allowed angles.
+
+For example, take $L=5$, $U=15$, $g_*=1$, and $\delta=543/32770$. The critical slopes are $2169/217$ and $15$, with $\tan m_*=1/12$. Choosing $\tan\omega=1/3$ gives the three reference rays represented by $(13,11),(-11,13),(5,2)$.
+
+In the unsaturated case, two fixed real references attain the same error exactly when $h_*\ge s_*-L$, where $s_*=\cot m_*$. The critical pair requires both doubled directions $r_*$ and $-r_*$, by the same range argument. The projection of $p(t)$ onto $r_*$ is $\sin 2(t-m_*)$. Two slopes strictly on the same side of $s_*$ have projections of the same nonzero sign. Independent choices of their unknown gains, both at least $g_*$, can make the projections identical. Their offsets can then make both ideal readings agree. If $s_*-L>h_*$, two interior slopes below $s_*$ give such an ambiguity at a gap larger than $h_*$.
+
+If $h_*\ge s_*-L$, every pair with gap greater than $h_*$ straddles $s_*$. The upper interval has width $U-s_*<h_*$. The projections of a straddling pair have opposite signs, so the minimum discrepancy occurs at both gains $g_*$. The centered two-reading discrepancy is $g_*\sin\Delta\cos\varepsilon$. The preceding gap estimate and $e^{L\varepsilon}\cos\varepsilon\ge1$ make this greater than $2\delta$. The last inequality follows because the logarithmic derivative $L-\tan\varepsilon$ is positive for $0\le\varepsilon\le2t(L)$. An adaptive second reference has the same necessity. Fix the first reply at zero to determine the second reference, then shift both offsets by the same constant so the two ideal first readings have midpoint zero. Every compatible two-reading pair for those fixed references can thus give a common transcript to the adaptive procedure. A single reference leaves the full envelope compatible by varying the offset.
+
 ## 6.4 Rational Spherical Excess, Vertex Spreads, and Worked Triads
 
 Whenever $\mathbf{a}, \mathbf{b}, \mathbf{c}$ are not collinear on any great circle (linearly independent), $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ is a strictly positive rational number measuring the squared curvature volume spanned by the triad. Even better, this single closure determinant unifies the rational spherical sine, cosine, and Pythagorean laws.
