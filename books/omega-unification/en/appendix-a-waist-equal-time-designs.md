@@ -211,7 +211,98 @@ Two rotations suffice when the harmonic phase is known. Choose $\vartheta$ so th
 
 If the harmonic has an unknown constant phase $\chi$, use two pairs of rotations separated within each pair by $\pi/m$, with the second pair offset by $\pi/(4m)$ from the first. For one of the two pairs the absolute factor $|\sin(2m(I+\vartheta)-2\chi)|$ is at least $1/\sqrt2$. That factor multiplies $\sin(2md_a)$ with a common sign over the split. If all four arrival differences have magnitude at most $\delta$, the weighted integral is at most $2\sqrt2\,\delta/k$.
 
+Equally spaced rotations estimate the doubled coefficient with a bounded number of readings. Put $\lambda=v^2/w^2$ as above, let $G_*=\sup_u|g(u)|$ and $A_*=\sup_u(|A(u)|+|g(u)|)$ on the split, and let $b_*>0$ be a lower bound on $\lambda(A(u)+g(u)\cos t)^2+C$ for real $t$. Choose $s>0$ such that
+$$
+\lambda G_*(e^s-1)[2A_*+G_*(e^s-1)]\le b_*/2.
+$$
+For a complex angle $t+iy$ with $|y|\le s$, the cosine changes by at most $e^s-1$. The complex squared input to the square root therefore stays within $b_*/2$ of its value at real angle $t$. Its real part stays positive, so the principal square root gives an analytic continuation of the arrival difference as a $2\pi$-periodic function of $t=m\vartheta$. On that strip its magnitude is at most
+$$
+M_s=2L\sqrt{\lambda[A_*+G_*(e^s-1)]^2+|C|},
+$$
+where $L$ is the common route length. Shifting the contour across the periodic strip by Cauchy's theorem bounds the Fourier coefficient of order $j$ by $M_s e^{-s|j|}$.
+
+Use $N\ge5$ angles with $m\vartheta=2\pi j/N$, and compute the discrete coefficient of order $2$. The terms of orders $2+\ell N$, $\ell\ne0$, contribute a difference from the continuous coefficient of at most $2M_s e^{-s(N-2)}/(1-e^{-sN})$. Each reading error of magnitude at most $\eta$ contributes at most $\eta$ to the normalized discrete average in total. If the resulting coefficient has magnitude at most $\delta$, the continuous coefficient has magnitude at most
+$$
+\delta+\eta+\frac{2M_s e^{-s(N-2)}}{1-e^{-sN}} .
+$$
+Substituting this quantity into the doubled-coefficient bound controls the same weighted square integral. A constant unknown phase shifts the Fourier phase and leaves these bounds valid.
+
+The pointwise density has an exact strip width. For fixed $u$, write $b=\sqrt{|C|/\lambda}$ and $g_0=|g(u)|$. If $g_0=0$, the density is constant in the angle. If $g_0>0$, its maximal symmetric open strip about the real axis has half-width
+$$
+s_*=
+\begin{cases}
+\operatorname{arcosh}((A-b)/g_0),& C<0,\\
+\operatorname{arcosh}\!\left(
+\dfrac{\sqrt{(A-g_0)^2+b^2}+\sqrt{(A+g_0)^2+b^2}}{2g_0}
+\right),& C>0 .
+\end{cases}
+$$
+For a complex cosine value $z$, the least absolute imaginary part of a preimage is $\operatorname{arcosh}((|z-1|+|z+1|)/2)$. This follows because the image of a horizontal line at height $y$ is the ellipse with foci $\pm1$ and sum of focal distances $2\cosh y$. When $C<0$, the positive timelike input satisfies $A-g_0>b$. The zero at input $+b$ is closer than the zero at $-b$. When $C>0$, the zeros at inputs $\pm ib$ have the same distance. Substitution gives the two expressions.
+
+The radicand has a holomorphic square root inside the zero-free strip, which is simply connected. Choosing its positive value on the real axis fixes the branch and makes it periodic. At the nearest zero both the input and the derivative of the cosine are nonzero because $C\ne0$ and the zero is off the real axis. The radicand thus has a simple zero, across which the square root cannot be holomorphic. For the route integral one may use any $s<\inf_u s_*(u)$, with pointwise bound $\sqrt{\lambda (A+g_0\cosh s)^2+|C|}$ in place of the earlier strip estimate. This controls the sampling error without requiring a claim about which singularities survive route integration.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
+
+### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
+
+`ARGUED`. At one fixed scale with $mI\le\pi/4$, let the harmonic phase $\chi$ be unknown and constant along the routes. Use the same second-speed model and curvature bound $k>0$. Assume $|F'''|\le M$ on the same angular range and take the amplitude $\|g\|_\infty$ sufficiently small in terms of $k,M$. Three fixed rotations suffice to detect the angular variation on the split portion. Two rotations can both give zero even when the second is chosen using the first reading.
+
+Choose rotations with harmonic angle offsets $0,\pi/6,\pi/2$. For an unknown common phase $b=mI-\chi$, write $b_j$ for $b$ plus the three offsets, and let $s=(\sin b_j)_j$, $d=(\sin 2b_j)_j$. The component of $d$ perpendicular to $s$ has length at least a positive constant $\mu$, uniformly in $b$. At most one entry of $s$ is zero. If all three are nonzero, proportionality of $d$ to $s$ would give the same cosine at three distinct angles. If one is zero, the other two would have equal cosines only if their offsets were symmetric about that of the zero entry modulo $2\pi$. The chosen offsets exclude this. Continuity on the phase circle gives $\mu>0$.
+
+Put $x=md_a(u)$, and define three scalar integrals over the split interval.
+$$
+\begin{aligned}
+X&=\int\rho_a F'(A)g\sin x\,du,\\
+Y&=\int\rho_a F''(A)g^2\sin(2x)\,du,\\
+S&=\int\rho_a g^2\sin(2x)\,du .
+\end{aligned}
+$$
+Taylor expansion of $F(A+gz)$ in $g$, with $z=\cos(b_j\pm x)$, expresses the vector of arrival differences as $-2sX-dY/2+\mathcal R$. The derivative in $z$ of the remainder is bounded by $M|g|^3/2$ for $|z|\le1$. Since the two cosines differ by at most $2\sin x$ and $\sin x\le\sin(2x)/\sqrt2$, the remainder vector has norm at most $C M\|g\|_\infty S$ for a numerical constant $C$. The curvature has constant sign, so $|Y|\ge kS$. Orthogonal projection to $s^\perp$ gives an arrival vector of norm at least $k\mu S/4$ when $C M\|g\|_\infty\le k\mu/4$. The bound holds for every $\chi$. If the three true arrival differences all have magnitude at most $\delta$, then $S\le4\sqrt3\,\delta/(k\mu)$.
+
+For any deterministic two-rotation procedure, fix the angles it would choose after zero readings. Choose $\chi$ so the first mean harmonic angle is zero. The first rotation then gives zero for every profile. At the second rotation either the two cosines again coincide or opposite bumps cancel its one arrival difference as above. The bumps can be arbitrarily small and supported inside the split. This makes the response indistinguishable from that of $g=0$ even at exact precision.
+
+When the split angles are shorter, the same three rotations work at any amplitude allowed by timelikeness. Put $c_j=\cos b_j$ and $s_j=\sin b_j$, and let $\nu=\min_b\max_{j<\ell}|s_js_\ell(c_j-c_\ell)|$. The argument for the perpendicular component gives $\nu>0$. For every phase select a pair attaining the maximum. Its sines have magnitude at least $\nu/2$ and its cosines differ by at least $\nu$.
+
+If $mI\le\nu/4$, each endpoint $\cos(b_j\pm x)$ lies within $x\le\nu/4$ of $c_j$. The cosine intervals of the selected pair are therefore ordered and separated by at least $\nu/2$. At each $u$, let $M_j$ be the divided difference of $F$ between the two inputs $A+g\cos(b_j+x)$ and $A+g\cos(b_j-x)$, using $F'$ at a coincident input. If $\Delta_j$ is the arrival difference at rotation $j$, then
+$$
+\frac{\Delta_j}{s_j}-\frac{\Delta_\ell}{s_\ell}
+=-2\int\rho_a g\sin x\, (M_j-M_\ell)\,du.
+$$
+Each divided difference is the average of $F'$ on its input interval. Put $D=|c_j-c_\ell|$. The two input intervals are separated by at least $|g|(D-2x)\ge |g|D/2$. Where $g\ne0$, the sign of $M_j-M_\ell$ is the sign of $Cg(c_j-c_\ell)$, and its magnitude is at least $k|g|D/2$. After multiplication by $g$, the sign is independent of $u$. Multiply the last display by $s_js_\ell$ and use $|s_js_\ell|D\ge\nu$. If all three arrival differences are at most $\delta$ in magnitude, this gives $\int\rho_a g^2\sin x\,du\le2\delta/(k\nu)$. The three angles are fixed regardless of phase. The pair used in the proof only certifies that some reading detects the variation.
+
+### When do two unknown-phase rotations suffice after a baseline measurement? {#ou-clairaut-second-speed-baseline-rotations}
+
+`ARGUED`. Fix a scale and assume that $G_v=A+g(u)\cos(m\varphi-\chi)$ on the chosen circle has a constant angular mean $A>0$. Suppose the original routes have equal arrival readings at speed $v$ for every rotation on that circle. At the second speed $w$, two fixed rotations detect any nonzero continuous signed $g$ on the split, when $mI\le1/(4\sqrt2)$. The two speeds must be timelike throughout the angular range. The amplitude is subject to these physical bounds.
+
+Put $x=md_a(u)$. The first-speed arrival difference at rotation $\vartheta$ is $-2\sin b\int\rho_a g\sin x\,du$, where $b=m(I+\vartheta)-\chi$. Equality for every rotation gives $\int\rho_a g\sin x\,du=0$. At the second speed choose rotations separated by $\pi/(4m)$. At least one has $|\sin(2b)|\ge1/\sqrt2$, so $|\sin b\cos b|\ge1/(2\sqrt2)$ and $|\cos b|\ge1/(2\sqrt2)$. On that rotation the two cosines $\cos(b\pm x)$ have the sign of $\cos b$ and magnitude at least $|\cos b|/2$.
+
+Let $M_b(u)$ be the divided difference of $F$ between $A+g\cos(b+x)$ and $A+g\cos(b-x)$. It is the average of $F'$ over the two input values, with the derivative used for equal inputs. Constancy of $A$ allows the first-speed identity to subtract $F'(A)$, giving the second-speed arrival difference
+$$
+\Delta_b=-2\sin b\int\rho_a g\sin x\,[M_b(u)-F'(A)]\,du .
+$$
+If $k$ is the curvature lower bound on the full angular range, then $|M_b-F'(A)|\ge k |g\cos b|/2$. Where $g\ne0$ its sign is that of $Cg\cos b$, so the integrated terms after multiplication by $g$ have one sign. It follows that
+$$
+|\Delta_b|\ge\frac{k}{2\sqrt2}\int\rho_a g^2\sin x\,du.
+$$
+For one fixed rotation an unknown phase can make $b=0$, in which case both arguments of $F$ agree at every position. At this scale, two disjoint smooth bumps with opposite coefficients can satisfy the single linear baseline moment for any $m$. The smooth first-harmonic field invisible at the first speed gives a nonzero admissible profile, even when first-speed equality is imposed at all sufficiently small scales. Its angular orientation can realize that phase on the chosen circle.
+
+### How does error in the first-speed calibration affect the test? {#ou-clairaut-second-speed-calibration-error}
+
+`ARGUED`. Use the same two rotations separated by $\pi/(4m)$, with $mI\le1/(4\sqrt2)$. At each rotation record the signed arrival differences $\Delta_v,\Delta_w$ at the two speeds. For a constant angular mean $A$, form $P=\Delta_w-F'(A)\Delta_v$. This cancels the term proportional to the first-speed difference for every profile. At the rotation with $|\sin b\cos b|\ge1/(2\sqrt2)$, the divided-difference estimate gives
+$$
+|P|\ge K S,\qquad
+K=\frac{k}{2\sqrt2},\quad S=\int\rho_a(u)g(u)^2\sin x\,du .
+$$
+If the two corrected observations each have magnitude at most $\delta$ and the absolute errors at speeds $v,w$ are at most $\varepsilon_v,\varepsilon_w$, then $S\le(\delta+\varepsilon_w+|F'(A)|\varepsilon_v)/K$.
+
+For a varying angular mean $A(u)$, use a fixed scalar $c_0$ in the correction and put $\mu=\sup_u|F'(A(u))-c_0|$. Write $W=\int\rho_a(u)\sin x\,du$. Compared with subtracting the local $F'(A(u))$, the corrected gap changes by at most $2\mu\sqrt{WS}$ by Cauchy–Schwarz. With $\eta=\delta+\varepsilon_w+|c_0|\varepsilon_v$ we obtain
+$$
+K S\le\eta+2\mu\sqrt{WS},\qquad
+S\le\frac{2\eta}{K}+\frac{4\mu^2W}{K^2}.
+$$
+Thus the first-speed readout error enters linearly into the weighted-square bound, while a small uniform error in the derivative used for correction contributes quadratically.
+
+If the same constant-mean model holds along the full route and $A$ is unknown, measure one route's individual proper times at the first speed in two rotations separated by $\pi/m$. Let $L$ be its actual length. The angular term in the density changes sign pointwise, so the sum of the two readings is $2AL$. If each reading has absolute error at most $\varepsilon_\tau$, the mean estimated from the sum has error at most $\varepsilon_\tau/L$. If $|F''|\le B$ over the interval between the true and estimated means, the resulting coefficient error is at most $B\varepsilon_\tau/L$. Every first-speed route difference cancels the common term $AL$. The individual readings retain it.
 
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
