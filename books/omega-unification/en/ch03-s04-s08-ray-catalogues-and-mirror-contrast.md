@@ -1077,6 +1077,18 @@ a_0=2c/3,\qquad a_r=-c\omega^{jr}/3\quad(r=1,2),\qquad |c|=3/4.
 $$
 Conversely every $j=0,1,2$ gives the required ray. Up to a common phase these are the three possible settings. In each one an additional step multiplies the success-branch amplitude by $c$, giving a two-to-one-step success probability ratio of $9/16$. Recording successes and failures distinguishes the step counts statistically.
 
+<a id="mirror-hexagram-signed-phase-fidelity-bound"></a>
+
+**Can retuning the three gate phases erase the step-count difference in the [twenty-four-label program](#mirror-hexagram-signed-lift-parity)?** `MODEL` Start at $|+1\rangle$. Allow arbitrary phases depending only on the increment in the quotient of order three and reuse the setting at each step. Let $F_{\rm s}$ and $F_{\rm p}$ denote the fidelities between the accepted one- and two-step states in the signed and projective programs, respectively. Fidelity is the squared modulus of the normalized inner product.
+
+`ARGUED` The eight trigrams occupy two conjugacy classes of size four. Their class averages act as $\omega^{\pm j}$ in the quotient characters $\chi_j$ and as $\omega^{\pm j}/2$ in the defining two-dimensional rotor representation twisted by $\chi_j$. Each trigram has real part $1/2$, so its two-dimensional trace is one. Its trace in the three-dimensional rotation representation is zero. The three characters, three doublets and one triplet exhaust the irreducible representations of the binary tetrahedral group, with squared dimensions summing to twenty-four. Each step uses one left class average and one inverse right class average. Consequently a one-dimensional step coefficient $\lambda_j$ is paired with $\lambda_j/4$ in the corresponding doublet. The triplet coefficient vanishes.
+
+Starting from the identity label gives each representation a norm weight equal to its squared dimension divided by the group order. Relative to the projective program, the squared unnormalized norm at step $m\ge1$ gains a factor $(1+4/16^m)/2$. The unnormalized overlap at steps one and two gains a factor $(1+4/64)/2$. Normalization gives
+$$
+F_{\rm s}=\frac{289}{325}\,F_{\rm p}\ \le\ \frac{289}{325}.
+$$
+Each of the [three projective phase settings](#mirror-hexagram-all-equal-one-two-phase-masks) attains the bound. Even at the optimum the trace distance between the two pure signed programs is $6/\sqrt{325}$. The bound is sharp over all three phases with the specified gate weights, input and success readout.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
