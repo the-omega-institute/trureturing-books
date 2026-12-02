@@ -21,6 +21,22 @@ $$
 
 最大增益随任一间隙严格递增。其下确界在 $(3.34141,3.34142)$ 内，由 $t_g\downarrow0$ 与从平衡侧的 $t_b\downarrow t_*$ 逼近。每个增益都先固定设计，再取小预算极限。随着两个间隙趋近各自端点，严格测地线分支与严格平衡分支仍约束可用的预算。
 
+## 对径球冠何时满足精确的正弦距离律？ {#frame-test-antipodal-exact-box}
+
+[见完整推导](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
+
+### 统一锐阈值 {#frame-test-antipodal-sine-sharp}
+
+[见完整推导](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+
+### 有限角隙的中点检验 {#frame-test-antipodal-midpoint-box}
+
+[见完整推导](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+
+### 轴向与体对角标架 {#frame-test-antipodal-frame-comparison}
+
+[见完整推导](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
+
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
 `ARGUED` 允许每条分辨率读数共用一个未知乘性增益 $a>0$。取两个严格测地线间隙 $0<t_1<t_2<t_*$，并在 $t_b$ 取一对互补平衡设置。令 $W=\max(Q_+,Q_-)-P$，测得 $g_j=2a\sin(t_j-P)\cos W$，其中 $j=1,2$，以及 $b_\pm=a\mathscr B(P,Q_\pm)$。比值 $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ 随 $P$ 严格递减。其导数为 $-\sin(t_2-t_1)/\sin^2(t_2-P)$。

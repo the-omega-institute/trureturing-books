@@ -21,6 +21,22 @@ Partition $0\le h\le996/4096$ into 996 equal cells. Exact rational interval arit
 
 The largest gain increases strictly with each gap. Its infimum lies in $(3.34141,3.34142)$ and is approached by $t_g\downarrow0$ and $t_b\downarrow t_*$ from the balanced side. Each gain uses the small-budget limit for a fixed design. The strict geodesic and balanced conditions continue to restrict the budgets as the two gaps approach their respective endpoints.
 
+## When does antipodal cap separation obey an exact sine law? {#frame-test-antipodal-exact-box}
+
+[See the full derivation](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
+
+### Sharp uniform threshold {#frame-test-antipodal-sine-sharp}
+
+[See the full derivation](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+
+### Midpoint test for a finite angular gap {#frame-test-antipodal-midpoint-box}
+
+[See the full derivation](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+
+### Axis and body-diagonal frames {#frame-test-antipodal-frame-comparison}
+
+[See the full derivation](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
+
 ## A detector with common gain and bias {#ou-native-complementary-affine-detector}
 
 `ARGUED` Allow every separation report to have the same unknown multiplicative gain $a>0$. Use two strict geodesic gaps $0<t_1<t_2<t_*$ and the complementary balance pair at $t_b$. With $W=\max(Q_+,Q_-)-P$, the measured values are $g_j=2a\sin(t_j-P)\cos W$ for $j=1,2$, and $b_\pm=a\mathscr B(P,Q_\pm)$. The ratio $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ strictly decreases with $P$. Its derivative is $-\sin(t_2-t_1)/\sin^2(t_2-P)$.
