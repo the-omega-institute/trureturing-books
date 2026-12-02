@@ -20,7 +20,9 @@ On this limiting boundary the derivative in $s$ has the sign of
 $$
 P(s)=1-2s+(s-2)s^4+k(1+s)(1-s)^4 .
 $$
-The polynomial is strictly decreasing on $[0,1]$. The derivative of $(s-2)s^4$ is $s^3(5s-8)$, and the derivative of $(1+s)(1-s)^4$ is $-(1-s)^3(3+5s)$. Thus the unique root gives the sharp supremum. Exact rational substitution with outward square-root bounds gives $0.46822469<s_*<0.46822470$ and $0.00209484<C(s_*,(1-s_*)^2)<0.00209486$. The optimizing angular ratio is $Y/X=s_*^2$ and the limiting meridian ratio is $M/X=(1-s_*)^2$. Each coefficient uses a fixed strict design whose length-matching family is taken to small scale.
+The polynomial is strictly decreasing on $[0,1]$. The derivative of $(s-2)s^4$ is $s^3(5s-8)$, and the derivative of $(1+s)(1-s)^4$ is $-(1-s)^3(3+5s)$. Thus the unique root gives the sharp supremum. The optimizing angular ratio is $Y/X=s_*^2$ and the limiting meridian ratio is $M/X=(1-s_*)^2$. Each coefficient uses a fixed strict design whose length-matching family is taken to small scale.
+
+`CERT` Substituting the rational endpoints in $P$ with outward bounds on $k$ encloses the root by $0.46822469<s_*<0.46822470$. Evaluating $C$ on this interval gives $0.00209484<C(s_*,(1-s_*)^2)<0.00209486$. The replay uses integer square roots with denominator $2^{100}$ for the outward bounds.
 
 ### A waist-equator construction with tilted outer legs {#ou-body-tilted-intrinsic-equal-time}
 
@@ -34,21 +36,27 @@ Use consecutive normal angles $A\epsilon,B\epsilon,C\epsilon$ and take $N_A=\cos
 In the actual tangent-plane limit put $R=r_0$ and let $M,U$ be the magnitudes of the net meridian and angular displacements divided by $\epsilon$. Then
 $$
 \begin{aligned}
-M&=|A\cos\theta+C\sin\theta|/\sqrt2,\
-U&=R\sqrt{B^2+(C\cos\theta-A\sin\theta)^2},\
+M&=|A\cos\theta+C\sin\theta|/\sqrt2,\\
+U&=R\sqrt{B^2+(C\cos\theta-A\sin\theta)^2},\\
 T&=\sqrt{A^2\cos^2\theta/2+R^2A^2\sin^2\theta}
    +RB+\sqrt{C^2\sin^2\theta/2+R^2C^2\cos^2\theta}.
 \end{aligned}
 $$
-Here $T$ is the limiting three-leg intrinsic length sum divided by $\epsilon$. Choose $A=1$, $B=97/100$, $C=8/5$, $\cos\theta=12/13$, and $\sin\theta=5/13$. Direct bounds give $M>U>0$ and $\sqrt{M^2+U^2}<T<M+U$. The one-join family with angular leg length between zero and $U$ gives two interior settings whose limiting lengths bracket $T$. Its two right conditions lift by the same implicit function argument since the meridian displacement is nonzero, so it supplies an intrinsic right join with exactly the three-leg length at each sufficiently small scale. The common endpoint clock and common travel speed then give equal coordinate and proper durations.
+Here $T$ is the limiting three-leg intrinsic length sum divided by $\epsilon$.
+
+`CERT` Choose $A=1$, $B=97/100$, $C=8/5$, $\cos\theta=12/13$, and $\sin\theta=5/13$. The rational interval replay gives $M>U>0$ and $\sqrt{M^2+U^2}<T<M+U$.
+
+`ARGUED` The one-join family with angular leg length between zero and $U$ gives two interior settings whose limiting lengths bracket $T$. Its two right conditions lift by the same implicit function argument since the meridian displacement is nonzero, so it supplies an intrinsic right join with exactly the three-leg length at each sufficiently small scale. The common endpoint clock and common travel speed then give equal coordinate and proper durations.
 
 The absolute determinant of the three first-order legs in the physical waist frame is $ABCR^2/\sqrt2$. The endpoint clock obeys $\tau\sim\epsilon^2(A^2+B^2+C^2)/2$, and the inverse-curvature analyzer has $\|L^{-1}d\|^2=R^4M^2+R^2U^2/2$. Thus at the same Cayley calibration the two-join separation has leading coefficient
 $$
 \frac{ABCR^2}{8\sqrt2(A^2+B^2+C^2)\sqrt{R^4M^2+R^2U^2/2}}
 $$
-on the $\gamma^{-2}$ scale. For the stated rational-angle choice it lies in $(0.02031667,0.02031669)$. This exceeds the meridian-middle-leg optimum within that family.
+on the $\gamma^{-2}$ scale.
 
-In this construction the coefficient simplifies to $ABC/[8(A^2+B^2+C^2)^{3/2}]$, since $2M^2+U^2/R^2=A^2+B^2+C^2$. For the general near-waist calculation write $v_1,v_2,v_3$ for the oriented first-order physical legs and $d=v_1+v_2+v_3$. Let $S$ be the shape operator in an orthonormal principal frame and put $n_i=Sv_i$ and $Q=\sum_i\|n_i\|^2$. The second-order expansion of the full endpoint normal cosine product gives $\|Sd\|^2=Q$, or $n_1\cdot n_2+n_2\cdot n_3+n_1\cdot n_3=0$.
+`CERT` For the stated rational-angle choice the coefficient lies in $(0.02031667,0.02031669)$, above the meridian-middle-leg optimum.
+
+`ARGUED` In this construction the coefficient simplifies to $ABC/[8(A^2+B^2+C^2)^{3/2}]$, since $2M^2+U^2/R^2=A^2+B^2+C^2$. For the general near-waist calculation write $v_1,v_2,v_3$ for the oriented first-order physical legs and $d=v_1+v_2+v_3$. Let $S$ be the shape operator in an orthonormal principal frame and put $n_i=Sv_i$ and $Q=\sum_i\|n_i\|^2$. The second-order expansion of the full endpoint normal cosine product gives $\|Sd\|^2=Q$, or $n_1\cdot n_2+n_2\cdot n_3+n_1\cdot n_3=0$.
 
 The Gauss curvature operator on axes is $L=(\det S)S^{-1}$. The curvature-calibrated separation has leading magnitude $\epsilon^2|\det(v_1,v_2,v_3)|/(2\|L^{-1}d\|)$ by the area contraction with $d$. The identity $\|L^{-1}d\|=\|Sd\|/\det S$ cancels the determinant factor from $S$, and the calibrated endpoint clock satisfies $\tau\sim\epsilon^2 Q/2\sim1/(8\gamma^2)$. Thus the coefficient of $\gamma^{-2}$ is
 $$
@@ -65,4 +73,8 @@ $$
 T(t)=R+\sqrt{h^2+R^2+\sqrt{4h^2R^2+(h^2-R^2)^2t^2}},\qquad
 M(t)=h\sqrt{1+t},\qquad U(t)=R\sqrt{2-t}.
 $$
-For $0\le t\le1$ we have $M>U$. The largest one-join length is $M+U$. Split $[0,1]$ into 128 equal cells and bound $T$ from below at each left endpoint. Bound $M$ from above at the right endpoint and $U$ at the left endpoint. Outward rational square-root bounds give $T-(M+U)>0.03$ on every cell. For a negative $t$ with $M>U$, the upper length $M(t)+U(t)$ is at most $M(-t)+U(-t)$, by the difference-of-square-roots formula and $h>R$. When $M\le U$ the upper length is at most $2\sqrt3 R<h+2R\le T$. This exhausts all orientations. The feasible limiting designs, with the sum of squared normal lengths fixed, form a closed subset of the compact set of lengths and orthogonal orientations. It excludes equal normal lengths, so its optimal leading coefficient is strictly below $1/(24\sqrt3)$.
+For $0\le t\le1$ we have $M>U$. The largest one-join length is $M+U$.
+
+`CERT` On each cell $[i/128,(i+1)/128]$ for $i=0,\dots,127$, use $T(i/128)$ for the lower bound and $M((i+1)/128)+U(i/128)$ for the upper bound. The rational square-root enclosures give $T-(M+U)>0.03$ throughout every cell. Run `python3 books/omega-unification/replay/waist-design-certificates.py` to reproduce the three interval calculations and the tilted length bracket.
+
+`ARGUED` For a negative $t$ with $M>U$, the upper length $M(t)+U(t)$ is at most $M(-t)+U(-t)$, by the difference-of-square-roots formula and $h>R$. When $M\le U$ the upper length is at most $2\sqrt3 R<h+2R\le T$. This exhausts all orientations. The feasible limiting designs, with the sum of squared normal lengths fixed, form a closed subset of the compact set of lengths and orthogonal orientations. It excludes equal normal lengths, so its optimal leading coefficient is strictly below $1/(24\sqrt3)$.
