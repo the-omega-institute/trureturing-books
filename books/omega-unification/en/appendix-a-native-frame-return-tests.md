@@ -375,6 +375,24 @@ For one address, the conditional failure probability is bounded by $2e^{-2M_\ome
 
 With conditionally independent Bernoulli readouts at each address, the trial count can grow as $\gamma_W^{-2}$ when the calibration gap is small. Take exact endpoint frames $W$ tending to the identity and the coordinate pair attaining the positive minimum $\gamma_W$. The transports have distance $2\sqrt2$, with $\sum_\omega(K_\omega-K'_\omega)^2=\gamma_W^2/2$. Near the identity both tables have entries in $[1/32,1/8]$. The relative entropy of the two Bernoulli laws at one address is at most $(256/7)(K_\omega-K'_\omega)^2$ by $\log x\le x-1$. Apply the entropy chain rule to the recorded address and both outcomes. The per-trial relative entropy is at most $4(1+B_H)\gamma_W^2/7$. A test that succeeds with probability at least $3/4$ under each transport requires total variation distance at least $1/2$ between the two $n$-trial laws. Pinsker's inequality then gives $n\ge7/[8(1+B_H)\gamma_W^2]$. For fixed confidence and an address coverage lower bound, the upper estimate has the same inverse-square order when the entrywise precision is a sufficiently small fixed multiple of $\gamma_W$.
 
+### First-order directions and second-order loss of the calibration gap {#ou-native-gap-directional-order}
+
+Let the orthogonal calibration curve be $W(h)=I+hA+h^2 C+o(h^2)$ as $h$ tends to zero. Orthogonality makes both $A$ and $B=C-A^2/2$ skew-symmetric. Put $D_{ij}=E_{ii}-E_{jj}$ and $r_i=\sum_k A_{ik}^2$. The first-order off-diagonal term of $W(h)D_{ij}W(h)^{\mathsf T}$ is $h[A,D_{ij}]$, with
+$$
+c_{ij}^2=\|[A,D_{ij}]\|_F^2
+=2(r_i+r_j)+4 A_{ij}^2,\qquad
+\lim_{h\to0}\frac{\gamma_{W(h)}}{|h|}=\min_{i<j}c_{ij}.
+$$
+The $i,j$ entry has a diagonal difference of $2$, and the other entries incident to either index have differences of absolute value $1$. Each off-diagonal entry counts twice in the squared Frobenius norm. The first-order gap vanishes exactly when two coordinate axes satisfy $Ae_i=Ae_j=0$.
+
+At fixed $\|A\|_F$, the greatest first-order gap coefficient is $2\|A\|_F/\sqrt3$. The six $c_{ij}^2$ sum to $8\|A\|_F^2$, so their minimum is at most their mean. If all six are equal, comparing complementary pairs gives $A_{ij}^2=A_{kl}^2$ because $r_i+r_j-r_k-r_l=2(A_{ij}^2-A_{kl}^2)$. The four row sums of squares then agree, so all six $A_{ij}^2$ must agree. That condition also attains the upper bound. Left multiplication by the pure imaginary quaternion $i+j+k$ gives an attaining velocity.
+
+When $A\ne0$ and the first-order gap vanishes, $A$ rotates only the remaining coordinate plane. For the unique stationary pair $i,j$, the commutation relation $[A,D_{ij}]=0$ leaves only $[B,D_{ij}]$ at second order. Thus
+$$
+\lim_{h\to0}\frac{\gamma_{W(h)}}{h^2}=\|[B,D_{ij}]\|_F.
+$$
+If this limit is positive, the paired Bernoulli model requires $\Theta(h^{-4})$ trials at fixed confidence and with visitation probabilities bounded below. This applies the preceding sample bounds to the minimizing coordinate pair. For example, let $u_h=(1-h^2+2hi)/(1+h^2)$ and $W(h)(x)=u_hu_{h^2}\,x\,u_h\overline{u_{h^2}}$. The two coordinate-plane angles are $4\arctan h$ and $4\arctan h^2$, giving $\gamma_{W(h)}\sim8\sqrt2\,h^2$. This curve comes from signed rational endpoints. The quaternion calibration controls the order of rotation, and the frozen classical RH and sharp-cutoff remainder supply six-prime address coverage.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
