@@ -228,6 +228,35 @@ $$
 
 例如在上述两条等长镜像弧上，取光滑静态场 $n=1-2\chi/3$，其中 $0\le\chi\le1$。第一弧中间长 $L/2$ 的闭段与第二弧分离，可取在该段上等于 $1$、支撑避开第二弧的光滑截断函数 $\chi$。于是 $M_1=m_2=1$，但 $H_1(1)\ge \frac{L}{2c}\sqrt{8}>L/c=T_{0,2}$。两弧的几何端点读数相同，两只随身钟却在任何可行历时都无法读齐。
 
+### 静止钟速的相对误差会使重逢阈值移动多少？ {#ou-lapse-reunion-threshold-stability}
+
+`ARGUED` 先把两路共用的静态场 $n$ 同乘常数 $k>0$。原历时 $kT$ 的日程 $s(t)$ 在新场中变为历时 $T$ 的 $s(kt)$。速度和随身钟的瞬时速率都乘以 $k$，积分所得的固有时相同。用 $1/k$ 可把日程还原，故在任一条路上都有 $I_{kn}(T)=I_n(kT)$，包括不可行时的空集。光行时和有限重逢阈值都恰好除以 $k$。
+
+现在固定路线，设快路 $f$、慢路 $s$ 的光行时分别为 $a<b$。用同一个正连续场 $\tilde n$ 代替 $n$，且沿两路都有 $pn\le\tilde n\le qn$，其中 $p=1-\varepsilon$，$q=1+\varepsilon$。若 $0\le\varepsilon<(b-a)/(b+a)$，积分 $1/(c\tilde n)$ 得
+
+$$
+a/q\le\tilde a\le a/p<b/q\le\tilde b\le b/p .
+$$
+
+两路能同时走完恰需 $T>\tilde b$。在此域内，上节判据表明，两钟各选日程后能读齐恰需 $\tilde D(T)=\tilde V_s(T)-\tilde\ell_f(T)>0$。这些历时的下确界记为 $\tilde T_c$。阈值有限时，只有严格超过它的预算才允许读齐。
+
+在较低钟速场中可行的日程，放到较高场中仍可行，且逐时刻的 $\sqrt{N^2-(\dot s/c)^2}$ 只会增大或保持相等。结合常数缩放，慢路最大读数的上界为 $V_s(qT)$，在 $pT>b$ 时还有下界 $V_s(pT)$。快路的 $\tilde m_f$ 在 $pm_f$ 与 $qm_f$ 之间，且 $T>\tilde b$ 蕴含 $pT>a$，故 $\tilde m_f(T-\tilde a)$ 介于 $\ell_f(pT)$ 与 $\ell_f(qT)$ 之间。于是原场的差 $D(t)=V_s(t)-m_f(t-a)$ 给出扰动后读数差的两个界限。
+
+$$
+\begin{aligned}
+\tilde D(T)&\le D(qT)+2\varepsilon m_fT &&(T>\tilde b),\\
+\tilde D(T)&\ge D(pT)-2\varepsilon m_fT &&(T>b/p).
+\end{aligned}
+$$
+
+设原场有有限阈值 $T_c>b$。任选 $R>T_c$，计算割线斜率 $\kappa=D(R)/(R-T_c)>0$。由凹性和 $D(T_c)=0$，在 $b<t\le T_c$ 有 $D(t)\le\kappa(t-T_c)$，在 $T_c\le t\le R$ 有 $D(t)\ge\kappa(t-T_c)$。令 $\eta=\varepsilon(1+2m_f/\kappa)$。若 $\eta<1$ 且 $pT_c/(1-\eta)<R$，则
+
+$$
+\frac{T_c}{1+\eta}\le\tilde T_c\le\frac{T_c}{1-\eta}.
+$$
+
+对左端点以下的共同可行预算，有 $b<qT\le T_c$，故读数差至多为 $\kappa[(1+\eta)T-T_c]<0$。在右端点右侧充分近处，$T_c<pT<R$，故读数差至少为 $\kappa[(1-\eta)T-T_c]>0$。这也证明了扰动后确有匹配。固定原场和 $R$，当 $\varepsilon\to0$ 时两端都趋于 $T_c$，即使 $M_s=m_f$ 也成立。若 $M_s>m_f$，在慢路最高点多等一会儿就给出 $D(t+h)-D(t)\ge(M_s-m_f)h$（$t>b,\ h>0$）。此时可直接取 $\kappa=M_s-m_f$，省去对 $R$ 的限制。误差界取决于两光行时的间隔及原场的穿越斜率。
+
 ## 同一到达时刻下，哪些调速可以区分沿途钟速？ {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` 两条等长路线起终点相同，以弧长 $s\in[0,L]$ 对齐。经过相同钟速的路段可以按相反顺序出现，所以每个共同恒速下的总固有时都可能相等。现在固定一个到达时刻，并允许两条路线在同一处弧长使用同一个调速方案。只要某处的钟速不同，就可以用恒速基准和两次在该处互为反向的微小调速，在同一到达时刻测出差异。

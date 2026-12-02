@@ -228,6 +228,35 @@ Indeed, $aT-V_i(T)$ is nonincreasing and bounded below by $H_i(a)$. Take $E\down
 
 For an empty example, take the equal-length mirror arcs above in the smooth static field $n=1-2\chi/3$, with $0\le\chi\le1$. The closed middle segment of length $L/2$ on the first arc is disjoint from the second arc. Choose a smooth cutoff $\chi$ equal to $1$ on that segment with support disjoint from the second arc. Then $M_1=m_2=1$, but $H_1(1)\ge \frac{L}{2c}\sqrt{8}>L/c=T_{0,2}$. The geometric endpoint readings agree on the two arcs, yet their carried clocks cannot match at any feasible duration.
 
+### How far can a relative error in the stationary clock rate move the reunion threshold? {#ou-lapse-reunion-threshold-stability}
+
+`ARGUED` First multiply the common static lapse $n$ by a constant $k>0$. A schedule $s(t)$ of duration $kT$ becomes $s(kt)$ of duration $T$ in the new field. Its speed and instantaneous proper-time rate both gain a factor of $k$, so it accumulates the same proper time. Rescaling by $1/k$ recovers the original schedule. Thus $I_{kn}(T)=I_n(kT)$ on either route, including the empty sets at infeasible budgets. Light-travel times and every finite reunion threshold are divided by $k$ exactly.
+
+Now fix the routes and denote the light-travel times of the fast route $f$ and slow route $s$ by $a<b$. Replace $n$ with a single positive continuous lapse $\tilde n$ satisfying $pn\le\tilde n\le qn$ along both routes, where $p=1-\varepsilon$ and $q=1+\varepsilon$. If $0\le\varepsilon<(b-a)/(b+a)$, integrating $1/(c\tilde n)$ gives
+
+$$
+a/q\le\tilde a\le a/p<b/q\le\tilde b\le b/p .
+$$
+
+Both trips are feasible exactly when $T>\tilde b$. On that domain the preceding criterion says that independent schedules can give equal reunion readings exactly when $\tilde D(T)=\tilde V_s(T)-\tilde\ell_f(T)>0$. Their threshold $\tilde T_c$ is the infimum of the matching durations. When it is finite, the matching budgets are precisely those strictly above it.
+
+A schedule feasible in a smaller lapse remains feasible in a larger one, and its rate $\sqrt{N^2-(\dot s/c)^2}$ increases weakly at each time where the speed exists. Rescaling therefore bounds the slow route's maximum above by $V_s(qT)$ and, when $pT>b$, below by $V_s(pT)$. On the fast route, $pm_f\le\tilde m_f\le qm_f$ and $T>\tilde b$ implies $pT>a$. Thus $\tilde m_f(T-\tilde a)$ lies between $\ell_f(pT)$ and $\ell_f(qT)$. The unperturbed difference $D(t)=V_s(t)-m_f(t-a)$ now bounds the perturbed one on the indicated budgets.
+
+$$
+\begin{aligned}
+\tilde D(T)&\le D(qT)+2\varepsilon m_fT &&(T>\tilde b),\\
+\tilde D(T)&\ge D(pT)-2\varepsilon m_fT &&(T>b/p).
+\end{aligned}
+$$
+
+Suppose the original threshold $T_c>b$ is finite. Pick any $R>T_c$ and compute the secant slope $\kappa=D(R)/(R-T_c)>0$. Since $D$ is concave and $D(T_c)=0$, we have $D(t)\le\kappa(t-T_c)$ for $b<t\le T_c$ and $D(t)\ge\kappa(t-T_c)$ for $T_c\le t\le R$. Put $\eta=\varepsilon(1+2m_f/\kappa)$. If $\eta<1$ and $pT_c/(1-\eta)<R$, then
+
+$$
+\frac{T_c}{1+\eta}\le\tilde T_c\le\frac{T_c}{1-\eta}.
+$$
+
+At any jointly feasible budget below the left endpoint, $b<qT\le T_c$, so the difference is at most $\kappa[(1+\eta)T-T_c]<0$. Just above the right endpoint, $T_c<pT<R$, so the difference is at least $\kappa[(1-\eta)T-T_c]>0$. This also proves existence of a match after perturbation. For fixed profiles and $R$, both endpoints tend to $T_c$ as $\varepsilon\to0$, even when $M_s=m_f$. If $M_s>m_f$, waiting at a maximum on the slow route gives $D(t+h)-D(t)\ge(M_s-m_f)h$ for $t>b$ and $h>0$. One can then take $\kappa=M_s-m_f$ with no restriction involving $R$. The error bound depends on the separation of the light-travel times and the slope at which the original curves cross.
+
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
