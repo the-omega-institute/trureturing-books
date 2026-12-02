@@ -1064,6 +1064,18 @@ $$
 
 `ARGUED` 对一枚指针的任意输入，共轭至多含第二谐波，四点与整圆平均始终相同。对两枚，只有正负第四谐波保留下两种平均的差。令 $A=|00\rangle\langle11|$，原生减整圆的输出通道差为 $\Delta(X)=(AXA+A^\dagger X A^\dagger)/4$，有参照时各因子在参照上作用为恒等。把输入密度矩阵按两枚指针分块，输出差的迹范数为 $\|X_{11,00}\|_1/2$。正性给出 $\|X_{11,00}\|_1\le\sqrt{p_{11}p_{00}}\le1/2$，其中 $p_{aa}=\operatorname{tr}X_{aa,aa}$。故可达最大迹距离为 $1/8$，等先验最优正确率为 $9/16$。用 $(|00\rangle+|11\rangle)/\sqrt2$ 制备两枚指针即可达到。这个门槛衡量允许选择输入及终点联合测量的两次并行输运。
 
+<a id="mirror-arc-octant-spin-connection-strength"></a>
+
+**对同一组[正交弧段](#mirror-arc-orthogonal-projected-maurer-cartan-phase)，若能改变指针服从的联络，闭路回指会怎样变化？** `MODEL` 写 $\omega=x^{-1}dx$，固定左不变标架，取自旋联络 $A_t=t\omega$，$t\in\mathbb R$ 为标定参数。其曲率为 $t(t-1)\omega\wedge\omega$。在切向量的伴随表示中，左不变场满足 $\nabla_XY=t[X,Y]$，故 $t=1/2$ 给出双不变圆度规的 Levi–Civita 联络。
+
+`ARGUED` 比较 $1\to i$ 和 $1\to j\to i$，用直达输运的逆标定绕行。三腿的正向生成元分别为 $i,j,k$，弧参数长都是 $\pi/2$。记 $c=\cos(\pi t/2),\ s=\sin(\pi t/2)$，则自旋闭路及半迹为
+$$
+W_t=(c+si)(c-sk)(c-sj),\qquad \tfrac12\operatorname{tr}W_t=c^3+s^3.
+$$
+将 $j$ 绕 $i$ 轴转动只会共轭这一闭路，故半迹与中点方位无关。在 $0\le t\le1$ 上，$t$ 和 $1-t$ 的半迹相同，唯一最小值 $1/\sqrt2$ 出现在 $t=1/2$，对应矢量指针转过 $\pi/2$。
+
+若只要求矢量回指，须有 $|c^3+s^3|=1$。由 $|c|^3+|s|^3\le1$ 且等号要求 $cs=0$，可知恰为整数 $t$。其中 $t\equiv0,1\pmod4$ 给出 $W_t=+1$，而 $t\equiv2,3\pmod4$ 给出 $W_t=-1$。例如 $t=4$ 时这整个旋转方位族的自旋闭路都回到 $+1$，但该联络的曲率非零。由一类回路推断整个几何，还取决于能检验哪些形状的回路。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
