@@ -363,6 +363,29 @@ Integration gives $a=13\theta/18$, $b=Ka$, $T_*=11\theta/2$ and $H_s(3)=K\theta\
 
 For the common perturbation $h=1-x$, the time elements above give $\int_f h\,dt_f^0=37\theta/120$ and $\int_s h\,dt_*=13\theta/5$, while $h(B)=0$ and $h(A)=1$. Thus $T_c'(0)=[37/120-3(13/5+5/36)]\theta/2=-949\theta/240$, with the $5/36$ contributed by the slow clock's wait at departure.
 
+**Can local perturbations tell us where each clock spends its time?** `ARGUED` Keep the first-variation hypotheses above and suppose the two known simple arcs meet only at their endpoints. Write $X$ for their union. At the threshold $T=T_c$, let $F,S$ measure the coordinate time spent in each spatial region by the fast limiting schedule and the slow optimal schedule, respectively. Set $E=M$ on the waiting branch. Both measures have mass $T$. With $\alpha=m/(E-m)$ the response to each relative perturbation $h$ is
+
+$$
+D(h)=T_c'(0)=\int_X h\,d\nu,\qquad \nu=\alpha F-(1+\alpha)S,\qquad T=-D(1).
+$$
+
+All responses together determine the finite signed measure $\nu$. Even when the slow trace of $h$ must be $C^1$, one can uniformly approximate any continuous test function on the arclength interval while preserving its endpoint values. The two traces then agree at the ends and extend continuously to the ambient space.
+
+Moving time has an arclength density on each arc, so neither traversal places mass at an endpoint. The fast wait puts mass $T-a$ at $w$. A positive slow wait puts mass $T-T_*$ at $z$, distinct from $w$ because $n(z)=E>m=n(w)$. At $T=T_*$ the slow wait has zero mass. Thus $F,S$ are mutually singular. The positive and negative parts of $\nu$ are $\nu^+=\alpha F$ and $\nu^-=(1+\alpha)S$. Reading off $\alpha=\nu^+(X)/T$ and dividing each part by its coefficient recovers both moving times and the site and duration of each wait. Conversely, the same $\alpha,F,S$ give the same response to every $h$.
+
+Remove the atoms and call the time densities with respect to known arclength $\rho_f,\rho_s$. Then $N_f=1/(c\rho_f)$ and $v_E=1/\rho_s$, with endpoint values determined by continuity. The fast minimum also gives $E=m(1+1/\alpha)$. The slow speed equation is quadratic in $N_s^2$. The reading at the crossing supplies one integral constraint, including any wait.
+
+$$
+N_s^2=\frac{E^2}{2}\left(1\pm\sqrt{1-\frac{4v_E^2}{c^2E^2}}\right),\qquad
+\int_s \frac{N_s^2}{E}\,dS=m(T-a).
+$$
+
+Use the straight and bent arcs above, with arclength elements $d\,dx$ and $Kd\,dx$. Set $E=\sqrt2$, $m=2\sqrt2/3$ and fix the fast profile by $1/N_f=1+(1/m-1)\sin^2(\pi x)$. Its unique lapse minimum is at the midpoint and $a=\theta(1+1/m)/2$. Let $p(x)$ be linear between successive points $(0,0),(1/4,1/2),(3/4,-1/2),(1,0)$. Take either slow profile $N_\pm=\sqrt{1\pm p}$. In each candidate the traces equal $1$ at both ends. At fixed $x$, the two arcs divide the latitude circle into two intervals. Interpolate linearly in azimuth on each interval and set the lapse to $1$ beyond the endpoint latitudes. This gives one positive continuous static field for each candidate. At $x=1/4$ the two fields give slow lapses $\sqrt{3/2}$ and $\sqrt{1/2}$.
+
+Both give $v_E=(c/\sqrt2)\sqrt{1-p^2}$. Substituting on each linear piece gives $J=\int_0^1 dx/\sqrt{1-p^2}=2\arcsin(1/2)=\pi/3$. Fix $K=4a/(\sqrt2\,\theta J)>1$. Both slow optimal trips take $T=\sqrt2 K\theta J=4a$. Reflection $x\mapsto1-x$ preserves $dS=Kd\,dx/v_E$ and reverses $p$, so $\int p\,dS=0$. Both maximal readings are $T/\sqrt2=m(T-a)$. The ratio $b/T$ is the average of $v_E/(cN_\pm)=\sqrt{1-N_\pm^2/2}$ against $S/T$, between $1/2$ and $\sqrt3/2$. Hence $a<b<T$.
+
+The crossing slope difference $E-m>0$ and the open-ray criterion above give $T_c=4a$. At budgets up to $b$ the clocks cannot both finish. On $(b,4a]$ both can finish, and every pair of timelike schedules gives unequal readings. At every larger budget they can choose schedules that agree at reunion. The two fields have identical $\alpha,F,S$, so every spatial perturbation gives the same threshold derivative in both fields.
+
 If exactly the two slow endpoints tie for the maximum, both inward slopes are strictly negative, $T_c>T_*$, $m<M$ and the fast minimum is unique, replace $h(z)$ in the waiting term of $A_s(h)$ by $\max\{h(A),h(B)\}$ for the right derivative and by $\min\{h(A),h(B)\}$ for the left. Indeed, small $C^1$ perturbations preserve a uniform inward decrease near each endpoint and a strict lapse gap away from them, so $M_P=\max\{P(A),P(B)\}$. The perturbed critical time density is bounded by a constant times $\operatorname{dist}(r,\{0,L\})^{-1/2}$. Hence $T_*(P)\to T_*$ and the crossing stays on the strict waiting branch. Rationalizing $\sqrt{M_P^2-P^2}-\sqrt{M^2-N^2}$ gives a denominator at least $\sqrt{M^2-N^2}$, so the same integrable bound controls its difference quotient. Differentiating on each side gives the stated replacements. Since the waiting time is positive, the two derivatives agree exactly when $h(A)=h(B)$.
 
 Tied minima can give a cusp. Take the routes $k=1,2$ above, of lengths $d,2d$, with constant initial lapse $n_0$. Then $a=d/(cn_0)$, $b=2a$ and $T_c=5a/2$. On the straight fast route $r=u-u_0$ measures arclength. Choose a smooth bump $0\le g\le1$ compactly supported in $(d/4,d/2)$ with peak value $1$. In tube coordinates $(r,y)$ around the middle of the fast route choose a smooth compactly supported transverse cutoff $0\le\chi(y)\le1$ with $\chi(0)=1$, narrow enough to miss the slow route. Set
