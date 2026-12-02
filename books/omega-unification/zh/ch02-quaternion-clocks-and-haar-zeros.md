@@ -679,6 +679,22 @@ $$
 
    所以相邻全谱对的换标比例渐近于 $2\pi\Phi/\log X$。命中段的起点和终点交替出现，块内每段平均含 $(\rho_{\max}/(\pi\Phi)+o(1))\log X$ 枚纵坐标。
 
+   **跨第四钟接缝后回到首枚零点的标签（手工推导，`ARGUED`）。** 让起点 $t$ 在 $[X,2X]$ 上均匀取样，在 $(t,t+h]$ 内按重数读全谱正零点。把门的开、关记为 $1,0$。只数首末零点严格分居同一次第四相位重置两侧、首末同标而中间有反标的窗。按共同的首末标签 $j$ 记概率 $R_j(X,h)$。由[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，这里的零点是 $1/2+i\gamma$。固定 $\kappa>0$ 和 $0<\alpha<1$，取 $h=\kappa(\log X)^{-\alpha}$，则
+
+   $$
+   \begin{aligned}
+   R_1(X,h)&=\frac{8\sqrt{2}}{15\pi^2}(dh)^{5/2}+o(h^{5/2}),\\
+   R_0(X,h)&=\frac{4\Gamma(1/4)}{3\pi^{5/2}\Gamma(3/4)}(dh)^{3/2}
+       \left[\log\frac{1}{dh}+4\log 2-\frac{\pi}{2}+\frac83\right]+o(h^{3/2}).
+   \end{aligned}
+   $$
+
+   在重置前读到 $1$ 要求门槛接近峰值。令 $b$ 为重置处的三相，$w$ 为从窗左端到重置的距离。记 $D=1-F$。重置左边距离 $r$ 处开门，当且仅当 $D(b-r\omega)<dr$。靠近峰值时，沿轨道的 $D$ 导数为 $O(\sqrt D)$。所以短窗里只出现一次从开到关的穿越，重置后则一直开。连续高度的回返条件是 $D(b-w\omega)<dw$。起相的哈尔元为 $d\,dw\,d\mu_3(b)$，平移 $b$ 后给出 $\int(dh-D)_+\,d\mu_3$。在峰值附近，$D$ 的二次项为 $x^2+y^2+z^2/2$。半径 $\sqrt u$ 的对应椭球给出小值体积 $4\sqrt{2}\,u^{3/2}/(3\pi^2)+O(u^{5/2})$，积分即得第一式。
+
+   回到 $0$ 的窗在重置后又关门，连续条件改为 $F(b+(h-w)\omega)\le d(h-w)$，相应的积分为 $\int(dh-F)_+\,d\mu_3$。变量 $-\log\sin^2p$ 的密度为 $e^{-u/2}(1-e^{-u})^{-1/2}/\pi$。两个同分布变量卷积后，去掉 $e^{-u/2}/\pi^2$ 的因子，余下 $u+4\log 2+o(1)$。第三个变量 $-\log|\sin v|$ 乘指数权 $e^{u/2}$ 后总质量为 $\Gamma(1/4)/(\sqrt\pi\,\Gamma(3/4))$，归一化均值为 $\pi/2$。余下积分使用权 $(1-e^{-u})e^{-u/2}$，其质量和均值分别为 $4/3$ 和 $8/3$，给出第二式的常数。
+
+   从连续高度转到零点时，三个标签段的内部都长于 $s=A\log\log X/\log X$ 就足以读出回返，取固定的 $A$ 足够大。全谱辐角的移位高阶矩使碰到更长零点间隙的起点比例为 $O((1+h/s)(\log X)^{-8})$。实高度上的相位掩膜可用费耶尔斜坡夹逼。原弧代数相位的对数线性型下界控制模态误差，带宽取 $\lceil(\log X)^{18}\rceil$ 时转移余项为 $O((\log X)^{-6})$。靠峰值的一支中，太短的中段要求重置附近的亏量为 $O(s)$，代价 $O(hs^{3/2})$。太短的两端段落各只削去宽 $O(s)$ 的起相，代价 $O(sh^{3/2})$。低端的一支由 $F\le u$ 的体积 $O(\sqrt u\log(2/u))$ 控制短段，另舍去面积 $O(h^2)$ 的图面相切和绝对正弦折点带。由此两支各保住自己的首项。若只记窗内是否混合，再减去首末异标的指标，得到的是合并回返率，其主项来自回到 $0$。 [对数线性型下界](https://geodesic.mathdoc.fr/item/JRAM_1993__442_153550/) · [移位矩，定理 5 与推论 1–2](https://arxiv.org/pdf/2010.10675v1#page=8)
+
    **有限高度的换标误差（手工推导，`ARGUED`）。** 令 $C(X)$ 为同一门在 $[X,2X]$ 的点态总变差，$L=\log X$。在一个完整零点间隙内，若开门 $A$ 次、关门 $B$ 次，两端只保留净变化 $A-B$。因此连续变差 $V=A+B$ 与抽样变差 $|A-B|$ 相差 $2\lfloor V/2\rfloor$。实际零点也会漏掉这样的成对变化。第 $20$ 和 $21$ 枚正零点约在 $77.144840069$ 和 $79.337375020$。原门在两枚之间的 $77.724901743\ldots$ 处打开，在 $78.658029067\ldots$ 处关闭，两枚零点都读到关门（区间复算，`CERT`）。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [有限链端点相消](https://github.com/the-omega-institute/trureturing-books/blob/011a1e698ad337aa947a7c74e7ced2d57e49e667/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L86-L93) · [零点对照表](https://github.com/the-omega-institute/trureturing-books/blob/011a1e698ad337aa947a7c74e7ced2d57e49e667/books/omega-unification/films/two-quaternion-clocks/data/zeros.json)
 
    取 $0<h<1/2$ 且令 $hL\to\infty$。有漏计且长度至多 $h$ 的每个间隙，都给出至少长 $h$ 的起点带，使宽 $2h$ 的窗含有两次变差。窗内各间隙分得的变差和一致有界。用上文短窗的接缝、折点与临界根管估计，这部分损失除以 $X$ 为 $O(\sqrt h\log(2/h)+X^{-\delta}/h)$，其中 $\delta>0$。把宽 $h$ 的连续窗变差换成窗首尾标签差时，也只有遇到至少两次变差的窗才会出错。首尾差的边界在原门边界与其平移的并中，故同一带限近似适用。Haar 平均窗变差为 $h\Phi$，于是 $|C(X)/X-\Phi|$ 受同一个界控制，另加块端误差 $O(X^{-1})$。

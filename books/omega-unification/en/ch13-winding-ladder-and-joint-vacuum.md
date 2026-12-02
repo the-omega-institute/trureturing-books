@@ -454,6 +454,20 @@ $$
 
 For given $P,Q$, each distinct real root in the open interval gives one positive solution through $u=P(1-t)/A_2,\ v=Pt/B_2$, and these exhaust the solutions. In the independent coordinates $(P,t)$, a differentiable action $F(P,Q)$ has partial derivatives $F_P+2PRF_Q$ and $2P^2(a+b)(t-t_0)F_Q$. At $t=t_0$ only the first must vanish. This is precisely the multiplier $k\simeq2.10215$ found above. At any multiplier in the required window, joint stationarity is therefore equivalent to $F_P=F_Q=0$ at the observed moments. Even when the action selects a unique pair of readings, the scales can admit two solutions. As an independent example, take one odd mode and two even modes, each of unit shape and weight. In dimensionless units, $(P-5)^2+(Q-9)^2$ has exactly two isolated global minima at $(u,v)=(1,2),(7/3,4/3)$, giving $k^2=2,4/7$. [Derivation of the inverse and rational example](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
 
+When both moments have measurement errors, the precision of the absolute scale also depends on how the instrument can shift the two readings together. In fixed units, use the log report $(\log P,\log Q)$ and put each compatible reading within Euclidean distance $\delta/2$ of that report. Write $R_0=ab/(a+b)$, $K=(a+b)/R_0$ and $C=1-t_0$. The following hand derivation uses a calibrated right branch $0\le t-t_0\le h$ with $h>0$, $h\le C/4$ and $Kh^2\le1/3$.
+
+Order the two compatible models so that $t_2\ge t_1$, and set $x=\log(P_2/P_1)$ and $r=\log[R(t_2)/R(t_1)]$. A common report exists exactly when the readings are at distance at most $\delta$, since their midpoint can serve as the report. Completing the square in the scale direction gives $x^2+(2x+r)^2=5(x+2r/5)^2+r^2/5$. Thus $r\le\sqrt5\delta$, while knowing $P$ exactly gives $r\le\delta$. The function $f(s)=\log(1+Ks^2)$ is increasing and convex on $0\le s\le h$, so at fixed separation in $t$ the smallest $r$ occurs at $t_1=t_0$. Set $\ell(r)=\sqrt{(e^r-1)/K}$ and $r_*=\min\{\sqrt5\delta,f(h)\}$. The largest separation in $t$ is exactly $\ell(r_*)$.
+
+The denominator error also depends on the component along the scale direction. Set $z=-\log[(1-t)/C]$ so that $\Delta\log d=(\Delta z-x)/4$. With $s=t-t_0$, the second derivative of $f$ with respect to $z$ is $(C-s)[(C-s)f''(s)-f'(s)]>0$ by $h\le C/4$ and $Kh^2\le1/3$. Thus for a fixed $r$ the largest $\Delta z$ also occurs at $t_1=t_0$. Taking the smallest $x$ allowed by the completed square gives the attainable worst-case absolute error
+
+$$
+\max|\Delta\log d|=\frac14\max_{0\le r\le r_*}
+\left[-\log(1-\ell(r)/C)+\frac{2r}{5}
++\frac{\sqrt{\delta^2-r^2/5}}{\sqrt5}\right].
+$$
+
+For the same unit shapes with one odd mode and two even modes, set $h=1/12$ and $\delta=\log(129/128)/\sqrt5$. The largest separation in $t$ is $1/24$, attained at $t_1=2/3$, $t_2=17/24$ and $P_2/P_1=(128/129)^{2/5}$. With $P$ known exactly, the same budget gives a separation of about $0.0278342$. Allowing both branches brings back the two solutions above.
+
 If the two moments share an unknown positive gain, one controlled preparation can recover the scales (hand derivation, ARGUED). At the same zero, phase, and field table, measure $Y_0=gP$ and $Y_2=gQ$. Then multiply only the even-sector squared masses by a known $\chi>1$ and measure $Y_1=g(A_2u+\chi B_2v)$. The three readings must have the same multiplicative gain $g$ after conversion to fixed units, and the extra preparation must preserve $u$. Then $Y_1/Y_0=1+(\chi-1)t$. A strictly positive report has exactly one positive solution if and only if $1<Y_1/Y_0<\chi$. Recover $t$ from the ratio and use $Q=P^2R(t)$ to obtain
 
 $$
