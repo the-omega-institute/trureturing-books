@@ -940,6 +940,16 @@ $$
 
 The horizontal lift starting at $q_0$ over the same projected path ends at $e^{-i\int A_d}q(T)$. The model thus compares the spinor endpoint, projected winding, horizontal phase of the chosen connection and elapsed proper time on one surface. An experimental phase readout also requires a calibrated phase reference and a procedure for comparison with it.
 
+<a id="mirror-arc-clifford-one-two-turns-clock-and-transport"></a>
+
+**Can equal clock readings and equal transport each occur separately for routes with one and two right-angle turns?** `MODEL` On the [two families of coordinate circles on the Clifford torus](#mirror-arc-clifford-common-endpoint-clock-carrier), take the first-axis time sets $S_1=[0,T/2]$ and $S_2=[0,T/4]\cup[3T/4,T]$. The first route travels along axis one and then axis two. The second travels along axes one, two and one. The axes are orthogonal for the spatial metric $h_t$ at every time, so the piecewise smooth routes make one and two right-angle turns respectively inside the run. Both reach the same spinor at the same laboratory time, with the same integral of the round Hopf connection.
+
+`ARGUED` The schedules differ only on $I=[T/4,T/2]$ and $J=[3T/4,T]$, both of length $h=T/4$. Put $a=1-s^2$ and $g(v)=\sqrt{a-s^2v}-\sqrt{a+s^2v}$. The first route minus the second has proper-time difference $\int_I g(d)-\int_J g(d)$ and metric-connection integral difference $\sqrt2s(\int_I d-\int_J d)$. Fix $0<c<1$ and $0<\eta<\min(c,1-c)$, and use the history $d(t)=c+\eta\sin(2\pi(t-3T/4)/h)$ on $J$.
+
+First set $d=c$ on $I$ and throughout the remaining times. The mean of $d$ is $c$ on both intervals, so the metric connection gives identical horizontal endpoints. The function $g$ is strictly decreasing and strictly concave on $(0,1)$. The mean of $g(d)$ on $J$ is therefore strictly below $g(c)$. The two carried clocks give different readings.
+
+Next keep the history on $J$ and use a constant $c_*$ on $I$ such that $g(c_*)$ equals the mean of $g(d)$ on $J$. Monotonicity and strict concavity give a unique $c<c_*<c+\eta$. On the two remaining time intervals interpolate continuously between $c$ and $c_*$ to obtain a $T$-periodic history. Now the proper times match exactly, while the connection integrals differ by $\sqrt2 s h(c_*-c)$. Taking $\sqrt2 s h\eta<2\pi$ makes the horizontal endpoints distinct even modulo $2\pi$. The pair of orthogonal-turn routes thus tests proper time and the specified transport as independent conditions.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
