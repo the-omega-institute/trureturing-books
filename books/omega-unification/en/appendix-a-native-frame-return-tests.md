@@ -420,6 +420,20 @@ C_r(i)=(-15i+16j+12k)/25,\qquad \gamma_{C_r}^2=288/625 .
 $$
 After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference, and the frozen classical RH supplies six-prime address coverage.
 
+### The relabeling gap for unpaired prime main terms {#ou-native-prime-relabeling-gap}
+
+For the original six-prime schedule, put $c_p=\log p/\sqrt p$ and $C(\omega)=\sum_p c_p\omega_p$, so the frequency weight is $w_\omega=1-(2L_H/\pi)C(\omega)$. Let $F$ be the projective address permutation induced by independent signed coordinate permutations on the two factors. On one side, the three prime signs are the characters $\chi_{0i}=s_0s_i$, where the four $s_i$ are the coordinate signs of a flat probe. A signed coordinate permutation maps each edge character $\chi_{ij}=s_is_j$ to another edge character with a possible sign.
+
+Moving the real axis changes the three edges incident to it into the three incident to a different axis. The sets share exactly one edge, so the difference contains at least four distinct Walsh coefficients of absolute value at least $\min_p c_p$. Taking the uniform mean square and bounding its square root by the maximum norm gives $\|C-C\circ F^{-1}\|_\infty\ge2\min_p c_p$. The other factor uses its own nonconstant characters and cannot cancel these four.
+
+When the real axis is preserved, the relabeling only permutes and flips the three prime signs on each side. The maximum norm is then the sum of the six absolute coefficient differences. In prime order the six $c_p$ lie in millionth-wide intervals with left endpoints $490129,634284,719762,735484,722992,711388$ in units of a millionth. To certify them, put $z=(p-1)/(p+1)$, take the first 64 terms of $\log p=2\sum_{j\ge0}z^{2j+1}/(2j+1)$, and bound its tail by $2z^{129}/[129(1-z^2)]$. Rational bounds verified by squaring enclose $\sqrt p$.
+
+The coefficients are positive and distinct, so only the identity address relabeling preserves $C$. Flipping a sign gives maximum-norm discrepancy at least $2\min_p c_p$. A nontrivial permutation without sign changes moves at least two coordinates, each by at least the smallest same-side coefficient gap $c_{11}-c_{13}$. Swapping the two right primes $11,13$ attains this bound. Thus the smallest nonzero separation of the unpaired main terms is
+$$
+\min_{F\ne I}\|C-C\circ F^{-1}\|_\infty=2(c_{11}-c_{13}) .
+$$
+For the actual unpaired frequencies normalized by $64$, the minimum differs from $(4L_H/\pi)(c_{11}-c_{13})$ by at most $2R_H$, since each frequency table has remainder at most $R_H$. The frozen classical RH and the sharp-cutoff Landau estimate give $R_H=O(\log^2(3H)/N(H))$, which is of smaller order than $L_H$. Thus for large enough $H$ the actual frequencies also admit only the identity address relabeling. The prime order and offset scheme here are fixed.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
