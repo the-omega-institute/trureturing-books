@@ -890,6 +890,25 @@ $$
 
 右端随 $\lambda$ 严格递增，$\lambda\downarrow0$ 时趋于 $1/4$，故存在一只可预先校准、对所有允许速度表都有效的探测器，当且仅当 $L/(Tw)>1/4$。例如 $w=12/13,\ T=10L/3$ 时 $r=13/40$，固有时读数的两个区间在一端恰好相等。任意 $0<\lambda<1$ 则使区间严格分离。这个结论涉及整类速度表，且允许每条路线按自己的速度表通过同一几何终点。
 
+<a id="mirror-arc-finite-gain-speed-reconstruction-bound"></a>
+
+**固定实验时长后，怎样实际选取一组有限增益，并把读数误差换算为弧长误差？** `MODEL` 设实验室速度分布为 $\mu$，$0\le v\le w<1$，$w>0$。在有理设置 $\lambda=jh,\ j=1,\ldots,N$ 上读取归一化损失 $D(\lambda)=1-\int\sqrt{1-\lambda v^2}\,d\mu(v)$，$D(0)=0$ 已知。这里 $h>0,\ Nh\le1$。写 $1-\sqrt{1-x}=\sum_{k\ge1}b_kx^k$，有 $b_k>0,\ \sum b_k=1$。用第 $i$ 阶前向差分 $\Delta_h^iD(0)/(i!\,b_i h^i)$ 估计速度矩 $\int v^{2i}d\mu$，$1\le i\le N$。
+
+`ARGUED` 写 $T_k(\cos\theta)=\cos(k\theta)$。对 $|y|$ 的切比雪夫展开截取
+$$
+P_N(y)=\frac2\pi+\frac4\pi\sum_{k=1}^N\frac{(-1)^{k+1}T_{2k}(y)}{4k^2-1}=\sum_{i=0}^N a_i y^{2i}.
+$$
+系数来自 $|\cos\theta|$ 的余弦级数。利用 $|T_{2k}|\le1$ 和望远镜求和得到 $||y|-P_N(y)|\le 2/[\pi(2N+1)]$，$|y|\le1$。把上面的矩估计代入 $w\int P_N(v/w)d\mu(v)$，得到平均速度估计 $\widehat m$。每个实测损失的绝对误差若至多为 $\epsilon$，则
+$$
+|\widehat m-\textstyle\int v\,d\mu|\le
+\frac{2w}{\pi(2N+1)}+
+\sum_{i=1}^N \frac{|a_i|\,w^{1-2i}2^i}{i!b_i h^i}
+\left[(ihw^2)^{i+1}+\epsilon\right].
+$$
+因为对设置 $jh,\ j\le i$，损失的第 $i$ 阶泰勒余项至多为 $(ihw^2)^{i+1}$，而差分系数的绝对值总和为 $2^i$。差分消去低于 $i$ 次的项，并把 $\lambda^i$ 变为 $i!h^i$。
+
+在已知时长 $T$ 下，估计弧长 $T\widehat m$ 的绝对误差至多为上式右端乘以 $T$。对于长度 $L$ 与 $2L$ 的路线，依次选择 $N$、足够小的有理 $h$ 与允许的 $\epsilon$，使上述平均速度误差界小于 $L/(2T)$，等价地使弧长误差界小于 $L/2$，即可用平均速度门槛 $3L/(2T)$ 分类。第一项随 $N$ 增大而减小，固定 $N$ 后，截断差分的误差随 $h$ 线性趋零，而高阶噪声因子会按 $h^{-i}$ 增长。这些参数同时决定所需的观测精度。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
