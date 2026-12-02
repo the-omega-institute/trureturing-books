@@ -1113,6 +1113,19 @@ A_s(\alpha)=
 $$
 奇数 $d\ge3$ 的采样角中恰有两个距最近的 $2\pi$ 倍数为 $\pi/d$，其余距之更远。这里的“观察者记忆”就是与绕数纠缠的正交寄存器，各概率都对应同一个明确指定的最终投影。
 
+<a id="mirror-arc-high-energy-clock-transport-resolution"></a>
+
+**若按搬移钟速值的代价来衡量误差，[高能钟的分辨率限制](#mirror-arc-free-clock-histogram-precision)还有多大？** `MODEL` 使用前述两种光滑剖面和相同的固定参数 $a,b,\eta,E_0$。用一阶 Wasserstein 距离 $W_1$ 比较均匀雷达取样下 $q=N^2$ 的两个分布。它衡量把一个分布的质量搬到另一个分布所需的最小平均钟速平方位移，在实线上等于两个累积分布函数之差的绝对值积分。
+
+`ARGUED` 对 $u=a+b\cos\theta,\ 0\le\theta\le\pi$，积分两个低于 $u$ 的角区间得到 $F_+(u)-F_-(u)=-2\eta\sin(m\theta)/(\pi m)$。于是
+$$
+W_1=\frac{2\eta b}{\pi m}\int_0^\pi\sin\theta\,|\sin(m\theta)|\,d\theta
+\sim\frac{8\eta b}{\pi^2m}.
+$$
+求渐近式时，在 $m$ 个长度为 $\pi/m$ 的半波上分别积分。每个半波内 $|\sin(m\theta)|$ 的平均值是 $2/\pi$，而将 $\sin\theta$ 换成该半波起点的值只产生趋于零的总误差。
+
+在 $E\ge E_0$ 上，两个归一化钟面 $T/L$ 与 $EU/L$ 的差异都至多为 $\delta_m=2z_0^{m-1}/(1-z_0)$，$z_0=E_0^{-2}<1$。若反演对于这些曲线有统一的误差上界函数 $\omega(\delta)$，就必须有 $\omega(\delta_m)\ge W_1$。因此任何固定的正次幂 $\delta^\alpha$ 都不能给出统一的 Hölder 稳定界。空间剖面自身已有共同的斜率上界 $|N_\pm'|\le\pi b/[L(1-\eta)\sqrt{a-b}]$。这个例子把由穿越数据造成的精度限制落实到可搬移的钟速差，而不依赖空间钟速的斜率发散。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
