@@ -646,6 +646,98 @@ $$
 
 七维投影上的统一标量界失败后，可以改用 $4096$ 格均值空间分离整个无限维正交补。[格 Schur 证书与逆界](appendix-b-cm-schur-inverses.md)给出完整归约：在 $\operatorname{ran}Q_N$ 上有 $I/2\preceq Q_NLQ_N\preceq33I$，但标量与仿射逆界对应的充分条件仍被严格排除。二阶逆界与误差 Gram 比较则保留真实二阶矩和连续残差；有限维证书的范围必须逐一说明。该页承接全部算术符号、本原修正和细格误差推导；下面回到任意支撑所需的全局目标。
 
+### 正整数载波闭包的混合下界 {#sec-ou-appb-cm-positive-carrier-closure}
+
+固定支撑内增加载波数，与穷尽整个连续补空间是两个问题。前者可以不再设载波上限：完整 Gamma 能量的增长控制高载波，有限的带符号证书控制低载波。以下为手工推导（`ARGUED`），不新增 Lean 验证。
+
+在 $\mathcal H_{10}=L^2((0,10);\mathbb C)$ 中，取 $N=512$、$m=524288$、$\Delta=10/N$、$T=m\pi/5$，定义
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipTx},
+\qquad p\ge1,\quad0\le j<N.
+$$
+
+这些函数正交归一，且每个细格的积分为零，因为细格恰含 $p$ 个周期，包络格恰含 $1024p$ 个周期。记其闭线性包为 $\mathcal S_+$，等距合成映射为 $U:\ell^2(\mathbb Z_{>0};\mathbb C^N)\to\mathcal S_+\subset Q_m\mathcal H_{10}$。各载波的复包络独立选择。令 $\mathfrak g$ 为完整 Gamma 型，$V_{10}$ 保留全部 $322$ 个带符号算术项及 $25,625,15625$ 处的本原修正。则对每个非零 $h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g$，有
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|_2^2}
+ >-\frac{8393}{3200}>-\frac{21}{8}>-\frac{121}{40}.
+$$
+
+**完整耦合的统一预算。** 先取有限载波组合。写 $\alpha_\ell=\ell+1/2$，并把完整 Gamma 压缩写为 $D+E$，其中 $D=\operatorname{diag}_p(\tau_0(pT)I_N)$。对任意有限 Gamma 部分和，格端点相位均为一；逐格积分再对格距离求几何级数，给出其误差块
+
+$$
+\|E_J^{pq}\|\le\frac4\Delta\sum_{\ell<J}
+ \frac1{\sqrt{(\alpha_\ell^2+p^2T^2)(\alpha_\ell^2+q^2T^2)}}
+\le\frac4\Delta\left(\frac1{T^2pq}
+ +\frac{2+|\log(p/q)|}{T\max(p,q)}\right).
+$$
+
+第二步把递减函数的半整数和上界为零点值加积分，再在 $T\min(p,q)$ 与 $T\max(p,q)$ 处分段。用 Schur 权 $p^{-1/2}$，对数项在 $q\le p$ 与 $q>p$ 的加权行和分别至多为 $8/T$；这是积分 $\int_0^1(2-\log x)x^{-1/2}\,dx=8$ 与 $\int_1^\infty(2+\log x)x^{-3/2}\,dx=8$。离散修正用 $\sum_{q\ge1}q^{-3/2}<3$。所以对每个 $J$ 及载波集合，连同完整极限，均有
+
+$$
+\|E_J\|,\ \|E\|\le\varepsilon_\Gamma
+ :=\frac{64}{\Delta T}+\frac{12}{\Delta T^2}
+ <\frac1{100}+\frac3{524288000}<\frac1{64}.
+$$
+
+算术交叉项也须保留。对有向平移 $T_rf(x)=f(x+r)$，区间外延零，写 $r=(d+\theta)\Delta$，令 $(\mathsf S_dx)_j=x_{j+d}$，越界项取零。异载波部分恰为
+
+$$
+\mathsf C_r=\frac{i}{\Delta T}
+ (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)
+ \otimes(\mathsf S_d-\mathsf S_{d+1}),\qquad
+\mathsf Z_r=\operatorname{diag}_p(e^{ipTr}),\quad
+\mathsf H_{pq}=\begin{cases}(p-q)^{-1},&p\ne q,\\0,&p=q.\end{cases}
+$$
+
+两个交集子格的端点相位差符号相反，直接积分即得此式，没有周期回绕。圆周 Fourier 乘子 $i(\pi-u)$ 给出 $\|\mathsf H\|\le\pi$，而移位差的范数至多为二。[完整系数枚举](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d)给出 $A=\sum_n|a_n|<97$，故
+
+$$
+\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta T}
+ =\frac A{512}<\frac{97}{512}<\frac15.
+$$
+
+绝对值只用于误差预算。同载波块 $V^{pp}$ 仍使用原符号；[有理整数证书](https://gist.github.com/AlyciaBHZ/e0f05523842220e3f37ff61b1115532e/8e5a7f2a88bf428c9e65cb4d8f881f8ef4213711)保留有限 Toeplitz 平方的端点修正，给出 $\|V^{pp}\|\le1682489/131072<257/20$（$1\le p\le4096$）及 $\tau_0(T)>2933/100$。对其余载波，直接使用上文完整算子的 $\|V^{pp}\|\le\|V_{10}\|<1269/50$。
+
+**高载波由完整 Gamma 增长控制。** $\tau_0(t)$ 在 $t>0$ 上递增。由 $\pi>25/8$，对 $p\ge4097$ 有 $pT>s_0=4097\cdot327680=1342504960$。保留前 $64$ 项，并用完整余尾的对数下界，得到
+
+$$
+\tau_0(pT)>\sum_{\ell=0}^{63}
+ \frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
+ +\log\left(1+\frac{4s_0^2}{129^2}\right)
+ >\frac{3061}{250}+\frac{16851}{500}
+ =\frac{22973}{500}>\frac{4593}{100}.
+$$
+
+这里两个有理下界可直接复算。设 $x=1+4s_0^2/129^2$、$y=x/2^{48}$，则 $1<y<2$。正项级数 $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$ 满足 $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$；前一个有限有理和则大于 $3061/250$。没有舍弃 Gamma 尾。
+
+**闭包中的准确型定义域。** 有限组合的跳跃只产生 $O(v)$ 的平方平移增量，因此属于完整 Gamma 型定义域。仅有 $L^2$ 收敛还不足以延伸能量。令 $\mathfrak g_J$ 为前 $J$ 项的非负 Gamma 型，并置
+
+$$
+d_J(p)=2\sum_{\ell<J}\frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
+$$
+
+对固定 $J$，型与对角算子都有界。故先由有限序列的稠密性，对任意 $z\in\ell^2(\mathbb Z_{>0};\mathbb C^N)$ 延伸为
+
+$$
+\left|\mathfrak g_J(Uz)-\sum_{p\ge1}d_J(p)\|z_p\|^2\right|
+ \le\varepsilon_\Gamma\|z\|^2.
+$$
+
+两侧非负能量分别单调收敛，故 $Uz\in\operatorname{Dom}\mathfrak g$ 当且仅当 $\sum_{p\ge1}\tau_0(pT)\|z_p\|^2<\infty$。对这个定义域，载波截断余项的 Gamma 能量至多为其加权尾和加 $\varepsilon_\Gamma$ 倍的平方范数，趋于零。因此有限组合是该受限型的型核，全部交叉项的有界预算也延伸到此定义域。
+
+最后，对每个非零 $z_p$，同载波对角能量在 $p\le4096$ 时严格大于 $(2933/200-257/20)\|z_p\|^2$，在 $p\ge4097$ 时严格大于 $(4593/200-1269/50)\|z_p\|^2$。扣除全部交叉预算后，统一下界为
+
+$$
+\min\left\{\frac{2933}{200}-\frac{257}{20},
+             \frac{4593}{200}-\frac{1269}{50}\right\}
+ -\frac1{128}-\frac15=-\frac{8393}{3200}.
+$$
+
+载波数已无限，空间却未穷尽：$\Delta^{-1/2}\mathbf1_{(0,\Delta)}e^{-iTx}$ 是单位向量，属于 $Q_m\mathcal H_{10}\cap\operatorname{Dom}\mathfrak g$，且正交于 $\mathcal S_+$。其余方向及全部耦合、整个连续尾的混合下界、完整残差 Gram 验收与含有限秩 Schur 修正的 $17/2$ 谱隙仍待证明。此结果属于独立 CM 正性路线；[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)、一般 Dedekind、Hecke、Artin GRH 和零点单重性的边界不变。
+
+
 ### 适合支撑穷尽的目标
 
 只需对某个有限常数 $C$ 和一列 $R_j\to\infty$ 独立证明 $c(R_j)\ge-C$，便可得到四因子的 CM 零点定位。若所有零点都在临界线上，上文的零点间隙波包已给出 $c(R)\to0$。只要有一个离线零点，便有 $c(R)\to-\infty$。下面给出支撑长度增长时的两种情形，并把问题化到一个固定权函数的素数和。

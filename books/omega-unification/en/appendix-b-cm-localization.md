@@ -646,6 +646,98 @@ Any such uniform scalar bounds must therefore satisfy $\delta<9/4<27/10<\beta$, 
 
 After uniform scalar bounds fail for the seven-dimensional projection, a $4096$-cell space can separate the entire infinite complement. [Cell Schur certificates and inverse bounds](appendix-b-cm-schur-inverses.md) give the full reduction: on $\operatorname{ran}Q_N$, $I/2\preceq Q_NLQ_N\preceq33I$, while the sufficient conditions from scalar and affine inverse bounds are rigorously excluded. The quadratic inverse bound and error Gram comparison retain the true second moment and continuous residuals; each finite certificate requires its own precise scope. That page retains all arithmetic signs, primitive corrections and fine-cell error arguments. We now return to the global target for arbitrary support.
 
+### A Mixed Lower Bound on the Positive-Integer Carrier Closure {#sec-ou-appb-cm-positive-carrier-closure}
+
+Adding carriers at fixed support and exhausting the entire continuous complement are separate questions. The first needs no carrier cutoff: growth of the complete Gamma energy controls high carriers, while a finite signed certificate controls low carriers. The following is a manual derivation (`ARGUED`), with no new Lean verification.
+
+In $\mathcal H_{10}=L^2((0,10);\mathbb C)$, put $N=512$, $m=524288$, $\Delta=10/N$, $T=m\pi/5$, and define
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipTx},
+\qquad p\ge1,\quad0\le j<N.
+$$
+
+These functions are orthonormal and have zero integral on each fine cell: each fine cell contains exactly $p$ periods and each envelope cell exactly $1024p$. Write $\mathcal S_+$ for their closed span and $U:\ell^2(\mathbb Z_{>0};\mathbb C^N)\to\mathcal S_+\subset Q_m\mathcal H_{10}$ for the isometric synthesis map. Each carrier has an independently chosen complex envelope. Let $\mathfrak g$ denote the complete Gamma form and retain all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$ in $V_{10}$. Then every nonzero $h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g$ satisfies
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|_2^2}
+ >-\frac{8393}{3200}>-\frac{21}{8}>-\frac{121}{40}.
+$$
+
+**A uniform budget for all coupling.** First take a finite carrier combination. Put $\alpha_\ell=\ell+1/2$ and write the complete Gamma compression as $D+E$, where $D=\operatorname{diag}_p(\tau_0(pT)I_N)$. For any finite Gamma partial sum, the carrier phases equal one at every cell endpoint. Integrating cell by cell and summing the geometric series in cell distance gives the error blocks
+
+$$
+\|E_J^{pq}\|\le\frac4\Delta\sum_{\ell<J}
+ \frac1{\sqrt{(\alpha_\ell^2+p^2T^2)(\alpha_\ell^2+q^2T^2)}}
+\le\frac4\Delta\left(\frac1{T^2pq}
+ +\frac{2+|\log(p/q)|}{T\max(p,q)}\right).
+$$
+
+The second step bounds a decreasing function's half-integer sum by its value at zero plus its integral, split at $T\min(p,q)$ and $T\max(p,q)$. With Schur weights $p^{-1/2}$, the logarithmic term's weighted row sums over $q\le p$ and $q>p$ are each at most $8/T$, from $\int_0^1(2-\log x)x^{-1/2}\,dx=8$ and $\int_1^\infty(2+\log x)x^{-3/2}\,dx=8$. Use $\sum_{q\ge1}q^{-3/2}<3$ for the discrete correction. Thus for every $J$ and carrier set, including the complete limit,
+
+$$
+\|E_J\|,\ \|E\|\le\varepsilon_\Gamma
+ :=\frac{64}{\Delta T}+\frac{12}{\Delta T^2}
+ <\frac1{100}+\frac3{524288000}<\frac1{64}.
+$$
+
+Retain the arithmetic crossing as well. For the directed translation $T_rf(x)=f(x+r)$ with zero extension outside the interval, write $r=(d+\theta)\Delta$ and set $(\mathsf S_dx)_j=x_{j+d}$, taking out-of-range components as zero. Its off-carrier part is exactly
+
+$$
+\mathsf C_r=\frac{i}{\Delta T}
+ (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)
+ \otimes(\mathsf S_d-\mathsf S_{d+1}),\qquad
+\mathsf Z_r=\operatorname{diag}_p(e^{ipTr}),\quad
+\mathsf H_{pq}=\begin{cases}(p-q)^{-1},&p\ne q,\\0,&p=q.\end{cases}
+$$
+
+Direct integration gives opposite endpoint phase differences on the two intersecting subcells, with no periodic wraparound. The circle Fourier multiplier $i(\pi-u)$ gives $\|\mathsf H\|\le\pi$, and the shift difference has norm at most two. The [complete coefficient enumeration](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) gives $A=\sum_n|a_n|<97$, hence
+
+$$
+\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta T}
+ =\frac A{512}<\frac{97}{512}<\frac15.
+$$
+
+Absolute values enter only the error budget. The same-carrier blocks $V^{pp}$ retain the original signs; the [exact integer certificate](https://gist.github.com/AlyciaBHZ/e0f05523842220e3f37ff61b1115532e/8e5a7f2a88bf428c9e65cb4d8f881f8ef4213711) retains finite Toeplitz-square endpoint corrections and gives $\|V^{pp}\|\le1682489/131072<257/20$ for $1\le p\le4096$, together with $\tau_0(T)>2933/100$. For all remaining carriers, use the complete operator bound above, $\|V^{pp}\|\le\|V_{10}\|<1269/50$.
+
+**Complete Gamma growth controls high carriers.** The function $\tau_0(t)$ increases for $t>0$. Since $\pi>25/8$, every $p\ge4097$ has $pT>s_0=4097\cdot327680=1342504960$. Retain the first $64$ terms and the logarithmic lower bound for the complete remaining tail to obtain
+
+$$
+\tau_0(pT)>\sum_{\ell=0}^{63}
+ \frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
+ +\log\left(1+\frac{4s_0^2}{129^2}\right)
+ >\frac{3061}{250}+\frac{16851}{500}
+ =\frac{22973}{500}>\frac{4593}{100}.
+$$
+
+Both rational lower bounds can be checked directly. Put $x=1+4s_0^2/129^2$ and $y=x/2^{48}$, so $1<y<2$. The positive series $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$ gives $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$; the preceding finite rational sum exceeds $3061/250$. No Gamma tail has been discarded.
+
+**The precise form domain in the closure.** Finite combinations have jumps producing only an $O(v)$ squared translation increment, so they belong to the complete Gamma form domain. Convergence in $L^2$ alone does not extend the energy. Let $\mathfrak g_J$ be the nonnegative Gamma form retaining the first $J$ terms, and put
+
+$$
+d_J(p)=2\sum_{\ell<J}\frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
+$$
+
+For fixed $J$, both the form and diagonal operator are bounded. Density of finite sequences therefore extends the estimate to every $z\in\ell^2(\mathbb Z_{>0};\mathbb C^N)$:
+
+$$
+\left|\mathfrak g_J(Uz)-\sum_{p\ge1}d_J(p)\|z_p\|^2\right|
+ \le\varepsilon_\Gamma\|z\|^2.
+$$
+
+Both nonnegative energies increase to their respective limits. Hence $Uz\in\operatorname{Dom}\mathfrak g$ if and only if $\sum_{p\ge1}\tau_0(pT)\|z_p\|^2<\infty$. On this domain, the Gamma energy of a carrier cutoff's remainder is bounded by its weighted tail sum plus $\varepsilon_\Gamma$ times its squared norm, which tends to zero. Thus finite combinations form a core for this restricted form, and the bounded budgets for all cross terms extend to its domain.
+
+Finally, for every nonzero $z_p$, the same-carrier diagonal energy strictly exceeds $(2933/200-257/20)\|z_p\|^2$ for $p\le4096$ and $(4593/200-1269/50)\|z_p\|^2$ for $p\ge4097$. Subtracting every cross budget gives the uniform lower bound
+
+$$
+\min\left\{\frac{2933}{200}-\frac{257}{20},
+             \frac{4593}{200}-\frac{1269}{50}\right\}
+ -\frac1{128}-\frac15=-\frac{8393}{3200}.
+$$
+
+The carrier count is now infinite, but the space is still incomplete: $\Delta^{-1/2}\mathbf1_{(0,\Delta)}e^{-iTx}$ is a unit vector in $Q_m\mathcal H_{10}\cap\operatorname{Dom}\mathfrak g$ orthogonal to $\mathcal S_+$. The remaining directions and all their coupling, the mixed floor on the entire continuous tail, complete residual Gram acceptance, and the $17/2$ gap with its finite-rank Schur correction still require proofs. This is an independent CM positivity argument; it leaves unchanged the [scope of the compact Dirichlet GRH proof and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), and the separate frontiers of general Dedekind, Hecke and Artin GRH and zero simplicity.
+
+
 ### A Suitable Target for Support Exhaustion
 
 It suffices to prove independently that $c(R_j)\ge-C$ for one finite constant $C$ and a sequence $R_j\to\infty$. This implies critical-line localization for all four CM factors. If all zeros lie on the line, the zero-gap packets above already give $c(R)\to0$. A single off-line zero instead gives $c(R)\to-\infty$. The argument also reduces the localization question to one fixed prime weight.
