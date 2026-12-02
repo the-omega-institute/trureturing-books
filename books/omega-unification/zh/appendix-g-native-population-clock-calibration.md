@@ -1,4 +1,4 @@
-# G.8.2 从总体记录标定原生钟的增益与权重
+# G.8.3 从总体记录标定原生钟的增益与权重
 
 考虑[完整原生轨道的原始钟历史](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification)。每条路径保持一个谱标记。以下实验使用独立制备路径的时长联合律，辨认共同增益及合法门址的相对权重。
 
