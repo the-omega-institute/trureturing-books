@@ -74,7 +74,9 @@ $$
 
 这个增益大于 $s^2/2$ 且小于 $1$，所以最优读出仍收缩，反演的增益为 $1/G$。如果将两时刻的样本独立重配，交叉项为零，最大增益回到 $s^2/2$。例如 $\sin^2d=1/6$ 时，$\cos^2e=3/4$，保留配对使最大增益从 $1/12$ 提高到 $1/8$。精确读数恢复的是同一校准标架中的无向入射线。两条历史只要有相同的入射线，即使入射方向相反，也给出同一个配对读数。
 
-`MODEL` 若两根探轴的倍率可分别漂移，精确辨识与带噪分辨会有不同的尺度。固定两根已配准的正交轴 $n_1,n_2$，将上述互矩沿轴的两列分别读成 $y_j=\lambda_j(I-P)n_j$，其中有效倍率 $\lambda_j\in[\ell,u]$ 包含互矩的公共因子，且 $0<\ell<u$。将 $n_j$ 投到非零报告张成的直线上便还原该投影列，零报告对应零投影列。两根探轴上的投影列共同确定无向入射线。 [倍率区间与反演界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353057223)
+`MODEL` 固定两根已配准的正交探轴 $n_1,n_2$，读取上述互矩的两列 $y_j=\lambda_j(I-P)n_j$。两列的有效倍率可分别漂移，$\lambda_j\in[\ell,u]$ 包含互矩的公共因子，且 $0<\ell<u$。
+
+`ARGUED` 设 $p_j=(I-P)n_j$。由于倍率为正，$y_j=0$ 当且仅当 $p_j=0$。当 $y_j$ 非零时，它与 $p_j$ 张成同一直线，而 $p_j\cdot n_j=\|p_j\|^2$，所以将 $n_j$ 正交投影到报告的直线上便得到 $p_j$。两条不同入射线的投影差 $P-P'$ 只有一维核，因而两根正交探轴中至少有一根给出不同的投影列。恢复的两列因此唯一确定共同标架中的无向入射线。 [倍率区间与反演界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353057223)
 
 `ARGUED` 用谱范数比较线距 $\delta=\|P-P'\|_{\rm op}$ 与报告差。同一固定校准的正向增益介于 $\min_j\lambda_j$ 与 $\max_j\lambda_j$。若两候选各自选倍率，所有相距 $\delta$ 的入射线的最小报告差满足 $\tfrac{\ell}{2}\delta^2\le\Delta_{\min}(\delta)\le\ell\delta$。对单列，设未缩放的投影长为 $a\ge b$、相差 $d_j$、方向夹角为 $\phi$，则 $d_j\le|\sin\phi|$。若 $b\le a\cos\phi$，有 $d_j\le a$，报告的横向差至少为 $\ell a|\sin\phi|\ge\ell d_j^2$。否则最小差由两倍率均取 $\ell$ 达到，也至少为 $\ell d_j^2$。零列直接满足这个界。两探轴平面与两候选线所张的平面有交线，$P-P'$ 在后者的两个奇异值都为 $\delta$，所以 $\max_j d_j\ge\delta/\sqrt2$。
 

@@ -199,7 +199,7 @@ $$
 
 `NUM` 取 $(a,b,T,M,\lambda)=(1,2,\log 2,1,1/2)$，按上式计算，二、三阶扣减系数分别约为 $2.284077923119$ 和 $9.604928591641$。 [连续差迹的三阶推导](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7354122016)
 
-等距采样时，若每项读数的绝对误差至多为 $\eta=\kappa h^2$，其中 $h=T/n$、$\kappa\ge0$ 固定、$M>0$，则网格误差与读数误差的首项可以同时达到。记 $C=\max_{[0,T]}p$、$d=b-a$ 和 $G=d^{-1}\int_0^T p(s)\,\mathrm ds$。所有估计规则中的最小最坏绝对误差为
+`ARGUED` 等距采样时，若每项读数的绝对误差至多为 $\eta=\kappa h^2$，其中 $h=T/n$、$\kappa\ge0$ 固定、$M>0$，则网格误差与读数误差的首项可以同时达到。记 $C=\max_{[0,T]}p$、$d=b-a$ 和 $G=d^{-1}\int_0^T p(s)\,\mathrm ds$。所有估计规则中的最小最坏绝对误差为
 
 $$
 h^2(MC/16+\kappa G)+O(h^3).

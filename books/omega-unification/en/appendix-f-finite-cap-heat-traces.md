@@ -199,7 +199,7 @@ Sharpness is for comparison spectra with positive real weights. The error upper 
 
 `NUM` For $(a,b,T,M,\lambda)=(1,2,\log 2,1,1/2)$, evaluating the formula gives quadratic and cubic deduction coefficients of about $2.284077923119$ and $9.604928591641$, respectively. [Cubic derivation for the continuous difference trace](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7354122016)
 
-With equal spacing, the leading mesh and readout errors can be attained together when the absolute error per reading is at most $\eta=\kappa h^2$, with $h=T/n$, fixed $\kappa\ge0$, and $M>0$. Write $C=\max_{[0,T]}p$, $d=b-a$, and $G=d^{-1}\int_0^T p(s)\,\mathrm ds$. The smallest worst-case absolute error over all estimators is
+`ARGUED` With equal spacing, the leading mesh and readout errors can be attained together when the absolute error per reading is at most $\eta=\kappa h^2$, with $h=T/n$, fixed $\kappa\ge0$, and $M>0$. Write $C=\max_{[0,T]}p$, $d=b-a$, and $G=d^{-1}\int_0^T p(s)\,\mathrm ds$. The smallest worst-case absolute error over all estimators is
 
 $$
 h^2(MC/16+\kappa G)+O(h^3).
