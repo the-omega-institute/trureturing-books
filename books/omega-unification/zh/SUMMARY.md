@@ -59,6 +59,7 @@
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
   - [C.6 零点实部权重与频率相位抵消](ch03-s02-real-part-weights-and-phase-cancellation.md)
   - [C.7 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
+    - [霍普夫纤维的光学回返](ch03-s04-optical-hopf-fiber-return.md)
     - [从雷达时间与往返固有时恢复静止钟速](ch03-s04-radar-clock-inversion.md)
     - [六次重逢读数的有限钟速分辨率](ch03-s04-mirror-clock-resolution.md)
     - [两条比较读数恢复有限带符号 Hopf 输运](ch03-s04-s01-finite-signed-hopf-grid.md)
