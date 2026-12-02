@@ -803,6 +803,20 @@ $$
 
 The second leg is now exactly orthogonal and the first overlap is $1/(2D_0)$. A numerator of one ensures the new denominator $2D_0$ is reduced. This reflection has determinant $-1$, while native bilateral gates have determinant $+1$. To carry the particular pure midpoint $m$ to $m'$, a single legal address $x\mapsto\bar H x\bar H$ suffices. Direct expansion on pure imaginary $x$ gives the same image as the reflection. The address takes $1$ to $-H$ and $H$ to $\bar H$.
 
+<a id="mirror-rational-quarter-path-three-classes"></a>
+
+**Is there a label at every starting station that must survive every rational quadrant?** `ARGUED` Let $\mathbb Z_{(2)}$ be the rationals writable with odd denominators. The unit quaternions with all coordinates in $\mathbb Z_{(2)}$ form a subgroup $K$ of $S^3(\mathbb Q)$. Multiplication and inversion by conjugation preserve this property. The [relative spinor of every rational quadrant](#mirror-rational-quarter-path-denominator) belongs to $K$.
+
+Set $H=(1+i+j+k)/2$. Conjugation by $H$ cycles the three imaginary coordinates and preserves $K$. If a rational unit $x$ has even reduced denominator, the square residues modulo four and eight show that the denominator is twice an odd number and all four numerators are odd. Thus $2x=(a,b,c,d)$ has four odd coordinates in $\mathbb Z_{(2)}$. Compute residues modulo four using the inverse of each odd denominator. The scalar parts of $\bar H x$ and $H x$ are respectively
+
+$$
+\frac{a+b+c+d}{4},\qquad \frac{a-b-c-d}{4}.
+$$
+
+Both numerators are even and their sum is $2a\equiv2\bmod4$, so exactly one is divisible by four. Within each product the other coordinate numerators agree with its scalar numerator up to sign modulo four. The corresponding sign sums either differ in an even number of positions or do so after an overall sign change. Consequently exactly one of $\bar Hx,Hx$ lies in $K$. Since $H^3=-1\in K$ and $H,H^2\notin K$, there are three distinct cosets $K,HK,H^2K$. The element $H$ normalizes $K$, and the three cosets exhaust the group, so $K$ is normal with cyclic quotient of order three.
+
+The relative spinor of each step belongs to $K$, so its coset label stays fixed along any path of rational quadrants. Among the 24 native units each class has eight elements. The relative spinor of a pair in one class then lies in the quaternion group of order eight, and at most two native quadrants connect them. For general rational units the argument gives equality of labels as a necessary condition.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
