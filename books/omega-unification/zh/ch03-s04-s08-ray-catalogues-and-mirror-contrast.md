@@ -915,6 +915,14 @@ u=2(w\cdot y)w-y,\qquad \beta=2\arccos(w\cdot y).
 $$
 读者可以把 $\beta$ 当作未知量。这个完整三分量的中途读数确定整对有序接点；在对极才对两套标架作同样的比较，则会失去中间赤道方向。这项推导采用可读取方向的普通指针和已标定的有向平分点 $w$。
 
+<a id="mirror-pole-midpoint-pointer-angular-resolution"></a>
+
+**给[中途指针](#mirror-pole-midpoint-pointer-reconstructs-waypoints)一个有限精度，两个路点会被放大多少误差？** `MODEL` 标定 $w$，先固定 $\alpha=\beta/2\in(0,\pi/2)$。准备指向 $w$ 的单位向量，容许校准读数 $y$ 有至多 $\epsilon$ 的环境欧氏误差，仪器的三分量报告值可偏离单位球。第二接点直接估计为报告值，第一接点估计为 $2(w\cdot y)w-y$。后者是正交线性变换，所以两路点的误差都至多为 $\epsilon$。
+
+`ARGUED` 若要求恢复的是单位横向方向 $h$，方位夹角 $\delta\in[0,\pi]$ 的两条路线在指针上的弦距为 $2\sin\alpha\sin(\delta/2)$。两个半径 $\epsilon$ 的闭误差球相交当且仅当此弦距至多为 $2\epsilon$。因此可能给出同一报告的最大方位差为 $2\arcsin(\min\{1,\epsilon/\sin\alpha\})$。当绕行角趋向零时，接点自身仍能按原精度估计，横向单位方向却会逐渐难以辨认。
+
+还可在出发前比较不同的指针制备。对于同一未预告方向的两种相反顺序 $h,-h$，任意单位初态 $r$ 的中途读数相距 $2\sin\alpha\sqrt{(r\cdot w)^2+(r\cdot h)^2}$。在 $w^\perp$ 的横向平面里可选 $h$ 垂直于 $r$ 的横向投影，故最小间距为 $2\sin\alpha|r\cdot w|$。仅 $r=\pm w$ 使这一保证达到 $2\sin\alpha$。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
