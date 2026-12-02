@@ -342,6 +342,22 @@ Choose the two largest diagonal magnitudes of $X$ and set $D_0=(X_{ii}-X_{jj})(E
 
 If the two initial tables differ entrywise by at most $\epsilon$, the half-row and half-column sums differ by at most $4\epsilon$, and Walsh orthogonality gives $s,t\le8\sqrt2\,\epsilon$. With exact endpoints, a coordinate pair minimizing $\gamma_W$ gives $s=0,t=\gamma_W$, a transport distance $2\sqrt2$, and a root-mean-square discrepancy of $\gamma_W/(8\sqrt2)$ over the normalized squared table. Thus inverse error amplification can reach $32/\gamma_W$ as a calibration approaches $\gamma_W=0$. For the two transport signs associated with one pair of factor rays, the squared endpoint residuals sum to $4$. A common residual limit below $\sqrt2$ admits at most one sign, and orthogonal endpoints attain the threshold. These bounds use the finite model in one frame. The frozen classical RH, smoothing and remainder estimates supply six-prime address coverage.
 
+### First-order correction of six-prime frequencies {#ou-native-prime-frequency-calibration}
+
+An instrument that keeps a weighted moment for each address can correct the table frequency bias using the prime terms. Sample positive zero ordinates $0<\gamma\le H$ uniformly by analytic multiplicity, with total multiplicity $N(H)$. Use the [independent phase offsets in D.8](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-repeated-arc-parity). At each $p\in\{2,3,5,7,11,13\}$, add an independent offset of circle density $1+\cos(2\pi v)$ to $\gamma\log p/(2\pi)$, then take the cosine sign. Conditional on $\gamma$, the probability of address $\omega=(\omega_p)_p$ is
+$$
+2^{-6}\prod_p\left(1+\frac{2}{\pi}\omega_p\cos(\gamma\log p)\right).
+$$
+Integrating the density on the two half-circles and multiplying gives this identity. Expanding the product labels frequencies by prime exponents $m_p\in\{-1,0,1\}$. One nonzero exponent gives $\pm\log p$. With several nonzero exponents, unique factorization gives a nonzero logarithm of a rational that is neither a prime power nor the reciprocal of one. The frozen classical RH converts the [sharp-cutoff Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) into a phase average. With $L_H=H/(2\pi N(H))$, the mean of $\cos(\gamma\log p)$ is $-L_H\log p/\sqrt p$ with remainder $O(\log^2(3H)/N(H))$. Each mixed term has only a remainder of the same order. Hence the address probability $P_H$ satisfies
+$$
+64P_H(\omega)=w_\omega+O\!\left(\frac{\log^2(3H)}{N(H)}\right),\qquad
+w_\omega=1-\sum_p\omega_p\beta_p,\qquad
+\beta_p=\frac{2L_H}{\pi}\frac{\log p}{\sqrt p}.
+$$
+The remainder is uniform over addresses. For large enough $H$, $w_\omega\ge1/2$. Suppose the recorded $Y_\omega$ measures the weighted moment $64P_H(\omega)K_\omega$ with entrywise error at most $\eta$, and put $R_H=\max_\omega|64P_H(\omega)-w_\omega|$. Since $0\le K_\omega\le1$, dividing each entry by $w_\omega$ gives a squared trace to within $2(\eta+R_H)$. Two candidate tables that meet this corrected error budget differ by at most $4(\eta+R_H)$. Using that value as $\epsilon$ in the preceding section propagates the arithmetic cutoff and recording errors to the endpoint recovery bound. When the instrument records per-address counts and conditional means separately, the conditional mean gives the squared trace at that address directly.
+
+For the identity transport the squared trace is $1/16$ at every address. Taking half-row sums from the uncorrected weighted moments with no recording error gives Walsh coefficient $-\beta_p/4+O(R_H)$ for each left prime sign $\omega_p$. Half-column sums give the corresponding right coefficients. The uncorrected readings therefore have a bias of order $1/\log H$. The corrected arithmetic error is $O(\log^2(3H)/N(H))$ and enters the finite quaternion bound in the same calibrated frame.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)

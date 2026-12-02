@@ -342,6 +342,22 @@ $$
 
 若候选初表的逐项差至多为 $\epsilon$，半行和、半列和的差至多为 $4\epsilon$，Walsh 正交性给出 $s,t\le8\sqrt2\,\epsilon$。在精确端点下，取达到 $\gamma_W$ 的坐标轴对，有 $s=0,t=\gamma_W$，输运距离为 $2\sqrt2$，而两张归一化平方迹表的逐项差的均方根为 $\gamma_W/(8\sqrt2)$。所以标定接近 $\gamma_W=0$ 时，逆向误差放大可达 $32/\gamma_W$。对于同一对旋子射线的两个输运符号，两个端点残差的平方和为 $4$。每个候选的端点残差上限小于 $\sqrt2$ 时，至多一个符号可行，垂直端点给出等号情形。上述估计属于同一标架中的有限模型，冻结的经典 RH 及平滑与余项估计用于六素数地址覆盖。
 
+### 六素数频率的一阶校正 {#ou-native-prime-frequency-calibration}
+
+当仪器为每个地址保留加权矩时，可以用素数项校正原表的频率偏差。取 $0<\gamma\le H$ 的正零点纵坐标，按解析重数均匀取样，令 $N(H)$ 为总重数。采用 [D.8 的独立相位偏移](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-repeated-arc-parity)。对每个 $p\in\{2,3,5,7,11,13\}$，在 $\gamma\log p/(2\pi)$ 上加一个独立偏移，偏移的圆周密度为 $1+\cos(2\pi v)$，再取余弦符号。给定 $\gamma$ 时，地址 $\omega=(\omega_p)_p$ 的概率恰为
+$$
+2^{-6}\prod_p\left(1+\frac{2}{\pi}\omega_p\cos(\gamma\log p)\right).
+$$
+这是把密度沿两个半圆积分后相乘的结果。展开乘积，频率由素数指数 $m_p\in\{-1,0,1\}$ 编码。单个非零指数给出 $\pm\log p$。多个非零指数给出的有理数频率既非零也不对应素数幂，因为素因子分解唯一。冻结的经典 RH 将 [尖截断 Landau 和式](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) 转成纯相位平均。记 $L_H=H/(2\pi N(H))$，则 $\cos(\gamma\log p)$ 的平均为 $-L_H\log p/\sqrt p$ 加一个 $O(\log^2(3H)/N(H))$ 余项。所有混合项都只有同阶余项。于是地址概率 $P_H$ 满足
+$$
+64P_H(\omega)=w_\omega+O\!\left(\frac{\log^2(3H)}{N(H)}\right),\qquad
+w_\omega=1-\sum_p\omega_p\beta_p,\qquad
+\beta_p=\frac{2L_H}{\pi}\frac{\log p}{\sqrt p}.
+$$
+余项对全部地址一致。充分大的 $H$ 下，$w_\omega\ge1/2$。若记录 $Y_\omega$ 是加权矩 $64P_H(\omega)K_\omega$ 的观测值，逐项误差至多为 $\eta$，令 $R_H=\max_\omega|64P_H(\omega)-w_\omega|$。由于 $0\le K_\omega\le1$，逐项除以 $w_\omega$ 后，与真实平方迹的误差至多为 $2(\eta+R_H)$。任何两张同样符合这个校正误差预算的候选表相差至多 $4(\eta+R_H)$。将这个量作为上一节的 $\epsilon$，就把算术截断余项和记录误差一并传给端点恢复界。若逐地址的频数与条件平均值都单独记录，条件平均直接读出该地址的平方迹。
+
+恒等输运的平方迹恒为 $1/16$。直接把无测量误差的加权矩作半行和，其关于左侧素数符号 $\omega_p$ 的 Walsh 系数为 $-\beta_p/4+O(R_H)$。右侧的半列和同理。这给出未校正读数的 $1/\log H$ 阶偏差。校正后的算术项为 $O(\log^2(3H)/N(H))$，与同一标定标架中的有限四元数误差界相接。
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
