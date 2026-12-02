@@ -323,3 +323,158 @@ More generally, for an intrinsic right-join path with algebraic marked normals, 
 python3 books/omega-unification/replay/waist-right-loop-correction.py
 python3 books/omega-unification/replay/waist-reflected-clock-band.py
 ~~~
+
+## Independent three-leg rational waist returns {#ou-waist-independent-rational-return}
+
+At the pinned value $z=11/24$, each of the two routes in every reflected pair has its own rational waist return to $D$ with three acute edges and right joins. The witnesses are independent. Their reset products differ, so these particular returns separate rational reachability from synchronization at $D$.
+
+Pull back through $R$. The reflected endpoint becomes $A$, the target remains $D$, and the incoming tangent line is that of an original departure. Let $u$ be the corresponding original unit tangent at $A$. Put $w=A\times u$, $H=A\cdot D$, $\chi=w\cdot D$, and $\nu=u\cdot D$. These are rational for the pinned pair. The return has first vertex $Y=\cos a\,A+\sigma\sin a\,w$, where $0<a<\pi/2$ and $\sigma=\pm1$. Set $x=D\cdot Y$ and $r=\sqrt{x^2+\nu^2}$. If $x>0$, $\nu\ne0$, and $r<1$, the second vertex
+$
+Z=\frac{xY+\nu u}{r}
+$
+makes the three acute edges $A\to Y\to Z\to D$. The first seam is right because $Y\cdot u=0$. The two internal joins follow from $A\cdot Z=\cos a\,(Y\cdot Z)$ and $Y\cdot D=(Y\cdot Z)(Z\cdot D)$. The successive cosines are $\cos a,x/r,r$. The reset overlap is $\cos a\,x$, and the corresponding sines are $\sin a,|\nu|/r,|\sigma\chi\cos a-H\sin a|$. Thus the total angle phase $e^{i(a+b+c)}$ of any rational return of this form is a product of three explicit rational complex units. Equality of total angles requires equality of these units' products and is equivalent to it for three acute edges.
+
+For rational marks, each such completion is found by testing
+$
+y^2=\big[H(1-t^2)+2\sigma\chi t\big]^2+\nu^2(1+t^2)^2,\qquad t=\tan(a/2)\in(0,1),
+$
+with $y=r(1+t^2)>0$. Conversely any three acute right edges from the prescribed incoming line have this form. Their first direction must be $\pm w$, the plane of the second leg is $\operatorname{span}(Y,u)$, and the final right join forces its penultimate vertex to be the normalized projection onto that plane.
+
+For the three-leg original departure use $t=35/86,\sigma=+1$ in all four pairs. The last cosine is $2784/3145$. For the one-turn original departure, use the following values.
+
+| Original leg order and mounting | $t$ | $\sigma$ | Last cosine |
+| --- | ---: | ---: | ---: |
+| Short first, negative | $615/748$ | $-1$ | $4/5$ |
+| Short first, positive | $8/25$ | $-1$ | $84/205$ |
+| Long first, negative | $40/187$ | $-1$ | $2805/2813$ |
+| Long first, positive | $40/187$ | $+1$ | $2805/2813$ |
+
+Reflection back by $R$ returns each path to $D$ with right joins. The exact replay checks all marked overlaps with the fixed initial $A$ after reflecting. Positive interpolation keeps each edge inside the clock domain.
+
+The arm paired with the three-leg original departure requires at least three rational waist edges. Here $\nu=-201696/296225\ne0$ excludes one direct right edge. A two-edge return would have leg angles $a,b$ with $H=\cos a\cos b$ and $\sigma\chi=\sin a\cos b$. Hence its second edge cosine squared would be $H^2+\chi^2=47067974209/87749250625$. This rational number reduces to $21$ modulo $29$, a quadratic nonresidue. Its square root cannot be rational. For the other arm, $\nu\ne0$ as well. In the short-first and long-first cases, the squared cosine reduces to $3$ and $15$ modulo $19$, respectively. Both are quadratic nonresidues. Three edges are therefore individually minimal on both arms. The simultaneous equal-length, reset, and signed-transport conditions give additional equations on the rational returns.
+
+### Three edges per arm cannot synchronize reset and length
+
+Reduction modulo $211$ excludes both short-first mountings. Reduction modulo $283$ excludes both long-first mountings. The certificate compares the attainable triples $(\rho,\cos L,\sin L)$, where $\rho=\cos a\,x$ and $L=a+b+c$. Put $C=\cos a$, $S=\sin a$, and $k=\sigma\chi C-HS$. The triple is calculated by
+$
+\rho=Cx,\qquad e^{iL}=(C+iS)(x+i|\nu|)(r+i|k|)/r .
+$
+For the three-leg original departure, $(\chi,|\nu|)=(735/11849,201696/296225)$. The two-leg original departure gives $(\pm3/5,336/1025)$ in the short-first cases and $(\pm84/205,561/1025)$ in the long-first cases.
+
+For either prime $p$, all these fixed fractions are $p$-integral and $\nu\ne0\bmod p$. Reduce the first-leg half-angle parameter using primitive projective coordinates $t=m/n$. Because $p\equiv3\pmod4$, $m^2+n^2$ never vanishes at a projective residue. Thus $C,S,x$ are $p$-integral. The identity $r^2=x^2+\nu^2$ makes $r$ a $p$-adic unit, since $-1$ is a nonsquare. The replay visits every $t\in\mathbb P^1(\mathbb F_p)$, both first directions, both nonzero roots for $r$, and both signs for $k$ in the role of $|k|$. It collects $380$ triples against $421$ modulo $211$, and $593$ against $613$ modulo $283$. Both intersections are empty. The four mountings therefore admit no pair of three-edge rational waist suffixes matching total length and reset, even with arbitrary signed transports. As each arm already needs at least three edges, a synchronized rational waist return would need at least four edges on one arm.
+
+### Fixed three-edge witnesses cannot be matched by four edges
+
+Each displayed three-edge witness also excludes every four-edge rational waist return on its opposite arm that shares both reset and signed transport. The first angles of both arms may vary in the unrestricted three-versus-four problem.
+
+To derive the four-edge condition, pull both paths through $R$ and write the four-edge path as $A\to Y\to Z\to W\to D$. For its incoming tangent line use the frame $(A,w,-u)$, where $w=A\times u$. Along an edge, transport this frame by the shortest-arc rotation and use a signed angle to choose the direction of motion. At each right join replace the tangent frame $(v,n)$ by $(n,-v)$ before the next edge. Thus the components of the transported $u$ change by $(a,b)\mapsto(b,-a)$. Starting with $(0,-1)$, three joins give $(1,0)$. Let $P$ be the tangent transport of the fixed three-edge witness, and put $p=P u$. For any matching four-edge path, $p$ is therefore its final reference tangent. The first and last signed angles $a,d\in(-\pi/2,\pi/2)$ give
+$
+Y=\cos a\,A+\sin a\,w,\quad W=\cos d\,D-\sin d\,p,
+\quad T_1=-\sin a\,A+\cos a\,w,\quad T_4=\sin d\,D+\cos d\,p.
+$
+The second and third edge planes have unit normals $T_1,T_4$. The join at $Z$ forces $T_1\cdot T_4=0$. Then $(T_1,T_4,Z)$ is an orthonormal frame up to orientation. Since $Y\perp T_1$ and $W\perp T_4$, the two middle-edge cosines multiply to $Y\cdot W$. Hence the four-edge reset overlap is $\cos a\cos d\,(Y\cdot W)$.
+
+Let $s=\tan a$. Define $M=(w-sA)\cdot D$, $N=(w-sA)\cdot p$, $E=(A+sw)\cdot D$, and $F=(A+sw)\cdot p$. In the pinned witnesses $M,N$ have no common zero, as certified by their nonzero determinant modulo the primes below. Thus $T_1\cdot T_4=0$ requires $M\ne0$ and $\tan d=-N/M$. Matching the reset $\rho$ of the fixed witness gives the quartic
+$
+M(ME+NF)-\rho(1+s^2)(M^2+N^2)=0 .
+$
+All coefficients are rational. The replay computes $P$ by rational shortest-arc rotation matrices and checks the homogenized quartic on every projective residue. The primes for the four mountings are as follows.
+
+| Mounting | Fixed $35/86$ witness | Fixed opposite witness |
+| --- | ---: | ---: |
+| Short first, negative | $79$ | $31$ |
+| Short first, positive | $43$ | $23$ |
+| Long first, negative | $31$ | $127$ |
+| Long first, positive | $43$ | $19$ |
+
+There are no projective roots in any of the eight tests. Equality of signed transport implies equality of $P$, so this excludes the displayed three-edge witnesses from forming a synchronized pair with any four-edge rational return, independently of its physical length.
+
+The four-edge exclusion holds on an infinite family around each displayed witness. For $\mu=1-\nu^2$, use the projective return curve
+$
+x^2+k^2=\mu v^2,\qquad r^2+k^2=v^2 .
+$
+In the affine chart $v=1$, the values $\cos a=(Hx+\chi k)/\mu$ and $\sin a=(\chi x-Hk)/\mu$ recover the signed first angle. The two square roots over the $k$-line have distinct branch pairs $\{\pm\sqrt\mu\}$ and $\{\pm1\}$. They give a connected degree-four cover with eight simple ramification contributions, so the smooth projective curve has genus one. It has a rational base point from each displayed witness.
+
+The map to $E_\nu\colon Y_E^2=X_E(X_E-1)(X_E-\mu)$ is $X_E=k^2/v^2,\ Y_E=kxr/v^3$. It becomes an isogeny after translating the image of the base point to the origin. For the three values $|\nu|=201696/296225,\ 336/1025,\ 561/1025$, good-prime counts are respectively $(8,16)$ at $(7,13)$, $(16,24)$ at $(11,23)$, and $(8,24)$ at $(7,19)$. Prime-to-characteristic torsion reduction at the two primes bounds the torsion order by eight in each case. The full rational two-torsion and the halves of $(1,0)$ already supply eight points. The halves have $X_E=1\pm|\nu|$, as one finds by intersecting the cubic with the lines $Y_E=(1\pm|\nu|)(X_E-1)$. The displayed witness images have $0<X_E<\mu$ and $X_E\ne1-|\nu|$, so they have infinite order and the return curves have positive rank.
+
+Choose the displayed witness as the origin on its return curve. Multiples of a rational point of infinite order accumulate at the origin in the product of the real group and the local group at its exclusion prime, since both groups are compact. This gives infinitely many rational returns arbitrarily close to the witness in both topologies. The acute edges and clock domain hold on an open real neighborhood. The reduced four-edge quartic and its nonzero determinant are constant on a sufficiently small local neighborhood. Thus each exclusion extends to infinitely many admissible three-edge returns.
+
+~~~sh
+python3 books/omega-unification/replay/waist-independent-return.py
+~~~
+
+## Algebraic three-versus-four waist synchronization {#ou-waist-algebraic-three-four-return}
+
+Each of the four reflected pairs at $z=11/24$ admits a synchronized right-join waist return to $D$ using three acute edges on one arm and four on the other. Either arm can have the three edges. The marked normals are algebraic. The matching includes physical length, unit-gain reset and full signed transport. The initial clock stays defined and its terminal value follows from the common endpoint.
+
+For each pair, pull back both suffixes by the same $R$ so they begin at $A$. Use the three-edge projection formula above with signed first angle $\alpha$. For its transport $P$, put $p=P u$, where $u$ is the incoming reference tangent of the other arm. Choose the four-edge signed first angle $\beta$. It gives $Y,T_1$ as in the four-edge calculation above. Write $m=T_1\cdot D,\ n=T_1\cdot p$. In the boxes below, $m\ne0$. Set
+$
+\cos d=\frac{|m|}{\sqrt{m^2+n^2}},\qquad
+\sin d=\frac{-\operatorname{sgn}(m)n}{\sqrt{m^2+n^2}} .
+$
+Then $W=\cos d\,D-\sin d\,p$ and $T_4=\sin d\,D+\cos d\,p$. The middle vertex is the sign of $T_1\times T_4$ that gives positive dot product with $Y$. The joins are right by the perpendicular edge planes, and the last tangent line is $\mathbb R p$.
+
+Take the vector $f(\alpha,\beta)$ of the two differences in reset products and total angular lengths. On each closed box of coordinate radius $10^{-8}$, the replay computes an enclosure of the full Jacobian $J$ by differentiating the edge formulas with Arb interval arithmetic. It chooses an invertible dyadic matrix $B$ from the inverse of the center Jacobian. If $c$ is the center and $s=10^{-8}$, the checked inequality in each coordinate is
+$
+|(Bf(c))_i|+s\sum_j\sup_{\text{box}}|(I-BJ)_{ij}|<s .
+$
+Consequently $x\mapsto x-Bf(x)$ is a contraction of the box into itself. Its unique fixed point makes both differences zero.
+
+| Original order and mounting | Three-edge suffix on the arm with original three-edge departure, $(\alpha,\beta)$ | Three-edge suffix on the other arm, $(\alpha,\beta)$ |
+| --- | --- | --- |
+| Short first, negative | $(1.2865844728646474,\,0.16676458192445603)$ | $(-0.6212713775942326,\,0.19019851595927162)$ |
+| Short first, positive | $(-1.3720924842302924,\,0.04654559283116328)$ | $(0.18595200951003263,\,0.19227585288521995)$ |
+| Long first, negative | $(1.386958186504017,\,0.12455104056061052)$ | $(-0.449625111519749,\,0.22512953202936145)$ |
+| Long first, positive | $(-1.405430072060845,\,0.060085227010818)$ | $(0.14971568167123564,\,0.20292891518362985)$ |
+
+Throughout all eight boxes the edge overlaps are in $(0,1)$ and all reflected vertex overlaps with the initial normal are positive. Three right joins send the transported incoming normal to the final reference tangent line of the four-edge arm. Thus the relative rotation fixes $D$ and either fixes $p$ or sends it to $-p$. In the latter case its angle is $\pi$, making the scalar product of the two unit quaternion lifts zero. The replay instead bounds the dot product of the quaternion numerators strictly above zero. This excludes the half-turn and the negative lift of the identity.
+
+For algebraicity, replace the two first angles by their tangent half-angles in the unique-root neighborhoods. All coordinates of the intermediate vertices are obtained by algebraic operations and specified positive square roots. Equality of the length phases $e^{iL}$ is a pair of algebraic equations obtained by multiplying the cosine and positive sine of each acute edge. The certified length difference has modulus less than one throughout each box, so equality of phases is equivalent there to equality of lengths. An open rational rectangle in the two half-angle variables can be chosen inside each box around its root. The resulting semialgebraic system over the rationals has exactly one solution in that rectangle. The real algebraic numbers form a real closed field, so this solution, and every marked normal, is algebraic.
+
+The constructions are pairwise for the four reflected comparisons. They leave open the case in which all turning marks are rational.
+
+### The first three-edge mark is irrational in each certified box
+
+Write $t=\tan(\alpha/2)$, $s=\tan(\beta/2)$. For the three-edge arm use the signed-angle frame $Y=\cos\alpha\,A+\sin\alpha\,w_3$, $T=-\sin\alpha\,A+\cos\alpha\,w_3$, and let $x=Y\cdot D,\ k=T\cdot D,\ \nu=u_3\cdot D,\ r^2=x^2+\nu^2$. For the other arm put $p_0=rP u_4$. Parallel transport in the successive right-join frames gives
+$
+p_0=-(u_4\cdot w_3)\{k(xY+\nu u_3)-r^2T\}+(u_4\cdot u_3)(xu_3-\nu Y).
+$
+In particular this numerator is rational in $t$. To see the formula, start with the tangent frame $(w_3,-u_3)$. After two right joins the transported components change sign. The last reference tangent is $k(xY+\nu u_3)/r-rT$, and its reference normal is $(xu_3-\nu Y)/r$.
+
+For the four-edge arm put $m=T_1\cdot D,\ n_0=T_1\cdot p_0,\ q^2=m^2r^2+n_0^2,\ \ell_0=T_1\cdot(D\times p_0)$, and $Z_0=T_1\times(-n_0D+mp_0)$. The last three length factors for this arm have cosine-sine pairs represented by
+$
+\frac{|Y_4\cdot Z_0|+i|u_4\cdot Z_0|}{q},\qquad
+\frac{|\ell_0|+i q}{r},\qquad
+\frac{|m|r+i|n_0|}{q}.
+$
+The first factor uses the plane $\operatorname{span}(Y_4,u_4)$. For the middle factor, $T_1\cdot W$ has magnitude $q/r$ and gives the sine. The last uses the normalized pair for $d$ above.
+
+Set $A_3=(\cos\alpha+i|\sin\alpha|)(x+i|\nu|)$ and $A_4=(\cos\beta+i|\sin\beta|)(|Y_4\cdot Z_0|+i|u_4\cdot Z_0|)$. Writing $A_3q^2/A_4=B_\mathrm{re}+iB_\mathrm{im}$, $K=|k|,\ M=|m|,\ N=|n_0|,\ \Lambda=|\ell_0|$, the length equation is
+$
+(B_\mathrm{re}+iB_\mathrm{im})(r+iK)=(\Lambda+i q)(Mr+iN).
+$
+Eliminating $q$ between the real and imaginary parts gives $C+Dr=0$, where
+$
+C=\Lambda q^2-B_\mathrm{re}(Mr^2+KN),\qquad D=B_\mathrm{im}(MK-N).
+$
+Thus $C^2-D^2r^2=0$ is necessary. Both it and the common-reset equation are rational in $(t,s)$ after fixing the absolute-value signs. The reset formula uses
+$
+\rho_4=\cos\beta\,m\frac{m(D\cdot Y_4)+n_0(p_0\cdot Y_4)/r^2}{m^2+n_0^2/r^2}.
+$
+
+The replay encloses every sign throughout the respective box, clears denominators, and computes the exact resultant eliminating $s$. In each of the eight boxes the resultant in $t$ has degree $352$. It multiplies the factors back to check exact reconstruction and gives each factor a prime with no projective root. A rational $t$ would reduce to a projective root of a factor at that prime. Thus $t$ is irrational in each box. Since a rational first mark $Y$ would give $t=(w_3\cdot Y)/(1+A\cdot Y)\in\mathbb Q$, each certified solution contains an irrational first mark on its three-edge arm.
+
+### A common early exposure distinguishes the synchronized histories
+
+All synchronized terminal quantities in these eight constructions agree within each pair. Sample both routes at angular progress $s_*=2\arctan(1/128)$ after the reflected point $E$, at the same physical time on the two paths. Their original and reflected-prefix lengths agree. The first edge of every suffix has angle greater than $1/64>s_*$ throughout its certified box. In the pullback frame the clock overlap on an arm whose signed first direction is $w$ is
+$
+F_w=(E\cdot A)\cos s_*+(E\cdot w)\sin s_*.
+$
+The formulas use rational $A,E,w$ and rational $(\cos s_*,\sin s_*)=(16383,256)/16385$. Hence the certified sign of the first angle suffices to read this overlap without computing the isolated root further.
+
+The replay checks $1/2<F_w<1$ for both arms. If $\delta$ is the difference of their fixed-start clock readings, the logarithm derivative gives $|F_1-F_2|\le|\delta|\le2|F_1-F_2|$. Use the frozen critical-line input and the first marked zero $1/2+i\gamma_1$, with $14<\gamma_1<15$. The normalized phase mark $e^{i\gamma_1 C}$ at clock reading $C$ gives chord $2|\sin(\gamma_1\delta/2)|$. Because $|F_1-F_2|\le2\sin s_*$, its phase difference has magnitude less than $60\sin s_*<1$. The chord is therefore at least $2\gamma_1|\delta|/\pi$, which is greater than $98|F_1-F_2|/11$. The least of these rational lower bounds is $23395739136/6726183492925>0.0034$. Any readout depending only on the synchronized terminal quantities gives identical values on the two routes. The common-time interior clock and the registered critical-line phase distinguish them in all eight cases. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [First-ordinate clock calibration](appendix-a-waist-genus-one.md#ou-waist-pinned-spin-gap)
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-three-real.py
+python3 books/omega-unification/replay/waist-four-three-elimination.py
+~~~

@@ -691,9 +691,7 @@ For $0<z\le\pi/2$ exactly one finite positive width ratio gives $D_{\rm coh}=D_{
 `ARGUED` What does a constant-speed detector learn about a single exact right replacement? Fix the initial and terminal spinor lifts $p,r$ at acute distance $c>0$. Let a right route through $q$ have acute leg lengths $0<a,b<\pi/2$ and total length $L$. If both routes move at the same known speed $v>0$ without waiting, their arrival-time difference is $(L-c)/v$. Their logarithmic costs agree. In the continuous spinor model the complete timing window and the inverse formula are
 
 $$
-c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
-\{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad
-D=\arccos(2\cos c-\cos L).
+c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad \{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad D=\arccos(2\cos c-\cos L).
 $$
 
 Indeed $\cos a\cos b=\cos c$, and the product-to-sum identity gives $\cos(a-b)=2\cos c-\cos L$. At fixed $c$, split the log cost continuously between the two legs. The sum of their lengths is greatest at the equal split by strict concavity of the inverse log cost, and approaches $c$ when one leg shrinks. At the upper end the inverse has square-root sensitivity: if $L=L_*-h$ with $h\downarrow0$, then $D\sim\sqrt{2\sin(L_*)h}$. Thus the time measurement resolves the unordered leg lengths with a loss of precision near the equal split.
@@ -767,6 +765,12 @@ M(1/a)=\tfrac12\left(1-\frac{a Z'_a}{Z_a}\right).
 $$
 
 Indeed the two sums of reciprocal quadratics are $Z_a/a$ and $Z_b/b$. At equal widths the derivative limit gives the second expression. This choice of a centered preparation and randomized gain is an apparatus model; the formula evaluates its full-spectrum signal without selecting a finite list of zeros.
+
+`ARGUED` Even if the two routes can be retimed independently, two synchronized coordinates on a common orthographic screen distinguish them. On the unit sphere take $P=(0,\sin a,\cos a)$, $O=(0,0,1)$ and $Q=(\sin b,0,\cos b)$ with $0<a,b<\pi/2$. Compare the minor geodesic from $P$ to $Q$ with the two minor arcs through $O$. A continuous, order-preserving reparametrization that traverses the whole route preserves its projected image.
+
+Let $E$ be the screen plane through the origin and $C$ the great circle containing the direct arc. Two points of the sphere with the same screen coordinates can differ only by reflection across $E$, since the screen coordinates determine the square of the normal coordinate. If the projected images agreed, both legs would therefore lie in the union of $C$ and its reflected great circle. Distinct great circles meet in at most two points, so the great circle of each nonzero leg would have to be one of those two circles. The two leg circles are distinct from each other and from $C$, since $P,O,Q$ are linearly independent. This would force both legs onto the same reflected great circle, a contradiction.
+
+For fixed leg lengths $a,b$, the projected images are distinct compact sets and therefore have positive Hausdorff distance. The projection matrix varies continuously with its unit normal, and each projected image moves in Hausdorff distance by at most the operator norm of the change in the projection matrix. The unit normals form a compact sphere, so the minimum distance over all screen orientations is also positive. Any two independent linear readings amount to orthogonal projection onto the complement of their common kernel followed by an invertible change of planar coordinates, so they also distinguish the routes. The argument is independent of classical RH. [Proof for synchronized screen coordinates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300490214)
 
 ## Linear readouts of open and closed paths {#ou-linear-right-observers}
 
@@ -848,8 +852,7 @@ To see this, the positive zero count with multiplicities is asymptotic to $H\log
 If the retained ordinate heights grow on the same scale as the number of blocks, the exponent itself resolves the cutoff. For the same centered preparation suppose $H/k\to h$, with $0<h\leq\infty$. Then
 
 $$
-\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k}
-=\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
+\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k} =\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
 $$
 
 For finite $h$ the exponent is strictly increasing with $h$. As $h\to\infty$ the integral tends to $\pi S/2$, recovering the full-spectrum exponent $A_{\rm P}S/2$. As $h\downarrow0$ it is asymptotic to $S^2h/2$, in agreement with the coefficient obtained from the truncated second moment.
@@ -982,16 +985,8 @@ With inputs fixed in advance and signs read in parallel, the difference can be c
 
 ## Resolving a small phase in repeated trials {#ou-native-phase-trials}
 
-`MODEL` To distinguish a shrinking nonzero Hopf phase from the direct return, the number of experimental records depends on when the ordinate is drawn. For an individually prepared route phase $J$, put $\tau=2\lambda|\sin(J/2)|$ and let a binary detector click with conditional probability $p_g(\tau)=\sin^2(g\tau/2)$ at ordinate $g$. The direct return has zero click probability. Under the alternative, declare a detection on the first click and fix a target miss probability $0<\varepsilon<1$.
-
-If each record draws an independent full-Poisson ordinate and makes an independent detector trial, the short-delay expansion gives a mean click probability of $[1-\Re F(\tau)]/2\sim(A/4)\tau\log(1/\tau)$. The least number of records for the target satisfies $N_\varepsilon\sim4\log(1/\varepsilon)/(A\tau\log(1/\tau))$. If instead one ordinate $\Gamma$ is retained for the whole run, make the detector trials independent **conditional on that ordinate**. At $N\tau^2\to c>0$ the miss probability $\mathbb E(1-p_\Gamma(\tau))^N$ tends to $\mathbb E e^{-c\Gamma^2/4}$ by bounded convergence. This last function decreases continuously and strictly from one to zero since the signed zeta ordinates have no mass at zero. Thus $N_\varepsilon\sim c_\varepsilon/\tau^2$, where $c_\varepsilon$ is the unique solution of $\mathbb E e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$.
-
-Use the full signed Poisson law $\mu$ from the preceding calculation for two detector trials at the same $\tau$. Assume that, given the first ordinate $g$, the instrument redraws independently from $2w\,d\mu$ with probability $w(g)$ and otherwise retains $g$. The detector trials are independent conditional on the two ordinates. Choose $B>0$ with $\rho=\mu(|g|>B)<1/4$. Set $w_0=1/[2(1-\rho)]$ on $|g|\le B$ and zero in the tail, and compare $w_0$, the constant $1/2$, and $1-w_0$. Each rule has mean redraw probability $1/2$ and gives each record marginal law $\mu$. Let $m$ be the single-trial click probability and $M$ the probability of two clicks in the shared-ordinate protocol above, and put $V=M-m^2$. If the calibrated values satisfy $8m^2+B^4\tau^4/16<V$, then, writing $P_{00}$ for the probability that both trials miss, the normalized reduction in the miss probability $(1-2m+M-P_{00})/V$ lies in $[0,1/8)$, $\{1/2\}$, and $(7/8,1]$ for the three rules, respectively.
-
-For the two-gate phase with $\tau\sim\lambda(1+\sqrt5)a^2/4$, these two record counts have orders $1/[a^2\log(1/a)]$ and $a^{-4}$ respectively. They refer to the stated ideal binary detector with no background clicks and the same one-record spectral law. Either protocol uses the geometric phase as an extra clock input.
-
 ### First clicks and observation length {#ou-first-click-refreshed-zero}
 
-In the single-detector model, the probability of redrawing the ordinate between trials is proportional to the square of the delay. [Single-detector refresh rule and survival estimates](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+<a id="ou-first-click-log-horizon"></a>
 
-<a id="ou-first-click-log-horizon"></a>High ordinates can change the first-click rate at the logarithmic observation horizon. [Derivation for the single-detector logarithmic horizon](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [Two detectors with different gains on one route](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [Return to the constant-speed timing and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[Read the small-phase detection analysis](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details).
