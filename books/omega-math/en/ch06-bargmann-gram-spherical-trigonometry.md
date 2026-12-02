@@ -212,10 +212,10 @@ Since $x,y\ge1$, every pair separated by $h_*$ has a reading gap at least $2\del
 
 Below saturation, the tangent subtraction identity gives
 
-$
+$$
 w=\frac{2\delta}{\sqrt{1-4\delta^2}},\qquad
 h_*=\frac{(1+U^2)w}{1+Uw}.
-$
+$$
 
 The finite-noise reference aligns the maximum angular secant with the uppermost pair still compatible with the error bound. As $\delta$ tends to zero, $h_*/2\sim(1+U^2)\delta$. Rational reference rays approximate the optimum arbitrarily closely because changing the reference by $\epsilon$ changes every spread by at most $|\epsilon|$. An exact rational case uses $L=2,\ U=4,\ \delta=13/170$. Then $V=19/8$, $\tan\theta=1/2$, and the minimax error is $13/16$.
 
