@@ -99,3 +99,43 @@ $$
 
 此时区间 $[x,y]$ 两端的附加项有界。它在虚频处的正行列式有一个与 $l$ 无关的上界，因为内部递推矩阵 $\left(\begin{smallmatrix}\tau_i&1\\1&0\end{smallmatrix}\right)$ 的乘积范数至多为 $(1+2e^2/l)^{l+1}$，两个端点因子也有界。两端之间的余子式绝对值为一，这是因为内部各键为一。乘回 $d_x^{-1}d_y^{-1}$，即得所取频段上 $|\operatorname{Re}(H-it)^{-1}_{xy}|\ge c_0>0$。奇数间距使该元为实数，且由物理开链的余子式公式，它在所有正频率处同号。[@rem-ch39-p2e-tribonacci-centered-palindrome-entropy]积分给出 $|S_{xy}|\ge c_1/l$。间距为 $l$ 且跨过中点的站点对恰有 $l$ 个。对所有允许的奇数间距累加平方，便有 $\|Z\|_2^2\ge c_2\min(\log n,\eta^{-1/2})-C_2$。最后每个阶数都满足 $\varphi_\alpha(z)\ge\varphi_\infty(z)\ge z^2/4$。因此先取长链极限时，Tribonacci 链的宏观熵下沿除以 $\log(1/(1-\rho))$ 趋于无穷。它在更大尺度上的确切增长率仍开放。
 :::
+
+::: {.remark #rem-ch39-p2e-vanishing-renyi-midpoint title="随链长趋零的中点 Rényi 阶"}
+**当 Rényi 阶随链长趋于零。** 零阶中点熵数的是非零 Schmidt 权重的个数。只要仍为正，最小的权重与最大的权重都算一个。对每条跃迁严格为正的半填充有限开链，这个数恰为 $2^n$，所以 $E_0=n\log2$。固定 Tribonacci 跃迁比 $0<\rho\le1$，正阶从零增大时，熵密度在 $1/n$ 尺度上开始偏离满值。对所有起点一致，当 $n\to\infty$ 时有
+$$
+ E_{\alpha_n}/n\to\log2\quad\Longleftrightarrow\quad \alpha_n n\to0,
+ \qquad E_{\alpha_n}/n\to0\quad\Longleftrightarrow\quad \alpha_n n\to\infty .
+$$
+若 $a/n\le\alpha_n\le b/n$，其中 $0<a\le b$ 固定，熵密度与两端点都保持正距离。更定量地，对每个正阶及一切充分大的 $n$，熵亏损 $n\log2-E_\alpha$ 与 $n\min(\alpha n,1)$ 同阶。常数可依赖于 $\rho$。
+
+**有限谱的乘积公式。** 以 $t_j>0$ 表示第 $j$ 条键的跃迁，$\epsilon_1,\ldots,\epsilon_n$ 表示正能量。半填充投影 $P$ 的像由负能态张成。令 $Z$ 为 $\operatorname{sgn}H$ 跨切口的方块，则
+$$
+ \left.\frac{dE_\alpha}{d\alpha}\right|_{0+}=\log|\det Z|,
+ \qquad
+ |\det Z|=\frac{2^n\prod_{j=1}^{2n-1}t_j^{\min(j,2n-j)}}
+ {\prod_{i,j=1}^{n}(\epsilon_i+\epsilon_j)}.
+$$
+将所有单位正交负能本征向量排成列，其左右两半分别组成 $L,R$，则 $Z=-2LR^*$。由开链三项递推，能量 $\lambda$ 的本征向量的前 $n$ 个分量，分别等于首分量乘以次数从零到 $n-1$ 的多项式，其中 $j$ 次项的首项系数为 $(t_1\cdots t_j)^{-1}$。从右端递推同理。两个行列式都是非零因子乘以 范德蒙行列式。记特征多项式为 $p$，$\lambda-H$ 的端点余子式为 $\prod t_j$，故归一化本征向量满足 $|v_1v_{2n}|=\prod t_j/|p'(\lambda)|$。相乘后，导数中同号能量之间的间距恰与两个 范德蒙因子消去，得到上式。特别地，半链压缩投影的每个本征值 $\nu$ 都严格介于零和一之间，因为对应奇异值 $z=2\sqrt{\nu(1-\nu)}>0$。所有独立占据权重相乘便给出秩 $2^n$。令 $x=|\log(\nu/(1-\nu))|/2$，则 $z=1/\cosh x$。单模熵等于 $\log2+[\log\cosh(\alpha x)-\alpha\log\cosh x]/(1-\alpha)$，求导即得第一个等式。
+
+导数的宏观系数与起点无关。以 $\mu_\rho$ 表示正能量的极限概率分布，$\bar\ell_\rho$ 表示字中 $\log t_j$ 的空间均值。对起点一致有
+$$
+ -n^{-2}E'_0\longrightarrow
+ D_\rho=\iint\log(x+y)\,d\mu_\rho(x)d\mu_\rho(y)-\bar\ell_\rho
+ \ \ge\log2.
+$$
+将 $H$ 的固定偶数次幂的迹除以格点数，所得是有限跃迁词的平均量，加上 $O(1/n)$ 的端点误差。本原替换的词频对起点一致，在 $[0,2]$ 上用能量平方的多项式逼近连续函数，得到正能量概率测度的弱收敛。三角形键权除以 $n^2$ 后总和为一，且可写为同心嵌套区间上键和的叠加，因此一致词频也给出其加权均值极限 $\bar\ell_\rho$。开链的完美匹配给出 $\prod_i\epsilon_i=\prod_{j\ {\rm odd}}t_j$，而 $\epsilon_i\le2$，故对于 $L\ge1$，低于 $e^{-L}$ 的正能量比例至多为 $C_\rho/L$。在二重积分中，$\log(x+y)<-L$ 的质量至多为 $C_\rho/L^2$，这使负对数尾一致可积。最后，$\log(x+y)\ge\log2+(\log x+\log y)/2$。对有限链，$n^{-1}\sum_i\log\epsilon_i\to\bar\ell_\rho$，因为由电荷界，每个区间上 $\log t_j$ 的交错和都是 $O_\rho(\log^2(2n+2))$。[@thm-ch39-p2e-tribonacci-uniform-log-squared]这就给出 $D_\rho$ 的下界。均匀链的系数还可显式计算，
+$$
+ D_1=\frac{7\zeta(3)}{\pi^2}.
+$$
+此时 $x=2\cos u$，$u$ 在 $[0,\pi/2]$ 上均匀分布。由 $2\cos u+2\cos v=4\cos((u+v)/2)\cos((u-v)/2)$，对 $\log(2\cos w)$ 的 傅里叶级数先作 Abel 正则化，再利用角点对数可积取极限，得到 $2\sum_{k\ge1}(-1)^{k-1}(2\sin(k\pi/2)/(k\pi))^2/k$。偶数项全为零。
+
+当允许的跃迁词随 $n$ 改变、跃迁下界 $\rho_n^2$ 趋于一时，也得到同一系数。事实上，$\|H-H_0\|\le2(1-\rho_n^2)$ 保证正能谱分布趋于均匀链的能谱分布，上述二重对数尾估计对 $\rho_n\ge1/2$ 一致，且 $\log t_j$ 的加权均值趋于零。因此若还有 $0<\alpha_n n\to0$，便有 $n\log2-E_{\alpha_n}\sim[7\zeta(3)/\pi^2]\alpha_n n^2$，对这些跃迁词一致。
+
+**跨过 $1/n$ 尺度。** 对 $[\rho^2,1]$ 中的任意跃迁词，每个 $x$ 至多为 $C_\rho n$。事实上，左端递推给出的多项式在首格点的谱测度下单位正交。对第 $i$ 个负能量 $\lambda_i$，取次数至多为 $n-1$ 的插值多项式，使其在每个负能量 $\lambda_j$ 处取值 $\delta_{ij}/v_1(\lambda_i)$。插值分母的绝对值是 $|v_1(\lambda_i)|\prod_{j\ne i}|\lambda_i-\lambda_j|$。由端点余子式，其倒数等于 $|v_{2n}(\lambda_i)|\prod_{j=1}^n(\epsilon_i+\epsilon_j)/\prod t_j\le4^n/\prod t_j$。在全谱上，分子每个因子的绝对值至多为四。在上述正交多项式基底中，系数向量的 欧氏范数等于谱 $L^2$ 范数，故由上确界控制，至多为 $C_\rho^n$。取实本征向量，这些系数向量正是 $(L^*)^{-1}$ 的各列。将 $\sqrt n$ 吸收到指数常数后，便有 $\sigma_{\min}(L)\ge C_\rho^{-n}$。右端对 $R$ 的估计相同，从而得到 $x$ 的上界。由 $\log\cosh y\le y^2/2$，
+$$
+ E_\alpha=n\log2+\alpha E'_0+O_\rho(\alpha^2 n^3),\qquad 0\le\alpha\le1/2.
+$$
+当 $\alpha n$ 充分小时，$D_\rho>0$ 给出熵亏损的双侧估计。对更大的 $\alpha n$，利用 Rényi 熵的单调性和上界 $n\log2$ 即可。又因 $0<\alpha<1$ 时 $h_\alpha(\nu)\ge\log(1+e^{-2\alpha x})$，只要 $\alpha n$ 有界，$E_\alpha/n$ 就有一致正下界。
+
+为估计更高阶数的熵密度，取 $0<\alpha\le1/2$、$L\ge1$ 和 $g=e^{-L}$。由完美匹配，满足 $|\lambda|<g$ 的本征值只有 $O_\rho(n/L)$ 个。用本节的有理函数逼近符号函数，以 $g$ 作为截断能量，截断指标取 $j$。在 $|\lambda|\ge g$ 上误差至多为 $C(3/5)^j$，而在低能本征空间可精确补齐误差，所增秩至多为该空间的维数。有理式的跨块秩至多为 $Cj(1+L)$，即使确有低能本征值也成立。因此越过前 $O_\rho(n/L)$ 个奇异值后，其余奇异值每 $C(1+L)$ 个一组，由 $C(3/5)^j$ 按组递减地控制。整个阶数范围都有 $\varphi_\alpha(z)\le2z^{2\alpha}$，求和给出 $E_\alpha\le C_\rho[n/L+(1+L)/\alpha]$。当 $n\alpha\ge1$ 时取 $L=\sqrt{n\alpha}$，便得 $E_\alpha/n\le C_\rho/\sqrt{n\alpha}$。以 $1/2$ 阶的值和单调性控制更高阶数。固定 $0<a<\infty$ 并令 $\alpha n\to a$ 时，熵密度的具体极限仍待确定。
+:::

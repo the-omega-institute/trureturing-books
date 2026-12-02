@@ -99,3 +99,43 @@ Eliminating $l$ buffer sites towards $x$ or $y$ sends this arbitrary incoming ma
 
 The interval $[x,y]$ now has bounded additional masses at both ends. Its positive determinant for the imaginary resolvent is bounded above independently of $l$: the interior continuant matrices $\left(\begin{smallmatrix}\tau_i&1\\1&0\end{smallmatrix}\right)$ have product norm at most $(1+2e^2/l)^{l+1}$, and the two endpoint factors are bounded. The endpoint cofactor has magnitude one since the interior bonds are one. Restoring $d_x^{-1}d_y^{-1}$ gives $|\operatorname{Re}(H-it)^{-1}_{xy}|\ge c_0>0$ on the chosen frequency interval. Here the odd separation makes the entry real, with the same sign at every positive frequency by the cofactor formula for physical paths [@rem-ch39-p2e-tribonacci-centered-palindrome-entropy]. Integration yields $|S_{xy}|\ge c_1/l$. Exactly $l$ such pairs cross the midpoint at separation $l$. Summing their squares over the allowed odd separations gives $\|Z\|_2^2\ge c_2\min(\log n,\eta^{-1/2})-C_2$. Finally every order has $\varphi_\alpha(z)\ge\varphi_\infty(z)\ge z^2/4$. Thus the macroscopic Tribonacci lower edge divided by $\log(1/(1-\rho))$ diverges when the length limit is taken first. Its precise growth on the larger scale remains open.
 :::
+
+::: {.remark #rem-ch39-p2e-vanishing-renyi-midpoint title="When the Rényi Order Vanishes at the Midpoint"}
+**When the Rényi order falls with chain length.** At order zero the midpoint counts every nonzero Schmidt weight equally. Even the weakest occupied mode counts as much as the strongest. On every finite half-filled path with positive hoppings the count is exactly $2^n$, so $E_0=n\log2$. At a fixed Tribonacci coupling $0<\rho\le1$ there is a sharp length scale for leaving that entropy density. Uniformly in the start, as $n\to\infty$,
+$$
+ E_{\alpha_n}/n\to\log2\quad\Longleftrightarrow\quad \alpha_n n\to0,
+ \qquad E_{\alpha_n}/n\to0\quad\Longleftrightarrow\quad \alpha_n n\to\infty .
+$$
+For $an^{-1}\le\alpha_n\le bn^{-1}$ with fixed $0<a\le b$, the density thus stays bounded away from both endpoints. Moreover the deficit $n\log2-E_\alpha$ is comparable to $n\min(\alpha n,1)$ for every positive order and all sufficiently large $n$. Constants can depend on $\rho$.
+
+**Finite spectral product.** Write $t_j>0$ for the hopping at bond $j$ and $\epsilon_1,\ldots,\epsilon_n$ for the positive energies. The half-filled projector $P$ spans the negative energies. With $Z$ the cross block of $\operatorname{sgn}H$ one has
+$$
+ \left.\frac{dE_\alpha}{d\alpha}\right|_{0+}=\log|\det Z|,
+ \qquad
+ |\det Z|=\frac{2^n\prod_{j=1}^{2n-1}t_j^{\min(j,2n-j)}}
+ {\prod_{i,j=1}^{n}(\epsilon_i+\epsilon_j)}.
+$$
+Indeed let $L,R$ be the restrictions of the orthonormal negative-energy eigenvectors to the two halves. Then $Z=-2LR^*$. By the three-term path recurrence the first $n$ components of each eigenvector at energy $\lambda$ are its first component times polynomials of degrees $0,\ldots,n-1$, with leading coefficients $(t_1\cdots t_j)^{-1}$ for degree $j$. The same holds from the right. Both determinants are therefore scaled Vandermondes and nonzero. The endpoint cofactor of $\lambda-H$ is $\prod t_j$, so a normalized eigenvector satisfies $|v_1v_{2n}|=\prod t_j/|p'(\lambda)|$ for the characteristic polynomial $p$. Multiplying the two Vandermondes cancels all same-sign spacings from the derivatives and gives the formula. In particular every eigenvalue $\nu$ of the restricted projector lies strictly between zero and one, since its companion singular value is $z=2\sqrt{\nu(1-\nu)}>0$. The independent occupation weights give rank $2^n$. Put $x=|\log(\nu/(1-\nu))|/2$ so $z=1/\cosh x$. The single-mode entropy equals $\log2+[\log\cosh(\alpha x)-\alpha\log\cosh x]/(1-\alpha)$; differentiation gives the first identity.
+
+The derivative has a start-independent macroscopic coefficient. Let $\mu_\rho$ be the limiting probability distribution of the positive energies and $\bar\ell_\rho$ the spatial mean of $\log t_j$ in the word. Then, uniformly over all starts,
+$$
+ -n^{-2}E'_0\longrightarrow
+ D_\rho=\iint\log(x+y)\,d\mu_\rho(x)d\mu_\rho(y)-\bar\ell_\rho
+ \ \ge\log2.
+$$
+Traces of each fixed even power per site are averages of finite hopping words up to $O(1/n)$ boundary terms. Uniform factor frequencies of the primitive substitution and polynomial approximation on $[0,2]$ give weak convergence of the positive-energy probability measures. The triangular hopping weights divided by $n^2$ have total one and are averages of centered sums on nested intervals; uniform word frequencies give their limit $\bar\ell_\rho$. Perfect matching gives $\prod_i\epsilon_i=\prod_{j\ {\rm odd}}t_j$ and $\epsilon_i\le2$, hence the normalized count below $e^{-L}$ is $O_\rho(1/L)$ for $L\ge1$. In the double integral the corresponding lower tail of $\log(x+y)$ is $O_\rho(1/L^2)$, giving uniform integrability. Finally $\log(x+y)\ge\log2+(\log x+\log y)/2$. In the finite product the mean $n^{-1}\sum_i\log\epsilon_i$ tends to $\bar\ell_\rho$, since the alternating sum of $\log t_j$ on every segment is $O_\rho(\log^2(2n+2))$ by the charge bound. [@thm-ch39-p2e-tribonacci-uniform-log-squared] This proves the inequality. In the homogeneous chain the coefficient is explicit:
+$$
+ D_1=\frac{7\zeta(3)}{\pi^2}.
+$$
+Here $x=2\cos u$ with $u$ uniform on $[0,\pi/2]$. Factor $2\cos u+2\cos v=4\cos((u+v)/2)\cos((u-v)/2)$. The Fourier series for $\log(2\cos w)$, first Abel regularized and then passed to the limit under the integrable corner logarithm, gives $2\sum_{k\ge1}(-1)^{k-1}(2\sin(k\pi/2)/(k\pi))^2/k$. Only odd terms survive.
+
+The same coefficient holds when the allowed hopping words vary and their lower bound $\rho_n^2$ tends to one. Indeed $\|H-H_0\|\le2(1-\rho_n^2)$ gives weak convergence to the clean energy law, the estimates on the double logarithmic tail are uniform for $\rho_n\ge1/2$, and the weighted mean of $\log t_j$ tends to zero. Thus if also $0<\alpha_n n\to0$, then $n\log2-E_{\alpha_n}\sim[7\zeta(3)/\pi^2]\alpha_n n^2$, uniformly over these words.
+
+**Bounds across order $1/n$.** Each $x$ is at most $C_\rho n$ even for arbitrary hoppings in $[\rho^2,1]$. To see this, the orthogonal polynomials from the left recurrence are orthonormal for the spectral measure at site 1. For any negative energy $\lambda_i$ interpolate the polynomial of degree $n-1$ taking values $\delta_{ij}/v_1(\lambda_i)$ at all negative nodes $\lambda_j$. Its leading denominator in absolute value is $|v_1(\lambda_i)|\prod_{j\ne i}|\lambda_i-\lambda_j|$. By the endpoint cofactor its reciprocal is $|v_{2n}(\lambda_i)|\prod_{j=1}^n(\epsilon_i+\epsilon_j)/\prod t_j\le4^n/\prod t_j$. On the full spectrum each numerator factor is at most four. The Euclidean norm of its orthonormal polynomial coefficients is its spectral $L^2$ norm, bounded by the supremum, hence by $C_\rho^n$. These coefficient vectors are the columns of $(L^*)^{-1}$, up to conjugation with real eigenvectors. Thus $\sigma_{\min}(L)\ge C_\rho^{-n}$ after absorbing $\sqrt n$. The right recurrence gives the same for $R$, proving the bound on $x$. Since $\log\cosh y\le y^2/2$,
+$$
+ E_\alpha=n\log2+\alpha E'_0+O_\rho(\alpha^2 n^3),\qquad 0\le\alpha\le1/2.
+$$
+For $\alpha n$ sufficiently small, $D_\rho>0$ gives the two-sided deficit estimate. For larger $\alpha n$ use monotonicity of Rényi entropy and the bound $n\log2$. Conversely $h_\alpha(\nu)\ge\log(1+e^{-2\alpha x})$ for $0<\alpha<1$. Bounded $\alpha n$ therefore gives a positive lower bound on $E_\alpha/n$.
+
+To bound the density at larger orders let $0<\alpha\le1/2$, $L\ge1$ and $g=e^{-L}$. There are $O_\rho(n/L)$ eigenvalues with $|\lambda|<g$ by perfect matching. Apply the rational sign approximation of this section with artificial gap $g$ and truncation index $j$. On $|\lambda|\ge g$ it has error $C(3/5)^j$; in the exceptional eigenspaces correct the error exactly at a rank cost equal to their total dimension. The cross rank of the rational expression is at most $Cj(1+L)$ regardless of those small eigenvalues. Thus after the first $O_\rho(n/L)$ singular values of $Z$, successive groups of $C(1+L)$ have bounds $C(3/5)^j$. The entropy function satisfies $\varphi_\alpha(z)\le2z^{2\alpha}$ throughout this order range. Summing yields $E_\alpha\le C_\rho[n/L+(1+L)/\alpha]$. Taking $L=\sqrt{n\alpha}$ when $n\alpha\ge1$ gives $E_\alpha/n\le C_\rho/\sqrt{n\alpha}$; monotonicity at $1/2$ covers larger orders. The limiting entropy density for $\alpha n\to a$ at fixed $0<a<\infty$ remains open.
+:::
