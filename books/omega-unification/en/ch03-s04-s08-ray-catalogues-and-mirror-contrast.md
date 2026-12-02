@@ -562,37 +562,11 @@ The sum $s_1+s_2$ decreases with $y$ and equals $\sqrt{|1-2u|}$ at $y=v$. If thi
 
 <a id="mirror-sixbeat-minimal-quantum-memory"></a>
 
-**Can a qubit in arbitrary orientations carry more six-beat schedule information than one intermediate classical bit?** `MODEL` Use the [four rows of intermediate records](#mirror-sixbeat-one-bit-memory). Once the same ideal projections have produced two classical outcomes, prepare a memory state $\rho_j$ for $j=00,01,10,11$. The encoding rule is common to both schedules. During the final segment the memory and route system evolve independently. At the endpoint allow any joint measurement of the memory and the four route modes. The receiver obtains the encoded memory with no side record or preshared entanglement.
-
-`ARGUED` For $h=\sqrt{11}/1331$, the trace distance of the two outputs divided by $h$ is
-
-$$
- \|80\rho_{00}-10\rho_{01}-10\rho_{10}+10\rho_{11}\|_1+35\|\rho_{00}-\rho_{11}\|_1 .
-$$
-
-In the angular basis of each terminal plane the difference has two identical off-diagonal blocks and zero diagonal blocks. Taking half the trace norm leaves the trace norm of one block. The objective is convex in the memory states, so some maximizing encoding uses pure states. For a two-dimensional memory, let $u,v$ be the unit Bloch vectors of $\rho_{00},\rho_{11}$ and set $x=|u-v|$. The trace norm of $(sI+w\cdot\sigma)/2$ is $\max(|s|,|w|)$. Taking both remaining vectors opposite to $80u+10v$ maximizes the first norm. The resulting sum is
-
-$$
- 20+\sqrt{8100-800x^2}+35x,\qquad 0\le x\le2 .
-$$
-
-The derivative is at least $35-1600/70>0$, so the maximum is $160$ at $u=-v$. This optimum assigns a distinct state to $00$ and one orthogonal state to the other three labels. Even with a joint final measurement, a two-dimensional memory has optimal single-trial success probability $(1+160h)/2$. Three orthogonal memory states for $00$, $11$ and $\{01,10\}$ attain the full-history distance $180h$. In this record-then-encode experiment, the least Hilbert-space dimension preserving all schedule discrimination is precisely three.
+[Can a qubit in arbitrary orientations carry more six-beat schedule information than one intermediate classical bit?](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-sixbeat-minimal-quantum-memory)
 
 <a id="mirror-sixbeat-loss-reveals-qubit-advantage"></a>
 
-**If the terminal device frequently misses outside signals, do one classical bit and a qubit still perform equally well?** `MODEL` In the [six-beat record-then-encode experiment](#mirror-sixbeat-minimal-quantum-memory), transmit every inside signal and independently transmit an outside signal with probability $k$. Count every lost signal as a common erasure flag. Each intermediate history assigns the same outside probability under both schedules, so the flag cancels in the difference even when read together with the memory. Every trial enters the statistics. Put $h=\sqrt{11}/1331$.
-
-`ARGUED` The optimal binary classical trace distance in units of $h$ is $\max(110,90+70k)$. Putting $00,11$ in one group cancels the outside term. Grouping by the sign of the inside term attains $110$. Separating those labels yields outside contribution $70k$ and inside contribution at most $90$, attained by isolating $00$. For a qubit, let $x$ be the distance between the Bloch vectors for $00,11$. The outside contribution acquires a factor $k$, so the objective becomes $20+\sqrt{8100-800x^2}+35kx$. For $k\ge32/49$ the maximum remains at $x=2$. For $k<32/49$, substituting $z=\sqrt{800}\,x$ reduces the maximum to that of a linear functional on the circle of radius $90$, giving
-
-$$
- \frac{D_{\rm qubit}(k)}{h}=
- \begin{cases}
- 20+90\sqrt{1+1225k^2/800},&0\le k<32/49,\\
- 90+70k,&32/49\le k\le1.
- \end{cases}
-$$
-
-The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in the interior. At $k=2/7$ the two optimal classical partitions tie at $110h$. A qubit gives $(20+135/\sqrt2)h$, with equal-prior success probability equal to one half of one plus the trace distance. Outside transmission therefore controls which parts of the intermediate record the final measurement can use.
+[If the terminal device frequently misses outside signals, do one classical bit and a qubit still perform equally well?](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-sixbeat-loss-reveals-qubit-advantage)
 
 <a id="mirror-minimal-arc-composable-camera-slices"></a>
 
@@ -768,17 +742,7 @@ The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in t
 
 <a id="mirror-native-parallel-angle-comparator"></a>
 
-**Can an observer identify a change in the order of two short arcs when their relative rotation is small?** `MODEL` Use two fixed one-spin channels $U,V$ in parallel, $N$ times each. They either implement the same projective rotation or have calibrated $|\operatorname{tr}(U^\dagger V)|/2=\cos\theta$, where $0<\theta\le\pi/2$ is half the relative spatial rotation angle. The axis is unknown. Preparation may entangle the two sets of inputs, and a joint measurement reads the outputs.
-
-`ARGUED` Select a spin-$j$ representation within each group of $N$ spins and prepare the normalized singlet between these representations. The amplitude to return to that singlet is the normalized trace of the relative rotation,
-$$
-f_{2j}(\theta)=\frac{\sin((2j+1)\theta)}{(2j+1)\sin\theta}.
-$$
-Common rotations preserve the singlet and its one-sided marginal is $I/(2j+1)$. The formula uses the positive-trace representative. Changing the lift multiplies all the amplitudes at fixed $N$ by a common sign. Put $N=\lceil\pi/\theta\rceil-1$. If $(N+1)\theta=\pi$, the highest-spin singlet alone makes the two possibilities orthogonal. Otherwise $N\ge2$ and $f_N<0<f_{N-2}$. Coherently combine the spin-$N/2$ and spin-$(N-2)/2$ singlets, assigning the former probability weight $f_{N-2}/(f_{N-2}-f_N)$. Both subspaces are invariant. The relative-rotation amplitudes cancel in a projection back onto this preparation. Return is certain for equal gates and impossible at the specified angle.
-
-This is the minimum per-slot count for a universal parallel comparator over all axes. Hold one slot at identity and use the other $k$ times, purifying the input and any references. Perfect discrimination requires zero overlap with the identity output at every alternative axis. Averaging the axis makes the overlap a convex combination of $f_k,f_{k-2},\ldots$, with the input probabilities of the spin sectors as weights. Each term is strictly positive if $(k+1)\theta<\pi$. Interchanging slots gives the same lower bound on the other side. For instance, two arcs of spatial angle $\pi/3$ about perpendicular axes give $\cos\theta=7/8$ when their orders are compared. The universal protocol uses six calls per slot with highest-spin weight $6832/10095$.
-
-For axes at angle $\beta$ and small equal leg angles $t$, reversing the order gives $\theta=2\arcsin(\sin^2(t/2)|\sin\beta|)$. At fixed $|\sin\beta|>0$ this yields $N\sim2\pi/(t^2|\sin\beta|)$. On independently prepared Choi states of the forward and tested words, the probability of a swap-test flag for reversal is only $\sin^2\theta/2\sim t^4\sin^2\beta/8$. The comparison assumes the same word is available throughout a block of calls.
+[Can an observer identify a change in the order of two short arcs when their relative rotation is small?](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-native-parallel-angle-comparator)
 
 <a id="mirror-singlet-fejer-harmonic-difference"></a>
 
