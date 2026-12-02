@@ -115,6 +115,38 @@ x_*=\frac23-\frac{7 I_4}{36 I_2}b^2+O(b^4).
 $$
 前半程有 $h_--h_+=\sqrt2 f_0b^2t(1-t^2)+O(b^4)$。在 $x_*$ 下，$\partial_h f_x(1)=-\sqrt3+O(b^2)$，二阶导数在 $1$ 处为 $O(b^2)$。将前半程的钟速差积分并除以 $v_*$，得到腰线处的领先量为 $(3f_0/c)I_1 b^3+O(b^5/c)$。这一速度下，两钟到站时的读数差恰为零。
 
+### 外半圆上的钟比 S 弧上的钟多走了多少？ {#ou-s-arc-physical-clock}
+
+`ARGUED` 在选定弧体的垂直霍普夫坐标中，任取 $R>0$，让两只钟从 $-R$ 同时出发，在 $R$ 重逢。钟 $O$ 沿上半圆行进。钟 $S$ 沿实轴两侧各一个半径为 $R/2$ 的半圆行进，两段接于原点。两路的平面弧长均为 $\pi R$，平面速率同为常数 $v$，故共同历时 $T=\pi R/v$。这里分段引导钟 $S$ 直接通过过去尖点。若要求环境速度连续，则须另行安排，在尖点将速度降为零。[单位半径的比较与尖点复位](appendix-a-hopf-fiber-clocks.md#ou-s-arc-actual-spindle-metric)
+
+平面点写成 $z=\rho e^{i\phi}$ 时，弧体度量为 $g_B=d\theta^2/2+r(\theta)^2d\phi^2$，其中 $\theta=\arctan\rho$，$r(\theta)=(\cos\theta+\sin\theta-1)/2$。令 $q=\sqrt{1+\rho^2}$。沿径向和方位角方向，每单位平面长度对应的弧体长度分别为
+$$
+A(\rho)=\frac{1}{\sqrt2}\frac{d\theta}{d\rho}=\frac{1}{\sqrt2\,q^2},
+\qquad B(\rho)=\frac{r(\arctan\rho)}{\rho}=\frac{1}{q(1+\rho+q)}.
+$$
+因分母严格递增，$B$ 从尖点的连续延拓值 $B(0)=1/2$ 起严格递减，在腰部取值 $B(1)=(\sqrt2-1)/2$。再由 $1+\rho\ge q$ 得 $A/B=(1+(1+\rho)/q)/\sqrt2\ge\sqrt2$。
+
+以 $h=s/R\in[0,\pi]$ 表示缩放后的平面弧长。外半圆的切向沿方位角方向，长度倍率为 $B(R)$。从 S 弧上一点沿小半圆走到尖点，所对的圆心角为 $2|h-\pi/2|$，故弦长为 $\rho=R\sin|h-\pi/2|=R|\cos h|$。在每段半圆内部，$|d\rho/ds|=\sin h$，所以平面单位切向量的方位角分量大小为 $|\cos h|$。沿此切向的弧体长度倍率 $W$ 满足
+$$
+B(R)^2(1+\sin^2 h)\ \le\
+W^2=A(\rho)^2\sin^2 h+B(\rho)^2\cos^2 h\ \le\ \tfrac12 .
+$$
+下界用到 $A\ge\sqrt2 B$ 和 $B(\rho)\ge B(R)$，上界用到 $B\le A\le1/\sqrt2$。
+
+在超静态乘积度量 $-c^2dt^2+g_B$ 下，静态钟速为 $n=1$。取 $0<k=v/c<\sqrt2$，则两条世界线均类时，两钟的固有时率分别为 $F_O=\sqrt{1-k^2B(R)^2}$ 和 $F_S=\sqrt{1-k^2W^2}$。由 $dt/T=dh/\pi$，将 $F_O-F_S$ 有理化，再用 $F_O+F_S\le 2F_O$ 及 $\sin^2h$ 的均值 $\tfrac12$，得到
+$$
+\Delta_R=\frac{\tau_O-\tau_S}{T}
+=\frac1\pi\int_0^\pi\frac{k^2(W^2-B(R)^2)}{F_O+F_S}\,dh
+\ge\frac{k^2B(R)^2}{4\sqrt{1-k^2B(R)^2}}>0 .
+$$
+
+固定 $k$，令 $R\to0$，则在 $0\le\rho\le R$ 上两个倍率分别一致趋于 $A(0)=1/\sqrt2$ 和 $B(0)=1/2$。对极限固有时率取平均得
+$$
+\lim_{R\to0}\Delta_R=\sqrt{1-k^2/4}
+-\frac1\pi\int_0^\pi\sqrt{1-k^2(1+\sin^2h)/4}\,dh>0 .
+$$
+在 $k=1$ 时，这一极限比例约为 $0.0774513$。因 $T=\pi R/v\to0$，绝对领先量 $\tau_O-\tau_S=T\Delta_R$ 趋于零。
+
 ## 同一到达时刻下，哪些调速可以区分沿途钟速？ {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` 两条等长路线起终点相同，以弧长 $s\in[0,L]$ 对齐。经过相同钟速的路段可以按相反顺序出现，所以每个共同恒速下的总固有时都可能相等。现在固定一个到达时刻，并允许两条路线在同一处弧长使用同一个调速方案。只要某处的钟速不同，就可以用恒速基准和两次在该处互为反向的微小调速，在同一到达时刻测出差异。

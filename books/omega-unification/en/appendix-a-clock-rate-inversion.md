@@ -115,6 +115,38 @@ x_*=\frac23-\frac{7 I_4}{36 I_2}b^2+O(b^4).
 $$
 On the first half, $h_--h_+=\sqrt2 f_0b^2t(1-t^2)+O(b^4)$. At $x_*$, the derivative $\partial_h f_x(1)=-\sqrt3+O(b^2)$ and the second derivative at $1$ is $O(b^2)$. Thus integrating the first-half rate difference and dividing by $v_*$ gives the waist lead $(3f_0/c)I_1 b^3+O(b^5/c)$. The arrival difference is exactly zero at that speed.
 
+### The outer semicircle’s clock lead over the S-arc {#ou-s-arc-physical-clock}
+
+`ARGUED` In the perpendicular Hopf chart of the selected spindle, let two clocks leave $-R$ together and reunite at $R$, for any $R>0$. Clock $O$ follows the upper semicircle. Clock $S$ follows two semicircles of radius $R/2$ on opposite sides of the real axis, joined at the origin. Each travels planar arclength $\pi R$ at constant planar speed $v$, so the common duration is $T=\pi R/v$. We guide $S$ piecewise through the past tip. Continuous ambient velocity requires a different traversal with a zero-speed reset there. [Unit-radius comparison and tip reset](appendix-a-hopf-fiber-clocks.md#ou-s-arc-actual-spindle-metric)
+
+For $z=\rho e^{i\phi}$ the body metric is $g_B=d\theta^2/2+r(\theta)^2d\phi^2$, with $\theta=\arctan\rho$ and $r(\theta)=(\cos\theta+\sin\theta-1)/2$. Put $q=\sqrt{1+\rho^2}$. The radial and azimuthal body lengths per unit planar length are respectively
+$$
+A(\rho)=\frac{1}{\sqrt2}\frac{d\theta}{d\rho}=\frac{1}{\sqrt2\,q^2},
+\qquad B(\rho)=\frac{r(\arctan\rho)}{\rho}=\frac{1}{q(1+\rho+q)}.
+$$
+The denominator of $B$ strictly increases, so $B$ strictly decreases from its continuous tip value $B(0)=1/2$ and takes the waist value $B(1)=(\sqrt2-1)/2$. Also $A/B=(1+(1+\rho)/q)/\sqrt2\ge\sqrt2$ since $1+\rho\ge q$.
+
+Write $h=s/R\in[0,\pi]$ for scaled planar arclength. The outer tangent is azimuthal, with scale $B(R)$. From an S point to the tip the small circle subtends a central angle $2|h-\pi/2|$, so the chord has length $\rho=R\sin|h-\pi/2|=R|\cos h|$. On each open half, $|d\rho/ds|=\sin h$. The unit planar tangent therefore has azimuthal component of magnitude $|\cos h|$. Its squared body scale $W^2$ satisfies
+$$
+B(R)^2(1+\sin^2 h)\ \le\
+W^2=A(\rho)^2\sin^2 h+B(\rho)^2\cos^2 h\ \le\ \tfrac12 .
+$$
+The lower bound uses $A\ge\sqrt2 B$ and $B(\rho)\ge B(R)$. The upper bound uses $B\le A\le1/\sqrt2$.
+
+In the ultrastatic product $-c^2dt^2+g_B$ the lapse is $n=1$. For $0<k=v/c<\sqrt2$ both clocks are timelike, with proper-time rates $F_O=\sqrt{1-k^2B(R)^2}$ and $F_S=\sqrt{1-k^2W^2}$. Since $dt/T=dh/\pi$, rationalizing $F_O-F_S$ and using $F_O+F_S\le 2F_O$ and the mean $\tfrac12$ of $\sin^2h$ gives
+$$
+\Delta_R=\frac{\tau_O-\tau_S}{T}
+=\frac1\pi\int_0^\pi\frac{k^2(W^2-B(R)^2)}{F_O+F_S}\,dh
+\ge\frac{k^2B(R)^2}{4\sqrt{1-k^2B(R)^2}}>0 .
+$$
+
+At fixed $k$, as $R\to0$ the scales on $0\le\rho\le R$ tend uniformly to $A(0)=1/\sqrt2$ and $B(0)=1/2$. Averaging the limiting rates gives
+$$
+\lim_{R\to0}\Delta_R=\sqrt{1-k^2/4}
+-\frac1\pi\int_0^\pi\sqrt{1-k^2(1+\sin^2h)/4}\,dh>0 .
+$$
+At $k=1$ the limiting fraction is approximately $0.0774513$. The absolute lead $\tau_O-\tau_S=T\Delta_R$ tends to zero since $T=\pi R/v\to0$.
+
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
