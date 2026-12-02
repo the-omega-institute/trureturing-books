@@ -255,6 +255,39 @@ Seen through minimal circular-arc geometry (`MODEL`), $\sigma = \frac{1}{2}$ rev
 **$m$-Step $\theta$-Lift Chain Seesaw Balance and the $x^{1/2}$ Square-Root Saddle (`theta-lift-m-step-seesaw-sqrt-balance`).** At benchmark scale $X = 64$, the violet spindle $\mathcal{B}_\Omega$ carries two magenta polar entry flares $X/m$, $m$ violet middle rungs, and the cyan total-error chain above the ink seesaw beam carrying $X/m$ and $m$, paired on the right-hand plate with the decaying magenta curve $X/m$, rising violet line $m$, and cyan sum envelope; at the unique square-root saddle $m_* = \sqrt{X} = 8$ (`8 + 8 = 16 = 2√64`) the chain lies flush on the spindle and the beam stands level, while dragging the right-end amber handle away from $m_*$ tilts the beam across under- and over-segmented regimes (see [@thm-ch31-arc-rh-omega-axiom-free-anchors]).
 :::
 
+### Which finite Li readings retain radial displacement? {#sec-ch31-9-li-radial-projection}
+
+For actual nontrivial zeta zeros, take the classical Riemann hypothesis as the input that puts their Cayley rotors $z=1-1/\rho$ on the unit circle. To compare the finite readings of [the Li–sagitta model](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen), use synthetic quartets at phases $\pm\theta_j$ and radial logarithms $\pm\eta_j$. Radial projection sends both radii to one and retains every occurrence. One quartet contributes $4-4\cos(n\theta_j)\cosh(n\eta_j)$ to the $n$th Li sum. Its difference from the projected sum is $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$.
+
+Take $K$ quartets with $\theta_j=(2j+1)\pi/(2K)$ for $0\le j<K$ and a common radial displacement $\eta>0$. The $2K$ unit phases are the roots of $z^{2K}=-1$. Their $n$th power sum vanishes unless $n=2Km$, where it is $2K(-1)^m$. Consequently the first $2K-1$ Li readings agree exactly with the unit-phase projection. The first differing reading is $2K$, and the first negative reading is $4K$.
+
+The first difference cannot be delayed further for $K$ quartets. The original and projected monic root polynomials have degree $4K$, constant coefficient one and reciprocal coefficients, since the quartets are closed under inversion. Newton identities recover the first $2K$ coefficients from the first $2K$ power sums. Reciprocity supplies the rest. Equality of those Li readings would make the multisets coincide.
+
+The inverse map is $\rho=1/(1-z)$. For $z=e^\eta e^{i\theta}$ the half-plane offset and height are
+
+$$
+\operatorname{Re}\rho-\tfrac12=-\frac{\sinh\eta}{2(\cosh\eta-\cos\theta)},\qquad
+\operatorname{Im}\rho=\frac{\sin\theta}{2(\cosh\eta-\cos\theta)}.
+$$
+
+The points lie in the open strip if $\cos\theta<e^{-|\eta|}$. Taking $\eta=\alpha(\pi/(2K))^2$ with fixed $0<\alpha<1/2$ gives this condition. At the smallest phase the offset magnitude tends to $\alpha$ and the height is asymptotic to $2K/\pi$. The exact equality of the early finite readings therefore persists at a fixed nonzero limiting offset in this synthetic comparison.
+
+With the same phases calibrated in advance and separate small displacements $\eta_j$, only $K$ specified readings are needed to recover the squared displacements $u_j=\eta_j^2$. Use frequencies $\nu_0=2K$ and $\nu_i=i$ for $1\le i<K$. Let $U$ be the orthogonal cosine matrix with row zero constant $1/\sqrt K$ and entries $\sqrt{2/K}\cos(i\theta_j)$ in the other rows. Since $\cos(2K\theta_j)=-1$, the $2K$th Li residual supplies the constant row. After dividing each residual by $-2\nu_i^2$, applying the row normalization and reversing the sign of the constant row, the data are
+
+$$
+F_i(u)=\sum_j U_{ij}\frac{2(\cosh(\nu_i\sqrt{u_j})-1)}{\nu_i^2}.
+$$
+
+The leading term in $U^{\mathsf T}F(u)$ is $u$. The term of degree $m\ge2$ is $2U^{\mathsf T}\operatorname{diag}(\nu_i^{2m-2})Uu^{\circ m}/(2m)!$. Thus on $0\le u_j\le M$ the Euclidean Lipschitz constant of the remainder $R(u)=U^{\mathsf T}F(u)-u$ is at most $\sinh z/z-1$ for $z=2K\sqrt M$. At $z\le1$ this gives the lower Lipschitz bound $2-\sinh1$ on the normalized data map. For an open-strip comparison, choose the upper bounds of the closed estimation box so that $\cos\theta_j<e^{-\eta_j}$ holds throughout.
+
+If the calibrated unit baseline is known and each raw Li reading has error at most $\varepsilon$, normalization gives a Euclidean error bound
+
+$$
+\varepsilon\left[\frac1{64K^5}+\frac1{2K}\sum_{n=1}^{K-1}\frac1{n^4}\right]^{1/2}.
+$$
+
+For normalized data $y$, iterate $v\mapsto\Pi(U^{\mathsf T}y-R(v))$, where $\Pi$ projects onto the admitted box. Projection is nonexpansive and the map is a contraction. Its squared-displacement error is bounded by the normalized data error divided by $2-\sinh1$. Taking square roots gives coordinatewise radial error bounds. Fewer than $K$ continuous real readings cannot identify arbitrary displacements on an open $K$-dimensional box by invariance of domain. A common radial displacement is exactly invisible to the first $K-1$ selected frequencies, which explains the role of the $2K$th one.
+
 ---
 
 ## 31.9.3 Fourfold Duality Table, Epistemological Boundaries, and Off-Line Tearing Quantitative Audit {#sec-ch31-9-3}

@@ -255,6 +255,39 @@ $$
 **$m$ 步 $\theta$-提升链拉锯平衡与 $x^{1/2}$ 平方根鞍点实验卡（`theta-lift-m-step-seesaw-sqrt-balance`）。** 在基准尺度 $X = 64$ 下，左台紫色纺锤 $\mathcal{B}_\Omega$ 上并列两端品红色切向喇叭 $X/m$、$m$ 根紫色中段横档与青色总误差链，底部墨色拉锯横梁两端悬挂 $X/m$ 与 $m$，右板同步绘制品红色曲线 $X/m$、紫色直线 $m$ 与青色总和包络；在唯一平方根鞍点 $m_* = \sqrt{X} = 8$（`8 + 8 = 16 = 2√64`）处链条贴合纺锤且横梁持平，拖动右端琥珀色手柄偏离 $m_*$ 即可直观对比欠剖分与过剖分的双向失衡（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]）。
 :::
 
+### 哪些有限 Li 读数保留径向偏移？ {#sec-ch31-9-li-radial-projection}
+
+对实际非平凡泽塔零点，以经典黎曼猜想为输入，其 Cayley 旋子的 $z=1-1/\rho$ 位于单位圆上。为比较[Li 矢高模型](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen)的有限读数，取相位为 $\pm\theta_j$、径向对数为 $\pm\eta_j$ 的合成四重组。径向投影把两种半径都置为一，并保留各项重数。一组对第 $n$ 项 Li 和的贡献为 $4-4\cos(n\theta_j)\cosh(n\eta_j)$，与投影和之差为 $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$。
+
+取 $K$ 个四重组，令 $\theta_j=(2j+1)\pi/(2K)$、$0\le j<K$，并固定共同径向偏移 $\eta>0$。这 $2K$ 个单位相位是 $z^{2K}=-1$ 的全部根。它们的第 $n$ 次幂和为零，除非 $n=2Km$，此时为 $2K(-1)^m$。故前 $2K-1$ 个 Li 读数与单位相位投影完全相同。第 $2K$ 项首次不同，第 $4K$ 项首次为负。
+
+对 $K$ 个四重组，首次差异的序号已达上界。原旋子和投影旋子的首一根多项式均为 $4K$ 次，常数项为一。四重组对取倒数封闭，所以系数回文。Newton 恒等式由前 $2K$ 个幂和确定前 $2K$ 个系数，其余由回文确定。若这些 Li 读数也一致，则两组带重数的根必相同。
+
+由逆映射 $\rho=1/(1-z)$，当 $z=e^\eta e^{i\theta}$ 时，横向偏移与高度分别为
+
+$$
+\operatorname{Re}\rho-\tfrac12=-\frac{\sinh\eta}{2(\cosh\eta-\cos\theta)},\qquad
+\operatorname{Im}\rho=\frac{\sin\theta}{2(\cosh\eta-\cos\theta)}.
+$$
+
+当 $\cos\theta<e^{-|\eta|}$ 时，各点在开临界带内。取 $\eta=\alpha(\pi/(2K))^2$，其中 $0<\alpha<1/2$ 固定，即满足此条件。最小相位处的横向偏移绝对值趋于 $\alpha$，高度渐近于 $2K/\pi$。在这个合成比较中，即使横向偏移趋于固定非零值，起初的有限读数仍完全一致。
+
+若预先标定相位并允许各个 $\eta_j$ 独立变化，$K$ 个指定读数即可恢复径移平方 $u_j=\eta_j^2$。取 $\nu_0=2K$、$\nu_i=i$，其中 $1\le i<K$。正交余弦矩阵 $U$ 的第零行恒为 $1/\sqrt K$，其余元素为 $\sqrt{2/K}\cos(i\theta_j)$。因 $\cos(2K\theta_j)=-1$，第 $2K$ 项 Li 残差提供常数行。将各项残差除以 $-2\nu_i^2$ 并按行归一，常数行再变号，得到
+
+$$
+F_i(u)=\sum_j U_{ij}\frac{2(\cosh(\nu_i\sqrt{u_j})-1)}{\nu_i^2}.
+$$
+
+$U^{\mathsf T}F(u)$ 的首项为 $u$。第 $m\ge2$ 次项为 $2U^{\mathsf T}\operatorname{diag}(\nu_i^{2m-2})Uu^{\circ m}/(2m)!$。于是，在 $0\le u_j\le M$ 的盒上，余项 $R(u)=U^{\mathsf T}F(u)-u$ 的欧氏 Lipschitz 常数至多为 $\sinh z/z-1$，其中 $z=2K\sqrt M$。当 $z\le1$ 时，归一化读数映射的 Lipschitz 下界为 $2-\sinh1$。若比较点须在开临界带内，选择估计闭盒的各坐标上界，使 $\cos\theta_j<e^{-\eta_j}$ 在盒内处处成立。
+
+若标定的单位圆基线已知，且每个原始 Li 读数的误差至多为 $\varepsilon$，则归一化后的欧氏误差至多为
+
+$$
+\varepsilon\left[\frac1{64K^5}+\frac1{2K}\sum_{n=1}^{K-1}\frac1{n^4}\right]^{1/2}.
+$$
+
+对归一化数据 $y$，迭代 $v\mapsto\Pi(U^{\mathsf T}y-R(v))$，其中 $\Pi$ 是到容许盒的坐标投影。投影不扩张距离，该映射为压缩映射。所得平方径移误差至多为归一化读数误差除以 $2-\sinh1$。开平方即可得出各径移的误差界。由区域不变性，少于 $K$ 个连续实读数无法识别开 $K$ 维盒内的任意径移。共同径移恰好不出现在前 $K-1$ 个所选频率中，第 $2K$ 项给出这个自由度。
+
 ---
 
 ## 31.9.3 极小圆弧体与黎曼临界线的四重对偶总表及离轴破缺定量审计 {#sec-ch31-9-3}
