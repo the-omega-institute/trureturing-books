@@ -231,6 +231,22 @@ $$
 $$
 For example, $\epsilon=\pi/36$ and $\eta=\pi/6$ give the upper bound $-3VV_0/4$. The comparison tolerates an unknown common phase origin. If the test and control offsets can drift independently without a bound, shifting the test offset by $\pi$ produces the same reading as reversing the chiral sign.
 
+<a id="ou-native-identical-short-state-arcs"></a>
+
+**Can an extra cut on an arbitrarily short state arc reveal a gate lift sign?** `MODEL / CERT` Start the [three-gate forward and reverse orders](#ou-native-balanced-chiral-orders) at $q_0=w+\rho i$, with $w=\sqrt{1-\rho^2}$ and $0<\rho<1/\sqrt2$. For both $(14,1,33)$ and $(33,1,14)$ the signed quaternion states at the gate boundaries are
+$$
+w+\rho i,\quad w-\rho j,\quad w-\rho i,\quad w+\rho j.
+$$
+If both instruments traverse the short spherical arcs between these vertices with the same timing, the entire state histories agree pointwise. Every state sample, Hopf projection and parallel transport along this history with a common connection consequently agrees. A separate coherent chiral channel recording the executed gate lifts still gives relative sign $-1$. This gate comparison persists as the state paths shrink with $\rho\downarrow0$.
+
+`ARGUED` Adjacent vertices have overlap $s=1-\rho^2$, and the first and third have overlap $1-2\rho^2$. The corner cosine of the first two legs is $-\rho^2/(2-\rho^2)$, so the angle is obtuse at every positive scale and tends to a right angle. Comparing the direct geometric short arc $q_0q_2$ with the two legs $q_0q_1,q_1q_2$ gives a direct logarithmic clock reading in excess of the two-leg reading by
+$$
+K\log\frac{(1-\rho^2)^2}{1-2\rho^2}=K\rho^4+O(\rho^6)>0 .
+$$
+Thus even when both gate orders agree at every cut, exact equality of the direct and broken arc clocks still depends on the actual corner angle.
+
+An instrument executing continuous gate pulses permits a different test within its first pulse. Let each gate conjugate by $u_g(t)=\exp(t\log u_g)$ for $0\le t\le1$, using the short arc to its trigram of positive real part. The first-pulse spatial axes are $(1,-1,-1)/\sqrt3$ and $(-1,1,-1)/\sqrt3$, with common rotation angle $\phi=2\pi t/3$. The axis-angle formula gives a state difference only along $k$, of magnitude $\rho[2\sin\phi/\sqrt3-2(1-\cos\phi)/3]$. It vanishes at both pulse boundaries and peaks at $2\rho/3$ halfway through. One signed $k$ reading there in the common laboratory frame identifies the order at absolute error below $\rho/3$. At equality the midpoint report fits both. Taking $w=4/5,\rho=3/5$ gives corner cosine $-9/41$, clock difference $K\log(256/175)$ and midpoint reading separation $2/5$. This experiment changes the pulse traversed between vertices while preserving every gate endpoint.
+
 `ARGUED` Two nonparallel oriented Hopf axes at the endpoint erase the common sign. Comparing these readings on all inputs gives $384$ further two-gate words with a unique native single-gate match, each satisfying $GF=-H$. The left and right Hamming distances are $(2,0)$ or $(0,2)$. Distance $0$ gives the negative of a native factor, while distance $2$ gives a positive native factor. Each case has $24\cdot8$ ordered pairs.
 
 On the unit spinor sphere modulo sign, the short-arc angle is $\arccos|x\cdot y|$. Among these $384$ words, the shortest common leg of a nondegenerate equal-leg right turn is $\arccos((1+X_*)/4)\simeq0.877733$ radians, where $X_*$ is the root of $X^3-5X^2+51X-71=0$ in $(1,\sqrt{3})$. Independent left and right cube rotations and quaternion conjugation reduce all these ordered pairs to address $1$ followed by $6$, with single-gate address $3003$. Equal legs require signed overlaps that are equal or opposite.
