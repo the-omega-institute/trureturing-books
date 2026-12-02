@@ -410,7 +410,7 @@ Take $M=\theta A+(1-\theta)B$ and $N=\phi C+(1-\phi)D$ along the two center segm
 $$
  E=\begin{cases}
  ab, & d\ge uab,\\
- ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d<uab .
+ ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d < uab .
  \end{cases}
 $$
 
@@ -429,7 +429,7 @@ $$
  +2\sqrt{1-k^2}\sqrt{\|m\|^2\|n\|^2-(m\cdot n)^2}.
 $$
 
-At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d<uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
+At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d < uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
 
 $$
  H(t)^2=t^2a^2+(1-t)^2b^2+2t(1-t)E .
@@ -873,7 +873,7 @@ which exceeds $u$ by a positive multiple of $s$.
 
 On the unshifted orbit the direction $t=e_0$ has $|c|=216/|A_1|>0$ for every page. For $c>0$ use the $F_+$ branch. There $(hE-jD)(hE+jD)=(d_{\min}+u)/2$, and the derivative of $d_{\min}+u$ in $e$ at the crossing is strictly negative. Indeed $d_{\min}$ increases strictly in $k$ with derivative $4/(1-k)^2$, $u$ increases in $K$ by the pinned-height derivative, and both $k,K$ decrease with $e$. Thus $\lambda_+$ is bounded below by a positive multiple of $\delta$ on the left. For $c<0$ use $F_-$, whose gain is linear in $v=s/20$. In both cases the $O(s^2)$ remainders are smaller than the gain, and each page has height at least $u+c_1\delta s$ for some $c_1>0$. The shared cosine $\cos(s/20)$ also exceeds $u+c_1\delta s$ for small $\delta$, since $u_b<1$. Combining the private pairs at this same $W$ gives $\cos R_{\rm sh}(e)\ge u+c_2\delta^3$ with $c_2>0$. Hence $r(e)-R_{\rm sh}(e)=\Omega(\delta^3)$ for the displayed shifted family.
 
-For each fixed page count $m$, the optimized deficit below the critical defect $e_b$ obeys $r(e)-M_m(e)\ge c_m\delta^{\lceil m/2\rceil}$ for sufficiently small $\delta=e_b-e>0$. The lower bound is cubic for seven pages and quartic for nine. Together with the shifted eight-page construction and the nine-page construction, this gives $3\le p_8\le4$ and $p_9=4$. The exact eight-page exponent and the leading coefficients for eight and nine pages remain open. So do attainment with five, six or seven pages at or just above $e_b$ and the equality $N(e_b)=N_+$. [The optimized eight- and nine-page deficits](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+For each fixed page count $m$, the optimized deficit below the critical defect $e_b$ obeys $r(e)-M_m(e)\ge c_m\delta^{\lceil m/2\rceil}$ for sufficiently small $\delta=e_b-e>0$. The lower bound is cubic for seven pages and quartic for nine. The shifted eight-page construction, the quantitative upper bound for eight pages and the nine-page construction together give $3\le p_8\le11/3$ and $p_9=4$. The exact eight-page exponent and the leading coefficients for eight and nine pages remain open. So do attainment with five, six or seven pages at or just above $e_b$ and the equality $N(e_b)=N_+$. [The optimized eight- and nine-page deficits](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent) [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 
 **The largest triangle defect.** Put $\Delta=\pi-e$. Near $e=\pi$ the number $N(e)$ of pages needed to attain the sharp pinned radius of Section E.8.1.16.2 obeys
 

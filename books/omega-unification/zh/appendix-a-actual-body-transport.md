@@ -200,7 +200,7 @@ E_n=C_O\frac{\log\log n}{\log n}
 C_O=\frac{a\kappa}{\pi Z_a(u)d}\sum_j(n_{j-1}-n_j)b_j.
 $$
 
-这是 `ARGUED` 推导：$C_O>0$ 恰在顶层图不连通时成立；顶层连通则历元回返一致指数衰减。[完整尾部、混合极限与原生实例的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)保留原 Poisson 归一化与所有地址。在[同一源保持钟的 Abel 回返](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return)中，分量准备保留 $C_O$，原 Palm 准备乘 $\tau_{\min}/\bar m_O$，其中 $\tau_{\min}=-\log U$，$\bar m_O$ 是原 Poisson 标记律下的平均单步时长；该时间平均结论不宣称逐点锐速率。
+这是 `ARGUED` 推导：$C_O>0$ 恰在顶层图不连通时成立；顶层连通则历元回返一致指数衰减。[完整尾部、混合极限与原生实例的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)保留原 Poisson 归一化与所有地址。在[同一源保持钟的 Abel 回返](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return)中，分量准备保留 $C_O$，原 Palm 准备乘 $\tau_{\min}/\bar m_O$，其中 $\tau_{\min}=-\log U$，$\bar m_O$ 是原 Poisson 标记律下的平均单步时长。[逐点真实时间回返](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)以逐时长层的停止乘积估计独立证明相同首项，并覆盖格点相位。
 
 ### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
 
