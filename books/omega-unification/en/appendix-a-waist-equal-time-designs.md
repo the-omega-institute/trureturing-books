@@ -78,3 +78,61 @@ For $0\le t\le1$ we have $M>U$. The largest one-join length is $M+U$.
 `CERT` On each cell $[i/128,(i+1)/128]$ for $i=0,\dots,127$, use $T(i/128)$ for the lower bound and $M((i+1)/128)+U(i/128)$ for the upper bound. The rational square-root enclosures give $T-(M+U)>0.03$ throughout every cell. Run `python3 books/omega-unification/replay/waist-design-certificates.py` to reproduce the three interval calculations and the tilted length bracket.
 
 `ARGUED` For a negative $t$ with $M>U$, the upper length $M(t)+U(t)$ is at most $M(-t)+U(-t)$, by the difference-of-square-roots formula and $h>R$. When $M\le U$ the upper length is at most $2\sqrt3 R<h+2R\le T$. This exhausts all orientations. The feasible limiting designs, with the sum of squared normal lengths fixed, form a closed subset of the compact set of lengths and orthogonal orientations. It excludes equal normal lengths, so its optimal leading coefficient is strictly below $1/(24\sqrt3)$.
+
+## Endpoint-axis and conjugacy measurements in one equal-time comparison
+
+Fix the regular waist point and use the physical chart with meridian coordinate $h\lambda$ and angular coordinate $R\exp_{\omega_0}^{-1}\omega$, where $h=1/\sqrt2$ and $R=h-1/2$. The induced metric is $h^2\,d\lambda^2+(h\cos\lambda-1/2)^2\,d\omega^2$. Write $e_m,e_a,e_z$ for the oriented orthonormal frame. Set $\sigma=(1+x^2)^{-1/2}$, $\kappa=-x\sigma$, $m=\kappa e_m+\sigma e_a$ and $p=\sigma e_m-\kappa e_a$. The scope is two actual right joins and equality of the product of their three consecutive normal overlaps with the endpoint normal overlap. The one-join competitor follows the waist and then a meridian. Both the actual and normal joins of that competitor are orthogonal. Work in a geodesically convex waist neighborhood. Close each path by the common direct geodesic to its start and use the axis in the direction $\mathcal L^{-1}D$, where $D$ is the scaled endpoint and $\mathcal L$ is the waist curvature operator on oriented areas. The eigenvalues of $\mathcal L$ on the meridian and angular axes are $1/R^2$ and $1/(hR)$ respectively.
+
+For each conditional positive Riemann ordinate, take the endpoint normal overlap $w_\gamma=2\gamma/\sqrt{1+4\gamma^2}$ and write $g=\gamma^{-2}$. If $Q=D_m^2/h^2+|D_{\rm ang}|^2/R^2$, the quadratic overlap deficit at geometric scale $\varepsilon$ is $\varepsilon^2Q/2$ and the Cayley scale is $\varepsilon^2=g/(4Q)+O(g^2)$. With outer difference $d_\perp$ and sum $p$, the three-leg area is $d_\perp\times(zm+p/2)/2$. Dotting the area with $D=p+zm$ gives $-x\beta z/4$. For the curvature contraction, its denominator is $\|\mathcal L^{-1}D\|=hR^2\sqrt Q$. Thus the signed coefficient along the endpoint axis is $-x\beta z/(16hR^2Q^{3/2})$ when $d_\perp=\xi p+x\beta e_z$. This formula also gives its finite normalized derivative at the collapsed shapes below. For a positive unit quaternion lift $(w_i,v_i)$ the $SO(3)$ skew vector is $2w_i v_i$. Its leading term is twice the leading imaginary quaternion term.
+
+### Equal conjugacy class on the short-outer branch {#ou-body-waist-endpoint-and-radius-null}
+
+`ARGUED` Keep the normalized outer sum $p$ and allow an outer difference $\xi p+\beta_0 e_z$. Write $x=-\kappa/\sigma>0$ and $q=(R/h)^2$. At zero middle length put $L=\sigma-\kappa$, $d_0=L^2-1$, and $c=(q+x^2)\sigma^2$. The leading clock gives $\beta_0^2=c(1-\xi^2)$. The length constraint with foci $\pm p$ gives $\xi^2/L^2+\beta_0^2/(L^2-1)=1$, so
+$$
+\xi^2=(c-d_0)/(c-d_0/L^2),\qquad \beta_0^2=c d_0^2/(L^2c-d_0).
+$$
+Here $0<q<1$. For sufficiently small positive $x$ one has $0<d_0<c$ and $0<\xi^2<1$. The leading squared-radius ratio of the three-leg loop to the angular-first loop at zero middle length is
+$$
+\mathcal R_0(x)=\frac{(q+x^2)^2}{q[(1+x)^2(q+x^2)-2x(1+x^2)]}
+=1+\frac{2(1-q)}q x+O(x^2).
+$$
+
+At small $x$ the angular triangle on scale $\varepsilon x/R$ is $0,(b_0,1),(1,0)$, with normalized latitudes $0,b_0\varepsilon/h,\varepsilon/h$. Here $b_0=0$ for short outer leg first and $b_0=1$ for long outer leg first. Put $\ell=\varepsilon/h$. On a leg joining different limiting latitudes, the angular parameter has density proportional to $(h\cos\lambda-1/2)^{-2}$ in latitude. Its average of $\sin\lambda$ is
+$$
+m(\ell)=\ell/2+\left(\frac h{12R}-\frac1{24}\right)\ell^3+O(\ell^5).
+$$
+For equal limiting latitude the average is the sine at that latitude. The angular triangle's signed area contributes $-1/2$ in units of $(\varepsilon x/R)^2$. In the basis $(e_a,e_z)$ its dimensionless side increments are $(b_0,1),(1-b_0,-1),(-1,0)$. Their ordered determinants are $-1,1,-1$. The mixed generator of each leg is its calibrated increment rotated by $e_m\times$ and weighted by $m_i$. In the product of transports, the commutator for the later leg on the left contributes minus half the corresponding ordered determinant. If the three averages are $m_1,m_2,m_3$, the angular-sphere area and ordered mixed rotations give meridian skew component
+$(\varepsilon x/R)^2[-1+m_1m_2-m_1m_3+m_2m_3]/2$ at order $x^2$. The angular component along $e_a$ is $(\varepsilon x/R)(m_2-m_1)$ at order $x$. The analyzer's angular component is $(h/R)x+O(x^2)$. Using $(0,m,m)$ on the short-first branch gives the coefficient $B_s=h^2(1+h/R)/(192R^2)$ of $x^2g^2$ in the signed gap. Using $(m,\sin\ell,m)$ on the long-first branch gives $h^2(1/4-h/(12R))/(16R^2)$, which is negative.
+
+For the short-first branch set $\xi=-\sqrt{1-x^2d}$, $\beta_0=x\beta$, and the middle length parameter $z=xw$. Add $xa m$ and $xb m$ independently to the two outer legs. In the scaled chart the vertices are
+$$
+O=0,\quad B=\tfrac12[(1+\xi)p+x\beta e_z]+xa m,\quad
+C=B+xwm,\quad D=p+x(a+b+w)m .
+$$
+Use actual chart scale $\varepsilon$. The divided first join uses the factors $x$ and $xw$ from its two logarithms in scaled coordinates. The geodesic logarithm is analytic and vanishes on coincident endpoints. Since $C-B=xwm$, division by $xw$ therefore extends through $w=0$. The waist meridian reflection together with angular geodesic symmetry sends $\varepsilon$ to $-\varepsilon$ with base differential $-I$. The divided constraints and the based transports are analytic in $\varepsilon^2$. At the second join divide the middle logarithm by $xw$, then divide its inner product with the long leg by $x$. The last division is analytic because at $x=0$ the limiting middle direction is angular and the long leg is meridional. At the degenerate base, the first two divided inner products are $-a,-b$ in the flat chart, so they solve $a=b=0$.
+
+The endpoint-product defect has factors $\varepsilon^2x^2$. At $x=0$ the short legs vanish and the first-order motion is angular, pairing to zero with the meridian endpoint normals. At zero physical scale, after solving the right joins, the remaining divided clock equation is $\beta^2=q d+4(1-q)w$ at $x=0$. The length gap divided by $x$ extends because the short lengths have positive analytic factors times $x$ and $xw$. Its leading value after the right joins is $1-\beta/2$. Order the remaining equations as length then clock. The Jacobian in $(a,b,\beta,d)$ after the preceding eliminations has diagonal $-1,-1,-1/2,-q$ at $(\varepsilon,x,w)=(0,0,0)$ and $(a,b,\beta,d)=(0,0,2,4/q)$. The endpoint calibration then solves $\varepsilon^2$ analytically in $(g,x,w)$, since $Q>0$.
+
+The signed projection divided by $x^2g$ is analytic. At $x=0$ both loops are meridian returns. Their first angular variation rotates only in meridian–angular planes, so its contraction with the limiting meridian analyzer is zero. The $w$ derivative at the origin is $-h^2/(8R^2)$, from the signed volume term. The $g$ derivative is $B_s$ from the preceding transport calculation. Exact axial equality therefore solves $w=w(g,x)$, with $w(0,x)=0$ and $w(g,0)=C_*g+O(g^2)$ for $C_*=(1+h/R)/24$.
+
+On this graph both imaginary radii divided by $xg$ extend to positive analytic functions. At $x=0$ the first divided join gives $a=0$ at finite scale. The length equation gives $\beta/2=1+b$, since the long meridian leg changes only to second order in $x$. At first order in $x$, the two short legs have zero mixed rotation. The long leg and return have the same unequal-latitude average $m(\ell)$. In the three-leg loop their angular displacements sum to $-we_a-(\beta/2)e_z$. In the angular-first loop only the return contributes mixed rotation, with angular displacement $-(1+b+w)e_a$. Thus their extended radius ratio at $x=0$ is exactly $\sqrt{(1+b)^2+w^2}/(1+b+w)$. Its derivative along the axial-null graph in $g$ is $-C_*$ at zero. The $x$ derivative of the radius ratio at the origin is $(1-q)/q$ from $\mathcal R_0^{1/2}$. A second simple-root argument therefore gives
+$$
+x(g)=\frac{C_*q}{1-q}g+O(g^2),\qquad
+z(g)=\frac{C_*^2q}{1-q}g^2+O(g^3).
+$$
+
+For high conditional ordinates both short legs have positive length, of orders $\gamma^{-3}$ and $\gamma^{-5}$, beside the long $\gamma^{-1}$ leg. The two routes have the same endpoint, actual length, constant-speed times, endpoint-normal product, signed axis component, and loop conjugacy class. The angular-first loop has zero imaginary projection on the endpoint axis, so both loops now give identical probabilities for every $s_\theta=(\cos\theta,\sin\theta u)$. The angular-first route lies in the totally geodesic plane fixed by reflection through the meridian and endpoint angular direction. Its rotation axis is normal to the plane, which contains $u$. The exact skew equality then gives zero axial imaginary part for the other loop too, since the lift has positive scalar. Their imaginary directions in the common physical frame tend to orthogonal axes after division by $xg$. Thus the complete transport difference has order $g^2=\gamma^{-4}$.
+
+### Relative transport in a shared physical frame {#ou-body-waist-double-null-relative}
+
+`ARGUED` On the equal-radius and equal-axis branch, $x/g\to(\sqrt2-1)/24$ and $z/g^2\to(2\sqrt2-1)/576$. Each imaginary magnitude is $(\sqrt2/384)g^2+O(g^3)$ and the two directions approach orthogonal axes. For the two registered lifts,
+$$
+\delta=\arccos\langle q_1,q_3\rangle
+=\frac{\sqrt2 h}{16R}\frac{C_*q}{1-q}g^2+O(g^3)
+=\frac{g^2}{192}+O(g^3).
+$$
+The relative loop $q_3\bar q_1$ has scalar part $\cos\delta$ in any shared frame. It records a relation between the two transports when each single-loop conjugacy class is the same.
+
+With the frame registered, the leading directions are $v_1/|v_1|\to-e_z$ and $v_3/|v_3|\to e_a$, as obtained by applying $e_m\times$ to the angular increments above. A Hurwitz half-unit with positive $e_a,e_z$ signs gives a probability gap of order $\sin\delta$. With a calibrated common flip rate bounded away from $1/2$ and $0<\rho\le1/4$, the optimal fixed shot budget is $\Theta(\gamma^8\log(1/\rho))$, including the lower bound for arbitrary adaptive unit probes. All endpoint-axis-plane references have exactly equal probabilities on this branch.
+
+When the experiment can run the relative loop, a scalar reference compares it with identity by testing rare failure probabilities $0$ and $\sin^2\delta=g^4/36864+O(g^5)$. With calibrated independent flip probability $b_\gamma$ and gain $c_\gamma=1-2b_\gamma>0$, the observed failure rates are $b_\gamma$ and $b_\gamma+c_\gamma\sin^2\delta$. In the squared difference of failure square roots, the denominator $(\sqrt{b_\gamma}+\sqrt{b_\gamma+c_\gamma\sin^2\delta})^2$ is comparable to $b_\gamma+\sin^2\delta$ uniformly for $0\le b_\gamma<1/2$, since $b_\gamma+c_\gamma\sin^2\delta=b_\gamma(1-2\sin^2\delta)+\sin^2\delta$. The summed Bernoulli affinity deficit is of order $c_\gamma^2g^8/(b_\gamma+g^4)$. Thus this scalar protocol needs $\Theta(c_\gamma^{-2}(\gamma^8+b_\gamma\gamma^{16})\log(1/\rho))$ reports. With an unknown reference frame and the same calibrated flip rate, three native half-units with independent imaginary directions recover the small imaginary part of the relative loop with $\Theta(c_\gamma^{-2}\gamma^8\log(1/\rho))$ reports. At $b_\gamma=1/2$, every report has probability $1/2$ in both cases.
