@@ -150,7 +150,7 @@ $$
 =\pi\int_0^z F(y)y^{-3/2}\,dy .
 $$
 
-第一个恒等式适用于 $0<r\leq1$。第二个取 $0<z\leq1$，记 $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$。这些权重非负，且一阶矩 $\sum_{m\ge1}mW_m=S_1$ 有限。由 $0\le F(y)\le S_1y$，加权输入由 $S_1y^{-1/2}$ 控制。交换两层积分后，中间积分为 $\mathrm B(1/2,1/2)=\pi$。[重数剖面的 Abel 合成](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition) 微分恢复 $0<z<1$ 的 $F(z)$，连续性给出 $F(1)$。幂级数 $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ 的系数依次给出每个重数组的 Poisson 权重。
+第一个恒等式适用于 $0<r\leq1$。第二个取 $0<z\leq1$，记 $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$。这些权重非负，且一阶矩 $\sum_{m\ge1}mW_m=S_1$ 有限。由 $0\le F(y)\le S_1y$，加权输入由 $S_1y^{-1/2}$ 控制。交换两层积分后，中间积分为 $\mathrm B(1/2,1/2)=\pi$。[重数剖面的 Abel 合成](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition) 微分恢复 $0<z<1$ 的 $F(z)$，连续性给出 $F(1)$。对 $0<q<1$，生成级数为 $F(1)-F(1-q)=\sum_{m\ge1}W_mq^m$。比较两组权重时，消去已知相等的低阶项，除以余下的最低次幂，再让 $q\to0^+$，便得到该项权重。一阶矩有限保证除法后的高阶余项趋于零。由此，两组非负且一阶矩有限的权重若在整个 $k\in[0,1]$ 上给出相同的 $C(k)$，则各重数组的权重相等。对于任一固定的正 Poisson 尺度 $a$，此结论确定相应的 $W_m$。[整条曲线确定重数权重](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq)
 
 **反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是
 
