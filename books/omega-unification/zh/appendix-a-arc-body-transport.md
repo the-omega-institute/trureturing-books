@@ -116,7 +116,7 @@ $$
 
 两者的重叠均为 $1-2(c^2+d^2)/5\in[3/5,1]$。它们恰在固定圆 $F=S^3\cap\operatorname{span}\{1,i\}$ 上被守卫排除；其余每一步都严格锐角，时长至多 $\log(5/3)$。由 $((2+i)/\sqrt5)^2=(3+4i)/5$ 得 $E^2=\operatorname{Ad}_{(3+4i)/5}$。设 $J=\operatorname{Ad}_j\in G$，则 $JEJ=E^{-1}$，所以 $\Gamma=\langle G,E\rangle$ 已由 $\mathcal A_{65}$ 的正向词生成。这里“正向”只指不使用逆字母符号，不指重叠换号。
 
-对每个 $q\in S^3$，两套字母表的有限合法端点集，包括空词，都恰为 $\Gamma q$。确实，把任意群词的每个 $G$ 因子在当前状态换成[原生严格锐角路径](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)；遇到移动状态的 $E$ 就执行，遇到固定状态的 $E$ 就省去。65 地址的逆步用 $J,E,J$ 同样处理，66 地址则可直接执行逆地址。这样逐段保留精确有符号端点。反向包含由每个地址属于 $\Gamma$ 得到。上节对 $G,E^2$ 的稠密性证明使 $\overline\Gamma=\mathrm{SO}(4)$，故每个 $\Gamma q$ 在 $S^3$ 中稠密。有理性保持，却不表示所有有理种子彼此连通：从 $1$ 出发的坐标始终在 $\mathbb Z[1/2,1/5]$，因而达不到 $(2+i+2j)/3$。以上替换保留端点，不能据此认定替换词的全局算子相等或其时钟相等。
+对每个 $q\in S^3$，两套字母表中有限长合法词（包括空词）的端点集合都恰为 $\Gamma q$。确实，把任意群词的每个 $G$ 因子在当前状态换成[原生严格锐角路径](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)；遇到移动状态的 $E$ 就执行，遇到固定状态的 $E$ 就省去。65 地址的逆步用 $J,E,J$ 同样处理，66 地址则可直接执行逆地址。这样逐段保留精确有符号端点。反向包含由每个地址属于 $\Gamma$ 得到。上节对 $G,E^2$ 的稠密性证明使 $\overline\Gamma=\mathrm{SO}(4)$，故每个 $\Gamma q$ 在 $S^3$ 中稠密。有理性保持，却不表示所有有理种子彼此连通：从 $1$ 出发的坐标始终在 $\mathbb Z[1/2,1/5]$，因而达不到 $(2+i+2j)/3$。以上替换保留端点，不能据此认定替换词的全局算子相等或其时钟相等。
 
 更强的算子结论也成立：对每个 $q\in S^3$、$T\in\mathrm{SO}(4)$ 和 $\varepsilon>0$，存在在 $q$ 处逐步合法的正向 $\mathcal A_{65}$ 词 $W$，使 $\|W-T\|_{\rm op}<\varepsilon$。对固定 $\varepsilon$，还存在有限词库 $\mathcal F_\varepsilon$ 及有限常数 $L_\varepsilon,C_\varepsilon$，使每对 $(q,T)$ 都能选到这样的词，长度至多 $L_\varepsilon$，累计实际时长至多 $C_\varepsilon$。66 地址亦然。中间状态允许使用全部四个坐标。
 
