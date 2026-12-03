@@ -269,6 +269,24 @@ The second-neighbor integer dot products are $(0,16,24,0)$ and $(24,16,24,16)$. 
 
 Second-neighbor dot products are $(24,0,16,24,4)$ and $(0,24,16,0,16)$ in integer coordinates, with orthogonality at $16$. Both continuous lifts equal $(44,6,-2,-7)/45$. Prepend and append the same path segments to both routes, subject to the extended routes satisfying the chosen path constraints. The two junction angles agree in each comparison because the boundary velocities agree. The lifted products acquire the same left and right factors. The extended routes therefore still differ by exactly one right turn and have equal clock length and transport. At the second tick, however, the first coordinate reads $0$ or $-2/3$. This interior observable specifies the scope of the equivalence retained by the boundary data.
 
+### How many centers does a two-point clock require? {#sec-ou-appc-adaptive-prime-centers}
+
+**Hand derivation (ARGUED).** Use the smoothed prime-power window $M$ with $e=1/10,\ d=1/25$. The elapsed shift $U$ lies in a known positive interval $I=[b-H,b]$, where $0<H<d/3$, and its unknown law has at most two atoms. At every chosen center $s$, the instrument returns the exact population mean $Y(s)=\mathbb E M(s-U)$ for the same law. This recovers a distribution of elapsed shifts. Assigning those shifts to individual paths requires a path preparation model.
+
+Start at the leading edge of the window for the first prime. Write $s(t)=\log2-e-d+t$ and normalize the reading as $Q(t)=(1-\cos(2d))Y(s(t))/(\log(2)/\sqrt2)$. For all three settings below, only the prime 2 can enter the window, and every active term lies on its first taper. Thus $Q(t)=\mathbb E\sin^2((t-U)_+)$. At the first two settings $t_1=b+d/3$ and $t_2=b+2d/3$, the whole support is on that taper. Write $m=\mathbb E e^{2iU}$. Then $1-2Q(t_j)=\cos(2t_j)\Re m+\sin(2t_j)\Im m$. The determinant $\sin(2d/3)>0$, so these readings determine $m$.
+
+Choose the third setting from the data. The short arc gives $|m|\ge\cos H>0$, so $e^{2it}=m/|m|$ has a unique solution $t$ in $I$. If $|m|=1$, the law is concentrated at $t$. Otherwise write the law as $p\delta_u+(1-p)\delta_v$ with $u<t<v$. Put $K=Q(t)$, $S=(1-|m|)/2$ and $L=S-K$. Only the left atom enters the window, giving $K=p\sin^2(t-u)$ and leaving $L=(1-p)\sin^2(v-t)$. The vanishing imaginary part of $e^{-2it}m$ gives $p\sin(2(t-u))=(1-p)\sin(2(v-t))$. Squaring yields $K(p-K)=L(1-p-L)$, hence
+
+$$
+p=L/S+K-L,\qquad u=t-\arcsin\sqrt{K/p},\qquad v=t+\arcsin\sqrt{L/(1-p)}.
+$$
+
+The short arc fixes both inverse-sine branches. With the first two readings held exact, the recovered weight $p$ has slope $2-1/S$ in $K$. For fixed $0<p<1$, the identity $S=p(1-p)\sin^2(v-u)\,2/(1+|m|)$ shows that $S$ decreases quadratically as the atoms approach each other, amplifying error in the third reading.
+
+Why are three readings necessary in the worst case? Fix the first setting, with continuous single-atom response $f$. If two interior points give distinct values, any ordered pair $(u,v)$ near them admits a positive weight $p$ that keeps the first mean at the midpoint of those original values. If $f$ is constant, fix $p=1/2$ and vary the two atom positions. In either case a two-dimensional open set gives the same first reading, fixing the choice of second setting throughout. On a small circle inside this set, the difference in second readings at antipodal points is continuous and changes sign after a half turn. Two distinct atom pairs therefore agree on both readings.
+
+Any finite list of centers fixed in advance also admits an exact counterexample. Inside $I$, exclude shifts at which a relevant prime power crosses a window breakpoint for one of the centers. Only finitely many shifts are excluded. On each remaining open interval every preset single-atom response is a linear combination of $1,\cos(2U),\sin(2U)$. Choose four points $a,a+h,a+2h,a+3h$ in one such interval with $0<h<d$, and put $A=1+2\cos(2h)$. Give the first and third points relative weights $(1,A)$ in one law and the second and fourth relative weights $(A,1)$ in the other. Both normalizations are $1+A$. The signed weights have generating polynomial $(1-z)(1-2\cos(2h)z+z^2)$, which vanishes at $1,e^{\pm2ih}$. Every preset reading therefore agrees. At the new center $s(a+h/2)$ only the first point sees the leading edge at 2, separating the two laws. [Preset-center counterexample and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7277658743) · [Adaptive inversion and the minimum number of readings](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7277659524)
+
 ## Rational frame averages and angular readings of the Riemann zeros
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
