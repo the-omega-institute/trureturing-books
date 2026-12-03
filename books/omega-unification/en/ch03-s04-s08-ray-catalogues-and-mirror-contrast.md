@@ -311,59 +311,45 @@ In the squared distance, the cross term is the real part of the inner product ti
 [If two absolute clock readings are retained, is a whole sequence of radii needed?](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
 
 <a id="mirror-s-arc-null-speed"></a>
-
 [Can one find the speed that makes the clocks agree using a single guide radius?](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
 
 <a id="mirror-s-arc-rational-equatorial-budget"></a>
-
 [When does a travelling clock realize the rational time–space allocation of the minimal arc body?](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
 
 <a id="mirror-s-arc-unmatched-clock-laws"></a>
-
 [Can unpaired arc spreads and clock rates test whether they describe the same routes?](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
 
 <a id="mirror-s-arc-sharp-velocity-dispersion"></a>
-
 [How much velocity variation does a paired clock record require?](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
 
 <a id="mirror-s-arc-unpaired-clock-confidence"></a>
-
 [How reliably do unequal samples detect incompatibility when the clocks have measurement error?](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
 
 <a id="mirror-s-arc-three-preparation-measures"></a>
-
 [Does a common arrival time determine the clock-rate distribution an observer reads?](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
 
 <a id="mirror-s-arc-preparation-threshold-spacing"></a>
-
 [Do any two distinct clock thresholds distinguish the three preparations, and which errors depend on their spacing?](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
 
 <a id="mirror-s-arc-observer-window-lune"></a>
-
 [Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
 
 <a id="mirror-s-arc-lune-gram-width"></a>
-
 [Can the real Gram determinant and handedness still leave the width of a lune ambiguous?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
 
 <a id="ou-memory-lune-assisted-fringes"></a>
-
 [Can the lune phase be read using only the markers inside the memory window?](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
 
 <a id="mirror-s-arc-stationary-meridian-pin"></a>
-
 [Do a common arrival time and stationary action select a unique meridian?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
 
 <a id="mirror-s-arc-unread-cut"></a>
-
 [When does an extra orthogonal path record preserve an endpoint reading?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
 
 <a id="mirror-s-arc-ordered-luders-cuts"></a>
-
 [Can an endpoint detector tell the order of two cuts along different axes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
 
 <a id="mirror-s-arc-retained-clock-angle"></a>
-
 [Can an observer calibrate the arc parameter by retaining both outcomes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
 
 <a id="mirror-s-arc-two-cut-transport"></a>
@@ -921,6 +907,20 @@ The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in t
 - <a id="mirror-arc-octant-priority-bit-angular-precision"></a> [How much angular precision does it take to read a single priority bit?](appendix-g-octant-gate-area.md#mirror-arc-octant-priority-bit-angular-precision)
 - <a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a> [How much path information can a change of viewing frame align after one native gate versus two?](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cyclic-frame-orientation)
 - <a id="mirror-arc-octant-one-two-signed-spinor-witness"></a> [Does the one-gate versus two-gate alignment retain its sign in the spinor lift?](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)
+- <a id="mirror-arc-octant-each-gate-ten-two-step-words"></a> [Can initial and final states reveal whether one native gate was traversed in one step or two?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words)
+- <a id="mirror-arc-octant-midpoint-rational-marker"></a> [How can one intermediate reading distinguish a single gate from a two-gate route with the same endpoint?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)
+- <a id="mirror-arc-octant-one-scalar-midpoint-detector"></a> [Can a single scalar midpoint intensity still distinguish idle from each of the 64 gates?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-one-scalar-midpoint-detector)
+- <a id="mirror-arc-octant-endpoint-bayes-length-error"></a> [With only the full endpoint available, what is the smallest average error in judging one traversal versus two?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-endpoint-bayes-length-error)
+- <a id="mirror-arc-octant-native-additive-clock-classification"></a> [Can every native gate have a fixed positive duration if every equal-endpoint one-step and two-step route must take equal time?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-native-additive-clock-classification)
+- <a id="mirror-arc-octant-state-clock-stability"></a> [Can state-dependent positive durations preserve equal one-step and two-step time around a three-step loop?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-state-clock-stability)
+- <a id="mirror-arc-octant-coherent-equal-budget-path-sum"></a> [Do equivalent endpoints and an equal total time budget determine the bright intensity of a path sum?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-coherent-equal-budget-path-sum)
+- <a id="mirror-arc-octant-spin-sign-conditioned-return"></a> [Given projective closure of a native word, how often does its signed endpoint also close?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-spin-sign-conditioned-return)
+- <a id="mirror-arc-octant-noncommuting-history-invariant"></a> [Do all paths with a common endpoint become identical under repeated one-for-two replacements?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-noncommuting-history-invariant)
+- <a id="mirror-arc-octant-five-leaf-budget-order"></a> [Do the same ordered word and the same positive total budget determine each local duration under hierarchical concatenation?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-five-leaf-budget-order)
+- <a id="mirror-arc-octant-spectre-chair-signed-leaf-count"></a> [Does the concatenated leaf count retain a spinor minus sign in the two hierarchies of §30.9?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-spectre-chair-signed-leaf-count)
+- <a id="mirror-arc-octant-cyclic-spin-prime-landau"></a> [How does a prime clock sample the signed one-gate versus two-gate difference on the zeta zeros?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-cyclic-spin-prime-landau)
+- <a id="mirror-arc-octant-recursive-stop-budget"></a> [If every $L=3\mapsto L'=0$ reset conserves its budget, must every branch end after finitely many frames?](appendix-g-octant-gate-area.md#mirror-arc-octant-recursive-stop-budget)
+- <a id="mirror-arc-octant-one-two-cut-zero-readout"></a> [Can one orthogonal cut and two successive cuts read the same zero on a single octant cell?](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cut-zero-readout)
 - <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [How can the same octant Berry loop separate a geometric phase from the winding sign of a spectral clock?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
 - <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [With total clock increment $\log6$, which internal cuts retain a prime bias, and how far must a cut move to reverse its sign?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [Why can two coherent native arcs show no fringe after their detection records are pooled?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
