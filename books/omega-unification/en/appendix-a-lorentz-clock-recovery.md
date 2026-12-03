@@ -22,9 +22,21 @@ Exactly $n(n+1)/2$ directional readings suffice for recovery. Start with three r
 
 For a deterministic adaptive design, fix its actual reports and selected directions. Each report gives one linear constraint above. Fewer than $n(n+1)/2$ readings leave a nonzero kernel direction. A small perturbation in that direction stays in the open domain of Lorentzian forms with future timelike coordinate vectors. Each original report remains the unique nonnegative root of its quadratic equation. The same reports therefore replay the same sequence of directions.
 
+When the coefficients are constant throughout the chart, exact recovery also takes precisely $N=n(n+1)/2$ finite route comparisons. Choose a positive width $h$ small enough for all straight and broken paths to fit in the chart. For the same displacement $ha$, the straight route accumulates proper time $h\sqrt{g(a,a)}$ and the axial route accumulates $h\sum_i a_i A_i$. The clock difference is exactly $hG(a)$, so the same directions can be scheduled in advance and read using finite paths.
+
+Suppose the allowed constant coefficients contain a nonempty open subset of $\mathbb R^N$. Fewer than $N$ real readings are insufficient for exact recovery even if arbitrary forward same-endpoint routes are chosen adaptively at random. Parameterize a fixed route pair by $\tau=\sum_i s_i$. Each proper time integrates $\sqrt{(\sum_i a_iA_i)^2+2\sum_{i<j}a_i a_jD_{ij}}$ over a finite $\tau$ interval, where $a_i=ds_i/d\tau\ge0$ and $\sum_i a_i=1$. The root argument has a uniform positive lower bound on each compact parameter neighborhood. A local square-root series can therefore be integrated term by term, giving a real analytic reading. The [level-set argument below](#ou-forward-clock-lorentz-mixed-profile-count) applies to this $N$-dimensional parameter domain. For any jointly measurable protocol, fewer than $N$ readings give zero probability of exact success for almost every coefficient vector in the open set.
+
 The same minimum-size design attains the two-dimensional noise rate. Suppose all $A_i\in[1/2,2]$, $D_{ij}\in[d,1]$, and the direction weights sum to one. The three anchor nodes estimate $A_1$ to error $O(\eta/d^2)$. For the two nodes on face $(1,j)$ set $P_i=G_i/t_i$ and $E_i=(G_i^2+2A_1t_iG_i)/(2t_i(1-t_i))$. Then $D_{1j}=E_i+A_jP_i$. At $t_1=1/4,t_2=3/4$, the difference $P_1-P_2$ is comparable to $D_{1j}$. Noise changes each $P_i$ by $O(\eta)$, and using the estimated $A_1$ gives an error of $O(\eta+D_{1j}|\widehat A_1-A_1|)$ in $E_i$. Subtract the two equations to estimate $A_j$ with error $O(\eta/d^2)$. Each remaining mixed entry uses the two estimated axis rates and one reading. The coefficient error has the same order with constants independent of dimension.
 
 For the lower bound take $A_i=z$ and $D_{ij}=zd$ for $1\le z\le5/4$. The matrix $(z^2+zd)J-zdI$, where every entry of $J$ is one, has one positive and $n-1$ negative eigenvalues. For normalized weights put $Q=\sum_{i<j}a_i a_j\le1/2$. The defect is $2dQ/(\sqrt{1+2dQ/z}+1)$, with $z$ derivative uniformly $O(d^2)$, and the diagonal entries are $z^2$. This gives the same worst-case error $\min(1,\eta/d^2)$, including the constant-order regime.
+
+For the constant-coefficient model, now take $d\le D_{ij}\le Cd$ for fixed $C>1$. Each finite comparison has $\tau$ width at most $H>0$ and absolute reading error at most $\eta$. Assume the chart fits the fixed-node routes at width $h\ge cH$ for some fixed $c>0$. Then the worst-case entrywise errors for the axis rates $A_i$ and the mixed excesses $D_{ij}$ have orders
+$$
+r=\min(1,\eta/(Hd^2)),\qquad dr.
+$$
+The same $N$ finite comparisons attain these rates. Divide the reports by $h$ and apply the previous inversion to estimate every axis rate to $O(r)$. At small noise, substitute in $D=(G^2+2GL)/(2x)$. Since $G=O(d)$, the axis-rate error contributes only $O(dr)$ to the mixed excess, while the defect error contributes $O(\eta/H)$. In the saturated regime a constant estimate within each parameter range attains the stated orders.
+
+For the lower bounds use $A_i=z,D_{ij}=zd$ again. Any forward same-endpoint route comparison cancels the endpoint increment $z\,d\tau$. The remaining rate has $z$ derivative uniformly $O(d^2)$, so a change $\delta$ in $z$ changes each comparison by at most $O(Hd^2\delta)$. Choose $\delta$ to be a small fixed multiple of $r$ so both models are admissible and each comparison can return the midpoint of its true readings under both models. With a shared random seed the adaptive transcripts coincide, while the targets differ by $\delta$ and $d\delta$. Additional readings therefore leave the same lower bounds on worst-case expected error with bounded noise.
 
 ## How accurately can finite routes separate the common rate from the mixed term? {#ou-forward-clock-lorentz-slab-inversion}
 
@@ -231,3 +243,14 @@ $$
 They satisfy uniform positivity and smoothness bounds. Use the two-batch calibration only on face $(1,2)$ to estimate $z_{12}$ to $O(R_z)$. On every other face through axis one, the direct long and short comparisons estimate $\lambda_{1j},w'_{1j}$ to $O(R_w)$. On each remaining face take one short normalized defect report $U_{ij}$ in the middle direction. Preschedule the direct face comparisons together with the first calibration batch.
 
 Put $r_1=1$ and $r_j=(1-\lambda_{1j})/(1+\lambda_{1j})$. Then $q_j=r_j/(\sum_i r_i/n)$ and $z=z_{12}(1+\lambda_{12})(\sum_i r_i/n)$. The denominators are bounded away from zero and averaging introduces no factor of $n$ in the errors. The faces through axis one recover $w_{1j}$ from $w'_{1j}$. On each remaining face use $w_{ij}=q_tU_{ij}+dx_tU_{ij}^2/(2z)$, where $q_t=tq_i+(1-t)q_j$. Error in $z$ is scaled by $d$, leaving error $O(R_w)$. When the model contains the earlier equal-axis interior subclass, the lower bounds for $z$ and each $w_{ij}$ also apply.
+
+## How many short comparisons remain once the reference axis is calibrated? {#ou-forward-clock-lorentz-short-star}
+
+`MODEL / ARGUED` The calibrated face $(1,2)$ estimates $A_1$ to error $O(R_z)$. On any other face through axis one, denote the two-axis parameters by $z_*,\lambda,w_*$. Since $z_*=A_1/(1+\lambda)$, take only two short readings $U_t$ at $t_1=1/4,t_3=3/4$ and solve
+$$
+w_*=U_t+C_t+\lambda((2t-1)U_t+C_t),
+\qquad C_t=\frac{d\,t(1-t)U_t^2}{2A_1}.
+$$
+The second equation's coefficient of $\lambda$ minus the first is $(3U_1-U_3)/(2(1+\lambda))$. For $\lambda\ge0$, $U_3\le U_1$. For $\lambda<0$, $U_3/U_1\le(1-\lambda/2)/(1+\lambda/2)<3$, with a positive margin from the fixed axis-ratio bounds. The system therefore has a uniformly bounded inverse. Error in $A_1$ enters through $C_t$ with a factor $O(d)$, so both $\lambda$ and $w_*$ are recovered to $O(R_w)$.
+
+Put $m=n(n-1)/2$. Beyond the calibrated face, the $2(n-2)$ short comparisons on its reference-axis faces and the $m-(n-1)$ short comparisons on the other faces total $m+n-3$. All of these comparisons can be scheduled with the reference face's first batch. The reference-axis estimate enters during the final solve.
