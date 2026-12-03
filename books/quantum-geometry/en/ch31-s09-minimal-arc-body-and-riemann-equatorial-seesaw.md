@@ -224,6 +224,46 @@ $$
 
 Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses the band-limited Montgomery pair correlation formula above.
 
+### Noise confined to the final Cayley lag {#sec-ch31-9-cayley-final-lag}
+
+`ARGUED` Under the same classical RH input, let $T_n=(m_{j-k})_{0\le j,k<n}$, with $n\ge2$. Suppose the first $n-1$ lags are exact and only the final real lag may change by $\delta$. Set $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$ and $B=(T_n^{-1})_{0,n-1}$. The two inverse diagonal entries agree because reversal commutes with $T_n$. Its inverse is positive definite, so $A>|B|$.
+
+The corner update is $\delta(e_0e_{n-1}^{\mathsf T}+e_{n-1}e_0^{\mathsf T})$. Congruence by $T_n^{-1/2}$ takes the unperturbed block to the identity. The update with unit coefficient has eigenvalues $A+B$ and $B-A$ on $T_n^{-1/2}(e_0+e_{n-1})$ and $T_n^{-1/2}(e_0-e_{n-1})$, respectively. It is zero on their orthogonal complement. Thus strict positive definiteness holds exactly for
+$$
+-\frac1{A+B}<\delta<\frac1{A-B}.
+$$
+Either endpoint gives one zero eigenvalue. Their kernels in the original coordinates are respectively reversal-even and reversal-odd, spanned by $T_n^{-1}(e_0+e_{n-1})$ and $T_n^{-1}(e_0-e_{n-1})$. The least absolute error that can destroy positive definiteness is $b_n=(A+|B|)^{-1}$.
+
+The unit corner update has operator norm one, giving $b_n\ge\mu_n$. For the reverse bound, the monic trial polynomial in the preceding subsection has constant and leading coefficients of absolute value one. A corner update of proper sign therefore reduces its quadratic form by $2|\delta|$. If $Q(P)$ is the unperturbed quadratic form, this gives $b_n\le Q(P)/2$. Every root is on the unit circle, so $|P(-1)|^2\le4^{n-1}$. Applying the earlier bound to $Q(P)/|P(-1)|^2$ now gives
+$$
+\log b_n=-2n\log n+2n\log\log n+O(n).
+$$
+Thus the same first two logarithmic terms govern the error budget even when all preceding lags are exact. The statement concerns an error in the reported final lag.
+
+### The exact weighted Cayley lag-error budget {#sec-ch31-9-cayley-weighted-lag-budget}
+
+`ARGUED` Under the same classical RH input, use the fourth-weight Cayley moments. Every node $z_\rho=(\rho-1)/\rho$ lies in the open right half-plane. Indeed, at $s=1/2+it$ with $|t|\le1/2$, the alternating Dirichlet eta series gives $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$. The cosine is nonnegative through $x=e^\pi$, the real contribution from $[1,2]$ exceeds $(7/4)(1-1/\sqrt2)>1/2$, and the absolute tail is at most $2e^{-\pi/2}<1/2$. Thus no critical-line zero has $|t|\le1/2$. On the critical line $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$, positive for every zero ordinate.
+
+Let $T_n=(m_{j-k})_{0\le j,k<n}$ and $D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$. Put $S=DT_nD$. For the real monic orthogonal polynomials of the positive conjugation-symmetric node measure, a root $a$ of $P_j=(z-a)Q$ satisfies $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$ by orthogonality to $Q$. It has positive real part. Each real root and each conjugate pair then contributes a factor with strict alternating coefficient signs. If $C$ lists the normalized orthogonal polynomial coefficients in ascending order, $CT_nC^\top=I$ and $T_n^{-1}=C^\top C$. Nonzero products contributing to entry $(i,k)$ have sign $(-1)^{i+k}$ and the last row contributes at every entry. Hence $S^{-1}$ is strictly positive entrywise.
+
+Allow real lag errors $|e_k|\le\eta w_k$ with given weights $w_k\ge0$, and put $W_{ij}=w_{|i-j|}$, with $W\ne0$. The exact budget for first loss of strict positive definiteness is
+
+$$
+\eta_*=\rho(S^{-1}W)^{-1}
+=\lambda_{\max}(S^{-1/2}WS^{-1/2})^{-1}.
+$$
+
+After conjugation by $D$, the error matrix $F$ satisfies $|S^{-1}F|\le\eta S^{-1}W$ entrywise. Comparison of powers bounds its spectral radius by $\eta\rho(S^{-1}W)$. Below $\eta_*$, $S+tF$ is nonsingular for $0\le t\le1$ and remains positive definite. At $\eta_*$, choose $e_k=-\eta_*(-1)^kw_k$, giving $F=-\eta_*W$. The nonnegative matrix $S^{-1}W$ has positive Perron eigenvalue, so $S-\eta_*W$ is singular and positive semidefinite. Uniform weights give the alternating rank-one error and $\eta_n=1/K_n(-1,-1)$, where $K_n$ is the reproducing kernel for degrees below $n$. Sparse weights cover any prescribed set of noisy lags.
+
+For the discrete Cayley measure, multiplication by $z-1$ is compact on $L^2(\mu)$ since the nodes accumulate only at $1$. For orthonormal polynomials $\varphi_j$ with positive leading coefficients, the real Verblunsky parameters satisfy $\sqrt{1-\alpha_j^2}=\langle(z-1)\varphi_j,\varphi_{j+1}\rangle\to0$. Here compactness sends the orthonormal sequence to zero in norm. Alternating coefficients give $\operatorname{sgn}\alpha_j=(-1)^j$. The Szegő recurrence at $-1$ gives
+
+$$
+\frac{|\varphi_{j+1}(-1)|^2}{|\varphi_j(-1)|^2}
+=\frac{1+|\alpha_j|}{1-|\alpha_j|}\longrightarrow\infty.
+$$
+
+Consequently the last term dominates the sum $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$. The exact uniform budgets satisfy $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$ and $\eta_{n+1}/\eta_n\to0$.
+
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
 As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:
