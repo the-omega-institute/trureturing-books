@@ -784,3 +784,31 @@ A_s(\alpha)=
 $$
 
 For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the nearest multiple of $2\pi$, and the others are farther away. The specified observer memory is an orthogonal register entangled with the winding label. Each probability refers to the same final projection.
+
+### A prime-power correction for two native-invariant frame readings {#ou-native-frame-prime-order}
+
+For three distinct fixed primes $p_1,p_2,p_3$ and each actual positive ordinate $\gamma\le T$, put $a=\gamma\log p_1$, $b=\gamma\log p_2$, and $c=\gamma\log p_3$. Compare the spatial products
+
+$$
+R_{XYZ}=R_i(a)R_j(b)R_k(c),\qquad
+R_{XYX}=R_i(a)R_j(b)R_i(c).
+$$
+
+They use the same three registered angles. The fourth-degree reading $J_4(R)=\sum_{r,s}R_{rs}^4$ is invariant under bilateral native rotations, since each factor acts by signed coordinate permutations. With independent uniform angles both mean readings are $243/128$. Haar measure on $SO(3)$ gives $9/5$, because each of the nine entries has fourth moment $1/5$.
+
+The entire limiting law on native orbits is the same for the two schedules. The level coordinate is $R_{13}=\sin b$ for $XYZ$ and $R_{11}=\cos b$ for $XYX$. At each regular level, the left rotation about $i$ moves the chosen column arbitrarily with its fixed projection. The right rotation about the chosen column axis completes any frame with that column. Uniform $a,c$ therefore give the Haar conditional law on each level. The level density is $1/2$ on $(-1,1)$ under Haar and $1/(\pi\sqrt{1-t^2})$ for uniform $b$. The two frame densities relative to Haar are $2/(\pi\sqrt{1-R_{13}^2})$ and $2/(\pi\sqrt{1-R_{11}^2})$. Bilateral native cycling is transitive on the nine entry positions. Averaging either density over those cycles gives the same invariant density $\frac{2}{9\pi}\sum_{i,j}(1-R_{ij}^2)^{-1/2}$.
+
+The actual zero averages with multiplicities satisfy
+
+$$
+\frac{1}{N(T)}\sum_{0<\gamma\le T}
+\bigl(J_4(R_{XYZ})-J_4(R_{XYX})\bigr)
+=\frac{7\log p_2}{16p_2}\frac{T}{2\pi N(T)}
+ +o((\log T)^{-1}).
+$$
+
+Expand the frame entries and integrate over two of the angular variables to obtain the pure Fourier modes of the third. For either outer angle $\theta$, both schedules give $243/128+(21/128)\cos(4\theta)$. On the middle angle they give $243/128\mp(7/32)\cos(2b)+(49/128)\cos(4b)$ respectively. These are exact circular moment identities. [Fourier coefficient replay](../replay/native-frame-prime-order-correction.py)
+
+Every term has a fixed frequency $u=\sum_j k_j\log p_j$. The sharp Landau formula with the imported RH gives the normalized mean at $u>0$ as $-\Lambda(e^u)e^{-u/2}T/(2\pi N(T))+o((\log T)^{-1})$, with conjugation for $u<0$. By prime factorization the main terms of all mixed frequencies vanish. In the difference the constants and outer pure modes cancel, and the middle pure difference is $-(7/16)\cos(2b)$. Its Landau term at $p_2^2$ gives the stated correction. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+Degree four is the least degree of a native-invariant polynomial frame reading that separates these two means at order $(\log T)^{-1}$. Through degree three, pullback to unit spinors and the native invariant algebra give only the constant and the sextic spinor invariant. On proper frames the sextic is the permanent of $R$, up to a constant and normalization. The replay checks that all three pure-angle projections of this permanent vanish for both schedules. Its actual-zero mean is therefore $o((\log T)^{-1})$ under the same fixed-frequency Landau estimate.
