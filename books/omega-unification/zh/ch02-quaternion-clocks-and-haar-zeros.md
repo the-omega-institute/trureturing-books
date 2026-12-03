@@ -189,6 +189,28 @@ $$
 
 要把判据用于十九站作用，还须导出跃迁权和背景概率，并逐谱高验证消元后两端精度相等、有效跃迁落在同一个固定增益圆上。
 
+**十九站核的有限半径反例。** 在[十九站零移位作用](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)中，先用零相位跃迁 $C_0$ 配准纤维标架，再在这个标架中将每个双钟背景的两端核与端点交换核等权配对。令 $D$ 为两端的公共有效精度，$C$ 为配准前的跃迁，$r=|C|$，$\varphi=\arg(C/C_0)$。消去十六个外站会留下三个内站构成的厄米循环矩阵。记其对角元为 $d$、有向 $01$ 元为 $b$，再消去一个内站便得到 $D=d-|b|^2/d$、$C=\overline b^{\,2}/d-b$。两个复分量使随背景变化的高斯积分权为 $d^{-2}$。
+
+两端取同一平方半径 $u$，将第二个复分量限制在零附近。第一分量环上的第 $k$ 角系数与下式同号，其中 $I_k$ 是修正贝塞尔函数，$\mu$ 是双钟环面的归一化 Haar 测度。
+
+$$
+\int d^{-2} e^{-2Du} I_k(2ru)\cos(k\varphi)\,d\mu.
+$$
+
+大半径放大衰减率 $D-r$ 的差异。三站化约只含 $1,\cos\theta,\cos\vartheta,\cos(\vartheta-\theta)$。区间方格核对给出 $6<d\le8$，且 $D-r\le4.300$ 的区域上 $\cos(8\varphi)<-0.03$。在 $(\pi,\pi)$ 附近半边长 $0.002$ 的方格上还有 $D-r<4.298$、$1.2<r<1.3$。取 $u=128^2$，用 $e^x/(24\sqrt x)\le I_8(x)\le e^x$（下界适用于 $x\ge512$），除以 $e^{-2\cdot4.298u}$ 后，该方格的负贡献绝对值大于 $3.83\times10^{-14}$，整个反号区的正贡献小于 $9.60\times10^{-31}$。严格负值经连续性传给有界窄环测试，故这个配对核违反反射正性。
+
+将两只钟接到正零点纵标时，[完整泊松窗口的宽窗极限](appendix-a-native-ckm-clock-harmonics.md#ou-ckm-four-center-poisson-clocks)把有限半径的严格负值传给充分宽的谱窗。此处固定了背景制备、配准与交换，物理作用如何选定这些操作仍须推导。
+
+若两端按同一概率律 $\nu$ 独立旋转，并擦去角度记录，第 $k$ 角二次型乘 $|\widehat\nu(k)|^2$。同一半径处的第十角模也严格为负。其低衰减区域上 $\cos(10\varphi)<-0.4$，复算分别给出归一化负贡献绝对值下界 $5.11\times10^{-13}$ 和正贡献上界 $9.60\times10^{-31}$。要消去这两个负方向，必须有 $\widehat\nu(8)=\widehat\nu(10)=0$。
+
+这两个约束给出二次角保留量的锐界。将 $\widehat\nu(2)$ 调到非负实轴，写 $x=\cos(2\theta)$、$h=\cos(\pi/9)$、$t=\cos(2\pi/9)$、$s=(1-t)/(1+h)$。设 $A=1-s$、$B=(2h+5s)/9$、$F=s-B$，$T_j$ 为切比雪夫多项式。因 $T_4(t)=T_5(t)=-h$、$4B-5F=2h$，有
+
+$$
+A+BT_4(x)+FT_5(x)-x=(1-x)(x-t)^2(Ux^2+Vx+W),
+$$
+
+其中 $U=-16F$、$V=(1+2t)U-8B$、$W=(A+B)/t^2$。区间复算给 $U>0$、$V^2-4UW<-2.89$。两条角约束消去左边的两个切比雪夫均值，故二次角二次型的保留比例至多为 $A^2=0.7733184030943\ldots$。在 $0$ 处取权 $h/(1+h)$，在 $\pm\pi/9$ 各取权 $1/[2(1+h)]$，两个约束同时取零且达到该上界。其他角模仍须检验。 [区间复算程序](../assets/hopf-paired-ring-certificate.py)
+
 细看交换子亏量 $E = 1 + 2xyz - x^2 - y^2 - z^2$：它并不是临时拼出的多项式，而是三个比较锚点 $(1, U, V)$ 所张成的 $3 \times 3$ 巴格曼—格拉姆行列式！只要把两对纯虚轴拉离共线，$E > 0$ 就化作三维球面 $S^3$ 上不可消去的非交换面积平方与恒常单位截面曲率 $K \equiv +1$。下面这条 Lean 4 冻结定理在纯整数与有理分数层面上把这两条几何铁律一起钉死：
 
 ::: {.theorem #thm-ou-ch02-bargmann-gram title="三锚巴格曼—格拉姆行列式非负性与利雅三元恒常单位截面曲率" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature"}
@@ -873,7 +895,7 @@ $$
 
 对固定原点的门，仍可在给定高度逐个检验窗条件，再用全谱计数控制未检验的尾部。第十二章用这一方法给出起始高度 $H=100$ 时逆平方加权的共同钟读数的上下界，并从窗口计数余项推出按对数高度平均的一阶偏差（[@rem-ou-ch12-windowed-rate]、[@prob-ou-ch12-windowed-haar-rate]）。
 
-对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$。应用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)后，可在同一夹逼中取更大带宽，得到 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章采用的四维环面上，各原坐标傅里叶次数至多为 $K$ 时的最优单侧逐点平均误差 $E_K^\pm$ 满足 $K E_K^\pm\to C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73011721$（即 [附录 C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) 的方向边界通量常数）。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
+对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$。应用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)后，可在同一夹逼中取更大带宽，得到 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章的四维环面上，令 $E_K^\pm$ 为各原坐标的傅里叶次数至多为 $K$ 时逐点上、下夹逼的最优平均误差。[附录 C.2](appendix-c.md#带限夹逼和求和常数) 证明两侧均有 $\liminf_{K\to\infty}K E_K^\pm\ge C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73005$。四个坐标同时限制带宽时，该节留下了能否达到 $C_W$ 的问题。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
 
 ## 2.4 最短原弧的无穷分裂素数细分与二维面积律密度坍缩 {#sec-ou-2-4}
 

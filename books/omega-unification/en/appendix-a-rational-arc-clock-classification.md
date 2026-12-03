@@ -24,7 +24,7 @@ The square root of such a factor $r$ has projective vector $t=\operatorname{Im}(
 
 For example, for $G=15$ take a coordinate axis $a$, let $x=9/(25m)$ with $m$ coprime to $15$, and use the rational unit lift $(1+xa)/(1-xa)$. It gives $+1$ modulo $9$ and $-1$ modulo $25$, so both choices of global sign fail one of the two tests for $K_{15}$. The rotation belongs to $H_{15}$ and tends to identity as $m$ grows. It can be realized separately in an arbitrarily thin collar, yet it and the identity cannot share the same ordered clock under these normal congruences.
 
-## Which integer states can execute both quarter-turn orders? {#ou-registered-quarter-turn-integer-words}
+## Which positive scalar inputs admit both quarter-turn orders? {#ou-registered-quarter-turn-integer-words}
 
 `MODEL` In the tangent frame of the rational right corner $t=m/n$, take primitive Gaussian legs $U=1+i$, $V=1+j$, $X=n+mi$, $Y=n+mj$, with $0<m<n$ coprime and $S=n^2+m^2$. A forward letter multiplies the integer quaternion state on the right. An inverse letter multiplies by the conjugate and divides by the squared norm, checking divisibility in all four coordinates. For a current state $\psi$, integer numerator $G$, positive denominator $p$ and next integer state $z$, one step means $\psi G=pz$. [The original integer right-step relation](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean#L25)
 
@@ -36,7 +36,7 @@ $$
 \frac{D}{S^2}\bigl(S^2,-2mn(n^2-m^2),2mnS,(n^2-m^2)^2\bigr).
 $$
 
-When $S$ is odd, $D$ is even and $D/S^2$ is even. When $S$ is even both $m,n$ are odd and all four components inside the parentheses are even. Thus the first inverse in $A$ succeeds in both cases. For all these slopes, quaternion multiplication gives $D(AB-BA)=2Db(i+aj)$. Both endpoints have scalar part $D(1+a^2)>0$ and squared norm $4D^2$. Since $b>0$, their rays differ. At $t=1/2$ the minimum is $50$ and the endpoints of $AB,BA$ are $(68,16,64,-32)$ and $(68,-64,16,-32)$. Their squared norms are both $10{,}000$ and their rays differ. This minimum is for the two written words on scalar inputs. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [Integer replay on all 1,259 reduced slopes with denominator at most 64](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py)
+When $S$ is odd, $D$ is even and $D/S^2$ is even. When $S$ is even both $m,n$ are odd and all four components inside the parentheses are even. Thus the first inverse in $A$ succeeds in both cases. For all these slopes, quaternion multiplication gives $D(AB-BA)=2Db(i+aj)$. Both endpoints have scalar part $D(1+a^2)>0$ and squared norm $4D^2$. Since $b>0$, their rays differ. At $t=1/2$ the minimum is $50$ and the endpoints of $AB,BA$ are $(68,16,64,-32)$ and $(68,-64,16,-32)$. Their squared norms are both $10{,}000$ and their rays differ. This minimum is for the two written words on scalar inputs. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [Integer replay on all 1,259 reduced slopes with denominator at most 64](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py) Run `python3 registered-quarter-turn-guards.py --max-denominator 64` from the program’s directory to check all 1,259 slopes.
 
 ## Recovering relative signed spin with one axial reading per pair {#ou-axial-paired-signed-spin}
 
@@ -200,7 +200,7 @@ For $\Re s>1$, the Mellin transform $\int_0^\infty S(X)X^{-s-1}\,dX$ equals $\Ga
 
 ## Signed cycle traces under removal of right joins {#ou-projector-cycle-right-join-coarsening}
 
-Let an ordered cycle of unit rays have projectors $P_j=q_jq_j^{\mathsf T}$ and at least three vertices. The trace is the cyclic product of adjacent lift overlaps, including the wrap. Assume all of them are nonzero. Write $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$ and $\tau_{\setminus i}$ for the trace after deleting $P_i$. For the second equality assume both incident leg angles lie in $(0,\\pi/2)$. Cancelling the unaffected factors gives
+Let an ordered cycle of unit rays have projectors $P_j=q_jq_j^{\mathsf T}$ and at least three vertices. The trace is the cyclic product of adjacent lift overlaps, including the wrap. Assume all of them are nonzero. Write $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$ and $\tau_{\setminus i}$ for the trace after deleting $P_i$. For the second equality assume both incident leg angles lie in $(0,\pi/2)$. Cancelling the unaffected factors gives
 
 $$
 \frac{\tau_{\setminus i}}{\tau}

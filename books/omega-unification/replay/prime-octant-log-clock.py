@@ -1,0 +1,623 @@
+"""Check prime-power occupancy and the RH error budget of a norm-five log clock.
+
+All cuts are open on the left and closed on the right. A word is selected by
+its initial phase. The remaining entries describe the same sample after known
+rotor steps and do not require those dilated scales to be prime powers.
+"""
+from argparse import ArgumentParser
+from bisect import bisect_left, bisect_right
+from fractions import Fraction
+from itertools import product
+from math import isqrt
+
+from flint import arb, ctx
+
+ctx.prec = 192
+beta = (arb.pi() - (arb(4)/3).atan()) / (2*arb.pi())
+period = arb(5).log()/beta
+constant = arb(7)/8
+
+
+def floor_certified(value):
+    integer = value.floor().unique_fmpz()
+    assert integer is not None, value
+    return int(integer)
+
+
+def boundaries(scale, length):
+    phases = []
+    for step in range(length):
+        for quarter in range(4):
+            unwrapped = arb(quarter)/4 - step*beta
+            phases.append(unwrapped-floor_certified(unwrapped))
+    phases.sort(key=float)
+    phases.append(arb(1))
+    assert phases[0] == 0
+    assert all(a < b for a,b in zip(phases,phases[1:]))
+    return [scale*(phase*period).exp() for phase in phases]
+
+
+def prime_table(upper):
+    sieve = bytearray([1]) * (upper + 1)
+    sieve[:2] = bytes(2)
+    for p in range(2, isqrt(upper) + 1):
+        if sieve[p]:
+            sieve[p*p::p] = bytes((upper-p*p)//p + 1)
+    return sieve
+
+
+def prime_power_sample(scale):
+    maximum = floor_certified(scale*period.exp())
+    prime = prime_table(maximum)
+    samples = []
+    for p in range(2,maximum+1):
+        if prime[p]:
+            n = p
+            while n<=maximum:
+                if n>scale:
+                    samples.append((n,p))
+                n *= p
+    return sorted(samples)
+
+
+def occupied_range(scale, last_full, missing, expected_count):
+    observations = prime_power_sample(scale)
+    samples = [n for n,_ in observations]
+    assert len(samples) == expected_count
+    for length in (last_full,last_full+1):
+        cuts = [floor_certified(v) for v in boundaries(scale,length)]
+        indices = [bisect_right(samples,x) for x in cuts]
+        empty = [(a+1,b) for a,b,l,r in zip(cuts,cuts[1:],indices,indices[1:]) if l==r]
+        assert empty == ([] if length==last_full else [missing])
+    cuts = boundaries(scale,last_full)
+    offsets = [bisect_right(samples,floor_certified(x)) for x in cuts]
+    masses = [sum((arb(p).log()/n for n,p in observations[i:j]),arb(0))
+              for i,j in zip(offsets,offsets[1:])]
+    total_mass = sum(masses,arb(0))
+    differences = [mass/total_mass - (b/a).log()/period
+                   for a,b,mass in zip(cuts,cuts[1:],masses)]
+    variation = sum(map(abs,differences),arb(0))/2
+    lower,upper = ("0.03443967","0.03443968") if scale==5000 else ("0.05313861","0.05313863")
+    assert arb(lower)<variation<arb(upper)
+    print("Measured probability TV at length",last_full,variation.str(14))
+    print(scale,expected_count,"prime powers;",4*last_full,"occupied words at length",last_full,
+          "; first missing integer interval",missing)
+
+
+
+def higher_power_only_cells(scale, length, primes, higher_powers):
+    """Return cells containing prime powers but no prime from the same sample."""
+    cuts = [floor_certified(x) for x in boundaries(scale, length)]
+    cells = []
+    for left, right in zip(cuts, cuts[1:]):
+        if bisect_right(primes, left) != bisect_right(primes, right):
+            continue
+        start = bisect_right(higher_powers, left)
+        end = bisect_right(higher_powers, right)
+        if start < end:
+            cells.append((left + 1, right, higher_powers[start:end]))
+    return cells
+
+
+def distinguish_prime_powers(scale, first_length, expected_cell):
+    sample = prime_power_sample(scale)
+    primes = [n for n, p in sample if n == p]
+    higher_powers = [n for n, p in sample if n != p]
+    # Each step refines every cell. Its child containing a higher power retains
+    # the absence of primes, so checking adjacent lengths establishes firstness.
+    assert not higher_power_only_cells(scale, first_length - 1, primes, higher_powers)
+    assert higher_power_only_cells(scale, first_length, primes, higher_powers) == [expected_cell]
+    print(scale, "first cell with only higher powers at length", first_length, expected_cell)
+
+
+def prime_weight_lower_bound(left, right, mangoldt_lower):
+    # For each j >= 2, at most 1 + (right-left)/(j left^(1-1/j)) integer
+    # jth roots contribute. Each contributes at most log(right)/j.
+    log_right = right.log()
+    higher_weight = log_right * (
+        (right - left) / left.sqrt() + (log_right / arb(2).log()).log()
+    )
+    return mangoldt_lower - higher_weight
+
+
+def rh_lower_masses(scale,length, primes_only=False):
+    cuts = boundaries(scale,length)
+    errors = [constant*x.sqrt()*x.log()**2 for x in cuts]
+    bounds = []
+    for a, b, error_a, error_b in zip(cuts, cuts[1:], errors, errors[1:]):
+        lower = b - a - error_a - error_b
+        if primes_only:
+            lower = prime_weight_lower_bound(a, b, lower)
+        bounds.append(lower)
+    return bounds
+
+
+def check_last_prime_witness():
+    scale, length = 10**12, 478
+    cuts = boundaries(scale, length)
+    lower = rh_lower_masses(scale, length, primes_only=True)
+    undecided = [i for i, value in enumerate(lower) if not value > 0]
+    assert len(undecided) == 1
+    index = undecided[0]
+    prime = 1960285590217
+    assert cuts[index] < prime <= cuts[index + 1]
+    assert all(prime % divisor for divisor in range(2, isqrt(prime) + 1))
+    print("1911 length-478 cells pass the prime weight bound; the last contains", prime)
+
+
+def verify():
+    occupied_range(5000,92,(7130,7147),39578)
+    occupied_range(10000,329,(12856,12888),74751)
+    for scale,last_full in ((10**6,2),(10**8,7),(10**10,83),(10**12,477)):
+        assert all(x>0 for x in rh_lower_masses(scale,last_full))
+        assert any(x<0 for x in rh_lower_masses(scale,last_full+1))
+        print(scale,"endpoint bounds certify all",4*last_full,"words at length",last_full)
+    check_last_prime_witness()
+    distinguish_prime_powers(5000, 457, (6230, 6245, [79**2]))
+    distinguish_prime_powers(10000, 335, (12166, 12196, [23**3]))
+    prime_bounds = rh_lower_masses(10**12, 477, primes_only=True)
+    assert all(amount > 267496534 for amount in prime_bounds)
+    print("All 1908 length-477 cells have prime log weight above 267496534.")
+    assert arb("4.56686463") < period < arb("4.56686464")
+
+
+def integer_cuts(scale, length):
+    """Use right-closed intervals, including a boundary atom in the preceding cell."""
+    return [floor_certified(end) for end in boundaries(scale, length)]
+
+
+def weight_prefix(cuts):
+    """Cumulative von Mangoldt log mass and support count on (cuts[0], cuts[-1]]."""
+    assert all(a < b for a, b in zip(cuts, cuts[1:]))
+    upper = cuts[-1]
+    sieve = prime_table(upper)
+    mass = [arb(0) for _ in cuts]
+    count = [0] * len(cuts)
+    p = sieve.find(b"\x01", 2)
+    while p != -1:
+        weight = arb(p).log()
+        n = p
+        while n <= upper:
+            if n > cuts[0]:
+                cell = bisect_left(cuts, n)
+                mass[cell] += weight/n
+                count[cell] += 1
+            n *= p
+        p = sieve.find(b"\x01", p+1)
+    for i in range(1, len(cuts)):
+        mass[i] += mass[i-1]
+        count[i] += count[i-1]
+    return {cut: (value, total) for cut, value, total in zip(cuts, mass, count)}
+
+
+def folded_distribution(cuts, prefix):
+    initial, final = prefix[cuts[0]], prefix[cuts[-1]]
+    total = final[0] - initial[0]
+    weights = [(prefix[b][0]-prefix[a][0])/total for a, b in zip(cuts, cuts[1:])]
+    return weights, final[1]-initial[1]
+
+
+def verify_two_turns():
+    # Bounds for the reported decimals, expressed as integer billionths.
+    expected = {1: (500381601, 923879532), 8: (502425242, 997484208),
+                32: (507687399, 999819918), 92: (517473565, 999987677),
+                93: (517510537, 999987677)}
+    lengths = tuple(expected)
+    scales = (arb(5000), 5000*period.exp())
+    grids = [integer_cuts(scale, lengths[-1]) for scale in scales]
+    assert grids[0][-1] == grids[1][0]
+    prefix = weight_prefix(grids[0] + grids[1][1:])
+    for length in lengths:
+        first, first_count = folded_distribution(integer_cuts(scales[0], length), prefix)
+        second, second_count = folded_distribution(integer_cuts(scales[1], length), prefix)
+        success = arb(1)/2 + sum((abs(x-y) for x,y in zip(first,second)), arb(0))/4
+        endpoints = boundaries(arb(1), length)
+        gaps = [(b/a).log()/period for a,b in zip(endpoints,endpoints[1:])]
+        # Some geometric gaps tie. A hull of the largest lower and upper endpoints
+        # encloses the maximum even when no comparison can resolve those ties.
+        longest = gaps[0]
+        for gap in gaps[1:]:
+            longest = longest.max(gap)
+        margin = (arb.pi()*longest/2).cos()
+        assert (first_count, second_count) == (39578, 2753443)
+        for value, floor in zip((success, margin), expected[length]):
+            assert floor < value * 10**9 < floor + 1
+        print(length, first_count, second_count, success.str(13), margin.str(13))
+
+
+def native_seed_outputs():
+    """Return twice the signed quaternions obtained at the identity."""
+    trigrams = list(product((-1, 1), repeat=3))
+    outputs = []
+    for x, y, z in trigrams:
+        for a, b, c in trigrams:
+            # (1,x,y,z)(1,-a,-b,-c), before division by four.
+            raw = (1+x*a+y*b+z*c, x-a-y*c+z*b, y-b-z*a+x*c, z-c-x*b+y*a)
+            assert all(component % 2 == 0 for component in raw)
+            outputs.append(tuple(component//2 for component in raw))
+    return outputs
+
+
+def prime_power_base(value):
+    """Trial division suffices for the short intervals adjoining the bisectors."""
+    if value < 2:
+        return None
+    for divisor in range(2, isqrt(value)+1):
+        if value % divisor == 0:
+            while value % divisor == 0:
+                value //= divisor
+            return divisor if value == 1 else None
+    return value
+
+
+def verify_native_references():
+    outputs = native_seed_outputs()
+    axes = {tuple(sign*2 if j == axis else 0 for j in range(4))
+            for axis in range(4) for sign in (-1, 1)}
+    halves = set(product((-1, 1), repeat=4))
+    complete = set(outputs) | {tuple(-x for x in r) for r in outputs}
+    assert len(outputs) == 64 and len(set(outputs)) == 23
+    assert complete == axes | halves
+    assert complete - set(outputs) == {(-2, 0, 0, 0)}
+    assert sum(r in axes for r in outputs) == 32
+    print("64 addresses, 23 outputs, 24 after calibrated sign reversal")
+
+    # Both mounted arcs have cos(delta)=24/25, sin(delta)=7/25.
+    # The tangent is v/(k sqrt(2)); the midpoint is (1,1,0,0)/sqrt(2).
+    for k, v, targets in (
+        (1, (1, -1, 0, 0), (Fraction(289, 1250), Fraction(288, 625))),
+        (3, (1, -1, 4, 0), (Fraction(169, 450), Fraction(169, 450))),
+    ):
+        ends = [tuple(24*k*m + sign*7*t for m, t in zip((1, 1, 0, 0), v))
+                for sign in (-1, 1)]
+        for library, expected in zip((axes, complete), targets):
+            numerator = max(min(sum(x*y for x, y in zip(r, end)) for end in ends)
+                            for r in library)
+            assert numerator > 0 and Fraction(numerator**2, 5000*k*k) == expected
+
+    # A balanced tangent at a least favorable midpoint has rational projective endpoints.
+    endpoints = ((3, 2, 1, 0), (2, 3, -1, 0))
+    assert all(sum(x*x for x in point) == 14 for point in endpoints)
+    readings = [min(sum(x*y for x, y in zip(reference, point)) for point in endpoints)
+                for reference in complete]
+    best = max(readings)
+    assert best > 0 and Fraction(best*best, 4*14) == Fraction(2, 7)
+    assert readings.count(best) == 6
+    print("Global equality witness: six references attain squared margin 2/7")
+
+    scale = arb(5000)
+    neighbors = ((15649, 15661), (153623, 153641), (1507211, 1507229), (14786221, 14786227))
+    for turn in (0, 1):
+        distances = []
+        for quarter in (1, 3):
+            center = scale * (period*(turn + arb(quarter)/4)).exp()
+            below = floor_certified(center)
+            assert below < center < below+1
+            above = below+1
+            while prime_power_base(below) is None:
+                below -= 1
+            while prime_power_base(above) is None:
+                above += 1
+            assert scale*(period*turn).exp() < below < above < scale*(period*(turn+1)).exp()
+            assert (below, above) == neighbors[2*turn + quarter//2]
+            distances.extend([((center/below).log()/period, below),
+                              ((above/center).log()/period, above)])
+            print("Turn", turn, "quarter", quarter, "adjacent prime powers", below, above)
+        gap, witness = min(distances, key=lambda pair: float(pair[0]))
+        assert all(gap < other for other, sample in distances if sample != witness)
+        angle = arb.pi()*gap
+        margin = (angle.cos()+angle.sin())/arb(2).sqrt()
+        assert witness == (15661, 14786221)[turn]
+        rounded = (707116254243, 707106784384)[turn]
+        assert rounded < margin*10**12 < rounded+1
+        print("Worst-sample native margin", margin.str(15), "at", witness)
+
+
+def verify_block_clock():
+    """Compare emitted-symbol counts for a quarter partition with skipped ticks."""
+    first = arb(1)/2 - beta  # record (0,1) emits MM
+    second = beta - arb(1)/4  # record (0,2) emits S
+    mean_length = 2*first + second
+    fraction = 2*first/mean_length
+    assert arb("0.74240291") < fraction < arb("0.74240292")
+
+    scale = 5000
+    cuts = [floor_certified(arb(scale)*(phase*period).exp())
+            for phase in (arb(0), first, arb(1)/4)]
+    assert cuts == [5000, 9810, 15660]
+    samples = prime_power_sample(scale)
+    masses = [sum((arb(p).log()/n for n, p in samples if left < n <= right), arb(0))
+              for left, right in zip(cuts, cuts[1:])]
+    observed = 2*masses[0]/(2*masses[0]+masses[1])
+    assert arb("0.74314597") < observed < arb("0.74314598")
+    print("Mystic-label fraction by emitted counts:", fraction.str(16))
+    print("Measured prime-power-weighted fraction at 5000:", observed.str(16))
+
+    large_scale = arb(10**12)
+    error_rate = constant * large_scale.log()**2 / large_scale.sqrt()
+    first_error, second_error = [error_rate*(2/period+cell) for cell in (first, second)]
+    lower_length = mean_length - 2*first_error - second_error
+    assert lower_length > 0
+    error_bound = (2*(1-fraction)*first_error + fraction*second_error)/lower_length
+    assert arb("0.00118431") < error_bound < arb("0.00118432")
+    print("Certified error bound at 10^12:", error_bound.str(16))
+
+
+def verify_memory_clock():
+    """Compare a toggled event bit on one trajectory and on independent samples."""
+    length = arb(1)/2 - beta
+    assert arb(1)/4 < beta < arb(1)/2 and 2*beta > arb(1)/2
+    tick_frequency = length / 2
+    assert arb("0.07379180") < tick_frequency < arb("0.07379181")
+
+    scale = 5000
+    samples = prime_power_sample(scale)
+    left = 5*scale
+    right = floor_certified(scale*(period/2).exp())
+    assert (left, right) == (25000, 49051)
+    event = [(n, p) for n, p in samples if left < n <= right]
+    assert len(event) == 2293 and (event[0][0], event[-1][0]) == (25013, 49043)
+    # Compare the interval shortcut with an independently initialized observer.
+    scale_ticks = [scale]
+    while scale_ticks[-1] <= samples[-1][0]:
+        scale_ticks.append(5*scale_ticks[-1])
+    by_initial_bit = [[], []]
+    for n, _ in samples:
+        phase = (arb(n)/scale).log()/period
+        previous = (-floor_certified(-4*(phase-beta))-1) % 4
+        current = (-floor_certified(-4*phase)-1) % 4
+        if (previous, current) == (0, 1):
+            tick = bisect_right(scale_ticks, n) - 1
+            for initial in (0, 1):
+                if (tick + initial) % 2 == 1:
+                    by_initial_bit[initial].append(n)
+    assert by_initial_bit == [[n for n, _ in event], []]
+    mass = sum((arb(p).log()/n for n, p in event), arb(0))
+    total = sum((arb(p).log()/n for n, p in samples), arb(0))
+    share = mass / total
+    assert arb("0.14727325") < share < arb("0.14727326")
+    print("Tick frequency for the quarter pair and a specified bit:", tick_frequency.str(16))
+    print("First-turn weight share at 5000:", share.str(16), "from", len(event), "prime powers")
+
+    large_scale = arb(10**12)
+    rate = constant * large_scale.log()**2 / large_scale.sqrt()
+    interval_error = rate * (2/period + length)
+    total_error = rate * (2/period + 1)
+    assert total_error < 1
+    bound = (interval_error + length*total_error) / (1-total_error)
+    assert arb("0.00053343") < bound < arb("0.00053344")
+    print("Error bound at 10^12 for the chosen initialization:", bound.str(16))
+
+    # Compare both bit preparations over many complete turns from the fixed scale.
+    p, q = 1345, 948
+    assert 1/(2*beta) - arb(p)/q > -arb(1)/q**2
+    assert 1/(2*beta) - arb(p)/q < arb(1)/q**2
+    log_scale = arb(scale).log()
+    ratio = (-period/2).exp()
+    tail = (log_scale**2/(1-ratio)
+            + 2*log_scale*period*ratio/(1-ratio)**2
+            + period**2*ratio*(1+ratio)/(1-ratio)**3)/arb(scale).sqrt()
+    event_budget = constant*(2/period+length)*tail
+    total_budget = constant*(2/period+1)*tail
+    assert total_budget < q
+    long_error = length/q + (event_budget+length*total_budget)/(q-total_budget)
+    assert arb("0.00113458") < long_error < arb("0.00113459")
+    print("Error for either bit after 948 turns at scale 5000:", long_error.str(16))
+
+
+def verify_transport_reset():
+    """Reset the transverse tangent before 17 ticks at each sampled log phase."""
+    # Each positive detour selects an arc (left, right] in initial phase.
+    ticks = 17
+    endpoints = []
+    for step in range(1, ticks + 1):
+        for point, jump in (((1-step)*beta, 1), (arb(1)/2-step*beta, -1)):
+            endpoints.append((point-floor_certified(point), jump))
+    endpoints.sort(key=lambda pair: float(pair[0]))
+    assert endpoints[0][0] == 0 and endpoints[0][1] == 1
+    assert all(left[0] < right[0] and left[1] == -right[1]
+               for left, right in zip(endpoints, endpoints[1:]))
+    assert endpoints[-1][1] == -1
+
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    length = [arb(0) for _ in range(4)]
+    weight = [arb(0) for _ in range(4)]
+    counts = [0] * 4
+    edges = [point for point, _ in endpoints] + [arb(1)]
+    for left, right in zip(edges, edges[1:]):
+        midpoint = (left + right)/2
+        detours = 0
+        for step in range(1, ticks + 1):
+            phase = midpoint + step*beta
+            phase -= floor_certified(phase)
+            detours += int(beta < phase <= arb(1)/2)
+        assert detours in (2, 3)
+        start, stop = [bisect_right(numbers, floor_certified(5000*(u*period).exp()))
+                       for u in (left, right)]
+        length[detours] += right-left
+        weight[detours] += sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+        counts[detours] += stop-start
+    assert counts == [0, 0, 19685, 19893]
+    share = weight[3]/sum(weight)
+    assert arb("0.510261102126") < share < arb("0.510261102127")
+    continuous = ticks*(arb(1)/2-beta)-2
+    assert (length[3]-continuous).contains(0)
+    print("17-step reset counts for the four tangent directions:", counts)
+    print("Three-detour weight and phase shares:", share.str(15), continuous.str(15))
+
+    scale = arb(10**12)
+    rate = constant*scale.log()**2/scale.sqrt()
+    total_error = rate*(2/period+1)
+    numerator_error = rate*(2*ticks/period+continuous)
+    assert total_error < 1
+    error = (numerator_error+continuous*total_error)/(1-total_error)
+    assert arb("0.00580793") < error < arb("0.00580794")
+    print("Bound on the three-detour share error at 10^12:", error.str(15))
+
+    even_denominator = 262624
+    displacement = abs(beta - arb(92553)/even_denominator)
+    central_share = 1 - even_denominator**2*displacement/2
+    assert arb("0.7600420010") < central_share < arb("0.7600420011")
+    print("Central phase share at the 262624-tick reset:", central_share.str(16))
+
+    # All native scalar overlaps use doubled integer coordinates.
+    raw = native_seed_outputs()
+    references = set(raw) | {tuple(-v for v in item) for item in raw}
+    assert len(references) == 24
+    assert all(len({r[2], r[3], -r[2], -r[3]}) <= 3 for r in references)
+    # The unrestricted analyzer (j+3k)/sqrt(10) has four equally spaced scores.
+    scores = sorted((1, 3, -1, -3))
+    assert all(right-left == 2 for left, right in zip(scores, scores[1:]))
+    assert 1**2 + 3**2 == 10
+
+
+def tangent_histograms(ticks):
+    """Visit every initial-phase cell, including its right endpoint."""
+    cuts = []
+    residues = [0] * 4
+    detours = 0
+    for step in range(1, ticks + 1):
+        for point, jump in (((1-step)*beta, 1), (arb(1)/2-step*beta, -1)):
+            cuts.append((point-floor_certified(point), step, jump))
+        phase = step*beta
+        phase -= floor_certified(phase)
+        # At initial phase zero, the very first arrival is on the excluded edge.
+        if step > 1:
+            if beta < phase < arb(1)/2:
+                detours += 1
+            else:
+                assert phase < beta or phase > arb(1)/2
+        residues[detours % 4] |= 1 << (step-1)
+
+    cuts.sort(key=lambda item: float(item[0]))
+    right_ends = [point for point, _, _ in cuts[1:]] + [arb(1)]
+    assert cuts[0][0] == 0 and cuts[0][1:] == (1, 1)
+    all_ticks = (1 << ticks)-1
+    original = residues.copy()
+    for (left, step, jump), right in zip(cuts, right_ends):
+        assert left < right
+        # Crossing this cut shifts the sheet at every time from 'step' onwards.
+        prefix = (1 << (step-1))-1
+        suffix = all_ticks ^ prefix
+        residues = [(residues[r] & prefix) | (residues[(r-jump) % 4] & suffix)
+                    for r in range(4)]
+        yield right, tuple(group.bit_count() for group in residues)
+    assert residues == original
+
+
+def verify_observation_window():
+    """Uniformly sample one of M consecutive observation times after a reset."""
+    for ticks, expected in [(64, Fraction(23, 64)), (256, Fraction(21, 128)),
+                            (1024, Fraction(79, 1024)), (4096, Fraction(231, 4096)),
+                            (16384, Fraction(351, 8192))]:
+        largest = 0
+        for _, histogram in tangent_histograms(ticks):
+            difference = sum(abs(4*n-ticks) for n in histogram)
+            largest = max(largest, difference)
+        distance = Fraction(largest, 8*ticks)
+        assert distance == expected
+        print(f"{ticks} equally likely observation times: maximum TV = {distance}")
+
+    ticks = 4096
+    scale = 5000
+    data = prime_power_sample(scale)
+    assert len(data) == 39578
+    numbers = [n for n, _ in data]
+    masses = [arb(0)] * 4
+    stop = 0
+    for right, counts in tangent_histograms(ticks):
+        start = stop
+        end = floor_certified(scale*(right*period).exp())
+        stop = bisect_right(numbers, end)
+        weight = sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+        for r in range(4):
+            masses[r] += counts[r]*weight
+    assert stop == len(data)
+    total = sum(masses)
+    shares = [mass/total for mass in masses]
+    distance = sum(abs(share-arb(1)/4) for share in shares)/2
+    assert arb("0.001097946492217") < distance < arb("0.001097946492219")
+    print("4096-tick window, prime-power shares at 5000:",
+          [share.str(15) for share in shares])
+    print("4096-tick window, prime-power TV:", distance.str(15))
+
+    # Condition on the two powers 5X and 25X, with X=5^6. Their weight ratio is 5:1.
+    # Their phases differ by a single clock tick. Count their two parities directly.
+    assert 2*beta < 1
+    first_counts = [0] * 4
+    moves = [0] * 4
+    sheets = [0, 0]
+    for tick in range(1, ticks+1):
+        for seed in (0, 1):
+            arrival = (tick+seed+1)*beta
+            arrival -= floor_certified(arrival)
+            if beta < arrival < arb(1)/2:
+                sheets[seed] = (sheets[seed]+1) % 4
+            else:
+                assert arrival < beta or arrival > arb(1)/2
+        first, second = sheets
+        first_counts[first] += 1
+        assert second in (first, (first+1) % 4)
+        moves[first] += int(first != second)
+    first_even = moves[0]+moves[2]
+    second_even = moves[1]+moves[3]
+    both_even = first_counts[0]+first_counts[2]-first_even
+    both_odd = first_counts[1]+first_counts[3]-second_even
+    assert (both_even, first_even, second_even, both_odd) == (1672, 303, 303, 1818)
+    agreeing = both_even+both_odd
+    for selected_second in (first_even, second_even):
+        fill = (Fraction(ticks, 6)-selected_second)/agreeing
+        assert 0 <= fill <= 1
+    minimum = Fraction(both_even, ticks)
+    maximum = Fraction(ticks-both_odd, ticks)
+    independent = Fraction(6*both_even + 5*first_even + second_even, 6*ticks)
+    print("Two prime powers, even outcomes (minimum, independent, maximum):",
+          minimum, independent, maximum)
+
+    # Every choice on the disagreement ticks leaves enough slack to fill the seed quota.
+    assert sum(moves) <= Fraction(ticks, 6) <= ticks-sum(moves)
+    largest = 0
+    for transfers in product(*[(0, count) for count in moves]):
+        counts = [first_counts[r]-transfers[r]+transfers[r-1] for r in range(4)]
+        largest = max(largest, sum(abs(4*count-ticks) for count in counts))
+    assert first_counts == [982, 1066, 993, 1055] and moves == [152, 152, 151, 151]
+    assert Fraction(largest, 8*ticks) == Fraction(47, 512)
+    print("Two prime powers, first-seed counts and directional disagreements:",
+          first_counts, moves)
+    print("Two prime powers, largest TV over all couplings:",
+          Fraction(largest, 8*ticks))
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions to check the interval certificates.")
+    parser = ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--native-references", action="store_true",
+                       help="check finite gate outputs and prime-power bisector margins")
+    modes.add_argument("--two-turns", action="store_true",
+                        help="check sheet classification and signed-reference margins on two turns")
+    modes.add_argument("--block-clock", action="store_true",
+                       help="check variable output lengths on the octant clock")
+    modes.add_argument("--finite-memory", action="store_true",
+                       help="check a stateful clock on the trajectory and at prime powers")
+    modes.add_argument("--transport-reset", action="store_true",
+                       help="check a transverse tangent reset before each prime-power sample")
+    modes.add_argument("--observation-window", action="store_true",
+                       help="check tangent shares over consecutive observation times")
+    args = parser.parse_args()
+    if args.native_references:
+        verify_native_references()
+    elif args.observation_window:
+        verify_observation_window()
+    elif args.transport_reset:
+        verify_transport_reset()
+    elif args.finite_memory:
+        verify_memory_clock()
+    elif args.block_clock:
+        verify_block_clock()
+    elif args.two_turns:
+        verify_two_turns()
+    else:
+        verify()

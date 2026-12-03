@@ -571,6 +571,8 @@ $$
 
 ### 两槽边缘相同的 TFT 三元奇偶读出 {#ou-ordered-tft-parity}
 
+任意已知轴角下的读出增益、完整奇偶保真条件及四分之一转角的自适应有限风险，见[旋转轴与奇偶保真](appendix-g-tft-rotation-parity.md#ou-tft-rotation-parity)。
+
 `MODEL / ARGUED` 三个原始槽中，任意两个都可以完全不含奇偶信息，而固定前向积 $XY^{-1}Z$ 的一次有向 $j$ 轴测量精确恢复三符号之积。下面给出三个相连的结论：这一读出可由固定六条双侧整除规则精确实现；八种输入的径向范数日志相同；在明确的素数相位随机制备下，完整调用的最佳有限风险等于一个有偏符号实验，其固定误差调用数为 $\Theta(\log^2 T)$。这里沿用球面探针和精确算术模型，所有坐标均在共同登记的定向标架中比较。
 
 **源槽与有向读出。** 固定潜在奇偶 $t\in\{\pm1\}$，独立抽取公平掩码 $\epsilon_1,\epsilon_2$，再置 $\epsilon_3=t\epsilon_1\epsilon_2$。三个原始标号槽为
@@ -691,6 +693,245 @@ $$
 充分预算向上取整。因 $-\log(1-\mu^2)\sim\mu^2$，最少调用数为 $\Theta(\mu^{-2})=\Theta(\log^2 T)$，后一个等号针对固定素数和 $T\to\infty$。有限高度必须使用实际 $c_p(T)$：$\mu=0$ 时任意预算风险均为 $1/2$；$\mu=1$ 时一次调用完美；零调用始终风险 $1/2$。当 $0<\mu<1$ 时有限预算不可能零误差，因为两种位串律都有全支撑；目标误差至少 $1/2$ 则无需调用。
 
 前文 (OM9)–(OM14) 的独立槽实验以及[第 15.5 节的独立 TFT 三槽三阶偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)仍适用于各自的独立制备接口。这里的联合制备把相位偏置放入三符号奇偶相关，同时保持全部二槽边缘均匀；直接证明的乘积读出和条件模拟器给出其有限风险。模拟与提取正是 [Wilde–Berta–Hirche–Kaur 第 VII.2 节式 (239)–(240) 与定义 36](https://arxiv.org/html/1808.01498#S7.SS2)所述的环境参数化与可提取环境结构：本例的经典环境就是奇偶位，$j$ 探针提取它。具体三元乘积与六规则编码的证明已在本节给出。六条规则使用带符号轴旋转器和含未读字的输入编码；球面探针、共同标架、精确制备、隐藏控制及每次完整调用都是本模型的资源。这一构造的证据等级为 `MODEL / ARGUED`。
+
+### 随高度增长的素数集与尖锐奇偶校准 {#ou-ordered-growing-prime-calibration}
+
+`MODEL / ARGUED` 在上节的完整独立乘积接口中，让控制的素数集随零点高度增长，可以把固定素数的 $1/\log T$ 偏差提高到 $\sqrt{2/\pi}\,\log\log T/\log T$。下面在一个明确的有界、Haar 均值为零的傅里叶类中证明此系数最优，并给出达到同一渐近系数的直接制备。它沿用[六素数窄窗的平滑方法](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)与[随高度收窄的费耶尔快门](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters)，同时控制增长的维数和频带。
+
+**允许的类与结论。** 所有对数均为自然对数，$T$ 充分大。令
+
+$$
+H=\lfloor\log\log T\rfloor,\qquad
+Y=\left\lfloor\frac{\log T}{20H}\right\rfloor,\qquad
+\mathcal P=\{p\text{ 为素数}:p\le Y\},\qquad d=|\mathcal P|.
+$$
+
+在角环面 $(\mathbb R/2\pi\mathbb Z)^d$ 上使用归一化 Haar 测度 $d\theta$。令 $\mathcal C_T$ 为实三角多项式组成的类，满足 $\|f\|_\infty\le1$、$\int f\,d\theta=0$，且每个傅里叶模态 $m$ 满足所有坐标 $|m_p|<H$。记
+
+$$
+\mu_T(f)=\frac1{N(T)}\sum_{0<\gamma\le T}
+ f((\gamma\log p)_{p\in\mathcal P}),\qquad
+A_T=\max_{f\in\mathcal C_T}|\mu_T(f)|,
+$$
+
+其中正纵坐标按解析重数计数。这个有限维类闭且有界，因而紧致；线性泛函 $\mu_T$ 连续，最大值确实取到。冻结经典 RH [@thm-ou-ch03-imported-rh] 和下面的一致估计给出
+
+$$
+\begin{aligned}
+A_T&=\frac{\sqrt{2/\pi}\,\log Y+O(1)}{\log T}
+\sim\sqrt{\frac2\pi}\frac{\log\log T}{\log T},\\
+\log Y&=\log\log T-\log\log\log T-\log20+o(1).
+\end{aligned}
+$$
+
+因此加性精度也确定了 $\log\log\log T/\log T$ 项的系数为 $-\sqrt{2/\pi}$。最优性限定在 $\mathcal C_T$ 和上节规定的制备、隐藏记录与完整调用接口中。
+
+每次独立重抽 $0<\gamma\le T$，给定固定假设 $h\in\{\pm1\}$，制备符号 $\tau$ 使
+
+$$
+\mathbb E[\tau\mid\gamma,h]=h f((\gamma\log p)_p).
+$$
+
+再抽两个独立公平掩码，与 $\gamma,h,\tau$ 及偏移独立，令 $\epsilon_3=\tau\epsilon_1\epsilon_2$，执行上节同一个 $XY^{-1}Z$。因此给定高度与假设，任意两槽的联合律仍然均匀。制备高度、偏移、符号标签与控制记录均隐藏；读出仍为定向 $j$ 探针。若 $n_\delta(T)$ 是等先验错误率不超过固定 $\delta\in(0,1/2)$ 所需的最少完整调用数，允许每次根据过去的观测经典自适应选择 $f\in\mathcal C_T$，则
+
+$$
+n_\delta(T)\sim\frac\pi2[\Phi^{-1}(1-\delta)]^2
+ \left(\frac{\log T}{\log\log T}\right)^2,
+$$
+
+其中 $\Phi$ 为标准正态分布函数。以下依次证明一致算术校准、匹配制备与调用常数。
+
+**增长频带上的一致陆道估计。** 令
+
+$$
+M=\exp\!\left((H-1)\sum_{p\le Y}\log p\right),\qquad
+D=(2H-1)^d.
+$$
+
+标准切比雪夫界 $\sum_{p\le Y}\log p\le2Y$（充分大 $Y$）给出 $M\le T^{1/10}$。由 $d\le Y$，有 $\log D\le Y\log(2H-1)=o(\log T)$，即 $D=T^{o(1)}$。对任意非零模态，必要时取共轭，将频率写成 $x=\prod p^{m_p}=A/B>1$，其中 $A,B$ 互素且均不超过 $M$。唯一分解保证 $x\ne1$。
+
+取离 $x$ 最近的素数幂 $q$。当 $x\ge2$ 时，相邻的 $2$ 的幂提供距离至多 $x/2$ 的候选；当 $1<x<2$ 时取 $q=2$。所以最近的 $q$ 总在 $[x/2,2x]$。若 $x\ne q$，整数差给出
+
+$$
+|x-q|\ge B^{-1},\qquad
+|\log(x/q)|\ge\frac{|x-q|}{2x}\ge\frac1{2A},\qquad
+\log x\ge\frac1A.
+$$
+
+在 [C.1 的尖截断公式](appendix-c.md#尖截断的陆道和)中用 RH 写 $x^\rho=\sqrt x\,e^{i\gamma\log x}$。除以 $\sqrt x$ 后，公式本身的两项余量由 $\sqrt x\le\sqrt{AB}$、$1/(\sqrt x\log x)\le\sqrt{AB}$ 控制。非共振时，再用 $|J_T(v)|\le2/|v|$ 和 $\Lambda(q)\le\log(2x)$ 控制保留的近频项。因此对整个频带一致有
+
+$$
+\sum_{0<\gamma\le T}e^{i\gamma\log x}
+=-\frac{T}{2\pi}\frac{\Lambda(x)}{\sqrt x}
+ +O\!\left(\sqrt{AB}\log^2(3T)\right),
+$$
+
+这里 $\Lambda(x)=0$，除非 $x$ 本身为整数素数幂。共振时 $q=x$、$J_T(0)=T$，余量同样成立。所用主文献是 [Ford–Soundararajan–Zaharescu，(1.6)，第 4 页](https://arxiv.org/pdf/0805.2745#page=4)；C.1 给出这里使用的一致形式。唯一分解使共振模态恰为 $\pm k e_p$，其中 $e_p$ 是素数 $p$ 的坐标向量，$1\le k<H$。
+
+每个傅里叶系数的绝对值至多为 $1$。把至多 $D$ 个模态求和，再除以 $N(T)\asymp T\log T$，总余量为 $O(DM\log^2(3T)/N(T))=O(T^{-1/2})$（充分大 $T$），对 $f\in\mathcal C_T$ 一致。以 $\langle f,g\rangle=\int fg\,d\theta$ 记实配对，得到
+
+$$
+\begin{aligned}
+\mu_T(f)&=-\frac{T}{2\pi N(T)}\langle f,G_Y\rangle+O(T^{-1/2}),\\
+G_Y(\theta)&=2\sum_{p\le Y}\log p\sum_{k\ge1}p^{-k/2}\cos(k\theta_p),\\
+F_Y(\theta)&=2\sum_{p\le Y}\frac{\log p}{\sqrt p}\cos\theta_p.
+\end{aligned}
+$$
+
+$G_Y$ 中 $k\ge H$ 的项与 $f$ 正交。各素数坐标和各谐波的正交性给出
+
+$$
+\|G_Y-F_Y\|_2^2
+=2\sum_{p\le Y}\frac{(\log p)^2}{p(p-1)}=O(1).
+$$
+
+右侧的无穷级数收敛。因此 $|\langle f,G_Y\rangle|\le\int|F_Y|\,d\theta+O(1)$，常数不随维数增长。
+
+**绝对矩与匹配的费耶尔制备。** Haar 下各 $\Theta_p$ 独立且均匀。中心化独立项 $X_p=2(\log p)/\sqrt p\cos\Theta_p$ 的总方差为
+
+$$
+\sigma_Y^2=2\sum_{p\le Y}\frac{(\log p)^2}{p},\qquad
+\sum_p\mathbb E|X_p|^3<\infty.
+$$
+
+三阶矩的收敛由与 $\sum_{r\ge2}(\log r)^3/r^{3/2}<\infty$ 比较得到。为得到加性而非相对误差，以独立中心高斯变量 $Z_p$ 逐项替换 $X_p$，保持各自方差。$Z_p$ 的三阶绝对矩之和也有限。函数 $g(s)=\sqrt{1+s^2}$ 的三阶导数一致有界，且 $0\le g(s)-|s|\le1$。每次对其余独立项之和条件化，作二阶 Taylor 展开；均值、方差项相消，余量至多为 $\|g'''\|_\infty(\mathbb E|X_p|^3+\mathbb E|Z_p|^3)/6$。求和后误差为 $O(1)$。高斯和的绝对矩因此给出
+
+$$
+\int|F_Y|\,d\theta=\sqrt{\frac2\pi}\,\sigma_Y+O(1).
+$$
+
+这里所需的 Mertens 和可由初等恒等式复核。令 $\psi(n)=\sum_{r\le n}\Lambda(r)=O(n)$。由 $\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor=\log(n!)$，除以 $n$，用切比雪夫界控制取整误差并用 Stirling 公式，得 $\sum_{r\le n}\Lambda(r)/r=\log n+O(1)$。指数至少为二的素数幂贡献总和有界，故 $S(y)=\sum_{p\le y}\log p/p=\log y+O(1)$。分部求和给出
+
+$$
+\begin{aligned}
+\sigma_Y^2
+&=2\log Y\,S(Y)-2\int_2^Y\frac{S(u)}u\,du
+=(\log Y)^2+O(\log Y),\\
+\sigma_Y&=\log Y+O(1),\qquad
+\int|F_Y|\,d\theta=\sqrt{\frac2\pi}\log Y+O(1).
+\end{aligned}
+$$
+
+取角归一化费耶尔核及其乘积
+
+$$
+K_H(u)=\frac1H\left|\sum_{r=0}^{H-1}e^{iru}\right|^2,\qquad
+\mathcal K_H(\theta)=\prod_{p\le Y}K_H(\theta_p),\qquad
+f_* =\mathcal K_H*\operatorname{sgn}(F_Y),
+$$
+
+其中 $\operatorname{sgn}(0)=0$。核非负、Haar 积分为一，故 $\|f_*\|_\infty\le1$，傅里叶支撑满足 $|m_p|<H$。所有坐标同时加 $\pi$ 使 $F_Y$ 变号，故其符号及卷积均有零 Haar 均值，$f_*\in\mathcal C_T$。偶核在每个一阶谐波上的乘子均为 $1-1/H$，所以
+
+$$
+\langle f_*,F_Y\rangle
+=\left(1-\frac1H\right)\int|F_Y|\,d\theta.
+$$
+
+由 $\log Y=O(H)$，这项平滑损失为 $O(1)$。结合 $\|G_Y-F_Y\|_2=O(1)$ 与上界，得到 $\max_{f\in\mathcal C_T}|\langle f,G_Y\rangle|=\sqrt{2/\pi}\log Y+O(1)$，且 $f_*$ 达到同一加性精度。标准正零点计数
+
+$$
+N(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right)+O(\log T)
+$$
+
+使 $T/(2\pi N(T))=1/\log T+O(1/\log^2T)$。代回一致公式即证明所述 $A_T$，其中 $O(T^{-1/2})$ 可吸收进 $O(1)/\log T$。
+
+直接采样无需展开 $D$ 个傅里叶系数：给定隐藏高度 $\gamma$，各素数独立抽取密度为 $K_H(u)\,du/(2\pi)$ 的偏移 $U_p$，计算 $F_Y((\gamma\log p+U_p)_p)$ 的符号，再乘 $h$ 得到 $\tau$。平局时使用独立公平符号。其条件期望恰为 $h f_*((\gamma\log p)_p)$；两个新鲜公平掩码随后完成上节的三槽制备。
+
+**自适应完整调用的有限风险与正态极限。** 对每个已选的 $f$，上节的条件模拟器仍然精确：均值为 $h\mu_T(f)$ 的一枚符号，加两个公平掩码，模拟完整乘积在任意输入与辅助系统上的普通操作；$j$ 探针反向提取这枚符号。若 $A_T>0$，一枚最强符号 $B$ 满足 $\mathbb E[B\mid h]=hA_T$。给定过去的记录和本次选择的 $f$，用不依赖 $h$ 的规则另抽符号 $C$，与新鲜 $B$ 条件独立，令 $\mathbb E[C\mid f,\text{过去记录}]=\mu_T(f)/A_T$。则 $BC$ 恰有所需的条件均值。逐次使用新鲜 $B,C$ 和掩码可模拟经典自适应选取的整个调用过程。
+
+因此至多 $n$ 次调用的最优风险恰为上节的 $R_n^*$，取 $\mu=A_T$。一方面，最强独立符号模拟所有策略；另一方面，紧致性给出的极值函数（必要时反号）及 $j$ 探针提取这组符号。$f_*$ 本身给出相同的尖锐渐近调用常数，不要求找到有限高度的精确极值函数。若 $A_T=0$，所有允许的调用都无信号；若 $A_T=1$，一次调用完美。$0<A_T<1$ 时有限调用的错误率严格为正。
+
+具体写 $a=A_T\to0$。在正假设下，提取的正符号数 $K$ 服从 $\operatorname{Bin}(n,(1+a)/2)$；对数似然比在 $K=n/2$ 处换号，平局公平判决。因此
+
+$$
+R_n^*=\Pr_+(K<n/2)+\tfrac12\Pr_+(K=n/2),\qquad
+\frac{n/2-n(1+a)/2}{\sqrt{n(1-a^2)/4}}
+=-\frac{\sqrt n\,a}{\sqrt{1-a^2}}.
+$$
+
+当 $n\to\infty$ 且 $na^2\to s^2$（$s\ge0$）时，中心化 Bernoulli 三角阵列的项有界，总方差趋于无穷，满足 Lindeberg 条件。中心极限定理使标准化计数趋于标准正态，阈值趋于 $-s$；连续极限分布夹逼也使平局质量趋于零，故 $R_n^*\to\Phi(-s)$。若 $n$ 有界且 $a\to0$，风险直接趋于 $1/2$。令 $z=\Phi^{-1}(1-\delta)>0$，分别取整数预算接近 $(z-\varepsilon)^2/a^2$ 与 $(z+\varepsilon)^2/a^2$（$0<\varepsilon<z$），再用风险对 $n$ 单调不增夹逼最小整数预算，令 $\varepsilon\downarrow0$，得到 $n_\delta(T)\sim z^2/A_T^2$ 及上述常数。
+
+这里每个样本是一枚独立重新制备的完整乘积。显式 $f_*$ 每次需要 $d$ 个素数相位求值、$d$ 个独立费耶尔偏移、一个符号得分、两个公平掩码以及既定的三门乘积。$n_\delta$ 计算完整调用数；总制备成本还须计入这些随 $T$ 增长的操作、零点抽样、所需精度与隐藏控制。该结果的证据级别为 `MODEL / ARGUED`，所证最优系数属于上述傅里叶类与调用接口。
+
+若按声明的素数坐标累计制备成本，[尖锐相位预算定理](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem)给出允许自适应选取与停止时的最优风险，以及它与完整调用数最优性的差别。
+
+### 宽素数得分的截断校准与常数奇偶信号 {#ou-ordered-clipped-prime-calibration}
+
+`MODEL / ARGUED` 在同一完整乘积接口中，直接截断更宽素数集的得分，得到 Haar 平衡且信号与零保持常数距离的制备。令 $T$ 为充分大的有限高度，并置
+
+$$
+Y=\lfloor\sqrt T\rfloor,\quad L=\log Y,\quad a_T=\frac{T}{2\pi N(T)},\quad
+w_p=\frac{\log p}{\sqrt p},\quad F(\theta)=2\sum_{p\le Y}w_p\cos\theta_p,\quad
+X=F/L,\quad f=\operatorname{clip}_{[-1,1]}X.
+$$
+
+这里截断函数为 $\operatorname{clip}_{[-1,1]}x=\max\{-1,\min\{1,x\}\}$，直接作用于得分而不作傅里叶截断。在由 $p\le Y$ 的素数索引的相位环面上，各相位同时平移 $\pi$ 使 $F,X,f$ 反号，故 $|f|\le1$ 且在归一化角 Haar 测度下 $\int f\,d\theta=0$。以下 $\mathbb E_T$ 表示按解析重数等权平均 $0<\gamma\le T$，其中 $\theta_p=\gamma\log p$。
+
+冻结经典 RH [@thm-ou-ch03-imported-rh] 与 [C.1 的锐高度截断](appendix-c.md#尖截断的陆道和)给出所需的两个矩。上节最近素数幂推导无需引入 $M$：对任意既约 $x=A/B>1$、$x\le T$，离共振时仍有 $|\log(x/q)|\ge1/(2A)$，且 $\log x\ge1/A$；又 $\log(3xT)\le2\log(3T)$。因此同一推导一致给出
+
+$$
+\mathbb E_T e^{i\gamma\log x}
+=-a_T\frac{\Lambda(x)}{\sqrt x}
++O\!\left(\frac{\sqrt{AB}\log^2(3T)}{N(T)}\right).
+$$
+
+这里 $\Lambda(x)=0$，除非 $x$ 是整数素数幂；常数与 $A,B,T$ 无关。共振时 $J_T(0)=T$，特别地 $\Lambda(p)=\Lambda(p^2)=\log p$；$x=1$ 的平均严格为 $1$。这沿用上节引用的 [Ford–Soundararajan–Zaharescu，(1.6)，第 4 页](https://arxiv.org/pdf/0805.2745#page=4)及 C.1 的一致形式，适用于每个充分大的高度。
+
+记 $S_2=\sum_{p\le Y}w_p^2$。上节的 Mertens 计算给出 $2S_2=L^2+O(L)$。在一次矩中 $\sqrt{AB}=\sqrt p$，而 $\sum w_p\sqrt p=\sum\log p=O(Y)$，故
+
+$$
+\mathbb E_TF=-2a_TS_2+O\!\left(\frac{Y\log^2(3T)}{N(T)}\right).
+$$
+
+二次矩的积化和差展开为
+
+$$
+F^2=2S_2+2\sum_{p\le Y}w_p^2\cos(2\theta_p)
++4\sum_{p<q\le Y}w_pw_q[\cos(\theta_p+\theta_q)+\cos(\theta_p-\theta_q)].
+$$
+
+对不同素数，唯一分解保证 $pq$ 与 $\max(p,q)/\min(p,q)$ 都无共振，且既约表示的 $\sqrt{AB}$ 都为 $\sqrt{pq}$；对角 $p^2$ 则给出 $\sqrt{AB}=p$。这些频率均不超过 $Y^2\le T$。于是
+
+$$
+\begin{aligned}
+\mathbb E_TF^2&=2S_2-2a_T\sum_{p\le Y}\frac{(\log p)^3}{p^2}
++O\!\left(\frac{(\sum_{p\le Y}\log p)^2\log^2(3T)}{N(T)}\right)\\
+&=L^2+O(L)+O(a_T)+O(\log T).
+\end{aligned}
+$$
+
+最后一步用收敛级数 $\sum_p(\log p)^3/p^2<\infty$、Chebyshev 界和 $N(T)\asymp T\log T$。由上节 $a_T=1/\log T+O(1/\log^2T)$ 及 $L=\tfrac12\log T+O(T^{-1/2})$，得到全高度的一致归一化
+
+$$
+\mathbb E_TX=-\tfrac12+O(1/\log T),\qquad
+\mathbb E_TX^2=1+O(1/\log T).
+$$
+
+对每个实数 $x$，$|\operatorname{clip}_{[-1,1]}x-x|=(|x|-1)_+\le x^2/4$：在 $|x|\ge1$ 时等价于 $(|x|-2)^2\ge0$，其余情形直接成立。因此
+
+$$
+\mu_T(f)=\mathbb E_Tf\le\mathbb E_TX+\tfrac14\mathbb E_TX^2
+=-\tfrac14+O(1/\log T).
+$$
+
+每次重新独立抽取隐藏零点，按 $\Pr(\tau=1\mid\gamma,h)=(1+hf((\gamma\log p)_p))/2$ 制备奇偶位，再用两个相互独立且独立于 $\gamma,h,\tau$ 的公平掩码和 $\epsilon_3=\tau\epsilon_1\epsilon_2$ 执行同一 $XY^{-1}Z$。每个双槽边缘律仍在给定零点与假设后均匀；定向 $j$ 读数一次提取 $\tau$。给定 $\tau$ 的同一掩码模拟器重建完整普通调用，故上面的精确 Bernoulli 风险公式适用，取 $\mu=|\mu_T(f)|$，涵盖任意辅助系统、已知中间操作及自适应完整调用。充分大时 $\mu\ge1/5$，于是
+
+$$
+R_n^*\le\tfrac12(1-\mu^2)^{n/2}\le\tfrac12e^{-n/50},\qquad
+n\ge\left\lceil50\log\frac1{2\delta}\right\rceil
+\ \Longrightarrow\ R_n^*\le\delta\quad(0<\delta<1/2).
+$$
+
+这是固定误差下 $O_\delta(1)$ 次新鲜完整调用的保证。每次制备须计算 $\pi(Y)\sim2\sqrt T/\log T$ 个素数相位，并作一次得分截断、奇偶位随机制备与两个公平掩码；零点采样、实际相位精度及隐藏控制仍单独计费。此结论属于所规定的数学实验，不给出物理实现或不受限性能结论。上节傅里叶盒的最优性仍限于其 $\mathcal C_T$。
+
+**仅由两矩给出的尖锐保证。** 对任意实随机变量 $Z$，设 $\mathbb EZ=m<0$、$\mathbb EZ^2=s^2<\infty$。取 $\alpha=-2m/s^2>0$，同一点态界给出奇有界校准器
+
+$$
+g(Z)=\operatorname{clip}_{[-1,1]}(\alpha Z),\qquad
+\mathbb Eg(Z)\le\alpha m+\alpha^2s^2/4=-m^2/s^2.
+$$
+
+Cauchy–Schwarz 保证 $0<m^2/s^2\le1$。令 $Z=s^2/m$ 的概率为 $m^2/s^2$，其余概率置于 $0$，便有恰好这两个矩。任意奇函数 $|g|\le1$ 满足 $g(0)=0$，故此律下 $|\mathbb Eg(Z)|\le m^2/s^2$，而上述截断在非零原子取 $-1$，达到此界。$m^2=s^2$ 包括常量退化情形。因此这是奇标量校准器的普适两矩信息值；极限参数 $m=-1/2,s^2=1$ 给出 $1/4$。尖锐性针对矩约束下的所有实概率律，不断言真实零点测度的信号等于 $1/4$ 或此制备在该测度下最优。
 
 ### 忘掉切点的标记律何时首次不同
 
