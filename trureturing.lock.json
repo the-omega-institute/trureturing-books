@@ -1393,6 +1393,19 @@
       "line": 124,
       "signature": "theorem elliptic_hyperbolic_reflection_trichotomy (delta gamma : ℝ) : (Matrix.trace (hyperbolicGenerator delta) = 0 ∧ Matrix.det (hyperbolicGenerator delta) = -(delta ^ 2) ∧ hyperbolicGenerator delta * hyperbolicGenerator delta = !![delta ^ 2, 0; 0, delta ^ 2]) ∧ (Matrix.trace neutralGenerator = 0 ∧ Matrix.det neutralGenerator = 0 ∧ neutralGenerator * neutralGenerator = 0) ∧ (Matrix.trace (ellipticGenerator gamma) = 0 ∧ Matrix.det (ellipticGenerator gamma) = gamma ^ 2 ∧ ellipticGenerator gamma * ellipticGenerator gamma = !![-(gamma ^ 2), 0; 0, -(gamma ^ 2)])"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualMultiplicityMoments.actual_multiplicity_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:95536b1c04754c67141a264a1b09ab85a2de70412033be9aca515b04c700e355",
+      "line": 295,
+      "signature": "theorem actual_multiplicity_moment (a : ℝ≥0) (q : ℕ) (hq : 1 ≤ q) : Summable (fun k : ℕ => (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im) ∧ HasSum (fun j : ℕ => (j + 1 : ℝ) ^ q * actualMultiplicityWeight a j) (∑' k : ℕ, (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_boundary_energy",

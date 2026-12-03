@@ -172,7 +172,21 @@ For $z\in[3/4,1]$, average to the left over an interval of length $h$, with $0<h
 
 The profile difference gives $\sum_{m\ge1}(w_m-v_m)t^m=f(1)-f(1-t)$. The uniform profile bound applies at both points. Truncate after $2N$ terms. On $0\le t\le1/100$ the discarded terms have combined absolute value at most $4(1/100)^{2N+1}$. After an affine change to $[-1,1]$, the Chebyshev endpoint derivative bound controls the coefficients at the original origin. For the first $N$ terms the contribution of truncation remains exponentially small. For small tolerances, choosing $N$ proportional to $\log(1/\delta)$ controls the contribution of the observation error to those terms. The higher moments bound the remaining first-moment weighted distance by $4/(N+1)^{q-1}$. At larger tolerances the first moments bound the full weighted distance by four.
 
-The estimate uses the full observation interval, including $k=0$. Applying the upper bound to actual zeros requires checking the higher moment bound for the chosen weights. Transferring the lower bound also requires a realization of its witness weights.
+**A moment budget for the actual zero weights.** Fix a Cauchy scale $a\ge0$. For the $j$-th distinct nontrivial zero, write $\gamma_j$ for its signed ordinate and $m_j$ for its analytic multiplicity. Put $W_m=\sum_{j:m_j=m}P_a(\gamma_j)$. For each integer $q\ge1$,
+
+$$
+Q_q(W)=\sum_{m\ge1}m^q W_m=\sum_j m_j^q P_a(\gamma_j)<\infty .
+$$
+
+On each unit height window $h<|\gamma_j|\le h+1$ with $h=10,11,\ldots$, the total multiplicity from both signs is at most $256\log(h+3)$. The sum of the $q$-th powers in the window is at most the $q$-th power of that total, and $P_a(\gamma_j)\le a/(\pi h^2)$. For fixed $q$, the window bounds are eventually dominated by a constant times the summable sequence $h^{-3/2}$. The portion with $|\gamma_j|\le10$ contains finitely many zeros. Grouping the convergent nonnegative series by analytic multiplicity gives the equality. At scale zero the density $P_0$ vanishes everywhere and so do the moments. [Higher moments of the actual zeros](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment)
+
+For nonnegative comparison weights $v$ with a summable $q$-th moment series, set $B=\max\{1,(Q_q(W)+Q_q(v))/4\}$. Dividing both weight sequences by $B$ makes their joint moment at most four. Suppose the two full observation curves differ by at most $\delta$ uniformly in $k\in[0,1]$, with $0<\delta<B$. The full coefficient is linear in the weights, so the normalized error is at most $\delta/B$. Scaling back to the original weights gives
+
+$$
+\sum_{m\ge1}m|W_m-v_m|\le B\min\!\left\{4,\frac{A_q}{(\log(B/\delta))^{q-1}}\right\}.
+$$
+
+A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family. Every positive scale gives positive weight to each zero. Thus changing the positive scale on the same canonical zero set leaves the support of the multiplicity weights fixed. The parity examples in the abstract lower bound have different supports, so varying these positive scales cannot produce that pair. A sharp lower bound within a specified arithmetic comparison family remains open.
 
 **Prescribing the first moment.** For an integer $q\ge2$, take probability weights on the positive integer multiplicities with $q$-th moment at most two. The feasible first moments $s$ form the interval $[1,1+(2^q-1)^{-1}]$. For every positive integer $m$, the secant inequality $m^q\ge1+(2^q-1)(m-1)$ holds and is strict for $m\ge3$. Summing against the weights gives the upper endpoint. Masses $2-s$ and $s-1$ on multiplicities one and two realize every value in the interval. At the lower endpoint all mass lies at multiplicity one. At the upper endpoint the secant inequality must be an equality, so the two-point law is unique there as well. [Feasible interval](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_mean_iff) · [Endpoint uniqueness](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_endpoint_unique)
 
