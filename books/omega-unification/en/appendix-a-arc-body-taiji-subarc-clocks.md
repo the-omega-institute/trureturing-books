@@ -603,6 +603,29 @@ For even $n\ge6$, write the projected vertices as $p_j=x_j+(-1)^j y_j$, with $x_
 
 Projection preserves the closing sign. Its geometric accuracy and the right-join equations can separate. For $n=8$, let $b=\cos(3\theta)$ and take the two orthogonal circle modes at $\theta,5\theta$ with weights $a/(a+b),b/(a+b)$. Their adjacent and gap-two overlaps are $a-b$ and $(a-b)^2$. Projection retains only the first mode. Its normalized vertices have gap-two overlap $\cos(2\theta)<a^2$, so the joins cease to be right. Three traversals of the original route still close negatively and project to zero in the $24$-leg spectrum. The projection estimate controls distance to the specified modes. The norm and local comparisons are also needed to reconstruct an extremal right route.
 
+## When can phases vary along a cyclic horizontal right route? {#ou-cyclic-right-phase-rigidity}
+
+Let a round unit-quaternion route have acute horizontal leg angles $\alpha_i$ for the fixed Hopf map $q\mapsto qKq^{-1}$. Assume each join is right, including the seam, and use the signed extension $q_{i+n}=\eta q_i$, $\eta\in\{1,-1\}$. Write $U_i$ for the unit imaginary horizontal direction of leg $i$, put $U_{i-1}\times U_i=\sigma_iK$ and set $\lambda_i=\tan\alpha_{i-1}\tan\alpha_i$. The body direction lines alternate between two perpendicular lines in $K^\perp$, so $n$ is even. Change the lifts by $p_i=q_i e^{\theta_iK}$ with real periodic phases $\theta_{i+n}=\theta_i$. The Hopf readout and sign of the return stay fixed. The perturbed shortest round legs may leave the horizontal distribution.
+
+Write $X_i=\tan(\theta_{i+1}-\theta_i)$ when each phase difference has absolute value below $\pi/2$. The adjacent measured overlaps are $\cos\alpha_i\cos(\theta_{i+1}-\theta_i)$. In the product of two ideal consecutive increments, the real part is $\cos\alpha_{i-1}\cos\alpha_i$ and the component along $K$ is $\sigma_i\sin\alpha_{i-1}\sin\alpha_i$. Equating the perturbed gap-two overlap to the product of the perturbed adjacent overlaps yields
+
+$$
+X_{i-1}X_i+\sigma_i\lambda_i(X_{i-1}+X_i)=0.
+$$
+
+One zero $X_i$ propagates around the cycle and gives a common phase. Otherwise $Y_i=1/X_i$ obeys $Y_{i-1}+Y_i=-\sigma_i/\lambda_i$. Define $a_0=0$ and $a_i-a_{i-1}=-(-1)^i\sigma_i/\lambda_i$ for $1\le i<n$. Then $Y_i=(-1)^i(T+a_i)$, and the seam requires $\sum_{i=0}^{n-1}(-1)^i\sigma_i/\lambda_i=0$.
+
+The principal-arctangent phase increments must sum to zero. Exponentiating twice this sum times the complex unit $\mathrm i$ gives
+
+$$
+\prod_i\bigl(T+a_i+\mathrm i(-1)^i\bigr)
+=\prod_i\bigl(T+a_i-\mathrm i(-1)^i\bigr).
+$$
+
+The two products are identical polynomials exactly when the even and odd offset multisets agree, as is seen from their roots with imaginary part $+1$. If the multisets agree, the arctangent increments cancel in pairs for sufficiently large $|T|$. They give arbitrarily small nonconstant periodic phases. If the polynomials differ, their equality permits only finitely many real $T$, so it excludes such a family approaching a common phase, which would require $|T|\to\infty$. This gives the criterion together with the seam equation. At a common $\lambda$ every step of $\lambda a_i$ is $\pm1$, so $\lambda a_i\equiv i\pmod2$. Thus equal-angle horizontal cyclic right routes are locally rigid up to a common phase. This includes any such route at a common Cayley angle under classical RH as input [@thm-ou-ch03-imported-rh].
+
+Variable angles give an exact round example with nonconstant phase motions. Set $K=\mathbf k$ and take six axes $(\mathbf i,\mathbf j,-\mathbf i,\mathbf j,\mathbf i,-\mathbf j)$ with positive tangents $(t,(2t)^{-1},2t,(2t)^{-1},t,t^{-1})$. Their offsets are $(0,2,1,0,2,1)$ and the seam equation holds. Let $W$ be the product of the unnormalized factors $1+U_i\tan\alpha_i$. At $t=1/8$ and $t=1/2$ the real parts are positive and $4(\Re W)^2-|W|^2$ is respectively $-659434929/65536$ and $267/2$. Continuity gives $\Re W/|W|=1/2$ between those values. Repeating that normalized motif three times returns to the negative lift in eighteen legs. The offset multisets agree along the full route, so the nonconstant phase family preserves every round right join. Exact reachability by the bilateral gates remains open.
+
 ## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
 
 Consider seven equal acute legs on the round unit quaternion sphere, written $g_i=\cos\alpha+\sin\alpha\,u_i$ with unit imaginary directions $u_i$. The cyclic joins are right, so $u_i\cdot u_{i+1}=0$. The Hopf axis $\mathbf k$ is fixed in left coordinates. Let $H=\max_i|u_i\cdot\mathbf k|$, $s=\sin(\pi/14)$, $a=\sqrt{s/(1+s)}$ and $\phi=\arcsin\sqrt{s}$. Projective closure allows $g_0\cdots g_6=\pm1$. The sharp bound is $H\ge a$. Equality at a projective return occurs at exactly these angles.
