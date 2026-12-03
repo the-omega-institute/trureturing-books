@@ -2,6 +2,18 @@
 
 [独立校准误差与共享轴向漂移](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)
 
+## 无向霍普夫读数的口径阈值 {#ou-unoriented-hopf-half-turn-stabilizer}
+
+读数协议见 [无向霍普夫读数的口径阈值](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-unoriented-hopf-layer).
+
+`ARGUED` 固定两根不平行的单位虚轴 $n,m$，并设终点旋子位于已知极角层 $q=\cos c+u\sin c$，其中 $0<c<\pi/2$、$\lVert u\rVert=1$。仪器分别报告 $qn\bar q$ 与 $qm\bar q$ 所张成的无向直线，保留两根轴的标签。这一读出在整个极角层上单射，当且仅当 $c<\pi/4$。
+
+若 $q,r$ 的报告相同，则 $\bar q r$ 的共轭旋转保持两条输入直线。非恒等且转角不为 $\pi$ 的空间旋转只有一条实不变直线，因此不同终点只能相差半转。半转保持其轴上的向量，并反转垂直平面内的向量。若 $n,m$ 不正交，半转轴只能沿 $n\times m$。若两轴正交，半转轴可沿 $n$、$m$ 或 $n\times m$。恒等旋转的两种旋子提升为 $\pm1$，而固定的正实部排除了 $r=-q$。
+
+对于任一允许的单位半转轴 $w$，有 $r=\pm qw$。由 $\operatorname{Re}(qw)=-\sin c\,(u\cdot w)$，可选出同层的 $r$ 当且仅当 $|u\cdot w|=\cot c$。当 $c<\pi/4$ 时该式无解。等号处取 $u=w$，而 $c>\pi/4$ 时可在满足该式的锥面上取 $u$。两种情形都给出不同的同层终点和相同的报告。对于满足 $\cos c=\cos^2 a$ 的两段等长正交弧，首次出现歧义的单段角长为 $a=\arccos(2^{-1/4})$。
+
+第三根带标签的无向轴可以消除所有这些歧义。例如，取 $n=(1,0,0)$、$m=(1,1,0)/\sqrt2$，再取第三轴 $(1,1,1)/\sqrt3$。绕前两轴的共同法线半转会把第三轴送到另一条直线。若三根轴彼此正交，绕任一坐标轴的半转仍会保留全部三条直线。[无向轴读数的半转分类与口径推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285708663)
+
 ## 小轴向校准误差下的原生探针精确分辨率 {#ou-native-cayley-balance-sensitivity}
 
 `ARGUED` 两个名义旋转分别为恒等旋转和绕 $i$ 轴的半转。保持球半径 $r_1=\alpha-t$ 和 $r_2=\pi-\alpha-t$，让第二个球心沿轴在带符号的区间 $[-\varepsilon,\varepsilon]$ 内移动。使用原生横向探针 $j,k$。在同钟 S 弧比较中，对数半径误差 $|\log R|\le\eta$ 给出 $\varepsilon=\pi\tanh\eta$。对 ζ 函数非平凡零点，[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $R=1$，从而标定名义半转。[校准与扩大球下界](https://github.com/the-omega-institute/trureturing-books/pull/4940)
