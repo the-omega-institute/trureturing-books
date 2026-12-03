@@ -2,7 +2,27 @@
 
 让观察者每次只记有向射线的三个坐标符号。在《量子几何》§30.6 的四分之一转实验中，24 个立方体旋转把起点 $(1,1,1)$ 送到全部八条有向体对角线，§30.7 的八个开八分体都已占到。加入模方为五的字母 $q=1+2i$，同一起点被送到 $(5,-7,1)/5$。原有的 $(1,-1,1)$ 与它同号，但新方向与任何原有对角线的归一化点积平方至多为 $169/225$。八个占位读数已经饱和，更细的角度读数仍揭示了一条原先不可达的方向。[§30.6](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
 
-`ARGUED` 固定这个字母反复施加，每步记录一次八分体。它保持 $x>0$，把 $y+iz$ 乘以 $z_0=(-3+4i)/5$。写 $z_0=e^{2\pi i\beta}$，取 $0<\beta<1$。若 $z_0$ 是单位根，则 $z_0+z_0^{-1}=-6/5$ 应为有理代数整数。因此每步转过的圈数是无理数，轨道在可达的四个八分体上各有 $1/4$ 的访问频率。长度为 $k$ 的连续记录恰有 $4k$ 种。它们在角度圆周上的分界点是 $j/4-r\beta$，其中 $0\le j<4$，$0\le r<k$。这些点两两不同。每个词对应若干四分之一圆弧的交集，在其首个圆弧内连通；稠密轨道访问每段开区间。起点相位 $1/8$ 避开所有边界。这里的操作始终是同一个门。
+如果观察者继续深入同一个八分体，只知道自己仍在这三个坐标切面的同一侧，怎样找回选中的子三角？ `MODEL / ARGUED` 采用《量子几何》§30.7 的整数顶点细分。对有序列 $a,b,c$ 取本原边和 $x=a+b,y=b+c,z=c+a$。按 $(a,x,z),(x,b,y),(z,y,c),(y,z,x)$ 依次编为 $0,1,2,3$，连续三步就有 $64$ 个地址。以该子胞为新根时，原空间中两条局部射线的角度用 $M^{\mathsf T}M$ 读取，其中 $M=(a,b,c)$ 是当前三个顶点。若地址经过 $k$ 次中心分支，顶点张成的整数格的指数为 $2^k$。地址 $033$ 和 $303$ 都给指数 $4$，实际归一化 Gram 行列式却分别为 $8/3969$ 和 $2/539$。[整数格、换帧和乘积公式](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370028390)
+
+对一条有标记的边，仪器读取 $K_{ab}=(a\cdot b)^2/[(a\cdot a)(b\cdot b)]$，另外两条边同理。保持书中顶点的次序，任取一个固定边只能得到 $19$ 个不同值。任取两条不同的固定边就能辨认该层的全部 $64$ 个地址。两个读数各自的绝对误差严格低于 $1/3465$ 时，判别对所有地址都有保证；若三条边全读，该界提高到 $1/756$。这两个半径都取自不同地址的最近读数向量在最大范数下距离的一半。达到半径时，中点可由两种地址共同报告。若再把顶点标签擦去并允许置换根胞的三个坐标轴，留下 $15$ 类形状，在这一层用归一化 Gram 行列式一个数就能分开它们。[全部地址、最近一对和误差证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370157394)
+
+三次重开局部根以后，若只保留三条有标记射线的相互夹角和定向，能继续原来的细分吗？这里的观察者在每次换根后都可以转动局部坐标轴。把地址每三位分一组，取 $012\,023\,100$ 和 $230\,201\,122$。两胞的三条有标记边分别等长，顶点次序也给出相同的定向，所以沿对应短弧绕行一圈的自旋 $1/2$ 贝里相位相同。两份本原整数列架的行列式都是 $2$。然而，第二胞的三列长度平方与第一胞对应列的比值为 $9,1,1/9$。再选一次中心胞时，三条新射线分别经过两列之和。父胞共同的归一化 Gram 行列式 $2/135868321755$ 随之变为两个不同的值 $8/14559647131029$ 和 $8/13769551894685$。在四个分支等概率、各步独立的模型中，两个前缀经过中心的次数也相同。用同一个黎曼零点高度 $\gamma$ 读取格指数相位，两次都得到 $2^{-i\gamma}$。[整数顶点、同向相位与非负算术级数](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370330116)
+
+观察者可以在换根前多测两个角，找回下一拍所需的相对长度。沿 $a,b$ 所在的大圆记 $\theta=\angle(a,b)$、$\phi=\angle(a,a+b)$。因为 $a\times(a+b)=(a+b)\times b$，有
+$$
+\frac{\|b\|}{\|a\|}=\frac{\sin\phi}{\sin(\theta-\phi)}.
+$$
+同样测一次 $a,c$ 边上的和射线，就有全部三列的相对长度。结合原来的三个夹角，它们确定本原列阵 $B$ 的 Gram 矩阵 $H=B^{\mathsf T}B$ 到一个共同正因子。下一步以局部列阵 $A$ 细分时，只需更新 $H\mapsto A^{\mathsf T}HA$，共同因子在角度读数中约去。深层窄胞对测角精度要求更高。例如连续 $n$ 次保留第一个角，得到 $a=(1,0,0)$、$b=(n,1,0)$。在此胞固定父角 $\theta$，用弧度计量 $\phi$，有 $\partial_\phi\log[\sin\phi/\sin(\theta-\phi)]=(n+1)^2+1$。同样微小的测角偏差在相对长度上会产生随深度增长的一阶相对误差。
+
+用这个度量读一次《量子几何》§30.10 的路径预算，换根的作用就可以定量检验。 `MODEL / ARGUED` 在子胞 $B=(a,b,c)$ 中取非零枢轴 $x=q(a+b)+pc$，其中 $p,q\ge0$。仪器测量单位方向 $x/\|x\|$ 垂直于父空间中平面 $\operatorname{span}(a,b)$ 的分量模平方。写 $r=(q,q,p)^{\mathsf T}$、$H=B^{\mathsf T}B$，由 $(a\times b)\cdot x=p\det B$ 得
+$$
+K_B(p,q)=\frac{p^2\det H}{(H_{11}H_{22}-H_{12}^2)\,r^{\mathsf T}Hr}.
+$$
+在正交根上这就是 $p^2/(2q^2+p^2)$。在子胞上，三列之间的内积非负，故 $q=0$ 给出最大法向份额。三级的 $64$ 个子胞中，这项最大份额落在 $[1/90,1/10]$，只有地址 $000,111$ 达到上端。取全中心 $333$ 时它等于 $32/473$。第二级每片内部任意两条射线的夹角余弦至少为 $4/5$，从而其任意后代的法向份额至多为 $9/25$。若观察者将借调量设为实测的最大法向份额，即 $\kappa_\perp=K_B$，加上面内预算 $1/5$ 后，总量至多为 $14/25$，低于阱深 $3/5$。原模型给定的外层借调量 $1/2$ 要由观察者的额外制备提供。[原模型的预算](https://github.com/the-omega-institute/trureturing-books/blob/146fe04bbb91c7a5e5e0089f5315b143b694bb95/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#sec-ch30-10-3) · [64 片的复算与任意深度的界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370798722)
+
+同一测量还能接到零点读数。各步独立等概率选择子胞，在每个完整帧深度 $3h$ 对最大法向份额取平均，求和时把每条地址再乘其格指数的 $-s$ 次幂。所得非负系数级数记为 $N(s)$。连续两次选中心会使坐标和为一的截面上的子胞直径至少缩小一半，这给出 $\Re s>-\log_2(2\sqrt{43}-12)$ 内的绝对收敛。取上半平面的第一枚零点 $\rho_1$，由经典 RH [@thm-ou-ch03-imported-rh] 得 $s=\rho_1-1/2=i\gamma_1$，故每个格指数 $I$ 的权重 $I^{-s}$ 在此处为单位相位。几何尾界适用于整个虚轴。由前三轮和根胞得到 $N(i\gamma_1)\approx1.003970+0.002404i$，计入所有更深地址后的绝对误差小于 $0.000092$。若每轮重新制备一副正交根并把最大法向份额设为一，读到的级数则在实点 $s=0$ 有一个简单极点。[收敛估计、零点区间与无限尾界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370798722)
+
+`ARGUED` 回到模方为五的旋子字母，反复施加它，每步记录一次八分体。它保持 $x>0$，把 $y+iz$ 乘以 $z_0=(-3+4i)/5$。写 $z_0=e^{2\pi i\beta}$，取 $0<\beta<1$。若 $z_0$ 是单位根，则 $z_0+z_0^{-1}=-6/5$ 应为有理代数整数。因此每步转过的圈数是无理数，轨道在可达的四个八分体上各有 $1/4$ 的访问频率。长度为 $k$ 的连续记录恰有 $4k$ 种。它们在角度圆周上的分界点是 $j/4-r\beta$，其中 $0\le j<4$，$0\le r<k$。这些点两两不同。每个词对应若干四分之一圆弧的交集，在其首个圆弧内连通；稠密轨道访问每段开区间。起点相位 $1/8$ 避开所有边界。这里的操作始终是同一个门。
 
 旋子提升还能读出另一项信息。对 §30.8 双覆盖实验中的 $u=(1+i)/\sqrt2$，有 $u^4=-1$、$u^8=1$。用 $u^4$ 作共轭时，每条空间射线都回到原位。整条轨道的旋子同时改号，也保持逐步的方向记录。另设有符号的参考旋子，就能在第四步和第八步读出相反的重叠符号。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/c9367175d4b4cd10c88fc143dae21d827b20540a/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)
 
@@ -94,9 +114,21 @@ $$
 
 §38.18 的门表也给出了一次与两次正交的精确检验。取 $A=(1,1,1,1)/2$、$B=(1,1,-1,-1)/2$，令 $G(q)=Aq\bar B$。两个因子都满足 $U^2=-\bar U$，故对任意带符号的输入，连用两次 $G$ 都等于只用一次符号互补的门 $q\mapsto\bar A qB$。从 1 出发，两步经过 $1,\mathbf k,-\mathbf j$，一步从 1 直达 $-\mathbf j$。两条路径中每对相邻态都正交。若记忆位按每条指令翻转，则两条路径的最终记忆位相反。在此例中，观察者若报告整个内部状态，保留上述等价关系的充要条件是对所有可达输入，互补门的记忆更新都与两次更新的复合相同。只读几何端点的仪器已经给出相同读数。这个记忆位数的是指令。若要据此读取物理固有时，还须标定每步的时长。[两段路径的时钟](ch03-s04-s09-two-leg-clock-sharing.md)
 
+### 一个 Chair44 拼块能分辨两条八分之一球路径吗？ {#ou-chair-registered-octant-paths}
+
+`MODEL` 将两个端点配准为 $a=e_1$ 与 $b=e_2$。底面测地线经过 $m=(1,1,0)$ 的射线，极点绕行经过 $v=e_3$。每条射线都取原始非负整数代表。两条路径的长度分别为 $\pi/2$ 与 $\pi$，三向量 Gram 行列式分别为 $0$ 与 $1$。沿底面从 $e_1$ 走到 $e_2$，再沿待比较路径逆向返回。沿底面返回时，面积与相位均为零。极点路径对应闭路 $e_1\to e_2\to e_3\to e_1$。依《量子几何》§30.10 的约定，其有向面积为 $\pi/2$，自旋二分之一的 Berry 相位为 $-\pi/4$。在三维二进相位 $U$ 下，站点的颜色是 $b_U(x)=v_2(x-U)\bmod 2$，其中赋值取三个坐标赋值的最小值。例外相位 $U=x$ 的颜色可以任取。[八分之一球路径](https://github.com/the-omega-institute/trureturing-books/blob/aaa2e202cb558adccbca56d79cbd5875d6f1fd00/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#L31) · [椅子相位与合法拼接](https://github.com/the-omega-institute/trureturing-books/blob/6d159fe3b77c7ab062141c13446855a462db4750/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#L268)
+
+`ARGUED` 在 Haar 抽样下，每条路径的三个站点分属不同的模二余类，至多有一站亮起。赋值取 $j\ge0$ 的概率为 $(7/8)8^{-j}$，奇数赋值的总概率为 $1/9$。两条路径各个单亮模式的概率均为 $1/9$，全暗模式的概率均为 $2/3$。只依赖三个颜色的统计量在两条路径上都同分布。
+
+固定参考格 $r=(1,1,2)$。恰在 $U\equiv m\pmod8$ 时记录相位标记。在这个事件上，参考格 $r$ 的相对地址为 $(0,0,2)\pmod8$。Tsiokos 的三级重合将 $168$ 个可能的父标签都映到标签 $78$。此时极点为暗，而底面中继点的赋值等于三加上一个 Haar 尾部的赋值。因此，标记且亮起的概率在底面为 $1/576$，在极点为零。对四位有限计数和两个 Gram 行列式，严格后端的 Lean 4.35.0 重放导入 `OmegaChairOctant`，依赖经 `OmegaHurwitzTransitions`、`OmegaMath.Algebra.Quaternion` 和 `OmegaInit.Data.Int.Basic` 展开。在新建内核中，以 `Omega.ChairOctant.marked_counts` 和 `Omega.ChairOctant.octant_gram` 为根共核对 $78$ 个声明，公理数为零。[Ioannis Tsiokos，*A strongly aperiodic monotile in three dimensions*，arXiv:2609.19214v1，定理 8.1](https://arxiv.org/html/2609.19214v1#S8.Thmtheorem1) · [有限重放](https://github.com/the-omega-institute/trureturing-experiments/blob/1cd7c23e59696e46c1e478baa11f891892855619/experiments/ch39-omega-research/replay/native-axis-order/chair-octant-zero-observer.md) · [根声明](https://github.com/the-omega-institute/trureturing-experiments/blob/1cd7c23e59696e46c1e478baa11f891892855619/experiments/ch39-omega-research/replay/native-axis-order/OmegaChairOctant.lean) · [重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/1cd7c23e59696e46c1e478baa11f891892855619/experiments/ch39-omega-research/replay/native-axis-order/ReplayChairOctant.lean) · [严格库版本](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8)
+
+`ARGUED` 现在让观察者读取参考格的实际标签 $l$。相位几乎处处唯一决定标签。对于例外相位，可在其上任选一个合法铺砌；下文的未定前缀上界保证各种选择得到相同的极限概率。对中继点 $p$，用 $B_k(l)$ 表示按 $r-p$ 的前 $k$ 位相对地址映到 $l$ 的父标签集合，其中最浅层映射最后作用。Haar 抽样下各标签等概率。事件 $U\equiv p\pmod{2^k}$ 与标签 $l$ 同时出现的概率为 $q_k=|B_k(l)|/(168\cdot8^k)$，故该标签与亮色的联合概率为 $q_1-q_2+q_3-q_4+\cdots$。对标签 $78$，由第零级起底面原像数为 $1,7,49,168,168,\ldots$，极点原像数为 $1,1,7,0,0,\ldots$。相位标记之外也会出现该标签，尤其是标签 $78$ 与极点亮色的联合概率为 $1/10752$。给定该标签，两处亮色的条件概率分别为 $77/192$ 与 $1/64$。对所有标签求和，得到「一个标签加三个路径颜色」在两条路径上的总变差距离 $53/288$。两条路径先验等概率时，最优识别成功率为 $341/576$。[全部标签的精确计算](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-paths.md) · [置换证书](https://github.com/ioannist/six-birds-tiles/blob/d53d2245bc91c01cf81b6490a1cd6732e7f73bd3/certificates/candidate_certificate.json) · [精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-paths.py)
+
+对于 $p=2,3,5$，符号检验 $\cos(2^j\gamma\log p)<0$ 给出相应相位坐标的第 $j$ 位，最低位在先。本书的六素数结果以引入的临界线定理为输入，给出每个固定深度柱集在正零点中的 Haar 极限频率，计数含解析重数。深度 $k$ 时每个站点颜色未定的极限频率为 $8^{-k}$。把位分成互不相交的三位块，由模重合可知参考标签未定的频率至多为 $(511/512)^{\lfloor k/3\rfloor}$。因此标签无法判定的零点所占上密度为零。令 $k$ 增大，算得的联合分布因而传递到采样极限。前 $2048$ 个正零点已出现全部 $168$ 个标签。标签为 $78$ 的 $12$ 个样本中，底面中继点亮八次，极点亮零次。将这项比较用于物理观测还须给出物理量到该组配准读数的映射。[固定深度六素数定理](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [零点样本与来源](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846) · [区间重放](https://github.com/the-omega-institute/trureturing-experiments/blob/8f3f451c6fb18b4e98b2a1e09229ddd5a5adb13b/experiments/ch39-omega-research/replay/native-axis-order/chair-label-zero-sample.py)
+
 ### 沿路径搬运切向后，连续观测与逐样本复位有何区别？ {#ou-octant-transport-memory}
 
-`MODEL / ARGUED` 沿上一节的两条路线，把球面 $S^3$ 上的切向量用圆度规的 Levi–Civita 联络平行移动。每段取有向短大圆弧。用直达路径的逆运输把终点标架送回起点，作共同校准。直达后返回保持标架，两段绕行后返回则产生闭路平行运输 $H$。在起点的标准切向基上，
+`MODEL / ARGUED` 沿两条四元数门路径 $1\to-\mathbf j$ 与 $1\to\mathbf k\to-\mathbf j$，把球面 $S^3$ 上的切向量用圆度规的 Levi–Civita 联络平行移动。每段取有向短大圆弧。用直达路径的逆运输把终点标架送回起点，作共同校准。直达后返回保持标架，两段绕行后返回则产生闭路平行运输 $H$。在起点的标准切向基上，
 $$
 H\mathbf i=\mathbf i,\qquad H\mathbf j=\mathbf k,\qquad H\mathbf k=-\mathbf j .
 $$
@@ -199,3 +231,23 @@ $$
 1-2(1-P/4)^n+(1-P/2)^n.
 $$
 在 $X=5000$，达到 $95\%$ 报告率最少需要 $162$ 条路径。仓库冻结的经典 RH 给出的 $P$ 下界还能保证，对于每个 $X\ge10^{12}$，$162$ 条路径的报告率都超过 $0.95025$。未报告的组保留方向未定。[覆盖率与最优性证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7364147552)
+
+## 一条标记角胞路径上的贝里相位变化读出了怎样的素数加权尾和？ {#ou-octant-berry-sweep-tail}
+
+**ARGUED。** 保留初始赤道的有向基 $e_1,e_2$，连续选取含极点的角胞。在八分球交互卡的四个子胞中，它的数字是 $2$，三步构成帧地址 $(222)_4=42$。经过 $j$ 步，三列为 $a=e_1+je_3$、$b=e_2+je_3$、$c=e_3$，因为下一角胞的列为 $(a+c,b+c,c)$。每步读取两条本原射线 $a+b$ 与 $a+b+c$，分别给出 $v_n=(1,1,n)$ 中的 $n=2j,2j+1$。一帧由此读出六个连续高度。在登记过基底的整数格中，$n=\det(e_1,e_2,v_n)$。对高度 $n\ge2$，若其有限赋值的支撑恰为单点 $\{p\}$，赋权 $\log p$，其余赋零。这给出冯·曼戈尔特权 $\Lambda(n)$。选取这种算术权以及保留赤道参照，都是该观察方式的定义。[角胞与两条探针](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370393542)
+
+令 $r=\sqrt{t^2+2}$，其中 $t>0$。射线 $[1:1:t]$ 的余纬为 $\phi(t)=\arctan(\sqrt2/t)$。沿短大圆弧按 $e_1\to e_2\to(1,1,t)/r\to e_1$ 的顺序走闭路。按本书的自旋 $1/2$ 约定，所得贝里相位为 $-\beta(t)$，其中 $\beta(t)=\arctan(t/(r+2))$。选取从零递增至 $\pi/4$ 的分支。求导得到 $-\sqrt2\,\phi'(t)=2/r^2$ 和 $\beta'(t)=1/[r(r+1)]$。对第二式，$t/(r+2)$ 的导数为 $(2+2/r)/(r+2)^2$，其平方加一为 $2(r+1)^2/(r+2)^2$。[八分球路径、Gram 阶梯和有向贝里相位](https://github.com/the-omega-institute/trureturing-books/blob/9b550f0da68fe89fb7ab467451dfb9ffab09ea6f/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+对连续高度，取正的经线弧权 $A_n=\sqrt2(\phi(n)-\phi(n+1))$，再取带符号贝里相位下降量的两倍 $C_n=2(\beta(n+1)-\beta(n))$。两者之差具有严格为正的精确密度，
+$$
+D_n=A_n-C_n=\int_n^{n+1}\frac{2\,dt}{r^2(r+1)},\qquad r=\sqrt{t^2+2}.
+$$
+由此 $A_n=2n^{-2}+O(n^{-3})$、$C_n=2n^{-2}+O(n^{-3})$，而 $D_n=2n^{-3}+O(n^{-4})$。整个扫描使用同一列枢轴和同一个闭路定向。
+
+记 $T_U(x)=\sum_{n>x}\Lambda(n)U_n$。将冻结定理 [riemannHypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis) 代入[舍恩费尔德估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，对实数 $x\ge5000$ 得 $|\psi(x)-x|\le(7/8)\sqrt{x}\log^2 x$。于是 $T_A$ 和 $T_C$ 的主项均为 $2/x$，误差均为 $O(x^{-3/2}\log^2(2x))$。两者之差 $T_D$ 的主项为 $1/x^2$，误差为 $O(x^{-5/2}\log^2(2x))$。事实上，当 $U_n=2n^{-k}+O(n^{-k-1})$ 且 $k=2,3$ 时，对 $\psi(x)=x+O(\sqrt{x}\log^2(2x))$ 作分部求和得主项 $M_k(x)=2x^{1-k}/(k-1)$。在二进区间上应用切比雪夫界，$U_n$ 中的余项对尾和的贡献为 $O(x^{-k})$。[冻结的解析输入](https://github.com/the-omega-institute/trureturing/blob/5c8ad2e4fe9c52358b14e0e8cc4f13e03266884b/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+对这三种权中的任何一种，只要求充分大时的下界 $T_U(x)-M_k(x)\ge -K x^{1/2-k}\log^2(2x)$ 即可推出 RH，相应的上界也足够。确实，$F(s)=\sum_{n\ge2}\Lambda(n)U_n n^{-s}$ 等于 $-2\zeta'(s+k)/\zeta(s+k)$ 加上在 $\Re s>-k$ 全纯的函数。减去主项的尾和，其梅林变换延拓为
+$$
+\frac{F(0)-F(s)}{s}-\frac{2}{(k-1)(s+k-1)}.
+$$
+实点 $1-k$ 的极点相消，在 $s=0$ 处的奇性可去。在满足 $s+k>1/2$ 的实轴上，黎曼 ζ 函数没有零点。尾部加入上述补偿后，被积函数保持同号。兰道实奇点定理因而给出在 $\Re s>1/2-k$ 的收敛性。若存在 $\Re\rho>1/2$ 的 ζ 零点，延拓式会在该区域内的 $s=\rho-k$ 出现极点。函数方程给出临界线断言的另一半。将减去主项的尾和变号即得上界版本。固定闭路定向给出几何增量的共同符号，算术前提约束补偿尾和在所有充分大截点上的读数。[Gram 权的兰道单侧推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369913243)

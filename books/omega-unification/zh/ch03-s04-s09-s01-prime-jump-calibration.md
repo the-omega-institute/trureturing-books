@@ -528,6 +528,18 @@ a=(m_2-m_1+1/6)/\Delta,\qquad d=6(m_1-1/2-Aa),\qquad h=1-a-d.
 $$
 只在每条独立路径上保留一个符号时，纯均匀参数制备与另一种制备有完全相同的记录分布：后者以概率 $3(\pi-3)$ 按盘面积取样，余下按半球面积取样。两者均值相同，而前者的 $m_2$ 高出 $\Delta$。在共享同一路径的两份记录中，前者的同号概率因此高出 $\Delta/2\simeq0.01254$。若中途重抽一条独立路径，同号概率成为 $(1+m_1^2)/2$，这个差异随即消失。
 
+### 一个已记录的参考相位和一位读数能恢复任意偏移分布吗？ {#jump-clock-recorded-reference-tail}
+
+`MODEL / ARGUED` 固定不等正权重 $w<v$、$w+v=1$。每次扫描都重新抽取 $X,Y,D$，三者相互独立，也与此前各次的抽样独立。其中 $X,Y$ 在 $[0,1)$ 上均匀分布，圆周偏移 $D$ 服从未知分布 $\mu$。先取已校准的实残差 $S=wX+vY-\{X+Y+D\}$。在原生权重 $w=2-\log_2 3$ 下，存在两个不同的严格正连续偏移密度，使 $S\ge v$ 时的精确读数分布以及低于 $v$ 时所得删失符号的概率分别相同。它们还可在任意指定的有限组密度有界线性测量上完全一致。[固定参考的光滑度阈值](#ou-prime-clock-tail-holder)给出伸缩方程和不可见扰动。这些扰动张成无穷维空间，施加任意预先指定的有限组线性约束后仍有非零方向。[上尾核与原生权重](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
+
+在记录参考相位的实验中，每次扫描先选定宽度 $0<t\le w$，只使用此前的观测记录和独立于实验抽样的私有随机性。随后按上述方式抽取 $X,Y,D$，并抽取新的均匀相位 $\Theta$，使其独立于这三个变量、此前的抽样及私有随机性。将 $\Theta$ 加到 $D$ 上再形成 $S$，并记录 $\Theta$ 和一位读数 $I=\mathbf 1_{S\ge1-t}$。给定 $N$ 次扫描，估计任意圆周 Borel 分布 $\mu$ 的最小最大期望 $W_1$ 误差为 $N^{-1/4}$ 阶。对允许的宽度策略和估计量取下确界，对偏移分布取上确界。确定性的宽度安排即可达到该误差阶。保留 $v$ 以上的精确上尾，或保留完整实残差，也各有相同的最优误差阶。这三种观测均施加并记录新相位。常数依赖固定的不等权重。[一位读数的取样设计及下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361807829) · [完整实数观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361997986)
+
+在一位读数设计中，取 $A=1-X$、$B=1-Y$、$C=\{X+Y+D+\Theta\}$。三者独立均匀，并与 $D$ 独立。命中区域为单纯形 $wA+vB+C\le t$，其概率为 $t^3/(6wv)$。条件于命中，$D+\Theta$ 模一有一个与 $D$ 独立的代表元 $A+B+C\le t/w$。对二进制分块 $K/2<n\le K$ 取 $t=w/(6K)$，条件扰动的已知傅里叶乘子实部至少为 $1/2$。在 $L\asymp N^{1/4}$ 以下按 $K$ 成比例分配样本数，所得加权傅里叶估计误差为 $O_w(L/\sqrt N)$，截断误差为 $O(1/L)$。
+
+完整读数的下界利用实数读数 $s$ 所对应的截面 $P_s=\{(x,y)\in[0,1]^2:0\le wx+vy-s\le1\}$。由于 $v\ne w$，方向为 $(v,w)$ 的相位沿每条边均有非零斜率。两次积分给出未归一化截面的第 $n$ 个系数界 $C_w/n^2$。截面面积与 $(1-|s|)^2$ 同阶。再对 $s$ 积分，若两个密度均介于 $1/2$ 和 $3/2$，且傅里叶系数之差为 $\Delta_n$，则一次扫描的相对熵至多为 $C_w\sum_{n\ne0}|\Delta_n|^2/|n|^3$。对宽度为 $h$ 的小区间施加零阶与一阶矩均消失的相邻扰动，$N$ 次扫描的相对熵为 $O_w(Nh^4)$。取数量与 $1/h$ 同阶的互不重叠小区间，为每个区间独立等概率地取正负号。两个候选分布每相差一个符号，圆周 $W_1$ 距离就增加 $h^2$ 量级。取 $h$ 为 $N^{-1/4}$ 的足够小的常数倍，相邻候选的相对熵界使任何解码器平均至少错判固定比例的符号。将估计结果解码为最近的候选，运输误差至多变为原来的两倍，由此得到相配的下界。
+
+下一节的实验从预先给定的集合中选取参考角度，并在读数落入上尾时保留其精确值。
+
 ### 三峰钟需要多少个观测角度？ {#jump-clock-finite-observation-angles}
 
 `MODEL / ARGUED` 每次独立制备时，在周长为一的圆上选定、施加并记录参考角度 $\theta$。独立抽取 $[0,1)$ 上的均匀变量 $X,Y$，再在圆周 $\mathbb R/\mathbb Z$ 上独立抽取偏移 $D\sim\mu$，其中 $\mu$ 为未知偏移律。给定 $0<w<v=1-w$，测量 $S=wX+vY-\{X+Y+D+\theta\}$。在 $0<t<w$ 上保留 $t=1-S$ 的精确值，其余每次记一个删失符号。要恢复的是整条 Borel 概率律 $\mu$，其中可以有原子。
@@ -541,6 +553,37 @@ $$
 c_w\max\{N^{-1/4},(NM)^{-1/5}\}.
 $$
 在互不重叠的短弧上给正密度施加正负扰动，估计器必须辨别这些符号。删去每个参考切点附近的弧段，仍有足够多的扰动远离全部 $M$ 个切点，由此得到第二项。第一项对任意自适应实数角度也成立。反向取 $M\ge cN^{1/4}$ 个等距角度并均匀选角，即可达到 $O_{w,c}(N^{-1/4})$。对保留的上尾值施加光滑权重来选取尺度，其傅里叶变换快速衰减，在给出运输距离的 1-Lipschitz 测试函数上可以控制有限网格造成的频率混叠。该角度数结论适用于每对固定的不等正权重。[自适应选角的下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364424138) · [达到该阶的网格估计器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364551654)
+
+### 哪些读数能确定随机网格偏移的分布？ {#jump-clock-random-shift-law}
+
+`MODEL / ARGUED` 考虑已标定的三峰扫描。每次扫描独立抽取 $[0,1)$ 上的均匀变量 $X,Y$，并独立抽取服从圆周分布 $\mu$ 的偏移 $D$。三处相位误差为 $X-1/2$、$Y-1/2$、$\{X+Y+D\}-1/2$。对 $D$ 混合后，任意两处仍然独立。记 $v=\log_2(3/2)$、$w=1-v$、$z=wv$。已知真增益和谱中心时，归一化残差为 $S=\lfloor X+Y+D\rfloor-D-vX-wY$。固定偏移可从三阶和四阶矩恢复。这里每次扫描均重新抽取偏移。[三峰残差](ch03-s04-s09-prime-power-local-recovery.md#prime-local-independent-phase-clock) · [固定偏移的矩反演](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354644064)
+
+**前四阶矩相同，多数符号可以相反。** 在 $d=1/8,3/4$ 上分别赋予质量 $8/15,7/15$，与 $1-D$ 模一的反射分布作比较。同时反射偏移和两个均匀输入，几乎处处将 $S$ 变号。两组偶数阶矩相同，均值均为零。三阶矩等于 $-z\mathbb E B_3(D)$，其中 $B_3(x)=x(x-1/2)(x-1)$。两处取值 $21/512,-24/512$ 的加权均值为零。在全谱极限，条件负号概率为 $P(d)=\Pr(S<0\mid D=d)=1/2-d+F_{vX+wY}(d)$。由 $vX+wY$ 的梯形密度，两组负号概率分别为 $1/2\pm[1/20-1/(96z)]$，方括号内约为 $0.00709446$。[同矩构造与有限截高的负号界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355620578)
+
+任取固定的 $K\ge1$，前 $K$ 阶矩仍然允许全谱下出现相反的多数符号。在 $0<d<1$ 上，条件 $j$ 阶矩是次数至多为 $j+2$ 的多项式。直线 $X+Y=1-d,2-d$ 把正方形切成若干多边形，其顶点随 $d$ 作仿射变化。将各块三角化，在块内按该块的仿射公式取顶点残差，所得各值都随 $d$ 仿射变化，面积至多二次。把 $j$ 次幂移到固定参考三角形积分，即得次数界。令 $r=K+3$、$g=(v-w)/(2r)$，在 $0\le i\le r$ 上取 $d_i=w+(i-1)g$。对偶、奇下标分别赋予归一二项权重 $\binom ri/2^{r-1}$，得到两种分布。$r$ 阶有限差分消去前 $K$ 阶所有条件矩。在 $[w,v]$ 上 $P$ 为仿射函数，只有 $d_0$ 落在左边，$P(d_0)$ 超过该仿射延拓 $g^2/(2z)$。故两个负号概率相差 $g^2/(2^rz)$。将一个分布与另一个分布的反射等权混合，再反射此混合分布，就得到两台仪器。前 $K$ 阶矩仍相同，负号概率分处 $1/2$ 两侧。每个多边形内残差的梯度非零，故条件残差没有原子。[有限差分构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355620578)
+
+**完整的模一分布确定偏移律。** 每次只记录 $S$ 模一的值。对每个非零整数 $n$，
+
+$$
+\mathbb E e^{2\pi i n S}=c_n\int e^{-2\pi i n d}\,d\mu(d),\qquad
+c_n=-\frac{\sin^2(\pi n w)}{\pi^2n^2wv}.
+$$
+
+取指数后整数部分消去。两个独立均匀变量的积分给出 $nw,nv$ 处的正弦基数函数因子，再由 $v=1-w$ 得上式的实乘子。若 $v=a/b$ 有理，则有正整数 $a,b$ 使 $3^b=2^{a+b}$，违背唯一分解。故每个 $c_n$ 均非零，逐项相除便可恢复 $\mu$ 的全部傅里叶系数。三角多项式的一致稠密性保证这些系数能确定任意 Borel 概率测度。对密度 $1\pm\varepsilon\cos(2\pi nd)$、$0<\varepsilon\le1$，两输入的总变差为 $2\varepsilon/\pi$，两输出的总变差等于该数乘 $|c_n|$。当 $n\to\infty$，两输出都在总变差下趋于均匀分布，两输入之间的距离保持固定。[傅里叶反演及其总变差边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356054654)
+
+### 第二次模一读数能否稳定恢复受抑制的移位谐波？ {#jump-clock-paired-shared-shift}
+
+`MODEL / ARGUED` 沿用已校准的[三峰扫描](#jump-clock-random-shift-law)，令 $w=2-\log_2 3$、$v=1-w$。每对扫描从未知圆周分布抽一次移位 $D$，两次扫描都使用它。两次扫描各自的两个均匀相位噪声彼此独立，也独立于 $D$。仪器只记录 $Z_i=-D-vX_i-wY_i\pmod1$。不同扫描对相互独立。记 $m_n=\mathbb E e^{-2\pi i nD}$，令 $c_n=-\sin^2(\pi n w)/(\pi^2 n^2wv)$（$n\ne0$），另取 $c_0=1$。
+
+联合频率 $(k,l)$ 的读数是 $c_kc_l m_{k+l}$。对每个 $n\ge1$，分别读取 $(n,0)$ 与 $(n-1,1)$，可用两个已知权重测同一个未知系数。$nw$ 与 $(n-1)w$ 到最近整数的距离不可能同时小于 $w$ 到整数距离的一半。因此两个乘子的模至少有一个达到 $A_w n^{-2}$，其中 $A_w>0$。在已校准的无理权重下，用模较大的乘子反演，误差的放大倍数至多为 $A_w^{-1}n^2$。若 $0<w<1$ 的权重写成既约分数 $w=a/b$，单次扫描的乘子在 $n=b$ 时为零。成对读数仍能恢复每一阶谐波。
+
+取 $N$ 个独立扫描对，在**所有**移位分布上，最优估计器的最坏期望圆周运输误差 $W_1$ 为 $N^{-1/5}$ 量级。在频率 $L$ 以内，每阶选乘子绝对值较大的模式，用该模式的经验特征均值除以这个带符号的乘子，所得第 $n$ 阶均方误差为 $O_w(n^4/N)$。按 $1/n^2$ 加权系数的平方误差，拟合一个概率分布。将次数为 $\lfloor L/2\rfloor$ 的 Fejér 核平方后归一化，用它平滑只使每个分布移动 $O(1/L)$，帕塞瓦尔等式将其余运输误差控制为 $O_w(L^{3/2}/\sqrt N)$。取 $L$ 为 $N^{1/5}$ 量级即可。反向界利用联合乘子的平方和 $\sum_k|c_kc_{n-k}|^2\asymp_w(1+|n|)^{-4}$。在 $L$ 段互不重叠的短弧上各放一个独立符号扰动，令每个扰动的积分及一阶矩为零。相邻符号配置的成对读数密度具有 $O_w(L^{-5})$ 的卡方散度。每个判错的符号产生 $L^{-2}$ 量级的运输误差，在上述样本量下仍有固定比例的符号无法分清。[上下界证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+各扫描对独立地以同一个未知概率 $p$ 复用移位，其余时候从同一分布独立重抽两次。给定固定且已知的下界 $p_*>0$，上述速率对所有移位分布与 $p\in[p_*,1]$ 一致成立，常数可依赖 $w$ 和 $p_*$。是否复用独立于移位和相位噪声，仪器可以丢弃复用标签。联合频率 $(1,-1)$ 的读数除以 $c_1^2$，再减去 $|m_1|^2$，便得到 $p(1-|m_1|^2)$。在分布接近点质量时，关于 $p$ 的信息会变弱，但相应未知协方差也按 $|m_n-m_{n-1}m_1|\le(n-1)(1-|m_1|^2)$ 缩小。若分布恰为点质量，一阶边缘矩已给出其位置。$p=0$ 时成对读数只有边缘分布的乘积。[隐藏复用与总体精度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+有限版本有四个相位。每对读数使用同一个移位和四个相互独立的公平位，位与移位独立。每次把本次的两个位之和加到移位上，再模四。均匀偶移位与均匀奇移位给出相同的单次读数分布。在同一移位上读两次，$(0,0)$ 事件的概率分别为 $2/32$ 和 $4/32$。若 $m_x$ 为自然数输入计数、$J_{xy}$ 为有序输出对的计数，关系 $J_{xx}-J_{x,x+2}=4m_{x-1}$ 能还原全部四个计数。
+
+固定版本的 `trureturing-experiments` 实验使用 Lean 4.35.0、`trureturing` 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8`，以及严格 Omega 库根 `.lake/build/omega-strict/lib/lean`。声明模块导入 `OmegaInit.Data.Nat.Basic`。库的导入闭包沿 `OmegaInit.Prelude` → `OmegaInit.Core` → `OmegaInit.Data.Nat.Basic` 展开，`Basic` 还直接导入 `Prelude`。实验记录显示，空内核以 `Omega.SharedQuarterPhase` 中的 4 条有限计数声明为根完成重放，传递闭包共 96 条声明，公理数为零。四条根声明分别是 `singleParityCollision`（偶、奇输入在每个相位的单次读数计数相同）、`sharedParitySeparation`（两种输入的 $(0,0)$ 计数分别为 $2$ 和 $4$）、`recoverFour`（上式对任意自然数输入计数成立）和 `sharedIdentifies`（由四个对角计数和四个相对相位的计数唯一确定各相位的输入计数）。[实验记录](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/shared-quarter-phase.md) · [Lean 声明](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/OmegaSharedQuarterPhase.lean) · [重放程序](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/ReplaySharedQuarterPhase.lean) · [从源码构建并重放四个根](https://github.com/the-omega-institute/trureturing-books/pull/6705#issuecomment-7377140790)
 
 ### 单一钟率分布的首素数恢复 {#jump-clock-single-law-first-prime}
 
@@ -627,6 +670,20 @@ $$
 - <a id="jump-clock-parity-without-reference"></a>[纵标符号没有记录，参考臂也不能跟随它时，哪些双钟率仍可逐次判别换层？](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-parity-without-reference)
 - <a id="jump-clock-reference-marginal-error"></a>[参考钟的制备稍有偏差，会影响“两段同速”的判断多少？](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-reference-marginal-error)
 - <a id="jump-clock-switch-absolute-calibration"></a>[把弧参数固定在 $1/3$ 和 $1/2$ 时，零点谱的一次短延迟比较能估计几成路径换了层吗？](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-switch-absolute-calibration)
+
+### 固定参考的扫描次数怎样影响偏移分布的恢复？ {#ou-prime-clock-fixed-tail-sample}
+
+**MODEL / ARGUED。** 每次扫描重新抽取彼此独立的 $X,Y,D$，各次扫描也独立。$X,Y$ 在 $[0,1)$ 上均匀，$D$ 服从待估计的圆周密度 $f$。取原生权重 $w=2-\log_2 3$、$v=1-w$。当 $S=wX+vY-\{X+Y+D\}\ge v$ 时保留实数读数，否则只记同一删失符号。固定 $M>1$ 和 $0<\alpha\le1$，在 $f\ge1/2$、$\int f=1$、$\|f\|_\infty+[f]_{C^\alpha(\mathbb T)}\le M$ 的密度类上，令 $R_N$ 为 $N$ 次扫描后最优的最坏期望圆周 $W_1$ 误差。令 $w^{-\kappa}-v^{-\kappa}=v-w$，则 $\kappa\simeq0.37851208$。[统计恢复定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+| 偏移密度的光滑度 | 样本量增加时的最优最坏误差 |
+| --- | --- |
+| $0<\alpha<\kappa$ | 所有 $N$ 的 $R_N$ 均有同一正下界。 |
+| $\alpha=\kappa$ | $R_N\to0$，且每个 $s>0$ 都有 $N^sR_N\to\infty$。 |
+| $\kappa<\alpha\le1$ | $\lim_{N\to\infty}\log R_N/\log N=-(\alpha-\kappa)/(2\alpha+3)$。 |
+
+Lipschitz 密度的指数约为 $0.12430$。端点的缓慢收敛可由局部反例得到。固定 $0<\gamma<\kappa$，取上尾三角形观测不到的零积分带符号扰动 $b$，满足 $b(0)=b(1)=0$，且在 $0<x<1$ 上有 $|b(x)|\le Cx^\gamma$、$|b'(x)|\le Cx^{\gamma-1}$。取 $0<h<w$，在 $[0,h]$ 内光滑截断，并用同一区间内的光滑凸起恢复零积分。由上述两项界和接缝处的零值，截断补偿后的函数在 $\alpha\ge\kappa$ 时的圆周 $C^\alpha$ 半范数至多为 $Ch^{\gamma-\alpha}$。乘以 $h^{\alpha-\gamma}$ 后，$C^\alpha$ 范数有界，固定的 Lipschitz 测试函数仍能以 $h^{\alpha-\gamma}$ 的量级分辨加在均匀密度两侧的小扰动。写 $t=1-S$，当 $0<t<w$ 时，上尾三角形只采样 $[t,t/w]$，面积为 $t^2/(2wv)$。两种观测律中保留读数的次概率密度在 $h\le t<w$ 时相同，在 $0<t<h$ 时相差 $O(h^\alpha t^2)$，各自又均有常数倍 $t^2$ 的下界。删失符号在两种观测律下的质量可以不同，质量差的绝对值为 $O(h^{\alpha+3})$，且二者均有正下界。计入删失质量，单次相对熵至多为 $O(h^{2\alpha+3})$。令 $h$ 为 $N^{-1/(2\alpha+3)}$ 量级，并取 $\gamma\uparrow\kappa$ 即得下界。在端点处，由精确识别与密度类的紧性仍得一致相合。[不可见扰动与精确识别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [两点下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+高于阈值时，用单侧核估计上尾观测密度的二阶导数。在尺度 $d\ge h$ 上取带宽为 $h(d/h)^{\beta/\alpha}$ 的常数倍，其中 $\kappa<\beta<\alpha$，$h=(\log N/N)^{1/(2\alpha+3)}$。局部方差使用同一个 $t^2$ 界。伸缩方程以 $(w/v)^\beta+(v-w)w^\beta<1$ 的因子压缩加权误差。合起来得到 $R_N\le C_\beta h^{\alpha-\beta}$，令 $\beta\downarrow\kappa$ 即得表中的对数极限。[上界及其对观测方式的依赖](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
 
 ### 开弧、滑动时间窗与标记切点 {#jump-clock-open-arcs-and-windows}
 
