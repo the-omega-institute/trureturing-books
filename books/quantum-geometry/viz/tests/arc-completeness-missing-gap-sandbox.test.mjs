@@ -235,37 +235,76 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
 }
 await lab.context().close();
 
+// The immediate binary64 neighbors expose rounding on both sides of every interior station.
+const railBits = new DataView(new ArrayBuffer(8));
+function adjacentRailValue(station, side) {
+  railBits.setFloat64(0, station);
+  railBits.setBigUint64(0, railBits.getBigUint64(0) + BigInt(side));
+  return railBits.getFloat64(0);
+}
+const bridgeCases = [
+  [0, '= 1', '= 0', false],
+  [Number.MIN_VALUE, '< 1', '> 0', false],
+  [2 * Number.MIN_VALUE, '< 1', '> 0', false],
+  [2 ** -54, '< 1', '≈ 4.2e-17', false], // floating-point λ rounds to 1
+  [5e-10, '< 1', '≈ 3.8e-10', false],
+  [1.2e-9, '< 1', '≈ 9.0e-10', false],
+  [0.002, '≈ 0.9995', '≈ 0.0015', false],
+  [0.11, '≈ 0.9725', '≈ 0.083', true],
+  [adjacentRailValue(4, -1), '> 0', '≈ 3.000', true],
+  [4, '= 0', '= 3', true]
+];
+const interior = [
+  [1, '= 3/4', '≈ 0.7500', '= 3/4', '≈ 0.750'],
+  [2, '= 1/2', '≈ 0.5000', '= 3/2', '≈ 1.500'],
+  [3, '= 1/4', '≈ 0.2500', '= 9/4', '≈ 2.250']
+];
+for (const [station, exactLambda, nearLambda, exactLoop, nearLoop] of interior) {
+  bridgeCases.push([station, exactLambda, exactLoop, true]);
+  for (const side of [-1, 1]) bridgeCases.push([adjacentRailValue(station, side), nearLambda, nearLoop, true]);
+}
+
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   for (const lang of ['zh', 'en']) {
     const page = await T.open(BOOK, ID, `?lang=${lang}`, { viewport, reducedMotion: 'reduce' });
-    for (const [t, lambda, value, relation, seamDrawn] of [
-      [0, 1, '0', '=', false],
-      [0.002, 0.9995, '0.0015', '≈', false],
-      [0.11, 0.9725, '0.083', '≈', true]
-    ]) {
+    for (const [t, lambdaText, loopText, seamDrawn] of bridgeCases) {
       await page.evaluate((t) => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t }), t);
       await settle(page);
       const current = await state(page);
       const shown = await page.evaluate(() => {
         const text = (id) => document.getElementById(id).textContent;
-        const tags = [...document.querySelectorAll('#stage .tag:not([hidden])')].map((tag) => tag.textContent);
-        return { hud: text('hudBig'), panel: text('roBridge'), plot: text('plotMeta'), pill: text('keyPill'),
+        const tags = [...document.querySelectorAll('#stage .tag:not([hidden])')];
+        return {
+          hud: text('hudBig'), sub: text('hudSub'), panel: text('roBridge'), plot: text('plotMeta'), pill: text('keyPill'),
+          key: text('roKey'), rail: text('tau'), note: text('presetNote'), tour: text('tourBody'),
           stageWidth: document.getElementById('stage').clientWidth,
-          seam: tags.find((tag) => tag.startsWith('Σ e_λ')) ?? null,
-          bridge: tags.find((tag) => tag.startsWith('λ') || tag.startsWith('[y, x, x]')) ?? null };
+          seam: tags.find((tag) => tag.textContent.startsWith('Σ e_λ'))?.textContent ?? null,
+          bridge: tags.find((tag) => tag.textContent.startsWith('λ'))?.textContent ?? null,
+          nodeClasses: [...'₁₂₃₄₅₆'].map((digit) => tags.find((tag) => tag.textContent === 'v' + digit)?.classList.contains('c-cy')),
+          pressed: [...document.querySelectorAll('#bridgeChips [aria-pressed="true"]')].map((chip) => chip.dataset.br)
+        };
       });
-      const loop = `Σ e_λ ${relation} ${value}`;
-      const curl = `d₁e_λ ${relation} ${value}`;
-      const lambdaText = t === 0 ? 'λ = 1' : `λ ≈ ${lambda.toFixed(4)}`;
+      const loop = `Σ e_λ ${loopText}`;
+      const curl = `d₁e_λ ${loopText}`;
+      const lambda = `λ ${lambdaText}`;
+      const locked = t === 0 ? 6 : 3;
+      const exact = Number.isInteger(t);
       const expectedSeam = t !== 0 || viewport.width === 1440 ? loop : null;
       const returnDrawn = current.marks.some((mark) => mark.key === 'b-return');
-      check(`bridge ${lang} / ${viewport.width}px / t = ${t} shows ${loop} and ${curl}`,
+      check(`bridge ${lang} / ${viewport.width}px / t = ${t} shows ${loop} and ${locked}/6 locked`,
         current.lang === lang && (shown.stageWidth < 480) === (viewport.width === 390)
-        && close(current.bridge.lam, lambda) && close(current.bridge.loop, 3 * t / 4)
-        && close(current.bridge.face, 3 * t / 4) && current.bridge.moving === (t !== 0)
-        && shown.hud.includes(loop) && shown.panel.includes(loop) && shown.panel.includes(curl)
-        && shown.panel.startsWith(lambdaText) && shown.plot === loop && shown.pill === loop
-        && shown.seam === expectedSeam && shown.bridge === lambdaText && returnDrawn === seamDrawn,
+        && current.at.bridge === t && current.bridge.k === Math.floor(t)
+        && current.bridge.loop === t * 0.75 && current.bridge.face === t * 0.75
+        && current.bridge.moving === !exact && Boolean(current.bridge.exact) === exact
+        && current.bridge.lockedCount === locked
+        && same(shown.pressed, exact ? [String(t)] : [])
+        && same(shown.nodeClasses, [true, true, true, t === 0, t === 0, t === 0])
+        && shown.hud.includes(loop) && shown.panel === `${lambda} · ${loop} · ${locked}/6 · ${curl}`
+        && shown.plot === loop && shown.pill === loop && shown.key === loop && shown.rail === lambda
+        && (exact || (shown.sub.includes(lambda) && shown.sub.includes('3/6')
+          && shown.note.includes(lambda) && shown.note.includes(loopText)
+          && shown.tour.includes(lambda) && shown.tour.includes(loopText)))
+        && shown.seam === expectedSeam && shown.bridge === lambda && returnDrawn === seamDrawn,
         JSON.stringify({ shown, bridge: current.bridge, returnDrawn }));
     }
     await page.context().close();

@@ -509,16 +509,7 @@
   const BRIDGE = 2;
   const D_BRIDGE = F_RING[BRIDGE + 1] - F_RING[BRIDGE];
   const LAM = [ONE, Qf(3, 4), HALF, QUARTER, ZERO];
-  const LAMF = LAM.map(fval);
-  /** The ring transport at completeness λ: e(i → i + 1) = d₀f, the bridge carries only λ·d₀f. */
-  function ringAt(lam) {
-    const e = range(6).map((i) => (i === BRIDGE ? lam * D_BRIDGE : F_RING[(i + 1) % 6] - F_RING[i])),
-      g = [F_RING[0]];
-    for (let i = 0; i < 5; i++) g.push(g[i] + e[i]);
-    const back = g[5] + e[5],
-      loop = e.reduce((s, x) => s + x, 0);
-    return { e, g, back, loop, face: (lam - 1) * D_BRIDGE, locked: g.map((x, i) => abs(x - F_RING[i]) < TINY) };
-  }
+  const bridgeLocks = (intact) => F_RING.map((_, i) => intact || i <= BRIDGE);
   /* exact at the stations, on the full simplex of the hub 0 and the ring 1…6 (values scaled by 4, so integers) */
   const BR = LAM.map((lam, k) => {
     const l4 = Number(lam[0]) * (4 / Number(lam[1])),
@@ -541,11 +532,10 @@
           if (dCone(x, y, z) !== F(x, y, z)) coneBad++;
           for (let w = 0; w < V; w++) if (dF(x, y, z, w) !== 0) d2bad++;
         }
-    const r = ringAt(fval(lam)),
-      loop = minus(sumQ(range(6).map((i) => (i === BRIDGE ? times(lam, whole(D_BRIDGE)) : whole(F_RING[(i + 1) % 6] - F_RING[i])))), ZERO),
+    const loop = minus(sumQ(range(6).map((i) => (i === BRIDGE ? times(lam, whole(D_BRIDGE)) : whole(F_RING[(i + 1) % 6] - F_RING[i])))), ZERO),
       face = times(minus(lam, ONE), whole(D_BRIDGE)),
       shift = times(minus(lam, ONE), whole(D_BRIDGE));
-    return { k, lam, loop, face, shift, locked: r.locked.filter(Boolean).length, faces, d2bad, coneBad, triples: V ** 3, quads: V ** 4 };
+    return { k, lam, loop, face, shift, locked: bridgeLocks(isZero(loop)).filter(Boolean).length, faces, d2bad, coneBad, triples: V ** 3, quads: V ** 4 };
   });
   /** The ring rotors: the six LPS letters in the order x+, y+, z+, x−, y−, z−; the bridge closes as [y, x, x] = ‖x‖² y. */
   const RING_ROTORS = [0, 2, 4, 1, 3, 5].map((i) => GEN5[i]);
@@ -577,19 +567,27 @@
   }
   const lerpAt = (arr, { k, f }) => lerp(arr[k], arr[Math.min(k + 1, arr.length - 1)], f);
   function bridgeAt(t) {
-    const b = split(t, RAILS.bridge.max);
-    const lam = lerpAt(LAMF, b);
-    const st = b.f ? null : BR[b.k];
-    // The unchanged edges telescope. In rail coordinates, 1 − λ = (k + f) / 4.
-    // Use that difference directly so circulation and face curl round from the same value.
-    const defect = -D_BRIDGE * ((b.k + b.f) / RAILS.bridge.max);
-    const lambdaDecimal = fix(lam, 4);
+    const k = Math.floor(t),
+      f = t - k,
+      st = f === 0 ? BR[k] : null,
+      intact = t === 0,
+      max = RAILS.bridge.max,
+      lam = (max - t) / max;
+    // The unchanged edges telescope. The weakened edge shifts the downstream nodes,
+    // the return and the face curl by the same amount. Multiply by 3/4 in one operation.
+    const loop = t * (-D_BRIDGE / max),
+      g = F_RING.map((h, i) => i <= BRIDGE ? h : h + loop),
+      back = g[0] + loop,
+      locked = bridgeLocks(intact),
+      lambdaDecimal = fix(lam, 4);
     let lambdaLabel = `≈ ${lambdaDecimal}`;
     if (st) lambdaLabel = `= ${fstr(st.lam)}`;
+    // Only the endpoint stations attain 0 or 1, even when a nearby λ rounds to one of them.
     else if (lambdaDecimal === '1.0000') lambdaLabel = '&lt; 1';
     else if (lambdaDecimal === '0.0000') lambdaLabel = '&gt; 0';
-    const defectLabel = st ? `= ${fstr(st.loop)}` : `≈ ${defect < 0.01 ? defect.toPrecision(2) : fix(defect, 3)}`;
-    return { v: t, ...b, st, lam, ...ringAt(lam), defect, lambdaLabel, defectLabel };
+    // Subnormal loop sums can lose significant digits in binary64. Their sign follows from t > 0.
+    const defectLabel = st ? `= ${fstr(st.loop)}` : loop < 2 ** -1022 ? '&gt; 0' : `≈ ${loop < 0.01 ? loop.toPrecision(2) : fix(loop, 3)}`;
+    return { v: t, k, f, st, intact, lam, g, back, loop, face: loop, locked, lambdaLabel, defectLabel };
   }
   /** Everything the page shows of a state. */
   function compute(s) {
@@ -1125,12 +1123,12 @@
       return L(`λ ${g.lambdaLabel}，锁住 ${locked}/6。`, `λ ${g.lambdaLabel}, ${locked}/6 locked.`);
     }
     if (tiny) return `λ = ${fstr(st.lam)} · Σ e_λ = ${fstr(st.loop)} · ${st.locked}/6`;
-    if (lens)
+    if (lens && !g.intact)
       return L(
         '和乐（MODEL）：桥弧减弱后，沿闭环搬运一圈回不到原值，差额就是缺口包住的“曲率”；编译图里少一条桥，下游的复合门就失去校验。',
         'Holonomy (MODEL): with the bridge weakened, transport round the loop does not come back to its start, and the difference is the curvature the gap encloses; a compiler graph missing one bridge leaves its downstream composite gates unchecked.'
       );
-    return st.locked === 6
+    return g.intact
       ? L('λ = 1：桥弧完整，Σ e_λ = 0，伞面闭合，六个节点全部锁住；[y, x, x] = ‖x‖² y。', 'λ = 1: the bridge arc is whole, Σ e_λ = 0, the umbrella closes and all six nodes are locked; [y, x, x] = ‖x‖² y.')
       : L(`λ = ${fstr(st.lam)}：Σ e_λ = ${fstr(st.loop)}，桥面 d₁e_λ = ${fstr(st.face)}，下游三个节点失锁。`, `λ = ${fstr(st.lam)}: Σ e_λ = ${fstr(st.loop)}, d₁e_λ = ${fstr(st.face)} on the bridge face, three downstream nodes unlocked.`);
   }
@@ -1286,7 +1284,7 @@
         long: two(`桥弧完整度 λ ${g.lambdaLabel}。闭链和等于桥面上的旋度，Σ e_λ = d₁e_λ ${g.defectLabel}。`, `Bridge completeness λ ${g.lambdaLabel}. The loop sum equals the curl on the bridge face, Σ e_λ = d₁e_λ ${g.defectLabel}.`),
         fig: two(`λ ${g.lambdaLabel}，Σ e_λ ${g.defectLabel}。`, `λ ${g.lambdaLabel}, Σ e_λ ${g.defectLabel}.`)
       };
-    if (st.locked === 6)
+    if (g.intact)
       return {
         long: two('桥弧 v₃ → v₄ 完整（λ = 1）：沿环一圈的边差之和 Σ e_λ = Σ d₀f = 0，紫色伞面在 v₁ 处闭合；六个节点经环重建的值与墨色辐条读数一致，全部青色锁住。桥弧走去再走回，回到原射线：[y, x, x] = ‖x‖² y。', 'The bridge arc v₃ → v₄ is whole (λ = 1): the ring circulation is Σ e_λ = Σ d₀f = 0 and the violet umbrella closes at v₁; the six nodes rebuilt along the ring agree with the ink spoke readings and are all locked in cyan. Out along the bridge and back returns to the same ray: [y, x, x] = ‖x‖² y.'),
         fig: two('λ = 1：Σ e_λ = 0，伞面闭合，六个节点锁住。', 'λ = 1: Σ e_λ = 0, the umbrella closes, six nodes locked.')
@@ -1358,10 +1356,9 @@
       for (let i = 0; i < 6; i++) N('v' + i, offOut(nodeAt(i, g.g[i]), HUB, 20, [0, 6]), `v${'₁₂₃₄₅₆'[i]}`, g.locked[i] ? 'c-cy' : 'c-mg');
       N('hub', off(HUB, 0, -16), 'H', 'c-vi');
       const mid = [RR * 1.02 * cs(betaAt(BRIDGE + 0.5)), RR * 1.02 * sn(betaAt(BRIDGE + 0.5)), ZB + HS * heightAt(hs, BRIDGE + 0.5)];
-      const intact = g.st && isZero(g.st.loop);
-      const cls = intact ? 'c-cy' : 'c-mg';
+      const cls = g.intact ? 'c-cy' : 'c-mg';
       N('bridge', offOut(mid, HUB, 26, [0, -10]), `λ ${g.lambdaLabel}`, cls);
-      if (!tiny || !intact) {
+      if (!tiny || !g.intact) {
         const anchor = abs(g.back - g.g[0]) > 0.002
           ? offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30)
           : offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]);
@@ -1713,7 +1710,7 @@
         g.hline(0, P.ink, { width: 1.1, alpha: 0.7 });
         g.line(sample(40, (t) => [t, 3 * (1 - t)]), P.magenta, { width: 2 });
         BR.forEach((st) => g.dot(fval(st.lam), fval(st.loop), st.locked === 6 ? P.cyan : P.magenta, st.locked === 6 ? 4.4 : 3.4));
-        nowMark(g, g0.lam, g0.defect);
+        nowMark(g, g0.lam, g0.loop);
       });
     }
   }
@@ -1814,6 +1811,7 @@
   let stopAt = null;
   const rail = () => RAILS[state.scene];
   function settled(v) {
+    if (state.scene === 'bridge') return v;
     const back = Math.round(v);
     return abs(v - back) < TINY ? back : v;
   }
@@ -1850,7 +1848,7 @@
     onChange: (t, c) => {
       playBtn.textContent = c.playing ? '❚❚' : '▷';
       playBtn.setAttribute('aria-pressed', String(c.playing));
-      // the rail is continuous: a value between two stations stays there and reads as ≈; only a whole station is exact
+      // Card 5 keeps the represented rail value, including values immediately beside a station.
       state.at[state.scene] = settled(t);
       // a card plays from its start up to its still and parks there; a step button plays one step
       if (stopAt != null && c.playing && t >= stopAt - TINY) {
@@ -1870,7 +1868,7 @@
     const r = rail();
     clock.rate = r.rate;
     clock.step = 1;
-    $('now').step = '0.01';
+    $('now').step = state.scene === 'bridge' ? 'any' : '0.01';
     const at = Math.min(state.at[state.scene], r.max);
     clock.setMax(r.max, true);
     clock.set(at, true);
@@ -2044,8 +2042,15 @@
     stopBootPlay();
     clock.pause();
     // the station at or just below the present value: from between two stations the next one is the upper of them
-    const k = Math.floor(state.at[state.scene] + TINY),
+    const t = state.at[state.scene],
+      bridge = state.scene === 'bridge',
+      k = Math.floor(bridge ? t : t + TINY),
       end = rail().max;
+    // The shared clock restarts near its end. Finish this deliberate step at the endpoint instead.
+    if (bridge && k === end - 1 && end - t <= TINY) {
+      clock.set(end);
+      return;
+    }
     if (k >= end) clock.set(0);
     stopAt = (k >= end ? 0 : k) + 1;
     clock.play();
