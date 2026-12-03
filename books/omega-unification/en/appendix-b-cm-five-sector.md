@@ -46,19 +46,118 @@ $$
  =\frac{6792357}{401408000}<\frac{17}{1000}.
 $$
 
-The parent section's full-integer Hilbert commutator and complete Gamma resolvent estimates now give
+**A Gamma estimate retaining cancellation between carrier signs.** First write the complete compressed resolvent. Let $0<\rho<1$, $u=1-\rho$, $\beta=\rho^M$, let $\mathsf U$ be the zero-extended one-step shift on the original $N$ envelope cells, and set
+
+$$
+\begin{aligned}
+(a_\rho)_s&=(1-\rho w_s)^{-1},\qquad b_\rho=Wa_\rho,\\
+A_\rho&=\operatorname{diag}_s\frac{1-w_s}{1-\rho w_s},\\
+\mathcal R_\rho&:=F^*(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}F\\
+ &=A_\rho\otimes I_N+
+ \frac{u(1-\beta)}M b_\rho a_\rho^{\mathsf T}\otimes
+ (I_N-\mathsf U)(I_N-\beta\mathsf U)^{-1}.
+\end{aligned}
+$$
+
+The tensor factors are ordered by sector and envelope; the transpose takes no complex conjugate. This finite identity retains both outer endpoints: $\mathsf U^N=0$, so the inverse is a finite geometric sum. At $\rho=0$ it extends continuously to $F^*(I-\mathsf S_1)F$. To verify the formula, first solve $y_k-\rho y_{k+1}=w_t^k$, $y_M=zy_0$, in the bilateral envelope symbol $|z|=1$:
+
+$$
+y_k=\frac1{1-\rho w_t}
+ \left(w_t^k+\frac{(z-1)\rho^{M-k}}{1-\beta z}\right).
+$$
+
+Pairing $y_k-y_{k+1}$ with $w_s^k$ and using $\sum_{k=0}^{M-1}\rho^{M-k}w_s^{-k}=\rho w_s(1-\beta)/(1-\rho w_s)$ gives the displayed five-dimensional diagonal-plus-rank-one symbol with $\mathsf U=z$. Compress its nonnegative shift powers back to the original interval to obtain the finite identity. Directly from the finite boundary-difference sum,
+
+$$
+\mathcal R_\rho=\sum_{d=0}^{m-1}\rho^d(B_d-B_{d+1}),
+\qquad \|u\mathcal R_\rho\|\le\kappa_5.
+$$
+
+For each $\alpha_\ell=\ell+1/2$, put $\rho_\ell=e^{-\alpha_\ell h}$. Fine-cell triangle and rectangle integration gives the error block
+
+$$
+(E_\ell)^{pq}=\frac{u_\ell}h
+ \left[\frac{\mathcal R_{\rho_\ell}}
+ { (\alpha_\ell-ipT)(\alpha_\ell-iqT)}+
+ \frac{\mathcal R_{\rho_\ell}^*}
+ { (\alpha_\ell+ipT)(\alpha_\ell+iqT)}\right].
+$$
+
+Taking absolute values term by term loses cancellation between the carrier signs. Instead use the operator from carriers to Gamma terms
+
+$$
+(\mathcal L_Jc)_\ell=\sum_{p\ne0}\frac{c_p}{\alpha_\ell-ipT},
+\qquad 0\le\ell<J.
+$$
+
+The coefficients $c_p$ may be vectors in the envelope space. For $p>0$, put $e_p=(c_p+c_{-p})/\sqrt2$, $o_p=(c_p-c_{-p})/\sqrt2$. Then $\mathcal L_Jc=\mathcal L_e e+i\mathcal L_o o$, with the two real kernels
+
+$$
+(\mathcal L_e)_{\ell p}=\frac{\sqrt2\alpha_\ell}{\alpha_\ell^2+p^2T^2},
+\qquad
+(\mathcal L_o)_{\ell p}=\frac{\sqrt2pT}{\alpha_\ell^2+p^2T^2}.
+$$
+
+These kernels can be summed completely first. For an absolutely continuous integrable function $f$ of finite total variation, integration on each unit interval gives the midpoint error $|\sum_{\ell\ge0}f(\ell+1/2)-\int_0^\infty f(x)\,dx|\le\frac12\int_0^\infty|f'(x)|\,dx$. For $a=pT$, $b=qT$,
+
+$$
+\int_0^\infty\frac{x^2\,dx}{(x^2+a^2)(x^2+b^2)}
+ =\int_0^\infty\frac{ab\,dx}{(x^2+a^2)(x^2+b^2)}
+ =\frac\pi{2(a+b)}.
+$$
+
+The first integrand is unimodal with maximum $(a+b)^{-2}$; the second decreases from $(ab)^{-1}$. Consequently, the Gram kernels, including those for any partial sum, satisfy the entrywise bounds
+
+$$
+\begin{aligned}
+(\mathcal L_e^*\mathcal L_e)_{pq}
+ &\le\frac\pi{T(p+q)}+\frac2{T^2(p+q)^2}
+ \le\frac\pi{T(p+q)}+\frac1{2T^2pq},\\
+(\mathcal L_o^*\mathcal L_o)_{pq}
+ &\le\frac\pi{T(p+q)}+\frac1{T^2pq}.
+\end{aligned}
+$$
+
+The Hilbert matrix $(p+q)^{-1}$ has norm at most $\pi$: use Schur weights $p^{-1/2}$ and bound the decreasing sum in $q$ by $\int_0^\infty x^{-1/2}/(p+x)\,dx=\pi p^{-1/2}$. The rank-one kernel $(pq)^{-1}$ has norm $\sum_{p\ge1}p^{-2}<2$. Apply these entrywise bounds to the absolute values of the coefficients; an entrywise comparison is not being treated as a positive-semidefinite order. Thus
+
+$$
+\|\mathcal L_e\|^2\le\frac{\pi^2}T+\frac1{T^2},\qquad
+\|\mathcal L_o\|^2\le\frac{\pi^2}T+\frac2{T^2},\qquad
+\|\mathcal L_J\|^2\le\frac{2\pi^2}T+\frac3{T^2}.
+$$
+
+Finally, put $\mathsf P(c)_p=c_{-p}$ and let $\mathcal M_J$ act on Gamma coordinate $\ell$ as $u_\ell\mathcal R_{\rho_\ell}$. Since $\overline{(\alpha_\ell-ipT)^{-1}}=(\alpha_\ell+i pT)^{-1}$, the complete partial error factors exactly as
+
+$$
+G_J-D_J=\frac1h\left(
+ \mathsf P\mathcal L_J^*\mathcal M_J\mathcal L_J+
+ \mathcal L_J^*\mathcal M_J^*\mathcal L_J\mathsf P\right).
+$$
+
+Here $D_J$ must use the same partial Gamma diagonal. The reflection $\mathsf P$ is a unitary involution and $\|\mathcal M_J\|\le\kappa_5$. Hence, for every $J$, every finite signed carrier set and all its sector couplings,
+
+$$
+\begin{aligned}
+\|G_J-D_J\|&\le\kappa_5\left(\frac{4\pi^2}{hT}+\frac6{hT^2}\right)
+ =\kappa_5\left(2\pi+\frac3{\pi T}\right)\\
+ &<\frac{17}{1000}\left(\frac{44}7+\frac3{1024000}\right)
+ =\frac{765952357}{7168000000}<\frac{107}{1000}<\frac18.
+\end{aligned}
+$$
+
+This uses $hT=2\pi$, $25/8<\pi<22/7$, and $T>327680$. Any finite carrier set is an orthogonal compression of the operator on all signed carriers, so the finite set itself need not be closed under reflection. The bound follows analytically, with no new matching-block enumeration or truncation of the complete Gamma tail.
+
+The parent section's full-integer Hilbert commutator and the complete Gamma estimate above give
 
 $$
 \begin{aligned}
 \|V_{\mathrm{off}\ p}\|&<\eta_5:=\frac{1649}{1000},\\
-\|G_J-D_J\|&<\varepsilon_5:=\frac{17}{1000}
- \left(\frac{256}{25}+\frac3{512000}\right)
- =\frac{89129011}{512000000},\\
-\varepsilon_5/2+\eta_5&=\frac{1777705011}{1024000000}.
+\|G_J-D_J\|&<\varepsilon_5:=\frac{107}{1000}<\frac18,\\
+\varepsilon_5/2+\eta_5&=\frac{3405}{2000}.
 \end{aligned}
 $$
 
-The second line holds uniformly for every partial Gamma form and its corresponding partial diagonal, with both carrier signs and every Gamma term. Here $\varepsilon_5$ exceeds $1/8$, so the three-sector half-Gamma allowance $1/16$ cannot be reused. The same uniform partial-form comparison and monotone-convergence argument identify the exact domain as
+The same uniform partial-form comparison and monotone-convergence argument identify the exact domain as
 
 $$
 \mathcal S_5\cap\operatorname{Dom}\mathfrak g
@@ -136,7 +235,7 @@ Consequently, every nonzero $f\in\mathcal S_5\cap\operatorname{Dom}\mathfrak g$ 
 $$
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
  >\frac{L_{12700}}2-\frac{1269}{50}-\frac{\varepsilon_5}{2}-\eta_5
- =-\frac{385427445543}{128000000000}>-\frac{121}{40}.
+ =-\frac{5955223737}{2000000000}>-\frac{149}{50}>-\frac{121}{40}.
 $$
 
-This enlarges the precise subspace with the target mixed floor. The other $1019$ phase sectors and all their couplings remain uncontrolled; a basis vector with $s=3$ is orthogonal to $\mathcal S_5$. The original continuous tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged: general Dedekind, Hecke, and Artin GRH and zero simplicity retain their separate outstanding proof obligations. An independent complete human-readable proof remains a separate objective.
+This gives the stated mixed floor on precisely this five-sector subspace. The other $1019$ phase sectors and all their couplings remain uncontrolled; a basis vector with $s=3$ is orthogonal to $\mathcal S_5$. The original continuous tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged: general Dedekind, Hecke, and Artin GRH and zero simplicity retain their separate outstanding proof obligations. An independent complete human-readable proof remains a separate objective.
