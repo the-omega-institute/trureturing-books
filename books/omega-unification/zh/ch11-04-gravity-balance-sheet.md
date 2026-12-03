@@ -80,6 +80,20 @@ $$
 
 若第一问与第四问共用原五座费米子塔、九份周期复标量家族和八份周期复弱双态，取规范匹配的物理质量盒及 $M_{\rm KK}=2\times10^{16}\,\mathrm{GeV}$。沿半径变分固定四维外度量、物理体质量、无量纲味联络、紧致空间形状及短线 Wilson 参数 $d$（$|d|\le10^{-3}$）。一圈物质非零绕行项随半径增大而上升，因此匹配点附近若要使半径驻定，其余势项对 $\log M_{\rm KK}$ 的导数之和须大于 $0.0820733\,M_{\rm KK}^4$。[书面推导与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/92a00e9166783878e502aa26335901f41e766c8a/experiments/ch39-omega-research/replay/ch39-periodic-scalars-nonzero-winding-radial.md)
 
+第二问的手征通量也给第四问设下一个曲率符号限制。首枚正非平凡黎曼零点在十九点贝伦德球壳的时钟中给出平坦酉扭转，原秩五内丛在物理取向下有 $\operatorname{ind}D_E^+=\int_{T^4}\operatorname{ch}_2(E)=+3$，因此其曲率 $F$ 必在某处非零。这里的有限 RH 输入是这枚实际零点的纵坐标。整数绕数由有限搜索按质量目标选取，平坦扭转保持曲率荷。四环面拓扑、标记和荷三扇区在此模型中预先给定，从共同作用动力学导出它们仍属开放问题。[首枚零点与秩五构造](https://github.com/the-omega-institute/trureturing-experiments/blob/4a06a5461c643fb0557e5f4aa141149394644e1c/experiments/ch39-omega-research/replay/ch39-first-zero-traceless-flat-completion.md)
+
+在经典八维二导数 Einstein 引力中，设 $\kappa_8>0$，内空间为光滑、闭且连通的 $T^4$，静态翘曲度规为 $G=e^{2A(y)}(g_4+\bar h)$，外部为 Lorentzian Einstein 度规 $\operatorname{Ric}(g_4)=\lambda_4g_4$，取圆球 Ricci 曲率为正。由该度规的 Einstein 方程，总应力的外块正比于 $g_4$，外内混合块为零。对内向量 $v$ 和 $g_4$ 单位类时向量 $U$，记混合零向量 $N_v=|v|_{\bar h}U+v$ 上的总应力为 $S(v,v)=T(N_v,N_v)$。按来源的书面论证（`ARGUED`），零向 Einstein 方程消去裸宇宙学项。对任一非零的加权调和一形式 $\eta$，Bochner 恒等式给出
+
+$$
+0=\lambda_4\int_{T^4}|\eta|^2\,d\mu
+  +\kappa_8\int_{T^4}S(\eta^\sharp,\eta^\sharp)\,d\mu
+  +D_\eta,\qquad D_\eta\ge0.
+$$
+
+这里 $d\mu=e^{6A}dV_{\bar h}$，范数和升指标用 $\bar h$，$D_\eta$ 是梯度平方项之和。只要总应力满足混合零能量条件 $S\ge0$，就有 $\lambda_4\le0$。若 $\lambda_4=0$，四个独立的加权调和一形式组成平行余标架，翘曲恒定、内度规平坦，且所有混合零应力为零。[加权 Hodge 论证，式 (1)–(3)](https://github.com/the-omega-institute/trureturing-experiments/blob/23f8b99d0056b3db23062ddc73b1b7119879749e/experiments/ch39-omega-research/replay/ch39-weighted-hodge-torus-nec.md#null-contraction-and-one-form-identity)
+
+对这组纯内部通量，度规变分固定 Wilson 标记路径，正定动能权 $B=17I+C^2$（$C$ 为 Wilson 和乐定义的自伴算子）使规范应力在每个混合零方向非负，并在某处的某个方向严格为正。若其余源也满足混合零能量条件，零曲率情形即被排除，故 **$\lambda_4<0$**，外部最大对称时截面曲率为 $\lambda_4/3<0$。纯规范源的独立迹推导也给出这个负号。要在同一静态 Einstein 设定下得到观测所需的正曲率，其余源必须补入足够的负混合零应力。第二问的动力学三代选择与相互作用手征格点测度、第四问的洛伦兹自旋二极限、绝对牛顿标定与辐射稳定的微正宇宙学项均仍为 `OPEN`。[通量的混合应力](https://github.com/the-omega-institute/trureturing-experiments/blob/23f8b99d0056b3db23062ddc73b1b7119879749e/experiments/ch39-omega-research/replay/ch39-weighted-hodge-torus-nec.md#scalar-and-gauge-matter) · [纯规范源的迹推导](https://github.com/the-omega-institute/trureturing-experiments/blob/6372c66d6f0d91fdb258c479a1e2291673478e33/experiments/ch39-omega-research/replay/ch39-torus-warp-yang-mills-traces.md)
+
 但在**第一性原理的无循环推导**一侧，真正的核心问题依然完整地立在原地：
 
 ## 两个圆弧矩能否确定无质量谱权重？ {#ou-octant-spectral-residue}
