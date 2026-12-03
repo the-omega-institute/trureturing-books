@@ -998,6 +998,16 @@ $$
 
 The two routes have equal accumulated proper times on every run. The instrument reads within-tick differences of squared segment speeds, using externally supplied zero ordinates and preparation angles.
 
+<a id="mirror-arc-exact-sharp-height-factorization"></a>
+
+**For a given odd height, can integer arithmetic decide whether the lower bound on the local squared-speed gap is attainable and produce a preparation?** `ARGUED` Let $H$ be positive and odd, and set $n=(3H^2-1)/2$. In the [bilateral reversal readout](#mirror-arc-rational-height-prime-obstruction), write $|F|=|v_B^2-v_A^2|/(4\mu^2)$ for the normalized squared-speed gap of the two segments. The two four-tick routes have equal accumulated proper times on each timelike run. Some start of least denominator $H$ attains $|F|=1/H^2$ precisely when every prime $p\equiv2\pmod3$ in the factorization of $n$ has even exponent.
+
+First reduce the preparation condition to $n=S^2+3a^2$. Attainment forces $H^2F=-1$, so such a representation is necessary. Conversely, given a representation, choose the sign of $S$ so that $S\equiv1\pmod3$, possible since $n\equiv1\bmod3$. Set $d=(S-1)/3$, $b+c=(2S+1)/3$ and $b-c=H$. The sum and difference are odd, so $b,c,d$ are integral and sum to $S$. Squaring gives $b^2+c^2+d^2=H^2/2+(2S^2+1)/6=H^2-a^2$. Thus $(a+bi+cj+dk)/H$ is a unit spinor whose reading is $-1/H^2$. A common divisor of the denominator and all four numerators would have its square divide the integer expansion of $H^2F=-1$, proving that this preparation has the required least denominator.
+
+It remains to decide the binary representation. The integer $n$ is odd and prime to three. The preceding modular argument forces every prime divisor $p\equiv2\bmod3$ of $S^2+3a^2$ to divide both $S$ and $a$. Iteration gives an even exponent.
+
+For sufficiency work in the Euclidean ring $\mathbb Z[\omega]$, where $\omega^2+\omega+1=0$. If $p\equiv1\bmod3$, choose a nontrivial cube root $r$ modulo $p$. Then $\gcd(p,r-\omega)$ has norm $p$. Indeed both elements lie in the kernel of evaluation at $\omega\mapsto r\bmod p$, so their gcd is a nonunit. Since $p$ does not divide $r-\omega$, the gcd’s norm is a nontrivial proper divisor of $p^2$. Multiply these norm-$p$ elements with the required exponents, and use the integer $p^e$ for an inert prime of exponent $2e$. The resulting element has norm $n$. Modulo two the ring is the field of four elements, whose nonzero classes are represented by $1,\omega,\omega^2$. Multiplication by a unit therefore makes the resulting $x+y\omega$ congruent to one modulo two. Now $y$ is even and $n=(x-y/2)^2+3(y/2)^2$, supplying $S,a$ for the construction. Among the 500 odd heights $1\le H\le999$, the criterion selects 299 sharp heights.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
