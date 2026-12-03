@@ -503,8 +503,6 @@ At a denominator with several split primes, select a side independently for each
 
 The book's classical RH places the candidate $s_0=\rho/2$ on $\Re s_0=1/4$. If $\rho$ has multiplicity $m$ and the angular numerator vanishes to order $h_0$ at $s_0$, taking $h_0=0$ for a nonzero value, the pole has order $\max(m-h_0,0)$, with zero denoting a regular point. Indeed, $1+2^{-s_0}$ is nonzero. Determining the numerator order requires information about this angular character. It is an additional test introduced by the directional observation.
 
-## Angular weights and cancellation of the first zero pair
-
 <a id="mirror-arc-octant-angular-first-zero"></a>
 
 **Does the four-angle channel retain the first pair of Riemann zeros?** `ARGUED` Take $k=1$ in the [directionally weighted boundary inventory](#mirror-arc-octant-angular-clock-hecke). Put $s_0=\rho_1/2$, where $\rho_1$ is the first nontrivial zero with positive ordinate. Direct evaluation gives
@@ -524,8 +522,6 @@ $$
 On $\Re s=1/4$, both powers have magnitude at most $t^4$. Each integer horizontal coordinate admits at most two vertical coordinates, so $|a_n|\le2n^5$. Use $t^4\le e^{4(t-1)}$. The ratio of successive shell bounds is less than $1/10$ from $n=21$ onwards, giving a tail of magnitude less than $(40/9)21^5e^{-21\pi}/(21\pi-4)<6.53\cdot10^{-24}$ beyond $n=20$.
 
 Use a 180-bit ball enclosure of the first zero. Evaluate each finite integral as $(\pi n)^{-u}\Gamma(u,\pi n)$ with $u=s+4$ or $5-s$. Add the tail error to both real and imaginary parts before multiplying by $\pi^{s+4}/\Gamma(s+4)$. The real part of the angular numerator is in $(0.29397865248,0.29397865250)$ and its imaginary part in $(-0.97915810945,-0.97915810943)$. Dividing by $2s_0(1+2^{-s_0})\zeta'(\rho_1)$ gives the stated residue, using the [derivative check at the first zero](#mirror-arc-octant-two-sided-first-zero-bound) for simplicity. Noncancellation here follows from an enclosure at the individual point.
-
-## Angular weights and cancellation of the first zero pair
 
 <a id="mirror-arc-octant-positive-angular-first-null"></a>
 
