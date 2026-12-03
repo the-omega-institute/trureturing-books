@@ -563,6 +563,8 @@ $M$ 保持二次型 $-7q^2-42qp+193p^2$。每走完一轮，端点的整数坐�
 
 另有完整周期末端的整数高度 $T=\lfloor e^X\rfloor$，$X\approx2.26543568545\times10^{65}$，在全部子胞都达到 $|T(s-\log2)+\pi|<2.95\times10^{-6}$。该高度的定时界由整数返回矩阵的迹和对数区间核验。高度 523 的谱读数则逐零点求和。[高度区间、零点和与符号误差界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7392373989)
 
+[八分球路径的分段时钟与素数读数](appendix-g-octant-path-clock-readouts.md)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **首尾已知时，判断一次或两次门的最小平均误判率是多少？** `MODEL / ARGUED` 两种长度各以 $1/2$ 概率出现。给定长度，每步独立均匀选门。读者得到完整末态算子，可选择是否保留其整体符号。由[单门的十个两步表示](#mirror-arc-octant-each-gate-ten-two-step-words)，最优平均误判率如下。

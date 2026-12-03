@@ -563,6 +563,8 @@ The same arc also tests what the observer retains between readings. Let $r=\tan^
 
 For comparison, at complete periods there is an integer height $T=\lfloor e^X\rfloor$, $X\approx2.26543568545\times10^{65}$, with $|T(s-\log2)+\pi|<2.95\times10^{-6}$ in all children. Exact return traces and logarithm intervals certify the timing bound. At height 523 the spectral readings themselves are evaluated term by term. [Height intervals, zero sums and sign margin](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7392373989)
 
+[Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.

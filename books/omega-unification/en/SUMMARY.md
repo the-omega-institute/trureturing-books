@@ -126,6 +126,7 @@
     - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
+      - [Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)
       - [Denominators, frequencies and signed readings of rational clock gaps](appendix-g-rational-clock-gap-readouts.md)
