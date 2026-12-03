@@ -1,6 +1,6 @@
 # C.14 用八个素数幂标定首两枚正纵标 {#sec-ou-appc-eight-prime-power-certificate}
 
-[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
+[@ex-ou-first-two-ordinates-prime-certificate] 用半带宽 $68/25$ 的三个窗标定了首两枚正纵标，素数和用到九个素数幂，最大的是 $13$。那里的最后一行还表明，只把第二定位窗的半带宽改成 $2.56$ 而保留多项式，定位和变为负。本节换一组多项式，在半带宽 $64/25<\log13$ 下完成同样的认证，素数和只含 $2,3,4,5,7,8,9,11$。[C.14.3](#ou-five-prime-power-certificate) 再把核换成几个宽度的乘积，把半带宽降到 $41/20<\log8$，素数和只剩五个素数幂。[C.14.4](#ou-first-two-ordinates-band-lower-bound) 证明半带宽不超过 $0.222$ 时这种认证不可能。记号 $S(H)$、$D$、$\widehat H$、两个开框 $(L_j,U_j)$ 与 Guinand–Weil 公式都沿用该算例，对 [@thm-ou-ch03-imported-rh] 的依赖也相同。
 
 ## C.14.1 窗、支撑与计数下界 {#ou-eight-prime-power-windows}
 
@@ -36,4 +36,62 @@ $$
 
 两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $64/25<\log13$ 时，$(0,21.1]$ 内按解析重数仍恰有两枚零点，两个开框各占一重。证书不使用任何零点的数值：设计根只用来压低框外的贡献，证明只把它们当作多项式系数。用 Python 与 python-flint 0.9.0 运行所链接的程序即可复算。[复算程序](../assets/first-two-ordinates-eight-prime-power-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
 
-定位和的量级是 $10^{173}$，误差半径约为 $10^{166}$；计数和与 $3m$ 相差约 $1.0$。半带宽还能降到多低没有定论，见 [@prob-ou-first-two-ordinates-smaller-band]。
+定位和的量级是 $10^{173}$，误差半径约为 $10^{166}$；计数和与 $3m$ 相差约 $1.0$。
+
+## C.14.3 五个素数幂：半带宽 $41/20$ {#ou-five-prime-power-certificate}
+
+C.14.1 的定位窗只用一个宽度的 sinc 幂，窗的高重零点因此都落在 $\pi/c$ 的整数倍上。把核换成几个不同宽度的 sinc 幂之积，这些零点就分散开，半带宽可以降到 $41/20<\log8$。
+
+`ARGUED` 取复算程序列出的七个精确有理数 $c_1,\dots,c_7$ 与偶指数 $(M_1,\dots,M_7)=(600,160,80,40,20,10,6)$，它们满足 $\sum_ic_iM_i=41/20$。再取程序列出的精确十进制有理数 $r_{j,1},\dots,r_{j,227}$（$j=1,2$），定义
+
+$$
+\begin{aligned}
+H_j(u)&=P_j(u^2)\prod_{i=1}^{7}\operatorname{sinc}(c_iu)^{M_i},\qquad j=1,2,\\
+P_j(y)&=(y-L_j^2)(U_j^2-y)\prod_{k=1}^{227}(y-r_{j,k})^2,\\
+H_C(u)&=\sum_{j=-23}^{23}\operatorname{sinc}(41(u-j)/120)^6 .
+\end{aligned}
+$$
+
+每个 $M_i$ 都是偶数，所以符号条件与 C.14.1 相同：在正半轴，$H_j$ 于开框外非正，在框端点为零。乘积的傅里叶变换是各因子变换的卷积，支撑相加，落在 $[-\sum_ic_iM_i,\sum_ic_iM_i]$ 内；计数窗有 $6\cdot41/120=41/20$。所以三个 $\widehat H$ 的支撑都在 $[-41/20,41/20]$ 内，而 $\log7<41/20<\log8$，素数和只含 $n=2,3,4,5,7$。$P_j$ 关于 $y$ 的次数是 $456$，核的指数之和是 $916$，于是 $H_j$ 在每个固定水平带内按 $|u|^{-4}$ 衰减，$H_C$ 按 $|u|^{-6}$ 衰减。引理 5 只要求衰减指数大于 $1$，三个窗仍是合格的检验函数。[设计根、核的宽度与完整复算程序](../assets/first-two-ordinates-five-prime-power-certificate.py)
+
+计数下界照 C.14.1 推导，指数 $8$ 换成 $6$。令 $c=41/120$。由 $6c^2/(6-(2.5c)^2)<0.133$，在 $|x|\le2.5$ 有 $\operatorname{sinc}(cx)^6\ge e^{-0.133x^2}$，于是
+
+$$
+H_C(u)\ge m=e^{-0.133/4}\bigl(1+2e^{-0.133}+2e^{-4(0.133)}\bigr),\qquad 3m>11.39220555 .
+$$
+
+`CERT` 复算程序用 $1200$ 位 Arb/Acb 球算术。定位窗用步长 $h=1/56$ 的梯形和，正半轴截于 $R=24000$；计数窗用 $h=1/80$ 与 $R=200$。误差控制有两处与 C.14.2 不同。素数项并入同一个梯形和：$H(u)\cos(u\log n)$ 的傅里叶支撑在 $[-(41/20+\log n),41/20+\log n]$ 内，这个区间落在 $(-2\pi/h,2\pi/h)$ 内部，由泊松求和，不截断的梯形和恰等于积分，没有混叠误差。伽马项仍移线到 $|\operatorname{Im}z|=1/4$，定位窗的混叠因子是 $1/(e^{28\pi}-1)$。带边积分在 $[0,R]$ 的每个单位区间上直接用球算术取上界；$R$ 以外，带边积分与截去的格点都先在有限个区间上取界，再接递减幂函数的积分，其中 $D$ 用 $|D(z)|\le12+|\operatorname{Re}z|$ 估计。
+
+| 检验和 | 外包区间 |
+| --- | --- |
+| $S(H_1)$ | $[3.00772,3.00781]\times10^{2837}$ |
+| $S(H_2)$ | $[1.28426,1.38092]\times10^{2834}$ |
+| $S(H_C)$ | $[10.71838726,10.71839053]$ |
+
+两个定位和都为正，计数和小于 $3m$。所以三个窗的半带宽都是 $41/20<\log8$ 时，同样的认证成立。程序运行时核对进入素数和的素数幂恰为 $2,3,4,5,7$。同一程序的另一组设计表明，C.14.1 的单宽度窗族本身也能越过 $\log11$：取 $\operatorname{sinc}(239u/40000)^{400}$ 与 $92$ 个二重设计根，半带宽为 $239/100$，素数和含 $2,3,4,5,7,8,9$，三个检验和满足 $S(H_1)\in[1.92917,1.92919]\times10^{797}$、$S(H_2)\in[3.63267,3.63468]\times10^{793}$、$S(H_C)\in[10.68112759,10.68112761]$，计数阈值为 $3m>11.41380674$。[复算程序](../assets/first-two-ordinates-five-prime-power-certificate.py)
+
+第二个框上的余量已经不大：$S(H_2)$ 的误差半径约为中心值的 $4\%$。
+
+## C.14.4 半带宽的一个下界 {#ou-first-two-ordinates-band-lower-bound}
+
+`ARGUED / CERT` 半带宽不能任意小。设 $B\le0.222$，$H$ 是满足第二定位窗全部条件的偶窗：满足引理 5 的检验函数条件，在实轴上取实值，傅里叶支撑在 $[-B,B]$ 内，在正半轴于开框 $(L_2,U_2)$ 外非正，在框端点为零。则 $S(H)\le0$，这个半带宽无法认证第二枚纵标。
+
+记 $q(u)=(u^2-L_2^2)(U_2^2-u^2)$、$w=U_2-L_2$。$K=H/q$ 是指数型至多为 $B$ 的偶整函数，在实轴上有界可积，在两个框 $\pm(L_2,U_2)$ 之外非负。令 $\eta=\sup_{\mathbb R}|K|$。由 Bernstein 不等式 $|K'|\le B\eta$，而 $K$ 在框端点非负，所以框内 $K\ge-wB\eta$。取框中点 $m_2$ 与 $c_0=1.000001$，令 $\varphi(u)=c_0[\operatorname{sinc}(B(u-m_2)/4)^4+\operatorname{sinc}(B(u+m_2)/4)^4]$。它非负，指数型为 $B$，在两个框上不小于 $1$，所以 $\widetilde K=K+wB\eta\varphi$ 在整个实轴非负。由 Akhiezer 的分解定理（文献结果，未在本书形式化），$\widetilde K=|F|^2$，其中 $F$ 是平方可积、指数型至多为 $B/2$ 的整函数。
+
+令 $\Lambda'$ 为除 $\pm\gamma_2$ 外的全体零点纵标，$\delta$ 为其相邻点的最大间隔，$w_\lambda\le\delta$ 为各点的 Voronoi 胞长。在每个胞的两半上用 Wirtinger 不等式，再用 $\|F'\|_2\le(B/2)\|F\|_2$，得 $(1-\delta B/2\pi)^2\|F\|_2^2\le\sum_{\lambda\in\Lambda'}w_\lambda|F(\lambda)|^2$。又有 $|F(x)|^2\le(B/2\pi)\|F\|_2^2$。记 $A'=(B/2\pi)(1-\delta B/2\pi)^{-2}$ 与 $\Phi=\sum_{\lambda\in\Lambda'}w_\lambda\varphi(\lambda)$。因为 $K\ge-wB\eta$ 且 $wB<1$，有 $\eta=\sup K\le\sup\widetilde K\le A'\sum_{\lambda\in\Lambda'}w_\lambda\widetilde K(\lambda)$。$\Lambda'$ 的点都在框外，那里 $K\ge0$，再用 $w_\lambda\le\delta$ 与 $K$ 的偶性，得
+
+$$
+\eta\,(1-A'wB\Phi)\le2A'\delta\sum_{k\ne2}K(\gamma_k).
+$$
+
+另一方面，$\gamma_2$ 在框内，其余正纵标都在框外，那里 $q<0$ 而 $K\ge0$。记 $q_{\max}$ 为 $q$ 在框上的最大值，$q_{\min}=\min_{k\ne2}|q(\gamma_k)|$，则 $S(H)\le q_{\max}\eta-q_{\min}\sum_{k\ne2}K(\gamma_k)$。所以只要
+
+$$
+q_{\max}\cdot2A'\delta\le q_{\min}\,(1-A'wB\Phi),
+$$
+
+就有 $S(H)\le0$。
+
+数值输入如下。$\Lambda'$ 在原点两侧的间隔是 $2\gamma_1<28.2694503$。由 C.14.2 的证书，$(0,21.1]$ 内只有 $\gamma_1,\gamma_2$，所以 $q_{\min}>10.7$，而 $q_{\max}<1.6\times10^{-14}$。Hardy 的 $Z$ 函数在 $[21.1,1000]$ 上步长 $1/4$ 的格点处有 $647$ 次由球算术判定的变号，相邻两次相距不到 $10.97$。高度 $1000$ 以上的间隔与 $\Phi$ 用零点计数界 $|N(T)-F(T)|<0.137\log T+0.443\log\log T+4.350$（$T\ge2$，$F(T)=\tfrac{T}{2\pi}\log\tfrac{T}{2\pi}-\tfrac{T}{2\pi}+\tfrac78$；Backlund 1918，文献结果，未在本书形式化）控制。于是 $\delta=2\gamma_1$ 是最大间隔，$\Phi<9633$。$B=0.222$ 时 $A'<25700$，不等式左边小于 $2.4\times10^{-8}$，右边大于 $7.2$。[复算程序](../assets/first-two-ordinates-band-lower-bound-certificate.py)
+
+这个论证要求 $\delta B<2\pi$，即 $B<\pi/\gamma_1\approx0.2223$。只有在这个范围内，除去 $\pm\gamma_2$ 的零点集才足够密，带限函数的大小才能由它在这些点上的取值控制。$0.222$ 与 $41/20$ 之间没有结论，见 [@prob-ou-first-two-ordinates-smaller-band]。
