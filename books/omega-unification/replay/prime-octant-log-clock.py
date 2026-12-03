@@ -2878,6 +2878,7 @@ def verify_native_prime_brackets(cells, children, gain, target):
         derivatives[word] = min(eligible)
     summarize_edge_returns(orbits)
     verify_joint_prime_heights(cells, orbits, gain, target)
+    verify_clock_splices(cells, gain)
     verify_native_address_tapes(tapes)
     worst_derivative = max(derivatives.values())
     assert worst_derivative == 1
@@ -2949,6 +2950,106 @@ def summarize_edge_returns(orbits):
         assert height*error < arb.pi() < (height+1)*error
         print("111 upper endpoint, periods",cycle,"integer observing height",height,
               "scaled error", (height*error).str(14))
+
+
+def verify_clock_splices(cells, gain):
+    """Compare a direct reading with the two edges meeting at the middle vertex."""
+    corrections = {}
+    for word, matrix in cells.items():
+        gram = matrix.transpose() * matrix
+        denominator = int(gram[0, 1] * gram[1, 2])
+        numerator = int(gram[0, 2] * gram[1, 1])
+        assert denominator > 0 and numerator > 0
+        corrections[word] = Fraction(numerator, denominator)
+    equal = {word for word, ratio in corrections.items() if ratio == 1}
+    assert equal == {(1, 0, 0), (1, 0, 1), (1, 1, 1), (1, 2, 1), (1, 2, 2)}
+    assert sum(ratio < 1 for ratio in corrections.values()) == 8
+    assert sum(ratio > 1 for ratio in corrections.values()) == 51
+    assert min(corrections.values()) == Fraction(162, 169)
+    assert max(corrections.values()) == Fraction(10, 9)
+    print("Two-leg reading minus direct reading: 8 negative, 5 zero, 51 positive.",
+          "Ratio range:", min(corrections.values()), max(corrections.values()))
+
+    # Powers of 8 + 3 sqrt(7) give primitive rational directions with residual one.
+    u, v = 1, 0
+    slope_loss = Fraction(1799, 263)
+    for _ in range(5):
+        u, v = 8*u + 21*v, 3*u + 8*v
+        n, k = 16*u, 7*v
+        assert u*u - 7*v*v == 1
+        assert Fraction(7, 256)*n*n - k*k == 7
+        direct_tangent = Fraction(k*k, n*n + 1)
+        normalized = (1 + direct_tangent) / (1 + Fraction(7, 256))
+        assert normalized == 1 - slope_loss / (n*n + 1)
+    loss = arb(slope_loss.numerator) / slope_loss.denominator
+    height = floor_certified(2*arb.pi()*n*n / (gain*loss))
+    direct = height*gain/2*(-loss / (n*n + 1)).log1p()
+    split = direct + height*gain*(arb(1)/(n*n)).log1p()
+    assert abs(direct + arb.pi()) < arb("1e-10")
+    assert abs(split + arb.pi()*1273/1799) < arb("1e-10")
+    print("Prime-2 Pell example, fifth return: height", height,
+          "scaled detunings", direct.str(12), split.str(12))
+
+    zero_frame = cells[(0, 0, 0)]
+    accumulated = zero_frame
+    for depth in range(1, 9):
+        gram = accumulated.transpose() * accumulated
+        ratio = Fraction(int(gram[0, 2] * gram[1, 1]), int(gram[0, 1] * gram[1, 2]))
+        z = Fraction(1, 9*depth*depth)
+        assert ratio == 1 + z
+        step = arb(z.numerator) / z.denominator
+        error = step - step.log1p()
+        assert step**2/(2*(1+step)) < error < step**2/2
+        accumulated = accumulated * zero_frame
+    print("Repeated 000 frames: exact Gram ratio 1 + 1/(9m^2) through eight commits.")
+
+    # Resolve the sign of the centered prime-weighted linearization error.
+    limit = 1_000_000
+    primes = prime_table(limit)
+    cutoffs = (523, 5000)
+    partials = [arb(0), arb(0)]
+    for p in range(2, limit + 1):
+        if not primes[p]:
+            continue
+        n = p
+        log_p = arb(p).log()
+        while n <= limit:
+            if n > cutoffs[0]:
+                z = arb(1)/(9*n*n)
+                weighted = log_p*(z - z.log1p())
+                partials[0] += weighted
+                if n > cutoffs[1]:
+                    partials[1] += weighted
+            n *= p
+    end = arb(limit)
+    log_end = end.log()
+    a = arb(7)/2
+    integral = (log_end**2 + 2*log_end/a + 2/a**2)/a
+    error = arb(7)/(8*162)*end**(-a)*(log_end**2 + 4*integral)
+    main = arb(1)/(486*end**3)
+    lower = main - arb(1)/(10935*end**5) - error
+    upper = main + error
+    brackets = (("0.95748604", "0.95748606"), ("1.0000395", "1.0000399"))
+    for cutoff, partial, (low, high) in zip(cutoffs, partials, brackets):
+        normalize = 486*cutoff**3
+        assert arb(low) < (partial + lower)*normalize
+        assert (partial + upper)*normalize < arb(high)
+        print("Prime-weighted linearization tail divided by its main term at",
+              cutoff, "lies between", low, "and", high)
+
+    # Integer numerator for the (-- -, -- +) bilateral gate on the pure slice.
+    from flint import fmpz_mat
+    gate_columns = fmpz_mat([[2, -2, 2], [2, 2, -2], [2, 2, 2], [2, -2, -2]])
+    inputs = cells[(3, 0, 0)]
+    outputs = gate_columns * inputs
+    assert all(int(value) % 4 == 0 for value in outputs.entries())
+    full_gram = outputs.transpose() * outputs
+    assert full_gram == 16 * (inputs.transpose() * inputs)
+    buffer = fmpz_mat([[outputs[i, j] for j in range(3)] for i in (1, 2, 3)])
+    projected = buffer.transpose() * buffer
+    assert corrections[(3, 0, 0)] == Fraction(14, 13)
+    assert projected[0, 2]*projected[1, 1] == projected[0, 1]*projected[1, 2] > 0
+    print("Integral gate at 300: transported slice ratio 14/13, fixed imaginary slice 1.")
 
 
 def verify_joint_prime_heights(cells, orbits, gain, target):

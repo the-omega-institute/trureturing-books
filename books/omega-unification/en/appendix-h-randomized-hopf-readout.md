@@ -334,7 +334,7 @@ For independent postprocessing of the bit at each exposure, suppose some output 
 
 Averaging a uniform arm at a single time makes the bit fair, but averaging its entire persistent path retains the displayed temporal correlations. Drawing a fresh uniform arm at each exposure changes the joint law and cannot be justified by the one-time average. All times here retain the original $-\log u$ units, without arm synchronization, phase resets or a clock change.
 
-## When does error in the first Li-type reading admit mass at a distant level? {#ou-li-first-reading-support-threshold}
+## When does a first-order maximizing perturbation put mass at the distant level? {#ou-li-first-reading-support-threshold}
 
 `ARGUED` Use the real Cayley phase coordinate $y=1-2/(1+4g^2)$ along the axis. Fix six synthetic levels $(x,\ell,s_1,s_2,s_3,r)=(-12/13,0.995,0.996,0.997,0.998,0.999)$. Give each conjugate pair a nonnegative weight $a_y$ and take raw readings $L_j=2\sum_y a_y(1-T_j(y))$ for $1\le j\le6$, where $T_j$ is the Chebyshev polynomial of the first kind. In units of the reference $M=L_1>0$, the mass $2a_y(1-y)/M$ is $1/3$ at each of $s_1,s_2,s_3$ and zero elsewhere. A competing preparation may vary all weights and the total mass. The target is the combined normalized mass at $x,\ell$. [Cayley map](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [Raw Li-type readings for axial memory](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 

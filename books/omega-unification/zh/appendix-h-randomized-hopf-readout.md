@@ -334,7 +334,7 @@ $$
 
 在单一时刻平均掉一条均匀臂会使位公平，但平均其整条持久路径仍留下上述时间相关。每次曝光重新抽取一条均匀臂会改变联合律，不能用单时刻平均替代。此处所有时间仍用 $-\log u$ 的原单位，未同步两臂、重置相位或改换时钟。
 
-## 第一道 Li 型读数的误差何时使远层取得质量？ {#ou-li-first-reading-support-threshold}
+## 一阶最优扰动何时将质量分配到远层？ {#ou-li-first-reading-support-threshold}
 
 `ARGUED` 采用凯莱相位的实部作轴向坐标 $y=1-2/(1+4g^2)$，固定六个合成层位 $(x,\ell,s_1,s_2,s_3,r)=(-12/13,0.995,0.996,0.997,0.998,0.999)$。给共轭点对非负权重 $a_y$，原始读数为 $L_j=2\sum_y a_y(1-T_j(y))$，$1\le j\le6$，其中 $T_j$ 为第一类切比雪夫多项式。以参考 $M=L_1>0$ 为单位，质量 $2a_y(1-y)/M$ 在 $s_1,s_2,s_3$ 上各为 $1/3$，其余为零。比较时允许全部权重及总质量改变。目标是归一化后 $x,\ell$ 两层的合计质量。[凯莱映射](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [轴向记忆的原始 Li 型读数](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
