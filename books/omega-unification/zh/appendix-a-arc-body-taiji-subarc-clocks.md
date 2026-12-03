@@ -331,6 +331,8 @@ $$
 
 每个同纤维有理替代利用两腿乘积的标量和竖直分量，再除以相邻余弦的有理乘积。清去分母后，各单位端点同处一个整数壳。对其他有理单位 Hopf 轴，用把第三坐标轴送到该轴的 Householder 反射与固定第三轴的坐标反射组合，即给出有理水平坐标中的同一构造。
 
+另见 [原生 Cayley 直角路径与霍普夫投影](appendix-a-native-cayley-projections.md)。
+
 ### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
