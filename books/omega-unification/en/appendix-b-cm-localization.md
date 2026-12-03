@@ -774,7 +774,15 @@ $$
  =\frac{5143}{3200}>\frac85.
 $$
 
-This bounds every complex linear combination in the specified carrier space, including all cross terms. It still does not exhaust $Q_m$: envelopes vary only on $512$ cells and carriers are restricted to the listed positive integers. The full continuous mixed tail floor, actual complete residual Gram acceptance, and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. This independent CM positivity route does not extend the [scope of the compact Dirichlet GRH proof or the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), or prove general Hecke, Dedekind or Artin GRH, or zero simplicity.
+The coarser $256$-cell envelope space retains a stronger floor. Its [complete integer certificate](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) gives, for the same $1\le p\le4096$, the bound $\|V^{pp}\|\le98823/8192<121/10$. Doubling the cell width reduces the preceding complete Gamma error and arithmetic crossing bounds below $1/128$ and $1/10$, respectively. Thus, in this $1048576$-dimensional space, every nonzero $h$ satisfies
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-\frac{121}{10}-\frac1{256}-\frac1{10}
+ =\frac{15751}{6400}>2.
+$$
+
+These bounds cover every complex linear combination in the specified carrier spaces, including all cross terms. They still do not exhaust $Q_m$: envelopes vary only on finitely many coarse cells and carriers are restricted to the listed positive integers. The full continuous mixed tail floor, actual complete residual Gram acceptance, and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. This independent CM positivity route does not extend the [scope of the compact Dirichlet GRH proof or the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), or prove general Hecke, Dedekind or Artin GRH, or zero simplicity.
 
 ### The Signed Integer Carrier Closure and Its Missing Directions {#sec-ou-appb-cm-positive-carrier-closure}
 
@@ -852,15 +860,113 @@ $$
 
 where $\mathcal S_+$ is the closed span using only $p>0$.
 
-**Infinitely many carriers still leave continuous tail directions.** Put $\delta=10/m$. Then
+**Resolve the fine-cell phase before taking the closure.** The missing directions have an exact coordinate system. Put $M=1024$, $h=10/m$, $w_s=e^{2\pi is/M}$, and write $x=(jM+k)h+u$, with $0\le k<M$ and $0<u<h$. Define
 
 $$
-f(x)=\frac{\bigl(\mathbf1_{(0,\delta)}(x)
-             -\mathbf1_{(\delta,2\delta)}(x)\bigr)e^{iTx}}
-            {\sqrt{2\delta}}
+\begin{aligned}
+\psi_{s,p,j}(x)&=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)
+ w_s^ke^{ipTx},\\
+(F_sz)_{jM+k}&=M^{-1/2}w_s^kz_j,
+\qquad p\in\mathbb Z\setminus\{0\}.
+\end{aligned}
 $$
 
-is a unit vector in $Q_m\mathcal H_{10}\cap\operatorname{Dom}\mathfrak g$. Every fine-cell mean vanishes because $T\delta=2\pi$. Its pairing with each carrier $p\ne1$ vanishes separately on each fine cell; for $p=1$ the two cell contributions cancel. Hence $f\perp\mathcal S_{\pm}$. Taking every signed carrier therefore still leaves actual directions and their coupling. The mixed floor on the entire continuous tail, complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
+The nonzero integer Fourier modes form an orthonormal basis of each fine cell's zero-mean space; the finite Fourier transform in $k$ is unitary. Taking all $0\le s<M$ therefore exhausts $Q_m\mathcal H_{10}$. The preceding closure is exactly $s=0$. Take either $S=\{0,1\}$ or the balanced set $S=\{-1,0,1\}$, with independent complex envelopes and all coupling. Write $\mathcal S_S$ for its closed span, also denoted $\mathcal S_{01}$ and $\mathcal S_{\rm bal}$, respectively. Negative sector indices are interpreted modulo $M$.
+
+**The complete signed matching-carrier blocks.** Let $\mathsf S_d$ shift the fine-cell coordinates without wraparound, put $F=(F_s)_{s\in S}$ and $B_d=F^*\mathsf S_dF$, with blocks $B_d^{st}=F_s^*\mathsf S_dF_t$. For $d=aM+b$, $0\le b<M$, direct finite summation gives
+
+$$
+B_d^{st}=\frac{w_t^b}{M}\left[
+ \sum_{k=0}^{M-b-1}(w_t/w_s)^k\mathsf S_a
+ +\sum_{k=M-b}^{M-1}(w_t/w_s)^k\mathsf S_{a+1}\right],
+$$
+
+where the shifts on the right act on the $N$ envelope cells with zero extension. For $r=(d+\theta)h$, $0\le\theta<1$, exact integration gives the directed translation blocks
+
+$$
+(T_r)_{s,p;t,q}=\begin{cases}
+ e^{ipTr}[(1-\theta)B_d^{st}+\theta B_{d+1}^{st}],&p=q,\\
+ \displaystyle\frac{i(e^{ipTr}-e^{iqTr})}{2\pi(p-q)}
+ (B_d^{st}-B_{d+1}^{st}),&p\ne q.
+\end{cases}
+$$
+
+Matching-carrier coupling stays in the complete Hermitian block $V^{pp}$. The [two-sector integer certificate](https://gist.github.com/AlyciaBHZ/2909a08b3efd0c48b7e1ef2b78a8ee1f/d0155d062bec659d6b572799ae333cf108e395e5) proves, for every $1\le|p|\le8192$, that the $1024$-dimensional block norm is at most $7797869/524288<31/2$, checking both carrier signs separately. The [balanced three-sector integer certificate](https://gist.github.com/AlyciaBHZ/b1eee8a4e55582649fbbd1434b9496c3/f194b84caf07801f1c779ce415e784ddacbe6291) retains all sector coupling, arithmetic signs and primitive corrections and proves, for every $1\le p\le8192$, that the $1536$-dimensional block norm is at most $8419263/524288<82/5$. Complex conjugation sends $(s,p)$ to $(-s,-p)$; the balanced set is closed under this map, so its positive-carrier certificates also cover negative carriers. Both programs round phases and complex weights with $W=2^{25}$ and coefficients with $D=2^{20}$. Each complex summand's error is at most $200/W+2/D$; each row involves at most two lags per term, $|S|$ target sectors and Hermitian reflection. The two-sector total operator error is at most $5313/262144<1/40$; the three-sector error is at most $12\cdot322(200/W+2/D)=15939/524288<1/25$.
+
+Order the sector coordinates together in each envelope cell. For the rounded block coefficients $q_{-d}=q_d^*$ and $Q_{ij}=q_{j-i}$, integer convolution gives the first row of $Q^2$. All other entries use the exact noncommutative recurrence
+
+$$
+(Q^2)_{i+1,j+1}-(Q^2)_{ij}
+ =q_{-(i+1)}q_{j+1}-q_{N-1-i}q_{-(N-1-j)}.
+$$
+
+The order of the $2\times2$ or $3\times3$ products and both endpoint terms remain. The two-sector certificate bounds the modulus of an entry $a+ib$ by $\max(|a|,|b|)+\min(|a|,|b|)/2$. For three sectors, put $x=\max(|a|,|b|)$ and $y=\min(|a|,|b|)$ and use the tighter rational bound
+
+$$
+|a+ib|\le U(x,y):=\begin{cases}
+x+y/5,&12y\le5x,\\
+7x/8+y/2,&5x<12y,\ 4y\le3x,\\
+(53x+46y)/70,&3x<4y.
+\end{cases}
+$$
+
+These are chord bounds for the convex function $\sqrt{1+t^2}$ at $t=0,5/12,3/4,1$, with the final endpoint enclosed above by $99/70>\sqrt2$. Upward-rounded full scalar row sums and integer square roots certify the norm. Before arithmetic, $|q_d|$ component bounds below $50D$ give $128N^2(50D)^2<2^{100}$ for all intermediates in signed $128$-bit arithmetic. Arbitrary-precision direct multiplication independently checks interior and endpoint entries in both certificates; for three sectors it checks $p=1,3890,8192$. No numerical eigenvalue or infinite Toeplitz symbol enters acceptance.
+
+**The exact boundary symbol controls both complete cross budgets.** Work first with the balanced triple; compression to $S=\{0,1\}$ can only decrease the norm. Embed the finite zero-extended shifts in bilateral envelope shifts, with Fourier variable $|z|=1$. Set $W=\operatorname{diag}(w_s)$, $D=I-W$ and $J=\mathbf1\mathbf1^*$. Put $C_b(s,t)=M^{-1}\sum_{k=0}^{b-1}(w_t/w_s)^k$ for $0\le b<M$. For $d=aM+b$, direct finite summation gives
+
+$$
+\begin{aligned}
+B_d(z)-B_{d+1}(z)&=z^aW^bH_b(z),\\
+H_b(z)&=D+(1-z)K_b,\qquad K_b=WJ/M-C_bD.
+\end{aligned}
+$$
+
+The identity $WC_{b+1}-C_b=WJ/M-C_bD$ includes the carry at $b=M-1$, where $C_M=I$. The original finite operator is an orthogonal compression of this bilateral operator, retaining both outer endpoints. The matrix $C_b$ compresses the projection onto the first $b$ rows of the unitary Fourier transform, so $0\preceq C_b\preceq I$ and $\|K_b\|\le3/M+\|D\|<65/7168$. Thus $H_b(e^{i\theta})$ is Lipschitz in angle with constant $65/7168$.
+
+The [rational interval program and complete acceptance receipts](https://gist.github.com/AlyciaBHZ/1030b14240b3c4d61cd6c4a5ba92ca8d/9c2765a616c60af78303f428b44a335dadea5dea) certify three strictly positive leading principal minors for all $1024\cdot64=65536$ matrices $(19/2000)^2I-H_b(e^{2\pi ij/64})^*H_b(e^{2\pi ij/64}),\quad(0\le j<64)$. Sylvester's criterion gives norm strictly below $19/2000$ on the grid; every angle lies within $\pi/64$ of it. Combining the bilateral Fourier norm and finite compression gives
+
+$$
+\begin{aligned}
+\kappa_S:=\sup_d\|B_d-B_{d+1}\|&<\frac{19}{2000}+\frac{22}{7\cdot64}\frac{65}{7168}\\
+ &<\frac1{100}.
+\end{aligned}
+$$
+
+The arithmetic bound $\|V_{\mathrm{off}\ p}\|\le A\kappa_S<97/100$ follows from the full-integer Hilbert commutator above, including opposite signs; all matching-carrier sector coupling remains covered by the unchanged $V^{pp}$ certificates. This is a manual derivation (`ARGUED`), not Lean verification.
+
+For the complete Gamma form set $\rho=e^{-\alpha h}$, $u_\alpha=1-\rho$, $Z_-=((\alpha-ipT)(\alpha-iqT))^{-1}$ and
+
+$$
+\begin{aligned}
+R_\rho&=(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}
+ =\sum_{d=0}^{m-1}\rho^d(\mathsf S_d-\mathsf S_{d+1}),\\
+E_\alpha^{pq}&=\frac{u_\alpha}{h}
+ \left[Z_-F^*R_\rho F+\overline{Z_-}F^*R_\rho^*F\right],
+\qquad \|F^*R_\rho F\|\le\kappa_S/u_\alpha.
+\end{aligned}
+$$
+
+Here $\mathsf S_m=0$. Exact fine-cell triangular integration gives diagonal error $u_\alpha(Z_-+\overline{Z_-})/h$ and positive-distance error $-u_\alpha^2\rho^{d-1}Z_-/h$; these are precisely the displayed resolvent coefficients before compression. Thus no Gamma term or boundary is dropped. The same absolute-frequency comparison and signed Schur weights as above give, uniformly for every partial Gamma form and its corresponding partial diagonal $D_J$,
+
+$$
+\|G_J-D_J\|\le\kappa_S\left(\frac{64}{hT}+\frac{12}{hT^2}\right)
+ <\varepsilon:=\frac1{100}\left(\frac{256}{25}+\frac3{512000}\right)
+ =\frac{5242883}{51200000}<\frac18.
+$$
+
+This compares finite partial forms with finite partial diagonals. The preceding monotone argument identifies the exact form domain in $\mathcal S_S$ as $\sum_{s\in S}\sum_{p\ne0}\tau_0(|p|T)\|c_{s,p}\|^2<\infty$ and makes finite carrier sums a form core.
+
+For $|p|\ge8193$, use the lower endpoint $8193\cdot327680$. The first $64$ positive Gamma terms and the complete logarithmic tail give $\tau_0(|p|T)>473/10$; the positive twelve-term logarithm series certifies this rational comparison. Combining the complete Gamma error, certified arithmetic blocks and off-carrier budget gives the manual bound for every $0\ne f\in\mathcal S_{\rm bal}\cap\operatorname{Dom}\mathfrak g$:
+
+$$
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+ >\min\left\{\frac{2933}{200}-\frac{82}{5},
+              \frac{473}{20}-\frac{1269}{50}\right\}
+ -\frac\varepsilon2-\frac{97}{100}
+ =-\frac{282234883}{102400000}>-\frac{61977}{22400}>-\frac{121}{40}.
+$$
+
+Restriction to $\mathcal S_{01}$ gives the same stronger lower bound. The $1021$ phase sectors outside the balanced triple contain actual continuous tail directions; a basis vector with $s=2$ is orthogonal to $\mathcal S_{\rm bal}$. Their energies and every coupling remain necessary for the full continuous mixed floor. Complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction also remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
 
 ### A Suitable Target for Support Exhaustion
 
