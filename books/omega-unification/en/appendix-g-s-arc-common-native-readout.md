@@ -67,6 +67,14 @@ For $0<r\le1/512$, put $u=\tan(\pi|x-1/2|/2)$ and $m=-\sigma CB/[2(2+C^2)]$. Pre
 
 Take $r=1/512$. At $u=r/2$ the rate difference is $|w_+-w_-|=1/4096$. Sorting the two readings at each time gives a maximum reading difference at this station between $(13/5)2^{-36}$ and $(8/3)2^{-36}$. Keeping the labels gives a difference between $(49/100)2^{-27}$ and $(51/100)2^{-27}$. As $r$ decreases, the maximum unordered gap over the full record is at most $129r^4$, the labeled gap is at most $3r^3$, and the supremum of the rate difference is $r/8$. Even with matching terminal spinor and tangent, loss of clock labels thus suppresses the steering signal near the seam in this family of preparations. The example uses the static product metric $-dt^2+g_{a,b}$ and synchronized instantaneous clock readings, with the Cayley radius calibrated by classical RH. [Quaternion derivation and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7372649972)
 
+## Split fraction, bending energy, and endpoint phase {#ou-s-arc-area-and-endpoint-phase}
+
+[Area, bending energy and endpoint phase for a split arc](appendix-a-arc-body-taiji-subarc-clocks.md#ou-s-arc-area-and-endpoint-phase-derivation)
+
+## Recovering a radial clock from S-arc split times {#ou-split-scan-radial-clock-inversion}
+
+[Radial clock inversion from split times](appendix-a-arc-body-taiji-subarc-clocks.md#ou-split-scan-radial-clock-inversion-derivation)
+
 ## Distinguishing the equal-clock S-arc and semicircle by their base tracks {#s-arc-ordered-base-tracks}
 
 We now move from fiber readings on a fixed S-arc to two different base tracks, letting the instrument report oriented positions throughout the trip on the Hopf base sphere. Use the symmetric S-arc and upper outer semicircle of §38.18.2 of *Geometric Intuition of Quantum Computing*. The two inner semicircles each have radius $1/2$. The outer semicircle has radius $1$, and both routes have planar arclength $s\in[0,\pi]$. The Cayley calibration gives this same radius. For a nontrivial zero $\rho$, [@thm-ou-ch03-imported-rh] gives $\Re\rho=1/2$, so $|\rho-1|^2-|\rho|^2=1-2\Re\rho=0$ and $R=|(\rho-1)/\rho|=1$. The track calculation uses this radius alone and discards the zero ordinate, multiplicity, and spectral weight.
@@ -390,6 +398,45 @@ For the probe $(1,2,4,17)$ let $K$ be the half-width of the common residual inte
 
 For example, take $|c|\le3/5$ and $\eta=1/8$. Free phase gives common half-width $K=3H/5$. If the instrument aligns the signal phase at the middle exposure and restricts its unknown real amplitude to $0\le c\le3/5$, the residual interval is $[0,3H/5]$ and has half-width $3H/10$ after centering. At the first prefix frame the two calibrations give critical geometric radii $1/252$ and $4/425$, respectively. Both bounds remain attainable with the two reference readings fixed, since each candidate signal can fit those same readings with its affine term. The arithmetic certificate supplies the ordinate. Phase alignment and the amplitude range are instrument specifications. [All-depth proof and finite spectral windows](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7384889019)
 
+When the input clock is unknown, the observer can use the same affine drift model to test its frequency before decoding a gate address.
+
+`CERT` Using [the frozen classical RH theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), prime-power sums with remainder bounds place the first three positive zero ordinates in three closed bands, in order. The first band is $I_1=[14.134725140,14.134725148]$. The next two are $I_2=[21.02201,21.02236]$ and $I_3=[24.98,25.18]$. The nine-prime-power example in C.8 uses a separate set of windows to illustrate how to locate the first two positive ordinates and count them with multiplicity. [Prime-power and tail replay for the first band](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7386789740) · [Prime-power and tail certificate for the second and third ordinates](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387029768) · [C.8 example](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) [The aligned two-class precursor](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386941122)
+
+`MODEL` In the logarithmic coordinate $t=\log x$, each pure-clock preparation uses a single frequency $\gamma$. Class $i$ allows every frequency in $I_i$. Each candidate fits its own affine baseline, and the error at each raw sample can take any value in the closed interval $[-\varepsilon,\varepsilon]$ independently of the other errors.
+
+**The sharp five-sample bound with aligned phase.** `MODEL / ARGUED` Use $A\cos(\gamma t)+a+bt$ with a common known amplitude $A>0$ and zero phase at the center. For fixed $0\le s\le\log 2$ sample at $0,\pm s,\pm2s$. For frequencies $\gamma,\gamma'$ in different bands write $x=\cos(\gamma s)$ and $y=\cos(\gamma's)$. The normalized differences before fitting the baseline are $0,x-y,2(x-y)(x+y)$ at $0,s,2s$. Negative times repeat the same values. Averaging each pair of opposite times cannot increase the maximum absolute discrepancy, so zero is an optimal slope for the difference of baselines. Centering the intercept between the extreme values reduces the largest raw difference to $A/2$ times the range of the normalized differences. The pointwise midpoint of the two noiseless records attains the first collision, so the sharp radii in units of $A$ are
+
+$$
+f(x,y)=\frac{|x-y|}{4}\max\{1,2(x+y),1-2(x+y)\},\qquad
+r(s)=\min_{\substack{i<j\\ \gamma\in I_i,\ \gamma'\in I_j}} f(\cos(\gamma s),\cos(\gamma's)).
+$$
+
+The minimum is attained on the closed bands. At a fixed $s$, all three classes are distinguishable exactly when $\varepsilon/A<r(s)$. At equality, candidates from two different bands can produce the same report.
+
+`ARGUED / CERT` On $J=[0.4393,0.4397]$ take $u=\min I_1$, $v=\min I_2$, and $w=\max I_3$. Write $x=\cos(us)$, $y=\cos(vs)$, and $z=\cos(ws)$. The closest cosines from the first two bands give radius $L=(x-y)/4$. The smallest cosine from band one and the largest absolute cosine from band three give radius $P=(x^2-z^2)/2$. Every pair from bands two and three has radius greater than $0.6$. Interval arithmetic on $J$ verifies both endpoint formulas, $L'>0$, $P'<0$, and a change of sign from negative to positive for $L-P$ across $J$. Thus the maximum on $J$ occurs at the unique crossing $L=P$.
+
+`CERT` On each step interval outside $J$, enclose $f$ for all twelve pairs of endpoints from different bands and take the smallest of the twelve upper bounds as a bound for $r(s)$. Bisection gives $30$ intervals on the left and $61$ on the right, covering $[0,0.4393]$ and $[0.4397,0.694]$, respectively. Every upper bound is below $0.49499$. Since $\log 2<0.694$, the crossing gives the unique optimal step $s_*$. Bracketing it by opposite signs and enclosing the corresponding radius gives
+
+$$
+0.439444569019540780<s_*<0.439444569019540783,\qquad
+0.495008929802727252<r_*=r(s_*)<0.495008929802727255.
+$$
+
+The optimal equally spaced five-sample design guarantees classification exactly when $\varepsilon/A<r_*$. A collision occurs at $\varepsilon/A=r_*$. [Endpoint tests, bisection, and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387334322)
+
+**Six consecutive samples with unknown phase and amplitude.** `MODEL` Use $Y_k=a+bk+A\cos(k\theta+\phi)$, where $\theta=s\gamma$ and the sample indices are consecutive. Each candidate can choose $a,b,\phi$ and $A\ge A_0>0$ separately, with no upper limit on $A$ and the same pointwise bound on raw errors. `ARGUED` Set $c=\cos\theta$ and take second differences $z_k=Y_{k+2}-2Y_{k+1}+Y_k=2(c-1)A\cos((k+1)\theta+\phi)$. They satisfy $z_k+z_{k+2}=2cz_{k+1}$. If the cosine images of the three bands are disjoint and lie in $(-1,1)$, six noiseless samples give four differences. If two candidates from different bands fit the same sample record, subtracting their recurrences forces $z_1=z_2=0$. A nonzero amplitude and $\sin\theta\ne0$ rule out two consecutive zero cosines.
+
+`ARGUED` Five samples give only three differences. For any two nondegenerate frequencies, choose the phases so that the middle differences vanish. For each candidate, choose between the two phases separated by $\pi$ and adjust its amplitude to make both difference records $(K,0,-K)$, with $K>0$ large enough to meet both amplitude floors. The raw records then differ by an affine function, which the baselines can cancel. At any step, choosing one frequency from each band gives at least two nondegenerate candidates or two degenerate ones. Two degenerate frequencies ($\sin\theta=0$) can each use a phase that makes the harmonic vanish at every sample. Thus five consecutive samples at any fixed step cannot guarantee classification. Every shorter consecutive prefix of a collision also collides. Six noiseless samples suffice under the cosine conditions above.
+
+`ARGUED` Take $s=1/5$ and $k=0,\ldots,5$. Let $E$ be the forward shift. For a candidate cosine $d$, the operator $(E-1)^2(E^2-2dE+1)$ annihilates that candidate's harmonic and baseline. Its coefficients are $1,-2(1+d),2+4d,-2(1+d),1$, with absolute sum $L(d)=6+4d+|2+4d|$. On a true record with cosine $c$, the two outputs are adjacent cosines multiplied by $4A(c-1)(c-d)$. The two squared cosines sum to $1+c\cos(2\alpha+\theta)$, where $\alpha$ is the phase of the first term, so the larger absolute cosine is at least $\sqrt{(1-|c|)/2}$. A common report requires the largest raw difference between the two noiseless records to be at most $2\varepsilon$. Applying the annihilating operator for each candidate gives the sufficient condition for separation
+
+$$
+\frac{\varepsilon}{A_0}<\max\{B(c,d),B(d,c)\},\qquad
+B(c,d)=\frac{2(1-c)|c-d|}{L(d)}\sqrt{\frac{1-|c|}{2}} .
+$$
+
+`CERT` At $s=1/5$, outward interval evaluation encloses the cosine images of all three closed bands, confirming that they are disjoint and contained in $(-1,1)$. Bounding the coefficients, cosine gap, and squared adjacent-cosine bound on these same intervals gives $\max\{B(c,d),B(d,c)\}$ strictly above $0.174$, $0.245$, and $0.148$ for pairs $(1,2),(1,3),(2,3)$, respectively. Thus six samples guarantee classification for closed errors with $\varepsilon\le 0.148A_0$. The six-sample minimum applies to noiseless classification. The noise bound is sufficient. These conclusions apply to the specified frequency bands and instrument models. Returning to gate addresses, the next question is how superposing the entire zero spectrum affects the common drift. [Difference argument, annihilating operator, and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387301696)
+
 <a id="ou-octant-full-poisson-bracket"></a>
 
 **How deeply can the observer resolve a child cell using the entire zero spectrum?** `MODEL / ARGUED` Keep the [two-channel experiment](#ou-octant-spectral-bracket) at reference times $\pm\log 2$, with amplitude budget $A=3/5$ and coordinate error $\eta=1/8$. Give each positive ordinate weight $p_\gamma=1/[Z(1/4+\gamma^2)]$, counting multiplicity, where $2Z=2+\gamma_{\rm E}-\log(4\pi)$. The instrument allows arbitrary phase and amplitude up to $A p_\gamma$ at each ordinate. After subtracting the mean reference reading, the common residual has half-width $K=A D$, where $D=\sum p_\gamma(1-\cos(\gamma\log2))$. Each factor in parentheses is nonnegative, so $c_\gamma=t A p_\gamma$ for $-1\le t\le1$ attains the entire interval. Requiring aligned nonnegative amplitudes gives a centered half-width of $AD/2$.
@@ -444,6 +491,77 @@ The [five readings](#ou-octant-positive-mass-window) can all use primitive rays.
 Each entry approximates the target delay divided by the corresponding aperture $-\log\mu$. The first-zero-only reading of the free-phase instrument first reaches the threshold at $s_0=\arccos(1-35/24)/\gamma_1$. At smaller delays the full-spectrum loss stays below $1.20889$ and the first-zero response stays below $35/24$, so every mixture is below threshold. The right column allows a different ray pair in each cell. At the critical common gains all 64 cells admit integer witnesses. For example, vertices $(4,2,1),(2,1,1)$ of the narrowest cell `012` have dot product 11 and squared norms 21 and 6. Their squared cosine is $121/126$. Boundary rays are included in this comparison.
 
 The spherical diameter in §30.7 gives $\log(1+L^{-2})$ as the widest aperture over all cells at depth $L\ge1$. The minimum gain for a fixed target delay $s>0$ is $g_L=s/\log(1+L^{-2})$, so $sL^2\le g_L\le s(L^2+1)$. For $h$ three-level frames use $L=3h$. A fixed absolute error in the native delay is multiplied by $g_L$. At the greatest opening angle $\theta_L$, the local sensitivity to an angular error is $g_L\tan\theta_L\sim\sqrt2\,sL$. The two rates refer to errors entering at different stages of the clock. [Aperture bounds, rational witnesses and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7389414488)
+
+<a id="ou-octant-rational-angle-gains"></a>
+
+**Can a child keep its memory pivot and still read the same prime clock?** `MODEL / ARGUED` Consider the 64 rational cells of the four-beat reset in §30.10. Each child inherits the parent's spherical metric. The observer uses one gain $g>0$ and reads an opening angle $\theta$ as $s=-g\log\cos\theta$. First allow each cell to choose both endpoints. Put $r=e^{2s/g}-1$. Every cell can realize the prescribed $s>0$ exactly if and only if $0<r\le5/121$ and $r$ is a sum of three rational squares. The upper bound comes from the [narrowest child](#ou-octant-inherited-clock-aperture). The sum of squares comes from $w=(A\times C)/(A\cdot C)$. Conversely, choose a nonzero rational vector $A$ perpendicular to $w$ and set $C=A+w\times A$. The resulting rays have $\tan^2\theta=|w|^2$. A rational rotation can place an attainable angle smaller than the cell diameter strictly inside the cell. Boundary vertices attain the diameter.
+
+Now keep the second vertex of each cell as its memory pivot. In just three cells, `111`, `011` and `012`, the vector $w$ must lie in three different rational planes. Their squared lengths take the forms $x^2+y^2$, $x^2+2y^2$ and $13x^2+182y^2$, respectively. For a positive value, record the parity of its exponent at 2 and the residue of its odd part modulo 8. Multiplication by a rational square preserves both entries. The three forms have no common record. At one gain, these three pivots exclude every exact shared positive delay, even with arbitrarily fine rational rays in the closed cells.
+
+Finite precision gives a measurable comparison. Set $r_0=7/256$ and calibrate $g=2\log2/\log(263/256)\approx51.38879597$. The target is the first prime delay $\log2$. Squares modulo 8 and descent at 2 exclude $7/256$ as a sum of three rational squares. Keeping each pivot fixed, two adjacent dyadic parameters on one edge bracket the target. The table bounds the absolute calibrated error of both endpoints over all 64 cells.
+
+| Fractional bits in the edge parameter | Maximum error from $\log2$ is less than |
+| ---: | ---: |
+| 12 | $4.71\times10^{-4}$ |
+| 18 | $6.22\times10^{-6}$ |
+| 24 | $8.411\times10^{-8}$ |
+
+The book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies the critical-line spectrum. For zeros with $|\gamma|\le H$ and nonnegative weights summing to one, a delay error $\varepsilon$ changes the weighted cosine reading by at most $H|\varepsilon|$. This termwise estimate applies directly to the table. The prime-power weight in Landau's formula is evaluated at an exact frequency. Removing the bandwidth cutoff requires separate tail control. A §30.8 throat reset that retains the old pivot must carry its rational plane into the next frame. A reset that reselects both endpoints obeys the sum-of-squares criterion above. [Derivation and replay for all cells](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7390210053)
+
+<a id="ou-octant-native-landau-detuning"></a>
+
+**Can the four-beat reset recover the first prime's Landau coefficient using its own addresses?** `MODEL / ARGUED` In the [fixed-pivot observation](#ou-octant-rational-angle-gains), store the second vertex $P$ of the original level-three cell in memory. Use the inherited metric to measure its opening to a descendant vertex at the common gain $g=2\log2/\log(263/256)$. On an edge incident to $P$, add the primitive integer endpoint vectors and choose the corner child still bracketing $\log2$. The reference $P$ can lie outside that descendant. Both endpoints must meet the tolerance. Depth is counted from the original level-three cell.
+
+| Absolute delay tolerance | Range of minimum additional depths over the cells, using the two incident edges | Additional three-level frames sufficient for all 64 cells |
+| ---: | ---: | ---: |
+| $10^{-3}$ | 8–34 | 12 |
+| $10^{-5}$ | 14–61 | 21 |
+| $10^{-7}$ | 20–65 | 22 |
+
+At the finest tolerance the §30.10 quaternion tape can replay every path. Including the initial cell address gives 23 frames. For every one of the 64 tapes, exactly one instruction applies at each of the 92 steps, after which the state halts at $(3,0,0,0)$. The largest initial absolute coordinate in this set needs 162 bits.
+
+The slowest cells in the first row are `032,133,230`. In the other two rows they are `012,210,310,312`. On an edge spanning the target, write each endpoint as $qP+pQ$ in primitive coefficients. In the coordinate $u=p/(p+q)$, the target interval at depth $j$ has width at most $1/(j+1)$. Each cell has a spanning edge along which the delay derivative in $u$ is at most $g$. This also allows the observer to shift the target to $\log2+c/T$ and to refine the address as the observation height $T$ increases.
+
+Write $s_T$ for the selected endpoint delay, $\delta_T=s_T-\log2$ and $a=-\log2/(2\pi\sqrt2)$. The book's frozen classical RH and the complex Landau formula at the fixed prime frequency give $\sum_{0<\gamma\le v}2^{i\gamma}=av+o(v)$, counting positive ordinates with multiplicity. If $T\delta_T\to c$, summation by parts gives
+
+$$
+\lim_{T\to\infty}\frac1T\sum_{0<\gamma\le T}e^{i\gamma s_T}
+ =a\int_0^1 e^{icx}\,dx.
+$$
+
+Refining a native edge to $j\ge T^2$ and reading a neighboring endpoint of the shifted target realizes this limit in each child. At $c=0$ the full prime coefficient is recovered. At $c=\pi$ the cosine reading vanishes and the sine reading is $2a/\pi$. At $c=2\pi$ both vanish. The address selected at each height and the phase component measured both affect the observation. [Derivation, addresses and error replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391078827)
+
+<a id="ou-octant-periodic-prime-address"></a>
+
+**Can one keep the first prime reading by extending a single address?** `MODEL / ARGUED` Use the [prime clock on four-beat resets](#ou-octant-native-landau-detuning). Fix the second vertex $P$ of the initial level-three child, an incident edge spanning $\log2$, and the original gain. At each split retain the half-edge containing the target. This gives a single nested address. Of 128 candidate edges across the 64 cells, 112 span the target. Their branch choices repeat periodically from the first digit. The integer forms determining those choices first return after 33 to 9053 levels. The period describes decisions along an edge. Spinor closure in §30.8 requires a lift and an oriented loop. The periodicity question in §30.9 concerns a whole tiling.
+
+For example, child `111` has second vertex $P=(0,1,0)$. Choose its first vertex $Q=(1,3,0)$ and write an edge point as $qP+pQ$. The columns of coefficients $(q,p)$ of the ordered lower and upper endpoints after 33 levels form the matrix
+$$
+ M=\begin{pmatrix}64&579\\21&190\end{pmatrix},\qquad
+ \lambda=127+48\sqrt7 .
+$$
+$M$ preserves $-7q^2-42qp+193p^2$. Each return produces larger integer coordinates. After $k$ returns the absolute delay errors of the two endpoints are each asymptotic to a positive constant times $\lambda^{-2k}$. Fix one eligible address per cell and read a sufficiently deep prefix at spectral height $T$. Just $O(\log T)$ levels suffice for a delay error $\delta_T=o(1/T)$ and hence for recovery of the Landau coefficient $-\log2/(2\pi\sqrt2)$. This cost counts address levels.
+
+Nonzero detuning also depends on when observation is allowed. On this same address, let $\delta_k>0$ be the upper endpoint error and take integer heights $T_k=\lfloor\pi/\delta_k\rfloor$. Then $T_k\delta_k\to\pi$. The first two returns for `111` give $T_1=219963$ and $T_2=14190850588$. The cosine component tends to zero while the sine component retains $2/\pi$ times the prime coefficient. Requiring $T\delta_T\to c\ne0$ at **every** sufficiently large integer height is impossible when one may choose only prefix endpoints of the same address. The finitely many endpoint positions within a period leave gaps in logarithmic error size.
+
+All **64 cells can also share one sequence of integer observation heights** with the same nonzero detuning. Fix one eligible edge per cell and read its lower endpoint only at complete periods ending at three-level frame boundaries. With $t_k=\mathrm{tr}(M^k)$, the squared tangent after $k$ returns satisfies $\tan^2\theta_k=(7/256)(1-4/t_k^2)$. Thus the leading delay error in each cell is $-(14g/263)\lambda^{-2k}$. Simultaneous approximation of finitely many real numbers supplies common heights $T_j$ for which every $T_j\delta_j$ tends to $-\pi$. The cosine reading tends to zero in all 64 cells and the sine reading tends to $-2a/\pi$, where $a=-\log2/(2\pi\sqrt2)$. This existence argument gives no first height for a specified synchronization accuracy. [Form returns, observation heights and phase calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391976272)
+
+<a id="ou-octant-joint-prime-height"></a>
+
+**When does the sine component of the first prime clock survive a three-level commit?** `MODEL / ARGUED` Keep the memory pivot, gain and edge paths of the [periodic prime address](#ou-octant-periodic-prime-address). For each of the 64 initial children choose an eligible incident edge. At a fixed integer height $T$ choose its lower interval endpoint with delay $s$ closest to $\log2-\pi/T$, allowing either eligible edge. Minimize the largest error $|T(s-\log2)+\pi|$ over all cells. The table covers every integer $15\le T\le10^{12}$. A commit reads the current lower endpoint after a multiple of three further subdivisions. An endpoint retained through a commit is available there.
+
+| Eligible observation depths | Unique optimal height | Minimum worst scaled delay error |
+| --- | ---: | ---: |
+| Every subdivision | 3,112,689 | $(1.85315007,1.85315008]$ |
+| Three-level commits | 523 | $(2.34308204,2.34308205]$ |
+
+For a positive gap $d=\log2-s$ and error budget $\eta$, each endpoint admits the integer interval between $\lceil(\pi-\eta)/d\rceil$ and $\lfloor(\pi+\eta)/d\rfloor$. Taking the union per child and the intersection over children proves uniqueness at both heights.
+
+Height 523 contains 286 positive zeta ordinates, counted with multiplicity. Read the complex sum $523^{-1}\sum_{0<\gamma\le523}e^{i\gamma s}$, with phase zero fixed at the prime clock reference as in the preceding calculation. At the ideal delayed setting $s=\log2-\pi/523$ the result is approximately $0.002956852+0.049048861i$. At the closest committed setting of each child, all 64 imaginary parts are positive, between $0.00313025$ and $0.05742475$. Thirty real parts are positive and 34 negative. The supremum of symmetric additive delay errors that preserve all 64 positive imaginary parts lies between $0.00153734$ and $0.00153735$ in the clock's delay units. At the limiting perturbation one child's sine reading reaches zero.
+
+The same arc also tests what the observer retains between readings. Let $r=\tan^2\theta$ for its endpoint and insert the rational direction where the tangent from the original pivot equals $\tan\theta/2$. If the clock is re-zeroed there, the two leg delays add to $s-g\log[(4+2r)/(4+r)]$. This preserves the curve and its endpoints. At $s=\log2$ the split clock reads $0.34542080$ to eight decimal places, with frequency strictly between 1 and 2. Its fixed-frequency Landau coefficient vanishes. At height 523 both protocols give positive sine readings at all the selected settings. Their complex readings can distinguish them even when the child label is hidden. The closest direct/split pair is separated by about $0.00649601525$, giving a sharp additive complex-noise radius of about $0.00324800762$.
+
+For comparison, at complete periods there is an integer height $T=\lfloor e^X\rfloor$, $X\approx2.26543568545\times10^{65}$, with $|T(s-\log2)+\pi|<2.95\times10^{-6}$ in all children. Exact return traces and logarithm intervals certify the timing bound. At height 523 the spectral readings themselves are evaluated term by term. [Height intervals, zero sums and sign margin](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7392373989)
 
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 

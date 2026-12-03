@@ -260,6 +260,29 @@ $$
 
 where $\theta$ is the angle between $u$ and $w$, and the clocks agree at $\cos\theta=0$. For fixed leg lengths the middle two vertices have a two-dimensional orthogonal complement, so every $\theta$ can be realized. If $\eta<1$, the exact range of the time difference is $[K\log(1-\eta),K\log(1+\eta)]$. If $\eta\ge1$, the exact range with positive endpoint inner product is $(-\infty,K\log(1+\eta)]$. [A native rotor phase witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
+### Can an axial projection count the right joins? {#ou-right-join-axial-clock-shares}
+
+`MODEL` Take the unit spinor sphere with its round metric and use the logarithmic clock above with $K=1$. Can a frame reading distinguish the number of right joins when the leg clocks add up to the direct reading? Fix signed endpoints $1$ and $P=\cos d+n\sin d$, where $0<d<\pi/2$ and $n$ is the unit tangent leaving $1$ along the direct arc. Each leg is a short great-circle arc of length $\ell_i\in(0,\pi/2)$. Its clock reads $s_i=-\log\cos\ell_i$, with total $S=\sum_i s_i=-\log\cos d$.
+
+`MODEL` Let $T_{\rm route}$ and $T_{\rm dir}$ be round Levi-Civita parallel transport along the broken route and the direct arc, respectively. Bring the result for the broken route back to the starting frame along the direct arc to obtain the rotation $T_{\rm dir}^{-1}T_{\rm route}=\operatorname{Ad}_R$. Read one projection onto the starting direction, $B=n\cdot\operatorname{Ad}_R n$. It is also the inner product of the two transported vectors $T_{\rm dir}n$ and $T_{\rm route}n$ at the endpoint.
+
+`ARGUED` Under the clock equality above, a two-leg route with one right join and a three-leg route with two right joins both give
+
+$$
+B=\frac{\sum_{i=1}^k\sinh s_i}{\sinh S},\qquad k=2,3 .
+$$
+
+[Direct-arc frame calibration and derivation of the reading](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+
+`ARGUED` At fixed $S$, either family realizes every positive split satisfying $\sum_i s_i=S$. Put $x_j=e^{-s_j}$. For $q_0=1$, choose orthonormal vectors $e_j$ perpendicular to it. Take the successive vertices to be $q_j=x_jq_{j-1}+\sqrt{1-x_j^2}\,e_j$. Each new direction is perpendicular to all previous vertices, so every join is right and $q_0\cdot q_k=e^{-S}$. Apply one rotation fixing $q_0$ to all vertices to bring the last vertex to the prescribed $P$.
+
+`ARGUED` Strict convexity of the hyperbolic sine gives the minimum at the equal split of $S$. Since $\sinh(u+v)>\sinh u+\sinh v$ for positive shares, the reading is strictly below $1$. As the clock is concentrated continuously in one leg, the reading tends to $1$ and passes through every intermediate value. The readings for $k$ legs therefore fill $[b_k(S),1)$ exactly, with $b_k(S)=k\sinh(S/k)/\sinh S$. As $\sinh x/x$ increases strictly for $x>0$, we have $b_3(S)<b_2(S)$. Among attainable readings, those below $b_2(S)$ identify two right joins, while readings at or above $b_2(S)$ can come from either family.
+
+`ARGUED` Impose the same lower bound $s_i\ge S/4$ on each of the three legs. At every fixed $S$, an exact reading then distinguishes the two families. By convexity, the maximum for three legs occurs at $(S/2,S/4,S/4)$ or a permutation. Since $2\sinh(S/4)<\sinh(S/2)$, that maximum is strictly below $b_2(S)$. One quarter is the smallest common fraction that works for every $S$. For $0<\lambda<1/4$, take the split $((1-2\lambda)S,\lambda S,\lambda S)$. For sufficiently large $S$, its reading exceeds $b_2(S)$ because $1-2\lambda>1/2$. The fraction measures each leg's share of the logarithmic clock. [Derivation of the ranges and the quarter bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+### The two one-corner coarsenings and their transported frames {#ou-two-coarsenings-clock-and-frame}
+
+[The two one-corner coarsenings and their transported frames](appendix-a-two-coarsenings-clock-and-frame.md)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
@@ -495,6 +518,22 @@ Outside the windows use $q=\varepsilon$. Around each other stop $s_j$ take disjo
 
 The reflected profiles give $q(s)=q(L-s)$, so integrating $dt=ds/(c\sqrt q)$ gives $s(T-t)=L-s(t)$. Equal endpoint waits allow any longer duration. Since $n_2(s)=n_1(L-s)$, the proper-time rates $\sqrt{n_i(s(t))^2-q(s(t))}$ are time reverses and the arrival readings agree. Inserting a single common wait of coordinate duration $w$ at $s_0$ then gives the first clock a lead of exactly $\varepsilon w$. The two local rates during the wait are $1+\varepsilon$ and $1$, and both spatial lapse gradients vanish there, so both proper accelerations are zero.
 
+### Reading a right-angle join from a continuous Hopf record {#ou-continuous-hopf-jump-derivative-test}
+
+Restrict the motion to constant-speed short great-circle arcs, and a corner appears in the second-order readings on the base sphere (`MODEL / ARGUED`). On a round three-sphere of radius $R$, use one coordinate clock and a physical speed $0<v<c_0$, so the angular speed is $\omega=v/R$. Routes can share their length $L$, elapsed time $T=L/v$, and proper time $\tau=T\sqrt{1-v^2/c_0^2}$ in the ultrastatic metric. Allow two or three great-circle legs, with each central angle in $(0,\pi/2)$ and perpendicular velocity directions at each join. Fix the oriented axis $i$ and record the time-resolved $B(t)=qi\bar q$ in a common frame. Write a leg as $q(t)=q_*e^{\omega(t-t_*)w}$ with unit imaginary axis $w=ai+h$ and $h\perp i$. Differentiation gives $B'=2\omega q(h\times i)\bar q$ and $B''=4\omega^2q(ah-|h|^2i)\bar q$.
+
+At a join, let $a_-,a_+$ be the incoming and outgoing axial components and let $\Delta$ denote the right-hand reading minus the left-hand reading. From $w_-\cdot w_+=0$ we get $|\Delta B'|^2/(4\omega^2)=2-(a_+-a_-)^2$ and $|\Delta B''|^2/(16\omega^4)=a_-^2+a_+^2$. Consequently
+
+$$
+\frac{|\Delta B'|^2}{4\omega^2}
++\frac{|\Delta B''|^2}{8\omega^4}
+=2+(a_-+a_+)^2.
+$$
+
+Both jumps vanish inside a leg. Counting the jump times distinguishes one right-angle turn from two. At $q=1$, the choice $w_\pm=(j\pm i)/\sqrt2$ gives identical first derivatives and a second-derivative jump of magnitude $4\omega^2$. Second order is necessary for this local jump test.
+
+How much of the fiber motion survives in the full record? On a leg with $B'\ne0$, the expression $B''\cdot(B\times B')/(2\omega|B'|^2)$ gives the signed component $a$. With a signed starting spinor specified, these velocities determine the lift on such legs. A leg with constant projection turns through $\pm\ell$ along the fiber, where $\ell$ is its central angle. Two neighboring fiber tangents cannot be perpendicular, so at most two legs can lie in fibers. Specifying the other signed endpoint and subtracting the known nonfiber contributions leaves the sum of the signed fiber angles modulo $2\pi$. Each angle is smaller than $\pi/2$, so only two equal fiber angles allow $(+,-)$ and $(-,+)$ to give the same report. For example, start at $1$, follow the fiber to $e^{\pm i\ell}$, take a horizontal leg to $e^{jb}e^{\pm i\ell}$, and follow the final fiber to $e^{jb}$. The endpoint spinors, both clocks, and the entire Hopf record agree. A single signed spinor coordinate along $i$ at the first join gives a gap of $2\sin\ell$, equal to the chord between the two spinors. An absolute error strictly below $\sin\ell$ on each report guarantees separation, and equality allows a common report of zero. The speed, metric, and signed fiber reference are part of the preparation.
+
 ## Common arcs and the information in a short first leg {#ou-induced-geodesic-short-leg-clock}
 
 A nonconstant acute normal arc and its inverse-Gauss image are geodesics of both metrics only for a waist arc or a pure meridian. For an oblique normal arc at normal unit speed, angular momentum $c=\cos^2\lambda\,\varphi'$ is constant. With $u=\cos\lambda$, the squared physical Clairaut constant would be
@@ -519,19 +558,15 @@ A single section containing the meridian can give $K_m$ for either leg. Launch a
 
 In the shrinking waist family above, $h=M/a$ in the limit. When both projections travel at unit speed, the minimum source speed for one mirror is about $1.005116$. If a single pair of slices must handle either mirror, with a separately prepared source velocity for each setting, the minimum rises to $1.026934$. In an ultrastatic ambient spacetime with a shared coordinate time, write $v>0$ for the projected speed, $c_0$ for the speed of light, and $Bv$ for the minimum source speed for the chosen setup. A timelike source exists exactly when $Bv<c_0$, with the worst-case $B$ when the installation serves both mirrors. Since $B>1$, the maximum source proper-time rate $\sqrt{1-(Bv/c_0)^2}$ is strictly below the rate $\sqrt{1-(v/c_0)^2}$ of either observed route. [Common projections, minimum speeds and ambient dimensions](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353280658)
 
-**Can a different observer carry the same time axis along both routes?** `MODEL / ARGUED` On the two central great circles of the evolving double waist, construct two tracks of initial total length $L$ and hold the local speed at $v$. One track runs horizontally and then vertically for $L/2$ each. The other splits its horizontal leg in the ratio $\alpha:1-\alpha$ before and after the vertical leg. Both have the same length, and their clocks show the same proper time at a common arrival event. Let $P,Q$ be their spacetime parallel transports from the initial to the final tangent plane. For a future unit time direction $V$ to give the same final vector on both routes requires $Q^{-1}PV=V$. In the plane spanned by time and the two angular directions, represent a time axis by a positive definite symmetric two-by-two matrix of determinant one. The spin matrix $G$ of relative transport acts by $V\mapsto GVG^{\mathsf T}$. Its half-trace $H=\operatorname{tr}(G)/2$ provides a test. For $|H|<1$ there is a unique future unit time axis in this plane that works. For $|H|>1$ every timelike input distinguishes the transports. At the boundary the identity fixes every time axis, while a nonidentity parabolic transformation fixes only a null direction.
+**Can a different observer carry the same time axis along both routes?** `MODEL / ARGUED` On the two central great circles of the evolving double waist, construct two tracks of initial total length $L$ and hold the local speed at $v$. One track runs horizontally and then vertically for $L/2$ each. The other splits its horizontal leg in the ratio $\alpha:1-\alpha$ before and after the vertical leg. Both have the same length, and their clocks show the same proper time at a common arrival event. Let $P,Q$ be their spacetime parallel transports from the initial to the final tangent plane. For a future unit time direction $V$ to give the same final vector on both routes requires $Q^{-1}PV=V$. In the plane spanned by time and the two angular directions, represent a time axis by a positive definite symmetric two-by-two matrix of determinant one. The spin matrix $G$ of relative transport acts by $V\mapsto GVG^{\mathsf T}$. Its half-trace $H=\operatorname{tr}(G)/2$ provides a test. For $|H|<1$ there is a unique future unit time axis in this plane that works. For $|H|>1$ every timelike input distinguishes the transports. At the boundary the identity fixes every time axis, while a nonidentity parabolic transformation fixes only a null direction. [Two split ratios and the fourth-order calibration](appendix-a-waist-design-corrections.md#ou-observer-axis-double-waist-split)
 
-In the specified double-waist field let $z=L/v$. The central spatial scale $A$ has an initial second time derivative $u=A''(0)$ that varies linearly with the matter coupling. At the unique coupling $\lambda_0$ where it vanishes, $W_0=A^{(4)}(0)>0$. For any fixed admissible coupling and split $\alpha=1/2$, all sufficiently short tracks give $H>1$. Retuning the coupling at each size produces an open interval of width proportional to $z^6$ in which exactly one in-plane time axis agrees. Other spatial directions still detect a rotation. The interval is displaced from $\lambda_0$ by a term of second order. If a positive zero ordinate $\gamma$ sets $L=2r\arctan(1/(2\gamma))$ with fixed waist radius $r$, the required coupling resolution scales as $\gamma^{-6}$.
+## The tangent minimax problem for five and six short right-joined legs {#ou-geodesic-short-chain-minimax-proof}
 
-Repeat the experiment at $\alpha=1/4$. Allow each split its own observer and use the same matter coupling for both. Let $\ell_\alpha$ be the infimum, over future unit inputs, of the relative rapidity between the two transported outputs. It vanishes for elliptic and parabolic transport and equals $2\operatorname{arcosh}|H|$ for hyperbolic transport. The centers of the agreement intervals for these two splits separate at second order. Over a compact interval of admissible couplings containing the exceptional coupling in its interior and sharing a smooth local development, the sharp lower bound is $\inf_\lambda\max(\ell_{1/2},\ell_{1/4})=13\sqrt2\,v W_0 z^4/5120+o(z^4)$. At least one experiment therefore distinguishes one right turn from two even when the observer velocities can be chosen independently. [Lorentz matrices, fixed time axes and the sharp two-split bound](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7368884908)
+The tangent limit gives the residual constants for five and six short legs. See [The tangent minimax problem for five and six short right-joined legs](appendix-a-arc-body-taiji-subarc-clocks.md#ou-geodesic-short-chain-minimax-proof).
 
-One experiment uses just a single pair of polygonal routes. Keep half the arclength horizontal and half vertical, and split the horizontal part equally between the start and end of the two-turn route. Draw a size $X$ and scale the drawing to $z=hX$ with a common time scale $h$. Hold the coupling fixed across a batch, allowing each size its most favorable timelike input. Write $s$ for the largest size and $m_j=\mathbb E X^j$. The preparation from positive zero ordinates, counted with multiplicity, uses $X=a^2/(a^2+\gamma^2)$ with $a=15/2$ and weights proportional to size. Average the least relative rapidity at each size, then tune the coupling for the entire batch. The minimum is
-
-$$
-\frac{5\sqrt2}{192}vW_0(s^2m_2-m_4)h^4+O(h^6).
-$$
-
-Indeed, setting $u=-5W_0h^2 k/24$ leaves the average $\mathbb E[X^2|X^2-k|]$ in the fourth-order term. Its minimizer is the median of the squared sizes after weighting each once more by $X^2$. The largest size carries about $81\%$ of that weight in the full law, so its square is the median. Every smaller positive size still contributes to the rapidity gap. A positive three-mode oscillator can match the full law through its fifth moment, but its largest size is smaller. Even when the coupling is optimized separately for each preparation, their mean rapidities differ by $(C+O(h^2))vW_0h^4$, where $C=(5\sqrt2/192)m_2(s_{\mathrm{full}}^2-s_{\mathrm{three}}^2)\approx2.02949\times10^{-7}$ and the two sizes are the maxima for the full and three-mode preparations, respectively. The clocks agree on both routes while their transported directions give a measurement of the preparation. [Mean relative rapidity, optimal coupling and prime moments](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7369447395)
+- <a id="ou-short-chord-tangent-reduction"></a>[Reduction to unit tangent increments](appendix-a-arc-body-taiji-subarc-clocks.md#ou-short-chord-tangent-reduction)
+- <a id="ou-short-chord-five-minimum"></a>[The five-increment minimum](appendix-a-arc-body-taiji-subarc-clocks.md#ou-short-chord-five-minimum)
+- <a id="ou-short-chord-six-minimum"></a>[The six-increment minimum](appendix-a-arc-body-taiji-subarc-clocks.md#ou-short-chord-six-minimum)
 
 ## The interior overlap clock and the signed transport correction {#ou-physical-leg-interior-clock}
 
@@ -691,7 +726,7 @@ $$
 $$
 The function on the left is increasing for $s\ge k/\sqrt{1+k^2}$, by differentiating it as a function of $1/s^2$. In fact $s_\ast\ge k/\sqrt{1+k^2}$, since $\tan t\ge (1-k)/(1+k)$. After clearing denominators and squaring the latter comparison, the numerator difference is $2(1-k)(k^3-k^2+3k+1)>0$. At $s_\ast$ the left side equals $\tan t$, excluding any earlier collision.
 
-For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records.
+For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records. For noisy reports, the [probability interval test](appendix-a-waist-bell-error.md#ou-waist-bell-box) gives the sharp limiting error allowance and an explicit finite-packet correction.
 
 #### Exact risk for a single native coordinate setting {#ou-waist-high-zero-single-risk}
 
@@ -777,50 +812,9 @@ Reflection of the whole sampled path is an isometry of the actual metric. Each n
 
 ## The least prime-power shell for two consecutive waist turns {#ou-prime-power-waist-turns}
 
-`ARGUED` Fix an odd prime $p$ and the registered Cartesian frame of the actual waist sphere. Its induced metric is the round metric of radius $(\sqrt2-1)/2$, and reflection makes this sphere totally geodesic in the body. Consider successive shortest legs of angles strictly between zero and $\pi/2$. Among the shells of directions with coordinate denominators dividing $p^k$, the least $k$ admitting two consecutive right turns is exactly two. [Round waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+Two consecutive right-angle turns on the waist sphere can be realized by rational directions whose denominators divide $p^2$, for an odd prime $p$. The [proof of minimality](appendix-a-waist-design-corrections.md#ou-prime-power-waist-turns) starts from orthogonality at the middle vertex.
 
-To see the lower bound, put $N=p^2$ and write three consecutive directions as $A/p,B/p,C/p$ with $|A|^2=|B|^2=|C|^2=N$ and integer vectors. Set $U=A\cdot B$ and $V=B\cdot C$. The two tangent projections at the joint are proportional to $A-UB/N$ and $C-VB/N$. A right turn means $N(A\cdot C)=UV$. The acute nonzero leg conditions give $0<U,V<N$. Thus $U=pu$ and $V=pv$ with $1\le u,v<p$. By computing the squared volume after perpendicular projection off $B$,
-$$
-\det[A,B,C]^2=p^2(p^2-u^2)(p^2-v^2).
-$$
-The determinant has $p$-adic valuation exactly one. If $B$ were nonzero modulo $p$, it would be isotropic over $\mathbb F_p$, with the isotropic residues of $A,C$ perpendicular to it. Any isotropic vector in $B^\perp$ is a multiple of $B$. An independent such vector would span a two-dimensional totally isotropic space contained in its one-dimensional orthogonal complement. Subtracting suitable multiples of the column $B$ from $A,C$ would therefore make both columns divisible by $p$, a contradiction. Hence $B$ is a signed coordinate axis multiplied by $p$. Conversely, at an axis a right turn is exactly perpendicularity of the projected integer coordinate pairs. Two consecutive right turns on this shell would give consecutive signed coordinate-axis directions, with dot product in $\{-1,0,1\}$. Such a leg cannot be acute and nonzero. This also excludes smaller denominators dividing $p$.
-
-For existence on the next shell, write $p=a^2+b^2+d^2+e^2$ by the four-square theorem, assigning terms so both pairs $(a,b)$ and $(d,e)$ have a nonzero entry. Conjugation of $i$ by $(a+bi+dj+ek)/\sqrt p$ gives a rational direction $C$ whose first coordinate is $(2(a^2+b^2)-p)/p$. After an overall sign choose $c=C\cdot B\in(0,1)$ for $B=(1,0,0)$. The numerator of $c$ is nonzero modulo $p$. Let $A$ have first coordinate $c$ and take its other two coordinates from those of $C$ by a quarter turn. Set
-$$
-D=cC+B\times C.
-$$
-Then $D$ is a unit direction and $B\cdot A=B\cdot C=C\cdot D=c$. The turn at $B$ is right by the transverse quarter turn. At $C$ the two tangent projections are proportional to $B-cC$ and $B\times C$, which are perpendicular. Thus $A\to B\to C\to D$ gives two right turns, with all three angles $\arccos c$ and identical physical leg times at a common constant speed. The first coordinate of $D$ is $c^2$, so its reduced denominator is exactly $p^2$. The four coordinates sets are on the same arithmetic shell after clearing to denominator $p^2$.
-
-For $p=5$, take $A=(3,-4,0)/5$, $B=(1,0,0)$, $C=(3,0,4)/5$ and $D=(9,-20,12)/25$. The dot and right-turn relations are exact integer equalities after clearing denominators.
-
-### A denominator obstruction to matching a one-turn route {#ou-prime-power-waist-clock-obstruction}
-
-The equal-angle two-turn route admits a real, equal-length, equal-endpoint one-turn comparison only for one choice of the relative turn signs. For a rational one-turn comparison its common adjacent cosine $c$ must have a reduced denominator with at least two distinct odd prime divisors, each congruent to $1$ or $3$ modulo $8$. In particular the equal-angle construction above has no all-rational one-turn match, even allowing an unrestricted denominator for the one-turn joint.
-
-To prove this, write $A=cB\pm(B\times C)$ and $D=cC\pm(B\times C)$. Their endpoint cosine is $H=c^3\pm(1-c^2)$. A one-turn comparison with acute angles $P,Q$ must satisfy $P+Q=3\arccos c$ and $\cos P\cos Q=H$. Thus $c>1/2$ and, with $K=4c^3-3c$, one must have $H\le(1+K)/2$. The plus sign is impossible because $(1+K)/2-H=(c-1)(2c^2+4c+1)/2<0$. In the minus case, $H>0$ implies $c>3/4$. Conversely, when $H=c^3+c^2-1>0$ the real comparison exists. The upper bound is strict by $(1+K)/2-H=(1-c)(3-2c^2)/2>0$. If the total angle is at most $\pi/2$, the infimum of the product over acute legs with that total is $K$, and $H-K=(1-c)(3c-1)(c+1)>0$. For total angle above $\pi/2$ the infimum is zero. A spherical right triangle with the resulting leg angles can be mounted between the same endpoints.
-
-If both leg cosines are rational, their squared sum and difference give two rational squares:
-$$
-\begin{aligned}
-(\cos P+\cos Q)^2&=[(1+c)(2c-1)]^2[1-2(1-c)^2],\\
-(\cos P-\cos Q)^2&=[(1-c)(2c+1)]^2[3-2c^2].
-\end{aligned}
-$$
-Indeed $\cos(P-Q)=2H-K$. Write $c=u/D$ in lowest terms. There must be integer squares $m^2=D^2-2(D-u)^2$ and $n^2=3D^2-2u^2$. An even $D$ gives $m^2\equiv2\pmod 4$, impossible. For odd $D$, $m,n$ are odd and positive, and $r=(n+m)/2$ and $s=(n-m)/2$ give $rs=D(D-u)$. Put $x=1-c\in(0,1/4)$. Then $m/D=\sqrt{1-2x^2}\ge1-2x^2$ and $n/D=\sqrt{1+4x-2x^2}>1+x$, so $D<r<2D$ and $0<s<D$. For an odd prime divisor $p$ of $D$, the congruence $m^2\equiv-2u^2\pmod p$ implies the stated residue condition. Moreover $p$ cannot divide both $r,s$, which would force $p\mid m$. If $D=p^k$, all $k$ factors of $p$ must divide one of $r,s$, contradicting their strict ranges.
-
-The same two square equations constrain composite denominators. Put $h=D-u$. Then $r,s$ are coprime. A common odd prime would divide both $m,n$ and hence $Dh$, although $m^2=D^2-2h^2$ is nonzero modulo any such prime by $\gcd(D,h)=1$. They cannot both be even since $m,n$ are odd and $r+s=n$. With $m<D$, $n<D+2h$ one has $0<r-D<h$, and $rs=Dh$ gives $0<s<h$. Therefore $D$ factors as the coprime product $\gcd(D,r)\gcd(D,s)$, with both factors strictly between one and $h$. Each divides $r-D$ or $s$, respectively. In particular $h^2>D$ and every full prime-power divisor of $D$ is smaller than $h<D/4$. This also excludes $D=3p^k$ for primes $p\ne3$.
-
-For a rational $c$ in the real admissible interval the exact all-rational criterion is that $1-c^2$ be a sum of two rational squares and both displayed square factors be rational squares. Necessity of the carrier condition follows by taking the rational orthogonal reflection that moves the middle vertex to $e_1$. Conversely choose $C=(c,y,z)$ from the carrier condition and construct the three-leg route with the minus sign. The two other squares give rational acute leg cosines $a=\cos P$, $b=\cos Q$. A rational one-turn joint is
-$$
-X=\frac{(a-Hb)A+(b-Ha)D+(H-K)(A\times D)}{1-H^2}.
-$$
-The first two terms give the desired endpoint dot products. The Gram determinant is $(1-a^2)(1-b^2)=(H-K)^2$, so the perpendicular component makes $X$ unit. With $1-c=2t/(1+2t^2)$ the simultaneous square test becomes $y^2=4t^4+16t^3-4t^2+8t+1$. The remaining carrier requirement is that $t(2t^2-t+1)$ be a sum of two rational squares. For $t=A'/B'>0$ in lowest terms this means that $A'$, $B'$, and $2A'^2-A'B'+B'^2$ are each sums of two integer squares, since the three factors have no shared odd prime. In particular $A'\not\equiv2B'\pmod7$. Otherwise the identity $4(2A'^2-A'B'+B'^2)=(2B'-A')^2+7A'^2$ would force an odd valuation at seven.
-
-The exact integer replay checks the two-turn construction and the single-shell classification for seven primes.
-
-~~~sh
-python3 books/omega-unification/replay/prime-power-waist-turns.py
-~~~
+<a id="ou-prime-power-waist-clock-obstruction"></a>Matching the length of a one-turn route imposes [additional square conditions](appendix-a-waist-design-corrections.md#ou-prime-power-waist-clock-obstruction).
 
 ## Reflection classes under the meridian ternary comparison {#ou-actual-body-meridian-heap-classes}
 
@@ -920,7 +914,7 @@ N_A\cdot N_D=abc+\sqrt{(1-a^2)(1-c^2)}\,P\cdot Q.
 $$
 The logarithmic normal clock adds on the whole three-leg route precisely when $P\perp Q$. The middle plane has a two-dimensional orthogonal complement for the normal sphere of the three-dimensional boundary. A two-dimensional meridian–angular section has only one complementary dimension, so two local joins there cannot satisfy this whole-route equality at nonzero leg angles.
 
-Every triple $0<a,b,c<1$ with the full product law can be realized on the regular actual body. Choose the middle meridional normal arc from latitude $-\beta/2$ to $\beta/2$, where $\beta=\arccos b$, with fixed imaginary direction $i$. Take $P=j$ and $Q=k$. The other two legs are angular at $B,C$, so both actual joins are also orthogonal by the Gauss scales. Their first coordinates have magnitude at most $\sin(\beta/2)<1/\sqrt2$. All three legs and the acute shortcuts stay in the belt. The shortcuts that cross the waist have endpoint first coordinates of opposite signs, and the two sine interpolation coefficients on each acute arc belong to $[0,1]$. [Regular normal belt and actual right-join criterion](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
+Every triple $0<a,b,c<1$ with the full product law can be realized on the regular actual body. Choose the middle meridional normal arc from latitude $-\beta/2$ to $\beta/2$, where $\beta=\arccos b$, with fixed imaginary direction $i$. Take $P=j$ and $Q=k$. The other two legs are angular at $B,C$, so both actual joins are also orthogonal by the Gauss scales. Their first coordinates have magnitude at most $\sin(\beta/2)<1/\sqrt2$. All three legs and the acute shortcuts stay in the belt. The shortcuts that cross the waist have endpoint first coordinates of opposite signs, and the two sine interpolation coefficients on each acute arc belong to $[0,1]$. [Regular normal belt and actual right-join criterion](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
 
 Replace the first two legs by the inverse-Gauss shortcut from $A$ to $C$. The join at $C$ remains right for the actual metric because the final tangent is angular and the two normal tangents are perpendicular. Thus the two routes have the same actual endpoints, one or two right joins respectively, and common endpoint clock $\tau=-\log(abc)$. Their relative tangent fidelity loss is
 $$

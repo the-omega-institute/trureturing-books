@@ -340,6 +340,16 @@ After selecting a depth-three cell, form an invertible matrix $B$ from its three
 
 A positive integer can store the parent address. Starting with the sentinel $h=1$, append a gate $0\le d<64$ by setting $h\gets64h+d$. Division by $64$ recovers the parent and gate as quotient and remainder. A seven-fraction FRACTRAN program takes $5\cdot2^h19^d$ to the halted state $17\cdot2^{64h+d}$ in $130h+2d+2$ steps. Each round adds six address bits, and both the stored history and the execution time grow with the depth. [Fraction list and termination proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370247089)
 
+**How many frames does it take to write a Robin candidate? (Manual derivation.)** Write the positive integer $x$ to be sent in base $64$, using $k$ digits $d_1\cdots d_k$ with no leading zero. Each digit takes one frame of three address choices. Removing the leading sentinel from the final history $H=64^k+x$ recovers $x$. To specify a candidate endpoint $L_q=\operatorname{lcm}(1,\ldots,q)$ from [§22.4](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature), sender and receiver can agree to encode the endpoint itself, or to encode the prime-power index $q\ge11$ and compute $L_q$ at the receiver. For instance, the index $q=64$ is $(10)_{64}$ and takes two frames, with successive parent addresses $1,65$. The corresponding $L_{64}$ takes fifteen base-$64$ digits. Both conventions lead to the same sign test on $e^\gamma\ln\ln L_q-\sigma(L_q)/L_q$.
+
+The single-frame count also gives the exact cost of writing a complete address. Let $S=\sum_{i=1}^k d_i$. Summing $h_i-h_{i-1}=63h_{i-1}+d_i$ gives $63\sum_i h_{i-1}=H-1-S$. Thus the $k$ calls to the seven-fraction program perform a total of
+
+$$
+T=\sum_{i=1}^k(130h_{i-1}+2d_i+2)=\frac{130(H-1)-4S}{63}+2k
+$$
+
+successful fraction applications. Sending the index $64$ takes $134+8452=8586$ such steps. The count starts with each frame's input already loaded. Reloading the next input, expanding the index into a least common multiple, and certifying the sign of the margin each have their own costs.
+
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **Orientation-Reversing Klein Throat Scale Reflux `[1:k] ↔ [k:1]` Dissolving Nested Russian-Doll Spheres (`klein-throat-reflux-dissolving-nested-spheres`).** Moving the timeline from $\lambda=0$ to $\lambda=1$ shows the shell equators sliding onto one throat funnel (`MODEL`). For $k>1$, the cyan outer sheet `[1:k]` and magenta inner sheet `[k:1]` represent the two rays exchanged by meridian reflection. At $k=1$ the two rays coincide at the violet self-dual waist `[1:1]`. The full workbench offers $k\in\{1,2,3,4,8\}$, with shared fidelity $\frac{(1+k)^2}{2(1+k^2)}$. See [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) and [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry).
 :::

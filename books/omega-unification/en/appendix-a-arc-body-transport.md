@@ -548,7 +548,7 @@ The factor $2$ can be attained with common endpoints and common reference durati
 
 To realize these six-leg routes, choose each unit outgoing direction in four dimensions perpendicular to the current normal, the anchor normal, and the incoming direction when present. This gives successive right turns on the normal sphere and cosine products from the fixed start to each vertex, so the rate calculation applies on each leg. The common final overlap lets an orthogonal transformation fixing the anchor match the endpoints. Small centres and gaps put both routes in a single regular inverse Gauss chart. The construction uses products along prefixes. Products along all contiguous subpaths were used in the two-leg and three-leg example above.
 
-`ARGUED` Let $h$ be the threshold spacing, with the first and last thresholds bracketing all leg angles. Both routes have $n$ legs with sorted angles $a_j,b_j$. If $|G_a-G_b|\le e$ at every threshold, set $k=n-j+1$, $p=\lfloor2e/h\rfloor$ and $\delta=2e-ph$. The optimal uniform bound is
+`ARGUED` Let $h$ be the threshold spacing, with the first and last thresholds bracketing all leg angles. Both routes have $n$ legs with sorted angles $a_j,b_j$. If $|G_a-G_b|\le e$ at every threshold, set $k=n-j+1$, $p=\lfloor2e/h\rfloor$ and $\delta=2e-ph$. A uniform upper bound is
 
 $$
 |a_j-b_j|\le h(p+2-1/j-1/k)+\delta/\min(j,k)<(p+2)h.
