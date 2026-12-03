@@ -317,17 +317,35 @@ $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定
 
 即使把复位后的拍数任意增大，这个差别也会反复出现。取既约分数 $p/q$ 满足 $|\beta-p/q|<1/(2q^2)$，这样的分母有无穷多个。沿初始相位圆扫一圈，计数增加的位置为 $-k\beta$（$0\le k<q$），减少的位置为 $1/2-j\beta$（$1\le j\le q$），位置均按一圈取余。奇数 $q$ 时，两组位置严格交错，全圈只出现两个相邻计数。偶数 $q$ 时，每个增加位置和一个减少位置配对，全部配对小区间的总长度为 $q^2|\beta-p/q|/2<1/4$。其余区间上的计数相同，全圈至多出现三个计数。例如取 $p/q=92553/262624$，其中一个计数占相位圆的 $0.7600420010\ldots$，总变差为 $0.5100420010\ldots$。因此在这些任意大的拍数上，均匀起始相位与四向均匀分布的输出总变差至少为 $1/2$。对任意起始采样权重，也至少缺一个方向。这里的差别由是否保留此前的切向决定。[几何证明与边界约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7360641017)
 
+### 加权素数余项能给出怎样的六爻门序列？ {#ou-quadratic-prime-gate-history}
+
+`ARGUED` 双侧门所用的六个寄存器符号可以由精确算术读数选出。取 $M=1$ 及素数 $d>17$、$d\equiv7\bmod8$，令 $R_d(v)=\operatorname{primeError}(d,1,e^v)$，用 $\Delta R'_d(v)$ 表示右导数减左导数。每个素数 $p<d$ 处都有
+
+$$
+p\,\Delta R'_d(\log p)/\log p=1-(p/d).
+$$
+
+由 [@thm-ou-ch03-quadratic-prime-error]，有限和中的第 $n$ 项从 $v=\log n$ 起贡献 $\Lambda(n)(1-(n/d))(1/n-e^{-v})$。该项在起点取零，右导数增加 $\Lambda(n)(1-(n/d))/n$。线性漂移和初始常数的导数连续。因 $d\equiv7\bmod8$，$(2/d)=1$，在 $2$ 处的导数跳跃为零，解出的符号恒为正。在 $3,5,7,11,13$ 处的符号可由二次互反律、中国剩余定理和狄利克雷算术级数素数定理独立指定。因此原来的六个探针恰好能选出 32 个标签。若增加第七个探针 $17$，用它的读数填第一位，就能选出全部 64 个标签。这是按约定把实测符号配给门的构造。[算术有限和](https://github.com/the-omega-institute/trureturing/blob/e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c/D5/S3/Zeros/GRH/New/Endgame/PrimeError.lean#L72) · [导数公式与有限观测窗](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371247976)
+
+`CERT` 在原六个寄存器上，导数跳跃非零给出负号，跳跃为零给出正号。按 $(2,3,5;7,11,13)$ 将符号分为内外两个三爻 $a,b$，取 $T_{a,b}(x)=h_a x\bar h_b$，其中 $h_a=(1+a_1i+a_2j+a_3k)/2$。地址取各正号寄存器对应素数的乘积，因此无平方因子。辅助素数 $1559,607$ 分别给出地址 $30030,2002$，对应的门记作 $A,B$。在种子 $1$ 处，$A$ 固定 $1$，$B$ 得到 $-k$。两种次序分别给出 $A(B(1))=-i$ 和 $B(A(1))=-k$。两种次序使用相同的辅助素数，其乘积与每个寄存器上的符号乘积也相同。终点射线正交，途中每一步都得到整四元数。[第 38.18.4 节的寄存器与地址](https://github.com/the-omega-institute/trureturing-books/blob/9b550f0da68fe89fb7ab467451dfb9ffab09ea6f/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L486-L496)
+
+严格 Lean 源码中的五个根核验两个模数的欧拉判别余数、$607$ 模 $8$ 的余数及从 $2$ 到 $24$ 的试除、四步施门所得分子的各坐标均可被 $4$ 整除，以及两个终点的单位范数与零点积。$1559$ 模 $8$ 的余数及从 $2$ 到 $39$ 的试除由加权素数钟前置模块中的独立定理核验。欧拉判别法和上面的导数公式把模算术读数与实函数联系起来。[五个根的源码](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/OmegaQuadraticClockHexagram.lean#L17) · [前置模块的试除与同余](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/OmegaWeightedPrimeClock.lean#L36)
+
+实验指定使用 Lean 4.35.0 和 trureturing 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 Omega 后端。重放入口载入 `OmegaQuadraticClockHexagram`，其直接导入为 `OmegaWeightedPrimeClock`、`OmegaInit.Data.Int.Basic` 和 `OmegaMath.Geometry.BargmannGram.Coordinates`。库的导入闭包由 `OmegaInit` (`Prelude`、`Core`、`Data.Nat.Basic`、`Data.Nat.Lemmas`、`Data.Int`、`Data.Int.Basic`、`Data.Int.Lemmas`、`Data.Int.Order`) 与 `OmegaMath` (`Data.Nat`、`Data.Ratio`、`Data.Int`、`Data.IntRatio`、`Geometry.BargmannGram.Coordinates`) 下所列模块构成。从这两份钉版 Git 源码开始，在空目录编译严格移植插件、13 个库模块和两个实验模块，再由宿主重放器导入本次编译的严格模块。空内核重放得到 86 条声明，包含入口所列的五个根，公理数为零。[重放后端](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaChecks/InitPort/StrictReplay.lean#L8) · [五根重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/ReplayQuadraticClockHexagram.lean#L5) · [实验报告](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.md#L5) · [结果报告](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380) · [从源码构建并重放](https://github.com/the-omega-institute/trureturing-books/pull/6707#issuecomment-7376971417)
+
+用同一个辅助素数反复读数，只会反复施加同一个三阶门。这里的门序列允许在每一步独立选取辅助素数。从 $1$ 出发，这 32 个门能到达哪些状态？在 Hurwitz 单位对上做广度优先枚举，同时取负的单位对代表同一算子。32 个门生成全部 288 个双侧线性算子，可达 24 个带符号的种子终态，把 $q$ 与 $-q$ 视为同一条实射线后得到 12 条。在这 32 个算术读数选出的门中，若要求每一步所得状态都是整四元数，符合条件的门有 16 个，其内外三爻的 Hamming 距离为偶数。这 16 个门生成 96 个算子，可达八个带符号终态或四条射线。原生门的 64 个标签中有 32 个整门，它们生成的算子是四元数坐标的偶置换与偶数次坐标变号的组合。算术读数选出的 16 个整门也生成这同一组 96 个算子。整单位群 $Q_8$ 在 Hurwitz 单位群中正规，所以一个门能将某个整单位送到整单位，当且仅当它把 $1$ 送到整单位。分别用算术读数选出的全部 32 个门或其中 16 个整门作为字母表，所生成的线性算子的最大最短字长均为三。对这两种算术字母表，若字长不限，只保留六个寄存器各自的符号乘积，则每个可达的乘积报告都与该字母表所生成群的全部算子相容。任取允许的一门，连续追加四次会保持六个乘积，却等效于施加该门一次，因为门的三次方为恒等映射。[精确闭包枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.py#L34) · [门序与算术校准](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380) · [原生整门群](appendix-a-rational-orthogonal-gates.md#ou-native-pell-gram-minimum)
+
 ### 复位后在哪一拍读数，会改变哪些结论？ {#ou-octant-observation-window}
 
-`MODEL / ARGUED` 在每个素数幂起点把切向复位为 $\mathbf j$。先走 $L$ 拍，再从随后的 $M$ 拍中等概率抽一拍读数。抽签与起点独立。随着 $M$ 增大，四个方向的概率都趋于 $1/4$，对所有起始相位、等候拍数 $L$ 和初始切向 $H^s\mathbf j$ 一致成立。即使算术样本固定，也能单靠延长观测窗口得到四向均匀分布。上一节固定读第 $q$ 拍时出现的缺向说明，窗口宽度和等候时长是两个不同的实验参数。
+`MODEL / ARGUED` 沿用[同终点两路的平行运输](#ou-octant-transport-memory)，在每个素数幂起点把切向复位为 $\mathbf j$。先走 $L$ 拍，再从随后的 $M$ 拍中等概率抽一拍读数。抽签与起点独立。随着 $M$ 增大，四个方向的概率都趋于 $1/4$，对所有起始相位、等候拍数 $L$ 和初始切向 $H^s\mathbf j$ 一致成立。即使算术样本固定，也能单靠延长观测窗口得到四向均匀分布。[平行运输的定拍复位实验](#ou-octant-transport-memory)在第 $q$ 拍出现的缺向说明，窗口宽度和等候时长是两个不同的实验参数。
 
-令 $D_m(x)$ 为从相位 $x$ 连走 $m$ 拍所得的四向经验分布与均匀分布的总变差，即四个概率差的绝对值之和的一半。初始切向只循环置换四向。$D_m$ 是有限阶梯函数。在避开切面的轨道上，上节的方格曲面等分布给出 $D_m(x)\to0$，又因 $0\le D_m\le1$，全圈平均 $\int_0^1D_m(x)\,dx$ 也趋于零。将长窗口拆成 $K$ 个长度 $m$ 的整块和不足 $m$ 拍的余段。整块的起始相位依次相差 $m\beta$。在无理转动下，区间命中比例对起点一致收敛到区间长度，故这些整块的 $D_m$ 平均值对起点一致趋于全圈平均。由总变差的凸性，余段至多再加 $m/M$。先固定 $m$ 令 $M$ 增大，再令 $m$ 增大，就得到所述一致性，包括按右端闭合规则读数的切面起点。[方格曲面的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
+令 $D_m(x)$ 为从相位 $x$ 连走 $m$ 拍所得的四向经验分布与均匀分布的总变差，即四个概率差的绝对值之和的一半。初始切向只循环置换四向。$D_m$ 是有限阶梯函数。在避开切面的轨道上，[平行运输模型的方格曲面等分布](#ou-octant-transport-memory)给出 $D_m(x)\to0$，又因 $0\le D_m\le1$，全圈平均 $\int_0^1D_m(x)\,dx$ 也趋于零。将长窗口拆成 $K$ 个长度 $m$ 的整块和不足 $m$ 拍的余段。整块的起始相位依次相差 $m\beta$。在无理转动下，区间命中比例对起点一致收敛到区间长度，故这些整块的 $D_m$ 平均值对起点一致趋于全圈平均。由总变差的凸性，余段至多再加 $m/M$。先固定 $m$ 令 $M$ 增大，再令 $m$ 增大，就得到所述一致性，包括按右端闭合规则读数的切面起点。[方格曲面的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
 
 `CERT` $M=4096$ 时，逐一检查全圈的 $8192$ 个相位区间，可达到的最大总变差恰为 $231/4096$。对 $X=5000$ 后第一圈的全部 $39578$ 个素数幂取 $L=0$，按 $\Lambda(n)/n$ 加权，总变差为 $0.0010979464922\ldots$。前者控制任何起点分布，后者保留这批起点的实际权重。窗口结论用到范数五旋子、圆球上的平行运输和独立抽签。AXIOM-Ω 的弧等价关系本身没有指定这三项。上文跨算术尺度估计固定时刻的采样误差时，用到了已冻结的经典 RH 及切比雪夫界。[观测窗口复算](https://github.com/the-omega-institute/trureturing-books/blob/33877c8503c2b6ea4f6107826438a6da6393ba59/books/omega-unification/replay/prime-octant-log-clock.py)
 
 **抽签记录看上去均匀，起点仍可能与拍数相关。** 取 $X=5^6$，只保留 $5X,25X$ 两个素数幂。它们的起始相位为 $\beta,2\beta$，归一化权重为 $5/6,1/6$。方向落在 $\{\mathbf j,-\mathbf j\}$ 即算偶数。取 $M=4096,L=0$，两个起点的偶偶、偶奇、奇偶、奇奇读数分别出现 $1672,303,303,1818$ 次。独立抽签给出偶数概率 $1975/4096$。在所有保持两个起点权重且每拍等概率的联合制备中，偶数概率可取闭区间 $[1672/4096,2278/4096]$ 中的任意值。在两读数相反的拍上选偶数，便达到上端点。在两读数相同的拍上调节第二个起点的抽取概率，使它的总权重仍为 $1/6$。下端点同理，混合两种制备便得到中间值。
 
-令 $\ell=1/2-\beta$。随着 $M$ 增大，可达区间的两端趋于 $(1-\ell)/2$ 与 $(1+\ell)/2$。两个种子在同一条轨道上相隔一拍，第一种子的首拍没有绕行。因此两读数只在第一种子所走的下一拍绕行时相反。绕行相位区间长为 $\ell$，上一节的相位与切向联合等分布把相反读数均分为偶奇和奇偶，各占 $\ell/2$。因 $\ell/2<1/6<1-\ell/2$，两种极端制备在充分长的窗口都可实现。时刻与种子的联合制备可以预先安排，同时记录二者的对应关系便能区分这些实验。[联合制备与极值证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7361272422)
+令 $\ell=1/2-\beta$。随着 $M$ 增大，可达区间的两端趋于 $(1-\ell)/2$ 与 $(1+\ell)/2$。两个种子在同一条轨道上相隔一拍，第一种子的首拍没有绕行。因此两读数只在第一种子所走的下一拍绕行时相反。绕行相位区间长为 $\ell$，[平行运输模型的相位与切向联合等分布](#ou-octant-transport-memory)把相反读数均分为偶奇和奇偶，各占 $\ell/2$。因 $\ell/2<1/6<1-\ell/2$，两种极端制备在充分长的窗口都可实现。时刻与种子的联合制备可以预先安排，同时记录二者的对应关系便能区分这些实验。[联合制备与极值证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7361272422)
 
 还可以确定四向的全部极限概率。将四向按 $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 循环编号 $r=0,1,2,3$。两种起点在某一拍读数相异时，第二个起点总从 $r$ 移到 $r+1$。各条有向边上的可移动质量是 $c=\ell/4$。若沿边 $r$ 实际移动 $u_r$，则末端概率为 $p_r=1/4-u_r+u_{r-1}$，下标循环。四个 $u_r\in[0,c]$ 可以各自任取。因为所有可移动质量合计只有 $\ell<1/6$，其余拍上有足够余量补足第二个种子的权重。于是总变差为 $\tfrac12\sum_r|u_r-u_{r-1}|$，最大值是 $\ell/2$，把交替的两条边填满即可达到。在上述 $4096$ 拍中实际计数后，对全部联合制备求得的最大总变差为 $47/512$。
 
@@ -339,7 +357,7 @@ $\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定
 $$
 a_r=v\quad(r=0,1,2,3),\qquad b_0+b_1+b_2+b_3=4v .
 $$
-上一节的相位与切向联合等分布保证四个方向都实际出现单拍直达，故每个 $a_r$ 都能用一次返回测定。沿轨道再等到累计发生四次绕行，四个方向各绕行一次，中间的直达已经校准，遂得到第二个条件。反过来，取 $F(0)=0$，令 $F(r+1)-F(r)=b_r-v$，下标按四取余。这时任意 $M$ 拍的总用时为 $Mv+F(r_M)-F(r_0)$。端点差的逐边求和正是冻结声明 [`sum_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0) 的内容。从实际返回记录辨认这些刻度还用到了轨道的覆盖性质。
+[平行运输模型的相位与切向联合等分布](#ou-octant-transport-memory)保证四个方向都实际出现单拍直达，故每个 $a_r$ 都能用一次返回测定。沿轨道再等到累计发生四次绕行，四个方向各绕行一次，中间的直达已经校准，遂得到第二个条件。反过来，取 $F(0)=0$，令 $F(r+1)-F(r)=b_r-v$，下标按四取余。这时任意 $M$ 拍的总用时为 $Mv+F(r_M)-F(r_0)$。端点差的逐边求和正是冻结声明 [`sum_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0) 的内容。从实际返回记录辨认这些刻度还用到了轨道的覆盖性质。
 
 **一只沿途读数的仪器。** 每拍把出发切向显示到本拍结束，整个观测时段按局部钟均匀取样。令 $\ell=1/2-\beta$ 为绕行频率。方向 $r$ 先后承担全部拍中 $(1-\ell)/4$ 的直达和 $\ell/4$ 的绕行。按走时加权后，其长期份额为
 $$

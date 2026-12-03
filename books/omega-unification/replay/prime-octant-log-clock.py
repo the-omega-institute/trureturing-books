@@ -2269,6 +2269,36 @@ def verify_corner_prefix_radius(records):
         print("First-zero background crossover", address, crossing.str(12))
 
 
+def verify_cyclic_prefix_radius(children, records):
+    """Test address recovery for a rotating corner frame, with either readout."""
+    from itertools import combinations
+
+    frame = children[0] * children[1] * children[2]
+    assert tuple(frame.charpoly().coeffs()) == (-1, 5, -7, 1)
+    expected = [
+        ((Fraction(1, 754), "131", "133"), (Fraction(1, 682), "030", "033")),
+        ((Fraction(3, 38306), "131", "133"), (Fraction(13, 132012), "030", "033")),
+        ((Fraction(13, 2537423), "101", "103"), (Fraction(1, 134512), "030", "033")),
+    ]
+    for depth, (ray_only, with_gate) in enumerate(expected, 1):
+        transform = frame**depth
+        markers = []
+        for word, marker, gate in records:
+            coords = [sum(int(transform[i,j])*marker[j] for j in range(3))
+                      for i in range(3)]
+            total = sum(coords)
+            markers.append(("".join(map(str, word)), [x/total for x in coords], gate))
+        pairs = []
+        for (u, x, gate_u), (v, y, gate_v) in combinations(markers, 2):
+            distance = max(abs(a-b) for a,b in zip(x,y))
+            pairs.append(((distance/2, u, v), gate_u == gate_v))
+        for eligible, witness in (([r for r, _ in pairs], ray_only),
+                                  ([r for r, same in pairs if same], with_gate)):
+            minimum = min(r[0] for r in eligible)
+            assert [r for r in eligible if r[0] == minimum] == [witness]
+        print("012 prefix", depth, "ray radius", ray_only, "with signed gate", with_gate)
+
+
 def verify_registered_ray_gaps(children):
     """Check one-frame marker reconstruction and its sharp readout tolerance."""
     from itertools import combinations
@@ -2296,6 +2326,7 @@ def verify_registered_ray_gaps(children):
         records.append((word, marker, gates[8*left+right]))
 
     verify_corner_prefix_radius(records)
+    verify_cyclic_prefix_radius(children, records)
     distances = []
     for (u,x,g), (v,y,k) in combinations(records, 2):
         gap = max(abs(a-b) for a,b in zip(x,y))

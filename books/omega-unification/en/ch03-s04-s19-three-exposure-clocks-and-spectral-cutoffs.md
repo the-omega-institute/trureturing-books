@@ -444,6 +444,41 @@ v^*K^{-1}v=|v_1|^2+\sum_{j<J}\frac{|v_{j+1}-r_jv_j|^2}{1-r_j^2}.
 $$
 This follows by factoring the covariance of $Y_{j+1}=r_jY_j+\sqrt{1-r_j^2}\,Z_{j+1}$ for independent variance-one innovations. Cauchy–Schwarz in this covariance gives $|\sum_j u_j|^2\le C_h u^*Ku$ with the sharp constant $C_h=1+\sum_{j<J}(1-r_j)/(1+r_j)\le 1+T/(2h)$. Take $u_j=m_j e^{it_j\lambda}$. Write $B_h$ for the mean of $u^*Ku/N(T)$ over the remaining mixed frequencies. For $h\le T$ the missing energy is $O(n^2 B_h/(hL))$. In particular, $B_h=O(1)$ at $h=D^{1+2\epsilon+\eta}$ for any fixed $\eta>0$ would give lower exceptional fraction $O(D^{-\epsilon}+D^{-\eta/2})$. Establishing this growing-scale average for actual zeros remains open.
 
+### Three Montgomery readings on one prime axis {#ou-three-clock-montgomery-three-point}
+
+A simultaneous three-clock hit requires a hit for any chosen clock prime $p$. The Fejér majorant on this axis still has constant coefficient and squared Fourier norm $O(D^{-\epsilon})$. Put $v_k=k\log p$. For $0<v_k\le L$, the prime-power term of the sharp Landau formula decays as $p^{-k/2}$, and only $O_p(L)$ modes contribute to the accumulated error. Their combined contribution is $O(D^{-\epsilon})$. In $L<v_k\le W_A$, summing the two energy bounds along this single progression gives $O_p(T^{-1}+L^{2-A})$. A sufficiently large fixed $A$ makes this range contribute $O(D^{-\epsilon})$ as well. The remaining positive modes have indices $R_p=\{1\le k\le n:v_k>W_A\}$.
+
+At the same sharp cutoff $(0,T]$, write $A_T(u)=\sum_j m_je^{iu t_j}$ and $S_T(u)=|A_T(u)|^2/N$, where $N=\sum_jm_j$. The normalized Montgomery pair form is
+
+$$
+G_T(v)=\int_{\mathbb R} e^{-2|u-v|}S_T(u)\,du
+=\frac{1}{N}\sum_{i,j}\frac{4e^{iv(t_i-t_j)}}{4+(t_i-t_j)^2}m_im_j .
+$$
+
+For $0<w\le1$, a combination of three readings isolates the spectral mass within distance $w$.
+
+$$
+C_w(v)=2\cosh(2w)G_T(v)-G_T(v-w)-G_T(v+w)
+=\int_{-w}^w 2\sinh(2(w-|x|))S_T(v+x)\,dx .
+$$
+
+Substitution of the shifted exponential kernels proves the identity. They cancel exactly for $|x|\ge w$, and the remaining kernel is at least $2w$ on $|x|\le w/2$. Choose a Schwartz function $\kappa$ with $\int\kappa(x)e^{isx}\,dx=1$ on $[0,1]$. Since $t_j/T\in[0,1]$, we have $A_T(v)=\int T\kappa(Tx)A_T(v+x)\,dx$. Apply weighted Cauchy–Schwarz. On $|x|\le w/2$ use the mass bound from the positive kernel. On the complement use $|A_T|\le N$ and Schwartz decay. For each fixed integer $J\ge2$ this gives
+
+$$
+\left|\frac{A_T(v)}{N}\right|^2
+\ll_J \frac{T}{Nw}C_w(v)+(1+Tw)^{1-J}.
+$$
+
+Let $c_w$ be the mean of $C_w(v_k)$ over $R_p$, with value zero for an empty set. Use $N\asymp TL$, sum the last inequality, and apply Cauchy–Schwarz to the Fejér coefficients. This bounds the three-clock lower-event fraction by
+
+$$
+\mathbb P_T(E_{\rm lower})
+\ll_J D^{-\epsilon}+\sqrt{\frac{D c_w}{Lw}}
+ +\sqrt D\,(1+Tw)^{(1-J)/2}.
+$$
+
+It suffices to prove $c_w=o(wL/D)$ on one prime axis at one width $T^{-1/2}\le w\le1$. For example, with $w=o(L/D)$ the constant baseline $G_T=1$ contributes only $2\cosh(2w)-2=O(w^2)$. It then suffices to control the mean of the signed three-point error, which allows cancellation between the errors of individual readings. Conversely, if the lower-event fraction has a positive lower bound along a sequence of cutoffs, each prime axis has $c_w\gg wL/D$ uniformly over these widths. The spectrum constructed below has low-strip control through $L$. The same necessary bound applies there with the residual range enlarged to $v_k>L$. Estimating the three-point mean on the remaining axis for actual ζ zeros is open.
+
 ### Fixed Montgomery control with small low-strip moments {#ou-three-clock-montgomery-low-mixed-counterexample}
 
 Fix distinct primes $p,q$, $0<\epsilon<1/2$, $L=\log T$, $D=L^{1/(1-2\epsilon)}$, $n=\lceil D^{1+\epsilon}\rceil-1$, and write $v_{k,l}=k\log p+l\log q$, $\lambda_0=\log p+\log q$. Let $R_A$ be the box $1\le |k|,|l|\le n$ restricted to $|v_{k,l}|>2L-A\log L$. For each sufficiently large $T$ there is a positive unit-mass sample of distinct ordinates with the smooth Riemann–von Mangoldt count to error $O(\log(2+t))$ uniformly for $t\le T$, and $O(\log(2+t))$ nodes per unit interval. It has the following additional properties simultaneously:
