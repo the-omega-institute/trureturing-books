@@ -455,9 +455,7 @@ $$
 
 掩码 $7$ 的两个三槽组各用一次不同的抽取，掩码 $63$ 的两组共用一次抽取。末槽在两种掩码下都用 $\Gamma_0$。取前两组各自的首槽之积，记 $\varphi_T(t)=\mathbb E e^{it\Gamma_0}$。掩码 $7$ 给出 $\varphi_T(4\log(p/q))\varphi_T(4\log(q/r))$，掩码 $63$ 给出 $\varphi_T(4\log(p/r))$。当单次抽取的两条边相位在二维环面上取 Haar 均匀分布时，二者的整条记录同分布。
 
-由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776)
-
-以实际带符号纵坐标准备四次点击时，[三份滞后分布可完全相同](appendix-d-agreement-counts-and-height-reuse.md#ou-actual-zeros-three-lag-match)，即便两路的末端投影份额不同。第四个正滞后可区分所给总体分布。
+由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776) 以实际带符号纵坐标准备四次点击时，[三份滞后分布可完全相同](appendix-d-agreement-counts-and-height-reuse.md#ou-actual-zeros-three-lag-match)，即便两路的末端投影份额不同。第四个正滞后可区分所给总体分布。
 
 ## C.9.4 每条较短子路径都已标定，整段拼接还有自由度吗？ {#readout-ou-native-proper-route-marginals}
 
@@ -483,9 +481,7 @@ $$
 
 保留共用时钟符号，求两种相位下表距的平均值，并允许每份报告独立地在非负排序表内移动，$\ell^1$ 误差半径为 $\epsilon$。此标定下最坏情形的平均距离为 $2(E-\epsilon)_+$。保持镜像的漂移给出 $E=2v(k-\eta)-(R-u)\eta$，任意共同漂移给出 $E=2v(k-\eta)-(3R-u)\eta$。由纵标区间和 $1-4t^2/121\le Q(t)\le1$，分别得 $1.32<E<1.40$ 和 $1.22<E<1.302$。达到锐阈值时两种相位下的配对报告均可取中点重合。非镜像漂移可能使单个相位更早失去分辨力。
 
-有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437)
-
-若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
+有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437) 若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
 ## C.9.5 已验证的 RH 对平滑后的素数余项给出什么？ {#readout-ou-rh-prime-smoothing-window}
 
@@ -923,6 +919,10 @@ A_N(\theta)=\frac{1+2\sum_{n=1}^{N-1}(1-n/N)t_n\cos(n\theta)}{N}.
 $$
 
 这是几何级数 $N^{-1}\sum_{j=0}^{N-1}e^{ij(\phi-\theta)}$ 的模平方对 $\mu$ 的积分。被积函数在 $\phi=\theta$ 时为一，在其他点趋于零，且处处不超过一。因此 $A_N(\theta)\to\mu(\{\theta\})$。在正质量角处，纵坐标为 $\gamma=\tfrac12\cot(\theta/2)$，重数为 $2\lambda_1(1/4+\gamma^2)\mu(\{\theta\})$。同一组李系数既能给出前面的两步夹角，也能在全序列可得时辨识每个零点及重数。
+
+<a id="ou-li-five-readings-first-moment"></a>**五个李读数与第一矩的损失（合成算例，`ARGUED`）。** 每个正高度副本计一份共轭对的贡献。令 $x=1601/(1+4\gamma^2)$。单位凯莱相位的实部为 $1-2x/1601$，第 $n$ 个成对李核为 $2[1-T_n(1-2x/1601)]$，其中 $T_n$ 是切比雪夫多项式。这个核无常数项、次数恰为 $n$，故前五个精确读数等价于前五个幂和。对经典零点，临界线定理给出完成函数 $\xi$ 在 $\Re s>1/2$ 无零点，故成对和等于经典李系数。算例另取四个坐标 $z=(1/4,1/2,3/4,2)$，指定 $p_1=4$ 及 $p_k=\sum_j z_j^k$（$2\le k\le5$）。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [经典李系数的成对和](lean:D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum)
+
+添入 $N$ 个坐标 $h/N$，微调四个原坐标和 $h$。以 $1/N$ 为参数，在零参数处，第二至第五矩关于四个正坐标的雅可比是带非零因子的范德蒙德矩阵。第一矩方程另定出 $h=1/2$，故隐函数在充分大的 $N$ 下保持五个矩精确。取 $F(0)=0$、$F'(x)=x(x-1/4)(x-1/2)(x-3/4)$，则 $F$ 的总和也保持不变。新增副本的贡献以 $-3/(256N)$ 为首项，三个较小的原坐标处 $F'=0$，而 $F'(2)=105/16$。所以最大坐标为 $2+1/(560N)+O(N^{-2})$，最低高度从下方趋向 $\tfrac12\sqrt{1601/2-1}$。逐坐标取极限时，新增副本都趋于零，它们的第一矩之和却趋于 $1/2$。这给出合成读数下可达到的极限行为。经典零点数据的端点需要另行论证。[经典端点分析与合成算例的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263233670)
 
 有限窗口也有可检验的误差。若其余支撑点与测试角的圆周距离至少为 $\delta>0$，则 $0\le A_N(\theta)-\mu(\{\theta\})\le(1-\mu(\{\theta\}))/(N^2\sin^2(\delta/2))$，由几何级数的正弦商即得。若每个非零阶归一化矩另有至多 $\epsilon$ 的绝对读数误差，窗口读数的附加误差小于 $\epsilon$（$\epsilon>0$）。高处零点的凯莱角向零聚集，所需的角分辨率随目标而变。
 
