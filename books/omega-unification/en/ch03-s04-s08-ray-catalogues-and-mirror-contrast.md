@@ -929,6 +929,14 @@ $$
 
 In the squared distance, the cross term is the real part of the inner product times a free phase, so it can attain the magnitude of the inner product. For fixed $r^2+s^2$, the squared magnitude equals $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$. The unique optimal balance is therefore $r=s$. In units with $r^2+s^2=2$, this gives $D=2/\sqrt{1105}$. At the optimal balance, identification for every admissible offset and error is guaranteed exactly when $\eta<1/\sqrt{1105}$. At equality the midpoint of a closest pair fits both routes. With the reference turned off, $r=0$, the two data circles coincide.
 
+<a id="mirror-arc-octant-rational-hopf-preparation"></a>
+
+**Can a rational Hopf apparatus switch between the pivot directions of the two isochrones?** `MODEL` Represent the unit pivots $p=(2,2,1)/3$ and $w=(22,142,31)/147$ of the [first equal-time coincidence](#mirror-arc-first-rational-same-duration-pair) as pure quaternions. Allow a rational unit quaternion $g$ to act by conjugation $v\mapsto gv\bar g$ on the pivot preparation. Independent laboratory references specify the endpoints $e_1,e_2$.
+
+`ARGUED` The least possible spinor denominator is $7$. Take $g=(3i+6j+2k)/7$. Its conjugation is a half-turn about the unit axis $(3,6,2)/7$, parallel to $p+w$, and sends $p$ exactly to $w$. Conversely, the entries of the conjugation matrix of a rational unit spinor of denominator $d$ have denominators dividing $d^2$. Applied to $p$, it can produce only directions with denominator dividing $3d^2$. The least common denominator of $w$ is $147=3\cdot7^2$, forcing $7\mid d$.
+
+An apparatus initialized solely on the standard axis $i$ cannot prepare either pivot using rational unit spinors. For $g=a+bi+cj+dk$, the first coordinate $x$ of $g i\bar g$ satisfies $(1+x)/2=a^2+b^2$. The two pivots give $5/6$ and $169/294$, each of valuation $-1$ at three. A nonzero sum of two rational squares has even valuation there. After removing common factors of three from the two integer numerators, their squared sum is nonzero modulo three, and the common denominator is squared. Once $p$ is supplied, one denominator-seven half-turn suffices to switch the pivot. This acts on the intermediate preparation. A proper rotation of the entire setup fixing the ordered orthogonal endpoints would also fix their cross product and must be the identity. [Rational Hopf orbit criterion](#mirror-quarter-hopf-rational-orbits)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
