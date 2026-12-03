@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "acd1d41ff97e6db4eadb2fb208529f07658eee83",
-  "pinned_at": "2026-12-03T07:38:51Z",
+  "commit": "64592e98803f0b5f02132d0342ff2a54d3bfc7b0",
+  "pinned_at": "2026-12-03T08:21:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1980,7 +1980,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.fixed_tail_slope",
       "kind": "theorem",
-      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "statement_id": "sha256:de0a1d193ad377d0c7626136cf535355c7776e11b3a2afad5d39578b3d12b33e",
       "line": 452,
       "signature": "theorem fixed_tail_slope (tail : Finset ℝ) (hn : Odd (tail.card + 1)) {t s : ℝ} (ht : 0 < t) (hts : t < s) (hs : s ≤ 1) (hrest : ∀ x ∈ tail, s < x ∧ x ≤ 1) : let D (u : ℝ)"
     },
@@ -1988,7 +1988,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.translated_sampling_classification",
       "kind": "theorem",
-      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "statement_id": "sha256:de0a1d193ad377d0c7626136cf535355c7776e11b3a2afad5d39578b3d12b33e",
       "line": 294,
       "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b"
     },
@@ -14955,6 +14955,19 @@
       "statement_id": "sha256:6e765b8821c95ad47951f58fbee777a22ee52c977271fd845ef02bd91ae3f9ce",
       "line": 86,
       "signature": "theorem adaptive_readings_not_injective (step : List ℝ → ClockTable) (n : ℕ) (hn : n ≤ 53) (p : ClockTable) (hp : Legal p) (hpositive : ∀ x, 0 < p x) (ε : ℝ) (hε : 0 < ε) : ∃ q : ClockTable, Legal q ∧ p ≠ q ∧ (∀ x, 0 < q x ∧ |q x - p x| < ε) ∧ transcript step p n = transcript step q n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.exists_three_clock_scan": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget",
+      "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveBudget.exists_three_clock_scan",
+      "kind": "theorem",
+      "statement_id": "sha256:3d4a9ef280e8f9ca88ceeafce7dab7e0a71e9b220d1509d89825b6565cca60f6",
+      "line": 399,
+      "signature": "theorem exists_three_clock_scan : ∃ (coefficient : ℝ → ℝ → Fin 64 → ℝ) (step : List ℝ → ℝ), (∀ t x p, coefficient t x ⬝ᵥ p = mean p x t) ∧ (∀ history x, |x| ≤ offsetBound → Real.log 2 < step history + x ∧ step history + x < Real.log 3) ∧ ∀ (p q : Fin 64 → ℝ) (x y : ℝ), (∀ j, 0 ≤ p j) → (∀ j, 0 ≤ q j) → (∑ j, p j) = 1 → (∑ j, q j) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → transcript coefficient step p x 64 = transcript coefficient step q y 64 → p = q ∧ x = y",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
