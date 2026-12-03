@@ -15543,6 +15543,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedHopfRightParity.paired_hopf_right_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:a0822cb41e994e5d137fc1fd3dde6e98da2667888a65bea95c73eed09b589315",
+      "line": 121,
+      "signature": "theorem paired_hopf_right_parity (n : Axis) : overlapLaw n (overlap n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport.paired_range": {
       "module": "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport",
       "name": "D5.S3.Geometry.UnitQuaternions.PairedHopfSupport.paired_range",

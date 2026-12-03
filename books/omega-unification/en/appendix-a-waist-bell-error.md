@@ -211,3 +211,40 @@ $$
  =\frac{a_ea_m(d_m-2gd_e)}{a_e-2a_mg}.
 $$
 At the actual limiting waist ratio the [rational interval computation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391388314) bounds this limit strictly between $0.11917151$ and $0.11917152$. At the high-zero scales the preceding gain and angle estimates give $D_N=\Theta(\gamma_\ast^{-2}\log\gamma_\ast)$ at the cap retuned to the finite angle ratio.
+
+## The finite collision cap {#ou-waist-bell-finite-cap}
+
+Keep the limits of the preceding section and write $\delta_c=\delta_3(k)$ at the current angle ratio. Let $\delta_N$ be the smallest adjacent drift cap for which the two finite-packet record sets intersect. With the coefficients of the critical calculation evaluated at the limit, set
+$$
+ c_H=-2\sin(2\beta),\qquad c_L=2k_0^2,\qquad
+ h=g c_L/f-c_H>0,\qquad
+ \lambda_*=\frac{d_m-2gd_e}{h}.
+$$
+Then $\delta_N=\delta_c+\lambda_*\epsilon+o(\epsilon)$, with $\epsilon=N\theta_1^2$. For any fixed $\lambda$, at the cap $\delta=\delta_c+\lambda\epsilon$ the sharp limiting gap is
+$$
+ \lim\frac{D_N}{\epsilon}=
+ \frac{a_ea_m}{a_e-2a_mg}\bigl(d_m-2gd_e-\lambda h\bigr)_+.
+$$
+The actual limiting waist ratio gives $\lambda_*\simeq0.23853535$ when angles are in radians. [Derivation at the waist](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391388314)
+
+To obtain the lower bound, center both supporting lines at the current coherent collision $(s(k)^2,k^2,s(k)^2)$ and use the functions at the displaced cap. The intercept shifts in the higher lower bound and the lower upper bound are $c_H\lambda\epsilon+o(\epsilon)$ and $c_L\lambda\epsilon+o(\epsilon)$. These are the derivatives of $2G(s^2)$ and $2k^2F(s^2/k^2)$ with respect to $\delta$, with the arguments fixed. A feasible pair at distance $O(\epsilon)$ is constructed below. Thus every minimizing pair approaches the unique coherent collision. The slope changes are $O(\epsilon)$ and multiply endpoint sums tending to zero. The displaced supporting lines consequently give
+$$
+ v\le g(k)q+h\lambda+o(1),\qquad
+ q=(S_L-S_H)/\epsilon,\qquad v=(x_{L,2}-x_{H,2})/\epsilon .
+$$
+Indeed $\min(0,fS_L+c_L\lambda\epsilon)\le
+g(S_L+c_L\lambda\epsilon/f)$, using the current slopes and then taking their limits in the intercept terms. As before, the finite probability differences and the uniform expansion bound the normalized response differences. The affine lower bounds are $a_e(d_e-q/2)$ and $a_m(d_m-gq-h\lambda)$. Eliminating $q$ and using nonnegativity gives the claimed lower bound.
+
+Keep the lower middle mount with squared coordinates $(1/2,0,1/2)$ and take the lower endpoint mounts at angle $\pi/4+\delta$ from their respective setting axes, in the planes through the middle mount. They attain the cap and give the shared endpoint response $x_L=k^2\sin^2(\pi/4+\delta)=s(k)^2-c_L\lambda\epsilon/(2f)+o(\epsilon)$. Give the higher route endpoint response $x_L-\epsilon q_\lambda/2$ at both ends and its smallest middle response, obtained by the two great-circle moves in the preceding section using the displaced cap. With
+$$
+ q_\lambda=\frac{a_e d_e-a_m(d_m-\lambda h)}{a_e/2-a_mg},
+$$
+the three normalized probability differences converge to the intersection of the affine lower bounds. This proves the matching upper bound for $\lambda\le\lambda_*$. It also supplies an $O(\epsilon)$ comparison pair at every fixed $\lambda$.
+
+For $\lambda>\lambda_*$, the lower mount just constructed has an exact match. Parametrize symmetric higher mounts by endpoint and middle coherent responses $(x,y)$. Use middle squares $(y/2,1-y,y/2)$ and give both endpoints angle $\arcsin\sqrt{x}$ in the planes through the middle mount. These coordinates are smooth near the critical higher mount. Its two distinct finite probabilities form a map $(B(x),B(y))+R(x,y)$ with $\|R\|_{C^1}=O(\epsilon)$ there. In the logarithm expansion the skew term $N\theta_1 A$ and its first derivatives are bounded by the bounded calibration $Nm\theta_1$. The remaining logarithm multiplied by $N$ is $O(\epsilon)$ in $C^1$, so smoothness of the matrix exponential gives this estimate. The endpoint probabilities agree because the trace formula is symmetric in the two transverse squares.
+
+For the fixed lower probability pair $p_L$, solve the match by applying $(B^{-1},B^{-1})$ to $p_L-R(x,y)$. The derivatives of $B$ are bounded away from zero in this neighborhood, so the resulting map is a contraction on a sufficiently large $O(\epsilon)$ ball about $(x_L,k^2)$. Its fixed point has $x=x_L-\epsilon d_e+o(\epsilon)$ and $y=k^2-\epsilon d_m+o(\epsilon)$. In this neighborhood the angle from the middle mount to either endpoint setting axis exceeds the corresponding endpoint angle, so the drift cap is equivalent to $y\ge2G(x)$ at the displaced cap. The slack at the fixed point is
+$$
+ y-2G(x)=h(\lambda-\lambda_*)\epsilon+o(\epsilon)>0 .
+$$
+Thus all three probabilities match at an allowed pair of mounts. Compactness makes the first collision cap attained, and monotonicity of the mount sets with respect to $\delta$ squeezes it between any two fixed offsets on opposite sides of $\lambda_*$. At the nominal offset $\lambda=\lambda_*$ the normalized gap tends to zero.

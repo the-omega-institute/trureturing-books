@@ -67,6 +67,14 @@ For $0<r\le1/512$, put $u=\tan(\pi|x-1/2|/2)$ and $m=-\sigma CB/[2(2+C^2)]$. Pre
 
 Take $r=1/512$. At $u=r/2$ the rate difference is $|w_+-w_-|=1/4096$. Sorting the two readings at each time gives a maximum reading difference at this station between $(13/5)2^{-36}$ and $(8/3)2^{-36}$. Keeping the labels gives a difference between $(49/100)2^{-27}$ and $(51/100)2^{-27}$. As $r$ decreases, the maximum unordered gap over the full record is at most $129r^4$, the labeled gap is at most $3r^3$, and the supremum of the rate difference is $r/8$. Even with matching terminal spinor and tangent, loss of clock labels thus suppresses the steering signal near the seam in this family of preparations. The example uses the static product metric $-dt^2+g_{a,b}$ and synchronized instantaneous clock readings, with the Cayley radius calibrated by classical RH. [Quaternion derivation and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7372649972)
 
+## Split fraction, bending energy, and endpoint phase {#ou-s-arc-area-and-endpoint-phase}
+
+[Area, bending energy and endpoint phase for a split arc](appendix-a-arc-body-taiji-subarc-clocks.md#ou-s-arc-area-and-endpoint-phase-derivation)
+
+## Recovering a radial clock from S-arc split times {#ou-split-scan-radial-clock-inversion}
+
+[Radial clock inversion from split times](appendix-a-arc-body-taiji-subarc-clocks.md#ou-split-scan-radial-clock-inversion-derivation)
+
 ## Distinguishing the equal-clock S-arc and semicircle by their base tracks {#s-arc-ordered-base-tracks}
 
 We now move from fiber readings on a fixed S-arc to two different base tracks, letting the instrument report oriented positions throughout the trip on the Hopf base sphere. Use the symmetric S-arc and upper outer semicircle of §38.18.2 of *Geometric Intuition of Quantum Computing*. The two inner semicircles each have radius $1/2$. The outer semicircle has radius $1$, and both routes have planar arclength $s\in[0,\pi]$. The Cayley calibration gives this same radius. For a nontrivial zero $\rho$, [@thm-ou-ch03-imported-rh] gives $\Re\rho=1/2$, so $|\rho-1|^2-|\rho|^2=1-2\Re\rho=0$ and $R=|(\rho-1)/\rho|=1$. The track calculation uses this radius alone and discards the zero ordinate, multiplicity, and spectral weight.
@@ -389,6 +397,45 @@ At $K=1$ the last pair can report $(-11,10)$ in both cases. The geometric separa
 For the probe $(1,2,4,17)$ let $K$ be the half-width of the common residual interval. Allow an additional absolute error of at most $\eta$ independently in each coordinate of the middle reading. Across all 64 suffixes the geometric radius for guaranteed decoding has order $1/n$ exactly when **$\eta<1/2$ and $K+\eta<1$**, with $n=3h$ for $h\ge1$ known `000` prefix frames. At either boundary the radius drops to order $1/n^2$. Two pairs show how the instrument loses precision. Addresses `301 / 332` have the same transverse proportion and differ by $(-1,1)$ in the integer channels, so they test differential error. Addresses `310 / 313` differ by $(-2,-2)$ and test the sum of common and coordinate errors.
 
 For example, take $|c|\le3/5$ and $\eta=1/8$. Free phase gives common half-width $K=3H/5$. If the instrument aligns the signal phase at the middle exposure and restricts its unknown real amplitude to $0\le c\le3/5$, the residual interval is $[0,3H/5]$ and has half-width $3H/10$ after centering. At the first prefix frame the two calibrations give critical geometric radii $1/252$ and $4/425$, respectively. Both bounds remain attainable with the two reference readings fixed, since each candidate signal can fit those same readings with its affine term. The arithmetic certificate supplies the ordinate. Phase alignment and the amplitude range are instrument specifications. [All-depth proof and finite spectral windows](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7384889019)
+
+When the input clock is unknown, the observer can use the same affine drift model to test its frequency before decoding a gate address.
+
+`CERT` Using [the frozen classical RH theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), prime-power sums with remainder bounds place the first three positive zero ordinates in three closed bands, in order. The first band is $I_1=[14.134725140,14.134725148]$. The next two are $I_2=[21.02201,21.02236]$ and $I_3=[24.98,25.18]$. The nine-prime-power example in C.8 uses a separate set of windows to illustrate how to locate the first two positive ordinates and count them with multiplicity. [Prime-power and tail replay for the first band](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7386789740) · [Prime-power and tail certificate for the second and third ordinates](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387029768) · [C.8 example](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) [The aligned two-class precursor](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7386941122)
+
+`MODEL` In the logarithmic coordinate $t=\log x$, each pure-clock preparation uses a single frequency $\gamma$. Class $i$ allows every frequency in $I_i$. Each candidate fits its own affine baseline, and the error at each raw sample can take any value in the closed interval $[-\varepsilon,\varepsilon]$ independently of the other errors.
+
+**The sharp five-sample bound with aligned phase.** `MODEL / ARGUED` Use $A\cos(\gamma t)+a+bt$ with a common known amplitude $A>0$ and zero phase at the center. For fixed $0\le s\le\log 2$ sample at $0,\pm s,\pm2s$. For frequencies $\gamma,\gamma'$ in different bands write $x=\cos(\gamma s)$ and $y=\cos(\gamma's)$. The normalized differences before fitting the baseline are $0,x-y,2(x-y)(x+y)$ at $0,s,2s$. Negative times repeat the same values. Averaging each pair of opposite times cannot increase the maximum absolute discrepancy, so zero is an optimal slope for the difference of baselines. Centering the intercept between the extreme values reduces the largest raw difference to $A/2$ times the range of the normalized differences. The pointwise midpoint of the two noiseless records attains the first collision, so the sharp radii in units of $A$ are
+
+$$
+f(x,y)=\frac{|x-y|}{4}\max\{1,2(x+y),1-2(x+y)\},\qquad
+r(s)=\min_{\substack{i<j\\ \gamma\in I_i,\ \gamma'\in I_j}} f(\cos(\gamma s),\cos(\gamma's)).
+$$
+
+The minimum is attained on the closed bands. At a fixed $s$, all three classes are distinguishable exactly when $\varepsilon/A<r(s)$. At equality, candidates from two different bands can produce the same report.
+
+`ARGUED / CERT` On $J=[0.4393,0.4397]$ take $u=\min I_1$, $v=\min I_2$, and $w=\max I_3$. Write $x=\cos(us)$, $y=\cos(vs)$, and $z=\cos(ws)$. The closest cosines from the first two bands give radius $L=(x-y)/4$. The smallest cosine from band one and the largest absolute cosine from band three give radius $P=(x^2-z^2)/2$. Every pair from bands two and three has radius greater than $0.6$. Interval arithmetic on $J$ verifies both endpoint formulas, $L'>0$, $P'<0$, and a change of sign from negative to positive for $L-P$ across $J$. Thus the maximum on $J$ occurs at the unique crossing $L=P$.
+
+`CERT` On each step interval outside $J$, enclose $f$ for all twelve pairs of endpoints from different bands and take the smallest of the twelve upper bounds as a bound for $r(s)$. Bisection gives $30$ intervals on the left and $61$ on the right, covering $[0,0.4393]$ and $[0.4397,0.694]$, respectively. Every upper bound is below $0.49499$. Since $\log 2<0.694$, the crossing gives the unique optimal step $s_*$. Bracketing it by opposite signs and enclosing the corresponding radius gives
+
+$$
+0.439444569019540780<s_*<0.439444569019540783,\qquad
+0.495008929802727252<r_*=r(s_*)<0.495008929802727255.
+$$
+
+The optimal equally spaced five-sample design guarantees classification exactly when $\varepsilon/A<r_*$. A collision occurs at $\varepsilon/A=r_*$. [Endpoint tests, bisection, and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387334322)
+
+**Six consecutive samples with unknown phase and amplitude.** `MODEL` Use $Y_k=a+bk+A\cos(k\theta+\phi)$, where $\theta=s\gamma$ and the sample indices are consecutive. Each candidate can choose $a,b,\phi$ and $A\ge A_0>0$ separately, with no upper limit on $A$ and the same pointwise bound on raw errors. `ARGUED` Set $c=\cos\theta$ and take second differences $z_k=Y_{k+2}-2Y_{k+1}+Y_k=2(c-1)A\cos((k+1)\theta+\phi)$. They satisfy $z_k+z_{k+2}=2cz_{k+1}$. If the cosine images of the three bands are disjoint and lie in $(-1,1)$, six noiseless samples give four differences. If two candidates from different bands fit the same sample record, subtracting their recurrences forces $z_1=z_2=0$. A nonzero amplitude and $\sin\theta\ne0$ rule out two consecutive zero cosines.
+
+`ARGUED` Five samples give only three differences. For any two nondegenerate frequencies, choose the phases so that the middle differences vanish. For each candidate, choose between the two phases separated by $\pi$ and adjust its amplitude to make both difference records $(K,0,-K)$, with $K>0$ large enough to meet both amplitude floors. The raw records then differ by an affine function, which the baselines can cancel. At any step, choosing one frequency from each band gives at least two nondegenerate candidates or two degenerate ones. Two degenerate frequencies ($\sin\theta=0$) can each use a phase that makes the harmonic vanish at every sample. Thus five consecutive samples at any fixed step cannot guarantee classification. Every shorter consecutive prefix of a collision also collides. Six noiseless samples suffice under the cosine conditions above.
+
+`ARGUED` Take $s=1/5$ and $k=0,\ldots,5$. Let $E$ be the forward shift. For a candidate cosine $d$, the operator $(E-1)^2(E^2-2dE+1)$ annihilates that candidate's harmonic and baseline. Its coefficients are $1,-2(1+d),2+4d,-2(1+d),1$, with absolute sum $L(d)=6+4d+|2+4d|$. On a true record with cosine $c$, the two outputs are adjacent cosines multiplied by $4A(c-1)(c-d)$. The two squared cosines sum to $1+c\cos(2\alpha+\theta)$, where $\alpha$ is the phase of the first term, so the larger absolute cosine is at least $\sqrt{(1-|c|)/2}$. A common report requires the largest raw difference between the two noiseless records to be at most $2\varepsilon$. Applying the annihilating operator for each candidate gives the sufficient condition for separation
+
+$$
+\frac{\varepsilon}{A_0}<\max\{B(c,d),B(d,c)\},\qquad
+B(c,d)=\frac{2(1-c)|c-d|}{L(d)}\sqrt{\frac{1-|c|}{2}} .
+$$
+
+`CERT` At $s=1/5$, outward interval evaluation encloses the cosine images of all three closed bands, confirming that they are disjoint and contained in $(-1,1)$. Bounding the coefficients, cosine gap, and squared adjacent-cosine bound on these same intervals gives $\max\{B(c,d),B(d,c)\}$ strictly above $0.174$, $0.245$, and $0.148$ for pairs $(1,2),(1,3),(2,3)$, respectively. Thus six samples guarantee classification for closed errors with $\varepsilon\le 0.148A_0$. The six-sample minimum applies to noiseless classification. The noise bound is sufficient. These conclusions apply to the specified frequency bands and instrument models. Returning to gate addresses, the next question is how superposing the entire zero spectrum affects the common drift. [Difference argument, annihilating operator, and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387301696)
 
 <a id="ou-octant-full-poisson-bracket"></a>
 

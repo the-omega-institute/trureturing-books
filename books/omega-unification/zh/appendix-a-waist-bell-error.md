@@ -210,3 +210,40 @@ $$
  =\frac{a_ea_m(d_m-2gd_e)}{a_e-2a_mg}.
 $$
 对实际腰面极限角度比，[有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391388314)将此极限严格夹在 $0.11917151$ 与 $0.11917152$ 之间。在高零点尺度，上述增益与角度估计给出 $D_N=\Theta(\gamma_\ast^{-2}\log\gamma_\ast)$，漂移上限按有限角度比重新调到临界值。
+
+## 有限调用的碰撞上限 {#ou-waist-bell-finite-cap}
+
+沿用上一节的极限，记当期角度比对应的相干临界值为 $\delta_c=\delta_3(k)$。令 $\delta_N$ 为两类有限包记录首次相交的相邻漂移上限。下列临界系数均在极限处取值
+$$
+ c_H=-2\sin(2\beta),\qquad c_L=2k_0^2,\qquad
+ h=g c_L/f-c_H>0,\qquad
+ \lambda_*=\frac{d_m-2gd_e}{h}.
+$$
+那么 $\delta_N=\delta_c+\lambda_*\epsilon+o(\epsilon)$，其中 $\epsilon=N\theta_1^2$。固定任意 $\lambda$，取上限 $\delta=\delta_c+\lambda\epsilon$ 时，尖锐间距极限为
+$$
+ \lim\frac{D_N}{\epsilon}=
+ \frac{a_ea_m}{a_e-2a_mg}\bigl(d_m-2gd_e-\lambda h\bigr)_+.
+$$
+对实际腰面极限角度比，按弧度计的系数 $\lambda_*\simeq0.23853535$。[腰面推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391388314)
+
+为求下界，以当期相干公共记录 $(s(k)^2,k^2,s(k)^2)$ 为支撑线中心，使用扰动后上限对应的函数。高路线中间下界与低路线中间上界的截距分别移动 $c_H\lambda\epsilon+o(\epsilon)$ 和 $c_L\lambda\epsilon+o(\epsilon)$。这是在自变量固定时对 $2G(s^2)$ 和 $2k^2F(s^2/k^2)$ 关于 $\delta$ 求导所得。下文构造间距 $O(\epsilon)$ 的可行对，所以任一极小记录对都趋于唯一相干公共记录。斜率变化为 $O(\epsilon)$，乘以趋零的端点和偏差只给出 $o(\epsilon)$。于是
+$$
+ v\le g(k)q+h\lambda+o(1),\qquad
+ q=(S_L-S_H)/\epsilon,\qquad v=(x_{L,2}-x_{H,2})/\epsilon .
+$$
+这里用 $\min(0,fS_L+c_L\lambda\epsilon)\le
+g(S_L+c_L\lambda\epsilon/f)$，斜率用当期值，截距项取极限。有限概率差与统一展开仍给出归一化响应差有界。两条仿射下界为 $a_e(d_e-q/2)$ 和 $a_m(d_m-gq-h\lambda)$。消去 $q$ 并用间距非负得到所示下界。
+
+令低路线中间安装平方坐标为 $(1/2,0,1/2)$，两端安装在各自设置轴与中间安装张成的平面上，与相应设置轴夹角为 $\pi/4+\delta$。它们达到漂移上限，两个端点响应同为 $x_L=k^2\sin^2(\pi/4+\delta)=s(k)^2-c_L\lambda\epsilon/(2f)+o(\epsilon)$。高路线两端取共同响应 $x_L-\epsilon q_\lambda/2$，用上一节的大圆构造在扰动后的上限下实现最小中读数。取
+$$
+ q_\lambda=\frac{a_e d_e-a_m(d_m-\lambda h)}{a_e/2-a_mg},
+$$
+三处归一化概率差趋于两条仿射下界的交点。这给出 $\lambda\le\lambda_*$ 时匹配的上界，并为任意固定 $\lambda$ 给出一对间距 $O(\epsilon)$ 的记录。
+
+当 $\lambda>\lambda_*$ 时，刚才的低路线安装可精确匹配。用端点共同响应 $x$ 和中间响应 $y$ 参数化高路线的对称安装。取中间轴平方坐标 $(y/2,1-y,y/2)$，在各端平面上把与设置轴的夹角取为 $\arcsin\sqrt{x}$。在临界高路线安装附近，此参数化光滑。它的两个不同有限概率给出映射 $(B(x),B(y))+R(x,y)$，且该邻域内 $\|R\|_{C^1}=O(\epsilon)$。矩阵对数展开中的反对称项 $N\theta_1 A$ 及其一阶导数由有界的标定量 $Nm\theta_1$ 控制，余下对数项乘以 $N$ 后在 $C^1$ 意义下为 $O(\epsilon)$，由矩阵指数的光滑性即得该估计。迹公式关于两个横向平方坐标对称，所以两个端点概率一致。
+
+固定低路线读数对 $p_L$，用 $(B^{-1},B^{-1})$ 作用于 $p_L-R(x,y)$ 来解匹配。由于该邻域内 $B$ 的导数一致大于零，所得映射在以 $(x_L,k^2)$ 为中心、充分大的 $O(\epsilon)$ 球内是压缩映射。其不动点满足 $x=x_L-\epsilon d_e+o(\epsilon)$、$y=k^2-\epsilon d_m+o(\epsilon)$。在此邻域，中间安装与各端点设置轴的角度大于对应的端点夹角，故漂移上限恰等价于扰动后 $y\ge2G(x)$。不动点的松弛量为
+$$
+ y-2G(x)=h(\lambda-\lambda_*)\epsilon+o(\epsilon)>0 .
+$$
+两种允许安装的三个读数因此精确匹配。紧性保证首次碰撞上限取到，安装集合关于漂移上限的单调性允许用 $\lambda_*$ 两边任意固定偏移夹逼。在名义偏移 $\lambda=\lambda_*$，归一化间距趋于零。

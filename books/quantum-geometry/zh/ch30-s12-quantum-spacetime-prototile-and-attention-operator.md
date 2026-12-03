@@ -122,7 +122,18 @@ $$
 | **双侧旋子门统计解剖** | $64 = 32 + 32$（$\frac{1}{2} + \frac{1}{2}$） | $\mathbf{L}_\alpha\overline{\mathbf{R}}_\beta \bmod 4$ 与 $\Psi + (-1)^m\Psi$ | $32$ 玻色整格相融门（偶穿喉）$+$ $32$ 费米半旋门（奇穿喉） |
 | **六素数费米占据解剖** | $64 = 2^6 = \lvert\operatorname{SqFree}(30{,}030)\rvert$ | $\{c_p, c_p^\dagger\} = \mathbf{1},\; c_p^2 = 0$（$p \in \mathcal{P}_3$） | 禁止 $p^2$ 双占据，将费米激发排入六素数无缺口刚性槽 |
 
-下面在第三张预设实验卡中对比克莱因喉道奇偶穿行下的 $720^\circ$ 玻色相融与 $360^\circ$ 费米泡利排斥：
+下面**原胞的哪一种读数保留了罗宾余量？（手工推导）** 在实验卡中，一帧提交的地址 $d$ 选中密度矩阵的第 $1+\lfloor d/8\rfloor$ 行、第 $1+(d\bmod8)$ 列。试从标准八分胞出发，第一帧分别走四进制字 `111` 和 `222`，第二帧同走 `000`。交换第二、三条坐标轴便把一条路径的无向球面三角形映到另一条。第一帧提交的数字 $21=(010101)_2$ 和 $42=(101010)_2$ 正好交换了行列索引，读到 $\rho_{36}(\eta)$ 与 $\rho_{63}(\eta)$。本节整振幅制备及去相干后的矩阵都是实对称的，因此任取同一制备和同一 $\eta$，第一帧的数值相等；第二帧又同读 $\rho_{11}(\eta)$。
+
+保留 §30.8 的历史寄存器，从 $h=1$ 起每帧写入 $h\gets64h+d$。两条路径依次给出 $5440=64(64+21)=2^6\cdot5\cdot17$ 和 $6784=64(64+42)=2^7\cdot53$。按 [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) 计算除数比，有
+
+$$
+D(5440)=\frac{127}{64}\frac65\frac{18}{17}>\frac52,
+\qquad D(6784)=\frac{255}{128}\frac{54}{53}<\frac94.
+$$
+
+罗宾尺子 $e^\gamma\ln\ln n$ 又随 $n$ 严格递增，因此 $R(6784)-R(5440)>1/4$。这里每帧的矩阵元数值和末端原胞的无向形状都相同。决定两个余量之差的地址信息保存在有序的角胞标签中。
+
+在第三张预设实验卡中对比克莱因喉道奇偶穿行下的 $720^\circ$ 玻色相融与 $360^\circ$ 费米泡利排斥：
 
 ::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="klein-throat-parity-boson-fermion-split" height="540"}
 **克莱因瓶喉道奇偶选择门：$720^\circ$ 玻色无阻相融对比 $360^\circ$ 费米泡利排斥实验卡（`klein-throat-parity-boson-fermion-split`）。** 切换穿喉次数 $m$ 的奇偶档位：偶数档 $m = 2$（$720^\circ$ 双圈归位 $+1 \to -1 \to +1$）在青色相干环上演示同态波包对称相融 $\operatorname{kleinChannelFuse}(5, 2) = 10$；奇数档 $m = 1$（$360^\circ$ 莫比乌斯翻面 $+1 \to -1$）在品红色反相节点处触发泡利相消 $\operatorname{kleinChannelFuse}(5, 1) = 0$，将费米激发逐一分流至六根紫色连续素数寄存器柱 $\{2,3,5,7,11,13\}$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff) 与 [`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）。

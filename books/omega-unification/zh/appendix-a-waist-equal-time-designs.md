@@ -65,12 +65,10 @@ $$
 
 在实际切平面极限中令 $R=r_0$，以 $M,U$ 表示经向和纬向总位移的幅度除以 $\epsilon$。则
 $$
-\begin{aligned}
-M&=|A\cos\theta+C\sin\theta|/\sqrt2,\\
+\begin{aligned} M&=|A\cos\theta+C\sin\theta|/\sqrt2,\\
 U&=R\sqrt{B^2+(C\cos\theta-A\sin\theta)^2},\\
 T&=\sqrt{A^2\cos^2\theta/2+R^2A^2\sin^2\theta}
-   +RB+\sqrt{C^2\sin^2\theta/2+R^2C^2\cos^2\theta}.
-\end{aligned}
+   +RB+\sqrt{C^2\sin^2\theta/2+R^2C^2\cos^2\theta}. \end{aligned}
 $$
 这里 $T$ 是三腿内在总长除以 $\epsilon$ 的极限。
 
