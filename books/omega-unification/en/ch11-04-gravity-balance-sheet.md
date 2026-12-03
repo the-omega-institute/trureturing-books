@@ -82,6 +82,23 @@ Suppose Questions 1 and 4 share the original five fermion towers, nine periodic 
 
 On the side of **non-circular first-principles derivation**, however, the original core problem remains open in full:
 
+## Can two arc moments determine the massless spectral weight? {#ou-octant-spectral-residue}
+
+`MODEL / ARGUED` In open problem Q4.2, the weight of a massless pole in the long-range response is one input to a gravitational coupling. Consider a finite measurement first. On a rational projective quaternion $[w:x:y:z]$, read its fidelity to the identity anchor, $y_*=w^2/(w^2+x^2+y^2+z^2)$. In this comparison model set $y_*=1/(1+u)$, where $u$ is squared mass in unification units. A positive measure $\sigma$ on $K=\{1\}\cup[1/5,1/2]$ has known total weight $B$ and massless weight $a=\sigma(\{1\})$. Write $m_j=\int y_*^j\,d\sigma$. For the response $f(s)=\int s y_*/(1+(s-1)y_*)\,d\sigma$, its value and first derivative at $s=1$ are $c_0=m_1$ and $c_1=m_1-m_2$.
+
+Apply a single bilateral gate from §38.18 to the identity seed and keep the outputs in $K$. The only retained fidelities are $1/4$ and $1$, so $a=(4m_1-B)/3$. With equal gate weights, 40 of the 64 gates survive and eight of those give $1$, for a normalized massless weight of $1/5$. Allowing more rational arcs changes what the instrument can resolve. The table gives two preparations of unit total weight. Each column lists counts on a uniform register of size 169.
+
+| Rational projective state | Fidelity | Preparation A | Preparation B |
+| --- | --- | ---: | ---: |
+| $[1:2:0:0]$ | $1/5$ | 0 | 65 |
+| $[7:9:3:1]$ | $7/20$ | 160 | 0 |
+| $[1:1:0:0]$ | $1/2$ | 0 | 104 |
+| $[1:0:0:0]$ | $1$ | 9 | 0 |
+
+Both columns give $(m_1,m_2)=(5/13,11/65)$, yet their massless weights are $9/169$ and zero. From exact $B,c_0,c_1$, the smallest possible worst-case absolute error in $a$ over all of $K$ is $9B/338$. A further measurement separates these two columns. At $s=2$, for example, their responses differ by $2/351$. [Sharp bounds and preparation proof](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7364539411)
+
+`CERT` Use the indicated preparation on the two-detour event of the four-tick clock in Chapter 15, independently drawing a register slot. On all other seeds give both models the same normalized background. Even an observer told the prime-power seed obtains identical conditional mean readings $c_0,c_1$ in the two models. Averaging over the $\Lambda(n)/n$ weights gives a massless-weight difference of $9p_2/169$. It equals $0.00479996792191\ldots$ at $X=5000$ and exceeds $0.00478731$ at every $X\ge10^{12}$ by the frozen classical RH remainder bound on $p_2$ in Chapter 15. This experiment retains two expectations. An instrument measuring fidelity on each individual preparation can see the different supports directly. Converting such a residue to Newton's constant would also require the physical spectrum and its normalized coupling to a conserved source from the same microscopic dynamics. [Four-tick preparation](ch15-s05-s02-prime-octant-records.md#ou-octant-return-clock) · [Conserved-source response](ch10-regge-gravity-and-spin2.md#sec-ch10-propagator-slices) · [Rational and arithmetic replay](https://github.com/the-omega-institute/trureturing-books/blob/926dc3c87b8cfe53485c4c46ea940148e99c8fdc/books/omega-unification/replay/prime-octant-log-clock.py)
+
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="Non-Circular Derivation of Covariant Lorentzian Gravity, Newton's Constant, and Dark Energy"}
 Starting solely from the single minimal-arc master connection and one discrete partition function—without inserting a bare Regge action by hand, specifying an external area unit $A_*$, appending hundreds of hand-graded gauge singlets, tuning a proper-time cutoff $Q$, or postulating an equal-depth tree-level Higgs potential:
 

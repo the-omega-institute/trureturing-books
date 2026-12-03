@@ -275,6 +275,16 @@ $$
 
 All these primes are $3$ modulo $4$, which rules out the twelve deficits. The numerator $(-6135,10000,10320)$ satisfies the same sphere equation and congruences and gives $W=46775=3D-100$. The cosine of the nearest-endpoint angle is thus $46775/46875$ in the off-axis direction, strictly below the south pole's $46821/46875$. The polar vertex comparison establishes that this angle is the global maximum.
 
+Write $F_\delta(L)=\delta(6\cdot5^L-\delta)$ and let $\ell_\delta$ denote the prime listed above for each deficit $\delta$. The valuations for $\delta=28,36,44,84,92$ are constantly $1,3,1,1,1$, respectively, at every depth. The other seven valuations are all $1$ at $L=6$. Define the set of depths preserving all twelve original valuations by
+
+$$
+S=\{L\in\mathbb Z_{\ge0}: v_{\ell_\delta}(F_\delta(L))=v_{\ell_\delta}(F_\delta(6))\ \text{for every }\delta\in\{4,12,\ldots,92\}\}.
+$$
+
+For the other seven deficits, $\ell_\delta\nmid6\delta$, so these equalities require $5^L\equiv5^6\pmod{\ell_\delta}$. The orders of $5$ modulo the primes $\ell=7,11,19,31,347,919$ are $6,5,9,3,346,459$, respectively, with least common multiple $B=794070$. Thus every depth in $S$ has the form $L=6+kB$ ($k\in\mathbb Z_{\ge0}$). Each order is multiplied by $\ell$ modulo $\ell^2$. Since $\ell\nmid B$, $5^B\equiv1+c_\ell\ell\pmod{\ell^2}$ with $\ell\nmid c_\ell$. Consequently $F_\delta(6+kB)/\ell_\delta$ modulo $\ell_\delta$ is affine in $k$ with nonzero slope. Each varying valuation exceeds $1$ in exactly one residue class of $k$ modulo its prime and equals $1$ in the remaining classes. For deficits $20$ and $76$ the excluded classes are $k\equiv5,3\pmod7$, respectively.
+
+Set $M=B\cdot7\cdot11\cdot19\cdot31\cdot347\cdot919$. By the Chinese remainder theorem, $S$ consists of exactly $5\cdot10\cdot18\cdot30\cdot346\cdot918$ residue classes modulo $M$ (including $L\equiv6\pmod M$). Its natural density among all positive integer depths is $10800/14462754229$. All twelve valuations on $S$ are odd, excluding all twelve deficits. Thus the set of depths at which every single-seed endpoint satisfies $\delta\ge100$ has lower natural density at least this value. Along $S$, the fixed cap centered at $(-1,2,2)/3$ gives $\rho_L\ge2\arcsin\sqrt{50/(3D)}$, hence $\limsup_{L\to\infty}\sqrt{5^L}\,\rho_L\ge\sqrt{200/3}>2\sqrt{13}$, the largest asymptotic constant among the four residue-class bounds below.
+
 When $L\equiv1\pmod4$, use the rational cap center $t_0=R_r(\mathbf e_1)=(1,2,-2)/3$ with $r=1+i+j$. Pad each sequence to length $L$ by first applying axial turns that fix the seed. Its integer quaternion product $q$ then has squared norm $D$ and $q\equiv1\pmod2$. Write $\bar r q=s_0+s_1i+s_2j+s_3k$, of squared norm $3D$ and with coordinates of parity odd, odd, odd, even. Since $L$ is odd, $3D\equiv7\pmod8$, so $s_2^2+s_3^2\equiv5\pmod8$. The identity $t_0\cdot R_q(\mathbf e_1)=\mathbf e_1\cdot R_{\bar r q}(\mathbf e_1)$ gives a dot-product deficit of $2(s_2^2+s_3^2)/(3D)$, at least $10/(3D)$.
 
 These open caps contain no endpoints and give the single-seed covering bound for every $L\ge1$.
@@ -324,7 +334,22 @@ Thus $\tan^2(\rho_L/4)=a/(1-a)\le\varepsilon_L$, giving the stated bound. At zer
 
 The bound is asymptotic to $4\sqrt2\,5^{-L/4}$ radians. At $L=5$ it is about $42.84^\circ$, guaranteeing an improvement on the pure Clifford cage radius of $54.74^\circ$. The finite certificate shows that FILL already improves on that radius at $L=2$.
 
-**Asymptotic question (OPEN).** The distances to the displayed target above give lower bounds of order $5^{-L/2}$ for both covering radii. An all-depth formula for the single-seed radius and its farthest directions remains open here, as do the sharp decay exponents for both sets.
+**A fixed seed and a uniform target** (manual derivation). Fix any seed $x$ and let $\Delta_L(x,y)$ be the smallest angle from $y$ to an endpoint reached from $x$ in at most $L$ turns of the six $p=5$ rotors. Write $\mu$ for normalized sphere area and let $A$ be the open cap about $x$ with angular radius $r\in(0,\pi)$, and area $m=\sin^2(r/2)$. If $\Delta_L(x,y)\ge r$, every word term in $P1_A(y)$ vanishes because rotations preserve angles and words of length at most $L$ are closed under inversion. The coefficients can have either sign. Since $P1=1$, we have $P(1_A-m)(y)=-m$. The spectral bound gives $\|P(1_A-m)\|_2^2\le\varepsilon_L^2m(1-m)$. Chebyshev's inequality bounds the missed area. Summing the cap areas about the endpoints and using the count bound $|B_L^{(5)}|=(3\cdot 5^L-1)/2$ gives the other estimate.
+
+$$
+\mu\{y:\Delta_L(x,y)\ge r\}\le\varepsilon_L^2\frac{1-m}{m},
+\qquad
+\mu\{y:\Delta_L(x,y)<r\}\le\frac{3\cdot 5^L-1}{2}\,m .
+$$
+
+For example, at the filling card's $L=3$, the targets missed at angular tolerance $r=30^\circ$ occupy at most $125(7+4\sqrt3)/3969<44\%$ of the sphere. For small $r$, $m\sim r^2/4$. For any $\eta>0$ and $L\ge2$, set $w_L=\sqrt{L(\log L)^{1+\eta}}$. Use $r=5^{-L/2}w_L$ in the first bound and $r=5^{-L/2}/w_L$ in the second. Both exceptional areas are $O(w_L^{-2})$, which is summable over $L$. By the Borel–Cantelli lemma, for almost every $y$ the distance eventually lies between these two radii. Exactly reachable targets form a countable set of area zero. Thus, for each fixed $x$,
+
+$$
+\lim_{L\to\infty}\frac{-\log\Delta_L(x,y)}{L\log 5}=\frac12
+\qquad\text{for almost every }y.
+$$
+
+**Worst-direction asymptotic question (OPEN).** The single-seed covering radius is $\max_y\Delta_L(x,y)$. The distances to the displayed target above give lower bounds of order $5^{-L/2}$ for both covering radii. An all-depth formula for the single-seed radius and its farthest directions remains open here, as do the sharp decay exponents for both sets.
 :::
 
 The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.
