@@ -156,6 +156,12 @@ $$
 
 模型在第三层采用[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)的子午截面反射，把内缩尺度翻转为外扩尺度并重新编号。冻结的 Schwarzschild 喉道反演是一个独立的等距例子。若要在新标架中保持原球面读数，以选中胞的三个有序顶点为矩阵 $B$ 的列，将新坐标 $u$ 送回 $Bu/\|Bu\|$ 并传递取向。沿角胞 $000$ 的格拉姆行列式 $1/100$ 可用这一映射复算，直接换成标准八分球度量则得到 $1$。见[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)及[重置的计算](https://github.com/the-omega-institute/trureturing-books/pull/6631)。
 
+**ARGUED** 若从标准基射线出发，每帧都选中心地址 333 并继承度量，同一个素数会在哪些帧出现在两条不同顶点射线的内积平方中？在第 $k\ge1$ 个整帧，取 §30.8 的全中心格拉姆矩阵，代入深度 $L=3k$。对角元为 $N_k=(64^k+2)/3$，非对角元为 $N_k-1$。两者互素，故归一化内积平方的最简分母为 $N_k^2$。对 $p\ge5$，整除 $N_k$ 等价于 $2^{6k-1}\equiv-1\bmod p$。所以 $p$ 能出现当且仅当 $\operatorname{ord}_p(2)=2s$ 且 $\gcd(s,6)=1$，出现的帧恰为 $6k\equiv1\bmod s$。例如 11 每五帧出现一次，而 $11^2$ 首次整除 $N_k$ 要到第 46 帧。平方分母中的估值相应加倍。[全中心格拉姆矩阵](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3) · [素数幂的周期与估值](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7375776987)
+
+**ARGUED** 按大小枚举全部素数，至少在一帧出现者的极限比例为 $35/192$。对 $p\ge5$，把阶分别被 $2,4,6,12$ 整除的指示函数按 $+,-,-,+$ 合并，恰好选出上述半阶。Moree 定理 2 给出的四个无条件素数密度依次为 $17/24,5/12,17/64,5/32$。若相关分圆与根式扩张的 Dedekind ζ 函数满足广义黎曼猜想，Moree 定理 3 给出截至 $X$ 的计数为 $(35/192)\operatorname{Li}(X)+O(\sqrt X\,\log^3 X)$。 [Moree 定理 2、3](https://arxiv.org/pdf/math/0407421v1#page=2) · [密度代入](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7375810845)
+
+**CERT** 在同一全 333 路径上，对全部 $p\le10^6$ 判定是否存在整帧 $k\ge1$。78,498 个素数中，用模幂求得 78,497 个奇素数的乘法阶，判得其中 14,273 个会出现。计入每个正帧都出现的素数 2，共 14,274 个。 [素数筛、降阶与首帧复算程序](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7375810845)
+
 ::: {.definition #def-ch30-lmax-three-throat-renormalization-cycle title="八分球五重 L_max = 3 本原停机锁与克莱因喉道四拍重整呼吸模型（MODEL）"}
 **八分球停机—克莱因喉道重整模型** $\mathfrak{R}_{L_{\max}=3}$（标为 **`MODEL`**）在单枚八分球信息原胞 $\mathcal{E}_{1/8}$ 上规定以下三条耦合演化律：
 
