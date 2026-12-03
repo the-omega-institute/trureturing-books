@@ -137,6 +137,32 @@ $$
 \min\left\{\Lambda W^2,\ \varepsilon+\frac{\Lambda W^2}{(N+1)^2}\right\}.
 $$
 
+## 一段直行与两段正交折行分别测到什么？ {#ou-forward-clock-direct-broken-local}
+
+`MODEL / ARGUED` 在规则子午面取 $s=(x+\varphi)/2$、$t=(x-\varphi)/2$，两条正坐标轴互相正交，而且都向前。把局部钟写成连续的正齐次速率 $F(q,v)$，沿路线积分。记 $A=F(q,e_s)$、$B=F(q,e_t)$，并设两条轴的时率为 $C^1$。从同一点出发，比较沿 $v=ae_s+be_t$ 直行与先走 $s$ 腿再走 $t$ 腿的折行，两条路线的位移都是 $hv$，且 $a,b>0$。
+
+当两条路线的差为 $o(h)$ 时，除以 $h$ 并令 $h$ 趋零，得到 $F(q,v)=aA(q)+bB(q)$。在每个点、每个正向方向上都满足这个条件，钟就沿整个正向锥积分一形式 $A\,ds+B\,dt$。此时直行减折行的二阶项是 $-ab h^2 K(q)/2$，其中 $K=\partial_s B-\partial_t A$。若差还是 $o(h^2)$，矩形上便有端点势 $T$，满足 $dT=A\,ds+B\,dt$。不同地点的局部时率可以不同，每条同端点路线的总读数都是 $T(q_{\rm end})-T(q_{\rm start})$。
+
+平直时空的固有时可以区分直行与折行。令 $\tau=s+t$、$\xi=\nu(s-t)$，其中 $0<\nu<1$，令光速为 $1$。两条坐标腿都是未来向类时的，两种折行的固有时都是 $h\sqrt{1-\nu^2}(a+b)$。同端点的直行固有时为 $h\sqrt{(a+b)^2-\nu^2(a-b)^2}$，在 $a,b>0$ 时严格更长。
+
+### 两种尺度能否分开方向误差与时钟曲率？ {#ou-forward-clock-direct-broken-two-scales}
+
+`MODEL / ARGUED` 固定一个方向 $v=ae_s+be_t$，令 $G(q,v)=F(q,v)-aA(q)-bB(q)$。设 $A$、$B$ 与 $F(\,\cdot\,,v)$ 的空间一阶导数均有 Hölder 指数 $\alpha\in(0,1]$，半范数由 $L$ 控制。把共用端点改为 $q\pm hv/2$，记直行减同顺序折行的差为 $D_h$。直行以 $q$ 为中心，$s$ 腿中点相对 $q$ 偏移 $-hb e_t/2$，$t$ 腿中点偏移 $ha e_s/2$。把各段的泰勒展开沿路径积分，有
+$$
+D_h=hG(q,v)-\frac{ab}{2}h^2K(q)+O(Lh^{2+\alpha}).
+$$
+
+当每次比较的绝对误差至多为 $\eta$ 时，用两次报告 $\widetilde D_h$、$\widetilde D_{h/2}$ 构造
+$$
+\begin{aligned}
+\widehat G&=\frac{4\widetilde D_{h/2}-\widetilde D_h}{h},\\
+\widehat K&=\frac{4(2\widetilde D_{h/2}-\widetilde D_h)}{ab h^2}.
+\end{aligned}
+$$
+两个误差分别为 $O(Lh^{1+\alpha}+\eta/h)$ 和 $O(Lh^\alpha+\eta/h^2)$，常数可依赖固定方向。下界所用模型将相同的半范数界施于所有归一化方向。只要规则坐标区容得下 $h=(\eta/L)^{1/(2+\alpha)}$ 的路线，误差可同时降到 $O(L^{1/(2+\alpha)}\eta^{(1+\alpha)/(2+\alpha)})$ 和 $O(L^{2/(2+\alpha)}\eta^{\alpha/(2+\alpha)})$。
+
+两个误差量级都可以达到下界，即使允许随机、自适应地比较任意正向路线。取基准时率 $C(a+b)$，其中 $C$ 足够大，使扰动后的时率保持正值。在 $q$ 周围半径 $r$ 的圆盘加上正负两种扰动，振幅为 $cLr^{1+\alpha}$。检测 $G$ 时，扰动乘上一个关于方向的光滑因子，在两条轴上取零，在受测方向取一。检测 $K$ 时，扰动乘上轴线性因子 $a$，并令空间扰动函数在中心的 $t$ 导数为 $1/r$。因 $s+t$ 沿正向路线单调，路线在支撑区内的 $s+t$ 总增量至多为 $2\sqrt{2}r$。取 $r$ 为 $(\eta/L)^{1/(2+\alpha)}$ 的一小固定倍数，所有报告都能在误差允许范围内返回基准读数。两个扰动符号给出同一读数序列，却使被估计量相差上述量级。
+
 ## 带误差的直角折行怎样测量局部环流？ {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` 沿用[极小圆弧体正则截面的直角路线](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock)。设前向钟按一形式 $\omega=A\,dx+B\,d\varphi$ 积分，$K=B_x-A_\varphi$ 在坐标距离下的 Lipschitz 常数至多为 $L>0$。每次试验返回同端点的一折路线减去两折路线的读数，绝对误差至多为 $\delta>0$。每次误差可在此界内任取。

@@ -137,6 +137,32 @@ $$
 \min\left\{\Lambda W^2,\ \varepsilon+\frac{\Lambda W^2}{(N+1)^2}\right\}.
 $$
 
+## What do a direct segment and two orthogonal legs measure? {#ou-forward-clock-direct-broken-local}
+
+`MODEL / ARGUED` On the regular meridian section let $s=(x+\varphi)/2$ and $t=(x-\varphi)/2$. The positive coordinate axes are orthogonal and both point forward. Let the local clock integrate a continuous positively homogeneous rate $F(q,v)$. Write $A=F(q,e_s)$ and $B=F(q,e_t)$ and suppose both axis rates are $C^1$. Compare the direct segment in direction $v=ae_s+be_t$ with the route that takes the $s$ leg first and the $t$ leg second. Both routes have displacement $hv$, with $a,b>0$.
+
+If the difference is $o(h)$, dividing by $h$ and taking $h$ to zero gives $F(q,v)=aA(q)+bB(q)$. When this holds at every point and in every forward direction, the clock integrates the one-form $A\,ds+B\,dt$ throughout the forward cone. The second-order term of direct minus broken time is then $-ab h^2 K(q)/2$, where $K=\partial_s B-\partial_t A$. If the difference is also $o(h^2)$, the rectangle has an endpoint potential $T$ with $dT=A\,ds+B\,dt$. The local rates can vary from place to place. Every route between the same endpoints reads $T(q_{\rm end})-T(q_{\rm start})$.
+
+Flat-spacetime proper time distinguishes the direct segment from the broken route. Put $\tau=s+t$ and $\xi=\nu(s-t)$ with $0<\nu<1$, in units where light speed is one. Both coordinate legs are future timelike, and the two orders have proper time $h\sqrt{1-\nu^2}(a+b)$. The direct segment has proper time $h\sqrt{(a+b)^2-\nu^2(a-b)^2}$, which is strictly larger for $a,b>0$.
+
+### Can two scales separate directional error from clock curvature? {#ou-forward-clock-direct-broken-two-scales}
+
+`MODEL / ARGUED` Fix a direction $v=ae_s+be_t$ and put $G(q,v)=F(q,v)-aA(q)-bB(q)$. Suppose the spatial first derivatives of $A$, $B$ and $F(\,\cdot\,,v)$ are Hölder with exponent $\alpha\in(0,1]$ and seminorm bounded by $L$. Center the common endpoints at $q\pm hv/2$ and let $D_h$ be the direct time minus the same ordered broken time. The direct segment is centered at $q$, while the centers of the $s$ and $t$ legs are displaced by $-hb e_t/2$ and $ha e_s/2$. Integrating their Taylor expansions yields
+$$
+D_h=hG(q,v)-\frac{ab}{2}h^2K(q)+O(Lh^{2+\alpha}).
+$$
+
+With absolute error at most $\eta$ per comparison, use the two reports $\widetilde D_h$ and $\widetilde D_{h/2}$ to form
+$$
+\begin{aligned}
+\widehat G&=\frac{4\widetilde D_{h/2}-\widetilde D_h}{h},\\
+\widehat K&=\frac{4(2\widetilde D_{h/2}-\widetilde D_h)}{ab h^2}.
+\end{aligned}
+$$
+Their errors are $O(Lh^{1+\alpha}+\eta/h)$ and $O(Lh^\alpha+\eta/h^2)$, with constants allowed to depend on the fixed direction. Where the regular chart admits routes with $h=(\eta/L)^{1/(2+\alpha)}$, the errors are $O(L^{1/(2+\alpha)}\eta^{(1+\alpha)/(2+\alpha)})$ and $O(L^{2/(2+\alpha)}\eta^{\alpha/(2+\alpha)})$ simultaneously.
+
+Both rates have matching lower bounds even with the same seminorm bound on every normalized direction and randomized adaptive comparisons of arbitrary forward routes. Choose a baseline rate $C(a+b)$ large enough to keep both perturbed rates positive, and perturb it by a smooth bump of either sign and amplitude $cLr^{1+\alpha}$ in the disk of radius $r$ around $q$. For $G$, multiply the bump by a smooth directional factor that vanishes on both axes and equals one at the tested direction. For $K$, use the linear factor $a$ and a spatial bump with $t$ derivative $1/r$ at its center. Because $s+t$ is monotone along a forward route, its total increase within the support is at most $2\sqrt{2}r$. Taking $r$ to be a small fixed multiple of $(\eta/L)^{1/(2+\alpha)}$ allows every comparison to return the baseline reading within the error tolerance. The two signs produce the same reports and give target values separated by the stated error orders.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
