@@ -64,6 +64,24 @@ $$
 
 括号内第一项来自锚点的读数误差。$M=2$ 时，代入 $I_2=\pi/2$ 与 $\beta_1=1/z_1^2$，该常数等于 $8/(\pi z_1^2)$。这里固定重数上界 $M$ 与深度比例，并在原始系数读数上衡量误差。[误差放大的精确常数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
 
+**怎样选择深度比例。** 在一个锚点与 $M-1$ 个两两不同的正深度比例 $z_i\in(0,1]$ 所组成的取样方案中，放大率的最小首项常数是
+
+$$
+\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}\,2^{M-1}(1+\cos(\pi/M))^M.
+$$
+
+设 $a=\cos((M-1)\pi/M)$，唯一的最优正比例集合为
+
+$$
+\left\{\frac{\cos(j\pi/M)-a}{1-a}:0\le j\le M-2\right\}.
+$$
+
+例如 $M=3$ 时选 $2/3$ 与 $1$，取样正深度为 $2t/3$ 与 $t$。这里给定支撑上界 $M$，各原始读数使用同一个绝对误差上界，并在固定比例的方案中最小化 $t\downarrow0$ 的极限。有限 $t$ 的最优值以及比例随 $t$ 变化的情形需要另作估计。[最优锚定放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification)
+
+取次数至多为 $M$ 且满足 $P'(0)=0$ 的多项式 $P$。在正节点插值 $(P(X)-P(0))/X^2$，读取 $X^{M-2}$ 的系数，得到 $[X^M]P=\sum_i\beta_i(P(z_i)-P(0))$。切比雪夫多项式 $P(X)=T_M(a+(1-a)X)$ 满足 $P'(0)=0$，在 $[0,1]$ 上取值于 $[-1,1]$，最高次系数为 $2^{M-1}(1-a)^M$。代入插值恒等式便给出放大因子的下界。取到等号要求每个正节点都满足 $|P(z_i)|=1$。这样的正节点恰有 $M-1$ 个，正是上面给出的集合。
+
+在该集合中按递增顺序编号，$P(z_i)$ 与 $\beta_i$ 的符号均为 $(-1)^{M-1-i}$。为核对锚点符号，取 $Q(X)=\prod_i(z_i-X)$。多项式 $Q(X)(Q(0)-Q'(0)X)$ 的一次项为零，在锚点取正值，在每个正节点都为零。由 $Q'(0)<0$，其最高次系数的符号为 $(-1)^{M-1}$。再用同一插值恒等式，得 $-\sum_i\beta_i$ 与 $P(0)$ 也同为此符号。因此所有项同时取到绝对值上界。[切比雪夫三角公式](https://dlmf.nist.gov/18.5.E1)
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
@@ -81,6 +99,14 @@ $
 (b-a)(c-a)(c-b)\bigl[ab+ac+bc-(a+b)(a+c)(b+c)\bigr].
 $
 因此，方括号内非零恰是全部非负权重可由三个精确读数区分的条件。取原参数 $26/79,13/22,52/53$，则 $(a,b,c)=(26,39,52)/105$，方括号中的两个三元式同为 $4394/11025$。此时非零核向量的正部和负部给出两组不同的非负权重，三个读数相同，允许总质量变化。[三个取样点的判据](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
+
+**给定三个取样点的最深处。** 用 $0<t<a<b\le1$ 表示三个深度 $r$，记 $D(a,b,t)$ 为 $H$ 在这三个深度的插值多项式的二次项系数。令 $y=(1-\sqrt{1-a})/2$，$z=(1-\sqrt{1-b})/2$。当 $t$ 从左侧趋向 $a$ 时，$D(a,b,t)$ 的极限与 $y+2z-2(y+z)^2$ 同号。固定 $a,b$ 后，系数随 $t$ 递减，且在 $t\to0^+$ 时趋于 $+\infty$。上述极限严格为负的充要条件是
+
+$$
+y>\frac{1-4z+\sqrt{1+8z}}4.
+$$
+
+超过阈值时，恰有一个 $t\in(0,a)$ 使 $D(a,b,t)=0$。等于或低于阈值时，整个 $0<t<a$ 内系数均严格为正。让 $a$ 在 $(0,b)$ 中变化，坐标 $y$ 恰好取遍 $(0,z)$。把 $y=z$ 代入判号多项式得到 $z(3-8z)$，它严格为负恰当且仅当 $b>15/16$。因此给定最深处，存在奇异三点网格恰当且仅当 $15/16<b\le1$。在 $b=15/16$ 时，每组合法网格的系数均为正。这个分类适用于三个互异正深度和重数上界为三的权重。[固定最深处的分类](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification)
 
 **平移奇数点取样网格。** 设 $M\ge3$ 为奇数，固定偏移 $0=u_0<\cdots<u_{M-1}<1$，记 $b=1-u_{M-1}$。当 $0<t\le b$ 时，各点深度为 $r_i=t+u_i$，对应的正取样参数为 $k_i=(1-\sqrt{1-r_i})/(1+\sqrt{1-r_i})$。把 $H(r)=(1+\sqrt{1-r})^2/r^2$ 在这些深度处作 Lagrange 插值，记 $r^{M-1}$ 的系数为 $D(t)$。$M$ 个精确读数能确定支撑在 $\{1,\ldots,M\}$ 上的任意实权重，当且仅当 $D(t)\ne0$。在零点处，非零核向量的正部与负部给出一对碰撞，允许总质量变化。[平移网格的分类](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification)
 
