@@ -319,6 +319,8 @@ Start at $U_0,V_0$ and update the grid 1,800 times. Compute $T_5U,T_5V,T_{13}U$ 
 | $5$ | $2.72633614$ |
 | $13$ | $2.72567873$ |
 
+[Executable certificate for the lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
+
 **Upper-bound replay.** Start at $13$ and take $K=14000$. Before the final recursion, switch on the first $|L|\ge\widehat C_5 h$, where $h$ queries remain and $L$ includes the clean increment. The intervals give $s>1/2$, $|\alpha|<\beta$, $\widehat C_5+\beta<2\Delta$, and $\delta_*=(1-s)\widehat C_5-C_{13}>0$. At crossing the tilt weight for the $13$ error is at most $e^{-(1-s)\widehat C_5 h}$. The $5$ error is bounded by $e^{-\widehat C_5 h}$ with tilt weight at most $e^{s(\widehat C_5 h+\widehat C_5+\beta)}$. Each of the two crossing intervals contains at most two lattice points. At fixed $h$, Stirling’s formula bounds the normalized tilted mass at a lattice point by $1+o(1)$, and $\sum_z q_z\le1$. The geometric sum over $h\ge K$ bounds the normalized early-switch cost by $16e^{s(\widehat C_5+\beta)-\delta_* K}/(1-e^{-\delta_*})<0.000025542$.
 
 For the final $k$ queries, use $\ell_{k,z,j}=x_1+v_z-k\alpha+j\Delta$ and $w=e^{\ell_{k,z,j}}$ for $-130\le j\le130$. Generate the two binomial laws from $B_{c,0}(0)=1$ and $B_{c,k+1}(i)=(1-c)B_{c,k}(i)+cB_{c,k}(i-1)$, with zero mass outside their support. Put $e_5(k)=\tfrac12\sum_i\min(B_{a_5,k}(i),B_{b_5,k}(i))$. The cost of using $5$ for the rest is $D_{k,z,j}=\min(1,w)+e_5(k)|1-w|$. Set $W_{0,z,j}=D_{0,z,j}$ and iterate
@@ -330,6 +332,8 @@ $$
 A failure preserves $j$ and a pass increments it. Force the switch at $j=130$ by using $D_{k,z,130}$. The cost $D_{k,z,j}$ is nondecreasing in both $w$ and $e_5(k)$. In binary64, take the next higher float after each nonnegative product and sum. For the sum of binomial masses one may instead multiply the round-to-nearest sum by $1+2^{-35}$ and round upward, covering sequential addition of at most 14,001 terms. At the upper endpoint of $w$, round the computation of $|1-w|$ upward as well.
 
 At $k=K$ sum $q_z e^{KC_{13}-s\ell_{K,z,j}}W_{K,z,j}$ over every point whose intervals allow $|\ell_{K,z,j}|\le \widehat C_5 K$. The points $j=-131,131$ already lie beyond opposite sides of the band, and $\ell_{K,z,j}$ increases with $j$. The two clean outcomes leave 86 and 87 terms, respectively, with upward sum below $3.017006054$. Adding the early-switch bound gives $F(x_1)<3.017032$.
+
+[Executable certificate for the upper bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
 
 Since the phases are dense, both ratios occur as subsequential limits of the original risk ratio. `OPEN` How tightly can the amplitude of $F/g$ over a whole period be enclosed? The next section gives one vote to each primitive slope in a growing height window.
 
