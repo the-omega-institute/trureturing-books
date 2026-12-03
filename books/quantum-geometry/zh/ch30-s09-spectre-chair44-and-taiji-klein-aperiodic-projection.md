@@ -141,6 +141,10 @@ $$
 
 迹 $7+1=8$ 与 [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 的八卦限计数形成对照。行列式 $\det(\mathbf M)=1$ 使两个特征根 $\mu_+=4+\sqrt{15}\approx7.872983$ 与 $\mu_-=4-\sqrt{15}\approx0.127017$ 的乘积为 $1$。$\boldsymbol{\Sigma}_{\mathrm{Klein}}$ 每步交换相对定向符号，两步后符号复原而层级已变，计数的主增长因子为 $\mu_+^2=31+8\sqrt{15}$。把两步分别比作 $360^\circ$ 与 $720^\circ$ 是 MODEL 读法。连续圆周提升和离散螺旋状态各有自己的定理（[@thm-ch30-spectre-klein-cut-project-double-cover-anchors]）。
 
+<a id="ch30-spectre-prime-stopping-frames"></a>
+
+**六位地址的到达类型。** `MODEL` 把 §30.10.1 的六位帧分成两个有序的三位槽号 $(u,v)$，依次在两层替换中选槽。$S$ 有七个 $S$ 槽和一个 $M$ 槽，$M$ 有六个 $S$ 槽、一个 $M$ 槽和一个空槽。以 $S$ 为根，登记数从 $1$ 起步。两槽都走通才把到达子胞当作新根，并按到达类型乘 $2$（$S$）或 $3$（$M$）。首次遇空就结束，登记数保持原值，终帧按完整六位字计数。若第一槽为空，八种预写的第二槽仍各算一个输入字。登记数 $N=2^p3^q$ 恢复两类到达次数 $p,q$ 和成功深度 $p+q$。两种成功次序 $SM$ 与 $MS$ 都可实现，并且都登记为 $6$。槽号接线只使用类型表。[六位帧的重置与停帧读数](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#ch30-spectre-single-port-stopping-readout) · [八槽接线表](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7371262918) · [两素数停帧登记](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7387882886)
+
 **保留九种子词的周期反例（手工推导）。** 克莱因条纹的滑移反射平方是非零平移。即使要求九种有序子词都可识别、每一步父子标架都反定向，拼砖仍可有平移周期。把实验的九条规则按槽序读作替换 $\sigma$，只在 $\Gamma$ 的规则中删去第三个空槽。[实验的 RULES](https://github.com/the-omega-institute/trureturing-books/blob/06e8efd21c3ff5129fdd334732e7b5353318fcad/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js#L374-L386)
 
 | 父类 | 子类词 |
@@ -443,7 +447,13 @@ Chair44 给出欧氏三维空间中独立的非周期拼砖结果。太极克莱
 
 令 $\theta=\{r\lambda\}$。深度 $d$ 处的 $M$ 指示位为 $\lfloor(d+1)\lambda\rfloor-\lfloor d\lambda\rfloor$。用 $\theta$ 和 $\{2\theta\}$ 代入这两个窗口的取整差，可得前 $63$ 个字母相同而第 $64$ 个不同的相位区间为 $[1-\delta,1-\delta/2)$，其中 $\delta=63\lambda-8=244-63\sqrt{15}$。由冻结声明 $\mathtt{riemannHypothesis}$，每个非平凡零点为 $\rho=1/2+i\gamma$，故固定底数 $X>1$ 有 $X^{i\gamma}=X^\rho/\sqrt X$。先从 $(T,2T]$ 内全部正零点中按重数均匀抽取一枚。考察二维环面上的 $(x/4096,\lambda x)\bmod1$。每个非零整特征 $(h,k)$ 的频率 $(h/4096+k\lambda)\log3$ 由 $\lambda$ 的无理性知非零。在固定频率处相减 $2T$ 与 $T$ 的兰道和得到 $O_{h,k}(T)$，除以该窗按重数计的零点数 $\sim T\log T/(2\pi)$ 就趋于零。Weyl 判据因而给出环面 Haar 分布。令 $v=x\bmod4096$，登记条件选取七个半区间 $[r_0-1/2,r_0)$，其中 $r_0=512,1024,\ldots,3584$。现在对该登记事件取条件律；其 Haar 概率为 $7/8192$。在各区间内，$\theta$ 等于第二坐标加上 $\lambda(r_0-v)$ 再模一，给定 $v$ 时仍均匀。各条边界的 Haar 测度为零，故在给定登记条件下，固定窗口的分开比例趋于 $\delta/2$。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [兰道相位和界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [区间计算与零点抽样推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366494865)
 
-沿正则喉环 $v=0$，$F_u$ 沿方位切向，$F_v$ 在径向与轴向的分量以同一比例系数乘上 $\cos(u/2)-2\sin(u/2)$ 和 $\sin(u/2)+2\cos(u/2)$，两式的平方和为 $5$。由 $F(u+2\pi,v)=F(u,-v)$，一圈后 $F_u$ 保持而 $F_v$ 反号，因此连续的单位法向 $n$ 反向，两圈后复原。与物理自旋 $1/2$ 的比较属于 MODEL。
+沿正则喉环 $v=0$，$F_u$ 沿方位切向，$F_v$ 在径向与轴向的分量以同一比例系数乘上 $\cos(u/2)-2\sin(u/2)$ 和 $\sin(u/2)+2\cos(u/2)$，两式的平方和为 $5$。由 $F(u+2\pi,v)=F(u,-v)$，一圈后 $F_u$ 保持而 $F_v$ 反号，因此连续的单位法向 $n$ 反向，两圈后复原。每圈读取一次法向符号，读数严格交替。
+
+**在路线转接处读法向（MODEL 算例）。** 给前述等时腰面路线共用一个定向法向标架，规定 $S$ 走一圈、$M$ 走两圈。每次转接只保留当前圈数的奇偶与此前 $62$ 个有序字母，并始终使用同一个二值编码。从均匀机械相位 $y\in[0,1)$ 与独立等概率的初始奇偶出发，每次转接把相位加 $\lambda$ 后模一。$62$ 字母记录中只有一个历史可接两种字母。从这里选 $S$，经 $63$ 步回到该历史，圈数奇偶反转。要求这条回路的每一步在两种初始奇偶下都翻转读数，便唯一确定编码，整体反号除外。
+
+这个编码只在分支处选 $M$ 时失去翻转。该相位区间的两种首次返回间隔为 $433$ 和 $496$ 步。连续翻转 $495$ 次的起始相位恰为 $[0,55-433\lambda)$，概率约为 $0.179\%$。若另一个编码在 $S$ 回路的一条带奇偶标记的边上失去翻转，则任意 $181$ 步内都会遇到这条边，因此它无法取得同样的概率。要求连续翻转 $496$ 次，最佳概率降为零。
+
+用同一正零点制备两个标记。沿用 $x=\gamma\log 3/(2\pi)$，取 $\beta=\lambda/(1+\lambda)$、$H=1-\beta$。在固定的相位零点下读出 $U=\{x/2\}$、$V=\{\beta x\}$。只登记 $h=\{V-\beta\{2U\}\}<H$ 的样本，取 $y=h/H$、初始奇偶 $\lfloor2U\rfloor$，随后由模型推进。按重数抽取 $(T,2T]$ 内的正零点，登记后的初态分布趋于上述均匀相位与独立等概率的奇偶。若只在制备时让第二标记有至多 $\epsilon<\beta$ 圈的圆周误差，保证通过登记并连续翻转 $495$ 次的极限条件比例为 $\max(55-433\lambda-2\epsilon/H,0)$，条件取于无误差时已登记的样本。与物理自旋 $1/2$ 的比较属于 MODEL。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [兰道相位和界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [零点计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [最优性与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387664196)
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="klein-solenoid-frustration-aperiodic-projection" height="540"}
 **克莱因瓶喉环的法向与有限螺壳。** 卡片在 $0^\circ$、$360^\circ$、$720^\circ$ 分别显示 $1$、$72$、$568$ 枚记号，舞台读数和完整实验室的曲线图在这三处给出法向点积 $+1,-1,+1$。四层螺壳各有 $1,8,63,496$ 枚记号，其位置由独立的绘图规则指定。完整实验室可在偶层青色、奇层品红且反向、层高相差 $0.045$ 的沃格尔螺壳与紫色同高方格间切换，同一相位的喉环和法向保持相同。

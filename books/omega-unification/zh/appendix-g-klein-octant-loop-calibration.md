@@ -75,6 +75,18 @@ $$
 
 `CERT` 另一个例子的**全部升元均有理且范数为一**。取 $A=(-1,1,1,1)/2$、$B=(1,1,1,1)/2$、$Q=(0,7,4,4)/9$ 以及 $Q'=Q(24-7i)/25=(49,168,68,124)/225$。两次实验的原始有序三角形都是 $e_2,e_1,(56,56,17)/81$。施加 $J$ 后，端点为 $e_1,e_2$，两枢轴分别为 $(56,56,17)/81$ 与 $(10696,48328,10625)/50625$。两行列式皆为 $289/6561$，故两次的时钟份额均为 $6272/6561$。相位斜率分别为 $17/193$ 和 $10625/109649$。即使全部升元均为有理单位四元数，原始有序三角形和这个时钟份额仍不足以确定输运相位。[单位升元复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
 
+## 原生 Hurwitz 门的角度精度
+
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law-detail"></a>[标量端口外的平均强度](appendix-g-native-clock-angles.md#angular-octant-hurwitz-angular-leakage-law-detail)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope-detail"></a>[逼近半强度的有理地址](appendix-g-native-clock-angles.md#angular-octant-hurwitz-pell-envelope-detail)
+- <a id="mirror-arc-octant-native-parity-priority-detail"></a>[奇偶性和首条可整除门](appendix-g-native-clock-angles.md#angular-octant-native-parity-priority-detail)
+- <a id="mirror-arc-octant-priority-bit-angular-precision-detail"></a>[分辨优先位所需的角精度](appendix-g-native-clock-angles.md#angular-octant-priority-bit-angular-precision-detail)
+
+## 一次与两次正交的有向旋量读数
+
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation-detail"></a>[一次与两次转动的参考标架](appendix-g-native-clock-angles.md#angular-octant-one-two-cyclic-frame-orientation-detail)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness-detail"></a>[旋量提升的符号](appendix-g-native-clock-angles.md#angular-octant-one-two-signed-spinor-witness-detail)
+
 ## 从钟读数恢复绕数与旋量符号
 
 <a id="mirror-arc-octant-three-clock-spectral-signs"></a>
@@ -789,6 +801,26 @@ $$
 
 下面的整数运算可复核门数判据。设段内元素数为 $m$、整数和为 $S$；统计 $mZ_i\le S$ 的项数 $k$ 与对应整数和 $A$。由段内均值处的最坏损失公式，网格上的单段代价为 $(V-U)(kS-mA)/[n(mD^2+(U+V)S)]$。用整数前缀和计算此式并对最长前缀作二分搜索。容差 $2861942/10^{11}$ 时，六十四步只覆盖前 $199999$ 项；将分子加一便覆盖全部 $200000$ 项。计入上述输入误差，真实有限表上最优的最坏损失介于 $0.002861642$ 与 $0.002862243$ 个百分点。这个范围对应按似然排序、确定性地分配连续区间的六位观察者。
 
+## 确定性与随机化似然门
+
+<a id="mirror-arc-octant-sixty-four-gate-rearrangement"></a>
+
+**允许一个门地址接收许多互相交错的读数，六十四门能否进一步减少最坏损失？** `MODEL / ARGUED` 在[六十四个连续门的有限表](#mirror-arc-octant-minimax-sixty-four-contiguous-gates)上，任取一种观测前设定的确定性编码。按各个非空地址内 $z$ 的均值从小到大排列地址，记其读数个数为 $n_1,\ldots,n_K$。在同一有序零点读数表上，依次取长度为 $n_1,\ldots,n_K$ 的连续区间作为新地址。这一次重排可以同时改善或保持每一个先验下的最优成功率。
+
+具体地，设 $w(z)=a+bz$ 为两路线的加权密度差。在这里 $u_1<0<u_2$，故每个先验均有 $b=2(\pi_2u_2-\pi_1u_1)>0$。总是猜路线一的成功率为 $\pi_1$；改为在某些地址上猜路线二，增加的成功率是这些地址上 $w(z)$ 之和除以总项数 $n$。按原地址内均值排序后，最优解可取一个后缀，因为每个地址的平均增益是 $a+b\bar z_j$。若这个后缀含有 $h$ 项，使用新编码的观察者可以选择同一后缀编号。它仍含 $h$ 项，而且恰好是全表最大的 $h$ 项。因此增益至少与原编码相等。相等的均值可按任意固定顺序排列；空后缀和全后缀也包含在论证中。
+
+于是上一段给出的 $0.002861642$ 至 $0.002862243$ 个百分点，同时夹住**全部预先设定、至多六十四个地址的确定性单次读出**中的最优最坏损失。每个先验仍可独立选择事后解码规则。若物理门能按概率把同一读数送入不同地址，则可将每个排名看作长度 $1/n$ 的可分小段；按原地址的参考质量重排、在分界处按比例拆分一项，同样给出对所有先验占优的有序随机编码。此时门边界可以穿过单项，上面的整数排名计算只给这种更大编码类的一个可达到的上界。
+
+<a id="mirror-arc-octant-random-gate-strict-savings"></a>
+
+**在门的边界掷一次硬币，能否严格改善六位读出？** `MODEL / ARGUED` 在[有序地址重排](#mirror-arc-octant-sixty-four-gate-rearrangement)给出的有限实验中，允许编码器带独立随机源，按读数规定分流概率。把整个排名表铺成单位长度的参考质量轴，每一项占 $1/n$。最优随机读出可在这条轴上切出至多 $64$ 个连续地址。将各个边界四舍五入至最近的 $1/(nM)$ 网格点，重合边界合并。每个先验可以沿用原最优解码中的后缀，至多有 $1/(2nM)$ 的参考质量改变猜测。由于 $|w|\le3/2$，任意随机编码的成功率在此离散化中至多损失 $3/(4nM)$。该界只涉及被选后缀的一个边界，同时容许各先验选不同后缀。
+
+`CERT / NUM` 取 $M=1$ 核验确定性编码，取 $M=65536$ 核验随机分流。沿用整数读数与端口系数，对每段的网格代价加、减 $3\cdot10^{-9}Q(I)$，得到计入原始读数误差的上下界。用上界作最长前缀的二分判据，接受的端点必可行，六十四步给出真实可达范围的下界。另用下界作判据，拒绝的端点必不可行；把表后第一点作为虚拟拒绝端点，每次二分结束时，最后拒绝端点的前一项给出真实最远端点的上界。两种搜索均从可行的单个微项起步。真实最远端点随起点向右移动而不减，因而两种界都可逐步传递。每项等分为 $M$ 份时，整数前缀和可用原表的完整前缀加一项余数求得。
+
+下列容差的分母均为 $10^{13}$。$M=1$ 时，用分子 $286193672$ 作乐观搜索，六十四步最多覆盖 $199999$ 项；用 $286194743$ 作保守搜索则覆盖全部。$M=65536$ 时，乐观分子 $286091389$ 留下 $32$ 个微项，保守分子 $286092337$ 覆盖全部 $13107200000$ 个微项。将随机编码的下界再减去 $3/(4nM)$，所得两类最优最坏损失区间已严格分离。以成功概率为单位，随机分流相对最佳确定性编码的改善介于 $1.01335\cdot10^{-8}$ 和 $1.03927\cdot10^{-8}$ 之间，即约百万分之一个百分点。这里刻画的是已标定模型的有限表分辨率；物理门的随机质量、制备误差和试验次数需要另行标定。
+
+## 重复零点标号与相位时钟
+
 <a id="mirror-arc-octant-two-zero-record-comparison"></a>
 
 **第二个零点标签何时改变最优辨路决定？** `MODEL / ARGUED` 在[一次读数的符号校正](#mirror-arc-octant-zero-sign-memory-route-test)模型中，对同一路线 $m$ 有放回地独立抽两枚零点，各测一次。令 $t_i=|\cos(\gamma_i\log2)|$，用 $y_i=+1,-1$ 表示经过符号校正的点击，条件概率为 $(1+2u_m y_it_i)/2$。给定两枚标签，记 $\Delta=|u_2-u_1|$、$s=u_1+u_2$。将两个路线的联合似然相减，再对四种 $(y_1,y_2)$ 取绝对值求和，得到等先验最优成功率
@@ -920,3 +952,49 @@ $$
 事实上，正确配对的“窗内”与“窗外”振幅分别为 $(P+Q)x/2$ 与 $(2I-P-Q)x/2$，共同的终端正交变换不改范数。故所有输入都保持单位亮度，恰好等价于 $PT=TP$，也即记忆窗为 $T$ 不变的实子空间。把 $T$ 看作乘以虚数单位，即知这样的窗总为偶数实维。此处的 $T$ 为带符号置换，沿坐标向量及其 $T$ 像成对选取，即得到每一种可能偶数维数的有理不变窗。
 
 若 $P$ 的秩为奇数，压缩算子 $PTP$ 在窗内是奇数阶实反对称矩阵，故有单位核向量 $x$ 属于该窗。第一路对这个 $x$ 确定读“在内”，而 $PTx=0$ 使第二路确定读“在外”。于是对每个奇秩实窗，都存在输入达到 $P_+=1/2$。任意输入都满足这个下界，因为 $-I\le P-Q\le I$。这给“改变观察切面”一个可检验的判据：某些偶秩窗对所有输入都隐藏路线差，每个奇秩窗都容许一个完全区分两路的探针。该秩结论依赖所给实正交结构和此处明确的相对输运。
+
+## 路线相消与素数钟上的方向读数
+
+<a id="mirror-arc-klein-three-history-phase-port"></a>
+
+**三条历程时长相等，某个端点的探测概率能否降到零？** `MODEL` 在[素转子与喉口的子午线](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree)上取一次旋转 $A$ 与两次喉口 $J$。每条指令占一个实验室节拍。三个算子乘积 $AJJ,JAJ,JJA$ 均从 $1$ 出发，从右往左作用。借助 $J^2=1$ 与 $JAJ=A^{-1}$，三条历程按序到达指数 $+1,-1,+1$。另设一个寄存器，以两个正交标签记录指数。这项记录可由已知指令字计算。子午线上的两条实际射线可以有非零重叠。
+
+把三个已知门字编码成正交基态 $|1\rangle,|2\rangle,|3\rangle$。等幅制备历程后，用可逆查表将各自的指数写入标签寄存器，并将临时记录复原到同一个状态。这样只需实现有限的标签运算。校准三条支路的固定相位后，以旋钮制备联合态
+
+$$
+|\Psi_\phi\rangle=(|1,+\rangle+e^{i\phi}|2,-\rangle+e^{2i\phi}|3,+\rangle)/\sqrt3 .
+$$
+
+在历程寄存器上只读出等幅端口 $|u\rangle=(|1\rangle+|2\rangle+|3\rangle)/\sqrt3$，并读出指数标签。`ARGUED` 投影后的两个振幅为 $(1+e^{2i\phi})/3$、$e^{i\phi}/3$。端口与标签的联合概率为
+
+$$
+P(u,+)=\tfrac49\cos^2\phi,\qquad P(u,-)=\tfrac19 .
+$$
+
+调至 $\phi=\pi/2$，原有两条历程抵达的正号标签在这个端口完全变暗。若预先对历程寄存器作完全消相干，同两个联合概率为 $2/9,1/9$，且与旋钮无关。两套制备编码相同的三拍指令字及其端点重数，制备和探测所花的时间另计。区分两套制备的实验读数来自相位扫描及指定的合束端口。
+
+<a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a>
+
+**固定两只素数钟，能否保证每对非实零点都有一只有方向读数？** `MODEL` 在[子午线门实验](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree)中等概率选取 $AJJ,JAJ,JJA$。只含一旋转、一喉口时，两种排列的指数一正一负。这里用三个指令，已能得到有向偏差。从 $1$ 出发，其有向端点指数依次为 $+1,-1,+1$。对记录下来的指数 $e$，素数钟 $\ell$ 取相位 $\exp(ie\gamma\log\ell)$。这里 $\gamma>0$ 是非平凡零点的纵坐标。[书中采用的经典 RH 冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)使 $\ell^{\rho-1/2}$ 本身成为单位相位。
+
+`ARGUED` 等权相位平均为 $F(t)=\cos t+i\sin(t)/3$，其中 $t=\gamma\log\ell$。若 $\ell=2,3$ 两只钟的虚部同时为零，就会有正整数 $m,n$ 满足 $\gamma\log 2=m\pi$、$\gamma\log 3=n\pi$。消去 $\gamma$ 得 $2^n=3^m$，与唯一素因数分解矛盾。因此对于每个正纵坐标，至少有一只钟的虚部非零。保留其正、负纵坐标标签，两次读数的虚部相反；对任意一只固定的素数钟，将共轭两纵坐标下的读数等权平均，则 $[F(t)+F(-t)]/2=\cos t$。
+
+非共振证明只用了有向权重和实数 $\gamma>0$。在 $\gamma=0$ 处两只钟的虚部都为零。在指定紧窗 $0<a\le\gamma\le b<\infty$ 上，两只钟虚部绝对值的最大值是连续正函数，故有依赖窗口的正下界。在实际零点上也能量化两只钟同时接近实轴的频率。取 $0<\epsilon<1/3$，对 $0<\gamma\le T$ 按重数计数。对非零整数对 $(r,s)$，唯一分解给出 $\lambda=r\log2+s\log3\ne0$。在 $x=\exp|\lambda|$ 处使用[附录 C.1 的 Landau 公式](appendix-c.md)，并用临界线位置归一化，每个这样的相位和均为 $O_\lambda(T)$。除以 $N(T)\sim T\log T/(2\pi)$ 后极限为零。由 Weyl 判据，两相位在二维环面上等分布。单个均匀相位满足 $|\sin t|\le3\epsilon$ 的份额为 $2\arcsin(3\epsilon)/\pi$，边界为零测集。两只钟虚部的绝对值同时至多为 $\epsilon$ 的极限份额因而为 $[2\arcsin(3\epsilon)/\pi]^2$。每个正阈值都有正份额，所以存在无界的实际零点纵坐标序列，使两只钟虚部绝对值的最大值趋于零。
+
+<a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a>
+
+**把门方向反过来，与把零点换成共轭零点，可以用同一组观测分辨吗？** `MODEL` 在[子午线门序列的相位平均](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-zero-pair-quadrature)中，等概率选取 $AJJ,JAJ,JJA$，端点指数为 $+1,-1,+1$。把三者的指数同时反号作为另一种门制备，记两种制备的标签为 $\alpha=\pm1$。选取已标定的正零点纵坐标 $\gamma>0$ 和素数 $\ell$，置 $t=\gamma\log\ell$，用 $\sigma=\pm1$ 标记这对共轭零点。观察者在指数为 $e$ 的每条历程上施加相位因子 $\exp(ie\delta)$。两次设置 $\delta=0,\pi/2$，各自记录平均相位的实部和虚部。带符号的偏移取决于各条历程的指数。
+
+`ARGUED` 写 $b=1/3$。在设置 $\delta$，令 $u=\sigma t+\delta$，对反号制备后的三个指数 $(\alpha,-\alpha,\alpha)$ 求平均，得 $(2e^{i\alpha u}+e^{-i\alpha u})/3$。两次复读数按顺序为
+
+$$
+Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
+$$
+
+在 $\mathbb C^2$ 取欧氏距离。只翻转 $\alpha$、只翻转 $\sigma$、两者都翻转时，两读数向量距离的一半依次为
+
+$$
+b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
+$$
+
+第三项至少为 $b$。因此总误差以欧氏范数计时，四个标签组合的最小半间距为 $\min(1,\sqrt{10}|\sin t|)/3$。误差球半径严格小于这个数时可恢复两个标签；达到该数时最近一对的中点可由任一方产生。即使零点标签未知，单独辨认门方向仍有恒定的 $1/3$ 半间距。若 $\sin t=0$，同一门制备的两个零点标签给出完全相同的读数。在这个共振刻度，欧氏误差严格小于 $1/3$ 时仍能辨认门方向。

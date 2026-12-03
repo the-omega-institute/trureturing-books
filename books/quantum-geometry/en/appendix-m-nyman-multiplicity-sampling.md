@@ -231,6 +231,21 @@ x^{k+2}P_\varepsilon(x)
 $$
 It tends to $4(k+1)$ as $(\varepsilon,x)\to(0,0)$ and stays bounded at each fixed positive depth $x<1/2$. At $x=\varepsilon^2$, the derivative is eventually positive because $x^{k+2}I_\varepsilon(x)$ equals $\varepsilon^{2k+1}$ times a bounded quantity. At each fixed $x\in(0,1/2)$, the integral $I_\varepsilon(x)$ diverges to positive infinity, so the derivative is eventually negative. Continuity and strict decrease from the fixed-upper-block derivative bound give a unique zero and force it to converge to zero. At the zero, $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Taking the ratio of the normalized limits gives the constant. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
 
+**Gaps shrinking at different rates.** Fix an odd order $k$. As $\varepsilon\downarrow0$, let $q=q(\varepsilon)\to0$ and assume eventually $0<p(\varepsilon)<q(\varepsilon)$. Then $p\to0$ as well. For the upper block $B_\varepsilon=\{1,1-p^2,1-q^2\}$, the derivative $g_{B_\varepsilon}^{(k)}$ eventually has a unique zero $z_\varepsilon$ in $(0,1-q^2)$. With $N=pq(p+q)$,
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{N}=2(k+1).
+$$
+The non-endpoint depths are at distances $p^2$ and $q^2$ from one. The ratio $p/q$ of their square roots may vary or oscillate in $(0,1)$, or tend to either endpoint. Taking $p=a\varepsilon$ and $q=b\varepsilon$ recovers the fixed-shape limit above. Taking $p=\varepsilon^2$, $q=\varepsilon$, and $k=1$ gives $N=\varepsilon^4(1+\varepsilon)$ and hence $z_\varepsilon^3/\varepsilon^4\to4$. [Unique zero for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold) · [Normalized limit for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.varying_threshold_scale)
+
+In the same decomposition into pole and integral, substitute $u=pv$ and set $r=p/q$. Then $N I_\varepsilon(x)$ is $4/\pi$ times $\int_0^\infty K_r(v)F_{p,x}(v)\,dv$, where
+$$
+K_r(v)=\frac{1+r}{(1+v^2)(1+r^2v^2)},\qquad
+F_{p,x}(v)=\frac{1}{(1+(pv)^2)^2(1+(pv)^2-x)^{k+1}}.
+$$
+For each $0<r<1$, the partial-fraction integral above with $a=1$ and $b=1/r$ gives $\int_0^\infty K_r(v)\,dv=\pi/2$. Set $C_k=2^{k+2}(k+2)$. For $x\le1/2$, comparing the two inverse powers bounds $(1-x)^{-(k+1)}-F_{p,x}(v)$ between zero and $C_k(pv)^2/(1+(pv)^2)$. Since $K_r(v)\le2/(1+v^2)$, the error in the integrand is bounded by $2C_kp^2/(1+(pv)^2)$. Integration bounds the error by $\pi C_kp$ uniformly for $0<r<1$.
+
+At $x=pq$, the ratio $x^{k+2}/N$ tends to zero, so the derivative is eventually positive. At each fixed $x\in(0,1/2)$, $N I_\varepsilon(x)$ has a strictly positive limit and the derivative is eventually negative. Strict decrease forces the zero to tend to zero. At the zero, the normalized pole and integral tend to $4(k+1)$ and $2$, respectively. Their ratio gives the scale. Applying it to the coalescence law for the free nodes uses the error constant for each fixed $B_\varepsilon$.
+
 **The next coefficient of the zero-depth integral.** Take upper depths $1,1-p^2,1-q^2$, where $q\to0$ and eventually $0<p<q$. Fix a natural order $k$ and put $n=k+3$ and $N=pq(p+q)$. At evaluation depth $x=0$, write $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$ and $r(u)=(1+u^2)^{-1}$. The resolvent integral is $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$.
 
 The half-line mass of $A$ is $\pi/(2N)$. The substitution $u=pq/v$ gives the mass of $u^2A(u)$ as $\pi/[2(p+q)]$. With $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$, the identity $r(u)^n=1-nu^2+u^4H_n(u)$ separates the first two terms exactly. It follows that
@@ -242,7 +257,7 @@ $$
 2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
 $$
 
-For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. Using this coefficient at a moving zero requires an additional estimate for the changing evaluation depth at scale $N$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305)
+For every $u>0$, $u^4A(u)$ lies in $[0,1]$ and tends to one. The integrable bound $n(n+1)r/2$ on $H_n$ allows the gap ratio $p/q$ to vary without a limit. Substituting $u^2$ as the integration variable gives the moment of $r^{j+1}$ as $\tfrac12 B(\tfrac12,j+\tfrac12)=(\pi/2)\binom{2j}{j}/4^j$. For $k=0$, the coefficient is $2(3+2/2+3/8)=35/4$. Using this coefficient at a moving zero requires an additional estimate for the changing evaluation depth at scale $N$. [Beta integral](https://dlmf.nist.gov/5.12.E3) · [Three-node derivation](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [Frozen zero-depth integral theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

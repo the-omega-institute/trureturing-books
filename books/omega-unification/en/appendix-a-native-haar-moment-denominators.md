@@ -146,7 +146,77 @@ The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear co
 
 Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
 
+This common denominator constrains the length of an equal-weight list. We first construct positive-weight cubature at one clock time, then turn rational weights into an equal-weight list.
+
+## Rational cubature at one native clock time {#ou-native-haar-clock-cubature}
+
+The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
+
+`ARGUED` For $L\ge1$, sufficiently dense prefix coverage lets us choose new weights so that native frames of exact word length $n$ integrate $V_{2L}$ exactly. Here $V_{2L}$ is the real space of spin at most $2L$, of dimension $d=d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. Start with Euler-angle cubature of bandwidth $2L$, which integrates the square of every readout in this space. Write $X_i,p_i$ for its nodes and positive normalized weights. Replace each node by a reachable frame $X_i'$ at distance at most $r$. The weighted derivative estimate gives
+
+$$
+\left(\sum_i p_i|G(X_i')-G(X_i)|^2\right)^{1/2}
+\le\kappa\|G\|_2,\qquad
+\kappa=e^{r\sqrt{(2L)(2L+1)}}-1 .
+$$
+
+Point evaluation has norm $\sqrt{d-1}$ on the mean-zero subspace. Indeed, the sum of the squared values of any orthonormal basis of that subspace is translation invariant, and its Haar average is $d-1$. Take any nonzero mean-zero readout $G\in V_{2L}$. If all $G(X_i')\ge0$, then $G(X_i')^2\le \sqrt{d-1}\|G\|_2G(X_i')$. The weighted root mean square at the original nodes is $\|G\|_2$ and their weighted mean is zero. The perturbation bound therefore gives
+
+$$
+\frac{(1-\kappa)^2}{\sqrt{d-1}}\|G\|_2
+\le \sum_i p_iG(X_i')
+\le\kappa\|G\|_2 .
+$$
+
+For $\kappa\le1/(4\sqrt{d-1})$, we have $\kappa\le1/4$ and $(1-\kappa)^2\ge9/16>1/4$, so the bounds contradict each other. Applying the same argument to $-G$ shows that every nonzero mean-zero readout takes both signs at the moved nodes.
+
+Choose a basis of monomials in the rotation entries that includes the constant $1$. Map each reachable frame to the vector of its remaining basis values. If the Haar moment vector lay on the boundary or outside the convex hull of these vectors, a hyperplane through it would place all nodes in one closed half-space. The affine functional defining that hyperplane would give a nonzero mean-zero band-limited readout, contradicting the sign condition. The Haar moment vector is therefore in the interior of the convex hull. Carathéodory's theorem gives at most $d$ nodes. A smallest subset whose convex hull still contains the Haar moment vector is affinely independent with strictly positive barycentric weights. In coordinates based at the reference frame, rational native rotation entries give rational weights, since the Haar moments are rational and the barycentric equations have a unique solution. For the fixed physical rounded loops, the weights likewise belong to the real algebraic field of the rotation entries.
+
+A sufficient radius threshold is
+
+$$
+r_*=\frac{\log(1+1/(4\sqrt{d-1}))}{\sqrt{(2L)(2L+1)}}\asymp L^{-5/2}.
+$$
+
+Depth $n=(15/(2\beta))\log L+O(1)$ therefore suffices to obtain the required native prefix coverage. For prefixes selected by zeros, $\log T$ at least a sufficiently large constant times $L^{(15/2)(1+\log 2/\beta)}$ also suffices for this radius. All three suffixes at each frame reuse that frame's prefix. For a readout $F\in V_L$, both squared pair differences belong to $V_{2L}$, so the new weights give their exact Haar root-mean-square values.
+
+Exact quadrature is also possible when every frame must be prepared by rational loops at the same depth. For $L\ge1$, write $D=d_{2L}-1$, $E=d_{4L}-1$ and use $s_n=q^{\lfloor n/2\rfloor}$ from the two-step mixing bound. Let $S$ consist of the frames of all length-$n$ words, or of the frames actually reached by the zero-ordinate words through height $T$. Set $\varepsilon=0$ in the first case and use the word-law total variation bound derived using the critical-line theorem [@thm-ou-ch03-imported-rh], $\varepsilon=\varepsilon_{n,T}$ in the second. If
+$$
+\bigl(D+\sqrt{E(D-1)}\bigr)s_n+2D\varepsilon<1,
+$$
+then at most $d_{2L}$ frames from $S$ with positive rational weights suffice for exact quadrature. The common preparation depth gives the selected paths the same endpoint and clock reading. For $L=0$, any available frame suffices.
+
+To test whether the Haar moment vector is interior to the convex hull of these frames, take any real $f\in V_{2L}$ of Haar mean zero and unit $L^2$ norm. The sum of squares of an orthonormal basis of the mean-zero subspace is invariant under left translation and integrates to $D$. Therefore $|f|\le\sqrt D$. In the same way, the point-evaluation norm on the mean-zero part of $V_{4L}$ is $\sqrt E$. Let $\nu_n$ be the frame distribution of fair length-$n$ words. For any mean-zero function $H$ in either space, $\int H\,d\nu_n=(P^nH)(I)$, with $P$ the fair right average above. The spectral gap therefore gives $\left|\int f\,d\nu_n\right|\le\sqrt D\,s_n$. Also $f^2-1$ belongs to the mean-zero part of $V_{4L}$ and $\|f^2-1\|_2^2=\int f^4\,d\mu-1\le D-1$, so
+$$
+\int(f^2-\sqrt D\,f)\,d\nu_n\ge 1-\bigl(D+\sqrt{E(D-1)}\bigr)s_n.
+$$
+If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $S$ and at most $2D$ on the whole group. Since $\nu_n(S^c)\le\varepsilon$, the integral is at most $2D\varepsilon$, contradicting the threshold. Applying this to $-f$ as well gives both signs of every nonzero linear direction on $S$. The separating hyperplane theorem gives the required convex-hull interior. The rational moment equations above then give at most $d_{2L}$ nodes with positive rational weights. In the full-word case one can increase $n$ until the threshold holds. At any fixed sufficiently large depth, the RH word-law error tends to zero as $T$ increases.
+
+Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
+
+To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$.
+
+`CERT` Take $L=1$ for the [rational loop pair used for two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing). Realifying the Hermitian matrices for $\ell=1,2,3,4$ gives rational symmetric matrices of orders $6,10,14,18$. Successive elimination in the monomial order above gives positive pivots throughout. The rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+
+### Exact Equal-Weight Cubature at One Native Clock Time {#ou-native-haar-equal-weight-clock-cubature}
+
+`ARGUED` For the unrounded rational loop pair and the fixed algebraic rounded pair, put $B=2L$ with $L\ge1$. Existing positive rational cubature integrates $V_B$ exactly at one prefix depth $n=O(\log(L+1))$. The rational pair uses a construction over $\mathbb Q$. The rounded construction obtains a common positive solution across all eight real embeddings. Averaging over the subgroup of order four that fixes $\mathbb Q(\sqrt{42})$ gives weights in that quadratic subfield. Symmetrized convolution with the remaining conjugate gives rational weights. Here $n$ is the final prefix depth. Let $K$ be the corresponding number field, and fix a positive integer $D$ such that multiplying either generator matrix by $D$ makes its entries algebraic integers.
+
+Take a basis of monomials in the rotation entries that includes the constant $1$. Expand the nonconstant evaluations in a fixed integral basis of $K$ to obtain rational moment equations, keeping a normalization row of ones. Eliminate support points by moving the weights along rational affine dependencies until a weight reaches zero. The remaining support is affinely independent and has size $s\le 1+k(d_B-1)$, where $k=[K:\mathbb Q]$ and $d_B=\dim V_B$. Thus $s=O(L^3)$. Select $s$ independent rows including normalization. Multiply each nonconstant row of degree $b_i\ge1$ by $D^{nb_i}$ to obtain an integer matrix $A$. Every native word is a rotation under every embedding. Thus the integer coordinates in that row have absolute value at most $C_K D^{nb_i}$, where $C_K$ depends only on the fixed integral basis and embedding matrix.
+
+The least common denominator of Haar moments of integer-coefficient polynomials in the rotation entries of degree at most $j\ge1$ is $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$. Put $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$. The integral-basis coordinates of a rational Haar moment are that rational number times the integer coordinates of $1$. Since $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$, the scaling factor $D^{nb_i}$ clears the entire denominator at each $p\mid D$ when $n\ge1$. The remaining denominator divides $H_B^{(D)}$, and the normalization row has right-hand side $1$. By Cramer’s rule, $N=H_B^{(D)}|\det A|$ makes every positive weight times $N$ a positive integer. Repeating each node that many times gives exactly $N$ list entries. Hadamard’s inequality yields
+
+$$
+N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
+$$
+
+Thus both loop pairs admit exact equal-weight cubature of $V_{2L}$ at one clock time with $\log N=O(L^4\log(L+1))$. The localized common denominator $H_{2L}^{(D)}$ must divide $N$. For the two specified models the integer-valued binomials give stronger asymptotic lower bounds on $\log N$, namely $2L\log L-O(L)$ for the rational loops and $\tfrac{1}{4} L\log L-O_{K,D}(L)$ for the fixed rounded loops. Here $N$ counts all prefixes with repetition. [Denominator tests on the same prefix list](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial)
+
+A zero ordinate can select each complete route in the equal-weight list. Let $w$ be a length-$n$ prefix from the list. For either same-clock loop pair, the three routes $wgg,wgh,whg$ share this prefix and have complete length $d=n+2$. The condition $\log T\ge C2^{n+2}$ suffices to find a representative ordinate through height $T$ for every such binary word. Applying the whole-word total variation bound to a single word gave the sufficient condition $\log T\ge C_0 4^{n+2}$. The improvement comes from the first-prime binary selector. The equal duration of the two loops follows from their geometric construction. [Zero heights for individual native words](appendix-a-rational-orthogonal-gates.md#ou-s3-native-single-word-zero-height) · [Positive rational cubature for rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
+
 Return to the [native gate preparations](appendix-a-rational-orthogonal-gates.md#ou-s3-native-haar-moment-denominators).
+
+Return to the [equal-clock cubature overview in G.7](appendix-a-native-gate-calibration-and-clocks.md#ou-app-exact-native-prefix-cubature).
 
 ## Exact two-call risk with a coordinate reference axis {#ou-native-coordinate-reference-exact-risk}
 
@@ -784,3 +854,65 @@ A_s(\alpha)=
 $$
 
 For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the nearest multiple of $2\pi$, and the others are farther away. The specified observer memory is an orthogonal register entangled with the winding label. Each probability refers to the same final projection.
+
+### A prime-power correction for two native-invariant frame readings {#ou-native-frame-prime-order}
+
+For three distinct fixed primes $p_1,p_2,p_3$ and each actual positive ordinate $\gamma\le T$, put $a=\gamma\log p_1$, $b=\gamma\log p_2$, and $c=\gamma\log p_3$. Compare the spatial products
+
+$$
+R_{XYZ}=R_i(a)R_j(b)R_k(c),\qquad
+R_{XYX}=R_i(a)R_j(b)R_i(c).
+$$
+
+They use the same three registered angles. The fourth-degree reading $J_4(R)=\sum_{r,s}R_{rs}^4$ is invariant under bilateral native rotations, since each factor acts by signed coordinate permutations. With independent uniform angles both mean readings are $243/128$. Haar measure on $SO(3)$ gives $9/5$, because each of the nine entries has fourth moment $1/5$.
+
+The entire limiting law on native orbits is the same for the two schedules. The level coordinate is $R_{13}=\sin b$ for $XYZ$ and $R_{11}=\cos b$ for $XYX$. At each regular level, the left rotation about $i$ moves the chosen column arbitrarily with its fixed projection. The right rotation about the chosen column axis completes any frame with that column. Uniform $a,c$ therefore give the Haar conditional law on each level. The level density is $1/2$ on $(-1,1)$ under Haar and $1/(\pi\sqrt{1-t^2})$ for uniform $b$. The two frame densities relative to Haar are $2/(\pi\sqrt{1-R_{13}^2})$ and $2/(\pi\sqrt{1-R_{11}^2})$. Bilateral native cycling is transitive on the nine entry positions. Averaging either density over those cycles gives the same invariant density $\frac{2}{9\pi}\sum_{i,j}(1-R_{ij}^2)^{-1/2}$.
+
+The actual zero averages with multiplicities satisfy
+
+$$
+\frac{1}{N(T)}\sum_{0<\gamma\le T}
+\bigl(J_4(R_{XYZ})-J_4(R_{XYX})\bigr)
+=\frac{7\log p_2}{16p_2}\frac{T}{2\pi N(T)}
+ +o((\log T)^{-1}).
+$$
+
+Expand the frame entries and integrate over two of the angular variables to obtain the pure Fourier modes of the third. For either outer angle $\theta$, both schedules give $243/128+(21/128)\cos(4\theta)$. On the middle angle they give $243/128\mp(7/32)\cos(2b)+(49/128)\cos(4b)$ respectively. These are exact circular moment identities. [Fourier coefficient replay](../replay/native-frame-prime-order-correction.py)
+
+Every term has a fixed frequency $u=\sum_j k_j\log p_j$. The sharp Landau formula with the imported RH gives the normalized mean at $u>0$ as $-\Lambda(e^u)e^{-u/2}T/(2\pi N(T))+o((\log T)^{-1})$, with conjugation for $u<0$. By prime factorization the main terms of all mixed frequencies vanish. In the difference the constants and outer pure modes cancel, and the middle pure difference is $-(7/16)\cos(2b)$. Its Landau term at $p_2^2$ gives the stated correction. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+Degree four is the least degree of a native-invariant polynomial frame reading that separates these two means at order $(\log T)^{-1}$. Through degree three, pullback to unit spinors and the native invariant algebra give only the constant and the sextic spinor invariant. On proper frames the sextic is the permanent of $R$, up to a constant and normalization. The replay checks that all three pure-angle projections of this permanent vanish for both schedules. Its actual-zero mean is therefore $o((\log T)^{-1})$ under the same fixed-frequency Landau estimate.
+
+### Actual prime phases near a native orbit {#ou-native-prime-orbit-small-balls}
+
+Fix distinct primes $p_1,\ldots,p_d$. Under RH let $\mu_T$ be the empirical law of the angular phases $\gamma\log p_j\bmod 2\pi$ on $(0,T]$, with multiplicity, let $m$ be uniform torus measure, and put $a_T=T/(2\pi N(T))$. The analytic first correction has density
+
+$$
+f(\theta)=\sum_j\log p_j\bigl(1-P_{p_j^{-1/2}}(\theta_j)\bigr),\qquad
+P_r(t)=\frac{1-r^2}{1-2r\cos t+r^2}.
+$$
+
+For fixed $s>d/2$ the angular Sobolev estimate is
+
+$$
+\|\mu_T-(1+a_T f)m\|_{H^{-s}}
+\ll T^{-3/4}+(\log T)^{d/2-s}.
+$$
+
+Indeed, write $L=\log T$, take $M=\lfloor L/(8\sum_j\log p_j)\rfloor$ and consider modes $0<|k|_\infty\le M$. The exponential of the positive frequency is a rational $x=A/B>1$ with numerator and denominator at most $H=T^{1/8}$. Then $\log x\ge1/(2H)$, and any retained prime power $q\ne x$ has $|\log(x/q)|\ge1/(2H^2)$. The normalized sharp Landau remainder and the nonresonant sinc term are therefore $O(T^{-3/4})$ in the whole box. Exact resonance occurs only on a pure axis and gives the corresponding Fourier coefficient of $a_Tf$. Bounded coefficients outside the box cost $O(M^{d/2-s})$ in the negative Sobolev norm. At $s=d/2+1$, pairing with a fixed test also gives $o(1/L)$, since its high-frequency Sobolev tail tends to zero. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+For either three-prime frame schedule above, take a fixed spatial frame $R_0$ with $m_0$ distinct points in its native orbit. Let $s_0$ be its number of entries of modulus one and $D(R)=\frac{2}{9\pi}\sum_{ij}(1-R_{ij}^2)^{-1/2}$ the common orbit density. In the rotation-angle metric, the actual fraction within distance $r$ of the orbit is asymptotic to
+
+$$
+\begin{cases}
+m_0s_0r^2/(36\pi),&s_0>0,\\
+m_0D(R_0)r^3/(6\pi),&s_0=0
+\end{cases}
+\qquad (r\to0,\ r\log T\to\infty).
+$$
+
+To compute the uniform-phase mass, write a nearby frame as $R_0\exp([v]_\times)$, $|v|<r$. Normalized Haar has density $(1+O(|v|^2))/(8\pi^2)$ in these coordinates. For an entry of modulus one the Rodrigues formula gives $1-R_{ij}^2=|v_\perp|^2(1+O(r^2))$, with $v_\perp$ perpendicular to its column axis. The integral of $1/|v_\perp|$ over the ball is $\pi^2r^2$. A nonsingular term has smooth density and contributes at order $r^3$. The distinct orbit balls are disjoint at small $r$ and have equal mass under the invariant density. The identity orbit has $m_0=12$, $s_0=3$, and coefficient $1/\pi$ at order $r^2$.
+
+For transfer to the actual phase law, the phase preimage of a regular frame ball consists locally of two ellipsoidal regions to leading order. The middle-angle derivative of the selected entry is nonzero and the two outer circles act freely on that level. For a target whose selected column is parallel to the first axis, let $b_0$ be the middle angle at that level and let $\sigma$ be the alignment sign. The ball is determined by two angular variables $u=b-b_0$ and $v=\sigma a+c-c_0$. The relative frame has angle $2\arccos|\cos(u/2)\cos(v/2)|$, by conjugating the aligned axis and multiplying the two perpendicular rotations. Thus the phase preimage is a disk to leading order in $(u,v)$ with the remaining angle free.
+
+For a fixed relative mesh, sandwich each scaled disk or ellipsoid by boxes. An interval of length $O(r)$ has degree-$M$ Vaaler bounds with integral gap $O(1/M)$. Multiply upper bounds for boxes, and subtract the sum of individual gaps times the remaining upper bounds for a lower bound. The box integral gap is $o(r^j)$ in dimension $j=2$ or $3$ since $Mr\to\infty$. Both bounding polynomials have $L^1$ norm $O(r^j)$. Composition with the indicated angular coordinates stays in a fixed multiple of the phase frequency box, absorbed by a smaller fixed constant in $M$. The low-mode error is then $O(T^{-3/4}M^3r^j)$ and the analytic correction is $O(a_Tr^j)$. Sending the mesh size to zero after the height limit proves the stated local probabilities. [Vaaler bounds in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4-3)

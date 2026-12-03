@@ -229,6 +229,21 @@ x^{k+2}P_\varepsilon(x)
 $$
 它在 $(\varepsilon,x)\to(0,0)$ 时趋于 $4(k+1)$，在每个固定正深度 $x<1/2$ 处有界。导数在 $x=\varepsilon^2$ 处最终为正，因为此时 $x^{k+2}I_\varepsilon(x)$ 是 $\varepsilon^{2k+1}$ 乘一个有界量。在每个固定的 $x\in(0,1/2)$ 处，$I_\varepsilon(x)$ 发散至正无穷，导数最终为负。连续性和固定上部节点导数界给出的严格递减性保证零点唯一，并迫使它趋于零。在零点处 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$，取两个归一化极限之比即得常数。 [差商的预解核恒等式](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
 
+**两段间距以不同速率缩小。** 固定奇数阶 $k$。当 $\varepsilon\downarrow0$ 时，令 $q=q(\varepsilon)\to0$，并要求最终有 $0<p(\varepsilon)<q(\varepsilon)$。这也推出 $p\to0$。在上部节点集 $B_\varepsilon=\{1,1-p^2,1-q^2\}$ 下，$g_{B_\varepsilon}^{(k)}$ 最终在 $(0,1-q^2)$ 内有唯一零点 $z_\varepsilon$。记 $N=pq(p+q)$，则
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{N}=2(k+1).
+$$
+两个非端点的深度距一分别为 $p^2$ 和 $q^2$。平方根之比 $p/q$ 可以在 $(0,1)$ 内变化或振荡，也可以趋于零或一。取 $p=a\varepsilon$、$q=b\varepsilon$ 就得到上面的固定形状极限。若取 $p=\varepsilon^2$、$q=\varepsilon$ 和 $k=1$，则 $N=\varepsilon^4(1+\varepsilon)$，所以 $z_\varepsilon^3/\varepsilon^4\to4$。 [变化间距下的唯一零点](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold) · [变化间距下的归一化极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.varying_threshold_scale)
+
+在同一个极点与积分分解中改用 $u=pv$，并记 $r=p/q$。此时 $N I_\varepsilon(x)$ 等于 $4/\pi$ 乘以 $\int_0^\infty K_r(v)F_{p,x}(v)\,dv$，其中
+$$
+K_r(v)=\frac{1+r}{(1+v^2)(1+r^2v^2)},\qquad
+F_{p,x}(v)=\frac{1}{(1+(pv)^2)^2(1+(pv)^2-x)^{k+1}}.
+$$
+对每个 $0<r<1$，用上面的部分分式积分取 $a=1$、$b=1/r$，得到 $\int_0^\infty K_r(v)\,dv=\pi/2$。令 $C_k=2^{k+2}(k+2)$。当 $x\le1/2$ 时，分别比较两个倒数幂，把 $(1-x)^{-(k+1)}-F_{p,x}(v)$ 夹在零和 $C_k(pv)^2/(1+(pv)^2)$ 之间。再用 $K_r(v)\le2/(1+v^2)$，把被积函数的误差控制在 $2C_kp^2/(1+(pv)^2)$ 以内。积分误差至多为 $\pi C_kp$，对所有 $0<r<1$ 一致。
+
+在 $x=pq$ 处，$x^{k+2}/N\to0$，所以导数最终为正。在每个固定的 $x\in(0,1/2)$ 处，$N I_\varepsilon(x)$ 趋于严格正的极限，导数最终为负。严格递减性迫使零点趋于零。在零点处，极点与积分的归一化极限分别为 $4(k+1)$ 和 $2$，二者的比给出所求尺度。将该尺度用于自由节点的聚拢律时，聚拢估计仍对每个固定的 $B_\varepsilon$ 使用其对应的误差常数。
+
 **零深度积分的下一阶系数。** 取三个上部深度 $1,1-p^2,1-q^2$，令 $q\to0$ 且最终 $0<p<q$。固定自然阶 $k$，写 $n=k+3$、$N=pq(p+q)$。在求值深度 $x=0$，设 $A(u)=[(u^2+p^2)(u^2+q^2)]^{-1}$、$r(u)=(1+u^2)^{-1}$。实际预解核积分是 $I(0)=(4/\pi)\int_0^\infty A(u)r(u)^n\,du$。
 
 半轴上 $A$ 的质量为 $\pi/(2N)$。代换 $u=pq/v$ 给出 $u^2A(u)$ 的质量为 $\pi/[2(p+q)]$。令 $H_n(u)=\sum_{j=1}^n(n+1-j)r(u)^j$。恒等式 $r(u)^n=1-nu^2+u^4H_n(u)$ 把前两项精确分离。于是
@@ -240,7 +255,7 @@ $$
 2\sum_{j=0}^{n-1}(n-j)\frac{\binom{2j}{j}}{4^j}.
 $$
 
-对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。若要把这个系数用到移动零点，仍须在 $N$ 的尺度上控制求值深度变化带来的差。 [Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305)
+对每个 $u>0$，因子 $u^4A(u)$ 从 $[0,1]$ 内趋于一。余项 $H_n$ 被可积函数 $n(n+1)r/2$ 控制，因此间距比 $p/q$ 不必收敛。用 $u^2$ 作变量代换后，$r^{j+1}$ 的积分等于 $\tfrac12 B(\tfrac12,j+\tfrac12)$，即 $(\pi/2)\binom{2j}{j}/4^j$。例如 $k=0$ 时，系数为 $2(3+2/2+3/8)=35/4$。若要把这个系数用到移动零点，仍须在 $N$ 的尺度上控制求值深度变化带来的差。 [Beta 积分](https://dlmf.nist.gov/5.12.E3) · [三节点推导](https://github.com/the-omega-institute/trureturing/issues/39249#issuecomment-7390806305) · [零深度积分的冻结定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanZeroDepthResolventCorrection.zero_depth_resolvent_second_correction)
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

@@ -2716,11 +2716,11 @@ def verify_inherited_apertures(children):
     assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
     assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
 
-    verify_fixed_pivot_readouts(child_matrices)
+    verify_fixed_pivot_readouts(child_matrices, children)
     print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
 
 
-def verify_fixed_pivot_readouts(cells):
+def verify_fixed_pivot_readouts(cells, children):
     """Test exact shared readout and enclose a forbidden target in all 64 closed cells."""
     target = Fraction(7, 256)
     gain = 2 * arb(2).log() / (arb(263) / 256).log()
@@ -2784,6 +2784,7 @@ def verify_fixed_pivot_readouts(cells):
     assert {w for w in cells if farthest[w] == Fraction(1, 27)} == {(0,1,2), (2,1,0)}
     print("Fixed-pivot minimum farthest-vertex squared tangent:", min(farthest.values()))
     print("Calibrated gain at 7/256:", gain.str(14))
+    verify_native_prime_brackets(cells, children, gain, target)
     error_bounds = {12: "0.000471", 18: "0.00000622", 24: "0.00000008411"}
     for bits, pairs in brackets.items():
         assert len(pairs) == 64
@@ -2795,6 +2796,439 @@ def verify_fixed_pivot_readouts(cells):
         assert max_error < arb(error_bounds[bits])
         print("Dyadic edge parameter:", bits, "fractional bits; maximum endpoint error:",
               max_error.str(14))
+
+
+def verify_native_prime_brackets(cells, children, gain, target):
+    """Bound log(2) using actual corner descendants and the inherited memory pivot."""
+    tolerances = [arb("1e-3"), arb("1e-5"), arb("1e-7")]
+    depths = [{} for _ in tolerances]
+    derivatives = {}
+    orbits = {}
+    tapes = []
+
+    def delay_error(r):
+        ratio = (1 + r) / (1 + target)
+        return abs((arb(ratio.numerator) / ratio.denominator).log()) * gain/2
+
+    for word, matrix in cells.items():
+        pivot = 1
+        gram = matrix.transpose() * matrix
+        norm = int(gram[pivot, pivot])
+        eligible = []
+        tape_candidates = []
+        for other in (0, 2):
+            mixed = int(gram[pivot, other])
+            discriminant = norm * int(gram[other, other]) - mixed**2
+            edge_max = Fraction(discriminant, mixed**2)
+            if edge_max <= target:
+                continue
+            orbits[word, other] = verify_edge_return_form(norm, mixed, discriminant)
+            # Uniform derivative upper bound in u=p/(p+q) on this edge, divided by g.
+            eligible.append(Fraction(discriminant*norm, min(norm, mixed)**3))
+
+            def squared_tangent(p, q):
+                return Fraction(discriminant*p*p, (norm*q + mixed*p)**2)
+
+            low, high = (0, 1), (1, 0)
+            errors = [delay_error(squared_tangent(*pair)) for pair in (low, high)]
+            descendant = matrix
+            address = []
+            depth = 0
+            for index, tol in enumerate(tolerances):
+                while not all(err < tol for err in errors):
+                    assert any(err > tol for err in errors)
+                    p, q = low[0]+high[0], low[1]+high[1]
+                    r = squared_tangent(p, q)
+                    assert r != target
+                    if r < target:
+                        low = p, q
+                        errors[0] = delay_error(r)
+                        descendant = descendant * children[other]
+                        address.append(other)
+                    else:
+                        high = p, q
+                        errors[1] = delay_error(r)
+                        descendant = descendant * children[pivot]
+                        address.append(pivot)
+                    depth += 1
+                    assert high[0]*low[1] - high[1]*low[0] == 1
+                    assert depth <= 10000
+                for j, (p, q) in zip((pivot, other), (low, high)):
+                    assert all(descendant[i,j] == q*matrix[i,pivot] + p*matrix[i,other]
+                               for i in range(3))
+                if word not in depths[index] or depths[index][word] > depth:
+                    depths[index][word] = depth
+            # Continue within the same bracket to a common three-level frame boundary.
+            if depth <= 66:
+                while len(address) < 66:
+                    p, q = low[0]+high[0], low[1]+high[1]
+                    if squared_tangent(p, q) < target:
+                        low, digit = (p, q), other
+                    else:
+                        high, digit = (p, q), pivot
+                    address.append(digit)
+                    descendant = descendant * children[digit]
+                for j, (p, q) in zip((pivot, other), (low, high)):
+                    assert all(descendant[i,j] == q*matrix[i,pivot] + p*matrix[i,other]
+                               for i in range(3))
+                assert squared_tangent(*low) < target < squared_tangent(*high)
+                assert all(delay_error(squared_tangent(*pair)) < tolerances[-1] for pair in (low,high))
+                tape_candidates.append((depth, tuple(address)))
+        tapes.append(word + min(tape_candidates)[1])
+        derivatives[word] = min(eligible)
+    summarize_edge_returns(orbits)
+    verify_joint_prime_heights(cells, orbits, gain, target)
+    verify_native_address_tapes(tapes)
+    worst_derivative = max(derivatives.values())
+    assert worst_derivative == 1
+    print("Native edge slope bound divided by gain:", worst_derivative)
+    for tol, result, expected in zip(tolerances, depths, [(8,34), (14,61), (20,65)]):
+        assert len(result) == 64
+        limits = (min(result.values()), max(result.values()))
+        assert limits == expected
+        words = ["".join(map(str,w)) for w,v in sorted(result.items()) if v == limits[1]]
+        print("Native prime edge bracket tolerance", tol.str(3), "additional depths", *limits,
+              "three-level frames", (limits[1]+2)//3, "worst cells", *words)
+
+
+def verify_edge_return_form(norm, mixed, discriminant):
+    """Follow the signed integer form for the squared tangent target 7/256."""
+    from math import gcd
+    from flint import fmpz_mat
+
+    lower = -7 * norm**2
+    cross = -14 * norm * mixed
+    upper = 256 * discriminant - 7 * mixed**2
+    divisor = gcd(gcd(abs(lower), abs(cross)), abs(upper))
+    start = (lower // divisor, cross // divisor, upper // divisor)
+    form = start
+    visited = set()
+    transform = fmpz_mat([[1,0],[0,1]])
+    while form not in visited:
+        visited.add(form)
+        previous = form
+        a,b,c = form
+        assert a < 0 < c and a+b+c != 0
+        if a+b+c < 0:
+            form = (a+b+c, b+2*c, c)
+            transform = transform * fmpz_mat([[1,0],[1,1]])
+        else:
+            form = (a, b+2*a, a+b+c)
+            transform = transform * fmpz_mat([[1,1],[0,1]])
+        a,b,c = form
+        former_endpoint = a-b+c
+        before = ((former_endpoint, b-2*c, c) if former_endpoint < 0
+                  else (a, b-2*a, former_endpoint))
+        assert before == previous
+    assert form == start and transform.det() == 1 and min(transform.entries()) > 0
+    a,b,c = start
+    binary = fmpz_mat([[2*a,b],[b,2*c]])
+    assert transform.transpose()*binary*transform == binary
+    for power in (transform, transform*transform):
+        q,p = int(power[0,0]), int(power[1,0])
+        trace = int(power[0,0] + power[1,1])
+        assert 256 * discriminant * p**2 * trace**2 == 7 * (norm*q+mixed*p)**2 * (trace**2-4)
+    return len(visited), transform
+
+
+def summarize_edge_returns(orbits):
+    assert len(orbits) == 112 and len({w for w,j in orbits}) == 64
+    lengths = {key: data[0] for key,data in orbits.items()}
+    assert min(lengths.values()) == 33 and max(lengths.values()) == 9053
+    assert {key for key,value in lengths.items() if value == 9053} == {
+        ((3,3,0),2), ((3,3,2),0), ((3,3,3),0), ((3,3,3),2)}
+    length, matrix = orbits[(1,1,1),0]
+    assert length == 33 and matrix.tolist() == [[64,579],[21,190]]
+    gain = 2 * arb(2).log() / (arb(263)/256).log()
+    print("Fixed addresses: 112 eligible edges in 64 children; integer-form periods 33 to 9053; exact trace law at both returns")
+    for cycle, height in enumerate([219963, 14190850588], 1):
+        power = matrix**cycle
+        q,p = int(power[0,1]), int(power[1,1])
+        ratio = (1 + Fraction(p*p, (q+3*p)**2)) / (1+Fraction(7,256))
+        error = (arb(ratio.numerator) / ratio.denominator).log() * gain/2
+        assert height*error < arb.pi() < (height+1)*error
+        print("111 upper endpoint, periods",cycle,"integer observing height",height,
+              "scaled error", (height*error).str(14))
+
+
+def verify_joint_prime_heights(cells, orbits, gain, target):
+    """Sweep integer spectral heights for lower endpoint readings from all children."""
+    from collections import defaultdict
+
+    cap = 10**12
+    readings = {word: [set(), set()] for word in cells}
+    fields = defaultdict(dict)
+    for (word, other), (period, matrix) in orbits.items():
+        gram = cells[word].transpose() * cells[word]
+        norm, mixed = int(gram[1,1]), int(gram[1,other])
+        disc = norm * int(gram[other,other]) - mixed**2
+        field = 7*disc
+        for p in range(2, isqrt(field)+1):
+            while field % (p*p) == 0:
+                field //= p*p
+        fields[word][other] = (field, period, int(matrix[0,0]+matrix[1,1]))
+
+        low, high = (0,1), (1,0)
+        lower_r = Fraction(0)
+        delay_gap = arb(2).log()
+        depth = 0
+        while cap*delay_gap > arb("0.01"):
+            readings[word][0].add(lower_r)
+            if depth % 3 == 0:
+                readings[word][1].add(lower_r)
+            p,q = low[0]+high[0], low[1]+high[1]
+            r = Fraction(disc*p*p, (norm*q+mixed*p)**2)
+            if r < target:
+                low = p,q
+                lower_r = r
+                ratio = (1+target)/(1+r)
+                delay_gap = gain/2 * (arb(ratio.numerator)/ratio.denominator).log()
+            else:
+                assert r > target
+                high = p,q
+            depth += 1
+        assert cap*delay_gap < arb("0.011")
+
+    probes = {}
+    for word, protocols in readings.items():
+        probes[word] = []
+        for tangents in protocols:
+            gaps = []
+            for r in sorted(tangents):
+                ratio = (1+target)/(1+r)
+                gaps.append(gain/2 * (arb(ratio.numerator)/ratio.denominator).log())
+            probes[word].append(gaps)
+
+    def allowed(protocol, tolerance):
+        common = [(15,cap)]
+        pi = arb.pi()
+        for protocols in probes.values():
+            intervals = []
+            for gap in protocols[protocol]:
+                left = int(((pi-tolerance)/gap).ceil().unique_fmpz())
+                right = int(((pi+tolerance)/gap).floor().unique_fmpz())
+                if left <= right:
+                    intervals.append((left,right))
+            merged = []
+            for left,right in sorted(intervals):
+                if merged and left <= merged[-1][1]+1:
+                    merged[-1] = merged[-1][0], max(right,merged[-1][1])
+                else:
+                    merged.append((left,right))
+            result = []
+            i = j = 0
+            while i < len(common) and j < len(merged):
+                left = max(common[i][0], merged[j][0])
+                right = min(common[i][1], merged[j][1])
+                if left <= right:
+                    result.append((left,right))
+                stop1, stop2 = common[i][1], merged[j][1]
+                if stop1 <= stop2:
+                    i += 1
+                if stop2 <= stop1:
+                    j += 1
+            common = result
+            if not common:
+                break
+        return common
+
+    for protocol, floor, height in [(0,185315007,3112689), (1,234308204,523)]:
+        assert allowed(protocol, arb(floor)/10**8) == []
+        assert allowed(protocol, arb(floor+1)/10**8) == [(height,height)]
+        print("Joint integer height protocol", protocol, "unique optimum", height,
+              "worst detuning bracket in 1e-8 units", floor, floor+1)
+    verify_committed_spectrum(probes)
+    verify_synchronized_return_height(fields)
+
+
+def verify_committed_spectrum(probes):
+    """Evaluate the actual sharp-cutoff complex zero sum at the best commit height."""
+    from flint import acb
+
+    height = 523
+    count = int(arb(height).zeta_nzeros().unique_fmpz())
+    zeros = acb.zeta_zeros(1,count)
+    assert count == 286 and zeros[-1].imag < height < acb.zeta_zero(count+1).imag
+    prime = arb(2).log()
+    def read(delay):
+        return sum((acb(0,z.imag*delay).exp() for z in zeros), acb(0))/height
+
+    gain = 2*prime/(arb(263)/256).log()
+    def split_delay(delay):
+        r = (2*delay/gain).exp()-1
+        return delay-gain*((4+2*r)/(4+r)).log()
+    assert arb("0.34542079") < split_delay(prime) < arb("0.34542081")
+    values = {}
+    split_values = {}
+    phases = []
+    for word, protocols in probes.items():
+        candidates = protocols[1]
+        gap = min(candidates, key=lambda g: float(abs(arb.pi()-height*g)))
+        assert all(g is gap or abs(arb.pi()-height*gap) < abs(arb.pi()-height*g) for g in candidates)
+        values[word] = read(prime-gap)
+        split_values[word] = read(split_delay(prime-gap))
+        phases.append(-height*gap)
+    assert sum(v.real > 0 for v in values.values()) == 30
+    assert sum(v.real < 0 for v in values.values()) == 34
+    assert all(arb("0.00313025") < v.imag < arb("0.05742475") for v in values.values())
+    assert values[3,0,0].imag < arb("0.00313027")
+    assert values[0,1,1].imag > arb("0.05742473")
+    reference = read(prime-arb.pi()/height)
+    assert arb("0.00295684") < reference.real < arb("0.00295686")
+    assert arb("0.04904885") < reference.imag < arb("0.04904887")
+    assert all(v.imag > 0 for v in split_values.values())
+    witness = abs(values[3,0,0]-split_values[3,0,0])
+    assert witness < arb("0.00649601524886")
+    assert all(abs(direct-split) > arb("0.00649601524885")
+               for direct in values.values() for split in split_values.values())
+    print("Same-path complex readout distance at 523:", witness.str(15))
+    verify_quadrature_sign_margin(height, zeros, phases)
+    print("Committed height 523, 286 zeros, real signs 30 positive/34 negative;",
+          "64 positive imaginary parts; ideal-delay finite sum", reference.str(12))
+
+
+def verify_quadrature_sign_margin(height, zeros, phases):
+    """Enclose the first sign loss under a continuous additive delay perturbation."""
+    prime = arb(2).log()
+    ordinates = [z.imag for z in zeros]
+    curvature = sum((g/height)**2 for g in ordinates)/height
+
+    def value_and_slope(phase):
+        delay = prime + phase/height
+        value, slope = arb(0), arb(0)
+        for g in ordinates:
+            sine, cosine = (g*delay).sin_cos()
+            value += sine
+            slope += g/height*cosine
+        return value/height, slope/height
+
+    intervals = [(arb("-6.3"), arb("-0.01"))]
+    while intervals:
+        left, right = intervals.pop()
+        center, radius = (left+right)/2, (right-left)/2
+        value, slope = value_and_slope(center)
+        if value - abs(slope)*radius - curvature*radius**2/2 > 0:
+            continue
+        assert radius > arb("1e-9")
+        intervals.extend([(left,center),(center,right)])
+    lo,hi = arb("0.00551843040"), arb("0.00551843041")
+    assert value_and_slope(0)[1] + curvature/100 < 0
+    assert value_and_slope(lo)[0] > 0 > value_and_slope(hi)[0]
+    rightmost = phases[0]
+    for c in phases[1:]:
+        rightmost = rightmost.max(c)
+    margin_lo = (lo-rightmost)/height
+    margin_hi = (hi-rightmost)/height
+    assert all(c-height*margin_hi > arb("-6.3") for c in phases)
+    assert arb("0.00153734") < margin_lo < margin_hi < arb("0.00153735")
+    print("Sharp joint additive delay radius for positive quadrature:",
+          margin_lo.str(14), margin_hi.str(14))
+
+
+def verify_synchronized_return_height(fields):
+    """Check the supplied simultaneous return indices using only traces and log heights."""
+    certificates = {
+        7: (42,487049302784764854902809467159480727664149610957297768301577607),
+        21: (21,143442502658805088622369158787379074946068562300513686450108780),
+        35: (42,136050663394234039967221744333991052128046755433282935009060768),
+        77: (3,1440252394511163010532704566716445012824004351521484932609448720),
+        91: (42,41854548821698233180360442298028601588070355481642229389184777),
+        119: (42,246043921677694239052122219948929892430683147513724303073530977),
+        133: (3,61057264003811446037111525512543662738428854128945639911167797),
+        301: (3,62727410176597131017567292636925372862892749396888433436805236),
+    }
+    forced = {next(iter(labels)) for cell in fields.values()
+              if len(labels := {v[0] for v in cell.values()}) == 1}
+    assert forced == set(certificates)
+    groups = {d: [] for d in certificates}
+    for cell in fields.values():
+        period,d,other,trace = min((p,d,j,tr) for j,(d,p,tr) in cell.items() if d in groups)
+        groups[d].append((period,trace))
+
+    def traces(trace, count):
+        prev, current = 2, trace
+        for i in range(1,count+1):
+            yield i,current
+            prev,current = current,trace*current-prev
+
+    with ctx.workprec(1024):
+        periods = []
+        for d,(power,multiplier) in certificates.items():
+            base = 57598 if d == 119 else min(tr for _,tr in groups[d])
+            target_trace = dict(traces(base,power))[power]
+            for digits,tr in groups[d]:
+                k, = (i for i,t in traces(tr,power) if t == target_trace)
+                assert digits*k % 3 == 0
+            lam = (arb(base)+(arb(base)**2-4).sqrt())/2
+            periods.append(2*power*multiplier*lam.log())
+        x = periods[0]
+        gain = 2*arb(2).log()/(arb(263)/256).log()
+        log_height = x + (arb.pi()/(14*gain/263)).log()
+        eps = arb("1e-12")
+        assert log_height > 40 and all(t > 40 for t in periods) and (-arb(40)).exp() < eps
+        low, high = (1-eps)/(1+eps)**2, 1/(1-eps)
+        bound = arb(0)
+        for period in periods:
+            phase = arb.pi()*(x-period).exp()
+            bound = bound.max(abs(phase*low-arb.pi())).max(abs(phase*high-arb.pi()))
+        assert bound < arb("0.00000295")
+        print("Common log height", log_height.str(14), "64-cell detuning error bound", bound.str(14))
+
+
+def verify_native_address_tapes(tapes):
+    """Execute the 13 signed quaternion instructions specified in Quantum Geometry §30.10."""
+    def multiply(q, r):
+        a,b,c,d = q
+        e,f,g,h = r
+        return (a*e-b*f-c*g-d*h, a*f+b*e+c*h-d*g,
+                a*g-b*h+c*e+d*f, a*h+b*g-c*f+d*e)
+
+    def conj(q):
+        return (q[0], -q[1], -q[2], -q[3])
+
+    def scale(k, q):
+        return tuple(k*x for x in q)
+
+    letters = [(1,2,0,0),(1,0,2,0)]
+    blocks = [multiply(x,y) for x,y in product(letters, repeat=2)]
+    stages = [3,7,11,13]
+    instructions = [(scale(stages[i+1],conj(u)), 25*stages[i])
+                    for i in range(3) for u in blocks]
+    instructions.append(((3,0,0,0),13))
+
+    def prepare(digits):
+        q=(3,0,0,0)
+        for d in reversed(digits):
+            q=multiply(q,blocks[d])
+        return q
+
+    def execute(q):
+        trace = []
+        while True:
+            gates = []
+            for index,(num,den) in enumerate(instructions,1):
+                prod=multiply(q,num)
+                if all(x%den == 0 for x in prod):
+                    gates.append((index,tuple(x//den for x in prod)))
+            if not gates:
+                assert q == (3,0,0,0)
+                return trace
+            assert len(gates)==1
+            j,q=gates[0]
+            trace.append(j)
+            assert len(trace)<=92
+
+    assert prepare((0,1,2)) == (-321,-72,108,144)
+    assert execute(prepare((0,1,2))) == [1,6,11,13]
+    max_bits = 0
+    for digits in tapes:
+        initial = prepare(digits)
+        trace = execute(initial)
+        assert len(digits) == 69 and len(trace) == 92 and trace[3::4] == [13]*23
+        assert tuple((j-1) % 4 for j in trace if j != 13) == digits
+        max_bits = max(max_bits, max(abs(x).bit_length() for x in initial))
+    assert len(tapes) == 64 and max_bits == 162
+    print("Native address tapes: 64 initial cells, 23 frames, 92 unique transitions, maximum initial component bits", max_bits)
 
 
 def verify_aperture_gains(gamma, threshold):
