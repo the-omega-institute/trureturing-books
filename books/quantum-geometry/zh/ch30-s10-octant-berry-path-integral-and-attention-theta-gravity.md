@@ -67,6 +67,8 @@ $$
 
 若把一拍定为沿**同一条闭路走一圈**，四拍后中心胞的相位为 $U^4=(329-460i\sqrt2)/729$，根胞的相位为 $(e^{-i\pi/4})^4=-1$。两条闭路上的量子射线每圈都回到起点。寻址的 $0\to1\to2\to3$ 则记录从根胞到所选三级子胞的深度，要取得相位还须指定一条有向闭路。
 
+若把这座三级子胞当作下一轮的根，重置的是局部深度。设 $M$ 的三列为子胞依次排列的三个线性无关的顶点向量。局部八分体内或边界上的单位方向 $u$（各坐标非负） 在原球面上对应 $Mu/\lVert Mu\rVert$，所以还原夹角要用 $M^{\mathsf T}M$，还原有向闭路还须保留定向。[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) 中自旋提升走两圈才回到起点。[§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) 逐层数出 Spectre 替换产生的两类超砖。Chair44 的相位记录格点的逐级偏移，两级地址与八分体的三级地址各占六比特。若只问哪扇门被选中，可以保留父地址 $n$，再写入一个六十四进制数字。[@ex-robin-5040-threshold] 算出哪些子地址是父地址的倍数，以及再走一步时罗宾余量怎样变化。这个算术读数只取决于地址。用注意力分配解释时钟速率，则另有本节的模型假设。
+
 下面在第一张预设实验卡中亲手拖动有理枢轴 $[q:q:p]$，检验最短一次正交弧与最长两次正交弧之间的贝里相位—固有时谱：
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" preset="octant-short-vs-long-berry-path-spectrum" height="540"}
