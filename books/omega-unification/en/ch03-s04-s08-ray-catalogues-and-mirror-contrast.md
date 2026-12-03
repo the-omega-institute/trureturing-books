@@ -1036,6 +1036,24 @@ Even the unordered pair therefore determines each summand in the height average.
 
 One setting does not suffice when the instrument must choose from these four in advance, sees only a magnitude, and the unknown angle can vary continuously. At setting $|1+2x|$, the values $x=0,-1$ both give one, while the targets $\cos(2\theta)$ are $-1,1$. For $|1-2x|$ take $x=0,1$. For $|-1\pm2y|$ take $y=0,\pm1$ with the corresponding sign. Two settings are therefore minimal for this instrument. With a known rational start and an exact reading, the [modulo-four test](#mirror-arc-rational-clock-phase-sign-decoder) recovers the signed $1+2x$ from $E_1$, so a single setting suffices in that domain.
 
+<a id="mirror-arc-native-clock-divisor-multiplicity"></a>
+
+**Can prime factorization count all preparations giving a specified clock reading?** `ARGUED` Extend the [odd-height attainment criterion](#mirror-arc-exact-sharp-height-factorization) to a signed reading $F=N/H^2$. Fix odd $H>0$, $|N|<3H^2$ and $N\equiv3$ or $11\bmod12$. Put $M=(3H^2+N)/2$ and $K=(3H^2-N)/4$. Let $f(t)=\sum_{d\mid t}\chi_{-3}(d)$, where $\chi_{-3}$ takes values $0,1,-1$ on $0,1,2\bmod3$. First count all signed integer quadruples of squared norm $H^2$, allowing common factors. The number producing this reading is
+
+$$
+C(H,N)=
+\begin{cases}
+12f(M)f(K),&3\mid N,\\
+6f(M)f(K),&3\nmid N .
+\end{cases}
+$$
+
+Write $s=b+c+d$, $u=b-c$ and $v=c-d$. The reading and normalization become $s^2+3a^2=M$ and $u^2+uv+v^2=K$. Reconstruction requires only that $c=(s-u+v)/3$ be integral, giving $b=c+u$ and $d=c-v$. The two norm equations give $s^2\equiv(u-v)^2\bmod3$. When $3\mid N$ both residues are zero and every pair is compatible. Otherwise $(u,v)\mapsto(-u,-v)$ leaves exactly half the pairs compatible for each $s$.
+
+By unique factorization in the Eisenstein integers, the number of norm representations of a positive integer $t$ is $6f(t)$. The six units supply the factor six. Exponent $e$ at a split prime can be distributed between its conjugate factors in $e+1$ ways, an inert prime needs even exponent, and the ramified prime three allows one choice. The second equation has $6f(K)$ solutions directly. Since $M$ is odd, there are three equally represented nonzero classes modulo two, and the class of one corresponds exactly to the signed solutions of $s^2+3a^2=M$. This gives $2f(M)$ solutions of the first equation. Multiplication with the modulo-three compatibility factor gives the formula.
+
+Set $C=0$ for readings outside the allowed congruence classes. For preparations of least denominator exactly $H$, the count is $\sum_{e\mid H,\,e^2\mid N}\mu(e)\,C(H/e,N/e^2)$, where $\mu$ denotes the arithmetic Möbius function. Dividing all four numerators by $e$ divides the height by $e$ and the integer reading numerator by $e^2$, giving the inversion. For example $H=3,N=-1$ gives $24$ signed preparations and $H=13,N=11$ gives $48$. An observer identifying $q$ with $-q$ as one rotation divides every count by two.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
