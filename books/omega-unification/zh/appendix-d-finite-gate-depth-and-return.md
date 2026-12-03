@@ -22,6 +22,32 @@
 
 `ARGUED` 固定参考值 $\hat g=0$，按解析重数对截至 $T$ 的所有正零点纵标取平均。令 $x=\max(X,X^{-1})$，[钉版临界线声明](lean:D5/S3/Zeros/GRH.riemannHypothesis) 给出 $x^\rho/\sqrt x=e^{i\gamma\log x}$。由于分子、分母的素因子互不相同且各阶数为正，$x>1$ 且为非整数，故 $\Lambda(x)=0$。经典定频 Landau 公式给出 $\sum_{0<\gamma\le T}x^\rho=O_x(\log T)$。由 $N(T)\sim T\log T/(2\pi)$，除以 $\sqrt x N(T)$ 后取实部，得概率偏离 $75/512$ 的量为 $O_{x,F}(\epsilon/T)$。在补偿模型中，素数 $5$ 和 $13$ 的时钟仍参与门词，其在偏移密度中的阶数为零。改变这两个时钟的高度并平移各自独立均匀的偏移，可保持整个总相位分布。检验这两个时钟的同步性需要对它们的高度敏感的观测。 [K. Ford 与 A. Zaharescu，*On the distribution of imaginary parts of zeros of the Riemann zeta function*（2004 年预印本），式 (1.1) 和 (1.6)](https://arxiv.org/abs/math/0405459v2) · [高度平移论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354520331)
 
+## 一跳正交与两跳正交何时一致？ {#ou-orbit-overlap-criterion}
+
+`MODEL` 固定单位四元数 $L,R$，从单位起始射线反复施加同一门 $F(x)=Lx\bar R$。设 $a=\operatorname{Re}L$、$b=\operatorname{Re}R$、$h_1=\langle x,Fx\rangle$、$h_2=\langle x,F^2x\rangle$。
+
+`ARGUED` 把观测整体向前平移一步，相邻内积保持不变，所以 $\langle Fx,F^2x\rangle=h_1$。起点与两跳端点的内积则为
+
+$$
+h_2=4ab\,h_1+1-2(a^2+b^2).
+$$
+
+`ARGUED` 用起始射线对左转子的虚部作共轭，得到 $h_1=ab+u\cdot v$，其中 $|u|=\sqrt{1-a^2}$、$|v|=\sqrt{1-b^2}$。改变起始射线便能取得点积的整个容许区间。冻结声明 `kappa_mul_mul` 保证两侧乘单位四元数时读数 $\kappa(p,q)=(1+\langle p,q\rangle)/2$ 不变，因而内积不变。冻结声明 `exists_unitary_mul_eq_mul` 保证实部相同的实单位四元数可由单位四元数共轭。[读数不变性](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.lean#L30-L40) · [读数定义](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L71-L74) · [单位共轭](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.lean#L84-L99)
+
+`ARGUED` 存在首跳正交的射线当且仅当 $a^2+b^2\le1$。在首跳正交的射线上，两跳端点也正交当且仅当 $a^2+b^2=1/2$。对满足此式的门，内积绝对值的增益为 $4|ab|\le1$，且恰在 $|a|=|b|=1/2$ 时等于一。取 $x=1$ 为例，左转子 $i$ 与单位右转子的首跳内积为零，两跳端点内积却为 $-1$。若改用分别与 $(1,1,1,1)$、$(1,-1,1,-1)$ 成比例的单位转子，两个内积都为零。
+
+`CERT` 所引实验报告用 Lean 4.35.0 在新内核中重放四个整数四元数根及其传递闭包，共 236 个声明，公理数为零。四个根分别为 `adjacent` 与 `endpoint`（无除法恒等式）、`endpoint_zero_iff`（整数四元数 $x$ 非零且首跳内积为零）以及 `same_first_distinct_endpoints`（两个整数见证）。重放使用钉版 [`3c2b40898227cb21e1bb59aaa3060dec83c488d8`](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8) 的 trureturing 严格库与宿主库。严格证明导入 `OmegaInit.Data.Int.Basic` 和 `OmegaMath.Algebra.Quaternion` 及其依赖，宿主运行器调用 `OmegaChecks.InitPort.StrictReplay`。[整数四元数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/OmegaOrbitOverlaps.lean) · [新内核重放程序](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/ReplayOrbitOverlaps.lean) · [重放结果与复现说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-starting-ray-counts.md#when-does-a-second-orthogonality-test-add-information) · [重放结果报告](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
+
+`ARGUED` 已知具体的门后，能选出多接近正交的三元组？设 $m=ab$、$q=\sqrt{(1-a^2)(1-b^2)}$、$d=4ab$、$c=1-2(a^2+b^2)$。三对内积的绝对值取最大，再对起始射线取最小，所得为
+
+$$
+\delta=\max\left\{0,|m|-q,|dm+c|-|d|q,\frac{|c|}{1+|d|}\right\}.
+$$
+
+首跳内积的范围是 $[m-q,m+q]$。给定容差 $e$，首跳内积 $s$ 须在该区间内，同时满足 $|s|\le e$ 和 $|ds+c|\le e$。当 $d$ 非零时，这三个闭区间两两相交当且仅当它们有公共点；若 $d=0$，两跳端点内积为常数。
+
+`ARGUED` 对深度 $k$ 的 $64^k$ 个原生有序门址均匀抽样，等价于取六个服从乘积 Haar 测度的独立相位坐标的倍频余弦符号。记 $p_k=(1+2(-1/2)^k)/3$。单侧累积转子属于八个坐标单位或者 16 个半整数 Hurwitz 单位。从坐标单位出发，任何一个原生步都会到达半整数单位；从半整数单位出发，八个原生步中有四个给出坐标单位。于是坐标单位的概率满足 $p_{k+1}=(1-p_k)/2$，初值为 $p_0=1$。当两侧的半整数转子个数依次为二、一、零时，最优容差分别为 $0,1/2,1$。两侧独立，三类的概率便为 $(1-p_k)^2,2p_k(1-p_k),p_k^2$。深度为二时，4,096 个门址分别有 1,024、2,048、1,024 个属于这三类。容差为零的 1,024 个门址允许按每个门分别选取实起始射线。固定起始射线 $[1]$ 时，有 384 个门址给出两两正交。同一单侧概率也出现在[无向第一坐标轴回返计数](appendix-g-waist-spin-calibration.md#thm-ou-native-two-frame-order)中。深度趋于无穷时，三类的比例趋于 $4/9,4/9,1/9$。对每个固定深度，按解析重数均匀抽样 $0<\gamma\le T$ 的正 ζ 零点。临界线输入 [@thm-ou-ch03-imported-rh] 与[六素数门字定律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)给出高度极限 $T\to\infty$ 中相同的频率。[精确转移与容差证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-starting-ray-counts.md#closest-achievable-orthogonal-triple-at-any-word-depth) · [原生转移证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/nearest-orthogonal-triple.py) · [六素数结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
+
 ## 从标量读数辨认首返拍 {#ou-finite-scalar-first-return}
 
 [有理单位探针的奇偶判据与 Pell 边界](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)说明怎样从一拍读数判断是否回整。若只读到前 $m$ 拍，能否提前辨认整个 $d$ 拍窗口的首返标签？从 $q_0=1$ 出发，允许半整中间态。第 $b$ 拍按 $p=2,3,5,7,11,13$ 的顺序读取 $\cos(2^{b-1}\gamma\log p)$ 的符号，零归正号，前三位和后三位分别选定左右三爻门。每条轨迹固定一个高度 $\gamma$。标签为窗口内首次到达整态的正拍号，若没有则记为 $>d$。
@@ -49,32 +75,6 @@ $$
 相容的两条路径若在已观测段回整，首返必在同一拍。故前两个因子只数“报告仍相容，且两路都还未回整”的前缀。均匀门对的首拍有 $128$ 对落在相同半整态，另有 $128$ 对落在不同而互逆的半整态，共有 $64^2$ 对可选。随后同轴在“相同、互逆”两类间的保留转移为 $\left(\begin{smallmatrix}5&4\\4&5\end{smallmatrix}\right)/64$，行和为 $9/64$。异轴只保留相同态，故每拍乘 $5/64$。剩余 $k=d-m$ 拍里，只要路径仍在半整态，下一拍的回整概率就是 $1/4$。$B_k$ 是它们首返标签不同的概率，已扣除同一拍回整和两路均未回整。若 $m=d$，混淆精确为零。
 
 当 $\log T\ge C2^d$ 时，逐词估计给每个长度为 $d$ 的门词质量 $64^{-d}(1+O(2^d/\log T))$，其中 $C$ 和误差常数对门词与深度一致。[逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)将两个词的质量相乘，再对目标词对求和。同一门词的首返标签相同，去掉同一索引的配对只需乘归一化因子 $N(T)/(N(T)-1)$。因此在有限 $T$ 下，当 $1\le m<d$、$\log T\ge C2^d$ 且 $N(T)\ge2$ 时，实际频率等于上式乘 $1+O(2^d/\log T+1/N(T))$，误差对 $m,d$ 一致。在 $2^d=o(\log T)$ 时也允许 $d$ 增长。RH 用于零点位置和逐词估计，配对因子来自书面组合计数。[配对计数与相对误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297434323)
-
-## 一跳正交与两跳正交何时一致？ {#ou-orbit-overlap-criterion}
-
-`MODEL` 固定单位四元数 $L,R$，从单位起始射线反复施加同一门 $F(x)=Lx\bar R$。设 $a=\operatorname{Re}L$、$b=\operatorname{Re}R$、$h_1=\langle x,Fx\rangle$、$h_2=\langle x,F^2x\rangle$。
-
-`ARGUED` 把观测整体向前平移一步，相邻内积保持不变，所以 $\langle Fx,F^2x\rangle=h_1$。起点与两跳端点的内积则为
-
-$$
-h_2=4ab\,h_1+1-2(a^2+b^2).
-$$
-
-`ARGUED` 用起始射线对左转子的虚部作共轭，得到 $h_1=ab+u\cdot v$，其中 $|u|=\sqrt{1-a^2}$、$|v|=\sqrt{1-b^2}$。改变起始射线便能取得点积的整个容许区间。冻结声明 `kappa_mul_mul` 保证两侧乘单位四元数时读数 $\kappa(p,q)=(1+\langle p,q\rangle)/2$ 不变，因而内积不变。冻结声明 `exists_unitary_mul_eq_mul` 保证实部相同的实单位四元数可由单位四元数共轭。[读数不变性](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.lean#L30-L40) · [读数定义](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L71-L74) · [单位共轭](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.lean#L84-L99)
-
-`ARGUED` 存在首跳正交的射线当且仅当 $a^2+b^2\le1$。在首跳正交的射线上，两跳端点也正交当且仅当 $a^2+b^2=1/2$。对满足此式的门，内积绝对值的增益为 $4|ab|\le1$，且恰在 $|a|=|b|=1/2$ 时等于一。取 $x=1$ 为例，左转子 $i$ 与单位右转子的首跳内积为零，两跳端点内积却为 $-1$。若改用分别与 $(1,1,1,1)$、$(1,-1,1,-1)$ 成比例的单位转子，两个内积都为零。
-
-`CERT` 所引实验报告用 Lean 4.35.0 在新内核中重放四个整数四元数根及其传递闭包，共 236 个声明，公理数为零。四个根分别为 `adjacent` 与 `endpoint`（无除法恒等式）、`endpoint_zero_iff`（整数四元数 $x$ 非零且首跳内积为零）以及 `same_first_distinct_endpoints`（两个整数见证）。重放使用钉版 [`3c2b40898227cb21e1bb59aaa3060dec83c488d8`](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8) 的 trureturing 严格库与宿主库。严格证明导入 `OmegaInit.Data.Int.Basic` 和 `OmegaMath.Algebra.Quaternion` 及其依赖，宿主运行器调用 `OmegaChecks.InitPort.StrictReplay`。[整数四元数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/OmegaOrbitOverlaps.lean) · [新内核重放程序](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/ReplayOrbitOverlaps.lean) · [重放结果与复现说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-starting-ray-counts.md#when-does-a-second-orthogonality-test-add-information) · [重放结果报告](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
-
-`ARGUED` 已知具体的门后，能选出多接近正交的三元组？设 $m=ab$、$q=\sqrt{(1-a^2)(1-b^2)}$、$d=4ab$、$c=1-2(a^2+b^2)$。三对内积的绝对值取最大，再对起始射线取最小，所得为
-
-$$
-\delta=\max\left\{0,|m|-q,|dm+c|-|d|q,\frac{|c|}{1+|d|}\right\}.
-$$
-
-首跳内积的范围是 $[m-q,m+q]$。给定容差 $e$，首跳内积 $s$ 须在该区间内，同时满足 $|s|\le e$ 和 $|ds+c|\le e$。当 $d$ 非零时，这三个闭区间两两相交当且仅当它们有公共点；若 $d=0$，两跳端点内积为常数。
-
-`ARGUED` 对深度 $k$ 的 $64^k$ 个原生有序门址均匀抽样，等价于取六个服从乘积 Haar 测度的独立相位坐标的倍频余弦符号。记 $p_k=(1+2(-1/2)^k)/3$。单侧累积转子属于八个坐标单位或者 16 个半整数 Hurwitz 单位。从坐标单位出发，任何一个原生步都会到达半整数单位；从半整数单位出发，八个原生步中有四个给出坐标单位。于是坐标单位的概率满足 $p_{k+1}=(1-p_k)/2$，初值为 $p_0=1$。当两侧的半整数转子个数依次为二、一、零时，最优容差分别为 $0,1/2,1$。两侧独立，三类的概率便为 $(1-p_k)^2,2p_k(1-p_k),p_k^2$。深度为二时，4,096 个门址分别有 1,024、2,048、1,024 个属于这三类。容差为零的 1,024 个门址允许按每个门分别选取实起始射线。固定起始射线 $[1]$ 时，有 384 个门址给出两两正交。同一单侧概率也出现在[无向第一坐标轴回返计数](appendix-g-waist-spin-calibration.md#thm-ou-native-two-frame-order)中。深度趋于无穷时，三类的比例趋于 $4/9,4/9,1/9$。对每个固定深度，按解析重数均匀抽样 $0<\gamma\le T$ 的正 ζ 零点。临界线输入 [@thm-ou-ch03-imported-rh] 与[六素数门字定律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)给出高度极限 $T\to\infty$ 中相同的频率。[精确转移与容差证明](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-starting-ray-counts.md#closest-achievable-orthogonal-triple-at-any-word-depth) · [原生转移证书](https://github.com/the-omega-institute/trureturing-experiments/blob/ffe126b23c9c5107c7854a38273c9a34c822dae3/experiments/ch39-omega-research/replay/native-axis-order/nearest-orthogonal-triple.py) · [六素数结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
 
 ## 深度二时，四个相位足以分辨两个原生标架 {#ou-even-depth-four-phase-orthogonality-detail}
 
