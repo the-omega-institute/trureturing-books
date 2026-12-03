@@ -119,7 +119,7 @@ $$
 
 ## 能从等长复合读数恢复局部时率吗？ {#ou-observed-clock-local-rate}
 
-`ARGUED`。在标定坐标中，$H'(y)$ 是每单位原始读数对应的局部可加时间。归一化只给出 $\int_0^1 H'(y)\,dy=1$，容许各处的换算速率不同。记 $\beta=\alpha/(1+\alpha)$。从倍增映射恢复 $H'$，若每次误差至多为 $\epsilon y^b$，则完整读数的最坏均匀误差在 $b>0$ 时为 $\Theta(\epsilon^\beta)$，在 $b=0$ 时为 $\Theta(\epsilon^\beta\log(1/\epsilon))$。用 $T$ 次查询时，各加 $T^{-\alpha}$。正指数的结论也允许含两段的任意固定有限段数表。零指数的结论允许含两段、段数均为二的幂的固定有限表。
+`ARGUED`。在标定坐标中，$H'(y)$ 是每单位原始读数对应的局部可加时间。归一化只给出 $\int_0^1 H'(y)\,dy=1$，容许各处的换算速率不同。记 $\beta=\alpha/(1+\alpha)$。从倍增映射恢复 $H'$，若每次误差至多为 $\epsilon y^b$，则完整读数的最坏均匀误差在 $b>0$ 时为 $\Theta(\epsilon^\beta)$，在 $b=0$ 时为 $\Theta(\epsilon^\beta\log(1/\epsilon))$。用 $T$ 次查询时，各加 $T^{-\alpha}$。两个结论都允许含两段的任意固定有限段数表。绝对噪声下先给出二次幂段数的显式构造，再处理一般段数。
 
 对两个相容标定设 $G=H_2\circ H_1^{-1}$、$E(t)=G(t)-2G(t/2)$。[分带网格](#ou-observed-clock-finite-scale-dependent-doubling)给出 $\tau\le v\le d$ 上
 $$
@@ -143,6 +143,30 @@ $$
 其中 $\psi$ 光滑、支撑在 $(-1,1)$ 且 $\psi'(0)=1$。和式在整个区间上一致有限。各支撑互离，因此 $\|E_0\|_\infty\le Cc\epsilon$、$[E_0']_\alpha\le Cc$，后者可用距离 $h$ 处的一阶、二阶导数估计拼接。链式法则给出 $[g']_\alpha\le Cc\sum_{\ell\ge0}2^{-\ell\alpha}$，而 $\|g'\|_\infty=O(c\epsilon^\beta\log(1/\epsilon))$。小常数 $c$ 使 $H(y)=y+g(y)$ 满足先验。每段支撑与所有 $2^{-\ell}$ 至少相隔 $t_j/3-h$，故 $g$ 固定端点与所有二的负幂。倍增缺差恰为 $E_0$，而 $2^n$ 段的未截断缺差是 $n$ 项加权和，量级仍为 $O_n(c\epsilon)$。两标定的饱和阈值重合。取共同中点读数，仍有 $g'(t_*)=c\epsilon^\beta(J+1)$，因为每次折半都落在一个支撑的中心。
 
 预算下界沿用固定查询输入和输出的间隙构造。宽度为 $h_0\ge1/(2T+1)$ 的间隙内，幅度为小常数乘以 $h_0^{1+\alpha}$ 的光滑凸起保留完整记录，并使导数相差 $\Omega(T^{-\alpha})$。
+
+## 为何固定的复合段数仍保留绝对噪声的时率对数项？ {#ou-observed-clock-absolute-rate-library}
+
+`ARGUED`。对含两段的任意固定整数段数表，绝对读数误差 $\epsilon$ 下恢复 $H'$ 的最坏均匀误差仍为 $\Theta(\epsilon^\beta\log(1/\epsilon))$，有限预算再加 $T^{-\alpha}$。上界和预算下界沿用[局部时率界](#ou-observed-clock-local-rate)。噪声下界需要让不同复合段数的扰动缺差同时很小。
+
+设 $p_1,\ldots,p_d$ 是段数表里出现的奇素数，$\omega_i=\log_2 p_i$。每个 $\log_2 q$ 在模 $1$ 下等于 $u_q\cdot\omega$，其中 $u_q$ 是固定整数向量。取 $t_*=r/2^v\in(1/2,1)$，$r$ 是未出现在表中的奇素数，记 $x_*=\log_2 t_*$。当 $\|n\|_\infty\le N$ 时，圆周上的点 $x_*+n\cdot\omega$ 两两相距至少 $c_0(1+N)^{-D}$，并与 $0$ 及所有 $-\log_2 q$ 保持同阶的最小距离。实际上，取最近的整数校正后，距离乘以 $\log 2$ 就是固定素数对数的整数线性形式，系数大小为 $O(1+N)$。素因子唯一分解保证线性形式非零，与固定点的比较还保留了 $r$ 的非零系数。于是得到上述多项式下界。[对数线性形式下界](https://doi.org/10.1515/crll.1993.442.19)
+
+取 $h=\epsilon^{1/(1+\alpha)}$，以及 $a_j=2^{-j-4}$ 从 $j=0$ 到最后一个 $a_j\ge h^\theta$ 的指标 $J$，其中 $0<\theta<1/(2D+1)$ 固定。令 $N_j=\lceil a_j^{-2}\rceil$、$\rho_j=h/a_j$。在第 $j$ 个尺度，以 $x_*+n\cdot\omega$ 为中心，放置半宽 $\rho_j$ 的周期复制光滑凸起。凸起轮廓 $\psi$ 支撑在 $(-1,1)$，且 $\psi(0)=0$、$\psi'(0)=1$。令第 $n$ 项的幅度为 $(\epsilon/a_j)(1-\|n\|_\infty/N_j)_+$，记和为 $P_j$。因 $h/a_j^{2D+1}=o(1)$，即使将指标盒扩展固定距离，各支撑也互不相交，且避开所有固定点。由此有
+$$
+\|P_j\|_\infty\le C\epsilon/a_j,\qquad
+\|P_j'\|_\infty\le C\epsilon/h,\qquad
+\|P_j''\|_\infty\le C\epsilon a_j/h^2.
+$$
+平移 $\log_2 q$ 只将指标移动 $u_q$。任一位置只落在一个扩展盒内的支撑上，该项权重的变化至多为 $\|u_q\|_\infty/N_j$。所以平移前后的上确界差至多为 $C_q\epsilon a_j$。若段数表无奇素因子，每个尺度只有一个中心，平移差为零。
+
+取在 $s\le1$ 时为零、在 $s\ge2$ 时为一的光滑截断 $\chi$。设 $H(y)=y+c\sum_j g_j(y)$，其中 $g_j(y)=y\chi(y/a_j)P_j(\log_2 y)$ 在 $y>0$，并设 $g_j(0)=0$。所有 $g_j$ 在 $1$ 与 $1/q$ 为零。在 $t_*$ 所有截断都为一，中心凸起对 $g_j'(t_*)$ 的贡献都是 $\epsilon/(h\log 2)$，总速率差因此为 $\Theta(\epsilon^\beta\log(1/\epsilon))$。
+
+写 $B=\epsilon/h=h^\alpha$。微分得到 $\|g_j'\|_\infty\le CB$ 和 $|g_j''(y)|\le CB a_j/(hy)$，其中截断的导数只在 $y$ 与 $a_j$ 同阶时出现。对 $0\le u<v$，只有 $a_j\le v$ 的项会贡献导数差。若 $v-u<v/2$，一阶及二阶导数界给出
+$$
+|g_j'(v)-g_j'(u)|\le C(a_j/v)^\alpha(v-u)^\alpha .
+$$
+较远时用 $h\le a_j$ 和 $\|g_j'\|_\infty$ 仍得同一界。系数关于 $j$ 作几何求和，故扰动的导数 Hölder 半范数为 $O(c)$。导数本身的大小至多 $O(cB(J+1))=o(1)$。取小的固定 $c$ 即符合标定先验。
+
+对 $qy\le1$，将 $g_j(qy)-qg_j(y)$ 分为角坐标平移项与截断变化项。平移项至多 $C_q\epsilon a_j$，可直接求和。截断变化只发生在 $y/2<a_j<qy$，对固定 $y$ 只有 $O_q(1)$ 个尺度，每项为 $O_q(\epsilon)$。因此未截断复合缺差为 $O_q(c\epsilon)$。各饱和阈值相同，截断后的原始读数差由逆映射的 Lipschitz 界控制。取小的固定 $c$，所有段数都可在同一对标定之间共享中点读数。
 
 ## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
 
