@@ -14,7 +14,7 @@
 
 以常速 $L\le L_F$ 在 $[0,1]$ 上参数化，测地方程给出 $|u''|\le L^2|f'|/f<L^2/5$。$u'$ 的均值为 $a>1/1000$，故处处 $u'>0$。由于方向位移为正，Clairaut 常数 $p=f^2d\varphi/d\ell\in(0,f(-a))$。方程 $b=\int_{-a}^{0}\frac{p}{f(u)\sqrt{f(u)^2-p^2}}\,du$ 在此范围随 $p$ 严格增加，给出最短路径 $D$ 的唯一性。其方向图满足 $u_{\varphi\varphi}=ff'+2(f'/f)u_\varphi^2>0$，故位于弦 $-a(1-\varphi/b)$ 下方。体联络在 $F$ 两腿的积分为零。$F$ 后逆向 $D$ 的环具有正角 $J=\int_0^b f'(u(\varphi))d\varphi$。此带内 $f'\ge-u,f'\le f'(-a)=1/\sqrt{40402}$，给出 $0<ab/2\le J\le b/\sqrt{40402}<1/10000$。
 
-该有向分析器对直达后逆自身读零，对折行后逆直达读 $\sin J$，实际过去—未来反射后同读。确定性闭误差半径小于 $\sin J/2$ 时且仅此时，两报告区间不交。正则点的直角折线非最短，故直达长度严格更小。在同一配准曲线上，圆球比较环的被积函数 $\cos(\pi/4+\sqrt2u)-1/\sqrt2$ 在 $-a\le u<0$ 严格介于零与 $f'(u)/\sqrt2$ 之间，其角和旋子半角都不同于体输运。端点堆给出链无关的端点输运，闭环为恒等；要联合配准实际度规输运与端点等价，必须包含此非平凡 holonomy。用这两个得分选出的两种等谱线功率概率律，还可由[相干参照的中心化指标秩](appendix-a-actual-normal-frame-dynamics.md#ou-coherent-rank-unknown-relative-clock)区分。
+该有向分析器对直达后逆自身读零，对折行后逆直达读 $\sin J$，实际过去—未来反射后同读。确定性闭误差半径小于 $\sin J/2$ 时且仅此时，两报告区间不交。正则点的直角折线非最短，故直达长度严格更小。在同一配准曲线上，圆球比较环的被积函数 $\cos(\pi/4+\sqrt2u)-1/\sqrt2$ 在 $-a\le u<0$ 严格介于零与 $f'(u)/\sqrt2$ 之间，其角和旋子半角都不同于体输运。端点堆给出链无关的端点输运，闭环为恒等；要联合配准实际度规输运与端点等价，必须包含此非平凡 holonomy。用这两个得分选出的两种等谱线功率概率律，还可由[相干参照的中心化指标秩](appendix-a-actual-normal-frame-dynamics.md#ou-coherent-rank-unknown-relative-clock)区分。 给直达和折行配平抵达时刻与固有时后，还可比较[滑移规则能看到哪些相位](appendix-g-two-route-arrival-and-proper-time.md#ou-equal-clock-mask-slip)。
 
 ## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor-transport}
 

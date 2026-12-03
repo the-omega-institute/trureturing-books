@@ -84,6 +84,20 @@ $$
 
 若参考曝光还须保持完整的纵坐标配对分布，则首次重合的总变差阈值介于 $0.29432595$ 与 $0.29432598$ 之间。即使允许配对变化，当 $\eta\le1/25$ 时，每项复读数的报告误差严格小于 $0.0139820$ 仍可区分两条路线。[尖锐阈值与有限计算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376980451)
 
+### 共用相位原点下的双包交换读数 {#ou-equal-clock-packet-exchange}
+
+`MODEL` 共同原点下，单包无法保留绝对相位，两包却可保留相位差。取[实际边界的一次与两次直角折行](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)，沿用该处速度和等待。把有向横向分量以增益 $10000$ 转成第一包的附加相位 $\theta_R$，两路分别得 $-1$ 和 $0$ 弧度。假设可相干制备等幅包态 $\lvert\phi\rangle=(\lvert0\rangle+e^{i\phi}\lvert1\rangle)/\sqrt2$，两路的相对相干可见度同为 $0<V\le1$，布居保持不变。相位增益、交换投影和玻恩读数均取为已标定的模型输入。
+
+由 [@thm-ou-ch03-imported-rh] 取临界线全谱，在全部带符号纵坐标上按解析重数乘以 $h\operatorname{sinc}^2(h\gamma/2)$ 归一化，其中 $h=1/128$。两包相位为 $A+\theta_R+\xi$ 与 $B+\xi$，其中 $A=\Gamma\log5$、$B=\Gamma'\log10$，$\xi$ 是共用原点。概率 $q$ 的指定分支共用一次抽样 $\Gamma'=\Gamma$，其余分支允许任意保持两个边缘的耦合，其中也可偶然复用。两路使用同一个联合律，抽样与分支标签均隐藏。
+
+`ARGUED` 对共同相位旋转平均后，四个积基态 $00,01,10,11$ 的布居均为 $1/4$。只有总激发数相同的 $10$ 与 $01$ 间保留非对角元 $Ve^{i\theta_R}K/4$ 及其共轭，其中 $K=\mathbb E e^{i(A-B)}$。共同抽样给 $-s$，$s=-\mathbb E\cos(\Gamma\log2)>0$，故 $K=-qs+(1-q)K_f$，$K_f$ 为其余分支的相干。所有不变测量同读当且仅当 $K=0$。取 $\lambda=\arg(1-e^{-i})$，对两路均投影到 $(\lvert10\rangle+e^{-i\lambda}\lvert01\rangle)/\sqrt2$，所得二值总变差为 $V\sin(1/2)|\operatorname{Re}K|/2$。
+
+在 $q=7/10$，混合两种其余分支的抽样即可令 $K=0$。一法独立取两个纵标。另一法独立取绝对值，再用同一个公平随机符号使两个相位的正弦同号。后一法保持边缘，因为给定任何绝对值，每侧符号仍公平。两种相干皆实，且分居 $7s/3$ 的两侧。反过来，分开对中心化余弦及正弦用 Cauchy–Schwarz，可用边缘矩给出适用于任意耦合的 $\operatorname{Re}K_f$ 上界。
+
+`CERT` 从平滑显式公式逼近三角窗，得到本制备的边缘矩区间。指定共用分数的同读集合为 $[0,q_*]$，其中 $q_*=M/(M+s)$，$M$ 是其余分支的最大实相干。最大值可取到，因为固定边缘使耦合一致紧，且相干是有界函数的均值。最优耦合与其同时反号律平均后相干为实，故可与独立抽样混合达到区间中的同读。区间计算给出 $0.70994<q_*<0.874906$。当 $q\ge7/8$ 时，上述固定交换投影对任意容许耦合的二值总变差均大于 $0.0000525\,V\sin(1/2)$。[耦合、矩界与投影计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327104051)
+
+若以 Theta 提升承载这两个包，需在共同等级选取两支线性无关的快速衰减源形式，并在严格秩范围使用相容的尖锐数据，使两支提升落在同一个 Petersson 空间。提升的单射性给出两个独立方向，可在该空间正交归一。实现所需相位仍有待构造保持这二维平面、且在两线上具有指定相对特征的 Petersson 幺正作用。[Theta 提升与谱内积](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)
+
 ## 零点目录上的联合相位分离 {#ou-waist-pinned-joint-phases}
 
 在固定匹配且重置增益为一时，令 $x_1=2261/2249$、$x_2=3757/3325$。给定共同正零点高度 $\gamma$，两个相位差为模 $2\pi$ 的 $(\gamma\log x_1,\gamma\log x_2)$。按重数取 $0<\gamma\le T$，两相位的经验分布收敛到二维环面上的均匀分布。
