@@ -163,29 +163,26 @@ Their errors are $O(Lh^{1+\alpha}+\eta/h)$ and $O(Lh^\alpha+\eta/h^2)$, with con
 
 Both rates have matching lower bounds even with the same seminorm bound on every normalized direction and randomized adaptive comparisons of arbitrary forward routes. Choose a baseline rate $C(a+b)$ large enough to keep both perturbed rates positive, and perturb it by a smooth bump of either sign and amplitude $cLr^{1+\alpha}$ in the disk of radius $r$ around $q$. For $G$, multiply the bump by a smooth directional factor that vanishes on both axes and equals one at the tested direction. For $K$, use the linear factor $a$ and a spatial bump with $t$ derivative $1/r$ at its center. Because $s+t$ is monotone along a forward route, its total increase within the support is at most $2\sqrt{2}r$. Taking $r$ to be a small fixed multiple of $(\eta/L)^{1/(2+\alpha)}$ allows every comparison to return the baseline reading within the error tolerance. The two signs produce the same reports and give target values separated by the stated error orders.
 
-### Can three directional clock differences recover the meridian Lorentzian form? {#ou-forward-clock-lorentz-defect-inversion}
+The derivations for metric inversion, route controls, and varying axis ratios are in [Lorentzian clock recovery from meridian paths](appendix-a-lorentz-clock-recovery.md).
 
-`MODEL / ARGUED` Suppose the rate at a point comes from a Lorentzian form of signature $(+,-)$ and both known coordinate axes are independent future timelike vectors. Let the axis rates be $A,B>0$ and write the mixed entry as $AB+D$. Reverse Cauchy–Schwarz gives $D>0$. At direction $(t,1-t)$ put $L(t)=At+B(1-t)$ and $x(t)=t(1-t)$. The direct proper-time rate is $F(t)=\sqrt{L(t)^2+2Dx(t)}$, and the directional defect measured in the preceding section is $G(t)=F(t)-L(t)$.
-
-Read $G(t)>0$ at any three distinct interior nodes and form $H(t)=x(t)/G(t)$. Squaring gives $L=DH-G/2$. For a three-node second difference $\ell$ that annihilates affine functions, $D=(\ell G)/(2\ell H)$. The denominator is nonzero because $G''=-D(2AB+D)/F^3<0$. Then any two nodes recover the affine function $L$ and hence the entries $A^2,B^2,AB+D$. Given two exact readings, varying $D$ and solving the two linear equations for nearby positive $A,B$ preserves both reports. These same reports also replay the choices of a deterministic adaptive two-query design.
-
-Fix nodes $1/4,1/2,3/4$ and restrict $A,B\in[1/2,2]$ and $d\le D\le1$, with $0<d\le1/2$. For absolute error $\eta$ in the directional defect reports, the worst-case error in the metric coefficients has order $\min(1,\eta/d^2)$. At the three nodes, $G$ and $\lvert\ell G\rvert$ are comparable to $D$, so $\lvert\ell H\rvert$ is bounded below. For $\eta\le cd^2$ the error in $H$ is $O(\eta/D^2)$, and the quotient for $D$ has error $O(\eta/D)$. The formula $L=DH-G/2$ gives $O(\eta/D^2)$ error in $A,B$. At larger noise a fixed matrix attains the constant-order bound.
-
-For the lower bound, start from $A=B=1,D=d$ and multiply all three parameters by $z\in[1,5/4]$. Then $G_z(t)=2dx(t)/(\sqrt{1+2dx(t)/z}+1)$ has $z$ derivative $O(d^2)$ uniformly in direction. Take $\lvert z-1\rvert$ to be a small fixed multiple of $\min(1,\eta/d^2)$. Both metrics can give identical directional reports, with diagonal entries separated by this order. The construction also gives the lower bound with extra readings and randomized adaptive directions.
-
-### How many directions recover a higher-dimensional proper-time quadratic? {#ou-forward-clock-lorentz-minimal-directions}
-
-`MODEL / ARGUED` Let the $n\ge2$ known coordinate vectors all be future timelike. Write $A_i=\sqrt{g_{ii}}$ and $D_{ij}=g_{ij}-A_iA_j$. For a direction $v=\sum_i a_i e_i$ with nonnegative weights, the defect $G(v)=\sqrt{g(v,v)}-\sum_i a_i A_i$ satisfies
-$$
-G(v)\sum_i a_i A_i-\sum_{i<j} a_i a_j D_{ij}=-G(v)^2/2.
-$$
-Exactly $n(n+1)/2$ directional readings suffice for recovery. Start with three ratios in the $(1,2)$ face to recover its two axis rates and mixed entry. For each remaining axis $j$, use two ratios in the $(1,j)$ face to recover $A_j,D_{1j}$. The two linear equations are independent because $H(t)/(1-t)$ is strictly increasing in $t$. With $y=t/(1-t)$, it equals $\bigl(\sqrt{(A_1y+A_j)^2+2D_{1j}y}+A_1y+A_j\bigr)/(2D_{1j})$. In every other coordinate face both axis rates are now known, so one reading recovers the mixed entry.
-
-For a deterministic adaptive design, fix its actual reports and selected directions. Each report gives one linear constraint above. Fewer than $n(n+1)/2$ readings leave a nonzero kernel direction. A small perturbation in that direction stays in the open domain of Lorentzian forms with future timelike coordinate vectors. Each original report remains the unique nonnegative root of its quadratic equation. The same reports therefore replay the same sequence of directions.
-
-The same minimum-size design attains the two-dimensional noise rate. Suppose all $A_i\in[1/2,2]$, $D_{ij}\in[d,1]$, and the direction weights sum to one. The three anchor nodes estimate $A_1$ to error $O(\eta/d^2)$. For the two nodes on face $(1,j)$ set $P_i=G_i/t_i$ and $E_i=(G_i^2+2A_1t_iG_i)/(2t_i(1-t_i))$. Then $D_{1j}=E_i+A_jP_i$. At $t_1=1/4,t_2=3/4$, the difference $P_1-P_2$ is comparable to $D_{1j}$. Noise changes each $P_i$ by $O(\eta)$, and using the estimated $A_1$ gives an error of $O(\eta+D_{1j}|\widehat A_1-A_1|)$ in $E_i$. Subtract the two equations to estimate $A_j$ with error $O(\eta/d^2)$. Each remaining mixed entry uses the two estimated axis rates and one reading. The coefficient error has the same order with constants independent of dimension.
-
-For the lower bound take $A_i=z$ and $D_{ij}=zd$ for $1\le z\le5/4$. The matrix $(z^2+zd)J-zdI$, where every entry of $J$ is one, has one positive and $n-1$ negative eigenvalues. For normalized weights put $Q=\sum_{i<j}a_i a_j\le1/2$. The defect is $2dQ/(\sqrt{1+2dQ/z}+1)$, with $z$ derivative uniformly $O(d^2)$, and the diagonal entries are $z^2$. This gives the same worst-case error $\min(1,\eta/d^2)$, including the constant-order regime.
+- [Which same-endpoint paths have equal time across a family of metrics?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-path-equivalence)
+- <a id="ou-forward-clock-lorentz-defect-inversion"></a> [Can three directional clock differences recover the meridian Lorentzian form?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-defect-inversion)
+- <a id="ou-forward-clock-lorentz-minimal-directions"></a> [How many directions recover a higher-dimensional proper-time quadratic?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-minimal-directions)
+- <a id="ou-forward-clock-lorentz-slab-inversion"></a> [How accurately can finite routes separate the common rate from the mixed term?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)
+- <a id="ou-forward-clock-lorentz-two-comparisons"></a> [Do two comparisons suffice when the paths may turn repeatedly?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-two-comparisons)
+- <a id="ou-forward-clock-lorentz-gated-switching"></a> [How many switches does the binary route design need?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-gated-switching)
+- <a id="ou-forward-clock-lorentz-mixed-profile-count"></a> [How many same-endpoint comparisons recover several mixed rates?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-mixed-profile-count)
+- <a id="ou-forward-clock-lorentz-higher-moments"></a> [How do smoother clock rates reduce the number of route turns?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-higher-moments)
+- <a id="ou-forward-clock-lorentz-moment-switches"></a> [How do the target moments determine the minimum set of switches?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-moment-switches)
+- <a id="ou-forward-clock-lorentz-jacobi-gates"></a> [Which orthogonal polynomials give the constant-duty switches?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-jacobi-gates)
+- <a id="ou-forward-clock-lorentz-gate-duty-conditioning"></a> [How sensitive are switch locations near the duty endpoints?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-gate-duty-conditioning)
+- <a id="ou-forward-clock-digital-moments"></a> [Can equal time slots match the higher moments exactly?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-digital-moments)
+- <a id="ou-forward-clock-minimum-half-duty-slots"></a> [How many equal slots does half duty need through degree five?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-minimum-half-duty-slots)
+- <a id="ou-forward-clock-lorentz-smooth-routes"></a> [Can smooth turns preserve the same-endpoint measurement rates?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-smooth-routes)
+- <a id="ou-forward-clock-lorentz-smooth-direction-moments"></a> [Can direction moments allow wider smooth turns?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-smooth-direction-moments)
+- <a id="ou-forward-clock-lorentz-fixed-axis-ratio"></a> [Do finite comparisons keep their accuracy with an unknown fixed axis ratio?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-fixed-axis-ratio)
+- <a id="ou-forward-clock-lorentz-variable-axis-ratio"></a> [Which rates survive a changing axis ratio?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-variable-axis-ratio)
+- <a id="ou-forward-clock-lorentz-axis-curl-budget"></a> [Can the two axial orders directly measure the curl of the rates?](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-axis-curl-budget)
 
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
@@ -483,6 +480,21 @@ Draw the reference phase uniformly as well. The mean squared difference between 
 
 For the lower bound, pack the feasible curvature ball in the centered prior with targets separated by more than $2\eta$. There are at least $c(E_0/\eta)^3$ targets. Fano's inequality requires $\Omega(\log(1+E_0/\eta))$ mutual information. The relative entropy to a fair coin is at most $4\kappa^2$, which bounds the conditional mutual information per shot for every adaptive setting. Separately, the preceding single-ball perturbation gives relative entropy per shot at most $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$. Testing the two clocks requires total relative entropy $\Omega(\log(1/\rho))$. Substituting $r\asymp(\eta/L)^{1/\alpha}$ gives the second term.
 
+### How many critical-line binary shots recover both rates? {#ou-forward-clock-lorentz-critical-line-budget}
+
+`MODEL / ARGUED` For the [Lorentzian rates recovered from meridian paths](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion), use the critical-line binary model above with known contrast $\kappa$, ordinate cap $\Gamma$, and failure probability $\rho\le1/4$. Take the classical Riemann hypothesis as input for registering positive critical-line ordinates. Require accuracies $\epsilon_z,\epsilon_w$ for the common rate $z$ and the relative mixed rate $w$. Write $\beta=k+\alpha$, $h(e)=(e/L)^{1/\beta}$, $t_z=d^2\epsilon_z h(\epsilon_z)$ and $t_w=d\epsilon_w h(\epsilon_w)$. In the small-error regime where the required widths fit in the regular chart, the optimal fixed shot count is
+$$
+\Theta\!\left(\kappa^{-2}\left[
+\log\!\left(2+\frac{1}{\min(\epsilon_z,\epsilon_w)}\right)
++\max\!\left\{1,\frac{1}{\Gamma^2\min(t_z,t_w)^2}\right\}\log(1/\rho)
+\right]\right).
+$$
+For $w$ alone the formula uses $t_w$ and $\epsilon_w$.
+
+Use normalized tolerance $e_V=\min(\epsilon_z,\epsilon_w/d)$ for the long comparison and $e_u=\min(e_V,\epsilon_w)$ for the short one. Take their widths to be small fixed multiples of $h(e_V)$ and $h(e_u)$. The two real reports have prior radii $O(d^2h(e_V))$ and $O(dh(e_u))$. Their required real precisions have orders $d^2 e_Vh(e_V)$ and $d e_u h(e_u)$. Both are at least a fixed multiple of $\min(t_z,t_w)$. For example, $e_V=\epsilon_w/d$ gives long-report precision $d\epsilon_w h(\epsilon_w/d)$, at least $t_w$. Apply the scalar readout above at each required precision and invert for $z,w$, using the $O(d)$ sensitivity of $w$ to $z$. For $w$ alone the short comparison suffices when $d$ makes the correction smaller than the target tolerance. Otherwise an auxiliary long comparison to estimate $z$ at accuracy $O(\epsilon_w/d)$ can use the same aperture as the short one.
+
+For the cap lower bound put a smooth bump in either $z$ or $w$ with amplitude a fixed multiple of its target accuracy and the corresponding width. Every same-endpoint real comparison changes by at most $O(t_z)$ or $O(t_w)$. The per-shot relative entropy between the two binary laws is at most $C\kappa^2\min\{1,(\Gamma t_i)^2\}$. The relative entropy chain rule along an adaptive transcript gives the confidence term. For the localization term, pack constant profiles at separated values of the more accurately measured coordinate. Each shot contributes at most $C\kappa^2$ in conditional mutual information, so Fano's inequality gives the logarithmic lower bound.
+
 ### Do unknown offsets and contrasts change the shot order? {#ou-forward-clock-binary-phase-unknown-contrast}
 
 `ARGUED`. Let setting $i$ have success probability $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$. The offset $a_i(\gamma)\in[a_-,a_+]$ may depend on the ordinate. Each setting's contrast $\kappa_i$ is fixed across ordinates and reference phases. Both are unknown, with $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$ and $1/2\in[a_-,a_+]$. The preceding optimal shot order holds with the known lower bound $\kappa_*$ in place of $\kappa$.
@@ -527,6 +539,18 @@ For target error $\eta$ at least a sufficiently large fixed multiple of $F_B$, t
 The normalized conjugate product has true value $e^{i(2\gamma D+b_+-b_-)}$, within chordal distance $B$ of the ideal phase. A small fixed $B$ preserves the coarse separation. For refinement take $r\asymp(\eta/L)^{1/\alpha}$, $d_*\asymp r^2\eta$ and $G=\min(\Gamma,1/d_*)$. The inequality $\eta\ge CF_B$ makes $B$ a small fixed multiple of $Gd_*$ when $C$ is large enough. After unwrapping around the coarse phase, the deterministic bias and shot error each use only part of the allowed angle error. Dividing by $2\gamma$ gives real error of order $d_*$.
 
 For the lower bound, take a local perturbation of radius comparable to $(B/(\Gamma L))^{1/(2+\alpha)}$. A small radius factor ensures $2\gamma|D-D'|\le B$ for all permitted comparisons. Use zero bias in the baseline and bias $j\gamma(D-D')$ in order $j$ for the perturbed clock. The pair of ordered biases meets the mismatch bound. The clocks give identical probabilities at every reference while their target curvatures differ by order $F_B$. The zero-bias submodel supplies the shot lower bound at attainable accuracies.
+
+### What error does residual order bias leave in the two rates? {#ou-forward-clock-lorentz-differential-phase}
+
+`MODEL / ARGUED` Suppose the two order biases for each route pair and ordinate have circular distance at most a sufficiently small $B$. Use $t_z,t_w$ from the preceding rate estimates. If $B$ is at most a small fixed multiple of $\min(1,\Gamma\min(t_z,t_w))$, the same optimal shot order holds with the known contrast floor $\kappa_*$ in place of $\kappa$. Apply the scalar two-order readout to each report, whose real tolerance is at least of order $\min(t_z,t_w)$. The unbiased constant-contrast subclass gives the matching shot lower bound.
+
+When the widths below are sufficiently small and the routes fit in the regular chart, the respective bias floors for estimating $z,w$ have orders
+$$
+L^{1/(\beta+1)}(B/(\Gamma d^2))^{\beta/(\beta+1)},
+\qquad
+L^{1/(\beta+1)}(B/(\Gamma d))^{\beta/(\beta+1)}.
+$$
+For a lower bound put a local perturbation at the target with width $r\asymp (B/(\Gamma d^p L))^{1/(\beta+1)}$, with $p=2$ for $z$ and $p=1$ for $w$. Choose its prefactor so every route pair satisfies $2\Gamma|D-D'|\le B$. Give the baseline zero bias and the alternative bias $j\gamma(D-D')$ in order $j=\pm1$. Both models have identical binary probabilities at every reference, so adaptive choices also have the same observation law. The two point values are separated by the corresponding error order. A sufficiently large fixed multiple of each floor meets the bias condition for the upper bound.
 
 ### Can every reference phase be fixed before sampling? {#ou-forward-clock-binary-phase-fixed-references}
 

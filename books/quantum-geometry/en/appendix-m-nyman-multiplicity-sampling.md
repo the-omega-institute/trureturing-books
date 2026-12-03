@@ -82,9 +82,20 @@ To see where the geometry of the design enters, take a polynomial $P$ of degree 
 
 At those nodes, in increasing order $z_i$, the signs of $P(z_i)$ and $\beta_i$ are both $(-1)^{M-1-i}$. To check the anchor, use $Q(X)=\prod_i(z_i-X)$. The polynomial $Q(X)(Q(0)-Q'(0)X)$ has zero linear term, positive value at the anchor and vanishes at every positive node. Its leading coefficient has sign $(-1)^{M-1}$ since $Q'(0)<0$. Applying the same interpolation identity gives that sign for $-\sum_i\beta_i$, which agrees with $P(0)$. Thus all terms attain the absolute-value bound together. [Chebyshev trigonometric formula](https://dlmf.nist.gov/18.5.E1)
 
-**Choosing the ratios at each scale.** Take the infimum of $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ over the admissible ratios for each $0<t\le1$. As $t\downarrow0$, this infimum converges to the same leading constant. The bound is uniform even when the ratios approach one another or approach zero. Finding the minimizing ratios at a specified positive scale requires a separate analysis. [Optimal leading amplification over scale-dependent designs](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
+**Choosing the ratios at each scale.** Take the infimum of $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ over the admissible ratios for each $0<t\le1$. As $t\downarrow0$, this infimum converges to the same leading constant. The bound is uniform even when the ratios approach one another or approach zero. For a cap of three, the positive-scale optimum can be located more precisely. [Optimal leading amplification over scale-dependent designs](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
 
 For the lower bound use the same polynomial $P$ and choose the perturbations of the original readings to be $a_0=P(0)$ and $a_i=a_0-(1+k_i)(a_0-P(z_i)+t z_i a_0/4)$. The anchor and positive-node interpolation values then come from $(P(0)-P(X))/X+tP(0)/4$, a polynomial independent of the chosen ratios. Its value at zero is $tP(0)/4$ because the linear coefficient of $P$ vanishes. Since $0\le k_i\le t z_i\le t$, the reading norm is at most $1+3t$. In the scaled reconstruction the central coordinate tends in magnitude to the displayed optimum. Dividing by the bound on the reading norm gives a lower bound that holds for every design at the same scale. The fixed Chebyshev ratios supply the matching upper limit. [Uniform polynomial lower bound](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial)
+
+**The optimal three-point design at positive scale.** Let the multiplicity cap be three, with depths $0,tx,ty$ where $0<t\le1$ and $0<x<y\le1$. The inverse amplification on the original readings satisfies
+$$
+\pi t^3\|L_{x,y}(t)^{-1}\|_{\infty\to\infty}
+=
+\frac{(8-2ty)(1+\sqrt{1-tx})}{x^2(y-x)}
++\frac{-2t+t^2(x+y)/2}{xy}.
+$$
+The absolute row sum for the weight of multiplicity two gives this norm. The quadratic interpolation of the normalized readings gives the three reconstruction rows after inserting $I_2=\pi/2$ and $I_3=3\pi/8$. These moments follow from $2jI_{j+1}=(2j-1)I_j$ for $j\ge1$. [Exact three-point inverse norm](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [Cauchy moment recurrence](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
+
+At fixed $x/y$, increasing $y$ decreases the displayed cost strictly. At $y=1$, the cost is bounded below by $4/[x^2(1-x)]$. The lower bound lets us restrict the search to a closed interval inside $(0,1)$, where continuity gives a minimum. It decreases up to $x=2/3$ and has negative derivative there. Every minimizing design therefore uses $y=1$ and $x>2/3$ at every positive scale in the stated range. This leaves the value and uniqueness of the minimizing first ratio open. [Three-point optimum at positive scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
 
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -155,7 +166,9 @@ b_n=\frac12+\frac{\tfrac58\log n+\tfrac14\log(16\sqrt{2\pi})}{n}
        +o(n^{-1}).
 $$
 
-Consequently a fixed last depth at or below $1/2$ keeps the coefficient positive for all sufficiently large odd grids. A fixed last depth in $(1/2,1)$ admits singular grids for all sufficiently large odd sample counts. [Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+[Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+Adding two nodes strictly lowers the threshold. Every positive even $n$ satisfies $1/2<b_{n+2}<b_n$. Thus at $0<b\le1/2$ every admissible odd grid has a strictly positive leading interpolation coefficient. At a fixed depth $1/2<b<1$, the sample counts that admit a singular grid start at some odd number and include every larger odd number. If $b=b_n$, all admissible $(n+1)$-node designs have positive coefficients, and a singular $(n+3)$-node design is possible. The last depth stays fixed while the earlier nodes can vary with the sample count. [Thresholds for successive odd grid sizes](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order)
 
 For $0<b<1$, set $F(b)=(1+\sqrt{1-b})^{-2}$, so $H(b)=4b^{-2}-2b^{-1}-F(b)$. Differentiating the positive integral for $F$ gives
 
