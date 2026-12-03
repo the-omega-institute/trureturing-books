@@ -6,6 +6,14 @@
 
 [腰部等时设计](appendix-a-waist-equal-time-designs.md)
 
+### 时空 Ricci 曲率区分等时路线的首腿 {#ou-waist-spacetime-ricci-first-legs}
+
+下面在[腰部等时设计的同一组路线](appendix-a-waist-equal-time-designs.md#ou-waist-developed-triple-handedness)上比较一次和两次接合。
+
+**把时钟方向也换掉，两条首腿能重合吗？** 在上述路线所在的腰部之外再取一份相同的腰部，以两者的乘积作为爱因斯坦方程的初始空间。初始外曲率为零，两个规范场取各自标架联络的纯磁曲率，动能系数为正。再允许一个空间初值为常数、动能非负的中性标量。沿初始片的未来单位法向 $n$ 发出自由落体钟。总动量密度为零，因而 $n$ 是时空 Ricci 算子的本征方向。对每个单位空间方向 $v$，至少一个磁场与它的内缩非零，故 $\operatorname{Ric}(n,n)+\operatorname{Ric}(v,v)>0$。法向本征值严格低于全部空间本征值。完整时空曲率由此标出 $n$；即使观察坐标允许洛伦兹推动，局部等距也须保持这条类时线。[满足约束的初值与自由落体加速度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356337949)
+
+借助这个法向，把四阶曲率张量投到 $n^\perp$。由于初始外曲率为零，高斯方程给出的正是空间内禀曲率。双腰点上写 $q=4+2\sqrt2$，空间 Ricci 在两个经向上取 $2q$，在四个球面方向上取 $q+q^2/2$。令 $P_m$ 投到经向本征平面。两次接合的首腿沿腰球，单位切向满足 $|P_m v_2|=0$。一次接合的首腿 $AK$ 长为 $\ell$，终点离腰面的子午距离为 $d$。短测地线留在腰面一侧，该距离沿程是凹函数，故 $|P_m v_1|\ge d/\ell$。在本族中 $d/\ell$ 趋于 $1/(6+\sqrt{15})$。所以两首腿在同一张曲率确定的空间切片上的 Ricci 读数极限相差 $0.1691218\ldots$。若首腿按非零速率提升成类时路线，把四速度投到上述空间并归一化，即可测同一读数。这项区分在初始自由落体短尺加速度已调成各向同性时依然存在。[时空法向、有限弧长下界与推动容差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356292406)
+
 ### 腰部最优设计的区间界 {#ou-body-intrinsic-waist-global-enclosure}
 
 `ARGUED` 对曲率校准分析器，满足全程乘积、在腰部附近等时的设计，其 Cayley 首项系数上确界位于 $(0.02032502,0.02032510)$。严格可行的下界使用中央纬向腿。把较短的外侧法向腿长归一为一，令较长者为 $c\ge1$，中央腿长为 $b>0$。置 $x=\cos\theta$、$s=\sin\theta$ 且 $x,s\ge0$，并写 $h=1/\sqrt2$、$R=h-1/2$、$e=R/h$。按反射与交换外腿，两种经向符号选择有同一三腿总长
@@ -148,7 +156,7 @@ $$
 
 ### 共同标架如何读出双零分支的相对输运？ {#ou-waist-double-null-fixed-frame-expansion}
 
-[等半径、等轴量的腰面路线](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)给出以下小参数展开。
+[等半径、等轴量的腰面路线](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)给出以下小参数展开。这里 $g=\gamma^{-2}$、$h=1/\sqrt2$、$R=h-1/2$、$q=(R/h)^2$，而 $C_*=(1+h/R)/24$。
 
 `ARGUED` 在半径和轴量同时同报的分支，$x/g\to(\sqrt2-1)/24$，$z/g^2\to(2\sqrt2-1)/576$。两虚半径各为 $(\sqrt2/384)g^2+O(g^3)$，方向趋正交。在已登记的共同标架中，两 lift 的夹角为
 $$

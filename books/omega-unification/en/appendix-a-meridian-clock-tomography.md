@@ -147,6 +147,108 @@ The error order persists even with arbitrarily many adaptive comparisons. Take a
 
 The signed circulation is the integral of $d\omega$ over the oriented region. Its density relative to the actual induced area $f(u)^2\,dx\wedge d\varphi$ is $K/f(u)^2$. At the fixed measurement point this density rescales the error bounds by $1/f(u(z))^2$.
 
+### How close are local rates to an endpoint potential when route readings nearly agree? {#ou-forward-clock-approximate-endpoint}
+
+`MODEL / ARGUED`. In the same regular meridian section use $s=(x+\varphi)/2$ and $t=(x-\varphi)/2$. The positive coordinate directions are orthogonal, and both increase $x=s+t$. Fix a coordinate rectangle $V$ with a collar available to the routes, and a smaller rectangle $W$ strictly inside $V$. Let $\omega=A\,ds+B\,dt$ be the clock form, with $d\omega=K\,ds\wedge dt$ and coordinate Lipschitz constant of $K$ at most $L$. If every comparison of one and two right joins with common endpoints has magnitude at most $\delta$, there is an endpoint potential $F$ on $W$ with
+$$
+\|\omega-dF\|_{\infty,W}\le C\bigl(L^{1/3}\delta^{2/3}+\delta\bigr).
+$$
+The constant depends on the rectangles. For fixed $L>0$, the first term has the sharp small-error exponent. The local derivative of the potential can itself vary.
+
+For any axis-aligned rectangle in $V$ with widths $a,b$, leave a short initial $s$-leg of length $\eta$ ending at its lower left corner. From the earlier point compare the one-join route with lengths $(a+\eta,b)$ to the two-join route with lengths $(\eta,b,a)$, both starting in the positive $s$ direction. Canceling the common initial leg leaves the boundary integral. Thus the absolute flux of $K$ through every rectangle is at most $\delta$. Let $U(s,t)$ be the flux through the rectangle from the lower left corner of $V$ to $(s,t)$. Then $\|U\|_\infty\le\delta$ and $\partial_s\partial_t U=K$.
+
+Smooth $U$ and $K$ with an even, smooth unit-mass kernel $\rho_h$ supported in the radius-$h$ disk, with $h$ below the distance from $W$ to the boundary of $V$. The form $(\partial_t U_h)\,dt$ has norm at most $C\delta/h$ by moving the derivative onto the kernel. Its exterior derivative is $K_h\,ds\wedge dt$. Use the translation correction
+$$
+R_h(z)=\int \rho_h(v)\int_0^1
+  \bigl(K(z+\theta v)-K(z)\bigr)(v_s\,dt-v_t\,ds)\,d\theta\,dv .
+$$
+The kernel has zero first moment, so dropping $K(z)$ leaves the average unchanged. The exterior derivative of the remaining integrand contains $\partial_\theta K(z+\theta v)$, giving $dR_h=(K_h-K)\,ds\wedge dt$. The Lipschitz bound gives $\|R_h\|_\infty\le CLh^2$. Thus $(\partial_t U_h)\,dt-R_h$ has exterior derivative $d\omega$. Subtract it from $\omega$ to obtain a closed form with a potential on $W$. Choose $h$ of order $(\delta/L)^{1/3}$, capped by a fixed fraction of the distance to the boundary. At $L=0$ use a fixed radius. At $\delta=0$ all small rectangle fluxes vanish.
+
+For the lower bound choose an interior point $z_0$ of $W$. Perturb the constant clock $2\,dx$ by $cLr^2\phi((z-z_0)/r)\,dx$, with $\phi$ smooth, supported in the unit disk, and $\partial_s\phi-\partial_t\phi$ bounded below by a positive constant on a small interior square. Small fixed $c$ makes the new curvature Lipschitz with constant at most $L$. Any forward route accumulates at most $Cr$ of $x$ displacement inside the support, so each comparison changes by $O(Lr^3)$. The rescaled interior square has flux at least $c' Lr^3$. An endpoint potential has zero integral around a closed loop. Dividing the flux by the square's perimeter shows that the perturbed clock is at distance at least $c''Lr^2$ from every endpoint form. Taking $r$ of order $(\delta/L)^{1/3}$ gives the matching lower bound. For comparison error $\epsilon$, the two clocks can share midpoint reports on every query, giving the same lower order even for adaptive or randomized routes, with expected uniform loss in the randomized case.
+
+### Is endpoint-potential distance exactly the normalized circulation of closed routes? {#ou-forward-clock-loop-duality}
+
+`ARGUED`. On a fixed coordinate rectangle $W$, let
+$$
+Q(\omega)=\inf_F\|\omega-dF\|_{\infty,W},
+$$
+with the dual norm from the same positive definite metric and $F$ smooth on a neighborhood of $W$. Then
+$$
+Q(\omega)=\sup_{\gamma}
+ \frac{\left|\oint_\gamma\omega\right|}{\operatorname{length}(\gamma)},
+$$
+where the supremum runs over all nonconstant piecewise smooth closed curves. Normalized circulation therefore exactly measures the local-rate distance from endpoint potentials.
+
+Every gradient integrates to zero around a closed curve. Integrating the pointwise dual-norm bound for the residual gives the right side at most $Q(\omega)$. For the reverse inequality, fix an interior base point $z_0$ and let $F(z)$ be the infimum of the path cost $\int\omega+\lambda\,ds$ from $z_0$ to $z$, where $\lambda$ is the displayed supremum. Closed-loop control prevents negative cycles. Appending a short segment from $x$ to $y$ to nearly optimal paths and using the reverse segment gives
+$$
+|F(y)-F(x)-\int_{[x,y]}\omega|\le\lambda\,\operatorname{length}([x,y]).
+$$
+Thus $F$ is Lipschitz, and the short-segment limit at almost every differentiability point gives $\|dF-\omega\|_*\le\lambda$. Interior contraction and convolution approximate this Lipschitz potential by smooth potentials with residual tending to the same bound. The same metric supplies the local dual norm and length, with metric continuity making the approximation error vanish.
+
+For a $C^1$ form, loops reduce to simple polygons. Inscribed polygons converge in length and circulation. A small general-position perturbation and splitting at crossings decomposes a directed loop into simple cycles without increasing the largest normalized circulation. Green's theorem gives
+$$
+\sup_P\frac{\left|\int_P K\,ds\,dt\right|}
+                 {\operatorname{perimeter}(\partial P)},
+\qquad d\omega=K\,ds\wedge dt,
+$$
+with $P$ ranging over simple polygonal regions inside $W$. Exact equality of all route readings makes every closed circulation zero, so route time depends only on endpoints. The local rate can still vary with position and direction because $dF$ acts on the route velocity. For example, $F_a(s,t)=s+a t$ gives reading $1$ on every route from $(0,0)$ to $(1,0)$ while $dF_a=ds+a\,dt$ varies with $a$.
+
+### How well can finitely many route comparisons recover the local rate? {#ou-forward-clock-finite-endpoint}
+
+`MODEL / ARGUED`. Keep $V$ and its interior rectangle $W$. Let the Lipschitz constant of $K$ be at most a fixed $L>0$. Each comparison has absolute error at most $\epsilon$. Measure recovery by $\inf_F\|\widehat\omega-\omega-dF\|_{\infty,W}$. For large $T$ and small $\epsilon$, the optimal worst error with $T$ deterministic queries is of order
+$$
+\Theta\!\left(L/T+L^{1/3}\epsilon^{2/3}\right).
+$$
+The upper bound uses a fixed set of rectangles. The lower bound allows adaptive comparisons.
+
+Mesh $V$ with rectangles of side lengths comparable to $h$. At each node read the flux $U$ from the lower left corner of $V$ to that node. Values on the bottom and left edges are known to be zero, leaving $O(h^{-2})$ queries. Let $U^I$ be the bilinear interpolant of exact node values and $\widehat U^I$ the interpolant of their reports. The interpolants differ by at most $\epsilon$. Within each cell, $\partial_s\partial_t U^I$ equals the cell average $\overline K$ of $K$. Along each vertical edge the tangential derivatives $\partial_t U^I$ agree, so the distributional derivative has no additional edge contribution.
+
+On a cell $[a,a+w]\times[b,b+v]$ let $f=K-\overline K$ and let $m(t)$ be the average of $f(\cdot,t)$ in the horizontal direction. Use the cell form $\xi=A_c\,ds+B_c\,dt$ with
+$$
+ A_c(s,t)=-\int_b^t m(t')\,dt',\qquad
+ B_c(s,t)=\int_a^s (f(u,t)-m(t))\,du .
+$$
+Then $d\xi=f\,ds\wedge dt$. The coefficient $B_c$ vanishes on both vertical edges. The coefficient $A_c$ vanishes on both horizontal edges because the cell mean of $f$ is zero. These tangential traces give no interface circulation when the cell forms are joined. Also $\|\xi\|_\infty\le CLh^2$.
+
+Smooth with the preceding even kernel of radius $h$ and take $\widehat\omega=(\partial_t\widehat U^I_h)\,dt$. Its exact-data version has exterior derivative $\overline K_h\,ds\wedge dt$. Adding $\xi_h$ supplies $(K_h-\overline K_h)\,ds\wedge dt$. Subtracting the preceding correction $R_h$ gives a form with exterior derivative $d\omega$. The error after allowing an endpoint potential is therefore at most $C(Lh^2+\epsilon/h)$. Choose $h$ comparable to $\max(T^{-1/2},(\epsilon/L)^{1/3})$ with a fixed factor to fit the query budget.
+
+For the lower bound, pack $T+1$ disjoint disks of radius $r$ comparable to $T^{-1/2}$ in the interior of $W$. On each disk place one of the preceding local clock perturbations, scaled by a coefficient $a_j$ with $|a_j|\le1$, and add them to $2\,dx$. Disjoint supports preserve the Lipschitz bound $L$ for curvature. Run the deterministic strategy on exact baseline reports. The transcript yields at most $T$ linear conditions on the coefficients. Take a nonzero kernel vector with maximum absolute coordinate one. The resulting clock gives the same complete adaptive transcript. In a disk with unit coefficient, the flux divided by the interior square's perimeter is at least $cLr^2$, giving a distance of order $L/T$ modulo endpoint potentials. The preceding common-report construction with a single fixed disk gives the noise term, including for randomized strategies under expected uniform loss.
+
+### Can randomized routes reduce the worst error at a finite budget? {#ou-forward-clock-randomized-finite-endpoint}
+
+`ARGUED`. With expected uniform quotient loss over the strategy's random choices, the optimal order for randomized adaptive comparisons remains $\Theta(L/T+L^{1/3}\epsilon^{2/3})$. It remains to prove the budget term with exact readings.
+
+Use $n=2(T+1)$ disjoint disks of radius $r$ comparable to $n^{-1/2}$ with the same perturbations $g_j$. On a fixed small square inside each disk, let $b_j$ be the boundary integral of $g_j$, comparable to $Lr^3$. Divide the estimate's integral around that loop by $b_j$ and clip to $[-1,1]$ to obtain $\widehat a_j$. The loop length is $O(r)$ and endpoint potentials have zero circulation. Thus the quotient loss is at least $c Lr^2\|\widehat a-a\|_\infty$.
+
+As an auxiliary prior take $a=\sigma Z$ with independent standard Gaussian coordinates and $\sigma=c_0/\sqrt{\log(n+1)}$. Analyze this prior before conditioning and extend the strategy by any fixed rule on infeasible transcripts. Fix its random seed. Given earlier reports, each comparison is a known linear measurement. Successive Gaussian conditioning leaves an orthogonal projection $P$ as the residual covariance, with rank at least $n-T$. A measurement that vanishes on the residual subspace leaves it intact. Any other one removes a dimension. Symmetry of the centered residual Gaussian gives conditional expected coefficient error at least $\sigma\mathbb E\|PZ'\|_\infty$, with $Z'$ independent and standard Gaussian.
+
+Since $\operatorname{tr}P\ge n/2$, at least $n/3$ coordinates have $P_{jj}\ge1/4$. The identity $\sum_i P_{ji}^2=P_{jj}\le1$ lets a greedy selection keep at least $n/195$ of those coordinates with $|P_{ij}|\le1/8$ for distinct indices. Their Gaussian increments have variance at least $1/4$. The Sudakov–Fernique comparison bounds the expected maximum below by that of as many independent centered Gaussians of variance $1/8$, of order $\sqrt{\log(n+1)}$. For bounded $n$, one coordinate of variance at least $1/2$ suffices. Multiplying by $\sigma$ gives a positive constant lower bound independent of the seed.
+
+Now condition on the admissible event $\|a\|_\infty\le1$. The clipped coefficient error is at most $1+\|a\|_\infty$. The Gaussian union bound gives tail probability at most $2n\exp(-u^2/(2\sigma^2))$. Integrating this tail bounds the contribution from outside the cube by $(4+2\sigma^2)n\exp(-1/(2\sigma^2))$. Small fixed $c_0$ makes this less than half the unconditioned lower bound. The admissible prior therefore retains a constant average coefficient error. It is independent of the seed, so some fixed admissible clock has expected quotient error of order at least $Lr^2$.
+
+### Can one set of route readings recover both clock curvature and local rates? {#ou-forward-clock-holder-curvature-and-rate}
+
+`MODEL / ARGUED`. In the same section, take a $C^2$ clock form whose curvature $K$ has $\alpha$-Hölder seminorm at most $L>0$, for $0<\alpha\le1$. With $T$ comparisons and absolute error at most $\epsilon$ per report, the optimal orders for fixed $L$, large $T$ and small $\epsilon$ are
+$$
+\begin{aligned}
+\|\widehat K-K\|_{\infty,W}
+&\colon \Theta\!\left(L T^{-\alpha/2}
+                +L^{2/(2+\alpha)}\epsilon^{\alpha/(2+\alpha)}\right),\\
+\inf_F\|\widehat\omega-\omega-dF\|_{\infty,W}
+&\colon \Theta\!\left(L T^{-(1+\alpha)/2}
+                +L^{1/(2+\alpha)}\epsilon^{(1+\alpha)/(2+\alpha)}\right).
+\end{aligned}
+$$
+The same fixed set of rectangle readings attains both upper bounds. Both lower bounds allow adaptive randomized comparisons and expected uniform loss over the strategy's random choices.
+
+Use the preceding grid readings from the lower left corner of $V$, with cell sides comparable to $h$. The mixed difference of four corner reports divided by the cell area gives the cell mean of $K$ to accuracy $C\epsilon/h^2$. Every point in the cell has curvature within $CLh^\alpha$ of that mean. Smoothing the cell estimates with a radius-$h$ kernel gives a continuous estimate with uniform error $O(Lh^\alpha+\epsilon/h^2)$.
+
+For the form, use the same reports to construct $(\partial_t\widehat U^I_h)\,dt$. The residual curvature after subtracting cell means is at most $CLh^\alpha$, so the cell primitives have norm at most $CLh^{1+\alpha}$. The translation correction $R_h$ has the same bound since the curvature changes by at most $L|\theta v|^\alpha$ in its integrand, with another factor $|v|$. Differentiating the smoothed report error once costs $O(\epsilon/h)$. After allowing an endpoint potential, the error is at most $C(Lh^{1+\alpha}+\epsilon/h)$. Both estimates use $h$ comparable to $\max(T^{-1/2},(\epsilon/L)^{1/(2+\alpha)})$.
+
+For the lower bounds, use disk perturbations $cLr^{1+\alpha}\phi((z-z_j)/r)\,dx$ of radius $r$, with a fixed smooth profile whose $\partial_s\phi-\partial_t\phi$ is positive at the center. The curvature perturbation has size $Lr^\alpha$ and Hölder seminorm at most $CcL$. For two points in different supports, compare each curvature value with the zero value of its own bump at the other point. Thus combinations in disjoint disks with coefficients $|a_j|\le1$ still have seminorm at most $2CcL$. Choose a fixed small $c$ to meet the prior. One bump changes a forward route reading by at most $CLr^{2+\alpha}$. Taking $r$ a sufficiently small fixed multiple of $(\epsilon/L)^{1/(2+\alpha)}$ allows common midpoint reports between the perturbed and constant clocks, giving both noise lower bounds.
+
+For the budget terms use $2(T+1)$ disjoint disks with $r$ comparable to $T^{-1/2}$ and apply the [coefficient lower bound for randomized routes](#ou-forward-clock-randomized-finite-endpoint). One can estimate the same coefficients by dividing the curvature estimates at the centers by the known bump curvatures, or by dividing estimates of the inner square circulations by the known fluxes. The constant coefficient error lower bound yields curvature error of order $Lr^\alpha$ and form error of order $Lr^{1+\alpha}$ modulo endpoint potentials.
+
 ## Which circulations can meridian sections detect? {#ou-forward-clock-global-winding}
 
 `MODEL / ARGUED` Keep azimuth modulo $2\pi$ in the bounded-slope model on the regular section of the minimal arc body. Suppose the one-form $\omega=A\,dx+B\,d\varphi$ is closed and the allowed slopes satisfy $|d\varphi/dx|\le M$ with $M\ge1$. The angular period
@@ -164,6 +266,27 @@ D>(2\pi-\theta)/M.
 $$
 
 The threshold is an unattained infimum, because an extremal mean slope requires a zero leg width of the opposite sign. For a nonnegative target mean use slopes $M,-1/M$, and for a negative target mean use $1/M,-M$. Allocate the positive widths by linear interpolation. Splitting one leg around the other produces a two-join route with the same displacement. A one-join route and a two-join route on the two lifts then read one signed period $P$ by a single comparison. If the endpoints are freely chosen, the shortest span has infimum $\pi/M$ at $\theta=\pi$.
+
+### Can one winding comparison determine the endpoint potential on the whole cylindrical belt? {#ou-forward-clock-noisy-global-winding}
+
+`MODEL / ARGUED`. On the regular meridian cylinder take a closed belt $W=[a,b]\times(\mathbb R/2\pi\mathbb Z)$ with a collar at both ends for local route comparisons. Bound forward angular slopes by $M\ge1$ and suppose $b-a>\pi/M$. If the clock curvature has $\alpha$-Hölder seminorm at most $L>0$ and each comparison has absolute error at most $\epsilon$, the optimal uniform recovery error on the whole belt modulo endpoint potentials, with $T$ comparisons, still has order
+$$
+\Theta\!\left(LT^{-(1+\alpha)/2}
+       +L^{1/(2+\alpha)}\epsilon^{(1+\alpha)/(2+\alpha)}\right).
+$$
+Here $L$ is fixed, $T$ is large and $\epsilon$ is small. The upper bound uses one comparison whose paths differ by one winding. In every other comparison the endpoints agree even in the lifted angular coordinate. The lower bound allows adaptive randomized comparisons and worst-case expected loss.
+
+Choose endpoints at opposite radial ends of the belt and separated by $\pi$ in angle. Two angular lifts have mean slopes $\pi/(b-a)$ and $-\pi/(b-a)$, both strictly inside $(-M,M)$. Use slopes $M,-1/M$ for the positive lift and $1/M,-M$ for the negative lift, choosing the two positive widths to attain the respective means. Split the first leg of the negative lift around its other leg to give two right joins. The routes stay in the belt, differ by one winding, and have bounded lengths.
+
+Cover the belt with finitely many angular charts and take a fixed smooth subordinate partition of unity $\chi_j$. Divide the remaining $T-1$ comparisons among the [local rectangle grids](#ou-forward-clock-holder-curvature-and-rate). For two clocks compatible with all reports, let $\sigma$ be their difference and let $R$ denote the displayed error order. In each chart the local responses of $\sigma$ differ from zero by at most $2\epsilon$. The local recovery bound gives a form $\beta_j$ with exterior derivative $d\sigma$ and norm $O(R)$ on a neighborhood of the support of $\chi_j$ in the belt. Set $\beta=\sum_j\chi_j\beta_j$. Its exterior derivative is $d\sigma+E\,dx\wedge d\varphi$, with $E$ contributed by $\sum_j d\chi_j\wedge\beta_j$, so $\|E\|_\infty=O(R)$. Subtract
+$$
+\left(\int_a^x E(u,\varphi)\,du\right)d\varphi
+$$
+to obtain a small global form $\beta_0$ with $d\beta_0=d\sigma$. The closed form $\sigma-\beta_0$ has a constant angular period $P$. The winding comparison gives $|P|\le2\epsilon+O(R)$ since the two fixed route lengths bound the contribution from $\beta_0$. After subtracting $(P/2\pi)d\varphi$, a potential on the lifted strip is periodic and descends to the full belt. Since $\epsilon=O(R)$, selecting any compatible clock attains the upper rate.
+
+The local bump family fits inside one chart in the belt. Each global comparison still makes one linear measurement of the coefficients, so the query budget lower bound applies. Even for a winding route, forward motion limits the accumulated $x$ displacement within a bump to its projection width. The common midpoint construction therefore gives the same noise lower bound.
+
+If every comparison has zero winding difference, the clocks $A\,dx$ and $A\,dx+p\,d\varphi$ give identical data. Taking $A>M|p|+1$ keeps the forward rates positive. The circulation gap around an angular circle is $2\pi p$, so the worst recovery error modulo endpoint potentials grows without bound as $|p|$ grows. A span cap of $\pi/M$ on each forward route forces this zero-winding case.
 
 ### Which angular curvature do the meridian great circles miss? {#ou-forward-clock-hemisphere-kernel}
 
@@ -227,6 +350,146 @@ When the balancing scale $r\asymp(\delta/[L\sqrt{M-1}])^{1/3}$ is small enough f
 Multiply $a_r-|z|^2$ by a smooth cutoff equal to one on the triangle, supported within angular distance $2r$ of $P$, with gradient bounded by a constant times $1/r$. Scale the product by a sufficiently small constant times $L/r$, then use a fixed distant smooth bump to make its full sphere mean zero. The local term has size $O(Lr)$ and support area $O(r^2)$, so the distant correction has size $O(Lr^3)$. The resulting smooth density $k$ can have Lipschitz constant at most $L$ and magnitude comparable to $Lr$ at $P$, while its triangle integral vanishes. Its sphere mean is zero, so the two-form $k\,d\mathrm{area}$ is the exterior derivative of an angular one-form. Both signs give the same exact reading, yielding worst-case pointwise error at least a constant times $Lr$ for any estimator.
 
 Next choose a fixed smooth density equal to one at $P$ and on the triangle, with a distant compensation that makes its mean zero. Scale it by a sufficiently small constant times $\min(L,\delta/A_r)$. Both signs can return a zero reading within the allowed error, giving a noise lower bound of that order. With $A_r\asymp r^2\sqrt{M-1}$, when the balancing radius is available, the best single-reading worst-case error over this triangle family is of order $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$. [Single-reading lower bound on a fixed triangle](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350699073)
+
+### How can route comparisons recover all clock curvature on the three-dimensional band? {#ou-forward-clock-full-band-curvature}
+
+`MODEL / ARGUED`. On the regular band $I\times S^2$, fix an angular speed cap $M>1$ and allow the clock form $\omega$ to vary with both radial and angular position. Take a compact sub-band $W$ with a collar. Measure $K=d\omega$ in the product metric $dx^2+g_{S^2}$. Assume its $\alpha$-Hölder seminorm is at most $L>0$ for $0<\alpha\le1$, comparing nearby forms by parallel transport along the shortest product geodesic. With absolute error at most $\epsilon$ per comparison, the optimal uniform error for all three curvature components is
+$$
+\Theta\!\left(LT^{-\alpha/3}
+ +L^{2/(2+\alpha)}\epsilon^{\alpha/(2+\alpha)}\right)
+$$
+for large $T$ and small $\epsilon$. Constants may depend on the fixed $M,L$ and the geometry of the sub-band. The lower bound allows adaptive randomized comparisons and worst-case expected loss.
+
+At a target $z_0=(x_0,n_0)$ use product normal coordinates. Each loop below is the difference of two routes with the same endpoints. It stays within distance $Cr$ of $z_0$ and has length at most $Cr$. Contract it radially to $z_0$ in these coordinates to obtain a cone of area $O(r^2)$. Stokes' theorem expresses the comparison as the integral of $K$ over this cone. Replacing $K$ by the form $K_*$ obtained by radial parallel transport from $z_0$ incurs error at most $CLr^{2+\alpha}$ in the integral.
+
+Take two meridian sections through orthogonal tangent directions at $n_0$. In each, the rectangle comparison with slopes $+1,-1$ measures one mixed radial and angular component. The signed great-circle unit tangent is parallel along the circle, so the flux of $K_*$ is exactly that component times the known signed area of order $r^2$.
+
+For the purely angular component, use the isosceles spherical triangle above, beginning at $n_0$ and returning to the same angular point after two right joins. Compare with a unit-speed out-and-back great-circle route over the same radial span. Rotate both routes by half a turn about $n_0$ and compare again. The rotation fixes the radial direction and reverses both sphere tangents at $n_0$. It reverses the mixed terms of $K_*$ by equivariance of parallel transport and preserves the angular area form. Averaging the two signed reports cancels the mixed contribution. The angular projection of the reference retraces, leaving the spherical triangle area times the angular component. For fixed $M>1$ that area is comparable to $r^2$. The four comparisons estimate the three components with error $O(Lr^\alpha+\epsilon/r^2)$ each.
+
+Cover $W$ with $O(h^{-3})$ fixed centers, using $r$ comparable to $h$. Parallel transport from a nearest center adds error $O(Lh^\alpha)$. Choose $h$ comparable to $\max(T^{-1/3},(\epsilon/L)^{1/(2+\alpha)})$ with a fixed factor to meet the budget.
+
+For the budget lower bound, place $2(T+1)$ disjoint balls of radius $r$ comparable to $T^{-1/3}$ in one fixed chart. On each ball use a smooth form perturbation of amplitude $cLr^{1+\alpha}$ whose center curvature has magnitude of order $Lr^\alpha$. A small fixed $c$ keeps the Hölder seminorm within the prior when these perturbations are combined with coefficients in $[-1,1]$. Each route comparison supplies one linear measurement of the coefficients, which can be decoded from the estimated center curvatures. The [coefficient lower bound](#ou-forward-clock-randomized-finite-endpoint) applies. One ball changes any forward route reading by at most $CLr^{2+\alpha}$ because its support bounds the accumulated $x$ displacement and the angular speed is capped. Taking $r$ a small fixed multiple of $(\epsilon/L)^{1/(2+\alpha)}$ yields common midpoint reports and the noise lower bound. Multiplying an angular coordinate covector by a bump with a nonzero transverse derivative gives the same lower bounds for the angular component alone.
+
+### What is the minimum number of comparisons at one point? {#ou-forward-clock-minimal-curvature-queries}
+
+`ARGUED`. Fix a target and $M>1$. Under the preceding Hölder prior, three comparisons recover all curvature components there with optimal worst error $\Theta(L^{2/(2+\alpha)}\epsilon^{\alpha/(2+\alpha)})$. With exact readings, shrinking the comparison scale gives any prescribed positive accuracy. With only two comparisons the worst error is at least $cL$ even for exact readings, including worst-case expected error under adaptive randomized choices.
+
+Use two meridian rectangle comparisons for the mixed components $m_1,m_2$. Take just one triangle comparison and call its signed angular area $A_3$. For each mixed unit basis two-form, integrate its radial parallel extension over the cone for this comparison. This gives geometric coefficients $B_1,B_2$. The report equals $B_1 m_1+B_2 m_2+A_3k$ up to $O(Lr^{2+\alpha}+\epsilon)$, with $k$ the target angular curvature. Subtract the two estimated mixed contributions and divide by $A_3$. Since $|B_i|\le Cr^2$ and $|A_3|\ge c_Mr^2$, the error is still $O(Lr^\alpha+\epsilon/r^2)$ for each component. Balancing $r$ matches the preceding single-ball noise lower bound.
+
+For the two-comparison lower bound, take a fixed small chart ball. Multiply each of $(x-x_0)\,du$, $(x-x_0)\,dv$ and $u\,dv$ by a smooth cutoff equal to one near the target. Their exterior derivatives at the target give the three independent components. Combine them with coefficients $a\in[-1,1]^3$, scale by a suitably small $c_0L$ and add a common positive forward clock. The curvature at the target is $c_0 L a$, and each exact report is one affine measurement of $a$.
+
+Use a uniform prior on the three-dimensional unit ball and fix the strategy's random seed. Successively orthogonalize the measurement rows and, if needed, supplement them to two independent unit rows. The first reading leaves a uniform disk. Its rotation symmetry makes the adaptive second projection have the same law as a fixed one. The conditional residual after two measurements is uniform on a segment of half-length $R=\sqrt{1-y_1^2-y_2^2}$, giving conditional expected error at least $R/2$. Its average is $3/8$, the mean absolute value of one coordinate of the uniform three-ball. Averaging over the seeds shows that some fixed admissible clock has expected target error at least $3c_0L/8$.
+
+### How can wrapped critical-line phases recover curvature in successive rounds? {#ou-forward-clock-wrapped-phase-curvature}
+
+`MODEL / ARGUED`. Fix a target with curvature vector $k$ known to lie within distance $E_0$ of an initial estimate. A query selects a positive zero ordinate $\gamma$ and an orthogonal route comparison of signed difference $D$. It reports $\gamma D\bmod 2\pi$ with circular error at most $\delta$. In this model the classical Riemann hypothesis is an input that registers the selected zeros on the critical line. For sufficiently small $\delta>0$, three comparisons reduce a certified radius $E$ to $C\delta E$ if arbitrarily large ordinates are available. With an ordinate cap $\gamma\le\Gamma$, the attainable error floor has order
+$$
+F_\Gamma=L^{2/(2+\alpha)}(\delta/\Gamma)^{\alpha/(2+\alpha)} .
+$$
+
+Use the [three local comparisons](#ou-forward-clock-minimal-curvature-queries) at scale $r$. Their exact real reports are $Ak+e$, where each row of the geometric matrix $A$ has norm at most $Cr^2$, $\|A^{-1}\|\le Cr^{-2}$, and $\|e\|\le CLr^{2+\alpha}$. With current estimate $\widehat k$, take $r=c_1(\delta E/L)^{1/\alpha}$ and $Q=c_2/(Er^2)$ for small fixed $c_1,c_2>0$. The Riemann–von Mangoldt formula gives
+$$
+N(2Q)-N(Q)=\frac{Q\log Q}{2\pi}+O(Q),
+$$
+so there is an ordinate $\gamma\in(Q,2Q]$ for large $Q$. Subtract the predicted phase $\gamma A_i\widehat k$ from each report. The true unwrapped residual lies in $[-1,1]$. Even after adding the allowed circular error, the principal representative recovers the correct branch. This gives real reports with error at most $\delta/\gamma$. Inverting $A$ gives curvature error $O(Lr^\alpha+\delta/(\gamma r^2))=O(\delta E)$.
+
+If $2Q>\Gamma$, the current radius is below a fixed multiple of $F_\Gamma/\delta$. In that case use $r_*=c_3(\delta/(\Gamma L))^{1/(2+\alpha)}$ and an ordinate in $[\Gamma/2,\Gamma]$. Assume $\Gamma/2$ is in the zero-counting range above and the small scales fit in the collar. A sufficiently small $c_3$ makes $\Gamma r_*^2 E$ small enough for the same unwrapping. The resulting error is $O(F_\Gamma)$. Thus $T$ comparisons attain a constant multiple of the greater of $E_0(C\delta)^{\lfloor T/3\rfloor}$ and $F_\Gamma$.
+
+For the lower bounds, take a centered prior admitting a three-dimensional curvature ball of radius comparable to $E_0$. An adversarial reporter can round each phase to one of $N=\lceil\pi/\delta\rceil$ equally spaced circle points. With the strategy's seed fixed, $T$ queries have at most $N^T$ transcripts. For a uniform prior on the ball, the fraction of estimates within distance $s$ of the true curvature is at most $N^T(s/(cE_0))^3$. Taking $s$ a small fixed multiple of $E_0N^{-T/3}$ makes this fraction at most one half. Averaging over the seeds gives a worst-case expected lower bound of order at least $E_0(c'\delta)^{T/3}$. For the cap bound, a single ball perturbation of radius comparable to $(\delta/(\Gamma L))^{1/(2+\alpha)}$ changes any real comparison by at most $CLr^{2+\alpha}$. Multiplication by any available $\gamma$ still permits common circular midpoint reports if the fixed radius factor is small enough. The curvature separation is of order $F_\Gamma$.
+
+### How many binary observations are needed with an ordinate cap? {#ou-forward-clock-binary-phase-curvature}
+
+`MODEL / ARGUED`. A shot chooses a route difference $D$, a positive ordinate $0<\gamma\le\Gamma$ and a reference phase $\phi$. Conditional on the setting, it returns one with probability $1/2+\kappa\sin(\gamma D-\phi)$, independently across repeated shots. The contrast $0<\kappa\le\kappa_{\max}<1/2$ and the initial curvature radius $E_0$ are known. Let $\eta$ be the target accuracy and $0<\rho\le1/4$ the allowed failure probability. When $\Gamma E_0(\eta/L)^{2/\alpha}\le c_0$ for a small fixed $c_0$ and $\eta$ is sufficiently small, the optimal fixed number of shots is
+$$
+\Theta\!\left(\kappa^{-2}\Gamma^{-2}
+       L^{4/\alpha}\eta^{-2-4/\alpha}\log(1/\rho)\right).
+$$
+Assume $\Gamma/2$ is in the positive ordinate range above. At fixed $\Gamma$ the scale condition holds as $\eta$ decreases. The lower bound uses a centered prior admitting smooth perturbations near the target and allows adaptive choices of routes, ordinates and references.
+
+Take $r$ to be a small fixed multiple of $(\eta/L)^{1/\alpha}$ and use the three local comparison settings with matrix $A$. Pick $\gamma\in[\Gamma/2,\Gamma]$ and set the reference in setting $i$ to $\gamma A_i k_0$, where $k_0$ is the initial estimate. The scale condition keeps the real residual phase in $[-1,1]$. After $n$ shots at each setting, subtract $1/2$ from the sample mean, divide by $\kappa$, clip to $[-\sin 1,\sin 1]$, and apply the arcsine. With probability at least $1-\rho$, the three residual phase errors are simultaneously $O(\kappa^{-1}\sqrt{\log(6/\rho)/n})$ by concentration of the sample means. Dividing by $\gamma$ and applying $A^{-1}$ gives a sampling error of $O((\kappa\Gamma r^2)^{-1}\sqrt{\log(6/\rho)/n})$. The geometric bias is $O(Lr^\alpha)$. Choosing each error at most $\eta/2$ gives the stated budget.
+
+For the lower bound, use a smooth ball perturbation of radius comparable to $(\eta/L)^{1/\alpha}$ giving target curvatures more than $2\eta$ apart. Each real comparison changes by at most $CLr^{2+\alpha}$, so at any allowed setting the two success probabilities differ by at most $C\kappa\Gamma Lr^{2+\alpha}$. Both probabilities stay uniformly away from zero and one, giving a one-shot relative entropy at most a constant times the squared difference. For any common observed history an adaptive strategy uses the same setting under both clocks. The chain rule thus bounds the relative entropy of $N$ shots by $CN\kappa^2\Gamma^2L^2r^{4+2\alpha}$. An estimator accurate on both clocks provides a test with both errors at most $\rho$. Data processing gives relative entropy at least $(1-2\rho)\log((1-\rho)/\rho)$, yielding the matching lower bound.
+
+### How do binary readings use a higher ordinate cap? {#ou-forward-clock-binary-phase-all-caps}
+
+`ARGUED`. In the same binary phase model, fix a sufficiently large $\Gamma_0$. For every $\Gamma\ge\Gamma_0$ and sufficiently small target error $\eta$, the optimal fixed shot budget is
+$$
+\Theta\!\left(\kappa^{-2}\left[
+\log(1+E_0/\eta)
++\max\!\left\{1,\frac{L^{4/\alpha}}{\Gamma^2\eta^{2+4/\alpha}}\right\}
+\log(1/\rho)\right]\right).
+$$
+The upper bound uses one batch of randomized settings to locate each real comparison, followed by a batch with recentered references. The lower bound allows arbitrary adaptive settings.
+
+Fix the three comparison settings at scale $r\asymp(\eta/L)^{1/\alpha}$ with a small fixed prefactor so that the geometric bias after inversion is at most $\eta/2$. Each real difference $D$ is enclosed in an interval of radius $S=Cr^2 E_0$ about its initial prediction. The required real accuracy is $d_*=c r^2\eta$. Set $G=\min(\Gamma,1/d_*)$. The $O(\log u)$ remainder in the Riemann–von Mangoldt count implies that a sufficiently large fixed $H$ makes every $[u,u+H]$ at sufficiently large $u$ contain a positive ordinate. The leading count increment is $H\log u/(2\pi)+O_H(1)$, with coefficient exceeding the two endpoint remainders.
+
+Draw $u$ uniformly from $[G/2,3G/4]$ and take an ordinate $\gamma\in[u,u+H]$, so $\gamma\le G$. For the difference $d$ of any two candidates in the enclosure,
+$$
+\mathbb E_\gamma |e^{i\gamma d}-1|^2\ge c\min\{(Gd)^2,1\}.
+$$
+For $|Gd|\le1$ this follows directly from $\gamma\in[G/2,G]$. Otherwise the modulus of the continuous characteristic function is $|\sin(Gd/8)/(Gd/8)|$, uniformly bounded below one. Replacing $u$ by $\gamma$ changes the $L^2$ norm by at most $H|d|\le2HS$, which is small at the chosen scale.
+
+Draw the reference phase uniformly as well. The mean squared difference between the two success probabilities is $\kappa^2\mathbb E_\gamma[1-\cos(\gamma d)]$. Minimize empirical squared error on a grid with spacing at most $a_0/G$. A candidate farther than $c_b/G$ from the truth has expected loss exceeding that of the nearest grid point by at least $c\kappa^2$. Here $c_b$ is small and fixed and $a_0$ is smaller. The single-shot loss differences have range $O(\kappa)$. Hoeffding's inequality and a union bound over the grid localize the difference to $c_b/G$ with $O(\kappa^{-2}[\log(1+GS)+\log(1/\rho)])$ shots. When the enclosure is already that narrow, use its center. Recenter the reference at the resulting estimate, choose $\gamma\in[G/2,G]$, and apply the preceding arcsine method to reach $d_*$. This costs $O(\kappa^{-2}(Gd_*)^{-2}\log(1/\rho))$ shots. The two batches suffice for all three settings, and $GS\le S/d_*$ gives the claimed order.
+
+For the lower bound, pack the feasible curvature ball in the centered prior with targets separated by more than $2\eta$. There are at least $c(E_0/\eta)^3$ targets. Fano's inequality requires $\Omega(\log(1+E_0/\eta))$ mutual information. The relative entropy to a fair coin is at most $4\kappa^2$, which bounds the conditional mutual information per shot for every adaptive setting. Separately, the preceding single-ball perturbation gives relative entropy per shot at most $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$. Testing the two clocks requires total relative entropy $\Omega(\log(1/\rho))$. Substituting $r\asymp(\eta/L)^{1/\alpha}$ gives the second term.
+
+### Do unknown offsets and contrasts change the shot order? {#ou-forward-clock-binary-phase-unknown-contrast}
+
+`ARGUED`. Let setting $i$ have success probability $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$. The offset $a_i(\gamma)\in[a_-,a_+]$ may depend on the ordinate. Each setting's contrast $\kappa_i$ is fixed across ordinates and reference phases. Both are unknown, with $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$ and $1/2\in[a_-,a_+]$. The preceding optimal shot order holds with the known lower bound $\kappa_*$ in place of $\kappa$.
+
+Draw the same random ordinates and reference phases in the first batch. For a candidate $t$, use score $Y\sin(\gamma t-\phi)$, where $Y$ is the binary reading. Conditional on $\gamma$, averaging over uniform reference phase gives $(\kappa_i/2)\cos(\gamma(D_i-t))$ and cancels the offset. The preceding frequency separation and grid give an expected score gap of at least $c\kappa_*$ between the nearest grid point and any candidate farther than $c_b/G$ from the truth. Hoeffding's inequality gives the same order of acquisition cost.
+
+In the second batch fix one ordinate $\gamma\in[G/2,G]$ and take references at offsets $0,\pi/2,\pi,3\pi/2$ from the coarse reference $\phi_0$. Half the difference of opposite sample means estimates each component of $\kappa_i(\cos\theta,\sin\theta)$, where $\theta=\gamma D_i-\phi_0$. The difference cancels the unknown common offset. Euclidean error at most $c\kappa_*Gd_*$ in this vector suffices to estimate its argument divided by $\gamma$ to order $d_*$. The sample counts for the four means give the preceding shot order. The submodel $a_i=1/2$ and $\kappa_i=\kappa_*$ gives the matching lower bound.
+
+### What if the contrast varies with the ordinate as well? {#ou-forward-clock-binary-phase-variable-contrast}
+
+`ARGUED`. Allow $\kappa_i(\gamma)$ to vary arbitrarily with the setting and ordinate while remaining fixed across references and repetitions at each setting and ordinate. Keep the known lower bound $\kappa_*>0$. Maximize the first batch's empirical correlation over the entire real candidate interval $I$. The population score $C(t)$ has deficit from the true difference $D$ given by
+$$
+C(D)-C(t)=\tfrac14\mathbb E_\gamma\!
+    \left[\kappa_i(\gamma)\left|e^{i\gamma(D-t)}-1\right|^2\right].
+$$
+The frequency separation bound makes this at least $c\kappa_*$ for candidates farther than $c_b/G$ from $D$.
+
+Partition $I$ into $O(1+GS)$ intervals of length at most $1/G$, then bisect them successively. At level $j$, each single-shot score increment from a parent node to a child is bounded by $2^{-j}$. Apply Hoeffding's inequality to the $O((1+GS)2^j)$ edges at that level, allocating failure probabilities proportional to $2^{-j}$. With probability at least $1-q$, summing the fluctuations along parent chains from the coarse nodes bounds the uniform difference between empirical and population scores by
+$$
+C\sqrt{\log((2+GS)/q)/n},
+$$
+where $n$ is the number of shots in the same batch. The sum uses $\sum_{j\ge1}2^{-j}\sqrt{A+j}=O(\sqrt A)$, and continuity extends the bound to $I$. The empirical maximizer's population deficit is at most twice that uniform bound. Thus $n$ of order $\kappa_*^{-2}\log((2+GS)/q)$ localizes $D$ within $c_b/G$. For the second batch, opposite references at one fixed ordinate still cancel the local offset and recover the angle without its unknown contrast. The same shot order and calibrated lower bound apply.
+
+### Can reversing the comparison remove a shared phase bias? {#ou-forward-clock-binary-phase-order-reversal}
+
+`MODEL / ARGUED`. Suppose the instrument can reverse the order of the same route comparison. With order $j=\pm1$, its binary success probability is $a_j(\gamma)+\kappa_j(\gamma)\sin(j\gamma D+b(\gamma)-\phi)$. The bias $b(\gamma)$ may depend on the route pair and positive ordinate and is shared by its two orders. The offset and contrast may differ by order, with $\kappa_j(\gamma)\ge\kappa_*>0$. The preceding optimal shot order still holds in this model.
+
+Use four equally spaced references in each order. Opposite-reference differences estimate a complex vector with true value $\kappa_j e^{i(j\gamma D+b)}$. Normalize each estimate to a unit complex number $w_j$, choosing any unit value at zero. Then $w_+\overline{w_-}$ estimates $e^{2i\gamma D}$ with the shared bias canceled. With $m$ shots per reference, its expected chordal error is at most $C/(\kappa_*\sqrt m)$. The bound with failure probability $q$ gains a factor of $\sqrt{\log(16/q)}$. Normalization amplifies the vector error by at most $2/\kappa_*$.
+
+For coarse localization, sample the same random ordinates. Use a fixed multiple of $\kappa_*^{-2}$ shots per reference to make the expected normalized error a small fraction of the separation gap. Score candidate $t$ by the real part of $(w_+\overline{w_-})e^{-2i\gamma t}$. The ideal mean is $\mathbb E_\gamma\cos(2\gamma(D-t))$, so the bounded-gap ordinate sampler still separates candidates. The grid, Hoeffding's inequality and a union bound localize $D$ to $c_b/G$. For refinement, fix one ordinate and unwrap the normalized report around twice the coarse phase. A budget of $O(\kappa_*^{-2}(Gd_*)^{-2}\log(1/\rho))$ shots reduces the real error to $d_*$. The calibrated submodel still supplies the lower bound.
+
+If the biases of the two orders can vary independently, any two clocks with real differences $D,D'$ can share every success probability by adding $j\gamma(D-D')$ to each ordered bias. Distinct curvatures can then give the same law for all adaptive records.
+
+### What if the phase biases differ slightly between comparison orders? {#ou-forward-clock-binary-phase-differential-bias}
+
+`MODEL / ARGUED`. Allow separate phase biases $b_+,b_-$ and bound their circular distance by a small constant $B$ for every route pair and ordinate. With $0<\gamma\le\Gamma$, the resulting curvature error floor is of order
+$$
+F_B=L^{2/(2+\alpha)}(B/\Gamma)^{\alpha/(2+\alpha)} .
+$$
+For target error $\eta$ at least a sufficiently large fixed multiple of $F_B$, the preceding optimal shot order still holds.
+
+The normalized conjugate product has true value $e^{i(2\gamma D+b_+-b_-)}$, within chordal distance $B$ of the ideal phase. A small fixed $B$ preserves the coarse separation. For refinement take $r\asymp(\eta/L)^{1/\alpha}$, $d_*\asymp r^2\eta$ and $G=\min(\Gamma,1/d_*)$. The inequality $\eta\ge CF_B$ makes $B$ a small fixed multiple of $Gd_*$ when $C$ is large enough. After unwrapping around the coarse phase, the deterministic bias and shot error each use only part of the allowed angle error. Dividing by $2\gamma$ gives real error of order $d_*$.
+
+For the lower bound, take a local perturbation of radius comparable to $(B/(\Gamma L))^{1/(2+\alpha)}$. A small radius factor ensures $2\gamma|D-D'|\le B$ for all permitted comparisons. Use zero bias in the baseline and bias $j\gamma(D-D')$ in order $j$ for the perturbed clock. The pair of ordered biases meets the mismatch bound. The clocks give identical probabilities at every reference while their target curvatures differ by order $F_B$. The zero-bias submodel supplies the shot lower bound at attainable accuracies.
+
+### Can every reference phase be fixed before sampling? {#ou-forward-clock-binary-phase-fixed-references}
+
+`ARGUED`. In the same two-order model, the three fixed references $0,\pi/2,\pi$ attain the preceding shot order. The settings, ordinates, and counts for both batches can be chosen before any shots. At one order and ordinate, write $p_\phi=a+\kappa\sin(\theta-\phi)$. Then
+$$
+C=\frac{p_0+p_\pi}{2}-p_{\pi/2},\qquad
+S=\frac{p_0-p_\pi}{2},\qquad C+iS=\kappa e^{i\theta}.
+$$
+Use sample means for the probabilities and normalize each complex estimate to the unit circle, mapping zero to $1$. The conjugate product across the two orders still estimates the doubled phase. With $m$ shots per group its expected chordal error is $O(1/(\kappa_*\sqrt m))+B$. With failure probability $q$, the corresponding bound multiplies the sampling term by $\sqrt{\log(12/q)}$.
+
+Use the preceding random-ordinate design and fixed grid for coarse localization. Each ordinate uses three references in each order. The expected score approximates $\mathbb E_\gamma\cos(2\gamma(D-t))$, and independent blocks localize the error to $c_b/G$. Break grid ties by choosing the smallest candidate. The fine ordinate and its six groups are fixed in advance as well. After observing the readings, subtract twice the coarse phase in postprocessing and unwrap the small residual using the principal argument. Its error satisfies the preceding bound, so the two preplanned batches attain the optimal order.
+
+For one isolated setting with nonempty interior ranges of offsets and contrasts, exact probabilities at two distinct references generically leave local phase ambiguity. The two readings provide two independent linear equations in $(a,\kappa\cos\theta,\kappa\sin\theta)$. Their kernel projects nontrivially to the last two coordinates. For a generic phase, a small change along that kernel changes the argument. Three distinct references provide independent equations because three distinct points on the unit circle cannot be collinear.
 
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 

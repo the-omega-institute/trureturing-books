@@ -6,6 +6,14 @@ The finite-scale bounds and latitude dependence extend the equal-time design in 
 
 [Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)
 
+### Spacetime Ricci curvature distinguishes the first legs {#ou-waist-spacetime-ricci-first-legs}
+
+Compare the one- and two-join paths in the same [equal-time waist family](appendix-a-waist-equal-time-designs.md#ou-waist-developed-triple-handedness).
+
+**Can changing the time direction superpose the two outgoing legs?** Take a second copy of the waist and use the product with the waist carrying the routes as initial spatial geometry for Einstein's equation. Start with zero extrinsic curvature and two purely magnetic gauge fields given by the respective frame connections, with positive kinetic coefficients. Allow a neutral scalar whose initial spatial value is constant and whose kinetic energy is nonnegative. Launch freely falling clocks along the future unit normal $n$ to the initial slice. The total momentum density vanishes, so $n$ is an eigenvector of the spacetime Ricci endomorphism. For every spatial unit vector $v$, contraction with at least one of the magnetic fields is nonzero. Hence $\operatorname{Ric}(n,n)+\operatorname{Ric}(v,v)>0$, placing the normal eigenvalue strictly below every spatial eigenvalue. The spacetime curvature thus identifies $n$. A local isometry must preserve this timelike line even when the choice of observer allows boosts. [Constraint-satisfying initial data and free-fall accelerations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356337949)
+
+Use this normal to project all four slots of the curvature tensor onto $n^\perp$. The Gauss equation gives the intrinsic spatial curvature because the initial extrinsic curvature vanishes. At the double waist put $q=4+2\sqrt2$. The spatial Ricci eigenvalues are $2q$ in the two meridional directions and $q+q^2/2$ in the four angular directions. Let $P_m$ project onto the meridional eigenplane. The outgoing leg of the two-join route lies on the waist sphere, so its unit tangent satisfies $|P_m v_2|=0$. The one-join route starts with a leg $AK$ of length $\ell$ ending at meridional distance $d$ from the waist. This short geodesic stays on one side of the waist. Its distance from the waist is concave along the leg, giving $|P_m v_1|\ge d/\ell$. In this family $d/\ell$ tends to $1/(6+\sqrt{15})$. The limiting spatial Ricci readings for the two tangents consequently differ by $0.1691218\ldots$ in the slice identified by curvature. For timelike lifts moving at nonzero speed, project each four-velocity into this space and normalize to obtain the same reading. The distinction persists when the initial relative accelerations of free-fall rulers have been tuned to isotropy. [Spacetime normal, finite-arclength bound and boost tolerance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356292406)
+
 ### An enclosure for the best waist design {#ou-body-intrinsic-waist-global-enclosure}
 
 `ARGUED` For the curvature-calibrated analyzer, the supremum of the leading Cayley coefficient over the fully multiplicative near-waist equal-time designs lies in $(0.02032502,0.02032510)$. The strict feasible lower bound uses the angular middle leg. Normalize the shorter outer normal length to one, and call the longer one $c\ge1$ and the middle one $b>0$. Put $x=\cos\theta$, $s=\sin\theta$ with $x,s\ge0$, and write $h=1/\sqrt2$, $R=h-1/2$, and $e=R/h$. Up to reflections and exchanging outer legs, the two meridian sign choices give the same three-leg length
@@ -148,7 +156,7 @@ The replay inserts the cubic endpoint and corner expansions, including $b=b_*-\n
 
 ### How does a shared frame resolve the relative transport on the double-null branch? {#ou-waist-double-null-fixed-frame-expansion}
 
-Use the small parameter for the [equal-radius, equal-axis waist routes](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative).
+For the [equal-radius, equal-axis waist routes](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative), set $g=\gamma^{-2}$, $h=1/\sqrt2$, $R=h-1/2$, $q=(R/h)^2$ and $C_*=(1+h/R)/24$.
 
 `ARGUED` On the equal-radius and equal-axis branch, $x/g\to(\sqrt2-1)/24$ and $z/g^2\to(2\sqrt2-1)/576$. Each imaginary magnitude is $(\sqrt2/384)g^2+O(g^3)$ and the two directions approach orthogonal axes. For the two registered lifts,
 $$
