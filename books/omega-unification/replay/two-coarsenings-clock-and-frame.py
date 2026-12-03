@@ -130,10 +130,71 @@ def verify_branch_resolution():
 
 
 
+def transport_arguments(u):
+    same_denominator = ((3 + u * u) * (1 + u * u)).sqrt()
+    mixed_denominator = (3 * (9 - u**4)).sqrt()
+    return (
+        u / (3 + u * u).sqrt(),
+        u / same_denominator,
+        u * (8 - 3 * u * u).sqrt() / mixed_denominator,
+        u / mixed_denominator,
+        u * u / same_denominator,
+        arb(0),
+    )
+
+
+def calibration_angle_gaps(z, tolerance):
+    low = transport_arguments(z / (1 + tolerance))
+    high = transport_arguments(z / (1 - tolerance))
+    return [4 * (left.asin() - right.asin()) for left, right in zip(low[:-1], high[1:], strict=True)]
+
+
+def enclose_transport_touch(z, pair, high):
+    low = arb(0)
+    assert calibration_angle_gaps(z, low)[pair] > 0
+    assert calibration_angle_gaps(z, high)[pair] < 0
+    for _ in range(150):
+        midpoint = ((low + high) / 2).mid()
+        sign = calibration_angle_gaps(z, midpoint)[pair]
+        if sign > 0:
+            low = midpoint
+        else:
+            assert sign < 0
+            high = midpoint
+    return low.union(high)
+
+
+def verify_transport_thresholds(gamma):
+    z = 1 / (2 * gamma)
+    signed = enclose_transport_touch(z, 0, (z * z / 2).mid())
+    acute = enclose_transport_touch(z, 3, (1 - 7 * z).mid())
+    assert (12 * signed - 3 * z * z - z**4 / (1 - signed)**2).contains(0)
+    assert z / (1 - acute) < arb(1) / 7
+    assert all(gap > 2 * z * z for gap in calibration_angle_gaps(z, signed)[1:])
+    assert calibration_angle_gaps(z, acute)[4] > 0
+    return signed, acute
+
+
+def verify_transport_calibration():
+    assert arb(14).zeta_nzeros() == 0
+    for index in (1, 16, 128):
+        signed, acute = verify_transport_thresholds(acb.zeta_zero(index).imag)
+        print(f"zero {index}: signed {signed.str(15)}, acute {acute.str(15)}")
+    for gamma in (arb(100), arb(1000), arb(10000)):
+        signed, acute = verify_transport_thresholds(gamma)
+        signed_next = (signed - 1 / (16 * gamma**2)) * gamma**4
+        acute_next = (acute - 1 + (3 / gamma).sqrt() - 3 / (4 * gamma)) * gamma.sqrt()**3
+        assert abs(signed_next - arb(1) / 192) < 1 / gamma**2
+        assert abs(acute_next + 19 / (96 * arb(3).sqrt())) < 1 / gamma.sqrt()
+    print("Arb enclosed the sharp pure-calibration boundaries and next coefficients.")
+
+
+
 def main():
     ctx.prec = 280
     verify_fixed_outer_domain()
     verify_branch_resolution()
+    verify_transport_calibration()
     verify_angles((arb(1)/5,arb(3)/8,arb(2)/7))
     verify_angles((arb(1)/7,arb(3)/10,arb(1)/7))
     for orientation in (-1,1):

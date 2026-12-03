@@ -302,6 +302,47 @@ $$
 
 The affine endpoint report $r$ and the affine scalar report $H$ have sharp radii $3(1-t)/8\sim3/(16\gamma^2)$ and $S^2(1-t)/2\sim1/(48\gamma^4)$ in both branch sets. These are additive errors in their respective report variables. The scalar-to-axis inverse amplifies measurement error by exactly $1/S^2=12\gamma^2+1$. [@thm-ou-ch03-imported-rh] · [Transport and tolerance replay](../replay/two-coarsenings-clock-and-frame.py)
 
+### Height and readout uncertainty in the native transport test {#ou-native-two-corner-transport-calibration}
+
+Let the nominal RH-calibrated height be $\gamma\ge14$. Allow an unobserved real calibration height $h\in[\gamma(1-\tau),\gamma(1+\tau)]$, where $0\le\tau<1$, and additive angle error of modulus at most $\epsilon\ge0$. Write $z=1/(2\gamma)$, $u=1/(2h)$ and $u_\pm=z/(1\mp\tau)$. For $0<u\le1/7$ the decreasing sequence of angle branches is $F_j(u)=4\arcsin L_j(u)$, with
+
+$$
+\begin{aligned}
+L_1&=\frac{u}{\sqrt{3+u^2}},&
+L_2&=\frac{u}{\sqrt{(3+u^2)(1+u^2)}},&
+L_3&=\frac{u\sqrt{8-3u^2}}{\sqrt{3(9-u^4)}},\\
+L_4&=\frac{u}{\sqrt{3(9-u^4)}},&
+L_5&=\frac{u^2}{\sqrt{(3+u^2)(1+u^2)}},&
+L_6&=0.
+\end{aligned}
+$$
+
+These six expressions substitute $t=(1-u^2)/(1+u^2)$ into the frame formulas. The five positive arguments increase in $u$ by differentiation. For $\tau\le1-7z$, the whole reciprocal-height interval lies in $0<u\le1/7$, and each report interval runs from $F_j(u_-)-\epsilon$ to $F_j(u_+)+\epsilon$.
+
+For the three acute direct endpoints the exact disjointness condition is $\min\{F_5(u_-),F_4(u_-)-F_5(u_+)\}>2\epsilon$. With $\epsilon=0$ the second gap vanishes once before $\tau=1-7z$. At this upper value $L_4(u_-)<1/140<1/98<L_5(1/7)$. Equating the two arguments at contact and writing $\delta=1-\tau_{\rm acute}$ gives
+
+$$
+\delta^2=z(2-\delta)
+\frac{\sqrt{3(9-[z/(2-\delta)]^4)}}
+{\sqrt{(3+[z/\delta]^2)(1+[z/\delta]^2)}}.
+$$
+
+This equation first gives $\delta^2\asymp z$. Substituting $\delta=s\sqrt z$ gives an analytic solution in $\sqrt z$ near $s=\sqrt6$, with $\delta=\sqrt{6z}-3z/2+19z^{3/2}/(24\sqrt6)+O(z^2)$.
+
+For all six signed endpoints and $0\le\tau\le z^2/2$, the exact condition is $F_1(u_-)-F_2(u_+)>2\epsilon$. To verify the controlling pair, both reciprocal endpoints lie between $0.999z$ and $1.001z$, and $S=u/\sqrt{3+u^2}$ lies between $0.575z$ and $0.580z$. The multipliers $L_2/S,L_3/S,L_4/S,L_5/S$ lie respectively in $(0.999,1]$, $(0.935,0.949)$, $(0.316,0.354)$ and $(0,1/27)$. The three interior argument gaps exceed $z/50$, and the final one exceeds $0.57z^2$ using $L_5/S=u/\sqrt{1+u^2}$. Those four angle gaps exceed $2z^2$ by the lower derivative bound for $\arcsin$. The first pair has gap at most its value at $\tau=0$, which is less than $4z^3/\sqrt3$.
+
+At error-free contact of the first pair, inverting the two squared arguments gives $12\tau_{\rm signed}=3z^2+z^4/(1-\tau_{\rm signed})^2$. The two report endpoints move strictly toward one another, and the gap changes sign by $\tau=z^2/2$, so this small root is unique. For each branch set, larger allowed calibration errors retain an overlap once its threshold is reached. The respective pure calibration thresholds are
+
+$$
+\begin{aligned}
+\tau_{\rm acute}&=1-\sqrt{3/\gamma}+\frac3{4\gamma}
+-\frac{19}{96\sqrt3\,\gamma^{3/2}}+O(\gamma^{-2}),\\
+\tau_{\rm signed}&=\frac1{16\gamma^2}+\frac1{192\gamma^4}+O(\gamma^{-6}).
+\end{aligned}
+$$
+
+The nominal height can be an actual zero ordinate under the frozen RH input. The real calibration interval permits intermediate model heights. [@thm-ou-ch03-imported-rh] · [Calibrated transport replay](../replay/two-coarsenings-clock-and-frame.py)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

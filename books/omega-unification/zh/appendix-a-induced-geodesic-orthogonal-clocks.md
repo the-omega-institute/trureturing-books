@@ -302,6 +302,47 @@ $$
 
 在两个分支集合中，仿射端点报告 $r$ 和仿射标量报告 $H$ 的锐半径分别为 $3(1-t)/8\sim3/(16\gamma^2)$ 与 $S^2(1-t)/2\sim1/(48\gamma^4)$。各半径以相应报告变量的加性误差为单位。由标量反求轴内积的测量误差放大率精确为 $1/S^2=12\gamma^2+1$。 [@thm-ou-ch03-imported-rh] · [输运与容差复算](../replay/two-coarsenings-clock-and-frame.py)
 
+### 原生输运试验的高度与读数误差 {#ou-native-two-corner-transport-calibration}
+
+取冻结 RH 标定的名义高度 $\gamma\ge14$。允许未知的实标定高度 $h\in[\gamma(1-\tau),\gamma(1+\tau)]$，其中 $0\le\tau<1$，并允许绝对值不超过 $\epsilon\ge0$ 的加性角度误差。记 $z=1/(2\gamma)$、$u=1/(2h)$ 与 $u_\pm=z/(1\mp\tau)$。当 $0<u\le1/7$ 时，按递减排列的角度分支为 $F_j(u)=4\arcsin L_j(u)$，其中
+
+$$
+\begin{aligned}
+L_1&=\frac{u}{\sqrt{3+u^2}},&
+L_2&=\frac{u}{\sqrt{(3+u^2)(1+u^2)}},&
+L_3&=\frac{u\sqrt{8-3u^2}}{\sqrt{3(9-u^4)}},\\
+L_4&=\frac{u}{\sqrt{3(9-u^4)}},&
+L_5&=\frac{u^2}{\sqrt{(3+u^2)(1+u^2)}},&
+L_6&=0.
+\end{aligned}
+$$
+
+这些式子由 $t=(1-u^2)/(1+u^2)$ 代入标架公式得到。对 $u$ 求导知五个正自变量严格递增。当 $\tau\le1-7z$ 时，整个倒数高度区间均落在 $0<u\le1/7$ 内，各报告区间从 $F_j(u_-)-\epsilon$ 到 $F_j(u_+)+\epsilon$。
+
+三个锐角直达端点的精确分离条件是 $\min\{F_5(u_-),F_4(u_-)-F_5(u_+)\}>2\epsilon$。若 $\epsilon=0$，第二项在 $\tau=1-7z$ 之前有唯一零点。此上界处 $L_4(u_-)<1/140<1/98<L_5(1/7)$。在相接处令两自变量相等，并记 $\delta=1-\tau_{\rm acute}$，得
+
+$$
+\delta^2=z(2-\delta)
+\frac{\sqrt{3(9-[z/(2-\delta)]^4)}}
+{\sqrt{(3+[z/\delta]^2)(1+[z/\delta]^2)}}.
+$$
+
+此式先给出 $\delta^2\asymp z$。代入 $\delta=s\sqrt z$ 后，在 $s=\sqrt6$ 附近得到关于 $\sqrt z$ 的解析解，且 $\delta=\sqrt{6z}-3z/2+19z^{3/2}/(24\sqrt6)+O(z^2)$。
+
+对六个带符号端点，若 $0\le\tau\le z^2/2$，精确条件为 $F_1(u_-)-F_2(u_+)>2\epsilon$。为验证最近的两支，两个倒数端点均介于 $0.999z$ 与 $1.001z$，且 $S=u/\sqrt{3+u^2}$ 介于 $0.575z$ 与 $0.580z$。比例 $L_2/S,L_3/S,L_4/S,L_5/S$ 分别落在 $(0.999,1]$、$(0.935,0.949)$、$(0.316,0.354)$ 与 $(0,1/27)$。中间三对的自变量间隔均超过 $z/50$。由 $L_5/S=u/\sqrt{1+u^2}$ 知最后一对超过 $0.57z^2$。因 $\arcsin$ 的导数至少为一，这四对的角差均超过 $2z^2$。首对角差至多为 $\tau=0$ 时的值，小于 $4z^3/\sqrt3$。
+
+首对在无角读数误差时相接，将两个平方自变量取倒数可得 $12\tau_{\rm signed}=3z^2+z^4/(1-\tau_{\rm signed})^2$。报告区间端点严格相向移动，并在 $\tau=z^2/2$ 前越过，故小根唯一。两类分支达到各自阈值后，更大的标定误差区间继续容纳重叠报告。仅有标定误差时的两个阈值为
+
+$$
+\begin{aligned}
+\tau_{\rm acute}&=1-\sqrt{3/\gamma}+\frac3{4\gamma}
+-\frac{19}{96\sqrt3\,\gamma^{3/2}}+O(\gamma^{-2}),\\
+\tau_{\rm signed}&=\frac1{16\gamma^2}+\frac1{192\gamma^4}+O(\gamma^{-6}).
+\end{aligned}
+$$
+
+名义高度可由冻结 RH 输入给出实际零点纵坐标。实标定区间包括其间的模型高度。 [@thm-ou-ch03-imported-rh] · [输运标定复算](../replay/two-coarsenings-clock-and-frame.py)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
