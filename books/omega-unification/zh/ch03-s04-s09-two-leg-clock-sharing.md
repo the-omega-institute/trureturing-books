@@ -157,7 +157,21 @@ $$
 $$
 所有候选均值组成列向量的凸包。误差盒的每个坐标可按 $y_i$ 的符号选取端点，得到加权最小值 $\sum_i y_i r_i-\tau\sum_i|y_i|$。即使 $\tau=0$，不相交的凸包与闭盒仍有严格分离证据。 [分离判据](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_iff_separates) · [严格分离的原理](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=63)
 
+**每个偏移都能用各自的权重排除吗？**取原有 64 格中最高钟率对应的首对激活命令。在 $u\in[-b,b]$ 内，只有这一格响应。设其钟率为 $s$，记 $d=sb$、$t=s(2b+u)$ 及 $v(u)=J(\sinh t,\sinh(t+d))$。该格质量为 $p$ 的相容表给出均值 $p\,v(u)$，其中 $0\le p\le1$。
+
+在零容差下取候选观测 $r=(v(-b)+v(b))/2$。加法公式给出 $r=\cosh(d)v(0)$。任一可能均值 $(x,y)=p\,v(u)$ 的二次式 $(y-\cosh(d)x)^2-\sinh^2(d)x^2$ 等于 $p^2J^2\sinh^2(d)$。在 $r$ 处，二次式等于 $\cosh^2(d)J^2\sinh^2(d)$，严格超过 $p\le1$ 时的上界。因此每个偏移各自有严格分离证据。对任意固定权重，$r$ 的分值是 $v(-b)$ 与 $v(b)$ 分值的平均，首格的严格比较至少在一个端点失败。此例使用固定的两命令排程与精确的扣除背景后总体均值。 [端点中点定理](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetMidpoint.endpoint_midpoint_pointwise_only) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/28d47664db9f3520a71bb0a9c41be8270850349e/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetMidpoint.md)
+
+同一个中点有一个严格为正的容差阈值。存在唯一的 $u_*\in(0,b)$，使 $v(u_*)$ 与 $r$ 的坐标和相等。写 $v(u_*)=(x_*,y_*)$、$r=(r_x,r_y)$。让一张归一化质量表同时拟合两条读数的最小容差是 $\tau_*=r_y-y_*=x_*-r_x>0$。恰在阈值处，偏移必须取 $u_*$，全部质量都在首格。若 $u<u_*$，第二坐标随 $u$ 递增，即使取满质量，第二坐标也低于 $r_y-\tau_*$。若 $u>u_*$，第二坐标和第一坐标之比变小。将响应按比例缩小，无法同时让第一坐标不高于 $x_*$、第二坐标不低于 $y_*$。
+
+任取 $0\le\tau<\tau_*$，权重 $(-\cosh(d),1)$ 证实闭区间 $[-b,u_*]$ 中的偏移均不可拟合，权重 $(-y_*,x_*)$ 则覆盖 $[u_*,b]$。两条证据都含分点 $u_*$。能覆盖整段的一组权重也得在零容差下成立，因此在这段容差范围内至少需要两组权重。这里的误差针对原有固定两命令、共用偏移和半径 $b=10^{-10}$ 下的两条精确扣除背景后总体均值。应用于抽样读数时需要经过核验的观测误差界。 [锐容差和区间证据](lean:D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/e8b9354f529d7fa687661caa00b60c4e8a3c49fc/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance.md)
+
 首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
+
+**能否用同一组权重直接检验整个区间？** 固定各配对命令与权重。对某格 $j$，每条命令在整个允许窗口内要么始终激活该格，要么恒给零。把激活项的双曲正弦展开后，该格的带符号总响应是 $A_j e^{s_j u}+B_j e^{-s_j u}$，其中系数由命令与权重确定。要在闭区间上验证同一证据，逐格检查两端点。若 $A_j,B_j<0$，且 $\log(B_j/A_j)/(2s_j)$ 在区间内，还要检查该驻点。这些候选点包含该格的最大响应，因此逐格最大值加上误差盒项小于带符号观测，就是这组权重在整个区间严格分离的充要条件。 [指数响应的最大值](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.exp_score_has_endpoint_or_stationary_max) · [整段判据](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.paired_certificate_iff_candidates)
+
+这里先固定同一组权重，再检验所有偏移。逐点各自有分离权重时，共用一组权重的条件仍需单独验证。
+
+原有 64 格中，选择最低钟率对应的两个命令，取权重 $(1,-1)$。设 $m_*$ 是第二个命令在最低钟率格、零偏移时的均值系数，$s_*$ 是该格钟率，$J$ 是均值增益。以 $(m_*-Js_*b/2,m_*)$ 作为待检验的读数，零容差时这组权重排除 $[-b,b]$ 的每个偏移。另一方面，把全部质量放在最低钟率格，零偏移时两条读数均落在放大后的 $2b$ 容差内。两条命令来自固定排程。对实际读数采用整段判据时，仍需核对作为输入的数值与观测误差界。 [两命令的严格改进例](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.final_pair_strictly_improves_uniform_inflation) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/062eedccdae3f3a2816aa520436647a03bc88ad1/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.md)
 
 **抽象截断双曲正弦模型最少需要多少次读数？** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
 

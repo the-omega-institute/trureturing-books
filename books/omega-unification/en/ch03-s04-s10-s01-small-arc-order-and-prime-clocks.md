@@ -776,6 +776,8 @@ The integer interval calculation and the derivative enclosures replay with Pytho
 
 Any competitor with objective at most $e_*$ lies in that box. Lower $a_4$ to $-e_*$, decreasing $G$ while leaving $F$ fixed. At the given first two coordinates the value of $F$ at $a_3=x_*$ is at most $-e_*$, where $x_*$ is the displayed root coordinate. The starting $F$ is at least $-e_*$. Thus lowering $a_3$ reaches $F=-e_*$ within the box and decreases $G$. Raise $a_1,a_2$ to $e_*$ along this level. At every increase, $F$ at the current $a_3$ is at least $-e_*$ and $F$ at $x_*$ is at most $-e_*$. Strict increase in $a_3$ fixes the next coordinate between $x_*$ and its current value. The constrained derivatives decrease $G$ during both increases. At the final point $(e_*,e_*,x_*,-e_*)$ one has $G=e_*$. The competitor therefore has $G\ge e_*$. Strictness of the derivative bounds also determines the minimizing coefficients up to reversal and simultaneous reversal of the $b_i$.
 
+[Exact clock minima at finite short angles](appendix-d-short-orthogonal-clock-finite.md)
+
 ## How long can every contiguous absolute clock match? {#ou-projective-contiguous-five-leg-bound}
 
 `ARGUED` Take an acute route $q_0,\ldots,q_m$ on $S^3$ in its successive acute lifts. Write $a_i=q_{i-1}\cdot q_i$ and require $0<a_i<1$. Suppose every local turn is right, and the absolute endpoint overlap of each contiguous subpath equals its product of adjacent overlaps. The longest such route has five legs. This is the absolute-overlap version of the [signed contiguous product comparison](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram).
