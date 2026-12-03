@@ -517,19 +517,25 @@ For a tunable rational rotation $U|0\rangle=c|0\rangle+s|1\rangle$ and $U|1\rang
 <a id="mirror-arc-octant-two-write-landau-orientation"></a>
 
 **Can a prime frequency recover the orientation of two writes after the terminal histogram loses it?** `MODEL / ARGUED` In the [two-write coherent memory experiment](#mirror-arc-octant-seam-two-read-memory), let an external readout device set the rotations to $\alpha=\gamma\log2$ and $\beta=\gamma\log(3/2)$ at positive zero ordinate $\gamma$. The readout supplies these angles. Reuse one memory bit and turn the second write in either the same or the opposite direction. The bright probabilities are
+
 $$
 P_+=\tfrac12(1+\cos(\gamma\log3)),\qquad
 P_-=\tfrac12(1+\cos(\gamma\log(4/3))).
 $$
+
 With fresh bits the probability is $P_f=(1+\cos\alpha\cos\beta)/2=(P_++P_-)/2$. Sampling positive ordinates with multiplicity and normalizing by their count $N(Y)$ gives $P_+$ and $P_-$ the same limiting histogram, the arcsine law on $[0,1]$. In fact $3$ and $4/3$ are multiplicatively independent since $3^a(4/3)^b=2^{2b}3^{a-b}=1$ forces $a=b=0$. By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula, the count average of each nonconstant integer character vanishes. The two angles are thus independent uniform variables in the torus limit. Each reused-bit reading has limiting variance $1/8$, whereas the fresh-bit reading has variance $1/16$.
 
 To recover the orientation, keep totals to a common height $Y$ and normalize the centered sum by height. Since $3$ is prime and $4/3$ is a noninteger,
+
 $$
 \lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_+-1/2)
 =-\frac{\log3}{4\pi\sqrt3},\qquad
 \lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_--1/2)=0 .
 $$
-Fresh bits give the mean of the two limits. For the first $100000$ positive ordinates of Odlyzko's table, divide by the last ordinate. Enclose each entry with radius $3\cdot10^{-9}$ and sum the two cosine formulas. The finite height readings lie in $[-0.05047206,-0.05047204]$ and $[0.000029779,0.000029781]$ for the two orientations, respectively. Only count, total intensity and height need be stored. The leading count law conceals an orientation difference retained by the height-normalized sums. [Zero data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+Fresh bits give the mean of the two limits.
+
+`CERT / NUM` For the first $100000$ positive ordinates of Odlyzko's table, divide by the last ordinate. Enclose each entry with radius $3\cdot10^{-9}$ and sum the two cosine formulas. The finite height readings lie in $[-0.05047206,-0.05047204]$ and $[0.000029779,0.000029781]$ for the two orientations, respectively. Only count, total intensity and height need be stored. The leading count law conceals an orientation difference retained by the height-normalized sums. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) · [Interval replay](https://github.com/the-omega-institute/trureturing-books/pull/6910#issuecomment-7386107504)
 
 <a id="mirror-arc-octant-real-cut-rank-parity"></a>
 

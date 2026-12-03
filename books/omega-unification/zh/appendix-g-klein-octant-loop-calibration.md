@@ -517,19 +517,25 @@ $$
 <a id="mirror-arc-octant-two-write-landau-orientation"></a>
 
 **两次写入的方向在终点直方图中消失后，素数频率还能读回它吗？** `MODEL / ARGUED` 在[双读数相干记忆实验](#mirror-arc-octant-seam-two-read-memory)中，外部读出器按每个正零点纵坐标 $\gamma$ 设置两个旋转角 $\alpha=\gamma\log2$、$\beta=\gamma\log(3/2)$。旋转角由读出器供给。复用同一记忆位时，让第二次写入与第一次同向或反向；两个亮口概率分别为
+
 $$
 P_+=\tfrac12(1+\cos(\gamma\log3)),\qquad
 P_-=\tfrac12(1+\cos(\gamma\log(4/3))).
 $$
+
 若为两次写入各取一个新位，$P_f=(1+\cos\alpha\cos\beta)/2=(P_++P_-)/2$。按正纵坐标计重、除以样本数 $N(Y)$，$P_+$ 与 $P_-$ 的极限直方图完全一致，都是 $[0,1]$ 上的反正弦分布。事实上 $3$ 与 $4/3$ 乘法独立，因 $3^a(4/3)^b=2^{2b}3^{a-b}=1$ 迫使 $a=b=0$。据书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)及固定频率兰道公式，每个非常数整频字符的零点计数平均为零。两个角在环面极限下于是独立均匀。故两种复用读数的极限方差都为 $1/8$，各用新位的读数为 $1/16$。
 
 要读回第二次写入方向，保留截至同一高度 $Y$ 的总和，将中心化读数除以高度。由于 $3$ 是素数而 $4/3$ 是非整数，
+
 $$
 \lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_+-1/2)
 =-\frac{\log3}{4\pi\sqrt3},\qquad
 \lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_--1/2)=0 .
 $$
-新位读数的极限为两者的均值。用 Odlyzko 表前 $100000$ 个正纵坐标，以最后一个纵坐标为分母；给每个表值加半径 $3\cdot10^{-9}$ 的区间，再按两条余弦公式累加。同向、反向的有限高度读数分别落在 $[-0.05047206,-0.05047204]$ 和 $[0.000029779,0.000029781]$。这里只需记录样本数、总强度和高度；计数的主阶掩盖了可由高度归一读出的方向差。[零点数据](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+新位读数的极限为两者的均值。
+
+`CERT / NUM` 用 Odlyzko 表前 $100000$ 个正纵坐标，以最后一个纵坐标为分母；给每个表值加半径 $3\cdot10^{-9}$ 的区间，再按两条余弦公式累加。同向、反向的有限高度读数分别落在 $[-0.05047206,-0.05047204]$ 和 $[0.000029779,0.000029781]$。这里只需记录样本数、总强度和高度；计数的主阶掩盖了可由高度归一读出的方向差。[零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) · [区间复算](https://github.com/the-omega-institute/trureturing-books/pull/6910#issuecomment-7386107504)
 
 <a id="mirror-arc-octant-real-cut-rank-parity"></a>
 

@@ -449,6 +449,54 @@ $$
 $$
 At $\alpha=\pi/4$ with orthogonal records, $P_{\rm dark}=(1-1/\sqrt2)/4$. Marking the spin changes the terminal reading even though the clock times and the unmarked terminal transports were separately matched.
 
+## First equator crossings of discrete gate paths
+
+<a id="mirror-hexagram-first-equator-26"></a>
+
+**With both poles fixed, can a first equator crossing identify the [64-gate paths](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-coherent-path-sum)?** `MODEL` Travel from $+1$ to $-1$ on the unit $S^3$. Join successive gate labels by their shorter great-circle arc, keeping a repeated label stationary. For comparison take a probability law on continuous paths between the same poles that is invariant under all spatial rotations fixing them. In both experiments record the unit direction $n=(n_1,n_2,n_3)$ at the first hit of $q_0=0$.
+
+`ARGUED` From any Hurwitz point $q$ a gate can reach every Hurwitz point except $-q$. Conjugation by $q$ preserves the trigram set, and the [one-step counts from the identity](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-uniform-two-step-source) vanish only at $-1$. Thus each moving step has a unique short arc. A first hit at a gate endpoint lies on one of the six directed coordinate axes. A step crossing from one half-coordinate point to another has opposite first coordinates, so its equator direction is the normalized sum of the two spatial sign triples. A crossing edge incident to a pole gives a body diagonal. The possible first hits comprise six axis directions, twelve face diagonals and eight body diagonals. Conversely, choose spatial sign triples agreeing on the desired nonzero coordinates and opposing on the remaining ones. A path through the corresponding northern and southern half-coordinate points to the south pole realizes the specified first hit.
+
+Every continuous bridge meets the equator. Rotating a path rotates its first hit, so the comparison gives uniform direction on $S^2$. Read
+$$
+C(n)=n_1^2n_2^2(n_1^2-n_2^2)^2.
+$$
+It vanishes at each of the twenty-six gate directions. On the uniform equator the two moments with exponents six and two are each $15/945$, while the moment with exponents four and four is $9/945$. Hence $\mathbb E C=4/315$. The distinction is measured between identical endpoints at first passage. It uses the short-arc interpolation and rotational invariance of the continuous comparison.
+
+<a id="mirror-hexagram-first-equator-least-degree"></a>
+
+**Does the [first equator crossing](#mirror-hexagram-first-equator-26) really need an eighth-degree measurement?** `MODEL` Seek a polynomial that vanishes on all twenty-six attainable directions and has nonzero mean on the uniform equator. To test the lower degrees, allow arbitrary probabilities on the gate directions.
+
+`ARGUED` Give each axis direction weight $1/21$, each face diagonal $4/105$ and each body diagonal $9/280$. The three sets have six, twelve and eight directions respectively, and the weights sum to one. The result is invariant under coordinate sign changes and permutations. For distinct coordinates $x,y,z$, direct summation gives
+$$
+\mathbb E x^2=\tfrac13,\quad \mathbb E x^4=\tfrac15,\quad
+\mathbb E x^2 y^2=\tfrac1{15},\quad
+\mathbb E x^6=\tfrac17,\quad \mathbb E x^4 y^2=\tfrac1{35},\quad
+\mathbb E x^2 y^2 z^2=\tfrac1{105}.
+$$
+Every entry agrees with the uniform equator. A monomial containing any odd coordinate exponent averages to zero on both sides. A polynomial through degree seven vanishing on every gate direction must therefore have zero uniform equator mean. The preceding observable $C$ attains $4/315$ at degree eight, which proves minimality. The assigned weights establish the lower bound. Predictions for uniformly sampled gate addresses require the actual path probabilities of hitting each direction.
+
+<a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a>
+
+**How does the actual first-hit distribution for uniform addresses compare with the [weights matching seven degrees of moments](#mirror-hexagram-first-equator-least-degree)?** `MODEL` Start at $+1$, draw each gate address independently and uniformly, and condition on arrival at $-1$ at the prescribed depth. Use short great-circle arcs to read the first equator hit.
+
+`ARGUED` Write $N_1$ for the [one-step address counts](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-uniform-two-step-source). A transition from $q$ to $b$ has multiplicity $N_1(bq^{-1})$. Keep a count for each current point and first-hit class. On first crossing into the southern hemisphere, count the nonzero coordinates of $q_0 b_{\rm sp}-b_0 q_{\rm sp}$ to assign the axis, face or body class. A first hit at an equatorial gate endpoint takes the axis class. Carry each assigned class through later transitions. Multiplying by the transition counts and summing gives the following gate-word counts at the south pole.
+
+| Bridge depth | Axis words | Face-diagonal words | Body-diagonal words |
+| --- | ---: | ---: | ---: |
+| Two steps | 96 | 0 | 48 |
+| Three steps | 6744 | 864 | 2952 |
+
+The two-step bridge has axis and body probabilities $2/3$ and $1/3$. Thus $\mathbb E n_1^4=7/27$, compared with $1/5$ on the uniform equator. Sign and permutation symmetries already match every moment through degree three. Degree four distinguishes this actual distribution. The three-step bridge has $1124,72,369$ words per individual axis, face and body direction respectively. The specified seventh-degree rule requires counts per direction in the ratio $40:32:27$. A deterministic history filter can retain at most two whole multiples, accepting $1680$ of the $10560$ bridges, a fraction $7/44$. With auxiliary randomized acceptance one can use all $72$ words per face direction, with accepted masses equivalent to $90,72,243/4$ words per axis, face and body direction. The conditional acceptance then reaches $63/352$.
+
+<a id="mirror-hexagram-antipodal-two-right-count"></a>
+
+**How many [three-step antipodal bridges](#mirror-hexagram-antipodal-bridge-first-hit-counts) actually make two right turns?** `MODEL` Travel from $p=1$ to $-p$ using independent uniform choices among the 64 gate addresses and short great-circle arcs between labels. A right turn requires defined, orthogonal incoming and outgoing unit tangents. Call the intermediate points $u,v$ in order.
+
+`ARGUED` The [tangent conditions between the poles](#mirror-antipodes-great-arc-right-join-classification) put both joins on the equator. The available equatorial gate labels are $\{\pm i,\pm j,\pm k\}$. Once $u$ is chosen, four points on the other two axes are available for $v$, giving $24$ ordered waypoint pairs. All three legs are quarter circles. Four addresses for each leg give $4^3=64$ words per pair. Exactly $1536$ of the $10560$ three-step antipodal words make both right turns, a conditional probability of $8/55$.
+
+These paths first hit the equator at $u$, travel $\pi/2$ along it and leave at $v$. The middle of the equatorial leg, $w=(u+v)/\sqrt2$, is uniform on the twelve oriented face diagonals. Each direction admits both waypoint orders. An ordinary endpoint pointer sees the [transport](#mirror-antipodes-right-joins-bisector-spin) $H_w=I-2ww^\mathsf T$ and thus retains only six unoriented bisector lines.
+
 ## Calibration, direction and phase in reunion experiments
 
 <a id="mirror-three-station-common-drift-resolution"></a>
@@ -503,7 +551,7 @@ Put $t=p\cdot w$ and normalize the projection onto the starting equator as $n=(w
 
 **Three equally spaced stationary clocks have rates in arithmetic progression. Do their readings from a probe tuned to zeta-zero ordinates also form an arithmetic progression?** `MODEL` Take positive rates $A-d,A,A+d$ with $0<d<A$. At each station use the local stationary clock to set the delay for a calibrated cosine mean $M$ over the same coordinate duration $s$. Compare $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$. The zero ordinates specify the detector preparation. The three means can be measured in separate trials. For each nonempty fixed finite table of paired zeros with positive weights, the cosine expansion gives $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$.
 
-`ARGUED` With the book's classical RH input, the width-one full paired spectrum has a [local explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). At positive delays, $ZM(t)=H(t)+\tfrac12\sinh(t)\log t$, where $H$ is analytic at zero and $Z$ is total spectral mass. The three-station contrast cancels the constant, linear and $s\log s$ terms, giving
+`ARGUED` By the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), every nontrivial zero has real part $1/2$. The width-one full paired spectrum has a [local explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). At positive delays, $ZM(t)=H(t)+\tfrac12\sinh(t)\log t$, where $H$ is analytic at zero and $Z$ is total spectral mass. The three-station contrast cancels the constant, linear and $s\log s$ terms, giving
 
 $$
 \lim_{s\downarrow0}\frac{2Z C(s)}{s}
