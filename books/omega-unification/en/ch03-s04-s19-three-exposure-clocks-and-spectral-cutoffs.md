@@ -188,9 +188,21 @@ $$
 
 For example, take $r=(\sqrt5-1)/2$ and $h=\pi/6$. The candidate transports give pairwise differences $D/\pi=j/6$ with $j=1,2$, up to sign. For the nearest integer $m$, write $b=6kr-6m-j$, so $|b|\le3$. Its product with its quadratic conjugate $b'$ is a nonzero integer, and $|b'|\le3+6\sqrt5N$. Thus every pair satisfies $\delta_N\ge\pi/[12(3+6\sqrt5N)]$. For an upper bound, take the Fibonacci convergent $p/q$ to $r$ with largest denominator $q\le N+1$. The points $kp/q$ for $0\le k<q$ cover a grid of spacing $1/q$ modulo one, and $|r-p/q|<1/q^2$. Hence $\delta_N\le3\pi/(4q)$. `CERT` Enumerating the full turns at $N=20$ gives radii of $0.021478$ and $0.011145$ radians for $j=1,2$, respectively, to six decimal places. A finite slope keeps the ideal records a positive distance apart, and the separation tends to zero as the permitted number of relative turns grows.
 
-`MODEL` With intensity readings, the fourth exposure can determine whether two error boxes overlap. Use the critical-line zeros from [@thm-ou-ch03-imported-rh]. Keep the distinct positive ordinates with $B/2\le H\gamma_i\le B$ and their multiplicities $m_i$, where $B=\pi/4$ and $H=hye^{-y/2}$ for fixed $h>0$. In each fit, choose $|v_i-\gamma_i|\le\pi/[4\log\max(2,\gamma_i)]$ and use that $v_i$ for all four exposures at label $i$. The phases are $(y-H)v_i$, $(y+H)v_i$, $yv_i+(Hv_i-B)/2+\beta\sqrt\delta/2$ and $yv_i+\psi$, in that order. Each reading is the squared cosine of its phase plus $a$, with no clipping and absolute error at most $\delta$. The offset $a$ and drift $\beta$ each range over a fixed nondegenerate closed interval. They are common to all labels in a fit, and competing fits may choose them separately. With weights $\nu_i=4\pi m_i/[yH(\gamma_i^2+1/4)]$, the deficit to estimate is $\sum_i\nu_i[1-\cos^2(yv_i)\cos^2(Hv_i)]$.
+Fix the relative slope at zero. The three exposures then have just two distinct targets. In turns the targets are $0,c,0$, where $c=-D/\pi$ modulo one. Place the common origin at the midpoint of a shortest arc between the two targets. The largest residual is half the arc length. At $D=\pi/6$, one fit incurs at least $1/12$ turn, or $\pi/6$ radians. Splitting that discrepancy between the two raw records gives an ambiguity radius of $\pi/12$, in agreement with the formula at $N=0$. Which choices of prediction shape preserve the midpoint formula?
 
-`CERT` Treat the two phase coordinates as independent inputs in the following synthetic intensity calculation. Freeze the slow phase at $b=B-z$ and choose two doubled-angle vectors independently of it. In the actual-zero model both phases of a given label come from one $v_i$, and the slow-phase approximation is $Hv_i=H\gamma_i+o(\delta)$. For the synthetic calculation take $(\cos z,\sin z)=(24,7)/25$. The two preparations have coordinates $(\pm V,U)$ on the doubled-angle unit circle, with $(U,V)=(9999,200)/10001$. Set $D=3V/4=2\delta$ and use offsets $\pm D/8$. Rotate $(\cos z,\sin z)$ by $\mp\arctan(V/U)$ to obtain the respective third analyzer directions. The intensity from a preparation $p$ and an analyzer direction $q$ is $(1+p\cdot q)/2$. The third projections agree. With fourth analyzer direction $(-4/5,3/5)$, the four reading differences divided by $D$ are $2417/2500,2417/2500,1/4,-49/60$. Their coordinatewise midpoint gives a common report. Switching the fourth exposure to the complement $\psi=\pi/2$ changes the last difference to $-13/12$, beyond the allowed separation.
+::: {.theorem #thm-ou-two-level-circle-fit title="Transport and an endpoint criterion for two-level phase fits" lean="D5/S3/Observer/Conditioning/TwoLevelContrastRadius.two_level_fit_radius_endpoints"}
+On the circle of circumference one, write $\|s\|_{\mathbb T}=\min_{k\in\mathbb Z}|s-k|$. A trial $t$ has finitely many addresses. The role of each address selects the target $0$ or $c\bmod 1$, with $c\in\mathbb R$. Its predicted phase is a common origin plus the value of the shape at that address. Let $E(t)$ be the largest circular distance to the target over the retained addresses, with value zero for an empty set. Write $U_d t$ for the trial obtained by changing the contrast to $d\in\mathbb R$ and adding $(d-c)/2$ to the origin. Then $|E(U_d t)-E(t)|\le\|(d-c)/2\|_{\mathbb T}$. For every $c,d$, a single-address trial with zero initial error attains the right-hand side as an increase in error.
+
+Fix the roles and the allowed pairs of shapes and retained address sets, leaving the origin free. A radius $e$ is feasible at contrast $s$ if some allowed trial there has error at most $e$. The least feasible radius is $\|s\|_{\mathbb T}/2$ and is attained for every real $s$ if and only if radius zero is feasible at contrast zero and every feasible radius at contrast $1/2$ is at least $1/4$.
+:::
+
+::: {.proof #pf-ou-two-level-circle-fit}
+The residuals for the two roles move in opposite directions by the same circular distance. The triangle inequality bounds each change in error, and taking the maximum preserves the bound. A single retained address with target and initial prediction both zero attains it. Represent $s$ by $r\in[-1/2,1/2]$. Transporting a zero-error trial to $r$ gives the upper bound $|r|/2$. Moving from $r$ to the half-turn endpoint on the same side can increase the error by at most $(1/2-|r|)/2$. The quarter-turn lower bound at that endpoint forces the original error to be at least $|r|/2$. Conversely, evaluate the full-circle formula at $0$ and $1/2$. The full proof is checked by the Lean kernel.
+:::
+
+`MODEL` Now measure absolute error in squared-cosine intensity. In this model the fourth analyzer direction can determine whether two reading-error boxes overlap. Use the critical-line zeros from [@thm-ou-ch03-imported-rh]. Keep the distinct positive ordinates with $B/2\le H\gamma_i\le B$ and their multiplicities $m_i$, where $B=\pi/4$ and $H=hye^{-y/2}$ for fixed $h>0$. In each fit, choose $|v_i-\gamma_i|\le\pi/[4\log\max(2,\gamma_i)]$ and use that $v_i$ for all four exposures at label $i$. The phases are $(y-H)v_i$, $(y+H)v_i$, $yv_i+(Hv_i-B)/2+\beta\sqrt\delta/2$ and $yv_i+\psi$, in that order. Each reading is the squared cosine of its phase plus $a$, with no clipping and absolute error at most $\delta$. The offset $a$ and drift $\beta$ each range over a fixed nondegenerate closed interval. They are common to all labels in a fit, and competing fits may choose them separately. With weights $\nu_i=4\pi m_i/[yH(\gamma_i^2+1/4)]$, the deficit to estimate is $\sum_i\nu_i[1-\cos^2(yv_i)\cos^2(Hv_i)]$.
+
+`CERT` Treat the two phase coordinates as independent inputs in the following synthetic intensity calculation. Freeze the slow phase at $b=B-z$ and choose two doubled-angle vectors independently of it. In the actual-zero model both phases at a label come from one $v_i$. The slow-phase discrepancy satisfies $|Hv_i-H\gamma_i|\le\pi H/[4\log\max(2,\gamma_i)]$. Throughout the band, $\log\gamma_i=y/2-\log y+O(1)$ uniformly, so the discrepancy is $O(e^{-y/2})$. It is negligible on the scale of $\delta$ in the limit below, where $y\to\infty$, $\delta\to0$ and $e^{-y/2}=o(\delta)$. For the synthetic calculation take $(\cos z,\sin z)=(24,7)/25$. The two preparations have coordinates $(\pm V,U)$ on the doubled-angle unit circle, with $(U,V)=(9999,200)/10001$. Set $D=3V/4=2\delta$ and use offsets $\pm D/8$. Rotate $(\cos z,\sin z)$ by $\mp\arctan(V/U)$ to obtain the respective third analyzer directions. The intensity from a preparation $p$ and an analyzer direction $q$ is $(1+p\cdot q)/2$. The third projections agree. With fourth analyzer direction $(-4/5,3/5)$, the four reading differences divided by $D$ are $2417/2500,2417/2500,1/4,-49/60$. Their coordinatewise midpoint gives a common report. Switching the fourth exposure to the complement $\psi=\pi/2$ changes the last difference to $-13/12$, beyond the allowed separation.
 
 `ARGUED` Over the specified band of actual zeros, let $y\to\infty$ and $\delta\to0$ with $e^{-y/2}=o(\delta)$. Let $R_\psi$ be the minimum worst-case absolute estimation error. The complementary angle uniquely minimizes $\liminf R_\psi/\delta$ modulo $\pi$. After taking the limit at fixed $\psi$, move the angle by $\epsilon$ radians from the complement. The coefficient increases by $A|\epsilon|+o(|\epsilon|)$, with $0.3151<A<0.3172$. [Readout model, optimal-angle derivation and rational check](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370753499)
 
@@ -417,7 +429,11 @@ $$
 p_{12}+p_{13}+p_{23}-p_{14}-p_{24}-p_{34}\le1.
 $$
 
-If the first three labels have one, two, or three distinct values, they have zero, two, or three unequal pairs. The fourth label must differ from at least zero, one, or two of them respectively. Subtract and average. Now prescribe probability one for the three pairs among the first three channels, and $1/2$ for each pair with the fourth. Every triple is realizable with the full Poisson marginals. Use three distinct draws from the partition construction for the first triple. In each other triple let the fourth coincide, with equal probability, with either of its two distinct partners. The six requirements together give $3/2$ on the left. With simultaneously valid population intervals, sum the three lower endpoints for the first three pairs and subtract the three upper endpoints for the other pairs to test the same inequality.
+If the first three labels have one, two, or three distinct values, they have zero, two, or three unequal pairs. The fourth label must differ from at least zero, one, or two of them respectively. Subtract and average. Now prescribe probability one for the three pairs among the first three channels, and $1/2$ for each pair with the fourth. Every triple is realizable with the full Poisson marginals. Use three distinct draws from the partition construction for the first triple. In each other triple let the fourth coincide, with equal probability, with either of its two distinct partners. The six requirements together give $3/2$ on the left. With simultaneously valid population intervals, test the inequality using lower bounds for the positive terms and upper bounds for the probabilities subtracted. A signed sum can also test whether overlapping zero-rank records admit one calibration.
+
+`CERT` Use [@thm-ou-ch03-imported-rh] to locate the zeros on the critical line and index their positive ordinates $\gamma_i$ in increasing order with multiplicity. Use blocks of two with means $A_j(i)=(\gamma_{i+2j}+\gamma_{i+2j+1})/2$ and define $\Delta A_j=A_j-A_{j+1}$. Average the three sixth differences starting at $i$ with those starting at $i+1$. Assign the first two averaged differences to one route report and the last two to the other. Their difference is $X_i=(C_i,C_{i+2})$, where $C_i=(\Delta^7 A_0(i)+\Delta^7 A_0(i+1))/2$. Give each distinct ordinate one additive error in $[-1/4,1/4]$, retain every occurrence and sort again. In the window $(68,115]$, exactly starts $17$ and $18$ keep all $19$ ordinates of their records inside the window for every allowed error assignment. Before perturbation the vectors differ by less than $3$ in each coordinate.
+
+With a maximum-norm tolerance of $5$, each record can pass with its own error assignment. To test a common assignment, subtract the second reading at rank $17$ from the first at rank $18$. The absolute coefficients on shared errors sum to $128$, so the errors can reduce this difference by at most $32$. Even after that reduction, half the difference exceeds $6.59$, so at least one record has maximum norm above $6.59$. One noisy stream can therefore make exactly one of the two starts pass. [Zero enclosures and signed-difference calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7380974982)
 
 ### How often must two signed heights agree? {#ou-signed-channel-collision-bound}
 
@@ -435,7 +451,15 @@ On an all-distinct draw at least $n-k$ channels fall outside any fixed $k$ value
 
 ## The lower event and the residual mixed-energy estimate {#ou-three-clock-residual-mixed-energy}
 
-For the lower three-clock event use a fixed pair of distinct clock primes $p,q$. Put $L=\log T$, $n=\lceil D^{1+\epsilon}\rceil-1$ and $\lambda=k\log p+\ell\log q$, and let $\mu_T(k,\ell)$ be the empirical Fourier coefficient of the common zero ordinate at that frequency. The critical scale is $D^{1-2\epsilon}\asymp L$, with $0<\epsilon<1/2$. Let $S$ be the sum of $|\mu_T|^2$ over $1\le |k|,|\ell|\le n$ and $|\lambda|>L$. A bounded Fejér majorant of the radius-$D^{-1-\epsilon}$ rational phase neighbourhood has mean $O(D^{-\epsilon})$ and squared Fourier norm $O(D^{-\epsilon})$. Cauchy–Schwarz on its product for the two clocks bounds the high-frequency contribution by $O(D^{-\epsilon}\sqrt S)$. The mixed modes in the low strip give a negligible contribution by the directional Landau estimate. Thus $S=o(D^{2\epsilon})$ suffices for the lower-event fraction to vanish. [The sharp-height Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+Fix three distinct primes as clock labels. Put $L=\log T$, take $0<\epsilon<1/2$ and $D^{1-2\epsilon}\asymp L$, and set $\delta=D^{-1-\epsilon}$ and $n=\lceil1/\delta\rceil-1$. At each positive zero ordinate $0<\gamma\le T$, clock $r$ has phase $x_r=\gamma\log r/(2\pi)\bmod 1$ in turns. Before reading the ordinates, choose a set of at most $CD$ centers for each clock, with $C$ independent of $D$. The lower event $E_{\rm lower}$ occurs when all three phases lie within the closed $\delta$ neighborhoods of their respective sets. Circular distance is $\|x-y\|=\min_{j\in\mathbb Z}|x-y-j|$.
+
+One choice is a prescribed denominator $d_r\le D$ for each clock, with grid $\{a/d_r:0\le a<d_r\}$. The rational-match construction below uses rational points on the unit circle as centers, so the two coordinates of $e^{2\pi i x}$ admit a common denominator $q\le D$. In the usual parametrization by a reduced slope $a/b$, the denominator before cancellation is $a^2+b^2$, and the common factor is at most $2$. Counting integer pairs with $a^2+b^2\le2D$ and adding the point missed by the parametrization gives $O(D)$ centers. A chord radius of $\delta$ also works for these points because the chord neighborhoods lie inside the circular neighborhoods of radius $\delta$ in turns. The set of all ordinary phase fractions $x=a/q$ with $q\le D$ exceeds the center count used here.
+
+For any of the center sets, let $V$ be its closed $2\delta$ neighborhood. Use the unit-integral Fejér kernel $F_m$ from above with $m=n+1$. On $\|y\|\le 1/(2m)$ the sine bounds give $F_m(y)\ge4m/\pi^2$. For $x$ in the closed $\delta$ neighborhood, $x-y$ belongs to $V$ throughout that interval since $1/(2m)\le\delta$. Thus $P(x)=(\pi^2/4)(\mathbf 1_V*F_m)(x)$ is at least one on the neighborhood, lies between $0$ and $\pi^2/4$ everywhere, and has degree at most $n$. Its mean is $O(D\delta)=O(D^{-\epsilon})$. Parseval's identity and the uniform bound give squared Fourier norm $O(D^{-\epsilon})$ as well.
+
+Choose any two distinct primes $p,q$ among the three. Write $\lambda=k\log p+\ell\log q$ and $\mu_T(k,\ell)=N(T)^{-1}\sum_{0<\gamma\le T}e^{i\gamma\lambda}$, counting zeros with multiplicity. Take the empirical mean of the product of the two majorants. The constant and axis terms contribute $O(D^{-\epsilon})$ together. An axis term is the constant coefficient of one majorant times the empirical mean of the other majorant minus its constant coefficient. The empirical mean is bounded by the same uniform bound on the majorant. Cauchy–Schwarz bounds the high mixed contribution by $O(D^{-\epsilon}\sqrt S)$, where $S$ sums $|\mu_T(k,\ell)|^2$ for $1\le |k|,|\ell|\le n$ and $|\lambda|>L$.
+
+The low mixed modes satisfy $\sum_{1\le|k|,|\ell|\le n,\ |\lambda|\le L}|\mu_T(k,\ell)|=O_M(L^{-M})$ for every fixed $M>0$. With classical RH, normalize the sharp-height Landau formula by $\sqrt{x}N(T)$ at $x=e^{|\lambda|}$. The bound $|\lambda|^{-1}\le L^{O(1)}$ for the two fixed prime logarithms leaves a remainder of $O(L/\sqrt T+T^{-1}L^{O(1)})$. For $|\lambda|\le C\log L$, the nearest prime power $Q$ satisfies $Q\le 2x$. Unique factorization gives $|\lambda|-\log Q\ne0$ for mixed modes. The Baker–Wüstholz bound gives $\bigl\lvert|\lambda|-\log Q\bigr\rvert\ge\exp[-O((\log L)^2)]$. The estimate $|J_T(v)|\le 2/|v|$ now makes the normalized prime-power term smaller than any fixed inverse power of $L$. For $C\log L<|\lambda|\le L$, $|J_T(v)|\le T$ gives $O(e^{-|\lambda|/2})$. Since $n=L^{O(1)}$, choosing a sufficiently large fixed $C$ proves the sum bound. The event fraction is therefore $O(D^{-\epsilon}+D^{-\epsilon}\sqrt S)$ and tends to zero if $S=o(D^{2\epsilon})$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [The sharp-height Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Baker–Wüstholz bound for logarithmic forms](https://doi.org/10.1515/crll.1993.442.19)
 
 The same sharp-ordinate Landau formula controls a larger part of this required energy. For $L<|\lambda|\le W_A=2L-A\log L$ it gives
 $$
@@ -447,7 +471,42 @@ The remaining part can be tested on zero differences. For the distinct ordinates
 $$
 v^*K^{-1}v=|v_1|^2+\sum_{j<J}\frac{|v_{j+1}-r_jv_j|^2}{1-r_j^2}.
 $$
-This follows by factoring the covariance of $Y_{j+1}=r_jY_j+\sqrt{1-r_j^2}\,Z_{j+1}$ for independent variance-one innovations. Cauchy–Schwarz in this covariance gives $|\sum_j u_j|^2\le C_h u^*Ku$ with the sharp constant $C_h=1+\sum_{j<J}(1-r_j)/(1+r_j)\le 1+T/(2h)$. Take $u_j=m_j e^{it_j\lambda}$. Write $B_h$ for the mean of $u^*Ku/N(T)$ over the remaining mixed frequencies. For $h\le T$ the missing energy is $O(n^2 B_h/(hL))$. In particular, $B_h=O(1)$ at $h=D^{1+2\epsilon+\eta}$ for any fixed $\eta>0$ would give lower exceptional fraction $O(D^{-\epsilon}+D^{-\eta/2})$. Establishing this growing-scale average for actual zeros remains open.
+This follows by factoring the covariance of $Y_{j+1}=r_jY_j+\sqrt{1-r_j^2}\,Z_{j+1}$ for independent variance-one innovations. Cauchy–Schwarz in this covariance gives $|\sum_j u_j|^2\le C_h u^*Ku$ with the sharp constant $C_h=1+\sum_{j<J}(1-r_j)/(1+r_j)\le 1+T/(2h)$. Take $u_j=m_j e^{it_j\lambda}$, where $m_j$ is the multiplicity at $t_j$. Write $B_h$ for the mean of $u^*Ku/N(T)$ over the mixed frequencies with $|\lambda|>W_A$. For $0<h\le T$ the residual energy is $O(n^2 B_h/(hL))$. For a fixed $\eta>0$, choose $A$ large enough that the intermediate strip contributes $O(D^{2\epsilon-\eta})$. At $h=D^{1+2\epsilon+\eta}$, a bound of $B_h=O(1)$ would also give residual energy $O(D^{2\epsilon-\eta})$. The event bound above then gives a fraction of $O(D^{-\epsilon}+D^{-\eta/2})$. Establishing this growing-scale average for actual zeros remains open.
+
+### Three Montgomery readings on one prime axis {#ou-three-clock-montgomery-three-point}
+
+A simultaneous three-clock hit requires a hit for any chosen clock prime $p$. The Fejér majorant on this axis still has constant coefficient and squared Fourier norm $O(D^{-\epsilon})$. Put $v_k=k\log p$. For $0<v_k\le L$, the prime-power term of the sharp Landau formula decays as $p^{-k/2}$, and only $O_p(L)$ modes contribute to the accumulated error. Their combined contribution is $O(D^{-\epsilon})$. In $L<v_k\le W_A$, summing the two energy bounds along this single progression gives $O_p(T^{-1}+L^{2-A})$. A sufficiently large fixed $A$ makes this range contribute $O(D^{-\epsilon})$ as well. The remaining positive modes have indices $R_p=\{1\le k\le n:v_k>W_A\}$.
+
+At the same sharp cutoff $(0,T]$, write $A_T(u)=\sum_j m_je^{iu t_j}$ and $S_T(u)=|A_T(u)|^2/N$, where $N=\sum_jm_j$. The normalized Montgomery pair form is
+
+$$
+G_T(v)=\int_{\mathbb R} e^{-2|u-v|}S_T(u)\,du
+=\frac{1}{N}\sum_{i,j}\frac{4e^{iv(t_i-t_j)}}{4+(t_i-t_j)^2}m_im_j .
+$$
+
+For $0<w\le1$, a combination of three readings isolates the spectral mass within distance $w$.
+
+$$
+C_w(v)=2\cosh(2w)G_T(v)-G_T(v-w)-G_T(v+w)
+=\int_{-w}^w 2\sinh(2(w-|x|))S_T(v+x)\,dx .
+$$
+
+Substitution of the shifted exponential kernels proves the identity. They cancel exactly for $|x|\ge w$, and the remaining kernel is at least $2w$ on $|x|\le w/2$. Choose a Schwartz function $\kappa$ with $\int\kappa(x)e^{isx}\,dx=1$ on $[0,1]$. Since $t_j/T\in[0,1]$, we have $A_T(v)=\int T\kappa(Tx)A_T(v+x)\,dx$. Apply weighted Cauchy–Schwarz. On $|x|\le w/2$ use the mass bound from the positive kernel. On the complement use $|A_T|\le N$ and Schwartz decay. For each fixed integer $J\ge2$ this gives
+
+$$
+\left|\frac{A_T(v)}{N}\right|^2
+\ll_J \frac{T}{Nw}C_w(v)+(1+Tw)^{1-J}.
+$$
+
+Let $c_w$ be the mean of $C_w(v_k)$ over $R_p$, with value zero for an empty set. Use $N\asymp TL$, sum the last inequality, and apply Cauchy–Schwarz to the Fejér coefficients. This bounds the three-clock lower-event fraction by
+
+$$
+\mathbb P_T(E_{\rm lower})
+\ll_J D^{-\epsilon}+\sqrt{\frac{D c_w}{Lw}}
+ +\sqrt D\,(1+Tw)^{(1-J)/2}.
+$$
+
+It suffices to prove $c_w=o(wL/D)$ on one prime axis at one width $T^{-1/2}\le w\le1$. For example, with $w=o(L/D)$ the constant baseline $G_T=1$ contributes only $2\cosh(2w)-2=O(w^2)$. It then suffices to control the mean of the signed three-point error, which allows cancellation between the errors of individual readings. Conversely, if the lower-event fraction has a positive lower bound along a sequence of cutoffs, each prime axis has $c_w\gg wL/D$ uniformly over these widths. The spectrum constructed below has low-strip control through $L$. The same necessary bound applies there with the residual range enlarged to $v_k>L$. Estimating the three-point mean on the remaining axis for actual ζ zeros is open.
 
 ### Fixed Montgomery control with small low-strip moments {#ou-three-clock-montgomery-low-mixed-counterexample}
 
@@ -502,3 +561,200 @@ Sum these norms by the triangle inequality in weighted $L^2$. The last two sums 
 For $|v|\le2L$, slabs with $L_j<3L/4$ contribute at most their combined absolute mass $O(T^{3/4}L)$. In every later slab $K_j\lambda_0>2L+\lambda_0/2$ for large $T$, so the only potentially nonzero closest coefficient is the constant term. The remaining mean bound after summing slabs is $O(L^2(1+|v|^{-1}))$. The two-logarithm bound, concentration and division by $N$ give the same superpolylogarithmic bound for the summed low mixed coefficients. At real cutoffs one can also apply this mean estimate directly and use the empirical-mean extension from the integer boxes.
 
 To check that the diagonal energy survives the varying slab densities, let $j$ be such that $T\in I_j$, and use the modes $K_j<m\le\lfloor L_j^B/2\rfloor$. Let $s=\lceil10\log_2 L\rceil$. The integral of $g$ in slabs before $j-s$ is $O(TL\,2^{-s})$. For $j-s\le i\le j$ and the listed $m$, the low projection has no effect because $K_i\le K_j<m$, and $m$ lies in both Fejér supports for large $T$. The shared phase sequence gives $|c_{-m,i}-c_{-m,j}|\le 2(J_j-J_i)/J_j=O(s/L)$, and the Fejér coefficients on those modes also differ by $O(s/L)$, since $Q_i/Q_j=1+O(s/L)$. Thus $|w_{-m}^{(i)}-w_{-m}^{(j)}|=O(s/L)$ uniformly. Nonnearest terms over all slabs total $O(L^2)$ in the unnormalized Fourier mean, and the coefficients at the nearest harmonic multiply the nonnegative integrals $H_i(0)$. Because $\int^{\tau} g(t)\,dt\asymp TL$, after normalization the vector at the listed diagonal modes differs from $w^{(j)}_{-m}\int^{\tau} g/N$ by per-mode error $O(s/L+2^{-s}+L^2/N+N^{-1/3})=o((L\log L)^{-1/2})$, including empirical error. The coefficient energy bound on this set is $\gg L_j^B/J_j\asymp n/(L\log L)$. The error vector is negligible in Euclidean norm, so this lower bound persists for the actual empirical Fourier coefficients at every sufficiently large real $T$ on the same realization. All these modes are above $3L_j>2L$ eventually and hence in $R_A$ for any fixed $A$. The exponential-form obstruction follows for each cutoff as before.
+
+### Sharp counting and the full low directional strip allow persistent rational matches {#ou-three-clock-infinite-directional-obstruction}
+
+Fix three distinct primes $p_j$ and put $\alpha_j=\log p_j$, $L=\log T$, $D=L^{1/(1-2\epsilon)}$, $r=D^{-1-\epsilon}$ and $n=\lceil1/r\rceil-1$. For $0<\epsilon<1/24$, there is one increasing sequence of distinct positive real ordinates with count $N(T)=\int_0^T\rho(t)\,dt+O(1)$, where $\rho(t)=\max(0,\log(t/(2\pi)))/(2\pi)$. The fraction whose three phases lie simultaneously within chord distance $r$ of rational unit-circle points of reduced denominator at most $D$ has positive lower limit. On the entire strip $0<|k\cdot\alpha|\le L$, $\|k\|_\infty\le n$, the pure moment at $k=\pm m e_j$ equals
+$$
+-\frac{T\log p_j}{2\pi N(T)}p_j^{-m/2}+\text{error}.
+$$
+All mixed main terms vanish. The sum of absolute errors over the strip is $O_M(L^{-M})$ for every fixed $M$. This shows that the signed low directional moments and a sharp count alone permit a nonvanishing lower-event fraction for these rational centers. Montgomery control at higher frequencies and the distribution of actual zeta zeros remain separate inputs.
+
+#### The short-time thickening of the rational phase set
+
+Take the phases of angle $2\arctan(a/q)$ with $Q/2\le q\le Q=\lfloor\sqrt{D/2}\rfloor$, $0\le a<q$ and $(a,q)=1$. Their reduced denominators are at most $D$. The totient sum gives order $D$ centers, and Farey separation gives distinct-center angular distance $\gg D^{-1}$. The disjoint chord-$r$ neighborhoods $U$ of these phases have Haar measure $u\asymp D^{-\epsilon}$. The estimates below also hold after reducing $r$ by any fixed factor.
+
+Fix $s$ between $C r$ and $2\tau$, where $C$ depends on the clocks and $\tau\asymp L^{-1}$. An overlapping pair in $U\cap(U+s\alpha_j)$ has positive angular difference within $O(r)$ of $s\alpha_j$. Put $x=a/q$ for its earlier center and $m=a'q-aq'>0$. The half-angle tangent is $m/[qq'(1+x^2)+xm]$. In particular $m\ll Ds$. At fixed $q,m$, the allowed $q'$ lie within $O(Qr/s)$ of
+$$
+\frac{m[\cot(s\alpha_j/2)-x]}{q(1+x^2)}.
+$$
+This center has derivative $O(Q)$ in $x$. Partition $[0,1]$ into $J=\lceil s/r\rceil$ pieces. Each piece then restricts $q'$ to an interval of $O(Qr/s+1)$ integers. Its $a,q'$ satisfy $a q'\equiv-m\pmod q$.
+
+For intervals of residues $I,B$, the number of such pairs with $a\in I$, $q'\in B$ and $a$ a unit is at most
+$$
+\frac{|I||B|}{q}+O_\delta(q^{1/2+\delta}(m,q)^{1/2}).
+$$
+Expand both interval indicators in finite Fourier series and apply the Weil bound $|S_q(v,-mw)|\le d(q)q^{1/2}(v,mw,q)^{1/2}$. For $v\ne0$ bound the gcd by $(v,q)$ and use $\sum_{v\ne0}|\widehat{1_I}(v)|(v,q)^{1/2}\ll_\delta q^{1+\delta}$ with unnormalized coefficients. The latter follows by summing the geometric bound $O(q/\min(v,q-v))$ over multiples of each divisor of $q$. For $v=0,w\ne0$ use $(mw,q)\le(m,q)(w,q)$ and the same estimate in $w$. The zero-frequency term is at most $|I||B|/q$.
+
+At fixed $q,m$, sum the main term over all $J$ pieces to get $O(Qr/s+1)$. For the errors, $\sum_{m\le M}(m,q)^{1/2}\le M\sum_{d\mid q}d^{-1/2}$. Summing over $q\asymp Q$ and $m\ll Ds$ gives total pair count
+$$
+O_\delta(D^2 r+D^{3/2}s+JQ^{3/2+2\delta}Ds)
+ = O(D^{1-\epsilon}).
+$$
+Indeed the last term is $O_\delta(D^{3/4+5\epsilon+\delta})$ and $\epsilon<1/24$ leaves room for $\delta>0$. Each overlap has measure $O(r)$, so $A_j(s)=m_{\rm Haar}(U\cap(U+s\alpha_j))\ll D^{-2\epsilon}$ in this range. For $0\le s<C r$, use $A_j(s)\le u$. For Haar-distributed $\theta$, the time spent in $U^3$ by $\theta+t\alpha$ for $|t|\le\tau$ has mean $2\tau u^3$ and second moment at most $4\tau\int_0^{2\tau}\prod_j A_j(s)\,ds\ll\tau^2u^6$, using $r u^3\asymp\tau u^6$. Thus $U^3+[-\tau,\tau]\alpha$ has Haar measure bounded below by a positive constant. [Weil bounds for Kloosterman sums](https://doi.org/10.1090/coll/053)
+
+#### Move the mass while retaining the low Fourier moments
+
+For large $t$ put $g(t)=1-2\sum_j\beta_j(t)\sum_{m\ge1}p_j^{-m/2}\cos(m\alpha_j t)$ with $\beta_j(t)=\log p_j/(2\pi\rho(t))$. Extend it at bounded heights so $1/2\le g\le3/2$. On the dyadic interval $I_j=[2^j,2^{j+1}]$, let $L_j=\log(2^j)$ and use the associated denominator bound $D_j$ and a quarter of its radius $r_j$. Move each eligible $t$ by a rational displacement of absolute value at most $c/(2L_j)$ so that the common orbit enters all three neighborhoods. Choose the first admissible displacement in a fixed rational enumeration. Keep the shifts inside the interval and use zero outside it.
+
+Eligibility has positive time proportion in each sufficiently large interval. Convolve the indicator of the angular thickening for a smaller fixed radius with a smooth probability bump supported in a sufficiently small fixed fraction of $r_j$. The resulting function is bounded by the eligibility indicator and has a positive mean bounded away from zero. The bound for linear forms in the fixed prime logs gives a fixed inverse-power lower bound in $\|k\|_\infty$ for the nonzero frequencies. Fourier integration along the orbit makes the time average differ from the mean by $2^{-j}$ times a fixed power of $r_j^{-1}$. This tends to zero.
+
+Let $\lambda_j$ be the push-forward of $g(t)\,dt$ by the displacement on the whole line. The signed crossing flux $J_j$ satisfies $\lambda_j-g\,dt=-J_j'$ and $\|J_j\|_\infty\ll c/L_j$. The identity follows by integrating a test function's derivative along each displacement. Let $K_j$ be a real even Schwartz kernel with Fourier transform equal to one for $|v|\le2L_j$, obtained by rescaling a fixed kernel, and put
+$$
+\mu_j=\tfrac12\bigl[\lambda_j+(g+J_j*K_j')\,dt\bigr].
+$$
+This is positive for small fixed $c$, since $\|K_j'\|_1=O(L_j)$. It retains at least half the moved mass and satisfies $\mu_j-g\,dt=-\tfrac12(J_j-J_j*K_j)'$.
+
+On any interval $I$, the integral of $e^{ivt}$ against this last difference is $O(1/L_j)$ uniformly for $|v|\le2L_j$. Integration by parts gives the bound for the endpoint terms. For the other term, use the multiplier identity at $v$ and $|I\triangle(I+s)|\le2|s|$ to bound
+$$
+\bigl\|1_I e^{iv\cdot}-K_j*(1_I e^{iv\cdot})\bigr\|_1
+\le 2\int |sK_j(s)|\,ds=O(1/L_j).
+$$
+Multiplication by $|v|\|J_j\|_\infty$ proves the estimate. After multiplying by $\rho$, integration by parts on each complete or partial dyadic interval gives Fourier and cumulative mass errors $O(1)$. Normalize the mass of each dyadic interval to $\int_{I_j}\rho$ exactly and concatenate. The normalization costs another $O(1)$ for bounded tests and keeps a positive three-clock fraction in each interval. The cumulative mass error remains $O(1)$.
+
+For a cutoff $T$, the intervals beginning below $\sqrt T$ have combined mass $O(\sqrt T\log T)$. All later intervals have correction bandwidth at least $L$, and cost $O(L)$ in total Fourier error. The pure coefficients in $\rho g$ are $-(\log p_j)p_j^{-m/2}/(2\pi)$ at frequencies $\pm m\alpha_j$. The resonant term yields the asserted main term. For the nonresonant terms with $m\le C L$, integration by parts and the same logarithmic form bound cost a fixed power of $L$. Choose $C>1/\min_j\alpha_j$. The sum of coefficients with $m>C L$ is exponentially small in $L$, so their time integrals cost at most $T$ times this tail.
+
+Finally partition the concatenated measure into successive strata of mass one and choose a point independently from each. The density is absolutely continuous because the displacement takes countably many values. The points are distinct almost surely, and the count differs from the cumulative measure by at most one. Hoeffding's bound and a union bound control all stratum prefixes and polylogarithmically many frequencies in a dyadic block $[X/2,X]$ with fluctuation $O(\sqrt X\log X)$ and summable failure probability. The two partial strata of an interval cost at most a constant. Event counts in the complete dyadic intervals concentrate with summable failures as well. This gives one realization with the stated properties at every sufficiently large cutoff. For $T\in[2^j,2^{j+1}]$ the preceding complete dyadic interval supplies a fixed fraction of the ordinates, with denominator bound at most $D(T)$ and radius $r_{j-1}/4\le r(T)$.
+
+### A close-pair cap allows concentration on all three high prime axes {#ou-three-clock-sharp-comb-full-strip}
+
+The preceding infinite spectrum can be strengthened to have $O(1)$ nodes in each interval of length $1/L$, while retaining sharp counting, the full signed low strip, and a positive lower limit of the three-clock hit fraction. The high three-point mean can then have $c_w\asymp w$ on all three prime axes. On axis $j$ take $k\log p_j>2L-B\log L$ with fixed $B$, and $T^{-1/2}\le w\le\min(1,\log p_j/3)$. The construction works at all sufficiently large real cutoffs.
+
+Write $P_j=2\pi/\alpha_j$, $\lambda=1/8$ and choose the integer $K=64$. On each axis, a group starting at $s=qKP_j$ uses the integer $m=\lfloor\lambda P_j\rho(s)\rfloor$. Divide the group into $K$ blocks of length $P_j$. In block $\ell$ put $m$ equally spaced points with shift $\ell/K$,
+
+$$
+t=P_j\left(qK+\ell-1+\frac{h+\ell/K}{m}\right),
+\quad \ell=1,\ldots,K,\quad h=0,\ldots,m-1 .
+$$
+
+Start each grid at a sufficiently large fixed height. Its count differs by at most one from the integral of its exact piecewise constant density $d_j=m/P_j$. Consecutive gaps within each grid through $T$ are bounded below by a constant times $1/L$. Distinct grids are disjoint, since no positive height can be a rational multiple of two of the periods $P_j$, whose ratios are irrational.
+
+At an own-axis frequency $k\alpha_j$, sum over $h$ and then over $\ell$. The two root-of-unity sums give $Km$ for a complete group if $Km$ divides $k$, and zero otherwise. For groups starting above $\sqrt T$ we have $Km\alpha_j\ge4L-O(1)$. Hence only the earlier groups and the last partial group can contribute at the low own-axis frequencies. For a directional frequency $v=k\cdot\alpha$ off that axis, combine consecutive groups with the same $m$. There are $O(L)$ stretches. In each stretch the fixed within-group sum multiplies a geometric sum with denominator $1-e^{ivKP_j}$. The linear forms in the fixed prime logarithms give an inverse-polylogarithmic lower bound on the modulus of this denominator. Indeed $Kv-z\alpha_j$ is nonzero for each integer $z$, and the nearest relevant $z$ is polynomially bounded in $L$. Each grid's contribution off its own axis is therefore at most $L^{O(1)}$.
+
+Let $\mu$ be the positive measure before stratified sampling in the preceding construction. Let $g_{\rm osc}$ be the signed prime-power density, with axis coefficients $-\alpha_j p_j^{-m/2}/(2\pi)$. Choose a sufficiently small fixed $\eta>0$ and add the intensity
+
+$$
+\eta\mu+\left((1-\eta)\rho-\sum_j d_j+(1-\eta)g_{\rm osc}\right)dt .
+$$
+
+A bounded initial adjustment suffices to make the density in parentheses nonnegative everywhere. At large heights use $d_j\le\lambda\rho$ and the uniform bound on $g_{\rm osc}$. The combined count is the desired main term plus $O(1)$ by the exact piecewise counts and the bounded primitive of $g_{\rm osc}$. The added measure has mass $O(1+L|I|)$ in any height interval $I$ through $T$, using the sharp count of $\mu$. Draw one point independently in each of its consecutive mass-one strata. Hoeffding's inequality over the finitely many prefixes and directional frequencies in each dyadic cutoff range gives uniform small errors on one realization. Its counts differ from the intensity by at most one, with a bounded local count on intervals of length $1/L$. Together with the grids this gives $O(N)$ ordered near-zero pairs.
+
+The transform of $(1-\eta)\rho-\sum_jd_j$ is $O(L/|v|)$ by bounded variation. The prime-power resonance restores the remaining $1-\eta$ fraction of the signed main term, with nonresonant errors controlled by the logarithm bound and the geometric coefficient decay. The normalized low-strip errors from the grids and the sampling are smaller than any fixed inverse power of $L$ after summing the modes. The $\eta\mu$ component keeps a positive fraction of the simultaneous hits on the preceding complete height slab. Stratification preserves a positive portion of that mass in the sample, and the smaller radius used on that slab keeps those hits eligible through the next slab.
+
+On axis $j$, consider the complete groups in $[T/\sqrt{p_j},T]$. The unrounded values of $m$ vary by at most $\lambda/2$, so one integer $m\asymp L$ occurs in a positive proportion of those groups. At the $\gg n/L$ high residual multiples of $Km$, they contribute coherently to the Fourier sum with amplitude $\gg N$. The other grids contribute only polynomial errors in $L$. The added density's prime-power resonance is at most $O_B(L^{B/2})$ there. The $\eta\mu$ part is bounded by its total mass, so a sufficiently small $\eta$ preserves the amplitude of order $N$. The Fourier sum has derivative bounded by $TN$, extending each peak to width comparable to $1/T$. The three-point kernel is at least a constant times $w$ in these windows, so each peak contributes $\gg wL$ and the average is $c_w\gg w$.
+
+For the upper bound, majorize an interval of angular frequencies of radius $V\ge L$ by a Gaussian of the same width. Expansion of its integral against $S_T$ gives an upper bound of order $(V/N)\sum_{i,j}\exp(-V^2(t_i-t_j)^2/4)$, uniformly in the center of the interval. Around each ordinate, each gap bin of width $1/L$ contains a bounded number of neighbors. Summing the Gaussian over these bins bounds the double sum by $O(N)$. The disjoint prime-axis windows in $c_w$ occupy a broad interval of length $O(n)$, and their sinh kernels have supremum $O(w)$. Dividing their combined integral by the number of modes gives $c_w=O(w)$.
+
+The periodic pair tube also has repeated offsets. Group the grid blocks in $[T/\sqrt{p_j},T]$ into ranges of length comparable to $h$. In each range a positive proportion of ordered group pairs have the same $m$. Matching their within-group indices gives differences exactly in $P_j\mathbb Z$. With weight $\exp(-|d|/h)$ and normalization by $N$, these pairs already contribute $\gg h$ whenever $h\to\infty$ and $h=o(T)$, even at zero tube width. An estimate for actual ζ zeros in the signed high-frequency comb requires arithmetic input beyond the short-gap pair cap.
+
+### The high three-point criterion as a finite prime-window moment {#ou-three-clock-sharp-prime-window-moment}
+
+Use the same inclusive cutoff $(0,T]$ and fix a prime axis with $a=\log p$. Retain the indices $R=\{1\le k\le n:ka>2L-A\log L\}$ of the three-point test. Under the imported critical-line theorem, the test at width $w=T^{-1/2}$ is equivalent to a finite weighted second moment of the prime counting discrepancy.
+
+In the formulas below use angular frequency and put $J_T(s)=\int_0^T e^{ist}\,dt$. Let $F$ be the even cubic spline given for $r\ge0$ by $1-6r^2+6r^3$ on $[0,1/2]$, $2(1-r)^3$ on $[1/2,1]$, and zero for $r\ge1$. For $u>b>0$, define
+$$
+P_{T,b}(u)=
+\int_{e^{u-b}}^{e^{u+b}}
+\frac{F((\log x-u)/b)J_T(u-\log x)}{\sqrt{x}}\,d(\psi(x)-x),
+\qquad
+\psi(x)=\sum_{m\le x}\Lambda(m).
+$$
+The endpoint coefficients vanish. The atomic part is a finite sum over prime powers, and the continuous part is the same kernel integrated against $dx$.
+
+For $T^{-1/2}\le b\le1$ and $u\ge L$, the sharp zero sum obeys
+$$
+A_T(u)=-\frac{P_{T,b}(u)}{2\pi}+O(L/b).
+$$
+To see this, convolve $1_{(0,T]}$ with $\phi_b(t)=b\phi(bt)$, where $\phi(t)=3\operatorname{sinc}^4(t/4)/(8\pi)$. The angular transform of $\phi$ is $F$. Multiply the convolution by $e^{iut}$ to make the test function $h$. Its transform is $F((r-u)/b)J_T(u-r)$, a compactly supported $C^2$ function. The Weil formula therefore applies. The support is positive, so only the positive prime frequencies contribute. The pole at $-i/2$ gives exactly the $dx$ integral after $x=e^r$. The pole at $i/2$ is $O(e^{-(u-b)/2}L)$ by $|J_T(s)|\le\min(T,2/|s|)$.
+
+The archimedean integral is $O(L/u)$. Its slowly varying factor $\Re\psi_0(1/4+it/2)-\log\pi$, with $\psi_0$ the digamma function, is $O(\log(2+|t|))$ and its derivative is $O((1+|t|)^{-1})$. Multiplying it by the smoothed indicator gives total variation $O(L)$ by the decay of $\phi_b$ and the derivative formula $\phi_b(t)-\phi_b(t-T)$. Integration by parts gives the estimate. At each real ordinate the smoothing error is bounded by the sum of the two tails $O((1+b|t|)^{-3}+(1+b|t-T|)^{-3})$. The unit-interval zero count sums these tails to $O(L/b)$, including the full discrepancy at an ordinate equal to $T$. [Weil explicit formula](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) · [Sinc kernel and sharp counting](appendix-c.md)
+
+Define
+$$
+V_{w,b}=\frac{1}{4\pi^2 |R|N}
+\sum_{k\in R}\int_{-w}^w K_w(x)|P_{T,b}(ka+x)|^2\,dx,
+$$
+using the exact positive three-point kernel $K_w$. The weighted triangle inequality and $\int K_w=4\sinh^2w$ give
+$$
+\bigl|\sqrt{c_w}-\sqrt{V_{w,b}}\bigr|
+\ll \frac{wL}{b\sqrt N}.
+$$
+Its squared error divided by $wL/D$ is $O(wD/(b^2T))$. At $b=w=T^{-1/2}$ this tends to zero. Changing variables $x=z/\sqrt T$ in the positive kernel shows that $c_w=o(wL/D)$ at that width is equivalent to
+$$
+\sum_{k\in R}\int_{-1}^1(1-|z|)
+ |P_{T,T^{-1/2}}(ka+z/\sqrt T)|^2\,dz
+   =o(|R|N\sqrt T\,L/D).
+$$
+This inequality for the finite prime-power discrepancy remains open. Establishing it on one of the three axes suffices for the shrinking simultaneous-hit conclusion.
+
+### A narrower observation window reduces the sufficient moment order {#ou-three-clock-narrow-window-moment}
+
+Keep the inclusive cutoff $(0,T]$ and the same residual prime powers $X_k=p^k$. Set $w=T^{-\alpha}$ and $b=T^{-\sigma}$ with $0<\alpha,\sigma<1$. In the [three-reading estimate](#ou-three-clock-montgomery-three-point), the kernel lower bound on $[-w/2,w/2]$ holds for every $0<w\le1$. The reproduction tail $\sqrt D(1+Tw)^{(1-J)/2}$ tends to zero at the chosen width for fixed $J\ge2$. Thus the same $c_w=o(wL/D)$ criterion suffices. The [sharp Weil transfer](#ou-three-clock-sharp-prime-window-moment) extends to $T^{-1}\le b\le1$. Its endpoint tails sum to $O(b^{-1}[\log(3+T)+\log(2+1/b)])$, and the gamma variation is $O(\log(2+T+b^{-1}))$. The remote part of the derivative integral is $O(Tb^{-3}/(T+b^{-1})^4)=O(1)$. The squared transfer error relative to $wL/D$ is then $O(DT^{2\sigma-1-\alpha})$.
+
+Write $E_s(x)=\psi(xe^{s/T})-\psi(x)-x(e^{s/T}-1)$ and $B=Tb$. For $r>2$, suppose the mean over the residual $k$ of the normalized global moments
+
+$$
+M_k(s)=X_k^{-1-r/2}\int_{X_k/2}^{2X_k}|E_s(x)|^r\,dx
+$$
+
+is $O(T^\eta [(1+|s|)/T]^{r/2}L^C)$ uniformly for $|s|\le B$, with fixed $\eta\ge0$ and $C$. For $u=k\log p+wz$, put $Q_u(s)=e^{-u/2}E_s(e^u)$. Change variables $x=X_k e^{wz}$. The triangular average of $|Q_u(s)|^2$ is bounded by $O((wX_k^2)^{-1}\int_{X_ke^{-w}}^{X_ke^w}|E_s(x)|^2\,dx)$. Hölder bounds this by $O(w^{-2/r}M_k(s)^{2/r})$. Concavity of the power $2/r$ permits the global moment hypothesis averaged over $k$.
+
+In the Stieltjes formula for $P_{T,b}(u)$ the weight on $dQ_u(s)$ is $T e^{-s/(2T)}F(s/B)g(s)$, where $g(s)=\int_0^1e^{-isy}\,dy$. Its endpoints vanish. After removing the factor $T$, its derivative is $O((1+|s|)^{-1})$ by integration by parts for $g$ and $g'$. Cauchy–Schwarz bounds $|P_{T,b}(u)|^2$ by
+
+$$
+O\left(T^2\log(2+B)\int_{-B}^{B}\frac{|Q_u(s)|^2}{1+|s|}\,ds\right).
+$$
+
+The mean in $k,z$ with triangular weights is therefore $O(T^{2-\sigma+(2\alpha+2\eta)/r}L^{C+1})$. Since $K_w(wz)\asymp w(1-|z|)$, the required mean is $o(NL/(wD))$. Both the prime moment and transfer error have power savings if
+
+$$
+1-\alpha+\frac{2\alpha+2\eta}{r}<\sigma<\frac{1+\alpha}{2}.
+$$
+
+For $r=4$, $w=T^{-3/4}$ and $b=T^{-4/5}$, any $\eta<7/20$ suffices. The prime transform saves $T^{-7/40+\eta/2}$ and the squared transfer error has power $-3/20$. With $\eta=0$, each fixed $r>2$ admits $\alpha$ in $(r/(3r-4),1)$ and then an admissible $\sigma$. The required global moment still covers the full proportional range on the actual prime progression. Near the largest $k$, a step of size $X_k/T$ exceeds every fixed upper power $X_k^{1-\delta}$. The additive result of Montgomery and Soundararajan requires uniform prime-tuple estimates and has range $H\le N^{1/r}$ for an even moment of order $r$. Chan transfers assumed asymptotics in fixed power ranges. The actual prime estimate here remains open. [Montgomery and Soundararajan, Theorem 3](https://arxiv.org/abs/math/0409258) · [Chan, Theorem 1.1](https://arxiv.org/abs/math/0409530)
+
+The [distinct unit-mass spectrum below](#ou-three-clock-infinite-small-alpha-obstruction) also obstructs inference at these narrower widths. At its dyadic cutoffs, put $\lambda=(L/D)^{1/4}$. On each axis, $\gg n/L$ good harmonics retain amplitude $\gg \lambda N$ within distance $c\lambda/T$. The lower bound $K_w\ge2w$ on the central half-window gives $c_w\gg w\lambda^2\min(Tw,\lambda)$. For every fixed $\alpha<1$ and $w=T^{-\alpha}$ this is $\gg w(L/D)^{3/4}$.
+
+**A finite condition on the actual zero differences.** Use $w=T^{-3/4}$, $b=T^{-4/5}$ and $B=T^{1/5}$. Write $a_s(\gamma)=(e^{(1/2+i\gamma)s/T}-1)/(1/2+i\gamma)$ and $S_{Y,s}(u)=\sum_{|\gamma|\le Y}a_s(\gamma)e^{i\gamma u}$. This auxiliary sum includes both signs and multiplicities. Choose $H(v)=C\operatorname{sinc}^2(dv/2)\ge e^{3v}$ for $|v|\le1$, with $0<d<\min(1,\pi/\log p)$. Define
+
+$$
+F_Y(s)=\frac{1}{|R|}\sum_{k\in R}\int_{\mathbb R}H(v)|S_{Y,s}(k\log p+v)|^4\,dv,\qquad
+I_{T,Y}=\frac{T^2}{B}\int_0^B\frac{F_Y(s)}{(1+s)^2}\,ds.
+$$
+
+The von Mangoldt formula gives $Q_u(s)=-S_{\infty,s}(u)+O((|s|/T)e^{-5u/2})$ at continuity points. The negative step satisfies $Q_u(-s)=-e^{-s/(2T)}Q_{u-s/T}(s)$. The majorant on $[-1,1]$ accommodates this shift in each logarithmic integration interval. In a shell $Y_0<|\gamma|\le2Y_0$, the Fourier support of $H$ allows at most $O((Y_0\log(2Y_0))^3\log(2Y_0))$ quadruples. Here three ordinates determine an interval of length $2d$ for the fourth. Since $|a_s(\gamma)|\ll|\gamma|^{-1}$, the fourth-power integral for that shell is $O((\log(2Y_0))^4/Y_0)$. Summing fourth roots along dyadic shells proves the same fourth-power tail bound for the full tail above $Y$.
+
+In the transfer above, Cauchy–Schwarz in $s$ bounds $\int_{-B}^B(\operatorname{mean}_k M_k(s))^{1/2}/(1+|s|)\,ds$ by $O((B/T)\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1})$. After the Weil transfer the relative observer bound is
+
+$$
+\frac{c_w}{wL/D}\ll \frac DL T^{-7/40}
+\sqrt{I_{T,Y}+T^{9/5}(\log(2Y))^4/Y+1}+D T^{-3/20}.
+$$
+
+Thus $I_{T,T^{3/2}}=O(T^\eta L^C)$ for $\eta<7/20$ suffices. The auxiliary tail then saves $T^{-1/40}$ apart from logarithms, with the observation cutoff still $(0,T]$. Expanding $F_Y$ inserts $\widehat H(\Delta)|R|^{-1}\sum_{k\in R}e^{ik\log p\,\Delta}$, where $\Delta=\gamma_1+\gamma_2-\gamma_3-\gamma_4$. For $1\le s\le B$, put $U=T/s$. There are $\asymp U^2 L^2$ ordered pair sums with $\gamma_j\in[U/4,U/2]$, uniformly since $T^{4/5}\le U\le T$. They fit into $O(U|R|)$ bins of width $c/|R|$. Two sums in the same bin keep both Fourier factors bounded below in magnitude and contribute weights $\gg U^{-4}$. Cauchy–Schwarz on the bin counts gives $\gg L^4/(U|R|)$ for the termwise absolute sum. Its contribution with the $I_{T,Y}$ weights is $\gg T^{4/5}L^5/|R|$ at $Y\ge T$. The sufficient estimate retains the signed weights and progression phases. [Von Mangoldt formula](appendix-c.md)
+
+### The restricted Montgomery band also permits high prime-axis concentration {#ou-three-clock-infinite-small-alpha-obstruction}
+
+With the critical-line input and the classical Montgomery theorem, one can construct a single increasing sequence of distinct unit-mass ordinates that retains sharp counting, the full signed low directional strip, and the qualitative Montgomery formula on every fixed compact subset of $|v|/L<1$. At every sufficiently large dyadic cutoff its three high prime-axis means satisfy $c_w\gg w(L/D)^{3/4}$ for $T^{-1/2}\le w\le1$, simultaneously. These means exceed the scale $wL/D$ by an unbounded factor. The construction tests which estimates suffice for the high three-point criterion. The problem of estimating that criterion for the actual zeros remains open.
+
+**One weighted measure at all cutoffs.** On $I_r=(X,2X]$, $X=2^r$, put $L_r=\log X$, $D_r=L_r^{1/(1-2\epsilon)}$, $\eta_r=(L_r/D_r)^{1/4}$, and $M_r=N_\zeta(2X)-N_\zeta(X)$. Retain the actual zero measure on this interval with coefficient $1-3\eta_r$. Add three lattices with coefficient $\eta_r$ each and mass $M_r$ each. For prime $p_j$ and $a_j=\log p_j$ the lattice spacing is $\Delta=2\pi/b$, with $b=a_j\lceil16L_r/a_j\rceil$. Take the nodes $X+(m+\theta)\Delta$ in the complete cells of the slab, with one common shift $0<\theta<1$ per lattice. Give them weights proportional to $\Delta(\rho+g)$ at their heights, where $\rho$ is the smooth density and
+$$
+g(t)=-\frac1\pi\sum_j a_j\sum_{m\ge1}p_j^{-m/2}\cos(ma_jt).
+$$
+Start this replacement above a fixed height so the weights are positive. Rectangular sums of $\rho$ differ from its integral on any initial part of the slab by $O(1)$, by monotonicity. For $g$, sum the geometric series up through $ma_j\le4L_r$, where the denominators are comparable to $\Delta ma_j$, and use absolute decay on the rest. The mass before normalization differs from the smooth slab mass by $O(1)$. Normalization multiplies by $1+O(X^{-1})$ and costs $O(L_r)$ on a prefix. Each complete slab still has mass $M_r$, so the sharp count is $M(t)+O(\log(2+t))$. Each lattice has $O(1)$ mass in intervals of length $2/L$ through $T$. The pure zero part has $O(N)$ close pairs by Montgomery, and the pair sums with a lattice factor have the same bound by the interval estimate.
+
+**Restricted pair form.** Normalize squared Fourier norms at cutoff $T$ by $N=N_\zeta(T)$ and use weight $e^{-2|u-v|}$. Fix $0<a<1$ and $\max(a,3/4)<\beta<1$, and take $|v|\le aL$. Slabs starting below $T^\beta$ have total mass $O(T^\beta L)$. Since every unit interval has mass $O(L)$, the absolute row sum for the pair kernel $4/(4+d^2)$ is $O(L)$. The early difference therefore has squared norm $O(T^{\beta-1}L)$. For every late slab, including a last partial slab, subtract the two actual prefix sums. Montgomery at those heights bounds their norm by a constant times
+$$
+\sqrt{XL_r/N}\sqrt{Le^{-2|v|}+1},
+$$
+because $|v|/\log X\le a/\beta<1$. The same bound holds for each late lattice. On $|u|\le L$ its smooth amplitude is $O(\min(XL_r,L_r/|u|))$. The mass of its squared amplitude on $|u|\le1$ after normalization is $O(XL_r^2/N)$, and convolution on that range contributes the factor $O(e^{-2|v|})$. On $1\le|u|\le L$ the normalized smooth amplitude squared is $O(L_r^2/N)$. Each signed mode, with $ma_j\le4L_r$, has an amplitude bounded by a constant times $\min(X,|u\pm ma_j|^{-1})$. Its squared integral is $O(X)$ before normalization, and the absolute sum of the signed coefficients is finite. The signed tail contributes $O(1)$ to the amplitude. On a unit frequency interval centered at $z$ the integral of the normalized squared amplitude is at most $e$ times the exponential form at $z$, hence $O(XL_r^2/N)$ by the pair row bound. Summing these intervals outside $|u|\le L$ introduces $O(e^{-2(1-a)L})$. These estimates prove the displayed norm bound. The sum of $\sqrt{XL_r/N}$ over dyadic slabs is bounded, and the supremum of $\eta_r$ on the late slabs tends to zero. The difference from the actual prefix thus has norm $o(1)\sqrt{Le^{-2|v|}+1}$. Squaring transfers the restricted formula $Le^{-2|v|}(1+o(1))+|v|/L+o(1)$ uniformly on each such band.
+
+**Signed directional sums and the high centers.** For $0<v=k\cdot a\le L$, use the sharp Landau formula at any earlier cutoff $Y\le T$. It applies with independent arguments $x=e^v>1$ and $Y\ge2$, includes an ordinate at $Y$, and after RH division by $\sqrt{x}$ has error $O(\sqrt T L^C)$ over the polynomial-size box. Only the nearest prime power $q$ remains in its main term. For $q\le L^K$ and $q\ne e^v$, the fixed-logarithm bound with the extra integer $q$ gives $|v-\log q|\ge\exp(-O_K((\log L)^2))$, uniformly in the box. For $q>L^K$, the normalized retained term is $O(TL^{1-K/2})$, since $q$ is comparable to $e^v$. Taking $K$ arbitrarily large gives a summed error smaller than $T$ times every fixed negative power of $L$, uniformly in the earlier cutoff. Exact resonance gives $-Y a_j p_j^{-|k_j|/2}/(2\pi)$ on the pure axis. The same main term per unit height occurs in the late lattice sums by geometric summation, with polynomial errors for nonresonant frequencies. Discarding heights $O(T^{3/4})$ costs $O(T^{3/4}L)$ in amplitude. Summing the late slab differences preserves the signed moments after dividing by $N$. [Sharp Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+Choose shifts sequentially, one slab at a time. At cutoff $2X$, a harmonic $v=lb$ on axis $j$ receives amplitude $M_r e^{ivX}e^{2\pi i l\theta}$ from its own lattice. Conditional on the other two shifts the remaining amplitude is fixed. A disk of radius $d\eta_rM_r$ intersects the circle of radius $\eta_r M_r$ in angular proportion $O(d)$, uniformly in the disk's center. Thus for small fixed $d$, averaging and a union bound yield a single triple of shifts with at least half the relevant harmonics on each axis having amplitude $\ge d\eta_rM_r$. Each axis has $\gg n/L$ tested harmonics at this cutoff. Later slabs do not affect this choice or the associated amplitudes.
+
+**Integer sampling.** Within a slab order the atomic labels by height, with separate labels for repeated actual occurrences, and represent them by consecutive intervals in the mass coordinate. In each block of integer mass $q=\lceil\eta_r^{-1/2}\rceil$ and the last shorter integer block, choose a separate uniform offset on a shifted integer grid. Keep one occurrence at each sampled mass-coordinate point. Counts of complete blocks are exact and a prefix changes by at most one. For a complete block let $\xi_b$ be its centered signed sampling error. The sum of $\mathbb E\|\xi_b\|_{\rm TV}^2$ over a slab is $O((\eta_r q+q^{-1})M_r+1)$. Each full actual label has mass $1-3\eta_r$ and expected absolute rounding error $O(\eta_r)$. The full lattice labels have total mass $3\eta_rM_r$ across the slab. In either case multiply the expected absolute error by the deterministic block bound $2q$ to bound its square. At most two labels split at a block's ends, with squared cost $O(1)$ per block. The incomplete block at a cutoff costs $O(q)$ in total variation and can be removed before concentration.
+
+The complete blocks are independent and centered, so the expected squared exponential norm of the sampling error is $o(1)$ after normalization. Changing a block of size $q_b$ changes the normalized quadratic form by $O(q_b L/N)$ by the same pair row bound. If $q_R$ is the largest block size through $T$, the sum of squared changes is $O(q_R L^2/N)$. Bounded differences at deviation $T^{-1/4}$ and a union bound over $O(L)$ integer frequency centers and $O(TL)$ possible prefixes on a dyadic range have summable failures. The exponential kernel compares every frequency within one of a center by a fixed factor. For each signed or selected harmonic amplitude, Hoeffding at deviation $T^{3/4}$ similarly controls every prefix and the polynomial-size frequency lists with summable failures. One realization has all properties eventually. Finally separate equal heights by displacements at most $(1+t)^{-10}$ within their respective slabs. The total displacements sum to a finite number and at most $O(L)$ nodes cross any large cutoff, so the amplitude error is $O(|u|+L)$ and its normalized restricted norm tends to zero. The close-pair bound persists by binning at $1/L$ and Cauchy–Schwarz over neighboring bins. Points below $\sqrt T$ contribute $O(\sqrt T L^2)$ pairs by the unit-interval count and the later displacements are $O(T^{-5})$.
+
+At each dyadic cutoff the good amplitudes survive rounding and displacement and remain of order at least $\eta_r N$ within distance $c\eta_r/T$ of their harmonic, by $|A_T'|\le TN$. Each window contributes at least a constant times $w\eta_r^3N/T$ to its three-point form. Averaging over the $\gg n/L$ good harmonics yields $c_w\gg w\eta_r^3$. The same infinite sequence gives this conclusion on all three axes.

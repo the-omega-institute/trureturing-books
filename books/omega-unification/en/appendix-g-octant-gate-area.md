@@ -256,6 +256,207 @@ The squared scalar output is $\langle g,\bar u_\alpha u_\beta\rangle^2$ because 
 
 At $(p,q)=(12,5)$ one has $g=(119+120\mathbf i)/169$. The least complementary intensity attainable by a native gate is $14161/28561$. Since the boundary mediant rays are dense, the supremum of this least intensity over all addresses is $1/2$. This uses the specific §38.18 rotors and scalar readout. Arbitrary changes to the instrument's physical frame would add rotations to the operation set.
 
+## Positive rim windows and angular zero channels
+
+<a id="mirror-arc-octant-positive-rim-window-phase"></a>
+
+**Can a nonnegative detector display both signs of the error at finite address scales?** `MODEL / COMPUTED` In the [primitive lattice scan on one edge](#mirror-arc-octant-rim-heat-landau-signs), put $y=(p^2+q^2)/X$ and assign weight $w(y)=e^{-y}(1+\cos(7\log y))$ to each address. Denote the total by $H_w(X)$. Its Mellin window is
+$$
+W(z)=\Gamma(z)+\tfrac12\{\Gamma(z+7i)+\Gamma(z-7i)\}.
+$$
+The linear main term is $cX$ with $c=3W(1)/(2\pi)\approx0.477488370430527$, calibrated for this detector.
+
+Enumerate the coprime pairs with $1\le p,q\le64$ and sum by interval arithmetic. The total weight outside the square is bounded by
+$$
+4\left(\int_{64}^\infty e^{-t^2/X}\,dt\right)\left(\int_0^\infty e^{-t^2/X}\,dt\right)
+\le \frac{X\sqrt{\pi X}}{64}\,e^{-64^2/X}.
+$$
+This uses a union bound on the two coordinates and the bound $0\le1+\cos(7\log y)\le2$. The resulting $H_w(X)-cX$ lies in $(-2.285,-2.284)$ at $X=16$ and $(3.594,3.595)$ at $X=32$. At $X=64,128$ it lies in $(5.041,5.042)$ and $(-5.453,-5.452)$, respectively. The intervals enclose the full sums.
+
+This choice also changes the contribution of each complex pole in the Mellin reading. At $z_0=\rho/2$, if $W(z_0)\ne0$, replacing the multiplier $\Gamma(z_0)$ by $W(z_0)$ scales the magnitude of the leading Laurent coefficient by $|W(z_0)/\Gamma(z_0)|$ for any multiplicity. Using the first positive ordinate $14.134725142$ with catalogue uncertainty $3\times10^{-9}$, substitute $z_0=1/4+i\gamma_1/2$ with 150-bit ball arithmetic to obtain $75229.04<|W(z_0)/\Gamma(z_0)|<75229.06$. The fixed frequency seven shifts one gamma factor close to the real axis. The four finite-scale counts measure the total response of the catalogue. [Odlyzko's zero table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-rim-orthogonal-zero-channels"></a>
+
+**Can the pole for a Riemann zero disappear from both orthogonal projections of the same boundary address?** `MODEL / ARGUED` At a [primitive boundary address](#mirror-arc-octant-rim-zeta-collision), write $p+iq=\sqrt N e^{i\theta}$. Encode the unit vector $(\cos2\theta,\sin2\theta)$ in a planar instrument. Two orthogonal ports record the squared projections $\cos^2(2\theta)$ and $\sin^2(2\theta)$. Both are invariant under a quarter turn of the coordinate axes and under reflection in a coordinate axis. Denote their unnormalized area-moment coefficients by $B_\parallel,B_\perp$. They sum exactly to $B(s)$ and their difference weights each vertex by $\cos4\theta$.
+
+Again put $u=3s/2,h=2+2^s$. On its domain of absolute convergence set $L_4(u)=\tfrac14\sum_{w\in\mathbb Z[i]\setminus\{0\}}\cos(4\arg w)|w|^{-2u}$. Dividing $w$ by a positive coordinate gcd preserves its angle, giving
+$$
+B_\parallel(s)-B_\perp(s)=3\pi^{-s}\left[1+h\left(\frac{L_4(u)}{\zeta(2u)}-1\right)\right].
+$$
+The angular numerator is entire. Take the homogeneous harmonic polynomial $P(x,y)=x^4-6x^2 y^2+y^4$ and set $\Theta(t)=\tfrac14\sum_w P(w)e^{-\pi t|w|^2}$. Four differentiations of the Gaussian give the Fourier factor $(-i)^4=1$, with the lower-degree trace terms vanishing by harmonicity. Poisson summation then gives $\Theta(t)=t^{-5}\Theta(1/t)$. The zero vector contributes nothing, so $\Theta$ decays exponentially at infinity and faster than any power at zero. Its Mellin integral gives an entire continuation of $\pi^{-u-2}\Gamma(u+2)L_4(u)$. Multiplication by the reciprocal gamma factor gives the assertion.
+
+At $s=2/3$ the difference is regular, so each port carries half the real residue of the total. Let $\rho$ be a nontrivial zero of the Riemann zeta function of multiplicity $m$. The [complete rim formula](#mirror-arc-octant-rim-zeta-collision) gives a pole of order $m$ in the sum at $s=\rho/3$. Each port has pole order at most $m$ there because its denominator is $\zeta(3s)$ with analytic numerator. At least one of the ports therefore retains the full order. Cancellation at an individual port depends on $\zeta(\rho/2)\beta(\rho/2)\pm L_4(\rho/2)$. The orthogonal decomposition and conserved total intensity already determine what can be recovered by recording both ports.
+
+<a id="mirror-arc-octant-trivial-zero-hidden-angular-poles"></a>
+
+**At which trivial zeros do two orthogonal port poles cancel in their total?** `MODEL / ARGUED` Extend the [rim angular detector](#mirror-arc-octant-rim-orthogonal-zero-channels) to intensities $\cos^2(2h\theta),\sin^2(2h\theta)$ for an integer $h\ge1$. Their sum remains $B(s)$ and the difference has harmonic numerator $L_{4h}(u)=\tfrac14\sum_{w\ne0}\cos(4h\arg w)|w|^{-2u}$, with $u=3s/2$. Let $s=-2k/3$ for a positive integer $k$. The total is regular at every one of these points. The individual ports have simple poles with opposite residues precisely when $1\le k<2h$. For $k\ge2h$ both ports are regular.
+
+The denominator $\zeta(2u)$ has a simple zero at $u=-k$. In the total numerator $\zeta(u)\beta(u)$ this zero cancels via $\zeta(-k)=0$ for even $k$ and the odd character's $\beta(-k)=0$ for odd $k$. [Riemann reflection formula](https://dlmf.nist.gov/25.4) · [Dirichlet reflection formula](https://dlmf.nist.gov/25.15)
+
+For the difference use the harmonic polynomial $\Re(w^{4h})$. Gaussian Poisson summation gives the entire completion $\Lambda_h(u)=\pi^{-u-2h}\Gamma(u+2h)L_{4h}(u)$ and the symmetry $\Lambda_h(u)=\Lambda_h(1-u)$ since the Fourier phase is $(-i)^{4h}=1$. At $k\ge2h$ the gamma pole forces $L_{4h}(-k)=0$. For $1\le k<2h$ one has $\Lambda_h(-k)=\Lambda_h(1+k)>0$. Indeed for real $v=1+k\ge2$ the axes contribute $\zeta(2v)$ and the sum of the absolute values of the off-axis terms is at most $\zeta(v)\beta(v)-\zeta(2v)$. The inequalities $\zeta(v)<2,\ \beta(v)<1,\ \zeta(2v)>1$ make the axis sum strictly larger than this upper bound. The gamma factors on both sides are finite and positive, so $L_{4h}(-k)>0$. The rim factor $2+2^s$ is also positive at these real arguments. The difference retains a simple pole, and regularity of the total gives opposite half-difference residues at the two ports. For the fundamental order $h=1$ the only hidden pair lies at $s=-2/3$, with $L_4(-1)=6L_4(2)/\pi^3$.
+
+<a id="mirror-arc-octant-first-zero-angular-split"></a>
+
+**How much of the first zeta zero reaches each orthogonal direction?** `MODEL / ARGUED` Use the [two rim ports](#mirror-arc-octant-rim-orthogonal-zero-channels). Take the nontrivial zero $\rho_1$ of least positive ordinate, put $z=\rho_1/2$, and write $A=\zeta(z)\beta(z)$. At $s=\rho_1/3$ the ratios of the ports' leading Laurent coefficients to the total are $q_\pm=(1\pm L_4(z)/A)/2$. Both ports can be checked directly at this zero.
+
+Split the harmonic theta integral of the [two-port derivation](#mirror-arc-octant-rim-orthogonal-zero-channels) at $t=1$ and substitute $t\mapsto1/t$ on the lower interval. This gives
+
+$$
+I_a(m)=(\pi m)^{-a}\Gamma(a,\pi m),\qquad
+\frac{\Gamma(z+2)}{\pi^{z+2}}L_4(z)=
+\frac14\sum_{w\ne0} P(w)\big[I_{z+2}(|w|^2)+I_{3-z}(|w|^2)\big].
+$$
+
+Keep every lattice point with $0<|w|^2\le20$. For integers $m>20$ there are at most $9m$ points in the shell and $|P(w)|\le m^2$. Each of the two integrals is bounded in modulus by $\int_1^\infty t^2e^{-\pi mt}\,dt\le e^{-\pi m}$. The truncation error on the right before roundoff is at most $(9/2)\sum_{m\ge21}m^3e^{-\pi m}<9.78\cdot10^{-25}$, by bounding successive ratios by $e^{-\pi}(22/21)^3$. With 160-bit ball arithmetic, enclose $\rho_1$ with FLINT's `acb.zeta_zero(1)` and evaluate the other numerator with $\beta(z)=4^{-z}[\zeta(z,1/4)-\zeta(z,3/4)]$. The resulting bounds are
+
+$$
+1.14973<|A+L_4(z)|<1.14975,\qquad
+2.93720<|A-L_4(z)|<2.93723.
+$$
+
+At the same precision a first-order ball expansion of $\zeta(\rho_1+h)$ encloses its linear term $\zeta'(\rho_1)$ in $(0.78329,0.78331)+i(0.12469,0.12471)$, establishing simplicity here. The factor of three in the derivative of $\zeta(3s)$ cancels the three in the rim coefficient. The two actual residues are
+
+$$
+C_\pm=\frac{\pi^{-s_0}(2+2^{s_0})}{2\zeta'(\rho_1)}\,[A\pm L_4(z)],\qquad s_0=\rho_1/3 .
+$$
+
+Substitution gives the enclosures
+
+$$
+\begin{aligned}
+C_+&\in(-0.45393,-0.45391)+i(0.28734,0.28736),\\
+C_-&\in(-0.59290,-0.59287)+i(1.23777,1.23779).
+\end{aligned}
+$$
+
+Both ports retain a simple pole. The real part of $q_+$ lies in $(0.26693,0.26695)$ and its imaginary part in $(0.11440,0.11442)$, with $q_-=1-q_+$. The ratios satisfy $q_++q_-=1$, while the actual residues satisfy $C_++C_-=C_{\rm total}$. The complex ratios record the amplitude and phase of a spectral oscillation. Individual address intensities on the real axis remain nonnegative. This computation covers the first zero. [Table of zero ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Reading a zero through one or two orthogonal cuts
+
+<a id="mirror-arc-octant-one-two-cut-zero-readout"></a>
+
+**Can one orthogonal cut and two successive cuts read the same zero on a single octant cell?** `MODEL / ARGUED` In the [two rim ports](#mirror-arc-octant-rim-orthogonal-zero-channels), let $B$ denote their total and $D=B_\parallel-B_\perp$ their difference. Equal weights at the addresses $(p,q)$ and $(q,p)$ cancel the $\sin4\theta$ term. Fix the endpoints and input weight of every address. A single cut projects its unit vector onto direction $\beta$ and the orthogonal complement. Define the two-cut instrument by resolving the two orthogonal outputs at angle $\alpha$, discarding their labels, and feeding the two direction vectors with their measured intensities to the analyzer at angle $\beta$. This rule specifies what an intermediate readout does to subsequent transport.
+
+At the final analyzer's first port the one-cut reading $B^{(1)}_\beta$ and the two-cut reading $B^{(2)}_{\alpha,\beta}$ satisfy
+$$
+B^{(1)}_\beta=\tfrac12(B+D\cos2\beta),\qquad
+B^{(2)}_{\alpha,\beta}=\tfrac12[B+D\cos2\alpha\cos2(\beta-\alpha)].
+$$
+Indeed the first analyzer produces an intensity difference $D\cos2\alpha$. After a rotation by $\beta-\alpha$ the probabilities of preserving and switching the channel are $\cos^2(\beta-\alpha)$ and $\sin^2(\beta-\alpha)$. Subtraction gives $B^{(2)}_{\alpha,\beta}-B^{(1)}_\beta=\tfrac12D\sin2\alpha\sin2(\beta-\alpha)$. Summing both final ports always gives $B$. At a single port equality holds precisely when at least one of the following holds, namely $D=0$, $\alpha\in(\pi/2)\mathbb Z$, or $\beta-\alpha\in(\pi/2)\mathbb Z$. At a regular point use the value of $D$ there. For equality of the series as functions the balance condition means that $D$ vanishes identically. The identities continue from the domain of absolute convergence. For any integer power $(s-s_0)^j$ use the actual coefficient of that same power in $D$. For a negative power $j=-k$ with $k\ge1$, this coefficient vanishes when $D$ is regular at $s_0$ or has a pole of order less than $k$.
+
+For example, take $\alpha=\pi/4,\ \beta=0$. At the [first zeta zero](#mirror-arc-octant-first-zero-angular-split) the fraction of the total complex coefficient at the single-cut port is about $0.26694+0.11441i$. Adding the intermediate cut gives exactly $1/2$. A single port can therefore test for this intermediate readout with the addresses and their total held fixed. The test uses the specified observation rule. Clock rates and a gravitational field require their own dynamics.
+
+## Dark ports with different address information
+
+<a id="mirror-arc-octant-unital-first-zero-floor"></a>
+
+**Can a sequence of cuts erase the first zero from a single port?** `MODEL / ARGUED` In the [two-cut model](#mirror-arc-octant-one-two-cut-zero-readout) the weighted sum of intensity matrices for reflected addresses is $M=(BI+DZ)/2$ on the real convergence interval, with $Z=\operatorname{diag}(1,-1)$. Let an operation be a positive linear map $\Phi$ on complex two-by-two matrices, trace preserving and satisfying $\Phi(I)=I$. Apply the same fixed operation at every address. Orthogonal readouts with forgotten labels, fixed unitary rotations, and their finite compositions belong to this class. Operations may vary from level to level. At the end, use any rank-one orthogonal projector $P$. Pull $P$ back by the trace adjoint of the composition to obtain $E$. Positivity, trace preservation, and preservation of the identity give $0\le E\le I$ and $\operatorname{tr}E=1$. Thus $a=\operatorname{tr}(EZ)$ is real in $[-1,1]$, and the port reads $(B+aD)/2$. A single rotating analyzer realizes every value of $a$. Continuation gives the same relation for the polar coefficients.
+
+At the [first zero](#mirror-arc-octant-first-zero-angular-split) set $r=L_4(\rho_1/2)/[\zeta(\rho_1/2)\beta(\rho_1/2)]$. The port's leading coefficient divided by the total lies on the complex segment $(1+ar)/2$. Its squared modulus is $(1+2a\Re r+a^2|r|^2)/4$. The preceding enclosures give $\Re r+|r|^2\in(-0.197,-0.196)$, so the squared modulus decreases strictly across the interval. The endpoints realize the minimum modulus $0.29042264\ldots$ and maximum modulus $0.74193688\ldots$. A single port therefore retains more than $29.042\%$ of the total spectral coefficient's amplitude through any finite sequence of these operations. The bound concerns the first zero and a unital observation rule common to all addresses. Transport chosen separately for each of the 64 gate addresses requires keeping the individual weights.
+
+<a id="mirror-arc-octant-adaptive-rational-dark-port"></a>
+
+**Can an observer who carries the selected boundary address into the next frame tune one port exactly dark?** `MODEL / ARGUED` The [common-observer amplitude floor](#mirror-arc-octant-unital-first-zero-floor) uses the same instrument at every address. Now let the observer retain the selected boundary address. For a primitive address $(p,q)$ write $g(p,q)=(p+iq)/(p-iq)$. Its real and imaginary parts give the incoming double-angle unit vector and are both rational. Select the planar rotation $u(p,q)=\overline{g(p,q)}$ at that address. Then $u(p,q)g(p,q)=1$. Every address goes to the first port, and the second port reads zero term by term. Its entire rim series and continuation vanish, while the first port retains $B(s)$ and all its poles. Each rotation preserves total intensity.
+
+Boundary mediant subdivision implements the update frame by frame. For successive selected directions $g_j,g_{j+1}$ take the rotor $v_j=\overline{g_{j+1}}g_j$. Starting from $u_0=\overline{g_0}$, the current rational address and rotor give $v_j u_j=\overline{g_{j+1}}$. Grouping three levels at a time under the $L=3\mapsto L'=0$ reset preserves the telescoping product. Exact rational arithmetic checks all $4095$ mediants born in four successive three-level batches on one edge. The cross-frame state includes the ordered primitive endpoints $A,B$ of the selected interval in root coordinates. Form $M=A+B$ and compute the new global direction and rotation from its two integer coordinates. Replace $(A,B)$ by $(A,M)$ or $(M,B)$ according to the selected child. Pass the updated pair through the [three-level address reset](#mirror-arc-octant-throat-address-reset), or reconstruct it from the complete branch prefix and fixed root. The [fixed native-rotor readout bound](#mirror-arc-octant-native-hurwitz-bright-floor) precludes exact dark alignment of a general rim address by those rotations alone. Applying this controller's exact planar turn requires an additional operation such as an independently steered address-controlled analyzer. Computing its rational rotor parameters with $\Omega$-FRACTRAN registers and divisibility instructions is a separate programming question.
+
+<a id="mirror-arc-octant-dark-port-address-bits"></a>
+
+**How many bits must survive a frame reset for exact selection of a dark port?** `MODEL / ARGUED` Use one root edge of the octant and admit every vertex born by a specified depth. The controller chooses a terminal planar rotation from its stored state, followed by a fixed orthogonal analyzer. Allow arbitrary precision. After $d$ rounds of edge mediant subdivision, the endpoints and all interior vertices need exactly $2^d$ distinct effective rotation choices, or $d$ bits of worst-case selection information.
+
+Every open interval produces a mediant strictly between its endpoints and splits into two open intervals. Thus there are $2^d-1$ distinct interior vertices by depth $d$. For an edge direction $\theta\in[0,\pi/2]$, the [controlled vector](#mirror-arc-octant-adaptive-rational-dark-port) has angle $2\theta$. The two endpoint vectors span the same projective line. Every interior vector spans a different line. A fixed rotation pulls the target bright-port line back to a unique input line and therefore serves at most one class. Take the fixed real axis as the bright port and the imaginary axis as the dark port. At an interior vertex of slope $q/p$, the unit input $((p^2-q^2)+2ipq)/(p^2+q^2)$ is sent to $1$ by the rational rotation $u=((p^2-q^2)-2ipq)/(p^2+q^2)$. Use the identity for the common endpoint class. The bright-port amplitudes are $+1$ and $-1$ at the two endpoints. Both give bright-port intensity one and dark-port intensity zero. This attains the bound. Depths $3,6,9,12$ give $8,64,512,4096$ classes. Each three-level reset adds three bits to this worst-case capacity. This counts distinguishable terminal control states. Compositions of a finite elementary gate set with registers can implement many more effective rotations than there are elementary gates.
+
+## Real exponents and split-prime convergence
+
+<a id="mirror-arc-octant-collision-prime-real-edges"></a>
+
+**Where is the prime-power sum’s real convergence edge when the cell is drawn from the entire parent sphere?** `MODEL / ARGUED` Take $u_r=F_r-P_\infty$ or $u_r=d_r$ in the [collision asymptotic](#mirror-arc-octant-collision-leading-berry-constant). In either case $u_r\sim D r^{-a}$ with $D>0$ and with $a=4,6$, respectively. Weight frame number $r$ by the von Mangoldt function $\Lambda(r)$ and set $Z_u(z)=\sum_{r\ge2}\Lambda(r)u_r r^{-z}$. The real abscissae of convergence are $1-a=-3,-5$, respectively, and on the real axis
+$$
+\lim_{t\downarrow0}t Z_u(1-a+t)=D.
+$$
+Here $u_r$ already averages over every depth-$3r$ cell with its root-sphere area. Following one prescribed corner loop has its own pair of measurement exponents. [Single-loop measurement](https://github.com/the-omega-institute/trureturing-books/pull/6715)
+
+For large $r$, bound $r^a u_r$ between $D-\epsilon$ and $D+\epsilon$ and use $\sum_{r\ge2}\Lambda(r)r^{-1-t}=-\zeta'(1+t)/\zeta(1+t)=t^{-1}+O(1)$. Any finite initial segment contributes zero to the displayed limit. The comparison gives absolute convergence in the half-plane to the right, while the positive tail diverges at the real edge. Landau’s theorem for eventually nonnegative coefficients makes the real boundary point a singularity. The original spectral clock contrast uses the book’s frozen classical RH. The prime-power weighting here comes from the logarithmic derivative of the Euler product. [Spectral clock and area sampling](#mirror-arc-octant-area-weighted-landau-boundary)
+
+A simple pole in a complex neighborhood would require additional control of the remainder. To see the distinction, take the positive sequence $\widetilde u_r=D r^{-a}(1+1/\log r)$ with the same leading term. At $z=1-a+t$ the extra contribution is exactly $D\log\zeta(1+t)$, since $\Lambda(r)/\log r=1/k$ for each prime power $r=p^k$. It is $D\log(1/t)+O(1)$, preserving the same $tZ$ limit while leaving a logarithmic singularity when the pole term is removed. Reading translated nonreal zeros from the area-sampled edge would require analytic estimates for its actual geometric remainder.
+
+<a id="mirror-arc-octant-split-prime-adaptive-natural-boundary"></a>
+
+**How does address-dependent selection change a port series along the powers of a single split prime?** `MODEL / ARGUED` Take a prime $P\equiv1\bmod4$, write $P=\varpi\bar\varpi$, and let $\theta=\arg\varpi$. The real and imaginary coordinates of $\varpi^k$ are coprime. A common rational prime factor would have to be $P$, whose divisibility requires both conjugate Gaussian prime factors. Quarter turns and reflections bring the coordinates back to the root edge and preserve the [optimal native complementary intensity](#mirror-arc-octant-native-hurwitz-bright-floor). Hence $\ell_k=(1-|\cos4k\theta|)/2$. The angle $\theta/\pi$ is irrational, since otherwise $\varpi/\bar\varpi$ would be a root of unity, contradicting its valuations at the two distinct Gaussian primes.
+
+Put $F(z)=\sum_{k\ge1}\ell_k z^k$. No arc of its unit circle admits a meromorphic continuation. More precisely, for each integer $m$ one has
+$$
+c_0=\tfrac12-\tfrac1\pi,\qquad c_m=\frac{(-1)^m}{\pi(4m^2-1)}\quad(m\ne0),\qquad
+\lim_{r\uparrow1}(1-r)F(re^{-8im\theta})=c_m .
+$$
+Integrating $(1-|\cos t|)/2$ in pieces at $t=\pi/2$ gives its absolutely summable Fourier coefficients $c_m$ in the basis $e^{2imt}$. Substitute $t=4k\theta$. In the radial limit normalized by $1-r$ at direction $m$, that frequency's geometric series contributes $c_m$. The other phases are different and each contributes zero. The normalized geometric sums have modulus at most one, so the limit passes through the sum. At every other point $w$ on the unit circle the same argument gives $\lim_{r\uparrow1}(1-r)F(rw)=0$, since all the normalized geometric series tend to zero. Every $c_m$ is nonzero and the directions $e^{-8im\theta}$ are dense. Any local meromorphic continuation would therefore have dense singularities in its interior. The substitution $z=P^{-u}$ gives the natural boundary $\Re u=0$ for this single prime-power subsequence.
+
+At the fixed real-coordinate port the reading $\cos^2(2k\theta)$ has only the constant and one conjugate pair of frequencies. Putting $Q(v)=v/(1-v)$ gives $G(z)=Q(z)/2+[Q(ze^{4i\theta})+Q(ze^{-4i\theta})]/4$. This rational function has three distinct simple poles. The radial limit of $(1-r)G(rw)$ is $1/2$ at $w=1$, $1/4$ at $w=e^{\pm4i\theta}$, and zero at all other points on the unit circle. At $P=5,\ \varpi=2+i$ the first four adaptively selected losses are $9/25,49/625,1936/15625,112896/390625$. The port selection changes the continuation properties of this local observable. The zeta-zero statements for the full rim involve a sum over all primitive addresses and require a separate argument.
+
+## Angular precision of native Hurwitz gates
+
+<a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a>
+
+**What fraction of a primitive boundary signal remains outside the scalar port on average?** `MODEL / ARGUED` Sample the coprime pairs $p,q\ge1,\ p^2+q^2\le R^2$ uniformly. Let $\ell$ denote the complementary intensity after choosing the [best native gate](#mirror-arc-octant-native-hurwitz-bright-floor). For $0\le a\le1/2$, as $R\to\infty$ one has
+$$
+\Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
+\mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
+$$
+Writing $\theta=\arg(p+iq)$ gives $\ell=(1-|\cos4\theta|)/2$. In a fixed sector of width $\Delta$ the number of all lattice points is $\Delta R^2/2+O(R+1)$ since only boundary unit cells affect the area estimate. Möbius inversion over common divisors gives $\Delta R^2/(2\zeta(2))+O(R\log(2R))$ primitive points. Thus $\theta$ is asymptotically uniform, $4\theta$ ranges over a full circle, and integration gives the stated formulas. Inside radius $1000$ there are $477443$ primitive addresses, of which $159148$ have $\ell\ge1/4$, compared with a limiting fraction of $1/3$. The sample mean intensity is $0.1816811$.
+
+The same proportions enter the [real pole of the unnormalized rim moment](#mirror-arc-octant-rim-zeta-collision). The sector remainder is uniform in the angles since the total length of the arc and both radii is uniformly bounded at each $R$. Each superlevel set of $\ell$ consists of a bounded number of sectors. Integrating over levels therefore gives the same $O(R\log(2R))$ counting remainder for the weighted sum. Partial summation in $u=3s/2$ gives a holomorphic remainder on $\Re u>1/2$. Consequently the optimal bright port carries the fraction $1/2+1/\pi$ of the total residue at $s=2/3$ and the complementary port carries $1/2-1/\pi$. The finite root corners and the common analytic factors on the three edges preserve these residue ratios. These statements concern the real pole.
+
+<a id="mirror-arc-octant-hurwitz-pell-envelope"></a>
+
+**Which rational addresses approach the native half-intensity limit most closely?** `MODEL / ARGUED` For the [fixed scalar port](#mirror-arc-octant-native-hurwitz-bright-floor) let $\ell(p,q)$ be the complementary intensity after choosing the best native gate. By reflecting the edge take $p\ge q\ge1$, and write $N=p^2+q^2$. Its gap from $1/2$ satisfies
+$$
+\frac12-\ell(p,q)\ \ge\ \frac{\sqrt{2N^2-1}}{2N^2}.
+$$
+Equality holds precisely when $|(p-q)^2-2q^2|=1$. Put $x=(p^2-q^2)/N,\ y=2pq/N$, both nonnegative. Irrationality of $1+\sqrt2$ makes the integer $p^2-2pq-q^2$ nonzero, so $d=|x-y|\ge1/N$. The identity $x^2+y^2=1$ gives $2(1/2-\ell)=|x^2-y^2|=d\sqrt{2-d^2}$. The right side increases strictly for $0\le d\le1$. Substitution of $1/N$ gives the bound and equality condition.
+
+Start from $(2,1)$ and iterate $(p,q)\mapsto(2p+q,p)$. The quadratic form $p^2-2pq-q^2$ changes sign at each step and coprimality is preserved. This yields infinitely many addresses attaining equality. The first four norms $N=5,29,169,985$ give twice the gap as $7/25,41/841,239/28561,1393/970225$. Along this path $1/2-\ell\sim1/(\sqrt2\,N)$, specifying the arithmetic rate at which the hardest two-port balance is approached.
+
+<a id="mirror-arc-octant-native-parity-priority"></a>
+
+**Can a fixed first-divisible gate choose the brightest output at every boundary address?** `MODEL / ARGUED` Encode the input in four integer registers and declare a §38.18 bilateral gate eligible when its output lies in $\mathbb Z^4$. For the address in the [optimal scalar readout](#mirror-arc-octant-native-hurwitz-bright-floor), put $A=p^2-q^2,\ C=2pq,\ d=\gcd(A,C)$ and use the reduced integer payload $V=(A,C,0,0)/d$. Read the direction after normalization and test divisibility on the integer payload.
+
+For any integer quaternion $V$, split the gates by the Hamming distance of their two trigrams. The $8+24=32$ even-distance gates are always eligible. The remaining 32 odd-distance gates are eligible precisely when the sum of the four input coordinates is even. Indeed $H(V)=(u_\alpha V\bar u_\alpha)(u_\alpha\bar u_\beta)$. Conjugation first permutes the three imaginary coordinates with signs. At even distance the last factor is a signed coordinate unit, so the entire gate is a signed permutation. At odd distance all four coordinates of the last factor are $\pm1/2$. Each output is then half a signed sum of all four input coordinates, giving the same parity test. An integral output preserves the squared norm and therefore also the parity of the coordinate sum in later frames. Induction gives an exact criterion for a word to be legal step by step. From an even coordinate sum every prefix of every word runs on integer registers. From an odd sum every prefix is legal if and only if every gate in the word has even distance. For an odd-distance gate $H$, the product $H^{-1}H$ always returns the input, although its first step already fails at an input of odd coordinate sum. [Endpoints and prefixes of integer gates](ch03-s04-s11-composable-smoothing-windows.md#ou-window-integer-gate-fusion) The criterion can be checked on 64 gates and all 16 input parity classes.
+
+The reduced edge payload always has odd coordinate sum. Opposite parities of $p,q$ give $d=1$. When both are odd, $d=2$, with $A/2$ even and $C/2$ odd. No odd prime can divide both $A,C$ since $p,q$ are coprime. Thus precisely the 32 even-distance gates pass, including choices that bring either the real or the $\mathbf i$ axis into the scalar port. Address-dependent priority needs just the comparison bit between $A^2$ and $C^2$ to attain the optimal brightness. With one fixed list and its first eligible gate, every reduced edge address selects the same gate. Even when the lists may vary with the frame number, an address-independent priority schedule and stopping time force the same word of signed permutations at every input by induction. A fixed terminal scalar readout then always pulls back to the same axis. The addresses $(2,1)$ and $(4,1)$ have reduced payloads starting with $(3,4)$ and $(15,8)$, even agreeing coordinate by coordinate modulo two. The first has a strict optimum on the $\mathbf i$ axis, the second on the real axis. At least two distinguishable priority choices are therefore necessary in this model. The comparison bit attains the bound in a single frame. Doubling the payload opens the other 32 gates, so an integer divisibility model must specify the register normalization along with the ray.
+
+<a id="mirror-arc-octant-priority-bit-angular-precision"></a>
+
+**How much angular precision does it take to read a single priority bit?** `MODEL / ARGUED` Take $p\ge q\ge1$ and measure the angle $\phi$ of the boundary direction $g=(x,y)$ in the fixed real and $\mathbf i$ axes. Route the closer axis to the scalar port. Allow arbitrary angular error up to $\eta$ and let the instrument compare using only the reported angle. The angular margin of a given address from the decision boundary is
+$$
+d(p,q)=\arcsin\frac{|p^2-2pq-q^2|}{\sqrt2\,N}
+\ \ge\ \arcsin\frac{1}{\sqrt2\,N}.
+$$
+Indeed $\sin|\phi-\pi/4|=|x-y|/\sqrt2$. The optimal axis is robust when $\eta<d(p,q)$, and at $\eta=d$ a tied report is possible. The [Pell equality addresses](#mirror-arc-octant-hurwitz-pell-envelope) approach from alternating sides. At sufficient depth any fixed positive error accommodates two addresses with opposite strict optimal axes. If $N\le X$ is known, $\eta<\arcsin(1/(\sqrt2 X))$ suffices uniformly.
+
+The scale is also necessary for an instrument required to recover every strict winner from the angle report alone. Take two successive Pell equality rays. Their norm ratio tends to $(1+\sqrt2)^2$. They lie on opposite sides, separated by the sum of their margins. Taking the larger norm to be the last one at most $X$ makes both norms comparable to $X$. An angular error of order $1/X$ can therefore merge the two reports at their midpoint. For a uniform angular precision measured as $2^{-b}$ and assessed using the corresponding worst-case angular error, this takes $b=\log_2X+O(1)$ precision bits. The terminal control remains a binary choice. Storing rational coordinates and comparing integers gives a different input model.
+
+## Oriented one-turn and two-turn spinor readings
+
+<a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a>
+
+**How much path information can a change of viewing frame align after one native gate versus two?** `MODEL / ARGUED` Take the §38.18 equal-trigram gate $C(h)=u h\bar u$, with $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. In the fixed basis $C$ cycles $\mathbf i,\mathbf j,\mathbf k$ and fixes scalars. For a [root-edge input](#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$, the one- and two-gate endpoints are $x+y\mathbf j$ and $x+y\mathbf k$. Both have scalar intensity $x^2$, and their Euclidean inner product in the common frame is $x^2$, so their projective overlap (the squared Euclidean inner product) is $x^4$. At $(x,y)=(3/5,4/5)$ it is $81/625$. Assigning one external tick to the single gate and half a tick to each of the two gates gives equal external durations. This schedule is an additional input. [Bilateral gate definition in Quantum Geometry §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
+
+An orientation-preserving rational orthogonal frame $T$ can fix the scalar axis and $\mathbf i$ pointwise and send $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$. Then $Tg=g$ and $T(Cg)=C^2g$ on the entire root edge. At the next concatenation $T(C^2g)=x-y\mathbf j$, whereas $(C^2)^2Tg=x+y\mathbf j$. At the rational input above these endpoints even have distinct projective directions. Any word of native bilateral gates fixing scalars and $\mathbf i$ pointwise must act by conjugation with a Hurwitz unit commuting with $\mathbf i$. The choices are $\pm1,\pm\mathbf i$. They all preserve the line of $\mathbf j$, so the native words cannot realize even this one-step endpoint calibration.
+
+If a single linear orthogonal frame $J$ must fix the input plane pointwise, with $J(1)=1$ and $J(\mathbf i)=\mathbf i$, and satisfy $JC=C^2J$ for arbitrary concatenation, the basis relations force $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$. This swap is norm preserving, has determinant $-1$, and works for every concatenation. Permitting an orientation reversal of the viewing frame thus gives a testable difference. The common scalar slice, external schedule, one-endpoint calibration, and simultaneous calibration of all words have explicit conditions in this model.
+
+<a id="mirror-arc-octant-one-two-signed-spinor-witness"></a>
+
+**Does the one-gate versus two-gate alignment retain its sign in the spinor lift?** `MODEL / ARGUED` Use the [frame fixing the input plane and swapping $\mathbf j,\mathbf k$](#mirror-arc-octant-one-two-cyclic-frame-orientation) $J$, and the elementary spinor $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. On imaginary three-space, $J$ and $-J$ induce the same conjugation on rotations. The latter is a half-turn about $\mathbf j-\mathbf k$, implemented with the rational quaternion $n=\mathbf j-\mathbf k$ by $S(h)=nhn^{-1}$, where $n^{-1}=(-\mathbf j+\mathbf k)/2$. The map $S$ supplies an identity-preserving spinor realization of the change of rotation frame.
+
+Since $S$ negates $\mathbf i+\mathbf j+\mathbf k$, it sends $u$ to $\bar u$. Direct multiplication gives $u^3=-1,\ u^6=1$. Fix the same signed rotor $u$ for each elementary $C$. Then for every $m\ge0$,
+$$
+S(u^m)=u^{-m}=(-1)^m\,u^{2m}.
+$$
+The rotation endpoints match for all $m$, while the signed words differ by a minus sign for odd $m$. At the shortest positive common projective closure, $m=3$, their signed endpoints are $-1,+1$. This gives the spinor closure in §30.8 a concrete pair of rational words.
+
+A squared overlap erases this sign. Supply an equal-amplitude, phase-locked reference arm in the identity state and prescribe bright intensity $\|(1+h)/2\|^2=(1+\Re h)/2$. The two readings are $3/4,1/4$ at $m=1$ and $0,1$ at $m=3$. This measurement requires the relative sign and reference arm. Observing conjugation alone or observing a projective direction gives the endpoints aligned in the $J$ frame.
+
 ## Chart resets and transport in the parent sphere
 
 The gate encoding assigns an address to each frame. Track its chart in the parent sphere before comparing Berry loops, and use the calibrated two-arm detector to read the orientation.
@@ -452,6 +653,16 @@ $$
 Here $o(1)$ is uniform for $t\in[t_*-\delta,t_*]$ with $0<\delta<1/(2(d-1))$. Indeed, the contribution of $[R,2R)$ divided by $A_kX^{t-1}(\log X)^m$ is bounded by a constant times $R^{d-(d-1)t}\log R$, uniformly tending to zero. On $[\epsilon X,X)$ with $0<\epsilon<1$ fixed, $w_{n-R}=c n^{-2}(1+o(1))$ and $\log n/\log X\to1$ uniformly. The prime number theorem gives convergence of the sums with abscissas $n/X$ and weights $\Lambda(n)/X$ to integration against length on this interval, uniformly for the compact family $y^{t-2-i\tau}$. On $[2R,\epsilon X)$ partial summation using $\sum_{n\le u}\Lambda(n)=O(u)$ bounds the absolute normalized contribution by $O(\epsilon^{t_*-\delta-1})$. Sending $\epsilon$ to zero gives $\int_0^1 y^{t-2-i\tau}\,dy$, the displayed coefficient.
 
 Take $\tau=2\pi b/(d^j\log2)$ with $b\in\mathbb Z$ and $j\ge0$. For $k+1\ge j$ one has $X^{-i\tau}=1$. The leading coefficient has real part bounded strictly away from zero throughout the chosen $t$ interval. All sufficiently late block real parts thus have a uniform positive lower bound times $A_kX^{t-1}(\log X)^m$. At $t=t_*$ these quantities are comparable to $(cd^m)^k$. As $t\uparrow t_*$, Fatou's lemma applied to the nonnegative late block real parts sends the signed derivative's real part to positive infinity. The function has finite boundary value, but a holomorphic extension at this point would keep its derivative bounded. Such $\tau$ are dense, so every open disk centered on the line meets an obstruction. On this gate history changing the reset times alone produces this complex spectral boundary.
+
+## Stopping in the 64-address tree
+
+<a id="mirror-arc-octant-recursive-stop-budget"></a>
+
+**If every $L=3\mapsto L'=0$ reset conserves its budget, must every branch end after finitely many frames?** `MODEL / ARGUED` Use the primitive vertex-sum quadtree of Quantum Geometry §30.7.3 and this chapter's [three-level address reset](#mirror-arc-octant-throat-address-reset). The experiment adds two assumptions to this finite-frame geometry, a single conserved budget and independent stopping at each frame. [Geometric subdivision in §30.7.3](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L314) Each reached frame stops independently with probability $p\in(0,1)$ and records its current share. Otherwise it opens all $b=64$ child addresses. Split the parent share into $b$ nonnegative parts summing to that share, using the current geometry and previous records if desired. The root share is one. This samples all branches. Following a single selected address uses a different sampling law.
+
+Let $U_n$ be the total share reaching generation $n$ without a prior stop, and $Z_n$ the number of such frames, with $U_0=Z_0=1$. Conditional on the records just before the generation-$n$ decisions, independent stopping and local conservation give $\mathbb E(U_{n+1}\mid\mathcal F_n)=(1-p)U_n$ and $\mathbb E(Z_{n+1}\mid\mathcal F_n)=b(1-p)Z_n$. Thus $\mathbb E U_n=(1-p)^n$ and $\mathbb E Z_n=[b(1-p)]^n$. The total $U_n$ decreases and its nonnegative limit has expectation zero. Almost surely the stopped finite histories together receive the full unit budget.
+
+Starting from one frame, the probability of eventual extinction is the least fixed point of $f(t)=p+(1-p)t^b$ on $[0,1]$, since iteration of $f$ from zero gives the finite-generation extinction probabilities. Strict convexity and $f'(1)=b(1-p)$ give extinction probability one when $b(1-p)\le1$, and a probability strictly below one when $b(1-p)>1$. For instance at $p=1/2$ the expected outstanding budget is $2^{-n}$, the expected active frame count is $32^n$, and an infinite branch has positive probability of existing. The limiting outstanding part still has zero budget measure. Finite histories exhausting the budget and every reachable branch halting can therefore be tested by different statistics.
 
 ## Stopping times for a single sampled direction
 

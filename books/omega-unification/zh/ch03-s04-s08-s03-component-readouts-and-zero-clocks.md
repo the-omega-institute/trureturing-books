@@ -25,7 +25,7 @@ $$
 $$
 第二个式子度量投影后跨两段的谱关联。第一个式子比较保持同一谱样本时中途是否测量分支，其符号取决于时长。
 
-`CERT` 取 $t=\log(2)/3$。用[前 10142 个表列正高度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)，每个高度留 $3\cdot10^{-9}$ 半径，累加 $Z_n=\sum w_\gamma$、$S_n(u)=\sum w_\gamma\cos(u\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$。两种 $u$ 各自的遗漏分子绝对值都至多为 $0.04614-\inf Z_n$。将所得分子区间除以 $Z\in[\inf Z_n,0.04614]$，代入返回率后有
+`CERT` 取 $t=\log(2)/3$。用[前 10142 个表列正高度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)，每个高度留 $3\cdot10^{-9}$ 半径，累加 $Z_n=\sum w_\gamma$、$S_n(u)=\sum w_\gamma\cos(u\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$。配对的 $\xi$ 乘积给出总质量 $Z=\xi'(3/2)/\xi(3/2)$。对 $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$ 的对数导数作区间计算，得 $0.04613592806046257535<Z<0.04613592806046257537$。两种 $u$ 的遗漏分子绝对值都至多为此上端点减去 $\inf Z_n$。用同一 $Z$ 区间除所得分子区间，代入返回率后有
 $$
  0.53241<P_0<0.53777,\quad 0.43449<P_1<0.44042,\quad 0.33742<P_2<0.33846.
 $$

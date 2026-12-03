@@ -1,6 +1,6 @@
 # M.8.7 变号 Nyman 核的积分绝对系数证书 {#sec-appm-nyman-k14-signed-kernel}
 
-[十三函数的精度修复](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction)通过收紧倒数包络控制完整方向误差。增加第十四个函数后，首个可逆截止处的共享核却真正变号。几何上，这意味着两个局部误差方向在逆 Gram 度量下可以成钝角；把所有误差都取同一符号，便未必给出最坏能量。下面先积分每个非负 Bernstein 基函数的质量，再对系数取绝对值。这个方法保留变号部分的完整代价，并给出每个整数 $M\ge14$ 的平方方向误差小于 $9991/10000<1$ 的证书。以下均为**手工推导，未在 Lean 中形式化**。 十五函数的推广重新计算中点，并说明为何还需检查首截止之后的预算峰值。十六函数的延伸则展示另一种改进：在同一中点上保留混合项，以完整逆矩阵夹逼减少充分预算。十七函数的七阶包络随后给出精度障碍：即使整个共享核为正，允许误差的完整二次型仍可能大于一。十五阶收紧进一步把最大锚点能量降到一以下，但完整误差的负端点障碍仍然存在。
+[十三函数的精度修复](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k13-cubic-obstruction)通过收紧倒数包络控制完整方向误差。增加第十四个函数后，首个可逆截止处的共享核却真正变号。几何上，这意味着两个局部误差方向在逆 Gram 度量下可以成钝角；把所有误差都取同一符号，便未必给出最坏能量。下面先积分每个非负 Bernstein 基函数的质量，再对系数取绝对值。这个方法保留变号部分的完整代价，并给出每个整数 $M\ge14$ 的平方方向误差小于 $9991/10000<1$ 的证书。以下均为**手工推导，未在 Lean 中形式化**。 十五函数的推广重新计算中点，并说明为何还需检查首截止之后的预算峰值。十六至十九函数的正核、精度障碍与完整逆夹逼见[正核专题](appendix-m-nyman-positive-kernel-certificates.md)；本页保留十四、十五函数的变号核证明。
 
 ## M.8.7.1 实际 Gram 形式与完整误差
 
@@ -412,401 +412,48 @@ $$
 
 ## M.8.7.6 十六函数：在完整逆矩阵夹逼中保留混合项 {#sec-appm-nyman-k16-complete-sandwich}
 
-加入第十六个函数后，首截止核重新处处为正，但把锚点能量与 Gram 尾项分别估计仍会损失精度。更有效的做法是在同一个有限逆矩阵夹逼中展开完整误差，让中点与尾项的相互作用保留下来。下面对每个整数 $M\ge16$、每个允许的可测共享误差给出完整平方方向误差小于 $24/25$ 的证书。这是**手工推导，未在 Lean 中形式化**。
+完整逆夹逼在每个整数 $M\ge16$ 给出 $24/25$ 的平方方向误差界。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#sec-appm-nyman-k16-complete-sandwich)。
 
 ### M.8.7.6.1 新空间、周期与全部三十个矩
 
-现在令 $Tc=\sum_{k=1}^{16}c_k\rho_k$，$a_k=1/k$，$Z_0$ 的列为 $e_k-e_1/k$，$2\le k\le16$。在这个新空间中重新定义
-
-$$
-\begin{aligned}
-v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{16},&
-A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&
-A&=\lim_{M\to\infty}A_M,\\
-\mathsf J_M&=A_M^{-1},&
-q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
-B&=\sum_{k=2}^{16}\left(\frac{k-1}{k}\right)^2<\frac{10823}{1000},&
-0&\preceq A-A_N\preceq\frac BN I.
-\end{aligned}
-$$
-
-这些恒等式仍由开单元上的直接积分与望远镜求和给出。留数向量有界，故相关积分及级数收敛。首十五个留数向量线性无关：一个线性关系的坐标十六先给出 $\sum_jjc_j=0$，其余坐标给出 $\sum_j\lfloor j/k\rfloor c_j=0$；从坐标十五降到二依次消元，最后消去 $c_1$。所以 $A_M$ 恰在 $M\ge16$ 时正定。
-
-保留本页已经逐因子证明的 $S_{15}$、$H_{15}^{\pm}$、$P_k$ 与 $R_k$，新增
-
-$$
-\begin{aligned}
-\Phi_{16}&=1+x^8,&S_{16}&=S_{15}\Phi_{16}=\prod_{d=2}^{16}\Phi_d,&
-Q_k&=R_kS_{16}/P_k\quad(2\le k\le16),\\
-z_{16}&=(1-x^8)/2\in[0,1/2],&
-h_{16}^-&=(1+z_{16})/2,&h_{16}^+&=h_{16}^-+z_{16}^2,\\
-\Phi_{16}h_{16}^-&=1-z_{16}^2,&
-\Phi_{16}h_{16}^+-1&=x^8z_{16}^2\ge0,\\
-H_{16}^{\pm}&=H_{15}^{\pm}h_{16}^{\pm},&
-H_{16}^-&\le1/S_{16}\le H_{16}^+.
-\end{aligned}
-$$
-
-每个 $P_k$ 整除 $S_{16}$，而后者整除 $P_{720720}$，因为 $720720=\operatorname{lcm}(1,\ldots,16)$，且所有割圆根都是单根。$S_{16}$ 的次数为 $79$，每个 $Q_k$ 的次数为 $78$，且 $S_{16}(0)=1$、$S_{16}(1)=720720$。因此共同周期与分母都已经改变。
-
-锚点仍满足 $q=\int_0^1Q(x)K(x)/S_{16}(x)\,dx$。使用本页已经证明、包括连续端点的复合求积界及 $G^{\pm}$，重新定义
-
-$$
-\begin{aligned}
-L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{16}^-(t^4),\\
-U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{16}^+(t^4),\\
-D&=(U-L)/2,&m&=(U+L)/2,\\
-b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
-\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
-\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
- \xi\text{ real measurable},\ |\xi|\le1\text{ a.e.}\right\}.
-\end{aligned}
-$$
-
-这里 $L\le K(t^4)/S_{16}(t^4)\le U$，完整 Jacobian 为 $4t^3$。$D,m$ 的次数均为 $1015$，三十个矩的被积多项式次数至多为 $1330$。逐单项式积分明确给出十五个宽度矩和十五个中点矩；没有沿用十五函数的数值中点。在 $D>0$ 处取 $\xi=(K(t^4)/S_{16}(t^4)-m)/D$，在其余处取零，便证明真实误差 $q-\widehat q\in\mathcal C$。
+新周期为 $720720$，全部三十个矩重新计算。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#m8761-新空间周期与全部三十个矩)。
 
 ### M.8.7.6.2 整平方正性与完整二次型
 
-使用次数七十八的 Bernstein 基与七十九个正质量：
-
-$$
-\begin{aligned}
-\beta_i(x)&=\binom{78}{i}x^i(1-x)^{78-i},&Q&=Z\beta,\\
-Z_{ki}&=\sum_{r\le i}[x^r]Q_k\frac{\binom{i}{r}}{\binom{78}{r}},&
-\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt,\\
-e&=Z\eta,&|\eta_i|&\le\omega_i,&b&=Z\omega\quad(e\in\mathcal C).
-\end{aligned}
-$$
-
-因为 $D(0)>0$ 且连续，所有 $\omega_i$ 均严格为正。精确有理计算给出整个系数矩阵的正性，而不仅是一个正角点：
-
-$$
-\begin{aligned}
-\min_{i,j}(Z^{\top}\mathsf J_{16}Z)_{ij}&=2,&
-q_0&=(1/k)_{k=2}^{16},&q_1&=((k-1)/(2k))_{k=2}^{16},\\
-q_0^{\top}\mathsf J_{16}q_1&=\frac{103}{2145},&
-Q(0)^{\top}\mathsf J_{16}Q(1)&=34608,\\
-0.83207524&<b^{\top}\mathsf J_{16}b<0.83207526<1.
-\end{aligned}
-$$
-
-所以非负 Bernstein 基、Fubini 与 $|\xi|\le1$ 给出每个 $e\in\mathcal C$ 的 $e^{\top}\mathsf J_{16}e\le b^{\top}\mathsf J_{16}b$。同样的论证适用于下面明确核对为正的其他截止；它不假定所有截止的核都为正。
-
-约束 $a^{\top}c=1$ 仍是仿射归一化。配方给出唯一的最小方向，以及对任意实误差向量定义的完整二次型：
-
-$$
-\begin{aligned}
-w_*&=T(e_1-Z_0A^{-1}q),&y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,\\
-\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
-\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
-\end{aligned}
-$$
-
-只有最后一行使用真实锚点来识别 $w_*$。对其他允许误差，以下估计只控制完整二次型。
+整核系数的最小值为 $2$，但锚点能量与完整方向误差仍须区分。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#m8762-整平方正性与完整二次型)。
 
 ### M.8.7.6.3 有限逆矩阵夹逼保留全部混合项
 
-对任意 $N\ge16$，有 $A_N\preceq A\preceq A_N+(B/N)I$ 及 $A^{-1}\preceq\mathsf J_N$。先展开，再分别使用这两个半正定序界。令 $y_N=\mathsf J_N\widehat q$、$d_M=y_M-y_N$，得到
-
-$$
-\begin{aligned}
-\mathcal F_M(e)
- &=y_M^{\top}Ay_M-2y_M^{\top}(\widehat q+e)
-   +(\widehat q+e)^{\top}A^{-1}(\widehat q+e)\\
- &\le d_M^{\top}A_Nd_M+\frac BN\lVert y_M\rVert^2
-      -2d_M^{\top}e+e^{\top}\mathsf J_Ne.
-\end{aligned}
-$$
-
-这是对每个实向量 $e$ 成立的完整展开，不要求矩阵可交换。若选定截止的整个共享核为正，置 $E_N=b^{\top}\mathsf J_Nb$，并把线性项写成 Bernstein 质量的绝对和，就得到
-
-$$
-\mathcal F_M(e)\le E_N+d_M^{\top}A_Nd_M
- +\frac BN\lVert y_M\rVert^2
- +2\sum_{i=0}^{78}\omega_i\left|(Z^{\top}d_M)_i\right|
- \qquad(e\in\mathcal C).
-$$
-
-此界不要求常符号误差最大化完整二次型。取 $N=4096$，精确有理比较给出
-
-$$
-\begin{aligned}
-\min_{i,j}(Z^{\top}\mathsf J_{4096}Z)_{ij}&>\frac{187}{100},&
-E_{4096}&<\frac{76704}{100000},\\
-C'_M&:=\frac{76704}{100000}+d_M^{\top}A_{4096}d_M
- +\frac B{4096}\lVert y_M\rVert^2
- +2\sum_{i=0}^{78}\omega_i|(Z^{\top}d_M)_i|,\\
-\mathcal F_M(e)&<C'_M<\frac{24}{25}
- \quad(16\le M\le511,\ e\in\mathcal C),\\
-0.95937989&<C'_{16}<0.95937990<\frac{24}{25}.
-\end{aligned}
-$$
-
-全部 $496$ 个有限比较都成立，唯一的最大充分预算在 $M=16$。这些截止的 $Z^{\top}d_M$ 均逐项非负，故绝对和也等于 $b^{\top}d_M$；保留一般绝对和公式可以清楚看见每个变号的代价。有限预算可用本页给出的秩一递推精确复算，不主张实际误差单调。
-
-在同一个中点与同一个误差集合上，较粗的变分预算也满足
-
-$$
-\mathcal F_M(e)<\frac{8321}{10000}
- +y_M^{\top}(A_{1024}-A_M)y_M
- +\frac B{1024}\lVert y_M\rVert^2<\frac{249}{250}
- \quad(16\le M\le511,\ e\in\mathcal C).
-$$
-
-这组预算的峰值在 $M=18$，位于精确有理区间 $(0.99555624,0.99555625)$。完整夹逼将同一方向族的充分保证收紧到 $24/25$；两种预算峰值的位置都不是实际误差达到最大值的断言。
+全部 $496$ 个有限预算保留混合项，且小于 $24/25$。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#m8763-有限逆矩阵夹逼保留全部混合项)。
 
 ### M.8.7.6.4 一个逆序夹逼覆盖全部无限截止
 
-对无限尾部使用前面已经证明的变分界 $\mathcal F_M(e)\le e^{\top}\mathsf J_Me+y_M^{\top}(A-A_M)y_M$。只需在一个选定截止证明核正性，再通过逆序控制所有后续截止。有限有理计算给出
-
-$$
-\begin{aligned}
-\min_{i,j}(Z^{\top}\mathsf J_{512}Z)_{ij}&>\frac{15}{8},&
-b^{\top}\mathsf J_{512}b&<\frac{769}{1000},\\
-L_0&=(A_{8192}+(B/8192)I)^{-1},&\mathcal D_0&=\mathsf J_{512}-L_0,\\
-L_0&\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{512},&
-0&\preceq\Delta_M:=\mathsf J_{512}-\mathsf J_M\preceq\mathcal D_0,\\
-\lVert\mathsf J_{512}\widehat q\rVert^2&<\left(\frac{77}{50}\right)^2,&
-\operatorname{tr}\mathcal D_0&<235,&
-\widehat q^{\top}\mathcal D_0\widehat q&<\frac{493}{100000}.
-\end{aligned}
-$$
-
-矩阵序界对 $M\ge512$ 成立。半正定矩阵的迹界给出 $\Delta_M^2\preceq(\operatorname{tr}\Delta_M)\Delta_M$，因此
-
-$$
-\begin{aligned}
-\lVert\Delta_M\widehat q\rVert^2
- &<235\cdot\frac{493}{100000}<\left(\frac{27}{25}\right)^2,\\
-\lVert y_M\rVert&<\frac{77}{50}+\frac{27}{25}=\frac{131}{50},\\
-\mathcal F_M(e)&<\frac{769}{1000}
- +\frac{10823}{1000M}\left(\frac{131}{50}\right)^2\\
- &\le\frac{1170053503}{1280000000}<\frac{23}{25}<\frac{24}{25}<1
- \quad(M\ge512,\ e\in\mathcal C).
-\end{aligned}
-$$
-
-这里 $e^{\top}\mathsf J_Me\le e^{\top}\mathsf J_{512}e\le b^{\top}\mathsf J_{512}b$ 只使用逆序和选定截止的整平方核正性。结合有限预算，便得到每个整数 $M\ge16$、每个 $e\in\mathcal C$ 的完整二次型小于 $24/25$。真实锚点的集合归属再给出实际平方方向误差界。
-
-两种精确算法交叉核对了全部三十个矩、七十九个正质量、三个选定截止的整个核、全部 $496$ 个有限预算及无限尾部夹逼。第一种按幂基积分，使用 Gaussian 求逆与秩一递推；第二种从十六个有理节点恢复核因子，以三百二十九个有理 Newton 节点积分次数至多 $328$ 的 $x$ 多项式，使用移位矩 $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$，并从七十九个节点恢复 $Q_k$ 与 Bernstein 基。另行进行的正 LDL 求解残差严格为零，并在 $M=16,18,511$ 核对展开式与未展开式完全相等。这是同一计算者使用两种算法，既不是独立评审，也不是 Lean 验证；可积性、真实误差的集合归属与矩阵序论证仍由手工证明负责。
-
-这个固定十六函数证书改善的是同一中点上的充分保证。它不比较十五函数与十六函数的实际误差，不证明维数增长时误差趋零、Nyman 密度、零点单重性或独立 RH 证明；推导没有使用另行冻结的经典 RH 定理。
+逆序从截止 $512$ 起给出小于 $23/25$ 的完整尾部保证。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#m8764-一个逆序夹逼覆盖全部无限截止)。
 
 ## M.8.7.7 十七函数：正核仍有七阶包络障碍 {#sec-appm-nyman-k17-seventh-order-obstruction}
 
-十六函数的成功证书并不自动延伸到下一个维数。十七函数的整个首截止核仍为正，但新增因子的七阶倒数包络允许两个常符号误差，使完整方向二次型都大于一。这是**手工推导，未在 Lean 中形式化**。障碍针对指定中点及其允许误差集合；它不下界真实锚点处的误差。
+七阶包络中的两个合成端点都使完整二次型超过一，不能据此下界真实误差。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#sec-appm-nyman-k17-seventh-order-obstruction)。
 
 ### M.8.7.7.1 新周期、七阶倒数与全部三十二个矩
 
-现在取 $Tc=\sum_{k=1}^{17}c_k\rho_k$，$a_k=1/k$，$Z_0$ 的列为 $e_k-e_1/k$，$2\le k\le17$。在这个新空间中重新定义
-
-$$
-\begin{aligned}
-v_j&=\left(\frac{j\bmod k}{k}\right)_{k=2}^{17},&
-A_M&=\sum_{1\le j<M}\frac{v_jv_j^{\top}}{j(j+1)},&
-A&=\lim_{M\to\infty}A_M,\\
-\mathsf J_M&=A_M^{-1},&
-q&=\sum_{j\ge1}v_j\left(\log\frac{j+1}{j}-\frac1{j+1}\right),\\
-B&=\sum_{k=2}^{17}\left(\frac{k-1}{k}\right)^2,&
-0&\preceq A-A_N\preceq\frac BN I.
-\end{aligned}
-$$
-
-开单元上的积分与望远镜求和再次给出这些恒等式和尾界。留数向量有界，故各级数与积分收敛。首十六个向量线性无关：坐标十七先给出 $\sum_jjc_j=0$，其他坐标再给出 $\sum_j\lfloor j/k\rfloor c_j=0$；从坐标十六降到二依次消去系数，最后得到 $c_1=0$。因此 $A_M$ 恰在 $M\ge17$ 时正定。
-
-保留上面已完整指定的 $S_{16}$、$H_{16}^{\pm}$、$P_k$、$R_k$ 与 $G^{\pm}$，只增加下列因子及其七阶界：
-
-$$
-\begin{aligned}
-S_{17}&=S_{16}P_{17}=\prod_{d=2}^{17}\Phi_d,&
-Q_k&=R_kS_{17}/P_k\quad(2\le k\le17),\\
-z_{17}&=1-P_{17}/17\in[0,16/17],&
-h_{17}^-&=\frac1{17}\sum_{j=0}^{7}z_{17}^j,&
-h_{17}^+&=h_{17}^-+z_{17}^8,\\
-P_{17}h_{17}^-&=1-z_{17}^8,&
-P_{17}h_{17}^+-1&=(P_{17}-1)z_{17}^8\ge0,\\
-H_{17}^{\pm}&=H_{16}^{\pm}h_{17}^{\pm},&
-H_{17}^-&\le1/S_{17}\le H_{17}^+.
-\end{aligned}
-$$
-
-因此原有选择仍为 $\ell_{13}=7$、$\ell_{11}=3$ 与 $\ell_3=\ell_4=\ell_5=\ell_7=1$，新增选择为 $\ell_{17}=7$。每个 $P_k$ 整除 $S_{17}$，后者整除 $P_{12252240}$；周期为 $12252240=\operatorname{lcm}(1,\ldots,17)$。$S_{17}$ 次数为 $95$，每个 $Q_k$ 次数为 $94$，且 $S_{17}(0)=1$、$S_{17}(1)=12252240$。商中的因子在 $[0,1]$ 上为正，故各 $Q_k\ge0$。上下倒数乘积的次数分别为 $283$ 与 $378$。
-
-锚点积分仍由非负留数生成级数给出。使用已经证明的复合求积界及其连续端点，重新定义整个中点和宽度：
-
-$$
-\begin{aligned}
-q&=\int_0^1\frac{Q(x)K(x)}{S_{17}(x)}\,dx,\\
-L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{17}^-(t^4),\\
-U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{17}^+(t^4),\\
-D&=(U-L)/2,&m&=(U+L)/2,\\
-b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
-\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
-\mathcal C&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
- \xi\text{ real measurable},\ |\xi|\le1\text{ a.e.}\right\}.
-\end{aligned}
-$$
-
-这里 $L\le K(t^4)/S_{17}(t^4)\le U$，完整 Jacobian 为 $4t^3$。$D,m$ 的次数均为 $1527$，三十二个矩的被积多项式次数至多为 $1906$。逐单项式积分重新指定全部十六个宽度矩与十六个中点矩，未沿用十六函数的数值中点。取 $D>0$ 处的 $\xi=(K(t^4)/S_{17}(t^4)-m)/D$，其余处取零，便得 $q-\widehat q\in\mathcal C$。常值选择 $\xi=-1,+1$ 同样说明 $-b,+b\in\mathcal C$。
+新周期为 $12252240$，七阶包络要求重算全部三十二个矩。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#m8771-新周期七阶倒数与全部三十二个矩)。
 
 ### M.8.7.7.2 正性只控制锚点能量
 
-在九十四次 Bernstein 基上展开，并积分每个基函数的质量：
-
-$$
-\begin{aligned}
-\beta_i(x)&=\binom{94}{i}x^i(1-x)^{94-i},&Q&=Z\beta,\\
-Z_{ki}&=\sum_{r\le i}[x^r]Q_k\frac{\binom{i}{r}}{\binom{94}{r}},&
-\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt
- \quad(0\le i\le94),\\
-b&=Z\omega,&e&=Z\eta,&|\eta_i|&\le\omega_i\quad(e\in\mathcal C).
-\end{aligned}
-$$
-
-$D\ge0$ 连续且 $D(0)>0$，各基函数在开区间内为正，故全部九十五个质量严格为正。精确有理计算给出整个系数矩阵的界：
-
-$$
-\begin{aligned}
-\min_{i,j}(Z^{\top}\mathsf J_{17}Z)_{ij}&=2,\\
-1.45490446&<b^{\top}\mathsf J_{17}b<1.45490447,\\
-e^{\top}\mathsf J_{17}e&\le b^{\top}\mathsf J_{17}b
- \qquad(e\in\mathcal C).
-\end{aligned}
-$$
-
-最后一行来自非负 Bernstein 基、Fubini 与 $|\xi|\le1$，两个常符号端点均取等号。这个锚点能量已经大于一，但它单独不能下界完整方向误差；混合项仍可能抵消。必须直接检查完整二次型。
+正核给出的最大锚点能量超过一；这本身尚不是方向误差的下界。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#m8772-正性只控制锚点能量)。
 
 ### M.8.7.7.3 无限 Gram 二次型的两个端点障碍
 
-约束 $a^{\top}c=1$ 仍是仿射归一化。配方给出真实最小方向，并对任意实误差向量定义
-
-$$
-\begin{aligned}
-w_*&=T(e_1-Z_0A^{-1}q),&y_M&=\mathsf J_M\widehat q,&r_M&=e_1-Z_0y_M,\\
-\mathcal F_M(e)&=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),\\
-\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q).
-\end{aligned}
-$$
-
-只有真实锚点误差才能在最后一行识别 $w_*$。一般的允许误差 $e$ 对应合成比较方向 $T(e_1-Z_0A^{-1}(\widehat q+e))$；下面的端点障碍属于这些比较方向。
-
-取 $N=4096$，先完整展开，再分别夹逼 Gram 矩阵与其逆矩阵：
-
-$$
-\begin{aligned}
-A_N^+&=A_N+(B/N)I,&L_N&=(A_N^+)^{-1},&
-L_N&\preceq A^{-1}\preceq\mathsf J_N,\\
-y&=\mathsf J_{17}\widehat q,&u&=\widehat q+e,\\
-\mathcal F_{17}(e)&=y^{\top}Ay-2y^{\top}u+u^{\top}A^{-1}u,\\
-y^{\top}A_Ny-2y^{\top}u+u^{\top}L_Nu
- &\le\mathcal F_{17}(e)\le
- y^{\top}A_N^+y-2y^{\top}u+u^{\top}\mathsf J_Nu.
-\end{aligned}
-$$
-
-这保留全部混合项，不要求矩阵可交换，也不假定常符号端点最大化完整误差。精确计算给出夹逼量的严格有理区间；每个有限小数都表示精确有理数：
-
-| 允许误差 | 下夹逼量所在区间 | 上夹逼量所在区间 |
-| --- | --- | --- |
-| $e=-b$ | $(1.63469908,1.63469909)$ | $(1.65630930,1.65630931)$ |
-| $e=+b$ | $(1.09597669,1.09597670)$ | $(1.16144194,1.16144195)$ |
-
-因此 $\mathcal F_{17}(-b)>1.63469908>1$，且 $\mathcal F_{17}(+b)>1.09597669>1$。任一端点便否定这个中点与包络下“每个 $M\ge17$、每个 $e\in\mathcal C$ 都有 $\mathcal F_M(e)<1$”的断言。这里夹逼的是含无限 Gram 矩阵的完整二次型；单独细化尾界或更换逆矩阵夹逼截止，无法修复这条错误的全称断言。若提高倒数或求积精度，就会改变中点与允许误差集合，必须重算矩与完整二次型。
-
-两种精确算法核对了全部三十二个矩、九十五个正质量、全部 $9025$ 个核系数及两个端点的上下夹逼。第一种按幂基积分并直接有理求逆。第二种从三百七十九个有理 Newton 节点恢复倒数乘积，从十六个节点恢复求积核因子，再以移位矩 $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$ 积分；它从九十五个节点恢复 $Q_k$ 与 Bernstein 基，以正 LDL 分解求解，残差严格为零。这是同一计算者使用两种算法，既不是独立评审，也不是 Lean 验证；解析积分、可测误差集合与矩阵序论证由上述手工证明提供。
+负、正端点的完整二次型分别大于 $1.63469908$ 与 $1.09597669$。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#m8773-无限-gram-二次型的两个端点障碍)。
 
 ### M.8.7.7.4 十五阶收紧：锚点能量小于一仍不够 {#sec-appm-nyman-k17-fifteenth-order-obstruction}
 
-提高倒数精度确实会缩小锚点区间，但完整误差还取决于中点如何移动。现在只将 $P_{17}$ 的倒数阶数从七提高到十五，保留 $H_{16}^{\pm}$、求积与 Gram 矩阵。上面的七阶对象以下加上标 $[7]$；新对象统一加上标 $[15]$，两组中点不混用。这仍是**手工推导，未在 Lean 中形式化**。
+十五阶锚点能量小于一，负端点的完整误差仍大于 $1.11047983$。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#sec-appm-nyman-k17-fifteenth-order-obstruction)。
 
-令 $z=z_{17}$，以 $h_{17,7}^{\pm}$ 表示前面的七阶倒数界。新界及嵌套恒等式为
+### M.8.7.7.5 三十一阶包络：一致控制完整误差 {#sec-appm-nyman-k17-thirty-first-order-certificate}
 
-$$
-\begin{aligned}
-h_{17,15}^-&=\frac1{17}\sum_{j=0}^{15}z^j,&
-h_{17,15}^+&=h_{17,15}^-+z^{16},\\
-P_{17}h_{17,15}^-&=1-z^{16},&
-P_{17}h_{17,15}^+-1&=(P_{17}-1)z^{16}\ge0,\\
-h_{17,15}^--h_{17,7}^-&=\frac1{17}\sum_{j=8}^{15}z^j,&
-h_{17,7}^+-h_{17,15}^+&=(1-1/P_{17})z^8(1-z^8).
-\end{aligned}
-$$
+三十一阶重算中点后，对每个整数 $M\ge17$ 的完整误差均小于 $122/125$。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#sec-appm-nyman-k17-thirty-first-order-certificate)。
 
-两个差在开区间内严格为正。乘上其余正因子与求积因子，便得到更紧的上下包络。全部新矩由下列多项式积分重新指定：
+## M.8.7.8 十八函数：以绝对行和控制无限尾部 {#sec-appm-nyman-k18-complete-certificate}
 
-$$
-\begin{aligned}
-H^{[15],\pm}&=H_{16}^{\pm}h_{17,15}^{\pm},\\
-L^{[15]}(t)&=\tfrac12t(1+t+2t^2)G^-(t)H^{[15],-}(t^4),\\
-U^{[15]}(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H^{[15],+}(t^4),\\
-D^{[15]}&=(U^{[15]}-L^{[15]})/2,&m^{[15]}&=(U^{[15]}+L^{[15]})/2,\\
-b^{[15]}&=\int_0^1 4t^3D^{[15]}(t)Q(t^4)\,dt,&
-\widehat q^{[15]}&=\int_0^1 4t^3m^{[15]}(t)Q(t^4)\,dt,\\
-\mathcal C^{[15]}&=\left\{\int_0^1 4t^3D^{[15]}(t)Q(t^4)\xi(t)\,dt:
- \xi\text{ real measurable},\ |\xi|\le1\text{ a.e.}\right\}.
-\end{aligned}
-$$
-
-倒数乘积次数为 $411,506$；$D^{[15]},m^{[15]}$ 的次数均为 $2039$，全部三十二个矩的被积多项式次数至多为 $2418$。所有积分保留完整 Jacobian $4t^3$。各 $Q_k$ 在开区间内为正，故十六个积分锚区间都严格收紧，按分量有
-
-$$
-\widehat q^{[7]}-b^{[7]}
- <\widehat q^{[15]}-b^{[15]}
- <\widehat q^{[15]}+b^{[15]}
- <\widehat q^{[7]}+b^{[7]}.
-$$
-
-精确计算还确认每个中点分量均改变。由新包络取可测比值，仍得 $q-\widehat q^{[15]}\in\mathcal C^{[15]}$，而常值选择给出 $-b^{[15]},+b^{[15]}\in\mathcal C^{[15]}$。在 $D^{[15]}=0$ 处，夹逼迫使真实被积函数等于中点，故比值可定义为零。
-
-Bernstein 矩阵 $Z$ 与整个正核保持不变，但九十五个质量必须以 $D^{[15]}$ 重算。$D^{[15]}\ge0$ 连续且 $D^{[15]}(0)>0$，故每个质量为正。非负基展开与前面的逐系数正性证明
-
-$$
-\begin{aligned}
-\omega_i^{[15]}&=\int_0^1 4t^3D^{[15]}(t)\beta_i(t^4)\,dt>0,&
-b^{[15]}&=Z\omega^{[15]},\\
-\min_{i,j}(Z^{\top}\mathsf J_{17}Z)_{ij}&=2,\\
-e^{\top}\mathsf J_{17}e
- &\le (b^{[15]})^{\top}\mathsf J_{17}b^{[15]}
- \quad(e\in\mathcal C^{[15]}),\\
-0.98412059&<(b^{[15]})^{\top}\mathsf J_{17}b^{[15]}<0.98412060<1.
-\end{aligned}
-$$
-
-两个常符号端点仍取到相同的最大锚点能量。要检验方向，必须连同新中点保留完整二次型：
-
-$$
-\begin{aligned}
-y_M^{[15]}&=\mathsf J_M\widehat q^{[15]},&
-r_M^{[15]}&=e_1-Z_0y_M^{[15]},\\
-\mathcal F_M^{[15]}(e)
- &=(Ay_M^{[15]}-\widehat q^{[15]}-e)^{\top}
- A^{-1}(Ay_M^{[15]}-\widehat q^{[15]}-e),\\
-\lVert Tr_M^{[15]}-w_*\rVert_2^2
- &=\mathcal F_M^{[15]}(q-\widehat q^{[15]}).
-\end{aligned}
-$$
-
-在前面的 $N=4096$ 完整逆夹逼中代入 $y=y_{17}^{[15]}$、$u=\widehat q^{[15]}+e$。同一矩阵序证明逐字适用，得到下列严格有理区间：
-
-| 允许误差 | 下夹逼量所在区间 | 上夹逼量所在区间 |
-| --- | --- | --- |
-| $e=-b^{[15]}$ | $(1.11047983,1.11047984)$ | $(1.12618727,1.12618728)$ |
-| $e=+b^{[15]}$ | $(0.74275564,0.74275565)$ | $(0.78858371,0.78858372)$ |
-
-所以即使所有允许误差的锚点能量都小于一，负端点仍有 $\mathcal F_{17}^{[15]}(-b^{[15]})>1.11047983>1$，否定“每个 $M\ge17$、每个 $e\in\mathcal C^{[15]}$ 都有 $\mathcal F_M^{[15]}(e)<1$”。另一个端点却满足 $\mathcal F_{17}^{[15]}(+b^{[15]})<0.78858372<1$。两端点具有相同锚点能量，差异完全由混合项读出：
-
-$$
-\begin{aligned}
-\mathcal F_{17}^{[15]}(-b^{[15]})-\mathcal F_{17}^{[15]}(+b^{[15]})
- &=4(b^{[15]})^{\top}(\mathsf J_{17}-A^{-1})\widehat q^{[15]},\\
-0.32189611
- &<\mathcal F_{17}^{[15]}(-b^{[15]})-\mathcal F_{17}^{[15]}(+b^{[15]})
- <0.38343164.
-\end{aligned}
-$$
-
-最后的区间由两端相反的夹逼相减得出。它不指定整个可测误差集合上的最大化者。负端点已下界无限 Gram 完整二次型，因此单独缩小 Gram 尾界松弛仍不能修复这条全称断言；它也没有下界真实锚点误差。
-
-幂基积分与直接有理求逆，以及有理 Newton 插值、移位矩与新正 LDL 求解，两种算法对全部三十二个矩、九十五个正质量、$9025$ 个核系数和两个端点的完整夹逼逐项精确一致。第二种用五百零七个节点恢复倒数乘积，九十五个节点恢复 $Q_k$ 与 Bernstein 基，十六个节点恢复求积核，求解残差严格为零。它们来自同一计算者，不构成独立评审或 Lean 验证。十五阶结果与七阶障碍保持各自的中点；新增精度仍未给出实际锚点的下界、十五阶最优性或任意更高精度的障碍。
-
-该障碍不下界真实锚点的方向误差，不证明七阶的最优性、实际误差随截止的单调性、维数增长时的密度、零点单重性或独立 RH 证明；推导没有使用另行冻结的经典 RH 定理。八至十六函数的证书与十三函数的精度障碍仍各自使用原有中点和允许误差集合。
+最大绝对行和控制逆矩阵差，使每个整数 $M\ge18$ 的完整误差小于 $123/125$。 [完整推导与数值界](appendix-m-nyman-positive-kernel-certificates.md#sec-appm-nyman-k18-complete-certificate)。

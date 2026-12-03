@@ -96,6 +96,30 @@ $$
 
 `ARGUED` 精确可辨性仍可成立。三个不同素数的两个基准复相位已在实纵标上单射：若两个纵标给出相同读数，它们的差同时使 $4\log(p_1/p_0)$ 与 $4\log(p_2/p_0)$ 成为整圈；非零差会使这两个对数之比为有理数，与不同素数的唯一分解矛盾。因此有限个不同正纵标的目录可以有正的最小分离度，但在所有实际纵标上，即使只比较任意高度尾部且相隔超过 $L$ 的对，下确界仍为零。这限制的是指定有限菜单的全域抗噪能力，不是下文使用全谱平均来比较有限时间记录的识别结论，也没有给出原始喉部概率的误差界。
 
+### 一个 Chair44 装饰胞标签能读出哪些 Dirichlet 函数？ {#ou-chair-column-dirichlet-criterion}
+
+`MODEL` 在嵌套原生 Chair44 超砖的正角柱上，把八分球整数壳 $v_n=(1,1,n)$ 配准到以它为下角的单位格。跨砖时同时运输根原点和赤道面的两根有向基向量。有向行列式因而读出 $n$，从 $v_n$ 到 $v_{n+1}$ 的短弧乘以 $\sqrt2$ 等于 $A_n=\int_n^{n+1}2/(t^2+2)\,dt$。实际接触姿态保持这些读数。原生第 16 号面允许两种邻砖，界面上的八个浮雕特征都互补，但根法向在两块候选邻砖的本地坐标中相反。这里的观察须登记根及邻砖姿态。[实际接触与严格整数恒等式](https://github.com/the-omega-institute/trureturing-experiments/blob/afd4dc75fc86b54d9e177b9765ab32eb5d2a997b/experiments/ch39-omega-research/replay/native-axis-order/chair-contact-shells.md) · [八分球整数壳构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370393542)
+
+`CERT` 在最低位之上的各层，这根柱的两个水平数字都是零。按钉版替换数据，可达的四个父标签为 $21,22,77,78$。竖直数字取零或一时，它们的子标签对分别是 $(21,22),(78,77),(78,77),(21,22)$。最低位的两个水平数字都是一，对应标签对为 $(27,21),(22,83),(77,83),(27,78)$。末三层替换把所有更高层的可达状态映到以下八周期柱字
+
+$$
+(27,21,22,83,27,78,77,83).
+$$
+
+自 $n=0$ 计，标签 $21$ 恰好读出 $n\equiv1\pmod8$。在严格后端 Lean 4.35.0 的新建内核中，以有限自动机的 `Omega.ChairColumn.period_eight` 和 `Omega.ChairColumn.label_identity` 为根共重放 $49$ 个声明，公理数为零。导入模块为 `OmegaInit.Prelude`、`OmegaInit.Core` 和 `OmegaChairColumn`。自动机的表由原始几何证书计算。[证书、替换表与重放](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md) · [证明根](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/OmegaChairColumn.lean) · [重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/ReplayChairColumn.lean) · [严格证明源码 `strict/OmegaInit`](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8/strict/OmegaInit) · [从源码构建与 Column 完整重放](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7377348993) · [状态转换表](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.py)
+
+`ARGUED` 以 $\Lambda(n)$ 加权观测到的正弧长，并只保留标签 $21$，令
+
+$$
+E(x)=\sum_{n>x,\,n\equiv1\bmod8}\Lambda(n)A_n-\frac1{2x}.
+$$
+
+对某个 $C>0$ 及所有充分大的 $x$，下界 $E(x)\ge-Cx^{-3/2}\log^2(2x)$ 和上界 $E(x)\le Cx^{-3/2}\log^2(2x)$ 各自等价于模八四个特征所对应的本原 Dirichlet 函数的全部非平凡零点都在 $\Re u=1/2$ 上。[@thm-ou-ch03-imported-rh] 所引冻结 Dirichlet 结果提供正向估计的解析输入。对固定模的等差数列估计作分部求和得到该误差，将 $2/(n^2+2)$ 替换为观测弧长只给尾和带来 $O(x^{-2})$ 的偏差。
+
+逆向将四个特征在偶数上延拓为零。它们在奇数上的和等于该标签指示函数的四倍。由于 $A_n=2n^{-2}+O(n^{-3})$，弧长加权 Dirichlet 变换的奇异项为 $-\tfrac12\sum_{\chi\bmod8}L'(s+2,\chi)/L(s+2,\chi)$，共同零点的重数相加。对实数 $u>0$，在 $1,3,5,7$ 上三种非主特征的符号行对 $t^{-u}$ 的每一块求和都严格为正。符号行 $(1,-1,1,-1),(1,1,-1,-1)$ 用单调性，$(1,-1,-1,1)$ 用严格凸性。主特征满足 $L(u,\chi_0)=(1-2^{-u})\zeta(u)$。实数 $u>0$ 时因子 $1-2^{-u}$ 为正。在 $0<u<1$ 上由交错 eta 级数得 $\zeta(u)<0$，在 $u>1$ 上由欧拉乘积得 $\zeta(u)>0$。减去 $1/(2x)$ 恰好消去主特征在 $s=-1$ 处的极点，Mellin 变换在实区间 $s>-3/2$ 上正则。在任一单侧误差界下，对补偿后的误差应用 Landau 正性论证，得到整个 $\Re s>-3/2$ 半平面的全纯性。临界线右侧的零点将留下极点，再由函数方程对称性即得临界线结论。这一等价性以配准壳、实际标签、冯·曼戈尔特权和正向弧长为输入。[完整变换与实轴核验](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md) · [单侧尾和论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369913243) · [研究与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
+
+配对 Gram 读数沿用同一八周期柱字与单侧 Landau 逆向论证。标签 $21,78,83$ 上的增益为 $(u,t,v)=(1,0,0)$，因此只有 $n\equiv1\pmod8$ 这一类有贡献。取配对权 $h(n)=3n^2/((n^2+2)(2n^2+1))$，将其中心化尾和定义为 $E_f(x)=\sum_{n>x,\,n\equiv1\bmod8}\Lambda(n)h(n)-3/(8x)$。由于 $h(n)-\tfrac34 A_n=O(n^{-3})$，切比雪夫界给出该增益下 $E_f(x)=\tfrac34 E(x)+O(x^{-2})$。因此两种读数的下界彼此等价，上界也彼此等价。 [PR #5582 的配对 Gram 增益与导子选择](https://github.com/the-omega-institute/trureturing-books/blob/bbb39451f9d2221b799bc948923919650fb8e4fd/books/omega-unification/zh/ch03-s04-s06-periodic-probes-and-rotation-axes.md?plain=1#L85-L107)
+
 ### 谱时钟能从中途的时间标记恢复什么？ {#periodic-ou-finite-timed-markers}
 
 `MODEL` 让两条路线共用时间原点和钟速。在经过时刻 $t_j$ 时，仪器把已知复振幅 $c_j$ 计入记录。先合并同一时刻的振幅，得到有限测度 $\mu=\sum_j c_j\delta_{t_j}$。一次比较中，两条路线共用从中心泊松配备抽取的同一个有符号零点纵坐标 $\Gamma$，每个纵坐标都有正概率。具有稳定相位参考的仪器读出 $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$，强度仪器读出 $|A_\mu(\Gamma)|^2$。两种仪器都先在共用的纵坐标上比较两条路线的读数，再对差的模平方取均值。下面所用的直达与折线路径见[直角接缝的相位输运](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport)。
@@ -235,6 +259,34 @@ $$
 逐层的误差常数可以随 $\ell$ 增长。平均后的酉矩阵均为压缩算子，因此先取每个固定层的极限，再依有界收敛对自旋求平均即可。
 
 若每对操作都重新抽取自旋，并将独立的标量双腿回返读数相乘，则两种可见度分别为 $B_{\rm T}(\theta)^m$ 和 $B(\theta)^m$。在 $m|\theta|\log(1/|\theta|)\to\lambda$ 的尺度上，它们分别趋于 $\exp[-\lambda A_{\rm P}\kappa(1+2\sqrt2)/12]$ 和 $\exp[-\lambda A_{\rm P}\kappa/3]$。若整次运行共用一个自旋，在该更细尺度上有 $m\theta^2\to0$，故极限为一。比较中既指定了标架取向的分布，也指定了算术自旋层的重抽位置。
+
+### 变换后的相邻弧读数能确定它们在柱中的位置吗？ {#ou-projective-arc-column-coordinate}
+
+`MODEL` 取沿轴每步前进一个节距的直柱。记 $d>0$ 为柱到根点的横向距离与节距之比。在无量纲高度 $u\ge0$，相邻射线在所张平面内可用 $(d,u),(d,u+1)$ 表示。夹角 $\theta^d(u)$ 的余切为 $C_d(u)=(u(u+1)+d^2)/d$。实际八分区角柱 $(1,1,n)$ 对应 $d=\sqrt2$。设同一个未知的 $\mathrm{PGL}_2(\mathbb R)$ 元素作用于每次余切观测，仪器记录所得射影点。该模型允许出现无穷远读数，也允许两种射影走向。[八分区登记几何](https://github.com/the-omega-institute/trureturing-experiments/blob/afd4dc75fc86b54d9e177b9765ab32eb5d2a997b/experiments/ch39-omega-research/replay/native-axis-order/chair-contact-shells.md)
+
+`ARGUED` 对四个连续读数取交比 $R(a,b,c,d)=[c,a][d,b]/([c,b][d,a])$，其中方括号表示齐次行列式。其值为
+
+$$
+r(u)=\frac43-\frac1{3(u+2)^2}.
+$$
+
+它严格递增，可以确定最低起点 $u$。四个读数逆序时交比相同，利用射影群在三个有序异点上的传递性，两个走向都能产生同一条记录。三个读数容许任一可行起点。若有五个连续读数，分别取前四个和后四个的交比。交比对 $(r(u),r(u+1))$ 与 $(r(u+1),r(u))$ 的顺序区分了走向。对于整数起点 $0\le n\le N$，设算出的两个交比各自的绝对误差都不超过同一半径，并允许误差任意组合。在最大范数下，统一解码的锐阈值为最近码对间距的一半，
+
+$$
+\frac{2N+5}{6(N+2)^2(N+3)^2}.
+$$
+
+误差半径须严格小于该阈值。取等号时，起点 $N$ 的两种走向所给码对的中点与二者都相容。取正壳编号时，向前首弧的权重为 $\Lambda(n)$，逆向首弧为 $\Lambda(n+4)$。两个严格 OmegaMath 根经过 166 条声明、以零公理核验了清除分母的交比公式及恒定的叉积模平方。严格库使用 Lean 4.35.0，整数根为 `Omega.ChairProjective.arc_cross_ratio`, `Omega.ChairProjective.constant_ground_separation`，针对参考柱。证明模块 `OmegaChairProjective` 和 `OmegaChairRadius` 都直接导入 `OmegaInit.Data.Int.Basic` 和 `OmegaMath.Algebra.Quaternion.Polynomial`。两份宿主重放程序各自导入 `OmegaChecks.InitPort.StrictReplay`，在运行时加载对应的证明模块。[位置登记、歧义与误差模型](https://github.com/the-omega-institute/trureturing-experiments/blob/cfa27d6fce02506ababb20e0449323d2ea1089c9/experiments/ch39-omega-research/replay/native-axis-order/chair-projective-arcs.md) · [根声明](https://github.com/the-omega-institute/trureturing-experiments/blob/cfa27d6fce02506ababb20e0449323d2ea1089c9/experiments/ch39-omega-research/replay/native-axis-order/OmegaChairProjective.lean) · [重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/cfa27d6fce02506ababb20e0449323d2ea1089c9/experiments/ch39-omega-research/replay/native-axis-order/ReplayChairProjective.lean) · [从源码构建与 Projective 导入闭包](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7377348993) · [严格库版本](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8)
+
+`ARGUED` 对任意两个半径 $d,e>0$，整个射影读数都可以相同，因为 $C_e=(d/e)C_d+(e^2-d^2)/e$。在已知正高度 $u$ 增测一个经过度量校准的余切，可行半径为 $d$ 与 $u(u+1)/d$。在 $u=2$ 时，半径二和三都给出余切五。在 $u=3$ 时，它们分别给出八和七。一般地，置 $a(u)=u(u+1)$，半径由 $d=(a(v)-a(u))/(C_d(v)-C_d(u))$ 给出，其中 $u,v$ 是两个不同的非负登记高度。两个整数严格根经过 192 条声明、以零公理核验了单读数的两种可能及两个不同乘积下的唯一性。严格库使用 Lean 4.35.0，整数根为 `Omega.ChairRadius.one_reading_fibers`, `Omega.ChairRadius.two_calibrations_recover_radius`，核对清除分母后的等式。[度量纤维与严格重放](https://github.com/the-omega-institute/trureturing-experiments/blob/90770dd66631fdb1f2a475ff0897f97b96dc7208/experiments/ch39-omega-research/replay/native-axis-order/chair-transverse-radius.md) · [根声明](https://github.com/the-omega-institute/trureturing-experiments/blob/90770dd66631fdb1f2a475ff0897f97b96dc7208/experiments/ch39-omega-research/replay/native-axis-order/OmegaChairRadius.lean) · [重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/90770dd66631fdb1f2a475ff0897f97b96dc7208/experiments/ch39-omega-research/replay/native-axis-order/ReplayChairRadius.lean) · [从源码构建与 Radius 导入闭包](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7377348993)
+
+`ARGUED` 为在素数钟上比较相应的几何变化，对每条正半径柱赋同样的 $n\equiv1\bmod8$ 标记，对标记壳的质量 $\Lambda(n)\theta^d(n)/d$ 在 $n>x$ 上求和，记为 $P_d(x)$。参考半径的标记由 Chair44 原生标签 21 给出。[配准柱及其单侧判据](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md)对积分 $\theta^d(n)/d=\int_n^{n+1}(t^2+d^2)^{-1}\,dt$，减去半径为 $e$ 的版本得到 $(e^2-d^2)n^{-4}+O_{d,e}(n^{-5})$。由固定等差数列的素数定理，
+
+$$
+P_d(x)-P_e(x)=\frac{e^2-d^2}{12x^3}+o_{d,e}(x^{-3}).
+$$
+
+固定 $d>0$，置 $E_d(x)=P_d(x)-1/(4x)$。单独取下界 $E_d(x)\ge-Cx^{-3/2}\log^2(2x)$ 或上界 $E_d(x)\le Cx^{-3/2}\log^2(2x)$，每个界对某个 $C>0$ 及所有充分大的实数 $x$ 成立，都等价于模八四个特征对应的本原 Dirichlet 函数的全部非平凡零点落在临界线上。参考柱上标签 21 的尾和等于 $2P_{\sqrt2}(x)$，而 $P_d(x)-P_{\sqrt2}(x)=O_d(x^{-3})$ 将每个界传递至半径 $d$。正向推导使用 [@thm-ou-ch03-imported-rh] 所引的冻结 Dirichlet 输入及固定模等差数列估计。三阶差可以测量射影读数留作自由变量的几何参数。[算术比较](https://github.com/the-omega-institute/trureturing-experiments/blob/90770dd66631fdb1f2a475ff0897f97b96dc7208/experiments/ch39-omega-research/replay/native-axis-order/chair-transverse-radius.md) · [原生标签与 Dirichlet 判据](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md) · [研究协作](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
 
 ### 五个固定的观测方向能恢复哪些旋转？ {#periodic-ou-five-fixed-angular-probes}
 

@@ -14,6 +14,21 @@ $$
 
 较大指标在 $j=M$ 处取得最大值。剩余的最优指标由 $\sqrt{2M^2+M}-M$ 两侧的可用整数给出。当 $\varepsilon>0$ 时，误差除以 $\varepsilon M$ 后趋于 $6-4\sqrt2$。 [锐网格拟合与插值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291363765)
 
+## 用三个固定门地址标定正交可加钟 {#ou-native-prescribed-orthogonal-legs}
+
+《量子几何》§38.18 将地址 $30030$、$14$、$910$ 分别赋给旋子 $r=(1+i+j+k)/2$、$s=(1+i-j-k)/2$、$sr=(1+i-j+k)/2$ 的共轭作用。故一步直达与两步折行到达同一个带符号终点。 `ARGUED` 允许改变实单位初态时，每一对给定锐角 $0<a,b<\pi/2$ 都能成为这组地址产生的精确直角的两条腿。
+
+写初态为 $Q=w+X$，在 $(k,i,j)$ 坐标中表示 $X$，并取 $D_1=1-\cos a$、$D_2=1-\cos b$。把三个内积移回初始标架，所用的共轭轴依次为 $(1,1,1)/\sqrt3$、$(1,-1,-1)/\sqrt3$、$(1,1,-1)/\sqrt3$。第二根轴来自 $r^{-1}sr$。每项内积的亏量是 $X$ 到相应轴的距离平方的 $3/2$ 倍。置 $X=(\ell,(m+z)/\sqrt2,(m-z)/\sqrt2)$，并记 $p=-\sqrt{2/3}\ell+m/\sqrt3$、$q=\sqrt{2/3}\ell+m/\sqrt3$。前两项亏量分别为 $3(p^2+z^2)/2$ 和 $3(q^2+z^2)/2$。记 $N=\|X\|^2$，直达亏量为 $D_3$，则
+$$
+N=\frac98(p^2+q^2)+\frac34pq+z^2,\qquad
+D_3=\frac32\left[N-\left(\frac{\ell}{\sqrt3}+\sqrt{\frac23}z\right)^2\right].
+$$
+直角条件是 $E=D_1+D_2-D_3=D_1D_2$。在 $z=0$ 时有 $E=-3pq/2$。固定 $p^2+z^2=2D_1/3$ 和 $q^2+z^2=2D_2/3$，从 $z=0$、$p<0<q$ 开始。把 $z$ 降至 $-\sqrt{2\min(D_1,D_2)/3}$，让较小的平方根过零换号，再把 $z$ 升回零。另一平方根保留起始分支，两亏量相等时也如此。全过程都有 $q-p\ge0$，因此 $\ell z\le0$。
+
+初值 $E=\sqrt{D_1D_2}>D_1D_2$。初始平方范数 $N=3(D_1+D_2)/4-\sqrt{D_1D_2}/2$ 至多为 $\max(D_1,D_2)<1$。除以该最大值后，只需对 $h=\sqrt{\min(D_1,D_2)/\max(D_1,D_2)}\in[0,1]$ 使用 $3(1+h^2)/4-h/2\le1$。若路径一直留在单位球内，终值为 $E=-\sqrt{D_1D_2}$。若先到达 $N=1$，平方范数公式给出 $1\le D_1+D_2-2z^2$，故 $z^2<1/2$，且 $\ell^2\le1$。由 $\ell z\le0$ 可知直达轴向分量的平方至多为 $1/3$。此时 $D_3\ge1$，从而 $E\le D_1+D_2-1<D_1D_2$。连续性保证在 $N<1$ 时取得所需直角，取 $w=\sqrt{1-N}$ 即得到实单位初态。
+
+因此，若各初态共用一种仅依赖弧角的非负标量读数，且每个这样的直角都严格可加，这组固定门地址已覆盖每一对正的对数长度。取 $x=-\log\cos a$ 后，正交拼接变成普通加法。非负可加函数单调，其有理倍数决定实数取值，故标量钟只能是 $Kx$，其中 $K\ge0$。以零点纵坐标标定时，由引入的临界线定理 [@thm-ou-ch03-imported-rh] 将相应的非平凡零点写成 $1/2+i\gamma$，取 $a,b$ 为这些零点的凯莱角。全范围唯一性使用的是上面构造的实初态族。固有时间和标架输运各有自己的读出。
+
 ## 有限范围内的常速钟 {#ou-clock-constant-speed-band}
 
 `ARGUED` 若角速率为常数 $v>0$，对数坐标下的用时是 $f(x)=\arccos(e^{-x})/v$。由严格凹性，$x+y\le L$ 上的一致拼接缺陷恰为 $\varepsilon_L=2f(L/2)-f(L)$。这类凹读数的两点拟合目标随较大坐标 $y$ 递增，故在 $y=L$ 处取最大值。最优斜率为 $K=f'(x_*)$，其中 $x_*$ 是 $(L+x_*)f'(x_*)=f(x_*)+f(L)$ 的唯一解。残差在 $x_*$ 和 $L$ 取得符号相反的两个极值。
@@ -26,8 +41,34 @@ $$
 
 代入 $x=tL$ 并展开 $\arccos(e^{-x})$，首项目标是 $(\sqrt t-t)/(1+t)$，在 $t=s^2$ 取得非退化最大值。该处的第一修正项系数为 $s^2/12$。又因 $\varepsilon_L\sim s\sqrt{2L}/v$，故 $E_L/\varepsilon_L$ 趋于二分之一。 [取等斜率与渐近系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910)
 
+## 未知噪声律下的参考读数 {#ou-orthogonal-unknown-noise-reference}
+
+零增量参考将带符号弧段比较扩展到噪声律未知的仪器。见[高斯仪器的参考钟](appendix-a-two-shape-tangent-clocks.md#ou-orthogonal-variance-reference-clock)。
+
+`ARGUED` 沿用带符号的一段和两正交段制备，设腿长为 $\ell_1,\ell_2>0$，异号概率为 $0<q\le1$。一段信号 $X_1$ 在 $\pm\epsilon(\ell_1+\ell_2)$ 等权取值。两腿信号 $X_2$ 把总质量 $1-q$ 平分给这两点，把总质量 $q$ 平分给 $\pm\epsilon(\ell_1-\ell_2)$，重合点的质量相加。每项实验中，$n$ 个信号读数的独立噪声及 $m$ 个独立的零增量参考读数服从同一未知对称律 $\nu$，其二阶矩至多为 $V>0$。两个假设各自在容许的仪器律上取最坏误判概率。记允许随机化的检验所能达到的最小最大误判率为 $R_{n,m}(\epsilon)$。
+
+当 $\epsilon$ 足够小且 $n,m$ 均为正时，存在仅依赖于固定制备及 $V$ 的常数 $c,C>0$，使
+$$
+\frac14e^{-C\epsilon^4\min(n,m)}
+\le R_{n,m}(\epsilon)
+\le \min\left(\frac12,\exp\left[-\frac{c\epsilon^4}{1/n+1/m}\right]\right).
+$$
+
+取 $t=1/\sqrt V$。对服从 $\nu$ 的 $Z$，余弦均值 $\phi_\nu(t)$ 至少为 $1-t^2\mathbb E Z^2/2\ge1/2$。记 $f_j=\mathbb E\cos(tX_j)$，则 $f_2-f_1=2q\ell_1\ell_2t^2\epsilon^2+O(\epsilon^4)$，信号的余弦均值为 $\phi_\nu(t)f_j$。从信号的余弦样本均值中减去参考的余弦样本均值乘 $(f_1+f_2)/2$。所得统计量在两假设下的期望异号，且其绝对值至少为 $(f_2-f_1)/4$。对独立有界读数应用 Hoeffding 不等式即得上界。
+
+求下界时，以 $G$ 表示方差为 $V/2$ 的高斯量，以 $p_j$ 表示 $G+X_j$ 的密度。两假设共用仪器律 $G$ 时，只有 $n$ 个信号读数携带判别信息。另一对实验分别用 $G+X_2'$ 与 $G+X_1'$ 作仪器律，其中撇号表示独立副本。$\epsilon$ 足够小时两律都合规，两次实验的信号律为同一个卷积，只有 $m$ 个参考读数携带判别信息。令 $g$ 为 $G$ 的密度，$\sigma^2=V/2$，当 $\epsilon>0$ 时令 $W_j=X_j/\epsilon$。取独立副本 $W_j'$ 得
+$$
+\int (p_j/g-1)^2g
+=\mathbb E\exp(\epsilon^2W_jW_j'/\sigma^2)-1
+=O(\epsilon^4).
+$$
+中心化使线性项消失，Jensen 不等式给出 $p_j/g$ 的下界 $\exp(-\epsilon^2\mathbb E W_j^2/(2\sigma^2))$。因此 $D_{\mathrm{KL}}(p_1\Vert p_2)\le\int(p_1-p_2)^2/p_2=O(\epsilon^4)$。用 KL 散度的可加性及检验下界 $\max(\text{两种误判率})\ge e^{-D_{\mathrm{KL}}}/4$，选携带信息的一批较少的实验即得下界。
+
+若任意一批缺失，在充分小的 $\epsilon$ 下上述构造使可观测律完全相同，误判率为 $1/2$。当 $\epsilon\to0$ 时，一致可分辨的充要条件是 $\epsilon^4\min(n,m)\to\infty$。以 [@thm-ou-ch03-imported-rh] 的冻结 RH 为输入，实际零点高度 $\gamma$ 给出 $\epsilon=2\arctan(1/(2\gamma))\asymp\gamma^{-1}$。在此制备下，达到固定且充分小的目标误判率需要两批都达到 $\gamma^4$ 的读数阶。
+
 ## 正交绕行的钟差、单增益与重构阈值
 
+<a id="mirror-arc-orthogonal-octant-clock-matching"></a>
 <a id="schedule-orthogonal-octant-clock-matching"></a>
 
 **在 $S^3$ 上，直接走一个正交弧段与经另一个方向走两个正交弧段，何时能在同一终点对时？** `MODEL` 取超静态时空 $ds^2=-dt^2+R^2d\Omega_3^2$，光速为一。在单位旋子坐标中令 $p=1,\ q=i,\ m=j$。比较直达 $p\to q$ 与绕行 $p\to m\to q$，各腿均沿短大圆弧。每一腿连接内积为零的两点，长 $L=\pi R/2$；绕行在 $m$ 处的两切向也正交。这里的端点互相正交。两钟从同一事件出发，在坐标时间 $T$ 时抵达 $q$。允许原地等待和理想瞬时变速，沿导轨单向行进，速限为 $0<w\le1$。
@@ -39,6 +80,67 @@ $$
 这是直达钟的最大损失至少等于绕行钟的最小损失。允许光速段、取 $w=1$ 时，阈值是 $T\ge5L/2$，等号需要直达路线包含一段零固有时的光速运动。
 
 纯类时例子可取 $T=10L/3,\ w=12/13$。绕行全程用 $3/5$，直达先等 $9L/4$，再用 $12/13$ 走完，两钟读数都为 $8L/3$。若另按空间圆度规平行输运一个初始指向 $i$ 的单位矢量，则直达后指向 $-1$，经 $j$ 后指向 $-j$。两终端指针的欧氏距离为 $\sqrt2$，初始指向 $k$ 的指针则在两路均保持 $k$。这样就能在相同起讫事件和相同固有时下，逐一指定能区分路线的观测方向。
+
+<a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
+
+**对[同钟面的正交弧](#mirror-arc-orthogonal-octant-clock-matching)，能否给出一种两路完全相同的输运，又给出另一个可分辨方位的相位读数？** `MODEL` 在 $S^3=SU(2)$ 上固定左不变标架，写 $\omega=x^{-1}dx$。矩阵指针按 $dU=-\omega U$ 输运；另一个可标定的标量相位探针只积分选定方向 $a$ 的实一形式 $\alpha_a=\langle a,\omega\rangle$。对所有从 $p=1$ 到 $q=i$ 的路线，第一种输运都是 $q^{-1}p=-i$，由直接微分 $x^{-1}p$ 可得。
+
+`ARGUED` 一条大圆弧 $x=x_0\exp(un)$ 有 $\omega=n\,du$。直达路的生成方向是 $i$，经 $m=j\cos\phi+k\sin\phi$ 绕行的两段生成方向是 $m$ 和 $-mi$，各段参数长均为 $\pi/2$。先走绕行再反走直达，分量积分组成的矢量为
+
+$$
+V=\oint\omega=\frac{\pi}{2}\bigl[-i+(\cos\phi-\sin\phi)j+(\sin\phi+\cos\phi)k\bigr].
+$$
+
+沿 $i$ 的积分恒为 $-\pi/2$。分别沿 $j,k$ 读取标量探针的相位 $e^{i\lambda V_j}$、$e^{i\lambda V_k}$，在 $0<\lambda<\sqrt2$ 时两个主辐角都能唯一解包。由 $\cos\phi=(V_j+V_k)/\pi$ 和 $\sin\phi=(V_k-V_j)/\pi$ 即可恢复中点方位。
+
+这里完整联络服从 $d\omega+\omega\wedge\omega=0$。对两个左不变向量场 $X,Y$，标量分量却有 $d\alpha_a(X,Y)=-\langle a,[X,Y]\rangle$，取括号在固定标架中的分量。选定标架并读取一种标量联络，是明确另加的测量操作。它与先完成矩阵输运再看终点指针，给出两种可分别检验的预言。
+
+<a id="mirror-arc-octant-spin-connection-strength"></a>
+
+**对同一组[正交弧段](#mirror-arc-orthogonal-projected-maurer-cartan-phase)，若能改变指针服从的联络，闭路回指会怎样变化？** `MODEL` 写 $\omega=x^{-1}dx$，固定左不变标架，取自旋联络 $A_t=t\omega$，$t\in\mathbb R$ 为标定参数。其曲率为 $t(t-1)\omega\wedge\omega$。在切向量的伴随表示中，左不变场满足 $\nabla_XY=t[X,Y]$，故 $t=1/2$ 给出双不变圆度规的 Levi–Civita 联络。
+
+`ARGUED` 比较 $1\to i$ 和 $1\to j\to i$，用直达输运的逆标定绕行。三腿的正向生成元分别为 $i,j,k$，弧参数长都是 $\pi/2$。记 $c=\cos(\pi t/2),\ s=\sin(\pi t/2)$，则自旋闭路及半迹为
+
+$$
+W_t=(c+si)(c-sk)(c-sj),\qquad \tfrac12\operatorname{tr}W_t=c^3+s^3.
+$$
+
+将 $j$ 绕 $i$ 轴转动只会共轭这一闭路，故半迹与中点方位无关。在 $0\le t\le1$ 上，$t$ 和 $1-t$ 的半迹相同，唯一最小值 $1/\sqrt2$ 出现在 $t=1/2$，对应矢量指针转过 $\pi/2$。
+
+矢量输运使所有指针方向复原，当且仅当 $|c^3+s^3|=1$。沿旋转轴的指针在任意 $t$ 下都复原。由 $|c|^3+|s|^3\le1$ 且等号要求 $cs=0$，可知恰为整数 $t$。其中 $t\equiv0,1\pmod4$ 给出 $W_t=+1$，而 $t\equiv2,3\pmod4$ 给出 $W_t=-1$。例如 $t=4$ 时这整个旋转方位族的自旋闭路都回到 $+1$，但该联络的曲率非零。由一类回路推断整个几何，还取决于能检验哪些形状的回路。
+
+<a id="mirror-arc-orthogonal-four-native-detour-azimuths"></a>
+
+**两步[正交绕行](#mirror-arc-orthogonal-octant-clock-matching)若都能与直达路对时，终点的指针能看出中途到底有多少种方向吗？** `MODEL` 固定 $p=1,q=i$，在与两者正交的圆中取 $m(\phi)=j\cos\phi+k\sin\phi$。二十四个带符号的赫维茨标签里，此圆上恰有 $\pm j,\pm k$。比较两种制备：均匀选这四个中点，或在整圆均匀选方位。每趟选定一次中点，沿同一绕行输运多枚自旋指针，输入的布洛赫矢量都为 $i$。在终点用直达输运的逆作标定，输出指向 $-m(\phi)$。在以 $i$ 为极轴的基底中，这是方位 $\phi+\pi$ 的赤道纯态。
+
+`ARGUED` $h$ 枚指针的联合密度矩阵中，比特串 $a,b$ 的矩阵元含相位 $e^{i(|a|-|b|)(\phi+\pi)}$，其中 $|a|$ 为一的个数。四个等分方位与连续圆平均在一至三阶傅里叶谐波上全都为零，所以 $h\le3$ 时，任何终点联合测量都给出相同分布。$h=4$ 时，两种平均态相减为
+
+$$
+\rho_{\rm native}-\rho_{\rm circle}
+=\frac{|0000\rangle\langle1111|+|1111\rangle\langle0000|}{16}.
+$$
+
+迹距离为 $1/16$，等先验的一次最优判别正确率为 $17/32$。在这两个比特串的对称和反对称叠加上作投影即可达到。若每枚指针各自重新抽方向，终点态是同一个单枚平均态的张量积，任意份数都给出相同统计。四枚的门槛对应同一方向驱动、同一初始极化的制备。
+
+<a id="mirror-arc-orthogonal-two-entangled-detour-probes"></a>
+
+**把[固定极化的指针](#mirror-arc-orthogonal-four-native-detour-azimuths)换成两枚能联合制备的自旋，同一个中点方向能留下多强的终点差异？** `MODEL` 保留直达路逆输运标定。绕行相对直达路的布洛赫输运为绕赤道轴的一次四分之一转，转轴方位 $\theta$ 比中点方位相差固定的四分之一周。取相应基底使四个原生轴的 $e^{4i\theta}=1$。自旋提升可选为
+
+$$
+U_\theta=\frac{I-i(e^{-i\theta}|0\rangle\langle1|+e^{i\theta}|1\rangle\langle0|)}{\sqrt2}.
+$$
+
+两枚指针并行经过同一未知中点的输运，可另携外部参照。每种转轴只施加它自己的酉共轭，整体符号不影响概率。
+
+`ARGUED` 对一枚指针的任意输入，共轭至多含第二谐波，四点与整圆平均始终相同。对两枚，只有正负第四谐波保留下两种平均的差。令 $A=|00\rangle\langle11|$，原生减整圆的输出通道差为 $\Delta(X)=(AXA+A^\dagger X A^\dagger)/4$，有参照时各因子在参照上作用为恒等。把输入密度矩阵按两枚指针分块，输出差的迹范数为 $\|X_{11,00}\|_1/2$。正性给出 $\|X_{11,00}\|_1\le\sqrt{p_{11}p_{00}}\le1/2$，其中 $p_{aa}=\operatorname{tr}X_{aa,aa}$。故可达最大迹距离为 $1/8$，等先验最优正确率为 $9/16$。用 $(|00\rangle+|11\rangle)/\sqrt2$ 制备两枚指针即可达到。这个门槛衡量允许选择输入及终点联合测量的两次并行输运。
+
+<a id="mirror-arc-orthogonal-repeated-turn-query-limit"></a>
+
+**若可以重复输运同一枚指针，并在两次输运间调整它，多久能分辨离散绕行方位？** `MODEL` 沿用[正交绕行的自旋算符](#mirror-arc-orthogonal-two-entangled-detour-probes)，令同一趟实验的全部输运共用 $\theta$。比较已对准参照的 $2r$ 个等分方位和整圆均匀分布，$r\ge1$；原生四方位对应 $r=2$。每次调用都是普通正向输运。可以带辅助系统、作中途测量，并根据已有记录选取与未知角无关的控制。
+
+`ARGUED` 将中途测量保留在辅助寄存器中，末端再读。经过 $k$ 次后振幅的方位傅里叶次数至多为 $k$，输出密度矩阵至多为 $2k$。当 $k<r$ 时，两种方位平均对这些谐波全都相同。在 $k=r$ 时，分辨信息只来自正负 $2r$ 阶，分别由振幅中全取升算符或全取降算符的极端历史配对产生。把这两条历史各自的公共系数 $(-i)^r2^{-r/2}$ 提出，剩余向量记为 $u_+,u_-$。它们的模方分别至多为第一次输入处两种相反极化的概率，因为后续算符与控制均不增加范数。于是输出差为 $2^{-r}(|u_+\rangle\langle u_-|+|u_-\rangle\langle u_+|)$，迹距离至多为 $2^{-r-1}$。
+
+以 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 开始，相邻两次输运之间翻转比特。这样两条极端历史的模都为 $1/\sqrt2$，末端正交，达到上界。等先验最佳正确率是 $1/2+2^{-r-2}$。对四个赫维茨中点，两次输运加一次中途翻转就有 $9/16$ 的正确率，可与两枚并行指针的结果直接比较。
 
 <a id="schedule-arc-relative-detour-finite-order-trigram"></a>
 
