@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "62fa73c32c7791f376b5f423df539f8b7d4fcae6",
-  "pinned_at": "2026-12-03T02:20:41Z",
+  "commit": "e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c",
+  "pinned_at": "2026-12-03T05:19:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1513,13 +1513,39 @@
       "line": 308,
       "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.bestAnchoredAmplification_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:dcbcb39ab0d44c135067e5ab34f0e2a7211aa0a392696468ae4c87f8e688b294",
+      "line": 534,
+      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
       "kind": "theorem",
-      "statement_id": "sha256:644f5bbf2b90e155470cf550f0a066e90d30c6d135776720da5ead60fc836838",
+      "statement_id": "sha256:dcbcb39ab0d44c135067e5ab34f0e2a7211aa0a392696468ae4c87f8e688b294",
       "line": 502,
       "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.eventually_lower_of_bounded_polynomial",
+      "kind": "theorem",
+      "statement_id": "sha256:a8adcde881f4333a49563f6f151bef2f0f7fd482f5e0c5cd4905c1c440156e89",
+      "line": 668,
+      "signature": "theorem eventually_lower_of_bounded_polynomial (n : ℕ) (P : ℝ[X]) (hdeg : P.natDegree ≤ n+2) (hlinear : P.coeff 1 = 0) (hbounded : ∀ x ∈ Icc (0:ℝ) 1, |P.eval x| ≤ 1) (ε : ℝ) (hε : 0 < ε) : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), ∀ z : Fin (n+1) → ℝ, (∀ j, z j ∈ Ioc (0:ℝ) 1) → Function.Injective z → ((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * |P.coeff (n+2)| - ε ≤ t ^ (n+2) * ‖(samplingMatrix z t)⁻¹‖",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1530,7 +1556,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.inverse_norm_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:a5954d048aae6e6aa14a4582246168612491933cb766167eb4ea138c9b2c1421",
+      "statement_id": "sha256:a8adcde881f4333a49563f6f151bef2f0f7fd482f5e0c5cd4905c1c440156e89",
       "line": 490,
       "signature": "theorem inverse_norm_tendsto {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, z i ∈ Ioc (0 : ℝ) 1) (hinj : Function.Injective z) : 0 < ‖limitingMatrix z‖ ∧ Tendsto (fun t : ℝ => t ^ (n + 2) * ‖(samplingMatrix z t)⁻¹‖) (𝓝[>] (0 : ℝ)) (𝓝 ‖limitingMatrix z‖) ∧ ‖limitingMatrix z‖ = ((n + 2).choose ((n + 2) / 2) : ℝ) / moment (n + 2) * (|∑ i, relativeDepthWeight z i| + ∑ i, |relativeDepthWeight z i|)",
       "axioms": [
@@ -1543,7 +1569,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.limitingMatrix_rank",
       "kind": "theorem",
-      "statement_id": "sha256:a5954d048aae6e6aa14a4582246168612491933cb766167eb4ea138c9b2c1421",
+      "statement_id": "sha256:a8adcde881f4333a49563f6f151bef2f0f7fd482f5e0c5cd4905c1c440156e89",
       "line": 444,
       "signature": "theorem limitingMatrix_rank {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, 0 < z i) (hinj : Function.Injective z) : (limitingMatrix z).rank = 1",
       "axioms": [
@@ -1556,7 +1582,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.scaled_inverse_tendsto",
       "kind": "theorem",
-      "statement_id": "sha256:a5954d048aae6e6aa14a4582246168612491933cb766167eb4ea138c9b2c1421",
+      "statement_id": "sha256:a8adcde881f4333a49563f6f151bef2f0f7fd482f5e0c5cd4905c1c440156e89",
       "line": 383,
       "signature": "theorem scaled_inverse_tendsto {n : ℕ} {z : Fin (n + 1) → ℝ} (hz : ∀ i, z i ∈ Ioc (0 : ℝ) 1) (hinj : Function.Injective z) : Tendsto (fun t : ℝ => t ^ (n + 2) • (samplingMatrix z t)⁻¹) (𝓝[>] (0 : ℝ)) (𝓝 (limitingMatrix z))",
       "axioms": [
@@ -1737,11 +1763,37 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.kernel_even_unique_root": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.kernel_even_unique_root",
+      "kind": "theorem",
+      "statement_id": "sha256:590f29dd927221b734e02aa0d5a7537bbaf30f79dc0526e954b63b855c6cfceb",
+      "line": 847,
+      "signature": "theorem kernel_even_unique_root (n : ℕ) (hn : Even n) (hnPos : 0 < n) : ∃! b : ℝ, b ∈ Ioo 0 1 ∧ iteratedDeriv n D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.kernel b = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddGridAsymptotic.threshold_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:590f29dd927221b734e02aa0d5a7537bbaf30f79dc0526e954b63b855c6cfceb",
+      "line": 886,
+      "signature": "theorem threshold_asymptotic : Tendsto (fun n : ℕ => (n : ℝ) * (threshold n - 1 / 2) - (5 / 8 : ℝ) * Real.log n) (atTop ⊓ 𝓟 {n : ℕ | Even n}) (𝓝 (Real.log (16 * Real.sqrt (2 * Real.pi)) / 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth.singular_grid_ending_at_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanOddLastDepth.singular_grid_ending_at_iff",
       "kind": "theorem",
-      "statement_id": "sha256:fc5b86079e166d294e6f0e09cb8709826cdec214bc7aab1445811ddceb2ddc45",
+      "statement_id": "sha256:f687e0faa9aae2f74d5f10d8c848f6b1b24fe4273a21daca6ab864231a2acf49",
       "line": 176,
       "signature": "theorem singular_grid_ending_at_iff {n : ℕ} (hn : Even n) (hnPos : 0 < n) {b : ℝ} (hb : b ∈ Ioo (0 : ℝ) 1) : let D (s : Finset ℝ)",
       "axioms": [
@@ -1780,25 +1832,40 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
       "kind": "theorem",
-      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
+      "statement_id": "sha256:bba59b562a023d01667618a025a6cca8337b5eef0c30aab06334cecacc1b2b3b",
       "line": 817,
-      "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)"
+      "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one",
       "kind": "theorem",
-      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
+      "statement_id": "sha256:bba59b562a023d01667618a025a6cca8337b5eef0c30aab06334cecacc1b2b3b",
       "line": 786,
-      "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v"
+      "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_injective_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_injective_iff",
       "kind": "theorem",
-      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
+      "statement_id": "sha256:bba59b562a023d01667618a025a6cca8337b5eef0c30aab06334cecacc1b2b3b",
       "line": 758,
-      "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0"
+      "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup",
@@ -14712,6 +14779,32 @@
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
     },
+    "D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.three_clock_uniform_stability": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.FiniteRateDelayStability.three_clock_uniform_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:6fce0ca4546a1283b59987a919408596d4287557838aff1d7c61d73490201505",
+      "line": 582,
+      "signature": "theorem three_clock_uniform_stability : ∃ C : ℝ, 0 < C ∧ ∀ (p q : Fin 64 → ℝ) (x y η : ℝ), (∑ i, p i) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → (∀ i, |mean p x (threeClockCommand i) - mean q y (threeClockCommand i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.LateRateDelayStability.exists_late_uniform_stable_schedule",
+      "kind": "theorem",
+      "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
+      "line": 301,
+      "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_pair": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_pair",
@@ -15033,6 +15126,19 @@
       "statement_id": "sha256:95df0b2e9cd6a9166d9e03a64e1ed098561d0595df17c3761f454a4958ae1450",
       "line": 236,
       "signature": "theorem paired_range : (∀ (g : Gate) (d : ℝ), (∀ x : Spin, paired g x = -2*dot (normal g) (pointer g x : Q)) ∧ ((∃ x : Spin, paired g x = d) ↔ d^2 ≤ (76/181)^2*((widthCode g:ℝ)/16))) ∧ (∀ g : Gate, widthCode g=0 ∨ widthCode g=8 ∨ widthCode g=16) ∧ (Finset.univ.filter (fun g : Gate => widthCode g=0)).card=16 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=8)).card=32 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=16)).card=16",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat",
+      "name": "D5.S3.Geometry.UnitQuaternions.PrimeRotorTwoBeat.two_beat_sign_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:44dbd6641b4a1765b298e4dca40ac3e5693a8d2bd0c2ab766b959c3b963f6d12",
+      "line": 81,
+      "signature": "theorem two_beat_sign_readings (setting : Setting) (lift : Bool) : observe setting lift = (2, -48/25 * sign setting.forward, -3/5 * sign lift)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32300,6 +32406,14 @@
       "line": 45,
       "signature": "theorem abs_psi_sub_self_le_seven_eighths_of_five_thousand_le (hRH : RiemannHypothesis) {x : ℝ} (hx : 5000 ≤ x) : SchoenfeldPsiBound x"
     },
+    "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths": {
+      "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount",
+      "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths",
+      "kind": "theorem",
+      "statement_id": "sha256:20615ccf41f35d60856a1b75ce0cc09e1a669d20f7b7954df5aece8bbd7cdaf6",
+      "line": 33,
+      "signature": "theorem weightedZeroCountingFunction_le_sixteen_fifths (hRH : RiemannHypothesis) {t : ℝ} (ht : 6 ≤ t) : (weightedZeroCountingFunction t : ℝ) ≤ (16 / 5) * t * Real.log t + (11 / 5) * t"
+    },
     "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation.mem_criticalStrip_of_isNontrivialZetaZero": {
       "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation",
       "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.mem_criticalStrip_of_isNontrivialZetaZero",
@@ -33169,6 +33283,14 @@
       "line": 82,
       "signature": "theorem li_curvature_criterion_without_herglotz (c : ℤ → ℂ) (L : ℕ → ℝ) (normalized : c 0 = 1) (liCriterion : RiemannHypothesis ↔ ∀ n, 0 ≤ L n) (zeroValue : L 0 = 0) (firstNonnegative : 0 ≤ L 1) (recurrence : ∀ n, 1 ≤ n → L (n + 1) - 2 * L n + L (n - 1) = 2 * L 1 * (c n).re) (rhFourierRepresentation : RiemannHypothesis → ∃ μ : Measure Circle, IsProbabilityMeasure μ ∧ ∀ n, c n = circleMoment μ n) : RiemannHypothesis ↔ ∀ N : ℕ, (toeplitzMatrix c N).PosSemidef"
     },
+    "D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional": {
+      "module": "D5/S3/Weil/Separator/UnconditionalExplicitFormula",
+      "name": "D5.S3.Weil.Separator.UnconditionalExplicitFormula.explicitFormula_unconditional",
+      "kind": "theorem",
+      "statement_id": "sha256:34072176757931dd29476f494af8cef0afcb6952713b54fc67bd82a701a10864",
+      "line": 48,
+      "signature": "theorem explicitFormula_unconditional (Z : ZeroData) (g : WeilTestFunction) : zeroSum Z g (symmetricConvergent_of_zeroData Z g) = poleTerm g - primeTerm g + archimedeanTerm g (archimedeanConvergent_of_weilTestFunction g)"
+    },
     "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation.even_weilTestFunction_finite_interpolation_unit_support": {
       "module": "D5/S3/Weil/TestFunctions/EvenTestFunctionFiniteInterpolation",
       "name": "D5.S3.Weil.TestFunctions.EvenTestFunctionFiniteInterpolation.even_weilTestFunction_finite_interpolation_unit_support",
@@ -33430,6 +33552,14 @@
       "statement_id": "sha256:9c780899125212184ffb4b36258561f0ff193a6290f347dfc54006ba367e06f6",
       "line": 572,
       "signature": "theorem actual_cutoff_landau_envelope (rh : RiemannHypothesis) : ∃ C : ℝ, 0 < C ∧ ∀ V t : ℝ, 1 < V → 0 < |t| → ‖∑ j ∈ positiveCutoff rh V, (zeroMult j.val : ℂ) * phase (ordinate j) t‖ ≤ let expFrequency"
+    },
+    "D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series": {
+      "module": "D5/S3/Weil/ZetaGamma/GammaSeries",
+      "name": "Zeta23.DigammaSeries.hasSum_digamma_series",
+      "kind": "theorem",
+      "statement_id": "sha256:bf6af6883c37e9d708451e22208c6b0530819ccecc37c375f7ae99025df80c7b",
+      "line": 357,
+      "signature": "theorem hasSum_digamma_series {z : ℂ} (hz : z ∈ Complex.integerComplement) : HasSum (fun n : ℕ => 1 / ((n : ℂ) + 1) - 1 / (z + n + 1)) (Complex.digamma z + (Real.eulerMascheroniConstant : ℂ) + 1 / z)"
     },
     "D5/S3/Weil/ZetaLinear/FullRankInertiaPullback.inertia_conj_eq_of_rightInverse": {
       "module": "D5/S3/Weil/ZetaLinear/FullRankInertiaPullback",

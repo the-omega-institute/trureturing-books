@@ -1229,6 +1229,268 @@ def verify_coherent_queries(p_two, p_lower):
     print("Four-call mean only, prime-weighted supremal residue gap:", weighted.str(16))
 
 
+def verify_axis_drift(p_two, p_lower):
+    """Compare pairwise angle promises, native axes and four-call weights."""
+    from itertools import combinations_with_replacement
+
+    lo, hi = Fraction(1, 5), Fraction(1, 2)
+
+    def pair_extrema(t):
+        u = Fraction(7)/(8+5*t) if t > 0 else Fraction(0)
+        corners = [y-u*(1-y)*d for y in (lo, hi) for d in (t, 1)]
+        return min(corners), max(corners)
+
+    assert pair_extrema(1) == (Fraction(-3, 13), Fraction(3, 13))
+    assert pair_extrema(hi) == (Fraction(-1, 3), Fraction(1, 3))
+    assert pair_extrema(0) == (lo, hi)
+    assert Fraction(1, 2)**7 < Fraction(1, 100) < Fraction(1, 2)**6
+
+    # Each four-call amplitude is affine separately in the two dot products.
+    # At each rectangular corner it is a quadratic in the common fidelity.
+    def four_call_extrema(mean, correlation):
+        values = []
+        for d, e in combinations_with_replacement((hi, 1), 2):
+            quadratic = 1+mean*(d+e)+correlation*d*e
+            linear = -mean*(d+e)-2*correlation*d*e
+            constant = correlation*d*e
+            vertex = -linear/(2*quadratic)
+            for y in (lo, hi, vertex):
+                if lo <= y <= hi:
+                    values.append((quadratic*y+linear)*y+constant)
+        return min(values), max(values)
+
+    assert four_call_extrema(Fraction(191, 329), Fraction(89, 329)) == (
+        Fraction(-9, 329), Fraction(641, 5264))
+    assert four_call_extrema(Fraction(45, 62), Fraction(14, 31)) == (
+        Fraction(-4337, 142352), Fraction(3, 31))
+    assert Fraction(9, 961) < Fraction(1, 100) < Fraction(641, 5264)**2
+    body_axes = {tuple((1 if q[0] > 0 else -1)*x for x in q[1:])
+                 for q in native_seed_outputs() if abs(q[0]) == 1}
+    assert len(body_axes) == 8
+    dots = {Fraction(sum(x*y for x, y in zip(u, v)), 3) for u in body_axes for v in body_axes}
+    assert dots == {-1, Fraction(-1, 3), Fraction(1, 3), 1}
+    # Unit lifts of the eight native massive outputs. Individual and
+    # pairwise squared fidelities can lose the sign of a triple overlap.
+    outputs = {tuple(Fraction((1 if q[0] > 0 else -1)*v, 2) for v in q)
+               for q in native_seed_outputs() if abs(q[0]) == 1}
+    q = (hi, hi, hi, hi)
+    r = (hi, hi, hi, -hi)
+    s = (hi, -hi, -hi, -hi)
+    assert {q, r, s} <= outputs
+    for u, composition in ((r, 0), (s, 1)):
+        dot = sum(x*y for x, y in zip(q, u))
+        cyclic = q[0]*u[0]*dot
+        scalar = q[0]*u[0]-sum(x*y for x, y in zip(q[1:], u[1:]))
+        assert q[0]**2 == u[0]**2 == dot**2 == Fraction(1, 4)
+        assert 1+2*cyclic-(q[0]**2+u[0]**2+dot**2) == (hi if u == r else 0)
+        assert scalar**2 == 4*q[0]**2*u[0]**2-4*cyclic+dot**2 == composition
+    assert (hi**2-lo**2)/(1-lo**2) == Fraction(7, 32)
+    assert arb("0.01001474788647") < p_two/9 < arb("0.01001474788648")
+    assert p_lower/9 > arb("0.00998835680")
+    print("At a 60-degree axis limit, calibrated four-call false acceptance:", Fraction(9, 961))
+    print("Two-call mean only, prime-weighted residue gap at this limit:", (p_two/9).str(16))
+
+
+def verify_path_handedness(p_two, p_lower):
+    """Compare a native word with its mirror using exact doubled quaternions."""
+    from collections import Counter, deque
+    from math import gcd
+
+    identity = (2, 0, 0, 0)
+
+    def canonical(q):
+        return q if next(x for x in q if x) > 0 else tuple(-x for x in q)
+
+    def multiply(q, r):
+        a, b, c, d = q
+        e, f, g, h = r
+        twice = (a*e-b*f-c*g-d*h, a*f+b*e+c*h-d*g,
+                 a*g-b*h+c*e+d*f, a*h+b*g-c*f+d*e)
+        assert all(x % 2 == 0 for x in twice)
+        return canonical(tuple(x//2 for x in twice))
+
+    letters = sorted({canonical(q) for q in native_seed_outputs() if abs(q[0]) == 1})
+    assert len(letters) == 8
+    def next_letters(last, min_dot):
+        return [q for q in letters if sum(x*y for x, y in zip(last[1:], q[1:])) >= min_dot]
+
+    def step(state, q):
+        _, forward, reverse = state
+        return q, multiply(q, forward), multiply(reverse, q)
+
+    def mismatch(state):
+        _, forward, reverse = state
+        return forward[0]**2 != reverse[0]**2
+
+    def count_words(length, min_dot):
+        paths = Counter((q, q, q) for q in letters)
+        for _ in range(1, length):
+            extended = Counter()
+            for state, weight in paths.items():
+                for q in next_letters(state[0], min_dot):
+                    extended[step(state, q)] += weight
+            paths = extended
+        return sum(paths.values()), sum(n for state, n in paths.items() if mismatch(state))
+
+    assert count_words(3, -3) == (512, 48)
+    assert count_words(3, -1) == (392, 48)
+    assert count_words(3, 1) == (128, 0)
+    assert count_words(4, 1) == (512, 48)
+    u, v, w = (1, 1, 1, 1), (1, 1, 1, -1), (1, 1, -1, -1)
+    state = (u, identity, identity)
+    for q in (u, v, v, w):
+        state = step(state, q)
+    assert state[1:] == (identity, (0, 2, 0, 0))
+
+    # The same graph tracks forward and reverse projective products of a
+    # Markov word. Equal indegrees certify stationarity of the uniform law.
+    def reachable_graph(start, allowed):
+        distance = {start: 0}
+        indegrees = Counter()
+        todo = deque([start])
+        graph_period = 0
+        while todo:
+            state = todo.popleft()
+            depth = distance[state]+1
+            for q in allowed(state[0]):
+                target = step(state, q)
+                indegrees[target] += 1
+                if target not in distance:
+                    distance[target] = depth
+                    todo.append(target)
+                graph_period = gcd(graph_period, depth-distance[target])
+        return distance, indegrees, graph_period
+
+    distance, indegrees, graph_period = reachable_graph(
+        (u, identity, identity), lambda last: next_letters(last, 1))
+    assert len(distance) == 384 and set(indegrees.values()) == {4}
+    assert all((q, q, q) in distance for q in letters)
+    assert graph_period == 1
+    differing = [s for s in distance if mismatch(s)]
+    assert len(differing) == 48
+    assert all({f[0]**2, r[0]**2} == {0, 4} for _, f, r in differing)
+    assert (arb("0.00563329568613") < p_two/16 < arb("0.00563329568615"))
+    assert p_lower/16 > arb("0.00561845070")
+    print("Native walk stationary forward/reverse mismatch:", Fraction(len(differing), len(distance)))
+    print("Prime-weighted stationary mean absolute error from the Gram record:", (p_two/16).str(16))
+
+    # A signed cube isometry fixes the stationary fiber size. Each of the
+    # four possible preceding letters has exactly one predecessor per state.
+    assert set(Counter(state[0] for state in distance).values()) == {48}
+    assert set(Counter(state[0] for state in differing).values()) == {6}
+    predecessor_axes = {state: set() for state in distance}
+    for state in distance:
+        for target_axis in next_letters(state[0], 1):
+            predecessor_axes[step(state, target_axis)].add(state[0])
+    assert all(len(axes) == 4 for axes in predecessor_axes.values())
+
+    # Compare missing steps starting at +++. With no holds all eight
+    # vertices remain reachable, but no reversed endpoint pair disagrees.
+    def flips_only(last):
+        return [q for q in next_letters(last, 1) if q != last]
+
+    # Adjacent letters multiply to a coordinate half-turn. In each pair
+    # (first, second), reversing the order cycles its axis by the parity
+    # of the first sign triple. All paired starts in a flip-only word have
+    # the same parity, so reversal acts by one automorphism of the Klein four.
+    for first in letters:
+        parity = first[1]*first[2]*first[3]
+        for second in flips_only(first):
+            forward = multiply(second, first)
+            reverse = multiply(first, second)
+            assert forward[0] == reverse[0] == 0
+            axis = forward[1:].index(2)
+            assert reverse[1:].index(2) == (axis+parity) % 3
+
+    def face_with_holds(last):
+        return [q for q in next_letters(last, 1) if q[3] == last[3]]
+
+    for allowed, vertices, states, cycle, count in (
+        (flips_only, 8, 32, 2, 0), (face_with_holds, 4, 192, 1, 24),
+    ):
+        rows, inc, graph_cycle = reachable_graph((u, u, u), allowed)
+        assert len({s[0] for s in rows}) == vertices and len(rows) == states
+        assert set(inc) == set(rows) and set(inc.values()) == {3}
+        observed = sum(mismatch(s) for s in rows)
+        assert graph_cycle == cycle and observed == count
+        print(allowed.__name__, "vertices, product states, mismatches:",
+              len({s[0] for s in rows}), len(rows), observed)
+
+    # Appending a whole block of three identical letters preserves both
+    # projective products, including at every boundary of a Fibonacci tail.
+    assert all(multiply(multiply(q, q), q) == identity for q in letters)
+
+    # Decode each of 512 equal log-phase cells into one of the four-letter
+    # words. The seed is hidden from the observer who sees only the Gram data.
+    from collections import defaultdict
+    from itertools import combinations
+    starts = [(1, *signs) for signs in product((1, -1), repeat=3)]
+    groups = defaultdict(lambda: defaultdict(list))
+    for index in range(512):
+        start_index, moves = divmod(index, 64)
+        letters_used = [starts[start_index]]
+        state = (letters_used[0], letters_used[0], letters_used[0])
+        digits = (moves//16, moves//4 % 4, moves % 4)
+        for coordinate in digits:
+            q = list(letters_used[-1])
+            if coordinate:
+                q[coordinate] *= -1
+            letters_used.append(tuple(q))
+            state = step(state, tuple(q))
+        key = tuple(sum(x*y for x, y in zip(v, w))
+                    for v, w in combinations(letters_used, 2))
+        groups[key][state[1][0]**2].append(index)
+        i, j, k = digits
+        assert mismatch(state) == (j == 0 and i != 0 and k != 0 and i != k)
+    assert len(groups) == 15
+    ambiguous, = [fiber for fiber in groups.values() if len(fiber) > 1]
+    assert set(ambiguous) == {0, 4} and all(len(side) == 24 for side in ambiguous.values())
+
+    cuts = [floor_certified(5000*(period*j/512).exp()) for j in range(513)]
+    prefix = weight_prefix(cuts)
+    total, sample_size = prefix[cuts[-1]]
+    assert sample_size == 39578
+    weights, counts = [], []
+    for outcome in (0, 4):
+        indices = ambiguous[outcome]
+        weights.append(sum((prefix[cuts[j+1]][0]-prefix[cuts[j]][0] for j in indices), arb(0))/total)
+        counts.append(sum(prefix[cuts[j+1]][1]-prefix[cuts[j]][1] for j in indices))
+    assert counts == [1858, 1912]
+    assert arb("0.04536428862434") < weights[0] < arb("0.04536428862435")
+    assert arb("0.04633008797141") < weights[1] < arb("0.04633008797142")
+    print("Four-letter prime address, ambiguous counts and masses (zero, one):",
+          counts, *(v.str(16) for v in weights))
+
+    # Partial summation for the von Mangoldt mass. Each eta bounds
+    # |psi(v)-v|/v at the corresponding cut for every scale X >= 10^12.
+    scale = arb(10**12)
+    width = period/512
+    def allowance(j, k):
+        a, b = scale*(j*width).exp(), scale*(k*width).exp()
+        la, lb = a.log(), b.log()
+        # Endpoint discrepancies plus the exact integral of log²(v)/v^(3/2).
+        return constant*((3*la**2+8*la+16)/a.sqrt() - (lb**2+8*lb+16)/b.sqrt())
+
+    side_errors = [sum((allowance(j, j+1) for j in ambiguous[outcome]), arb(0))
+                   for outcome in (0, 4)]
+    runs = []
+    for j in sorted(ambiguous[0]+ambiguous[4]):
+        if runs and runs[-1][1] == j:
+            runs[-1][1] = j+1
+        else:
+            runs.append([j, j+1])
+    assert Counter(k-j for j, k in runs) == {1: 16, 2: 16}
+    joint_error = sum((allowance(j, k) for j, k in runs), arb(0))
+    center = 24*width
+    total_error = allowance(0, 512)
+    lower = (center-max(side_errors))/(period+total_error)
+    # The smaller mass is bounded above by half the joint mass.
+    upper = (center+min(*side_errors, joint_error/2))/(period-total_error)
+    assert arb("0.04380423660") < lower < upper < arb("0.04893515429")
+    print("All-scale frozen-RH enclosure for the hidden prime-address error:",
+          lower.str(16), upper.str(16))
+
+
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
@@ -1317,6 +1579,8 @@ def verify_hidden_reset():
     verify_shared_calibration(weights, both_lower, pair_lower)
     verify_spectral_residue(p_two, both_lower)
     verify_coherent_queries(p_two, both_lower)
+    verify_axis_drift(p_two, both_lower)
+    verify_path_handedness(p_two, both_lower)
 
 
 if __name__ == "__main__":

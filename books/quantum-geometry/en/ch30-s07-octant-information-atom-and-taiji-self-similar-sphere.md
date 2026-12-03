@@ -346,29 +346,45 @@ Rational arithmetic and spherical geometry give a comparison of the three recurs
 
    The cosine of their spherical distance is therefore at least $L^2/(L^2+1)$. The last two rays of the repeated pole corner attain equality. The maximum spherical diameter is exactly $\arccos(L^2/(L^2+1))$ radians, which also gives the root diameter $\pi/2$ at $L=0$. As the depth increases, the diameter is asymptotic to $\sqrt2/L$.
 
-   **An area bound for a single cell.** For integer vertex representatives $a,b,c$, put $d=\lvert\det[a,b,c]\rvert$ and let $E=4\pi A$ be the excess in radians. Multiply the numerator and denominator of the solid-angle formula by $\lVert a\rVert\lVert b\rVert\lVert c\rVert$. The resulting denominator $S$ is positive in the octant, so $E=2\arctan(d/S)$. [Solid-angle formula](#sec-ch30-octant-area-inverse)
+   **The largest spherical area at each depth.** Write $E=4\pi A$ for a cell's area on the unit sphere and $d=\lvert\det[a,b,c]\rvert$ for the absolute determinant of its integer vertex representatives. Multiplying the numerator and denominator of the solid-angle formula by the three norms gives $E=2\arctan(d/S)$ with the denominator below. [Solid-angle formula](#sec-ch30-octant-area-inverse)
 
    $$
-   \begin{aligned}
-   S={}&\lVert a\rVert\lVert b\rVert\lVert c\rVert
-   +(a\cdot b)\lVert c\rVert\\
-   &+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert .
-   \end{aligned}
+   S=\lVert a\rVert\lVert b\rVert\lVert c\rVert
+      +(a\cdot b)\lVert c\rVert+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert>0.
    $$
 
-   All coordinates are nonnegative. Replacing each norm in $S$ by that vector's largest coordinate gives the integer lower bound $B$. The five rows generate the second level by coordinate permutations. The first three arise from the first-level corner at $\mathbf e_1$, whose split rays are $(2,1,0),(2,1,1),(2,0,1)$. The last two arise from the first-level center, whose three split rays permute $(2,1,1)$.
+   From depth $4$ onward, exactly the three corners that repeatedly retain a coordinate pole attain the maximum. At $\mathbf e_1$ the representatives are $(1,0,0),(L,1,0),(L,0,1)$. These give $d=1$ and $S=(\sqrt{L^2+1}+L)^2$, so the maximum area is
 
-   | Vertex representatives $(a,b,c)$ | Count | $d$ | $B$ |
-   | --- | ---: | ---: | ---: |
-   | $(1,0,0),(2,1,0),(2,0,1)$ | 3 | 1 | 16 |
-   | $(2,1,0),(1,1,0),(2,1,1)$ | 6 | 1 | 21 |
-   | $(2,1,1),(2,0,1),(2,1,0)$ | 3 | 2 | 36 |
-   | $(0,1,1),(1,1,2),(1,2,1)$ | 3 | 2 | 21 |
-   | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | 4 | 38 |
+   $$
+   E_{\max}(L)=2\arctan\!\left(\frac{1}{(\sqrt{L^2+1}+L)^2}\right)
+      \sim \frac{1}{2L^2}.
+   $$
 
-   For example, the first row is the second-level corner that retains $\mathbf e_1$. Its three dot products are $2,4,2$ and the norms are $1,\sqrt5,\sqrt5$, giving $S=9+4\sqrt5$ and $d=1$. Its excess is $2\arctan(1/(9+4\sqrt5))$. The split ray $(2,1,0)$ has coordinate ratio $y/x=1/2$ and projects to $(2/3,1/3,0)$ on $x+y+z=1$. Here $1/2$ is a coordinate parameter. The whole cell covers the fraction $E/(4\pi)$ of the sphere.
+   The table gives one representative of the maximum at each of the first four depths. Coordinate permutations give all ties. At depth three the winning cells retain a vertex of the first-level center twice in succession and are slightly larger than the pole corners at that depth.
 
-   Each class in the table satisfies $S\ge B>8d$, so $0<E<2\arctan(1/8)<1/4<\pi/12$. Every deeper cell has positive area and lies inside a second-level cell, so the bound still holds. The second-level congruence modulo $127$ and the third-level matrix modulo $11$ can also be worked out explicitly. [Second-level calculation](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L330-L362) · [Third-level numerical table and matrix calculation](https://github.com/the-omega-institute/trureturing-books/blob/8eac6897946ff99ae159479c13887d793ed451a7/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L381-L392)
+   | Depth $L$ | Vertex representatives | Maximizers | Maximum $\tan(E/2)$ |
+   | ---: | --- | ---: | ---: |
+   | 0 | $(1,0,0),(0,1,0),(0,0,1)$ | 1 | $1$ |
+   | 1 | $(1,1,0),(1,0,1),(0,1,1)$ | 1 | $2/(5\sqrt2)$ |
+   | 2 | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | $4/(21\sqrt6)$ |
+   | 3 | $(0,1,1),(1,2,3),(1,3,2)$ | 3 | $2/(27\sqrt2+10\sqrt{14})$ |
+
+   To bound the area of deeper cells, take the plane $\ell(v)=1$ through the three integer representatives of a starting cell. Let $h$ be the distance of this plane from the origin and $m$ the minimum norm in the triangle. The three starting weights are $1$, so the projected area contracts by the formula above on this plane. The starting triangle has area $d/(2h)$ by the volume formula for its tetrahedron with the origin. The differential of radial projection $v\mapsto v/\lVert v\rVert$ projects tangent vectors orthogonally onto $v^\perp$ and divides them by $\lVert v\rVert$. These steps multiply areas by $h/\lVert v\rVert$ and $1/\lVert v\rVert^2$, giving density $h/\lVert v\rVert^3$. Thus after $s$ further splits each descendant has area at most $d/[2m^3(s+1)^2]$.
+
+   Four classes of depth-two cells accompany the three pole corners. The linear condition in the right column holds throughout the projected triangle. Cauchy–Schwarz gives $d/(2m^3)\le 1/\sqrt8$ in each class.
+
+   | Vertex representatives | $d$ | Condition on the projected triangle |
+   | --- | ---: | --- |
+   | $(2,1,0),(1,1,0),(2,1,1)$ | 1 | $x+y\ge2$ |
+   | $(2,1,1),(2,0,1),(2,1,0)$ | 2 | $x\ge2$ |
+   | $(0,1,1),(1,1,2),(1,2,1)$ | 2 | $y+z\ge2$ |
+   | $(2,1,1),(1,2,1),(1,1,2)$ | 4 | $x+y+z=4$ |
+
+   Their depth-$L$ descendants therefore have area at most $1/[\sqrt8(L-1)^2]$. If a cell first leaves the branch at $\mathbf e_1$ after retaining that pole for $k$ levels, with $2\le k\le L-1$, the three departing children come from splitting $(1,0,0),(k,1,0),(k,0,1)$. All vertices of these children satisfy $x\ge k$, and each child has $d\le2$. Their depth-$L$ descendants have area at most $1/[k^3(L-k)^2]$. The logarithm of this denominator is concave in $k$, so its minimum occurs at an endpoint. For $L\ge7$, both endpoint values $8(L-2)^2$ and $(L-1)^3$ exceed $\sqrt8(L-1)^2$.
+
+   Projecting the depth-$L$ pole corner onto $x=1$ gives a right triangle with legs of length $1/L$ and $\lVert v\rVert\le\sqrt{1+L^{-2}}$ throughout. The same density gives spherical area at least $1/[2L^2(1+L^{-2})^{3/2}]$. This strictly exceeds the competing upper bound because $\sqrt2(1-1/L)^2>(1+L^{-2})^{3/2}$ at $L=7$ (squaring gives $2\cdot6^4\cdot49>50^3$). The left side increases with $L$ and the right side decreases.
+
+   Depths $0$ through $6$ can be checked with integers. Starting from the root, generate three corners and a central cell using the three edge sums at each split. With $T=2^{16}$, use $r=\lfloor\sqrt{T^2\,v\cdot v}\rfloor$ to enclose each norm between $r/T$ and $(r+1)/T$. All dot products are nonnegative, so substituting the endpoints gives bounds $S^-$ and $S^+$ for $S$. At each depth take the representative in the table or the corresponding pole corner, with data $d_*,S_*^+$. Check that each other cell is a coordinate permutation of the representative or satisfies the strict comparison $dS_*^+<d_* S^-$, multiplying by $T^3$ to compare integers. The counts passing the strict comparison in depth order are $0,3,15,61,253,1021,4093$. Every remaining cell is a coordinate permutation of the representative.
 
    **Unions of whole cells at finite depth.** For any finite selection, replace the coarser cells by their descendants at the deepest selected level and take the union. Cells at that level have disjoint interiors. At every level the $4^L$ cells together cover $1/8$ of the sphere and have total excess $1/4$ turn. We will show that if the union covers a rational fraction $A$ of the sphere, then $8A$ is an integer. Since each cell has positive area, this leaves exactly the empty union ($A=0$) and the entire octant ($A=1/8$).
 
@@ -393,7 +409,7 @@ Rational arithmetic and spherical geometry give a comparison of the three recurs
 
    Three triangles with individually irrational area fractions can attain the general denominator $48$. The six coordinate orders divide the octant into equal parts, so $x\ge y\ge z\ge0$ covers $1/48$ of the sphere. Its vertex rays are $(1,0,0),(1,1,0),(1,1,1)$. Join the interior ray $(3,2,1)$ to these vertices. The three triangles have rational vertex rays and sphere fractions strictly between $0$ and $1/48$. By the denominator bound each fraction is irrational, while the three sum to $1/48$.
 
-   **Countable unions and finite area bounds.** Write $\mu$ for area as a fraction of the full sphere. For $0<t<1$, take the relatively open set $W_t=\{z<t\}$ in the octant. In height $z$ and longitude $\phi\in[0,\pi/2]$, the unit sphere has area element $dz\,d\phi$, so $\mu(W_t)=t/8$. At depth $L$, take the union of closed cells whose maximum height is below $t$ to form $I_L$. Take the union of closed cells whose minimum height is below $t$ to form $O_L$. Then $I_L\subseteq W_t\subseteq O_L$. Once the angular diameter is smaller than a point's latitude gap below the cut, every cell containing it lies wholly below the cut. Thus $W_t=\bigcup_{L\ge0} I_L$. Taking $t=8A$ gives every fraction $0<A<1/8$. The empty union and the root cell give the two endpoints.
+   **Prescribing a latitude cut.** Write $\mu$ for area as a fraction of the full sphere. For $0<t<1$, take the relatively open set $W_t=\{z<t\}$ in the octant. In height $z$ and longitude $\phi\in[0,\pi/2]$, the unit sphere has area element $dz\,d\phi$, so $\mu(W_t)=t/8$. At depth $L$, take the union of closed cells whose maximum height is below $t$ to form $I_L$. Take the union of closed cells whose minimum height is below $t$ to form $O_L$. Then $I_L\subseteq W_t\subseteq O_L$. Once the angular diameter is smaller than a point's latitude gap below the cut, every cell containing it lies wholly below the cut. Thus $W_t=\bigcup_{L\ge0} I_L$. Taking $t=8A$ gives every fraction $0<A<1/8$. The empty union and the root cell give the two endpoints.
 
    Write $\beta=\arcsin t$ for the cut's latitude and use the maximum angular diameter $\delta_L=\arccos(L^2/(L^2+1))$ derived above. Latitude is $\pi/2$ minus spherical distance to the north pole, so latitudes within one cell differ by at most $\delta_L$. Every cell selected for the outer union and omitted from the inner union has a minimum latitude below $\beta$ and a maximum at least $\beta$. The entire cell lies within $\delta_L$ of the cut in latitude. The area formula gives
 
@@ -406,6 +422,18 @@ Rational arithmetic and spherical geometry give a comparison of the three recurs
    On $[0,\pi/2]$, the increase in sine over an interval of fixed length decreases as the interval moves up. At $\beta=\min(\delta_L,\pi/4)$, the last bound equals the area fraction of the latitude strip. This gives the largest strip area over all cut latitudes and lets us choose the depth for a given area tolerance.
 
    The minimum height occurs at a vertex because normalizing a convex combination of unit vertices can only increase its nonnegative height. To find the maximum, check the vertices and candidates along the edges. The north pole is the only possible interior maximum. Both its horizontal coordinates vanish, so it can occur in a cell only as a vertex. For each edge $ab$, set $n=a\times b$ and form $q=(n\cdot n)\mathbf e_3-(n\cdot\mathbf e_3)n$. This is the projection of the pole onto the great-circle plane, scaled by $n\cdot n$. Height along the circle is the dot product with the projection. If $q\ne0$ and is a nonnegative linear combination of $a,b$, also check the height of $q/\lVert q\rVert$. For rational $t$, every height comparison can be made by squaring and cross-multiplying integers. At $t=1/2$, level two gives $7$ inner cells and $12$ outer cells for a target fraction of $1/16$. By the rationality criterion above, every rational fraction strictly between the endpoints lies strictly between its finite bounds at every level, with the gap tending to zero as depth increases.
+
+   **Exponential approximation for a prescribed area.** Let $A\in[0,1/8]$ be the target fraction of the full sphere. Start at the root $C_0$ and keep the central cell $C_j$ at each split for further subdivision. Write $M_j=\mu(C_j)$ and let $q_j$ be the area fraction of each of the three corners from the $j$th split. Then $M_{j-1}=M_j+3q_j$.
+
+   Along this sequence, the three primitive vertex vectors of each parent have equal coordinate sums. On the plane $x+y+z=1$, the splits therefore use edge midpoints and the projections stay equilateral, centered at $b=(1,1,1)/3$. Each planar corner is a reflection of the central triangle across their shared edge. Since $b$ lies inside the central triangle, reflection moves interior points farther from $b$ and lowers the spherical area density $h/\lVert p\rVert^3$, where $h=1/\sqrt3$ is the distance from the origin to the plane and $p$ is a point on the plane. Thus $q_j<M_j$. The central triangle's planar area decreases by a factor of four per split, the root's planar area is $\sqrt3/2$, and the density is at most $3$. Hence
+
+   $$
+   M_L\le \frac{3\sqrt3}{8\pi}\,4^{-L}.
+   $$
+
+   At each level, add whole corners as long as the total area fraction stays at most $A$. Suppose the remaining fraction is in $[0,M_{j-1}]$ at the start of level $j$. If all three corners fit, the fraction left is at most $M_{j-1}-3q_j=M_j$. If the next corner does not fit, the fraction left is less than $q_j<M_j$. Induction gives a union $U_L$ of at most $3L$ whole cells with $0\le A-\mu(U_L)\le M_L$, after splitting $L$ parents and making at most $3L$ area comparisons. Adding the last central cell gives an upper bound, with exactly $M_L$ between the two area fractions. Both bounds can be expressed using descendants at depth $L$, so the largest gap between consecutive subset sums of the depth-$L$ cell areas is at most $M_L$.
+
+   Interval arithmetic also works with a comparison tolerance $\eta>0$. Enclose $A$ and each $q_j$ in intervals of width at most $\eta/2$ and $\eta/(6L)$, respectively, for $L\ge1$. Add a corner only if the upper bound on the proposed total is at most the lower bound on $A$. A declined corner leaves a deficit less than $q_j+\eta$ because the intervals in the comparison have total width at most $\eta$. Adding all three corners still subtracts exactly $3q_j$. The resulting union from below has error at most $M_L+\eta$. Taking $\eta=\varepsilon/2$ and making the bound above for $M_L$ at most $\varepsilon/2$ gives both the number of splits and the number of whole cells as $O(\log(1/\varepsilon))$.
 
 3. **Cubical $8^L$ octree with inscribed balls ($1\to 8\to 64\to 8^L$) and self-referential halting**: At integer depth $L$, Card 5 recursively splits the cube $[-R,R]^3$ circumscribed about the root ball of radius $R>0$ ($R=1$ in the lab) along each subcube's three midplanes, giving $8^L$ subcubes, each with an inscribed *Taiji* ball of radius $R2^{-L}$. The ratio of the sum of their volumes to the root ball's volume is $8^L(2^{-L})^3=1$. At the first level the eight centers $(\pm R/2,\pm R/2,\pm R/2)$ lie at distance $\sqrt{3}R/2>R/2$ from the origin, leaving it uncovered, and each ball extends to distance $(\sqrt{3}+1)R/2>R$. Thus equality of the summed volumes does not give a partition of the root ball.
 
