@@ -147,6 +147,25 @@ The error order persists even with arbitrarily many adaptive comparisons. Take a
 
 The signed circulation is the integral of $d\omega$ over the oriented region. Its density relative to the actual induced area $f(u)^2\,dx\wedge d\varphi$ is $K/f(u)^2$. At the fixed measurement point this density rescales the error bounds by $1/f(u(z))^2$.
 
+### How close are local rates to an endpoint potential when route readings nearly agree? {#ou-forward-clock-approximate-endpoint}
+
+`MODEL / ARGUED`. In the same regular meridian section use $s=(x+\varphi)/2$ and $t=(x-\varphi)/2$. The positive coordinate directions are orthogonal, and both increase $x=s+t$. Fix a coordinate rectangle $V$ with a collar available to the routes, and a smaller rectangle $W$ strictly inside $V$. Let $\omega=A\,ds+B\,dt$ be the clock form, with $d\omega=K\,ds\wedge dt$ and coordinate Lipschitz constant of $K$ at most $L$. If every comparison of one and two right joins with common endpoints has magnitude at most $\delta$, there is an endpoint potential $F$ on $W$ with
+$$
+\|\omega-dF\|_{\infty,W}\le C\bigl(L^{1/3}\delta^{2/3}+\delta\bigr).
+$$
+The constant depends on the rectangles. For fixed $L>0$, the first term has the sharp small-error exponent. The local derivative of the potential can itself vary.
+
+For any axis-aligned rectangle in $V$ with widths $a,b$, leave a short initial $s$-leg of length $\eta$ ending at its lower left corner. From the earlier point compare the one-join route with lengths $(a+\eta,b)$ to the two-join route with lengths $(\eta,b,a)$, both starting in the positive $s$ direction. Canceling the common initial leg leaves the boundary integral. Thus the absolute flux of $K$ through every rectangle is at most $\delta$. Let $U(s,t)$ be the flux through the rectangle from the lower left corner of $V$ to $(s,t)$. Then $\|U\|_\infty\le\delta$ and $\partial_s\partial_t U=K$.
+
+Smooth $U$ and $K$ with an even, smooth unit-mass kernel $\rho_h$ supported in the radius-$h$ disk, with $h$ below the distance from $W$ to the boundary of $V$. The form $(\partial_t U_h)\,dt$ has norm at most $C\delta/h$ by moving the derivative onto the kernel. Its exterior derivative is $K_h\,ds\wedge dt$. Use the translation correction
+$$
+R_h(z)=\int \rho_h(v)\int_0^1
+  [K(z+\theta v)-K(z)](v_s\,dt-v_t\,ds)\,d\theta\,dv .
+$$
+The kernel has zero first moment, so dropping $K(z)$ leaves the average unchanged. The exterior derivative of the remaining integrand contains $\partial_\theta K(z+\theta v)$, giving $dR_h=(K_h-K)\,ds\wedge dt$. The Lipschitz bound gives $\|R_h\|_\infty\le CLh^2$. Thus $(\partial_t U_h)\,dt-R_h$ has exterior derivative $d\omega$. Subtract it from $\omega$ to obtain a closed form with a potential on $W$. Choose $h$ of order $(\delta/L)^{1/3}$, capped by a fixed fraction of the distance to the boundary. At $L=0$ use a fixed radius. At $\delta=0$ all small rectangle fluxes vanish.
+
+For the lower bound choose an interior point $z_0$ of $W$. Perturb the constant clock $2\,dx$ by $cLr^2\phi((z-z_0)/r)\,dx$, with $\phi$ smooth, supported in the unit disk, and $\partial_s\phi-\partial_t\phi$ bounded below by a positive constant on a small interior square. Small fixed $c$ makes the new curvature Lipschitz with constant at most $L$. Any forward route accumulates at most $Cr$ of $x$ displacement inside the support, so each comparison changes by $O(Lr^3)$. The rescaled interior square has flux at least $c' Lr^3$. An endpoint potential has zero integral around a closed loop. Dividing the flux by the square's perimeter shows that the perturbed clock is at distance at least $c''Lr^2$ from every endpoint form. Taking $r$ of order $(\delta/L)^{1/3}$ gives the matching lower bound. For comparison error $\epsilon$, the two clocks can share midpoint reports on every query, giving the same lower order even for adaptive or randomized routes, with expected uniform loss in the randomized case.
+
 ## Which circulations can meridian sections detect? {#ou-forward-clock-global-winding}
 
 `MODEL / ARGUED` Keep azimuth modulo $2\pi$ in the bounded-slope model on the regular section of the minimal arc body. Suppose the one-form $\omega=A\,dx+B\,d\varphi$ is closed and the allowed slopes satisfy $|d\varphi/dx|\le M$ with $M\ge1$. The angular period

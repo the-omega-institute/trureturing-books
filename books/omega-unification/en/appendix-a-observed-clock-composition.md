@@ -168,6 +168,62 @@ At larger separations the first derivative bound and $h\le a_j$ give the same es
 
 For $qy\le1$, split $g_j(qy)-qg_j(y)$ into the angular translation and the change in cutoff. The translation contributes at most $C_q\epsilon a_j$, which sums over scales. A cutoff can change only for $y/2<a_j<qy$, so at any input there are $O_q(1)$ such scales, each contributing $O_q(\epsilon)$. The uncut defect is then $O_q(c\epsilon)$. The saturation thresholds agree, and the inverse Lipschitz bound controls the raw output discrepancy. A sufficiently small fixed $c$ permits common midpoint reports for both calibrations and every count.
 
+## How does one larger repeat count affect local-rate recovery? {#ou-observed-clock-single-count-rate}
+
+`ARGUED`. Observe just one chosen equal-leg count $q\ge2$. The report error at $y$ is at most $\epsilon y^b$ and the same smooth calibration prior applies. Write $\delta=\epsilon q^{-b}$. The worst uniform error for recovering $H'$ from $T$ queries is
+$$
+\Theta\!\left(T^{-\alpha}+R_{q,b}(\epsilon)\right),\qquad
+R_{q,b}(\epsilon)=
+\begin{cases}
+\epsilon^\beta\left(1+\dfrac{\log(1/\epsilon)}{\log q}\right),& b=0,\\[4pt]
+\delta^\beta,& b>0 .
+\end{cases}
+$$
+Set $R_{q,b}(0)=0$. Complete data omit the budget term. The constants are uniform in the integer count $q\ge2$. Under absolute noise, larger $q$ reduces the number of scales traversed toward zero. With a positive exponent, the smaller raw inputs also reduce the report error.
+
+Use $G=H_2\circ H_1^{-1}$ and $E_q(t)=G(t)-qG(t/q)$. At $y=H_1^{-1}(t/q)$, the first report is at least $(1-t)/M$ below saturation and the two raw outputs differ by at most $C\delta t^b$. Thus both are unsaturated for $t\le d=1-C\delta$, giving $|E_q(t)|\le C\delta t^b$. For finite queries use the banded grid in the scaled raw coordinate $x=qy$. Its upper endpoint $\min(2/m,q)$ lies past saturation. The derivative bounds and derivative Hölder bound of the unsaturated branch are uniform in $q$. Use a bottom grid point at most $\tau/(2M)$, where $\tau=\max(T^{-1},\delta^{1/(1+\alpha)})$. For complete data omit $T^{-1}$. Since $qH_1^{-1}(t/q)$ is comparable to $t$, for $\tau\le t\le1-C(\delta+T^{-1})$ the grid gives
+$$
+|E_q(t)|\le C\bigl(\delta t^b+T^{-1-\alpha}t^{1+\alpha/2}\bigr).
+$$
+There are only $O(\log T)$ bands, uniformly in the count $q$.
+
+For $t\ge2\tau$, take a backward difference of $E_q$ with the Taylor remainder from the [local-rate estimate](#ou-observed-clock-local-rate). This bounds the derivative by $C(\delta^\beta t^{b\beta}+T^{-\alpha}t^{(1+\alpha/2)\beta})$. Follow $t,t/q,t/q^2,\ldots$ to the first time at most $2\tau$. The final step can pass below $\tau$ because the last derivative need only be compared with $G'(0)$, at cost $O(\tau^\alpha)$. The budget terms and the positive-exponent noise terms sum geometrically. At $b=0$ there are $O(1+\log(1/\epsilon)/\log q)$ terms. The errors at the saturation end and the bottom fit the target bound. Finally use $\int_0^1G'=1$ and the chain rule to obtain the bound for $H'$.
+
+For the absolute-noise lower bound, place the local-rate construction at centers $t_j=(3/4)q^{-j}$, keeping every $t_j\ge16h$, where $h=\epsilon^{1/(1+\alpha)}$. Let $E_0$ be the sum of smooth perturbations of width $2h$ and amplitude $c\epsilon$ at these centers, each with center derivative $c\epsilon/h$. Define $g(t)=\sum_{\ell\ge0}q^\ell E_0(t/q^\ell)$. The supports are disjoint and miss every $q^{-\ell}$, so the identity calibration and $y+g(y)$ have the same saturation thresholds. The derivative Hölder seminorm is bounded by $Cc\sum_{\ell\ge0}q^{-\ell\alpha}$. The uncut composition defect is $E_0$, and small fixed $c$ allows common midpoint reports. The derivative $g'(3/4)$ adds all the center derivatives. The number of terms is comparable to $1+\log(1/\epsilon)/\log q$.
+
+For positive exponent, use a smooth bump inside $(1/4,1/2)$ of amplitude $c\delta$ and width comparable to $\delta^{1/(1+\alpha)}$. An affected input must satisfy $y\ge1/(4q)$. For $q\ge8$ both calibrations saturate at every input inside the bump. At other unsaturated inputs the bump only affects the inverse output, with raw discrepancy $O(c\delta)$. Counts $q<8$ multiply the estimate by at most a fixed factor. Small enough $c$ permits midpoint reports within $\epsilon y^b$, with derivative separation $\Omega(\delta^\beta)$. The budget lower bound is the same gap perturbation fixing all inputs and outputs on the identity transcript.
+
+For a positive exponent and an integer count cap $Q$, even adaptive choices among $2,\ldots,Q$ give the rate $\Theta(T^{-\alpha}+(\epsilon Q^{-b})^\beta)$. The upper bound takes $q=Q$. For the lower bound, use the same bump location and amplitude $c\epsilon Q^{-b}$. Since $\epsilon Q^{-b}\le\epsilon q^{-b}$, the clipping estimates uniform in $q$ give one common midpoint oracle for all allowed counts. The budget construction also preserves the adaptively chosen counts and raw inputs.
+
+If an instrument accepts only prime counts, choose a target $Q$ at least as large as a fixed positive power of $1/\epsilon$ to keep the absolute-noise logarithmic ratio bounded. Conditional on the classical Riemann hypothesis, the [prime-interval estimate](#ou-observed-clock-adapted-repeat-counts) gives a prime in $[Q,Q+C\sqrt Q\log^2 Q]$, a relative excess of order at most $Q^{-1/2}\log^2 Q$. The condition supplies the prime selection. The rate estimate holds for every integer count.
+
+## How does the same count affect the total calibration error? {#ou-observed-clock-single-count-calibration}
+
+`ARGUED`. Keep the single repeat count $q$ and put $\delta=\epsilon q^{-b}$. The worst uniform error for $H$ is $\Theta(T^{-1-\alpha}+S)$, where
+$$
+S=\sum_{j\ge0}\min\{\delta q^{j(1-b)},q^{-j\alpha}\}.
+$$
+The constants are uniform in $q\ge2$. Complete data have no budget term. The sum compares report error at each scale with the regularity bound at the origin. For $b>1$, $S$ is comparable to $\delta$. At $b=1$, it is comparable to $\delta(1+\log(1/\delta)/\log q)$, with value zero at zero noise. For $b<1$, it is comparable to
+$$
+\inf_{k\ge1}\bigl(\delta q^{(k-1)(1-b)}+q^{-k\alpha}\bigr).
+$$
+The terms grow geometrically before the crossover and decay geometrically after it. Splitting at any candidate scale bounds each part of the sum by a multiple of its largest term. Splitting at the crossover gives the matching order.
+
+For the upper bound, use the single-count grid in the scaled raw coordinate with bottom time $\tau=T^{-(1+\alpha)/\alpha}$. Since $E_q(0)=E_q'(0)=0$ and the derivative has a uniform Hölder bound, $|E_q(t)|\le Ct^{1+\alpha}$. With the grid estimate, for $\tau\le t\le d=1-C(\delta+T^{-1})$ this yields
+$$
+|E_q(t)|\le C\!\left[\min\{\delta t^b,t^{1+\alpha}\}
+                     +T^{-1-\alpha}t^{1+\alpha/2}\right].
+$$
+Put $B=G'(0)$. Expand $G(t)-Bt$ along $t/q^j$, with weight $q^j$ at level $j$. The noise and regularity terms sum to at most $CS$, and the grid errors form a geometric series. Below the cutoff the final rescaled Taylor remainder is at most $Ct\tau^\alpha=O(T^{-1-\alpha})$. Complete data allow the expansion all the way to zero. Set $\ell=1-d$. A second difference at $1,1-\ell,1-2\ell$ controls $1-B$, and interpolation covers the saturation end. The extra remainder $O(\ell^{1+\alpha})$ fits within $\delta+T^{-1-\alpha}$. Bounded budgets use the uniform range of the calibration.
+
+For the lower bound, place defects around $t_j=(3/4)q^{-j}$. Take fixed $0<\eta<1/16$ and smooth nonnegative $\psi$ supported in $(-1,1)$ with central value one. Write $a_j=\min(\delta t_j^b,t_j^{1+\alpha})$. Choose $N$ so the first $N+1$ terms of $S$ contribute at least half its mass. Define
+$$
+E_0(t)=c\sum_{j=0}^N a_j\psi\!\left(\frac{t-t_j}{\eta t_j}\right),
+\qquad
+g(t)=\sum_{\ell\ge0}q^\ell E_0(t/q^\ell).
+$$
+The supports are disjoint and avoid all $q^{-\ell}$. Since $E_0$ vanishes near zero, the second sum is uniformly finite. Differentiating the bumps gives $|E_0'|\le Cct^\alpha$ and $|E_0''|\le Cct^{\alpha-1}$ for positive $t$. Use the second derivative for nearby points and the first derivative for distant points to get $[E_0']_\alpha\le Cc$. Scaling multiplies the derivative seminorm by $q^{-\ell\alpha}$, so $y+g(y)$ satisfies the prior. Saturation thresholds agree, and the uncut defect $E_0(qy)$ is at most $Cc\epsilon y^b$. Small fixed $c$ permits midpoint data. At $3/4$ the separation is $c\sum_{j=0}^N q^j a_j$, of order $S$. For finite queries the gap perturbation fixing every queried input and output supplies the other lower bound.
+
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 
 `ARGUED`. In addition to doubling, observe fixed maps $D_{m_i}$ with $i=1,\ldots,d$ and $m_i\ge2$. Keep the normalization and strict bi-Lipschitz bounds. Write $\omega_i=\log_2 m_i\bmod1$ and $\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$. For small positive noise $\epsilon$ put

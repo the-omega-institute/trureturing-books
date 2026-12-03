@@ -89,6 +89,8 @@
 
 两枚素数各计一次也能选中一个规范交点。给十九态球壳的每个状态附上素数 $2$ 或 $3$ 的标签，将两组状态一起计入热迹，取温比 $29/21$。第 $4\,677\,296\,508$ 枚正零点给出两个实际素数相位。在满足恢复界的固定背景上，短线角的唯一全圆极小约为 $-2.234616$ 纳周，用同一速率校准后两个几何钟都通过原容差。在该角上，沿允许的顶输入带改变初值，在第一、第三支耦合相等的能标处，第一、第二支之差从负变正。因此有一个顶初值使三支耦合精确相等。在这个零点上，还可以让素数份额也参与变分。只要求份额随素数大小非增，将全部有限分布与整个角圆一起比较，自由能唯一选中这两枚等权素数。任一非增分布都是若干等权素数前缀的混合；RH 对较长前缀的相位消去给出能量下界，有限前缀逐一由区间运算排定。非增条件的物理来源仍须由作用量说明。 [角、共同钟速与精确交点](https://github.com/the-omega-institute/trureturing-experiments/blob/c064d049f8746609fbd4c9146f55b7b9be82465e/experiments/ch39-omega-research/replay/ch39-equal-prime-thermal-crossings.md) · [非增份额的全域比较](https://github.com/the-omega-institute/trureturing-experiments/blob/e3ff2a44125b990dccbe72816bb5dbc414ac3040/experiments/ch39-omega-research/replay/ch39-monotone-label-energy-selection.md)
 
+第 $5\,172\,506\,638$ 枚正零点在同一势中选出素数 $2,3,5$ 各占三分之一，也能单独达到精确交汇。若要求两枚共用同一组低能输入，在三支规范耦合与顶 Yukawa 的给定区间内同时调节这四项，并让每枚各选 $10^{13}$ 至 $10^{15}$ GeV 的能标，至少一枚的三支逆耦合极差仍超过 $1.14\times10^{-5}$。原 $10^{-3}$ 容差则可以同时达到。 [两枚共用四项低能输入的界](https://github.com/the-omega-institute/trureturing-experiments/blob/3b2bf49a1105ac5a047dafd9cd3193898bca0fd3/experiments/ch39-omega-research/replay/ch39-equal-prime-common-gauge-inputs.md)
+
 ::: {.problem #prob-ou-q1-action-and-ew title="第一问精炼开放问题：规范阈值、希格斯质量与电弱标度的第一性原理配分函数推导"}
 由十九点贝伦德球壳与黎曼零点谱的**单一底层配分函数**出发，在不使用事后拟合重阈值、不人为指定 $k / d^2$ 质量单位或手写四次门户多项式的前提下，同时推导：
 

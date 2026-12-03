@@ -229,3 +229,31 @@ For $Vh<\pi/2$ this is at least $V^2h/3$ by $-\log(1-\tan a\tan b)\ge ab$. Its e
 Two deterministic grids suffice for a uniform finite gap. Use shifts $0,h/2$ and average the two readings. The average of $\theta(1-\theta)$ and its half-period translate equals $1/8+\{2\theta\}(1-\{2\theta\})/4$, so it lies in $[1/8,3/16]$. If $Vh\le1/4$, the one-turn reduction $D=L(a+b)-L(a)-L(b)$ satisfies $ab\le D\le(6/5)ab$. For the upper bound use $\tan x\le x\sec^2(Vh)$ and $-\log(1-y)\le y/(1-y)$ with $y=\tan a\tan b$. The constant follows from $\cos(Vh)\ge31/32$ and $ab\le(Vh)^2/4$. Thus the averaged two-turn deficit is at least $2(Vh)^2/8$ before multiplying by $2/h$, while the one-turn deficit is at most $(6/5)(Vh)^2(3/16)$. The resulting once-minus-twice reading is at least $V^2h/20$, uniformly in all admissible turn positions.
 
 For $h=T/N$, the unshifted grid has $N$ full intervals. The half-shifted grid has $N-1$ full intervals and two half intervals. If each logarithmic overlap report has absolute error at most $e$, the average of the two refined readings for one path has error at most $e(2N+3)/h$. Thus the certified finite gap survives independent errors on both paths whenever $e<V^2h^2/[40(2N+3)]$. It is the inverse step length in the refined clock and the number of terms that give the $h^{-2}$ amplification of a uniform raw error.
+
+### Exact prime densities for the two four-versus-four boundaries {#ou-waist-four-four-boundary-density}
+
+On the long-first negative degree-$48$ component, take the residual degree-$48$ factor $A$ of the $t=\infty$ boundary polynomial and the degree-$48$ polynomial $B$ of the $\tau=\infty$ boundary. Their splitting fields together with the nonsplit tangent field $\mathbb Q(\sqrt{9012089})$ have joint Galois group $S_{48}\times S_{48}\times C_2$. [Boundary equations and denominator conditions](appendix-a-waist-genus-one.md#ou-waist-four-four-degree48-residues)
+
+The replay verifies these degree-preserving squarefree cycle types.
+
+| Prime | $A$ | $B$ |
+| ---: | --- | --- |
+| 43 | $(1,2,3,5,6,31)$ | $(1,2,2,5,5,33)$ |
+| 59 | $(1,2,45)$ | $(1,1,2,4,9,31)$ |
+| 223 | $(1,1,19,27)$ | $(1,2,3,17,25)$ |
+| 251 | | $(48)$ |
+| 1901 | $(48)$ | |
+
+The $48$-cycles give transitivity. The $31$-cycle in each group gives primitivity, since it can act neither on at most 24 blocks nor within a block of size at most 24. The powers of the Frobenius elements at $59$ for $A$ and $223$ for $B$ that kill their odd cycles give transpositions. A primitive group containing a transposition is the full symmetric group. At $43,59,223$ the sign bits of $A$, $B$ and the tangent quadratic character are $(0,0,1),(1,0,0),(0,1,0)$. Thus the three quadratic characters are independent. Two $S_{48}$ splitting fields with distinct discriminant characters have trivial intersection, since every nontrivial common normal quotient would give the common sign quotient. The tangent quadratic field is outside their compositum, since the two signs generate all quadratic characters of the product.
+
+Write $D_{48}$ for the number of permutations on 48 letters without a fixed point. Outside finitely many primes involved in the boundary reductions, $B$ has no residue root on a set of natural density $D_{48}/48!$, approximately $0.367879$. None of these primes divides a rational transport denominator on the component. The three conditions of no residue roots of $A$ and $B$ and a nonsplit tangent at $97/218$ hold simultaneously on a set of exact natural density
+$$
+\frac12\left(\frac{D_{48}}{48!}\right)^2\approx0.067668.
+$$
+This is Chebotarev in the product group. For each prime in this set, a first-control denominator divisible by it forces the transport into the split residue $315/121$, with the branch congruences of the boundary calculation.
+
+Put $\delta=D_{48}/48!$. Among positive integers at most $X$, only $O(X/(\log X)^\delta)$ can occur as reduced transport denominators. To see this, let $f(n)$ indicate that $n$ avoids all the forbidden primes given by $B$. The function is completely multiplicative. The identity $\log n=\sum_{p^k\mid n}\log p$ and the Chebyshev bound give $\sum_{n\le X}f(n)\log n\ll X\sum_{m\le X}f(m)/m$. The last sum is at most $\prod_{p\le X,\, f(p)=1}(1-1/p)^{-1}\ll (\log X)^{1-\delta}$ by partial summation of the prime counts for this fixed Chebotarev set and ordinary Mertens. Splitting off $n\le\sqrt X$ gives the bound. Thus the number of height-$X$ rational transports eligible under just this boundary test is $O(X^2/(\log X)^\delta)$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-boundary-density.py
+~~~

@@ -1,6 +1,6 @@
 # M.8 Complete error certificates for rational Nyman directions {#sec-appm-nyman-direction-certificates}
 
-[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. First put both into one budget: recompute rational midpoints for eight, nine and ten functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Each construction starts at its first invertible cutoff. The eleven-function example further separates an enclosure obstruction from actual direction error: a broad enclosure allows the full direction quadratic to exceed one; tightening the new denominator's reciprocal bounds and recomputing the midpoint, together with finite Gram blocks and an inverse sandwich, bounds the actual squared error below $3579/4000$ from the first invertible cutoff onward. The twelve-function extension shows that even when an added function leaves the residue period unchanged, the rational midpoint must still be recomputed; the same method gives a squared-error bound of $143767/160000<9/10$ at every invertible cutoff.
+[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. First put both into one budget: recompute rational midpoints for eight, nine and ten functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Each construction starts at its first invertible cutoff. The eleven-function example further separates an enclosure obstruction from actual direction error: a broad enclosure allows the full direction quadratic to exceed one; tightening the new denominator's reciprocal bounds and recomputing the midpoint, together with finite Gram blocks and an inverse sandwich, bounds the actual squared error below $3579/4000$ from the first invertible cutoff onward. The twelve-function extension shows that even when an added function leaves the residue period unchanged, the rational midpoint must still be recomputed; the same method first gives a squared-error bound of $143767/160000<9/10$ at every invertible cutoff, then uses a convex-kernel enclosure and another recomputed midpoint to tighten the guarantee to $93779/128000<3/4$.
 
 All new calculations here are **manual derivations, not separately checked by Lean**. Retain $P_k=1+x+\cdots+x^{k-1}$, $R_k=\sum_{j=1}^{k-1}(j/k)x^{j-1}$, $S_7=P_3P_4P_5(1-x+x^2)P_7$, and the logarithmic kernel $K(x)=(\int_0^1x^s\,ds-x)/(1-x)$, with endpoint values $K(0)=0$ and $K(1)=1/2$. The seven-function reciprocal products $H_7^\pm$ retain their explicit factor definitions from the preceding section. Each new denominator factor is added below while both midpoint and width are recomputed.
 
@@ -937,3 +937,55 @@ $$
 $$
 
 The finite bound $21/25<143767/160000$ extends this actual squared-direction-error guarantee to every integer $M\ge12$. Two exact algorithms checked all twenty-two moments, both kernels, all $116$ finite budgets and the three sandwich quantities, with exactly zero solve residuals: monomial integration with Gaussian inversion and rank-one updates; and $155$-node rational Newton integration with polynomial interpolation and positive LDL solves. These remain two methods used by the same worker, not independent review or Lean verification. The broad eleven-function enclosure obstruction still concerns its original midpoint and error set. This construction treats the fixed twelve-function space; it does not prove density as the dimension grows, zero simplicity, or completion of an independent RH route.
+
+**Convexity tightens the same direction calculation (manual derivation, not formalized).** Keep $S_{12},Q,A,w_*$ fixed and sharpen the logarithmic-kernel enclosure. For $0<t<1$, the function $s\mapsto t^{2s}$ is convex; its midpoint value $t$ and two-panel trapezoid value $(1+2t+t^2)/4$ bound its integral from below and above. Subtract $t^2$, divide by $1-t^2$, and extend to the endpoints by continuity to obtain
+
+$$
+\frac{t}{1+t}\le K(t^2)\le\frac{1+3t}{4(1+t)}\quad(0\le t\le1).
+$$
+
+Use a finite geometric series to retain rational inputs. Put $z=(1-t)/2$ and take
+
+$$
+\begin{aligned}
+g^-&=(1+z+z^2+z^3)/2,&g^+&=g^-+z^4,\\
+(1+t)g^-&=1-z^4,&(1+t)g^+-1&=tz^4.
+\end{aligned}
+$$
+
+These identities prove $0<g^-\le1/(1+t)\le g^+$. The resulting polynomial kernel bounds remain inside the original $t^2/2\le K(t^2)\le1/2$ enclosure: the lower comparison follows from $g^-\ge1/2$; multiplying the upper difference by $4(1+t)$ gives $(1-t)[1-t(1+3t)(1-t)^3/16]\ge0$. Define
+
+$$
+\begin{aligned}
+\ell(t)&=tg^-(t)H_{12}^-(t^2),&u(t)&=\tfrac14(1+3t)g^+(t)H_{12}^+(t^2),\\
+\widetilde D&=(u-\ell)/2,&\widetilde m&=(u+\ell)/2,\\
+\widetilde b&=\int_0^1 2t\widetilde D(t)Q(t^2)\,dt,&
+\widetilde q&=\int_0^1 2t\widetilde m(t)Q(t^2)\,dt.
+\end{aligned}
+$$
+
+The factor $2t$ is the Jacobian of $x=t^2$. Both $\widetilde D,\widetilde m$ have degree $225$, and the twenty-two moment integrands have degree at most $314$; termwise integration specifies the new rational midpoint completely. The actual error $\widetilde e=q-\widetilde q$ belongs to the shared set $\widetilde{\mathcal C}=\{\int_0^1 2t\widetilde D(t)Q(t^2)\xi(t)\,dt:|\xi|\le1\text{ a.e.}\}$; wherever $\widetilde D=0$, the enclosure forces the error integrand to vanish, so choose $\xi=0$. Recompute $\widetilde y_M=\mathsf J_M\widetilde q$ and $\widetilde r_M=e_1-Z_0\widetilde y_M$. The same whole-square kernel certificates remain positive at $(t^2,s^2)$, so Fubini and inverse order apply to the new shared set. Exact computation gives
+
+$$
+\begin{aligned}
+\widetilde b^{\top}\mathsf J_{12}\widetilde b&<\frac{53}{100},&
+\widetilde b^{\top}\mathsf J_{128}\widetilde b&<\frac{473}{1000},\\
+\widetilde C_M&=\frac{53}{100}+\widetilde y_M^{\top}(A_{512}-A_M)\widetilde y_M
+ +\frac B{512}\lVert\widetilde y_M\rVert^2<\frac7{10}
+ &&(12\le M\le127).
+\end{aligned}
+$$
+
+All $116$ finite budgets are recomputed; the unique largest budget occurs at $M=12$, between $69293/100000$ and $69294/100000$. Retain the same $L,\mathcal D,\Delta_M$. The new midpoint satisfies $\lVert\widetilde y_{128}\rVert^2<(89/80)^2$, $\operatorname{tr}\mathcal D<116$ and $\widetilde q^{\top}\mathcal D\widetilde q<87/10000$. Thus the same PSD square estimate and actual-error variational bound give
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widetilde q\rVert^2&<116\cdot\frac{87}{10000}<\left(\frac{81}{80}\right)^2,\\
+\lVert\widetilde y_M\rVert&<\frac{89}{80}+\frac{81}{80}=\frac{17}{8},\\
+\lVert T\widetilde r_M-w_*\rVert_2^2
+&<\frac{473}{1000}+\frac{184}{25M}\left(\frac{17}{8}\right)^2
+ \le\frac{93779}{128000}<\frac34\quad(M\ge128).
+\end{aligned}
+$$
+
+The finite budget $7/10<93779/128000$ extends the guarantee to every integer $M\ge12$. Two exact algorithms rechecked all twenty-two moments, both kernels, every finite budget and the sandwich quantities; the second method uses $315$-node rational Newton integration for the new integrands. The new solve energies $\widetilde q^{\top}\mathsf J_{12}\widetilde q$ and $\widetilde q^{\top}\mathsf J_{128}\widetilde q$ lie in $(70385/100000,70386/100000)$ and $(61876/100000,61877/100000)$, respectively. These remain two methods by the same worker, not independent review or Lean verification. The smaller guarantee concerns a different midpoint and does not compare actual errors at each cutoff; it establishes no density as the dimension grows, zero simplicity or independent RH proof.
