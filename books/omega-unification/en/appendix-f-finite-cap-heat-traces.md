@@ -318,6 +318,40 @@ Measure real error by its uniform norm or take the supremum of $\sqrt{(\operator
 
 For $a=1,b=2,L=\log4,H=\log2$, the optimal times are $-L,-x_*,H$, where $e^{x_*}=4(\sqrt2-1)$. They give $C=(77+14\sqrt2)/16$ and sharp noise radius $1/(2C)\approx0.0826455$. When only $(-L,0,H)$ are sampled, the sharp error threshold is $6/77$. The normalized difference trace with readings $(1,-1,1)$ at the three prescribed times takes the value $-289/240$ at the unsampled time $-\log(17/10)$. [Derivation of the optimal probe times](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7320601526)
 
+**Seven samples with uncalibrated decay rates (model derivation, `ARGUED`).** The two empty windows let us test the two heat traces together. Fix the cutoff, phase and sampling step $h$, with $3h\le\min(L,H)$. The two decay rates are fixed within each record and may vary between preparations. Let $q=e^{-ah}$ and $r=e^{-bh}$, and suppose only that the discrete rate gap $g=q-r$ is at least $\delta>0$. Write $F_n=F(nh)$. For $n\le0$, $F_n$ contains only the two old exponentials. For $n>0$, it also contains $J(q^n-r^n)$. With known rates and forward shift $E$, $(E-q)(E-r)F$ at $n=-1$ equals $gJ$. If the errors of those three readings are at most $\eta$ each, the unrounded multiplicity error is at most $(1+q)(1+r)\eta/g$. Errors with the signs of the three coefficients attain this bound.
+
+Compare a second real record $\widetilde F$. Let $Q,R$ be its two discrete rates, $\widetilde g=Q-R$ and $I$ its central multiplicity. Set $s=q+r$, $S=Q+R$ and $P(t)=(t-q)(t-r)(t-Q)(t-R)$. Compute the three terms $C_0,C_1,C_2$ of $P(E)(F-\widetilde F)$ at $n=-3,-2,-1$. The four factors eliminate the old exponentials from both records. The two factors belonging to either record leave a single impulse at $n=-1$, so
+$$
+(C_0,C_1,C_2)=(gJ-\widetilde g I,\,-SgJ+s\widetilde g I,\,QRgJ-qr\widetilde g I).
+$$
+Substitution of $4qr=s^2-g^2$ and $4QR=S^2-\widetilde g^2$ gives
+$$
+g\widetilde g(g+\widetilde g)(J-I)
+=(g\widetilde g-sS)C_0-(s+S)C_1-4C_2 .
+$$
+Each $C_j$ uses five of the seven samples. Its error gain is bounded by the sum of the absolute coefficients of $P$, namely $(1+q)(1+r)(1+Q)(1+R)\le16$. Each of the three coefficients on the right has absolute value at most $4$. Thus $|J-I|\le96\delta^{-3}\max_{-3\le n\le3}|F_n-\widetilde F_n|$. When the error per sample is strictly below $\delta^3/192$, any two records compatible with the data have the same integer multiplicity. The guarantee also holds for complex records under the same bound on the error modulus at each sample.
+
+Take $0<\delta<1/2$ and two spectra with empty old layers and central multiplicities $1$ and $2$. Choose discrete rates $1/2\pm\delta$ and $1/2\pm\delta/2$, respectively. Both complex traces are zero for $n\le0$ and equal $2\delta$ at $n=1,2$. They differ by $3\delta^3/2$ at the seventh sample. The first six samples therefore agree exactly, and the two seven-sample records admit the same report at a closed error radius of $3\delta^3/4$. The worst-case noise radius for seven samples scales as $\delta^3$. For $\delta=1/8$ the seventh readings differ by $3/1024$. The application must supply the two empty windows, the shared clock and the lower bound on the discrete rate gap.
+
+The two empty windows exclude every visible tail atom on the right. How much resolution does the complex report retain if the observation extends past the first possible arrival?
+
+**A short tail arriving at quadrature (`ARGUED`, a derivation within the model and a causal counterpart to §5.1).** Keep the old integer spectra and both reports from above. Fix the first possible arrival $d>0$ and the frequency $\lambda d=\pi/2$, and let $H=d+\varepsilon$. The interval $(0,d)$ is empty and each spectrum has at most one unit atom in $[d,H]$. Use the unnormalized $L^2$ norm on $[-L,H]$. Let $Q_H$ be the orthogonal projection that removes the old responses $e^{-au},e^{-bu}$, put $g_H=Q_HK$ and set $D_0(H)=\|g_H\|_2$. Assume $g_d(d)>0$ on the window for $\varepsilon=0$. The four-height displacement argument above realizes any difference of old moments, so synthetic integer spectra attain the projected distance. The short tails have norm $O(\varepsilon^{3/2})$, so the minimum distance comes from adjacent central multiplicities.
+
+Write $A=(b-a)\lambda g_d(d)$, $\beta=(b-a)^2/A$ and $\delta=1/(3+2\beta)$. Relative to the distance with empty tails on the same window, the minimum distances for the real and complex reports satisfy
+$$
+D_R^2=D_0(H)^2-\frac{4A}{27}\varepsilon^3+O(\varepsilon^4),\qquad
+D_C^2=D_0(H)^2-A(\delta/2-\delta^2/6)\varepsilon^3+O(\varepsilon^4).
+$$
+On sufficiently short windows, the two hardest spectra to distinguish with the complex report each have one visible tail atom. The atom for the lower multiplicity is exactly at $d$, and the atom for the higher multiplicity is at $d+\delta\varepsilon+O(\varepsilon^2)$. The sharp noise radius is $D_C/2$ for the complex report and $D_R/2$ for the real report. Recovery is unique strictly below the respective radius. At equality, the midpoint of the two closest traces is ambiguous.
+
+Let the times from the two tail atoms to the end of the window be $\varepsilon s,\varepsilon r$ for the higher and lower multiplicities, with $0\le s,r\le1$. Zero remaining time is equivalent to an empty tail. Put $p(t)=t^2(1-t)$. The leading short-tail response in the scaled coordinate $w=(H-u)/\varepsilon$ is $(b-a)\varepsilon(t-w)_+$, with real phase factor $-\lambda\varepsilon(1-t)+O(\varepsilon^3)$. Both old moments of each short tail are $O(\varepsilon^2)$, so projection removes only $O(\varepsilon^4)$ of its energy. For the real report we maximize the cubic coefficient $A[p(s)-p(r)]$. The complex report subtracts the integral of the squared difference of the two piecewise linear kernels, leaving the objective
+$$
+A\left[p(s)-p(r)-\frac{\beta}{3}(s-r)^2\bigl(\max(s,r)+2\min(s,r)\bigr)\right].
+$$
+On the $s\le r$ branch, positive extrema require $r>2/3$. Differentiating in $s$ gives $s=(2+2\beta r)/(3+2\beta)$, and the value there increases strictly with $r$, so $r=1$. On the $s>r$ branch, the boundary $r=0$ and the interior condition $2s+r=2/3$ give the maximum divided by $A$ as $4/[3(3+\beta)^2]$ for $\beta\le3$ and $4(2\beta-3)/[81(\beta-1)^2]$ for $\beta>3$. Each is strictly smaller than $\delta/2-\delta^2/6$ on its domain. The short-tail expansion and its first partial derivatives are uniform. The derivative in $r$ at the limiting optimum is positive, which pins the tail for the lower multiplicity at the earliest height on every sufficiently short window.
+
+Take $a=\log2,b=2a,L=d=1$. Substitution of $z=e^{-au}$ gives $g_d(d)=14/99$ and $aD_0(d)^2=13/1188$. The cubic reductions in squared distance for the real and complex reports are approximately $0.02281048$ and $0.00803048$, with $\delta\approx0.10821532$. Applications to actual zeros require independently verified gaps and count budgets. The causal kernel uses relative zero heights, while the kinetic trace in [§5.1](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01) uses squared mass ratios.
+
 **Complex readouts with room for one right-hand level (model derivation, `ARGUED`).** Keep the common cutoff, phase, and movable old levels. Shorten the empty right interval to $(0,d)$ and allow at most one unit atom in $[d,H]$. Measure errors in the unnormalized $L^2([-L,H],\mathrm du)$ norm. Let $Q$ project orthogonally away from the two old exponential modes and write $P=1-Q$ for the projection onto them on the whole window. Write $g=QK$ and $v_x=QK(\cdot-x)$. Suppose $0<\lambda H<\pi/2$ and $g(H)>0$. For $d<H$ sufficiently close to $H$, the minimum real and complex distances between spectra with different central multiplicities are
 $$
 D_{\mathbb R}=\|g-\cos(\lambda d)v_d\|_2,\qquad
