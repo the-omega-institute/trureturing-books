@@ -561,6 +561,25 @@ A manual derivation follows: replace the constant $e^{\gamma}$ of the ruler by a
 
 ::: {.remark #rem-robin-criterion-literature title="Robin’s Criterion"}
 **Robin’s criterion (G. Robin, 1984).** [@thm-robin-of-rh] gives the forward implication. The reverse implication follows by the manual derivation above, using the symmetries and [@thm-off-line-zero-robin-violation]. Applying the forward implication to the frozen [@conj-riemann-hypothesis] and dividing by $n$ gives the original inequality $\sigma(n)/n < e^\gamma\ln\ln n$ for every $n>5040$.
+
+**Testing the endpoints where the least common multiple changes (manual derivation).** Write $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$. For each prime power $q=p^a\ge11$, with $p$ prime and $a$ a positive integer, set $L_q=\operatorname{lcm}(1,\ldots,q)$. The first endpoint is $L_{11}=27720>5040$. Starting at $L_q$, divide by $64$ as long as the quotient is an integer greater than $5040$. This gives $L_q=64^{j_q}b_q$. On the sequence $64^k b$ starting at $b$, let $J(b)$ be the first index where the ruler gain $H_k$ reaches or exceeds the divisor-ratio gain $B_k$. By [@ex-robin-5040-threshold] the margin decreases up to $J(b)$ and is nondecreasing thereafter. Stopping at $L_q$ therefore gives
+
+$$
+s_q=\min\{j_q,J(b_q)\},\qquad
+M_q=R(64^{s_q}b_q)=\min_{0\le k\le j_q} R(64^k b_q).
+$$
+
+For example, at $q=64$ the highest power of $2$ dividing $L_{64}$ is $64$. The odd quotient $b_{64}$ has a divisor $3^3\cdot5^2\cdot7\cdot11>5040$, so $j_{64}=1$. The finite Euler product gives the two margins as approximately $3.627315$ and $0.196602$, with the minimum at the endpoint $L_{64}$.
+
+In the equivalence below, $q$ ranges over these prime powers and $N$ over the integers.
+
+$$
+\mathrm{RH}
+\quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0)
+\quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
+$$
+
+Under RH, [@thm-robin-of-rh] gives strict positivity of every $R(64^k b_q)$, hence of the attained minimum on each finite segment. Conversely, suppose RH failed. Every zero in the critical strip is nonreal, so reflection and conjugation give one with $\operatorname{Re}\rho>1/2$ and $\operatorname{Im}\rho>0$. By [@thm-off-line-zero-robin-violation] there is a $t$ for which $N=\operatorname{lcm}(1,\ldots,\lfloor t\rfloor)>5040$ and $R(N)<0$. The least common multiple changes only when a new prime power raises the exponent of its prime. Taking the largest prime power $q$ up to $\lfloor t\rfloor$ therefore gives $N=L_q$. Since $\operatorname{lcm}(1,\ldots,10)=2520$, we have $q\ge11$. Thus $M_q\le R(L_q)<0$, and the integer attaining that margin satisfies $5040<64^{s_q}b_q\le L_q\le\exp(B_0\ln B_0)$, preserving the original bound on the size of the witness. The same argument shows that requiring just $R(L_q)\ge0$ at every endpoint already implies RH.
 :::
 
 As [@thm-full-symmetry-not-localization] shows, the symmetries allow zeros off the line. The theorem below cites `riemannHypothesis` and `LFunction_eq_zero_re`, both kernel-checked declarations frozen in D5. The original proof is due to Levent Alpöge.
