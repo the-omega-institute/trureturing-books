@@ -30,6 +30,14 @@ The same minimum-size design attains the two-dimensional noise rate. Suppose all
 
 For the lower bound take $A_i=z$ and $D_{ij}=zd$ for $1\le z\le5/4$. The matrix $(z^2+zd)J-zdI$, where every entry of $J$ is one, has one positive and $n-1$ negative eigenvalues. For normalized weights put $Q=\sum_{i<j}a_i a_j\le1/2$. The defect is $2dQ/(\sqrt{1+2dQ/z}+1)$, with $z$ derivative uniformly $O(d^2)$, and the diagonal entries are $z^2$. This gives the same worst-case error $\min(1,\eta/d^2)$, including the constant-order regime.
 
+For the constant-coefficient model, now take $d\le D_{ij}\le Cd$ for fixed $C>1$. Each finite comparison has $\tau$ width at most $H>0$ and absolute reading error at most $\eta$. Assume the chart fits the fixed-node routes at width $h\ge cH$ for some fixed $c>0$. Then the worst-case entrywise errors for the axis rates $A_i$ and the mixed excesses $D_{ij}$ have orders
+$$
+r=\min(1,\eta/(Hd^2)),\qquad dr.
+$$
+The same $N$ finite comparisons attain these rates. Divide the reports by $h$ and apply the previous inversion to estimate every axis rate to $O(r)$. At small noise, substitute in $D=(G^2+2GL)/(2x)$. Since $G=O(d)$, the axis-rate error contributes only $O(dr)$ to the mixed excess, while the defect error contributes $O(\eta/H)$. In the saturated regime a constant estimate within each parameter range attains the stated orders.
+
+For the lower bounds use $A_i=z,D_{ij}=zd$ again. Any forward same-endpoint route comparison cancels the endpoint increment $z\,d\tau$. The remaining rate has $z$ derivative uniformly $O(d^2)$, so a change $\delta$ in $z$ changes each comparison by at most $O(Hd^2\delta)$. Choose $\delta$ to be a small fixed multiple of $r$ so both models are admissible and each comparison can return the midpoint of its true readings under both models. With a shared random seed the adaptive transcripts coincide, while the targets differ by $\delta$ and $d\delta$. Additional readings therefore leave the same lower bounds on worst-case expected error with bounded noise.
+
 ## How accurately can finite routes separate the common rate from the mixed term? {#ou-forward-clock-lorentz-slab-inversion}
 
 `MODEL / ARGUED` Put $\tau=s+t$. Suppose both axis rates are $z(\tau)\in[1,5/4]$ and the mixed parameter is $D=dzw$, with known $0<d\le1/4$ and $w(\tau)\in[1,2]$. Assume that $z,w$ each have first derivative supremum and $\alpha$-Hölder seminorm at most $0<L\le1$, with $0<\alpha\le1$. A same-endpoint comparison has absolute error at most $\eta$. When $\eta/(d^2L)$ is sufficiently small and the required routes fit in the regular chart, the optimal errors for the point values $z,w$ have orders
