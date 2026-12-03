@@ -49,6 +49,20 @@ $$
 
 `ARGUED / CERT` 把满足同一报告的拟合两两相比，取 $\cos(2\pi K(\lambda+e))$ 的绝对差的上确界作为曝光 $e=0,1$ 的实迹直径，两次均以零为绝对相位原点。若 $r$ 比标称值高 $1.5$ ppm，增益计误差半宽为 $0.6567$ ppm，则跨整数圈的两套拟合已经可以共报。第二次曝光的实迹可相差超过 $0.0435$，第一次的直径仍为无绕回时的约 $0.00956$。同一读数下，绕回开始与第一次直径开始增大的阈值，按增益计误差全宽计，分别约为 $1.3133856$ 和 $1.3134118$ ppm。保持该误差半宽，把读数改为高于标称值 $2$ ppm，则增益上限排除绕回。两条正交到达线仍给出相同的无序分析器份额与记忆分割。[固定读数的阈值推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369543908)
 
+## 圆周快门的增益与曝光分布
+
+这里可以先由理想快门求曝光分布，再问有限组素数相位是否实现它。取周长为 $1$ 的相位圆，按归一化弧长抽相位。快门是取值于 $[0,1]$ 且能到达两个端点的函数 $g$。增益上限 $L$ 约束读数变化与相位圆上两点的最短弧长之比，即 $|g(s)-g(t)|\le L\,d(s,t)$。
+
+::: {.theorem #thm-ou-circle-shutter-output-laws title="往返快门的最小增益与全部曝光分布" lean="D5/S3/Observer/Conditioning/TriangleShutterRigidity.triangle_shutter_rigidity D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures"}
+快门的增益上限至少为 $2$，能取 $L=2$ 的恰为 $g(t)=2d(t,a)$，其中 $a$ 是某一相位。每个这样的三角快门均给出 $[0,1]$ 上的均匀输出。更一般地，给定 $L\ge0$ 及支撑于 $[0,1]$ 的 Borel 概率 $\mu$，存在以 $L$ 为 Lipschitz 上界的全行程快门，其输出概率为 $\mu$，当且仅当每个 Borel 集 $E\subseteq[0,1]$ 都满足 $2|E|\le L\mu(E)$。这里 $|E|$ 是实直线上的勒贝格测度。
+:::
+
+::: proof
+在分别读到 $0$ 和 $1$ 的两处切开圆周，两段都经过整个读数区间。每段上 $L$ 乘以 $E$ 的原像长度都至少为 $|E|$。取 $E=[0,1]$ 得 $L\ge2$。在增益 $2$ 处，两段都只能以恒定斜率走过半圈。反向构造从 $\mu$ 的广义分位函数出发。测度下界使分位函数的 Lipschitz 常数至多为 $L/2$。先用三角快门得到均匀参数，再作用分位函数便实现 $\mu$，其中原子对应分位函数的常值段。完整证明由 Lean 内核检查。
+:::
+
+例如 $L>2$ 时，以权重 $2/L$ 取均匀律、以其余权重停在零读数上，便得到允许的含原子输出。有限目录产生的相位及其经验曝光分布仍要由该目录的标定来确定。
+
 ## 未知噪声律下的参考读数 {#ou-orthogonal-unknown-noise-reference}
 
 零增量参考将带符号弧段比较扩展到噪声律未知的仪器。见[高斯仪器的参考钟](appendix-a-two-shape-tangent-clocks.md#ou-orthogonal-variance-reference-clock)。
