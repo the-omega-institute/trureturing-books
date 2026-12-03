@@ -641,3 +641,56 @@ The witnesses also avoid $a,b=\pm i$ since the witness primes are inert. Thus mu
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification.py
 ~~~
+
+#### Independent residues of the third and fourth sine symbols {#ou-waist-three-six-middle-sine-ramification}
+
+On each of the four selected normalizations, $(-1,S_3)$ and $(-1,S_4)$ have independent nonzero residues, even after adjoining the outer coordinate graph symbols and the separable boundary family. Here $S_j$ is the reconstructed sine, with the fixed signs of the selected phase system.
+
+In the projection formulas write $T=(1+c^2)K$ for the third-sine numerator, with $K$ depending only on $a,b$. The reconstructed product $S_3S_4$ is a nonzero constant times $K/((1+a^2)(1+b^2))$. This follows by multiplying the third sine proportional to $T/q$ by the fourth sine proportional to $q/D_0$. At a transverse finite cut $F=K=0$ over a residue field that embeds into an odd inert local field, $K$ has order one. The six circle pairs there are regular, since a pole would put a square root of $-1$ in the residue field. Thus the two sines have nonnegative orders summing to one.
+
+The following transverse residue cuts all avoid the eight outer graph divisors and the separable outer boundary. The column $j$ records the sine certified to be a unit at the lift.
+
+| Target | Middle sign | $j$ | Prime | $(a,b)$ | Jacobian modulo the prime |
+| --- | --- | ---: | ---: | --- | ---: |
+| 4 | − | 3 | 19 | (9, 15) | 16 |
+| 4 | − | 4 | 19 | (8, 13) | 15 |
+| 4 | + | 3 | 19 | (2, 15) | 12 |
+| 4 | + | 4 | 19 | (7, 13) | 6 |
+| 6 | − | 3 | 31 | (6, 18) | 22 |
+| 6 | − | 4 | 47 | (2, 21) | 24 |
+| 6 | + | 3 | 43 | (23, 35) | 30 |
+| 6 | + | 4 | 23 | (12, 4) | 9 |
+
+To certify the unit, reduce the marked edge equations in the indicated local field. The ordinary frame, phase, reset and signed joint identities extend to the cut, since each is a polynomial identity in integral circle pairs with the fixed signs. If the indicated sine vanished in the residue field, its cosine would be $1$ or $-1$. Enumerate these two values, the second circle pair and the other of the third and fourth pairs. The first and sixth pairs are prescribed by $a,-b$. The ordinary frame equation determines the fifth rotation by multiplying by the inverses of the known inputs on its left and right. Check that the result is a circle rotation, then check reset, actual length phase with the prescribed outer signs, and signed joint invariant. The replay excludes every such residue word. The indicated sine is therefore a unit, and the other sine has order one at that cut.
+
+The two tame residue rows are consequently $(0,[-1])$ and $([-1],0)$. The eight graph factors and separable boundary functions are units at these cuts, and every class already in $\operatorname{Br}(X)$ has zero residue there. Thus neither sine symbol can be repaired by the other or by the earlier families. The result leaves the rational points open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-third-sine-ramification.py
+python3 books/omega-unification/replay/waist-three-six-degenerate-letter-residues.py
+~~~
+
+#### The second and fifth sine residues {#ou-waist-three-six-fixed-sine-cuts}
+
+On each of the four selected curves $X$, there is a closed point where $S_2$ has order one and the other five sines are units. There is a second point with the same property for $S_5$. At both points the residue field lacks $i$, the six cosines are units, and the eight outer graph factors and all separable outer boundary factors are units.
+
+Use the signed residue words in the replay at $p=31$ for target 4 and $p=19$ for target 6. The replay checks the signed joint product modulo $p$. Write edge $j$ in the Cayley chart $x_j$ with cosine $\eta_j(1-x_j^2)/(1+x_j^2)$ and sine $2x_j/(1+x_j^2)$, where $\eta_j=-1$ chooses the reciprocal chart. For the vanishing edge $k$, fix $x_k=u$. The determinant of the five normalized frame, phase and reset derivatives in the other five controls is a unit in each case.
+
+| Target | Middle sign | $p$ | Minor for $k=2$ | Minor for $k=5$ |
+| --- | --- | ---: | ---: | ---: |
+| 4 | − | 31 | 13 | 23 |
+| 4 | + | 31 | 12 | 16 |
+| 6 | − | 19 | 18 | 15 |
+| 6 | + | 19 | 4 | 14 |
+
+Hensel lifting gives a unique analytic branch on $u\in p\mathbb Z_p$ through the chosen residue word. Indeed, after writing the five dependent controls as their residues plus $p$ times new variables, the five defects divided by $p$ are an invertible affine system in the new variables modulo $p$. Its nonlinear part is divisible by $p$. Iterating with the inverse of the linear part modulo $p$ gives convergent power series in $u/p$ on the disk. The three frame entries and imaginary phase determine the full frame and phase on the identity residue balls. On the branch $S_k=2u/(1+u^2)$.
+
+To identify the projected branch, lift at $u=p$ and evaluate modulo $p^{14}$. The exact circle and frame identities determine the signs whenever the relevant quantities are nonzero. The finite residue comparisons at this precision distinguish the two possibilities for every sign used in the chosen projection. The lifted word solves the corresponding reset and phase equations. The lift has finite $c$ and nonzero leading coefficients in $c$. The factors removed from the resultant are units because $a,b$ avoid $0,\pm1$ modulo the inert prime. The replay excludes every competing factor at $u=p$, so the resultant forces the selected factor $F$ to vanish there and throughout a neighborhood of $p$. The identity theorem for the analytic function $F(a(u),b(u))$ extends this to the disk, including $u=0$ when the reciprocal chart puts $c$ at infinity. On the neighborhood of $p$ the rational reconstruction by the simple resultant factor agrees with the word. At $u=0$ the replay detects a nonzero partial derivative of $F$, so the projected point lifts to the smooth normalization there.
+
+The two computed outer pairs at $u=0,p$ differ modulo $p^{14}$, so the projection is nonconstant. The pullbacks of the rational circle coordinates agree with the analytic word by the identity theorem for meromorphic functions. At $u=0$ the pullback of $S_k$ has order one, so its order on the smooth curve is one too, by multiplicativity of orders under the local map. The resulting zero lies above a closed point, since the zero divisor of a nonzero rational function on $X$ is finite over $\mathbb Q$. Its residue field embeds in $\mathbb Q_p$. The other sines and all cosines have nonzero reduction by the residue word. The outer coordinates avoid $0,\pm1$ and the eight graph equations modulo $p$.
+
+The two cuts force the coefficients of $(-1,S_2)$ and $(-1,S_5)$ to vanish in any unramified combination with the other sine symbols, cosine symbols, outer graph symbols and separable outer boundary symbols. The earlier third- and fourth-sine cuts then force the coefficients of $(-1,S_3)$ and $(-1,S_4)$ to vanish. The first and sixth sine symbols already belong to the separable outer boundary family. Its residue tests and the outer graph tests therefore leave exactly the span of the six cosine classes modulo constants, of dimension five on each curve. The simultaneous local cancellation of that span applies to the entire unramified part of this family. The existence of rational points remains open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-fixed-sine-cuts.py
+~~~

@@ -474,7 +474,7 @@ $$
    | $L = L_{\max}$ | $2^{L_{\max}}$ | $4^{L_{\max}}$ | $8^{L_{\max}}$ | 模型截止层 |
 :::
 
-球面四叉树在每个有限深度均有定义。模型的截止层用于选择展示或计数的范围。 第五张卡固定展示 $L=0,1,2,3$。在 $L=3$，子球半径恰等于卡上的分辨率阈值 $1/8$，舞台在三种模式下都标出“$L_{\max}=3$ · 停机”。卡上另用 FRACTRAN 程序 $[2/3]$ 演示三步计数：每步在结果仍为整数时乘以 $2/3$，由 $27$ 依次得到 $18$、$12$、$8$。$8$ 不能被 $3$ 整除，程序便停机。按停机稳定律，继续请求步进仍得到 $8$。[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)
+球面四叉树在每个有限深度均有定义。模型的截止层用于选择展示或计数的范围。 第五张卡固定展示 $L=0,1,2,3$。在 $L=3$，子球半径恰等于卡上的分辨率阈值 $1/8$，舞台在三种模式下都标出“$L_{\max}=3$ · 停机”。卡上另用 FRACTRAN 程序 $[2/3]$ 演示三步计数：每步在结果仍为整数时乘以 $2/3$，由 $27$ 依次得到 $18$、$12$、$8$。$8$ 不能被 $3$ 整除，程序便停机。按停机稳定律，继续请求步进仍得到 $8$（[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）。[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)比较模型的第三层截止读数、第四层素数断口与克莱因喉道重置。
 
 在第 $L = 2$ 层，球面单枚 $\mathcal{E}_{1/8}$ 裂变为 $4^2 = 16$ 枚子三角形，而外接立方体则划分为 $8^2 = 64$ 个子立方体，各有一颗内切球，在组合分枝数上与[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的 $\mathrm{SO}(4, \mathbb{Q})$ 双侧 $8 \times 8 = 64$ 重卦算子形成精确呼应。对六素数寄存器 $M_6 = 30{,}030$（$\varepsilon_{\mathrm{self}} = \frac{1}{30{,}030}$），模型选取截止层 $L_{\max} = \lfloor \log_2 30{,}030 \rfloor = 14$。 此时 $2^{-14}>1/30{,}030>2^{-15}$，第 $15$ 层才首次达到或低于阈值。
 
