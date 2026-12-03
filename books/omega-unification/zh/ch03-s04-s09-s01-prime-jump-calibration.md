@@ -559,6 +559,24 @@ $$
 
 取指数后整数部分消去。两个独立均匀变量的积分给出 $nw,nv$ 处的正弦基数函数因子，再由 $v=1-w$ 得上式的实乘子。若 $v=a/b$ 有理，则有正整数 $a,b$ 使 $3^b=2^{a+b}$，违背唯一分解。故每个 $c_n$ 均非零，逐项相除便可恢复 $\mu$ 的全部傅里叶系数。三角多项式的一致稠密性保证这些系数能确定任意 Borel 概率测度。对密度 $1\pm\varepsilon\cos(2\pi nd)$、$0<\varepsilon\le1$，两输入的总变差为 $2\varepsilon/\pi$，两输出的总变差等于该数乘 $|c_n|$。当 $n\to\infty$，两输出都在总变差下趋于均匀分布，两输入之间的距离保持固定。[傅里叶反演及其总变差边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356054654)
 
+### 三峰时钟能以多高的精度恢复偏移分布？ {#jump-clock-shift-law-stability}
+
+`MODEL / ARGUED` 采用已知增益与中心的[随机偏移扫描](#jump-clock-random-shift-law)。用 $T\mu$ 记偏移律 $\mu$ 所产生的模一残差分布。输入圆与输出圆的周长均为一，采用最短弧距离及其诱导的第一 Wasserstein 距离 $W_1$。令 $\rho=W_1(T\mu,T\nu)$、$c_n=-\sin^2(\pi nw)/(\pi^2n^2wv)$。每个整数 $m\ge2$ 与 $L=2m-2$ 均满足
+
+$$
+W_1(\mu,\nu)\le \frac{3}{L+2}+\sqrt2\,\rho\left(\sum_{n=1}^L|c_n|^{-2}\right)^{1/2}.
+$$
+
+令 $F_m(t)=m^{-1}(\sin(\pi mt)/\sin(\pi t))^2$，把 $F_m^2$ 除以其积分 $A_m=(2m^2+1)/(3m)$，得到次数为 $L$ 的概率核。在 $|t|\le1/2$ 上有 $F_m(t)\le\min(m,1/(4mt^2))$。在 $|t|=1/(2m)$ 处分段积分可得 $\int |t|F_m(t)^2\,dt\le1/2$。把两条概率律分别与该核卷积，每条所耗运输成本至多为 $3/(4m)$。下文处理样本时沿用这一步。对任意周期 1-Lipschitz 测试函数 $f$，Parseval 等式给出 $\sum_n(2\pi n)^2|\widehat f(n)|^2\le1$。平滑后的两律在 $f$ 上的积分差，至多为 $(\sum_{n=1}^L|\widehat\mu(n)-\widehat\nu(n)|^2/n^2)^{1/2}/(\sqrt2\pi)$。用耦合估计相应的模一观测系数差，至多为 $2\pi n\rho$。除以 $|c_n|$ 即得上式。[圆周平滑与反演](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357127312)
+
+**哪些观测误差的幂次可以达到？** 任取无理权重 $0<w<1$、$v=1-w$ 及 $\tau\ge1$。存在一个常数 $C$，使所有 Borel 概率律均满足 $W_1(\mu,\nu)\le C\rho^{1/(2\tau+3)}$，当且仅当 $\inf_{n\ge1} n^\tau\|nw\|>0$，其中 $\|x\|$ 表示到最近整数的距离。对充分性，令 $\Delta=\min_{1\le n\le L}\|nw\|$，则圆上 $L+1$ 个点 $0,w,\ldots,Lw$ 的两两间距至少为 $\Delta$。在原点每侧分别排序，该侧第 $j$ 近的点与原点相距至少 $j\Delta$。故 $\sum_{n\le L}\|nw\|^{-4}\le2\zeta(4)\Delta^{-4}$。由 $|\sin(\pi nw)|\ge2\|nw\|$，频率误差项至多是常数乘 $\rho L^2/\Delta^2$。在上述算术条件下，取与 $\rho^{-1/(2\tau+3)}$ 同阶的偶数 $L$ 即可。对必要性，取密度为 $1\pm\cos(2\pi n d)$ 的两个输入。其密度差的一个原函数为 $H(t)=\sin(2\pi nt)/(\pi n)$。用 1-Lipschitz 函数分部积分，距离至多为 $\int |H|$，取导数为 $-\operatorname{sgn}H$ 的周期测试函数即可达到等号。因此输入距离为 $2/(\pi^2n)$，输出距离等于该数乘 $|c_n|$。由 $|c_n|\le\|nw\|^2/(n^2wv)$ 反解便得算术条件。[Hölder 判据及其逆向推论](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357260080)
+
+**只取得 $N$ 次独立读数时，误差怎样变化？** 对每种以这些读数为输入的估计量，先在所有 Borel 偏移律中取 $W_1$ 期望误差的上确界，再对估计量取下确界，记为 $R_N$。对同一 $\tau\ge1$，$R_N=O(N^{-1/(4\tau+4)})$ 的充要条件也是上述算术条件。对输入的每个傅里叶系数，用 $e^{2\pi i n S}/c_n$ 的样本均值估计，均方误差至多为 $1/(N|c_n|^2)$。在范数 $(\sum |u_n|^2/n^2)^{1/2}$ 下，用一条概率律拟合前 $L$ 个系数，允许与最小距离相差 $N^{-1/2}$。枚举在有理点赋有理质量的有限原子概率律，取第一个符合距离条件者，即可作可测选择。利用平滑和三角不等式，期望误差至多为 $3/(L+2)+(1+2\sqrt{\sum_{n\le L}1/(n^2|c_n|^2)})/(\sqrt{2N}\pi)$。用同一间距界，根号内的和为 $O(L^{4\tau+2})$。取与 $N^{1/(4\tau+4)}$ 同阶的 $L$ 即得上界。
+
+对下界，上述两个谐波输入产生的输出密度为 $1\pm c_n\cos(2\pi n s)$，相对于均匀律的卡方散度均为 $c_n^2/2$。计算乘积密度的卡方散度，再用三角不等式，两种 $N$ 样本分布之间的总变差至多为 $\sqrt{\exp(Nc_n^2/2)-1}$。在 $N=\lfloor1/(4c_n^2)\rfloor$、$n$ 充分大时，此上界小于 $1/2$。对两个样本密度的逐点最小值积分，并合计两种估计损失，得 $R_N\ge1/(2\pi^2n)$。由统一幂率 $O(N^{-b})$ 遂有 $\|nw\|\ge c n^{1-1/(4b)}$。对 $w=2-\log_2 3$、$n=53$ 的两种输入，即使扫描 $10^{15}$ 次也满足这个下界，至少一台仪器的平均误差不小于 $1/(106\pi^2)$。[有限样本下界及有理包络](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357585508)
+
+对实际权重，Chudnovsky 的推论 11.5 适用于乘法独立的有理底数 $3,2$。任取 $\eta>0$，有 $|n\log 3-k\log 2|\ge C_\eta\max(1,n,|k|)^{-2-\eta}$。取最接近 $n\log_2 3$ 的整数 $k$，左侧等于 $(\log2)\|nw\|$。故确定性反演可用任意小于 $1/7$ 的正指数，统计幂率可用任意小于 $1/12$ 的正指数。常数依赖指数余量。在连分数收敛分母上选谐波对，分别排除大于 $1/5$ 和 $1/8$ 的指数。此处仍未确定实际权重的精确指数。[算术输入，定理 11.1 与推论 11.5](https://arxiv.org/pdf/2610.28079v1) · [已发布的 Lean 源码与作者的公理审计](https://arxiv.org/src/2610.28079v1)
+
 ### 单一钟率分布的首素数恢复 {#jump-clock-single-law-first-prime}
 
 固定钟率分布后，首个素数折点给出三个相关问题：尾量有多大、怎样恢复分布、误差如何传播。
