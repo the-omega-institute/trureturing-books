@@ -16,15 +16,15 @@ Under this gain constraint and deterministic error model, the least per-entry er
 
 Classical RH puts the nontrivial zeta zeros on the critical line. With enclosures of half-width $\delta=10^{-6}$, take common $\gamma_0,\gamma_1,\gamma_2,\gamma_7$, and put $p_j=\gamma_j/\gamma_0$. At $(p_0,p_1,p_2)$ give $P$ masses $(L(1-z),Lz,1-L)$. At $(p_0,p_1,p_7)$ give $Q$ masses $(Lz,L(1-z),1-L)$. The instrument assigns each mass and splits it equally between $\pm p_j$. Each route independently chooses $L\in[662\delta^2,1]$ and $z\in[0,1/4]$. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Enclosures for the positive zero ordinates](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
-Each route independently takes $t\in[2.17530,2.17532]$ and $b\in[-\delta,\delta]$. Set $x_m=1+(u+t+b-m)\delta$ and $y_m=p_1+(v+t+b-m)\delta$, with $(u,v)=(-1/2,3/8)$ for $P$ and $(1/2,-1/4)$ for $Q$. Using the kernel above, read $A=K(x_3,y_3)$ and $B=K(x_h,y_h)$ at $h=53/29+13\delta/2$, and take $U$ to be the mean of $K(x_2,x_2)$ and $K(y_2,y_2)$. The four entries share a gain $g\ge g_{\min}>0$ and an additive offset. Report the ratio of differences.
+Each route independently takes $t\in[2.17530,2.17532]$ and $\eta\in[-\delta,\delta]$. Set $x_m=1+(u+t+\eta-m)\delta$ and $y_m=p_1+(v+t+\eta-m)\delta$, with $(u,v)=(-1/2,3/8)$ for $P$ and $(1/2,-1/4)$ for $Q$. Using the kernel above, read $A_{\rm mix}=K(x_3,y_3)$ and $B_{\rm mix}=K(x_h,y_h)$ at $h=53/29+13\delta/2$, and take $U$ to be the mean of $K(x_2,x_2)$ and $K(y_2,y_2)$. The four entries share a gain $g\ge g_{\min}>0$ and an additive offset. Report the ratio of differences.
 
 $$
-O=\frac{2(U-A)}{10^5(A-B)}
+O=\frac{2(U-A_{\rm mix})}{10^5(A_{\rm mix}-B_{\rm mix})}
 $$
 
 This ratio cancels both calibration parameters, and swapping the diagonal entries leaves the report unchanged.
 
-At the enclosure centers, take $t=2.17530$, $b=0$, $L=662\delta^2$, and $z=1/4$. The clean reports are approximately $7.388000629$ and $89.972139858$. The measured denominator stays positive throughout the parameter box. With absolute error at most $0.0015429\,g_{\min}$ on each entry after gain, the measured ratio is below $55.4815$ for $P$ and above it for $Q$. Keep the mixed entries at their original depths and move the diagonal mean to depth $5$. At the centers, fixing $z_P=1/1000$ gives an exact match of the clean reports at a $z_Q$ of approximately $0.244941098$. [Error bound and rational comparison of the two depths](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387700652)
+At the enclosure centers, take $t=2.17530$, $\eta=0$, $L=662\delta^2$, and $z=1/4$. The clean reports are approximately $7.388000629$ and $89.972139858$. The measured denominator stays positive throughout the parameter box. With absolute error at most $0.0015429\,g_{\min}$ on each entry after gain, the measured ratio is below $55.4815$ for $P$ and above it for $Q$. Keep the mixed entries at their original depths and move the diagonal mean to depth $5$. At the centers, fixing $z_P=1/1000$ gives an exact match of the clean reports at a $z_Q$ of approximately $0.244941098$. [Error bound and rational comparison of the two depths](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387700652)
 
 ## How do three native right-corner phases determine one Hopf axis? {#calibration-three-scale-corner-axis}
 
