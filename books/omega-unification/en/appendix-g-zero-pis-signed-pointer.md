@@ -129,3 +129,124 @@ The Riemann–von Mangoldt formula and its $O(\log T)$ remainder give discrepanc
 The coherent projectors along $z=\sqrt{\tau}/(2x)$ have trace-norm variation $O(\sqrt\tau)$ on $I$. Indeed their trace distance is $2\sqrt{1-e^{-(z-w)^2}}\le2|z-w|$. Integration by parts with the interval discrepancy bounds the difference between the coherent erased contrasts of the empirical and smooth restricted laws by $O(\sqrt\tau/T)$. The labelled integrand is monotone and bounded by one, so its discrepancy cost is $O(1/T)$.
 
 At each $x\in I$, the squared excitation amplitudes of the actual $n$-copy vector are binomial with parameter $p=z^2/(n+z^2)$. The coherent squared amplitudes are Poisson of mean $z^2$. The total variation distance is at most $np^2+|np-z^2|\le 2z^4/n$, by the binomial-to-Poisson bound and a Poisson coupling. The two amplitude vectors use the same coordinate signs. Their squared norm difference is bounded by twice the total variation distance, so the trace-norm difference of their projectors is $O(z^2/\sqrt n)=O(\sqrt\tau/T)$ uniformly on $I$. This transfers both contrasts to the actual finite-copy ensemble with the same error. Finally $\sqrt\tau/T=o(e^{-\lambda\tau})$ uniformly in the stated growing-budget range. The nonnegative-loss restriction inequality restores the full magnitude ensemble.
+
+## Phase exposure required for an exact sign pointer {#ou-zero-pis-phase-oracle-budget}
+
+Suppose the apparatus receives $x=\sigma\gamma$ only through calibrated phase queries with a known phase orientation and a stable reference. In a finite circuit, the query at stage $j$ is $e^{-ixG_j}$, where $G_j$ is Hermitian with $\|G_j\|\le t_j/2$. Between queries use any $x$-independent operations, including the known offset phases in the constructions below. A finite collection of classical feedback branches can be stored coherently and used to control the next generator. In that case $t_j$ bounds the stage over all branches. Write $\mathcal T=\sum_j t_j$.
+
+Let the apparatus report a positive sign with probability $p_+(x)$. Require no positive report at any negative tested ordinate, and suppose $p_+(\gamma_1)\ge\vartheta>0$, where $\gamma_1$ is the first positive ordinate. Both a deterministic readout and a heralded exact readout with success at least $\vartheta$ at that first ordinate satisfy these conditions. Then
+$$
+ \mathcal T\ge
+ \frac{\pi}{4(T+\gamma_1)}\bigl(2N_{\rm d}(T)\log2-\log(1/\vartheta)\bigr),
+$$
+where $N_{\rm d}(T)$ counts distinct positive ordinates through $T\ge\gamma_1$. In particular a deterministic exact sign circuit requires $\mathcal T=\Omega(\log T)$. A fixed finite budget fails on the full spectrum even when heralding is permitted with positive success at the first ordinate.
+
+Indeed, dilate the fixed operations and write $V(z)$ for the analytic continuation. With positive-report effect $M$, the entire function $p_+(z)=\langle\psi,V(\bar z)^*M V(z)\psi\rangle$ satisfies $|p_+(z)|\le e^{\mathcal T|\operatorname{Im}z|}$. Each continued query has norm at most $e^{t_j|\operatorname{Im}z|/2}$. Every negative tested ordinate is a zero of even order at least two, since this function is nonnegative on the real line and is nonzero at $\gamma_1$. Apply Jensen on a disk centered at $\gamma_1$ of radius $2(T+\gamma_1)$. Each such zero contributes at least $\log2$ per order. Using the mean $2/\pi$ of $|\sin\theta|$ and the lower bound at the center gives the inequality. The count of simple critical-line zeros gives $N_{\rm d}(T)\gg T\log T$. [Simple-zero density, Theorem 1.1](https://arxiv.org/pdf/1002.4127)
+
+There is a stronger criterion for one coherent superposition of delays. Use a pure delay register with probability law $\mu$ supported on $[-A,A]$, and apply the phase $e^{ixt}$ at delay $t$. The two signs are exactly distinguishable on a finite magnitude list if and only if
+$$
+K(\gamma+\gamma')=0\quad\text{for all listed }\gamma,\gamma',
+\qquad K(z)=\int e^{izt}\,d\mu(t).
+$$
+The overlap of a positive-sign state and a negative-sign state equals this transform at a pair sum. Their spans must be orthogonal for one binary measurement to be exact, and orthogonality also suffices. Let $S_T$ be the set of distinct pair sums. Jensen at radii $2T$ and $2eT$ gives $A\ge\pi |S_T|/(2eT)$, since $K(0)=1$, $K$ vanishes at both signs of each sum and $|K(z)|\le e^{A|\operatorname{Im}z|}$.
+
+For an upper bound convolve the symmetric two-point delay laws on $\{\pm\pi/(2s)\}$ for $s\in S_T$. Their transform is a product of cosines with a zero at every required sum. The resulting finite coherent register has half-width $(\pi/2)\sum_{s\in S_T}1/s=O(T\log^2 T)$. To bound the sum, count ordered pairs with maximum ordinate in each dyadic interval and use the zero count $O(u\log u)$ through its upper endpoint $u$. If the pair sums of unordered pairs are all distinct, the lower bound has the same order $T\log^2 T$. This last sharp order uses the explicitly stated additive hypothesis. [Earlier positive filters for prescribed zero frequencies](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-window-zero-budget)
+
+### A deterministic adaptive construction
+
+The same finite sign list admits a deterministic protocol with at most $2m-1$ phase queries and budget
+$$
+ \mathcal T\le 2\pi\sum_{j=1}^m\gamma_j^{-1}.
+$$
+It retains the original two signed candidate lists and repeats the following test while both are nonempty. Let $+\gamma_i$ and $-\gamma_j$ be the largest remaining magnitude at each sign. Query for time $\pi/(\gamma_i+\gamma_j)$ from a fresh Ramsey state. The two tested parameters give orthogonal output states. Measure in their basis, then discard the tested candidate belonging to the other outcome. The true parameter is never discarded, since following either of the tested values it has zero probability of producing the outcome that would discard it. An empty list therefore determines the sign with certainty.
+
+After $r$ eliminations, at least one of the signs has lost at most $\lfloor r/2\rfloor$ candidates. Its largest remaining magnitude is at least $\gamma_{m-\lfloor r/2\rfloor}$. Thus the maximum query time across all branches at this stage is at most $\pi/\gamma_{m-\lfloor r/2\rfloor}$. Add these bounds over $0\le r\le2m-2$, padding a finished branch with zero exposure, to obtain the displayed budget. On the zero catalogue, partial summation gives $O(\log^2 T)$ for this construction.
+
+The upper order is sharp among strategies that choose one remaining candidate from each sign, make the minimal-duration orthogonal Ramsey test, and delete just the candidate contradicted by the result until one list is empty. Follow a branch that always deletes the candidate of greater magnitude, choosing a fixed tie rule. Until the two least-magnitude candidates are compared with each other, both survive. Each lies in the closed interval between the two tested inputs. For the minimal duration, an input strictly inside that interval gives both outcomes positive probability. At an endpoint the sole possible outcome keeps that endpoint. Thus the prescribed branch is possible for each of the two least-magnitude inputs up to their comparison. At that comparison take the surviving endpoint as the true input. From then on it stays in the tested intervals and is never chosen for deletion. This realizes the entire prescribed branch with positive probability for that input. Every test that deletes magnitude $d$ costs at least $\pi/(2d)$, and the list that empties loses every magnitude. The worst-branch exposure is at least $(\pi/2)\sum_j\gamma_j^{-1}=\Omega(\log^2T)$ on the zero catalogue.
+
+### Sharp logarithmic cost for heralding
+
+For a prescribed finite list $0<\gamma_1<\cdots<\gamma_m\le T$, let $\vartheta_*(\mathcal T)$ be the supremum of the minimum success probability over both signs and all listed magnitudes, among exact heralded circuits with phase budget at most $\mathcal T$. The circuit may output a failure flag. For $0<\mathcal T\le \pi m/(2T)$, set
+$$
+B=2\sum_{j=1}^{m}\log\frac{\pi m}{\mathcal T(\gamma_j+\gamma_1)}.
+$$
+Then
+$$
+ B-2m\ \le\ \log\frac1{\vartheta_*(\mathcal T)}\ \le\ B+\log 2.
+$$
+The inequalities concern arbitrary finite adaptive circuits of the stated oracle type.
+
+For the lower bound on the logarithmic cost, center Jensen at $\gamma_1$ and use radius $R=\pi m/\mathcal T$. Each negative input is a double zero of $p_+$, at distance $\gamma_j+\gamma_1$ from the center. Since $R\ge2T$, Jensen and the same growth bound give
+$$
+\log\frac1{p_+(\gamma_1)}
+\ge 2\sum_j\log\frac{R}{\gamma_j+\gamma_1}-\frac{2\mathcal T R}{\pi}=B-2m.
+$$
+The minimum success over the list is bounded by the success at that input.
+
+To attain the other inequality, choose a tentative sign $\epsilon$ by a fair independent coin. At step $j$ perform a Ramsey test of $x+\epsilon\gamma_j$ with delay $t=\mathcal T/m$ from a fresh qubit. Its designated outcome has probability $\sin^2(t(x+\epsilon\gamma_j)/2)$. The known offset uses an $x$-independent phase. Report $\epsilon$ only if every step gives its designated outcome. A wrong sign forces one probability to vanish. For a correct sign, the sum of magnitudes lies in $[\gamma_1+\gamma_j,2T]$, so all arguments remain in the monotonic half-quadrant. The worst success is attained at $\gamma_1$ and equals $\frac12\prod_j\sin^2(\mathcal T(\gamma_1+\gamma_j)/(2m))$. The chord bound $\sin u\ge2u/\pi$ for $0\le u\le\pi/2$ yields the upper bound on the logarithmic cost.
+
+For the zero catalogue through $T$, $m\asymp T\log T$, and $\sum_j\log(T/(\gamma_j+\gamma_1))=O(m)$ by partial summation of the zero count. In the regime $\mathcal T=o(\log T)$ this gives the leading logarithmic price $2m\log(m/(T\mathcal T))+O(m)$ for exact heralding.
+
+### The sharp deterministic phase budget under RH {#ou-zero-pis-sharp-deterministic-phase-budget}
+
+Assume the imported classical Riemann Hypothesis. With the same calibrated phase reference and known fixed controls, exact deterministic sign readout through height $T$ has minimum exposure $\Theta(\log T)$. The lower bound is the Jensen bound above. For the upper bound we construct a bounded trigonometric polynomial with exact values on both signed parts of the catalogue, then synthesize its measurement with equal-duration qubit queries. [Imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+Write $\Xi(x)=\xi(1/2+ix)$. Its standard positive cosine representation implies $|\Xi(x)|\le\Xi(0)$ for real $x$. To see the positivity with this variable convention, let $\psi(y)=\sum_{n\ge1} e^{-\pi n^2y}$ and $f(u)=e^{u/2}\psi(e^{2u})$. Splitting the Mellin integral for the completed zeta at one and using the Jacobi theta transformation gives
+$$\Xi(x)=\frac12-2(x^2+1/4)\int_0^\infty f(u)\cos(xu)\,du.$$
+The same transformation gives $f(-u)=f(u)+\sinh(u/2)$, hence $f'(0)=-1/4$. Two integrations by parts rewrite the display as $2\int_0^\infty(f''-f/4)\cos(xu)\,du$. Each summand of $f''-f/4$ is $e^{u/2-r}(4r^2-6r)$ with $r=\pi n^2e^{2u}\ge\pi$ for $u\ge0$, and is positive. Under RH, the even order-one Hadamard product paired at $\pm\gamma$ gives
+$$ \frac{\Xi(x)}{\Xi(0)}=\prod_{\gamma>0}(1-x^2/\gamma^2), $$
+where each ordinate occurs with analytic multiplicity. The convergence of $\sum\gamma^{-2}$ follows from the usual zero count. In the paired factorization the exponential prefactor is constant by evenness and is removed by division at zero.
+
+Take $U=T$, $\delta=\pi/(2U)$ and $s_\gamma=\sin^2(\delta\gamma)$ for $0<\gamma\le U$. Choose the integer
+$$ b=\max\{1,\lceil\sum_{\gamma>U} U^2/\gamma^2\rceil\}. $$
+The zero count gives $b=O(U\log U)$ by summing the upper dyadic bands. Define
+$$ q(s)=(1-s)^b\prod_{0<\gamma\le U}(1-s/s_\gamma). $$
+Its degree $d$ is $O(T\log T)$, it has $q(0)=1$, and its roots are positive. More precisely, if $N(t)$ counts ordinates with multiplicity, then
+$$ d= N(U)+\sum_{\gamma>U}U^2/\gamma^2+O(1)
+     =2U^2\int_U^\infty N(t)t^{-3}\,dt+O(1)
+     =\frac U\pi\log\frac{U}{2\pi}+O(\log U). $$
+The second equality follows by integrating $2U^2t^{-3}$ from $\max(U,\gamma)$ and summing. The last uses the Riemann–von Mangoldt formula. We claim $|q(s)|\le1$ for all $0\le s\le1$.
+
+For $s<1$ write $s=\sin^2\theta$, $\theta\in[0,\pi/2)$ and $x=\theta/\delta$. With $\phi=\delta\gamma$ the addition formula gives
+$$1-\frac{\sin^2\theta}{\sin^2\phi}=
+\left(1-\frac{\theta^2}{\phi^2}\right)
+\frac{\operatorname{sinc}(\phi+\theta)\operatorname{sinc}(\phi-\theta)}{\operatorname{sinc}^2\phi}.$$
+Here $\operatorname{sinc}(v)=\sin(v)/v$ continued by one at zero. The quotient on the right is in $[0,1]$ by concavity of $\log\operatorname{sinc}$ on $(-\pi,\pi)$. Its second derivative is $1/v^2-1/\sin^2v<0$ away from zero and has negative limiting value at zero. This bounds the absolute product over $\gamma\le U$ by the corresponding truncated $\Xi$ product. For the tail, put $y=(x/U)^2$. By convexity of $r\mapsto-\log(1-r y)$ on $[0,1]$,
+$$ -\sum_{\gamma>U}\log(1-x^2/\gamma^2)
+\le -b\log(1-y)\le -b\log(1-s). $$
+The last inequality uses $\sin\theta\ge2\theta/\pi=x/U$. Thus the full positive tail of the $\Xi$ product is at least $(1-s)^b$. With the bound on $|\Xi(x)|$, this gives $|q(s)|\le1$. At $s=1$ the factor $(1-s)^b$ gives the result directly.
+
+For $r>0$ define a real polynomial in $s$ by
+$$ H_r(s)=\frac{1-(q(s)/q(-r))^2}{s+r},\qquad
+P(s)=\frac1\pi\int_0^\infty r^{-1/2}H_r(s)\,dr. $$
+The division is exact and $\deg H_r\le2d-1$. Each coefficient stays bounded as $r\downarrow0$ since $q(0)=1$ and the quotient extends by polynomial division. Each is $O(1/r)$ as $r\to\infty$, by writing the numerator as $(q(-r)^2-q(s)^2)/q(-r)^2$ and factoring the divided difference of $q^2$. Hence the coefficient integrals converge and $\deg P\le2d-1$. Since the roots of $q$ are positive, $q(-r)\ge1$. For $0<s\le1$ the integrand is bounded between zero and $r^{-1/2}/(s+r)$. The classical integral of the latter divided by $\pi$ is $s^{-1/2}$. At every root $s_\gamma$ of $q$ the upper bound is attained. For a finite computation of the coefficients, $P$ is the Hermite interpolant of $s^{-1/2}$ with twice each multiplicity in $q$. Indeed, $s^{-1/2}-P(s)$ is $q(s)^2$ times a smooth function near every positive root, by subtracting the two integrals. These $2d$ conditions uniquely determine $P$. It follows that
+$$ p(\theta)=\frac{1+\sin\theta\,P(\sin^2\theta)}2 $$
+is a real trigonometric polynomial of degree at most $4d-1$. It takes values in $[0,1]$ on the full circle and takes exact values $1$ at $\theta=\delta\gamma$ and $0$ at $\theta=-\delta\gamma$ for each tested ordinate.
+
+For synthesis put $z=e^{i\theta}$. By scalar Fejér–Riesz, $p=|a(z)|^2$ and $1-p=|c(z)|^2$ for ordinary polynomials $a,c$ of degree at most $4d-1$. The column $v=(a,c)^t$ has unit norm on the circle. If its degree is $e>0$, the leading coefficient $v_e$ is orthogonal to the constant coefficient $v_0$ by the $e$-th Fourier coefficient of its squared norm. The projection $\Pi$ onto the leading coefficient line therefore makes $(I-\Pi+z^{-1}\Pi)v(z)$ a polynomial of degree at most $e-1$ still of unit norm on the circle. Iterate to a constant unit column. Reversing the factorization, each factor $I-\Pi+z\Pi$ is implemented, up to a common scalar phase, by $e^{-ix\delta(I/2-\Pi)}$. Each $I/2-\Pi$ is a conjugate of the same $Z/2$ by a known fixed control, so one physical phase generator suffices for all queries. Reading the first coordinate after at most $4d-1$ queries realizes $p$. The total exposure is at most $(4d-1)\delta=2\log(T/(2\pi))+O(\log T/T)$. An effective zero-count upper bound suffices to choose an integer damping exponent without a catalogue beyond $T$. The physical source of the calibrated phase access in the equal-time apparatus remains open.
+
+### A leading upper coefficient of one {#ou-zero-pis-leading-sharp-phase-budget}
+
+The damping exponent in the preceding construction can be reduced to $O(T)$. The leading zero density cancels between the sinc distortion and the omitted product tail. Consequently the same circuit construction has exposure at most $\log(T/(2\pi))+O(1)$. If the distinct positive ordinate count is asymptotic to the multiplicity-inclusive count, this leading coefficient is also necessary.
+
+Put $U=T$, $s=\sin^2\theta<1$, $x=2U\theta/\pi$, $y=(x/U)^2$ and $S=-\log(1-s)$. With $g(v)=\log\operatorname{sinc}(v)$ on $(-\pi,\pi)$, define
+$$
+F(t)=\begin{cases}
+ g(\pi t/(2U)+\theta)+g(\pi t/(2U)-\theta)-2g(\pi t/(2U)),&0\le t\le U,\\
+ -\log(1-x^2/t^2),&t>U.
+\end{cases}
+$$
+For $x$ outside the zeros, the logarithm of the undamped sine-product modulus is $\log|\Xi(x)/\Xi(0)|+\sum_{\gamma>0}F(\gamma)$. The desired product bound at zeros follows directly from its factors.
+
+On $[0,U]$, $F$ is nonpositive and nonincreasing. Indeed the Euler sine product expands $g(v)$ as a power series in even powers with negative coefficients. In each term of $g(\phi+\theta)+g(\phi-\theta)-2g(\phi)$ only positive even powers of $\theta$ remain, with nonpositive coefficients in the nonnegative variable $\phi$. At $U$ this branch has value $\log(1-s)-\log(1-y)\in[-S,0]$. On $(U,\infty)$ the positive branch is decreasing with limit zero and obeys $F(t)\le (U/t)^2 S$ by the convexity estimate above. Its absolute derivative is $2x^2/[t(t^2-x^2)]$, in particular $O(x^2/t^3)$ on $[2U,\infty)$.
+
+For constant density the integral vanishes. Indeed $\int_0^\infty\log|1-x^2/t^2|\,dt=0$, as follows by evaluating the continuous antiderivative $t\log|1-x^2/t^2|+x\log|(t+x)/(t-x)|$ at the endpoints. Also
+$$\int_0^{\pi/2}\log|1-\sin^2\theta/\sin^2\phi|\,d\phi=0.$$
+To verify the latter, split the integrand into $\log|\sin(\phi+\theta)|+\log|\sin(\phi-\theta)|-2\log\sin\phi$. The derivative of the integrated expression in $\theta$ vanishes by symmetry at the integration endpoints, and its value at zero is zero. Subtract the first integral from the second after the change $\phi=\pi t/(2U)$. The log-sinc identity yields $\int_0^\infty F(t)\,dt=0$.
+
+Write $N(t)=(t/(2\pi))(\log(t/(2\pi))-1)+E(t)$ with $|E(t)|\le C_0\log(2+t)$. In the integral of $F$ against the smooth count, the constant part $\log(U/(2\pi))/(2\pi)$ of its density contributes zero. The remaining part has absolute value at most $US/\pi$. Below $U$ use $|F|\le S$ and integrate $|\log(t/U)|$. Above $U$ use $(U/t)^2 S$ and integrate $\log(t/U)$. The Stieltjes contribution of $E$ has absolute value at most $6C_0 S\log(3+2U)$ for $U\ge1$. In fact, the boundary terms at $U$ across the two branches cost at most $C_0 S\log(2+U)$ since the jump of $F$ is $S$. The variations below $U$ and from $U$ to $2U$ each cost at most $C_0 S\log(2+2U)$. Beyond $2U$ use $|F'|\le 8x^2/(3t^3)$, $x^2/U^2\le S$, and $\log(2+t)\le\log(2+2U)+\log(t/(2U))$. An ordinate exactly at $U$ is assigned to the first branch. Thus $b=\lceil U/\pi+6C_0\log(3+2U)\rceil$ suffices in $q$. The degree is $N(U)+b$ and the exposure is at most $(4d-1)\pi/(2U)=\log(U/(2\pi))+1+O(\log U/U)$ for this choice.
+
+For the leading lower bound let $p_+(x)$ be the positive probability of any exact deterministic circuit with exposure $\mathcal T$. Its boundary values on the tested catalogue satisfy $p_+(\gamma_j)=1$ and $p_+(-\gamma_j)=0$ for every $j$. Between $-\gamma_1$ and $\gamma_1$ there is a real $c$ with $p_+'(c)=1/(2\gamma_1)$ by the mean-value theorem. Every tested input is an extremum of $p_+$ on the real line, hence a zero of its derivative. Both endpoints of each consecutive positive interval have probability one, and both endpoints of each consecutive negative interval have probability zero. Apply Rolle's theorem to $p_+$ itself on each such interval to get a derivative zero in its open interior. If $\gamma_j$ denotes the increasing distinct catalogue, this yields four derivative zeros within $\gamma_j+\gamma_1$ of $c$ for each $j\ge2$, counting new zeros from the two signs and the two preceding open intervals. The two first signed inputs supply two more. By Cauchy's estimate on radius $1/(1+\mathcal T)$, $|p_+'(z)|\le e(1+\mathcal T)e^{\mathcal T|\operatorname{Im}z|}$. Jensen at $c$ of radius $T+\gamma_1$ now gives
+$$\frac{2\mathcal T(T+\gamma_1)}\pi+\log\bigl(2e\gamma_1(1+\mathcal T)\bigr)
+\ \ge\ 4\int_0^T\frac{N_{\rm d}(u)}u\,du-O(\log^2 T).$$
+Here the error absorbs the first pair and the difference between $\log(T/\gamma_j)$ and $\log((T+\gamma_1)/(\gamma_j+\gamma_1))$, since $\sum_{\gamma_j\le T}\gamma_j^{-1}=O(\log^2 T)$. If $N_{\rm d}(T)\sim T\log T/(2\pi)$, this gives $\mathcal T\ge(1-o(1))\log T$ for any sequence of circuits with $\mathcal T=O(\log T)$. Circuits with larger exposure already obey that asymptotic lower bound. Under this additional distinct-count hypothesis the minimum is asymptotic to $\log T$.
