@@ -34,6 +34,53 @@ If the reflected waypoints are distinct and $w$ has a transverse component outsi
 
 For a rational example take $p=1$, $r=i$, and intermediate points $(2+i+2j)/3$ and $(1+2i+2j)/3$. Their leg overlaps occur in opposite orders, $2/3,1/3$ and $1/3,2/3$. The common product is $1/2-i/2-j/6-k/6$ with squared norm $5/9$. The first intermediate point lies in neither arc plane of the second route. This pair thus shares the two round readouts and the proper time of $g_0$, while a spatial conformal clock can distinguish the paths.
 
+## How accurately do finite noisy clock readings recover the velocity distribution? {#ou-forward-clock-lorentz-velocity-stability}
+
+`MODEL / ARGUED` A forward path has unit $\tau$ width and velocity distribution $\mu$ on the normalized $n$-axis simplex, with mean at its barycenter. The coordinate box between the endpoints lies in the open chart. Each query reads proper time in an allowed constant Lorentzian metric, or subtracts the known time of a same-endpoint reference path, with absolute error at most $\eta$. Put $p=n-1$ and use the Euclidean simplex distance in the Wasserstein distance $W_1$. For every fixed compact family of metrics and at most $T$ comparisons, the worst-case expected error is bounded below by a positive constant times
+$$
+\max\left\{(T+1)^{-1/p},\ \frac{1}{\log(1/\eta)}\right\}.
+$$
+The constant is independent of $T$ and $\eta$. The second term applies at small positive $\eta$ and is zero for exact readings. The lower bound allows any jointly measurable randomized adaptive choice of metrics. For one fixed compact family, comparisons chosen in advance attain this order.
+
+### Lower bounds for the number and accuracy of readings
+
+Near the barycenter of the simplex, take a regular grid symmetric about the barycenter, with $M\ge2(T+1)$ points and $M$ comparable to $T+1$. Separate the points by at least $4r$, where $r$ is comparable to $M^{-1/p}$. At each grid point place a triple spaced by $r$ in a fixed tangent direction. Assign each point mass $1/(3M)$, then add $\delta X_j(1,-2,1)$ on triple $j$, with $\delta=1/(6M)$ and $|X_j|\le1$. Both mass and first moments on each triple are preserved, so all these velocity measures are realized by piecewise linear paths with the same endpoints. Each clock reading is affine in $X$.
+
+Give the independent coordinates $X_j$ the density $p_1(x)=(15/16)(1-x^2)^2$ on $[-1,1]$, extended by zero. The product density $p_X$ satisfies $\mathbb E\|\nabla\log p_X(X)\|^2=10M$. Conditional on the seed and past readings, each new affine reading restricts the prior to an affine slice. For a nonconstant reading the Jacobian factor is constant on the slice, so the conditional density is proportional to the restriction of $p_X$ to the new slice. A constant reading leaves the slice intact. Let $P$ project orthogonally onto the tangent space of the final slice, with rank at least $M-T$. For an estimate $\widehat X\in[-1,1]^M$ fixed by the transcript and seed, integrate the divergence of the compactly supported field $p_X(x)P(x-\widehat X)$ on the slice to obtain
+$$
+\mathbb E[\langle P(X-\widehat X),\nabla\log p_X(X)\rangle\mid\text{transcript, seed}]=-\operatorname{rank}P.
+$$
+Average over the transcript and seed and use Cauchy–Schwarz to get $\mathbb E\|X-\widehat X\|^2\ge(M-T)^2/(10M)$. Since each coordinate error is at most two, the expected sum of absolute errors is at least $(M-T)^2/(20M)$. For each grid center $c_j$, the function $\varphi_j(a)=\max(0,r-\|a-c_j\|)$ is positive at just the middle point among the grid triples. Its integral changes from baseline by $-2\delta r X_j$. Use the integral of each function against the estimated measure to obtain a clipped $\widehat X_j$. The supports are separated and any signed sum is $1$-Lipschitz. Wasserstein duality gives $W_1\ge2\delta r\|X-\widehat X\|_1$, yielding a lower bound of order $r$. With bounded noise an adversary can still return exact readings.
+
+For the noise lower bound, take $m+1$ equally spaced points on a short segment of length $2b$ through the barycenter. Normalize binomial weights on even and odd indices to obtain two velocity laws. Their signed difference has weights $2^{1-m}(-1)^j\binom mj$ and vanishing moments through degree $m-1$. Both means are at the barycenter. The absolute cumulative weights sum to one, giving distance $W_1=2b/m$. For any fixed compact family of metrics, all square-root rates on this line are analytic and bounded in a common complex neighborhood. With $b$ sufficiently small, the Taylor remainder bounds the clock gap in every metric by $Cq^m$ for some $0<q<1$. Take $m$ comparable to $\log(1/\eta)$ so the gap is at most $2\eta$. A midpoint reply to each query gives the two laws the same adaptive transcript and yields the logarithmic lower bound.
+
+### A family of metrics that attains both bounds
+
+Fix $0<\epsilon\le1/4$. Use $z_i\in[b_0/2,b_0]$ for $i<n$ and $z_n=0$, with $b_0=1/16$. Put
+$$
+g_{ij}=1-(z_i+z_j)/2+\epsilon(1-\delta_{ij}),\qquad
+R(a)=1+\epsilon(1-\|a\|^2).
+$$
+On the hyperplane of coordinate sum zero the form is $-\epsilon\|v\|^2$. The axes are timelike and have positive mutual pairings, giving Lorentzian signature and a common future time cone. The squared rate on the simplex is $R(a)-z\cdot a$. Write $u_i=a_i/R(a)$ for $i<n$ and $B=\sum_{i<n}u_i$. The equation
+$$
+\epsilon(B^2+\|u\|^2)R^2+(1-2\epsilon B)R-1=0
+$$
+has a unique positive solution, which recovers $a_i=Ru_i$ and $a_n=1-RB$. Its derivative in $R$ is at least $1-2\epsilon$, giving Lipschitz bounds for the map and its inverse on their domains. Push $\sqrt R\,d\mu$ forward to $\nu$. The clock reading is then $\int\sqrt{1-z\cdot u}\,d\nu(u)$.
+
+Take $L$ equally spaced nodes per $z_i$ for $L^p$ readings. Choose an estimated measure consistent with the readings. Probability laws with the prescribed mean form a compact metric space, and the feasibility constraints have closed graph and compact sections, so the estimator admits a measurable selection. Let $H$ be the difference of the true and estimated transforms. Since $\sum_i u_i\le1$, it is analytic and uniformly bounded on the complex polydisc $|z_i|\le3/4$, and $|H|\le2\eta$ at the tensor nodes. The one-variable Lagrange interpolation operator from the nodes to $|z_i|\le b_0$ has norm at most $(8e)^{L-1}$, with Cauchy integral remainder $O(q_0^L)$ for $q_0=2b_0/(3/4-b_0)$. Write $D_i=1-I_i$ for the one-variable remainder operator. Expand $1-\prod_i(1-D_i)$ as a sum of products of remainder operators. Applying the Cauchy contour in each affected coordinate bounds a product of $j$ remainders by $O_p(q_0^{jL})$, giving total remainder $O_p(q_0^L)$. Tensor interpolation amplifies node noise by at most $(8e)^{p(L-1)}$. Take $L\le c_p\log(1/\eta)$ for a sufficiently small constant $c_p>0$. The interpolant and remainder together are $O_p(e^{-cL})$. At $\eta=0$ the interpolant vanishes.
+
+Multivariate Cauchy estimates bound the moment errors for $\nu$ by $O_p((|\alpha|+1)^{3/2}b_0^{-|\alpha|}e^{-cL})$. This uses the absolute binomial coefficient of order $k$ for the square root, of order $k^{-3/2}$ for $k\ge1$, and a multinomial coefficient of at least one. Pull a $1$-Lipschitz test on the simplex back to the $u$ coordinates and divide by $\sqrt R$. After subtracting an initial constant from the test, the resulting function is bounded and Lipschitz and extends to the unit cube. Applying Jackson approximation in each coordinate gives a polynomial of degree at most $m$ in each variable with uniform error $O_p(1/m)$. Tensor interpolation at equally spaced nodes bounds the sum of absolute monomial coefficients of the polynomial by $C_p(4e)^{pm}$. With $m$ a small fixed multiple of $L$, the contribution from moment errors is exponentially small and the total error on the tests is $O_p(1/L)$. Take $L$ to be the integer part of the smaller of $T^{1/p}$ and $c_p\log(1/\eta)$. For a small budget a fixed law with the prescribed mean gives the constant error bound.
+
+### Endpoint constraints at finite rational precision
+
+The metric parameters and sampling nodes can all be rational. For a grid denominator $Q$, write $Qa_i$ as its integer part $k_i$ plus its fractional part $f_i$. Let $S_i=\sum_{j\le i}f_j$ and take $V$ uniform on $[0,1)$. Set
+$$
+b_i=\lfloor V+S_i\rfloor-\lfloor V+S_{i-1}\rfloor,\qquad S_0=0 .
+$$
+Each $b_i$ is zero or one, their sum is the integer $S_n$, and their expectations are $f_i$. The grid point $(k_i+b_i)/Q$ has conditional mean $a$ and each coordinate changes by at most $1/Q$. Applying this rounding to $\mu$ yields a grid measure with the same endpoints at $W_1$ distance at most $\sqrt n/Q$.
+
+For a rational reading error bound $\eta$, rational tolerance $\rho>0$, and sufficiently large $Q$, this grid replacement changes each reading by at most $\rho$ because the rate kernels of the compact metric family are uniformly Lipschitz. At each grid point approximate the rate within $\rho$ by rational bisection. Given $J=L^p$ rational reports, solve for nonnegative grid weights with mass one, mean at the barycenter, and each approximate clock sum within $\eta+2\rho$ of its report. The rounded true law satisfies these rational linear constraints. At an extreme point the mass and mean rows have rank at most $n$ and at most one bound per report can be tight, so no more than $n+J$ weights are positive. The true and fitted clock values then differ at each node by at most $2\eta+3\rho$. With $\rho=2^{-cL}$ for a sufficiently large integer $c$, the same interpolation argument gives $O_p(1/L)$ error. Rational rounding preserves the endpoint, and rate approximation enters the tolerance for the finite readings.
+
 ## Can three directional clock differences recover the meridian Lorentzian form? {#ou-forward-clock-lorentz-defect-inversion}
 
 `MODEL / ARGUED` Suppose the rate at a point comes from a Lorentzian form of signature $(+,-)$ and both known coordinate axes are independent future timelike vectors. Let the axis rates be $A,B>0$ and write the mixed entry as $AB+D$. Reverse Cauchy–Schwarz gives $D>0$. At direction $(t,1-t)$ put $L(t)=At+B(1-t)$ and $x(t)=t(1-t)$. The direct proper-time rate is $F(t)=\sqrt{L(t)^2+2Dx(t)}$, and the directional defect measured by the direct and broken paths is $G(t)=F(t)-L(t)$.
