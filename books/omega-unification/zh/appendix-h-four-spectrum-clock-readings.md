@@ -18,7 +18,7 @@ $$
 
 设参考两拍 $(m_0,n_0)$ 满足 $0<m_0<d$、$0<n_0<J(m_0)$。若两拍各自容许相同绝对误差，最小最大误差 $e_*$ 是 $J(m_0-e_*)=n_0+e_*$ 在 $(0,m_0)$ 中的唯一根。左减右增保证唯一。小于该误差的闭盒中 $n\le n_0+e<J(m_0-e)\le J(m)$；等号时内部常向量实现 $(m_0-e_*,n_0+e_*)$。对严格递增桥，$e_*$ 仍是下确界，但不可达。任意更大的容差由同均值严格递减向量逼近常向量实现。
 
-**区间计算。** 对公开的十七点布局（总变差约 $2.93222\times10^{10}$），以四谱区间为输入重算，最大内部权约 $0.246209179$，确定性上端最大缺口约 $0.082069726$。由参考第一拍 $T_1$ 得第二拍区间约为 $[0.9936865714,0.9978057522]$，而 $T_2\approx0.9936626148$。让两拍同时浮动时，$4.82773365\times10^{-6}<e_*<4.82773367\times10^{-6}$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点的实部都是 $1/2$。参考读数在 $\xi$ 乘积中将共轭零点配对，与第十二章的 $T_j$ 定义一致。这是固定位置、固定权重的连续径向松弛。真实有限正零点高度要求 $0<y<1$，与末节点的 $y=1$ 不相容，故真实目录仍需另作检验。重新选择引力布局也会改变此阈值。[十七点布局与四谱来源](https://github.com/the-omega-institute/trureturing-books/issues/2819#issuecomment-7245709384)
+**固定布局的计算。** `NUM` 对公开的十七点布局（总变差约 $2.93222\times10^{10}$），以四谱区间为输入重算，最大内部权约 $0.246209179$，确定性上端最大缺口约 $0.082069726$。由参考第一拍 $T_1$ 得第二拍区间约为 $[0.9936865714,0.9978057522]$，而 $T_2\approx0.9936626148$。`CERT` 让两拍同时浮动时，$4.82773365\times10^{-6}<e_*<4.82773367\times10^{-6}$。由公开的指数 $k_i$ 取 $X_i=\exp(k_i/16)$，归一有符号权重的绝对值。参考矩由精确匹配前两拍的求积节点 $z_j$ 与概率 $q_j$ 计算，即 $T_1=\sum_j q_j(1-z_j)$、$T_2=\sum_j q_j(1-z_j)/(1+3z_j)$。使用下列输入包围作外舍入区间运算，在所列 $e_*$ 下、上界处，$J(T_1-e)-T_2-e$ 分别落在 $(4.71,4.72)\times10^{-14}$ 与 $(-5.22,-5.21)\times10^{-14}$，由严格单调性认证根的包围。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点的实部都是 $1/2$。参考读数在 $\xi$ 乘积中将共轭零点配对，与第十二章的 $T_j$ 定义一致。这是固定位置、固定权重的连续径向松弛。真实有限正零点高度要求 $0<y<1$，与末节点的 $y=1$ 不相容，故真实目录仍需另作检验。重新选择引力布局也会改变此阈值。[十七点布局与四谱来源](https://github.com/the-omega-institute/trureturing-books/issues/2819#issuecomment-7245709384) [节点指数与权重包围](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299559684) · [参考钟求积节点、权重包围与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342179736)
 
 **重选四谱截止时，三十三拍的符号混合（手工推导与区间计算）。** `MODEL` 允许在 $0<X\le1$ 上重选任意有限有符号截止测度 $\mu$，仍用上面的四谱引力条件。令 $V=\|\mu\|_{\mathrm{TV}}$，单位效率的共同可测确定性映射 $y=\phi(X)$ 读出 $p=\phi_*(|\mu|/V)$，这里不要求保端或单调。假定 $p$ 至多有十七个支撑点并精确匹配第 12.1 节单位尺度参考钟的前 $33$ 拍。记节点质量为 $p_i$，并把正、负 Jordan 部分到第 $i$ 个标签的归一化质量记作 $a_i^+,a_i^-$。钟只保留 $p_i=a_i^++a_i^-$，引力归一保留 $\sum_i(a_i^+-a_i^-)=1/V$。`ARGUED` 取 $s_i$ 为各标签的多数符号，平局任选。将每个标签改成纯多数符号，带号总质量至多改变 $2M$，其中 $M=\sum_i\min(a_i^+,a_i^-)$。故 $M\ge\frac12\min_{s_i=\pm1}|\sum_i s_i p_i-1/V|$。仅要求引力总质量时等号可达。从最近的纯符号分配出发，把总量等于距离一半的质量从适当的一种符号改到另一种，在变号的标签内用两个互异截止承载两种符号。完整的四谱矩还须另行满足。
 
@@ -70,9 +70,9 @@ $$
 
 ## 四谱共同截止的两拍效率门槛 {#sec-ou-appa-gravity-clock-efficiency-derivation}
 
-**模型内手工推导与区间计算。** 固定第 11.2.2 节共享的十七个正截止 $X_i$ 及有符号权重 $w_i$。这组解的总变差为 $V=\sum_i|w_i|\approx2.93222\times10^{10}$。令 $a_i=|w_i|/V$。假设钟的制备经一个保端、非减且 Lipschitz 常数至多为 $L=10^4$ 的映射 $\phi:[0,1]\to[0,1]$。它在 $y_i=\phi(X_i)$ 上分配概率 $a_i\eta_i/\sum_j a_j\eta_j$，其中 $1\le\eta_i\le R$。引力标定仍用同一组 $w_i$。沿用第 12 章的全谱参考，令 $r_i=1-y_i$、$m=T_1$、$n=T_2$ 及 $f(r)=r/(4-3r)$。精确匹配要求 $r$ 和 $f(r)$ 在这组钟概率下的均值分别为 $m$ 和 $n$。 [十七点输入与引力矩](https://github.com/the-omega-institute/trureturing-books/issues/2819#issuecomment-7245709384) · [共同二次预解式钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+**模型内手工推导（ARGUED）与区间计算。** 固定第 11.2.2 节共享的十七个正截止 $X_i$ 及有符号权重 $w_i$。这组解的总变差为 $V=\sum_i|w_i|\approx2.93222\times10^{10}$。令 $a_i=|w_i|/V$。假设钟的制备经一个保端、非减且 Lipschitz 常数至多为 $L=10^4$ 的映射 $\phi:[0,1]\to[0,1]$。它在 $y_i=\phi(X_i)$ 上分配概率 $a_i\eta_i/\sum_j a_j\eta_j$，其中 $1\le\eta_i\le R$。引力标定仍用同一组 $w_i$。沿用第 12 章的全谱参考，令 $r_i=1-y_i$、$m=T_1$、$n=T_2$ 及 $f(r)=r/(4-3r)$。精确匹配要求 $r$ 和 $f(r)$ 在这组钟概率下的均值分别为 $m$ 和 $n$。 [十七点输入与引力矩](https://github.com/the-omega-institute/trureturing-books/issues/2819#issuecomment-7245709384) · [共同二次预解式钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
 
-加原点 $X_0=0$、$r_0=1$，并置 $X_{17}=1$、$r_{17}=0$。相邻差须满足 $0\le r_{i-1}-r_i\le L(X_i-X_{i-1})$。满足这些不等式就可用折线插值。记 $\ell_i=\max(0,1-LX_i)$。在这组节点上，前十六点的上包络 $\min(1,L(1-X_i))$ 均为 $1$。令
+加原点 $X_0=0$、$r_0=1$，并置 $X_{17}=1$、$r_{17}=0$。相邻差须满足 $0\le r_{i-1}-r_i\le L(X_i-X_{i-1})$。满足这些不等式就可用折线插值。记 $\ell_i=\max(0,1-LX_i)$。`CERT` 在这组节点上，前十六点的上包络 $\min(1,L(1-X_i))$ 均为 $1$。令
 
 $$
 \lambda=\frac{f(\ell_9)-n}{\ell_9-m},\qquad t=\frac{4-\sqrt{4/\lambda}}{3},\qquad H(r)=f(r)-n-\lambda(r-m).
@@ -80,17 +80,17 @@ $$
 
 由 $f'(t)=\lambda$，直接通分得到 $H(r)-H(t)=12(r-t)^2/[(4-3t)^2(4-3r)]$。这给有理求逆的一阶截断补上了精确平方余项，分母在整个实区间 $0\le r,t\le1$ 上为正。$H$ 在 $t$ 两侧分别严格下降和上升。故逐点最小值在 $s_i=\max(t,\ell_i)$（$i<17$）与 $s_{17}=0$ 取得。整条轮廓可把常值 $t$ 夹在两条端点包络之间来实现。两条包络均非增且为 $L$-Lipschitz，取最小值或最大值都保留这两个性质。 [《OMEGA 数学》§7.1.1 的有理求逆](https://github.com/the-omega-institute/trureturing-books/blob/fdfad91c1ca5eee17c1da7dac59b67e3db14b1bc/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain)
 
-令 $c_i=H(s_i)$。区间计算给出第 $1$ 至 $8$ 点及末点的 $c_i>0$，第 $10$ 至 $16$ 点的 $c_i<0$。第九点的 $c_9=0$ 由 $\lambda$ 的定义给出。令 $P=\sum_{c_i>0}a_i c_i$、$B=-\sum_{c_i<0}a_i c_i$。两拍精确匹配时，消去 $\lambda$ 倍的第一拍差便有
+令 $c_i=H(s_i)$。`CERT` 由下列十七点指数及有符号权重包围求 $X_i,a_i$，由精确匹配前两拍的求积节点 $z_j$ 和概率 $q_j$ 求 $m=\sum_j q_j(1-z_j)$、$n=\sum_j q_j(1-z_j)/(1+3z_j)$。按上述公式作外舍入区间运算，得 $3.92651464<\lambda<3.92651465$、$0.99689526<t<0.99689527$、$\ell_9-m>0.00092008$、$\ell_{11}-t>0.00040515$、$t-\ell_{12}>0.00337121$，且前十六点的上包络均为 $1$。第 $1$ 至 $8$ 点及末点的 $c_i>1.9331\times10^{-5}$，第 $10$ 至 $16$ 点的 $c_i<-2.9689\times10^{-5}$。因 $s_9=\ell_9$，第九点的 $c_9=0$ 由 $\lambda$ 的定义精确给出。 [节点指数及有符号权重包围](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299559684) · [参考矩求积包围与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342179736) `ARGUED` 令 $P=\sum_{c_i>0}a_i c_i$、$B=-\sum_{c_i<0}a_i c_i$。两拍精确匹配时，消去 $\lambda$ 倍的第一拍差便有
 
 $$
 0=\sum_i a_i\eta_i H(r_i)\ \ge\ \sum_i a_i\eta_i c_i\ \ge\ P-RB.
 $$
 
-因此 $R\ge R_*=P/B$。区间计算给出 $109.4522<R_*<109.4523$。取 $r=s$，正残差点取效率 $1$，负残差点取效率 $R_*$。第一拍令第九点的效率取 $32.845888\ldots$，严格介于 $1$ 与 $R_*$ 之间。此时上式取等，第二拍也精确匹配。每个更大的上限都允许这组制备，所以非减桥的可行上限恰为 $[R_*,\infty)$。
+因此 $R\ge R_*=P/B$。`CERT` 上述输入给出 $1.0625034830\times10^{-4}<P<1.0625034831\times10^{-4}$、$9.7074633014\times10^{-7}<B<9.7074633015\times10^{-7}$。用未截短的区间计算 $P/B$ 得 $109.4522<R_*<109.4523$。取 $r=s$，正残差点取效率 $1$，负残差点取效率 $R_*$。第一拍确定 $\eta_9=-[\sum_{c_i>0}a_i(s_i-m)+R_*\sum_{c_i<0}a_i(s_i-m)]/[a_9(\ell_9-m)]$。同一组区间给出 $32.84588<\eta_9<32.84590$，故严格介于 $1$ 与 $R_*$ 之间。 `ARGUED` 此时上式取等，第二拍也精确匹配。每个更大的上限都允许这组制备，所以非减桥的可行上限恰为 $[R_*,\infty)$。
 
 两次取等固定了各节点的钟坐标及归一后的效率。$\ell_{11}>t>\ell_{12}$ 使临界轮廓的第 $12$ 至 $16$ 点全取 $t$，因而严格递增的 $\phi$ 无法达到临界值。给轮廓 $s$ 混入充分小的正比例的 $1-X$，节点便严格下降。保持正残差组的效率为 $1$，重解第九点与负残差组的两个效率。用第一拍和消去第一拍后的残差作两行，临界行列式为 $-a_9(\ell_9-m)B\ne0$。两个效率因而连续地留在任给的 $R>R_*$ 之内，严格类的可行上限恰为 $(R_*,\infty)$。唯一性限于带标记节点上的读数与效率，节点之间可以有不同插值。这个端点判据使用闭径向坐标，末点 $y=1$ 对应零纵标。若钟只允许实际正零点，固定保端布局的末点已经违反支撑条件。重新选择引力布局时，总变差与效率的联合边界需要另求。
 
-若两拍容许各有绝对误差 $\varepsilon$，则一阶差的消去给出 $P-RB\le R(1+\lambda)\varepsilon$，因为钟的归一化因子 $\sum_i a_i\eta_i$ 至多为 $R$。例如限制倍率为 $19$ 时，两拍中至少一拍偏离参考值超过 $9.37\times10^{-7}$。这个界只作用于此处从引力配权出发的钟制备。
+若两拍容许各有绝对误差 $\varepsilon$，则一阶差的消去给出 $P-RB\le R(1+\lambda)\varepsilon$，因为钟的归一化因子 $\sum_i a_i\eta_i$ 至多为 $R$。`CERT` 用上述输入直接计算 $(P-19B)/(19(1+\lambda))$，其值在 $(9.38062,9.38063)\times10^{-7}$ 内。因此限制倍率为 $19$ 时，两拍中至少一拍偏离参考值超过 $9.37\times10^{-7}$。这个界只作用于此处从引力配权出发的钟制备。
 
 ## 四谱共同截止的斜率上限与两拍区间 {#sec-ou-appa-gravity-clock-slope-derivation}
 
@@ -100,9 +100,9 @@ $$
 
 严格凸的 $f$ 在下端用公用斜率 $f'(t)$ 比较，因为 $\bigl(f'(p_i)-f'(t)\bigr)(r_i-p_i)\ge0$。上端与任一可行轮廓相比，差值 $s-r$ 的正项先于负项。在线性斜段，这是因为 $c-LX-r(X)$ 非增。截到 $0$ 和 $1$ 后符号顺序保持。用交点高度 $q$ 的斜率 $f'(q)$ 比较两侧。在交点左边，两值均至少为 $q$，右边两值均至多为 $q$，所以 $f(s_i)-f(r_i)\ge f'(q)(s_i-r_i)$。两种比较中，一阶项的加权和均为零，严格凸性给出唯一的极值节点向量。固定第一拍的凸切片使第二拍遍历整个闭区间。严格递增桥可达到相应端点，当且仅当极值轮廓的每个相邻差都严格为正。
 
-**四谱端点的区间计算。** 取 $m=T_1$。首个允许上限 $L_0\approx8218.30426119072$ 由 $\sum_i a_i\max(0,1-L_0X_i)=T_1$ 给出。此时唯一轮廓为 $r^0_i=\max(0,1-L_0X_i)$，第二拍为 $n_0\approx0.99739276894441$。它在前十四点为正。记 $D=\sum_{i\le14}a_i$、$B=a_{15}+a_{16}$、$A_X=\sum_{i\le14}a_i X_i$。略增上限 $h=L-L_0>0$，下轮廓的前十四项改为 $r_i^0-hX_i$，第十五、十六项同取 $hA_X/B$。上轮廓的前十四项改为 $r_i^0+h(A_X/D-X_i)$，其余仍为零。这些式子逐项代回夹取和第一拍即可验证，直至 $h\approx0.24827916$ 时上轮廓的第一个节点达到一。代入 $f$ 后，两端在 $L_0$ 的右导数依次约为 $-1.08608706\times10^{-7}$ 与 $3.25913614\times10^{-7}$。
+**四谱端点的计算。** `CERT` 下列权重与首拍包围认证活动节点及截断条件。`NUM` 取 $m=T_1$。首个允许上限 $L_0\approx8218.30426119072$ 由 $\sum_i a_i\max(0,1-L_0X_i)=T_1$ 给出。此时唯一轮廓为 $r^0_i=\max(0,1-L_0X_i)$，第二拍为 $n_0\approx0.99739276894441$。它在前十四点为正。记 $D=\sum_{i\le14}a_i$、$B=a_{15}+a_{16}$、$A_X=\sum_{i\le14}a_i X_i$。略增上限 $h=L-L_0>0$，下轮廓的前十四项改为 $r_i^0-hX_i$，第十五、十六项同取 $hA_X/B$。上轮廓的前十四项改为 $r_i^0+h(A_X/D-X_i)$，其余仍为零。这些式子逐项代回夹取和第一拍即可验证，直至 $h\approx0.24827916$ 时上轮廓的第一个节点达到一。`NUM` 代入 $f$ 后，两端在 $L_0$ 的右导数依次约为 $-1.08608706\times10^{-7}$ 与 $3.25913614\times10^{-7}$。 [权重、首拍包围与斜率复算代码](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299559684)
 
-所有 $L>L_0$ 均有严格轮廓配平第一拍。混合 $\ell_i$ 与 $1-X_i$ 即可，因为两者的第一拍分居 $T_1$ 两侧。由于 $L_0(1-X_{16})>1$，下端在第十五、十六节点取同值。又 $L_0(X_{15}-X_{14})>1$，上端若在第十五点为正，就会让前十四点全取一，超过目标第一拍。因此两个端点均只能逼近。在 $L=10^4$，严格桥的第二拍区间端点约为 $0.99723203333367$ 与 $0.99780171707403$。即使放开斜率上限，对前十六点用 Jensen 不等式仍得到 $n\ge d f(T_1/d)>T_2$，其中 $d=1-a_{17}$。具体读数可从公开布局重解四谱矩阵，再代入上述轮廓复算。[十七点四谱布局](https://github.com/the-omega-institute/trureturing-books/issues/2819#issuecomment-7245709384) [十七个有符号权重区间与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299559684)
+所有 $L>L_0$ 均有严格轮廓配平第一拍。混合 $\ell_i$ 与 $1-X_i$ 即可，因为两者的第一拍分居 $T_1$ 两侧。`CERT` 由于 $L_0(1-X_{16})>1$，下端在第十五、十六节点取同值。又 $L_0(X_{15}-X_{14})>1$，上端若在第十五点为正，就会让前十四点全取一，超过目标第一拍。因此两个端点均只能逼近。`NUM` 在 $L=10^4$，严格桥的第二拍区间端点约为 $0.99723203333367$ 与 $0.99780171707403$。`ARGUED` 即使放开斜率上限，对前十六点用 Jensen 不等式仍得到 $n\ge d f(T_1/d)$，其中 $d=1-a_{17}$。`CERT` 用参考矩和固定权重包围计算，$2.39565\times10^{-5}<d f(T_1/d)-T_2<2.39566\times10^{-5}$。具体读数可从公开布局重解四谱矩阵，再代入上述轮廓复算。[十七点四谱布局](https://github.com/the-omega-institute/trureturing-books/issues/2819#issuecomment-7245709384) [十七个有符号权重区间与复算代码](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299559684) [参考矩求积包围](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342179736)
 
 
 **逐次抽取保端桥（`MODEL`）。** 固定斜率上限，每次独立于源抽取一条新桥。取第 12.1 节 $A=1$ 时的完整零点钟律 $p$，最高标签为 $Y$，其质量为 $P_1$。每条桥均保端、非减且为 $L$-Lipschitz。因为 $\phi(x)\ge1-L(1-x)$，整钟精确匹配迫使截止源支撑在 $x\le t=1-(1-Y)/L$。
@@ -147,7 +147,7 @@ Vp_\gamma\le\frac{[f]_\alpha d_\gamma^{1+\alpha}}{(1+\alpha)2^\alpha},\qquad
 \sum_\gamma d_\gamma\le1.
 $$
 
-黎曼–冯·曼戈尔特计数给出 $(T,2T]$ 的计重零点数与 $T\log T$ 同阶，单高度重数至多为 $O(\log T)$。在这一高度段，$\sum_\gamma\sqrt{p_\gamma}$ 至少为常数乘以 $\sqrt{\log T}$，因为 $\sqrt{m_\gamma}\ge m_\gamma/\sqrt{C\log T}$，其中 $C$ 是重数上界常数。因此全谱平方根和发散。上式在 $\alpha=1$ 时要求每个有限高度集 $A$ 都满足 $[f]_1\ge4V(\sum_{\gamma\in A}\sqrt{p_\gamma})^2$，故排除 Lipschitz 密度。取前 $1517$ 个互异高度，用 $Z=\xi''(1/2)/(2\xi(1/2))$ 和这些高度的区间包围复算这一下界，得到 $[f]_1>1193.65V$。对 $0<\alpha<1$，令 $\beta=1/(1+\alpha)>1/2$。用 $m_\gamma^\beta\le m_\gamma$ 按二进高度分组，可得 $\sum_\gamma p_\gamma^\beta<\infty$。 [第三章的计重零点公式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [正零点高度表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+黎曼–冯·曼戈尔特计数给出 $(T,2T]$ 的计重零点数与 $T\log T$ 同阶，单高度重数至多为 $O(\log T)$。在这一高度段，$\sum_\gamma\sqrt{p_\gamma}$ 至少为常数乘以 $\sqrt{\log T}$，因为 $\sqrt{m_\gamma}\ge m_\gamma/\sqrt{C\log T}$，其中 $C$ 是重数上界常数。因此全谱平方根和发散。上式在 $\alpha=1$ 时要求每个有限高度集 $A$ 都满足 $[f]_1\ge4V(\sum_{\gamma\in A}\sqrt{p_\gamma})^2$，故排除 Lipschitz 密度。对 $0<\alpha<1$，令 $\beta=1/(1+\alpha)>1/2$。用 $m_\gamma^\beta\le m_\gamma$ 按二进高度分组，可得 $\sum_\gamma p_\gamma^\beta<\infty$。 [第三章的计重零点公式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [正零点高度表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
 设 $v(x)$ 是由归一行和四谱各自的四项连续矩核组成的十七维列，$b$ 是目标矩列。假设存在对偶 $G=\lambda\cdot v$，在 $[0,1]$ 上满足 $|G|\le1$，且 $|G|=1$ 恰在十七点 $0<r_1<\cdots<r_{17}\le1$ 成立。记 $s_i=G(r_i)$、$H_i=s_i v(r_i)$，并假设以这些列组成的 $H$ 可逆且 $m=H^{-1}b$ 逐项为正。对任何满足引力矩的源，变差至少为 $\lambda\cdot b=\sum_i m_i=:V_0$。取等要求各点质量都在接触点且符号为 $s_i$，由 $H$ 可逆，唯一取等源为 $\sum_i s_i m_i\delta_{r_i}$。
 

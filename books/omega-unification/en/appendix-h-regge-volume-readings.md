@@ -120,7 +120,7 @@ $$
 C(x_1)=\frac{25\sqrt\pi}{48}\frac{t_1^{-1}-t_2^{-1}}{t_1^{5/2}+t_2^{5/2}}.
 $$
 
-The remainder is uniform over the rate box, and $C(x_1)$ strictly decreases with $x_1$. Taking $x_1=5-h^2/2$ along the same balanced path gives the sharp limit $C(5)\approx0.00120300393$ for the full box. At $x_1=7/2$, $h=10^{-3}$, and $\theta=0.188199149290488$, direct integration gives $(D_1,D_2)/h^5\approx(0.00670251050,-0.00670266600)$. With absolute error at most $\epsilon$ per coordinate in each branch, $2\epsilon<h^5/1200$ rules out a common report. This bound uses the specified shape law and a shared preparation.
+The remainder is uniform over the rate box, and $C(x_1)$ strictly decreases with $x_1$. Taking $x_1=5-h^2/2$ along the same balanced path gives the sharp limit $C(5)\approx0.00120300393$ for the full box. `NUM` At $x_1=7/2$, $h=10^{-3}$, and $\theta=0.188199149290488$, direct integration gives $(D_1,D_2)/h^5\approx(0.00670251050,-0.00670266600)$. `ARGUED` With absolute error at most $\epsilon$ per coordinate in each branch, $2\epsilon<h^5/1200$ rules out a common report. This bound uses the specified shape law and a shared preparation. [Direct-integration replay](https://github.com/the-omega-institute/trureturing-books/issues/2020#issuecomment-7374781772)
 
 ## Seven volume readings with a common rate marginal {#sec-ou-appa-regge-seven-reading-bound}
 
