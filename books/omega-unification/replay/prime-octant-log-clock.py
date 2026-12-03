@@ -1836,6 +1836,148 @@ def verify_uniform_axis_bound(free_second=False):
     print("Uniform directed coupling maximum 2A/3; Bell witness A/2 versus spin A/3.")
 
 
+def root_reference_phase():
+    lower = arb("0.73908513321516064165")
+    upper = arb("0.73908513321516064166")
+    assert lower.cos() > lower and upper.cos() < upper
+    return lower.union(upper)
+
+
+def verify_berry_attention():
+    """Enclose the two-arm orientation contrast with a calibrated cosine fixed point."""
+    theta = root_reference_phase()
+    pole_factor = ((1-theta**2)/2).sqrt()
+    for height, floor in ((1, "0.28578938"), (14, "0.47510209")):
+        coherence_floor = 1-arb(1)/(2*(arb(height)**2+arb(1)/4))
+        assert coherence_floor*pole_factor > arb(floor)
+        print("Height cutoff", height, "pole contrast lower envelope:",
+              (coherence_floor*pole_factor).str(17))
+    print("Pole contrast upper envelope:", pole_factor.str(17))
+    for p, q in ((0, 1), (1, 2), (1, 1), (2, 1), (1, 0)):
+        norm = arb(2*q*q + p*p).sqrt()
+        tan_phase = p/(norm+2*q)
+        sin_phase = tan_phase/(1+tan_phase**2).sqrt()
+        assert sin_phase >= 0 and sin_phase <= 1
+        print("Pivot", (q,q,p), "floor share", Fraction(2*q*q, 2*q*q+p*p),
+              "calibrated phase factor", (theta.sin()*sin_phase).str(15))
+
+
+    for depth in (1, 2, 16, 128):
+        m = 3*depth
+        radius = arb(m*m+1).sqrt()
+        phase_tangent = 1/(radius+m)**2
+        assert (phase_tangent-(radius-m)**2).contains(0)
+        assert 1/(4*arb(m*m+1)) < phase_tangent < 1/(4*arb(m*m))
+    print("Three primitive corner steps per frame; 36 h² tan(phi) tends to one.")
+    total, mystic = 1, 0
+    for _ in range(32):
+        assert mystic*mystic-8*mystic*total+total*total == 1
+        next_total = 8*total-mystic
+        assert total*total-mystic*next_total == 1
+        total, mystic = next_total, total
+    odd = Fraction(7, 64)/(1-Fraction(1, 64))
+    assert odd == Fraction(1, 9) and 1-2*odd == Fraction(7, 9)
+    print("Spectre signed routing factor", (2*arb(15).sqrt()-7).str(17),
+          "and cubic Haar parity factor", 1-2*odd)
+
+
+def repeated_frame_tangents(frames):
+    power = 64**frames
+    central = 3*arb(3*power).sqrt()/((4*power-1)*arb(power+2).sqrt())
+    corner = 1/(arb(9*frames**2+1).sqrt()+3*frames)**2
+    return corner, central
+
+
+def verify_coherent_addresses():
+    """Certify a two-path phase comparator with prime-weighted arm intensities."""
+    width = period/64
+    scale = arb(10)**12
+    remainder = constant*scale.log()**2/scale.sqrt()
+    error = (2+width)*remainder
+    visibility = (1-(error/width)**2).sqrt()
+    acceptance = 2*(width-error)/(period+(2+period)*remainder)
+    assert visibility > arb("0.99981") and acceptance > arb("0.03061")
+    print("RH lower bounds on arm visibility and accepted mass:",
+          visibility.str(14), acceptance.str(14))
+
+    cuts = [floor_certified(5000*(j*width).exp()) for j in (0, 1, 63, 64)]
+    prefix = weight_prefix(cuts)
+    first, last = prefix[cuts[1]][0], prefix[cuts[3]][0]-prefix[cuts[2]][0]
+    assert prefix[cuts[1]][1] == 41 and prefix[cuts[3]][1]-prefix[cuts[2]][1] == 2547
+    print("First and last cells at scale 5000: visibility and acceptance",
+          (2*(first*last).sqrt()/(first+last)).str(14),
+          ((first+last)/prefix[cuts[-1]][0]).str(14))
+
+    gain = root_reference_phase().sin()
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    threshold = arb(43)/10000
+    for frames in (1, 2, 3, 9, 10):
+        corner, central = repeated_frame_tangents(frames)
+        separation = (corner-central)/((1+corner**2)*(1+central**2)).sqrt()
+        upper = gain*abs(separation)
+        lower = visibility*coherence*upper
+        if frames == 2:
+            assert lower > threshold
+        else:
+            assert upper < threshold
+        print("Frame", frames, "conditional contrast in", lower.union(upper).str(14))
+    corner, central = repeated_frame_tangents(3)
+    # Both positive phases decrease thereafter. Their separation stays below
+    # the larger of the two third-frame phases, regardless of their ordering.
+    assert gain*max(corner, central) < threshold
+
+
+def verify_frame_signals():
+    """Read the parent-frame Berry contrast for a repeated three-digit address."""
+    from collections import Counter
+    from flint import fmpz_mat
+    from math import gcd
+
+    corners = [fmpz_mat([[int(i == j or i == k) for j in range(3)]
+                          for i in range(3)]) for k in range(3)]
+    center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
+    children = corners + [center]
+    counts = Counter()
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        determinant = 2**word.count(3)
+        assert matrix.det() == determinant
+        counts[tuple(int(x) for x in matrix.charpoly().coeffs())] += 1
+        for frames in (1, 2, 9):
+            columns = matrix**frames
+            assert columns.det() == determinant**frames
+            assert all(gcd(*(int(columns[i, j]) for i in range(3))) == 1
+                       for j in range(3))
+    assert counts == {(-1, 3, -3, 1): 3, (-1, 5, -5, 1): 18,
+                      (-1, 5, -7, 1): 6, (-2, -7, -4, 1): 9,
+                      (-2, -7, -5, 1): 18, (-4, 11, -8, 1): 9,
+                      (-8, -15, -6, 1): 1}
+    print("Repeated three-digit addresses: 3 inverse-square and 61 exponential.")
+
+    # Common reference and common finite, conjugate-paired spectral sample.
+    gain = root_reference_phase().sin()
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    threshold = arb(1)/5000
+    for frames in (1, 2, 3, 9, 10):
+        corner, central = repeated_frame_tangents(frames)
+        basis = center**(3*frames)
+        gram = basis.transpose()*basis
+        squared = gram[0, 0]
+        pair = gram[0, 1]
+        assert all(gram[i, j] == (squared if i == j else pair)
+                   for i in range(3) for j in range(3))
+        direct = arb(basis.det())/(arb(squared).sqrt()*(squared+3*pair))
+        assert (direct-central).contains(0)
+        for name, phase, last in (("333", central, 2), ("000", corner, 9)):
+            maximum = gain*phase/(1+phase**2).sqrt()
+            minimum = coherence*maximum
+            if frames <= last:
+                assert minimum > threshold
+            else:
+                assert maximum < threshold
+            print(name, frames, "port contrast in", minimum.union(maximum).str(12))
+
+
 def verify_reserved_addresses(groups, normalizer):
     """Route four explicit sets of prime addresses without splitting their weights."""
     # Each entry specifies the prime tail length, the nonreserve prefix count,
@@ -2050,8 +2192,20 @@ if __name__ == "__main__":
                        help="check whole-atom path selection and endpoint precision")
     modes.add_argument("--direction-precision", action="store_true",
                        help="check a reserved prime address witness and all second-direction maps")
+    modes.add_argument("--berry-attention", action="store_true",
+                       help="enclose the octant orientation contrast at the root phase setting")
+    modes.add_argument("--frame-signals", action="store_true",
+                       help="check parent-frame octant phase decay and orientation resolution")
+    modes.add_argument("--coherent-addresses", action="store_true",
+                       help="compare two coherent octant addresses using prime-weighted intensities")
     args = parser.parse_args()
-    if args.indivisible_paths or args.direction_precision:
+    if args.coherent_addresses:
+        verify_coherent_addresses()
+    elif args.frame_signals:
+        verify_frame_signals()
+    elif args.berry_attention:
+        verify_berry_attention()
+    elif args.indivisible_paths or args.direction_precision:
         verify_indivisible_paths(args.direction_precision)
     elif args.midpoint_gate or args.axis_coupling:
         verify_midpoint_gate(args.axis_coupling)
