@@ -606,9 +606,9 @@ Each column was checked by two exact algorithms: power-basis integration, Gaussi
 
 These remain two methods by the same worker, not independent review or Lean verification. The broad eleven-function obstruction remains valid for its original midpoint. The three certificates here concern direction approximation in a fixed twelve-function space; they establish no density as the dimension grows, zero simplicity or independent RH proof, and do not invoke the frozen classical RH theorem.
 
-## M.8.6 Thirteen functions: a complete cubic-enclosure obstruction {#sec-appm-nyman-k13-cubic-obstruction}
+## M.8.6 Thirteen functions: enclosure precision and the complete direction error {#sec-appm-nyman-k13-cubic-obstruction}
 
-**Kernel positivity cannot replace anchor accuracy (manual derivation, not formalized).** The twelve-function composite-quadrature certificate does not automatically extend to thirteen functions. With the same kernel enclosure and a cubic reciprocal lower bound for the new denominator, an allowed relaxed anchor already has full squared direction error above $1.40545$ at the first invertible cutoff. This tests a guarantee over the entire error set; it supplies no lower bound for the true anchor error.
+**Kernel positivity cannot replace anchor accuracy (manual derivation, not formalized).** The twelve-function composite-quadrature certificate does not automatically extend to thirteen functions. With the same kernel enclosure and a cubic reciprocal lower bound for the new denominator, an allowed relaxed anchor already has full squared direction error above $1.40545$ at the first invertible cutoff. This tests a guarantee over the entire error set; it supplies no lower bound for the true anchor error. A quintic reciprocal enclosure brings the worst anchor energy below one but still admits an endpoint with complete direction error above one, so the two tests must remain distinct. Increasing the order to seven and recomputing the midpoint gives complete squared direction error below $22/25<1$ for every $M\ge13$, using finite Gram blocks and inverse order. Retain the two obstructions before proving this precision repair.
 
 Extend the function indices of $T,a,Z_0,H_0$ to $1\le k\le13$ and the coordinates of $v_j,Q,q$ to $2\le k\le13$, rebuilding $A_M,A,\mathsf J_M$ by their defining formulas. Still $TZ_0=v_j$ on each open cell $1/(j+1)<u<1/j$ and vanishes for $u>1$; endpoints are null sets. The first twelve residue vectors are independent: coordinate thirteen gives $\sum_jjc_j=0$, the others give $\sum_j\lfloor j/k\rfloor c_j=0$, and descent from $k=12$ to $2$ eliminates the coefficients, then $c_1=0$. Thus invertibility holds exactly for $M\ge13$, and
 
@@ -717,6 +717,196 @@ $$
 1.40545<\mathcal F_{13}(-b_{13})<1.41369.
 $$
 
-Two exact algorithms checked all twenty-four moments, the Bernstein minimum, anchor and midpoint energies, and both endpoint bounds. The first uses power-basis integration and Gaussian inversion. The second reconstructs kernel factors of degree at most $15$ from $16$ rational nodes, integrates $x$ polynomials of degree at most $214$ at $215$ rational Newton nodes using shifted moments $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$, and reconstructs $Q_k$ from $57$ nodes. Positive LDL decomposition with exactly zero solve residuals separately checks the endpoints. These are two algorithms by the same worker, not independent review or Lean verification.
+**Subunit anchor energy still does not control the complete direction.** Increase only the $P_{13}$ reciprocal lower bound from cubic to quintic, retaining the other ten factors and the composite quadrature kernel. Subscript $5$ records this one reciprocal order; it does not mean that every factor uses a quintic approximation. Define
 
-Consequently, the statement that $\mathcal F_M(e)<1$ for every $M\ge13$ and every $e\in\mathcal C_{13}$ is already false at $M=13,e=-b_{13}$. Retaining more exact Gram cells, even eliminating all slack in the tail estimate, cannot rescue this fixed-enclosure claim. A precision repair must change the anchor enclosure, for example by increasing the $P_{13}$ reciprocal order and recomputing the midpoint. This gives no actual-error lower bound, does not refute Nyman density or settle zero simplicity, and is not an independent RH proof; the derivation does not use the separate frozen classical RH theorem.
+$$
+\begin{aligned}
+h_5^-&=\frac1{13}\sum_{j=0}^{5}z_{13}^j,&
+h_5^+&=h_5^-+z_{13}^6,&H_5^\pm&=H_{12}^\pm h_5^\pm,\\
+P_{13}h_5^-&=1-z_{13}^6,&
+P_{13}h_5^+-1&=(P_{13}-1)z_{13}^6\ge0,\\
+h_5^--h_{13}^-&=\frac{z_{13}^4(1+z_{13})}{13}\ge0,&
+h_{13}^+-h_5^+&=\frac{z_{13}^4(1+z_{13})(P_{13}-1)}{13}\ge0.
+\end{aligned}
+$$
+
+These remainder identities prove both $0<H_5^-\le1/S_{13}\le H_5^+$ and pointwise nesting inside the cubic enclosure. Recompute
+
+$$
+\begin{aligned}
+L_5(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_5^-(t^4),\\
+U_5(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_5^+(t^4),\\
+D_5&=(U_5-L_5)/2,&m_5&=(U_5+L_5)/2,\\
+b_5&=\int_0^1 4t^3D_5(t)Q(t^4)\,dt,&
+\widehat q_5&=\int_0^1 4t^3m_5(t)Q(t^4)\,dt,\\
+\mathcal C_5&=\left\{\int_0^1 4t^3D_5(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+The full Jacobian remains $4t^3$. Both $D_5,m_5$ have degree $743$, and the twenty-four moment integrands have degree at most $970$; all are recomputed by monomial integration, without reusing the cubic midpoint. Pointwise,
+
+$$
+L_{13}\le L_5\le\frac{K(t^4)}{S_{13}(t^4)}\le U_5\le U_{13},\qquad
+0\le D_5\le D_{13},\qquad \mathcal C_5\subseteq\mathcal C_{13}.
+$$
+
+The final inclusion has a direct construction: multiply the same measurable function by $D_5/D_{13}$ where $D_{13}>0$, and take zero elsewhere. The absolute anchor sets also satisfy $\widehat q_5+\mathcal C_5\subseteq\widehat q_{13}+\mathcal C_{13}$: any pointwise selection from the new interval is a selection from the old one. Neither inclusion holds the midpoint fixed, and neither implies monotonicity of actual direction errors when the midpoint changes.
+
+The true error $q-\widehat q_5\in\mathcal C_5$, again taking $\xi=0$ where $D_5=0$. The unchanged $Q$, $Z$ and $\mathsf J_{13}$ retain the kernel lower bound $2$, so the Fubini energy gap gives
+
+$$
+\begin{aligned}
+E_5&:=\max_{e\in\mathcal C_5}e^{\top}\mathsf J_{13}e
+ =b_5^{\top}\mathsf J_{13}b_5,\\
+0.86888964&<E_5<0.86888965<1,\\
+1.07818252&<\widehat q_5^{\top}\mathsf J_{13}\widehat q_5<1.07818253.
+\end{aligned}
+$$
+
+All finite decimals denote exact rationals. The extrema are still attained at $\pm b_5$, so the cubic anchor-energy obstruction has disappeared. This energy, however, does not account for the complete direction error from finite Gram truncation and the recomputed midpoint. Keep the two midpoints separate by writing
+
+$$
+\begin{aligned}
+y_M^{(5)}&=\mathsf J_M\widehat q_5,&
+r_M^{(5)}&=e_1-Z_0y_M^{(5)},&u&=\widehat q_5+e,\\
+\mathcal F_M^{(5)}(e)
+ &:=\left\lVert Tr_M^{(5)}-T(e_1-Z_0A^{-1}u)\right\rVert_2^2\\
+ &=(Ay_M^{(5)}-u)^{\top}A^{-1}(Ay_M^{(5)}-u).
+\end{aligned}
+$$
+
+Only at the true $e=q-\widehat q_5$ does this equal the squared distance to the actual minimum direction $w_*$. The relaxed anchor at the allowed endpoint $-b_5\in\mathcal C_5$ is still not identified with $q$. With the same $N=4096$ and $U_N$, the complete inverse sandwich gives
+
+$$
+\begin{aligned}
+y_5&=\mathsf J_{13}\widehat q_5,&
+u_5&=\widehat q_5-b_5=\int_0^1 4t^3L_5(t)Q(t^4)\,dt,\\
+\ell_5&:=y_5^{\top}A_Ny_5-2y_5^{\top}u_5+u_5^{\top}U_N^{-1}u_5\\
+ &\le\mathcal F_{13}^{(5)}(-b_5)\\
+ &\le y_5^{\top}U_Ny_5-2y_5^{\top}u_5+u_5^{\top}A_N^{-1}u_5=:h_5,\\
+1.03030005&<\ell_5<1.03030006,&
+1.03703673&<h_5<1.03703674.
+\end{aligned}
+$$
+
+Thus $1.03030005<\mathcal F_{13}^{(5)}(-b_5)<1.03703674$ for the complete quadratic, even though the worst anchor energy is already below one. This brackets the actual infinite Gram form; further refinement of the tail estimate cannot change this allowed endpoint's conclusion.
+
+**The seventh-order enclosure controls the complete error.** Change only the reciprocal order for $P_{13}$ again, defining
+
+$$
+\begin{aligned}
+h_7^-&=\frac1{13}\sum_{j=0}^{7}z_{13}^j,&
+h_7^+&=h_7^-+z_{13}^8,&H_7^\pm&=H_{12}^\pm h_7^\pm,\\
+P_{13}h_7^-&=1-z_{13}^8,&
+P_{13}h_7^+-1&=(P_{13}-1)z_{13}^8\ge0,\\
+h_7^--h_5^-&=\frac{z_{13}^6(1+z_{13})}{13}\ge0,&
+h_5^+-h_7^+&=\frac{z_{13}^6(1+z_{13})(P_{13}-1)}{13}\ge0.
+\end{aligned}
+$$
+
+These identities prove $H_7^-\le1/S_{13}\le H_7^+$ and nesting inside the quintic enclosure. Retain the same $G^\pm$ and composite quadrature, recomputing every moment:
+
+$$
+\begin{aligned}
+L_7(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_7^-(t^4),\\
+U_7(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_7^+(t^4),\\
+D_7&=(U_7-L_7)/2,&m_7&=(U_7+L_7)/2,\\
+b_7&=\int_0^1 4t^3D_7(t)Q(t^4)\,dt,&
+\widehat q_7&=\int_0^1 4t^3m_7(t)Q(t^4)\,dt,\\
+\mathcal C_7&=\left\{\int_0^1 4t^3D_7(t)Q(t^4)\xi(t)\,dt:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+The full Jacobian remains $4t^3$. Both $D_7,m_7$ have degree $839$, and the twenty-four moment integrands have degree at most $1066$; monomial integration by $1/(n+1)$ specifies each rational input. The enclosure gives $e=q-\widehat q_7\in\mathcal C_7$, again taking $\xi=0$ where $D_7=0$. Pointwise nesting gives
+
+$$
+L_5\le L_7\le\frac{K(t^4)}{S_{13}(t^4)}\le U_7\le U_5,\qquad
+0\le D_7\le D_5,\qquad \mathcal C_7\subseteq\mathcal C_5.
+$$
+
+The final inclusion again uses multiplication by $D_7/D_5$, taking zero where the denominator vanishes. The absolute anchor sets are also nested, but the midpoint changes; nesting alone does not prove the complete error bound. For the new midpoint write
+
+$$
+\begin{aligned}
+y_M^{(7)}&=\mathsf J_M\widehat q_7,&
+r_M^{(7)}&=e_1-Z_0y_M^{(7)},&w_*&=T(e_1-Z_0A^{-1}q),\\
+R_M&=A-A_M,&
+\mathcal F_M^{(7)}(e)&=(Ay_M^{(7)}-\widehat q_7-e)^{\top}
+ A^{-1}(Ay_M^{(7)}-\widehat q_7-e),\\
+\lVert Tr_M^{(7)}-w_*\rVert_2^2
+ &=\mathcal F_M^{(7)}(q-\widehat q_7),&
+\mathcal F_M^{(7)}(e)&\le e^{\top}\mathsf J_Me+
+ (y_M^{(7)})^{\top}R_My_M^{(7)}.
+\end{aligned}
+$$
+
+The final inequality holds for every $e$. In the variational identity $b^{\top}A^{-1}b=\sup_z(2z^{\top}b-z^{\top}Az)$ with $b=e-R_My_M^{(7)}$, the $A_M$ part is at most $e^{\top}\mathsf J_Me$. The remainder is $(y_M^{(7)})^{\top}R_My_M^{(7)}-(z+y_M^{(7)})^{\top}R_M(z+y_M^{(7)})$, at most its first term. This retains every cross term and requires no commutation of matrices.
+
+**Two whole-square kernel certificates cover every anchor error.** With the same $Q,Z$, rational computation gives
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{13}Z)_{ij}&=2,&
+\min_{i,j}(Z^{\top}\mathsf J_{256}Z)_{ij}&>\frac{37}{20},\\
+E_C^{(7)}&:=b_7^{\top}\mathsf J_Cb_7
+ =\max_{e\in\mathcal C_7}e^{\top}\mathsf J_Ce
+ \quad(C=13,256),\\
+0.71771167&<E_{13}^{(7)}<0.71771168<\frac{359}{500},\\
+0.64475600&<E_{256}^{(7)}<0.64475601<\frac{129}{200},\\
+0.91247264&<\widehat q_7^{\top}\mathsf J_{13}\widehat q_7<0.91247265,\\
+0.80753231&<\widehat q_7^{\top}\mathsf J_{256}\widehat q_7<0.80753232.
+\end{aligned}
+$$
+
+The nonnegative Bernstein basis proves kernel positivity on the entire square; the Fubini energy gap gives the extrema, still attained at $\pm b_7$. Other cutoffs use inverse order alone, without assuming pointwise positivity of every kernel. For $13\le M\le255$, retaining the entire finite Gram block through $A_{1024}$ gives
+
+$$
+\begin{aligned}
+\mathcal F_M^{(7)}(e)&<C_M^{(7)}:=\frac{359}{500}
+ +(y_M^{(7)})^{\top}(A_{1024}-A_M)y_M^{(7)}
+ +\frac B{1024}\lVert y_M^{(7)}\rVert^2<\frac{22}{25},\\
+0.87930593&<C_{13}^{(7)}<0.87930594<\frac{22}{25}
+ \qquad(e\in\mathcal C_7).
+\end{aligned}
+$$
+
+The rank-one inverse recurrence compares all $243$ rational budgets exactly; the unique largest is $C_{13}^{(7)}$. This locates only a peak of sufficient budgets, without asserting monotonicity of actual error.
+
+**One inverse sandwich controls every $M\ge256$.** Define
+
+$$
+\begin{aligned}
+L_0&=(A_{4096}+(B/4096)I)^{-1},&
+\mathcal D_0&=\mathsf J_{256}-L_0,\\
+L_0&\preceq A^{-1}\preceq\mathsf J_M\preceq\mathsf J_{256},&
+0&\preceq\Delta_M:=\mathsf J_{256}-\mathsf J_M\preceq\mathcal D_0,\\
+\lVert y_{256}^{(7)}\rVert^2&<\left(\frac{131}{100}\right)^2,&
+\operatorname{tr}\mathcal D_0&<148,&
+\widehat q_7^{\top}\mathcal D_0\widehat q_7&<\frac9{1250}.
+\end{aligned}
+$$
+
+The first two lines follow from the Gram-tail bound and inverse order; the last line is finite rational computation. For a positive semidefinite matrix, $\Delta_M^2\preceq(\operatorname{tr}\Delta_M)\Delta_M$, so
+
+$$
+\begin{aligned}
+\lVert\Delta_M\widehat q_7\rVert^2
+ &\le(\operatorname{tr}\mathcal D_0)\widehat q_7^{\top}\mathcal D_0\widehat q_7
+ <148\cdot\frac9{1250}<\left(\frac{26}{25}\right)^2,\\
+\lVert y_M^{(7)}\rVert&<\frac{131}{100}+\frac{26}{25}=\frac{47}{20},\\
+\mathcal F_M^{(7)}(e)&<\frac{129}{200}
+ +\frac{8211}{1000M}\left(\frac{47}{20}\right)^2
+ \le\frac{84186099}{102400000}<\frac{22}{25}<1
+ \quad(M\ge256,\ e\in\mathcal C_7).
+\end{aligned}
+$$
+
+Together with the finite budgets this covers every integer $M\ge13$. Substituting the true error bounds the actual direction distance to $w_*$; for other relaxed anchors, the second synthesized direction remains unidentified with the true minimum direction. Normalization still means $a^{\top}c=1$, not unit Hilbert norm.
+
+Two exact algorithms check all twenty-four new moments, both whole-square kernels, all $243$ finite budgets and the infinite-tail sandwich quantities for the seventh-order enclosure. The first uses power-basis integration, Gaussian inversion and rank-one updates. The second reconstructs kernel factors of degree at most $15$ from $16$ nodes, integrates $x$ polynomials of degree at most $262$ at $263$ rational Newton nodes with the same shifted moments, and reconstructs $Q_k$ from $57$ nodes; positive LDL solves have exactly zero residuals.
+
+For each enclosure, two exact algorithms checked all twenty-four moments, the Bernstein minimum, anchor and midpoint energies, and both endpoint bounds. The first uses power-basis integration and Gaussian inversion. The second reconstructs kernel factors of degree at most $15$ from $16$ rational nodes, integrates $x$ polynomials of degree at most $214,238$ at $215,239$ rational Newton nodes for the cubic and quintic enclosures, respectively, using shifted moments $\int_0^1 4t^3t^r(t^4)^j\,dt=4/(4j+r+4)$, and reconstructs $Q_k$ from $57$ nodes. Positive LDL decomposition with exactly zero solve residuals separately checks the endpoints. These are two algorithms by the same worker, not independent review or Lean verification.
+
+Consequently, the cubic statement that $\mathcal F_M(e)<1$ for every $M\ge13$ and every $e\in\mathcal C_{13}$ is already false at $M=13,e=-b_{13}$. The corresponding quintic statement that $\mathcal F_M^{(5)}(e)<1$ for every $M\ge13$ and every $e\in\mathcal C_5$ is also false at $M=13,e=-b_5$. Even eliminating all slack in the Gram-tail estimate cannot rescue either fixed-enclosure claim. The seventh-order certificate changes the allowed anchor set and recomputes the midpoint, controlling the complete direction quadratic. Guarantees for different midpoints do not compare their actual errors; the fixed thirteen-function bound also establishes no density as the dimension grows. These conclusions give no actual-error lower bound, do not refute Nyman density or settle zero simplicity, and are not an independent RH proof; the derivation does not use the separate frozen classical RH theorem.
