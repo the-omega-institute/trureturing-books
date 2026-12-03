@@ -375,13 +375,13 @@ $$
 
 对高度 $T$ 内的零点列表，$m\asymp T\log T$，且对零点计数作分部求和有 $\sum_j\log(T/(\gamma_j+\gamma_1))=O(m)$。所以在 $\mathcal T=o(\log T)$ 的范围，精确带标志读出的对数代价主项为 $2m\log(m/(T\mathcal T))+O(m)$。
 
-### RH 下确定性精确符号读出的最优暴露量级 {#ou-zero-pis-sharp-deterministic-phase-budget}
+### 确定性精确符号读出的最优暴露量级 {#ou-zero-pis-sharp-deterministic-phase-budget}
 
-以引入的经典黎曼猜想为前提，沿用已校准的相位参考与已知固定控制。对高度 $T$ 以内的目录，确定性精确符号读出的最小暴露量为 $\Theta(\log T)$。下界来自前文的 Jensen 估计。为给出上界，先构造在两个符号目录上取精确值的有界三角多项式，再用等时长的量子比特查询实现其测量。[引入的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+沿用已校准的相位参考与已知固定控制。对高度 $T$ 以内的目录，确定性精确符号读出的最小暴露量为 $\Theta(\log T)$。下界来自前文的 Jensen 估计。为给出上界，先构造在两个符号目录上取精确值的有界三角多项式，再用等时长的量子比特查询实现其测量。[引入的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 记 $\Xi(x)=\xi(1/2+ix)$。由其正余弦表示，实轴上有 $|\Xi(x)|\le\Xi(0)$。具体地，设 $\psi(y)=\sum_{n\ge1}e^{-\pi n^2 y}$ 和 $f(u)=e^{u/2}\psi(e^{2u})$。把完备 ζ 函数的 Mellin 积分在一处分割，并使用 Jacobi theta 变换，得到
 $$\Xi(x)=\frac12-2(x^2+1/4)\int_0^\infty f(u)\cos(xu)\,du.$$
-同一个变换给出 $f(-u)=f(u)+\sinh(u/2)$，故 $f'(0)=-1/4$。两次分部积分把上式改写为 $2\int_0^\infty(f''-f/4)\cos(xu)\,du$。当 $u\ge0$ 时，$f''-f/4$ 的每个加项都是 $e^{u/2-r}(4r^2-6r)>0$，其中 $r=\pi n^2e^{2u}\ge\pi$。在 RH 下，偶整函数 $\Xi$ 的一阶 Hadamard 乘积按 $\pm\gamma$ 配对，得到
+同一个变换给出 $f(-u)=f(u)+\sinh(u/2)$，故 $f'(0)=-1/4$。两次分部积分把上式改写为 $2\int_0^\infty(f''-f/4)\cos(xu)\,du$。当 $u\ge0$ 时，$f''-f/4$ 的每个加项都是 $e^{u/2-r}(4r^2-6r)>0$，其中 $r=\pi n^2e^{2u}\ge\pi$。由本书引入的临界线定理，$\Xi$ 的零点为 $\pm\gamma$。将偶整函数 $\Xi$ 的一阶 Hadamard 乘积按这两种符号配对，得到
 $$\frac{\Xi(x)}{\Xi(0)}=\prod_{\gamma>0}(1-x^2/\gamma^2).$$
 各纵标按解析重数计数。通常的零点计数给出 $\sum\gamma^{-2}$ 收敛。配对乘积为偶函数，故指数前因子是常数，除以零点处的函数值即消去该常数。
 
