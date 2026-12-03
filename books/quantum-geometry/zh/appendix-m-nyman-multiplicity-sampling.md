@@ -64,6 +64,24 @@ $$
 
 括号内第一项来自锚点的读数误差。$M=2$ 时，代入 $I_2=\pi/2$ 与 $\beta_1=1/z_1^2$，该常数等于 $8/(\pi z_1^2)$。这里固定重数上界 $M$ 与深度比例，并在原始系数读数上衡量误差。[误差放大的精确常数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
 
+**怎样选择深度比例。** 在一个锚点与 $M-1$ 个两两不同的正深度比例 $z_i\in(0,1]$ 所组成的取样方案中，放大率的最小首项常数是
+
+$$
+\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}\,2^{M-1}(1+\cos(\pi/M))^M.
+$$
+
+设 $a=\cos((M-1)\pi/M)$，唯一的最优正比例集合为
+
+$$
+\left\{\frac{\cos(j\pi/M)-a}{1-a}:0\le j\le M-2\right\}.
+$$
+
+例如 $M=3$ 时选 $2/3$ 与 $1$，取样正深度为 $2t/3$ 与 $t$。这里给定支撑上界 $M$，各原始读数使用同一个绝对误差上界，并在固定比例的方案中最小化 $t\downarrow0$ 的极限。有限 $t$ 的最优值以及比例随 $t$ 变化的情形需要另作估计。[最优锚定放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification)
+
+取次数至多为 $M$ 且满足 $P'(0)=0$ 的多项式 $P$。在正节点插值 $(P(X)-P(0))/X^2$，读取 $X^{M-2}$ 的系数，得到 $[X^M]P=\sum_i\beta_i(P(z_i)-P(0))$。切比雪夫多项式 $P(X)=T_M(a+(1-a)X)$ 满足 $P'(0)=0$，在 $[0,1]$ 上取值于 $[-1,1]$，最高次系数为 $2^{M-1}(1-a)^M$。代入插值恒等式便给出放大因子的下界。取到等号要求每个正节点都满足 $|P(z_i)|=1$。这样的正节点恰有 $M-1$ 个，正是上面给出的集合。
+
+在该集合中按递增顺序编号，$P(z_i)$ 与 $\beta_i$ 的符号均为 $(-1)^{M-1-i}$。为核对锚点符号，取 $Q(X)=\prod_i(z_i-X)$。多项式 $Q(X)(Q(0)-Q'(0)X)$ 的一次项为零，在锚点取正值，在每个正节点都为零。由 $Q'(0)<0$，其最高次系数的符号为 $(-1)^{M-1}$。再用同一插值恒等式，得 $-\sum_i\beta_i$ 与 $P(0)$ 也同为此符号。因此所有项同时取到绝对值上界。[切比雪夫三角公式](https://dlmf.nist.gov/18.5.E1)
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
@@ -82,11 +100,61 @@ $
 $
 因此，方括号内非零恰是全部非负权重可由三个精确读数区分的条件。取原参数 $26/79,13/22,52/53$，则 $(a,b,c)=(26,39,52)/105$，方括号中的两个三元式同为 $4394/11025$。此时非零核向量的正部和负部给出两组不同的非负权重，三个读数相同，允许总质量变化。[三个取样点的判据](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
 
+**给定三个取样点的最深处。** 用 $0<t<a<b\le1$ 表示三个深度 $r$，记 $D(a,b,t)$ 为 $H$ 在这三个深度的插值多项式的二次项系数。令 $y=(1-\sqrt{1-a})/2$，$z=(1-\sqrt{1-b})/2$。当 $t$ 从左侧趋向 $a$ 时，$D(a,b,t)$ 的极限与 $y+2z-2(y+z)^2$ 同号。固定 $a,b$ 后，系数随 $t$ 递减，且在 $t\to0^+$ 时趋于 $+\infty$。上述极限严格为负的充要条件是
+
+$$
+y>\frac{1-4z+\sqrt{1+8z}}4.
+$$
+
+超过阈值时，恰有一个 $t\in(0,a)$ 使 $D(a,b,t)=0$。等于或低于阈值时，整个 $0<t<a$ 内系数均严格为正。让 $a$ 在 $(0,b)$ 中变化，坐标 $y$ 恰好取遍 $(0,z)$。把 $y=z$ 代入判号多项式得到 $z(3-8z)$，它严格为负恰当且仅当 $b>15/16$。因此给定最深处，存在奇异三点网格恰当且仅当 $15/16<b\le1$。在 $b=15/16$ 时，每组合法网格的系数均为正。这个分类适用于三个互异正深度和重数上界为三的权重。[固定最深处的分类](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification)
+
 **平移奇数点取样网格。** 设 $M\ge3$ 为奇数，固定偏移 $0=u_0<\cdots<u_{M-1}<1$，记 $b=1-u_{M-1}$。当 $0<t\le b$ 时，各点深度为 $r_i=t+u_i$，对应的正取样参数为 $k_i=(1-\sqrt{1-r_i})/(1+\sqrt{1-r_i})$。把 $H(r)=(1+\sqrt{1-r})^2/r^2$ 在这些深度处作 Lagrange 插值，记 $r^{M-1}$ 的系数为 $D(t)$。$M$ 个精确读数能确定支撑在 $\{1,\ldots,M\}$ 上的任意实权重，当且仅当 $D(t)\ne0$。在零点处，非零核向量的正部与负部给出一对碰撞，允许总质量变化。[平移网格的分类](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification)
 
 平移保持差商中的分母 $\prod_{j\ne i}(r_i-r_j)$ 不变。差商关于 $t$ 的导数是 $H'$ 在同一批节点处的差商，由差商中值公式，它等于 $H$ 在节点之间某一点的 $M$ 阶导数除以 $(M-1)!$，因此至多为 $-2M$。连续性使割线斜率上界延伸至 $t=b$。当 $t\to0^+$ 时，首个节点贡献正极点，其余项保持有限。于是 $D(b)>0$ 时没有奇异平移，$D(b)=0$ 时仅端点 $b$ 奇异，$D(b)<0$ 时 $(0,b)$ 中恰有一个奇异平移。若该平移量为 $c$，则在 $(0,b]$ 上有 $|D(t)|\ge2M|t-c|$。要把这个系数界转化为有噪声时的权重误差界，还需控制整个取样映射的逆。[差商与导数](https://dlmf.nist.gov/3.3.E36)
 
+**固定尾部，只移动第一个节点。** 对奇数 $M\ge3$，固定 $0<r_1<\cdots<r_{M-1}\le1$，记 $D_{\mathrm{tail}}(t)$ 为 $H$ 在 $t,r_1,\ldots,r_{M-1}$ 上的插值多项式中 $r^{M-1}$ 的系数。对 $0<t<s<r_1$，有
+
+$$
+D_{\mathrm{tail}}(s)-D_{\mathrm{tail}}(t)\le -2(s-t).
+$$
+
+所以对每个固定尾部，至多有一个首点使网格奇异。有这样的首点 $c$ 时，任一允许的首点都满足 $|D_{\mathrm{tail}}(t)|\ge2|t-c|$。差商递推把左侧除以 $s-t$ 后识别为 $H$ 在 $t,s,r_1,\ldots,r_{M-1}$ 上的 $M$ 阶差商。先在每个节点把 $H$ 的自变量向左移同一小量，用内部的奇阶导数界控制差商，再由连续性消去这段位移。这样最后一个深度可以等于一。固定尾部是否存在这样的首点，还取决于系数在首点逼近 $r_1$ 时的极限。 [固定尾部的割线界](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.fixed_tail_slope) · [差商递推](https://dlmf.nist.gov/3.3.E34)
+
+**判定固定尾部是否有奇异首点。** 令 $a=r_1$，把余下的固定节点写成集合 $B$，并记 $Q(x)=\prod_{b\in B}(x-b)$。首点从左逼近 $a$ 时，原来分别对应 $t$ 和 $a$ 的两项可以合成差商 $[(H/Q)(t)-(H/Q)(a)]/(t-a)$。其余各项只需取分母的极限。因此
+
+$$
+L=\lim_{t\uparrow a}D_{\mathrm{tail}}(t)
+=\left(\frac{H}{Q}\right)'(a)
++\sum_{b\in B}\frac{H(b)}{(b-a)^2\prod_{z\in B\setminus\{b\}}(b-z)}.
+$$
+
+导数只在 $0<a<1$ 处取。其余固定节点可以包含深度一。若 $L<0$，则在 $0<t<a$ 有唯一奇异首点。若 $L\ge0$，则该区间上的系数严格为正。首点接近零时的正号来自 $t^2H(t)\to4$ 和首项分母中偶数个负节点差，而靠近 $a$ 时有 $D_{\mathrm{tail}}(t)\ge L+2(a-t)$。因此即使 $L=0$，也没有合法的奇异首点。两个节点重合只用于计算极限，奇异性判据适用于互异的取样点。 [固定尾部的符号判据](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail) · [合流与 Newton 插值](https://dlmf.nist.gov/3.3.iv)
+
+**最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
+
+上面的合流公式此时只有一个其余节点。令 $s=\sqrt{1-a}$，合流极限等于 $(3s-1-s^2)/(s^3(1-s)^3)$。分母为正，分子在 $0<s<1$ 的唯一零点是 $(3-\sqrt5)/2$。在阈值处，重合极限为零，互异节点的系数仍由固定尾部判据保持严格为正。这个阈值适用于恰好三个取样深度且最深处为一的设计。 [三节点精确阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
+
+**最深处为一的奇异设计。** 对每个奇数 $M\ge3$，都存在一个严格递增的正深度网格，含 $M$ 个节点，最深处为 $r=1$，且 $D_{\mathrm{tail}}=0$。先取一个奇异的内部网格，把它平移到最深节点恰好为一。由严格递减性，新的系数为负。固定其余深度，把首个深度记作 $t$。在零到首个深度平移后取值的区间内，任意两节点始终互异。差商公式把系数写成各节点函数值除以相应节点差的乘积，再求和。乘上 $t^2$ 后，首项在零处的奇性消失，所得函数可连续延拓。它在零处的值为 $4/\prod_{i=1}^{M-1}(-r_i)>0$，因为 $M-1$ 为偶数。它在平移后网格处为负。因此首个深度存在一个正值使系数为零，最深处仍为一。 [Lean 存在性定理](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign.singular_right_endpoint_exists) · [差商公式](https://dlmf.nist.gov/3.3.E35)
+
+**手工推导。** 各节点减去首个深度便得到固定偏移量。原网格是该平移族的右端点，从左侧趋近时，由下文的端点定理得到平方根倒数的放大率。这样的网格对每个奇数重数上界 $M\ge3$ 都存在。该放大率衡量每个固定网格上带符号读数与带符号权重的最坏情形误差。 [平方根倒数放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
+
 这里的有限反演要求已知重数上界和精确读数。对实际零点，临界线位置由已冻结的经典黎曼猜想定理给出，应用任何有限取样判据时，都要求实际重数落在所选上界以内。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+**固定有限网格的精确误差放大率。** 对任意 $M\ge2$，取 $0=u_0<\cdots<u_{M-1}<1$，仍按上文定义 $b$、$r_i$、$k_i$ 和 $D(t)$。固定这些偏移，记 $A_t w=(C_w(k_i))_i$ 为从 $M$ 个实重数权重到 $M$ 个读数的映射，两边都用最大范数。在可逆的平移位置，$\|A_t^{-1}\|_{\infty\to\infty}$ 是每单位读数误差能引起的最大权重误差，其中读数误差可取任意符号。
+
+在平移后的深度处，用 $K_t$ 插值 $H$，用 $N_{t,y}$ 插值归一化读数 $y_i/((1+k_i)r_i^2)$，并记 $L_t(y)=[r^{M-1}]N_{t,y}$。令 $T$ 把原权重映射到上文多项式 $G(r)/r$ 的系数。乘上 $D(t)$ 后的逆满足
+$$
+D(t)\,T(A_t^{-1}y)
+=L_t(y)(1+rK_t(r))-D(t)rN_{t,y}(r).
+$$
+这里把 $T(A_t^{-1}y)$ 写成对应的多项式，右边的 $M$ 次项相消。若 $D(c)=0$，沿允许且可逆的平移位置逼近 $c$，这个缩放后的逆在算子范数下趋于秩一映射 $y\mapsto L_c(y)T^{-1}(1+rK_c(r))$。该方向的多项式常数项为一。取 $c$ 处的读数 $y_i=(1+k_i)r_i^2 r_i^{M-1}$，可使 $L_c(y)=1$，所以该泛函也非零。对每个固定的 $M\ge2$ 点阵列，只要给定允许的奇异平移，以上极限和双侧逆公式均成立。[缩放后取样逆的秩一极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_scaled_inverse_limit)
+
+对奇数点网格，若 $0<c<b$，则 $|t-c|\,\|A_t^{-1}\|_{\infty\to\infty}$ 从左右两侧都趋于同一个有限正数，即秩一映射的范数除以 $|D'(c)|$。若 $D(b)=0$，最大深度在 $b$ 达到一。令 $s=\sqrt{b-t}$，末点的 $H(1-s^2)=(1-s)^{-2}$ 在 $s=0$ 的导数为二。其余深度只改变 $s^2$，对该导数的贡献为零。因此
+$$
+\lim_{t\uparrow b}\frac{D(t)-D(b)}{\sqrt{b-t}}
+=\frac{2}{\prod_{j<M-1}(u_{M-1}-u_j)}>0.
+$$
+于是 $\sqrt{b-t}\,\|A_t^{-1}\|_{\infty\to\infty}$ 从左侧趋于有限正数，等于秩一映射的范数除以上式系数。常数依赖固定的支撑范围和偏移。在实际 zeta 零点的读数上应用这些放大率，需要独立确立重数上界。[内点放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_interior_inverse_norm) · [平方根系数](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_sqrt_slope) · [端点放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
 
 **反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是 $F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n$。
 
@@ -112,3 +180,40 @@ $$
 两条件律生成函数的差为 $2^{1-n}z^n(1-z)^n$。以 $z=1-y$ 代入后，剖面差的绝对值为 $\lambda 2^{1-n}[y(1-y)]^n$。因 $y(1-y)\le 1/4$ 且 $y(1-y)\le y$，剖面差至多 $\lambda 8^{1-n}y$。全实轴积分中 $y=r/(1+u^2)$，$0\le r\le1$，故积分差至多 $\pi\lambda 8^{1-n}$。相同的一阶矩使常数项相消。乘 $1+k\le2$ 得 $\|C_w-C_v\|_\infty\le2\pi\lambda 8^{1-n}$。 [冻结的反例族定理](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability)
 
 若允许误差 $\delta$，选取与 $\log(1/\delta)$ 成正比的 $n$。这一反例族给出至少与 $(\log(1/\delta))^{1-q}$ 同阶的误差下界，排除了这一类权重上的任意正指数 Hölder 反演。每一对权重内部的一阶矩相同，其共同值可随 $n$ 变化。这里的结论适用于抽象重数权重。若要用于实际零点，还需证明存在相应的零点重数分布。
+
+**联合矩约束下的对数稳定性。** 固定整数 $q\ge1$，设 $w,v$ 是正整数重数上的两组非负权重，其 $q$ 阶矩可求和且两者之和至多为四。存在只依赖于 $q$ 的常数 $A_q>0$，使得对任意 $0<\delta<1$，全曲线误差 $\|C_w-C_v\|_\infty\le\delta$ 时有
+$$
+\sum_{m\ge1}m|w_m-v_m|\le \min\{4,A_q[\log(1/\delta)]^{1-q}\}.
+$$
+两组权重的总质量和一阶矩均允许不同。$q=1$ 时得到常数界。$q\ge2$ 时，该界随误差容限趋零而趋零。限定在各自的 $q$ 阶矩至多为二的概率权重类上，奇偶构造和此上界给出同一对数阶。 [冻结的对数稳定性定理](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentStability.bounded_moment_coefficient_stability)
+
+记 $f=F_w-F_v$、$g=G_w-G_v$。读数 $k=0$ 将一阶矩之差乘以 $4\pi$，因此把系数曲线之差还原到深度 $r$ 后有 $|g(r)|\le2\delta$。两个一阶矩的和至多为四，剖面界 $0\le F_w(y)\le yS_1(w)$ 又给出 $|g(r)|\le 4\pi r$。对这两个上界取几何平均，再应用 Abel 复合。分母中的 $r\sqrt{z-r}$ 与几何平均中的 $\sqrt r$ 约去后，留下积分为 $\pi$ 的核 $1/\sqrt{r(z-r)}$。于是对 $0<z\le1$，
+$$
+\left|\int_0^z f(y)y^{-3/2}\,dy\right|\le\sqrt{8\pi\delta}.
+$$
+
+在 $z\in[3/4,1]$ 处取左侧长度为 $h$ 的区间，其中 $0<h\le1/2$。两个一阶矩的和控制 $f$ 的变化，区间内各值与 $f(z)$ 的差至多 $4h$。权重 $y^{-3/2}$ 在该区间至少为一，因此从原函数的两个端点值得到 $|f(z)|\le 2\sqrt{8\pi\delta}/h+4h$。容限充分小时取 $h=\delta^{1/4}$ 即得到剖面差的统一控制，包含端点 $z=1$。
+
+剖面差给出 $\sum_{m\ge1}(w_m-v_m)t^m=f(1)-f(1-t)$。上述统一剖面界在这两点均适用。把此级数截到 $2N$ 项，在 $0\le t\le1/100$ 上，丢弃项的绝对值合计至多 $4(1/100)^{2N+1}$。将区间仿射变换到 $[-1,1]$ 后，Chebyshev 的端点导数界控制原点处的系数。对前 $N$ 项，截断误差经系数估计仍指数衰减。容限充分小时取 $N$ 与 $\log(1/\delta)$ 成正比便同时控制了这 $N$ 项的读数误差。余下的一阶矩加权距离由高阶矩控制，至多为 $4/(N+1)^{q-1}$。在较大的容限下，全部加权距离由一阶矩之和控制，至多为四。
+
+**实际零点权重的矩预算。** 固定 Cauchy 尺度 $a\ge0$。对第 $j$ 个不同的非平凡零点，记其带符号纵坐标和解析重数为 $\gamma_j$ 和 $m_j$，并记 $W_m=\sum_{j:m_j=m}P_a(\gamma_j)$。对每个整数 $q\ge1$，
+
+$$
+Q_q(W)=\sum_{m\ge1}m^q W_m=\sum_j m_j^q P_a(\gamma_j)<\infty .
+$$
+
+在 $h=10,11,\ldots$ 对应的单位高度窗 $h<|\gamma_j|\le h+1$ 上，两侧零点的总重数至多为 $256\log(h+3)$。窗内重数的 $q$ 次幂和至多为总重数的 $q$ 次幂，而 $P_a(\gamma_j)\le a/(\pi h^2)$。固定 $q$ 后，充分大的窗由可求和的 $h^{-3/2}$ 乘常数控制。$|\gamma_j|\le10$ 的部分只有有限个零点。按解析重数对这个非负可求和级数分组，得到等式。尺度为零时，密度 $P_0$ 恒为零，所以这些矩也为零。[实际零点的高阶矩](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment)
+
+若非负比较权重 $v$ 的 $q$ 阶矩级数可求和，取 $B=\max\{1,(Q_q(W)+Q_q(v))/4\}$。将两组权重同除以 $B$ 后，其矩之和至多为四。设两条完整读数曲线在 $k\in[0,1]$ 上的误差一致地不超过 $\delta$，其中 $0<\delta<B$。完整系数对权重线性，因此归一化后的误差至多为 $\delta/B$。换回原权重后，得到
+
+$$
+\sum_{m\ge1}m|W_m-v_m|\le B\min\!\left\{4,\frac{A_q}{(\log(B/\delta))^{q-1}}\right\}.
+$$
+
+若比较族的 $Q_q(v)$ 有共同上界，可用该上界选定同一个 $B$。每个正尺度都给每个零点正权重。因此在同一组实际零点上改变正尺度，会得到支撑相同的重数权重。抽象下界使用的奇偶反例支撑不同，故不能通过改变这里的正尺度取得这对反例。指定算术比较族内的尖锐下界仍是开放问题。
+
+**给定一阶矩。** 对整数 $q\ge2$，设 $w$ 是正整数重数上的概率权重，$q$ 阶矩至多为二。可取的一阶矩 $s$ 恰为区间 $[1,1+(2^q-1)^{-1}]$。对每个正整数 $m$，割线不等式 $m^q\ge1+(2^q-1)(m-1)$ 成立，且在 $m\ge3$ 时严格。按权重求和得到上端点。把质量 $2-s$ 和 $s-1$ 分别放在重数一和二处，就实现了区间内的每个值。下端点的权重全在重数一。上端点的割线不等式必须取等，因此也只有这个两点分布。[可行区间](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_mean_iff) · [端点唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_endpoint_unique)
+
+固定任一内点 $s$，令 $t=(2^q-1)(s-1)$ 和 $\tau=\min(t,1-t)/2$。对每个整数 $n\ge2$，取前面的奇偶反例，记它们归一化的一阶矩为 $u=(2^q-1)(s_n-1)\in[0,1]$。保留各反例的比例 $\tau$，剩下的质量来自共同的两点分布，其归一化一阶矩为 $(t-\tau u)/(1-\tau)$。该值在 $[0,1]$ 内，因此混合恰好达到 $s$，两组权重均支撑于 $m\le2n$，且各自的 $q$ 阶矩至多为 $2-(1-t)/2-\tau/(2n)^q$。共同部分在两组权重之差中消去，一阶矩加权距离恰为 $3n\tau/(2n)^q$，整条曲线的差至多为 $2\pi\tau/((2n)^q8^{n-1})$。[固定一阶矩的反例](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
+
+由于 $\tau$ 对固定的 $q,s$ 为正常数，上下界在每个内点仍给出 $(\log(1/\delta))^{1-q}$ 阶。两个端点各只有一组权重，因而对应类内的逆模为零。这个结论适用于抽象概率权重。实际零点能否实现相应的反例权重仍是开放问题。

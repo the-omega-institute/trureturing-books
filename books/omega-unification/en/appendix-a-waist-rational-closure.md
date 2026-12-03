@@ -35,7 +35,22 @@ For the literal 64-letter alphabet in the original mounting, every word has Hurw
 
 The right factors of a native word fixing a rational waist base $[A]$ have a complete description. With all three coordinates nonzero they are $\{\pm1\}$. With precisely one zero coordinate they also include the two signed pure basis units in that coordinate. At a coordinate base all 24 right factors occur. To prove this, take the imaginary vectors $v,w$ of a Hurwitz element and of its conjugate by $A$. The conjugation is the half turn $w=2(A\cdot v)A-v$. For $v+w\ne0$, a noncentral admissible pair makes $A$ parallel to $v+w$. Both $v,w$ are signed basis vectors, or both have all entries $\pm1/2$, according to their common scalar part. Thus all nonzero entries of $v+w$ have the same absolute value. Rational unit length requires exactly one nonzero entry, since $\sqrt2$ and $\sqrt3$ are irrational. For $v+w=0$, a basis vector qualifies precisely at a zero coordinate. A diagonal cannot qualify. A rational unit vector orthogonal to any signed diagonal would yield primitive integers $x,y,z,d$ with $x+y+z=0$ and $x^2+y^2+z^2=d^2$ after changing signs. Parity makes $d$ even, and reducing the square identity modulo four forces $x,y,z$ all even as well. At a coordinate base the half turn is an even sign change and preserves all Hurwitz units. These candidate pairs give word endpoints because the native letters generate both factors. [Generation of the bilateral Hurwitz group](appendix-a-actual-body-transport.md)
 
-Prepare a common unit tangent in the plane perpendicular to $-A$ and use its positive quarter turn as analyzer. The two signed coordinates are $q=720/1681$ and $0$. The offset projection with click probability $(4+q)^2/25$ sends this difference to an exact mean gap $2040192\,D_Q/14128805$ in the paired-zero two-delay score, where $D_Q=R_Q(2)-R_Q(-2)>0$ for $Q\ge4096$ under the book's critical-line input. The endpoint clock supplies the same phase on both routes at each retained zero. The route-sensitive input to the score is the signed tangent comparison. [Paired-zero two-delay calibration](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+Prepare a common unit tangent in the plane perpendicular to $-A$ and use its positive quarter turn as analyzer. The two signed coordinates are $q=720/1681$ and $0$. The offset projection with click probability $(4+q)^2/25$ sends this difference to an exact mean gap $2040192\,D_Q/14128805$ in the paired-zero two-delay score, where $D_Q=R_Q(2)-R_Q(-2)>0$ for $Q\ge4096$ by the paired-zero estimate using [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). The endpoint clock supplies the same phase on both routes at each retained zero. The route-sensitive input to the score is the signed tangent comparison. [Paired-zero two-delay calibration](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+## Dimension of four-versus-four synchronization with varying transport {#ou-waist-four-four-dimension}
+
+Fix one pinned mounting at $z=11/24$. Let $t,s$ be the signed first half-angle tangents and $\tau$ the finite relative Cayley parameter. The four-edge formulas give a reset polynomial $f$ and, for each sign choice, a necessary length-phase polynomial $g$. Remove the factors drawn from $1+t^2,1+s^2,1+\tau^2$ and the two squared normalization numerators. These factors are nonzero on the strictly acute real paths. Every synchronous pair with positive clock and common signed transport thus still satisfies the remaining equations. [Four-edge formulas and certified boxes](appendix-a-waist-genus-one.md#ou-waist-four-four-direct-transport)
+
+The replay checks primitivity of $f$ in $\mathbb Q[\tau][t,s]$ in all four mountings. In all $128$ sign systems, specializing $\tau=0$ preserves the total degrees of $f,g$ in $(t,s)$ and gives a coprime pair. A common factor depending only on $\tau$ would violate primitivity. A common factor of positive $(t,s)$ degree would retain its degree at $\tau=0$, since the degree of a product adds and the product keeps its degree. That would contradict the specialized gcd. Thus $f,g$ are coprime in all three variables. A Galois-invariant product of any common absolute factors gives the same conclusion over the algebraic closure. Each nonempty common zero set has dimension at most one.
+
+The certified real analytic branch near direct transport in each mounting projects onto a nontrivial $\tau$ interval. The two third-edge cosines differ, placing these solutions on the nonreal phase-ratio branch. Hence the Zariski closure of the strictly acute real nonreal-ratio synchronizations with positive clock and common signed Spin has dimension exactly one. The two positive normalization roots satisfy quadratic equations, so reconstruction preserves the dimension bound.
+
+The finite rational transports with curve fibres can also be located. A common factor of positive $s$ degree in a fixed $\tau$ fibre forces its Sylvester determinant in $s$ to vanish identically in $t$. Evaluate at two rational $t$ values retaining the elimination degrees, and take the gcd of the two univariate resultants in $\tau$. Exchange $t$ and $s$ to cover factors depending only on $t$. The rational candidates in the four mountings, in order, are $(-5499/1141,1141/5499)$, $(-7/23,23/7)$, $(-218/97,97/218)$ and $(-138/247,247/138)$. Specializing at these transports gives common factors of bidegree $(2,2)$ after removing factors supported on the forbidden denominators. These terminal lines come from reflected reversal, where the Cassels obstructions exclude a rational first arm. At every other rational transport the admissible first-angle fibre is finite. Rational points over varying transport remain open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-dimension.py
+python3 books/omega-unification/replay/waist-four-four-rational-fibres.py
+~~~
 
 ## Rational matched routes at arbitrarily small lengths {#ou-waist-rational-matched-small}
 
@@ -214,3 +229,31 @@ For $Vh<\pi/2$ this is at least $V^2h/3$ by $-\log(1-\tan a\tan b)\ge ab$. Its e
 Two deterministic grids suffice for a uniform finite gap. Use shifts $0,h/2$ and average the two readings. The average of $\theta(1-\theta)$ and its half-period translate equals $1/8+\{2\theta\}(1-\{2\theta\})/4$, so it lies in $[1/8,3/16]$. If $Vh\le1/4$, the one-turn reduction $D=L(a+b)-L(a)-L(b)$ satisfies $ab\le D\le(6/5)ab$. For the upper bound use $\tan x\le x\sec^2(Vh)$ and $-\log(1-y)\le y/(1-y)$ with $y=\tan a\tan b$. The constant follows from $\cos(Vh)\ge31/32$ and $ab\le(Vh)^2/4$. Thus the averaged two-turn deficit is at least $2(Vh)^2/8$ before multiplying by $2/h$, while the one-turn deficit is at most $(6/5)(Vh)^2(3/16)$. The resulting once-minus-twice reading is at least $V^2h/20$, uniformly in all admissible turn positions.
 
 For $h=T/N$, the unshifted grid has $N$ full intervals. The half-shifted grid has $N-1$ full intervals and two half intervals. If each logarithmic overlap report has absolute error at most $e$, the average of the two refined readings for one path has error at most $e(2N+3)/h$. Thus the certified finite gap survives independent errors on both paths whenever $e<V^2h^2/[40(2N+3)]$. It is the inverse step length in the refined clock and the number of terms that give the $h^{-2}$ amplification of a uniform raw error.
+
+### Exact prime densities for the two four-versus-four boundaries {#ou-waist-four-four-boundary-density}
+
+On the long-first negative degree-$48$ component, take the residual degree-$48$ factor $A$ of the $t=\infty$ boundary polynomial and the degree-$48$ polynomial $B$ of the $\tau=\infty$ boundary. Their splitting fields together with the nonsplit tangent field $\mathbb Q(\sqrt{9012089})$ have joint Galois group $S_{48}\times S_{48}\times C_2$. [Boundary equations and denominator conditions](appendix-a-waist-genus-one.md#ou-waist-four-four-degree48-residues)
+
+The replay verifies these degree-preserving squarefree cycle types.
+
+| Prime | $A$ | $B$ |
+| ---: | --- | --- |
+| 43 | $(1,2,3,5,6,31)$ | $(1,2,2,5,5,33)$ |
+| 59 | $(1,2,45)$ | $(1,1,2,4,9,31)$ |
+| 223 | $(1,1,19,27)$ | $(1,2,3,17,25)$ |
+| 251 | | $(48)$ |
+| 1901 | $(48)$ | |
+
+The $48$-cycles give transitivity. The $31$-cycle in each group gives primitivity, since it can act neither on at most 24 blocks nor within a block of size at most 24. The powers of the Frobenius elements at $59$ for $A$ and $223$ for $B$ that kill their odd cycles give transpositions. A primitive group containing a transposition is the full symmetric group. At $43,59,223$ the sign bits of $A$, $B$ and the tangent quadratic character are $(0,0,1),(1,0,0),(0,1,0)$. Thus the three quadratic characters are independent. Two $S_{48}$ splitting fields with distinct discriminant characters have trivial intersection, since every nontrivial common normal quotient would give the common sign quotient. The tangent quadratic field is outside their compositum, since the two signs generate all quadratic characters of the product.
+
+Write $D_{48}$ for the number of permutations on 48 letters without a fixed point. Outside finitely many primes involved in the boundary reductions, $B$ has no residue root on a set of natural density $D_{48}/48!$, approximately $0.367879$. None of these primes divides a rational transport denominator on the component. The three conditions of no residue roots of $A$ and $B$ and a nonsplit tangent at $97/218$ hold simultaneously on a set of exact natural density
+$$
+\frac12\left(\frac{D_{48}}{48!}\right)^2\approx0.067668.
+$$
+This is Chebotarev in the product group. For each prime in this set, a first-control denominator divisible by it forces the transport into the split residue $315/121$, with the branch congruences of the boundary calculation.
+
+Put $\delta=D_{48}/48!$. Among positive integers at most $X$, only $O(X/(\log X)^\delta)$ can occur as reduced transport denominators. To see this, let $f(n)$ indicate that $n$ avoids all the forbidden primes given by $B$. The function is completely multiplicative. The identity $\log n=\sum_{p^k\mid n}\log p$ and the Chebyshev bound give $\sum_{n\le X}f(n)\log n\ll X\sum_{m\le X}f(m)/m$. The last sum is at most $\prod_{p\le X,\, f(p)=1}(1-1/p)^{-1}\ll (\log X)^{1-\delta}$ by partial summation of the prime counts for this fixed Chebotarev set and ordinary Mertens. Splitting off $n\le\sqrt X$ gives the bound. Thus the number of height-$X$ rational transports eligible under just this boundary test is $O(X^2/(\log X)^\delta)$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-boundary-density.py
+~~~
