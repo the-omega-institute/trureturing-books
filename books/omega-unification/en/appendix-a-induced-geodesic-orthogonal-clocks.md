@@ -260,6 +260,10 @@ $$
 
 where $\theta$ is the angle between $u$ and $w$, and the clocks agree at $\cos\theta=0$. For fixed leg lengths the middle two vertices have a two-dimensional orthogonal complement, so every $\theta$ can be realized. If $\eta<1$, the exact range of the time difference is $[K\log(1-\eta),K\log(1+\eta)]$. If $\eta\ge1$, the exact range with positive endpoint inner product is $(-\infty,K\log(1+\eta)]$. [A native rotor phase witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
+### The two one-corner coarsenings and their transported frames {#ou-two-coarsenings-clock-and-frame}
+
+[The two one-corner coarsenings and their transported frames](appendix-a-two-coarsenings-clock-and-frame.md)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
@@ -691,7 +695,7 @@ $$
 $$
 The function on the left is increasing for $s\ge k/\sqrt{1+k^2}$, by differentiating it as a function of $1/s^2$. In fact $s_\ast\ge k/\sqrt{1+k^2}$, since $\tan t\ge (1-k)/(1+k)$. After clearing denominators and squaring the latter comparison, the numerator difference is $2(1-k)(k^3-k^2+3k+1)>0$. At $s_\ast$ the left side equals $\tan t$, excluding any earlier collision.
 
-For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records.
+For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records. For noisy reports, the [probability interval test](appendix-a-waist-bell-error.md#ou-waist-bell-box) gives the sharp limiting error allowance and an explicit finite-packet correction.
 
 #### Exact risk for a single native coordinate setting {#ou-waist-high-zero-single-risk}
 
