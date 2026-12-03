@@ -174,6 +174,128 @@ $$
 
 Consequently, in the specified noiseless spinor channel experiment with independently fresh shared frames, the optimal fixed-error budget is $\Theta(\gamma^8)$ pairs, each using two ordinary calls. Singlet comparison with two forward calls reads the same $\sin^2\delta$ that the source reads when the relative loop can be executed. Geometry and RH supply the routes and calibration; coherent qubits, ancillas and singlet measurement are additional assumptions of this readout model. They are not constructed by the geometric lift or RH, and this result does not assert native implementation of arbitrary continuous transports by TFT or $\Omega$-FRACTRAN controllers.
 
+## Shared-frame lifetime and the ordinary-call budget {#ou-body-shared-frame-lifetime}
+
+`MODEL / ARGUED` If one hidden frame persists for several pairs of calls, the small rotation of each route can accumulate before the two transports are compared. For the pair $U,V$ above, with equal scalars and the same conjugacy class, the following argument gives matching upper and lower bounds for this gain. It uses the block method of the earlier [frame-lifetime comparison](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-frame-memory), but extracts the relative direction of two routes whose separate Haar averages are identical. The proof is a manual derivation within the model.
+
+Fix $0<c_0\le2$, suppose $-1\le\kappa\le1-c_0$, and take $a>0$ sufficiently small. Put $\theta=\arcsin a$, so $U=\exp(\mathrm i\theta\sigma_u)$ and $V=\exp(\mathrm i\theta\sigma_v)$. Keep the equal-prior hypotheses above: the reference is always $U$; under $h=0$ the test is $U$, and under $h=1$ it is $V$. The geometry is known up to a common hidden frame.
+
+Given an integer $m\ge1$, before the first call the experimenter selects a deterministic schedule partitioning $N$ ordinary calls into contiguous blocks with lengths
+
+$$
+1\le L_j\le2m,\qquad \sum_jL_j=N.
+$$
+
+Each block begins with an independent uniform Haar draw $G_j\in SU(2)$, independent of the hypothesis and all incoming memory. All calls in that block use the same conjugation, with no frame-correlated side information. Chronological order is fixed; the reference or test label at each slot may be chosen from earlier classical records. Arbitrary ancillas, quantum memory across blocks, and hypothesis-independent CPTP processing are allowed, including instruments that retain every outcome and feed it forward. There is no inverse route, controlled route, coherent route selection, or coherent call order. Every reference or test call counts once; a strategy that stops early can fill the remaining slots using auxiliary qubits that are never read again.
+
+Here $m$ is the maximum number of call pairs that one shared frame can accommodate, or at most $2m$ calls. It measures neither memory capacity nor physical time. Block lengths are selected in advance and do not change with observed outcomes. This is a lifetime-cap model with selectable lengths; the same cap alone cannot guarantee the upper bound below if an external agent can impose arbitrary resets.
+
+Let $N_\epsilon^*(a,m,\kappa)$ be the minimum worst-case total call count among these schedules and strategies giving equal-prior average error at most a fixed $0<\epsilon<1/2$. Uniformly over all integers $m\ge1$ and the stated range of $\kappa$,
+
+$$
+N_\epsilon^*(a,m,\kappa)
+=\Theta_{\epsilon,c_0}\!\left(\max\left\{a^{-1},\frac1{ma^2}\right\}\right)
+\qquad(a\downarrow0).
+$$
+
+::: proof
+First bound every allowed strategy from below. Fix the actual $a,u,v$ and all processing rules, including rules that depend on the known $a$, then replace the angle of every call by a variable $t$. For a unit vector $n$, write
+
+$$
+\mathcal C_n(t)(X)=e^{\mathrm i t\sigma_n}Xe^{-\mathrm i t\sigma_n},\qquad
+\mathcal L_n(X)=\mathrm i[\sigma_n,X].
+$$
+
+Since $\|\sigma_n\|=1$, the stabilized trace norm satisfies $\|\mathcal L_n\|_\diamond\le2$, hence $\|\mathcal C_n'(t)\|_\diamond\le2$ and $\|\mathcal C_n''(t)\|_\diamond\le4$. For every real $t$, $\mathcal C_n(t)$ is CPTP. Classical label selection acts blockwise on a dephased record register and retains that record. Trace norms add on block-diagonal matrices, so the derivative bounds also hold for label-conditioned calls with arbitrary auxiliary registers; any required classical dephasing itself has norm one. This supplies no coherent control of a route.
+
+First fix the entire sequence of hidden frames. The two hypothesis channels at a test call are each within $2\theta$ of the identity in diamond norm, so their mutual distance is at most $4\theta$; reference calls agree. Replace the whole process one call at a time. The prefix memory is arbitrary and subsequent processing contracts trace distance, giving final half trace distance $D=\|\rho_1-\rho_0\|_1/2\le2N\theta$. Averaging the frames preserves this bound, so even a frame retained throughout the schedule requires $\Omega_\epsilon(a^{-1})$ calls.
+
+Now consider a fresh block of length $L$. Let $T_{h,G}(t)$ be its channel, including all interleaving operations and classical records, and let $\chi\in SO(3)$ be the image of $G$. At $t=0$ every call is the identity, so $T_{h,G}(0)$ is one common channel independent of $G$. Each term of its first product derivative contains one generator, with all other calls set to the identity. Haar uniformity gives
+
+$$
+\mathbb E_G\sigma_{\chi u}=\mathbb E_G\sigma_{\chi v}=0,
+\qquad \mathbb E_G T_{h,G}'(0)=0.
+$$
+
+The first identity holds separately for every classical label. The fixed operations on either side of the generator are independent of $G$, proving the second identity. The influence of earlier within-block outcomes on later labels is already included in these CPTP maps; one must not condition on a within-block outcome and then assume the frame remains uniform. The second product derivative has $L$ second-derivative terms and $L(L-1)$ ordered pairs of first derivatives. Uniformly over auxiliary inputs,
+
+$$
+\|T_{h,G}''(t)\|_\diamond
+\le4L+4L(L-1)=4L^2.
+$$
+
+This bound also permits termwise differentiation under Haar averaging. Set $\overline T_h(t)=\mathbb E_GT_{h,G}(t)$. The integral remainder at zero gives
+
+$$
+\begin{aligned}
+\|\overline T_h(\theta)-\overline T_h(0)\|_\diamond
+&\le\int_0^\theta4L^2(\theta-t)\,dt=2L^2\theta^2,\\
+\|\overline T_1(\theta)-\overline T_0(\theta)\|_\diamond
+&\le4L^2\theta^2.
+\end{aligned}
+$$
+
+Block lengths and boundaries are fixed in advance, and each new frame is independent of incoming memory. The full strategy is therefore a composition of these averaged block channels, retaining all memory and feedback. Replacing blocks one at a time and using contraction by subsequent channels gives
+
+$$
+D\le2\theta^2\sum_jL_j^2\le4mN\theta^2.
+$$
+
+This step does not require independent block inputs or output records. For sufficiently small $a$, $a\le\theta\le2a$. Combining the two bounds yields $D\le\min\{1,4Na,16mNa^2\}$. Error at most $\epsilon$ requires $D\ge1-2\epsilon$, proving the claimed maximum as a lower bound. The second-derivative estimate holds for every block length and needs no additional assumption $ma\le1$.
+
+For the matching upper bound, fix $c=\pi/8$ and take
+
+$$
+k=\min\{m,\lfloor c/a\rfloor\}.
+$$
+
+For sufficiently small $a$, $k\ge1$ and $k\theta\le\pi/4$. In each block of length $2k$, prepare a singlet pair, send one half through $k$ consecutive reference calls, then the other half through $k$ consecutive test calls, and finally measure whether the pair is still a singlet. The entire schedule uses forward calls in definite order. Under $h=0$, $U_G^k\otimes U_G^k$ preserves the singlet, where $U_G=GUG^\dagger$. Under $h=1$, its singlet amplitude is
+
+$$
+s_k=\tfrac12\operatorname{tr}((U^k)^\dagger V^k)
+=\cos^2(k\theta)+\kappa\sin^2(k\theta).
+$$
+
+The nonsinglet probabilities under the two hypotheses are therefore zero and
+
+$$
+\begin{aligned}
+p_k&=1-s_k^2\\
+&=(1-\kappa)\sin^2(k\theta)
+\left[2-(1-\kappa)\sin^2(k\theta)\right]
+\asymp_{c_0}(ka)^2.
+\end{aligned}
+$$
+
+Indeed, $\sin^2(k\theta)\le1/2$, so the bracket lies in $[1,2]$. Using $c_0\le1-\kappa\le2$ and $2x/\pi\le\sin x\le x$ for $0\le x\le\pi/4$ gives uniform comparability, including $\kappa=-1$. These probabilities do not depend on the hidden frame. Repeat independent blocks $J=\lceil\log(1/(2\epsilon))/p_k\rceil$ times, decide $h=1$ if any nonsinglet occurs, and otherwise decide $h=0$. The error is $(1-p_k)^J/2\le\epsilon$. Since $p_k\le1$, the total number of calls satisfies
+
+$$
+2kJ=O_{\epsilon,c_0}\!\left(\frac1{ka^2}\right)
+=O_{\epsilon,c_0}\!\left(\max\left\{a^{-1},\frac1{ma^2}\right\}\right),
+$$
+
+where $k\asymp\min\{m,a^{-1}\}$ has constants independent of $m$. This completes both bounds.
+:::
+
+For the [actual matched waist branch](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative), the classical RH input and the source's Cayley calibration remain prerequisites. They give
+
+$$
+a(\gamma)=\frac{\sqrt2}{384}\gamma^{-4}+O(\gamma^{-6}),\qquad
+\kappa(\gamma)\longrightarrow0.
+$$
+
+Thus, at sufficiently large positive zero ordinates, uniformly over all integers $m\ge1$, the ordinary-call budget is
+
+$$
+N_\epsilon^*(\gamma,m)=\Theta_\epsilon\!\left(\max\left\{\gamma^4,\frac{\gamma^8}{m}\right\}\right).
+$$
+
+At $m=1$ the upper bound uses $k=1$, the preceding one-pair experiment, and recovers total call order $\Theta(\gamma^8)$. In the range $m\ll\gamma^4$, the budget has order $\gamma^8/m$. The crossover is $m\asymp a^{-1}\asymp\gamma^4$, after which the budget saturates at $\Theta(\gamma^4)$. Attaining that saturation needs blocks with $k\asymp\gamma^4$ reference calls and the same number of test calls; longer lifetimes need not be used in full. If one Haar hidden frame persists throughout the schedule, the individual-call lower bound still applies and repeated singlet experiments have frame-independent probabilities, again attaining $\Theta(\gamma^4)$.
+
+The earlier [frame-lifetime comparison for routes with different principal angles](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-frame-memory) gives $\Theta(\max\{\gamma^2,\gamma^4/B\})$, with $B$ measuring lifetime in individual calls. Here the cap is $2m$, the separate conjugacy classes agree, and the small rotation amplitude has order $\gamma^{-4}$. The common-frame relation between reference and test gives the budget above. This comparison establishes fixed-error orders, without an exact optimal risk at general finite budgets or a leading constant.
+
+Zero calls have error $1/2$. If $a=0$ or $\kappa=1$, the ordinary channels coincide and every budget still has error $1/2$. Even with $m\ge1$, if external resets force every block to have length one, the two labels have identical Haar-averaged channels and no strategy across blocks obtains information. Thus selectable lengths and independent new frames are substantive hypotheses. Readout and storage retain the preceding noiseless channel model; call count is not physical gate count or elapsed time, and the result supplies no extension to arbitrary frame distributions or actual hardware.
+
 ## The long-wall transition along axial-zero weak routes {#ou-body-intrinsic-tip-unequal-wall}
 
 `ARGUED` Prescribe normal-angle proportions $X,M,Y>0$ in the weak-branch construction. Use the signed register of the three-component transport calculation. Put $L=\log(1/\epsilon)$, and let $V$ be the skew vector of the exact relative transport. Its unit spin lift near identity is $q=w+\mathbf v$, with $V=2w\mathbf v$. Let $\chi$ denote the difference of the two endpoint-axis reports with their common return. Its difference from $e\cdot V$ is $O(\epsilon^4)$, since the separate loop transports are $I+O(\epsilon^2)$. [Unequal normal leg angles](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)

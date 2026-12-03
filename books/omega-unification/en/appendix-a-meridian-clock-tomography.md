@@ -527,6 +527,49 @@ $$
 $$
 The error $\eta$ is at least a sufficiently large fixed multiple of the displayed floor, ensuring $\Gamma\ge G$. The shot lower bound uses the calibrated submodel. The preceding local perturbation gives the cap-dependent floor for fixed positive $B$.
 
+### How does confidence cost grow near the phase-bias threshold? {#ou-forward-clock-near-order-bias-threshold}
+
+`ARGUED`. Put $u=\pi-2B$ and take $0<u\le1/4$. In the three-comparison model let $d_*$ be the required real error, $S$ the enclosure half-width and $G=C_1/d_*$. Assume $\Gamma\ge G$ and $HS\le c u$ for the ordinate rounding. A preplanned design achieves error $\eta$ with
+$$
+O\!\left(\kappa_*^{-2}u^{-3}
+   [\log(2+E_0/(u\eta))+\log(1/\rho)]\right)
+$$
+shots. Any preplanned design, including randomized schedules, requires $\Omega(\kappa_*^{-2}u^{-3}\log(1/\rho))$ shots. Adaptive settings have a lower bound of $\Omega(\kappa_*^{-2}u^{-2}\log(1/\rho))$.
+
+Use a real grid with spacing at most $cu/G$ in each enclosure. Pair candidates at distance at least $d_*/2$. For each such pair the preceding angular interval estimate gives probability at least $cu$ that their ideal doubled phases have circular distance at least $\pi-u/4=2B+3u/4$. Draw $n$ ordinate blocks in advance. Multiplicative Chernoff bounds and a union bound over the candidate pairs give at least $c'un$ separating blocks for each pair with high probability, for $n$ a large fixed multiple of $u^{-1}[\log(2+GS/u)+\log(1/\rho)]$.
+
+At both orders in each block, take $O(\kappa_*^{-2}u^{-2})$ shots per fixed reference. The normalized product has angular sampling error at most $u/16$ with probability at least $0.9$. Compare each candidate pair using only its separating blocks, scoring a point when the observed phase lies within $B+u/8$ of its prediction. For the nearest grid point to the truth, small sampling error gives a point to it and none to its opponent. Independence gives exponentially small probability in the number of separating blocks that this outcome fails to hold on a majority. The union bound makes the nearest point beat every eligible opponent. Any candidate that loses to no eligible opponent is consequently within $d_*/2$ of the nearest point. Adding the mesh error gives $d_*$ at all three settings.
+
+For the lower bounds, use a fixed local perturbation with amplitude $a$ in a fixed admissible interval $[A,2A]$. Its target curvature is more than $2\eta$ from the baseline. At each route pair and ordinate the product phase centers differ by $za$ for a real coefficient $z$ fixed by the setting. Choose identical ordered phases when the two admissible arcs intersect. Otherwise choose the closest arc endpoints, at distance at most $u$. Use midpoint $1/2$ and contrast $\kappa_*\le\kappa_{\max}<1/2$. A separating shot then has relative entropy at most $C\kappa_*^2u^2$, and overlapping arcs have zero relative entropy. For uniform $a$ the separation probability is at most $Cu$ for every fixed $z$. The relevant phase window has length $2u$ per period, and if it is reached at all the real image interval has length at least $(\pi-u)/2$.
+
+For any preplanned design, averaging over $a$ and the schedule's independent seed gives a fixed amplitude with expected separating-shot count at most $Cu$ times the budget. Its $N$-shot relative entropy is at most $CN\kappa_*^2u^3$. For adaptive settings the per-shot bound gives the total bound $CN\kappa_*^2u^2$. An estimate with the stated confidence under both clocks provides a test requiring relative entropy $\Omega(\log(1/\rho))$. These inequalities give the two lower bounds.
+
+### Which setting best separates two known clocks? {#ou-forward-clock-optimal-two-clock-phase-test}
+
+`ARGUED`. Let the candidate clocks give real differences $D_0(R),D_1(R)$ at route pair $R$. Define the largest available margin by
+$$
+A=\sup_{R,\gamma}
+  \left(\operatorname{dist}_{\mathbb R/2\pi\mathbb Z}
+    (2\gamma(D_0(R)-D_1(R)),0)-2B\right)_+ .
+$$
+If $A=0$, the clocks can give identical observation laws. If $A>0$, the optimal fixed count for error probability at most $\rho$ on each clock is $\Theta(\kappa_*^{-2}A^{-2}\log(1/\rho))$. One route pair and one ordinate suffice for the upper bound. The lower bound allows adaptive randomized settings.
+
+The gap between the product-phase arcs is the positive part of their center distance minus $2B$. Choose a setting with gap at least $A/2$. Use both orders and three fixed references to estimate the product phase to angular error $A/8$. Hoeffding's inequality gives the stated shot order. On success the estimate is at most $A/8$ from the true arc and at least $3A/8$ from the other. Choose the closer arc.
+
+For the lower bound, choose the closest products at each setting, use those phases in the positive order, and set both negative-order phases to zero. These choices respect the allowed bias distances. In the calibrated offset and contrast submodel with contrast $\kappa_*$, the per-shot relative entropy is at most $C\kappa_*^2 A^2$. The chain rule and the binary testing bound give the matching rate. If $A=0$, the overlapping arcs allow identical phases at every setting.
+
+For a known nonzero real gap $d$, suppose $\pi/(2|d|)$ is in the counting range and the cap covers the interval of width $H$ immediately above it. An ordinate in that interval gives center distance at least $\pi-2H|d|$. If $2H|d|$ is a small fixed fraction of $\pi-2B$, this one setting attains $A\asymp\pi-2B$.
+
+### Can the route scale give two known clocks the largest possible phase gap? {#ou-forward-clock-tuned-route-scale}
+
+`ARGUED`. Let two known clocks have target curvature difference of norm $E>0$, with Hölder seminorm at most $L$ for each clock's curvature. Take $R$ to be the smaller of a fixed permitted radius and $a(E/L)^{1/\alpha}$ for a sufficiently small fixed $a$. If $\Gamma\ge C/(ER^2)$ and is in the counting range, continuous route control attains the full phase margin $\pi-2B$ for every $B<\pi/2$.
+
+At scale $R$ the three comparison differences form $A(R)z+e$, where $\|z\|=E$, $\|A(R)^{-1}\|\le CR^{-2}$ and $\|e\|\le CLR^{2+\alpha}$. Small $a$ bounds the remainder by half the leading signal. Some comparison therefore has magnitude at least $cER^2$. Follow that comparison family as its radius shrinks to zero. The legs and their integrals vary continuously, and the difference tends to zero. Choose a registered $\gamma\in[\Gamma/2,\Gamma]$. The intermediate value theorem gives a scale whose absolute real gap is exactly $\pi/(2\gamma)$. The centers of the doubled-phase arcs are antipodal, giving the largest possible gap. When $R\asymp(E/L)^{1/\alpha}$, the sufficient cap has order $L^{2/\alpha}E^{-1-2/\alpha}$. A local perturbation can keep every real gap below $C E^{1+2/\alpha}L^{-2/\alpha}$. For $B$ bounded below by a positive constant, this makes the same cap order necessary in the worst known pair.
+
+For a registered grid of radii, choose $\gamma$ of order $(ER^2)^{-1}$. The comparison loop is a finite set of legs parametrized smoothly by radius. At radius $r$, traversal speed is $O(r)$ and the scale derivative is bounded. The strip swept from $r$ to $r'$ has area at most $CR|r-r'|$. On the strip the curvature difference has norm at most $CE$. Stokes' theorem therefore bounds the change of the real gap by $CER|r-r'|$. With grid spacing at most $cR(\pi-2B)$, the nearest available radius retains at least half the ideal margin.
+
+For a single-ordinate scalar prototype with $2\gamma D(r)=(16\pi/9)(r/R)^2$, the antipodal radius is $3R/4$. With $4k+2$ equal subintervals of $[0,R]$, this radius is halfway between two nodes. Every node misses the antipodal phase by at least $(2\pi/3)h/R$, where $h$ is the mesh spacing. The best arc margin in this prototype is at most $\max\{0,\pi-2B-(2\pi/3)h/R\}$.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
