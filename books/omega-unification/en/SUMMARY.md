@@ -170,6 +170,7 @@
     - [H.2.3 Positive Transfer on the Intrinsic Arc Body](appendix-h-actual-guarded-intrinsic-epoch.md)
     - [The fixed-delay test on a stopped semicircle](appendix-h-stopped-semicircle-test.md)
     - [Two Clock Readings of a Common Four-Spectrum Cutoff](appendix-h-four-spectrum-clock-readings.md)
+    - [A light-spectrum CP time window in the one-singlet lift](appendix-h-light-spectrum-cp-window.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [I.2 Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
