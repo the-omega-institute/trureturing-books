@@ -1,6 +1,6 @@
 # E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps {#sec-appe-l1-jung-exact-cube-gap}
 
-How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights and distance constraints give a written upper bound of $241/274$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights and distance constraints give a written upper bound of $489/556$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
 
 The real coordinate space $\ell_1^d$ has norm $\|x\|_1=\sum_{k=1}^d |x_k|$. Write $F_d(r)$ for the assertion that every nonempty finite cloud $S\subset\ell_1^d$ of diameter at most $1$ has a center $c\in\ell_1^d$ with $\|y-c\|_1\le r$ for every $y\in S$. Allowing any nonempty cloud of diameter at most $1$ gives the assertion $A_d(r)$. Set $J(\ell_1^d)=\inf\{r:A_d(r)\}$. Positive diameters can be rescaled to $1$, and a cloud of diameter zero is covered by a ball centered at its sole site.
 
@@ -298,14 +298,16 @@ The same layer inequalities apply on the next two intervals. For $19/158<m\le13/
 
 For $13/108<m\le23/191$, we have $27n>10D$ and $191n\le71D$. The determinant spectrum and the projected-volume bound leave only $(D,A)=(245,59),(191,46)$. Each search tests $138{,}297{,}096$ candidates. Only the second pair produces full-rank rows. Its four rows give four weight types with ten half-weight shores each. They have $487,488,494,495$ distinct admissible layers, respectively, and their radius bounds $212/253,421/507,423/506,215/254$ are all below $7/8$. [Weights and integer duals for the four types](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7368588479)
 
-Thus $R>7/8$ requires $A/D>46/191$. Since $191\cdot33-46\cdot137=1$, any reduced fraction strictly between $46/191$ and $33/137$ has denominator at least $191+137=328$. Indeed, for such a fraction $p/q$ we have $q=137(191p-46q)+191(33q-137p)$, with two positive integers in parentheses. As $D\le320$, we get $m=A/(2D)\ge33/274$ and hence $R\le1-m\le241/274$. Compactness and the finite intersection property for closed balls extend the bound to bounded clouds.
+The interval $23/191<m\le10/83$ has six nonempty parameter ranges. Each modular search tests $493{,}815{,}867$ candidates and returns the same $1{,}526$ full-rank rows. Rechecking the ranks modulo $331$ on the original labels gives $217$ reduced types with maximum weight $33/274$ and $400$ with maximum weight $10/83$. Their certificates cover all $324{,}889$ admissible layers and yield $R\le443/507<7/8$. [Integer coefficients and multiplicities by type](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7368728416)
+
+Thus $R>7/8$ requires $m=A/(2D)>10/83$. Put $k=83A-20D\ge1$, so that $m-10/83=k/(166D)$. For $k\ge2$, we have $k/D\ge2/320>1/278$. For $k=1$, we have $D\equiv29\pmod{83}$ and hence $D\le278$. Both cases give $m\ge67/556$, so $R\le1-m\le489/556$. Compactness and the finite intersection property for closed balls extend the bound to bounded clouds.
 
 ::: {.problem #prob-appe-l1-jung-ten-exact title="Determine the Jung constant of $\ell_1^{10}$"}
 What is the exact value of $J(\ell_1^{10})$? The known interval satisfies
 
 $$
-\frac78\le J(\ell_1^{10})\le\frac{241}{274}<\frac{25}{28}.
+\frac78\le J(\ell_1^{10})\le\frac{489}{556}<\frac{25}{28}.
 $$
 
-The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual cap is $7$ in dimensions eight and nine. In dimension ten the frozen cap is $25/3$, and substituting the written radius bound into $r/(1-r)$ gives $241/33$. The corresponding even-dimensional cap is $Q_{h,\kappa}/(1-Q_{h,\kappa})$.
+The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual cap is $7$ in dimensions eight and nine. In dimension ten the frozen cap is $25/3$, and substituting the written radius bound into $r/(1-r)$ gives $489/67$. The corresponding even-dimensional cap is $Q_{h,\kappa}/(1-Q_{h,\kappa})$.
 :::
