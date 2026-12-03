@@ -155,7 +155,9 @@ b_n=\frac12+\frac{\tfrac58\log n+\tfrac14\log(16\sqrt{2\pi})}{n}
        +o(n^{-1}).
 $$
 
-Consequently a fixed last depth at or below $1/2$ keeps the coefficient positive for all sufficiently large odd grids. A fixed last depth in $(1/2,1)$ admits singular grids for all sufficiently large odd sample counts. [Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+[Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+Adding two nodes strictly lowers the threshold. Every positive even $n$ satisfies $1/2<b_{n+2}<b_n$. Thus at $0<b\le1/2$ every admissible odd grid has a strictly positive leading interpolation coefficient. At a fixed depth $1/2<b<1$, the sample counts that admit a singular grid start at some odd number and include every larger odd number. If $b=b_n$, all admissible $(n+1)$-node designs have positive coefficients, and a singular $(n+3)$-node design is possible. The last depth stays fixed while the earlier nodes can vary with the sample count. [Thresholds for successive odd grid sizes](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order)
 
 For $0<b<1$, set $F(b)=(1+\sqrt{1-b})^{-2}$, so $H(b)=4b^{-2}-2b^{-1}-F(b)$. Differentiating the positive integral for $F$ gives
 
