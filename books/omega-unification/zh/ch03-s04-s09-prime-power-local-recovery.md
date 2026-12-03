@@ -83,7 +83,7 @@ $$
 
 窗口在整数轴上的长度为 $2x\sinh b\asymp x/H$。在 $x\le H^{3/2}$ 时，窗内整数个数直接给出 $P_\Lambda\ll(\log x)/\sqrt{x}+\sqrt{x}\log x/H$。第一项在所设低端以后为 $O_a(L^{-1/2})$，第二项至多为 $O(H^{-1/4}\log H)$。在 $x\ge H^{3/2}$ 时，窗长的对数与 $\log x$ 同阶，由 Brun–Titchmarsh 不等式，窗内素数个数为 $O(x/(H\log x))$。于是 $P_p\ll\sqrt{x}/H$。对 $k\ge2$，窗内 $k$ 次幂的底数至多有 $O(1+bx^{1/k}/k)$ 个，分别乘以 $O(\log x/(k\sqrt{x}))$ 再求和，得 $P_\Lambda-P_p\ll(\log x)\log\log x/\sqrt{x}+(\log x)/H$。这些量在给定上沿以内都满足目标界。[短区间筛上界](https://doi.org/10.1112/S0025579300004708)
 
-低端的常数可以从一个素数读出。取 $X\sim aL(\log L)^2$。在 $X\le x\le2X$ 上，每个窗口至多含一个整数，$B$ 与谱尾都是 $o(L^{-1/2})$。窗权最大值为 $w(0)=1/6$，素数定理保证可取 $p\in[X,2X]$ 使 $p/X\to1$。令 $x=p$，该素数恰处于窗顶。因此两种读数的绝对值在该区间的上确界分别乘以 $\sqrt L$ 后，都趋于 $1/(6\sqrt a)$。在高端，$B\asymp\sqrt{x}/H$ 到 $x\asymp H^2/L$ 才达到目标尺度。要从这个频带走到指定中心 $3L$，就须估计原子和与连续主项的抵消。[连续频带与低端的精确标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356067886)
+低端的常数可以从一个素数读出。取 $X\sim aL(\log L)^2$。在 $X\le x\le2X$ 上，每个窗口至多含一个整数，$B$ 与谱尾都是 $o(L^{-1/2})$。窗权最大值为 $w(0)=1/6$，素数定理保证可取 $p\in[X,2X]$ 使 $p/X\to1$。令 $x=p$，该素数恰处于窗顶。因此两种读数的绝对值在该区间的上确界分别乘以 $\sqrt L$ 后，都趋于 $1/(6\sqrt a)$。这一单素数响应还给出超标中心的测度。令 $S=L(\log L)^2$，对两种读数分别在 $2\le x\le\delta_\lambda H^2/L$ 内标出绝对值超过 $\lambda/\sqrt L$ 的中心，其中 $\lambda>0$ 固定，$\delta_\lambda>0$ 充分小。在 $t=p/S$ 的任一正紧区间内反解窗权，每个素数贡献的对数宽度为 $2b(\sqrt{\max(0,1-(6\lambda\sqrt t)^{1/3})}+o(1))$；在原坐标中还须乘 $p(1+O(b))$。按素数定理求和，超标中心的对数测度除以 $bL\log L$ 趋于 $512/(27027\lambda^2)$。在原坐标中，普通长度除以 $bSL\log L$ 则趋于 $262144/(1368978975\lambda^4)$。这个常数来自对同一窗宽再乘 $t$ 的积分，$x\le\epsilon S$ 的归一贡献至多为 $O(\epsilon^2)$。在素数峰值恰好触及阈值的边界，令 $X$ 为 $\sqrt L\log X/(6\sqrt X)=\lambda$ 的大根，写 $D=\log X$、$a=1/6-1/(3D)$。在 $|x/X-1|\le h$ 内，两种读数各自的超标测度 $\int x^r\,d\log x$ 具有首项 $4bX^{r+1}\sqrt a\,h^{3/2}/(3D)$，其中 $r=0,1$ 分别给对数长度和普通长度。当 $h\to0$、$D/X^{1/4}=o(h)$ 时，平方根窗宽的展开还能分辨相对次项 $\frac35[(1-a)/4-1/(12aD^2)+1/D-r]h$。在高端，$B\asymp\sqrt{x}/H$ 到 $x\asymp H^2/L$ 才达到目标尺度。在 $\delta_\lambda H^2/L\le e^c\le e^{3L+1}$ 上，实际零点读数的平方积分为 $O(bL^2)$。将零点对之和与原点附近的正核比较，显式公式中互不相交的素数幂窗给出这个界，故两种读数的超标对数测度均为 $O_\lambda(bL^3)$。要从这个频带走到指定中心 $3L$，就须估计原子和与连续主项的抵消。[连续频带与低端的精确标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356067886) · [两种测度的积分与误差估计](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7360885025) · [普通长度与高端平方积分](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7362609898) · [边界带的窗宽与误差](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7364267787)
 
 **去常数的累计能量。** `ARGUED` 回到 $c=3L$。令 $D(v)$ 为区间 $(-b,v]$ 上素数原子 $\log(p)/\sqrt p$ 的累计值减去密度 $\sqrt x\,e^{v/2}$ 的累计值，其中素数原子的位置为 $v=\log(p/x)$。令 $P$ 减去 $[-b,b]$ 上的平均，记 $\|f\|_T^2=T\int_{-b}^b|f(v)|^2\,dv$。定义
 
@@ -135,6 +135,19 @@ $$
 即使让每个相邻间距都保持平均间距的首项，稀疏块仍可产生大读数。在 $[1.1H,1.9H]$ 上，密度一致为 $L/(2\pi)+O(\sqrt L\log L)$，故相邻质心在频率 $3L$ 处的相位相差 $6\pi+O(\log L/\sqrt L)$。取 $m=\lfloor L^{1/4}\rfloor$，每 $3m$ 点分为一组，同组相位模 $2\pi$ 相差 $o(1)$。每组依次分为三段，每段 $m$ 点。令 $s_r=\sin^2(\pi r/m)$，在三段的第 $r$ 点可分别加上相位位移 $(s_r,s_r,-2s_r)$，也可将整组反号，或全组原位保留。末尾不满一组的点原位保留。相邻高度位移之差为 $O(1/(mL))$，跨段边界也是如此。故沿整个谱都有 $(\gamma_{n+1}-\gamma_n)\log\gamma_n\to2\pi$。
 
 每个完整组的位移和为零，组内跨度为 $O(m/L)$。固定频率 $t$ 时，展开指数函数并在一次项中扣去组首相位，每组指数和的改变量为 $O_t(m^2/L^2)$，不完整组为 $O_t(m/L)$。每块的总改变量为 $o(H)$，计数偏差的改变量为 $O(1)$。在频率 $3L$ 处，将同一组的三种选择与原组比较。除去共同旋转，相位和的三个变化量在 $o(m)$ 的误差内分别为 $0,mz,m\bar z$，其中 $z$ 是 $2e^{is}+e^{-2is}-3$ 在 $s=\sin^2(\pi u)$、$0\le u\le1$ 上的平均。它的实部为负、虚部为正，三点 $0,z,\bar z$ 构成的三角形在各方向的投影宽有统一正下界。块内 $W$ 有正下界，每组内的变化为 $o(1)$，故分别逐组取最大与最小的实部，两种总读数相差 $\gg bHL=L$。逐个稀疏块择一，便可在保留全部固定频率主项的同时得到 $|J_U(3L)|\gg L$。[全平均间距下的稀疏中心大读数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356157775)
+
+若要在一整段频率上比较两条模型谱，还能在每组内保留高度的前两阶矩。记原质心为 $\beta_i$，改动后的点为 $\gamma_i$。给定非减的 $B(V)=o((\log V)^{2/3})$，可以同时保留上面的稀疏大读数和全部间距渐近式，并使
+
+$$
+\sup_{|t|\le B(V)}\left|\sum_{\gamma_i\le V}e^{it\gamma_i}
+-\sum_{\beta_i\le V}e^{it\beta_i}\right|=o(V).
+$$
+
+为此把三段相位位移重排为 $(s_r,-2s_r,s_r)$，相应的高度位移记为 $d_i$。此时 $\sum d_i=\sum i d_i=0$。在每一组内取质心均值 $c$，令 $x_i=\beta_i-c$，再将试行点 $c+x_i+d_i$ 改为 $c+\kappa(x_i+d_i)$，其中 $\kappa^2=\sum x_i^2/\sum(x_i+d_i)^2$，取正平方根。这精确保留高度和与高度平方和。写 $\epsilon=\log L/\sqrt L$。原点偏离同均值等差格点至多 $O(m\epsilon/L)$，故 $\kappa-1=O(\epsilon/m+m^{-2})$。额外的相位校正为 $O(\epsilon+1/m)$，大读数所需的方向宽仍有正下界。令 $m\to\infty$ 充分缓慢，使 $m\epsilon\to0$ 且 $m^2(1+B(H^2))^3=o(L^2)$。将指数函数在 $c$ 处展开到二阶，低阶项抵消，三阶余项在整组跨度内的导数为 $O(|t|^3m^2/L^2)$。每点移动 $O(1/L)$，全块的误差因而为 $O(H|t|^3m^2/L^2)$，一个被截止截断的组另贡献 $O(1+|t|m/L)$。当 $V\le H^2$ 时这给出所需界，超过 $H^2$ 后整块只有 $O(HL)=o(V)$ 个点。更早各作用块的总点数为 $o(H)$。这里频带上控制的是两条模型谱之差，实际零点在指定中心的问题仍开放。[保留两阶矩的构造](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7359921969)
+
+更高阶的高度矩可以把同一条模型谱的频带扩大到每个固定的 $|t|\le(\log V)^{1-\eta}$，其中 $0<\eta<1$。固定 $p\ge2$，将一组分成 $3^p$ 段，每段 $m$ 点。把段号 $j$ 的三进数字相加，按和模三为 $0,1,2$ 取 $q_j=1,1,-2$，试行相位为 $q_js_r$。若 $\omega$ 为非平凡三次单位根，数字和字符的生成多项式为 $\prod_{k=0}^{p-1}(1+\omega z^{3^k}+\omega^2 z^{2\cdot3^k})$。每个因子在 $z=1$ 处为零。用该字符及其共轭表示 $q_j$，便得 $\sum_jq_j(jm+r)^h=0$ 对 $0\le h<p$ 成立。三种余数的段数相等，所以稀疏大读数用到的相位三角形按点数平均后与 $p$ 无关。
+
+将组内原点中心化并乘以 $L/m$，得到 $u_i$；试行点记为 $v_i$。上式使前 $p$ 个归一化幂矩的误差至多为 $O_p(\epsilon/m+m^{-2})$。用 $v_i+\sum_{k=0}^{p-1}a_kv_i^k$ 校正：第 $h$ 个矩的导数在零系数处为 $h\,\overline{v^{h-1+k}}$，其中横线为组平均。除去行因子 $h$，极限为一个区间上单项式的正定 Gram 阵；故对固定 $p$ 可用与误差同阶的系数精确复原这些矩。还原高度后，相位校正为 $O_p(\epsilon+1/m)$。完整块的指数和误差由 Taylor 余项控制在 $O_p(Hm^p|t|^{p+1}/L^p)$。取 $m=\lfloor L^{1/(2p)}\rfloor$，在 $|t|\le(\log H^2)^{1-2/(p+1)}$ 上该量为 $O_p(H/\sqrt L)$。对每个 $p$ 选足够高的作用块阈值，使归一误差至多 $2^{-p}$，相位三角形的投影宽至少为其统一下界的一半，再令 $p$ 逐级增长。由此对每个固定 $\eta$ 都得到 $o_\eta(V)$ 的比较误差，并保留原来的间距渐近式和稀疏大读数。[高阶矩构造与同一谱的频带估计](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7360150421)
 
 若以简单谱和对光滑计数函数的 $O(1)$ 误差为条件，还可直接构造如下。`MODEL` 从 $N_0(\beta_n)=n$ 的简单正高度开始，其中 $N_0(y)=y(\log(y/(2\pi))-1)/(2\pi)$，取其递增支。把 $[1.1H,1.9H]$ 内的点按同样规则移格。`ARGUED` 初始间距 $\sim2\pi/L$ 大于格距，位移 $O(1/L)$ 保持简单性，并使任一截止的计数只改变 $O(1)$。对固定 $t\ne0$，对 $N_0$ 的导数分部积分给出 $O_t(\log(2+V))$，累计计数的 $O(1)$ 余量给出 $O_t(V)$。此块有 $\asymp HL$ 个点，故可选出 $|J_U(3L)|\gg L$ 的格，沿该子序列有 $Q_T^{\rm off}\gg L^3$。
 
@@ -405,11 +418,35 @@ $$
 
 **同样的三个边缘误差能产生哪些负号频率？** 固定三个均匀边缘，允许网格相位具有任意联合分布。每个舍入误差都是平移后的锯齿函数，故任意三个误差的耦合均可由相应的网格相位耦合实现。写成 $R/A=b_H+\alpha h S$，其中 $S=wU_2+(1-w)U_4-U_3$、$w=(\alpha-1)/\alpha$。全谱的负号概率可以取遍 $[0,1)$。截高 20,000 时可以取遍 $[t,1]$，其中 $t=-b_H/(\alpha h)$ 由原始二进有理切换区间和对数的有理包络直接算得 $0.0000041877<t<0.0000043070$。
 
-对任一质量为 $q$ 的事件 $E$，均匀坐标在区间 $[-1/2,1/2]$ 最右端长度 $q$ 的一段上积分取最大值。由对称性得 $|\mathbb E[U_j{\bf1}_E]|\le q(1-q)/2$，因而 $|\mathbb E[S{\bf1}_E]|\le q(1-q)$。有限截高时取 $E=\{S\ge t\}$，质量为 $1-p$。若 $p<1$，上述界给出 $t(1-p)\le p(1-p)$。全谱下 $\mathbb E S=0$ 排除了 $p=1$。
+对任一质量为 $q$ 的事件 $E$，均匀坐标在区间 $[-1/2,1/2]$ 最右端长度 $q$ 的一段上积分取最大值。由对称性得 $|\mathbb E[U_j\mathbf{1}_E]|\le q(1-q)/2$，因而 $|\mathbb E[S\mathbf{1}_E]|\le q(1-q)$。有限截高时取 $E=\{S\ge t\}$，质量为 $1-p$。若 $p<1$，上述界给出 $t(1-p)\le p(1-p)$。全谱下 $\mathbb E S=0$ 排除了 $p=1$。
 
 为实现各频率，取 $[0,1)$ 上的均匀变量 $X$，令 $U_2=U_4=X-1/2$、$U_3=\{X+1-p\}-1/2$。在 $X<p$ 时 $S=p-1$，其余情形 $S=p$。有限截高的最小值 $p=t$ 把质量 $1-t$ 恰好放在零残差处。三个坐标完全同取可在有限截高实现 $p=1$，在全谱实现 $p=0$。这些界统计严格负号，允许零残差具有正概率。[网格相位耦合的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
 
 即便逐对核实了独立性，三个相位仍可具有不同的联合律。固定 $0\le d<1$，令 $v=1-w$，独立均匀地从 $[0,1)$ 抽取 $X,Y$。取 $(U_2,U_4,U_3)=(X-1/2,Y-1/2,\{X+Y+d\}-1/2)$。固定任一输入后，圆上的平移仍均匀，故三对坐标各自都具有乘积律。记 $W=vX+wY$、$k=\lfloor X+Y+d\rfloor$，则 $S=k-d-W$。在 $k=0$ 时 $W<1-d$ 且几乎处处有 $S<0$。在 $k=2$ 时 $W\ge X+Y-1\ge1-d$ 且 $S>1-d$。相减这两个角部三角形的面积，并用 $W$ 与 $1-W$ 同分布，可得 $\Pr(S<0)=1/2-d+\Pr(W<d)$。在 $0\le d\le\min(v,w)$，最后一项由三角形面积给出，等于 $d^2/(2vw)$。因此取 $d=vw$ 与 $d=1-vw$，全谱负号概率分别为 $(1-vw)/2\approx0.3786093$ 与 $(1+vw)/2\approx0.6213907$。截高 20,000 时，每个概率至多增加 $t/\max(v,w)<0.000007363$，因为对这两个偏移均有 $t<1-d$，新增负读数只能来自 $k=1$，且 $W$ 的密度至多为 $1/\max(v,w)$。两台仪器的逐对相位数据相同，在全谱和截高 20,000 时都给出相反的多数符号。[两两独立相位的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
+
+<a id="prime-local-cyclic-phase-moments"></a>
+
+**能从时钟残差恢复隐藏的相位偏移吗？** `MODEL / ARGUED` 在上述两两独立的循环相位族中，令仪器保留重复扫描的标量残差，并固定真增益。写 $S=(R/A-b_H)/(\alpha h)$、$w=(\alpha-1)/\alpha$、$v=1-w$，记 $m_j=\mathbb E S^j$。对 $[0,1)$ 上两个独立均匀变量 $X,Y$，三个误差分别为 $U_2=X-1/2$、$U_4=Y-1/2$ 和 $U_3=\{X+Y+d\}-1/2$，其中 $d\in[0,1)$ 为固定偏移。此时 $S=wU_2+vU_4-U_3$。任意偏移下，其均值为零，方差为 $(w^2+v^2+1)/12$。[三处相位两两独立的观测](#prime-local-independent-phase-clock)
+
+令 $q=d(1-d)$、$C=(1+w^4+v^4)/80+(w^2v^2+w^2+v^2)/24$。三阶与四阶总体矩为
+
+$$
+m_3=-wvq(1/2-d),\qquad m_4=C+2wv(q^2-1/30).
+$$
+
+在 $d=wv$ 与 $d=1-wv$ 处，偏度分别约为 $-0.2560645$ 与 $+0.2560645$。这两个矩足以确定该族中的每个偏移。取非负平方根 $q=\sqrt{(m_4-C)/(2wv)+1/30}$。若 $q=0$ 则偏移模一为零，否则 $d=1/2+m_3/(wvq)$。公式使用精确总体矩。对有限截高 $H\ge20{,}000$，沿用前文的有效中心舍入模型，从 $R/A$ 中扣除该截高的总体均值 $b_H$。全谱下 $b_\infty=0$。
+
+为核对公式，令 $B_1(x)=x-1/2$、$B_2(x)=x^2-x+1/6$、$B_3(x)=x(x-1/2)(x-1)$、$B_4(x)=x^2(1-x)^2-1/30$。在跳点处分开单位区间积分，有 $\int_0^1B_1(y)B_1(\{y+s\})\,dy=B_2(\{s\})/2$。用 $B_3'=3B_2$ 分部积分得 $\mathbb E[U_2U_4U_3]=B_3(d)/6$。两次分部积分得 $\int_0^1B_2(x)B_2(\{x+d\})\,dx=-B_4(d)/6$。由 $B_1^2=B_2+1/12$，在含三个坐标的四阶混合矩中，平方 $U_2$ 或 $U_4$ 时均得 $-B_4(d)/12$。已知 $\{X+Y\}=s$ 后，圆上的反射给出 $\mathbb E[U_2U_4\mid s]=-B_2(s)/2$，故平方 $U_3$ 时得到 $B_4(d)/12$。展开 $S$ 的三次和四次幂即得上述两式。[矩的推导与有限谱负号概率的精确公式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354644064)
+
+在整个相位圆上，反演具有统一的稳定界。令 $u(d)=e^{2\pi i d}$、$Z(d)=-\pi^4B_4(d)/3+i\,2\pi^3B_3(d)/3$。分部积分给出两个多项式的傅里叶展开，即 $Z(d)=\sum_{n\ge1}[\cos(2\pi nd)/n^4+i\sin(2\pi nd)/n^3]$。第一谐波等于 $u(d)$。第 $n$ 个谐波在相位 $d,e$ 之间的差至多为 $n^{-3}|u(d)^n-u(e)^n|\le n^{-2}|u(d)-u(e)|$。从 $n=2$ 开始求和，得尾部的差至多为 $(\pi^2/6-1)|u(d)-u(e)|$。因而
+
+$$
+(2-\pi^2/6)|u(d)-u(e)|\le |Z(d)-Z(e)|\le(\pi^2/6)|u(d)-u(e)|.
+$$
+
+即使在三阶矩为零的相位，这个下界也成立。
+
+固定一个偏移做 $N$ 次独立扫描，设 $b_H,A,w,v$ 已知，以 $S^3,S^4$ 的样本均值估计总体矩，记为 $\widehat m_3,\widehat m_4$。取 $0<\delta<1$ 与 $L=\log(4/\delta)$。由 $-1\le S^3\le1$、$0\le S^4\le1$，应用 Hoeffding 不等式，以至少 $1-\delta$ 的概率，两项估计误差同时至多为 $\eta_3=\sqrt{2L/N}$ 与 $\eta_4=\sqrt{L/(2N)}$。构造复观测值 $\widehat Z=-\pi^4(\widehat m_4-C)/(6wv)-i\,2\pi^3\widehat m_3/(3wv)$。在同一事件上，$|\widehat Z-Z(d)|\le\epsilon$，其中 $\epsilon=\sqrt{(\pi^4\eta_4/6)^2+(2\pi^3\eta_3/3)^2}/(wv)$。选择使 $|Z(\widehat d)-\widehat Z|$ 最小的偏移 $\widehat d$。三角不等式给出 $|Z(\widehat d)-Z(d)|\le 2\epsilon$。圆周距离 $r\le1/2$ 对应的弦长为 $2\sin(\pi r)\ge4r$，因此在同一事件上，圆周误差至多为 $\min(1/2,\epsilon/[2(2-\pi^2/6)])$。[全局稳定性与有限次扫描误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355194494)
 
 <a id="prime-local-observer-clock-mixture"></a>
 

@@ -343,6 +343,753 @@ def verify_block_clock():
     print("Certified error bound at 10^12:", error_bound.str(16))
 
 
+def verify_memory_clock():
+    """Compare a toggled event bit on one trajectory and on independent samples."""
+    length = arb(1)/2 - beta
+    assert arb(1)/4 < beta < arb(1)/2 and 2*beta > arb(1)/2
+    tick_frequency = length / 2
+    assert arb("0.07379180") < tick_frequency < arb("0.07379181")
+
+    scale = 5000
+    samples = prime_power_sample(scale)
+    left = 5*scale
+    right = floor_certified(scale*(period/2).exp())
+    assert (left, right) == (25000, 49051)
+    event = [(n, p) for n, p in samples if left < n <= right]
+    assert len(event) == 2293 and (event[0][0], event[-1][0]) == (25013, 49043)
+    # Compare the interval shortcut with an independently initialized observer.
+    scale_ticks = [scale]
+    while scale_ticks[-1] <= samples[-1][0]:
+        scale_ticks.append(5*scale_ticks[-1])
+    by_initial_bit = [[], []]
+    for n, _ in samples:
+        phase = (arb(n)/scale).log()/period
+        previous = (-floor_certified(-4*(phase-beta))-1) % 4
+        current = (-floor_certified(-4*phase)-1) % 4
+        if (previous, current) == (0, 1):
+            tick = bisect_right(scale_ticks, n) - 1
+            for initial in (0, 1):
+                if (tick + initial) % 2 == 1:
+                    by_initial_bit[initial].append(n)
+    assert by_initial_bit == [[n for n, _ in event], []]
+    mass = sum((arb(p).log()/n for n, p in event), arb(0))
+    total = sum((arb(p).log()/n for n, p in samples), arb(0))
+    share = mass / total
+    assert arb("0.14727325") < share < arb("0.14727326")
+    print("Tick frequency for the quarter pair and a specified bit:", tick_frequency.str(16))
+    print("First-turn weight share at 5000:", share.str(16), "from", len(event), "prime powers")
+
+    large_scale = arb(10**12)
+    rate = constant * large_scale.log()**2 / large_scale.sqrt()
+    interval_error = rate * (2/period + length)
+    total_error = rate * (2/period + 1)
+    assert total_error < 1
+    bound = (interval_error + length*total_error) / (1-total_error)
+    assert arb("0.00053343") < bound < arb("0.00053344")
+    print("Error bound at 10^12 for the chosen initialization:", bound.str(16))
+
+    # Compare both bit preparations over many complete turns from the fixed scale.
+    p, q = 1345, 948
+    assert 1/(2*beta) - arb(p)/q > -arb(1)/q**2
+    assert 1/(2*beta) - arb(p)/q < arb(1)/q**2
+    log_scale = arb(scale).log()
+    ratio = (-period/2).exp()
+    tail = (log_scale**2/(1-ratio)
+            + 2*log_scale*period*ratio/(1-ratio)**2
+            + period**2*ratio*(1+ratio)/(1-ratio)**3)/arb(scale).sqrt()
+    event_budget = constant*(2/period+length)*tail
+    total_budget = constant*(2/period+1)*tail
+    assert total_budget < q
+    long_error = length/q + (event_budget+length*total_budget)/(q-total_budget)
+    assert arb("0.00113458") < long_error < arb("0.00113459")
+    print("Error for either bit after 948 turns at scale 5000:", long_error.str(16))
+
+
+def verify_transport_reset():
+    """Reset the transverse tangent before 17 ticks at each sampled log phase."""
+    # Each positive detour selects an arc (left, right] in initial phase.
+    ticks = 17
+    endpoints = []
+    for step in range(1, ticks + 1):
+        for point, jump in (((1-step)*beta, 1), (arb(1)/2-step*beta, -1)):
+            endpoints.append((point-floor_certified(point), jump))
+    endpoints.sort(key=lambda pair: float(pair[0]))
+    assert endpoints[0][0] == 0 and endpoints[0][1] == 1
+    assert all(left[0] < right[0] and left[1] == -right[1]
+               for left, right in zip(endpoints, endpoints[1:]))
+    assert endpoints[-1][1] == -1
+
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    length = [arb(0) for _ in range(4)]
+    weight = [arb(0) for _ in range(4)]
+    counts = [0] * 4
+    edges = [point for point, _ in endpoints] + [arb(1)]
+    for left, right in zip(edges, edges[1:]):
+        midpoint = (left + right)/2
+        detours = 0
+        for step in range(1, ticks + 1):
+            phase = midpoint + step*beta
+            phase -= floor_certified(phase)
+            detours += int(beta < phase <= arb(1)/2)
+        assert detours in (2, 3)
+        start, stop = [bisect_right(numbers, floor_certified(5000*(u*period).exp()))
+                       for u in (left, right)]
+        length[detours] += right-left
+        weight[detours] += sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+        counts[detours] += stop-start
+    assert counts == [0, 0, 19685, 19893]
+    share = weight[3]/sum(weight)
+    assert arb("0.510261102126") < share < arb("0.510261102127")
+    continuous = ticks*(arb(1)/2-beta)-2
+    assert (length[3]-continuous).contains(0)
+    print("17-step reset counts for the four tangent directions:", counts)
+    print("Three-detour weight and phase shares:", share.str(15), continuous.str(15))
+
+    scale = arb(10**12)
+    rate = constant*scale.log()**2/scale.sqrt()
+    total_error = rate*(2/period+1)
+    numerator_error = rate*(2*ticks/period+continuous)
+    assert total_error < 1
+    error = (numerator_error+continuous*total_error)/(1-total_error)
+    assert arb("0.00580793") < error < arb("0.00580794")
+    print("Bound on the three-detour share error at 10^12:", error.str(15))
+
+    even_denominator = 262624
+    displacement = abs(beta - arb(92553)/even_denominator)
+    central_share = 1 - even_denominator**2*displacement/2
+    assert arb("0.7600420010") < central_share < arb("0.7600420011")
+    print("Central phase share at the 262624-tick reset:", central_share.str(16))
+
+    # All native scalar overlaps use doubled integer coordinates.
+    raw = native_seed_outputs()
+    references = set(raw) | {tuple(-v for v in item) for item in raw}
+    assert len(references) == 24
+    assert all(len({r[2], r[3], -r[2], -r[3]}) <= 3 for r in references)
+    # The unrestricted analyzer (j+3k)/sqrt(10) has four equally spaced scores.
+    scores = sorted((1, 3, -1, -3))
+    assert all(right-left == 2 for left, right in zip(scores, scores[1:]))
+    assert 1**2 + 3**2 == 10
+
+
+def tangent_cells(ticks):
+    """Visit every initial-phase cell, including its right endpoint."""
+    cuts = []
+    residues = [0] * 4
+    detours = 0
+    for step in range(1, ticks + 1):
+        for point, jump in (((1-step)*beta, 1), (arb(1)/2-step*beta, -1)):
+            cuts.append((point-floor_certified(point), step, jump))
+        phase = step*beta
+        phase -= floor_certified(phase)
+        # At initial phase zero, the very first arrival is on the excluded edge.
+        if step > 1:
+            if beta < phase < arb(1)/2:
+                detours += 1
+            else:
+                assert phase < beta or phase > arb(1)/2
+        residues[detours % 4] |= 1 << (step-1)
+
+    cuts.sort(key=lambda item: float(item[0]))
+    right_ends = [point for point, _, _ in cuts[1:]] + [arb(1)]
+    assert cuts[0][0] == 0 and cuts[0][1:] == (1, 1)
+    all_ticks = (1 << ticks)-1
+    original = residues.copy()
+    for (left, step, jump), right in zip(cuts, right_ends):
+        assert left < right
+        # Crossing this cut shifts the sheet at every time from 'step' onwards.
+        prefix = (1 << (step-1))-1
+        suffix = all_ticks ^ prefix
+        residues = [(residues[r] & prefix) | (residues[(r-jump) % 4] & suffix)
+                    for r in range(4)]
+        detours += jump
+        yield right, tuple(group.bit_count() for group in residues), detours
+    assert residues == original
+
+
+def tangent_histograms(ticks):
+    for right, histogram, _ in tangent_cells(ticks):
+        yield right, histogram
+
+
+def verify_observation_window():
+    """Uniformly sample one of M consecutive observation times after a reset."""
+    for ticks, expected in [(64, Fraction(23, 64)), (256, Fraction(21, 128)),
+                            (1024, Fraction(79, 1024)), (4096, Fraction(231, 4096)),
+                            (16384, Fraction(351, 8192))]:
+        largest = 0
+        for _, histogram in tangent_histograms(ticks):
+            difference = sum(abs(4*n-ticks) for n in histogram)
+            largest = max(largest, difference)
+        distance = Fraction(largest, 8*ticks)
+        assert distance == expected
+        print(f"{ticks} equally likely observation times: maximum TV = {distance}")
+
+    ticks = 4096
+    scale = 5000
+    data = prime_power_sample(scale)
+    assert len(data) == 39578
+    numbers = [n for n, _ in data]
+    masses = [arb(0)] * 4
+    stop = 0
+    for right, counts in tangent_histograms(ticks):
+        start = stop
+        end = floor_certified(scale*(right*period).exp())
+        stop = bisect_right(numbers, end)
+        weight = sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+        for r in range(4):
+            masses[r] += counts[r]*weight
+    assert stop == len(data)
+    total = sum(masses)
+    shares = [mass/total for mass in masses]
+    distance = sum(abs(share-arb(1)/4) for share in shares)/2
+    assert arb("0.001097946492217") < distance < arb("0.001097946492219")
+    print("4096-tick window, prime-power shares at 5000:",
+          [share.str(15) for share in shares])
+    print("4096-tick window, prime-power TV:", distance.str(15))
+
+    # Condition on the two powers 5X and 25X, with X=5^6. Their weight ratio is 5:1.
+    # Their phases differ by a single clock tick. Count their two parities directly.
+    assert 2*beta < 1
+    first_counts = [0] * 4
+    moves = [0] * 4
+    sheets = [0, 0]
+    for tick in range(1, ticks+1):
+        for seed in (0, 1):
+            arrival = (tick+seed+1)*beta
+            arrival -= floor_certified(arrival)
+            if beta < arrival < arb(1)/2:
+                sheets[seed] = (sheets[seed]+1) % 4
+            else:
+                assert arrival < beta or arrival > arb(1)/2
+        first, second = sheets
+        first_counts[first] += 1
+        assert second in (first, (first+1) % 4)
+        moves[first] += int(first != second)
+    first_even = moves[0]+moves[2]
+    second_even = moves[1]+moves[3]
+    both_even = first_counts[0]+first_counts[2]-first_even
+    both_odd = first_counts[1]+first_counts[3]-second_even
+    assert (both_even, first_even, second_even, both_odd) == (1672, 303, 303, 1818)
+    agreeing = both_even+both_odd
+    for selected_second in (first_even, second_even):
+        fill = (Fraction(ticks, 6)-selected_second)/agreeing
+        assert 0 <= fill <= 1
+    minimum = Fraction(both_even, ticks)
+    maximum = Fraction(ticks-both_odd, ticks)
+    independent = Fraction(6*both_even + 5*first_even + second_even, 6*ticks)
+    print("Two prime powers, even outcomes (minimum, independent, maximum):",
+          minimum, independent, maximum)
+
+    # Every choice on the disagreement ticks leaves enough slack to fill the seed quota.
+    assert sum(moves) <= Fraction(ticks, 6) <= ticks-sum(moves)
+    largest = 0
+    for transfers in product(*[(0, count) for count in moves]):
+        counts = [first_counts[r]-transfers[r]+transfers[r-1] for r in range(4)]
+        largest = max(largest, sum(abs(4*count-ticks) for count in counts))
+    assert first_counts == [982, 1066, 993, 1055] and moves == [152, 152, 151, 151]
+    assert Fraction(largest, 8*ticks) == Fraction(47, 512)
+    print("Two prime powers, first-seed counts and directional disagreements:",
+          first_counts, moves)
+    print("Two prime powers, largest TV over all couplings:",
+          Fraction(largest, 8*ticks))
+
+
+def return_clock_cells(ticks):
+    """Accumulate fifths of a local tick against the incoming tangent."""
+    for right, arrivals, detours in tangent_cells(ticks):
+        end_sheet = detours % 4
+        amounts = []
+        for sheet in range(4):
+            departures = arrivals[sheet] + int(sheet == 0) - int(sheet == end_sheet)
+            moves = detours//4 + int(sheet < end_sheet)
+            assert 0 <= moves <= departures
+            correction = moves if sheet%2 == 0 else -moves
+            amounts.append(4*departures + correction)
+        assert sum(amounts) == 4*ticks + end_sheet%2
+        yield right, amounts
+
+
+def verify_return_clock():
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    assert len(data) == 39578
+    for ticks in (17, 4096):
+        start = 0
+        left = arb(0)
+        continuous_even = arb(0)
+        continuous_total = arb(0)
+        sample_even = arb(0)
+        sample_total = arb(0)
+        per_seed = arb(0)
+        all_weights = arb(0)
+        cells = []
+        for right, amounts in return_clock_cells(ticks):
+            even = amounts[0]+amounts[2]
+            total = sum(amounts)
+            stop = bisect_right(numbers, floor_certified(5000*(right*period).exp()))
+            weight = sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+            width = right-left
+            continuous_even += width*even
+            continuous_total += width*total
+            sample_even += weight*even
+            sample_total += weight*total
+            per_seed += weight*even/total
+            all_weights += weight
+            cells.append((width, even, total))
+            left, start = right, stop
+        assert start == len(data)
+        target = continuous_even/continuous_total
+        pooled = sample_even/sample_total
+        separately = per_seed/all_weights
+        expected = {17: ("0.627118743795634", "0.626339985296654", "0.626910486309784"),
+                    4096: ("0.520066177969304", "0.519667931106279", "0.519667974245970")}
+        for value, approximate in zip((target, pooled, separately), expected[ticks]):
+            assert abs(value-arb(approximate)) < arb("1e-15")
+        print(f"{ticks}-tick even residence (continuous, pooled primes, per seed):",
+              target.str(15), pooled.str(15), separately.str(15))
+
+        if ticks == 17:
+            # Integrate the centered step function against the Chebyshev error.
+            # Both interval endpoints and all interior jumps are charged exactly once.
+            centered = [even-target*total for _, even, total in cells]
+            # Keep the scale-dependent square-root bound at each individual cut.
+            log_scale = arb(10**12).log()
+            def at_cut(u):
+                s = log_scale + period*u
+                factor = constant*(-s/2).exp()
+                error = factor*s**2
+                primitive = -2*factor*(s**2+4*s+8)/period
+                return error, primitive
+
+            position = arb(0)
+            left_error, previous_primitive = at_cut(position)
+            boundary = abs(centered[0])*left_error
+            interior = arb(0)
+            for k, ((width, _, _), value) in enumerate(zip(cells, centered)):
+                position += width
+                error, primitive = at_cut(position)
+                interior += abs(value)*(primitive-previous_primitive)
+                jump = abs(centered[k+1]-value) if k+1 < len(cells) else abs(value)
+                boundary += jump*error
+                previous_primitive = primitive
+            base_error, base_primitive = at_cut(0)
+            end_error, end_primitive = at_cut(1)
+            mass_error = (base_error+end_error)/period + end_primitive-base_primitive
+            assert mass_error < 1
+            bound = (boundary/period+interior)/(4*ticks*(1-mass_error))
+            assert arb("0.0007554419564") < bound < arb("0.0007554419565")
+            print("17-tick RH error bound at 10^12:", bound.str(15))
+
+    # The rational apertures on this curve keep the sum of all four detour rates fixed.
+    x = Fraction(225, 4)
+    y = Fraction(4425, 8)
+    assert y*y == x*(x*x-4*x+2500)
+    u = (x-50)/(2*(x+50))
+    w = 8*x/y
+    assert (u, w) == (Fraction(1, 34), Fraction(48, 59))
+    assert 13*u*u*w*w+8*u*u+3*w*w == 2
+    rates = [(1-z*z)/(1+z*z) for z in (Fraction(0),u,u,w)]
+    v = Fraction(4,5)
+    assert sum(rates) == 4*v
+    variation_per_detour = sum(abs(b-v) for b in rates)/(8*v)
+    assert variation_per_detour == Fraction(3451,18512)
+    assert Fraction(1,8) < variation_per_detour < Fraction(3,16)
+    print("Rational clock, TV divided by detour frequency:", variation_per_detour)
+
+
+def verify_midpoint_boundary():
+    """Compare two return-calibrated clocks at the midpoint of every local tick."""
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    for ticks in (17, 4096):
+        stop = 0
+        base = [arb(0)] * 4
+        alternating = [arb(0)] * 4
+        terminal = [arb(0)] * 4
+        for right, arrivals, moves in tangent_cells(ticks):
+            start = stop
+            stop = bisect_right(numbers, floor_certified(5000*(right*period).exp()))
+            weight = sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+            end = moves % 4
+            terminal[end] += weight
+            for r in range(4):
+                # Time in tenths of a tick. At the midpoint each edge gives half to each end.
+                steps = 8*arrivals[r] + 4*(int(r == 0)-int(r == end))
+                change = int(r == 0) - (-1)**end*int(r == end)
+                base[r] += weight*steps
+                alternating[r] += weight*(steps+change)
+        assert stop == len(data) == 39578
+        base_total = sum(base)
+        alt_total = sum(alternating)
+        assert (base_total-8*ticks*sum(terminal)).contains(0)
+        base_law = [x/base_total for x in base]
+        alt_law = [x/alt_total for x in alternating]
+        tv = sum(abs(x-y) for x,y in zip(base_law,alt_law))/2
+        even_change = alt_law[0]+alt_law[2]-base_law[0]-base_law[2]
+        expected = {17: ("0.00781256903856", "-0.00069878571738"),
+                    4096: ("0.0000159510559262", "-0.0000000356017549168")}
+        for actual, approx in zip((tv, even_change), expected[ticks]):
+            assert abs(actual-arb(approx)) < arb("1e-14")
+        print(f"{ticks}-tick midpoint difference (four-direction TV, even share):",
+              tv.str(15), even_change.str(15))
+        print("Terminal weights:", [(w/sum(terminal)).str(14) for w in terminal])
+
+    # At 17 ticks the terminal sheets are 2 and 3. The frozen error for sheet 3
+    # bounds the lost sheet-2 probability in the same two-clock comparison.
+    ideal_three = 17*(arb(1)/2-beta)-2
+    scale = arb(10**12)
+    rate = constant*scale.log()**2/scale.sqrt()
+    mass_error = rate*(2/period+1)
+    assert mass_error < 1
+    eta_error = (rate*(34/period+ideal_three)+ideal_three*mass_error)/(1-mass_error)
+    eta_max = ideal_three + eta_error
+    lower = (1-eta_max)/(2*(4*17+eta_max))
+    assert arb("0.00354135") < lower < arb("0.00354137")
+    print("Guaranteed 17-tick midpoint TV at 10^12 exceeds:", lower.str(15))
+
+    for ticks in range(1, 8):
+        start = 0
+        counts = [0] * 4
+        first = {}
+        possible = set()
+        for right, _, moves in tangent_cells(ticks):
+            sheet = moves % 4
+            possible.add(sheet)
+            stop = bisect_right(numbers, floor_certified(5000*(right*period).exp()))
+            if stop > start:
+                counts[sheet] += stop-start
+                first.setdefault(sheet, numbers[start])
+            start = stop
+        if ticks < 7:
+            assert 3 not in possible
+        else:
+            assert counts == [11682, 13855, 13945, 96]
+            assert first == {0: 9811, 1: 7559, 2: 5821, 3: 5003}
+            print("Seven-tick terminal counts and first seeds:", counts,
+                  [first[r] for r in range(4)])
+
+
+def verify_untagged_clock():
+    """Decode return-clock offsets from weighted elapsed times at a fixed reset."""
+    from itertools import combinations
+    from flint import arb_mat
+
+    scale = 5000
+    partitions = {}
+    all_edges = {scale}
+    for ticks in range(1, 8):
+        cells = []
+        left = arb(0)
+        for right, _, moves in tangent_cells(ticks):
+            cut = floor_certified(scale*(period*right).exp())
+            all_edges.add(cut)
+            cells.append((left, right, cut, moves % 4))
+            left = right
+        partitions[ticks] = cells
+    cumulative = weight_prefix(sorted(all_edges))
+    total, count = cumulative[max(all_edges)]
+    assert count == 39578
+    probabilities = {}
+    seven_counts = [0] * 4
+    for ticks, cells in partitions.items():
+        mass = [arb(0)] * 4
+        previous = scale
+        for _, _, cut, sheet in cells:
+            mass[sheet] += cumulative[cut][0] - cumulative[previous][0]
+            if ticks == 7:
+                seven_counts[sheet] += cumulative[cut][1] - cumulative[previous][1]
+            previous = cut
+        probabilities[ticks] = [entry/total for entry in mass]
+
+    # Prior to seven ticks the third offset is invisible. Before four ticks
+    # only the first offset is visible. Other triples can be tested by inversion.
+    norms = {}
+    for windows in combinations(range(1, 8), 3):
+        if windows[-1] < 7 or windows[1] < 4:
+            continue
+        matrix = arb_mat([probabilities[m][1:] for m in windows])
+        assert not matrix.det().contains(0)
+        inverse = matrix.inv()
+        norms[windows] = max(sum(abs(inverse[i,j]) for j in range(3)) for i in range(3))
+    best = norms[(3, 6, 7)]
+    assert all(best < value for windows,value in norms.items() if windows != (3, 6, 7))
+    assert arb("65.21766") < best < arb("65.21768")
+    print("Best three mean readings through seven ticks: (3, 6, 7), inverse row-sum norm", best.str(15))
+
+    # A prime observed only on one sheet gives its mass a unique log coefficient.
+    witnesses = (7559, 5821, 5003)
+    assert min(witnesses)**2 > max(all_edges)
+    prime = prime_table(max(witnesses))
+    for sheet, seed in enumerate(witnesses, 1):
+        terminal = next(r for _, _, cut, r in partitions[7] if seed <= cut)
+        assert prime[seed] and terminal == sheet
+    print("Prime witnesses for nonanchored sheets 1, 2, 3:", witnesses)
+
+    # A nonzero difference between subset masses has coefficients -1,0,1.
+    # Fix its first nonzero sign positive and drop the common anchored sheet.
+    p = probabilities[7]
+    gaps = {}
+    for coefficients in product((-1, 0, 1), repeat=3):
+        if next((c for c in coefficients if c), 0) == 1:
+            gaps[(0,)+coefficients] = abs(sum(c*w for c,w in zip(coefficients,p[1:])))
+    count_gaps = {coeff: abs(sum(c*n for c,n in zip(coeff,seven_counts))) for coeff in gaps}
+    assert seven_counts == [11682, 13855, 13945, 96]
+    assert min(count_gaps.values()) == count_gaps[(0, 1, -1, 1)] == 6
+    print(f"One vote per seed: smallest mass gap 6/{count}")
+    closest = (0, 1, -1, -1)
+    gap = gaps[closest]
+    assert len(gaps) == 13 and 0 < gap
+    assert all(gap < value for key,value in gaps.items() if key != closest)
+    axis_gap = min(p[2], p[1], p[3], abs(p[1]-p[3]))
+    assert arb("0.01539162901062") < gap < arb("0.01539162901063")
+    assert arb("0.03309868107805") < axis_gap < arb("0.03309868107806")
+    print("Seven-tick mass gaps, anonymous and axis-tagged:", gap.str(15), axis_gap.str(15))
+
+    # Partial summation with |psi(y)-y| / y <= q. The error on each
+    # constant cell uses q at its left end, since q decreases for log(y)>4.
+    large = arb(10**12)
+    def q(phase):
+        log_y = large.log() + period*phase
+        return constant*log_y**2*(-log_y/2).exp()
+
+    def bound(coefficients):
+        integral = arb(0)
+        error = arb(0)
+        previous = 0
+        for left, right, _, sheet in partitions[7]:
+            value = coefficients[sheet]
+            width = right-left
+            integral += value*width
+            error += q(left)*(abs(value-previous)/period + abs(value)*width)
+            previous = value
+        return integral, error + abs(previous)*q(1)/period
+
+    _, normalizer_error = bound((1, 1, 1, 1))
+    assert normalizer_error < 1
+    certified = []
+    for coefficients in gaps:
+        integral, error = bound(coefficients)
+        certified.append((abs(integral)-error)/(1+normalizer_error))
+    lower = min(certified)
+    assert arb("0.01374680") < lower < arb("0.01374681")
+    print("Frozen-RH lower bound on the seven-tick anonymous mass gap at 10^12:", lower.str(15))
+
+
+def verify_binned_clock(p_two):
+    """Compare forward and reversed readings after finite time resolution."""
+    from collections import Counter
+
+    def signed_counts(ring, width, origin, timestamps=False):
+        def counts(clock):
+            def label(value):
+                return (value+origin)//width
+            return Counter((label(a), label(a+b if timestamps else b))
+                           for a, b in zip(clock, clock[1:]+clock[:1]))
+        difference = counts(ring)
+        difference.subtract(counts(ring[::-1]))
+        return difference
+
+    def variation(difference):
+        # Four equally probable two-detour starts and the factor 1/2 in TV.
+        return sum((abs(value) for value in difference.values()), Fraction(0))/8
+
+    ring = (1, 2, -1, -2)  # Offsets in units of one twentieth of a tick.
+    def compare_origins(width):
+        cuts = sorted({Fraction(0), width} | {(-x) % width for x in ring})
+        retained = Fraction(0)
+        pooled = Counter()
+        for left, right in zip(cuts, cuts[1:]):
+            weight = (right-left)/width
+            diff = signed_counts(ring, width, (left+right)/2)
+            retained += weight*variation(diff)
+            for cell, count in diff.items():
+                pooled[cell] += weight*count
+        return retained, variation(pooled)
+
+    expected = {Fraction(1): (1, 1),
+                Fraction(3, 2): (Fraction(2, 3), Fraction(1, 2)),
+                Fraction(2): (Fraction(3, 4), 0),
+                Fraction(5, 2): (Fraction(3, 10), 0),
+                Fraction(3): (0, 0)}
+    for width, result in expected.items():
+        actual = compare_origins(width)
+        assert actual == result
+        print(f"Pitch {width}: reversal TV divided by two-detour weight, "
+              f"with/without origin: {actual[0]}, {actual[1]}")
+
+    # At pitch two, each half of the calibration range has one signed law.
+    # Keep the half bit and independently flip it with the indicated error.
+    halves = [signed_counts(ring, 2, u) for u in (Fraction(1, 2), Fraction(3, 2))]
+    keys = halves[0].keys() | halves[1].keys()
+    assert all(halves[0][k] == -halves[1][k] for k in keys)
+    for error in (0, Fraction(1, 4), Fraction(1, 2), 1):
+        joint = {(bit, k): ((1-error)*halves[bit][k]+error*halves[1-bit][k])*Fraction(1, 2)
+                 for bit in (0, 1) for k in keys}
+        assert variation(joint) == Fraction(3, 4)*abs(1-2*error)
+
+    # Quantizing timestamps and then subtracting is bijective on the two
+    # integer labels. Quantizing the two time increments can change the law.
+    for clock, origin, interval_tv, stamp_tv in (
+            (ring, Fraction(1, 4), 0, Fraction(1, 2)),
+            ((-2, 1, -1, 2), Fraction(3, 2), Fraction(3, 4), 0)):
+        for use_stamps, target in ((False, interval_tv), (True, stamp_tv)):
+            counts = signed_counts(clock, 3, origin, use_stamps)
+            assert variation(counts) == target
+
+    assert arb("0.06759954823367") < 3*p_two/4 < arb("0.06759954823368")
+    print("One calibration bit, pitch two, uncorrupted TV:", (3*p_two/4).str(15))
+
+
+def verify_shared_calibration(weights, p_lower, pair_lower):
+    """Redraw the prime seed and sheet on each route, holding the bin origin fixed."""
+    from collections import defaultdict
+
+    def one_record(clock, half):
+        law = defaultdict(lambda: arb(0))
+        for (moves, early), probability in weights.items():
+            for start in range(4):
+                first = clock[start] if early else 0
+                total = sum(clock[(start+i) % 4] for i in range(moves))
+                # The units are d. Within either origin half every label is constant.
+                pair = ((first+half)//2, (total-first+half)//2)
+                law[pair] += probability/4
+        return law
+
+    ring = (1, 2, -1, -2)
+    forward = [one_record(ring, half) for half in (0, 1)]
+    reverse = [one_record(ring[::-1], half) for half in (0, 1)]
+    labels = set().union(*(law.keys() for law in forward+reverse))
+    for pair in labels:
+        assert (sum(law[pair] for law in forward)-sum(law[pair] for law in reverse)).contains(0)
+
+    # Draw the unobserved half once, then multiply the two conditional laws.
+    distance = arb(0)
+    for a, b in product(labels, repeat=2):
+        difference = sum(f[a]*f[b]-r[a]*r[b] for f,r in zip(forward,reverse))/2
+        distance += abs(difference)/2
+    early, late, both = weights[1, True], weights[1, False], weights[2, True]
+    formula = both*(2*(early+late)+abs(early-late)+3*both)/8
+    assert (distance-formula).contains(0)
+    assert arb("0.01563595400964") < distance < arb("0.01563595400965")
+    print("Two routes with a common unrecorded origin, reversal TV:", distance.str(15))
+    assert pair_lower > arb("0.0155")
+    print("Frozen-RH lower bound on two-route reversal TV:", pair_lower.str(15))
+
+    # At a fixed half and orientation, each exclusive nonzero marker has
+    # probability P/4. All other occupied cells have a zero coordinate.
+    for direction, laws in enumerate((forward, reverse)):
+        for half, law in enumerate(laws):
+            loop_label = 2*half-1
+            opposite_label = loop_label*(-1)**direction
+            # For the lower-origin forward clock the cross-pair is (+1,-1).
+            markers = {(loop_label, loop_label), (-opposite_label, opposite_label)}
+            for label in labels:
+                if 0 not in label:
+                    if label in markers:
+                        assert (law[label]-both/4).contains(0)
+                    else:
+                        assert law[label] == 0
+                else:
+                    assert law[label] > 0
+
+    def coverage(routes, p):
+        return 1-2*(1-p/4)**routes + (1-p/2)**routes
+    assert coverage(161, both) < arb("0.95") < coverage(162, both)
+    assert coverage(162, p_lower) > arb("0.95025")
+    print("Probability of a zero-error direction report on 162 routes:",
+          coverage(162, both).str(15))
+    print("Frozen-RH lower bound on 162-route coverage:", coverage(162, p_lower).str(15))
+
+
+def verify_hidden_reset():
+    """Compare endpoint and paired readings with an independent uniform reset."""
+    from collections import Counter, defaultdict
+
+    cells = list(tangent_cells(4))
+    cuts = [5000] + [floor_certified(5000*(period*right).exp()) for right, _, _ in cells]
+    prefix = weight_prefix(cuts)
+    total, count = prefix[cuts[-1]]
+    assert count == 39578
+    # Counts and widths for no detours, one after tick one, one at tick one,
+    # and two detours. The two-detour itinerary is necessarily at ticks 1,4.
+    weights = defaultdict(lambda: arb(0))
+    widths = Counter()
+    pieces = Counter()
+    left = arb(0)
+    for i, (right, visits, moves) in enumerate(cells):
+        # With no wrap in four ticks, a first-tick detour never visits sheet 0.
+        first = visits[0] == 0
+        assert 0 <= moves <= 2 and (moves != 2 or first)
+        key = (moves, first)
+        weights[key] += (prefix[cuts[i+1]][0]-prefix[cuts[i]][0])/total
+        widths[moves] += right-left
+        pieces[moves] += 1
+        left = right
+    assert set(weights) == {(0, False), (1, False), (1, True), (2, True)}
+    p_one = weights[1, False] + weights[1, True]
+    p_two = weights[2, True]
+    assert p_one > 3*p_two > 0
+    assert arb("0.04506636548911") < p_two/2 < arb("0.04506636548912")
+    print("Four-tick one/two detour weights:", p_one.str(15), p_two.str(15))
+
+    def readings(offsets, paired):
+        law = defaultdict(lambda: arb(0))
+        for (moves, first), weight in weights.items():
+            for s in range(4):
+                entire = sum(offsets[(s+j) % 4] for j in range(moves))
+                early = offsets[s] if first else 0
+                point = (early, entire-early) if paired else entire
+                law[point] += weight/4
+        return law
+
+    def tv(left_clock, right_clock, paired):
+        first = readings(left_clock, paired)
+        second = readings(right_clock, paired)
+        return sum(abs(first[t]-second[t]) for t in first.keys() | second.keys())/2
+
+    # Use units of 1/20 tick. The four direct rates are 4/5 and the
+    # offsets sum to zero, so each displayed clock is return-calibrated.
+    grouped, alternating = (1, 1, -1, -1), (1, -1, 1, -1)
+    directed = (1, 2, -1, -2)
+    for paired in (False, True):
+        assert (tv(grouped, alternating, paired)-p_two/2).contains(0)
+    assert tv(directed, directed[::-1], False).contains(0)
+    assert (tv(directed, directed[::-1], True)-p_two).contains(0)
+    print("Sharp class separation for either readout:", (p_two/2).str(15))
+    print("Reflection separation for four distinct rates with paired readings:", p_two.str(15))
+
+    # For y >= X >= 10^12 the frozen upper bound on |psi(y)-y|/y
+    # decreases with y. A phase interval of width w costs
+    # q*(2/T+w) by partial summation, prior to normalizing the masses.
+    x = arb(10**12)
+    q = constant*x.log()**2/x.sqrt()
+    err_total = q*(2/period+1)
+    def error(moves):
+        return q*(2*pieces[moves]/period + widths[moves])
+    assert widths[1]-error(1) > 3*(widths[2]+error(2))
+    lower = (widths[2]-error(2))/(2*(1+err_total))
+    assert arb("0.04494760561") < lower < arb("0.04494760562")
+    print("Frozen-RH uniform lower bound on sharp class separation:", lower.str(15))
+    verify_binned_clock(p_two)
+    def one_detour_lower(early):
+        width = arb(0)
+        count = 0
+        left = arb(0)
+        for right, visits, moves in cells:
+            if moves == 1 and (visits[0] == 0) == early:
+                width += right-left
+                count += 1
+            left = right
+        return (width-q*(2*count/period+width))/(1+err_total)
+
+    both_lower = 2*lower
+    early_lower, late_lower = one_detour_lower(True), one_detour_lower(False)
+    assert early_lower > 0 and late_lower > 0
+    pair_lower = both_lower*(3*both_lower+early_lower+3*late_lower)/8
+    verify_shared_calibration(weights, both_lower, pair_lower)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -354,9 +1101,37 @@ if __name__ == "__main__":
                         help="check sheet classification and signed-reference margins on two turns")
     modes.add_argument("--block-clock", action="store_true",
                        help="check variable output lengths on the octant clock")
+    modes.add_argument("--finite-memory", action="store_true",
+                       help="check a stateful clock on the trajectory and at prime powers")
+    modes.add_argument("--transport-reset", action="store_true",
+                       help="check a transverse tangent reset before each prime-power sample")
+    modes.add_argument("--observation-window", action="store_true",
+                       help="check tangent shares over consecutive observation times")
+    modes.add_argument("--return-clock", action="store_true",
+                       help="check elapsed time for a clock calibrated on sheet returns")
+    modes.add_argument("--midpoint-boundary", action="store_true",
+                       help="compare finite midpoint displays by their terminal sheets")
+    modes.add_argument("--untagged-clock", action="store_true",
+                       help="recover return-clock offsets from anonymous ensemble readings")
+    modes.add_argument("--hidden-reset", action="store_true",
+                       help="compare scalar and paired clock readings under uniform initial directions")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.hidden_reset:
+        verify_hidden_reset()
+    elif args.untagged_clock:
+        verify_untagged_clock()
+    elif args.midpoint_boundary:
+        verify_midpoint_boundary()
+    elif args.return_clock:
+        verify_return_clock()
+    elif args.observation_window:
+        verify_observation_window()
+    elif args.transport_reset:
+        verify_transport_reset()
+    elif args.finite_memory:
+        verify_memory_clock()
     elif args.block_clock:
         verify_block_clock()
     elif args.two_turns:

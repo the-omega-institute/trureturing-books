@@ -4,11 +4,11 @@
 >
 > *“太极跟极小圆弧体的关系是什么? 太极提升到三维之后, 双语眼实际上是一条线, 而太极图的中间的临界线似乎正好是那两个双鱼眼的截面, 所以我们似乎可以得到一个各向同性的太极球, 这个太极球的8/1正好是一个极小圆弧体. 而一个太极可以分成两个圆, 两个圆又可以分为两个太极, 这似乎是一种自相似的嵌套. 那么极小圆弧体上应该也对应这种嵌套关系.”*
 
-在[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)阐明信息不可凭空创生、唯有缺失圆弧裂口才能显影未闭合信息残差之后，结合[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)中闭壳浑圆画布 `Aurum`（$5d^{10},\; \Delta\tau = 0$）向切开接收视界的活性观察者焦点 `Auric`（$5d^8$）之对称破缺，以及[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的三维克利福德—霍普夫真太极流形与八卦旋量骨架，章首两段题记将整套圆弧几何推向最底层的原子追问：**为什么偏偏是极小球切出的 `1/8` 极小圆弧体构成信息最基础的不可约原胞？带边界的 `Auric` 极小圆弧体在什么精确意义下兼具三个正交维度与各向同性？把平面太极图提升至三维球体后，为何双鱼眼本是一根闭合核环线、中央 S 临界线恰是两颗内切鱼眼球的截面、且三维太极球的八分之一正好还原这枚极小圆弧体？而“一太极分两圆、两圆生双太极”的自相似嵌套，又如何在极小圆弧体上实现零超越数闭合？**
+在[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)阐明信息不可凭空创生、唯有缺失圆弧裂口才能显影未闭合信息残差之后，结合[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)中闭壳浑圆画布 `Aurum`（$5d^{10},\; \Delta\tau = 0$）向切开接收视界的活性观察者焦点 `Auric`（$5d^8$）之对称破缺，以及[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的三维克利福德—霍普夫真太极流形与八卦旋量骨架，章首两段题记将整套圆弧几何推向最底层的原子追问：**为什么偏偏是极小球切出的 `1/8` 极小圆弧体构成信息最基础的不可约原胞？带边界的 `Auric` 极小圆弧体在什么精确意义下兼具三个正交维度与各向同性？把平面太极图提升至三维球体后，为何双鱼眼本是一根闭合核环线、中央 S 临界线恰是两颗内切鱼眼球的截面、且三维太极球的八分之一正好还原这枚极小圆弧体？而“一太极分两圆、两圆生双太极”的自相似嵌套，为何能在极小圆弧体上保留有理顶点射线和有理总面积份额？各子胞的份额也有理吗？**
 
 若用欧氏平直立方体 $[0, 1]^3$ 充当信息原胞，棱角处必留下外源平直切线近似的多面体角亏折痕；反之，在紧致单位球面上依次施以三道正交记忆大圆切割，切出的**三直角球面八分体 $\mathcal{E}_{1/8}$** 不仅一步消除玻恩平方读数的八重符号混叠，更将极值格拉姆体积、$\frac{1}{8}$ 无 $\pi$ 球面份额、$+90^\circ$ 平行移动和乐门、$4 + 4 = 8$ 三维太极球网球缝以及 $(2^L, 4^L, 8^L)$ 有理自相似嵌套熔铸成同一座有限可判定几何晶核。
 
-冻结声明以本版锁文件解析出的 `trureturing` 提交为准。将三直角球面八分体 $\mathcal{E}_{1/8}$ 诠释为 `Auric` 极小圆弧信息原胞、三维太极球双鱼眼核环与 $4 + 4 = 8$ 网球缝对应及有限停机 $(2^L, 4^L, 8^L)$ 自相似嵌套层级标定为 **`MODEL`（模型诠释）**（[@def-ch30-octant-atom-and-taiji-nesting-hierarchy]）；六条传递公理闭包严格为空集（`axioms = []` 且 `strict_omega.axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）的纯 `OmegaMath` 定理归入 [@thm-ch30-octant-taiji-omega-axiom-free-anchors]，十条覆盖正交补投影、格拉姆非负、$120^\circ$ 六拍旋量轨道、三元流群左右吸收、轨道四极与哈尔特征标湮灭、霍普夫射线核及圆周保真互补的通用冻结定理归入 [@thm-ch30-octant-taiji-isotropy-hopf-anchors]（绿色 **`LEAN ✓`**）；`1 → 1/2 → 1/4 → 1/8` 符号消歧账本、$\mathcal{E}_{1/8}$ 格拉姆极值与 $+90^\circ$ 列维-奇维塔和乐、赫维茨三元旋子 `r = (1,1,1,1)` 共轭置换、三维太极核环 $\Gamma_{\mathrm{eye}}$ 与双内切球 $\mathcal{O}_\pm$ 截面方程以及球面四叉树 $\arccos(1/3)$ 球面角盈精确抵消标为 **`手工推导` / `NUM`**（[@ex-ch30-octant-extremality-and-dyadic-midpoint-audit]）；吉拉德—欧拉—高斯球面几何、饶—琴佐夫正卦限费希尔—饶度量、周敦颐—邵雍—莱布尼茨太极二进制谱系及克利福德—霍普夫纤维丛单列于 [@rem-ch30-octant-girard-fisher-rao-taiji-literature]（**`文献结果` / `OPEN`**），而连续统四维引力耦合、标准模型三代费米子参数与 AF-GUT 阈值闭合严格保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-sm-generations-and-couplings]、[@prob-ch39-af-gut-threshold-and-proton-stability]）。
+冻结声明以本版锁文件解析出的 `trureturing` 提交为准。将三直角球面八分体 $\mathcal{E}_{1/8}$ 诠释为 `Auric` 极小圆弧信息原胞、三维太极球双鱼眼核环与 $4 + 4 = 8$ 网球缝对应及有限停机 $(2^L, 4^L, 8^L)$ 自相似嵌套层级标定为 **`MODEL`（模型诠释）**（[@def-ch30-octant-atom-and-taiji-nesting-hierarchy]）；六条传递公理闭包严格为空集（`axioms = []` 且 `strict_omega.axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）的纯 `OmegaMath` 定理归入 [@thm-ch30-octant-taiji-omega-axiom-free-anchors]，十条覆盖正交补投影、格拉姆非负、$120^\circ$ 六拍旋量轨道、三元流群左右吸收、轨道四极与哈尔特征标湮灭、霍普夫射线核及圆周保真互补的通用冻结定理归入 [@thm-ch30-octant-taiji-isotropy-hopf-anchors]（绿色 **`LEAN ✓`**）；`1 → 1/2 → 1/4 → 1/8` 符号消歧账本、$\mathcal{E}_{1/8}$ 格拉姆极值与 $+90^\circ$ 列维-奇维塔和乐、赫维茨三元旋子 `r = (1,1,1,1)` 共轭置换、三维太极核环 $\Gamma_{\mathrm{eye}}$ 与双内切球 $\mathcal{O}_\pm$ 截面方程以及球面四叉树首层的角盈恒等式和各深度的面积结论均有**`手工推导`**（[@ex-ch30-octant-extremality-and-dyadic-midpoint-audit]）；吉拉德—欧拉—高斯球面几何、饶—琴佐夫正卦限费希尔—饶度量、周敦颐—邵雍—莱布尼茨太极二进制谱系及克利福德—霍普夫纤维丛单列于 [@rem-ch30-octant-girard-fisher-rao-taiji-literature]（**`文献结果` / `OPEN`**），而连续统四维引力耦合、标准模型三代费米子参数与 AF-GUT 阈值闭合严格保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-sm-generations-and-couplings]、[@prob-ch39-af-gut-threshold-and-proton-stability]）。
 
 ---
 
@@ -34,18 +34,18 @@
 第 3 款对有限有向顶点链结构归纳消去内部中继站点，取首尾同为 `base` 得闭环零和，并以显式顶点锥同伦 $e(x, y) := F(\mathrm{base}, x, y)$ 配合 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 与 $d_2 d_1 = 0$ 在纯交换群律下无选择公理地导出正合；第 4 款由停机态 `step prog m = none` 对附加步数 `extra` 归纳即得。完整证明由 Lean 内核检查。
 :::
 
-为什么信息最基础的原胞不是整颗未切割的圆球，也不是半球或四分之一月牙，而偏偏是**`1/8` 极小球切出的三直角极小圆弧体 $\mathcal{E}_{1/8}$**？回看[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)与[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)：一颗未经切割的闭壳球面（如满壳 `Aurum`）无边无向、无内外参照，而在纯虚齐次三元球面 $[0 : x : y : z]$（模方 $N = x^2 + y^2 + z^2 > 0$）上，三轴玻恩平方保真读数 $(\kappa_1, \kappa_2, \kappa_3) := \bigl(\frac{x^2}{N}, \frac{y^2}{N}, \frac{z^2}{N}\bigr)$ 对八组坐标正负换号 $(\pm x, \pm y, \pm z)$ 完全同读！
+为什么信息最基础的原胞不是整颗未切割的圆球，也不是半球或四分之一月牙，而偏偏是**`1/8` 极小球切出的三直角极小圆弧体 $\mathcal{E}_{1/8}$**？回看[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)与[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)：一颗未经切割的闭壳球面（如满壳 `Aurum`）无边无向、无内外参照，而在纯虚齐次三元球面 $[0 : x : y : z]$（模方 $N = x^2 + y^2 + z^2 > 0$）上，三轴玻恩平方保真读数 $(\kappa_1, \kappa_2, \kappa_3) := \bigl(\frac{x^2}{N}, \frac{y^2}{N}, \frac{z^2}{N}\bigr)$ 在 $S^2$ 上对各坐标的正负换号给出相同读数。三个坐标均非零时有八个不同的带号代表。零坐标不增加符号选择，例如未切割时，$\pm\mathbf{e}_1$ 只有两个带号代表。
 
-要彻底剥除这 $2^3 = 8$ 重符号混叠，观察者必须依次沿三道两两正交的大圆切面（$z = 0$、$y = 0$、$x = 0$，对应正交补投影 $P_i + P_i^\perp = I$）执行三次二分切割，将球面份额按 `1 → 1/2 → 1/4 → (1/2)³ = 1/8` 逐级折半（`手工推导` / `NUM`）：
+按第一张实验卡的顺序，依次沿 $x = 0$、$y = 0$、$z = 0$ 三道两两正交的大圆切面切割（对应正交补投影 $P_i + P_i^\perp = I$），每次保留非负的一侧。球面份额按 `1 → 1/2 → 1/4 → (1/2)³ = 1/8` 逐级折半（`手工推导` / `NUM`）。下表的重数对应三个坐标均非零的带号代表。
 
 | 正交大圆切割次数 | 球面区域与半空间约束 | 球面面积份额 | 剩余符号混叠重数与概率单纯形映射 |
 | --- | --- | --- | --- |
 | $0$ 刀（未切割闭球） | 整颗单位球面 $S^2$（无边界） | $(\frac{1}{2})^0 = \mathbf{1}$ | $2^3 = \mathbf{8}$ 重混叠 $(\pm x, \pm y, \pm z)$，零可寻址方向锚 |
-| 第 $1$ 刀（赤道面 $z = 0$） | 北半球 $z \ge 0$（单圆边界） | $(\frac{1}{2})^1 = \mathbf{\frac{1}{2}}$ | $2^2 = \mathbf{4}$ 重混叠 $(\pm x, \pm y, +z)$，横向符号仍双盲 |
-| 第 $2$ 刀（子午面 $y = 0$） | $90^\circ$ 球面月牙 $y \ge 0, z \ge 0$ | $(\frac{1}{2})^2 = \mathbf{\frac{1}{4}}$ | $2^1 = \mathbf{2}$ 重混叠 $(\pm x, +y, +z)$，首轴正负仍同读 |
-| **第 $3$ 刀（子午面 $x = 0$）** | **三直角八分球原胞 $\mathcal{E}_{1/8}$（$x, y, z \ge 0$）** | **$(\frac{1}{2})^3 = \mathbf{\frac{1}{8}}$** | **$2^0 = \mathbf{1}$（零冗余一一消歧，单射映入 $\Delta_2(\mathbb{Q})$）** |
+| 第 $1$ 刀（$x = 0$ 面） | 半球 $x \ge 0$（单圆边界） | $(\frac{1}{2})^1 = \mathbf{\frac{1}{2}}$ | $2^2 = \mathbf{4}$ 重混叠 $(+x, \pm y, \pm z)$ |
+| 第 $2$ 刀（$y = 0$ 面） | $90^\circ$ 球面月牙 $x \ge 0, y \ge 0$ | $(\frac{1}{2})^2 = \mathbf{\frac{1}{4}}$ | $2^1 = \mathbf{2}$ 重混叠 $(+x, +y, \pm z)$，即 $(+,+,+)$ 与 $(+,+,-)$ |
+| **第 $3$ 刀（$z = 0$ 面）** | **三直角八分球原胞 $\mathcal{E}_{1/8}$（$x, y, z \ge 0$）** | **$(\frac{1}{2})^3 = \mathbf{\frac{1}{8}}$** | **$2^0 = \mathbf{1}$，每个换号轨道有唯一的非负代表元 $(\lvert x\rvert, \lvert y\rvert, \lvert z\rvert)$，经逐坐标平方映入实概率单纯形 $\Delta_2(\mathbb{R})$** |
 
-少切一刀则符号混叠未净（仍留 $2$ 重同读），多切第四道非正交斜面则会破坏三通道的正交独立性。因此，第 $3$ 刀切出的正卦限球面单纯形 $\mathcal{E}_{1/8}$ 在实单位振幅 $(u_1, u_2, u_3) \in \mathcal{E}_{1/8} \subset S^2$ 上通过平方映射 $(u_1, u_2, u_3) \mapsto (u_1^2, u_2^2, u_3^2)$ 与二维概率单纯形建立严格双射，并在有理射影射线 $[0 : x : y : z]$ 上将每个八重换号纤维唯一收束为非负代表元，单射落入有理概率单纯形：
+三个坐标均非零时，两刀后仍有两种同读的符号组合。三维空间至多容纳三道两两正交的切面。因此，第 $3$ 刀切出的正卦限球面单纯形 $\mathcal{E}_{1/8}$ 在实单位振幅 $(u_1, u_2, u_3) \in \mathcal{E}_{1/8} \subset S^2$ 上通过平方映射 $(u_1, u_2, u_3) \mapsto (u_1^2, u_2^2, u_3^2)$ 与二维概率单纯形建立严格双射，并在有理射影射线 $[0 : x : y : z]$ 上从每个换号纤维中选出唯一的非负代表元，单射落入有理概率单纯形：
 
 $$
 \mathcal{E}_{1/8} \;:=\; \bigl\{\mathbf{u} = (u_1, u_2, u_3) \in S^2 \;\big|\; u_1 \ge 0,\; u_2 \ge 0,\; u_3 \ge 0\bigr\}, \qquad \Delta_2(\mathbb{Q}) \;:=\; \bigl\{(\kappa_1, \kappa_2, \kappa_3) \in \mathbb{Q}_{\ge 0}^3 \;\big|\; \kappa_1 + \kappa_2 + \kappa_3 = 1\bigr\}.
@@ -58,8 +58,10 @@ ds_{\mathcal{E}_{1/8}}^2 \;=\; du_1^2 + du_2^2 + du_3^2 \;=\; \frac{1}{4}\left(\
 $$
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" preset="three-cuts-to-one-eighth-octant" height="540"}
-**三道正交记忆大圆切割（`1 → 1/2 → 1/4 → 1/8`）与三直角信息原胞生成实验卡（`three-cuts-to-one-eighth-octant`）。** 舞台中央悬浮带青色（$x = 0, y = 0$）与品红色（$z = 0$）切面环线的球体，随三道正交切分依次落下，球面份额从整球 `1` 经半球 `1/2`、月牙 `1/4` 收束至紫色三直角八分球极小圆弧原胞 $\mathcal{E}_{1/8}$，将射线 `(3, 4, 12)/13` 的八枚带号副本从品红色混叠簇逐级筛至唯一的青色正卦限代表点并投向墨色读数单纯形板（消除 `8 → 4 → 2 → 1` 符号混叠）；拨动底部导览栏与播放步进条可逐刀回放切割过程（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)）。
+**三道正交记忆大圆切割（`1 → 1/2 → 1/4 → 1/8`）与三直角信息原胞生成实验卡（`three-cuts-to-one-eighth-octant`）。** 舞台中央悬浮带青色（$x = 0, y = 0$）与品红色（$z = 0$）切面环线的球体，随三道正交切分依次落下，球面份额从整球 `1` 经半球 `1/2`、月牙 `1/4` 收束至紫色三直角八分球极小圆弧原胞 $\mathcal{E}_{1/8}$，将射线 `(3, 4, 12)/13` 的八枚带号副本从品红色混叠簇逐级筛至唯一的青色正卦限代表点并投向墨色读数单纯形板（消除 `8 → 4 → 2 → 1` 符号混叠）。网页图中可拖动播放滑杆逐刀回看（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)）。
 :::
+
+在同一平面上保留两条正交线的标签，还可以定量追问带误差的平方读数能恢复多准的方向。先横转、再投影回原平面，用两个已知的预转设置各测一对喉道保真度，就得到一个对所有实方向都有界的反演。[四个有标签喉道读数的方向误差](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#ex-ch30-four-labelled-throat-readings)
 
 以三根正交纯虚基矢 $\mathbf{e}_1 = (0,1,0,0)$、$\mathbf{e}_2 = (0,0,1,0)$、$\mathbf{e}_3 = (0,0,0,1)$ 为顶点的三直角八分球原胞 $\mathcal{E}_{1/8}$，同时锁死三项无可替代的几何极值（`手工推导` / `NUM` + `LEAN ✓`）：
 
@@ -87,7 +89,7 @@ $$
 | **三直角八分球原胞 $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$** | **$(0, 0, 0)$** | **$1 = 1.000000$（全局极大）** | **$\widehat{E} = \frac{1}{4}$ 周，精确 $+90^\circ$ 正交模态互换门** |
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" preset="octant-extremality-holonomy-and-triality" height="540"}
-**八分球原胞极值格拉姆体积（`detGram3 = 1`）、四分之一周角盈与 `+90°` 平行移动和乐实验卡（`octant-extremality-holonomy-and-triality`）。** 紫色八分球原胞 $\mathcal{E}_{1/8}$ 由三条青色 $90^\circ$ 大圆弧围合于正交基矢 $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ 之间，品红色平行移动切向量自 $\mathbf{e}_1$ 处的墨色虚线基准初态 $\mathbf{e}_2$ 出发沿边界巡游一圈，经 $-\mathbf{e}_1$ 回到 $\mathbf{e}_1$ 时转至 $+\mathbf{e}_3$，直观显影 $+90^\circ$ 和乐旋转与环绕中心 `[0:1:1:1]` 的紫色三元对称轨道；底部导览栏与时间轴可连续回放三段平行移动轨迹（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 与 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)）。
+**八分球原胞极值格拉姆体积（`detGram3 = 1`）、四分之一周角盈与 `+90°` 平行移动和乐实验卡（`octant-extremality-holonomy-and-triality`）。** 紫色八分球原胞 $\mathcal{E}_{1/8}$ 由三条青色 $90^\circ$ 大圆弧围合于正交基矢 $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ 之间，品红色平行移动切向量自 $\mathbf{e}_1$ 处的青色虚线基准初态 $\mathbf{e}_2$ 出发沿边界巡游一圈，经 $-\mathbf{e}_1$ 回到 $\mathbf{e}_1$ 时转至 $+\mathbf{e}_3$，直观显影 $+90^\circ$ 和乐旋转与环绕中心 `[0:1:1:1]` 的紫色三元对称轨道。网页图中可拖动播放滑杆回看三段平行移动（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 与 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)）。
 :::
 
 ### 从球面面积反推切面 {#sec-ch30-octant-area-inverse}
@@ -242,7 +244,7 @@ $$
 
    同时八枚带号卦限 $\mathcal{E}_{\boldsymbol{\sigma}}$（$\boldsymbol{\sigma} \in \{+,-\}^3$）按 $\mathcal{Y}_+ \sqcup \mathcal{Y}_-$ 等分为两片各含 $4$ 枚八分球的阴阳曲面带（$\frac{4}{8} + \frac{4}{8} \equiv 1$），单枚 $\mathcal{E}_{1/8}$ 恰为三维太极球的精确 $\frac{1}{8}$；
 
-3. **有限自指视界停机的三重有理自相似嵌套（$2^L, 4^L, 8^L$）**：纵向 $2^L$ 纺锤圆弧二分、球面 $\mathcal{E}_{1/8}$ 上的 $4^L$ 整数中点四叉树与三维体积 $8^L$ 全息八叉树同步有理细分，并在自指分辨率阈值 $\varepsilon_{\mathrm{self}} = 1 / M_\Omega \in \mathbb{Q}_{>0}$ 锁定的有限深度 $L_{\max} = \lfloor \log_2 M_\Omega \rfloor$ 处幂等停机。
+3. **有限自指视界停机的三重有理自相似嵌套（$2^L, 4^L, 8^L$）**：纵向 $2^L$ 纺锤圆弧二分、球面 $\mathcal{E}_{1/8}$ 上的 $4^L$ 本原和四叉树与三维立方体的八叉树及 $8^L$ 个子立方体的内切球构成三种递推。模型按自指分辨率阈值 $\varepsilon_{\mathrm{self}} = 1 / M_\Omega \in \mathbb{Q}_{>0}$ 选定有限截止深度 $L_{\max} = \lfloor \log_2 M_\Omega \rfloor$。 这是使归一化子球半径仍满足 $2^{-L}\ge \varepsilon_{\mathrm{self}}$ 的最大整数深度。
 :::
 
 现在我们分三层严密剖析题记第一段——**“`Auric` 这个极小圆弧体有三个正交维度，各向同性”**——如何在带边界单胞与拼合整球之间做到分毫不爽的对称自洽（`手工推导` / `NUM` + `LEAN ✓` + `MODEL`）：
@@ -264,7 +266,7 @@ $$
 3. **带墙单胞离散对称群 $C_{3v} \cong S_3$ 对比八卦限拼合整球连续 $\mathrm{SO}(3)$ 各向同性**：严守几何边界，单枚有界八分球 $\mathcal{E}_{1/8}$ 因保留三道正交边墙 $\{x=0, y=0, z=0\}$，其全局保形群是 $6$ 阶离散轴置换群 $C_{3v} \cong S_3$ 而非完整 $\mathrm{SO}(3)$——正对应[§38.17](ch38-s17-auric-trivalent-gold-and-observer-focus-signature.md)中主动切开视界窗的观察者活性态 `Auric`（$5d^8$，单标架携带无迹四极 $(-\frac{4}{7}, -\frac{4}{7}, +\frac{8}{7})$，见 [`orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole)）；一旦将 $2^3 = 8$ 枚带号八分球 $\mathcal{E}_{\boldsymbol{\sigma}}$ 沿十二段内部四分之一圆弧正反拼合，全部内墙依 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 成对抵消，当场恢复无折痕的完整 $\mathrm{SO}(3)$ 球面连续各向同性（对应 [`full_orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.full_orbital_quadrupole) 闭壳归零与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation) 球面哈尔各向异性全湮灭）！
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" preset="eight-octant-assembly-and-taiji-seam" height="540"}
-**八枚八分球原胞拼合、内部边墙成对抵消与 `4 + 4 = 8` 三维太极网球缝实验卡（`eight-octant-assembly-and-taiji-seam`）。** 舞台上四枚青色阳八分球 $\mathcal{Y}_+$ 与四枚品红色阴八分球 $\mathcal{Y}_-$ 从离散展开态连续合拢为完整各向同性圆球，各自内部的墨色共享四分之一弧与内墙成对相消，仅留外围连续闭合的紫色 $540^\circ$ 三维网球 S 缝在 $R_z(180^\circ)$ 旋转下互换阴阳两半；拨动底部导览栏与播放条可逐步核验拼合与相消过程（蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`triad_right_absorption`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
+**八枚八分球原胞拼合、内部边墙成对抵消与 `4 + 4 = 8` 三维太极网球缝实验卡（`eight-octant-assembly-and-taiji-seam`）。** 舞台上四枚青色阳八分球 $\mathcal{Y}_+$ 与四枚品红色阴八分球 $\mathcal{Y}_-$ 从离散展开态连续合拢为完整各向同性圆球，各自内部的墨色共享四分之一弧与内墙成对相消，仅留外围连续闭合的紫色 $540^\circ$ 三维网球 S 缝在 $R_z(180^\circ)$ 旋转下互换阴阳两半。网页图中可拖动播放滑杆查看拼合与相消（蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)，绿色 `LEAN ✓` 锚定 [`triad_right_absorption`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
 :::
 
 顺着这 $8$ 枚八分球的拼合，题记第二段的惊人几何直觉——**把平面太极图提升到三维球体**——立刻水落石出（`手工推导` / `NUM` + `MODEL`）：
@@ -289,55 +291,127 @@ $$
 | 双鱼眼核环 $\Gamma_{\mathrm{eye}}$ 与内球 $\mathcal{O}_\pm$ | 贯通正负半球的 $S^1$ 核与相切双球 | $\mathcal{O}_+$ 与 $\mathcal{O}_-$ 在 $(0,0,0)$ 公切于 $x=0$ | $\Gamma_{\mathrm{eye}} \cap \{z=0\} = \{(\pm\frac{1}{2},0,0)\}$，$\mathcal{O}_\pm$ 截出 S 弧 |
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" preset="fisheye-core-ring-and-inner-spheres-slice" height="540"}
-**三维太极球闭合双鱼眼核环 $\Gamma_{\mathrm{eye}}$、相切双内球 $\mathcal{O}_\pm$ 与 `z = 0` 平面太极截面实验卡（`fisheye-core-ring-and-inner-spheres-slice`）。** 透明紫色外球内嵌一维紫色闭合核环 $\Gamma_{\mathrm{eye}}$（$x^2 + z^2 = 1/4,\; y = 0$）以及青色与品红色相切鱼眼内球 $\mathcal{O}_\pm$；当横截平面降至 `z = 0` 时，$\Gamma_{\mathrm{eye}}$ 精准刺出青、品红两颗异号鱼眼交点 $(\pm 1/2, 0, 0)$，而 $\mathcal{O}_\pm$ 的截面合拢为紫色无折角太极 S 临界线；由底部导览栏与播放条可按有理高度站连续升降截面（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)，绿色 `LEAN ✓` 锚定 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)）。
+**三维太极球闭合双鱼眼核环 $\Gamma_{\mathrm{eye}}$、相切双内球 $\mathcal{O}_\pm$ 与 `z = 0` 平面太极截面实验卡（`fisheye-core-ring-and-inner-spheres-slice`）。** 透明紫色外球内嵌一维紫色闭合核环 $\Gamma_{\mathrm{eye}}$（$x^2 + z^2 = 1/4,\; y = 0$）以及青色与品红色相切鱼眼内球 $\mathcal{O}_\pm$；当横截平面降至 `z = 0` 时，$\Gamma_{\mathrm{eye}}$ 精准刺出青、品红两颗异号鱼眼交点 $(\pm 1/2, 0, 0)$，而 $\mathcal{O}_\pm$ 的截面合拢为紫色无折角太极 S 临界线。网页图中可拖动播放滑杆，在各有理高度停点之间升降截面（蓝色 `LEAN ✓ · 无公理` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)，绿色 `LEAN ✓` 锚定 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)）。
 :::
 
 ---
 
-## 30.7.3 三重有理自相似嵌套（2^L、4^L、8^L）、球面角盈无超越数守恒与四层认识论审计 {#sec-ch30-7-3}
+## 30.7.3 三重有理自相似嵌套（$2^L$、$4^L$、$8^L$）、球面面积的有理性与四层认识论审计 {#sec-ch30-7-3}
 
-题记收官处指出：**“一个太极可以分成两个圆，两个圆又可以分为两个太极，这似乎是一种自相似的嵌套。那么极小圆弧体上应该也对应这种嵌套关系。”** 当这一递归分形从平面太极投影回极小圆弧体 $\mathcal{B}_\Omega$ 与球面原胞 $\mathcal{E}_{1/8}$ 时，它按一维轴向、二维球面与三维体腔同时展开为 **$2^L$、$4^L$、$8^L$ 三重有理自相似嵌套**。
+题记收官处指出：**“一个太极可以分成两个圆，两个圆又可以分为两个太极，这似乎是一种自相似的嵌套。那么极小圆弧体上应该也对应这种嵌套关系。”** 当这一递归分形从平面太极投影回极小圆弧体 $\mathcal{B}_\Omega$ 与球面原胞 $\mathcal{E}_{1/8}$ 时，可分别在一维轴向、二维球面与三维立方体八叉格中展开为 **$2^L$、$4^L$、$8^L$ 三重有理自相似嵌套**。
 
-尤为精妙的是二维球面原胞 $\mathcal{E}_{1/8}$ 上的 $4^L$ 中点四叉树细分：在欧氏平直三角形中，连接三边中点切出的 $4$ 块子三角形面积严格相等（各占 $\frac{1}{4}$）；而在正曲率球面 $S^2(1)$ 上，中央倒置鱼眼核子胞因向外鼓起而占据约 $35.10\%$ 的角盈面积、三枚角子胞各占约 $21.63\%$，单胞内角更含超越反余弦 $\arccos(1/3)$——但只要将“$1$ 枚中心鱼眼核 $+$ $3$ 枚直角边角胞”合并记账，无理角便在代数上**逐拍精确抵消为零**！
+球面四叉树保留顶点的有理射线。用整胞能拼出哪些有理面积份额？先从首层的中心胞与三个角胞算起。
 
-::: {.example #ex-ch30-octant-extremality-and-dyadic-midpoint-audit title="定量核验：纵向 2^L 同位相似守恒、球面 4^L 整数中点四叉树角盈相消与 8^L 视界停机对账"}
-我们在纯有理算术与闭式球面几何下逐层核验极小圆弧体的三重自相似嵌套账本（`手工推导` / `NUM`）：
+::: {.example #ex-ch30-octant-extremality-and-dyadic-midpoint-audit title="定量核验：纵向 $2^L$ 同位相似守恒、球面 $4^L$ 本原和四叉树的面积份额与 $8^L$ 视界停机对账"}
+下面用有理算术和球面几何比较三种递推。
 
-1. **纵向 $2^L$ 纺锤与太极 S 弧二分嵌套（`1 → 2 → 4 → 2^L`）**：在主因果跨度 $[0, 1]$ 上，将原初极小圆弧体 $\mathcal{B}_\Omega^{[0, 1]}$ 沿中点递推二分至深度 $L \ge 0$，每枚子腔 $\mathcal{B}_\Omega^{[k/2^L, (k+1)/2^L]}$ 的半径与半圆母弧按同位相似比 $2^{-L}$ 精确缩放，无需出现 $\pi$ 即恒等守恒总弧长（内部节点势差依 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 逐站伸缩归零）：
+1. **纵向 $2^L$ 纺锤与太极 S 弧二分嵌套（$1\to 2\to 4\to 2^L$）**：在主因果跨度 $[0, 1]$ 上，将原初极小圆弧体 $\mathcal{B}_\Omega^{[0, 1]}$ 沿中点递推二分至深度 $L \ge 0$，每枚子腔 $\mathcal{B}_\Omega^{[k/2^L, (k+1)/2^L]}$ 的半径与半圆母弧按同位相似比 $2^{-L}$ 精确缩放，无需出现 $\pi$ 即恒等守恒总弧长（内部节点势差依 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 逐站伸缩归零）：
 
    $$
    \mathcal{B}_\Omega^{[0, 1]} \;\longrightarrow\; \bigoplus_{k=0}^{2^L - 1} \mathcal{B}_\Omega^{[k/2^L,\, (k+1)/2^L]}, \qquad \sum_{k=0}^{2^L - 1} \frac{L_{\mathrm{arc}}^{(L, k)}}{L_{\mathrm{arc}}^{(0)}} \;=\; 2^L \cdot 2^{-L} \;\equiv\; 1;
    $$
 
-2. **球面 $\mathcal{E}_{1/8}$ 上的 $4^L$ 整数中点四叉树与 $\alpha = \frac{1}{2\pi}\arccos(1/3)$ 精确抵消**：对母原胞 $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$（$\operatorname{detGram3} = 1$）直接作整数加法取三边中点 $\mathbf{m}_{12} = (0,1,1,0)$、$\mathbf{m}_{23} = (0,0,1,1)$、$\mathbf{m}_{31} = (0,1,0,1)$（模方皆为 $2$，零根号），大圆连线将 `1` 枚母胞细分为 **`1` 枚围绕 `[0:1:1:1]` 的倒置中心鱼眼核子胞** $\triangle(\mathbf{m}_{12}, \mathbf{m}_{23}, \mathbf{m}_{31})$（边长 $60^\circ$，两两保真度 $\kappa = \frac{1}{4}$）与 **`3` 枚全等直角角子胞** $\triangle(\mathbf{e}_i, \mathbf{m}_{ij}, \mathbf{m}_{ki})$。先核验两类子胞的纯有理格拉姆行列式：
+2. **球面 $\mathcal{E}_{1/8}$ 上的 $4^L$ 本原和四叉树（手工推导）。** 第五张实验卡在边的两端取本原整数代表向量 $a,b$，将 $a+b$ 除以各坐标的最大公因数。向量长度的归一化只用于读取球面方向和度量。两端代表向量等长时，和向量才给出等弧中点。根胞的三个基向量等长，因此首层分点确为 $\mathbf{m}_{12}=(0,1,1,0)$、$\mathbf{m}_{23}=(0,0,1,1)$、$\mathbf{m}_{31}=(0,1,0,1)$ 所代表的中点。它们围成边长 $60^\circ$ 的中心胞，外侧还有三个全等的直角角胞。两类首层子胞的格拉姆行列式为
 
    $$
    \operatorname{detGram3}(\mathbf{m}_{12}, \mathbf{m}_{23}, \mathbf{m}_{31}) \;=\; \frac{1}{2^3}\det\!\begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix} \;=\; \frac{4}{8} \;=\; \frac{1}{2}, \qquad \operatorname{detGram3}(\mathbf{e}_1, \mathbf{m}_{12}, \mathbf{m}_{31}) \;=\; \frac{1}{1\cdot 2\cdot 2}\det\!\begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix} \;=\; \frac{1}{4},
    $$
 
-   其中三枚角子胞精确同构于 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)！再以整周为单位记中心等边球面三角形内角为 $\alpha := \frac{1}{2\pi}\arccos\!\left(\frac{1}{3}\right) \approx 0.195913\text{ 周}$（$70.5288^\circ$）：因每处边中点沿母边构成 $\frac{1}{2}$ 周（$180^\circ$）平角，每枚角子胞的三内角必为 $\bigl(\frac{1}{4},\; \frac{1}{4} - \frac{\alpha}{2},\; \frac{1}{4} - \frac{\alpha}{2}\bigr)$，整周角盈为 $\widehat{E}_{\mathrm{corner}} = \frac{1}{4} - \alpha \approx 0.054087\text{ 周}$（占母胞面积 $21.63\%$），而中心核子胞角盈为 $\widehat{E}_{\mathrm{center}} = 3\alpha - \frac{1}{2} \approx 0.087740\text{ 周}$（占母胞面积 $35.10\%$）；四胞相加时 $\pm 3\alpha$ 恒等对消（单纯二上链面片沿三条内弧依 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 精确缝合）：
+   角胞的格拉姆值与 [@thm-ch30-octant-taiji-omega-axiom-free-anchors] 中的正交半步三元组相同。中心胞的内角以整周为单位是 $\alpha=\arccos(1/3)/(2\pi)$，交换母边两端的坐标置换使分点处的两个角胞内角相等。它们与中心胞内角合成半周，因而各为 $(1/2-\alpha)/2$。首层的角盈相加给出
 
    $$
-   \widehat{E}_{\mathrm{center}} + 3\,\widehat{E}_{\mathrm{corner}} \;=\; \left(3\alpha - \frac{1}{2}\right) + 3\left(\frac{1}{4} - \alpha\right) \;\equiv\; \frac{1}{4}\text{ 周}, \qquad \frac{\operatorname{Area}(\mathcal{E}_{1/8})}{\operatorname{Area}(S^2)} \;=\; \frac{1}{2}\widehat{E}(\mathcal{E}_{1/8}) \;\equiv\; \frac{1}{8};
+   \widehat E_{\mathrm{center}}+3\widehat E_{\mathrm{corner}}
+   =(3\alpha-\tfrac12)+3(\tfrac14-\alpha)
+   =\tfrac14.
    $$
 
-3. **三维体积 $8^L$ 全息八叉树（`1 → 8 → 64 → 8^L`）与自指分辨率停机**：三道正交切面跨尺度同步递归生成 $8^0 = 1 \to 8^1 = 8\text{（八卦）} \to 8^2 = 64\text{（重卦层）} \to 8^L$ 体原胞（$8^L \cdot 8^{-L} \equiv 1$），并在有限素数阶乘视界 $\varepsilon_{\mathrm{self}} = 1 / M_\Omega \in \mathbb{Q}_{>0}$ 锁定的深度 $L_{\max} = \lfloor \log_2 M_\Omega \rfloor$ 处终止无穷细分，其后任意延步依 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) 幂等保持不动：
+   以 $A=\widehat E/2$ 记面积占整球的份额。若 $\alpha$ 有理，则 $z=e^{2\pi\mathrm{i}\alpha}$ 是单位根，其迹 $z+z^{-1}=2/3$ 是有理代数整数，必须为整数。因此 $\alpha$ 无理。若选 $n$ 个中心胞与 $k$ 个角胞，总角盈中 $\alpha$ 的系数为 $3n-k$。在 $n\in\{0,1\}$、$0\le k\le3$ 的范围内，只有全不选或全选才使该系数为零。
 
-   | 嵌套深度 $L$ | 纵向 $2^L$ 纺锤数 | 球面 $\mathcal{E}_{1/8}$ 内 $4^L$ 子胞数 | 整球 $8^L$ 体原胞数 | 精确有理守恒量与有限视界停机状态 |
+   要量出剖分的尺度，先沿球心方向把射线 $v$ 投到平面 $x+y+z=1$，记 $p(v)=v/s(v)$，其中 $s(v)=v_1+v_2+v_3$。大圆短弧投成线段。分点 $p(a+b)$ 是 $p(a)$ 和 $p(b)$ 以 $s(a),s(b)>0$ 为权重的平均，因此严格位于边的内部，共边两侧取同一点。连接三处分点，将每个平面三角形分成四个非退化三角形，内部互不相交。投回球面后，在任一有限深度都得到嵌套剖分。
+
+   记 $h=(1,1,1)$，把整向量的坐标逐项模 $2$。根胞的三个顶点及三个两两之和都避开 $0,h$。若母胞有这一性质，先看未经约分的子胞。角胞 $(a,a+b,a+c)$ 的三条边和模 $2$ 为 $b,c,b+c$，其余角胞可轮换得到。中心胞 $(a+b,b+c,c+a)$ 的三条边和模 $2$ 仍为母胞的三条边和。因此子胞的顶点与边和仍避开 $0,h$。
+
+   根胞的行列式绝对值为 $1$。若母胞的行列式绝对值为 $2$ 的幂，每个边和的坐标公因数都整除这个幂，例如 $\det[a,a+b,c]=\det[a,b,c]$。边和又有奇坐标，所以已是本原向量，递推中无需约分。未经约分的角胞保持行列式绝对值，中心胞的行列式是 $\det[a,b,c]$ 的两倍。因此行列式与模 $2$ 的性质同时传到每个子胞。
+
+   在任一平面 $\ell(v)=1$ 上也能用相同的加权平均，其中 $\ell$ 是在起始胞三条顶点射线上为正的线性函数。由于边和不约分，权重 $\ell(v)$ 也直接相加。从三个权重相等的胞出发，分裂 $j$ 次后，各胞的最大与最小权重之比至多为 $j+1$。角胞保留一个权重 $u$，另两个权重至多为 $u+M$，其中 $M$ 是母胞的最大权重，因此比值至多加 $1$。中心胞的两两和不会增大比值，因为 $u\le v\le w$ 时有 $(v+w)/(u+v)\le w/u$。下一层中，每条子边的两端都在某个共同母顶点上分到至少 $1/(j+2)$ 的重心权重。这个母顶点可以是保留的角点，也可以是两个分点所在母边的公共端点。扣除这份共同权重后，两端的余量各自仍来自母三角形内的点，所以每条子边的长度至多为母胞直径的 $(j+1)/(j+2)$，子胞直径也满足同一界。
+
+   根胞在 $x+y+z=1$ 上的三个权重都为 $1$。因此深度 $L$ 的投影直径至多为 $\sqrt2/(L+1)$。反复保留 $\mathbf e_1$ 所得角胞的射线为 $\mathbf e_1,L\mathbf e_1+\mathbf e_2,L\mathbf e_1+\mathbf e_3$，后两条射线的投影使直径取等。深度 $L$ 的最大投影面积为根胞投影面积的 $1/(L+1)^2$，仍由这条分支取等。在 $x+y+z=1$ 平面上，三角形面积与投影顶点的行列式绝对值成正比。母胞的三个权重为 $u,v,w$ 时，保留 $u$ 的角胞面积比为 $vw/((u+v)(u+w))$，中心胞面积比为 $2uvw/((u+v)(v+w)(w+u))\le 1/4$。两者都至多为 $((j+1)/(j+2))^2$。逐层相乘即得面积上界，而反复保留 $\mathbf e_1$ 时两条投影极边分别为根胞对应边的 $1/(L+1)$，面积取等。
+
+   要得到球面上的精确角直径，从首层四胞分别开始投影。$\mathbf e_i$ 处的角胞投到 $x_i=1$，中心胞投到 $x+y+z=2$。每组三个首层代表都已在所选平面上，投影权重相等，直径为 $\sqrt2$，任意两个代表的内积（包括自身内积）都至少为 $1$。所以深度 $L\ge1$ 的任一胞中，任意两点的投影 $P,Q$ 满足 $\lVert P-Q\rVert\le\sqrt2/L$ 和 $P\cdot Q\ge1$，后一个不等式由凸组合得到。由算术平均不小于几何平均，
+
+   $$
+   \lVert P\rVert\lVert Q\rVert
+   \le P\cdot Q+\tfrac12\lVert P-Q\rVert^2.
+   $$
+
+   因此球面距离的余弦至少为 $L^2/(L^2+1)$。反复保留 $\mathbf e_1$ 所得的后两条射线取等。深度 $L$ 的最大球面直径恰为 $\arccos(L^2/(L^2+1))$ 弧度，$L=0$ 时也给出根胞的 $\pi/2$。它随深度增大按 $\sqrt2/L$ 渐近衰减。
+
+   **单胞的面积界。** 对整数顶点代表 $a,b,c$，令 $d=\lvert\det[a,b,c]\rvert$，记弧度角盈为 $E=4\pi A$。将立体角公式的分子和分母同乘 $\lVert a\rVert\lVert b\rVert\lVert c\rVert$。在八分体内，所得分母 $S$ 为正，所以 $E=2\arctan(d/S)$。[立体角公式](#sec-ch30-octant-area-inverse)
+
+   $$
+   \begin{aligned}
+   S={}&\lVert a\rVert\lVert b\rVert\lVert c\rVert
+   +(a\cdot b)\lVert c\rVert\\
+   &+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert .
+   \end{aligned}
+   $$
+
+   各坐标非负。将 $S$ 中的每个范数换成该向量的最大坐标，得整数下界 $B$。第二层的五类代表如下，每一类由坐标置换生成。前三行来自 $\mathbf e_1$ 处的首层角胞，其三个分点沿 $(2,1,0),(2,1,1),(2,0,1)$。后两行来自首层中心胞，其三个分点沿 $(2,1,1)$ 的三个坐标排列。
+
+   | 顶点代表 $(a,b,c)$ | 胞数 | $d$ | $B$ |
+   | --- | ---: | ---: | ---: |
+   | $(1,0,0),(2,1,0),(2,0,1)$ | 3 | 1 | 16 |
+   | $(2,1,0),(1,1,0),(2,1,1)$ | 6 | 1 | 21 |
+   | $(2,1,1),(2,0,1),(2,1,0)$ | 3 | 2 | 36 |
+   | $(0,1,1),(1,1,2),(1,2,1)$ | 3 | 2 | 21 |
+   | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | 4 | 38 |
+
+   例如，首行是第二层仍保留 $\mathbf e_1$ 的角胞。三对内积为 $2,4,2$，三个向量的范数为 $1,\sqrt5,\sqrt5$，故 $S=9+4\sqrt5$、$d=1$，角盈为 $2\arctan(1/(9+4\sqrt5))$。分点 $(2,1,0)$ 所在射线的坐标比 $y/x=1/2$，在 $x+y+z=1$ 上投成 $(2/3,1/3,0)$。这里 $1/2$ 是坐标参数，该整胞占整球的面积份额是 $E/(4\pi)$。
+
+   表中各类皆有 $S\ge B>8d$，所以 $0<E<2\arctan(1/8)<1/4<\pi/12$。更深的胞都包含在某个第二层胞中，正面积同样满足此界。还可逐步验算第二层的模 $127$ 约束与第三层的模 $11$ 矩阵。[第二层计算](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L330-L362) · [第三层的数值表与矩阵计算](https://github.com/the-omega-institute/trureturing-books/blob/8eac6897946ff99ae159479c13887d793ed451a7/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L381-L392)
+
+   **任意有限层的整胞并集。** 对任意有限个整胞，先把较粗的胞替换为所选最深层的后代，再取并集。同层胞的内部互不相交。每层的 $4^L$ 个胞合计占整球的 $1/8$，总角盈为 $1/4$ 周。下文证明，若整胞并集占整球的份额 $A$ 有理，则 $8A$ 为整数。由于每个胞的面积为正，这恰好给出空集（$A=0$）和整个八分体（$A=1/8$）。
+
+   设 $\theta$ 是三角形 $(a,b,c)$ 在 $a$ 处的内角。切平面上的映射 $v\mapsto a\times v$ 将两条边的切向量同时旋转直角并作相同的伸缩。所得方向沿 $a\times b$ 与 $a\times c$。内积和叉积长度分别给出余弦与正弦的分子。由 $(a\times b)\times(a\times c)=\det[a,b,c]\,a$，令 $P=(a\times b)\cdot(a\times c)$、$Q=\lVert a\rVert\lvert\det[a,b,c]\rvert$，得到
+
+   $$
+   e^{2\mathrm{i}\theta}=\frac{P+\mathrm{i}Q}{P-\mathrm{i}Q},
+   \qquad P^2+Q^2=\lVert a\times b\rVert^2\lVert a\times c\rVert^2.
+   $$
+
+   写 $\lVert a\rVert^2=mr^2$，其中 $m$ 是正的无平方因子整数，$r$ 为整数。相位 $e^{2\mathrm{i}\theta}$ 属于二次虚域 $K_m=\mathbb Q(\sqrt{-m})$。所选三角形的内角和各减 $\pi$ 即得角盈，边界的面积为零。因此所有角相位的乘积为 $Z=e^{8\pi\mathrm{i}A}$。按 $m$ 分组，记每组乘积为 $W_m$。设 $H$ 是这些二次域的合成域在 $\mathbb Q$ 上的伽罗瓦群，$\chi_m(\tau)$ 在 $\tau$ 固定 $K_m$ 时取 $1$，在其上作复共轭时取 $-1$。因 $W_m$ 的模为 $1$，有 $\tau(W_m)=W_m^{\chi_m(\tau)}$。于是
+
+   $$
+   \prod_{\tau\in H}\tau(Z)^{\chi_m(\tau)}=W_m^{|H|}.
+   $$
+
+   其他组的指数成对相消，因为不同二次域对应不同特征标，而不同特征标的乘积在 $H$ 上取 $1$ 与 $-1$ 的次数相等。若 $A$ 有理，左端是单位根，所以每个 $W_m$ 都是单位根。其阶只可能为 $1,2,3,4,6$。四阶单位根生成 $K_1$，三阶和六阶单位根生成 $K_3$。这个论证也适用于由有限个非退化凸球面三角形组成的并集，只要各三角形的内部互不相交，顶点沿有理射线，边为大圆短弧。此时 $Z$ 的阶整除 $12$，故有理份额必满足 $48A\in\mathbb Z$。[二次特征标求积与单位根判据](#sec-ch30-octant-area-inverse)
+
+   在本四叉树中，顶点模 $2$ 避开 $0,h$，故恰有一个或两个奇坐标，$\lVert a\rVert^2\equiv1$ 或 $2\pmod4$。而 $3r^2$ 模 $4$ 只能是 $0$ 或 $3$，所以没有 $m=3$ 的角相位。对任一条边 $ab$，$a,b$ 在模 $2$ 下张成的平面为 $\{0,a,b,a+b\}$，其中没有 $h$。因此 $(a\times b)\cdot h\equiv1\pmod2$。叉积的平方长度与坐标和同奇偶，故边法向量的平方长度为奇数。
+
+   若 $m=1$，则 $P,Q$ 为整数，且 $P^2+Q^2$ 为奇数。在模 $2$ 的高斯整数环中，$(P+\mathrm{i}Q)(P-\mathrm{i}Q)=1$，所以分母可逆。分子与分母在该环中相等，故每个角的比值以及 $W_1$ 都约化为 $1$，排除了约化为 $\mathrm{i}$ 的 $\pm\mathrm{i}$。所以当 $A$ 有理时，各组乘积都取 $\pm1$，从而 $Z=\pm1$，即 $8A\in\mathbb Z$。特别地，八分体的一半占整球的 $1/16$，无法由有限个整胞恰好拼出。
+
+   一般情形的分母界 $48$ 可由三块各自面积份额无理的三角形取到。坐标的六种大小顺序把八分体等分，故 $x\ge y\ge z\ge0$ 占整球的 $1/48$。它的顶点沿 $(1,0,0),(1,1,0),(1,1,1)$。从内部射线 $(3,2,1)$ 向三个顶点连线，所得三个三角形都有有理顶点射线，各占整球的份额严格介于 $0$ 与 $1/48$ 之间。按分母界，三份各自无理，但合计为 $1/48$。
+
+   若允许可数并集，情况便不同。八分体中满足 $x>y$ 的点恰好是所有完全落在这一侧的整胞的并集，因为球面直径界保证每个这样的点终会落在足够小且完全位于该侧的胞中。交换 $x,y$ 互换两侧，分界弧的面积为零，所以这个可数并集占整球的 $1/16$。
+
+3. **立方体 $8^L$ 八叉树及内切球（$1\to 8\to 64\to 8^L$）与自指分辨率停机**：在整数深度 $L$，第五张实验卡将根球半径 $R>0$ 的外接立方体 $[-R,R]^3$（卡中 $R=1$）沿各子立方体的三个中面递归八分，得到 $8^L$ 个子立方体，每格内切一颗半径 $R2^{-L}$ 的太极子球。各层子球体积之和与根球体积之比为 $8^L(2^{-L})^3=1$。首层八颗子球的球心为 $(\pm R/2,\pm R/2,\pm R/2)$，到原点的距离为 $\sqrt{3}R/2>R/2$，所以原点未被覆盖，且各球最远点距原点 $(\sqrt{3}+1)R/2>R$。等体积总和并不构成根球的剖分。
+
+   | 嵌套深度 $L$ | 纵向 $2^L$ 纺锤数 | 球面 $\mathcal{E}_{1/8}$ 内 $4^L$ 子胞数 | 立方体八叉格内 $8^L$ 子球数 | 精确有理守恒量与模型截止 |
    | --- | --- | --- | --- | --- |
-   | $L = 0$ | $1$ | $1$（母胞 $\operatorname{detGram3} = 1$） | $1$（整颗三维太极球） | 总角盈 $\frac{1}{4}$ 周，球面份额 $\frac{1}{8}$ |
-   | $L = 1$ | $2$ | $4 = 1_{\mathrm{core}} + 3_{\mathrm{corner}}$ | $8$（$\mathcal{Y}_+ \sqcup \mathcal{Y}_-$，$4+4$） | 核 $\operatorname{detGram3}=\frac{1}{2}$、角 $\frac{1}{4}$，$(3\alpha-\frac{1}{2})+3(\frac{1}{4}-\alpha)\equiv\frac{1}{4}$ |
-   | $L = 2$ | $4$ | $16$ | $64$（对应 $8\times 8$ 重卦分支数） | 弧长比 $4\cdot 2^{-2}\equiv 1$，体份额 $64\cdot 8^{-2}\equiv 1$ |
+   | $L = 0$ | $1$ | $1$（母胞 $\operatorname{detGram3} = 1$） | $1$（外接立方体的内切根球） | 总角盈 $\frac{1}{4}$ 周，球面份额 $\frac{1}{8}$ |
+   | $L = 1$ | $2$ | $4 = 1_{\mathrm{core}} + 3_{\mathrm{corner}}$ | $8$（每个子立方体内切一球） | 核 $\operatorname{detGram3}=\frac{1}{2}$、角 $\frac{1}{4}$，$(3\alpha-\frac{1}{2})+3(\frac{1}{4}-\alpha)\equiv\frac{1}{4}$ |
+   | $L = 2$ | $4$ | $16$ | $64$（对应 $8\times 8$ 重卦分支数） | 弧长比 $4\cdot 2^{-2}\equiv 1$，子球体积总和比 $64\cdot 8^{-2}\equiv 1$ |
    | $L = 3$ | $8$ | $64$ | $512$ | 弧长比 $8\cdot 2^{-3}\equiv 1$，全部顶点保持齐次整坐标 |
-   | $L = L_{\max}$ | $2^{L_{\max}}$ | $4^{L_{\max}}$ | $8^{L_{\max}}$（步距 $\le \varepsilon_{\mathrm{self}}$） | 触及 $\varepsilon_{\mathrm{self}} = 1/M_\Omega$，[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) 幂等停机 |
+   | $L = L_{\max}$ | $2^{L_{\max}}$ | $4^{L_{\max}}$ | $8^{L_{\max}}$ | 模型截止层 |
 :::
 
-由此可见，太极与极小圆弧体上的自相似绝非芝诺式的实无穷深渊，而是每一层都满足零超越数有理守恒、并在观察者有限自指视界 $L_{\max}$ 处稳稳落锁的有限分形树。
+球面四叉树在每个有限深度均有定义。模型的截止层用于选择展示或计数的范围。 第五张卡固定展示 $L=0,1,2,3$。在 $L=3$，子球半径恰等于卡上的分辨率阈值 $1/8$，舞台在三种模式下都标出“$L_{\max}=3$ · 停机”。卡上另用 FRACTRAN 程序 $[2/3]$ 演示三步计数：每步在结果仍为整数时乘以 $2/3$，由 $27$ 依次得到 $18$、$12$、$8$。$8$ 不能被 $3$ 整除，程序便停机。按停机稳定律，继续请求步进仍得到 $8$。[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)
 
-更进一步对比第 $L = 2$ 层：球面单枚 $\mathcal{E}_{1/8}$ 裂变为 $4^2 = 16$ 枚子三角形，而整颗三维太极球的八枚卦限恰好同步裂变为 $8^2 = 64$ 枚体子胞，在组合分枝数上与[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的 $\mathrm{SO}(4, \mathbb{Q})$ 双侧 $8 \times 8 = 64$ 重卦算子形成精确呼应，并在六素数寄存器 $M_6 = 30{,}030$（$\varepsilon_{\mathrm{self}} = \frac{1}{30{,}030}$）下锁定有限停机深度 $L_{\max} = \lfloor \log_2 30{,}030 \rfloor = 14$：
+在第 $L = 2$ 层，球面单枚 $\mathcal{E}_{1/8}$ 裂变为 $4^2 = 16$ 枚子三角形，而外接立方体则划分为 $8^2 = 64$ 个子立方体，各有一颗内切球，在组合分枝数上与[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的 $\mathrm{SO}(4, \mathbb{Q})$ 双侧 $8 \times 8 = 64$ 重卦算子形成精确呼应。对六素数寄存器 $M_6 = 30{,}030$（$\varepsilon_{\mathrm{self}} = \frac{1}{30{,}030}$），模型选取截止层 $L_{\max} = \lfloor \log_2 30{,}030 \rfloor = 14$。 此时 $2^{-14}>1/30{,}030>2^{-15}$，第 $15$ 层才首次达到或低于阈值。
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" preset="dyadic-quadtree-octree-self-similar-nesting" height="540"}
-**极小圆弧体三重有理自相似嵌套（`2^L`、`4^L`、`8^L`）与有限视界幂等停机实验卡（`dyadic-quadtree-octree-self-similar-nesting`）。** 舞台在八分球原胞 $\mathcal{E}_{1/8}$ 上展示 $4^L$ 整数中点四叉树（中央倒置青色鱼眼核子胞 `detGram3 = 1/2` 被三枚紫色直角角子胞 `detGram3 = 1/4` 环抱，完整工作台下亦可切换检视青—品红交替的纵向 $2^L$ 纺锤链与阴阳分色的 $8^L$ 太极子球八叉树）；通过底部导览栏与播放步进条逐级推进深度 $L$ 直至停机标尺 `Lmax = 3`（$\varepsilon_{\mathrm{self}} = 1/8$）幂等落锁（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）。
+**极小圆弧体三重有理自相似嵌套（$2^L$、$4^L$、$8^L$）与有限视界幂等停机实验卡（`dyadic-quadtree-octree-self-similar-nesting`）。** 实验卡的默认模式名为“中点四分”。在完整实验室的宽屏舞台中，开启太极球模型透镜并停在整数层，可以看到“每个胞都用三条边的中点再分”。实际分边用本原整数代表之和。取从 $\mathbf e_1=(1,0,0)$ 到 $(1,1,0)$ 所代表射线的边，第二层的分点沿 $(2,1,0)$，与 $\mathbf e_1$ 的夹角为 $\arctan(1/2)$，而等弧长中点在 $\pi/8$。首层的端点代表等长，分点确为中点，得到一个青色中心胞和三个紫色直角角胞，格拉姆行列式分别为 $1/2$ 和 $1/4$。网页图中的播放滑杆可回看默认的四叉树及层间过渡。点击图下的“全屏打开”可直接进入完整实验室的第五张卡。阅读 PDF 或 EPUB 时，请用图注下方“交互版本见”所列的地址打开实验室，再选第五张卡。在完整实验室中，可用深度按钮选择整数层。切换到“太极子球”模式，可看到立方体外棱和竖直分格线；整数停点每个子立方体内切一球。滑杆深度为 $1.5$ 时，动画子球的半径是 $3/8$，同一母球内相邻子球的球心相距 $1/4$，球体相互重叠。另一模式展示纵向 $2^L$ 纺锤链。相关冻结声明见 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)。
 :::
 
 我们将本节的四重核心结论与形式化证据浓缩于下表：
@@ -347,7 +421,7 @@ $$
 | **三刀切出 $\mathcal{E}_{1/8}$** | `1 → 1/2 → 1/4 → 1/8` 消除 $8$ 重符号混叠；$\operatorname{detGram3}=1$，$\widehat{E}=\frac{1}{4}$ 周，$+90^\circ$ 和乐门 | [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)、[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)（`LEAN ✓` + `NUM`） |
 | **三正交维各向同性** | $\sum \mathbf{e}_i\mathbf{e}_i^\top \equiv \mathbf{I}_3$，$K \equiv 1$；`r=(1,1,1,1)` 轮换三轴；单胞 $C_{3v}$ 拼合 $8$ 胞恢复 $\mathrm{SO}(3)$ | [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)、[`orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole)、[`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)（`LEAN ✓` + `MODEL`） |
 | **三维太极球 `4+4=8`** | 核环 $\Gamma_{\mathrm{eye}} \cap \{z=0\} = \{(\pm\frac{1}{2},0,0)\}$；内球 $\mathcal{O}_\pm$ 截出 S 弧；$6$ 外弧织出 $540^\circ$ 网球缝 | [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`triad_right_absorption`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption)、[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)（`LEAN ✓` + `NUM` + `MODEL`） |
-| **三重嵌套与停机** | $2^L\cdot 2^{-L}\equiv 1$；$4^L$ 消去 $\alpha$ 保 $\frac{1}{4}$ 周角盈；$8^L$ 在 $\varepsilon_{\mathrm{self}} = 1/M_\Omega$ 处 $L_{\max}$ 停机 | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)（`LEAN ✓ · 无公理` + `NUM` + `MODEL`） |
+| **三重嵌套与停机** | $2^L\cdot 2^{-L}\equiv 1$。$4^L$ 个球面胞合计占整球的 $1/8$，有限个整胞的非空真并集均占整球的无理份额。立方体八叉格内切球的体积总和比为 $1$，模型截止层为 $L_{\max}$ | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)（`LEAN ✓ · 无公理` + `手工推导` + `MODEL`） |
 
 最后，我们将本节全部内核证明、历史文献脉络与未决物理问题封入四层认识论审计框：
 
@@ -358,15 +432,15 @@ $$
 
 2. **经典数学、信息几何与太极哲学文献脉络（`文献结果`，未在本仓形式化）**：球面三角形面积角盈公式与三直角球面八分体三角学源自 A. Girard（*Invention nouvelle en l'algèbre*, 1629）与 L. Euler（*Acta Acad. Sci. Imp. Petrop.*, 1781, pub. 1784），内禀曲率与平行移动和乐源自 C. F. Gauss（*Disquisitiones generales circa superficies curvas*, 1827）；概率单纯形经平方根映射 $u_i = \sqrt{p_i}$ 等距嵌入单位球正卦限 $\mathcal{E}_{1/8}$ 及费希尔—饶信息度量的马尔可夫单调唯一性源自 C. R. Rao（*Bull. Calcutta Math. Soc.* **37**, 81–91, 1945）与 N. N. Čencov（*Statistical Decision Rules and Optimal Inference*, Nauka 1972 / AMS 1982）；古典太极阴阳二分与先天八卦递归二分次序源自周敦颐《太极图说》、邵雍《皇极经世》（11 世纪）及 G. W. Leibniz（*Explication de l'Arithmétique Binaire*, *Mém. Acad. Roy. Sci.*, 1703, pub. 1705）；三维球面克利福德分解与霍普夫纤维链环源自 W. K. Clifford（*Proc. Lond. Math. Soc.* **4**, 381–395, 1873）与 H. Hopf（*Math. Ann.* **104**, 637–665, 1931）；
 
-3. **精确有理代数与闭式手算基准（`手工推导` / `NUM`）**：`8 → 4 → 2 → 1` 符号消歧表、$\operatorname{detGram3}(\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3) \equiv 1$、列维-奇维塔 $+90^\circ$ 和乐门、$r = (1,1,1,1)$ 三轴轮换、核环 $\Gamma_{\mathrm{eye}}$ 与内切球 $\mathcal{O}_\pm$ 截面及 $540^\circ$ 网球缝、以及球面四叉树 $(3\alpha - \frac{1}{2}) + 3(\frac{1}{4} - \alpha) \equiv \frac{1}{4}$ 周角盈相消均由初等有理算术与球面几何独立核验；
+3. **精确有理代数与闭式手算基准（`手工推导` / `NUM`）**：`8 → 4 → 2 → 1` 符号消歧表、$\operatorname{detGram3}(\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3) \equiv 1$、列维-奇维塔 $+90^\circ$ 和乐门、$r = (1,1,1,1)$ 三轴轮换、核环 $\Gamma_{\mathrm{eye}}$ 与内切球 $\mathcal{O}_\pm$ 截面及 $540^\circ$ 网球缝均由初等有理算术与球面几何核验。球面四叉树的面积有理性结论见 [@ex-ch30-octant-extremality-and-dyadic-midpoint-audit] 中的手工推导。
 
 4. **统一模型诠释与开放问题边界（`MODEL` / `OPEN`）**：八分球原胞—三维太极球—自相似嵌套层级 $\mathfrak{T}_{1/8}$（[@def-ch30-octant-atom-and-taiji-nesting-hierarchy]）属跨领域 **`MODEL`**；从离散三元比较网涌现连续统四维引力动力学与耦合常数（[@prob-ch34-gravity-dynamics-and-coupling]）、标准模型三代手征费米子质量与混合角参数（[@prob-ch34-sm-generations-and-couplings]）以及极小圆弧场大统一（AF-GUT）重整化阈值与质子稳定性定量闭合（[@prob-ch39-af-gut-threshold-and-proton-stability]）均严格保持 **`OPEN`**。
 :::
 
-至此，从 `1/8` 极小球原胞 $\mathcal{E}_{1/8}$ 的三正交维消歧、极值格拉姆体积与 $+90^\circ$ 和乐，到三维太极球的闭合双鱼眼核环 $\Gamma_{\mathrm{eye}}$、相切内球 $\mathcal{O}_\pm$ 与 `4 + 4 = 8` 网球缝，再到 $(2^L, 4^L, 8^L)$ 有理自相似嵌套与有限视界停机，两段题记中的每一处直觉都已化为严丝合缝的几何与有理算术结构。
+三个正交切面确定根胞的 $+90^\circ$ 和乐。球面细分后，把各个整数顶点射线所围子胞的面积相加，恰好还原根胞面积。
 
-然而请留意：当我们在三维欧氏球体 $B^3(1)$ 里把“一个太极分成两个圆、两个圆再分成两个太极”画成大球套小球的同心俄罗斯套娃时，我们仍借用了最后一层外置欧氏容器拐杖——仿佛“球内”与“球外”仍是两片彼此隔绝的空间！一旦迈入下一节[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)，把对径射线按射影拓扑正式认同，穿过双鱼眼核喉向“内”潜入便无需折返地连续回流为向“外”涌出的包络——剥去最后一层同心套娃外壳，显影出无内外之分的**莫比乌斯—克莱因射影太极与喉道回流拓扑**。启程之前，请先在下方完整三栏交互实验室中亲手切球、拼合与逐层嵌套探索！
+然而请留意：当我们借助三维欧氏立方体 $[-1,1]^3$ 的逐层内切球来描绘“一个太极分成两个圆、两个圆再分成两个太极”时，我们仍借用了最后一层外置欧氏容器拐杖——仿佛“球内”与“球外”仍是两片彼此隔绝的空间！一旦迈入下一节[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)，把对径射线按射影拓扑正式认同，穿过双鱼眼核喉向“内”潜入便无需折返地连续回流为向“外”涌出的包络——剥去这层欧氏容器外壳，显影出无内外之分的**莫比乌斯—克莱因射影太极与喉道回流拓扑**。启程之前，可用下图下方的链接打开完整实验室，亲手切球、拼合与逐层嵌套。
 
 ::: {.viz src="octant-taiji-sphere-nesting-sandbox" height="620"}
-**八分球极小圆弧信息原胞、三正交维各向同性、三维太极球双鱼眼核环与有理自相似嵌套完整交互实验室（`octant-taiji-sphere-nesting-sandbox`）。** 完整三栏暗色实验室集成双视角透镜切换与五张递进实验卡（左栏 `#rail`）、中央三维球面实体交互舞台 `#stage`、舞台下方实时定量对照条带图 `.strip` 与底部播放时间轴栏 `footer.rail`，以及右栏 `#evidence` 的原理抽屉、参数控制面板 `#ctlPanel` 与四层认识论依据框 `#basis`（紫色渲染三直角八分球极小圆弧原胞 $\mathcal{E}_{1/8}$、三维太极外球壳、$540^\circ$ 网球 S 缝、闭合双鱼眼核环 $\Gamma_{\mathrm{eye}}$、`[0:1:1:1]` 三元轨道与四叉树角子胞，青色标示切面环 $x=0, y=0$、正卦限射线、阳四胞带 $\mathcal{Y}_+$、内切阳球 $\mathcal{O}_+$、倒置中心鱼眼核子胞与纵向偶序号子纺锤，品红色标示切面环 $z=0$、混叠带号副本、平行移动切向量（终抵 $+\mathbf{e}_3$）、阴四胞带 $\mathcal{Y}_-$、内切阴球 $\mathcal{O}_-$ 与奇序号子纺锤，琥珀色严格专用于当前激活控件与三维舞台可拖手柄，墨色绘制基准虚线初态 $\mathbf{e}_2$、读数单纯形板、成对相消的内部边墙与停机标尺 `Lmax = 3`，红色严格专用于依据栏与原理抽屉内的三枚 `OPEN` 开放问题徽章，依据栏用蓝色 `LEAN ✓ · 无公理` 标记六条条目，用绿色 `LEAN ✓` 标记十条条目）。这些条目的源码链接指向本版锁文件解析出的提交。
+**八分球极小圆弧信息原胞、三正交维各向同性、三维太极球双鱼眼核环与有理自相似嵌套完整交互实验室（`octant-taiji-sphere-nesting-sandbox`）。** 完整三栏暗色实验室集成双视角透镜切换与五张递进实验卡（左栏 `#rail`）、中央三维几何交互舞台 `#stage`、舞台下方实时定量对照条带图 `.strip` 与底部播放时间轴栏 `footer.rail`，以及右栏 `#evidence` 的原理抽屉、参数控制面板 `#ctlPanel` 与四层认识论依据框 `#basis`（紫色渲染三直角八分球极小圆弧原胞 $\mathcal{E}_{1/8}$、三维太极外球壳、$540^\circ$ 网球 S 缝、闭合双鱼眼核环 $\Gamma_{\mathrm{eye}}$、`[0:1:1:1]` 三元轨道与沿递推路径经历偶数次反转的四叉树胞，青色标示切面环 $x=0, y=0$、正卦限射线、平行移动的虚线基准初态 $\mathbf{e}_2$、阳四胞带 $\mathcal{Y}_+$、内切阳球 $\mathcal{O}_+$、经历奇数次反转的四叉树胞与纵向偶序号子纺锤，品红色标示切面环 $z=0$、混叠带号副本、平行移动切向量（终抵 $+\mathbf{e}_3$）、阴四胞带 $\mathcal{Y}_-$、内切阴球 $\mathcal{O}_-$ 与奇序号子纺锤，琥珀色严格专用于当前激活控件与三维舞台可拖手柄，墨色绘制读数单纯形板、成对相消的内部边墙与停机标尺 `Lmax = 3`，红色严格专用于依据栏与原理抽屉内的三枚 `OPEN` 开放问题徽章，依据栏用蓝色 `LEAN ✓ · 无公理` 标记六条条目，用绿色 `LEAN ✓` 标记十条条目）。四叉树中每次进入中心子胞都反转一次，进入角子胞则沿用母胞颜色。第五张卡的八叉模式画出立方体外棱与竖直分格线，整数停点显示各子立方体的内切球，停点之间的子球可相互重叠。这些条目的源码链接指向本版锁文件解析出的提交。
 :::
