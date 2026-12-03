@@ -548,7 +548,21 @@ $$
 
 where $c_0=32039/32761$ and $c_3=979711921/1073283121$ are the endpoint relative doubled-angle cosines, and $A$ is the mean of $2w(1-w)$ across the sweeps. At $A=1/4$, for example, the common squared radii in increasing order are approximately $0.054130,0.956889,0.989461,0.999520$. The even moments from degree eight through fourteen then determine $\cos(8\arg v)$ for each radius. The doubled clock step between the heights is $(\gamma_2-\gamma_1)\log 2$, with the height difference in $[6.887,6.888]$. An interval calculation over the gain branches, sweep orders and angle reflections excludes simultaneous matches throughout $0<A\le32761/129600$. Fitting separate origins to the two sweeps admits an exact collision already at $A=1/4$. With fixed $g$ and a positive lower bound on every arm gain, the shared-clock reports also have a strictly positive tolerance to bounded additive error per arm. Its numerical value remains to be determined. [Moment reconstruction, interval certificate and collision with independent origins](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7379158264)
 
-The table compares three missing-arc configurations with a fourth configuration in which the bridge transport is weakened. The two frozen results in the bridge row certify the simplicial cochain identities. The spinor readings, address selection, defect inversion and shared-clock endpoint classification follow from the separate calculations cited in the examples.
+**One shared height with a preset for each address.** `MODEL / ARGUED` Use the first Cayley coupling above with $p=2$ and let the arms share one zero ordinate and one clock origin. Assume the coupling preserves endpoint alignment and equal elapsed times. Hold the clocked spins fixed after arrival and apply the calibrated phase for each address. At each address, sum the two squared apertures with fixed weights $w,1-w$ ($0<w<1$), then apply a common positive gain $g$ and offset $b_0$. The instrument keeps the $64$ sorted values.
+
+For a planar spin $q=x+iy$, write the bilateral projection as $\operatorname{Re}(Lq\bar R)=(ax+by)/4$. The values $n=a^2+b^2=0,8,16$ occur at $16,32,16$ addresses, respectively. Within each nonzero class, cycle through $V=1,i,-1,-i$ in lexicographic order of the six signs. Put $\chi=(a-ib)^2/n$. Multiply both doubled phases by $V/\chi$, with an extra factor $i$ on the second arm in the axial class ($n=16$). Use either unit square root of the prescribed multiplier as the spin preset. For doubled phases $z_1,z_2$ before the presets, put $v_0=wz_1+(1-w)z_2$ and $v_1=wz_1+i(1-w)z_2$. The calibrated rows are $(n/32)(1+\operatorname{Re}(Vv_0))$ in the diagonal class ($n=8$) and $(n/32)(1+\operatorname{Re}(Vv_1))$ in the axial class.
+
+Subtract the minimum from every row and rescale the sum to $16$, giving $s_1\le\cdots\le s_{64}$. In a clean report the top eight values give the upper half of the axial class. Ties at $1/2$ give the same contribution. The sums of squares recover
+
+$$
+B=|v_1|^2=\frac14\sum_{j=57}^{64}(2s_j-1)^2,
+\qquad
+A=|v_0|^2=\sum_{j=1}^{64}s_j^2-6-2B.
+$$
+
+At closure, take $w=1/4$ to get $(1-A)/(1-B)=722/25921$. At $H=3/4$, take $w=2/5$ to get $37584594450/809148823729$. Each ratio is independent of the clock origin and the positive arm weights. The common clock phase cancels in $z_1\bar z_2$. With $\theta=\arg(z_1\bar z_2)=2\arctan(19/180)+4\arctan(H/57)$, the ratio is $(1-\cos\theta)/(1-\sin\theta)$, strictly increasing over $0\le H\le3$. The two defects remain distinguishable when each arm weight is at least $1/4$, the absolute error in each raw row is at most $10^{-6}g$, and acquisition has no clipping. [Presets, defect inversion, and error bound](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7388410149)
+
+The table compares three missing-arc configurations with a fourth configuration in which the bridge transport is weakened. The two frozen results in the bridge row certify the simplicial cochain identities. The spinor readings, address selection, defect inversion and shared-clock classification follow from the separate calculations cited in the examples.
 
 | Change to the arcs or transport | Corresponding algebraic or topological quantity | Gap under the stated conditions | Kernel formal anchors and classical counterpart |
 | --- | --- | --- | --- |

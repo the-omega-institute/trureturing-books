@@ -695,7 +695,7 @@ $$
 $$
 The function on the left is increasing for $s\ge k/\sqrt{1+k^2}$, by differentiating it as a function of $1/s^2$. In fact $s_\ast\ge k/\sqrt{1+k^2}$, since $\tan t\ge (1-k)/(1+k)$. After clearing denominators and squaring the latter comparison, the numerator difference is $2(1-k)(k^3-k^2+3k+1)>0$. At $s_\ast$ the left side equals $\tan t$, excluding any earlier collision.
 
-For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records.
+For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records. For noisy reports, the [probability interval test](appendix-a-waist-bell-error.md#ou-waist-bell-box) gives the sharp limiting error allowance and an explicit finite-packet correction.
 
 #### Exact risk for a single native coordinate setting {#ou-waist-high-zero-single-risk}
 

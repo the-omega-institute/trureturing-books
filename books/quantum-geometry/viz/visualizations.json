@@ -12633,6 +12633,149 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "gr-qm-klein-prototile-unification-sandbox",
+      "code": "OMEGA//GR-QM-UNIFY",
+      "title": "广义相对论与量子力学在量子原胞上的几何统一",
+      "title_en": "Geometric Unification of General Relativity and Quantum Mechanics on the Quantum Prototile",
+      "summary": "调节八阶密度矩阵的退相干强度，比较纯度、线性熵与钟速。沿凯莱纺锤改变半径与能量，检查视界纯度下限和克莱因喉的翻面，再比较自旋奇偶与九行统一词典。",
+      "summary_en": "Dephase an 8 by 8 density matrix and compare purity, linear entropy and clock rate. Change the radius and energy along the Cayley spindle, check the horizon purity floor and orientation reversal through the Klein throat, then explore spin parity and the nine-row dictionary.",
+      "path": "gr-qm-klein-prototile-unification-sandbox/",
+      "thumbnail": "gr-qm-klein-prototile-unification-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-04",
+      "chapter": 39,
+      "section": "39.10",
+      "presets": [
+        "co-origin-qm-shell-gr-octant-density-matrix",
+        "path-spindle-geodesic-funnel-and-theta-voucher",
+        "horizon-one-eighth-firewall-and-klein-throat-reflux",
+        "klein-spin-statistics-matter-field-bifurcation",
+        "nine-spoke-gr-qm-omega-unification-wheel"
+      ],
+      "preset_titles": {
+        "co-origin-qm-shell-gr-octant-density-matrix": {
+          "zh": "量子相干弧、引力八分镶嵌与密度矩阵",
+          "en": "Quantum coherence arcs, gravitational octant tiling and the density matrix"
+        },
+        "path-spindle-geodesic-funnel-and-theta-voucher": {
+          "zh": "路径纺锤、测地漏斗与能量凭证",
+          "en": "Path spindle, geodesic funnel and energy voucher"
+        },
+        "horizon-one-eighth-firewall-and-klein-throat-reflux": {
+          "zh": "视界八分之一防火墙与克莱因喉回流",
+          "en": "The 1/8 horizon firewall and Klein throat reflux"
+        },
+        "klein-spin-statistics-matter-field-bifurcation": {
+          "zh": "克莱因自旋统计与物质场分岔",
+          "en": "Klein spin statistics and the matter-field bifurcation"
+        },
+        "nine-spoke-gr-qm-omega-unification-wheel": {
+          "zh": "广义相对论、量子力学与欧米伽九辐统一轮",
+          "en": "The nine-spoke GR-QM-Omega unification wheel"
+        }
+      },
+      "tags": [
+        "密度矩阵",
+        "凯莱圆",
+        "视界纯度",
+        "克莱因喉",
+        "自旋统计"
+      ],
+      "tags_en": [
+        "Density matrix",
+        "Cayley circle",
+        "Horizon purity",
+        "Klein throat",
+        "Spin statistics"
+      ],
+      "theory": [
+        {
+          "label": "§39.10 · 广义相对论与量子力学的几何统一及纯度—曲率恒等式",
+          "label_en": "39.10 - Geometric Unification and the Purity-Curvature Identity",
+          "href": "../zh/ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.html#sec-ch39-gr-qm-geometric-unification-and-purity-curvature-identity",
+          "href_en": "../en/ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.html#sec-ch39-gr-qm-geometric-unification-and-purity-curvature-identity"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SL2CLorentzCover4D.lorentzOfSL2C_preserves_minkowski"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SchwarzschildOpticalGeodesics4D.schwarzschild_redshift_factor"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SchwarzschildOpticalGeodesics4D.schwarzschild_redshift_horizon_limit"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D.einstein_rosen_bridge_minimal_throat"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/BlackHoleThermodynamics4D.hawking_entropy_differential"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
