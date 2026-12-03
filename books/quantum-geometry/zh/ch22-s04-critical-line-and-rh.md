@@ -561,6 +561,25 @@ $$
 
 ::: {.remark #rem-robin-criterion-literature title="罗宾判据"}
 **罗宾判据（G. Robin，1984）。** 正向蕴含由 [@thm-robin-of-rh] 给出，反向蕴含由上文的对称性与 [@thm-off-line-zero-robin-violation] 手工推出。将冻结的 [@conj-riemann-hypothesis] 代入正向蕴含，再除以 $n$，即得到每个 $n>5040$ 上的原不等式 $\sigma(n)/n < e^\gamma\ln\ln n$。
+
+**只取最小公倍数发生变化的端点（手工推导）。** 写 $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$。取素数幂 $q=p^a\ge11$，其中 $p$ 为素数，$a$ 为正整数，令 $L_q=\operatorname{lcm}(1,\ldots,q)$。这些端点从 $L_{11}=27720>5040$ 开始。对 $L_q$，只要能被 $64$ 整除且商仍大于 $5040$，就除以 $64$。写所得分解为 $L_q=64^{j_q}b_q$。在起点为 $b$ 的列 $64^k b$ 上，记 $J(b)$ 为尺子增量 $H_k$ 首次赶上或超过除数比增量 $B_k$ 的下标。由 [@ex-robin-5040-threshold]，余量先减后增，在 $J(b)$ 处取到最小值。截在 $L_q$ 处时，只须取
+
+$$
+s_q=\min\{j_q,J(b_q)\},\qquad
+M_q=R(64^{s_q}b_q)=\min_{0\le k\le j_q} R(64^k b_q).
+$$
+
+例如 $q=64$ 时，$64$ 是 $L_{64}$ 的最大 $2$ 幂因子，奇数商 $b_{64}$ 含有因子 $3^3\cdot5^2\cdot7\cdot11>5040$，故 $j_{64}=1$。用有限欧拉乘积计算，两项余量依次约为 $3.627315$ 与 $0.196602$，最小值取在端点 $L_{64}$。
+
+下式中的 $q$ 遍历上述素数幂，$N$ 遍历整数。
+
+$$
+\mathrm{RH}
+\quad\Longleftrightarrow\quad (\forall q,\ M_q\ge0)
+\quad\Longleftrightarrow\quad (\forall N>5040,\ R(N)>0).
+$$
+
+由 RH 和 [@thm-robin-of-rh]，每一项 $R(64^k b_q)$ 都严格为正，故取到的有限段最小值也严格为正。反过来，假设 RH 不成立。临界带中的零点都非实，借反射与共轭可取 $\operatorname{Re}\rho>1/2$ 且 $\operatorname{Im}\rho>0$ 的零点。[@thm-off-line-zero-robin-violation] 给出 $t$，使 $N=\operatorname{lcm}(1,\ldots,\lfloor t\rfloor)>5040$ 且 $R(N)<0$。只有遇到新的素数幂，某个素因子的最高指数才会上升，最小公倍数才会改变。取不超过 $\lfloor t\rfloor$ 的最大素数幂 $q$，即有 $N=L_q$。由 $\operatorname{lcm}(1,\ldots,10)=2520$ 知 $q\ge11$。于是 $M_q\le R(L_q)<0$，且取到该余量的整数满足 $5040<64^{s_q}b_q\le L_q\le\exp(B_0\ln B_0)$，沿用了原定理的反例上界。这个论证还表明，只要求每个端点满足 $R(L_q)\ge0$，也足以推出 RH。
 :::
 
 [@thm-full-symmetry-not-localization] 说明，零点的对称性允许离线零点。下列定理引用 D5 中的 `riemannHypothesis` 与 `LFunction_eq_zero_re`，两条声明均由 Lean 检查并冻结。原证明由 Levent Alpöge 给出。
