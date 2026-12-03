@@ -136,6 +136,8 @@ $$
 
 **归一化三次读钟（CERT）。** 固定带符号的零能壳矩阵 $M(0)$，其保留边 $i\to j$（$d^2\le804$）相对极点 $P=(17,17,17)$ 携带本原相位 $(-1)^{[d^2=200]}\bigl(51(867+P\cdot x_i+x_i\cdot x_j+x_j\cdot P)-\det(P,x_i,x_j)\sqrt{-3}\bigr)$（与上文三时钟可观测量构造一致），并要求每组带符号站点权重的 $\ell^1$ 范数至多为一。乘积弦距为 $d=\max(|e^{i\alpha}-e^{i\alpha'}|,|e^{i\beta}-e^{i\beta'}|)$。对三个输出采用最大范数时，一组五站有理权的全局余 Lipschitz 常数位于 $(0.000425,0.000428)$；允许使用全部轮廓时，一组有理权的全局余 Lipschitz 常数位于 $(0.000452,0.000454)$。一个显式的归一化割线方向给出普适上界 $0.001364$。上文已证五站足以实现全局单射，但归一化权重的精确最优条件常数以及五站能否达到该最优值仍待确定。 [#3663](https://github.com/the-omega-institute/trureturing-books/issues/3663#issuecomment-7256995468)
 
+**有限高度内的第六个读数（CERT）。** 在同一个十九点壳上取单位边幅，直接读取站点 $0,6,9,11,14$ 的五个三步回返值。对于高度至多 $300{,}000{,}000{,}000$ 的实际黎曼正零点，若每站容许 $10^{-5}$ 的绝对误差，按重数编号的参考零点 $2{,}852{,}211{,}511$ 的读数误差盒只与第 $766{,}838{,}725{,}799$ 枚的误差盒相交。将唯一的置换不动极点 $(17,17,17)$ 的场值固定为零并保留它的十八条边的能量，单位边权的中性拉普拉斯最高与最低本征值之比为 $19$，两端振型的相对相位为 $19^{i\gamma}$，其中 $\gamma$ 是零点高度。由公开的二进高度区间复算，这两个零点的 $\operatorname{Re}(19^{i\gamma})$ 分别为负和正，且离零都超过 $0.82$，因此即使第六个读数也容许 $10^{-5}$ 的绝对误差，六个读数仍在该高度范围内唯一辨认这枚固定参考零点。 [五站普查](https://github.com/the-omega-institute/trureturing-experiments/blob/ff96ff0f69548b4e759fb0ce6e395c471e931b14/experiments/ch39-omega-research/replay/ch39-shell-zero-alias-height-300b.md) · [二进高度区间](https://github.com/the-omega-institute/trureturing-experiments/blob/ff96ff0f69548b4e759fb0ce6e395c471e931b14/experiments/ch39-omega-research/replay/ch39-shell-zero-alias-height-300b.json) · [极点边界与谱比](https://github.com/the-omega-institute/trureturing-experiments/blob/3da0cdd1bae6a9fa8b22a26157d44e252791d3ca/experiments/ch39-omega-research/replay/ch39-pole-dirichlet-prime.md)
+
 ## 1.3 射影三元流群、整数球壳压缩与各向同性反演 {#sec-ou-1-3}
 
 在把黎曼零点喂给这 $22$ 个频率之前，我们需要两根经 Lean 4 内核锁死的数学承重柱，分别钉住球壳的**离散非交换代数面**与**连续各向同性投影面**。
