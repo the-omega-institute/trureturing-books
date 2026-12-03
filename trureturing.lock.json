@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a0438196a25284549862cd6600de7567d1a355ba",
-  "pinned_at": "2026-12-02T23:14:35Z",
+  "commit": "1f46d2cce10db6f2869961a893ccd13f800d81b1",
+  "pinned_at": "2026-12-03T01:12:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1499,6 +1499,19 @@
       "statement_id": "sha256:a87bc247aedeedc92ad13cdca3d83c7c48157f578d03e4597584a24a0bc28ded",
       "line": 308,
       "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
+      "kind": "theorem",
+      "statement_id": "sha256:644f5bbf2b90e155470cf550f0a066e90d30c6d135776720da5ead60fc836838",
+      "line": 502,
+      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
@@ -14664,27 +14677,17 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_pair",
       "kind": "theorem",
-      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
-      "line": 443,
-      "signature": "theorem stable_pair (p q : Fin 64 → ℝ) (hm : margins *ᵥ p = margins *ᵥ q) : ‖p - q‖ ≤ 600000 * ‖readings *ᵥ p - readings *ᵥ q‖",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
+      "line": 445,
+      "signature": "theorem stable_pair (p q : Fin 64 → ℝ) (hm : margins *ᵥ p = margins *ᵥ q) : ‖p - q‖ ≤ 600000 * ‖readings *ᵥ p - readings *ᵥ q‖"
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_reconstruction": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_reconstruction",
       "kind": "theorem",
-      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
-      "line": 463,
-      "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
+      "line": 465,
+      "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q"
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
@@ -33292,7 +33295,7 @@
       "name": "D5.S3.Weil.ZetaBridge.RightHalfStripRiemannReduction.golden_right_half_strip_implies_rh",
       "kind": "theorem",
       "statement_id": "sha256:0c230a6759a124696a2512db419424da8cec03eefde3f5514acdc29e7f51bce3",
-      "line": 143,
+      "line": 124,
       "signature": "theorem golden_right_half_strip_implies_rh (hRight : forall rho : Complex, riemannZeta rho = 0 -> (1 : Real) / 2 < rho.re -> rho.re < 1 -> False) : RiemannHypothesis"
     },
     "D5/S3/Weil/ZetaExplicit/LandauLeftVertical.norm_left_vertical_integral": {
