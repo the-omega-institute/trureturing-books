@@ -69,15 +69,15 @@ $$
 
 $P$ 是极点项，$\mathcal A$ 是伽马因子项，包含 $\pi$ 的归一化。$Z$ 按重数遍历全体非平凡零点。$H$ 在固定水平条带内以 $O((1+|\Re t|)^{-4})$ 衰减，配合 $N(T)=O(T\log T)$ 给出绝对收敛。公式在复零点坐标上无条件成立。应用 [@thm-ou-ch03-imported-rh] 后，$\rho=\tfrac12+i\gamma$，这才把 $Z$ 写成真实正纵坐标上的 $2\sum_{\gamma>0}H(\gamma)$。素数侧则因 $\widehat H$ 的支集紧致而是有限和。
 
-矩阵每列是在一个载频上得到的两环校正读数。把带宽作为连续参数，秩记的是三个向量张成了几个独立方向。展开两环后，每列有 $25$ 个可能的频带中心 $\log m+2(ua+vb)$，其中 $|u|,|v|\le2$，并计入余弦载波给出的镜像。直到第一个非中心接触前，仅有载频处的 $16=2^4$ 和 $17$ 有权，故三列是 $(c\log 2,c\log 17,0)$，其中 $c$ 是两环的常数傅里叶系数向量。第一个额外接触是第 $17$ 列的 $(-1,1)$ 模式碰到 $\log19$，在
+矩阵每列是在一个载频上得到的两环校正读数。把带宽作为连续参数，秩记的是三个向量张成了几个独立方向。展开两环后，每列有 $25$ 个可能的频带中心 $\log m+2(ua+vb)$，其中 $|u|,|v|\le2$，并计入余弦载波给出的镜像。直到第一个非中心接触前，仅有载频处的 $16=2^4$ 和 $17$ 有权，故三列是 $(c\log 2,c\log 17,0)$，其中 $c$ 是两环的常数傅里叶系数向量。第一个额外接触是第 $17$ 列的 $(-1,1)$ 模式碰到 $\log19$。该模式中心 $\log17+2(b-a)$ 大于 $\log19$，接触在
 
 $$
-B_1=\log(19/17)-2(b-a)\in[0.000127578090,\ 0.000127578091]
+B_1=2(b-a)-\log(19/17)\in[0.000127578090,\ 0.000127578091]
 $$
 
 发生。恰好接触时 $W_{B_1}(B_1)=0$，因此 $0<B\le B_1$ 时秩为一。刚越过 $B_1$，这一原子的系数向量 $v=(s/8,s(1-s)/2)^{\mathsf T}$ 满足 $\det(c,v)=s^2(4-7s)/64>0$。列 $16,17$ 的行列式在 $B_1<B\le2B_1$ 上是 $(1-B_1/B)^3$ 的严格正倍数。精确有理与 Arb 区间证书排除了其他更早的原子或镜像。再往后，$41$、$541$、$607$ 依次进入，$41$ 的权重转正后列 $16,18$ 的行列式始终为负。因此在整个 $B_1<B\le1/512$ 上秩为二，矩阵各项在接触处仍连续。
 
-这个突变指出了连续素数主项会抹去的结构。对一个绝对中心为 $f>B$ 的频带，记 $\Psi(x)=\sum_{q\le x}\Lambda(q)$，其中 $\Lambda(p^k)=\log p$，其余整数权重为零。用 $dx$ 代替 $d\Psi(x)$ 时，原读数减去平滑读数恰为线性泛函 $\int_1^\infty x^{-1/2}W_B(\log x-f)\,d(\Psi(x)-x)$。平滑项在整个带内贡献质量，离散测度则在碰到素数幂后才开始给该原子加权。这里的秩属于完整的校正读数。若用平滑零点网格逐点线性近似，还要计入网格背景与泰勒余项。[原始环、显式公式与书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.md) · [固定复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.py)
+这个突变指出了连续素数主项会抹去的结构。对一个绝对中心为 $f>B$ 的频带，记 $\Psi(x)=\sum_{q\le x}\Lambda(q)$，其中 $\Lambda(p^k)=\log p$，其余整数权重为零。用 $dx$ 代替 $d\Psi(x)$ 时，原读数减去平滑读数恰为线性泛函 $\int_1^\infty x^{-1/2}W_B(\log x-f)\,d(\Psi(x)-x)$。平滑项在整个带内贡献质量，离散测度则在碰到素数幂后才开始给该原子加权。这里的秩属于完整的校正读数。若用平滑零点网格逐点线性近似，还要计入网格背景与泰勒余项。[原始环、显式公式与书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/8b3f0ebe09d665fafe6e0cea43c0bf418d35c50b/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.md) · [固定复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.py)
 
 <a id="reunion-readout-four-head-prime-shares"></a>
 
