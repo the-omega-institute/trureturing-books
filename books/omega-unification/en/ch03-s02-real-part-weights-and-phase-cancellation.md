@@ -57,6 +57,25 @@ Taking the ratio of the labelled phasors $e^{4i\gamma_r\log 17}$ and $e^{4i\gamm
 
 In the waist model the apparatus can assign one window to each of the two equal-length routes. When the terminal pointers are reflections across the memory line and use the same window, both squared projections and the spectral reading agree. [Equal-length waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
+<a id="ou-landau-three-imaginary-endpoint"></a>
+
+**One frequency, three cutoffs (direct derivation, `ARGUED`).** To recover the multiplicity at a cutoff $T$, fix a nonresonant frequency $\lambda=\log X>0$, place two more cutoffs at $a<T<b$, and use the imaginary readings $v(t)=\operatorname{Im}\sum_{0<\gamma\le t} e^{-i\lambda(t-\gamma)}$ after demodulation and subtraction of the known smooth background. The critical-line theorem sets the real-part weight of each actual zero to one. An atom admitted exactly at $T$ enters as a real number, so $v(T)$ alone misses it. Put $\alpha=\lambda(T-a)$ and $\beta=\lambda(b-T)$, both in $(0,\pi/2]$, with $a>0$. Apart from the center, $(a,b]$ contains at most a known integer $M\ge0$ copies counted with multiplicity, each at distance at least $d>0$ from $T$. Write $\delta=\lambda d$, $k(\theta)=\sin(\max(\theta-\delta,0))/\sin\theta$, and $B=M\max(k(\alpha),k(\beta))$. Round a noninteger count bound down first.
+
+Rotate $Z(t)=\sum_{0<\gamma\le t}e^{-i\lambda(t-\gamma)}$ back to $a$ and forward to $b$ from $T$, then take imaginary parts. The two equations cancel $\operatorname{Re}Z(T)$ and give
+
+$$
+D(v)=\frac{-v(a)+v(T)\cos\alpha}{\sin\alpha}
++\frac{-v(b)+v(T)\cos\beta}{\sin\beta}=m+r,\qquad 0\le r\le B.
+$$
+
+Here $m$ is the multiplicity at $T$. To get $r$, sum the multiplicities in $(a,T)$ with weights $\sin(\lambda(\gamma-a))/\sin\alpha$ and those in $(T,b]$ with weights $\sin(\lambda(b-\gamma))/\sin\beta$. An atom at $a$ belongs to the earlier state, and one at $b$ contributes zero. With error at most $\eta$ per reading, the error in $D$ is at most $G\eta$, where $G=\cot(\alpha/2)+\cot(\beta/2)$. Look for nonnegative integers in the closed interval $[D(\widetilde v)-G\eta-B,D(\widetilde v)+G\eta]$. If $B+2G\eta<1$, there is at most one. An application to actual zeros requires independently established $M$ and $d$.
+
+`MODEL` In the synthetic integer spectrum, allow an arbitrary complex initial state $Z(a)$ and independently movable local atoms.
+
+`ARGUED` With these preparations the interval gives every feasible multiplicity. To realize every initial state by an integer history on positive ordinates, $a\ge2\pi/\lambda$ suffices. Place all $M$ copies at one movable ordinate on the side with the larger $k$. The sine weight varies continuously up to its maximum, and an empty tail gives zero. The two real coordinates of the initial state fit the first two readings since $\sin\alpha>0$, and $D$ then fixes the third. Thus when $B<1$, the reading bands for adjacent multiplicities are $(1-B)/G$ apart, with equality along $(-1,1,-1)$. The midpoint of two closest true readings fits both at error radius $(1-B)/(2G)$. When $B\ge1$, even exact readings can agree.
+
+Fix the total span $\alpha+\beta$, isolation distance, and count bound. If symmetric cutoffs are admissible and their error threshold is positive, they uniquely maximize it. Since $k(\theta)$ is nondecreasing, symmetry minimizes $B$. Strict convexity of $\cot(\theta/2)$ also makes $G$ strictly smallest there. For example, take cosine-sine pairs $(3/5,4/5)$ and $(4/5,3/5)$ on the left and right, $M=1$, and $\sin\delta=7/25$ with $\delta<\pi/2$. Then $B=3/4$, $G=5$, and the threshold is $1/40$. With the same total span split evenly, the threshold is $2(\sqrt2-1)/25$.
+
 **Optimal window length for an integer endpoint reading (hand derivation, `ARGUED`).** A single channel can retain the jump at the cutoff. By [@thm-ou-ch03-imported-rh], the real-part weight of each zero is one. Multiplying the jump of the right-closed hard sum at $T$ by $e^{-i\lambda T}$ gives the analytic multiplicity $J$ at that ordinate. Consider a local readout with phase origin $T$ and a calibrated subtraction of the response to the left of $T$. Write $x=\gamma-T$. Take the causal difference kernel $k(s)=e^{-as}-e^{-bs}$ for $s\ge0$ and zero for $s<0$, with $0<a<b$. The real reading at delay $u$ is $Jk(u)+\int k(u-x)\cos(\lambda x)\,\mathrm d\mu_+(x)$, where $\mu_+$ is a model spectrum of integer multiplicities on $x>0$. The two exponential weights use a fixed spectrum, as do the [positive heat traces in Chapter 5](ch05-kinetic-trace-and-uv-ceilings.md#def-ou-ch05-kinetic-trace). Here the exponent uses an ordinate delay. In Chapter 5 it uses squared mass.
 
 Suppose $\mu_+((0,s])\le Ms^\alpha$, where $M,\alpha>0$, and set $d=M^{-1/\alpha}$. The first and second right-hand atoms can arrive no earlier than $d$ and $2^{1/\alpha}d$, respectively. Suppose $d<\log(b/a)/(b-a)$ and write $A=e^{-ad}$, $B=e^{-bd}$ and $c=|\cos(\lambda d)|$. If $0<c<(bB-aA)/(b-a)$, set

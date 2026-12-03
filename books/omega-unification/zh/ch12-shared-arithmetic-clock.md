@@ -31,7 +31,7 @@ $$
 
 :::
 
-**参考读数、互为倒数的探测刻度与双时刻重叠（手工推导，ARGUED）。** 在尺度 $A=1$，给全部正零点高度按重数赋权 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$。由经典 RH 与配对的 $\xi$ 函数乘积得到 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[@thm-ou-ch03-imported-rh] · [Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) 第十一章公开十七点共同引力截止若经单位效率非减保端桥送入这只钟，第一、二拍不可能同时精确等于参考值。固定此布局时，两拍共同绝对误差的门槛约为 $4.827733659\times10^{-6}$，见[有序矩像与端点](appendix-a-transfer-spectrum.md#sec-ou-appa-ordered-gravity-clock)。 若允许重选共同引力截止，并用严格递增保端的单位效率同胚比较整只参考钟的概率律，则在附录所列锐接触与标签质量条件下，逼近最优误差的近端制备会把十一组截止送到最高目标标签以上。对支撑在至多 $N$ 个截止点的制备，$N\ge544$ 时，每个充分接近且大于共同标定最小变差的精确预算，其误差下确界比无支撑上限时多出首标签之外保留最重 $N-12$ 项后余下的尾质量。容差取该误差下确界在最小变差处的右极限时，近端可行预算的左端敞开。见[有限原子数与整律误差](appendix-a-transfer-spectrum.md#sec-ou-appa-ordered-gravity-clock)。 [各部门筛选前的联合测量](appendix-a-actual-normal-frame-dynamics.md#ou-four-sector-shared-frequency-test)
+**参考读数、互为倒数的探测刻度与双时刻重叠（手工推导，ARGUED）。** 在尺度 $A=1$，给全部正零点高度按重数赋权 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$。由经典 RH 与配对的 $\xi$ 函数乘积得到 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[@thm-ou-ch03-imported-rh] · [Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) 第十一章公开十七点共同引力截止若经单位效率非减保端桥送入这只钟，第一、二拍不可能同时精确等于参考值。固定此布局时，两拍共同绝对误差的门槛约为 $4.827733659\times10^{-6}$，见[有序矩像与端点](appendix-a-transfer-spectrum.md#sec-ou-appa-ordered-gravity-clock)。 在全部四谱共同标定下，允许重选截止源并取单位效率的共同可测确定性桥时，有符号密度可在恰好十七个径向标签上精确匹配前 $33$ 拍（`ARGUED`）。这样的匹配至少要求一个标签混合正负质量，因而排除完全由至多十七个点质量组成的制备（`ARGUED` / `CERT`）。[分位构造与符号混合下界](appendix-a-transfer-spectrum.md#sec-ou-appa-ordered-gravity-clock) · [十七节点复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342179736) 若允许重选有符号截止密度并匹配完整零点律，四谱的总变差上端还取决于[桥的正则性和源间隙](appendix-a-transfer-spectrum.md#ou-appa-complete-clock-bridge-regularity)。 若允许重选共同引力截止，并用严格递增保端的单位效率同胚比较整只参考钟的概率律，则在附录所列锐接触与标签质量条件下，逼近最优误差的近端制备会把十一组截止送到最高目标标签以上。对支撑在至多 $N$ 个截止点的制备，$N\ge544$ 时，每个充分接近且大于共同标定最小变差的精确预算，其误差下确界比无支撑上限时多出首标签之外保留最重 $N-12$ 项后余下的尾质量。容差取该误差下确界在最小变差处的右极限时，近端可行预算的左端敞开。见[有限原子数与整律误差](appendix-a-transfer-spectrum.md#sec-ou-appa-ordered-gravity-clock)。 [各部门筛选前的联合测量](appendix-a-actual-normal-frame-dynamics.md#ou-four-sector-shared-frequency-test)
 
 **两臂的一致率（模型内算例，ARGUED）。** 取三组合成倒数谱对，每组总权为 $1/3$，两臂以概率 $1/3$ 共用谱点，其余时候独立抽样。给定各臂的谱点与独立等概率通道标签，点击相互独立。在下述标定与 $G(2)=0$ 的制备约束下，以交错平方刻度 $(2,4)$ 和 $(3,5)$ 分别测量双点击条件下的通道一致率，即可确定各谱点权重，只剩所有谱点同时与其倒数互换的歧义。若两次测量共用一个刻度，这个结论可能失效。[测量标定与倒数谱权的恢复](appendix-a-transfer-spectrum.md#sec-ou-appa-two-arm-reciprocal-pairs)
 
@@ -648,7 +648,7 @@ $$
 
 对严格尾分布做同样的投影。因 $c=1/(4\pi^2)$ 且 $S_W(H)\sim c\log H/H$，在 $y=t/H$ 处，$H Q_H(H/t)$ 的导数测度给每个模态多一个因子 $-y^{-2}/c$。光滑参照项在非零频率处的极限为零。取固定的 $\eta>0$，在 $1<y<1+\eta$ 上用均方根控制上确界，再用 $y^{-2}$ 在此段的平均值 $1/(1+\eta)$，得到下界 $C/[c(1+\eta)]$。令 $\eta\downarrow0$ 即得第二式，误差已出现在 $s=1$ 的任意固定左邻域内。两式均为无条件渐近界；固定门的全高度计数余项是否为 $o(T)$ 仍然开放。[投影推导、五项区间界与独立积分复算](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7256187960)
 
-**对数高度平均下的一阶偏差（手工推导）。** 第 2 章固定哈尔窗的线性计数余项（论证见下文）给出常数 $E$，使所有充分大的 $x$ 都满足 $|\delta_x|\le E$。取 $X>1$ 使此界在 $x\ge X$ 成立且 $L_X>E$，记 $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$。对 $0<s\le1$ 令 $u=\log(1/s)$。尾质量的比值给出恒等式
+**对数高度平均下的一阶偏差（`ARGUED`）。** 第 2 章固定哈尔窗的线性计数余项（论证见下文）给出常数 $E$，使所有充分大的 $x$ 都满足 $|\delta_x|\le E$。取 $X>1$ 使此界在 $x\ge X$ 成立且 $L_X>E$，记 $\langle g\rangle_X=(\log X)^{-1}\int_X^{X^2}g(H)\,dH/H$。对 $0<s\le1$ 令 $u=\log(1/s)$。尾质量的比值给出恒等式
 
 $$
 (L_H+\delta_H)(Q_H(s)-s)=s(u+\delta_{H/s}-\delta_H).
@@ -673,7 +673,7 @@ $$
 
 其中 $G=\sum_{k\ge0}(-1)^k/(2k+1)^2$ 是卡塔兰常数。这个系数也给出 $\limsup_{H\to\infty}L_H(K_H-\pi/4)$ 的下界。[等比截断与逐高度系数的反例](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7240605519)
 
-**从单位尺度读数恢复整个一阶偏差（手工推导）。** 沿所有实截断高度 $H\to\infty$，只要 $L_H(K_H-\pi/4)$ 收敛，上述对数平均就把极限定为 $C=G-\pi/4$。这一条读数还决定每个径向阈值的一阶偏差。记 $p(s)=s\log(1/s)$、$p(0)=0$，取 $a=E/L_X<1$。在所有 $H\ge X$ 上分别量取读数与分布的最大误差，则有
+**从单位尺度读数恢复整个一阶偏差（`ARGUED`）。** 沿所有实截断高度 $H\to\infty$，只要 $L_H(K_H-\pi/4)$ 收敛，上述对数平均就把极限定为 $C=G-\pi/4$。这一条读数还决定每个径向阈值的一阶偏差。记 $p(s)=s\log(1/s)$、$p(0)=0$，取 $a=E/L_X<1$。在所有 $H\ge X$ 上分别量取读数与分布的最大误差，则有
 
 $$
 \begin{aligned}
