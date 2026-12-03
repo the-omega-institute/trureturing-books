@@ -1737,7 +1737,188 @@ def verify_hidden_reset(address_order=False):
     verify_path_handedness(p_two, both_lower, address_order)
 
 
-def verify_midpoint_gate():
+def verify_axis_coupling(signs, mass, active, signed_error):
+    """Certify the two-slot endpoint readout for independent, symmetric and ordered axes."""
+    # Directed source masses in the order +x,-x,+y,-y,+z,-z.
+    p = [sum(mass[4*i+k+1] for i,s in enumerate(signs) if s[k] == direction)
+         for k in range(3) for direction in (1,-1)]
+    h = [p[2*k].max(p[2*k+1]) for k in range(3)]
+    off_axis = [(p[2*k]-p[2*k+1])*(1-(p[2*k]+p[2*k+1])/active) for k in range(3)]
+    independent = sum(v*v for v in off_axis).sqrt()
+    assert all(x < sum(h)-x for x in h)
+    reversible = sum(v*v for v in h).sqrt()
+    assert arb("0.00161765782105970") < independent < arb("0.00161765782105971")
+    assert arb("0.21768578852483") < reversible < arb("0.21768578852484")
+    print("Independent active redraw and best exchangeable endpoints:",
+          independent.str(17), reversible.str(17))
+    print("Spin witness for ordered cycles on actual prime-power addresses:", (2*active/3).str(17))
+    # A circulation of constant mass per edge in each three-cycle retains
+    # both finite marginals. Put each vertex's leftover mass on its own loop.
+    circulation = 2*(p[0].min(p[2]).min(p[5])+p[1].min(p[4]).min(p[3]))
+    print("Two three-cycles with both finite marginals fixed:", circulation.str(17))
+    variation = sum(abs(v-active/6) for v in p)/2
+    directed_upper = 2*active/3+4*variation
+    assert circulation > arb("0.49354016") and directed_upper < arb("0.51413500")
+    print("Marginal perturbation upper bound:", directed_upper.str(17))
+
+    # Each signed class has four of the 32 equal log cells. Use the
+    # centered indicator, so the discrepancy already includes normalization.
+    radii = []
+    for k in range(3):
+        for direction in (1,-1):
+            centered = [7 if move==k and s[k]==direction else -1
+                        for s in signs for move in (-1,0,1,2)]
+            radii.append(signed_error(centered)/8)
+    radius = max(radii, key=float)
+    assert all(r < arb(1)/24 for r in radii)
+    reversible_radius = arb(3).sqrt()*radius
+    assert arb(3).sqrt()*radius < arb("0.00150047423")
+    print("Frozen-RH radius around sqrt(3)/8:", reversible_radius.str(16))
+    activity_radius = signed_error([-3,1,1,1]*8)/4
+    redraw_terms = []
+    for k in range(3):
+        imbalance = signed_error([s[k] if j==k else 0 for s in signs for j in (-1,0,1,2)])
+        axis_radius = signed_error([3 if j==k else -1 for s in signs for j in (-1,0,1,2)])/4
+        redraw_terms.append(imbalance*(1-(arb(1)/4-axis_radius)/(arb(3)/4+activity_radius)))
+    redraw_upper = sum(v*v for v in redraw_terms).sqrt()
+    assert redraw_upper < arb("0.001232712111")
+    print("Frozen-RH upper bound for independent redraw:", redraw_upper.str(16))
+
+
+    verify_uniform_axis_bound()
+
+
+def verify_uniform_axis_bound(free_second=False):
+    from itertools import permutations
+    from flint import fmpz_mat
+
+    # For coordinate e, a signed quarter-turn on the Bloch sphere is
+    # P_e ± C_e, with P_e the axis projection and C_e the cross product.
+    identity = fmpz_mat([[1,0,0],[0,1,0],[0,0,1]])
+    projectors, crosses = [], []
+    for k in range(3):
+        for direction in (1,-1):
+            proj, cross = 0*identity, 0*identity
+            proj[k,k] = 1
+            cross[(k+1)%3,(k+2)%3] = -direction
+            cross[(k+2)%3,(k+1)%3] = direction
+            projectors.append(proj)
+            crosses.append(cross)
+    blocks = [[projectors[j]*crosses[i]+crosses[j]*projectors[i]
+               for j in range(6)] for i in range(6)]
+    def endpoint(mapping):
+        return sum((blocks[i][j] for i,j in enumerate(mapping)), 0*identity)
+    # Uniform directed marginals give a doubly stochastic coupling after
+    # scaling by 6/A. The convex endpoint norm is bounded on permutations.
+    tested = 0
+    maps = product(range(6), repeat=6) if free_second else permutations(range(6))
+    for mapping in maps:
+        matrix = endpoint(mapping)
+        gram = matrix.transpose()*matrix
+        # Positive semidefiniteness of 16 I - gram certifies sigma_max <= 4.
+        cap = 16*identity-gram
+        assert all(cap[k,k] >= 0 for k in range(3))
+        assert all(cap[i,i]*cap[j,j] >= cap[i,j]**2 for i,j in ((0,1),(1,2),(2,0)))
+        assert cap.det() >= 0
+        if sum(gram[k,k] for k in range(3)) > 21:
+            # The remaining spectrum is 16,4,4. At trace <= 21, Cauchy
+            # bounds the sum of the three singular values by sqrt(63).
+            assert gram.charpoly().coeffs() == [-256,144,-24,1]
+        tested += 1
+    mapping = (2,4,5,1,3,0)
+    n = fmpz_mat([[1],[1],[-1]])
+    assert all((n.transpose()*blocks[i][j]*n)[0,0] == 2 for i,j in enumerate(mapping))
+    assert tested == (46656 if free_second else 720) and endpoint(mapping)*n == 4*n
+    bell = endpoint((0,2,4,3,1,5))
+    assert bell.transpose()*bell == 4*identity
+    if free_second:
+        print("All 46656 second-direction rules attain at most 2A/3 with a uniform first direction.")
+    print("Uniform directed coupling maximum 2A/3; Bell witness A/2 versus spin A/3.")
+
+
+def verify_reserved_addresses(groups, normalizer):
+    """Route four explicit sets of prime addresses without splitting their weights."""
+    # Each entry specifies the prime tail length, the nonreserve prefix count,
+    # and a bit mask on 40 equally spaced ranks in the prime tail.
+    rules = {2: (2048, 2509, 0xb93a09f95a), 5: (2048, 7099, 0xffe1526234),
+             1: (4096, 8022, 0x75a0945acf), 3: (4096, 7362, 0x92a08d5f3b)}
+    sieve = prime_table(max(n for group in groups for n, _ in group))
+    sent = []
+    for label, group in enumerate(groups):
+        selected = sorted(group)
+        if label in rules:
+            width, prefix, mask = rules[label]
+            primes = [n for n, _ in selected if sieve[n]][-width:]
+            assert len(primes) == width
+            reserve = {primes[j*(width-1)//39]: j for j in range(40)}
+            base = [(n,w) for n,w in selected if n not in reserve][:prefix]
+            selected = base + [(n,w) for n,w in selected if n in reserve and mask & (1 << reserve[n])]
+        sent.append(sum(w for _,w in selected)/normalizer)
+    tv = sum(sum(abs(sent[i]-sent[cycle[j-1]]) for j,i in enumerate(cycle))/2
+             for cycle in ((0,2,5), (1,4,3)))
+    contrast = 2*sum(sent)/3
+    assert arb("3.96930999855121920509e-16") < tv < arb("3.96930999855121920510e-16")
+    assert arb("0.49354016153950481427280270030690") < contrast < arb("0.49354016153950481427280270030691")
+    print("Reserved prime addresses, marginal TV and endpoint probability difference:",
+          tv.str(18), contrast.str(18))
+
+
+def verify_indivisible_paths(direction_precision=False):
+    """Certify two endpoint probabilities using only whole prime-power addresses."""
+    cuts = [floor_certified(5000*(period*j/32).exp()) for j in range(33)]
+    octants = list(product((1, -1), repeat=3))
+    groups = [[] for _ in range(6)]
+    normalizer = arb(0)
+    count = 0
+    for n, weight in prime_power_atoms(cuts[0], cuts[-1]):
+        count += 1
+        normalizer += weight
+        octant, move = divmod(bisect_left(cuts, n)-1, 4)
+        if move:
+            axis = move-1
+            direction = 2*axis + int(octants[octant][axis] < 0)
+            groups[direction].append((n, weight))
+    assert count == 39578
+    if direction_precision:
+        verify_reserved_addresses(groups, normalizer)
+        verify_uniform_axis_bound(free_second=True)
+        return
+    row_mass = [sum(weight for _, weight in group) for group in groups]
+    sent = [arb(0) for _ in groups]
+    variation = arb(0)
+    for cycle in ((0, 2, 5), (1, 4, 3)):
+        smallest = min(cycle, key=lambda i: float(row_mass[i]))
+        target = row_mass[smallest]
+        for i in cycle:
+            if i == smallest:
+                sent[i] = target
+                continue
+            assert target < row_mass[i]
+            for _, weight in sorted(groups[i]):
+                next_mass = sent[i]+weight
+                if next_mass > target:
+                    break
+                assert next_mass < target
+                sent[i] = next_mass
+        variation += sum(abs(sent[i]-sent[cycle[j-1]]) for j, i in enumerate(cycle))/2
+    variation /= normalizer
+    contrast = 2*sum(sent)/(3*normalizer)
+    assert arb("0.00000865734255186") < variation < arb("0.00000865734255187")
+    assert arb("0.49353170945090") < contrast < arb("0.49353170945091")
+    print("Deterministic prefix marginal TV and endpoint probability difference:",
+          variation.str(16), contrast.str(16))
+
+    scale = arb(10**12)
+    log_x = scale.log()
+    mass_error = constant*(3*log_x**2+8*log_x+16)/scale.sqrt()
+    assert period-mass_error > arb("4.56465")
+    atom_bound = log_x/(scale*(period-mass_error))
+    assert 2*atom_bound < arb("1.211e-11") and 15*atom_bound < arb("9.080e-11")
+    print("Uniform upper bounds on two and fifteen atom masses:",
+          (2*atom_bound).str(16), (15*atom_bound).str(16))
+
+
+def verify_midpoint_gate(axis_coupling=False):
     """Compare passive and controlled readouts on the same held coordinate axis."""
     from itertools import combinations
 
@@ -1830,6 +2011,10 @@ def verify_midpoint_gate():
     print("Frozen-RH upper bound for |active mass - 3/4|:", activity_error.str(16))
 
 
+    if axis_coupling:
+        verify_axis_coupling(signs, mass, active, signed_error)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -1859,9 +2044,17 @@ if __name__ == "__main__":
                        help="certify prime-weighted errors under moving seams and address reassignments")
     modes.add_argument("--midpoint-gate", action="store_true",
                        help="compare a held-axis quarter turn with two calls and a midpoint gate")
+    modes.add_argument("--axis-coupling", action="store_true",
+                       help="certify passive two-slot readings for correlated signed axes")
+    modes.add_argument("--indivisible-paths", action="store_true",
+                       help="check whole-atom path selection and endpoint precision")
+    modes.add_argument("--direction-precision", action="store_true",
+                       help="check a reserved prime address witness and all second-direction maps")
     args = parser.parse_args()
-    if args.midpoint_gate:
-        verify_midpoint_gate()
+    if args.indivisible_paths or args.direction_precision:
+        verify_indivisible_paths(args.direction_precision)
+    elif args.midpoint_gate or args.axis_coupling:
+        verify_midpoint_gate(args.axis_coupling)
     elif args.native_references:
         verify_native_references()
     elif args.hidden_reset or args.address_order:
