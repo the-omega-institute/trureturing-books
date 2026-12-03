@@ -226,6 +226,120 @@ $$
 
 在 $|d|=1$ 处按单组实验定义 $\mathcal I=1$。因此在整个四分之一转角模型中，$\mathcal I=1$ 当且仅当 $G=1$；$\mathcal I=0$ 当且仅当 $K=0$。一般情况下，一次调用的增益为 $G=k_1$，多次弱偏置实验的局部系数则为 $\mathcal I$，二者各由自己的精确实验决定。
 
+## 单角偏转如何分开一次与两次直角转向 {#ou-tft-rotation-detuned-right-joins}
+
+`MODEL / ARGUED` 在同一完整调用接口中，一次与两次实际直角转向可以有相同的一次增益，在四分之一转角处甚至有相同的完整统计实验；只改变一个已知角度，就能用两次调用严格分开它们的判别风险。下面给出精确通道、两次直角系统的全策略最优值，以及一次直角系统的可行严格改进。证明沿用本页的新鲜隐藏掩码与固定已知标定，所有控制标签仍隐藏。
+
+取右手坐标轴 $i,j,k$，并令
+
+$$
+\begin{aligned}
+a&=i,\quad b=j,\quad c=sj+uk,\quad
+u=\sqrt{1-s^2},\quad e=sk-uj,\\
+|s|&<1,\quad \beta=\gamma=\pi/2,\quad 0<\alpha<\pi,\quad 0\le\mu\le1.
+\end{aligned}
+$$
+
+这里 $e\perp c$，且 $c\times e=a$。按 $c$、逆 $b$、$a$ 的顺序，标定输入 $e$ 的实际轨迹是
+
+$$
+e\ \longrightarrow\ \epsilon_3a
+\ \longrightarrow\ \epsilon_2\epsilon_3k
+\ \longrightarrow\ \epsilon_2\epsilon_3\cos\alpha\,k
+-\epsilon_1\epsilon_2\epsilon_3\sin\alpha\,b.
+$$
+
+每段输入都垂直于该段旋转轴，所以三段都是单位球上的最短大圆弧，长度依次为 $\pi/2,\pi/2,\alpha$。两处入、出单位切向量的内积依次为 $-s\epsilon_2\epsilon_3$ 与 $0$；第一处用 $\epsilon_3c\times(\epsilon_3a)=-e$，第二处用逆 $b$ 的切向量 $-\epsilon_3a$ 即得。因此每个符号三元组在 $s\ne0$ 时恰有一次直角转向，在 $s=0$ 时恰有两次；输入 $-e$ 把所有端点与切向量取负，结论相同。这些直角数属于所示标定路径，后面的判别策略仍可更换探针。两系统的总球面长度同为 $\pi+\alpha$；[同一实际边界上的共同端点与等时构造](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-body-two-right-joins)另有逆 Gauss 度量与路径条件。
+
+叉乘与偶部可直接算出
+
+$$
+K=J_aJ_bJ_c=be^{\mathsf T},\qquad
+A_aA_bA_c=s\cos\alpha\,bc^{\mathsf T}.
+$$
+
+第一式可在正交基 $e,c,a$ 上核对：$Ke=b$、$Kc=Ka=0$；第二式用 $A_bA_c=sbc^{\mathsf T}$ 与 $A_ab=\cos\alpha\,b$。
+
+局部记 $X,Z$ 为沿 $-e,c$ 的 Pauli 算子，$x=\Tr(X\rho)$、$z=\Tr(Z\rho)$ 为输入坐标，并置 $A=\mu\sin\alpha$、$B=s\cos\alpha$。输出只沿 $b$，故读取其正交本征态 $\lvert t_b\rangle$ 的符号 $t\in\{\pm1\}$ 已取得整个输出。精确的测量后制备通道为
+
+$$
+\begin{aligned}
+E_{h,t}&=\frac{I+t(hAX+BZ)}2,\\
+\mathcal E_h^{(s)}(\rho)
+&=\sum_{t=\pm1}\Tr(E_{h,t}\rho)\lvert t_b\rangle\langle t_b\rvert,
+\qquad \mathbb E_h t=hAx+Bz.
+\end{aligned}
+$$
+
+因为 $A^2+B^2=\mu^2\sin^2\alpha+s^2\cos^2\alpha\le1$，这些效果算子均为正。该等式确定线性通道，故张量恒等通道后也适用于任意辅助系统。$\|K\|=1$，所以前述[一次完整调用最优值](#ou-tft-rotation-one-call)给出两系统相同的精确风险 $(1-A)/2$ 与几何增益 $\sin\alpha$。
+
+**零共同项的精确实验。** 当 $B=0$，取一个独立符号 $L$，使 $\mathbb E_hL=hA$；测输入的 $X$ 得 $r$，输出 $t=rL$，再制备 $\lvert t_b\rangle$。其效果算子恰为 $(I+thAX)/2$，因此也在保留辅助系统时模拟原通道。反向用 $+X$ 探针即可读出 $L$。逐次替换新鲜调用，任意有限预算、辅助系统与自适应策略便都精确等价于独立 $L$ 抽样。在 $\alpha=\pi/2$ 处，所有 $s$ 都有 $B=0,A=\mu$，一次与两次直角系统的完整实验由此等价。
+
+对 $s=0$ 的两次直角系统，上述等价在每个 $\alpha$ 都成立。两个符号中，$++$ 的两假设概率之差为 $A$，$--$ 为 $-A$，两个异号字符串的差都为零。因此总变差为 $A$，包括相等似然时的随机决定，所有允许策略的两次最优风险恰为
+
+$$
+R_{2,\mathrm{two\ right}}^*=\frac{1-A}{2}.
+$$
+
+**两次调用的严格分离。** 对 $s\ne0$，先送入 $+X$，得到 $r$；第二次送入纯态 $\rho_r=(I+(X+rBZ)/\sqrt{1+B^2})/2$，得到 $t$，并猜 $h=t$。由
+
+$$
+\mathbb E_h r=hA,\qquad
+\mathbb E_h[t\mid r]=\frac{hA+rB^2}{\sqrt{1+B^2}},\qquad
+\mathbb E_h t=hA\sqrt{1+B^2}
+$$
+
+可得该策略在两个假设下的错误率都为
+
+$$
+R_{2,\mathrm{feedback}}=\frac{1-A\sqrt{1+B^2}}2
+<R_{2,\mathrm{two\ right}}^*
+\qquad(A>0,\ B\ne0).
+$$
+
+这个值还在以下受限类中最优：每次重新制备单比特输入，不保留量子系统，两次之间只用第一次的经典符号反馈，允许经典随机化。为证明上界，设第一次坐标为 $x,z$，分支 $r$ 上第二次坐标为 $x_r,z_r$，各满足坐标平方和不超过一。联合概率差是
+
+$$
+P_+(r,t)-P_-(r,t)
+=\frac A2\left[rx+t\bigl((1+rBz)x_r+rBxz_r\bigr)\right].
+$$
+
+令 $w_r=(1+rBz)x_r+rBxz_r$。对 $t$ 求绝对值和后，分支 $r$ 的总变差贡献为 $A\max(|x|,|w_r|)/2$。Cauchy–Schwarz 给出
+
+$$
+|w_r|\le\sqrt{(1+rBz)^2+B^2x^2}
+\le\sqrt{1+B^2+2rBz}=:Q_r.
+$$
+
+同时 $Q_r^2-x^2\ge(B+rz)^2\ge0$。因此总变差不超过 $A(Q_++Q_-)/2\le A\sqrt{1+B^2}$，最后一步是平方根的凹性。前述策略取 $x=1,z=0$、$x_r=1/\sqrt{1+B^2}$、$z_r=rB/\sqrt{1+B^2}$ 达到此界。随机化是这些实验的混合，读取相互正交输出后的额外处理也不能增大总变差。
+
+**并行纠缠输入与最优值的范围。** 受限类的最优值并非一般两次最优值。选择 Pauli 坐标的计算基，令 $\lvert\Phi^+\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2$，并让已知 Hadamard 算子 $H$ 交换 $X,Z$。把 $(I\otimes H)\lvert\Phi^+\rangle$ 的两个输入分别送入两次独立调用。单比特均值为零，且
+
+$$
+\langle X\otimes X\rangle=\langle Z\otimes Z\rangle=0,\qquad
+\langle X\otimes Z\rangle=\langle Z\otimes X\rangle=1.
+$$
+
+由效果算子的张量积，两个输出符号满足
+
+$$
+P_h(t_1,t_2)=\frac{1+2hABt_1t_2}{4},\qquad
+R_{2,\mathrm{entangled}}=\frac{1-2A|B|}{2},
+$$
+
+其中 $B\ne0$ 时猜测为 $h=\operatorname{sgn}(B)t_1t_2$，$B=0$ 时随机猜测；$2A|B|\le A^2+B^2\le1$ 保证概率合法。对 $A>0$，它恰在 $B^2>1/3$ 时严格优于上述受限类最优值。例如 $\mu=1,s=9/10,\alpha=\pi/4$ 时，纠缠策略风险为 $1/20$，受限类最优风险为 $(1-\sqrt{281}/20)/2>1/20$。这里比较的是一个明确的并行纠缠输入与已定义的反馈类；一次直角系统允许任意量子记忆的两次全局最优值仍未由这些计算确定。
+
+最后，共同输入退相干 $\rho\mapsto(\rho+X\rho X)/2$ 保留 $X$、消去 $Z$，故能从一次直角通道模拟 $B=0$ 的两次直角通道，且保持任意调用预算。严格的两次风险差排除了在每个调用预算下都成立的反向模拟。已知输入、输出坐标旋转也不能消去该分离：两假设 Bloch 矩阵的中点与半差的 Frobenius 范数分别为 $|B|$ 与 $A$，在这些旋转下不变，策略可随坐标一同旋转。
+
+在 $s=0$ 或 $\alpha=\pi/2$ 处，$B=0$，严格改进消失；$\mu=0$ 时两假设相同，所有风险均为 $1/2$。若把通道公式延至 $\alpha=0,\pi$，则 $A=0$，同样没有奇偶信号，而前述非退化最短大圆弧条件已不适用。令 $\Delta=\alpha-\pi/2$，固定 $s$，反馈策略相对两次直角最优值的精确改进及其局部展开是
+
+$$
+\frac A2\left(\sqrt{1+B^2}-1\right)
+=\frac{\mu s^2}{4}\Delta^2+O(\mu\Delta^4).
+$$
+
+可选算术输入是[单素数相位制备](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)的 $\mu(T)=|c_p(T)|\sim\log p/(\sqrt p\log T)$，其临界线输入由冻结经典 RH 定理 [@thm-ou-ch03-imported-rh] 提供。固定满足 $s\ne0$、$\alpha\ne\pi/2$ 的参数时，上述改进因此渐近于 $[\sin\alpha(\sqrt{1+s^2\cos^2\alpha}-1)/2]\log p/(\sqrt p\log T)$。这些风险在已知标定偏置下计完整调用；[素数相位预算定理](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem)另计制备成本。
+
 ## 固定一次增益时的完整信息次序 {#ou-tft-rotation-fixed-gain-order}
 
 `MODEL / ARGUED` 在上述四分之一转角、已知轴与新鲜隐藏掩码模型中，一次最优对比度相同的两个几何仍可携带不同的完整统计信息。固定输入偏置 $\mu$，记
@@ -509,3 +623,173 @@ $$
 [增长素数集的标定](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration)与[截断分数制备](appendix-a-ordered-mark-native-optimum.md#ou-ordered-clipped-prime-calibration)也可提供各自的 $\mu$。这些是选择输入偏置的方式；RH 的零点相位标定与隐藏相关奇偶制备各按原前提使用。几何恒等式只用了所列旋转及轴内积，不从标定或相关性推出。
 
 对于固定的探针和有向分析轴，设 $\eta$ 是测量均值的绝对误差上界。两清洁均值相距 $2\mu|q\,m\cdot Kv|$，所以两误差区间严格分离的充要条件是 $\eta<\mu|q\,m\cdot Kv|$。最优标定把右侧提高到 $\mu G$；这是均值读数的误差余量，有限样本抽样风险仍由对应实验给出。若误差来自球面方向不确定性或坐标盒误差，应采用[球冠与坐标盒分离](appendix-g-spherical-cap-box-distance.md)的误差模型计算有效余量。读数方向、轴角标定、隐藏资源和完整调用接口共同确定可用信息。
+
+## 稳健素数相位权重与逐记录敏感度 {#ou-tft-rotation-robust-prime-phase}
+
+`MODEL / ARGUED` 上面的截断标定使用了一个特定的余弦分数。现在允许每个素数都有未知但固定的相位框架，并分别确定固定偏移的极小极大权重与逐记录相位误差的尺度。以下对数均为自然对数，且 $T$ 足够大。置
+
+$$
+Y=\left\lfloor\frac{\sqrt T}{\log T}\right\rfloor,
+\qquad w_p=\frac{\log p}{\sqrt p},
+\qquad a_T=\frac{T}{2\pi N(T)},
+\qquad \sum_{p\le Y}(c_p^2+s_p^2)=2.
+$$
+
+系数为实数，先于偏移选定。$N(T)$ 按解析重数计入 $0<\gamma\le T$ 的正零点纵坐标，$\mathbb E_T$ 为其等权平均。固定已知半径 $0\le\eta<\pi/2$；下文渐近保证均固定 $\eta$。令偏移 $\delta_p$ 在每条新记录中保持固定、在两个假设之间共用，并满足 $|\delta_p|\le\eta$。对零点纵坐标 $\gamma$，定义
+
+$$
+X=\sum_{p\le Y}\bigl[c_p\cos(\gamma\log p+\delta_p)+s_p\sin(\gamma\log p+\delta_p)\bigr].
+$$
+
+写成 $A_p=(c_p-i s_p)e^{i\delta_p}$ 与 $Z=\sum_{p\le Y}A_p e^{i\gamma\log p}$，则 $X=\Re Z$，且 $|A_p|^2=c_p^2+s_p^2$。冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh] 提供临界线相位。[此前截断分数证明](appendix-a-ordered-mark-native-optimum.md#ou-ordered-clipped-prime-calibration)从 [C.1 尖截断陆道和](appendix-c.md#尖截断的陆道和)导出既约有理数估计：对既约正整数比 $x=A/B>1$、$x\le T$，有
+
+$$
+\mathbb E_Te^{i\gamma\log x}
+=-a_T\frac{\Lambda(x)}{\sqrt x}
++O\!\left(\frac{\sqrt{AB}\,\log^2(3T)}{N(T)}\right),
+$$
+
+这里 $\Lambda(x)$ 除整数素数幂外均为零；当 $x=1$ 时平均精确等于 $1$，当 $x<1$ 时取共轭。由于
+
+$$
+\sum_{p\le Y}|A_p|\sqrt p
+\le\sqrt{2\sum_{p\le Y}p}=O(Y),
+$$
+
+第一矩在系数和偏移上是一致的：
+
+$$
+\begin{aligned}
+\mathbb E_TX
+&=-a_T\sum_{p\le Y}w_p(c_p\cos\delta_p+s_p\sin\delta_p)
++O\!\left(\frac{Y\log^2T}{N(T)}\right)\\
+&=-a_T\sum_{p\le Y}w_p(c_p\cos\delta_p+s_p\sin\delta_p)
++O(T^{-1/2}).
+\end{aligned}
+$$
+
+第二矩使用 $X^2=(\Re Z^2+|Z|^2)/2$。$|Z|^2$ 的对角项为 $\sum|A_p|^2=2$。$Z^2$ 中的 $p^2$ 项的主项总和为 $O(a_T)$，因为 $\sum|A_p|^2(\log p)/p$ 有界；不同素数的乘积 $pq$ 与比值 $p/q$ 都由唯一分解而非共振。取倒数后，所有待估频率均不超过 $Y^2\le T$。所有非恒定项（含 $p^2$ 项）的统一误差由
+
+$$
+C\frac{\bigl(\sum_{p\le Y}|A_p|\sqrt p\bigr)^2\log^2T}{N(T)}
+=O\!\left(\frac{Y^2\log T}{T}\right)=O(1/\log T)
+$$
+
+控制。因此，对每个归一化系数选择和每个允许的固定偏移框架，均有
+
+$$
+\mathbb E_TX^2=1+O(1/\log T).
+$$
+
+这里也用了 $N(T)\sim T\log T/(2\pi)$ 与 $a_T=1/\log T+O(1/\log^2T)$。两个矩的误差常数实际上对所有实固定偏移一致；半径限制在下面的博弈才起作用。推导恰使用 RH 的相位输入与此前 C.1 的估计，并没有声称零点相位彼此独立。
+
+[前面的梅滕斯计算](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration)给出 $2\|w\|_2^2=(\log Y)^2+O(\log Y)$；结合 $\log Y=\tfrac12\log T-\log\log T+o(1)$，有 $a_T\sqrt2\,\|w\|_2\to1/2$。若偏移已知，柯西--施瓦茨不等式表明，主导有符号漂移在
+
+$$
+(c_p,s_p)=\frac{\sqrt2\,w_p}{\|w\|_2}(\cos\delta_p,\sin\delta_p)
+$$
+
+处达到最大；所得 $-\mathbb E_TX$ 的最大值为 $1/2+o(1)$。若固定偏移未知，记主导正漂移
+
+$$
+D(c,s;\delta)=a_T\sum w_p(c_p\cos\delta_p+s_p\sin\delta_p).
+$$
+
+取匹配的正余弦权重
+
+$$
+c_p=\frac{\sqrt2\,w_p}{\|w\|_2},\qquad s_p=0,
+$$
+
+则对所有偏移都有 $D\ge a_T\cos\eta\sqrt2\,\|w\|_2$，故得到 $\cos\eta/2+o(1)$。反过来，对所有素数分别取两个允许的共同框架 $\delta_p=+\eta$ 与 $\delta_p=-\eta$，再对这两个漂移取平均，得到
+
+$$
+a_T\cos\eta\sum w_pc_p\le a_T\cos\eta\sqrt2\,\|w\|_2.
+$$
+
+所以
+
+$$
+\max_{\sum(c_p^2+s_p^2)=2}\ \min_{|\delta_p|\le\eta}[-\mathbb E_TX]
+=\frac{\cos\eta}{2}+o(1).
+$$
+
+这是固定偏移博弈的锐极小极大结论：同一个未知框架在两个假设下以及每条新记录中都保持不变。它不描述逐记录变化的相位噪声。
+
+若只保留两个矩，还可复用[前面的二点分布引理](appendix-a-ordered-mark-native-optimum.md#ou-ordered-clipped-prime-calibration)。写 $m=\mathbb E_TX<0$、$v^2=\mathbb E_TX^2$。取 $\alpha=-2m/v^2$，奇的有界标定器 $g(X)=\operatorname{clip}_{[-1,1]}(\alpha X)$ 满足
+
+$$
+\mathbb Eg(X)\le\alpha m+\frac{\alpha^2v^2}{4}=-\frac{m^2}{v^2}.
+$$
+
+仅凭这两个矩，该界不能改进：令概率 $m^2/v^2$ 的质量位于 $v^2/m$，其余质量位于 $0$。任何奇函数 $|g|\le1$ 的均值绝对值都至多为 $m^2/v^2$，上面的截断恰好达到它。对任意系数选择，都能找到允许的偏移使 $|m|\le\cos\eta/2+o(1)$。确实，若沿共同路径 $\delta_p=t$、$-\eta\le t\le\eta$ 的实际均值变号，连续性给出零均值；否则按需要反转分数方向，使 $-m$ 非负，再对两端均值取平均，并用同一柯西--施瓦茨上界。若 $m=0$，在 $\pm v$ 放置等量质量使每个奇标定器的均值为零；$m>0$ 则反转方向。结合 $v^2=1+o(1)$，这给出抽象“仅凭矩”信息博弈的上界 $\cos^2\eta/4+o(1)$；下面的匹配截断达到同一保证。这里的最坏分布遍历具有指定两矩的一般实数概率律，不声称实际零点经验分布达到它，也不决定该经验分布上的最优截断分数。
+
+对匹配权重，取
+
+$$
+f_\eta=\operatorname{clip}_{[-1,1]}(\cos\eta\,X).
+$$
+
+逐点不等式 $|\operatorname{clip}_{[-1,1]}u-u|\le u^2/4$ 与前面的矩估计给出，对固定偏移一致成立的
+
+$$
+\mathbb E_Tf_\eta
+\le\cos\eta\,\mathbb E_TX+\frac{\cos^2\eta}{4}\mathbb E_TX^2
+\le-\frac{\cos^2\eta}{4}+o(1).
+$$
+
+同时把每个相位平移 $\pi$ 会将 $X$ 和 $f_\eta$ 同时变号，因此制备仍对哈尔测度平衡。沿用前面标定中的奇偶掩码和正向四分之一转 $j$ 读出，令
+
+$$
+\Pr(\tau=1\mid\gamma,h)=\frac{1+h f_\eta}{2}.
+$$
+
+每次试验独立重抽零点、作一次上述伯努利制备，并抽取两个相互独立且独立于零点、$h$ 和 $\tau$ 的公平掩码，置 $\epsilon_3=\tau\epsilon_1\epsilon_2$。零点、奇偶标签与控制记录保持隐藏，每次仅提供完整普通调用。固定框架在两个假设之间共用，并且均值符号由上式可知。记 $\mu=-\mathbb E_Tf_\eta>0$，则对充分大的 $T$，一致有 $\mu\ge\cos^2\eta/8$。把已知负号重标记后，正向 $j$ 读数的均值为 $h\mu$。对 $n$ 次新鲜完整调用作多数表决，Hoeffding 界给出
+
+$$
+\Pr(\text{多数表决错误})
+\le e^{-n\mu^2/2}
+\le\exp\!\left[-\frac{n\cos^4\eta}{128}\right].
+$$
+
+对固定目标风险 $r\in(0,1/2)$，取 $n\ge\lceil128\cos^{-4}\eta\log(1/r)\rceil$ 即可，因此只需 $O_{\eta,r}(1)$ 次新鲜完整调用。这个判决只需均值的共同符号与下界，无须知道偏移所决定的精确 $\mu$。每次制备仍需计算 $\pi(Y)\sim2\sqrt T/(\log T)^2$ 个素数相位，并承担相位精度、零点抽样和控制资源的成本。
+
+逐记录相位误差改变了量词。把原始分数看成完整环面 $(\mathbb R/2\pi\mathbb Z)^{\pi(Y)}$ 上的函数 $X(\theta)=\sum[c_p\cos(\theta_p+\delta_p)+s_p\sin(\theta_p+\delta_p)]$，其精确模数为
+
+$$
+W_T(\varepsilon):=\sup_{\theta,\,|e_p|\le\varepsilon}
+|X(\theta+e)-X(\theta)|
+=2\sin(\varepsilon/2)\sum_{p\le Y}\sqrt{c_p^2+s_p^2},
+\qquad 0\le\varepsilon\le\pi.
+$$
+
+确实，把每项写成 $r_p\cos(\theta_p-\phi_p)$，余弦差恒等式给出 $|\Delta_p|\le2r_p\sin(\varepsilon/2)$。对每个坐标取 $e_p=\varepsilon$，再选择中点相位使所有正弦因子同时为 $+1$ 或同时为 $-1$，即可达到等号；零系数不影响它。特别地，对坐标最大范数的最优全局 Lipschitz 常数恰为 $\sum r_p$。对匹配的正余弦权重，素数定理给出 $\vartheta(u):=\sum_{p\le u}\log p\sim u$，分部求和得到
+
+$$
+\sum_{p\le Y}\frac{\log p}{\sqrt p}
+=\frac{\vartheta(Y)}{\sqrt Y}+\frac12\int_2^Y\frac{\vartheta(u)}{u^{3/2}}\,du
+\sim2\sqrt Y.
+$$
+
+结合 $\|w\|_2\sim\log Y/\sqrt2$，从而
+
+$$
+\sum_{p\le Y}c_p\sim\frac{4\sqrt Y}{\log Y},
+\qquad
+W_T(\varepsilon)=\frac{8\sqrt Y}{\log Y}(1+o(1))\sin(\varepsilon/2).
+$$
+
+由于在 $[0,\pi]$ 上 $\varepsilon/\pi\le\sin(\varepsilon/2)\le\varepsilon/2$，原始模数趋于零当且仅当 $\varepsilon=o(\log Y/\sqrt Y)$；换成 $T$，其阶为 $\log^{3/2}T/T^{1/4}$。给定固定原始分数容差 $\rho>0$，对充分大的 $T$，条件 $W_T(\varepsilon)\le\rho$ 的精确阈值为
+
+$$
+\varepsilon\le2\arcsin\!\left(\frac{\rho}{2\sum_{p\le Y}c_p}\right)
+=\frac{\rho\log Y}{4\sqrt Y}(1+o(1)).
+$$
+
+截断标量映射 $x\mapsto\operatorname{clip}_{[-1,1]}(\cos\eta\,x)$ 的 Lipschitz 常数为 $\cos\eta$。所以，即使扰动逐记录变化，分数之差也逐点不超过 $B_T:=\cos\eta\,W_T(\varepsilon)$，均值最多损失 $B_T$。若每次都使用同一个零点确定函数作为扰动，且保留独立新鲜的制备随机性，试验仍独立同分布。若扰动还依赖 $h$ 或过去记录，就不能声称独立同分布；只要每次仍按所述规则新鲜抽取零点、制备奇偶并抽取公平掩码，统一逐点界保证重标记后的有向读数 $U_k\in\{\pm1\}$ 满足
+
+$$
+h\,\mathbb E[U_k\mid\mathcal F_{k-1},h]\ge\mu-B_T\ge b>0,
+$$
+
+其中 $\mathcal F_{k-1}$ 表示此前的试验历史。此时条件 Hoeffding 界仍给出 $\Pr(\text{多数表决错误})\le e^{-nb^2/2}$。例如 $B_T\le\cos^2\eta/16$ 时可取 $b=\cos^2\eta/16$。这些样本界依赖新鲜制备；没有该条件均值控制，就不能据此声称多数表决风险。完整环面上的必要误差尺度只针对原始分数，不断言实际零点样本上的必要尺度或截断分数的最优敏感度。
