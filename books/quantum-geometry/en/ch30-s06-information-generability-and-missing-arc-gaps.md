@@ -497,7 +497,7 @@ Classes I and II illustrate degeneration when only one half-arc or only coaxial 
 
 In the fourth card's conjugate-arc view, the spindle narrows around a chord of fixed length $2$ in the lab's unscaled coordinates. Its sagitta is $S=S_0R$, where $S_0=\sqrt{2}-1$ and $R=2\nu/(1+\nu^2)$ for $0\le\nu\le1$. The station readout $\widetilde V=R^3$ cubes the dimensionless waist-radius ratio. The display samples the surface into a finite mesh, hides the body mesh when $S\le0.004$, and uses a parabolic profile for the arc drawing when $S<10^{-4}$. [Lab source](https://github.com/the-omega-institute/trureturing-books/blob/ecbd7543947cd329536fe7a99ba794e857ce251b/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L886-L932)
 
-For $0<S\le S_0$, put $a=(1+S^2)/(2S)$ and $b=(1-S^2)/(2S)=a-S$. Revolving the ideal circular arc around the chord gives a disk of radius $h(x)=\sqrt{a^2-x^2}-b$ at each $|x|\le1$. Expand $h^2$ and use $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$ to obtain the volume
+**Volume of the ideal circular-arc solid** (manual derivation). For $0<S\le S_0$, put $a=(1+S^2)/(2S)$ and $b=(1-S^2)/(2S)=a-S$. Revolving the ideal circular arc around the chord gives a disk of radius $h(x)=\sqrt{a^2-x^2}-b$ at each $|x|\le1$. Expand $h^2$ and use $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$ to obtain the volume
 
 $$
 V(S)=\pi\int_{-1}^1 h(x)^2\,dx

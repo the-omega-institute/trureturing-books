@@ -497,7 +497,7 @@ $$
 
 第四张卡切到共轭弧模式时，纺锤越缩越细，轴上的弦长始终为 $2$（按渲染缩放前的坐标）。弧高为 $S=S_0R$，其中 $S_0=\sqrt{2}-1$，$R=2\nu/(1+\nu^2)$，$0\le\nu\le1$。各站显示的 $\widetilde V=R^3$ 是无量纲的腰半径比的立方。舞台用有限网格画出旋转体，$S\le 0.004$ 时隐去体网格，$S<10^{-4}$ 时以抛物线剖面近似弧线。[实验源码](https://github.com/the-omega-institute/trureturing-books/blob/ecbd7543947cd329536fe7a99ba794e857ce251b/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L886-L932)
 
-在 $0<S\le S_0$ 时，令 $a=(1+S^2)/(2S)$、$b=(1-S^2)/(2S)=a-S$。理想圆弧绕弦旋转，在 $|x|\le1$ 处切出的圆盘半径为 $h(x)=\sqrt{a^2-x^2}-b$。展开 $h^2$，用 $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$，得到体积
+**理想圆弧旋转体的体积**（手工推导）。 在 $0<S\le S_0$ 时，令 $a=(1+S^2)/(2S)$、$b=(1-S^2)/(2S)=a-S$。理想圆弧绕弦旋转，在 $|x|\le1$ 处切出的圆盘半径为 $h(x)=\sqrt{a^2-x^2}-b$。展开 $h^2$，用 $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$，得到体积
 
 $$
 V(S)=\pi\int_{-1}^1 h(x)^2\,dx
