@@ -420,6 +420,74 @@ $$
 
 This compares the same actual routes and two ordinary calls under different hidden native frame laws. The larger leading coefficient for $V_4$ includes marginal axis information; uniform $T$ erases that information exactly from a single call.
 
+## Two-call risk with a native coordinate reference axis {#ou-body-native-coordinate-reference-risk}
+
+`MODEL / ARGUED` Fix known unit axes $u=-e_z$ and $v=(X,Y,Z)$, and put $\kappa=-Z$. Retain $w,a\ge0$, $w^2+a^2=1$, equal priors and the access restrictions of the [two ordinary calls model](#ou-body-shared-frame-ordinary-pair). The hidden frame is uniform on $T$, independent of the hypothesis and incoming memory, with no correlated side information. Allow either definite call order chosen in advance, arbitrary ancillas, quantum memory and interposed instruments retaining every outcome. Write $R_T^*$ for the optimal risk and $D_T^*=1-2R_T^*$ for the optimal output half trace distance. Then exactly
+
+$$
+p=1-(w^2+a^2\kappa)^2,\qquad
+p\le D_T^*\le\min\{1,p+2wa^3|XY|\}.
+$$
+
+To derive the bound, write $R=D_sC^\ell$, choosing the three cyclic shifts and the four sign assignments with $s_xs_ys_z=1$ independently and uniformly. Put $r=Ru,t=Rv$, and index the shifts by $(i,j,k)=(x,y,z),(y,z,x),(z,x,y)$. Each $r=\epsilon e_i$ ($\epsilon=\pm1$) has probability $1/6$. Conditional on it, $s_i=-\epsilon$ and the two remaining sign assignments are equiprobable with $s_js_k=-\epsilon$, so
+
+$$
+\begin{aligned}
+t_i&=\kappa\epsilon,\qquad t_j^2=X^2,\qquad t_k^2=Y^2,\\
+\mathbb E[t_j\mid r]&=\mathbb E[t_k\mid r]=0,\qquad
+\mathbb E[t_jt_k\mid r]=-\epsilon XY.
+\end{aligned}
+$$
+
+Retain $\mathcal P_i=\mathcal P_{e_i}$ and $\mathcal L_i=\mathcal L_{e_i}$, and define
+
+$$
+A_i=X^2\mathcal P_j+Y^2\mathcal P_k-(X^2+Y^2)\mathcal P_i,\qquad
+Q_{jk}(H)=\sigma_jH\sigma_k+\sigma_kH\sigma_j.
+$$
+
+Expanding Pauli conjugation and using these conditional moments gives
+
+$$
+\begin{aligned}
+\mathbb E[\mathcal P_t-\mathcal P_r\mid r]&=A_i-\epsilon XYQ_{jk},\\
+\mathbb E[\mathcal L_t-\mathcal L_r\mid r]&=(\kappa-1)\epsilon\mathcal L_i.
+\end{aligned}
+$$
+
+For reference-first order, $\Delta_{\mathcal M}=\mathbb E[(\mathcal C_t-\mathcal C_r)\mathcal M\mathcal C_r]$. Equality of the one-call averages removes the identity part of $\mathcal C_r$. Substituting $\mathcal P_r=\mathcal P_i$ and $\mathcal L_r=\epsilon\mathcal L_i$ and averaging $\epsilon$ gives exactly
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}=\frac13\sum_i\bigl\{&
+a^4A_i\mathcal M\mathcal P_i-w^2a^2(1-\kappa)\mathcal L_i\mathcal M\mathcal L_i\\
+&-wa^3XYQ_{jk}\mathcal M\mathcal L_i\bigr\}.
+\end{aligned}
+$$
+
+The other cubic term is $wa^3\mathbb E[(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal P_r]$; its single factor of $\epsilon$ makes it vanish. For test-first order, exchange the left and right operators within each product, giving $\mathcal P_i\mathcal M A_i$, $\mathcal L_i\mathcal M\mathcal L_i$ and $\mathcal L_i\mathcal M Q_{jk}$, respectively, with the same coefficients.
+
+Since $A_i=X^2(\mathcal P_j-\mathcal P_i)+Y^2(\mathcal P_k-\mathcal P_i)$, we have $\|A_i\|_\diamond\le2(1-\kappa^2)$. Also $Q_{jk}=\mathcal P_{(e_j+e_k)/\sqrt2}-\mathcal P_{(e_j-e_k)/\sqrt2}$, so $\|Q_{jk}\|_\diamond\le2$. Together with $\|\mathcal L_i\|_\diamond\le2$ and $\|\mathcal M\|_\diamond=1$, both orders satisfy
+
+$$
+\begin{aligned}
+\|\Delta_{\mathcal M}\|_\diamond
+&\le2a^4(1-\kappa^2)+4w^2a^2(1-\kappa)+4wa^3|XY|\\
+&=2p+4wa^3|XY|.
+\end{aligned}
+$$
+
+This bound is stable over arbitrary ancillary inputs. Known swaps and all instrument feedback belong to the fixed CPTP map $\mathcal M$, so it bounds every allowed strategy. Pointwise singlet comparison supplies the lower bound $p$, proving the stated interval. If $XY=0$ or $wa=0$, then exactly $D_T^*=p$ and $R_T^*=R_H^*=(1-p)/2$, at all angles, including $\kappa=\pm1$ and the model endpoints.
+
+For the [actual matched waist branch calibrated by classical RH and Cayley](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative), the [fixed source mounting calculation in the next section](#ou-body-native-equivalent-marginals) gives $u=-e_z$, $X/g\to-\sqrt2/24$ and $Y\to1$, where $g=\gamma^{-2}$. The same source branch has $a=(\sqrt2/384)g^2+O(g^3)$. The risk interval above and the exact Haar value give
+
+$$
+0\le R_H^*(\gamma)-R_T^*(\gamma)\le wa^3|XY|
+=\left(\frac1{6\cdot384^3}+o(1)\right)\gamma^{-14}.
+$$
+
+Here $w\to1$, and the coefficient is $(\sqrt2/384)^3(\sqrt2/24)=1/(6\cdot384^3)$. This sharpens the earlier $O(a^3)=O(\gamma^{-12})$ risk-gap upper bound to $O(\gamma^{-14})$. The actual branch has $XY\ne0$ at sufficiently large heights; whether its exact finite-height risk still equals the Haar optimum remains open.
+
 ## Native shared-frame gain with identical marginal channels {#ou-body-native-equivalent-marginals}
 
 `MODEL / ARGUED` Can a native law hide each route's one-call label exactly while strengthening the shared-frame signal? The nuclear norm of a three-by-three matrix determines the answer to leading order. The formula below covers this page's one-reference, one-test experiment. A three-point native law attains the global leading bound with a mounting calibrated to each pair; the fixed source mounting also permits exact marginal equality and a strict leading gain.
