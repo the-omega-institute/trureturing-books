@@ -1972,11 +1972,12 @@ def verify_eraser_shots():
     assert visibility*coherence*reference*delta.sin() > margin
     echoes = floor_certified(arb.pi()/(4*delta)+arb(1)/2)
     assert echoes == 120
-    for name, gain, trials in (("shared", arb(1), 5), ("independent", coherence**(2*echoes), 19)):
+    for name, gain, trials in (("Same zero within each pair", arb(1), 5),
+                               ("Independent zero on every traversal", coherence**(2*echoes), 19)):
         contrast = visibility*gain*reference*(2*echoes*delta).sin()
         risk = majority_error(trials, contrast)
         assert risk < threshold
-        print(name, "zero per traversal pair:", echoes, "echoes per trial,",
+        print(name, echoes, "echoes per trial,",
               trials, "trials, error envelope", risk.str(14))
 
 
