@@ -1229,6 +1229,148 @@ def verify_coherent_queries(p_two, p_lower):
     print("Four-call mean only, prime-weighted supremal residue gap:", weighted.str(16))
 
 
+def verify_axis_drift(p_two, p_lower):
+    """Compare pairwise angle promises, native axes and four-call weights."""
+    from itertools import combinations_with_replacement
+
+    lo, hi = Fraction(1, 5), Fraction(1, 2)
+
+    def pair_extrema(t):
+        u = Fraction(7)/(8+5*t) if t > 0 else Fraction(0)
+        corners = [y-u*(1-y)*d for y in (lo, hi) for d in (t, 1)]
+        return min(corners), max(corners)
+
+    assert pair_extrema(1) == (Fraction(-3, 13), Fraction(3, 13))
+    assert pair_extrema(hi) == (Fraction(-1, 3), Fraction(1, 3))
+    assert pair_extrema(0) == (lo, hi)
+    assert Fraction(1, 2)**7 < Fraction(1, 100) < Fraction(1, 2)**6
+
+    # Each four-call amplitude is affine separately in the two dot products.
+    # At each rectangular corner it is a quadratic in the common fidelity.
+    def four_call_extrema(mean, correlation):
+        values = []
+        for d, e in combinations_with_replacement((hi, 1), 2):
+            quadratic = 1+mean*(d+e)+correlation*d*e
+            linear = -mean*(d+e)-2*correlation*d*e
+            constant = correlation*d*e
+            vertex = -linear/(2*quadratic)
+            for y in (lo, hi, vertex):
+                if lo <= y <= hi:
+                    values.append((quadratic*y+linear)*y+constant)
+        return min(values), max(values)
+
+    assert four_call_extrema(Fraction(191, 329), Fraction(89, 329)) == (
+        Fraction(-9, 329), Fraction(641, 5264))
+    assert four_call_extrema(Fraction(45, 62), Fraction(14, 31)) == (
+        Fraction(-4337, 142352), Fraction(3, 31))
+    assert Fraction(9, 961) < Fraction(1, 100) < Fraction(641, 5264)**2
+    body_axes = {tuple((1 if q[0] > 0 else -1)*x for x in q[1:])
+                 for q in native_seed_outputs() if abs(q[0]) == 1}
+    assert len(body_axes) == 8
+    dots = {Fraction(sum(x*y for x, y in zip(u, v)), 3) for u in body_axes for v in body_axes}
+    assert dots == {-1, Fraction(-1, 3), Fraction(1, 3), 1}
+    # Unit lifts of the eight native massive outputs. Individual and
+    # pairwise squared fidelities can lose the sign of a triple overlap.
+    outputs = {tuple(Fraction((1 if q[0] > 0 else -1)*v, 2) for v in q)
+               for q in native_seed_outputs() if abs(q[0]) == 1}
+    q = (hi, hi, hi, hi)
+    r = (hi, hi, hi, -hi)
+    s = (hi, -hi, -hi, -hi)
+    assert {q, r, s} <= outputs
+    for u, composition in ((r, 0), (s, 1)):
+        dot = sum(x*y for x, y in zip(q, u))
+        cyclic = q[0]*u[0]*dot
+        scalar = q[0]*u[0]-sum(x*y for x, y in zip(q[1:], u[1:]))
+        assert q[0]**2 == u[0]**2 == dot**2 == Fraction(1, 4)
+        assert 1+2*cyclic-(q[0]**2+u[0]**2+dot**2) == (hi if u == r else 0)
+        assert scalar**2 == 4*q[0]**2*u[0]**2-4*cyclic+dot**2 == composition
+    assert (hi**2-lo**2)/(1-lo**2) == Fraction(7, 32)
+    assert arb("0.01001474788647") < p_two/9 < arb("0.01001474788648")
+    assert p_lower/9 > arb("0.00998835680")
+    print("At a 60-degree axis limit, calibrated four-call false acceptance:", Fraction(9, 961))
+    print("Two-call mean only, prime-weighted residue gap at this limit:", (p_two/9).str(16))
+
+
+def verify_path_handedness(p_two, p_lower):
+    """Compare a native word with its mirror using exact doubled quaternions."""
+    from collections import Counter, deque
+    from math import gcd
+
+    identity = (2, 0, 0, 0)
+
+    def canonical(q):
+        return q if next(x for x in q if x) > 0 else tuple(-x for x in q)
+
+    def multiply(q, r):
+        a, b, c, d = q
+        e, f, g, h = r
+        twice = (a*e-b*f-c*g-d*h, a*f+b*e+c*h-d*g,
+                 a*g-b*h+c*e+d*f, a*h+b*g-c*f+d*e)
+        assert all(x % 2 == 0 for x in twice)
+        return canonical(tuple(x//2 for x in twice))
+
+    letters = sorted({canonical(q) for q in native_seed_outputs() if abs(q[0]) == 1})
+    assert len(letters) == 8
+    def next_letters(last, min_dot):
+        return [q for q in letters if sum(x*y for x, y in zip(last[1:], q[1:])) >= min_dot]
+
+    def step(state, q):
+        _, forward, reverse = state
+        return q, multiply(q, forward), multiply(reverse, q)
+
+    def mismatch(state):
+        _, forward, reverse = state
+        return forward[0]**2 != reverse[0]**2
+
+    def count_words(length, min_dot):
+        paths = Counter((q, q, q) for q in letters)
+        for _ in range(1, length):
+            extended = Counter()
+            for state, weight in paths.items():
+                for q in next_letters(state[0], min_dot):
+                    extended[step(state, q)] += weight
+            paths = extended
+        return sum(paths.values()), sum(n for state, n in paths.items() if mismatch(state))
+
+    assert count_words(3, -3) == (512, 48)
+    assert count_words(3, -1) == (392, 48)
+    assert count_words(3, 1) == (128, 0)
+    assert count_words(4, 1) == (512, 48)
+    u, v, w = (1, 1, 1, 1), (1, 1, 1, -1), (1, 1, -1, -1)
+    state = (u, identity, identity)
+    for q in (u, v, v, w):
+        state = step(state, q)
+    assert state[1:] == (identity, (0, 2, 0, 0))
+
+    # The same graph tracks forward and reverse projective products of a
+    # Markov word. Equal indegrees certify stationarity of the uniform law.
+    start = (u, identity, identity)
+    distance = {start: 0}
+    indegrees = Counter()
+    todo = deque([start])
+    period = 0
+    while todo:
+        state = todo.popleft()
+        depth = distance[state]+1
+        for q in next_letters(state[0], 1):
+            target = step(state, q)
+            indegrees[target] += 1
+            if target not in distance:
+                distance[target] = depth
+                todo.append(target)
+            period = gcd(period, depth-distance[target])
+    assert len(distance) == 384 and set(indegrees.values()) == {4}
+    assert all((q, q, q) in distance for q in letters)
+    assert period == 1
+    differing = [s for s in distance if mismatch(s)]
+    assert len(differing) == 48
+    assert all({f[0]**2, r[0]**2} == {0, 4} for _, f, r in differing)
+    assert (arb("0.00563329568613") < p_two/16 < arb("0.00563329568615"))
+    assert p_lower/16 > arb("0.00561845070")
+    print("Native walk stationary forward/reverse mismatch:", Fraction(len(differing), len(distance)))
+    print("Prime-weighted stationary mean absolute error from the Gram record:", (p_two/16).str(16))
+
+
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
@@ -1317,6 +1459,8 @@ def verify_hidden_reset():
     verify_shared_calibration(weights, both_lower, pair_lower)
     verify_spectral_residue(p_two, both_lower)
     verify_coherent_queries(p_two, both_lower)
+    verify_axis_drift(p_two, both_lower)
+    verify_path_handedness(p_two, both_lower)
 
 
 if __name__ == "__main__":
