@@ -58,3 +58,19 @@ $$
 下界仍取 $H_2(y)=y[1+a\sin(2\pi k\log_2 y)]$、$H_1(y)=y$，其中 $a$ 为 $\min(k^{-1},\epsilon/\lambda_k)$ 的小常数倍。各复合段数的原始报告差至多为 $C_i a\|k\omega_i\|_{\mathbb R/\mathbb Z}$。饱和附近由单调性把差控制在 $1/m_i$ 的同阶缺陷。小常数保证所有报告都能共用中点，而标定差在固定相位处与 $a$ 同阶。对 $k$ 取上确界得到匹配下界。
 
 若至少一个 $\omega_i$ 无理，则 $\Delta(\epsilon)$ 随噪声趋零而趋零，故精确标定唯一。若全有理，则共同分母给出精确对数周期歧义。若已有丢番图下界 $\lambda_k\ge c k^{-1/d}$，优化上式给出 $\epsilon^{d/(d+1)}$。同时丢番图逼近给出匹配的通用下界，因为可取 $k\lesssim\epsilon^{-d/(d+1)}$ 且 $\lambda_k\lesssim\epsilon^{1/(d+1)}$。
+
+## 能否按噪声水平选择复合段数？ {#ou-observed-clock-adapted-repeat-counts}
+
+`ARGUED`。保留倍增报告，并读取一个二幂基准段数 $m_0$ 与 $d$ 个额外整数段数 $m_i$。允许段数随误差上界 $\epsilon$ 选择。取段数与 $\epsilon^{-1}$ 同阶，可使最坏标定误差达到 $\Theta(\epsilon^{d/(d+1)})$，且界的常数不随段数增大。若要求额外段数均为素数，则以经典黎曼猜想为输入，段数与 $\epsilon^{-2}\log^4(1/\epsilon)$ 同阶也达到相同误差。
+
+令 $c_i=m_i/m_0\in(1,2)$。两个相容标定的过渡函数仍记为 $G$。对未到上界的时间 $t\le 1-3M\epsilon$，把两个段数的查询取在同一个原始点 $H_1^{-1}(t/m_i)$，可得
+$$
+|G(t)-c_iG(t/c_i)|\le2M(1+c_i)\epsilon .
+$$
+这是因为将 $m_0$ 对应的不等式乘以 $c_i$ 后，两式都含同一个中间项 $m_iG(t/m_i)$。因此可对 $\widetilde\omega_i=\log_2 c_i$ 用上节的格覆盖推导，其误差常数只依赖于比值范围。
+
+取 $\theta=2^{1/(d+1)}$ 与目标移位 $\omega_i=\theta^i-1$。由 Eisenstein 判别法，$\theta$ 的次数为 $d+1$。非零整向量 $p$ 和整数 $r$ 给出的非零线性式 $p\cdot\omega-r$ 若绝对值至多一，其其余 $d$ 个共轭值至多为 $C\|p\|_\infty$。代数范数是非零整数，故该线性式的绝对值至少为 $c\|p\|_\infty^{-d}$。对任一 $k$，把 $k\omega_i$ 舍入为 $a_i$。在边长 $\lceil k^{1/d}\rceil+1$ 的整数盒内按 $p\cdot a\bmod k$ 分组，由两个同类点之差得到非零 $p$，使 $p\cdot a$ 被 $k$ 整除且 $\|p\|_\infty\le\lceil k^{1/d}\rceil$。代入代数范数界，得 $\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}\ge c' k^{-1/d}$。
+
+令 $m_0$ 是与 $A/\epsilon$ 同阶的二幂，并把 $m_0 2^{\omega_i}$ 舍入到最近整数。取 $A$ 足够大可使 $|\widetilde\omega_i-\omega_i|\le c_0\epsilon$，其中 $c_0$ 为足够小的固定常数。对 $k\le\epsilon^{-d/(d+1)}$，移位误差至多为 $k c_0\epsilon$，原同时逼近下界仍保留一半。更大的 $k$ 已由模度中的 $1/k$ 项控制。下界用同时逼近选择频率 $k$，再用上节的正弦扰动。由于 $m_0$ 为二幂，倍增与基准段数的报告都完全保持。额外段数的扰动界仍为 $C a\|k\widetilde\omega_i\|$，因为未饱和时 $m_i y\le1$，跨饱和的误差由 $y=1/m_i$ 控制。这给出同阶下界，且常数同样独立于段数。
+
+若额外段数取素数，使用经典黎曼猜想所给的 $|\psi(x)-x|=O(\sqrt x\log^2 x)$。不超过 $3x$ 的高次素数幂总权重为 $O(\sqrt x\log^2 x)$，由逐次幂计数得到。因此长度为足够大常数乘 $\sqrt x\log^2 x$ 的区间从 $x$ 向上必遇到素数。对每个 $x=m_0 2^{\omega_i}$ 作这一选择，对数移位为 $O(\log^2m_0/\sqrt{m_0})$。所给的二幂基准尺度使它仍不超过 $c_0\epsilon$，故保持上述误差界。 [条件切比雪夫估计](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
