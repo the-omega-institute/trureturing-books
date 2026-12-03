@@ -632,3 +632,158 @@ $$
 `ARGUED` 对每个输入，输出 $l x r^{-1}$ 在给定终点陪集内均匀。固定左右陪集及一个右旋子时，左旋子遍历四个标签就遍历整个终点陪集。商群上的位移概率为 $s_t,(1-s_t)/2,(1-s_t)/2$。因此转移矩阵 $K_t$ 的三个商群傅里叶乘子是 $1,4^{-t},4^{-t}$，每个陪集内的零和分量均被消去。正拍长上精确有 $K_tK_u=K_{t+u}$。特别地，整拍 $s_1=1/2$ 恢复均匀六十四门，两个 $s_{1/2}=2/3$ 的半拍给出完全相同的终点转移矩阵。
 
 在只读三个陪集的层面，$t\downarrow0$ 时转移趋于恒等，连续时间生成元的非对角元为 $(\log 4)/3$，对角元为 $-2(\log 4)/3$。在十二标签层面，正拍长无论多短，都在起点陪集内部均匀化，零时右极限是陪集平均投影。任一从十二维恒等矩阵连续出发的齐次有限状态马尔可夫半群，在有限时刻都是可逆的矩阵指数，而原整拍转移的秩只有三。这里的半拍由地址概率定义；把它与一次空间正交转向对应，仍需指定转向协议。
+
+## 半拍门与连续标记
+
+<a id="mirror-arc-half-tick-native-address-information"></a>
+
+**在[原生门的半拍细分](#mirror-arc-native-fractional-clock-gate-law)中，若左右三爻各自仍然均匀，两边的抽样至少要有多大关联？** `MODEL` 左右三爻地址分别记为 $L,R$，各自均匀取八个值。它们在两个非恒等陪集中的标签都是公平比特。要实现拍长 $t$ 的端点转移，两比特相等的概率必须为 $s_t=(1+2\cdot4^{-t})/3$。
+
+`ARGUED` 两个均匀边缘使同类的两格联合概率均为 $s_t/2$，异类的两格均为 $(1-s_t)/2$。由数据处理不等式，完整地址的互信息至少为
+
+$$
+I(L;R)\ \ge\ \log 2-h(s_t),\qquad h(s)=-s\log s-(1-s)\log(1-s).
+$$
+
+给定两端的陪集标签后，将各自的四个内部地址独立均匀抽取，便达到下界并实现所需的完整转移。整拍时关联可以为零，半拍时最小值为 $(5/3)\log2-\log3$，约 $0.0566$ 奈特。
+
+若把整拍切成 $n$ 个独立抽取新地址的等长小拍，完整左右地址序列的最小互信息是 $n[\log2-h(s_{1/n})]$。每小拍的最小值趋于 $\log2$，但一整拍内左右陪集不同的次数服从参数为 $n$ 与 $2(1-4^{-1/n})/3$ 的二项分布，趋于均值 $(2/3)\log4$ 的泊松分布。这两笔开销分别计量两端用多少关联来选门，以及沿途在三陪集之间实际改变了几次位置。
+
+<a id="mirror-arc-coherent-half-gates-memory-cut"></a>
+
+**把[两次半拍](#mirror-arc-native-fractional-clock-gate-law)改为相干操作，观察者在中点的一次记忆能改变末端读数吗？** `MODEL` 在每一步，用振幅 $\sqrt{p_{lr}}$ 制备地址控制，执行受控旋子门，再把控制投回同一制备。成功分支上，程序的未归一化算符为 $K_t=\sum p_{lr}U_{lr}$。于是两次半拍均成功的算符 $K_{1/2}^2$ 与一次整拍成功的算符 $K_1$ 完全相同。对任意输入，包括与外部参照纠缠的输入，两条路线有相同的保留概率与未归一化终态。
+
+`ARGUED` 从恒等程序出发，令 $|j\rangle$ 为每个陪集的归一化均匀叠加。第一次半拍成功后的未归一化向量为 $(2/3,1/6,1/6)/2$，模方为 $1/8$。在这三个基矢上，第二次半拍的矩阵对角元为 $2/3$，非对角元为 $1/6$，故每列模方为 $1/2$。若在两拍之间把陪集 $j$ 写进正交记忆态并忽略这一记录，三条分支的概率相加，两次投影均成功的概率是 $(1/8)(1/2)=1/16$。原先不作记录时，该概率为 $3/32$。
+
+更一般地，把 $|j\rangle$ 关联到单位记忆态 $|m_j\rangle$，不同记忆态间取同一实重叠 $\lambda$。对角贡献仍为 $1/16$，各干涉项乘以 $\lambda$，两次均成功的概率变成 $(2+\lambda)/32$。三态 Gram 矩阵的特征值为 $1+2\lambda,1-\lambda,1-\lambda$，所以全部 $-1/2\le\lambda\le1$ 都可实现。中间记录怎样区分路径，直接决定了整拍与两次半拍的等价性可以在哪个末端计数上被打破。
+
+<a id="mirror-arc-coherent-half-gate-clock-input-sign"></a>
+
+**在[两次相干半拍](#mirror-arc-coherent-half-gates-memory-cut)之间留下可区分的记录，末端成功计数总会减少吗？** `MODEL` 设 $A=K_{1/2}$。程序空间分成三块：十二标签的均匀叠加、三个陪集均匀态之间的二维零和子空间，以及各个陪集内的九维零和子空间。它们的正交投影分别记为 $\Pi_0,\Pi_1,\Pi_2$；$A$ 在其上的特征值分别为 $1,1/2,0$。实验只计两次控制投影都成功的试验。
+
+`ARGUED` 无中途记录时，成功效应为 $A^4$。若用正交记忆记录中途的陪集，记陪集投影为 $P_j$，则成功效应为 $A(\sum_j P_j A^2 P_j)A=A^2/2$，因为 $A^2$ 在每个归一化陪集均匀态上的对角读数均为 $1/2$。于是“无记录减去有记录”的概率差对应效应
+
+$$
+A^4-\tfrac12 A^2=\tfrac12\Pi_0-\tfrac1{16}\Pi_1.
+$$
+
+制备十二标签的均匀态时，成功概率从 $1$ 降至 $1/2$。制备陪集均匀态之间的任一归一化零和叠加时，则从 $1/16$ 升至 $1/8$。任意混合制备的概率差都落在 $[-1/16,1/2]$ 中，两端均可达到；旁置一份参照系统也保留这一区间。若三个记忆态间取相同实重叠 $\lambda$，对应概率差再乘以 $1-\lambda$。该界描述同一个末端成功计数对中间记录的响应。
+
+<a id="mirror-arc-frequent-marked-native-clock-paths"></a>
+
+**在[相干半拍](#mirror-arc-coherent-half-gates-memory-cut)实验中，把一拍分成越来越多的片段，并把每个片段的端点都记下来，最终会看到移动吗？** `MODEL` 从一个陪集的归一化均匀态出发，把整拍分成 $n$ 个等长的相干小拍。每步把地址控制投回初态，并把该步终点的陪集复制到新的正交记忆。仅保留全部控制投影都成功的试验。三个陪集上的每步振幅矩阵对角元为 $s=(1+2a)/3$，非对角元为 $u=(1-a)/3$，其中 $a=4^{-1/n}$。
+
+`ARGUED` 从每个陪集出发，该步保留概率都是 $d=s^2+2u^2=(1+2a^2)/3$。一条带记录的路径按各步矩阵元的模方相乘，整拍保留概率为
+
+$$
+d^n=\left(\frac{1+2\cdot16^{-1/n}}{3}\right)^n\longrightarrow 16^{-2/3}.
+$$
+
+在保留样本中，每步换陪集的概率都是 $p_n=2u^2/d$，与此前的记录无关，因而换陪集次数服从 $\mathrm{Binomial}(n,p_n)$。令 $\ell=\log4$，展开 $u=\ell/(3n)+O(n^{-2})$，得到
+
+$$
+\Pr(\text{至少换一次陪集}\mid\text{全部保留})
+=1-(1-p_n)^n\sim\frac{2\ell^2}{9n}.
+$$
+
+频繁的正交记录使保留路径在原陪集停留的概率趋于一，但整批试验仍只有上述比例保留。两项读数使用不同的分母，也分别检验了路径记录与控制投影。
+
+<a id="mirror-arc-native-clock-continuous-monitor-strength"></a>
+
+**在[逐步记录](#mirror-arc-frequent-marked-native-clock-paths)的实验中，每次只留下微弱印记，怎样从总保留数读出记录强度？** `MODEL` 在三个陪集均匀态张成的空间中，令 $P$ 为全均匀态的投影，$\ell=\log4$。长度为 $h$ 的相干门成功算符是 $K_h=\exp[-h\ell(I-P)]$。每次写入新的单位记忆态，不同陪集的记忆态间重叠均为 $e^{-\kappa h}$，$\kappa\ge0$。忽略记忆的操作为 $e^{-\kappa h}\mathrm{Id}+(1-e^{-\kappa h})\mathcal D$，其中 $\mathcal D$ 只保留陪集基底上的对角元。
+
+`ARGUED` 对固定总拍长取小步极限，有限矩阵每步的一阶展开给出未归一化成功态 $X$ 的方程
+
+$$
+X'=-\ell\{I-P,X\}+\kappa(\mathcal D X-X).
+$$
+
+这里 $\{A,X\}=AX+XA$。令 $T=\operatorname{tr}X$ 为保留概率，$b=\operatorname{tr}(PX)$ 为均匀态的未归一化权重。每个陪集与全均匀态的重叠模方均为 $1/3$，因此 $T'=-2\ell(T-b)$，$b'=\kappa(T/3-b)$。若输入为一个陪集的均匀态，则
+
+$$
+T''+(2\ell+\kappa)T'+\tfrac43\ell\kappa T=0,\qquad T(0)=1,\quad T'(0)=-4\ell/3 .
+$$
+
+在 $\kappa=0$ 时得 $T(t)=(1+2e^{-2\ell t})/3$。当 $\kappa\to\infty$ 时，方程的两个特征根中一个趋于 $-4\ell/3$，另一个趋于负无穷；由这两个初值，快项系数趋于零，故固定 $t$ 时 $T(t)\to e^{-4\ell t/3}$。取 $t=1$ 即恢复逐步作完全正交标记所得的保留概率。
+
+<a id="mirror-arc-zero-clock-scale-for-weak-marks"></a>
+
+**用零点钟触发[微弱观察](#mirror-arc-native-clock-continuous-monitor-strength)，该怎样在细分时调节增益？** `MODEL` 每个小拍独立抽取一个有符号零点纵坐标 $\gamma$，采用书中由[经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)支持的完整配对零点谱与固定宽度的泊松权重，或从一张归一化的有限配对表取样。以 $\sin^2(g\gamma/2)$ 的概率触发一条正交陪集记录，随后忽略记录。触发器独立于程序。未读记忆的平均操作为 $(1-p)\mathrm{Id}+p\mathcal D$，其中 $p=[1-F(g)]/2$，$F(g)=\mathbb E\cos(g\gamma)$。
+
+`ARGUED` 把整拍细分为 $n$ 段。若 $np_n\to\kappa<\infty$，每段成功演化与标记的乘积在一阶上给出强度 $\kappa$ 的连续观察方程。完整谱具有 $1-F(g)\sim c|g|\log(1/|g|)$，$c>0$；固定有限表具有 $1-F(g)=Vg^2/2+O(g^4)$，$V=\mathbb E\gamma^2>0$。[全谱尖点与有限表的误差比例](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-rejected-fraction-small-gain)
+
+固定 $b>0$。取 $g_n=b/(n\log n)$ 时，完整谱给出 $np_n\to cb/2$，有限表给出 $np_n\to0$。若改取 $g_n=b/\sqrt n$，则有限表给出 $np_n\to Vb^2/4$，而完整谱的平均触发次数 $np_n$ 发散。此处统计的是预备好的独立触发信号；在成功后的子样本中数记忆记录，需要另外计入门投影的保留概率。
+
+<a id="mirror-arc-shared-zero-clock-clustered-cuts"></a>
+
+**若整拍共用同一个零点，观察者的记录会分散到同样多的行程上吗？** `MODEL` 采用[完整谱的小拍增益](#mirror-arc-zero-clock-scale-for-weak-marks) $g_n=b/(n\log n)$。一趟实验只抽一次 $\gamma$。给定它，各次触发相互独立，概率均为 $\sin^2(g_n\gamma/2)$。预先生成 $n$ 个触发信号，记 $N_n$ 为总触发数，包括最终没有通过控制投影的行程。与每小拍重新抽样时一样，$\mathbb E N_n=n[1-F(g_n)]/2\to cb/2$。
+
+`ARGUED` 令 $S_n$ 为 $2n$ 个独立公平 $\pm1/2$ 步的和。由于 $\mathbb E e^{ixS_n}=\cos^{2n}(x/2)$，
+
+$$
+\Pr(N_n>0)=\mathbb E[1-F(g_n S_n)]\sim\frac{cb}{2\sqrt{\pi n}},\qquad
+\mathbb E[N_n\mid N_n>0]\sim\sqrt{\pi n}.
+$$
+
+确实，所有非零自变量都满足 $0<g_n|S_n|\le b/\log n$，因而可以一致使用尖点式 $1-F(x)\sim c|x|\log(1/|x|)$。中心极限定理与有界二阶矩给出 $\mathbb E|S_n|/\sqrt n\to1/\sqrt\pi$。把对数拆成 $\log[1/(g_n\sqrt n)]+\log(\sqrt n/|S_n|)$；后一项乘以 $|S_n|/\sqrt n$ 的绝对平均有界，前一项与 $(\log n)/2$ 等价。由此得到第一式，再用总期望得到第二式。
+
+若每个小拍重新独立抽零点，$N_n$ 反而趋于均值 $cb/2$ 的泊松分布。共用同一零点时，总触发均值由越来越少、每次触发越来越密的行程承担。对任一介于零与一的末端计数，共用零点的策略与完全不标记的策略只会在 $N_n>0$ 的行程上产生差别，故总体概率差至多为上述趋零的概率。
+
+## 共享零点钟与有限记忆
+
+<a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
+
+**每次都重新取零点与[整趟共用一个零点](#mirror-arc-shared-zero-clock-clustered-cuts)之间，可以直接按记忆长度标定吗？** `MODEL` 把 $n$ 个小拍分成长度相同的区块，每块有固定的 $m$ 个小拍，$m\mid n$。每块独立抽一次完整谱的零点纵坐标，块内给定它之后，各触发独立。取 $g_n=b/(n\log n)$，每次触发都在同一陪集基底上作正交标记，并忽略记录。观察三陪集空间中全部地址投影成功的分支。
+
+`ARGUED` 若 $S_m$ 是 $2m$ 个公平 $\pm1/2$ 变量之和，则一块至少触发一次的概率是 $p_m=\mathbb E[1-F(g_nS_m)]$。固定 $m$，用完整谱尖点和二项式给出
+
+$$
+n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
+\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
+$$
+
+后一式可将二项和按 $S_m$ 正负对称后，把 $j\binom{2m}{m+j}$ 写成两个相邻二项系数之差再求和。整拍中，有触发的区块数趋于均值为 $\kappa_m=cb\binom{2m}{m}4^{-m}$ 的泊松分布，尽管所有触发信号的总均值仍趋于 $cb/2$。
+
+区块内只要存在一次标记，忽略各步 $O(m/n)$ 的门演化后，所有标记合起来都等于一次对角投影 $\mathcal D$，因为 $\mathcal D^2=\mathcal D$。有标记区块的概率是 $O(1/n)$，因此这一近似对单块平均演化的误差为 $O(n^{-2})$，常数可依赖固定的 $m$。未标记区块按长度 $m/n$ 的相干门演化，从而连续观察方程中的强度正好是 $\kappa_m$。先对每个固定 $m$ 作细分极限，再令 $m$ 增加，有 $\kappa_m\sim cb/\sqrt{\pi m}$。同一零点留在观察者时钟中越久，独立起作用的记忆标记就越稀疏。
+
+## 素数喉道的分母间隔与端点观测
+
+<a id="mirror-arc-klein-throat-prime-denominator-gap"></a>
+
+**允许任意插入[咽喉翻转](#mirror-arc-prime-throat-signed-octant-word)，能否替代可生成性沙盘里缺少的素数弧？** `MODEL` 从整数四元数 $q=1$ 出发。每个素数步用 §30.6 的六个范数五旋子之一左乘，其他步骤可任选 $J(q)=\bar q i$ 或整数坐标的带符号置换。以霍普夫方向 $H(q)=qi\bar q/\|q\|^2$ 读终点。目标是沙盘中的 $T=(3,4,12)/13$。[§30.6 正文](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [素数旋子与目标的沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js)
+
+`ARGUED` 用过 $d$ 个素数步后，$q=(w,x,y,z)$ 仍为整数，模方为 $n=5^d$，独立于其间的翻转与拼接次序。故 $H(q)=(A,B,C)/n$，其中
+
+$$
+A=w^2+x^2-y^2-z^2,\qquad B=2(xy+wz),\qquad C=2(xz-wy).
+$$
+
+因 $13\nmid n$，无法精确达到 $T$。还可给出定量检验：$A$ 为奇数，$B,C$ 为偶数，故正整数 $13n-3A-4B-12C$ 至少为二。两个方向都是单位矢量，因此
+
+$$
+\|H(q)-T\|\ge\frac{2}{\sqrt{13\cdot5^d}} .
+$$
+
+这是固定素数步数的弦距下界，随深度增加趋于零。若两个候选读数的欧氏误差都至多为 $\varepsilon<1/\sqrt{13\cdot5^d}$，两个误差球便分离。开放范数十三的旋子 $(2,2,-1,2)$ 后，从起点一步就有 $H=T$。改变中途观察的符号和开放一种新的素数生成元，对精确可达性产生的效应可以由这个目标直接区分。
+
+<a id="mirror-arc-norm-five-dense-two-axis-approximation"></a>
+
+**没有范数十三的弧，探测器能分辨多小的空缺？** `MODEL` 沿用[分母为十三的靶方向](#mirror-arc-klein-throat-prime-denominator-gap) $T=(3,4,12)/13$。把 §30.6 的范数五旋子 $1+2i$ 与 $1+2k$ 作用在 Hopf 方向上，所得分别是绕 $x$ 轴和 $z$ 轴的旋转 $R_x(\alpha),R_z(\alpha)$，其中 $\cos\alpha=-3/5,\ \sin\alpha=4/5$。沙盘也给出两者的逆。取初始方向 $e_x$。[§30.6 沙盘的六个旋子](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L188)
+
+`ARGUED` 若 $\alpha/(2\pi)$ 为有理数，则 $2\cos\alpha=-6/5$ 是有理代数整数，矛盾。因此整数倍的 $\alpha$ 在圆周上稠密。只需允许两段旋转 $R_x(m\alpha)R_z(n\alpha)e_x$，两个角便各自可逼近任意角。连续映射 $(a,b)\mapsto(\cos b,\sin b\cos a,\sin b\sin a)$ 覆盖整个单位球面，故这些两段指令的终点也在球面上稠密。对本例可取 $\cos b=3/13,\ \sin b>0$ 及 $\tan a=3,\ 0<a<\pi/2$。
+
+有限步实验同时保留精确分母障碍。例如依次左乘 $1+2j,1+2j,1-2k$ 得 $q=(-3,8,4,6)$，其 Hopf 方向为 $(21,28,120)/125$，到靶的弦长平方为 $4/325$。任给正的测量容差，总有一个有限的范数五指令使距离小于该容差；每一个这样的指令又都留下严格正的距离。加入范数十三的旋子可将距离一次降到零。稠密性论证给出存在性，达到给定容差所需的最短指令长度仍是单独的定量问题。
+
+<a id="mirror-arc-identical-endpoint-midpoint-window"></a>
+
+**两条路线对每个终点窗口都等价，赤道上的同一扇窗还能看出先后吗？** `MODEL` 沿用[子午面指令](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-eight-meridian-words)，令初值 $z=1$，$A(z)=(1+2i)z/\sqrt5$，$J(z)=i\bar z$。每条指令各占四分之一全局比较预算。比较两张按执行顺序书写的表 $J,J,A,A$ 与 $A,A,J,J$，只在全局预算 $1/2$ 处额外读取一次 $I(z)=(\operatorname{Re}z)^2/|z|^2$。该模型的预算按门数校准。
+
+`ARGUED` 在这个子午面上 $J^2=1$，故两条路线的终点是同一个带符号单位旋子 $A^2(1)=(-3+4i)/5$，总预算都是 $1$。因此任取依赖终点的仪器，两条路线的读数相同。半拍时，第一条回到 $1$，第二条已经到达 $(-3+4i)/5$。同一窗口给出 $1$ 与 $9/25$，相差 $16/25$。若每次读数的绝对误差都严格小于 $8/25$，两种半拍读数的允许区间仍然互不相交。两条路线在全局预算和带符号终点上均等价。记录中途切割后，观察者能区分两条路线。将预算与物理固有时对应还需要另外指定沿路径计时的规律。
+
+<a id="mirror-arc-seven-rational-endpoint-windows"></a>
+
+**保留四个坐标平方以后，还要从几个固定方向观察，才能区分所有实四元数端点射线？** `MODEL` 对[素数旋子与咽喉的顺序实验](#mirror-arc-prime-throat-signed-octant-word)，给每个非零四元数 $q$ 和每个非零窗口 $v$ 定义读数 $I_v(q)=(v\cdot q)^2/(\|v\|^2\|q\|^2)$。保留四个坐标窗口，再增加三个整数窗口 $v_t=(1,t,t^2,t^3)$，其中 $t=1,2,3$。这三个方向是给寄存器额外校准的终点投影。目标是覆盖实四元数端点射线构成的整个三维实射影空间 $\mathbb{RP}^3$，包括有零坐标的端点。原顺序实验中的那一对终点只用一扇斜窗就可分辨。
+
+`ARGUED` 七个窗口中任取四个都张成 $\mathbb R^4$。若其中有 $k$ 个斜向窗口，垂直于其余 $4-k$ 个坐标窗口的向量至多有 $k$ 个非零坐标。将这些坐标当作次数至多为三的多项式的系数，垂直于所选的 $k$ 个斜向窗口便要求它在 $k$ 个不同正数处为零。当 $k>0$ 时，至多 $k$ 项的非零多项式最多有 $k-1$ 次符号变化。由笛卡尔符号法则，它无法有 $k$ 个不同正根。$k=0$ 时直接由坐标窗口得证。若两个单位端点的七次读数完全相同，每个窗口必垂直于两端点之差或之和。其中至少四个垂直于同一向量，故两端点相等或互为负号。
+
+增加任意两个固定窗口仍会遗漏一对射线。将四个坐标窗口和这两个窗口分成每组三个，各取一个垂直于该组的非零向量 $u,v$。四个坐标窗口分属这两组，故 $u,v$ 的坐标支撑不相交。$u+v$ 与 $u-v$ 因此等长且代表不同射线，每个窗口却给它们同一个读数。这个界针对保留四轴的固定平方投影仪。新窗口能完整区分终点射线。落在同一射线的历史需要路径相关的额外记录才能分辨。例如，[半拍窗口](#mirror-arc-identical-endpoint-midpoint-window)能区分在该窗口给出不同读数的路线。每个终点投影均满足 $I_v(q)=I_v(-q)$。若要在终点比较自旋符号，可以与校准的参照臂相干干涉。若已知初始自旋子并连续追踪整条射影路径，也可由路径提升的唯一性恢复末端符号。[Balan、Casazza 与 Edidin，命题 2.5、推论 2.6](https://math.umd.edu/~rvbalan/PAPERS/MyPapers/AbsValFrame_ACHAarticle.pdf#page=7)

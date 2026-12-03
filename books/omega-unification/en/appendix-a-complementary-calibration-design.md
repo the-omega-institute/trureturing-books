@@ -632,3 +632,158 @@ For $m-1$ interior sites the worst case takes $(m-1)+\lfloor(m-1)/2\rfloor$ chan
 `ARGUED` At any input the output $l x r^{-1}$ is uniform within a given endpoint coset. Fix the left and right cosets and one right rotor. Varying the left rotor over its four labels sweeps out that endpoint coset. The quotient increments have probabilities $s_t,(1-s_t)/2,(1-s_t)/2$. Thus the three quotient Fourier multipliers of the transition matrix $K_t$ are $1,4^{-t},4^{-t}$, and all within-coset zero-sum components are erased. For positive tick lengths this gives $K_tK_u=K_{t+u}$ exactly. At a full tick $s_1=1/2$ recovers the uniform gate, while two half ticks with $s_{1/2}=2/3$ give exactly its endpoint transition matrix.
 
 On the three observable cosets the transitions tend to the identity as $t\downarrow0$. Their continuous-time generator has off-diagonal entries $(\log4)/3$ and diagonal entries $-2(\log4)/3$. On the twelve labels any positive subdivision immediately averages within the starting coset in the zero-time limit. The right limit is the coset-averaging projection. A continuous homogeneous finite-state Markov semigroup starting from the twelve-dimensional identity gives an invertible matrix exponential at every finite time, whereas the full-tick matrix has rank three. The half tick here is specified by its address probabilities. Relating it to a spatial right turn requires a turn protocol.
+
+## Half-tick gates and continuous marking
+
+<a id="mirror-arc-half-tick-native-address-information"></a>
+
+**In the [native half-tick refinement](#mirror-arc-native-fractional-clock-gate-law), how much dependence between the left and right trigram draws is required if both stay uniformly distributed?** `MODEL` Let each address $L,R$ be marginally uniform on its eight trigrams. Its label in the two nonidentity cosets is then a fair bit. To realize the tick-$t$ endpoint transition, the probability that the two bits agree must be $s_t=(1+2\cdot4^{-t})/3$.
+
+`ARGUED` The two fair marginals force the matching cells of the joint table to have probabilities $s_t/2$ each and the nonmatching cells $(1-s_t)/2$ each. Data processing bounds the full address mutual information below by
+
+$$
+I(L;R)\ \ge\ \log 2-h(s_t),\qquad h(s)=-s\log s-(1-s)\log(1-s).
+$$
+
+Choosing the four internal labels independently and uniformly given the two coset bits attains this bound and realizes the full transition. At a full tick the draws can be independent. At a half tick the minimum is $(5/3)\log2-\log3$, approximately $0.0566$ nats.
+
+Divide a full tick into $n$ equal steps with independent fresh address pairs. The minimum mutual information between the complete left and right address sequences is $n[\log2-h(s_{1/n})]$. The minimum per step tends to $\log2$, while the number of nonmatching coset draws in a full tick is binomial with parameters $n$ and $2(1-4^{-1/n})/3$. It converges to a Poisson law of mean $(2/3)\log4$. These counts measure the dependence needed to choose gates and the number of actual moves between the three cosets, respectively.
+
+<a id="mirror-arc-coherent-half-gates-memory-cut"></a>
+
+**When the [two half ticks](#mirror-arc-native-fractional-clock-gate-law) are implemented coherently, can a record made at their midpoint change the endpoint reading?** `MODEL` At each step prepare the address control with amplitudes $\sqrt{p_{lr}}$, apply the controlled rotor gate, and project the control back onto the same preparation. On success, the unnormalized program operator is $K_t=\sum p_{lr}U_{lr}$. Thus the operator for success at both half ticks is $K_{1/2}^2=K_1$, exactly the operator for success at one full tick. The retention probability and unnormalized final state agree for every input, including one entangled with an external reference.
+
+`ARGUED` Start at the identity program and let $|j\rangle$ denote the normalized uniform state in each coset. After the first successful half tick the unnormalized vector is $(2/3,1/6,1/6)/2$, with squared norm $1/8$. On this three-dimensional span the second half tick has diagonal entries $2/3$ and off-diagonal entries $1/6$, giving each column squared norm $1/2$. If the intermediate coset $j$ is copied to orthogonal memory states and that record is ignored, the three branch probabilities add. Both projections succeed with probability $(1/8)(1/2)=1/16$. Without the record the probability is $3/32$.
+
+More generally associate $|j\rangle$ with a unit memory state $|m_j\rangle$ and give all distinct memory states the same real overlap $\lambda$. The diagonal contribution is still $1/16$, and every interference term is multiplied by $\lambda$. The probability of success at both steps becomes $(2+\lambda)/32$. The three-state Gram matrix has eigenvalues $1+2\lambda,1-\lambda,1-\lambda$, so the full range $-1/2\le\lambda\le1$ is achievable. How the intermediate record distinguishes paths thus selects a final count that tests equivalence between one tick and two half ticks.
+
+<a id="mirror-arc-coherent-half-gate-clock-input-sign"></a>
+
+**Does distinguishing the intermediate cosets of the [two coherent half ticks](#mirror-arc-coherent-half-gates-memory-cut) always lower the final success count?** `MODEL` Put $A=K_{1/2}$. Split the program space into the uniform state on all twelve labels, the two-dimensional zero-sum space among uniform coset states, and the nine within-coset zero-sum directions. Write $\Pi_0,\Pi_1,\Pi_2$ for their orthogonal projections. The eigenvalues of $A$ on them are $1,1/2,0$, respectively. Count trials on which both control projections succeed.
+
+`ARGUED` Without an intermediate record the success effect is $A^4$. With an orthogonal coset record, let $P_j$ project onto coset $j$. The effect is $A(\sum_j P_j A^2 P_j)A=A^2/2$, since the diagonal expectation of $A^2$ in each normalized uniform coset state is $1/2$. The difference in probabilities, unrecorded minus recorded, therefore has effect
+
+$$
+A^4-\tfrac12 A^2=\tfrac12\Pi_0-\tfrac1{16}\Pi_1.
+$$
+
+Preparing the uniform twelve-label state lowers success from $1$ to $1/2$ upon recording. Preparing any normalized zero-sum superposition of the uniform coset states raises it from $1/16$ to $1/8$. All mixed preparations give a difference in $[-1/16,1/2]$, with both endpoints attainable. Including a reference system leaves this interval valid. With a common real overlap $\lambda$ between distinct memory states, the difference is multiplied by $1-\lambda$. The bound concerns the response of this particular final count to the intermediate record.
+
+<a id="mirror-arc-frequent-marked-native-clock-paths"></a>
+
+**If one [coherent tick](#mirror-arc-coherent-half-gates-memory-cut) is subdivided ever more finely and the coset is recorded after every part, how often do the retained paths move?** `MODEL` Start in the normalized uniform state of one coset. Divide a full tick into $n$ equal coherent segments. At each step project the address control back onto its preparation and copy the resulting coset into a fresh orthogonal memory. Retain trials on which all control projections succeed. On the three cosets the amplitude matrix of each segment has diagonal $s=(1+2a)/3$ and off-diagonal $u=(1-a)/3$, where $a=4^{-1/n}$.
+
+`ARGUED` From every coset the next step succeeds with probability $d=s^2+2u^2=(1+2a^2)/3$. The probability for a recorded path multiplies the squared matrix elements along its steps. The full-tick retention probability is
+
+$$
+d^n=\left(\frac{1+2\cdot16^{-1/n}}{3}\right)^n\longrightarrow 16^{-2/3}.
+$$
+
+Within the retained sample the probability of changing coset at each step is $p_n=2u^2/d$ regardless of the previous records. The number of changes therefore has distribution $\mathrm{Binomial}(n,p_n)$. Write $\ell=\log4$. Expanding $u=\ell/(3n)+O(n^{-2})$ gives
+
+$$
+\Pr(\text{at least one change}\mid\text{all retained})
+=1-(1-p_n)^n\sim\frac{2\ell^2}{9n}.
+$$
+
+Frequent orthogonal records thus leave a retained path in its starting coset with probability tending to one, while the full sample retains only the fraction above. The two observed ratios test the recorded trajectory and the control projections with their respective denominators.
+
+<a id="mirror-arc-native-clock-continuous-monitor-strength"></a>
+
+**If every [recording step](#mirror-arc-frequent-marked-native-clock-paths) leaves only a weak mark, how does record strength enter the total count?** `MODEL` Work on the span of the three uniform coset states. Let $P$ project onto their completely uniform superposition and put $\ell=\log4$. A coherent gate of duration $h$ has success operator $K_h=\exp[-h\ell(I-P)]$. At each step prepare fresh unit memory states with a common overlap $e^{-\kappa h}$ between distinct cosets, where $\kappa\ge0$. Ignoring the memory applies $e^{-\kappa h}\mathrm{Id}+(1-e^{-\kappa h})\mathcal D$, with $\mathcal D$ keeping the diagonal in the coset basis.
+
+`ARGUED` At fixed total duration, expanding each finite-dimensional step to first order gives the limiting equation for the unnormalized successful state $X$,
+
+$$
+X'=-\ell\{I-P,X\}+\kappa(\mathcal D X-X).
+$$
+
+Here $\{A,X\}=AX+XA$. Let $T=\operatorname{tr}X$ be the retention probability and $b=\operatorname{tr}(PX)$ the unnormalized weight in the uniform state. Each coset has squared overlap $1/3$ with that state. Thus $T'=-2\ell(T-b)$ and $b'=\kappa(T/3-b)$. Starting with one uniform coset state yields
+
+$$
+T''+(2\ell+\kappa)T'+\tfrac43\ell\kappa T=0,\qquad T(0)=1,\quad T'(0)=-4\ell/3 .
+$$
+
+At $\kappa=0$ this gives $T(t)=(1+2e^{-2\ell t})/3$. As $\kappa\to\infty$ one characteristic root tends to $-4\ell/3$ and the other to minus infinity. The initial conditions make the coefficient of the fast term tend to zero, so $T(t)\to e^{-4\ell t/3}$ at fixed $t$. At $t=1$ this recovers the retention probability for fully distinguishing marks after every step.
+
+<a id="mirror-arc-zero-clock-scale-for-weak-marks"></a>
+
+**How should a paired-zero clock triggering [weak observations](#mirror-arc-native-clock-continuous-monitor-strength) be calibrated as the tick is subdivided?** `MODEL` At each segment independently draw a signed zero ordinate $\gamma$ from the full paired spectrum with fixed-width Poisson weights, using the book's [frozen classical RH input](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18), or from a normalized finite paired table. Trigger an orthogonal coset record with probability $\sin^2(g\gamma/2)$ and ignore the record. The trigger is independent of the program. The mean operation on the program is $(1-p)\mathrm{Id}+p\mathcal D$, where $p=[1-F(g)]/2$ and $F(g)=\mathbb E\cos(g\gamma)$.
+
+`ARGUED` Divide the tick into $n$ pieces. When $np_n\to\kappa<\infty$, the successful gate and marking operation have the first-order expansion yielding continuous monitoring at rate $\kappa$. The full spectrum has $1-F(g)\sim c|g|\log(1/|g|)$ with $c>0$. For a fixed finite table, $1-F(g)=Vg^2/2+O(g^4)$ with $V=\mathbb E\gamma^2>0$. [Full-spectrum cusp and finite-table error fractions](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-rejected-fraction-small-gain)
+
+Fix $b>0$. At $g_n=b/(n\log n)$ the full spectrum gives $np_n\to cb/2$ and the finite table gives $np_n\to0$. At $g_n=b/\sqrt n$ the finite table instead gives $np_n\to Vb^2/4$, while the full spectrum gives a diverging mean number of triggers $np_n$. These are counts of independently prepared trigger signals. Counting records within the successful gate subensemble additionally involves its retention probability.
+
+<a id="mirror-arc-shared-zero-clock-clustered-cuts"></a>
+
+**If one zero ordinate is shared across a whole tick, do records occur on the same fraction of runs?** `MODEL` Use the [full-spectrum segment gain](#mirror-arc-zero-clock-scale-for-weak-marks) $g_n=b/(n\log n)$. Draw $\gamma$ once for the run. Conditional on it, the triggers are independent, each with probability $\sin^2(g_n\gamma/2)$. Prepare all $n$ trigger signals in advance and let $N_n$ count them, including runs later rejected by a control projection. As with fresh zero draws, $\mathbb E N_n=n[1-F(g_n)]/2\to cb/2$.
+
+`ARGUED` Let $S_n$ be the sum of $2n$ independent fair steps of size $\pm1/2$. Since $\mathbb E e^{ixS_n}=\cos^{2n}(x/2)$,
+
+$$
+\Pr(N_n>0)=\mathbb E[1-F(g_n S_n)]\sim\frac{cb}{2\sqrt{\pi n}},\qquad
+\mathbb E[N_n\mid N_n>0]\sim\sqrt{\pi n}.
+$$
+
+Every nonzero argument satisfies $0<g_n|S_n|\le b/\log n$, so the cusp $1-F(x)\sim c|x|\log(1/|x|)$ applies uniformly. The central limit theorem and bounded second moments give $\mathbb E|S_n|/\sqrt n\to1/\sqrt\pi$. Split the logarithm as $\log[1/(g_n\sqrt n)]+\log(\sqrt n/|S_n|)$. The second term, multiplied by $|S_n|/\sqrt n$, has bounded absolute expectation. The first is asymptotic to $(\log n)/2$. This proves the probability asymptotic, and division of the mean count gives the conditional mean.
+
+With independent fresh zero draws at every segment, $N_n$ instead converges to a Poisson law of mean $cb/2$. A shared ordinate concentrates the same limiting mean count into increasingly rare runs with increasingly dense marks. A final score between zero and one can change from the completely unmarked experiment only on the event $N_n>0$, so the absolute difference in its unconditional mean is bounded by that vanishing probability.
+
+## Shared zero clocks with finite memory
+
+<a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
+
+**Between a fresh zero at each cut and [one zero shared for the entire run](#mirror-arc-shared-zero-clock-clustered-cuts), can the effective observation strength be calibrated from the memory length?** `MODEL` Group the $n$ segments into blocks of a fixed size $m$ dividing $n$. Draw an independent full-spectrum zero ordinate for each block. Conditional on its ordinate, the triggers within a block are independent. Use $g_n=b/(n\log n)$ and make the same orthogonal coset mark on every trigger, ignoring its record. Observe the accepted address-projection branch on the three-coset space.
+
+`ARGUED` For $S_m$ a sum of $2m$ fair steps of size $\pm1/2$, the probability of at least one trigger in a block is $p_m=\mathbb E[1-F(g_n S_m)]$. At fixed $m$, the full-spectrum cusp and binomial law give
+
+$$
+n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
+\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
+$$
+
+For the second identity use symmetry of the binomial sum, express $j\binom{2m}{m+j}$ as a scaled difference of neighboring binomial coefficients, and telescope. The number of activated blocks in a full tick tends to a Poisson law of mean $\kappa_m=cb\binom{2m}{m}4^{-m}$, even as the mean number of all trigger signals tends to $cb/2$.
+
+Within an activated block, dropping the $O(m/n)$ gate evolution leaves just one dephasing operation $\mathcal D$, since $\mathcal D^2=\mathcal D$. Activation has probability $O(1/n)$, making the resulting error in the mean block operation $O(n^{-2})$ with constants depending on fixed $m$. Unmarked blocks apply the coherent gate for time $m/n$, so the continuous monitoring equation has strength precisely $\kappa_m$. Taking the subdivision limit for each fixed $m$ first, then increasing $m$, gives $\kappa_m\sim cb/\sqrt{\pi m}$. Longer persistence of the clock ordinate makes independently effective marks less frequent.
+
+## Prime-throat denominator gaps and endpoint observations
+
+<a id="mirror-arc-klein-throat-prime-denominator-gap"></a>
+
+**Can arbitrary [throat reversals](#mirror-arc-prime-throat-signed-octant-word) replace a missing prime arc in the generability lab?** `MODEL` Start at the integer quaternion $q=1$. Each prime step left-multiplies by one of the six norm-five rotors of §30.6. Other steps may apply $J(q)=\bar q i$ or an integer signed coordinate permutation. Read the endpoint by its Hopf direction $H(q)=qi\bar q/\|q\|^2$. The target is the lab's $T=(3,4,12)/13$. [Section 30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) · [Lab source for the prime rotors and target](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js)
+
+`ARGUED` After $d$ prime steps, $q=(w,x,y,z)$ still has integer coordinates and squared norm $n=5^d$ regardless of the intervening reversals and their order. Thus $H(q)=(A,B,C)/n$, where
+
+$$
+A=w^2+x^2-y^2-z^2,\qquad B=2(xy+wz),\qquad C=2(xz-wy).
+$$
+
+Since $13\nmid n$, the target cannot be attained exactly. For a quantitative test, $A$ is odd and $B,C$ are even. The positive integer $13n-3A-4B-12C$ is therefore at least two. Both directions are unit vectors, so
+
+$$
+\|H(q)-T\|\ge\frac{2}{\sqrt{13\cdot5^d}} .
+$$
+
+This fixed-depth chord-distance bound tends to zero as the number of prime steps grows. If both candidate readings have Euclidean error at most $\varepsilon<1/\sqrt{13\cdot5^d}$, their error balls are disjoint. Adding the norm-thirteen rotor $(2,2,-1,2)$ gives $H=T$ in a single step from the start. The chosen target thus distinguishes changing the intermediate signs from extending the prime generator set.
+
+<a id="mirror-arc-norm-five-dense-two-axis-approximation"></a>
+
+**How small a gap can a detector resolve when the norm-thirteen arc is missing?** `MODEL` Keep the [denominator-thirteen target](#mirror-arc-klein-throat-prime-denominator-gap) $T=(3,4,12)/13$. On Hopf directions the norm-five rotors $1+2i$ and $1+2k$ of §30.6 give axial rotations $R_x(\alpha),R_z(\alpha)$ with $\cos\alpha=-3/5,\ \sin\alpha=4/5$. The lab includes their inverses. Start at $e_x$. [The six rotors in the §30.6 lab](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L188)
+
+`ARGUED` If $\alpha/(2\pi)$ were rational, $2\cos\alpha=-6/5$ would be a rational algebraic integer. Hence the integer multiples of $\alpha$ are dense on the circle. Using just the two blocks $R_x(m\alpha)R_z(n\alpha)e_x$ allows the two angles to approximate any prescribed pair independently. The continuous map $(a,b)\mapsto(\cos b,\sin b\cos a,\sin b\sin a)$ covers the unit sphere, so these two-block endpoints are dense on the sphere. For this target take $\cos b=3/13,\ \sin b>0$ and $\tan a=3,\ 0<a<\pi/2$.
+
+The exact denominator obstruction persists at every finite depth. For example, successive left multiplications by $1+2j,1+2j,1-2k$ give $q=(-3,8,4,6)$ and Hopf direction $(21,28,120)/125$ with squared chord distance $4/325$ from the target. For every positive tolerance some finite norm-five word lands closer than that tolerance. Every such word still has strictly positive distance. Introducing the norm-thirteen rotor reaches distance zero in one step. Density establishes existence. Finding the shortest word for each tolerance is a separate quantitative problem.
+
+<a id="mirror-arc-identical-endpoint-midpoint-window"></a>
+
+**If two routes agree in every endpoint window, can the same equatorial window still reveal their order?** `MODEL` Use the [meridian instructions](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-eight-meridian-words) with initial state $z=1$, $A(z)=(1+2i)z/\sqrt5$, and $J(z)=i\bar z$. Give each of four instructions one quarter of the global comparison budget. Compare the chronological schedules $J,J,A,A$ and $A,A,J,J$. At budget $1/2$ take a single additional reading $I(z)=(\operatorname{Re}z)^2/|z|^2$. This model calibrates its budget by instruction count.
+
+`ARGUED` On this meridian $J^2=1$. Both routes end at the very same signed unit rotor $A^2(1)=(-3+4i)/5$ with total budget $1$. Every instrument depending only on this endpoint therefore gives identical readings. Halfway through, the first route has returned to $1$ and the second has reached $(-3+4i)/5$. The common window reads $1$ and $9/25$, with gap $16/25$. If each reading has absolute error strictly below $8/25$, the two possible midpoint intervals remain disjoint. This experiment gives independent tests of equal global budgets, identical signed endpoints, and distinguishable records when the observer retains a midway cut. Relating the budget to physical proper time requires a further clock law along each path.
+
+<a id="mirror-arc-seven-rational-endpoint-windows"></a>
+
+**With all four coordinate squares retained, how many additional fixed directions distinguish every real quaternion endpoint ray?** `MODEL` For the [prime-rotor and throat experiment](#mirror-arc-prime-throat-signed-octant-word), let a nonzero window $v$ read $I_v(q)=(v\cdot q)^2/(\|v\|^2\|q\|^2)$ on a nonzero quaternion $q$. Keep the four coordinate windows and add the three integer windows $v_t=(1,t,t^2,t^3)$ for $t=1,2,3$. These extra directions are calibrated endpoint projections on the register. The aim is to cover the entire space of real quaternion endpoint rays, $\mathbb{RP}^3$, including endpoint rays with zero coordinates. One diagonal projection suffices for the particular pair in the order experiment.
+
+`ARGUED` Any four of the seven windows span $\mathbb R^4$. If the selection includes $k$ diagonal windows, a vector orthogonal to its $4-k$ coordinate windows has at most $k$ nonzero entries. Use its four entries as the coefficients of a polynomial of degree at most three. Orthogonality to the selected diagonal windows gives $k$ distinct positive roots. For $k>0$, a nonzero polynomial with at most $k$ terms has at most $k-1$ sign changes. Descartes' rule of signs therefore excludes $k$ distinct positive roots. For $k=0$ the coordinate windows already span. If two unit representatives give identical readings, each window is orthogonal to their difference or their sum. At least four windows annihilate the same vector, so the representatives agree up to their overall sign.
+
+Any two additional fixed windows still miss a pair of rays. Partition the six windows into two triples and take nonzero vectors $u,v$ orthogonal to the respective triples. Every coordinate window belongs to one triple, so $u$ and $v$ have disjoint coordinate supports. Thus $u+v$ and $u-v$ have equal norms and define distinct rays, yet all six windows give equal readings. This bound applies to fixed squared projections that retain the four axes. The three extra windows distinguish all endpoint rays. Distinguishing histories ending on the same ray requires additional path-sensitive information. For example, the [half-budget window](#mirror-arc-identical-endpoint-midpoint-window) distinguishes routes that give different readings there. Every terminal projection satisfies $I_v(q)=I_v(-q)$. A sign-sensitive endpoint comparison can use coherent interference with a calibrated reference arm. A known initial spinor and a continuously tracked projective path also determine the final sign by uniqueness of the path lift. [Balan, Casazza and Edidin, Proposition 2.5 and Corollary 2.6](https://math.umd.edu/~rvbalan/PAPERS/MyPapers/AbsValFrame_ACHAarticle.pdf#page=7)

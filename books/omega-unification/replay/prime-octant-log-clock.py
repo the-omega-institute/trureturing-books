@@ -2460,6 +2460,8 @@ def verify_poisson_reference(first, gamma):
     assert arb("0.9479") < gain*retained_low + noise < gain*retained_high + noise < arb("0.9550")
     verify_prime_threshold_jump(gamma, mass, (1-noise)/gain)
     verify_prime_window_moments(gamma, mass, (1-noise)/gain)
+    verify_rational_octant_stations(gamma, mass, (1-noise)/gain)
+    verify_aperture_gains(gamma, (1-noise)/gain)
     print("Full-spectrum response", full.str(13), "first-zero mixture threshold", fraction.str(9))
 
 
@@ -2572,6 +2574,160 @@ def verify_prime_window_moments(gamma, mass, threshold):
             assert arb("0.000058") < gap < arb("0.000064")
         print("Positive masses in window", count, "mass error", (total-prime).abs_upper().str(5),
               "position error", (location-prime).abs_upper().str(5), "interior surplus", gap.str(8))
+
+
+def verify_rational_octant_stations(gamma, mass, threshold):
+    """Realize five spectral exposures on a primitive octant edge."""
+    two = arb(2)
+    prime = two.log()
+    split = arb(1)/4000
+    inverse_positions = [arb(1)/2+split, arb(1)/2-split]
+    lower, upper = (-x.log() for x in inverse_positions)
+
+    def less(a, b):
+        if a < b:
+            return True
+        assert a > b, (a, b)
+        return False
+
+    def response(delay, positions):
+        x = delay.exp()
+        background, first = poisson_gate_calibration(delay, gamma)
+        ramp = sum(((x*r-1).nonnegative_part() for r in positions), arb(0))*prime/len(positions)
+        full = 1-(background+ramp/(2*x.sqrt()))/mass
+        return full, first, background
+
+    single = [arb(1)/2]
+    leg_loss, leg_first, _ = response(prime/2, single)
+    assert arb("0.95199") < leg_loss < arb("0.95201") < threshold
+    assert arb("0.8147") < leg_first < arb("0.8148") < threshold
+
+    # Every primitive edge direction first appears as one mediant.
+    intervals = [((0, 1), (1, 0))]
+    eligible = [dict(), dict()]
+    cutoff = arb(3).log()
+    for depth in range(1, 13):
+        children = []
+        for left, right in intervals:
+            p, q = (left[i]+right[i] for i in range(2))
+            children.extend([(left, (p, q)), ((p, q), right)])
+            if p == q:
+                continue
+            k = arb(p)/q
+            leg = (1+k*k).log()/2
+            delay = prime/2+leg
+            if not less(delay, cutoff) or not (less(delay, lower) or less(upper, delay)):
+                continue
+            full, first, _ = response(delay, single)
+            if less(full, threshold) and less(threshold, first):
+                full_leg, first_leg, _ = response(leg, single)
+                if less(full_leg, threshold) and less(first_leg, threshold):
+                    eligible[int(p > q)][Fraction(p, q)] = depth
+        if depth == 11:
+            assert [len(group) for group in eligible] == [1, 5]
+        intervals = children
+    assert [len(group) for group in eligible] == [2, 10]
+    slopes = [Fraction(10, 11), Fraction(11, 12), Fraction(12, 11), Fraction(11, 10)]
+    assert [eligible[int(k>1)][k] for k in slopes] == [11, 12, 12, 11]
+
+    def extend(x, left, right):
+        x0, y0 = left
+        x1, y1 = right
+        return ((x1-x)*y0+(x-x0)*y1)/(x1-x0)
+
+    for positions in (single, inverse_positions):
+        samples = []
+        for slope in [*slopes, Fraction(1)]:
+            k = arb(slope.numerator)/slope.denominator
+            x = (2*(1+k*k)).sqrt()
+            full, first, background = response(x.log(), positions)
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            noisy = fraction+arb("0 +/- 0.00001")
+            measured = mass*(1-threshold+(first-threshold)*noisy/(1-noisy))-background
+            samples.append((x, 2*x.sqrt()*measured))
+            if slope == 1 and len(positions) == 1:
+                assert arb("0.14944032") < fraction < arb("0.14944033")
+        target, value = samples[-1]
+        gap = value-extend(target,*samples[:2]).max(extend(target,*samples[2:4]))
+        if len(positions) == 1:
+            assert abs(gap) < arb("0.00008")
+        else:
+            assert arb("0.00009") < gap < arb("0.00020")
+        print("Rational octant stations at depths 11,12,12,11,1",
+              "masses",len(positions),"fifth excess endpoints", gap.lower().str(8),gap.upper().str(8))
+    phase = -(3-2*two.sqrt()).atan()
+    assert arb("-0.169919") < phase < arb("-0.169918")
+
+
+def verify_inherited_apertures(children):
+    """Certify the sharp cell delays and one common rational angle in all 64 cells."""
+    from itertools import combinations, permutations
+    from flint import fmpz_mat
+
+    # Local nonnegative coefficients for one representative of each axis-permutation orbit.
+    rays = {
+        (0, 0, 0): ((223, 68, 1), (22, 1, 7)),
+        (0, 0, 1): ((41, 125, 40), (3, 0, 70)),
+        (0, 0, 3): ((5, 123, 69), (2, 9, 41)),
+        (0, 1, 0): ((0, 28, 1), (23, 48, 235)),
+        (0, 1, 1): ((41, 188, 4), (4, 7, 14)),
+        (0, 1, 2): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 3): ((76, 7, 0), (11, 11, 69)),
+        (0, 3, 0): ((0, 1, 0), (1, 7, 13)),
+        (0, 3, 1): ((8, 31, 0), (13, 13, 46)),
+        (0, 3, 3): ((0, 1, 0), (21, 45, 89)),
+        (3, 0, 0): ((17, 87, 13), (7, 8, 18)),
+        (3, 0, 1): ((123, 1519, 161), (8, 64, 241)),
+        (3, 0, 3): ((17, 169, 53), (15, 5, 41)),
+        (3, 3, 0): ((17, 55, 3), (17, 6, 30)),
+        (3, 3, 3): ((53, 5, 13), (1, 13, 5)),
+    }
+    diameters = {}
+    pivot_types = []
+    for word, ray_pair in rays.items():
+        for perm in permutations(range(3)):
+            suffix = tuple(3 if digit == 3 else perm[digit] for digit in word)
+            if suffix in diameters:
+                continue
+            matrix = children[suffix[0]] * children[suffix[1]] * children[suffix[2]]
+            gram = matrix.transpose()*matrix
+            squared_cosines = [Fraction(int(gram[i,j])**2, int(gram[i,i]*gram[j,j]))
+                               for i,j in combinations(range(3),2)]
+            diameters[suffix] = min(squared_cosines)
+            minors = []
+            for pivot in range(3):
+                i,j = sorted({0,1,2}-{pivot})
+                minors.append(int(gram[pivot,pivot]*gram[i,j]-gram[pivot,i]*gram[pivot,j]))
+            pivot_types.append(min(minors))
+            coefficients = fmpz_mat([[v[perm.index(i)] for v in ray_pair] for i in range(3)])
+            assert min(coefficients.entries()) >= 0
+            pair = matrix*coefficients
+            products = pair.transpose()*pair
+            assert products[0,1] > 0
+            assert 126*products[0,1]**2 == 121*products[0,0]*products[1,1]
+    assert set(diameters) == set(product(range(4), repeat=3))
+    widest, tightest = min(diameters.values()), max(diameters.values())
+    assert widest == Fraction(81,100) and tightest == Fraction(121,126)
+    assert {w for w,v in diameters.items() if v == widest} == {
+        (i,i,j) for i in range(3) for j in (i,3)}
+    assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
+    assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
+
+    print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
+
+
+def verify_aperture_gains(gamma, threshold):
+    """Use the first crossing of the first-zero-only response."""
+    first_crossing = (1-threshold).acos()/gamma
+    broad = (arb(10)/9).log()
+    narrow = (arb(126)/121).log()/2
+    assert first_crossing < arb("0.15256548578")
+    assert arb("1.37446") < first_crossing/broad < arb("1.37448")
+    assert arb("7.15286") < first_crossing/narrow < arb("7.15288")
+    assert arb("6.57880") < arb(2).log()/broad < arb("6.57882")
+    assert arb("34.23678") < arb(2).log()/narrow < arb("34.23681")
+    print("First compatibility gains", (first_crossing/broad).str(10), (first_crossing/narrow).str(10))
 
 
 def verify_common_drift(outputs, markers, pairs):
@@ -2688,17 +2844,32 @@ def verify_frame_signals():
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
     verify_registered_ray_gaps(children)
+    verify_inherited_apertures(children)
     counts = Counter()
+    mixed_minors = {}
     for word in product(range(4), repeat=3):
         matrix = children[word[0]] * children[word[1]] * children[word[2]]
         determinant = 2**word.count(3)
         assert matrix.det() == determinant
+        gram = matrix.transpose()*matrix
+        minor = int(gram[1,1]*gram[0,2]-gram[0,1]*gram[1,2])
+        mixed_minors[word] = minor
+        if word in ((3,1,0), (3,1,3)):
+            denominator = int((gram[1,1]+gram[0,1])*(gram[1,1]+gram[1,2]))
+            ratio = Fraction(denominator+minor, denominator)
+            expected = {(3,1,0): Fraction(714,713), (3,1,3): Fraction(506,507)}
+            assert ratio == expected[word]
         counts[tuple(int(x) for x in matrix.charpoly().coeffs())] += 1
         for frames in (1, 2, 9):
             columns = matrix**frames
             assert columns.det() == determinant**frames
             assert all(gcd(*(int(columns[i, j]) for i in range(3))) == 1
                        for j in range(3))
+    assert {word for word, minor in mixed_minors.items() if minor == 0} == {
+        (1,0,0), (1,0,1), (1,1,1), (1,2,1), (1,2,2)}
+    assert sum(minor > 0 for minor in mixed_minors.values()) == 51
+    assert sum(minor < 0 for minor in mixed_minors.values()) == 8
+    print("Transported right-corner Gram minor: 51 positive, 5 zero, 8 negative.")
     assert counts == {(-1, 3, -3, 1): 3, (-1, 5, -5, 1): 18,
                       (-1, 5, -7, 1): 6, (-2, -7, -4, 1): 9,
                       (-2, -7, -5, 1): 18, (-4, 11, -8, 1): 9,
