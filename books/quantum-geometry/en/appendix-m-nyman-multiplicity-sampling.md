@@ -207,6 +207,30 @@ The upper nodes are separated by $\varepsilon^2$, so the threshold shrinks like 
 
 The linear interpolant at $x$ is $1+\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2}(1-x)$. Division by the node polynomial isolates the subtracted interpolant’s slope term $-\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2(b-x)}$. Extracting this term and the poles at zero leaves a smooth remainder near $(b,x)=(1,0)$. Divide the $k$th derivative by $k!$ and multiply by $\varepsilon x^{k+2}$ to obtain $\varepsilon R(\varepsilon,x)-x^{k+2}A(\varepsilon,x)$. The coefficients are continuous at $(0,0)$, with $R(0,0)=4(k+1)$ and $A(0,0)=2$. The derivative is eventually positive at $x=\varepsilon$ and eventually negative at every fixed $0<x<1$. The divided-difference bound at odd total order gives strict decrease, so the unique zero tends to zero. The two terms agree at that zero and the normalized ratio tends to the limit of $R/A$.
 
+**The threshold as three upper nodes approach depth one.** Fix $0<a<b$ and an odd order $k$, and put $B_\varepsilon=\{1,1-\varepsilon^2a^2,1-\varepsilon^2b^2\}$. For all sufficiently small positive $\varepsilon$, $g_{B_\varepsilon}^{(k)}$ has a unique zero $z_\varepsilon$ in $(0,1-\varepsilon^2b^2)$, and
+$$
+\lim_{\varepsilon\to0^+}\frac{z_\varepsilon^{k+2}}{\varepsilon^3}=2(k+1)ab(a+b).
+$$
+For example, $z_\varepsilon^3/\varepsilon^3$ tends to $24$ when $a=1$, $b=2$, and $k=1$. The limit holds with $a,b,k$ fixed. When this threshold is used in the coalescence law above, the error constants still depend on the chosen fixed block $B_\varepsilon$. [Existence and uniqueness of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.eventually_unique_three_node_threshold) · [Asymptotic scale of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.three_node_threshold_scale)
+
+Write $g_{B_\varepsilon}^{(k)}(x)/k!$ as the pole term $P_\varepsilon(x)$ at depth zero minus the positive integral term $I_\varepsilon(x)$. In the spectral parameter $1+u^2$, the factor for the node at one cancels the numerator's $u^2$. Setting $u=\varepsilon v$ gives a factor $\varepsilon^{-2}$ from each remaining node and a factor $\varepsilon$ from the differential. Thus $\varepsilon^3 I_\varepsilon(x)$ is $4/\pi$ times
+$$
+\int_0^\infty
+\frac{dv}{(v^2+a^2)(v^2+b^2)(1+\varepsilon^2v^2)^2
+(1+\varepsilon^2v^2-x)^{k+1}}.
+$$
+For $x<1/2$, the integrand is bounded by $2^{k+1}b^{-2}(v^2+a^2)^{-1}$. As $(\varepsilon,x)$ tends to $(0,\xi)$ with $0\le\xi<1/2$, dominated convergence gives the limit $2(1-\xi)^{-(k+1)}/[ab(a+b)]$. The integral that depends on the shape of the block follows by partial fractions,
+$$
+\int_0^\infty\frac{dv}{(v^2+a^2)(v^2+b^2)}
+=\frac{\pi}{2ab(a+b)}.
+$$
+Write $d_c=1-\varepsilon^2c^2$. After interpolation, the pole term satisfies
+$$
+x^{k+2}P_\varepsilon(x)
+=\frac{4(k+1)+x(2+4/d_a+4/d_b)}{d_a d_b}.
+$$
+It tends to $4(k+1)$ as $(\varepsilon,x)\to(0,0)$ and stays bounded at each fixed positive depth $x<1/2$. At $x=\varepsilon^2$, the derivative is eventually positive because $x^{k+2}I_\varepsilon(x)$ equals $\varepsilon^{2k+1}$ times a bounded quantity. At each fixed $x\in(0,1/2)$, the integral $I_\varepsilon(x)$ diverges to positive infinity, so the derivative is eventually negative. Continuity and strict decrease from the fixed-upper-block derivative bound give a unique zero and force it to converge to zero. At the zero, $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Taking the ratio of the normalized limits gives the constant. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
+
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
 The confluent formula above has just one other node in this case. With $s=\sqrt{1-a}$, the limit is $(3s-1-s^2)/(s^3(1-s)^3)$. The denominator is positive, and the numerator has its only zero on $0<s<1$ at $(3-\sqrt5)/2$. At the threshold the confluent limit vanishes, and the fixed-tail criterion keeps the coefficient strictly positive for distinct admissible nodes. This cutoff applies to grids of three sampling depths whose last depth is one. [Exact three-node threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "af823fb46706f1982538f22310e6acddfe7489aa",
-  "pinned_at": "2026-12-03T16:55:26Z",
+  "commit": "65c7176f1daaa44a6c4fb3c9fe5de2da9ebb97c2",
+  "pinned_at": "2026-12-03T17:27:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1811,7 +1811,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 559,
       "signature": "theorem early_threshold_derivative_pos (B : Finset ℝ) (k : ℕ) {z : ℝ} (hz : z ∈ Ioc 0 (1/2 : ℝ)) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (heven : Even (B.card + k)) : let D",
       "axioms": [
@@ -1824,7 +1824,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.endpoint_block_has_early_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 727,
       "signature": "theorem endpoint_block_has_early_threshold {e : ℝ} (he : 0 < e) (he' : e ≤ 1/2048) : let D",
       "axioms": [
@@ -1996,6 +1996,32 @@
       "statement_id": "sha256:06bae35a6ea6c09d4ac7a5bfb8e0f9905265600bfddae6c134b972358b27bcae",
       "line": 415,
       "signature": "theorem singular_grid_quadratic_correction (B : Finset ℝ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (he : Even (B.card + k)) : let data",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.eventually_unique_three_node_threshold": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeEndpointThresholdScale.eventually_unique_three_node_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:5ea479cf9cdc924ed4a16c32b799b441e170a2312ce7d8daf544d3fffb3c7567",
+      "line": 384,
+      "signature": "theorem eventually_unique_three_node_threshold (k : ℕ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.three_node_threshold_scale": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeEndpointThresholdScale.three_node_threshold_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:5ea479cf9cdc924ed4a16c32b799b441e170a2312ce7d8daf544d3fffb3c7567",
+      "line": 409,
+      "signature": "theorem three_node_threshold_scale (k : ℕ) : let D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
