@@ -14728,6 +14728,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.fixed_schedule_stability": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.fixed_schedule_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "line": 238,
+      "signature": "theorem fixed_schedule_stability {p q : Fin 64 → ℝ} {x y μ η : ℝ} (hμ : 0 < μ) (hp : μ ≤ p 63) (hq : ∀ c, 0 ≤ q c) (hq1 : ∑ c, q c = 1) (hx : |x| ≤ offsetBound) (hy : |y| ≤ offsetBound) (hm : margins *ᵥ p = margins *ᵥ q) (hmain : ∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ η) (hextra : |mean p x extraCommand - mean q y extraCommand| ≤ η) : |x - y| ≤ 80 * η / μ ∧ ‖p - q‖ ≤ 620000 * (η + 160 * η / μ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.small_top_mass_delay_ambiguity": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.small_top_mass_delay_ambiguity",
+      "kind": "theorem",
+      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "line": 433,
+      "signature": "theorem small_top_mass_delay_ambiguity : ∃ x y : ℝ, |x| ≤ offsetBound ∧ |y| ≤ offsetBound ∧ x ≠ y ∧ ∀ μ : ℝ, 0 < μ → μ ≤ 1 / 64 → ∃ p q : Fin 64 → ℝ, (∀ c, 0 < p c ∧ 0 < q c) ∧ (∑ c, p c) = 1 ∧ (∑ c, q c) = 1 ∧ margins *ᵥ p = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ margins *ᵥ q = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ p 63 = μ ∧ q 63 = μ ∧ (∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ 128 * μ * |x - y|) ∧ |mean p x extraCommand - mean q y extraCommand| ≤ 128 * μ * |x - y|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockObservation.adaptive_readings_not_injective",
