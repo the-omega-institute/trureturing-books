@@ -357,6 +357,21 @@ If one knows only $T\in O(8)$, adding $v_8=(3e_1+4e_8)/5$ gives eight sufficient
 
 For any sub-threshold rational probe list, stack its row vectors and row-reduce over the rationals. Form $U$ from independent rational columns of the resulting kernel, two for the orientation-preserving counterexample and one for unknown orientation. Then $T=I-2U(U^\mathsf{t}U)^{-1}U^\mathsf{t}$ explicitly fixes all probes. The lower bound also covers deterministic adaptive choices from ideal brightness readings. List the probes on the all-bright branch for $T=I$ and construct the alternative $T$ from that list. Every brightness, ensuing choice and decision is identical. The operation counted here is the specified single-line preparation and brightness test.
 
+<a id="mirror-arc-octant-sharp-seven-window-stability"></a>
+
+**If all seven windows are nearly bright, how far can an unmeasured direction move?** `MODEL / ARGUED` For the [seven rational probes](#mirror-arc-octant-finite-projective-equivalence-tests) take $T\in SO(8)$. Write $\epsilon=\max_j(1-P_+(v_j))$ and measure projective transport error in operator norm by $d(T)=\min_{\sigma=\pm1}\|T-\sigma I\|$. For $0\le a\le1/2$ the sharp global bound is
+
+$$
+\sup_{\epsilon\le a}d(T)=\min\{2,\ 5\delta\},\qquad
+\delta=\sqrt{2(1-\sqrt{1-2a})}.
+$$
+
+If $5\delta\le2$, each probe has a sign with $\|Tv_j-\sigma_jv_j\|\le\delta$. Opposite signs for $v_1,v_j$ would imply $2|\langle v_1,v_j\rangle|\le2\delta$ by preservation of the inner product and two triangle estimates for unit vectors. Their overlap is $3/5$ and $\delta\le2/5$, so all seven signs coincide at some $\sigma$.
+
+Put $D=(T-\sigma I)^\mathsf{t}(T-\sigma I)$. If $D\ne0$, its top eigenvalue has multiplicity at least two. Indeed $\sigma T\in SO(8)$ has conjugate nonreal eigenvalues and even multiplicity at $-1$. The top eigenspace thus contains a unit vector $u\perp e_8$. Write $t=\max_j|\langle v_j,u\rangle|$. Since $e_j=(5v_j-3v_1)/4$ for $2\le j\le7$, the absolute values of the first seven coordinates of $u$ are bounded by $t,2t,\ldots,2t$. Thus $1\le25t^2$. For a maximizing probe we get $\delta^2\ge v_j^\mathsf{t}Dv_j\ge\|T-\sigma I\|^2/25$. The universal distance bound is two.
+
+A single plane rotation attains the bound. The vector $u=(1,-2,-2,-2,-2,-2,-2,0)/5$ has absolute overlap $1/5$ with every probe. Rotate only in $\operatorname{span}(u,e_8)$, fixing its orthogonal complement. Writing $d=\|T-I\|$ gives $0\le d\le2$, $\|T+I\|=2$, and $v_j^\mathsf{t}Tv_j=1-d^2/50$ on all seven probes. This realizes $d=5\delta$ up to $a=48/625$, after which a half-turn already gives $d=2$. Among all transports for which every one of the seven ideal bright-port deficits is at most $a$, this is the largest possible projective operator error.
+
 <a id="mirror-arc-octant-isotropic-rational-random-windows"></a>
 
 **How can rational probes detect a rotation with equal probability in every two-plane?** `MODEL / ARGUED` In the [eight-dimensional line-window experiment](#mirror-arc-octant-finite-projective-equivalence-tests), let the relative transport $T$ rotate through $\theta$ on an unknown plane $W$ and fix its orthogonal complement. On each independent trial choose a rational unit probe $v$ and register whether the balanced recombiner returns the dark port. With probability $1/15$ choose a coordinate axis uniformly. With probability $14/15$ choose four distinct coordinates uniformly, give them independent signs $\pm1/2$, and set the other coordinates to zero. Every probe in this distribution is a rational unit vector.
@@ -368,6 +383,65 @@ $$
 $$
 
 This is the optimal worst-plane detection probability for single-line probes at fixed rotation angle. For any probe distribution, additionally average $W$ over the rotation-invariant law on planes. Every fixed unit probe then gives the same moments of $p,p^2$ above, so the plane-averaged dark probability must equal $\mu(d)$. Some plane has probability at most this value. The given rational distribution attains equality on every plane. On one fixed plane, independently redrawing the probe and preparing a fresh payload with noiseless readout gives probability $(1-\mu(d))^n$ of no dark event in $n$ trials. A half-turn gives $d=2$, $\mu=3/10$, and nine trials have miss probability $(7/10)^9<5\%$. The identity transport produces no dark events.
+
+<a id="mirror-arc-octant-120-equal-window-code"></a>
+
+**How can equal-weight six-bit cell addresses sample rational windows with no directional bias?** `MODEL / ARGUED` Use the coordinate alphabet of the [fourth-moment probes](#mirror-arc-octant-isotropic-rational-random-windows). A probe is a coordinate axis or a line supported on four coordinates with entries $\pm1/2$. An equal-weight table has exactly 120 entries in the following construction. Label the eight coordinates by $\mathbb F_2^3$ and include all eight coordinate axes. For every nonzero $n\in\mathbb F_2^3$ and $b=0,1$, take the four-point plane $n\cdot x=b$. On each plane include all eight projective sign choices, identifying opposite overall signs. This gives $8+14\cdot8=120$ lines. Each point lies on seven planes and any two points lie together on three, since $n$ must be nonzero and orthogonal to their difference. Thus $\mathbb E v_i^4=(1+7\cdot8/16)/120=3/80$ and $\mathbb E v_i^2v_j^2=(3\cdot8/16)/120=1/80$ for $i\ne j$. The second and fourth moments with an odd coordinate exponent vanish by sign averaging, and each coordinate second moment is $1/8$.
+
+Any equal-weight table in this alphabet that reproduces the uniform sphere's second and fourth moments has length $M$ divisible by 120. Let $a_i$ count appearances of axis $i$ and $b_i$ count the remaining probes containing coordinate $i$. The two moment equations $a_i+b_i/4=M/8$ and $a_i+b_i/16=3M/80$ force $a_i=M/120$. The table above is therefore shortest. A single uniform selection among 64 gates cannot match these moments using this probe alphabet.
+
+Suppose each throat supplies an independent uniform base-64 digit and the next frame can continue an unfinished address. No fixed cap $n$ gives an exact uniform selection among 120 labels, since $120\nmid64^n$. Allowing variable length, the least mean number of frames is $8207/4095$. For any exact sampling tree, extend stopped prefixes to depth $n$. Each output then occupies at most $\lfloor64^n/120\rfloor$ addresses, giving survival probability at least $(64^n\bmod120)/64^n$. All depth bounds can be attained at once. Start with one unassigned state, read a digit, allocate each complete group of 120 equal-weight children bijectively to the outputs, and carry the remainder forward. The numbers of unassigned states after depths $1,2,3,4,\ldots$ alternate as $64,16,64,16,\ldots$. Summing survival probabilities from depth zero gives $1+(4096+16)/4095=8207/4095$, and this sampler stops almost surely. The mean counts frames used to choose a direction. Payload preparation and detection have separate costs.
+
+<a id="mirror-arc-octant-native-paired-gate-address-stability"></a>
+
+**If each quaternion channel takes a legal six-bit gate, does their joint action preserve all 120 rational observation directions?** `MODEL / ARGUED` Split the [eight coordinates](#mirror-arc-octant-120-equal-window-code) by their high bit into two quaternion blocks, with low indices $0,1,2,3$ standing for $1,i,j,k$. Of the projective lines, 24 lie within a block, giving the twelve Hurwitz unit lines in each. The other 96 meet both blocks in two nonzero entries $\pm1/2$ apiece. The exclusive-or of the two low indices must be the same $d=1,2,3$ in both blocks. This is the affine-plane condition that the four three-bit addresses sum to zero bitwise. For each $d$ there are two choices of support per block and eight projective signs, giving 32 lines.
+
+For a native gate $H_{a,b}:q\mapsto u_aq\bar u_b$ with $u_a=(1+a_1i+a_2j+a_3k)/2$, set $p_a=a_1a_2a_3$ and order the support classes cyclically as $(1,2,3)$. The gate shifts the class by $(p_a+p_b)/2$ steps. The following finite multiplication verifies the rule. For each $a,b\in\{\pm1\}^3$, each of the six pairs $x<y$, and each choice of signs $\epsilon,\eta$, compute $u_a(\epsilon e_x+\eta e_y)\bar u_b$. The two nonzero entries are $\pm1$ and the exclusive-or of their indices gives the output class. Grouped by $(p_a,p_b)=(-,-),(-,+),(+,-),(+,+)$, the outputs on inputs $1,2,3$ are respectively $(3,1,2),(1,2,3),(1,2,3),(2,3,1)$. Thus 32 of the 64 gates give zero shift and 16 give each of the two nonzero shifts.
+
+With one gate per block, every pure-block line stays in the table. All cross-block lines remain if the shifts agree and all leave if they differ. Exactly $32^2+16^2+16^2=1536$ of the $64^2=4096$ ordered pairs preserve the whole table. Each of the other 2560 pairs still preserves the 24 pure-block lines as a set. For gates drawn uniformly and independently on both blocks at every tick, start with any cross-block line. The relative shift on the cyclic group of order three has one-step law $(3/8,5/16,5/16)$ and both nonconstant Fourier eigenvalues are $1/16$. At tick $n$ the probability of being back in the table is $(1+2\cdot16^{-n})/3$. The probability of remaining in it at every intermediate tick through $n$ is $(3/8)^n$. The two readings distinguish endpoint return from staying in the catalogue along the entire path. Membership refers to the finite probe table. Each step itself remains a well-defined rational orthogonal transport.
+
+<a id="mirror-arc-octant-native-double-step-address-invariant"></a>
+
+**When one and two native gates give exactly the same signed endpoint, what information must also agree at the midpoint?** `MODEL / ARGUED` In the [two-quaternion-block membership experiment](#mirror-arc-octant-native-paired-gate-address-stability), fix a target gate in each block with matching cyclic shifts. Each block may apply its target in one step or use any ordered two-gate word with exactly the same signed endpoint. Write $\sigma\in\mathbb Z/3$ for the one-gate support shift. In every such factorization **both component gates have shift $-\sigma$**. For any independent choices of the two factorizations, every cross-block input line from the 120-line table is still in that table at the midpoint and reaches the same endpoint. The direct schedule may idle before the midpoint to share the laboratory clock. This gives equivalence for table membership and terminal transport.
+
+An exact one-block computation verifies the shift rule. Number sign triples lexicographically from zero with $-1<+1$ and number gates as $8a+b$. Try all $64^2$ gate words. For $(L_1,R_1)$ followed by $(L_2,R_2)$ compare $(L_2L_1,R_2R_1)$ with the target pair, allowing a simultaneous negation. Exactly ten match each target. Counting first gates by shifts $0,+1,-1$ gives respectively $(10,0,0),(0,0,10),(0,10,0)$ for targets with shift $0,+1,-1$. Shifts add modulo three, which determines the second shift as well. The computation uses rational quaternion multiplication.
+
+Resolving the actual midpoint line supplies a different observation. Use target 63 in both blocks and start at $v=(1,1,0,0,1,1,0,0)/2$. The ten possible first gate indices above are $0,27,29,30,43,45,46,51,53,54$. Apply independent choices to the two blocks of $v$ and identify only a common overall sign. The 100 two-step histories give 28 distinct midpoint lines. Of these, $14,8,5,1$ lines occur respectively $2,4,6,10$ times, and none equals the idle line. A binary projection onto the idle line passes with probability $1/4$ for 68 histories and zero for the other 32, giving an equal-weight average of $17/100$. The idle route passes with probability one. The coarse membership test accepts every history, while this finer cut distinguishes the routes quantitatively in the same apparatus.
+
+<a id="mirror-arc-octant-reused-window-golden-tilt"></a>
+
+**How can a golden slope appear when a single observation treats every plane orientation equally?** `MODEL / ARGUED` Draw a label from the [120 equally weighted rational lines](#mirror-arc-octant-120-equal-window-code). Use independently prepared payloads for two dark-port measurements of the same half-turn plane $W$. Conditional on a probe $v$, one shot has dark probability $f=2p(1-p)$ with $p=\|\Pi_Wv\|^2$. Independently redrawing the label between shots gives double-dark probability $(3/10)^2$ for every plane. Reusing the same label instead gives $\mathbb E f^2$. This distinguishes orientations of one plane relative to the finite observation table.
+
+Take $W=\operatorname{span}(c e_0+s e_1,e_2)$, $c^2+s^2=1$, and put $z=c^2s^2$. The table's even sixth moments for exponent patterns $6$, $4+2$, and $2+2+2$ are $1/64,1/320,1/960$, respectively. The counts use seven supports per point, three per pair and exactly one per distinct triple. These match the uniform real sphere, so $\mathbb E p^2=1/10$ and $\mathbb E p^3=1/20$. In $4p^2(1-p)^2$ the first two terms then cancel, giving $\mathbb E f^2=4\mathbb E p^4$. Write $p=(cv_0+sv_1)^2+v_2^2$. After odd exponents cancel, the required eighth moments for $8$, $6+2$, $4+4$, and $4+2+2$ are $13/1280,1/1280,1/1280,1/3840$, respectively. Substitution gives
+
+$$
+\Pr(\text{both dark}\mid\text{same label})=\frac18-\frac{z}{20}+\frac{z^2}{8}
+=\frac3{25}+\frac18\left(z-\frac15\right)^2 .
+$$
+
+Two readings with the same label give $1/8$ on a coordinate plane. The minimum in this rotation family is $3/25$ at $z=1/5$. For positive $c,s$ the slope $s/c$ is then $(\sqrt5-1)/2$ or its reciprocal. Reuse of the attention label can reveal this two-shot extremum even though every individual reading has dark probability $3/10$. The golden-ratio statement concerns the given plane family and equal-weight observation table.
+
+<a id="mirror-arc-octant-target63-optimal-midpoint-readout"></a>
+
+**Can a single observation on one of the 120 rational lines optimally discriminate two common-endpoint schedules?** `MODEL / ARGUED` Take the [two-block gate target 63](#mirror-arc-octant-native-double-step-address-invariant) and unit input $v=(1,1,0,0,1,1,0,0)/2$. Give equal prior probabilities to the idle midpoint and the alternative in which each block independently draws one of its ten factorizations. Treat the latter 100 histories as a classical mixture of midpoint states $w_h$. Put $\rho=\sum_h w_hw_h^\mathsf{t}/100$, $P=vv^\mathsf{t}$, and $\Delta=P-\rho$. An effect $0\le M\le I$ that declares the direct route has success probability $(1+\operatorname{tr}(M\Delta))/2$. Its maximum uses the positive spectral projection of $\Delta$.
+
+Small integer matrices suffice. Apply each pair of possible first gates to $2v$ to obtain integer columns $z_h=2w_h$. Form $A=\sum_h z_hz_h^\mathsf{t}=400\rho$ and $D=100(2v)(2v)^\mathsf{t}-A=400\Delta$. The characteristic polynomial is
+
+$$
+\det(xI-D)=(x+40)^3(x^2+96x+1600)(x^3-216x^2-35840x-1088000).
+$$
+
+Since $P$ has rank one and $\rho\ge0$, $\Delta$ has at most one positive eigenvalue. The cubic changes sign between $333.31788$ and $333.31790$, so its root $\lambda$ there gives optimal success $1/2+\lambda/800\approx0.91664736$. If a single catalogue line $u$ is tested and a hit declares the direct route, enumerate its 120 integer columns $2u$. The maximum of $(2u)^\mathsf{t}D(2u)$ is 1328, reached only at the idle line $\mathbb R v$. Success is then $183/200=0.915$. The best success rates for these two readout classes differ by approximately $0.00164736$.
+
+To declare the direct route with zero false positives, the alternative mixture would need a null direction. Here $\det(xI-A)=(x-40)^4(x^2-144x+4800)(x^2-96x+1600)$, so $\rho$ is full rank and a positive effect with $\operatorname{tr}(M\rho)=0$ must vanish. In the other direction, declare the two-step route on $I-P$. This never misclassifies an idle input and is conclusive with probability $83/100$ on the two-step class. It is optimal because every effect with that zero-error property is dominated by $I-P$.
+
+<a id="mirror-arc-octant-reused-history-unambiguous-idle"></a>
+
+**Can two copies sharing a hidden two-step history identify the idle route without false positives when one copy cannot?** `MODEL / ARGUED` In the [target-63 midpoint experiment](#mirror-arc-octant-target63-optimal-midpoint-readout) the direct route gives $v=(1,1,0,0,1,1,0,0)/2$. All 28 possible two-step midpoint lines have positive weight. Denote their unit representatives by $w_i$. Prepare a fresh payload in each trial and allow a joint midpoint measurement. If the alternative redraws its factorization independently each time, its state on $m$ copies is $\rho^{\otimes m}$. Since $\rho$ has full rank, no finite $m$ permits a conclusive idle report with zero false positives.
+
+If the factorization is drawn only at the start of each group and reused throughout that group, the alternative support becomes $\mathcal S_m=\operatorname{span}\{w_i^{\otimes m}\}$. Two copies already give an explicit zero-error witness. In the first quaternion block, every two-step midpoint has support of low-index exclusive-or class three, so $(w_i)_0(w_i)_1=0$ for every line. The projector onto $(e_0\otimes e_1+e_1\otimes e_0)/\sqrt2$ has probability zero on each repeated alternative and $1/8$ on the idle input $v\otimes v$.
+
+The optimal conclusive probability on the idle input is $\|\Pi_{\mathcal S_m^\perp}v^{\otimes m}\|^2$, since that orthogonal projector dominates every allowed positive effect. The first three values follow by finite rational arithmetic. For $z_i=2w_i$ form the Gram matrix with entries $(z_i^\mathsf{t}z_j)^m$, restrict it to the principal submatrix $G$ on a set of independent column indices, and take $b_i=(z_i^\mathsf{t}(2v))^m$ on the same indices. The desired probability is $1-b^\mathsf{t}G^{-1}b/4^m$. At $m=1,2,3$ the ranks are $8,23,28$ and the optimal conclusive probabilities are $0,3/8,6/7$, respectively. Three copies make all the repeated midpoint directions linearly independent. Both sampling mechanisms have identical single-copy readings. Linking multiple observations to the same attention address changes the power of their joint readout.
 
 <a id="mirror-arc-octant-throat-divisibility-retention-law"></a>
 
@@ -424,6 +498,14 @@ $$
 
 One obtains $B^2(z,w)=(iz,iw)$, $B^4=S^2=-I$, and $SB=B^{-1}S$, with both sides of the last relation sending $(z,w)$ to $(-kw,-kz)$. Thus $B$ has order exactly eight, and the two channels attain the [rational dimension bound](#mirror-arc-octant-rational-klein-phase-dimension). The extra operations are the coherent swap and the ability to address a branch. Each quaternion rotation within a branch is compiled from the original 64 gates. The period and seam square use these signed lifts. To distinguish $B^4$ from $I$, or $S^2$ from $S^4$, use the same normalized payload in the operated arm and coherent identity reference. Give the arms equal positive amplitudes and recombine them at a balanced, phase-calibrated in-phase port. The negative sign gives zero bright-port probability and the positive sign gives one. Projective observations of the isolated payload coincide on these returns.
 
+<a id="mirror-arc-octant-signed-arc-duration-invariant"></a>
+
+**Do four transverse steps and two throat crossings take equal arc time when they reach exactly the same signed endpoint?** `MODEL / ARGUED` Use the [rational two-channel spin transport](#mirror-arc-octant-native-two-channel-spin-clock) with $B(z,w)=(iw,z)$ and $S(z,w)=(jz,-kw)$, so $B^4=S^2=-I$. Add a timing model. Retain signed states on the real unit sphere $S^7$, visit each gate checkpoint in sequence, connect adjacent checkpoints by shortest great-circle arcs, and impose angular speed at most $\omega>0$. The arcs may be selected for the given input. For a unit input $x$ both $S$ arcs subtend $\pi/2$ since $S^\mathsf{t}=-S$. The four $B$ arcs all subtend $\theta=\arccos(x^\mathsf{t}Bx)$ by orthogonality of $B$. The minimum checkpoint durations are therefore $T_S=\pi/\omega$ and $T_B=4\theta/\omega$.
+
+Put $H=(B+B^\mathsf{t})/2$. Since $B^{-2}=-B^2$, one has $H^2=I/2$ and $\operatorname{tr}H=0$. The Rayleigh quotient of $H$ ranges over $[-1/\sqrt2,1/\sqrt2]$ on real unit vectors, so $T_B/T_S$ ranges over $[1,3]$. Equal durations occur exactly for $Hx=x/\sqrt2$. The matrix $H$ is rational, so no nonzero rational input lies in this eigenspace. Rational unit points are dense on the sphere and approach equality arbitrarily closely. Both routes can use a preset common clock by waiting for the longer route, in which case waiting counts toward the clock duration.
+
+Restrict now to the eight axes and the 112 rational sign lines on the fourteen affine four-point supports. Enumerate $x^\mathsf{t}Bx$ with $0,1,2,3$ indexing $1,i,j,k$, the first four coordinates forming the left block, and all eight projective sign choices on each support. The values $1/2,0,-1/2$ have multiplicities $24,72,24$, respectively. The catalogue duration ratios are therefore $4/3,2,8/3$. The two endpoint transports coincide and every catalogue input registers a time difference under this continuous arc-speed calibration. These are minimum experimental durations for the specified state-space trajectories. Physical proper time requires an independent metric.
+
 <a id="mirror-arc-octant-seam-two-read-memory"></a>
 
 **How can reading the same path label twice give bright-port probabilities $1,\ 1/2,\ 0$?** `MODEL / ARGUED` On the [two-channel rational transport](#mirror-arc-octant-native-two-channel-spin-clock), an external path control coherently selects two equally weighted schedules. The first applies $B$ at each of four ticks. The second waits except for one $S$ on each of ticks $2,4$. Both start with the same unit quaternion in internal channel $0$. Their signed endpoints agree since $B^4=S^2=-I$. After ticks $1,2,3,4$, the first schedule has channel labels $1,0,1,0$, and the second has label $0$ throughout. A channel read at tick $2$ writes the same label on both routes. Now read at ticks $1,3$ instead.
@@ -431,6 +513,29 @@ One obtains $B^2(z,w)=(iz,iw)$, $B^4=S^2=-I$, and $SB=B^{-1}S$, with both sides 
 Initialize a memory bit in $|0\rangle$. Leave it untouched on channel $0$ and apply a controlled write on channel $1$. With a fresh bit at each cut and $X|0\rangle=|1\rangle$, the final records are $|11\rangle$ and $|00\rangle$. Recombine the routes in phase and trace out the records. The bright-port probability is $1/2$. Reuse one bit instead and specify $X|1\rangle=|0\rangle$. Since $X^2=I$, both routes leave $|0\rangle$, restoring unit bright probability. A third device reuses a bit with $J|0\rangle=|1\rangle$ and $J|1\rangle=-|0\rangle$. Two controlled writes give $J^2=-I$. Reading the memory alone returns zero with certainty on both paths, yet the in-phase port is dark. All three values follow from $P_+=(1+\operatorname{Re}\langle m_S,m_B\rangle)/2$.
 
 For a tunable rational rotation $U|0\rangle=c|0\rangle+s|1\rangle$ and $U|1\rangle=-s|0\rangle+c|1\rangle$, with $c^2+s^2=1$, fresh bits give $P_+=(1+c^2)/2$ and reuse gives $P_+=c^2$. Reporting the classical flip probability $s^2$ per write therefore leaves the terminal comparison underdetermined across devices with unspecified reuse and coherent writing rules. Here all writes are reversible and the raw labels are kept inside the apparatus between the cuts. Any permanently retained external copy of an orthogonal route tag enters the record overlap at recombination.
+
+<a id="mirror-arc-octant-two-write-landau-orientation"></a>
+
+**Can a prime frequency recover the orientation of two writes after the terminal histogram loses it?** `MODEL / ARGUED` In the [two-write coherent memory experiment](#mirror-arc-octant-seam-two-read-memory), let an external readout device set the rotations to $\alpha=\gamma\log2$ and $\beta=\gamma\log(3/2)$ at positive zero ordinate $\gamma$. The readout supplies these angles. Reuse one memory bit and turn the second write in either the same or the opposite direction. The bright probabilities are
+
+$$
+P_+=\tfrac12(1+\cos(\gamma\log3)),\qquad
+P_-=\tfrac12(1+\cos(\gamma\log(4/3))).
+$$
+
+With fresh bits the probability is $P_f=(1+\cos\alpha\cos\beta)/2=(P_++P_-)/2$. Sampling positive ordinates with multiplicity and normalizing by their count $N(Y)$ gives $P_+$ and $P_-$ the same limiting histogram, the arcsine law on $[0,1]$. In fact $3$ and $4/3$ are multiplicatively independent since $3^a(4/3)^b=2^{2b}3^{a-b}=1$ forces $a=b=0$. By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula, the count average of each nonconstant integer character vanishes. The two angles are thus independent uniform variables in the torus limit. Each reused-bit reading has limiting variance $1/8$, whereas the fresh-bit reading has variance $1/16$.
+
+To recover the orientation, keep totals to a common height $Y$ and normalize the centered sum by height. Since $3$ is prime and $4/3$ is a noninteger,
+
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_+-1/2)
+=-\frac{\log3}{4\pi\sqrt3},\qquad
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_--1/2)=0 .
+$$
+
+Fresh bits give the mean of the two limits.
+
+`CERT / NUM` For the first $100000$ positive ordinates of Odlyzko's table, divide by the last ordinate. Enclose each entry with radius $3\cdot10^{-9}$ and sum the two cosine formulas. The finite height readings lie in $[-0.05047206,-0.05047204]$ and $[0.000029779,0.000029781]$ for the two orientations, respectively. Only count, total intensity and height need be stored. The leading count law conceals an orientation difference retained by the height-normalized sums. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) · [Interval replay](https://github.com/the-omega-institute/trureturing-books/pull/6910#issuecomment-7386107504)
 
 <a id="mirror-arc-octant-real-cut-rank-parity"></a>
 
