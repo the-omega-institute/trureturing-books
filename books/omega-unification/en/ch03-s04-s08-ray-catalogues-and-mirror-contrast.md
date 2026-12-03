@@ -937,6 +937,20 @@ In the squared distance, the cross term is the real part of the inner product ti
 
 An apparatus initialized solely on the standard axis $i$ cannot prepare either pivot using rational unit spinors. For $g=a+bi+cj+dk$, the first coordinate $x$ of $g i\bar g$ satisfies $(1+x)/2=a^2+b^2$. The two pivots give $5/6$ and $169/294$, each of valuation $-1$ at three. A nonzero sum of two rational squares has even valuation there. After removing common factors of three from the two integer numerators, their squared sum is nonzero modulo three, and the common denominator is squared. Once $p$ is supplied, one denominator-seven half-turn suffices to switch the pivot. This acts on the intermediate preparation. A proper rotation of the entire setup fixing the ordered orthogonal endpoints would also fix their cross product and must be the identity. [Rational Hopf orbit criterion](#mirror-quarter-hopf-rational-orbits)
 
+<a id="mirror-arc-octant-clock-inert-height"></a>
+
+**Which rational preparations can the total angular length alone exclude?** `MODEL` In the [constant-speed octant experiment](#mirror-arc-first-rational-same-duration-pair) let $H=-\cos\ell\in\mathbb Q$, with $0<H<1$, and write $w=(x,y,z)$ for the pivot. Let $\nu_p$ denote the valuation at the prime $p$ and $d$ the pivot's least common denominator.
+
+`ARGUED` Suppose $p\equiv3\pmod4$ occurs in the reduced denominator of $H$. The existence of a rational pivot then forces
+
+$$
+-\nu_p(H)=2\nu_p(d).
+$$
+
+Write $k=-\nu_p(H)>0$. If $p\nmid d$, the leading term in $H^2+2xyH-z^2=0$ has strictly lower valuation than every other nonzero term and cannot cancel. Thus $m=\nu_p(d)>0$. Clear the least denominator in the sphere equation to obtain $i^2+j^2+l^2=d^2$. All three numerators must be units modulo $p$. If one vanished, the remaining two squares would sum to zero modulo $p$. Since $-1$ is a quadratic nonresidue, both would vanish, contradicting primitivity. Each coordinate therefore has valuation $-m$. The three clock-equation terms have valuations $-2k,-k-2m,-2m$ respectively. The middle valuation is below the last. The minimum must occur twice, forcing $k=2m$.
+
+For example, $H=1/3$ occurs in the real octant at $x=y=z=1/\sqrt3$, while this clock reading excludes every rational pivot. At $H=1/9$, every coordinate of every rational pivot has valuation $-1$ at three. Starting from any positive coordinate axis, conjugation by a rational unit spinor gives a component $w_j$ along that input axis for which $(1+w_j)/2$ is the sum of two rational squares. Every nonzero such sum has even valuation at three. All rational pivots at this clock reading therefore require an additional initial-direction preparation. The [dense phase experiment](#mirror-arc-octant-fixed-clock-elliptic-density) allows externally supplied rational pivots, giving an operational distinction between preparation rules.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
