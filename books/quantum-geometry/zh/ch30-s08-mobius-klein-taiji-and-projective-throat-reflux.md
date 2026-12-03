@@ -336,6 +336,10 @@ $$
 
 将子午坐标交换 $[w:x]\mapsto[x:w]$ 复化，在黎曼球面 $\mathbb{CP}^1$ 上得到全纯对合 $\zeta\mapsto1/\zeta$，互换 $0$ 与 $\infty$，固定 $\pm1$。共轭反演 $\zeta\mapsto1/\bar\zeta$ 则固定单位圆。四维实算子 $\mathcal J$ 在 $S^3$ 上无法诱导霍普夫商的映射。对霍普夫映射 $q\mapsto q\mathbf i\bar q$，写 $q=a+\mathbf j b$，其中 $a=w+ix,\ b=y-iz$。将 $(1,1)$ 与 $(i,i)$ 归一化，得到同一条纤维上的两个代表元。由于 $\mathcal J(a,b)=(i\bar a,-ib)$，它们的像分别落在不同的复射线 $[1:-1]$ 与 $[1:1]$ 上。
 
+选定三级子胞后，以其三个本原列组成可逆矩阵 $B$。新地址的单位方向 $x$ 对应原球面上的 $f_B(x)=Bx/\lVert Bx\rVert$。沿正向单位切基 $u,v$ 微分，计算 $f_B(x),df_B(u),df_B(v)$ 的标量三重积时，微分中沿 $Bx$ 的项消失，有向面积因子为 $\det B/\lVert Bx\rVert^3$。因此 $L=3$ 回到 $L'=0$ 时可以保留原胞的度量。连续两次重置满足 $f_B\circ f_C=f_{BC}$，面积因子按链式法则相乘。要读出相应的旋量返回符号，还须指定标架的旋转路径和初始提升。
+
+父地址可用一个正整数保存。从哨兵 $h=1$ 开始，选中门 $0\le d<64$ 时写入 $h\gets64h+d$。对 $64$ 取商和余数就能逐层找回父地址与门号。一个七条分数的 FRACTRAN 程序把 $5\cdot2^h19^d$ 送到停机态 $17\cdot2^{64h+d}$，执行步数为 $130h+2d+2$。每轮增加六个地址比特，累计历史和执行步数都随寻址深度增长。[分数程序与停机证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370247089)
+
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
 :::
@@ -374,6 +378,12 @@ $$
 因此第一圈的投影是 $\pi_1(\mathbb{RP}^3)\cong\mathbb Z_2$ 的非平凡元，走两圈则回到提升的起点。这与定轴圆周上的历史提升相符。实验卡用整数四元数幂标出离散站点的有理射影类，并用单位旋量读出端点符号。见 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)。
 
 在 $\theta=\pi$ 处，视界点满足 $[0:\mathbf n]=[0:-\mathbf n]$。沿同轴从 $0$ 转到 $3\pi/2$ 再原路折返的回路也经过同一视界点，却提升到 $+1$。回路的提升端点取决于路径的同伦类。将这个定轴回路与[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)的对跖卦限、太极喉道及费米子自旋相联系，是本书的 `MODEL`。莫比乌斯带沿核心圈一周的法向反转提供了独立的几何对照。
+
+连续观察几次，能够辨认这两张页吗？在一个带符号的读出模型中，固定 $q=(\cos\alpha,n\sin\alpha)$，$0<\alpha<\pi/6$，两页 $\pm q$ 先验各半。每次从六十四个地址中独立等权重抽一对门，$L,R$ 各以三个比特选择赫维茨单位 $(1\pm i\pm j\pm k)/2$。只给出四分量输出 $g=L(\pm q)\bar R$，各次曝光共用同一根未知单位轴 $n$。由于二十四个赫维茨单位彼此至少相隔 $\pi/3$，读数具有唯一的最近标准 $c=\pm L\bar R$。除标准外，$\operatorname{Im}(\bar c g)/\sin\alpha=Rn\bar R$ 还给出转动后的轴。第一次读出的向量将未知轴限制在一个有限的正四面体群轨道内。
+
+在轨道 $O$ 中把可能的有符号读数写成 $z=(c,v)$。令 $d=|O|$，对每个可能的共同轴 $u\in O$，用 $A_u(c,v)=\#\{w:L_w\bar R_w=c,\ R_wu\bar R_w=v\}$ 统计全部六十四个地址，重合的地址逐一计入。对 $m$ 拍报告 $\boldsymbol z$，正页的整数权重是 $H(\boldsymbol z)=\sum_{u\in O}\prod_{i=1}^m A_u(c_i,v_i)$，负页则将全部 $c_i$ 翻号。两权重逐格取小再求和，除以 $2d\,64^m$ 得到等先验误判率。门律在正四面体群共轭下不变，将最优规则在该群上平均便在轨道内处处达到同一风险。非恒等旋转只有绕坐标轴的半圈和绕体对角线的三分之一圈，稳定子阶数为 $1,2,3$，轨道大小依次为 $12,6,4$。自由轨道的门置换彼此同构，两个体对角线轨道由取负交换。取方向分别平行于 $(1,2,4),(1,0,0),(1,1,1)$，一、二、三拍的逐格较小权重之和分别为 $(480,22272,920064)$、$(240,11136,513024)$、$(160,7424,311296)$。
+
+对每个可能的共同方向先将各拍的条件概率相乘，再在轨道内等权求和，可得到两页的最优判别。群对称性使该规则在同一轨道上各处的风险相同。一次、两次和三次曝光在最坏输入轴上的误判率分别为 $5/16,29/128,167/1024$。只保留最近标准时，前两次的数值相同，三次为 $173/1024$。第三次曝光时，完整读数对一般方向、坐标轴方向、体对角线方向的误判率依次为 $599/4096,167/1024,19/128$，坐标轴达到最坏值。若仅观察射影旋量，两页逐地址重合，等先验误判率为 $1/2$。 [标准方向的判别](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368964970) · [共用轴的有限计数](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369151432)
 
 实验瓶身的瓶颈和瓶壁各有一条原像圆周，它们在空间中重合成一条平凡结 $\Gamma$（手工推导）。令 $v=v_-$、$k=\cos v$，以 $\Gamma_s(v)=B(u_s(k),v)$ 将瓶颈的参数图收到中央截面，其中 $u_s(k)=(1-s)u_-(k)$，$0\le s\le1$。前面的区间证书给出 $m'(k)>0$，故 $s<1$ 时 $u_s'(k)>0$。 [自交圆周及横截性计算](#ch30-bottle-double-circle)
 
