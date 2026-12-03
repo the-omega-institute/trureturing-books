@@ -1,6 +1,6 @@
 # 正核 Nyman 误差的完整逆夹逼 {#sec-appm-nyman-positive-kernel-certificates}
 
-[变号核的积分绝对系数方法](appendix-m-nyman-signed-kernel-certificates.md)保留符号变化的代价。这里转向另一个几何问题：共享核重新为正后，怎样同时控制锚点误差、有限 Gram 尾部及两者的混合项？十六函数的完整逆夹逼、十七函数的精度障碍与修复、十八至十九函数的绝对行和尾界构成同一条论证链。正核只控制锚点能量；完整方向误差还须独立证明。
+[变号核的积分绝对系数方法](appendix-m-nyman-signed-kernel-certificates.md)保留符号变化的代价。这里转向另一个几何问题：共享核重新为正后，怎样同时控制锚点误差、有限 Gram 尾部及两者的混合项？十六函数的完整逆夹逼、十七函数的精度障碍与修复、十八至十九函数的绝对行和尾界，以及二十函数的端点障碍构成同一条论证链。正核只控制锚点能量；完整方向误差还须独立证明，即使余数周期没有变化。
 
 以下均为**手工推导，未在 Lean 中形式化**。沿用前页逐因子证明的 $P_k,R_k,S_{15},H_{15}^{\pm}$、求积核 $K$ 及多项式 $G^{\pm}$；[完整定义与倒数界](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k14-signed-kernel)是本页的解析输入。每个维数及每种包络都重新定义中点，旧证书与障碍保留各自对象。这些固定维数的估计不证明维数增长时的 Nyman 密度、零点单重性或独立 RH 路线；推导不使用另行冻结的经典 RH 定理。
 
@@ -734,3 +734,130 @@ $$
 两种精确算法一致核对全部三十六个矩、$119$ 个正质量、选定截止的整个核、全部 $493$ 个有限预算和无限尾部。第一种用幂基积分、有理求逆与秩一更新。第二种用割圆递推、闭合二项式倒数和、移位矩与有理 Newton 插值重算输入，并在公共分母的整数 Gram 和上作全新的无分数正 LDL 分解：对称 Bareiss 消元每次整除的余数都为零，每个枢轴为正，每次求解残差严格为零。它另行逐项核对 $\mathcal D_0$ 与绝对行和。这是同一承担者使用两种算法，既非独立评审，也非 Lean 验证；开单元积分、可测归属与矩阵序由上述手工证明负责。
 
 十九函数证书保留十八函数及十七函数各阶结果的独立中点。固定中点后，加深夹逼确实足以修复本节未能判定的粗预算；它不修复其他中点已证明的严格端点障碍，也不比较不同维数的实际误差。这个固定维数结论不证明维数增长时的 Nyman 密度、零点单重性或独立 RH 路线。
+
+## M.8.7.10 二十函数：相同周期与次单位锚点能量仍不足够 {#sec-appm-nyman-k20-endpoint-obstruction}
+
+十九函数的粗夹逼只是未决，加深有限截止便能修复。加入第二十个函数后，余数周期保持不变，首截止的完整核仍为正，最大锚点能量仍小于一；然而，新包络内已有一个端点的完整平方方向误差严格大于一。这是**手工推导，未在 Lean 中形式化**，针对指定中点和共享误差集。它不是真实解析锚点误差的下界，也不能靠单独加深 Gram 夹逼消除。
+
+### M.8.7.10.1 新包络必须重算全部三十八个矩
+
+取 $Tc=\sum_{k=1}^{20}c_k\rho_k$、$a_k=1/k$，令 $Z_0$ 的列为 $e_k-e_1/k$，$2\le k\le20$。把十六函数定义中 $v_j,A_M,A,\mathsf J_M,q,B$ 的上限改为 $20$。开胞元积分与望远镜求和仍给出收敛及
+
+$$
+B=\sum_{k=2}^{20}\left(\frac{k-1}{k}\right)^2
+ =\frac{156081455609383441}{10838475198270720},
+\qquad 0\preceq A-A_N\preceq\frac BN I.
+$$
+
+前十九个余数向量线性无关：第二十坐标先给出 $\sum_jjc_j=0$，其余坐标给出 $\sum_j\lfloor j/k\rfloor c_j=0$。由第十九坐标向下消元至第二坐标，再用首个等式消去 $c_1$。故 $A_M$ 正定当且仅当 $M\ge20$，且 $A$ 正定。约束 $a^{\top}c=1$ 仍是仿射归一化。
+
+沿用十九函数中已经完全指定的 $H_{19}^{\pm}$，只加入一个新的割圆因子及其倒数界。在 $[0,1]$ 上置
+
+$$
+\begin{aligned}
+\Phi_{20}(x)&=1-x^2+x^4-x^6+x^8,&
+S_{20}&=S_{19}\Phi_{20}=\prod_{d=2}^{20}\Phi_d,\\
+Q_k&=R_kS_{20}/P_k\quad(2\le k\le20),&
+z&=1-\Phi_{20}=x^2(1-x^2)(1+x^4),\\
+0&\le z\le2x^2(1-x^2)\le\tfrac12,&
+h_{20}^-&=1+z,&h_{20}^+&=1+z+2z^2,\\
+\Phi_{20}h_{20}^-&=1-z^2,&
+\Phi_{20}h_{20}^+-1&=z^2(1-2z)\ge0,\\
+H_{20}^{\pm}&=H_{19}^{\pm}h_{20}^{\pm},&
+H_{20}^-&\le1/S_{20}\le H_{20}^+.
+\end{aligned}
+$$
+
+保留的精度为 $\ell_{17}=\ell_{19}=31$、$\ell_{13}=7$、$\ell_{11}=3$ 及 $\ell_3=\ell_4=\ell_5=\ell_7=1$，其余因子沿用各自倒数界。每个 $P_k$ 整除 $S_{20}$，而 $S_{20}$ 整除 $P_{232792560}$。周期及 $S_{20}(1)$ 均为 $232792560=\operatorname{lcm}(1,\ldots,20)$，与十九函数相同；$S_{20}(0)=1$。但 $S_{20}$ 和各 $Q_k$ 的次数变为 $127$ 和 $126$。商的割圆因子在区间上为正，故 $Q_k\ge0$。倒数乘积的下、上次数为 $1239,1366$。
+
+余数生成恒等式及非负积分给出 $q=\int_0^1Q(x)K(x)/S_{20}(x)\,dx$。保留已证明的求积因子 $G^{\pm}$，重新定义
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{20}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{20}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
+\mathcal C_{20}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\in L^\infty((0,1);\mathbb R),\ \lVert\xi\rVert_\infty\le1\right\}.
+\end{aligned}
+$$
+
+这里 $L\le K(t^4)/S_{20}(t^4)\le U$，$D,m$ 的次数均为 $5479$，矩被积式次数至多 $5986$。逐单项积分保留完整 Jacobian $4t^3$，重算十九个宽度矩和十九个中点矩；不借用十九函数的任何中点坐标。令 $\xi=(K(t^4)/S_{20}(t^4)-m)/D$ 于 $D>0$ 处，其余处为零；包络保证 $D=0$ 处的分子也为零。此可测有界函数证明 $q-\widehat q\in\mathcal C_{20}$，常值 $\xi=\pm1$ 则证明 $\pm b\in\mathcal C_{20}$。
+
+### M.8.7.10.2 整个正核精确控制锚点能量
+
+使用次数 $126$ 的 Bernstein 基，逐项积分所有质量：
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{126}{i}x^i(1-x)^{126-i},&Q&=Z\beta,\\
+Z_{ki}&=\sum_{r\le i}[x^r]Q_k\frac{\binom{i}{r}}{\binom{126}{r}},&
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le126),\\
+\mathcal B_{20}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+\mathcal C_{20}&\subseteq\mathcal B_{20},&b&=Z\omega.
+\end{aligned}
+$$
+
+由于 $D\ge0$ 连续且 $D(0)>0$，全部 $127$ 个质量严格为正。共享误差的盒包含关系由 $\eta_i=\int_0^1 4t^3D(t)\beta_i(t^4)\xi(t)\,dt$ 给出。完整 $127\times127$ 系数矩阵的精确有理计算满足
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{20}Z)_{ij}&=2,\\
+0.92496972&<b^{\top}\mathsf J_{20}b<0.92496973<1,\\
+\max_{e\in\mathcal C_{20}}e^{\top}\mathsf J_{20}e
+ &=\max_{e\in\mathcal B_{20}}e^{\top}\mathsf J_{20}e
+ =b^{\top}\mathsf J_{20}b.
+\end{aligned}
+$$
+
+整个非负 Bernstein 基保证的是全正方形上的正性，而不是网格抽样。对 $e=Z\eta$，逐项取绝对值给出 $e^{\top}\mathsf J_{20}e\le\omega^{\top}Z^{\top}\mathsf J_{20}Z\omega$；两个常值符号端点达到等号。这只控制锚点能量，尚未控制中点与有限截止的混合项。
+
+### M.8.7.10.3 完整无限 Gram 二次型的严格端点障碍
+
+对本节新中点重新取 $y_M=\mathsf J_M\widehat q$、$r_M=e_1-Z_0y_M$、$w_*=T(e_1-Z_0A^{-1}q)$。仿射配方给出唯一最小范数方向，并给出
+
+$$
+\mathcal F_M(e)=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),
+\qquad \lVert Tr_M-w_*\rVert_2^2=\mathcal F_M(q-\widehat q).
+$$
+
+只有真实锚点误差才在右式识别出 $w_*$。其他允许误差对应合成比较方向 $T(e_1-Z_0A^{-1}(\widehat q+e))$，并不改变解析锚点 $q$。
+
+令 $N=4096$、$A_N^+=A_N+(B/N)I$、$y=\mathsf J_{20}\widehat q$，对 $\varepsilon=\pm1$ 置 $u_\varepsilon=\widehat q+\varepsilon b$。先完整展开，再分别对 $A$ 和 $A^{-1}$ 应用矩阵序：
+
+$$
+\begin{aligned}
+(A_N^+)^{-1}&\preceq A^{-1}\preceq\mathsf J_N,\\
+\lambda_\varepsilon&:=y^{\top}A_Ny-2y^{\top}u_\varepsilon
+ +u_\varepsilon^{\top}(A_N^+)^{-1}u_\varepsilon,\\
+\upsilon_\varepsilon&:=y^{\top}A_N^+y-2y^{\top}u_\varepsilon
+ +u_\varepsilon^{\top}\mathsf J_Nu_\varepsilon,\\
+\lambda_\varepsilon&\le\mathcal F_{20}(\varepsilon b)\le\upsilon_\varepsilon.
+\end{aligned}
+$$
+
+两界原样保留混合项 $-2y^{\top}u_\varepsilon$。所有小数均表示精确有理数；下表是夹逼量的向外区间：
+
+| $\varepsilon$ | $\lambda_\varepsilon$ 所在区间 | $\upsilon_\varepsilon$ 所在区间 |
+| --- | --- | --- |
+| $-1$ | $(1.03097994,1.03097995)$ | $(1.06340682,1.06340683)$ |
+| $+1$ | $(0.74760150,0.74760151)$ | $(0.81827721,0.81827722)$ |
+
+因此
+
+$$
+\begin{aligned}
+-b&\in\mathcal C_{20},&
+1&<1.03097994<\mathcal F_{20}(-b)<1.06340683,\\
+\neg\bigl(&\forall M\in\mathbb N,\ M\ge20\ \Longrightarrow
+ \forall e\in\mathcal C_{20},\ \mathcal F_M(e)<1\bigr).
+\end{aligned}
+$$
+
+这是指定包络的严格反例，已经位于真正的共享可测误差集内，并非扩大到 Bernstein 盒才产生的障碍。当前下界已大于一，进一步收紧 Gram 尾界不能让同一端点变为次单位。改变倒数精度则会重新定义中点、半径与允许集，必须重新计算全部对象；不能借用本节数值。
+
+两套精确算法逐项符合全部三十八个矩、$127$ 个正质量、$16129$ 个核系数及两个完整端点夹逼。第一套用幂基积分、有理矩阵求逆及原生 Gram 有理求和。第二套由割圆递归与闭合二项式和重构倒数乘积，以系数递推重构 $Q$，以十六个有理节点重构求积核，以 Newton 插值重构 Bernstein 多项式，再用移位矩积分；共同分母整数 Gram 矩阵上的无分数正 LDL 分解每次除法余数为零、每个枢轴为正、每个求解残差为零。这是同一工作者运行的两套算法，不是独立评审或 Lean 验证；解析积分、可测成员资格及逆矩阵序仍由上述手工证明负责。
+
+二十函数的结论保留十九函数证书及各个更早中点的全部效力。它否定的是一个固定包络的统一次单位保证，不给出真实锚点误差下界，不比较不同维数的实际误差，也不证明维数增长时的 Nyman 密度、零点单重性或独立 RH；推导不使用另行冻结的经典 RH 定理。

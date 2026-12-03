@@ -2684,6 +2684,7 @@ def verify_inherited_apertures(children):
         (3, 3, 3): ((53, 5, 13), (1, 13, 5)),
     }
     diameters = {}
+    child_matrices = {}
     pivot_types = []
     for word, ray_pair in rays.items():
         for perm in permutations(range(3)):
@@ -2695,6 +2696,7 @@ def verify_inherited_apertures(children):
             squared_cosines = [Fraction(int(gram[i,j])**2, int(gram[i,i]*gram[j,j]))
                                for i,j in combinations(range(3),2)]
             diameters[suffix] = min(squared_cosines)
+            child_matrices[suffix] = matrix
             minors = []
             for pivot in range(3):
                 i,j = sorted({0,1,2}-{pivot})
@@ -2714,7 +2716,85 @@ def verify_inherited_apertures(children):
     assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
     assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
 
+    verify_fixed_pivot_readouts(child_matrices)
     print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
+
+
+def verify_fixed_pivot_readouts(cells):
+    """Test exact shared readout and enclose a forbidden target in all 64 closed cells."""
+    target = Fraction(7, 256)
+    gain = 2 * arb(2).log() / (arb(263) / 256).log()
+    planes = {
+        (1, 1, 1): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 1): ((0, 0, 1), (1, -1, 0)),
+        (0, 1, 2): ((2, -3, 0), (3, 2, -13)),
+    }
+
+    def dot(left, right):
+        return sum(x*y for x,y in zip(left, right))
+
+    signatures = []
+    for word, (u, v) in planes.items():
+        pivot = tuple(int(cells[word][i, 1]) for i in range(3))
+        assert dot(pivot, u) == dot(pivot, v) == dot(u, v) == 0
+        a, b = dot(u, u), dot(v, v)
+        residues = {(a*x*x + b*y*y) % 128 for x in range(128) for y in range(128)
+                    if (x | y) & 1}
+        classes = set()
+        for residue in residues:
+            power = residue & -residue
+            assert power and 8*power <= 128
+            classes.add(((power.bit_length()-1) % 2, (residue // power) % 8))
+        signatures.append(classes)
+    assert signatures[0] & signatures[1] == {(0, 1), (1, 1)}
+    assert signatures[2] == {(0, 3), (0, 5), (1, 3), (1, 5)}
+    print("Fixed-pivot dyadic square classes for 111, 011, 012:", [sorted(s) for s in signatures])
+
+    farthest = {}
+    brackets = {bits: [] for bits in (12, 18, 24)}
+    for word, matrix in cells.items():
+        gram = matrix.transpose() * matrix
+        norm = int(gram[1, 1])
+        edges = []
+        for j in (0, 2):
+            mixed = int(gram[1, j])
+            discriminant = norm * int(gram[j,j]) - mixed**2
+            edges.append((Fraction(discriminant, mixed**2), discriminant, mixed))
+        farthest[word], discriminant, mixed = max(edges)
+        assert farthest[word] > target
+        for bits, pairs in brackets.items():
+            denominator = 2**bits
+
+            def squared_tangent(m):
+                return Fraction(discriminant * m**2, (norm*denominator + mixed*m)**2)
+
+            lo, hi = 0, 1
+            while squared_tangent(hi) < target:
+                hi *= 2
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if squared_tangent(mid) < target:
+                    lo = mid
+                else:
+                    hi = mid
+            lower, upper = squared_tangent(lo), squared_tangent(hi)
+            assert lower < target < upper
+            pairs.append((lower, upper))
+    assert min(farthest.values()) == Fraction(1, 27)
+    assert {w for w in cells if farthest[w] == Fraction(1, 27)} == {(0,1,2), (2,1,0)}
+    print("Fixed-pivot minimum farthest-vertex squared tangent:", min(farthest.values()))
+    print("Calibrated gain at 7/256:", gain.str(14))
+    error_bounds = {12: "0.000471", 18: "0.00000622", 24: "0.00000008411"}
+    for bits, pairs in brackets.items():
+        assert len(pairs) == 64
+        # The logarithm is increasing. These two endpoints bound all 64 brackets.
+        ends = (min(low for low, high in pairs), max(high for low, high in pairs))
+        ratios = [(1 + r) / (1 + target) for r in ends]
+        errors = [abs((arb(q.numerator) / q.denominator).log()) * gain/2 for q in ratios]
+        max_error = errors[0].max(errors[1])
+        assert max_error < arb(error_bounds[bits])
+        print("Dyadic edge parameter:", bits, "fractional bits; maximum endpoint error:",
+              max_error.str(14))
 
 
 def verify_aperture_gains(gamma, threshold):
