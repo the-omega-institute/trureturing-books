@@ -271,3 +271,81 @@ For $Q_m$ the sign reverses. Since $dt=5(dX+d\Theta)/7$ and $u\,dt=5(dX-d\Theta)
 `ARGUED` The difference between two schedules has at most $s$ alternations of sign on its nonzero intervals. Between sample points of opposite difference sign both schedules must switch at least once. Choose a real polynomial of degree at most $s$ with a root at each change of sign, including changes separated by a zero interval. Its overall sign can be chosen so its product with the difference is nonnegative almost everywhere and positive on an interval. Equality of $L_0,\ldots,L_s$ would force this integral to vanish. These moments thus determine the schedule up to equality almost everywhere.
 
 For $s\ge1$, retaining only $L_0,\ldots,L_{s-1}$ permits a pair with identical readings. Use switch times $t_j=[1-\cos(j\pi/(s+1))]/2$ and alternate signs between them. Under $t=(1-\cos\theta)/2$ the signal becomes $\operatorname{sgn}\sin((s+1)\theta)$. For $k<s$ the function $(1-\cos\theta)^k\sin\theta$ contains only sine frequencies at most $s$, orthogonal to this sign function on $[0,\pi]$. Thus the schedule and its sign reversal give zero for the first $s$ moments. The instantaneous speed settings may be rational while this sharpness construction allows irrational switch times.
+
+## Common-endpoint clock records for all half-route schedules
+
+<a id="mirror-arc-all-half-route-clock-equivalence"></a>
+
+**If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?** `MODEL` Use the metric, velocities and endpoints of the [movable-window clock experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction), allowing any continuous $T$-periodic history with $|d(t)|<1$. Choose a finite union of intervals $S\subset[0,T]$ of total length $T/2$ for first-axis travel, and use the second axis on its complement. Write $r=f_1-f_2$ for the rate difference and $H=\int_0^T(f_1+f_2)\,dt$ for the integral of the rate sum. Each route has a complementary route $S^c$.
+
+`ARGUED` For every such concatenation the exact terminal reading is
+
+$$
+R(S)=\frac H2+\int_0^T\left(\mathbf1_S(t)-\frac12\right)r(t)\,dt .
+$$
+
+Two histories agree on every such route exactly when their values of $H$ agree and their functions $r$ differ by a constant. Adding complementary readings recovers $H$. To compare times $t,u$, take small intervals $I,J$ of equal length at the two times. Choose a common finite union $E$ outside both so that $E\cup I$ and $E\cup J$ each has length $T/2$. Subtract the readings, divide by the small interval length and let it tend to zero. This gives $r(t)-r(u)$, with one-sided limits at endpoints by continuity. Conversely the weight in the integral has mean zero, proving sufficiency.
+
+Even without an imposed half-period reversal, at most two complete metric histories remain possible. Fix $t_0$ and recover $r_0(t)=r(t)-r(t_0)$ by the interval exchanges. With $a=1-s^2$, an admissible constant $c$ must satisfy
+
+$$
+H=\int_0^T\sqrt{4a-(r_0(t)+c)^2}\,dt .
+$$
+
+Indeed $f_1^2+f_2^2=2a$ gives the displayed positive rate sum. Feasible values of $c$ lie in an interval on which the right side is strictly concave, so a given height has at most two solutions. Each solution gives a unique $d=-r\sqrt{a-r^2/4}/s^2$. Two possibilities can occur: constant histories $d=\delta$ and $d=-\delta$, for $0<\delta<1$, agree on every one of these terminal readings. One instantaneous first-axis clock rate at $t_0$ fixes $d(t_0)$ and hence $c$, recovering the entire history.
+
+Next, [realize the common-endpoint clocks on a Clifford torus](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier).
+
+## Algebraic witnesses and short-window stability on the Clifford torus
+
+<a id="mirror-arc-clifford-one-two-turns-clock-and-transport"></a>
+
+**Can equal clock readings and equal transport each occur separately for routes with one and two right-angle turns?** `MODEL` On the [two families of coordinate circles on the Clifford torus](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier), take the first-axis time sets $S_1=[0,T/2]$ and $S_2=[0,T/4]\cup[3T/4,T]$. The first route travels along axis one and then axis two. The second travels along axes one, two and one. The axes are orthogonal for the spatial metric $h_t$ at every time, so the piecewise smooth routes make one and two right-angle turns respectively inside the run. Both reach the same spinor at the same laboratory time, with the same integral of the round Hopf connection.
+
+`ARGUED` The schedules differ only on $I=[T/4,T/2]$ and $J=[3T/4,T]$, both of length $h=T/4$. Put $a=1-s^2$ and $g(v)=\sqrt{a-s^2v}-\sqrt{a+s^2v}$. The first route minus the second has proper-time difference $\int_I g(d)-\int_J g(d)$ and metric-connection integral difference $\sqrt2s(\int_I d-\int_J d)$. Fix $0<c<1$ and $0<\eta<\min(c,1-c)$, and use the history $d(t)=c+\eta\sin(2\pi(t-3T/4)/h)$ on $J$.
+
+First set $d=c$ on $I$ and throughout the remaining times. The mean of $d$ is $c$ on both intervals, so the metric connection gives identical horizontal endpoints. The function $g$ is strictly decreasing and strictly concave on $(0,1)$. The mean of $g(d)$ on $J$ is therefore strictly below $g(c)$. The two carried clocks give different readings.
+
+Next keep the history on $J$ and use a constant $c_*$ on $I$ such that $g(c_*)$ equals the mean of $g(d)$ on $J$. Monotonicity and strict concavity give a unique $c<c_*<c+\eta$. On the two remaining time intervals interpolate continuously between $c$ and $c_*$ to obtain a $T$-periodic history. Now the proper times match exactly, while the connection integrals differ by $\sqrt2 s h(c_*-c)$. Taking $\sqrt2 s h\eta<2\pi$ makes the horizontal endpoints distinct even modulo $2\pi$. The pair of orthogonal-turn routes thus tests proper time and the specified transport as independent conditions.
+
+<a id="mirror-arc-clifford-two-turn-algebraic-witness"></a>
+
+**What are the calibrated clock and phase gaps for one and two right-angle turns?** `MODEL` Use the [pair of routes on the same Clifford torus](#mirror-arc-clifford-one-two-turns-clock-and-transport) and choose laboratory units with $T=4$ and reference speed $s=1/2$. The differing time windows are $I=[1,2]$ and $J=[3,4]$. On $J$, ramp $d$ from $1/2$ up to $3/4$, down to $1/4$, and back to $1/2$, using slopes of magnitude one. Its occupation density on $[1/4,3/4]$ is therefore two. Define $g(v)=(\sqrt{3-v}-\sqrt{3+v})/2$.
+
+`ARGUED` Integrating on $J$ gives the mean clock-rate difference
+
+$$
+m=2\int_{1/4}^{3/4}g(v)\,dv
+=\frac{11\sqrt{11}+13\sqrt{13}-27-15\sqrt{15}}{12}.
+$$
+
+Setting $d=1/2$ on $I$ gives zero difference of the metric-connection integrals and a first-minus-second clock difference $g(1/2)-m$. Setting $d=x_*=-2m\sqrt{3-m^2}$ there gives $g(x_*)=m$, exactly matching the clocks, and a connection-integral difference of $(x_*-1/2)/\sqrt2$ radians. In both preparations, linear ramps on $[0,1]$ and $[2,3]$ can make the metric history continuous with equal endpoint values. Those connecting portions contribute nothing to either difference between the routes.
+
+`CERT` Evaluating the displayed radicals with 128-bit interval arithmetic gives $0.00013097<g(1/2)-m<0.00013099$, $0.50044893<x_*<0.50044896$, and $0.00031744<(x_*-1/2)/\sqrt2<0.00031747$. To classify the candidate routes in the first preparation, one calibrated absolute clock reading with error below half the clock gap suffices. In the second preparation a horizontal phase reading with a reference has the corresponding threshold of half the phase gap.
+
+<a id="mirror-arc-common-endpoint-phase-noise"></a>
+
+**With finite phase precision, how accurately can exchanging two short arcs recover a local metric history?** `MODEL` In the [horizontal transport experiment on the Clifford torus](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier), assume $d$ is $L$-Lipschitz on the periodic time circle, with $L>0$. One independent local clock calibration gives the exact value of $d(t_0)$. Each horizontal endpoint phase has circular error at most $\delta$ radians. Choose disjoint windows $I,J$ of length $h$ centered at $t,t_0$. Use two common-endpoint routes whose first-axis time sets differ only by exchanging $I$ and $J$, retaining total length $T/2$.
+
+`ARGUED` With the sign of the subtraction calibrated, the true phase difference is $\sqrt2 s\int_I d-\sqrt2 s\int_J d$ modulo $2\pi$. Since $|d|<1$, the principal value retains the true small angle with error at most $2\delta$ when $2\sqrt2s h+2\delta<\pi$. Divide the difference by $\sqrt2 s h$ and add $d(t_0)$. A centered window mean differs from its center value by at most $Lh/4$. The resulting absolute error for $d(t)$ is therefore bounded by
+
+$$
+\frac{\sqrt2\,\delta}{s h}+\frac{Lh}{2}.
+$$
+
+If $h=(2\sqrt2\,\delta/(sL))^{1/2}$ meets the separation, size and unwrapping conditions, this gives $2^{3/4}\sqrt{L\delta/s}$. It applies at fixed distinct times for sufficiently small positive angular error.
+
+A uniformly smaller order cannot replace the square-root rate for this measurement protocol. Compare the zero history with a triangular pulse away from $t_0$, of height $x$, side slopes of magnitude $L$, width $2x/L$ and area $x^2/L$. Every allowed route phase changes by at most $s x^2/(\sqrt2 L)$. Take $x=(2\sqrt2 L\delta/s)^{1/2}$ and choose $\delta$ small enough to fit the pulse and keep $x<1$. The two sets of phase readings differ by at most $2\delta$ on every route, admitting a common report at each angular midpoint. The histories have identical local calibration at $t_0$ but differ by $x$ at the peak. Any estimator incurs error at least $x/2$ in one of the two cases. The lower bound uses the data consisting of all horizontal endpoint phases and the single local clock calibration.
+
+<a id="mirror-arc-clifford-clock-quadratic-invisibility"></a>
+
+**Does exact identification from common-endpoint clocks and phases guarantee uniform accuracy with finite precision?** `MODEL` The preceding joint identification argument gives injectivity for continuous nonconstant histories. Opposite constant histories give the same data. In the [joint readings on a single Hopf fibre](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history), put $u(t)=\cos(2\pi t/T)$. Fix $0<c<1$ and compare two smooth nonconstant metric histories $d_\pm(t)=\pm c+\epsilon u(t)$, where $0<\epsilon<1-c$. As before, $S$ ranges over finite unions of intervals with first-axis travel totaling half a run. Put $a=1-s^2$ and $g(x)=\sqrt{a-s^2x}-\sqrt{a+s^2x}$. Use the supremum of the terminal clock differences over all routes.
+
+`ARGUED` Every metric-connection endpoint phase agrees between the two preparations, since $\int_0^T(2\mathbf1_S-1)\,dt=0$ cancels the constant offset $2c$. The sum of the two axial rates is even in $d$. Since $u(t+T/2)=-u(t)$, its integral over a full period agrees exactly for both histories. Hence the clock difference on each route is $\int_0^T(\mathbf1_S-1/2)[g(c+\epsilon u)+g(c-\epsilon u)]\,dt$. For fixed $c,s,T$ and $\epsilon\downarrow0$ the bracket is uniformly $2g(c)+g''(c)\epsilon^2u^2+O(\epsilon^4)$. The weight removes the constant term. Since $u^2=(1+\cos(4\pi t/T))/2$, this gives
+
+$$
+\sup_{|S|=T/2}|R_{d_+}(S)-R_{d_-}(S)|
+ =\frac{T|g''(c)|}{2\pi}\epsilon^2+O(\epsilon^4).
+$$
+
+Choosing the portions with $\cos(4\pi t/T)>0$ attains the largest magnitude of the quadratic term and uses an allowed finite union of intervals. For $c>0$ we have $g''(c)<0$, so the coefficient is nonzero. The two histories themselves differ by $2c$ throughout. Allowing nonconstant histories arbitrarily close to constants therefore precludes a uniform recovery error tending to zero with the data error. In this example the phase channel agrees exactly and the best terminal clock contrast appears only at second order in the modulation amplitude.
