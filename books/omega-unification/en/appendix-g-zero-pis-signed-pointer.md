@@ -10,6 +10,34 @@ For the standard connection $A=(x\,dy-y\,dx)/(1+|z|^2)$ on the printed planar ex
 
 The critical-line chart has $|({\rho-1})/\rho|=1$ for both $\rho=1/2+i\gamma$ and its conjugate. Identical geometric carriers for those two signs are therefore consistent with the chart. Any sign pointer obtained from identical input states has identical output distributions. The extra operational premise in the construction above is access to the orthogonal sign-correlated source and its marking coupling. Matching durations with a shared spectral draw and compensated apparatus phases gives identical conditional clock states for the two routes. The geometric holonomy and the retained sign require their respective calibrations.
 
+## The mounting angle determines the duration of exact signed transport {#ou-zero-pis-mounted-echo-optimal-duration}
+
+Mount the zero pi S arc and the outer semicircle in a common ambient spin register. The arcs share their original diameter, and the outer arm may rotate about it. The two tangent lifts relative to their midpoints have unit imaginary quaternion axes $e,f$. Put $c=e\cdot f$ and retain a signed arclength drive $x$. In this calibration a relative call of duration $a$ is
+
+$$
+U_a(x)=\exp(ax f)\exp(2a|x|e),\qquad a|x|\le\pi/4.
+$$
+
+Allow $U_a$, its inverse, and fixed ambient $\mathrm{SU}(2)$ rotations between calls. Charge the sum of the call durations. For a unit target axis $g$ and $t>0$, require the exact output $\exp(txg)$ on both sides of zero. If $|c|<1$, write $\theta=\arccos|c|$. The minimum total duration is
+
+$$
+t\left\lceil\frac{\pi}{2\theta}\right\rceil .
+$$
+
+For orthogonal axes, two calls of duration $t/2$ attain the minimum. Any nonzero tilt away from orthogonality at least doubles the exact duration. Parallel axes cannot extract the signed rotation in this model.
+
+For the construction, put $M=\lceil\pi/(2\theta)\rceil$ and divide a great semicircle of unit axes from $f_0=g$ to $f_M=-g$ into $M$ equal steps of angular length $\pi/M\le2\theta$. Each pair of neighbours admits a unit axis $e_j$ with dot product $c$ with both. For nonantipodal neighbours, multiply their unit angle bisector by $c/\cos(\pi/(2M))$ and add the required component along the normal. For the single orthogonal step take the normal itself. Fixed rotations carry $(e,f)$ to each ordered pair. At $a=t/2$, multiply the forward call of the first pair by the inverse call of the second. The intervening even factors cancel, leaving $\exp(ax f_j)\exp(-ax f_{j+1})$. Multiplying along the semicircle cancels the interior axes. The endpoint factors give $\exp(txg)$, using $2M$ calls.
+
+The lower bound uses rigidity of rotations with one shared parameter. Suppose a finite product of $\exp(xB_i)$ equals $\exp(xH)$ on an open interval. First combine adjacent collinear quaternion generators and remove zero terms. In the remaining matrix product set $x=iy$ and send $y$ to positive infinity. Each factor has leading term $e^{y\|B_i\|}$ times a rank-one projection. The consecutive axes are noncollinear, so consecutive projection ranges are nonorthogonal and the product of leading projections is nonzero. The growth rate is $\sum_i\|B_i\|$. The right side has growth rate $\|H\|$, while differentiation at zero gives $H=\sum_i B_i$. The strict triangle inequality forces the reduction to leave only the target axis. Thus the signed coefficient sums on each unoriented axis are separately conserved. Complex continuation applies because each product with its side of the sign fixed is entire, as is the target.
+
+Move the fixed controls to one end of the schedule. Let $X_i,Z_i$ be the conjugated and direction-signed axes of the odd and even exponents of call $i$, with $X_i\cdot Z_i=c$. Apply conservation separately on the two sides of zero. Subtraction gives a zero coefficient sum on each even axis. Addition gives the odd-axis sum $t[g]$, writing $[-g]=-[g]$. At each even axis, pair the durations with opposite orientations, splitting weights when needed. Their total paired weight is half the full call duration. Each pair contributes $w([u]-[v])$ for unit vectors $u,v$ having dot product $c$ with the same even axis. Therefore $\angle(u,v)\le2\theta$.
+
+Let $d_\theta(u,v)=\lceil\angle(u,v)/(2\theta)\rceil$ count the allowed steps on the sphere. The odd function $\phi(u)=(d_\theta(u,-g)-d_\theta(u,g))/2$ varies by at most one in a step and has $\phi(g)=M/2$. Applying it to the odd-axis sum $t[g]$ shows that $tM/2$ is at most the total paired weight. This proves the lower bound. For $|c|=1$, equality of the two first derivatives forces the signed even vector sum to vanish. The odd sum is parallel term by term with the same ratio, so it also vanishes and cannot give the target derivative.
+
+The exact duration is the same when the output is the whole frame in $\mathrm{SO}(3)$. Fix the spin lift of the schedule to be the identity at zero. Its lift and the target lift now cover the same continuous frame path. Their ratio lies in $\{1,-1\}$ continuously and equals $1$ at zero, so the lifts coincide throughout the interval.
+
+For uniform approximation on a fixed bounded interval on both sides of zero, the minimum limiting budget is $t/\sqrt{1-c^2}$. Write $d=\sqrt{1-c^2}$ and use a two-call comparison that cancels the even factors and leaves $\exp(ax(ce+dg))\exp(ax(-ce+dg))$ with $e\perp g$. Repeating it $N$ times with $a=t/(2dN)$ gives unitary product-formula error at most $|c|t^2x^2/(2dN)$ in that budget. For the converse, any sequence with uniformly bounded budgets has uniformly bounded second derivatives on either side. Uniform convergence therefore forces convergence of both one-sided first derivatives to $tg$. The even vector sum tends to zero, and every projected odd axis $f_i-ce_i$ has norm $d$, giving the lower bound by the triangle inequality. These durations concern the calibrated tangent transport. The common Hopf fibre phase and the availability of acute native gates on unknown data require their own calibrations.
+
 ## The information available to the sign pointer {#ou-zero-pis-cayley-sign-interface}
 
 Let $\rho_+$ and $\rho_-$ be the states of all accessible registers immediately before the sign is recorded. A fixed channel can write an exact orthogonal sign record precisely when the two supports are orthogonal. For necessity, pull the positive-sign effect back through the channel to $0\le E\le I$. Perfect recording gives $\operatorname{tr}((I-E)\rho_+)=\operatorname{tr}(E\rho_-)=0$. Positivity makes $I-E$ vanish on the positive support and $E$ vanish on the negative support, which lie in different eigenspaces of the self-adjoint $E$. For sufficiency let $Q_-$ be the negative support projection and $Q_+=I-Q_-$. The unitary $Q_+\otimes I+Q_-\otimes X$ writes the corresponding bit into an initialized pointer. Its use requires access to the indicated projectors.
