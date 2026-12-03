@@ -239,11 +239,7 @@ The best fixed allocation has exponent $H=(1/C_5+1/C_{13})^{-1}$. The two expone
 
 Since $0<a_p<b_p<1$, strict convexity and the opposite signs of the endpoint derivatives of $\log Z_p$ give $0<s_p<1$. For $n$ queries at one address with the redraw mechanism active, the log-likelihood increment has mean zero under the normalized tilt $P_{p,0}^{1-s_p}P_{p,1}^{s_p}/Z_p(s_p)$. Bounding the smaller of the two likelihoods by their weighted geometric mean gives bit error at most $e^{-nC_p}$. At the pass count nearest the tilted mean, Stirling's formula gives tilted mass $\Theta(n^{-1/2})$. The log-likelihood ratio there is $O(1)$, so both original laws give that count mass $\Theta(n^{-1/2}e^{-nC_p})$, yielding the matching exponent. Replacing one readout from this channel with a clean one multiplies the likelihood by a factor bounded between positive constants because both laws give positive probability to both outcomes. A fixed allocation gives independent posteriors. If the mean bit errors are $e_5,e_{13}$, the optimal XOR error is $e_5+e_{13}-2e_5e_{13}$, between $\max(e_5,e_{13})$ and $e_5+e_{13}$. Balancing the sample counts times their respective $C_p$ gives $H$ and the proportions $H/C_p$. Randomizing the allocation in advance only averages these risks. For the binary error exponent, see H. Chernoff, *A Measure of Asymptotic Efficiency for Tests of a Hypothesis Based on the Sum of Observations* (1952), pp. 493–507. [10.1214/aoms/1177729330](https://doi.org/10.1214/aoms/1177729330)
 
-For the adaptive upper bound, discard the clean readout and put $M=N-1$. Query $13$ until the cumulative log-likelihood ratio $L_t$ for bit one over bit zero first satisfies $|L_t|\ge B(M-t)$, where $B=\log(1003/1000)$ and the comparison runs over $t=0,\ldots,M$. Use all remaining $h=M-t$ queries at $5$. Decide each bit by the sign of its own log-likelihood ratio with any fixed rule at zero, then take their XOR. If $V$ is the maximum absolute one-query increment at $13$, the first crossing gives
-
-$$
-Bh\le |L_t|\le Bh+B+V.
-$$
+For the adaptive upper bound, discard the clean readout and put $M=N-1$. Query $13$ until the cumulative log-likelihood ratio $L_t$ for bit one over bit zero first satisfies $|L_t|\ge B(M-t)$, where $B=\log(1003/1000)$ and the comparison runs over $t=0,\ldots,M$. Use all remaining $h=M-t$ queries at $5$. Decide each bit by the sign of its own log-likelihood ratio with any fixed rule at zero, then take their XOR. If $V$ is the maximum absolute one-query increment at $13$, the first crossing gives $Bh\le |L_t|\le Bh+B+V$.
 
 Write $s=s_{13}$, $\kappa=\min(s,1-s)$, and $K=1-\kappa$, and let $Q$ denote the normalized tilt at address $13$. For any stopped prefix of length $t$, the probability ratios relative to $Q$ in states zero and one are $e^{-C_{13}t-sL_t}$ and $e^{-C_{13}t+(1-s)L_t}$, respectively. On a prefix that gives the wrong decision for $X_{13}$, the ratio for the true state is at most $e^{-C_{13}M-\delta_{13}h}$, where $\delta_{13}=\kappa B-C_{13}$. On every stopped prefix the ratio is at most $e^{-C_{13}t+K(Bh+B+V)}$. The prefix leaves the prior on $X_5$ fair, so the last $h$ queries have bit error at most $e^{-C_5h}$. Multiplication therefore gives a constant times $e^{-C_{13}M-\delta_5h}$, where $\delta_5=C_5-C_{13}-KB$. An XOR error requires at least one bit error.
 
@@ -276,7 +272,7 @@ $$
 
 to get $G_N/A_M=g(M\alpha)+o(1)$. Stirling's formula handles the counts within bounded distance of the tilted mean, and the geometric tails give an error uniform in the phase. On $0\le y<\Delta$, the two geometric sums give $J(y)=e^{-sy}/(1-e^{-s\Delta})+e^{(1-s)(y-\Delta)}/(1-e^{-(1-s)\Delta})$. The prime $151$ occurs only in $e^\alpha=451/453$ and $37$ only in $e^\beta=74/11$. There is thus no nontrivial relation between integer powers of the two numbers. It follows that $\alpha/\Delta$ is irrational, so the phases $M\alpha$ modulo $\Delta$ are dense. The comparison with one fewer query gives the phase ratio $e^{C_{13}}g(x-\alpha)/g(x)$ as a lower bound. Between successive breakpoints, each function is a linear combination of $e^{-sx}$ and $e^{(1-s)x}$, so the ratio is monotone or constant there.
 
-`CERT` Evaluate the four values at $-v_0,-v_1,\alpha-v_0,\alpha-v_1$ using the rational reduction and outward intervals specified below. The smallest lies in $(1.0000008696628,1.0000008696630)$. Thus $\liminf_{N\to\infty}R_N^*/G_N>1.0000008696628$.
+`CERT` Evaluate the four values at $-v_0,-v_1,\alpha-v_0,\alpha-v_1$ by reducing each rational $e^y$ to $[1,e^\Delta)$ before evaluating the logarithms and exponentials in $J(y)$ with 65-digit outward intervals. The smallest lies in $(1.0000008696628,1.0000008696630)$. Thus $\liminf_{N\to\infty}R_N^*/G_N>1.0000008696628$.
 
 `ARGUED` The original risk has a continuous periodic profile as well. Fix the address of the first clean query. Give away $M-K$ samples from the $13$ redraw channel, allow another $K$ queries, and reveal $X_5$ if all $K$ use address $5$. This experiment can simulate the original policy. Consume the free samples first whenever a $13$ readout is requested, and charge the budget for $5$ or any additional $13$ readout. If a paid readout at $13$ is ever needed, the free supply is exhausted, and at most $K$ paid queries are needed in all. If the experiment runs out of paid queries with all $K$ spent at $5$, it can simulate the remaining $5$ readouts using the revealed bit and still consume any free samples left. Its risk therefore bounds the original risk from below.
 
@@ -292,48 +288,11 @@ For a clean query at $13$, use $q_z,v_z$ above with $S_z=1,p_z=1/2$. At $5$, set
 
 An executable policy uses the switch with slope $B$ before the final $K$ queries, including the clean increment if the first query used $13$. If it has yet to switch, it applies the $K$-query recursion and replaces the revelation at eligible leaves with a decision from all $K$ observations at $5$. Put $\widehat C_5=-\log(\sqrt{a_5b_5}+\sqrt{(1-a_5)(1-b_5)})$, the lower bound on the single-address error exponent given by tilt parameter $1/2$. The normalized cost of early switches is $O(e^{-\delta K})$, with $\delta=\min(\delta_{13},\widehat C_5-C_{13}-sB)>0$, by summing the stopped lattice counts as above. With no early switch, $|\ell|\le BK$, giving $O(K+1)$ counts. Replacing the revelation increases the normalized risk by at most $O((K+1)e^{-(\widehat C_5-C_{13}-sB)K})$ by the error bound from all $K$ queries at $5$ and the maximum tilt weight. These bounds tend to zero uniformly in the phase. Each phase occurs as a subsequential limit, and along that subsequence both limiting risk bounds lie in an interval with lower endpoint $F_K$. The intervals for different values of $K$ must intersect. Thus $F_K$ converges uniformly to a continuous $\Delta$-periodic function $F$, and $R_N^*/G_N=F(M\alpha)/g(M\alpha)+o(1)$. The function $\tau^sF(\log\tau)$ is concave for $\tau>0$. For each fixed policy the risk is linear in the unnormalized prior masses, and minimization over policies, summation, and the limit preserve concavity.
 
-`CERT` Take $x_1=\alpha-v_0$, $x_2=-v_0$, and $x_0=x_1+185\alpha$. A secant bound for the concave function at $\tau_i=e^{x_i}$, using $F(x_0)>2.725$ and $F(x_1)<3.017032$, gives
+`CERT` Take $x_1=\alpha-v_0$, $x_2=-v_0$, and $x_0=x_1+185\alpha$. For the lower bound at $K=1800$, use separate concavity of $V_K$ in probability and odds to interpolate on a $309\times3421$ grid and round down. Every omitted lattice term is nonnegative. The sums for clean first queries at $5$ and $13$ are bounded below by $2.72633614$ and $2.72567873$, respectively, so $F(x_0)\ge F_{1800}(x_0)>2.725$. [Executable certificate for the lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
 
-$$
-\frac{F(x_1)}{g(x_1)}-\frac{F(x_2)}{g(x_2)}>9.5\times10^{-6}.
-$$
+For the upper bound, start at $13$ and take $K=14000$. Include the clean increment and switch when $|L|$ first reaches or exceeds $\widehat C_5 h$, with $h$ queries left. The positive margin $(1-s)\widehat C_5-C_{13}>0$ makes the geometric sum of early-switch costs smaller than $0.000025542$. In the final $K$ queries, choose at each step between continuing at $13$ and using $5$ for the remaining queries. Summing over the lattice points that have yet to switch with upward rounding gives a terminal cost below $3.017006059$, so $F(x_1)<3.017032$. [Executable certificate for the upper bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
 
-To evaluate the breakpoint ratios and the secant, express $e^y$ as a rational number. Reduce it to $[1,e^\Delta)$ by rational multiplication and division before taking the logarithm for $J(y)$. The exact inputs are $e^\alpha=451/453$, $e^\beta=74/11$, $e^{v_0}=28392/28560$, and $e^{v_1}=169$. The replay uses mpmath 1.3.0 with outward intervals at 65 decimal digits for scalar arithmetic, including logarithms, square roots, and exponentials. Set $A=e^{185\alpha}$, $D=e^{-\alpha}$, and $t=(D-1)/(1-A)$. Concavity gives $D^sF(x_2)\le(1+t)F(x_1)-tA^sF(x_0)$. With $g_i=g(x_i)$, interval evaluation gives $D^{-s}(1+t)/g_2-1/g_1>0$. Substitute the upper bound for $F(x_1)$ and the lower bound for $F(x_0)$ to obtain
-
-$$
-2.725\,\frac{t(A/D)^s}{g_2}
--3.017032\,\left(\frac{D^{-s}(1+t)}{g_2}-\frac1{g_1}\right)
->0.00000958457053.
-$$
-
-**Lower-bound replay.** Take $K=1800$, $P=621/603$, and $Q=453/451$. The probability axis contains $P^i/(1+P^i)$ for $|i|\le272$ and ($|i|\le136$ or $8\mid i$), plus $0,1$, for 309 nodes. The odds axis contains $Q^j$ for $-5424\le j\le6096$ and ($|j|\le1131$ or $8\mid j$), for 3,421 nodes.
-
-For a coordinate $u$ between adjacent nodes $l,h$, use weights $(h-u)/(h-l),(u-l)/(h-l)$. If the interval straddles one interior node, keep only the smallest possible weight of that node across the two cells. Probability updates at $0,1$ use the exact endpoint. Use zero outside the grid or when the interpolation weights cannot be established by these rules. Each fixed policy has linear cost in either coordinate with the other held fixed. The optimal cost is separately concave, so interpolating with these nonnegative weights gives a lower bound.
-
-For each output at address $5$, take $(c,d)=(a_5,b_5)$ or $(1-a_5,1-b_5)$. Set $\lambda=(1-p)c+pd$, look up $pd/\lambda$ on the probability axis, and multiply its weights by $\lambda$. At address $13$, use $(c,d)=(a_{13},b_{13})$ or $(1-a_{13},1-b_{13})$, look up $wd/c$ on the odds axis, and multiply its weights by $c$. Take outward lower endpoints for these coefficients and for the three nonnegative leaf quantities $\min(p,1-p),\min(1,w),|1-w|$, converting downward to IEEE binary64.
-
-Start at $U_0,V_0$ and update the grid 1,800 times. Compute $T_5U,T_5V,T_{13}U$ as sums of at most four products and apply downward slack after each minimum. For such a sum or a bilinear interpolation with round-to-nearest result $y$, use $\max(0,y(1-2^{-40})-10^{-300})$. The relative slack covers rounding in the products and sums, and the absolute slack covers subnormal error. Finally use the sum defining $F_K$ for each first address with $-80\le j\le80$, interpolating $V_K$ at $(p_z,e^\ell)$. Take lower endpoints for $S_z q_z e^{KC_{13}-s\ell}$ as well, and apply downward slack to the products and each addition. All omitted terms are nonnegative.
-
-| First clean address | Lower bound on its sum for $F_K(x_0)$ |
-| --- | ---: |
-| $5$ | $2.72633614$ |
-| $13$ | $2.72567873$ |
-
-[Executable certificate for the lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
-
-**Upper-bound replay.** Start at $13$ and take $K=14000$. Before the final recursion, switch on the first $|L|\ge\widehat C_5 h$, where $h$ queries remain and $L$ includes the clean increment. The intervals give $s>1/2$, $|\alpha|<\beta$, $\widehat C_5+\beta<2\Delta$, and $\delta_*=(1-s)\widehat C_5-C_{13}>0$. At crossing the tilt weight for the $13$ error is at most $e^{-(1-s)\widehat C_5 h}$. The $5$ error is bounded by $e^{-\widehat C_5 h}$ with tilt weight at most $e^{s(\widehat C_5 h+\widehat C_5+\beta)}$. Each of the two crossing intervals contains at most two lattice points. At fixed $h$, Stirling’s formula bounds the normalized tilted mass at a lattice point by $1+o(1)$, and $\sum_z q_z\le1$. The geometric sum over $h\ge K$ bounds the normalized early-switch cost by $16e^{s(\widehat C_5+\beta)-\delta_* K}/(1-e^{-\delta_*})<0.000025542$.
-
-For the final $k$ queries, use $\ell_{k,z,j}=x_1+v_z-k\alpha+j\Delta$ and $w=e^{\ell_{k,z,j}}$ for $-130\le j\le130$. Generate the two binomial laws from $B_{c,0}(0)=1$ and $B_{c,k+1}(i)=(1-c)B_{c,k}(i)+cB_{c,k}(i-1)$, with zero mass outside their support. Put $e_5(k)=\tfrac12\sum_i\min(B_{a_5,k}(i),B_{b_5,k}(i))$. The cost of using $5$ for the rest is $D_{k,z,j}=\min(1,w)+e_5(k)|1-w|$. Set $W_{0,z,j}=D_{0,z,j}$ and iterate
-
-$$
-W_{k,z,j}=\min\left(D_{k,z,j},\ (1-a_{13})W_{k-1,z,j}+a_{13}W_{k-1,z,j+1}\right).
-$$
-
-A failure preserves $j$ and a pass increments it. Force the switch at $j=130$ by using $D_{k,z,130}$. The cost $D_{k,z,j}$ is nondecreasing in both $w$ and $e_5(k)$. In binary64, take the next higher float after each nonnegative product and sum. For the sum of binomial masses one may instead multiply the round-to-nearest sum by $1+2^{-35}$ and round upward, covering sequential addition of at most 14,001 terms. At the upper endpoint of $w$, round the computation of $|1-w|$ upward as well.
-
-At $k=K$ sum $q_z e^{KC_{13}-s\ell_{K,z,j}}W_{K,z,j}$ over every point whose intervals allow $|\ell_{K,z,j}|\le \widehat C_5 K$. The points $j=-131,131$ already lie beyond opposite sides of the band, and $\ell_{K,z,j}$ increases with $j$. The two clean outcomes leave 86 and 87 terms, respectively, with upward sum below $3.017006054$. Adding the early-switch bound gives $F(x_1)<3.017032$.
-
-[Executable certificate for the upper bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
+Set $A=e^{185\alpha}<1$, $D=e^{-\alpha}>1$, and $t=(D-1)/(1-A)$. The secant inequality for $\tau^sF(\log\tau)$ gives $D^sF(x_2)\le(1+t)F(x_1)-tA^sF(x_0)$. Interval evaluation gives $D^{-s}(1+t)/g(x_2)>1/g(x_1)$. Using the upper bound on $F(x_1)$ and the lower bound on $F(x_0)$ then gives $F(x_1)/g(x_1)-F(x_2)/g(x_2)>9.58457053\times10^{-6}>9.5\times10^{-6}$.
 
 Since the phases are dense, both ratios occur as subsequential limits of the original risk ratio. `OPEN` How tightly can the amplitude of $F/g$ over a whole period be enclosed? The next section gives one vote to each primitive slope in a growing height window.
 
