@@ -82,9 +82,27 @@ To see where the geometry of the design enters, take a polynomial $P$ of degree 
 
 At those nodes, in increasing order $z_i$, the signs of $P(z_i)$ and $\beta_i$ are both $(-1)^{M-1-i}$. To check the anchor, use $Q(X)=\prod_i(z_i-X)$. The polynomial $Q(X)(Q(0)-Q'(0)X)$ has zero linear term, positive value at the anchor and vanishes at every positive node. Its leading coefficient has sign $(-1)^{M-1}$ since $Q'(0)<0$. Applying the same interpolation identity gives that sign for $-\sum_i\beta_i$, which agrees with $P(0)$. Thus all terms attain the absolute-value bound together. [Chebyshev trigonometric formula](https://dlmf.nist.gov/18.5.E1)
 
-**Choosing the ratios at each scale.** Take the infimum of $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ over the admissible ratios for each $0<t\le1$. As $t\downarrow0$, this infimum converges to the same leading constant. The bound is uniform even when the ratios approach one another or approach zero. Finding the minimizing ratios at a specified positive scale requires a separate analysis. [Optimal leading amplification over scale-dependent designs](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
+**Choosing the ratios at each scale.** Take the infimum of $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ over the admissible ratios for each $0<t\le1$. As $t\downarrow0$, this infimum converges to the same leading constant. The bound is uniform even when the ratios approach one another or approach zero. For a cap of three, the positive-scale optimum can be located more precisely. [Optimal leading amplification over scale-dependent designs](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
 
 For the lower bound use the same polynomial $P$ and choose the perturbations of the original readings to be $a_0=P(0)$ and $a_i=a_0-(1+k_i)(a_0-P(z_i)+t z_i a_0/4)$. The anchor and positive-node interpolation values then come from $(P(0)-P(X))/X+tP(0)/4$, a polynomial independent of the chosen ratios. Its value at zero is $tP(0)/4$ because the linear coefficient of $P$ vanishes. Since $0\le k_i\le t z_i\le t$, the reading norm is at most $1+3t$. In the scaled reconstruction the central coordinate tends in magnitude to the displayed optimum. Dividing by the bound on the reading norm gives a lower bound that holds for every design at the same scale. The fixed Chebyshev ratios supply the matching upper limit. [Uniform polynomial lower bound](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial)
+
+**The optimal three-point design at positive scale.** Let the multiplicity cap be three, with depths $0,tx,ty$ where $0<t\le1$ and $0<x<y\le1$. The inverse amplification on the original readings satisfies
+$$
+\pi t^3\|L_{x,y}(t)^{-1}\|_{\infty\to\infty}
+=
+\frac{(8-2ty)(1+\sqrt{1-tx})}{x^2(y-x)}
++\frac{-2t+t^2(x+y)/2}{xy}.
+$$
+The absolute row sum for the weight of multiplicity two gives this norm. The quadratic interpolation of the normalized readings gives the three reconstruction rows after inserting $I_2=\pi/2$ and $I_3=3\pi/8$. These moments follow from $2jI_{j+1}=(2j-1)I_j$ for $j\ge1$. [Exact three-point inverse norm](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [Cauchy moment recurrence](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
+
+At fixed $x/y$, increasing $y$ decreases the displayed cost strictly. At $y=1$, the cost is bounded below by $4/[x^2(1-x)]$. The lower bound lets us restrict the search to a closed interval inside $(0,1)$, where continuity gives a minimum. The cost strictly decreases up to $x=2/3$ and has negative derivative there. Every minimizing design therefore uses $y=1$ and $x>2/3$ at every positive scale in the stated range. [Three-point optimum at positive scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+
+**Uniqueness of the optimal design.** Set $y=1$ and write $s=\sqrt{1-tx}$. Subtract $t^2/2$ from the scaled amplification above and divide by the positive factor $8-2t$ to obtain
+$$
+\frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
++ \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
+$$
+On $0<x<1$, the affine factors $x$, $1-x$, and $1-tx$ are all positive. Their negative logarithms are convex. Each reciprocal product is the exponential of a nonnegative weighted sum of these negative logarithms. The exponential is increasing and convex, and the coefficients are nonnegative, so every displayed term is convex. The second derivative of $1/x^2$ is $6/x^4>0$, giving strict convexity of the sum even at $t=1$, where the last term vanishes. A minimum is attained, and every minimizer has $y=1$, so there is exactly one minimizing ordered pair. The exact dependence of the inner ratio on the scale remains open. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
 
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -136,6 +154,18 @@ $$
 
 The derivative is taken only at $0<a<1$. The remaining fixed nodes may include depth one. If $L<0$, there is exactly one singular first node in $0<t<a$. If $L\ge0$, the coefficient is strictly positive throughout that interval. Near zero, positivity follows from $t^2H(t)\to4$ and the even number of negative node differences in the moving term's denominator. The secant estimate gives $D_{\mathrm{tail}}(t)\ge L+2(a-t)$ all the way up to $a$, so $L=0$ excludes a singular first node as well. Coalescing nodes define the limit, and the singularity criterion applies to distinct sampling depths. [Sign criterion for a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail) · [Confluence in Newton interpolation](https://dlmf.nist.gov/3.3.iv)
 
+**Prescribing upper nodes while varying several lower nodes.** Fix an interior depth $0<a<1$ and a finite set $B\subset(a,1]$. Let $T$ consist of $k\ge1$ distinct depths in $(0,a)$, and suppose $n=|B|+k$ is even. Write $D(T)$ for the degree-$n$ coefficient of the interpolant of $H$ on $B\cup\{a\}\cup T$. Let $P_B$ be the interpolant of $H$ on $B$ and set $Q_B(x)=\prod_{b\in B}(x-b)$. The local quotient and its confluent value are
+
+$$
+g_B(x)=\frac{H(x)-P_B(x)}{Q_B(x)},\qquad C=\frac{g_B^{(k)}(a)}{k!}.
+$$
+
+The infimum of $D(T)$ is $C$. Every admissible grid satisfies $D(T)>C$, and for every $\varepsilon>0$ some admissible grid gives $D(T)<C+\varepsilon$. A singular grid therefore exists exactly when $C<0$. At $C=0$ the coefficient can approach zero arbitrarily closely, and every grid of distinct depths still has strictly positive coefficient. [Criterion for prescribed upper nodes](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock.prescribed_upper_block)
+
+Let $R_T$ interpolate $g_B$ on $\{a\}\cup T$. By uniqueness the full interpolant is $P_B+Q_B R_T$. Monicity of $Q_B$ identifies $D(T)$ with the degree-$k$ coefficient of $R_T$. Apply the same factorization with one more local node and let the local nodes coalesce. The odd divided-difference bound yields $g_B^{(k+1)}(x)/(k+1)!\le-2$ for $0<x\le a$. The divided-difference mean-value theorem then gives $D(T)\ge C$. Moving only the shallowest node slightly to the right strictly lowers the coefficient, so the original coefficient is strictly above $C$. When $C<0$, a grid with all free nodes close to $a$ has a negative coefficient. Keeping the other nodes fixed, the fixed-tail criterion supplies a first node at which the coefficient vanishes. [Integral representation of divided differences](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf)
+
+The derivatives are evaluated only at interior points at or below $a$, so $B$ may contain depth one. When $B=\varnothing$, $g_B=H$ and the criterion reduces to the interior last-depth test. When $k=1$, $g_B'(a)$ is the fixed-tail limit $L$ written in quotient form. The secant estimate still gives uniqueness for each fixed tail.
+
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 
 The confluent formula above has just one other node in this case. With $s=\sqrt{1-a}$, the limit is $(3s-1-s^2)/(s^3(1-s)^3)$. The denominator is positive, and the numerator has its only zero on $0<s<1$ at $(3-\sqrt5)/2$. At the threshold the confluent limit vanishes, and the fixed-tail criterion keeps the coefficient strictly positive for distinct admissible nodes. This cutoff applies to grids of three sampling depths whose last depth is one. [Exact three-node threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
@@ -155,7 +185,9 @@ b_n=\frac12+\frac{\tfrac58\log n+\tfrac14\log(16\sqrt{2\pi})}{n}
        +o(n^{-1}).
 $$
 
-Consequently a fixed last depth at or below $1/2$ keeps the coefficient positive for all sufficiently large odd grids. A fixed last depth in $(1/2,1)$ admits singular grids for all sufficiently large odd sample counts. [Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+[Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+Adding two nodes strictly lowers the threshold. Every positive even $n$ satisfies $1/2<b_{n+2}<b_n$. Thus at $0<b\le1/2$ every admissible odd grid has a strictly positive leading interpolation coefficient. At a fixed depth $1/2<b<1$, the sample counts that admit a singular grid start at some odd number and include every larger odd number. If $b=b_n$, all admissible $(n+1)$-node designs have positive coefficients, and a singular $(n+3)$-node design is possible. The last depth stays fixed while the earlier nodes can vary with the sample count. [Thresholds for successive odd grid sizes](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order)
 
 For $0<b<1$, set $F(b)=(1+\sqrt{1-b})^{-2}$, so $H(b)=4b^{-2}-2b^{-1}-F(b)$. Differentiating the positive integral for $F$ gives
 
