@@ -64,7 +64,7 @@ $$
 
 `MODEL` 有限个零点能否给出**每条实起始射线**形成正交三元组的准确概率？在高度 $u$ 处读取 $\cos(ku\log p)$ 的符号，其中 $k=1,2$，$p=2,3,5,7,11,13$，余弦为零时取正号。把所得深度二的双侧门连续作用两次，检验起始射线及其两个像是否两两正交。参照概率取六个独立均匀相位，每个相位的两阶谐波一起读取。采样时从前 384 个正 ζ 零点纵标 $\gamma_i$ 中选出不同索引，赋予固定正权重，总和为一。共同钟差 $t$ 和相对钟速误差 $s$ 把输入改为 $(1+s)\gamma_i+t$。
 
-`CERT` 先把每个累积旋子的实部归一为 $+1/2$。记两个旋子的虚部符号三元组为 $(S,T)$，并按 $(S,T)\sim(-S,-T)$ 识别，因为同时变号不改变任何立方顶点对的入射指标。所得 32 个有效旋子类各占 4,096 个参照门址中的 32 个。每类都有一条只检测该类的起始射线。第 384 个零点的门址为 3845，补齐最后一个缺类。只检测该类的射线 $[3,-2,-1,2]$ 在 384 次观察中恰命中一次，其参照概率为 $1/128$。因此能检出所有可行射线的最短连续前缀长度为 384。 `ARGUED` 精确采样必须给每个有效类 $1/128$ 的权重，其余 $3/4$ 分给无效索引。这至少需要 33 个正权节点，若所有权重相同，则至少需要 128 个不同节点。[支撑与整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/eee49e79efedeeece48f284d753d819db8a85c9b/experiments/ch39-omega-research/replay/native-axis-order/zero-clock-orthogonal-support.md)
+`CERT` 在有效门址上，两个累积旋子的实部绝对值均为 $1/2$。分别选择实部为 $+1/2$ 的提升。记两个旋子的虚部符号三元组为 $(S,T)$，并按 $(S,T)\sim(-S,-T)$ 识别，因为同时变号不改变任何立方顶点对的入射指标。所得 32 个有效旋子类各占 4,096 个参照门址中的 32 个。每类都有一条只检测该类的起始射线。第 384 个零点的门址为 3845，补齐最后一个缺类。只检测该类的射线 $[3,-2,-1,2]$ 在 384 次观察中恰命中一次，其参照概率为 $1/128$。因此能检出所有可行射线的最短连续前缀长度为 384。 `ARGUED` 精确采样必须给每个有效类 $1/128$ 的权重，其余 $3/4$ 分给无效索引。这至少需要 33 个正权节点，若所有权重相同，则至少需要 128 个不同节点。[支撑与整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/eee49e79efedeeece48f284d753d819db8a85c9b/experiments/ch39-omega-research/replay/native-axis-order/zero-clock-orthogonal-support.md)
 
 `ARGUED` 给定 $A,B\ge0$，要求所有 $|t|\le A$、$|s|\le B$ 都精确。可行域为闭多边形
 $$
@@ -84,9 +84,13 @@ $$
 
 `ARGUED` 允许各节点的加性钟差独立变化，并从全部正零点纵标中选点。误差半径的上确界为 $A_*=\pi/(4\log13)=0.3062041599818315\ldots$。对每个满足 $A<A_*$ 和 $A\ge0$ 的半径，都可选 33 个正权节点或 128 个等权节点。构造时让六个基频符号自由变化，倍频符号除素数二可任选外均取正。所得 128 个门址对每个有效类各取一次，另有 96 个无效门址。倍频符号为正时，相位可取零或 $\pi$ 为中心，角度裕量为 $\pi/4$。在素数二处，倍频符号为负时可取 $3\pi/8$ 或 $5\pi/8$ 为中心，裕量为 $\pi/8$。由 $\pi/(8\log2)>A_*$，每个中心都有一个开邻域，允许的高度位移在其中保持全部符号。定频 Landau 公式、临界线定理 [@thm-ou-ch03-imported-rh] 与 Weyl 判据保证各邻域内都有任意高的零点纵标。代表节点可随容许误差变化。
 
-素数 13 的倍频切点间距为 $2A_*$。单独移动某个正权有效节点时，它必须留在自己的有效类中。因此，在闭端点其纵标必须恰为 $k\pi/\log13$，且处于倍频正符号区间的中心。其余五个素数的两种谐波在整个位移区间内均不能有切点。32 个有效类各自都须有至少一个满足这些条件的 ζ 零点。这些条件也已足够。左侧基频符号取 $(-,+,+)$、倍频符号均取正时，仅靠左侧时钟就能在相位中心附近取得稳定的无效节点。::: {.problem #prob-ou-additive-endpoint-lattice-zeros title="加性端点的格点零点"}
+素数 13 的倍频切点间距为 $2A_*$。单独移动某个正权有效节点时，它必须留在自己的有效类中。因此，在闭端点其纵标必须恰为 $k\pi/\log13$，且处于倍频正符号区间的中心。其余五个素数的两种谐波在整个位移区间内均不能有切点。32 个有效类各自都须有至少一个满足这些条件的 ζ 零点。这些条件也已足够。左侧基频符号取 $(-,+,+)$、倍频符号均取正时，仅靠左侧时钟就能在相位中心附近取得稳定的无效节点。
+
+::: {.problem #prob-ou-additive-endpoint-lattice-zeros title="加性端点的格点零点"}
 每个有效类是否都有满足所述格点高度与切点排除条件的正 ζ 零点，仍是开放问题。
-:::[证明与闭端点判据](https://github.com/the-omega-institute/trureturing-experiments/blob/46cdd607c97fb952e98416cdfd089d88c4b3f09c/experiments/ch39-omega-research/replay/native-axis-order/unrestricted-zero-offset.md) · [128 个相位盒的枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/46cdd607c97fb952e98416cdfd089d88c4b3f09c/experiments/ch39-omega-research/replay/native-axis-order/unrestricted-zero-offset.py)
+:::
+
+[证明与闭端点判据](https://github.com/the-omega-institute/trureturing-experiments/blob/46cdd607c97fb952e98416cdfd089d88c4b3f09c/experiments/ch39-omega-research/replay/native-axis-order/unrestricted-zero-offset.md) · [128 个相位盒的枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/46cdd607c97fb952e98416cdfd089d88c4b3f09c/experiments/ch39-omega-research/replay/native-axis-order/unrestricted-zero-offset.py)
 
 `CERT` 有限门址在切点处的变化有严格 OmegaMath 重放。单侧两拍的三元符号若有 $d$ 个坐标不同，其有序 Hamilton 乘积的实部分子为 $2d-2$。双侧门址的两个实部分子若绝对值均为二，翻转十二位中的任一位即使门址失效。三个整数射线 $[1,0,2,2]$、$[1,2,2,-3]$、$[1,-3,2,-2]$ 各自恰好检测一类允许同时反号的立方顶点对。对纯符号四元数 $S,T$，检测条件为 $\langle\bar x Sx,T\rangle+\langle x,x\rangle=0$。三类分别给出第 96 个、第 328 与 359 个、第 1,036 个零点所用的见证。钉定在 trureturing 提交 [`3c2b40898227cb21e1bb59aaa3060dec83c488d8`](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8) 上，Lean 4.35.0 重放使用该提交的 strict 根 `$TRURETURING_DIR/.lake/build/omega-strict/lib/lean` 与 hosted 根 `$TRURETURING_DIR/.lake/build/lib/lean`。六个选定根为 `Omega.ActiveGateFlip.scalar_from_distance`、`Omega.ActiveGateFlip.flip_active_address`、`Omega.ActiveGateFlip.isolate_offset`、`Omega.ActiveGateFlip.isolate_prefix_rate`、`Omega.ActiveGateFlip.isolate_all_rate` 和 `Omega.ActiveGateFlip.count_first_signs`。严格内核导入 `OmegaActiveGateFlip` 及其经由 `OmegaInit.Data.Int.Basic`、`OmegaMath.Algebra.Quaternion` 的证明依赖。宿主驱动程序导入 `OmegaChecks.InitPort.StrictReplay` 执行检查。[实测输出和完整导入列表](https://github.com/the-omega-institute/trureturing-experiments/pull/691)给出六个根、153 个传递声明和零公理。[整数四元数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/449f8d2bffb3d6bed674302293206ba0903c6f3e/experiments/ch39-omega-research/replay/native-axis-order/OmegaActiveGateFlip.lean) · [新内核重放](https://github.com/the-omega-institute/trureturing-experiments/blob/449f8d2bffb3d6bed674302293206ba0903c6f3e/experiments/ch39-omega-research/replay/native-axis-order/ReplayActiveGateFlip.lean)
 
