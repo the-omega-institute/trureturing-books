@@ -897,6 +897,14 @@ Indeed, for $d=2r$ and $n=d+1$, one-step sampling has multiplier $\lambda=(-1)^r
 
 For an instrument with a specified highest even degree, the [finite-band inverse bound](#mirror-arc-one-two-orthogonal-inverse-gain) gives the optimal factor for recovering the centered even readout from the mean discrepancy.
 
+<a id="mirror-arc-24-native-starts-miss-quartic"></a>
+
+**Can testing all twenty-four Hurwitz starts rule out a quartic error in the observer's orthogonal slice?** `MODEL` Use the [equatorial mean experiment](#mirror-arc-all-starts-even-readout), sampling uniformly from the current point's orthogonal equator on each step. Prepare each of the twenty-four signed Hurwitz units in turn. They comprise eight signed coordinate axes and sixteen points with all coordinates equal to $\pm1/2$. Use the fixed endpoint readout $f(q)=4q_0q_1(q_0^2-q_1^2)$ in both the one- and two-step means.
+
+`ARGUED` Every one of these twenty-four starting-point comparisons gives zero discrepancy. The Laplacian of the polynomial $f$ vanishes because its two nonzero pure second derivatives $24q_0q_1$ and $-24q_0q_1$ cancel. Its restriction is a degree-four spherical harmonic, so the mean discrepancy is $(1/5-1/25)f=4f/25$. Each coordinate axis has $q_0q_1=0$, and each half-integral unit has $q_0^2=q_1^2$. One extra rational start $(3,4,0,0)/5$ gives the signed discrepancy $-1344/15625$ with the same readout.
+
+Under normalized uniform spherical measure, $\mathbb E(q_0^6q_1^2)=15/1920$ and $\mathbb E(q_0^4q_1^4)=9/1920$, from the eighth moments of the direction of a standard four-dimensional Gaussian. Expanding $f^2$ gives $\mathbb E(f^2)=1/10$ and thus an all-start root mean square discrepancy of $4/(25\sqrt{10})$. This quantifies the discrepancy missed by the finite set of starts. The transitions still have their continuous uniform laws. Only the initial preparation uses a finite catalogue.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
