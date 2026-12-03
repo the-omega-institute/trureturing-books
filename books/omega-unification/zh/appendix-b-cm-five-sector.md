@@ -238,4 +238,102 @@ $$
  =-\frac{5955223737}{2000000000}>-\frac{149}{50}>-\frac{121}{40}.
 $$
 
-这给出了上述五扇区子空间上的混合下界。其余 $1019$ 个相位扇区及全部交叉耦合仍未控制；例如 $s=3$ 的基向量与 $\mathcal S_5$ 正交。原连续尾的混合下界、完整残差 Gram 验收及带有限秩修正的 $17/2$ Schur 谱隙仍未解决。[紧凑 Dirichlet GRH 证明与 Brox、Rubinstein 简化的范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)保持原状：一般 Dedekind、Hecke、Artin GRH 与零点单重性各有尚未填补的证明义务，独立完整的人类可读证明仍是另一目标。
+这给出了上述五扇区子空间上的完整混合下界。但 $s=3$ 的基向量仍与 $\mathcal S_5$ 正交。下面加入两个相邻扇区，先在 Gamma 增长足以承担完整算术代价的高载波范围控制这些新方向。
+
+## 七扇区的高载波下界
+
+保留上述 $N,M,h,T$、原区间及两端的零延拓，改取 $S_7=\{-3,-2,-1,0,1,2,3\}$。每个非零有号载波仍有独立的七扇区包络。沿用上文的 $W,D_0,C_b,K_b,H_b$，只将扇区指标扩大。所有跨扇区条目均保留，且 $0\preceq C_b\preceq I$ 给出
+
+$$
+\|K_b\|\le\frac7M+2\sin\frac{3\pi}M
+ <\frac{181}{7168}.
+$$
+
+**角度覆盖的二次误差。** 对任意有限矩阵 $A,K$ 和正整数 $J$，令 $H(\theta)=A-e^{i\theta}K$、$\theta_j=2\pi j/J$。有
+
+$$
+\max_\theta\|H(\theta)\|
+ \le\max_{0\le j<J}\|H(\theta_j)\|
+   +\|K\|\left(1-\cos\frac\pi J\right)
+ \le\max_{0\le j<J}\|H(\theta_j)\|
+   +\frac{\|K\|\pi^2}{2J^2}.
+$$
+
+为证明它，取全局最大点 $\theta_*$，记最大值为 $F$。若 $F=0$ 则结论成立；否则取单位向量 $x$ 使 $\|H(\theta_*)x\|=F$，并置 $y=H(\theta_*)x/F$。标量函数 $f(\theta)=\operatorname{Re}\langle y,H(\theta)x\rangle$ 处处不超过 $F$，并在 $\theta_*$ 等于 $F$。令 $a=\langle y,Ax\rangle$、$b=\langle y,Kx\rangle$，则 $f(\theta)=\operatorname{Re}(a-e^{i\theta}b)$。若 $b=0$，它为常数；否则最大点满足 $e^{i\theta_*}b=-|b|$，所以
+
+$$
+f(\theta_*+\delta)=F-|b|(1-\cos\delta).
+$$
+
+取圆周距离不超过 $\pi/J$ 的最近网格点，使用 $|b|\le\|K\|$、$f(\theta_j)\le\|H(\theta_j)\|$ 和 $1-\cos\delta\le\delta^2/2$ 即得两式。这不要求谱范数可微或最大奇异值单重。
+
+[七扇区的完整程序与精确收据](https://gist.github.com/AlyciaBHZ/2e4fbed72b73b8e355523d6635d0e72e/5acc10ea7f064f741eb548dace578dcfef3fbc9f)在每个 $b=0,\ldots,1023$ 和 $j=0,\ldots,7$ 上，对
+
+$$
+\left(\frac{23}{1000}\right)^2I
+ -H_b(e^{2\pi ij/8})^*H_b(e^{2\pi ij/8})
+$$
+
+验证全部七个 LDL 主元严格为正。共 $8192$ 个矩阵、$57344$ 个严格主元，消元包含全部 $21$ 对跨扇区条目。区间尺度为 $10^{40}$，沿用上述 Machin 公式、余弦包围和正分母区间倒数；验收不使用数值特征值。将二次覆盖式用于 $A=D_0+K_b$、$K=K_b$、$J=8$，得到
+
+$$
+\kappa_7:=\sup_d\|B_d-B_{d+1}\|
+ <\frac{23}{1000}+\frac{181}{7168}\frac{(22/(7\cdot8))^2}{2}
+ =\frac{35050969}{1404928000}<\frac1{40}.
+$$
+
+这里仍先使用完整双边符号，再正交压缩到原来的 $N$ 个包络格；两个外端点和 $b=M-1$ 的进位均保留。独立的精确运算在 $\mathbb Q(\sqrt2,i)$ 中核对 $11025$ 个直接有限重叠条目，其中 $9800$ 个涉及端点、$1323$ 个涉及进位。这些有限核对支持程序；一般压缩恒等式由上文的推导给出。
+
+有号 Cauchy 核的估计与包络因子维数无关。上文的有限预解式、反射分解及 Hilbert 矩阵界因此适用于七扇区，给出
+
+$$
+\begin{aligned}
+\|G_J-D_J\|&<\varepsilon_7
+ :=\frac1{40}\left(\frac{44}7+\frac3{1024000}\right)
+ =\frac{45056021}{286720000}<\frac4{25},\\
+\|V_{\mathrm{off}\ p}\|&<\eta_7:=\frac{97}{40},\\
+\varepsilon_7/2+\eta_7&=\frac{1435648021}{573440000}.
+\end{aligned}
+$$
+
+第一行对每个 Gamma 前缀及任意有限 Gamma 指标集成立，$D_J$ 必须使用与 $G_J$ 相同的指标。它对有限有号载波集一致，保留正负载波、跨扇区及完整 Gamma 尾部的贡献。算术界仍包含全部 $322$ 个有号项和三个本原修正。独立的精确核对还覆盖 $2205$ 个有限预解式条目、$441$ 个扭曲符号条目和三个有号二次型分解。
+
+令 $\mathcal S_{7,H}$ 为仅使用 $|p|\ge27000$ 的七扇区基向量的闭包。正的部分 Gamma 型单调收敛，且与相应部分对角型的误差一致有界，故其精确定义域为
+
+$$
+\mathcal S_{7,H}\cap\operatorname{Dom}\mathfrak g
+ =\left\{\sum_{|p|\ge27000}c_p:
+   \sum_{|p|\ge27000}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
+$$
+
+有限载波和是型核：加权对角尾与有界误差的尾均趋于零，无需以单独的 $L^2$ 收敛替代型收敛。上文正项对数级数定义的同一个 $L_p$ 给出
+
+$$
+\begin{aligned}
+L_{27000}&=\frac{6214780751}{125000000},\\
+\tau_0(|p|T)/2-\|V^{pp}\|
+ &>\frac{L_{27000}}2-\frac{1269}{50}
+ =-\frac{130219249}{250000000},\qquad |p|\ge27000.
+\end{aligned}
+$$
+
+因此，对每个非零 $f\in\mathcal S_{7,H}\cap\operatorname{Dom}\mathfrak g$，完整混合型满足
+
+$$
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+ >-\frac{130219249}{250000000}
+   -\frac{1435648021}{573440000}
+ =-\frac{5419811642457}{1792000000000}
+ >-\frac{121}{40}.
+$$
+
+最后的严格余量为 $988357543/1792000000000$。这证明的是七扇区的完整高载波子空间下界。若要覆盖七扇区的全部非零载波，还足以逐一认证
+
+$$
+L_p/2-\|V^{pp}\|>-\frac{130219249}{250000000},
+\qquad 1\le p\le26999.
+$$
+
+这些 $3584$ 维匹配块的下界尚未认证；五扇区的较小压缩收据不能认证它们。平衡扇区的共轭对称仍可将负载波归约到正载波。其余 $1017$ 个相位扇区、原连续尾的混合下界、完整残差 Gram 验收及带有限秩修正的 $17/2$ Schur 谱隙也仍未解决。
+
+上述结论均为手工推导（`ARGUED`）。参考基线仍是 $76{,}149$ 行的紧凑 Dirichlet GRH 证明（2026 年 11 月 25 日）及 [Brox、Rubinstein 的简化](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)。经典 RH 与 Dirichlet GRH 已有冻结 Lean 证明；一般 Dedekind、Hecke、Artin GRH、零点单重性及独立完整的人类可读证明各有尚未填补的义务。
