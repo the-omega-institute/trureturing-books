@@ -973,3 +973,5 @@ $$
 <a id="filter-fresnel-nine-readout-errors"></a> 在前四个正纵坐标上，用附录指定的三档弧参与三个时钟组成九项读数，即可反演抽样耦合。 [反演误差界](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
 
 <a id="filter-fresnel-gain-budget"></a> 缩弧时还须计入孔宽与相位增益的代价。 [孔宽与增益](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-gain-budget)
+
+从混合方格中两个原子的强度出发，可以依次检查窗口、有限差分和标定的边界。 [混合素数幂窗口及其分辨率](ch03-mixed-prime-power-windows.md)

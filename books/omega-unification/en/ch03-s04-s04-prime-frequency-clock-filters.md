@@ -973,3 +973,5 @@ To reproduce the bounds, normalize the positive pair weights proportional to $(1
 <a id="filter-fresnel-nine-readout-errors"></a> On the first four positive ordinates, the nine combinations of the three arc settings and the three clocks specified in the appendix recover the sampling coupling. [Reconstruction error](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
 
 <a id="filter-fresnel-gain-budget"></a> For shrinking arcs the resolution also depends on aperture width and phase gain. [Width and gain](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-gain-budget)
+
+The two atomic strengths in the mixed square lead to tests for resolving a window and calibrating its finite differences. [Mixed prime-power windows and their resolution](ch03-mixed-prime-power-windows.md)
