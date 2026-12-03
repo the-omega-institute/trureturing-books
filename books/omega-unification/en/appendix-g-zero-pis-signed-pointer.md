@@ -377,13 +377,13 @@ To attain the other inequality, choose a tentative sign $\epsilon$ by a fair ind
 
 For the zero catalogue through $T$, $m\asymp T\log T$, and $\sum_j\log(T/(\gamma_j+\gamma_1))=O(m)$ by partial summation of the zero count. In the regime $\mathcal T=o(\log T)$ this gives the leading logarithmic price $2m\log(m/(T\mathcal T))+O(m)$ for exact heralding.
 
-### The sharp deterministic phase budget under RH {#ou-zero-pis-sharp-deterministic-phase-budget}
+### The sharp deterministic phase budget {#ou-zero-pis-sharp-deterministic-phase-budget}
 
-Assume the imported classical Riemann Hypothesis. With the same calibrated phase reference and known fixed controls, exact deterministic sign readout through height $T$ has minimum exposure $\Theta(\log T)$. The lower bound is the Jensen bound above. For the upper bound we construct a bounded trigonometric polynomial with exact values on both signed parts of the catalogue, then synthesize its measurement with equal-duration qubit queries. [Imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+With the same calibrated phase reference and known fixed controls, exact deterministic sign readout through height $T$ has minimum exposure $\Theta(\log T)$. The lower bound is the Jensen bound above. For the upper bound we construct a bounded trigonometric polynomial with exact values on both signed parts of the catalogue, then synthesize its measurement with equal-duration qubit queries. [Imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 Write $\Xi(x)=\xi(1/2+ix)$. Its standard positive cosine representation implies $|\Xi(x)|\le\Xi(0)$ for real $x$. To see the positivity with this variable convention, let $\psi(y)=\sum_{n\ge1} e^{-\pi n^2y}$ and $f(u)=e^{u/2}\psi(e^{2u})$. Splitting the Mellin integral for the completed zeta at one and using the Jacobi theta transformation gives
 $$\Xi(x)=\frac12-2(x^2+1/4)\int_0^\infty f(u)\cos(xu)\,du.$$
-The same transformation gives $f(-u)=f(u)+\sinh(u/2)$, hence $f'(0)=-1/4$. Two integrations by parts rewrite the display as $2\int_0^\infty(f''-f/4)\cos(xu)\,du$. Each summand of $f''-f/4$ is $e^{u/2-r}(4r^2-6r)$ with $r=\pi n^2e^{2u}\ge\pi$ for $u\ge0$, and is positive. Under RH, the even order-one Hadamard product paired at $\pm\gamma$ gives
+The same transformation gives $f(-u)=f(u)+\sinh(u/2)$, hence $f'(0)=-1/4$. Two integrations by parts rewrite the display as $2\int_0^\infty(f''-f/4)\cos(xu)\,du$. Each summand of $f''-f/4$ is $e^{u/2-r}(4r^2-6r)$ with $r=\pi n^2e^{2u}\ge\pi$ for $u\ge0$, and is positive. By the imported critical-line theorem, the zeros of $\Xi$ are the signed ordinates $\pm\gamma$. Pairing these zeros in the Hadamard product of the even, order-one function $\Xi$ gives
 $$ \frac{\Xi(x)}{\Xi(0)}=\prod_{\gamma>0}(1-x^2/\gamma^2), $$
 where each ordinate occurs with analytic multiplicity. The convergence of $\sum\gamma^{-2}$ follows from the usual zero count. In the paired factorization the exponential prefactor is constant by evenness and is removed by division at zero.
 

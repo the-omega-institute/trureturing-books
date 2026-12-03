@@ -583,9 +583,11 @@ $$
 **若六十四个地址只给一个不依赖寄存器的单位复相位，同拍同端路线的相位一致，是否也须给每个地址同一个相位？** `MODEL` 在带符号的赫维茨群 $G$ 上，每步地址 $(l,r)$ 对所有 $x$ 都用同一个 $z_{lr}$，终点为 $l x r^{-1}$。相位比较使用共同参考。对[完整的两步输运](#mirror-arc-native-unitary-flat-transport)取一维，且先对同边的地址作比较，可得 $z_{lr}=C f(l x r^{-1})/f(x)$，其中 $C$ 与 $f$ 均取单位复数，规范化 $f(1)=1$。
 
 `ARGUED` 固定右卦，把两个左卦地址对应的置换相除，得到纯左平移 $x\mapsto l_1 l_2^{-1}x$。由于每个地址在所有寄存器上给固定相位，这些平移的 $f$ 比值也与 $x$ 无关。两卦相除的结果覆盖除 $-1$ 外的全部点，生成整个 $G$。故对每个 $h$ 都有 $f(hx)=f(h)f(x)$，即 $f$ 为群特征标 $\chi$。反过来每个这样的特征标都使等深路线相位相同，且
+
 $$
 z_{lr}=C\,\chi(lr^{-1}).
 $$
+
 二元四面体群的交换子群为 $Q_8$，阿贝尔化为三元循环群，因此除去公共相位，恰有三种分配。三者的差异是路径端点的相位。若相位来自同一组实地址时长，并在两个比值无理的非零增益上都要求同端等深相位相同，则每项实钟差都须为零：两种增益不可能把同一个非零差值都变成整周。[实地址时钟](#mirror-arc-native-address-clock-ranks)此时必须等时。
 
 <a id="mirror-arc-random-gain-flat-clock-certificate"></a>
@@ -593,9 +595,11 @@ $$
 **怎样消除[固定增益的近回归](#mirror-arc-finite-gain-flat-clock-alias)，使暗端口读数可以界定真实钟差？** `MODEL` 每次试验独立、等概率地从区间 $[0,G]$ 抽取增益，并独立抽取带泊松权的零点纵坐标。设 $\gamma_1$ 为最小正纵坐标，$\operatorname{sinc}(x)=\sin(x)/x$ 且在零处取一。对增益积分得平均暗端口率 $\bar p=[1-\mathbb E_\gamma\operatorname{sinc}(G\gamma D)]/2$。
 
 `ARGUED` 在 $0\le x\le1$ 上，正弦的泰勒上界给 $1-\operatorname{sinc}(x)\ge19x^2/120$。在 $[1,\pi]$ 上 sinc 递减，更大的 $x$ 则有 $\operatorname{sinc}(x)\le1/\pi$。结合 $|\gamma|\ge\gamma_1$ 得
+
 $$
 \bar p\ \ge\ \frac{19}{240}\min\{(G\gamma_1D)^2,1\}.
 $$
+
 若平均概率的上界 $b<19/240$，则真实钟差满足 $|D|\le\sqrt{240b/19}/(G\gamma_1)$，无须预设延迟范围。
 
 对[全部 $528$ 项两步比较](#mirror-arc-minimum-native-clock-comparison-bank)各做 $n$ 次独立试验。若所有端口全暗，而实际至少有一项 $\bar p>b$，发生这一结果的概率至多为 $(1-b)^n$：只看该项的 $n$ 次已给出此界。因此预先指定该全暗认证规则，便能控制错误认证的概率。在通过时用上式作为每项钟差容差 $\epsilon$，同端 $m$ 步路线之间的全局界为 $4m\epsilon$。
@@ -605,10 +609,12 @@ $$
 **同端点的相位配平后，哪种观察还能识别门上采用的相位？** `MODEL` 在[六十四门的有限相干路径和](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-coherent-path-sum)里，从恒等程序出发，固定步数 $m\ge1$。等概率选取三个[地址特征标](#mirror-arc-native-address-flat-phase-characters)中的一个，标号为 $k=0,1,2$。令 $\omega=e^{2\pi i/3}$。逐步把控制投回均匀叠加，仅在每步成功时保留终态。令 $|j\rangle$ 为第 $j$ 个陪集内四个程序的归一化均匀叠加。置 $t=4^{-m}$，$a=(1+2t,1-t,1-t)/3$。特征标的乘积只取决于终点陪集，因此终态为 $\sum_{j=0}^2 b_j\omega^{kj}|j\rangle$，其中 $b=a/\|a\|_2$。按程序基底逐个计数，三个设置的分布相同。
 
 `ARGUED` 允许对一份保留终态做任意测量。三个先验相等，可对测量与猜测标签同时作循环平均而保持平均成绩。对称测量中，猜 $0$ 的效应 $E_0$ 在三维陪集基底中每个对角元都是 $1/3$，由正性可知各非对角元的绝对值至多 $1/3$。所以正确率至多 $(\sum_j b_j)^2/3$。在离散傅里叶基底上测量达到此界。于是
+
 $$
 P(\text{猜对}\mid\text{每步擦除成功})=\frac1{1+2\cdot16^{-m}},\qquad
 P(\text{每步擦除成功且猜对})=\frac1{12}.
 $$
+
 一步和两步的有条件正确率分别为 $8/9$ 与 $128/129$。每次制备都计入分母时，还要乘以擦除成功率 $(1+2\cdot16^{-m})/12$。这个约定把投影失败的试验计为未获得识别结果。
 
 <a id="mirror-arc-hurwitz-minimum-interior-relabels"></a>

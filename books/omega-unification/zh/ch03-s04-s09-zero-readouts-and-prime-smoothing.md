@@ -18,7 +18,7 @@ $$
 
 若在有正质量的固定带宽内重新归一化，记该谱二阶矩为 $V_B>0$，则 $u\sim V_Bg^2/n^4$，所需次数渐近于 $n^4\log(1/\alpha)/(V_Bg^2)$。这些公式均由无点击概率 $(1-u)^M$ 得到。
 
-这对路线也能读出零点间距。 `MODEL / ARGUED` 在固定的原生四面体坐标 $i,j,k$ 中，对每个正纵标 $\gamma$ 取 $a=2\arctan(1/(2\gamma))$，比较 $1\to e^{ai}\to e^{ai}e^{aj}$ 与同端点的直接短弧。在每对纵标各自的两次实验中，三根有向正交指针共用同一副初始装架，每根指针按原生四面体旋转配准。把各高度的三根角差除以本高度的完整输运角，取所有报告中的最大值，再对这副共用装架取最小，记为 $M$。用冻结的经典黎曼猜想 [@thm-ou-ch03-imported-rh] 作为输入，Carneiro、Chandee 与 Milinovich 给出 $S(t)=O(\log t/\log\log t)$，其中 $\pi S(t)$ 是 ζ 在临界线上的辐角。将这个文献估计代入黎曼–冯·曼戈尔特计数公式，得纵标窗 $[T,2T]$ 中相邻零点的最大间距为 $O(1/\log\log T)$。[辐角界](https://doi.org/10.1007/s00208-012-0876-z)直接路线的两根水平指针在短窗内的轴漂移正好读出两倍间距，归一误差为 $O(T^{-1})$。相邻差求和时内点相消，故按重数排列的相邻零点对上，$M$ 的均值渐近于 $4\pi/\log T$。在第 6709 和 6710 个正零点上，区间计算给出 $0.0753969964<M<0.0753971993$，两倍纵标差约为 $0.07539699545$。[球冠下界、中点装架与局部两点统计](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365217101)
+这对路线也能读出零点间距。 `MODEL / ARGUED` 在固定的原生四面体坐标 $i,j,k$ 中，对每个正纵标 $\gamma$ 取 $a=2\arctan(1/(2\gamma))$，比较 $1\to e^{ai}\to e^{ai}e^{aj}$ 与同端点的直接短弧。在每对纵标各自的两次实验中，三根有向正交指针共用同一副初始装架，每根指针按原生四面体旋转配准。把各高度的三根角差除以本高度的完整输运角，取所有报告中的最大值，再对这副共用装架取最小，记为 $M$。引入的临界线定理 [@thm-ou-ch03-imported-rh] 给出非平凡零点 $1/2+i\gamma$。该定理也满足 Carneiro、Chandee 与 Milinovich 的文献估计 $S(t)=O(\log t/\log\log t)$ 所需的 RH 条件，其中 $\pi S(t)$ 是 ζ 在临界线上的辐角。将这个文献估计代入黎曼–冯·曼戈尔特计数公式，得纵标窗 $[T,2T]$ 中相邻零点的最大间距为 $O(1/\log\log T)$。[辐角界](https://doi.org/10.1007/s00208-012-0876-z)直接路线的两根水平指针在短窗内的轴漂移正好读出两倍间距，归一误差为 $O(T^{-1})$。相邻差求和时内点相消，故按重数排列的相邻零点对上，$M$ 的均值渐近于 $4\pi/\log T$。在第 6709 和 6710 个正零点上，区间计算给出 $0.0753969964<M<0.0753971993$，两倍纵标差约为 $0.07539699545$。[球冠下界、中点装架与局部两点统计](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7365217101)
 
 另一种仪器先把标架比较写成一个经典比特。在三个正交单位切向量 $v$ 中等概率选一个，以 $(1-v\cdot Hv)/2$ 为点击概率，平均恰为 $E/6$。再将这个比特送入[固定增益的算术通道](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-rh-binary-transport)，其条件传输概率为 $r(g)=(1-F_\eta(g))/2$。每次使用新制备的独立试次时，圆球相对平坦的最终点击概率为 $2r(g)/[3(n^4+1)]$，漏检预算要求的次数渐近于 $3n^4\log(1/\alpha)/(2r(g))$。直接读取输运角与只能读取已测比特，对应不同的物理接口。
 
@@ -439,7 +439,7 @@ $$
 
 例如，按 $(q_0,q_{12},q_{13},q_{23})$ 排列，以 $((1+\cos(0.018))/2-1/8,0,1/8,0)$ 为起点，再加 $10^{-6}(-c_{3,12},1,0,0)$。两组质量归一化后都可将边质量平均分给两个方向，再由边缘权重补齐对角项。带标签的秩从四变为五，而 $k=3,19,35$ 的读数都相同。两次初读之差为正，自适应选择 $k=1$，此处报告差约为 $5.412\times10^{-7}$。[分支判据、最少读数与误差界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377662276)
 
-**用格拉姆矩阵与一个功率和估计两段延迟。** `MODEL / ARGUED / CERT` 以经典 RH 为输入，两段都采用首三个正纵标 $\gamma_i$，已知权重为 $(1/4,1/3,5/12)$，允许任意耦合。每段在受控延迟前后使用同一纵标和校准。将两段各自的 $X_{\mathrm{after}}\overline{X_{\mathrm{before}}}$ 建模为 $A=u e^{4ih_1\Gamma_1}$ 与 $B=v e^{4ih_2\Gamma_2}$，其中 $u,v$ 为固定但未知的单位相位，可随制备而变。取 $h_1,h_2\in[0.0822,0.0978]$，并限制 $|h_1-h_2|\le0.004$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵标区间](appendix-a-cayley-label-information.md#ou-cayley-full-spectrum-gain)
+**用格拉姆矩阵与一个功率和估计两段延迟。** `MODEL / ARGUED / CERT` 取 $\zeta$ 的首三个正零点纵标 $\gamma_i$。引入的临界线定理给出相应的零点 $1/2+i\gamma_i$。制备中两段均使用这三个纵标，已知权重为 $(1/4,1/3,5/12)$，允许任意耦合。每段在受控延迟前后使用同一纵标和校准。将两段各自的 $X_{\mathrm{after}}\overline{X_{\mathrm{before}}}$ 建模为 $A=u e^{4ih_1\Gamma_1}$ 与 $B=v e^{4ih_2\Gamma_2}$，其中 $u,v$ 为固定但未知的单位相位，可随制备而变。取 $h_1,h_2\in[0.0822,0.0978]$，并限制 $|h_1-h_2|\le0.004$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵标区间](appendix-a-cayley-label-information.md#ou-cayley-full-spectrum-gain)
 
 保留 $f=(1,A,B,AB)^\top$ 的精确带标签复格拉姆矩阵 $G=\mathbb E[ff^*]$。矩阵中与常数探针对应的条目分别给出两段的一次谐波功率。再用同一组权重 $w_i$ 取得一个实数读数，即二次谐波的功率和。
 
@@ -475,7 +475,7 @@ $$
 
 共用振荡钟的符号若按两态 Markov 链切换，固定偏移和线性漂移会在多次曝光中留下三个干扰项。在留态概率为 $5/16$ 的算例中，四个曝光序号的带符号权重足以同时消去三项，保留超过理想均值差的 $99.4\%$。 [转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
-**参考点漂移下的折叠时钟。** `MODEL / ARGUED / CERT` 对[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，假设理想测地接合、静态乘积度量、相同的恒定亚光速及共同初始指针的平行输运。以两条不同终端指针的角平分线注册切平面，两路指针的平方分量相同。另设带符号探测器，将相反的横向分量标定为制备 $Re^{\pm ia}$。由 [@thm-ou-ch03-imported-rh] 和 [@ex-ou-first-two-ordinates-prime-certificate] 取首两枚正纵标，设 $a=\gamma_1/24$、$b=\gamma_2/22$。用对称 theta 尾部积分 $M(z)=\int_1^\infty\sum_{n\ge1}e^{-\pi n^2t}(t^{z/2}+t^{(1-z)/2})\,dt/t$，记 $Q(t)=M(1/2+it)/M(1/2)$、$R=Q(a)$、$u=R\cos(2a)$、$v=R\sin(2a)$、$k=Q(b)\sin b$。$M$ 的反射对称性由 [Mellin 重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 给出。
+**参考点漂移下的折叠时钟。** `MODEL / ARGUED / CERT` 对[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，假设理想测地接合、静态乘积度量、相同的恒定亚光速及共同初始指针的平行输运。以两条不同终端指针的角平分线注册切平面，两路指针的平方分量相同。另设带符号探测器，将相反的横向分量标定为制备 $Re^{\pm ia}$。由引入的临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点为 $1/2+i\gamma$。取 [@ex-ou-first-two-ordinates-prime-certificate] 中的首两枚正纵标，设 $a=\gamma_1/24$、$b=\gamma_2/22$。用对称 theta 尾部积分 $M(z)=\int_1^\infty\sum_{n\ge1}e^{-\pi n^2t}(t^{z/2}+t^{(1-z)/2})\,dt/t$，记 $Q(t)=M(1/2+it)/M(1/2)$、$R=Q(a)$、$u=R\cos(2a)$、$v=R\sin(2a)$、$k=Q(b)\sin b$。$M$ 的反射对称性由 [Mellin 重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 给出。
 
 先固定参考点，再等概率抽取两路共用的振子相位 $\pm a$，将两种制备乘以同一个单位复相位因子。第一种制备位于 $(R,0)$ 或 $(u,v)$，第二种位于 $(R,0)$ 或 $(u,-v)$，两路在相反的时钟符号处达到实轴点。三个同时读取的参考通道为 $A=(r,s)$、$B=(j,k+h)$、$C=(l,-k+w)$，每个漂移坐标的绝对值至多为 $\eta=1/20$。每份报告将四点的全部六条平方弦长排序。两路各自的精确报告律相同，当且仅当 $s=0$、$h+w=0$ 且 $j=l$。共同的参考点间弦长在排序表的 $\ell^1$ 距离中相消。
 
