@@ -201,6 +201,8 @@ $$
 
 取 $t\approx0.05512084$，精确定义为区间 $(0.05,0.06)$ 内使 $(w_1+w_2)/2=1/3$ 的唯一延时。擦去高度后，两种制备的 $u$ 都均匀分布。从同一高度、同一实现的终点制备任意多对读数态，每对独立均匀选取霍普夫坐标轴作单态测量，条件点击率均为 $(1-u^2)/3$。因此整组点击次数的分布完全相同。若保留高度，仅看第一个高度的样本，正号制备减去负号制备的单次点击率就是 $-2\epsilon(3w_1-1)/45\approx-0.02306\epsilon$。[两高度的区间计算与读数推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272810541)
 
+若谱高始终隐藏，两处方位的标签仍可帮助辨认同端点的直达与折行。[末段平面的匿名快门](appendix-g-fixed-clock-shutters.md#ou-anonymous-plane-shutter-counts)给出曝光比的锐阈值，[独立重抽校准](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-reset-calibration-hidden-height)则用参考通道辨认共用一个谱高的批次。
+
 ## 两个方位下的平行输运比较 {#ou-right-route-variance}
 
 只看八分体两条路线的终点时，每个轴上的位置读数都相同。若能在行进途中开快门呢？令直达路沿大圆从 $e_1$ 到 $e_3$，折行路则经过 $e_2$。每条路各自匀速，快门时刻 $t$ 表示各自总行程所占的比例。这样，即使在同一速率下折行耗时是直达的两倍，仪器也只比较同一行程比例上的位置。每次记录位置在一个固定单位轴上的有符号投影。

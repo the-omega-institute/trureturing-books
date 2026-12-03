@@ -53,7 +53,7 @@ Every full-travel shutter requires a gain bound of at least $2$. A bound of $2$ 
 Cut the phase circle at a zero reading and a unit reading. Each of the two arcs covers the full interval. On each arc, $L$ times the length of the preimage of $E$ is at least $|E|$. Taking $E=[0,1]$ gives $L\ge2$. At gain $2$ each arc must cover half the circle at constant slope. For the converse, the measure lower bound gives the generalized quantile of $\mu$ a Lipschitz bound of $L/2$. Apply the quantile to the uniform output of a triangular shutter to obtain $\mu$. An atom gives a flat segment of the quantile. The full proof is checked by the Lean kernel.
 :::
 
-For example, at $L>2$ a shutter may produce a uniform value with weight $2/L$ and spend the remaining weight at zero. The phases and empirical output law of a finite catalogue still depend on its calibration.
+For example, at $L>2$ a shutter may produce a uniform value with weight $2/L$ and spend the remaining weight at zero. The phases and empirical output law of a finite catalogue still depend on its calibration. [Uneven illumination](appendix-g-fixed-clock-shutters.md#ou-weighted-critical-shutter) gives an explicit folded density and an optimal mounting for two harmonics.
 
 ## Reference readings with an unknown noise law {#ou-orthogonal-unknown-noise-reference}
 

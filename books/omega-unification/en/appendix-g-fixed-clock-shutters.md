@@ -8,6 +8,48 @@ For any three fixed times, $\Gamma(S)<0.118459$. On the grid $j/500$, round each
 
 **Every finite fixed schedule has a strict loss.** At a whole-trajectory minimizing axis, at most two shutter times attain $\Gamma$. The finite polar certificate confines every such axis to four small boxes related by sign and reflection. On one representative box the quartic derivative numerator has one root per half, and the midpoint has smaller absolute discrepancy. For a finite schedule that contains active times, sign their rows so that $n\cdot\Delta(t)$ becomes $\Gamma$. There is a unit direction in the two-dimensional tangent plane with nonpositive dot product against the at most two signed rows. Rotating $n$ slightly in this direction reduces those readings strictly, while continuity keeps the other finitely many readings below $\Gamma$. Hence $\Gamma(S)<\Gamma$ for every finite $S$. The optimum for any fixed number of shutters also has a strict gap, since the design space is compact. [Rational certificate and tangent-plane argument](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295093901)
 
+## The minimum-gain shutter under uneven illumination {#ou-weighted-critical-shutter}
+
+Even with a shutter rotating at constant speed, the phases of incoming photons can have a nonuniform density $w(t)$, with $w\ge0$ and integral $1$ on the phase circle of circumference $1$. By [@thm-ou-circle-shutter-output-laws], a readout that traverses $[0,1]$ with Lipschitz gain $2$ in the shortest-arc metric must have the form $g_a(t)=2d(t,a)$, with adjustable zero phase $a$.
+
+`ARGUED` At a reading $0<x<1$, the two preimages are $a\pm x/2$ modulo $1$, each with arc length element $dx/2$. The output density is therefore almost everywhere
+
+$$
+f_a(x)=\tfrac12\bigl[w(a+x/2)+w(a-x/2)\bigr].
+$$
+
+The output is uniform exactly when $w(a+s)+w(a-s)=2$ for almost every $s\in(0,1/2)$. The part odd about $a$ cancels between the two preimages. A single nonzero cosine harmonic can thus be removed by putting the zero phase at a zero of the harmonic.
+
+Take the two-harmonic illumination $w(t)=1+\varepsilon(\cos(2\pi t)+\cos(4\pi t))$ with $0<|\varepsilon|\le1/2$ to ensure $w\ge0$. After folding, the coefficients of $\cos(\pi x)$ and $\cos(2\pi x)$ are $\varepsilon\cos(2\pi a)$ and $\varepsilon\cos(4\pi a)$, respectively. These modes are orthogonal on the reading interval and each has squared norm $1/2$. Put $u=\cos^2(2\pi a)$ and apply the double-angle identity to obtain
+
+$$
+\int_0^1(f_a(x)-1)^2\,dx
+=\frac{\varepsilon^2}{2}\bigl[u+(2u-1)^2\bigr]
+=\varepsilon^2\bigl[2(u-3/8)^2+7/32\bigr].
+$$
+
+Adjusting the zero phase ranges over $u\in[0,1]$, so the minimum squared $L^2$ error is $7\varepsilon^2/32$, attained exactly at $u=3/8$. At $\varepsilon=1/4$, for example, even the optimal mounting leaves squared error $7/512$. [Folded density and mounting calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7387914655)
+
+## Anonymous shutter counts for the terminal plane {#ou-anonymous-plane-shutter-counts}
+
+`MODEL` On the unit sphere of imaginary quaternions, take $n=(0,0,1)$, $u=(3/5,0,4/5)$ and $v=(12/25,3/5,16/25)$. The direct route $D$ goes from $n$ to $v$ and the broken route $H$ passes through $u$. Since $n\cdot v=(n\cdot u)(u\cdot v)=16/25$, the legs meet at right angles at $u$. The terminal plane $W$ is $\operatorname{span}(n,v)$ for $D$ and $\operatorname{span}(u,v)$ for $H$. The instrument probes that plane at the two labelled bearings $n,u$. Each actual unit bearing $q$ lies within chord distance $1/20$ of its nominal bearing. The two measuring shutters each have nominal coefficient $1+199\|P_{W^\perp}q\|^2$, and the two reference shutters each have coefficient $17/2$. Each shutter has its own adjustable gain in $[1/2,2]$. The four at each bearing share an exposure $E\in[16,64]$ controlled separately from the travel time. Each route may fit its own settings, which stay fixed across trials at each bearing.
+
+Multiply exposure, gain and nominal coefficient to obtain four effective shifts $s_i$. Each packet draws a single hidden $X=\gamma^2$. With the critical-line input from [@thm-ou-ch03-imported-rh], both routes use the same spectral law, with normalized inverse-square weights on positive ordinates counting analytic multiplicity. Given $X$, the shutters report zero independently with probabilities $s_i/(X+s_i)$. The instrument retains the endpoint and the population count law at each bearing. Mounting, gain and exposure determine the uncertainty in this readout. [Other transport readouts for routes with a common endpoint](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-right-route-variance)
+
+`ARGUED` For any fixed law on $X>0$ shared by both routes, the anonymous count law determines exactly the multiset of shifts. Write $P(z)=\prod_{i=1}^4(z+s_i)=\sum_{j=0}^4 a_jz^j$. Reverse the five count bins to get the conditional probabilities $p_j(X)=a_jX^j/P(X)$ for the number of nonzero outcomes. With $\log a_j$ as variables, the Jacobian of the population probability vector is $\mathbb E[\operatorname{diag}(p)-pp^{\mathsf T}]$. Its quadratic form is the mean conditional variance, strictly positive in every nonconstant direction because all five conditional probabilities are positive. Integrating along the line between two log coefficient vectors shows that equal population probabilities force the log coefficients to differ by a constant. The monic condition $a_4=1$ fixes the constant, and the roots of $P$ recover the shifts with multiplicity.
+
+The nominal projections onto the plane normal have lengths $(0,3/\sqrt{41})$ for $D$ and $(3/5,0)$ for $H$. The drift angle has cosine at least $799/800$. From an in-plane bearing, tilting toward the normal and taking the largest gain attains the measuring coefficient bound $B=2(1+199\cdot1599/640000)$, with gain included. For either nonzero projection length $h$, tilting toward the plane and taking the smallest gain attains the lower bound
+
+$$
+A(h)=\frac{1+199\bigl(799h-\sqrt{1599(1-h^2)}\bigr)^2/800^2}{2}.
+$$
+
+Put $A_n=A(3/5)$ and $A_u=A(3/\sqrt{41})$. The reference coefficient interval is $[c,d]=[17/4,17]$. Since $B<c<d<\min(A_n,A_u)$, the smallest in-plane shift comes from a measuring shutter and the largest from a reference shutter. The order is reversed on the out-of-plane route. Matching both extrema requires the in-plane exposure divided by the out-of-plane exposure to be at least $\max(c/B,A(h)/d)$. This is $R_n=A_n/d$ at $n$ and $R_u=c/B$ at $u$. If the larger exposure divided by the smaller within each route is at most $K$, the product of the required ratios is at most $K^2$. A common record therefore requires $K\ge K_*=\sqrt{R_nR_u}$.
+
+To attain $K=K_*$, set $f=16\sqrt{R_n/R_u}$ and assign exposures $(16R_n,f)$ to $D$ and $(16,R_uf)$ to $H$. At $n$ take measuring and reference coefficient pairs $(B,d)$ and $(A_n,R_nB)$ for the two routes. At $u$ take $(A_u,c)$ and $(B,A_u/R_u)$. Use each coefficient twice. The exposures and reference coefficients lie in their allowed ranges. The products exchange the measuring and reference shifts at each bearing, giving equal laws at every $X$. `NUM` Rational bounds give $1.6248188399<K_*<1.6248188400$. In the full-spectrum model at $K\le8/5$, the larger of the two bearing-wise total variation distances exceeds $1/66785000000$. The bound uses the mass of the first spectral atom and lower bounds on the five conditional probabilities to control the Jacobian. It applies to errors in population probabilities. [Equality construction, interval bounds and total variation estimate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305836015)
+
+Erasing the bearing labels changes the threshold. Set every exposure to $32$, use zero drift and take all reference gains to be $1$. Use measuring gains $1$ on $H$ and change only the out-of-plane measuring gain on $D$ to $(1+199\cdot9/25)/(1+199\cdot9/41)\in[1/2,2]$. The in-plane laws match across routes, and the two out-of-plane laws also match at every $X$. The unordered pair of count laws thus agrees even at $K=1$.
+
 ## Radial shutters on waist routes of equal length {#ou-waist-radial-shutters}
 
 A single gate can read the radial direction along equal-length routes on the round, totally geodesic waist sphere. Put $\tan e=1/5$, $w=\arctan((1+\sqrt2)\tan e)$ and $P=e+w$. The two-turn route follows an equatorial arc of angle $2w$ between two meridian arcs of angle $e$ on the same side of the equator. The endpoint inner product is $1-2\cos^2e\sin^2w=\cos^2 P$, so a spherical right triangle with legs $P,P$ gives a one-turn route with the same endpoints. Both have total angle $2P$. With ideal instantaneous right turns and the same constant subluminal speed in an ultrastatic product spacetime, they agree in elapsed coordinate time and proper time. [Terminal transport on the waist](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
