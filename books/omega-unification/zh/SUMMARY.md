@@ -152,6 +152,8 @@
     - [由正交路径复合读数标定时间](appendix-a-observed-clock-composition.md)
     - [三维钟的子午截面与正交路径读数](appendix-a-meridian-clock-tomography.md)
       - [由子午路线恢复洛伦兹钟率](appendix-a-lorentz-clock-recovery.md)
+
+      - [原生卦门生成的霍普夫轴能读出多少角曲率？](appendix-g-native-hopf-curvature.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
       - [零 π S 等时路线的相干符号指针](appendix-g-zero-pis-signed-pointer.md)
@@ -178,7 +180,9 @@
     - [H.2.2 具有正反射型的随机化 Hopf 读数](appendix-h-randomized-hopf-readout.md)
     - [H.2.3 圆弧体内在度量上的正转移](appendix-h-actual-guarded-intrinsic-epoch.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
+    - [四谱共同截止的两次时钟读数](appendix-h-four-spectrum-clock-readings.md)
     - [单态连续提升的轻谱 CP 时间窗](appendix-a-light-spectrum-cp-window.md)
+      - [单态提升中四条质量极点的门槛](appendix-h-light-spectrum-cp-window.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [I.2 Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)

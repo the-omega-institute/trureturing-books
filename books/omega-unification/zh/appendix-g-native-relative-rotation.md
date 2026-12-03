@@ -33,3 +33,33 @@ B=-2\sum_{k=1}^{8}(1-k/9)\frac{\sin(k\pi/4)}{k a_k}\,D_k .
 $$
 
 这组六个非零系数对应第 $1,2,3,5,6,7$ 阶。高度误差的一阶贡献是 $\mathbb E[U g(\theta)]$，其中 $g$ 是均值为一的非负费耶尔核的两次平移之半差，平移量为 $\pm\pi/4$。在均匀相位律下，$|g|$ 的均值至多为一，故这一项的绝对值至多为 $(4/3)\log 2+o(1)$。`NUM` 有理复算给出未扰动的 $nB$ 极限为 $(1133/840)\log 2$，并将每路各项误差对 $B$ 的合计增益界在 $28$ 以内。因此 $nB\ge(13/840)\log 2+o(1)$，即使每路每项再有至多 $1/(10000n)$ 的绝对读数误差，间隔仍为正。以上是充分大高度的总体均值结论。单次读数的判决概率另需抽样与噪声律。[矩抵消、费耶尔对照与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357919336)
+
+## 同标签零互协方差与相位偏差椭圆 {#ou-waist-zero-diagonal-bias-ellipse}
+
+`MODEL` 在共同的有向横向标架中标定等时两路的复单位读数 $z_A,z_B$，以 $z_B\overline{z_A}=e^{i\theta}$ 表示二倍相对自旋。与[独立高斯误差下的三次去偏](appendix-g-waist-spin-calibration.md#ou-waist-correlated-exposures)相比，这里的相位已知，读数取自两路拟合系数的总体乘积。按重数保留同一有限窗内的正零点高度 $\gamma_i$ 作为配对标签。临界线定理 [@thm-ou-ch03-imported-rh] 给出 $\rho_i=1/2+i\gamma_i$。令 $\psi_i=\gamma_i\log\sqrt2$，两路使用同一个满列秩设计矩阵 $X$，行向量为 $(1,\cos\psi_i,-\sin\psi_i,\cos2\psi_i,-\sin2\psi_i)$。各路分别拟合常数和二次谐波。以最小二乘算子的两条基频行为 $L$，将每路的两个基频系数合成复数 $\widehat z_A,\widehat z_B$。假定无噪声时这两个系数对恰好给出 $z_A,z_B$。
+
+每路原始误差 $\varepsilon_A,\varepsilon_B$ 均为零均值，边际协方差各为 $uI$，其中 $u>0$。设 $H=\operatorname{Cov}(\varepsilon_B,\varepsilon_A)/u$，同标签零互协方差就是 $\operatorname{diag}H=0$。不同标签间的互协方差可以变化。联合协方差半正定恰好要求 $\|H\|_2\le1$，且每个这样的 $H$ 都可由联合高斯误差实现。总体乘积只用到这些二阶矩。对任一共用的实秩二滤波器 $L$，写 $G=LL^{\mathsf T}$、$a=\operatorname{tr}G$、$b=2\sqrt{\det G}$，以及 $V=G^{-1/2}L$、$P=V^{\mathsf T}V$、$Q=I-P$。记 $h_i=P_{ii}$，即第 $i$ 个标签在滤波行空间上的投影长度平方。
+
+`ARGUED` 展开总体读数 $\mathbb E[\widehat z_B\overline{\widehat z_A}]$。若 $F=LHL^{\mathsf T}$，偏差为 $u(\operatorname{tr}F+i(F_{21}-F_{12}))$。将实、虚偏差分别除以 $ua,ub$，得到归一化坐标 $(r,t)$。记 $J$ 为平面上使 $(1,0)$ 转向 $(0,1)$ 的四分之一转动。在单位方向 $(c,s)$ 上求最大投影，由 $G^{1/2}JG^{1/2}=\sqrt{\det G}J$，这等价于将 $K=VHV^{\mathsf T}$ 与 $cG/a+sJ/2$ 作 Frobenius 配对。后一个矩阵的行列式为 $c^2\det G/a^2+s^2/4>0$。其 Frobenius 范数平方加两倍行列式为 $c^2+s^2=1$，故两个奇异值均为正且和为一。由极分解得唯一达界压缩 $K=cI+sJ$。所以允许任意互协方差时，偏差填满半轴为 $ua,ub$ 的椭圆。
+
+达界的 $K$ 保持行空间中向量的长度。由 $H$ 和 $H^{\mathsf T}$ 都是压缩算子，行空间与其正交补之间的两个交叉块都必须为零。因此单位圆上的 $(c,s)$ 能在零对角约束下实现，当且仅当存在对称压缩算子 $W=QWQ$，满足 $W_{ii}=-ch_i$。正交补上的块可取其对称部分，既保留对角线，也不增大范数。这里 $sV^{\mathsf T}JV$ 是反对称的，对角线为零。虚轴两端 $c=0$ 总可取 $W=0$。若正实轴端点有补偿 $W_0$，沿圆周取 $W=cW_0$，再用凸性填满整个圆盘。反过来，保留整个椭圆就必须能补偿正实轴端点。 [偏差椭圆与边界补偿](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331522634) · [零对角约束的充要条件](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341010145)
+
+`ARGUED / CERT` 对正实轴端点，可令 $W_0=-Q\operatorname{diag}(d)Q$，解方程 $\sum_jQ_{ij}^2d_j=h_i$。因为 $Q^2=Q$，该方程组第 $i$ 行的对角占优余量为 $(1-h_i)(1-2h_i)$。设 $m=\max_i h_i$。当 $m\le1-1/\sqrt2$ 时，方程有唯一解，且绝对值最大的分量满足 $\|d\|_\infty\le m/[(1-m)(1-2m)]\le1$。一个可用的标定窗取影片所列的 128 个标称高度。该表对应的标称设计满足 $\lambda_{\min}(X^{\mathsf T}X)>36$，由有理区间计算给出。若前 128 行的实际高度与该表逐项相差至多 $1/4$，由于行对高度的导数范数为 $\sqrt5\log2/2$，设计扰动的 Frobenius 范数小于 $9/4$，因而最小奇异值大于 $15/4$。追加行只增加半正定的 Gram 项。因 $L$ 的行空间包含于 $X$ 的列空间且 $X$ 各行的平方范数为 $3$，有 $h_i<3/(15/4)^2=16/75$，足以保留完整椭圆。放入指定区间是对高度的标定假设。 [标称高度表](https://github.com/the-omega-institute/trureturing-books/blob/c57e643bfa3e3389a7ceacfaca50d57a56963f24/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [有理区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341010145)
+
+`ARGUED` 三个标签就能给出被截去实轴端点的精确算例。取 $L$ 的两行为 $(\sqrt3,-\sqrt3,0)$ 与 $(1,1,-2)$，则 $G=6I$，$Q=\mathbf 1\mathbf 1^{\mathsf T}/3$，其中 $\mathbf 1=(1,1,1)^{\mathsf T}$。由 $\operatorname{tr}H=0$ 得 $r=\operatorname{tr}(PH)/2=-\operatorname{tr}(QH)/2$，故 $|r|\le1/2$。反之，取 $H=r(P-2Q)+tV^{\mathsf T}JV$，对角线为零，两个对角块的范数分别为 $\sqrt{r^2+t^2}$ 和 $2|r|$。归一化偏差恰填满 $r^2+t^2\le1$、$|r|\le1/2$ 的截盘。这样比较实轴上相反的两相位时，首次同报方差是无对角限制时的两倍。 [三标签截盘的精确构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341010145)
+
+当两种候选各自拟合允许的 $H$ 时，由偏差集合的凸性与中心对称性，两总体读数集合相交恰在无噪声均值差落入两倍偏差集合时。镜像相位 $e^{\pm i\theta}$ 的差沿虚轴，所以即使椭圆被截去一部分，首次相交仍在 $u=|\sin\theta|/b$。在完整椭圆下，若比较 $e^{i\theta}$ 与 $1$，门槛为 $\tfrac12\sqrt{((1-\cos\theta)/a)^2+(\sin\theta/b)^2}$。取 $B$ 为一次转弯、$A$ 为两次转弯，有 $e^{i\theta}=(32039+6840i)/32761$。若两个候选共用同一个固定的 $H$，它们的共同偏差在求差时消去。这些相交门槛只描述总体乘积读数。 [相对自旋与总体相交门槛](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341010145)
+
+## 共用隐藏安装角时的六次奇偶读出 {#ou-waist-six-calibrated-route}
+
+`MODEL` 取腰球上两条同速、等长且有共同到达切向 $T$ 的大圆弧路线。各自平行移动出发切线后，一条输运线垂直于 $T$，另一条沿 $T$。把终点切平面等距标定到同一横向旋子平面。校准块制备 $\mathbb RT$，信号块制备该路线的输运线。角度按 $\pi$ 取模，所以正交路线给信号块的二倍角加上 $\pi$。 [《量子计算的几何直觉》§30.8.3 的两条等时路线](https://github.com/the-omega-institute/trureturing-books/blob/69228236d71a19c60f699941b2be222b7149412f/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#L489)
+
+沿用[三曝光读出](appendix-g-waist-spin-calibration.md#ou-waist-shared-phase-triple)的门 $U,V$。每条记录抽一次均匀且隐藏的安装角 $\theta\in\mathbb R/\pi\mathbb Z$，校准与信号两块共用它。两块各自独立地按同一规律抽取高度 $\gamma$ 和单位根延迟 $D$，两者彼此独立，也独立于安装角。各自在块内保留这次抽样。以 $Z=e^{2i(\theta+\gamma\log p)}D$ 为每块在平行输入时的相位，正交输入使信号块的 $Z$ 取反。给定两块保留的相位及所选门，每次重新抽取一个伯努利位，点击率为 $U=(1+\Re Z)/2$ 或 $V=(1+\Im Z)/4$。令 $M_j=\mathbb E D^j\,\mathbb E p^{2ij\gamma}$，假设 $M_1=0$、$M_3\ne0$。
+
+`ARGUED` 固定一条反馈记录，每次选用的区块及门已由该记录的前缀确定。一个区块的曝光次数限制了它在二倍安装角上的傅里叶阶数。块内取期望后，一阶项由 $M_1=0$ 消去。路线切换只改变信号块的奇阶项，而共同均匀安装角只保留两块阶数互为相反数的乘积。首个可能贡献的奇阶是三，要求两块各至少曝光三次。因此至多五次曝光时，所有反馈记录逐格同分布。此结论也适用于提前停止，或用独立于安装和相位的随机种子选门。
+
+六次曝光中，只有两块各读三次的叶子可能有概率差。设两块的 $V$ 门数分别为 $k,l$，令 $v_0=(1,0)$、$v_1=(0,1/2)$、$v_2=(-1/4,0)$、$v_3=(0,-1/8)$。三次点击率相乘时，系数 $1/32$ 来自门 $U$ 的斜率 $1/2$ 的三次方与 $\cos^3 x$ 的三阶系数 $1/4$。每个 $V$ 为此项引入四分之一转动和因子 $1/2$，每个未点击反转符号。三阶相位向量随安装角均匀转动，其二阶矩矩阵为 $|M_3|^2I/2$。翻转信号块的奇阶项给出叶概率差 $\pm |M_3|^2(v_k\cdot v_l)/1024$，故每叶绝对差至多 $|M_3|^2/1024$。满深叶至多有 $64$ 个，混合协议也服从同一总变差上界。两块各测三次 $U$ 时每个叶子都达界，且概率差的符号只依赖两块点击数的奇偶是否相同。只保留这一位，便取得精确最优总变差 $|M_3|^2/32$。 [五次同分布与六次达界的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353734086)
+
+`NUM` 在 $500<\gamma\le1000$ 的 380 个高度上等权取样。延迟律取二次与三次单位根均匀律的等权混合，于是 $M_1=0$、$M_3(p)=\sum_\gamma p^{6i\gamma}/760$。在 $p=2647$ 时，六次最优总变差约为 $0.00013819046$，衡量的是单条记录的两个概率律的距离。 [有限零点窗复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353692840)
+
+若两块各自重抽独立的均匀安装角，则任意有限曝光深度都同分布，因为每块各自只保留零阶。若改用共用安装角及未知的相邻高度耦合，配对谐波的系数由该耦合决定，低阶项可被消去。 [相邻高度耦合的 162 次门槛](appendix-g-waist-spin-calibration.md#ou-waist-adjacent-clock-depth)

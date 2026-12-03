@@ -232,10 +232,8 @@ $$
 
 具体地，若 $x=\ell^{-u}$，分裂素数 $\ell\equiv1\bmod4$ 的局部因子为 $(1+x)/(1-x)$，故 $P_0(\ell^k)=2x^k/(1+x)$ 对 $k\ge1$ 成立。素数二的因子为 $1+x$，故 $P_0(2)=x/(1+x)$、$P_0(4)=0$。模四余三的素数整除概率为零，因为原始高斯整数不能同时让两坐标被该素数整除。
 
-在实际的整座外边目录中，每个边内顶点相对于根角多出因子 $2+2^s$。将总权重除以三条边和该共同因子后，正象限内的权重仍为 $N^{-u}$，而 $N=1$ 的权重变为 $1/(2+2^s)$。因此对所有 $d>1$，真实边界通过率是 $P(d)=A P_0(d)$，其中
-$$
-A=\frac{F}{F-1+1/(2+2^s)}>1.
-$$
+在实际的整座外边目录中，每个边内顶点相对于根角多出因子 $2+2^s$。将总权重除以三条边和该共同因子后，正象限内的权重仍为 $N^{-u}$，而 $N=1$ 的权重变为 $1/(2+2^s)$。因此对所有 $d>1$，真实边界通过率是 $P(d)=A P_0(d)$，其中 $A=\frac{F}{F-1+1/(2+2^s)}>1$。
+
 若 $d,e>1$ 互素，则 $P(de)=P(d)P(e)/A$。两门各有正通过率时，这给出严格的乘积整除不等式 $P(de)<P(d)P(e)$。其差为 $A(A-1)P_0(d)P_0(e)$，完全来自根角和边内顶点所含扇区数不同。对于 $s=2$，$P_0(2)=1/9,\ P_0(5)=1/63$，实际的 $P(2),P(5),P(10)$ 分别约为 $0.40832094,0.05833156,0.00648128$。这些概率均以外边的极限权重为分母。
 
 <a id="mirror-arc-octant-rim-heat-landau-signs"></a>
@@ -260,10 +258,8 @@ $$
 
 <a id="mirror-arc-octant-positive-rim-window-phase"></a>
 
-**怎样在有限地址数下，用非负探测窗读到主项两侧的余差？** `MODEL / COMPUTED` 在[一条边上的原始格点扫描](#mirror-arc-octant-rim-heat-landau-signs)中，取 $y=(p^2+q^2)/X$，给每个地址权重 $w(y)=e^{-y}(1+\cos(7\log y))$。记总读数为 $H_w(X)$。其 Mellin 窗函数为
-$$
-W(z)=\Gamma(z)+\tfrac12\{\Gamma(z+7i)+\Gamma(z-7i)\}.
-$$
+**怎样在有限地址数下，用非负探测窗读到主项两侧的余差？** `MODEL / COMPUTED` 在[一条边上的原始格点扫描](#mirror-arc-octant-rim-heat-landau-signs)中，取 $y=(p^2+q^2)/X$，给每个地址权重 $w(y)=e^{-y}(1+\cos(7\log y))$。记总读数为 $H_w(X)$。其 Mellin 窗函数为 $W(z)=\Gamma(z)+\tfrac12\{\Gamma(z+7i)+\Gamma(z-7i)\}$。
+
 线性主项为 $cX$，其中 $c=3W(1)/(2\pi)\approx0.477488370430527$。这是该探测窗自己的校准值。
 
 直接计算 $1\le p,q\le64$ 内的互素对，以区间算术累加。方框外的总权重至多为
@@ -395,67 +391,19 @@ $$
 
 ## 原生 Hurwitz 门的角度精度
 
-<a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a>
+边界整射线的门强度和角精度由同一组有理时钟标定。
 
-**在全部可见的互素边地址上，原生门平均有多少强度留在标量端口外？** `MODEL / ARGUED` 在第一象限 $p,q\ge1,\ p^2+q^2\le R^2$ 内等权采样所有互素对。用[最优原生门](#mirror-arc-octant-native-hurwitz-bright-floor)后，令 $\ell$ 为互补端口强度。随 $R\to\infty$，对 $0\le a\le1/2$，有
-$$
-\Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
-\mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
-$$
-从空间角 $\theta=\arg(p+iq)$ 来看，$\ell=(1-|\cos4\theta|)/2$。角宽 $\Delta$ 的一个固定扇区内，全格点数量为 $\Delta R^2/2+O(R+1)$，因只有边界带中的单位格会影响面积计数。按公因数作 Möbius 反演，互素格点数为 $\Delta R^2/(2\zeta(2))+O(R\log(2R))$。故 $\theta$ 渐近均匀，$4\theta$ 走遍整周，积分即得两式。半径 $1000$ 内有 $477443$ 个互素地址，其中 $159148$ 个满足 $\ell\ge1/4$；极限比例为 $1/3$，有限样本的平均强度为 $0.1816811$。
-
-同样的比例进入[未归一边界矩的实极点](#mirror-arc-octant-rim-zeta-collision)。对扇区的误差估计在扇区角上一致，因圆弧和两条半径的总长度有统一上界。对 $\ell$ 的超水平集作层积分时，每个超水平集由有界个扇区组成，故加权和也有 $O(R\log(2R))$ 误差。以 $u=3s/2$ 作分部求和，误差项对应的函数在 $\Re u>1/2$ 全纯。于是 $s=2/3$ 的总留数中，最优亮端口占 $1/2+1/\pi$，互补端口占 $1/2-1/\pi$。有限根角和三处边上共同的解析因子均与此留数比例相容。这两项是实极点上的比例。
-
-<a id="mirror-arc-octant-hurwitz-pell-envelope"></a>
-
-**哪些有理地址最接近原生门的半强度极限？** `MODEL / ARGUED` 在[固定标量端口](#mirror-arc-octant-native-hurwitz-bright-floor)上令 $\ell(p,q)$ 为选出最优原生门后落在互补端口的强度。利用根边反射取 $p\ge q\ge 1$，记 $N=p^2+q^2$。该地址与极限 $1/2$ 间的差满足
-$$
-\frac12-\ell(p,q)\ \ge\ \frac{\sqrt{2N^2-1}}{2N^2}.
-$$
-等号恰在 $|(p-q)^2-2q^2|=1$ 时成立。写 $x=(p^2-q^2)/N,\ y=2pq/N$，则 $x,y\ge0$。因 $1+\sqrt2$ 无理，整数 $p^2-2pq-q^2$ 非零，故 $d=|x-y|\ge1/N$。由 $x^2+y^2=1$ 得 $2(1/2-\ell)=|x^2-y^2|=d\sqrt{2-d^2}$。右边在 $0\le d\le1$ 严格递增，代入 $1/N$ 即得结论。
-
-从 $(2,1)$ 起反复取 $(p,q)\mapsto(2p+q,p)$，二次式 $p^2-2pq-q^2$ 每次变号，互素性保持。这给出无穷多个取等地址。前四个范数 $N=5,29,169,985$ 对应的二倍差恰为 $7/25,41/841,239/28561,1393/970225$。因此沿这一路径 $1/2-\ell\sim1/(\sqrt2\,N)$。观测最难分辨的两端口平衡点具有明确的算术逼近速率。
-
-<a id="mirror-arc-octant-native-parity-priority"></a>
-
-**固定的“首条可整除门”能否选出每个边地址的最亮结果？** `MODEL / ARGUED` 用四个整数寄存器编码输入，以输出仍在 $\mathbb Z^4$ 作为 §38.18 双侧门的可用条件。取[最优标量读出](#mirror-arc-octant-native-hurwitz-bright-floor)中的地址，令 $A=p^2-q^2,\ C=2pq,\ d=\gcd(A,C)$，用最简整数载荷 $V=(A,C,0,0)/d$。此处方向用归一化后的载荷读出，整除性在整数载荷上检查。
-
-对任一整数四元数 $V$，按两组三爻符号的 Hamming 距离分类。距离偶数的 $8+24=32$ 个门始终可用。距离奇数的其余 32 个门恰在四个输入坐标之和为偶数时可用。事实上写 $H(V)=(u_\alpha V\bar u_\alpha)(u_\alpha\bar u_\beta)$。共轭先对三个虚坐标作带符号排列。后一因子在偶距时为带符号的坐标轴单位，故整个门是带符号排列。奇距时后一因子四个坐标均为 $\pm1/2$，四个输出都是输入四坐标某种带符号和的一半。这给出同一个模二条件。只要输出为整数，平方范数不变，坐标和的奇偶性也在以后的各帧保持。归纳可得整条门字逐步合法的判别。初始坐标和为偶数时，每一字的每个前缀都能在整数寄存器上运行；初始坐标和为奇数时，当且仅当字中的每一个门都属偶距离类，每个前缀才合法。对含奇距门 $H$ 的 $H^{-1}H$，合成端点总是初始输入，但奇坐标和输入的第一步已不合法。[整数门的端点与前缀](ch03-s04-s11-composable-smoothing-windows.md#ou-window-integer-gate-fusion) 逐个检查 64 个门和 16 种模二输入可复算此判别。
-
-最简边载荷的坐标和总是奇数。若 $p,q$ 异奇偶，则 $d=1$；若均为奇数，则 $d=2$ 且 $A/2$ 偶、$C/2$ 奇。没有奇素数能同时整除 $A,C$，因为 $p,q$ 互素。故恰有上述 32 个门通过整除检查，其中包含把实轴或 $\mathbf i$ 轴送入标量端口的两种选择。允许按地址重排优先级时，只需比较 $A^2$ 与 $C^2$ 的一位结果即可取到最优亮度。若预先固定一份门表，只执行首个可用门，则所有最简边地址都会选择同一个门。若门表可随预定帧数变动，但列表及停机步数均与地址无关，同样的归纳使每个输入执行同一串带符号排列。固定终端标量读头于是总拉回同一条轴。取地址 $(2,1)$ 与 $(4,1)$，最简整数载荷的前两项分别为 $(3,4)$、$(15,8)$，甚至有相同的逐坐标模二余数；前者的严格最优轴是 $\mathbf i$，后者的严格最优轴是实轴。所以本模型至少需要两种可区分的优先选择，上述比较位在单帧中即达到下界。把载荷整体乘二会开放另外 32 个门，因此整除模型要同时指定射线与整数寄存器的归一方式。
-
-<a id="mirror-arc-octant-priority-bit-angular-precision"></a>
-
-**输出只有一位优先选择，读出这一位需要多少角精度？** `MODEL / ARGUED` 取 $p\ge q\ge1$，在固定实轴与 $\mathbf i$ 轴上测量边方向 $g=(x,y)$ 的角度 $\phi$，然后把更靠近的轴送入标量端口。噪声模型允许任意不超过 $\eta$ 的角误差，且仪器只由报告的角度作比较。对一个给定地址，其到两种选择边界的角距离为
-$$
-d(p,q)=\arcsin\frac{|p^2-2pq-q^2|}{\sqrt2\,N}
-\ \ge\ \arcsin\frac{1}{\sqrt2\,N}.
-$$
-这是因为 $\sin|\phi-\pi/4|=|x-y|/\sqrt2$。$\eta<d(p,q)$ 时最优轴可稳健判定；误差达到 $d$ 时允许刚好报告平局。[Pell 等号地址](#mirror-arc-octant-hurwitz-pell-envelope)交替位于边界两侧，因此任意固定正精度都能在足够深处容纳两个严格最优轴相反的地址。若已知 $N\le X$，则 $\eta<\arcsin(1/(\sqrt2 X))$ 对所有这些地址都够用。
-
-此量级对于只凭角报告、要求每个地址严格判对的仪器也是必要的。取连续的两条 Pell 等号射线，其范数之比趋于 $(1+\sqrt2)^2$，二者隔着边界，角间距为各自 $d$ 之和。对较大的范数 $N\le X$ 取不超过 $X$ 的最后一项，两个范数均与 $X$ 同阶。于是用 $O(1/X)$ 的角误差就能把两个报告合到同一点。若均匀角度量化的分辨率按 $2^{-b}$ 计，并用相应的最坏角误差检验，所需精度为 $b=\log_2 X+O(1)$ 位。最终控制输出始终只有二选一；保存有理坐标并做整数比较则使用另一种输入模型。
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a>[在全部可见的互素边地址上，原生门平均有多少强度留在标量端口外？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-hurwitz-angular-leakage-law-detail)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope"></a>[哪些有理地址最接近原生门的半强度极限？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-hurwitz-pell-envelope-detail)
+- <a id="mirror-arc-octant-native-parity-priority"></a>[固定的“首条可整除门”能否选出每个边地址的最亮结果？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-native-parity-priority-detail)
+- <a id="mirror-arc-octant-priority-bit-angular-precision"></a>[输出只有一位优先选择，读出这一位需要多少角精度？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-priority-bit-angular-precision-detail)
 
 ## 一次与两次正交的有向旋量读数
 
-<a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a>
+沿八分球的同一条根边比较一步与两步，端点可以用保持定向的标架对齐。带符号的旋量还记录拼接次数的奇偶。
 
-**同一原生门走一次与走两次，换观测角能对齐多少路径信息？** `MODEL / ARGUED` 取 §38.18 的等卦门 $C(h)=u h\bar u$，$u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在固定基上 $C$ 顺次把 $\mathbf i,\mathbf j,\mathbf k$ 循环置换，固定标量。对[根边输入](#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$，一次与两次分别到达 $x+y\mathbf j$ 和 $x+y\mathbf k$。两者的标量强度同为 $x^2$，共同坐标系内的欧氏内积为 $x^2$，故射影重叠（欧氏内积的平方）为 $x^4$。例如 $(x,y)=(3/5,4/5)$ 给出 $81/625$。若外钟为单门分配一拍、为两门各分配半拍，则外部经过时间相等。这一时间表需单独给定。[《量子几何》§38.18.3 双侧门原定义](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
-
-允许保持定向的有理正交标尺 $T$ 固定实轴与 $\mathbf i$，并把 $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$，便能在整条根边上满足 $Tg=g$ 和 $T(Cg)=C^2g$。加入下一次拼接时，$T(C^2g)=x-y\mathbf j$，而 $(C^2)^2Tg=x+y\mathbf j$。对上面的有理输入，这两个端点的射影方向也不同。原生双侧门的任何字若逐点固定实轴与 $\mathbf i$，则它由一个与 $\mathbf i$ 交换的 Hurwitz 单位作共轭，只有 $\pm1,\pm\mathbf i$ 可选。这些操作都把 $\mathbf j$ 保持在同一直线上，达不到 $T$ 的单次端点校准。
-
-若要求同一线性正交标尺 $J$ 逐点固定输入面，即 $J(1)=1$ 且 $J(\mathbf i)=\mathbf i$，并对任意拼接满足 $JC=C^2J$，取实基逐项计算迫使 $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$。这个交换保持范数，行列式为 $-1$，并且确实对任意拼接成立。因此允许观测标尺翻转定向与否，给出了可检验的差别。同一标量切片、同一外部计时、单个端点的重新校准、对全部路径字的统一校准在这个模型中各有明确条件。
-
-<a id="mirror-arc-octant-one-two-signed-spinor-witness"></a>
-
-**把翻向标尺带到旋量层后，一次门与两次门的符号还相同吗？** `MODEL / ARGUED` 沿用[固定输入面、交换 $\mathbf j,\mathbf k$ 的标尺](#mirror-arc-octant-one-two-cyclic-frame-orientation) $J$ 和基本旋子 $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$。在三维虚部上，$J$ 与 $-J$ 对旋转群给出相同的共轭作用。后者是绕 $\mathbf j-\mathbf k$ 轴的半转，可用有理四元数 $n=\mathbf j-\mathbf k$ 实现 $S(h)=nhn^{-1}$，其中 $n^{-1}=(-\mathbf j+\mathbf k)/2$。这里的 $S$ 给旋转标尺间的变换提供了保持单位元的旋量表示。
-
-$S$ 把虚向量 $\mathbf i+\mathbf j+\mathbf k$ 变为其负，因而 $S(u)=\bar u$。由直接相乘可得 $u^3=-1,\ u^6=1$。若每步固定用同一带符号旋子 $u$ 实现 $C$，则对任意 $m\ge0$，
-$$
-S(u^m)=u^{-m}=(-1)^m\,u^{2m}.
-$$
-旋转端点的比较对所有 $m$ 都通过；带符号路径在奇数次拼接时相差负号。最短的共同投影闭环取 $m=3$，两路带符号端点为 $-1,+1$。这给 §30.8 的旋量闭环讨论一对具体的有理旋子字。
-
-普通的重叠平方会消去这个符号。若另设一个相位锁定、已知为单位元的等幅参考臂，并规定亮端口为 $\|(1+h)/2\|^2=(1+\Re h)/2$，则 $m=1$ 时两路读数为 $3/4,1/4$，$m=3$ 时为 $0,1$。此读数要求保留相对符号与参考臂。若只观测共轭作用或射影方向，则两路已在 $J$ 标定下对齐。
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a>[固定输入面的标架](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-one-two-cyclic-frame-orientation-detail)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness"></a>[带参考臂的旋量符号](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-one-two-signed-spinor-witness-detail)
 
 ## 标架重置与父球面上的输运
 
@@ -469,8 +417,11 @@ $$
 
 三次选中心胞尤其容易检验。令 $J$ 为三阶全一矩阵。中心子胞的矩阵为 $D=J-I$，一帧后 $D^3=3J-I$。它将 $(1,1,1)$ 变成其八倍，因此中心射线是一个精确的射影不动点。在 $\sum_i x_i=1$ 的截面上，写 $x=(1,1,1)/3+h$，其中 $\sum_i h_i=0$。将局部坐标送回父空间并按坐标和归一，得到 $x\mapsto(1,1,1)/3-h/8$。于是深探一轮的逆坐标变换将该截面上的偏差放大八倍并反向。这个中心不动点给出了与 §30.10 的自指角作比较的几何对象；要把迭代次数读成物理钟时还需另定动力学。 这里前向坐标始终取当前父胞自己的和一截面，逆映射仅定义在被选中的中央子三角形上。有非中央前缀时，换回根坐标还需复合该前缀的射影映射。
 
-三个角胞矩阵的行列式都是一，中心胞的行列式为二。在 §30.7 的原始边和递推中边和已是本原向量。于是含 $k$ 次中心选择的单帧有 $\det B=2^k$。若 $x$ 为本原整数向量、正整数 $d$ 整除 $Bx$ 的每个分量，则伴随矩阵恒等式给出 $d\mid\det B$。中心帧与 $x=(1,1,1)$ 恰好达到 $d=8$。这给出每次重整可消去多少公因子的精确有限处检验。单帧只读六位；可逆编址到第 $r$ 帧要区分 $64^r$ 个地址，最坏情形需要 $6r$ 位历史，或可重建同一历史的外部记录。
- 上式取 $B$ 为本次三步的相对矩阵，$0\le k\le3$。多帧累积矩阵 $T$ 满足 $|\det T|=2^{\sum k_j}$，同样的伴随矩阵论证给出 $\gcd(Tx)\mid|\det T|$。具体输入应直接计算 $\gcd(Tx)$，例如中央帧在 $x=e_1$ 时只读到一。 [四叉本原性](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [局部注意力与根角](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) · [双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+三个角胞矩阵的行列式都是一，中心胞的行列式为二。在 §30.7 的原始边和递推中边和已是本原向量。于是含 $k$ 次中心选择的单帧有 $\det B=2^k$。若 $x$ 为本原整数向量、正整数 $d$ 整除 $Bx$ 的每个分量，则伴随矩阵恒等式给出 $d\mid\det B$。中心帧与 $x=(1,1,1)$ 恰好达到 $d=8$。这给出每次重整可消去多少公因子的精确有限处检验。单帧只读六位；可逆编址到第 $r$ 帧要区分 $64^r$ 个地址，最坏情形需要 $6r$ 位历史，或可重建同一历史的外部记录。 上式取 $B$ 为本次三步的相对矩阵，$0\le k\le3$。多帧累积矩阵 $T$ 满足 $|\det T|=2^{\sum k_j}$，同样的伴随矩阵论证给出 $\gcd(Tx)\mid|\det T|$。具体输入应直接计算 $\gcd(Tx)$，例如中央帧在 $x=e_1$ 时只读到一。 [四叉本原性](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [局部注意力与根角](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md) · [双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+**哪些局部对角方向容许原生门走出切向直角？** `MODEL` 在根八分球的 64 个三级子胞中，各取局部方向 $[1:1:1]$。用该胞的有序本原整数列矩阵 $B$ 置 $v=B(1,1,1)^\top$，在保留符号的单位四元数球上取 $y=(0,v)/\|v\|$。`CERT` 对每个 $y$ 独立选一枚入门 $A$ 和一枚出门 $D$，遍历 §38.18 的 $64^2$ 个有序单门对。端点 $p=A^{-1}y,\ s=Dy$ 须满足 $(p\cdot y,s\cdot y)\in(0,1)^2$。以 $p\cdot s=(p\cdot y)(s\cdot y)$ 精确检验切向正交，仅地址 $303,313,323$ 各命中八对。命中时两腿的有符号重叠均为 $2/3$，首尾重叠为 $4/9$。计数限于这 64 个选点和两次单门。 [六十四个选点的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7380862402)
+
+`ARGUED` 取 $303$ 的 $y=(0,1,2,2)/3$，一对命中的端点是 $p=(-1,2,2,0)/3$ 与 $s=(-2,0,1,2)/3$。右乘重置 $U_y(q)=q\bar y$ 将 $y$ 送到 $1$ 并保持内积。搬运门表时，$T(q)=a q\bar b$ 按 $U_yTU_y^{-1}$ 作用，左因子仍为 $a$，右因子变为 $yb\bar y$，两步便能逐点重演。若在 $1$ 上重用原门表，任意有限门字都落在赫维茨单位群中，其实部只取 $0,\pm1/2,\pm1$。搬运后的两个端点实部均为 $2/3$，因此都无法从 $1$ 用原门表到达。 [两次单门与归零复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7380699134)
 
 <a id="mirror-arc-parent-berry-alternating-block-poles"></a>
 
@@ -568,6 +519,20 @@ $$
 
 此处 $\det B=+1$。对于任意满秩父胞，$G$ 确定 $|\det B|$，有向相位另需保存 $\operatorname{sgn}(\det B)$。本文的有序 Bargmann 相位为 $\phi=+\Omega/2$，§30.10 的贝里平行输运约定为 $\gamma_B=-\phi$。同时反转两路相位的符号，最优比例与最大绝对误差保持相同。携带父级度量是这里为保留原球面读数提出的重置方案。[§30.10 的相位约定与分级注意力模型](https://github.com/the-omega-institute/trureturing-books/blob/023a465215e1815abf46a35d3f5521eab500bc8b/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
 
+**重置后的整数门能读到哪些素幂？** `MODEL` 固定根格向量 $v\in\mathbb Z^3$ 及其整数尺度，以任意固定有限地址 $w$ 的三个有序本原顶点为 $B_w$ 的列。第 $n$ 个样本送入 $nv$（$n\ge1$），只记录局部坐标 $B_w^{-1}nv$ 为整数的样本，并赋予权重 $\Lambda(n)$。此处 $n$ 计同一向量的倍数。整数测试允许局部坐标取负值。下文的全 $000$ 路径按帧号加权，球面子胞的成员判定要求局部坐标非负。[有序分胞源码](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L549-L561) · [整数取样协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
+`ARGUED` 设 $d$ 为 $v$ 的陪集在有限商群 $\mathbb Z^3/B_w\mathbb Z^3$ 中的加法阶。整数测试通过恰好等价于 $d\mid n$。§30.7 已证明边和保持本原，每个角步保持格指数，每个中心步使它加倍。故对任意有限地址 $w$，格指数为 $2^{c(w)}$，其中 $c(w)$ 为中心步数。于是 $d=2^a$ 且 $0\le a\le c(w)$。[§30.7 的格指数推导](https://github.com/the-omega-institute/trureturing-books/blob/f57b54e275dffdd8b33e89aab4673d87483a54f0/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L350-L354)
+
+`ARGUED` 令 $D_{w,v}(s)=\sum_{n\ge1,\ d\mid n}\Lambda(n)n^{-s}$，其中 $\Lambda(p^j)=\log p$（$p$ 为素数，$j\ge1$），其余权重为零。当 $d=1$，Euler 乘积在 $\Re s>1$ 给出 $D_{w,v}(s)=-\zeta'(s)/\zeta(s)$。该商给出亚纯延拓。在 $s=1$，$\zeta$ 的单极点给出留数一。非负级数随实数 $s\downarrow1$ 发散到无穷，因此其收敛横坐标为 $1$。在重数为 $m$ 的非平凡零点 $\rho$，因子 $(s-\rho)^m$ 的负对数导数给出留数 $-m$。该零点的实部为 $1/2$。[Euler 乘积的对数导数](https://dlmf.nist.gov/27.4.E12) · [ζ 函数的延拓](https://dlmf.nist.gov/25.2.i) · [经典 RH 冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+`ARGUED` 当 $d=2^a>1$，条件 $2^a\mid p^j$ 只在 $p=2$ 且 $j\ge a$ 时成立。在 $\Re s>0$ 对这些项求和，得到 $(\log 2)2^{-as}/(1-2^{-s})$。当实数 $s=0$ 时，求和项恒为 $\log 2$，所以收敛横坐标为零。在 $s_k=2\pi i k/\log 2$（$k\in\mathbb Z$），分母的导数和分子均为 $\log 2$。延拓的极点恰为这些点，都是留数为一的简单极点。这些极点都在虚轴上，故延拓在每个非平凡 ζ 零点处全纯。[素幂筛选推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
+`CERT` $033$ 和 $330$ 的格指数均为四。有序列分别为 $((4,1,1),(4,2,1),(4,1,2))$ 和 $((2,1,1),(3,3,2),(3,2,3))$。第一组三列的第一坐标均被四整除，第二组三列的坐标和均被四整除。两个同余核的指数也都是四，因此相应格恰为同余核。对 $v=(0,1,0)$，$033$ 的局部坐标为 $(-1,1,0)$，阶为一，$330$ 的阶为四。对同一 $v$，Cramer 法在全部 64 个深三地址上测试 $n=1,2,4,8$，得到阶 $1,2,4,8$ 的重数依次为 $39,17,7,1$。[评论中的 64 地址 Cramer 整数复算代码](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725) [固定版本的整数复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-integer-probe-orders.py#L52-L85)
+
+`MODEL` 保持 $v=(0,1,0)$，在 64 个深三地址中等概率抽取一个地址，再对所得级数取平均。 [等权地址抽样约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
+`ARGUED` 在上述输入与等权抽样下，证书给出第一支权重 $39/64$、二进支权重 $25/64$。由留数的线性性，平均级数在 $s=1$ 的留数为 $39/64$，在重数为 $m$ 的非平凡零点处为 $-39m/64$，在各 $s_k$ 处为 $25/64$。这些系数来自这次的固定向量、深度和地址等权。 [深三地址计数及平均的前两类留数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378787725)
+
 <a id="mirror-arc-octant-reset-prime-poles"></a>
 
 **跨过第三级重新寻址时，保留父胞度量会怎样改变素幂读数？** `MODEL` 从整数种子 $1$ 开始，每一帧都请求三个角步 $000$。该门作共轭，因而每一帧都保持种子 $1$。比较两种取样约定。第一种在根球面均匀选一次方向，一直使用继承的面积。第二种在每帧选中的胞上重新采用标准八分球的均匀面积，并把逐帧条件概率相乘。两者的门序列完全相同。[重置时的父胞格拉姆矩阵](#mirror-arc-octant-reset-gram-phase)
@@ -593,6 +558,18 @@ $$
 余项全纯，因为其系数为 $O(r^{-6}\log r)$。在 $s=-1,-3$ 的留数分别为 $1/(9\pi),-1/(162\pi)$，第二处用到 $\zeta(-1)\ne0$。第一处也是原非负级数的收敛边界。书中[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)把两组平移的非平凡零点极点分别置于 $\Re s=-3/2,-7/2$；两组互不相交。对于重新取样的读数，$\sum_{r\ge1}\Lambda(r)q^r r^{-s}$ 在每个紧集上一致绝对收敛，给出整函数。相同整数末态可以伴随这两种不同的算术读数。选择哪个测度是观测模型的一部分。
 
 在上述延拓域内，最靠右的两个实极点是 $-1$ 和 $-3$。第三个实极点为 $s=-4$，来自 $\zeta(-2)=0$ 这个单平凡零点，留数为 $-1/(9\pi)$。此时第二个对数导数在 $s+4=0$ 处正则，因为 $\zeta(0)=-1/2$。
+
+<a id="mirror-arc-octant-fixed-memory-area-sampling"></a>
+
+**从单个整数探针的读数，怎样辨认选址方式？** `MODEL` 上例通过指定的 $000$ 路径比较面积取样规则。现在考虑根正八分球按有序本原边和细分三次所得的全部 64 个地址。令 $B_w$ 的三列为地址 $w$ 的有序本原整数顶点向量。固定根向量 $e_2=(0,1,0)$，只记录 $B_w^{-1}e_2\in\mathbb Z^3$ 是否成立，允许局部坐标为负。实验开始时固定一种未知制备，每次按该制备独立选址。两种制备分别为在 64 个地址中等权重抽，以及在根八分球面上按面积均匀重抽方向并选取包含它的子胞。公共边的面积为零。[有序四分约定](#mirror-arc-interleaved-octant-gate-domain) [单比特取样协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7379254488)
+
+`CERT` 对这 64 个深三地址，用精确整除检验固定探针 $e_2$，得到 39 个通过地址，故等权制备的通过概率为 $u=39/64$。在等面积制备下，同一批通过胞的半立体角之和除以全部 64 胞的半立体角之和，给出通过概率 $q$。整数平方根与反正切的交错级数给出有理界 $q_-=0.5238231804<q<0.5238231805=q_+$。[面积取样原件](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378951548) [格点计数与面积区间复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-pole-parent-area.py#L26-L67)
+
+`ARGUED` 按上述协议对两种制备分别独立选址，若要求各自的误判概率都不超过 $1/100$，则最小的最坏选址次数是 724。记通过次数为 $K$。抽满 724 次后，若 $K\ge411$ 就判为地址等权，其余判为父球等面积。可用同一列独立均匀随机数以各自的成功概率为阈值生成比特，故等面积制备的二项上尾误判随 $q$ 非减。`CERT` 对上述规则，在输入 $u=39/64$ 和 $q_+=0.5238231805$ 处复算精确二项尾和，分别得到误判上界 $0.009994$ 和 $0.009920$，两项均为严格上界。[724 次的误判尾和复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-fixed-memory-minimum.py#L4-L12)
+
+`ARGUED` 对 723 次选址，给定 $K$ 的比特串在两种制备下都等可能，故任何判决规则都可按 $K$ 作条件平均，包括使用独立外加随机数的规则。面积制备与等权制备的二项概率质量之比随 $K$ 严格递减，其相邻两项之比为 $q(1-u)/(u(1-q))<1$。把相同的一份等权误判预算从较大的 $K$ 移到较小的 $K$，会提高等面积制备下的正确率。`CERT` 对 $u=39/64$ 和 $1/100$ 的预算，精确尾和表明，最优规则在 $K<410$ 判等面积，在 $K>410$ 判等权，在 $K=410$ 随机判决以用满预算。在输入 $q_-=0.5238231804$ 处，该规则的面积误判已大于 $0.0100813$。`ARGUED` 这条规则判为等权的概率随 $K$ 非减，因此面积误判随 $q$ 非减。任何保证至多选址 723 次的提前停读规则，都可在预先抽取的 723 个比特上运行并丢弃未用的后缀，故也受这一下界约束。[随机化下界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7379254488) [723 次的随机化概率和尾和复算](https://github.com/the-omega-institute/trureturing-books/blob/e40d67ae5dae3ff331856c793703023b869fc4ab/books/omega-unification/replay/octant-fixed-memory-minimum.py#L8-L17)
+
+`MODEL` 若从第 1 拍开始，每隔固定的正整数 $h$ 拍独立重选地址，且块边界已知、读出无噪声，则每块的读数都是其首拍比特的重复。`ARGUED` 在相同误判要求下，最小的最坏判决拍数为 $1+723h$，即第 724 块的首拍。[固定地址记忆协议](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7379254488)
 
 <a id="mirror-arc-octant-reset-segment-extrema"></a>
 
@@ -962,6 +939,30 @@ $$
 逐素数拆开有限乘积便得等式。内层各项严格为正，在 $a,b\ge1$ 时以 $a=b=1$ 为唯一最小点。这也给出下界取等的完整条件。$M=12,N=18$ 时，缺额为 $(\log2)(Z_2-Z_8)+(\log3)(Z_3-Z_{27})$，相位正交读数约为 $0.00036678001$，暗端口约为 $2.65658\cdot10^{-8}$。对只共享一个大素数且两侧指数均为一的情形，读数 $Z_{k,n}$ 的缺额渐近于 $K_k(\log p)/p^k$。两只读头都能在精确算术下判定互素，随 $p$ 增大所需的绝对分辨率分别由 $k=2,4$ 控制。该有限乘积判据只用读数的单调性。
 
 ## 离开子胞与角向读数的精度
+
+<a id="mirror-arc-central-frame-observation"></a>
+
+**同一中心地址的两条顶点射线能分辨到第几帧？** `ARGUED` 先辨认子胞的帧号，再看固定方向何时离开子胞。沿标准基出发、每帧连取三次中心子胞（地址 $333$）并继承根球面度量。令 $t=64^k$，两条不同编号的单位顶点射线 $u_k,v_k$ 的平方内积为 $F_k=((t-1)/(t+2))^2$。令 $A_k=\|\operatorname{proj}_{v_k^\perp}u_k\|=\sqrt{1-F_k}$。相邻帧的平方内积读数也见《量子计算的几何直觉》§30.10 的并行稿。 [标架重置](#mirror-arc-octant-throat-address-reset) · [中心路径的读数与精度](https://github.com/the-omega-institute/trureturing-books/blob/de6711abf94c1bbe504a6004274c4333734dea7a/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md#L132-L134)
+
+`MODEL` 已知候选是真帧 $k$ 或 $k+1$，其中 $k\ge1$。前两行各取一次实数读数，绝对误差上限 $2^{-b}$ 分别施加于所选仪器的输出，$b$ 为非负整数。若要辨认连续前缀，则已知真帧在第 $1$ 至 $H$ 帧之间，仍只取一次同样的读数。第三行每次独立制备真帧的 $u,v$，对 $u$ 作由 $v$ 张成的直线及其正交补的二元投影测量，正交补一侧算作点击，其概率为 $1-F$。试验次数预先固定，判决可以使用独立随机数。[绝对误差模型](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376604699) · [二元投影模型](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
+
+| 读数与正确率要求 | 最小精度或固定试验次数 |
+| --- | --- |
+| 直接测 $F_k$，对任意允许误差都判对 | $b=6k-1$ |
+| 直接测 $A_k$，对任意允许误差都判对 | $b=3k$ |
+| 记录二元投影的点击结果，两种真帧各自的正确率均至少为 $19/20$ | $n_k=\lceil\log(19)/\log(F_{k+1}/F_k)\rceil$ |
+
+`ARGUED` 前两行能保证判对当且仅当真值间距严格大于 $2^{1-b}$。两个闭误差区间即使只在端点相切也会给出同一合法读数。写 $q(t)=t(1-F_k)=(6+3/t)/(1+2/t)^2$，则 $6(32/33)^2<q(t)<6$。将该界用于 $\sqrt{q(t)}-\sqrt{q(64t)}/8$，得到 $2<\sqrt t(A_k-A_{k+1})<4$，故 $A$ 读数的最小精度为 $3k$ 位。同一个 $q$ 界给出 $4<t(F_{k+1}-F_k)=q(t)-q(64t)/64<6$，故 $F$ 读数的最小精度为 $6k-1$ 位。两个序列各自单调，所以一次读数可逐一辨认的最长连续前缀分别为 $1+\lfloor(b+1)/6\rfloor$ 帧和 $1+\lfloor b/3\rfloor$ 帧。对带噪的 $F$ 做后处理时，重合区间内的同一读数仍会给出同样的输出分布。[误差区间与尖锐界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376604699)
+
+`ARGUED` 第三行记早、晚帧的无点击概率为 $a=F_k$ 和 $c=F_{k+1}$。有 $n$ 次试验时，任一串结果在晚帧与早帧下的概率比至多为 $(c/a)^n$，全程无点击时取等。对每串结果乘以判晚帧的条件概率再求和，得到晚帧正确率至多为 $(c/a)^n$ 乘以早帧误判率。由 $19/20\le(c/a)^n/20$ 得 $n\ge n_k$。
+
+`ARGUED` 令 $z=\sqrt{c/a}-1=189t/((64t+2)(t-1))$。由 $\log(1+z)>z/(1+z)$ 得 $(t+2)\log(1+z)>189t/(64t-1)>\log19$，最后一步用到下段复算给出的 $\exp(189/64)>19$。因此 $n_k\le t/2+1$。又 $1-c<6/(64t)$，故 $1-c^{n_k}\le n_k(1-c)<(t/2+1)6/(64t)\le99/2048<1/20$。有点击就判早帧，全程无点击就以概率 $19/(20c^{n_k})$ 判晚帧。晚帧正确率恰为 $19/20$，早帧误判率为 $(19/20)(a/c)^{n_k}\le1/20$。因为 $t\log(c/a)=2t\log(1+z)\to189/32$，所以 $n_k/64^k\to32\log(19)/189$。[似然比界与达到下界的判别器](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
+
+`CERT` 取 $x=189/64$，指数级数的前九项 $\sum_{j=0}^{8}x^j/j!$ 的有理和大于 $19$。余项为正，所以这个固定输入的证书给出 $\log 19<189/64$。上段对每个 $k\ge1$ 都使用这一常数界。[指数级数前九项的有理和](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
+
+`CERT` 取 $b=32$，公开复算用有理数检验第 1 至 400 对相邻帧的间距，覆盖此前缀判定所需的全部边界。直接测 $F$ 和 $A$ 的连续前缀分别为六帧和十一帧。[间距与前缀复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376604699) · [根式间距的严格上界复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376943329)
+
+`CERT` 对 $(k,n)=(1,33),(2,2043)$，用整数幂交叉相乘可核对 $(c/a)^{n-1}<19\le(c/a)^n$ 和 $c^n\ge19/20$。这两个二元投影算例的最少固定次数分别为 33 和 2043。[相邻整数幂与零点击概率的复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376688402)
 
 <a id="mirror-arc-octant-linear-readout-exit"></a>
 

@@ -73,9 +73,19 @@ $$
 
 `ARGUED` 高度 $1/3$ 的枢轴若有单位升元，则 $w^2+a^2=2/3$。非零有理两平方和在素数 3 处的赋值为偶数，因为清去分母后，$3\mid n^2+k^2$ 必有 $3\mid n,k$。故此枢轴有射影有理升元，而单位归一化需要无理坐标。
 
-`CERT` 另一个例子的**全部升元均有理且范数为一**。取 $A=(-1,1,1,1)/2$、$B=(1,1,1,1)/2$、$Q=(0,7,4,4)/9$ 以及 $Q'=Q(24-7i)/25=(49,168,68,124)/225$。两次实验的原始有序三角形都是 $e_2,e_1,(56,56,17)/81$。施加 $J$ 后，端点为 $e_1,e_2$，两枢轴分别为 $(56,56,17)/81$ 与 $(10696,48328,10625)/50625$。两行列式皆为 $289/6561$，故两次的时钟份额均为 $6272/6561$。相位斜率分别为 $17/193$ 和 $10625/109649$。即使全部升元均为有理单位四元数，原始有序三角形和这个时钟份额仍不足以确定输运相位。[单位升元复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
+`CERT` 另一个例子的**全部升元均有理且范数为一**。取 $A=(-1,1,1,1)/2$、$B=(1,1,1,1)/2$、$Q=(0,7,4,4)/9$ 以及 $Q'=Q(24-7i)/25=(49,168,68,124)/225$。两次实验的原始有序三角形都是 $e_2,e_1,(56,56,17)/81$。施加 $J$ 后，端点为 $e_1,e_2$，两枢轴分别为 $(56,56,17)/81$ 与 $(10696,48328,10625)/50625$。两行列式皆为 $289/6561$，故两次的时钟份额均为 $6272/6561$。相位斜率分别为 $17/193$ 和 $10625/109649$。即使全部升元均为有理单位四元数，原始有序三角形和这个时钟份额仍不足以确定输运相位。[单位升元复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)在腰面上，这种双读还给出一个共用误差的对照。喉道保留的赤道相位可用共同零点钟驱动。前两阶复均值能够同时归零，带标签的有符号谐波却仍可分开两路。[腰面自旋](appendix-g-waist-spin-calibration.md) · [共用高度误差下的谐波对照](appendix-g-native-relative-rotation.md#ou-waist-shared-height-harmonics)
 
-在腰面上，这种双读还给出一个共用误差的对照。喉道保留的赤道相位可用共同零点钟驱动。前两阶复均值能够同时归零，带标签的有符号谐波却仍可分开两路。[腰面自旋](appendix-g-waist-spin-calibration.md) · [共用高度误差下的谐波对照](appendix-g-native-relative-rotation.md#ou-waist-shared-height-harmonics)
+## 原生 Hurwitz 门的角度精度
+
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law-detail"></a>[标量端口外的平均强度](appendix-g-native-clock-angles.md#angular-octant-hurwitz-angular-leakage-law-detail)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope-detail"></a>[逼近半强度的有理地址](appendix-g-native-clock-angles.md#angular-octant-hurwitz-pell-envelope-detail)
+- <a id="mirror-arc-octant-native-parity-priority-detail"></a>[奇偶性和首条可整除门](appendix-g-native-clock-angles.md#angular-octant-native-parity-priority-detail)
+- <a id="mirror-arc-octant-priority-bit-angular-precision-detail"></a>[分辨优先位所需的角精度](appendix-g-native-clock-angles.md#angular-octant-priority-bit-angular-precision-detail)
+
+## 一次与两次正交的有向旋量读数
+
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation-detail"></a>[一次与两次转动的参考标架](appendix-g-native-clock-angles.md#angular-octant-one-two-cyclic-frame-orientation-detail)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness-detail"></a>[旋量提升的符号](appendix-g-native-clock-angles.md#angular-octant-one-two-signed-spinor-witness-detail)
 
 ## 从钟读数恢复绕数与旋量符号
 
