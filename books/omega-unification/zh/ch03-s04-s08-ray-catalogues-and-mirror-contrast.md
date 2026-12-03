@@ -1003,6 +1003,30 @@ $$
 
 随 $n$ 增大，平方速差趋零。族内两切向始终非零且正交。这里精确实现的是端点与两路总计时等价，只能逼近的是两轴的局部等速。
 
+<a id="mirror-arc-native-eighth-chord-prime-frequency"></a>
+
+**每行内共用一个起点、各行可取不同起点时，四拍弦长的哪个偶次矩首次反映这一选择？** `MODEL` 在[末端弦长实验](#mirror-arc-four-tick-reunion-resolution-law)中，固定单位旋子 $q$，遍历全部 $4096$ 个有序门对。令 $R$ 表示 $w\mapsto qwq^{-1}$ 在 $i,j,k$ 标架中的三维旋转矩阵，$D$ 为两条门字的末端弦长，$\mathbb E$ 只对门对取均值。
+
+`ARGUED` 在两相对因子均为纯虚单位的分支（占 $9/16$）中，点积 $u$ 取 $\pm R_{ij}$，每个坐标对与每个符号等权。于是 $\mathbb E[u^2\mid\text{此分支}]=1/3$，因为旋转矩阵三个列向量各有单位长度，所有奇次矩为零。结合另外两个分支的固定弦长，得到对每个 $q$ 都成立的公式
+
+$$
+\begin{aligned}
+(\mathbb E D^2,\mathbb E D^4,\mathbb E D^6)&=(15/8,9/2,12),\\
+\mathbb E D^8&=33+\sum_{i,j=1}^3 R_{ij}^4 .
+\end{aligned}
+$$
+
+例如 $q=(3+4k)/5$ 给出 $\mathbb E D^8=13949604/390625$，可逐项对整数卦门求和核验。若沿 $k$ 轴制备 $q=\exp(k\theta/2)$，则上式化为 $2\mathbb E D^8-71=\cos(4\theta)$。这一步只需测末端弦长。把持续变化的制备角赋给每一行需要外部校准。
+
+取固定整数 $m\ge2$，在第 $\gamma$ 行指定 $\theta=\gamma\log m$，其中 $0<\gamma\le X$ 按解析重数计入。利用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，在[附录 C.1 的显式公式](appendix-c.md)中取 $x=m^4$，得到
+
+$$
+\frac1X\sum_{0<\gamma\le X}(2\mathbb E_\gamma D^8-71)
+=-\frac{\Lambda(m)}{2\pi m^2}+O_m\!\left(\frac{\log^2 X}{X}\right).
+$$
+
+以 128 位球算术计算高度 284 以内的 128 个正纵标，该归一化和在 $m=2,4,6$ 时分别为 $-0.01192,-0.02951,-0.06245$（五位小数）。相同的四拍门中，二、四、六次弦长矩对所有选择角均给常数。算术读数通过八次矩进入。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
