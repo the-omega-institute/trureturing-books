@@ -89,6 +89,14 @@ Doubling shifts only the argument of $\chi_1$ by one, giving a defect $O(c\epsil
 
 When $b>1$, add $c\epsilon$ times a fixed smooth bump supported inside $(1/4,3/8)$. Every affected doubling input has $y\ge1/8$, so the raw discrepancy still fits inside $2\epsilon y^b$. All three constructions fix $1/2$ and $1$, aligning the saturation points. Common midpoint reports give the matching lower bounds.
 
+## Does a finite sampling grid retain the scale-dependent noise bound? {#ou-observed-clock-finite-scale-dependent-doubling}
+
+`ARGUED`. Limit the preceding observations to $T$ doubling queries. Let $r_b(\epsilon)$ denote the three noise rates above, with $r_b(0)=0$. The worst uniform error has order $\Theta(T^{-1-\alpha}+r_b(\epsilon))$. The lower bound permits later inputs chosen from earlier reports.
+
+Use the same [banded doubling grid](#ou-observed-clock-finite-doubling). Set the bottom represented time to $\tau=\max\{\epsilon^{1/(1+\alpha-b)},T^{-(1+\alpha)/\alpha}\}$ for $b<1$ and $\tau=\max\{\epsilon^{1/\alpha},T^{-(1+\alpha)/\alpha}\}$ for $b\ge1$. The raw endpoints of each grid cell are within a fixed factor of its interior points, so the interpolated noise term at $y$ is $O(\epsilon y^b)$. The interpolation remainder is still $O(h_j^{1+\alpha})$, with the same margin below saturation.
+
+During repeated halving, the amplified interpolation errors again sum to $O(T^{-1-\alpha})$. The noise multipliers grow as $2^{j(1-b)}$ across levels. The total noise is $O(\epsilon\tau^{-(1-b)})$, $O(\epsilon\log(1/\tau))$, or $O(\epsilon)$ according as $b<1$, $b=1$, or $b>1$. The final Taylor remainder is $O(\tau^\alpha)$, and the same second-difference extrapolation handles saturation. Together these give the upper bound. The continuum midpoint examples give the $r_b(\epsilon)$ lower bound, and a smooth bump fixing every queried input and output gives the $T^{-1-\alpha}$ lower bound.
+
 ## How does a larger library of repeat counts affect calibration error? {#ou-observed-clock-repeat-library}
 
 `ARGUED`. In addition to doubling, observe fixed maps $D_{m_i}$ with $i=1,\ldots,d$ and $m_i\ge2$. Keep the normalization and strict bi-Lipschitz bounds. Write $\omega_i=\log_2 m_i\bmod1$ and $\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$. For small positive noise $\epsilon$ put
