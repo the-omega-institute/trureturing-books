@@ -353,43 +353,33 @@ In the squared distance, the cross term is the real part of the inner product ti
 [Can an observer calibrate the arc parameter by retaining both outcomes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
 
 <a id="mirror-s-arc-two-cut-transport"></a>
-
 [Which records distinguish the direction of an unknown transport between cuts?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
 
 <a id="mirror-s-arc-two-cut-affine-transport"></a>
-
 [How can two cuts distinguish transported information from a device that resets the state?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
 
 <a id="mirror-s-arc-fractran-click-memory"></a>
-
 [A divisibility rule can reproduce a click rate. What correlations would two clicks reveal?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
 
 <a id="mirror-s-arc-hexagram-click-memory"></a>
-
 [How much memory do the 64 hexagram gates need to generate nine clicks in a 25-tick cycle?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
 
 <a id="mirror-s-arc-rotor-finite-click-test"></a>
-
 [How many ticks rule out a rotor that generates the record from its current state alone?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
 
 <a id="mirror-s-arc-click-bit-errors"></a>
-
 [How long must the observer read if one recorded bit can be wrong?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
 
 <a id="mirror-s-arc-reunion-spin-fringe"></a>
-
 [How much interference can two routes with the same proper time produce?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
 
 <a id="mirror-s-arc-speed-permutation-spin"></a>
-
 [Can two speed assignments on the same S guide agree on both clocks and vector gyroscopes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
 
 <a id="mirror-native-cyclic-spin-clock"></a>
-
 [Does the choice of starting tick affect what an interferometer can read about transport order?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
 
 <a id="mirror-native-three-axis-clock-semigroup"></a>
-
 [Which continuous three-axis readings compose when one arc and two arcs have different lengths?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
 
 <a id="mirror-native-cyclic-corner-time"></a>
@@ -921,6 +911,16 @@ The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in t
 - <a id="mirror-arc-octant-cyclic-spin-prime-landau"></a> [How does a prime clock sample the signed one-gate versus two-gate difference on the zeta zeros?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-cyclic-spin-prime-landau)
 - <a id="mirror-arc-octant-recursive-stop-budget"></a> [If every $L=3\mapsto L'=0$ reset conserves its budget, must every branch end after finitely many frames?](appendix-g-octant-gate-area.md#mirror-arc-octant-recursive-stop-budget)
 - <a id="mirror-arc-octant-one-two-cut-zero-readout"></a> [Can one orthogonal cut and two successive cuts read the same zero on a single octant cell?](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cut-zero-readout)
+- <a id="mirror-arc-octant-four-signed-clock-curvatures"></a> [Which signed closed-loop clock readings survive if the observer keeps just two ternary registers?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-four-signed-clock-curvatures)
+- <a id="mirror-arc-octant-free-four-spinor-loop"></a> [Can two histories differ by a spinor sign when every additive clock on the two ternary registers reads zero?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-free-four-spinor-loop)
+- <a id="mirror-arc-octant-rh-rational-curvature-inverse"></a> [Can positive intensities on the zeta zeros recover a rational loop clock difference including its sign?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-rational-curvature-inverse)
+- <a id="mirror-arc-octant-identical-endpoint-prime-clock"></a> [Can identical signed endpoints carry different prime-clock phases?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-identical-endpoint-prime-clock)
+- <a id="mirror-arc-octant-history-ihara-zeta"></a> [What explicit formula results when primitive closed histories are counted as prime paths?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-history-ihara-zeta)
+- <a id="mirror-arc-octant-ihara-phase-threshold"></a> [Which spectral roots stay on the critical circle when one edge of the history graph carries a phase?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ihara-phase-threshold)
+- <a id="mirror-arc-octant-ihara-four-flux-test"></a> [With all four independent phases present, how long a loop trace decides the full vertex spectral condition?](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ihara-four-flux-test)
+- <a id="mirror-arc-octant-unital-first-zero-floor"></a> [Can a sequence of cuts erase the first zero from a single port?](appendix-g-octant-gate-area.md#mirror-arc-octant-unital-first-zero-floor)
+- <a id="mirror-arc-octant-adaptive-rational-dark-port"></a> [Can an observer who carries the selected boundary address into the next frame tune one port exactly dark?](appendix-g-octant-gate-area.md#mirror-arc-octant-adaptive-rational-dark-port)
+- <a id="mirror-arc-octant-dark-port-address-bits"></a> [How many bits must survive a frame reset for exact selection of a dark port?](appendix-g-octant-gate-area.md#mirror-arc-octant-dark-port-address-bits)
 - <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [How can the same octant Berry loop separate a geometric phase from the winding sign of a spectral clock?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
 - <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [With total clock increment $\log6$, which internal cuts retain a prime bias, and how far must a cut move to reverse its sign?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [Why can two coherent native arcs show no fringe after their detection records are pooled?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)

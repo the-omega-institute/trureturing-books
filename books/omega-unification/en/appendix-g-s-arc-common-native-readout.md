@@ -476,3 +476,102 @@ such mutually inequivalent paths with the same signed identity endpoint and the 
 Give the root one external tick and divide each internal budget equally. The first tree assigns durations $(1/2,1/4,1/16,1/16,1/8)$, the second $(1/8,1/16,1/16,1/4,1/2)$. Both totals are one. Recording the completion time of the first leaf already distinguishes the two concatenations. This example has the smallest possible leaf count for this binary replacement. Each leaf's gate is determined by its depth parity. Enumerate ordered full binary trees by concatenating the two child depth lists after adding one to every entry. At leaf counts $1,2,3,4,5$ there are $1,1,2,5,14$ trees and $1,1,2,5,10$ distinct depth-parity vectors.
 
 Even giving the left child a fixed fraction $p$ at a $G$ node and $q$ at a $K$ node cannot make the leaf durations agree in the two trees. Their first leaves get $p$ and $pqp$, unequal for $0<p,q<1$. The obstruction extends to a deterministic rule using only the parent's own data and assigning a positive share to each child. The root sees the same gate $G$ and budget $B$ in the two trees. Let $L$ be its left allocation. In the first tree the first leaf gets $L$ directly. In the second tree it undergoes two further left splits, each strictly reducing its share because the right child receives a positive amount. If each subtree additionally carries its final leaf count $N(v)$, a parent $v$ allocates fraction $N(c)/N(v)$ to each child $c$. Multiplying along a branch gives $B(v)=B\,N(v)/N(\mathrm{root})$. The ordered completion time of leaf $j$ is $jB/N(\mathrm{root})$, independent of the tree. Here $B=1$ gives $1/5$ to each leaf in either tree. A conserved total time budget is compatible with differing local speeds. The choice of speeds depends on what information the hierarchy carries.
+
+## Loop curvature and prime clocks
+
+<a id="mirror-arc-octant-four-signed-clock-curvatures"></a>
+
+**Which signed closed-loop clock readings survive if the observer keeps just two ternary registers?** `MODEL / ARGUED` Accumulate the [left and right native cycle exponents](#mirror-arc-octant-native-additive-clock-classification) as $L,R\in\mathbb Z/3$, and put $r=(L+R)/2,\ s=(L-R)/2$ with division modulo three. An even-Hamming gate moves only $r$, an odd one only $s$, by its left exponent $\pm1$. Let a real signed increment depend only on the starting state $(r,s)$, the coordinate moved, and its direction. Require all native one-for-two substitutions and backtracks to preserve the accumulated reading.
+
+Along each row, two successive positive steps equal one negative step. Thus the three horizontal forward increments $H(r,s)$ sum to zero in every row, with reverse increments given by signed edge reversal. The vertical forward increments $V(r,s)$ have zero sum in every column. These conditions suffice because each native replacement stays on a single row or column with both child steps opposite to the target direction. The six three-point lines each admit two independent numbers, giving twelve degrees of freedom. Differences of one global state potential account for eight, since adding a constant on the nine vertices preserves every edge difference.
+
+The remaining four degrees of freedom are measured by the oriented elementary-square readings
+$$
+F(r,s)=H(r,s)+V(r+1,s)-H(r,s+1)-V(r,s).
+$$
+Every row and column of $F$ sums to zero, so the upper left two-by-two entries suffice. When all $F$ vanish, lattice integration is independent of exchanges of horizontal and vertical steps. The two coordinate periods vanish as well. Integration from a basepoint therefore defines a global potential. The kernel is exactly the eight-dimensional space of potential differences, giving rank four and realizing every curvature table with vanishing row and column sums.
+
+For instance set $H(r,s)=f(r+1,s)-f(r,s)$ for $f(r,s)=\mathbf1_{\{(r,s)=(1,0)\}}$, and take zero vertical increments. Starting at $(0,0)$ apply the [two commuting physical gates](#mirror-arc-octant-noncommuting-history-invariant) in the order $A,B,A^{-1},B^{-1}$. The full quaternion transport returns to identity while the measured clock difference is one, and traversal in reverse gives minus one. Matching endpoints and every specified local replacement thus coexist with a nonzero closed-loop reading. These increments represent signed differences. Positive elapsed time requires its own clock.
+
+<a id="mirror-arc-octant-free-four-spinor-loop"></a>
+
+**Can two histories differ by a spinor sign when every additive clock on the two ternary registers reads zero?** `MODEL / ARGUED` Use words in the [commuting physical gates $A,B$](#mirror-arc-octant-noncommuting-history-invariant) and their inverses, allowing all native replacements when comparing them. Two such words are equivalent exactly when their $C_3*C_3$ normal forms agree. A common normal form is reached with $A^2=A^{-1}, B^2=B^{-1}$ and backtracks alone, and all other native replacements preserve it. Closure of the full signed operator means both exponent sums vanish modulo three.
+
+Realize these loops on the bipartite graph $K_{3,3}$. Three row vertices join three column vertices, and the midpoint of edge $(r,s)$ represents the register state. A horizontal move goes between midpoints through their common row vertex, and a vertical move through the column vertex. Successive moves on the same line have a retraced half-edge, whose cancellation implements the order-three relations and inverse cancellations. Alternating nonzero syllables give paths with no backtracking. Conversely every reduced path between state midpoints gives a unique such normal form. Based loop classes therefore form a free group of rank four. The connected graph has nine edges and six vertices, leaving four edges outside a spanning tree. The [four additive curvatures](#mirror-arc-octant-four-signed-clock-curvatures) retain the corresponding signed circulation counts.
+
+Define $[x,y]=xyx^{-1}y^{-1}$ and set $X=[A,B],\,Y=[A,B^{-1}],\,Z=[X,Y]$. Both $X,Y$ return to the same register state. Every reversible real clock adding increments along the edges reads exactly zero on $Z$. Add a rational Hurwitz memory register representing the free-product generators by $\tilde a=(-1+\mathbf i+\mathbf j+\mathbf k)/2,\ \tilde b=(-1+\mathbf i+\mathbf j-\mathbf k)/2$, multiplying on the right in word order. Both cube to one, so this record respects every local replacement and backtrack. Direct multiplication gives $\widetilde X=-\mathbf k,\ \widetilde Y=-\mathbf j,\ \widetilde Z=-1$. The empty history gives $+1$. A phase-locked identity reference applied to this additional register reads $\|(1+\widetilde Z)/2\|^2=0$, and reads one on the empty history. This is an explicit instrument for path order at the same physical endpoint.
+
+<a id="mirror-arc-octant-rh-rational-curvature-inverse"></a>
+
+**Can positive intensities on the zeta zeros recover a rational loop clock difference including its sign?** `MODEL / ARGUED` Take an [oriented square of the two ternary registers](#mirror-arc-octant-four-signed-clock-curvatures). The forward and reverse paths have identity quaternion transport and register readings $F,-F$. Give two equal-amplitude signal arms the phases $e^{\pm ik\gamma F\log P}$, with fixed prime $P$, positive integer $k$, and positive zeta-zero ordinate $\gamma$. Both scans and the count $N(Y)$ include each ordinate with its zero multiplicity. The bright port has intensity $I_k(\gamma)=\cos^2(k\gamma F\log P)$. For nonzero $F=a/b$ in lowest terms with $b>0$, one has
+$$
+M_k(F)=\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}\bigl(I_k(\gamma)-\tfrac12\bigr)
+=
+\begin{cases}
+-\dfrac{\log P}{4\pi P^{k|F|}},& b\mid 2k,\\
+0,&b\nmid 2k .
+\end{cases}
+$$
+Since $I_k-1/2$ is half of $\cos(2k\gamma F\log P)$, the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) allows Landau's formula at the fixed frequency $X=P^{2k|F|}>1$. Unique factorization makes this rational power of $P$ an integer precisely when $b\mid2k$, giving von Mangoldt weight $\log P$ there and zero otherwise. The first nonzero limit occurs at $k=b/\gcd(b,2)$, and its magnitude gives $|F|=k^{-1}\log_P[\log P/(4\pi|M_k|)]$. At $F=0$ the bright-port intensity is identically one, and its centered height-normalized sum is exactly $N(Y)/(2Y)\to+\infty$. When $F=-1$, the shifted scan has $F+1=0$ and uses this same zero branch.
+
+Apply a known antisymmetric unit offset to the phase paths and measure $F+1$ as well. From the original $A=|F|$ and shifted $B=|F+1|$ one recovers $F=(B^2-A^2-1)/2$. This is identification from asymptotic readings. At $P=2,\ F=-1/3$, the first 100,000 positive ordinates give about $-0.027566$ for $k=3$ after normalization by the last ordinate, and about $-0.013775$ after the offset. The limits are $-\log2/(8\pi)$ and $-\log2/(16\pi)$. A finite noisy estimate of the denominator requires a separate error bound. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-identical-endpoint-prime-clock"></a>
+
+**Can identical signed endpoints carry different prime-clock phases?** `MODEL / ARGUED` Take [one-gate and two-gate representations of the same operator](#mirror-arc-octant-each-gate-ten-two-step-words) and a unit input with common output $h$. Use the same known $h$ in the reference arm. An external clock applying one phase for the shared total budget gives identical intensities. Alternatively, let each executed gate multiply the signal by $e^{i\gamma\log P}$, for a fixed prime $P$ and positive zeta-zero ordinate $\gamma$. The bright-intensity difference is then $D(\gamma)=(\cos\theta-\cos2\theta)/2$, where $\theta=\gamma\log P$. Sampling the ordinates up to height $Y$ uniformly with multiplicity gives
+$$
+\Pr_Y(D>0)\longrightarrow \tfrac23,\qquad
+\overline{D^2}(Y)\longrightarrow \tfrac14,\qquad
+\sum_{0<\gamma\le Y}D(\gamma)
+=-\frac{Y\log P}{4\pi}\left(P^{-1/2}-P^{-1}\right)+o_P(Y).
+$$
+Using the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), Landau's explicit formula gives $\sum_{0<\gamma\le Y}\cos(k\theta)=-Y\log(P)/(2\pi P^{k/2})+o_{P,k}(Y)$ at every fixed positive integral frequency $k$, with imaginary part $o_{P,k}(Y)$ for the complex exponential sum. Division by $N(Y)\asymp Y\log Y$ kills every nonzero Fourier mode. Thus $\theta$ is equidistributed modulo $2\pi$ and the first two cosines are orthogonal around the circle. The factorization $2D=(1-\cos\theta)(1+2\cos\theta)$ gives a positive difference on two thirds of the circle. Squaring and integrating, and taking the unnormalized first moment, give the remaining formulas.
+
+For the first 100,000 positive ordinates, extend each tabulated number by the published error $3\cdot10^{-9}$ on either side. Test $\cos\theta>-1/2$ and exclude integers in $\theta/(2\pi)$ using 100-bit interval arithmetic. There are exactly 64,391 positive differences at $P=2$ and 62,899 at $P=5$, with no undecided intervals. This observation tests the placement of the incremental clock. A spacetime model must specify its physical clock coupling. [Ordinate table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Ihara phases of the gate-history graph
+
+<a id="mirror-arc-octant-history-ihara-zeta"></a>
+
+**What explicit formula results when primitive closed histories are counted as prime paths?** `MODEL / ARGUED` In the [register graph $K_{3,3}$](#mirror-arc-octant-free-four-spinor-loop), count oriented primitive closed walks without backtracking, including at the closing seam. Identify cyclic shifts, count reversal separately, and call a walk primitive when it is not a proper power of a shorter one. Let $\pi_m$ count these prime paths of length $m$ and define $Z(u)=\prod_{m\ge1}(1-u^m)^{-\pi_m}$. Then
+$$
+Z(u)^{-1}=(1-u^2)^4(1-4u^2)(1+2u^2)^4 .
+$$
+The graph has six vertices, nine edges and degree three. Its adjacency matrix has two all-ones three-by-three off-diagonal blocks, hence spectrum $3,-3,0,0,0,0$. The Ihara–Bass formula $Z(u)^{-1}=(1-u^2)^3\det(I-uA+2u^2I)$ gives the expression. With $u=2^{-s}$ the poles arising from the four zero adjacency eigenvalues have $\Re s=1/2$ and correspond to $u=\pm i/\sqrt2$. This critical line comes from the spectrum of the finite history graph. The classical zeta zeros in the prime-clock experiment have a separate arithmetic source. [Stark and Terras on finite graph zeta functions](https://www.sciencedirect.com/science/article/pii/S000187089690050X)
+
+Let $B$ be the nonbacktracking transition matrix on 18 directed edges. Logarithmic differentiation gives $T_n=\operatorname{tr}B^n=\sum_{d\mid n}d\,\pi_d$. For odd $n$ this trace vanishes, and for $n=2m$ it satisfies
+$$
+T_{2m}=2\cdot4^m+8(-2)^m+8.
+$$
+The positive count minus its leading term $2\cdot4^m$ thus has an explicit alternating error on the square-root scale. Subtracting shorter periods by divisibility gives $18,12,72,180,714$ primitive closed paths at lengths $4,6,8,10,12$, respectively. This measure records the intrinsic cyclic path length. A based or externally timed count requires its own weighting.
+
+<a id="mirror-arc-octant-ihara-phase-threshold"></a>
+
+**Which spectral roots stay on the critical circle when one edge of the history graph carries a phase?** `MODEL / ARGUED` On the [six-vertex history graph](#mirror-arc-octant-history-ihara-zeta) give one row-to-column edge a transport phase $z$, $|z|=1$, its reverse phase $\bar z$, and all other edges phase one. Leaf gate counts are unchanged. Let $M$ be the three-by-three all-ones matrix with just its top left entry replaced by $z$. The phased vertex adjacency has blocks $M,M^*$ and hence eigenvalues given by the three singular values of $M$ and their negatives. One squared singular value is zero and the other two are
+$$
+x_\pm=\frac{9\pm\sqrt{81-32(1-\Re z)}}2 .
+$$
+The last two rows agree, giving rank at most two. The sum of squared entry moduli is nine and the four potentially nonzero two-by-two minors have modulus $|z-1|$. Thus $x_++x_-=9,\ x_+x_-=4|z-1|^2$, including the degenerate case $z=1$.
+
+With $w_e$ denoting directed edge weights, set $T_{ev}=\mathbf1_{v=t(e)},\ S_{vf}=w_f\mathbf1_{v=o(f)},\ J_{e,\bar e}=w_{\bar e}$ with the other entries of $J$ zero. The nonbacktracking matrix is $TS-J$, and $J^2=I,\ ST=A_z,\ SJT=3I$. Eliminating the edge variables via $\det(I-UV)=\det(I-VU)$ gives
+$$
+\det(I-u(TS-J))=(1-u^2)^3\prod_{j=1}^3\big[(1+2u^2)^2-x_j u^2\big].
+$$
+Indeed $\det(I+uJ)=(1-u^2)^9$ and $(I+uJ)^{-1}=(I-uJ)/(1-u^2)$ leave a six-dimensional vertex determinant. [Weighted determinant methods for finite graphs](https://www.sciencedirect.com/science/article/pii/S0001870800919170)
+
+For a vertex eigenvalue $\lambda$, both roots of $1-\lambda u+2u^2$ lie on $|u|=1/\sqrt2$ precisely when $|\lambda|\le2\sqrt2$. Thus **all vertex factors** simultaneously meet this circle precisely when $\Re z\le0$, with a repeated root at equality. The separate factor $(1-u^2)^3$ is explicit. For the rational turns $z=(3+4i)/5$ and $z=(-3+4i)/5$ one gets $x_+\simeq8.6292$ and $x_+\simeq7.2295$, on opposite sides of the threshold. The phase rule weights histories of a finite graph. An optical or spacetime interpretation requires an instrument implementing this edge phase.
+
+<a id="mirror-arc-octant-ihara-four-flux-test"></a>
+
+**With all four independent phases present, how long a loop trace decides the full vertex spectral condition?** `MODEL / ARGUED` In the [phased history graph](#mirror-arc-octant-ihara-phase-threshold), choose vertex phase references that make the five edges of a spanning tree have unit weight one. Write the remaining four phases as
+$$
+M=\begin{pmatrix}1&1&1\\1&a&b\\1&c&d\end{pmatrix},\qquad |a|=|b|=|c|=|d|=1 .
+$$
+Let $S$ be the sum of squared moduli of the nine two-by-two minors of $M$ and $P=|\det M|^2$. Let $T_j$ sum phase products of length-$j$ nonbacktracking oriented closed walks with a marked initial edge and no backtracking across the seam. All vertex-factor roots lie on $|u|=1/\sqrt2$ precisely when the following quantity is nonnegative.
+$$
+\det(8I-MM^*)=8S-P-64
+=\frac{888-21T_4-2T_6}{12}.
+$$
+The three nonnegative eigenvalues of $MM^*$ have sum nine, pairwise-product sum $S$ and product $P$. At most one can reach eight, so the determinant sign decides whether the largest exceeds eight. The incidence elimination gives, for each of the six vertex eigenvalues $\lambda$, a pair $\mu_\pm$ of sum $\lambda$ and product two, and additionally three pairs $\pm1$. Summing fourth and sixth powers by $\mu^k=\lambda\mu^{k-1}-2\mu^{k-2}$ gives $T_4=72-4S,\ T_6=72-6S+6P$ and the criterion above.
+
+The settings $(a,b,c,d)=(1,i,1,i)$ and $(1,i,(4-3i)/5,1)$ both have $S=8$ and $T_4=40$, while $P$ is zero and $4/5$ respectively. The first setting lies at the threshold and the second has vertex roots off the circle. All odd traces and the two-step trace vanish. Thus even all total traces through length five cannot decide the criterion throughout the model, whereas length six suffices. These measurements use oriented, interferometric loop-phase sums.

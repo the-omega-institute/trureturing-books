@@ -194,6 +194,12 @@ $$
 
 在 $t\downarrow0$ 时，每一段的端点避开割迹，按 $u=s/t$ 缩放的桥集中到唯一匀速短弧 $r_j(tu)=\pi u/2+o_{\mathbb P}(1)$，误差在 $[0,1]$ 上一致。故 $2Q/t$ 依概率趋于 $\int_0^1\tan^2(\pi u/4)\,du=4/\pi-1$。用上述同分布表达式，$D$ 的主幅角除以 $\sqrt{t}$ 依分布趋于方差 $4/\pi-1$ 的中心正态。这个缩放给出了同一端点、时长和观察切片下的输运相位精度。[割迹以外的条件扩散路径集中](https://arxiv.org/abs/1505.03464)
 
+## 半周期曝光如何保留零点标记与相位的相关？ {#ou-half-aperture-signed-zero-tags}
+
+半周期窗则能在有限高度上精确消去非零偶次谐波（`MODEL / ARGUED`，数值界 `CERT`）。在圆腰球面上取一次直角转弯的路线 $(3\pi/8,3\pi/8)$，以及两次同向直角转弯的路线 $(\pi/8,\pi/2,\pi/8)$，用保定向旋转使有序端点重合。取 $s=\sin(\pi/8)$，沿共同的较短测地线闭合后，相对于读出轴的有向球面超额分别为 $E_1=2\arctan((1-s)/(1+s))$、$E_2=2\arctan s$，均为正。在超静态模型中同步出发，以相同的恒定亚光速行进，转弯不驻留。两路的历时相同，沿途平行传输同一初始指针后，其子午线法向与正交补的平方份额也相同。令 $H=2^{64}$、$c=3H/2$，在 $(H,2H]$ 上按解析重数乘以 $2-4|\gamma-c|/H$ 抽取经典 RH 的正零点纵坐标。$\gamma\le c$ 时标记 $B=-1$，其余标记 $B=1$。置 $\lambda=\log2+4\pi/H$、$v=\lambda\gamma-4\pi c/H-\arccos(1/3)$、$\alpha=12\Delta-1.305574$，其中 $\Delta=E_1-E_2$。[分倍频程的快门计算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters) · [腰部路线的平行传输](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [经典 RH 定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+令一次与两次转弯分别对应 $r=1,-1$。在统一标定的读出轴上，单位相位为 $e^{i(v+r\alpha)}U$，独立因子 $U$ 以 $19/20$ 的概率取 $1$，否则在圆上均匀抽取。高度网格间隔为 $\pi/\lambda$，独立均匀的网格原点使中点相位误差 $J$ 在 $[-\pi/2,\pi/2]$ 上均匀。标签编辑器读取 $B$ 与 $v+r\alpha+\delta_r+J+G$ 模 $2\pi$ 的值，其中 $G$ 是独立的中心高斯噪声，标准差 $\sigma\ge0.04$ 弧度，且 $|\delta_+-\delta_-|\le0.02$ 弧度。网格误差与高斯噪声只进入编辑器用来决定是否翻标的输入。标记加权的实部来自分析器实际读取的 $e^{i(v+r\alpha)}U$。两路共用任意可测的翻标概率规则，给定编辑器输入时翻标随机性独立于 $U$。每路翻标概率至多 $2\times10^{-6}$，随后反转相位的概率至多 $10^{-8}$，标量报告误差的绝对值至多 $5\times10^{-7}$。在每个标签内，编辑器输入密度偏离均匀密度的部分只用奇次谱矩。乘以余弦后，两路核差的非常数模只用偶次谱矩，常数模由一次谱矩控制。书面陆道界的常数 $400$ 给出前 $78$ 阶的矩界。对相隔两阶的 $40$ 个频率，Gram 矩阵只需这些界中的偶次项。由此算得，编辑后的标签与相位实部之积的总体均值，计入报告误差后，一次转弯比两次转弯至少高 $2.33\times10^{-10}$。实际抽样还需另计估计误差。[核差、截断界与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377407282)
+
 ## 周期克莱因条纹上的定向
 
 <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a>
