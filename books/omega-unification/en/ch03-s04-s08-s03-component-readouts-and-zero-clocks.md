@@ -1,0 +1,317 @@
+# Rational Component Readouts and Zero Clocks
+
+<a id="mirror-quarter-native-bridge-observation"></a>
+
+**During a fixed travel time, does recording the quadrant component halfway through change the reunion probability?** `MODEL` Lift the [three-mode coherent junction](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-three-axis-coherent-cut) to a shell on which the bilateral gates execute. Take the 24 signed Hurwitz units as orthogonal quantum basis states, storing station $x$ as $2x$ in the integer register. Let $A$ connect stations whose real inner product vanishes. Its edges stay inside the [three quadrant components](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-path-three-classes). In the six-prime encoding of §38.18, address $1001=7\cdot11\cdot13$ has rotor pair $(\bar H,H)$ and address $30=2\cdot3\cdot5$ gives its inverse. The former acts on the normalized stations by $Vx=\bar Hx\bar H$, with $H=(1+i+j+k)/2$. Intermediate and final rotor products on doubled stations have integral coordinates because the Hurwitz units are closed under multiplication. Since $V^3=I$ and each application advances the component label by one, the 24 sites form eight three-cycles.
+
+Choose a Hamiltonian $\mathsf H=aA+b(V+V^{-1})$ with real $a,b$ and $\hbar=1$. These hopping amplitudes and the detector specify a finite path sum. Start with any state supported in one component. Each class has eight modes. The adjacency $A$ preserves the components and commutes with the isometry $V$, so its evolution leaves component probabilities invariant. Write $B=V+V^{-1}$. Since $B^2=B+2I$, the coefficient of $I$ in $e^{-ibtB}$ is $(e^{-2ibt}+2e^{ibt})/3$, and the coefficients of $V,V^{-1}$ are both $(e^{-2ibt}-e^{ibt})/3$. The three images occupy different components. Each of the other components receives probability $c(t)=4\sin^2(3bt/2)/9$, and the starting component receives $1-2c(t)$, independently of the internal preparation.
+
+`ARGUED` For $b\ne0$ read the component at $T=2\pi/(3|b|)$. With only the terminal detector the return probability is one. Add a projective component measurement at $T/2$ and discard its outcome. The halfway probabilities are $(1,4,4)/9$ in starting-component-first order. Every conditional state is supported in a single component, so the same transition law applies to the second half. The final return probability is $(1^2+4^2+4^2)/81=11/27$, and the others are $8/27$ each. More generally, over any total time $s$, measure after each of $n$ equal intervals, giving $n-1$ intermediate records and one final readout. The final return probability is
+
+$$
+P_n(s)=\frac{1+2\big[(1+2\cos(3bs/n))/3\big]^n}{3}.
+$$
+
+The single-interval transition matrix has eigenvalue one on constant vectors and $(1+2\cos(3bs/n))/3$ on the zero-sum subspace. At fixed $s$ this gives $1-P_n(s)=2b^2s^2/n+O(n^{-2})$. Observation here means a projective component record. It can preserve coherence among the eight stations within a component. The terminal fraction $11/27$ alone is also compatible with [other mechanisms of coherence loss](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-three-axis-record-tomography).
+
+<a id="mirror-quarter-native-zero-clock-three-returns"></a>
+
+**Can a single time setting distinguish an intermediate observation from an ordinate redraw?** `MODEL` In the [bilateral gate component experiment](#mirror-quarter-native-bridge-observation), calibrate two equal durations $t$ and hopping amplitude $b=\gamma$. Draw from the width-one signed Poisson zero law independently on each trial and independently of the initial state and component measurement, keeping the preparation mechanism fixed. Write $F(u)=\mathbb E\cos(u\gamma)$, with total weight $2/((1+\gamma^2)Z)$ for each positive ordinate and its negative partner, counting multiplicities. The frozen classical RH declaration places the nontrivial zeros at real part $1/2$. The ordinates are their actual imaginary parts. Using an ordinate as a hopping amplitude is an additional preparation. Record whether the final component equals the initial one. [Frozen declaration](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18)
+
+Put $f=F(3t),g=F(6t)$. Keeping one draw across both intervals and observing only at the end gives return probability $P_0=(5+4g)/9$. With a projective component measurement halfway through and its result discarded, each interval has transition eigenvalue $\lambda=(1+2\cos(3\gamma t))/3$ on the zero-sum subspace. Retaining the same ordinate gives $P_1=(1+2\mathbb E\lambda^2)/3$. Independently redrawing the second ordinate gives $P_2=(1+2(\mathbb E\lambda)^2)/3$. Consequently
+$$
+ P_0-P_1=\frac8{27}(g-f),\qquad
+ P_1-P_2=\frac8{27}\operatorname{Var}(\cos(3\gamma t)).
+$$
+The second difference measures spectral correlation across the two projected intervals. The first compares the effect of a component measurement for a retained spectral draw. Its sign depends on the duration.
+
+`CERT` Set $t=\log(2)/3$. Enclose the [first 10142 tabulated positive heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) within $3\cdot10^{-9}$ of their entries and sum $Z_n=\sum w_\gamma$, $S_n(u)=\sum w_\gamma\cos(u\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. The paired product for $\xi$ gives the total mass $Z=\xi'(3/2)/\xi(3/2)$. Interval evaluation of the logarithmic derivative of $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$ gives $0.04613592806046257535<Z<0.04613592806046257537$. At each argument the omitted numerator has magnitude at most this upper endpoint minus $\inf Z_n$. Divide the resulting numerator intervals by this same enclosure of $Z$ and substitute in the return probabilities to obtain
+$$
+ 0.53241<P_0<0.53777,\quad 0.43449<P_1<0.44042,\quad 0.33742<P_2<0.33846.
+$$
+At this one time setting, every pair of population return intervals is separated by more than $0.09198$. If the observed frequency differs from its true probability by less than $0.0459$, choosing the nearest interval identifies the preparation. Under ideal projection and independent repetitions, 880 return bits suffice for error probability below $5\%$, since $2\exp(-2\cdot880\cdot0.0459^2)<0.05$. This is a sufficient sample budget. [Complete spectral mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
+
+<a id="mirror-quarter-bridge-mixture-two-times"></a>
+
+**How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
+$$
+ P_{0q}=(5+4g)/9,\quad P_{1q}=(15+8f+4g)/27,\quad P_{2q}=(9+2(1+2f)^2)/27 .
+$$
+At one duration the reading leaves a free direction in the interior of the two-dimensional weight simplex. At two durations set $a_q=P_{0q}-P_{2q}$, $b_q=P_{1q}-P_{2q}$ and subtract the redraw reference from each measured return rate $y_q$ to obtain $z_q=y_q-P_{2q}$. Write the two rows $(a_q,b_q)$ as $(a,b),(c,d)$ and the corresponding centered readings as $z,z'$. For $D=ad-bc\ne0$ the inverse is
+$$
+ \widehat w_0=(dz-bz')/D,\quad \widehat w_1=(az'-cz)/D,\quad
+ \widehat w_2=1-\widehat w_0-\widehat w_1.
+$$
+With exact spectral calibration and absolute error at most $\delta$ in each return rate, every weight has error at most $K\delta$. The exact maximum-norm gain of this linear error map is $K=\max\{|d|+|b|,|c|+|a|,|c-d|+|a-b|\}/|D|$, including the third weight obtained by normalization.
+
+`CERT` Fix the first setting at $q=2$. For the complete width-one spectrum, choosing $q=3$ for the second row gives $-0.00772<D<-0.00296$ and $54.24<K<150.04$. Choosing $q=121=11^2$ gives second-row pure return rates in $(0.47437,0.48007)$, $(0.59452,0.60031)$ and $(0.48814,0.49382)$, respectively, with $0.02074<D<0.02402$ and $K<10.88$. Both settings independently sample the same mechanism mixture. The first duration separates the three pure mechanisms, and the second supplies the extra row needed to identify their fractions.
+
+For replication, use the first 10142 positive heights with radius $3\cdot10^{-9}$ in the cosine numerators of $F$ and apply the preceding omitted-mass bound to each numerator. Evaluate $a_q=(4+12g-8f-8f^2)/27$, $b_q=(4+4g-8f^2)/27$ and $a_q-b_q=8(g-f)/27$ directly before enclosing the determinant and $K$. If only this prefix normalized on itself is used to calibrate the $(2,121)$ templates, its inverse gain is below $9.765$. Enclosing the differences between all six prefix and full-spectrum pure probabilities gives an absolute discrepancy below $0.00331$ for each. Nonnegative mixing carries that same bound to each return rate. Using the prefix inverse on full-spectrum data therefore gives weight errors at most $9.765(\delta+0.00331)$. The first term accounts for measurement error and the second for the finite calibration table. [Height table and full-spectrum tail bound](#mirror-quarter-native-zero-clock-three-returns)
+
+<a id="mirror-native-bridge-signed-revival"></a>
+
+**Can the endpoint distinguish two evolutions that agree on every sequence of component records?** `MODEL` Compare two actions on the [24 signed stations](#mirror-quarter-native-bridge-observation). The bilateral gate $Vx=\bar Hx\bar H$ satisfies $V^3=I$. Left multiplication $Sx=Hx$ satisfies $S^3=P$, where $P|x\rangle=|-x\rangle$ interchanges antipodes. Both advance the component label by one. For $Z=V,S$ choose the Hamiltonian $aA+b(Z+Z^{-1})$. Start within one component and initially allow only projective component readings.
+
+`ARGUED` The antipode $P$ commutes with the component projections and both evolutions. On its even subspace, $S$ satisfies the same three-cycle identity as $V$. On the odd subspace, use $-S$, whose cube is again $I$, reversing the sign of the coupling $b$. Each component probability depends on $\sin^2(3bt/2)$ and component detection makes the cross terms between parity sectors vanish from the probabilities. Conditional on any recorded label the new state is again supported in one component. Thus the two evolutions agree on the joint distribution of component records at every prescribed sequence of reading times.
+
+Now resolve the signed station at the endpoint. Take $a=0$, $b>0$, and evolve coherently for $\tau=2\pi/(3b)$. Set $\Pi_\pm=(I\pm P)/2$ and $\omega=e^{2\pi i/3}$. The bilateral gate evolves as $\omega I$, whereas left multiplication evolves as $\omega\Pi_++\bar\omega\Pi_-$. With input $|1\rangle$ the probability at $|-1\rangle$ is zero in the former experiment and $|\omega-\bar\omega|^2/4=3/4$ in the latter. The optimal one-use error with equal priors is $(2-\sqrt3)/4$. Indeed, the least possible absolute output overlap is $1/2$, attained by equal weights in the parity sectors, followed by the binary pure-state Helstrom measurement.
+
+Two parallel uses can distinguish the evolutions perfectly. Write $|\pm\rangle=(|1\rangle\pm|-1\rangle)/\sqrt2$ and prepare $(|++\rangle+|+-\rangle+|--\rangle)/\sqrt3$. Both probes are localized in the same initial component. Up to a common phase, the relative phases on the three terms are $1,\omega,\omega^2$, so the output states are orthogonal. This test preserves coherence between antipodes and uses a joint terminal measurement.
+
+<a id="mirror-quarter-zero-clock-frequent-observation"></a>
+
+**With increasingly frequent component readings at fixed duration, do both zero clocks return to the starting component?** `MODEL` Use the [bilateral gate and zero clock](#mirror-quarter-native-zero-clock-three-returns) for a total duration $s\ne0$. Divide it into $n$ equal intervals and projectively read the component after each. Assign each positive ordinate and its negative partner combined probability $2/[Z(1+\gamma^2)]$, counting multiplicity, with $Z$ the sum of the unnormalized pair weights. Write $\lambda(x)=(1+2\cos x)/3$. For a given ordinate the transition matrix has eigenvalue $\lambda(3s\gamma/n)$ on the zero-sum subspace. Retaining one draw throughout and drawing independently on each interval give respective return probabilities
+
+$$
+P_{\rm keep}=\tfrac13+\tfrac23\mathbb E[\lambda(3s\gamma/n)^n],\qquad
+P_{\rm draw}=\tfrac13+\tfrac23[\mathbb E\lambda(3s\gamma/n)]^n.
+$$
+
+`ARGUED` For the complete spectrum, retaining the ordinate gives $P_{\rm keep}\to1$, while independent redraws give $P_{\rm draw}\to1/3$. At fixed $s$ the rates are
+$$
+1-P_{\rm keep}\sim\frac{|s|}{Z\sqrt{3\pi}}\frac{\log n}{\sqrt n},
+\qquad P_{\rm draw}-\tfrac13=n^{-|s|/Z+o(1)}.
+$$
+
+For the first formula set $L=\sqrt n$. The [positive ordinate count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives $N(T)\sim T\log T/(2\pi)$. On compact intervals $0<\varepsilon\le y\le R$, the measures $(L/\log L)\Pr(|\gamma|/L\in dy)$ converge weakly to $dy/(\pi Z y^2)$. At $y=|\gamma|/L$ the kernel $1-\lambda(3sy/L)^n$ converges locally uniformly to $1-e^{-3s^2y^2}$. The difference-of-powers identity and $|\lambda|\le1$ bound it globally by $\min(2,3s^2y^2)$. Partial summation with the same count bounds its two scaled tails by $O_s(\varepsilon)$ and $O((1+\log R)/R)$ respectively. Passing to the limit and using $\int_0^\infty(1-e^{-3s^2y^2})\,dy/y^2=|s|\sqrt{3\pi}$ gives the first rate. For independent draws, the same count applied to the central cosine kernel gives $1-\mathbb E\cos(u\gamma)\sim |u|\log(1/|u|)/(2Z)$, using $\int_0^\infty(1-\cos y)\,dy/y^2=\pi/2$. Substitute $u=3s/n$ and take the $n$th power. The measurement protocol is common to both experiments. Their different limits arise from the correlation of the ordinate across intervals.
+
+<a id="mirror-quarter-zero-clock-memory-scale"></a>
+
+**As readings become more frequent, for how many intervals must the clock retain one zero draw to leave a trace at reunion?** `MODEL` Keep the [component detector at every interval](#mirror-quarter-zero-clock-frequent-observation), the complete paired spectrum, and the fixed nonzero total duration $s$. Use one ordinate for each block of $k$ intervals, independently redrawing between blocks, with $k\mid n$. Put $\theta_{n,k}=\mathbb E[\lambda(3s\gamma/n)^k]$. Multiplication of the $n/k$ block transfer matrices on the zero-sum subspace gives return probability $(1+2\theta_{n,k}^{\,n/k})/3$.
+
+`ARGUED` Write $C_s=|s|\sqrt{3/\pi}/Z$. When $k/(\log n)^2$ tends to zero, a positive finite $v$, or infinity, the return probability tends respectively to
+$$
+\frac13,\qquad \frac{1+2e^{-C_s/\sqrt v}}3,\qquad 1 .
+$$
+At a common observation frequency and total travel time, changing how many intervals share the sampled ordinate suffices to produce these three limits.
+
+For $k\to\infty$ take $L=n/\sqrt k$. Writing the ordinate as $Ly$ gives single-block kernel $1-\lambda(3sy/\sqrt k)^k$. It converges locally uniformly to $1-e^{-3s^2y^2}$ and is bounded by $\min(2,3s^2y^2)$. The scaled count and tail bounds in the preceding experiment give $1-\theta_{n,k}\sim C_s\log(L)/L$. This deficit tends to zero. Raising the eigenvalue to the $n/k$ power gives leading logarithm $-C_s\log(n/\sqrt k)/\sqrt k$. At the critical scale $\log(n/\sqrt k)\sim\log n$. For fixed $k=K$, let $S_K$ be the sum of $K$ independent uniform draws from $\{-1,0,1\}$. Then $\lambda(x)^K=\mathbb E\cos(xS_K)$. Substituting the central cosine cusp gives $1-\theta_{n,K}\sim3|s|\mathbb E|S_K|\log n/(2Zn)$. Since $\mathbb E|S_K|>0$, bounded block lengths also yield the first limit.
+
+<a id="mirror-quarter-zero-clock-height-scale"></a>
+
+**Why can an independently redrawn finite zero table and the full spectrum give different return probabilities?** `MODEL` In the [frequent component detector](#mirror-quarter-zero-clock-frequent-observation), draw independently on every interval from the pairs with $0<\gamma\le H$, normalizing by their own weight sum $Z_H$. Denote this expectation by $\mathbb E_H$ and put $m_{n,H}=\mathbb E_H\lambda(3s\gamma/n)$. The terminal return probability is $(1+2m_{n,H}^{\,n})/3$ at fixed total duration $s\ne0$.
+
+`ARGUED` Increase both the number of readings $n$ and the height cutoff $H$. If $H\log H/n\to v$ for $0\le v\le\infty$, then
+$$
+P_{n,H}\ \longrightarrow\ \frac{1+2\exp[-3s^2 v/(\pi Z)]}{3}.
+$$
+The exponential factor vanishes at the infinite endpoint. The critical height is of order $n/\log n$. Holding a nonempty catalogue fixed gives return probability tending to one.
+
+Indeed, $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$ gives $\mathbb E_H\gamma^2=2N(H)/Z_H-1\sim H\log H/(\pi Z)$. When $H=o(n)$, the quadratic cosine expansion is uniform over the catalogue, so $n(1-m_{n,H})\sim3s^2\mathbb E_H\gamma^2/n$. This proves the finite-$v$ limits. If $H\log H/n\to\infty$, keep only nonnegative losses at heights below $h=\min(H,n/\sqrt{\log n})$. Here $h=o(n)$ and $h\log h/n\to\infty$, so this contribution alone forces $n(1-m_{n,H})\to\infty$. Also $m_{n,H}\to1$ by first keeping a fixed low-frequency catalogue and bounding the full spectral tail above it. Hence $m_{n,H}^{\,n}\to0$. The calculation assumes an independent redraw after every component projection and makes detector bandwidth and observation frequency separately adjustable in the experiment.
+
+<a id="mirror-quarter-class-finite-resolution"></a>
+
+**Can an angular reading of finite precision resolve the three rational quadrant components?** `ARGUED` Calibrate angles from $p=1$. In the [rational quadrant graph](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components), $K$ consists of stations with odd reduced common denominator. Each of the other two classes has denominator $2\bmod4$. Suppose the endpoint height is at most $B\ge2$, and let $T$ be the largest integer at most $B$ equal to two modulo four. The least angular distance from $1$ to either other component is exactly
+$$
+\arccos(1-1/T).
+$$
+Indeed, for any such endpoint $q=(a,x,y,z)/D$ one has $a\le D-1$, hence $\langle1,q\rangle\le1-1/T$. For each $D\equiv2\bmod4$, the number $2D-1\equiv3\bmod8$ is the sum of three odd squares. Use these three coordinates in $q=(D-1,x,y,z)/D$. Its norm is one and the first coordinate guarantees the reduced denominator. Quaternion conjugation interchanges the two nontrivial classes while preserving the scalar part. Taking $D=T$ proves attainment in each class. At $B=14$, for instance, $(13,5,1,1)/14$ and its conjugate attain the bound. [Formal proof of the three-square representation](https://isa-afp.org/entries/Three_Squares.html)
+
+Without a denominator bound the exact discrete label cannot be read by a continuous function of direction. In the stereographic chart $((1-\lVert t\rVert^2),2t)/(1+\lVert t\rVert^2)$ use rational triples $t=(2u,2v,2w)/m$ with odd positive $m$. Their images have odd common denominator. Such triples are dense in $\mathbb R^3$, so $K$ is dense in the real unit sphere. Left multiplication by $H$ or $H^2$ makes each other component dense as well. A real scalar that is constant on every rational quadrant edge and extends continuously to the real sphere is constant on a dense component, hence everywhere. An experiment comparing two uncertain directions must also account for the angular errors on both readings.
+
+<a id="mirror-quarter-class-two-station-distance"></a>
+
+**When both rational stations can move, how close can two different quadrant components come?** `ARGUED` Write $C_0=K,C_1=HK,C_2=H^2K$. Fix $j\ne k$ and prescribe odd parts $d,e$ for the two common denominators. The denominator equals its odd part in $C_0$ and twice its odd part in $C_1,C_2$. For $p\in C_j,q\in C_k$ the least squared chord is exactly $1/(de)$. Indeed, $r=\bar p q$ has nontrivial class, so its reduced denominator has precisely one factor of two and its odd part divides $de$. Thus $\operatorname{Re}r<1$ and $1-\operatorname{Re}r\ge1/(2de)$. The squared chord is twice this difference.
+
+For attainment put $M=2de$ and choose odd $x,y,z$ with $x^2+y^2+z^2=2M-1$ as in the [fixed-station construction](#mirror-quarter-class-finite-resolution). Use $r=(M-1,x,y,z)/M$, conjugating if necessary to put it in $C_{k-j}$ with subscripts modulo three. In the Hurwitz order $R=\mathbb Z^4\cup(\mathbb Z+1/2)^4$ the quaternion $\alpha=de\,r$ has norm $N(\alpha)=(de)^2$. Every odd prime $\ell\mid de$ fails to divide $\alpha$ because its doubled scalar coordinate $M-1$ is coprime to $\ell$.
+
+We can write $\alpha=\beta\delta$ in $R$ with $N(\beta)=d^2$ and $N(\delta)=e^2$. To see this, the order admits Euclidean division for its norm. Rounding four quotient coordinates to integers leaves squared error at most one, and equality means that the quotient itself lies on the half-integer lattice and can be taken exactly. For $\ell\mid N(a)$ with $a\notin\ell R$, the right ideal $aR+\ell R=gR$ gives a common left divisor with $N(g)\mid\ell^2$. If $N(g)=1$, a relation $au+\ell v=1$ contradicts reduction of its norms modulo $\ell$. If $N(g)=\ell^2$, then $\ell$ is $g$ times a unit and $a\in\ell R$. Hence $N(g)=\ell$. Strip a left divisor for each prime factor of $d^2$ with multiplicity. Divisibility of a remaining factor by the central $\ell$ would imply divisibility of $\alpha$. This also handles common prime factors of $d$ and $e$.
+
+Take $p_0=\bar\beta/d$ and $q_0=\delta/e$. Their relative element is $r$. Left multiplication by the same power of $H$ puts the endpoints into $C_j,C_k$. The odd parts of their heights divide $d,e$ respectively. The reduced relative scalar $(M-1)/M$ forces both divisibilities to be equalities. This proves attainment with precisely the prescribed heights.
+
+If both heights are at most $B\ge2$, let $O$ be the greatest odd integer at most $B$ and $T$ the greatest integer at most $B$ equal to two modulo four. The minimum chord from $C_0$ to either other class is $\sqrt{2/(OT)}$, and between the two nontrivial classes it is $2/T$. At $B=14$, for example, $(12,5,0,0)/13$ and $(13,5,1,1)/14$ have squared chord $1/91$. Reversing the third coordinate of the latter station gives two height-14 stations with squared chord $1/49$. With both stations free, the minimum distance decreases on the scale $1/B$. The fixed calibration at $1$ instead has scale $1/\sqrt B$.
+
+<a id="mirror-quarter-zero-clock-joint-resolution"></a>
+
+**Both a narrower spectrum and reusing an ordinate across intervals can raise the return rate. How can frequent component observations distinguish them?** `MODEL` Vary the [detector height](#mirror-quarter-zero-clock-height-scale) and the [number of intervals sharing an ordinate](#mirror-quarter-zero-clock-memory-scale) together. Divide the total duration $s$ into $n$ intervals. Read the component after each interval, drawing independently from the spectrum through height $H$ once per block of $k$ intervals, with $k\mid n$. Consider $k\sim v(\log n)^2$ and $H\sim c\,n/\log n$ for positive finite $c,v$. For limiting return probability $P(s)$ the negative logarithm of the contrast is
+$$
+D(s)=-\log\frac{3P(s)-1}{2}
+=\frac{I_s(c\sqrt v)}{\pi Z\sqrt v},\qquad
+I_s(b)=\int_0^b\frac{1-e^{-3s^2y^2}}{y^2}\,dy.
+$$
+
+`ARGUED` In the block calculation put $L=n/\sqrt k$ and truncate at $y=H/L\to c\sqrt v$. The limiting scaled zero count has a continuous density, so the cutoff carries no atom, and $Z_H\to Z$. The single-block loss is asymptotic to $(\log L/L)I_s(c\sqrt v)/(\pi Z)$. Multiplying by $n/k$ gives the formula. At fixed $v$, letting $c$ increase without bound yields integral $|s|\sqrt{3\pi}$. At fixed $c$, letting $v\downarrow0$ gives $D(s)\to3cs^2/(\pi Z)$, recovering the two individual limits.
+
+With known $Z$, two distinct nonzero absolute durations determine $c,v$. Take $0<s_1<s_2$ and measure $D(s_2)/D(s_1)=I_{s_2}(b)/I_{s_1}(b)$ at $b=c\sqrt v$. For $a_i=3s_i^2$, the function $(1-e^{-a_2z})/(1-e^{-a_1z})$ decreases strictly for $z>0$ since its logarithmic derivative is $a_2/(e^{a_2z}-1)-a_1/(e^{a_1z}-1)<0$. The ratio of integrals is a positive weighted average of the integrand ratio on $(0,b)$. It decreases strictly in $b$, with endpoint values $(s_2/s_1)^2$ and $s_2/s_1$. An interior measured ratio therefore fixes $b$ uniquely. Recover $\sqrt v=I_{s_1}(b)/(\pi ZD(s_1))$ and then $c=b/\sqrt v$. This inversion uses calibrated limiting return probabilities.
+
+<a id="mirror-quarter-zero-clock-calibration-corners"></a>
+
+**With unknown visibility, which prime-power readings distinguish what happened halfway?** `MODEL` Assign weights $w_0,w_1,w_2$ summing to one to the [three zero-clock preparations](#mirror-quarter-native-zero-clock-three-returns) in the order coherent retention, midpoint measurement with retention, and midpoint measurement with redraw. Scan $x=3t$, where $t$ is the duration of either half. The instrument reports $Y(x)=V\sum_iw_iP_i(x)+g(x)$ with fixed unknown visibility $V>0$ and continuously differentiable background $g$. Write $\Delta(x)$ for its right derivative minus its left derivative. At $x=\log m$ the explicit formula gives a jump $J_m=\Lambda(m)/(Z\sqrt m)$ for $F'$. [Full-spectrum prime-power slopes](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` Put $C_i=Vw_i$ and $L=\log2$. At $L/2$ only $F(2x)$ has a corner. At $\log p$ for $p=2,4$, the slopes of $F(x)$ and $F(2x)$ jump by $J_p$ and $2J_{p^2}$ respectively. The background derivative is continuous. Hence
+$$
+A=\frac{27\Delta(L/2)}{8J_2}=3C_0+C_1,\qquad
+B_p=\frac{27\Delta(\log p)}{8J_p}-\frac{J_{p^2}}{J_p}A
+=C_1+[1+2F(\log p)]C_2.
+$$
+Subtracting the two $B$ readings yields $C_2=(B_2-B_4)/(2[F(L)-F(2L)])$. Back-substitution gives $C_1=B_2-[1+2F(L)]C_2$, $C_0=(A-C_1)/3$, $V=\sum_i C_i$, and $w_i=C_i/V$. The calibrated bounds give $0.31648<F(2L)-F(L)<0.34252$. The inversion includes mixtures with a vanishing weight. If $V$ is known, the first two scan positions suffice and $C_2=(3V-A-2B_2)/(1-4F(L))$. [Paired-zero cosine enclosures](#mirror-quarter-native-zero-clock-three-returns)
+
+Every fixed finite zero catalogue gives a smooth cosine polynomial. These jumps belong to the full-spectrum population curve. When estimating a corner by a centered difference at half-width $h$, absolute errors $\epsilon$ in the sampled values contribute at most $4\epsilon/h$. Bounding the remaining bias also requires one-sided curvature bounds and control of how much the background derivative varies across the window.
+
+<a id="mirror-quarter-class-local-resolution"></a>
+
+**Can restricting the apparatus to a particular neighborhood of real directions improve its worst intercomponent separation?** `ARGUED` Fix a nonempty open set $U$ on the real station sphere. Require both endpoints to lie in $U$, with common height cap $B$. The leading constant of the [global minimum chord](#mirror-quarter-class-two-station-distance) remains attainable in this window. The local minimum between $C_0$ and either nontrivial class is $\sqrt2/B+O_U(B^{-3/2})$. Between the two nontrivial classes it is $2/B+O_U(B^{-3/2})$.
+
+For positive odd $n$ put $D=(n^2+1)/2$ and take
+$$
+p=(D-1,n,0,0)/D,\qquad q_\pm=(D,n,\pm1,1)/(D+1).
+$$
+The three points occupy the three classes and approach $1$. Lift a primitive station $A/E$ to $X=(E,A)$. The bilinear form $\ell(X,Y)=E_XE_Y-A_X\cdot A_Y$ gives squared chord $2\ell(X,Y)/(E_XE_Y)$. The pairings from $p$ to either other station equal one, and the pairing between the remaining stations equals two.
+
+Choose a rational direction in $U$ with primitive lift $u$. Write $P=(1,1,0,0,0)$ for the reference lift. If the direction of $P$ already lies in $U$, use the three points directly. Otherwise choose a nonzero integral $w=(0,\mathbf w)$ with $\ell(w,u)=0$ and put $d=-\ell(w,w)>0$. For $m\in4\mathbb Z$ set
+$$
+S_m X=X+m[\ell(X,u)w-\ell(X,w)u]+\tfrac12m^2d\,\ell(X,u)u .
+$$
+This is the reflection in $w$ followed by the reflection in $w+(md/2)u$ for the bilinear form, so it preserves $\ell$. Both $S_m$ and its inverse $S_{-m}$ are integral and congruent to the identity modulo four. They preserve primitivity, component residues, and the future null cone. Since $\ell(P,u)>0$, the direction of $S_mP$ approaches that of $u$ as $m\to\infty$. Fix an $m$ putting this direction in $U$.
+
+Apply this one map to the three lifts. The three resulting directions all approach the direction of $S_mP$. Their heights have the same positive leading term $a n^2$ with errors $O_U(n)$. Thus for every sufficiently large $B$ one can choose an odd $n$ with all heights in $[B-O_U(\sqrt B),B]$. The pairings remain one, one and two. Substitution in the chord formula yields the claimed upper bound, and the global minimum gives the lower bound. The window is fixed here. The heights needed for the error estimate can depend on that window.
+
+<a id="mirror-quarter-class-coherent-query-count"></a>
+
+**How many spin-gate calls distinguish two calibrated candidate stations?** `MODEL` Represent the noiseless unit quaternions $p,q$ by the standard two-dimensional unitaries. The two candidates are known, and the oracle implements one of them. A global sign leaves a channel invariant, so put $\delta=\arccos|\langle p,q\rangle|\in(0,\pi/2]$. The relative eigenphases can be chosen as $\pm\delta$. Allow coherent probes, noiseless controls and a joint final measurement.
+
+`ARGUED` The least number of calls for perfect discrimination is $N_*=\lceil\pi/(2\delta)\rceil$. Below this threshold the optimal equal-prior error is $(1-\sin(N\delta))/2$. For a single input, even with an auxiliary system, the angle between the two pure outputs is at most $\delta$. Indeed, the relative-gate expectation lies on the segment from $e^{-i\delta}$ to $e^{i\delta}$ and has modulus at least $\cos\delta$. Replace the oracle calls one at a time in any adaptive circuit, purify its measurements, and use the triangle inequality for the projective angle. The output angle is at most $N\delta$. For parallel calls, equal weights on the all-positive and all-negative eigenvectors attain overlap $\cos(N\delta)$. At the threshold $\pi/2\le N_*\delta<\pi$, with a single call when $\delta=\pi/2$. Averaging the two extreme eigenphases now gives a nonpositive real value. The middle phase for even $N_*$ is zero, and the middle pair for odd $N_*$ is $\pm\delta$, giving a nonnegative real average. Mixing the eigenvector weights can therefore make the overlap zero.
+
+For [cross-component candidates of height at most $B$](#mirror-quarter-class-two-station-distance), let $O$ be the greatest odd integer under the cap and $T$ the greatest integer under the cap equal to two modulo four. Replacing a station by its antipode preserves its class and height. Thus the least projective angle is $\delta_B=\arccos(1-1/(OT))$. The worst calibrated binary problem requires $\lceil\pi/(2\delta_B)\rceil\sim\pi B/(2\sqrt2)$ calls for perfect discrimination. At $B=14$ one has $\cos\delta_B=181/182$, and 15 coherent calls suffice. If each probe is prepared independently in an optimal single-use pure state, the overlap of the $N$ outputs is $(181/182)^N$. Even with a joint terminal measurement this requires 151 calls to reach an equal-prior error of $5\%$. These budgets apply to a specified pair of candidates.
+
+<a id="mirror-quarter-hopf-axis-parity"></a>
+
+**If the fiber phase is discarded and only the image of $i$ is read, does the quadrant component survive?** `ARGUED` For a signed rational unit quaternion $q$, observe $v=q i\bar q$. Reduce the common positive denominator of the pure unit $v=(A i+B j+C k)/D$. Then $D$ is odd and exactly one of $A,B,C$ is odd. Indeed, three squares including an odd square cannot sum to zero modulo four. With odd denominator, the unit norm then forces exactly one odd numerator. Its position on $i,j,k$ identifies the [three quadrant components](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-rational-quarter-components) of $q$ as $K,HK,H^2K$ respectively. For $q\in K$ the quaternion reduces to a coordinate unit modulo two and conjugation fixes $i\bmod2$. Left multiplication by $H=(1+i+j+k)/2$ cycles the output coordinates $i\to j\to k\to i$. Reversing the direction leaves the test invariant. This reading uses exact rational coordinates.
+
+Which directions can the apparatus reach? Write $v=x i+y j+z k$. For $v\ne-i$, set $g=(1-v i)/2$. Then $g i=v g$ and $N(g)=(1+x)/2$. All nonzero rational solutions of $q i=vq$ are $g c$, where $c$ is a nonzero rational complex number commuting with $i$. A norm-one solution exists precisely when $(1+x)/2$ is a sum of two rational squares, since the group of nonzero Gaussian rational norms is closed under inversion. A positive rational satisfies this test exactly when its valuation at every prime congruent to three modulo four is even, by clearing denominators and applying the integer two-square classification. For $v=-i$ take $q=j$. For example, $v=(i+2j+2k)/3$ is a rational unit direction, but $(1+x)/2=2/3$ has odd valuation at three, excluding a rational unit lift from $i$. [Frozen classification of sums of two squares](lean:D5/S3/PrimeForms/SumTwoSquaresClassification.eq_sq_add_sq_iff_even_factorization)
+
+<a id="mirror-quarter-hopf-dark-zero-budget"></a>
+
+**How many dark-port trials resolve a small change in the Hopf axis?** `MODEL` Take the reference spinor $1$ and an alternative $q=(D-1+b i+j+k)/D$ with $D=(b^2+3)/2$ and odd positive $b$. Its norm is one. Measuring the qubit with Bloch direction $v=q i\bar q$ along $i$ gives dark probability $u=(1-v\cdot i)/2=2/D^2$. A second apparatus uses a separately calibrated delay input, zero for the reference and $u$ for the alternative. On each independent trial it redraws a signed ordinate from its specified width-one Poisson spectrum. Its dark probability is $P=(1-F(u))/2$, with cosine mean $F$. In either experiment the ideal reference always gives a bright outcome. With equal prior probabilities the optimal decision selects the alternative as soon as a dark outcome occurs. For dark probability $p>0$ the mean error after $m$ fixed trials is $(1-p)^m/2$. [Single-axis observation](#mirror-quarter-hopf-axis-parity)
+
+`CERT` The table gives the minimum number of trials for mean error at most $5\%$, or an inclusive enclosure for that minimum. The catalogue normalizes the first 10,142 zero pairs on their own.
+
+| Preparation | Direct axis | Catalogue delay | Full-spectrum delay |
+|---|---:|---:|---:|
+| $b=5$, $D=14$, $u=1/98$ | 225 | 13 | 12 |
+| $b=49$, $D=1202$, $u=1/722402$ | 1,663,391 | 10,869,425 | 25,263–25,451 |
+
+Enclose each listed positive ordinate to radius $3\cdot10^{-9}$, sum $w_\gamma\sin^2(\gamma u/2)$ with $w_\gamma=2/(1+\gamma^2)$ and divide by the prefix mass. For the full spectrum use the endpoint calibration at $S=1/8$ and the existing positive Green kernel. Writing $C=\cosh S$, the same elementary bounds on its regular source $f$ give
+$$
+-1.84<-2\cosh(S/2)+\frac1{4C}-\frac{7SC}{12}
+\le f(x)\le-2+\frac{e^{S/2}}4+\frac{SC}{12}<-1.72 .
+$$
+The kernel integral therefore lies between $-1.84J$ and $-1.72J$, where $J$ is its integral against one. Substitution bounds the full dark probability in $(0.1755479,0.1775390)$ and $(0.00009047057,0.00009114311)$ respectively. Apply $\lceil\log10/[-\log(1-p)]\rceil$ before rounding probability endpoints for display. [Green kernel and endpoint calibration](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-hurwitz-pell-full-spectrum-sample-bracket)
+
+`ARGUED` Could a fixed detector produce this gain from a single unknown output qubit alone? Let $E$ be its dark-outcome effect and $\lvert+i\rangle$ the bright reference. Zero dark probability on the reference implies $E\lvert+i\rangle=0$ by positivity. Since $0\le E\le I$, it follows that $E\le I-\lvert+i\rangle\langle+i\rvert$. Thus the maximum dark probability on this qubit is exactly $u$, attained by the direct axis measurement. At $D=14$ the full-spectrum probability exceeds $0.175$ for the same loss $1/98$. Its trial count assumes the extra delay input from the preparation.
+
+<a id="mirror-quarter-hopf-fixed-resolution"></a>
+
+**With the reference rotor fixed at $1$, what angular resolution does a single Hopf axis require?** `ARGUED` Compare the lines through $i$ and $q i\bar q$ for $q=(a+bi+cj+fk)/D$ in either other quadrant component, with reduced denominator $D\le B$ and $B\ge2$. All four numerators are odd. Their acute line angle $\theta$ satisfies
+$$
+\sin^2(\theta/2)=\frac{\min(a^2+b^2,c^2+f^2)}{D^2}.
+$$
+Indeed, the oriented output has dot product $(a^2+b^2-c^2-f^2)/D^2$ with $i$. The numerator of the minimum can equal two, and its next possible value is at least ten.
+
+Let $D_*$ be the largest $D$ under the cap with $D\equiv2\bmod4$ and $D^2-2$ a sum of two integer squares. The least angle is exactly $2\arcsin(\sqrt2/D_*)$. A representation $D^2-2=a^2+b^2$ with $c=f=1$ gives a primitive solution, and conjugation supplies the other component. To check that all numerators of at least ten give a larger angle, use $F_t=2(t^2+t+1)$ for integers $t\ge0$. Then $(F_t-1)^2+(2t+1)^2+2=F_t^2$. If $T$ is the greatest allowed denominator equal to two modulo four and $F_t\le T<F_{t+1}$, then $T\le F_t+4t\le5F_t/3$. Consequently $10/T^2>2/F_t^2$. Every minimizing numerator equals two, and the largest admissible denominator $D_*$ attains the minimum. [Component and two-square tests](#mirror-quarter-hopf-axis-parity)
+
+Since $F_{t+1}-F_t=O(\sqrt{F_t})$, the minimum angle is $\sqrt8/B+O(B^{-3/2})$. At the same fixed reference the [full rotor angle](#mirror-quarter-class-finite-resolution) has scale $B^{-1/2}$. Both readings encode the exact class, while the single-axis projection places different components closer in real angular distance.
+
+<a id="mirror-quarter-hopf-two-station-resolution"></a>
+
+**With both stations free to move, how close can different components come in a single-axis reading?** `ARGUED` In the [single-axis angle formula](#mirror-quarter-hopf-fixed-resolution) use the relative rotor $r=\bar p q=(a+bi+cj+fk)/m$. If $d,e$ are the odd parts of the two heights, then $m\mid M=2de$. All four numerators are odd, so the shorter chord between the two unoriented axes is at least $\sqrt8/M$. With both heights at most $B$, the least axis angle from $C_0$ to either nontrivial class is $(\sqrt8+o(1))/B^2$. Between the two nontrivial classes it is $(2\sqrt8+o(1))/B^2$.
+
+For attainment of the leading terms, choose $b^2+3=4de$. Then $r=(M-1+bi+j+k)/M$ has norm one and angle $2\arcsin(\sqrt2/M)$. Its scalar part has full denominator $M$. The [Hurwitz factor construction](#mirror-quarter-class-two-station-distance) therefore splits it between the prescribed station heights, with conjugation interchanging the nontrivial relative classes. For the pair of nontrivial classes take $d=n^2+n+1,\ e=n^2-n+1,\ b=2n^2+1$. Use the largest $n$ with $2d\le B$. Both heights are $B-O(\sqrt B)$, giving $M\sim B^2/2$.
+
+For an odd-height and an even-height station, take positive odd solutions of $u^2-2v^2=-1$ with $v$ of order $B^{1/6}$. Starting at $(1,1)$, the recurrence $(u,v)\mapsto(3u+4v,2u+3v)$ supplies these at bounded ratios. Since $u,v$ are coprime, $xv-yu=2$ has odd solutions recurring at step $(2u,2v)$. Put
+$$
+d=(x^2+3u^2)/4,\qquad e=(y^2+3v^2)/4,\qquad b=(xy+3uv)/2.
+$$
+Then $4de-b^2=3$ and $d,e$ are odd. Along the progression take the largest positive $x$ keeping both $d,2e$ at most $B$. From $y=(vx-2)/u$ and $u^2=2v^2-1$ the two heights differ by $O(B/v^2+\sqrt B/v+1)$. One step increases each height by $O(v\sqrt B)$, so both are $B-O(B^{2/3})$. This gives $M\sim B^2$. The chord divided by its small angle tends to one, yielding the claimed constants. For example, $p=(6-2j+3k)/7$ and $q=(5+i-j+3k)/6$ give $r=(41+9i+j+k)/42$ with oriented axis dot product $440/441$.
+
+<a id="mirror-quarter-three-label-universal-probe"></a>
+
+**How can a spin oracle report its quadrant component when only its height cap is known and no binary candidate list is supplied?** `MODEL` The oracle implements the same noiseless $SU(2)$ gate on every call. Its quaternion has denominator at most $B\ge2$. A known $B$ permits a finite catalogue, and antipodes share a class. Write $\delta_B$ for the [least projective angle between different components](#mirror-quarter-class-coherent-query-count). Estimate the gate direction and return the class of a nearest catalogue station. An angular error below $r=\delta_B/2$ guarantees a correct class.
+
+`ARGUED` Use $2m$ parallel calls per trial, supplying each integer spin $j=0,\ldots,m$. Choose one copy of each irreducible representation and an auxiliary space of the same dimension $d_j=2j+1$. Let $\Phi_j$ be their normalized maximally entangled state and prepare the equal-amplitude coherent sum over these states. Use a covariant readout with Haar probability measure on $SU(2)$ and seed vector $\sum_j d_j\Phi_j$. Group averaging removes cross terms between distinct spins and gives the identity on each selected representation times its auxiliary space, so this is a normalized measurement on the chosen subspace. The density of the estimated gate relative to the true one is $|\sum_{j=0}^m\chi_j(\theta)|^2/(m+1)$, with character $\chi_j(\theta)=\sin((2j+1)\theta)/\sin\theta$. The radial Haar density is $2\sin^2\theta/\pi$. Folding to projective angle $\delta=\min(\theta,\pi-\theta)$ and summing the odd-frequency sines gives the exact density
+$$
+\frac{4\sin^4((m+1)\delta)}{\pi(m+1)\sin^2\delta},\qquad 0<\delta<\pi/2 .
+$$
+Thus $\Pr(\delta\ge r)\le4\cot r/[\pi(m+1)]$ for every input. Choosing $m+1\ge16\cot r/\pi$ bounds the one-trial error by $1/4$. Taking a majority over $K$ independent trials gives failure probability at most $e^{-K/8}$. For fixed target error $0<\varepsilon<1/2$ the upper query bound grows linearly in $B$. Allowing the error to vary gives $O(B\log(1/\varepsilon))$. Conversely, a three-class test must distinguish the closest known cross-class pair in the catalogue. The adaptive binary angle bound gives an $\Omega(B)$ lower bound at fixed error. These bounds count oracle calls. Enumerating the catalogue and implementing the covariant detector use additional resources.
+
+<a id="mirror-quarter-hopf-rational-orbits"></a>
+
+**When the initial direction of the apparatus changes, which rational slices can one rotor connect?** `ARGUED` For a rational pure unit $w\ne-i$ set $g_w=(1-wi)/2$ and $\sigma(w)=N(g_w)=(1+w_i)/2$. Use $g_{-i}=j$ and $\sigma(-i)=1$. Here $N$ is the sum of the four squared coordinates. Let $L(w)$ be the set of primes congruent to three modulo four at which $\sigma(w)$ has odd valuation. A rational unit $q$ sends input $n$ to $v=q n\bar q$ precisely when $L(n)=L(v)$. Indeed, $g_w i=w g_w$, so all nonzero rational transporters are $g_v z g_n^{-1}$ with $z\in\mathbb Q(i)^\times$. Unit norm requires $\sigma(n)/\sigma(v)$ to be a Gaussian rational norm, which is the [two-square test](#mirror-quarter-hopf-axis-parity). For an existing transporter, the difference of the odd-coordinate positions modulo three gives its component. Each prime-labeled orbit contains all three odd-coordinate positions because $H$ cycles the coordinates.
+
+Every finite subset of the primes congruent to three modulo four occurs. Let $M$ be their product and choose a rational quaternion $a$ with $N(a)=M$ using the four-rational-squares representation. Then $w=a i a^{-1}$ is a rational pure unit, and $g_w^{-1}a$ commutes with $i$. Hence $\sigma(w)$ differs from $M$ by a Gaussian rational norm factor. For example, both $(i+2j+2k)/3$ and $(-i+2j+2k)/3$ have label $\{3\}$. The rational unit $(2+j+2k)/3$ carries the former to the latter. [Frozen four-rational-squares representation](lean:D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint.four_rational_squares)
+
+Matching two nonparallel input-output pairs $(n_1,v_1),(n_2,v_2)$ imposes one more square test. Require equality of their Gram matrices and solve $a n_r=v_r a$ for $r=1,2$ over the rationals. The Gram condition gives a proper real rotation, hence a nonzero real solution. Only real scalars commute with both nonparallel imaginary quaternions, so the solution space is one-dimensional. Rational row reduction gives a nonzero rational generator $a$. A common rational unit lift exists precisely when $N(a)$ is a rational square, giving the two solutions $\pm a/\sqrt{N(a)}$. For instance, $i\mapsto i$ and $j\mapsto(-3j+4k)/5$ are individually attainable and agree on both their Gram matrix and parity shift. Their common generator is $1+2i$ of norm five, excluding a common rational unit rotor.
+
+<a id="mirror-quarter-hopf-two-input-risk"></a>
+
+**With independently prepared spin outputs, how many repetitions can a second perpendicular input save?** `MODEL` Take two known cross-component candidates $p,q$ with equal priors. Each use sends a prescribed positive spin state into the unknown gate. The outputs can be stored for a joint measurement. Write the reduced relative rotor as $r=(a+bi+cj+fk)/m$. For input $+i$ the two pure outputs have squared overlap $F_i=1-(c^2+f^2)/m^2$. For input $+j$ it is $F_j=1-(b^2+f^2)/m^2$. For $N$ independent identical probe units of squared overlap $F$, the optimal equal-prior error is $(1-\sqrt{1-F^N})/2$.
+
+`ARGUED` With only $+i$ inputs the hardest height-capped pair requires $\Theta(B^4)$ output copies at any fixed target error $0<\varepsilon<1/2$. The [two-station single-axis construction](#mirror-quarter-hopf-two-station-resolution) realizes $1-F_i$ of order $B^{-4}$, and every cross-component pair satisfies $c^2+f^2\ge2$ and $m\le B^2$. Now use one independently prepared $+i$ and one $+j$ in each round. The pair has squared overlap $F_iF_j$. Since $|a|\le m-1$,
+$$
+1-F_iF_j\ \ge\ \tfrac12[(1-F_i)+(1-F_j)]
+\ \ge\ \frac{b^2+c^2+f^2}{2m^2}
+\ \ge\ \frac{2m-1}{2m^2}.
+$$
+Thus $O(B^2)$ rounds suffice. Conversely take an [extremizing full-rotor pair](#mirror-quarter-class-two-station-distance) with $a=m-1$ and $m$ of order $B^2$. It satisfies $1-F_iF_j\le(1-F_i)+(1-F_j)\le2(2m-1)/m^2$. The number of two-input rounds is therefore $\Theta(B^2)$, with two gate uses per round. Both scalings use the specified fixed input preparations.
+
+<a id="mirror-quarter-hopf-spectrum-band"></a>
+
+**How much zero-clock bandwidth resolves a small Hopf-axis discrepancy encoded as a delay?** `MODEL` Compare two known preparations against a zero-false-positive baseline. For the [two-station one-axis construction](#mirror-quarter-hopf-two-station-resolution), let $u$ be the loss at the positive-spin reference port. Direct axis measurement gives dark probability $u$. In a second experiment the source independently calibrates this loss as a delay $u$ and sends the [central paired-zero clock](#mirror-quarter-zero-clock-frequent-observation) through a balanced interferometer. The dark probability against zero delay is $p(u)=[1-F(u)]/2$. Redraw the ordinate independently on each trial and assume ideal extinction at zero delay. The optimal equal-prior error in $N$ trials is $(1-p)^N/2$.
+
+`ARGUED` For the full spectrum $p(u)\sim u\log(1/u)/(4Z)$, where $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ counts multiplicities. At a fixed nonempty cutoff, normalized within the catalogue, $p_H(u)\sim u^2\mathbb E_H\gamma^2/4$. With both endpoints movable, realizable losses $u$ have order $B^{-4}$. On this family the trials required at fixed error have orders $\Theta(B^4/\log B)$ for the complete spectral instrument, $\Theta(B^8)$ for a fixed catalogue, and $\Theta(B^4)$ for direct axis measurement.
+
+Now increase the height cutoff as $u\downarrow0$. If $Hu\to0$, the cosine expansion holds uniformly over the catalogue. The moment $\mathbb E_H\gamma^2\sim H\log H/(\pi Z)$ gives $p_H(u)/u\sim uH\log H/(4\pi Z)$. Thus if $uH\log H\to v$, the ratio tends to $v/(4\pi Z)$ in this regime. If instead $Hu$ tends to a positive number or infinity, choose $0<\alpha<\min(1,\liminf Hu)$ and keep only $\alpha/(2u)<\gamma<\alpha/u$. The number of these zeros has order $\log(1/u)/u$, each weight has order $u^2$, and $1-\cos(u\gamma)$ is bounded below by a positive constant. Hence $p_H(u)/u$ tends to infinity. The clock experiment uses a delay supplied by the source, whereas the direct axis instrument receives the spin output.
+
+<a id="mirror-quarter-hopf-fixed-copy-instrument"></a>
+
+**Can spin outputs alone simulate the [zero-clock dark port](#mirror-quarter-hopf-dark-zero-budget) without an additional delay input?** `MODEL` Give the instrument $m$ copies of the same pure spin state. Let $u$ be its squared-overlap loss against the bright reference. Require zero false positives on the reference and an azimuth-independent response. For a single calibrated alternative $u>0$, the maximum dark probability is $1-(1-u)^m$. The dark effect annihilates the all-bright tensor and is bounded by its orthogonal complement projector, which attains the bound. For $0<u<1$, the minimum number of copies for target probability $0<p(u)<1$ is $\lceil\log(1-p(u))/\log(1-u)\rceil$. Randomly retaining a calibrated fraction of the clicks gives the desired probability. The full zero-clock cusp gives $m\sim\log(1/u)/(4Z)$.
+
+`ARGUED` For one instrument operating at unknown $u$, average its effect over the reference-axis azimuth. On the symmetric subspace the measurement becomes diagonal in excitation number. The attainable responses are exactly
+$$
+h(u)=\sum_{k=0}^m e_k{m\choose k}u^k(1-u)^{m-k},\quad
+0\le e_k\le1,\quad e_0=0.
+$$
+Conversely, measure the number $k$ and issue a dark click with probability $e_k$. At fixed $m$, the ratio $h(u)/u$ stays bounded near zero, whereas the complete zero clock has $p(u)/u$ growing as $\log(1/u)$. Thus no fixed copy count reproduces its response exactly along a sequence of positive losses tending to zero.
+
+For a known finite list of distinct $u_1,\dots,u_r\in(0,1)$ with targets $p_j\in(0,1)$, a common instrument can match all entries exactly. Let $\Delta$ be the smallest separation in $\{0,1,u_1,\dots,u_r\}$ and $s=\min_j\min(p_j,1-p_j)$. It suffices that $m\ge(2/\Delta^2)\log(4/s)$. Use disjoint count bins $|k/m-u_j|<\Delta/2$ and let $A_{ij}$ be the probability of bin $j$ under the binomial law at $u_i$. Hoeffding gives $1-A_{ii}\le\eta=2e^{-m\Delta^2/2}\le s/2$, hence $\|I-A\|_\infty\le2\eta$. Assign dark probability zero outside the bins and $c_j$ inside bin $j$. Solving $Ac=p$ gives $\|c-p\|_\infty\le\eta/(1-2\eta)\le s$, so every $c_j$ lies in $[0,1]$. The same instrument matches the full catalogue with zero false positives at the reference.
+
+<a id="mirror-quarter-rest-to-rest-gyro"></a>
+
+**When the travelers stop before changing direction, can torque-free gyroscopes still disagree at an equal-clock reunion?** `MODEL` In the [one-leg and two-leg experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-quarter-equal-clock-onboard-turn), apply longitudinal acceleration along each guided route, reaching rest at every change of direction. In the static spacetime let $e_0$ denote the unit time direction of the stationary observers and $e$ the great-circle tangent for unit spatial arclength. At rapidity $\eta$ the four-velocity and longitudinal comoving axis are
+$$
+U=\cosh\eta\,e_0+\sinh\eta\,e,\qquad
+E=\sinh\eta\,e_0+\cosh\eta\,e.
+$$
+Since $e$ is parallel along the great circle, $\nabla_U U=\dot\eta E$ and $\nabla_U E=\dot\eta U$, with dots denoting proper-time derivatives. Transverse spatial axes parallel along the arc also undergo Fermi–Walker transport. When the leg begins and ends at rest, $E$ agrees with the local spatial tangent at each end. The torque-free gyroscope thus realizes spatial parallel transport between the two rest frames. Changing guides at zero velocity without an angular impulse on the gyroscope lets these rest-to-rest transfers compose.
+
+`ARGUED` An equal-clock schedule exists with finite thrust. On each unit leg accelerate at constant proper acceleration $a$ up to rapidity $\eta>0$, then decelerate with the same magnitude to rest. Taking $a=2(\cosh\eta-1)$ gives length one. The laboratory duration is $\coth(\eta/2)$ and the proper duration is $2\eta/a$. Their difference is
+$$
+d(\eta)=\frac{\sinh\eta-\eta}{\cosh\eta-1}.
+$$
+It increases strictly since the sign of its derivative is that of $\eta-2\tanh(\eta/2)>0$. On each of the two broken-route legs use $\eta=\log2$. Each takes three units of laboratory time with $a=1/2$. On the direct route use the unique rapidity satisfying $d(\eta_*)=2d(\log2)$. It lies between $\log4$ and $\log5$, so the moving time is below $5/3$. Spend the remainder at rest. At $T=6$ both clocks read $8\log2$. All proper acceleration magnitudes stay below $16/5$, velocities are continuous, and accelerations can change discontinuously at switches. The initial axis $j$ arrives at $i$ as $j$ and $-1$ respectively, now comparable in the same rest frame.
+
+<a id="mirror-quarter-equal-clock-thrust-threshold"></a>
+
+**How early can equal proper times be achieved if both routes obey the same thrust cap?** `MODEL` In the [rest-to-rest great-circle experiment](#mirror-quarter-rest-to-rest-gyro), bound the proper acceleration magnitude by $A>0$, travel forward a unit distance on each leg and allow waiting. Put $b=1+4/A$ and $w_A=1/\sqrt b$. For $0<w\le w_A$, let $w$ be the hyperbolic tangent of half the cruise rapidity. A unit leg accelerating at $A$, cruising, and braking at $A$ has laboratory duration and clock loss
+$$
+t(w)=\tfrac12(w^{-1}+bw),\qquad L(w)=bw-(b-1)\operatorname{atanh}w.
+$$
+Write $D=L(w_A)$ and let $w_*$ be the unique solution of $L(w_*)=D/2$ in $(0,w_A)$. The earliest equal-clock reunion is $T_*=w_*^{-1}+bw_*$. For example, at $A=1/2$ the fastest two-leg trip takes $6$ laboratory units. Matching the clock on the single leg requires at least approximately $9.52780$.
+
+`ARGUED` Parametrize a unit leg by arclength $x$. The rapidity obeys $|d\cosh\eta/dx|\le A$ and rest at both ends gives $\cosh\eta(x)\le1+A\min(x,1-x)$. Driving at this envelope minimizes moving time and maximizes clock loss, giving $\sqrt b$ and $D$. To minimize loss at prescribed duration set $g=1/v$. Moving time is $\int g\,dx$, and the loss is $\int h(g)\,dx$ with $h(g)=g-\sqrt{g^2-1}$ strictly convex and decreasing. For a positive multiplier $\lambda$, the pointwise minimum of $h(g)+\lambda g$ occurs at the larger of the reciprocal envelope speed and the constant reciprocal cruise speed. Choose the same multiplier for every leg so that motion uses all the allotted time. This achieves the global minimum. At cruise rapidity $\eta$ the ramps cover total length $2(\cosh\eta-1)/A$, taking laboratory time $2\sinh\eta/A$ and proper time $2\eta/A$. Adding the remaining cruise distance gives the displayed formulas.
+
+At total time $T\ge n\sqrt b$, the minimum clock loss for $n$ legs is $nL(w)$ with $t(w)=T/n$. The maximum is $nD$. Increasing $w$ continuously to $w_A$ and spending the saved time at rest realizes all intermediate losses. The two-leg minimum decreases strictly from $2D$ to zero and first meets the single-leg interval at $D$. At the threshold the single leg takes maximum loss with waiting, and the two legs use identical minimum-loss cruises. At later times both routes may add the same wait.
+
+<a id="mirror-quarter-signed-midpoint-and-two-probes"></a>
+
+**Can the continuation locate an unknown waypoint on the two equal-clock routes?** `MODEL` In the [two-route clock calibration](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes), replace the waypoint $j$ by $m=bj+ck$, with $b^2+c^2=1$. Set the departure pointer to $+i$. From the reunion at $i$ follow each carried pointer through a quadrant. The direct path ends at $-1$ and the broken path at $-m$. Indeed $i$ stays fixed on $1\to m$ and turns from the starting tangent $i$ into $-m$ on $m\to i$. An oriented endpoint reading on the broken route recovers both signed coordinates.
+
+`ARGUED` For an instrument reading only the dot product of the two terminal positions, let $n=i\times m=bk-cj$ and let $a$ be the initial unit pointer. The relative transport is a quarter-turn around $n$, so a continuation through angle $\theta$ gives
+$$
+D_a=\cos^2\theta+\sin^2\theta\,(a\cdot n)^2 .
+$$
+Every such reading agrees for $m$ and $-m$. In a registered $j,k$ plane, two planar probes suffice to recover the unoriented line. Write $n=j\cos\phi+k\sin\phi$. For $\sin\theta\ne0$ set $u_a=2(D_a-\cos^2\theta)/\sin^2\theta-1$. The probes $a=j$ and $q=(3j+4k)/5$ give
+$$
+\cos(2\phi)=u_j,\qquad \sin(2\phi)=(25u_q+7u_j)/24 .
+$$
+A single probe has a reflection ambiguity. A second perpendicular probe only changes the sign of the same doubled-angle cosine. The rational oblique probe measures the missing independent component.
