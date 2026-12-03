@@ -151,6 +151,7 @@
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
       - [零 π S 等时路线的相干符号指针](appendix-g-zero-pis-signed-pointer.md)
+      - [从原生门读数恢复相对旋转](appendix-g-native-relative-rotation.md)
     - [等时路线输运读数的新鲜调用数](appendix-a-holonomy-fresh-calls.md)
     - [首个可见顺序阶与原生槽的最优读数](appendix-a-ordered-mark-native-optimum.md)
     - [TFT 素数相位预算与尖锐自适应风险](appendix-g-tft-phase-information-cost.md)
