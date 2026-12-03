@@ -63,3 +63,25 @@ $$
 更一般地，置 $D=1+p$、$w=D+2\eta\beta$ 与 $\sigma=2\eta A/B-D$。对 $k_H=B^2/(4pD)$ 有 $H^2/k_H=w+2\sigma+\sigma^2/w$。对 $k_Z=(1-m)^2(1-t)^2D/[4(1+mt)^2]$ 有 $Z/k_Z=Q(\beta)/w=a_Zw+b_Z+c_Z/w$，其中 $a_Z,b_Z,c_Z$ 依次是二次式 $Q((w-D)/(2\eta))$ 的二次、一次和常数系数。同一 $H$ 的不同 $w_1,w_2$ 必满足 $w_1w_2=\sigma^2$，其 $Z$ 差为 $k_Z(w_2-w_1)(a_Z-c_Z/\sigma^2)$。已构造的 $0,\beta_2$ 对保证最后因子非零。
 
 因此关于 $w,1/w$ 的两个线性等式可恢复 $\beta$。求 $w$ 时分母为 $c_Z-a_Z\sigma^2\sim36p$，由所构造对的 $w$ 差 $2\eta\beta_2\sim8p$ 得出。用 $k_H\sim1/4$、$k_Z\sim p^2$ 与 $c_Z\sim-1/(4p)$，从 $H^2$ 和 $Z$ 仿射求 $\beta$ 的系数绝对值分别渐近于 $1/(72p^{5/2})$ 和 $1/(72p^{7/2})$。它们量化这两个输入各自的加性读数误差放大。 [输运、时钟与反演复算](../replay/two-coarsenings-clock-and-frame.py)
+
+## 端点与标架联合误差下的原生稳定性 {#ou-corner-near-right-native-stability}
+
+保持登记中段逆动作、常锐原生外段与精确正交首角。在固定 $t$ 下，$r$ 是真实有符号端点重合，$H^2$ 是真实射影标架标量的平方。记 $\rho=r-t$、$D=1+p$ 及 $H_0=A/D$。设 $0<p\le1/2000$、$|\rho|\le p/64$ 与 $|H^2-H_0^2|\le p^2/64$。两外段动作必相同，次角精确正交。中间估计为
+
+$$
+|\beta|\le \frac{|H^2-H_0^2|+5p|\rho|}{p\eta}.
+$$
+
+一般 $r$ 的标量分子增加 $4p\rho/3$，故 $|H^2-H_t(\beta)^2|\le5p|\rho|$，其中 $H_t$ 为 $r=t$ 的连续公式。其分母大于 $9/10$，两个标量的绝对值均小于 $11/10$。在 $r=t$，精确差值分解为
+
+$$
+H_t(\beta)^2-H_0^2=\frac{B^2\beta(\beta-\beta_2)}{D(D+2\eta\beta)}.
+$$
+
+有理式给出 $B^2/[D(D+2\eta\beta)]>(9/10)p$ 与 $399/100<\beta_2/\eta\le4$。若 $\beta/\eta\ge2$，两条读数带推出 $|\beta/\eta-\beta_2/\eta|<[(1+5)/64]/[(9/10)2]$，从而 $31/8<\beta/\eta<33/8$。
+
+原生体对角约束排除后一个区间。同侧不同轴仍使端点比 $t$ 至少低 $t/2-1/8>1/3$，同轴则次角也正交。异侧时记 $t'=t+4\rho/3$、$X=t'-\lambda\beta$ 与 $Y_0^2=1-\beta^2-X^2$。上述带给出 $10p<1-t'^2<13p$、$15p<2t'\lambda\beta<17p$ 及 $(1+\lambda^2)\beta^2<18p$，故 $7p<Y_0^2<30p$。沿用 $\xi,C$，有 $|CY_0|>2.4\eta$，而 $|\xi(X-1)-\eta\beta|<9p$。原生内积 $\widetilde k\cdot d=\xi X+CY_0-\eta\beta$ 将与 $\xi$ 有非零且小于 $1/6$ 的偏差。可取内积值的间隔至少为 $2/3$，故此情形不可能。
+
+因此 $\beta/\eta<2$，即 $|\beta-\beta_2|>(19/10)\eta$。代入分解式得到所示估计，进而有 $|\beta|\le3\eta/32$。在该小区间，同一异侧等式给出 $9p<Y_0^2<14p$，因为交叉项的绝对值以 $4(3/32)p$ 为上界，二次项以 $(1+4p)(3/32)^2p$ 为上界。还有 $|\xi(X-1)-\eta\beta|<3p$ 与 $|CY_0|>2\eta$。末轴内积到 $\xi$ 的距离再次为正且小于 $1/6$，仅余同侧同轴动作，故 $\beta=0$。
+
+若观测端点与标架标量平方为 $\widehat r,\widehat F$，相应误差界为 $\varepsilon_r,\varepsilon_F$，则 $|\widehat r-t|+\varepsilon_r\le p/64$ 与 $|\widehat F-H_0^2|+\varepsilon_F\le p^2/64$ 足以保证假设成立。在同一 RH 标定下，中间估计中的标架平方系数为 $\gamma^3$ 阶，端点系数为 $\gamma$ 阶。主旋转角在名义值的 $O(p)$ 邻域时，由 $H^2=(1+\cos\Theta)/2$，标量平方的变差至多为角误差乘 $p$ 再乘常数，故角度输入的系数亦为 $\gamma$ 阶。 [有理界与稳定性复算](../replay/two-coarsenings-clock-and-frame.py)

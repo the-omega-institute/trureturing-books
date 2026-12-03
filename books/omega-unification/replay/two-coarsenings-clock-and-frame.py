@@ -438,14 +438,87 @@ def verify_uniform_native_bounds():
     assert 12 * p_max < Fraction(1, 10)**2
 
 
+def verify_readout_worst_case_constants():
+    maximum = Fraction(1, 2000)
+    middle_lower = (1 - 3 * maximum) / (1 + 3 * maximum) - maximum / 48
+    assert middle_lower > Fraction(99, 100)
+    assert 12 / (1 + 3 * maximum)**2 - Fraction(1, 24) - maximum / 48**2 > 10
+    assert 12 + Fraction(1, 24) < 13
+    assert 2 * middle_lower * Fraction(199, 100) * Fraction(31, 8) > 15
+    assert (1 + 4 * maximum) * Fraction(33, 8)**2 < 18
+    assert 4 * Fraction(33, 8) < 17
+    assert (6 + Fraction(1, 48) + 2 * Fraction(33, 8)) / 3 + Fraction(33, 8) < 9
+    assert 7 * (Fraction(8, 9) - maximum) > Fraction(12, 5)**2
+    assert Fraction(30, 2000) < (Fraction(1, 6) - 9 * maximum)**2
+    assert 4 * (1 - 2 * maximum) > Fraction(399, 100)
+    assert 4 - Fraction(3, 64) / Fraction(9, 10) - Fraction(1, 100) > Fraction(31, 8)
+    assert 4 + Fraction(3, 64) / Fraction(9, 10) < Fraction(33, 8)
+    assert (1 + 3 * maximum)**2 * (1 + maximum + Fraction(1, 20)) < Fraction(10, 9)
+    small = Fraction(3, 32)
+    assert 10 - 4 * small - (1 + 4 * maximum) * small**2 > 9
+    assert 13 + 4 * small < 14
+    assert (6 + Fraction(1, 48) + 2 * small) / 3 + small < 3
+    assert Fraction(14, 2000) < (Fraction(1, 6) - 3 * maximum)**2
+
+
+def verify_native_readout_stability(height):
+    eta = 1 / (2 * arb(3).sqrt() * height)
+    p = eta**2
+    t = (1 - 3 * p) / (1 + 3 * p)
+    denominator = 1 + p
+    lam = eta * (1 + t)
+    linear = eta - p * lam
+    constant = 1 + p * t
+    nominal = (constant / denominator)**2
+    second_root = 4 * eta * (1 - 2 * p) * (1 + 4 * p - 3 * p**2) / denominator**3
+    signed_projection = (arb(8) / 9 - p).sqrt()
+    for numerator in (-1, 0, 1):
+        endpoint_error = numerator * p / 64
+        bands = (((arb(31) / 8, arb(4), arb(33) / 8), 7, 30),
+                 ((-arb(3) / 32, arb(0), arb(3) / 32), 9, 14))
+        for scales, lower, upper in bands:
+            for scale in scales:
+                corner = scale * eta
+                axis = t + 4 * endpoint_error / 3 - lam * corner
+                remaining = 1 - corner**2 - axis**2
+                assert lower * p < remaining < upper * p
+                for first_sign in (-1, 1):
+                    for last_sign in (-1, 1):
+                        dot_error = (
+                            first_sign * (axis - 1) / 3
+                            + last_sign * signed_projection * remaining.sqrt()
+                            - eta * corner
+                        )
+                        assert 2 * eta < abs(dot_error) < arb(1) / 6
+
+        endpoint_error /= 16
+        for numerator in (-2, -1, 1, 2):
+            corner = numerator * eta / 1000
+            shifted = denominator + 2 * eta * corner
+            reference_frame = (constant + linear * corner)**2 / (denominator * shifted)
+            frame_square = (constant + 4 * p * endpoint_error / 3 + linear * corner)**2 / (
+                denominator * shifted
+            )
+            factor = linear**2 * corner * (corner - second_root) / (denominator * shifted)
+            assert (reference_frame - nominal).overlaps(factor)
+            assert abs(frame_square - nominal) < p**2 / 64
+            budget = abs(frame_square - nominal) + 5 * p * abs(endpoint_error)
+            assert abs(corner) < budget / (p * eta)
+
+
 def verify_near_right_readouts():
     verify_uniform_native_bounds()
+    verify_readout_worst_case_constants()
     for index in (1, 16, 128):
-        beta, clock = verify_near_right_collision(acb.zeta_zero(index).imag)
+        height = acb.zeta_zero(index).imag
+        beta, clock = verify_near_right_collision(height)
+        verify_native_readout_stability(height)
         print(f"zero {index}: corner discrepancy {beta.str(14)}, coarse log gap {clock.str(14)}")
     for height in (arb(100), arb(1000), arb(10000)):
         verify_near_right_collision(height)
+        verify_native_readout_stability(height)
     print("Arb checked the continuous collision, inverse sensitivity and clocks. Rational bounds exclude its native realization.")
+    print("Rational and Arb bounds verify native stability under the two readout errors.")
 
 
 def main():

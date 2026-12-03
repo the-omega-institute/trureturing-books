@@ -63,3 +63,25 @@ At $\beta_2>4\eta(1-2p)>2t\lambda$, both the decrease in $Q$ and the increase in
 More generally put $D=1+p$, $w=D+2\eta\beta$, and $\sigma=2\eta A/B-D$. Then $H^2/k_H=w+2\sigma+\sigma^2/w$ for $k_H=B^2/(4pD)$. Also $Z/k_Z=Q(\beta)/w=a_Zw+b_Z+c_Z/w$ with $k_Z=(1-m)^2(1-t)^2D/[4(1+mt)^2]$. The coefficients $a_Z,b_Z,c_Z$ are the coefficients of the quadratic $Q((w-D)/(2\eta))$, from quadratic through constant. All distinct $w_1,w_2$ of equal $H$ have $w_1w_2=\sigma^2$. Their $Z$ difference is $k_Z(w_2-w_1)(a_Z-c_Z/\sigma^2)$, whose nonzero factor is certified by the pair $0,\beta_2$.
 
 The two linear equations in $w,1/w$ therefore recover $\beta$. In their solution for $w$, the denominator is $c_Z-a_Z\sigma^2\sim36p$, from the explicit pair whose $w$ gap is $2\eta\beta_2\sim8p$. Using $k_H\sim1/4$, $k_Z\sim p^2$, and $c_Z\sim-1/(4p)$, the affine inverse for $\beta$ has absolute coefficients asymptotic to $1/(72p^{5/2})$ for $H^2$ and $1/(72p^{7/2})$ for $Z$. These quantify amplification of independent additive errors in these two inputs. [Transport, clock, and inverse replay](../replay/two-coarsenings-clock-and-frame.py)
+
+## Native stability under joint endpoint and frame error {#ou-corner-near-right-native-stability}
+
+Keep the registered middle inverse, the constant-acute native outer actions and the exactly right first corner. At fixed $t$ let $r$ be the true signed endpoint overlap and $H^2$ the true squared projective frame scalar. Put $\rho=r-t$, $D=1+p$ and $H_0=A/D$. In the band $0<p\le1/2000$, assume $|\rho|\le p/64$ and $|H^2-H_0^2|\le p^2/64$. The outer actions must then coincide and the second corner is exactly right. An intermediate estimate is
+
+$$
+|\beta|\le \frac{|H^2-H_0^2|+5p|\rho|}{p\eta}.
+$$
+
+For general $r$ the scalar numerator gains $4p\rho/3$, so $|H^2-H_t(\beta)^2|\le5p|\rho|$, with $H_t$ the continuous formula at $r=t$. Its denominator exceeds $9/10$ and both scalar magnitudes are below $11/10$. At $r=t$ the exact difference factors as
+
+$$
+H_t(\beta)^2-H_0^2=\frac{B^2\beta(\beta-\beta_2)}{D(D+2\eta\beta)}.
+$$
+
+The rational formulas give $B^2/[D(D+2\eta\beta)]>(9/10)p$ and $399/100<\beta_2/\eta\le4$. If $\beta/\eta\ge2$, the assumed bands give $|\beta/\eta-\beta_2/\eta|<[(1+5)/64]/[(9/10)2]$. Thus $31/8<\beta/\eta<33/8$ in this case.
+
+The native body-diagonal argument excludes the entire latter interval. Same-side distinct axes still give an endpoint at least $t/2-1/8>1/3$ below $t$, and equal axes make the second corner right. On opposite sides, put $t'=t+4\rho/3$, $X=t'-\lambda\beta$, and $Y_0^2=1-\beta^2-X^2$. The bands give $10p<1-t'^2<13p$, $15p<2t'\lambda\beta<17p$ and $(1+\lambda^2)\beta^2<18p$, so $7p<Y_0^2<30p$. With the previously defined $\xi,C$, the term $|CY_0|$ is larger than $2.4\eta$, while $|\xi(X-1)-\eta\beta|<9p$. The native dot $\widetilde k\cdot d=\xi X+CY_0-\eta\beta$ would differ from $\xi$ by less than $1/6$ and by a nonzero amount. This is impossible for the allowed dot values.
+
+Consequently $\beta/\eta<2$ and $|\beta-\beta_2|>(19/10)\eta$. The factorization gives the displayed estimate and hence $|\beta|\le3\eta/32$. In that smaller interval, the same opposite-side identity gives $9p<Y_0^2<14p$. Indeed the cross term is bounded by $4(3/32)p$ in modulus and the quadratic term by $(1+4p)(3/32)^2p$. Also $|\xi(X-1)-\eta\beta|<3p$ and $|CY_0|>2\eta$. The last dot again differs from $\xi$ by a positive distance below $1/6$. This leaves the equal same-side actions and proves $\beta=0$.
+
+For observed endpoint and squared-frame values $\widehat r,\widehat F$ with respective error bounds $\varepsilon_r,\varepsilon_F$, the hypotheses follow from $|\widehat r-t|+\varepsilon_r\le p/64$ and $|\widehat F-H_0^2|+\varepsilon_F\le p^2/64$. Under the same RH calibration the squared-frame and endpoint coefficients in the intermediate estimate are of orders $\gamma^3$ and $\gamma$. Within an $O(p)$ neighborhood of the nominal angle, the identity $H^2=(1+\cos\Theta)/2$ bounds the squared-scalar change by a constant times $p$ times angular error, giving an order $\gamma$ coefficient for that angular input. [Rational bounds and stability replay](../replay/two-coarsenings-clock-and-frame.py)
