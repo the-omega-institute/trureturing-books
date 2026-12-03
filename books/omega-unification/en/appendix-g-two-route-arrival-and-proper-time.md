@@ -252,3 +252,27 @@ For $Q_m$ the sign reverses. Since $dt=5(dX+d\Theta)/7$ and $u\,dt=5(dX-d\Theta)
 `ARGUED` The difference between two schedules has at most $s$ alternations of sign on its nonzero intervals. Between sample points of opposite difference sign both schedules must switch at least once. Choose a real polynomial of degree at most $s$ with a root at each change of sign, including changes separated by a zero interval. Its overall sign can be chosen so its product with the difference is nonnegative almost everywhere and positive on an interval. Equality of $L_0,\ldots,L_s$ would force this integral to vanish. These moments thus determine the schedule up to equality almost everywhere.
 
 For $s\ge1$, retaining only $L_0,\ldots,L_{s-1}$ permits a pair with identical readings. Use switch times $t_j=[1-\cos(j\pi/(s+1))]/2$ and alternate signs between them. Under $t=(1-\cos\theta)/2$ the signal becomes $\operatorname{sgn}\sin((s+1)\theta)$. For $k<s$ the function $(1-\cos\theta)^k\sin\theta$ contains only sine frequencies at most $s$, orthogonal to this sign function on $[0,\pi]$. Thus the schedule and its sign reversal give zero for the first $s$ moments. The instantaneous speed settings may be rational while this sharpness construction allows irrational switch times.
+
+## Common-endpoint clock records for all half-route schedules
+
+<a id="mirror-arc-all-half-route-clock-equivalence"></a>
+
+**If the first-axis half of the run may be split into many pieces, what can all common-endpoint routes still miss?** `MODEL` Use the metric, velocities and endpoints of the [movable-window clock experiment](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction), allowing any continuous $T$-periodic history with $|d(t)|<1$. Choose a finite union of intervals $S\subset[0,T]$ of total length $T/2$ for first-axis travel, and use the second axis on its complement. Write $r=f_1-f_2$ for the rate difference and $H=\int_0^T(f_1+f_2)\,dt$ for the integral of the rate sum. Each route has a complementary route $S^c$.
+
+`ARGUED` For every such concatenation the exact terminal reading is
+
+$$
+R(S)=\frac H2+\int_0^T\left(\mathbf1_S(t)-\frac12\right)r(t)\,dt .
+$$
+
+Two histories agree on every such route exactly when their values of $H$ agree and their functions $r$ differ by a constant. Adding complementary readings recovers $H$. To compare times $t,u$, take small intervals $I,J$ of equal length at the two times. Choose a common finite union $E$ outside both so that $E\cup I$ and $E\cup J$ each has length $T/2$. Subtract the readings, divide by the small interval length and let it tend to zero. This gives $r(t)-r(u)$, with one-sided limits at endpoints by continuity. Conversely the weight in the integral has mean zero, proving sufficiency.
+
+Even without an imposed half-period reversal, at most two complete metric histories remain possible. Fix $t_0$ and recover $r_0(t)=r(t)-r(t_0)$ by the interval exchanges. With $a=1-s^2$, an admissible constant $c$ must satisfy
+
+$$
+H=\int_0^T\sqrt{4a-(r_0(t)+c)^2}\,dt .
+$$
+
+Indeed $f_1^2+f_2^2=2a$ gives the displayed positive rate sum. Feasible values of $c$ lie in an interval on which the right side is strictly concave, so a given height has at most two solutions. Each solution gives a unique $d=-r\sqrt{a-r^2/4}/s^2$. Two possibilities can occur: constant histories $d=\delta$ and $d=-\delta$, for $0<\delta<1$, agree on every one of these terminal readings. One instantaneous first-axis clock rate at $t_0$ fixes $d(t_0)$ and hence $c$, recovering the entire history.
+
+Next, [realize the common-endpoint clocks on a Clifford torus](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier).

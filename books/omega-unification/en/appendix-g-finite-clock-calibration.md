@@ -981,3 +981,9 @@ For $b=5/9$ and $e=1/20$, the two worst limiting frequencies are $5699/8100$ and
 `ARGUED` To reproduce the counts, call `acb.zeta_zeros(1, 129)` in python-flint 0.8.0 with 128-bit working precision. The enclosures of successive ordinates are strictly separated. Ordinates 128 and 129 lie in $(283.21,283.22)$ and $(284.83,284.84)$ respectively, so height 284 cuts the sample between them. For each phase $u$, certify the integer part before reducing modulo one, then certify the unique integer $k=\lfloor10^{10}u\rfloor$ and use $[l,r]=[k,k+1]/10^{10}$. This encloses the actual ordinates and their phases. [FLINT routine](https://python-flint.readthedocs.io/en/latest/acb.html#flint.acb.zeta_zeros)
 
 A shutter succeeds for all errors exactly when $u\in(s+\eta,s+b-\eta)$. Its true set of successful starts therefore contains $(r-b+\eta,l-\eta)$ and lies inside $(l-b+\eta,r-\eta)$. Take the union for the two clocks within each row, once for the inner intervals and once for the outer intervals, and count the rows covering each start. Independence of the allowed error choices makes this union exact for a row with known phases. The inner count is constant between endpoints and can only drop at an open endpoint. Its minimum is attained among $0,4/9$ and all inner endpoints in that domain, using strict inequalities throughout. At each rational start in the table the outer count equals that lower bound. With zero error, using only prime $2$ or only prime $3$ gives minima of $71$ and $70$, respectively. These integers quantify the resolving power of the specified finite sample. Identifying its shutters with physical detectors would require a separate observational test.
+
+## Shutter tolerance for the first 128 zeros
+
+<a id="mirror-arc-zero-index-at-shutter-threshold"></a>
+
+[Shutter tolerances and limiting rows for the first 128 zeros](appendix-g-fixed-clock-shutters.md#mirror-arc-zero-index-at-shutter-threshold).
