@@ -517,7 +517,7 @@
     for (let i = 0; i < 5; i++) g.push(g[i] + e[i]);
     const back = g[5] + e[5],
       loop = e.reduce((s, x) => s + x, 0);
-    return { e, g, back, loop, face: (lam - 1) * D_BRIDGE, locked: g.map((x, i) => abs(x - F_RING[i]) < TINY) };
+    return { e, g, back, loop, face: (lam - 1) * D_BRIDGE, locked: F_RING.map((_, i) => i <= BRIDGE || lam === 1) };
   }
   /* exact at the stations, on the full simplex of the hub 0 and the ring 1…6 (values scaled by 4, so integers) */
   const BR = LAM.map((lam, k) => {
@@ -1254,11 +1254,11 @@
         };
       if (isZero(st.R))
         return {
-          long: two('缺共轭弧：品红伙伴 γ* 已并进青色的 γ，紫色纺锤瘪成墨色弦上的一条曲线：R = 0，体积 Ṽ = 0，月牙 detGram3 = 0；只剩一条路径，没有第二条可比，相位差 ΔΦ 无定义。', 'Missing conjugate arc: the magenta partner γ* has merged into the cyan γ and the violet spindle has flattened to one curve on the ink chord: R = 0, volume Ṽ = 0, lune detGram3 = 0; only one path is left, with no second one to compare, so the phase difference ΔΦ is undefined.'),
+          long: two('缺共轭弧：品红伙伴 γ* 已并进青色的 γ，紫色纺锤瘪成墨色弦上的一条曲线：R = 0，腰半径立方 Ṽ = 0，月牙 detGram3 = 0；只剩一条路径，没有第二条可比，相位差 ΔΦ 无定义。', 'Missing conjugate arc: the magenta partner γ* has merged into the cyan γ and the violet spindle has flattened to one curve on the ink chord: R = 0, cubed waist radius Ṽ = 0, lune detGram3 = 0; only one path is left, with no second one to compare, so the phase difference ΔΦ is undefined.'),
           fig: two('ν = 0：只剩一条曲线，体积 0，detGram3 = 0，ΔΦ 无定义。', 'ν = 0: one curve left, volume 0, detGram3 = 0, ΔΦ undefined.')
         };
       return {
-        long: two(`紫色纺锤 ℬ<sub>Ω</sub>(ν) 由青色的弧 γ 与它的品红共轭伙伴 γ* 撑开：ν = ${fstr(st.nu)} 时腰半径 R = ${fstr(st.R)}，体积 Ṽ = R³ = ${fstr(st.V)}，月牙 detGram3 = R²/4 = ${fstr(st.gram)}，相位差 ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}。伙伴越靠近 γ，纺锤越瘪。`, `The violet spindle ℬ<sub>Ω</sub>(ν) is held open by the cyan arc γ and its magenta conjugate partner γ*: at ν = ${fstr(st.nu)} the waist radius is R = ${fstr(st.R)}, the volume Ṽ = R³ = ${fstr(st.V)}, the lune detGram3 = R²/4 = ${fstr(st.gram)} and the phase difference ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}. The closer the partner comes to γ, the flatter the spindle.`),
+        long: two(`紫色纺锤 ℬ<sub>Ω</sub>(ν) 由青色的弧 γ 与它的品红共轭伙伴 γ* 撑开：ν = ${fstr(st.nu)} 时腰半径 R = ${fstr(st.R)}，腰半径立方 Ṽ = R³ = ${fstr(st.V)}，月牙 detGram3 = R²/4 = ${fstr(st.gram)}，相位差 ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}。伙伴越靠近 γ，纺锤越瘪。`, `The violet spindle ℬ<sub>Ω</sub>(ν) is held open by the cyan arc γ and its magenta conjugate partner γ*: at ν = ${fstr(st.nu)} the waist radius is R = ${fstr(st.R)}, the cubed waist radius Ṽ = R³ = ${fstr(st.V)}, the lune detGram3 = R²/4 = ${fstr(st.gram)} and the phase difference ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}. The closer the partner comes to γ, the flatter the spindle.`),
         fig: two(`ν = ${fstr(st.nu)}：R = ${fstr(st.R)}，Ṽ = ${fstr(st.V)}，detGram3 = ${fstr(st.gram)}。`, `ν = ${fstr(st.nu)}: R = ${fstr(st.R)}, Ṽ = ${fstr(st.V)}, detGram3 = ${fstr(st.gram)}.`)
       };
     }
@@ -1672,7 +1672,7 @@
         });
       } else {
         const sp = g0.spin;
-        $('plotTitle').innerHTML = kept(L('开口 ν 上：腰半径 R、体积 Ṽ = R³ 与月牙 detGram3 = R²/4，伙伴并进 γ（ν = 0）时一起归零', 'Over the aperture ν: the waist radius R, the volume Ṽ = R³ and the lune detGram3 = R²/4 all vanish when the partner merges into γ (ν = 0)'));
+        $('plotTitle').innerHTML = kept(L('开口 ν 上：腰半径 R、腰半径立方 Ṽ = R³ 与月牙 detGram3 = R²/4，伙伴并进 γ（ν = 0）时一起归零', 'Over the aperture ν: the waist radius R, the cubed waist radius Ṽ = R³ and the lune detGram3 = R²/4 all vanish when the partner merges into γ (ν = 0)'));
         $('plotMeta').innerHTML = kept(sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`);
         strip(cv, [[P.cyan, 'R'], [P.violet, 'Ṽ = R³'], [P.magenta, 'detGram3'], NOW], [0, 1], 0, 1.04, { xTicks: narrow ? [[0, '0'], [0.5, '1/2'], [1, '1']] : SPINDLE.map((st) => [fval(st.nu), fstr(st.nu)]), yTicks: [[0, '0'], [0.25, '1/4'], [1, '1']] }, (g) => {
           g.line(sample(100, (t) => [t, RF(t)]), P.cyan, { width: 2 });
@@ -1756,7 +1756,7 @@
       fill: 'κ(g) = 1/5 · #words(≤ L) = (3·5^L − 1)/2 · nodes = 5^L',
       cage: '24 = 1 + 3 + 6 + 6 + 8 · ‖u.doubled‖² = 4',
       collapse: state.mode === 'transverse' ? 'u × u = 0 ⇒ detGram3 = 0 · gap ≥ arcsin(3/13)' : 'R = 2ν/(1 + ν²) · detGram3 = κ · spread = R²/4',
-      bridge: 'Σe = 3(1 − λ) · Σ d₀f = 0 · [y, x, x] = ‖x‖² y'
+      bridge: 'Σe = 3(1 − λ),　Σ d₀f = 0,　[y, x, x] = ‖x‖² y'
     }[s]);
     for (const id of ['lens', 'lensMirror']) $(id).setAttribute('aria-pressed', String(state.lens === 1));
     sChips.set(gg.st ? String(gg.k) : null, true);

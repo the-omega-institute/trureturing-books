@@ -205,7 +205,7 @@ for (const [station, [p, q]] of [[1, 1], [3, 4], [1, 2], [1, 3], [0, 1]].entries
   const radius = Math.sin(2 * Math.atan2(p, q));
   const volume = radius ** 3;
   const gram = gramDet([[1, 0, 0, 0], [1, 1, 0, 0], [denominator, q ** 2 - p ** 2, numerator, 0]]);
-  check(`conjugate aperture ${p}/${q} gives radius, cubic volume and detGram3 = R²/4`,
+  check(`conjugate aperture ${p}/${q} gives radius, cubed waist radius and detGram3 = R²/4`,
     collapse.mode === 'conjugate' && collapse.k === station && close(spindle.R, radius)
     && close(spindle.V, volume) && close(spindle.gram, gram) && close(gram, radius ** 2 / 4)
     && equalsFraction(spindle.exact.nu, p, q) && equalsFraction(spindle.exact.R, numerator, denominator)
@@ -235,6 +235,12 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && (await readout('roNote')).includes('λ = 1') && (await readout('roNote')).includes('0 ≤ λ < 1')
     && (await readout('roBridge')).includes(`Σe = ${bridge.exact.loop}`), JSON.stringify(bridge));
 }
+await lab.evaluate(() => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t: 1.1e-9 }));
+await settle(lab);
+const { bridge: nearlyWhole } = await state(lab);
+check('a positive loss smaller than 1e-9 still unlocks the three downstream vertices',
+  nearlyWhole.loop > 0 && nearlyWhole.loop < 1e-9 && nearlyWhole.lockedCount === 3
+  && (await readout('roBridge')).includes('3/6'), JSON.stringify(nearlyWhole));
 await lab.context().close();
 
 for (const [preset, scene, station, id, expected] of CARDS) for (const lang of ['zh', 'en']) {
