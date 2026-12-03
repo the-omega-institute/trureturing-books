@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "85f6fc058ddc37d3aa86ff6f769d10577abb0b15",
-  "pinned_at": "2026-12-03T22:16:25Z",
+  "commit": "45c6b22db26639f3c8fade4a0079984632c41868",
+  "pinned_at": "2026-12-03T23:21:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15069,6 +15069,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 187,
+      "signature": "theorem midpoint_fits_iff_rationalized_tolerance {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hs : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_bounds": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 139,
+      "signature": "theorem midpoint_tolerance_factor_bounds {d : ℝ} (hd : 0 < d) (hsmall : d ≤ 1/1000) : (5/21) * d^3 ≤ midpointToleranceFactor d ∧ midpointToleranceFactor d ≤ ((101/100)^3/4) * d^3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 84,
+      "signature": "theorem midpoint_tolerance_factor_cubic_limit : Tendsto (fun d => midpointToleranceFactor d / d ^ 3) (𝓝[>] (0 : ℝ)) (𝓝 (1/4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance",
       "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance",
@@ -15546,6 +15585,19 @@
       "statement_id": "sha256:f3727ac218c16c70b66fdafe5f935e4c4b0efb6126710225868664aa385d2e35",
       "line": 502,
       "signature": "theorem triple_margin (a b c : Gate) : ((∀ n : Triple ℝ, margin*(mass n)^2 ≤ calibrated a b c n) ↔ wins (formClass a) (formClass b) (formClass c)=true) ∧ (∃ n : Triple ℝ, 0<mass n ∧ calibrated a b c n ≤ margin*(mass n)^2) ∧ Fintype.card OptimalSchedules=256",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame.result": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantEdgeSumFrame",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantEdgeSumFrame.result",
+      "kind": "theorem",
+      "statement_id": "sha256:fc122f35f7f6c8ba1c5a6652ddd25df1b3c3dd56356ef5fcc56d97630eaaccd7",
+      "line": 104,
+      "signature": "theorem result : ¬ claim",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
