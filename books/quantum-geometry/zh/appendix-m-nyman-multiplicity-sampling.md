@@ -95,7 +95,14 @@ $$
 $$
 重数二的权重所对应的绝对行和给出这个范数。对归一化读数作二次插值，代入 $I_2=\pi/2$ 与 $I_3=3\pi/8$，即可写出反演的三行。两个积分矩来自 $j\ge1$ 时的递推 $2jI_{j+1}=(2j-1)I_j$。[三点反演范数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [柯西矩递推](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
 
-固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。最优首比例的具体值和唯一性仍待求解。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+
+**最优设计的唯一性。** 取 $y=1$，记 $s=\sqrt{1-tx}$。从上式左侧的缩放放大率减去 $t^2/2$，再除以正数 $8-2t$，得到下式。
+$$
+\frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
++ \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
+$$
+在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。最优内比例随尺度的精确变化仍待确定。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
