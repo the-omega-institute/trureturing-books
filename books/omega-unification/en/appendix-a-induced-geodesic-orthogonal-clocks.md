@@ -695,6 +695,36 @@ g_\delta=\bigl[\sin^2(z\sin r)-\sin^2(z h_2/h_1)\bigr]_+ .
 $$
 The strict per-reading noise allowance is half the positive gap. For finite packets first subtract the route-specific uniform approximation allowances from $g_\delta$. When that residual is positive, both settings can be sampled with a fixed number of repetitions at fixed confidence, keeping each packet's setting and mount fixed. A positive limiting gap occurs exactly when $\delta<\alpha-2\arcsin(h_2/h_1)$. For the actual waist coefficients and two orthogonal settings, the critical cap is about $30.1672^\circ$. For instance, at $\delta=15^\circ$ and $z=\pi/3$, the limiting probability gap is about $0.10539$.
 
+#### Three orthogonal settings in chronological order {#ou-waist-high-zero-three-setting-drift}
+
+Use three labeled orthogonal settings $e_1,e_2,e_3$ in that order, with the same static mount on repetitions of each setting and at most $\delta$ axis-line drift between consecutive settings. The first and third mounts have no further constraint. Normalize the two angle magnitudes to $1$ and $k=h_2/h_1\in(0,1)$. In the same coherent limit, the two scalar Bell record sets first intersect at
+
+$$
+\delta_3(k)=
+\begin{cases}
+\arccos(k/\sqrt2)-\arcsin k, & 0<k\le 1/\sqrt5,\\
+\arctan((\sqrt{2-k^2}-k)/(2k)), & 1/\sqrt5< k<1 .
+\end{cases}
+$$
+
+The common monotone Bell transformation lets us work in normalized squared responses $x_i$, so a collision has $0\le x_i\le k^2$. For a route of magnitude $h$ the setting-axis distances are $\rho_i=\arcsin(\sqrt{x_i}/h)$. The middle mount has $|n_2|=\cos\rho_2$. To reach each endpoint under the drift cap, its distance to the endpoint's setting axis must differ from $\rho_i$ by at most $\delta$. This condition follows from the triangle inequality and is sufficient by moving along a great circle to the required distance. Thus the possible values of $n_1^2$ and $n_3^2$ each form an interval. Their sum must be $\sin^2\rho_2$.
+
+Set $G(x)=\cos^2(\min(\pi/2,\arcsin\sqrt x+\delta))$ and $F(x)=\cos^2((\arcsin\sqrt x-\delta)_+)$. The two interval tests together reduce to
+$$
+G(x_1)+G(x_3)\le x_2\le k^2\bigl(F(x_1/k^2)+F(x_3/k^2)\bigr),\qquad x_2\le k^2 .
+$$
+The left inequality for the smaller route is weaker since $G$ decreases and its prefactor is $k^2$. The right inequality for the larger route is weaker since $F$ decreases. Expanding the cosines shows that $G$ is convex and $F$ concave. On their nonconstant pieces the nonlinear terms are respectively $-\sin(2\delta)\sqrt{x(1-x)}$ and $+\sin(2\delta)\sqrt{x(1-x)}$. At each interior join with a constant piece the derivative is zero. Averaging $x_1,x_3$ therefore preserves feasibility. Write their common square root as $s$.
+
+Let $\beta=\arccos(k/\sqrt2)$. The lower test requires $\arcsin s+\delta\ge\beta$. For $k\le1/\sqrt5$ this forces $\delta\ge\beta-\arcsin k\ge\pi/4$. At equality the record $x_1=x_2=x_3=k^2$ passes both tests, since $F(1)=\sin^2\delta\ge1/2$.
+
+For $k>1/\sqrt5$ write $t=\arctan((\sqrt{2-k^2}-k)/(2k))<\pi/4$. Put $s_\ast=\sin(\beta-t)=k\sin(t+\pi/4)$; the equality follows by multiplying out $\tan t$. At $\delta=t$ and $s=s_\ast$ the two bounds on $x_2$ equal $k^2$, giving a collision. For $\delta\le t$ the lower test forces $s\ge s_\ast$. Then $\arcsin(s/k)\ge t+\pi/4>\delta$, and comparing the two bounds on $x_2$ requires
+$$
+\frac{\sqrt{1-s^2}-\sqrt{k^2-s^2}}{2s}\le\tan\delta .
+$$
+The function on the left is increasing for $s\ge k/\sqrt{1+k^2}$, by differentiating it as a function of $1/s^2$. In fact $s_\ast\ge k/\sqrt{1+k^2}$, since $\tan t\ge (1-k)/(1+k)$. After clearing denominators and squaring the latter comparison, the numerator difference is $2(1-k)(k^3-k^2+3k+1)>0$. At $s_\ast$ the left side equals $\tan t$, excluding any earlier collision.
+
+For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records.
+
 #### Exact risk for a single native coordinate setting {#ou-waist-high-zero-single-risk}
 
 For a fixed budget of $n$ forward calls, give the two routes equal prior probabilities and take the worst pair of allowed mountings. Restrict the experiment to the calibrated singleton setting on one native coordinate, with private fresh signs and no controller record. Put $p_j=\sin^2(\theta_j/2)$. The minimum worst-mount mean error, even with adaptive operations and quantum memory, is
@@ -779,50 +809,9 @@ Reflection of the whole sampled path is an isometry of the actual metric. Each n
 
 ## The least prime-power shell for two consecutive waist turns {#ou-prime-power-waist-turns}
 
-`ARGUED` Fix an odd prime $p$ and the registered Cartesian frame of the actual waist sphere. Its induced metric is the round metric of radius $(\sqrt2-1)/2$, and reflection makes this sphere totally geodesic in the body. Consider successive shortest legs of angles strictly between zero and $\pi/2$. Among the shells of directions with coordinate denominators dividing $p^k$, the least $k$ admitting two consecutive right turns is exactly two. [Round waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+Two consecutive right-angle turns on the waist sphere can be realized by rational directions whose denominators divide $p^2$, for an odd prime $p$. The [proof of minimality](appendix-a-waist-design-corrections.md#ou-prime-power-waist-turns) starts from orthogonality at the middle vertex.
 
-To see the lower bound, put $N=p^2$ and write three consecutive directions as $A/p,B/p,C/p$ with $|A|^2=|B|^2=|C|^2=N$ and integer vectors. Set $U=A\cdot B$ and $V=B\cdot C$. The two tangent projections at the joint are proportional to $A-UB/N$ and $C-VB/N$. A right turn means $N(A\cdot C)=UV$. The acute nonzero leg conditions give $0<U,V<N$. Thus $U=pu$ and $V=pv$ with $1\le u,v<p$. By computing the squared volume after perpendicular projection off $B$,
-$$
-\det[A,B,C]^2=p^2(p^2-u^2)(p^2-v^2).
-$$
-The determinant has $p$-adic valuation exactly one. If $B$ were nonzero modulo $p$, it would be isotropic over $\mathbb F_p$, with the isotropic residues of $A,C$ perpendicular to it. Any isotropic vector in $B^\perp$ is a multiple of $B$. An independent such vector would span a two-dimensional totally isotropic space contained in its one-dimensional orthogonal complement. Subtracting suitable multiples of the column $B$ from $A,C$ would therefore make both columns divisible by $p$, a contradiction. Hence $B$ is a signed coordinate axis multiplied by $p$. Conversely, at an axis a right turn is exactly perpendicularity of the projected integer coordinate pairs. Two consecutive right turns on this shell would give consecutive signed coordinate-axis directions, with dot product in $\{-1,0,1\}$. Such a leg cannot be acute and nonzero. This also excludes smaller denominators dividing $p$.
-
-For existence on the next shell, write $p=a^2+b^2+d^2+e^2$ by the four-square theorem, assigning terms so both pairs $(a,b)$ and $(d,e)$ have a nonzero entry. Conjugation of $i$ by $(a+bi+dj+ek)/\sqrt p$ gives a rational direction $C$ whose first coordinate is $(2(a^2+b^2)-p)/p$. After an overall sign choose $c=C\cdot B\in(0,1)$ for $B=(1,0,0)$. The numerator of $c$ is nonzero modulo $p$. Let $A$ have first coordinate $c$ and take its other two coordinates from those of $C$ by a quarter turn. Set
-$$
-D=cC+B\times C.
-$$
-Then $D$ is a unit direction and $B\cdot A=B\cdot C=C\cdot D=c$. The turn at $B$ is right by the transverse quarter turn. At $C$ the two tangent projections are proportional to $B-cC$ and $B\times C$, which are perpendicular. Thus $A\to B\to C\to D$ gives two right turns, with all three angles $\arccos c$ and identical physical leg times at a common constant speed. The first coordinate of $D$ is $c^2$, so its reduced denominator is exactly $p^2$. The four coordinates sets are on the same arithmetic shell after clearing to denominator $p^2$.
-
-For $p=5$, take $A=(3,-4,0)/5$, $B=(1,0,0)$, $C=(3,0,4)/5$ and $D=(9,-20,12)/25$. The dot and right-turn relations are exact integer equalities after clearing denominators.
-
-### A denominator obstruction to matching a one-turn route {#ou-prime-power-waist-clock-obstruction}
-
-The equal-angle two-turn route admits a real, equal-length, equal-endpoint one-turn comparison only for one choice of the relative turn signs. For a rational one-turn comparison its common adjacent cosine $c$ must have a reduced denominator with at least two distinct odd prime divisors, each congruent to $1$ or $3$ modulo $8$. In particular the equal-angle construction above has no all-rational one-turn match, even allowing an unrestricted denominator for the one-turn joint.
-
-To prove this, write $A=cB\pm(B\times C)$ and $D=cC\pm(B\times C)$. Their endpoint cosine is $H=c^3\pm(1-c^2)$. A one-turn comparison with acute angles $P,Q$ must satisfy $P+Q=3\arccos c$ and $\cos P\cos Q=H$. Thus $c>1/2$ and, with $K=4c^3-3c$, one must have $H\le(1+K)/2$. The plus sign is impossible because $(1+K)/2-H=(c-1)(2c^2+4c+1)/2<0$. In the minus case, $H>0$ implies $c>3/4$. Conversely, when $H=c^3+c^2-1>0$ the real comparison exists. The upper bound is strict by $(1+K)/2-H=(1-c)(3-2c^2)/2>0$. If the total angle is at most $\pi/2$, the infimum of the product over acute legs with that total is $K$, and $H-K=(1-c)(3c-1)(c+1)>0$. For total angle above $\pi/2$ the infimum is zero. A spherical right triangle with the resulting leg angles can be mounted between the same endpoints.
-
-If both leg cosines are rational, their squared sum and difference give two rational squares:
-$$
-\begin{aligned}
-(\cos P+\cos Q)^2&=[(1+c)(2c-1)]^2[1-2(1-c)^2],\\
-(\cos P-\cos Q)^2&=[(1-c)(2c+1)]^2[3-2c^2].
-\end{aligned}
-$$
-Indeed $\cos(P-Q)=2H-K$. Write $c=u/D$ in lowest terms. There must be integer squares $m^2=D^2-2(D-u)^2$ and $n^2=3D^2-2u^2$. An even $D$ gives $m^2\equiv2\pmod 4$, impossible. For odd $D$, $m,n$ are odd and positive, and $r=(n+m)/2$ and $s=(n-m)/2$ give $rs=D(D-u)$. Put $x=1-c\in(0,1/4)$. Then $m/D=\sqrt{1-2x^2}\ge1-2x^2$ and $n/D=\sqrt{1+4x-2x^2}>1+x$, so $D<r<2D$ and $0<s<D$. For an odd prime divisor $p$ of $D$, the congruence $m^2\equiv-2u^2\pmod p$ implies the stated residue condition. Moreover $p$ cannot divide both $r,s$, which would force $p\mid m$. If $D=p^k$, all $k$ factors of $p$ must divide one of $r,s$, contradicting their strict ranges.
-
-The same two square equations constrain composite denominators. Put $h=D-u$. Then $r,s$ are coprime. A common odd prime would divide both $m,n$ and hence $Dh$, although $m^2=D^2-2h^2$ is nonzero modulo any such prime by $\gcd(D,h)=1$. They cannot both be even since $m,n$ are odd and $r+s=n$. With $m<D$, $n<D+2h$ one has $0<r-D<h$, and $rs=Dh$ gives $0<s<h$. Therefore $D$ factors as the coprime product $\gcd(D,r)\gcd(D,s)$, with both factors strictly between one and $h$. Each divides $r-D$ or $s$, respectively. In particular $h^2>D$ and every full prime-power divisor of $D$ is smaller than $h<D/4$. This also excludes $D=3p^k$ for primes $p\ne3$.
-
-For a rational $c$ in the real admissible interval the exact all-rational criterion is that $1-c^2$ be a sum of two rational squares and both displayed square factors be rational squares. Necessity of the carrier condition follows by taking the rational orthogonal reflection that moves the middle vertex to $e_1$. Conversely choose $C=(c,y,z)$ from the carrier condition and construct the three-leg route with the minus sign. The two other squares give rational acute leg cosines $a=\cos P$, $b=\cos Q$. A rational one-turn joint is
-$$
-X=\frac{(a-Hb)A+(b-Ha)D+(H-K)(A\times D)}{1-H^2}.
-$$
-The first two terms give the desired endpoint dot products. The Gram determinant is $(1-a^2)(1-b^2)=(H-K)^2$, so the perpendicular component makes $X$ unit. With $1-c=2t/(1+2t^2)$ the simultaneous square test becomes $y^2=4t^4+16t^3-4t^2+8t+1$. The remaining carrier requirement is that $t(2t^2-t+1)$ be a sum of two rational squares. For $t=A'/B'>0$ in lowest terms this means that $A'$, $B'$, and $2A'^2-A'B'+B'^2$ are each sums of two integer squares, since the three factors have no shared odd prime. In particular $A'\not\equiv2B'\pmod7$. Otherwise the identity $4(2A'^2-A'B'+B'^2)=(2B'-A')^2+7A'^2$ would force an odd valuation at seven.
-
-The exact integer replay checks the two-turn construction and the single-shell classification for seven primes.
-
-~~~sh
-python3 books/omega-unification/replay/prime-power-waist-turns.py
-~~~
+<a id="ou-prime-power-waist-clock-obstruction"></a>Matching the length of a one-turn route imposes [additional square conditions](appendix-a-waist-design-corrections.md#ou-prime-power-waist-clock-obstruction).
 
 ## Reflection classes under the meridian ternary comparison {#ou-actual-body-meridian-heap-classes}
 

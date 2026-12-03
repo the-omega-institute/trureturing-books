@@ -623,3 +623,93 @@ $$
 **[四分之一周脉冲](#mirror-hexagram-first-hit-quarter-phase-catalogue)配合最大纠缠输入时正确率为 $3/4$。改用任意参考系统，一次穿越能否做得更好？** `MODEL` 仍以首次赤道相遇为唯一触发点，对沿极点方向的分量施加一个预设相位。十二种路线类等概率，观察者须猜出一个完整的类标号。允许事先制备任意指针与参考的联合态。
 
 `ARGUED` 即使额外告诉观察者目标属于哪个坐标平面，这个平面的四个完整过程矩阵也都在同一个三维算子空间内：一个基元是旁观轴的对角项，另外两个是平面内的正向与反向矩阵元。把四个矩阵作用在任意一个纯化输入上，只能产生至多三维的输出线性空间。四个标签的平均正确率至多为四个测量效应在该空间上的迹之和除以四，即至多 $3/4$。辅助系统的维数不会改变这个上界。[已构造的读头](#mirror-hexagram-first-hit-quarter-phase-catalogue)在每个类别上都达到 $3/4$，也就同时解决了最佳平均与最佳最坏情形的辨认问题。接点共同反向的两条轨迹仍共享一个过程标签。
+
+## 两程读数、输入相关与共同反转
+
+<a id="mirror-hexagram-two-traversals-exact-order-class"></a>
+
+**若允许同一条未知路线走两遍，能否突破[单次辨认的 $3/4$ 上界](#mirror-hexagram-all-inputs-first-hit-bound)，把十二类全部精确认出？** `MODEL` 各让一根三维指针在首次到赤道时受控相移，第一遍用 $+i$，第二遍用 $-i$。为避免与坐标轴混淆，这里的 $i$ 表示复数虚单位。联合输入与参考制备为 $\sum_{a,b}\sqrt{W_{ab}}\,|a,b\rangle|a,b\rangle_R$，其中 $a,b$ 遍历三条坐标轴。每个对角权重 $W_{aa}=1/12$，六个非对角权重均为 $1/8$，总和为一。保持参考直到末端合读。
+
+`ARGUED` 固定一个坐标平面，给两条平面轴赋值 $e=1,-1$，给旁观轴赋值零。对照[两种次序的矩阵](#mirror-hexagram-first-hit-all-ordered-classes)，四个类别相对于同平面一个基准类的输入相位可依次写成 $\mathrm i^{m e(a)}$，其中 $m=0,1,2,3$。第二遍脉冲共轭，两遍合起来的相位为 $\mathrm i^{m(e(a)-e(b))}$。差值模四均匀分布：三个对角格合计给余数零以 $1/4$，两条平面轴之间的两个有序格合计给余数二以 $1/4$，另外四格将余数一与三各分到 $1/4$。四个特征标的正交性使同平面的四个联合输出两两正交。
+
+若两类的坐标平面不同，它们执行不同的轴交换，在每个同名输入基向量上的输出标签都不相同；保留参考便使两类联合态也正交。因此在承诺两次使用同一未知类别、相位和参考均已校准的实验中，一次末端投影测量能精确读出十二类。两接点同时反向仍代表同一类。
+
+<a id="mirror-hexagram-two-cut-required-input-correlations"></a>
+
+**[两遍精确辨向](#mirror-hexagram-two-traversals-exact-order-class)使用了相关的输入权重。这种相关性是否为实验所必需？** `MODEL` 保持首次赤道相遇的两次共轭四分之一周脉冲，使用一般的并行输入。将它与参考一起纯化，记两根指针在坐标基底上的联合概率为 $W_{ab}$。要对十二类无误判读，同一平面的四个联合输出必须正交。
+
+`ARGUED` 这一平面的相对过程在输入基底上是对角的，故正交条件只约束 $W$。四个特征标内积为零，等价于 $e(a)-e(b)$ 在模四意义下均匀。对平面轴 $i,j$ 与旁观轴 $k$，余数零给 $\sum_aW_{aa}=1/4$，余数二给 $W_{ij}+W_{ji}=1/4$，余数一给 $W_{ik}+W_{kj}=1/4$。三个平面都须满足这些等式。若令 $D_{ab}=W_{ab}-1/8$（$a\ne b$），前两类条件给出 $D_{ab}=-D_{ba}$。其余等式要求 $D_{ik}=D_{jk}$、$D_{ij}=-D_{jk}$ 及 $D_{ij}=D_{ik}$，所以所有非对角格都恰为 $1/8$。三个对角格只须非负且合计 $1/4$；为每个输入对保留正交参考标签时，这些权重也足够。
+
+若两遍独立制备，则 $W_{ab}=p_aq_b$。每个非对角格相等且为正，迫使两个边缘都均匀，格权重变为 $1/9$，与所需的 $1/8$ 矛盾。这给出此并行读法所需的跨遍关联约束。
+
+<a id="mirror-hexagram-controlled-spin-lifts-common-reversal"></a>
+
+**[两遍指针测量](#mirror-hexagram-two-traversals-exact-order-class)已经识别十二类，如何进一步辨认两个接点同时反向的两条路线？** `MODEL` 共同反向保持脉冲指针输运，却使有向平分点从 $w$ 变为 $-w$。在固定的自旋参考系里，两条路的自旋算子 $S_w=-w$ 和 $S_{-w}=-S_w$ 相差一个总负号。若只调用端点的量子通道，任意固定次数的调用与辅助系统都给出相同统计，因为通道对算子总相位不敏感。
+
+`ARGUED` 在第一遍加一个校准过的自旋旁路。控制为零时自旋经单位参考支路，为一时自旋随未知路线输运；两种情况下指针都照常走指定路线并接受脉冲。将控制制备成等幅叠加并对齐支路时钟与所有附带记录。对于任意自旋输入 $\psi$，末端多保留的态为 $(|0\rangle\psi+|1\rangle S_w\psi)/\sqrt2$，与两遍指针读数可分别保存。解出十二类后，在其中选定一个约定方向 $w_0$，在控制为一的支路施以 $S_{w_0}^\dagger$。若路线采用该方向，控制读为正叠加；若路线共同反向，则读为负叠加。两者正交，故同样两遍即可在此参考设置下分出二十四条有向路线。若旁路另有未知固定相位，改动该相位 $\pi$ 和共同反向会给出同一记录，因而校准属于这项结论的条件。
+
+## 拒绝率与固定或移动的零点截断
+
+<a id="mirror-hexagram-two-quarter-pulse-rh-noise"></a>
+
+**在[两遍精确读出](#mirror-hexagram-two-traversals-exact-order-class)中，两次脉冲若受同一个零点钟扰动，会把目标错认成什么？** `MODEL` 保持理想的权重与末端投影，改用一对共轭脉冲 $\mathrm i e^{i\delta}$ 与 $-\mathrm i e^{-i\delta}$，$\delta=g\gamma$。以[全谱泊松权](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)抽取一个带符号零点。相位不改变各平面的支撑，平面间始终无串扰。
+
+`ARGUED` 以先过 $i$ 轴为例。把九个输入格按 $e(a)-e(b)$ 模四分组，各组带噪振幅之和为
+$$
+\frac14,\qquad \frac{1+e^{i\delta}}8,\qquad \frac{\cos\delta}4,\qquad \frac{1+e^{-i\delta}}8 .
+$$
+同平面四个读出振幅是这四项的离散傅里叶变换。距离原标号两个位置的项逐次为零，因为偶数组与奇数组的和相等。正负零点配对使另外两个邻类等概率。记 $F_1=F_\eta(g),F_2=F_\eta(2g)$，则每次尝试的四类标号与拒收端口齐为
+$$
+P_{\rm 正确}=(3+4F_1+F_2)/8,\quad
+P_{\rm 两个邻类各自}=(1-F_1)/8,\quad
+P_{\rm 对类}=0,\quad P_{\rm 拒收}=(3-2F_1-F_2)/8 .
+$$
+这些概率总和为一。正确与拒收概率的首个正素数折点均在 $g=(\log2)/2$，导数跃量分别为 $+\eta\log2/(4Z\sqrt2)$ 与其相反数。邻类概率的第一个正折点则在 $\log2$。这些增益位置来自全谱显式公式；有限零点表只能给出平滑读数。
+
+<a id="mirror-hexagram-neighbor-rejection-region"></a>
+
+**在[两次共轭脉冲](#mirror-hexagram-two-quarter-pulse-rh-noise)的实验中，只测一个增益就能核对哪些噪声模型？** `MODEL` 容许任意对称校准相位 $\delta$。记 $N$ 为两个邻类的总概率，$R$ 为拒收概率，另置 $X=1-\cos\delta\in[0,2]$。由端口公式，
+$$
+\mathbb E X=4N,\qquad \mathbb E X^2=4(3N-R).
+$$
+
+`ARGUED` 由 $(\mathbb EX)^2\le\mathbb EX^2\le2\mathbb EX$ 得全部可行读数落在
+$$
+0\le N\le\tfrac12,\qquad N\le R\le3N-4N^2 .
+$$
+每个边界都可实现。下界令相位只取零和 $\pi$，取 $\pi$ 的概率为 $2N$。上界令余弦固定为 $1-4N$，相位对称取相反两值。以同一个 $N$ 混合这两个分布可填满上下界之间的每一点。故端口直接读出余弦亏量的方差 $4(3N-R-4N^2)$，而同一对内部概率允许多个不同的相位分布。配对零点钟在每个增益都须满足这项可行性检验。
+
+<a id="mirror-hexagram-only-rejection-recovers-zero-clock"></a>
+
+**[两遍读头](#mirror-hexagram-two-quarter-pulse-rh-noise)若只登记“拒收”，还能查出零点钟的谱吗？** `MODEL` 各增益沿用相同的对称相位频率分布。记 $D(g)=1-F(g)$。拒收概率 $R(g)=[2D(g)+D(2g)]/8$ 对十二个真实路线标号相同，不需要登记哪一个邻类被误报。
+
+`ARGUED` 解出 $D(g)=4R(g)-D(2g)/2$ 并迭代，得
+$$
+D(g)=4\sum_{j=0}^{m-1}(-1/2)^j R(2^jg)+(-1/2)^m D(2^m g).
+$$
+最后一项绝对值至多 $2^{1-m}$。若每个拒收率测得的绝对误差至多 $\epsilon$，略去末项所得估计误差不超过 $8(1-2^{-m})\epsilon+2^{1-m}$，所需增益最高为 $2^{m-1}g$。精确知道所有正增益的拒收概率，便可还原 $F$；对称概率分布由其特征函数唯一确定。
+
+对书中[全谱泊松零点钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，取整数 $n\ge2$。在 $g=\log n$ 处，基频与倍频分别读取 $n$ 与 $n^2$。拒收曲线右导数减左导数为 $-\eta[\Lambda(n)/\sqrt n+\Lambda(n^2)/n]/(4Z)$。两项均可由同一个算术函数核对；若 $n$ 不是素数幂，此处导数连续。
+
+<a id="mirror-hexagram-rejected-fraction-small-gain"></a>
+
+**[双遍端点读头](#mirror-hexagram-two-quarter-pulse-rh-noise)在小增益下很少出错。只看出错的尝试，全谱零点钟和有限零点表给出的拒收比例相同吗？** `MODEL` 令 $N$ 为报出任一邻类的概率，$R$ 为拒收概率，记 $D(g)=1-F(g)$。由四个读出口的概率有 $N=D(g)/4$ 和 $R=[2D(g)+D(2g)]/8$。在 $D(g)>0$ 时，出错样本中被拒收的份额为
+$$
+\frac{R}{R+N}=\frac{2+r}{4+r},\qquad r=\frac{D(2g)}{D(g)} .
+$$
+
+`ARGUED` 对任何对称的相位抽样，$1-\cos(2x)=2(1-\cos x)(1+\cos x)$ 给出 $0\le r<4$。严格上界来自 $D(g)>0$：在有正贡献的样本上 $\cos x<1$。对于固定的有限零点表，二阶矩 $V>0$，故 $D(g)=Vg^2/2+O(g^4)$，增益趋零时拒收份额趋于 $3/4$。对于完整泊松配对谱，小增益尖点给出 $D(g)\sim c_\eta |g|\log(1/|g|)$，故 $r\to2$，同一拒收份额趋于 $2/3$。两类钟的总错误率都趋于零，但从错误样本内部仍可读出截断与全谱的差别。
+
+<a id="mirror-hexagram-moving-zero-cutoff-crossover"></a>
+
+**[有限表和全谱的拒收比例](#mirror-hexagram-rejected-fraction-small-gain)之间，若逐步增高零点表，能否得到一个可计算的过渡？** `MODEL` 正负纵坐标保留到高度 $H$ 并以总质量 $Z_H$ 归一化，固定泊松宽度 $\eta>0$。令 $g\downarrow0$，同时 $gH\to a$，其中 $0<a<\infty$。比较 $g$ 与 $2g$ 时使用同一张表。定义
+$$
+J(a)=\int_0^a\frac{1-\cos u}{u^2}\,du .
+$$
+
+`ARGUED` 配对后，$D_H(g)=1-F_{\eta,H}(g)$ 为 $2\eta/Z_H$ 乘上正纵坐标的和 $\sum_{\gamma\le H}(1-\cos(g\gamma))/(\eta^2+\gamma^2)$。黎曼–冯·曼戈尔特计数的主项是 $T\log T/(2\pi)$。把 $u=g\gamma$ 限在 $[\epsilon,a]$ 内，缩放后的计数测度 $g\,dN(u/g)/\log(1/g)$ 弱趋于 $du/(2\pi)$。靠近原点的剩余项由 $1-\cos(g\gamma)\le g^2\gamma^2/2$ 控制，对 $g\log(1/g)$ 归一后其上极限为 $O(\epsilon)$。先令 $g$ 趋零，再令 $\epsilon$ 趋零，并用 $Z_H\to Z$，得
+$$
+\frac{D_H(g)}{g\log(1/g)}\ \longrightarrow\ \frac{\eta}{\pi Z}J(a),\qquad
+\frac{D_H(2g)}{D_H(g)}\ \longrightarrow\ r(a)=\frac{2J(2a)}{J(a)} .
+$$
+于是错读中被拒收的份额趋于 $(2+r(a))/(4+r(a))$。当 $a\downarrow0$，有 $J(a)\sim a/2$，份额趋于 $3/4$；当 $a\to\infty$，因 $J(\infty)=\pi/2$，份额趋于 $2/3$。每个有限 $a>0$ 都给出严格介于两者之间的份额。

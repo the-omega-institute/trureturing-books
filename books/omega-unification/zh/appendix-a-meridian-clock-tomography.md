@@ -446,7 +446,7 @@ $$
 
 ### 只读临界线相位时，怎样逐轮恢复曲率？ {#ou-forward-clock-wrapped-phase-curvature}
 
-`MODEL / ARGUED`。固定一个目标点，设三个曲率分量组成向量 $k$，已知它离初始估计的距离至多为 $E_0$。每次选择正零点纵坐标 $\gamma$ 和一组正交路线，仪器给出路线差值 $D$ 的相位 $\gamma D\bmod 2\pi$，圆周误差至多为 $\delta$。在本模型中，经典黎曼猜想作为输入，用来把所选零点登记在临界线上。对充分小的 $\delta>0$，若可用纵坐标无上限，每三次比较可将误差半径从 $E$ 缩为 $C\delta E$。若只允许 $\gamma\le\Gamma$，最终可达到且无法越过的误差量级为
+`MODEL / ARGUED`。固定一个目标点，设三个曲率分量组成向量 $k$，已知它离初始估计的距离至多为 $E_0$。每次选择一个正零点纵坐标 $\gamma$，引入的临界线定理 [@thm-ou-ch03-imported-rh] 给出相应零点 $1/2+i\gamma$。模型假定，对所选正交路线的差值 $D$，仪器可读取相位 $\gamma D\bmod 2\pi$，圆周误差至多为 $\delta$。对充分小的 $\delta>0$，若可用纵坐标无上限，每三次比较可将误差半径从 $E$ 缩为 $C\delta E$。若只允许 $\gamma\le\Gamma$，最终可达到且无法越过的误差量级为
 $$
 F_\Gamma=L^{2/(2+\alpha)}(\delta/\Gamma)^{\alpha/(2+\alpha)} .
 $$
