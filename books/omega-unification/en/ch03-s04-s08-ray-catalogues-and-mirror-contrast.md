@@ -109,7 +109,6 @@ For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ 
 ## D.5.9 Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity? {#mirror-finite-unit-contrast}
 
 [Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity?](ch03-s04-norm-thirty-ray-contrast.md#hub-finite-unit-contrast).
-
 ## D.5.10 How much contrast survives a paired-zero readout of a perfect geometric test? {#mirror-ou-ray-rh-binary-transport}
 
 `MODEL` Let the ordered spinor comparison first generate a classical bit $X$, with click probabilities $P_+,P_-$ on the mirrors. Use the same gain $g>0$ to convert this bit to a clock lag $gX$, then independently draw a signed ordinate $\Gamma$ from the full centered Poisson spectrum. Let the probe click, $Y=1$, with probability $(1-\cos(gX\Gamma))/2$. Observing only this probe gives
@@ -141,7 +140,6 @@ M_B\sim\frac{\log(1/\alpha)}{64g^2 V_B}\,p^6 .
 $$
 
 If the powered test above is run first, using $O(\log p)$ ternary operations with reusable preparations, then $\Delta\to1$ and the full-band click probability tends to $(1-F_\eta(g))/2>0$. A uniformly bounded number of independent readings suffices as $p$ grows. The same holds for a bounded spectrum satisfying $F_B(g)<1$. This calculation assumes an instrument with the stated gain and prediction-dependent bias. It counts independent readings. Elapsed time also depends on preparation, calibration, and the duration of each reading.
-
 ### Can a coarse scale retain a height threshold? {#ou-gate-spread-rounded-grid}
 
 `MODEL / ARGUED` To recover an individual height from a ray reading, sample a positive zeta zero ordinate uniformly among occurrences, counting multiplicity, in the six-prime Gaussian ray experiment. Write $U=\gamma/n$ at integer cutoff $n$, and measure the bin $\lfloor(S_b(\gamma)-D_n)/h_n\rfloor$. At cutoff $n$ the risk is the minimum expected squared error for predicting $U$ given the bin. The predictor knows the cutoff, the multiplicity-weighted catalogue, the width and the applicable offset law, and also observes the realized offset in the experiments that record it. The width $h_n$ tends to zero and $nh_n$ tends to infinity. With known origin $D_n=0$, the least possible limiting mean-square risk for recovering $U$, over such grids, is $1/12-24025/829952$. The largest is $1/12$. Both occur with $h_n\sim1/(5\sqrt n)$. [Gaussian spread and six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-gate-selected-projective-spread)
@@ -151,7 +149,6 @@ If the powered test above is run first, using $O(\log p)$ ternary operations wit
 `ARGUED` Allow the common origin to move. For $K_n=25\lfloor\sqrt n/25\rfloor$ choose $h_n=(\ell_h-a_h/(nr_h))/K_n$ for large $n$ and the optimal $r_h$ above. Moving the origin from zero to $1/n^2$ leaves the two nonzero groups' limiting cuts in place and splits the even group at $U\to1/2$. Its gain is $1/32$, giving the sharp least limiting risk over all known deterministic origins and coarse widths. Indeed, a surviving even split forces the nearest edge to zero to lie at $c/n^2+o(n^{-2})$, $c>1/4$, along the chosen subsequence. It preserves the nonzero groups' threshold ratio when both split. The best pair of groups alone gains at most $58/(64\cdot16)$, which all three splits can exceed. If instead an independent uniform offset of half-width $a_n$ is drawn about any prescribed center and $na_n\to\infty$, the risk tends to $1/12$, even with the realized offset recorded. On the high tail, the probability that an edge separates a spread from its limiting atom is $O_\varepsilon((nh_n)^{-1}+(na_n)^{-1})$. [Sharp error with a moving origin and the law at scale $1/n$](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344889876)
 
 `MODEL / ARGUED` Bin frequencies alone can hide different joint height laws. Keep the tuned width, displace its origin by $v/n$, and withhold $v$. Write $v(r)=a_h/r_h-a_h/r$ using the optimal $r_h$ above. Compare fixed $v(1/2)$ with a draw from the known equal mixture of $v(1/3)$ and $v(2/3)$, independent of the sampled zero. In both models the high group uses its two bins equally in the limit, and each of the other groups uses a single common bin. The total variation distance between the two integer-bin laws tends to zero. Their limiting height risks are $119/1536$ and $17/216$. In the second model recording the displacement reduces the limiting risk to $5/64$. [Conditional means given the bin and the recorded-offset gain](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345237780)
-
 ## D.5.11 Exact unit contrast at the native tetrahedral hub {#mirror-ou-ray-native-joint-subgroup}
 
 `ARGUED` The native hub $H=(1+i+j+k)/2$ permits an exact description of every output pair. In the ray group write $K=\{1,i,j,k\}$, identifying overall signs. This is the Klein four-group. The tetrahedral rotation group is $G=K\rtimes\langle H\rangle$, with cyclic quotient $G/K$ of order three. Each seed pair has inverse components in this quotient, so all output pairs lie in
@@ -163,7 +160,6 @@ $$
 Conversely the seeds contain the diagonal pairs $(v,v)$ for $v\in K$. Conjugation by $(H,H^{-1})$ gives $(\sigma v,\sigma^{-1}v)$, where $\sigma$ cycles the three nonidentity elements. The latter subgroup meets the diagonal only at the identity since $\sigma v=\sigma^{-1}v$ requires $\sigma^2v=v$. Both lie in the abelian group $K\times K$, so they generate all $16$ pairs. Multiplying by the three powers of the hub pair gives all $48$ pairs in the displayed set. Each mirror separately has $12$ reachable outputs. The quotient condition specifies exactly which can be reached together by the same program.
 
 `CERT` Starting at the same input $1$, the §38.18 addresses $(1,6,15,10,42)$ applied individually prepare the rays $1,i,j,k,H$, respectively. Exact quaternion traversal from these labeled rays and their mirrors gives the stated $48$ pairs. In particular every pair in $K\times K$ is exactly reachable and a scalar reference can separate outcomes one and zero.
-
 ## D.5.12 Which four-dimensional ray catalogues require the second operation? {#mirror-ou-ray-ternary-depth-classification}
 
 `ARGUED` Fix a finite labeled set of rays and collapse repeated rays to single vertices. Compare this catalogue with its specified mirror by applying ternary operations to available preparations and testing the output against an original ray. If the span is four-dimensional and the mirrors belong to different oriented classes, one operation suffices except for **one hub incident to three or four mutually orthogonal leaves**. This exceptional shape requires exactly two operations. Incidence here means nonzero real inner product.
@@ -175,7 +171,6 @@ Choose distinct edge planes. They meet in a line $L$ and span a three-space $E$.
 Group rays other than $L$ by the plane they span with $L$. Rays in different groups must be orthogonal, since an edge between them would span a plane containing $L$ and the groups would coincide. Full rank gives at least two groups, so connectedness requires $L$ itself to be a catalogue ray. If a group contained two distinct rays, they would span its entire plane including $L$. All other groups would then be orthogonal to $L$, contradicting connectedness. Thus every group is a single leaf nonorthogonal to $L$. Full rank requires three or four such leaves. Send any three to $1,i,j$ by an orientation-preserving map. The hub has nonzero components along these three directions. Full rank or its nonzero overlap with a fourth leaf gives a nonzero fourth component. The preceding two-operation conjugation test therefore has a positive separation. An oriented orthogonal change of four-dimensional coordinates acts by left and right unit rotors, preserving the heap and the projective readings.
 
 `CERT` For a finite replay take all $12$ Hurwitz unit rays, four coordinate axes and eight half-integral units modulo overall sign. Among all their spanning subsets, $3410$ admit a one-operation test, $120$ require two operations, and $3$ are properly congruent to their mirrors.
-
 ## D.5.13 Can a paired-zero projection read a mirror sign? {#mirror-ou-ray-rh-biased-comparison}
 
 `MODEL` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use this chapter's full, zero-centered signed Poisson spectrum, $F_\eta(t)=\mathbb E\cos(t\Gamma)$. On the star catalogue suppose an interface directly converts the ordered projective reading's displacement from the mean of the two predictions into a signed lag. With gain $g>0$ the mirrors give opposite lags $\pm\lambda$, where $\lambda=8g|wxyz|$. Pairing the zeros makes $F_\eta$ even, so this spectral reading at zero bias agrees exactly on the two signs.
@@ -232,12 +227,13 @@ For any $u,v,w\in\mathbb R^3$, put $P_u=(I+u\cdot\sigma)/2$, where $\sigma$ deno
 $$
 \operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
 $$
-For unit vectors these matrices are pure qubit projectors.
 :::
 
 ::: proof
 Expand the three matrices in the ordered product and take its trace. The real part contains the three pairwise dot products, and the imaginary part contains their oriented scalar triple product, all with the common factor $1/4$. The full proof is checked by the Lean kernel.
 :::
+
+`ARGUED` If $u$ is a unit vector, the Pauli relations give $(u\cdot\sigma)^2=I$. Thus $P_u$ is Hermitian, $P_u^2=P_u$ and $\operatorname{tr}(P_u)=1$. Its eigenvalues belong to $\{0,1\}$ and sum to one, so it is a rank-one projector.
 
 `MODEL` Recombine the forward and reverse loop amplitudes coherently at $e_1$, with equal amplitude gains and matched dynamical phases. Let $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$ and $b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$, with the same nonzero complex gain $c$ in both arms. The balanced difference port records the power fraction $D=|a-b|^2/[2(|a|^2+|b|^2)]$. In the spin-half model with geometric phases $\pm\Omega/2$, this is $\sin^2(\Omega/2)=t^2/(1+t^2)$.
 
@@ -266,6 +262,18 @@ Since $z^2=1-x^2-y^2$ and $\tan(|\Omega|/2)=z/(1+x+y)$, we have $K=(1+x+y)/\sqrt
 `CERT` An integer enumeration certifies the lower bound. Loop over $1\le d\le147$, $0\le i<d$ and $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$. Keep $d^2-i^2-j^2=k^2$ only for positive integer $k$ with $\gcd(i,j,k,d)=1$. This gives all $2279$ off-floor rational pivots up to coordinate exchange in the stated range. Test whether $(ij)^2+(kd)^2$ is a perfect square $m^2$. Exactly $85$ rows pass and have rational $H$. Group these by the reduced fraction $(m-ij)/d^2$. The sole group with more than one row consists of the displayed pair with $H=1/9$. This finite check includes every smaller denominator.
 
 `CERT` From the repository root, run `python3 books/omega-unification/replay/rational-octant-clock.py` to reproduce the enumeration. The program visits every pivot of least denominator at most 147, tests rationality of $H$ with integer squares and groups the results by reduced fractions. For each route in the sole matching pair it prints the half-solid-angle tangent and dark-port probability. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/72b151e25c7bfb763ea415c13cc71625b42df175/books/omega-unification/replay/rational-octant-clock.py)
+
+<a id="mirror-arc-rational-isochrone-phase-reference"></a>
+
+**How much readout amplitude should the reference receive when the phase origin is unknown?** `MODEL` Use the [isochronous pivots of denominators $3$ and $147$](#mirror-arc-first-rational-same-duration-pair). Choose the common loop orientation so that both fringe phases $\Omega_1,\Omega_2$ are positive. Take quadratures of a reference loop of known zero geometric phase and of the route to be identified, using the same phase origin. Subtract the DC terms and represent the cosine and sine readings in each pair by one complex number. For calibrated reference and target amplitudes $r,s>0$, the joint noiseless data are $e^{i\beta}(r,s e^{i\Omega_j})$. The unknown offset $\beta$ is shared within a reference–target observation. Bound the measurement error by $\eta$ in the Euclidean norm on $\mathbb C^2$.
+
+`ARGUED` Put $z_j=e^{i\Omega_j}$. Substituting the half-angle tangents $1/7,31/311$ in $z=(1-t^2+2it)/(1+t^2)$ gives $|z_1-z_2|=94/1105$ and $\cos((\Omega_1-\Omega_2)/2)=1104/1105$. Each candidate permits every $\beta$. The shortest distance $D$ between their two data orbits satisfies
+
+$$
+D^2=2(r^2+s^2)-2\left|r^2+s^2 z_1\overline{z_2}\right|.
+$$
+
+In the squared distance, the cross term is the real part of the inner product times a free phase, so it can attain the magnitude of the inner product. For fixed $r^2+s^2$, the squared magnitude equals $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$. The unique optimal balance is therefore $r=s$. In units with $r^2+s^2=2$, this gives $D=2/\sqrt{1105}$. At the optimal balance, identification for every admissible offset and error is guaranteed exactly when $\eta<1/\sqrt{1105}$. At equality the midpoint of a closest pair fits both routes. With the reference turned off, $r=0$, the two data circles coincide.
 
 <a id="mirror-s-arc-rational-clock-split"></a>
 
@@ -595,7 +603,6 @@ $$
 where $B$ is the rate on the bent rail and $D_{\max}$ is the attainable maximum on the diagonal.
 
 `CERT` Here $m\simeq0.18219494$, $S-h\simeq0.73000393$, and the peak momentum parameter on the bent rail exceeds $0.45$. Taking $w=1/10$ gives $B\simeq0.99834079$ and $D_{\max}\simeq0.98237534$. An absolute error strictly below $(B-D_{\max})/2\simeq0.00798273$ in the reported mean rate guarantees discrimination between the two routes. At equality the midpoint report fits both. If the laboratory time tags are exact and each of the two proper-time stamps has absolute error at most $\varepsilon$, the rate error is at most $\varepsilon/\Delta t$. The threshold applies to the specified preparation and exact terminal equality at $T_*$.
-
 ### D.5.13.1 Tetrahedral path records and their discrimination {#mirror-tetrahedral-path-discrimination}
 
 Start with the [four-path witness](#mirror-native-four-path-phase-witness). Its [three-phase visibility threshold](#mirror-tetra-three-phase-threshold) and [admissible mixtures](#mirror-tetra-native-mask-weights) describe which scalar phase preparations can reproduce the records. To distinguish preparations experimentally, compare the [single passage](#mirror-tetra-single-use-distance) with the [repeated binary reading](#mirror-tetra-repeated-binary-readout).
@@ -627,7 +634,6 @@ Start with the [four-path witness](#mirror-native-four-path-phase-witness). Its 
 <a id="mirror-tetra-repeated-binary-readout"></a>
 
 [If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
-
 
 ### D.5.13.2 Observer windows and six-beat transport {#mirror-observer-window-and-six-beat-transport}
 
@@ -964,29 +970,23 @@ $$
 **How many native gate instructions reproduce the endpoint of horizontal transport around an octant?** Start at spinor $1$ and traverse the [octant triangle](#mirror-octahedral-phase-readout) $m$ times. Choose the orientation giving return spinor $\exp(im\pi/4)$; reversal conjugates it. Compare the signed spinor output of a complete gate word on this input. The 64-gate orbit of §38.18 reaches exactly $\{1,i,-1,-i\}$ above the base point $i$. For odd $m$ no native word reaches the target exactly. For $m$ congruent to zero modulo eight the minimum length is zero. Residues two and six need one instruction, and residue four needs two. The 23 signed units reachable in one instruction from $1$ include $\pm i$ and omit $-1$, which is reachable in two instructions.
 
 `ARGUED` Even when a full-loop endpoint is reachable, an individual horizontal edge can have a positive approximation error. On the short arc $i\to j$ the horizontal terminal spinor starting at $1$ is $r=(1+k)/\sqrt2$. The path $\exp(k\theta/2)$ conjugates $i$ into $\cos\theta\,i+\sin\theta\,j$, with generator perpendicular to the Hopf fiber. For the 24 reachable units $p$, their real four-dimensional overlap is $\langle p,r\rangle=(p_0+p_3)/\sqrt2\le1/\sqrt2$. The bound covers both the coordinate units and the half-integer units. The spinor $p=(1+i+j+k)/2$ attains it and projects to $j$. Thus the minimum angular error of a native word at this specified lifted vertex is $\pi/4$, with minimum chord distance $\sqrt{2-\sqrt2}$. A measurement restricted to the base direction $j$ misses this error entirely.
-
 ## D.5.14 Native references for signed spinor comparisons {#mirror-ou-native-signed-spinor-reference}
 
 [Native references for signed spinor comparisons](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-native-signed-reference)
-
 ### D.5.14.1 Spinor Readout with Labeled Gates {#mirror-labeled-gate-spinor-readout}
 
 [Spinor Readout with Labeled Gates](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-labeled-gate-spinor)
-
 ## D.5.15 Three Calibrated Frames for Squared Readings {#mirror-three-common-calibrations}
 
 [Three Calibrated Frames for Squared Readings](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-three-frame-calibration)
-
 ### D.5.15.1 Error amplification near the identity {#mirror-common-frames-near-identity}
 
 [Error amplification near the identity](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-calibration-near-identity)
-
 ## D.5.16 Identifying a gate action from four scalar readings {#mirror-four-projective-continuation-readings}
 
 [Identifying a gate action from four scalar readings](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
 
 [Clocked rectangles and observer readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md).
-
 ## Arc and gate setups used by these experiments
 
 - <a id="mirror-arc-eight-octant-clock-metric"></a> [Do a rest clock and eight octant rates determine proper time on every piecewise-constant-velocity route?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric)
