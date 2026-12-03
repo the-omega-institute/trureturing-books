@@ -812,6 +812,28 @@ $$
 
 归一化消去共同增益，各探针的相位因子在环积中抵消。配比相同时，反射 $c\mapsto-c$ 使 $G$ 共轭，因而保持各对的平方重叠 $|G_{ij}|^2$。把 $p_{g_1}\in[0,1]$ 等分为 $256$ 段，每段用端点处的有理区间包住仿射的 $K_{ij}$，再计算 $J$。即使两路各自拟合配比，直达仍有 $J>1/100$，折行仍有 $J<-1/100$。因此有向环积的读数间隔大于 $1/50$。独立的 128 位区间计算把第一、第三个正零点分别隔离在上述区间，并按每条路线的 256 个闭混合区间包住各个仿射核元。[零点边界与环积证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322593256) · [环积推导与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7308184011)
 
+<a id="ou-octant-three-width-component-frames"></a>
+
+**独立分量标架中的三档辨路（`MODEL / ARGUED / CERT`）。** 沿用同一个有向探头及直达、折行的中心 $c=-1,+1$，由 [@thm-ou-ch03-imported-rh] 取实际零点的实纵坐标。现在记录 Hermite–Biehler 分量比的模长与有序相对相位。两路各自给每对 $\pm g$ 的两端赋同一非负权重 $w_g$，各自的整组权重在三档上保持固定，归一化谱增益满足 $\mu=2\sum_{g>0}w_g/g^2\in[1/4,1]$。探头方向、分量标架的手性及宽度次序保持标定，用时舍去。[八分球面末端标架](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
+
+$$
+H(z)=\sum_{g>0}\frac{2w_g z}{g^2-z^2},\qquad
+S(h)=\frac{(2\operatorname{Re}h,2\operatorname{Im}h,1-|h|^2)}{1+|h|^2}.
+$$
+
+按 $b=1,2,4$ 读 $h_b=H(c+ib)$。三个模长和相对第一档的两个相位足以在任意共同相位原点重建三个球面向量。实正交分量标架的保向变换在球面上绕第二轴转动，改变共同相位原点则绕第三轴转动。因此，以 $S(h_b)$ 为有序行的行列式 $D(c)$ 不受两路分别拟合标架和相位原点的影响。配权相同时，中心反号使 $h_b\mapsto-\overline{h_b}$，翻转球面向量的第一坐标，故 $D$ 反号。
+
+证书对每组允许的配权给出 $D(-1)>16/1155$ 和 $D(1)<-16/1155$。令 $\delta=g^{-2}$，以 $2w_g/(\mu g^2)$ 为概率权。将 $H(1+ib)/\mu$ 的实、虚部记为 $A_b,V_b$，令 $N_b=A_b^2+V_b^2$。把三行的分母提出后，行列式分子为 $4\mu^2(P-\mu^2 Q)$，其中 $P=\det[A,V,\mathbf1]$、$Q=\det[A,V,N]$。以 $z=1+ib$ 展开 $z/(1-\delta z^2)=z+\delta z^3+\delta^2z^5/(1-\delta z^2)$，在 $g>14$ 下用 $\mathbb E\delta$ 的 $128$ 个区间包住这些期望，得 $Q-16\max(P,0)>27/10$。分母不超过 $(1+2\mu^2)(1+5\mu^2)(1+17\mu^2)$，将所得下界在增益区间取最小值即得所述界。若直接给三个重建球面向量加误差，逐行展开行列式可得 $\sqrt3$ 的乘积欧氏弦距 Lipschitz 界，每路的弦距误差小于 $16/(1155\sqrt3)$ 即可保住符号。[统一界与有理区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304633785)
+
+对匹配的谱权，共报要求保留的向量张成至多二维，因为保向旋转无法在张成三维的向量组上与反射一致。为证充分性，取平面方程 $aX+dY+c_0Z=0$。条件 $Y>0$ 保证 $(a,c_0)\ne(0,0)$。两路绕第二轴取相反角度，使转后第三坐标相同，水平分量各与 $(k,1)$、$(-k,1)$ 成正比，$k$ 只由平面决定。再绕第三轴转一次就能对齐所有档。任取两档都满足平面条件。若放宽增益限制，只给首对 $\pm g$ 取权重 $\mu g^2/2$，则取 $\delta=g^{-2}$ 和
+
+$$
+\mu_*=\sqrt{\frac{\delta(3-6\delta+221\delta^2-170\delta^3)}{1-13\delta}}
+\in(0.1262122,0.1262123)
+$$
+
+会使三档行列式同时为零，三档也就精确共报。同一首对在 $\mu=1/2$ 时给出 $-0.070976<D(1)<-0.070975$。这里的分量比受谱增益控制，上文环积则在特征向量归一化后消去了共同增益。[首枚纵坐标证书](ch03-s04-s01-finite-signed-hopf-grid.md#ou-hopf-first-ordinate-certificate) · [三档碰撞与标架配平](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304633785)
+
 `MODEL` 把上述显式公式的背景用于一个固定延迟差的实验。对[直弧与两条镜像直角折路](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)，假定已标定的装置能从输运后的标架给出延迟偏移 $\sigma d$，其中 $d=1/512$，三路分别取 $\sigma=0,+1,-1$。取 $u=1/256$，给每个带符号的零点纵坐标按 $H_u(\gamma)=\tfrac{3u}{2}[\operatorname{sinc}^4(u\gamma)+\operatorname{sinc}^4(u\gamma/\sqrt2)]$ 加权，计重后归一化为概率律 $\mu$。固定制备并扫描 $s_j=1/32+j/192$，$j=0,\ldots,12$。记 $p_\nu(s)=\int\cos^2(s\gamma/2)\,d\nu(\gamma)$，取对比 $D_\nu(s)=p_\nu(s+d)-p_\nu(s-d)$。
 
 `ARGUED` 由经典 RH [@thm-ou-ch03-imported-rh]，上述权重作用于实纵坐标。两处平移窗均落在零和 $\log2$ 之间。极点项与伽马核的首项抵消后，$D_\mu$ 是正系数指数项之和。设 $L$ 将序列前移一档。每个候选高度 $\gamma_i$ 的正弦读数由 $L^2-2\cos(\gamma_i/192)L+1$ 消去，以零高度补足六个因子得到 $Q$，有重复高度时仍消去整个序列。取 $h=1/192$、$q_\ell=2\ell+1/2$。全谱展开的底为 $e^{h/2}$ 与 $e^{-q_\ell h}$（$\ell\ge1$），均为正且不等于一。在每个这样的底 $x$ 上，各因子至少为 $(1-x)^2>0$，而 $Q$ 的系数绝对值之和至多为 $4^6$。只保留 $\ell=120$ 这一正项，用有理上下界估算指数与归一化总质量，所得分离大于 $2.35\cdot2^{-40}$。因此 $\max_j|D_\mu(s_j)-\lambda D_\nu(s_j)|>2^{-40}$，其中 $\nu$ 可用任意至多六个绝对高度，$\lambda$ 是任意共同实增益系数。[固定延迟差的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307893724)

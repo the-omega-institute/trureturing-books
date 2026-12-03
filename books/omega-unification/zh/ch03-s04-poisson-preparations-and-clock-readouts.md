@@ -23,6 +23,62 @@ $$
 
 <a id="ou-isotropic-speed-transport"></a>[各向同性速度、球面输运与正交可加钟时](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)。
 
+<a id="ou-octant-projective-phase-slopes"></a>
+
+**三条相位与两端斜率（`MODEL / ARGUED / CERT`）。** 在八分球面上，将两路的末端切向 $e_2,-e_1$ 投向同一个固定探头 $-(e_1+e_2)$，得到直达、折行的探测中心 $c=-1,+1$。仪器按带标签的偏移 $j$ 读取 $f_\lambda(c+j)$ 的射影相位，舍去行程用时。由经典 RH [@thm-ou-ch03-imported-rh]，所有非平凡零点都有实纵坐标。取首对单零点 $\pm g$ 的留数各为一，其余带符号纵坐标的留数为其解析重数乘以 $\lambda\in[0,1]$。记 $w_\gamma$ 为正纵坐标 $\gamma$ 处的总留数。配对和由零点计数保证收敛。它的分差给出 [§3.1 的实边界核](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)在这组权重下的形式。
+
+$$
+f_\lambda(t)=\sum_{\gamma>0}\frac{2w_\gamma t}{\gamma^2-t^2},\qquad
+K(u,v)=\frac{f_\lambda(v)-f_\lambda(u)}{v-u},\qquad K(u,u)=f'_\lambda(u).
+$$
+
+允许两路各拟合一个保定向的实射影标架。在偏移 $0,1,2,3$ 处，两路分别读 $(-1,0,1,2)$ 与 $(1,2,3,4)$ 上的相位。记 $a,b,c_3,d_4$ 为 $f_\lambda$ 在 $1,2,3,4$ 的值。由奇性和首对零点之间的严格单调性，这两组有序相位可对齐，恰当且仅当交比相等，即 $(c_3-a)(d_4-b)-2b(d_4-c_3)=0$。左边在共同增益 $\lambda$ 中至多二次，在 $0,1$ 两端异号，故在 $[0,1]$ 恰有一根。证书给出 $\lambda_*\in(0.0757787530,0.0757787533)$。在共同标架下，严格递增的 $f_{\lambda_*}$ 已能辨路。[首枚纵坐标的隔离](ch03-s04-s01-finite-signed-hopf-grid.md#ou-hopf-first-ordinate-certificate) · [交比异号与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299672081)
+
+将偏移改为 $1,2,3$，在外侧两点同时保留斜率。每路在测斜率时固定自己的标架，并可为两条斜率拟合一个共同的未知正倍率。若 $x<y<z$ 对应相位 $a_0<a_1<a_2$，射影变换
+
+$$
+M(s)=\frac{(a_2-a_1)(s-a_0)}{(a_1-a_0)(a_2-s)}
+$$
+
+把三相位定为 $0,1,\infty$。在 $0$ 与 $\infty$ 分别用 $s$ 和 $-1/s$ 读导数。首端斜率除以末端斜率，消去共同倍率，得到
+
+$$
+J=\frac{f'_\lambda(x)}{f'_\lambda(z)}
+\left(\frac{a_2-a_1}{a_1-a_0}\right)^2
+=\frac{G(y,z)}{G(x,y)},\qquad
+G(u,v)=\frac{K(u,v)^2}{K(u,u)K(v,v)}.
+$$
+
+最后一个等式用到等距。三相位定住标架后，两对正斜率可配平的充要条件就是 $J$ 相同。删去任一斜率，只需调共同倍率。删去中间相位，固定两端的变换 $s\mapsto k s$（$k>0$）还可将两端斜率分别乘以 $k,k^{-1}$，这两个自由参数能配平任意一对正斜率。
+
+直达与折行的三元组分别为 $(0,1,2)$ 与 $(2,3,4)$。在交比碰撞区间内，直达的 $J$ 减折行的 $J$ 介于 $1.64\times10^{-6}$ 与 $1.68\times10^{-6}$ 之间。即使两路的谱尾增益各自在 $[0.07577875,0.07577876]$ 内选取，差仍大于 $1.19\times10^{-6}$。固定探头并对完整输运标架施加地址 $30030$ 的对角门，中心变成 $(0,1)$，在碰撞区间内差仍为正。再施加地址 $462$ 的对角门，中心成为 $(1,1)$，共同增益下的各项读数完全相同。[斜率比与续接证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299672081)
+
+谱尾增益改变谱权，斜率倍率改变读数单位。若另有测量误差，标称标架的角坐标为 $\theta_i=2\arctan f_\lambda(t_i)$，变换标架后在实际读数坐标中比较角度与角速率。两相邻半弦长都至少为 $s_0$ 时，逐相位角误差至多 $\varepsilon<s_0$、逐斜率相对误差至多 $\eta<1$，每组 $\log J$ 的误差至多 $4\varepsilon/(s_0-\varepsilon)+2\eta/(1-\eta)$。此界来自两条对数半弦和两个对数速率的差。标称标架可取 $s_0=0.012$，在上述较宽增益带内，若 $\varepsilon=10^{-9}$ 弧度、$\eta=10^{-7}$，$\log J=-5\times10^{-7}$ 可作判别阈值。任意射影标架可以压短半弦，故实际标架的半弦界是有噪声判别的额外标定。[角坐标误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299672081)
+
+<a id="ou-octant-two-probe-tail-gain"></a>
+
+**实零点谱上的两探针共报（`MODEL / ARGUED / CERT`）。** 沿用 $c=-1,+1$、首对单位留数与谱尾增益 $\lambda\in[0,1]$。每路可选自己的 $\lambda$，但同路两枚探针共用它。标签 $s,t$ 给出位置 $x=c+ds$、$y=c+dt$。取归一化实柯西向量 $u_\lambda(x)=\Phi_\lambda(x)/\|\Phi_\lambda(x)\|$，其中 $(\Phi_\lambda(x))_a=\sqrt{w_a}/(a-x)$，$a$ 遍历带符号纵坐标。第一枚探针张成记忆直线，第二枚的平方投影读数为 $Q=G(x,y)$。对每对不同标签 $s,t\in[-5,5]$，即使两路各指定一个间距 $d\in[499/500,501/500]$，两路也各自可以达到区间中的每个值
+
+$$
+\left[1-\frac{71}{20000}(t-s)^2,\;1-\frac{169}{50000}(t-s)^2\right].
+$$
+
+所有探针都在 $|x|\le 601/100<g$ 的同一无极点间隙。每项 $(a-x)^{-1}(a-y)^{-1}$ 为正，在同一实特征标架中有符号的归一化相关为 $\sqrt Q$。区间内每个精确共报值也给出相同的两向量 Gram 矩阵，连同余量 $1-Q$ 一起共报。相等的 Gram 矩阵给出两组带标签特征向量间的正交等距对应。
+
+零增益时，可将首对模型直接写成二维单位向量，得到
+
+$$
+1-Q_0=\frac{g^2(y-x)^2}{(g^2+x^2)(g^2+y^2)}
+>\frac{179}{50000}d^2(t-s)^2.
+$$
+
+全增益时，令 $M_j(x)=\sum_a m_a/(a-x)^j$，其中 $m_a$ 是重数。单位向量的平方速度为 $\|u'_1\|^2=(M_4-M_3^2/M_2)/M_2$。计算使用[前八枚正零点的隔离与 $N(46)=8$](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)。由配对乘积，
+$\sum_{a>0}m_a/(a^2+1/4)=(2+\gamma_{\mathrm{EM}}-\log(4\pi))/2$，其中 $\gamma_{\mathrm{EM}}$ 为欧拉常数。减去已隔离的八项，再在 $a\ge46$ 处比较分母，给出尾质量 $10397/10^6<\sum_{a\ge46}m_a/a^2<10401/10^6$。以此联合包围尾部的 $M_4-2\beta M_3$，并用 $(M_4-2\beta M_3+\beta^2M_2)/M_2$ 上界平方速度，证书给出 $\sup_{|x|\le601/100}\|u'_1(x)\|^2<21/6250$。
+
+由 $1-Q_1\le\|u_1(y)-u_1(x)\|^2$ 和弧长界，得 $1-Q_1<(21/6250)d^2(t-s)^2$。代入间距上下界，所列区间严格夹在每路的 $Q_0$ 与 $Q_1$ 之间。归一化分母由首对留数保正，$Q_\lambda$ 连续，故每路都能达到整个区间。取 $d=1$、标签 $0,5$，两路的位置为 $(-1,4)$ 和 $(1,6)$。零增益的两份余量分别为 $25g^2/[(g^2+1)(g^2+16)]$ 与 $25g^2/[(g^2+1)(g^2+36)]$，确实可辨。分别拟合谱尾增益时，两路都能报 $731/800$ 与余量 $69/800$。这种共报在精确测量时已经发生，源于两路可各自改变谱尾的相对权重。[有理数界与全谱尾估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302158993)
+
+**Gram 读数与素数旋子轨道（`ARGUED`）。** 上述正交对应作用在谱特征空间。若换成单位指针的算术轨道，记忆份额与实 Gram 秩给出的等价关系和轨道等价互不可比。固定记忆轴 $i$，比较指针 $v$ 的份额 $(v_i^2,1-v_i^2)$ 与 $(i,j,v)$ 的实 Gram 秩。只准用六个范数五字母 $1\pm2i,1\pm2j,1\pm2k$ 共轭。字母 $1+2i$ 将 $j$ 送到 $u=(0,-3,4)/5$，份额同为 $(0,1)$，秩却由二变三。取 $w=(0,32039,-6840)/181^2$，则 $w$ 与 $u$ 的份额及秩相同，两个 Gram 行列式依次为 $46785600/1073283121$ 与 $16/25$（分别是第三坐标的平方）。从 $j$ 出发，每步至多给分母再乘一个 $5$，而 $w$ 的既约分母为 $181^2$，故 $u,w$ 分居不同轨道。[素数旋子与腰面指针](appendix-g-waist-spin-calibration.md#ou-waist-unoriented-winding) · [两个精确反例](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+
 <a id="ou-poisson-delay-cusp"></a>
 
 微小的计时误差如何进入算术钟？对上文的完整带符号泊松混合，记 $F(t)=\mathbb E e^{it\gamma}$、$D(t)=1-\Re F(t)$。以 $p_j$ 表示各中心概率，$u_j$ 表示中心高度，$a$ 表示共用宽度，$Z_j$ 表示 各中心的全谱归一化因子。置 $A=\sum_j p_j a/Z_j$、$B=1-\gamma_{\rm E}-\log(2\pi)$，则短时展开为

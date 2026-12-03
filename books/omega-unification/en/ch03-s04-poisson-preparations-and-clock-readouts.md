@@ -23,6 +23,62 @@ A [clock filter for a selected prime frequency](ch03-s04-s04-prime-frequency-clo
 
 <a id="ou-isotropic-speed-transport"></a>[Isotropic speed, spherical transport and the additive orthogonal clock](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport).
 
+<a id="ou-octant-projective-phase-slopes"></a>
+
+**Three phases and two endpoint slopes (`MODEL / ARGUED / CERT`).** On the octant routes, dot the final tangents $e_2,-e_1$ with the fixed detector $-(e_1+e_2)$. This gives probe centers $c=-1,+1$ on the direct and broken routes. At each labelled offset $j$, the instrument records the projective phase $f_\lambda(c+j)$ and discards travel time. Classical RH [@thm-ou-ch03-imported-rh] gives real ordinates for every nontrivial zero. Give each member of the first simple pair $\pm g$ residue one, and give every other signed ordinate its analytic multiplicity times $\lambda\in[0,1]$. Write $w_\gamma$ for the total residue at the positive ordinate $\gamma$. The zero count gives convergence of the paired sum. Its divided difference gives the [real boundary kernel of §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) with these weights.
+
+$$
+f_\lambda(t)=\sum_{\gamma>0}\frac{2w_\gamma t}{\gamma^2-t^2},\qquad
+K(u,v)=\frac{f_\lambda(v)-f_\lambda(u)}{v-u},\qquad K(u,u)=f'_\lambda(u).
+$$
+
+Allow each route to fit its own orientation-preserving real projective frame. At offsets $0,1,2,3$, the phases are evaluated at $(-1,0,1,2)$ and $(1,2,3,4)$, respectively. Write $a,b,c_3,d_4$ for the values of $f_\lambda$ at $1,2,3,4$. By oddness and strict monotonicity between the first signed poles, the two ordered phase lists can be aligned exactly when their cross ratios agree, or $(c_3-a)(d_4-b)-2b(d_4-c_3)=0$. The left side is at most quadratic in the common gain $\lambda$ and has opposite signs at $0$ and $1$, so it has exactly one root in $[0,1]$. The certificate locates it at $\lambda_*\in(0.0757787530,0.0757787533)$. With a shared frame, the strictly increasing $f_{\lambda_*}$ already separates the routes. [First ordinate isolation](ch03-s04-s01-finite-signed-hopf-grid.md#ou-hopf-first-ordinate-certificate) · [Cross-ratio signs and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299672081)
+
+Switch to offsets $1,2,3$ and retain the slopes at the outer two probes. Each route holds its frame fixed when measuring slopes and may fit one unknown positive multiplier common to both slopes. If $x<y<z$ have phases $a_0<a_1<a_2$, the projective map
+
+$$
+M(s)=\frac{(a_2-a_1)(s-a_0)}{(a_1-a_0)(a_2-s)}
+$$
+
+sends the phases to $0,1,\infty$. Use charts $s$ at $0$ and $-1/s$ at $\infty$ to read the derivatives. Dividing the first slope by the last cancels the common multiplier and gives
+
+$$
+J=\frac{f'_\lambda(x)}{f'_\lambda(z)}
+\left(\frac{a_2-a_1}{a_1-a_0}\right)^2
+=\frac{G(y,z)}{G(x,y)},\qquad
+G(u,v)=\frac{K(u,v)^2}{K(u,u)K(v,v)}.
+$$
+
+The last equality uses equal spacing. Once the three phases fix the frame, two positive slope pairs can be matched exactly when their values of $J$ agree. If either slope is erased, the common multiplier fits the remaining slope. If the middle phase is erased, the endpoint-preserving map $s\mapsto ks$ ($k>0$) also scales the endpoint slopes by $k,k^{-1}$. The two free parameters then fit any positive slope pair.
+
+The direct and broken triples are $(0,1,2)$ and $(2,3,4)$. Throughout the cross-ratio collision bracket, the direct $J$ exceeds the broken $J$ by between $1.64\times10^{-6}$ and $1.68\times10^{-6}$. The gap is greater than $1.19\times10^{-6}$ even when the routes choose their own spectral tail gains in $[0.07577875,0.07577876]$. With the detector fixed, apply diagonal gate $30030$ to the full transported frames. The centers become $(0,1)$ and the gap is still positive throughout the collision bracket. Applying diagonal gate $462$ next gives centers $(1,1)$ and identical readings at a common gain. [Slope-ratio and continuation certificates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299672081)
+
+The tail gain changes the spectral weights, while the slope multiplier changes the units of the readings. For measurement errors use angular coordinates $\theta_i=2\arctan f_\lambda(t_i)$ in the nominal frame and angular rates in the frame where readings are taken. If the two adjacent half-chord lengths are at least $s_0$, angular errors of at most $\varepsilon<s_0$ and relative rate errors of at most $\eta<1$ give an error of at most $4\varepsilon/(s_0-\varepsilon)+2\eta/(1-\eta)$ in each $\log J$. The bound comes from the differences of two log half-chords and two log rates. In the nominal frame one can take $s_0=0.012$. On the wider gain interval, with $\varepsilon=10^{-9}$ radians and $\eta=10^{-7}$, the threshold $\log J=-5\times10^{-7}$ distinguishes the routes. Projective frames can shrink the half-chords arbitrarily, so the noisy test requires a half-chord bound in the actual frame. [Angular error bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299672081)
+
+<a id="ou-octant-two-probe-tail-gain"></a>
+
+**Two-probe collisions on the actual zero spectrum (`MODEL / ARGUED / CERT`).** Keep $c=-1,+1$, unit residues at the first pair and a spectral tail gain $\lambda\in[0,1]$. Each route can choose its own $\lambda$, shared by both probes on that route. Labels $s,t$ give positions $x=c+ds$ and $y=c+dt$. Normalize the real Cauchy vector to $u_\lambda(x)=\Phi_\lambda(x)/\|\Phi_\lambda(x)\|$, where $(\Phi_\lambda(x))_a=\sqrt{w_a}/(a-x)$ and $a$ ranges over the signed ordinates. The first probe spans the memory line, and the squared projection of the second is $Q=G(x,y)$. For every pair of distinct labels $s,t\in[-5,5]$, even if each route has its own specified spacing $d\in[499/500,501/500]$, each route can attain every value in
+
+$$
+\left[1-\frac{71}{20000}(t-s)^2,\;1-\frac{169}{50000}(t-s)^2\right].
+$$
+
+All probes lie within $|x|\le 601/100<g$ in the same pole-free gap. Each product $(a-x)^{-1}(a-y)^{-1}$ is positive, so in the common real feature gauge the signed normalized correlation is $\sqrt Q$. Every exact match in the interval also matches the two-vector Gram matrix and the complementary share $1-Q$. Equal Gram matrices give a label-preserving orthogonal isometry of the feature vectors.
+
+At zero gain, writing the first-pair model as a two-dimensional unit vector gives
+
+$$
+1-Q_0=\frac{g^2(y-x)^2}{(g^2+x^2)(g^2+y^2)}
+>\frac{179}{50000}d^2(t-s)^2.
+$$
+
+At full gain write $M_j(x)=\sum_a m_a/(a-x)^j$, where $m_a$ is the multiplicity. The squared speed of the unit vector is $\|u'_1\|^2=(M_4-M_3^2/M_2)/M_2$. The calculation uses the [isolation of the first eight positive zeros and the count $N(46)=8$](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes). The paired product gives
+$\sum_{a>0}m_a/(a^2+1/4)=(2+\gamma_{\mathrm{EM}}-\log(4\pi))/2$, where $\gamma_{\mathrm{EM}}$ is Euler's constant. Subtract the eight isolated terms and compare denominators for $a\ge46$ to obtain $10397/10^6<\sum_{a\ge46}m_a/a^2<10401/10^6$. Enclosing the tail of $M_4-2\beta M_3$ jointly with this bound and using $(M_4-2\beta M_3+\beta^2M_2)/M_2$ to bound the squared speed gives $\sup_{|x|\le601/100}\|u'_1(x)\|^2<21/6250$.
+
+From $1-Q_1\le\|u_1(y)-u_1(x)\|^2$ and the arc length bound, $1-Q_1<(21/6250)d^2(t-s)^2$. The bounds on $d$ put the entire claimed interval strictly between $Q_0$ and $Q_1$ for each route. The first pair keeps the norms positive, so $Q_\lambda$ is continuous and each route attains the whole interval. At $d=1$ and labels $0,5$, the route positions are $(-1,4)$ and $(1,6)$. At zero gain their complementary shares are $25g^2/[(g^2+1)(g^2+16)]$ and $25g^2/[(g^2+1)(g^2+36)]$, which distinguish them. Fitting the tail gains separately lets both routes give $731/800$ and complement $69/800$ with exact measurements. [Rational bounds and the full spectral tail estimate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302158993)
+
+**Gram readings and prime rotor orbits (`ARGUED`).** The orthogonal isometry above acts in the spectral feature space. For arithmetic orbits of unit pointers, the equivalence given by memory shares and real Gram rank and the rotor-orbit equivalence are incomparable. Fix the memory axis $i$ and read $(v_i^2,1-v_i^2)$ and the real Gram rank of $(i,j,v)$ for a pointer $v$. Allow conjugation by the six norm-five letters $1\pm2i,1\pm2j,1\pm2k$. The letter $1+2i$ sends $j$ to $u=(0,-3,4)/5$. Both have shares $(0,1)$, but the rank goes from two to three. Now take $w=(0,32039,-6840)/181^2$. It has the same shares and rank as $u$, with Gram determinants $46785600/1073283121$ and $16/25$, respectively, given by the squares of the third coordinates. Starting at $j$, each turn can multiply the denominator by at most one factor of $5$. The reduced denominator of $w$ is $181^2$, so $u$ and $w$ are in different orbits. [Prime rotors and waist-route pointers](appendix-g-waist-spin-calibration.md#ou-waist-unoriented-winding) · [Two exact counterexamples](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+
 <a id="ou-poisson-delay-cusp"></a>
 
 How does a small timing error enter the arithmetic clock? For the full signed Poisson mixture above, let $F(t)=\mathbb E e^{it\gamma}$ and $D(t)=1-\Re F(t)$. Write $p_j$ for the center probabilities, $u_j$ for the center heights, $a$ for the common width and $Z_j$ for the full-spectrum normalizers at the respective centers. With $A=\sum_j p_j a/Z_j$ and $B=1-\gamma_{\rm E}-\log(2\pi)$, the short-time expansion is
