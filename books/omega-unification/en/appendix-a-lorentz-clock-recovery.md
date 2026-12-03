@@ -195,3 +195,39 @@ After division by $d$, the reciprocal correction from $dV_i$ has the ordinary ce
 Use $1+\lfloor(k-1)/2\rfloor$ fixed width fractions $t_i h$ and weights $c_i$ with $\sum_i c_i=1$ and $\sum_i c_i t_i^{2j}=0$ for $1\le j\le\lfloor(k-1)/2\rfloor$. Symmetry cancels the odd moments. The curl has smoothness $\beta-1$, so at $h=(\eta/L)^{1/(\beta+1)}$ the error is $O(L^{2/(\beta+1)}\eta^{(\beta-1)/(\beta+1)})$ with constants independent of $d$.
 
 For the lower bound fix $z,w$ and perturb $\lambda$ by a bump of width $r$, height $cLr^\beta$, and nonzero center derivative. The full proper-time rate has uniformly bounded sensitivity to $\lambda$. Each forward route spends at most $2r$ of $\tau$ in the support, so every same-endpoint comparison changes by at most $O(Lr^{\beta+1})$. Taking $r$ to be a small fixed multiple of the balancing width permits identical noisy reports under both models while their center curls differ by order $Lr^{\beta-1}$.
+
+## Local axis-ratio calibration removes drift at the full allowed scale {#ou-forward-clock-lorentz-calibrated-axis-drift}
+
+`MODEL / ARGUED` Keep the meridian slab class with derivative bounds $L$ for $\lambda(\tau),z,w$. Two batches totaling $O_k(1+d^{-1/(\beta+1)})$ route comparisons attain both sharp errors $R_z,R_w$ throughout the allowed drift class. The chart must contain the long window and the centered comparisons at its calibration nodes.
+
+For the first batch use nodes spaced by order $h_w$ in the long window of width $h_z$. The direct estimator above obtains $\lambda,w$ at these nodes to error $O(R_w)$. Degree-$k$ local interpolation gives $\widetilde\lambda$ with uniform error $O(R_w)$ on the window. The fixed interpolation stencil has bounded amplification of nodal errors and Taylor remainder $O(Lh_w^\beta)$. This uses $O_k(1+h_z/h_w)$ nodes.
+
+The second batch uses three directional weights $a_i=\ell_i q_i(\widetilde\lambda)^2$, with $\ell=(1,-2,1)$ and $q_i(\lambda)=1+f_i\lambda$. Write $U_i=w/q_i(\lambda)+dV_i$. For $e=\widetilde\lambda-\lambda$,
+$$
+\sum_i a_i\frac{w}{q_i(\lambda)}
+  =we^2\sum_i\frac{\ell_i f_i^2}{q_i(\lambda)}.
+$$
+Both constant and linear terms disappear under the second difference. After division by $d$, axis-ratio calibration contributes at most $O(R_w^2/d)=O(R_z)$.
+
+Implement each weighted integral as one real comparison. Within each span of the common sign kernel, divide the bounded weight $|a_i|$ by a fixed constant and use a binary selector matching its moments through degree $k$. Compare a straight path and its common-endpoint axial gate on the selected spans, and keep the paths identical on other spans. The sign is set by $\ell_i$ and the centering kernel. For total width $h_z$ and cell width at most $h_z/m$, the outer and axial selectors contribute normalized errors $O(L(h_z/m)^\beta)$ and $O((L/d)(h_z/m)^\beta)$. With $m=\lceil d^{-2/\beta}\rceil$, these terms and the reading noise contribute $O(R_z)$ after the final division by $d$.
+
+This estimates the point value $H=\sum_i\ell_i q_i(\lambda)^2 V_i$. At $d=0$ it equals $-w^2\sum_i\ell_i x_i/q_i(\lambda)/(2z)$, and
+$$
+\sum_i\frac{\ell_i x_i}{q_i(\lambda)}
+  =-\frac{1-\lambda^2}{8(1-\lambda^2/4)}.
+$$
+Thus the derivative of $H$ in $z$ stays away from zero for sufficiently small $d$. Substitute the first-batch point estimates of $w,\lambda$ and invert to recover $z$ to error $O(R_z)$. For $d$ bounded away from zero the direct estimator already has this order. The equal-axis subclass gives the lower bounds for both rates.
+
+## Can many coordinate faces share one axis-ratio calibration? {#ou-forward-clock-lorentz-multiaxis-drift}
+
+`MODEL / ARGUED` On an $n\ge2$ axis forward chart put $\tau=\sum_i s_i$, $A_i=zq_i$, $D_{ij}=dzw_{ij}$ and $\sum_i q_i/n=1$. Let $z,q_i,w_{ij}$ lie in fixed positive compact ranges with derivative bounds $L$. Assume the pointwise Gram matrix is Lorentzian and all axes are future timelike. Two batches totaling $O_k(n^2+1+d^{-1/(\beta+1)})$ comparisons recover $z$ to $O(R_z)$ and each $q_i,w_{ij}$ to $O(R_w)$. The entrywise error constants are independent of dimension.
+
+On coordinate face $(i,j)$ the two-axis parameters are
+$$
+z_{ij}=\frac{z(q_i+q_j)}2,\qquad
+\lambda_{ij}=\frac{q_i-q_j}{q_i+q_j},\qquad
+w'_{ij}=\frac{2w_{ij}}{q_i+q_j}.
+$$
+They satisfy uniform positivity and smoothness bounds. Use the two-batch calibration only on face $(1,2)$ to estimate $z_{12}$ to $O(R_z)$. On every other face through axis one, the direct long and short comparisons estimate $\lambda_{1j},w'_{1j}$ to $O(R_w)$. On each remaining face take one short normalized defect report $U_{ij}$ in the middle direction. Preschedule the direct face comparisons together with the first calibration batch.
+
+Put $r_1=1$ and $r_j=(1-\lambda_{1j})/(1+\lambda_{1j})$. Then $q_j=r_j/(\sum_i r_i/n)$ and $z=z_{12}(1+\lambda_{12})(\sum_i r_i/n)$. The denominators are bounded away from zero and averaging introduces no factor of $n$ in the errors. The faces through axis one recover $w_{1j}$ from $w'_{1j}$. On each remaining face use $w_{ij}=q_tU_{ij}+dx_tU_{ij}^2/(2z)$, where $q_t=tq_i+(1-t)q_j$. Error in $z$ is scaled by $d$, leaving error $O(R_w)$. When the model contains the earlier equal-axis interior subclass, the lower bounds for $z$ and each $w_{ij}$ also apply.

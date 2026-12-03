@@ -167,6 +167,7 @@
     - [H.2.2 具有正反射型的随机化 Hopf 读数](appendix-h-randomized-hopf-readout.md)
     - [H.2.3 圆弧体内在度量上的正转移](appendix-h-actual-guarded-intrinsic-epoch.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
+    - [单态连续提升的轻谱 CP 时间窗](appendix-a-light-spectrum-cp-window.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [I.2 Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
