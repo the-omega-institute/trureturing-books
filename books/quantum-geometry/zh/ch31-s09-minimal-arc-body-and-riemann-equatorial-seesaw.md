@@ -317,19 +317,25 @@ $$
 
 ### 31.9.2.2 自守格拉姆行列式上界与阿代尔乘积公式刚性下界 {#sec-ch31-9-2-2}
 
-为了无循环地锁死上述增长率，第二台核心引擎在自守 $\theta$-级数辅助向量族 $\{v_1, \dots, v_r\}$ 上构造**格拉姆内积矩阵** $\mathbf{G} = [\langle v_i, v_j\rangle]$——几何上即高维圆弧单胞的有向余体积平方——并将其夹在两堵铁壁之间（`文献结果` + `手工推导`）：
+算术 $\theta$ 提升论证中的余体积界适用于在相应假设下选取的非退化辅助数据。模 $1$ 的 `HypsAlt` 构造使用 $\theta$ 提升、伽罗瓦表示、余体积界与局部匹配。下面的欧氏格拉姆计算给出一个具体对照。[@rem-ch31-alpoge-landau-seesaw-literature] [附录 M.1 的算术输入](ch34-s28-s03-s01-sampling-windows.md#sec-ch34-s28-s03-s01-sampling-windows)
+
+取三个非零整四元数 $a,b,c$，内积取 $\mathbb R^4$ 上的标准欧氏内积。记 $(v_1,v_2,v_3)=(a,b,c)$，令 $G=[\langle v_i,v_j\rangle]$。归一化前的格拉姆行列式是整数 $N=\det G$，并记 $P=\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2>0$。把 $G$ 的第 $i$ 行和第 $i$ 列各除以 $\lVert v_i\rVert$，便得到单位向量的格拉姆矩阵。它的行列式 $\operatorname{detGram3}(a,b,c)=N/P$ 是这三个单位向量张成的平行体的体积平方。由 $x^{\mathsf T}Gx=\lVert\sum_i x_i v_i\rVert^2$ 可知，$G$ 半正定，且 $N>0$ 当且仅当 $a,b,c$ 线性无关。阿达马不等式给出 $N\le P$。
+
+设非零有理行列式 $q$ 的既约分母整除正整数 $D$。那么 $Dq$ 是非零整数，对每个素数 $p$ 都有 $\operatorname{padicNorm}(p,Dq)\le 1$。对 $Dq$ 应用乘积公式，得到 $\lvert Dq\rvert=\left(\prod_p^{\mathrm{fin}}\operatorname{padicNorm}(p,Dq)\right)^{-1}\ge 1$，所以 $\lvert q\rvert\ge 1/D$。当 $N>0$ 时，整数下界 $N\ge1$ 除以 $P$ 就给出归一化下界 $1/P$。[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)
 
 $$
 \begin{aligned}
-0 < \mathcal{F}_{\mathrm{Adelic}}(D) &\le \det\mathbf{G} \le \prod_{j=1}^{r} \langle v_j, v_j\rangle, \\
-\lvert N\rvert &= \prod_{p}^{\mathrm{fin}} \operatorname{padicNorm}(p, N)^{-1} \ge 1 \qquad (N \in \mathbb{Z} \setminus \{0\}).
+0\le N/P &\le 1,\\
+1/P\le N/P &\le 1 \qquad (N>0).
 \end{aligned}
 $$
 
-右端上界是经典的**阿达马（Hadamard）行列式对角范数乘积不等式**，左端正下界则植根于算术整性与乘积公式铁律——“任何非零整数的阿基米德绝对值至少为 $1$”！在 `OmegaMath` 有理底座上，这一刚性下界由冻结定理 [`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula) 给出最透明的算术原型（`手工推导`）：对一切非零整数 $N \in \mathbb{Z}\setminus\{0\}$，素数 $p$-进范数恒满足 $\operatorname{padicNorm}(p, N) \le 1$，故 $\lvert N\rvert \cdot \prod_p \operatorname{padicNorm}(p, N) = 1$ 直接迫使 $\lvert N\rvert \ge 1$（对公分母整除 $D \ge 1$ 的非零有理数 $q$ 则给出正下界 $\lvert q\rvert \ge D^{-1}$）；配合理想正交双弧三元组的严格正格拉姆余量 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4} > 0$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）与单纯二上链闭合正合律（[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)），算术体积单胞被彻底禁止坍缩为零体积平直碎片！
+对 $(\mathbf{1},p_{1/2},q_{1/2})$，范数平方分别为 $1,2,2$，且 $N=1$，所以归一化行列式恰好达到下界 $1/P=1/4$。冻结的正交三元组结果用 `IntRatio.Equivalent` 表达同一个等式。[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)
+
+对 $(\mathbf{1},p_{1/2},p_{1/2}^{2})$，第三个向量等于 $2(p_{1/2}-\mathbf{1})$，所以三者线性相关。此时 $P=8$，而 $N/P=0$。正下界以 $N>0$ 为前提。
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="gram-covolume-adelic-product-floor" height="520"}
-**格拉姆余体积阿达马上界与阿代尔乘积公式整性地板实验卡（`gram-covolume-adelic-product-floor`）。** 虚线墨色单位立方体标示阿达马上界 $1$，三条青色单位向量 $a, b, c$ 张成受光紫色平行体承载 $\operatorname{detGram3}$，当整数格拉姆行列式 $\det G \neq 0$ 时由乘积公式 $\lvert N\rvert\prod_p\lvert N\rvert_p = 1 \implies \lvert\det G\rvert \ge 1$ 托在青色整性地板 $1/(\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2)$ 之上（基准三元组 `(1, pHalf, qHalf)` 恰落在地板 $\frac{1}{4}$ 上）；拖动琥珀色手柄切换五组整四元数三元组，对比地板支撑与第五站共线倍增（$\det G = 0$）的零体积坍缩（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
+**格拉姆余体积阿达马上界与阿代尔乘积公式整性地板实验卡（`gram-covolume-adelic-product-floor`）。** 三条青色单位向量张成的紫色平行体，其体积平方为归一化格拉姆行列式 $N/P$。其中 $N=\det G$ 由原来的整四元数 $a,b,c$ 计算，$P=\lVert a\rVert^2\lVert b\rVert^2\lVert c\rVert^2$ 是它们的范数平方之积。虚线立方体标出阿达马上界 $1$。当 $N$ 是正整数时，青色地板 $1/P$ 给出 $N/P$ 的下界。拖动琥珀色手柄可切换五组三元组。`(1, pHalf, qHalf)` 的 $N=1$、$P=4$，所以 $N/P=1/4$ 恰好达到下界。第五站的共线倍增给出 $N=0$、$P=8$、$N/P=0$，图上标出参考值 $1/8$（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
 :::
 
 ### 31.9.2.3 m 步 θ-提升链的平方根最小作用量拉锯平衡 {#sec-ch31-9-2-3}
