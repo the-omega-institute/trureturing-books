@@ -26,7 +26,19 @@
 
 `CERT` 在固定根之后逐格扫描至 22573，并对最先出现的负号地址试除，得到最小的素数起点 22573。展开全部九种四阶父块并核查接缝，每块恰含一个读到 $-1$ 的窗口，跨接缝窗口均无负号。父块占据半开地址区间 $[a,b)$ 时，该窗口从 $b-289$ 开始。 [五阶根块扫描与试除](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364428543) · [九种四阶块及接缝复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935)
 
-`ARGUED` 设 $\alpha=4-\sqrt{15}$、$\rho=(1-\alpha)/6$。从含根瓦片的四阶父块起向右编号 $j=1,2,\ldots$。将上述四阶块证书用于同一标定与嵌套分块，短父块在前 $j$ 块中恰有 $\lfloor j\alpha+\rho\rfloor$ 个，因此负号地址为 $-857+3905j-496\lfloor j\alpha+\rho\rfloor$。按 $j\bmod496$ 分组后，每组在对应的地址剩余类中形成斜率为 $\alpha^{-4}$ 的 Beatty 序列。对其中 240 个既约类用素数定理。其余地址类只有 2 和 31 可能为素数。求和得到该条带全部素数起点中读到负号的比例趋于 $\alpha^4$，约为 $0.02603\%$。此处按瓦片计数。下面用对数尺度上的相位选取素数幂样本。 [嵌套地址与密度推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935) · [Banks–Shparlinski，推论 5.2](https://arxiv.org/pdf/0708.1015v1#page=10)
+`ARGUED` 设 $\alpha=4-\sqrt{15}$、$\rho=(1-\alpha)/6$。从含根瓦片的四阶父块起向右编号 $j=1,2,\ldots$。上述证书核对了九种四阶块及其接缝的 25 格窗口。在同一根、标定与嵌套分块下，短父块在前 $j$ 块中恰有 $\lfloor j\alpha+\rho\rfloor$ 个，因此负号地址为 $-857+3905j-496\lfloor j\alpha+\rho\rfloor$。按 $j\bmod496$ 分组后，每组在对应的地址剩余类中形成斜率为 $\alpha^{-4}$ 的 Beatty 序列。对其中 240 个既约类用素数定理。其余地址类只有 2 和 31 可能为素数。求和得到该条带全部素数起点中读到负号的比例趋于 $\alpha^4$，约为 $0.02603\%$。此处按瓦片计数。 [嵌套地址与密度推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935) · [Banks–Shparlinski，推论 5.2](https://arxiv.org/pdf/0708.1015v1#page=10)
+
+`MODEL` 符号窗的负号能预示空间截线的读数吗？等权取样上界内的奇素数 $p$。从 $p$ 读上述 25 格窗，同时在 §30.9.3 相位 $(1/3,0,0)$ 的三维层深着色中读 $(p,0,0)$ 与 $(p,2^s,0)$，其中 $s\ge0$ 是固定整数。从 Chair44 的合法接触规则取得这种着色读出仍是开放问题（`OPEN`）。[着色与开放问题](https://github.com/the-omega-institute/trureturing-books/blob/3049dd971c027510718ba748135762bc3b8efd18/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md?plain=1#L229-L239)
+
+`ARGUED` 记 $K=v_2(3p-1)$。两处空间比特分别为 $K\bmod2$ 和 $\min(K,s)\bmod2$。从地址 $n$ 读取的符号窗终态为 $-1$ 恰当 $x_n=\{(n+289)\alpha+\rho\}$ 落在 $(0,d)$，其中 $d=\alpha^4$。第 $k$ 层 $K=k$ 给出模 $2^{k+1}$ 的一个奇余类，极限比例为 $2^{-k}$。该类内的素数相位等分布，故负号筛选保留每层比例。对 $L\ge1$，未计的层 $K\ge L$ 的素数极限比例是 $2^{1-L}$，且与负号联合的极限比例是 $d\,2^{1-L}$，所以可以逐层求和。对奇数层求和，得到负号条件下中心线读到 $1$ 的极限概率 $2/3$。对 $K=s+1,s+3,\ldots$ 求和，得到两比特不同的极限条件概率 $2^{1-s}/3$。[窗口相位](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364536935) · [空间层计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365205182) · [Banks–Shparlinski，定理 4.2](https://arxiv.org/pdf/0708.1015v1#page=7) · [联合律推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365524710)
+
+`MODEL` 把第二次观测改为在同一符号行的 $p+h$ 处读同一窗口，其中 $h\ge0$ 是固定整数。只按第一个地址 $p$ 的素性抽样。
+
+`ARGUED` 两窗对应同一长度为 $d$ 的圆弧，相差 $h\alpha$ 圈。交叠长度给出联合极限密度 $J(h)=\max(0,d-\|h\alpha\|)$，其中 $\|t\|$ 为到最近整数的距离。两窗各有极限密度 $d$，所以独立恰要求 $\|h\alpha\|=d-d^2$。由 $\alpha^2=8\alpha-1$ 得 $d=496\alpha-63$、$d^2=1905632\alpha-242047$，故 $h_*=1{,}905{,}136$ 满足 $h_*\alpha\equiv d^2-d\pmod1$。因 $0<d-d^2<1/2$，距离条件等价于 $h\alpha\equiv\pm h_*\alpha\pmod1$。$\alpha$ 无理，故整数解为 $h=\pm h_*$，唯一正偏移为 $h_*$。[双窗交叠公式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364821231) · [独立偏移推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365524710)
+
+`CERT` 使用上述根、25 格标定和相位 $(1/3,0,0)$ 的着色，枚举 $2<p\le10^8$ 的素数。负号窗命中 $1{,}501$ 次。在其中 $264$ 次，两条相距四格（$s=2$）的截线读出不同的比特。[精确整数复算及代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365441454)
+
+以上按瓦片地址选取素数起点。下面回到八分体记录，用对数尺度上的相位选取素数幂样本。
 
 `MODEL` **素数幂能为这些观测记录提供样本吗？** 取周期为 $T=\log(5)/\beta$ 的对数钟，在起始尺度 $X$ 把相位零点放在四分之一圆弧的边界上。尺度 $x$ 的相位为 $\log(x/X)/T$ 圈，故 $x\mapsto5x$ 恰好前进一个模方为五的旋子步。在完整一圈 $(X,Xe^T]$ 中，把边界归入以它为右端点的区间。每种长度为 $k$ 的记录选出一段长度为 $\ell$ 的起始相位区间，对应尺度区间 $(a,b]$。从素数幂中抽取的是起始样本，后续符号由已知旋转读出。
 
