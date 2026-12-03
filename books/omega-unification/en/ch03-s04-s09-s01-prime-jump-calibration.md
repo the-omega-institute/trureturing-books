@@ -404,6 +404,18 @@ For $T=L/(1-Y)$ the kernel is bounded by $B=T\sinh(TY)$. The integral inequality
 
 The square-root order is attained. Take the $2m+1$ points $jY/(2m)$. One population puts mass $1/(2m)$ at each endpoint and $1/m$ at each interior even index. The other puts mass $1/m$ at every odd index. On successive intervals the cumulative difference alternates between $\pm1/(2m)$. The transport distance is $Y/(2m)$ and $\|H_1-H_2\|_\infty=Y/(4m^2)$. The integral equation bounds the mean-curve difference by $(1+BY)Y/(4m^2)$. A uniform bound over the clock populations therefore cannot improve the exponent beyond $1/2$.
 
+### What changes when the two clock weights coincide? {#jump-clock-equal-fixed-reference}
+
+`MODEL / ARGUED` Use one known reference on the unit circle. Take independent uniform $X,Y$ on $[0,1)$ and an independent circular shift $D$ with arbitrary Borel law $\mu$. For $v=1-w$ measure $S=wX+vY-\{X+Y+D\}$. Keep $t=1-S$ on $0<t<w$, recording one censoring symbol otherwise. With equal weights, the minimax expected shortest-arc $W_1$ error has order $N^{-1/3}$ for $N$ independent preparations. One angle attains this order. Even an observer choosing each angle from the full circle after the earlier results has the same lower bound.
+
+At $w=1/2$, conditional on $D=d>0$, the retained density is $4(d-t)$ on $d/2<t<\min(d,1/2)$. A shift at zero always gives censorship. To recover frequency $n$, let $f(x)=e^{2\pi i n x}-1$ and solve
+$$
+v_f(x)=f(x)+\int_x^{\min(2x,1)}v_f(y)\,\frac{dy}{y}.
+$$
+The integral operator has supremum norm at most $\log 2$. For $q_f(x)=v_f(x)/x$, the statistic $-q_f'(2t)$ on retained observations, zero on censorship, has conditional expectation $f(d)$ and second moment $O(n^2)$ uniformly in $d$. Fitting the first $L$ Fourier coefficients costs $O(\sqrt{L/N})$ in transport distance. Smoothing the Lipschitz tests costs $O(1/L)$. Take $L$ of order $N^{1/3}$. The lower bound uses positive densities differing on disjoint short arcs. [One-angle equal-weight theorem](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364679752)
+
+When the weights are close, write $\delta=1-2w$. Uniformly over $1/4\le w\le1/2$, the fixed-angle risk lies between $cN^{-1/3}$ and $C(N^{-1/3}+\delta)$. The upper bound compares the unequal triangular slices to the equal-weight statistic on every 1-Lipschitz test. Two laws with the same unequal-weight population observations can differ by at most $C\delta$ in $W_1$. For odd $m$ let $q^m+q^{m-2}=1$ with $0<q<1$ and take $w=q^m$. For every sufficiently large odd $m$, two strictly positive continuous densities have identical fixed-angle observations and differ by at least $c\delta$. Along this sequence the sampling risk has order $N^{-1/3}+\delta$. [Population ambiguity](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364740476) · [Uniform sampling bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364797389)
+
 ### Sharing and switching rates on two gate legs {#jump-clock-switch-two-legs}
 
 [Two-leg clock experiments and derivations](ch03-s04-s09-two-leg-clock-sharing.md)
