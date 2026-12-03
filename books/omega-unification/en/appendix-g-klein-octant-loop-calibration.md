@@ -75,6 +75,8 @@ For a rational **unit** lift at a nonpolar height, put $m=(1+z)/2$. The necessar
 
 `CERT` An example with **all lifts rational and of unit norm** uses $A=(-1,1,1,1)/2$, $B=(1,1,1,1)/2$, $Q=(0,7,4,4)/9$ and $Q'=Q(24-7i)/25=(49,168,68,124)/225$. The original ordered triangles in both trials are $e_2,e_1,(56,56,17)/81$. After $J$ they are $e_1,e_2$, and the two pivots are $(56,56,17)/81$ and $(10696,48328,10625)/50625$. Both determinants are $289/6561$, so both clock shares are $6272/6561$. The phase slopes are $17/193$ and $10625/109649$. Even with rational unit lifts, the original ordered triangle and this clock share leave the transported phase undetermined. [Unit-norm replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
 
+At the waist, the equatorial phase retained by the throat can be driven by a shared zero-height clock. The first two complex means can vanish together, while labeled signed harmonics still distinguish the routes. [Waist spins](appendix-g-waist-spin-calibration.md) · [Harmonics under shared height errors](appendix-g-native-relative-rotation.md#ou-waist-shared-height-harmonics)
+
 ## Recovering winding and spin from clock measurements
 
 <a id="mirror-arc-octant-three-clock-spectral-signs"></a>
