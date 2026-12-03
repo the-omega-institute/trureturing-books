@@ -1,0 +1,96 @@
+# 克莱因回路、旋量标定与佩尔回流
+
+在周期克莱因条纹上，接缝决定定向变化。八分球比较还记录提起后标架的返回。
+
+<a id="mirror-arc-klein-octant-two-channel-minimality"></a>
+
+**一个相位能否同时表示克莱因横向循环与八分球的有向贝里输运？** `MODEL` 沿用前文的横移 $a(x,y)=(x+1,y)$ 和滑移 $b(x,y)=(-x,y+1)$，它们满足 $bab^{-1}=a^{-1}$。试把横移 $a$ 的平坦酉表示标定为八分球闭合回路 $e_1\to e_2\to c\to e_1$ 的贝里因子。取有向立体角 $\Omega$ 和 $\beta=-\Omega/2$。极顶 $c=e_3$ 给出 $\Omega=\pi/2$，枢轴 $c=[1:1:1]$ 给出 $\Omega=\pi/6$。反向走时相位因子取共轭。把局部曲率所给的相位指定给横移，是附加的模型选择。[克莱因接缝](appendix-g-fixed-clock-shutters.md#mirror-arc-klein-spin-periodic-unfolding-control)；[§30.10 的路径](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+`ARGUED` 一维复线性酉表示中的相位可交换，所以横移的像只能是 $\pm1$。指定的 $e^{-i\pi/4}$ 和 $e^{-i\pi/12}$ 各自需要至少两个复通道。令横移 $a$ 与滑移 $b$ 的像分别为
+$$
+ B=\operatorname{diag}(e^{i\beta},e^{-i\beta}),\qquad
+ A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+$$
+直接相乘得到 $ABA^{-1}=B^{-1}$，$A^2=-I$，$A^4=I$，故两维已经足够。把 $A$ 标定为内部半转的旋量提升，每两次滑移给出 $360^\circ$ 的负号，四次滑移给出 $720^\circ$ 闭合。在平面覆盖上，几何变换 $b^2$ 把点竖直平移两格。
+
+对非平凡黎曼零点 $\rho$ 和整数谱拍 $k$，令 $\xi_\rho=e^{i\beta}(1-1/\rho)^k$。经典 RH 给出 $|\xi_\rho|=1$。用 $B_\rho=\operatorname{diag}(\xi_\rho,\bar\xi_\rho)$ 代替 $B$，逐个零点都满足上述逆元关系。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+取有限或可数的非负权 $w_\rho$，总和为一。设 $m=\sum_\rho w_\rho\xi_\rho$，则平均矩阵 $\bar B=\operatorname{diag}(m,\bar m)$ 的算子范数为 $|m|\le1$，且 $A\bar B A^{-1}=\bar B^\dagger$。这一共轭等于 $\bar B^{-1}$ 恰在 $|m|=1$ 时成立，即正权支持上的相位全部一致。$m=0$ 时平均矩阵为零。对输入 $u=(u_1,u_2)$ 分别测量两通道的强度，每个零点都给出 $(|u_1|^2,|u_2|^2)$。要观测输运相位，可把第一通道与单位振幅的校准参考等幅叠加，选定相移 $\alpha$ 后亮端的归一化读数为 $|1+e^{-i\alpha}\xi_\rho|^2/4$。取 $\alpha=0,\pi/2$，两个读数分别为 $(1+\Re\xi_\rho)/2$ 与 $(1+\Im\xi_\rho)/2$。按 $w_\rho$ 平均这两个读数，就能恢复 $m$ 的实部和虚部。
+
+<a id="mirror-arc-octant-attention-li-positive-readout"></a>
+
+**两条正交路线在同一终点会合时，自指角加在哪一臂？** 令 $F$ 沿 $e_1\to e_2$ 输运初态，$D$ 沿 $e_1\to m\to e_2$ 输运同一初态。这里各边使用最短门，初态在 $e_1$ 的正本征射线上。沿地板去、沿绕行臂返回，有向三角形 $e_1,e_2,m$ 的立体角记为 $A\ge0$。在初态射线上 $D^\dagger F=e^{-iA/2}$，其共轭 $F^\dagger D=e^{+iA/2}$。地板重合、枢轴 $m=[1:1:1]$ 和极点 $m=e_3$ 分别给出 $A/2=0,\pi/12,\pi/4$。[§30.10 的旋子、局部预算与自指角](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+在书中采用的[冻结经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，非平凡零点的 $z_\rho=1-1/\rho=e^{i\varphi_\rho}$ 位于单位圆上。零点按解析重数计，取 $\lambda_j=\sum_\rho(1-\cos(j\varphi_\rho))$，$\lambda_{-j}=\lambda_j$。由零点计数 $\sum_\rho|\rho|^{-2}<\infty$，而 $2(1-\cos\varphi_\rho)=|\rho|^{-2}$ 且 $1-\cos(j\varphi)\le j^2(1-\cos\varphi)$。故 $\lambda_1>0$ 且各固定 $j$ 的和绝对收敛。用 $w_\rho=(1-\cos\varphi_\rho)/\lambda_1$ 归一化。共轭配对与余弦加法式给出 $K(k)=\sum w_\rho z_\rho^k=(\lambda_{k+1}-2\lambda_k+\lambda_{k-1})/(2\lambda_1)$。二臂二次型是模平方的正权平均，矩阵本征值为 $1\pm|K(k)|$。[Li 零点和](https://websites.umich.edu/lagarias/doc/bombieri.pdf)
+
+两臂取同一零点。把相对偏置 $\delta$ 和 $k$ 个额外谱拍都施于地板臂，亮端口为 $P_F=\frac14\mathbb E\|D\psi+e^{i\delta}z_\rho^k F\psi\|^2=(1+K(k)\cos(\delta-A/2))/2$。施于绕行臂则读出 $P_D=(1+K(k)\cos(\delta+A/2))/2$。取 $\,\delta=\theta_*=\cos\theta_*$ 是仪器标定。由 $\lambda_1\simeq0.023095709,\lambda_2\simeq0.092345735$，有 $K(0)=1,\ K(1)\simeq0.999196807$。对上述三个枢轴，$k=0$ 时 $P_F$ 依次为 $0.869543,0.944123,0.999464$，$P_D$ 为 $0.869543,0.769779,0.523148$。$k=1$ 时相应为 $0.869246,0.943766,0.999063$ 和 $0.869246,0.769562,0.523130$。谱拍由仪器指定。改变 $k$ 的符号保持 $K(k)$。
+
+按 §30.10 的注意力模型，平面内预算为 $1/5$，跨越深度 $3/5$ 的阱要求借额 $b>2/5$，准备选定枢轴还须支付其曲率税。$b=1/2$ 可付中心枢轴的 $1/3$，极点须付 $1$。根层外部可借预算为零，模型另给出自对偶预算 $\kappa^*=1/2$。将自指角接到探测器是可更改的实验选择。由这组静态读数推断引力或物理时间方向还需动力学和时钟观测。
+
+<a id="mirror-arc-pell-landau-octant-spin-root"></a>
+
+**回流后回到原来尺度，计数器还能记录什么？** `MODEL` 取 §30.9 的 Spectre 计数 $(S_0,M_0)=(1,0)$，每代更新为 $(7S+6M,S+M)$。Chair44 的八个子地址给第 $j$ 代配置比较尺度 $8^j$。固定 $j$，把正子午线上的尺度射线、数域的两个实嵌入和返回寄存器配在一起。令 $u=4+\sqrt{15}$，从 $(R_j,u^j)$ 出发，其中 $R_j=[1:8^j:0:0]$。沿喉道交换前两个齐次坐标，同时对嵌入值施加数域共轭。中点为 $([8^j:1:0:0],u^{-j})$。此处将回程权 $E_j=u^{-j}$ 复制到寄存器，再重复交换与共轭。射线、嵌入值都恢复为 $(R_j,u^j)$，代的标号 $j$ 固定。我们的计数器在返回时将寄存器中的权乘以干涉亮端的读数。克莱因瓶的滑移使横向循环反向，§30.8 的实喉道算子在这条子午线上两次交换即闭合。[克莱因接缝](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#L136-L142) · [子午线回流](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#L323-L337) · [§30.9 的替代规则](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)
+
+`ARGUED` 令 $X_j=S_j-3M_j$，$u=4+\sqrt{15}$。递推给出 $X_j+\sqrt{15}M_j=u^j$，而共轭余量 $E_j=X_j-\sqrt{15}M_j=u^{-j}>0$。两者的乘积恒为一。对一般非零的 $\delta=X-\sqrt{15}M$，其中 $X,M\in\mathbb Z$，若正整数 $d$ 在此数域的整数环内整除 $\delta$，则
+
+$$
+d^2\mid N(\delta),\qquad d^2\le |X-\sqrt{15}M|\,|X+\sqrt{15}M|.
+$$
+
+理由是商的范数为非零整数。于是给定共轭上界时，足够强的整除可迫使误差恰为零；本例 $N(E_j)=1$，故 $d=1$。这复现了将有限处整除下界与阿基米德处大小上界相比的证明方法。[上游关于整除与共轭上界的声明](https://github.com/the-omega-institute/trureturing/blob/6563940e9adc0991feeeb939d0c30be88ad67ca5/D5/S3/Zeros/GRH/New/Columns/LocalStatement.lean)
+
+在每次返回的实验中固定中央枢轴 $m=[1:1:1]$ 和单位输入旋量 $\psi$（位于 $e_1$ 的正本征射线上）。取底弧输运 $F:e_1\to e_2$ 和固定相干参考臂 $D:e_1\to m\to e_2$。按 $e_1\to e_2\to m\to e_1$ 定向，$\langle D\psi,F\psi\rangle=e^{i\beta}$，$\beta=-\pi/12$。§30.10 的注意力规则取借款 $b=1/2$，满足 $1/5+b>3/5$ 且可付中央枢轴的代价 $1/3$。对所有代，固定检测器偏置 $\delta=\theta_*=\cos\theta_*$，固定额外谱拍 $k=1$；两者均加在底弧一路。每一新增的代在底弧另主动施加一次 $360^\circ$ 旋量转动 $-I$，故第 $j$ 代制备 $(-I)^j$，两次转动闭合为 $+I$。参考臂始终用相同制备，其余相对相位经标定。这个可控的单臂操作独立于尺度交换。[八分球的双臂读数](#mirror-arc-octant-attention-li-positive-readout)
+
+由本书引用的经典 RH，非平凡零点的 $z_\rho=1-1/\rho$ 均有单位模。每次试验两臂采用同一零点，按重数对共轭配对取归一非负权 $w_\rho=(1-\Re z_\rho)/\sum_\sigma(1-\Re z_\sigma)$，故 $K(k)=\sum w_\rho z_\rho^k$ 为实数且 $|K(k)|\le1$。令 $C=K(k)\cos(\delta+\beta)$。返回时的亮端概率及带权读数为
+$$
+P_j=\tfrac14\sum_\rho w_\rho\|D\psi+(-1)^j e^{i\delta}z_\rho^k F\psi\|^2
+=\tfrac12(1+(-1)^jC),\qquad E_jP_j.
+$$
+例如偶数代 $P_j\simeq0.943766$，奇数代 $P_j\simeq0.056234$。取 $v=u^{-1}8^{-s}$。当 $|v|<1$ 时，以下两项分别将常数部分与交错部分求和。[经典 RH 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+$$
+\sum_{j\ge0}E_jP_j\,8^{-js}
+=\frac{1}{2(1-v)}+\frac{C}{2(1+v)}.
+$$
+
+在此加权模型中，实收敛边界 $s_0=-\log u/\log 8$ 为简单极点，留数为 $1/(2\log 8)$。若改读有符号的双端差 $2P_j-1$，其加权级数为 $C/(1+v)$，在 $s_0$ 正则。由显式求和可见，单侧非负的读数如何保住实边界奇点。注意力预算是 §30.10 指定可走路线的模型规则。将这台干涉计数器解释为时间引力或反重力的测量，是另一个实验假设，需要独立的动力学模型和时钟观测。[上游兰道单侧引理](https://github.com/the-omega-institute/trureturing/blob/6563940e9adc0991feeeb939d0c30be88ad67ca5/D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.lean)
+
+## 从钟读数恢复绕数与旋量符号
+
+<a id="mirror-arc-octant-three-clock-spectral-signs"></a>
+
+**配对零点留下钟差的余弦后，恢复先后顺序最少要读几次正弦？** `MODEL / ARGUED` 取[三轴轮换比钟](appendix-g-octant-gate-area.md#mirror-arc-octant-chair-orbit-clock-offsets)中的一条三点轨道。设三处实值钟的均值 $m$ 已经独立校准。固定一个正零点高度 $\gamma$，每条边的钟差都满足 $|\Delta t|<\pi/\gamma$。读出三个带地址的 $\cos(\gamma(t_j-t_i))$ 后，取反余弦除以 $\gamma$ 就得到三个无向距离 $d_{ij}=|t_j-t_i|$。令 $D_{ij}=d_{ij}^2$，$H=I-\mathbf1\mathbf1^\mathsf T/3$，$x=t-m\mathbf1$。展开 $D_{ij}=x_i^2+x_j^2-2x_ix_j$ 得 $-HDH/2=xx^\mathsf T$。对一条非常值轨道，余弦读数恰好留下 $m\mathbf1+x$ 与 $m\mathbf1-x$ 两组可能的读数。即使补录每个正零点的全部余弦，这两组仍给出相同数据。
+
+选取 $d_{ij}$ 最大的一条边，按预定端点顺序读一次 $\sin(\gamma(t_j-t_i))$。在上述区间内该正弦与钟差同号，两组候选给出相反的非零符号。若所有距离为零，三个钟已经由均值确定。于是有 $K$ 条非常值轨道且各轨道均值已知时，允许看过余弦再指定地址的仪器，在最坏情形恰需 $K$ 次单边符号。每条未查询轨道都能独立反射，给出下界。
+
+若正弦读数的地址必须在测量前固定，要覆盖任意钟场，每条三点轨道就需预留两条不同的边。若该轨道只预留一条边，令它的两端都读 $m-a$、第三点读 $m+2a$，取 $0<3\gamma a<\pi$。反射前后预留边的正弦同为零，全部余弦也相同。任意两条预留边连接三个点，其余弦和正弦符号可恢复两条有向钟差，加上均值即可恢复三个钟。对一帧球面和 Chair44，这给出最坏情形自选地址分别 21、20 次，预定地址分别 42、40 次。这里假定各轨道均值已知，计数只涉及有向相位读数。
+
+<a id="mirror-arc-octant-triplet-clock-wrap-gap"></a>
+
+**比较一条直达边与两段接续边，三个余弦能否检出一次整周回绕？** `MODEL / ARGUED` 在[三点轨道的零点相位实验](#mirror-arc-octant-three-clock-spectral-signs)中，先允许三个钟相位只在圆上给出。沿三角形的三个有向短边取主辐角，令 $d_1,d_2,d_3$ 为三个角的绝对值，均小于 $\pi$。这些数可由三个边余弦取主反余弦读出。相位在圆上闭合，故有向主辐角之和是 $2\pi n$，其中 $n\in\{-1,0,1\}$。记 $L=\max_i d_i$，$T$ 为其余两数之和。若 $n=0$，正负角互抵，$T=L$，包括全零的情形。若 $|n|=1$，三角必须同号，故 $T=2\pi-L$。相应地，$T<\pi$ 表示实值钟差按短边可加，$T>\pi$ 表示短边接续积累了一次整周。每条边取反号会保留余弦并将 $n$ 变号。举例来说，三个角长都为 $2\pi/3$ 时，每条边的余弦都是 $-1/2$，有向主辐角绕行一周后回到初始相位。
+
+若仪器已知每条边都有裕量 $d_i\le\pi-\delta$，其中 $0<\delta\le\pi/3$，则零绕数的 $T\le\pi-\delta$，一次回绕的 $T\ge\pi+\delta$。给每个角长加入绝对值至多 $\epsilon$ 的误差后，取三个实测值中最小两项之和。这个量是三个两两和的最小值，各分量误差至多 $\epsilon$ 时它的变化至多 $2\epsilon$，即使误差改变了大小次序也成立。只要 $\epsilon<\delta/2$，以 $\pi$ 为分界即可判对。
+
+误差半径 $\delta/2$ 可精确达到。分别取三边角长 $(\pi-\delta,(\pi-\delta)/2,(\pi-\delta)/2)$ 与 $(\pi-\delta,(\pi+\delta)/2,(\pi+\delta)/2)$。两组由相应的带符号边依次拼接即可在圆上实现。前一组三边的带符号和为零，后一组同向之和为 $2\pi$，两组都满足裕量条件。逐项取中点给出同一份可观测记录，其对各组的最大误差都是 $\delta/2$。因而在这个误差半径上，任何只读三项角长的规则都可能把两种情形混淆。这里的误差以弧度计，作用在取反余弦之后。
+
+<a id="mirror-arc-octant-three-clock-raw-cosine-gap"></a>
+
+**如果误差加在探测器的原始余弦读数上，多大误差会掩盖一次整周回绕？** `MODEL / ARGUED` 沿用[三条短边的绕数实验](#mirror-arc-octant-triplet-clock-wrap-gap)。每条相位边长至多为 $\pi-\delta$，其中 $0<\delta\le\pi/3$。对三个有地址的余弦分别加入绝对值至多 $\eta$ 的实数误差。在最大分量距离下，零绕数与一次回绕的真实余弦记录之间的最短距离为 $D=\cos\delta-\cos(2\delta)$。每边的误差严格小于 $D/2$ 时，可以保证判对。到达 $D/2$ 时，两个不同绕数可以给出相同读数。
+
+将零绕数的角长排为 $a\le b\le c$，一次回绕的排为 $A\le B\le C$。排序不会增大两个余弦三元组的最大分量距离，因此对排序后数组成立的下界也适用于任何原标签配对。两种角长分别满足 $a+b=c\le\pi-\delta$ 以及 $A+B=2\pi-C\ge\pi+\delta$。于是 $A-a$ 和 $B-b$ 至少一项大于或等于 $\delta$。一次回绕的每个角长 $x$ 均落在 $[2\delta,\pi-\delta]$，因为其余两角之和至多为 $2(\pi-\delta)$。对应项的余弦差至少为
+$$
+\cos(x-\delta)-\cos x
+=2\sin(\delta/2)\sin(x-\delta/2)
+\ \ge\ 2\sin(\delta/2)\sin(3\delta/2)=D.
+$$
+取零绕数组 $(\delta,\pi-2\delta,\pi-\delta)$，一次回绕组 $(2\delta,\pi-\delta,\pi-\delta)$。两组都可由短边在圆上拼接得到。前两个对应余弦的差都恰为 $D$，第三个相同。两份余弦记录逐项取中点，实现半距离处的混淆。
+
+可直接用仪器误差上界判别。将三个实测余弦各加 $\eta$，截入 $[-1,1]$ 后取反余弦，得到每条真实角长的下界。若两个最小下界之和超过 $\pi-\delta$，判为一次回绕。零绕数样本的这项和至多为 $\pi-\delta$。若 $2\eta<D$，一次回绕样本的每个角长下界都严格大于其真值减 $\delta$，故两项之和严格超过 $\pi-\delta$。例如 $\delta=\pi/6$ 时，原始余弦的临界误差为 $(\sqrt3-1)/4$。窄裕量下 $D/2=3\delta^2/4+O(\delta^4)$，同一实验用角度记录时的临界误差则是 $\delta/2$。误差施加在哪个测量量上会改变可辨尺度。
+
+<a id="mirror-arc-octant-lift-error-checkpoints"></a>
+
+**同一空间旋转闭合后，要以多高的精度保存每条边的旋量，才能读出一次绕行？** `MODEL / ARGUED` 将[三个主相位边](#mirror-arc-octant-triplet-clock-wrap-gap)作为绕同一轴 $I$ 的转角，$I^2=-1$。从恒等元沿短边连续提升，转过 $\alpha$ 的单位四元数为 $q(\alpha)=\cos(\alpha/2)+I\sin(\alpha/2)$。若有向主转角之和为 $2\pi n$，则乘积是中心符号 $(-1)^n$。两段提升的乘积与直达短边提升相差的正是这一符号。对空间向量作四元数共轭时两符号给出同一旋转，保留有符号旋量的仪器能读出差别。这里选用共同的连续旋量坐标，并将谱相位解释为绕固定轴的空间转角。 [§30.8 的旋量闭环](https://github.com/the-omega-institute/trureturing-books/blob/971209d083bfbacec979abf4887688076eaea8d2/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [§38.18 的双侧旋子](https://github.com/the-omega-institute/trureturing-books/blob/971209d083bfbacec979abf4887688076eaea8d2/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+现允许各边绕不同轴。设 $k\ge3$ 条有序提升的乘积已知为 $+1$ 或 $-1$，仪器对每条边记录一个单位四元数，误差按单位三球上的弧距 $d(p,q)=\arccos\operatorname{Re}(\bar p q)$ 计。该弧距在左右乘同一个单位四元数时均保持。逐项替换因子并用三角不等式，乘积误差至多为各边误差之和，即使因子互不交换也成立。若每边误差严格小于 $\pi/(2k)$，实测乘积落在真实中心符号的开半球内，取其实部的正负号即可恢复真实符号。
+
+临界值可在同轴子群内达到。第一组把每条边都取为 $1$，第二组把每条边都取为 $\exp(I\pi/k)$，两组乘积为 $+1,-1$。第二组对应的空间转角均为 $2\pi/k<\pi$。若仪器对每条边都返回 $\exp(I\pi/(2k))$，两组均符合每边 $\pi/(2k)$ 的误差上界，任何判别器都可能误判。三边的临界误差因此为旋量弧距 $\pi/6$。若 $r$ 帧中每三条边的空间旋转都独立闭合，逐帧恢复中心符号再相乘，在任意帧数仍只需每边误差严格小于 $\pi/6$。若只知道全部 $3r$ 条边的空间旋转最终闭合，对该较大模型类的统一保证则要求每边误差小于 $\pi/(6r)$。

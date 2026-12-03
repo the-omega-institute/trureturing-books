@@ -27,6 +27,68 @@ For a native gate word, write $R^{(m)}=R_m\cdots R_1$. Pulling a right phase ins
 
 For two boundaries whose pulled-back transverse axes are perpendicular, let $\eta_1,\eta_2$ bound the phase magnitudes. The allowed transverse angle in the relative spinor is $\Gamma=\arccos(\cos D\cos V)$, where $D=\min(2\eta_1,\pi/2)$ and $V=\min(2\eta_2,\pi/2)$. The minimum complete spinor chord is $2\sin(\max\{0,\gamma-\Gamma\}/2)$. With aligned axes, the phase angles can add directly. For small perpendicular budgets, the leading term is $2\sqrt{\eta_1^2+\eta_2^2}$. [Exact angle for two perpendicular transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## Orienting a folded Hopf line with two native references {#ou-fold-two-native-derivation}
+
+The two reference readings use the orientations of a right fold on the rational triangle and the common direct frame calibrated with two arithmetic lags. [Routes, fold angles and lags](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+<a id="ou-fold-two-native-orientation"></a>
+
+**Orienting a Hopf line with two native references (manual derivation).** In the common direct frame write the transverse Hopf vector as $v=(\cos\psi,\sin\psi)$. Comparing against $q_D$ and the ray $q_D(1+i+j+k)/2$ from the three-address word $1\to1001\to1$ gives click probabilities $(1+\cos\psi)/2$ and $(1+\sin\psi)/4$. The centered mean-score gains are consequently $D_Q a,D_Q b$ with $a=1/2,b=1/4$ and $D_Q=R_Q(2)-R_Q(-2)$. The direct phase band is $[-\eta,\eta]$ and the folded bands are $\pm[u,D]$, with $u=m-\eta$, $D=M+\eta$, $G=m-2\eta$, $0<m\le M<\pi/2$ and $0\le\eta<m/2$. Complementing a comparison bit changes the corresponding baseline and reverses the sign of its gain.
+
+When the reported line has angular error at most $\epsilon<\pi/4$, project it onto the known transverse plane and normalize. This can only increase the absolute inner product. Let $\alpha$ be the projected line representative's angle after reflecting into the first quadrant. With a single chosen reference the guaranteed centered score margin in units of $D_Q$ is the greater of $a\cos(\alpha+\epsilon)$ and $b\sin(\alpha-\epsilon)$. The worst $\alpha$ balances the two expressions. The resulting absolute error threshold for orienting an arbitrary candidate on the real circle is
+$$
+\delta<D_Q\,\frac{\cos(2\epsilon)}{2\sqrt{5+4\sin(2\epsilon)}}.
+$$
+
+One can also randomize the reference for each comparison bit and report a single pooled mean. Write $w=(w_x,w_y)$ for the line representative. Mix the two settings in proportion to $|w_x|/a$ and $|w_y|/b$, and complement each bit according to the sign of its component. After subtraction of the baseline the mean is $D_Q(w\cdot v)/(|w_x|/a+|w_y|/b)$. This gives the exact uniform threshold $\delta<D_Q\cos\epsilon/(2\sqrt5)$ on the real circle. Every such mixture has a centered slope $(d_x,d_y)$ in the region $|d_x|/a+|d_y|/b\le1$. For $w=(b,a)/\sqrt{a^2+b^2}$ the two angular endpoints average to $\cos\epsilon\,w$, which yields the same upper bound. At equality in either protocol, opposite orientations can share a report. If also $\epsilon<G/2$, with $G=m-2\eta$ the smallest angular gap between labels, the oriented report distinguishes the direct route and the two folds. Attainment on the fold subset requires the antipodal witnesses to belong to different labels. [Angle bands for line reports](appendix-c.md#ou-fold-native-line-signed-score) · [Finite references, mixture weights, and equality conditions](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300465178)
+
+<a id="ou-fold-clipped-native-margin"></a>
+
+**Optimizing the mixture for known fold bands (manual derivation).** If $0\le\epsilon<G/2$ and $D\ge\pi/2$, the direct and either folded band have projective angular separation at least $G$. The nearest forward gap is $G$, and $\pi-(D+\eta)>G$. For a projected line report compatible with both folds let $\theta\in[0,\pi]$ be its angle. The positive phases and the antipodes of the negative phases lie in
+$$
+J_+=[u,D]\cap[\theta-\epsilon,\theta+\epsilon],\qquad
+J_-=[\pi-D,\pi-u]\cap[\theta-\epsilon,\theta+\epsilon].
+$$
+Both sets are nonempty precisely on $T=[A-\epsilon,\pi-A+\epsilon]$ with $A=\max(u,\pi-D)$. Let $C_\theta$ be the convex hull of the at most four points $(v(p)+v(q))/2$ formed from the two intervals' endpoints. The best normalized half-gap between scores is
+$$
+h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
+$$
+A positive multiple of $v(\theta)$ gives a positive gap. If the opposite direction to a slope that maximizes the endpoint gap lay inside either interval, all endpoints would be within $2\epsilon<\pi/2$ of that opposite direction and all four differences would be negative. Thus the actual minima occur at the interval endpoints. Minimax exchanges the slope and convex-hull optimizations, with support function $\max(a|x_x|,b|x_y|)$ for $|d_x|/a+|d_y|/b\le1$. Selecting a mixture from the reported line and reading one pooled mean gives the exact error condition $\delta<D_Q\min_{\theta\in T}h(\theta)$. At equality a minimizing line admits a common report from the two folds. For $\epsilon=0$ and $D=\pi/2$, the normalized threshold is $1/4$. [Endpoint calculation and the sharp error threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
+
+<a id="ou-fold-clipped-margin-equality"></a>
+
+**When the fold bands raise the error threshold (manual derivation).** Write $H=\min_T h$, $H_0=\cos\epsilon/(2\sqrt5)$, and $\alpha_0=\arctan 2$. In the angle range above, $H\ge H_0$, with
+$$
+H=H_0
+\quad\Longleftrightarrow\quad
+u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
+$$
+For the reported direction $w=v(\theta)$ the largest admissible slope along $w$ gives $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$. Equality in Cauchy–Schwarz forces $\theta=\alpha_0$ or its reflection about $\pi/2$. At $\theta=\alpha_0$, equality in both bounds requires the convex hull to contain $\cos\epsilon\,v(\alpha_0)$. Each clipped interval must supply one of the opposite endpoints whose average is this vector. Since the positive band starts and ends earlier than the antipodal negative band, the left endpoint can be assigned to the positive band and the right endpoint to the antipodal negative band. This gives the two stated conditions. If either fails, the attained minimum of $h$ on the compact interval $T$ is strictly larger.
+
+At a fixed report angle, $C_\theta$ is half the sum of two endpoint segments and may collapse to a segment or point. It lies in the upper half-plane, so the minimum of the weighted norm is on the boundary. On each edge compare its endpoints and its intersections with $ax_x=\pm bx_y$. If the supplied angular sines and cosines are real algebraic numbers, split at clipping transitions and set $t=\tan(\theta/2)$. Each candidate value is a rational function of degree at most four in its numerator and denominator. Taking the minimum over the admissible piece boundaries and the stationary values gives the global minimum. The stationary equations have degree at most six. [Equality criterion, subdivisions, and degenerate cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
+
+<a id="ou-fold-touching-bands-margin"></a>
+
+**A closed threshold for touching or separated line bands (hand derivation).** Put $\ell=\pi/2-u$ and $\beta=\arctan(b/a)$. For $D\le\pi/2$ set $g=\pi/2-D$. The two folded line bands have a gap of $2g$ across $\pi/2$. With $\epsilon<G/2$, the line reading alone distinguishes all three routes when $\epsilon<g$. When $\epsilon\ge g$, the exact score threshold is $\delta<D_QH$, where
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
+\end{cases}
+$$
+A shared report can be taken at $\pi/2+r$, with $0\le r\le\epsilon-g$. The extreme feasible deviations are $-h,k$, where $h=\min(\ell,\epsilon-r)$ and $k=\min(\ell,\epsilon+r)$. Their average vertical coordinate gives a lower bound. If $\ell\le\epsilon$, the center report attains it. Otherwise a worst report has $r=\min(\epsilon-g,\ell-\epsilon)$. Up to this report the vertical coordinate decreases, and $2\epsilon+\ell<\pi/2$ keeps $r<\pi/8<\beta$. The vertical coordinate therefore determines the weighted norm of that endpoint average. At any remaining reports one arc stays fixed while the other shrinks, so the minimum norm cannot decrease. At $\epsilon=g$ the bands first share a report, and the threshold is $D_Q b\cos g$. [Separated bands, first shared report and matching bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
+
+<a id="ou-fold-overlap-vertical-margin"></a>
+
+**When does the vertical reading set the threshold for overlapping bands? (hand derivation).** For $D\ge\pi/2$, put $w=D-\pi/2$. Measured from $\pi/2$, the two bands span $[-\ell,w]$ and $[-w,\ell]$. Set $B=\min(\ell,w+2\epsilon)$, $L=\min(\ell,2\epsilon)$ and $K=\min(\ell,\max(0,2\epsilon-\ell))$. Two deviations can share a report when they differ by at most $2\epsilon$. Cosine is strictly concave on the deviation range. The smallest vertical coordinate on each branch comes from the same-side pair $(-B,-w)$ or the opposite-side pair $(-L,K)$, or from their reflected pairs.
+$$
+Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
+H\ge b\min(Y_s,Y_o).
+$$
+Equality holds when $Y_s\le Y_o$ and $(B+w)/2\le\beta$, or when $Y_o\le Y_s$ and $(L-K)/2\le\beta$. These tests apply to the same-side and opposite-side pairs, respectively. When the two vertical coordinates tie, averaging pairs that share a report cannot reduce the absolute horizontal coordinate below that of the opposite-side pair. In particular, if $\ell\le\beta$, the exact decision threshold is $\delta<D_Q b\min(Y_s,Y_o)$. Here $D_Q$ uses the same prime-smoothing window. [Endpoint minima, equality and mixtures](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
+
+**The remaining case is determined by clipping (hand derivation).** Equality with the full-circle threshold $H=H_0$ and equality in the vertical lower bound both fail precisely when $\ell<\beta+\epsilon$, $2\epsilon<\ell+w$ and $B+w>2\beta$. A worst report is $r_*=\ell-\epsilon$ away from $\pi/2$, where the outer endpoint first enters the report's angular range. With $\phi_*=(\ell+w)/2-\epsilon$, the value is $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$. Up to this point the optimal pooled score is nonincreasing as the report moves away from $\pi/2$. Beyond it both feasible arcs shrink, so the minimum weighted norm cannot decrease. The three cases give the decision threshold $\delta<D_QH$ throughout the overlap range. [Closed threshold, matching witnesses and boundaries](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189) If the angular error reaches $G/2$ but $\epsilon<\min\{u,(\pi-D-\eta)/2\}$, each report admits at most two route labels. Every report shared by the direct route and the positive fold admits the nearest phases $\eta,u$. With the same prime-smoothing window, the better of the native cosine and sine comparators gives the exact score threshold $\delta<D_Q\sin(G/2)\max\{a\sin(m/2),b\cos(m/2)\}$. When both folds share a report, the sine comparator gives a half-gap of at least $D_Qb\sin u$, strictly above this threshold. At equality the nearest phase pair and report angle $m/2$ give an ambiguous score. [First overlap of direct and folded reports](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302370362) When $\epsilon\ge u$, the line report at angle zero admits all three routes. The exact score threshold is then $\delta<D_Q b(\sin u-\sin\eta)/2$, which the sine comparator attains for every report. The two folds and the continuous interval of direct phases at the shared report bound the smallest inter-label gap for every mixture. [Three-label reports and the optimal sine comparator](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302616889) The first common line report for all three routes occurs at angular radius $\min\{u,(\pi-D-\eta)/2\}$. The second radius gives a report across the projective seam. It admits physical phases $\eta,u,-D$, with $\pi-D$ used for $-D$ when checking cap membership. If $(\pi-D-\eta)/2\le\epsilon<u$ and $D\le\pi/2$, the same report also admits $+D$. In this range, sharing the report lowers the permissible score error whenever the cosine component strictly determines the direct–fold threshold. For equal fold angles $m=M=2\pi/5$ and $\eta=0$, the exact threshold at the first shared report is $D_Qb\sin(2\pi/5)/2$. [First wrapped report, score bound and example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886153) · [Exact evaluation across the projective seam](appendix-a-native-gate-calibration-and-clocks.md#ou-wrapped-fold-algebraic-score)
+
 ## How can two Hopf directions share one preparation error? {#ou-fiber-shared-rotor-two-directions}
 
 ### A common rotor and the joint box distance {#ou-fiber-shared-rotor-box}
@@ -212,9 +274,186 @@ Use density of $\phi+S$ to replace the vertices by nearby actual forward phases.
 A finite preparation budget can change the cutoff. If each endpoint allows only $j\theta+\ell\pi/2$ with $|j|\le N$, the relative exponent has magnitude at most $2N$. Take $\Delta=\pi/2$ and $\phi=(2N+1)\theta$. The full group admits $k_{\min}=2$. Under the finite budget, either boundary angle $\pm\pi/2$ would force $\theta/(2\pi)$ to be rational.
 The quarter turns alone put some forward phase in the open semicircle of negative cosine, so eligible laws exist and all have $a_1<0$.
 
-For reflection positivity in Q4, at a fixed background the Gaussian ring coefficient is $a_k$ times a strictly positive factor. Checking the modes through the applicable cutoff gives a negative ring test and, by G.8, a negative volume test in an endpoint ball.
-Applying the cutoff at actual zero ordinates requires checking the gain, the prescribed phase law and its gap. For background mixtures the modes must be integrated with the actual weights. The frozen classical RH theorem supplies real part $1/2$.
-Implementing the abstract phases and weights on the 64 addresses still requires gate words for preparation and readout and a sampling rule. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+If a small amount of phase mass is allowed inside the gap, there is a quantitative question. Fix the number of modes $m\ge1$ to be tested and $0<\Delta\le\pi$. Write $p=\mu\{d(t)<\Delta\}$ for the near-match mass. Phases at distance exactly $\Delta$ still belong to the far region. How small can $p$ be for a symmetric probability law on the circle passing all of the first $m$ mode tests?
+
+`ARGUED` Put $q=\cos\Delta$, $x=\cos t$, and write $T_k(x)=\cos(k\arccos x)$ for the Chebyshev polynomials. In cosine coordinates the near region is $x>q$ and the far region is $-1\le x\le q$. Each interior cosine $x$ represents two opposite phases with equal mass. Let $p_{\min}(m,\Delta)$ be the minimum near-match mass among all symmetric probability laws on the circle with $a_1,\ldots,a_m\ge0$. Then
+
+$$
+\begin{aligned}
+r&=\max\left\{0,\ \max_{\substack{w_k\ge0\\\sum_{k=1}^m w_k=1}}
+          \left[-\max_{-1\le x\le q}\sum_{k=1}^m w_kT_k(x)\right]\right\},\\
+p_{\min}(m,\Delta)&=\frac{r}{1+r}.
+\end{aligned}
+$$
+
+Moving the near mass to zero phase preserves $p$ and can only increase the moments since $T_k(x)\le1$. The conditional far moment vector $b=(b_1,\ldots,b_m)$ ranges over the compact convex hull $C$ of the curve $(T_1(x),\ldots,T_m(x))$ for $-1\le x\le q$. Feasibility is thus equivalent to the existence of $b\in C$ with $p+(1-p)b_k\ge0$ for every $1\le k\le m$. For $p<1$ this requires $\max_{b\in C}\min_k b_k\ge-p/(1-p)$. Finite-dimensional bilinear minimax on $C$ and the weight simplex writes $\max_b\min_k b_k$ as $\min_w\max_{x\in[-1,q]}\sum_k w_k T_k(x)$, giving the formula. Compactness ensures attainment, and $r\le1$. By Carathéodory's theorem at most $m+1$ far cosine values are needed. For fixed $w$, the far maximum of the polynomial can be checked at the interval endpoints and its real stationary points (only endpoints for a constant polynomial).
+
+The calculation also gives a lower bound that can be checked by hand. Suppose $P(x)=\lambda+\sum_{k=1}^m\beta_k T_k(x)$ has $\beta_k\ge0$, satisfies $P(x)\le0$ in the far region, and has $P(1)\le1$. Then $P(x)\le1$ throughout the near region as well. Integration gives $p\ge\lambda+\sum_k\beta_ka_k\ge\lambda$. When $r>0$, using the maximizing weights in the formula and setting $P(x)=(r+\sum_k w_k T_k(x))/(1+r)$ gives the optimal lower bound.
+
+For the open arc, $p_{\min}>0$ precisely when $\Delta>\pi/(m+1)$. Put $\rho=\pi/(m+1)$. For $\Delta\le\rho$, rotate the uniform law on a regular $(m+1)$-gon by $\Delta$ and symmetrize under phase reversal. The nearest vertex is at distance $\Delta$ and the first $m$ moments vanish, giving $p=0$ even at the threshold. For $\Delta>\rho$, put $b_j=\sin(j\rho)$ for $1\le j\le m$, $Q(t)=|\sum_{j=1}^m b_je^{ijt}|^2$, and $H(t)=(\cos t-q)Q(t)$. By the sine recurrence above, $(\cos t-\cos\rho)Q(t)$ has zero constant term and cosine coefficient $b_mb_{m+1-k}>0$ at each $1\le k\le m$. All Fourier coefficients of $Q$ are nonnegative. Thus $H$ has positive constant term $(\cos\rho-q)\sum_j b_j^2$ and nonnegative cosine coefficients. In the far region $H\le0$, and on the whole circle $H\le H(0)=(1-q)(\sum_j b_j)^2$. If the first $m$ modes are nonnegative, the integral is at least the constant term and at most $pH(0)$. Hence
+
+$$
+p\ge\frac{(\cos\rho-q)\sum_j b_j^2}{(1-q)(\sum_j b_j)^2}>0 .
+$$
+
+At the integer endpoint $m=3$, $\Delta=\pi/3$, passing the third mode as well requires a minimum mass of exactly $1/7$. Here $q=1/2$. Consider the cubic polynomial
+
+$$
+\begin{aligned}
+P(x)&=\frac{(x-1/2)(x+3/4)^2}{49/32}\\
+&=\frac17+\frac{18}{49}T_1(x)
+            +\frac{16}{49}T_2(x)+\frac8{49}T_3(x).
+\end{aligned}
+$$
+
+The factorization gives $P\le0$ in the far region, $P(1)=1$, and the three cosine coefficients are positive, so $p\ge1/7$. Assign masses $1/7,2/5,16/35$ to the cosines $1,1/2,-3/4$, respectively. The mass of each of the last two points is split equally between the two opposite phases. In particular $\pm\pi/3$ lie on the far boundary. Substituting $T_1=x$, $T_2=2x^2-1$, and $T_3=4x^3-3x$ gives $a_1=a_2=a_3=0$ and $p=1/7$, attaining the bound. At equality all three moments must vanish. The near mass must concentrate on the unique point $x=1$ with $P=1$ (the coefficient of $T_1$ is positive), and the far mass on the two zeros $1/2,-3/4$ of $P$. Normalization and the first two moments uniquely determine the three stated masses, so the symmetric law is unique. Substituting $T_4=8x^4-8x^2+1$ yields the fourth moment.
+
+$$
+a_4=\frac17-\frac25\cdot\frac12-\frac{16}{35}\cdot\frac{31}{32}=-\frac12 .
+$$
+
+Finite test tolerances can also be converted into a mass bound. If $a_k\ge-\epsilon_k$ with $\epsilon_k\ge0$, the polynomial above gives $p\ge\lambda-\sum_k\beta_k\epsilon_k$. When $r>0$, the optimal weights yield $\min_{1\le k\le m}a_k\le\sum_k w_ka_k\le(1+r)p-r$. Mixing a far law with optimal minimum moment with mass at zero phase attains this upper bound on the minimum moment. Thus for a common tolerance $\epsilon_k=\epsilon$, the minimum mass on the circle is
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{r-\epsilon}{1+r}\right\}.
+$$
+
+When $r=0$, a feasible law with zero near mass already exists, so the formula still holds. In the three-mode example $r=1/6$, giving $p_{\min,\epsilon}=\max\{0,(1-6\epsilon)/7\}$.
+
+On a ring of squared radius $u>0$, the fixed-background ring coefficients from G.8 are
+
+$$
+\begin{aligned}
+g_k(u)&=J_k(u)a_k,\\
+J_k(u)&=e^{-2Du}I_k(2su)
+       =e^{-2Du}\sum_{h\ge0}\frac{(su)^{2h+k}}{h!(h+k)!}>0 .
+\end{aligned}
+$$
+
+Here $I_k$ is the modified Bessel function. If observed coefficients satisfy $\widehat g_k\ge-\tau_k$ with a certified error $|\widehat g_k-g_k|\le e_k$ for $\tau_k,e_k\ge0$, use $\epsilon_k=(\tau_k+e_k)/J_k(u)$. The smaller the multiplier, the larger the moment error allowed by the same absolute error in the reading. Conversely, if $r>0$ and $p<r/(1+r)$, at least one of the first $m$ ring coefficients is at most $-[r-(1+r)p]\min_{1\le k\le m} J_k(u)<0$. The fourth mode in the example directly gives $g_4(u)=-J_4(u)/2$.
+
+The minimum over the circle also constrains native phases. Under a finite preparation budget, let $X$ be the set of cosines of all available forward phases. With freedom to select one joint law, the actual minimum mass is given by the finite linear program
+
+$$
+\min_{\substack{v_x\ge0,\ \sum_{x\in X}v_x=1\\
+                 \sum_{x\in X}v_x T_k(x)\ge0,\ 1\le k\le m}}
+     \sum_{x\in X,\ x>q}v_x .
+$$
+
+This problem may be infeasible or have a minimum above the lower bound on the circle. If the full group $S$, arbitrary finite support and freely chosen correlated weights are allowed, then for $0<\Delta<\pi$ the native infimum equals the minimum on the circle. First mix the finitely supported optimal law on the circle with arbitrarily little mass at zero phase to make the first $m$ moments strictly positive. Then use the density of $\phi+S$ to approximate each forward representative within its own near or far region (approach boundary points from the far side), preserving the weights and strict moment signs, and symmetrize by exchange. Let the added mass tend to zero. In the three-mode example the full group cannot attain $1/7$. The unique optimal law requires zero phase, so $\phi\in S$, and it also requires $\pm\pi/3$. The finite-order elements of $S$ consist only of the quarter turns, however, so $\pi/3\notin S$. For $\Delta=\pi$ the far region contains only $\pi$, which is available exactly when $\phi\in S$. In that case zero phase is available too, and equal mass at zero and the half turn attains $p_{\min}=1/2$. Otherwise every available phase is near and $p=1$. For a prescribed preparation law, its own mass and moments must still be checked.
+
+The three-mode example at $\Delta=\pi/3$ gives $1/7$. Testing one more mode yields a stronger bound. More generally, take an integer $n\ge3$ and $\Delta=2\pi/n$, and place one vertex of a regular $n$-gon at zero. Its two neighbours mark the boundary of the open near arc.
+
+`ARGUED` Nonnegativity of the first $n-2$ modes forces $p\ge1/n$ for symmetric probability laws on the circle. The unique equality law is uniform on $G_n=\{j\Delta:0\le j<n\}$. Even with freely chosen positive frequencies, fewer than $n-2$ tests cannot guarantee this bound. Following the polynomial lower bound above, retain $q=\cos\Delta$ and construct
+
+$$
+\begin{aligned}
+b_k&=\frac{n-k+\sin(k\Delta)/\sin\Delta}{n^2},
+     \qquad 0\le k\le n-2,\\
+F_n(t)&=\left|\sum_{j=0}^{n-1}e^{ijt}\right|^2,\\
+P_n(t)&=b_0+2\sum_{k=1}^{n-2}b_k\cos(kt)\\
+      &=\frac{1-q}{n^2}\frac{F_n(t)}{\cos t-q}.
+\end{aligned}
+$$
+
+The last expression extends by continuity at $t=\pm\Delta$. Extend $b_k$ evenly and set $b_k=0$ for $|k|\ge n-1$. The sine recurrence gives
+
+$$
+\frac{b_{k-1}+b_{k+1}}2-qb_k
+ =\frac{1-q}{n^2}(n-k),\qquad 0\le k\le n-1.
+$$
+
+These are the Fourier coefficients of the product $(\cos t-q)P_n(t)$, verifying the factorization. For $h=n-k\ge2$, the numerator is $h-\sin(h\Delta)/\sin\Delta>0$ because the sine ratio sums $h$ unit complex numbers with common ratio $e^{2i\Delta}\ne1$. The sum has modulus strictly less than $h$. Since $P_n(0)=1$ and all coefficients are strictly positive, $P_n<1$ away from zero. In the far region $P_n\le0$, with zeros exactly at $G_n\setminus\{0\}$. At the boundary the double zero of $F_n$ leaves a zero after division by the simple zero of the denominator. Hence
+
+$$
+\begin{aligned}
+\mathbf{1}_{\{d(t)<\Delta\}}&\ge P_n(t),\\
+p&\ge\frac1n+2\sum_{k=1}^{n-2}b_k a_k.
+\end{aligned}
+$$
+
+If $p=1/n$ and the first $n-2$ moments are nonnegative, equality under integration concentrates the law on $G_n$ and forces $a_1=\cdots=a_{n-2}=0$. On this grid $a_{n-1}=a_1$. Symmetry makes the complex Fourier moments real, so discrete Fourier inversion gives mass $1/n$ at each vertex. This law has moments $a_k=\mathbf{1}_{n\mid k}$, giving the same minimum and unique equality law for longer prefixes and for all modes. In particular, $p_{\min}(4,\pi/3)=1/6$.
+
+To prove minimality of the number of tests, suppose a nonempty finite set $I$ of positive frequencies forces $p\ge1/n$. The compact convex hull minimax argument above applies equally to $I$. The uniform polygon attains $1/n$, so an optimal polynomial lower bound has the form $P(t)=1/n+\sum_{k\in I}\beta_k\cos(kt)$ with $\beta_k\ge0$. The empty set plainly permits a symmetrized far point mass with $p=0$. For a nonempty set, equality under integration against the uniform polygon gives $P(j\Delta)=\mathbf{1}_{j=0}$ and zero coefficients at all multiples of $n$. Group the frequencies with positive coefficients by $k\equiv\pm j\pmod n$ for $1\le j<n/2$. Discrete Fourier inversion gives total coefficient $2/n$ in each group. For even $n$, the self-opposite class $n/2$ has total coefficient $1/n$.
+
+Derivatives at these grid points vanish except possibly at $\pm\Delta$, since strictly far vertices are local maxima of the polynomial and $P$ is even. Put $L=-2P'(\Delta)\ge0$, using $P\le0$ on the far side of the boundary. In group $j$, use signed integers $\ell_k=k$ or $\ell_k=-k$ with $\ell_k\equiv j\pmod n$. The discrete sine transform of the derivative samples gives
+
+$$
+\sum_{k\equiv\pm j\bmod n}\beta_k\ell_k
+ =\frac{2L}{n}\sin(j\Delta).
+$$
+
+Indeed, the group's derivative samples are $-(\sum_k\beta_k\ell_k)\sin(jv\Delta)$, where $v$ indexes grid points, and the two boundary samples are opposite. If the group has only one frequency, write its signed integer as $\ell^{(j)}$. It must satisfy $\ell^{(j)}=L\sin(j\Delta)>0$. No such group exists when $L=0$.
+
+If two distinct groups $j,j'$ each have only one frequency, then $\sin(j\Delta)/\sin(j'\Delta)=\ell^{(j)}/\ell^{(j')}=A/B$ for coprime positive integers $A,B$. Put $\zeta=e^{i\Delta}$ and $X_j=\zeta^j-\zeta^{-j}$. By Bézout's identity the common value $X_j/A=X_{j'}/B$ is a nonzero algebraic integer. If either $A$ or $B$ exceeds $2$, every conjugate has modulus less than $1$, contradicting the nonzero integer norm. If $A=B=1$, the signed integers coincide, contradicting the distinct classes. After exchanging the groups if necessary, the remaining case is $A=2,B=1$. Every conjugate of $X_j/2$ has modulus at most $1$, so the integral norm forces modulus $1$ at this embedding as well. Thus $j\Delta=\pi/2$ and $j'\Delta\in\{\pi/6,5\pi/6\}$. These angles contradict $j\equiv2j'\pmod n$, which would follow from $\ell^{(j)}=2\ell^{(j')}$.
+
+Consequently at most one paired residue class can use only one frequency, and each other paired class needs at least two. Odd $n$ requires at least $2((n-1)/2)-1=n-2$ frequencies. Even $n$, counting the self-opposite class, requires at least $2(n/2-1)-1+1=n-2$. Every smaller frequency set therefore allows a symmetric law with $p<1/n$.
+
+Since $P_n(0)=1$, we have $2\sum_{k=1}^{n-2}b_k=1-1/n$. Under a common normalized moment tolerance $a_k\ge-\epsilon$ ($\epsilon\ge0$), the exact circle minimum for the first $n-2$ modes is
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{1-(n-1)\epsilon}{n}\right\}.
+$$
+
+The bound is attained by placing this mass at zero and dividing the remainder equally among the other $n-1$ vertices. This law has $a_k=1$ at multiples of $n$ and $a_k=(np_{\min,\epsilon}-1)/(n-1)$ otherwise, so the same minimum holds for all modes. Ring coefficient errors are still converted mode by mode using the multiplier $J_k(u)$ above.
+
+In this section's model with fixed gain $K=se^{i\phi}$, $D>s>0$ and equal exchange in the common frame, the infimum for the first $n-2$ tests at zero tolerance is still $1/n$ on the full abstract group $S$ with one freely chosen correlated preparation law, by the finite-mode density approximation above. Exact attainment requires the uniform law on $G_n$, in particular availability of phase zero, so $\phi\in S$. Then $G_n\subset S$ holds precisely when $n\mid4$, giving exact attainment for $n\ge3$ only when $n=4$ and $\phi\in S$. Finite budgets and actual preparations on the original 64 addresses must use their own available phases and weights.
+
+For reflection positivity in Q4, a strict phase gap bounds the first negative mode from above. Insufficient near-match mass also gives a negative coefficient among the tested modes. In either case G.8 turns the negative mode into a negative volume test in an endpoint ball. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy)
+
+### Mixed ring tests on 128 actual zeros {#ou-fiber-mixed-zero-ring-tests}
+
+`MODEL` Draw uniformly from the first 128 zeros with positive ordinates, counted with multiplicity. The original weights are $w_i=1/128$, with zero indices starting at 1. The critical-line theorem gives $\rho_i=1/2+\mathrm i\gamma_i$. Arb encloses the indexed ordinates and checks $N(284)=128$, where $N(T)$ counts positive ordinates at most $T$ with multiplicity. Evaluate the published nineteen-site matrix at zero energy shift as $M_i=\operatorname{matrix}(0,\operatorname{phases}(\gamma_i))$. Eliminate the sixteen sites outside the zero-based indices $6,7,8$, then eliminate site $8$ with pivot $d_i$. The resulting two-endpoint Schur complement has diagonals $D_{Li},D_{Ri}$. In the original common frame the complex coupling $K_i$ is minus its off-diagonal entry $S_{i,01}$, and $s_i=|K_i|$. [@thm-ou-ch03-imported-rh] · [Published matrix and phase functions](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+Given background $i$, use one selectable joint law for the endpoint angles $(\alpha,\beta)$ in both tests. Give the forward and exchanged orientations equal weight. Exchange sends $(K_i,\alpha,\beta,D_{Li},D_{Ri})\mapsto(\bar K_i,\beta,\alpha,D_{Ri},D_{Li})$, so the paired law $\mu_i$ of $t=\arg K_i+\beta-\alpha$ modulo a full turn is symmetric about $t=0$. Continuous preparation can choose $\alpha=0$ and $\beta=t-\arg K_i$ before the fair exchange, allowing any such conditional law. The Poisson preparation in G.8 specifies one particular law. [Paired Gaussian kernel in G.8](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+On the ring $\sqrt u(e^{\mathrm i\eta},0)$ of squared radius $u=1/8$, both orientations have the diagonal Gaussian factor $e^{-u(D_{Li}+D_{Ri})}$. The choice $F_i=1$ uses the G.8 kernel with value one at the origin. The choice $F_i=d_i^{-2}$ retains the relative Gaussian integration factor for two complex components per site. The sixteen eliminated sites contribute a common constant that cancels. Multiply each row's ring coefficients by its $F_i$ before mixing. Let $X=\cos t$ and write $\mathbb E_i$ for expectation under $\mu_i$.
+
+$$
+\begin{aligned}
+J_{ik}&=F_i e^{-u(D_{Li}+D_{Ri})}I_k(2s_i u),\qquad
+Z_k=\sum_i w_iJ_{ik},\\
+q_i&=\frac{w_iJ_{i1}}{Z_1},\qquad
+r_i=\frac{J_{i2}}{J_{i1}},\qquad \bar r=\sum_i q_i r_i,\\
+m_1&=\sum_i q_i\mathbb E_i X,\qquad
+m_2=\sum_i q_i r_i\mathbb E_i(2X^2-1).
+\end{aligned}
+$$
+
+`ARGUED` The modified Bessel function $I_k$ comes from the Fourier expansion of the cross exponential. The mixed ring coefficients at modes $1,2$ are $Z_1m_1,Z_1m_2$. Normalizing the second by its own total gain $Z_2$ gives $m_2/\bar r$. The two tests pass exactly when $m_1,m_2\ge0$. The open semicircle is the near-match event $X>0$, with $X=0$ on the far side. The objective $p=\sum_i q_i\mu_i(X>0)$ uses the first-mode reweighting. The original uniform probability $p_w=\sum_i w_i\mu_i(X>0)$ is a separate objective.
+
+For continuous preparation, move the near mass to $X=1$ and split far mass at $X$ between $-1,0$ in proportions $-X,1+X$. This preserves $p$ and weakly increases both moments. If $y_i$ is row $i$'s total mass at $\pm1$, the first test requires $2p\ge\sum_i q_i y_i$ and the second requires $\sum_i q_i r_i y_i\ge\bar r/2$. Splitting $y_i$ equally between $\pm1$ attains equality in the first test. Split the remaining mass equally between phases $\pm\pi/2$. Each unit of occupied mass $q_i y_i$ contributes $r_i$ toward the second requirement, so fill rows in decreasing order of $r_i$ up to $\bar r/2$, taking only the needed fraction of the crossing row. The resulting minimum is $E=\frac12\sum_i q_i y_i$, with both moments zero. The two prefactors give the same $r_i$ and both cross at zero number 83. The $q_i$ and the fraction of the crossing row change. With a single background the same calculation gives $1/4$.
+
+Let $r_*$ be the crossing ratio and set $c_i=r_i/(4r_*)$. The exact lower bound follows from the rowwise inequality
+
+$$
+P_i(X)=\min\{c_i,\tfrac12-c_i\}+\tfrac12 X+c_i(2X^2-1)
+\le \mathbf{1}_{\{X>0\}} .
+$$
+
+On $[-1,0]$, $P_i$ is strictly convex and both endpoint values are at most zero. On $0<X\le1$, $P_i(X)\le P_i(1)\le1$, with the first inequality strict for $X<1$. Integrating with weights $q_i$ gives $E$ as the sum of the constant terms because the allocation above uses only equality points and both moments vanish.
+
+When the endpoints can use only quarter turns, the forward phase difference is $j\pi/2$ for $j=0,1,2,3$. With $z_i=K_i/s_i$, the four cosines $x_{ij}$ in order are $(\Re z_i,-\Im z_i,-\Re z_i,\Im z_i)$. Exchange reverses the phase, preserving both moments and the near indicator. Taking expectations on these four points with nonnegative row probabilities $v_{ij}$ summing to one gives a finite linear program. Minimize $p$ subject to $m_1,m_2\ge0$. Uniform turn weights make both moments zero. All 512 cosines here satisfy $0<|x_{ij}|<1$, so the inequality for $P_i$ is strict at every available point. Taking the smallest of the four positive gaps in each row and summing with weights $q_i$ gives a strict positive lower bound on the excess of the quarter-turn minimum $E_{\rm QT}$ over $E$.
+
+`ARGUED` To verify the quarter-turn optimum, label the two positive cosines in a row $0<B_i<A_i<1$. For $\lambda,\nu\ge0$ score each point by
+$L_{ij}=\mathbf{1}_{\{x_{ij}>0\}}-\lambda x_{ij}-\nu r_i(2x_{ij}^2-1)$.
+Then $p\ge\sum_i q_i\min_j L_{ij}$. Tie $+A_h,-A_h$ in row $h$ and $+A_\ell,-B_\ell$ in row $\ell$ to obtain
+
+$$
+\lambda=\frac{1}{2A_h},\qquad
+\nu=\frac{1-\lambda(A_\ell+B_\ell)}{2r_\ell(A_\ell^2-B_\ell^2)} .
+$$
+
+Use Arb to check that the multipliers are positive, that the specified ties minimize their row scores, and that every other row has a unique minimum. Start at the negative cosine in the two tied rows. Solve $m_2=0$ for the fraction moved to the positive cosine in row $\ell$, then solve $m_1=0$ for the fraction moved in row $h$. The move in row $h$ leaves $m_2$ unchanged. With both fractions in $(0,1)$, this law attains the dual bound. Apply these checks and enclose the value for each prefactor in the table.
+
+| Factor | Continuous $E$ | Quarter-turn $E_{\rm QT}$ | Increase |
+| --- | ---: | ---: | ---: |
+| $1$ | $0.207530329568$ | $0.227002674344$ | $0.019472344776$ |
+| $d_i^{-2}$ | $0.206854934076$ | $0.227028383229$ | $0.020173449153$ |
+
+The table gives values in the original common frame rounded to 12 decimal places. The tied rows $(h,\ell)$ are $(50,123)$ and $(23,118)$, respectively. The original uniform probabilities $p_w$ of the continuous minimizing laws are about $0.140091484798$ and $0.139859976639$. Continuous angle differences absorb the fixed rotation $\bar C_0/|C_0|$, where $C_0$ is the coupling at zero clock phases, leaving $E$ the same. Rotating the couplings while holding the four endpoint differences fixed changes the four cosines. The quarter-turn minima in that frame are about $0.226874733622$ and $0.226966881272$, respectively.
+
+These bounds apply to modes $1,2$ at the stated radius with selectable conditional weights. Below the corresponding bound, at least one of the two coefficients is strictly negative. Reflection positivity still requires the other tests, and a prescribed preparation with noisy readouts needs its own moments and error bounds. The word $1\to330$ and its repetitions supply algebraic support for the quarter turns. Sampling the zero index and background-dependent pair weights, exchanging the endpoints with equal probability, and obtaining a readout tied to the Gaussian ring moments remain open on the original 64 addresses. [Native quarter-turn word](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
 ## Five one-step probabilities determine a three-pair tolerance curve {#ou-five-threshold-joint-orthogonality}
 
@@ -253,6 +492,16 @@ $$
 $$
 
 `CERT` At $T=284$ the difference lies between $-0.00015575329052460$ and $-0.00015575329052459$. `ARGUED / CERT` The difference is strictly negative at every real $T\ge10^{20}$. In fact a reduced rational frequency from these polynomials has numerator times denominator at most $13^5$. Number the six primes in the displayed order and write $h_{ab,\delta}=\cos(\theta_a-\theta_b+\delta)$. Set $g=2cVM(h_{1,5,-43\pi/32}-h_{3,4,43\pi/32})$. The inclusive sharp-cutoff estimate, with constant $10^6$, bounds the error in $(2\pi/T)\sum_{0<\gamma\le T}g(\gamma)$ relative to the displayed limiting value by $1.4\cdot10^{-8}$. Dividing this sum with its prefactor by $\langle VM\rangle_T=N(T)^{-1}\sum_{0<\gamma\le T}VM(\gamma)$ gives $(2\pi N(T)/T)(P_--P_+)$. The denominator is positive because $VM\ge0$ and the first 128 ordinates already have positive total weight. The probabilities use the correlated native offsets and the common height specified above. [Interval enumeration, coefficients and height bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302786694) [Explicit sharp-cutoff estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) [Height-calibrated native event](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-height-coded-bit)
+
+**How many readouts can compare six clocks across several zero heights?** `MODEL / ARGUED` At each of the first $m=1,2,3$ positive zero ordinates $t$, use all $64$ addresses $\epsilon\in\{\pm1\}^6$. Address sign $i$ selects the direction of prime clock $p_i$, giving angle $\epsilon_i2t\log p_i$ for $p_i=2,3,5,7,11,13$ in order. Write $c_{t,i}=\cos(2t\log p_i)$ and $s_{t,i}=\sin(2t\log p_i)$. The unit vector $F=(c_t,\epsilon\odot s_t)/\sqrt6$ gives the comparison $(1+\langle F,F'\rangle)/2$ between any two preparations. The instrument must reproduce every comparison by averaging unit-quaternion readouts $(1+\langle q_j,q'_j\rangle)/2$. Their positive weights sum to one and remain fixed across heights and addresses. With adjustable weights the minimum numbers of readouts for $m=1,2,3$ are **2, 2, 3**. With equal weights they are **2, 3, 3**.
+
+Averaging over addresses at one height leaves its cosine row. Subtracting preparations that differ in one sign isolates the corresponding sine coordinate. All six sines are nonzero at each height, and the three-row cosine minor for the first three primes is about $-0.07908329$. The three experiments therefore have Gram ranks $7,8,9$. One quaternion supplies four real coordinates. Three equal-weight readouts suffice at every height by pairing the six clocks and dividing each pair of complex phases by $\sqrt2$. At a single height, group the clocks in triples. Use the three signed sines as the imaginary coordinates of each readout and the length of the corresponding cosine triple as its real coordinate. Dividing by $\sqrt3$ gives two unit readouts of equal weight. [Rank bound and readout constructions](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7373350130)
+
+At the first two heights an exact weighted pair of readouts, concatenated with square-root weights, gives an orthogonal change of coordinates on the eight-dimensional feature space. Projecting onto the first readout's four-dimensional subspace must give every preparation the same squared length, its weight. Expand that length in the six independent signs. The degree-one and mixed degree-two terms must vanish, eliminating cross terms between different sine coordinates and between sine coordinates and the cosine plane. Interval enumeration over subsets of the six clocks excludes assigning four sine axes to either readout. Each choice of three sine axes then needs a line in the cosine plane, and equal length at the two heights gives two possible lines. There are $40$ distinct first-readout weights. The complementary pair closest to equal gains is approximately $0.4981931411$ and $0.5018068589$. These counts use all addresses at the specified heights. Allowing six independently varying continuous phases in an open set changes the family of comparisons. [Weights and interval enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7373418422)
+
+**One probe keeps the arrow and another keeps only its line.** `MODEL / CERT` Six clocks can also prepare the left and right Hurwitz gates directly. Use the endpoints $q_1=(745+144i)/\sqrt{575761}$ and $q_2=(756+65i)/\sqrt{575761}$ of the equal-time waist routes with one and two right turns. At an actual zero ordinate $t$, draw six independent signs for $p=2,3,5,7,11,13$, in that order. The sign at prime $p$ equals $\sigma$ with probability $[1+\sigma\cos(8t\log p+\beta_p)]/2$. The first three signs form $L=(1,\sigma_1,\sigma_2,\sigma_3)/2$ and the last three form $R$ in the same way. Feed $Q=Lq_r\bar R$ to either of two instruments. One reads the mean of the oriented vector $Qi\bar Q$. The other records the full distribution of its unoriented line. Can one normalized set of nonnegative height weights reproduce the uniform $64$-address reading for every initial phase setting $\beta$? Expanding each vector component or each line indicator in products of signs leaves $24$ nonempty Walsh subsets for the vector mean and $11$ for the line distribution. They impose $216$ and $188$ real trigonometric moment conditions, respectively. The same subsets survive for both routes. [Frequencies visible to the six endpoint instruments](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7375972756)
+
+Among the $380$ positive zeros in $(500,1000]$, strictly positive weights on $189$ heights cancel all $188$ moments for the line distribution. The oriented mean cannot be calibrated on this window. An integer vector puts the $216$-dimensional moment vectors of all $380$ heights strictly on one side of a hyperplane through the origin. Under any height weights, at least one visible complex moment therefore has modulus above $0.0029192$. This bound measures a frequency residual. In the window $(1000,2000]$, containing $868$ zeros, the oriented mean can be calibrated using $217$ heights, and the complete oriented distribution admits a $405$-height design. These support sizes come from interval-certified feasible designs. Their minimum sizes remain open. [Positive weights and separating certificates on both windows](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376192632)
 
 ## How should the scale change for a wider height band? {#ou-four-exposure-wide-band}
 

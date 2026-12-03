@@ -195,7 +195,7 @@ $$
 
 正指数时，若每次可在 $2,\ldots,Q$ 之间自适应选择段数，最优量级仍为 $\Theta(T^{-\alpha}+(\epsilon Q^{-b})^\beta)$。上界取 $q=Q$。下界在同一位置放幅度 $c\epsilon Q^{-b}$ 的凸起。由于 $\epsilon Q^{-b}\le\epsilon q^{-b}$，上述对 $q$ 一致的截断估计让这对标定共享所有段数的中点读数。预算下界也保留自适应选择的段数与原始输入。
 
-若仪器只接收素数段数，在绝对误差下，令目标段数 $Q$ 至少为 $1/\epsilon$ 的某个固定正幂，就能使对数比值有界。以经典黎曼猜想给出的[素数区间估计](#ou-observed-clock-adapted-repeat-counts)为条件，可在 $[Q,Q+C\sqrt Q\log^2 Q]$ 选取素数段数，超出目标的相对量为 $O(Q^{-1/2}\log^2 Q)$。该条件用于选素数段数，时率误差界对所有整数段数成立。
+若仪器只接收素数段数，在绝对误差下，令目标段数 $Q$ 至少为 $1/\epsilon$ 的某个固定正幂，就能使对数比值有界。由临界线定理 [@thm-ou-ch03-imported-rh] 应用前文的[素数区间估计](#ou-observed-clock-adapted-repeat-counts)，可在 $[Q,Q+C\sqrt Q\log^2 Q]$ 选取素数段数，超出目标的相对量为 $O(Q^{-1/2}\log^2 Q)$。该区间估计用于选素数段数，时率误差界对所有整数段数成立。
 
 ## 同一个段数怎样改变总时标定的误差？ {#ou-observed-clock-single-count-calibration}
 
@@ -256,7 +256,7 @@ $$
 
 ## 能否按噪声水平选择复合段数？ {#ou-observed-clock-adapted-repeat-counts}
 
-`ARGUED`。保留倍增报告，并读取一个二幂基准段数 $m_0$ 与 $d$ 个额外整数段数 $m_i$。允许段数随误差上界 $\epsilon$ 选择。取段数与 $\epsilon^{-1}$ 同阶，可使最坏标定误差达到 $\Theta(\epsilon^{d/(d+1)})$，且界的常数不随段数增大。若要求额外段数均为素数，则以经典黎曼猜想为输入，段数与 $\epsilon^{-2}\log^4(1/\epsilon)$ 同阶也达到相同误差。
+`ARGUED`。保留倍增报告，并读取一个二幂基准段数 $m_0$ 与 $d$ 个额外整数段数 $m_i$。允许段数随误差上界 $\epsilon$ 选择。取段数与 $\epsilon^{-1}$ 同阶，可使最坏标定误差达到 $\Theta(\epsilon^{d/(d+1)})$，且界的常数不随段数增大。若要求额外段数均为素数，将[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入 [冻结的切比雪夫误差估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，可知段数与 $\epsilon^{-2}\log^4(1/\epsilon)$ 同阶也达到相同误差。
 
 令 $c_i=m_i/m_0\in(1,2)$。两个相容标定的过渡函数仍记为 $G$。对未到上界的时间 $t\le 1-3M\epsilon$，把两个段数的查询取在同一个原始点 $H_1^{-1}(t/m_i)$，可得
 $$
