@@ -1042,6 +1042,334 @@ def verify_spectral_residue(p_two, p_lower):
     print("Two unresolved geometric moments, prime-weighted residue gap:", gap.str(15))
     print("Frozen-RH lower bound on that gap:", (9*p_lower/169).str(15))
 
+    # A further finite response resolves this four-point carrier exactly.
+    def four_site_projector(y):
+        return (-7 - 210*y - 200*(y-y*y) + 243*2*y/(1+y))/26
+
+    assert [four_site_projector(y) for y in nodes] == [0, 0, 0, 1]
+    assert Fraction(243, 26) * response_difference == Fraction(9, 169)
+
+    # On the full band rescale y to x=(20*y-7)/3. The test functions
+    # span cubics divided by 1+y. The two square factorizations in the
+    # accompanying proof give the four alternating contacts exactly.
+    d = 9 - 4*arb(5).sqrt()
+    def equioscillator(x):
+        numerator = 4*x**3 - 3*x + 2*d*(2*x*x-1) + d*d*x
+        return numerator/(1+2*d*x+d*d)
+
+    contacts = (-arb(1), -(1+d)/2, (1-d)/2, arb(1))
+    for x, sign in zip(contacts, (-1, 1, -1, 1)):
+        assert equioscillator(x).contains(sign)
+    error = 1/(1+equioscillator(arb(13)/3))
+    assert arb("0.00467240162416") < error < arb("0.00467240162418")
+
+    # Two finite rational preparations with equal observations, using
+    # realizable projective states [1:t:0:0] near the four contacts.
+    slopes = (Fraction(2), Fraction(41, 25), Fraction(27, 23),
+              Fraction(1), Fraction(0))
+    sites = [1/(1+t*t) for t in slopes]
+    def half_gap_on_five_sites(ordered_sites):
+        assert len(ordered_sites) == 5 and ordered_sites == sorted(set(ordered_sites))
+        assert ordered_sites[-1] == 1
+        assert all(Fraction(1, 5) <= y <= Fraction(1, 2) for y in ordered_sites[:-1])
+        weights = [(1+y)/prod(y-z for z in ordered_sites if z != y) for y in ordered_sites]
+        for kernel in (lambda y: 1, lambda y: y, lambda y: y*y, lambda y: 2*y/(1+y)):
+            assert sum(w*kernel(y) for w, y in zip(weights, ordered_sites)) == 0
+        return weights[-1]/(2*sum(w for w in weights if w > 0))
+
+    witness_radius = half_gap_on_five_sites(sites)
+    assert witness_radius == Fraction(493247300, 105567440211)
+    radius_ball = arb(witness_radius.numerator)/witness_radius.denominator
+    assert arb("0.004672") < radius_ball < error
+
+    # Repeated q=1+2i alone approximates the four massive contacts.
+    depths = (1, 52, 73, 83, 0)
+    by_depth = {}
+    real, imaginary = 1, 0
+    for n in range(max(depths)+1):
+        if n in depths:
+            y = Fraction(real*real, 5**n)
+            by_depth[n] = y
+            cosine = 2*y-1
+            sine = Fraction(2*real*imaginary, 5**n)
+            sign_product = (cosine-sine)*(cosine+sine)
+            assert (sign_product > 0) == (n == 0)
+            assert n == 0 or sign_product <= Fraction(-7, 25)
+        real, imaginary = real-2*imaginary, 2*real+imaginary
+    orbit_radius = half_gap_on_five_sites([by_depth[n] for n in depths])
+    assert Fraction("0.00455415355343") < orbit_radius < Fraction("0.00455415355345")
+    # The norm-seven body-diagonal rotor fixes (1,1,1) at every depth.
+    # All five preparations now carry the same complete octant label.
+    diagonal_depths = (138, 91, 34, 263, 0)
+    diagonal_sites = {}
+    real, component = 1, 0
+    for n in range(max(diagonal_depths)+1):
+        if n in diagonal_depths:
+            assert real*real+3*component*component == 7**n
+            diagonal_sites[n] = Fraction(real*real, 7**n)
+        real, component = 2*real-3*component, real+2*component
+    blind_radius = half_gap_on_five_sites([diagonal_sites[n] for n in diagonal_depths])
+    assert Fraction("0.0044") < blind_radius < Fraction("0.00468")
+    print("Body-diagonal prime rotor, half-gap with octant tag:",
+          (arb(blind_radius.numerator)/blind_radius.denominator).str(16))
+    print("Unit-mass minimax error after the s=2 probe:", error.str(16))
+    print("Five rational sites, half of the exact ambiguity:", witness_radius)
+    print("Single prime rotor through depth 83, half-gap:",
+          (arb(orbit_radius.numerator)/orbit_radius.denominator).str(16))
+    weighted = 2*error*p_two
+    assert arb("0.00084227263722") < weighted < arb("0.00084227263724")
+    assert 2*error*p_lower > arb("0.00084005306")
+    print("Supremum of prime-weighted residue gaps at X=5000:", weighted.str(16))
+    print("Frozen-RH lower bound on that supremum:", (2*error*p_lower).str(16))
+    verify_octant_probe_count(depths, 2*orbit_radius)
+
+
+def verify_octant_probe_count(depths, gap):
+    """Use three diagonal probes on the same rotation, or record only their marginals."""
+    from collections import Counter
+    from itertools import permutations
+
+    probes = ((1, 1, 1), (-1, 1, 1), (1, -1, 1), (1, 1, -1))
+
+    def images(q):
+        w, x, y, z = q
+        norm = w*w + x*x + y*y + z*z
+        matrix = ((norm-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y)),
+                  (2*(x*y+w*z), norm-2*(x*x+z*z), 2*(y*z-w*x)),
+                  (2*(x*z-w*y), 2*(y*z+w*x), norm-2*(x*x+y*y)))
+        return [tuple(sum(a*b for a, b in zip(row, v)) for row in matrix) for v in probes]
+
+    def matches(q):
+        return tuple(all(a*b > 0 for a, b in zip(v, rv)) for v, rv in zip(probes, images(q)))
+
+    witness = (59, 5, 38, 45)
+    assert sum(v*v for v in witness) == 6975 and 2*59**2 < 6975 < 5*59**2
+    assert images(witness)[:2] == [(41, 11395, 4013), (-33, 15, 12081)]
+    # Proper signed coordinate permutations conjugate the same example.
+    pair_masks = set()
+    for axis in permutations(witness[1:]):
+        inversions = sum(x > y for i, x in enumerate(axis) for y in axis[i+1:])
+        for sx, sy in product((-1, 1), repeat=2):
+            signs = (sx, sy, (-1)**inversions * sx * sy)
+            q = (59, *(a*b for a, b in zip(axis, signs)))
+            pair_masks.add(matches(q))
+    assert pair_masks == {m for m in product((False, True), repeat=4) if sum(m) == 2}
+    assert sum(matches((1, 2, 0, 0))) == 0
+    assert sum(matches((1, 0, 0, 0))) == 4
+
+    # Two unit-mass laws with identical individual rates for k probes.
+    for k in (3, 4):
+        paired = [m[:k] for m in pair_masks if sum(m[:k]) == 2]
+        assert all(Fraction(sum(bits), len(bits)) == Fraction(2, k) for bits in zip(*paired))
+
+    # Keep each site's squared fidelity when changing its axis. The four
+    # diagonal sign rotations distribute a match uniformly over probes.
+    assert 0 < gap < Fraction(1, 4)
+    w, x = 1, 0
+    for n in range(max(depths)+1):
+        if n != 0 and n in depths:
+            assert not any(matches((w, x, 0, 0)))
+            tagged = [matches((3*w, sx*x, 2*sy*x, 2*sx*sy*x))
+                      for sx, sy in product((-1, 1), repeat=2)]
+            count = sum(tagged[0])
+            assert count >= 1 and all(sum(bits) == count for bits in zip(*tagged))
+            mixture = 4*gap/count
+            assert 0 < mixture < 1 and mixture*count/4 == gap
+        w, x = w-2*x, 2*w+x
+
+    counts = Counter(sum(matches(q)) for q in native_seed_outputs()
+                     if q[0]*q[0] != 0)
+    assert counts == {1: 32, 4: 8}
+    print("Two-probe counterexample, positive signed-coordinate margin:", Fraction(15, 6975))
+    print("Native retained gates by number of unchanged diagonal octants:", sorted(counts.items()))
+
+
+def verify_coherent_queries(p_two, p_lower):
+    """Check the coherent block probabilities on the massive rotation band."""
+    # Coefficients of T_m(1+10*z/3) from the Chebyshev differential equation.
+    def branch_weights(m):
+        weights = [Fraction(1)]
+        for k in range(m):
+            ratio = Fraction(10*(m*m-k*k), 3*(k+1)*(2*k+1))
+            weights.append(weights[-1]*ratio)
+        total = sum(weights)
+        return [w/total for w in weights]
+
+    w2 = branch_weights(1)
+    w4 = branch_weights(2)
+    assert w2 == [Fraction(i, 13) for i in (3, 10)]
+    assert w4 == [Fraction(i, 329) for i in (9, 120, 200)]
+
+    def overlap(weights, z):
+        return sum(w*z**k for k, w in enumerate(weights))
+
+    for weights in (w2, w4):
+        assert overlap(weights, 1) == 1 and all(w > 0 for w in weights)
+    extremum = Fraction(9, 329)
+    contacts = [Fraction(-3, 5), Fraction(-3, 10), Fraction(0)]
+    assert [overlap(w4, z) for z in contacts] == [extremum, -extremum, extremum]
+    false_accept = extremum**2
+    assert false_accept == Fraction(81, 108241)
+
+    # The third-call filter alternates at the endpoints in squared fidelity y.
+    lo, hi = arb(1)/5, arb(1)/2
+    root = lo+hi-(lo*hi).sqrt()
+    def three_call_overlap(y):
+        return y.sqrt()*(y-root)/(1-root)
+    assert (three_call_overlap(lo)+three_call_overlap(hi)).contains(0)
+    assert 0 < root < hi and root/3 < lo
+    three_call_error = three_call_overlap(hi)**2
+    assert arb("0.01778718652965") < three_call_error < arb("0.01778718652966")
+    assert false_accept < Fraction(1, 100)
+    weighted = p_two*false_accept.numerator/false_accept.denominator
+    assert arb("0.00006744903695") < weighted < arb("0.00006744903696")
+    assert p_lower*false_accept.numerator/false_accept.denominator > arb("0.00006727129")
+    print("Worst massive acceptance with three and four coherent calls:",
+          three_call_error.str(16), false_accept)
+    print("Four-call mean only, prime-weighted supremal residue gap:", weighted.str(16))
+
+
+def verify_axis_drift(p_two, p_lower):
+    """Compare pairwise angle promises, native axes and four-call weights."""
+    from itertools import combinations_with_replacement
+
+    lo, hi = Fraction(1, 5), Fraction(1, 2)
+
+    def pair_extrema(t):
+        u = Fraction(7)/(8+5*t) if t > 0 else Fraction(0)
+        corners = [y-u*(1-y)*d for y in (lo, hi) for d in (t, 1)]
+        return min(corners), max(corners)
+
+    assert pair_extrema(1) == (Fraction(-3, 13), Fraction(3, 13))
+    assert pair_extrema(hi) == (Fraction(-1, 3), Fraction(1, 3))
+    assert pair_extrema(0) == (lo, hi)
+    assert Fraction(1, 2)**7 < Fraction(1, 100) < Fraction(1, 2)**6
+
+    # Each four-call amplitude is affine separately in the two dot products.
+    # At each rectangular corner it is a quadratic in the common fidelity.
+    def four_call_extrema(mean, correlation):
+        values = []
+        for d, e in combinations_with_replacement((hi, 1), 2):
+            quadratic = 1+mean*(d+e)+correlation*d*e
+            linear = -mean*(d+e)-2*correlation*d*e
+            constant = correlation*d*e
+            vertex = -linear/(2*quadratic)
+            for y in (lo, hi, vertex):
+                if lo <= y <= hi:
+                    values.append((quadratic*y+linear)*y+constant)
+        return min(values), max(values)
+
+    assert four_call_extrema(Fraction(191, 329), Fraction(89, 329)) == (
+        Fraction(-9, 329), Fraction(641, 5264))
+    assert four_call_extrema(Fraction(45, 62), Fraction(14, 31)) == (
+        Fraction(-4337, 142352), Fraction(3, 31))
+    assert Fraction(9, 961) < Fraction(1, 100) < Fraction(641, 5264)**2
+    body_axes = {tuple((1 if q[0] > 0 else -1)*x for x in q[1:])
+                 for q in native_seed_outputs() if abs(q[0]) == 1}
+    assert len(body_axes) == 8
+    dots = {Fraction(sum(x*y for x, y in zip(u, v)), 3) for u in body_axes for v in body_axes}
+    assert dots == {-1, Fraction(-1, 3), Fraction(1, 3), 1}
+    # Unit lifts of the eight native massive outputs. Individual and
+    # pairwise squared fidelities can lose the sign of a triple overlap.
+    outputs = {tuple(Fraction((1 if q[0] > 0 else -1)*v, 2) for v in q)
+               for q in native_seed_outputs() if abs(q[0]) == 1}
+    q = (hi, hi, hi, hi)
+    r = (hi, hi, hi, -hi)
+    s = (hi, -hi, -hi, -hi)
+    assert {q, r, s} <= outputs
+    for u, composition in ((r, 0), (s, 1)):
+        dot = sum(x*y for x, y in zip(q, u))
+        cyclic = q[0]*u[0]*dot
+        scalar = q[0]*u[0]-sum(x*y for x, y in zip(q[1:], u[1:]))
+        assert q[0]**2 == u[0]**2 == dot**2 == Fraction(1, 4)
+        assert 1+2*cyclic-(q[0]**2+u[0]**2+dot**2) == (hi if u == r else 0)
+        assert scalar**2 == 4*q[0]**2*u[0]**2-4*cyclic+dot**2 == composition
+    assert (hi**2-lo**2)/(1-lo**2) == Fraction(7, 32)
+    assert arb("0.01001474788647") < p_two/9 < arb("0.01001474788648")
+    assert p_lower/9 > arb("0.00998835680")
+    print("At a 60-degree axis limit, calibrated four-call false acceptance:", Fraction(9, 961))
+    print("Two-call mean only, prime-weighted residue gap at this limit:", (p_two/9).str(16))
+
+
+def verify_path_handedness(p_two, p_lower):
+    """Compare a native word with its mirror using exact doubled quaternions."""
+    from collections import Counter, deque
+    from math import gcd
+
+    identity = (2, 0, 0, 0)
+
+    def canonical(q):
+        return q if next(x for x in q if x) > 0 else tuple(-x for x in q)
+
+    def multiply(q, r):
+        a, b, c, d = q
+        e, f, g, h = r
+        twice = (a*e-b*f-c*g-d*h, a*f+b*e+c*h-d*g,
+                 a*g-b*h+c*e+d*f, a*h+b*g-c*f+d*e)
+        assert all(x % 2 == 0 for x in twice)
+        return canonical(tuple(x//2 for x in twice))
+
+    letters = sorted({canonical(q) for q in native_seed_outputs() if abs(q[0]) == 1})
+    assert len(letters) == 8
+    def next_letters(last, min_dot):
+        return [q for q in letters if sum(x*y for x, y in zip(last[1:], q[1:])) >= min_dot]
+
+    def step(state, q):
+        _, forward, reverse = state
+        return q, multiply(q, forward), multiply(reverse, q)
+
+    def mismatch(state):
+        _, forward, reverse = state
+        return forward[0]**2 != reverse[0]**2
+
+    def count_words(length, min_dot):
+        paths = Counter((q, q, q) for q in letters)
+        for _ in range(1, length):
+            extended = Counter()
+            for state, weight in paths.items():
+                for q in next_letters(state[0], min_dot):
+                    extended[step(state, q)] += weight
+            paths = extended
+        return sum(paths.values()), sum(n for state, n in paths.items() if mismatch(state))
+
+    assert count_words(3, -3) == (512, 48)
+    assert count_words(3, -1) == (392, 48)
+    assert count_words(3, 1) == (128, 0)
+    assert count_words(4, 1) == (512, 48)
+    u, v, w = (1, 1, 1, 1), (1, 1, 1, -1), (1, 1, -1, -1)
+    state = (u, identity, identity)
+    for q in (u, v, v, w):
+        state = step(state, q)
+    assert state[1:] == (identity, (0, 2, 0, 0))
+
+    # The same graph tracks forward and reverse projective products of a
+    # Markov word. Equal indegrees certify stationarity of the uniform law.
+    start = (u, identity, identity)
+    distance = {start: 0}
+    indegrees = Counter()
+    todo = deque([start])
+    period = 0
+    while todo:
+        state = todo.popleft()
+        depth = distance[state]+1
+        for q in next_letters(state[0], 1):
+            target = step(state, q)
+            indegrees[target] += 1
+            if target not in distance:
+                distance[target] = depth
+                todo.append(target)
+            period = gcd(period, depth-distance[target])
+    assert len(distance) == 384 and set(indegrees.values()) == {4}
+    assert all((q, q, q) in distance for q in letters)
+    assert period == 1
+    differing = [s for s in distance if mismatch(s)]
+    assert len(differing) == 48
+    assert all({f[0]**2, r[0]**2} == {0, 4} for _, f, r in differing)
+    assert (arb("0.00563329568613") < p_two/16 < arb("0.00563329568615"))
+    assert p_lower/16 > arb("0.00561845070")
+    print("Native walk stationary forward/reverse mismatch:", Fraction(len(differing), len(distance)))
+    print("Prime-weighted stationary mean absolute error from the Gram record:", (p_two/16).str(16))
+
 
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
@@ -1130,6 +1458,9 @@ def verify_hidden_reset():
     pair_lower = both_lower*(3*both_lower+early_lower+3*late_lower)/8
     verify_shared_calibration(weights, both_lower, pair_lower)
     verify_spectral_residue(p_two, both_lower)
+    verify_coherent_queries(p_two, both_lower)
+    verify_axis_drift(p_two, both_lower)
+    verify_path_handedness(p_two, both_lower)
 
 
 if __name__ == "__main__":
