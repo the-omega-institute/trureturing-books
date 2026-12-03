@@ -160,7 +160,7 @@ $$
 取半径 $h$ 的光滑偶对称单位质量核 $\rho_h$，其中 $h$ 小于 $W$ 到 $V$ 边界的距离。用该核平滑得到 $U_h,K_h$。把导数移到核上可知 $(\partial_t U_h)\,dt$ 的范数至多为 $C\delta/h$，其外微分为 $K_h\,ds\wedge dt$。再用平移的修正一形式
 $$
 R_h(z)=\int \rho_h(v)\int_0^1
-  [K(z+\theta v)-K(z)](v_s\,dt-v_t\,ds)\,d\theta\,dv .
+  \bigl(K(z+\theta v)-K(z)\bigr)(v_s\,dt-v_t\,ds)\,d\theta\,dv .
 $$
 核的一阶矩为零，所以去掉其中的 $K(z)$ 不改变平均。对余下部分取外微分，出现 $\partial_\theta K(z+\theta v)$，故 $dR_h=(K_h-K)\,ds\wedge dt$。Lipschitz 界给出 $\|R_h\|_\infty\le CLh^2$。于是 $(\partial_t U_h)\,dt-R_h$ 的外微分等于 $d\omega$。从 $\omega$ 减去这一形式，所得闭一形式在 $W$ 上有势。取 $h$ 与 $(\delta/L)^{1/3}$ 同阶，并限制在矩形允许的固定半径内，即得上界。$L=0$ 时用固定半径，$\delta=0$ 时所有小矩形通量为零。
 
