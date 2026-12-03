@@ -33434,6 +33434,14 @@
       "line": 796,
       "signature": "theorem actual_height_gt_ten (rho : ℂ) (hrho : IsNontrivialZero rho) : 10 < |rho.im|"
     },
+    "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum": {
+      "module": "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds",
+      "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.actual_pairWeight_hasSum",
+      "kind": "theorem",
+      "statement_id": "sha256:1c3416ed0d204411540d4b911935ddc310a3a8647f468d22d94a4f6b2696a5b1",
+      "line": 181,
+      "signature": "theorem actual_pairWeight_hasSum : HasSum (fun n : ℕ => (actualData.multiplicity n : ℝ) * pairWeight (actualData.zero n)) firstLiMass"
+    },
     "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one": {
       "module": "D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds",
       "name": "D5.S3.Weil.ZeroData.ActualReciprocalSquareBounds.firstLiMass_lt_one",
