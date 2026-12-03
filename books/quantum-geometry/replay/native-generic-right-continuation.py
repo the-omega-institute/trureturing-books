@@ -191,7 +191,91 @@ def verify_quadratic_spectra():
         assert Counter(spectrum(appended, inverse) for appended in constant_acute) == expected_registered
     print("Verified 4,008 quadratic spectra, including 72 nonzero constants and both registered spectra.")
 
+def norm_squared(vector):
+    return dot(vector, vector)
+
+
+def verify_fixed_clock_latitude():
+    half = Fraction(1, 2)
+    axes = tuple(product((-1, 1), repeat=3))
+    trigrams = [tuple(half * coordinate for coordinate in (1, *direction)) for direction in axes]
+    samples = [(1, 2, 2, 0, 3), (1, 2, 2, 4, 5), (3, 4, 0, 0, 5), (2, 2, 1, 0, 3),
+               (12, 9, 8, 0, 17), (0, 1, 4, 8, 9)]
+    signed_preparations = [tuple(Fraction(coordinate, denominator) for coordinate in vector)
+                           for *vector, denominator in samples]
+    assert all(norm_squared(vector) == 1 for vector in signed_preparations)
+
+    checked_sides = 0
+    for a, b, y in product(trigrams, trigrams, signed_preparations):
+        ly = multiply(multiply(a, y), conjugate(b))
+        t = dot(y, ly)
+        if not 0 < t < 1:
+            continue
+        center = (1 - t) / 6
+        amplitude_squared = Fraction(4, 9) * (1 - t) * (1 + 2*t)
+        h = (4*t - 1) / 3
+        for left in (True, False):
+            axis = (a if left else b)[1:]
+            hopf_input = (b if left else a)[1:]
+            representative = y if left else conjugate(y)
+            hopf = multiply(multiply(representative, (0, *hopf_input)), conjugate(representative))[1:]
+            assert Fraction(4, 3)*dot(axis, hopf) == h
+            positives = []
+            parallel = []
+            for g in trigrams:
+                c = Fraction(4, 3)*dot(axis, g[1:])
+                q = multiply(g, y) if left else multiply(y, conjugate(g))
+                residual = dot(ly, q) - half*t
+                assert c in {-1, Fraction(-1, 3), Fraction(1, 3), 1}
+                if c == Fraction(1, 3):
+                    positives.append(residual)
+                if c == 1:
+                    parallel.append(residual)
+            assert parallel == [(1 - t) / 2]
+            deviations = [value - center for value in positives]
+            assert len(deviations) == 3 and sum(deviations) == 0
+            assert norm_squared(deviations) == Fraction(3, 2)*amplitude_squared
+            assert amplitude_squared - center**2 == (1 - t)*(5 + 11*t)/12
+            assert 16*center**2 <= amplitude_squared
+            checked_sides += 1
+    assert checked_sides >= 400
+    print(f'Verified means, amplitudes and parallel laws for {checked_sides} rational gate/preparation sides.')
+
+
+def verify_fixed_clock_corner_closure():
+    half = Fraction(1, 2)
+    a = (half, half, half, half)
+    j = (half, half, half, -half)
+    fixtures = [((-3, -3, 1, 1), -1), ((0, -3, -5, 1), Fraction(5, 7))]
+    for y, canonical_f in fixtures:
+        norm_squared = dot(y, y)
+        v = multiply(multiply(a, y), conjugate(a))
+        t = dot(v, y) / norm_squared
+        assert t == Fraction(1, 5)
+        for p in (j, conjugate(j)):
+            x = multiply(p, v)
+            assert dot(x, y) / norm_squared == half*t
+            for g in (j, conjugate(j)):
+                w = multiply(g, y)
+                assert dot(v, w) / norm_squared == half*t
+                expected = t if g == p else -half*t
+                assert dot(x, w) / norm_squared == expected
+
+                w = multiply(y, g)
+                assert dot(v, w) / norm_squared == half*t
+                oriented_f = canonical_f if p == g else -canonical_f
+                expected = t/4 - Fraction(3, 4)*oriented_f
+                overlap = dot(x, w) / norm_squared
+                assert overlap == expected
+                if overlap > 0:
+                    assert 4*overlap/t > Fraction(10, 3)
+        alternate_f = (2 + 5*t) / (3*(1 + 2*t))
+        assert abs(canonical_f) in {1, alternate_f}
+    print('Verified both mixed branches and all sign choices, plus both same-side overlaps, at t=1/5.')
+
 if __name__ == "__main__":
     verify()
     verify_witness_grid()
     verify_quadratic_spectra()
+    verify_fixed_clock_latitude()
+    verify_fixed_clock_corner_closure()
