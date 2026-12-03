@@ -286,43 +286,33 @@ $$
 <a id="mirror-s-arc-proper-speed-budget"></a> [速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
 
 <a id="mirror-s-arc-reunion-clock-field"></a>
-
 [只读重逢时的钟，沿途的哪一项区域差异会消失？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
 
 <a id="mirror-s-arc-rindler-reunion"></a>
-
 [加速实验室中的两只钟何时给出不同的读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
 
 <a id="mirror-s-arc-local-speed-reunion"></a>
-
 [沿途只维持当地静止观察者测得的恒速，怎样在同一事件对钟？](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
 
 <a id="mirror-s-arc-two-speed-curvature"></a>
-
 [同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
 
 <a id="mirror-s-arc-planar-tidal-clock"></a>
-
 [只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
 
 <a id="mirror-s-arc-two-speed-all-radii"></a>
-
 [如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
 
 <a id="mirror-s-arc-finite-radii-rms"></a>
-
 [只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
 
 <a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
-
 [在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
 
 <a id="mirror-s-arc-absolute-ring-lapse"></a>
-
 [如果保留两个绝对钟面读数，是否还需要一系列半径？](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
 
 <a id="mirror-s-arc-null-speed"></a>
-
 [能否在一个固定半径上找出让两路恰好等时的速度？](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
 
 <a id="mirror-s-arc-rational-equatorial-budget"></a>
@@ -920,6 +910,18 @@ $$
 - <a id="mirror-arc-octant-rim-divisibility-correlation"></a> [同一个八分球边界地址的两个互素整除门，其通过率能直接相乘吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-divisibility-correlation)
 - <a id="mirror-arc-octant-rim-heat-landau-signs"></a> [用正的高斯窗扫描原始边界地址，线性主项的余差能长久保持同号吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-heat-landau-signs)
 - <a id="mirror-arc-octant-native-hurwitz-bright-floor"></a> [§38.18 的 64 个原生双侧旋子能把边地址的多少强度送进标量端口？](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor)
+- <a id="mirror-arc-octant-positive-rim-window-phase"></a> [怎样在有限地址数下，用非负探测窗读到主项两侧的余差？](appendix-g-octant-gate-area.md#mirror-arc-octant-positive-rim-window-phase)
+- <a id="mirror-arc-octant-rim-orthogonal-zero-channels"></a> [把同一个边界地址投到两条正交读出轴后，黎曼零点对应的极点会同时消失吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-orthogonal-zero-channels)
+- <a id="mirror-arc-octant-trivial-zero-hidden-angular-poles"></a> [在哪些平凡零点处，两条正交读数的极点会在总量中互相抵消？](appendix-g-octant-gate-area.md#mirror-arc-octant-trivial-zero-hidden-angular-poles)
+- <a id="mirror-arc-octant-first-zero-angular-split"></a> [第一个黎曼零点在两个正交观测方向上各留下多少信号？](appendix-g-octant-gate-area.md#mirror-arc-octant-first-zero-angular-split)
+- <a id="mirror-arc-octant-collision-prime-real-edges"></a> [按整个父球面的面积抽取子胞后，素数幂读数的实收敛边界在哪里？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-prime-real-edges)
+- <a id="mirror-arc-octant-split-prime-adaptive-natural-boundary"></a> [只沿一个分裂素数的幂走，逐地址选门会怎样改变端口级数？](appendix-g-octant-gate-area.md#mirror-arc-octant-split-prime-adaptive-natural-boundary)
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a> [在全部可见的互素边地址上，原生门平均有多少强度留在标量端口外？](appendix-g-octant-gate-area.md#mirror-arc-octant-hurwitz-angular-leakage-law)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope"></a> [哪些有理地址最接近原生门的半强度极限？](appendix-g-octant-gate-area.md#mirror-arc-octant-hurwitz-pell-envelope)
+- <a id="mirror-arc-octant-native-parity-priority"></a> [固定的“首条可整除门”能否选出每个边地址的最亮结果？](appendix-g-octant-gate-area.md#mirror-arc-octant-native-parity-priority)
+- <a id="mirror-arc-octant-priority-bit-angular-precision"></a> [输出只有一位优先选择，读出这一位需要多少角精度？](appendix-g-octant-gate-area.md#mirror-arc-octant-priority-bit-angular-precision)
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a> [同一原生门走一次与走两次，换观测角能对齐多少路径信息？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cyclic-frame-orientation)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness"></a> [把翻向标尺带到旋量层后，一次门与两次门的符号还相同吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)
 - <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
 - <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
