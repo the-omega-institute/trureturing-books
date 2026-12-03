@@ -450,7 +450,7 @@ Fix distinct primes $p,q$, $0<\epsilon<1/2$, $L=\log T$, $D=L^{1/(1-2\epsilon)}$
 
 1. The fixed Montgomery pair form $G_T(v)=N^{-1}\sum_{i,j}e^{iv(t_i-t_j)}4/(4+(t_i-t_j)^2)$ is $O(1)$ at every mixed mode in the box with $|v|\ge L$.
 2. The sum of $|\mu_T(k,l)|$, where $\mu_T(k,l)=N^{-1}\sum_j e^{iv_{k,l}t_j}$, is $O_M(L^{-M})$ for every fixed $M$ on the genuinely mixed modes with $|v_{k,l}|\le2L$ in that box. This includes the low-stripe summed estimate used for the lower event.
-3. $\sum_{(k,l)\in R_A}|\mu_T(k,l)|^2\gg n/(L\log L)\gg D^{2\epsilon}$ for fixed $A$. This is a cutoff-dependent abstract sample. The estimate in item 2 is a bound on mixed Fourier coefficients, and the sample does not implement the zeta prime-axis main terms.
+3. $\sum_{(k,l)\in R_A}|\mu_T(k,l)|^2\gg n/(L\log L)\gg D^{2\epsilon}$ for fixed $A$. The argument below first constructs a sample at a fixed cutoff, then constructs one infinite spectrum with all three properties at every sufficiently large real cutoff. The low-strip estimate concerns the mixed modes. The actual zeta spectrum also has prime-axis main terms.
 
 ### A positive trigonometric density with an exact low-frequency gap
 

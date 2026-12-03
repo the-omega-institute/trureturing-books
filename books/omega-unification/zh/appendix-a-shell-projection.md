@@ -91,7 +91,9 @@ $$
 
 当 $\varepsilon\le\sigma$ 时，普通站预算已经蕴含单位球预算，故 $r=U$。在秩十四的精确盲点 $\sigma=0$，取 $U=2g+2k\varepsilon$，同一缩放证明仍成立，零噪声时 $r=2g$。始终另有 $r\le2\|p\|$。固定 $\beta$ 的正下界，趋向简单盲点时若 $g\to g_0>0$、$k$ 有界，且 $\sigma,\varepsilon\to0$、$\varepsilon/\sigma\to t$（允许 $t=+\infty$），则 $r\to2g_0\min(1,t)$。固定 $t>1$ 且 $\varepsilon=t\sigma$ 时，$r=2g+2k\sigma\sqrt{t^2-1}+O(\sigma^2)$，这里 $g,k$ 取当下背景。单位制备正是原自由振幅反演的倒数发散在此合同下被截断的原因。
 
-可用正定二次型复核。令 $H=B^*B$，$z_\lambda=(I+\lambda H)^{-1}p^*$。对 $\lambda\ge0$，$r^2\le4(1+\lambda\varepsilon^2)pz_\lambda$。若 $\|Bz_\lambda\|/\|z_\lambda\|=\varepsilon$，取 $w=z_\lambda/\|z_\lambda\|$ 达到等号。这是分块舒尔极小值中内部正块取 $I+\lambda H$ 的应用，再加单位球与普通站预算的手工推导。举一个有理两模算例，取 $B=\operatorname{diag}(1/10,2)$、$p=(3,6)$、$w=(399,40)/401$，$\varepsilon^2=799201/16080100$。噪声椭圆和单位圆在此相交。以第二坐标模为变量，代入两个圆的边界，交点左侧单位圆上的目标递增，右侧噪声椭圆上的目标递减，故锐值为 $2pw=2874/401$。相反单位态及相反普通误差可给出共同报告。自由振幅读出给出的门槛约为 $13.443$，而单位态的显式上下界约为 $7.1512$ 和 $7.1956$。两模说明近盲线仍然响应却不足以吸收任意偏差。真实钟是否命中指定角、单位态制备与相干参考是否可实现，仍须独立检验。[分块舒尔补极小值](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)
+`ARGUED` 可用正定二次型复核。令 $H=B^*B$，$z_\lambda=(I+\lambda H)^{-1}p^*$。对 $\lambda\ge0$，$r^2\le4(1+\lambda\varepsilon^2)pz_\lambda$。若 $\|Bz_\lambda\|/\|z_\lambda\|=\varepsilon$，取 $w=z_\lambda/\|z_\lambda\|$ 达到等号。这是分块舒尔极小值中内部正块取 $I+\lambda H$ 的应用，再加单位球与普通站预算的手工推导。 [分块舒尔补极小值](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)
+
+`CERT` 在独立的抽象两模读出中，取 $B=\operatorname{diag}(1/10,2)$、$p=(3,6)$ 与 $w=(399,40)/401$。这里 $\|p\|^2=45$，超过十五条单位轻线与单位极点增益允许的上界 $15$。逐项代入得 $\|w\|=1$、$\|Bw\|^2=\varepsilon^2=799201/16080100$，且在 $\lambda=37900/7601$ 时 $z_\lambda$ 是 $w$ 的正倍数。两个预算同时取等，故锐值为 $2pw=2874/401$。相反单位态及相反普通误差可在该半径给出共同报告。这个模型下，自由振幅读出的门槛约为 $13.443$，单位态的显式上下界约为 $7.1512$ 和 $7.1956$。固定壳的实际钟角、单位态制备及相干参考仍须独立检验。
 
 ### 单位制备时的极点偏差 {#ou-shell-unit-pole-offset}
 
