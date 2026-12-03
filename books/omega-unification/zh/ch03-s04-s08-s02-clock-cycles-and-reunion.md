@@ -1,192 +1,30 @@
 # 三钟循环、素数斜线与等钟重逢
 
-<a id="mirror-two-delay-prime-noncancellation"></a>
-
-**在内部素数幂交点，未平移的两个贡献能否严格抵消？** `ARGUED` 对共享、宽度为一的谱律和非平行转轴，在[四角混合读数](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-inverse-leg-prime-diagonals)中令 $u=\log n$、$|v|=\log m$，其中 $n=p^a$、$m=q^b$ 都为素数幂。因 $s,t>0$ 有 $u>|v|$，故 $n>m$。两个原子强度必不相等。若 $p=q$，这是因为 $\log p/\sqrt{p^a}$ 随 $a$ 严格递减。若底数是不同的素数，强度相等将给出 $\alpha=\log p/\log q=\sqrt{p^a/q^b}$。由整数唯一分解，对数之比为无理数，而右侧的平方根又将使它成为代数数。由 Gelfond–Schneider 定理，$q^\alpha$ 应为超越数，但按定义 $q^\alpha=p$。因此，在每个这样的交点，有符号总体极限 $J(u)-J(v)$ 均非零。[Schneider，幂的超越性](https://doi.org/10.1515/crll.1935.172.65)
-
-这种严格区分没有统一的正间隔。取 $n=2^{a+1}$、$m=2^a$，极限为 $(1/\sqrt2-1)\log2/(Z\sqrt{2^a})$，随 $a$ 增大而趋于零。若候选素数幂有上界，则可对候选对的有限差值列表逐步细化对数与平方根区间，对每一对都能得到正的分离度。实际四角测量还需将有限步长及概率估计的误差计入。
-
-<a id="mirror-two-delay-neighbor-prime-resolution"></a>
-
-**只测有限零点目录时，两个已知素数幂位置可以靠多近？** `ARGUED` 使用四角读数 $B_h$，取 $K=\sin^2\beta>0$，两段共享同一个带符号零点，宽度为一的配对权重为 $2/(1+\gamma^2)$。固定截至高度 $H$ 的前缀，记其质量为 $Z_H$，归一化余弦均值为 $M_H$，从同一目录校准 $Z_H$ 及中心差 $M_H(u)-M_H(v)$。令 $u=s+t$、$v=s-t>h>0$ 且 $u-v>h$，使四个角处的实际延迟均为正。定义
-$$
- W_h(y)=\sinh\big((h-|y|)_+\big),\qquad
- I_h(x)=\int_{-h}^h W_h(y)\left(2\cosh((x+y)/2)-\frac{e^{-(x+y)/2}}{1-e^{-2(x+y)}}\right)\,dy.
-$$
-校正后的读数为
-$$
- T_H(u,v)=
- \frac{Z_H\{4B_h/K-2(\cosh h-1)(M_H(u)-M_H(v))\}+I_h(u)-I_h(v)}{\sinh h}.
-$$
-由[@thm-ou-ch03-imported-rh]，每个非平凡零点均在临界线上。按重数取全部带符号纵坐标，用 $W_h$ 对显式公式积分可得 $T_\infty=\sum_{m\ge2}a_m[W_h(\log m-u)-W_h(\log m-v)]/\sinh h$，其中 $a_m=\Lambda(m)/\sqrt m$。因此在有限窗宽下已经消去无穷处的背景。若遗漏质量的上界为 $U_H\ge Z-Z_H$，则
-$$
- |T_H-T_\infty|\le\frac{4(1+\cosh h)U_H}{\sinh h}.
-$$
-因为在两个对角中心各有权重 $1,-2\cosh h,1$，而遗漏部分的每个未归一化余弦和的绝对值至多为 $U_H$。使用未归一化的和，无须假定遗漏纵坐标的相位均值。[四角校准读数](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-inverse-leg-prime-diagonals) · [有限窗宽的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-选取 $v$ 时要求整个参考区间 $[v-h,v+h]$ 不含任何素数幂的对数。将两个测量中心设在相距 $d>0$ 的 $x_1=\log n_1$ 和 $x_2=\log n_2$，并要求两窗的并集中仅有这两个候选位置。全谱读数为 $a_1+\rho a_2,\rho a_1+a_2$，其中 $a_i=a_{n_i}$、$\rho=W_h(d)/\sinh h$。相应逆矩阵的最大绝对行和为 $1/(1-\rho)$。若每个原始 Bell 概率的绝对误差至多为 $\epsilon$，四个角各测四项概率，给每个校正读数带来的误差至多为 $64Z_H\epsilon/(K\sinh h)$。当延迟、中心差和背景积分均精确校准时，反推出的每个强度的误差至多为
-$$
- E=\frac{4(1+\cosh h)U_H+64Z_H\epsilon/K}{\sinh h\,(1-\rho)}.
-$$
-若两个校正读数还有独立标定的误差界，应在乘以逆矩阵的最大绝对行和之前计入。要在已知位置区别零强度与至少为 $a_{\min}$ 的强度，$2E<a_{\min}$ 足够。当 $0<d<h$ 时，分母为 $\sinh h-\sinh(h-d)$，固定 $h$ 并令 $d\downarrow0$，它渐近于 $d\cosh h$。由此可计算两窗重叠时的精度损失。
-
-<a id="mirror-two-delay-primes-thirty-one-thirty-two"></a>
-
-**有限零点目录能否分开相邻的 $31$ 与 $32=2^5$？** `CERT` 在[双窗估计](#mirror-two-delay-neighbor-prime-resolution)中取两轴正交、参考 $v=0.5$、半窗宽 $h=0.05$，测量中心为 $x_1=\log31$、$x_2=\log32$，每个原始 Bell 概率的绝对误差至多为 $10^{-5}$。由于 $\log(32/31)<h$，两窗重叠。并集外相邻的素数幂为 $29$ 与 $37$，参考区间内无原子。此时 $0.36489<\rho<0.36490$，每个窗口所含另一个原子的贡献都超过该原子强度的三分之一。显式公式及尾项比较中的全谱用[@thm-ou-ch03-imported-rh]确定其全部带符号纵坐标。全谱中的两个强度分别为 $\log31/\sqrt{31}>0.61676$、$\log2/\sqrt{32}>0.12253$。
-
-| 保留的正纵坐标数，配入各自的共轭项 | 遗漏质量上界 | 每个反推强度的误差界 $E$ |
-|---:|---:|---:|
-| $10142$ | $0.000270596$ | $0.06911$ |
-| $100000$ | $0.000048200$ | $0.01308$ |
-
-给表列纵坐标各取半径 $3\cdot10^{-9}$ 的区间，向外舍入求配对权重和，并取 $U_H=0.04614-\inf Z_H$。两次截断的最后一个正纵坐标分别约为 $9998.85$、$74920.83$。直接核验有限目录的预测时，令 $C_H(x)=2\sum_{\gamma>0}^{H}w_\gamma(\cos(h\gamma)-\cosh h)\cos(x\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$。在每个中心计算 $(C_H(x)-C_H(v)+I_h(x)-I_h(v))/\sinh h$，再对二阶矩阵求逆。为包住各背景积分，将 $[-h,h]$ 等分为 512 个闭区间，在每段求被积函数的区间包络，乘以段宽后相加。取前 $100000$ 对时，两个无噪声反推强度分别落在 $(0.61462,0.61868)$ 与 $(0.12051,0.12459)$。对实测 $B_i$，取矩阵 $A$ 的对角元为一、非对角元为 $\rho$。记 $F_i=\sum_{0<\gamma\le H}w_\gamma\cos(x_i\gamma)$，将 $x_i$ 换为 $v$ 得到 $F_v$。对偏移向量 $A^{-1}(I_h(x_i)-I_h(v)-2(\cosh h-1)(F_i-F_v))_i/\sinh h$ 的各分量取区间中点校准，同一套 512 格计算给出的各半径均小于 $0.002034$。对实测项 $4Z_H A^{-1}(B_i)_i/\sinh h$ 取 $Z_H$ 的区间中点。因 $|B_i|\le4+16\epsilon$，该步增加的标定误差小于 $4.4\cdot10^{-9}$。与 $E$ 合计后的不确定度小于 $0.0152$。在此两位置的校准响应模型内，阈值 $0.061$ 可以分开零强度和上述任一强度。[Odlyzko 零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [全泊松谱质量上界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
-
-<a id="mirror-two-delay-common-reference-height"></a>
-
-**两窗共用同一参考，所需的截断高度可以降低多少？** `ARGUED` 两个[重叠窗口](#mirror-two-delay-neighbor-prime-resolution)均减去同一参考 $v$。将两个中心及参考处的遗漏谱贡献分别记为 $e_1,e_2,e_v$，三者绝对值均至多为 $C=2(1+\cosh h)U_H/\sinh h$。第一项反推强度的尾误差为 $(e_1-\rho e_2-(1-\rho)e_v)/(1-\rho^2)$，另一项交换中心下标。分子中三个系数的绝对值之和为二。各次原始概率测量仍按原误差计，每个强度便有较紧的界
-$$
- E_{\rm ref}=\frac{4(1+\cosh h)U_H}{\sinh h(1-\rho^2)}
-             +\frac{64Z_H\epsilon}{K\sinh h(1-\rho)}.
-$$
-保留同一参考误差在两式中的共同性，尾项即为将两次参考相减视为可分别变化时的 $1/(1+\rho)$ 倍。
-
-`CERT` 采用 [$31$ 与 $32$ 的设置](#mirror-two-delay-primes-thirty-one-thirty-two)，取 $U_H=0.04614-Z_H$。代入后，上式为 $Z_H$ 的负斜率仿射函数，故随 $Z_H$ 严格递减。给表列纵坐标各取半径 $3\cdot10^{-9}$ 的区间，前 $7877$、$7878$ 对所得的界分别介于 $(0.06126878,0.06126880)$、$(0.06126307,0.06126309)$，而较小强度的一半为 $\log2/(2\sqrt{32})\in(0.06126613,0.06126614)$。因此当背景与中心量精确标定时，$7878$ 对是首次满足此充分不等式的前缀，末个正纵坐标约为 $8041.48509$。此时余量约为 $0.000003$。取前 $10142$ 对，界降到 $0.050880$ 以下，每个强度再计入 $0.01038$ 的标定误差仍低于较小强度的一半。上述比较使用相同的两个候选位置和相同的四角窗口。
-
-<a id="mirror-three-clock-intensity-inverse"></a>
-
-**只测回返强度，究竟剩下哪些路径分布？** 在[三只有理钟](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-three-rational-clock-fringes)的模型中，令 $a,b,c$ 为依次给钟 $3/5,4/5,1$ 的概率。写 $x=\theta/5$，去掉公共相位后测得 $I(x)=|a+b e^{ix}+c e^{2ix}|^2$。从两次相位设置即可列出与**整条曲线**相容的全部有序概率。取 $L=I(\pi),\,H=I(\pi/2)$，计算
-
-$$
-b'=\frac{1\pm\sqrt L}{2},\qquad K=\frac{1+L-2H}{8}.
-$$
-
-`ARGUED` 在这两点分别有 $L=(1-2b)^2$ 与 $H=(a-c)^2+b^2$，因此 $K=ac$。对每个候选 $b'$，若 $0\le b'\le1,\ K\ge0,\ (1-b')^2\ge4K$，就取二次式 $z^2-(1-b')z+K$ 的两个实根作两端权重，两种次序都保留，最后去掉重复解。各解产生同一条曲线，因为一次与二次余弦项的系数分别是 $2b'(1-b')$ 与 $2K$，常数项再由 $I(0)=1$ 固定。因此最多有四组解。从一组实际权重 $(a,b,c)$ 出发，存在不同的中间权重当且仅当 $b\ne1/2$ 且 $b^2\ge4ac$。例如分子为 $(1,5,6)$ 和 $(3,7,2)$、分母同为 $12$ 的两组，加上各自交换两端后的两组，恰好穷尽那个例子的所有可能。
-
-<a id="mirror-three-clock-mean-and-fringe"></a>
-
-**从汇合时的干涉曲线，可以读到平均走了多久吗？** `MODEL` 给[三条有理弧](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-three-rational-clock-fringes)的共同主节拍取单位时长，额外约定每臂的钟以其恒定 $q_j$ 速率记录这段时长。按路径标签采样时，平均累计读数为 $\mu=\sum_jp_jq_j$。无参照回返曲线 $P(\theta)=|\sum_jp_j e^{i\theta q_j}|^2$ 对起点的曲率直接给出方差 $P''(0)=-2\operatorname{Var}(q)$，由两次求导即得。
-
-`ARGUED` 对[同一条曲线容许的四组权重](#mirror-three-clock-intensity-inverse)，依次取分子 $(1,5,6),(6,5,1),(3,7,2),(2,7,3)$，分母均为 $12$。它们的钟读数方差都等于 $59/3600$，平均累计读数却分别为 $53/60,43/60,47/60,49/60$。给参照设置 $\theta=5\pi/2$，三臂的正弦读数依次为 $-1,0,1$，所以相干振幅的虚部直接读出 $D=c-a$。选择亮端口概率为 $P_Y=(1+\operatorname{Im}A)/2$ 的正交相位约定，就有 $\mu=(4+D)/5=(3+2P_Y)/5$。若还已从回返强度求出 $K=ac$，则 $a+c=\sqrt{D^2+4K}$，再用 $D=c-a$ 和总概率一即可唯一恢复所有权重，在有的路径权重为零时也成立。把这些模型钟读数解释为物理固有时，需要说明随行钟与弧的耦合。
-
-<a id="mirror-three-clock-cycle-inverse"></a>
-
-**观察者若只拿到演化后的状态，能在终点恢复三只钟的权重吗？** `MODEL` 沿用[三弧回返实验](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-three-rational-clock-fringes)的已知钟率 $q=(3/5,4/5,1)$，写路径权重为 $(a,b,c)$。在同一个路径基底中分别制备三份纯态 $|\psi_0\rangle,|\psi_s\rangle,|\psi_{2s}\rangle$，其第 $j$ 臂相对于初态获得相位 $tq_j$。测量三个副本上的有向循环置换 $V:|u,v,w\rangle\mapsto|v,w,u\rangle$。按其三个本征值记录结果，均值得到复数
-
-$$
-B(s)=\langle\psi_0|\psi_s\rangle\langle\psi_s|\psi_{2s}\rangle\langle\psi_{2s}|\psi_0\rangle
-=A(s)^2\overline{A(2s)} .
-$$
-
-此操作只调用各时长的通常演化和一次联合读出。给任何一个状态整体乘上相位，三个内积中的相位因子都相消。
-
-`ARGUED` 令 $z=e^{is/5}$，$F(z)=a+bz+cz^2$，则 $B=F(z)^2 F(z^{-2})$。这个 Laurent 多项式的指数从 $-4$ 到 $4$，两端系数为 $h_4=c^2a,\ h_{-4}=a^2c$。分别测 $s_j=10\pi j/9$，$j=1,2,3,4$。由 $B(0)=1$ 与 $B(s_{9-j})=\overline{B(s_j)}$ 补齐九次单位根上的取值，离散傅里叶反演给出两个系数。若 $ac>0$，取 $K=(h_4 h_{-4})^{1/3}=ac$ 即得 $a=h_{-4}/K,\ c=h_4/K,\ b=1-a-c$。于是即便[完整的两态回返强度](#mirror-three-clock-intensity-inverse)尚有多解，三态的相对相位也足以读回路径权重。
-
-端点权重可以消失时，循环读数有一项可直接核查的歧义。将分布 $(r,1-r,0)$ 移成 $(0,r,1-r)$，所有占据的钟率同时提高 $1/5$，振幅多出因子 $e^{is/5}$。两态回返和上述全部三态循环读数都保持相同，平均钟率却提高了 $1/5$。分辨这一整体平移还需一个有标号的路径读数或独立的绝对相位标尺。
-
-<a id="mirror-three-clock-spectral-cycle"></a>
-
-**让三份弧态共用一个零点钟，能从汇合处读出什么？** `MODEL` 在[有向三态循环实验](#mirror-three-clock-cycle-inverse)中，每次试验从同一偶分布抽取一个零点纵坐标 $\gamma$，给三份态的时长 $0,s,2s$ 都乘这个 $\gamma$。不同试次重新抽样。记 $M(t)=\mathbb E\cos(\gamma t)$，令 $x=s/5$。比较给三条弧的两种路径权重 $p=(1,5,6)/12$ 与 $w=(3,7,2)/12$。它们的两态回返概率在每个 $\gamma$ 上都相等。有向循环的总体均值之差 $\Delta=\mathbb E(B_p-B_w)$ 为实数，并满足
-
-$$
-144\Delta=-5+4M(x)+4M(2x)-4M(3x)+M(4x).
-$$
-
-`ARGUED` 写 $F(z)=a+bz+cz^2$，在 $F(z)^2F(z^{-2})$ 中把指数 $k,-k$ 的系数相加。两种制备相减后，按 $k=0,1,2,3,4$ 所得系数的分子依次为 $-5,4,4,-4,1$，分母为 $144$。只选定一个正负零点对时，取 $|\gamma|x=\pi/2$，便有 $\Delta=-1/18$。对任意有界零点截断，这组归一化系数的零、二、四次矩均为零，六次矩为 $10$。展开余弦即得 $\Delta=-\mathbb E(\gamma^6)x^6/72+O(x^8)$。
-
-使用书中以经典 RH 为输入的、宽度为一的中心全谱制备时，[原点的显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)给出 $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$，$Z$ 为归一化总质量。上述系数的一次矩为 $1/36$，故全谱的起始信号是 $\Delta=|x|\log|x|/(72Z)+O(|x|)$。第一处正延迟素数折点位于 $x=(\log 2)/4$；只有 $M(4x)$ 碰到首个素数幂，$\Delta$ 对 $x$ 的右导数减左导数为 $\log 2/(36Z\sqrt2)$，若按仪器时长 $s$ 求导则再除以五。此处共享纵坐标是仪器的制备条件；这项推导用三态读数检验两种已知路径系综的差异。
-
-<a id="mirror-orthogonal-boost-clock-and-frame"></a>
-
-**同一末态速度能否把两次正交变换等同于一次直达变换？** `MODEL` 给[圆弧的有理钟率](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)选定平直 $2+1$ 维时空的解释，取光速一。令 $\nu=\tanh(\eta/2)$，则空间速度为 $2\nu/(1+\nu^2)=\tanh\eta$，走钟率为 $q=(1-\nu^2)/(1+\nu^2)=1/\cosh\eta$。在已标定的实验室轴上，依次作快度为 $\alpha,\beta$ 的正向 $x,y$ 主动助推。令 $L=B_y(\beta)B_x(\alpha)$；与之比较的单次操作 $C$ 是由静止态到同一个末态四速度的标准无旋转助推。此处比较的是速度空间中的端点。
-
-`ARGUED` 对静止四速度 $e_0=(1,0,0)$ 作矩阵乘法得 $Le_0=(g,X,Y)=(\cosh\alpha\cosh\beta,\sinh\alpha,\cosh\alpha\sinh\beta)$。因此在末态匀速飞行的同一段实验室时长内，两种制备给出相同钟率 $1/g=q_1q_2$。再给静止标架画一根有向轴，比较两种制备对它的输运。写 $u=(X,Y)^\mathsf T$，标准助推的两个非对角块为 $u^\mathsf T,u$，空间块为 $I+uu^\mathsf T/(1+g)$。以 $C^{-1}$ 消去共同末态速度，乘积 $C^{-1}L$ 固定 $e_0$；它在空间平面上的作用为
-
-$$
-\frac{1}{1+p^2}
-\begin{pmatrix}1-p^2&-2p\\2p&1-p^2\end{pmatrix},
-\qquad p=\tanh(\alpha/2)\tanh(\beta/2).
-$$
-
-例如两段取 $\nu_1=1/2,\nu_2=1/3$，其基本钟率为 $3/5,4/5$，末态四速度为 $(25/12,4/3,5/4)$，共同走钟率为 $12/25$。返回末态静止系比较两根标记轴，内积为 $35/37$，有向正弦为 $12/37$。所以同一观测切片上，末态钟与标记轴分别给出了精确可比的量。若还要比较整个加速过程的累计固有时与重逢事件，须指定助推在何处、经历多久。[§38.18 的双侧旋子门](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)给出另一种正交变换的实现；本例的变换属于洛伦兹群。
-
-<a id="mirror-reunion-ordered-velocity-triangle"></a>
-
-**若要求在同一事件真正重逢，并把途中走过的钟时也算进去，能否留下次序的痕迹？** `MODEL` 令光速为一。两只钟从平直实验室的同一事件静止出发。第一只沿 $x$ 方向以 $4/5$ 速率走实验室时长 $h>0$，再沿 $y$ 方向以 $3/5$ 速率走同样的 $h$，随后停下。第二只交换两段的先后。转速在起点、拐点和终点瞬时改变，位置连续。两只钟同时在事件 $(2h,4h/5,3h/5)$ 重逢并恢复静止。两段的固有时分别为 $3h/5,4h/5$，两只钟面都读出 $7h/5$。
-
-`ARGUED` 给两只钟各带一根起初指向 $x$ 的标记轴，并指定转弯时怎样传送。对相邻未来单位四速度 $u,v$，取在两者所张平面内将 $u$ 送到 $v$、在其洛伦兹正交补上为恒等的助推 $H(u,v)$。在度规 $(+,-,-)$ 下，写 $S_w z=z-2\langle w,z\rangle w/\langle w,w\rangle$。由 $\langle u+v,u+v\rangle=2(1+\langle u,v\rangle)$ 可直接核对 $H(u,v)=S_{u+v}S_u$；故 $H(v,u)=H(u,v)^{-1}$。匀速段保持标记。令 $T=(1,0,0),\ U=(5/3,4/3,0),\ V=(5/4,0,3/4)$。沿 $T\to U\to V\to T$ 用三次上述乘法，初始标记 $(0,1,0)$ 变为 $(0,35/37,-12/37)$。交换次序使速度三角形反向遍历，在共同的末态实验室中读得 $(0,35/37,12/37)$。
-
-因此重逢时的两根单位标记轴，其夹角余弦为 $1081/1369$，从第一根转向第二根的有向正弦为 $840/1369$。这一次可以同时核对出发和抵达事件、累计固有时、末态速度与方向标记。前三项相等，最后一项仍读得出路径拼接的次序。该数值采用理想瞬时助推和指定的标架输运规则。
-
-<a id="mirror-orthogonal-boost-inverse"></a>
-
-**一只末态钟与一根标记轴能反推出两次正交助推各自的钟率吗？** 沿用[同速端点的洛伦兹模型](#mirror-orthogonal-boost-clock-and-frame)。设两次有限助推的基本钟率为 $q_i=1/\cosh\eta_i$，末态率 $q=q_1q_2$。从标记轴测得残余转角大小 $|\Omega|$，记 $p=|\tan(\Omega/2)|$。在这个模型内允许连续快度。
-
-`ARGUED` 令 $S=q_1+q_2$。由 $\tanh^2(\eta_i/2)=(1-q_i)/(1+q_i)$ 得
-
-$$
-p^2=\frac{1+q-S}{1+q+S},\qquad
-S=(1+q)\cos\Omega,\qquad
-q_1,q_2=\frac{S\pm\sqrt{S^2-4q}}{2}.
-$$
-
-因此两项末态读数确定无序的两段率。固定 $0<q<1$ 时，$q_1$ 可取 $[q,1]$，$q_2=q/q_1$，所以 $S$ 恰好遍历 $[2\sqrt q,1+q]$。相应 $p$ 从零到 $(1-\sqrt q)/(1+\sqrt q)$ 的每个值都可实现。端点 $p=0$ 允许某一段快度为零；最大转角只在两段率相等时达到。例如 $q=12/25,\cos\Omega=35/37$ 给出 $S=7/5$，两段率为 $3/5,4/5$。
-
-转角的极值还标出了反演的精度限制。保持 $q$ 不变，把 $\cos\Omega$ 从可行最小值 $2\sqrt q/(1+q)$ 提高 $\varepsilon$，两率之差恰为 $\sqrt{4(1+q)\sqrt q\,\varepsilon+(1+q)^2\varepsilon^2}$。在平衡点附近，余弦读数的线性小变化可对应平方根量级的两段率差。恢复两段的先后次序还需要方向标签。
-
-<a id="mirror-two-boost-angle-from-reversal"></a>
-
-**若不知道两根助推轴是否正交，能否把轴角与两段钟率分别测出来？** `MODEL` 保留[末态标准标架](#mirror-orthogonal-boost-clock-and-frame)。第一段沿 $x$ 轴，两次实验使用同一对有限正快度 $\alpha,\beta$ 和同一非共线的有向轴角 $\phi$。第二次只把第二段反走。两次实验各自消去到其末态四速度的标准助推，测得标记轴的有向转角 $\Omega_+,\Omega_-$；另测正走时末态钟率 $1/g_+$。写 $\nu_1=\tanh(\alpha/2),\nu_2=\tanh(\beta/2)$，令 $d+ie=\nu_1\nu_2 e^{i\phi}$。
-
-`ARGUED` 在平面洛伦兹群的圆盘表示中，方向为 $\theta$、半快度参数为 $\nu$ 的助推矩阵在对角线上取 $1/\sqrt{1-\nu^2}$，左上行的另一项为 $\nu e^{i\theta}/\sqrt{1-\nu^2}$，左下项为其共轭。两段相乘后左上元为 $(1+d+ie)/\sqrt{(1-\nu_1^2)(1-\nu_2^2)}$。任一标准助推乘以一个旋转时，左上元相位等于该旋转的半角；其模平方等于 $(g_++1)/2$。反走第二段使 $d,e$ 同时反号。因此令 $t_\pm=\tan(\Omega_\pm/2)$，则 $t_+=e/(1+d),\ t_-=-e/(1-d)$。由此得到
-
-$$
-d=\frac{t_++t_-}{t_--t_+},\qquad
-e=\frac{-2t_+t_-}{t_+-t_-},\qquad
-R=\frac{2((1+d)^2+e^2)}{g_++1}.
-$$
-
-这里 $R=(1-\nu_1^2)(1-\nu_2^2)$，$P=d^2+e^2=\nu_1^2\nu_2^2$。所以 $\nu_1^2,\nu_2^2$ 恰是 $z^2-(1+P-R)z+P$ 的两根，$\phi$ 由 $d+ie$ 的辐角给出。所得两段钟率无序。举例取 $\nu_1=1/2,\nu_2=1/3$ 和 $(\cos\phi,\sin\phi)=(3/5,4/5)$，三项仪器读数为 $t_+=4/33,\ t_-=-4/27,\ g_+=161/60$。若两轴共线，两次转角都为零，正走的唯一钟率只约束两段带符号快度的合成值。
-
-<a id="mirror-three-clock-two-cycle-settings"></a>
-
-**只允许交换两份态和循环三份态时，至少要几种延迟设置才能读全路径权重？** `MODEL` 在[三态循环实验](#mirror-three-clock-cycle-inverse)中，将每次可制备的时长限于等间距三元组 $(0,s,2s)$，两端路径权重 $a,c>0$。同一个 $s$ 下可在不同试次读取两项交换均值及整个复循环均值 $B$。两种预先固定的 $s$ 足以辨认全部有序权重。任何一种预先固定的 $s$ 都有不可区分的正权重。
-
-`ARGUED` 写 $x=s/5,\ u=\cos x,\ K=ac,\ D=c-a$。在第一个设置取 $u=-3/5,\ \sin x=4/5$。由 $I(y)=|a+be^{iy}+ce^{2iy}|^2$ 得 $(1-I(y))/(2(1-\cos y))=b(1-b)+2(1+\cos y)K$。用 $y=x,2x$ 的交换读数便能解出 $K$，因为 $\cos2x=-7/25$。三态 Gram 行列式一方面为 $1-2I(x)-I(2x)+2\operatorname{Re}B$，另一方面用各路径分量展开 Vandermonde 行列式得 $bK(2-2u)^2(2-2\cos2x)$，故可求 $b$。
-
-有向循环还读取端点的顺序。取 $\sin x>0$ 并令 $J(u)=\operatorname{Im}B/[2\sin x(1-u)]$。将 $a+be^{ix}+ce^{2ix}$ 写为 $e^{ix}[b+(1-b)u+iD\sin x]$，代入 $B$ 并展开即得
-
-$$
-J(u)=D[b(2b-1)-4Ku(1+u)],\qquad
-D=\frac{25}{24K}\,[J(-3/5)-J(0)] .
-$$
-
-在第二个设置 $\cos x=0,\sin x=1$ 只须测循环虚部。解出 $D$ 后，$(a,c)=((1-b-D)/2,(1-b+D)/2)$。
-
-要理解一次设置何以失效，对任意 $u$ 取 $a=(1-b)/3,\ c=2(1-b)/3$。在 $b=1/3$ 时，上式方括号至多为 $-1/81$，因为 $-4u(1+u)\le1$；当 $b$ 趋近一时方括号趋近一。中间必有 $D>0$ 且循环虚部为零的正权重。交换两端权重使 $B$ 取共轭而保持两个交换读数，所以整组测量完全相同。$\sin x=0$ 时循环本身已为实数。以 $u=-3/5$ 为例，$(13,26,25)/64$ 与 $(25,26,13)/64$ 都读到 $I(x)=1/40,\ I(2x)=9/100,\ B=-3/400$。两次设置的下界针对这里规定的联合读出。
-
-<a id="mirror-smooth-reunion-velocity-triangle"></a>
-
-**用有限推力转弯，两只钟仍能在同一事件重逢、钟面相同而陀螺方向不同吗？** `MODEL` 取[速度三角形](#mirror-reunion-ordered-velocity-triangle)的三个单位未来四速度 $T,U,V$。给定固有加速度上限 $A>0$。把每次从 $u$ 到 $v$ 的切换改成一段固有时长 $d$ 的平滑加速。在单位速度双曲面上令 $\eta=\operatorname{arcosh}\langle u,v\rangle$，取光滑递增的 $f:[0,1]\to[0,1]$，$f(0)=0,\ f(1)=1$，所有正阶导数在两端均为零。例如把 $\exp[-1/(z(1-z))]$ 在 $(0,1)$ 上积分并归一化。以 $\sigma=f(\tau/d)$ 指定四速度
-
-$$
-w(\tau)=\frac{\sinh((1-\sigma)\eta)\,u+\sinh(\sigma\eta)\,v}{\sinh\eta}.
-$$
-
-`ARGUED` 这条双曲面测地线的固有加速度大小是 $\eta|f'(\tau/d)|/d$。取 $d\ge\|f'\|_\infty\max\eta/A$ 就能在三段加速中都满足上限。第一只钟按 $T,U,V,T$ 的次序运动，并在 $U,V$ 匀速段分别走固有时 $3h/5,4h/5$。总固有时为 $P=3d+7h/5$。给第二只钟规定四速度 $w_2(\tau)=w_1(P-\tau)$。四速度值本身仍指向未来，两只钟都从静止出发又回到静止。换元给出 $\int_0^P w_2\,d\tau=\int_0^P w_1\,d\tau$，故两钟在同一个时空事件重逢，且都读 $P$。加速段的位移已包含在这个共同端点中。
-
-沿每条速度测地线，费米–沃克输运恰由[两速度平面内的助推](#mirror-reunion-ordered-velocity-triangle)给出。取与 $w$ 正交的标记 $E$，在号差 $(+,-,-)$ 下满足 $\dot E=-\langle\dot w,E\rangle w$。在该平面内取随快度变化的单位切向标记，直接求导即满足此式；垂直于整个平面的标记保持恒定，也满足此式。因此改变加速段的历时或速率曲线，并不改变它的末端标记。两条速度三角形的遍历方向相反，重逢时两根陀螺轴之间的余弦仍为 $1081/1369$，有向正弦仍为 $840/1369$。这里相同的钟时与端点依靠的是四速度历程的逆序；方向读数依靠的是逐段输运的拼接。
-
-<a id="mirror-reunion-steering-time-infimum"></a>
-
-**若每次转弯都有推力上限，完成这次等钟重逢至少要多少固有时？** `MODEL` 在[有限加速度重逢实验](#mirror-smooth-reunion-velocity-triangle)中，两只钟须以相反次序依次访问 $U,V$，始末均静止。在 $U,V$ 上规定的匀速固有时分别为 $3h/5,4h/5$，$h>0$。给定固有加速度上限 $A>0$，允许重逢事件的位置和实验室时刻随所选方案而定。此时两只钟共同读数的锐下界为
-
-$$
-P_{\inf}=\frac{7h}{5}+\frac1A\log\frac{25+\sqrt{481}}2 .
-$$
-
-`ARGUED` 固有加速度的大小是四速度在单位未来双曲面上的运动速率。每段切换时长至少为两端双曲距离除以 $A$。对 $T,U,V,T$ 依次得到距离 $\operatorname{arcosh}(5/3),\operatorname{arcosh}(25/12),\operatorname{arcosh}(5/4)$；其和为上式中的对数。允许加速度分段连续时，在三条最短测地线上以恒定双曲速率 $A$ 行进，即可同时达到三个下界。给另一只钟取逆序的四速度历程，它就以同一固有时重逢并保留上述方向差。
-
-若要求整个速度历程光滑，在每段正时长匀速运动的边界，加速度须连续降到零，故无法处处以 $A$ 完成最短切换。把恒定加速的首尾各换成越来越短的光滑过渡并保持速率不超过 $A$，再调整历时使积分恰好等于该段双曲距离，总历时就能任意逼近上式。因此同一个数对分段连续的加速度是最小值，对光滑历程是下确界。
+以下各读数依照母体辨识、素数窗口和标架输运的物理问题归入相应章节。
+
+## 三态母体的重逢读数
+
+- <a id="mirror-three-clock-intensity-inverse"></a> [只测回返强度，究竟剩下哪些路径分布？](ch03-three-state-population-reunion.md#reunion-readout-three-clock-intensity-inverse)
+- <a id="mirror-three-clock-mean-and-fringe"></a> [从汇合时的干涉曲线，可以读到平均走了多久吗？](ch03-three-state-population-reunion.md#reunion-readout-three-clock-mean-and-fringe)
+- <a id="mirror-three-clock-cycle-inverse"></a> [观察者若只拿到演化后的状态，能在终点恢复三只钟的权重吗？](ch03-three-state-population-reunion.md#reunion-readout-three-clock-cycle-inverse)
+- <a id="mirror-three-clock-two-cycle-settings"></a> [只允许交换两份态和循环三份态时，至少要几种延迟设置才能读全路径权重？](ch03-three-state-population-reunion.md#reunion-readout-three-clock-two-cycle-settings)
+- <a id="mirror-three-clock-spectral-cycle"></a> [让三份弧态共用一个零点钟，能从汇合处读出什么？](ch03-three-state-population-reunion.md#reunion-readout-three-clock-spectral-cycle)
+
+## 混合素数幂窗口及其分辨率
+
+- <a id="mirror-two-delay-prime-noncancellation"></a> [在内部素数幂交点，未平移的两个贡献能否严格抵消？](ch03-mixed-prime-power-windows.md#reunion-readout-two-delay-prime-noncancellation)
+- <a id="mirror-two-delay-neighbor-prime-resolution"></a> [只测有限零点目录时，两个已知素数幂位置可以靠多近？](ch03-mixed-prime-power-windows.md#reunion-readout-two-delay-neighbor-prime-resolution)
+- <a id="mirror-two-delay-primes-thirty-one-thirty-two"></a> [有限零点目录能否分开相邻的 $31$ 与 $32=2^5$？](ch03-mixed-prime-power-windows.md#reunion-readout-two-delay-primes-thirty-one-thirty-two)
+- <a id="mirror-two-delay-common-reference-height"></a> [两窗共用同一参考，所需的截断高度可以降低多少？](ch03-mixed-prime-power-windows.md#reunion-readout-two-delay-common-reference-height)
+
+## 重逢中的标架输运与光滑转向
+
+- <a id="mirror-orthogonal-boost-clock-and-frame"></a> [同一末态速度能否把两次正交变换等同于一次直达变换？](ch03-lorentz-reunion-and-smooth-steering.md#reunion-readout-orthogonal-boost-clock-and-frame)
+- <a id="mirror-reunion-ordered-velocity-triangle"></a> [若要求在同一事件真正重逢，并把途中走过的钟时也算进去，能否留下次序的痕迹？](ch03-lorentz-reunion-and-smooth-steering.md#reunion-readout-reunion-ordered-velocity-triangle)
+- <a id="mirror-orthogonal-boost-inverse"></a> [一只末态钟与一根标记轴能反推出两次正交助推各自的钟率吗？](ch03-lorentz-reunion-and-smooth-steering.md#reunion-readout-orthogonal-boost-inverse)
+- <a id="mirror-two-boost-angle-from-reversal"></a> [若不知道两根助推轴是否正交，能否把轴角与两段钟率分别测出来？](ch03-lorentz-reunion-and-smooth-steering.md#reunion-readout-two-boost-angle-from-reversal)
+- <a id="mirror-smooth-reunion-velocity-triangle"></a> [用有限推力转弯，两只钟仍能在同一事件重逢、钟面相同而陀螺方向不同吗？](ch03-lorentz-reunion-and-smooth-steering.md#reunion-readout-smooth-reunion-velocity-triangle)
+- <a id="mirror-reunion-steering-time-infimum"></a> [若每次转弯都有推力上限，完成这次等钟重逢至少要多少固有时？](ch03-lorentz-reunion-and-smooth-steering.md#reunion-readout-reunion-steering-time-infimum)
 
 最后可以比较两种转向的端站加速度。
 
