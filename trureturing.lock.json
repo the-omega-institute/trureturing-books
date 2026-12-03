@@ -32669,6 +32669,14 @@
       "line": 777,
       "signature": "theorem mem_criticalStrip_of_isNontrivialZetaZero {s : ℂ} (hs : IsNontrivialZetaZero s) : 0 < s.re ∧ s.re < 1"
     },
+    "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis": {
+      "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral",
+      "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis",
+      "kind": "theorem",
+      "statement_id": "sha256:a81f0bea500b89e5a5d18826303bbb1db25d5748f35236aa5baef7a76981ee74",
+      "line": 683,
+      "signature": "theorem sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis (hRH : RiemannHypothesis) {y : ℝ} (hy : 8 ≤ |y|) : ((∑ ρ ∈ nontrivialZetaZerosInFourWindow y, analyticOrderNatAt riemannZeta ρ : ℕ) : ℝ) ≤ (256 / 41) * Real.log (|y| + 4)"
+    },
     "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.cusp_remainder_bound": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.ActualKernelCusp.cusp_remainder_bound",
