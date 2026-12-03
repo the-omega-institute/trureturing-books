@@ -492,6 +492,30 @@ $$
 **越过尺子的整数全在 5040 左边。** 横轴是对数刻度的 $n$，墨色曲线是罗宾的尺子 $e^{\gamma}\ln\ln n$；$3 \le n \le 5040$ 中有 $26$ 个品红点在它上方，最后一个是 $5040$。竖虚线右边只剩尺子下方的淡青点云（只画出离尺子 $15\%$ 以内的整数），青色圆圈是 $10080$、$55440$、$720720$，从下方贴着尺子。绿色箭头标出 [@thm-robin-at-most-eight-primes] 覆盖的范围：$5040 < n < 223092870$ 中没有一个越过。点是数值结果。整个范围 $n > 5040$ 上的不等式由 [@thm-robin-of-rh] 与 [@conj-riemann-hypothesis] 合起来得到。
 :::
 
+::: {.example #ex-robin-base64-margin title="追加一扇门后，整数离罗宾尺子有多远？"}
+给八分体每层的四个子胞固定编号 $0,1,2,3$。从父胞往里依次选 $i,j,k$，把三次选择写成一位 $d=16i+4j+k$，于是 $0\le d<64$。例如 $(1,0,2)$ 写成 $18$。保留父地址 $n$，子地址便是 $N=64n+d$，除以 $64$ 可读回父地址和门号。哪些子地址还保留父整数的全部质因子及其重数？因为 $N-64n=d$，所以 $n\mid N$ 当且仅当 $n\mid d$。取 $n>5040$，只有 $d=0$ 满足条件；哪条几何路径对应 $0$ 由编号决定。
+
+这一步也可按素数逐个读取。对非零有理数 $q=N/n$，$v_p(q)=v_p(N)-v_p(n)$，且 $|q|_p=p^{-v_p(q)}$。整除恰好表示每个 $v_p(q)\ge0$。此时各有限处的绝对值至多为 $1$，有理数乘积公式 $|q|_\infty\prod_p|q|_p=1$ 给出非零整数的下界 $|q|_\infty\ge1$。例如零号门的商为 $64$，实处与 $2$ 处的因子分别为 $64$ 和 $1/64$，其余全为 $1$。这里相乘的是**同一个商在各处的绝对值**。计算 $D(n)=\sigma(n)/n$ 时，相乘的则是**各素数轴上的有限等比和**。[有理数乘积公式](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)
+
+在零号门上写 $n=2^a m$，其中 $m$ 为奇数。$64n$ 只在 $2$ 轴上多走六步。令 $R(n)=e^\gamma\ln\ln n-D(n)$ 为罗宾余量，直接相减得
+
+$$
+\begin{aligned}
+D(64n)-D(n)&=D(m)\sum_{j=1}^6 2^{-(a+j)}
+=\frac{63D(m)}{64\cdot 2^a},\\
+R(64n)-R(n)&=e^\gamma\ln\!\left(1+\frac{\ln64}{\ln n}\right)-\frac{63D(m)}{64\cdot 2^a}.
+\end{aligned}
+$$
+
+例如 $n=2^{13}$ 时，除数比只增加 $63/524288$，余量约增加 $0.675778$。换成 $n=3^8$，由 $D(3^8)=(3^9-1)/(2\cdot3^8)$ 得除数比增加 $68887/46656$，余量反而约减少 $0.786438$。差别在于前者的 $2$ 轴几乎已经饱和，后者才刚启用这条轴。
+
+反复追加零号门，何处最接近违反罗宾不等式？记 $n_k=64^k n$、$x_k=\ln n_k$、$h=\ln64$。从 $n_k$ 到 $n_{k+1}$，尺子的增量是 $H_k=e^\gamma\int_0^h(x_k+t)^{-1}\,dt$，除数比的增量是 $B_k=63D(m)/(64\cdot2^a\cdot64^k)$。逐点比较两次积分的被积函数，得 $H_{k+1}/H_k\ge x_k/(x_k+h)>1/2$，而 $B_{k+1}/B_k=1/64$。因此 $H_k/B_k$ 每步增至原来的 $32$ 倍以上。第一次出现 $H_k\ge B_k$ 的 $k$ 一定存在，且 $R(n_k)$ 就是这一整列的最小余量；若恰好相等，下一项也取到最小值。
+
+给定任意 $N>5040$，只要 $64\mid N$ 且 $N/64>5040$ 就除以 $64$，直至得到唯一的起点 $b$。这些起点恰为满足 $b>5040$ 且（$64\nmid b$ 或 $b\le64\cdot5040$）的整数。于是全体罗宾不等式等价于每个起点所在列的最小余量都严格为正。这样的起点仍有无穷多个。
+:::
+
+解析证明用到的单侧估计作用在**素数误差函数**上。极点形式的朗道引理假设 $E$ 可测，且在 $v\ge0$ 上满足 $|E(v)|\le Ce^v$。积分 $\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv$ 在 $\operatorname{Re}s>2$ 给出一个亚纯延拓的初值，$(s-1)\Phi(s)$ 在 $\operatorname{Re}s\ge1$ 的每一点解析。在 $\operatorname{Re}\rho>0$ 只允许至多一阶极点，记 $r(\rho)=\lim_{s\to\rho}(s-\rho)\Phi(s)$。若 $\beta>0$，每个实数 $x>\beta$ 都有 $\operatorname{Re}r(x)\ge0$，且充分大的 $v$ 都有 $E(v)\le e^{(\beta-1)v}$，则在 $\operatorname{Re}\rho>\beta$ 处 $r(\rho)=0$。将它用于零点问题，需要为实际的素数误差验证这些假设。全体 $n>5040$ 的余量之所以严格为正，由 [@conj-riemann-hypothesis] 提供 RH，再由 [@thm-robin-of-rh] 推出罗宾不等式。[极点形式的朗道引理](lean:D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau)
+
 **反方向：离线零点在整数上留下证据。** [@thm-robin-at-most-eight-primes] 检验的是一个片段：至多占八根素数轴的整数。另一侧是一个蕴含式：只要 $\zeta$ 在临界线右侧有一个零点，就一定有一个大于 $5040$ 却违反罗宾不等式的整数，而且它的形状是确定的——$1, 2, \dots, \lfloor t\rfloor$ 的最小公倍数，占据 $t$ 以下的每一根素数轴。
 
 ::: {.theorem #thm-off-line-zero-robin-violation title="临界线右侧的零点迫使某个 $\operatorname{lcm}(1, \dots, \lfloor t\rfloor)$ 违反罗宾不等式" lean="D5/S3/Arith/Robin/OffLinePeak/OriginalLocalA.original_zero_robin5040_localA"}

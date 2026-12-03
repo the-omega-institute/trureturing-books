@@ -67,6 +67,8 @@ $$
 
 Count **one traversal of the same closed loop** as one beat. After four beats the central cell gives $U^4=(329-460i\sqrt2)/729$, while the root gives $(e^{-i\pi/4})^4=-1$. On either loop the quantum ray returns to its starting point after each traversal. The address sequence $0\to1\to2\to3$ records the depths from the root to a chosen third-level cell. Reading a phase requires specifying an oriented loop.
 
+When the selected cell becomes the next root, its local depth resets to zero. Let the columns of $B$ be its three linearly independent vertex vectors in order. A local unit direction $u$ represents $Bu/\lVert Bu\rVert$ on the original sphere, so recovering angles requires $B^{\mathsf T}B$ and reading an oriented loop also requires the orientation. In [§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) the spin lift returns to its starting point after two turns. In [§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) two levels of a Chair44 tiling address occupy the same six bits as three octant levels. To record which gate was selected, keep the parent integer $n$ and append one base-$64$ digit. [@ex-robin-base64-margin] finds which children are multiples of the parent and computes the change in Robin's margin along that step. This arithmetic reading depends only on the address. Interpreting clock rates in terms of attention requires the model introduced below.
+
 Sweep the rational pivot $[q:q:p]$ between the 1-orthogonal floor geodesic and the 2-orthogonal pole detour in the first preset card below:
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" preset="octant-short-vs-long-berry-path-spectrum" height="540"}

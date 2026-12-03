@@ -492,6 +492,30 @@ Right after the threshold, $5041 = 71^2$ sits on a single large prime axis and r
 **Every integer above the ruler lies left of 5040.** The axis across is $n$ on a logarithmic scale and the ink curve is Robin's ruler $e^{\gamma}\ln\ln n$; for $3 \le n \le 5040$, $26$ magenta dots lie above it, the last being $5040$. Right of the dashed line only a pale cyan cloud remains below the ruler (only integers within $15\%$ of it are drawn), and the cyan rings, $10080$, $55440$ and $720720$, come up close to the ruler from below. The green arrow marks the range covered by [@thm-robin-at-most-eight-primes]: no $n$ with $5040 < n < 223092870$ reaches it. The points are numerical results. Together [@thm-robin-of-rh] and [@conj-riemann-hypothesis] give the inequality for every $n > 5040$.
 :::
 
+::: {.example #ex-robin-base64-margin title="How far from Robin's ruler does one gate take an integer?"}
+Label the four children at each octant subdivision $0,1,2,3$. Three successive choices $i,j,k$, read from the parent inward, form one digit $d=16i+4j+k$ in the range $0\le d<64$. For example, $(1,0,2)$ gives $18$. Retaining the parent address $n$ gives the child $N=64n+d$. Division by $64$ recovers the parent and gate. Which children inherit every prime factor of the parent with at least its original multiplicity? Since $N-64n=d$, we have $n\mid N$ exactly when $n\mid d$. For $n>5040$ only $d=0$ qualifies. The labels determine which geometric path receives that digit.
+
+One can read the same step prime by prime. For the nonzero rational $q=N/n$, we have $v_p(q)=v_p(N)-v_p(n)$ and $|q|_p=p^{-v_p(q)}$. Divisibility means precisely that every $v_p(q)\ge0$. In that case each finite absolute value is at most $1$, and the rational product formula $|q|_\infty\prod_p|q|_p=1$ gives the integer lower bound $|q|_\infty\ge1$. At gate zero the quotient is $64$, with factors $64$ at the real place and $1/64$ at the prime $2$. All the others equal $1$. These factors measure **one quotient at different places**. In the divisor ratio $D(n)=\sigma(n)/n$, each factor is **a finite geometric sum on one prime axis**. [Rational product formula](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)
+
+For gate zero write $n=2^a m$ with $m$ odd. Moving to $64n$ adds six terms on the $2$-axis. Let $R(n)=e^\gamma\ln\ln n-D(n)$ be Robin's margin. Subtracting gives
+
+$$
+\begin{aligned}
+D(64n)-D(n)&=D(m)\sum_{j=1}^6 2^{-(a+j)}
+=\frac{63D(m)}{64\cdot 2^a},\\
+R(64n)-R(n)&=e^\gamma\ln\!\left(1+\frac{\ln64}{\ln n}\right)-\frac{63D(m)}{64\cdot 2^a}.
+\end{aligned}
+$$
+
+For $n=2^{13}$ the divisor ratio gains only $63/524288$, and the margin increases by about $0.675778$. For $n=3^8$, using $D(3^8)=(3^9-1)/(2\cdot3^8)$ gives a gain of $68887/46656$ in the divisor ratio, and the margin falls by about $0.786438$. The first integer has nearly saturated its $2$-axis. The second opens that axis for the first time.
+
+Where does repeated use of gate zero bring the margin closest to violating Robin's inequality? Set $n_k=64^k n$, $x_k=\ln n_k$, and $h=\ln64$. From $n_k$ to $n_{k+1}$ the ruler gains $H_k=e^\gamma\int_0^h(x_k+t)^{-1}\,dt$, and the divisor ratio gains $B_k=63D(m)/(64\cdot2^a\cdot64^k)$. Comparing the integrands pointwise gives $H_{k+1}/H_k\ge x_k/(x_k+h)>1/2$, while $B_{k+1}/B_k=1/64$. Thus $H_k/B_k$ grows by a factor greater than $32$ at each step. There is a first $k$ with $H_k\ge B_k$, and $R(n_k)$ is the minimum on this entire sequence. Equality gives a tie with the next term.
+
+Given any $N>5040$, divide by $64$ as long as $64\mid N$ and $N/64>5040$. This gives a unique starting integer $b$. The starts are exactly those $b>5040$ for which $64\nmid b$ or $b\le64\cdot5040$. Robin's inequality on the full domain is therefore equivalent to strict positivity of one minimum for each start. There are still infinitely many starts.
+:::
+
+The analytic proof uses a one-sided estimate on a **prime error function**. The polar form of Landau's lemma assumes that $E$ is measurable and $|E(v)|\le Ce^v$ for $v\ge0$. Its integral $\Phi(s)=\int_0^\infty E(v)e^{(1-s)v}\,dv$, initially defined for $\operatorname{Re}s>2$, has a meromorphic continuation with $(s-1)\Phi(s)$ analytic at each point of $\operatorname{Re}s\ge1$. In $\operatorname{Re}\rho>0$ at most simple poles are allowed, with $r(\rho)=\lim_{s\to\rho}(s-\rho)\Phi(s)$. Suppose $\beta>0$, every real $x>\beta$ satisfies $\operatorname{Re}r(x)\ge0$, and $E(v)\le e^{(\beta-1)v}$ for all sufficiently large $v$. Then $r(\rho)=0$ wherever $\operatorname{Re}\rho>\beta$. Applying this to zeros requires establishing those hypotheses for the actual prime error. For all integers $n>5040$, [@conj-riemann-hypothesis] supplies RH and [@thm-robin-of-rh] gives the strict positivity of Robin's margin. [Polar Landau lemma](lean:D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau)
+
 **The other direction: an off-line zero leaves evidence in the integers.** [@thm-robin-at-most-eight-primes] checks one fragment: the integers on at most eight prime axes. On the other side stands an implication: if $\zeta$ has a single zero to the right of the critical line, then some integer above $5040$ violates Robin's inequality, and its shape is prescribed — it is the least common multiple of $1, 2, \dots, \lfloor t\rfloor$, which occupies every prime axis below $t$.
 
 ::: {.theorem #thm-off-line-zero-robin-violation title="A Zero Right of the Critical Line Forces Some $\operatorname{lcm}(1, \dots, \lfloor t\rfloor)$ to Violate Robin's Inequality" lean="D5/S3/Arith/Robin/OffLinePeak/OriginalLocalA.original_zero_robin5040_localA"}
