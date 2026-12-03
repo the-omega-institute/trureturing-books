@@ -484,6 +484,21 @@ $$
 
 Refining a native edge to $j\ge T^2$ and reading a neighboring endpoint of the shifted target realizes this limit in each child. At $c=0$ the full prime coefficient is recovered. At $c=\pi$ the cosine reading vanishes and the sine reading is $2a/\pi$. At $c=2\pi$ both vanish. The address selected at each height and the phase component measured both affect the observation. [Derivation, addresses and error replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391078827)
 
+<a id="ou-octant-periodic-prime-address"></a>
+
+**Can one keep the first prime reading by extending a single address?** `MODEL / ARGUED` Use the [prime clock on four-beat resets](#ou-octant-native-landau-detuning). Fix the second vertex $P$ of the initial level-three child, an incident edge spanning $\log2$, and the original gain. At each split retain the half-edge containing the target. This gives a single nested address. Of 128 candidate edges across the 64 cells, 112 span the target. Their branch choices repeat periodically from the first digit. The integer forms determining those choices first return after 33 to 9053 levels. The period describes decisions along an edge. Spinor closure in §30.8 requires a lift and an oriented loop. The periodicity question in §30.9 concerns a whole tiling.
+
+For example, child `111` has second vertex $P=(0,1,0)$. Choose its first vertex $Q=(1,3,0)$ and write an edge point as $qP+pQ$. The columns of coefficients $(q,p)$ of the ordered lower and upper endpoints after 33 levels form the matrix
+$$
+ M=\begin{pmatrix}64&579\\21&190\end{pmatrix},\qquad
+ \lambda=127+48\sqrt7 .
+$$
+$M$ preserves $-7q^2-42qp+193p^2$. Each return produces larger integer coordinates. After $k$ returns the absolute delay errors of the two endpoints are each asymptotic to a positive constant times $\lambda^{-2k}$. Fix one eligible address per cell and read a sufficiently deep prefix at spectral height $T$. Just $O(\log T)$ levels suffice for a delay error $\delta_T=o(1/T)$ and hence for recovery of the Landau coefficient $-\log2/(2\pi\sqrt2)$. This cost counts address levels.
+
+Nonzero detuning also depends on when observation is allowed. On this same address, let $\delta_k>0$ be the upper endpoint error and take integer heights $T_k=\lfloor\pi/\delta_k\rfloor$. Then $T_k\delta_k\to\pi$. The first two returns for `111` give $T_1=219963$ and $T_2=14190850588$. The cosine component tends to zero while the sine component retains $2/\pi$ times the prime coefficient. Requiring $T\delta_T\to c\ne0$ at **every** sufficiently large integer height is impossible when one may choose only prefix endpoints of the same address. The finitely many endpoint positions within a period leave gaps in logarithmic error size.
+
+All **64 cells can also share one sequence of integer observation heights** with the same nonzero detuning. Fix one eligible edge per cell and read its lower endpoint only at complete periods ending at three-level frame boundaries. With $t_k=\mathrm{tr}(M^k)$, the squared tangent after $k$ returns satisfies $\tan^2\theta_k=(7/256)(1-4/t_k^2)$. Thus the leading delay error in each cell is $-(14g/263)\lambda^{-2k}$. Simultaneous approximation of finitely many real numbers supplies common heights $T_j$ for which every $T_j\delta_j$ tends to $-\pi$. The cosine reading tends to zero in all 64 cells and the sine reading tends to $-2a/\pi$, where $a=-\log2/(2\pi\sqrt2)$. This existence argument gives no first height for a specified synchronization accuracy. [Form returns, observation heights and phase calculation](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391976272)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.
