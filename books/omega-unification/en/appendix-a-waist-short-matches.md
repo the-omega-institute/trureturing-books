@@ -485,3 +485,40 @@ For each triple at seven all three valuations are one. The replay enumerates the
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-prime7-11-placements.py
 ~~~
+
+#### The length phase removes the first-edge dyadic placement {#ou-waist-three-six-dyadic-phase-positions}
+
+For both fixed long-first targets, the unique even cosine of a matching rational six-edge reply can occur only at edge $3$ or $5$. In the alternating frame convention used for the odd-prime computations, the ordinary frame, actual length phase and reset already exclude edge $1$ modulo $16$. The comparison of the signed invariant $2J$ modulo $8$ retains both positions.
+
+The replay enumerates the two primitive Cayley charts modulo $32$. Their sum of squares has valuation at most one, so after cancellation the resulting circles give every reduction modulo $16$. Keep odd cosines and even cosines of valuation two, allowing exactly one of the latter and using the preceding parity restriction to place it at $1$, $3$ or $5$. For every half word, compute its full matrix, reset and complex phase modulo $16$. Use the target matrix and phase to obtain the complementary readings and require the product of half resets to match the target. This excludes position $1$ for both targets.
+
+For the signed comparison, the edge factor $J_j$ in the preceding construction is integral at two when $C_j$ is odd. Indeed its four displayed numerator terms are even, including both terms with $S_j$. At the one even cosine, store $2J_j$. The ordered product of these choices gives $2J$ and uses only the cosines, sines and frames modulo $16$ to determine it modulo $8$. Both targets also have one even cosine. Equating these scaled products modulo $8$ confirms that positions $3$ and $5$ survive that signed residue test.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-phase-positions.py
+~~~
+
+Both remaining positions lift at both targets. Fix the sixth circle coordinate and use Cayley offsets at the other five. With the notation of the three-adic certificates, solve the three off-diagonal matrix equations, the phase's imaginary residual and the reset difference. The following exact tests use arithmetic modulo $2^{40}$.
+
+| Target | Position | Jacobian determinant valuation | Minimum residual valuation |
+| --- | ---: | ---: | ---: |
+| $4$ | $3$ | $7$ | $17$ |
+| $4$ | $5$ | $14$ | $32$ |
+| $6$ | $3$ | $6$ | $21$ |
+| $6$ | $5$ | $12$ | $34$ |
+
+Every residual valuation exceeds twice the determinant valuation. Hensel lifting gives a correction of valuation at least their difference, which preserves the original frame and phase residues modulo $16$, the even cosine position and every nonzero sine. The full frame and phase are recovered from the five equations because the frame and phase initially lie in the identity class modulo $16$. The scaled product $2J$ stays in its prescribed residue modulo $8$. The target has an odd coordinate in that scaled product, so the two possible signs are distinct modulo $8$. This gives the stated local lifts of the signed matching equations.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-hensel.py
+~~~
+
+#### Every position is locally possible at 227 {#ou-waist-three-six-prime227-witnesses}
+
+The target reset has valuation one at the inert prime $227$. There is one nonunit cosine in any matching six-edge residue word. For both targets and each of the six positions, the replay finds a word with all six sines nonzero modulo $227$ and matching ordinary transport, length phase and signed joint invariant. The five frame and phase columns off the exceptional edge have rank four. As at eleven, the exceptional edge fixes the reset digit while those columns correct the frame and phase. Thus every position has an exact local lift with the requisite valuation and signed joint invariant.
+
+For the finite search, put the exceptional edge in one of the two three-edge halves, try both of its sine residues, and enumerate the other two circle points in that half. The target frame determines the complementary half's matrix. Its three rotations with two joins can be written $A_z(\alpha)A_{-y}(\beta)A_z(-\gamma)B^2$, using that $B$ sends $e_3$ to $-e_2$. Strip $B^2$. The bottom-right entry is $\cos\beta$. If the sine of $\beta$ is nonzero, the remaining entries of the third column and row recover the two circle pairs of $\alpha,\gamma$. The zero-sine case can enumerate the first circle pair and recover the last rotation by multiplication with the inverse prefix. The replay checks the full product and then the phase signs and rank. It needs only one witness per position.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-prime227-witnesses.py
+~~~
