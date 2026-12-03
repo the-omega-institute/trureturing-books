@@ -414,7 +414,7 @@ At a fixed site, an unordered orthogonal pair of weak lines is an axis in the Bl
 
 $$
  \eta_\lambda=\alpha_0(\lambda)\alpha_1(\lambda)\alpha_2(\lambda)\alpha_3(\lambda),\qquad
- c(\mathcal P_W)=\prod_{\lambda\ {\rm with\ multiplicity}}(1+\eta_\lambda).
+ c(\mathcal P_W)=\prod_{\lambda\ \text{with multiplicity}}(1+\eta_\lambda).
 $$
 
 On the product of the four hypercharge circles, oriented in period order, this gives $\int c_2=\sum_qM_q q^4=2280$ at every finite volume. Thus the full positive spectral space already obstructs a continuous global basis on flat fields.
