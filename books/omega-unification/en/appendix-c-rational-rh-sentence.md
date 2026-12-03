@@ -1,6 +1,6 @@
 # C.13 The Canonical Sentence for the First Red Line and Its Rational Certificates {#sec-ou-appc-red-line-one-rational}
 
-The first red line of [@prob-ou-ch15-three-unclosed-red-lines] asks for a purely arithmetic sentence, as strong as the classical Riemann hypothesis, stated and proved in a library with `axioms = []`. [Section 15.5.4](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound) gives a rational divisor-sum bound valid for every prime rank, and [Appendix C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) gives a predetermined success index for the Robin judge. This section adds three things: a canonical sentence that mentions only natural numbers and is interderivable with the Riemann hypothesis on the classical stack; a smaller constant for the arbitrary-rank bound, together with a primorial ruler that contains no constant at all; and, for bounded prime rank, a Robin-type sentence free of real numbers with its finite certificate. All three are hand derivations (`ARGUED`) with exact or interval recomputation (`CERT`), and none has yet entered the zero-axiom library.
+The first red line of [@prob-ou-ch15-three-unclosed-red-lines] asks for a purely arithmetic sentence, as strong as the classical Riemann hypothesis, stated and proved in a library with `axioms = []`. [Section 15.5.4](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound) gives a rational divisor-sum bound valid for every prime rank, and [Appendix C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) gives a predetermined success index for the Robin judge. This section adds four things: a canonical sentence that mentions only natural numbers and is interderivable with the Riemann hypothesis on the classical stack; its extension to all Dirichlet $L$-functions, with the explicit bound in arithmetic progressions, uniform in the modulus, that the extension needs; a smaller constant for the arbitrary-rank bound, together with a primorial ruler that contains no constant at all; and, for bounded prime rank, a Robin-type sentence free of real numbers with its finite certificate. All four are hand derivations (`ARGUED`) with exact or interval recomputation (`CERT`), and none has yet entered the zero-axiom library.
 
 ## C.13.1 A canonical sentence in natural numbers only {#ou-red-line-one-canonical-sentence}
 
@@ -40,9 +40,132 @@ $$
 
 so $\sum_{j\le2E}E^j/j!>e^E/2\ge\operatorname{lcm}(1,\dots,m)$, which is $R_\psi(m)$. The remaining range $1\le m<5000$ is a finite integer check. The term $j=E$ of the right-hand sum is $E^E(2E)!/E!$, and induction with $(1+1/E)^E\ge2$ gives $E!\cdot2^{E-1}\le E^E$, so $\operatorname{lcm}(1,\dots,m)\le2^{E(m)-1}$ already implies $R_\psi(m)$. This integer inequality was verified for each $1\le m\le6000$; for $1\le m\le200$ the original form was also evaluated term by term, and it holds in every case.
 
-On the classical stack the critical-line theorem is frozen, so the canonical sentence is a theorem, and the second paragraph above is its proof. The first paragraph shows that nothing is lost: a proof of the sentence in the zero-axiom library, carried back to the classical stack, yields the Riemann hypothesis again. The sentence does not involve the sharp constant $e^\gamma$ of Robin's inequality; the pointwise Robin statement remains the task of the [judge of Appendix C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision). Nor does it involve Dirichlet $L$-functions.
+On the classical stack the critical-line theorem is frozen, so the canonical sentence is a theorem, and the second paragraph above is its proof. The first paragraph shows that nothing is lost: a proof of the sentence in the zero-axiom library, carried back to the classical stack, yields the Riemann hypothesis again. The sentence does not involve the sharp constant $e^\gamma$ of Robin's inequality; the pointwise Robin statement remains the task of the [judge of Appendix C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision). Nor does it involve Dirichlet $L$-functions; those are the task of the sentence in the next subsection.
 
-## C.13.2 The arbitrary-rank divisor-sum bound with a smaller constant {#ou-arbitrary-rank-sharper-constant}
+## C.13.2 The canonical sentence for Dirichlet GRH {#ou-dirichlet-grh-canonical-sentence}
+
+$R_\psi$ speaks only about $\zeta$. Replace the least common multiple by the product of the prime powers in one residue class, and the one-sided condition by a two-sided one, and the same format covers every Dirichlet $L$-function. Take integers $q\ge1$, $m\ge1$ and $1\le a\le q$ with $\gcd(a,q)=1$, and put $F=\varphi(q)$,
+
+$$
+P=\prod_{\substack{p^k\le m\\ p^k\equiv a\pmod q}}p,\qquad
+D=\lfloor\sqrt m\rfloor\,b(qm)^2,\qquad
+E^{+}=m+FD,\qquad
+E^{-}=\max(m-FD,\,0).
+$$
+
+The product runs over the prime powers $p^k$ ($k\ge1$) that are at most $m$ and lie in the residue class, each contributing one factor $p$, so $\log P$ is $\psi(m;q,a)=\sum_{n\le m,\ n\equiv a\ (\mathrm{mod}\ q)}\Lambda(n)$. For a natural number $n$ write $T(n)=\sum_{j=0}^{2n}n^j\,(2n)!/j!$, with the convention $0^0=1$. The sentence $S_{\mathrm{GRH}}$ reads "for every triple $(q,a,m)$, both of the following hold":
+
+$$
+\begin{aligned}
+(2E^{+})!\cdot P^{F}&\ \le\ T(E^{+}),\\
+(2E^{-}+1)\,T(E^{-})+2\,(E^{-})^{2E^{-}+1}&\ \le\ (2E^{-}+1)!\cdot P^{F}.
+\end{aligned}
+$$
+
+All four sides are natural numbers. For $q=1$ we have $P=\operatorname{lcm}(1,\dots,m)$ and $E^{+}=E(m)$, and the first line is $R_\psi(m)$.
+
+**Hand derivation (`ARGUED`).** *What the sentence says.* Divide the first line by $(2E^{+})!$: the right-hand side is less than $e^{E^{+}}$, so $F\psi(m;q,a)<m+FD$. Divide the second line by $(2n+1)!$ with $n=E^{-}$: the left-hand side becomes $\sum_{j\le2n}n^j/j!+2t$, where $t=n^{2n+1}/(2n+1)!$. In the power series of $e^n$, the terms with $j\ge2n+1$ have consecutive ratios at most $1/2$, so their sum is at most $2t$; the left-hand side is therefore at least $e^n$, which gives $F\psi(m;q,a)\ge E^{-}\ge m-FD$. Together,
+
+$$
+-D\ \le\ \psi(m;q,a)-\frac{m}{\varphi(q)}\ <\ D .
+$$
+
+Conversely, both lines hold as soon as
+
+$$
+\Bigl\lvert\psi(m;q,a)-\frac{m}{\varphi(q)}\Bigr\rvert\ \le\ D-\log2 .
+$$
+
+For the first line: then $P^F\le e^{E^{+}}/2$, and C.13.1 showed $\sum_{j\le2E}E^j/j!>e^E/2$ for every integer $E\ge1$. For the second: when $n=0$ it reads $1\le P^F$; when $n\ge1$ the terms $n^j/j!$ do not increase for $j\ge n$, so $t$ is at most each of the two terms before it, the three terms add up to less than $e^n$, and $t<e^n/3$. The left-hand side divided by $(2n+1)!$ is then less than $e^n+t<2e^n$, while the condition gives $P^F\ge2e^n$.
+
+*From the sentence to Dirichlet GRH.* Let $\chi$ be a character modulo $N$, with $\delta=1$ for the principal character and $\delta=0$ otherwise. Then $\psi(x,\chi)=\sum_{n\le x}\chi(n)\Lambda(n)=\sum_a\chi(a)\,\psi(x;N,a)$, the sum running over the reduced residue classes, and $\sum_a\chi(a)=\delta\varphi(N)$. Applying the sentence at $m=\lfloor x\rfloor$ gives
+
+$$
+\lvert\psi(x,\chi)-\delta x\rvert\ \le\ \varphi(N)\bigl(\lfloor\sqrt m\rfloor\,b(Nm)^2+1\bigr)=O_N\bigl(\sqrt x\log^2x\bigr).
+$$
+
+For $\operatorname{Re}s>1$, partial summation gives $-\frac{L'}{L}(s,\chi)-\frac{\delta s}{s-1}=s\int_1^\infty\bigl(\psi(x,\chi)-\delta x\bigr)x^{-s-1}\,dx$. By the estimate above, the integral on the right converges absolutely and locally uniformly in $\operatorname{Re}s>1/2$ and is holomorphic there; $L(s,\chi)$ is meromorphic in the plane, so the identity extends to this half-plane, $L'/L$ has no pole in it apart from $s=1$ for the principal character, and $L(s,\chi)$ has no zero in it. This is the statement of [`LFunction_ne_zero_of_half_lt_re`](lean:D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re). The left half of the open critical strip is then free of zeros as well: the functional equation of a primitive character sends a zero $\rho$ to the zero $1-\bar\rho$ of the same function, and an imprimitive character differs from the primitive character inducing it only by finitely many Euler factors, whose zeros all lie on $\operatorname{Re}s=0$. This gives the statement of [`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re). The meromorphic continuation, the functional equation and the relation between a character and its inducing primitive character are literature results, not formalized in this book; see the chapters of Davenport's *Multiplicative Number Theory* on the functional equation of the $L$-functions and on primitive characters. Unlike C.13.1, this direction has no frozen declaration to cite: at the pinned commit the statement that an off-line zero forces an excursion of $\psi$ exists for $\zeta$ only.
+
+*From Dirichlet GRH to the sentence.* There are two ranges. For $1\le m\le65280$ no hypothesis is needed: with $D_1=\lfloor\sqrt m\rfloor\,b(m)^2$, a check of every $m$ gives $D_1\ge m$ and $\psi(m)\le D_1$ (equality $D_1=m$ occurs at $m=1,65024,65280$, and $D_1<m$ at $m=65281$). Hence $FD\ge D_1\ge m$, so $E^{-}=0$ and the second line holds; moreover $F\psi(m;q,a)\le F\psi(m)\le FD=E^{+}-m\le E^{+}-1$, that is, $P^F\le e^{E^{+}-1}<e^{E^{+}}/2$, and the first line holds. For $m\ge65280$, the [frozen Dirichlet GRH](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re) supplies the hypothesis of C.13.3, which gives $\lvert\psi(m;q,a)-m/\varphi(q)\rvert\le\tfrac{19}{25}\sqrt m\log^2(qm)$ uniformly in $q\ge1$. On the other hand $\lfloor\sqrt m\rfloor\ge(1-65280^{-1/2})\sqrt m$ and $b(qm)>\log_2(qm)$, so
+
+$$
+D-\log2\ \ge\ \frac{1-65280^{-1/2}}{(\log2)^2}\,\sqrt m\log^2(qm)-\log2\ >\ 2.07\,\sqrt m\log^2(qm)-\log2\ >\ \tfrac{19}{25}\sqrt m\log^2(qm),
+$$
+
+and the sufficient condition is met.
+
+On the classical stack $S_{\mathrm{GRH}}$ is therefore a theorem, resting on the frozen critical-line theorem, the hand derivation of C.13.3 and the literature inputs listed there; the converse direction shows that it is as strong as the Dirichlet part of [@thm-ou-ch03-imported-rh]. For $\zeta$, both steps have frozen declarations at the pinned commit (the Schoenfeld-type bound cited in C.13.1 and the [integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)); the explicit bound in arithmetic progressions and the excursion theorem for characters have none, so both directions stop at `ARGUED` here. `CERT` The verification program checks, in interval arithmetic, $D_1\ge m$ and $\psi(m)\le D_1$ on the finite range, and every numerical constant used in this subsection and the next. [Verification program](../assets/dirichlet-grh-sentence-certificate.py)
+
+## C.13.3 An explicit bound in arithmetic progressions under GRH, uniform in the modulus {#ou-explicit-grh-progression-bound}
+
+$S_{\mathrm{GRH}}$ places no restriction on $q$, which may be far larger than $m$. The bound it needs must therefore be uniform in the modulus and come with constants that can be compared with $D$ directly.
+
+**Hand derivation (`ARGUED`).** Suppose that the zeros of every Dirichlet $L$-function (including $\zeta$) in $0<\operatorname{Re}s<1$ lie on the critical line. Then for real $x\ge65280$, integers $q\ge1$ and $\gcd(a,q)=1$, with $X=\log x$ and $Q=\log q$,
+
+$$
+\Bigl\lvert\psi(x;q,a)-\frac{x}{\varphi(q)}\Bigr\rvert\ \le\ \sqrt x\,\bigl(c_1X^2+c_2XQ+c_3X+c_4Q+c_5\bigr)\ \le\ \tfrac{19}{25}\,\sqrt x\,\log^2(qx),
+$$
+
+where $c_1\le0.20875$, $c_2\le0.83497$, $c_3\le2.8605$, $c_4\le7.4084$ and $c_5\le28.030$. The hypothesis is supplied by [@thm-ou-ch03-imported-rh]. The derivation has five steps; $\chi$ is a primitive character modulo $k$ (for $k=1$ it is $\zeta$, and then $\delta=1$; otherwise $\delta=0$), $\rho=\tfrac12+i\gamma$ runs over its non-trivial zeros, and $\psi_\Gamma=\Gamma'/\Gamma$.
+
+*Step 1: local zero counts.* The literature input is the partial-fraction expansion of $L'/L$ (not formalized in this book; see the chapter of the same book by Davenport on the infinite products for $\xi(s,\chi)$):
+
+$$
+\frac{L'}{L}(s,\chi)=-\frac{\delta}{s-1}-\frac12\log\frac k\pi-\frac12\psi_\Gamma(w)+B(\chi)+\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr),\qquad \operatorname{Re}B(\chi)=-\sum_\rho\operatorname{Re}\frac1\rho ,
+$$
+
+where $w=s/2$ for an even character, $(s+1)/2$ for an odd one, and $s/2+1$ for $\zeta$. Take real parts at $s=2+it$. The zero side is $M(t)=\sum_\rho\frac{3/2}{9/4+(t-\gamma)^2}$, a sum of positive terms. On the other side, $\lvert L'/L(s,\chi)\rvert\le\lambda_2=\sum_n\Lambda(n)n^{-2}\le0.569975$; the series of $\psi_\Gamma$ gives $\operatorname{Re}\psi_\Gamma(u+iv)\le\log\lvert u+iv\rvert+\psi_\Gamma(u)+1/u-\log u$ for $u>0$, and at $u=1,\tfrac32,2$ the constant on the right is at most $1-\gamma$; and $\lvert w\rvert\le(4+\lvert t\rvert)/2$. Hence
+
+$$
+M(t)\le\tfrac12\log\bigl(k(4+\lvert t\rvert)\bigr)+\lambda_2-\tfrac12\log\pi+\tfrac12(1-\gamma-\log2)+1 .
+$$
+
+Each zero with $\lvert\gamma-t\rvert\le\tfrac12$ contributes at least $3/5$, so there are at most $\bar n(t)=\tfrac56\log\bigl(k(4+\lvert t\rvert)\bigr)+c_n$ such zeros, with $c_n\le1.43739$.
+
+*Step 2: the constants at $s=0$.* Let $k\ge3$. Subtracting the partial fractions at $s=0$ and at $s=2$ turns the zero terms into $-\sum_\rho2/(\rho(2-\rho))$, whose absolute value is at most $4M(0)$ because $\tfrac94+\gamma^2\le9(\tfrac14+\gamma^2)$. At $t=0$ the point $w$ is real, and the identity of Step 1 gives directly $M(0)\le\lambda_2+\tfrac12\log(k/\pi)+\tfrac12\psi_\Gamma(w)$ with $w=1$ (even) or $\tfrac32$ (odd). For an odd character the two $\psi_\Gamma$ terms differ by $1$, so $\lvert L'/L(0,\chi)\rvert\le\lambda_2+1+4M(0)\le2\log k+1.6334$. An even character has a simple zero at $s=0$, $L'/L=1/s+b_0+O(s)$, the constant terms of the two $\psi_\Gamma$ contributions agree, and $\lvert b_0\rvert\le\lambda_2+4M(0)\le2\log k$.
+
+*Step 3: the smoothed explicit formula.* Write $\psi_1(x,\chi)=\int_0^x\psi(t,\chi)\,dt$. Adding the residues of $-\frac{L'}{L}(s,\chi)\,x^{s+1}/(s(s+1))$ (a literature result, not formalized in this book; for $\zeta$ see the explicit formula for $\psi_1$ in Ingham's *The Distribution of Prime Numbers*, and for primitive characters the [integrated explicit formula cited in Appendix A](appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)) gives, for $x>1$,
+
+$$
+\psi_1(x,\chi)=\delta\,\frac{x^2}2-\sum_\rho\frac{x^{\rho+1}}{\rho(\rho+1)}+R(x),
+$$
+
+with an absolutely convergent sum over zeros. $R$ comes from $s=0$, $s=-1$ and the trivial zeros. For an even character $s=0$ is a double pole and $R'(x)=-\log x-b_0+\sum_{r\ge1}x^{-2r}/(2r)$; for an odd character $R'(x)=-L'/L(0,\chi)+1/x+\sum_{r\ge1}x^{-2r-1}/(2r+1)$; for $\zeta$, $R'(x)=-\log2\pi+\sum_{r\ge1}x^{-2r}/(2r)$. With Step 2, all three cases satisfy $\lvert R'(x)\rvert\le\log x+2\log k+1.64$ for $x>2$.
+
+*Step 4: differencing and sums over zeros.* Take $2<x_1<x_2$, $h=x_2-x_1$ and $T\ge2$. In the difference quotient $\Delta=(\psi_1(x_2,\chi)-\psi_1(x_1,\chi))/h-\delta(x_1+x_2)/2$, each zero contributes $\frac1{h\rho}\int_{x_1}^{x_2}t^\rho\,dt$, whose absolute value is at most $x_2^{1/2}/\lvert\rho\rvert$ and also at most $2x_2^{3/2}/(h\lvert\rho\rvert^2)$. Using the first bound for $\lvert\gamma\rvert\le T$ and the second for $\lvert\gamma\rvert>T$,
+
+$$
+\lvert\Delta\rvert\le x_2^{1/2}Z_1+\frac{2x_2^{3/2}}{h}Z_2+\log x_2+2\log k+1.64,\qquad Z_1=\sum_{\lvert\gamma\rvert\le T}\frac1{\lvert\rho\rvert},\quad Z_2=\sum_{\lvert\gamma\rvert>T}\frac1{\lvert\rho\rvert^2}.
+$$
+
+For a non-negative function $g$ we have $\sum_\rho g(\gamma)\le\int\bar n(t)\,\sup_{\lvert u-t\rvert\le1/2}g(u)\,dt$, because each zero satisfies $\lvert t-\gamma\rvert\le\tfrac12$ for a set of $t$ of length exactly $1$. Applying this to $g(u)=\mathbf 1[\lvert u\rvert\le T]/\max(\tfrac12,\lvert u\rvert)$ and to $g(u)=\mathbf 1[\lvert u\rvert>T]\,u^{-2}$, and enlarging the $k$ inside $\bar n$ to $q$, gives
+
+$$
+\begin{aligned}
+Z_1&\le4\bigl(\tfrac56(Q+\log5)+c_n\bigr)+2\bigl(\tfrac56Q+c_n\bigr)\log(2T)+\tfrac56\bigl(\log^2T-\log^22\bigr)+\tfrac53I,\\
+Z_2&\le\frac2U\Bigl(\tfrac56Q+c_n+\tfrac56(\log U+1)+\frac{15}{8U}\Bigr),
+\end{aligned}
+$$
+
+where $U=T-1$ and $I=\int_0^9\log(1+v)\,dv/v\le3.95067$.
+
+*Step 5: back to residue classes.* A character $\chi$ modulo $q$ is induced by a primitive character $\chi^*$ modulo some $k\mid q$; $\psi(t,\chi)$ and $\psi(t,\chi^*)$ differ only in the powers of the primes $p\mid q$, by at most $(Q/\log2)\log t$ in absolute value. Since $\psi(\cdot\,;q,a)$ is non-decreasing, its value at $x$ lies between its averages over $[x-h,x]$ and over $[x,x+h]$; expanding the averages over characters, the principal character gives $(x\mp h/2)/\varphi(q)$ and the remaining terms are controlled by $\max_\chi\lvert\Delta_\chi\rvert$. With $h=\sqrt x$, $y=x+h$ and $T=2\sqrt x+2$,
+
+$$
+\Bigl\lvert\psi(x;q,a)-\frac{x}{\varphi(q)}\Bigr\rvert\le\frac h2+y^{1/2}Z_1+\frac{2y^{3/2}}{h}Z_2+\log y+2Q+1.64+\frac{Q}{\log2}\log y .
+$$
+
+Enlarging each term on the right into a polynomial in $X$ and $Q$, uniformly for $x\ge65280$, produces $c_1,\dots,c_5$; for example $c_1=\tfrac5{24}\sqrt{1+65280^{-1/2}}$. The last inequality of the statement is equivalent to
+
+$$
+\bigl[(C-c_1)X^2-c_3X-c_5\bigr]+\bigl[(2C-c_2)X-c_4\bigr]Q+CQ^2\ \ge\ 0,\qquad C=\tfrac{19}{25}.
+$$
+
+The first bracket is an upward-opening quadratic in $X$ whose value at $X_0=\log65280$ is at least $8.01$ and whose derivative there is at least $9.36$; the second bracket increases with $X$ and is at least $0.186$ at $X_0$. All three terms are non-negative for $X\ge X_0$ and $Q\ge0$.
+
+The numbers $\lambda_2$, $c_n$, $I$, the five coefficients and the three values at $X_0$ come from the verification program of the previous subsection, in interval arithmetic. For explicit bounds of the same kind see the [paper of Ernvall-Hytönen and Palojärvi cited in Chapter 3](ch03-s04-s06-periodic-probes-and-rotation-axes.md) (a literature result, not formalized in this book); the bound is derived afresh here because the sentence needs one that holds for every $q\ge1$ and whose constants carry their own derivation. The constant $19/25$ is far from optimal: for $1\le q\le13$ and $q=30,210,2310$, a computation at every jump in $65280\le x\le10^7$ (`NUM`) finds that the largest value of $\lvert\psi(x;q,a)-x/\varphi(q)\rvert/(\sqrt x\log^2(qx))$ is about $0.0051$, attained for $q=3$, $a=1$ as $x$ approaches $69991$ from the left. [Original worked example](https://github.com/the-omega-institute/trureturing-books/issues/6877#issuecomment-7388955953)
+
+## C.13.4 The arbitrary-rank divisor-sum bound with a smaller constant {#ou-arbitrary-rank-sharper-constant}
 
 Keep the notation of [Section 15.5.4](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound): $c(x)$ is the binary depth, $B=c(n)$, $L=c(B)$, and $h_i=\sum_{d=2^i}^{2^{i+1}-1}1/d$.
 
@@ -101,7 +224,7 @@ $$
 
 $A_j$ decreases strictly in $j$. Classical analysis gives $h_j\to\log2$, so the infimum of this family of multiplicative constants is $2\log2\approx1.3863$, attained by no $j$. In the other direction, [`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) shows that for every $\varepsilon>0$ there are arbitrarily large $n$ with $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$, while $\log\log n\ge L\log2+\log\log2$. Any bound $\sigma_1(n)/n\le aL+b$ valid for all $n$ must therefore have $a\ge e^\gamma\log2\approx1.2345$. The infimum of the averaging method and this lower bound still differ by the factor $2/e^\gamma\approx1.123$.
 
-## C.13.3 The primorial ruler {#ou-primorial-ruler}
+## C.13.5 The primorial ruler {#ou-primorial-ruler}
 
 The bound of the previous subsection holds uniformly in $n$, at the price of a large additive constant. Once we know between which two consecutive primorials $n$ lies, there is a ruler with no constant at all.
 
@@ -115,7 +238,7 @@ If $n$ had $k+1$ distinct prime factors $q_1<\dots<q_{k+1}$, then $q_i\ge p_i$ a
 
 In an exact recomputation over $16\le n\le10^6$, the ratio of $\sigma_1(n)/n$ to this ruler is at most $0.842$, attained at $n=27720$; the ratio to the $j=2$ bound of the previous subsection is at most $0.193$, attained at $n=720720$.
 
-## C.13.4 A rational Robin-type sentence for bounded prime rank {#ou-bounded-rank-rational-robin}
+## C.13.6 A rational Robin-type sentence for bounded prime rank {#ou-bounded-rank-rational-robin}
 
 For a positive integer $K$ and a rational $0\le y<K$, put
 
