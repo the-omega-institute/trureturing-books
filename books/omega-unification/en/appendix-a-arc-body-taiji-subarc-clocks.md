@@ -368,6 +368,20 @@ The maximum has $W=\min\{\sqrt{1-C^2},\,c\sqrt{1-c^2C^2}/\sqrt{1+c^2}\}$. In the
 
 At fixed $m,\alpha$, the additive overlap clock is $m(-\log c)$. The signed Ω comparison of the prescribed endpoints is fixed even when the route uses a different permitted $m$. This is a round-clock comparison. The zero-$\pi$ S-arc's physical rate must be attached separately to an arclength and speed.
 
+### Matched boundary tangents and distinct transported frames {#ou-mirror-square-fixed-boundary}
+
+**Written derivation.** Take perpendicular pure unit quaternions $I,J$, with $K=IJ$. Set $A=c+sI$ and $B=c+sJ$, where $c=\cos\alpha$, $s=\sin\alpha$, and $0<\alpha<\pi/2$. The round paths $1,A,AB,B,1$ and $1,A,BA,B,1$ each have four right joins, the same initial direction $I$, and the same final direction $-J$. They have the same duration at a common arclength rate and the same overlap clock $-4\log c$. Their full vertex Gram matrices also agree.
+
+Write $x=\cos(\alpha/2)$, $y=\sin(\alpha/2)$, $P=x+yI$, and $Q=x+yJ$. For the first path the product of principal half-step rotors is $h=PQ^{-1}P^{-1}Q$. The corresponding Levi–Civita transport conjugates by $h^{-1}$. In coordinates,
+
+$$
+h=(1-2y^4)+2xy^3(I+J)-2x^2y^2K.
+$$
+
+Reflection of the $K$ coordinate maps the paths to each other. On axial rotation vectors this reflection acts with its determinant, so the second half-step product $h'$ reverses the $I,J$ terms and retains the $K$ term. Equivalently $h'=P^{-1}QPQ^{-1}$. Hence their continuous signed lifts have dot product $1-16x^2y^6>0$. The relative principal rotation angle is $4\arcsin(2\sqrt2\,xy^3)$, and their signed Ω kernel is $1-8x^2y^6$. The relative rotation axis is in the $I,J$ plane. A registered $K$ probe achieves the largest vector difference. For the conditional critical-line Cayley angle $\alpha=2\arctan(1/(2\gamma))$, the angle difference is $\sqrt2/\gamma^3+O(\gamma^{-5})$ and the kernel loss is $1/(8\gamma^6)+O(\gamma^{-8})$.
+
+If one square is realized by native gate words on a rational preparation, its reflected middle point is outside that orbit. With common coordinates $Q_0,Q_1,Q_2,Q_3$ and reduced $c=a/b$, the mirror is $Q'_2=2c(Q_1+Q_3)-2c^2Q_0-Q_2$. Right joins make $c^2$ a scalar part of a rational unit quaternion, so $c$ is integral at $2$ and $b>1$ is odd. Every native gate and its inverse are dyadic matrices, preserving the minimum coordinate valuation at any odd prime $p$. Write $k$ for that common valuation and $d=\nu_p(b)>0$. In the mirror formula, the middle term has valuation $k-2d$, strictly below the other two. The mirror has exactly this lower valuation, so it cannot lie in the same native orbit. For collectively primitive integer representatives, adding the mirror to the common shell requires multiplying the coordinates by $b^2$. This factor is sufficient by the formula and necessary at every prime of $b$. [Case #4090](https://github.com/the-omega-institute/trureturing-books/issues/4090)
+
 ### Where does a Taiji subarc phase measure curvature? {#ou-taiji-chord-curvature}
 
 `ARGUED` Suppose the Hopf bundle and round base metric are given. A coherent reference measures the signed phase on a route out along the upper arm and back along the shorter great circle. Fix the departure point at one end of the arm. Use angular distance $u$ from that point and bearing $a$ measured inward from the initial tangent. The upper arm at colatitude $b=\pi/4$ meets the ray at $u=R(a)=2\arctan(\sin a)$. Write the curvature as $F=f\sin u\,du\wedge da$. As the endpoint bearing increases, the enclosed sector gains a thin strip. For the positive boundary and horizontal phase $e^{-i\int F}$, the derivative of the unwrapped angle with respect to $a$ is $-\int_0^{R(a)}f(u,a)\sin u\,du$.
