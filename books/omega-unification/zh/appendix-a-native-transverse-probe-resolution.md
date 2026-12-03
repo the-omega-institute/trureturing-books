@@ -122,6 +122,33 @@ $$
 
 在测地线分支及两支同值处，第二轴向端点在半转两侧的偏移为 $\pm(r_2+\varepsilon)$，它们与相应偏移 $\pm\varepsilon$ 的球心相距 $r_2$。因此这两个见证对所有标架仍给出同一个上界，扩大球的最优标架给出相应下界。当 $\varepsilon>0$ 且扩大球的平衡分支严格较小，它的所有第二最小化提升在扩大球面上，且有正横向平方量。若真实并集上的点也在该球面，转角三角不等式须在一个极端移动球心处取等。因 $r_2+\varepsilon<\pi$，最短旋转测地线唯一，此时须为轴向线。真实并集因此排除扩大球的平衡最小化对，由紧致性，在该标架下的清洁盒距严格较大。
 
+## 有理等时路径的 Hopf 制备 {#ou-octant-ordered-trace-experiment}
+
+::: {.theorem #thm-ou-octant-ordered-trace title="有序三投影迹的 Bloch 公式" lean="D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch"}
+对任意 $u,v,w\in\mathbb R^3$，令 $P_u=(I+u\cdot\sigma)/2$，其中 $\sigma$ 为三个泡利矩阵。则
+$$
+\operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
+$$
+:::
+
+::: proof
+将三个矩阵代入乘积并取迹。实部含三个两两内积，虚部是依赖次序的标量三重积，各项共用因子 $1/4$。完整证明由 Lean 内核检查。
+:::
+
+`ARGUED` 对于单位向量 $u$，泡利矩阵关系给出 $(u\cdot\sigma)^2=I$。因此 $P_u$ 是厄米矩阵，满足 $P_u^2=P_u$ 且 $\operatorname{tr}(P_u)=1$。它的特征值属于 $\{0,1\}$ 且总和为一，所以它是秩一投影。
+
+`MODEL` 在 $e_1$ 处相干复合同一闭路的正、反向振幅，取相同振幅增益并匹配动力学相位。设 $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$、$b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$，其中 $c\ne0$ 是两臂共同的复增益。平衡差端口记录功率份额 $D=|a-b|^2/[2(|a|^2+|b|^2)]$。在自旋半几何相位为 $\pm\Omega/2$ 的模型中，它等于 $\sin^2(\Omega/2)=t^2/(1+t^2)$。
+
+`ARGUED` 令 $w=(x,y,z)$。上述有序迹的正、反向值分别为 $(1+x+y-iz)/4$ 与 $(1+x+y+iz)/4$。共同因子 $|c|^2$ 消去，得到 $D=z^2/[(1+x+y)^2+z^2]$。取 $w_0=(4/5,0,3/5)$ 与 $w_1=(12/25,16/25,3/5)$。两处 $1-\det G=1-z^2=16/25$，但相位斜率 $t$ 分别为 $1/3$ 和 $15/53$，暗端口概率分别为 $1/10$ 和 $225/3034$。因此在这一相干制备下，相同钟份额容许两种输运读数。
+
+<a id="mirror-arc-octant-rational-hopf-preparation"></a>
+
+**两条等时路线的中转点，能用同一个有理 Hopf 装置相互切换吗？** `MODEL` 记[第一次等时重合](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair)的两个单位中转方向为 $p=(2,2,1)/3$ 和 $w=(22,142,31)/147$，以纯四元数表示。允许用有理单位四元数 $g$ 作共轭 $v\mapsto gv\bar g$，对中转方向作主动制备。实验室端点 $e_1,e_2$ 由独立基准给定。
+
+`ARGUED` 最小所需旋子分母为 $7$。取 $g=(3i+6j+2k)/7$。它绕单位轴 $(3,6,2)/7$ 旋转半周，这一轴与 $p+w$ 同向，故把 $p$ 精确送到 $w$。另一方面，分母为 $d$ 的有理单位旋子，其共轭旋转矩阵各项分母都整除 $d^2$。从 $p$ 出发得到的方向分母必整除 $3d^2$。由于 $w$ 的最小公分母是 $147=3\cdot7^2$，可知 $7\mid d$。
+
+若装置只能从标准轴 $i$ 经过有理单位旋子制备 $g i\bar g$，则上述两点都无法制出。写 $g=a+bi+cj+dk$，所得方向第一坐标 $x$ 满足 $(1+x)/2=a^2+b^2$。两点对应的数分别为 $5/6$ 与 $169/294$，其中素数三的赋值都是 $-1$。有理平方和的非零值在三处有偶赋值，因为对分子清除公共三因子后，两整数的平方和模三非零，而分母本身是平方。由此可见，一旦提供初始方向 $p$，一次分母七的半转就足以切换中转制备。该操作只施加在中转方向上；固定两个有序正交端点的整体系适当旋转还会固定其叉积，因此只能是恒等变换。[有理 Hopf 轨道判据](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
+
 ## 从八分体的钟份额到三转区间重构
 
 <a id="mirror-arc-eight-octant-clock-metric"></a>

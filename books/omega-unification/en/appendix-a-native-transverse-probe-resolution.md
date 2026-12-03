@@ -122,6 +122,33 @@ When $\varepsilon=0$, the union coincides with the enlarged ball.
 
 On the geodesic branch, including the branch tie, both second axial endpoints are at offsets $\pm(r_2+\varepsilon)$ from the half-turn. They lie at distance $r_2$ from the corresponding shifted centers at offsets $\pm\varepsilon$. They therefore give the same upper bound for all frames, and the enlarged-ball optimal frame gives the matching lower bound. When $\varepsilon>0$ and the enlarged balanced branch is strictly smaller, its second minimizing lifts are nonaxial and lie on the enlarged sphere. A point of the true union on that sphere would force equality in the rotation-angle triangle inequality through an extremal shifted center. The minimizing rotation geodesic is unique at distance $r_2+\varepsilon<\pi$ and then stays axial. Thus the union excludes the enlarged balancing minimizers, and compactness makes its clean distance in that frame strictly larger.
 
+## Hopf preparation of the rational isochrones {#ou-octant-ordered-trace-experiment}
+
+::: {.theorem #thm-ou-octant-ordered-trace title="Bloch formula for the ordered three-projector trace" lean="D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch"}
+For any $u,v,w\in\mathbb R^3$, put $P_u=(I+u\cdot\sigma)/2$, where $\sigma$ denotes the three Pauli matrices. Then
+$$
+\operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
+$$
+:::
+
+::: proof
+Expand the three matrices in the ordered product and take its trace. The real part contains the three pairwise dot products, and the imaginary part contains their oriented scalar triple product, all with the common factor $1/4$. The full proof is checked by the Lean kernel.
+:::
+
+`ARGUED` If $u$ is a unit vector, the Pauli relations give $(u\cdot\sigma)^2=I$. Thus $P_u$ is Hermitian, $P_u^2=P_u$ and $\operatorname{tr}(P_u)=1$. Its eigenvalues belong to $\{0,1\}$ and sum to one, so it is a rank-one projector.
+
+`MODEL` Recombine the forward and reverse loop amplitudes coherently at $e_1$, with equal amplitude gains and matched dynamical phases. Let $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$ and $b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$, with the same nonzero complex gain $c$ in both arms. The balanced difference port records the power fraction $D=|a-b|^2/[2(|a|^2+|b|^2)]$. In the spin-half model with geometric phases $\pm\Omega/2$, this is $\sin^2(\Omega/2)=t^2/(1+t^2)$.
+
+`ARGUED` Write $w=(x,y,z)$. The ordered trace formula gives forward and reverse values $(1+x+y-iz)/4$ and $(1+x+y+iz)/4$. Cancelling the common factor $|c|^2$ gives $D=z^2/[(1+x+y)^2+z^2]$. Take $w_0=(4/5,0,3/5)$ and $w_1=(12/25,16/25,3/5)$. Both give $1-\det G=1-z^2=16/25$. Their phase slopes $t$ are $1/3$ and $15/53$, and their dark-port probabilities are $1/10$ and $225/3034$. This coherent preparation therefore gives two distinct transport readings at the same clock share.
+
+<a id="mirror-arc-octant-rational-hopf-preparation"></a>
+
+**Can a rational Hopf apparatus switch between the pivot directions of the two isochrones?** `MODEL` Represent the unit pivots $p=(2,2,1)/3$ and $w=(22,142,31)/147$ of the [first equal-time coincidence](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair) as pure quaternions. Allow a rational unit quaternion $g$ to act by conjugation $v\mapsto gv\bar g$ on the pivot preparation. Independent laboratory references specify the endpoints $e_1,e_2$.
+
+`ARGUED` The least possible spinor denominator is $7$. Take $g=(3i+6j+2k)/7$. Its conjugation is a half-turn about the unit axis $(3,6,2)/7$, parallel to $p+w$, and sends $p$ exactly to $w$. Conversely, the entries of the conjugation matrix of a rational unit spinor of denominator $d$ have denominators dividing $d^2$. Applied to $p$, it can produce only directions with denominator dividing $3d^2$. The least common denominator of $w$ is $147=3\cdot7^2$, forcing $7\mid d$.
+
+An apparatus initialized solely on the standard axis $i$ cannot prepare either pivot using rational unit spinors. For $g=a+bi+cj+dk$, the first coordinate $x$ of $g i\bar g$ satisfies $(1+x)/2=a^2+b^2$. The two pivots give $5/6$ and $169/294$, each of valuation $-1$ at three. A nonzero sum of two rational squares has even valuation there. After removing common factors of three from the two integer numerators, their squared sum is nonzero modulo three, and the common denominator is squared. Once $p$ is supplied, one denominator-seven half-turn suffices to switch the pivot. This acts on the intermediate preparation. A proper rotation of the entire setup fixing the ordered orthogonal endpoints would also fix their cross product and must be the identity. [Rational Hopf orbit criterion](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
+
 ## From octant clock shares to three-turn interval reconstruction
 
 <a id="mirror-arc-eight-octant-clock-metric"></a>

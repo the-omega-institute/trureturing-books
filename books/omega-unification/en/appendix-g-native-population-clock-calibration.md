@@ -584,3 +584,264 @@ $$
 $$
 
 For $0<E\le3$ the positive derivative of the first square root is smaller in magnitude than the negative derivative of the second. Thus $\tau$ is strictly decreasing on $[0,3]$. The two different laws of $E$ give different distributions of the accumulated clock reading.
+
+## Rational frame averages and angular readings of the Riemann zeros
+
+<a id="mirror-arc-octant-angular-clock-common-slope"></a>
+
+**What happens to the mean slope and the oscillation after two pairs of poles have been hidden?** `ARGUED` For the [degree-eight weight cancelling two pairs](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-positive-angular-two-nulls), the linear baseline remains $X/\pi$. More generally, take any fixed even $2\pi$-periodic weight $w$ of mean one and bounded variation. Let $C_w(X)$ count the positive boundary clocks up to reduced denominator $X$, weighted by direction. Then
+
+$$
+C_w(X)=X/\pi+O\!\left((\|w\|_\infty+\operatorname{Var}(w))\sqrt X\log(2X)\right),\qquad X\ge2 .
+$$
+
+To track the angles, write the Pythagorean parameters as $m>n>0$ and set $\vartheta=\arg(m+in)\in(0,\pi/4)$. Both orders of the legs have weight $w(8\vartheta)$, since exchanging them negates the fourth angle modulo $2\pi$. For a prefix sector $0<\vartheta\le u\le\pi/4$, first count pairs of opposite parity with $m^2+n^2\le Y$. The two parity classes have combined density one half, giving $uY/4+O(\sqrt Y+1)$ uniformly in $u$. Tile each parity lattice by squares of side two. Only the $O(\sqrt Y+1)$ boundary squares along the two radii and the circular arc can affect the estimate. Apply Möbius inversion over the odd common divisors and multiply by two for the two leg orders. The number of primitive ordered readings in this parameter sector is $4uX/\pi^2+O(\sqrt X\log(2X))$, using $\prod_{p>2}(1-p^{-2})=8/\pi^2$. Angular partial summation of the uniform prefix estimate gives main coefficient $(4/\pi^2)\int_0^{\pi/4}w(8u)\,du=1/\pi$. Total variation controls the error, with the same prefix bound for one-sided endpoint limits.
+
+For the degree-eight weight set $E_w(X)=C_w(X)-X/\pi$. The cumulative-count residue at the third pair has magnitude greater than $0.15217869067$. The [two-sided nonnegative Mellin argument](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-two-sided-first-zero-bound) gives
+
+$$
+\limsup_{X\to\infty}E_w(X)/X^{1/4}\ge0.15217869067,\qquad
+\liminf_{X\to\infty}E_w(X)/X^{1/4}\le-0.15217869067 .
+$$
+
+The argument uses continuation along the real half-line $s>1/4$. The pole at $s=1$ has been subtracted and $s=1/4$ itself is regular. The positive-order angular Hecke numerators are entire, and the book's classical RH locates the nontrivial zeros of the denominator. At the same third zero the unweighted residue has magnitude between $0.06565043827$ and $0.06565043829$. The two counts have the same linear main term while this individual spectral component is amplified by a factor greater than $2.318$. Other frequencies also contribute to the full error.
+
+<a id="mirror-arc-rational-angular-frame-averages"></a>
+
+**How many positive-weight frame settings guarantee recovery of the unweighted clock count?** `MODEL` Keep the rational boundary points fixed and rotate the detector through physical angles $\delta_j$ so that it reads $w(4\alpha-4\delta_j)$. Allow an unknown common initial alignment. Require one nonnegative average to recover the constant one for every mean-one angular response of degree at most $d$, at every direction. Recovering the unweighted count point by point also restores the [spectral signal hidden by angular selection](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-positive-angular-two-nulls).
+
+`ARGUED` Write $z_j=e^{4i\delta_j}$ for the distinct effective nodes and $b_j$ for their positive weights. The criterion is $\sum b_j=1$ and $\sum b_jz_j^k=0$ for $1\le k\le d$. A finite Fourier expansion proves sufficiency. For necessity use the nonnegative tests $1+\cos(k\theta+\beta)$ at arbitrary phase. Conjugation gives the negative moments. With unrestricted real rotation angles, $d+1$ settings are necessary and sufficient. The functions $1,z,\ldots,z^d$ have identity Gram matrix for the discrete measure, hence need at least $d+1$ nodes. A uniform regular polygon attains the bound.
+
+If the physical frames must have rational coordinates, $\cos\delta_j,\sin\delta_j\in\mathbb Q$, the minima for degree three and degree eight increase to **seven and seventeen**, respectively. The fourth-angle nodes are essential here. The identities $\cos4\delta=1-8\cos^2\delta\sin^2\delta$ and $\sin4\delta=4\cos\delta\sin\delta(\cos^2\delta-\sin^2\delta)$ imply $z_j\equiv1\bmod8$ in the Gaussian rationals with odd denominators. A primitive Pythagorean denominator is odd and at least one coordinate numerator is even.
+
+Suppose there are $d<n\le2d$ nodes. Their monic polynomial $P(z)=\prod_{j=1}^n(z-z_j)$ vanishes at all nodes, so the discrete average of $z^{-d}P(z)$ is zero. Every exponent is in $[-d,d]$, making this average exactly the coefficient of $z^d$ in $P$. Yet $P(z)\equiv(z-1)^n\bmod8$. As $n$ runs from $d+1$ to $2d$, the values of $\binom nd$ modulo eight are $4,2,4$ for $d=3$ and $1,5,5,7,7,3,3,6$ for $d=8$. None vanishes.
+
+Both bounds are attained with positive rational weights. Put $e^{i\delta}=(64+im)/(64-im)$. For degree three take $m=0,7,15,22,31,40,51$. For degree eight take $m=0,3,6,9,12,15,18,21,25,28,32,36,40,44,48,53,58$. Solve the rational system with moment rows $1,\Re z,\Im z,\ldots,\Re z^d,\Im z^d$ and right side $(1,0,\ldots,0)^{\mathsf T}$. The smallest weights lie in $(.1284,.1285)$ and $(.0456,.0457)$, respectively, and the moment equalities can be checked with rational arithmetic. This control assumes the listed rational frames can be set independently. Realizing them with a specified gate library is a separate apparatus condition.
+
+<a id="mirror-arc-rational-angular-all-degrees"></a>
+
+**Do the seven and seventeen settings follow one counting rule?** `ARGUED` For every integer $d\ge1$, the [four-angle experiment with rational physical rotations](#mirror-arc-rational-angular-frame-averages) requires exactly $2d+1$ frame settings to recover the mean of every response of degree at most $d$.
+
+::: {.theorem #thm-ou-dyadic-central-elementary title="Nonvanishing of the middle elementary symmetric sum" lean="D5/S3/Analytic/Interpolation/DyadicCentralElementary.central_elementary_ne_zero"}
+Let $R$ be a commutative integral domain of characteristic zero in which $2$ is a nonunit. For every nonnegative integer $d$ and every $u_1,\ldots,u_{2d}\in R$, put $z_j=1+4u_j$. Then
+$$
+\sum_{\substack{S\subseteq\{1,\ldots,2d\}\\ |S|=d}}\prod_{j\in S} z_j\ne0.
+$$
+The sum runs over subsets of indices, so the node values may repeat.
+:::
+
+::: proof
+Let $V$ be the exponent of $2$ in $\binom{2d}{d}$. In the product expansion, the constant term is this binomial coefficient. Each monomial in $h\ge1$ perturbations has coefficient $4^h\binom{2d-h}{d-h}$, divisible by $2^{V+1}$. If the whole sum vanished, cancelling $2^V$ would make an odd integer a multiple of $2$ in $R$, forcing $2$ to be a unit. For the application, take the ring of Gaussian rationals of odd denominator. Here $2$ is a nonunit and the quadruple-angle nodes satisfy $z_j-1\in8R\subseteq4R$. This supplies the nonzero coefficient in the lower bound. The positive-weight construction follows below.
+:::
+
+Suppose at most $2d$ nodes suffice. Pad the list with copies of $1$ to form the monic polynomial $P(z)=\prod_{j=1}^{2d}(z-z_j)$. The padding affects only the polynomial. Every original measurement node is a root, so its original quadrature rule gives $\sum b_j z_j^{-d}P(z_j)=0$. The moment conditions from $-d$ to $d$ force the middle coefficient of $P$ to vanish. This coefficient is $(-1)^d e_d(z_1,\ldots,z_{2d})$, where $e_k$ is the elementary symmetric polynomial.
+
+Set $t_j=z_j-1$. In the Gaussian rationals with odd denominators, $t_j\in8\mathbb Z_{(2)}[i]$. Choosing the remaining unit factors after selecting $h$ perturbations gives
+
+$$
+\frac{e_d(1+t_1,\ldots,1+t_{2d})}{\binom{2d}{d}}
+=1+\sum_{h=1}^d \frac{(d)_h}{(2d)_h}\,e_h(t_1,\ldots,t_{2d}),
+$$
+
+where $(a)_h=a(a-1)\cdots(a-h+1)$. The denominator $(2d)_h$ has $\lceil h/2\rceil$ even factors. Removing a factor of two from each gives exactly the first $\lceil h/2\rceil$ factors of $(d)_h$. All other denominator factors are odd. The ratio thus has at most $2^{\lceil h/2\rceil}$ as its power-of-two denominator. Since $e_h(t)$ is divisible by $8^h$, each correction on the right is divisible by two. After division by the binomial coefficient and the sign, the middle coefficient is one modulo two and cannot vanish.
+
+For the upper bound, place $2d+1$ equally spaced effective nodes on the unit circle. The real moment rows $1,\Re z,\Im z,\ldots,\Re z^d,\Im z^d$ form an invertible square matrix. Multiplying a nonzero trigonometric polynomial of degree $d$ by $z^d$ gives a polynomial of degree at most $2d$, which cannot vanish at all the nodes. The quadrature weights are all $1/(2d+1)$. The inverse matrix depends continuously on its nodes, so sufficiently small perturbations keep the weights positive. The rational physical rotations $(1+iu)/(1-iu)$ with $u\in\mathbb Q$ are dense on the circle, and so are their fourth powers. Each effective node can therefore be replaced by a sufficiently close fourth power of a rational frame. The matrix and right side are then rational, so the positive weights are rational too.
+
+## Finite gate preparations and spherical clock fields
+
+<a id="mirror-arc-hexagram-prime-lapse-calibration"></a>
+
+**If all stationary clocks reached by the 64 hexagram gates of §38.18 run at the same rate, which spatial variation can the experiment miss?** `MODEL` In the [spacetime with conformal clock freedom](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-orthogonal-light-conformal-clock-rates), take
+
+$$
+V(n)=1+\eta n_1n_2n_3,\qquad |\eta|\le1 .
+$$
+
+The bound $|n_1n_2n_3|\le1/(3\sqrt3)$ gives a positive rate. Starting from the signed rotor $q=1$, apply hexagram gates $q\mapsto lq\bar r$ and use $H(q)=qi\bar q/\|q\|^2$ as the position of the receiving clock. Two successive pulses along the same route give the received-to-emitted proper-period ratio $V(H(q))/V(e_1)$. [The six signed axes reachable by native gates](#mirror-pole-marking-hexagram-hours)
+
+`ARGUED` Any number of hexagram gates produces a Hurwitz unit. Their conjugation actions are generated by cycling the coordinates and flipping an even number of signs. Starting at the identity therefore selects only the six signed coordinate axes, each with period ratio one. The lapse $V$ itself is invariant under the full tetrahedral rotation group. Every invariant spherical polynomial of degree at most two is constant. The even sign flips eliminate the linear and mixed quadratic terms, and cycling gives all three squares the same coefficient. Their sum is one on the sphere. Thus degree three is minimal for a hidden variation with this symmetry.
+
+Now also allow left multiplication by the six [norm-five prime rotors of §30.6](#mirror-arc-prime-throat-signed-octant-word), namely $1\pm2i,1\pm2j,1\pm2k$. Inserting arbitrarily many free native gates on either side of a single prime rotor $p$ gives an endpoint $h_1 p h_2$ for Hurwitz units $h_1,h_2$. Conjugation by $h_2$ first sends $i$ to a signed axis. The rotor $p$ turns it about a coordinate axis, leaving at least one component zero, a property preserved by $h_1$. These clocks still give ratio one.
+
+Two prime rotors suffice. Left multiplication first by $1+2k$ and then by $1+2i$ gives $q=1+2i-4j+2k$, with Hopf position $(-15,-12,16)/25$. There the pulse-period ratio relative to $e_1$ is $1+(2880/15625)\eta$. For $\eta\ne0$ this detects the hidden variation, and the one-gate bound makes the two-gate word shortest. The gate count measures the cost of selecting the receiver site. Pulse timing begins after preparation.
+
+<a id="mirror-arc-two-prime-gate-lapse-tomography"></a>
+
+**For a general polynomial clock field on the sphere, which degrees can the [two-prime-gate pulse test](#mirror-arc-hexagram-prime-lapse-calibration) recover?** `MODEL` Fix the transmitting clock at $e_1$ and use $V(e_1)$ as the unit, recording the positive period ratio $V(x)/V(e_1)$ at each site. Native gates are free and up to two norm-five rotors are available. Native conjugations permute the same six prime rotors, so moving native factors past the prime gates reduces the search to repeated axial turns from six signed axes. The numbers of reachable sites at depths zero, one and two are $6,30,150$. The complete two-step list consists of all signed permutations of the following triples, each divided by $25$:
+
+$$
+(25,0,0),\ (15,20,0),\ (7,24,0),\ (12,15,16),\ (9,12,20).
+$$
+
+For example, apply the first-axis turns $(y,z)\mapsto((-3y\mp4z)/5,(\pm4y-3z)/5)$ and their coordinate cycles successively to the six starting sites. The list includes shorter preparations.
+
+`ARGUED` The highest total spherical polynomial degrees recovered uniquely at depths zero, one and two are **one, two and eight**, respectively. The differences at opposite axes recover linear terms at depth zero, while $xy$ vanishes on the axes. At depth one, sign changes within each coordinate plane isolate the mixed quadratic terms. The axes determine the combination of the pure squares and the constant on the sphere. The cubic $xyz$ still vanishes everywhere in the one-step list.
+
+For two gates split the polynomial by parity in each coordinate. A component odd in $k$ coordinates is their product times a polynomial in $X=x^2,Y=y^2$ of degree at most $\lfloor(d-k)/2\rfloor$, since $z^2=1-X-Y$. All signs are sampled and the components can be recovered separately. For an integer rank certificate take the distinct nonnegative permutations of the five integer triples, sort lexicographically and keep rows with their first $k$ coordinates nonzero. Use columns $X^iY^{s-i}$ ordered by increasing $s$, then by increasing $i$. Evaluating on squared integer coordinates merely scales the columns. Working modulo the prime $65537$, scan the rows in order and retain a row whenever the rank increases. At $d=8$ the results are as follows, with coordinate permutations covering all parity types of each size.
+
+| $k$ | Columns | Selected determinant modulo $65537$ |
+| ---: | ---: | ---: |
+| 0 | 15 | 28400 |
+| 1 | 10 | 40747 |
+| 2 | 10 | 51354 |
+| 3 | 6 | 57365 |
+
+At $d=9$ the entries for $k=0,2$ are unchanged. For $k=1$ the 15-column minor is $7240$. For the ten columns at $k=3$, retain the rank-increasing rows as above and drop column 8 in zero-based numbering. The order-nine minor is $14782$. Exactly one spherical polynomial direction is invisible. Put $p=x^2y^2+y^2z^2+z^2x^2,\ q=x^2y^2z^2$. The null direction is spanned by
+
+$$
+xyz\,(9974016-56250000p+244140625q).
+$$
+
+The prefactor vanishes on the three coordinate-plane types. Substituting either remaining type makes the bracket vanish. This function is nonzero at generic points of the sphere, so the minors give the exact degree-nine nullity. Adding a sufficiently small nonzero multiple to a constant positive clock keeps every one of the 150 period ratios equal to one.
+
+<a id="mirror-arc-prime-gate-exact-denominator-depth"></a>
+
+**Given the receiving clock's rational direction, can one read off a shortest prime-rotor route from the six native axes?** `MODEL` Use the six norm-five rotations of the [two-gate sampling experiment](#mirror-arc-two-prime-gate-lapse-tomography) and permit native gates to choose any signed axis as the starting point for free. Native frame changes can be moved to the ends of the prime word by relabeling the axial gates. Fix the external frame and record the successive spatial rotations.
+
+`ARGUED` The exactly reachable rational unit directions are those whose least common denominator is a power of five. If the denominator is $5^d$, the minimum number of prime gates is $d$. Every step has matrix denominator five, giving the lower bound. To construct a shortest route write $n=(A,B,C)/5^d$ with $d>0$ and at least one numerator prime to five. The squares modulo five are $0,1,4$ and their sum here is $5^{2d}$, so exactly one coordinate is divisible by five. Cycle the coordinates so that this is $A$. Then $B,C$ are units modulo $25$ and $B^2+C^2=0\bmod25$. Consequently $C/B$ is $7$ or $-7\bmod25$: the product $(v-7)(v+7)$ is divisible by $25$ and the two factors cannot both be divisible by five.
+
+A first-axis turn gives numerators $(5A,-3B\mp4C,\pm4B-3C)$ over $5^{d+1}$. If $C/B=7\bmod25$, choose $(-3B+4C,-4B-3C)$, both divisible by $25$. The opposite root selects the opposite gate. Cancelling $25$ leaves denominator at most $5^{d-1}$, and reversing a single step shows the denominator is exactly $5^{d-1}$. The other gate about this axis leaves a transverse entry nonzero modulo five. A gate about either remaining axis mixes a multiple of five with a unit and again leaves a nonzero entry modulo five. These five choices all raise the denominator to $5^{d+1}$, giving a unique descending gate. Repeat to denominator one, then reverse and invert the recorded gates to obtain the route.
+
+Of the six gates at each signed axis, two fix the site and four give different first-layer sites. Each deeper site has one descending and five ascending edges. If two ascending steps arrive at the same site, its unique descending gate identifies both the gate and the parent. Hence exactly $24\cdot5^{d-1}$ sites have minimum depth $d\ge1$, and $6\cdot5^d$ sites are reachable in at most $d$ steps. Uniqueness refers to the prime-rotation path in the fixed frame. Free native gates and multiple addresses implementing a rotation can still give different control records.
+
+<a id="mirror-arc-two-prime-gate-positive-cubature"></a>
+
+**If the observer wants only the mean clock rate over the sphere, which degrees can the same two prime gates measure?** `MODEL` On the [150 clock sites reachable in two steps](#mirror-arc-two-prime-gate-lapse-tomography), sample uniformly within each signed-permutation class and assign fixed positive probabilities to the classes. The target is integration against normalized area on the unit sphere. Using the transmitter clock as unit makes the integrand the receiver period ratio.
+
+`ARGUED` The highest exact integration degrees at depths zero, at most one and at most two are three, five and eleven respectively. Any proposed rule can be averaged over all signed coordinate permutations. The area measure has the same symmetry, so exactness is preserved. It suffices to test symmetric polynomials, since both readings then agree with readings on the symmetrized polynomial. With $X=x^2,Y=y^2,Z=z^2$ we have $X+Y+Z=1$. The two remaining generators are $p=XY+YZ+ZX,\ q=XYZ$, of spherical degrees four and six. The axes have $p=0$, giving exactness through degree three. One step adds the orbit of $(3,4,0)/5$ with $p=144/625$. Assign mass $125/144$ to this orbit and the remainder to the axes, giving mean $p=1/5$. Every one-step site has $q=0$ while its area average is $1/105$, proving optimality at degree five.
+
+For two steps take the five coordinate types in the order of the previous section as columns and take $1,p,q,p^2,pq$ as rows of a matrix $A$. Solve
+
+$$
+A w=(1,\ 1/5,\ 1/105,\ 1/21,\ 1/385)^{\mathsf T}.
+$$
+
+The right side follows from the rotationally symmetric Gaussian integral, giving $\mathbb E[X^aY^bZ^c]=(2a-1)!!(2b-1)!!(2c-1)!!/(2a+2b+2c+1)!!$ with $(-1)!!=1$. Reduction of the rational entries modulo $65537$ gives determinant $37004$. The five entries of the rational solution lie in $(.011,.012),(.248,.249),(.284,.285),(.054,.055),(.402,.403)$, respectively. The exact solution supplies the weights, with positive mass at every signed site. These rows exhaust the symmetric monomials through degree eleven.
+
+Degree twelve would still force the same five masses. For $q^2$ their weighted mean exceeds its area average $1/5005$ by exactly $11681279/1221923828125$. Even signed weights on the individual sites must pass the same test after symmetrization. Thus two steps can integrate every clock polynomial through degree eleven. The invisible degree-nine direction from the previous section contains a factor $xyz$ and has area average zero. Computing a mean and recovering the full field impose different measurement requirements.
+
+<a id="mirror-arc-two-prime-gate-landau-residual"></a>
+
+**What survives in a Riemann-zero-driven oscillation experiment when the prime-rotor preparations integrate every spherical polynomial through degree eleven?** `MODEL` Use the [positive 150-site two-gate rule](#mirror-arc-two-prime-gate-positive-cubature). Fix the axis $e_1$ and read $\cos(t\gamma\, n\cdot e_1)$ at each prepared site $n$ and positive ordinate $\gamma$. A conjugate zero pair gives the same real reading. Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency Landau formula in appendix C](appendix-c.md), summing positive ordinates with analytic multiplicity. The experiment specifies the coupling between input frequency and angle.
+
+`ARGUED` The single-row mean over uniform spherical area is $\sin(t\gamma)/(t\gamma)$ because $n\cdot e_1$ is uniform on $[-1,1]$. Near $t\gamma=0$ the discrete rule differs by at most $2|t\gamma|^{12}/12!$. It integrates the Taylor polynomial through degree eleven exactly, and the derivative bound applies to each remainder. At $t\gamma=50\pi$, however, all 150 sites read one and the area mean is zero. The first zero and the calibrated delay $50\pi/\gamma_1$ give a direct check.
+
+For a comparison on the full zero spectrum take an integer $m\ge2$ and set $t=25\log m$. Write $b_k$ for the mass at $k=25|n\cdot e_1|$. Give each of the three absolute coordinate entries of orbit $s$ mass $w_s/3$ using the previous section's orbit weights and the integer numerators of the sites. The values of $k$ are $0,7,9,12,15,16,20,24,25$, with $b_0=128635798163/695280402432$. Let $A_m(T)$ sum the gate averages over $0<\gamma\le T$ and divide by $T$, and let $N(T)$ count the contributing zeros. Removing the preparations lying exactly on the equator gives
+
+$$
+\lim_{T\to\infty}\left(A_m(T)-b_0\frac{N(T)}{T}\right)
+ =-\frac1{2\pi}\sum_{k>0} b_k\frac{\Lambda(m^k)}{m^{k/2}}.
+$$
+
+Apply the fixed-frequency formula at $m^k>1$ for each of the eight nonzero bins. For continuous spherical area the entire normalized reading tends to zero: partial summation from $N(T)=O(T\log(2+T))$ gives $\sum_{0<\gamma\le T}1/\gamma=O(\log^2(2+T))$. The discrete residual is strictly negative when $m$ is a prime power and zero when $m$ has two distinct prime factors. Taking $A_2(T)-A_6(T)$ cancels the common equatorial term and gives a limit in $(-0.001934025,-0.001934024)$. Continuous angular averaging gives a zero limit at both settings. The prime-power response here depends on coupling the fixed rational observation directions to the zero spectrum.
+
+From the repository root, run `python3 books/omega-unification/replay/two-gate-clock-sampling.py` to reproduce the three experiments with the Python standard library. The program enumerates all 150 preparations and reports the degree-eight and degree-nine evaluation ranks, five rational orbit masses, and the fixed-frequency limits at $m=2$ and $m=6$ after subtracting the equatorial contribution.
+
+<a id="mirror-arc-conformal-wave-propagation-and-cut"></a>
+
+**Does composing propagation across an observer's intermediate slice count the conformal clock rate twice?** `MODEL` Add a wave probe to the three-dimensional spacetime $g=V^2\bar g$ of the [orthogonal light experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-orthogonal-light-conformal-clock-rates). Use a massless conformally coupled scalar with $P_g=\Box_g-R_g/8$, where $R_g$ is scalar curvature. The pulse response is the retarded fundamental solution with kernel normalized against spacetime volume at the source. The background is the globally hyperbolic spherical cylinder without boundary, and $V$ is smooth, positive and stationary. This equation specifies the coherent propagation dynamics. [Conformal scalar fields and retarded solutions](https://arxiv.org/abs/0806.0803)
+
+`ARGUED` Write $f=\log V$ and initially take inner products and derivatives with $\bar g$. The three-dimensional transformation laws are $\Box_g\phi=V^{-2}(\bar\Box\phi+\langle df,d\phi\rangle)$ and $R_g=V^{-2}(\bar R-4\bar\Box f-2\langle df,df\rangle)$. Differentiating the product gives $P_g(V^{-1/2}\psi)=V^{-5/2}P_{\bar g}\psi$. The metrics have the same causal support and their volumes differ by $V^3$, giving the distributional identity for retarded kernels
+
+$$
+G_g(b,a)=V(b)^{-1/2}G_{\bar g}(b,a)V(a)^{-1/2}.
+$$
+
+For a reading at two fixed spatial sites, smear in time with a smooth source pulse and detector window having nonzero reference response. The stationary endpoint factors pass through the time integrals. If source strength, detector gain and coordinate-time windows are calibrated to this kernel convention, the amplitude ratio is $H=(V(a)V(b))^{-1/2}$. Send two successive pulses from $a$ to $b$. Stationarity gives equal coordinate-time separations at transmission and reception. Comparing the respective local-clock periods gives $r=V(b)/V(a)$. The two observables recover $V(a)=1/(H\sqrt r)$ and $V(b)=\sqrt r/H$. Absolute gain calibration supplies the common scale missing from the period ratio.
+
+Composition on an intermediate slice uses the field and its normal derivative. For two smooth wave packets put $J^a=\phi\nabla^a\psi-\psi\nabla^a\phi$. Scaling each field by $V^{-1/2}$ and the inverse metric by $V^{-2}$ gives $J_g^a=V^{-3}J_{\bar g}^a$, since the two derivatives of the common factor cancel. The unit conormal scales by $V$ and the two-dimensional area element by $V^2$. Pointwise on the slice this gives
+
+$$
+J_g^a(n_g)_a\,d\Sigma_g=J_{\bar g}^a(n_{\bar g})_a\,d\Sigma_{\bar g}.
+$$
+
+Take a spacelike Cauchy slice after the source support and before the detector window. Let $\phi$ be the retarded source field and $\psi$ the advanced field of the adjoint detector source $h$. After the slice, $P_g\phi=0$ and $P_g\psi=h$. Integrate $\nabla_aJ^a=\phi P_g\psi-\psi P_g\phi$ over this future region. The advanced field vanishes after the detector window. With the future unit conormal the result is $\int_\Sigma J^a(n_g)_a\,d\Sigma_g=\int\phi h\,d{\rm vol}_g$, the full detector response. One can apply the identity first to smooth packets and then take the time-smeared fixed-site limit in the kernel convention. At a slice point $z$ the forward field in that convention acquires $V(a)^{-1/2}V(z)^{-1/2}$ and the backward field acquires $V(b)^{-1/2}V(z)^{-1/2}$ relative to the reference. The pointwise current identity therefore leaves the same external factor $(V(a)V(b))^{-1/2}$ on any common window. The window reading equals the full response exactly when the complement contributes zero net flux. The wave dynamics, source and measure specify the comparison between an end-to-end reading and one cut at an intermediate slice.
+
+## Prerequisites for the observation axes and gate readings
+
+<a id="mirror-round-shell-one-two-orthogonal-same-clocks"></a>
+
+**Can one and two right-angle joins on the same compact three-sphere give equal lengths, equal clock readings and identical terminal vector transport?** `MODEL` Use a totally geodesic unit $S^2$ in the unit $S^3$, with colatitude $\chi$ and longitude $\phi$. Allow meridians and latitude-circle arcs, with continuous spatial parallel transport at each join. Take
+$$
+c=\arcsin(3/5),\qquad b=\pi-\arcsin(4/5),\qquad a=c+\pi/7,\qquad \theta=10\pi/7 .
+$$
+Then $0<c<a<b<\pi$. Both routes start at $(a,0)$ and end at $(b,\theta)$. Route A follows the meridian to $b$, then sweeps $\theta$ along that latitude, making one right-angle join. Route B first travels the other way along the meridian to $c$, sweeps $\theta$ there, then follows a meridian to $b$, making two right-angle joins. Their initial velocity directions distinguish them.
+
+`ARGUED` Route A has length $b-a+(4/5)\theta$ and B has length $a-c+(3/5)\theta+b-c$. Both equal $L=b-c+\pi$. In the ultrastatic product of time with the round spatial sphere, at common speed $3/5$ and light speed one, both clocks arrive at $T=5L/3$ and accumulate proper time $4L/3$. Any identical zero phase coupled only to this proper time also agrees.
+
+Relative to the polar orthonormal frame, a parallel pointer accumulates zero angle on a meridian and $-\cos\chi\,d\phi$ along a latitude. The accumulated difference A minus B is $\theta(\cos c-\cos b)=2\pi$, so the entire terminal vector transport agrees. The unit normal to this $S^2$ inside $S^3$ is parallel along both routes as well. Lifting the transport continuously in a common polar patch gives the relative spin sign $-1$ for the extra full turn. A coherent path reference can measure it. The admissible arcs, common speed, absence of additional pointer rotation at corners and spin readout specify the extent of this observational equivalence.
+
+<a id="mirror-antipodes-great-arc-right-join-classification"></a>
+
+**If the past and future poles are antipodes on $S^3$, how does the choice of admissible arcs affect the [one- versus two-turn comparison](#mirror-round-shell-one-two-orthogonal-same-clocks)?** `MODEL` Take poles $p,-p$ and require each leg to be a minor great-circle arc with length strictly between zero and $\pi$. An orthogonal join means perpendicular tangent lines at the joining point. A smooth great semicircle serves separately as a reference route.
+
+`ARGUED` There is no pole-to-pole route $p\to u\to-p$ with one right-angle join. Its two legs lie on the same great circle in the plane spanned by $p,u$, so their tangent lines coincide at $u$. For two right-angle joins write the route as $p\to u\to v\to-p$ and set $x=p\cdot u,\ y=u\cdot v,\ z=p\cdot v$. At $u$, projecting $p,v$ onto the tangent space and imposing perpendicularity gives $z=xy$. At $v$ the other join gives $x=yz$. The nondegenerate middle leg has $|y|<1$, forcing $x=z=0$. Conversely, any two distinct, nonantipodal waypoints $u,v$ on the equator $p^\perp\cap S^3$ give two right angles. The outer legs both have length $\pi/2$, and the full length is $\pi+\arccos(u\cdot v)$. A pole-to-pole comparison therefore depends on the allowed arcs and on whether an orthogonal operation denotes travelling a quadrant or turning at a join.
+
+<a id="mirror-antipodes-right-joins-bisector-spin"></a>
+
+**Which direct semicircle reproduces the terminal pointer transport for [two orthogonal equatorial joins](#mirror-antipodes-great-arc-right-join-classification)?** `MODEL` On the route $p\to u\to v\to-p$, put $w=(u+v)/\|u+v\|$. In ambient four-dimensional coordinates both endpoint tangent spaces are $p^\perp$. The direct semicircle through $w$ sends $w$ to $-w$ and fixes the tangent vectors perpendicular to it, giving the transport $H_w x=x-2(w\cdot x)w$.
+
+`ARGUED` The broken route sends the initial tangent $u$ first to $-p$, keeps $-p$ fixed on the middle equatorial arc, and finally sends it to $-v$. Put $y=u\cdot v$. The tangent $(v-yu)/\sqrt{1-y^2}$ follows the middle arc to $(yv-u)/\sqrt{1-y^2}$ and stays fixed on the outer legs. A vector normal to $\operatorname{span}(p,u,v)$ also stays parallel throughout. In the common ambient coordinates, each route's transport has determinant $-1$ because the poles have opposite outward normals and intrinsic transport preserves orientation. On $\operatorname{span}(u,v)$ the broken route thus gives the reflection sending $u$ to $-v$, which is precisely $H_w$. The terminal vector frame identifies the direct semicircle up to the two choices $w,-w$.
+
+For a coherent signed spin reference, continuously shrink the middle arc to $v=u$. The broken route then coincides with the direct route through $w=u$. The vector transports agree throughout the deformation, so the relative spin sign stays $+1$. The direct reference through $-w$ gives relative sign $-1$. To check this in the unit-quaternion left translation frame, take $p=1$. Along $\exp(tw)$ the relative tangent rotation about $w$ has angle $-t$. The semicircle's spin factor is $\exp(-\pi w/2)$, whose sign reverses on replacing $w$ by $-w$. For example $u=i$ and $v=(7i+24j)/25$ have rational positive bisector $w=(4i+3j)/5$. These pointer comparisons coexist with a broken path exceeding the direct semicircle in length by the middle equatorial arc.
+
+<a id="mirror-poles-equal-clock-midpoint-transport"></a>
+
+**If two paths leave the same pole, meet at the equator and meet again at the antipode with equal proper-time phases at both events, what can still be measured in transit?** `MODEL` In the ultrastatic time product with the unit $S^3$, take $p=1,\ u=i,\ v=j,\ w=(i+j)/\sqrt2$. The broken route $p\to u\to v\to-p$ travels three great-circle quadrants at constant speed $3/5$, making two right-angle joins. The direct route follows the smooth great semicircle through $w$, moving at $4/5$ and waiting $5\pi/8$ at each of the arclengths $\pi/4$ and $3\pi/4$. Light speed is one. Pointers undergo spatial parallel transport with no extra rotation during waits or at corners.
+
+`ARGUED` The central equatorial arc of the broken route has midpoint $w$. Both clocks first reach $w$ at $t=5\pi/4$ with proper time $\pi$. The broken clock runs at $4/5$, while the direct clock accumulates $3\pi/8+5\pi/8$ on its first half. Both first reach $-p$ at $t=5\pi/2$ with proper time $2\pi$. Any zero clock coupled only to proper time therefore agrees entry by entry at both common events. Every terminal oriented pointer and coherently referenced spin also agrees because $w$ is the [positive bisector](#mirror-antipodes-right-joins-bisector-spin).
+
+At the common equatorial event $w$, however, the two first halves enclose the spherical triangle $p,u,w$. Its angles are $\pi/4,\pi/2,\pi/2$, so parallel transport on the unit sphere differs by $\pi/4$. A pointer in the triangle's tangent plane distinguishes the routes at the exact event where the clocks agree. The second halves cancel this angular difference at the antipode.
+
+<a id="mirror-pole-midpoint-whichway-visibility"></a>
+
+**If an observer marks the spin at the [shared equatorial clock event](#mirror-poles-equal-clock-midpoint-transport) and both arms continue coherently to the antipode, what appears at the terminal port?** `MODEL` Calibrate the midpoint frame against the direct route. The direct and broken midpoint spin transports are $I,R$, with relative rotation $-\alpha$ in the Bloch plane $(w,h)$. The two routes originally have equal signed total transport. Prepare a pure spin along $w$ and apply the same marker to both arms at the midpoint, with $M|\pm w\rangle=|\pm w\rangle|m_\pm\rangle$. The normalized records have calibrated real overlap $\kappa\in[0,1]$. Balance the path weights, compensate other phases and align the final modes.
+
+`ARGUED` After undoing the common total transport, the two joint states are obtained by applying $M$ and $(R^\dagger\otimes I)MR$ to $|+w\rangle$. Write $p=(1-\cos\alpha)/2$. The direct arm leaves record $m_+$. The reduced broken-arm marker is a mixture of $m_+,m_-$ with weights $1-p,p$. Their marker-only trace distance is $D_{\rm mem}=p\sqrt{1-\kappa^2}$. The joint branch overlap is $V=1-p(1-\kappa)$: on projecting onto the original spin and $m_+$, the two broken-arm projections contribute $1-p$ and $p\kappa$. The calibrated dark-port probability is $P_{\rm dark}=(1-V)/2$, giving
+$$
+\left(1-\frac{2P_{\rm dark}}{p}\right)^2+\left(\frac{D_{\rm mem}}{p}\right)^2=1 .
+$$
+At $\alpha=\pi/4$ with orthogonal records, $P_{\rm dark}=(1-1/\sqrt2)/4$. Marking the spin changes the terminal reading even though the clock times and the unmarked terminal transports were separately matched.
+
+<a id="mirror-pole-midpoint-detector-axis-knowledge"></a>
+
+**Can changing the direction of the memory measurement reveal more route information at the same [terminal fringe visibility](#mirror-pole-midpoint-whichway-visibility)?** `MODEL` Prepare a pure spin along $w$. At the midpoint the direct and broken Bloch vectors are $w$ and $v=\cos\alpha\,w-\sin\alpha\,h$. Record the two spin eigenstates along a unit axis $n$ in two marker states with fixed overlap $\kappa\in[0,1)$. The reduced marker mixtures differ only in their weights, so their trace distance is
+$$
+D_n=\tfrac12 |n\cdot(w-v)|\sqrt{1-\kappa^2}.
+$$
+
+`ARGUED` If $h$ is calibrated, choose $n$ parallel to $w-v$ to attain the maximum $\sin(\alpha/2)\sqrt{1-\kappa^2}$. If one deterministic axis must be chosen before $h$ is known, write $n_\parallel=n\cdot w$ and $n_\perp=n-n_\parallel w$. Over the transverse circle the minimum of $|n\cdot(w-v)|$ is $\max\{0,(1-\cos\alpha)|n_\parallel|-\sin\alpha\|n_\perp\|\}$. Only $n=\pm w$ maximizes the worst-case distance, at $\sin^2(\alpha/2)\sqrt{1-\kappa^2}$.
+
+In the same experiment at a given $h$, both specified axes lie in the plane $(w,h)$. Write the marker as a sum-record component multiplying $I$ and a difference-record component multiplying the Pauli operator $\sigma_n$. The two record components are orthogonal because $\kappa$ is real. The branch overlap is $\big[(1+\kappa)+(1-\kappa)\cos\alpha\big]/2$. The axis and its inverse-rotated image differ by $\alpha$, and their cross product is perpendicular to the initial Bloch vector $w$. The two axis choices therefore give the same terminal fringe while leaving different amounts of route information in the marker. For example, with $\cos\alpha=3/5$, $\sin\alpha=4/5$ and $\kappa=3/5$, the calibrated-direction and fixed longitudinal markers give distances $4/(5\sqrt5)$ and $4/25$, respectively, at the same visibility $23/25$.
+
+<a id="mirror-pole-marker-random-axis-disclosure"></a>
+
+**When a [midpoint analyzer axis](#mirror-pole-midpoint-detector-axis-knowledge) can be randomized and logged, when should it lie in the transverse plane?** `MODEL` Fix the unknown route direction $h$ first. Independently draw an axis $n$ and retain its label. After marking, disclose $h$ to the decoder for equal-prior discrimination of the direct and broken routes. Write $A=1-\cos\alpha$ and $B=\sin\alpha$. For a given $h$, marker trace distance with the axis log available is $\sqrt{1-\kappa^2}\,\mathbb E_n|n\cdot(Aw+Bh)|/2$.
+
+`ARGUED` Randomly rotating the choice of axis about $w$ equalizes performance across $h$ at the original strategy's azimuthal average. It suffices to use a fixed polar angle $\delta\in[0,\pi/2]$ and uniform azimuth, then optimize that angle. Put $a=A\cos\delta,\ b=B\sin\delta$. The quantity to maximize is the uniform azimuthal mean of $|a+b\cos\phi|$. For $a\ge b$ it equals $a$. For $0\le t=a/b\le1$ the integral gives
+$$
+\frac{2AB}{\pi}\frac{\sqrt{1-t^2}+t\arcsin t}{\sqrt{A^2+B^2t^2}} .
+$$
+The derivative has the sign of $A^2\arcsin t-B^2t\sqrt{1-t^2}$. With $x=\arcsin t$, the ratio $t\sqrt{1-t^2}/\arcsin t=\sin(2x)/(2x)$ decreases strictly, so any interior critical point is a minimum. Comparing the longitudinal and transverse endpoints gives optimal worst-case trace distance $\sqrt{1-\kappa^2}\max\{A/2,B/\pi\}$. The crossover is $\tan(\alpha/2)=2/\pi$. Small detours favor uniform transverse axes.
+
+If the decoder never receives $h$, a uniform direction prior bounds worst-case discrimination from above. The transverse component averages to zero. Every logged axis law then yields trace distance at most $\sqrt{1-\kappa^2}\,A/2$, attained for every $h$ by $n=w$. The disclosure time of the path label determines whether axis randomization improves the result.
+
+<a id="mirror-pole-marking-hexagram-hours"></a>
+
+**When the 64 hexagram gates choose the midpoint spin analyzer, do one and two updates supply the same route information?** `MODEL` Set $w=i,\ q_0=1$. At each step independently draw left and right trigrams $l,r$ uniformly from $\{(1\pm i\pm j\pm k)/2\}$. Update $q\mapsto l q r^{-1}$ and use $n=q i q^{-1}$ as the signed marking axis. The decoder retains the axis label and learns $h=h_jj+h_kk$ after marking. [Bilateral gates in *Quantum Geometry*, §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`ARGUED` Of the 64 first-step choices, 16 give each of $+i,-i$ and eight give each of $+j,-j,+k,-k$. On unoriented coordinate lines every trigram shifts cyclically by one, with four choices for each direction. The difference of left and right exponents has expectation $1/4$ under either nontrivial character of the cyclic group of order three. After $m$ independent updates the line probabilities are $P_i=(1+2\cdot4^{-m})/3$ and $P_j=P_k=(1-4^{-m})/3$. For $m\ge1$ both signs on each line are equiprobable. Within either cyclic class the four rotations cover all four orientation-preserving diagonal sign changes, and multiplication by independent rotations preserves uniformity within the resulting class.
+
+Put $A=1-\cos\alpha,\ B=\sin\alpha$. The [marker with logged axes](#mirror-pole-marker-random-axis-disclosure) gives trace distance $\sqrt{1-\kappa^2}[A P_i+B P_j(|h_j|+|h_k|)]/2$ at fixed $h$. The worst azimuth makes the sum of absolute components one. An extra step improves worst-case distance for $B>2A$ and lowers it for $B<2A$. At $\tan(\alpha/2)=1/2$ the pair $(\cos\alpha,\sin\alpha)$ equals $(3/5,4/5)$, and every step count has worst-case distance $\sqrt{1-\kappa^2}/5$. If the signed axis labels are discarded with the apparatus's original positive and negative marker labels left in place, sign symmetry gives identical memory mixtures on both routes for every $m\ge1$.
+
+<a id="mirror-arc-prime-throat-signed-octant-word"></a>
+
+**If the same generators are each used once, which observation can reveal their order?** `MODEL` Take the norm-five prime rotor $1+2i$ from the information-generability lab. Here it acts by left multiplication $A(q)=(1+2i)q$ on a quaternion register. The source lab acts on spatial directions by rotor conjugation. Use the signs from three orthogonal cuts to label the spatial octant and also record the four normalized coordinate squares. Choose the output representative with $w>0$ to fix its overall sign. [§30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js) · [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js)
+
+Use the throat operation $J(q)=\bar q i$, namely $J(w,x,y,z)=(x,w,-z,y)$. Starting at $q=(0,1,1,1)$, integer arithmetic gives
+$$
+A(Jq)=(1,2,-3,-1),\qquad J(Aq)=(1,-2,-3,-1).
+$$
+`ARGUED` Both outputs have squared norm $15$ and all four squared coordinate shares agree at $(1,4,9,1)/15$. Their spatial octants are $(+,-,-)$ and $(-,-,-)$. The squared projection $(w+x)^2/(2\|q\|^2)$ onto the common waist ray $(1,1,0,0)$ gives $3/10$ and $1/30$. Adding this one rational reading reveals an order contrast of $4/15$. [§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js)
+
+Append six identical $A$ steps to each instruction sequence. Both now use seven $A$ operations and one $J$. Inverting their known common rotation for calibration recovers the same contrast. This borrows the seven-to-one counts of the first Spectre/Mystic substitution column as a controlled word inventory. The seven outer chairs and central chair of Chair44 specify a spatial assembly. Its legality and the aperiodicity question require the respective tile matching rules. The experiment here measures how much order information survives in counts. [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
