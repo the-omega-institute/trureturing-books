@@ -560,6 +560,16 @@ For the lower bound, choose the closest products at each setting, use those phas
 
 For a known nonzero real gap $d$, suppose $\pi/(2|d|)$ is in the counting range and the cap covers the interval of width $H$ immediately above it. An ordinate in that interval gives center distance at least $\pi-2H|d|$. If $2H|d|$ is a small fixed fraction of $\pi-2B$, this one setting attains $A\asymp\pi-2B$.
 
+### Can the route scale give two known clocks the largest possible phase gap? {#ou-forward-clock-tuned-route-scale}
+
+`ARGUED`. Let two known clocks have target curvature difference of norm $E>0$, with Hölder seminorm at most $L$ for each clock's curvature. Take $R$ to be the smaller of a fixed permitted radius and $a(E/L)^{1/\alpha}$ for a sufficiently small fixed $a$. If $\Gamma\ge C/(ER^2)$ and is in the counting range, continuous route control attains the full phase margin $\pi-2B$ for every $B<\pi/2$.
+
+At scale $R$ the three comparison differences form $A(R)z+e$, where $\|z\|=E$, $\|A(R)^{-1}\|\le CR^{-2}$ and $\|e\|\le CLR^{2+\alpha}$. Small $a$ bounds the remainder by half the leading signal. Some comparison therefore has magnitude at least $cER^2$. Follow that comparison family as its radius shrinks to zero. The legs and their integrals vary continuously, and the difference tends to zero. Choose a registered $\gamma\in[\Gamma/2,\Gamma]$. The intermediate value theorem gives a scale whose absolute real gap is exactly $\pi/(2\gamma)$. The centers of the doubled-phase arcs are antipodal, giving the largest possible gap. When $R\asymp(E/L)^{1/\alpha}$, the sufficient cap has order $L^{2/\alpha}E^{-1-2/\alpha}$. A local perturbation can keep every real gap below $C E^{1+2/\alpha}L^{-2/\alpha}$. For $B$ bounded below by a positive constant, this makes the same cap order necessary in the worst known pair.
+
+For a registered grid of radii, choose $\gamma$ of order $(ER^2)^{-1}$. The comparison loop is a finite set of legs parametrized smoothly by radius. At radius $r$, traversal speed is $O(r)$ and the scale derivative is bounded. The strip swept from $r$ to $r'$ has area at most $CR|r-r'|$. On the strip the curvature difference has norm at most $CE$. Stokes' theorem therefore bounds the change of the real gap by $CER|r-r'|$. With grid spacing at most $cR(\pi-2B)$, the nearest available radius retains at least half the ideal margin.
+
+For a single-ordinate scalar prototype with $2\gamma D(r)=(16\pi/9)(r/R)^2$, the antipodal radius is $3R/4$. With $4k+2$ equal subintervals of $[0,R]$, this radius is halfway between two nodes. Every node misses the antipodal phase by at least $(2\pi/3)h/R$, where $h$ is the mesh spacing. The best arc margin in this prototype is at most $\max\{0,\pi-2B-(2\pi/3)h/R\}$.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
