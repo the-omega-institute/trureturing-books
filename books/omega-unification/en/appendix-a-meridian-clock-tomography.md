@@ -339,6 +339,24 @@ The second difference kills the first term exactly. Bias from the other averages
 
 The two short readings at the outer directions give $U_1,U_3$ to error $O(R_w)$. Solve $w-\lambda(2t_i-1)U_i=U_i+dx_iU_i^2/(2z)$ for $w,\lambda$. The coefficients of $\lambda$ have opposite signs and magnitudes bounded below. Error in $z$ enters with an $O(d)$ factor, leaving error $O(R_w+dR_z)=O(R_w)$ in both. The subclass $\lambda=0$ gives the same lower bounds for $z,w$.
 
+### Which rates survive a changing axis ratio? {#ou-forward-clock-lorentz-variable-axis-ratio}
+
+`MODEL / ARGUED` Let $\lambda=\lambda(\tau)$ with derivative and Hölder bounds $M\le L$. The same five comparisons attain the sharp mixed-rate error $R_w$. The common rate also retains its sharp error $R_z$ when $M^2h_z\lesssim dL$. Use a common centered weight matching moments through degree $k+1$ in the long comparisons.
+
+Freeze $q_i^0=1+(2t_i-1)\lambda(\tau_0)$ at the target point, and put $f_i=2t_i-1$ and $y=\lambda-\lambda(\tau_0)$. Write $U_i=w/(q_i^0+f_i y)+dV_i$ with uniformly smooth $V_i$. Freezing $y$ at zero changes the first term's centered average by $O(Mh^\beta)$. Taking the reciprocal second difference therefore gives a common-rate error of order at most $(L+M/d)h^\beta+\eta/(d^2h)$. At its balancing width, this error times $d$ is $O(R_w)$, so the two short comparisons retain the original accuracy for $w$.
+
+To improve the common-rate estimate, expand $w/(q_i^0+f_i y)$ as $w/q_i^0-f_iwy/(q_i^0)^2$ plus a remainder with two factors of $y$. Replacing $w,y$ by their degree-$k$ centered Taylor polynomials costs $O(M^2h^{\beta+1})$, since $|y|\lesssim Mh$. The substituted expression vanishes at the center and its derivative of order $k+2$ is $O(M^2)$. The weight matching through degree $k+1$ leaves an average remainder $O(M^2h^{\beta+1})$. With $a=\overline w$ and $b=\overline{wy}$, reciprocating the average gives $q_i^0/a+f_i b/a^2$ to the same order, because $b=O(Mh^\beta)$. Both terms are affine in $t_i$, so the second difference cancels them exactly.
+
+After division by $d$, the reciprocal correction from $dV_i$ has the ordinary centered bias $O(Lh^\beta)$. The quadratic drift, gate error, and observation noise give total error $O(Lh^\beta+(M^2/d)h^{\beta+1}+\eta/(d^2h))$ in $z$. At $h_z$ the drift term is controlled by $M^2h_z\lesssim dL$. The fixed-axis subclass gives matching lower bounds for both rates in their respective regimes.
+
+### Can the two axial orders directly measure the curl of the rates? {#ou-forward-clock-lorentz-axis-curl-budget}
+
+`MODEL / ARGUED` In the variable-axis-ratio model the one-form curl is $K=B_s-A_t=-2(z\lambda)'(\tau)$. Center an axial square of side $h/2$ at the target. The report for the $s$-first route minus the $t$-first route is the integral of $K$ over the square. Division by its area gives a symmetric triangular average of width $h$, with observation error $O(\eta/h^2)$.
+
+Use $1+\lfloor(k-1)/2\rfloor$ fixed width fractions $t_i h$ and weights $c_i$ with $\sum_i c_i=1$ and $\sum_i c_i t_i^{2j}=0$ for $1\le j\le\lfloor(k-1)/2\rfloor$. Symmetry cancels the odd moments. The curl has smoothness $\beta-1$, so at $h=(\eta/L)^{1/(\beta+1)}$ the error is $O(L^{2/(\beta+1)}\eta^{(\beta-1)/(\beta+1)})$ with constants independent of $d$.
+
+For the lower bound fix $z,w$ and perturb $\lambda$ by a bump of width $r$, height $cLr^\beta$, and nonzero center derivative. The full proper-time rate has uniformly bounded sensitivity to $\lambda$. Each forward route spends at most $2r$ of $\tau$ in the support, so every same-endpoint comparison changes by at most $O(Lr^{\beta+1})$. Taking $r$ to be a small fixed multiple of the balancing width permits identical noisy reports under both models while their center curls differ by order $Lr^{\beta-1}$.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.

@@ -339,6 +339,24 @@ $$
 
 在两个外侧方向做短比较，得到点值 $U_1,U_3$ 至精度 $O(R_w)$。由 $w-\lambda(2t_i-1)U_i=U_i+dx_iU_i^2/(2z)$ 解出 $w,\lambda$。两行中 $\lambda$ 的系数符号相反且有正下界，$z$ 的误差传递乘上 $O(d)$，所以两项误差都是 $O(R_w+dR_z)=O(R_w)$。取 $\lambda=0$ 的子类即给出 $z,w$ 的原下界。
 
+### 轴比沿路线变化时，哪些精度可以保持？ {#ou-forward-clock-lorentz-variable-axis-ratio}
+
+`MODEL / ARGUED` 允许 $\lambda=\lambda(\tau)$，记其导数与 Hölder 界为 $M\le L$。用前述五次比较，相对混合率 $w$ 的最优误差仍是 $R_w$。若 $M^2h_z\lesssim dL$，共同钟率 $z$ 也保持原来的最优误差 $R_z$。长比较的共同中心权重现在消去至 $k+1$ 阶。
+
+将 $q_i^0=1+(2t_i-1)\lambda(\tau_0)$ 固定在目标点，令 $f_i=2t_i-1$、$y=\lambda-\lambda(\tau_0)$。写 $U_i=w/(q_i^0+f_i y)+dV_i$，其中 $V_i$ 仍有一致的光滑界。把 $y$ 冻结为零只使第一项的中心平均改变 $O(Mh^\beta)$。因此直接做倒数二阶差分后，$z$ 的误差至多为 $O((L+M/d)h^\beta+\eta/(d^2h))$。在平衡宽度上，该误差乘以 $d$ 后是 $O(R_w)$，所以短比较仍能达到 $w$ 的原精度。
+
+为改善 $z$，把 $w/(q_i^0+f_i y)$ 展开为 $w/q_i^0-f_iwy/(q_i^0)^2$ 与二次余项。余项有两个 $y$ 因子。用 $w,y$ 的中心 $k$ 阶泰勒多项式替换后，误差至多为 $O(M^2h^{\beta+1})$，因为 $|y|\lesssim Mh$。替换后的光滑表达在中心为零，其 $k+2$ 阶导数为 $O(M^2)$。用能消去至 $k+1$ 阶的权重取平均，余项仍为 $O(M^2h^{\beta+1})$。令 $a=\overline w,b=\overline{wy}$。对平均后的主项取倒数得到 $q_i^0/a+f_i b/a^2$，余项保持同阶，因为 $b=O(Mh^\beta)$。这两项均为方向 $t_i$ 的仿射函数，二阶差分精确消去它们。
+
+含 $dV_i$ 的倒数修正项在除以 $d$ 后只有 $O(Lh^\beta)$ 的普通中心平均偏差。加上二次漂移余项、开关误差和读数误差，$z$ 的总误差为 $O(Lh^\beta+(M^2/d)h^{\beta+1}+\eta/(d^2h))$。在宽度 $h_z$ 下，$M^2h_z\lesssim dL$ 使漂移项受控。固定轴比的子类给出两种时率的相应下界。
+
+### 两种轴向顺序能否直接测出时率旋度？ {#ou-forward-clock-lorentz-axis-curl-budget}
+
+`MODEL / ARGUED` 在轴比变化的模型中，时率一形式的旋度为 $K=B_s-A_t=-2(z\lambda)'(\tau)$。以目标点为中心取边长 $h/2$ 的轴向正方形，比较先 $s$ 后 $t$ 和先 $t$ 后 $s$ 的读数。其差等于 $K$ 在方形上的积分。用面积归一化后，是宽度 $h$ 的对称三角核平均，观测误差为 $O(\eta/h^2)$。
+
+取 $1+\lfloor(k-1)/2\rfloor$ 个固定比例的宽度 $t_i h$，对各归一化读数用系数 $c_i$ 加权，使 $\sum_i c_i=1$ 且 $\sum_i c_i t_i^{2j}=0$，其中 $1\le j\le\lfloor(k-1)/2\rfloor$。奇矩由对称性消去。因为 $K$ 的光滑阶为 $\beta-1$，在 $h=(\eta/L)^{1/(\beta+1)}$ 时，误差为 $O(L^{2/(\beta+1)}\eta^{(\beta-1)/(\beta+1)})$，常数与 $d$ 无关。
+
+下界固定 $z,w$，在 $\lambda$ 中置入宽度 $r$、振幅 $cLr^\beta$ 的扰动，并使中心导数非零。整个固有时率对 $\lambda$ 的灵敏度一致有界，每条正向路线在扰动区的 $\tau$ 增量至多 $2r$，故任意同端点比较的变化至多为 $O(Lr^{\beta+1})$。令 $r$ 为上述平衡宽度的一小固定倍数，两种模型都可给出同样的含噪比较记录，中心旋度却相差 $Lr^{\beta-1}$ 的量级。
+
 ## 带误差的直角折行怎样测量局部环流？ {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` 沿用[极小圆弧体正则截面的直角路线](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock)。设前向钟按一形式 $\omega=A\,dx+B\,d\varphi$ 积分，$K=B_x-A_\varphi$ 在坐标距离下的 Lipschitz 常数至多为 $L>0$。每次试验返回同端点的一折路线减去两折路线的读数，绝对误差至多为 $\delta>0$。每次误差可在此界内任取。
