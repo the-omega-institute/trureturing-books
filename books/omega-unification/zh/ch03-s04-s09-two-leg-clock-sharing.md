@@ -121,13 +121,22 @@ $$
 
 若第一个正格在末格之前，就在同一激活区补读一次 $t_i+3b$。展开双曲正弦，两次读数给出关于这一格正负指数振幅的两个线性方程。解出振幅后，取两者的比值即可确定共同偏移。之后每个激活区再读一次，扣除前面各格的贡献后求出当前质量，到倒数第二格为止。末格由总质量为一补齐，省下的一个命令正好用于首个正格的补读。若前 63 个读数全为零，末格的质量为一。末格的单次读数随偏移严格递增，直接确定偏移。
 
-每个有效时刻都严格晚于对应的激活，且至多为 $0.94+4b<\log 3$。由于各率至多为一，激活时刻不早于 $\log2$。因此所有命令在整个偏移区间内都落在首素数窗口。少于 64 次时，即使后续命令可依赖此前的精确读数，在每个严格正表和允许偏移所成的参数对附近，也有任意近的异解产生相同轨迹。表或偏移至少有一项改变。这一预算使用精确总体均值，分支依赖零与正的判别。带误差读数下的最少命令数，以及估计总体均值所需的试验次数，仍待确定。 [窗口内上界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.exists_three_clock_scan) · [自适应下界](lean:D5/S3/Geometry/ProbabilityTransport/AdaptiveOffsetBudget.adaptive_transcript_collision) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/64592e98803f0b5f02132d0342ff2a54d3bfc7b0/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.md)
+每个有效时刻都严格晚于对应的激活，且至多为 $0.94+4b<\log 3$。由于各率至多为一，激活时刻不早于 $\log2$。因此所有命令在整个偏移区间内都落在首素数窗口。少于 64 次时，即使后续命令可依赖此前的精确读数，在每个严格正表和允许偏移所成的参数对附近，也有任意近的异解产生相同轨迹。表或偏移至少有一项改变。这一预算使用精确总体均值，分支依赖零与正的判别。[窗口内上界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.exists_three_clock_scan) · [自适应下界](lean:D5/S3/Geometry/ProbabilityTransport/AdaptiveOffsetBudget.adaptive_transcript_collision) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/64592e98803f0b5f02132d0342ff2a54d3bfc7b0/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.md)
 
 **带误差读数也只需 64 次自适应命令。** 沿用激活时刻和窗口内的成对命令。把正读数测试改为逐级增大的正阈值。前 63 个层级中，首次跨过阈值时在该层级补读一次。随后每层读一次，读到倒数第二格。若前 63 个层级均未跨阈值，则每层读一次，包括末格。
 
 给定实际观测序列，后续命令由已经观测到的前缀决定。若两组候选的真均值在这些命令处都距观测值至多 $\eta$，它们的均值彼此相差至多 $2\eta$。记首阈值为 $c>0$。当 $4\eta<c$ 时，未跨阈值的单读数通过对角项的正下界控制前缀质量。前缀三角估计把误差界写成与 $\eta$ 及「前缀质量乘偏移差」成正比的两项。阈值按几何比例增大，保证跨过阈值的格足以通过双读行列式吸收第二项。若一直读到末格，前面的总质量至多四分之一。归一化控制两张表的末格质量差，末格单读的正斜率控制偏移。对于 $4\eta\ge c$，参数域的直径给出同形的误差界。
 
-因此，一个与 $\eta$ 无关的确定性策略和一个有限常数 $C$，使共用同一带误差轨迹的两组候选满足 $|\Delta-\Delta'|\le C\eta$ 及 $\max_j|p_j-p'_j|\le C\eta$。这涵盖零格、未知边缘和偏移端点。所有命令仍在首素数窗口内。取 $\eta=0$，前面的精确读数下界排除少于 64 次的策略。固定命令的最小预算、估计各均值的试验数和相应置信度仍待确定。 [稳定恢复定理](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_noisy_scan) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/dca028d47383d2a6a22ad0d5be1d3c0a262dd6a2/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.md)
+因此，一个与 $\eta$ 无关的确定性策略和一个有限常数 $C$，使共用同一带误差轨迹的两组候选满足 $|\Delta-\Delta'|\le C\eta$ 及 $\max_j|p_j-p'_j|\le C\eta$。这涵盖零格、未知边缘和偏移端点。所有命令仍在首素数窗口内。取 $\eta=0$，前面的精确读数下界排除少于 64 次的策略。固定命令的最小预算仍待确定。 [稳定恢复定理](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_noisy_scan) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/dca028d47383d2a6a22ad0d5be1d3c0a262dd6a2/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.md)
+
+**每个命令需要多少次独立试验？** 固定制备使用的非负概率表和共同偏移。真实偏移的绝对值至多 $b=10^{-10}$。一次试验从这张表抽取一个率格，读出该格在所选命令下的校准幅值。以 $J=\log 2/\sqrt 2$ 记增益，单次幅值在 $[0,A]$ 内，可取 $A=J\sinh(\log 3)$。每个命令取 $m\ge 1$ 次独立样本，向策略提交这批样本的均值。各批也相互独立，且服从同一制备律。幅值关于所抽格的期望就是此前的模型均值。
+
+阈值策略沿每条历史都执行 64 个不同命令。给定任何先前历史，已读命令的样本结果只约束这些已读批次。下一命令尚未出现，所以先前历史和下一批事件的联合概率等于先前历史的概率乘该批事件的概率。这也覆盖零概率历史。对每一步应用双侧 Hoeffding 界，再沿实际执行的 64 步加总。只考虑偏移绝对值至多 $b$、总质量为一的非负候选表，并要求候选均值与每个读数相差至多 $\eta$。存在这类候选的偏移误差或任一格质量误差超过 $C\eta$ 的概率至多为
+$$
+128\exp\!\left(-\frac{2m\eta^2}{A^2}\right).
+$$
+
+因此给定均值容差 $\eta>0$ 和失败上界 $0<\delta<1$，每批取整数 $m\ge \frac{A^2}{2\eta^2}\log\frac{128}{\delta}$ 次试验，即可保证上述参数误差事件的概率至多为 $\delta$。这个计数假定各批共用固定制备律与共同偏移，批内与批间的试验独立。给定数值参数容差还需要一个可用的稳定常数 $C$。 [独立批次定理](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_next_mass) · [试验界](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/950e9e8b5ba2773e375b9afedd83f80ff2d51e2c/Blueprint/D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.md) · [Hoeffding](https://doi.org/10.1080/01621459.1963.10500830)
 
 **抽象截断双曲正弦模型最少需要多少次读数？** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
 
