@@ -259,18 +259,18 @@ By natural density among odd $N$, the scaled gaps $N^2G_N$ are uniformly distrib
 
 `MODEL` Send the one-turn and two-turn waist paths through the arms of a phase-locked interferometer, using their signed terminal spins from this section. They arrive at the same time with spin inner product $C=180/181$. At relative phase $\theta$, one port of a balanced recombiner clicks with probability $(1+V\cos\theta)/2$. If the arms always share an address, the bilateral rotation preserves their inner product and the signed fringe contrast is $V=C$. Drawing a pair of addresses before each exposure can change the output even when the distribution over all 64 addresses in each arm stays exactly the same.
 
-When both arms always receive the same address, we can also compare directed pointers. Use the two unit route spins $q_1,q_2$ at the start of this section. For left and right half-unit gates $l,r$, apply $Q_a=lq_a\bar r$ on both routes. Start with one pure quaternion $n=xi+yj+zk$ and read the real inner product $A_n(l,r)$ of the two pointers $Q_a n\bar Q_a$.
+When both arms always receive the same address, we can also compare directed pointers. Use the two unit route spins $q_1,q_2$ at the start of this section. Take left and right half-unit gates $l,r$, each with real part $+1/2$. Apply $Q_a=lq_a\bar r$ on both routes. Start with one pure quaternion $n=xi+yj+zk$ and read the real inner product $A_n(l,r)$ of the two pointers $Q_a n\bar Q_a$.
 
 ::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="Right-address parity and the two blind great circles of a shared gate" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}
-Let $C=(180^2-19^2)/181^2$ and let $e$ be the product of the three signs of the right address. For every real vector $n$ and every address, the reading is
+Let $\kappa=(180^2-19^2)/181^2$ and let $e$ be the product of the three signs of the right address. For every real vector $n$ and every address, the reading is
 $$
-A_n(l,r)=C\|n\|^2+(1-C)\left(\frac{y^2+z^2}{2}+e\,\frac{y^2-z^2}{2}\right).
+A_n(l,r)=\kappa\|n\|^2+(1-\kappa)\left(\frac{y^2+z^2}{2}+e\,\frac{y^2-z^2}{2}\right).
 $$
-The reading is constant across all addresses exactly when $y=z$ or $y=-z$. These planes cut out two blind great circles on the unit sphere. The mean over independent uniform left and right addresses is $C\|n\|^2+(1-C)(y^2+z^2)/2$.
+The reading is constant across all addresses exactly when $y=z$ or $y=-z$. These planes cut out two blind great circles on the unit sphere. The mean over independent uniform left and right addresses is $\kappa\|n\|^2+(1-\kappa)(y^2+z^2)/2$.
 :::
 
 ::: proof
-The inner product cancels the left rotation shared by the two pointers. Since $q_1=q_2(180+19i)/181$, the cosine of their relative rotation is $C$. Pulling the pole back by the right gate gives a squared projection onto the $i$-axis of $y^2$ for positive parity and $z^2$ for negative parity. At $n=j$ the reading therefore switches between $1$ and $C$, while at $n=i$ both address classes give $C$. The full proof is checked by the Lean kernel.
+The inner product cancels the left rotation shared by the two pointers. Since $q_1=q_2(180+19i)/181$, the cosine of their relative rotation is $\kappa$. Pulling the pole back by the right gate gives a squared projection onto the $i$-axis of $y^2$ for positive parity and $z^2$ for negative parity. At $n=j$ the reading therefore switches between $1$ and $\kappa$, while at $n=i$ both address classes give $\kappa$. The full proof is checked by the Lean kernel.
 :::
 
 At a common zero height $\gamma$, the sign at prime $p$ has mean $c_p=\cos(\gamma\log p)$ in both arms. Allow correlation between the signs at each prime and take the six pairs to be independent. Their mismatch probability $d_p$ ranges over $0\le d_p\le1-|c_p|$. The primes $2,3,5$ supply the left trigram and $7,11,13$ the right. Write $D_L,D_R$ for the sums of the three mismatch probabilities in each trigram. Exchanging the arms reverses the imaginary part of their relative quaternion, so only its scalar part survives averaging. This gives $V=C(1-D_L/2)(1-D_R/2)$. The entire phase scan can be made flat exactly when at least one trigram satisfies $\sum|c_p|\le1$. Its expected number of mismatches can then be set to two. If both preselected addresses are retained, applying the corresponding inverse gates in the arms before recombination restores $V=C$ on every exposure. An input fully dephased in the path basis still gives equal probabilities at both ports after the same operation.
