@@ -1,7 +1,6 @@
 # D.5 Ray Catalogues and Mirror Contrast
 
 [Ternary comparisons on a rectangle](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-ternary-rectangle) motivate a more general question. Given a catalogue of rays, which signs can an observer recover, and how many operations are needed? The answer depends on the catalogue, the target contrast, and the reference used for the final reading.
-
 ## D.5.1 Signed and projective comparisons of order {#mirror-ou-native-ternary-projective-reading}
 
 `MODEL` An instrument retaining only spinor rays can compare two endpoints by the projective overlap $P(U,V)=\langle U,V\rangle^2$. The ternary operation is well defined on rays since a change of any input sign can only change the overall output sign. Comparing the two ordered predictions with $C$ gives
@@ -14,7 +13,6 @@ $$
 Changing the sign of any one representative changes the signs of both $S,D$, so both readings and their difference are independent of the representatives. This ordered projective test distinguishes the completions exactly when $SD\ne0$. For example take $Q=1,A=i,B=j,C=k$. The four spinors are pairwise orthogonal, with $D=1$ and $S=0$. The completions are $k,-k$. Their signed AXIOM-Ω readings are one and zero, while both projective readings are one. Order information can therefore be lost even at full rank.
 
 On the native rectangle put $h=\sin^2a\sin^2b$. The absolute difference of the correct and reversed projective readings is $4h(1-h)$. This distinguishes the completions for every nondegenerate rectangle with strictly acute edges. At $a=b=\pi/2$ the limiting rectangle has four pairwise orthogonal vertices and the projective difference again vanishes. For two short edges the leading difference is $4a^2b^2$, giving the scale an order-sensitive reading must resolve.
-
 ## D.5.2 Which signs are missing from a catalogue of rays? {#mirror-ou-ray-gram-cycle-signs}
 
 For two labeled mirror catalogues in distinct oriented classes, the [one- and two-operation criterion](#mirror-ou-ray-ternary-depth-classification) gives the minimum operation count for a nonzero separation. The [finite congruence obstruction](#mirror-ou-ray-congruence-obstruction) addresses whether the separation can reach one.
@@ -69,7 +67,6 @@ $$
 $$
 
 this nested test separates the two specified mirrors, while every one-operation catalogue comparison has overlapping error intervals. As $\theta$ decreases to zero the ratio of the optimum one-operation gap to this two-operation gap is $\tan\theta$. The allowed synthesis depth and the instrument's absolute resolution must therefore be specified together when testing observational equivalence near native orthogonality.
-
 ## D.5.3 How much separation can one extra ternary operation give? {#mirror-ou-ray-three-step-optimum}
 
 `MODEL` Take the star catalogue with rational ray representative $h=(1+2i+3j+4k)/\sqrt{30}$ and the four coordinate rays. Each operation may take any three reproducible preparations already available, including repeated selections. Compare the final ray with an original catalogue ray. The two inputs are the catalogue and its quaternion conjugate. Count the total number of ternary operations, allowing a prepared intermediate ray to be reused in subsequent steps.
@@ -83,7 +80,6 @@ $$
 followed by comparison with $h$. Although two operations already distinguish the mirrors, the third raises the gap from about $0.427$ to about $0.960$ in this example.
 
 To check optimality, record each available state as a pair of rays, one output of the same program on each mirror. A nonzero integer quaternion represents a ray, with common coordinate factors and the overall sign removed for exact deduplication. One operation produces $26$ new state pairs beyond the original five. Enumerating pairs of new states that can coexist after two operations gives $1051$ possibilities up to storage order. For each possibility use both states with the original catalogue and scan every triple of operands for the third operation and every terminal comparator. The numbers of distinct reachable output pairs within two and three operations are $200$ and $3364$. This enumeration retains whether two intermediates can be prepared jointly within the program budget.
-
 ## D.5.4 Joint closure of the two mirror outputs {#mirror-ou-mirror-joint-reachability}
 
 `ARGUED` Allow reproducible exact inputs and any finite number of ternary operations. The joint closure of the outputs on both mirrors can then be determined. Based at the scalar ray, spinor rays form the rotation group $SO(3)$ with product and inverse realized by $[X,1,Y]$ and $[1,X,1]$. Regard the hub $h=\cos\theta+n\sin\theta$ as a spatial rotation $R$ of angle $2\theta$ about unit axis $n$. Suppose all three coordinates of $n$ are nonzero and $\theta/\pi$ is irrational. The group of output pairs attainable by the same program on the two mirrors has closure equal to the whole of $SO(3)\times SO(3)$.
@@ -98,27 +94,21 @@ $$
 where the second expression gives diagonal directions from anti-diagonal brackets. Conjugating the first pair simultaneously by the coordinate half-turns negates any two coordinates of $n$. Since its three coordinates are nonzero, these vectors span three-space. This gives the full anti-diagonal subspace, and its brackets give the full diagonal algebra. Together they span the six-dimensional Lie algebra of the product. Connectedness of the product gives the claimed closure by the closed subgroup theorem. [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
 
 For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ were rational, this rational algebraic integer would have to be an integer, proving irrationality in this example. For each positive tolerance there is a finite program with outputs close to the scalar ray and to the $i$ ray, respectively. Its projective gap against the scalar reference approaches one. The required operation count and the existence of exact unit contrast require further analysis.
-
 ## D.5.5 A rational ray with unattained unit contrast {#mirror-ou-ray-congruence-obstruction}
 
 [A rational ray with unattained unit contrast](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-ray-congruence-obstruction).
-
 ## D.5.6 Can a hub of squared norm thirty attain unit contrast? {#mirror-ou-norm30-mod-four}
 
 [Can a hub of squared norm thirty attain unit contrast?](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-norm30-mod-four).
-
 ## D.5.7 Which integer hubs can only approach unit contrast? {#mirror-integer-hub-height}
 
 [Which integer hubs can only approach unit contrast?](ch03-s04-norm-thirty-ray-contrast.md#hub-integer-hub-height).
-
 ## D.5.8 What does it cost to distinguish mirrors on a shrinking arc? {#mirror-shrinking-arc-cost}
 
 [What does it cost to distinguish mirrors on a shrinking arc?](ch03-s04-norm-thirty-ray-contrast.md#hub-shrinking-arc-cost).
-
 ## D.5.9 Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity? {#mirror-finite-unit-contrast}
 
 [Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity?](ch03-s04-norm-thirty-ray-contrast.md#hub-finite-unit-contrast).
-
 ## D.5.10 How much contrast survives a paired-zero readout of a perfect geometric test? {#mirror-ou-ray-rh-binary-transport}
 
 `MODEL` Let the ordered spinor comparison first generate a classical bit $X$, with click probabilities $P_+,P_-$ on the mirrors. Use the same gain $g>0$ to convert this bit to a clock lag $gX$, then independently draw a signed ordinate $\Gamma$ from the full centered Poisson spectrum. Let the probe click, $Y=1$, with probability $(1-\cos(gX\Gamma))/2$. Observing only this probe gives
@@ -150,7 +140,15 @@ M_B\sim\frac{\log(1/\alpha)}{64g^2 V_B}\,p^6 .
 $$
 
 If the powered test above is run first, using $O(\log p)$ ternary operations with reusable preparations, then $\Delta\to1$ and the full-band click probability tends to $(1-F_\eta(g))/2>0$. A uniformly bounded number of independent readings suffices as $p$ grows. The same holds for a bounded spectrum satisfying $F_B(g)<1$. This calculation assumes an instrument with the stated gain and prediction-dependent bias. It counts independent readings. Elapsed time also depends on preparation, calibration, and the duration of each reading.
+### Can a coarse scale retain a height threshold? {#ou-gate-spread-rounded-grid}
 
+`MODEL / ARGUED` To recover an individual height from a ray reading, sample a positive zeta zero ordinate uniformly among occurrences, counting multiplicity, in the six-prime Gaussian ray experiment. Write $U=\gamma/n$ at integer cutoff $n$, and measure the bin $\lfloor(S_b(\gamma)-D_n)/h_n\rfloor$. At cutoff $n$ the risk is the minimum expected squared error for predicting $U$ given the bin. The predictor knows the cutoff, the multiplicity-weighted catalogue, the width and the applicable offset law, and also observes the realized offset in the experiments that record it. The width $h_n$ tends to zero and $nh_n$ tends to infinity. With known origin $D_n=0$, the least possible limiting mean-square risk for recovering $U$, over such grids, is $1/12-24025/829952$. The largest is $1/12$. Both occur with $h_n\sim1/(5\sqrt n)$. [Gaussian spread and six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-gate-selected-projective-spread)
+
+`ARGUED` On each fixed high tail $U\ge\varepsilon>0$, the middle and high spreads satisfy $S_g=\ell_g-a_g/(nU)+O_\varepsilon(n^{-2})$ with $(\ell_m,a_m)=(4/125,22/125)$ and $(\ell_h,a_h)=(1/5,2/5)$. An edge at $\ell_g-d/n$ splits the asymptotically uniform group at $r_g=a_g/d$ when $d>a_g$. Each group occupies at most two adjacent bins on this tail. All intervening edges are far away on the $1/n$ scale. A split at $r$ reduces the within-group variance by $r(1-r)/4$. For origin zero, two surviving splits must have $r_m=11r_h/4$ because $25\ell_m=4\ell_h$ and $nh_n\to\infty$. Maximizing their gains with weights $26/64,6/64$ gives $r_h=310/1621$. The even spread $1/(1+4\gamma^2)$ occupies bin zero on the high tail. The discarded low tail has limiting mass $\varepsilon$, which can tend to zero. [Attaining grids and catalogue-level risk](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344638181)
+
+`ARGUED` Allow the common origin to move. For $K_n=25\lfloor\sqrt n/25\rfloor$ choose $h_n=(\ell_h-a_h/(nr_h))/K_n$ for large $n$ and the optimal $r_h$ above. Moving the origin from zero to $1/n^2$ leaves the two nonzero groups' limiting cuts in place and splits the even group at $U\to1/2$. Its gain is $1/32$, giving the sharp least limiting risk over all known deterministic origins and coarse widths. Indeed, a surviving even split forces the nearest edge to zero to lie at $c/n^2+o(n^{-2})$, $c>1/4$, along the chosen subsequence. It preserves the nonzero groups' threshold ratio when both split. The best pair of groups alone gains at most $58/(64\cdot16)$, which all three splits can exceed. If instead an independent uniform offset of half-width $a_n$ is drawn about any prescribed center and $na_n\to\infty$, the risk tends to $1/12$, even with the realized offset recorded. On the high tail, the probability that an edge separates a spread from its limiting atom is $O_\varepsilon((nh_n)^{-1}+(na_n)^{-1})$. [Sharp error with a moving origin and the law at scale $1/n$](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344889876)
+
+`MODEL / ARGUED` Bin frequencies alone can hide different joint height laws. Keep the tuned width, displace its origin by $v/n$, and withhold $v$. Write $v(r)=a_h/r_h-a_h/r$ using the optimal $r_h$ above. Compare fixed $v(1/2)$ with a draw from the known equal mixture of $v(1/3)$ and $v(2/3)$, independent of the sampled zero. In both models the high group uses its two bins equally in the limit, and each of the other groups uses a single common bin. The total variation distance between the two integer-bin laws tends to zero. Their limiting height risks are $119/1536$ and $17/216$. In the second model recording the displacement reduces the limiting risk to $5/64$. [Conditional means given the bin and the recorded-offset gain](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345237780)
 ## D.5.11 Exact unit contrast at the native tetrahedral hub {#mirror-ou-ray-native-joint-subgroup}
 
 `ARGUED` The native hub $H=(1+i+j+k)/2$ permits an exact description of every output pair. In the ray group write $K=\{1,i,j,k\}$, identifying overall signs. This is the Klein four-group. The tetrahedral rotation group is $G=K\rtimes\langle H\rangle$, with cyclic quotient $G/K$ of order three. Each seed pair has inverse components in this quotient, so all output pairs lie in
@@ -162,7 +160,6 @@ $$
 Conversely the seeds contain the diagonal pairs $(v,v)$ for $v\in K$. Conjugation by $(H,H^{-1})$ gives $(\sigma v,\sigma^{-1}v)$, where $\sigma$ cycles the three nonidentity elements. The latter subgroup meets the diagonal only at the identity since $\sigma v=\sigma^{-1}v$ requires $\sigma^2v=v$. Both lie in the abelian group $K\times K$, so they generate all $16$ pairs. Multiplying by the three powers of the hub pair gives all $48$ pairs in the displayed set. Each mirror separately has $12$ reachable outputs. The quotient condition specifies exactly which can be reached together by the same program.
 
 `CERT` Starting at the same input $1$, the §38.18 addresses $(1,6,15,10,42)$ applied individually prepare the rays $1,i,j,k,H$, respectively. Exact quaternion traversal from these labeled rays and their mirrors gives the stated $48$ pairs. In particular every pair in $K\times K$ is exactly reachable and a scalar reference can separate outcomes one and zero.
-
 ## D.5.12 Which four-dimensional ray catalogues require the second operation? {#mirror-ou-ray-ternary-depth-classification}
 
 `ARGUED` Fix a finite labeled set of rays and collapse repeated rays to single vertices. Compare this catalogue with its specified mirror by applying ternary operations to available preparations and testing the output against an original ray. If the span is four-dimensional and the mirrors belong to different oriented classes, one operation suffices except for **one hub incident to three or four mutually orthogonal leaves**. This exceptional shape requires exactly two operations. Incidence here means nonzero real inner product.
@@ -174,7 +171,6 @@ Choose distinct edge planes. They meet in a line $L$ and span a three-space $E$.
 Group rays other than $L$ by the plane they span with $L$. Rays in different groups must be orthogonal, since an edge between them would span a plane containing $L$ and the groups would coincide. Full rank gives at least two groups, so connectedness requires $L$ itself to be a catalogue ray. If a group contained two distinct rays, they would span its entire plane including $L$. All other groups would then be orthogonal to $L$, contradicting connectedness. Thus every group is a single leaf nonorthogonal to $L$. Full rank requires three or four such leaves. Send any three to $1,i,j$ by an orientation-preserving map. The hub has nonzero components along these three directions. Full rank or its nonzero overlap with a fourth leaf gives a nonzero fourth component. The preceding two-operation conjugation test therefore has a positive separation. An oriented orthogonal change of four-dimensional coordinates acts by left and right unit rotors, preserving the heap and the projective readings.
 
 `CERT` For a finite replay take all $12$ Hurwitz unit rays, four coordinate axes and eight half-integral units modulo overall sign. Among all their spanning subsets, $3410$ admit a one-operation test, $120$ require two operations, and $3$ are properly congruent to their mirrors.
-
 ## D.5.13 Can a paired-zero projection read a mirror sign? {#mirror-ou-ray-rh-biased-comparison}
 
 `MODEL` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use this chapter's full, zero-centered signed Poisson spectrum, $F_\eta(t)=\mathbb E\cos(t\Gamma)$. On the star catalogue suppose an interface directly converts the ordered projective reading's displacement from the mean of the two predictions into a signed lag. With gain $g>0$ the mirrors give opposite lags $\pm\lambda$, where $\lambda=8g|wxyz|$. Pairing the zeros makes $F_\eta$ even, so this spectral reading at zero bias agrees exactly on the two signs.
@@ -213,6 +209,68 @@ $$
 N^2|m/N-p_*|=\frac{|N^2-7j^2|}{2\sqrt7\,|1+\sqrt7 j/N|},\qquad |\Phi'_1(p_*)|=\frac{7\sqrt7\pi}{16}.
 $$
 On any subsequence with bounded $N^2e_N$ the optimizing fractions must tend to $p_*$. The numerator is at least two, giving the lower bound. For $N+j\sqrt7=(3+\sqrt7)(8+3\sqrt7)^k$ the norm stays two, both coefficients are odd, and $j/N\to1/\sqrt7$. These switches attain the limiting bound. `CERT` Switching after $31$ of $45$ ticks gives an error of approximately $0.000339485$ radians. The quadratic rate describes an optimal subsequence of tick counts.
+
+<a id="mirror-arc-octant-equal-clock-phase-interval"></a>
+
+**How much geometric phase can vary at fixed clock share in the spherical octant?** `MODEL` Fix endpoints $e_1,e_2$ in the closed spherical octant of *Quantum Geometry* §30.7. Extend the median pivot of §30.10 to any unit vector $w=(x,y,z)$ with nonnegative components. Follow the short great-circle arcs $e_1\to w\to e_2$ and return along the direct arc. The comparator records $\det G(e_1,w,e_2)=z^2$ and the model's floor clock share $1-z^2$. Converting that share to seconds on a carried clock requires a spacetime metric and a traversal schedule. [Octant definition](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [Median-pivot experiment](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+`ARGUED` Let $\Omega$ be the oriented solid angle of the loop, $t=\tan(|\Omega|/2)$ and $r=\sqrt{1-z^2}$. The spherical triangle formula gives $t=z/(1+x+y)$. The numerator is the absolute determinant of the three vertices, and the denominator is one plus the sum of their pairwise dot products. At fixed $0<z<1$ the attainable interval is
+
+$$
+\frac{z}{1+\sqrt2\,r}\ \le\ t\ \le\ \frac{z}{1+r}.
+$$
+
+Since $x^2+y^2=r^2$, the sum $x+y$ runs continuously through $[r,\sqrt2\,r]$ on the quarter-circle. The median $x=y$ minimizes the phase magnitude and the boundary $xy=0$ maximizes it. Conversely, $z,t$ determine the sum $s=x+y=z/t-1$ and the product $xy=(s^2-r^2)/2$. Thus these two readings recover the pivot up to exchanging $x$ and $y$.
+
+The [ordered three-projector trace](appendix-a-native-transverse-probe-resolution.md#ou-octant-ordered-trace-experiment) gives the dark-port probabilities for these two routes at equal clock share.
+
+<a id="mirror-arc-octant-recover-two-leg-lengths"></a>
+
+**Which route can a clock and an interferometer identify together?** `MODEL` In the [octant pivot experiment](#mirror-arc-octant-equal-clock-phase-interval), travel from $e_1$ via $w=(x,y,z)$ to $e_2$. The two angular leg lengths are $a=\arccos x$ and $b=\arccos y$. Prescribe a known constant angular speed $\omega>0$ on both legs, with no holds en route or at either endpoint. The laboratory clock yields the total angle $\ell=\omega T=a+b$. A separate calibrated experiment with the loop and its reverse gives dark-port probability $P=\sin^2(\Omega/2)$.
+
+`ARGUED` For a pivot off the floor, $z>0$, these two numbers recover the unordered pair $\{a,b\}$. Set
+
+$$
+A=\cos(\ell/2),\qquad B=\cos((a-b)/2),\qquad K=\sqrt{2(1-P)}.
+$$
+
+Since $z^2=1-x^2-y^2$ and $\tan(|\Omega|/2)=z/(1+x+y)$, we have $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$. For $z>0$ we have $\sin a\sin b>\cos a\cos b$, so $\ell>\pi/2$ and $K-2A=(1-2A^2)/(A+B)>0$. Thus $B=(1-KA)/(K-2A)$ and the lengths are $\ell/2\pm\arccos B$. Exchanging $x$ and $y$ gives the same clock and fringe readings. Recording the waypoint time $a/\omega$ also fixes the order. When $z=0$, every floor pivot gives $\ell=\pi/2$ and $P=0$. These two endpoint readings cannot locate a mark along the same direct arc traversed at constant speed.
+
+<a id="mirror-arc-first-rational-same-duration-pair"></a>
+
+**What is the first pair of different rational octant paths with the same endpoints, fixed speed and elapsed time?** `MODEL` In the [octant clock experiment](#mirror-arc-octant-recover-two-leg-lengths), use rational unit pivots $w=(x,y,z)$ with $z>0$ and identify shapes that exchange $x$ and $y$. Allow arbitrary rational preparations with no waiting on either leg. Measure the height of a pair by the larger of the least common denominators of its two pivots.
+
+`ARGUED` The total angle $\ell$ gives $H=-\cos\ell>0$, satisfying $H^2+2xyH-z^2=0$. Subtract the equations for two rational pivots with the same $H$. If their products $xy$ differ, then $H$ is rational. If the products agree, their values of $z$ and $x^2+y^2$ also agree, fixing the unordered pair $\{x,y\}$. Thus different shapes can coincide only at rational $H$.
+
+`CERT` The first coincidence has pair height $147$. The pivots are $(2,2,1)/3$ and $(22,142,31)/147$. Both have $H=1/9$, so the prescribed common angular speed gives exactly equal elapsed times. With matched dynamical phases in the forward and reverse loops, $\tan(|\Omega|/2)$ takes the respective values $1/7$ and $31/311$, giving dark-port probabilities $1/50$ and $961/97682$.
+
+`CERT` An integer enumeration certifies the lower bound. Loop over $1\le d\le147$, $0\le i<d$ and $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$. Keep $d^2-i^2-j^2=k^2$ only for positive integer $k$ with $\gcd(i,j,k,d)=1$. This gives all $2279$ off-floor rational pivots up to coordinate exchange in the stated range. Test whether $(ij)^2+(kd)^2$ is a perfect square $m^2$. Exactly $85$ rows pass and have rational $H$. Group these by the reduced fraction $(m-ij)/d^2$. The sole group with more than one row consists of the displayed pair with $H=1/9$. This finite check includes every smaller denominator.
+
+`CERT` From the repository root, run `python3 books/omega-unification/replay/rational-octant-clock.py` to reproduce the enumeration. The program visits every pivot of least denominator at most 147, tests rationality of $H$ with integer squares and groups the results by reduced fractions. For each route in the sole matching pair it prints the half-solid-angle tangent and dark-port probability. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/72b151e25c7bfb763ea415c13cc71625b42df175/books/omega-unification/replay/rational-octant-clock.py)
+
+<a id="mirror-arc-rational-isochrone-phase-reference"></a>
+
+**How much readout amplitude should the reference receive when the phase origin is unknown?** `MODEL` Use the [isochronous pivots of denominators $3$ and $147$](#mirror-arc-first-rational-same-duration-pair). Choose the common loop orientation so that both fringe phases $\Omega_1,\Omega_2$ are positive. Take quadratures of a reference loop of known zero geometric phase and of the route to be identified, using the same phase origin. Subtract the DC terms and represent the cosine and sine readings in each pair by one complex number. For calibrated reference and target amplitudes $r,s>0$, the joint noiseless data are $e^{i\beta}(r,s e^{i\Omega_j})$. The unknown offset $\beta$ is shared within a reference–target observation. Bound the measurement error by $\eta$ in the Euclidean norm on $\mathbb C^2$.
+
+`ARGUED` Put $z_j=e^{i\Omega_j}$. Substituting the half-angle tangents $1/7,31/311$ in $z=(1-t^2+2it)/(1+t^2)$ gives $|z_1-z_2|=94/1105$ and $\cos((\Omega_1-\Omega_2)/2)=1104/1105$. Each candidate permits every $\beta$. The shortest distance $D$ between their two data orbits satisfies
+
+$$
+D^2=2(r^2+s^2)-2\left|r^2+s^2 z_1\overline{z_2}\right|.
+$$
+
+In the squared distance, the cross term is the real part of the inner product times a free phase, so it can attain the magnitude of the inner product. For fixed $r^2+s^2$, the squared magnitude equals $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$. The unique optimal balance is therefore $r=s$. In units with $r^2+s^2=2$, this gives $D=2/\sqrt{1105}$. At the optimal balance, identification for every admissible offset and error is guaranteed exactly when $\eta<1/\sqrt{1105}$. At equality the midpoint of a closest pair fits both routes. With the reference turned off, $r=0$, the two data circles coincide.
+
+- <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a> [At the first rational clock coincidence, are there only two fringe probabilities?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-fixed-clock-elliptic-density)
+- <a id="mirror-arc-octant-clock-inert-height"></a> [Which rational preparations can the total angular length alone exclude?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-inert-height)
+- <a id="mirror-arc-octant-rational-clock-farey-density"></a> [Rational octant preparation can approximate every clock setting. How frequent are exact hits when denominators are counted?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-rational-clock-farey-density)
+
+- <a id="mirror-arc-two-rational-isochrones-read-primes"></a> [Which prime signal can port counts read by switching only between two exactly isochronous rational paths?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-two-rational-isochrones-read-primes)
+- <a id="mirror-arc-octant-swap-shutter-time"></a> [If the total clock and fringe leave the leg order ambiguous, when should a single position snapshot be taken?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-swap-shutter-time)
+
+<a id="mirror-arc-octant-forbidden-clock-approximation"></a> [At bounded preparation height, how closely can the forbidden clock reading one third be approximated?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-forbidden-clock-approximation) · <a id="mirror-arc-octant-boundary-clock-denominators"></a> [Which primes can be exact clock denominators when the pivot lies on an octant boundary?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-boundary-clock-denominators) · <a id="mirror-arc-octant-boundary-clock-zero-poles"></a> [How can a count of rational boundary clock readings register Riemann zeros in its discrepancy?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-boundary-clock-zero-poles) · <a id="mirror-arc-octant-two-sided-first-zero-bound"></a> [How far does the first conjugate zero pair force the boundary clock count to fluctuate on each side of its line?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-two-sided-first-zero-bound) · <a id="mirror-arc-octant-window-zero-budget"></a> [Which zero frequencies of the rational clock inventory survive an observer's finite scale window?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-window-zero-budget)
+<a id="mirror-arc-octant-optimal-one-frequency-window"></a> [To erase just one specified zero frequency, how far across phase must a positive memory window extend?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-optimal-one-frequency-window) · <a id="mirror-arc-octant-two-endpoint-clocks"></a> [Can a second destination identify the pivot from elapsed time alone?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-two-endpoint-clocks) · <a id="mirror-arc-octant-self-calibrating-clock-triad"></a> [How many journeys determine the pivot when the angular speed also needs calibration?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-self-calibrating-clock-triad) · <a id="mirror-arc-octant-best-clock-pair"></a> [If only two of the three journeys can be timed precisely, which pair resolves nearby pivots best?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-best-clock-pair) · <a id="mirror-arc-octant-clock-handedness"></a> [Can a gate sweep distinguish a mirror when the starting tick is unknown?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-handedness)
+<a id="mirror-arc-octant-unknown-common-offset"></a> [Can one direct run calibrate a common timing delay as well?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-unknown-common-offset) · <a id="mirror-arc-native-octahedron-clock-field"></a> [If all twelve orthogonal arcs give the same duration, which local clock fields can the observation exclude?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-native-octahedron-clock-field) · <a id="mirror-arc-octahedron-cubic-clock-kernel"></a> [Which cubic clock fields escape all twelve native orthogonal arcs?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octahedron-cubic-clock-kernel) · <a id="mirror-arc-klein-clock-order-crossings"></a> [How many pairs of clock readings must meet along a loop with reversed endpoint labels?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-klein-clock-order-crossings) · <a id="mirror-arc-all-orthogonal-clock-triads"></a> [How much can a local clock vary if one orthogonal step and two orthogonal steps have equal budgets?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-all-orthogonal-clock-triads)
+<a id="mirror-arc-polar-clocks-eleven-readings"></a> [If the clock can travel only between antipodal poles, how many pole settings reveal a nonuniform field?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-polar-clocks-eleven-readings) · <a id="mirror-arc-octant-angular-clock-hecke"></a> [When the same rational clocks are weighted by direction, which Riemann frequencies can survive?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-clock-hecke) · <a id="mirror-arc-octant-angular-first-zero"></a> [Does the four-angle channel retain the first pair of Riemann zeros?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-angular-first-zero) · <a id="mirror-arc-octant-positive-angular-first-null"></a> [Can every direction keep at least one percent weight while the first pair of poles disappears?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-positive-angular-first-null) · <a id="mirror-arc-positive-angular-first-zero-alignment"></a><a id="mirror-arc-positive-angular-frames-from-two-residues"></a><a id="mirror-arc-octant-positive-angular-two-nulls"></a> [Rotated frames and angular prime clocks](appendix-a-native-transverse-probe-resolution.md#mirror-arc-positive-angular-first-zero-alignment) · <a id="mirror-arc-octant-all-frame-holonomy"></a><a id="mirror-arc-directional-quarter-clock-blindness"></a><a id="mirror-arc-orthogonal-clock-synchronization-drift"></a><a id="mirror-arc-directional-clock-minimum-angular-degree"></a><a id="mirror-arc-directional-short-arc-noise"></a><a id="mirror-arc-riemannian-quarter-clock-rigidity"></a><a id="mirror-arc-bounded-charge-phase-readout"></a><a id="mirror-arc-directional-adaptive-rational-arc"></a><a id="mirror-arc-orthogonal-light-conformal-clock-rates"></a> [Directional clocks on orthogonal paths and observation precision](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-all-frame-holonomy) · <a id="mirror-arc-antipodal-heat-bridge-observer-window"></a><a id="mirror-arc-heat-bridge-hopf-window-moments"></a><a id="mirror-arc-heat-bridge-rational-window-numbers"></a><a id="mirror-arc-heat-bridge-linear-sum-condition"></a><a id="mirror-arc-heat-bridge-tilted-endpoint-window"></a><a id="mirror-arc-heat-bridge-mesh-clock-and-length"></a> [Observation windows and path length on the antipodal heat bridge](appendix-g-fixed-clock-shutters.md#mirror-arc-antipodal-heat-bridge-observer-window) · <a id="mirror-arc-optical-lapse-null-curvature-support"></a><a id="mirror-arc-prime-rotor-hidden-lapse-variance"></a><a id="mirror-arc-octant-pulse-cycle-consistency"></a><a id="mirror-arc-two-prime-gate-zero-spectrum-angular-width"></a><a id="mirror-arc-prime-five-short-clock-arc"></a><a id="mirror-arc-prime-orbit-origin-residue"></a><a id="mirror-arc-prime-gate-orthogonal-gap-density"></a> [Clock calibration and angular readouts for native gates](appendix-g-native-clock-angles.md#mirror-arc-optical-lapse-null-curvature-support) · [Fixed shutters and observations of antipodal heat bridges](appendix-g-fixed-clock-shutters.md) · <a id="mirror-arc-heat-bridge-hopf-equator-charge"></a> [With the midpoint and its azimuth fixed on the equator, how much spinor coherence survives the passage from pole to equator and equator to opposite pole?](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-hopf-equator-charge) · <a id="mirror-arc-klein-heat-loop-orientation-window"></a> [Can an observer distinguish odd from even glide parity on paths conditioned to close at a prescribed time?](appendix-g-fixed-clock-shutters.md#mirror-arc-klein-heat-loop-orientation-window) · <a id="mirror-arc-klein-orientation-two-clock-inverse"></a> [Can two observers recover the stripe dimensions and their relative position by reading only the orientation of returning frames at prescribed times?](appendix-g-fixed-clock-shutters.md#mirror-arc-klein-orientation-two-clock-inverse) · <a id="mirror-arc-heat-bridge-two-observer-cuts"></a> [If two octant azimuth windows open successively on one path, is the second cut equivalent to an independent draw?](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-two-observer-cuts) · <a id="mirror-arc-heat-bridge-hopf-random-variance"></a> [Once the equatorial midpoint is fixed, can one variance describe the phase noise on both legs?](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-hopf-random-variance) · <a id="mirror-arc-dyadic-central-observer-node-readout"></a> [Which value enters the middle elementary symmetric sum?](appendix-g-native-clock-angles.md#mirror-arc-dyadic-central-observer-node-readout) · <a id="mirror-arc-heat-bridge-hopf-zero-four-azimuths"></a> [If a zero fixes the equatorial midpoint azimuth, which prime signal survives four observation directions separated by right angles?](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-hopf-zero-four-azimuths) · <a id="mirror-arc-prime-rotor-two-window-phase-inverse"></a> [Can a scan of the second window recover the angle traversed between two observations?](appendix-g-fixed-clock-shutters.md#mirror-arc-prime-rotor-two-window-phase-inverse) · <a id="mirror-arc-prime-zero-scan-window-overlap"></a> [When conjugate zero ordinates set the rotation of the second window, what prime signal do two cuts detect?](appendix-g-fixed-clock-shutters.md#mirror-arc-prime-zero-scan-window-overlap) · <a id="mirror-arc-heat-bridge-two-quarter-windows-replay"></a> [At finite time, how many paths do two identical quarter-azimuth windows pass together?](appendix-g-fixed-clock-shutters.md#mirror-arc-heat-bridge-two-quarter-windows-replay) · <a id="mirror-arc-one-prime-two-origin-path-law"></a> [Can conjugate zeros resolve the sign of a path turn using powers of a single prime $p$?](appendix-g-fixed-clock-shutters.md#mirror-arc-one-prime-two-origin-path-law) · <a id="mirror-arc-prime-aperture-connected-maximum"></a> [Which angular window reveals the largest prime-power signal at a prescribed throughput?](appendix-g-fixed-clock-shutters.md#mirror-arc-prime-aperture-connected-maximum) · <a id="mirror-arc-klein-octant-two-channel-minimality"></a> [Can one scalar phase represent both the transverse Klein cycle and oriented Berry transport on the octant?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-klein-octant-two-channel-minimality) · <a id="mirror-arc-octant-attention-li-positive-readout"></a> [Which arm carries the self-referential phase offset when two orthogonal routes meet?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-attention-li-positive-readout) · <a id="mirror-arc-octant-register-rotation-obstruction"></a> [Can an observer accept the same half of the gates after a one-third turn of the octant?](appendix-g-octant-gate-area.md#mirror-arc-octant-register-rotation-obstruction) · <a id="mirror-arc-interleaved-octant-gate-domain"></a> [What does an integer gate read on two mirror cells?](appendix-g-octant-gate-area.md#mirror-arc-interleaved-octant-gate-domain) · <a id="mirror-arc-octant-three-view-joint-law"></a> [How many integer gate readings must be recorded from three views of the same address?](appendix-g-octant-gate-area.md#mirror-arc-octant-three-view-joint-law) · <a id="mirror-arc-octant-address-integer-landau"></a> [How fast do integer-admissible paths grow with depth?](appendix-g-octant-gate-area.md#mirror-arc-octant-address-integer-landau) · <a id="mirror-arc-octant-area-weighted-landau-boundary"></a> [After the local level resets, how long does the parent-space Berry area remain visible?](appendix-g-octant-gate-area.md#mirror-arc-octant-area-weighted-landau-boundary) · <a id="mirror-arc-parent-berry-swapped-central-corner-blocks"></a> [Which observations retain the order of a corner block and a central block?](appendix-g-octant-gate-area.md#mirror-arc-parent-berry-swapped-central-corner-blocks) · <a id="mirror-arc-pell-landau-octant-spin-root"></a> [What can the counter record when reflux returns to the starting scale?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-pell-landau-octant-spin-root) · <a id="mirror-arc-gate-round-address-Landau"></a> [How much of the original sphere do the executable gate histories occupy?](appendix-g-octant-gate-area.md#mirror-arc-gate-round-address-Landau) · <a id="mirror-arc-octant-reversed-loop-average"></a> [What can the detector recover by tracing the same cell boundary in both directions?](appendix-g-octant-gate-area.md#mirror-arc-octant-reversed-loop-average) · <a id="mirror-arc-parent-berry-alternating-block-poles"></a> [How far can the convergence boundary move when only the frequency of switching gates changes?](appendix-g-octant-gate-area.md#mirror-arc-parent-berry-alternating-block-poles) · <a id="mirror-arc-prime-corner-berry-two-shifts"></a> [What prime-power signal changes when the same corner loop is reversed?](appendix-g-octant-gate-area.md#mirror-arc-prime-corner-berry-two-shifts) · <a id="mirror-arc-octant-four-label-opposite-berry-loops"></a> [Which detector labels distinguish forward and reverse traversal of the same corner boundary?](appendix-g-octant-gate-area.md#mirror-arc-octant-four-label-opposite-berry-loops) · <a id="mirror-arc-octant-throat-address-reset"></a> [Can level three of one frame become level zero of the next?](appendix-g-octant-gate-area.md#mirror-arc-octant-throat-address-reset) · <a id="mirror-arc-octant-sphere-gate-lifetime"></a> [Sample one uniform direction on the root octant and follow its address. How long does the integer gate take to reject for the first time?](appendix-g-octant-gate-area.md#mirror-arc-octant-sphere-gate-lifetime) · <a id="mirror-arc-admissible-octant-area-stopping-moments"></a> [With parent-sphere area sampling, how many frames elapse before the first integer gate fails?](appendix-g-octant-gate-area.md#mirror-arc-admissible-octant-area-stopping-moments) · <a id="mirror-arc-spherical-gate-tail-coefficient"></a> [Which spherical vertices contribute the leading probability of a long accepted history?](appendix-g-octant-gate-area.md#mirror-arc-spherical-gate-tail-coefficient) · <a id="mirror-arc-conditioned-direction-atoms"></a> [What does a detector see when it records only directions that still pass the gates?](appendix-g-octant-gate-area.md#mirror-arc-conditioned-direction-atoms) · <a id="mirror-arc-gate-tail-prime-power-window-error"></a> [When the stopping tail is sampled at prime-power depths, is the geometric approximation precise enough for the prime-counting error bound?](appendix-g-octant-gate-area.md#mirror-arc-gate-tail-prime-power-window-error)
 
 <a id="mirror-s-arc-rational-clock-split"></a>
 
@@ -304,346 +362,577 @@ On any subsequence with bounded $N^2e_N$ the optimizing fractions must tend to $
 
 <a id="mirror-s-arc-observer-window-lune"></a>
 
-**Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?** `MODEL` At $\nu=1/2$ the [rational budget](#mirror-s-arc-rational-equatorial-budget) gives the unit vector $u=(3/5,4/5)$. Use the line spanned by a unit vector $m$ as a Euclidean memory window and record the squared projection $|\langle u,m\rangle|^2$ and the squared orthogonal remainder. The window $m=(1,0)$ gives $(9/25,16/25)$, while $m=(4/5,3/5)$ gives $(576/625,49/625)$. Both pairs sum to one. Rotating this readout leaves the proper time of the same worldline unchanged. A clock interpretation of the projection calls for a physical calibration such as the preceding protocol.
-
-`ARGUED` In a separate angular experiment, take the north pole $p$ of the unit Bloch sphere and equatorial points $a=(1,0,0)$ and $b=(\cos\phi,\sin\phi,0)$. For $-\pi<\phi<\pi$ their real Gram determinant is $\sin^2\phi$. With $P_s=(I+s\cdot\sigma)/2$, the ordered Bargmann product $\operatorname{tr}(P_pP_aP_b)=(1+\cos\phi+i\sin\phi)/4$ has argument $\phi/2$. Travel north to south on the meridian through $a$ and return north through $b$. The oriented solid angle of this two-meridian lune is $2\phi$, giving Berry phase $-\phi$ modulo $2\pi$ for adiabatic transport of the positive eigenstate aligned with its field. At $\phi=\pm\pi/2$ both real Gram determinants equal one, yet the two oriented lune phases have opposite signs. The Bargmann product above compares three projectors, while the closed lune follows two meridians through distinct equatorial points. [Berry's original paper](https://doi.org/10.1098/rspa.1984.0023)
+[Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
 
 <a id="mirror-s-arc-lune-gram-width"></a>
 
-**Can the real Gram determinant and handedness still leave the width of a lune ambiguous?** `MODEL / ARGUED` For the [two-meridian lune](#mirror-s-arc-observer-window-lune) take the north pole $p=(0,0,1)$ and the two equatorial marks $a=(1,0,0)$ and $b=(\cos\phi,\sin\phi,0)$. The real Gram determinant of these three vectors is $g=\sin^2\phi$. Even with the handedness $\chi=\operatorname{sgn}[p\cdot(a\times b)]$, two widths remain for $0<g<1$. Retaining the signed entry $c=a\cdot b$ of the real Gram matrix gives the principal angle $\phi=\operatorname{atan2}(\chi\sqrt g,c)$ and oriented solid angle $2\phi$. With $P_s=(I+s\cdot\sigma)/2$, the four-point Bargmann product in the order $p,a,-p,b$ is $\operatorname{tr}(P_pP_aP_{-p}P_b)=(\cos\phi+i\sin\phi)/4$. A three-point trace containing both poles vanishes by cyclicity and $P_pP_{-p}=0$. The phase of this four-point trace is $+\phi$. Adiabatic transport of the positive eigenstate along the oriented loop gives Berry phase $-\phi\bmod 2\pi$. [Berry’s adiabatic geometric phase](https://doi.org/10.1098/rspa.1984.0023)
-
-`CERT` Choose $b_\pm=(\pm3/5,4/5,0)$. Both have $g=16/25$ and positive handedness, with widths $\arctan(4/3)$ and $\pi-\arctan(4/3)$. If the equatorial marker can be prepared in its pure state $P_{b_\pm}$, a single binary measurement setting along $a$ gives a $P_a$ click probability of $4/5$ or $1/5$. An absolute probability error bound $e<3/10$ separates the hypotheses for every allowed error. At $e=3/10$ the reported probability $1/2$ is compatible with both.
-
-Suppose the unknown marker is chosen once with equal priors and supplied in $N$ identical pure-state copies. Their single-copy squared overlap is $\operatorname{tr}(P_{b_+}P_{b_-})=16/25$. With arbitrary measurements, diagonalizing the equally weighted density-matrix difference on the span of the two product states gives minimum average error $[1-\sqrt{1-(16/25)^N}]/2$. The error is about $0.011119$ for $N=7$ and $0.007087$ for $N=8$, so eight copies first reach a $1\%$ error target. Measuring the fixed $a$ axis on every copy and taking a majority vote with fair tie breaking gives the upper binomial tail at individual error probability $1/5$, plus half the tie probability. The error is about $0.011654$ for $N=11,12$ and first falls below $0.01$ at $N=13$. These budgets concern identification from the equatorial marker states. [Acín et al., multiple-copy pure-state discrimination](https://doi.org/10.1103/PhysRevA.71.032338)
-
-For two equal-amplitude arms coupled to normalized marker states $m_1,m_2$, put $d=\langle m_1|m_2\rangle$ and include a tunable reference in the relative phase $\Delta$. A balanced recombiner gives port probabilities $(1\pm\operatorname{Re}(d e^{i\Delta}))/2$. Ignoring orthogonal markers gives half the counts at either port. Identical markers permit a full fringe scan. Removing the final recombiner makes the detectors read the separate arm populations, also one half each at balanced input. Choosing a readout basis, recording an arm and selecting the first executable gate in a classical rule list are independently specifiable operations. [Experimental realization of Wheeler's delayed choice](https://arxiv.org/abs/quant-ph/0610241)
+[Can the real Gram determinant and handedness still leave the width of a lune ambiguous?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
 
 <a id="ou-memory-lune-assisted-fringes"></a>
 
-**Can the lune phase be read using only the markers inside the memory window?** `MODEL` Give the two arms of the [lune interferometer](#mirror-s-arc-observer-window-lune) equal clock budgets and equal amplitudes. Prepare a normalized pure marker $\psi_j$ on path $j=0,1$, shared between a measurable memory $M$ and an inaccessible environment $E$, both finite dimensional. Scanning the reference phase directly gives visibility $V_0=|\langle\psi_0|\psi_1\rangle|$. In a path discrimination experiment with equal priors, the best single-copy guess using the entire marker succeeds with probability $(1+\sqrt{1-V_0^2})/2$. Measuring the sign of the difference of the marker projections attains it. [Frozen identity for pure-marker overlap and distinguishability](lean:D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity) · [Watrous, Chapter 3](https://cs.uwaterloo.ca/~watrous/TQI/)
-
-`ARGUED` First take unit local states $m_j,e_j$ and product markers $\psi_j=m_j\otimes e_j$. Measure $M$, align the reference phase for each outcome, and pool all counts. The largest recoverable visibility is $|\langle e_0|e_1\rangle|$. For any measurement effect $F_k$, the outcome probability times its visibility is $|\langle e_0|e_1\rangle|\,|\langle m_0|F_k|m_1\rangle|$. Cauchy–Schwarz and $\sum_kF_k=I$ bound the sum of the second factors by one. In the two-dimensional span of the memory markers, take an orthonormal eigenbasis $u,v$ for the difference of their projections and measure in $(u\pm v)/\sqrt2$. Each outcome is equally probable on the two paths, attaining the bound. For collinear memory markers the direct scan already attains it.
-
-Take orthogonal $m_0,m_1$ and $e_0=(1,0)$, $e_1=(3/5,4/5)$. Ignoring the memory gives probability one half at each port. Transport the positive spin eigenstate adiabatically, compensate relative dynamical and instrumental phases, and coherently recombine the balanced arms. Apply the same outcome-dependent marker phase correction for both orientations. Setting the reference phase to $\pi/2$ then gives relative phase $\pi/2-\phi$. The ideal positive-port probabilities are $4/5$ and $1/5$ for lune orientations $\phi=+\pi/2$ and $-\pi/2$, respectively. Orthogonal inaccessible markers suppress the contrast for every memory outcome.
-
-For entangled markers let $X=\operatorname{Tr}_E|\psi_1\rangle\langle\psi_0|$ and $\rho_j^E=\operatorname{Tr}_M|\psi_j\rangle\langle\psi_j|$. The optimal average visibility of the same experiment is $\|X\|_1=\|\sqrt{\rho_0^E}\sqrt{\rho_1^E}\|_1$, the unsquared fidelity. After assigning a phase $|z_k|=1$ to each outcome, $\sum_k z_kF_k$ has operator norm at most one by Cauchy–Schwarz for the measurement effects. The corrected contrast is therefore at most $\|X\|_1$. Choose a unitary $U$ attaining $|\operatorname{tr}(UX)|=\|X\|_1$. Its spectral projections give a measurement attaining the bound. Uhlmann’s theorem identifies this optimal unitary overlap with the fidelity of the inaccessible marker states. [Miatto et al., Eqs. (3)–(6)](https://doi.org/10.1103/PhysRevA.92.062331) · [Watrous, Theorem 3.22](https://cs.uwaterloo.ca/~watrous/TQI/)
+[Can the lune phase be read using only the markers inside the memory window?](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
 
 <a id="mirror-s-arc-stationary-meridian-pin"></a>
 
-**Do a common arrival time and stationary action select a unique meridian?** `MODEL` Take the unit sphere, a fixed duration $T>0$, moment of inertia $I>0$, and action $S[n]=(I/2)\int_0^T|\dot n|^2dt$. For a north-to-south traversal put $a=m\pi/T$ with $m$ a positive odd integer. At each azimuth $\phi$ the great-circle path $n_\phi(t)=(\sin(at)\cos\phi,\sin(at)\sin\phi,\cos(at))$ satisfies $\ddot n_\phi=-a^2 n_\phi$. Its first action variation vanishes for tangent variations with fixed endpoints. Its action is $S_m=I m^2\pi^2/(2T)$. All azimuths have the same action at fixed $m$. The same arrival time also admits a stationary $m=3$ path with nine times the shortest-arc action.
-
-`ARGUED` Set $e_\phi=(-\sin\phi,\cos\phi,0)$. For $f(0)=f(T)=0$ take the transverse spherical perturbation $n_\epsilon=\cos(\epsilon f)n_\phi+\sin(\epsilon f)e_\phi$. Direct differentiation gives $|\dot n_\epsilon|^2=a^2\cos^2(\epsilon f)+\epsilon^2\dot f^2$. The second variation and its eigenvalues for the sine modes $f_k(t)=\sin(k\pi t/T)$ are
-$$
-S''(0)=I\int_0^T(\dot f^2-a^2f^2)\,dt,\qquad
-\lambda_k=I\pi^2(k^2-m^2)/T^2,\quad k=1,2,\ldots .
-$$
-On the shortest arc, $m=1$, changing the azimuth produces the nonzero Jacobi field $\partial_\phi n_\phi=\sin(\pi t/T)e_\phi$ with eigenvalue zero. Every meridian crosses the equator at $T/2$, so recording only whether the equator was reached preserves this degeneracy. Prescribing one particular equatorial point at $T/2$ imposes $f(T/2)=0$. Expanding in Dirichlet sine modes on each half raises the lowest transverse eigenvalue to $3I\pi^2/T^2$. On the $m=3$ path, the $k=2$ mode still obeys the midpoint constraint and has eigenvalue $-5I\pi^2/T^2$. This perturbation lowers the action while preserving all three events. [Second variation of geodesic energy, §3.5](https://loeh.app.uni-regensburg.de/teaching/diffgeo_ws2021/lecture_notes.pdf)
-
-Coherently summing stationary paths requires an azimuthal integration measure, path amplitudes and a detector model. Transporting a spin eigenstate aligned with the Bloch-sphere direction adds a geometric phase for the lune enclosed by two meridians under that spin-transport protocol. [Meridian lune, Berry phase and recombination](#mirror-s-arc-observer-window-lune)
+[Do a common arrival time and stationary action select a unique meridian?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
 
 <a id="mirror-s-arc-unread-cut"></a>
 
-**When does an extra orthogonal path record preserve an endpoint reading?** `MODEL` In the two-dimensional slice of the [memory-window experiment](#mirror-s-arc-observer-window-lune), let the endpoint detector project onto the unit vector $(3/5,4/5)$. Inputs $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$ give click probabilities $49/50$ and $1/50$, respectively. Now couple the two coordinate directions to orthogonal marker states halfway through and sum over the marker outcomes at the endpoint. Both inputs give $(9/25+16/25)/2=1/2$. Repeating this same sharp record within each coordinate branch preserves the weights of the two branches.
-
-`ARGUED` In a finite-dimensional complex inner-product space, let $P$ and $F=I-P$ project onto the two intermediate alternatives. Include the common evolution from the midpoint to the detector in the endpoint effect $0\le E\le I$, so a midpoint preparation $\rho$ gives a direct click probability $\operatorname{tr}(\rho E)$. Couple the alternatives to unit marker states $a,b$ by $V\psi=P\psi\otimes a+F\psi\otimes b$, and put $d=\langle a|b\rangle$. From this point the detector acts on the system alone. Summing over the marker outcomes gives the effective detector
-$$
-E_d=V^*(E\otimes I)V=PEP+FEF+dPEF+\bar d FEP.
-$$
-The largest change in click probability over all preparations is
-$$
-\max_{\rho}\big|\operatorname{tr}\rho(E-E_d)\big|=|1-d|\,\|PEF\|_{\rm op}.
-$$
-The left side is the operator norm of a self-adjoint difference. In the two-branch decomposition its diagonal blocks vanish. Its upper-right block is $C=(1-d)PEF$ and its lower-left block is $C^*$. Squaring gives diagonal blocks $CC^*$ and $C^*C$, yielding the stated norm. For $d=0$, ignoring the record updates the system state by $\rho\mapsto P\rho P+F\rho F$. Thus for $d\ne1$ the readings agree on every input exactly when $PE=EP$. In the example $\|PEF\|_{\rm op}=12/25$. With $b=-a$ the marker states occupy the same ray. The coupling introduces a relative minus sign. Scanning the input phase retains the original fringe visibility $24/25$, and the maximum change in click probability at a fixed setting is also $24/25$. The criterion tests a specified marker coupling and endpoint detector. Applying it to the first eligible Ω-FRACTRAN gate requires a physical coupling between the gate and its marker. [Lüders on the state change in a measurement](https://arxiv.org/abs/quant-ph/0403007)
+[When does an extra orthogonal path record preserve an endpoint reading?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
 
 <a id="mirror-s-arc-ordered-luders-cuts"></a>
 
-**Can an endpoint detector tell the order of two cuts along different axes?** `MODEL` Perform an ideal binary projective measurement of a qubit along the unit Bloch axis $n$, then discard the record. For input Bloch vector $r$, the operation retains its component along the axis, $D_n(r)=(r\cdot n)n$. Use a fresh marker along $m$ for the second measurement, take the evolution between measurements to be the identity, and compare orders with the same input and binary endpoint detector. Put $c=n\cdot m$. Applying $n$ first and $m$ second gives $c(r\cdot n)m$, while reversing them gives $c(r\cdot m)n$. [A single marker and its detector](#mirror-s-arc-unread-cut)
-
-`ARGUED` If the two output Bloch vectors differ by $v$, measuring along $v$ gives the maximum click-probability gap $|v|/2$ among binary detectors. The difference between the two orders is $c(n\times m)\times r$. Taking a pure input perpendicular to $n\times m$ gives the maximum order-dependent gap $|c|\sqrt{1-c^2}/2$. Comparing a single $n$ cut with $n$ followed by $m$ gives the output difference $(r\cdot n)(n-cm)$ and maximum gap $\sqrt{1-c^2}/2$. Perpendicular axes give the completely mixed state in both orders, while omitting the second cut can change the click probability by $1/2$. With $n=(1,0,0)$ and $m=(3/5,4/5,0)$ the two maxima are $6/25$ and $2/5$. The former is attained with input $r=n$ and a detector along the second coordinate.
-
-Suppose the readout axis is oriented exclusively by the signed units $h$ reachable from $1$ in §38.18, by taking $h\mathbf i\bar h$. The $24$ units give only three unoriented coordinate axes. Conjugation preserves real part and the Hurwitz units, whose purely imaginary members are $\pm\mathbf i,\pm\mathbf j,\pm\mathbf k$. All six belong to the orbit. Reversing cuts in these bases always gives zero endpoint contrast. The additional calibrated oblique axis in the example gives a detectable contrast. Now insert the same positive $90^\circ$ rotation about the third axis between the two measurements. With $n$ along the first axis, $m$ along the second and input $r=n$, measuring $n$ first leaves $m$ at the endpoint, while the reverse order leaves the zero vector. A detector along $m$ gives $1$ and $1/2$, respectively. The intervening evolution therefore also requires calibration. [Signed orbit of the native gates](#mirror-octant-native-endpoint-length)
+[Can an endpoint detector tell the order of two cuts along different axes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
 
 <a id="mirror-s-arc-retained-clock-angle"></a>
 
-**Can an observer calibrate the arc parameter by retaining both outcomes?** `MODEL` In the [two-axis readout](#mirror-s-arc-ordered-luders-cuts), retain the sign from each ideal projective measurement, with identity evolution between them and a calibrated positive direction for each detector. Use the [arc parameter](#mirror-s-arc-rational-equatorial-budget) to specify the angle between the Bloch axes, setting $q=n\cdot m=(1-\nu^2)/(1+\nu^2)$ and $r=|n\times m|=2\nu/(1+\nu^2)$ for $0\le\nu\le1$.
-
-`ARGUED` Write $u$ for the input Bloch vector. The first sign $s\in\{-1,+1\}$ occurs with probability $(1+s\,n\cdot u)/2$ and leaves the conditional Bloch vector $sn$. The conditional probability for the second sign $t$ is $(1+stq)/2$. Multiplication and summation over unequal signs give a disagreement probability independent of the input,
-$$
-p=\Pr(s\ne t)=\frac{1-q}{2}=\frac{\nu^2}{1+\nu^2}.
-$$
-Measuring the same oriented axis twice gives $p=0$. At $\nu=1/3$ one has $p=1/10$. Reset independently for $N$ pairs, retain both signs from each pair, and use the first disagreement to detect the changed axis. The miss probability is $(9/10)^N$, about $0.05233$ after $28$ pairs and $0.04710$ after $29$. This calculation assumes accurate records.
-
-The disagreement rate also predicts the endpoint gaps from the preceding experiment with unread markers. Since $q=1-2p$ and $r=2\sqrt{p(1-p)}$, the maximum probability change from omitting the second mark is $\sqrt{p(1-p)}$. Exchanging the marks gives $(1-2p)\sqrt{p(1-p)}$. Separate preparations with both signs retained and with only the endpoint read can test these predictions against one another. Here $q$ directly measures the cosine of an angle between axes. A clock calibration additionally requires a specified trajectory and speed.
+[Can an observer calibrate the arc parameter by retaining both outcomes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
 
 <a id="mirror-s-arc-two-cut-transport"></a>
 
-**Which records distinguish the direction of an unknown transport between cuts?** `MODEL` Place the same unknown qubit unitary between the two ideal measurements in the [signed-outcome experiment](#mirror-s-arc-retained-clock-angle), and let $R\in\mathrm{SO}(3)$ denote its Bloch rotation. Choose the first axis $e_i$ and the second axis $e_j$ from three Cartesian axes with calibrated signs. Record $s,t\in\{-1,1\}$ at the two detectors. After the first sign $s$ the state points along $se_i$, and it reaches the second detector along $sRe_i$. Hence
-$$
-\mathbb E[st]=e_j\cdot R e_i=R_{ji}.
-$$
-This correlation is independent of the first detector's input. Use the first and second coordinate axes as initial settings, each followed by the three possible final settings. The six correlations give all entries of the first two columns $a,b$. The third column of a positively oriented orthonormal frame is $a\times b$. If each correlation estimate has absolute error at most $\epsilon$, the two estimated columns each have Euclidean error at most $\sqrt3\epsilon$. Expanding their cross product gives a third-column error at most $2\sqrt3\epsilon+3\epsilon^2$ for this direct reconstruction.
-
-`ARGUED` Discarding both signs and only asking for the largest click difference at a further terminal detector after [reversing the two cuts](#mirror-s-arc-ordered-luders-cuts) loses directional information. For $i\ne j$, the two output Bloch vectors are $R_{ji}r_i e_j$ and $R_{ij}r_j e_i$ for input $r$. Measuring along their difference and maximizing over $|r|\le1$ gives $\max(|R_{ji}|,|R_{ij}|)/2$. All such peak contrasts are invariant under replacing $R$ by $R^{\mathsf T}$. Positive and negative $90^\circ$ rotations about the third axis both give peak contrast $1/2$ for the first and second axes. With both signs retained and the first axis followed by the second, their products $st$ are always $+1$ and $-1$, respectively. One pair distinguishes these two specified transports in an ideal apparatus.
+[Which records distinguish the direction of an unknown transport between cuts?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
 
 <a id="mirror-s-arc-two-cut-affine-transport"></a>
 
-**How can two cuts distinguish transported information from a device that resets the state?** `MODEL` Extend the [rotation between readouts](#mirror-s-arc-two-cut-transport) to a fixed qubit channel with Bloch action $v\mapsto Av+b$. The first detector's label affects this channel only through the conditional state it prepares. Perform ideal measurements along $n,m$, keeping both signs $s,t\in\{-1,1\}$. Write $h=n\cdot u$ for the known input polarization, $a=m\cdot An$ for the transfer component, and $d=m\cdot b$ for the offset along the detector axis. For each sign $s$ that occurs, $\mathbb E[t\mid s]=sa+d$, while $\mathbb E[s]=h$. The endpoint mean $M=\mathbb E[t]$ and the sign correlation $C=\mathbb E[st]$ therefore satisfy
-$$
-M=ha+d,\qquad C=a+hd.
-$$
-`ARGUED` For $|h|<1$ the readings give $a=(C-hM)/(1-h^2)$ and $d=(M-hC)/(1-h^2)$. If each measured input to the inversion has absolute error at most $\epsilon$ and $h$ is calibrated exactly, each reconstructed component has error at most $\epsilon/(1-|h|)$. A maximally mixed input sets $h=0$, giving $C=a$ and $M=d$ directly. Nine ordered pairs of signed Cartesian axes then give the nine entries of $A$ and the three components of $b$.
-
-A fully polarized preparation can obscure a reset. Start on the positive third axis and measure that axis first. Identity transmission and a device that always resets to the positive third axis give the same final state for this preparation, for every endpoint direction. Start instead with a maximally mixed state and measure the third axis at both detectors. Identity transmission gives $(C,M)=(1,0)$, and the reset gives $(0,1)$. The preparation used to compare the two paths determines which distinction can be observed.
+[How can two cuts distinguish transported information from a device that resets the state?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
 
 <a id="mirror-s-arc-fractran-click-memory"></a>
 
-**A divisibility rule can reproduce a click rate. What correlations would two clicks reveal?** `MODEL` Take the rational unit vector $(3/5,4/5)$ and prescribe its first squared coordinate $9/25$ as the click rate. A scalar controller adds $9$ to its residue each tick. On reaching $25$ it subtracts $25$ and records a click. Any block of $25$ ticks contains nine clicks, whatever the initial residue. A click leaves a residue of at most $8$, which reaches at most $17$ on the next tick, so adjacent ticks never both click.
-
-`ARGUED` Take a reduced fraction $p=m/q$ with $0<m<q$. Assign distinct primes $s_j$ to the residues $j=0,\ldots,q-1$ and another prime $o$ to the click count. Start with $N=s_j$. Include one scalar FRACTRAN fraction per residue,
-$$
-f_j=\frac{o^{b_j}s_{(j+m)\bmod q}}{s_j},\qquad b_j=\left\lfloor\frac{j+m}{q}\right\rfloor .
-$$
-Exactly one fraction, $f_j$, is eligible on the integer $o^c s_j$, since the state prime in its numerator differs from the denominator. Each crossing of a multiple of $q$ writes one factor of $o$. After $n$ ticks its exponent is $C_n=\lfloor(j+nm)/q\rfloor$, giving $|C_n-np|<1$. If the initial residue is uniform, the click probability at every tick is $p$. Bits $q$ ticks apart agree identically, so their joint click probability is $p$. Independent preparations give $p^2$. At $9/25$ the difference is $144/625$. [Conway's definition of a fraction program](https://doi.org/10.1007/978-1-4612-4808-8_2)
-
-A deterministic finite controller emitting one bit per tick, with a write-only count that never feeds back, eventually follows a cycle of length $L$ on each infinite run. If that run has limiting frequency $m/q$, its integer number of clicks per cycle is $Lm/q$, so $q$ divides $L$. The residue construction attains this lower bound with $q$ control states. It supplies a reproducible classical record for comparisons between paths. An implementation with the 64 fixed bilateral rotors of §38.18 would require a decomposition of these fractions into those gates.
+[A divisibility rule can reproduce a click rate. What correlations would two clicks reveal?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
 
 <a id="mirror-s-arc-hexagram-click-memory"></a>
 
-**How much memory do the 64 hexagram gates need to generate nine clicks in a 25-tick cycle?** `MODEL` Start from the signed rotor $x=1$. On each tick the controller uses the current rotor and its auxiliary memory to choose one gate $x\mapsto Lx\bar R$ from §38.18, emit a bit, and update the auxiliary memory. It uses the same rule at every tick, with a lookup on the full current state and a write-only output. The [scalar fraction program](#mirror-s-arc-fractran-click-memory) specifies the desired click record.
-
-Each factor $L,R$ is one of the eight Hurwitz units with real part $1/2$. Write $H$ for the full set of $24$ signed units. One step from $1$ reaches the $23$ units other than $-1$. For any $x\in H$, conjugation $R\mapsto xR\bar x$ preserves $H$ and the real part, so it permutes the eight gate factors. Right multiplication of $Lx\bar R$ by $\bar x$ gives $L\overline{xR\bar x}$. Thus the successors of $x$ are precisely $H\setminus\{-x\}$, including $x$ itself. [Gate orbit of the signed units](#mirror-octant-native-endpoint-length)
-
-`ARGUED` Since $9/25$ is in lowest terms, a time-homogeneous deterministic finite controller attaining that frequency on one infinite run must eventually have a cycle of length divisible by $25$. The $24$ rotor states alone cannot hold it. **One auxiliary bit suffices.** Choose representatives $h_1=1,h_2,\ldots,h_{12}$ of the twelve antipodal pairs. With the bit at zero, visit $h_1,\ldots,h_{12},-h_1,\ldots,-h_{12}$ in order. Move next to $(h_1,1)$ and choose $L=R$ to fix the rotor $1$ while resetting the bit and returning to $(h_1,0)$. Each pair of successive rotors is connected by a single native gate. Assign to the $n$th joint state the output $\lfloor9(n+1)/25\rfloor-\lfloor9n/25\rfloor$, where $n=0,\ldots,24$ labels a row of the state table. The cycle visits $25$ distinct joint states and reads a single row per tick.
-
-An observer who retains just the ray $\{x,-x\}$ and selects the next operation from that ray and the auxiliary symbol has only twelve distinguishable positions per symbol. The same period requires at least three symbols. Every ray has a one-step transition to every ray, since at most one of the two destination lifts is antipodal to the input. Use all twelve rays with each of the first two symbols and a single ray with the third, then link the $25$ joint states in cyclic order. The memory counted here can be rewritten each tick. The controller table specifies both the output and the memory update.
+[How much memory do the 64 hexagram gates need to generate nine clicks in a 25-tick cycle?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
 
 <a id="mirror-s-arc-rotor-finite-click-test"></a>
 
-**How many ticks rule out a rotor that generates the record from its current state alone?** `MODEL` Read the exact bit sequence from the [25-tick counter](#mirror-s-arc-hexagram-click-memory). Its initial residue $j$ may be unknown. Bit $n$, starting at $n=0$, is $w_n(j)=\lfloor(j+9(n+1))/25\rfloor-\lfloor(j+9n)/25\rfloor$. The competing controller has $S$ states and uses the same deterministic state-dependent rule at every tick.
-
-`ARGUED` An infinite run passes through $t$ transient states and then repeats with period $p$, where $t+p\le S$. If the first $L$ bits agree with the counter, the common suffix after the transient has periods $25$ and $p$. Put $g=\gcd(25,p)$. The Fine–Wilf periodicity theorem gives this suffix period $g$ once its length reaches $25+p-g$. For $S<25$ and $L=S+24$ this condition holds, and the suffix contains at least $25$ bits. Any $25$ consecutive bits within it repeat a block of length $g$, so their number of clicks is divisible by $25/g$. The true count is nine, which is coprime to $25$, whereas $g<25$. This contradiction rules out the proposed run. [Fine and Wilf's periodicity theorem](https://doi.org/10.1090/S0002-9939-1965-0174934-9)
-
-The worst case can be checked for each of the two readouts. For a signed rotor $S=24$ and **48 ticks suffice**. With $j=17$, copying the first $13$ bits and looping over the next $11$ matches the first $47$ bits. Assign the first $24$ bits in order to the [preceding list of rotors](#mirror-s-arc-hexagram-click-memory) and let the last state $-h_{12}$ jump back to $-h_2$, an available gate transition. For the ray readout $S=12$ and **36 ticks suffice**. With $j=0$, copying the first bit and looping over the next $11$ matches the first $35$. The complete transition graph on twelve rays admits this path. Substitution into $w_n$ gives the first differing bit in each case. Both minimum lengths are uniform over initial phases and assume exact bitwise observation.
+[How many ticks rule out a rotor that generates the record from its current state alone?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
 
 <a id="mirror-s-arc-click-bit-errors"></a>
 
-**How long must the observer read if one recorded bit can be wrong?** `MODEL` Continue the [25-tick experiment](#mirror-s-arc-rotor-finite-click-test). Tick positions are known. Under either candidate mechanism, up to $e$ bits in the entire length-$L$ record may be flipped. Guaranteed discrimination requires every pair of error-free records from different mechanisms to have Hamming distance greater than $2e$. If their distance is at most $2e$, divide the mismatching positions into two sets of size at most $e$ to obtain a record compatible with both.
-
-`ARGUED` For a deterministic controller with $S$ states and eventual period $p\le S$, allow the first $t=S-p$ bits to be chosen freely. This includes any sequence that starts repeating earlier. For target phase $j$, group the later ticks by $(n-t)\bmod p$. Write $z_k,u_k$ for the numbers of zeros and ones in group $k$. Choosing each periodic bit by majority yields the smallest mismatch count $\sum_k\min(z_k,u_k)$. Minimizing over all $25$ initial phases and all $p$ gives the distance from the target family to these finite-state outputs. The minimum distance is nondecreasing in record length because truncating a longer candidate gives another candidate.
-
-| Bit flips permitted in the entire record $e$ | Shortest record for twelve rays | Shortest record for 24 signed rotors |
-|---:|---:|---:|
-| 0 | 36 | 48 |
-| 1 | 47 | 62 |
-| 2 | 58 | 76 |
-| 3 | 69 | 87 |
-
-`CERT` Substitution of $w_n(j)$ from the previous experiment gives minimum distance $2e+1$ at each tabulated length and $2e$ one tick earlier. Native gate tables attain the shorter-record examples. For the ray case use initial residues $0,0,0,1$ in the four rows, with $t=1,p=11$. For the signed case take $j=17$ throughout, with $t=13,p=11$ for $e=0$ and $t=10,p=14$ in the remaining rows. Follow the preceding ordering of the $24$ signed states and send the last state back to $-h_2$ or $h_{11}$, respectively. Both transitions are available. The majority bit in each cycle position supplies the example's output table. Allowing one recording error under either account therefore costs another $11$ ticks beyond the original $36$ for rays, or another $14$ beyond $48$ for signed rotors.
+[How long must the observer read if one recorded bit can be wrong?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
 
 <a id="mirror-s-arc-reunion-spin-fringe"></a>
 
-**How much interference can two routes with the same proper time produce?** `MODEL` Equip the [Taiji reunion experiment](#mirror-s-arc-reunion-gyroscope) with ideal coherent control of the two arms. Prepare equal path amplitudes and calibrate phases introduced by splitting, driving and recombining them. For equal masses the free-particle term $-mc^2\tau$ in the action is equal on both routes. Choose the normal to the plane as the $z$-axis. Assume that the only path-dependent internal evolution is the continuous spin-$1/2$ lift of the Fermi–Walker rotation starting at the identity. The relative operator is $U=\exp(-i\Delta\sigma_z/2)$ for the unwrapped angle $\Delta=2\pi(\gamma-1)$.
-
-`ARGUED` With spin density matrix $\rho=(I+\boldsymbol r\cdot\boldsymbol\sigma)/2$, scan a controlled phase $\varphi$. One output probability is $(1+\operatorname{Re}(e^{i\varphi}C))/2$, where
-$$
-C=\operatorname{tr}(\rho U)=\cos(\Delta/2)-i r_z\sin(\Delta/2).
-$$
-The visibility is $|C|$. At $\gamma=5/4$ it ranges from $1/\sqrt2$ to $1$ as the spin preparation varies. At $\gamma=3/2$, a preparation with $r_z=0$ extinguishes the fringe while the two proper times are equal. At $\gamma=2$ the vector gyroscopes align again and the lift is $-I$. Every spin preparation then has full visibility, with the fringe shifted by $\pi$ relative to the calibrated reference.
-
-Align $z$ with the quaternion axis $\mathbf i$ by representing $\mathbf i$ as $-i\sigma_z$. Starting at $1$, the §38.18 gate words would have to reach the three **endpoints** $\exp(\mathbf i\pi/4),\mathbf i,-1$, respectively. In the [signed 64-gate orbit](#mirror-octant-native-endpoint-length) the first target is inaccessible and the last two require at least one and two instructions, respectively, with both minima attained. The continuous paths supply the relative angle, the gate words compare endpoints on the specified input, and the fringe reading requires coherent arms.
+[How much interference can two routes with the same proper time produce?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
 
 <a id="mirror-s-arc-speed-permutation-spin"></a>
 
-**Can two speed assignments on the same S guide agree on both clocks and vector gyroscopes?** `MODEL` Use the flat laboratory, equal-split S guide and reflected return of the [Taiji reunion experiment](#mirror-s-arc-reunion-gyroscope). Divide each closed guide into eight arcs of length $d=\pi R/4$. On the outer circle the velocity turns by $-\pi/4$ on every segment. On the S guide the successive turns are $(\pi/2)(-1,-1,+1,+1,+1,+1,-1,-1)$. Compare two preparations that depart and reunite at the same slow velocity. Transport a torque-free gyroscope by the Fermi–Walker law and measure its angle in instantaneous rest axes obtained by a standard rotation-free boost of the laboratory axes. Allow ideal longitudinal speed pulses at joins with a common tangent.
-
-`ARGUED` Put $\beta_j=v_j/c$, $\gamma_j=(1-\beta_j^2)^{-1/2}$ and let $\Delta\theta_j$ be the signed turn on segment $j$. The laboratory time $T$, proper time $\tau$, and continuously tracked gyroscope angle $\Psi$ obey
-$$
-\frac{cT}{d}=\sum_{j=1}^8\frac1{\beta_j},\qquad
-\frac{c\tau}{d}=\sum_{j=1}^8\frac1{\gamma_j\beta_j},\qquad
-\Psi=-\sum_{j=1}^8(\gamma_j-1)\Delta\theta_j.
-$$
-The last expression integrates Thomas–Wigner precession on each constant-speed arc. The boosts across a longitudinal pulse are collinear and add zero rotation. The two clock readings depend only on how many segments use each speed, while the gyroscope angle also depends on which turn is taken at high speed.
-
-`CERT` Take seven segments at $5c/13$ and one at $35c/37$, with respective Lorentz factors $13/12,37/12$. Put the fast segment at position 2 in one run and position 3 in the other. Both give $cT/d=674/35$ and $c\tau/d=120/7$, hence $\tau/T=300/337$. The second schedule reaches the center at the end of segment 2 later by $54d/(35c)$, having accumulated $72d/(35c)$ more proper time. At the end of segment 3 both cumulative times agree again. The signed turns cancel on the all-slow S path. With one fast segment the gyroscope angles are respectively $+\pi$ and $-\pi$, which produce the same vector rotation. Use the two transports as coherently controlled arms with a common initial spin frame. With $z$ normal to the plane, their continuous spin-$1/2$ lifts are $\exp(-i\Psi\sigma_z/2)$. Their relative lift is $-I$, shifting the balanced-port interference fringe by $\pi$ after calibration of driving and recombination phases. On the outer circle the same speed exchange gives $\Psi=2\pi/3$ in both runs and relative lift $I$. Both guides use the same spacetime Fermi–Walker law. A coherent reference reads the relative sign. [Spin lift and reunion-port readout](#mirror-s-arc-reunion-spin-fringe)
+[Can two speed assignments on the same S guide agree on both clocks and vector gyroscopes?](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
 
 <a id="mirror-native-cyclic-spin-clock"></a>
 
-**Does the choice of starting tick affect what an interferometer can read about transport order?** `MODEL` Use three §38.18 bilateral gates $G_u(q)=u q\bar b$ with common right rotor $b=(1+i+j+k)/2$. Their left rotors are $a_A=b$, $a_B=(1+i-j-k)/2$ and $a_C=(1-i-j+k)/2$, at addresses $30030,2002,5005$ respectively. Use each gate once per period, with a fixed duration per address. Drawing a starting tick uniformly on each periodic word gives the same one-step law at every tick for the forward and reverse orders, and the same total time. The reverse order still applies each gate in its forward direction.
-
-`CERT` The common right factor is $\bar b^3=-1$, so the complete three-gate action on every input is left multiplication by one signed unit quaternion $U$. Direct multiplication in chronological execution order gives
-
-| Execution order | $ABC$ | $BCA$ | $CAB$ | $ACB,\ CBA,\ BAC$ |
-|---|---:|---:|---:|---:|
-| Total transport $U$ | $-k$ | $-i$ | $+j$ | $-1$ |
-
-For example, $U_{ABC}=-a_Ca_Ba_A=-k$. Moving the first gate to the end takes the composite $M$ to $G_1 M G_1^{-1}$. Changing the starting tick thus stays within one conjugacy class. Three ticks is the minimum length for this test of order with an unknown starting tick, since reversing a two-tick word already gives a cyclic shift.
-
-`ARGUED` Implement the total left rotor by $(i,j,k)\mapsto-i(\sigma_x,\sigma_y,\sigma_z)$. Compare its signed coherent implementation against an identity arm, calibrating the instrumental phase $\delta$. A balanced port gives $p_\delta=(1+\operatorname{Re}[e^{i\delta}\operatorname{tr}(\rho U)])/2$. An unpolarized input $\rho=I/2$ reads the normalized trace. At $\delta=0$ all three forward starts give probability $1/2$ and all three reverse starts give zero. A reference-phase scan yields visibilities zero and one respectively, distinguishing the direction even with the starting tick hidden. This readout requires preserving each transport’s sign relative to the reference arm. [Spin-interferometer readout convention](#mirror-s-arc-reunion-spin-fringe)
-
-For a repeatably prepared starting tick, fix the input Bloch vector to $(0,3/5,4/5)$ in laboratory coordinates and set $\delta=-\pi/2$. The three forward starts then have click probabilities $9/10,1/2,1/5$. Absolute probability errors below $3/20$ distinguish all three. Conjugating the probe along with the transport as the starting tick changes leaves $\operatorname{tr}(\rho U)$ invariant. If the start is redrawn uniformly for each trial and its label is discarded, the port reports the average of the corresponding probabilities.
+[Does the choice of starting tick affect what an interferometer can read about transport order?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
 
 <a id="mirror-native-three-axis-clock-semigroup"></a>
 
-**Which continuous three-axis readings compose when one arc and two arcs have different lengths?** `MODEL` Let short arcs of angles $a,b$ meet at a right angle, with direct arc angle $c$, all below $\pi/2$. Set $T(a)=-K\log\cos a$ for $K>0$. The spherical identity $\cos c=\cos a\cos b$ gives $T(c)=T(a)+T(b)$. Read the unoriented axis by conjugation with the left rotor, with $i\to j\to k\to i$ as the forward direction. Label no net change, one forward change, and one reverse change by $0,1,2$ modulo three. Assume independent increments over disjoint clock intervals, a law depending only on elapsed time, and probability tending to one of retaining the initial axis as $t\downarrow0$. [Orthogonal short arcs and the logarithmic clock](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
-
-`ARGUED` Write $p_j(t)$ for these probabilities, put $\omega=e^{2\pi i/3}$ and let $z(t)=\sum_{j=0}^2p_j(t)\omega^j$. Composition gives $z(t+s)=z(t)z(s)$. A zero would persist under repeated halving, contradicting continuity at zero and $z(0)=1$. A continuous logarithm near zero is additive there, giving $z(t)=e^{\kappa t}$ for a complex constant $\kappa$ and then for all nonnegative times by composition. Fourier inversion yields $p_j=(1+2\operatorname{Re}(z\omega^{-j}))/3$. In particular, all three probabilities are right differentiable at zero. The rates $\lambda_+=p_1'(0+)$ and $\lambda_-=p_2'(0+)$ are nonnegative because the two probabilities start at zero. Differentiating gives
-
-$$
-z(t)=\exp\!\left(\left[-\frac32(\lambda_++\lambda_-)+i\frac{\sqrt3}{2}(\lambda_+-\lambda_-)\right]t\right).
-$$
-
-Conversely, take independent forward and reverse Poisson counts with these rates, and reduce their difference modulo three. This realizes every law in the formula. The distribution of the final axis on the direct arc equals the distribution obtained by composing the increments on the two orthogonal arcs.
-
-An interval can contain no gate event, with probability $e^{-(\lambda_++\lambda_-)t}$. Requiring exactly one native gate in every shortened interval would always move the unoriented axis. For two independent half-steps to have the same law as one such full step, the forward half-step probability $r$ must satisfy $2r(1-r)=0$, the probability of returning to the starting axis. The directions would then be deterministic and alternate across successive dyadic levels. A change of axis at arbitrarily small positive times precludes continuity at zero. This equality concerns the probabilities of the specified observations. A coherent path-amplitude model also requires phases and a recombination rule.
+[Which continuous three-axis readings compose when one arc and two arcs have different lengths?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
 
 <a id="mirror-native-cyclic-corner-time"></a>
 
-**If two words give the same endpoint map on every input, can the intermediate point on the longer route also be a finite-clock right corner?** `MODEL` Take $C(q)=bq\bar b$ with $b=(1+i+j+k)/2$. A single $C$ and two applications of $C^{-1}$ agree on every input. For a real unit quaternion $q=(w,x,y,z)$ let $m=C^{-1}q$ be the intermediate point and $d=Cq$ the endpoint. Connect successive points by short great-circle arcs in the unit three-sphere. For each arc with positive endpoint inner product $u$, use the clock $-K\log u$, $K>0$.
-
-`ARGUED` The action of $C$ cycles the three imaginary coordinates. Every off-diagonal entry of the Gram matrix of $q,m,d$ equals $u=w^2+xy+yz+zx$. For $0<u<1$, the two unit tangents from $m$ towards $q,d$ are $(q-um)/\sqrt{1-u^2}$ and $(d-um)/\sqrt{1-u^2}$. Their angle $\beta$ satisfies
-
-$$
-\epsilon=\cos\beta=\frac{u-u^2}{1-u^2}=\frac{u}{1+u},\qquad
-T_{\rm two}-T_{\rm one}=-K\log u=K\log\frac{1-\epsilon}{\epsilon}.
-$$
-
-All three candidate arcs carry the same clock cost. Every $0<u<1$ is realized by $q=(\sqrt u,\sqrt{1-u},0,0)$. As this gate orbit approaches a right corner, the excess clock time diverges at the displayed rate. At $u=0$, for example $q=i$, all three ordinary arc lengths are $\pi/2$ and the tangents at the intermediate point are perpendicular. Both logarithmic times diverge there. The excess time is defined on $u>0$ and has the one-sided limit just derived. At $u=1$ all three points coincide, so the corner angle is undefined there and tends to $\pi/3$ from within the domain. The full endpoint maps agree throughout this example, with a distinct, measurable time difference once the arc clock is specified.
+[If two words give the same endpoint map on every input, can the intermediate point on the longer route also be a finite-clock right corner?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-corner-time)
 
 <a id="mirror-native-correlated-step-directions"></a>
 
-**When can two gates with correlated directions give the one-gate reading in the same frame?** `MODEL` Keep the [one-step axis measurement](#mirror-native-one-two-random-frames) on $(i,j,k)$. Each of the two steps has forward-cycle probability $p$, as does the single step, and their joint law is now part of the preparation. Let $e$ be the probability that their directions differ. Equal marginals force each of the two opposite-direction orders to have probability $e/2$. The composed axis thus has distribution $(e,1-p-e/2,p-e/2)$.
-
-`ARGUED` In comparison with the one-step law $(0,p,1-p)$, the differences on the two noninitial axes are $e/2\pm(2p-1)$. The total variation distance is
-
-$$
-d_{\rm TV}=\frac e2+\max\left\{\frac e2,|2p-1|\right\}.
-$$
-
-The axis laws coincide exactly when the directions are fair and the two steps always take the same direction. This condition suffices for the axis measurement. To compare the entire gates one must also specify the bilateral rotors.
-
-Let $b=(1+i+j+k)/2$ and use $G_+(q)=bq\bar b$ and $G_-(q)=\bar bqb$. Since $b^3=-1$, we have $G_+^2=G_-$ and $G_-^2=G_+$. Draw a fair sign $S$. Execute $G_S$ once in one arm and $G_{-S}$ twice in the other. In each paired realization the two arms give the same output for every input quaternion. On axis $i$ with $S=+$, the first arm follows $i\to j$ and the second follows $i\to k\to j$. Consecutive axes are perpendicular on each leg. Recording the intermediate $k$ distinguishes the second route. The composition specifies the endpoint map. A clock comparison also requires a timing law for the segments in each arm.
+[When can two gates with correlated directions give the one-gate reading in the same frame?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-correlated-step-directions)
 
 <a id="mirror-native-one-two-random-frames"></a>
 
-**Can one transported axis distinguish one gate from two when a recorded endpoint agrees?** `MODEL` A native §38.18 gate acts by $T(q)=Lq\bar R$. Either factor can be any of the eight rotors $(1\pm i\pm j\pm k)/2$. The two factors within a draw may be dependent. Draw the single gate from a fixed distribution and draw both gates in the two-step word independently from that same distribution. The observer has calibrated unoriented axes $i,j,k$ and can evaluate the same realized gate or word on inputs $1,i$. Their relative orientation is $T(i)\overline{T(1)}=Li\bar L$, with the total left rotor for a word. If the preparations use $R=L$ throughout, the endpoint from input $1$ is always $1$ in both experiments.
-
-`ARGUED` Each left rotor acts on the three unoriented axes by a forward or reverse three-cycle. Every diagonal entry of the conjugation rotation matrix is the sum of two squared coordinates minus the other two, hence zero. The other entries are in $\{0,\pm1\}$, and each column is a unit vector. The resulting axis permutation has no fixed point and must be a three-cycle. Let $p$ be the probability of the forward cycle sending $i$ to $j$. Adding the steps modulo three gives the one-gate and two-gate distributions on axes $(i,j,k)$,
-
-$$
-u=(0,p,1-p),\qquad v=(2p(1-p),(1-p)^2,p^2).
-$$
-
-Returning to $i$ takes opposite directions on the two steps. For total variation $\tfrac12\sum_a|u_a-v_a|$, symmetry reduces the calculation to $p\ge1/2$. With $p_*=(\sqrt5-1)/2$, the distance is $2p(1-p)$ on $[1/2,p_*]$ and $p-(1-p)^2$ on $[p_*,1]$. The first expression decreases and the second increases, giving the sharp bound
-
-$$
-d_{\rm TV}(u,v)\ge 2(\sqrt5-2).
-$$
-
-For $b=(1+i+j+k)/2$, choose $L=R=b$ with probability $p_*$ and $L=R=\bar b$ otherwise. This attains the bound while fixing the recorded endpoint. Retaining the transported axis separates the two predicted distributions by at least about $0.4721$ in total variation. The comparison uses independent steps and a common calibrated frame. Matching the external duration of the two routes requires an additional segment-time calibration. [Gate order and spin transport](#mirror-native-cyclic-spin-clock)
+[Can one transported axis distinguish one gate from two when a recorded endpoint agrees?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-random-frames)
 
 <a id="mirror-native-one-two-chiral-readout"></a>
 
-**Which phase measurement distinguishes one gate from a two-gate realization of the same bilateral transport?** `MODEL` Native address $30030$ has rotor pair $(b,b)$ with $b=(1+i+j+k)/2$, and address $1$ has the inverse pair $(\bar b,\bar b)$. Execute $30030$ once in one arm and $1$ twice in the other in a common frame. Since $b^3=-1$, the second word has rotor pair $(-b,-b)$. For every quaternion $q$ we have $(-b)q\overline{(-b)}=bq\bar b$. Even the full four real coordinates give the same endpoint transport. For $q=i$ the two routes are $i\to j$ and $i\to k\to j$. Interpolating by short great-circle arcs between successive axes gives total lengths $\pi/2$ and $\pi$. At the same angular speed they take different times. [Single-sided signs of native half-turn words](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
-
-`ARGUED` The relative element for these words in the cover $\operatorname{Spin}(4)=\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R$ of four-dimensional rotations is the central pair $(-1,-1)$. Suppose an instrument can coherently apply the **specified signed left rotor in each arm** to the same normalized chiral spinor $\psi$, with calibrated relative scalar phase. The outputs are $b\psi$ and $-b\psi$, giving bright-port probability $\|(b\psi-b\psi)/2\|^2=0$ at zero recombination phase. A control using the same lift in both arms gives probability $1$. An implementation of only the bilateral quaternion map specifies the rotation. The chiral reading additionally requires implementing its chosen lift and preserving the relative sign.
+[Which phase measurement distinguishes one gate from a two-gate realization of the same bilateral transport?](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-chiral-readout)
 
 <a id="mirror-native-three-axis-coherent-cut"></a>
 
-**If two orthogonal arcs have the clock time of the direct arc, can reading the path label at the junction change the final probability?** `MODEL` Use the [logarithmic arc clock on three axis labels](#mirror-native-three-axis-clock-semigroup). Two equal acute arcs meet at a right angle, so the direct arc satisfies $\cos c=\cos^2a$ and $T(c)=2T(a)$. Supply three orthogonal coherent modes for the axis labels $0,1,2$. Let $S$ shift the label forward and $S^{-1}=S^2$ shift it backward. A step $uS+vS^{-1}$ with complex amplitudes for the two shifts is unitary only if $u\bar v=0$ and $|u|^2+|v|^2=1$. This follows by expanding its adjoint product in the linearly independent matrices $I,S,S^2$. An amplitude for retaining the label allows both directions to occur in a coherent step on these three modes.
-
-`ARGUED` The equal-mode projector is $\Pi=(I+S+S^2)/3$. Choose a coupling frequency $\omega>0$ and propagator $U(t)=I+(e^{-i\omega t}-1)\Pi$. Taking $\cos a=e^{-\pi/(K\omega)}$ gives each leg clock time $T(a)=-K\log\cos a=\pi/\omega$. The half-time propagator is the rational matrix $I-2\Pi$, and the full propagator is the identity. Starting in mode $0$, the amplitudes at the junction are $1/3,-2/3,-2/3$. With coherence preserved, the three contributions to the return amplitude sum to one. If an ideal label measurement is made and its result discarded at the junction, the conditional probability of returning from each label on the second leg equals its probability of arrival on the first leg. The final return probability is
-
-$$
-\left(\frac19\right)^2+2\left(\frac49\right)^2=\frac{11}{27}.
-$$
-
-A junction channel $\rho\mapsto\lambda\rho+(1-\lambda)\operatorname{diag}\rho$, $0\le\lambda\le1$, gives return probability $(11+16\lambda)/27$. The clock time, both propagators, and endpoint probes are fixed throughout. This finite sum of path amplitudes uses the specified three-mode coupler and junction operation. The native gates supply the cyclic labels.
+[If two orthogonal arcs have the clock time of the direct arc, can reading the path label at the junction change the final probability?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-coherent-cut)
 
 <a id="mirror-native-three-mode-prime-visibility"></a>
 
-**Can a prime echo separate spectral phase averaging from a midpoint record?** `MODEL` Use the equal-time three-mode coupler above. Its return-amplitude weights are $w=(1,4,4)/9$. At the junction phase mode $j$ by $e^{id_j\Gamma_j}$, with signed ordinates drawn from the centered width-one Poisson law. Write $M(s)=\mathbb E\cos(s\Gamma)=Y(s)/Z$. Within each trial the randomly chosen sharing partition assigns one draw to each block, independently between blocks. Let $c_{ij}$ be the probability that modes $i,j$ share a draw. An additional unread label measurement occurs independently with probability $1-\lambda$. Take $(d_0,d_1,d_2)=(0,s,-s)$, keeping the geometric clock fixed while scanning the phase gain. The midpoint channel multiplies each off-diagonal entry by $\lambda\mathbb E e^{i(d_i\Gamma_i-d_j\Gamma_j)}$. Thus the return probability is
-$$
- P(s)=\frac{11}{27}+\frac{\lambda}{81}
- \left(16M(s)+32\bigl(c_{12}M(2s)+(1-c_{12})M(s)^2\bigr)\right).
-$$
-The value $P(0)=(11+16\lambda)/27$ calibrates the residual visibility. If the apparatus retains the actual draws, applying the inverse phases within that trial before the second leg restores this value at every delay. A fully recorded and discarded label gives $11/27$ even after this phase reversal. [Equal-time coupler and junction measurement](#mirror-native-three-axis-coherent-cut)
-
-`ARGUED` At $s_*=\log(2)/2$, only the shared-pair term reaches the first prime. The right-minus-left slope jump is $(64/81)\lambda c_{12}J$, where $J=\log(2)/(\sqrt2 Z)$. More generally, phase modes $i,j$ oppositely and leave the third unphased. The jump is $4\lambda w_iw_j c_{ij}J$. Three choices recover all three pairwise sharing rates for $\lambda>0$. Draws that coincide by chance contribute to the independent term. [Paired-zero explicit formula and its slope jumps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-`CERT` For modes $1,2$, take $d=10^{-3}$ and estimate the jump by $(P(s_*+d)-2P(s_*)+P(s_*-d))/d$. If each probability has absolute error at most $10^{-4}$, the jump error is below $0.93$. In fact $0.04586<Z<0.04614$ and the explicit formula gives $|M''|<110$ away from the prime on $[0.28,0.73]$, using $(Z+2\cosh(0.365)+(1-e^{-0.56})^{-1})/Z$. Within $0.01$ of $s_*$, a centered secant of half-width $0.05$ and $|M|\le1$ give $|M'|\le20+110(0.05)/2<23$. The formula for $P$ then gives $|P''|<527$ on either side of $s_*$ in this neighborhood. The three-point jump error is bounded by $527d+4\times10^{-4}/d$. At $\lambda=1$ the jump is zero for $c_{12}=0$ and exceeds $8$ for $c_{12}=1$, so a threshold of $4$ distinguishes these two models. [Full-spectrum normalization bounds](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate)
-
-A single application of this diagonal phase channel on one three-mode input depends only on the pairwise rates, even if all delays and output measurements are varied. When $\lambda=0$, the averaged channel completely dephases the mode for every partition mixture. From this channel alone the three-way sharing fraction $q$ can be anywhere in $[0,1]$. At positive visibility the channel determines the pairwise rates. For fixed feasible pairwise rates the exact compatible interval is
-$$
-\max\!\left(0,\frac{c_{01}+c_{02}+c_{12}-1}{2}\right)\le q\le\min_{i<j}c_{ij}.
-$$
-Indeed, the three pair-only fractions are $c_{ij}-q$, and the independent fraction is $1-\sum_{i<j}c_{ij}+2q$. For instance, $1/4$ all shared and $3/4$ independent gives the same entire channel as assigning $1/4$ to each of the three pair-only partitions and $1/4$ to the independent one. This ambiguity concerns one use of the phase channel. The [three-detector experiment](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) also measures a joint three-click probability.
+[Can a prime echo separate spectral phase averaging from a midpoint record?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-prime-visibility)
 
 <a id="mirror-native-three-mode-joint-phase"></a>
 
-**Can two probes in the same trial determine the remaining three-way sharing fraction?** `MODEL` Prepare two distinguishable three-mode probes in $(|0,1\rangle+|2,2\rangle)/\sqrt2$. Apply the same diagonal phase unitary to each probe, with phase $s\Gamma_j$ on mode $j$ and with the **same realized triplet** $(\Gamma_0,\Gamma_1,\Gamma_2)$ throughout that trial. A projection back onto the prepared superposition has probability $(1+C)/2$, where $C=\mathbb E\cos(s(\Gamma_0+\Gamma_1-2\Gamma_2))$. This requires coherent preparation and joint readout. If the two-history coherence has a known constant visibility $v>0$, the observed contrast is $vC$ and zero delay calibrates $v$.
+[Can two probes in the same trial determine the remaining three-way sharing fraction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-joint-phase)
 
-`ARGUED` Put $a=M(s)$ and $b=M(2s)$. The five partitions (all shared, only $01$, only $02$, only $12$, independent) have contrasts $1,b^2,a^2,a^2,a^2b$. Using the [pairwise sharing rates](#mirror-native-three-mode-prime-visibility), we obtain
+<a id="mirror-native-three-mode-partition-visibility"></a>
+
+[How many probes identify sharing fractions if each partition has its own unknown visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-partition-visibility)
+
+<a id="mirror-native-three-mode-dictionary-tags"></a>
+
+[If different draws can be correlated, can an observed coincidence establish shared sampling?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-dictionary-tags)
+
+<a id="mirror-native-paired-heights-at-log-four"></a>
+
+[How many zero pairs keep the sharing measurement identifiable at a prime-power delay?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-paired-heights-at-log-four)
+
+<a id="mirror-native-prime-four-independent-drift"></a>
+
+[Can the two laboratories use different cutoffs and still apply a single probability threshold?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-prime-four-independent-drift)
+
+<a id="mirror-native-two-delay-prime-four"></a>
+
+**Does a change of observation slice separate two prime-power echoes at the same setting?** `MODEL` In the equal superposition of the histories $|0,1\rangle$ and $|2,2\rangle$, use delay $s$ on the first probe and $t$ on the second. Their phase difference is $s\Gamma_0+t\Gamma_1-(s+t)\Gamma_2$. Use the two earlier unit-visibility preparations whose three pair rates are $1/4$ and whose all-shared fractions are respectively $1/4$ and zero. Let $P_+,P_0$ be their joint projection probabilities. Put $x=M(s)$, $y=M(t)$, $z=M(s+t)$ for the centered width-one signed Poisson law. Independent draws between partition blocks give
 $$
- C=a^2b+c_{01}(b^2-a^2b)+(c_{02}+c_{12})(a^2-a^2b)+qA,\qquad
- A=(1-b)(1+b-2a^2).
+ A(s,t)=8(P_+-P_0)=1-x^2-y^2-z^2+2xyz.
 $$
-Because $1+b=2\mathbb E\cos^2(s\Gamma)$, the coefficient is $2(1-b)\operatorname{Var}(\cos(s\Gamma))$. This formula gives the exact nondegeneracy condition for this probe. Redrawing the whole triplet independently for the second probe gives a product of one-use channels, which preserves the one-use ambiguity.
+Indeed the five partition contrasts are $1,z^2,y^2,x^2,xyz$ in the order (all, only $01$, only $02$, only $12$, independent). The same expression is the Gram determinant of $1,e^{is\Gamma},e^{i(s+t)\Gamma}$ in the spectral probability space. [Same-trial joint projection](#mirror-native-three-mode-joint-phase)
 
-`CERT` At $s=1/20$ the [full-spectrum interpolation](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate) yields $0.0892<a<0.1021$ and $-0.1566<b<-0.1440$. Use $h=1/10$ and evaluate the stated bound for $1-M$ at $h/2,h$, with the same calibrated $Z$ and $Y(h)$ intervals. Endpoint substitution gives $0.94<A<0.98$. For exact pairwise rates and spectral calibration, an absolute error $\eta$ in $C$ gives an error at most $\eta/0.94$ in $q$. The two preparations with $c_{01}=c_{02}=c_{12}=1/4$ and $q=1/4$ or $0$ differ in joint projection probability by $vA/8>0.1175v$. Together with the three pair rates, this one joint setting determines the weights of all five partitions.
-
-<a id="mirror-native-tetra-record-phase-threshold"></a>
-
-**How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?** `MODEL` Four paths with matched clocks leave records $e_1=(1,0)$ and $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$ for $k=0,1,2$ in the same two-level environment. Write $G_{ij}=e_i^*e_j$. Mixing this preparation with complete dephasing gives $C(p)=pG+(1-p)I$ for $0\le p\le1$. Measure the pairwise complex overlaps in a common phase reference with normalized diagonal. Tetrahedral records in phase damping are studied by [Kayser, Luoma and Strunz](https://doi.org/10.1103/PhysRevA.92.052117).
-
-`ARGUED` Direct calculation gives $\sum_j e_je_j^*=2I_2$, hence $G^2=2G$, and $|G_{ij}|=1/\sqrt3$ for $i\ne j$. Put $P=G/2$ and measure $F(C)=\operatorname{tr}(PC)/4$. Then $P$ is a projector and $F(C(p))=(1+p)/2$. Maximizing over unit scalar phases $z_j$ aligns the four summands for each two-level unit vector $\psi$, giving
-
+`ARGUED` Take the complete spectrum and put $r=\log2$, $a=M(r)$, $b=M(2r)$, $J_2=\log2/(\sqrt2 Z)$ and $J_4=\log2/(2Z)$. Let $D_+$ and $D_-$ be the right-minus-left slope jumps at $u=0$ along $(s,t)=(r+u,r+u)$ and $(r+u,r-u)$. Reversing the direction of a scalar argument preserves its slope-jump sign. The two terms from lag $r$ therefore agree on the two slices. The sum $s+t$ crosses $\log4$ at speed two on the first slice and stays fixed on the second. This gives
 $$
-\max_{|z_j|=1}F(zz^*)=\frac18\left(\max_{\|\psi\|=1}\sum_j|e_j^*\psi|\right)^2
-=\frac{2+\sqrt3}{4}.
+ D_-=-4a(1-b)J_2,\qquad D_+-D_-=4(a^2-b)J_4.
 $$
+Enclose the first $10142$ zero pairs at $r,2r$ and bound the omitted numerator at each delay by $0.04614-Z_{10142}$ as in the earlier prime-power calculation. This yields $-0.38255<a<-0.36856$, $-0.05208<b<-0.04003$ and $5.28<D_+-D_-<6.00$. The subtraction isolates the response of the combined delay even while both individual delays encounter the first prime. [Tabulated heights and tail enclosure](#mirror-native-paired-heights-at-log-four)
 
-To evaluate the last maximum let $x_j=|e_j^*\psi|^2$. The four unit Bloch vectors $n_j$ are vertices of a regular tetrahedron, so $\sum n_j=0$ and $\sum n_j n_j^\top=4I_3/3$. Writing $u$ for the unit Bloch vector of $\psi$ gives $x_j=(1+n_j\cdot u)/2$, hence $\sum x_j=2$ and $\sum x_j^2=4/3$. If one entry is zero or one, the other three must be equal. At any constrained extremum with $0<x_j<1$, $1/(2\sqrt{x_j})$ is affine in $x_j$. Strict convexity allows at most two distinct values. If one value occurs only once, the two constraints put that entry on the boundary. In the remaining interior case the values $(1\pm1/\sqrt3)/2$ each occur twice. Here $\bigl(\sum\sqrt{x_j}\bigr)^2=4+4\sqrt{2/3}$. The two boundary cases give $6$ and $4+2\sqrt3$. The maximum is attained at $\psi=e_1$.
+<a id="mirror-native-prime-four-square-readout"></a>
 
-Conversely let $A=\sqrt3G+(1-\sqrt3)I$. All entries of its four columns have modulus one. Sampling those columns equally gives $AA^*/4=C(\sqrt3/2)$. Independent fair signs have correlation matrix $I$, and mixing with them covers all $0\le p\le\sqrt3/2$. Thus precisely those $p$ admit a mixture of arbitrarily correlated scalar phases in this family. If every complex off-diagonal overlap has absolute error at most $\epsilon$, their twelve contributions to $F$ give total error at most $\sqrt3\,\epsilon/2$. An observed value above $(2+\sqrt3)/4$ by more than that margin excludes the entire scalar phase model.
+**Can finite delay settings detect the isolated echo?** `CERT` Use the [two-delay probability contrast](#mirror-native-two-delay-prime-four) at $r=\log2$. Put $r_\pm=r\pm h$ and measure
+$$
+ R_h=\frac{A(r_+,r_+)+A(r_-,r_-)-2A(r_+,r_-)}{h}.
+$$
+Symmetry combines two opposite corners into one setting. The resulting mixed difference cancels each term that depends on only one of the two delays. At $h=1/20000$, measure both preparations at all three settings with absolute error at most $10^{-6}$ in each of the six probabilities. The measured $R_h$ exceeds $3$ for the full Poisson spectrum and is below $3$ when only the first two conjugate pairs are retained and renormalized. This comparison assumes the indicated phase settings and unit visibility.
+
+To bound the finite-step error, use $a_\pm=M(r_\pm)$, $a=M(r)$, $b=M(2r)$ and $e_\pm=M(2r\pm2h)-b$. Direct expansion gives
+$$
+ hR_h=2(a^2-b)(e_++e_-)+2b(a_+-a_-)^2
+ -(e_+^2+e_-^2)+2\sum_{\sigma=\pm}(a_\sigma^2-a^2)e_\sigma.
+$$
+For the full spectrum on the relevant arcs on either side of $r,2r$, the explicit formula gives $|M''|<100$. Indeed, away from the atoms and within $[0.58,1.51]$, its bound is $(Z+2\cosh(1.51/2)+(1-e^{-1.16})^{-1})/Z$. A one-sided secant of length $0.1$ taken away from the nearby atom stays in the same smooth interval and gives $|M'|\le2/0.1+100(0.1)/2=25$. Thus $|a_\pm-a|\le25h$, $|e_\pm|\le50h$ and $|(e_++e_-)-2hJ_4|\le100(2h)^2$. With $|a^2-b|<0.21$ and $|b|<0.053$, substitution in the expansion gives $|R_h-4(a^2-b)J_4|<16000h$. Using $A=8(P_+-P_0)$, the raw probability errors add at most $64\times10^{-6}/h=1.28$. Hence the measured full-spectrum result exceeds $5.28-0.8-1.28=3.20$.
+
+For a cutoff at the second positive height $\gamma_2<22$, $|M'|\le22$ and $|M''|\le22^2$ everywhere. Differentiating the Gram polynomial gives $|\partial_s\partial_t A|\le12\cdot22^2$. Its integral over the square is $hR_h$, so the measured finite-spectrum result has magnitude at most $48\cdot22^2 h+1.28<2.45$. Higher cutoffs need their own finite-step bound. [First positive ordinates and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
 <a id="mirror-native-three-record-phase-mixtures"></a>
 
-**If all overlaps of three path records are known, can a single use of the junction identify the mechanism that produced them?** `MODEL` At the [equal-clock three-mode junction](#mirror-native-three-axis-coherent-cut), label $j$ is retained while the environment enters a unit state $e_j$. The path may be prepared and measured arbitrarily, and the environment is discarded after that use. For $G_{jk}=\langle e_j,e_k\rangle$ linear in its second argument, the $jk$ entry of the path density matrix is multiplied by $G_{kj}$. Applying random scalar phases $z_j$ of unit magnitude to the paths and averaging also gives this form, with $G_{jk}=\mathbb E(\bar z_j z_k)$.
+[If all overlaps of three path records are known, can a single use of the junction identify the mechanism that produced them?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-record-phase-mixtures)
 
-`ARGUED` Every positive semidefinite complex correlation matrix with three labels and unit diagonal admits a probability mixture of unit phases. Take the decomposition given earlier. On each matrix unit $|j\rangle\langle k|$ the random phase channel and the environment model both act by multiplying by $G_{kj}$. These matrix units span the full operator space. Tensoring the identical maps with an identity channel also preserves equality for arbitrary ancillary inputs. [Three-label phase decomposition](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-omega-phase-correlation)
+<a id="mirror-native-three-axis-record-tomography"></a>
 
-Consequently a suitable random phase model reproduces every path experiment using this junction once, including a probe entangled with an auxiliary system. Measured overlaps can still rule out a particular specified phase distribution. Reusing the same environment introduces correlations across uses that require separate observations. [Li and Tam on extreme correlation matrices](https://doi.org/10.1137/S0895479892240683) · [Buscemi et al. on low-dimensional decoherence channels](https://doi.org/10.1103/PhysRevLett.95.090501)
+[Does a probability of $11/27$ for returning to the original port after two intervals establish that the observer stored a path label at the midpoint?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-record-tomography)
+
+<a id="mirror-quarter-equal-clock-onboard-turn"></a>
+
+**One quadrant and two quadrants can reunite at the same place and laboratory time with equal clock readings. Where does the same next instruction take them?** `MODEL` Use the static product spacetime $dt^2-R^2ds^2_{S^3}$ with $c=1$ and $R=2/\pi$, so each great-circle quadrant has length one. Use the [two-route clock calibration](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes) to travel from $1$ to $i$. On the direct route wait at rest for $9/4$, then traverse one leg at speed $12/13$. On the broken route traverse two legs via $j$ at speed $3/5$, allowing an instantaneous change of direction at the corner. Both arrive at laboratory time $10/3$. The direct clock records $9/4+(13/12)(5/13)=8/3$ and the broken clock records $(10/3)(4/5)=8/3$. This calibration specifies the speeds and the wait.
+
+`ARGUED` First use a directed pointer parallel transported by the spatial Levi-Civita connection. Along a quadrant $x\to y$, the initial tangent $y$ becomes $-x$, and directions perpendicular to both $x,y$ stay fixed. An initial pointer $j$ reaches $i$ as $j$ by the direct route. The first leg of the broken route sends it to $-1$, and the second keeps it there. From the reunion point $i$, direct each traveler along the carried pointer through the same central angle $\theta$. The endpoints are
+
+$$
+x_{\rm direct}=i\cos\theta+j\sin\theta,\qquad
+x_{\rm via}=i\cos\theta-1\sin\theta .
+$$
+
+One further quadrant takes the travelers to $j$ and $-1$, two positions represented by orthogonal unit vectors. An external frame instructing both travelers to reach the same target $j$ takes both there. The reference frame of the command is an experimental choice.
+
+More generally, an initial unit pointer $a i+b j+d k$ reaches $i$ as $-a+bj+dk$ and $-b-aj+dk$ on the two routes. Their dot product is $d^2$. After the common onboard command the terminal dot product is $\cos^2\theta+d^2\sin^2\theta$. For $\sin\theta=0$ every pointer gives the same position. At other angles exactly the two oriented pointers $+k,-k$ do so. The pointer $j$ gives the right angle above. This calculation uses round parallel transport. Whenever the two geometric endpoints differ, a deterministic controller that reproduces both must distinguish the two states at $i$, for example using the carried direction or a route bit. A fixed native gate word on $i$ gives one signed output. For the quadrant with initial pointer $j$, selecting native address $65$ on the direct branch and $10$ on the broken branch reproduces the signed endpoints $j$ and $-1$. From $i$, native words produce endpoints within the 24 signed Hurwitz units. The continuous arcs and their timing belong to the geometric model.
+
+<a id="mirror-quarter-midpoint-three-first-arrivals"></a>
+
+**Can receivers locate the side of the equator visited by the broken route using a single flash?** `MODEL` Use the static round product spacetime of radius $R$, with $c=1$. Let the waypoint be $m=bj+ck$. Start with pointer $+i$, continue from the reunion at $i$ through a known angle $0<\theta\le\pi/2$, and emit a flash at $x=i\cos\theta-m\sin\theta$. Receivers at $j,-j,k$ share a clock origin. The emission time is unknown. The earliest light signal follows a shortest great-circle arc. Write $s=\sin\theta$ and let $t_0$ be the emission time plus $R\pi/2$. The three first arrivals are
+
+$$
+t_j=t_0+R\arcsin(bs),\quad t_{-j}=t_0-R\arcsin(bs),\quad t_k=t_0+R\arcsin(cs).
+$$
+
+The first pair averages to $t_0$, giving $b=\sin((t_j-t_0)/R)/s$ and $c=\sin((t_k-t_0)/R)/s$. The single flash determines the oriented waypoint.
+
+`ARGUED` On the full real equatorial circle, an unknown common time shift leaves any two fixed receivers with one continuous time difference $D(m)$. The difference $D(m)-D(-m)$ changes sign after half a turn, so at least one antipodal pair gives the same data. The three receivers above attain the minimum. If each timestamp has absolute error at most $\eta$, the errors $u,v$ in the two baseline-corrected times satisfy $|u|\le\eta,\ |u|+|v|\le2\eta$. Indeed the sum of the absolute half-difference and absolute half-sum of the first two timestamp errors is at most $\eta$. Since sine is $1$-Lipschitz, the raw reconstruction has Euclidean error at most $2\eta/(R\sin\theta)$ in the $(b,c)$ plane. For a fixed timing resolution the directional uncertainty grows at small continuation angles.
+
+<a id="mirror-quarter-receiver-first-prime"></a>
+
+**How can a measurable route difference after equal-clock reunion be coupled to the prime spectrum?** `MODEL` Keep $R=2/\pi$. Follow the carried pointers $j,-1$ from $i$ through the same angle $\theta\in[0,\pi/2]$ and flash from both endpoints at the same laboratory time. A stationary receiver at $j$ lies at central angles $\pi/2-\theta$ and $\pi/2$ from the sources. Its first-arrival lag is $\delta=R\theta$. Store both timestamps, then use a shared phase reference to prepare two equal-amplitude coherent channels arriving together at a combiner. Convert the timestamp difference to a phase difference $\Gamma\delta$ with calibrated unit gain. The readout apparatus supplies this coupling.
+
+`ARGUED` Use the signed ordinates $\gamma$ in the book's [classical critical-line result](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh). Draw $\Gamma$ independently in each trial and use the same draw in both channels. Give each entry, counted with multiplicity, probability $1/[Z(1+\gamma^2)]$, where $Z=\sum_\gamma(1+\gamma^2)^{-1}$. With $F(u)=\mathbb E\cos(\Gamma u)$, the balanced combiner gives dark-port probability $P(\theta)=(1-F(R\theta))/2$. The [slope jump in the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives $F'(\log m+)-F'(\log m-)=\Lambda(m)/(Z\sqrt m)$. The scan covers $0\le R\theta\le1$ and $\log2<1<\log3$. Its unique interior prime-power corner satisfies
+
+$$
+\theta_0=\tfrac{\pi}{2}\log2,\qquad P'(\theta_0+)-P'(\theta_0-)=-\frac{R\log 2}{2Z\sqrt2}.
+$$
+
+Every finite zero table gives a smooth cosine sum. Inferring the corner from finite differences requires bounds on the omitted spectrum and the measurement errors.
+
+<a id="mirror-arc-same-path-memory-different-clocks"></a>
+
+**Do the same equatorial displacement, path records and fringes fix the elapsed time on a moving clock?** `MODEL` In a flat laboratory send two clocks from the same event along mirror-image routes. They must reach coordinates $\pm d$ at laboratory time $T/2$, with $d=(3/5)cT/2$, and return to the origin at $T$. Compare two speed schedules. In the first, travel out at $3c/5$ throughout the first half, then retrace the path. In the second, travel out at $4c/5$ for $7/8$ of the first half and back inward at that speed for the remaining $1/8$. Retrace this schedule in reverse order during the second half. Both reach the prescribed midpoints since $(7/8-1/8)(4/5)=3/5$. Allow ideal instantaneous turns. Within either schedule the two clocks agree. Compared with a stationary laboratory clock, their proper time is $4T/5$ in the first schedule and $3T/5$ in the second.
+
+`ARGUED` Use a separate coherent preparation to read the path memory. In both settings assign equal path amplitudes and the pure record states $d_0=(1,0)$ and $d_1=(3/5,4/5)$. Match all other degrees of freedom and scan a calibrated relative phase $\phi$. The balanced bright-port probability is $(1+(3/5)\cos\phi)/2$ in both settings. With equal path priors, optimal discrimination using only the record has success probability $(1+\sqrt{1-|\langle d_0,d_1\rangle|^2})/2=9/10$. Within each setting any common phase proportional to elapsed proper time cancels from the arm difference. The laboratory clock comparison resolves the change of $T/5$ between settings. The fringe and the two record states give identical statistics. Clock comparison, path marking and final recombination are independently specified parts of this experiment.
+
+<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
+
+[Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+
+<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
+
+[Measuring the whole shell volume from grazing returns](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+
+<a id="mirror-arc-shell-volume-and-local-noise"></a>
+
+[Timing errors in volume and local-ruler recovery](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 
 - <a id="mirror-equator-acceleration-limited-clock"></a> [If the clock must stop at the equator before returning, how far can it travel and how much proper time can it accumulate?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
 - <a id="mirror-equator-bounded-clock-range"></a> [Which proper times can a traveling clock attain under the same acceleration cap and equatorial budget?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
 
+<a id="mirror-right-rail-equal-clock-threshold"></a>
+
+**How soon can a clock on a diagonal rail and one on a right-angle rail arrive together with equal readings?** `MODEL` In an inertial laboratory in flat spacetime the diagonal rail has length $\sqrt2\,\ell$, and the other rail consists of two perpendicular straight legs, each of length $\ell>0$. Both clocks depart at rest at the same event and reunite at rest at the same endpoint at laboratory time $T$. Their proper acceleration has magnitude at most $a$. Motion is monotone on each leg and time at rest is allowed. The clock on the bent rail must stop at the corner, with its corner arrival time free. [Attainable clock interval on one leg](#mirror-equator-bounded-clock-range)
+
+`ARGUED` For a leg of length $\ell$ and duration $H$, write $x=a\ell/(2c^2)$ and $S=aH/c$. Measure clock loss $H-\tau$ in units of $2c/a$. Its maximum is $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$. For the minimum let $z$ be the hyperbolic tangent of half the peak cruise rapidity. Expressing the acceleration, cruise and deceleration solution in this parameter gives
+$$
+S_x(z)=\frac{x}{z}+(x+2)z,\qquad J_x(z)=(x+2)z-2\operatorname{artanh}z,\qquad
+0<z\le z_0=\sqrt{\frac{x}{x+2}} .
+$$
+Here $J_x$ is the minimum loss. As the available duration $S$ grows, $z$ decreases and $dJ_x/dS=-z^2/(1-z^2)$ strictly increases. The loss is strictly convex in duration. Since the two legs have equal lengths, giving each $T/2$ uniquely maximizes the proper time on the bent rail.
+
+Put $S=aT/(2c)$ and take $S=S_x(z)$. Both routes are feasible for $S\ge S_{\min}=2\sqrt{x(x+2)}$. The diagonal needs only $2\sqrt{\sqrt2 x(\sqrt2 x+2)}<2S_{\min}$ units of $c/a$. The loss interval on the bent rail is $[2J_x(z),2F(x)]$, all of it attainable with the equal split. The largest loss on the diagonal is $F(\sqrt2 x)<2F(x)$, since $F'(x)=\sqrt{x/(2+x)}$ gives $F(kx)<k^{3/2}F(x)$ for $k>1$. The diagonal can attain its largest loss at every feasible duration by adding rest time. Once the lower end of the bent-rail interval falls to or below that loss, the bent rail can attain the very same value. Thus equal readings are possible exactly when $2J_x(z)\le F(\sqrt2 x)$. The equality defines a unique $z_*$ because $J_x$ increases from zero to $F(x)$. Throughout $S_{\min}\le S<S_x(z_*)$ both clocks can reach the reunion event, yet even the largest reading on the bent rail falls below the smallest one on the diagonal.
+
+`CERT` At $x=1/4$, $S_{\min}=1.5$ and $1.64220<S_x(z_*)<1.64221$. The critical equation brackets $z_*$ between $0.21638873$ and $0.21638875$.
+
+`ARGUED` Shortening the rails leaves a relative time gap. As $x\downarrow0$, expanding at $z=yz_0$ gives $2J_x(yz_0)/F(x)\to3y-y^3$ uniformly on $0\le y\le1$, while $F(\sqrt2 x)/F(x)\to2^{3/4}$. Let $y_*\in(0,1)$ be the unique solution to $3y_*-y_*^3=2^{3/4}$. The earliest possible equal reading $T_*$ divided by the earliest feasible arrival $T_{\min}$ on the bent rail tends to $(y_*+1/y_*)/2\simeq1.09171347$. This ratio applies to straight rails with a finite proper acceleration bound and mandatory rest at the corner.
+
+<a id="mirror-right-rail-midtime-clock-rate"></a>
+
+**When the diagonal and bent rails first allow equal endpoint readings, can a further clock reading distinguish the paths?** `MODEL` In the [first-equality experiment](#mirror-right-rail-equal-clock-threshold) take $x=a\ell/(2c^2)=1/4$ and require equal readings at the reunion time $T_*$. The two legs on the bent rail must then use the unique maximum-proper-time schedule and equal durations. The diagonal must minimize proper time. Its momentum parameter $u=\gamma |v|/c$ rises from zero to $h=\sqrt{\sqrt2 x(\sqrt2 x+2)}$ at the maximum slope and falls to zero at the opposite limit, allowing waits at either endpoint. This follows from the equality conditions for the lower clock bound. Attaining $F(\sqrt2 x)$ requires reaching $h$, and the two saturated crossings already exhaust the available displacement. If the diagonal clock splits its wait equally between the endpoints, both cumulative readings at $T_*/2$ are exactly half their common terminal reading.
+
+`ARGUED` Use synchronized laboratory time tags to mark $[T_*/2-\Delta t,T_*/2+\Delta t]$. Each clock reports its proper-time increment divided by $2\Delta t$, so their rates can be compared at different spatial locations. Write $S=aT_*/(2c)$, $s=a(t-T_*/2)/c$, $w=a\Delta t/c$ and $m=2h-S$. The clock on the bent rail stops at the corner and has $u=|s|$ within the window if $w$ is below its peak momentum parameter. On the diagonal the peak can shift to $s=b$ with $|b|\le S-h$, giving $u=(h-|s-b|)_+$. For $0<w<\min(m,S-h)$ every diagonal schedule is moving throughout the window. Its rate $1/\sqrt{1+u^2}$ increases with $|s-b|$, so its average over the symmetric window is largest at $|b|=S-h$. The resulting values are
+$$
+B=\frac{\operatorname{arsinh}w}{w},\qquad D_{\max}
+=\frac{\operatorname{arsinh}(m+w)-\operatorname{arsinh}(m-w)}{2w},
+$$
+where $B$ is the rate on the bent rail and $D_{\max}$ is the attainable maximum on the diagonal.
+
+`CERT` Here $m\simeq0.18219494$, $S-h\simeq0.73000393$, and the peak momentum parameter on the bent rail exceeds $0.45$. Taking $w=1/10$ gives $B\simeq0.99834079$ and $D_{\max}\simeq0.98237534$. An absolute error strictly below $(B-D_{\max})/2\simeq0.00798273$ in the reported mean rate guarantees discrimination between the two routes. At equality the midpoint report fits both. If the laboratory time tags are exact and each of the two proper-time stamps has absolute error at most $\varepsilon$, the rate error is at most $\varepsilon/\Delta t$. The threshold applies to the specified preparation and exact terminal equality at $T_*$.
+### D.5.13.1 Tetrahedral path records and their discrimination {#mirror-tetrahedral-path-discrimination}
+
+Start with the [four-path witness](#mirror-native-four-path-phase-witness). Its [three-phase visibility threshold](#mirror-tetra-three-phase-threshold) and [admissible mixtures](#mirror-tetra-native-mask-weights) describe which scalar phase preparations can reproduce the records. To distinguish preparations experimentally, compare the [single passage](#mirror-tetra-single-use-distance) with the [repeated binary reading](#mirror-tetra-repeated-binary-readout).
+
+<a id="mirror-native-tetra-record-phase-threshold"></a>
+
+[How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
+
 <a id="mirror-native-four-path-phase-witness"></a>
 
-**Can a fourth coherent reference path rule out all random scalar phases with a finite error margin?** `MODEL` Prepare four modes with matched timing at the junction. Measure pairwise fringes in a common phase reference to obtain the complex overlaps of four unit environment records, using $G_{jk}$ linear in the second argument. The fourth mode and its phase calibration are additional instrument requirements. Combine the overlaps into
+[Can a fourth coherent reference path rule out all random scalar phases with a finite error margin?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
+
+<a id="mirror-tetra-three-phase-threshold"></a>
+
+[At what visibility can three equally spaced phase settings reproduce four tetrahedral path records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
+
+<a id="mirror-native-fiber-slice-phase-threshold"></a>
+
+[Which phase circle cut from the same rotor orbit can reproduce higher four-path visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
+
+<a id="mirror-tetra-native-mask-weights"></a>
+
+[When four matched paths attain the scalar phase bound, which mixtures remain possible?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
+
+<a id="mirror-tetra-single-use-distance"></a>
+
+[How reliably can one identify tetrahedral records after one passage through the junction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
+
+<a id="mirror-tetra-repeated-binary-readout"></a>
+
+[If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
+
+### D.5.13.2 Observer windows and six-beat transport {#mirror-observer-window-and-six-beat-transport}
+
+The [first overlap of two native directions](#mirror-native-first-overlapping-slices) concerns the width of the observer’s window. Once that window is fixed, compare [applying a cut on each beat](#mirror-native-sixfold-projection-transport) with [retaining every trial and discarding the intermediate record](#mirror-native-sixbeat-unread-all-trials).
+
+<a id="mirror-native-first-overlapping-slices"></a>
+
+[What perpendicular tolerance first lets two native directions enter the same memory window?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-first-overlapping-slices)
+
+<a id="mirror-native-sixfold-projection-transport"></a>
+
+**When a native gate sequence returns to the identity, does cutting with the memory window on every beat return the same direction?** `MODEL` Let $q=(1+i+j+k)/2$ in §38.18. Start at $1$ and multiply on the right by $q$ each beat. Address $7$ followed by $330$ implements this operation. Their left and right factors are $\bar q,(1+i-j-k)/2$ and $q,(1-i+j-k)/2$, respectively. In the composed action $x\mapsto Lx\bar R$, the left factors multiply to one and the right factors to $\bar q$. Allow a binary projective measurement on the real four-dimensional amplitudes embedded in a complex four-dimensional Hilbert space. Its retained real plane is $V=\operatorname{span}_{\mathbb R}(1,n)$, where $n=(3i+j+k)/\sqrt{11}$. Write $P$ for its orthogonal projection and use squared norms for probabilities. Assign equal gate times in both experiments and switch the projection on at the specified instants.
+
+`ARGUED` Left multiplication by an element of $V$ preserves both $V$ and $V^\perp$, so $P(xq)=xP(q)$ for $x\in V$. On each projected beat,
 
 $$
-W=\left\|e_3-\frac{e_1+e_2}{\sqrt2}\right\|^2+
-  \left\|e_4-\frac{e_1+i e_2}{\sqrt2}\right\|^2 .
+P(q)=\frac12+\frac{5n}{2\sqrt{11}},\qquad
+s=\|P(q)\|^2=\frac9{11},\qquad z=\frac{P(q)}{\sqrt s}=\frac{\sqrt{11}+5n}{6}.
 $$
 
-Choose $e_1,e_2$ orthonormal in a two-level environment and prepare $e_3,e_4$ as the two indicated superpositions. This four-path coupling gives $W=0$. [Four-state example of Buscemi et al.](https://doi.org/10.1103/PhysRevLett.95.090501)
+Since $q^3=-1$, projection only at the end of six beats accepts with certainty and leaves the state $1$. With projection on every beat, all six accept with probability $(9/11)^6$ and the conditional output is $z^6=(679-80\sqrt{11}\,n)/729$. Even a final measurement of just the initial ray gives return probability $(679/729)^2$ among the fully retained runs. The six gate beats are identical. Their different observation schedules yield separate predictions for the number of retained runs and their endpoint counts.
 
-`ARGUED` Here $W$ is half the four-path witness derived earlier. Every mixture of correlated scalar phases therefore obeys $W\ge 3-2\sqrt2$, with equality attainable. With the diagonal normalized and absolute complex error at most $\epsilon$ per overlap, the first squared norm has error contributions of at most $\epsilon,\sqrt2\epsilon,\sqrt2\epsilon$ from the real parts of $G_{12},G_{31},G_{32}$. The second norm uses the other quadrature of $G_{12}$. Its combined error coefficient therefore has modulus $\sqrt2$, as does each of the four remaining overlap coefficients. A reading $\widehat W+5\sqrt2\,\epsilon<3-2\sqrt2$ excludes every scalar phase mixture at this precision. Other noise mechanisms require separate controls. [Derivation of the four-path phase bound](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-four-path-psd-obstruction)
+Conditioning on $m$ acceptances gives $z^m$. These conditional states are dense on the phase circle. If $z$ were a root of unity then $(z+\bar z)^2$ would be an algebraic integer. Its value here is the rational noninteger $11/9$, so the angle is an irrational multiple of a turn. The probability of obtaining the $m$th conditional state is $(9/11)^m$, giving the sample cost alongside phase reachability.
 
-<a id="mirror-native-three-axis-record-tomography"></a>
+<a id="mirror-native-sixbeat-unread-all-trials"></a>
 
-**Does a probability of $11/27$ for returning to the original port after two intervals establish that the observer stored a path label at the midpoint?** `MODEL` At the [equal-clock three-mode junction](#mirror-native-three-axis-coherent-cut), let mode $j$ leave a unit environment record $e_j$ while retaining its label. The three contributions to the return port have positive amplitudes $w=(1,4,4)/9$. Use an inner product linear in its second argument and set $G_{jk}=\langle e_j,e_k\rangle$. Orthogonal records give return probability $11/27$. An alternative preparation takes $e_0=e_1=e$ and $e_2=e^{i\phi}e$, with $\cos\phi=-1/5$. Its return probability is also $|5+4e^{i\phi}|^2/81=11/27$. All three environment states in the latter preparation occupy one ray, and correcting the third-arm phase restores unit return.
+**If the intermediate cuts are measured but all trials are kept and their records are ignored, can the final port still distinguish the schedules?** `MODEL` Start at $1$, multiply on the right by $q=(1+i+j+k)/2$ in each of six beats, and compare the segment lengths $(1,1,4)$ and $(2,2,2)$. At each segment end perform an ideal projective measurement of the same plane $V=\operatorname{span}_{\mathbb R}(1,n)$ and its orthogonal complement, $n=(3i+j+k)/\sqrt{11}$. Include both outcomes in the total sample. Detect the fixed final ray $(1+n)/\sqrt2$, a refinement compatible with the last plane measurement.
 
-`ARGUED` Add calibrated phase plates applying $0,t,3t$ to the three labels, and repeat with the same record preparation. Put $m=(0,1,3)$. The return probability becomes
+`ARGUED` Choose the pure unit $m$ along the imaginary component of $q$ perpendicular to $n$. Write $q=A+B m$, where $s=9/11$, $z=(\sqrt{11}+5n)/6$, $A=\sqrt s\,z$ and $B=\sqrt{1-s}$. For $a,b\in V$, right multiplication of $a+bm$ by $q$ sends the two components to $(aA-bB,\ aB+b\bar A)$. From either plane the probability of staying in it is $s$. A segment whose length is divisible by three multiplies by a real sign and stays with certainty. All other segments have stay probability $s$. For $R$ segments of length not divisible by three, the difference between in-plane and out-of-plane probabilities is multiplied by $2s-1$ each time, giving final in-plane probability $[1+(2s-1)^R]/2$. Both schedules here give $837/1331$.
+
+Since $q^4=-q$, the first schedule acts on density matrices like three applications of right multiplication by $q$, each followed by a measurement. The second acts like three applications of right multiplication by $q^{-1}$ since $q^2=-q^{-1}$. In the first schedule, staying inside for all three segments has weight $s^3$ and endpoint ray $z^3$. Three more histories leave the plane and return, each with weight $w=s(1-s)^2$. Switching planes after segments $1,2$ or $1,3$ or $2,3$ gives the rays $z,\bar z,z$, respectively. The inverse operations give the conjugate rays. The detector clicks with probability $(1+\sin2\theta)/2$ on a ray $e^{n\theta}$. Adding up all trials gives the two final click probabilities
 
 $$
-P(t)=\left\|\sum_{j=0}^2 w_j e^{im_jt}e_j\right\|^2
-=\frac{11}{27}+2\operatorname{Re}\sum_{j<k}w_jw_kG_{jk}e^{i(m_k-m_j)t}.
+p_{(1,1,4)}=\frac{837-70\sqrt{11}}{2662},\qquad
+p_{(2,2,2)}=\frac{837+70\sqrt{11}}{2662}.
 $$
 
-The positive difference frequencies $1,2,3$ each occur once. Set $t_r=2\pi r/7$. Measure the settings $r=1,\ldots,6$ and supply the missing value using $P(0)=7(11/27)-\sum_{r=1}^6P(t_r)$. The discrete Fourier average at frequency $m_k-m_j$, divided by $w_jw_k$, then yields the complex entry $G_{jk}$. If each measured probability has absolute error at most $\eta$, substitution of the missing value gives error coefficients $(e^{-i(m_k-m_j)t_r}-1)/(7w_jw_k)$. Each complex entry therefore has error at most $12\eta/(7w_jw_k)$.
+Their difference is $70\sqrt{11}/1331$. Every history returning to the plane contributes to this port calculation. Trials ending outside give zero clicks at that port and count toward the total.
 
-Six preset scalar readings are necessary to identify an arbitrary three-record matrix in this class. Its three off-diagonal complex entries have six real coordinates. All sufficiently small Hermitian zero-diagonal perturbations of the identity remain positive definite correlation matrices. Each setting reads an affine function of these six coordinates. With fewer than six rows, small displacements along the common kernel give distinct record matrices with identical readings.
+<a id="mirror-native-one-two-cut-transport"></a>
+
+**How can one decide whether one or two intermediate orthogonal cuts of a closed gate word are equivalent?** `MODEL` Each beat implements right multiplication by $q=(1+i+j+k)/2$ with addresses $7,330$. Use the same memory plane $V=\operatorname{span}_{\mathbb R}(1,n)$, $n=(3i+j+k)/\sqrt{11}$. Divide $6N$ beats into positive integer segment lengths $\ell_1,\ldots,\ell_b$ and project at the end of every segment, including the final endpoint. The gate word, timing, starting state $1$ and final analyzer are common to all schedules. If readout takes time, reserve the same readout slots in both schedules. Six beats use twelve bilateral address instructions. The Lüders measurement preserves coherence within each of the two planes. Put $s=9/11$ and $z=(\sqrt{11}+5n)/6$.
+
+`ARGUED` Write each $\ell_j=3t_j+d_j$ with $d_j\in\{-1,0,1\}$. Let $R=\sum_j|d_j|$ and $D=\sum_jd_j$, so $3\mid D$. Since $q^3=-1$, projection at the end of a segment multiplies states in $V$ by $(-1)^{t_j}s^{|d_j|/2}z^{d_j}$. The probability of retaining every segment and the conditional endpoint are
+
+$$
+p_{\rm keep}=s^R,\qquad x_{\rm keep}=(-z^3)^{D/3}.
+$$
+
+Here $\sum_jt_j=2N-D/3$. The phase $z$ has irrational turn angle since $(z+\bar z)^2=11/9$ would have to be an integer if $z$ were a root of unity. Thus two schedules agree on both retention probability and the full conditional ray exactly when their pairs $(R,D)$ agree. With just one intermediate projection the centered residues of the two segments are opposites, giving $D=0$. The loss of samples still depends on $R$.
+
+In six beats cut after beats $1,2$, or after beats $2,4$. The segment lengths are $(1,1,4)$ and $(2,2,2)$. Both have two intermediate cuts and the same retention probability $(9/11)^3$. Their values of $D$ are $3$ and $-3$, giving conditional endpoints $(8\sqrt{11}-5n)/27$ and $(8\sqrt{11}+5n)/27$, respectively. Using the same final ray $(1+n)/\sqrt2$, the second schedule has a conditional click probability higher by $80\sqrt{11}/729$. Total beats, cut count and survival alone omit this measurable transport difference.
+
+Allowing a cut or no cut between adjacent beats gives $2^{6N-1}$ schedules. Counts $a,b$ of the $+1,-1$ residues determine $(R,D)$ bijectively. Their feasibility conditions are $a+2b\le6N$ and $3\mid(a+2b)$. The respective shortest segments have one and two beats, and a surplus multiple of three can be added to any segment. For $a=b=0$ use a single segment. With $a+2b=3j$, there are $\lfloor3j/2\rfloor+1$ possible values of $b$. Summing over $j=0,\ldots,2N$ gives exactly $3N^2+3N+1$ distinguishable endpoint readout pairs. The $32$ six-beat schedules give $7$ pairs, and the $2048$ twelve-beat schedules give $19$.
+
+<a id="mirror-sixbeat-one-bit-memory"></a>
+
+**If the observer may retain only one bit before the final segment starts, what should it record?** `MODEL` In the [six-beat all-trial experiment](#mirror-native-sixbeat-unread-all-trials) let intermediate outcomes $J_1,J_2$ be zero inside the plane and one outside. Encode them as one classical bit and condition the final measurement on it. Encoding is completed before the last operation, and the prescribed path evolution continues. Fix the input, equal priors and full four-mode final readout.
+
+`ARGUED` In units $h=\sqrt{11}/1331$, the terminal blocks of the difference $B-A$ at each intermediate label have zero diagonal. Their off-diagonal entries are listed below. Add rows assigned to the same bit within each column, take absolute values, then sum over both columns and both bit values. Multiplication by $h$ gives the joint trace distance.
+
+| $J_1J_2$ | Ends inside | Ends outside |
+| --- | --- | --- |
+| $00$ | $80$ | $35$ |
+| $01$ | $-10$ | $0$ |
+| $10$ | $-10$ | $0$ |
+| $11$ | $10$ | $-35$ |
+
+If $00,11$ share a group, the outside column cancels and the inside contributes at most $110$. If these rows are separated, the outside contributes $70$. One inside group contains $80$ and the other $10$. Assigning both negative entries to the latter maximizes the sum of absolute values at $90$. The best one-bit distance is thus $160h$, giving equal-prior success probability $(1+160h)/2$. Recording whether both cuts were inside achieves it. Randomized encoding is a mixture of deterministic encodings and cannot improve the bound by convexity of trace distance.
+
+With no intermediate bit, the column sums give $70h$. With both bits, summing absolute values separately by row and column gives $180h$. The best single-trial success probabilities with these three memory budgets are about $58.72\%,69.93\%,72.43\%$, respectively. These values use the record together with the final state. The intermediate labels by themselves have the same distribution for both schedules.
+
+<a id="mirror-native-luders-gate-process-test"></a>
+
+**Can random native words reproduce an unread memory cut?** `MODEL` Complexify the four real quaternion modes. A pure unit quaternion $n$ defines the memory plane $V=\operatorname{span}\{1,n\}$. The involution $J_n(x)=nx\bar n$ acts as $+1$ on $V$ and $-1$ on $V^\perp$. Apply an unread cut with probability $\lambda\in[0,1]$ and pass the input through otherwise. The resulting Lüders channel sends $\rho$ to $(1-\lambda/2)\rho+(\lambda/2)J_n\rho J_n^\dagger$. For comparison, draw a word in the gates of §38.18 independently of the input on each trial. Each word acts as a bilateral rotation $U_{L,R}(x)=Lx\bar R$, with $L,R$ ranging over the $24$ Hurwitz units. Simultaneous negation leaves the rotation unchanged. There are $288$ rotations and $144$ channels after identifying rotations differing by an overall sign. The word acts on the system alone. Joint preparation and measurement of the probe and reference belong to the test apparatus. The cross-plane coherence multiplier is $1-\lambda$.
+
+Prepare a maximally entangled input and reference of equal dimension. Write $|U\rangle\!\rangle$ for the normalized vector after applying $U$ to the input. Its inner product with $|W\rangle\!\rangle$ is $\operatorname{tr}(U^\dagger W)/4$. In a single measurement, read the probabilities $A,B$ on the orthogonal rays $|I\rangle\!\rangle,|J_n\rangle\!\rangle$, with a third outcome for their complement. Set $M=\max_i|n_i|$ and $S=\sum_i|n_i|$. `ARGUED` Every native mixture obeys the following inequality, with attainable slope.
+
+$$
+ B\le t_n(1-A),\qquad t_n=\max\{M^4,S^4/15\}.
+$$
+
+The real trace identity $\operatorname{tr}(U_{a,b})/4=\Re(a)\Re(b)$ gives $A=(\Re L\,\Re R)^2$ and $B=((n\cdot\Im L)(n\cdot\Im R))^2$. A real factor gives $B=0$. When both factors are imaginary coordinate units, the largest ratio $B/(1-A)$ is $M^4$. When both are half-integral units, $A=1/16$, and aligning signs with $n$ attains $S^4/15$. The mixed type gives at most $M^2S^2/4$, bounded by the geometric mean of the preceding two bounds. The linear inequality extends to random words.
+
+An unread cut gives $(1-\lambda/2,\lambda/2)$. Every noncoordinate axis has $M<1$ and $S^4\le9$, so a cut of any positive strength exceeds the native bound. On a coordinate axis, $J_n$ itself is native and the two-term mixture implements the cut exactly. For the six-beat axis $n=(3i+j+k)/\sqrt{11}$, we have $t_n=81/121$. Assigning scores $t_n,1,0$ to the three outcomes gives a mean score at least $20\lambda/121$ higher for the cut than for any random native word. This bound compares the statistics of the specified operations on a common probe. Admitting $J_n$ as an extra operation also implements the same channel by random phase flips. [Choi's map–matrix correspondence](https://doi.org/10.1016/0024-3795(75)90075-0)
+
+<a id="mirror-sixbeat-infer-hidden-cuts"></a>
+
+**If either intermediate measurement can be disabled, do the terminal counts recover the joint switching law?** `MODEL` Fix the [six-beat schedule](#mirror-native-sixbeat-unread-all-trials) $(1,1,4)$ and initial ray $1$. On each trial draw classical bits $a,b\in\{0,1\}$ controlling the first and second intermediate windows. An enabled window performs an ideal unread Lüders measurement. A disabled window passes the state coherently. Write $w_{ab}$ for the four joint probabilities. Switches are independent of the probe, and the preparation law is common to the trials. Always measure the same orthonormal final basis $(1\pm n)/\sqrt2,(m\pm nm)/\sqrt2$. Let $I$ be the total probability of the first two ports, $X$ their positive-minus-negative difference, $Y$ the corresponding difference on the last two ports, and $h=\sqrt{11}/1331$.
+
+`ARGUED` The four preparations give the table below. With only one cut enabled let $A+Bm$ be the right rotor accumulated before that cut, with $A\in V$ and $B$ real. The remaining beats invert this rotation by the end of the word. At the first cut $A$ is proportional to $z$, and at the second to $\bar z$, up to a real sign. The two unread branches both lie on ray $1$ when detected inside. Outside they lie on ray $Am$ with total probability $2s(1-s)=36/121$, where $s=9/11$. This gives opposite $Y$ values for the two single cuts. With both enabled the outside off-diagonals cancel across the eight histories.
+
+| $(a,b)$ | $I$ | $X/h$ | $Y/h$ |
+| --- | --- | --- | --- |
+| $(0,0)$ | $1$ | $0$ | $0$ |
+| $(1,0)$ | $85/121$ | $0$ | $110$ |
+| $(0,1)$ | $85/121$ | $0$ | $-110$ |
+| $(1,1)$ | $837/1331$ | $-70$ | $0$ |
+
+Thus $w_{11}=-X/(70h)$. Putting $u=w_{10}+w_{01}$ and $v=w_{10}-w_{01}$ gives
+
+$$
+u=\frac{1-I-(494/1331)w_{11}}{36/121},\qquad v=\frac{Y}{110h}.
+$$
+
+The two probabilities of just one enabled cut are $(u+v)/2,(u-v)/2$, and the probability of both disabled is $1-u-w_{11}$. All population weights must be nonnegative. Conversely, any nonnegative weights recovered this way give a switch preparation consistent with the four port probabilities. Within this model the two enable bits are independent exactly when $w_{00}w_{11}=w_{10}w_{01}$. The inversion uses a single measurement setting with three independent probabilities for the three degrees of freedom of the joint law.
+
+<a id="mirror-native-cut-most-sensitive-axis"></a>
+
+**Which memory axis makes an unread cut easiest to distinguish from random native words in the three-port experiment?** Use the [same three probe outcomes](#mirror-native-luders-gate-process-test). Let $p_\lambda=(1-\lambda/2,\lambda/2,0)$ denote the unread-cut distribution and $\mathcal C_n$ the set of distributions obtained by measuring random native words at axis $n$. `ARGUED` In total variation $d(p,q)=\tfrac12\sum_j|p_j-q_j|$, this experiment gives
+
+$$
+ \min_{p\in\mathcal C_n}d(p,p_\lambda)=\frac{\lambda}{2}(1-t_n).
+$$
+
+The three scores $(t_n,1,0)$ belong to $[0,1]$, so the difference in their means gives a lower bound on total variation. Choose a native word attaining slope $t_n$ with first-port probability $A_*$ equal to $0$ or $1/16$. Taking this word with probability $\lambda/[2(1-A_*)]$ and the identity otherwise matches the target at the first port. The entire deficit at the second port appears in the third and gives equality. This distance concerns the fixed three-outcome measurement.
+
+Put $c=15^{1/4}$ and $k=t_n^{1/4}$. The absolute components of $n$ are at most $k$ and sum to at most $ck$. Since $1<c<2$, the maximum sum of their squares under these constraints is $k^2[1+(c-1)^2]$. Transferring mass from a smaller positive component to a larger component below its cap strictly increases the sum of squares. A unit axis has squared norm one. Up to signs and permutations, the unique minimizing direction and slope are therefore
+
+$$
+ n_*=\frac{(1,c-1,0)}{\sqrt{1+(c-1)^2}},\qquad
+ t_{n_*}=\frac{1}{[1+(c-1)^2]^2}.
+$$
+
+For $\lambda>0$ the largest observable distance is about $0.36673719\,\lambda$. The optimal ratio of the nonzero coordinates is irrational. Rational projective axes can approach it. For example, the integer direction $(31,30,0)$ gives slope $923521/3463321$ and observable distance about $0.36667118\,\lambda$. Varying the axis of the cut and its matching readout compares these designs at the same cut strength with the same probe and native word set.
+
+<a id="mirror-sixbeat-optimal-final-port"></a>
+
+**Could a more elaborate final detector distinguish the two six-beat schedules more reliably?** `MODEL` Use the [all-trial port experiment](#mirror-native-sixbeat-unread-all-trials). Fix the input real ray to $1$ and assign equal priors to $A=(1,1,4)$ and $B=(2,2,2)$. Each segment ends with a Lüders measurement preserving coherence within each plane. Discard the labels and allow any final measurement on the four modes. Put $h=\sqrt{11}/1331$, $s=9/11$ and $z=e^{n\alpha}=(\sqrt{11}+5n)/6$.
+
+`ARGUED` Let $F$ be the set of segment ends at which the occupied plane switches. Each segment stays with probability $s$, so both schedules give each $F$ weight $s^{3-|F|}(1-s)^{|F|}$. Use the ordered real basis $(1,n)$ or $(m,nm)$ in the terminal plane. If the forward state has angle $j\alpha$, the inverse schedule gives angle $-j\alpha$, up to ray sign. Inside this pairs $z^j$ with $z^{-j}$, and outside it pairs $z^jm$ with $z^{-j}m$. The two ray projectors have identical diagonal entries. The last row below gives each unnormalized off-diagonal entry of $B-A$ in units of $h$, equal to the history weight times $-\sin(2j\alpha)/h$.
+
+| $F$ | $\varnothing$ | $12$ | $13$ | $23$ | $1$ | $2$ | $3$ | $123$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Terminal plane | $V$ | $V$ | $V$ | $V$ | $Vm$ | $Vm$ | $Vm$ | $Vm$ |
+| $j$ | $3$ | $1$ | $-1$ | $1$ | $-2$ | $0$ | $2$ | $0$ |
+| Off-diagonal entry divided by $h$ | $80$ | $-10$ | $10$ | $-10$ | $-35$ | $0$ | $35$ | $0$ |
+
+Adding within each plane leaves off-diagonal entry $70h$ in $V$ and zero in $Vm$. The eigenvalues of the output difference are $70h,-70h,0,0$, giving trace distance $70h$. At the fixed input the best single-trial success probability is $(1+70h)/2$. The positive eigenvector is the port $(1+n)/\sqrt2$ already used in the experiment. If the final receiver also gets both intermediate outcomes, the contributions can be distinguished by history and the joint trace distance is $180h$. If the final detector records only a click or no click at the original binary port, the full history gives classical total variation $110h$, since both directions in every outside history yield no click. The labels have the same probabilities under both schedules. They improve discrimination by conditioning the final readout. [Watrous, binary state discrimination](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+<a id="mirror-minimal-arc-clock-transverse-excursion"></a>
+
+**How far off the direct line could the outward clock have travelled if only its reunion reading is known?** `MODEL` In the [three-event rational equatorial budget](#mirror-s-arc-rational-equatorial-budget), each leg lasts $D=T/2$ in the laboratory. The outward displacement along the axis is $rcD$, and the return leg ends at the origin. Take $0<r<1$, put $q=\sqrt{1-r^2}$, and let $BT$ be the reunion clock reading, with $0\le B\le q$. Allow piecewise causal motion, ideal turns and at least one transverse dimension. At outward time $uD$, $0<u<1$, let $ycD$ be the distance from the endpoint axis. The axial position at that instant is free.
+
+`ARGUED` Write $p=\max(2B-q,0)$, $a=\sqrt{r^2+p^2}$ and $v=\min(u,1-u)$. The greatest attainable transverse distance is given by
+
+$$
+ y_{\max}(u)=
+ \begin{cases}
+ v, & a^2\le |1-2u|,\\[2pt]
+ \dfrac{\sqrt{(1-a^2)\,[a^2-(1-2u)^2]}}{2a}, & a^2>|1-2u|.
+ \end{cases}
+$$
+
+The return leg can contribute at most $qD$ proper time, so the outward leg must contribute at least $pD$. For a sample at transverse distance $y$, put $s_1=\sqrt{u^2-y^2}$ and $s_2=\sqrt{(1-u)^2-y^2}$. Write the two axial displacements in units of $cD$ as $x_1,x_2$, with sum $r$. The largest proper time in each segment is achieved by uniform straight motion and equals $D\sqrt{s_i^2-x_i^2}$. The two vectors $(x_i,\sqrt{s_i^2-x_i^2})$ have lengths $s_i$. Their triangle inequality bounds the outward proper time by $D\sqrt{(s_1+s_2)^2-r^2}$. Choosing $x_i=rs_i/(s_1+s_2)$ aligns the vectors and attains the bound. Thus $y$ is feasible exactly when $0\le y\le v$ and $s_1+s_2\ge a$. Every smaller nonnegative clock reading down to zero is attainable with these events fixed. On each straight segment, add opposite velocity increments perpendicular to the segment on two equal subintervals. This preserves the mean velocity and raises the common speed continuously from the direct speed to the speed of light.
+
+The sum $s_1+s_2$ decreases with $y$ and equals $\sqrt{|1-2u|}$ at $y=v$. If this is below $a$, solving $s_1+s_2=a$ gives the second branch. Attaining the first branch requires lightlike motion in the shorter sampling interval. On the second branch with $p=0$, both outward segments are lightlike at the bound. For strictly timelike clocks at positive readings these boundary values are suprema. Zero proper time represents a piecewise lightlike limit. In particular, at laboratory time $T/4$ the bound reduces to $y_{\max}=\tfrac12\sqrt{q^2-p^2}$. For rational extent $\nu=1/3$ we have $r=3/5$ and $q=4/5$. A reunion reading of $3T/5$ allows at most $(\sqrt3/5)cD$ off axis at that instant, attained by an ideal polygonal route. At $4T/5$ the bound vanishes at every outward time. An endpoint clock and one time-stamped position reading can thus check one another.
+
+<a id="mirror-minimal-arc-composable-camera-slices"></a>
+
+**Can two photographs, each compatible with an endpoint clock, come from one route?** `MODEL` Use the [single-time excursion experiment](#mirror-minimal-arc-clock-transverse-excursion). Each leg takes $D=T/2$ and the outward axial displacement is $rcD$, with $0<r<1$ and $q=\sqrt{1-r^2}$. At times $u_iD$ on the outward leg, record transverse position vectors $z_i$ in units of $cD$, leaving the axial coordinates free. Take $0=u_0<\cdots<u_m=1$ and $z_0=z_m=0$. The elapsed proper time from departure to reunion is $BT$.
+
+`ARGUED` Write $\delta_i=u_i-u_{i-1}$ and $d_i=|z_i-z_{i-1}|$. Every $d_i$ must be at most $\delta_i$. Then put $s_i=\sqrt{\delta_i^2-d_i^2}$ and $C=\sum_i s_i$. The photographs and clock reading fit one piecewise causal route exactly when $0\le B\le q$ and
+
+$$
+ C\ge\sqrt{r^2+\max(2B-q,0)^2}.
+$$
+
+Given axial displacement $x_i$ in segment $i$, its proper time in units of $D$ is at most $\sqrt{s_i^2-x_i^2}$. The vector $(x_i,\sqrt{s_i^2-x_i^2})$ has length $s_i$, and $\sum_i x_i=r$. The triangle inequality requires $C\ge r$ and bounds outward proper time by $D\sqrt{C^2-r^2}$. Choosing $x_i=rs_i/C$ and travelling straight between successive events attains this bound. The return contributes at most $qD$. Keeping all sampled positions fixed, opposite perpendicular velocity increments on equal subintervals of each segment lower the clock continuously to the piecewise lightlike limit of zero. Strictly timelike motion also requires $d_i<\delta_i$ on every segment, $C>r$ and $B>0$.
+
+Take $r=3/5$ and $B=3/5$. At one third and two thirds of the outward leg the camera sees the clock $4cD/25$ from the axis. If the two transverse directions coincide, then $C=(2\sqrt{481}+25)/75$ and the largest possible $B$ is about $0.74751$. If they are opposite, $C=(2\sqrt{481}+7)/75$. The segments still permit causal travel, but their greatest $B$ is about $0.55806$, below the reunion reading. For angle $\theta\in[0,\pi]$ between the directions, the transverse displacement on the middle segment is $2(4/25)\sin(\theta/2)$. The criterion bounds $\theta$ by about $143.85^\circ$. A common rotation of the observing coordinates preserves that angle and the test.
+
+<a id="mirror-minimal-arc-simultaneous-peak-radii"></a>
+
+**Can one route attain the largest possible excursion at each of two observation times?** `MODEL` In the [multi-time composition test](#mirror-minimal-arc-composable-camera-slices), expose a camera at $uD$ and $(1-u)D$ on the outward leg, with $0<u<1/2$. Each exposure records only distance from the axis. Let $a=\sqrt{r^2+\max(2B-q,0)^2}$. We seek the greatest possible value of the smaller of the two normalized radii.
+
+`ARGUED` If both radii are at least $y$, the first and last segment each have $s_i\le\sqrt{u^2-y^2}$, and the middle one has $s_i\le1-2u$. Using the same transverse vector of length $y$ in both photographs attains all three bounds together. Hence the requested radius is
+
+$$
+ y_{\rm both}=
+ \begin{cases}
+ u,&a\le1-2u,\\
+ \sqrt{u^2-(a-1+2u)^2/4},&a>1-2u .
+ \end{cases}
+$$
+
+With a single exposure, reaching the light-cone radius $u$ requires $a^2\le1-2u$. Reaching that radius at both times requires $a\le1-2u$. Thus for $0<a<1$ and $(1-a)/2<u\le(1-a^2)/2$, either individual photograph can reach the cone bound, while the two exposures together have a strictly smaller common bound. Equality at the single-camera cone radius needs lightlike motion on the shortest sampling interval. Strictly timelike routes at positive clock readings can approach it.
+
+Take $r=B=3/5$, $q=4/5$ and $u=1/5$. Each exposure separately allows radius $cD/5$. With freely chosen azimuths, the largest radius one route can reach on both exposures is $cD\sqrt{(3\sqrt{13}-9)/50}\simeq0.190612\,cD$. Three timelike straight outward segments and a straight return attain the joint bound. Allowing the observing direction to vary still leaves the two exposures drawing on the same intervening travel time.
+
+<a id="mirror-minimal-arc-camera-quarter-power"></a>
+
+**How far can a small camera-position error move the inferred clock ceiling?** `MODEL` In the [single outward exposure](#mirror-minimal-arc-clock-transverse-excursion), fix $0<u<1$ and $0<r<1$. Compare two feasible transverse radii $y,y'$ in units of $cD$ with $|y-y'|\le e$. Put $C(y)=\sqrt{u^2-y^2}+\sqrt{(1-u)^2-y^2}$ and $q=\sqrt{1-r^2}$. The greatest possible reunion clock reading as a fraction of laboratory duration is
+
+$$
+ L(y)=\frac{q+\sqrt{C(y)^2-r^2}}{2},\qquad C(y)\ge r .
+$$
+
+`ARGUED` On a compact interval where the two inner roots and $\sqrt{C^2-r^2}$ are positive, $L$ has bounded derivative and a linear error bound applies. A bound uniform up to the light-cone boundary is $|L(y)-L(y')|\le e^{1/4}$. For $\delta=u$ or $1-u$ the two feasible radii are at most $\delta$, so each inner root changes by at most $\sqrt{2\delta e}$. Adding gives $|C-C'|\le2\sqrt e$. Since $C,C'\le1$, applying the square-root difference bound once more to the outer root gives the stated exponent.
+
+The order is attained at a rational geometry. Set $u=(1-r^2)/2$ and $y_0=u$, so that $C(y_0)=r$ and $L(y_0)=q/2$. Move the camera reading inward by $e$ and put $z=\sqrt{2ue-e^2}$. Then $C(y_0-e)=z+\sqrt{r^2+z^2}$, giving
+
+$$
+ L(y_0-e)-L(y_0)=\tfrac12\sqrt{2zC(y_0-e)},\qquad
+ \lim_{e\downarrow0}\frac{L(y_0-e)-L(y_0)}{e^{1/4}}
+ =\sqrt{r/2}\,(2u)^{1/4}.
+$$
+
+For $r=3/5$ and $u=8/25$ the limiting coefficient is $\sqrt6/5$. Every exponent above $1/4$ requires an unbounded error constant in this neighbourhood. Two constraints become tight together. The shorter sampling segment exhausts its transverse light travel distance, and the whole outward leg exhausts its available time for axial displacement. The limiting route has lightlike segments. This estimate concerns the maximum clock reading inferred from position. The precision of a direct clock measurement has its own calibration.
+
+<a id="mirror-minimal-arc-clock-compatibility-overlap"></a>
+
+**If two directions are compatible with a common clock budget, can their coherent overlap be assigned the value one?** In the [two transverse photographs](#mirror-minimal-arc-composable-camera-slices), $r=B=3/5$ and both radii are $4/25$. The clock admits angular separations $0\le d\le\theta_*$, with $\pi/2<\theta_*<\pi$. Take three directions $e_1,e_2,-e_1$ in the transverse plane. Scoring a compatible pair as one and an incompatible pair as zero gives
+
+$$
+ K=\begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix}.
+$$
+
+`ARGUED` For $x=(1,-1,1)$ we have $x^{\mathsf T}Kx=-1$. A Gram matrix of normalized states must be positive semidefinite, so this clock criterion cannot directly supply the coherent overlaps of the three paths. It tests whether each pair of photographs can be joined by admissible motion.
+
+`MODEL` Suppose opposite directions are assigned orthogonal normalized marker states $\psi_1,\psi_3$ and the middle direction is assigned $\psi_2$. Then $|\langle\psi_1,\psi_2\rangle|^2+|\langle\psi_3,\psi_2\rangle|^2\le1$. The left side is the total probability of projecting the middle state onto the two orthogonal markers. If the two adjacent pairs have equal fringe visibility, each visibility is at most $1/\sqrt2$. With balanced two-path recombination and a reference-phase scan, each bright-port peak is therefore at most $(1+1/\sqrt2)/2\simeq0.85355$. Taking the middle state as $(\psi_1+\psi_3)/\sqrt2$ attains equality.
+
+One can also assign coherent markers to the full circle of directions. At each direction use the $L^2$-normalized indicator of an arc of angular length $\theta_*$ centered on that direction. The inner product is the length of the intersection divided by $\theta_*$. At shortest angular distance $d\in[0,\pi]$ it equals $\max(1-d/\theta_*,0)$. This gives positive overlaps in the interior of the admissible clock range and zero overlap at its tangent boundary, where motion is still feasible. The marker assignment makes an additional visibility prediction that a recombiner can test.
+
+<a id="mirror-minimal-arc-sampled-right-turn-defect"></a>
+
+**How does replacing two orthogonal displacements by one direct link change the range of possible reunion clocks?** In the [multi-time experiment](#mirror-minimal-arc-composable-camera-slices), let $\delta_i>0$ be the normalized durations of two adjacent intervals. Their mean transverse velocities in units of $c$ are $v_i=(z_i-z_{i-1})/\delta_i$. Append a nonnegative component to get the unit vector $U_i=(v_i,\sqrt{1-|v_i|^2})$. With the intermediate sample retained the segments contribute $s_i=\delta_i\sqrt{1-|v_i|^2}$. Write $s_{\rm coarse}$ for the contribution of the direct link when the intermediate position is omitted.
+
+`ARGUED` Expanding the squares and using $|U_i|=1$ gives
+
+$$
+ s_{\rm coarse}^2-(s_1+s_2)^2=\delta_1\delta_2\,|U_1-U_2|^2 .
+$$
+
+For any run of consecutive segments merged into one interval, the right side becomes $\sum_{i<j}\delta_i\delta_j|U_i-U_j|^2$. When $C_{\rm fine}\ge r$, adding back the intermediate samples preserves the greatest possible clock reading exactly when the fine segments have identical mean transverse velocity. This compares the ceilings consistent with two position records. A smaller clock reading can be compatible with both.
+
+Extend the [right-turn native clock example](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-turn-proper-time-witness) by a final transverse return to the axis. Use three outward intervals $\delta=(1/4,1/4,1/2)$ and mean transverse velocities $(3/5,0)$, $(0,3/5)$ and $(-3/10,-3/10)$. The outward leg ends with zero transverse displacement. Recording the transverse position at the halfway time of the outward leg and merging the first two intervals gives $C_{\rm coarse}=\sqrt{82}/10$. Add an exposure one quarter of the way through the outward leg. It resolves the two orthogonal displacements and gives $C_{\rm fine}=2/5+\sqrt{82}/20$. Take $r=3/5$. Substitution in $(4/5+\sqrt{C^2-r^2})/2$ gives respective clock ceilings of about $0.73912$ and $0.70299$. A reunion reading of $18T/25$ is compatible with the coarse record. The extra photograph excludes this route. Exchanging the equal-duration first two segments changes the quarter-time transverse position while leaving the defect and both clock ceilings invariant.
+
+<a id="mirror-minimal-arc-camera-radius-exclusion"></a>
+
+**How precise must localization be to establish a conflict between two photographs and the reunion clock?** `MODEL` Keep $r=B=3/5$ in the [opposite-direction photograph experiment](#mirror-minimal-arc-composable-camera-slices). At one third and two thirds of the outward leg the position readings are $h e$ and $-h e$, where $h=4/25$ and $e$ is a transverse unit vector. Each true position may lie anywhere in its own closed ball of radius $\epsilon$ around the reported center, in units of $cD$.
+
+`ARGUED` Put $k=\max(h-\epsilon,0)$. The first and last transverse displacements are at least $k$, and the middle one is at least $2k$. The positions $ke,-ke$ attain all three minima together. Thus the largest $C$ compatible with the photographs is $2\sqrt{1/9-k^2}+\sqrt{1/9-4k^2}$. Set this equal to the clock requirement $a=\sqrt{13}/5$. With $x=\sqrt{1/9-k^2}$ the equation is $2x+\sqrt{4x^2-1/3}=a$, giving $x=(a^2+1/3)/(4a)$ and $k^2=23/975$. The critical localization radius is
+
+$$
+ \epsilon_*=\frac4{25}-\sqrt{\frac{23}{975}}\simeq0.00641047 .
+$$
+
+When both localization errors are bounded by a radius below this threshold, the position records and elapsed proper time are incompatible. At $\epsilon_*$, moving both true positions toward the axis by exactly $\epsilon_*$ admits a timelike route with the specified reading.
+
+General convex localization regions also admit short certificates of exclusion. Let true intermediate positions belong to compact convex sets $K_j$, keep the endpoints zero, and write $h_{K_j}(w)=\max_{z\in K_j}w\cdot z$ for their support functions. For any transverse vectors $p_i$, every compatible $C$ obeys
+
+$$
+ C\le\sum_{i=1}^m\delta_i\sqrt{1+|p_i|^2}
+       +\sum_{j=1}^{m-1}h_{K_j}(p_{j+1}-p_j).
+$$
+
+Cauchy–Schwarz on $(p_i,1)$ and $(z_i-z_{i-1},s_i)$ gives the segment inequalities. Collecting the terms at each position yields its support function. Any choice making the right side smaller than the required $a$ excludes the entire set of positions. If the maximum is reached with $d_i<\delta_i$ on every segment, take $p_i=(z_i-z_{i-1})/s_i$. First-order optimality under displacements of each $z_j$ makes that position attain its support function, giving equality.
+
+<a id="mirror-sixbeat-minimal-quantum-memory"></a>
+
+**Can a qubit in arbitrary orientations carry more six-beat schedule information than one intermediate classical bit?** `MODEL` Use the [four rows of intermediate records](#mirror-sixbeat-one-bit-memory). Once the same ideal projections have produced two classical outcomes, prepare a memory state $\rho_j$ for $j=00,01,10,11$. The encoding rule is common to both schedules. During the final segment the memory and route system evolve independently. At the endpoint allow any joint measurement of the memory and the four route modes. The receiver obtains the encoded memory with no side record or preshared entanglement.
+
+`ARGUED` For $h=\sqrt{11}/1331$, the trace distance of the two outputs divided by $h$ is
+
+$$
+ \|80\rho_{00}-10\rho_{01}-10\rho_{10}+10\rho_{11}\|_1+35\|\rho_{00}-\rho_{11}\|_1 .
+$$
+
+In the angular basis of each terminal plane the difference has two identical off-diagonal blocks and zero diagonal blocks. Taking half the trace norm leaves the trace norm of one block. The objective is convex in the memory states, so some maximizing encoding uses pure states. For a two-dimensional memory, let $u,v$ be the unit Bloch vectors of $\rho_{00},\rho_{11}$ and set $x=|u-v|$. The trace norm of $(sI+w\cdot\sigma)/2$ is $\max(|s|,|w|)$. Taking both remaining vectors opposite to $80u+10v$ maximizes the first norm. The resulting sum is
+
+$$
+ 20+\sqrt{8100-800x^2}+35x,\qquad 0\le x\le2 .
+$$
+
+The derivative is at least $35-1600/70>0$, so the maximum is $160$ at $u=-v$. This optimum assigns a distinct state to $00$ and one orthogonal state to the other three labels. Even with a joint final measurement, a two-dimensional memory has optimal single-trial success probability $(1+160h)/2$. Three orthogonal memory states for $00$, $11$ and $\{01,10\}$ attain the full-history distance $180h$. In this record-then-encode experiment, the least Hilbert-space dimension preserving all schedule discrimination is precisely three.
+
+<a id="mirror-sixbeat-loss-reveals-qubit-advantage"></a>
+
+**If the terminal device frequently misses outside signals, do one classical bit and a qubit still perform equally well?** `MODEL` In the [six-beat record-then-encode experiment](#mirror-sixbeat-minimal-quantum-memory), transmit every inside signal and independently transmit an outside signal with probability $k$. Count every lost signal as a common erasure flag. Each intermediate history assigns the same outside probability under both schedules, so the flag cancels in the difference even when read together with the memory. Every trial enters the statistics. Put $h=\sqrt{11}/1331$.
+
+`ARGUED` The optimal binary classical trace distance in units of $h$ is $\max(110,90+70k)$. Putting $00,11$ in one group cancels the outside term. Grouping by the sign of the inside term attains $110$. Separating those labels yields outside contribution $70k$ and inside contribution at most $90$, attained by isolating $00$. For a qubit, let $x$ be the distance between the Bloch vectors for $00,11$. The outside contribution acquires a factor $k$, so the objective becomes $20+\sqrt{8100-800x^2}+35kx$. For $k\ge32/49$ the maximum remains at $x=2$. For $k<32/49$, substituting $z=\sqrt{800}\,x$ reduces the maximum to that of a linear functional on the circle of radius $90$, giving
+
+$$
+ \frac{D_{\rm qubit}(k)}{h}=
+ \begin{cases}
+ 20+90\sqrt{1+1225k^2/800},&0\le k<32/49,\\
+ 90+70k,&32/49\le k\le1.
+ \end{cases}
+$$
+
+The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in the interior. At $k=2/7$ the two optimal classical partitions tie at $110h$. A qubit gives $(20+135/\sqrt2)h$, with equal-prior success probability equal to one half of one plus the trace distance. Outside transmission therefore controls which parts of the intermediate record the final measurement can use.
+
+- <a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a> [Do equal-budget arcs on the same compact torus with the same endpoint determine a unique normalized path sum?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-clifford-path-sum-depends-on-route-measure)
+
+- <a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a> [Which trigrams allow four-tick right-angle reunion anywhere on the continuous sphere of starting states?](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-diagonal-trigram-right-turn-reunions)
+
+- <a id="mirror-arc-native-four-tick-fractran-address-trace"></a> [Can one integer FRACTRAN program actually emit both four-tick reunion routes?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-four-tick-fractran-address-trace)
+
+- <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [Why can two coherent native arcs show no fringe after their detection records are pooled?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
+
+- <a id="mirror-arc-four-tick-single-shot-prime-tag"></a> [Can one random detection per zero ordinate retain the prime-power limit of a four-tick interferometer?](appendix-g-native-population-clock-calibration.md#four-turn-gates-four-tick-single-shot-prime-tag)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
@@ -653,7 +942,7 @@ Six preset scalar readings are necessary to identify an arbitrary three-record m
 
 If each polarized reading has absolute error at most $\epsilon<\eta$ in the complex plane, the phase estimate from $C_-/C_+$ has circle error at most $2\arcsin(\epsilon/\eta)$ modulo $2\pi$. The tangent from the origin to an error disk of radius $\epsilon$ centered at modulus $\eta$ subtends a half-angle $\arcsin(\epsilon/\eta)$. Deviations along opposite tangents attain the bound. If the control reading has an independent error allowance $\epsilon_0<\eta$, using $C_-/C_0$ recovers the angle with circle error at most $2[\arcsin(\epsilon/\eta)+\arcsin(\epsilon_0/\eta)]$ modulo $4\pi$. A bound strictly below $\pi$ guarantees a correct choice between two candidate lifts separated by $2\pi$. Phase drift between scans must be included in the errors or measured independently.
 
-**When can two candidate angles be distinguished if the scans have different phase drifts?** In the model above, let $\eta$ be a lower bound on the modulus of the common contrast. Each polarized scan allows phase drift up to $b$ radians and additive complex error of modulus at most $\epsilon$. The corresponding bounds for the control scan are $b_0,\epsilon_0$. The drift can vary within its bound separately in each scan. Write
+**When can two candidate angles be distinguished if the scans have different phase drifts?** In the [spinor fringe model with two polarized scans and a control](#mirror-s-arc-reunion-spin-reference), let $\eta$ be a lower bound on the modulus of the common contrast. Each polarized scan allows phase drift up to $b$ radians and additive complex error of modulus at most $\epsilon$. The corresponding bounds for the control scan are $b_0,\epsilon_0$. The drift can vary within its bound separately in each scan. Write
 $$
 r=\min\{\pi,\,2b+2\arcsin\min(1,\epsilon/\eta)\},\qquad
 r_0=\min\{\pi,\,2b_0+2\arcsin\min(1,\epsilon_0/\eta)\}.
@@ -678,15 +967,12 @@ $$
 **How many native gate instructions reproduce the endpoint of horizontal transport around an octant?** Start at spinor $1$ and traverse the [octant triangle](#mirror-octahedral-phase-readout) $m$ times. Choose the orientation giving return spinor $\exp(im\pi/4)$; reversal conjugates it. Compare the signed spinor output of a complete gate word on this input. The 64-gate orbit of §38.18 reaches exactly $\{1,i,-1,-i\}$ above the base point $i$. For odd $m$ no native word reaches the target exactly. For $m$ congruent to zero modulo eight the minimum length is zero. Residues two and six need one instruction, and residue four needs two. The 23 signed units reachable in one instruction from $1$ include $\pm i$ and omit $-1$, which is reachable in two instructions.
 
 `ARGUED` Even when a full-loop endpoint is reachable, an individual horizontal edge can have a positive approximation error. On the short arc $i\to j$ the horizontal terminal spinor starting at $1$ is $r=(1+k)/\sqrt2$. The path $\exp(k\theta/2)$ conjugates $i$ into $\cos\theta\,i+\sin\theta\,j$, with generator perpendicular to the Hopf fiber. For the 24 reachable units $p$, their real four-dimensional overlap is $\langle p,r\rangle=(p_0+p_3)/\sqrt2\le1/\sqrt2$. The bound covers both the coordinate units and the half-integer units. The spinor $p=(1+i+j+k)/2$ attains it and projects to $j$. Thus the minimum angular error of a native word at this specified lifted vertex is $\pi/4$, with minimum chord distance $\sqrt{2-\sqrt2}$. A measurement restricted to the base direction $j$ misses this error entirely.
-
 ## D.5.14 Native references for signed spinor comparisons {#mirror-ou-native-signed-spinor-reference}
 
 [Native references for signed spinor comparisons](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-native-signed-reference)
-
 ### D.5.14.1 Spinor Readout with Labeled Gates {#mirror-labeled-gate-spinor-readout}
 
 [Spinor Readout with Labeled Gates](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-labeled-gate-spinor)
-
 ## D.5.15 Three Calibrated Frames for Squared Readings {#mirror-three-common-calibrations}
 
 [Three Calibrated Frames for Squared Readings](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-three-frame-calibration)
@@ -700,3 +986,15 @@ $$
 [Identifying a gate action from four scalar readings](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
 
 [Clocked rectangles and observer readouts](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md).
+
+## Arc and gate setups used by these experiments
+
+- <a id="mirror-arc-eight-octant-clock-metric"></a> [Do a rest clock and eight octant rates determine proper time on every piecewise-constant-velocity route?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric)
+- <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [Can terminal clocks recover when a direction slowed down along the way?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction)
+- <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [Can two-axis clock routes run on a Clifford torus and return to the same Hopf fibre?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)
+- <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [Can a returning clock and horizontal transport on the same Hopf fibre together identify the full history?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)
+- <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [How many right-angle turns must a common-endpoint experiment allow to identify every continuous nonconstant metric history?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency)
+- <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [If the probe must dwell on each axis before it can turn, which times still allow reconstruction of metric differences?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals)
+- <a id="mirror-arc-finite-grid-three-turn-reconstruction"></a> [With finitely many time bins, which terminal phases recover the average metric differences between bins?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction)
+- <a id="mirror-arc-native-gate-right-turn-clock-reunion"></a> [Can native bilateral gates make one and two right-angle turns reunite with equal clocks after four ticks?](appendix-g-native-population-clock-calibration.md#mirror-arc-native-gate-right-turn-clock-reunion)
+- <a id="mirror-arc-four-native-ticks-horizontal-hopf-phase"></a> [What round Hopf-transport difference remains when the two four-tick native routes reunite?](appendix-g-native-population-clock-calibration.md#mirror-arc-four-native-ticks-horizontal-hopf-phase)
