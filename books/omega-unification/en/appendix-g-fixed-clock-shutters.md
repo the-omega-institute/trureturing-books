@@ -40,8 +40,8 @@ Outside this neighborhood the sum of the squared leg distances is strictly large
 `ARGUED` The spinor map $(z_1,z_2)\mapsto(z_1,e^{i\alpha}z_2)$ lifts a rotation about the polar axis by $\alpha$. It fixes the starting spinor, preserves the connection and the bridge law, and sends $(\phi,U)$ to $(\phi+\alpha,e^{i\alpha}U)$. Thus $U$ is uniform on the unit circle. Set $D=Ue^{-i\phi}$. The pair $(D,\theta)$ is invariant. Averaging over polar rotations shows that $\phi$ is independent of $(D,\theta)$. For a colatitude window $B$, an azimuth window $W$ and any integer $m$ this gives
 
 $$
-\mathbb E[U^m{\bf1}_{\theta\in B}{\bf1}_{\phi\in W}]
-=\mathbb E[D^m{\bf1}_{\theta\in B}]\,\frac{1}{2\pi}\int_W e^{imv}\,dv .
+\mathbb E[U^m\mathbf{1}_{\theta\in B}\mathbf{1}_{\phi\in W}]
+=\mathbb E[D^m\mathbf{1}_{\theta\in B}]\,\frac{1}{2\pi}\int_W e^{imv}\,dv .
 $$
 
 A full azimuth window removes every nonzero harmonic from the mean. With positive acceptance probability the first moment conditioned on $B$ and a half-circle centered at zero is $(2/\pi)\mathbb E[D\mid\theta\in B]$. A window invariant under quarter turns retains only harmonics divisible by four. A smooth meridian provides a calibration. Its horizontal lift is $(\cos(s/2),e^{i\phi}\sin(s/2))$, where $s$ is arclength from the north pole. Splitting this meridian at the equator gives the same $D=1$. On a random bridge the factor $\mathbb E[D^m\mid\theta\in B]$ still depends on transport along both legs. This geometrical window factor can be reproduced within the model. A physical phase readout also requires a reference.
@@ -194,6 +194,26 @@ At positive time the bridge gives positive probability to tubes about the consta
 
 As $t\downarrow0$, the endpoints of each leg lie off one another's cut locus. After rescaling $u=s/t$, each bridge concentrates on its unique constant-speed minimizing arc, giving $r_j(tu)=\pi u/2+o_{\mathbb P}(1)$ uniformly in $u\in[0,1]$. It follows that $2Q/t$ converges in probability to $\int_0^1\tan^2(\pi u/4)\,du=4/\pi-1$. Using the circle law above, the principal argument of $D$ divided by $\sqrt t$ converges in distribution to a centered normal of variance $4/\pi-1$. This scaling quantifies transport-phase precision at identical endpoints, duration and observation slice. [Concentration of conditioned diffusions away from the cut locus](https://arxiv.org/abs/1505.03464)
 
+<a id="ou-four-shutters-fitted-clock"></a>
+
+**Four shutters with a fitted clock (actual zero ordinates, `MODEL / ARGUED`).** Take the first fifteen distinct positive ordinates $\gamma_j$ with the critical-line input above. Assume they lie within $3\times10^{-9}$ of the tabulated values. On the round waist take the two-turn route with legs $(\pi/8,\pi/2,\pi/8)$, right turns and both outer legs on the same side of the middle great circle. Traverse it at constant speed and close each shutter path by the short radial arc. Use the Hamilton detector at address $0$ and mounting $1$. [Waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [Hamilton detector](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint)
+
+Normalize elapsed time to $[0,1]$. Write $w_j=(\gamma_j^2+1/4)^{-1}$, $c=1/6$ and $s_j=c(1-w_j/w_1)$. For $i=1,7,11,15$, setting $i$ sends ordinate $j$ to shutter input $c+1/2500+s_i-s_j$. Each preparation uses one increasing $C^3$ clock $T$ across all settings. It fixes $0,c,1$ and satisfies $1/2\le T'\le3/2$ and $|T''|,|T'''|\le1$. Each pair draws one ordinate and makes two conditionally independent clicks. Keep both setting labels, including when they coincide, and omit the ordinate and realized shutter times from the record.
+
+Start with $p_j=1/15$ and $T(t)=t$. For each of the heights $j=2,\ldots,6$, only the last three settings can click. On these five heights put $b_j=1/\prod_{\ell\ne j}(w_j-w_\ell)$, with the product and maximum restricted to the five heights, and change $p_j$ by $10^{-30}b_j/\max_\ell|b_\ell|$. Keep the other masses fixed. Interpolation preserves the total and the moments through degree three, so the means of $|\sum_{k=0}^{n-1}z_j^k|^2$ for $n=2,3,4$ agree. The kernel at $n=5$ is monic of degree four in $w_j$. Its mean increases by $10^{-30}/\max_\ell|b_\ell|$.
+
+Multiply each column of the five-height click table by the square root of its mass. The two vectors of square roots have equal norm. Rotate the weighted rows and the mass vector by the same orthogonal map, sending the old mass vector to the new one. The row inner products give the paired success probabilities, and the inner products with the mass vector give the marginals. Divide by the new square roots to obtain the target conditional probabilities. The fifteen active inputs on this block lie more than $3.8\times10^{-6}$ from one another and from every other active input. Around each of them the click probability increases strictly with the time since the turn. A $C^3$ clock perturbation supported in intervals of radius $10^{-6}$ realizes all fifteen targets within the derivative bounds. The different preparations therefore give exactly the same four marginals and ten paired laws. [Derivation, ordinate inputs, and independent replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353839027)
+
+<a id="ou-two-veto-filter-settings"></a>
+
+**Two veto-filter settings (model example, `MODEL / ARGUED / CERT`).** Start at the north pole $e_3$ of the unit sphere and end at $v=(12/25,3/5,16/25)$. One route follows the short great-circle arc. The other first reaches $(3/5,0,4/5)$, then leaves in direction $e_2$ along a second great-circle arc of the same length as the first. The two legs meet at a right angle. At arrival, the instrument uses the terminal unit tangent $T$ to set the memory window $\operatorname{span}(v,T)$ and probes it along $n=e_3$. The fraction outside the window, $\ell=1-(n\cdot v)^2-(n\cdot T)^2$, is $0$ on the direct route and $9/25$ on the two-leg route.
+
+Draw $X_j=\gamma_j^2$ with probability $\mu_j/(CX_j)$, where $C=M(0)$. Assume the first positive ordinate is simple and lies in $14.134725142\pm3\times10^{-9}$. Set $q_u(X)=X/(X+u)$ and calibrate the first arm's squared bandwidth by $p=1+199\ell$. A surviving packet gives a first-arm click with probability $q_{gp}(X)$, with gain $g\in[1/2,2]$. The survival probability at the first height is at least $1/2$. For a vetoed packet, the logger retains the veto with probability $q_u(X)$ using that packet’s height $X$. Set $u=k,rk$ with $9\le k\le d=908/25$ and $1.98\le r\le2.02$. Each route may fit its own $k,r$. Within each route, the survival probability and gain at each height stay fixed across the two settings.
+
+The instrument reports just the two rates. For each setting, $P_u$ is the fraction of all attempts with a first-arm click or a retained veto. The score $(7P_k-3P_{rk})/4$ keeps the first-arm response and replaces the veto response with $L_{k,r}=(7q_k-3q_{rk})/4$. Pointwise, $q_d\le L_{k,r}\le q_2$. The closest extreme scores are therefore attained when only the first height has survivors, with survival probability $1/2$ and effective first-arm bandwidths $2$ and $d$, respectively. Since $L_{k,r}$ decreases with $k$ and increases with $r$, the minimum for the direct route occurs at $(k,r)=(d,1.98)$, and the maximum for the two-leg route at $(9,2.02)$.
+
+Full-spectrum interval bounds put the direct score above $0.98518$ and the two-leg score below $0.98077$. Absolute errors of at most $0.00085$ in each rate change the score by at most $0.002125$, so the cutoff $0.983$ still separates the routes. The first setting alone can give the same rate for both routes after fitting their scales. [Filter derivation and full-spectrum interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298197036)
+
 ## Orientation on the periodic Klein strip
 
 <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a>
@@ -253,7 +273,7 @@ Condition the bridge between antipodes at an intermediate time, lift its phase, 
 **If a zero fixes the equatorial midpoint azimuth, which prime signal survives four observation directions separated by right angles?** `MODEL` Start at the north pole and end at the south pole, with diffusion time $t>0$ per leg. The [equatorial transport](#mirror-arc-heat-bridge-hopf-equator-charge) gives $F_m=F_m(t,\pi/2)$. Fix integers $n\ge2$ and $m\ge1$. For each positive zero ordinate $\gamma$, prepare the midpoint azimuth $\phi_\gamma=\gamma\log n\bmod 2\pi$ and read $\operatorname{Re}(U^m)$ from the conditional heat bridge. Averaging with its conjugate ordinate gives the same real reading. Count each pair once at its positive ordinate with analytic multiplicity. If four equally weighted preparations use $\phi_\gamma+j\pi/2$ for $j=0,1,2,3$, the expected reading on each row is
 
 $$
-{\bf1}_{4\mid m}\,F_m\cos(m\gamma\log n).
+\mathbf{1}_{4\mid m}\,F_m\cos(m\gamma\log n).
 $$
 
 This follows by summing four roots of unity. A single preparation replaces the indicator by one.
@@ -261,7 +281,7 @@ This follows by summing four roots of unity. A single preparation replaces the i
 `ARGUED` Use the book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and set $x=n^m$ in the [fixed-frequency explicit formula in Appendix C.1](appendix-c.md). Sum the expected readings for $0<\gamma\le T$ and divide by $T$. For the four preparations the limit is
 
 $$
--{\bf1}_{4\mid m}\,F_m\,\frac{\Lambda(n^m)}{2\pi n^{m/2}} .
+-\mathbf{1}_{4\mid m}\,F_m\,\frac{\Lambda(n^m)}{2\pi n^{m/2}} .
 $$
 
 For $t=1/16$ and $n=2$, the single-azimuth first harmonic tends to approximately $-0.07729760$. The four-azimuth first harmonic vanishes on every row, and the fourth harmonic tends to approximately $-0.02383766$, using $\Lambda(16)=\log 2$. When $n=6$ the prime-power coefficient vanishes for every fixed positive harmonic. In this preparation experiment the explicit formula supplies the prime-power coefficient, transport along the two legs supplies $F_m$, and the choice of azimuths determines which harmonics can be observed.
@@ -328,7 +348,7 @@ For example, the constant turns $V=\pi/2$ and $V=-\pi/2$ give identical prime-po
 
 <a id="mirror-arc-prime-aperture-connected-maximum"></a>
 
-**Which angular window reveals the largest prime-power signal at a prescribed throughput?** `MODEL` In the smooth-meridian preparation of the [zero-driven scan](#mirror-arc-prime-zero-scan-window-overlap), let both windows use the same set $E$, a finite union of circle arcs. Normalize circle measure $\sigma$ to one and prescribe the transmitted fraction $\sigma(E)=\eta\in(0,1)$. The overlap function is still Lipschitz, so the height limit for the full scan applies at $n=p^a$. Put $y=n^{-1/2}$ and $f={\bf1}_E$. Multiplying the residual by $-\pi/\log p$ gives
+**Which angular window reveals the largest prime-power signal at a prescribed throughput?** `MODEL` In the smooth-meridian preparation of the [zero-driven scan](#mirror-arc-prime-zero-scan-window-overlap), let both windows use the same set $E$, a finite union of circle arcs. Normalize circle measure $\sigma$ to one and prescribe the transmitted fraction $\sigma(E)=\eta\in(0,1)$. The overlap function is still Lipschitz, so the height limit for the full scan applies at $n=p^a$. Put $y=n^{-1/2}$ and $f=\mathbf{1}_E$. Multiplying the residual by $-\pi/\log p$ gives
 
 $$
 S_y(E)=\sum_{m\ge1}|\widehat f(m)|^2y^m
