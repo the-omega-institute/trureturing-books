@@ -990,11 +990,6 @@ The estimate comes from adjusting the prime cutoff as $X$ grows. It leaves open 
 
 ## What survives exponential smoothing of the height count? {#ou-hurwitz-height-heat}
 
-`MODEL / ARGUED` Keep baseline 5. An allowed squarefree $n$ has all its prime factors congruent to 1 modulo 4 and different from 5. Give it weight $a(n)=2^{\omega(n)}$, including $a(1)=1$, and give every other integer weight zero. Instead of counting heights $5n$ only up to $5X$, give each its exponentially decaying weight $e^{-n/X}$. With $C_5$ the leading coefficient of the sharp height count, the resulting sum satisfies, for every $\varepsilon>0$,
+`MODEL` At baseline 5, retain squarefree $n$ whose prime factors are all $1\bmod4$ and different from 5. Give these integers weight $a(n)=2^{\omega(n)}$, including $a(1)=1$, and all others zero. The smoothed count is $S(X)=\sum_{n\ge1}a(n)e^{-n/X}$.
 
-$$
-S(X)=\sum_{n\ge1}a(n)e^{-n/X}
-=C_5X+B_5X^{1/3}+O_\varepsilon(X^{1/4+\varepsilon}),\qquad C_5>0,\quad B_5<0.
-$$
-
-To observe the smaller term without knowing $C_5$, set $E(X)=S(2X)-2S(X)$. Then $E(X)/X^{1/3}$ tends to the positive constant $(2^{1/3}-2)B_5$, and $E(2X)/E(X)$ tends to $2^{1/3}$. The error after the two displayed terms cannot be $O(X^{1/4})$. Every nonreal zeta zero $\rho$ gives a pole of order at least two at $\rho/2$ in the Mellin transform. These conclusions concern the exponentially weighted height count. The corresponding correction to the optimal first-failure distance remains open. [Sharp height count](#ou-hurwitz-height-cap) · [Euler factors, residues and the fourth-root obstruction](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)
+`ARGUED` For every $\varepsilon>0$, the analytic inputs of §3.1 give $S(X)=C_5X+B_5X^{1/3}+O_\varepsilon(X^{1/4+\varepsilon})$, where $C_5>0$ is the sharp-count coefficient and $B_5<0$. Subtracting twice the first observation from the observation at double scale gives $E(X)=S(2X)-2S(X)\sim (2^{1/3}-2)B_5X^{1/3}$, hence $E(2X)/E(X)\to2^{1/3}$. The appendix derives the fourth-root obstruction from the Mellin poles at $\rho/2$. `OPEN` The corresponding correction to the optimal first-failure distance remains open. [Sharp height count](#ou-hurwitz-height-cap) · [Euler factors, residues and the fourth-root obstruction](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)

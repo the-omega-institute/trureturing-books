@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c",
-  "pinned_at": "2026-12-03T05:19:11Z",
+  "pinned_at": "2026-12-03T05:48:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -16379,6 +16379,19 @@
       "statement_id": "sha256:797ba0f4a787cad3d0364fb394e64b549bed6e07d39aac89613610e425d56012",
       "line": 16,
       "signature": "theorem gaussian_integer_mul_conj_eq_sq_add_sq (a b : ℤ) : ((a : ℂ) + (b : ℂ) * Complex.I) * conj ((a : ℂ) + (b : ℂ) * Complex.I) = ((a ^ 2 + b ^ 2 : ℤ) : ℂ)"
+    },
+    "D5/S3/PrimeForms/Obstructions/InertOctantClock.clock_denominator_exponent": {
+      "module": "D5/S3/PrimeForms/Obstructions/InertOctantClock",
+      "name": "D5.S3.PrimeForms.Obstructions.InertOctantClock.clock_denominator_exponent",
+      "kind": "theorem",
+      "statement_id": "sha256:561e1cff3904831d4a0efe2da297279a6d6e6bbe34826d49d397ae61cbcf447c",
+      "line": 29,
+      "signature": "theorem clock_denominator_exponent {a b i j k d p : ℕ} (hpa : ¬ p ∣ a) (hprim : ¬ (p ∣ i ∧ p ∣ j ∧ p ∣ k)) (hp : p.Prime) (hp4 : p % 4 = 3) (hpb : p ∣ b) (hsphere : i ^ 2 + j ^ 2 + k ^ 2 = d ^ 2) (hclock : a ^ 2 * d ^ 2 + 2 * i * j * a * b = k ^ 2 * b ^ 2) : p ∣ d ∧ (¬ p ∣ i) ∧ (¬ p ∣ j) ∧ (¬ p ∣ k) ∧ padicValNat p b = 2 * padicValNat p d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/PrimeForms/QuadraticResidues.square_residues_and_sum_obstruction": {
       "module": "D5/S3/PrimeForms/QuadraticResidues",

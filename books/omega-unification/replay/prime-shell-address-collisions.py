@@ -80,7 +80,8 @@ def main():
         for sign in (-1, 1):
             collisions[collision_plane(gates[i], gates[j], sign)].append((i, j, sign))
     assert sum(map(len, collisions.values())) == 992
-    assert Counter(map(len, collisions)) == {0: 1, 2: 34}
+    assert Counter(len(basis) for basis in collisions.keys()) == {0: 1, 2: 34}
+    assert Counter(len(equations) for equations in collisions.values()) == {16: 34, 448: 1}
     profiles = Counter()
     for basis, pairs in collisions.items():
         if not basis:

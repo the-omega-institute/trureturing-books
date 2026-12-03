@@ -180,6 +180,18 @@ $$
 
 实测输出的总权重为正时，还能在每个有限样本上精确排除 Mystic 比例。将两个带 Mangoldt 权重的计数同时乘以 $T$ 和样本整数 $n$ 的一个公倍数，所得都是 $\log p$ 的非负整数系数和，分别等于 $\log A$、$\log B$，其中 $A\ge1$、$B>1$ 为整数。于是 $B^{F_X}=A$。由格尔丰德–施奈德定理，$F_X$ 不可能是无理代数数，因而也不可能等于 $4-\sqrt{15}$。 [复算变长时钟](https://github.com/the-omega-institute/trureturing-books/blob/2d0b39933d6d42b622b7d1ec8fc1021cad08465b/books/omega-unification/replay/prime-octant-log-clock.py)
 
+### 哪些素数壳端点可以由整门序列连接？ {#ou-prime-shell-gate-orbits}
+
+`MODEL` 固定四元数基 $(1,i,j,k)$ 与素数 $p>3$。从平方范数为 $p$ 的整数四元数出发。对八种 $h_a=(1,\pm1,\pm1,\pm1)$ 和八种 $h_b$，双侧门写成 $q\mapsto h_aq\bar h_b/4$。每步只有当分子的四个坐标均被 $4$ 整除才执行。任意有限步（含零步）能到达的端点构成起点的轨道。观察者在同一基中精确记录两个端点，或在固定范数下记录它们的射线。[第 38.18.3 节的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/c5f63f705f8fdf26a2bf1f8504d46889f2a8d19b/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+`CERT` 对这 $64$ 个门逐个作用于四个基向量，将输出乘以 $4$ 得到分子矩阵。其中 $32$ 个矩阵的每项都被 $4$ 整除，其余 $32$ 个的每项都是 $\pm2$。[分子矩阵的整数复算](https://github.com/the-omega-institute/trureturing-books/blob/21b03e3215585b18c03d946ba67ba1cfd139f8cc/books/omega-unification/replay/prime-shell-address-collisions.py#L19-L35)
+
+`ARGUED` 奇平方范数意味着奇坐标有奇数个。对后一类矩阵，每个分子坐标都模 $4$ 余 $2$。双侧门保平方范数，所以在每个奇平方范数的整数壳上，每一步都恰好允许前 $32$ 个门。沿用书中对这组门的生成证明，有限门序列给出全部 $96$ 个带号坐标置换，置换为偶且翻号次数为偶。[生成证明](appendix-a-rational-orthogonal-gates.md#ou-native-pell-gram-minimum)
+
+`ARGUED` 记录四个平方坐标排序后的列表，以及 $P(q)=\prod_iq_i$ 和 $D(q)=\prod_{i<j}(q_i^2-q_j^2)$。带号置换保持平方列表，偶数次翻号保持 $P$，偶置换保持 $D$。反过来，若两端点的三项记录相同，先按绝对值匹配坐标。平方互异时，两个非零 $D$ 值相同迫使匹配置换为偶置换。若有相等的平方，交换一对等幅坐标可按需调整置换的奇偶性。若四个坐标均非零，两个非零 $P$ 值相同迫使翻号次数为偶数。有零坐标时，可自由选择该坐标的符号来调节翻号次数的奇偶性。因此在同一壳上，三项记录相同当且仅当两个端点属于同一轨道。同时翻转四个坐标的符号是合法的整体作用，三项记录也在 $q\mapsto-q$ 下保持，故同一判据适用于固定范数下的射线。[端点判据与退化坐标的证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368684701)
+
+`CERT` 将上述 $32$ 个整门的分子矩阵各除以 $4$，再用所得门矩阵的乘法闭包复算 $p=13$ 的全部 $112$ 个带号输入。$(0,0,2,3)$、$(1,2,2,2)$、$(1,-2,2,2)$ 的轨道互不相交，大小分别为 $48,32,32$。即使只保留射线，后两轨仍可由 $P=8$ 和 $P=-8$ 区分。另取 $p=29$ 的 $(0,2,3,4)$ 和 $(0,3,2,4)$，两者的平方列表相同且 $P=0$，而 $D$ 分别为 $241920$ 和 $-241920$，所以分属不同轨道。[整数复算的 整门归一化与 signed_orbits 循环（评论正文第 48–56、153–161、184–190 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368684008) · [整数复算的 samples 样例（正文第 204–206 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368684701)
+
 ### 观察者保留有限内部记忆时能读出哪些比例？ {#ou-octant-finite-memory}
 
 给观察者一组有限状态。每拍读出当前象限 $j$，按象限与状态 $(j,s)$ 输出一个指定的有限符号串，再按 $s\mapsto f_j(s)$ 更新状态。允许输出空串。仍用范数为五的旋子步长 $\beta$ 和原有四个切面。取轨道不碰切面的初始相位，前面的种子 $1/8$ 就满足这一点。

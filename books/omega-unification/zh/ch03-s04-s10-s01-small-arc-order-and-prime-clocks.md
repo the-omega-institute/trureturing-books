@@ -990,11 +990,6 @@ $$
 
 ## 对高度计数作指数平滑后，还能读出哪些项？ {#ou-hurwitz-height-heat}
 
-`MODEL / ARGUED` 继续取基准素数 5。允许的 $n$ 无平方因子，各素因子均模 $4$ 余 $1$ 且异于 5，权重为 $a(n)=2^{\omega(n)}$，包括 $a(1)=1$，其余正整数的权重为零。把高度 $5n$ 的硬截断 $5n\le5X$ 换成指数衰减权重 $e^{-n/X}$。记 $C_5$ 为硬截断计数的主项系数，则对每个 $\varepsilon>0$，平滑和满足
+`MODEL` 取基准素数 5。保留各素因子均模四余一且异于 5 的无平方因子整数 $n$，赋权 $a(n)=2^{\omega(n)}$，其中 $a(1)=1$，其余正整数赋权零。指数平滑的计数为 $S(X)=\sum_{n\ge1}a(n)e^{-n/X}$。
 
-$$
-S(X)=\sum_{n\ge1}a(n)e^{-n/X}
-=C_5X+B_5X^{1/3}+O_\varepsilon(X^{1/4+\varepsilon}),\qquad C_5>0,\quad B_5<0.
-$$
-
-要在不知道 $C_5$ 时读出较小的一项，可取 $E(X)=S(2X)-2S(X)$。此时 $E(X)/X^{1/3}$ 趋于正常数 $(2^{1/3}-2)B_5$，而 $E(2X)/E(X)$ 趋于 $2^{1/3}$。减去所列两项后，误差不能是 $O(X^{1/4})$。每个非实 zeta 零点 $\rho$ 都使 Mellin 变换在 $\rho/2$ 处具有至少二阶的极点。这些结论适用于指数加权的高度计数。最优首败辨别距离的相应修正项仍待解决。[硬截断的高度计数](#ou-hurwitz-height-cap) · [Euler 因子、留数与四次根误差的障碍](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)
+`ARGUED` 对每个 $\varepsilon>0$，第 3.1 节的解析输入给出 $S(X)=C_5X+B_5X^{1/3}+O_\varepsilon(X^{1/4+\varepsilon})$，其中 $C_5>0$ 为硬截断计数的主项系数，$B_5<0$。用双倍尺度的读数减去原读数的两倍，所得 $E(X)=S(2X)-2S(X)\sim (2^{1/3}-2)B_5X^{1/3}$，故 $E(2X)/E(X)\to2^{1/3}$。附录由 $\rho/2$ 处的 Mellin 极点推出四次根误差的障碍。 `OPEN` 最优首败辨别距离的相应修正项仍待解决。[硬截断的高度计数](#ou-hurwitz-height-cap) · [Euler 因子、留数与四次根误差的障碍](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)
