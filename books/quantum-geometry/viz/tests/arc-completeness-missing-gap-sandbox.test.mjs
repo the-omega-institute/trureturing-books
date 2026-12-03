@@ -250,7 +250,14 @@ const bridgeCases = [
   [5e-10, '< 1', '≈ 3.8e-10', false],
   [1.2e-9, '< 1', '≈ 9.0e-10', false],
   [0.002, '≈ 0.9995', '≈ 0.0015', false],
+  // At these represented rail values the exact affine results straddle decimal midpoints.
+  [0.0002, '≈ 0.9999', '≈ 0.00015', false],
+  [0.001, '≈ 0.9997', '≈ 0.00075', false],
+  [0.013266666666666666, '≈ 0.9967', '≈ 0.0099', true],
+  [0.013266666666666668, '≈ 0.9967', '≈ 0.010', true],
   [0.11, '≈ 0.9725', '≈ 0.083', true],
+  [0.25, '≈ 0.9375', '≈ 0.188', true], // exact positive half-tie for the loop
+  [0.33, '≈ 0.9175', '≈ 0.248', true],
   [adjacentRailValue(4, -1), '> 0', '≈ 3.000', true],
   [4, '= 0', '= 3', true]
 ];

@@ -566,6 +566,55 @@
     return { k, f: k >= max || t - k < TINY ? 0 : t - k };
   }
   const lerpAt = (arr, { k, f }) => lerp(arr[k], arr[Math.min(k + 1, arr.length - 1)], f);
+  function bridgeDefectLabel(p, q, loop) {
+    // Keep the sign-only readout when the geometry's binary64 loop is subnormal.
+    if (loop < 2 ** -1022) return '&gt; 0';
+    if (100n * p >= q) return `≈ ${decimals([p, q], 3).text}`;
+
+    // Use the float to locate the decade, then normalize the exact fraction.
+    let exponent = Number(loop.toExponential().split('e')[1]),
+      scaled = p * 10n ** BigInt(-exponent);
+    if (scaled < q) {
+      exponent--;
+      scaled *= 10n;
+    } else if (scaled >= 10n * q) {
+      exponent++;
+      scaled /= 10n;
+    }
+    let { text } = decimals([scaled, q], 1);
+    if (text === '10.0') {
+      text = '1.0';
+      exponent++;
+    }
+    if (exponent < -6) return `≈ ${text}e${exponent}`;
+    return `≈ 0.${'0'.repeat(-exponent - 1)}${text.replace('.', '')}`;
+  }
+
+  const bridgeRailBits = new DataView(new ArrayBuffer(8));
+  let lastBridgeT, lastBridgeLabels;
+  function bridgeLabels(t, st, loop) {
+    if (t === lastBridgeT) return lastBridgeLabels;
+    if (st) {
+      lastBridgeLabels = { lambdaLabel: `= ${fstr(st.lam)}`, defectLabel: `= ${fstr(st.loop)}` };
+    } else {
+      // p/q is exactly t/4. Subnormals have the smallest normal exponent and no implicit bit.
+      bridgeRailBits.setFloat64(0, t);
+      const bits = bridgeRailBits.getBigUint64(0),
+        exponent = Number(bits >> 52n),
+        implicitBit = 1n << 52n,
+        p = (bits & (implicitBit - 1n)) + (exponent ? implicitBit : 0n),
+        q = 4n << BigInt(1023 + 52 - (exponent || 1)),
+        lambdaDecimal = decimals([q - p, q], 4).text;
+      // Only the endpoints attain 0 or 1.
+      let lambdaLabel = `≈ ${lambdaDecimal}`;
+      if (lambdaDecimal === '1.0000') lambdaLabel = '&lt; 1';
+      else if (lambdaDecimal === '0.0000') lambdaLabel = '&gt; 0';
+      lastBridgeLabels = { lambdaLabel, defectLabel: bridgeDefectLabel(BigInt(-D_BRIDGE) * p, q, loop) };
+    }
+    lastBridgeT = t;
+    return lastBridgeLabels;
+  }
+
   function bridgeAt(t) {
     const k = Math.floor(t),
       f = t - k,
@@ -578,16 +627,8 @@
     const loop = t * (-D_BRIDGE / max),
       g = F_RING.map((h, i) => i <= BRIDGE ? h : h + loop),
       back = g[0] + loop,
-      locked = bridgeLocks(intact),
-      lambdaDecimal = fix(lam, 4);
-    let lambdaLabel = `≈ ${lambdaDecimal}`;
-    if (st) lambdaLabel = `= ${fstr(st.lam)}`;
-    // Only the endpoint stations attain 0 or 1, even when a nearby λ rounds to one of them.
-    else if (lambdaDecimal === '1.0000') lambdaLabel = '&lt; 1';
-    else if (lambdaDecimal === '0.0000') lambdaLabel = '&gt; 0';
-    // Subnormal loop sums can lose significant digits in binary64. Their sign follows from t > 0.
-    const defectLabel = st ? `= ${fstr(st.loop)}` : loop < 2 ** -1022 ? '&gt; 0' : `≈ ${loop < 0.01 ? loop.toPrecision(2) : fix(loop, 3)}`;
-    return { v: t, k, f, st, intact, lam, g, back, loop, face: loop, locked, lambdaLabel, defectLabel };
+      locked = bridgeLocks(intact);
+    return { v: t, k, f, st, intact, lam, g, back, loop, face: loop, locked, ...bridgeLabels(t, st, loop) };
   }
   /** Everything the page shows of a state. */
   function compute(s) {
