@@ -2461,6 +2461,7 @@ def verify_poisson_reference(first, gamma):
     verify_prime_threshold_jump(gamma, mass, (1-noise)/gain)
     verify_prime_window_moments(gamma, mass, (1-noise)/gain)
     verify_rational_octant_stations(gamma, mass, (1-noise)/gain)
+    verify_aperture_gains(gamma, (1-noise)/gain)
     print("Full-spectrum response", full.str(13), "first-zero mixture threshold", fraction.str(9))
 
 
@@ -2659,6 +2660,76 @@ def verify_rational_octant_stations(gamma, mass, threshold):
     assert arb("-0.169919") < phase < arb("-0.169918")
 
 
+def verify_inherited_apertures(children):
+    """Certify the sharp cell delays and one common rational angle in all 64 cells."""
+    from itertools import combinations, permutations
+    from flint import fmpz_mat
+
+    # Local nonnegative coefficients for one representative of each axis-permutation orbit.
+    rays = {
+        (0, 0, 0): ((223, 68, 1), (22, 1, 7)),
+        (0, 0, 1): ((41, 125, 40), (3, 0, 70)),
+        (0, 0, 3): ((5, 123, 69), (2, 9, 41)),
+        (0, 1, 0): ((0, 28, 1), (23, 48, 235)),
+        (0, 1, 1): ((41, 188, 4), (4, 7, 14)),
+        (0, 1, 2): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 3): ((76, 7, 0), (11, 11, 69)),
+        (0, 3, 0): ((0, 1, 0), (1, 7, 13)),
+        (0, 3, 1): ((8, 31, 0), (13, 13, 46)),
+        (0, 3, 3): ((0, 1, 0), (21, 45, 89)),
+        (3, 0, 0): ((17, 87, 13), (7, 8, 18)),
+        (3, 0, 1): ((123, 1519, 161), (8, 64, 241)),
+        (3, 0, 3): ((17, 169, 53), (15, 5, 41)),
+        (3, 3, 0): ((17, 55, 3), (17, 6, 30)),
+        (3, 3, 3): ((53, 5, 13), (1, 13, 5)),
+    }
+    diameters = {}
+    pivot_types = []
+    for word, ray_pair in rays.items():
+        for perm in permutations(range(3)):
+            suffix = tuple(3 if digit == 3 else perm[digit] for digit in word)
+            if suffix in diameters:
+                continue
+            matrix = children[suffix[0]] * children[suffix[1]] * children[suffix[2]]
+            gram = matrix.transpose()*matrix
+            squared_cosines = [Fraction(int(gram[i,j])**2, int(gram[i,i]*gram[j,j]))
+                               for i,j in combinations(range(3),2)]
+            diameters[suffix] = min(squared_cosines)
+            minors = []
+            for pivot in range(3):
+                i,j = sorted({0,1,2}-{pivot})
+                minors.append(int(gram[pivot,pivot]*gram[i,j]-gram[pivot,i]*gram[pivot,j]))
+            pivot_types.append(min(minors))
+            coefficients = fmpz_mat([[v[perm.index(i)] for v in ray_pair] for i in range(3)])
+            assert min(coefficients.entries()) >= 0
+            pair = matrix*coefficients
+            products = pair.transpose()*pair
+            assert products[0,1] > 0
+            assert 126*products[0,1]**2 == 121*products[0,0]*products[1,1]
+    assert set(diameters) == set(product(range(4), repeat=3))
+    widest, tightest = min(diameters.values()), max(diameters.values())
+    assert widest == Fraction(81,100) and tightest == Fraction(121,126)
+    assert {w for w,v in diameters.items() if v == widest} == {
+        (i,i,j) for i in range(3) for j in (i,3)}
+    assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
+    assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
+
+    print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
+
+
+def verify_aperture_gains(gamma, threshold):
+    """Use the first crossing of the first-zero-only response."""
+    first_crossing = (1-threshold).acos()/gamma
+    broad = (arb(10)/9).log()
+    narrow = (arb(126)/121).log()/2
+    assert first_crossing < arb("0.15256548578")
+    assert arb("1.37446") < first_crossing/broad < arb("1.37448")
+    assert arb("7.15286") < first_crossing/narrow < arb("7.15288")
+    assert arb("6.57880") < arb(2).log()/broad < arb("6.57882")
+    assert arb("34.23678") < arb(2).log()/narrow < arb("34.23681")
+    print("First compatibility gains", (first_crossing/broad).str(10), (first_crossing/narrow).str(10))
+
+
 def verify_common_drift(outputs, markers, pairs):
     """Certify the exact ray margins after two bracketed scalar references."""
     from flint import fmpq_poly
@@ -2773,6 +2844,7 @@ def verify_frame_signals():
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
     verify_registered_ray_gaps(children)
+    verify_inherited_apertures(children)
     counts = Counter()
     mixed_minors = {}
     for word in product(range(4), repeat=3):
