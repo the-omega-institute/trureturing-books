@@ -528,6 +528,20 @@ a=(m_2-m_1+1/6)/\Delta,\qquad d=6(m_1-1/2-Aa),\qquad h=1-a-d.
 $$
 只在每条独立路径上保留一个符号时，纯均匀参数制备与另一种制备有完全相同的记录分布：后者以概率 $3(\pi-3)$ 按盘面积取样，余下按半球面积取样。两者均值相同，而前者的 $m_2$ 高出 $\Delta$。在共享同一路径的两份记录中，前者的同号概率因此高出 $\Delta/2\simeq0.01254$。若中途重抽一条独立路径，同号概率成为 $(1+m_1^2)/2$，这个差异随即消失。
 
+### 三峰钟需要多少个观测角度？ {#jump-clock-finite-observation-angles}
+
+`MODEL / ARGUED` 每次独立制备时，在周长为一的圆上选定、施加并记录参考角度 $\theta$。独立抽取 $[0,1)$ 上的均匀变量 $X,Y$，再在圆周 $\mathbb R/\mathbb Z$ 上独立抽取偏移 $D\sim\mu$，其中 $\mu$ 为未知偏移律。给定 $0<w<v=1-w$，测量 $S=wX+vY-\{X+Y+D+\theta\}$。在 $0<t<w$ 上保留 $t=1-S$ 的精确值，其余每次记一个删失符号。要恢复的是整条 Borel 概率律 $\mu$，其中可以有原子。
+
+若各角度的总体观测分布精确已知，$L>2/w$ 个等距角度就足够。全谱的三个峰位于 $\log 2,\log 3,\log 4$，末段间隔除以总跨度给出原生权重 $w=(\log 4-\log 3)/(\log 4-\log 2)=2-\log_2 3$。因 $3^5<2^8$，五个角度就足够。取观测相同的两个输入律，按角度网格的每个特征标投影两者之差。对应的周期广义函数 $G$ 在 $(0,1)$ 上满足 $G(x)-G(wx/v)+(v-w)G(wx)=0$。三项分别在平移 $1/L$、$v/(wL)$、$1/(wL)$ 后乘以同一特征标值。平移长度之和为 $2/(wL)<1$，施加三个平移差分便能将零恒等式延拓到实线。若输入有非零频率，其中绝对值最小者会在 $G(wx)$ 中留下无法抵消的频率。由此可识别任意偏移律。这组权重所需的最少角度数仍待确定。[三峰标定](ch03-s04-s09-prime-power-local-recovery.md#prime-local-smooth-three-peak-cutoff) · [有限角度的识别证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364135377)
+
+有 $N$ 个样本时，用估计律与真实律之间按最短圆弧计算的期望 $W_1$ 距离衡量误差。若每个正整数 $n$ 都满足 $\operatorname{dist}(nw,\mathbb Z)\ge c n^{-\tau}$，在同一固定网格上均匀抽取并记录角度，可将最坏误差控制在 $O(N^{-1/(4\tau+4)})$。对上尾密度施加两个平移差分可提取一个傅里叶系数，将导数移至光滑测试函数后即可从样本估计该系数，算术条件给出方差界。五个固定角度在实际权重下的最优速率仍待确定。[固定网格的采样界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364315179)
+
+若选角限于事先给定的确定性集合，要达到连续选角时最优的 $N^{-1/4}$ 误差量级，集合中的角度数须至少按 $N^{1/4}$ 量级增长。若集合含 $M$ 个角度，即使据此前观测随机选择下一角度，最坏误差仍至少为
+$$
+c_w\max\{N^{-1/4},(NM)^{-1/5}\}.
+$$
+在互不重叠的短弧上给正密度施加正负扰动，估计器必须辨别这些符号。删去每个参考切点附近的弧段，仍有足够多的扰动远离全部 $M$ 个切点，由此得到第二项。第一项对任意自适应实数角度也成立。反向取 $M\ge cN^{1/4}$ 个等距角度并均匀选角，即可达到 $O_{w,c}(N^{-1/4})$。对保留的上尾值施加光滑权重来选取尺度，其傅里叶变换快速衰减，在给出运输距离的 1-Lipschitz 测试函数上可以控制有限网格造成的频率混叠。该角度数结论适用于每对固定的不等正权重。[自适应选角的下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364424138) · [达到该阶的网格估计器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364551654)
+
 ### 单一钟率分布的首素数恢复 {#jump-clock-single-law-first-prime}
 
 固定钟率分布后，首个素数折点给出三个相关问题：尾量有多大、怎样恢复分布、误差如何传播。
@@ -584,6 +598,16 @@ $$
 这个积分算子的上确界范数至多为 $\log 2$。令 $q_f(x)=v_f(x)/x$，对保留的读数取 $-q_f'(2t)$，对删失取零，所得统计量的条件期望为 $f(d)$，二阶矩对全部 $d$ 一致为 $O(n^2)$。用前 $L$ 个经验傅里叶系数拟合概率律，采用平方残差范数 $\sum_{n=1}^L|\Delta_n|^2/n^2$，其中 $\Delta_n$ 是第 $n$ 个系数的残差。采样对运输误差的贡献为 $O(\sqrt{L/N})$，光滑逼近 Lipschitz 测试函数的代价为 $O(1/L)$。取 $L$ 与 $N^{1/3}$ 同阶便得该速率。下界利用若干条只在互不重叠的短弧上有差异的正密度。[等权单角定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364679752)
 
 权重接近时写 $\delta=1-2w$。在整个 $1/4\le w\le1/2$ 上，单角最坏期望误差介于 $cN^{-1/3}$ 与 $C(N^{-1/3}+\delta)$ 之间。上界对每个 1-Lipschitz 测试函数比较不等权三角切片与等权统计量的期望。给出同一不等权总体观测分布的两个输入律在 $W_1$ 中至多相距 $C\delta$。对奇数 $m\ge3$，取 $0<q<1$ 满足 $q^m+q^{m-2}=1$，并令 $w=q^m$。对每个充分大的奇数 $m$，都存在两条严格正的连续密度，单角观测同分布，输入距离至少为 $c\delta$。因此沿该列的采样误差量级为 $N^{-1/3}+\delta$。[总体歧义的大小](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364740476) · [一致采样界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364797389)
+
+### 偏移密度要多光滑，其上尾才能识别它？ {#ou-prime-clock-tail-holder}
+
+**MODEL / ARGUED。** 沿用[三峰钟校准的循环相位模型](ch03-s04-s09-prime-power-local-recovery.md#prime-local-cyclic-phase-moments)，固定 $0<w<v=1-w$。独立抽取均匀分布于 $[0,1)$ 的 $X,Y$ 以及具有待识别分布的圆周偏移 $D$。理想化的固定参考残差为 $S=wX+vY-\{X+Y+D\}$，其中 $\{z\}=z-\lfloor z\rfloor$ 是小数部分，表示 $z$ 在单位周长圆上的位置。当 $S\ge v$ 时记录其精确值，低于阈值只记一个删失符号。设 $\log w/\log v$ 无理，记 $\delta=v-w$，令 $\kappa\in(0,1)$ 满足 $w^{-\kappa}-v^{-\kappa}=\delta$。在圆周 Hölder 类 $C^\alpha$ 的密度中，$0<\alpha\le1$，观测律恰在 $\alpha\ge\kappa$ 时能区分该类中全部偏移律。原生权重 $w=2-\log_2 3$ 给出 $\kappa\simeq0.37851208$。由素因子唯一分解知 $\log_2 3$ 无理，再由 $2^{\log_2 3}=3$ 和 Gelfond–Schneider 定理知其为超越数。因此 $v=\log_2 3-1$ 为超越数，而若 $\log w/\log v=m/n$（$m,n$ 为正整数），则有 $(1-v)^n=v^m$，使 $v$ 成为代数数，矛盾。该结论使用精确的删失分布。[光滑度阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [原生权重](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
+
+对同观测的两个密度取差 $g$，置 $r=w/v$，取 $H''=g$。在 $0<t<w$ 时，$1-t$ 处的上尾密度差为 $H(t)/(wv)-vH(t/v)/(w\delta)+wH(t/w)/(v\delta)$。令 $t=wx$ 后求两次导数，得到 $g(x)=g(rx)-\delta g(wx)$ 和 $g(0)=0$。若 $\alpha>\kappa$，$|g(x)|/x^\alpha$ 的上确界受因子 $r^\alpha+\delta w^\alpha<1$ 压缩，故 $g=0$。若 $\alpha<\kappa$，$v^q-w^q=\delta$ 有无穷多个复根满足 $\Re q<-\alpha$。各模态 $(x^{2-q})''$ 的实部属于 $C^\alpha$ 且上尾输出为零。施加两个线性条件，可取非零组合，其积分与接缝值均为零。以小系数正负扰动均匀密度即得严格正的同观测偏移律。[上尾三角形与复根](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662) · [每个低于阈值的指数都有反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+在端点处，$p=r^\kappa$ 满足 $p+\delta w^\kappa=1$。令 $A=-\log r$、$B=-\log w$，并在 $u\ge0$ 上置 $h(u)=e^{\kappa u}g(e^{-u})$。有界连续函数 $(-1)^jh(u)$ 对步长 $(A,0),(B,1)$、概率 $p,1-p$ 的随机游走调和，第二个坐标按模二相加。两种首步各接 $n$ 步所得的平均值之差，绝对值至多为 $2\|h\|_\infty$ 乘以二项分布的最大点概率，后者趋于零。因此 $A$ 是 $h$ 的周期，$B$ 是反周期。作周期延拓后，$A$ 与 $2B$ 生成稠密子群。连续性使 $h$ 为常数，反周期使该常数为零。[端点证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+在 $\alpha=\kappa$ 时，精确识别与临界 Hölder 范数下的不稳定性同时成立。对输入密度 $f$，令 $K_f(t)$ 为 $S=1-t$ 处保留读数的次概率密度，其中 $0<t<w$。则在 $0<x<1$ 上有 $vw\delta\,K_f''(wx)=Lf(x)=f(x)-f(rx)+\delta f(wx)$，两端点的值由该式的单侧极限给出。在这一求导观测的值域上，从区间 $C^\kappa$ 到圆周 $C^\kappa$ 的逆算子无界，其中输入的 Hölder 半范数按最短圆弧距离计算。取任何大于 $\|1\|_{C^\kappa}$ 的范数上界，均能在该约束内取两列严格正的密度，其间距保持正下界，而求导观测相互逼近。实际上，令 $\phi_T(x)=x^{\kappa+iT}$，则 $L\phi_T=m(T)\phi_T$，其中 $m(T)=1-pr^{iT}+(1-p)w^{iT}$。取 $T\to\infty$ 的一列频率，使 $r^{iT}\to1$、$w^{iT}\to-1$，则 $m(T)$ 与 $m(3T)$ 同时趋于零。令 $a=1+\kappa$、$c_T=(a^2+9T^2)/(3(a^2+T^2))$，取 $g_T=\Im(\phi_T-c_T\phi_{3T})$。由 $\int_0^1\phi_T(x)\,dx=1/(a+iT)$ 可知该组合的积分为零，两端点值也都为零。振幅与导数界给出 $\|\phi_T\|_{C^\kappa([0,1])}=O_\kappa(T^\kappa)$。相同的端点值保证 $g_T$ 的圆周范数上界，比较 $x=e^{-\pi/(2T)}$ 与 $1$ 则得到下界，故 $\|g_T\|_{C^\kappa(\mathrm{circle})}\asymp T^\kappa$。这样，取固定的充分小的 $\lambda>0$ 作归一化扰动 $1\pm\lambda T^{-\kappa}g_T$，即可满足所述正性、范数约束和间距下界。两者的求导观测之差为 $O_\kappa(\lambda(|m(T)|+|m(3T)|))$，趋于零。高于临界点时，因子 $r^\alpha+\delta w^\alpha<1$ 给出相应 Hölder 范数下的有界逆估计。[临界不稳定性与归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362697028)
 
 ### 两段门路径上的共用与切换 {#jump-clock-switch-two-legs}
 

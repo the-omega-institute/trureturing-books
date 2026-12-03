@@ -1,4 +1,6 @@
-# I.4.1 A Complete Mixed Lower Bound for Five Sectors
+# I.4.1 Complete Mixed Lower Bounds for Five, Seven, and Nine Sectors
+
+<a id="i41-a-complete-mixed-lower-bound-for-five-sectors"></a>
 
 The [localization appendix](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) resolves the fine-cell tail on the original interval of length ten into phase sectors. Increasing the carrier count alone still misses these directions. Here five phase sectors and all their couplings are retained together. Gamma growth pays for the arithmetic cost at higher carriers, rather than charging every carrier against the smallest Gamma lower bound. This is a manual derivation (`ARGUED`) supported by integer and rational-interval certificates, not Lean verification.
 
@@ -371,5 +373,91 @@ $$
 $$
 
 The final strict margin is $988357543/1792000000000$. This establishes the complete mixed floor on the seven-sector closure, with all nonzero signed carriers and the full Gamma and arithmetic kernels. The other $1017$ phase sectors remain outside this subspace. The original continuous-tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction remain unresolved.
+
+## The Nine-Sector Boundary and the High-Carrier Lower Bound
+
+The seven-sector certificate controls a balanced phase compression, but it does not cover the additional fine-cell directions. We now enlarge it to $S_9=\{-4,-3,-2,-1,0,1,2,3,4\}$ and keep every cross-sector, signed-carrier, and finite-endpoint correction in one budget. This remains a manual derivation (`ARGUED`) supported by rational-interval and integer receipts; it is not Lean verification.
+
+Keep $N=512$, $M=1024$, $m=NM=524288$, $h=10/m$, and $T=2\pi/h$. Each carrier $p\ne0$ has an independent complex $N$-dimensional envelope in each of the nine sectors. Let $\mathcal S_9$ denote the closed span of all these basis vectors. Write $w_s=e^{2\pi i s/M}$, $W=\operatorname{diag}(w_s)$, $D_0=I-W$, and
+
+$$
+\begin{aligned}
+(C_b)_{st}&=\frac1M\sum_{k=0}^{b-1}(w_t/w_s)^k,\\
+K_b&=WJ/M-C_bD_0,\\
+H_b(z)&=D_0+(1-z)K_b,\qquad |z|=1.
+\end{aligned}
+$$
+
+Here $J=\mathbf1\mathbf1^*$ and $0\le b<M$. For $d=aM+b$, the bilateral envelope symbol satisfies $B_d(z)-B_{d+1}(z)=z^aW^bH_b(z)$. It is then orthogonally compressed to the original $N$ envelope cells, so both outer endpoints and the carry at $b=M-1$ remain. Since $C_b$ is a Fourier compression of a coordinate projection, $0\preceq C_b\preceq I$, and
+
+$$
+\|K_b\|\le 9/M+2\sin(4\pi/M)<239/7168.
+$$
+
+For all $1024$ residues, the complete receipts check all nine LDL pivots of
+
+$$
+(3/100)^2I-H_b(e^{2\pi i j/8})^*H_b(e^{2\pi i j/8})\quad(0\le j<8)
+$$
+
+There are $8192$ complete matrices and $73728$ strictly positive pivots; every nine-by-nine elimination retains all $36$ cross-sector pairs. At interval scale $10^{40}$, Machin's formula encloses $\pi$. After reduction to $|x|<4$, a degree-sixty Taylor polynomial with remainder $4^{62}/62!$ encloses cosine. Every interval division requires a strictly positive denominator lower endpoint. A supporting-sinusoid lemma compares every angle with its nearest eight-angle sample, with loss $\|K_b\|\pi^2/(2\cdot8^2)$, giving
+
+$$
+\kappa_9:=\sup_d\|B_d-B_{d+1}\|
+ <\frac{9152543}{280985600}<\frac{33}{1000}.
+$$
+
+Independent exact arithmetic over $\mathbb Q(\sqrt3,i)$ checks $26973$ finite-overlap entries, including $23976$ outer-endpoint entries and $2187$ wrap-carry entries. They check the finite-overlap identities at $M=12$, without estimating the spectrum at $M=1024$.
+
+### Complete Gamma and Arithmetic Crossing Budgets
+
+The finite resolvent from the preceding sections keeps the same form for the nine-dimensional sector factor. For $0<\rho<1$, $u=1-\rho$, $\beta=\rho^M$, and the zero-extended one-step shift $\mathsf U$ on the original $N$ envelope cells,
+
+$$
+\mathcal R_\rho=A_\rho\otimes I_N+\frac{u(1-\beta)}M b_\rho a_\rho^{\mathsf T}\otimes(I_N-\mathsf U)(I_N-\beta\mathsf U)^{-1}.
+$$
+
+Here $(a_\rho)_s=(1-\rho w_s)^{-1}$, $b_\rho=Wa_\rho$, and $(A_\rho)_{ss}=(1-w_s)/(1-\rho w_s)$. The transpose is still not an adjoint, and $\mathsf U^N=0$ makes the inverse a finite sum; the two endpoint corrections therefore survive. Directly from the finite boundary differences, $\mathcal R_\rho=\sum_{d=0}^{m-1}\rho^d(B_d-B_{d+1})$, so $\|u\mathcal R_\rho\|\le\kappa_9$.
+
+Pairing positive and negative carriers into even and odd parts gives the same reflected signed-Cauchy factorization for the complete Gamma error. The estimate $\|\mathcal L_J\|^2\le2\pi^2/T+3/T^2$, together with $hT=2\pi$, $T>327680$, and $25/8<\pi<22/7$, gives $\varepsilon_9=(33/1000)(44/7+3/1024000)$; the arithmetic bound is $\eta_9=97(33/1000)$. Thus, for every finite Gamma index subset and every finite signed-carrier set, with the diagonal using the same Gamma indices,
+
+$$
+\begin{aligned}
+\|G_J-D_J\|&<\varepsilon_9:=\frac{1486848693}{7168000000}<\frac{21}{100},\\
+\|V_{\mathrm{off}\ p}\|&<\eta_9:=\frac{3201}{1000},\\
+\frac{\varepsilon_9}{2}+\eta_9&=\frac{47376384693}{14336000000}.
+\end{aligned}
+$$
+
+These budgets retain the complete Gamma tail, cancellation between carrier signs, and all $322$ signed arithmetic terms in the full-integer Hilbert commutator, including the primitive corrections at $25$, $625$, and $15625$. Independent exact resolvent receipts check $3645$ finite entries, $729$ twisted-symbol entries, and three signed quadratic factorizations. Monotone convergence of the positive partial Gamma forms and their uniformly bounded error against the corresponding partial diagonals give the exact form domain
+
+$$
+\mathcal S_9\cap\operatorname{Dom}\mathfrak g
+ =\left\{\sum_{p\ne0}c_p:
+   \sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
+$$
+
+Finite carrier sums form a core; the weighted tail condition cannot be replaced by bare $L^2$ convergence.
+
+### The High-Carrier Result and the Unresolved Low-Carrier Blocks
+
+Combining the complete Gamma lower endpoint with $\|V_{10}\|<1269/50$ and subtracting the complete crossing loss, choose $61000$ as a sufficient high-carrier cutoff. Substituting $p=61000$ in the positive Gamma head and logarithmic tail above, and rounding down at denominator $10^9$, gives
+
+$$
+L_{61000}=\frac{12837080001}{250000000},\qquad
+\frac{L_{61000}}2-\frac{1269}{50}-\frac{47376384693}{14336000000}
+=-\frac{5394913363041}{1792000000000}>-\frac{121}{40}.
+$$
+
+Monotonicity of the complete Gamma symbol $\tau_0$ extends this matching-block lower bound to every $|p|\ge61000$. Thus, on the exact form domain of the nine-sector closure restricted to these carriers, every nonzero $f$ satisfies
+
+$$
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+>-\frac{5394913363041}{1792000000000}>-\frac{121}{40}.
+$$
+
+The strict margin is $25886636959/1792000000000$. This is a high-carrier closed-subspace result. The $60999$ positive nine-sector matching blocks still require individual complete $4608$-dimensional boundary certificates; conjugation covers negative blocks only after their positive partners are certified. It remains sufficient to prove $L_p/2-\|V^{pp}\|>147080001/500000000$ individually for $1\le p\le60999$. The seven-sector receipts cannot substitute for these new low-carrier blocks.
+
+The remaining $1015$ phase sectors, the full continuous tail, the residual Gram acceptance, and the finite-rank-corrected $17/2$ Schur gap remain open. Reproduction programs, source hashes, and every strict-pivot receipt are available in [the nine-sector certificate](https://gist.github.com/AlyciaBHZ/35baf77c2bd86dc0cd515ccfd97c82bc/eaa4e27725f6cfad4273bae648995a37f76b5c96).
 
 All results above are manual derivations (`ARGUED`). The reference baseline remains the $76{,}149$-line compact Dirichlet GRH proof (November 25, 2026) and the [Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Classical RH and Dirichlet GRH have existing frozen Lean proofs; general Dedekind, Hecke and Artin GRH, zero simplicity and an independent complete human-readable proof retain their separate outstanding obligations.
