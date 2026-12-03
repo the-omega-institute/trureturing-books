@@ -195,3 +195,25 @@ $$
 取 $1+\lfloor(k-1)/2\rfloor$ 个固定比例的宽度 $t_i h$，对各归一化读数用系数 $c_i$ 加权，使 $\sum_i c_i=1$ 且 $\sum_i c_i t_i^{2j}=0$，其中 $1\le j\le\lfloor(k-1)/2\rfloor$。奇矩由对称性消去。因为 $K$ 的光滑阶为 $\beta-1$，在 $h=(\eta/L)^{1/(\beta+1)}$ 时，误差为 $O(L^{2/(\beta+1)}\eta^{(\beta-1)/(\beta+1)})$，常数与 $d$ 无关。
 
 下界固定 $z,w$，在 $\lambda$ 中置入宽度 $r$、振幅 $cLr^\beta$ 的扰动，并使中心导数非零。整个固有时率对 $\lambda$ 的灵敏度一致有界，每条正向路线在扰动区的 $\tau$ 增量至多 $2r$，故任意同端点比较的变化至多为 $O(Lr^{\beta+1})$。令 $r$ 为上述平衡宽度的一小固定倍数，两种模型都可给出同样的含噪比较记录，中心旋度却相差 $Lr^{\beta-1}$ 的量级。
+
+## 用局部轴比标定消去任意允许幅度的漂移 {#ou-forward-clock-lorentz-calibrated-axis-drift}
+
+`MODEL / ARGUED` 仍在 $\lambda(\tau)$、$z,w$ 的导数由 $L$ 控制的子午模型中。通过两批共 $O_k(1+d^{-1/(\beta+1)})$ 次路线比较，可在任意符合该导数界的轴比漂移下同时达到最优误差 $R_z,R_w$。路线必须位于规则坐标区内，包括长区间两端各标定点的探测。
+
+第一批在宽度 $h_z$ 的区间内以 $h_w$ 为间距取点。用前一节的直接比较器估计各点的 $\lambda,w$，误差都是 $O(R_w)$。对 $\lambda$ 作局部 $k$ 次插值，得到全区间一致误差 $O(R_w)$ 的 $\widetilde\lambda$。这是因为测点误差只被固定模板的插值常数放大，光滑余项为 $O(Lh_w^\beta)$。所需测点数为 $O_k(1+h_z/h_w)$。
+
+第二批用三个方向上的权重 $a_i=\ell_i q_i(\widetilde\lambda)^2$，其中 $\ell=(1,-2,1)$、$q_i(\lambda)=1+f_i\lambda$。写 $U_i=w/q_i(\lambda)+dV_i$。令 $e=\widetilde\lambda-\lambda$，则
+$$
+\sum_i a_i\frac{w}{q_i(\lambda)}
+  = we^2\sum_i\frac{\ell_i f_i^2}{q_i(\lambda)}.
+$$
+等式中常数项和一阶项都被二阶差分消去。除以 $d$ 后，轴比标定误差至多贡献 $O(R_w^2/d)=O(R_z)$。
+
+每个加权积分只需一次实比较。在共同符号核的各段内，把有界的 $|a_i|$ 除以固定常数，接着用匹配前 $k+1$ 个矩的二值门实现激活权重。在激活段比较直行与同端点轴向门路线，在其余段让两条路线重合。符号由 $\ell_i$ 与中心权重决定。总宽度为 $h_z$、每段至多为 $h_z/m$ 时，权重门和轴向门在归一化后分别带来 $O(L(h_z/m)^\beta)$ 和 $O((L/d)(h_z/m)^\beta)$ 的误差。取 $m=\lceil d^{-2/\beta}\rceil$，连同读数误差，最终除以 $d$ 后总量为 $O(R_z)$。
+
+由此得到目标点 $H=\sum_i\ell_i q_i(\lambda)^2 V_i$ 的读数。在 $d=0$，它等于 $-w^2\sum_i\ell_i x_i/q_i(\lambda)/(2z)$，而
+$$
+\sum_i\frac{\ell_i x_i}{q_i(\lambda)}
+  =-\frac{1-\lambda^2}{8(1-\lambda^2/4)} .
+$$
+因此当 $d$ 充分小时，$H$ 对 $z$ 的导数一致远离零。把第一批的 $w,\lambda$ 点估计代入并反演，得到 $z$ 的 $O(R_z)$ 误差。对远离零的 $d$，前一节的直接比较器已经达到同阶。等轴子类继续给出两种时率的下界。
