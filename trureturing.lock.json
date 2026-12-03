@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "97be6150ea27d5693f8c9d93a1d5976565afedad",
-  "pinned_at": "2026-12-03T22:15:54Z",
+  "commit": "48af2df4e1dc906a51ae67e149fa3fc2d8bc9d31",
+  "pinned_at": "2026-12-03T23:02:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1666,7 +1666,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 619,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
@@ -1674,9 +1674,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 386,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
+      "line": 511,
+      "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
