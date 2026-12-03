@@ -312,7 +312,21 @@ $$
 
 Since $x^2+y^2=r^2$, the sum $x+y$ runs continuously through $[r,\sqrt2\,r]$ on the quarter-circle. The median $x=y$ minimizes the phase magnitude and the boundary $xy=0$ maximizes it. Conversely, $z,t$ determine the sum $s=x+y=z/t-1$ and the product $xy=(s^2-r^2)/2$. Thus these two readings recover the pivot up to exchanging $x$ and $y$.
 
-`MODEL` Superpose equal coherent amplitudes for a loop and its reverse, both based at $e_1$, with matched dynamical phases. The two spin-half geometric phases are $\pm\Omega/2$, so the dark-port probability is $\sin^2(\Omega/2)=t^2/(1+t^2)$. For $w=(4/5,0,3/5)$ and $w'=(12/25,16/25,3/5)$ the paths via the pivots share endpoints and clock share $16/25$. Their values of $t$ are $1/3$ and $15/53$, giving dark-port probabilities $1/10$ and $225/3034$. Under the stated preparation and recombination, these two rational predictions test whether equal clock share suffices for equal transport readings.
+::: {.theorem #thm-ou-octant-ordered-trace title="Bloch formula for the ordered three-projector trace" lean="D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch"}
+For any $u,v,w\in\mathbb R^3$, put $P_u=(I+u\cdot\sigma)/2$, where $\sigma$ denotes the three Pauli matrices. Then
+$$
+\operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
+$$
+For unit vectors these matrices are pure qubit projectors.
+:::
+
+::: proof
+Expand the three matrices in the ordered product and take its trace. The real part contains the three pairwise dot products, and the imaginary part contains their oriented scalar triple product, all with the common factor $1/4$. The full proof is checked by the Lean kernel.
+:::
+
+`MODEL` Recombine the forward and reverse loop amplitudes coherently at $e_1$, with equal amplitude gains and matched dynamical phases. Let $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$ and $b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$, with the same nonzero complex gain $c$ in both arms. The balanced difference port records the power fraction $D=|a-b|^2/[2(|a|^2+|b|^2)]$. In the spin-half model with geometric phases $\pm\Omega/2$, this is $\sin^2(\Omega/2)=t^2/(1+t^2)$.
+
+`ARGUED` Write $w=(x,y,z)$. The ordered trace formula gives forward and reverse values $(1+x+y-iz)/4$ and $(1+x+y+iz)/4$. Cancelling the common factor $|c|^2$ gives $D=z^2/[(1+x+y)^2+z^2]$. Take $w_0=(4/5,0,3/5)$ and $w_1=(12/25,16/25,3/5)$. Both give $1-\det G=1-z^2=16/25$. Their phase slopes $t$ are $1/3$ and $15/53$, and their dark-port probabilities are $1/10$ and $225/3034$. This coherent preparation therefore gives two distinct transport readings at the same clock share.
 
 <a id="octant-inversion-octant-recover-two-leg-lengths"></a>
 
