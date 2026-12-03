@@ -56,6 +56,17 @@ $$
 | **`[1:1:2]`**（$p=2, q=1$） | 高仰角极区绕行枢轴 | $\mathbf{\frac{2}{3}}$ | $\Omega = 2\arctan(\sqrt{6}-2) \approx 0.845\;\mathrm{rad},\quad \gamma_B \approx -24.20^\circ$ | $\mathbf{\frac{1}{3}}$（深度时钟膨胀） |
 | **`[0:0:1]`**（$p=1, q=0$） | **两次正交最长极弧**（$180^\circ$） | $\mathbf{1}$ | $\Omega = \frac{\pi}{2},\quad \gamma_B = -\frac{\pi}{4}\;(-45^\circ)$ | $\mathbf{0}$（弧长时钟率减半为 $\frac{1}{2}$） |
 
+沿同一子胞的边界走一圈，相位如何随胞的立体角改变？取 [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 首层中心胞的正向顶点 $a=(1,1,0)/\sqrt2$、$b=(0,1,1)/\sqrt2$、$c=(1,0,1)/\sqrt2$，沿短大圆弧走 $a\to b\to c\to a$。三对点积均为 $1/2$，$\det[a,b,c]=1/\sqrt2$。写 $P_v=(I+v\cdot\boldsymbol{\sigma})/2$，用泡利矩阵的乘法计算按行进次序左乘的投影积（手工推导），得到
+
+$$
+B=\operatorname{Tr}(P_aP_cP_b)
+=\frac{1+a\cdot b+b\cdot c+c\cdot a-i\det[a,b,c]}{4}
+=\frac{5-i\sqrt2}{8},\qquad
+U=\frac{B}{|B|}=\frac{5-i\sqrt2}{\sqrt{27}}.
+$$
+
+若把一拍定为沿**同一条闭路走一圈**，四拍后中心胞的相位为 $U^4=(329-460i\sqrt2)/729$，根胞的相位为 $(e^{-i\pi/4})^4=-1$。两条闭路上的量子射线每圈都回到起点。寻址的 $0\to1\to2\to3$ 则记录从根胞到所选三级子胞的深度，要取得相位还须指定一条有向闭路。
+
 下面在第一张预设实验卡中亲手拖动有理枢轴 $[q:q:p]$，检验最短一次正交弧与最长两次正交弧之间的贝里相位—固有时谱：
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" preset="octant-short-vs-long-berry-path-spectrum" height="540"}

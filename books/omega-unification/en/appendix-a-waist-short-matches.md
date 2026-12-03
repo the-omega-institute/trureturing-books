@@ -414,3 +414,74 @@ The half-angle controls $c,b$ are on edges $2,6$. Their primitive numerators and
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-dyadic-edge.py
 ~~~
+
+#### Edge positions forced by the reset at three {#ou-waist-three-six-local-valuations}
+
+At either fixed long-first target $4$ or $6$, a strictly acute rational six-edge reply with the same reset and ordinary transport has exactly three cosines divisible by three, with valuations $1,1,2$ in some order. Their positions belong to the eight sets
+
+$$
+\{1,2,3\},\{1,2,5\},\{1,4,5\},\{2,3,4\},\{2,3,6\},\{2,5,6\},\{3,4,5\},\{4,5,6\}.
+$$
+
+Each edge supplies a rational circle pair by the six-edge reconstruction and the preceding [dyadic placement argument](#ou-waist-three-six-dyadic-edge). The middle normalization is rational because $q(M,N)=(m,n)$ and at least one of the rational coordinates $M,N$ is nonzero. Circle pairs are integral at three since $-1$ is a nonsquare. Exactly one coordinate is nonzero modulo three. An edge with unit cosine preserves its supporting unoriented axes. An edge with nonunit cosine exchanges the vertex and tangent axes. The edge rotation fixes the normal. The following right join exchanges tangent and normal up to signs. The initial integral frame remains integral, and each integral unit vector reduces to a signed coordinate axis by its norm equation modulo three.
+
+At three the start is $-e_1$, the finish is $e_1$, and the prescribed transport maps the incoming normal $e_3$ to $e_2$. Hence it swaps the unoriented axes $e_2,e_3$ while fixing $e_1$. Each nonunit cosine gives one transposition in the ordinary transport, so their number is odd. One transposition cannot return the vertex to its initial unoriented axis, and the target reset has $v_3(\rho)=4$, leaving exactly three moves. Their valuations must sum to four. Starting with ordered frame $(e_1,e_2,e_3)$, apply the vertex–tangent exchanges at the three selected edges and the tangent–normal exchange at the joins. Keeping the rows ending at $e_1$ gives the eight displayed sets.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-mod3-placements.py
+~~~
+
+#### Length phase and transport restrict the allocation modulo 27 {#ou-waist-three-six-mod27-allocations}
+
+Of the 24 assignments of the valuation-two cosine to one of the three positions in the preceding table, only 18 at target $4$ and 14 at target $6$ pass the following simultaneous length and ordinary-transport check modulo $27$.
+
+Use the positively oriented first frame $F_0=(A,w,-u)$, with $w=A\times u$. At each join choose the next frame tangent to be the preceding frame normal and use a signed sine $S_j$ on each edge. This convention covers both directions of the perpendicular tangent by the sign of $S_j$. The two right actions on the columns are
+
+$$
+A_j=\begin{pmatrix}C_j&-S_j&0\\S_j&C_j&0\\0&0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&0&0\\0&0&-1\\0&1&0\end{pmatrix}.
+$$
+
+$A_j$ transports the frame along the edge and $B$ changes the local frame at the join. Initially $u$ is the negative third column. Its coordinates are unchanged along each edge and change by $B^{-1}$ at each join. After five joins it is the negative second column. Thus the target frame is $F_*=(D,-p,D\times(-p))$, where $p$ is the required transport of $u$. The necessary matrix equation is $A_1BA_2BA_3BA_4BA_5BA_6=F_0^{\mathsf T}F_*$. The necessary phase equation is $\prod_j(C_j+i\epsilon_j S_j)=\Phi$ for some $\epsilon_j\in\{-1,1\}$, where $\Phi$ is the exact positive-angle phase of the three-edge target. The independent sign choices cover the positive sine on every physical edge.
+
+Over $\mathbb Z/27\mathbb Z$, enumerate the two Cayley charts because $n^2+d^2$ is a unit on a primitive pair. Discard any cosine divisible by 27. Build the two sets of three-edge words, with the join after the third edge included in the first word. Store each half's matrix, phase and valuation triple. For a left matrix and phase $(M,z)$, the right half must have matrix $M^{\mathsf T}F_0^{\mathsf T}F_*$ and phase $\bar z\Phi$, since the matrices are orthogonal and phases of norm one. The replay retains the pairs with the required multiset of valuations and gives the excluded position assignments explicitly. The unit of the six-edge reset modulo 3 is the product of the units $C_j/3^{v_3(C_j)}$. All these units are already readable modulo 27 because no valuation exceeds two. Imposing this unit comparison enforces the reset modulo 243 and retains all 18 and 14 of the preceding allocations.
+
+For every one of the 18 surviving allocations at target $4$, and for 10 at target $6$, the ordinary transport, length phase and full reset equations have a simultaneous $\mathbb Z_3$ lift. For a candidate modulo 27 let $j_*$ denote its valuation-two edge and keep the chosen signs $\epsilon_j$ fixed. Let $N_j$ denote the oriented edge normal expressed in the initial frame. The replay checks whether the five columns $(N_j,\epsilon_j)$ with $j\ne j_*$ span $\mathbb F_3^4$. Each $N_j$ reduces to a signed coordinate axis. After rescaling each column to give a positive coordinate axis, spanning requires all three axes and both phase signs within at least one axis. This tests the rank without lifting the frame matrices.
+
+Assume the matrix and phase agree with the target modulo $3^h$, and the reset agrees modulo $3^{h+2}$, starting at $h=3$. Take a circle perturbation whose sine is $3^h x_j$ modulo $3^{h+1}$ and whose cosine is one there. Such perturbations lie in $\mathbb Z_3$ by the Cayley chart. The first-order matrix correction, after right-translating to the identity, is the skew matrix with axis $\sum_j x_jN_j$. The phase correction after dividing by the current phase is $i\sum_j\epsilon_j x_j$, using scale $3^h$ in both cases. The required residuals belong to these tangent spaces by the orthogonality and unit-norm equations. For the reset use scale $3^{h+2}$. Its correction modulo three is $-x_{j_*}S_{j_*}\prod_{i\ne j_*}(C_i/3^{v_3(C_i)})$. The other linear terms have valuation at least $h+3$, as do all terms of order two or more. The displayed coefficient is a unit. Choose $x_{j_*}$ for the reset digit and solve for the other digits using the rank condition. Iteration preserves the valuation allocation and converges to a solution of the three equations.
+
+The same lifts can satisfy the signed joint invariant. Its edge factor with a central imaginary unit $i$ is
+
+$$
+J_j=\frac{1+C_j+S_jN_j+i\epsilon_j((C_j-1)N_j-S_j)}2.
+$$
+
+It is the rationalized quotient of $1+C_j+S_jN_j$ by $1+C_j+i\epsilon_j S_j$. The polynomial form is integral at three. Compose the factors chronologically, multiplying the new factor on the left. The replay also checks equality of this product with the target modulo three. It retains all 18 and 14 candidates and certifies 18 and 10 full-rank lifts with that residue. Along a lift the residue of the product is fixed. Exact agreement of ordinary transport and length phase makes the lifted product and the target act by the same quaternion conjugation and have the same quaternion norm with central $i$ held fixed. Their ratio is a central scalar of square one and is therefore $\pm1$. The common nonzero residue forces $+1$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-mod27-allocations.py
+~~~
+
+#### Hensel certificates for the four other allocations {#ou-waist-three-six-singular-hensel}
+
+The four other allocations at target $6$ also have local lifts of the same equations and signed joint invariant. In each case the three positions are consecutive and the middle one has valuation two. The independent clock-observable computation supplies Cayley parameters and phase signs. The replay verifies them directly modulo $3^{16}$.
+
+Write $R$ for the frame product multiplied by $(F_0^{\mathsf T}F_*)^{\mathsf T}$ on the right and let $z$ be the computed phase multiplied by $\bar\Phi$. At the supplied approximations $R$ and $z$ are identities modulo three. Use the five equations consisting of $(R_{32},R_{13},R_{21})$, $\operatorname{Im}(z)$ and the reset difference. If the first three entries vanish, orthogonality of adjacent rows and the fact that the diagonal entries are units force the other three off-diagonal entries to vanish. Each diagonal is then $+1$ by reduction modulo three. Likewise $\operatorname{Im}(z)=0$ forces $z=1$ in the identity residue class. Thus these five equations enforce the full matrix, phase and reset equalities.
+
+Perturb each edge on its rational unit circle using a Cayley coordinate offset from its supplied circle point. The derivatives of its circle pair at offset zero are $(-2S_j,2C_j)$. All five equations are integral analytic in these offsets. In each certificate one coordinate is kept fixed and the other five form a square Jacobian minor of valuation three. The five residuals have valuation at least ten. The multivariate Hensel inequality $10>2\cdot3$ gives a root with offset valuation at least seven. This preserves the specified cosine valuations and the nonzero sines. The signed joint invariant agrees modulo three at the approximations and hence at the roots. The previous conjugation and norm argument applies unchanged. Thus all 14 surviving allocations at target $6$ admit local lifts.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-singular-hensel.py
+~~~
+
+#### Divisibility positions at seven and eleven {#ou-waist-three-six-prime7-11-placements}
+
+For either target, the reset valuations at seven and eleven are three and one. At seven the preceding frame, phase and signed joint tests retain 19 sets of positions for nonunit cosines. They consist of the six singletons, seven pairs $\{1,2\},\{1,4\},\{2,3\},\{3,4\},\{3,6\},\{4,5\},\{5,6\}$, and six triples $\{1,2,3\},\{1,2,5\},\{2,3,4\},\{2,5,6\},\{3,4,5\},\{4,5,6\}$. At eleven all six singleton positions survive.
+
+The replay verifies rank four for the frame and phase columns outside the nonunit positions at a representative of each singleton or pair at seven and each singleton at eleven. For a singleton at seven, use its first two digits to make its cosine divisible by $7^3$. The next digit fixes the reset unit. At eleven the first digit of the exceptional cosine already fixes the reset unit. For a pair at seven, either designation of valuations one and two is possible. At the first step choose a nonzero residue after dividing the valuation-one cosine by seven and make the other cosine divisible by $7^2$. Its next digit fixes the reset unit, since the other five cosines have total valuation one. At each step these choices leave the rank-four columns available for the frame and phase corrections. From the first correct reset unit onward, the same digit argument preserves the allocation and solves the full reset. The mod-prime signed joint equality fixes the sign after lifting, as at three.
+
+For each triple at seven all three valuations are one. The replay enumerates the affine solutions for the first new digit of the four frame and phase equations. It takes a solution for which the three corrected cosines divided by seven are nonzero modulo seven and their product times the three unit cosines is the target reset unit. This gives the frame and phase modulo $7^2$ and the reset modulo $7^4$. In the following digit steps the reset derivative at scale $7^{h+2}$ has entries $-S_j (\rho/7^3)/(C_j/7)$ modulo seven at the three nonunit positions and zeros elsewhere. Each chosen first digit gives rank five when this row is adjoined. Iterating therefore gives the exact local equations and preserves the signed joint residue. All 19 patterns at seven and all six at eleven have local lifts.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-prime7-11-placements.py
+~~~
