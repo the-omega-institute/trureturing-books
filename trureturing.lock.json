@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "af823fb46706f1982538f22310e6acddfe7489aa",
-  "pinned_at": "2026-12-03T16:55:26Z",
+  "commit": "067790765a023610d0b3bed9866aadd4a6990ae5",
+  "pinned_at": "2026-12-03T18:05:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1811,7 +1811,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 559,
       "signature": "theorem early_threshold_derivative_pos (B : Finset ℝ) (k : ℕ) {z : ℝ} (hz : z ∈ Ioc 0 (1/2 : ℝ)) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (heven : Even (B.card + k)) : let D",
       "axioms": [
@@ -1824,7 +1824,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.endpoint_block_has_early_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 727,
       "signature": "theorem endpoint_block_has_early_threshold {e : ℝ} (he : 0 < e) (he' : e ≤ 1/2048) : let D",
       "axioms": [
@@ -16196,6 +16196,32 @@
       "statement_id": "sha256:d4eaf5a88e12d502fcfa9c225baff7ffbef2f26bd4331f5385c7c1ecfcf24d1e",
       "line": 67,
       "signature": "theorem retention_crossing (n : ℕ) (m v : ℕ → ℝ) (r : ℝ) : (r ≠ 1 → gap n m v r = (1-r)^n * (oddsPoly n m v).eval (r/(1-r))) ∧ ∀ l h : ℝ, 0 ≤ l → l < h → h ≤ 1 → (oddsPoly n m v).signVariations ≤ 1 → 0 < gap n m v l → gap n m v h < 0 → ∃ t ∈ Ioo l h, gap n m v t = 0 ∧ ∀ u ∈ Ioo (0:ℝ) 1, (gap n m v u = 0 ↔ u = t) ∧ (u < t → 0 < gap n m v u) ∧ (t < u → gap n m v u < 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures": {
+      "module": "D5/S3/Observer/Conditioning/ShutterOutputMeasures",
+      "name": "D5.S3.Observer.Conditioning.ShutterOutputMeasures.shutter_output_measures",
+      "kind": "theorem",
+      "statement_id": "sha256:73f7af88a5c9043a0b24d3069834b85ad9220fd331e0dded501c1df3412d7bb8",
+      "line": 312,
+      "signature": "theorem shutter_output_measures (L : ℝ≥0) (μ : Measure ℝ) [IsProbabilityMeasure μ] (carried : μ (Icc (0 : ℝ) 1)ᶜ = 0) : distributionLaw L μ output",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/TriangleShutterRigidity.triangle_shutter_rigidity": {
+      "module": "D5/S3/Observer/Conditioning/TriangleShutterRigidity",
+      "name": "D5.S3.Observer.Conditioning.TriangleShutterRigidity.triangle_shutter_rigidity",
+      "kind": "theorem",
+      "statement_id": "sha256:fd3604c61712f5cd8c717bd77de5b960fb855947c105426381d97b096d2e4b60",
+      "line": 130,
+      "signature": "theorem triangle_shutter_rigidity (a : Phase) : shutterLaw (triangle a)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

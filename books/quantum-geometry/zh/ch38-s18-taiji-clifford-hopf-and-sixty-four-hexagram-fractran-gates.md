@@ -688,6 +688,8 @@ $$
 
    若观察者改在每一候选自己的全程中均匀抽一次曝光，随后擦去时刻，则须比较读数的分布。给定两转路线的 $e$，令 $t=(1+\sqrt2)\tan e\sin e$。取一转路线的半总长 $P_1=2\arctan\sqrt t$，两转路线为 $P_2=e+b/2$，使终端旋量精确相同。以前缀半面积正切除以共同终值 $t$，记比值为 $Z$。令两转路线的第一腿长为 $0<e\le1/8$。只记一个事件 $0<Z<1/(1+\cos e)$，其概率差就等于两种归一读数分布的总变差。小弧极限为 $3/4-1/(2+\sqrt2)\approx0.457107$。该极限采用准确的归一读数，同时实际前缀的角度振幅按 $e^2$ 缩小。 [无时标曝光的概率律](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366617343)
 
+   若快门由周长为 $1$ 的相位圆匀速驱动，且读数遍历 $[0,1]$，增益上界还约束曝光分布。对 $[0,1]$ 的任一 Borel 子集，读数落入其中的概率乘以增益上界，至少是该集合长度的两倍。[圆周快门的输出律](lean:D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures)
+
    也可按高度取样生成这些标签（模型与手工推导）。由冻结定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每枚虚部为 $\gamma>0$ 的非平凡黎曼零点均可写成 $\rho=1/2+i\gamma$。令 $\theta_p=\gamma\log p$，以 $\operatorname{sgn}\cos(2^j\theta_p)$ 给寄存器素数 $p$ 指定第 $j$ 步的爻，遇零取正。六个素数的对数在有理数上线性无关，故每个非零整数模态的频率 $t=\sum_p k_p\log p$ 均非零。取 $X=e^{|t|}$，于是 $X^\rho$ 分解为共同因子 $\sqrt X$ 与相位 $e^{i\gamma\log X}$ 的乘积。负频率取共轭。由 [@thm-ch34-landau-inclusive-cutoff]，固定 $t$ 的相位和为 $O_t(T)$，其中 $0<\gamma\le T$ 且按解析重数计。除以黎曼–冯·曼戈尔特公式给出的计数 $N(T)\sim T\log T/(2\pi)$，再用韦伊判据，六个初始相位等分布于六维环面。
 
    对固定字长，取整边界是零测集。离开边界时，平移半周翻转首爻，倍增后的各爻保持原值。倍增保持均匀测度，按字长归纳，每个长度 $d$ 的门字占正零点的比例趋于 $64^{-d}$。因此，对 $0<\gamma\le T$ 的正零点按重数各取一个双门字，其中保持同纤维等价关系的比例趋于 $1/2$。逐步倍增属于给定的编码规则。[六爻取样推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264642771)
