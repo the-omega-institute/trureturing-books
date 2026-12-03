@@ -292,7 +292,13 @@ $$
 
 给定扰动 $Z=z$，任何一位发生改变都要求出发点在 $B_{\|z\|_\infty}$ 内，两端恰落在边界时也包括在内。由独立性，整条门字改变的概率至多为 $\mathbb E\,\mu(B_{\|Z\|_\infty})\ll2^d/H$。再用平滑密度对任意门字事件的原像积分，误差至多为 $O(1/\log T)$，两项相加即得上式。
 
-沿用[相位采样设置](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification)中的未知公共相位与已标号读数，在制备侧插入门字，并在 $D_4$ 上执行全部原生门。保留时钟等价恰要求右因子保持无向 $i$ 轴。理想情形下，该轴每步等概率移向其余两轴之一，故返回概率满足 $p_0=1$、$p_{d+1}=(1-p_d)/2$，即 $p_d=[1+2(-1/2)^d]/3$。零点编码的保留概率与 $p_d$ 相差至多 $\Delta_{T,d}$，一步严格为零，两步为 $1/2+O(1/\log T)$。任何取值在 $[0,1]$ 且仅由门字决定的读数，其均值也有同一加性误差。例如固定输入和秩二观察面，在保留等价的双门上作条件平均，记忆份额为 $1/2+O(1/\log T)$，因为理想条件事件的概率为 $1/2$。同时读取 $\gamma$ 就能逐条核对 $W_d=W_d(x(\gamma))$，若独立均匀抽取门字，这项核对仅以 $64^{-d}$ 的概率通过。把这项有限门统计用于物理计时，还需另行标定轨迹与钟的耦合。
+`MODEL` 在制备侧插入原生门字，并在 $D_4$ 上允许全部地址。沿用四路带标号读数和三个等间距相位，公共起相未知。记种子的霍普夫方向为 $u=R_{q_*}i$。称门字保留时钟等价，是指在任意一对原本同读的门前插入同一门字后，两门仍能给出同一条十二项记录。三次采样确定每路的常值与一次谐波，换起相只给四路复振幅乘同一个单位相位。[相位采样设置](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification)
+
+`ARGUED` 对三个绝对坐标非零且两两不同的校准种子，保留等价只要求右因子返回无向 $i$ 轴。若 $u$ 恰有一个零坐标，则左右两侧的循环移位都必须返回。右侧条件来自共同半转。把零坐标循环送到 $i$ 行后，单位门与左因子 $\operatorname{diag}(-1,-1,1)$、右因子 $\operatorname{diag}(1,-1,-1)$ 的门原本同读。任一非平凡左循环把非零坐标送到原先恒零的 $(i,i)$ 读数，使这两门给出相反的常值。两侧都只剩偶对角符号时，零位、振荡位置及两门的相对符号均保持，因而这两个条件也充分。[校准种子的插入判据](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details) · [单零方向和整数复算（CERT）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334086279)
+
+`ARGUED` 理想均匀门字的两侧循环相互独立，各侧每拍等概率移向另外两轴。单侧返回率为 $p_0=1$、$p_{d+1}=(1-p_d)/2$，即 $p_d=[1+2(-1/2)^d]/3$。因此校准种子的保留率为 $p_d$，单零方向为 $p_d^2$。两种制备的一拍保留率严格为零。在 $4096$ 个有序双门词中，两者分别保留 $2048$ 和 $1024$ 个。零点编码的对应概率误差均至多 $\Delta_{T,d}$，两拍因而分别为 $1/2+O(1/\log T)$ 和 $1/4+O(1/\log T)$。
+
+任意取值在 $[0,1]$ 且仅由门字决定的读数，其均值也有至多 $\Delta_{T,d}$ 的加性误差。例如对校准种子的保留双门，以固定输入和秩二观察面作条件平均，记忆份额为 $1/2+O(1/\log T)$，其中理想的条件事件概率为 $1/2$。同时读取 $\gamma$ 就能逐条核对 $W_d=W_d(x(\gamma))$。若独立均匀抽取门字，这项核对仅以 $64^{-d}$ 的概率通过。物理路径的固有时还需给定门执行的轨迹及其时钟耦合。
 
 当 $\log T\ge C2^d$ 时，任一指定深度 $d$ 门词在高度 $T$ 内的频率相对误差为 $O(2^d/\log T)$。只取一步时，完整门词分布决定任意地址标签的分箱质量。下面用双零点窗看箱内的标量分布怎样随安装方向变化。[逐词频率与相位稳定性](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
@@ -313,6 +319,24 @@ $$
 对无穷处项令 $D(t)=\Re\psi(1/4+it/2)-\log\pi$，其常值部分 $D(U)\widehat h(0)$ 为 $O(\log T\,e^{-a/A})$。加权差值 $D(t)-D(U)$ 的绝对积分为 $O((a/T)[1+\log(1+T/a)])$。在 $|t-U|\le U/2$ 上用 $D'(t)=O(1/T)$，在外侧置 $t=Uv$，积分由 $(1+|\log|v||)/(v-1)^2$ 控制。极点项为 $O(a\sqrt X/T^2)$。对 $\lambda=0$ 应用同样的估计，得到总权重 $Z=\log T/(2\pi)+O(1)$。
 
 归一化后，非零模式等于 $-\Lambda(X)/(2\pi Z\sqrt X)$ 加上一致余项，其绝对值在截断立方内之和为 $o(1/\log T)$。这里 $e^{-a/(2A)}\le(\log T)^{-24}$，且无穷处误差归一化前为 $O(T^{-1/2}\log T)$。只有单素数轴上的主项非零，且其几何级数绝对可和。因此上文的平方费耶平滑与闭条带耦合适用于这个 $H$。对已标定门模型中的固定单位输入，误差界适用于仅由门字决定的均值，包括制备侧保留时钟等价的比例。同时使用所保留的纵坐标与门字时，需要联合分布的估计。 稳定门词的不同纵坐标可以在同一个泊松宽度内选取。 [一个泊松宽度内的稳定门词](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)
+
+### 尖截断陆道估计的显式常数 {#ou-appc-landau-sharp-cutoff-proof}
+
+`ARGUED` 上面的原生门词抽样用到了[附录 C.1 的尖截断陆道和](appendix-c.md#尖截断的陆道和)。沿用该式的记号，以下逐项估计给出常数 $10^6$。
+
+令 $\lambda=\log x$、$\sigma=1+1/\log(3x)$、$s=\sigma+it$。完备化 zeta 函数的 Hadamard 乘积给出
+
+$$
+\sum_{\rho}\frac{\sigma-\beta}{(\sigma-\beta)^2+(t-\gamma)^2}
+=\Re\left(\frac1s+\frac1{s-1}-\frac{\log\pi}{2}
+ +\frac12\psi(s/2)+\frac{\zeta'}{\zeta}(s)\right).
+$$
+
+乘以 $e^{i\lambda t}$，在 $[0,T]$ 上积分，再乘 $x^\sigma/\pi$。左边每个核的全线 Fourier 积分为 $\pi e^{-(\sigma-\beta)\lambda}e^{i\lambda\gamma}$。对区间内零点，以全线积分替代有限积分。对其余零点，以零替代有限积分。由显式总零点计数界，任一以 $u$ 为中心的单位区间中，含正负高度的零点数至多 $50\log(3+|u|)$。对 $|\gamma|\le2T$，Poisson 核的尾积分给出单点误差至多 $8/(1+|\gamma|)+8/(1+|\gamma-T|)$，也覆盖 $\gamma=T$。按到两个端点的整数距离分组，合计至多 $1600\log(8T)(1+\log(4T))$。对 $R<|\gamma|\le2R$、$R=2^{j+1}T$，单点误差至多 $8T/R^2$，点数至多 $200R\log(4R)$。再求和得至多 $1600(\log(8T)+\log2)$。在乘 $x^\sigma/\pi$ 之前，两项之和小于 $10^5\log^2(2T)$。[显式总计数，推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
+
+右边的两个极点项实部在 $t\ge0$ 单调递减。$\psi$ 项的实部单调递增。由 $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$，在 $1/2\le u\le1$、$0\le v\le T/2$ 时，把和式在 $\lceil T\rceil$ 处分开，可把变差界在 $5+\log(2T)$ 内，且 $|\psi(u)|<3$。分部积分把这些项和常数项的积分界在 $30(\log(3x)+\log(2T))/\lambda$ 内。
+
+展开 $\Re(\zeta'/\zeta)$ 后，得到系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$ 的两个项 $J_T(\lambda\pm\log n)$。对加号项及 $n\notin[x/2,2x]$ 的减号项，用 $|J_T(v)|\le2/|v|$ 和 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 控制，后一界可在各区间 $[n-1,n]$ 上积分 $\log(t+1)t^{-\sigma}$ 得到。在 $[x/2,2x]$ 内保留 $q$ 后，其余素数幂中第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 得到上面的常数。[带大 O 余项的公式见 Ford、Soundararajan 与 Zaharescu，第 4 页式 (1.6)](https://arxiv.org/pdf/0805.2745#page=4)
 
 ## 分辨逐渐缩小的弧需要多少次零点谱读数？ {#ou-exposure-shrinking-arc-counts}
 
@@ -444,7 +468,7 @@ $$
 
 ## 下偏差事件与剩余混合能量估计 {#ou-three-clock-residual-mixed-energy}
 
-对三钟下偏差事件，取两个固定的不同钟素数 $p,q$。置 $L=\log T$、$n=\lceil D^{1+\epsilon}\rceil-1$ 与 $\lambda=k\log p+\ell\log q$，记 $\mu_T(k,\ell)$ 为同一零点纵坐标在该频率的经验 Fourier 系数。临界尺度为 $D^{1-2\epsilon}\asymp L$，其中 $0<\epsilon<1/2$。令 $S$ 为 $1\le |k|,|\ell|\le n$ 且 $|\lambda|>L$ 时 $|\mu_T|^2$ 的总和。半径 $D^{-1-\epsilon}$ 的有理相位邻域有一个有界 Fejér 上方多项式，其均值与 Fourier 系数平方和均为 $O(D^{-\epsilon})$。对两钟取乘积，在高频部分用 Cauchy–Schwarz，得贡献为 $O(D^{-\epsilon}\sqrt S)$。低条带混合频率由方向 Landau 估计给出可忽略贡献。因此 $S=o(D^{2\epsilon})$ 足以使下偏差事件比例趋于零。[精确高度截断的 Landau 公式](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+对三钟下偏差事件，取两个固定的不同钟素数 $p,q$。置 $L=\log T$、$n=\lceil D^{1+\epsilon}\rceil-1$ 与 $\lambda=k\log p+\ell\log q$，记 $\mu_T(k,\ell)$ 为同一零点纵坐标在该频率的经验 Fourier 系数。临界尺度为 $D^{1-2\epsilon}\asymp L$，其中 $0<\epsilon<1/2$。令 $S$ 为 $1\le |k|,|\ell|\le n$ 且 $|\lambda|>L$ 时 $|\mu_T|^2$ 的总和。半径 $D^{-1-\epsilon}$ 的有理相位邻域有一个有界 Fejér 上方多项式，其均值与 Fourier 系数平方和均为 $O(D^{-\epsilon})$。对两钟取乘积，在高频部分用 Cauchy–Schwarz，得贡献为 $O(D^{-\epsilon}\sqrt S)$。低条带混合频率由方向 Landau 估计给出可忽略贡献。因此 $S=o(D^{2\epsilon})$ 足以使下偏差事件比例趋于零。[精确高度截断的 Landau 公式](appendix-c.md#尖截断的陆道和)
 
 同一个精确高度的 Landau 公式还控制所需能量中较宽的一段。对 $L<|\lambda|\le W_A=2L-A\log L$，有
 $$
@@ -495,13 +519,13 @@ $$
 
 ### 同时控制低条带混合矩与固定核的反例 {#ou-three-clock-montgomery-low-mixed-counterexample}
 
-沿用 $L=\log T$、$D=L^{1/(1-2\epsilon)}$ 与 $n=\lceil D^{1+\epsilon}\rceil-1$，其中 $0<\epsilon<1/2$。记 $v_{k,l}=k\log p+l\log q$、$\lambda_0=\log p+\log q$，并令 $R_A$ 为 $1\le|k|,|l|\le n$ 中满足 $|v_{k,l}|>2L-A\log L$ 的指标集。可以构造一个固定的无限正单位质量谱，对所有充分大的实数截断 $T$ 同时满足下列结论。累计计数是黎曼–冯·曼戈尔特主项加 $O(\log(2+t))$。单位区间节点数为 $O(\log(2+t))$。固定 Montgomery 二次型 $G_T(v)=N^{-1}\sum_{i,j}e^{iv(t_i-t_j)}4/(4+(t_i-t_j)^2)$ 在 $|v|\ge L$ 的全部混合模式上一致为 $O(1)$。在 $|v|\le2L$ 的混合模式上，$\sum |\mu_T(k,l)|=O_M(L^{-M})$ 对每个固定 $M$ 成立。剩余能量仍满足 $\sum_{R_A}|\mu_T(k,l)|^2\gg n/(L\log L)\gg D^{2\epsilon}$。这个谱实现低条带混合矩界，实际 ζ 谱还有素数轴主项与其他算术结构。
+`MODEL` 固定互异素数 $p,q$、$0<\epsilon<1/2$ 及实数 $A$。沿用 $L=\log T$、$D=L^{1/(1-2\epsilon)}$ 与 $n=\lceil D^{1+\epsilon}\rceil-1$。记 $v_{k,l}=k\log p+l\log q$、$\lambda_0=\log p+\log q$，并令 $R_A$ 为 $1\le|k|,|l|\le n$ 中满足 $|v_{k,l}|>2L-A\log L$ 的指标集。对每个充分大的实数截断 $T$，存在由 $(0,T]$ 内 $N$ 个互异纵坐标组成的有限样本，每个点的质量为一。累计计数在 $0\le t\le T$ 一致为黎曼–冯·曼戈尔特光滑主项加 $O(\log(2+t))$。单位区间节点数为 $O(\log(2+t))$。固定 Montgomery 二次型 $G_T(v)=N^{-1}\sum_{i,j}e^{iv(t_i-t_j)}4/(4+(t_i-t_j)^2)$ 在盒中 $|v|\ge L$ 的全部混合模式上一致为 $O(1)$。记 $\mu_T(k,l)=N^{-1}\sum_j e^{iv_{k,l}t_j}$。在盒中 $|v|\le2L$ 的混合模式上，$\sum |\mu_T(k,l)|=O_M(L^{-M})$ 对每个固定 $M$ 成立。剩余能量满足 $\sum_{R_A}|\mu_T(k,l)|^2\gg n/(L\log L)\gg D^{2\epsilon}$。下文还构造一个无限谱，使其在每个充分大的实截断都满足这些界。实际 $\zeta$ 谱还有素数轴主项。
 
 ### 带精确低频空档的正密度
 
 先处理固定 $T$。取 $K=\lceil3L/\lambda_0\rceil$、$Q=2n$ 与 $J=\lceil C K\log K\rceil$，其中 $C$ 足够大。独立均匀抽 $J$ 个角相位 $\theta_i$，记 $c_m=J^{-1}\sum_i e^{-im\theta_i}$。经验相位律与 $Q$ 次 Fejér 核卷积得到非负多项式 $Z$，其系数为 $f_mc_m$，这里 $f_m=1-|m|/(Q+1)$。令 $P$ 为 $Z$ 的 $0<|m|\le K$ 部分。
 
-对固定相位，$P$ 是独立零均值实变量的平均，每项绝对值至多 $2K$、方差至多 $2K$。以 Bernstein 概率不等式和并集界，在间隔至多 $1/(2K)$ 弧度的圆周网格上可同时得 $|P|\le1/4$，失败概率为 $o(1)$。再用 $\|P'\|_\infty\le K\|P\|_\infty$ 得 $\|P\|_\infty\le1/2$。Hoeffding 与对 $Q$ 个模式的并集界给出 $\max_{m\ne0}|c_m|\ll\sqrt{\log Q/J}\ll L^{-1/2}$。同时，$|c_m|^2$ 的期望为 $1/J$，方差至多 $J^{-2}$，不同正模式的平方互不相关。将中心化的平方写作 $J^{-2}\sum_{i\ne j}e^{-im(\theta_i-\theta_j)}$ 即可核对。两对指标不同就出现一个仅一次的随机相位。两对指标相同时，两处指数都消失要求同频率、反次序。故 Chebyshev 给出 $\sum_{K<m\le n}|c_m|^2\gg n/J$，失败概率为 $O(1/n)$。可同时选到三个性质。
+对固定相位，$P$ 是独立零均值实变量的平均，每项绝对值至多 $2K$、方差至多 $2K$。以 Bernstein 概率不等式和并集界，在间隔至多 $1/(2K)$ 弧度的圆周网格上可同时得 $|P|\le1/4$，失败概率为 $o(1)$。再用 $\|P'\|_\infty\le K\|P\|_\infty$ 得 $\|P\|_\infty\le1/2$。Hoeffding 与对 $Q$ 个模式的并集界给出 $\max_{1\le |m|\le Q}|c_m|\ll\sqrt{\log Q/J}\ll L^{-1/2}$。同时，$|c_m|^2$ 的期望为 $1/J$，方差至多 $J^{-2}$，不同正模式的平方互不相关。将中心化的平方写作 $J^{-2}\sum_{i\ne j}e^{-im(\theta_i-\theta_j)}$ 即可核对。两对指标不同就出现一个仅一次的随机相位。两对指标相同时，两处指数都消失要求同频率、反次序。故 Chebyshev 给出 $\sum_{K<m\le n}|c_m|^2\gg n/J$，失败概率为 $O(1/n)$。可同时选到三个性质。
 
 令 $w=(Z+1-P)/2$。此密度均值为一、处处至少为 $1/4$，低系数 $w_m$ 在 $0<|m|\le K$ 精确为零，其他非零系数模长至多 $O(L^{-1/2})$，并因 $f_m\ge1/2$ 而有 $\sum_{K<m\le n}|w_m|^2\gg n/J$。
 
@@ -515,7 +539,23 @@ $$
 
 在最近整数 $m$ 对应的区间 $|u+m\lambda_0|\le\lambda_0/2$，积分权重 $e^{-2|u-v|}\ll_{p,q} e^{-2|v+m\lambda_0|}$，而截断积分 $\int |H(u+m\lambda_0)|^2du\ll TL^2$，在 $1/T$ 处分割即可。归一化均值平方积分由此界为
 $$\frac1N\int e^{-2|u-v|}|M(u)|^2du\ll L/T+Le^{-2|v|}+\sum_{m\in\mathbb Z}e^{-2|v+m\lambda_0|}=O(1)\quad(|v|\ge L).$$
+
 独立性使抽样平方和的期望至多 $N+|M(u)|^2$。以每行核权重和 $O(L)$ 得到有界差分 $O(L/N)$。对所有混合模式取并集界，得固定核同时有界。Hoeffding 同时给出原 Fourier 和离均值至多 $O(N^{2/3})$。由两个固定对数的线性形式下界，混合网格上 $|v|^{-1}\le L^{O(1)}$，故低模式的归一化绝对值总和小于任意 $L^{-M}$。在 $K<m\le n$ 的对角模式，$M(m\lambda_0)$ 的主项为 $w_{-m}H(0)$ 乘强度缩放因子。归一化后，其余项和抽样误差的向量范数为 $O(\sqrt n(L/N+N^{-1/3}))=o(\sqrt{n/J})$。故这些高于 $3L$ 的模式能量为 $\gg n/J$。
+
+`ARGUED` 在这个固定截高样本上，取 $E_h(i,j)=e^{-|t_i-t_j|/h}$（含对角元 $1$）及 $z_v(j)=e^{iv t_j}$，并定义
+
+$$
+B_h=\frac1{N|R_A|}\sum_{(k,l)\in R_A}z_{v_{k,l}}^*E_h z_{v_{k,l}}.
+$$
+
+将前文的逆二次型用于这些互异节点的 $E_h$，得 $\mathbf1^*E_h^{-1}\mathbf1\le1+T/(2h)$。用 Cauchy–Schwarz 界住 $|\mathbf1^*z_v|^2$，除以 $N^2$ 再求和。因为 $N\asymp TL$、$|R_A|\le4n^2$，得到下式。[指数协方差界](#ou-three-clock-residual-mixed-energy)
+
+$$
+\sum_{R_A}|\mu_T|^2\le \left(1+\frac{T}{2h}\right)\frac{|R_A|B_h}{N}
+\ll \frac{n^2 B_h}{hL}\qquad(0<h\le T).
+$$
+
+上面的对角模式都在 $R_A$ 内，给出 $\sum_{R_A}|\mu_T|^2\gg n/(L\log L)$。比较两式，同一个样本对所有 $0<h\le T$ 都满足 $B_hD^2/(hL)\gg D^2/(nL\log L)\asymp D^\epsilon/\log L$。因此，固定 Montgomery 核界加上这里的低混合矩界，仍不足以推出这条混合能量路线所需的增长尺度控制。
 
 ### 具有低混合矩界的同一无限谱
 
@@ -527,9 +567,9 @@ $$\left(\int e^{-2|u-v|}|M_j(u)|^2du\right)^{1/2}\ll L_j+\sqrt{2^j L_j}+2^{j/2}L
 
 对 $0<|v|\le2L$，起点满足 $L_j<3L/4$ 的段总质量为 $O(T^{3/4}L)$。在其余段 $K_j\lambda_0>2L+\lambda_0/2$，故最近项始终只有常数系数可能非零。后段均值合计至多 $O(L^2(1+|v|^{-1}))$。两对数下界、抽样误差及前段质量界在除以 $N$ 后使低条带绝对值和小于任意 $L^{-M}$。
 
-若 $T\in I_j$，在 $K_j<m\le\lfloor L_j^B/2\rfloor$ 上检验对角模式。设 $s=\lceil10\log_2 L\rceil$，在 $j-s$ 以前的各段总贡献至多 $O(TL2^{-s})$。对 $j-s\le i\le j$ 的各段，共用相位流使 $|c_{-m,i}-c_{-m,j}|\le2(J_j-J_i)/J_j=O(s/L)$，Fejér 系数也只差 $O(s/L)$。这里 $m>K_j\ge K_i$，故各段的低频删项均不影响这些系数。故最近项的归一化均值是 $w^{(j)}_{-m}\int^\tau g/N$ 加逐模式误差 $O(s/L+2^{-s})$，$\tau$ 为最后完整层端点。非最近项归一化误差为 $O(L^2/N)$，再加 $O(N^{-1/3})$ 的抽样误差。它们合计为 $o((L\log L)^{-1/2})$，故向量能量仍为 $\gg n/(L\log L)$。这些模式高度大于 $3L_j>2L$，因此都属于 $R_A$。
+若 $T\in I_j$，在 $K_j<m\le\lfloor L_j^B/2\rfloor$ 上检验对角模式。设 $s=\lceil10\log_2 L\rceil$，在 $j-s$ 以前的各段总贡献至多 $O(TL2^{-s})$。对 $j-s\le i\le j$ 的各段，共用相位流使 $|c_{-m,i}-c_{-m,j}|\le2(J_j-J_i)/J_j=O(s/L)$，Fejér 系数也只差 $O(s/L)$。这里 $m>K_j\ge K_i$，故各段的低频删项均不影响这些系数。故最近项的归一化均值是 $w^{(j)}_{-m}\int^\tau g/N$ 加逐模式误差 $O(s/L+2^{-s})$，$\tau$ 为最后完整层端点。非最近项归一化误差为 $O(L^2/N)$，再加 $O(N^{-1/3})$ 的抽样误差。它们合计为 $o((L\log L)^{-1/2})$，故向量能量仍为 $\gg n/(L\log L)$。这些模式满足 $m\lambda_0>3L_j$。因为 $0\le L-L_j<\log 2$，对任意固定 $A$，充分大时有 $3L_j>2L-A\log L$，故它们都属于 $R_A$。
 
-沿用上文分母为 $N|R_A|$ 的 $B_h$。指数协方差界给出 $\sum_{R_A}|\mu_T|^2\ll n^2B_h/(hL)$，一致适用于 $0<h\le T$。结合能量下界，可得 $B_h D^2/(hL)\gg D^\epsilon/\log L$。真实零点的算术谱仍是要控制的对象。
+对这一个无限谱的每个充分大的实截断，用该截断内的节点定义与固定截高段相同的 $B_h$。上述协方差界与该截断的能量下界再次给出 $B_hD^2/(hL)\gg D^\epsilon/\log L$，对 $0<h\le T$ 一致成立。实际 $\zeta$ 零点的增长尺度均值仍待估计。
 
 ### 锐计数与完整低方向条带容许持续的有理匹配 {#ou-three-clock-infinite-directional-obstruction}
 
@@ -716,6 +756,32 @@ $$
 分离后的部分带符号和已有超过目标尺度的正贡献。对 $1\le s\le B$，令 $U=T/s$、$V=1+\max_{k\in R}k\log p\asymp |R|$。由 $[U/4,U/2]$ 内两个正纵坐标组成的有序对和有 $\asymp U^2L^2$ 个，将其分入 $O(UV)$ 个宽度为 $1/(8V)$ 的箱。对箱计数用 Cauchy–Schwarz，至少有常数倍的 $U^3L^4/V$ 个同箱四元组。若其中某个交叉差不超过 $W$，一个纵坐标须在另一纵坐标的 $W$ 邻域内，且同箱约束把第四个纵坐标限制在单位区间内。四类交叉差合计至多剔除 $O(U^2(W+1)L^4)$ 个四元组。由 $(W+1)V=o(U)$，该比例趋于零。两组同号的对和本就超过 $W$。
 
 对剩余四元组，由 $a_s(\gamma)=\int_0^{1/U}e^{t/2+i\gamma t}dt$，四个系数的乘积之模至少为常数倍的 $U^{-4}$，辐角在 $[-1,1]$ 内。在每个观测中心和 $H_s$ 支集上的每个 $v$，$e^{i(k\log p+v)\Delta}$ 增加的辐角绝对值至多为 $1/8$。$H_s$ 非负且质量有固定正下界，故每项积分的实部至少为常数倍的 $U^{-4}$。交换两对纵坐标得到共轭项，仍在所选集合内。对 $s$ 积分后，这些项的带符号贡献至少为常数倍的 $T^{4/5}L^5/|R|$。目标估计需要集合外的项与此子和相消。
+
+**原窗口上的中心化素数相关。** 取 $X=p^k$、$q=e^{s/T}$、$c(m)=\Lambda(m)-1$，令 $D_s(x)=\sum_{x<m\le qx}c(m)$。中心化素数增量恰为 $D_s(x)+\{x\}-\{qx\}$。对允许重复整数的有序四元组，记最小及最大项为 $m_-,m_+$。在区间 $[l,u]$ 内，四项都落在 $(x,qx]$ 中的长度为 $K(l,u;q;m)=[\min(u,m_-)-\max(l,m_+/q)]_+$。故加权四次矩的精确算术形式为
+
+$$
+A_T=\frac{T^2}{B|R|}\sum_{k\in R}\int_0^B\frac{X^{-3}}{(1+s)^2}
+\sum_{m_1,m_2,m_3,m_4}\prod_i c(m_i)
+\left[K(X/2,2X;q;m)+qK(X/(2q),2X/q;q;m)\right]ds.
+$$
+
+在两个精确窗口中作代换 $x=Xe^v$ 后，余下的 $x$ 幂相消。小数部分修正有界，支集上 $x\gg T^2L^{-A}$，加权测度总质量为 $O(T^2/B)$，故修正的四次范数为 $O(T^{-11/20}L^{A/2})$。由 Minkowski 不等式及前述显式公式尾界，$|I_{T,T^{3/2}}^{1/4}-A_T^{1/4}|\ll T^{3/40}L^{5/4}+o(1)$。两个矩中，一个能取严格低于 $7/20$ 的幂次上界，当且仅当另一个也能取这样的上界。[精确重叠长度复演](../replay/prime-four-zero-arithmetic-overlap.py)
+
+**消去短整数差。** 当 $H\ge0$ 时，有某对满足 $|m_i-m_j|\le H$ 的四元组对 $A_T$ 的合计带符号贡献为 $O((H+1)^2L^C)$。令 $\delta=s/T$、$h=\delta X$，取上式中的任一 $x$ 窗口。若 $h\ge1$，同一局部显式公式给出 $\int |D_s(x)|^2dx\ll X^2\delta\log^2(2+1/\delta)$。直接证明时，先以对数窗口上的紧支集光滑上界函数积分辅助零点和的平方。由其傅里叶衰减及单位区间零点计数，每个纵坐标与另一纵坐标的绝对傅里叶权之和为 $O(\log(2+|\gamma|))$。用 $2ab\le a^2+b^2$ 得 $\sum_\gamma\min(\delta,(1+|\gamma|)^{-1})^2\log(2+|\gamma|)\ll\delta\log^2(2+1/\delta)$。Fatou 不等式及半密度的变量代换给出 $X^2$ 因子。取整误差多出 $O(X)$，在 $h\ge1$ 时可吸收。
+
+对六个对差约束作容斥。任一非空约束集在四个带标签的位置上构成一幅图，按连通分量分别求和。孤立点贡献带符号的 $D_s(x)$。令 $D=\min(H+1,C_0 h)$、$Z=\log(2X)$，对大小为 $r\ge2$ 的连通分量沿生成树选整数，绝对值之和为 $O(hD^{r-1}Z^r)$。四种分量大小 $2+1+1$、$2+2$、$3+1$、$4$ 的上界依次为 $O(hDZ^2D_s(x)^2)$、$O(h^2D^2Z^4)$、$O(hD^2Z^3|D_s(x)|)$、$O(hD^3Z^4)$。由二次矩与 Cauchy–Schwarz 不等式及 $D\le C_0h$，各项积分除以 $X^3$ 后均为 $O((H+1)^2\delta^2(Z+\log(2+1/\delta))^4)$。$h<1$ 时，每个 $x$ 对应的整数个数有固定上界，任一整数对应的 $x$ 区间长为 $O(\delta X)$，故归一化后的全部贡献为 $O(\delta Z^4/X)$。$\log X$ 为 $T$ 的多对数阶且 $X>T^2L^{-A}$，按上式权对 $s$ 积分即得所述界。
+
+取 $H=0$ 即消去所有重复整数指标。取 $H=\lfloor T^{7/40-\nu}\rfloor$、$0<\nu<7/40$ 时，只需证明其余四个互异整数、六个对差均超过 $H$ 的带符号和有严格低于 $7/20$ 的幂次上界。余下估计沿用原重叠长度和观测截断。
+
+**较大的聚集截断。** 除成对截断外，还可消去含三个位置跨度不超过 $D_3$ 或四项跨度不超过 $D_4$ 的贡献。三项连通分量及带符号孤立点的图在步长平均前为 $O((D_3+1)^2\delta^{3/2}X^{-1/2}(Z+\log(2+1/\delta))^4)$。边长上界不超过 $D_4+D_3+H$ 的四项连通图贡献 $O((D_4+D_3+H+1)^3\delta Z^4/X)$。这是上面生成树计数尚未用 $h\ge1$ 化简的形式。步长平均分别给出因子 $T^{1/2}/\sqrt{BX}\ll T^{-3/5}L^C$、$T/(BX)\ll T^{-6/5}L^C$，后者的步长积分再给一个对数。对成对、三项及四项跨度约束作容斥时仍只出现这些分量类型。因此 $D_3=T^{19/40-\nu}$、$D_4=T^{31/60-\nu}$ 也可在严格低于 $7/20$ 的幂次内消去。
+
+**积分后的端点权。** 重叠权只依赖两端 $n,m$。令 $J_B(y)=[(1+y)^{-1}-(1+B)^{-1}]_+$，其中 $y\ge0$。把 $K+qK$ 对 $s$ 按 $(1+s)^{-2}$ 积分，恰得
+
+$$
+\int_{X/2}^{\min(2X,n)} J_B(T\log(m/x))\,dx+\int_{\max(X/2,m)}^{2X}J_B(T\log(x/n))\,dx,
+$$
+
+空区间贡献为零。第一个窗口中 $x\le n$，步长下界为 $T\log(m/x)$。平移窗口按 $q$ 缩放后有 $x\ge m$，步长下界为 $T\log(x/n)$。当端点位于固定内部子区间且 $s_0=T\log(m/n)\le B$ 时，精确权为 $T^{-1}\int_{s_0}^B(m e^{-y/T}+n e^{y/T})J_B(y)\,dy$。故 $s_0$ 趋于 $B$ 时内部权二次消失。余下带符号和只需对两个极值整数和其间两项求和，系数中的步长积分已经消去。
 
 ### Montgomery 低频带仍允许三个素数轴的高频聚集 {#ou-three-clock-infinite-small-alpha-obstruction}
 

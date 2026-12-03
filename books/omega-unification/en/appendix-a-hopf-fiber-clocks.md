@@ -123,6 +123,34 @@ For the derivation and calibration bounds, see [When the two reference rays rota
 
 [Resolution with two coordinates](appendix-g-spherical-cap-box-distance.md#ou-fiber-cap-tangency-box)
 
+## Horizontal transport and curvature for four-leg routes {#ou-four-leg-hopf-phase-derivation}
+
+[The native preparation in G.2](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates) gives a direct arc, a two-gate route, and a four-gate route with common endpoints. Integrating along these arcs gives the Hopf phases. Varying the connection then shows which curvature values the routes can measure.
+
+`ARGUED` A path-sensitive Hopf observer can distinguish all three native routes even with a spatially uniform clock. Specify the circle connection $\alpha_q(v)=\langle v,qi\rangle$ on $q\mapsto qi\bar q$. Follow a broken route and return along the reverse direct arc, forming a closed spinor polygon. Put $J=\oint\alpha$. The horizontal lift of its projected loop, with the same initial spinor, ends at the initial spinor multiplied on the right by $e^{-iJ}$. Indeed multiplying the reference lift by $e^{i\theta}$ adds $d\theta$ to its connection reading. Thus the exponential is fixed by the oriented projected path and is independent of the reference fiber coordinates along that path.
+
+For an oriented short arc from $x$ to $y$ of length $L$, the connection integral equals $L\,(\operatorname{Im}(\bar x y))_i/\sin L$. This follows from the constant body velocity along the chosen great circle. In the native preparation take $A>B$. Denote by $J_2,J_4$ the loop integrals for two and four gates relative to the direct one. As $a\to0$,
+
+$$
+J_2/a^2\longrightarrow(1+\sqrt5)/4,\qquad J_4/a^2\longrightarrow(\sqrt5-7)/4.
+$$
+
+To see the coefficient, write each vertex as $w+v$ with common real part $w$ and imaginary part $v$. Before multiplying by $L/\sin L$ the segment contributes $[w(v_{\rm end}-v_{\rm start})-v_{\rm start}\times v_{\rm end}]_i$. The linear terms telescope around the polygon and their length-factor correction is $O(a^3)$. Summing the cross products of the listed vertices gives the two limits. The direct return has zero relative phase. For sufficiently short positive legs the two broken routes have small nonzero relative phases of opposite signs. This separates the three paths with the specified connection and continuous path readout, including the pair whose endpoints and logarithmic times agree.
+
+Which part of this phase separation survives a change of connection? Allow a smooth principal circle connection $\alpha'=\alpha+n^*\beta$, where $\beta$ is a real one-form on the base sphere. Orient its area form $\omega$ at $i$ by the ordered pair $(j,k)$. The reference connection has base curvature $-\omega/2$. Indeed on tangent vectors $j,k$ at the identity its exterior derivative is $-2$, while the Hopf differential sends $j,k$ to $-2k,2j$, spanning oriented area $4$. Left quaternion rotations extend the computation over the sphere. Write the base curvature of $\alpha'$ as $-\kappa(n)\omega/2$.
+
+A shrinking native loop near the identity bounds a projected disk with signed area of order $a^2$. Stokes' formula and smoothness give $J'_m=\kappa(i)J_m+O(a^3)$ for the integrals with $m=2,4$. In particular one signed two-gate loop measures $\kappa(i)$ to leading order. Repeating it with cyclically permuted gate axes gives three different leading areas; their three readouts all measure this same scalar for a fixed Hopf axis and basepoint. As a check, choose $\beta=\lambda n_j\,dn_k$. At $i$ this makes $\kappa(i)=1-2\lambda$. Setting $\lambda=1/2$ removes the quadratic term of both native phases there while retaining a smooth connection on the Hopf bundle. Globally $\int_{S^2}d\beta=0$, so the curvature integral stays $-2\pi$. Local phase equality through quadratic order neither fixes the global curvature nor determines its physical connection.
+
+How many base directions can these shrinking experiments reach by changes of frame that preserve the entire single-instruction alphabet? Allow fixed left and right frame translations $q\mapsto S q T^{-1}$ and require a single native instruction for each original instruction on every input. Then $S$ and $T$ must separately conjugate the trigram set to itself. Its imaginary points are the eight vertices of a cube, so the induced rotations are precisely the $24$ proper signed coordinate permutations. Their quaternion lifts form a group. The reference family shrinks to $1$, hence its translated family shrinks to $S T^{-1}$, whose Hopf image is one of the six signed coordinate axes on the base sphere. All six occur. This count concerns the indicated global frame translations of this family.
+
+For this finite set of centers, smoothness and the global curvature integral allow a connection that loses the phase test in every available frame. For example the curvature multiplier
+
+$$
+\kappa(n)=\tfrac52\bigl(1-n_i^4-n_j^4-n_k^4\bigr)
+$$
+
+has spherical mean one since each coordinate fourth moment is $1/5$. It vanishes quadratically at every signed axis and is positive away from them. Its difference from the reference curvature has integral zero, so it is an exact two-form on $S^2$. Adding a base potential for that difference gives a smooth principal connection. Every translated native loop above now has $J'_m=O(a^4)$ as $a\to0$. One can obtain exact equality for sufficiently small loops by choosing instead a smooth nonnegative multiplier supported outside neighborhoods of the six axes and normalizing its spherical mean to one. The curvature then vanishes on the projected spanning disks. These connections illustrate how restricting preparations to this collection of frames limits what can be inferred from local phase equality, even though the total Hopf curvature is fixed.
+
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
 `CERT` Start at $x=(-109,25,63,-13)/\sqrt{16644}$, apply gates $30030,14$ to obtain $y,z$, and use gate $910$ to reach $z$ directly from $x$. The short round great-circle arcs form an exact right triangle. Also prepare the three conjugate vertices for a mirror experiment. [Integer calculation of the right angle](appendix-a-rational-orthogonal-gates.md). At $H(x)$ the unnormalized horizontal body coordinates of the first and direct tangents are $(5548,-9728)$ and $(5256,-8436)$, with determinant $4327440$. The other four projected arcs miss $H(x)$ because each real plane spanned by its endpoints intersects $\operatorname{span}_{\mathbb R}(x,xi)$ only at zero. Local base coordinates $(s,t)$ can thus put the two projected arcs on the coordinate axes, parametrized by their original round arc lengths.
@@ -563,45 +591,7 @@ The circle producing phase $d$ thus has accumulated clock readings tending to ze
 
 <a id="ou-fiber-four-address-contrast"></a>
 
-**Can pooling native addresses hide a difference between equal-clock routes?** In the arithmetic proof of classical RH, the one-sided criterion selects a quadratic twist whose $L$-functions are nonzero throughout the rectangle containing a putative zero. This prevents the twisted terms from cancelling the log-derivative pole under examination. A related experimental choice is to retain a label on a probe whose response can change sign. The following calculation uses the bilateral gate model and a spin port along $+k$. [One-sided criterion, twist selection](https://github.com/the-omega-institute/trureturing/blob/16e7c342b89d321134d741b131168ac1dbf2b96b/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean#L43)
-
-`MODEL` Prepare repeatable unit spinors $Q,Q'=Qe^{i\theta}$ sharing the Hopf direction $h=Qi\bar Q$. Apply address $(L,R)$ before measuring the port, retaining the spinor until this gate. Write $O_Qv=Qv\bar Q$. The click probability is $p=(1+n\cdot O_Qv)/2$ with $n=\bar L kL$ and $v=\bar R iR$. Across the 64 addresses these two effective axes range independently and uniformly over $\{\pm i,\pm j\}$ and $\{\pm j,\pm k\}$. Their unlabelled mean click probability is exactly $1/2$ for each preparation. The four addresses $1,11,2,22$ give the positive axis pairs $(i,j),(i,k),(j,j),(j,k)$ in that order. For the [direct arc and right-angle detour](#ou-fiber-right-corner-two-lifts) of time $K_0\log10$, their four probabilities are $(1/5,9/10,9/10,4/5)$ and $(4/5,9/10,9/10,1/5)$.
-
-`ARGUED` Let $\Delta p$ be the difference of the two probabilities at a labelled address. Its mean square on the four settings equals that on all 64 and satisfies
-$$
-\operatorname{mean}\bigl((\Delta p)^2\bigr)=\frac{\sin^2\theta}{4}\bigl(1+(k\cdot h)^2\bigr).
-$$
-Indeed, on $i^\perp$ the difference $O_{Q'}-O_Q$ is $2|\sin\theta|$ times an isometry onto $h^\perp$ when $\sin\theta\ne0$. Projection of that plane onto $k^\perp$ has singular values $1,|k\cdot h|$. The four probability contrasts are half the entries of this projected difference. At least one has magnitude $\ge|\sin\theta|/2$. At $\theta\in\pi\mathbb Z$ all four vanish. In the stated route pair the mean square is $9/50$.
-
-Four is the minimum fixed list when the spin port is fixed, the addresses are applied one at a time, and the common Hopf direction and spinor can vary freely. If an axis pair $(u,v)$ is missing even up to sign, choose $O_Q$ sending $v$ to $u$ and the other transverse coordinate axis to $k$, with the third image determined by orientation. Set $\theta=\pi/2$. Among the four matrix entries, only the omitted entry changes. Thus any three fixed addresses admit a blind pair of spinors. This minimum concerns the continuous input model. In the displayed native route pair the single known address $1$ already separates the endpoints.
-
-<a id="ou-fiber-twin-coordinate-decisions"></a>
-
-**How many copies distinguish the two routes if the observer can change native gates and coordinate probes after each reading?** `MODEL` Choose $Q=D$ or $E$ once with equal priors in the [direct-arc and right-corner experiment](#ou-fiber-right-corner-two-lifts). Each independent preparation repeats that same route, and each copy gives one port reading. Previous outcomes may select any native word $T(q)=Lq\bar R$, followed by measurement of $H_i(T(Q))$ along a signed coordinate axis. The click probability is always $(1+n\cdot Qm\bar Q)/2$ for signed coordinate axes $n,m$. Conjugation by a native rotor permutes these axes, so both word factors can be absorbed into the probe choices.
-
-`ARGUED` In the ordered basis $i,j,k$, the three columns of each conjugation $v\mapsto Qv\bar Q$ are
-
-$$
-R_D=\frac15\begin{pmatrix}0&-3&4\\0&4&3\\-5&0&0\end{pmatrix},\qquad
-R_E=\frac15\begin{pmatrix}0&3&4\\0&4&-3\\-5&0&0\end{pmatrix}.
-$$
-
-Corresponding entries are equal or have opposite signs with magnitude $3/5$. Each setting therefore produces a route-independent bit or the bit from a probe clicking with probabilities $1/5,4/5$, up to reversing the labels. Independent randomness simulates the first type, and a fresh outcome from the fixed probe supplies the second. Applying that simulation successively to the settings specified by each history reproduces any adaptive coordinate-probe experiment using the same number of fixed-probe copies. Address $1$ and the fixed $+k$ detector attain these probabilities.
-
-The equal-prior decision uses a majority vote with random tie breaking. Six copies give conditional error $181/3125$ on either route. Seven give $521/15625$. Extra copies may always be discarded, so seven is the minimum in this measurement class for error at most $5\%$ on both routes.
-
-<a id="ou-fiber-twin-rational-feedback"></a>
-
-**How many preparations distinguish the equal-clock routes if the observer stores just the previous bit?** `MODEL` Apply the same address $1$ to the endpoints of the [two equal-clock arcs](#ou-fiber-right-corner-two-lifts) and extract ideal pure qubits. Choose one route with equal priors and prepare copies independently conditional on that choice. Label the broken route $+$ and the direct route $-$. Their Bloch vectors are $(a,0,\pm b)$ with $a=4/5,\ b=3/5$. Calibrate projective detectors along the following rational directions. Measure the first copy along $+k$ and store its outcome $s=\pm1$. Measure the second along $(3s/5,0,4/5)$ and each of the third and fourth along $(4s/5,0,3/5)$. Overwrite $s$ after every measurement and report its final sign.
-
-`ARGUED` Let $q$ be the current probability of a wrong decision. With probe $(sd,0,e)$, the next error probability conditional on a correct preceding decision is $(1-ad-be)/2$. A wrong preceding decision increases it by $ad$. Symmetry gives the same recursion $q'=(1-ad-be)/2+adq$ on either true route. After one copy $q_1=1/5$, and after two $q_2=29/250$. On each of the last two copies a correct decision is retained with certainty, while an error persists with probability $16/25$. Thus
-
-$$
-q_4=\frac{29}{250}\left(\frac{16}{25}\right)^2
-=\frac{3712}{78125}<0.05 .
-$$
-
-Four copies also attain the minimum copy count for this error goal. The two pure states have squared overlap $16/25$. Diagonalizing the equal-prior density-matrix difference on the span of the two product states gives minimum average error $(1-\sqrt{1-(16/25)^n})/2$ for arbitrary joint measurements. For three copies it exceeds $0.05$. The bound applies to the specified pure-qubit outputs. The tilted probes require calibration in a common frame, and the experimental clock supplies the copy index. [Acín et al. on adaptive individual measurements](https://doi.org/10.1103/PhysRevA.71.032338) · [Two-state collective bound in the text](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
+`MODEL` For two endpoint preparations with the same Hopf direction, pooling all 64 addresses uniformly gives a mean click probability of $1/2$ for each preparation. Address labels let the observer compare individual port responses. For the direct arc and the right-angle detour above, the number of independent preparations also depends on the available probes and the measurement history retained by the observer. [Labelled probabilities, repeated measurements, and one-bit memory](appendix-h-randomized-hopf-readout.md#ou-labelled-native-port-discrimination)
 
 <a id="ou-fiber-two-clock-phase-law"></a>
 
@@ -693,6 +683,20 @@ $$
 
 For an integer winding $M$ set $D=2\pi Mt$. If residue $r$ has probability $\pi_r$, Fourier orthogonality on $n$ equally spaced times gives bias $m_2\mathbb E[e^{2iU}\mathbf 1_{M\equiv r\pmod n}]$ in that bin, of magnitude at most $|m_2|\pi_r$. Orthogonality here concerns the two clock references. This estimator uses one base reference per pair and reads both ends of the same path. Drawing independent base references changes the correlation and requires its own calibration.
 
+
+**One-axis inversion at known latitude (`MODEL / ARGUED`).** For [a paired direct and right-corner route](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations), first express each endpoint $v$ relative to the common start $x$ as the spinor $\bar x v=h+ru$, with $h=\cos c>0$, $r=\sin c>0$, and $|u|=1$. Both routes use a calibrated common final clock reading and angle $c$. Record the full oriented Hopf vector $H_i(q)=qi\bar q$ and retain the sign of $u\cdot i$ at each endpoint, or prepare it in a known hemisphere. At the equator either sign label gives the same lift. For two candidate endpoints $p,q$ at this latitude, put $d=|p-q|$ and $E=|H_i(p)-H_i(q)|$, both Euclidean chord distances. On either closed hemisphere the sharp bounds are
+
+$$
+\frac{h}{r}d^2\ \le\ E\ \le\ d\sqrt{4-d^2}.
+$$
+
+To derive the bounds, write $p,q=h+v\pm\delta e$, where $\delta=d/2$, $v\perp e$, $|e|=1$, and $\ell=|v|=\sqrt{r^2-\delta^2}$. The report difference has norm twice that of the imaginary part $2\delta\,\overline{(h+v)}e$ of the relative spinor after its $i$ component is removed. For $\ell>0$, write the components of $i$ along $e,v/\ell,e\times(v/\ell)$ as $A,B,C$. Then $E^2=4d^2[1-\delta^2-(hA+\ell C)^2]$. The shared sign gives $\ell|B|\ge\delta|A|$, so $r^2A^2/\ell^2+C^2\le1$. Cauchy–Schwarz gives $(hA+\ell C)^2\le\ell^2/r^2$. The choice $(A,B,C)=(h\ell/r,h\delta/r,r)$ attains the lower bound, and choosing $i$ parallel to $v$ attains the upper bound. Rotate the entire construction to use any preset $i$. If $\ell=0$, the shared sign forces $A=0$, so $E=4hr$ and the bounds coincide.
+
+Among candidate endpoint pairs whose reports differ by $E\le\epsilon$, the greatest endpoint separation is $\min(2r,\sqrt{r\epsilon/h})$. If both candidates have $|u\cdot i|\ge\mu>0$ on the same side, then $E\ge2\mu d$ as well. The real component of $(h+v)i$ and its imaginary component along $v/\ell$ are both orthogonal to $e$, and their squared lengths sum to $(v\cdot i)^2(1+h^2/\ell^2)\ge\mu^2$. The two local forward gains are $2|u\cdot i|$ and $2$, both equal to $2$ at the axis pole. For $|u\cdot i|>0$ the two local inverse gains are $1/(2|u\cdot i|)$ and $1/2$. At the equator $u\cdot i=0$ the forward differential vanishes in the first direction. The sharp square-root bound $d\le\sqrt{rE/h}$ controls endpoint error in that direction.
+
+Erasing the sign allows two points at one latitude to give the same report. `CERT` Take $h=4/5$, direct endpoint $p=(20+9i+12j)/25$, and broken-route endpoint $f=(4+3j)/5$. Replacing $p$ by $p'=p(319-360i)/481$ preserves both the latitude and $H_i(p)$. The imaginary directions of the paired endpoints have angle cosines $4/5$ and $1276/2405$, respectively. [Rational endpoints and base readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7337166548)
+
+`ARGUED` Both pairs can be prepared with strictly positive leg lengths. For a pair angle $\theta$, the legs satisfy $\tan a=r\cos\theta/h$ and $\sin b=r\sin\theta$. Identical terminal clocks and base readings can therefore leave different ordered leg lengths. Rotating both endpoints and the body axis together preserves $\theta$, so common registration cannot identify the two preparations.
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
 Two spinors can point in the same direction on the base sphere while retaining a free fiber phase. Now suppose their base curves are already distinct. How much can a camera see if it records only some coordinates? `MODEL` Fix the instrument's fiber axis, or undo the action of a known right trigram on that axis. Write the outer semicircle at Cayley radius $R$ on the base sphere as $p_c(\phi)=(s\cos\phi,s\sin\phi,c)$, where $c=(1-R^2)/(1+R^2)$, $s=\sqrt{1-c^2}$ and $-\pi/2\le\phi\le\pi/2$. Compare it with the equatorial trajectory $p_0$ at the same progress. Frozen classical RH sets $c=0$ at actual nontrivial zeros. Complex points away from the line serve as calibration inputs.
@@ -911,7 +915,7 @@ $$
 O_H=(T,\tau(T),H_i(q(T))),\qquad
 O_S=(T,\tau(T),q_0^{-1}q(T)),
 $$
-where $H_i(q)=qi\bar q$ and $\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$. The common left action $q\mapsto gq$ is an isometry. When base coordinates are conjugated by the same $g$, $O_H$ is only transported in that common coordinate frame, while the relative spinor in $O_S$ is unchanged. The level set of the endpoint map $H_i$ is the whole fiber $qU(1)_i$. At fixed initial state $q_0$, coordinate time $T$ and proper time $\tau$, the possible endpoints for $O_H$ form the intersection of this fiber with the reachable set for that triple. Right multiplication transports the initial state together with the path. The signed relative spinor in $O_S$ recovers the endpoint from $q_0$. A projective reading identifies $q$ with $-q$ whenever both are reachable. Write a bilateral gate as $q\mapsto Lq\bar R$. Requiring its action on every input to equal right multiplication by $-i$ leaves only $(L,R)=(1,i)$ and $(-1,-i)$, which are the same action. A single fixed input has a larger stabilizer family. Thus uniqueness refers to the full-input operator class. The comparison below uses the same $T$, the same calibrated endpoint fiber, the same $\tau(T)$, and the signed terminal spinor. Base position and $\tau(t)$ along the route are finer observations.
+where $H_i(q)=qi\bar q$ and $\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$. The common left action $q\mapsto gq$ is an isometry. When base coordinates are conjugated by the same $g$, $O_H$ is only transported in that common coordinate frame, while the relative spinor in $O_S$ is unchanged. The level set of the endpoint map $H_i$ is the whole fiber $qU(1)_i$. At fixed initial state $q_0$, coordinate time $T$ and proper time $\tau$, the possible endpoints for $O_H$ form the intersection of this fiber with the reachable set for that triple. Right multiplication transports the initial state together with the path. The signed relative spinor in $O_S$ recovers the endpoint from $q_0$. A projective reading identifies $q$ with $-q$ whenever both are reachable. Write a bilateral gate as $q\mapsto Lq\bar R$. Requiring its action on every input to equal right multiplication by $-i$ leaves only $(L,R)=(1,i)$ and $(-1,-i)$, which are the same action. A single fixed input has a larger stabilizer family. Thus uniqueness refers to the full-input operator class. The comparison below uses the same $T$, the same calibrated endpoint fiber, the same $\tau(T)$, and the signed terminal spinor. Base position and $\tau(t)$ along the route are finer observations. When only the order of positions is compared, the [sharp rate bound](appendix-a-arc-body-taiji-subarc-clocks.md#ou-s-arc-limited-rate-base-tracks) gives the least rate factor needed to attain the optimal freely matched chord distance.
 
 ### Which signed phases recover a bilateral gate address? {#ou-native-triangle-phase-address}
 
@@ -979,15 +983,10 @@ See also [four exposures over arbitrary height bands](appendix-g-native-phase-re
 
 ## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
 
-See [The global rational projective reflection of the minimal arc body](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection).
+Both sections below use the boundary registration defined in [The global rational projective reflection of the minimal arc body](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection).
 
-### Boundary registration and native stationary observations {#ou-boundary-native-observation}
-
-See [Boundary registration and native stationary observations](appendix-a-actual-body-transport.md#ou-boundary-native-observation).
-
-### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
-
-See [Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection).
+- <a id="ou-boundary-native-observation"></a>[Boundary registration and native stationary observations](appendix-a-actual-body-transport.md#ou-boundary-native-observation)
+- <a id="ou-boundary-native-geometric-reflection"></a>[Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)
 
 ## Normal transport on the actual boundary
 

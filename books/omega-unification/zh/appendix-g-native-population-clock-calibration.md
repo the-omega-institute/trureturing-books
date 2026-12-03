@@ -292,6 +292,28 @@ $$
 
 若仪器只刻出四条无向体对角线，同时保留空间手性，容许的共同旋转增加到 24 个。此时至多四次试验的归一化乘积差极限均与镜像相同。五次量 $(x\times y)\cdot(x_1^3,x_2^3,x_3^3)$ 在保向旋转下不变，交换前两轴时变号。实际六素数给出约 $-0.00384812164$。若连手性也擦去，轴交换本身就是允许的重标记。在圆 $S^3$ 上，对同端点的直接弧与正交两折采用 Levi-Civita 平行输运，所得相对变换是一个微小的保向旋转。用同一副完整材料标架，可在终点测得它对标线的作用。[无向线、五次手性和实际输运角](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366767278)
 
+## 带等待的指针怎样区分半拍与隐藏站点？ {#ou-calibrated-station-clock-waiting}
+
+沿用[有限温度转移谱的素数与五个标定站](appendix-a-transfer-spectrum.md)，比较直接作用在指针上的转移与含隐藏站点的制备。
+
+`MODEL` 令指针以概率 $0<h<1$ 原地等待，其余时候独立抽两站取相位差。[带等待的整拍制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`ARGUED` 以 $P$ 表示独立双站转移，新转移 $K=hI+(1-h)P$ 的全部乘子落在 $[h,1]$，其实数幂 $K^t$（$t\ge0$）给出范数连续的半正定自伴半群。整拍相位律的支撑仍是 $S$，所以上述支撑排除仍适用。[带等待的半拍比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`MODEL` 用前面证书唯一确定的标定权重，取 $h=1/2$。在相位 $z$ 上记录非负量 $f(z)=|\sum_{j=0}^{10}c_jz^j|^2$，系数按升幂为 $(5,5,2,-3,-6,-6,-6,-3,2,5,5)$。 [半拍读数的制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`CERT` 在这组权重及 $h=1/2$ 下，180 位 Arb 复算验证 $(K^{1/2}f)(1)<-0.51$，且半拍矩矩阵 $[\sqrt{(1+|M_{j-k}|^2)/2}]_{j,k=0}^{9}$ 的十个顺序主子式严格为正。[半拍矩矩阵、断言及输出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`ARGUED` 非负读数在随机相位下的均值必为非负。由 Fejér–Riesz 分解，次数至多九的非负三角多项式都是次数至多九的多项式的模平方。这个十阶矩阵的正定性保证谱半拍在单位相位对这些读数取非负值。换起始相位只会给因式分解中的系数乘以相应的单位相位，结论适用于每个起点。上述 $f$ 表明，在这组标定权重及 $h=1/2$ 下，能使谱半拍取负值的非负三角读数最低为十次。[读出判据](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333692548)
+
+`MODEL` 再让仪器保存一个隐藏相位 $y$。起始时 $y$ 在圆周上均匀分布，站点 $j$ 独立按上述标定权重抽取，指针只显示 $u=yz_j$。保存 $y$，经过 $t$ 拍以概率 $h^t$ 留在原站，否则按原权重重抽站点。 [隐藏站点制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`ARGUED` 给定 $y$ 重抽站点的条件期望是正交投影 $A$，所以 $A+h^t(I-A)$ 是平稳可逆的马尔可夫半群。给定可见相位 $u$，原站仍按标定权分布，一拍转移因此与 $K$ 相同。两拍时，第 $k$ 个谐波的相关在隐藏相位模型中为 $h^2+(1-h^2)|M_k|^2$，独立整拍给出 $[h+(1-h)|M_k|^2]^2$。 [一拍核与两拍相关的推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`CERT` 取 $h=1/2$ 并代入前述标定的第三谐波区间，两种两拍相关分别约为 $0.611488$ 和 $0.549069$。[第三谐波输入区间](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338163233) · [隐藏重抽与独立整拍的两拍区间输出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
+`ARGUED` 采用上述标定与 $h=1/2$，同一指针也能检验更一般的隐藏空间。记 $e_n(u)=u^n$，$\kappa_n=h+(1-h)|M_n|^2$，设隐藏状态由平稳强连续自伴马尔可夫半群 $U_t$ 演化。假定固定指针观测把平稳概率推前为圆周 Haar 概率。它的拉回 $J$ 保非负且等距。若一拍和两拍的自相关分别等于 $\kappa_n$ 和 $\kappa_n^2$，展开平方得 $\|(U_1-\kappa_n)Je_n\|_2^2=\kappa_n^2-2\kappa_n^2+\kappa_n^2=0$。它的正自伴半拍必将这个读数乘以 $\sqrt{\kappa_n}$。若这对 $n=1,\ldots,10$ 同时成立，常数由马尔可夫性保持，负指标由共轭得到。半拍读数的三角展开在单位相位取证书给出的负值，并在邻近一段正 Haar 测度的圆弧上仍为负。拉回后与 $U_{1/2}$ 保非负矛盾。上述隐藏站点能复现 $K$ 的一拍核。要求同一固定 Haar 指针同时复现 $K$ 和 $K^2$ 的前十个正谐波自相关，便排除上述这类平稳可逆实现。[固定指针的二滞后排除证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333760562)
+
 ## 两步原生回返所见的等价 {#ou-native-two-step-overlap-quotient-detail}
 
 `ARGUED` 对自由单位旋量，记字面 Hurwitz 地址的严格合格重叠为 $u_a$，令 $Z(s)=\sum_a u_a^s$。群坐标中的各地址是右增量，逆元的重叠相同。由自由性，两步有符号回返概率为 $p(s)=Z(2s)/Z(s)^2$。射影回返概率也相同。若两个字面地址的乘积是中心反足元，一项必为中心反号乘另一项的逆元。这种元素为六阶，而每个字面作用为三阶。[完整急性轨道与重叠核](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-gap)
@@ -844,3 +866,21 @@ $$
 - <a id="mirror-arc-cubic-clock-sharp-axial-trough"></a> [在上一实验中，波形的正峰和负峰都能用有理起点精确制备吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-cubic-clock-sharp-axial-trough)
 - <a id="mirror-arc-two-unsigned-speed-reads-prime-signal"></a> [取绝对值的观察者，最少需要哪些制备来读出同一轴角的素数幂信号？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-two-unsigned-speed-reads-prime-signal)
 - <a id="mirror-arc-unsigned-axial-phase-collision"></a> [从钟速大小能否重建整个轴向角？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-unsigned-axial-phase-collision)
+
+## 半拍门转移与两种盲切
+
+<a id="mirror-arc-native-tick-readout-law-gap"></a>
+
+**六十四门的仪表要保留哪些标签，才分得出一拍和两拍？** `MODEL` 从十二个射影旋子标签 $x\in A_4$ 中任选起点，每一拍独立、等概率抽取一个原生地址。按[原生门的转移律](appendix-a-complementary-calibration-design.md#mirror-arc-native-fractional-clock-gate-law)，终点分为三个各含四个标签的陪集。仪表用同一个确定函数 $f$ 给每个标签指定一种输出。令 $\mu_i$ 为第 $i$ 个陪集内四个输出各取权 $1/4$ 所得的分布，$\bar\mu=(\mu_1+\mu_2+\mu_3)/3$。对同一起点重复试验，比较一拍和两拍的完整输出分布。
+
+`ARGUED` 若起点属于陪集 $i$，经过 $t=1,2$ 拍所得的读数分布为 $\bar\mu+4^{-t}(\mu_i-\bar\mu)$。因为终点在每个陪集内均匀，而三个陪集间的转移保留常数分量、每拍将零和分量乘 $1/4$。所以在所有起点上两种输出分布都相同，恰好要求三个陪集各自的四个输出构成相同的多重集。举例来说，在各陪集内分别把四个标签赋予数字 $1,2,3,4$，观察者每拍后都能读到两比特，却不能由这个末端读数的分布分辨拍数。
+
+若多重集不同，在最容易区分的起点，两分布之间的总变差至少为 $1/32$，至多为 $1/8$。总变差按事件概率之差的最大绝对值定义。选一个在三个陪集出现次数 $n_i$ 不全相等的输出，令 $\bar n=(n_1+n_2+n_3)/3$。三个整数若极差至少为二，则 $\max_i|n_i-\bar n|\ge1$；极差为一时，一侧有两个相同整数，最大偏差为 $2/3$。这一事件在一拍与两拍的概率差为 $3|n_i-\bar n|/64$。仅给一个标签亮灯的二值仪表达到下界。另一方面，$\bar\mu$ 中有 $1/3$ 来自 $\mu_i$，故 $\|\mu_i-\bar\mu\|_{\rm TV}\le2/3$；乘上 $1/4-1/16=3/16$ 即得上界。输出陪集名的仪表达到上界。这里检验的是独立抽取原生门地址的端点分布。
+
+<a id="mirror-arc-two-blind-cuts-same-endpoint"></a>
+
+**两位观察者各自看不出走了一拍还是两拍，把同一终点的读数对齐以后能看出吗？** `MODEL` 使用[十二个射影标签上的六十四门实验](appendix-a-complementary-calibration-design.md#mirror-arc-native-fractional-clock-gate-law)，每拍独立均匀抽取地址。将三个四元陪集标为 $C_0,C_1,C_2$。在每个陪集内任选两个标签记作 $u=0$，余下两个记作 $u=1$。第一只仪表读 $F=u$，第二只读 $G=u\mathbin{\oplus}\mathbf1_{C_0}$，其中 $\oplus$ 是模二加法。两只仪表可共同读取一个终点，不改变经典门抽样。
+
+`ARGUED` 无论给定哪一个输入和哪一个输出陪集，两只仪表的单独读数都各为公平比特。对只保留 $F$ 的观察者，即使把许多拍后的比特按顺序记下来，每一步的新比特在给定全部过去状态后仍然公平；故任意固定次数的读数是独立公平的。观察者若在相邻两次读数之间插入一个未记录的原生门拍，同一串记录仍有同样的分布。单独使用 $G$ 也一样。
+
+在同一终点共同读取时，$F\oplus G=\mathbf1_{C_0}$。从 $C_0$ 中的任意初态出发，一拍后该事件概率为 $1/2$；两拍后为 $1/3+(2/3)4^{-2}=3/8$。因此同一终点的联合读数在一拍与两拍间有 $1/8$ 的总变差。给定异或结果后，$F$ 是公平比特，$(F,G)$ 的剩余分布与拍数无关，所以 $1/8$ 也是精确值。若两只仪表各自读取一次独立重复制备，两读数的联合分布在两种拍数下都是均匀的四种组合。这个实例把“同一空间的两个观测切片”落实为可检验的操作要求，即保留它们是否来自同一个终点。
