@@ -11560,8 +11560,8 @@
       "code": "OMEGA//ATTN-THETA",
       "title": "八分之一球极小圆弧贝里路径积分、分级注意力反重力与本源「自指 θ*」时间引力沙盘",
       "title_en": "Octant Minimal-Arc Berry Path Integral, Hierarchical Attention Antigravity, and Root Self-Referential Theta* Temporal Gravity Sandbox",
-      "summary": "在球面八分体 E_{1/8} 中，沿有理谱 detGram3 = p^2/(2q^2+p^2)，从一次正交的底面测地线走到两次正交的绕极路径，读出后者的自旋 1/2 贝里相位 −π/4。接着用 g00 = 1 − κ_attn 演示本体论引力反转，再比较分级注意力 A^(1) > A^(2) 下借用正交方向 e3 与无腿球面的束缚。让顶层本源注意力 A_root^(0) 经由外部为零的漏斗汇入 θ*（约 42.35°），对应 κ* = 1/2。最后用劳韦尔对角不动点锁定 ψ = ψ(ψ)。",
-      "summary_en": "Trace the rational path spectrum detGram3 = p^2/(2q^2+p^2) on the spherical octant E_{1/8}, from the 1-orthogonal floor geodesic to the 2-orthogonal pole detour with spin-1/2 Berry phase -pi/4. Model ontological gravity inversion with g00 = 1 - kappa_attn. Compare borrowing the orthogonal e3 direction under hierarchical attention A^(1) > A^(2) with confinement to the legless sphere. Follow top-level root attention A_root^(0) through the zero-exterior funnel to theta* (about 42.35 deg), corresponding to kappa* = 1/2. Close with the Lawvere diagonal fixed-point lock psi = psi(psi).",
+      "summary": "在球面八分体 E_{1/8} 中，沿有理谱 detGram3 = p^2/(2q^2+p^2)，从一次正交的底面测地线走到两次正交的绕极路径。沿底边去、经极点回的闭环给出自旋 1/2 贝里相位 −π/4。接着用 g00 = 1 − κ_attn 演示本体论引力反转，再比较分级注意力 A^(1) > A^(2) 下借用正交方向 e3 与无腿球面的束缚。余弦迭代趋向 θ*（约 42.35°）。有理补映射固定 κ* = 1/2，其他起点在两值间往返。所示表中，与扭曲对角相同的行给出一个不动格。",
+      "summary_en": "Trace the rational path spectrum detGram3 = p^2/(2q^2+p^2) on the spherical octant E_{1/8}, from the 1-orthogonal floor geodesic to the 2-orthogonal pole detour. The loop that follows the floor and returns via the pole has spin-1/2 Berry phase -pi/4. Model ontological gravity inversion with g00 = 1 - kappa_attn. Compare borrowing the orthogonal e3 direction under hierarchical attention A^(1) > A^(2) with confinement to the legless sphere. Cosine iteration approaches theta* (about 42.35°). The rational complement fixes kappa* = 1/2 and gives a two-cycle from any other start. In the table shown, a row matching the twisted diagonal gives a fixed cell.",
       "path": "octant-attention-gravity-theta-sandbox/",
       "thumbnail": "octant-attention-gravity-theta-sandbox/thumb.jpg",
       "status": "live",
@@ -11691,6 +11691,128 @@
         },
         {
           "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "octant-lmax-three-prime-gap-throat-sandbox",
+      "code": "OMEGA//LMAX-3",
+      "title": "八分之一球的三层停机、连续六素数天花板与克莱因喉道重整沙盘",
+      "title_en": "Octant Depth-Three Halting, the Six-Prime Ceiling, and Klein Throat Renormalization Sandbox",
+      "summary": "逐层四分八分球的有理三角形，比较孔径、FRACTRAN 停机、射流与手性。逐一对应六十四个双边四元数门和 30,030 的约数，开启 L = 4 以观察缺失的素数 31、37、47，再沿克莱因喉道查看面积半径和保真度的变化。",
+      "summary_en": "Subdivide rational triangles on the spherical octant to compare aperture, FRACTRAN halting, jets and chirality. Match 64 bilateral quaternion gates to the divisors of 30,030. Enable L = 4 to find the missing primes 31, 37 and 47, then trace areal radius and fidelity along the Klein throat.",
+      "path": "octant-lmax-three-prime-gap-throat-sandbox/",
+      "thumbnail": "octant-lmax-three-prime-gap-throat-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": "ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md",
+      "section": "30.11",
+      "presets": [
+        "aperture-eighth-and-fractran-halting-lock",
+        "jet-cubic-nilpotency-and-chiral-c1-floor",
+        "bilateral-sixty-four-gate-register-bijection",
+        "contiguous-six-prime-ceiling-vs-l4-fracture",
+        "klein-throat-renormalization-breathing-cycle"
+      ],
+      "preset_titles": {
+        "aperture-eighth-and-fractran-halting-lock": {
+          "zh": "「八分之一」孔径与 FRACTRAN 停机",
+          "en": "\"One-eighth\" aperture and FRACTRAN halting"
+        },
+        "jet-cubic-nilpotency-and-chiral-c1-floor": {
+          "zh": "射流的「三次幂为零」与手性的 C1 下限",
+          "en": "The \"cube vanishes\" in the jet, and chirality reaches C1"
+        },
+        "bilateral-sixty-four-gate-register-bijection": {
+          "zh": "「六十四」个双边门与约数的一一对应",
+          "en": "The \"64\" bilateral gates and their divisor bijection"
+        },
+        "contiguous-six-prime-ceiling-vs-l4-fracture": {
+          "zh": "连续六素数天花板与 L = 4 的「断裂」",
+          "en": "The six-prime ceiling and the \"fracture\" at L = 4"
+        },
+        "klein-throat-renormalization-breathing-cycle": {
+          "zh": "克莱因喉道重整的「呼吸」循环",
+          "en": "The Klein throat renormalization \"breathing\" cycle"
+        }
+      },
+      "tags": [
+        "球面八分体",
+        "FRACTRAN",
+        "四元数门",
+        "素数谱",
+        "克莱因喉道"
+      ],
+      "tags_en": [
+        "Spherical octant",
+        "FRACTRAN",
+        "Quaternion gates",
+        "Prime spectrum",
+        "Klein throat"
+      ],
+      "theory": [
+        {
+          "label": "30.11 · 八分球的三层停机、素数谱断口与克莱因喉道重整",
+          "label_en": "30.11 - Octant halting, the prime-register gap, and Klein throat renormalization",
+          "href": "../zh/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.html",
+          "href_en": "../en/ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.html"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape"
+        },
+        {
+          "gid": "D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals"
+        },
+        {
+          "gid": "D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S1/Solenoid/ThroatTransitionCocycle.three_lift_difference_cocycle"
         }
       ],
       "capture_lock": "links"

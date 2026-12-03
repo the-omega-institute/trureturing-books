@@ -2057,6 +2057,107 @@ def verify_heralded_loss():
               "preparations, sign risk < 0.04, overrun risk < 0.01")
 
 
+def verify_loss_timing():
+    """Find the smallest hard caps for timing-only decisions at one percent loss."""
+    target = Fraction(1, 20)
+    perfect = 1
+    while Fraction(99, 100)**perfect/2 > target:
+        perfect += 1
+    assert Fraction(99, 100)**(perfect-1)/2 > target
+    print("Perfect mark: minimum attempted passes", perfect)
+
+    # On the positive orientation the corrected score increment is +1, -1 or 0
+    # with probabilities 3/400, 1/400 and 396/400. The tie receives half credit.
+    # returns stores 400**n times P(score=0); error stores 2*400**n times risk.
+    returns_previous, returns = 0, 1
+    denominator, error = 2, 1
+    n = 0
+    while 20*error > denominator:
+        last_risk = Fraction(error, denominator)
+        error = 400*error - 2*returns
+        denominator *= 400
+        numerator = (2*n+1)*396*returns - n*(396**2-12)*returns_previous
+        next_returns, remainder = divmod(numerator, n+1)
+        assert remainder == 0
+        returns_previous, returns = returns, next_returns
+        n += 1
+    assert last_risk > target >= Fraction(error, denominator)
+    print("Three-quarter accurate mark: minimum attempted passes", n,
+          "previous and current risks", float(last_risk), float(Fraction(error, denominator)))
+
+    # Largest single-copy timing bias with orientation supplied only by the phase.
+    corner, central = repeated_frame_tangents(64)
+    trace_distance = (corner.atan()-central.atan()).sin()
+    overlap = (1-trace_distance**2).sqrt()
+    gap = trace_distance**2/(1+overlap)
+    mark_rate = arb(1)/100
+    gap_per_mark = gap/mark_rate
+    assert 0 < gap_per_mark < 1
+    filtered_bias = (gap_per_mark*(2-gap_per_mark)).sqrt()
+    efficiency_at_half_bias = gap/(1-(arb(3)/4).sqrt())
+    assert trace_distance < arb("0.000006782") and filtered_bias < arb("0.000067816")
+    assert arb("1.71636e-10") < efficiency_at_half_bias < arb("1.71638e-10")
+    print("Depth 64 pure-state limits, scalar survival and unrestricted filter:",
+          trace_distance.str(16), filtered_bias.str(16))
+    print("Largest half-bias mark probability:", efficiency_at_half_bias.str(16))
+
+
+
+def verify_stopped_phase():
+    """Price the phase in the accessible output of the terminating pass."""
+    corner, central = repeated_frame_tangents(64)
+    delta = corner.atan() - central.atan()
+    loss = arb(1)/100
+    survival = 1-loss
+    limit = 400
+    gain = arb("0.99981")
+    coherence = 1-1/(2*(arb(14)**2+arb(1)/4))
+    weights = [survival**(j-1)*(loss if j < limit else 1)
+               for j in range(1, limit+1)]
+    assert (sum(weights)-1).contains(0)
+    mean_length = (1-survival**limit)/loss
+    assert (sum(j*w for j,w in enumerate(weights,1))-mean_length).contains(0)
+    second_moment = sum(j*j*w for j,w in enumerate(weights,1))
+    assert second_moment/mean_length < (2-loss)/loss
+    print("400-pass cap: mean paid length", mean_length.str(14),
+          "coherent small-gap coefficient at unit visibility",
+          (second_moment/(2*mean_length)).str(14))
+    coefficient_ratio = second_moment/mean_length**2
+    assert 1 < coefficient_ratio < 2-loss
+    print("Tagged / erased small-gap coefficients:", coefficient_ratio.str(14),
+          "uncapped geometric limit", (2-loss).str(8))
+    # In the fully coherent calibration the positive Y biases increase on this interval.
+    assert limit*delta < arb.pi()/2
+    earlier_mass = arb(0)
+    earlier_signal = arb(0)
+    improvement = arb(0)
+    for j, weight in enumerate(weights, 1):
+        bias = (j*delta).sin()
+        improvement += weight*(earlier_mass*bias-earlier_signal)/2
+        earlier_mass += weight
+        earlier_signal += weight*bias
+    one_risk = (1-earlier_signal)/2
+    assert 0 < improvement < one_risk
+    print("Fixed Y readout, erased risk and tagged two-trial risk:",
+          one_risk.str(15), (one_risk-improvement).str(15))
+
+    for name in ("shared in a pair", "redrawn on each pass"):
+        deficit = arb(0)
+        for j, weight in enumerate(weights, 1):
+            attenuation = coherence**(j % 2 if name == "shared in a pair" else j)
+            bias = gain*attenuation*(j*delta).sin()
+            assert 0 < bias < 1
+            deficit += weight*bias**2/(1+(1-bias**2).sqrt())
+        # Half the product affinity bounds each sign error by symmetry with fair ties.
+        trials = floor_certified((arb(25)/2).log()/(-(1-deficit).log()))+1
+        assert (1-deficit)**trials/2 < arb(1)/25
+        slack = (limit-1)*(arb(trials)*arb(100).log()/2).sqrt()
+        cap = floor_certified(trials*mean_length+slack)+1
+        excess = cap-trials*mean_length
+        assert (-2*excess**2/(trials*(limit-1)**2)).exp() < arb(1)/100
+        print(name, "trials", trials, "hard traversal cap", cap)
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2334,8 +2435,16 @@ if __name__ == "__main__":
                        help="price octant traversals for shared and independently sampled phases")
     modes.add_argument("--heralded-loss", action="store_true",
                        help="price attempted traversals with immediate loss heralds")
+    modes.add_argument("--loss-timing", action="store_true",
+                       help="check exact risk thresholds for within-pass loss timing")
+    modes.add_argument("--stopped-phase", action="store_true",
+                       help="price the phase recorded at a randomly terminating pass")
     args = parser.parse_args()
-    if args.heralded_loss:
+    if args.stopped_phase:
+        verify_stopped_phase()
+    elif args.loss_timing:
+        verify_loss_timing()
+    elif args.heralded_loss:
         verify_heralded_loss()
     elif args.spectral_cost:
         verify_spectral_cost()
