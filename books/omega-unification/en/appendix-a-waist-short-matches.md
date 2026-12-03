@@ -140,6 +140,76 @@ In the sector $a<0,b>0,c>0$, the negative clock bound excludes $(+Z,-F)$. For $(
 python3 books/omega-unification/replay/waist-three-six-octant-exclusion.py
 ~~~
 
+#### One complete real control octant for the short-first six-edge reply {#ou-waist-three-six-physical-octant}
+
+Take the short-first negative one-turn target with signed first half-angle tangent $-615/748$ and last cosine $4/5$. There is no strictly acute six-edge reply with positive fixed-start clock, matching ordinary transport, equal reset, and equal actual length in the entire control octant $a<0,\ b>0,\ c>0$. The three controls are the first and last outer angles and the first interior angle, respectively, and all three magnitudes are less than $\pi/2$.
+
+Use $u$ for the reply departure normal and $p$ for its target transport. With $w=A\times u$, $H=D\times p$, set
+$
+Y=\cos a\,A+\sin a\,w,\quad
+V=\cos c\,Y-\sin c\,u,\quad
+U=-\sin c\,Y-\cos c\,u,
+\qquad
+W=\cos b\,D-\sin b\,p,\quad
+L=W\times H.
+$
+Define $\ell=U\cdot L$, $m=U\cdot W$, $n=U\cdot H$, $q=\sqrt{m^2+n^2}$, $Z=(L-\ell U)/q$, and $F=(mW+nH)/q$. The four middle sign choices give vertices $A,Y,V,e_zZ,e_fF,W,D$.
+
+Ordinary transport fixes $u$ on the first edge, sends it to $-U$ on the second edge, and fixes $-U$ on the third edge. The identities $L=qZ+\ell U$ and $F=qU-\ell Z$ show that the fourth edge sends $-U$ to $e_ze_f L$. The fifth fixes that result and the last sends $L$ to $-p$. Thus the transported vector is $-e_ze_f p$. The same-sign choices are excluded by transport. The fixed-start clock estimate $K\cdot Z<-1/50$ excludes every occurrence of $+Z$ in the specified octant. Its proof also gives $q\ge|K\cdot(L-\ell U)|>1/50$, and the lower quadratic forms apply to the closed octant.
+
+For the remaining choice $(-Z,F)$ put $g=-V\cdot L$. Its actual edge cosines are
+$
+\cos a,\quad \cos c,\quad g/q,\quad \ell,\quad m/q,\quad \cos b.
+$
+The reset equation after multiplication by $q^2$ is $\cos a\cos b\cos c\,g\ell m=\rho_3 q^2$, where $\rho_3=135596692/961172225$. The length is the sum of the six principal arccosines, with target cosines $(181279/937729,187/205,4/5)$. Both lengths are measured in the same waist-radius unit.
+
+The interval replay bisects the half-angle box $[-1,0]\times[0,1]\times[0,1]$ in cyclic coordinate order using exact dyadic endpoints. It evaluates the displayed formulas with outward real ball bounds. It discards a box if an edge cosine or clock overlap cannot be positive, or if the interval for the cleared reset or actual length difference omits zero. The length test first bounds each admissible cosine within $[0,1]$, then uses monotonicity of arccosine on that interval. The lower bound for $q$ makes every division valid. The replay exhausted 4582 boxes, with 41 excluded by acuteness, 95 by the clock, 1774 by the reset and 2672 by length.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-physical-octant.py
+~~~
+
+#### All real control octants for a fixed short-first six-edge reply {#ou-waist-three-six-all-clock-sectors}
+
+For the same target, both signs of each of the three controls can be included. No strictly acute positive-clock six-edge reply matches the target's ordinary transport, reset product and actual length.
+
+The middle edge plane contains both $U$ and $L$ by the right joins. If these vectors are parallel, both middle vertices lie on its line in $U^\perp$, which makes a strictly acute middle edge impossible. Hence $q>0$. For the matching sign choices put $s=e_f=-e_z$. The two middle vertices are
+$
+F_s=MW+NH,\qquad Z_s=\ell F_s-sqL,\qquad (M,N)=s(m,n)/q.
+$
+Their cosine is $\ell$ and the fifth edge cosine is $M$. Write $g=-s V\cdot L$. The third edge cosine is $g/q$ and also $V\cdot Z_s=\ell V\cdot F_s+qg$. This last formula is regular at $q=0$ in the variables $(q,M,N)$.
+
+Let $C=\cos a\cos b\cos c$, $R=\rho_3/C$, and let $P$ be the product of the third and fifth cosines. A reply has $C\ge\rho_3$, $\ell P=R$, and $C\ell g s m=\rho_3q^2$. The line perpendicular to both $U$ and $L$ is the common perpendicular to $Z_s$ in $U^\perp$ and to $F_s$ in $L^\perp$. Resolving $V$ and $W$ in these two planes gives
+$
+\sin\gamma_3\sin\gamma_5=|V\cdot W-R|,\qquad
+\cos(\gamma_3+\gamma_5)=P-|V\cdot W-R|,
+$
+where $\gamma_3,\gamma_5$ are the respective acute edge angles. Thus the total length can be bounded without dividing by $q$. Since $\gamma_3+\gamma_5\in(0,\pi)$, its principal arccosine is the actual sum.
+
+Positivity restricts the first half-angle tangent to $[-1/2,1]$ and the last to $[-1,1/2]$. The replay verifies $0<K\cdot A<(4/3)K\cdot w$ and $0<K\cdot D<(4/3)K\cdot p$ over the rationals. For a half-angle tangent $a_*\le-1/2$, the numerator of $K\cdot Y$ is $(1-a_*^2)K\cdot A+2a_*K\cdot w<0$. For $b_*\ge1/2$ the numerator of $K\cdot W$ is negative by the second inequality. The remaining control spans $[-1,1]$ in half-angle coordinates. Closed sign boxes cover every positive-clock acute candidate.
+
+The replay bounds sines, cosines and unsigned angles from the exact endpoints of each sign interval. It tests acuteness and positive clock, the cleared reset and the length identity, and encloses $q^2$ by both $m^2+n^2$ and $1-\ell^2$. When a sufficiently small outer box still contains $q=0$, it adds the half-angle coordinate of $(M,N)$ on $M\ge0$, imposing $qM=sm$ and $qN=sn$. It then uses the regular vertex formulas for both the acute cosines and the clock overlaps. The projective chart covers the closed semicircle $M\ge0$ with half-angle tangent in $[-1,1]$. Every exclusion uses outward Arb bounds. All sixteen combinations of control signs and $s$ terminate with zero unresolved intervals.
+
+The same interval calculation excludes five further targets. These are the short-first positive one-turn target with signed half-angle tangent $-8/25$ and last cosine $84/205$, and all four original-departure targets with half-angle tangent $35/86$ and last cosine $2784/3145$. Each uses its own transported terminal frame, reset, length, and fixed-start clock. The interval replay closes all sixteen combinations for each of the six targets. Near a zero internal angle it also bounds the angle by its sine. The third, fourth, and fifth sines are $|N(V\cdot W)-M(V\cdot H)|$, $q$, and $|N|$, respectively.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-all-clock-sectors.py
+~~~
+
+#### Real replies to both long-first one-turn targets {#ou-waist-three-six-real-existence}
+
+The two long-first one-turn targets with first control $\pm40/187$ and last cosine $2805/2813$ each admit positive-clock strictly acute real six-edge replies. Both matching transport sign choices occur. For fixed rational $c_*$ near a root, let $f(a_*,b_*)$ be the vector of reset and actual length differences. On each of four rational boxes of radius $r=10^{-10}$ the interval replay bounds all six edge cosines strictly between zero and one and the five interior clock overlaps above $7/10$.
+
+At the rational center $x_0$, the replay constructs an invertible constant dyadic preconditioner $B$ from the midpoint of the two-variable Jacobian. With that same $B$ on the full box $X$, the verified bounds are $\|I-BDf(X)\|_\infty<1/2$ and $\|Bf(x_0)\|_\infty+r\|I-BDf(X)\|_\infty<r$, using row-wise bounds. The map $x\mapsto x-Bf(x)$ is a contraction from the closed box into its interior. Its fixed point solves both matching equations. The same derivative bound proves that $Df$ is invertible there. The implicit function theorem extends the point to a real analytic branch as $c_*$ varies. Rational marking on these branches is open.
+
+The replay also verifies equality of the signed Spin lifts. For each ordered edge from $X$ to $Y$, the quaternion $(1+X⋅Y,X×Y)$ is a positive multiple of its shortest rotation lift. Interval evaluation of the scalar product of the ordered reply and target quaternion products gives a positive lower bound in all four boxes. Common ordinary transport and common endpoints make the resulting normalized Spin lifts equal up to sign, so the positive lower bound selects equality. Together with the matching length this gives the same physical joint invariant $J$.
+
+The sign conclusion also follows from a length bound for all eight fixed targets. Their rational reset products exceed $1/8$. Concavity of $\log\cos$ gives $\rho_3\le\cos^3(L_3/3)$, so $L_3<\pi$. In the round metric of unit quaternions each edge lift has distance half its arc angle from the identity. Left and right quaternion multiplication preserve that metric. Hence either complete lift is at distance at most $L_3/2$ from the identity when lengths match, and the distance between the two lifts is at most $L_3<\pi$. Opposite unit quaternions have distance $\pi$. Thus common ordinary transport and equal actual length already force the signed lift for these target data.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-real-existence.py
+~~~
+
 ### Three fixed four-edge targets admit no five-edge match
 
 For the long-first negative mounting, take terminal reference $S(u_{\rm other})$ and use the four-edge formula. The first half-angle tangents $-45/112$ and $-119/220$ on the original three-leg departure arm, and $-69/85$ on the other arm, give rational marks. All edge angles are acute and all fixed-start overlaps exceed $7/50$. Hold each four-edge arm fixed and apply the five-edge reset and phase equations with its actual transport as target. Each of the 48 exact resultants has rational linear roots only among $0,1,-1$. Strict acuteness requires the first five-edge half-angle tangent to have absolute value strictly between zero and one, excluding all three fixed targets irrespective of the other half-angle. The unrestricted four-versus-five comparison remains open.
