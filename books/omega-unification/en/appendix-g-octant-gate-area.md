@@ -331,6 +331,21 @@ $$
 
 Both ports retain a simple pole. The real part of $q_+$ lies in $(0.26693,0.26695)$ and its imaginary part in $(0.11440,0.11442)$, with $q_-=1-q_+$. The ratios satisfy $q_++q_-=1$, while the actual residues satisfy $C_++C_-=C_{\rm total}$. The complex ratios record the amplitude and phase of a spectral oscillation. Individual address intensities on the real axis remain nonnegative. This computation covers the first zero. [Table of zero ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+## Reading a zero through one or two orthogonal cuts
+
+<a id="mirror-arc-octant-one-two-cut-zero-readout"></a>
+
+**Can one orthogonal cut and two successive cuts read the same zero on a single octant cell?** `MODEL / ARGUED` In the [two rim ports](#mirror-arc-octant-rim-orthogonal-zero-channels), let $B$ denote their total and $D=B_\parallel-B_\perp$ their difference. Equal weights at the addresses $(p,q)$ and $(q,p)$ cancel the $\sin4\theta$ term. Fix the endpoints and input weight of every address. A single cut projects its unit vector onto direction $\beta$ and the orthogonal complement. Define the two-cut instrument by resolving the two orthogonal outputs at angle $\alpha$, discarding their labels, and feeding the two direction vectors with their measured intensities to the analyzer at angle $\beta$. This rule specifies what an intermediate readout does to subsequent transport.
+
+At the final analyzer's first port the one-cut reading $B^{(1)}_\beta$ and the two-cut reading $B^{(2)}_{\alpha,\beta}$ satisfy
+$$
+B^{(1)}_\beta=\tfrac12(B+D\cos2\beta),\qquad
+B^{(2)}_{\alpha,\beta}=\tfrac12[B+D\cos2\alpha\cos2(\beta-\alpha)].
+$$
+Indeed the first analyzer produces an intensity difference $D\cos2\alpha$. After a rotation by $\beta-\alpha$ the probabilities of preserving and switching the channel are $\cos^2(\beta-\alpha)$ and $\sin^2(\beta-\alpha)$. Subtraction gives $B^{(2)}_{\alpha,\beta}-B^{(1)}_\beta=\tfrac12D\sin2\alpha\sin2(\beta-\alpha)$. Summing both final ports always gives $B$. At a single port equality holds precisely when at least one of the following holds, namely $D=0$, $\alpha\in(\pi/2)\mathbb Z$, or $\beta-\alpha\in(\pi/2)\mathbb Z$. At a regular point use the value of $D$ there. For equality of the series as functions the balance condition means that $D$ vanishes identically. The identities continue from the domain of absolute convergence. For any integer power $(s-s_0)^j$ use the actual coefficient of that same power in $D$. For a negative power $j=-k$ with $k\ge1$, this coefficient vanishes when $D$ is regular at $s_0$ or has a pole of order less than $k$.
+
+For example, take $\alpha=\pi/4,\ \beta=0$. At the [first zeta zero](#mirror-arc-octant-first-zero-angular-split) the fraction of the total complex coefficient at the single-cut port is about $0.26694+0.11441i$. Adding the intermediate cut gives exactly $1/2$. A single port can therefore test for this intermediate readout with the addresses and their total held fixed. The test uses the specified observation rule. Clock rates and a gravitational field require their own dynamics.
+
 ## Real exponents and split-prime convergence
 
 <a id="mirror-arc-octant-collision-prime-real-edges"></a>
@@ -618,6 +633,16 @@ $$
 Here $o(1)$ is uniform for $t\in[t_*-\delta,t_*]$ with $0<\delta<1/(2(d-1))$. Indeed, the contribution of $[R,2R)$ divided by $A_kX^{t-1}(\log X)^m$ is bounded by a constant times $R^{d-(d-1)t}\log R$, uniformly tending to zero. On $[\epsilon X,X)$ with $0<\epsilon<1$ fixed, $w_{n-R}=c n^{-2}(1+o(1))$ and $\log n/\log X\to1$ uniformly. The prime number theorem gives convergence of the sums with abscissas $n/X$ and weights $\Lambda(n)/X$ to integration against length on this interval, uniformly for the compact family $y^{t-2-i\tau}$. On $[2R,\epsilon X)$ partial summation using $\sum_{n\le u}\Lambda(n)=O(u)$ bounds the absolute normalized contribution by $O(\epsilon^{t_*-\delta-1})$. Sending $\epsilon$ to zero gives $\int_0^1 y^{t-2-i\tau}\,dy$, the displayed coefficient.
 
 Take $\tau=2\pi b/(d^j\log2)$ with $b\in\mathbb Z$ and $j\ge0$. For $k+1\ge j$ one has $X^{-i\tau}=1$. The leading coefficient has real part bounded strictly away from zero throughout the chosen $t$ interval. All sufficiently late block real parts thus have a uniform positive lower bound times $A_kX^{t-1}(\log X)^m$. At $t=t_*$ these quantities are comparable to $(cd^m)^k$. As $t\uparrow t_*$, Fatou's lemma applied to the nonnegative late block real parts sends the signed derivative's real part to positive infinity. The function has finite boundary value, but a holomorphic extension at this point would keep its derivative bounded. Such $\tau$ are dense, so every open disk centered on the line meets an obstruction. On this gate history changing the reset times alone produces this complex spectral boundary.
+
+## Stopping in the 64-address tree
+
+<a id="mirror-arc-octant-recursive-stop-budget"></a>
+
+**If every $L=3\mapsto L'=0$ reset conserves its budget, must every branch end after finitely many frames?** `MODEL / ARGUED` Use the primitive vertex-sum quadtree of Quantum Geometry §30.7.3 and this chapter's [three-level address reset](#mirror-arc-octant-throat-address-reset). The experiment adds two assumptions to this finite-frame geometry, a single conserved budget and independent stopping at each frame. [Geometric subdivision in §30.7.3](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L314) Each reached frame stops independently with probability $p\in(0,1)$ and records its current share. Otherwise it opens all $b=64$ child addresses. Split the parent share into $b$ nonnegative parts summing to that share, using the current geometry and previous records if desired. The root share is one. This samples all branches. Following a single selected address uses a different sampling law.
+
+Let $U_n$ be the total share reaching generation $n$ without a prior stop, and $Z_n$ the number of such frames, with $U_0=Z_0=1$. Conditional on the records just before the generation-$n$ decisions, independent stopping and local conservation give $\mathbb E(U_{n+1}\mid\mathcal F_n)=(1-p)U_n$ and $\mathbb E(Z_{n+1}\mid\mathcal F_n)=b(1-p)Z_n$. Thus $\mathbb E U_n=(1-p)^n$ and $\mathbb E Z_n=[b(1-p)]^n$. The total $U_n$ decreases and its nonnegative limit has expectation zero. Almost surely the stopped finite histories together receive the full unit budget.
+
+Starting from one frame, the probability of eventual extinction is the least fixed point of $f(t)=p+(1-p)t^b$ on $[0,1]$, since iteration of $f$ from zero gives the finite-generation extinction probabilities. Strict convexity and $f'(1)=b(1-p)$ give extinction probability one when $b(1-p)\le1$, and a probability strictly below one when $b(1-p)>1$. For instance at $p=1/2$ the expected outstanding budget is $2^{-n}$, the expected active frame count is $32^n$, and an infinite branch has positive probability of existing. The limiting outstanding part still has zero budget measure. Finite histories exhausting the budget and every reachable branch halting can therefore be tested by different statistics.
 
 ## Stopping times for a single sampled direction
 

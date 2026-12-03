@@ -196,3 +196,25 @@ $$
 =C\,\frac{\sin x}{x}+O_x(\log H/H),
 $$
 在 $x=0$ 取连续值。对任一固定非零基频 $\lambda$，兰道公式给出复相位和 $S_\lambda(u)=A_\lambda u+O_\lambda(\log(2+u))$，主系数为实数。以 $e^{iyu/H}$ 分部求和，除以 $H$ 后主项为 $A_\lambda\int_0^1 e^{iyt}dt$，余项为 $O_{\lambda,y}(\log H/H)$。两个轴向素数分别取 $y=x,-x$，实部的因子相同。总频与差频在原切分处均无素数幂主项。故当 $x=\pi$ 时偏差首项消失，在 $x=3\pi/2$ 处变为负值。用前十万个零点复算，$x=0,\pi,3\pi/2$ 的归一化读数约为 $0.03305788,-0.00000915,-0.00701539$。此处变号的是扣去均值后的偏差，卷积所得的概率始终非负。 [零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## 带符号旋量的替换计数与素数钟
+
+<a id="mirror-arc-octant-spectre-chair-signed-leaf-count"></a>
+
+**在 §30.9 的两种层级上，叶胞的拼接数能否保留旋量负号？** `MODEL / ARGUED` 给叶胞赋予同轴的基本旋子字，然后顺序拼接整层所有叶胞。由[一次与两次门的符号比较](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)，若总共计 $m$ 个基本步，两路标定后的差异是中心符号 $(-1)^m$，带符号的总旋子由 $m\bmod6$ 决定。这是一种额外给定的观察读数。
+
+在 §30.9 的 Spectre 二类替换中，以列向量 $(s_r,b_r)$ 记录 $S$ 与双砖 Mystic 复合元的数目，按 $\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$ 更新。每个 $S$ 计一步，每个 Mystic 计两步，故 $m_r=s_r+2b_r$。替换矩阵模六等于 $\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$，其 $r$ 次幂的左下项为 $r\bmod6$。从一个 $S$ 根出发，$m_r\equiv1+2r\pmod6$，旋子依次取 $u,u^3,u^5$，每级都有负号差异。从一个 Mystic 根出发，$m_r\equiv2\pmod6$，两路带符号端点每级都一致。对 §30.9 的八子椅载体，若每个叶椅计一步，$m_r=8^r$。当 $r\ge1$，其模六值按 $2,4$ 交替，带符号的两路也一致。
+
+这里使用的是替换计数和特定的同轴步数赋值；居中子椅的实际朝向、界面接触以及平铺的空间非周期性需要保留其他数据。特别地，带符号读数有周期只能说明这个有限观测忘掉了一部分层级信息。
+
+<a id="mirror-arc-octant-cyclic-spin-prime-landau"></a>
+
+**黎曼零点上的素数钟怎样读出一次门与两次门的带符号差别？** `MODEL / ARGUED` 在[旋量符号见证](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)的参考臂设定中，给信号臂加一个外部复相位 $e^{im\gamma\log P}$，$P$ 为固定素数，$\gamma$ 为黎曼零点的正纵坐标。这里将实四维振幅复化，参考臂在实标量坐标。对实单位四元数 $h$，此时归一化亮强度为 $(1+\Re(h)\cos(m\gamma\log P))/2$。定义 $D_m$ 为 $S(u^m)$ 的亮度减去 $u^{2m}$ 的亮度，$\overline D_m(Y)$ 为 $0<\gamma\le Y$ 上按重数等权的平均。则
+$$
+D_1(\gamma)=\tfrac12\cos(\gamma\log P),\qquad
+D_3(\gamma)=-\cos(3\gamma\log P),\qquad
+\frac{\overline D_3(Y)}{\overline D_1(Y)}\longrightarrow-\frac2P .
+$$
+前两式只用四元数实部与固定的相位表。调用书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)与兰道显式公式，对固定 $X=P^m$ 有 $\sum_{0<\gamma\le Y}\cos(\gamma\log X)=-Y\log(P)/(2\pi\sqrt{P^m})+o_P(Y)$，这里 $m=1,3$。两个平均共用的计数 $N(Y)$ 消去，便得比值。若把素数钟换为底 $6$，底与三次幂均无 von Mangoldt 项，两路按高度 $Y$ 归一的和均趋零。
+
+用前十万个已列出的正纵坐标重算，$P=2$ 时两路平均约为 $-0.02920885,+0.02922620$，比值 $-1.00059$。$P=5$ 时分别为 $-0.04290343,+0.01716039$，比值 $-0.39998$。零点表误差至多 $3\cdot10^{-9}$，每个余弦项的改变量至多 $m\log(P)$ 乘该误差。该比较需要固定的相干参考、素数钟与明确的观测权重。[零点表及其精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
