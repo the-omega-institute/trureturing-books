@@ -142,6 +142,19 @@ $$
 
 `CERT` 按上述边界规则复算全部 $38\,983$ 个坐标和至多 $64$ 的本原非负整数三元组。代码用精确整数检查每步的逆映射和严格下降，并得到 $(13,7,5)$ 的地址以 $0,1,2,2$ 开头、此后恒为 $3$。[评论第 15–77 行的 Complete finite replay 代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370549367)
 
+`MODEL` 在这个细分中，从标准根八分体出发，每次选保留 $e_3$ 的角胞，三次细分算一帧。走完 $r\ge1$ 帧时，把与 $e_3$ 相对的边的两个本原顶点相加，得到探针 $v_r$。以根胞的 $e_1,e_2$ 为参照，并用帧号 $r$ 作算术标签。若 $r=p^k$，其中 $p$ 是素数、$k\ge1$，就赋权 $\Lambda(r)=\log p$。其余帧的权重为零。[角胞读出与帧号赋权](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369972983)
+
+`ARGUED` 选取这个角胞时，其余两列各加 $e_3$。两列在第 $3r$ 步为 $e_1+3re_3$ 和 $e_2+3re_3$，各有一个坐标为 $1$，所以一直是本原列。它们的和是 $v_r=(1,1,6r)$。将 $e_1,e_2,v_r$ 单位化后，三射线的格拉姆行列式为 $D_r=(6r)^2/(2+(6r)^2)$，余量为 $w(r)=1-D_r=1/(18r^2+1)$。若按探针高度赋权，每帧的权重都是 $\Lambda(6r)=0$，因为 $6r$ 同时含素因子 $2$ 和 $3$。[《量子几何》§30.10.1 的三射线公式](https://github.com/the-omega-institute/trureturing-books/blob/08f647ea369126606999d9537ee114e706e131f8/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L44)
+
+`ARGUED` 记帧号尾和为 $T(x)=\sum_{r>x}\Lambda(r)w(r)$，已有的整数探针尾和为 $U(x)=\sum_{n>x}\Lambda(n)2/(n^2+2)$。在同一整数标签上比较两种权重，有
+$$
+w(r)-\frac{1}{36}\frac{2}{r^2+2}
+=\frac{35}{(18r^2+1)(18r^2+36)}.
+$$
+由 $\Lambda(r)\le\log r$，对 $r>x$ 求和得到 $T(x)=U(x)/36+O(x^{-3}\log(2x))$。这个差比单侧判据中的误差尺度 $x^{-3/2}\log^2(2x)$ 衰减得更快。因此 $U(x)-2/x$ 的下界判据与 $T(x)-1/(18x)$ 的下界判据等价，上界判据也分别等价。下界判据要求对所有充分大的 $x$，偏差至少为 $-Cx^{-3/2}\log^2(2x)$。上界判据要求偏差至多为 $Cx^{-3/2}\log^2(2x)$。每个判据只要求存在一个 $C>0$。经典 RH 等价于其中任一判据。第 3.1 节的冻结 RH 定理为切比雪夫估计提供前提，经分部求和得到两种界。[整数探针尾和的分部求和与兰道逆向证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369913243) · [第 3.1 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) · [冻结的切比雪夫界](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)
+
+`MODEL` 另一种读数汇总标准根胞下深度 $L$ 的全部地址。将格指数为 $I$ 的地址赋权 $I^{-t}$（$t\ge0$），把同层总权重记在标签 $4^L$ 上。相应级数及其收敛横坐标见《量子几何》§31.9.2.1。[整层地址模型与极点](https://github.com/the-omega-institute/trureturing-books/blob/08f647ea369126606999d9537ee114e706e131f8/books/quantum-geometry/zh/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md?plain=1#L308)
+
 ### 参考只能由 64 卦门制备时 {#ou-native-spin-reference}
 
 回到两圈对数钟的实验，下面将带号内积的参照进一步限定为由一枚双侧门制备。
