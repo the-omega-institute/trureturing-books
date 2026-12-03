@@ -364,7 +364,7 @@ $$
 R_{1,T}^*(\gamma)=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
 $$
 
-这保留首项，固定实际物理轴及有限 $\gamma$ 时的精确最优风险仍未确定。
+这保留首项；对固定实际物理轴，下节的[坐标参照轴精确等式](#ou-body-native-coordinate-reference-risk)还确定了所有充分大有限 $\gamma$ 的最优风险。
 
 **两次调用已能破坏精确 Haar 等式。** 考虑命题“上述单对最优风险对均匀 $T$ 仍恒等于 $s^2/2$”。取 $w=1/2$、$a=\sqrt3/2$、$u=(1,1,1)/\sqrt3$、$v=-u$，两提升都是 Hurwitz 半单位。参照轴的 $T$ 轨道由四个符号向量 $\eta\in\{\pm1\}^3$、$\eta_1\eta_2\eta_3=1$ 给出，各概率 $1/4$。写
 
@@ -419,6 +419,82 @@ D_{1,T}^*=2a^2+o(a^2).
 $$
 
 这比较同一实际路线、两个普通调用与不同隐藏原生标架律；$V_4$ 的较大首项包含边际轴信息，均匀 $T$ 则精确抹去单次调用的轴信息。
+
+## 原生坐标参照轴下的两调用风险 {#ou-body-native-coordinate-reference-risk}
+
+`MODEL / ARGUED` 固定已知单位轴 $u=-e_z$、$v=(X,Y,Z)$，令 $\kappa=-Z$。沿用[两次普通调用模型](#ou-body-shared-frame-ordinary-pair)的 $w,a\ge0$、$w^2+a^2=1$、等先验与访问约束；隐藏标架均匀取自 $T$，独立于假设及入块记忆，且无相关旁信息。允许预选任一定序、任意辅助系统、量子存储及保留全部结果的中间仪器。记最优风险为 $R_T^*$、最优输出半迹距为 $D_T^*=1-2R_T^*$，则精确有
+
+$$
+p=1-(w^2+a^2\kappa)^2,\qquad
+p\le D_T^*\le\min\{1,p+2wa^3|XY|\}.
+$$
+
+若满足充分条件 $\sqrt3\,a|XY|\le w(1+Z)$，则两种调用顺序各自精确满足
+
+$$
+D_T^*=D_H^*=p,\qquad R_T^*=R_H^*=\frac{(w^2-a^2Z)^2}{2}.
+$$
+
+该条件包含等号边界，对任意单位 $v$ 在 $0\le a\le1/2$ 全部成立，无须 $XY=0$。[矩附录中的完整证明](appendix-a-native-haar-moment-denominators.md#ou-native-coordinate-reference-exact-risk)给出显式 Choi 证书，并由纯化推导涵盖全部允许策略的上界。下面的区间不需要这一附加条件，在更大角度仍可使用。
+
+为推导此界，写 $R=D_sC^\ell$，其中三种循环与满足 $s_xs_ys_z=1$ 的四组符号独立均匀。置 $r=Ru,t=Rv$，并按 $(i,j,k)=(x,y,z),(y,z,x),(z,x,y)$ 登记循环。每个 $r=\epsilon e_i$（$\epsilon=\pm1$）的概率为 $1/6$。给定它，$s_i=-\epsilon$，其余两组符号等概率且 $s_js_k=-\epsilon$，故
+
+$$
+\begin{aligned}
+t_i&=\kappa\epsilon,\qquad t_j^2=X^2,\qquad t_k^2=Y^2,\\
+\mathbb E[t_j\mid r]&=\mathbb E[t_k\mid r]=0,\qquad
+\mathbb E[t_jt_k\mid r]=-\epsilon XY.
+\end{aligned}
+$$
+
+沿用 $\mathcal P_i=\mathcal P_{e_i}$、$\mathcal L_i=\mathcal L_{e_i}$，定义
+
+$$
+A_i=X^2\mathcal P_j+Y^2\mathcal P_k-(X^2+Y^2)\mathcal P_i,\qquad
+Q_{jk}(H)=\sigma_jH\sigma_k+\sigma_kH\sigma_j.
+$$
+
+展开 Pauli 共轭并使用上述条件矩，得到
+
+$$
+\begin{aligned}
+\mathbb E[\mathcal P_t-\mathcal P_r\mid r]&=A_i-\epsilon XYQ_{jk},\\
+\mathbb E[\mathcal L_t-\mathcal L_r\mid r]&=(\kappa-1)\epsilon\mathcal L_i.
+\end{aligned}
+$$
+
+先调用参照时，$\Delta_{\mathcal M}=\mathbb E[(\mathcal C_t-\mathcal C_r)\mathcal M\mathcal C_r]$。单调用平均相等，消去了 $\mathcal C_r$ 的恒等部分。代入 $\mathcal P_r=\mathcal P_i$、$\mathcal L_r=\epsilon\mathcal L_i$ 并平均 $\epsilon$，精确得
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}=\frac13\sum_i\bigl\{&
+a^4A_i\mathcal M\mathcal P_i-w^2a^2(1-\kappa)\mathcal L_i\mathcal M\mathcal L_i\\
+&-wa^3XYQ_{jk}\mathcal M\mathcal L_i\bigr\}.
+\end{aligned}
+$$
+
+另一三次项为 $wa^3\mathbb E[(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal P_r]$，因含单个 $\epsilon$ 而消失。先调用待测时，将各乘积中的左右算子交换，依次得到 $\mathcal P_i\mathcal M A_i$、$\mathcal L_i\mathcal M\mathcal L_i$、$\mathcal L_i\mathcal M Q_{jk}$，系数不变。
+
+由 $A_i=X^2(\mathcal P_j-\mathcal P_i)+Y^2(\mathcal P_k-\mathcal P_i)$，有 $\|A_i\|_\diamond\le2(1-\kappa^2)$。又 $Q_{jk}=\mathcal P_{(e_j+e_k)/\sqrt2}-\mathcal P_{(e_j-e_k)/\sqrt2}$，故 $\|Q_{jk}\|_\diamond\le2$；结合 $\|\mathcal L_i\|_\diamond\le2$ 及 $\|\mathcal M\|_\diamond=1$，两种顺序均满足
+
+$$
+\begin{aligned}
+\|\Delta_{\mathcal M}\|_\diamond
+&\le2a^4(1-\kappa^2)+4w^2a^2(1-\kappa)+4wa^3|XY|\\
+&=2p+4wa^3|XY|.
+\end{aligned}
+$$
+
+此界稳定于任意辅助输入；已知交换和全部仪器反馈均包含在固定的 CPTP 映射 $\mathcal M$ 中，因此它约束全部允许策略。逐标架单态比较给出下界 $p$，合起来证明所述区间。若 $XY=0$ 或 $wa=0$，便精确有 $D_T^*=p$、$R_T^*=R_H^*=(1-p)/2$，涵盖所有角度、$\kappa=\pm1$ 及模型端点。
+
+对[经典 RH 与 Cayley 校准的实际同报腰部分支](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)，[下节固定源安装的轴计算](#ou-body-native-equivalent-marginals)给出 $u=-e_z$、$X/g\to-\sqrt2/24$、$Y\to1$，其中 $g=\gamma^{-2}$；同一源分支有 $a=(\sqrt2/384)g^2+O(g^3)$。由上述风险区间及 Haar 精确值，
+
+$$
+0\le R_H^*(\gamma)-R_T^*(\gamma)\le wa^3|XY|
+=\left(\frac1{6\cdot384^3}+o(1)\right)\gamma^{-14}.
+$$
+
+这里 $w\to1$，系数为 $(\sqrt2/384)^3(\sqrt2/24)=1/(6\cdot384^3)$。这将此前 $O(a^3)=O(\gamma^{-12})$ 的风险差上界加强到 $O(\gamma^{-14})$。实际分支虽在充分大高度有 $XY\ne0$，但 $a\to0$，故由上述精确等式，所有充分大的源零点高度均有 $R_T^*=R_H^*$，在该范围内风险差精确为零；现有渐近余项不提供显式数值高度阈值。一般更大角度下，条件之外的精确最优值仍需另行判定。
 
 ## 相同边缘信道下的原生共享标架增益 {#ou-body-native-equivalent-marginals}
 
@@ -546,6 +622,95 @@ $$
 因此增益在源极限上也严格保留。具体地，若 $\liminf\|B\|_*=1$，由 $B$ 有界可取收敛子列；其极限的迹为 $-1$，核范数为 $1$，等号判据迫使它对称负半定，却与上式及 $B-B^{\mathsf T}=[A(u\times v)]_\times$ 矛盾。故 $\liminf D^*/a^2>2$，而均匀 $T$ 下 $D_T^*/a^2\to2$。这是固定安装下的一致严格首项增益，不主张有限高度最优性。各目标旋转的质量可分配到已有地址原像；依赖已知路线几何的精确实数权重是此模型的显式前提。若披露抽中的标架，以上隐藏边缘的论证便不适用。
 
 **与 TFT 的同一代数组件。** [已出版的三输入运算](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition) $XY^{-1}Z$ 在矩阵表示中是 $SU(2)$ 的 $XY^\dagger Z$、$SO(3)$ 的 $XY^{\mathsf T}Z$。对供应的旋子取 $X=I,Y=U_r,Z=V_t$；在当前 Pauli 约定下，相对旋子 $(s,z)$ 满足 $s=w^2+a^2\kappa$、$z=wa(t-r)+a^2(r\times t)$。依旋子到旋转的符号约定，探针为 $\pm2sz$；相同第一矩使其平均成为 $\pm2sa^2A(u\times v)$，正是上面保留的有向面积；反向乘积可改变叉积项符号，其模相同。这里仅使用供应值及共同共轭，不把该代数恒等式当成额外逆路线访问、实验实现或算法运行时间结论。
+
+## 原生标架概率的有限精度 {#ou-body-native-frame-probability-precision}
+
+`MODEL / ARGUED` 精确实数调权在有限概率算术下能容忍多大误差？在上述可预选确定块长的模型中，普通权重误差的充分尺度为 $\delta=o(\min\{ma,1\})$；若每条路线各自的一阶矩保持原值，则放宽为 $\delta=o(1)$。下面的原生实验检验这两个完整过程尺度，并把近似精度与精确边缘相等的算术条件分开。
+
+**逐假设的完整过程界。** 固定已知路线、理想标架律 $\mu$ 和近似律 $\nu$，令 $\delta=\operatorname{TV}(\mu,\nu)$、$\theta=\arcsin a$。两律均在两个假设下相同；每块开始前独立重抽一次，并独立于全部入块记忆。日程预选，$L_j\le2m$、$\sum_jL_j=N$，策略保留前节的辅助系统、全部仪器记录与反馈。原生门仍只供应共同共轭，普通路线调用另行供应。
+
+对同一策略，记第 $h$ 个假设下最终状态为 $\rho_h^\nu,\rho_h^\mu$，并记 $D_h=\frac12\|\rho_h^\nu-\rho_h^\mu\|_1$。在长 $L$ 的块中，把全部调用角换成 $t$，沿用 $T_{h,R}(t)$。零角块 $T_h(0)$ 与 $R$ 无关；由 $\|\nu-\mu\|_1=2\delta$、$\|T'_{h,R}(t)\|_\diamond\le2L$，
+
+$$
+\begin{aligned}
+\left\|\int T_{h,R}(\theta)\,d(\nu-\mu)(R)\right\|_\diamond
+&=\left\|\int[T_{h,R}(\theta)-T_h(0)]\,d(\nu-\mu)(R)\right\|_\diamond\\
+&\le4\delta L\theta,\qquad
+D_h\le\min\{1,2\delta N\theta\}.
+\end{aligned}
+$$
+
+后一式逐块替换平均信道并用收缩性得到，覆盖任意跨块量子记忆；任一固定末次测量的输出 TV 也满足同一界。若 $\mathbb E_\nu Ru=\mathbb E_\mu Ru$ 且 $\mathbb E_\nu Rv=\mathbb E_\mu Rv$，零点一阶导数的每项线性于相应路线轴，故其有符号积分为零。再减去 $\theta T'_{h,R}(0)$，由逐点 $\|T''_{h,R}(t)\|_\diamond\le4L^2$ 的积分余项得
+
+$$
+\begin{aligned}
+\|\overline T_h^\nu-\overline T_h^\mu\|_\diamond&\le4\delta L^2\theta^2,\\
+D_h&\le\min\left\{1,2\delta\theta^2\sum_jL_j^2\right\}
+\le\min\{1,2\delta\theta^2\min(2mN,N^2)\}.
+\end{aligned}
+$$
+
+等先验风险是两个事件概率的平均，故同一界也控制风险的绝对变化；对共同允许的全部策略及预选日程取下确界，仍控制 $|R_\nu^*(N,m)-R_\mu^*(N,m)|$。在 $N=O(\max\{a^{-1},(ma^2)^{-1}\})$ 上，分别代入得到开头的两个充分条件，一致于 $m\ge1$。它们比较同一假设在两律下的完整过程。
+
+较弱条件 $\mathbb E_\nu Ru=\mathbb E_\nu Rv$ 只匹配近似律内部的两路线均值。若理想律具有相等边缘，且每次调用独立刷新，则信道多项式给出
+
+$$
+\overline{\mathcal C}_v^\nu-\overline{\mathcal C}_u^\nu
+=a^2\int(\mathcal P_{Rv}-\mathcal P_{Ru})\,d(\nu-\mu)(R),\qquad
+\|\overline{\mathcal C}_v^\nu-\overline{\mathcal C}_u^\nu\|_\diamond\le4\delta a^2.
+$$
+
+因此任意 $N$ 次独立新标架调用的两标签输出半迹距至多 $\min\{1,2N\delta a^2\}$。这是路线泄漏界；它不保证逐假设接近理想过程，也不覆盖长共享块。对 $0<a<1$，精确单调用相等还需前节的第二矩相等。
+
+**普通误差尺度的原生见证。** 取 $\mu$ 为均匀 $T$、$\nu=(1-q)\mu+q\delta_I$，则 $\delta=11q/12$。取 $u=-e_z$、$v=e_y$，或实际分支的 $u=-e_z,v\to e_y$，并选单位 $b_0\perp u,v$。只选待测调用，在 $N$ 个独立刷新的单调用块间复用同一比特，这是允许的确定日程。均匀 $T$ 的 Bloch 信道为 $\lambda I$，$\lambda=1-4a^2/3$；近似律在路线轴 $n$ 下为 $(1-q)\lambda I+q\operatorname{Rot}_n(\pm2\theta)$。取共同相位约定，在 $n^\perp$ 上的复本征值及两路线的输出半迹距为
+
+$$
+z=(1-q)\lambda+qe^{2\mathrm i\theta},\qquad
+D_\nu^{\rm route}=|z|^N|\sin(N\arg z)|\sqrt{\frac{1-\kappa}{2}}.
+$$
+
+确切地，两 Bloch 输出为 $|z|^N[\cos(N\arg z)b_0\pm\sin(N\arg z)n\times b_0]$；相减后取长度的一半即上式，反相位约定只共轭 $z$。令 $B=\max\{a^{-1},(ma^2)^{-1}\}$、$N=\lfloor cB\rfloor$、$q=d\min\{ma,1\}$，其中固定 $0<c,d\le1/4$。一致于 $q$，$\arg z=2qa(1+O(a^2))$，故 $N\arg z\to2cd$；又 $|z|\ge\operatorname{Re}z\ge1-2a^2$、$Na^2\le c$。于是当 $\kappa\to0$ 时
+
+$$
+\liminf_{a\downarrow0}D_\nu^{\rm route}
+\ge e^{-2c}\sin(2cd)/\sqrt2>0.
+$$
+
+理想律在此新鲜调用日程下的两标签过程相同。取达到路线半迹距的测量，再用 TV 三角不等式，得到 $\max_hD_h\ge D_\nu^{\rm route}/2$。因此 $\delta\asymp\min\{ma,1\}$ 已可造成不消失的完整过程差异，检验了普通误差充分尺度的锐性。
+
+**保持两个原始均值的见证。** 改取 $\nu=(1-q)\mu+q\operatorname{Unif}(V_4)$，$0<q\le1/2$。此时 $\delta=2q/3$，且两律均有 $\mathbb ER=0$。取 $k=\min\{m,\lfloor1/a\rfloor\}$、$J=\lceil c/(k^2a^2)\rceil$。每个新块重置输入为 $+z$，连续调用待测 $k$ 次后测 $z$；总调用数 $Jk\asymp_c B$，块长不超过 $2m$。令 $s^2=\sin^2(k\theta)$；对 $u=\pm e_z,v=e_y$，近似律的负号概率为
+
+$$
+p_0=\tfrac23(1-q)s^2,\qquad p_1=(\tfrac23+\tfrac q3)s^2.
+$$
+
+这是因为均匀 $T$ 给每根坐标轴质量 $1/3$，而 $V_4$ 保持 $z$ 轴、把 $y$ 轴留在其垂直面。实际 $u=-e_z$ 时同理有 $p_1-p_0=q(1-v_z^2)s^2$，且 $v_z\to0$。理想律下两概率均为 $2s^2/3$。对事件“全部 $J$ 次测量为正”，均值定理给出某个 $\xi\in[p_0,p_1]$ 使
+
+$$
+(1-p_0)^J-(1-p_1)^J
+=J(p_1-p_0)(1-\xi)^{J-1}=\Omega_c(q).
+$$
+
+为核对一致常数，$k\theta\le1+O(a^2)$，故 $s^2\asymp k^2a^2$、$Js^2\asymp_c1$；又 $p_1\le5/6$、$Jp_1=O_c(1)$，所以 $(1-p_1)^{J-1}\ge\exp(-6Jp_1)$ 有正下界。三角不等式再次给出 $\max_hD_h=\Omega_c(q)$。此例证明保持原始均值后的 $O(\delta)$ 完整过程尺度也为锐阶；两个见证都不声称全局优化 Bayes 风险差具有相同下界。
+
+**有限概率算术与精确相等。** 将十二个目标概率乘 $2^b$、逐项向下取整，再把缺少的计数依小数余数从大到小补齐，得到总和为 $2^b$ 的非负整数计数。每项概率误差至多 $2^{-b}$，故 TV 至多 $6\cdot2^{-b}$，且用 $b$ 个公平比特即可精确抽取所得律。在已有 RH 标定 $a\asymp\gamma^{-4}$ 上，完整过程误差消失的充分精度为
+
+$$
+2^{-b}=o(\min\{m\gamma^{-4},1\});\qquad
+m=1:\quad b-4\log_2\gamma\longrightarrow+\infty.
+$$
+
+这是最坏预算的充分位精度，不是每个实例的必要位数；普通舍入也不自动保均值。精确角度与路线供应仍是独立前提。
+
+有界公平比特还存在精确实现障碍。固定 $u=-e_z$、不平行的 $v$ 与 $0<a<1$。记 $\beta_k=\sum_s p(D_sC^k)$，并令非零实零和向量 $d_i=u_i^2-v_i^2$。由前节的对角第二矩公式，边缘相等迫使 $\sum_k\beta_kd_{i+k}=0$（下标模三）。取 $\omega=e^{2\pi\mathrm i/3}$；非零实零和三元组满足 $\sum_i d_i\omega^i\ne0$，因为该和为零时实、虚部分迫使三个坐标相等，零和又使其全零。循环 Fourier 变换因此迫使 $\sum_k\beta_k\omega^k=0$，即 $\beta_0=\beta_1=\beta_2=1/3$。固定或最多 $b$ 个公平比特的每项概率均为二进有理数，三个移位类的质量不可能为 $1/3$。这不妨碍用拒绝采样精确生成均匀三元选择，从而精确抽取均匀 $T$。
+
+最后，精确有理权重与有限二进位应区分。把前节法向量改记为 $\mathcal N=(u-v)\times(\phi(u)-\phi(v))$，以区别调用数 $N$。在实际分支 $\mathcal N\ne0$、$\mathcal N\cdot(u\times v)\ne0$ 时，存在精确边缘相等且严格提高两调用首项的有理律，当且仅当 $\mathbb R\mathcal N$ 含非零有理向量。证明如下：上述移位质量及四符号的特征标反演给出
+
+$$
+p(D_sC^k)=\frac{1/3+\sum_i s_i A_{i,i+k}}4,\qquad A=\mathbb ER.
+$$
+
+第一矩与非对角第二矩相等分别要求 $A(u-v)=0$、$A(\phi(u)-\phi(v))=0$，所以 $A$ 的每行均平行于 $\mathcal N$。有理概率使 $A$ 有理；严格增益又要求 $A(u\times v)\ne0$，故必有非零有理行。反之，将该直线上的一个非零有理行缩小到绝对坐标均小于 $1/3$，作为 $A$ 的唯一非零行；反演式给出正有理概率，两个矩条件成立，且 $A(u\times v)\ne0$。实际 $\mathcal N$ 是否射影有理仍未知；这项精确算术条件与前面的近似精度界各自独立。
 
 ## 弱支轴向零点的长墙过渡 {#ou-body-intrinsic-tip-unequal-wall}
 

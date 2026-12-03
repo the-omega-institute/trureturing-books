@@ -20,6 +20,18 @@ $$
 
 使用 Python 3.10 或更高版本，在书库根目录运行 `python3 books/omega-unification/replay/native-fixed-suffix-traces.py` 即可用整数重建 288 行读数。程序把含零号设置的其余六项分为两个三元组，对 39,711 个首组三元组逐一检验是否存在能区分全部算子的搭配。
 
+<a id="measurement-arc-seven-observer-selected-native-suffixes"></a>
+
+**观察者保留上一读数，再决定接上哪个卦门，最坏情况下能节省几次实验？** `MODEL` 采用[原生算子的后缀实迹表](#measurement-arc-eight-suffixes-distinguish-native-operators)。未知的 288 个算子之一在各次重制中保持固定。每次重新制备，接上一个选定后缀，读取一个精确整数。观察者只用已经读到的值来决定下一设置。设置数按完整的实迹实验计，每个实迹仍需要其基准输入。
+
+`ARGUED` 七次足够。第一步使用序号零。此后，对于每个后缀，把当前候选按其读数分组并将各组大小从大到小排列。只考虑能分出至少两组的后缀。选这列组大小字典序最小的后缀，平局取序号最小者。按实际读数保留对应组，直到候选唯一。
+
+`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 直接用前面的整数表执行，深度 $1,2,3,4,5,6,7$ 的叶子数依次为 $2,0,30,64,116,60,16$。这合计覆盖全部 288 个算子。在均匀先验下该策略的平均实验数是 $1400/288=175/36$。
+
+下界可用同一张表递推。以 $F(S,d)$ 表示在剩余 $d$ 次内能否区分候选集 $S$。单元素集为真，$d=0$ 且至少有两个候选时为假。其余情形，逐列检查是否存在某个后缀，使该列分成至少两个非空子集，且每个子集的 $F(\cdot,d-1)$ 都为真。每列至多七个整数值，可直接删去 $|S|>7^d$ 的状态。用候选行的位集记忆化即可复算。首列由符号翻转对称性可固定为零。
+
+`CERT` 运行[整数复算程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-adaptive-suffix-traces.py)，可复核下列有限计数。 在此首列上，读数 $-4,-2,-1,0,1,2,4$ 的组大小为 $1,16,64,126,64,16,1$。给各组再用五次实验，其递推值依次为真、真、真、假、真、真、真。首读为零的分支已排除总深度六。因此观察者按读数选门的最优最坏成本为七次，比全部预设后缀少一次。
+
 <a id="measurement-arc-native-suffix-trace-error-distance"></a>
 
 **读错或漏掉几项，观察者还能唯一恢复输运算子？** `ARGUED` 在[固定后缀实验](#measurement-arc-eight-suffixes-distinguish-native-operators)中，对同一算子独立制备，依次读完全部 64 个后缀。把 288 行整数读数视作码字。两个码字的汉明距离是同一设置给出不同读数的项数。为复算，按前文分式生成所有行，对每个无序行对 $(a,b)$ 累加 $\sum_{j=0}^{63}\mathbf1_{a_j\ne b_j}$。在 $41\,328$ 个行对中最小距离为 $20$，有 $1\,152$ 对达到。一个可直接核查的最近对为 $T(1,-t),T(i,-t)$，其中 $t=(1+i+j+k)/2$。左侧因子在四种左三爻上不同，右侧因子在五种右三爻上非零，乘积有 $4\cdot5=20$ 项不同。
@@ -135,6 +147,32 @@ $$
 
 完整对角盒距恰在 $Z\le(M+\kappa S_+)/\sqrt2$ 时等于平面值。若轴向约束不满足，紧致性给出严格较大的完整盒距。取 $\alpha=3\pi/8$、$t=\arctan(7/20)$，平面值、测地线值及平衡见证的轴向值分别落在 $(0.6081,0.6082)$、$(0.6104,0.6105)$、$(0.6376,0.6377)$。代入 $\sin t=7/\sqrt{449}$ 与 $\cos t=20/\sqrt{449}$ 并区间包住各根式即可核对。当方位角最优平面值至少为一，含 $i$ 轴的完整标架最优值等于它，因为上面每对固定第一轴向旋子的见证，其轴向坐标绝对值均至多为一。这覆盖所有单点端 $t=\alpha$，此时 $M\ge1$。
 
+### 用四条材料线从两条等时路线读回零点高度 {#ou-native-material-lines-height}
+
+把一副四面体标线沿圆三维球面的直接弧与正交两折各搬运一次。两路等时，取相同的物理初始装架，终端只报所选体对角线的无序集合。几何协议给出相对输运角 $\Phi=2\arctan(n^{-2})$，其中 $n=2\gamma$，$\gamma$ 是用于制备的实际零点纵标。不同体对角线的射影夹角为 $\alpha=\arccos(1/3)$。若 $\Phi<\alpha/2$，原线到自身转像的角不超过 $\Phi$，换线则至少有一对相距 $\alpha-\Phi$，所以端点记录可唯一匹配。一条标线可以恰落在旋转轴上。两条线就能在每种共同装架上辨别这两路，三条则达到四条线相同的最坏角差保证。[逐线角差、最优装架与实际精度](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366839919)
+
+对匹配后的四个偏转角 $\delta_i$，记 $s=(3\sum_i\sin^2(\delta_i/2)/8)^{1/2}$。取单位旋转轴 $m$ 与单位标线 $v_i$。每一项的半角平方为 $\sin^2(\Phi/2)(1-(m\cdot v_i)^2)$。四条体对角线满足 $\sum_i v_iv_i^\top=4I/3$；原生旋转平均的轴向二阶矩也由[冻结的四面体标定定理](lean:D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law)给出。于是 $s=(1+16\gamma^4)^{-1/2}$，可精确读回 $\gamma=(s^{-2}-1)^{1/4}/2$。这一步同时消去了装架和线名。若只保留三条线各自的偏转大小，不同连续高度却可在两种装架下给出完全相同的三个值。[三线反例与四线反演](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366919610)
+
+这里线性误差放大的量可以计算。每条线在每个终端若有角误差 $\epsilon$，且 $2\Phi+4\epsilon<\alpha$，则 $s$ 的误差至多 $\sqrt{3/2}\,\epsilon$。高窗 $[T,2T]$ 中的高度误差为 $O(T^3\epsilon)$，其中假定 $\epsilon=o(T^{-2})$。因此 $\epsilon=o(1/(T^3\log T))$ 足以让按实际零点样本恢复的相位保留固定频率的 Landau 素数项。第 6709、6710 个正零点的前向输运经打乱线名后再反演，给出的高度区间在每端 $10^{-16}$ 弧度的角误差下仍分开。[有限高度的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366919610)
+
+`MODEL` 只保留同三条材料线匹配后的 $q_i=\sin^2(\delta_i/2)$。单份未知高度的读数容许装架未知。配对实验则把上面两个实际零点各制备一次，两次都从同一副物理初始装架出发。
+
+`ARGUED` 允许分别装架时，取 $(1,-1,-1),(-1,1,-1),(1,1,1)$ 所在的三条线。令装架坐标中的轴沿 $(1,1,u)$，三项便为 $t(H(u),H(u),K(u))$，其中 $t=(1+16\gamma^4)^{-1}$，$H(u)=2(3+u^2)/(3(2+u^2))$，$K(u)=2(u-1)^2/(3(2+u^2))$。取 $v=(3-u)/(1+u)$，则 $K(v)/H(v)=K(u)/H(u)$，而 $H(v)/H(u)$ 在 $u\in[0,1]$ 的两端分别为 $8/11$ 和 $1$。`CERT` 按高度递增记这对零点的纵标为 $\gamma_1,\gamma_2$，Arb 区间给出 $8/11<t_2/t_1<1$。由介值定理，低档取 $v$、高档取 $u$ 可使三项读数逐项完全相同。
+
+`ARGUED` 共用起始装架时，令 $h$ 为遗漏的第四条线在起点的单位方向。沿直接弧拉回相对输运轴，得 $b_j=(0,-\sin a_j,\cos a_j)$，其中 $a_j=2\arctan(1/(2\gamma_j))$。四线外积之和为 $4I/3$，因此三线之和为 $S_j=\sum_{i=1}^3\sin^2(\delta_{j,i}/2)=t_j[5/3+(b_j\cdot h)^2]$。记 $d=t_1-t_2$ 和 $D=|a_1-a_2|$。对应二次型在两轴张成的平面上的迹为 $d$，行列式为 $-t_1t_2\sin^2 D$。其最小特征值给出共同装架下的最小差。[相对输运与物理起始装架](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7364641562)
+
+$$
+\min_{\|h\|=1}(S_1-S_2)=\frac{5d}{3}+\frac{d-\sqrt{d^2+4t_1t_2\sin^2 D}}{2}.
+$$
+
+`ARGUED` 若每条线在每个端点的角误差至多 $\epsilon$，且匹配仍唯一，则每项的半角正弦误差至多 $\epsilon$。两份记录的和差误差至多 $6(\sqrt{t_1}+\sqrt{t_2})\epsilon+6\epsilon^2$。`CERT` 对这对实际零点，最小差大于 $9.312\times10^{-22}$。取 $\epsilon=10^{-14}$ 弧度，匹配仍唯一，误差界小于 $6.114\times10^{-22}$。因此同架配对中，三线和较大的记录对应较低的零点。单份装架未知的三线读数仍有上述歧义。[同架配对与换装重合的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367075895)
+
+`MODEL` 若仪器只报三线总和 $S$，则固定同一副未知装架，先量已知纵标的参考零点，再量一个纵标未知的目标。每次都沿用上述两路输运协议。上面的同架配对比较两个已制备的高度。这里要由已知参考与一份未知目标报告读回绝对高度。
+
+`ARGUED` 沿用 $t=(1+n^4)^{-1}$ 和 $b=(0,-\sin a,\cos a)$，其中 $a=2\arctan(1/n)$。归一化总和 $F=S/t$ 满足 $F-5/3=(b\cdot h)^2$，它是 $1,\cos(2a),\sin(2a)$ 的线性组合。前三个正零点的已知纵标给出圆上三个不同的点，任一条直线至多经过其中两点，所以三份参考总和唯一确定三个系数。由于 $F\ge5/3$、$|\partial_a F|\le1$，且 $|a'|\le1/n$、$-t'/t\ge2/n$，对 $n\ge1$ 有 $-S'(n)\ge7t/(3n)>0$。精确标定后的总和在参考区间之外也能唯一读回目标高度。[三参考标定与单调性](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367140558)
+
+`ARGUED / CERT` 只用前两个参考时，取 $u,v$ 为对应两根参考轴在 $yz$ 平面内同向旋转四分之一圈所得的单位向量。两种可行装架的遗漏线分别取平面投影 $c(u-v)$、$c(u+v)$。每种装架从参考到目标始终固定。与任一参考轴的内积平方相同。令第 6709、6710 个正零点的目标总和相等，所得关于 $c^2$ 的线性方程有正解，所以两份目标报告也精确相同。Arb 区间复算给出 $0.00268346<c^2<0.00268348$，两投影的平方长度均小于 $0.011$，可补足为单位向量。第三参考的总和相差约 $4.0\times10^{-13}$，能区分这两种装架。`OPEN` 由同一物理联络推出这种标定和素数测量窗口还需动力学依据。[两参考歧义与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367140558)
+
 ### 两条同钟路径的 Cayley 半径校准 {#ou-fiber-native-cayley-angle-calibration}
 
 同钟 S 弧与外半圆的比较中，所选霍普夫联络给出的端点相对相位是 $e^{-\mathrm{i}\pi R^2/(1+R^2)}$。对 Cayley 校准 $R=|(\rho-1)/\rho|$，经典 RH 输入给出 $R=1$，横向报告因而看到半转。若校准半径可取遍整个区间 $|\log R|\le\eta$，则球心可沿旋转轴移动，带符号角移取遍 $[-\varepsilon,\varepsilon]$，其中 $\varepsilon=\pi\tanh\eta$。报告转角是旋量相位的两倍，且 $(R^2-1)/(1+R^2)=\tanh(\log R)$，因此互反半径给出等幅反向角移。[同钟路径及端点相位](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
@@ -170,13 +208,21 @@ $$
 
 `ARGUED` 最小所需旋子分母为 $7$。取 $g=(3i+6j+2k)/7$。它绕单位轴 $(3,6,2)/7$ 旋转半周，这一轴与 $p+w$ 同向，故把 $p$ 精确送到 $w$。另一方面，分母为 $d$ 的有理单位旋子，其共轭旋转矩阵各项分母都整除 $d^2$。从 $p$ 出发得到的方向分母必整除 $3d^2$。由于 $w$ 的最小公分母是 $147=3\cdot7^2$，可知 $7\mid d$。
 
-若装置只能从标准轴 $i$ 经过有理单位旋子制备 $g i\bar g$，则上述两点都无法制出。写 $g=a+bi+cj+dk$，所得方向第一坐标 $x$ 满足 $(1+x)/2=a^2+b^2$。两点对应的数分别为 $5/6$ 与 $169/294$，其中素数三的赋值都是 $-1$。有理平方和的非零值在三处有偶赋值，因为对分子清除公共三因子后，两整数的平方和模三非零，而分母本身是平方。由此可见，一旦提供初始方向 $p$，一次分母七的半转就足以切换中转制备。该操作只施加在中转方向上；固定两个有序正交端点的整体系适当旋转还会固定其叉积，因此只能是恒等变换。[有理 Hopf 轨道判据](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
+若装置只能从标准轴 $i$ 经过有理单位旋子制备 $g i\bar g$，则上述两点都无法制出。写 $g=a+bi+cj+dk$，所得方向第一坐标 $x$ 满足 $(1+x)/2=a^2+b^2$。两点对应的数分别为 $5/6$ 与 $169/294$，其中素数三的赋值都是 $-1$。有理平方和的非零值在三处有偶赋值，因为对分子清除公共三因子后，两整数的平方和模三非零，而分母本身是平方。由此可见，一旦提供初始方向 $p$，一次分母七的半转就足以切换中转制备。该操作只施加在中转方向上；固定两个有序正交端点的整体系适当旋转还会固定其叉积，因此只能是恒等变换。[有理 Hopf 轨道判据](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits) 两项 Hopf 读数共用有理升元的判据见[克莱因回路校准](appendix-g-klein-octant-loop-calibration.md#ou-klein-hopf-octant-lift)。
 
 ## 从八分体的钟份额到三转区间重构
 
 <a id="mirror-arc-eight-octant-clock-metric"></a>
 
 **静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？** `MODEL` 在同一事件固定实验室坐标和空间轴的标尺。将《量子几何》§30.7 三个正交切割的八个符号用于速度标定：取 $v=s\epsilon$，其中 $\epsilon_i=\pm1$、$s>0$ 已知。另测静止钟。设局部固有时率平方来自洛伦兹度规，写为 $F(v)=(d\tau/dt)^2=A+2b\cdot v-v^\mathsf T C v$，其中 $A>0$、$C$ 对称正定。所有探测速率都取在类时域内，正的实测速率 $d\tau/dt$ 平方后给出 $F$。这个假设给出了钟的物理意义。[§30.7 八分球切割](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
+
+::: {.theorem #thm-ou-octant-clock-kernel title="八方向平方钟率的不可见扰动" lean="D5/S3/Observer/Tomography/OctantClockKernel.octant_clock_kernel_and_two_axis_recovery"}
+在固定坐标中，设两个平方钟率之差为 $\Delta F(v)=a+2b\cdot v-v^{\mathsf T}Cv$，其中 $a\in\mathbb R$，$b\in\mathbb R^3$，$C$ 是实对称三阶矩阵。取 $s\ne0$。静止及八个速度 $v=s(\pm1,\pm1,\pm1)$ 处的读数全为零，当且仅当 $a=0$、$b=0$，且 $C$ 为迹零对角矩阵。在这九个读数之外再要求 $\Delta F(se_1)=\Delta F(se_2)=0$，当且仅当全部十个系数为零。
+:::
+
+::: proof
+静止读数给出 $a$。对八个角点的读数分别按单个符号及两个符号的乘积加权求和，可依次分离 $b$ 的三个分量和 $C$ 的三个非对角元。无权和确定迹。反过来，角点的三个坐标平方都等于 $s^2$，于是迹零对角扰动在每个角点都给出零。此时两条坐标轴的读数分别为 $-s^2 C_{11}$ 和 $-s^2 C_{22}$。由 $s\ne0$ 和迹零可知，两者同时为零恰好使整个对角线消失。完整证明由 Lean 内核检查。
+:::
 
 `ARGUED` 将八个 $F(s\epsilon)$ 作等权符号平均。常数项为 $A-s^2\operatorname{tr}C$；乘 $\epsilon_i$ 后的平均为 $2s b_i$；乘 $\epsilon_i\epsilon_j$（$i\ne j$）后的平均为 $-2s^2 C_{ij}$。乘三符号积后的平均为零，可作一致性检查。静止钟给出 $A$，故尚不可见的恰是对角、迹为零的二维扰动。再测 $v=s e_1,s e_2$ 便得到 $C_{ii}=(A+2s b_i-F(s e_i))/s^2$（$i=1,2$），第三项由迹确定。任一额外的固定速度只对这两个自由度给出一个线性条件；在空间矩阵 $C$ 正定的开集内仍可作小的非零扰动而保持全部已测读数。因此在两个额外选定的速度上测钟率，是恢复局部度规所需的最少补测。
 

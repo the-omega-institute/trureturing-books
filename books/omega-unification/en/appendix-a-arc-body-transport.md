@@ -1,6 +1,6 @@
 # G.10 Boundary Transport and Clocks on the Minimal Arc Body
 
-The boundary of the minimal arc body and the round $S^3$ reference model give two kinds of transport. We first compute the boundary connection and its normal clock, then use round tangent frames to compare direct and folded arcs.
+The boundary of the minimal arc body and the round $S^3$ reference model give two kinds of transport. We compute the boundary connection and its normal clock, then compare direct and folded arcs and the raw-time path limit of shrinking rotors retaining all native addresses. The latter gives a round diffusion with a strict principal-tensor gap from the actual body.
 
 ## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy-transport}
 
@@ -14,17 +14,7 @@ To compare shortest routes in the actual metric, take the rational rays $A=[101+
 
 Their $(u,\varphi)$ coordinates are $(-a,0),(0,0),(0,b)$ with $a=\arctan(1/201)/\sqrt2$ and $b=2\arctan(1/100)$. The folded route $F=A\to B\to C$ consists of a meridian geodesic followed by a waist latitude geodesic ($f'(0)=0$) and has a right join. Its length $a+f(0)b$ is below $1/100$. Every competing path of at most this length stays in $|u|<1/50$, where $f>1/6$ and $|f'|/f<1/5$ by the elementary sine and cosine bounds. A shortest path exists by constant-speed compactness on this regular band. In the full angular sphere, replacing any angular path with longer total angular variation than $b$ by the short great-circle arc at the same fractions of its angular arclength strictly shortens the path. Thus a shortest route lies in the indicated section.
 
-Parametrize it with constant speed $L\le L_F$ on $[0,1]$. Its geodesic equation gives $|u''|\le L^2|f'|/f<L^2/5$. Its mean $u'$ is $a>1/1000$, so $u'>0$ everywhere. Clairaut's constant $p=f^2 d\varphi/d\ell$ is then in $(0,f(-a))$, since the angular displacement is positive. The equation
-
-$$
- b=\int_{-a}^{0}\frac{p}{f(u)\sqrt{f(u)^2-p^2}}\,du
-$$
-
-is strictly increasing in $p$ in this range and thus gives uniqueness of the shortest path $D$. Its angular graph satisfies $u_{\varphi\varphi}=ff'+2(f'/f)u_\varphi^2>0$, so it lies below the chord $-a(1-\varphi/b)$. The body connection has zero integral along both legs of $F$. The loop $F$ followed by reversed $D$ has positive angle $J=\int_0^b f'(u(\varphi))d\varphi$. The bounds $f'\ge-u$ and $f'\le f'(-a)=1/\sqrt{40402}$ in this band give
-
-$$
-0<ab/2\le J\le b/\sqrt{40402}<1/10000.
-$$
+Parametrize it with constant speed $L\le L_F$ on $[0,1]$. Its geodesic equation gives $|u''|\le L^2|f'|/f<L^2/5$. Its mean $u'$ is $a>1/1000$, so $u'>0$ everywhere. Clairaut's constant $p=f^2 d\varphi/d\ell$ is then in $(0,f(-a))$, since the angular displacement is positive. The equation $b=\int_{-a}^{0}\frac{p}{f(u)\sqrt{f(u)^2-p^2}}\,du$ is strictly increasing in $p$ in this range and thus gives uniqueness of the shortest path $D$. Its angular graph satisfies $u_{\varphi\varphi}=ff'+2(f'/f)u_\varphi^2>0$, so it lies below the chord $-a(1-\varphi/b)$. The body connection has zero integral along both legs of $F$. The loop $F$ followed by reversed $D$ has positive angle $J=\int_0^b f'(u(\varphi))d\varphi$. The bounds $f'\ge-u$ and $f'\le f'(-a)=1/\sqrt{40402}$ in this band give $0<ab/2\le J\le b/\sqrt{40402}<1/10000$.
 
 The signed analyzer above gives zero for direct followed by its own reverse and $\sin J$ for folded followed by reverse direct, with the same scores after past–future reflection. A deterministic closed score error below $\sin J/2$ is necessary and sufficient for disjoint report intervals. The shortest route has strictly less length, because a right corner at a regular point cannot minimize length. On the same registered curves the round loop integrand is $\cos(\pi/4+\sqrt2u)-1/\sqrt2$, strictly between zero and $f'(u)/\sqrt2$ for $-a\le u<0$. Its angle and spin half-angle differ from the body transports. These exact right-join routes and the reflection-invariant analyzer thus distinguish the geometric transport law on the actual arc boundary. The endpoint heap has chain-independent endpoint transports, so its closed comparison would be the identity. A joint registration of the actual metric parallel transport and the endpoint equivalence must account for this nontrivial holonomy.
 
@@ -42,11 +32,7 @@ $$
 
 When $N=P$ this is the identity. Otherwise in the orthonormal plane basis $N,(P-cN)/\sqrt{1-c^2}$ it is the rotation matrix with cosine $c$ and positive sine $\sqrt{1-c^2}$, and fixes the common perpendicular. This follows from $BN=\sqrt{1-c^2}\,e$, $Be=-\sqrt{1-c^2}\,N$, and $1-(1-c^2)/(1+c)=c$. Thus $C\in SO(k+1)$ maps $N$ to $P$ and exactly maps the registered tangent hyperplanes. With cleared normals $n=\sqrt2N,p=\sqrt2P$ its entries are rational, since $B=(pn^T-np^T)/2$ and $c=n\cdot p/2$. Reversal gives $C(N,P)=C(P,N)^{-1}$ and actual simultaneous reflection gives $C(SP,SN)=S C(P,N)S^T$. Composing the steps in path order gives exact finite rational tangent isometries with these reflection and reversal laws.
 
-For a $C^2$ normal path $N(t)$ of a body path, the ambient equation $Q'=A Q$, $Q(0)=I$, where $A=N'N^T-N(N')^T$, transports its normal by $AN=N'$ and its tangent vectors by $A V=-N(N'\cdot V)$. Therefore the induced tangent connection is exactly Levi-Civita, since the tangent component of the ambient derivative vanishes. The solution is special orthogonal. Let $\|N'\|\le M_1$, $\|N''\|\le M_2$. Then $\|A\|\le2M_1$, $\|A'\|\le2M_2$ in operator norm. On a step of length $\Delta$ with $M_1\Delta\le1$, Taylor's formula gives $\|B-\Delta A(t)\|\le M_2\Delta^2$, $\|B\|\le2M_1\Delta$, and $c\ge1/2$. Therefore $\|C-I-\Delta A(t)\|\le(M_2+4M_1^2)\Delta^2$. The exact step solution $E$ satisfies $\|E(s)-I\|\le2M_1s$ by orthogonality and the differential equation. Integration gives $\|E(\Delta)-I-\Delta A(t)\|\le(M_2+2M_1^2)\Delta^2$. Telescoping products of orthogonal factors proves the global error bound on a time interval of length $T$ with partition mesh $\epsilon$,
-
-$$
-\|C_{\rm path}-Q(T)\|\le (2M_2+6M_1^2)T\epsilon.
-$$
+For a $C^2$ normal path $N(t)$ of a body path, the ambient equation $Q'=A Q$, $Q(0)=I$, where $A=N'N^T-N(N')^T$, transports its normal by $AN=N'$ and its tangent vectors by $A V=-N(N'\cdot V)$. Therefore the induced tangent connection is exactly Levi-Civita, since the tangent component of the ambient derivative vanishes. The solution is special orthogonal. Let $\|N'\|\le M_1$, $\|N''\|\le M_2$. Then $\|A\|\le2M_1$, $\|A'\|\le2M_2$ in operator norm. On a step of length $\Delta$ with $M_1\Delta\le1$, Taylor's formula gives $\|B-\Delta A(t)\|\le M_2\Delta^2$, $\|B\|\le2M_1\Delta$, and $c\ge1/2$. Therefore $\|C-I-\Delta A(t)\|\le(M_2+4M_1^2)\Delta^2$. The exact step solution $E$ satisfies $\|E(s)-I\|\le2M_1s$ by orthogonality and the differential equation. Integration gives $\|E(\Delta)-I-\Delta A(t)\|\le(M_2+2M_1^2)\Delta^2$. Telescoping products of orthogonal factors proves the global error bound on a time interval of length $T$ with partition mesh $\epsilon$: $\|C_{\rm path}-Q(T)\|\le(2M_2+6M_1^2)T\epsilon$.
 
 For piecewise smooth paths sum the estimates on each smooth portion. Rational piecewise-linear chart paths have rational sampled cleared normals. For arbitrary smooth paths approximate the finitely many samples by rational chart vertices with normal error $o(\epsilon)$ on uniform partitions. When adjacent normal dots are bounded below by $1/2$, the displayed rational matrix formula is uniformly Lipschitz in both unit normals, so the accumulated perturbation also tends to zero. The formula is independent of the angular chart and preserves the tangent registration at each rational vertex, including when adjacent samples cross a chart boundary.
 
@@ -105,16 +91,7 @@ For the same input $E$ one can also compute the best approximation error. The 64
 
 `MODEL` Retain all 64 native addresses with their multiplicities and replace the preceding extra gate by its rational half-step $E(q)=(2+i)q(2-i)/5$; that preceding gate will be realized by $E^2$. Write $H$ for the Hurwitz group and $G=(H\times H)/\{\pm(1,1)\}$ for its faithful bilateral action. Put $\mathcal A_{65}=\mathcal A_{64}\cup\{E\}$ and $\mathcal A_{66}=\mathcal A_{65}\cup\{E^{-1}\}$, adding each new address once. Begin with the signed real unit sphere $S^3$; the rational unit sphere $Q=S^3\cap\mathbb Q^4$ is an invariant subset. Each instruction still requires $0<u_a(q)=q\cdot aq<1$ and takes its actual duration $\tau_a(q)=-\log u_a(q)$. What follows is an `ARGUED` deduction within this explicit extension of the model.
 
-Direct expansion gives
-
-$$
-\begin{aligned}
-E(a+bi+cj+dk)&=a+bi+\frac{3c-4d}{5}j+\frac{4c+3d}{5}k,\\
-E^{-1}(a+bi+cj+dk)&=a+bi+\frac{3c+4d}{5}j+\frac{-4c+3d}{5}k.
-\end{aligned}
-$$
-
-Both overlaps are $1-2(c^2+d^2)/5\in[3/5,1]$. The guard excludes exactly their fixed circle $F=S^3\cap\operatorname{span}\{1,i\}$; every other application is strictly acute and takes at most $\log(5/3)$. The identity $((2+i)/\sqrt5)^2=(3+4i)/5$ gives $E^2=\operatorname{Ad}_{(3+4i)/5}$. With $J=\operatorname{Ad}_j\in G$ we have $JEJ=E^{-1}$, so positive words over $\mathcal A_{65}$ already generate $\Gamma=\langle G,E\rangle$. Here "positive" means that no formal inverse letters are used; it does not change the sign of an overlap.
+For $q=a+bi+cj+dk$, $E$ fixes the $1,i$ components and acts on the $j,k$ plane by $\bigl(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\bigr)/5$; its inverse is the transpose. Both overlaps are $1-2(c^2+d^2)/5\in[3/5,1]$. The guard excludes exactly their fixed circle $F=S^3\cap\operatorname{span}\{1,i\}$; every other application is strictly acute and takes at most $\log(5/3)$. The identity $((2+i)/\sqrt5)^2=(3+4i)/5$ gives $E^2=\operatorname{Ad}_{(3+4i)/5}$. With $J=\operatorname{Ad}_j\in G$ we have $JEJ=E^{-1}$, so positive words over $\mathcal A_{65}$ already generate $\Gamma=\langle G,E\rangle$. Here "positive" means that no formal inverse letters are used; it does not change the sign of an overlap.
 
 For every $q\in S^3$, the set of endpoints of finite legal words over either alphabet, including the empty word, is exactly $\Gamma q$. To see this, replace each $G$ factor of a group word, at its current state, by a [native strictly acute path](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits). Execute an $E$ factor when it moves the state and omit it when it fixes that state. For 65 addresses implement an inverse factor by $J,E,J$ with the same legalization; for 66 addresses the inverse is a literal address. This preserves the exact signed endpoint at each stage. The reverse inclusion follows because every address belongs to $\Gamma$. The preceding density proof for $G,E^2$ gives $\overline\Gamma=\mathrm{SO}(4)$, so every $\Gamma q$ is dense in $S^3$. Rationality is preserved, but different rational seeds need not communicate: coordinates reached from $1$ stay in $\mathbb Z[1/2,1/5]$ and cannot equal $(2+i+2j)/3$. These substitutions preserve endpoints; that fact alone identifies neither their global operators nor their accumulated clocks.
 
@@ -128,7 +105,11 @@ All overlaps of each constructed finite word are strictly inside $(0,1)$ at its 
 
 To specify actual sampling, for either alphabet and each finite $z\ge0$ set $c_z(q,a)=\mathbf1_{\{0<u_a(q)<1\}}u_a(q)^z$, $D_z(q)=\sum_a c_z(q,a)$ and $K_z(q,a)=c_z(q,a)/D_z(q)$, explicitly taking $w=1$. Every row is measurable and satisfies $4^{-z}\le D_z(q)\le66$. For the lower bound, fix a native left sign triple $\alpha$ and put $x=\bar q\alpha q$. Then $|x|^2=3$, and a native overlap is $(1+x\cdot\beta)/4$. Averaging $(x\cdot\beta)^2$ over the eight right sign triples gives three. Some $\beta$, after reversing all its signs if needed, therefore has $0\le x\cdot\beta\le\sqrt3$, providing a legal address with overlap in $[1/4,(1+\sqrt3)/4]$.
 
-From every seed and each fixed finite mark, total actual duration diverges almost surely. Given the entire past, the chance of selecting an address of the preceding kind is at least $\eta_z=4^{-z}/66$, and its duration is at least $b_0=\log(4/(1+\sqrt3))>0$. The conditional chance of avoiding such addresses for $n$ successive instructions is at most $(1-\eta_z)^n$. Applying this bound after every integer step shows that infinitely many such instructions occur almost surely, proving nonexplosion. Endpoints also visit every open ball infinitely often almost surely. For a fixed ball choose a sufficiently accurate finite operator library, and at each current seed choose a target operator sending it to the center. There are a uniform length bound $L$ and lower overlap bound $\delta>0$ giving conditional probability at least $(\delta^z/66)^L>0$ of hitting the ball within the next $L$ steps. The geometric bound on block failures and a countable ball basis prove the assertion. Every prescribed finite legal word likewise has positive probability.
+The actual clock has a stronger wordwise nonexplosion property: from every seed, every infinite legal word has divergent total roof, regardless of address selection. Otherwise $\sum_j\tau_j<\infty$ would give endpoint steps $|q_{j+1}-q_j|=\sqrt{2(1-e^{-\tau_j})}\to0$. Compactness supplies a cluster point $q_*$. Among the finitely many letters not fixing $q_*$, let $\delta>0$ be the smallest displacement there. Within distance $\delta/4$ of $q_*$, each such letter moves a point by more than $\delta/2$. Go far enough along the sequence that all later steps are below $\delta/2$, then enter this ball along the cluster subsequence. Every subsequent letter must fix $q_*$ and preserve distance to it, so the sequence stays in the ball. That constant distance must be zero because $q_*$ remains a cluster point; the next step then violates the strict guard $u<1$. If all letters fix $q_*$, distance is constant from the outset and the same contradiction applies.
+
+Thus every finite actual-time interval has only finitely many moving completions. A partial initial edge, endpoint waiting or permanent holding preserves continuation. Applying the same argument to the finite inverse-isometry family also rules out backward accumulation on an existing two-sided legal path; this does not identify the reversed 65-address selection kernel with the original one. No uniform completion-count bound, spectral moment or finite expected completion intensity is needed. For any pointwise finite strictly positive Borel weight $w(u)$ and finite $z$, each legal row sum is still finite and positive, because the preceding native legal address always exists. These rows therefore define sampling paths for all times, without implying a stationary probability for every weight.
+
+For the preceding $w=1$ kernel, endpoints also visit every open ball infinitely often almost surely. For a fixed ball choose a sufficiently accurate finite operator library, and at each current seed choose a target operator sending it to the center. There are a uniform length bound $L$ and lower overlap bound $\delta>0$ giving conditional probability at least $(\delta^z/66)^L>0$ of hitting the ball within the next $L$ steps. The geometric bound on block failures and a countable ball basis prove the assertion. Every prescribed finite legal word likewise has positive probability.
 
 ### The stationary-probability obstruction on the rational carrier {#ou-body-rational-epoch-obstruction}
 
@@ -144,61 +125,164 @@ Correlated preparation with a persistent mark cannot remove this obstruction. If
 
 ### Reversible real-sphere preparation and the exact mean duration {#ou-body-real-epoch-preparation}
 
-The positive construction instead uses the real sphere and its normalized Haar surface measure $m$, explicitly with 66 addresses and $w=1$. For every finite $z\ge0$ it gives the full-support reversible epoch probability
+The positive construction uses real $S^3$ and normalized Haar surface measure $m$, explicitly with 66 addresses and $w=1$. For finite $z\ge0$, set $Z_z=\int D_zdm$, $\pi_z=D_zm/Z_z$ and $\nu_z(dq,a)=c_z(q,a)m(dq)/Z_z$. Edge inversion $(q,a)\mapsto(aq,a^{-1})$ preserves overlap, guard, multiplicity and Haar measure, hence preserves $\nu_z$ and proves detailed balance. The bounds $4^{-z}\le D_z\le66$ give full support; the countable rational sphere $Q$ has zero mass. The original height preparation has changed.
 
-$$
-Z_z=\int_{S^3}D_z\,dm,\qquad
-\pi_z(dq)=\frac{D_z(q)m(dq)}{Z_z},\qquad
-\nu_z(dq,a)=\frac{c_z(q,a)m(dq)}{Z_z}.
-$$
+The normalizer follows from projection onto a two-plane. Writing a Haar point as $(\sqrt{1-t}e^{i\alpha},\sqrt t e^{i\beta})\in\mathbb C^2$ gives volume element $\tfrac12dt\,d\alpha\,d\beta$. After normalization by $2\pi^2$, $t$ is uniform on $[0,1]$. Independently conjugating the two factors of a native address to the same half-unit of real part $1/2$ makes its action rotate one plane by $2\pi/3$ and fix the perpendicular plane. Its overlap $1-3t/2$ has density $2/3$. The overlap $1-2t/5$ of $E^{\pm1}$ has density $5/2$ on $[r,1]$, $r=3/5$. Fixed circles and zero-overlap boundaries are Haar-null and remain excluded as instructions.
 
-Here $0<Z_z\le66$, and $\nu_z$ is the joint law of the current source and literal address. The transformation $(q,a)\mapsto(aq,a^{-1})$ preserves $c_z$, and each address preserves $m$, so it preserves $\nu_z$. This is detailed balance with all multiplicities retained. The bound $D_z\ge4^{-z}$ gives full support to $\pi_z$. The countable set $Q$ is null under this preparation; the original rational height preparation has changed.
-
-The normalizer and mean actual duration have closed forms. A Haar point has coordinates $(\sqrt{1-t}e^{i\alpha},\sqrt t e^{i\beta})\in\mathbb C^2$, with induced volume $\tfrac12dt\,d\alpha\,d\beta$. Dividing by $2\pi^2$ makes $t$ uniform on $[0,1]$. The two factors of each native address can separately be conjugated to the same half-unit of real part $1/2$. Its four-dimensional action is therefore conjugate to rotation through $2\pi/3$ in one plane and the identity on its perpendicular plane. Its overlap $1-3t/2$ has density $2/3$ on $[-1/2,1]$. The $E^{\pm1}$ overlap $1-2t/5$ has density $5/2$ on $[r,1]$, where $r=3/5$. Fixed circles and zero-overlap boundaries are Haar null; omitting them does not change these integrals, while actual instructions continue to exclude them strictly.
-
-Write $b=\log(5/3)$, $t_z=z+1$ and $A_z=128/3+5(1-r^{t_z})$. Integration over legal overlaps gives
+Set $b=\log(5/3)$, $t_z=z+1$ and $A_z=128/3+5(1-r^{t_z})$. Integration over legal overlaps gives
 
 $$
 \begin{aligned}
 Z_z&=\frac{128}{3}\int_0^1u^zdu+5\int_r^1u^zdu=\frac{A_z}{t_z},\\
-R_z:=\int\sum_a c_z(q,a)\tau_a(q)\,dm
-&=\frac{A_z}{t_z^2}-\frac{5br^{t_z}}{t_z},\\
-M_z:=\int\tau\,d\nu_z&=\frac{R_z}{Z_z}=\frac1{t_z}-\frac{5br^{t_z}}{A_z}.
+R_z&=-\partial_zZ_z=\frac{A_z}{t_z^2}-\frac{5br^{t_z}}{t_z},&
+M_z&=\frac{R_z}{Z_z}=\frac1{t_z}-\frac{5br^{t_z}}{A_z}.
 \end{aligned}
 $$
 
-Inserting $-\log u$ into the same integrals gives $R_z=-\partial_z Z_z$. The functions $u^z|\log u|^k$ are integrable on $[0,1]$ for every finite $k$, licensing the differentiation here. Thus $0<M_z<1/(z+1)$, including $z=0$; positivity follows directly from the positive-duration integral. Differentiating once more under $\nu_z$ gives $M'_z=-\operatorname{Var}_{\nu_z}(\tau)<0$, strictly because the native duration distribution is continuous and nonconstant.
+Integrability of $u^z|\log u|^k$ for each finite integer $k\ge0$ permits these derivatives and gives all roof moments. Here $R_z=\int\sum_a c_z\tau_a\,dm$ is the actual-duration integral and $M_z$ the epoch mean roof. Positive durations give $0<M_z<1/(z+1)$, including $z=0$. A further derivative yields $M'_z=-\operatorname{Var}_{\nu_z}(\tau)<0$, strictly because the native duration distribution is continuous and nonconstant.
 
-Enumerate by $\ell$ all signed zero occurrences in the [original full Poisson law](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), retaining multiplicities. Write their probabilities as $p_\ell$, and put $\lambda_\ell=|\gamma_\ell|$ and $z_\ell=\kappa\lambda_\ell$ for fixed $\kappa>0$. The critical-line identity still comes from the classical RH result [@thm-ou-ch03-imported-rh]; the geometric argument adds no arithmetic conclusion. Sample $\ell$ once and retain it. The epoch joint law $p_\ell\pi_{z_\ell}(dq)$ is stationary and reversible, with exactly the original signed, multiplicity-counting marginal. It generally correlates $q$ with the mark and is not independent Haar times the mark law.
+Enumerate the signed zero occurrences of the [original full Poisson law](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), retaining multiplicity, by $\ell$. Write their probabilities as $p_\ell$, with $\lambda_\ell=|\gamma_\ell|$ and $z_\ell=\kappa\lambda_\ell$ for fixed $\kappa>0$. The critical-line identity is supplied by classical RH [@thm-ou-ch03-imported-rh]. Sampling $\ell$ once and retaining it gives the stationary reversible epoch law $p_\ell\pi_{z_\ell}$ with the original mark marginal; state and mark are generally correlated.
 
-### A stationary raw clock retaining the full mark {#ou-body-raw-clock-marked-suspension}
+### A stationary raw clock retaining the complete mark {#ou-body-raw-clock-marked-suspension}
 
-For each fixed $z$, the measurable finite-address kernel and invariant probability $\pi_z$ define a two-sided stationary addressed chain law $Q_z$. Suspend its instruction shift under the actual positive roof $\tau_0=-\log u_0$. Length-bias the entire chain containing time zero by $\tau_0/M_z$, then select its current age $s$ uniformly in $[0,\tau_0)$. Equivalently the joint law of the current source, address, age and persistent mark is
-
-$$
-\Pr(dq,a,ds,\ell)=p_\ell\frac{c_{z_\ell}(q,a)m(dq)\,ds}{R_{z_\ell}},
-\qquad 0\le s<\tau_a(q).
-$$
-
-Given the current edge, extend the rest of the chain by its conditional law under $Q_z$; future completions still use $K_z$. The integral at each mark is $R_z/R_z=1$. At completion take the next edge and reset its age to zero. On the suspension space the measure is $Q_z(d\omega)ds/M_z$. Age translation preserves the interior Lebesgue mass, and roof exits cancel the shifted entries by shift invariance of $Q_z$, proving stationarity at every real time. The all-seed nonexplosion argument above gives a forward flow defined for all times with probability one. Detailed balance gives the same kernel for the reversed chain, hence backward nonexplosion as well. Integrable length bias preserves these probability-one events. The current edge and age are part of the preparation; epoch stationarity alone cannot omit this step.
-
-On each legal edge $q\to p=aq$, use the shortest signed spherical arc at constant angular speed over its actual duration. With $\alpha=\arccos(q\cdot p)\in(0,\pi/2)$, set
+The following suspension argument applies to any addressed kernel with detailed balance, positive roofs, finite mean and nonexplosion in both directions. Let $Q_z$ be its two-sided stationary epoch-chain law. Bias the entire chain by the actual duration $\tau_0/M_z$, then take uniform age $s\in[0,\tau_0)$. Extend the surrounding chain conditionally; at completion use the next edge and reset age to zero. Normalizing within each mark gives the current source/address/age law
 
 $$
-\gamma(q,p,s)=\frac{\sin((1-s/\tau)\alpha)}{\sin\alpha}q
-+\frac{\sin((s/\tau)\alpha)}{\sin\alpha}p,
-\qquad 0\le s\le\tau=-\log(q\cdot p).
+\Pr(dq,a,ds,\ell)=p_\ell\frac{c_{z_\ell}(q,a)m(dq)\,ds}{R_{z_\ell}},\qquad0\le s<\tau_a(q).
 $$
 
-Adjacent edges join at their common endpoint, producing a continuous spatial path. Address inversion and age reversal $(q,a,s)\mapsto(aq,a^{-1},\tau-s)$ preserve the displayed probability in edge interiors; the age endpoints are Lebesgue null, and $\gamma(q,p,s)=\gamma(p,q,\tau-s)$. Detailed balance of the two-sided chain also reverses the order of all edges. Thus the interpolated spatial path jointly with its persistent mark is time reversible. Observing the source point throughout each half-open edge interval instead gives a stationary source-holding process on the same suspension; spatial time reversibility is not asserted for that observation.
+The suspension measure is $Q_z(d\omega)ds/M_z$. Translation preserves interior age mass, and shift invariance of $Q_z$ cancels roof exits against shifted entries, proving ordinary-time stationarity. Wordwise nonexplosion for 66 addresses was proved above. Detailed balance gives the same backward kernel and hence backward nonexplosion. Finite-mean roof bias preserves these probability-one events. The time-zero edge and age are part of the preparation; epoch stationarity cannot replace them.
 
-Normalize separately at each mark and mix with $p_\ell$. Tonelli gives total mass one and exactly the original ordinary-time mark marginal $p_\ell$, including signs and multiplicities. Conditional nonexplosion at every finite mark also passes to the full mixture. For an observable of absolute value at most one, deleting a collection of marks omits an unnormalized integral bounded by their original probability mass; neither truncation nor a spectral moment is needed. This preparation correlates state, mark, current edge and age, and does not restore the rational height law.
+For each legal edge $q\to p=aq$, set $\alpha=\arccos(q\cdot p)\in(0,\pi/2)$ and traverse the shortest signed arc at constant angular speed over its actual duration $\tau=-\log(q\cdot p)$:
 
-A different contract starts with the entire epoch mixture $\sum_\ell p_\ell Q_{z_\ell}$ and applies one global length bias. Its mean $\overline M=\sum_\ell p_\ell M_{z_\ell}\in(0,1]$ is finite and positive. Integrating over the current roof gives the ordinary-time mark law $p_\ell M_{z_\ell}/\overline M$, rather than the preceding $p_\ell$. Strict decrease of $M_z$ gives different biases to different absolute heights, preserving sign and multiplicity proportions within each absolute height. At each fixed mark the integrated roof-boundary flux is $1/M_z$, so Tonelli gives the mark-preserving time preparation total completion intensity $\sum_\ell p_\ell/M_{z_\ell}$. Only when that sum is finite does its global event-Palm mark probability normalize to a law proportional to $p_\ell/M_{z_\ell}$. Existence and ordinary-time stationarity do not require finite total intensity; its value is not otherwise asserted here.
+$$
+\gamma(q,p,s)=\frac{\sin((1-s/\tau)\alpha)q+\sin((s/\tau)\alpha)p}{\sin\alpha},\qquad0\le s\le\tau.
+$$
 
-The extension also changes the precise scope of the [common closed two-time support for the original 64 addresses](appendix-a-actual-body-transport.md#ou-boundary-native-literal-arc-pair). Use its globally Lipschitz registration $\widehat\rho:S^3\to K$ and closed-guard chord arcs $H_e$, replacing the indices $e=(g,L)$ by $g\in\Gamma$, $L\in\mathcal A_{66}\cup\{\mathrm{id}\}$; the same holds for 65 addresses. Two arcs share one seed and each has one phase. Their envelope $\mathcal B$ is a countable union of Lipschitz images of compact five-parameter domains. The denominator bound remains $1/\sqrt2$, so the same covering argument gives zero six-dimensional volume on each regular band product. A fixed seed leaves only two phases and dimension at most two. Yet the endpoint choices contain $\widehat\rho(\Gamma q)^2$: legally reach the first endpoint, then the second, and read them in order. Endpoint density and the continuous surjection of registration make this set dense in $K^2$. Thus $\overline{\mathcal B}=K^2$, also for a fixed seed. Overlaps zero and one still serve only the envelope and do not become legal instructions. The countable null envelope is no longer closed and null, so the preceding closed-support weak-limit separator does not transfer. The original 64-address result retains its original scope.
+Joining endpoints makes the path continuous. Inverse address and $s\mapsto\tau-s$ preserve the interior-edge measure and reverse its arc. Age endpoints are null, while two-sided detailed balance reverses the entire edge order, proving time reversibility jointly with the persistent mark. Holding the source on each half-open edge gives another stationary observation; spatial time reversibility is not asserted for that observation.
 
-This envelope prescribes no actual observation times. At every fixed seed the finite nonempty legal address set gives a positive first-completion floor $\min_a[-\log u_a(q)]>0$. At $q=1$, the extra addresses are fixed and excluded, and all legal native overlaps equal $1/2$, so the floor is exactly $\log2$. The finite library budgets do not make durations freely compressible. Since $\Gamma$ is countable, its exact stabilizer at almost every normal still contains only the identity. Operator approximation may move the normal slightly and does not supply a nontrivial tangent action fixing it exactly. The exact-transport obstruction from $\mathbb Z[1/2,1/5]$ also remains. Neither source holding nor these spherical arcs have been proved to intertwine the actual body's Levi-Civita connection through nonlinear registration. They provide no Markov closure after persistent-mark erasure, diffusion approximation, $e^{-\kappa\lambda t}$ mode identity, physical parameter selection or physical equivalence of first and second orthogonal steps. The existing variable rational normal connectors and square-clock refinements retain their respective proved path contracts.
+Each conditional integral is $R_z/R_z=1$. Tonelli gives total mass one, the original ordinary-time mark marginal $p_\ell$, and mixture nonexplosion. For a bounded observation, omitting a set of marks changes its integral by at most its supremum norm times their original mass, without a spectral moment or truncating the actual model. This preparation does not restore the rational height law. A single global roof bias of the epoch mixture instead has mean $\overline M=\sum p_\ell M_{z_\ell}\in(0,1]$ and ordinary-time weights $p_\ell M_{z_\ell}/\overline M$. Strict decrease of $M_z$ biases different absolute heights differently, preserving sign and multiplicity ratios within a height. Roof-boundary flux and Tonelli give per-mark-preparation completion intensity $\sum p_\ell/M_{z_\ell}$. A global event Palm mark law proportional to $p_\ell/M_{z_\ell}$ can be normalized only when this sum is finite.
+
+The enlarged untimed envelope still differs from a timed path law. Use the [original-64 closed-guard chord arcs $H_e$ and registration](appendix-a-actual-body-transport.md#ou-boundary-native-literal-arc-pair), now indexed by $e=(g,L)$ with $g\in\Gamma$, $L\in\mathcal A_{66}\cup\{\mathrm{id}\}$; 65 addresses work as well. Two arcs share a seed and have one phase each, so their envelope $\mathcal B$ is a countable union of Lipschitz images of compact five-parameter domains. The original denominator bound $1/\sqrt2$ and covering proof give zero six-volume in regular band products; at a fixed seed the dimension is at most two. Yet legal travel first to one endpoint and then the other already includes $\widehat\rho(\Gamma q)^2$. Endpoint density and continuous surjectivity of registration imply $\overline{\mathcal B}=K^2$, even at a fixed seed. The original closed-null-support separation therefore does not transfer. Boundary overlaps zero and one still do not become instructions.
+
+This dense envelope specifies no reading times. A fixed seed has finitely many legal addresses and a positive first-completion floor. At $q=1$ the added addresses are excluded and every legal native overlap is $1/2$, so the floor is $\log2$. A finite word library does not make durations freely compressible. Countability of $\Gamma$ gives a trivial exact stabilizer at almost every normal; approximate operators need not fix that normal exactly. The exact $\mathbb Z[1/2,1/5]$ obstruction remains. Holding or spherical interpolation alone supplies neither an actual Levi-Civita intertwiner nor mark-erased Markov closure or a tilt energy law. The next sections separately examine fixed and varying alphabets at the raw clock.
+
+### A closed increment restriction at the fixed raw clock {#ou-body-fixed-raw-clock-path-boundary}
+
+`ARGUED` In the preceding fixed 65/66-address `MODEL`, fix $H>0$. Allow any seed law and any correlated preparation of the complete persistent RH mark, current legal edge and age. Age may lie anywhere in $[0,\tau)$, with the next-edge convention at a roof endpoint; endpoint waiting has zero motion. Each shortest signed arc still has constant angular speed over its original roof $-\log u$. A model sequence may vary its finite positive gain, pointwise finite strictly positive Borel weight, admitted full occurrence law and these preparations without common bounds. Retain every address, sign, multiplicity and finite occurrence height. Sample the mark once, without truncation, refresh, seed reset or extra spatial connector.
+
+Put $V_T=\ker(T-I)$, taking the union only over literal moving addresses and excluding the identity used for holding. Since $E,E^{-1}$ fix the same circle, both alphabets share the following set and constants:
+
+$$
+\Sigma=\bigcup_{T\in\mathcal A_{66}}\widehat\rho(V_T\cap S^3),\qquad
+ d(x)=\operatorname{dist}_{\mathbb R^4}(x,\Sigma),\qquad B=5\sqrt{10}.
+$$
+
+With $m_{s,t}=\min_{r\in[s,t]}d(X_r)$, every such path satisfies $m_{s,t}|X_t-X_s|\le B(t-s)$. Every two-time pair therefore lies in the closed set $\mathcal R_h=\{(x,y):d(x)^2\le4Bh\ \text{or}\ d(x)|y-x|\le2Bh\}$. The path class $\mathcal P_H=\{X:(X_s,X_t)\in\mathcal R_{t-s},\ \forall s<t\}$ is closed in the uniform topology. All these laws and their uniform-path weak limits give it probability one; no tightness or existence of a limit is presumed.
+
+**Fixed circles and every edge phase.** The preceding conjugation of a native action fixes a two-plane and rotates its perpendicular plane by $2\pi/3$, with displacement factor $\sqrt3$. The fixed plane of $E^{\pm1}$ is $\operatorname{span}\{1,i\}$ and its factor is $2/\sqrt5$. Thus every $V_T\cap S^3$ is a circle, with common lower bound $\sigma_*=2/\sqrt5$; no finiteness of a $\Gamma$ orbit is used. Spherical registration is $\widehat\rho(a+b)=((1+|b|-|a|)/2,ab/(1+|a|+|b|))$. For sphere points at distance $e$, the first coordinate changes by at most $e/\sqrt2$. The vector numerator changes by at most $\sqrt2e$ and has norm at most $1/2$; its denominator is at least one and changes by at most $\sqrt2e$. The vector-coordinate difference is at most $3e/\sqrt2$, giving global Lipschitz constant $L_R=\sqrt5$, including antipodal representatives and both tips.
+
+The finite union of Lipschitz circle images makes $\Sigma$ compact. On a compact regular three-dimensional band, smooth charts are locally bi-Lipschitz with bounded volume density. Covering the circle images by $O(\epsilon^{-1})$ balls of radius $O(\epsilon)$ gives three-volume $O(\epsilon^2)$. Thus $\Sigma$ is null and proper. Both tips are included because $1,i$ belong to the fixed circle of $E$.
+
+On a legal edge put $\alpha=\arccos(q\cdot Tq)$, $\tau=-\log\cos\alpha$ and $q=q_\parallel+n\in V_T\oplus V_T^\perp$. At phase $r$ the point is $y=A_rq+B_rTq$, with nonnegative coefficients and $A_r+B_r=\cos((r-1/2)\alpha)/\cos(\alpha/2)\ge1$. Hence $|P_{V_T}y|\ge|q_\parallel|$, giving
+
+$$
+\begin{aligned}
+\operatorname{dist}(y,V_T\cap S^3)^2&=2(1-|P_{V_T}y|)\le2|n|^2,\\
+\sigma_T|n|&=|Tq-q|=2\sin(\alpha/2)\le\alpha,\qquad
+ d(\widehat\rho y)\le(\sqrt2L_R/\sigma_*)\alpha=5\alpha/\sqrt2.
+\end{aligned}
+$$
+
+Also $\tau=\int_0^\alpha\tan v\,dv\ge\alpha^2/2$, so registered speed is at most $2L_R/\alpha$. At a reading at distance at least $\delta>0$ from $\Sigma$, speed is at most $B/\delta$ and the full edge duration is at least $\delta^2/25$. This is a whole-edge bound, not a residual-time floor: uniform age on a fixed roof gives probability $\varepsilon/\tau$ of a residual below $\varepsilon<\tau$. A residual retains the original speed and roof. Wordwise nonexplosion leaves finitely many joins in finite time. Summing speed bounds over edge pieces, with zero contribution from waiting, proves the product bound; it is automatic if $m_{s,t}=0$. The full-edge floor also excludes accumulation away from $\Sigma$, with possibly partial first and last edges. This covers phases, tips, correlated random cuts and full-mark mixtures without finite completion intensity. The guard excludes $u=1$, speed tends to zero as $u\downarrow0$, and absolute values never legalize negative overlaps.
+
+**The closed two-time restriction.** If $d=d(X_s)>0$, before the first displacement $d/2$ the trace stays at distance at least $d/2$ from $\Sigma$, with speed at most $2B/d$. That displacement therefore costs at least $d^2/(4B)$ time. If $d^2>4Bh$, displacement is at most $2Bh/d$; otherwise the first branch of $\mathcal R_h$ applies, including $d=0$. Both branches are closed. Continuous fixed-time evaluation makes $\mathcal P_H$ an intersection of closed inverse images. Portmanteau passes probability one to weak limits. The input is a common closed restriction, rather than individual finite variation or the closure of a dense null envelope.
+
+**A finite-time witness for the target.** Fix the [original three-dimensional normal-time target and density proof](appendix-a-actual-body-transport.md#ou-boundary-native-literal-arc-pair): $M=[-L,L]\times S^2$, $0<L<\pi/(4\sqrt2)$, $g=du^2+f^2g_S$, $f=(\sqrt2\cos(\sqrt2u)-1)/2$, $a=2+(2f+1)^2/f^2$, embedded as $X=(J(u),f(u)v)$ with $J=(1+\sqrt2\sin(\sqrt2u))/2$. Its generator is exactly $a^{-1}\Delta_g$, with Neumann conditions at both cuts. The linked proof uses $\widetilde g=ag$ to obtain a Laplacian with smooth drift and checks compactness, completeness, smooth boundary and positive coefficients. It gives a volume density at every positive time for every initial probability. Such times lie in the interior outside $\Sigma$ almost surely; strict heat-kernel positivity is unnecessary.
+
+Start at an interior $x=(u_0,v_0)\notin\Sigma$ and stop in a small neighborhood. Smooth Neumann tests agreeing locally with $u,u^2$ and constant near the cuts give, by the martingale product identity, the radial equation $du_r=2f'(u_r)/(a(u_r)f(u_r))dr+\sqrt{2/a(u_r)}d\beta_r$. Set $c(u)=\cos(\sqrt2u)\sqrt{2/a(u)}>0$. Then
+
+$$
+\frac{J(u_h)-J(u_0)}{\sqrt h}\Rightarrow N(0,c(u_0)^2).
+$$
+
+To verify this limit, smoothly extend the local coefficients with bounded values and derivatives. Itô's formula gives drift $O(h)$ and $\mathbb E|u_r-u_0|^2=O(r)$. Itô isometry bounds the second moment of $\int_0^h[c(u_r)-c(u_0)]d\beta_r$ by $O(h^2)$. After division by $\sqrt h$, only $c(u_0)\beta_h/\sqrt h$ remains; continuity makes the exit probability vanish. Since $|X_h-x|\ge|J(u_h)-J(u_0)|$ and a positive-variance Gaussian has no atom at zero, $d(x)|X_h-x|/h\to\infty$ in probability.
+
+Write $r_+=\max(r,0)$ and take the bounded continuous test $\Psi_h(x,y)=\min\{1,(d(x)^2-4Bh)_+/h,(d(x)|y-x|-2Bh)_+/h\}$. Its zero set is exactly $\mathcal R_h$, so every model and weak limit at these fixed times has expectation zero. For the target started at the preceding interior $x$, both ratios tend to infinity in probability, so expectation tends to one. Conditioning on $X_s$ at fixed $s>0$, positive-time density and bounded convergence give $\mathbb E_\eta\Psi_h(X_s,X_{s+h})\to1$ and $\Pr_\eta((X_s,X_{s+h})\in\mathcal R_h)\to0$ for every initial probability, including singular and boundary preparations. No time-zero assertion is made for a preparation concentrated on $\Sigma$.
+
+For a given target and $s\in(0,H)$, first choose a sufficiently small $h>0$ giving expectation above $1/2$, then hold this $h$ fixed along the model sequence. This excludes two-time and uniform-path convergence. With $s=H/2$ and $h_j\downarrow0$, the target probability of $\mathcal P_H$ is bounded by each corresponding $\mathcal R_{h_j}$ probability and hence is zero. This separates paths for every target initial law.
+
+The restriction uses a fixed finite alphabet's positive transverse factor and original constant-speed roofs. The [changing normal mesh](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion), [microscopic normal loops](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits), speed changes and external acceleration lie outside this contract; extra phase readings do not recompute a roof. The original-64 arbitrary-speed result and dense untimed envelope retain their scopes. This comparison concerns the whole-imaginary $d=3$ actual body, not the selected $d=2$ spindle. The next section varies the alphabet while retaining raw time.
+
+### Shrinking rotors retaining native addresses at the raw clock {#ou-body-retained-native-raw-limit}
+
+The fixed-alphabet restriction allows a specific varying-alphabet limit: retain all 64 native addresses and add six left rotors approaching the identity. `MODEL` At every finite stage use real $S^3$ and per-mark stationary preparation, with $w=1$ and rational $0<\epsilon<1$. Put $\delta=2\arctan\epsilon$, $c=\cos\delta=(1-\epsilon^2)/(1+\epsilon^2)$ and $b=-\log c$. The added addresses are
+
+$$
+q\mapsto h_{j,\pm}q,\qquad h_{j,\pm}=\frac{1-\epsilon^2\pm2\epsilon e_j}{1+\epsilon^2}=\exp(\pm\delta e_j),\quad j=i,j,k.
+$$
+
+Denote the complete literal 64+6 multiset by $\mathcal A_{70,\epsilon}$. Each added address occurs once, has constant overlap $c\in(0,1)$, signed short-arc length $\delta$ and actual roof $b$. Retain every native address, multiplicity and strict guard $0<u_a(q)=q\cdot aq<1$. For fixed finite $\lambda>0$, set $z=\lambda\epsilon^{-3/2}$ and use $c_z=\mathbf1_{\{0<u_a<1\}}u_a^z$, $D_z=\sum_{a\in\mathcal A_{70,\epsilon}}c_z$ and $K_z=c_z/D_z$ for the complete row-normalized kernel. Here $6c^z\le D_z\le70$; no individual edge is reclocked.
+
+`ARGUED` As rational $\epsilon\to0$, for every $0<T<\infty$ the complete continuous signed paths with the per-mark stationary roof preparation below converge, at raw time in the uniform metric on $C([0,T],S^3)$, to Haar-stationary round Brownian motion $B$ with generator $\Delta_{\rm round}/3$. Any reselection of current phase on the same roof-biased chain has the same limit. Mixing with the original full signed, multiplicity-counting occurrence probabilities gives $(\ell,X_\epsilon)\Rightarrow p\otimes\operatorname{Law}(B)$: the entire limiting path is independent of the persistent mark. The gain $\epsilon^{-3/2}$ suffices here; its physical selection remains open.
+
+**Complete normalization and preparation.** Put $C_0=128/3$ and $t=z+1$. The preceding Haar projection calculation gives density $2/3$ for every native overlap. Direct integration of the complete alphabet, rather than transfer of the 66-address constants, gives
+
+$$
+\begin{aligned}
+H_k&:=\int\sum_a c_z\tau_a^k\,dm=6c^zb^k+\frac{C_0k!}{t^{k+1}},\quad k\in\mathbb Z_{\ge0},\\
+Z&=H_0,&R&=H_1=6c^zb+\frac{C_0}{t^2},&M&=R/Z>0.
+\end{aligned}
+$$
+
+All epoch roof moments are $H_k/Z$ and time-biased current whole-roof moments are $H_{k+1}/R$, hence finite. Native inversion $(A,B_0)\mapsto(\bar A,\bar B_0)$ preserves multiplicities; new inversion switches the displayed sign. They preserve overlap, guard, roof and Haar measure. Thus $\pi_z=D_zm/Z$ and $\nu_z=c_zm/Z$ satisfy detailed balance and full support, with zero rational-sphere mass. At every epoch, conditional on the entire past, an added edge has probability at least $\eta=6c^z/70>0$. The chance of $n$ consecutive avoidances is at most $(1-\eta)^n$. Applying this after every integer epoch gives infinitely many added roofs of duration $b>0$, so accumulated forward raw time diverges. Detailed balance gives the backward conclusion.
+
+These conditions verify every hypothesis of the [stationary raw-clock suspension argument](#ou-body-raw-clock-marked-suspension). Bias the two-sided epoch chain by $\tau_0/M$ and take uniform current age. The source/address/age law is $c_zm\,ds/R$, with a two-sided nonexplosive, ordinary-time stationary and spatially time-reversible path. Bias is by actual duration. The geometric length integral is separately $6c^z\delta+L_N$, where $L_N=C_0\int_0^1u^z\arccos u\,du$; division by $Z,R$ gives mean length per epoch and per unit raw time. Every edge uses the same shortest signed arc at speed $\alpha_a/\tau_a$.
+
+**Accumulated native length and clock.** For $\alpha=\arccos u$, $-\log\cos\alpha=\int_0^\alpha\tan r\,dr\ge\alpha^2/2$. Substitution $v=-\log u$ gives $L_N\le C_0\sqrt2\int_0^\infty e^{-tv}\sqrt v\,dv=C_0\sqrt{\pi/2}\,t^{-3/2}$. The native roof mass is $R_N=C_0/t^2$.
+
+Let $V_N(T)$ be native spherical arclength actually traversed in $[0,T]$ and $B_N(T)$ the raw time occupied by native edges, including partial first and last edges. Integrating instantaneous speed $\alpha/\tau$ and the native indicator against $c_zm\,ds/R$, stationarity and Tonelli give exactly $\mathbb EV_N(T)=TL_N/R$ and $\mathbb EB_N(T)=TR_N/R$. The time-zero edge is native with probability $R_N/R$.
+
+For each fixed $\lambda$, $\delta\sim2\epsilon$, $b\sim2\epsilon^2$, $zb\sim2\lambda\sqrt\epsilon\to0$, $c^z\to1$ and $R\sim12\epsilon^2$. Thus $\mathbb EV_N(T)=O_\lambda(T\epsilon^{1/4})$, $\mathbb EB_N(T)=O_\lambda(T\epsilon)$ and initial-native probability is $O_\lambda(\epsilon)$. Yet native start intensity is $C_0/(tR)\sim C_0\epsilon^{-1/2}/(12\lambda)$. For a nonnegative edge reward $F$, stationary suspension gives $\mathbb E\sum_{t_n\in(0,T]}F(q_n,a_n)=(T/R)\int\sum_a c_zF\,dm$. Integrate over one fundamental roof and shift each summand to its starting roof: the translated roof intervals partition the real time axis, and Tonelli gives $T\mathbb E_{Q_z}F/M$, without ergodicity. Event counts may diverge; accumulated length and occupied clock are the required controls.
+
+**Path coupling at the original clock.** On the event $G$ that the initial edge is added, its source is exactly Haar, its current symbol independently uniform among six and its age independently uniform on $[0,b)$. At each later epoch choose native versus added with the true state-dependent probabilities, then, if added, take a fresh independent uniform six-way symbol. The geometric avoidance bound ensures every next added symbol is eventually used. Extracted added symbols are therefore iid, independent of initial source, symbol and age.
+
+Construct a pure six-address continuous walk $Y_\epsilon$ using that same initial source, symbol, age and subsequent added symbols, with exact duration $b$ per step. On $G^c$ supply an independent $Y_\epsilon$ of this same law. Put $A(s)=s-B_N(s)$. On added edges both paths undergo the same partial left isometry; on native edges the comparison path freezes and the actual path increases the discrepancy by at most its traversed length. Induction over the finitely many joins gives
+
+$$
+\sup_{s\le T}d(X_\epsilon(s),Y_\epsilon(A(s)))\le V_N(T),\qquad
+\|A-\mathrm{id}\|_\infty\le B_N(T)\quad\text{on }G.
+$$
+
+This is a comparison clock only: the actual path is still read at raw time $s$. Both errors vanish in probability and $\Pr(G^c)\to0$. Continuous tightness below makes the uniform modulus of $Y_\epsilon$ over this vanishing time error vanish in probability as well. Independence of $A$ and $Y_\epsilon$ is unnecessary.
+
+**Tightness and coefficient.** Define $X_j(q)=e_jq$. These round orthonormal fields have left-multiplication great-circle flows, so $\nabla_{X_j}X_j=0$ and $\sum_jX_j^2=\Delta_{\rm round}$. Symmetric Taylor expansion of the pure walk gives, uniformly on the compact sphere for smooth $F$,
+
+$$
+\frac{(P_\epsilon-I)F}{b}=\frac{\delta^2}{6b}\sum_jX_j^2F+O_F(\delta^4/b)\longrightarrow\frac13\Delta_{\rm round}F.
+$$
+
+For continuous-path tightness embed the endpoint chain in $\mathbb R^4$. Its one-step conditional drift is $(c-1)q$, centered covariance $(\sin^2\delta/3)(I-qq^T)$, and displacement at most $\delta$. Since $1-c=O(b)$ and $\delta^2=O(b)$, drift and martingale bracket rates are uniformly bounded. For bounded stopping times and increments of duration at most $h$, first move to the next grid endpoint, adding at most two steps. Optional sampling and the squared drift bound give second moment $C_T[h+b+(h+b)^2]$. The Aldous criterion gives tightness of the step processes; vanishing maximal jumps make limits continuous. Spherical interpolation stays uniformly within $\delta$ of the step process, giving tightness of the continuous interpolants in the uniform topology. The first residual edge offsets the grid origin by at most $b$.
+
+In the discrete martingale identity for a smooth test, initial and final residual errors are $O_F(\delta+b)$. Uniform generator consistency sends the compensator sum to $\int_0^s\Delta_{\rm round}F(Y_r)dr/3$. Boundedness on the compact sphere passes martingale identities to limits. The limiting problem is uniquely determined by the Itô equation $dB=\sqrt{2/3}\sum_j e_jB\,dW_j-B\,ds$. Linear coefficients give uniqueness, Itô's formula preserves $|B|=1$, and its generator is $\Delta_{\rm round}/3$. Since $(c-1)/b\to-1$ and $\sin^2\delta/(3b)\to2/3$, the ambient drift is $-q$. Haar initial law stays stationary. Uniqueness identifies every subsequence, and the coupling gives the complete 70-address uniform-path limit without accelerating the raw clock.
+
+On the same roof-biased two-sided chain, replace uniform age by any measurable age, even one depending on the entire chain. The spatial paths are time translates. On an initial added edge the shift is at most $b\to0$; the initial-native event has probability $O_\lambda(\epsilon)$. Apply the established stationary continuous tightness on a slightly larger two-sided compact interval: its modulus controls all these shifts, proving uniformity over phase selections. Uniform age alone gives finite-stage stationarity. This is not convergence from arbitrary seeds or arbitrary current-edge laws.
+
+**The complete persistent mark.** Let $\ell$ enumerate every signed zero occurrence of the original law, including multiplicity, with $\lambda_\ell=|\gamma_\ell|\in(0,\infty)$. Normalize each conditional time law by its own $R_{\epsilon,\lambda_\ell}$, then mix with the fixed original probabilities $p_\ell$, sampling the mark only once. Its ordinary-time marginal is exactly $p$, and nonexplosion passes by countable averaging. For bounded continuous $F(\ell,x)$ on the product of the discrete occurrence space and continuous-path space, pass the proved conditional limits on a finite occurrence set $E$. The difference of the remaining expectations is at most $2\|F\|_\infty\sum_{\ell\notin E}p_\ell$. Exhaust all occurrences after taking the finite-set limit. This proves product convergence, also for arbitrary phase preparation.
+
+These estimates are for fixed finite marks, not uniformly for an unbounded mark sequence changing with $\epsilon$. No spectral moment or truncation of the actual model is used. Finite-stage state/mark correlations generally exist; the entire limiting base path is independent of the mark, with joint generator $\Delta_{\rm round}/3$ on every mark fiber. The common added weight cancels in the conditional six-way choice, and native contributions have been controlled in length and clock. Tilting supplies no additive energy $\kappa\lambda$: for example $\Delta_{\rm round}q=-3q$ and coordinate-mode energy is always one. A single global roof bias of the epoch mixture would give weights proportional to $p_\ell M_\ell$, a different contract. No finiteness of $\sum_\ell p_\ell/M_\ell$ is required.
+
+**The exact local boundary after registration.** The preceding globally Lipschitz $\widehat\rho$ passes uniform-path convergence to $C([0,T],K)$, including tip crossings, preserving limiting mark independence. On an ordinary regular chart choose the positive-scalar representative $q=\cos\theta+\sin\theta\,v$, $0<\theta<\pi/2$, $v\in S^2$, $\theta=\pi/4+\sqrt2u$. Registration is $(J(u),f(u)v)$. The round metric is $2du^2+\sin^2\theta\,g_{S^2}$, while the actual metric is $g=du^2+f^2g_{S^2}$. From $\Delta_{\rm round}=\partial_\theta^2+2\cot\theta\,\partial_\theta+\sin^{-2}\theta\Delta_{S^2}$, before exit from any compact ordinary chart the registered generator is
+
+$$
+L_{\rm reg}=\frac16\partial_u^2+\frac{\sqrt2}{3}\cot\theta\,\partial_u+\frac1{3\sin^2\theta}\Delta_{S^2}.
+$$
+
+Antipodal local lifts give the same operator, without assuming global Markov closure at a collapsed tip. In an actual $g$-orthonormal frame its principal-tensor eigenvalues are $1/6,f^2/(3\sin^2\theta),f^2/(3\sin^2\theta)$. The target $a^{-1}\Delta_g$ has all three equal to $1/a$. Since $0<f=(\cos\theta+\sin\theta-1)/2<\sin\theta/2$, the angular/radial ratio is $2f^2/\sin^2\theta<1/2$, everywhere different from the target ratio one. At the waist it is exactly $3-2\sqrt2$. Any positive scalar time conversion, even state-dependent, preserves the ratio and cannot repair the operator on any nonempty ordinary open set.
+
+At the waist the registered meridional drift is $\sqrt2/3$, while the target drift $2f'/(af)$ is zero. Actual reflection $u\mapsto-u$ changes $\sin^{-2}\theta$ to $\cos^{-2}\theta$; time reversibility does not supply this geometric symmetry. The full paths cross artificial regular cuts, and the kernel specifies no Neumann reflection there. What is proved is the global continuous registered image and its local generator up to exit. The interior principal tensor already excludes the target, without a global Markov classification at the collapsed tip.
+
+The [changing rational normal grids](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion) use actual normals, volume conductances and reflecting cuts to produce $a^{-1}\Delta_g$. The [microscopic normal loops](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits) separately specify variance or burst intensity to obtain signed frame limits and RH energy. These positive constructions and the fixed 65/66 results retain their contracts. Real-Haar preparation, varying letters and gain are explicit model inputs here. Selection of actual geometric covariance, connection and mark coupling by the original process remains a gap in unification. The frozen RH arithmetic input and standard-axiom status remain as stated; this deduction adds no Lean or physical-unification conclusion. Physical parameter selection and physical equivalence of first and second orthogonal steps remain open.
 
 ## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join-transport}
 
@@ -208,12 +292,7 @@ For acute normal pairs define the nonlinear registered clock $\tau_N(X,Y)=-\log(
 
 If the normal tangents at $B$ are respectively meridional and angular, the two inverse-Gauss paths meet orthogonally in the induced body metric as well. Provided their normal arcs lie within the regular belt, both the folded path and direct inverse-Gauss arc have the exact bilateral transport of the preceding construction. The scalar equality compares their normal-endpoint clocks. Actual shortest body geodesic length and path transport remain separate geometric observables.
 
-`ARGUED` Fix the initial point $A$ and define the potential $\Phi_A(X)=-\log(N_A\cdot N(X))$ where $N_A\cdot N(X)>0$. Every piecewise smooth path $\gamma\colon A\to C$ in this region has the same endpoint normal-clock reading $\int_\gamma d\Phi_A=\Phi_A(C)$. With a common unit of arclength, its local rate is
-
-$$
-\frac{d}{ds}\Phi_A(\gamma(s))
-=-\frac{N_A\cdot dN_{\gamma(s)}(\dot\gamma(s))}{N_A\cdot N(\gamma(s))}.
-$$
+`ARGUED` Fix the initial point $A$ and define the potential $\Phi_A(X)=-\log(N_A\cdot N(X))$ where $N_A\cdot N(X)>0$. Every piecewise smooth path $\gamma\colon A\to C$ in this region has the same endpoint normal-clock reading $\int_\gamma d\Phi_A=\Phi_A(C)$. With a common unit of arclength, its local rate is $\frac{d}{ds}\Phi_A(\gamma(s))=-\frac{N_A\cdot dN_{\gamma(s)}(\dot\gamma(s))}{N_A\cdot N(\gamma(s))}$.
 
 On the reflection waist take $N_A=(0,3/5,4/5,0)$, $N_B=(0,1,0,0)$, and $N_C=(0,3/5,0,4/5)$. Both the direct arc and the right-joined route through $B$ integrate to $\log(25/9)$. At unit normal arclength speed the folded route has rate $\tan s$ measured from the start of each leg, with one-sided rates $4/3$ and $0$ at the join. The rate along the direct arc varies continuously with normal arclength.
 
@@ -266,12 +345,7 @@ Since $M$ is orthogonal, $V^\top MV=-P e_0^\top MV$ and $V^\top Me_0=1-P^2$. Als
 
 Every unused tangent direction contributes one. These are the normal-plane rotations for actual transport along the inverse-Gauss arcs, so changing the ambient mounting conjugates the closed transport and preserves its trace.
 
-For the triple write $A,B,C_0$ for its leg cosines, $P=ABC_0$, $Q=A+B+C_0+AB+AC_0+BC_0$ and $S$ for the common total angle. The sum of the matching pair's cosines is $\sqrt{(1+\cos S)(1+2P-\cos S)}$. This follows from the cosine addition formula and the fact that the two leg cosines are positive. With $W=(1+\cos S)(1+2P-\cos S)$ the preceding trace formula gives
-
-$$
-T_3=\frac{Q}{3(1+P)},\qquad
-T_2=\frac{1+2\sqrt W/(1+P)}3.
-$$
+For the triple write $A,B,C_0$ for its leg cosines, $P=ABC_0$, $Q=A+B+C_0+AB+AC_0+BC_0$ and $S$ for the common total angle. The sum of the matching pair's cosines is $\sqrt{(1+\cos S)(1+2P-\cos S)}$. This follows from the cosine addition formula and the fact that the two leg cosines are positive. With $W=(1+\cos S)(1+2P-\cos S)$ the preceding trace formula gives $T_3=\frac{Q}{3(1+P)}$ and $T_2=\frac{1+2\sqrt W/(1+P)}3$.
 
 Let $x,y,z$ be the triple's positive half-angle tangents and $D=(1+x^2)(1+y^2)(1+z^2)$. Substitution of the half-angle formulas and clearing denominators give
 
@@ -402,72 +476,39 @@ On the unit rotor sphere $S^3\subset\mathbb R^4$, let the leg lengths be $0<a_i<
 
 Under the same cosine product rule, routes with one and two right turns can share endpoints, length, and clock readings. Take $0<b<\pi/4$ and set $x=2\arctan(\sin 2b)$ and $a=x/2+b$. Use leg angles $(a,a)$ and $(x,b,b)$. Both angular lengths are $x+2b$. The identity $1-\cos x=\sin x\sin 2b$ gives $\cos^2a=\cos x\cos^2 b$, so the endpoint inner products agree as well. Rotate the routes into the same pair of endpoints. In the [static product spacetime](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport), let them travel at a common constant speed with changes of direction allowed at the joins. They then arrive together and accumulate the same proper time.
 
-`ARGUED` Fix a starting point $A$ on the regular boundary of the minimal arc body, and let $N$ be the Gauss normal. On the region $N(A)\cdot N(q)>0$, set the clock potential to $\Theta(q)=-\log(N(A)\cdot N(q))$. Along any piecewise smooth route $\gamma$ in that region, the normal clock reads the line integral $\int_\gamma d\Theta=\Theta(\gamma_{\rm end})-\Theta(\gamma_{\rm start})$. Routes with the same endpoints therefore share the accrued reading, while the local rate $\dot\Theta=-N(A)\cdot dN(\dot\gamma)/(N(A)\cdot N(\gamma))$ varies with position and direction of travel. Reversing a segment can give a negative increment. The equivalence uses the signed difference of clock potentials.
+Using the [fixed-start normal clock potential](#ou-body-normal-right-join-transport), in the normal-sphere example with one and two right turns above, travel along each short normal-sphere arc at the same constant normal angular speed $\nu>0$. For sufficiently small $b$, the two routes can be placed in one regular belt and mapped to the actual body by the inverse Gauss map. Write the normal on a leg as $N(\gamma)=P\cos s+U\sin s$, where $s$ runs from zero to the leg angle $a_i$, $P$ is the initial normal, and $U$ is the initial unit tangent. The cosine product rule at the specified vertices gives final overlap $(N(A)\cdot P)\cos a_i$, so $N(A)\cdot U=0$. The overlap on the leg is then $(N(A)\cdot P)\cos s$ and its local clock rate is $\nu\tan s$. It restarts at zero immediately after each join. Both accrued readings remain $-\log H$, and both reference durations are $S/\nu$.
 
-In the normal-sphere example with one and two right turns above, travel along each short normal-sphere arc at the same constant normal angular speed $\nu>0$. For sufficiently small $b$, the two routes can be placed in one regular belt and mapped to the actual body by the inverse Gauss map. Write the normal on a leg as $N(\gamma)=P\cos s+U\sin s$, where $s$ runs from zero to the leg angle $a_i$, $P$ is the initial normal, and $U$ is the initial unit tangent. The cosine product rule at the specified vertices gives final overlap $(N(A)\cdot P)\cos a_i$, so $N(A)\cdot U=0$. The overlap on the leg is then $(N(A)\cdot P)\cos s$ and its local clock rate is $\nu\tan s$. It restarts at zero immediately after each join. Both accrued readings remain $-\log H$, and both reference durations are $S/\nu$.
+Integrate the squared rate against this same reference clock. The contribution of one leg is $\nu(\tan a_i-a_i)$. The two-turn integral exceeds the one-turn integral by $\nu(\tan x+2\tan b-2\tan a)=\frac{4\nu v^3(1+v^2)}{(1-v^2)^2}>0$, where $v=\tan b$; substitute $\tan(x/2)=2v/(1+v^2)$ and $a=x/2+b$. Equal accrued readings still allow the squared-rate integral to distinguish local profiles.
 
-Integrate the squared rate against this same reference clock. The contribution of one leg is $\nu(\tan a_i-a_i)$. The two-turn integral exceeds the one-turn integral by
-$$
-\nu(\tan x+2\tan b-2\tan a)
-=\frac{4\nu v^3(1+v^2)}{(1-v^2)^2}>0,\qquad v=\tan b.
-$$
-This uses $\tan(x/2)=2v/(1+v^2)$, $a=x/2+b$, and the common total normal angle $S$. The accrued reading preserves the potential difference, while the squared-rate integral distinguishes the local timing profiles.
+`ARGUED` The distribution of rates in the same reference time also gives a stable reading of the leg angles. Let $\mu$ be the pushforward of reference time $dt$ through the rate. If common total time $T$ is known, multiply the normalized cumulative distribution by $\nu T$ to recover the expression below. On each leg $r=\nu\tan s$ and $dt=ds/\nu$, so the change of variable $y=\arctan(r/\nu)$ gives the cumulative reading $G(y)=\nu\mu([0,\nu\tan y])=\sum_i\min(y,a_i)$.
 
-`ARGUED` The distribution of rates in the same reference time also gives a stable reading of the leg angles. Let $\mu$ be the distribution obtained by pushing reference time $dt$ forward through the rate. On each leg $r=\nu\tan s$ and $dt=ds/\nu$, so the change of variable $y=\arctan(r/\nu)$ gives the cumulative reading
-$$
-G(y)=\nu\mu([0,\nu\tan y])=\sum_i\min(y,a_i).
-$$
-The drop in slope at a leg angle gives its multiplicity. Cumulative readings can also be compared directly in the presence of error. Sort both lists of angles in increasing order, padding with zeros to a common size $n$ if needed. When $a_j<b_j$, the slope of $G_a$ on $(a_j,b_j)$ is at most $n-j$, and that of $G_b$ is at least $n-j+1$. Thus
-$$
-\max_j|a_j-b_j|\le 2\|G_a-G_b\|_\infty.
-$$
-When the common total reference time $T$ is known, multiply the normalized rate cumulative distribution by $\nu T$ to obtain $G$. This comparison controls the sorted leg angles, including repeated entries. Resolving the order of the legs uses readings over time.
+The drop in slope at a leg angle gives its multiplicity. Cumulative readings can also be compared directly in the presence of error. Sort both lists of angles in increasing order, padding with zeros to a common size $n$ if needed. When $a_j<b_j$, the slope of $G_a$ on $(a_j,b_j)$ is at most $n-j$, and that of $G_b$ is at least $n-j+1$. Thus $\max_j|a_j-b_j|\le2\|G_a-G_b\|_\infty$.
 
 The factor $2$ can be attained with common endpoints and common reference duration. Take two triples $A(m,d)=(m-d,m-d,m+2d)$ and $B(m,d)=(m-2d,m+d,m+d)$ of positive acute angles. Both sum to $3m$. The difference $G_B-G_A$ takes the successive values $0,-d,d,0$ at $m-2d,m-d,m+d,m+2d$. The second sorted angles differ by $2d$. With $\phi=\log\cos$, the difference of the sums of log cosines is $Q(m,d)=\Delta_d^3\phi(m-2d)+\Delta_d^3\phi(m-d)$, where $\Delta_d$ is the forward difference with step $d$. Each term is a triple integral of $\phi^{(3)}$. Since $\phi^{(3)}(t)=-2\sec^2t\tan t$, $Q$ is negative and strictly decreasing in the centre. Choose $M>m+4d$ with $M+2d<\pi/2$. Continuity supplies $0<d'<d$ such that $Q(M,d')=Q(m,d)$. Combine $A(m,d)$ with $B(M,d')$ on one route, and $B(m,d)$ with $A(M,d')$ on the other. Their total angles and cosine products agree. The two cumulative differences have disjoint supports, so the uniform norm is still $d$ and the maximum sorted angle gap is $2d$.
 
 To realize these six-leg routes, choose each unit outgoing direction in four dimensions perpendicular to the current normal, the anchor normal, and the incoming direction when present. This gives successive right turns on the normal sphere and cosine products from the fixed start to each vertex, so the rate calculation applies on each leg. The common final overlap lets an orthogonal transformation fixing the anchor match the endpoints. Small centres and gaps put both routes in a single regular inverse Gauss chart. The construction uses products along prefixes. Products along all contiguous subpaths were used in the two-leg and three-leg example above.
 
-`ARGUED` If the instrument samples the cumulative distribution only at uniformly spaced angle thresholds, two routes can give identical readings. Let $h$ be the spacing, and let the first and last thresholds bracket every leg angle. Both routes have $n$ legs, with sorted angles $a_j,b_j$. If their $G$ values agree at every threshold, then
+`ARGUED` Let $h$ be the threshold spacing, with the first and last thresholds bracketing all leg angles. Both routes have $n$ legs with sorted angles $a_j,b_j$. If $|G_a-G_b|\le e$ at every threshold, set $k=n-j+1$, $p=\lfloor2e/h\rfloor$ and $\delta=2e-ph$. The optimal uniform bound is
+
 $$
-|a_j-b_j|\le h\left(\frac{j-1}{j}+\frac{n-j}{n-j+1}\right).
+|a_j-b_j|\le h(p+2-1/j-1/k)+\delta/\min(j,k)<(p+2)h.
 $$
-Take $x=a_j<y=b_j$, and write $F=G_b-G_a$. Its slope is at least one on $(x,y)$, so the interval cannot contain an entire mesh cell. If $x,y$ lie in adjacent cells $[L,M]$, $[M,R]$, the slope of $F$ is at least $-(j-1)$ on $(L,x)$ and at least $-(n-j)$ on $(y,R)$. The three zero readings then give $x\ge L+h/j$ and $y\le R-h/(n-j+1)$. If $x,y$ lie in the same cell, the zero readings give $y-x\le(j-1)(x-L)+(n-j)(R-y)$, hence $y-x\le h(1-1/\max(j,n-j+1))$. Interchanging the routes handles the other sign.
 
-For three consecutive positive thresholds $L,M,R$, let one route use $j$ copies of $L+h/j$ and $n-j$ of $R$. Let the other use $j-1$ copies of $L$ and $n-j+1$ of $R-h/(n-j+1)$. Both readings at $M$ equal $nM-(j-1)h$, and the sums of the angles agree. The sampled readings coincide at every threshold, and the $j$-th sorted angles attain the bound.
+If each route is within $\varepsilon$ of one observation, take $e=2\varepsilon$; normalized cumulative distributions are first multiplied by their common $\nu T$. To prove the bound, take $x=a_j<y=b_j$ and $F=G_b-G_a$. Its slope on $(x,y)$ is at least one. If the first and last enclosed mesh points are $M,N$, with $q=(N-M)/h$, then $qh\le F(N)-F(M)\le2e$. Edge-cell slope bounds give $j(M-x)\le(j-1)h+e+F(M)$ and $k(y-N)\le(k-1)h+e-F(N)$. The two residual terms sum to at most $2e-qh$, so $y-x\le h(q+2-1/j-1/k)+(2e-qh)/\min(j,k)$. This is nondecreasing in $q$; take $q=p$. Without an enclosed mesh point the gap is below $h$, sufficient for $p\ge1$. For $p=0$, single-cell integration gives $h(1-1/\max(j,k))+2e/\max(j,k)$, also within the bound. Interchange routes for the other sign.
 
-The uniform coefficient $2$ stays sharp when the endpoints must also agree. Take $n=2j-1$, $j\ge2$, and $L=h,M=2h,R=3h$. The difference $F$ is odd about $M$, negative in the left half and positive in the right half, with $|F|\le h$. Put $\phi(t)=\log\cos t$. Equality of the angle sums gives the difference of the log-cosine sums as $Q=\int_L^R F(t)\phi^{(2)}(t)\,dt$. Since $\phi^{(2)}=-\sec^2$ decreases, $Q<0$. Subtracting the constant $\phi^{(2)}(M)$ bounds $|Q|$ by $2h^3\sup_{[L,R]}|\phi^{(3)}|$.
+Zero error is the case $e=0$, giving $h[(j-1)/j+(n-j)/(n-j+1)]$. For adjacent positive thresholds $L,M,R$, give the first route $j$ copies of $L+h/j$ and $n-j$ of $R$, and the second $j-1$ of $L$ and $n-j+1$ of $R-h/(n-j+1)$. Their total angles agree, both read $nM-(j-1)h$ at $M$, and all other threshold readings agree. The gap at rank $j$ attains this bound.
 
-In another cell $[4h,5h]$ with midpoint $m$, append the legs $(m,m)$ to the first route and $(m-u,m+u)$ to the second, for $0\le u\le h/2$. These legs preserve the sampled readings and total angle. Since $\phi^{(2)}\le-1$, the extra log-cosine difference varies continuously from zero to at least $h^2/4$. For sufficiently small $h$, choose $u$ to cancel $Q$. The preceding prefix-product construction registers both endpoints in a common regular inverse Gauss chart. With $2j+1$ legs the $j$-th sorted angles still differ by $2h(1-1/j)$. Increasing $j$ gives the best coefficient uniform in the number of legs.
+The coefficient $p+2$ uniform in leg count remains sharp with common endpoints and reference duration. Fix $e/h$, put $L=h$, $R=(p+3)h$, $W=R-L$, and choose an integer $j>\max(1,W/(2h))$. Set $x=L+W/(2j)$ and $y=R-W/(2j)$. Give the routes respectively $j$ copies of $x$ and $j-1$ of $R$, and $j-1$ of $L$ and $j$ of $y$. Total angles agree. The difference $F$ is zero outside $[L,R]$, equals $t-(L+R)/2$ on $[x,y]$, and returns to zero on each side with slope $-(j-1)$. Every threshold discrepancy is at most $ph/2\le e$, and the sorted gap is $W(1-1/j)$. At $p=0$ this is exactly the zero-error gap $2h(1-1/j)$.
 
-`ARGUED` If the two cumulative readings can differ by up to $e$ at each threshold, the optimal uniform bound changes in whole mesh steps. Put $k=n-j+1$, $p=\lfloor 2e/h\rfloor$ and $\delta=2e-ph$. Then
-$$
-|a_j-b_j|\le h\left(p+2-\frac1j-\frac1k\right)+\frac{\delta}{\min(j,k)}<(p+2)h .
-$$
-When each route is within $\varepsilon$ of the same observation, use $e=2\varepsilon$. If the cumulative distributions are normalized, multiply them by their common $\nu T$ first.
-
-Take $x=a_j<y=b_j$. If $[x,y]$ contains mesh points, let $M,N$ be its first and last and put $q=(N-M)/h$. The slope bound gives $qh\le F(N)-F(M)\le 2e$, so $q\le p$. Integrating over the two partial cells gives $j(M-x)\le(j-1)h+e+F(M)$ and $k(y-N)\le(k-1)h+e-F(N)$. The last two discrepancies sum to at most $2e-qh$. Hence $y-x\le h(q+2-1/j-1/k)+(2e-qh)/\min(j,k)$. This is nondecreasing in $q$, and $q=p$ gives the displayed bound. If the interval has no mesh point, the gap is below $h$, which suffices for $p\ge1$. If $p=0$, the slope bounds within a single cell give $y-x\le h(1-1/\max(j,k))+2e/\max(j,k)$, also within the displayed bound.
-
-Fix $e/h$. The coefficient $p+2$ can be approached with common endpoints and reference duration. Set $L=h$, $R=(p+3)h$ and $W=R-L$. Choose an integer $j>\max(1,W/(2h))$, and set $x=L+W/(2j)$, $y=R-W/(2j)$. The first route uses $j$ copies of $x$ and $j-1$ of $R$. The second uses $j-1$ copies of $L$ and $j$ of $y$. The angle sums agree. The difference $F$ is zero outside $[L,R]$, equals $t-(L+R)/2$ on $[x,y]$, and connects to zero on either side with slope $-(j-1)$. At every threshold the discrepancy is at most $ph/2\le e$, and the gap at rank $j$ is $W(1-1/j)$.
-
-Apply the preceding correction with the two extra legs in $[R+h,R+2h]$. The original difference of log cosines is negative and has magnitude at most $W^3\sup_{[L,R]}|\phi^{(3)}|$. For fixed $p$ and sufficiently small $h$, this is below the available correction $h^2/4$. Continuity gives equal cosine products and retains the mesh discrepancies and total angle. For each finite $j$, further reduce $h$ so that all normal arcs stay in a regular inverse Gauss chart. The prefix-product construction then aligns the endpoints. Varying the number of legs and the mesh scale this way gives the supremum $p+2$ for the uniform coefficient.
+Common endpoints also require matching cosine products. Put $\phi=\log\cos$. Since $F$ is odd about the midpoint, negative on the left and positive on the right, $Q=\int_L^R F\phi''<0$. Subtracting the midpoint value of $\phi''$ gives $|Q|\le W^3\sup|\phi'''|$. At the center $m$ of a separate cell $[R+h,R+2h]$, append $(m,m)$ and $(m-u,m+u)$ to the respective routes, $0\le u\le h/2$, retaining mesh readings and total angle. Since $\phi''\le-1$, this extra difference varies continuously from zero to at least $h^2/4$. For fixed $p$ and small enough $h$ it cancels $Q$. The preceding prefix-product construction puts both routes in one regular inverse Gauss chart and matches endpoints. Added legs do not change the original rank-$j$ gap. Increasing $j$ approaches coefficient $p+2$, including the zero-error coefficient two.
 
 `MODEL / ARGUED` Actual Riemann zeros can set the mesh. The frozen classical RH [@thm-ou-ch03-imported-rh] gives $\rho=1/2+i\gamma$. For $\gamma>0$, the Cayley value $(\rho-1)/\rho=(\gamma+i/2)/(\gamma-i/2)$ has principal half-angle $h(\gamma)=\arctan(1/(2\gamma))$. Use this half-angle as the normal angle spacing.
 
 For a target height $T$, choose an actual ordinate above it and within a bounded distance. The counting formula in Chapter 3 gives $N(t)=L(t)+O(\log t)$ with $L'(t)=(2\pi)^{-1}\log(t/(2\pi))$. If the absolute remainder is bounded by $K\log t$ for sufficiently large $t$, fix $C>4\pi K$. Then $N(T+C)-N(T)>0$ for sufficiently large $T$, so choose $\gamma\in(T,T+C]$. [The zero count in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
 
-Let the target tolerance be $e_T=\alpha h(T)/2$, with fixed $\alpha\ge0$ and $p=\lfloor\alpha\rfloor$. Since $h'(t)=-2/(4t^2+1)$,
-$$
-0\le h(T)-h(\gamma)\le \frac{C}{2T^2},
-\qquad
-\frac{2e_T}{h(\gamma)}=\alpha+O_\alpha(T^{-1}).
-$$
-The ratio stays at least $\alpha$ and tends to $\alpha$, so it eventually belongs to $[p,p+1)$. One-sided zero selection thus preserves the intended step even when the calibration falls on an integer threshold.
+Let the target tolerance be $e_T=\alpha h(T)/2$, with fixed $\alpha\ge0$ and $p=\lfloor\alpha\rfloor$. Since $h'(t)=-2/(4t^2+1)$, $0\le h(T)-h(\gamma)\le C/(2T^2)$, hence $2e_T/h(\gamma)=\alpha+O_\alpha(T^{-1})$ and the ratio is at least $\alpha$. It therefore eventually lies in $[p,p+1)$, including at integer thresholds: one-sided zero selection preserves the step.
 
-If a regular inverse Gauss ball of radius $R_*$ surrounds the anchor, put $h=h(\gamma)$ and $j=\lfloor R_*/(4(p+5)h)\rfloor$. For sufficiently large $T$, the total normal angle of either route above is at most $(2j+1)(p+5)h<R_*$. The routes share their endpoints and reference duration, with sampled discrepancy $ph/2\le e_T$. The gap at rank $j$ is $(p+2)h(\gamma)(1-1/j)$, within $O(T^{-2})$ of the target envelope $(p+2)h(T)$. The frozen theorem supplies the real part of the zero, the counting remainder controls the height selection, and the Cayley half-angle calibrates this normal clock.
-
-[Calibrating normal-clock thresholds from a rational height certificate](appendix-a-actual-normal-frame-dynamics.md#ou-certified-cayley-clock-thresholds)
-
-`MODEL` Physical comparison of clocks in different regions uses a spacetime metric. In a static model with metric $-c^2\mathcal N(q)^2dt^2+g_{\rm body}$ and $\mathcal N(q)>0$, stationary clocks at two sites tick at their respective values of $\mathcal N(q)$ relative to the same static coordinate time. A moving clock integrates $d\tau/dt=\sqrt{\mathcal N(q)^2-\|\dot q\|_{g_{\rm body}}^2/c^2}$ along its timelike worldline. The normal clock potential gives an endpoint equivalence class. Interpreting that class as a physical clock comparison requires a metric and a coupling to the clocks. [Arrival time and proper time along two routes](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
+If a regular inverse Gauss ball of radius $R_*$ surrounds the anchor, put $h=h(\gamma)$ and $j=\lfloor R_*/(4(p+5)h)\rfloor$. For sufficiently large $T$, the total normal angle of either route above is at most $(2j+1)(p+5)h<R_*$. The routes share their endpoints and reference duration, with sampled discrepancy $ph/2\le e_T$. The gap at rank $j$ is $(p+2)h(\gamma)(1-1/j)$, within $O(T^{-2})$ of the target envelope $(p+2)h(T)$. The frozen theorem supplies the real part of the zero, the counting remainder controls the height selection, and the Cayley half-angle calibrates this normal clock. [Calibrating normal-clock thresholds from a rational height certificate](appendix-a-actual-normal-frame-dynamics.md#ou-certified-cayley-clock-thresholds)
 
 Close both routes along the same shortest arc and remove the laboratory direction labels. The average initial-to-final inner product of three orthonormal tangents still gives one third of the transport trace. More generally, take positive acute leg angles $p,q$ and $x,y,z$ with the same total length $s$ and cosine product $H$. A given triple has a matching pair precisely when $s<\pi$ and $\max(0,\cos s)<H\le\cos^2(s/2)$, since $2H=\cos s+\cos(p-q)$. Let $A_1,A_2$ be the principal rotation angles for the one-turn and two-turn paths. The excess of a spherical right triangle satisfies $\tan(H_{uv}/2)=\tan(u/2)\tan(v/2)$. The two triangles in the fan of the three-leg path rotate about perpendicular axes, so the real part of their rotor product is the product of their half-excess cosines. Both routes therefore satisfy $\cos^2(A_j/2)=2\prod_{v\in I_j}\cos^2(v/2)/(1+H)$, with $I_1=(0,p,q)$ and $I_2=(x,y,z)$.
 
@@ -608,12 +649,7 @@ At $c=1/4,1,3$ the retained fractions of the calibrated uniform-input coefficien
 
 ## An endpoint clock integrated along a path {#ou-arc-body-path-integral-clock}
 
-`MODEL` Use the actual boundary’s causal coordinate $U(u)=(1+\sqrt2\sin(\sqrt2u))/2$. Along a piecewise smooth path $\gamma:A\to B$ on which $U$ increases strictly, take $dU$ as the oriented time increment. With actual arclength $s$,
-
-$$
-\int_\gamma dU=U(B)-U(A),\qquad
-\frac{dU}{ds}=\cos(\sqrt2u)\frac{du}{ds}.
-$$
+`MODEL` Use the actual boundary’s causal coordinate $U(u)=(1+\sqrt2\sin(\sqrt2u))/2$. Along a piecewise smooth path $\gamma:A\to B$ on which $U$ increases strictly, take $dU$ as the oriented time increment. With actual arclength $s$, the total reading is $\int_\gamma dU=U(B)-U(A)$ and the local rate is $dU/ds=\cos(\sqrt2u)\,du/ds$.
 
 A forward meridian has $du/ds=1$. On an oblique leg with changing azimuth and positive meridional velocity, $0<du/ds<1$. Time accrued per unit arclength can vary with position and direction. All such paths with the same endpoints share the total reading, and a right join simply adds the integrals of its legs. [Causal coordinates on the actual boundary](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection)
 
@@ -627,22 +663,11 @@ In this regular chart, varying the common endpoint near departure lets the one-j
 
 ### Can the full clock-rate profile count right joins? {#ou-body-equal-clock-rate-geodesics}
 
-`ARGUED` On the regular two-dimensional section of the actual boundary, let a dot denote differentiation in arclength $s$. Inverting the causal coordinate and using unit speed recovers the meridian position and velocity and the magnitude of the azimuthal velocity component.
-
-$$
-u=\frac{1}{\sqrt2}\arcsin\frac{2U-1}{\sqrt2},\qquad
-\dot u=\frac{\dot U}{\cos(\sqrt2u)},\qquad
-f(u)|\dot\varphi|=\sqrt{1-\dot u^2}.
-$$
+`ARGUED` On the regular two-dimensional section of the actual boundary, let a dot denote differentiation in arclength $s$. Inverting the causal coordinate and using unit speed recovers the meridian position and velocity and the magnitude of the azimuthal velocity component: $u=\frac1{\sqrt2}\arcsin\frac{2U-1}{\sqrt2}$, $\dot u=\dot U/\cos(\sqrt2u)$, and $f(u)|\dot\varphi|=\sqrt{1-\dot u^2}$.
 
 At a join take one-sided derivatives. The sign of the azimuthal component remains undetermined. Even with both endpoints known, that sign can change the number of right joins.
 
-Take $a>0$ sufficiently small and put $p=f(a)/\sqrt2$. Since $f(3a)\to f(0)>f(0)/\sqrt2$ and $f$ decreases strictly with $|u|$, we have $f>p$ throughout $|u|\le3a$. Put
-
-$$
-H(u)=\frac{p}{f(u)\sqrt{f(u)^2-p^2}},\qquad
-I=\int_{-a}^{a}H(u)\,du.
-$$
+Take $a>0$ sufficiently small and put $p=f(a)/\sqrt2$. Since $f(3a)\to f(0)>f(0)/\sqrt2$ and $f$ decreases strictly with $|u|$, we have $f>p$ throughout $|u|\le3a$. Put $H(u)=\frac{p}{f(u)\sqrt{f(u)^2-p^2}}$ and $I=\int_{-a}^{a}H(u)\,du$.
 
 $H$ is positive, even and strictly increasing with $|u|$. Its integral over $[a,3a]$ strictly exceeds $I$ on the equally long interval $[-a,a]$. Hence there is a unique $a<b<3a$ with $\int_a^b H=I$, and symmetry gives $\int_{-b}^{-a}H=I$ as well.
 
@@ -674,12 +699,7 @@ For small $I$ the gap is $\Delta=I^2+O(I^4)$. For this known pair, one reading t
 
 At the common point $(-a,I)$, probe the outgoing unit tangent along $e_2$. The two readings are $+1/\sqrt2$ and $-1/\sqrt2$, a gap of $\sqrt2$. A closed absolute-error bound $\varepsilon$ guarantees discrimination exactly when $\varepsilon<1/\sqrt2$. At equality both routes can report zero. At the common endpoint the incoming probe along $e_2$ reads $-p/f(b)$ and $+p/f(b)$, respectively.
 
-For a probe carried by parallel transport, put $Q(u)=\arccos(p/f(u))$, so $Q'=f'H$. Each leg turns a parallel vector by $-\int f'\,d\varphi=-\sigma\Delta Q$. Since $Q$ is even and $Q(a)=\pi/4$, the transport angles are $-J$ on $\Gamma_1$ and zero on $\Gamma_2$. Going out along $\Gamma_2$ and back along reversed $\Gamma_1$, the comparison $P_1^{-1}P_2$ rotates the section through the positive angle
-
-$$
-J=\frac{\pi}{2}-2\arccos\frac{p}{f(b)}\in(0,\pi/2),\qquad
-\sin J=\frac{f(a)^2}{f(b)^2}-1.
-$$
+For a probe carried by parallel transport, put $Q(u)=\arccos(p/f(u))$, so $Q'=f'H$. Each leg turns a parallel vector by $-\int f'\,d\varphi=-\sigma\Delta Q$. Since $Q$ is even and $Q(a)=\pi/4$, the transport angles are $-J$ on $\Gamma_1$ and zero on $\Gamma_2$. Going out along $\Gamma_2$ and back along reversed $\Gamma_1$, the comparison $P_1^{-1}P_2$ rotates the section through the positive angle $J=\frac\pi2-2\arccos\frac{p}{f(b)}\in(0,\pi/2)$, with $\sin J=f(a)^2/f(b)^2-1$.
 
 Uniformly on the three intervals $H=1/f(0)+O(a^2)$, so the equal integrals give $b=3a+O(a^3)$. Expanding $f(u)=f(0)-u^2/\sqrt2+O(u^4)$ gives $J=8\sqrt2\,a^2/f(0)+O(a^4)$. Preparing $e_1$ and reading along $e_2$ gives $\sin J$ for the comparison and zero for a retraced route. The closed error intervals first meet at radius $\sin J/2$. Aligning the section normal with a cube face axis allows the complete gate spectrum or the mean of its largest eight scores to measure this rotation as in the waist example. Executing the spatial geodesic legs with native gates would require preparations, instructions and timings for the legs. [Gate readouts in the waist example](#ou-waist-one-two-right-joins)
 
@@ -845,18 +865,14 @@ With exact readings the three heights may also be close together. Any three dist
 
 The preceding section compares transport along two routes by their rotors on the round $S^3$. In the octant experiment on the round $S^2$, one can append the same arc to both routes and compare the squared entries of the transported frames.
 
-`ARGUED` Fix the round unit sphere of imaginary quaternions, a prescribed initial frame, and transport by the Levi-Civita connection. A short nonantipodal leg from $x$ to $y$ has spinor rotor
-$$
-a_{xy}=\frac{1-yx}{\sqrt{2(1+x\cdot y)}}.
-$$
+`ARGUED` Fix the round unit sphere of imaginary quaternions, a prescribed initial frame, and transport by the Levi-Civita connection. A short nonantipodal leg from $x$ to $y$ has spinor rotor $a_{xy}=\frac{1-yx}{\sqrt{2(1+x\cdot y)}}$.
+
 Quaternion conjugation by this rotor gives the shortest rotation carrying $x$ to $y$. It carries both the tangent to the arc and the fixed normal to the arc plane by parallel transport. For a route of short legs, multiply the rotors on the left in traversal order. Appending a leg acts by another left multiplication.
 
 Closed continuations at $x$ realize every rotation about $x$. Choose $u\perp x$ with $\|u\|=1$, let $H$ rotate about $x$ by $0<|\theta|<\pi$, and put $v=Hu$. The loop $x\to u\to v\to x$ has transport $H$. In fact its first leg has rotation $G$, its equatorial leg has rotation $H$, and the short rotation from $x$ to $v$ is $HGH^{-1}$. The loop therefore acts by $(HGH^{-1})^{-1}HG=H$. Two quarter-turn loops realize the half-turn. If final directions may vary, every prescribed $W\in SO(3)$ is attainable. Choose a transport $G$ from $x$ to $Wx$ by one short leg, or two legs for the antipode, and first run the loop realizing $G^{-1}W$.
 
-Let $R,S\in SO(3)$ have the same first column $x$. Write $S=R\operatorname{Rot}_{e_1}(\phi)$ and let $X(M)$ be the table of entrywise squares. The largest possible value of $\|X(WR)-X(WS)\|_{\max}$ under common continuations is $|\sin\phi|$. If the continuation must be a loop at $x$, the maximum is
-$$
-(1-\min_i x_i^2)|\sin\phi|.
-$$
+Let $R,S\in SO(3)$ have the same first column $x$. Write $S=R\operatorname{Rot}_{e_1}(\phi)$ and let $X(M)$ be the table of entrywise squares. The largest possible value of $\|X(WR)-X(WS)\|_{\max}$ under common continuations is $|\sin\phi|$. If the continuation must be a loop at $x$, the maximum is $(1-\min_i x_i^2)|\sin\phi|$.
+
 For either transverse column, let $r,s$ be its unit vectors in the two frames. The difference of squared readings along row direction $w$ is $w^{\mathsf T}(rr^{\mathsf T}-ss^{\mathsf T})w$. On $x^\perp$ this symmetric matrix has eigenvalues $\pm|\sin\phi|$, as follows from its zero trace and the identity $r\cdot s=\cos\phi$. An unrestricted continuation can align a row with an eigenvector. A loop about $x$ rotates the row's tangent projection through every direction while its squared norm stays $1-x_i^2$. The common first column contributes zero. Hence the squared tables agree after every common loop exactly when $S=R$ or $S=R\operatorname{Rot}_{e_1}(\pi)$.
 
 `MODEL` In the [round-sphere octant spacetime comparison](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), choose bearing $\beta=\pi/4$. The direct transport $D$ and the broken transport $B=D\operatorname{Rot}_{e_1}(\pi/2)$ initially have identical squared tables. In that spacetime schedule both routes have the same arrival time and proper time. Append the spatial reverse of the direct arc with an identical future schedule on both arms. The new transports are $I$ and $\operatorname{Rot}_{e_1}(\pi/2)$, and their squared tables differ by one in maximum norm. Both times remain equal under the common continuation. Thus a single squared table can coincide even for a pair whose future transport readings differ.
@@ -883,11 +899,7 @@ Suppose the relative gate $Q$ may depend on the hidden height. Keep its marginal
 
 ## Largest transport difference at a fixed normal clock {#ou-body-fixed-normal-clock-transport}
 
-`ARGUED` For an acute normal right triangle, put $u=N_A\cdot N_B$, $v=N_B\cdot N_C$ and $w=N_A\cdot N_C=uv$. Pull the three shortest normal arcs back to the regular boundary by the inverse Gauss map. Let $J$ be the principal relative tangent rotation angle of the direct and folded routes in their common endpoint frame, and let $\delta=\sin^2(J/2)$ be the projective fidelity loss. Each actual transport step equals transport along the corresponding normal arc, so the Gram formula above applies on the normal sphere.
-$$
-\delta=\frac{(1-u)(1-v)}{2(1+w)}
-       =\frac{1+w-u-v}{2(1+w)}.
-$$
+`ARGUED` For an acute normal right triangle, put $u=N_A\cdot N_B$, $v=N_B\cdot N_C$ and $w=N_A\cdot N_C=uv$. Pull the three shortest normal arcs back to the regular boundary by the inverse Gauss map. Let $J$ be the principal relative tangent rotation angle of the direct and folded routes in their common endpoint frame, and let $\delta=\sin^2(J/2)$ be the projective fidelity loss. Each actual transport step equals transport along the corresponding normal arc, so the Gram formula above applies on the normal sphere, giving $\delta=\frac{(1-u)(1-v)}{2(1+w)}=\frac{1+w-u-v}{2(1+w)}$.
 
 The common normal clock is $\tau=-\log w$. Fixing it fixes $w$, and the arithmetic–geometric mean inequality gives $u+v\ge 2\sqrt w$. Equality requires the balanced split $u=v=\sqrt w$. The sharp fidelity loss and angle bounds are
 $$
@@ -921,13 +933,7 @@ How much relative azimuth error can the measurement tolerate at zero detuning? A
 
 Return to the nearest-gate problem for a fold with registered gate axes. In an ordered right-handed Hamilton frame aligned with $i,j,k$, follow $A\to B\to C$ with respective vertices $(\cos\alpha,\sin\alpha,0)$, $(1,0,0)$ and $(\cos\beta,0,\sin\beta)$ with $0<\alpha,\beta<\pi/2$. Only the identity and conjugation by $g=(1,1,-1,-1)/2$ can be nearest. Positive $S=\sqrt{1-K^2}-w/(1+w)$ selects $g$ uniquely, negative $S$ selects the identity uniquely, and zero gives a tie. For closed measurement intervals contained in $(0,1)$, intersect the rectangle with the real acute feasible set $0<w<1,\ 2\sqrt w/(1+w)\le K<1$. An empty intersection admits no route. Otherwise every value between the minimum and maximum of $S$ on the intersection is attained, including zero whenever a tie is possible. For example $w\in[13/25,3/5],\ K\in[9/10,97/100]$ permits only the identity. The corner $(13/25,9/10)$ violates feasibility and would report a spurious second gate. [Exact interval extrema and ties](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311182319)
 
-Use the critical-line conclusion of classical RH for a positive zero $\rho=1/2+i\gamma$. The square root of $(\rho-1)/\rho$ with positive real part is $(\gamma+i/2)/\sqrt{\gamma^2+1/4}$. Choose its real part as the normal overlap $w_\gamma$. This assigns a geometric clock to the spectral label. Along zeros of increasing ordinate,
-$$
-\tau_\gamma=\frac1{8\gamma^2}+O(\gamma^{-4}),\qquad
-|J|_{\max}=\frac1{16\gamma^2}+O(\gamma^{-4}),\qquad
-\delta_{\max}=\frac1{1024\gamma^4}+O(\gamma^{-6}).
-$$
-The clock coordinate is reflection invariant. The angle distinguishes transport at the scale of the common clock, and taking projective fidelity turns that difference into a quadratic loss. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+Use the critical-line conclusion of classical RH for a positive zero $\rho=1/2+i\gamma$. The square root of $(\rho-1)/\rho$ with positive real part is $(\gamma+i/2)/\sqrt{\gamma^2+1/4}$. Choose its real part as the normal overlap $w_\gamma$. This assigns a geometric clock to the spectral label. Along zeros of increasing ordinate, we have $\tau_\gamma=1/(8\gamma^2)+O(\gamma^{-4})$, $|J|_{\max}=1/(16\gamma^2)+O(\gamma^{-4})$, and $\delta_{\max}=1/(1024\gamma^4)+O(\gamma^{-6})$.
 
 At these balanced gaps the folded route can join at the waist for all sufficiently large $\gamma$. Put $\alpha=\arccos\sqrt{w_\gamma}$ and $r_0=(\sqrt2-1)/2$. The inverse-Gauss metric in the meridian–angular section is $d\lambda^2/2+r(\lambda)^2d\varphi^2$, with $r(\lambda)=(\sqrt2\cos\lambda-1)/2$. From the waist, the two legs traverse normal angle $\alpha$ along the meridian and equator respectively. Their body length sum is $\alpha(1/\sqrt2+r_0)$. Sine interpolation on the direct normal arc gives $\lambda(t)=(1-t)\alpha+O(\alpha^3)$ and $\varphi(t)=t\alpha+O(\alpha^3)$ in $C^1([0,1])$. Since $r(\lambda)=r_0+O(\alpha^2)$, the two body lengths differ by
 $$
@@ -963,17 +969,12 @@ The affine tetrahedron permutation representation preserves this operator-norm p
 
 ### Error in recovering the normal clock from transport {#ou-body-normal-clock-transport-inverse}
 
-`ARGUED` For the balanced split $u=v=\sqrt w$, put $\tau=-\log w$ and use the orientation with $J\ge0$. The two readouts of the relative transport are
-$$
-S(\tau)=\sin J=\tanh(\tau/2),\qquad
-D(\tau)=\sin^2(J/2)=\frac{1-\operatorname{sech}(\tau/2)}{2}.
-$$
+`ARGUED` For the balanced split $u=v=\sqrt w$, put $\tau=-\log w$ and use the orientation with $J\ge0$. The two readouts of the relative transport are $S(\tau)=\sin J=\tanh(\tau/2)$ and $D(\tau)=\sin^2(J/2)=(1-\operatorname{sech}(\tau/2))/2$.
+
 For $0\le\tau\le H$ and a scalar report with absolute error at most $\xi$, the optimal estimator is the midpoint of the compatible clock interval. For either readout $Z$, let $G_Z=Z^{-1}$ and $d_Z=\min(2\xi,Z(H))$. Its worst error is half the largest increment of $G_Z$ across a readout interval of width $d_Z$. The midpoint of the two endpoint readouts supplies a report that attains this lower bound.
 
-For the signed sine, $G_S(s)=2\operatorname{artanh}s$ is convex, so the worst interval is at the upper endpoint. Its exact error is $[H-G_S(S(H)-d_S)]/2$. At fixed $H>0$ this is $2\cosh^2(H/2)\xi+O(\xi^2)$. For fidelity, $G_D(d)=2\operatorname{arcosh}(1/(1-2d))$. Its derivative decreases to one minimum and then increases, because $D'(\tau)=\operatorname{sech}(\tau/2)\tanh(\tau/2)/4$. Hence the largest increment of $G_D$ is at a range endpoint. If a readout interval straddles the derivative minimum, the derivative of its increment as the interval slides is increasing, so it cannot give a larger interior maximum. The exact error is
-$$
-\frac12\max\{G_D(d_D),\ H-G_D(D(H)-d_D)\}.
-$$
+For the signed sine, $G_S(s)=2\operatorname{artanh}s$ is convex, so the worst interval is at the upper endpoint. Its exact error is $[H-G_S(S(H)-d_S)]/2$. At fixed $H>0$ this is $2\cosh^2(H/2)\xi+O(\xi^2)$. For fidelity, $G_D(d)=2\operatorname{arcosh}(1/(1-2d))$. Its derivative decreases to one minimum and then increases, because $D'(\tau)=\operatorname{sech}(\tau/2)\tanh(\tau/2)/4$. Hence the largest increment of $G_D$ is at a range endpoint. If a readout interval straddles the derivative minimum, the derivative of its increment as the interval slides is increasing, so it cannot give a larger interior maximum. The exact error is $\frac12\max\{G_D(d_D),\ H-G_D(D(H)-d_D)\}$.
+
 At sufficiently small $\xi$ the lower endpoint controls this loss, giving $\sqrt{8\xi}+O(\xi^{3/2})$. The quadratic fidelity near zero therefore has a square-root inverse error. The signed sine has a finite local error gain there.
 
 With an unknown split the two transport readouts alone only bound the clock from below. Indeed for every fixed $w$ the nondegenerate splits attain every positive magnitude up to the balanced maximum. For a reported exact nonzero signed magnitude $s$, every clock in $[2\operatorname{artanh}s,H]$ is feasible within the model, when this interval is nonempty.

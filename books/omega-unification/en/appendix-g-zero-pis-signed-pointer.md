@@ -1,0 +1,343 @@
+# Coherent sign pointers on the zero pi S routes
+
+## A coherent sign pointer for the two equal-time routes {#ou-zero-pis-coherent-signed-pointer}
+
+Assume the apparatus has an accessible orthogonal source $|\sigma,\gamma\rangle$ for the signs $\sigma\in\{+1,-1\}$ of a spectral magnitude $\gamma$. Use a two-dimensional route register $r\in\{S,O\}$, a four-state pointer $|r,\sigma\rangle$, and a clock qubit initialized in $|+_x\rangle$. Two controlled bit flips write the route and sign into the initialized pointer. The controls are the route and the sign factor of the source. The map is unitary since it permutes an orthonormal basis. For a countable magnitude register the construction acts separately on each basis magnitude. The pointer-controlled clock operation on branch $(r,\sigma,\gamma)$ is $\exp(-i(\varphi_r+\sigma\gamma t_r)Z/2)$, where $t_r$ is its calibrated duration and $\varphi_r$ the apparatus phase. This orthogonal block sum is unitary and retains both control registers.
+
+Conditional Pauli $X,Y$ give the cosine and sine of $\varphi_r+\sigma\gamma t_r$. A zero-delay calibration reads $\varphi_r$ itself. After compensating that phase, the additional pointer-controlled bias $\sigma\pi/2$ changes the $X$ expectation on each branch to $-\sin(\gamma t_r)$. Thus subsequent sign pairing retains this quadrature. A fixed-magnitude source uses dimension $2\cdot2\cdot4\cdot2=32$ for the four registers. If the apparatus supplies an exact finite rational phase table $z$, the branch operation $\operatorname{diag}(1,z)$ also fixes the branch scalar, so it specifies an operation on coherent route superpositions as well as the conditional clock law.
+
+For the standard connection $A=(x\,dy-y\,dx)/(1+|z|^2)$ on the printed planar example, the outer upper semicircle of radius $R$, run from left to right, gives $\int_O A=-\pi R^2/(1+R^2)$. Reversal after $z\mapsto-z$ pairs the two $S$ halves and makes $\int_S A=0$. The relative horizontal phase $S/O$ is therefore $\exp(-i\pi R^2/(1+R^2))$, equal to $-i$ at $R=1$. With a fixed sign and common endpoint carrier, the balanced tagged route state in the basis $|O\rangle|O,\sigma\rangle$, $|S\rangle|S,\sigma\rangle$ has logical $Y$ expectation $-1$. This is a joint route-and-pointer measurement. A route-only $Y$ expectation vanishes when the orthogonal pointer is traced out. [The printed S-arc and connection](https://github.com/the-omega-institute/trureturing-books/blob/ec641113b65f8428f8901395dd8f69f5c6fd8fb5/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+The critical-line chart has $|({\rho-1})/\rho|=1$ for both $\rho=1/2+i\gamma$ and its conjugate. Identical geometric carriers for those two signs are therefore consistent with the chart. Any sign pointer obtained from identical input states has identical output distributions. The extra operational premise in the construction above is access to the orthogonal sign-correlated source and its marking coupling. Matching durations with a shared spectral draw and compensated apparatus phases gives identical conditional clock states for the two routes. The geometric holonomy and the retained sign require their respective calibrations.
+
+## The mounting angle determines the duration of exact signed transport {#ou-zero-pis-mounted-echo-optimal-duration}
+
+Mount the zero pi S arc and the outer semicircle in a common ambient spin register. The arcs share their original diameter, and the outer arm may rotate about it. The two tangent lifts relative to their midpoints have unit imaginary quaternion axes $e,f$. Put $c=e\cdot f$ and retain a signed arclength drive $x$. In this calibration a relative call of duration $a$ is
+
+$$
+U_a(x)=\exp(ax f)\exp(2a|x|e),\qquad a|x|\le\pi/4.
+$$
+
+Allow $U_a$, its inverse, and fixed ambient $\mathrm{SU}(2)$ rotations between calls. Charge the sum of the call durations. For a unit target axis $g$ and $t>0$, require the exact output $\exp(txg)$ on both sides of zero. If $|c|<1$, write $\theta=\arccos|c|$. The minimum total duration is
+
+$$
+t\left\lceil\frac{\pi}{2\theta}\right\rceil .
+$$
+
+For orthogonal axes, two calls of duration $t/2$ attain the minimum. Any nonzero tilt away from orthogonality at least doubles the exact duration. Parallel axes cannot extract the signed rotation in this model.
+
+For the construction, put $M=\lceil\pi/(2\theta)\rceil$ and divide a great semicircle of unit axes from $f_0=g$ to $f_M=-g$ into $M$ equal steps of angular length $\pi/M\le2\theta$. Each pair of neighbours admits a unit axis $e_j$ with dot product $c$ with both. For nonantipodal neighbours, multiply their unit angle bisector by $c/\cos(\pi/(2M))$ and add the required component along the normal. For the single orthogonal step take the normal itself. Fixed rotations carry $(e,f)$ to each ordered pair. At $a=t/2$, multiply the forward call of the first pair by the inverse call of the second. The intervening even factors cancel, leaving $\exp(ax f_j)\exp(-ax f_{j+1})$. Multiplying along the semicircle cancels the interior axes. The endpoint factors give $\exp(txg)$, using $2M$ calls.
+
+The lower bound uses rigidity of rotations with one shared parameter. Suppose a finite product of $\exp(xB_i)$ equals $\exp(xH)$ on an open interval. First combine adjacent collinear quaternion generators and remove zero terms. In the remaining matrix product set $x=iy$ and send $y$ to positive infinity. Each factor has leading term $e^{y\|B_i\|}$ times a rank-one projection. The consecutive axes are noncollinear, so consecutive projection ranges are nonorthogonal and the product of leading projections is nonzero. The growth rate is $\sum_i\|B_i\|$. The right side has growth rate $\|H\|$, while differentiation at zero gives $H=\sum_i B_i$. The strict triangle inequality forces the reduction to leave only the target axis. Thus the signed coefficient sums on each unoriented axis are separately conserved. Complex continuation applies because each product with its side of the sign fixed is entire, as is the target.
+
+Move the fixed controls to one end of the schedule. Let $X_i,Z_i$ be the conjugated and direction-signed axes of the odd and even exponents of call $i$, with $X_i\cdot Z_i=c$. Apply conservation separately on the two sides of zero. Subtraction gives a zero coefficient sum on each even axis. Addition gives the odd-axis sum $t[g]$, writing $[-g]=-[g]$. At each even axis, pair the durations with opposite orientations, splitting weights when needed. Their total paired weight is half the full call duration. Each pair contributes $w([u]-[v])$ for unit vectors $u,v$ having dot product $c$ with the same even axis. Therefore $\angle(u,v)\le2\theta$.
+
+Let $d_\theta(u,v)=\lceil\angle(u,v)/(2\theta)\rceil$ count the allowed steps on the sphere. The odd function $\phi(u)=(d_\theta(u,-g)-d_\theta(u,g))/2$ varies by at most one in a step and has $\phi(g)=M/2$. Applying it to the odd-axis sum $t[g]$ shows that $tM/2$ is at most the total paired weight. This proves the lower bound. For $|c|=1$, equality of the two first derivatives forces the signed even vector sum to vanish. The odd sum is parallel term by term with the same ratio, so it also vanishes and cannot give the target derivative.
+
+The exact duration is the same when the output is the whole frame in $\mathrm{SO}(3)$. Fix the spin lift of the schedule to be the identity at zero. Its lift and the target lift now cover the same continuous frame path. Their ratio lies in $\{1,-1\}$ continuously and equals $1$ at zero, so the lifts coincide throughout the interval.
+
+For uniform approximation on a fixed bounded interval on both sides of zero, the minimum limiting budget is $t/\sqrt{1-c^2}$. Write $d=\sqrt{1-c^2}$ and use a two-call comparison that cancels the even factors and leaves $\exp(ax(ce+dg))\exp(ax(-ce+dg))$ with $e\perp g$. Repeating it $N$ times with $a=t/(2dN)$ gives unitary product-formula error at most $|c|t^2x^2/(2dN)$ in that budget. For the converse, any sequence with uniformly bounded budgets has uniformly bounded second derivatives on either side. Uniform convergence therefore forces convergence of both one-sided first derivatives to $tg$. The even vector sum tends to zero, and every projected odd axis $f_i-ce_i$ has norm $d$, giving the lower bound by the triangle inequality. These durations concern the calibrated tangent transport. The common Hopf fibre phase and the availability of acute native gates on unknown data require their own calibrations.
+
+### Exact mountings with fixed controls from the 64 gates {#ou-zero-pis-native-mounted-control}
+
+Restrict the fixed controls to spinor actions generated by the 64 bilateral Hurwitz gates and take the S axis to be the coordinate axis $e=i$. A word acts as $q\mapsto aq\bar b$. Conjugating a left tangent call cancels the right factor, so only conjugation by the left factor rotates the tangent axes. The left-axis rotations are cyclic permutations of the coordinate axes with an even number of sign changes. [The 64 gates and their left and right axis counts](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words)
+
+A nonzero exact target $\exp(txg)$ requires $g$ on an unoriented native orbit line of $f$. If $f\cdot e=0$, a native half-turn about $e$ reverses $f$ and the minimum duration is still $t$. If $c=f\cdot e\ne0$, exact transport exists precisely when all three coordinates of $f$ have absolute value $1/\sqrt3$, so that $f$ is a body diagonal. Its minimum duration is $3t$.
+
+For the existence condition, use the preceding conservation of signed coefficients on each axis. Equal amounts of time can be paired between the opposite orientations of each even axis. The odd contribution of a pair is $w([u]-[v])$, with both directions having dot product $c$ with the same positively oriented coordinate axis. The coordinate magnitudes of each direction are a cyclic shift of $(|c|,|f_j|,|f_k|)$. Whenever the triple has at least two distinct entries, the shifts are distinct and identify the paired coordinate axis. Fix one magnitude tuple and use the sign of that coordinate there and zero on the other tuples. This odd function vanishes on every paired difference and is nonzero on the corresponding target orbit, contradicting the required coefficient $t[g]$. Directions outside the orbit also have zero coefficient. In particular, a coordinate diameter confines both tangent axes to a coordinate plane, where the perpendicular case supplies the exact transport.
+
+For a body diagonal the four oriented odd directions have a fixed product of coordinate signs. For each direction $F$, the available even axes are exactly the three signed coordinate axes $E$ with $F\cdot E=c$. Take an even axis $E_0$ of the target $F$ and a perpendicular signed coordinate axis $E_1$. Choose native odd directions $F_0,F_1$ with dot product $c$ against $E_0,E_1$ and $E_1,-E_0$, respectively. Each choice fixes two signs and leaves the third determined by their product. Write $U_b(E,F)$ for the fixed conjugate of duration $b$. The product
+
+$$
+U_b(E_0,F_0)^{-1}U_b(E_1,F_0)
+U_b(E_1,F_1)^{-1}U_b(-E_0,F_1)
+=\exp(-4b|x|E_0)
+$$
+
+cancels the two odd pairs and then the inner $E_1$ factors. Take $b=t/2$ and multiply on the left by $U_t(E_0,F)$ to get $\exp(txF)$. Inverting the schedule gives the opposite target. These five calls cost $3t$ and are valid for $t|x|\le\pi/4$.
+
+The lower bound tracks the even exponents preceding each odd one. Choose the target $F_\ast$ in the oriented orbit and orient the three coordinate lines by $n_k$ such that $F_\ast\cdot n_k=c$. For any odd axis $F$, its available even axis on line $k$ is $s(F,k)n_k$ for a unique sign $s(F,k)\in\{1,-1\}$. Use $x>0$. Let $h$ be the reduced sequence of preceding even exponents, with even coefficients divided by two. Reduction combines adjacent equal axes and deletes zero terms. At each odd exponent record its signed coefficient at $(h,F)$. Combining adjacent odd exponents adds the two contributions at a common $h$. Combining adjacent even exponents changes only the expression for this prefix. By rigidity, an exact target reduces to one odd exponent. The final $h$ is empty and the only nonzero recorded coefficient is $t$ at $(\varnothing,F_\ast)$.
+
+Set $\Phi(h)=-2\max(r,0)$, where $r$ is the first coefficient of $h$ and $r=0$ for the empty prefix. At the empty prefix give $F_\ast$ weight $3$ and every other direction weight $1$. At a one-letter prefix on line $\ell$ give direction $F$ weight $s(F,\ell)$. Use zero at longer prefixes. A forward call contributes the odd coefficient $a$ at $h$, then moves to $h'$ by its even step $s(F,k)a$. Its inverse reverses both contributions. With $w_F(h)$ the odd weight, we have
+
+$$
+\left|a w_F(h)+\Phi(h')-\Phi(h)\right|\le a .
+$$
+
+Starting at the empty prefix, the potential change is $0$ or $-2a$, and $F_\ast$ always gives $-2a$. From a one-letter prefix, a move along its line has potential change in $[-2a,0]$ or $[0,2a]$ according to its sign, while changing lines leaves the potential unchanged. A longer prefix keeps its first letter through a single move. Sum over the schedule. The potential telescopes and the recorded odd coefficients contribute $3t$. Hence the duration is at least $3t$.
+
+All fixed controls in the construction stay strictly acute on an explicit domain near the unit spinor. Every positive-half left trigram can use a right trigram differing in one sign, giving unit-start overlap $1/2$. Each coordinate half-turn has a two-step word with the same overlaps. For the half-turn about $i$ use addresses $2,10010$, with cyclic axis permutations for the other two. These rotations and the identity exhaust the twelve projective left actions. Implement a conjugated call with such a word before the relative call and its inverse word after it. At $x=0$ the relative call is the identity, so the fixed steps retrace their path. If the initial chord distance to $1$ is $\delta$ and the total relative duration is $A$, the state at each fixed step moves by at most $\delta+3A|x|$ from its unit-start, zero-mark reference. This uses the bound $3a|x|$ on the change of each relative call of duration $a$. A fixed isometry's overlap is $2$-Lipschitz, so $\delta+3A|x|<1/4$ keeps all these overlaps in $(0,1)$. For the body-diagonal construction from $1$ this permits $|x|<1/(36t)$ within the chart.
+
+The limiting native budget for uniform approximation is the least $A$ with $tg\in A K$, where $K$ is the convex hull of the signed native orbit of $f-ce$. The two one-sided first derivatives force this condition for a bounded-budget approximating sequence. Conversely, each orbit vector has a two-call comparison using the native half-turn about its even axis. The even factors cancel and the derivative is the projected odd axis times the total duration. Realize a convex representation of $tg/A$ by these comparisons, scale all durations by $1/N$, and repeat the resulting product $N$ times. Its error is $O(A^2x^2/N)$ by the same unitary product estimate. For a coordinate-plane mounting, $K$ is the coordinate octahedron of radius $\sqrt{1-c^2}$. For a body diagonal, $K$ is the hull of the signed coordinate permutations of $(0,1,1)/\sqrt3$, given by $\|v\|_\infty\le1/\sqrt3$ and $\|v\|_1\le2/\sqrt3$. The latter identification follows by intersecting with each octant, where the vertices are zero, single coordinate vertices and two-coordinate vertices at the coordinate bound. Thus a body-diagonal target has limiting budget $3t/2$.
+
+### Native durations for arbitrary mounting axes {#ou-zero-pis-native-general-frame}
+
+Keep the same two-sided reversible relative call and allow an arbitrary S axis $e$. Here a plane axis has exactly two nonzero coordinates, and a body diagonal has all three coordinates of absolute value $1/\sqrt3$. A nonzero exact target $\exp(txg)$ requires $g$ on an unoriented native orbit line of $f$ and one of the following mountings.
+
+| Even axis $e$ | Odd axis $f$ | Minimum duration |
+| --- | --- | --- |
+| Coordinate axis | Perpendicular to $e$ | $t$ |
+| Coordinate axis | Body diagonal | $3t$ |
+| Body diagonal | Coordinate axis | $2t$ |
+| Plane axis | Coordinate normal to its plane | $2t$ |
+
+The coordinate S classification gives the first two rows. In the third row any two signed odd axes on different coordinate lines have a common native body-diagonal even axis with the prescribed dot product $c$. Two signs specify it, and the native orbit fixes the product of all three signs. Thus two comparisons connect $g$ to $-g$ through a perpendicular coordinate direction at duration $2t$. The ambient bound is exactly $2t$ because $|c|=1/\sqrt3$.
+
+In the fourth row the native half-turn about $f$ fixes $f$ and reverses $e$. Comparing two calls with the same odd axis gives
+
+$$
+U_b(e,f)^{-1}U_b(-e,f)=\exp(-4b|x|e).
+$$
+
+Take $b=t/2$ and multiply on the left by $U_t(e,f)$ to cancel its even factor and get the target at cost $2t$. For the lower bound, again record odd coefficients at the preceding reduced even word $h$, with even coefficients divided by two. Each unoriented even line has two oriented native versions with the same associated forward odd axis. The half-turn that reverses the even axis fixes that odd axis. Give a nonempty prefix potential $-|r|$ if its first letter is associated with $g$, $+|r|$ if associated with $-g$, and zero otherwise, where $r$ is the first coefficient. The empty prefix has potential zero. At the empty prefix give odd axes $g,-g$ weights $2,-2$, with all other weights zero. A call of duration $a$ contributes a combined change of potential and odd weight of absolute value at most $a$. At the empty prefix this follows directly, and elsewhere it follows from the $1$-Lipschitz absolute value. The potential telescopes and the target charge contributes $2t$, giving the sharp bound.
+
+To exclude the other mountings, first consider the stabilizers of the unoriented axes. Nonidentity rotations in the native tetrahedral group are coordinate half-turns and third-turns about body diagonals. Only coordinate axes, plane axes and body diagonals can therefore have nontrivial unoriented stabilizer. If the even stabilizer is trivial, each unoriented even line belongs to one native pair only, and zero even coefficients force all the signed pair durations to vanish. If the odd stabilizer is trivial, a one-axis target would leave nonzero duration on just one native pair, violating even cancellation. Two body diagonals are also excluded. Their oriented orbits each select one orientation per line. In those choices the total even and odd coefficients agree, so a zero even total prevents a nonzero odd target.
+
+When both axes are plane axes, choose one common nonzero coordinate of the original axes. The image of each zero coordinate determines the native cyclic permutation, so either unoriented line identifies the image of the common coordinate. Orient the even and odd lines by the corresponding component relative to their original signs. Each forward native pair then has the same orientation sign in both counts. The two totals agree and the even total vanishes. If the even axis is a plane axis and the odd axis a coordinate line in its plane, the two forward pairs on any one even line reverse both axes simultaneously. Cancellation of the even coefficients on each such line cancels its odd contribution as well.
+
+It remains to pair a plane axis with a body diagonal. The two orientations of a plane line each occur in exactly one native pair. Their associated body diagonals $D,D'$ are distinct and nonantipodal. The factor order can be tested by an action on a set. Give each oriented diagonal $D$ its own disjoint positive ray $P_D(s)$ for $s>0$, and use a common origin $o$. On the positive analytic side, the exponents of each individual unoriented axis form an additive real group, with the even coefficients divided by two. Represent each group by translation on a line through $o$ and by the identity off its line. Different groups can use some of the same rays.
+
+If the plane axis is even, let its negative and positive half-lines be $P_D$ and $P_{D'}$, respectively. Give each odd diagonal $D$ the ray $P_D$ as its positive half-line and a fresh ray as its negative half-line. A forward call first sends $o$ to $P_D(a)$ by the odd coefficient $a$. This point has coordinate $-a$ on its even line and the even translation returns it to $o$. The call with the opposite even direction returns from $P_{D'}(a)$ in the same way. If the plane axis is odd, let its positive and negative half-lines be $P_D$ and $P_{D'}$, and take $P_D$ as the negative half-line of even diagonal $D$. A forward call again moves from $o$ to the specified ray and then returns by the even translation.
+
+In either case every native relative call and its inverse fixes $o$, while a nonzero odd exponent on any target orbit line moves it. The analytic rigidity argument reduces equal exponential words by combining adjacent letters on the same axis, and translations satisfy those same combinations. The fixed-base-point action thus excludes an exact native word for the target and completes the classification.
+
+## The information available to the sign pointer {#ou-zero-pis-cayley-sign-interface}
+
+Let $\rho_+$ and $\rho_-$ be the states of all accessible registers immediately before the sign is recorded. A fixed channel can write an exact orthogonal sign record precisely when the two supports are orthogonal. For necessity, pull the positive-sign effect back through the channel to $0\le E\le I$. Perfect recording gives $\operatorname{tr}((I-E)\rho_+)=\operatorname{tr}(E\rho_-)=0$. Positivity makes $I-E$ vanish on the positive support and $E$ vanish on the negative support, which lie in different eigenspaces of the self-adjoint $E$. For sufficiency let $Q_-$ be the negative support projection and $Q_+=I-Q_-$. The unitary $Q_+\otimes I+Q_-\otimes X$ writes the corresponding bit into an initialized pointer. Its use requires access to the indicated projectors.
+
+The printed modulus at a critical-line zero is the same for both signs. For a richer input, grant the full conjugate Cayley states at real part $1/2$,
+$$
+c_\sigma=\frac{(1/2+i\sigma\gamma,\ -1/2+i\sigma\gamma)}{\sqrt{2(\gamma^2+1/4)}}.
+$$
+Their overlap modulus is $|4\gamma^2-1|/(4\gamma^2+1)$. It remains positive at every finite copy count if $\gamma\ne1/2$. The exact channel criterion therefore precludes an exact orthogonal pointer from these copies alone. A separately readable sign register does provide orthogonal support, even when the Cayley factors overlap. The zero-spectrum calculations here use the book's imported critical-line declaration. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+## The copy scale for an approximate Cayley sign reading {#ou-zero-pis-cayley-copy-scale}
+
+Use the full complex Cayley carrier at a common absolute ordinate $\gamma$, with equal sign priors and $n$ copies conditioned on that one draw. Draw $\gamma$ from the positive ordinates through $T$ with analytic multiplicity. If the magnitude is retained, the optimal sign contrast at $n/T^2\to \tau\in(0,\infty)$ tends to
+$$
+L(\tau)=\int_0^1 \sqrt{1-e^{-\tau/x^2}}\,dx.
+$$
+Here contrast means total variation for the optimal sign measurement, and equal-prior success is one half plus half the contrast. When the magnitude is erased the optimal contrast tends to a different function $U(\tau)$ described below. Both contrasts tend to zero for $n=o(T^2)$ and to one for $n/T^2\to\infty$.
+
+The two pure Cayley states can be written in a fixed orthonormal basis as $(|0\rangle+\sigma |1\rangle/(2\gamma))/\sqrt{1+1/(4\gamma^2)}$. Their overlap modulus is $s_\gamma=|4\gamma^2-1|/(4\gamma^2+1)$. With a retained magnitude the conditional optimal contrast is $\sqrt{1-s_\gamma^{2n}}$. Since $\log s_\gamma=-1/(2\gamma^2)+O(\gamma^{-6})$ at large $\gamma$, this converges uniformly to $\sqrt{1-e^{-\tau/x^2}}$ on every $x=\gamma/T\in[\delta,1]$. The zero-count asymptotic gives $N(xT)/N(T)\to x$ for $x>0$. The discarded $x<\delta$ have limiting mass $\delta$, so letting $\delta$ decrease gives the integral.
+
+For a single copy, erasing the magnitude leaves the optimal contrast unchanged. The even and odd excitation components each span one fixed ray and the corresponding coherence has the same sign for every $\gamma$. For two copies and $t=1/(2\gamma)$, the even vector is $(1,t^2)/(1+t^2)$ and the odd amplitude is $\sqrt2\,t/(1+t^2)$. Thus the erased contrast is
+$$
+2\sqrt2\,\sqrt{\bigl(\mathbb E[t/(1+t^2)^2]\bigr)^2+
+                   \bigl(\mathbb E[t^3/(1+t^2)^2]\bigr)^2},
+$$
+and the retained contrast is $2\sqrt2\,\mathbb E[t\sqrt{1+t^4}/(1+t^2)^2]$. Equality holds exactly when the magnitude is almost surely constant, by the equality condition for the Euclidean norm of the mean of vectors with direction $(1,t^2)$.
+
+For every fixed $n\ge2$ and a magnitude law supported on $\gamma>1/2$, erasure is strictly costly unless the magnitude is constant. For two parameters $t,s\in(0,1)$ let $E_n(w)=((1+w)^n+(1-w)^n)/2$ and $O_n(w)=((1+w)^n-(1-w)^n)/2$. The normalized even and odd excitation inner products are $E_n(ts)/\sqrt{E_n(t^2)E_n(s^2)}$ and $O_n(ts)/\sqrt{O_n(t^2)O_n(s^2)}$. Their ratio, odd divided by even, exceeds one for $t\ne s$. Indeed the logarithm of $O_n(w)/E_n(w)=\tanh(n\,\operatorname{arctanh}w)$ is strictly concave in $\log w$. Its derivative in $\log w$ is $n\sinh(2u)/\sinh(2nu)$ for $u=\operatorname{arctanh}w>0$, strictly decreasing because $x\coth x$ strictly increases. Equality in the trace-norm triangle inequality for erasure would require a common contraction carrying normalized even components to their odd partners, which would preserve these inner products. This argument applies to atoms and to continuous laws.
+
+For arbitrary positive magnitudes, the same criterion gives all equality cases. Write $H(x)=\log(O_n(e^x)/E_n(e^x))$. Reflecting the binomial coefficients gives $H(-x)=H(x)$ for even $n$ and $H(-x)=-H(x)$ for odd $n$. At $x=0$ the derivative vanishes for $n\ge2$. The even case is strictly concave on the entire line, so equality requires a constant magnitude. In the odd case strict concavity on the negative line and strict convexity on the positive line exclude equality for two different points on either side. For a pair $-v,w$ with $0<v<w$, set $m=(w-v)/2$. Then $\tfrac12(H(w)-H(v))=\tfrac12\int_v^w H'(x)\,dx$ is larger than $\int_0^m H'(x)\,dx=H(m)$ by strict increase of $H'$ on the positive line. The reflected inequality handles $v>w$. Hence a nonconstant equality law for odd $n\ge3$ has support in $\{t,t^{-1}\}$ in the $t$ parameter. Conversely the two normalized Gram matrices agree at a reciprocal pair. An isometry between the spans of the two pairs attains the trace-norm bound. In terms of magnitudes, this allows a two-point support with product $1/4$.
+
+For the erased magnitude, identify the normalized symmetric $n$-copy state with a sequence indexed by excitation number $k$ in $\ell^2(\mathbb N_0)$. For $z=\sqrt n/(2\gamma)$ its $k$-th coefficient is
+$$
+\binom nk^{1/2}(\sigma z/\sqrt n)^k(1+z^2/n)^{-n/2}\quad(0\le k\le n).
+$$
+On compact ranges of $z$, these vectors converge in norm uniformly to coherent vectors $|\sigma z\rangle=e^{-z^2/2}\sum_{k\ge0}(\sigma z)^k|k\rangle/\sqrt{k!}$. Indeed every fixed coefficient converges uniformly. The squared tails have uniform bound $z^2/K$ beyond excitation $K$ by the mean of the corresponding binomial or Poisson distribution. Vector convergence implies trace-norm convergence of the projectors. For $x\ge\delta$, $z$ converges uniformly to $\sqrt{\tau}/(2x)$ and the empirical law of $x$ converges to uniform measure. Integrate first on $[\delta,1]$, using the finite-dimensional truncations, and then let $\delta\downarrow0$. This proves trace-norm convergence of the two erased-magnitude states to
+$$
+\rho_\sigma^\tau=\int_0^1 |\sigma \sqrt{\tau}/(2x)\rangle\langle \sigma \sqrt{\tau}/(2x)|\,dx.
+$$
+If $P_e,P_o$ project onto even and odd excitation numbers, then $\rho_-^\tau$ is the parity conjugate of $\rho_+^\tau$. Thus $U(\tau)=\tfrac12\|\rho_+^\tau-\rho_-^\tau\|_1=2\|P_e\rho_+^\tau P_o\|_1$. Cutting off $x<\delta$ and then truncating the excitation number gives a finite matrix approximation, with trace-norm errors tending to zero by the same tail bounds.
+
+Writing $a=\sqrt{\tau}/2$, the even–odd matrix entries take the explicit form
+$$
+\langle 2i|\rho_+^\tau|2j+1\rangle
+=\frac{a\,\Gamma(i+j,a^2)}{2\sqrt{(2i)!(2j+1)!}}\qquad(i,j\ge0).
+$$
+Here $\Gamma$ is the upper incomplete gamma integral. This follows by substituting $z=a/x$ after multiplying the two coherent coefficients.
+
+In fact $0<U(\tau)<L(\tau)<1$ for finite positive $\tau$. Positivity follows from the strictly positive matrix element between excitations zero and one. The labelled contrast is below one by its integrand. To prove the strict middle inequality, write the even–odd block as the integral of the rank-one matrices formed by the even and odd components of $|z\rangle$, $z=\sqrt{\tau}/(2x)$. Equality in the trace-norm triangle inequality would give a common contraction, from the trace-norm polar duality, carrying each normalized even component to its normalized odd component for almost every $z$. It would preserve all their pairwise inner products, since it preserves the norm of each such vector. The even and odd inner products, for two values $z,w>0$, are respectively
+$$
+\frac{\cosh(zw)}{\sqrt{\cosh(z^2)\cosh(w^2)}},\qquad
+\frac{\sinh(zw)}{\sqrt{\sinh(z^2)\sinh(w^2)}}.
+$$
+The second is strictly larger when $z\ne w$. Indeed $s\mapsto\log\tanh(e^s)$ is strictly concave, with derivative $2e^s/\sinh(2e^s)$ strictly decreasing. Its midpoint inequality gives the claimed ratio. Therefore no such contraction exists.
+
+Both $U(\tau)$ and $L(\tau)$ have the small-$\tau$ leading term $\sqrt{\tau}\log(1/\sqrt{\tau})+O(\sqrt{\tau})$. For $L$, split its integral at $x=\sqrt{\tau}$ and expand its integrand above that point as $\sqrt{\tau}/x+O(\tau^{3/2}/x^3)$. For $U$, the $0,1$ matrix element gives the lower bound $2\int_0^1 z e^{-z^2}\,dx$, with $z=\sqrt{\tau}/(2x)$, whose expansion yields the same leading term. The upper bound is $L$. For $n=o(T^2)$ the bound by the retained-magnitude contrast tends to zero by the first integral argument. For $n/T^2\to\infty$, measure each copy in the fixed $(|0\rangle\pm|1\rangle)/\sqrt2$ basis. Its signed mean has magnitude $4\gamma/(4\gamma^2+1)\gg 1/T$ on $\delta T\le\gamma\le T$. The majority error there tends to zero by Hoeffding. Letting $\delta\downarrow0$ proves convergence to perfect approximate recovery in both access regimes.
+
+The loss $L(\tau)-U(\tau)$ has a strictly positive term of order $\sqrt{\tau}$. Write $e(z)=P_e|z\rangle$, $o(z)=P_o|z\rangle$, and use $e_\perp,o_\perp$ for their projections off $|0\rangle,|1\rangle$, respectively. Set
+$$
+D=\int_0^\infty |e_\perp(z)\rangle\langle o_\perp(z)|\,\frac{dz}{z^2}.
+$$
+As $a=\sqrt{\tau}/2\downarrow0$, the even–odd block divided by $a$ equals $\log(1/a)|0\rangle\langle1|+K+o(1)$ in trace norm, where
+$$
+K=\int_0^\infty \left(|e(z)\rangle\langle o(z)|
+       -z\,\mathbf 1_{z<1}|0\rangle\langle1|\right)\frac{dz}{z^2}.
+$$
+Near zero the subtracted numerator is $O(z^3)$ in trace norm by its excitation expansion. At infinity the rank-one norm is at most $1/2$. The trace norm of $t|0\rangle\langle1|+K$ is $t+\operatorname{Re}\langle0|K|1\rangle+\|D\|_1+o(1)$ as $t\to\infty$. To see this, use left and right unitaries of the form $\exp(V/t)$ with bounded skew-adjoint $V$ to cancel the off-diagonal column and row of $K$ relative to the first coordinates. The remaining diagonal blocks have trace norm $|t+\langle0|K|1\rangle|+\|D\|_1$. The discarded terms have trace norm $O(1/t)$.
+
+It follows that
+$$
+\lim_{\tau\downarrow0}\frac{L(\tau)-U(\tau)}{\sqrt{\tau}}
+=\int_0^\infty
+\bigl(\|e(z)\|\|o(z)\|-e_0(z)o_1(z)\bigr)\frac{dz}{z^2}-\|D\|_1>0.
+$$
+For strict positivity, bound $\|D\|_1$ by the integral of $\|e_\perp(z)\|\|o_\perp(z)\|$. The residual integrand is strictly positive by Cauchy–Schwarz on the two vectors of component norms, since the first-coordinate fractions $1/\sqrt{\cosh(z^2)}$ and $z/\sqrt{\sinh(z^2)}$ differ for every $z>0$.
+
+For the uniform common-magnitude limit $X\sim\operatorname{Unif}(0,1)$, there are constants $c>0$ and $\delta=2^{-21}$ such that the contrast loss from erasing $X$ satisfies
+$$
+L(\tau)-U(\tau)\ge c\,e^{-(1-\delta)\tau}
+$$
+for all sufficiently large $\tau$. The labelled deficiency is $O(e^{-\tau}/\tau)$. The receiver and the coherent-state limit are the same as above.
+
+Write $a=\sqrt{\tau}/2$ and $d\mu(z)=a\,dz/z^2$ on $z\ge a$. On $L^2(\mu)$ let $A,E$ have kernels $e^{-(z-w)^2/2}$ and $e^{-(z+w)^2/2}$, respectively. Define synthesis operators $S_j f=\sqrt2\int P_j|z\rangle f(z)\,d\mu(z)$ for the even and odd projections $P_j$. They are Hilbert–Schmidt because their vector-valued kernels have finite squared norm integral. The positive trace-class operators $S_e^*S_e=A+E$ and $S_o^*S_o=A-E$ are their Gram operators. Also $U(\tau)=\|S_e S_o^*\|_1$. Their polar decompositions give
+$$
+U(\tau)=\|(A+E)^{1/2}(A-E)^{1/2}\|_1 .
+$$
+Also $\operatorname{tr}A=1$. For a unit label vector $f$, write $\alpha=\langle f,Af\rangle$ and $\beta=\langle f,Ef\rangle$. Insert the projection onto $f$ and its complement between the square roots. The rank-one term has trace norm $\sqrt{\alpha^2-\beta^2}$. Hilbert–Schmidt Cauchy–Schwarz and the arithmetic–geometric mean bound the other term by $1-\alpha$. Thus
+$$
+1-U(\tau)\ge \alpha-\sqrt{\alpha^2-\beta^2}\ge \frac{\beta^2}{2\alpha}
+$$
+when $\alpha>0$.
+
+Use $z=a(1+\eta u)$, $0\le u\le1$, for a fixed $0<\eta<1$. There $d\mu=\eta(1+\eta u)^{-2}\,du$. Put $f(z)=N(1+\eta u)^2 P_k(2u-1)$ on this interval and zero elsewhere, where $P_k$ is the Legendre polynomial and $N$ makes $f$ a unit vector. Since $\int_0^1P_k(2u-1)^2du=1/(2k+1)$, $N^2\asymp(2k+1)/\eta$. The weights cancel in both quadratic forms. If $R_k(u)=u^k(1-u)^k$, Rodrigues' formula and integration by parts in both variables put $k$ derivatives per variable on the kernel and the factor $R_k(u)R_k(v)/(k!)^2$ in the integrand. The boundary terms vanish.
+
+For $A$, the differentiated kernel is bounded in absolute value by $(\eta a)^{2k}(2k-1)!!$, by the Fourier transform of a standard Gaussian. For $E$ the differentiated kernel equals $(\eta a)^{2k}\operatorname{He}_{2k}(t)e^{-t^2/2}$, with $t=a(2+\eta(u+v))$. The roots of the monic probabilists' Hermite polynomial $\operatorname{He}_{2k}$ have absolute value at most $2\sqrt{2k}$. This follows from the row-sum norm bound on the symmetric tridiagonal matrix with off-diagonals $\sqrt1,\ldots,\sqrt{2k-1}$. When $k\le a^2/8$, every factor $t-\text{root}$ is at least $a$. This bounds the differentiated kernel for $E$ below by $(\eta a)^{2k}a^{2k}e^{-2(1+\eta)^2 a^2}$. Using the beta integral $\int_0^1R_k=(k!)^2/(2k+1)!$, we obtain
+$$
+\frac{\beta^2}{2\alpha}\gg
+ \eta(2k+1)\left(\frac{k!}{(2k+1)!}\right)^2
+ \frac{(\eta^2 a^6)^k}{(2k-1)!!}e^{-4(1+\eta)^2a^2}
+ \gg\frac{\eta}{k}
+ \left(\frac{\eta^2 a^6}{18k^3}\right)^k e^{-4(1+\eta)^2a^2}.
+$$
+Here the second bound uses $(2k+1)!/k!\le(3k)^{k+1}$ and $(2k-1)!!\le(2k)^k$.
+
+Take $\kappa=2^{-16}$, $\eta=\kappa/32$, and $k=\lfloor\kappa a^2\rfloor$. The power base is at least $32/9>2$. The extra exponent cost $8\eta+4\eta^2$ is at most $5\kappa/16$, while $k\log2\ge\kappa a^2/2-\log2$. Absorbing the polynomial factor yields $1-U(\tau)\gg e^{-(4-\kappa/8)a^2}$. Finally $1-L(\tau)\le\int_a^\infty e^{-4z^2}a\,dz/z^2\le e^{-4a^2}/(8a^2)$. Subtracting this smaller deficiency and using $\tau=4a^2$ gives the claimed exponent. The sharp exponential rate remains open.
+
+The same loss lower bound transfers to growing budgets in the finite Cayley ensemble. Let $\lambda=1-2^{-21}$. For any fixed $c_0<1/\lambda$, there are $c>0$ and $\tau_0$ such that for all sufficiently large $T$ and all integers $n$ with $\tau_0\le\tau=n/T^2\le c_0\log T$, the loss between the labelled and erased finite-copy contrasts is at least $c e^{-\lambda\tau}$.
+
+For a finite positive magnitude measure $\nu$, write $\Delta(\nu)=L_\nu-U_\nu$ using unnormalized contrasts. Both quantities scale linearly with the mass. In the even–odd block, $L_\nu$ is the integral of twice the individual trace norms, and $U_\nu$ is twice the trace norm of the integral. The triangle inequality gives $\Delta(\nu_1+\nu_2)\ge\Delta(\nu_1)+\Delta(\nu_2)$, with both terms on the right nonnegative. Restrict to the magnitudes $x=\gamma/T$ in the fixed interval $I=[(1+\eta)^{-1},1]$, with the $\eta$ from the exponential estimate.
+
+On $I$ compare the empirical subprobability measure to the smooth measure with density
+$$
+g_T(x)=\frac{T}{2\pi N(T)}\log\!\left(\frac{Tx}{2\pi}\right).
+$$
+The Riemann–von Mangoldt formula and its $O(\log T)$ remainder give discrepancy $O(1/T)$ on every subinterval of $I$, including endpoints with analytic multiplicity. The density is bounded above and below by positive absolute constants for large $T$. Under $x=(1+\eta u)^{-1}$ the smooth measure has density $w_T(u)\asymp\eta$. For the preceding Gram argument with this subprobability measure, $\operatorname{tr} A$ is its mass $m$, so the projection bound is $m-U_\nu\ge\beta^2/(2\alpha)$. Use $f=N P_k(2u-1)/w_T(u)$ in place of the uniform-law vector. Normalization yields $N^2\asymp\eta(2k+1)$, and the weights cancel exactly. All the same derivative bounds hold. The labelled deficiency $m-L_\nu$ is $O(e^{-\tau}/\tau)$ by the upper density bound. Hence the smooth restricted coherent model has loss $\gg e^{-\lambda\tau}$ with a constant uniform in $T$.
+
+The coherent projectors along $z=\sqrt{\tau}/(2x)$ have trace-norm variation $O(\sqrt\tau)$ on $I$. Indeed their trace distance is $2\sqrt{1-e^{-(z-w)^2}}\le2|z-w|$. Integration by parts with the interval discrepancy bounds the difference between the coherent erased contrasts of the empirical and smooth restricted laws by $O(\sqrt\tau/T)$. The labelled integrand is monotone and bounded by one, so its discrepancy cost is $O(1/T)$.
+
+At each $x\in I$, the squared excitation amplitudes of the actual $n$-copy vector are binomial with parameter $p=z^2/(n+z^2)$. The coherent squared amplitudes are Poisson of mean $z^2$. The total variation distance is at most $np^2+|np-z^2|\le 2z^4/n$, by the binomial-to-Poisson bound and a Poisson coupling. The two amplitude vectors use the same coordinate signs. Their squared norm difference is bounded by twice the total variation distance, so the trace-norm difference of their projectors is $O(z^2/\sqrt n)=O(\sqrt\tau/T)$ uniformly on $I$. This transfers both contrasts to the actual finite-copy ensemble with the same error. Finally $\sqrt\tau/T=o(e^{-\lambda\tau})$ uniformly in the stated growing-budget range. The nonnegative-loss restriction inequality restores the full magnitude ensemble.
+
+## Phase exposure required for an exact sign pointer {#ou-zero-pis-phase-oracle-budget}
+
+Suppose the apparatus receives $x=\sigma\gamma$ only through calibrated phase queries with a known phase orientation and a stable reference. In a finite circuit, the query at stage $j$ is $e^{-ixG_j}$, where $G_j$ is Hermitian with $\|G_j\|\le t_j/2$. Between queries use any $x$-independent operations, including the known offset phases in the constructions below. A finite collection of classical feedback branches can be stored coherently and used to control the next generator. In that case $t_j$ bounds the stage over all branches. Write $\mathcal T=\sum_j t_j$.
+
+Let the apparatus report a positive sign with probability $p_+(x)$. Require no positive report at any negative tested ordinate, and suppose $p_+(\gamma_1)\ge\vartheta>0$, where $\gamma_1$ is the first positive ordinate. Both a deterministic readout and a heralded exact readout with success at least $\vartheta$ at that first ordinate satisfy these conditions. Then
+$$
+ \mathcal T\ge
+ \frac{\pi}{4(T+\gamma_1)}\bigl(2N_{\rm d}(T)\log2-\log(1/\vartheta)\bigr),
+$$
+where $N_{\rm d}(T)$ counts distinct positive ordinates through $T\ge\gamma_1$. In particular a deterministic exact sign circuit requires $\mathcal T=\Omega(\log T)$. A fixed finite budget fails on the full spectrum even when heralding is permitted with positive success at the first ordinate.
+
+Indeed, dilate the fixed operations and write $V(z)$ for the analytic continuation. With positive-report effect $M$, the entire function $p_+(z)=\langle\psi,V(\bar z)^*M V(z)\psi\rangle$ satisfies $|p_+(z)|\le e^{\mathcal T|\operatorname{Im}z|}$. Each continued query has norm at most $e^{t_j|\operatorname{Im}z|/2}$. Every negative tested ordinate is a zero of even order at least two, since this function is nonnegative on the real line and is nonzero at $\gamma_1$. Apply Jensen on a disk centered at $\gamma_1$ of radius $2(T+\gamma_1)$. Each such zero contributes at least $\log2$ per order. Using the mean $2/\pi$ of $|\sin\theta|$ and the lower bound at the center gives the inequality. The count of simple critical-line zeros gives $N_{\rm d}(T)\gg T\log T$. [Simple-zero density, Theorem 1.1](https://arxiv.org/pdf/1002.4127)
+
+There is a stronger criterion for one coherent superposition of delays. Use a pure delay register with probability law $\mu$ supported on $[-A,A]$, and apply the phase $e^{ixt}$ at delay $t$. The two signs are exactly distinguishable on a finite magnitude list if and only if
+$$
+K(\gamma+\gamma')=0\quad\text{for all listed }\gamma,\gamma',
+\qquad K(z)=\int e^{izt}\,d\mu(t).
+$$
+The overlap of a positive-sign state and a negative-sign state equals this transform at a pair sum. Their spans must be orthogonal for one binary measurement to be exact, and orthogonality also suffices. Let $S_T$ be the set of distinct pair sums. Jensen at radii $2T$ and $2eT$ gives $A\ge\pi |S_T|/(2eT)$, since $K(0)=1$, $K$ vanishes at both signs of each sum and $|K(z)|\le e^{A|\operatorname{Im}z|}$.
+
+For an upper bound convolve the symmetric two-point delay laws on $\{\pm\pi/(2s)\}$ for $s\in S_T$. Their transform is a product of cosines with a zero at every required sum. The resulting finite coherent register has half-width $(\pi/2)\sum_{s\in S_T}1/s=O(T\log^2 T)$. To bound the sum, count ordered pairs with maximum ordinate in each dyadic interval and use the zero count $O(u\log u)$ through its upper endpoint $u$. If the pair sums of unordered pairs are all distinct, the lower bound has the same order $T\log^2 T$. This last sharp order uses the explicitly stated additive hypothesis. [Earlier positive filters for prescribed zero frequencies](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-window-zero-budget)
+
+### A deterministic adaptive construction
+
+The same finite sign list admits a deterministic protocol with at most $2m-1$ phase queries and budget
+$$
+ \mathcal T\le 2\pi\sum_{j=1}^m\gamma_j^{-1}.
+$$
+It retains the original two signed candidate lists and repeats the following test while both are nonempty. Let $+\gamma_i$ and $-\gamma_j$ be the largest remaining magnitude at each sign. Query for time $\pi/(\gamma_i+\gamma_j)$ from a fresh Ramsey state. The two tested parameters give orthogonal output states. Measure in their basis, then discard the tested candidate belonging to the other outcome. The true parameter is never discarded, since following either of the tested values it has zero probability of producing the outcome that would discard it. An empty list therefore determines the sign with certainty.
+
+After $r$ eliminations, at least one of the signs has lost at most $\lfloor r/2\rfloor$ candidates. Its largest remaining magnitude is at least $\gamma_{m-\lfloor r/2\rfloor}$. Thus the maximum query time across all branches at this stage is at most $\pi/\gamma_{m-\lfloor r/2\rfloor}$. Add these bounds over $0\le r\le2m-2$, padding a finished branch with zero exposure, to obtain the displayed budget. On the zero catalogue, partial summation gives $O(\log^2 T)$ for this construction.
+
+The upper order is sharp among strategies that choose one remaining candidate from each sign, make the minimal-duration orthogonal Ramsey test, and delete just the candidate contradicted by the result until one list is empty. Follow a branch that always deletes the candidate of greater magnitude, choosing a fixed tie rule. Until the two least-magnitude candidates are compared with each other, both survive. Each lies in the closed interval between the two tested inputs. For the minimal duration, an input strictly inside that interval gives both outcomes positive probability. At an endpoint the sole possible outcome keeps that endpoint. Thus the prescribed branch is possible for each of the two least-magnitude inputs up to their comparison. At that comparison take the surviving endpoint as the true input. From then on it stays in the tested intervals and is never chosen for deletion. This realizes the entire prescribed branch with positive probability for that input. Every test that deletes magnitude $d$ costs at least $\pi/(2d)$, and the list that empties loses every magnitude. The worst-branch exposure is at least $(\pi/2)\sum_j\gamma_j^{-1}=\Omega(\log^2T)$ on the zero catalogue.
+
+### Sharp logarithmic cost for heralding
+
+For a prescribed finite list $0<\gamma_1<\cdots<\gamma_m\le T$, let $\vartheta_*(\mathcal T)$ be the supremum of the minimum success probability over both signs and all listed magnitudes, among exact heralded circuits with phase budget at most $\mathcal T$. The circuit may output a failure flag. For $0<\mathcal T\le \pi m/(2T)$, set
+$$
+B=2\sum_{j=1}^{m}\log\frac{\pi m}{\mathcal T(\gamma_j+\gamma_1)}.
+$$
+Then
+$$
+ B-2m\ \le\ \log\frac1{\vartheta_*(\mathcal T)}\ \le\ B+\log 2.
+$$
+The inequalities concern arbitrary finite adaptive circuits of the stated oracle type.
+
+For the lower bound on the logarithmic cost, center Jensen at $\gamma_1$ and use radius $R=\pi m/\mathcal T$. Each negative input is a double zero of $p_+$, at distance $\gamma_j+\gamma_1$ from the center. Since $R\ge2T$, Jensen and the same growth bound give
+$$
+\log\frac1{p_+(\gamma_1)}
+\ge 2\sum_j\log\frac{R}{\gamma_j+\gamma_1}-\frac{2\mathcal T R}{\pi}=B-2m.
+$$
+The minimum success over the list is bounded by the success at that input.
+
+To attain the other inequality, choose a tentative sign $\epsilon$ by a fair independent coin. At step $j$ perform a Ramsey test of $x+\epsilon\gamma_j$ with delay $t=\mathcal T/m$ from a fresh qubit. Its designated outcome has probability $\sin^2(t(x+\epsilon\gamma_j)/2)$. The known offset uses an $x$-independent phase. Report $\epsilon$ only if every step gives its designated outcome. A wrong sign forces one probability to vanish. For a correct sign, the sum of magnitudes lies in $[\gamma_1+\gamma_j,2T]$, so all arguments remain in the monotonic half-quadrant. The worst success is attained at $\gamma_1$ and equals $\frac12\prod_j\sin^2(\mathcal T(\gamma_1+\gamma_j)/(2m))$. The chord bound $\sin u\ge2u/\pi$ for $0\le u\le\pi/2$ yields the upper bound on the logarithmic cost.
+
+For the zero catalogue through $T$, $m\asymp T\log T$, and $\sum_j\log(T/(\gamma_j+\gamma_1))=O(m)$ by partial summation of the zero count. In the regime $\mathcal T=o(\log T)$ this gives the leading logarithmic price $2m\log(m/(T\mathcal T))+O(m)$ for exact heralding.
+
+### The sharp deterministic phase budget under RH {#ou-zero-pis-sharp-deterministic-phase-budget}
+
+Assume the imported classical Riemann Hypothesis. With the same calibrated phase reference and known fixed controls, exact deterministic sign readout through height $T$ has minimum exposure $\Theta(\log T)$. The lower bound is the Jensen bound above. For the upper bound we construct a bounded trigonometric polynomial with exact values on both signed parts of the catalogue, then synthesize its measurement with equal-duration qubit queries. [Imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+Write $\Xi(x)=\xi(1/2+ix)$. Its standard positive cosine representation implies $|\Xi(x)|\le\Xi(0)$ for real $x$. To see the positivity with this variable convention, let $\psi(y)=\sum_{n\ge1} e^{-\pi n^2y}$ and $f(u)=e^{u/2}\psi(e^{2u})$. Splitting the Mellin integral for the completed zeta at one and using the Jacobi theta transformation gives
+$$\Xi(x)=\frac12-2(x^2+1/4)\int_0^\infty f(u)\cos(xu)\,du.$$
+The same transformation gives $f(-u)=f(u)+\sinh(u/2)$, hence $f'(0)=-1/4$. Two integrations by parts rewrite the display as $2\int_0^\infty(f''-f/4)\cos(xu)\,du$. Each summand of $f''-f/4$ is $e^{u/2-r}(4r^2-6r)$ with $r=\pi n^2e^{2u}\ge\pi$ for $u\ge0$, and is positive. Under RH, the even order-one Hadamard product paired at $\pm\gamma$ gives
+$$ \frac{\Xi(x)}{\Xi(0)}=\prod_{\gamma>0}(1-x^2/\gamma^2), $$
+where each ordinate occurs with analytic multiplicity. The convergence of $\sum\gamma^{-2}$ follows from the usual zero count. In the paired factorization the exponential prefactor is constant by evenness and is removed by division at zero.
+
+Take $U=T$, $\delta=\pi/(2U)$ and $s_\gamma=\sin^2(\delta\gamma)$ for $0<\gamma\le U$. Choose the integer
+$$ b=\max\{1,\lceil\sum_{\gamma>U} U^2/\gamma^2\rceil\}. $$
+The zero count gives $b=O(U\log U)$ by summing the upper dyadic bands. Define
+$$ q(s)=(1-s)^b\prod_{0<\gamma\le U}(1-s/s_\gamma). $$
+Its degree $d$ is $O(T\log T)$, it has $q(0)=1$, and its roots are positive. More precisely, if $N(t)$ counts ordinates with multiplicity, then
+$$ d= N(U)+\sum_{\gamma>U}U^2/\gamma^2+O(1)
+     =2U^2\int_U^\infty N(t)t^{-3}\,dt+O(1)
+     =\frac U\pi\log\frac{U}{2\pi}+O(\log U). $$
+The second equality follows by integrating $2U^2t^{-3}$ from $\max(U,\gamma)$ and summing. The last uses the Riemann–von Mangoldt formula. We claim $|q(s)|\le1$ for all $0\le s\le1$.
+
+For $s<1$ write $s=\sin^2\theta$, $\theta\in[0,\pi/2)$ and $x=\theta/\delta$. With $\phi=\delta\gamma$ the addition formula gives
+$$1-\frac{\sin^2\theta}{\sin^2\phi}=
+\left(1-\frac{\theta^2}{\phi^2}\right)
+\frac{\operatorname{sinc}(\phi+\theta)\operatorname{sinc}(\phi-\theta)}{\operatorname{sinc}^2\phi}.$$
+Here $\operatorname{sinc}(v)=\sin(v)/v$ continued by one at zero. The quotient on the right is in $[0,1]$ by concavity of $\log\operatorname{sinc}$ on $(-\pi,\pi)$. Its second derivative is $1/v^2-1/\sin^2v<0$ away from zero and has negative limiting value at zero. This bounds the absolute product over $\gamma\le U$ by the corresponding truncated $\Xi$ product. For the tail, put $y=(x/U)^2$. By convexity of $r\mapsto-\log(1-r y)$ on $[0,1]$,
+$$ -\sum_{\gamma>U}\log(1-x^2/\gamma^2)
+\le -b\log(1-y)\le -b\log(1-s). $$
+The last inequality uses $\sin\theta\ge2\theta/\pi=x/U$. Thus the full positive tail of the $\Xi$ product is at least $(1-s)^b$. With the bound on $|\Xi(x)|$, this gives $|q(s)|\le1$. At $s=1$ the factor $(1-s)^b$ gives the result directly.
+
+For $r>0$ define a real polynomial in $s$ by
+$$ H_r(s)=\frac{1-(q(s)/q(-r))^2}{s+r},\qquad
+P(s)=\frac1\pi\int_0^\infty r^{-1/2}H_r(s)\,dr. $$
+The division is exact and $\deg H_r\le2d-1$. Each coefficient stays bounded as $r\downarrow0$ since $q(0)=1$ and the quotient extends by polynomial division. Each is $O(1/r)$ as $r\to\infty$, by writing the numerator as $(q(-r)^2-q(s)^2)/q(-r)^2$ and factoring the divided difference of $q^2$. Hence the coefficient integrals converge and $\deg P\le2d-1$. Since the roots of $q$ are positive, $q(-r)\ge1$. For $0<s\le1$ the integrand is bounded between zero and $r^{-1/2}/(s+r)$. The classical integral of the latter divided by $\pi$ is $s^{-1/2}$. At every root $s_\gamma$ of $q$ the upper bound is attained. For a finite computation of the coefficients, $P$ is the Hermite interpolant of $s^{-1/2}$ with twice each multiplicity in $q$. Indeed, $s^{-1/2}-P(s)$ is $q(s)^2$ times a smooth function near every positive root, by subtracting the two integrals. These $2d$ conditions uniquely determine $P$. It follows that
+$$ p(\theta)=\frac{1+\sin\theta\,P(\sin^2\theta)}2 $$
+is a real trigonometric polynomial of degree at most $4d-1$. It takes values in $[0,1]$ on the full circle and takes exact values $1$ at $\theta=\delta\gamma$ and $0$ at $\theta=-\delta\gamma$ for each tested ordinate.
+
+For synthesis put $z=e^{i\theta}$. By scalar Fejér–Riesz, $p=|a(z)|^2$ and $1-p=|c(z)|^2$ for ordinary polynomials $a,c$ of degree at most $4d-1$. The column $v=(a,c)^t$ has unit norm on the circle. If its degree is $e>0$, the leading coefficient $v_e$ is orthogonal to the constant coefficient $v_0$ by the $e$-th Fourier coefficient of its squared norm. The projection $\Pi$ onto the leading coefficient line therefore makes $(I-\Pi+z^{-1}\Pi)v(z)$ a polynomial of degree at most $e-1$ still of unit norm on the circle. Iterate to a constant unit column. Reversing the factorization, each factor $I-\Pi+z\Pi$ is implemented, up to a common scalar phase, by $e^{-ix\delta(I/2-\Pi)}$. Each $I/2-\Pi$ is a conjugate of the same $Z/2$ by a known fixed control, so one physical phase generator suffices for all queries. Reading the first coordinate after at most $4d-1$ queries realizes $p$. The total exposure is at most $(4d-1)\delta=2\log(T/(2\pi))+O(\log T/T)$. An effective zero-count upper bound suffices to choose an integer damping exponent without a catalogue beyond $T$. The physical source of the calibrated phase access in the equal-time apparatus remains open.
+
+### A leading upper coefficient of one {#ou-zero-pis-leading-sharp-phase-budget}
+
+The damping exponent in the preceding construction can be reduced to $O(T)$. The leading zero density cancels between the sinc distortion and the omitted product tail. Consequently the same circuit construction has exposure at most $\log(T/(2\pi))+O(1)$. If the distinct positive ordinate count is asymptotic to the multiplicity-inclusive count, this leading coefficient is also necessary.
+
+Put $U=T$, $s=\sin^2\theta<1$, $x=2U\theta/\pi$, $y=(x/U)^2$ and $S=-\log(1-s)$. With $g(v)=\log\operatorname{sinc}(v)$ on $(-\pi,\pi)$, define
+$$
+F(t)=\begin{cases}
+ g(\pi t/(2U)+\theta)+g(\pi t/(2U)-\theta)-2g(\pi t/(2U)),&0\le t\le U,\\
+ -\log(1-x^2/t^2),&t>U.
+\end{cases}
+$$
+For $x$ outside the zeros, the logarithm of the undamped sine-product modulus is $\log|\Xi(x)/\Xi(0)|+\sum_{\gamma>0}F(\gamma)$. The desired product bound at zeros follows directly from its factors.
+
+On $[0,U]$, $F$ is nonpositive and nonincreasing. Indeed the Euler sine product expands $g(v)$ as a power series in even powers with negative coefficients. In each term of $g(\phi+\theta)+g(\phi-\theta)-2g(\phi)$ only positive even powers of $\theta$ remain, with nonpositive coefficients in the nonnegative variable $\phi$. At $U$ this branch has value $\log(1-s)-\log(1-y)\in[-S,0]$. On $(U,\infty)$ the positive branch is decreasing with limit zero and obeys $F(t)\le (U/t)^2 S$ by the convexity estimate above. Its absolute derivative is $2x^2/[t(t^2-x^2)]$, in particular $O(x^2/t^3)$ on $[2U,\infty)$.
+
+For constant density the integral vanishes. Indeed $\int_0^\infty\log|1-x^2/t^2|\,dt=0$, as follows by evaluating the continuous antiderivative $t\log|1-x^2/t^2|+x\log|(t+x)/(t-x)|$ at the endpoints. Also
+$$\int_0^{\pi/2}\log|1-\sin^2\theta/\sin^2\phi|\,d\phi=0.$$
+To verify the latter, split the integrand into $\log|\sin(\phi+\theta)|+\log|\sin(\phi-\theta)|-2\log\sin\phi$. The derivative of the integrated expression in $\theta$ vanishes by symmetry at the integration endpoints, and its value at zero is zero. Subtract the first integral from the second after the change $\phi=\pi t/(2U)$. The log-sinc identity yields $\int_0^\infty F(t)\,dt=0$.
+
+Write $N(t)=(t/(2\pi))(\log(t/(2\pi))-1)+E(t)$ with $|E(t)|\le C_0\log(2+t)$. In the integral of $F$ against the smooth count, the constant part $\log(U/(2\pi))/(2\pi)$ of its density contributes zero. The remaining part has absolute value at most $US/\pi$. Below $U$ use $|F|\le S$ and integrate $|\log(t/U)|$. Above $U$ use $(U/t)^2 S$ and integrate $\log(t/U)$. The Stieltjes contribution of $E$ has absolute value at most $6C_0 S\log(3+2U)$ for $U\ge1$. In fact, the boundary terms at $U$ across the two branches cost at most $C_0 S\log(2+U)$ since the jump of $F$ is $S$. The variations below $U$ and from $U$ to $2U$ each cost at most $C_0 S\log(2+2U)$. Beyond $2U$ use $|F'|\le 8x^2/(3t^3)$, $x^2/U^2\le S$, and $\log(2+t)\le\log(2+2U)+\log(t/(2U))$. An ordinate exactly at $U$ is assigned to the first branch. Thus $b=\lceil U/\pi+6C_0\log(3+2U)\rceil$ suffices in $q$. The degree is $N(U)+b$ and the exposure is at most $(4d-1)\pi/(2U)=\log(U/(2\pi))+1+O(\log U/U)$ for this choice.
+
+For the leading lower bound let $p_+(x)$ be the positive probability of any exact deterministic circuit with exposure $\mathcal T$. Its boundary values on the tested catalogue satisfy $p_+(\gamma_j)=1$ and $p_+(-\gamma_j)=0$ for every $j$. Between $-\gamma_1$ and $\gamma_1$ there is a real $c$ with $p_+'(c)=1/(2\gamma_1)$ by the mean-value theorem. Every tested input is an extremum of $p_+$ on the real line, hence a zero of its derivative. Both endpoints of each consecutive positive interval have probability one, and both endpoints of each consecutive negative interval have probability zero. Apply Rolle's theorem to $p_+$ itself on each such interval to get a derivative zero in its open interior. If $\gamma_j$ denotes the increasing distinct catalogue, this yields four derivative zeros within $\gamma_j+\gamma_1$ of $c$ for each $j\ge2$, counting new zeros from the two signs and the two preceding open intervals. The two first signed inputs supply two more. By Cauchy's estimate on radius $1/(1+\mathcal T)$, $|p_+'(z)|\le e(1+\mathcal T)e^{\mathcal T|\operatorname{Im}z|}$. Jensen at $c$ of radius $T+\gamma_1$ now gives
+$$\frac{2\mathcal T(T+\gamma_1)}\pi+\log\bigl(2e\gamma_1(1+\mathcal T)\bigr)
+\ \ge\ 4\int_0^T\frac{N_{\rm d}(u)}u\,du-O(\log^2 T).$$
+Here the error absorbs the first pair and the difference between $\log(T/\gamma_j)$ and $\log((T+\gamma_1)/(\gamma_j+\gamma_1))$, since $\sum_{\gamma_j\le T}\gamma_j^{-1}=O(\log^2 T)$. If $N_{\rm d}(T)\sim T\log T/(2\pi)$, this gives $\mathcal T\ge(1-o(1))\log T$ for any sequence of circuits with $\mathcal T=O(\log T)$. Circuits with larger exposure already obey that asymptotic lower bound. Under this additional distinct-count hypothesis the minimum is asymptotic to $\log T$.
