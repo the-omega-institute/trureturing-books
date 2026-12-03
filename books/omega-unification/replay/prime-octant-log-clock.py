@@ -2459,7 +2459,16 @@ def verify_poisson_reference(first, gamma):
     assert omitted < arb("0.005772")
     assert arb("0.9479") < gain*retained_low + noise < gain*retained_high + noise < arb("0.9550")
     verify_prime_threshold_jump(gamma, mass, (1-noise)/gain)
+    verify_prime_window_moments(gamma, mass, (1-noise)/gain)
     print("Full-spectrum response", full.str(13), "first-zero mixture threshold", fraction.str(9))
+
+
+def poisson_gate_calibration(delay, gamma):
+    """Smooth Poisson background and first-zero response at a positive delay."""
+    x = delay.exp()
+    numerator = ((x-1)*(x-1).log() - (x+1)*(x+1).log() - 2*(x-1)*x.log()
+                 + 2*x*(1+arb.const_euler()) + 2 - 2*(2*arb.pi()).log())
+    return numerator/(4*x.sqrt()), 1-(gamma*delay).cos()
 
 
 def verify_prime_threshold_jump(gamma, mass, threshold):
@@ -2469,7 +2478,6 @@ def verify_prime_threshold_jump(gamma, mass, threshold):
     kernel = (step/2).sinh()
     weight = -2*(step/2).cosh()
     calibration_error = arb("0.00001")
-    euler = arb.const_euler()
     # Rounded model predictions, in increasing delay order. The control removes the atom.
     examples = [(center, ("0.155269262", "0.149440322", "0.159359674")),
                 (arb(0), ("0.155269262", "0.149440322", "0.143413122"))]
@@ -2478,11 +2486,7 @@ def verify_prime_threshold_jump(gamma, mass, threshold):
         uncertainty = arb(0)
         for j, observation in zip((-1, 0, 1), rounded):
             delay = center + j*step
-            x = delay.exp()
-            numerator = ((x-1)*(x-1).log() - (x+1)*(x+1).log() - 2*(x-1)*x.log()
-                         + 2*x*(1+euler) + 2 - 2*(2*arb.pi()).log())
-            background = numerator/(4*x.sqrt())
-            first = 1 - (gamma*delay).cos()
+            background, first = poisson_gate_calibration(delay, gamma)
             surplus = atom*kernel/two.sqrt() if j == 1 else arb(0)
             full = 1 - (background+surplus)/mass
             assert full < threshold < first
@@ -2507,6 +2511,67 @@ def verify_prime_threshold_jump(gamma, mass, threshold):
         assert bound < arb("0.002")
         print("Three rounded gate thresholds", *rounded, "recovered mass", estimate.str(9),
               "calibration error bound", bound.str(6))
+
+
+def verify_prime_window_moments(gamma, mass, threshold):
+    """Test what four outer thresholds and one interior threshold can distinguish."""
+    outer = [arb(i)/1000 for i in (690, 692, 694, 696)]
+    inner = arb(69315)/100000
+    step = outer[1]-outer[0]
+    kernel = (step/2).sinh()
+    middle_weight = 2*(step/2).cosh()
+    prime = arb(2).log()
+    split = arb(1)/4000
+    components = [(-(arb(1)/2+split).log(), prime/2),
+                  (-(arb(1)/2-split).log(), prime/2)]
+    models = [[(prime, prime)], components]
+    # Both inputs have the same total mass and the same weighted mean of exp(-xi).
+    # Include a nonzero smooth homogeneous nuisance in both simulated instruments.
+    first_thresholds = []
+    for count, atoms in enumerate(models, 1):
+        readouts = []
+        for index, delay in enumerate([*outer, inner]):
+            background, first = poisson_gate_calibration(delay, gamma)
+            hinge = sum((weight*(-position/2).exp()*((delay-position)/2).sinh()
+                         for position, weight in atoms if delay > position), arb(0))
+            nuisance = ((delay-prime)/2).sinh()/50
+            full = 1 - (background+hinge+nuisance)/mass
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            if count == 1:
+                first_thresholds.append(fraction)
+            elif index < 4:
+                assert abs(fraction-first_thresholds[index]) < arb("0.00000001")
+            else:
+                assert fraction-first_thresholds[index] > arb("0.004")
+            noisy = fraction+arb("0 +/- 0.00001")
+            response = 1-threshold+(first-threshold)*noisy/(1-noisy)
+            readouts.append(mass*response-background)
+
+        # The two differences remove the unknown homogeneous response.
+        t0, t1, t2, t3, interior = readouts
+        left = t0-middle_weight*t1+t2
+        right = t1-middle_weight*t2+t3
+        assert left > 0 and right > 0
+        low_weight = (outer[1]/2).exp()*left
+        high_weight = (outer[2]/2).exp()*right
+        total = (low_weight+high_weight)/kernel
+        # Compute -log(N/M) near the left endpoint to avoid interval cancellation.
+        location = outer[1]-(1-(1-(-step).exp())*high_weight/(low_weight+high_weight)).log()
+        assert abs(total-prime) < arb("0.004")
+        assert abs(location-prime) < arb("0.000012")
+
+        def extend(lo, hi):
+            return (((outer[hi]-inner)/2).sinh()*readouts[lo]
+                    + ((inner-outer[lo])/2).sinh()*readouts[hi])/kernel
+
+        gap = interior - extend(0, 1).max(extend(2, 3))
+        if count == 1:
+            assert abs(gap) < arb("0.000002")
+        else:
+            assert arb("0.000058") < gap < arb("0.000064")
+        print("Positive masses in window", count, "mass error", (total-prime).abs_upper().str(5),
+              "position error", (location-prime).abs_upper().str(5), "interior surplus", gap.str(8))
 
 
 def verify_common_drift(outputs, markers, pairs):
