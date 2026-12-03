@@ -159,6 +159,12 @@ $$
 
 首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
 
+**能否用同一组权重直接检验整个区间？** 固定各配对命令与权重。对某格 $j$，每条命令在整个允许窗口内要么始终激活该格，要么恒给零。把激活项的双曲正弦展开后，该格的带符号总响应是 $A_j e^{s_j u}+B_j e^{-s_j u}$，其中系数由命令与权重确定。要在闭区间上验证同一证据，逐格检查两端点。若 $A_j,B_j<0$，且 $\log(B_j/A_j)/(2s_j)$ 在区间内，还要检查该驻点。这些候选点包含该格的最大响应，因此逐格最大值加上误差盒项小于带符号观测，就是这组权重在整个区间严格分离的充要条件。 [指数响应的最大值](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.exp_score_has_endpoint_or_stationary_max) · [整段判据](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.paired_certificate_iff_candidates)
+
+这里先固定同一组权重，再检验所有偏移。逐点各自有分离权重时，共用一组权重的条件仍需单独验证。
+
+原有 64 格中，选择最低钟率对应的两个命令，取权重 $(1,-1)$。设 $m_*$ 是第二个命令在最低钟率格、零偏移时的均值系数，$s_*$ 是该格钟率，$J$ 是均值增益。以 $(m_*-Js_*b/2,m_*)$ 作为待检验的读数，零容差时这组权重排除 $[-b,b]$ 的每个偏移。另一方面，把全部质量放在最低钟率格，零偏移时两条读数均落在放大后的 $2b$ 容差内。两条命令来自固定排程。对实际读数采用整段判据时，仍需核对作为输入的数值与观测误差界。 [两命令的严格改进例](lean:D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.final_pair_strictly_improves_uniform_inflation) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/062eedccdae3f3a2816aa520436647a03bc88ad1/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockSignedInterval.md)
+
 **抽象截断双曲正弦模型最少需要多少次读数？** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
 
 晚时刻的各钟率均已激活。记 $A_i^\pm=p_i e^{\pm s_i\Delta}$、$V^\pm_{ji}=e^{\pm j s_i}$、$D_T=\operatorname{diag}(e^{-Ts_i})$。用 $(4/J)D_T(V^+)^{-1}$ 乘均值向量，得到 $A^+-4D_T(V^+)^{-1}V^-D_T A^-$。各正钟率互异，保证 $V^+$ 可逆。对正指数振幅，在比较偏移处计算 $\sum_i A_i^+e^{-s_i\Delta'}-1$，各项同号，因而在允许区间内有一个与 $|\Delta-\Delta'|$ 成正比的下界。控制偏移后即可控制逐格误差。负指数振幅对偏移和单格质量满足 Lipschitz 界，乘矩阵后的贡献随 $e^{-2T\min_i s_i}$ 衰减。选取足够晚的 $T$，就能将这一项吸收到误差估计中。
