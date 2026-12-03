@@ -2,6 +2,38 @@
 
 从混合方格中两个原子的强度出发，可以依次检查窗口、有限差分和标定的边界。
 
+<a id="ou-prime-cube-zero-aperture"></a>
+
+**固定素数立方窗心的归零孔径（`MODEL / ARGUED`，有理界 `CERT`）。** 在[原始读数的背景公式](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel)中改变窗宽而保持中心 $c=\log8$，能否同时保持算术系数并使读数为零？在已配准的霍普夫标架中，比较从 $e_3$ 转到 $e_1$ 与再正交转到 $e_2$ 的两条路径。带标签的记忆直线 $\mathbb R e_1$ 在两端点的平方份额分别为 $1$、$0$。设单位终点 $v$ 的报告为 $(v_3,D_T(B)(v_1^2-v_2^2))$，两路共用孔径 $B$。用临界线定理 [@thm-ou-ch03-imported-rh]，按解析重数计入 $|\gamma|\le T$ 的正负零点纵标，取
+
+$$
+D_T(B)=\frac{3B}{4}\sum_{|\gamma|\le T}
+m_\gamma\operatorname{sinc}^4(B\gamma/4)\cos(\gamma c),
+$$
+
+其中 $\operatorname{sinc}(x)=\sin(x)/x$，在零处取一。这是仪器预设的谱权和端点耦合。若以该非负谱权归一化抽样，可把条件均值为 $(v_1^2-v_2^2)\cos(\gamma c)$ 的符号报告取总体平均，再乘已知总权重。
+
+令 $X$ 为四个独立均匀 $[-1/4,1/4]$ 变量之和，密度在零处为 $4/3$，方差为 $1/12$。将 $BX$ 的密度除以其峰值，得支撑于 $[-B,B]$、在原点等于一的偶核 $k_B$，其傅里叶变换为 $(3B/4)\operatorname{sinc}^4(Bt/4)$。对于 $0.1155\le B\le0.116$，$B<\log(9/8)<\log(8/7)$，因此平移并取偶扩展的检验核 $[k_B(u-c)+k_B(u+c)]/2$ 仅采到正频率的 $8=2^3$ 及其负频镜像，正负频率各给一半峰值，归一化后的算术项始终为 $-\log2/\sqrt8$。由[Weil 显式公式](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig)和背景核表达式，全谱读数为
+
+$$
+D_\infty(B)=\frac{3B}{4}\mathbb E[f(c+BX)]-\frac{\log2}{\sqrt8},
+\quad f(u)=e^{u/2}-\sum_{m\ge1}e^{-(2m+1/2)u}.
+$$
+
+第一项来自极点与伽马背景。平移后的检验核在零频率处消失，故背景中没有常数项。对 $\log7<u<\log9$，有 $0<f''(u)<3/4$。这可由指数级数逐项微分并对尾项作几何求和得到。利用 $X$ 对称及方差，$f(c)\le\mathbb E f(c+BX)\le f(c)+B^2/32$，且 $0\le\mathbb E[X f'(c+BX)]\le B/16$，其中 $f(c)=\sqrt8-1/(63\sqrt8)$。由此全谱读数随孔径严格递增。
+
+有限截止的效应可用[显式零点计数](https://doi.org/10.1016/j.jnt.2021.06.032)控制。取 $T_0=8192$，由每单位区间的计数界 $24\log(3+|u|)$ 对两侧尾和分组，并以积分控制单调尾项。对 $r=3,4$ 得
+
+$$
+\sum_{|\gamma|>T_0}m_\gamma|\gamma|^{-r}\le
+48\left[\frac{\log(2T_0)}{T_0^r}
++\frac{\log(2T_0)/(r-1)+1/(r-1)^2}{T_0^{r-1}}\right].
+$$
+
+谱权的模至多 $192B^{-3}|\gamma|^{-4}$，其孔径导数的模至多 $576B^{-4}|\gamma|^{-4}+192B^{-3}|\gamma|^{-3}$。代入尾界，对背景中的指数矩以 $\mathbb E e^{aBX}=(\sinh(aB/4)/(aB/4))^4$ 的有理 Taylor 夹逼求值，可得对每个 $T\ge8192$，在整个孔径区间内 $|D_\infty-D_T|<0.00003642$、$1.66<D_T'(B)<2.58$，且 $D_T(0.1155)<-0.00046$、$D_T(0.116)>0.00051$，在 $0.1157$ 与 $0.1158$ 处仍异号。因而在该区间中存在唯一零孔径 $B_T\in(0.1157,0.1158)$。
+
+两个端点报告分别为 $(0,D_T(B))$、$(0,-D_T(B))$，在 $B_T$ 恰相等，即使带标签记忆份额相差一。在上述区间内的其余孔径处，两个闭欧氏误差球在 $\eta<|D_T(B)|$ 时且仅在此时分离。对任意单位终点，若记 $a=v_1^2-v_2^2$，则记忆份额为 $(1-v_3^2+a)/2$。在已知的非零读数增益下，第二坐标的误差 $\eta$ 在反演 $a$ 时放大为至多 $\eta/|D_T(B)|$。另一个独立的精确盲点是 $v=(2/3,2/3,1/3)$ 与其绕第三轴转过直角后的端点，二者的 $v_3$ 相同，$a=0$，所以任何孔径都给出相同报告。这里的结论来自模型内的端点报告和显式公式的手工推导。[归零孔径、截尾界与有理区间计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290690592)
+
 <a id="reunion-readout-two-delay-prime-noncancellation"></a>
 
 **在内部素数幂交点，未平移的两个贡献能否严格抵消？** `ARGUED` 对共享、宽度为一的谱律和非平行转轴，在[四角混合读数](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-inverse-leg-prime-diagonals)中令 $u=\log n$、$|v|=\log m$，其中 $n=p^a$、$m=q^b$ 都为素数幂。因 $s,t>0$ 有 $u>|v|$，故 $n>m$。两个原子强度必不相等。若 $p=q$，这是因为 $\log p/\sqrt{p^a}$ 随 $a$ 严格递减。若底数是不同的素数，强度相等将给出 $\alpha=\log p/\log q=\sqrt{p^a/q^b}$。由整数唯一分解，对数之比为无理数，而右侧的平方根又将使它成为代数数。由 Gelfond–Schneider 定理，$q^\alpha$ 应为超越数，但按定义 $q^\alpha=p$。因此，在每个这样的交点，有符号总体极限 $J(u)-J(v)$ 均非零。[Schneider，幂的超越性](https://doi.org/10.1515/crll.1935.172.65)
