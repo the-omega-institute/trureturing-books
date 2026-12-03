@@ -394,3 +394,23 @@ $$
 1-2(1-P/4)^n+(1-P/2)^n.
 $$
 在 $X=5000$，达到 $95\%$ 报告率最少需要 $162$ 条路径。仓库冻结的经典 RH 给出的 $P$ 下界还能保证，对于每个 $X\ge10^{12}$，$162$ 条路径的报告率都超过 $0.95025$。未报告的组保留方向未定。[覆盖率与最优性证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7364147552)
+
+## 一条标记角胞路径上的贝里相位变化读出了怎样的素数加权尾和？ {#ou-octant-berry-sweep-tail}
+
+**ARGUED。** 保留初始赤道的有向基 $e_1,e_2$，连续选取含极点的角胞。在八分球交互卡的四个子胞中，它的数字是 $2$，三步构成帧地址 $(222)_4=42$。经过 $j$ 步，三列为 $a=e_1+je_3$、$b=e_2+je_3$、$c=e_3$，因为下一角胞的列为 $(a+c,b+c,c)$。每步读取两条本原射线 $a+b$ 与 $a+b+c$，分别给出 $v_n=(1,1,n)$ 中的 $n=2j,2j+1$。一帧由此读出六个连续高度。在登记过基底的整数格中，$n=\det(e_1,e_2,v_n)$。对高度 $n\ge2$，若其有限赋值的支撑恰为单点 $\{p\}$，赋权 $\log p$，其余赋零。这给出冯·曼戈尔特权 $\Lambda(n)$。选取这种算术权以及保留赤道参照，都是该观察方式的定义。[角胞与两条探针](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370393542)
+
+令 $r=\sqrt{t^2+2}$，其中 $t>0$。射线 $[1:1:t]$ 的余纬为 $\phi(t)=\arctan(\sqrt2/t)$。沿短大圆弧按 $e_1\to e_2\to(1,1,t)/r\to e_1$ 的顺序走闭路。按本书的自旋 $1/2$ 约定，所得贝里相位为 $-\beta(t)$，其中 $\beta(t)=\arctan(t/(r+2))$。选取从零递增至 $\pi/4$ 的分支。求导得到 $-\sqrt2\,\phi'(t)=2/r^2$ 和 $\beta'(t)=1/[r(r+1)]$。对第二式，$t/(r+2)$ 的导数为 $(2+2/r)/(r+2)^2$，其平方加一为 $2(r+1)^2/(r+2)^2$。[八分球路径、Gram 阶梯和有向贝里相位](https://github.com/the-omega-institute/trureturing-books/blob/9b550f0da68fe89fb7ab467451dfb9ffab09ea6f/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+对连续高度，取正的经线弧权 $A_n=\sqrt2(\phi(n)-\phi(n+1))$，再取带符号贝里相位下降量的两倍 $C_n=2(\beta(n+1)-\beta(n))$。两者之差具有严格为正的精确密度，
+$$
+D_n=A_n-C_n=\int_n^{n+1}\frac{2\,dt}{r^2(r+1)},\qquad r=\sqrt{t^2+2}.
+$$
+由此 $A_n=2n^{-2}+O(n^{-3})$、$C_n=2n^{-2}+O(n^{-3})$，而 $D_n=2n^{-3}+O(n^{-4})$。整个扫描使用同一列枢轴和同一个闭路定向。
+
+记 $T_U(x)=\sum_{n>x}\Lambda(n)U_n$。将冻结定理 [riemannHypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis) 代入[舍恩费尔德估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，对实数 $x\ge5000$ 得 $|\psi(x)-x|\le(7/8)\sqrt{x}\log^2 x$。于是 $T_A$ 和 $T_C$ 的主项均为 $2/x$，误差均为 $O(x^{-3/2}\log^2(2x))$。两者之差 $T_D$ 的主项为 $1/x^2$，误差为 $O(x^{-5/2}\log^2(2x))$。事实上，当 $U_n=2n^{-k}+O(n^{-k-1})$ 且 $k=2,3$ 时，对 $\psi(x)=x+O(\sqrt{x}\log^2(2x))$ 作分部求和得主项 $M_k(x)=2x^{1-k}/(k-1)$。在二进区间上应用切比雪夫界，$U_n$ 中的余项对尾和的贡献为 $O(x^{-k})$。[冻结的解析输入](https://github.com/the-omega-institute/trureturing/blob/5c8ad2e4fe9c52358b14e0e8cc4f13e03266884b/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+对这三种权中的任何一种，只要求充分大时的下界 $T_U(x)-M_k(x)\ge -K x^{1/2-k}\log^2(2x)$ 即可推出 RH，相应的上界也足够。确实，$F(s)=\sum_{n\ge2}\Lambda(n)U_n n^{-s}$ 等于 $-2\zeta'(s+k)/\zeta(s+k)$ 加上在 $\Re s>-k$ 全纯的函数。减去主项的尾和，其梅林变换延拓为
+$$
+\frac{F(0)-F(s)}{s}-\frac{2}{(k-1)(s+k-1)}.
+$$
+实点 $1-k$ 的极点相消，在 $s=0$ 处的奇性可去。在满足 $s+k>1/2$ 的实轴上，黎曼 ζ 函数没有零点。尾部加入上述补偿后，被积函数保持同号。兰道实奇点定理因而给出在 $\Re s>1/2-k$ 的收敛性。若存在 $\Re\rho>1/2$ 的 ζ 零点，延拓式会在该区域内的 $s=\rho-k$ 出现极点。函数方程给出临界线断言的另一半。将减去主项的尾和变号即得上界版本。固定闭路定向给出几何增量的共同符号，算术前提约束补偿尾和在所有充分大截点上的读数。[Gram 权的兰道单侧推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369913243)
