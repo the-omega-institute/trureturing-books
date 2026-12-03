@@ -1054,6 +1054,14 @@ By unique factorization in the Eisenstein integers, the number of norm represent
 
 Set $C=0$ for readings outside the allowed congruence classes. For preparations of least denominator exactly $H$, the count is $\sum_{e\mid H,\,e^2\mid N}\mu(e)\,C(H/e,N/e^2)$, where $\mu$ denotes the arithmetic Möbius function. Dividing all four numerators by $e$ divides the height by $e$ and the integer reading numerator by $e^2$, giving the inversion. For example $H=3,N=-1$ gives $24$ signed preparations and $H=13,N=11$ gives $48$. An observer identifying $q$ with $-q$ as one rotation divides every count by two.
 
+<a id="mirror-arc-unsigned-axial-phase-collision"></a>
+
+**Can unsigned clock readings recover the full axial angle?** `MODEL` Use the [four unsigned settings](#mirror-arc-two-unsigned-speed-reads-prime-signal). Write $x=\cos\theta,\ y=\sin\theta$ and retain the setting labels on $U=|1+2x|$ and $V=|1+2y|$. Angles are taken modulo $2\pi$.
+
+`ARGUED` The pair determines the point on the unit circle except for $(-1,0)$ and $(0,-1)$, which both give $(U,V)=(1,1)$. Equal readings require $x'=x$ or $x'=-1-x$, and $y'=y$ or $y'=-1-y$. Reflecting a single coordinate while preserving the circle forces that coordinate to stay fixed. Reflecting both and subtracting the two unit-circle equations gives $x+y=-1$. Substitution gives $xy=0$. Only the reading $(1,1)$ needs a third setting. At the two candidates $|1-2x|$ gives three and one respectively.
+
+Even an adaptive choice of the second setting requires three readings in the worst case over all real angles. Coordinate and sign symmetry allow the first setting to be $U$. After $U=1$, the candidates are $(-1,0),(0,-1),(0,1)$. Each remaining setting takes only two distinct values on these three points. If the axial unit spinor $a+bk$ has rational coefficients, $x=a^2-b^2$ cannot vanish, since this would give $a^2=1/2$. The pair of readings then determines every realized direction exactly. Finite precision changes this conclusion. Rational axial unit spinors are dense on the unit circle, so their doubled angles approach the missing direction $(0,-1)$. The corresponding readings approach those of the realized direction $(-1,0)$ while the distance between directions tends to $\sqrt2$. Consequently no uniform direction-recovery error bound over all rational seeds tends to zero with the error bound on the two readings.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
