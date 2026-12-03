@@ -127,3 +127,115 @@ $$
 沿 $z=\sqrt{\tau}/(2x)$ 的相干态投影在 $I$ 上的迹范数总变差为 $O(\sqrt\tau)$，因为两投影的迹距离为 $2\sqrt{1-e^{-(z-w)^2}}\le2|z-w|$。以区间配额差作分部积分，经验限制测度与光滑限制测度的相干无标签对比度相差 $O(\sqrt\tau/T)$。有标签被积函数单调且不超过一，配额差造成的误差为 $O(1/T)$。
 
 对每个 $x\in I$，实际 $n$ 副本向量的激发幅度平方服从参数 $p=z^2/(n+z^2)$ 的二项分布，相干态对应均值 $z^2$ 的 Poisson 分布。由二项到 Poisson 的逼近与 Poisson 耦合，总变差至多为 $np^2+|np-z^2|\le2z^4/n$。两向量各坐标的符号相同，其平方范数距离至多为总变差的两倍。因而投影的迹范数误差在 $I$ 上一致为 $O(z^2/\sqrt n)=O(\sqrt\tau/T)$。两种对比度都可用同阶误差转移到有限副本。最后在所述预算范围上一致有 $\sqrt\tau/T=o(e^{-\lambda\tau})$。用限制测度的损失不等式即还原全幅值系综的结论。
+
+## 精确符号指针所需的相位暴露时间 {#ou-zero-pis-phase-oracle-budget}
+
+设装置只能通过已校准的相位查询取得 $x=\sigma\gamma$，且相位方向已知并有稳定参考。有限电路在第 $j$ 层使用 $e^{-ixG_j}$，其中 $G_j$ 为 Hermitian 算符且 $\|G_j\|\le t_j/2$。查询之间可用任意与 $x$ 无关的操作，包括下文构造所用的已知偏置相位。有限条经典反馈分支可用相干寄存器保存，并用来控制下一层的生成元，此时 $t_j$ 界住该层的所有分支。记 $\mathcal T=\sum_j t_j$。
+
+记装置报告正号的概率为 $p_+(x)$。要求每个被检验的负纵标都不给出正报告，并设 $p_+(\gamma_1)\ge\vartheta>0$，其中 $\gamma_1$ 是首个正零点纵标。确定性读出和在首个纵标有至少 $\vartheta$ 成功概率的精确带标志读出都满足这些条件。于是
+$$
+\mathcal T\ge\frac{\pi}{4(T+\gamma_1)}\bigl(2N_{\rm d}(T)\log2-\log(1/\vartheta)\bigr).
+$$
+这里 $N_{\rm d}(T)$ 计数高度 $T\ge\gamma_1$ 内的互异正纵标。因此确定性精确符号电路需要 $\mathcal T=\Omega(\log T)$。即使允许带标志读出，只要在首个纵标成功概率为正，固定有限预算也无法覆盖全谱。
+
+将固定操作作相干扩张，记其解析延拓为 $V(z)$。对正报告效应 $M$，整函数 $p_+(z)=\langle\psi,V(\bar z)^*M V(z)\psi\rangle$ 满足 $|p_+(z)|\le e^{\mathcal T|\operatorname{Im}z|}$，因为延拓后每个查询的算符范数至多为 $e^{t_j|\operatorname{Im}z|/2}$。每个被检验的负纵标是至少二阶的偶重零点，因为该函数在实轴非负且在 $\gamma_1$ 处非零。以 $\gamma_1$ 为中心、$2(T+\gamma_1)$ 为半径应用 Jensen 公式，每个所计零点按重数贡献至少 $\log2$。用 $|\sin\theta|$ 的周平均 $2/\pi$ 和中心的概率下界即得结论。临界线上单零点的正比例给出 $N_{\rm d}(T)\gg T\log T$。[单零点比例定理 1.1](https://arxiv.org/pdf/1002.4127)
+
+对一次相干时延叠加，可以给出更强的判据。用纯时延寄存器承载支撑在 $[-A,A]$ 的概率律 $\mu$，在时延 $t$ 施加 $e^{ixt}$。对有限幅值列表，精确区分两符号当且仅当
+$$
+K(\gamma+\gamma')=0\quad\text{对列表中的每对 }\gamma,\gamma',
+\qquad K(z)=\int e^{izt}\,d\mu(t).
+$$
+一个正号态与一个负号态的内积就是相应成对和处的变换值。单次二值测量要精确，两组态的张成空间必须正交，正交也充分。记不同成对和的集合为 $S_T$。用 Jensen 公式比较半径 $2T$ 与 $2eT$，得到 $A\ge\pi |S_T|/(2eT)$。这里 $K(0)=1$，每个和的正负两点都是零点，且 $|K(z)|\le e^{A|\operatorname{Im}z|}$。
+
+上界可将各 $s\in S_T$ 的对称两点时延律 $\{\pm\pi/(2s)\}$ 卷积。其变换为余弦乘积，在每个所需成对和处消失。得到一个有限相干寄存器，半宽为 $(\pi/2)\sum_{s\in S_T}1/s=O(T\log^2 T)$。按两纵标的最大值落入哪个二进区间计数，再用截至区间上端 $u$ 的零点数 $O(u\log u)$，即可界住该和。若无序对的成对和互异，下界也为 $T\log^2 T$ 的量级。最后的最优量级使用这个明确的加法假设。[早先对指定零点频率的正滤波](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-window-zero-budget)
+
+### 确定性的自适应构造
+
+同一个有限符号列表允许一个确定性协议，最多使用 $2m-1$ 次相位查询，预算满足
+$$
+ \mathcal T\le 2\pi\sum_{j=1}^m\gamma_j^{-1}.
+$$
+保留两个符号的候选表，两表仍非空时重复下列检验。取各表中幅值最大的 $+\gamma_i$ 与 $-\gamma_j$，用新的 Ramsey 态查询时间 $\pi/(\gamma_i+\gamma_j)$。被检验的两个参数给出正交输出态。用这两个态为基作测量，删除属于另一结果的被检验候选。真实参数若恰是被检验值，则导致它被删除的测量结果概率为零，因此真实参数始终保留。任一表为空后，另一表的符号必正确。
+
+删除 $r$ 个候选后，至少一符号的候选数只减少了至多 $\lfloor r/2\rfloor$。其最大剩余幅值至少为 $\gamma_{m-\lfloor r/2\rfloor}$。所以该层所有分支的最长查询时间不超过 $\pi/\gamma_{m-\lfloor r/2\rfloor}$。对 $0\le r\le2m-2$ 求和，并给已结束分支补零暴露，即得所述预算。对零点目录分部求和，得到此构造的预算为 $O(\log^2 T)$。
+
+在每次从两符号各选一个剩余候选、作最短时间的正交 Ramsey 检验、按结果只删除一个候选直至某表为空的策略中，上界量级最优。沿着每次删除较大幅值候选的分支走，平局用固定规则。两个最小幅值候选首次互相比较以前，两者始终保留，且都在两个所测输入夹成的闭区间内。因查询时间最短，区间内点的两个测量结果概率都为正。在端点处，唯一可发生的结果会保留该端点。因此，在两最小幅值候选互相比较前，这条分支对两个最小幅值输入都可发生。在那次比较选保留的端点为真实输入。此后它始终位于所测区间内，也从不被选中删除。完整分支对该输入有正概率。每次删除幅值 $d$ 的候选至少花费 $\pi/(2d)$，而清空的候选表失去了每一个幅值。所以零点目录上的最坏分支暴露时间至少为 $(\pi/2)\sum_j\gamma_j^{-1}=\Omega(\log^2T)$。
+
+### 带失败标志的精确读出的对数代价
+
+给定有限列表 $0<\gamma_1<\cdots<\gamma_m\le T$，在相位预算至多为 $\mathcal T$ 的精确带标志电路中，记 $\vartheta_*(\mathcal T)$ 为列表全部幅值及两符号上最小成功率的上确界。允许输出失败标志。对 $0<\mathcal T\le\pi m/(2T)$，记
+$$
+B=2\sum_{j=1}^{m}\log\frac{\pi m}{\mathcal T(\gamma_j+\gamma_1)}.
+$$
+则
+$$
+B-2m\ \le\ \log\frac1{\vartheta_*(\mathcal T)}\ \le\ B+\log2.
+$$
+该估计涵盖所述查询模型中的任意有限自适应电路。
+
+下界使用以 $\gamma_1$ 为中心、半径为 $R=\pi m/\mathcal T$ 的 Jensen 公式。每个负输入是 $p_+$ 的至少二重零点，距中心为 $\gamma_j+\gamma_1$。因 $R\ge2T$，由同一个增长界可得
+$$
+\log\frac1{p_+(\gamma_1)}
+\ge 2\sum_j\log\frac{R}{\gamma_j+\gamma_1}-\frac{2\mathcal T R}{\pi}
+=B-2m .
+$$
+列表的最小成功率不超过该输入的成功率。
+
+上界构造先独立掷公平硬币猜符号 $\epsilon$。第 $j$ 步用新量子位及延迟 $t=\mathcal T/m$，对 $x+\epsilon\gamma_j$ 作 Ramsey 测试。指定结果的概率为 $\sin^2(t(x+\epsilon\gamma_j)/2)$，其中已知偏置通过与 $x$ 无关的相位实现。只在每一步都得到指定结果时报告 $\epsilon$。猜错时至少一个概率为零。猜对时，幅值之和在 $[\gamma_1+\gamma_j,2T]$ 中，各角保持在单调的半象限。最坏成功率在 $\gamma_1$ 取得，等于 $\frac12\prod_j\sin^2(\mathcal T(\gamma_1+\gamma_j)/(2m))$。对 $0\le u\le\pi/2$ 用弦界 $\sin u\ge2u/\pi$，即得对数代价上界。
+
+对高度 $T$ 内的零点列表，$m\asymp T\log T$，且对零点计数作分部求和有 $\sum_j\log(T/(\gamma_j+\gamma_1))=O(m)$。所以在 $\mathcal T=o(\log T)$ 的范围，精确带标志读出的对数代价主项为 $2m\log(m/(T\mathcal T))+O(m)$。
+
+### RH 下确定性精确符号读出的最优暴露量级 {#ou-zero-pis-sharp-deterministic-phase-budget}
+
+以引入的经典黎曼猜想为前提，沿用已校准的相位参考与已知固定控制。对高度 $T$ 以内的目录，确定性精确符号读出的最小暴露量为 $\Theta(\log T)$。下界来自前文的 Jensen 估计。为给出上界，先构造在两个符号目录上取精确值的有界三角多项式，再用等时长的量子比特查询实现其测量。[引入的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+记 $\Xi(x)=\xi(1/2+ix)$。由其正余弦表示，实轴上有 $|\Xi(x)|\le\Xi(0)$。具体地，设 $\psi(y)=\sum_{n\ge1}e^{-\pi n^2 y}$ 和 $f(u)=e^{u/2}\psi(e^{2u})$。把完备 ζ 函数的 Mellin 积分在一处分割，并使用 Jacobi theta 变换，得到
+$$\Xi(x)=\frac12-2(x^2+1/4)\int_0^\infty f(u)\cos(xu)\,du.$$
+同一个变换给出 $f(-u)=f(u)+\sinh(u/2)$，故 $f'(0)=-1/4$。两次分部积分把上式改写为 $2\int_0^\infty(f''-f/4)\cos(xu)\,du$。当 $u\ge0$ 时，$f''-f/4$ 的每个加项都是 $e^{u/2-r}(4r^2-6r)>0$，其中 $r=\pi n^2e^{2u}\ge\pi$。在 RH 下，偶整函数 $\Xi$ 的一阶 Hadamard 乘积按 $\pm\gamma$ 配对，得到
+$$\frac{\Xi(x)}{\Xi(0)}=\prod_{\gamma>0}(1-x^2/\gamma^2).$$
+各纵标按解析重数计数。通常的零点计数给出 $\sum\gamma^{-2}$ 收敛。配对乘积为偶函数，故指数前因子是常数，除以零点处的函数值即消去该常数。
+
+取 $U=T$、$\delta=\pi/(2U)$，并对 $0<\gamma\le U$ 记 $s_\gamma=\sin^2(\delta\gamma)$。选择整数
+$$b=\max\{1,\lceil\sum_{\gamma>U}U^2/\gamma^2\rceil\},\qquad q(s)=(1-s)^b\prod_{0<\gamma\le U}(1-s/s_\gamma).$$
+$q$ 满足 $q(0)=1$ 且各根为正。若 $N(t)$ 按重数计数，则其次数 $d$ 满足
+$$d=N(U)+\sum_{\gamma>U}U^2/\gamma^2+O(1)=2U^2\int_U^\infty N(t)t^{-3}\,dt+O(1)=\frac{U}{\pi}\log\frac{U}{2\pi}+O(\log U).$$
+第二个等式由对各 $\gamma$ 从 $\max(U,\gamma)$ 起积分 $2U^2t^{-3}$ 并求和得到。最后一个等式用黎曼–冯·曼戈尔特公式。下面证明 $0\le s\le1$ 时 $|q(s)|\le1$。
+
+对 $s<1$ 写 $s=\sin^2\theta$，其中 $0\le\theta<\pi/2$，并令 $x=\theta/\delta$。置 $\phi=\delta\gamma$，和差公式给出
+$$1-\frac{\sin^2\theta}{\sin^2\phi}=\left(1-\frac{\theta^2}{\phi^2}\right)\frac{\operatorname{sinc}(\phi+\theta)\operatorname{sinc}(\phi-\theta)}{\operatorname{sinc}^2\phi}.$$
+这里 $\operatorname{sinc}(v)=\sin(v)/v$ 在零处延拓为一。由于 $\log\operatorname{sinc}$ 在 $(-\pi,\pi)$ 凹，右侧的商落在 $[0,1]$。它的二阶导数在非零处为 $1/v^2-1/\sin^2v<0$，在零处也有负的极限值。因此 $\gamma\le U$ 的乘积绝对值由对应的截断 $\Xi$ 乘积界住。对于尾部，令 $y=(x/U)^2$，用 $r\mapsto-\log(1-ry)$ 在 $[0,1]$ 上的凸性得到
+$$-\sum_{\gamma>U}\log(1-x^2/\gamma^2)\le-b\log(1-y)\le-b\log(1-s).$$
+第二个不等式用到 $\sin\theta\ge2\theta/\pi=x/U$。所以 $\Xi$ 乘积的正尾部至少为 $(1-s)^b$。结合 $|\Xi(x)|\le\Xi(0)$，即得 $|q(s)|\le1$。在 $s=1$ 直接用因子 $(1-s)^b$。
+
+对 $r>0$ 定义实多项式
+$$H_r(s)=\frac{1-(q(s)/q(-r))^2}{s+r},\qquad P(s)=\frac1\pi\int_0^\infty r^{-1/2}H_r(s)\,dr.$$
+分子被 $s+r$ 整除，故 $H_r$ 次数至多 $2d-1$。逐系数作多项式除法，由 $q(0)=1$ 得 $r\downarrow0$ 时各系数有界。将分子写成 $(q(-r)^2-q(s)^2)/q(-r)^2$ 并提取 $q^2$ 的差商，得到 $r\to\infty$ 时各系数为 $O(1/r)$。因此逐系数积分收敛，$P$ 次数至多 $2d-1$。由于 $q$ 的根都为正，$q(-r)\ge1$。对 $0<s\le1$，被积函数在零与 $r^{-1/2}/(s+r)$ 之间。后者积分除以 $\pi$ 为 $s^{-1/2}$。在每个根 $s_\gamma$ 处达到上界。两积分相减可知，$s^{-1/2}-P(s)$ 在任一正根附近是 $q(s)^2$ 与光滑函数的乘积。因此 $P$ 是 $s^{-1/2}$ 的 Hermite 插值多项式，各节点的插值重数为其在 $q$ 中重数的两倍。这 $2d$ 个条件唯一给出其系数。因此
+$$p(\theta)=\frac{1+\sin\theta\,P(\sin^2\theta)}2$$
+是次数至多 $4d-1$ 的实三角多项式，在整圆上取值于 $[0,1]$，并在每个 $\theta=\delta\gamma$ 精确取一、在 $\theta=-\delta\gamma$ 精确取零。
+
+为实现测量，令 $z=e^{i\theta}$。由标量 Fejér–Riesz 定理，$p=|a(z)|^2$、$1-p=|c(z)|^2$，其中 $a,c$ 是次数至多 $4d-1$ 的普通多项式。列向量 $v=(a,c)^t$ 在圆上范数为一。若其次数 $e>0$，由范数平方的第 $e$ 个 Fourier 系数可知最高次系数 $v_e$ 与常数系数 $v_0$ 正交。记 $\Pi$ 为最高次系数直线上的正交投影，则 $(I-\Pi+z^{-1}\Pi)v(z)$ 是次数至多 $e-1$ 的多项式，且圆上范数仍为一。迭代得到常数单位列向量。逆转分解，每个因子 $I-\Pi+z\Pi$ 都可由 $e^{-ix\delta(I/2-\Pi)}$ 实现，至多差一个公共标量相位。各 $I/2-\Pi$ 由已知固定控制把同一个 $Z/2$ 共轭得到，故所有查询只需一个物理相位生成元。至多 $4d-1$ 次查询后读取第一坐标即实现 $p$。总暴露量至多 $(4d-1)\delta=2\log(T/(2\pi))+O(\log T/T)$。由有效零点计数上界即可选取整数阻尼次数，所需零点目录截至 $T$。等时装置中这种已校准的谱查询的物理来源仍未确定。
+
+### 暴露量上界的首项系数为一 {#ou-zero-pis-leading-sharp-phase-budget}
+
+可以把前述构造的阻尼次数降至 $O(T)$。零点密度的首项在 sinc 变形与省略的乘积尾部之间抵消。因此同一电路构造的暴露量至多为 $\log(T/(2\pi))+O(1)$。若互异正纵标计数与含重数计数渐近相等，这个首项系数也是必要的。
+
+令 $U=T$、$s=\sin^2\theta<1$、$x=2U\theta/\pi$、$y=(x/U)^2$ 与 $S=-\log(1-s)$。以 $g(v)=\log\operatorname{sinc}(v)$ 定义
+$$
+F(t)=\begin{cases}
+g(\pi t/(2U)+\theta)+g(\pi t/(2U)-\theta)-2g(\pi t/(2U)),&0\le t\le U,\\
+-\log(1-x^2/t^2),&t>U.
+\end{cases}
+$$
+当 $x$ 避开零点时，未加阻尼的正弦乘积模长的对数为 $\log|\Xi(x)/\Xi(0)|+\sum_{\gamma>0}F(\gamma)$。在零点处直接用相应零因子。
+
+在 $[0,U]$，$F$ 非正且非增。Euler 正弦乘积给出 $g(v)$ 的偶次幂级数，各系数为负。展开 $g(\phi+\theta)+g(\phi-\theta)-2g(\phi)$ 后，只剩含正偶次 $\theta$ 的项，它们对非负变量 $\phi$ 的系数非正。因此该段在 $U$ 处取值为 $\log(1-s)-\log(1-y)\in[-S,0]$。在 $(U,\infty)$，正的尾段单调递减至零，由前文凸性估计有 $F(t)\le(U/t)^2 S$。其导数绝对值为 $2x^2/[t(t^2-x^2)]$，在 $[2U,\infty)$ 为 $O(x^2/t^3)$。
+
+对常数密度，积分恰好抵消。对 $\int_0^\infty\log|1-x^2/t^2|\,dt$，把连续原函数 $t\log|1-x^2/t^2|+x\log|(t+x)/(t-x)|$ 在两端代入即得零。又有
+$$\int_0^{\pi/2}\log|1-\sin^2\theta/\sin^2\phi|\,d\phi=0.$$
+将后一被积函数拆成 $\log|\sin(\phi+\theta)|+\log|\sin(\phi-\theta)|-2\log\sin\phi$。由积分端点的对称性，积分对 $\theta$ 的导数为零，且在零处取值为零。以 $\phi=\pi t/(2U)$ 换元后用第二个积分减去第一个积分，再用 log-sinc 恒等式得到 $\int_0^\infty F(t)\,dt=0$。
+
+写 $N(t)=(t/(2\pi))(\log(t/(2\pi))-1)+E(t)$，其中 $|E(t)|\le C_0\log(2+t)$。对平滑计数作积分时，其密度的常数部分 $\log(U/(2\pi))/(2\pi)$ 贡献为零。其余部分绝对值至多为 $US/\pi$。在 $U$ 以下用 $|F|\le S$ 积分 $|\log(t/U)|$，在 $U$ 以上用 $(U/t)^2 S$ 积分 $\log(t/U)$。当 $U\ge1$，$E$ 的 Stieltjes 项绝对值至多为 $6C_0S\log(3+2U)$。在 $U$ 处，$F$ 的跳跃为 $S$，故合计边界项至多为 $C_0S\log(2+U)$。$U$ 以下与从 $U$ 到 $2U$ 的变差项分别至多为 $C_0 S\log(2+2U)$。在 $2U$ 以上，使用 $|F'|\le 8x^2/(3t^3)$、$x^2/U^2\le S$ 以及 $\log(2+t)\le\log(2+2U)+\log(t/(2U))$ 积分。若 $U$ 恰为纵标，其计数跳跃归入前段。因此在 $q$ 中取 $b=\lceil U/\pi+6C_0\log(3+2U)\rceil$ 即可。次数为 $N(U)+b$，此取值的暴露量至多为 $(4d-1)\pi/(2U)=\log(U/(2\pi))+1+O(\log U/U)$。
+
+为得首项下界，记任意确定性精确电路的正报告概率为 $p_+(x)$，暴露量为 $\mathcal T$。对目录的每个 $j$ 都有 $p_+(\gamma_j)=1$ 和 $p_+(-\gamma_j)=0$。由中值定理，$-\gamma_1$ 与 $\gamma_1$ 之间某个实点 $c$ 满足 $p_+'(c)=1/(2\gamma_1)$。每个被检验的输入是实轴上的极值点，所以是导数的零点。相邻正输入的两端概率均为一，相邻负输入的两端概率均为零。对每个这样的区间在 $p_+$ 上用 Rolle 定理，另得一个位于开区间内的导数零点。将互异纵标排序，每个 $j\ge2$ 对应四个新的导数零点，它们距 $c$ 都不超过 $\gamma_j+\gamma_1$，分别来自两符号和前面的两个开区间。首对输入另给两个零点。在半径 $1/(1+\mathcal T)$ 用 Cauchy 估计得到 $|p_+'(z)|\le e(1+\mathcal T)e^{\mathcal T|\operatorname{Im}z|}$。以 $c$ 为中心、$T+\gamma_1$ 为半径用 Jensen 公式，得到
+$$\frac{2\mathcal T(T+\gamma_1)}\pi+\log\bigl(2e\gamma_1(1+\mathcal T)\bigr)\ge4\int_0^T\frac{N_{\rm d}(u)}u\,du-O(\log^2 T).$$
+误差含首对输入，以及 $\log(T/\gamma_j)$ 与 $\log((T+\gamma_1)/(\gamma_j+\gamma_1))$ 的差，因 $\sum_{\gamma_j\le T}\gamma_j^{-1}=O(\log^2 T)$。若 $N_{\rm d}(T)\sim T\log T/(2\pi)$，对暴露量为 $O(\log T)$ 的电路序列可得 $\mathcal T\ge(1-o(1))\log T$，更大的暴露量已满足该下界。在这个额外的互异计数假设下，最小暴露量渐近于 $\log T$。
