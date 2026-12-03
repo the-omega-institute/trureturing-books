@@ -263,7 +263,6 @@ In the squared distance, the cross term is the real part of the inner product ti
 - <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a> [At the first rational clock coincidence, are there only two fringe probabilities?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-fixed-clock-elliptic-density)
 - <a id="mirror-arc-octant-clock-inert-height"></a> [Which rational preparations can the total angular length alone exclude?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-inert-height)
 - <a id="mirror-arc-octant-rational-clock-farey-density"></a> [Rational octant preparation can approximate every clock setting. How frequent are exact hits when denominators are counted?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-rational-clock-farey-density)
-
 - <a id="mirror-arc-two-rational-isochrones-read-primes"></a> [Which prime signal can port counts read by switching only between two exactly isochronous rational paths?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-two-rational-isochrones-read-primes) · <a id="mirror-arc-pure-gate-one-sided-prime-rh"></a> [Can a one-sided calibration of a prime-power window still identify the critical line?](appendix-g-octant-gate-area.md#mirror-arc-pure-gate-one-sided-prime-rh) · <a id="mirror-arc-surviving-angle-spin-three-residues"></a> [If only the spherical direction and the current integer quaternion are recorded, can these identify the frame modulo three?](appendix-g-octant-gate-area.md#mirror-arc-surviving-angle-spin-three-residues) · <a id="mirror-arc-octant-spin-prime-three-character"></a> [Which prime powers reach the three final quaternion states of one gate history?](appendix-g-octant-gate-area.md#mirror-arc-octant-spin-prime-three-character) · <a id="mirror-arc-octant-frame-origin-area-residual"></a> [Can a change of frame origin turn the spherical area of a fixed gate history into an exact inverse square?](appendix-g-octant-gate-area.md#mirror-arc-octant-frame-origin-area-residual)
 - <a id="mirror-arc-octant-swap-shutter-time"></a> [If the total clock and fringe leave the leg order ambiguous, when should a single position snapshot be taken?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-swap-shutter-time)
 
@@ -278,52 +277,37 @@ In the squared distance, the cross term is the real part of the inner product ti
 
 <a id="mirror-s-arc-translated-clock-field"></a> [Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
 
-<a id="mirror-s-arc-translated-orthogonal-response"></a>
+<a id="mirror-s-arc-translated-orthogonal-response"></a> [Which clock-field readings improve when the translated apparatus is also turned through a right angle?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
 
-[Which clock-field readings improve when the translated apparatus is also turned through a right angle?](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
+<a id="mirror-s-arc-reunion-gyroscope"></a> [Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
 
-<a id="mirror-s-arc-reunion-gyroscope"></a>
-
-[Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
-
-<a id="mirror-s-arc-proper-speed-budget"></a>
-
-[How tightly does speed variance determine the proper-time deficit on a Taiji loop?](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
+<a id="mirror-s-arc-proper-speed-budget"></a> [How tightly does speed variance determine the proper-time deficit on a Taiji loop?](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
 
 <a id="mirror-s-arc-reunion-clock-field"></a>
-
 [Which regional rate difference disappears when only the clock at reunion is read?](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
 
 <a id="mirror-s-arc-rindler-reunion"></a>
-
 [When do the two clocks disagree in an accelerated laboratory?](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
 
 <a id="mirror-s-arc-local-speed-reunion"></a>
-
 [How can clocks regulated at constant local speed meet at one event?](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
 
 <a id="mirror-s-arc-two-speed-curvature"></a>
-
 [Can two speed settings on the same arc guides distinguish laboratory acceleration from tidal curvature?](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
 
 <a id="mirror-s-arc-planar-tidal-clock"></a>
-
 [With only one speed setting, can rotated guides and an intermediate clock reading recover tidal curvature?](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
 
 <a id="mirror-s-arc-two-speed-all-radii"></a>
-
 [If both paths keep reporting equal times as the apparatus shrinks, when does this force a uniform rate throughout the section?](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
 
 <a id="mirror-s-arc-finite-radii-rms"></a>
-
 [Can a finite set of shrinking arcs constrain the regional rate when every clock reading has an error allowance?](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
 
 <a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
-
 [Can exact two-speed agreement on an arbitrary finite list of radii exclude a smooth, nonuniform lapse?](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
 
 <a id="mirror-s-arc-absolute-ring-lapse"></a>
-
 [If two absolute clock readings are retained, is a whole sequence of radii needed?](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
 
 <a id="mirror-s-arc-null-speed"></a>
@@ -598,33 +582,13 @@ where $B$ is the rate on the bent rail and $D_{\max}$ is the attainable maximum 
 
 Start with the [four-path witness](#mirror-native-four-path-phase-witness). Its [three-phase visibility threshold](#mirror-tetra-three-phase-threshold) and [admissible mixtures](#mirror-tetra-native-mask-weights) describe which scalar phase preparations can reproduce the records. To distinguish preparations experimentally, compare the [single passage](#mirror-tetra-single-use-distance) with the [repeated binary reading](#mirror-tetra-repeated-binary-readout).
 
-<a id="mirror-native-tetra-record-phase-threshold"></a>
-
-[How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
-
-<a id="mirror-native-four-path-phase-witness"></a>
-
-[Can a fourth coherent reference path rule out all random scalar phases with a finite error margin?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
-
-<a id="mirror-tetra-three-phase-threshold"></a>
-
-[At what visibility can three equally spaced phase settings reproduce four tetrahedral path records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
-
-<a id="mirror-native-fiber-slice-phase-threshold"></a>
-
-[Which phase circle cut from the same rotor orbit can reproduce higher four-path visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
-
-<a id="mirror-tetra-native-mask-weights"></a>
-
-[When four matched paths attain the scalar phase bound, which mixtures remain possible?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
-
-<a id="mirror-tetra-single-use-distance"></a>
-
-[How reliably can one identify tetrahedral records after one passage through the junction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
-
-<a id="mirror-tetra-repeated-binary-readout"></a>
-
-[If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
+- <a id="mirror-native-tetra-record-phase-threshold"></a> [How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
+- <a id="mirror-native-four-path-phase-witness"></a> [Can a fourth coherent reference path rule out all random scalar phases with a finite error margin?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
+- <a id="mirror-tetra-three-phase-threshold"></a> [At what visibility can three equally spaced phase settings reproduce four tetrahedral path records?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
+- <a id="mirror-native-fiber-slice-phase-threshold"></a> [Which phase circle cut from the same rotor orbit can reproduce higher four-path visibility?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
+- <a id="mirror-tetra-native-mask-weights"></a> [When four matched paths attain the scalar phase bound, which mixtures remain possible?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
+- <a id="mirror-tetra-single-use-distance"></a> [How reliably can one identify tetrahedral records after one passage through the junction?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
+- <a id="mirror-tetra-repeated-binary-readout"></a> [If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
 
 ### D.5.13.2 Observer windows and six-beat transport {#mirror-observer-window-and-six-beat-transport}
 
@@ -919,18 +883,53 @@ $$
 The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in the interior. At $k=2/7$ the two optimal classical partitions tie at $110h$. A qubit gives $(20+135/\sqrt2)h$, with equal-prior success probability equal to one half of one plus the trace distance. Outside transmission therefore controls which parts of the intermediate record the final measurement can use.
 
 - <a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a> [Do equal-budget arcs on the same compact torus with the same endpoint determine a unique normalized path sum?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-clifford-path-sum-depends-on-route-measure)
-
 - <a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a> [Which trigrams allow four-tick right-angle reunion anywhere on the continuous sphere of starting states?](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-diagonal-trigram-right-turn-reunions)
-
 - <a id="mirror-arc-native-four-tick-fractran-address-trace"></a> [Can one integer FRACTRAN program actually emit both four-tick reunion routes?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-four-tick-fractran-address-trace) · <a id="mirror-arc-octant-cyclic-gate-acceptance"></a> [For a direction uniform in root-octant area, what is the acceptance probability in one fixed observer orientation?](appendix-g-octant-gate-area.md#mirror-arc-octant-cyclic-gate-acceptance)
 - <a id="mirror-arc-octant-three-view-angular-posterior"></a> [When long executable paths pass the same angular aperture, can the final register identify the observer orientation?](appendix-g-octant-gate-area.md#mirror-arc-octant-three-view-angular-posterior)
 - <a id="mirror-arc-octant-unique-surviving-orientation"></a> [If the root direction is sampled only once, how many fixed observer orientations can still execute a long address?](appendix-g-octant-gate-area.md#mirror-arc-octant-unique-surviving-orientation)
 - <a id="mirror-arc-octant-aperture-entrance-determinants"></a> [Entrance determinants and one-frame registers](appendix-g-octant-gate-area.md#mirror-arc-octant-aperture-entrance-determinants)
 - <a id="mirror-arc-octant-orientation-tangent-cuts"></a> [Can two binary cuts recover the three orientations using only angle?](appendix-g-octant-gate-area.md#mirror-arc-octant-orientation-tangent-cuts)
 - <a id="mirror-arc-octant-sharp-perpendicular-cut-error"></a> [If two binary readouts must be perpendicular, what orientation error remains at the best alignment?](appendix-g-octant-gate-area.md#mirror-arc-octant-sharp-perpendicular-cut-error)
-
+- <a id="mirror-arc-octant-chair-orbit-clock-offsets"></a> [How many clock offsets can a single total calibrate when the 64 gates are compared along the axis cycle?](appendix-g-octant-gate-area.md#mirror-arc-octant-chair-orbit-clock-offsets)
+- <a id="mirror-arc-octant-three-clock-spectral-signs"></a> [Once the paired zeros give the cosines of the clock differences, how many sine readings recover their order?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-spectral-signs)
+- <a id="mirror-arc-octant-orbit-calibration-area-gain"></a> [When the total clock reading is weighted by solid angle, which triple should be inferred from it?](appendix-g-octant-gate-area.md#mirror-arc-octant-orbit-calibration-area-gain)
+- <a id="mirror-arc-octant-triplet-clock-wrap-gap"></a> [Can three cosines detect a full turn when a direct edge is compared with two successive edges?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-triplet-clock-wrap-gap)
+- <a id="mirror-arc-octant-three-clock-raw-cosine-gap"></a> [How much error in the detector's raw cosines can hide a full turn?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-raw-cosine-gap)
+- <a id="mirror-arc-octant-lift-error-checkpoints"></a> [After the spatial rotation closes, how accurately must each lifted edge be recorded to read one full turn?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-lift-error-checkpoints)
+- <a id="mirror-arc-octant-zero-winding-prime-clock-density"></a> [Does repeating the same prime step change how often positive Riemann zeros register a full turn?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-prime-clock-density)
+- <a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a> [Which primes give the leading winding-count bias after the detector window is smoothed?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-fejer-prime-bias)
+- <a id="mirror-arc-octant-growing-winding-window"></a> [Can the detector window sharpen with zero height while retaining a computable prime bias?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-growing-winding-window)
+- <a id="mirror-arc-octant-fixed-total-clock-winding"></a> [Can moving only the intermediate cut change the winding reading, with the same elapsed clock time and endpoint phase at each zero?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-total-clock-winding)
+- <a id="mirror-arc-octant-collision-moment-berry-regularity"></a> [How long do independent directions remain in the same octant cell, and which boundary derivatives does this give the Berry readout?](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-moment-berry-regularity)
+- <a id="mirror-arc-octant-address-entropy-orders"></a> [Do encoding one direction’s address and detecting a match between directions impose the same memory requirement?](appendix-g-octant-gate-area.md#mirror-arc-octant-address-entropy-orders)
+- <a id="mirror-arc-octant-collision-leading-berry-constant"></a> [Which corners supply the leading area-collision coefficients and the Berry boundary derivative?](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-leading-berry-constant)
+- <a id="mirror-arc-octant-collision-coefficient-index-one"></a> [How does the corner coefficient grow as the area-moment index approaches one from above?](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-coefficient-index-one)
+- <a id="mirror-arc-octant-collision-posterior-directions"></a> [Where on the root sphere can the observer locate directions known only to share a cell at every level?](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-posterior-directions)
+- <a id="mirror-arc-octant-rim-zeta-collision"></a> [Can the collision weights on the three outer edges of the octant reveal the classical Riemann zeros?](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-zeta-collision)
+- <a id="mirror-arc-octant-rim-divisibility-correlation"></a> [Do two coprime divisibility gates on the same octant boundary address have multiplicative acceptance probabilities?](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-divisibility-correlation)
+- <a id="mirror-arc-octant-rim-heat-landau-signs"></a> [Can a positive Gaussian scan of primitive boundary addresses stay on one side of its linear main term?](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-heat-landau-signs)
+- <a id="mirror-arc-octant-native-hurwitz-bright-floor"></a> [How much of a boundary address can the 64 native bilateral rotors of §38.18 deliver to the scalar port?](appendix-g-octant-gate-area.md#mirror-arc-octant-native-hurwitz-bright-floor)
+- <a id="mirror-arc-octant-positive-rim-window-phase"></a> [Can a nonnegative detector display both signs of the error at finite address scales?](appendix-g-octant-gate-area.md#mirror-arc-octant-positive-rim-window-phase)
+- <a id="mirror-arc-octant-rim-orthogonal-zero-channels"></a> [Can the pole for a Riemann zero disappear from both orthogonal projections of the same boundary address?](appendix-g-octant-gate-area.md#mirror-arc-octant-rim-orthogonal-zero-channels)
+- <a id="mirror-arc-octant-trivial-zero-hidden-angular-poles"></a> [At which trivial zeros do two orthogonal port poles cancel in their total?](appendix-g-octant-gate-area.md#mirror-arc-octant-trivial-zero-hidden-angular-poles)
+- <a id="mirror-arc-octant-first-zero-angular-split"></a> [How much of the first zeta zero reaches each orthogonal direction?](appendix-g-octant-gate-area.md#mirror-arc-octant-first-zero-angular-split)
+- <a id="mirror-arc-octant-collision-prime-real-edges"></a> [Where is the prime-power sum’s real convergence edge when the cell is drawn from the entire parent sphere?](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-prime-real-edges)
+- <a id="mirror-arc-octant-split-prime-adaptive-natural-boundary"></a> [How does address-dependent selection change a port series along the powers of a single split prime?](appendix-g-octant-gate-area.md#mirror-arc-octant-split-prime-adaptive-natural-boundary)
+- <a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a> [What fraction of a primitive boundary signal remains outside the scalar port on average?](appendix-g-octant-gate-area.md#mirror-arc-octant-hurwitz-angular-leakage-law)
+- <a id="mirror-arc-octant-hurwitz-pell-envelope"></a> [Which rational addresses approach the native half-intensity limit most closely?](appendix-g-octant-gate-area.md#mirror-arc-octant-hurwitz-pell-envelope)
+- <a id="mirror-arc-octant-native-parity-priority"></a> [Can a fixed first-divisible gate choose the brightest output at every boundary address?](appendix-g-octant-gate-area.md#mirror-arc-octant-native-parity-priority)
+- <a id="mirror-arc-octant-priority-bit-angular-precision"></a> [How much angular precision does it take to read a single priority bit?](appendix-g-octant-gate-area.md#mirror-arc-octant-priority-bit-angular-precision)
+- <a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a> [How much path information can a change of viewing frame align after one native gate versus two?](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cyclic-frame-orientation)
+- <a id="mirror-arc-octant-one-two-signed-spinor-witness"></a> [Does the one-gate versus two-gate alignment retain its sign in the spinor lift?](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)
+- <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [How can the same octant Berry loop separate a geometric phase from the winding sign of a spectral clock?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
+- <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [With total clock increment $\log6$, which internal cuts retain a prime bias, and how far must a cut move to reverse its sign?](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [Why can two coherent native arcs show no fringe after their detection records are pooled?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
-
+- <a id="mirror-arc-octant-reset-gram-phase"></a> [When a level-three output becomes a fresh level-zero input, can one scale recover every next-level Berry phase?](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-gram-phase)
+- <a id="mirror-arc-octant-reset-prime-poles"></a> [How does retaining the parent metric at a level-three reset affect the prime-power reading?](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-prime-poles)
+- <a id="mirror-arc-octant-reset-segment-extrema"></a> [For a fixed frame budget and reset count, which segment lengths give the largest probability of retaining the address?](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-segment-extrema)
+- <a id="mirror-arc-octant-sparse-reset-landau"></a> [Can a prime-power series have a real singularity when the integer state stays fixed and resets occur only at sparse frames?](appendix-g-octant-gate-area.md#mirror-arc-octant-sparse-reset-landau)
+- <a id="mirror-arc-octant-spin-center-prime-powers"></a> [Can a single prime-power readout see the positive spin return?](appendix-g-octant-gate-area.md#mirror-arc-octant-spin-center-prime-powers)
+- <a id="mirror-arc-octant-sparse-natural-boundary"></a> [Are the singularities from sparse resets confined to the real axis?](appendix-g-octant-gate-area.md#mirror-arc-octant-sparse-natural-boundary)
 - <a id="mirror-arc-four-tick-single-shot-prime-tag"></a> [Can one random detection per zero ordinate retain the prime-power limit of a four-tick interferometer?](appendix-g-native-population-clock-calibration.md#four-turn-gates-four-tick-single-shot-prime-tag)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
@@ -991,6 +990,8 @@ $$
 - <a id="mirror-arc-eight-octant-clock-metric"></a> [Do a rest clock and eight octant rates determine proper time on every piecewise-constant-velocity route?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric) · <a id="mirror-arc-octant-berry-dark-port-poles"></a> [Do two phase readings of the same Berry loop produce the same real pole under prime-power sampling?](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-dark-port-poles) · <a id="mirror-arc-octant-linear-readout-exit"></a> [Can the same linear reading correspond to two gate histories that leave a cell one frame apart?](appendix-g-octant-gate-area.md#mirror-arc-octant-linear-readout-exit) · <a id="mirror-arc-octant-angular-readout-conditioning"></a> [How many frame boundaries can one fixed linear reading decide?](appendix-g-octant-gate-area.md#mirror-arc-octant-angular-readout-conditioning) · <a id="mirror-arc-octant-berry-divisor-overlap"></a> [Can a Berry readout identify coprimality from a finite product deficit?](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-divisor-overlap)
 - <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [Can terminal clocks recover when a direction slowed down along the way?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction)
 - <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [Can two-axis clock routes run on a Clifford torus and return to the same Hopf fibre?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)
+- <a id="mirror-arc-axis-conformal-clock-holonomy"></a> [When one and two coordinate right turns give the same clock reading, must they give the same parallel transport?](appendix-a-lorentz-clock-recovery.md#mirror-arc-axis-conformal-clock-holonomy)
+- <a id="mirror-arc-axis-four-scale-holonomy"></a> [If clocks and transports agree at every translated window of four sizes, what happens at the next size?](appendix-a-lorentz-clock-recovery.md#mirror-arc-axis-four-scale-holonomy)
 - <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [Can a returning clock and horizontal transport on the same Hopf fibre together identify the full history?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)
 - <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [How many right-angle turns must a common-endpoint experiment allow to identify every continuous nonconstant metric history?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency)
 - <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [If the probe must dwell on each axis before it can turn, which times still allow reconstruction of metric differences?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals)

@@ -178,6 +178,57 @@ Among the $12$ real rays determined by the $24$ Hurwitz units, this choice maxim
 
 [Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
+## Reading error from a gap in radial support {#ou-noisy-radial-clock-gaps-calculation}
+
+**`ARGUED`** A gap at a reference atom also gives an explicit lower bound on **nonzero reading error**. Let the reference law $\nu$ and the candidate $\mu$ be probability measures on $[0,\infty)$, and write $D_\lambda(n)=\int_{[0,\infty)} n^2/(n^2+u^2)\,d\lambda(u)$ for the deficit. Suppose $\nu$ gives mass $w>0$ to $r>0$ and, for some $\delta>0$, $\mu$ gives the open interval $(r-\delta,r+\delta)$ zero mass. Set $\epsilon=\min(1,\delta\sqrt w/2)$, $z_0=\epsilon+ir$, and
+
+$$
+ B_N(z)=\prod_{n=1}^N\frac{z-n}{z+n},\qquad
+ b_n=\frac{2(n!)^2(N-n)!}{(N+n)!},\qquad C_N=\sum_{n=1}^N\frac{2}{nb_n}.
+$$
+
+Whenever $|B_N(z_0)|<w/16$, the maximum error in the first $N$ clocks satisfies
+
+$$
+ \max_{n\le N}|D_\mu(n)-D_\nu(n)|
+ \ \ge\ \frac{w/16-|B_N(z_0)|}{\epsilon C_N(1+|B_N(z_0)|)} .
+$$
+
+To see this, take $F_\lambda(z)=\tfrac12\int((z-iu)^{-1}+(z+iu)^{-1})\,d\lambda(u)$ in the right half-plane. Its real part is positive and $nF_\lambda(n)=D_\lambda(n)$. At $z_0$ the reference real part is at least $w/(2\epsilon)$, while the candidate real part is at most $\epsilon/\delta^2$. Both $|\epsilon F_\lambda(z_0)|$ are at most one. For $S_\lambda=(\epsilon F_\lambda-1)/(\epsilon F_\lambda+1)$ the function $g=(S_\nu-S_\mu)/2$ thus has norm at most one and $|g(z_0)|\ge w/16$. At the integers $|g(n)|\le\epsilon E/n$ for maximum deficit error $E$. Let $B^{(n)}$ omit the $n$th factor of $B_N$. Interpolating $g(n)$ with the functions $2n B^{(n)}(z)/((z+n)B^{(n)}(n))$ costs supremum norm at most $\epsilon E C_N$, since $|B^{(n)}(n)|=b_n$. The interpolation remainder vanishes at all $N$ integers. Iterated Schwarz bounds its modulus at $z_0$ by $(1+\epsilon E C_N)|B_N(z_0)|$, giving the inequality. The test terminates at every fixed positive $\delta$ because $|B_N(z_0)|=O_{z_0}(N^{-2\epsilon})$. [Noisy finite-clock separation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+Chapter 12's unit-scale inverse-square $\xi$ reference law gives mass $m_\gamma/(S_2\gamma^2)$ to each distinct positive ordinate $\gamma$, where $m_\gamma$ is the analytic multiplicity and $S_2=\sum_{\gamma>0}m_\gamma/\gamma^2$. The frozen classical RH theorem places the zeros on the critical line, and the positive-ordinate certificate gives $\gamma>14$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Chapter 12 reference law and normalization](ch12-shared-arithmetic-clock.md#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) · [Positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+**Exposure calibration at three settings (model example).** Draw $x=\gamma^2$ from this full reference law. Let the exposure be $E\in[1,6]$ and measure the mean click probabilities $p_z$ at the three settings $z=a,b,c$ given by $25/4,49/4,81/4$ in that order. Conditional on $x$, the click probability is $q(x)+\eta Ez/(x+Ez)\in[0,1]$. The offset $q(x)$ may vary with $x$, and all three settings use the same offset function and sampling law. The gain $\eta>0$ is fixed across heights and settings. At each setting keep only the numbers of clicks and trials.
+
+Subtracting the means at adjacent settings cancels the average offset. Write $\Delta_{uv}=(p_v-p_u)/(v-u)$ and $A_J(E)=\sum_\gamma m_\gamma/\prod_{z\in J}(\gamma^2+Ez)$. Then $\Delta_{ab}=\eta E A_{\{a,b\}}/S_2$ and $\Delta_{bc}=\eta E A_{\{b,c\}}/S_2$. Taking the ratio of the two slopes cancels the gain, giving
+
+$$
+D(E)=1-\frac{\Delta_{bc}}{\Delta_{ab}}
+     =(c-a)E\frac{A_{\{a,b,c\}}(E)}{A_{\{a,b\}}(E)}.
+$$
+
+Since $\gamma^2\ge196$, the logarithmic derivative $d\log A_{\{a,b,c\}}/d\log E$ of the three-factor sum is at least $-\sum_{z\in\{a,b,c\}}zE/(196+zE)$, and the denominator's logarithmic derivative is nonpositive. Hence $d\log D/d\log E\ge600194/3261995$, so the three population means uniquely determine $E$ on this interval. At $E=1$, the paired $\xi$ product relates the resolvent at $25/4,49/4,81/4$ to $\xi'/\xi$ at $3,4,5$ on the real axis. Bounding the series tails gives $0.04906233<D(1)<0.04906235$. For a two-setting comparison, take synthetic squared heights $196,289,400$ with multiplicities $1,2,1$, again with masses proportional to $m/x$. Fitting the gains and constant offsets separately allows exposures $2$ and $4$ to give identical means at the first two settings. With both gain and offset set to $1/4$ at exposure $2$, the third-setting means differ by between $0.0009$ and $0.001$. [Three-setting derivation and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320808786)
+
+**`CERT`** For this same reference law, if a candidate probability law on $[0,\infty)$ gives the open interval in a row zero mass, at least one of that row's ticks has absolute deficit error strictly above the stated floor. For an ordinate law at scale $A>0$, the interval refers to the scaled radius $u=\gamma/A$. Chapter 12's reading is $1-D_\lambda(n)$, so the absolute errors agree.
+
+| Excluded open interval | Integer ticks | Error exceeds |
+|---|---|---:|
+| $(12,18)$ | $3,6,\ldots,45$ | $3.5\times10^{-8}$ |
+| $(13,16)$ | $3,5,\ldots,31$ | $1.5\times10^{-10}$ |
+| $(14,15)$ | $3,4,\ldots,19$ | $1.5\times10^{-16}$ |
+
+The positive-ordinate certificate gives $\gamma_1\in[14.134724,14.134726]$ and $\gamma_2\in[21.022039,21.022041]$ for the first two simple zeros and $N(23)=2$ counting analytic multiplicity. Thus $14.13<\gamma_1<14.14$ and the next distinct ordinate satisfies $\gamma_2>21$. In Chapter 12's critical-line convention, $S_2=\xi''(1/2)/(2\xi(1/2))<0.024$ (128-bit FLINT Taylor evaluation through degree two of $\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ at $s=1/2$), so the first weight $w_1=1/(S_2\gamma_1^2)>1/5$. [Positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [Two-ordinate window enclosures](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+Square the two interval endpoints to get $a,b$, let $S$ be its listed schedule and put $Q(x)=\prod_{n\in S}(x+n^2)$. For nonnegative radii $u$ outside the listed interval, the rational separator $R(x)=(x-a)(b-x)/Q(x)$ is nonpositive at $x=u^2$. The coefficient of $n^2/(n^2+x)$ in its partial fractions is $c_n=(-n^2-a)(b+n^2)/(n^2\prod_{j\ne n}(j^2-n^2))$, with $j\in S$. Put $x_-=14.13^2$, $x_+=14.14^2$ and $X=441$. At the first atom $R\ge P=(x_--a)(b-x_+)/Q(x_+)$. At the other atoms $R\ge-T$ with $T=X^2/Q(X)$, since $\sum_{n\in S}X/(X+n^2)\ge2$ makes $x^2/Q(x)$ decreasing above $X$. Thus $\mathbb E_\nu R(u^2)-\mathbb E_\mu R(u^2)\ge w_1P-(1-w_1)T>(P-4T)/5$, and this expectation difference is at most $E\sum_{n\in S}|c_n|$, where $E=\max_{n\in S}|D_\nu(n)-D_\mu(n)|$. Exact rational substitution gives $(P-4T)/(5\sum|c_n|)$ greater than the three rounded floors in the table. At scale one, omitting the first positive ordinate suffices for all three gap hypotheses. [Rational certificates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+**Two-command calibration on the waist (model calculation).** Keep the full inverse-square law from the preceding calculation, taking classical RH as input [@thm-ou-ch03-imported-rh]. At squared height $x=\gamma^2$, a route of exposure $H$ has conditional click probability $q_H(x)+g_H(x)z\lambda H/(x+z\lambda H)$ at command $z$. An independent reference has calibrated exposure $P$ and uses the same law and unknown scale $\lambda\in[1/2,2]$ within each preparation. On each arm $i$ the profiles are fixed across commands, with $1/4\le g_i\le3/4$, $0\le q_i\le1-g_i$, and $|g_H/g_P-1|\le\eta$ at every height. The observer keeps the two labelled means on each arm and the signed endpoint and elapsed-time record.
+
+On the round waist of the induced body metric, put $\beta=\arctan(1/10)$, $\chi=2\arctan((1+\sqrt2)/10)$, and $\alpha=\beta+\chi/2$. Compare great-circle legs $(\alpha,\alpha)$ and $(\beta,\chi,\beta)$ with same-handed right turns. Their lengths agree, and a rotation fixing the start registers their endpoints. With simultaneous departure at a common constant subluminal speed in the ultrastatic metric, the coordinate and proper times agree. Parallel transport the initial unit tangent toward the finish and measure the squared component $h$ perpendicular to the short arc within the angular tangent plane at the finish. The prescribed calibration $H=16(1+64h)$ gives exposures $E\approx19.40611147$ and $G\approx18.36096121$ in turn-count order. [Induced body metric](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+Set $\eta=(E-G)/(E+G)-10^{-4}$ and take commands $0,0.0096$ with reference $P=2EG/(E+G)\approx18.86907481$. Subtract the means within each arm, then subtract the reference increment from the route increment. The command-independent offsets cancel. Each spectral atom contributes with the same sign, and the first atom alone gives a magnitude above $8\times10^{-10}$. The contrast is positive for one turn and negative for two. Errors of at most $2\times10^{-10}$ in each of the four original means therefore preserve the sign.
+
+At this drift allowance, every two-command design in $[0,1]$ has a pair of admissible reports whose coordinatewise midpoint lies less than $3.1\times10^{-8}$ from both in maximum norm. If both commands lie in $[1/2,1]$, an allowance of $2.62\%$ already permits equality for any calibrated $P>0$. At scale $\lambda=2$, constant route gains can equalize the increments, and constant offsets can center both pairs of means at $1/4$. The same reference means then complete an identical record, while the two angular overflow readings still differ. [Two-command bounds and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324898444)
+
 ## A detector with common gain and bias {#ou-native-complementary-affine-detector}
 
 `ARGUED` Allow every separation report to have the same unknown multiplicative gain $a>0$. Use two strict geodesic gaps $0<t_1<t_2<t_*$ and the complementary balance pair at $t_b$. With $W=\max(Q_+,Q_-)-P$, the measured values are $g_j=2a\sin(t_j-P)\cos W$ for $j=1,2$, and $b_\pm=a\mathscr B(P,Q_\pm)$. The ratio $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ strictly decreases with $P$. Its derivative is $-\sin(t_2-t_1)/\sin^2(t_2-P)$.

@@ -2103,6 +2103,54 @@ def verify_loss_timing():
 
 
 
+def verify_one_bit_exit_record(weights, biases, calibration):
+    """Enclose the best worst-prior excess error using one prior-independent bit."""
+    ordered = sorted(zip(biases, range(1, len(weights)+1), weights),
+                     key=lambda row: float(row[0]))
+    assert all(a[0] < b[0] for a, b in zip(ordered, ordered[1:]))
+    total_bias = sum(bias*weight for bias, _, weight in ordered)
+    prefix_mass = arb(0)
+    prefix_bias = arb(0)
+
+    def tails(fraction):
+        mass = prefix_mass + fraction*weight
+        moment = prefix_bias + fraction*weight*bias
+        low = moment/mass
+        high = (total_bias-moment)/(1-mass)
+        left = sum(w*(low-b).max(0) for b, _, w in ordered)
+        right = sum(w*(b-high).max(0) for b, _, w in ordered)
+        return left, right
+
+    for rank, (bias, index, weight) in enumerate(ordered):
+        if 0 < rank < len(ordered)-1:
+            left_lo, right_lo = tails(0)
+            left_hi, right_hi = tails(1)
+            if left_lo < right_lo and left_hi > right_hi:
+                break
+        prefix_mass += weight
+        prefix_bias += weight*bias
+    else:
+        raise AssertionError("Expected the crossing inside an interior exit atom")
+
+    lo, hi = arb(0), arb(1)
+    for _ in range(40):
+        middle = (lo+hi)/2
+        left, right = tails(middle)
+        if left < right:
+            lo = middle
+        else:
+            assert left > right
+            hi = middle
+    # The low tail increases throughout the bracket, the high tail decreases.
+    fraction = lo.union(hi)
+    optimum = (tails(lo)[0]/2).union(tails(hi)[0]/2)
+    whole_atom = right_lo.min(left_hi)/2
+    assert optimum < whole_atom
+    print(calibration, "pass", index, "fraction sent low", fraction.str(11),
+          "minimax excess risk", optimum.str(12),
+          "best deterministic threshold", whole_atom.str(12))
+
+
 def verify_stopped_phase():
     """Price the phase in the accessible output of the terminating pass."""
     corner, central = repeated_frame_tangents(64)
@@ -2153,6 +2201,14 @@ def verify_stopped_phase():
     print("One vote at that prior, erased and tagged risks:", one_risk.str(16),
           (one_risk-prior_gain).str(16), "gain:", prior_gain.str(16))
 
+    verify_one_bit_exit_record(weights, biases, "Pure coherent calibration")
+    from flint import acb
+    first_height = acb.zeta_zero(1).imag
+    first_moment = 1-1/(2*(first_height**2+arb(1)/4))
+    finite_biases = [b*first_moment**j for j, b in enumerate(biases, 1)]
+    assert all(a < b for a, b in zip(finite_biases, finite_biases[1:]))
+    verify_one_bit_exit_record(weights, finite_biases, "First RH pair, independent draws")
+
     for name in ("shared in a pair", "redrawn on each pass"):
         deficit = arb(0)
         for j, weight in enumerate(weights, 1):
@@ -2170,6 +2226,92 @@ def verify_stopped_phase():
         print(name, "trials", trials, "hard traversal cap", cap)
 
 
+def verify_corner_prefix_radius(records):
+    """Compare the worst pair against every competitor for all corner frames."""
+    from itertools import combinations
+    from math import lcm
+    from flint import fmpz_poly
+
+    # n = 3 + u allows every coefficient test below to cover u >= 0.
+    n = fmpz_poly([3, 1])
+    reference_denominator = (6*n+7)*(4*n+5)
+    rays = []
+    for word, marker, gate in records:
+        total = lcm(*(v.denominator for v in marker))
+        y, z = (int(total*v) for v in marker[1:])
+        transverse = y+z
+        # The axial difference equals the negative of the transverse-total difference.
+        rays.append((word, (transverse, y, z), total+n*transverse, gate))
+    witness = ((3,0,0), (3,0,3))
+    for (u, a, du, gu), (v, b, dv, gv) in combinations(rays, 2):
+        target = 2*du*dv
+        coordinates = [(x*dv-y*du)*reference_denominator for x,y in zip(a,b)]
+        if (u,v) == witness:
+            assert gu == gv == (2,0,0,0)
+            assert 6*du == (6*n+7)*a[0] and 4*dv == (4*n+5)*b[0]
+            assert coordinates[0] in (target,-target)
+            assert 2*coordinates[1] == 2*coordinates[2] == coordinates[0]
+            continue
+        for coordinate in coordinates:
+            signed = coordinate if coordinate[0] >= 0 else -coordinate
+            excess = signed-target
+            if excess[0] > 0 and all(c >= 0 for c in excess.coeffs()):
+                break
+        else:
+            raise AssertionError((u, v))
+    print("Corner-prefix radius 1/((18h+7)(12h+5)) for h >= 1; unique pair 300,303")
+    from flint import acb
+    height = acb.zeta_zero(1).imag
+    # Equate the two off-axis ports' combined uniform and marker probabilities.
+    for address, tau in (("300", arb(7)/6), ("303", arb(5)/4)):
+        crossing = 2*height**2-tau/3
+        assert 399 < crossing < 400
+        print("First-zero background crossover", address, crossing.str(12))
+
+
+def verify_registered_ray_gaps(children):
+    """Check one-frame marker reconstruction and its sharp readout tolerance."""
+    from itertools import combinations
+    from flint import fmpz_mat
+
+    unit_marker = fmpz_mat([[1], [1], [1]])
+    gates = native_seed_outputs()
+    records = []
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        coords = tuple(int(v) for v in matrix * unit_marker)
+        marker = tuple(Fraction(v, sum(coords)) for v in coords)
+        for digit in word:
+            total = sum(coords)
+            corner = next((j for j,x in enumerate(coords) if 2*x > total), 3)
+            assert corner == digit
+            if corner == 3:
+                coords = tuple(total-2*x for x in coords)
+            else:
+                coords = tuple(2*x-total if j == corner else x for j,x in enumerate(coords))
+            assert min(coords) > 0
+        assert len(set(coords)) == 1
+        left = sum((x//2)*place for x,place in zip(word, (4,2,1)))
+        right = sum((x%2)*place for x,place in zip(word, (4,2,1)))
+        records.append((word, marker, gates[8*left+right]))
+
+    verify_corner_prefix_radius(records)
+    distances = []
+    for (u,x,g), (v,y,k) in combinations(records, 2):
+        gap = max(abs(a-b) for a,b in zip(x,y))
+        distances.append((gap,u,v,g==k))
+    minimum = min(row[0] for row in distances)
+    closest = [(u,v) for gap,u,v,_ in distances if gap == minimum]
+    same_gate = [(u,v) for gap,u,v,equal in distances if equal and gap == minimum]
+    assert minimum == Fraction(2,45) and len(closest) == 9
+    assert same_gate == [((0,3,0),(0,3,3))]
+    assert records[12][1] == (Fraction(5,9), Fraction(2,9), Fraction(2,9))
+    assert records[15][1] == (Fraction(3,5), Fraction(1,5), Fraction(1,5))
+    assert records[12][2] == records[15][2] == (2,0,0,0)
+    print("Registered rays: closest pairs", len(closest),
+          "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2180,6 +2322,7 @@ def verify_frame_signals():
                           for i in range(3)]) for k in range(3)]
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
+    verify_registered_ray_gaps(children)
     counts = Counter()
     for word in product(range(4), repeat=3):
         matrix = children[word[0]] * children[word[1]] * children[word[2]]

@@ -178,6 +178,57 @@ $$
 
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
+## 径向支撑缺口导致的读数误差 {#ou-noisy-radial-clock-gaps-calculation}
+
+**`ARGUED`** 若参考原子附近存在缺口，还可给出**非零读数误差**的显式下界。设参考律 $\nu$ 与候选律 $\mu$ 均为 $[0,\infty)$ 上的概率测度，令钟亏量为 $D_\lambda(n)=\int_{[0,\infty)} n^2/(n^2+u^2)\,d\lambda(u)$。设 $\nu$ 在 $r>0$ 处有质量 $w>0$，且对某个 $\delta>0$，$\mu$ 在开区间 $(r-\delta,r+\delta)$ 内质量为零。取 $\epsilon=\min(1,\delta\sqrt w/2)$、$z_0=\epsilon+ir$，并令
+
+$$
+ B_N(z)=\prod_{n=1}^N\frac{z-n}{z+n},\qquad
+ b_n=\frac{2(n!)^2(N-n)!}{(N+n)!},\qquad C_N=\sum_{n=1}^N\frac{2}{nb_n}.
+$$
+
+只要 $|B_N(z_0)|<w/16$，前 $N$ 个时刻的最大误差就满足
+
+$$
+ \max_{n\le N}|D_\mu(n)-D_\nu(n)|
+ \ \ge\ \frac{w/16-|B_N(z_0)|}{\epsilon C_N(1+|B_N(z_0)|)} .
+$$
+
+在右半平面取 $F_\lambda(z)=\tfrac12\int((z-iu)^{-1}+(z+iu)^{-1})\,d\lambda(u)$。其实部为正，且 $nF_\lambda(n)=D_\lambda(n)$。在 $z_0$ 处，参考实部至少为 $w/(2\epsilon)$，候选实部至多为 $\epsilon/\delta^2$；两者都满足 $|\epsilon F_\lambda(z_0)|\le1$。令 $S_\lambda=(\epsilon F_\lambda-1)/(\epsilon F_\lambda+1)$，则 $g=(S_\nu-S_\mu)/2$ 的范数至多为一，且 $|g(z_0)|\ge w/16$。在整数处有 $|g(n)|\le\epsilon E/n$，其中 $E$ 为最大钟亏量误差。从 $B_N$ 略去第 $n$ 个因子得到 $B^{(n)}$。使用函数 $2n B^{(n)}(z)/((z+n)B^{(n)}(n))$ 插值 $g(n)$，由 $|B^{(n)}(n)|=b_n$，所需上确界范数至多为 $\epsilon E C_N$。插值余项在全部 $N$ 个整数处为零，反复应用 Schwarz 引理，得其在 $z_0$ 处的模至多为 $(1+\epsilon E C_N)|B_N(z_0)|$，即得该界。对每个固定的正 $\delta$，由于 $|B_N(z_0)|=O_{z_0}(N^{-2\epsilon})$，检验终将在有限步内达到条件。[带误差的有限时刻分离](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+第十二章的单位尺度 $\xi$ 逆平方参考律在每个不同的正零点纵坐标 $\gamma$ 处取质量 $m_\gamma/(S_2\gamma^2)$，其中 $m_\gamma$ 为解析重数，$S_2=\sum_{\gamma>0}m_\gamma/\gamma^2$。经典 RH 的冻结定理给出临界线上的零点，正纵坐标证书给出 $\gamma>14$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [第十二章参考律及归一化](ch12-shared-arithmetic-clock.md#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) · [正零点纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)
+
+**三档曝光标定（模型算例）。** 令 $x=\gamma^2$，从这套完整参考律抽样。设曝光量 $E\in[1,6]$，在三档 $z=a,b,c$（依次为 $25/4,49/4,81/4$）分别测量点击均值 $p_z$。给定 $x$ 时，点击概率为 $q(x)+\eta Ez/(x+Ez)\in[0,1]$。偏移 $q(x)$ 可随 $x$ 变动，但三档共用同一函数和抽样律。增益 $\eta>0$ 在所有高度和档位上固定。每档只保留点击总数和试验总数。
+
+相邻两档相减时，平均偏移消失。令 $\Delta_{uv}=(p_v-p_u)/(v-u)$，$A_J(E)=\sum_\gamma m_\gamma/\prod_{z\in J}(\gamma^2+Ez)$，则 $\Delta_{ab}=\eta E A_{\{a,b\}}/S_2$，$\Delta_{bc}=\eta E A_{\{b,c\}}/S_2$。两条斜率的比值再消去增益，得到
+
+$$
+D(E)=1-\frac{\Delta_{bc}}{\Delta_{ab}}
+     =(c-a)E\frac{A_{\{a,b,c\}}(E)}{A_{\{a,b\}}(E)}.
+$$
+
+由于 $\gamma^2\ge196$，三因子和的对数导数 $d\log A_{\{a,b,c\}}/d\log E$ 至少为 $-\sum_{z\in\{a,b,c\}}zE/(196+zE)$，分母的对数导数非正。于是 $d\log D/d\log E\ge600194/3261995$，三档总体均值在这段区间内唯一确定 $E$。在 $E=1$，配对 $\xi$ 乘积给出的预解式在参数 $25/4,49/4,81/4$ 的值对应实轴上的 $\xi'/\xi$ 在 $3,4,5$ 的值。用级数余项界核得 $0.04906233<D(1)<0.04906235$。作为两档比较，取合成平方高度 $196,289,400$，重数为 $1,2,1$，仍按质量与 $m/x$ 成正比的概率律抽样。曝光量 $2$ 和 $4$ 可通过分别拟合增益和常数偏移使前两档均值完全相同。以曝光量 $2$ 下的增益和偏移均为 $1/4$ 作基准，第三档均值相差 $0.0009$ 至 $0.001$。[三档标定推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320808786)
+
+**`CERT`** 对同一参考律，若 $[0,\infty)$ 上的候选概率律在某行所列开区间内质量为零，则该行指定时刻中至少有一个的钟亏量绝对误差严格超过所列数值。对尺度为 $A>0$ 的零点律，区间指缩放半径 $u=\gamma/A$。第十二章读数为 $1-D_\lambda(n)$，故绝对误差相同。
+
+| 排除的开区间 | 整数时刻 | 误差严格超过 |
+|---|---|---:|
+| $(12,18)$ | $3,6,\ldots,45$ | $3.5\times10^{-8}$ |
+| $(13,16)$ | $3,5,\ldots,31$ | $1.5\times10^{-10}$ |
+| $(14,15)$ | $3,4,\ldots,19$ | $1.5\times10^{-16}$ |
+
+正零点纵坐标证书给出前两个单零点的纵坐标范围 $\gamma_1\in[14.134724,14.134726]$、$\gamma_2\in[21.022039,21.022041]$，且按解析重数计 $N(23)=2$。因此 $14.13<\gamma_1<14.14$，下一个不同的纵坐标 $\gamma_2>21$。在第十二章的临界线约定下，$S_2=\xi''(1/2)/(2\xi(1/2))<0.024$（用 FLINT 以 $128$ 位精度求 $\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 在 $s=1/2$ 处的二次 Taylor 展开），故首个权重 $w_1=1/(S_2\gamma_1^2)>1/5$。[正零点纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [双纵坐标窗的区间](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+将区间两端平方得 $a,b$，记该行的时刻集合为 $S$，取 $Q(x)=\prod_{n\in S}(x+n^2)$。在所列区间外的非负半径 $u$ 上，有理分离函数 $R(x)=(x-a)(b-x)/Q(x)$ 在 $x=u^2$ 处非正。其部分分式中 $n^2/(n^2+x)$ 的系数为 $c_n=(-n^2-a)(b+n^2)/(n^2\prod_{j\ne n}(j^2-n^2))$，此处 $j\in S$。取 $x_-=14.13^2$、$x_+=14.14^2$、$X=441$。在第一个原子处，$R\ge P=(x_--a)(b-x_+)/Q(x_+)$。在其他原子处有 $R\ge-T$，其中 $T=X^2/Q(X)$，因为 $\sum_{n\in S}X/(X+n^2)\ge2$ 使 $x^2/Q(x)$ 在 $X$ 以上递减。于是 $\mathbb E_\nu R(u^2)-\mathbb E_\mu R(u^2)\ge w_1P-(1-w_1)T>(P-4T)/5$，由部分分式展开，该期望差至多为 $E\sum_{n\in S}|c_n|$，其中 $E=\max_{n\in S}|D_\nu(n)-D_\mu(n)|$。用精确有理数代入可知 $(P-4T)/(5\sum|c_n|)$ 大于表中各行向下取整的界。在单位尺度下，略去首个正零点纵坐标便满足三个区间的缺口条件。[有理数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+**球腰上的双指令标定（模型算例）。** 取经典 RH 为输入 [@thm-ou-ch03-imported-rh]，沿用上面的全谱逆平方律。给定平方高度 $x=\gamma^2$，曝光量为 $H$ 的路线在指令 $z$ 下以概率 $q_H(x)+g_H(x)z\lambda H/(x+z\lambda H)$ 点击。独立参考臂的曝光量 $P$ 已标定。每次制备中，两臂共用同一谱律和未知尺度 $\lambda\in[1/2,2]$。每臂 $i$ 的剖面在各指令间固定，并且逐点满足 $1/4\le g_i\le3/4$、$0\le q_i\le1-g_i$ 及 $|g_H/g_P-1|\le\eta$。观察者保留两臂各两道带标签均值、带符号端点与用时记录。
+
+在诱导体度规的圆球腰上取 $\beta=\arctan(1/10)$、$\chi=2\arctan((1+\sqrt2)/10)$、$\alpha=\beta+\chi/2$。沿大圆分别走 $(\alpha,\alpha)$ 和 $(\beta,\chi,\beta)$，各直角转向取同一手性。两路等长，固定起点的旋转可对齐终点。在超静态度规下同时出发，并以同一恒定亚光速行进，两路的坐标时间与固有时间分别相同。将朝向终点的初始短弧单位切向量沿路线平行输运，在终点读出角向切平面内垂直于短弧的分量平方 $h$。按给定标定 $H=16(1+64h)$，一次、两次转向的曝光量分别为 $E\approx19.40611147$、$G\approx18.36096121$。[诱导体度规](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+取 $\eta=(E-G)/(E+G)-10^{-4}$，选指令 $0,0.0096$，参考曝光量取 $P=2EG/(E+G)\approx18.86907481$。先在每臂内对均值作差，再用路线臂的增量减去参考臂的增量。与指令无关的偏置随之消去。各谱原子的贡献同号，仅首个原子给出的绝对值就超过 $8\times10^{-10}$。一次转向的对比量为正，两次转向的为负。故四道原始均值各有至多 $2\times10^{-10}$ 的误差时，符号仍保持。
+
+在这一漂移额度下，$[0,1]$ 内任意双指令设计都有一对可行报告，其逐坐标中点到两份报告的最大范数距离均小于 $3.1\times10^{-8}$。若两道指令都在 $[1/2,1]$，漂移额度取 $2.62\%$，对任何已标定的 $P>0$ 都存在完全相同的报告。在尺度 $\lambda=2$ 下，取常数路线增益使两条路线的增量相等，再取常数偏置使两条路线各自的一对均值以 $1/4$ 为中心。配上相同的参考均值即得到同一记录，而两路的角向溢出读数仍有差别。[双指令误差界与可复算推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324898444)
+
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
 `ARGUED` 允许每条分辨率读数共用一个未知乘性增益 $a>0$。取两个严格测地线间隙 $0<t_1<t_2<t_*$，并在 $t_b$ 取一对互补平衡设置。令 $W=\max(Q_+,Q_-)-P$，测得 $g_j=2a\sin(t_j-P)\cos W$，其中 $j=1,2$，以及 $b_\pm=a\mathscr B(P,Q_\pm)$。比值 $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ 随 $P$ 严格递减。其导数为 $-\sin(t_2-t_1)/\sin^2(t_2-P)$。

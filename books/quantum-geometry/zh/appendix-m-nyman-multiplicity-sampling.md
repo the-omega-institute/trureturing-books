@@ -95,7 +95,14 @@ $$
 $$
 重数二的权重所对应的绝对行和给出这个范数。对归一化读数作二次插值，代入 $I_2=\pi/2$ 与 $I_3=3\pi/8$，即可写出反演的三行。两个积分矩来自 $j\ge1$ 时的递推 $2jI_{j+1}=(2j-1)I_j$。[三点反演范数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [柯西矩递推](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
 
-固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。最优首比例的具体值和唯一性仍待求解。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+固定 $x/y$ 时，增大 $y$ 会严格降低上式。取 $y=1$ 后，上式以 $4/[x^2(1-x)]$ 为下界。这个下界把搜索范围缩到 $(0,1)$ 内的一个闭区间，连续性保证最小值能取得。放大率在 $x\le2/3$ 的可行区间严格下降，并在 $x=2/3$ 具有负导数。因此在给定范围的每个正尺度上，任何最优设计都满足 $y=1$ 与 $x>2/3$。[正尺度下的三点最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+
+**最优设计的唯一性。** 取 $y=1$，记 $s=\sqrt{1-tx}$。从上式左侧的缩放放大率减去 $t^2/2$，再除以正数 $8-2t$，得到下式。
+$$
+\frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
++ \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
+$$
+在 $0<x<1$ 内，$x$、$1-x$ 和 $1-tx$ 都为正。这些仿射函数的负对数是凸的。式中的每个倒数乘积，都可写成这些负对数的非负加权和再取指数。指数函数单调递增且为凸函数，各项系数均非负，因此上式各项均为凸函数。$1/x^2$ 的二阶导数为 $6/x^4>0$，所以全式严格凸，哪怕在最后一项为零的 $t=1$ 也成立。既然最小值能取得，且每个最优设计都满足 $y=1$，就恰有一个最优有序比例对。最优内比例随尺度的精确变化仍待确定。[严格凸性与唯一最优设计](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
 
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
@@ -156,6 +163,14 @@ $C$ 是 $D(T)$ 的下确界。每组合法节点都满足 $D(T)>C$，而对任�
 在 $\{a\}\cup T$ 上对 $g_B$ 插值，记所得多项式为 $R_T$。由插值唯一性，完整插值多项式为 $P_B+Q_B R_T$，而 $Q_B$ 首一，所以 $D(T)$ 是 $R_T$ 的 $k$ 次项系数。对多一个局部节点的网格使用同一分解并令节点聚并，奇阶差商上界给出 $g_B^{(k+1)}(x)/(k+1)!\le-2$，其中 $0<x\le a$。差商中值公式于是给出 $D(T)\ge C$。只把最浅节点向右挪动一小段会严格降低系数，因此原系数严格大于 $C$。若 $C<0$，把自由节点取在 $a$ 附近便得到负系数。保持其余节点固定，固定尾部判据给出一个使系数归零的首点。 [差商的积分表示](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf)
 
 导数仅在 $a$ 或更浅的内点计算，$B$ 可以包含深度一。$B=\varnothing$ 时 $g_B=H$，得到内部末深判据。$k=1$ 时，$g_B'(a)$ 是上面固定尾部极限 $L$ 的另一种写法，此时对固定尾部的唯一性仍由割线界给出。
+
+**奇异网格在阈值附近怎样聚拢。** 固定上部节点集 $B$ 和自由节点数 $k\ge1$，仍要求 $|B|+k$ 为偶数。设 $z\in(0,1)$ 在所有上部节点之下，且 $g_B^{(k)}(z)=0$。令 $a$ 从上方趋近 $z$，记 $h=a-z$。当 $h$ 足够小时，每个满足 $D(T)=0$ 的合法网格都有
+$$
+\left|\sum_{t\in T}(a-t)-(k+1)h\right|\le K h^2,
+$$
+其中 $K$ 和允许的 $h$ 范围只取决于 $B,k,z$。把 $(a-t)/h$ 降序排列，所有可能的极限向量恰好满足 $y_1\ge\cdots\ge y_k\ge0$ 且 $\sum_i y_i=k+1$。每个这样的向量都可由 $a$ 严格递减到 $z$ 的奇异网格实现为极限。每个有限网格的自由节点互异。并列与零坐标可在极限中出现。$B$ 仍可含深度一。 [奇异网格的聚拢速率与极限形状](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence)
+
+在局部节点集 $U=\{a\}\cup T$ 上，$x^{k+1}$ 的插值式是 $x^{k+1}-\prod_{u\in U}(x-u)$，其 $k$ 次项系数为 $\sum_{u\in U}u$。用这项恒等式比较局部商函数与多项式，导数界给出 $D(T)\ge C+2\sum_{t\in T}(a-t)$。于是奇异网格的每个自由节点都在 $z$ 的 $O(h)$ 邻域内。对该邻域的系数展开保留局部节点相对 $z$ 的偏移之和作为一阶项，余项统一为 $O(h^2)$。要逼近指定形状，先把它与总和同为 $k+1$ 的严格递减正向量混合，再同时缩放各距离。缩放因子从 $1/2$ 变到 $3/2$ 时，系数连续且两端异号，所以存在系数恰为零的网格。
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 
