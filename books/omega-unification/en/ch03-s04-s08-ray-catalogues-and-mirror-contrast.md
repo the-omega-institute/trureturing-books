@@ -987,6 +987,21 @@ $$
 
 For $0<E\le3$ the positive derivative of the first square root is smaller in magnitude than the negative derivative of the second. Thus $\tau$ is strictly decreasing on $[0,3]$. The two different laws of $E$ give different distributions of the accumulated clock reading.
 
+<a id="mirror-arc-three-windows-test-hidden-prime-axis"></a>
+
+**If the common axis of the two latitudes is unknown, how many preset directions will always distinguish them from a uniform sphere?** `MODEL` Apply an unknown fixed spatial rotation to the [two-latitude norm-five ensemble](#mirror-arc-octant-prime-fourth-clock-measure). Each unit direction $a$ measures one scalar, the ensemble mean of $(a\cdot X)^4$. For the uniform sphere of radius $\sqrt3$ this equals $9/5$ in every direction.
+
+`ARGUED` Let $n$ be the unit latitude axis and write $w=(a\cdot n)^2$. On the latitudes the transverse angle is uniform and the height is an independent fair sign. In the chosen window the transverse term has amplitude $\sqrt{2(1-w)}$ and the axial term has magnitude $\sqrt w$. Expanding the fourth power and averaging gives the deviation from the uniform sphere,
+
+$$
+p(w)=\frac{-3+30w-35w^2}{10},\qquad
+\alpha,\beta=\frac{15\mp2\sqrt{30}}{35}.
+$$
+
+Here $\alpha,\beta$ are its only two zeros. For any two nonparallel windows choose their signs so that $a\cdot b\ge0$, which preserves fourth moments. The vector $n_0=\sqrt\alpha(a+b)/(1+a\cdot b)$ has projection $\sqrt\alpha$ on each and squared length at most $2\alpha<1$. Adding a component perpendicular to both gives a unit axis. Thus two windows can both miss the difference. Parallel windows give the same reading.
+
+Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three choices from $\{\alpha,\beta\}$ the smallest distance to one is $g=(2\sqrt{30}-10)/35>0$, by checking zero through three choices of $\beta$. At least one $w_i$ is at distance at least $g/3$ from its nearest root, and its distance to the other root is at least $(\beta-\alpha)/2$. Since $|p(w)|=(7/2)|w-\alpha||w-\beta|$, some window has an absolute fourth-moment gap of at least $(12-2\sqrt{30})/105$. This guarantee compares ensemble moments in preset windows.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
