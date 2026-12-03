@@ -276,6 +276,32 @@ $E=0$ 时，对所有正锐角 $a,b,c$ 两轴都正交。在 $b/a\to\sqrt2$ 的�
 
 双侧旋子模型也允许两个固定外角 $a=c=\pi/3$。记 $t=\cos b$、$r=P_0\cdot P_3$。该域中 $E=r-t/4$、$\mu=4r/3-t/3$。两种粗化在反序速率表下具有相同的坐标到达和固有时。以回指与前行切向测量，保留转角的余弦为 $E/[\sin(\pi/3)\sqrt{1-t^2/4}]$，而 $\cos\beta=1-(1-\mu)(1-t)/(4+2t)$。在 $r=t/4+3/4$ 时，两粗路输运标架相同，而二者相对细路标架仍有旋转。 [§38.18.3–4](https://github.com/the-omega-institute/trureturing-books/blob/50d9f2f10e6a1effe67cbeadb4eefbd73886e818/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L211) · [280 位旋转复算](../replay/two-coarsenings-clock-and-frame.py)
 
+### 固定中角下以终点输运区分原生分支 {#ou-native-two-corner-transport-resolution}
+
+§38.18 中，两外段动作取常锐重合 $1/2$，二者可以相同。中段取一个已登记门的逆动作，并固定中段重合 $t$。两转角均精确正交，初态遍历有符号中段重合纬面。两粗路标架的输运轴内积有六个分支标签，$\mu\in\{-1,-t,-k,k,t,1\}$，其中 $k=(2+5t)/(3(1+2t))$，有符号直达重合为 $r=t/4+3\mu/4$。在 $t=(1+\sqrt{13})/6$ 时有 $t=k$，只得到四个不同数值。在 $0<t<1$ 的其余位置，六个数值互异。同一分支值可以由多个门字实现。
+
+置 $S^2=(1-t)/(4+2t)$。切空间的主旋转角 $\Theta$ 与射影旋子标量 $H$ 满足
+
+$$
+\Theta(\mu)=2\beta=4\arcsin\left(S\sqrt{\frac{1-\mu}{2}}\right),
+\qquad H(\mu)=\cos\frac{\Theta(\mu)}2=1-S^2(1-\mu).
+$$
+
+当 $t\ge19/20$ 时，三支锐角直达端点对应 $\mu=k,t,1$。由 $1-k>4(1-t)$ 和 $\arcsin$ 的凸性得 $\Theta(k)>2\Theta(t)$，故角度读数最近的两支为 $t,1$。允许全部带符号端点时，轴内积的两端间隔为 $1-t$，中间各间隔由 $t-k>1-t$ 和 $2k>1-t$ 知严格大于 $1-t$。记 $y=(1-\mu)/2$，导数绝对值 $S/\sqrt{y(1-S^2y)}$ 随 $\mu$ 严格递增。故带符号角度读数最近的两支为 $-1,-t$。
+
+只有当加性误差小于最小角差的一半时，各分支误差区间才两两不交。以冻结 RH 输入的实际零点高度 $\gamma$ 标定时，置 $z=1/(2\gamma)$，即 $t=(1-z^2)/(1+z^2)$、$S=z/\sqrt{3+z^2}$。零点计数 $N(14)=0$ 保证所有输入落在上述范围。锐角与带符号两种角度半径分别为
+
+$$
+\begin{aligned}
+\frac{\Theta(t)}2
+&=\frac{1}{2\sqrt3\,\gamma^2}\left(1-\frac{1}{6\gamma^2}+O(\gamma^{-4})\right),\\
+\frac{\Theta(-1)-\Theta(-t)}2
+&=\frac{1}{8\sqrt3\,\gamma^3}\left(1-\frac{3}{16\gamma^2}+O(\gamma^{-4})\right).
+\end{aligned}
+$$
+
+在两个分支集合中，仿射端点报告 $r$ 和仿射标量报告 $H$ 的锐半径分别为 $3(1-t)/8\sim3/(16\gamma^2)$ 与 $S^2(1-t)/2\sim1/(48\gamma^4)$。各半径以相应报告变量的加性误差为单位。由标量反求轴内积的测量误差放大率精确为 $1/S^2=12\gamma^2+1$。 [@thm-ou-ch03-imported-rh] · [输运与容差复算](../replay/two-coarsenings-clock-and-frame.py)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

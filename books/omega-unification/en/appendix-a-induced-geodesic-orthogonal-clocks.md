@@ -276,6 +276,32 @@ When $E=0$, the axes are perpendicular for all positive acute $a,b,c$. On an equ
 
 The bilateral rotor model also permits equal fixed outer angles $a=c=\pi/3$. Write $t=\cos b$ and $r=P_0\cdot P_3$. For an input in this domain, $E=r-t/4$ and $\mu=4r/3-t/3$. The two coarsenings have the same coordinate arrival and proper time under reversed schedules. Their surviving corner cosine, measured with the backward and onward tangents, is $E/[\sin(\pi/3)\sqrt{1-t^2/4}]$, and $\cos\beta=1-(1-\mu)(1-t)/(4+2t)$. At $r=t/4+3/4$ their transported frames coincide, while each still rotates relative to the fine frame. [§38.18.3–4](https://github.com/the-omega-institute/trureturing-books/blob/50d9f2f10e6a1effe67cbeadb4eefbd73886e818/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L211) · [280-bit rotation replay](../replay/two-coarsenings-clock-and-frame.py)
 
+### Fixed-angle native branch resolution by terminal transport {#ou-native-two-corner-transport-resolution}
+
+§38.18 gives six branch labels when the two outer actions have constant acute overlap $1/2$ and the middle action is one registered gate inverse with fixed overlap $t$. The outer choices may coincide. Both right corners are exact, and the preparations range over the signed middle-overlap latitude. The two coarse frames have axis dot $\mu\in\{-1,-t,-k,k,t,1\}$, where $k=(2+5t)/(3(1+2t))$ and the signed direct endpoint overlap is $r=t/4+3\mu/4$. At $t=(1+\sqrt{13})/6$, the equation $t=k$ gives four distinct values. Elsewhere on $0<t<1$ all six values are distinct. Different gate words can have a shared branch value.
+
+Set $S^2=(1-t)/(4+2t)$. The principal tangent rotation angle $\Theta$ and projective spinor scalar $H$ are
+
+$$
+\Theta(\mu)=2\beta=4\arcsin\left(S\sqrt{\frac{1-\mu}{2}}\right),
+\qquad H(\mu)=\cos\frac{\Theta(\mu)}2=1-S^2(1-\mu).
+$$
+
+For $t\ge19/20$, the three acute endpoint branches have $\mu=k,t,1$. Since $1-k>4(1-t)$, convexity of $\arcsin$ gives $\Theta(k)>2\Theta(t)$, making $t,1$ the closest pair by angle. In the full signed set the two extreme axis spacings are $1-t$, and the interior spacings exceed $1-t$ since $t-k>1-t$ and $2k>1-t$. With $y=(1-\mu)/2$, the slope magnitude $S/\sqrt{y(1-S^2y)}$ increases strictly in $\mu$. Thus the closest signed angle readings are at $-1,-t$.
+
+All additive error intervals are pairwise disjoint exactly below half the smallest angle gap. At a frozen RH-calibrated actual height $\gamma$, set $z=1/(2\gamma)$, so $t=(1-z^2)/(1+z^2)$ and $S=z/\sqrt{3+z^2}$. The zero count $N(14)=0$ puts every input in the stated range. The acute and signed angular radii are
+
+$$
+\begin{aligned}
+\frac{\Theta(t)}2
+&=\frac{1}{2\sqrt3\,\gamma^2}\left(1-\frac{1}{6\gamma^2}+O(\gamma^{-4})\right),\\
+\frac{\Theta(-1)-\Theta(-t)}2
+&=\frac{1}{8\sqrt3\,\gamma^3}\left(1-\frac{3}{16\gamma^2}+O(\gamma^{-4})\right).
+\end{aligned}
+$$
+
+The affine endpoint report $r$ and the affine scalar report $H$ have sharp radii $3(1-t)/8\sim3/(16\gamma^2)$ and $S^2(1-t)/2\sim1/(48\gamma^4)$ in both branch sets. These are additive errors in their respective report variables. The scalar-to-axis inverse amplifies measurement error by exactly $1/S^2=12\gamma^2+1$. [@thm-ou-ch03-imported-rh] · [Transport and tolerance replay](../replay/two-coarsenings-clock-and-frame.py)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
