@@ -184,6 +184,29 @@ for (const lang of ['zh', 'en']) {
     Object.values(berry).every((reading) => /e₁ → e₂ → e₃ → e₁.*−π\/4.*\+π\/4/u.test(reading)),
     JSON.stringify(berry));
 }
+const liveEscape = await lab.evaluate(() => {
+  const probe = window.__ATTN_THETA_TEST__;
+  const atChip = Array.from(document.querySelectorAll('#borrowChips [data-borrow]'), (chip) => {
+    chip.click();
+    const { escape } = probe.state();
+    return [escape.exact?.b3, escape.canEscape];
+  });
+  // 1.6 is in [1, 2), where adjacent doubles are one Number.EPSILON apart.
+  const rail = [1.6 - Number.EPSILON, 1.6, 1.6 + Number.EPSILON, 1.600000002];
+  const betweenChips = rail.map((t) => {
+    const { at, escape } = probe.setRail(t);
+    return { t: at.escape, moving: escape.moving, canEscape: escape.canEscape };
+  });
+  return { atChip, rail, betweenChips };
+});
+check('the borrow chips produce their exact shares and escape outcomes',
+  same(liveEscape.atChip, [['0', false], ['1/4', false], ['1/2', true], ['3/4', true]]),
+  JSON.stringify(liveEscape.atChip));
+check('the live rail escapes immediately above 2/5 and stays bound at equality',
+  liveEscape.betweenChips.every(({ t, moving }, i) => t === liveEscape.rail[i] && moving)
+  && same(liveEscape.betweenChips.map(({ canEscape }) => canEscape), [false, false, true, true]),
+  JSON.stringify(liveEscape.betweenChips));
+
 await lab.context().close();
 
 for (const [layout, query, viewport] of [
