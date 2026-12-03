@@ -256,15 +256,7 @@ $$
 
 存在同一个整数 $K$，使每个 $k\ge K$、每个 $0\le\eta<1/2$ 都只有奇偶及其补码使误判率最小。接近零噪声时，各备选在干净数据上的误判率有统一下界。接近半噪声时写 $\lambda=1-2\eta$，按 $\lambda\sqrt k$ 趋于零、有限正数或无穷分类。三种情形中，只有奇偶及其补码使正序与倒序标记概率之差的平方积分最大。内部噪声率的指数间隙覆盖其余子列。[统一样本数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363489411)
 
-`OPEN` 明确给出一个可用的 $K$、确定最小的 $K$，以及完成 $13\le k<K$ 的全范围比较，仍是开放问题。
-
-### 等先验下最优的标签能否处理全部先验？ {#ou-marked-ray-tag-priors}
-
-`MODEL / ARGUED` 在标记射线的秩模型中，两种共同深度将包含 32、26、6 个词的三个散布组按相反次序排列。每次抽样保留自身六个素数符号的一个确定性二元标签，再以已知概率 $0\le\eta\le1/2$ 独立翻转。如果能用同一条随机规则从一个标签的输出模拟另一个标签在两种深度下的观测，就称前者在 Blackwell 意义下支配后者。这条规则可用于每种先验和决策损失。
-
-抽样两次、四次或六次时，在整个噪声区间内，奇偶标签均支配每种确定性标签。抽样两次且两位不同时，位序给出偏差为 $1-2\eta$ 的深度信号。按一定概率舍弃这种信号或另行随机翻转，即可模拟任一备选标签。抽样四次和六次时，令 $P,Q$ 为某标签在两个深度下的词分布，在奇偶标签的每个似然比节点上比较函数 $\sum_y(P(y)-tQ(y))_+$。后验概率的凸序给出有限二元实验的 Blackwell 判据。整数 Bernstein 证书覆盖 3,118 类补码备选；四次抽样给出 31,180 次节点比较，六次抽样给出 109,130 次。一般偶数抽样次数的情形仍待确定。[两次抽样的模拟规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365128654) · [四次与六次抽样的整数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365605003)
-
-抽样三次时，奇偶可以模拟全部确定性标签，恰好发生在 $\eta=0$ 或 $9/850\le\eta\le1/2$。在 $0<\eta<9/850$ 内，合并补码后唯一的例外是只标记末组六个词的标签。取 $\eta=1/100$，正向深度的先验概率为 $1/301$，反向深度为 $300/301$。奇偶的误判率为 $1/301$，只标记末组的标签达到 $2047541261/616448000000$。Omega 严格内核重放核验了两个整数似然总量、两项损失及其正差。对每个固定奇数 $k\ge3$，当正翻转率 $\eta$ 充分小时，也可选取依赖于 $\eta$ 的先验，使末组标签严格优于奇偶。证明比较两个中央正序阈值词到反序词的最近距离，并按先验给这些词的似然加权。[精确噪声阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365563828) · [奇数抽样次数的比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365219882) · [五个严格 Lean 根声明](https://github.com/the-omega-institute/trureturing-experiments/blob/12f3609361fbfd8e20b0b3f0c757255638e7b4ec/experiments/ch39-omega-research/replay/native-axis-order/OmegaNoisyRankPrior.lean)
+`OPEN` 明确给出一个可用的 $K$、确定最小的 $K$，以及完成 $13\le k<K$ 的全范围比较，仍是开放问题。 各先验下的最优标签见[奇偶标签的模拟条件](appendix-d-marked-native-words.md#ou-marked-ray-tag-priors)。
 
 ## 长程素数游走的终点还可以区分哪些步数？ {#ou-native-prime-walk-parity}
 
