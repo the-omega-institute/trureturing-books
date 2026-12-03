@@ -905,6 +905,25 @@ For an instrument with a specified highest even degree, the [finite-band inverse
 
 Under normalized uniform spherical measure, $\mathbb E(q_0^6q_1^2)=15/1920$ and $\mathbb E(q_0^4q_1^4)=9/1920$, from the eighth moments of the direction of a standard four-dimensional Gaussian. Expanding $f^2$ gives $\mathbb E(f^2)=1/10$ and thus an all-start root mean square discrepancy of $4/(25\sqrt{10})$. This quantifies the discrepancy missed by the finite set of starts. The transitions still have their continuous uniform laws. Only the initial preparation uses a finite catalogue.
 
+<a id="mirror-arc-octant-small-excess-fringe"></a>
+
+**At exactly matched elapsed times, how much fringe precision is needed near the direct arc?** `MODEL` Use the [octant clock and interferometer](#mirror-arc-octant-recover-two-leg-lengths) with constant angular speed and no holds. Parameterize the pivot as $w=(\sqrt{1-z^2}\cos h,\sqrt{1-z^2}\sin h,z)$ for $0<h<\pi/2$. Let $\varepsilon=\omega T-\pi/2$ be the total angular length in excess of the direct arc, and let $P$ be the dark-port probability for interference between the loop and its reverse.
+
+`ARGUED` Fix the floor direction $h$ and put $s=\cos h+\sin h$. As $z$ tends to zero,
+
+$$
+\varepsilon=\frac{z^2}{\sin(2h)}+O_h(z^4),\qquad
+P=\frac{z^2}{(1+s)^2}+O_h(z^4).
+$$
+
+For the first expansion, differentiate the two leg lengths in $\arccos w_x+\arccos w_y$ with respect to $z^2$ at zero. Their derivatives are $(\cot h)/2$ and $(\tan h)/2$. The second follows from $P=z^2/[(1+w_x+w_y)^2+z^2]$. The derivative of the excess with respect to $z^2$ is positive at zero. Hence every sufficiently small positive $\varepsilon$ is realized at a unique nearby height for this floor direction, with total length exactly $\pi/2+\varepsilon$. Substituting $\sin(2h)=s^2-1$ eliminates the height and gives
+
+$$
+P=\frac{s-1}{s+1}\,\varepsilon+O_h(\varepsilon^2).
+$$
+
+Use the two floor directions $(\cos h,\sin h)=(3,4)/5$ and $(5,12)/13$, adjusting their heights to match the elapsed time. The dark-port probabilities are $\varepsilon/6+O(\varepsilon^2)$ and $2\varepsilon/15+O(\varepsilon^2)$ respectively. Their difference is $\varepsilon/30+O(\varepsilon^2)$. If time is known and the absolute error of a probability reading is at most $\eta$, the two prediction intervals are disjoint exactly when $2\eta<|P_1-P_2|$. The floor directions stay a fixed angle apart while the admissible readout error tends to zero with the excess length.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

@@ -907,6 +907,25 @@ $$
 
 对归一化球面均匀测度，$\mathbb E(q_0^6q_1^2)=15/1920$，$\mathbb E(q_0^4q_1^4)=9/1920$，两式可由四维标准高斯方向的八阶矩求得。展开 $f^2$ 得 $\mathbb E(f^2)=1/10$，故全体起点的均方根差为 $4/(25\sqrt{10})$。这给出一次有限起点校验漏掉非零差异的确切大小。这里跃迁本身仍取连续均匀分布，有限制备只发生在起点。
 
+<a id="mirror-arc-octant-small-excess-fringe"></a>
+
+**总用时调成完全相同，靠近直达弧时需要多高的干涉精度？** `MODEL` 沿用[恒速、无停等的八分球钟与干涉实验](#mirror-arc-octant-recover-two-leg-lengths)。把中转点写为 $w=(\sqrt{1-z^2}\cos h,\sqrt{1-z^2}\sin h,z)$，其中 $0<h<\pi/2$。记 $\varepsilon=\omega T-\pi/2$ 为走完全程相对于直达弧多出的角长，$P$ 为正反向干涉的暗端口概率。
+
+`ARGUED` 固定底面方位 $h$，令 $s=\cos h+\sin h$。当 $z$ 趋于零时，
+
+$$
+\varepsilon=\frac{z^2}{\sin(2h)}+O_h(z^4),\qquad
+P=\frac{z^2}{(1+s)^2}+O_h(z^4).
+$$
+
+第一式由两段角长 $\arccos w_x+\arccos w_y$ 对 $z^2$ 在零处展开得到，两项的一阶系数分别是 $(\cot h)/2$ 和 $(\tan h)/2$。第二式来自 $P=z^2/[(1+w_x+w_y)^2+z^2]$。由于第一式对 $z^2$ 的导数在零处严格为正，对每个足够小的正 $\varepsilon$，该方位有唯一邻近底面的高度使总角长恰等于 $\pi/2+\varepsilon$。用 $\sin(2h)=s^2-1$ 消去高度，得
+
+$$
+P=\frac{s-1}{s+1}\,\varepsilon+O_h(\varepsilon^2).
+$$
+
+取两个底面方位 $(\cos h,\sin h)=(3,4)/5$ 和 $(5,12)/13$，分别调节高度至同一总用时。两路的暗端口概率依次为 $\varepsilon/6+O(\varepsilon^2)$ 和 $2\varepsilon/15+O(\varepsilon^2)$。它们之间的差为 $\varepsilon/30+O(\varepsilon^2)$。若总用时已知，每次概率读数的绝对误差至多为 $\eta$，两种预测区间互不相交当且仅当 $2\eta<|P_1-P_2|$。这两条路线的底面方位相隔一个固定角度，辨认它们所容许的概率误差却随多出的角长趋于零。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
