@@ -27,6 +27,68 @@ $$
 
 若有两个边界且它们搬回后的横轴互相正交，令各相位幅值上界为 $\eta_1,\eta_2$。相对旋子的允许横向角是 $\Gamma=\arccos(\cos D\cos V)$，其中 $D=\min(2\eta_1,\pi/2)$、$V=\min(2\eta_2,\pi/2)$。它给出最小完整旋子弦距 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。两轴重合时角预算可直接相加。小正交预算给出首项 $2\sqrt{\eta_1^2+\eta_2^2}$。 [两个正交横轴的精确合成角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## 用两个原生参考定向折叠的 Hopf 直线 {#ou-fold-two-native-derivation}
+
+下述两次参考读数沿用有理三角形中正交折叠的两种定向，以及由两次算术时滞取得的直达参考标架。 [路线、折角与时滞](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+<a id="ou-fold-two-native-orientation"></a>
+
+**只用两个原生参照给霍普夫线定向（手工推导）。** 在共同的直达标架中，记横向霍普夫向量为 $v=(\cos\psi,\sin\psi)$。取直达参照 $q_D$ 和三地址门字 $1\to1001\to1$ 给出的 $q_D(1+i+j+k)/2$，两次比较的点击概率分别为 $(1+\cos\psi)/2$ 和 $(1+\sin\psi)/4$。因此中心化后的两种均值得分增益是 $D_Q a,D_Q b$，其中 $a=1/2,b=1/4$，$D_Q=R_Q(2)-R_Q(-2)$。沿用直达相位带 $[-\eta,\eta]$ 与折线相位带 $\pm[u,D]$，取 $u=m-\eta$、$D=M+\eta$、$G=m-2\eta$，其中 $0<m\le M<\pi/2$、$0\le\eta<m/2$。取补位时改变相应基线并翻转增益符号。
+
+若线报告的角度误差至多为 $\epsilon<\pi/4$，先投影到已知的横向平面，再归一化。绝对内积只增不减。设投影后线代表在折入第一象限的角度为 $\alpha$。只选一个参照时，中心化得分的最小符号裕量由 $a\cos(\alpha+\epsilon)$ 与 $b\sin(\alpha-\epsilon)$ 中较大者给出，单位是 $D_Q$。对 $\alpha$ 取最坏值，两个表达式在内部配平。保证给实圆上任意候选定向的得分绝对误差阈值为
+$$
+\delta<D_Q\,\frac{\cos(2\epsilon)}{2\sqrt{5+4\sin(2\epsilon)}}.
+$$
+
+也可对每个比较位随机选择参照，最后只报告一个汇总均值。记线代表为 $w=(w_x,w_y)$，按 $|w_x|/a$ 与 $|w_y|/b$ 的比例混合，并按分量符号取补位。减去基线后，均值是 $D_Q(w\cdot v)/(|w_x|/a+|w_y|/b)$。这时实圆上的精确统一阈值为 $\delta<D_Q\cos\epsilon/(2\sqrt5)$。任一这种混合的中心化斜率 $(d_x,d_y)$ 都满足 $|d_x|/a+|d_y|/b\le1$。取 $w=(b,a)/\sqrt{a^2+b^2}$，两个角误差端点的平均为 $\cos\epsilon\,w$，得到同一个上界。两种协议达到各自阈值时，均可使一对反向候选共报。若再有 $\epsilon<G/2$，其中 $G=m-2\eta$ 是两个角度带的最小角距，正确取向后的报告足以区分直达与两种折线。折线子集上达到同样阈值需要相应的反向见证属于不同标签。 [线报告的角度带](appendix-c.md#ou-fold-native-line-signed-score) · [有限参照、混合权重及取等条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300465178)
+
+<a id="ou-fold-clipped-native-margin"></a>
+
+**已知折线角度带时的最优混合（手工推导）。** 当 $0\le\epsilon<G/2$ 且 $D\ge\pi/2$ 时，直达与任一折线在线读数上的最小射影角距至少为 $G$，因为最短正向间距是 $G$，而 $\pi-(D+\eta)>G$。若投影到横向平面后的报告线同时容许两类折线，记其角度为 $\theta\in[0,\pi]$。正折线相位和负折线的反向代表分别落在
+$$
+J_+=[u,D]\cap[\theta-\epsilon,\theta+\epsilon],\qquad
+J_-=[\pi-D,\pi-u]\cap[\theta-\epsilon,\theta+\epsilon].
+$$
+两区间都非空的报告角正好组成 $T=[A-\epsilon,\pi-A+\epsilon]$，其中 $A=\max(u,\pi-D)$。用两区间的端点 $p,q$ 组成至多四个点 $(v(p)+v(q))/2$，令 $C_\theta$ 为这些点的凸包。归一化最优得分半间距为
+$$
+h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
+$$
+以 $v(\theta)$ 的正倍数为斜率可得正间距。若一条使四点间距最大的斜率的反向落在任一区间内，所有端点与它的反向夹角至多为 $2\epsilon<\pi/2$，四个得分差便都为负。因此实际最小值都由区间端点给出。对允许的斜率和四点凸包交换最大最小值，再用 $|d_x|/a+|d_y|/b\le1$，即得上式。对每条报告线按此选择混合比例并报告一个均值时，准确误差条件为 $\delta<D_Q\min_{\theta\in T}h(\theta)$。等号时，取到最小值的报告线允许两条折线共报。例若 $\epsilon=0$ 且 $D=\pi/2$，归一化阈值为 $1/4$。 [端点最小化、最优性及等号判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
+
+<a id="ou-fold-clipped-margin-equality"></a>
+
+**折线角度带何时提高阈值（手工推导）。** 记 $H=\min_T h$、$H_0=\cos\epsilon/(2\sqrt5)$ 和 $\alpha_0=\arctan 2$。在上述角度域中，$H\ge H_0$，且
+$$
+H=H_0
+\quad\Longleftrightarrow\quad
+u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
+$$
+对报告方向 $w=v(\theta)$，沿 $w$ 取允许的最大斜率即可得到 $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$。柯西不等式取等时，$\theta$ 为 $\alpha_0$ 或其关于 $\pi/2$ 的镜像。以 $\theta=\alpha_0$ 为例，两项界同时取等要求凸包包含 $\cos\epsilon\,v(\alpha_0)$。两个裁剪区间须各贡献一个相反端点，平均后才得到该点。由于正带的两个边界都早于负带的反向代表，可把左端点放在正带、右端点放在反向负带。这恰好给出上面的两个条件。若条件失败，$h$ 在紧区间 $T$ 上取到严格较大的最小值。
+
+对固定报告角，$C_\theta$ 是两个端点线段的平均和，可退化为线段或点。它在上半平面内，赋权范数的最小值出现在边界上。逐边只需比较端点和与 $ax_x=\pm bx_y$ 的交点。若给定角度数据的正弦和余弦均为实代数数，则按裁剪端点切换分段，代入 $t=\tan(\theta/2)$。每一候选值都是分子与分母次数至多为四的有理函数。由可行分段的边界和驻点即可得到全局最小值，驻点方程次数至多为六。 [取等条件、分段与退化情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
+
+<a id="ou-fold-touching-bands-margin"></a>
+
+**两条线带相接或分离时的闭式阈值（手工推导）。** 令 $\ell=\pi/2-u$、$\beta=\arctan(b/a)$。当 $D\le\pi/2$ 时，取 $g=\pi/2-D$。两条折线带沿无向角在 $\pi/2$ 两侧相隔 $2g$。在 $\epsilon<G/2$ 下，若 $\epsilon<g$，仅凭无向读数便可区分直达与两类折线。若 $\epsilon\ge g$，则精确得分阈值为 $\delta<D_QH$，其中
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
+\end{cases}
+$$
+共报角可取 $\pi/2+r$，$0\le r\le\epsilon-g$。两侧最远的可行偏差为 $-h,k$，其中 $h=\min(\ell,\epsilon-r)$、$k=\min(\ell,\epsilon+r)$，端点平均的纵坐标给出下界。若 $\ell\le\epsilon$，中心报告恰好取到这个界。否则，最不利报告可取 $r=\min(\epsilon-g,\ell-\epsilon)$。在此之前纵坐标随 $r$ 下降，且 $2\epsilon+\ell<\pi/2$ 保证该段的 $r<\pi/8<\beta$，因此它也决定端点平均的赋权范数。若还能继续偏转，右弧保持而左弧收缩，最小范数不降。$\epsilon=g$ 时首次共报，阈值为 $D_Q b\cos g$。 [分离线带、共报边界与匹配见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
+
+<a id="ou-fold-overlap-vertical-margin"></a>
+
+**两条线带重叠时，纵向读数何时决定阈值？（手工推导）** 当 $D\ge\pi/2$，令 $w=D-\pi/2$。两条线带相对于 $\pi/2$ 的偏差分别在 $[-\ell,w]$ 与 $[-w,\ell]$ 内。设 $B=\min(\ell,w+2\epsilon)$、$L=\min(\ell,2\epsilon)$、$K=\min(\ell,\max(0,2\epsilon-\ell))$。同一报告容许的两偏差相差至多 $2\epsilon$。余弦在偏差域内严格凹，所以两种最小纵坐标分别由同侧的一对 $(-B,-w)$ 和异侧的一对 $(-L,K)$ 给出，也可同时反射两对。
+$$
+Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
+H\ge b\min(Y_s,Y_o).
+$$
+当 $Y_s\le Y_o$ 且 $(B+w)/2\le\beta$，或 $Y_o\le Y_s$ 且 $(L-K)/2\le\beta$，下界取等。前一条件检验同侧点对，后一条件检验异侧点对。两种纵坐标打平时，共用同一报告的混合仍无法把横坐标的绝对值降到异侧点对以下。特别地，$\ell\le\beta$ 时，$\delta<D_Q b\min(Y_s,Y_o)$ 是精确判别阈值。这里的 $D_Q$ 沿用同一素数平滑窗。 [端点最小值、取等及混合情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
+
+**裁剪决定的剩余情形（手工推导）。** 整圆阈值 $H=H_0$ 与纵向下界的取等条件同时失效，当且仅当 $\ell<\beta+\epsilon$、$2\epsilon<\ell+w$、$B+w>2\beta$。最不利的报告可取在距 $\pi/2$ 为 $r_*=\ell-\epsilon$ 的位置，此时外端点刚进入报告角域。令 $\phi_*=(\ell+w)/2-\epsilon$，则 $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$。在此之前，最优混合得分随报告偏离而不增。越过此点，两段可行弧都收缩，最小赋权范数不降。合并三个情形，可直接用 $\delta<D_QH$ 判别这两条线带。 [闭式阈值、匹配见证与边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189) 若角误差已达 $G/2$，但仍有 $\epsilon<\min\{u,(\pi-D-\eta)/2\}$，则每份报告至多容许两类路径。直达与正折线的任何共报都容许最近相位 $\eta,u$。在同一素数平滑窗下，较优的原生余弦或正弦比较器达到精确得分阈值 $\delta<D_Q\sin(G/2)\max\{a\sin(m/2),b\cos(m/2)\}$。两条折线共报时，正弦比较的半间距至少为 $D_Qb\sin u$，严格大于该阈值。等号处，报告角 $m/2$ 与最近相位对给出歧义。 [直达与折线首次共报的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302370362) 当 $\epsilon\ge u$，角度零的报告同时容许三类路径，精确得分界变为 $\delta<D_Q b(\sin u-\sin\eta)/2$。正弦比较在所有报告上达到该界。反向利用共报的两条折线和直达相位的连续区间，限制任一混合比较的最小类间隔。 [三类共报与最优正弦比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302616889) 三类路径首次共报的角误差是 $\min\{u,(\pi-D-\eta)/2\}$。后一项对应跨过射影角接缝的报告，其角域包含实际相位 $\eta,u,-D$，其中 $-D$ 只在检验角域时换成 $\pi-D$。若 $(\pi-D-\eta)/2\le\epsilon<u$ 且 $D\le\pi/2$，同一报告还容许 $+D$。在此范围内，若余弦分量严格决定直达与折线的阈值，三类共报会降低可容许的得分误差。等角折线 $m=M=2\pi/5$、$\eta=0$ 在首次共报时的精确阈值为 $D_Qb\sin(2\pi/5)/2$。 [跨接缝的首次共报、得分界与算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886153) · [跨接缝区间的精确计算](appendix-a-native-gate-calibration-and-clocks.md#ou-wrapped-fold-algebraic-score)
+
 ## 两条霍普夫方向如何共用制备误差？ {#ou-fiber-shared-rotor-two-directions}
 
 ### 共同旋子与联合盒距 {#ou-fiber-shared-rotor-box}

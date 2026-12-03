@@ -82,6 +82,20 @@ For the major-arc count, classical Dirichlet GRH also supplies a route to a squa
 
 Here the endpoints at integer prime ticks carry equal weights. The character reading modulo $3$ for a fixed native bilateral gate uses prime powers with weights $\Lambda(p^k)=\log p$. Classical RH and Dirichlet GRH [@thm-ou-ch03-imported-rh] control the corresponding zero terms in its explicit formula. The derivation appears in [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md). [Original worked example](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
+### Can a finite prime menu provide a uniform separation margin? {#periodic-ou-finite-prime-margin}
+
+`MODEL` Fix finitely many distinct primes $P=\{p_0,\ldots,p_d\}$ and retain only the phase ratios $F_j(\gamma)=e^{4i\gamma\log(p_j/p_0)}$ at a common positive ordinate $\gamma$. Compare two ordinates by the maximum chord distance over all pairwise phase ratios:
+
+$$
+D_P(\gamma,\gamma')=\max_{p,q\in P}\left|e^{4i(\gamma-\gamma')\log(p/q)}-1\right|.
+$$
+
+`ARGUED` Let $\Omega_+$ be the set of distinct positive ordinates of actual nontrivial zeros. The zero count is finite at bounded height, whereas the asymptotic $N(T)\sim T\log T/(2\pi)$ used at the start of this section is unbounded; hence $\Omega_+$ is unbounded. For every $\varepsilon,L>0$ and $H\geq0$, there are $H<\gamma<\gamma'$ in $\Omega_+$ with $\gamma'-\gamma>L$ and $D_P(\gamma,\gamma')<\varepsilon$. Simplicity is unnecessary. This compactness step also does not require RH, although the spectral clock above retains the classical RH input.
+
+Choose an integer $Q>4\pi/\varepsilon$ and divide each baseline phase argument into $Q$ half-open intervals, giving $Q^d$ boxes. One box has an unbounded set of ordinates as its preimage: otherwise the union of finitely many bounded preimages would be bounded. Choose $\gamma>H$ in this box and then $\gamma'>\gamma+L$ in the same box. Each baseline phase chord is strictly less than $2\pi/Q$. Every pairwise ratio is a quotient of two baseline phases, so its chord difference is at most the sum of the two baseline chord differences, strictly less than $4\pi/Q<\varepsilon$. This proof gives no effective upper height for the pair. [Finite phase boxes on actual zero ordinates](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357742199)
+
+`ARGUED` Exact identification can still hold. With three distinct primes, the two baseline complex phases are already injective on real ordinates. Equal readings make the ordinate difference produce whole turns at both $4\log(p_1/p_0)$ and $4\log(p_2/p_0)$. A nonzero difference would make their logarithmic ratio rational, contradicting unique factorization for distinct primes. Thus a finite catalogue of distinct positive ordinates can have a positive minimum separation, while the infimum over all actual ordinates is zero, even after imposing any height threshold and a gap exceeding $L$. This limits the global noise tolerance of the specified finite menu. It does not limit the identification of finite timing records by the full spectral average below, or provide an error bound for the original throat probabilities.
+
 ### What can a spectral clock recover from intermediate time markers? {#periodic-ou-finite-timed-markers}
 
 `MODEL` Give the two routes a common time origin and rate. At elapsed times $t_j$ let the instrument add known complex amplitudes $c_j$ to its record. Combine all amplitudes at a repeated time to obtain a finite measure $\mu=\sum_j c_j\delta_{t_j}$. In one comparison both routes use the same signed zero ordinate $\Gamma$ from the centered Poisson preparation, which gives positive mass to every ordinate. A phase-stable instrument returns $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$. An intensity instrument returns $|A_\mu(\Gamma)|^2$. Compare either pair of returns at the common ordinate before averaging the squared difference. The [phase transport at a right junction](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport) supplies the direct and broken routes compared below.
