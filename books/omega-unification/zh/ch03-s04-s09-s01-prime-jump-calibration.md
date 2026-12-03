@@ -571,6 +571,20 @@ $$
 
 取指数后整数部分消去。两个独立均匀变量的积分给出 $nw,nv$ 处的正弦基数函数因子，再由 $v=1-w$ 得上式的实乘子。若 $v=a/b$ 有理，则有正整数 $a,b$ 使 $3^b=2^{a+b}$，违背唯一分解。故每个 $c_n$ 均非零，逐项相除便可恢复 $\mu$ 的全部傅里叶系数。三角多项式的一致稠密性保证这些系数能确定任意 Borel 概率测度。对密度 $1\pm\varepsilon\cos(2\pi nd)$、$0<\varepsilon\le1$，两输入的总变差为 $2\varepsilon/\pi$，两输出的总变差等于该数乘 $|c_n|$。当 $n\to\infty$，两输出都在总变差下趋于均匀分布，两输入之间的距离保持固定。[傅里叶反演及其总变差边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356054654)
 
+### 第二次模一读数能否稳定恢复受抑制的移位谐波？ {#jump-clock-paired-shared-shift}
+
+`MODEL / ARGUED` 沿用已校准的[三峰扫描](#jump-clock-random-shift-law)，令 $w=2-\log_2 3$、$v=1-w$。每对扫描从未知圆周分布抽一次移位 $D$，两次扫描都使用它。两次扫描各自的两个均匀相位噪声彼此独立，也独立于 $D$。仪器只记录 $Z_i=-D-vX_i-wY_i\pmod1$。不同扫描对相互独立。记 $m_n=\mathbb E e^{-2\pi i nD}$，令 $c_n=-\sin^2(\pi n w)/(\pi^2 n^2wv)$（$n\ne0$），另取 $c_0=1$。
+
+联合频率 $(k,l)$ 的读数是 $c_kc_l m_{k+l}$。对每个 $n\ge1$，分别读取 $(n,0)$ 与 $(n-1,1)$，可用两个已知权重测同一个未知系数。$nw$ 与 $(n-1)w$ 到最近整数的距离不可能同时小于 $w$ 到整数距离的一半。因此两个乘子的模至少有一个达到 $A_w n^{-2}$，其中 $A_w>0$。在已校准的无理权重下，用模较大的乘子反演，误差的放大倍数至多为 $A_w^{-1}n^2$。若 $0<w<1$ 的权重写成既约分数 $w=a/b$，单次扫描的乘子在 $n=b$ 时为零。成对读数仍能恢复每一阶谐波。
+
+取 $N$ 个独立扫描对，在**所有**移位分布上，最优估计器的最坏期望圆周运输误差 $W_1$ 为 $N^{-1/5}$ 量级。在频率 $L$ 以内，每阶选乘子绝对值较大的模式，用该模式的经验特征均值除以这个带符号的乘子，所得第 $n$ 阶均方误差为 $O_w(n^4/N)$。按 $1/n^2$ 加权系数的平方误差，拟合一个概率分布。将次数为 $\lfloor L/2\rfloor$ 的 Fejér 核平方后归一化，用它平滑只使每个分布移动 $O(1/L)$，帕塞瓦尔等式将其余运输误差控制为 $O_w(L^{3/2}/\sqrt N)$。取 $L$ 为 $N^{1/5}$ 量级即可。反向界利用联合乘子的平方和 $\sum_k|c_kc_{n-k}|^2\asymp_w(1+|n|)^{-4}$。在 $L$ 段互不重叠的短弧上各放一个独立符号扰动，令每个扰动的积分及一阶矩为零。相邻符号配置的成对读数密度具有 $O_w(L^{-5})$ 的卡方散度。每个判错的符号产生 $L^{-2}$ 量级的运输误差，在上述样本量下仍有固定比例的符号无法分清。[上下界证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+各扫描对独立地以同一个未知概率 $p$ 复用移位，其余时候从同一分布独立重抽两次。给定固定且已知的下界 $p_*>0$，上述速率对所有移位分布与 $p\in[p_*,1]$ 一致成立，常数可依赖 $w$ 和 $p_*$。是否复用独立于移位和相位噪声，仪器可以丢弃复用标签。联合频率 $(1,-1)$ 的读数除以 $c_1^2$，再减去 $|m_1|^2$，便得到 $p(1-|m_1|^2)$。在分布接近点质量时，关于 $p$ 的信息会变弱，但相应未知协方差也按 $|m_n-m_{n-1}m_1|\le(n-1)(1-|m_1|^2)$ 缩小。若分布恰为点质量，一阶边缘矩已给出其位置。$p=0$ 时成对读数只有边缘分布的乘积。[隐藏复用与总体精度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+有限版本有四个相位。每对读数使用同一个移位和四个相互独立的公平位，位与移位独立。每次把本次的两个位之和加到移位上，再模四。均匀偶移位与均匀奇移位给出相同的单次读数分布。在同一移位上读两次，$(0,0)$ 事件的概率分别为 $2/32$ 和 $4/32$。若 $m_x$ 为自然数输入计数、$J_{xy}$ 为有序输出对的计数，关系 $J_{xx}-J_{x,x+2}=4m_{x-1}$ 能还原全部四个计数。
+
+固定版本的 `trureturing-experiments` 实验使用 Lean 4.35.0、`trureturing` 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8`，以及严格 Omega 库根 `.lake/build/omega-strict/lib/lean`。声明模块导入 `OmegaInit.Data.Nat.Basic`。库的导入闭包沿 `OmegaInit.Prelude` → `OmegaInit.Core` → `OmegaInit.Data.Nat.Basic` 展开，`Basic` 还直接导入 `Prelude`。实验记录显示，空内核以 `Omega.SharedQuarterPhase` 中的 4 条有限计数声明为根完成重放，传递闭包共 96 条声明，公理数为零。四条根声明分别是 `singleParityCollision`（偶、奇输入在每个相位的单次读数计数相同）、`sharedParitySeparation`（两种输入的 $(0,0)$ 计数分别为 $2$ 和 $4$）、`recoverFour`（上式对任意自然数输入计数成立）和 `sharedIdentifies`（由四个对角计数和四个相对相位的计数唯一确定各相位的输入计数）。[实验记录](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/shared-quarter-phase.md) · [Lean 声明](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/OmegaSharedQuarterPhase.lean) · [重放程序](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/ReplaySharedQuarterPhase.lean) · [从源码构建并重放四个根](https://github.com/the-omega-institute/trureturing-books/pull/6705#issuecomment-7377140790)
+
 ### 单一钟率分布的首素数恢复 {#jump-clock-single-law-first-prime}
 
 固定钟率分布后，首个素数折点给出三个相关问题：尾量有多大、怎样恢复分布、误差如何传播。
