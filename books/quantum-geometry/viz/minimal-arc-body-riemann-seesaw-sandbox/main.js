@@ -942,7 +942,7 @@
           `乘积公式：detGram3 = ${fstr(st.value)} 的实绝对值乘以各 p 进绝对值 ${st.adelic.parts.map((e) => `|·|${subN(Number(e.p))} = ${fstr(e.value)}`).join('、')}，积为 1。整数 det G = ${st.det} ≠ 0 的 p 进绝对值都不超过 1，所以 |det G| ≥ 1：体积塌不到地板以下。`,
           `The product formula: the real absolute value of detGram3 = ${fstr(st.value)} times its p-adic absolute values ${st.adelic.parts.map((e) => `|·|${subN(Number(e.p))} = ${fstr(e.value)}`).join(', ')} is 1. The integer det G = ${st.det} ≠ 0 has every p-adic absolute value at most 1, so |det G| ≥ 1: the volume cannot sink below the floor.`
         );
-      if (st.key === 'collinear') return L('共线倍增：pHalf² = 2i 落在 1 与 pHalf 张成的平面里，整数 det G = 0，detGram3 = 0；正下界不适用，1/8 仅为参考值。', 'Collinear doubling: pHalf² = 2i lies in the plane of 1 and pHalf, the integer det G = 0 and detGram3 = 0; the positive floor does not apply, and 1/8 is a reference value.');
+      if (st.key === 'collinear') return L('共线倍增：pHalf² = 2i 落在 1 与 pHalf 张成的平面里，整数 det G = 0，detGram3 = 0；塌缩只能一步塌到 0，越过了地板 1/8。', 'Collinear doubling: pHalf² = 2i lies in the plane of 1 and pHalf, the integer det G = 0 and detGram3 = 0; the volume can only collapse all the way to 0, past the floor 1/8.');
       return L(
         `${st.what[0]} (${st.names.join(', ')})：整数格拉姆行列式 det G = ${st.det}，范数平方 ${st.Na}、${st.Nb}、${st.Nc}，detGram3 = ${fracOf(st)}；青色地板 1/(‖a‖²‖b‖²‖c‖²) = ${fstr(st.floor)}${st.onFloor ? '，det G = 1，c 的尖正落在地板上' : ''}，墨色阿达马上界 1。`,
         `The ${st.what[1]} (${st.names.join(', ')}): the integer Gram determinant det G = ${st.det}, squared norms ${st.Na}, ${st.Nb} and ${st.Nc}, detGram3 = ${fracOf(st)}; the cyan floor 1/(‖a‖²‖b‖²‖c‖²) = ${fstr(st.floor)}${st.onFloor ? ', det G = 1 and the tip of c lies right on the floor' : ''}, the ink Hadamard bound 1.`
@@ -956,8 +956,8 @@
       if (tiny) return `X = ${g.X} · ${fstr(e.end)} + ${e.m} = ${fstr(e.total)}${eq ? ` = 2√${g.X}` : ` > ${2 * g.root}`}`;
       if (lens)
         return L(
-          `θ 提升的体积夹逼（MODEL 玩具）：两端的进入误差 X/m 随步数下降，中段的分母曲率 m 随步数上升，总和 X/m + m ≥ 2√X；${eq ? `m = √X = ${e.m} 时正好打平，模型总代价为 2√X` : `此刻 ${fstr(e.end)} + ${e.m} = ${fstr(e.total)}，比 2√X = ${2 * g.root} 多 ${fstr(e.excess)}`}。`,
-          `The covolume squeeze of the θ-lift (MODEL toy): the entry error X/m at the two ends falls with the step count, the denominator curvature m in the middle rises, and X/m + m ≥ 2√X; ${eq ? `at m = √X = ${e.m} they balance exactly with model total cost 2√X` : `now ${fstr(e.end)} + ${e.m} = ${fstr(e.total)}, ${fstr(e.excess)} above 2√X = ${2 * g.root}`}.`
+          `θ 提升的体积夹逼（MODEL 玩具）：两端的进入误差 X/m 随步数下降，中段的分母曲率 m 随步数上升，总和 X/m + m ≥ 2√X；${eq ? `m = √X = ${e.m} 时正好打平，指数钉在 1/2` : `此刻 ${fstr(e.end)} + ${e.m} = ${fstr(e.total)}，比 2√X = ${2 * g.root} 多 ${fstr(e.excess)}`}。`,
+          `The covolume squeeze of the θ-lift (MODEL toy): the entry error X/m at the two ends falls with the step count, the denominator curvature m in the middle rises, and X/m + m ≥ 2√X; ${eq ? `at m = √X = ${e.m} they balance exactly and pin the exponent to 1/2` : `now ${fstr(e.end)} + ${e.m} = ${fstr(e.total)}, ${fstr(e.excess)} above 2√X = ${2 * g.root}`}.`
         );
       return L(
         `X = ${g.X}，m = ${e.m}：品红喇叭 X/m = ${fstr(e.end)}，紫色横档 m = ${e.m}，青色总和 ${fstr(e.total)}${eq ? ` = 2√${g.X}，链条贴上纺锤，横梁持平` : ` > 2√X = ${2 * g.root}，链条离开纺锤，横梁向${cmp(e.end, e.mid) > 0 ? '品红' : '紫色'}一侧倾斜`}。`,
@@ -1004,7 +1004,7 @@
       case 'gram':
         return [
           ['vi', L('平行体 · 体积² = detGram3', 'parallelotope · volume² = detGram3')],
-          ['cy', L('单位向量 · 地板/参考面', 'unit vectors · floor/reference plane')],
+          ['cy', L('单位向量 · 整性地板', 'unit vectors · integer floor')],
           ['ik', L('阿达马上界 1', 'Hadamard bound 1')],
           ['am', L('当前三元组', 'current triple')]
         ];
@@ -1053,20 +1053,15 @@
       };
     }
     if (s === 'gram') {
-      const g = m.gram,
-        st = g.st,
-        text = st ? `detGram3 = ${fstr(st.value)}` : `detGram3 ${approx(g.det, 3)}`;
-      const floor = !st
-        ? two('青色为插值参考面，整性下界不适用。', 'The cyan plane is an interpolated reference. The integer floor does not apply.')
-        : st.det > 0n
-          ? two(`N = ${st.det} > 0，青色地板 1/P = ${fstr(st.floor)} 是 N/P 的下界。`, `N = ${st.det} > 0, so the cyan floor 1/P = ${fstr(st.floor)} is a lower bound for N/P.`)
-          : two(`N = 0，青色 1/P = ${fstr(st.floor)} 仅为参考值，正下界不适用。`, `N = 0. The cyan 1/P = ${fstr(st.floor)} is a reference value only, and the positive floor does not apply.`);
+      const st = m.gram.st,
+        text = st ? `detGram3 = ${fstr(st.value)}` : '…',
+        fl = st ? fstr(st.floor) : '…';
       return {
         long: two(
-          `三个青色单位向量张成紫色平行体，体积的平方是 ${text}，墨色阿达马立方体给出上界 1。${floor[0]} 地板对应整数格拉姆行列式取 1 时 c 需要的高度，(1, pHalf, qHalf) 的 c 正落在地板上，共线倍增一步塌到 0。`,
-          `The three cyan unit vectors span the violet parallelotope, whose squared volume is ${text}. The ink Hadamard cube gives the upper bound 1. ${floor[1]} The floor is the height c needs when the integer Gram determinant is 1. The c of (1, pHalf, qHalf) lies right on it, and collinear doubling collapses all the way to 0.`
+          `三个青色单位向量张成紫色平行体，体积的平方是 ${text}；它夹在墨色阿达马立方体（上界 1）与青色地板 ${fl} 之间。地板是整数格拉姆行列式取 1 时 c 需要的高度：(1, pHalf, qHalf) 的 c 正落在地板上，共线倍增一步塌到 0。`,
+          `The three cyan unit vectors span the violet parallelotope, whose squared volume is ${text}; it lies between the ink Hadamard cube (bound 1) and the cyan floor ${fl}. The floor is the height c needs when the integer Gram determinant is 1: the c of (1, pHalf, qHalf) lies right on it, and collinear doubling collapses all the way to 0.`
         ),
-        fig: two(`${text}，墨色上界 1。${floor[0]}`, `${text}, ink bound 1. ${floor[1]}`)
+        fig: two(`${text}，青色地板 ${fl}，墨色上界 1。`, `${text}, cyan floor ${fl}, ink bound 1.`)
       };
     }
     if (s === 'seesaw') {
@@ -1132,14 +1127,7 @@
       N('tb', offOut(W3(B), W3(C0), 26), named(1, 'b'), 'c-cy');
       N('det', off(W3(scale(add(add(A, B), C), 0.5)), 0, 0), st ? `detGram3 = ${fstr(st.value)}` : `detGram3 ${approx(g.det, 3)}`, 'c-vi');
       if (!tiny) N('had', off(W3([1, 1, 1]), 30, 10), L('阿达马 ≤ 1', 'Hadamard ≤ 1'), 'c-ik');
-      if (g.hFloor < 0.97 || (st && st.key === 'ortho')) {
-        const label = !st
-          ? L('插值参考面', 'interpolated reference')
-          : st.det > 0n
-            ? (lens ? `N ≥ 1 · N/P ≥ ${fstr(st.floor)}` : `${L('地板', 'floor')} ${fstr(st.floor)} · N ≥ 1`)
-            : `N = 0 · ${L('参考值', 'reference')} ${fstr(st.floor)}`;
-        N('floor', off(W3([0, -0.62, Math.min(g.hFloor, 0.98)]), -40, 0), label, 'c-cy');
-      }
+      if (g.hFloor < 0.97 || (st && st.key === 'ortho')) N('floor', off(W3([0, -0.62, Math.min(g.hFloor, 0.98)]), -40, 0), st ? (lens ? `|N| ≥ 1 · ${fstr(st.floor)}` : `${L('地板', 'floor')} ${fstr(st.floor)}`) : L('地板', 'floor'), 'c-cy');
       N('now', offOut(W3(C), W3(C0), 30, [0, 12]), named(2, 'c'), 'c-am');
     }
     if (s === 'seesaw') {
@@ -1556,7 +1544,7 @@
       case 'gram':
         return L(`κ(1, pHalf) = 1/2 是 kappaJetAt(1) = ${tuple(JET1)} 的常数项，κ(1, 1 + 2i) = 1/5 是 kappaJetAt(2) = ${tuple(JET2)} 的常数项。`, `κ(1, pHalf) = 1/2 is the constant term of kappaJetAt(1) = ${tuple(JET1)}, and κ(1, 1 + 2i) = 1/5 that of kappaJetAt(2) = ${tuple(JET2)}.`);
       case 'seesaw':
-        return L('(X/m + m)² − 4X = (X/m − m)²：两边按分数精确计算，所得共同值在 X/m = m 时为零，其余情况为正。', '(X/m + m)² − 4X = (X/m − m)²: both sides have the same exact fractional value. It is zero at X/m = m and positive elsewhere.');
+        return L('(X/m + m)² − 4X = (X/m − m)²：两边都按分数精确算，等号只在 X/m = m。', '(X/m + m)² − 4X = (X/m − m)²: both sides in exact fractions, with equality only at X/m = m.');
       default:
         return L('零点 ρ、1 − ρ̄、ρ̄、1 − ρ 的凯莱像 u、1/ū、ū、1/u 在 z ↦ 1/z̄ 下封闭；幂和 p(k) = 4 cosh(ka) cos(kθ)，a = log‖u‖。', 'The Cayley images u, 1/ū, ū and 1/u of the zeros ρ, 1 − ρ̄, ρ̄ and 1 − ρ are closed under z ↦ 1/z̄; the power sums are p(k) = 4 cosh(ka) cos(kθ) with a = log‖u‖.');
     }
@@ -1887,7 +1875,7 @@
   const notesObj = Object.fromEntries(Object.keys(PRESETS).map((id) => [id, ['', '']])),
     idlePair = ['', ''];
   const shortNotes = () => TRV.figure || window.innerWidth <= 520;
-  /** For cards other than Gram, the notes describe the destination or nearest station. Gram notes use the live frame. */
+  /** The frame a moving card is heading for (where it parks, else the nearest station): the notes describe it. */
   function goalOf(m) {
     const s = state.scene,
       g = m[s],
@@ -1897,7 +1885,7 @@
     return compute({ ...state, at: { ...state.at, [s]: v } });
   }
   function writeNotes(m) {
-    const n = noteOf(state.scene === 'gram' ? m : goalOf(m)),
+    const n = noteOf(goalOf(m)),
       two = shortNotes() ? n.fig : n.long;
     notesObj[CARD_OF[state.scene]] = two;
     idlePair[0] = '自由探索：' + two[0];

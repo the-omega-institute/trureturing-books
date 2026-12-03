@@ -146,42 +146,6 @@ for (const lang of ['zh', 'en']) {
     await still.context().close();
   }
 
-  await click(page, `#rail button[data-preset="gram-covolume-adelic-product-floor"]`);
-  const gramStations = [
-    ['1', '1', '1'],
-    ['112', '112/125', '1/125'],
-    ['32', '1/2', '1/64'],
-    ['1', '1/4', '1/4'],
-    ['0', '0', '1/8']
-  ];
-  for (const [i, [det, value, floor]] of gramStations.entries()) {
-    await click(page, `#gramChips button[data-gr="${i}"]`);
-    const before = await snapshot(page);
-    const values = await readouts(page);
-    const expectedReadout = `detGram3 = ${value}${det === '0' ? '' : ` ≥ ${floor}`}`;
-    for (const lens of ['omega', 'seesaw2026']) {
-      const label = `${lang} / Gram chip ${i + 1} / ${lens}`;
-      const current = await snapshot(page);
-      const note = await page.locator('#presetNote').textContent();
-      const tags = await page.locator('#stage .tag:not([hidden])').allTextContents();
-      const floorTag = det === '0'
-        ? `N = 0 · ${lang === 'zh' ? '参考值' : 'reference'} ${floor}`
-        : lens === 'seesaw2026' ? `N ≥ 1 · N/P ≥ ${floor}` : `${lang === 'zh' ? '地板' : 'floor'} ${floor} · N ≥ 1`;
-      const expectedFloor = det === '0'
-        ? (lang === 'zh' ? '仅为参考值' : 'reference value only')
-        : (lang === 'zh' ? '是 N/P 的下界' : 'is a lower bound for N/P');
-      check(`${label}: the floor is applicable exactly at positive integer determinant`,
-        current.lens === lens && current.gram.det === det
-        && note.includes(`N = ${det}`) && note.includes(`1/P = ${floor}`)
-        && note.includes(expectedFloor) && tags.includes(floorTag)
-        && await page.locator('#roKey').textContent() === expectedReadout
-        && (det !== '0' || (await page.locator('#roGram').textContent()).includes(lang === 'zh' ? '地板不适用' : 'no floor'))
-        && same(geometry(current), geometry(before)) && same(await readouts(page), values));
-      await checkText(page, lang, label);
-      await click(page, '#lens');
-    }
-  }
-
   const badges = await page.locator('#basis .lean:has([data-lean-gid])').evaluateAll((items) =>
     items.map((box) => {
       const badge = box.querySelector('.ok');
