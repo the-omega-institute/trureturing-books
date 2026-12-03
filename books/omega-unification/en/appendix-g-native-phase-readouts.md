@@ -102,7 +102,7 @@ The three phase differences come from selecting the same probe or exchanging pro
 
 ## How can the closed error threshold for finitely many adaptive exposures be computed? {#ou-fiber-finite-adaptive-threshold}
 
-Fix two candidate heights and a preparation scale, and use the four sign-corrected native single-gate settings to read the entries of $uW(h)^{\mathsf T}$. Here $u$ is a unit phase vector and $W(h)$ uses the [critical-line coordinates for four exposures](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height). Each candidate may have at most $r$ hidden resets, with a constant unit right phase in each segment. For actual critical-line zeros, assume classical RH. Let $n$ be the exposure limit and $\epsilon$ the closed error radius per entry.
+Fix two candidate heights and a preparation scale, and use the four sign-corrected native single-gate settings to read the entries of $uW(h)^{\mathsf T}$. Here $u$ is a unit phase vector and $W(h)$ uses the [critical-line coordinates for four exposures](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height). Each candidate may have at most $r$ hidden resets, with a constant unit right phase in each segment. For actual zeros, the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives the critical-line coordinates. Let $n$ be the exposure limit and $\epsilon$ the closed error radius per entry.
 
 For either candidate, a report prefix is feasible if a choice of reset locations and unit phases satisfies the error inequalities. With $m$ exposures left, a prefix is a losing state if every next setting admits a report that leads to a losing state. With no exposures left, it is losing exactly when both candidates are compatible. The magnitude of any possible next report is at most $1+\epsilon$. The phase space is compact, the possible segmentations are finite, and the closed error bounds survive taking limits, so the losing states at each stage form a closed set. The error budgets that lose at the empty prefix form a closed ray $[E_n,\infty)$. Guaranteed identification requires $\epsilon<E_n$. When the column coordinates are real algebraic, the report and unit-phase constraints are polynomial, so quantifier elimination over the reals can determine the algebraic endpoint $E_n$. Bounded angular displacement can also be included when the cosine bounds are given exactly as algebraic numbers. [Losing states and the closed endpoint](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292591359)
 
@@ -119,6 +119,41 @@ For equal column magnitudes $b=1/\sqrt2$, integer endpoint recursion and Arb enc
 
 For reciprocal heights, let $a\ge b>0$ be the column magnitudes and put $\rho=b/a$. An overall sign change of one candidate's phase vector can put the opposite signs in the smaller column. After dividing each report by its column magnitude, the error radii are $\rho\epsilon/b$ on the larger column and $\epsilon/b$ on the smaller column. The normalized sharp threshold $E_n/b$ is therefore nonincreasing in $\rho$ and extends continuously to $\rho=0$, where the larger column is exact. The normalized error constraints vary continuously in the two parameters, so the closed set of losing budgets preserves the threshold in the limit at $\rho=0$. With this exact column and one hidden reset, five exposures guarantee identification for $\epsilon/b<1/\sqrt{10}$. The strategy starts with the larger column to determine one row's magnitude. A large magnitude leads to a comparison between columns on that row. A small magnitude leads to a probe of the other row. The branches count how many resets a shared sequence can still admit. [Monotonicity in the gain ratio](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [Five-exposure strategy](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
 
+## One binary agreement reading isolates a shared prime phase {#ou-shared-phase-cycle-agreement}
+
+`MODEL` Apply the same depth-two bilateral word twice. Let $[x]$ be one of the twelve starting rays represented by $1,i,j,k$ and $1\pm i\pm j\pm k$ with independent signs. Let $Y_x$ record mutual orthogonality of this ray and its two successive images. Draw the six offsets with density $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$ relative to normalized Haar measure on the six-torus, $0<\epsilon\le1$. All six clocks share a positive zero ordinate $g$ on each trial. Set $A=g\log(77/6)$. For the carrier phases $\theta_p=g\log p$, the signed sum $\theta_2+\theta_3-\theta_7-\theta_{11}$ equals $-A$. The gate uses the total phases $t_p=\theta_p+v_p$. Substituting $v=t-\theta$ into the density gives $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$. The event is even in each actual phase. The constant and first Fourier terms therefore give
+
+$$
+\Pr(Y_x=1\mid A,\phi)=P_0+\epsilon h_x\cos(A-\phi),\quad
+P_0=384/4096=3/32,\quad h_k=-h_1=D/2,\quad D=(\sqrt2-1)^2/\pi^4 .
+$$
+
+The last equality is for the frames $[k],[1]$. In the Walsh contraction, the coefficients grouped by number of doubled sign factors are $(0,0,128,0,0)$ and $(0,0,-128,0,0)$ for those frames. [Four-phase count at depth two](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail) · [Pinned gate enumeration](https://github.com/the-omega-institute/trureturing-experiments/blob/1ec35a2af690c88b639d0bc6eb5e7b1478bc803a/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
+
+Take a reference carrier $B$ on the same trial. Draw the setting $\phi$ independently of the carriers, with moments $m_j=\mathbb E e^{ij\phi}$. Given the carriers and setting, the native gate has the law above and the independently randomized reference sign $R$ has mean $\cos(B-\phi)$. Report one when $R=2Y_x-1$ and zero otherwise. `ARGUED` Its conditional probability after averaging over settings is
+
+$$
+\tfrac12+(P_0-\tfrac12)\Re(e^{iB}\bar m_1)
++\tfrac{\epsilon h_x}{2}\bigl[\cos(A-B)+\Re(e^{i(A+B)}\bar m_2)\bigr].
+$$
+
+This follows by multiplying the conditional sign means and applying the product-to-sum identity. Under $m_1=m_2=0$, a matched reference $B=A$ preserves the frame contrast $\epsilon D/2$ at every height. With $B=A+g\log 2$ it yields $\epsilon D\cos(g\log2)/2$. Both gate and reference use the same $g$ and $\phi$. The same cancellation is obtained by independently drawing the setting from the prime-2 phases of the positive zeros with indices $1,2,6,7,11$, using the moment-cancelling weights of the five-point construction. [Five-ordinate phase law](appendix-a-transfer-spectrum.md#ou-five-prime-station-registers)
+
+For the absolute reading to equal $1/2+(\epsilon h_x/2)\cos(A-B)$ for every pair of carrier angles in this same cosine-reference family, both moments must vanish if $P_0\ne1/2$ and $\epsilon h_x\ne0$. Varying $A$ at fixed $B$ forces $m_2=0$, then varying $B$ forces $m_1=0$. A discrete setting law requires at least three distinct angles of positive probability. The columns of the matrix with rows $\sqrt{w_j}(1,z_j,z_j^2)$, $z_j=e^{i\phi_j}$, are orthonormal. At exactly three settings, row norms force $w_j=1/3$, and row orthogonality forces the ratios of distinct $z_j$ to be primitive cube roots of unity. Conversely every rotated equilateral triple with these weights works. If only the frame contrast is wanted, the common $m_1$ term cancels. The condition $m_2=0$ is necessary and sufficient for all $A,B$. The minimum is two equal weights with angle separation $\pi/2$ modulo $\pi$, since two unit complex numbers with vanishing positive weighted mean must be antipodal with equal weights. These minimum counts cover this single agreement bit, with the indicated carrier variations.
+
+For an imperfect setting law, the largest absolute error of the conditional frame contrast relative to the ideal over both carrier angles is exactly $\epsilon D|m_2|/2$. With two masses $w,1-w$ separated by $\pi/2+\delta$, the squared leakage factor is $(2w-1)^2+4w(1-w)\sin^2\delta$. This follows by taking the squared modulus of $w-(1-w)e^{2i\delta}$.
+
+For the detuned setting, average $0<g<T$ with analytic multiplicity and weights $w_g=(g/T)^2(1-g/T)^2$, normalized by $Z_T=\sum w_g>0$. The frozen critical-line input gives $2^\rho=\sqrt2 e^{ig\log2}$. The sharp-height Landau estimate of Appendix C.1 and partial summation, using $\int_0^1 u^2(1-u)^2\,du=1/30$, give the averaged contrast
+
+$$
+-\frac{\epsilon D T\log2}{120\pi\sqrt2\, Z_T}
++O\!\left(\frac{\epsilon D\log^2(3T)}{Z_T}\right),\qquad T\to\infty .
+$$
+
+At the fixed setting $\phi=0$, the detuned contrast in Appendix D contains the additional term $\epsilon D\cos(g\log(5929/18))/2$, since $2(77/6)^2=5929/18$. In the shared-setting average, $m_2=0$ cancels this term at each height. In the fixed-setting average it contributes only to the Landau remainder because $5929/18$ lies strictly between the integers $329$ and $330$. The two readouts therefore have the same prime-two leading term. [Fixed-setting comparison](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
+
+`NUM` At $T=284$, $\epsilon=1$, the 128 fixed rounded catalogue ordinates give matched $0.000880682046370391$ and detuned $-0.000142560778390712$. At the fixed setting the detuned contrast is $-0.000168862902638948$. These are probability differences of the specified repeated-gate readout. Equating elapsed times of physical routes requires a relation between their measured clocks. [Frozen RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Sharp-height estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Rounded inputs](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [Derivation and finite readouts](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
+
 ## What survives several intermediate phase boundaries? {#ou-fiber-checkpoint-report-equivalence}
 
 Pull each intermediate phase back to the preparation frame. Let $P$ be the set of all ordered disturbance products and $A=\{e^{i\alpha}\}$ the initial-phase subgroup. After undoing the known gate factors, the complete spinors at height $h$ form $q_hAP$. Put $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$, the geodesic distance of a unit spinor from $A$. Comparing the two candidates reduces to the distance from their relative spinor to $APP^{-1}A$. The set $PP^{-1}$ is connected and contains the identity, so its transverse angles fill the interval from zero to $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$. The initial phases on the two sides fill out both complex coordinate phases at each transverse angle. For nominal Hopf half-angle $\gamma$, the clean full-spinor chord is therefore $2\sin(\max\{0,\gamma-\Gamma\}/2)$. When the gate axes and the cosines of the phase budgets are real algebraic, maximize the sum of the two transverse coordinate squares of the difference product over the compact semialgebraic parameter domain to obtain $\sin^2\Gamma$. [Full-spinor separation for finitely many boundaries](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)
@@ -132,6 +167,78 @@ For a fixed catalogue, let $\gamma_i(s)$ be the nominal half-angle of qualifying
 Fix the preparation scale. If any pair has $\gamma_i\le\delta$, its caps intersect and the worst-case scalar separation is zero. If all $\gamma_i>\delta$, the detector axis can vary in the plane, and the nominal directions lie on an arc of width at most $\pi/2$, shorten each oriented chord by $\sin(\gamma_i-\delta)/\sin\gamma_i$. The best scalar separation at fixed scale is the distance from the origin to the convex hull of these shortened chords. Each cap gap is at most the magnitude of the corresponding shortened projection. The axis given by the nearest hull point places every pair in one projection semicircle, so all those upper bounds are attained with the same axis. [Cap projections and the shortened chord hull](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
 
 For the seven-zero catalogue on $[26,52]$ with gaps of at least $26/5$, the reciprocal scale of $(\gamma_8,\gamma_{10})$ remains optimal for $W_k$ throughout the positive-separation regime. Its critical angle is about $0.06930031633$. For the ten-zero catalogue on $[31,62]$ with gaps of at least $48/5$, two controlling half-angles coincide at $\lambda\approx103.9218409663$, with critical angle $\gamma_*\approx0.09998052519$. Their opposite slopes make the optimal scale shift to first order in $\gamma_*-\delta$. For fixed $W_k$, the first-order spacing coefficient is about $1.99539867001164$. Allowing one planar axis for the entire catalogue gives about $1.99539868190111$, with the limiting axis about $0.00010866374$ radians from $W_k$. The nominal coordinates use classical critical-line calibration. [Saturation expansion for the fixed axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [Saturation expansion for a selectable planar axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
+
+## When does an integer angular gap attain the first strictly negative mode bound? {#ou-fiber-integer-gap-endpoint}
+
+The first strictly negative mode theorem in §G.8 gives $k_{\min}\le\lfloor\pi/\Delta\rfloor$ when every phase is at least $\Delta$ from zero. At the integer endpoint $\Delta=\pi/m$, equality requires equal mass on the vertices of a regular $m$-gon whose nearest vertices are at $\pm\Delta$. [G.8 paired Gaussian and first strictly negative mode theorem](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+`MODEL` Fix the background, the externally prescribed gain $K=se^{i\phi}$, and $D>s>0$.
+Use the added right rotor $c=(3+4i)/5=e^{i\theta}$ from G.8 and enlarge the allowed angles at both endpoints to $S=\mathbb Z\theta+(\pi/2)\mathbb Z$ in $\mathbb T=\mathbb R/(2\pi\mathbb Z)$. A forward angle pair $(\alpha,\beta)$ gives $t=\phi+\beta-\alpha$. Equal weighting with the exchanged branch symmetrizes the forward law under $t\mapsto-t$, giving $\mu$.
+Write $d(t)$ for circular distance from zero, $a_k=\int\cos(kt)\,d\mu(t)$, and $k_{\min}=\min\{k\ge1:a_k<0\}$. The gap condition is $d(t)\ge\Delta$ almost surely. The constructions allow a free choice of one fixed forward joint law for all endpoints and tests.
+
+`ARGUED` Let $m\ge2$. Put $b_j=\sin(j\Delta)$ for $1\le j<m$ and zero elsewhere, and $B(z)=\sum_j b_jz^j$. The sine recurrence from G.8 gives
+
+$$
+H(t)=(\cos t-\cos\Delta)|B(e^{it})|^2
+    =\sum_{k=1}^{m-1}b_{m-1}b_{m-k}\cos(kt).
+$$
+
+Every cosine coefficient is strictly positive, and $H\le0$ where $d(t)\ge\Delta$. If the first $m-1$ modes are nonnegative, then $\int H\,d\mu=0$, those modes all vanish, and $\mu$ is concentrated on the zeros of $H$. The recurrence also gives
+
+$$
+(1-2\cos\Delta\,z+z^2)B(z)=\sin\Delta\,z(1+z^m).
+$$
+
+The two canceled roots $e^{\pm i\Delta}$ give the distance boundary, and the remaining roots of $1+z^m$ come from $B$. Thus the zero set is exactly $E_m=\{\Delta+2\pi j/m:0\le j<m\}$. Symmetry makes the complex Fourier moments equal to $a_k$. Multiplying moments $0$ through $m-1$ by $e^{-ik\Delta}$ and applying discrete Fourier inversion gives the unique uniform law on $E_m$. It has its first $m-1$ modes zero and $a_m=-1$. For $m=1$, the threshold $\pi$ allows only the point mass at $\pi$, which also gives $a_1=-1$.
+
+The forward phases lie in $\phi+S$, so the paired law is concentrated on $A_\phi=(\phi+S)\cup(-\phi+S)$.
+With free weights, every symmetric law concentrated there is possible. In each reversal orbit choose a representative $t$ in $\phi+S$, place the orbit's total mass on the pair $(0,t-\phi)$, and symmetrize.
+By the irrationality of $\theta/(2\pi)$ in G.8, the finite-order elements of $S$ are exactly the four quarter turns. In the algebraic quotient $\mathbb T/S$ the step $2\pi/m$ has order $m/\gcd(m,4)$. The image of $E_m$ has that many classes and must fit into the at most two classes of $\pm\phi$. An image of one class occurs at $m=1,2,4$, with representatives $0,0,\pi/4$, respectively. Two classes occur only at $m=8$, with representatives $\pm\pi/8$. The gain criterion for equality is therefore exact.
+
+| $m$ | Gain angles allowing $k_{\min}=m$ |
+| --- | --- |
+| $1,2$ | $\phi\in S$ |
+| $4$ | $\phi\in\pi/4+S$ |
+| $8$ | $\phi\in(\pi/8+S)\cup(-\pi/8+S)$ |
+| All others | None |
+
+For a prescribed forward law at an admitted gain, equality still requires its paired law to be uniform on $E_m$.
+
+At excluded endpoints with $m\ge2$, the largest attainable $k_{\min}$ is $m-1$. Uniqueness gives the upper bound. Put $n=m-1$ and choose
+$r\in(\max\{\Delta,\pi/(2n)\},\pi/n)$. The regular grid $t_j=r+2\pi j/n$ for $0\le j<n$ has $d(t_j)\ge r>\Delta$ and $\cos(nt_j)=\cos(nr)<0$. Its uniform average cancels the first $n-1$ cosines. The vertex cosines are distinct, since two opposite angles would require $r\in(\pi/n)\mathbb Z$.
+The matrix $(\cos(kt_j))_{0\le k,j<n}$ is invertible because row $k$ evaluates a degree-$k$ Chebyshev polynomial at those distinct cosines.
+Use density of $\phi+S$ to replace the vertices by nearby actual forward phases. The strict gap and mode sign persist. Solving the perturbed moment system with right-hand side $(1,0,\ldots,0)$ gives weights close to $1/n$, hence positive. Symmetrization preserves the cosine moments, so the $n$ forward phases attain $k_{\min}=n$. This also covers $n=1$. At $m=1$ with $\phi\notin S$, there is no eligible law.
+
+A finite preparation budget can change the cutoff. If each endpoint allows only $j\theta+\ell\pi/2$ with $|j|\le N$, the relative exponent has magnitude at most $2N$. Take $\Delta=\pi/2$ and $\phi=(2N+1)\theta$. The full group admits $k_{\min}=2$. Under the finite budget, either boundary angle $\pm\pi/2$ would force $\theta/(2\pi)$ to be rational.
+The quarter turns alone put some forward phase in the open semicircle of negative cosine, so eligible laws exist and all have $a_1<0$.
+
+For reflection positivity in Q4, at a fixed background the Gaussian ring coefficient is $a_k$ times a strictly positive factor. Checking the modes through the applicable cutoff gives a negative ring test and, by G.8, a negative volume test in an endpoint ball.
+Applying the cutoff at actual zero ordinates requires checking the gain, the prescribed phase law and its gap. For background mixtures the modes must be integrated with the actual weights. The frozen classical RH theorem supplies real part $1/2$.
+Implementing the abstract phases and weights on the 64 addresses still requires gate words for preparation and readout and a sampling rule. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+## Five one-step probabilities determine a three-pair tolerance curve {#ou-five-threshold-joint-orthogonality}
+
+`MODEL` Draw a depth-two bilateral native word from any fixed joint distribution on its 4,096 addresses. Independently draw a Haar starting ray $x$ and use the same word $F$ twice. Let $S(t)$ be the probability that $|\langle x,Fx\rangle|\le t$. Let $T(t)$ be the probability that every pair among $x,Fx,F^2x$ passes that same test, using unit lifts. Write $a=1/2$ and $b=\sqrt3/2$. For example, words with absolute left and right scalar parts $0$ and $1$ send every ray to an orthogonal ray and return to the original ray on the second application. Thus they always pass the first test, and fail the joint test at every $t<1$. [Six conditional probability laws](https://github.com/the-omega-institute/trureturing-experiments/blob/6c716be6165625ae4f007795f82b346eb5596fc4/experiments/ch39-omega-research/replay/native-axis-order/haar-ray-angular-tolerance.md)
+
+`ARGUED` For $0\le t<1$, the six unordered classes $(0,0),(0,a),(0,1),(a,a),(a,1),(1,1)$ have first-test probabilities $t,\min(t/b,1),1,(\min(t,a)+t)/(1+a),\mathbf1_{t\ge a},0$. The mixture $S$ is affine on each of $[0,a)$, $[a,b]$, $[b,1)$. Its value at zero, jump at $a$, two changes of slope and remaining slope give five independent linear coordinates on the normalized class weights. The five inclusive readings at $0,1/4,a,3/4,15/16$ supply precisely this information by interpolation and extrapolation. Substituting the recovered weights in the joint column gives $T$ on the whole interval. Below one, $T$ determines the three weights on $(0,a),(a,a),(a,1)$. The two nuisance columns $1,t$ are independent at any two distinct informative thresholds. Three independent coordinates modulo those columns require at least five fixed readings. A missing direction can be perturbed both ways at an interior probability vector, producing actual laws with equal readings. [Inverse and lower bound](https://github.com/the-omega-institute/trureturing-experiments/blob/3c27b4a802d11284bc7f3df2d9f261667edf7f48/experiments/ch39-omega-research/replay/native-axis-order/one-step-tolerance-inversion.md)
+
+`ARGUED` Suppose each reported population value of $S$ has an unknown error of modulus at most $\varepsilon$. Fix five ordinary thresholds in $[0,1]$ before seeing the readings, with exact placement and inclusive comparisons. The estimate may be any CDF. Measure loss by uniform distance to the true $T$, taking the worst case over all class laws and admissible reading errors. For $h=2\varepsilon$ and $k=b/(1-b)$ the infimum of this worst-case error over designs and estimators is
+
+$$
+\frac12\min\{(6+2k)h,\ b+(6-5b)h,\ 1\}.
+$$
+
+When $0<h<1/(7+2k)$ the five thresholds $0,a-d,a,b,1-d$ approach the infimum as $d\downarrow0$. Every fixed finite set leaves a strict gap. The small-noise gain is the limit of the minimax error divided by $\varepsilon$ as $\varepsilon\downarrow0$. Its infimum over designs is $12+4\sqrt3$, about $18.93$. The rational five-point design above has exact small-noise gain $(180+140\sqrt3)/11$, about $38.41$. For $1/(7+2k)\le h\le1/(6+k)$, the three ordinary readings $S(0),S(a),S(b)$ already attain the bound. For larger $h$ a fixed CDF attains error $1/2$. If estimates must themselves arise from one native mixture, the exact error at $\varepsilon\ge1/2$ is $8/15$. [Small-error argument](https://github.com/the-omega-institute/trureturing-experiments/blob/00e583c91b6e594e2ed74e1cc46f0e8f2023c4a5/experiments/ch39-omega-research/replay/native-axis-order/tolerance-error-amplification.md) · [All noise levels](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.md)
+
+`ARGUED` The uniform distance between two curves is the largest absolute difference at the endpoints or one-sided limits of their affine pieces. Interpolating the witness laws gives the lower bound at intermediate noise levels. For feasible readings, the midpoint of the upper and lower envelopes of compatible target curves is again a CDF. Its worst-case uniform error is at most half the diameter of the compatible family in uniform distance.
+
+`CERT` The symbolic replay checks the two extremal pairs of probability laws at the regime boundaries, the residual bounds for the four target rows at $a-,a,b,1-$ from the observation rows at $0,a,b$, and the native-mixture center for large noise. [Exact replay](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.py)
+
+`MODEL` At each nonempty height cutoff $H$, give equal weight to every occurrence of a nontrivial zeta zero with ordinate $0<\gamma\le H$, counting analytic multiplicity. Apply the Appendix D sign rule to the six prime phases $\gamma\log p+\phi_p$, with fixed offsets $\phi_p$. Draw the starting ray independently from Haar measure. [Six-prime sign-word encoding in Appendix D](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)
+
+`ARGUED` The noiseless inverse applies to the resulting class law at each cutoff. By the frozen rational linear independence theorem for prime logarithms, every nonzero integer combination of the six logarithms gives a nonzero Fourier frequency. Hlawka’s unconditional equidistribution of $\{\alpha\gamma\}$ for fixed $\alpha\ne0$ makes each nonconstant Fourier average tend to zero as $H\to\infty$. Weyl’s criterion gives joint Haar equidistribution of the six phases. The word cells have Haar-null boundaries, so the empirical class law converges to the Haar class law. Each CDF mixes conditional probability curves valued in $[0,1]$, so its uniform distance to its limit is at most the total variation distance between the class laws. [Frozen prime-logarithm independence](lean:D5/S3/Weil/PrimeAddress/PrimeLogIndependence.prime_log_rational_independence) · [Ford and Zaharescu, *On the Distribution of Imaginary Parts of Zeros of the Riemann Zeta Function* (2004), §1](https://arxiv.org/abs/math/0405459v2)
+
+Chapter 3’s frozen RH theorem places these zeros on the critical line [@thm-ou-ch03-imported-rh].
 
 ## Two symmetric phase tests at a finite zero height {#ou-native-two-symmetric-finite-phase-tests-detail}
 
@@ -207,7 +314,7 @@ where $s=\sqrt{p_{\rm opt}}$. This scale maximizes the separation guarantee for 
 
 ## How many exposures are needed after a right-phase reset? {#ou-fiber-clock-exposure-resets}
 
-`ARGUED` At a fixed scale $s=\lambda/2$, the four single-gate settings read the four entries of $uW(h)^{\mathsf T}$ after sign correction. Here $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$ and $u$ is a unit phase vector. Label the settings in the two rows $A,B$ and $C,D$. The phase is constant within each segment and can be chosen independently across at most $r$ preparation resets. For actual zeros, assume classical RH. [Critical-line coordinates and native exposures](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+`ARGUED` At a fixed scale $s=\lambda/2$, the four single-gate settings read the four entries of $uW(h)^{\mathsf T}$ after sign correction. Here $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$ and $u$ is a unit phase vector. Label the settings in the two rows $A,B$ and $C,D$. The phase is constant within each segment and can be chosen independently across at most $r$ preparation resets. For actual zeros, apply the same classical RH theorem. [Critical-line coordinates and native exposures](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
 
 Suppose the candidates include a distinct reciprocal pair $xy=s^2$. Their first coordinates have opposite signs and their second coordinates agree. Call the positive column magnitudes $k,j$. If a segment reads both columns of a row and the two candidates give identical reports, their phase components in that row must both vanish. With at most three distinct settings, both phase vectors can lie on the axis of the row with a missing setting. That row is read in at most one column and the phase signs can match its reading. With logged resets, some segment must therefore read all four settings. The cyclic sequence $A,C,B,D$ achieves this in $3r+4$ exposures. Every shorter sequence can be split into segments of at most three exposures.
 

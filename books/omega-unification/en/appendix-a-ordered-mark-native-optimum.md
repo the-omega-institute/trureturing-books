@@ -571,6 +571,8 @@ Frozen classical RH continues to supply the separate arithmetic calibration of t
 
 ### TFT ternary parity with identical two-slot marginals {#ou-ordered-tft-parity}
 
+For arbitrary known axes and angles, see [rotation axes and parity retention](appendix-g-tft-rotation-parity.md#ou-tft-rotation-parity) for the readout gain, exact parity-retention criterion, and adaptive finite risk at quarter turns.
+
 `MODEL / ARGUED` Any two of three original slots can carry no parity information, while one directed $j$-axis measurement of the fixed forward product $XY^{-1}Z$ recovers the product of all three signs exactly. Three conclusions connect this readout to arithmetic: six fixed bilateral divisibility rules realize it exactly; all eight inputs have the same radial norm log; and under a specified randomized prime-phase preparation, the optimal finite risk of complete calls equals that of a biased-sign experiment, with $\Theta(\log^2 T)$ calls at fixed error. We use the spherical probe and exact arithmetic models, comparing all coordinates in one registered oriented frame.
 
 **Source slots and directed readout.** Fix a latent parity $t\in\{\pm1\}$, draw independent fair masks $\epsilon_1,\epsilon_2$, and set $\epsilon_3=t\epsilon_1\epsilon_2$. The three original labelled slots are
@@ -850,6 +852,86 @@ $$
 When $n\to\infty$ and $na^2\to s^2$ with $s\ge0$, the centered Bernoulli triangular array has bounded summands and diverging total variance, so it satisfies Lindeberg's condition. The central limit theorem gives a standard normal limit for the standardized count, with threshold tending to $-s$; squeezing by the continuous limiting distribution also makes the tie mass vanish. Hence $R_n^*\to\Phi(-s)$. For bounded $n$ and $a\to0$ the risk directly tends to $1/2$. Set $z=\Phi^{-1}(1-\delta)>0$. Choose integer budgets approaching $(z-\varepsilon)^2/a^2$ and $(z+\varepsilon)^2/a^2$ for $0<\varepsilon<z$, use monotonicity of risk in $n$ to squeeze the minimum integer budget, and let $\varepsilon\downarrow0$. This gives $n_\delta(T)\sim z^2/A_T^2$ and the stated constant.
 
 Each sample here is one independently prepared complete product. Each explicit $f_*$ preparation uses $d$ prime-phase evaluations, $d$ independent Fejér offsets, one sign score, two fair masks and the specified three-gate product. The quantity $n_\delta$ counts complete calls; total preparation cost must also include these operations that grow with $T$, zero sampling, required precision and hidden control. The evidence level is `MODEL / ARGUED`, and the proved optimal coefficient belongs to this Fourier class and call interface.
+
+When preparation cost counts declared prime coordinates, the [sharp phase-budget theorem](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem) gives the optimal risk with adaptive choices and stopping, and explains its difference from the complete-call optimum.
+
+### Clipping a wider prime score for constant parity signal {#ou-ordered-clipped-prime-calibration}
+
+`MODEL / ARGUED` In the same complete-product interface, directly clipping a score over a wider prime set gives a Haar-balanced preparation whose signal stays a constant distance from zero. For a sufficiently large finite height $T$, put
+
+$$
+Y=\lfloor\sqrt T\rfloor,\quad L=\log Y,\quad a_T=\frac{T}{2\pi N(T)},\quad
+w_p=\frac{\log p}{\sqrt p},\quad F(\theta)=2\sum_{p\le Y}w_p\cos\theta_p,\quad
+X=F/L,\quad f=\operatorname{clip}_{[-1,1]}X.
+$$
+
+Here $\operatorname{clip}_{[-1,1]}x=\max\{-1,\min\{1,x\}\}$ acts directly on the score without Fourier truncation. On the phase torus indexed by primes $p\le Y$, simultaneously shifting all phases by $\pi$ reverses $F,X,f$, so $|f|\le1$ and $\int f\,d\theta=0$ for normalized angular Haar measure. Below, $\mathbb E_T$ averages $0<\gamma\le T$ equally with analytic multiplicity, evaluating $\theta_p=\gamma\log p$.
+
+Frozen classical RH [@thm-ou-ch03-imported-rh] and [C.1's sharp height cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) give the two required moments. The preceding nearest-prime-power derivation needs no $M$: for every reduced $x=A/B>1$ with $x\le T$, off resonance it still gives $|\log(x/q)|\ge1/(2A)$ and $\log x\ge1/A$, while $\log(3xT)\le2\log(3T)$. Thus the same derivation gives uniformly
+
+$$
+\mathbb E_T e^{i\gamma\log x}
+=-a_T\frac{\Lambda(x)}{\sqrt x}
++O\!\left(\frac{\sqrt{AB}\log^2(3T)}{N(T)}\right).
+$$
+
+Here $\Lambda(x)=0$ unless $x$ is an integer prime power; the constant is independent of $A,B,T$. At resonance $J_T(0)=T$, in particular $\Lambda(p)=\Lambda(p^2)=\log p$; at $x=1$ the average is exactly $1$. This uses the preceding [Ford–Soundararajan–Zaharescu, (1.6), p. 4](https://arxiv.org/pdf/0805.2745#page=4) reference and C.1's uniform form, at every sufficiently large height.
+
+Write $S_2=\sum_{p\le Y}w_p^2$. The preceding Mertens calculation gives $2S_2=L^2+O(L)$. In the first moment $\sqrt{AB}=\sqrt p$ and $\sum w_p\sqrt p=\sum\log p=O(Y)$, hence
+
+$$
+\mathbb E_TF=-2a_TS_2+O\!\left(\frac{Y\log^2(3T)}{N(T)}\right).
+$$
+
+For the second moment, product-to-sum gives
+
+$$
+F^2=2S_2+2\sum_{p\le Y}w_p^2\cos(2\theta_p)
++4\sum_{p<q\le Y}w_pw_q[\cos(\theta_p+\theta_q)+\cos(\theta_p-\theta_q)].
+$$
+
+For distinct primes, unique factorization makes neither $pq$ nor $\max(p,q)/\min(p,q)$ resonant, and both reduced representations have $\sqrt{AB}=\sqrt{pq}$; the diagonal $p^2$ gives $\sqrt{AB}=p$. All these frequencies are at most $Y^2\le T$. Consequently
+
+$$
+\begin{aligned}
+\mathbb E_TF^2&=2S_2-2a_T\sum_{p\le Y}\frac{(\log p)^3}{p^2}
++O\!\left(\frac{(\sum_{p\le Y}\log p)^2\log^2(3T)}{N(T)}\right)\\
+&=L^2+O(L)+O(a_T)+O(\log T).
+\end{aligned}
+$$
+
+The last step uses convergence of $\sum_p(\log p)^3/p^2$, the Chebyshev bound and $N(T)\asymp T\log T$. Using the preceding $a_T=1/\log T+O(1/\log^2T)$ and $L=\tfrac12\log T+O(T^{-1/2})$ gives the uniform all-height normalization
+
+$$
+\mathbb E_TX=-\tfrac12+O(1/\log T),\qquad
+\mathbb E_TX^2=1+O(1/\log T).
+$$
+
+For every real $x$, $|\operatorname{clip}_{[-1,1]}x-x|=(|x|-1)_+\le x^2/4$: for $|x|\ge1$ this is $(|x|-2)^2\ge0$, and otherwise it is immediate. Therefore
+
+$$
+\mu_T(f)=\mathbb E_Tf\le\mathbb E_TX+\tfrac14\mathbb E_TX^2
+=-\tfrac14+O(1/\log T).
+$$
+
+Independently redraw the hidden ordinate on each trial, prepare parity with $\Pr(\tau=1\mid\gamma,h)=(1+hf((\gamma\log p)_p))/2$, and use two mutually independent fair masks, independent also of $\gamma,h,\tau$, with $\epsilon_3=\tau\epsilon_1\epsilon_2$ in the same $XY^{-1}Z$. Every two-slot marginal stays uniform conditional on the ordinate and hypothesis; the directed $j$ readout extracts $\tau$ in one call. Conditional on $\tau$, the same mask simulator reconstructs a complete ordinary call, so the preceding exact Bernoulli risk formula applies with $\mu=|\mu_T(f)|$, including arbitrary auxiliary systems, known intermediate operations and adaptive complete calls. Eventually $\mu\ge1/5$, giving
+
+$$
+R_n^*\le\tfrac12(1-\mu^2)^{n/2}\le\tfrac12e^{-n/50},\qquad
+n\ge\left\lceil50\log\frac1{2\delta}\right\rceil
+\ \Longrightarrow\ R_n^*\le\delta\quad(0<\delta<1/2).
+$$
+
+This guarantees $O_\delta(1)$ fresh complete calls at fixed error. Each preparation evaluates $\pi(Y)\sim2\sqrt T/\log T$ prime phases, clips one score, randomly prepares parity and draws two fair masks; zero sampling, actual phase precision and hidden control remain separate costs. The conclusion concerns the specified mathematical experiment and supplies no physical implementation or unrestricted performance claim. The preceding Fourier-box optimum remains scoped to its $\mathcal C_T$.
+
+**Sharp guarantee from two moments alone.** For any real random variable $Z$, suppose $\mathbb EZ=m<0$ and $\mathbb EZ^2=s^2<\infty$. Set $\alpha=-2m/s^2>0$. The same pointwise bound gives the odd bounded calibrator
+
+$$
+g(Z)=\operatorname{clip}_{[-1,1]}(\alpha Z),\qquad
+\mathbb Eg(Z)\le\alpha m+\alpha^2s^2/4=-m^2/s^2.
+$$
+
+Cauchy–Schwarz ensures $0<m^2/s^2\le1$. Give $Z=s^2/m$ probability $m^2/s^2$ and put the remaining mass at $0$; this law has exactly those two moments. Every odd $|g|\le1$ has $g(0)=0$, so under this law $|\mathbb Eg(Z)|\le m^2/s^2$, and the displayed clip takes value $-1$ at the nonzero atom, attaining the bound. The case $m^2=s^2$ includes a degenerate constant. Thus this is the universal two-moment information value for odd scalar calibrators; limiting parameters $m=-1/2,s^2=1$ give $1/4$. Sharpness ranges over real probability laws with the prescribed moments; it asserts neither equality of the actual zeta signal to $1/4$ nor optimality of this preparation for that measure.
 
 ### The first difference in the mark law after forgetting the cut
 

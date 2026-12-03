@@ -1,8 +1,10 @@
 # G.8.2 Stability of native population calibration
 
-`ARGUED` The [finite population identification argument](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration) shows that the first $2m-2$ shortest-duration prefix probabilities jointly determine the positive gain and the relative weights on the orbit. How far can the parameters move when these probabilities have small errors? On every declared compact positive parameter box, the inverse satisfies a uniform Lipschitz bound. We prove smoothness and full column rank throughout the positive domain, control both near and far secants on the box, and transfer the resulting error bound to finite-horizon probability predictions for the original paths. The inverse constant is proved to exist; its numerical value remains unevaluated.
+`ARGUED` For a known preparation, the [finite population identification argument](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration) shows that the first $2m-2$ shortest-duration prefix probabilities jointly determine the positive gain and the relative weights on the orbit. How far can the parameters move when these probabilities have small errors? On every declared compact positive parameter box, the inverse satisfies a uniform Lipschitz bound. We prove smoothness and full column rank throughout the positive domain, control both near and far secants on the box, and transfer the resulting error bound to finite-horizon probability predictions for the original paths. The inverse constant is proved to exist; its numerical value remains unevaluated.
 
-As gain tends to zero, what remains visible if the comparator can recalibrate the same unknown relative weights? The [full-record boundary expansion](#ou-native-zero-record-law) gives two scales: zero-gain weights absorb the $\kappa\log^2(1/\kappa)$ one-completion drift exactly, while every fixed joint record of length at least two retains dependence of order $\kappa\log(1/\kappa)$. The [independent-path detection scale](#ou-native-zero-detection) is consequently $n\kappa^2\log^2(1/\kappa)$, and the joint inverse bound cannot remain uniform as the gain floor tends to zero. All deductions below are `ARGUED` written mathematics within the stated `MODEL`.
+When the original Poisson preparation's width and center are also unknown, the [enlarged parameter-box result](#ou-native-unknown-preparation-stability) proves that finitely many original prefixes, with a box-dependent length, identify gain, relative weights, squared width and squared center, with a Lipschitz inverse in these coordinates. The proof separates tangents using all moments, extracts a finite block of full rank, then controls near and far parameter pairs separately. Centered preparations are included; the center magnitude has a square-root bound there.
+
+As gain tends to zero, what remains visible if the comparator can recalibrate the same unknown relative weights? The [full-record boundary expansion](#ou-native-zero-record-law) gives two scales: zero-gain weights absorb the $\kappa\log^2(1/\kappa)$ one-completion drift exactly, while every fixed joint record of length at least two retains dependence of order $\kappa\log(1/\kappa)$. The [independent-path detection scale for fixed records](#ou-native-zero-detection) is consequently $n\kappa^2\log^2(1/\kappa)$. If a growing common record length can be chosen in advance, the [completion-budget result](#ou-native-growing-record-budget) proves that an allowance $B_0(k)$ admits consistent detection exactly when $kB_0(k)\to\infty$, through an allocation and test that do not know the true weights. Longer records resolve the conditional rows retained by independently prepared paths; one path or a fixed number of paths still faces an exact collision obstruction. The joint inverse bound also cannot remain uniform as the gain floor tends to zero. All deductions below are `ARGUED` written mathematics within the stated `MODEL`.
 
 ## The original experiment, parameters and result {#ou-native-stability-setting}
 
@@ -253,6 +255,137 @@ More generally, if a readout contract bounds the probability of any wrong label 
 
 An unknown external clock scale also needs separate treatment. If labels are correctly decoded independently of that clock, $F$ still identifies intrinsic gain using intrinsic $d_j$. Substituting reported gaps $s d_j$ into the same exponential family instead gives matching gain $\kappa/s$. Probability stability cannot replace unit conversion or physical clock calibration.
 
+## Finite prefixes and a compact inverse for unknown Poisson preparation {#ou-native-unknown-preparation-stability}
+
+Use $A=a^2$, $V=u^2$, $s=A+V$, $c=A-V$, $R_{A,V}$, $\mathcal S$ and the full masses $p_{A,V}$ from the [population equivalence classification within the same preparation family](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation). The orbit, strict guard, all addresses, actual durations and multiplicities, raw units and persistent mark on each path are unchanged. Put
+
+$$
+\xi=(\kappa,\eta_2,\ldots,\eta_m,A,V),\qquad
+M_h(\xi)=\sum_\lambda p_{A,V}(\lambda)x_\theta(\lambda)^h,\qquad
+\Phi_H(\xi)=(M_1(\xi),\ldots,M_H(\xi)).
+$$
+
+**Result (`ARGUED`).** For every predeclared nonempty compact box
+
+$$
+\mathcal B=[\kappa_-,\kappa_+]\times\prod_{j=2}^m[\eta_j^-,\eta_j^+]
+\times[A_-,A_+]\times[V_-,V_+],\qquad
+\kappa_->0,\quad A_->0,\quad 0\le V_-\le V_+,
+$$
+
+with finite endpoints and each lower endpoint at most its upper endpoint, there are an integer $H_{\mathcal B}<\infty$ and a constant $L_{\mathcal B}<\infty$ such that
+
+$$
+\|\xi-\xi'\|_2\le L_{\mathcal B}
+\|\Phi_{H_{\mathcal B}}(\xi)-\Phi_{H_{\mathcal B}}(\xi')\|_2
+\qquad(\xi,\xi'\in\mathcal B).
+$$
+
+Thus the exact population law of the first $H_{\mathcal B}$ original completions identifies the parameter quotient among tuples in the box. Degenerate intervals are allowed, including $V_-=V_+=0$. Length and constant depend on the orbit, full zero set and multiplicities, units and box. Their existence is proved here; their values and optimality are not. Neither a common finite length on the whole domain nor sufficiency of the known-preparation length $2m-2$ is established or refuted. Comparators outside the box are not excluded by this finite result.
+
+### Full-spectrum smoothness and infinite tangent separation {#ou-native-unknown-preparation-tangents}
+
+First justify differentiation. The original [zero count and full-spectrum tail estimate](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation) give the positive-zero count with multiplicity $N_+(T)=O(T\log T)$, hence $\sum_\lambda m_\lambda/\lambda^2<\infty$ by dyadic summation: the sum on $[2^k,2^{k+1})$ is $O(k2^{-k})$, and finitely many low marks do not affect convergence. In a slightly larger neighborhood of the box, keep $A>0$ and $s>0$, allowing slightly negative $V$ to cover the centered boundary. This is a mathematical extension for differentiation; experimental and comparison parameters still satisfy $V\ge0$. The denominator
+
+$$
+D(y)=y^2+2cy+s^2=(y+s)^2-4Vy
+$$
+
+is strictly positive at every actual $y=\lambda^2$. For $V<0$ this is immediate; for $V\ge0$ it equals $[A+(\lambda-u)^2][A+(\lambda+u)^2]$ with $u=\sqrt V$. Bounded parameters give a uniform lower bound from the leading term $y^2$ at large $y$, and continuity gives a uniform positive bound at the finitely many low marks. Write $R=y^{-1}(1+s/y)/(1+2c/y+s^2/y^2)$. For sufficiently large $y$, the denominator in parentheses is uniformly at least $1/2$, and every fixed-order parameter derivative of the ratio is uniformly bounded. Thus $|\partial^\alpha R_{A,V}(y)|\le C_\alpha/y$, with low marks absorbed into the constant. The normalizer $\mathcal S$ has a positive lower bound on the compact neighborhood, so
+
+$$
+|\partial^\alpha p_{A,V}(\lambda)|\le C_\alpha\frac{m_\lambda}{\lambda^2}.
+$$
+
+Together with the [positive-gain exponential derivative bounds](#ou-native-stability-smoothness), this gives a uniform summable majorant for every term obtained by product differentiation. Apply the mean value theorem to difference quotients within the larger neighborhood, then dominated convergence. Each $M_h$ is smooth and has a smooth extension to an open neighborhood of $V=0$. In particular, in any parameter direction, $\sum_n|\dot p_n|<\infty$ and $\sum_np_n|\dot x_n|<\infty$, where $p_n=p_{A,V}(\lambda_n)$, $x_n=x_\theta(\lambda_n)$ and a dot denotes that directional derivative. The divergent first spectral moment is never assumed finite.
+
+Now suppose $D M_h(\xi)v=0$ for every $h\ge1$. Normalization also gives $D M_0v=0$. The functional
+
+$$
+\mathcal L(\varphi)=\sum_{n\ge1}
+[\dot p_n\varphi(x_n)+p_n\dot x_n\varphi'(x_n)]
+$$
+
+is bounded in the $C^1[0,1]$ norm and vanishes on every polynomial. To extend this to $C^1$, use the [polynomial approximation in the moment-uniqueness proof](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation) to approximate the continuous derivative $\varphi'$ uniformly by polynomials $q_k$. Set $P_k(z)=\varphi(0)+\int_0^zq_k(t)\,dt$. Then $P_k\to\varphi$ in $C^1$, so $\mathcal L(\varphi)=0$.
+
+Each $x_n$ is isolated. Choose a smooth function supported in an open interval containing that atom alone, first with value zero and derivative one at $x_n$, giving $p_n\dot x_n=0$, then with value one and derivative zero, giving $\dot p_n=0$. Such functions are obtained by multiplying $(z-x_n)$ or one by a smooth cutoff equal to one near $x_n$. Thus every $\dot x_n=\dot p_n=0$.
+
+Direct differentiation of the original kernel gives
+
+$$
+\dot x(\lambda)=-x(\lambda)^2
+\sum_{j=2}^m r_j(\dot\eta_j-\dot\kappa d_j\lambda)e^{-\kappa d_j\lambda}.
+$$
+
+The [zero bound for affine polynomials times exponentials](#ou-native-stability-rank) forces the sum to vanish identically when it vanishes at infinitely many $\lambda_n$. Exponential-block independence and $r_j,d_j>0$ give $\dot\kappa=\dot\eta_j=0$. Meanwhile $\dot p_n=0$ gives $\dot R/R=\dot{\mathcal S}/\mathcal S$ at every $y_n=\lambda_n^2$. This is a rational identity, whose left side tends to zero at infinity. Hence $\dot{\mathcal S}=0$ and $\dot R=0$. The numerator of the latter derivative is
+
+$$
+\dot sD(y)-(y+s)(2\dot c\,y+2s\dot s).
+$$
+
+Its constant coefficient is $-s^2\dot s$, so $\dot s=0$; its $y^2$ coefficient then gives $\dot c=0$. Thus $\dot A=\dot V=0$. The infinite moment derivative has trivial kernel in all $m+2$ ambient directions, including at $V=0$. The squared-center coordinate preserves rank at that boundary.
+
+### Extracting finite rank and controlling near and far secants {#ou-native-unknown-preparation-secants}
+
+Fix $\xi$. The decreasing finite-dimensional subspaces $\ker D\Phi_H(\xi)$ have zero intersection, so the kernel is already zero for some finite $H$. There are finitely many dimension drops; after the last one the nested subspaces have the same dimension, coincide, and equal their zero intersection. Full column rank persists in a neighborhood. A finite cover of $\mathcal B$ and the maximum of its selected lengths give one $h_0$ for which $D\Phi_{h_0}$ has full column rank throughout the box. Therefore
+
+$$
+\sigma=\min_{\xi\in\mathcal B}\sigma_{\min}(D\Phi_{h_0}(\xi))>0.
+$$
+
+For a singleton box the result is immediate. Otherwise, uniform continuity of the derivative gives $0<\rho\le\operatorname{diam}\mathcal B$ such that derivatives at box points at distance at most $\rho$ differ by at most $\sigma/2$. The line-segment Taylor remainder in the convex box yields
+
+$$
+\|\Phi_{h_0}(\xi')-\Phi_{h_0}(\xi)\|_2
+\ge(\sigma/2)\|\xi'-\xi\|_2\qquad(\|\xi'-\xi\|_2\le\rho).
+$$
+
+The remainder control is essential; integrating a singular-value lower bound alone would ignore vector cancellation. The far-pair set $\mathcal C=\{(\xi,\xi')\in\mathcal B^2:\|\xi-\xi'\|_2\ge\rho\}$ is compact and avoids the diagonal. By [global injectivity of all moments](appendix-g-native-population-clock-calibration.md#ou-population-unknown-preparation), each far pair differs in some $M_h$. The difference stays nonzero on an open neighborhood of that pair; a finite subcover selects finitely many such $h$. Take $H_{\mathcal B}$ as their maximum together with $h_0$. Then
+
+$$
+\delta=\min_{(\xi,\xi')\in\mathcal C}
+\|\Phi_{H_{\mathcal B}}(\xi)-\Phi_{H_{\mathcal B}}(\xi')\|_2>0,
+\qquad
+L_{\mathcal B}=\max\{2/\sigma,\operatorname{diam}(\mathcal B)/\delta\}.
+$$
+
+If there are no far pairs, omit the second term. Adding coordinates cannot decrease the output norm for near pairs, so the same length controls both classes of secants. This proves finite sufficiency and the inverse bound on the whole box, including degenerate intervals and its centered face. Compactness alone has not been used to assert finite injectivity, and no numerical certification of $\sigma,\delta$ is supplied.
+
+### Independent-preparation fitting and the center metric {#ou-native-unknown-preparation-fit}
+
+Abbreviate $H=H_{\mathcal B}$, $L=L_{\mathcal B}$. If $\|y-\Phi_H(\xi)\|_2\le\epsilon$ and a box-constrained fit has actual residual $\zeta=\|\Phi_H(\widehat\xi)-y\|_2$, then $\|\widehat\xi-\xi\|_2\le L(\epsilon+\zeta)$. Compactness ensures that a minimum-residual fit exists, with error at most $2L\epsilon$. For $n$ independent preparations, each retained for $H$ completions, fit the shortest-prefix frequencies $\widehat M_h$. The [existing independent Bernoulli frequency proof](#ou-native-stability-errors) gives
+
+$$
+\Pr\!\left(\max_{1\le h\le H}|\widehat M_h-M_h|>\varepsilon\right)
+\le2H e^{-2n\varepsilon^2},\qquad
+\|\widehat\xi-\xi\|_2\le
+2L\sqrt{\frac{H\log(2H/\alpha)}{2n}}
+$$
+
+where the second bound holds for a minimum-residual fit with probability at least $1-\alpha$, $0<\alpha<1$. Prefixes within a path need not be independent. Since $H,L$ are unevaluated, this is not a certified numerical sample size, and no fitting algorithm is specified. Common positive support of every finite realized record still excludes universally error-free certificates.
+
+If $E$ bounds the error in squared coordinates, gain and each $\eta_j$ have error at most $E$, the original relative weights satisfy $e^{-E}\le\widehat r_j/r_j\le e^E$, and
+
+$$
+|\widehat a-a|\le\frac{E}{2\sqrt{A_-}},\qquad
+\big||\widehat u|-|u|\big|\le\sqrt{|\widehat V-V|}\le\sqrt E.
+$$
+
+If $|u|,|\widehat u|\ge v_->0$, the latter bound improves to $E/(2v_-)$. A Lipschitz inverse in center magnitude generally fails through zero. On the original complete Pell orbit take $\kappa=a=1$ and every attained weight equal to one, and compare $u=h$ with $u=0$. The $\ell^1$ smoothness above gives $\operatorname{TV}(p_{1,h^2},p_{1,0})=O(h^2)$, with subscripts still denoting $(A,V)$. Mixing the same conditional kernels is a probability kernel, so the total variation distance of the complete original record at any finite length is also at most $O(h^2)$, whereas center magnitudes differ by $|h|$. Every fixed finite collection of bounded population readings changes by $O(h^2)$, refuting that Lipschitz assertion. For the selected finite full-rank prefixes on a box containing this parameter line, the inverse bound also gives an output difference at least $h^2/L$. The output difference is therefore $\Theta(h^2)$, attaining the square-root exponent.
+
+### Width collapse and boundary scope {#ou-native-unknown-preparation-boundaries}
+
+The positive width floor has an actual within-family reason. On the same original complete Pell orbit choose an actual ordinate $\lambda_*$, set $u=\lambda_*$ and let $a\downarrow0$. After removing the common factor $a/Z_a(u)$ from the original paired kernel, the central term is at least $m_{\lambda_*}/a^2$. The sum of all remaining paired kernels is uniformly bounded: finitely many low ordinates are isolated from $\lambda_*$, and high ordinates are controlled by $C m_\lambda/\lambda^2$. Thus $1-p_{a^2,\lambda_*^2}(\lambda_*)=O(a^2)$. For a fixed $\Delta>0$, compare
+
+$$
+\kappa'=\kappa+\Delta,\qquad
+r_j'=r_j e^{\Delta d_j\lambda_*}.
+$$
+
+These are fixed positive finite weights, and the two original conditional address kernels agree exactly at $\lambda_*$. Their mixed record laws share the same component of mass $p_{a^2,\lambda_*^2}(\lambda_*)$. Total variation is therefore at most $O(a^2)$ for every finite length, while gain separation remains $\Delta$. Every $a>0$ retains every actual mark and address. This rules out a uniform Lipschitz inverse after removing the width floor when output error is measured by record total variation or a fixed finite collection of bounded readings. It is a conditioning obstruction, not an exact collision at a positive finite width.
+
+At $\kappa=0$, preparation is entirely invisible while the full duration row identifies every weight ratio; for $m=1$, gain and preparation are always invisible. The [fixed-preparation saturation and zero-gain obstructions](#ou-native-stability-boundaries) also lie within the enlarged family by holding $a,u$ fixed. The zero-gain expansions and growing-budget results below retain their respective fixed full priors; they do not optimize over unknown preparations. The unknown-preparation result varies parameters within the same full-spectrum Poisson family, without refreshing marks, adding a signed sensor or changing the original observation contract. Statistical identification of the quotient remains distinct from selecting a physical preparation, clock unit or complete unification.
+
 ## Noncompact saturation and the zero-gain boundary {#ou-native-stability-boundaries}
 
 Fix finite log ratios $\eta$ and compare $\theta_k=(k,\eta)$ with $\theta_k'=(k+1,\eta)$. Their parameter distance is one, while $x_{\theta_k}(\lambda),x_{\theta_k'}(\lambda)\to1$ at every finite $\lambda>0$. Dominated convergence, using $0\le x^h\le1$, sends both moment vectors to $(1,\ldots,1)$ and their mutual distance to zero. This falsifies the claim that a uniform inverse Lipschitz constant exists on all of $\mathcal D$; it even excludes uniform continuity of the unrestricted inverse. Every finite $k$ still uses all original marks and legal edges; the limit is a comparison. At fixed gain, sending all $\eta_j$ together to $+\infty$ and comparing common shifts of one also sends both moment vectors to zero while their parameter distance stays $\sqrt{m-1}$. Moving compact boxes can therefore have progressively worse, though finite, conditioning constants.
@@ -476,6 +609,232 @@ Independence makes the $n$-path affinity exactly $\mathcal A_k^n$. Applying Cauc
 
 If a probability report has declared per-record total-variation error $\rho$, each of the first two prefix probabilities has bias at most $\rho$, and covariance bias is at most $3\rho$. If reported paths are also independent with this common reported law, replace $\delta_n$ by $\delta_n+\rho$ in the risk bounds. Per-path error control allowing arbitrary dependence between reports does not justify independent-path concentration. For population probability-vector reports alone, write $\Delta_k=\inf_q\operatorname{TV}(Q_\ell(k),q^{\otimes\ell})$. The two families of report balls of radius $\rho$ are disjoint when $2\rho<\Delta_k$. When $2\rho>\Delta_k$, a midpoint between the alternative and a suitable zero law belongs to both. For sufficiently small $k$, total variation attains its minimum on the closed simplex and marginal separation excludes boundary optimizers, so a midpoint also exists at $2\rho=\Delta_k$. The sharp leading radius threshold is $\epsilon c_\ell/2$. Timing errors must first meet the [duration-label decoder contract](#ou-native-stability-observation) before supplying this probability budget.
 
+### Growing records and a predeclared completion allowance {#ou-native-growing-record-budget}
+
+More completions within a path reduce sampling error in its conditional row; more independent paths supply more independent spectral marks. Fix the original orbit, full prior and an unknown true positive row $\pi$ that remains fixed as $k\downarrow0$, retaining $f,Q_\ell,P_\ell$. Predeclare integers $n=n(k)\ge1$, a common finite whole-completion length $\ell=\ell(k)\ge1$, and a test $0\le\phi_k\le1$, interpreted as the probability of rejecting zero gain. Here $B=n\ell$ counts completions. The null and alternative data laws and their errors are
+
+$$
+\mathsf N_q=q^{\otimes B},\qquad
+\mathsf P_{k,\pi}=Q_\ell(k)^{\otimes n},\qquad
+\alpha_k=\sup_{\substack{q_j>0\\\sum_jq_j=1}}\mathbb E_{\mathsf N_q}\phi_k,
+\qquad \beta_{k,\pi}=\mathbb E_{\mathsf P_{k,\pi}}(1-\phi_k).
+$$
+
+One $q$ must be shared across all paths, although it may recalibrate with $k$. The [legal weight realization of every positive row](#ou-native-zero-residual) already covers this entire composite null. The type-II error $\beta_{k,\pi}$ is distinct from the earlier expansion coefficient $\beta$. Consistency means $\alpha_k,\beta_{k,\pi}\to0$: null risk is uniform over all positive rows, while alternative power holds pointwise for every fixed true positive row. The target $k$ is a shrinking scale declared before observation, without a claim of adaptation to an unknown rate inferred from data.
+
+**Completion-budget result.** For each predeclared, pointwise finite allowance $B_0(k)$, equal-length designs with $n\ell\le B_0$ and one family of tests independent of the true weights have both errors tending to zero for every fixed $\pi$ if and only if $kB_0(k)\to\infty$. They can satisfy $n\ell/B_0\to1$. Necessity constrains every equal-length allocation; sufficiency constructs one allocation. It does not assert that every allocation with $kB\to\infty$ works. We first establish the path-count obstruction and a bound valid at every length, then prove both directions.
+
+**The exact obstruction from persistent atoms.** Put
+
+$$
+S_n=\sum_\lambda p_\lambda^n>0.
+$$
+
+On the event $\Lambda_1=\cdots=\Lambda_n=\lambda$, all records have one legal common row $q_\lambda=f(k\lambda)$, and this event has mass $p_\lambda^n$. Therefore, for every $k>0$, finite $n,\ell$ and test,
+
+$$
+\beta_{k,\pi}\ge\sum_\lambda p_\lambda^n
+\mathbb E_{q_\lambda^{\otimes B}}(1-\phi_k)
+\ge(1-\alpha_k)S_n.
+$$
+
+Each term compares with a legal null sharing one row over the entire experiment; it does not assign different null rows to different paths. Since $S_1=1$, a single path has power at most the uniform null level, however long its record. Separation of the population law $Q_\ell(k)$ from each individual product row and a uniformly valid test from one realized path are different assertions: the former concerns a mixed population, while the latter obeys this convex-mixture inequality. Any fixed prior atom of mass $p_*>0$ gives $S_n\ge p_*^n$, so a bounded path count cannot make both errors vanish.
+
+### A legal-null Hellinger bound uniform over every finite length {#ou-native-all-length-hellinger}
+
+Directly from the full mixture, we prove that finite constants $C_\pi,k_\pi>0$, depending on the fixed orbit, prior and true $\pi$, satisfy
+
+$$
+H^2(Q_\ell(k),P_\ell)\le\min\{1,C_\pi k\ell\},
+\qquad 0<k<k_\pi,\quad \ell\in\mathbb N,\quad\ell\ge1.
+$$
+
+The comparison row is the legal $q=\pi$. No fixed-length expansion remainder is assumed uniform in $\ell$. Write $Z=k\Lambda$, $s(z)=\min(z,1)$ and $D=d_m>0$. The full tail law gives fixed $T_0>1,C_p$ such that $\overline p(T)\le C_p\log T/T$ for $T\ge T_0$. Tonelli yields
+
+$$
+a_k:=\mathbb E s(Z)=\int_0^1\overline p(z/k)\,dz
+\le kT_0+C_pk\int_{kT_0}^1\frac{\log(z/k)}z\,dz
+=O(kL^2).
+$$
+
+Also, for $kT_0\le h\le1$, $\Pr(Z>h)\le C_pkL/h$. These are bounded tail integrals under the original full prior; $\mathbb E\Lambda$ remains infinite.
+
+To control mixture likelihoods, define
+
+$$
+\begin{aligned}
+W(z)&=\sum_j\pi_je^{-d_jz},\qquad \psi(z)=\log W(z),\\
+K(z,w)&=\sum_j\frac{f_j(z)f_j(w)}{\pi_j}
+=\frac{W(z+w)}{W(z)W(w)}.
+\end{aligned}
+$$
+
+Differentiation of the finite sum gives $\psi''(z)=\operatorname{Var}_{f(z)}(d)\in[0,D^2/4]$. The upper bound follows by averaging $(d-0)(D-d)\ge0$ and completing the square. Since $\psi(0)=0$, integrating twice gives
+
+$$
+0\le\log K(z,w)=\int_0^z\int_0^w\psi''(u+v)\,dv\,du
+\le C_0zw,\qquad C_0=D^2/4.
+$$
+
+Moreover, $1\le K(z,w)\le R:=1/\pi_1$, because $W(z+w)\le W(z)$ and $W(w)\ge\pi_1$. In the norm $\|a\|_\pi^2=\sum_j a_j^2/\pi_j$, bounded derivatives of the finite family and boundedness of probability rows give $\|f(z)-\pi\|_\pi\le C s(z)$. Hence
+
+$$
+0\le K(z,w)-1
+=\sum_j\frac{(f_j(z)-\pi_j)(f_j(w)-\pi_j)}{\pi_j}
+\le C s(z)s(w).
+$$
+
+Explicitly, $f_j'=f_j(\sum_i f_id_i-d_j)$, so $|f_j'|\le D$ can be integrated on $[0,1]$; for $z\ge1$ use the finite norm bound for probability rows. All constants are independent of record length.
+
+For any mixing law $\nu$ of the effective mark, let $M_\ell=\mathbb E_\nu f(Z)^{\otimes\ell}$. Expanding on the finite alphabet and using two independent analytic copies $Z,Z'$ gives the exact identity
+
+$$
+1+\chi^2(M_\ell\|P_\ell)
+=\sum_J\frac{M_\ell(J)^2}{P_\ell(J)}
+=\mathbb E_{\nu\otimes\nu}K(Z,Z')^\ell.
+$$
+
+For each finite $\ell$ the integrand is at most $R^\ell$, so the expectation exchanges are valid. The analytic copy does not refresh a mark within a path. Choose fixed $c>0$ with $c\log R\le1/2$. For $1\le\ell\le cL$, the inequality $K^\ell-1\le\ell R^{\ell-1}(K-1)$ gives
+
+$$
+\chi^2(Q_\ell(k)\|P_\ell)
+\le C\ell R^\ell a_k^2
+\le C\ell k^{3/2}L^4=o(k\ell).
+$$
+
+The ratio bound is uniform over this whole length range, since $k^{1/2}L^4\to0$.
+
+For $cL<\ell\le1/k$, set
+
+$$
+h=\min\left\{1,\sqrt{\frac{L}{2C_0\ell}}\right\},\qquad
+\rho=\Pr(Z>h),\qquad
+Q_\ell=(1-\rho)Q_{\le h}+\rho Q_{>h}.
+$$
+
+This is an exact decomposition of the original mixture. Uniformly in this range, $h/k\to\infty$, and
+
+$$
+\rho\le CkL/h
+\le C\{kL+k\sqrt{\ell L}\}=O(k\ell),\qquad
+\sup_{cL<\ell\le1/k}\rho=O(kL+\sqrt{kL})\to0.
+$$
+
+Thus the lower component has positive normalizing mass $1-\rho\ge1/2$, and $\mathbb E[Z\mid Z\le h]\le2a_k$. Omit the upper component if its mass is zero. For $z,w\le h$, we have $C_0\ell h^2\le L/2$. The exact identity and $e^x-1\le xe^x$ therefore yield
+
+$$
+\begin{aligned}
+\chi^2(Q_{\le h}\|P_\ell)
+&\le C_0\ell e^{C_0\ell h^2}
+\{\mathbb E[Z\mid Z\le h]\}^2\\
+&\le C\ell k^{3/2}L^4=o(k\ell).
+\end{aligned}
+$$
+
+Concavity of the square root makes $H^2$ convex under mixing. The coordinate inequality $(\sqrt a-\sqrt b)^2\le(a-b)^2/b$ also gives $H^2\le\chi^2/2$. Consequently,
+
+$$
+H^2(Q_\ell,P_\ell)
+\le(1-\rho)H^2(Q_{\le h},P_\ell)+\rho H^2(Q_{>h},P_\ell)
+\le\tfrac12\chi^2(Q_{\le h}\|P_\ell)+\rho
+\le Ck\ell.
+$$
+
+The entire original upper-component mass $\rho$ is accounted for. No mark is discarded, refreshed or prepared anew. Finally, for $\ell>1/k$, use $H^2\le1\le k\ell$. For sufficiently small $k$, $cL<1/k$, so these ranges cover every finite length. Take the combined constant $C_\pi\ge1$ and also use $H^2\le1$ to obtain the asserted bound.
+
+### Budget necessity and an allocation independent of the weights {#ou-native-completion-budget-proof}
+
+**A lower bound for every allocation.** Write $h_\ell=H^2(Q_\ell,P_\ell)$ for the one-path distance just bounded. Independence across paths makes the full-data affinity against the legal shared row $q=\pi$ exactly $(1-h_\ell)^n$. For any test, the simple-pair bound and the composite-null supremum give
+
+$$
+\alpha_k+\beta_{k,\pi}
+\ge1-\operatorname{TV}(Q_\ell^{\otimes n},\pi^{\otimes B})
+\ge1-\sqrt{1-(1-h_\ell)^{2n}}.
+$$
+
+If $kB\to0$, then $1-(1-h_\ell)^n\le nh_\ell\le C_\pi kB\to0$. Total variation tends to zero, and the optimal simple-pair equal-prior average error tends to $1/2$. More generally, suppose a subsequence has $kB\le M<\infty$. Choose an integer $N>\max\{1,2C_\pi M\}$. For $n\ge N$, $h_\ell\le C_\pi M/n<1/2$, and $\log(1-h_\ell)\ge-2h_\ell$. The displayed risk bound is therefore at least $1-\sqrt{1-e^{-4C_\pi M}}>0$. For $n<N$, the collision bound gives $\alpha_k+\beta_{k,\pi}\ge S_n\ge p_*^N>0$. This covers every allocation, even if the test knows the true row. Consistency thus requires $kB\to\infty$, and $B\le B_0$ also requires $kB_0\to\infty$.
+
+**Finite conditional concentration.** Given $n,\ell,u>0$, put
+
+$$
+Y_i=\frac1\ell\sum_{r=1}^{\ell}\mathbf1_{\{\tau_{ir}=t_1\}},\qquad
+\phi=\mathbf1_{\{\max_iY_i-\min_iY_i>2u\}},\qquad
+e_{n,\ell,u}=2n e^{-2\ell u^2}.
+$$
+
+Equality is assigned to acceptance. Given any complete mark vector, each $Y_i$ averages $\ell$ conditionally IID Bernoulli variables. The [proved moment-generating-function bound](#ou-native-stability-errors) applies to each mean $f_1(k\Lambda_i)$, giving, at every mark vector,
+
+$$
+\Pr\!\left(\max_i|Y_i-f_1(k\Lambda_i)|>u\mid\Lambda_1,\ldots,\Lambda_n\right)
+\le e_{n,\ell,u}.
+$$
+
+This bound is uniform over all finite marks and remains unchanged after averaging. Under the null all means coincide, so $\alpha\le e_{n,\ell,u}$ uniformly over every positive $q$. Put $r_a(k)=\overline p(a/k)$. The function $f_1$ is strictly increasing, since $f_1'(z)=f_1(z)\sum_j f_j(z)d_j>0$. If $\delta_\pi:=f_1(2)-f_1(1)>4u$, a path with $k\Lambda_i\le1$ and a path with $k\Lambda_i>2$ force rejection on the concentration event. Independent preparations give the finite power bound
+
+$$
+\beta_{k,\pi}\le e_{n,\ell,u}+(1-r_2(k))^n+r_1(k)^n.
+$$
+
+The two mark groups are events under the full prior used to bound power. They impose no selective preparation, observation or retention.
+
+**Rounding, budget use and limits.** If $M(k):=kB_0(k)\to\infty$, predeclare for sufficiently small $k$
+
+$$
+\ell=\left\lceil L\sqrt M\right\rceil,\qquad
+n=\left\lfloor B_0/\ell\right\rfloor,\qquad
+u=\sqrt{\frac{\log(2n/k)}{2\ell}}.
+$$
+
+These quantities use the target $k$, allowance and actual duration labels, without the true row, null row or realized marks. Since $L\sqrt M\to\infty$ and $B_0/\ell\sim\sqrt M/(kL)\to\infty$, eventually $n\ge2$, and
+
+$$
+\begin{aligned}
+\ell&\sim L\sqrt M,\qquad n\sim\frac{\sqrt M}{kL},\\
+0\le B_0-n\ell&<\ell,\qquad \frac{n\ell}{B_0}\to1,\\
+\log n&=L+\tfrac12\log M-\log L+o(1),\qquad
+u^2=O\!\left(\frac{L+\log M}{L\sqrt M}\right)\to0.
+\end{aligned}
+$$
+
+The last limit follows from $M^{-1/2}\to0$ and $\log M/\sqrt M\to0$, with no extra restriction on allowance growth. The concentration term is exactly $e_{n,\ell,u}=k$. For each fixed $a>0$, the full tail gives $r_a(k)\sim(A/a)kL$, so $nr_2(k)\sim(A/2)\sqrt M\to\infty$ and $r_1(k)\to0$. For every fixed positive $\pi$, $\delta_\pi>0$, so the strict power condition eventually holds and
+
+$$
+\alpha_k\le k\to0,\qquad
+\beta_{k,\pi}\le k+e^{-nr_2(k)}+r_1(k)^n\to0.
+$$
+
+This proves the budget equivalence. The original fixed-$\ell\ge2$ result still requires $Bk^2L^2\to\infty$; allowing growing lengths changes the existence threshold to $kB_0\to\infty$. For example, with $B_0=(\log L)^2/k$, this design has $\ell\sim L\log L$ and $n\sim\log L/(kL)$, whereas $B_0k^2L^2\to0$. At that same allowance every fixed-length design becomes indistinguishable from a legal simple comparator.
+
+### Length boundaries for a fixed number of paths {#ou-native-fixed-path-collisions}
+
+The collision bound shows that spending arbitrarily many completions on a fixed number of paths cannot give consistency. At what lengths is its floor attained? Fix $n$ and the true positive $\pi$. If $\ell k^2\to\infty$, use the same range test with $u=k(\ell k^2)^{-1/4}$. Then $u/k\to0$ and $\ell u^2=\sqrt{\ell k^2}\to\infty$, so the uniform null level vanishes. For each fixed finite mark vector whose entries are not all equal, the finite family's derivative at zero gives
+
+$$
+\max_i f_1(k\lambda_i)-\min_i f_1(k\lambda_i)
+=kv_1(\max_i\lambda_i-\min_i\lambda_i)+o(k),\qquad
+v_1=\pi_1\bar d>0.
+$$
+
+Its conditional power therefore tends to one. An all-equal vector gives a legal null row, so its conditional rejection probability is at most $e_{n,\ell,u}\to0$. These conditional probabilities lie in $[0,1]$. Dominated convergence under the full countable prior $p^{\otimes n}$ gives $\beta_{k,\pi}\to S_n$. No global minimum spacing of zero ordinates or finite spectral moment is required; for $n=1$ this correctly returns $S_1=1$.
+
+The same likelihood kernel gives a short complete proof at the other boundary. For a fixed mark vector $\boldsymbol\lambda$, let $\mathcal L_{k,\boldsymbol\lambda}$ be the conditional full-record likelihood ratio against the legal null $\pi^{\otimes B}$. Then
+
+$$
+\mathbb E_{\pi^{\otimes B}}\mathcal L_{k,\boldsymbol\lambda}^2
+=\prod_{i=1}^n K(k\lambda_i,k\lambda_i)^\ell
+\le\exp\!\left(C_0\ell k^2\sum_i\lambda_i^2\right).
+$$
+
+If $\ell k^2\to0$, this second moment tends to one for every fixed vector. The inequality $\operatorname{TV}\le\sqrt{\mathbb E\mathcal L^2-1}/2$ gives conditional total variation tending to zero. The total variation of the mixture is at most the average conditional total variation. Dominated convergence under $p^{\otimes n}$, with bound one, gives $\operatorname{TV}(\mathsf P_{k,\pi},\pi^{\otimes B})\to0$. If instead $\ell k^2\le M<\infty$, Cauchy-Schwarz gives, for every fixed vector,
+
+$$
+\mathbb E[\phi_k\mid\boldsymbol\lambda]
+\le\exp\!\left(\tfrac12 C_0M\sum_i\lambda_i^2\right)\sqrt{\alpha_k}\to0
+\quad\text{when }\alpha_k\to0.
+$$
+
+A randomized test also satisfies $\mathbb E_{\pi^{\otimes B}}\phi_k^2\le\mathbb E_{\pi^{\otimes B}}\phi_k\le\alpha_k$. Conditional power is still bounded by one. Averaging over the full mixture therefore gives power tending to zero, or $\beta_{k,\pi}\to1$. This is one-way contiguity to that legal null for fixed $n$ and bounded $\ell k^2$; no fixed-level risk curve at a positive critical scale is evaluated. The nontrivial vanishing-level power allowed by the collision floor is attained when $\ell k^2\to\infty$.
+
 ### Failure of a uniform joint inverse even between positive gains {#ou-native-zero-inverse}
 
 The comparison need not place a parameter outside the positive domain. Keep the true $\eta_j=\log(\pi_j/\pi_1)$, define $\eta_j^0(k)=\log(\mu_{k,j}/\mu_{k,1})$, and compare
@@ -509,10 +868,25 @@ $$
 =\frac{Q_\ell(k)(J)}{\prod_{h=1}^{\ell}c_{j_h}}.
 $$
 
-Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given a class word, sequential uniform choices among that class's addresses at the actual current state define a parameter-independent reconstruction kernel. Conversely, an address word determines its class word. Summing over these finite fibers gives exact equality of all the displayed distances, and therefore of their weight profiles. [Complete rays and exact jump times](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) are functions of the address record and recover its duration word, so retain the same distances. Sparse endpoint readouts, hidden completions or unspecified noisy decoding can lose the signal.
+Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given a class word, sequential uniform choices among that class's addresses at the actual current state define a parameter-independent reconstruction kernel. Conversely, an address word determines its class word. Summing over these finite fibers gives exact equality of all the displayed distances, and therefore of their weight profiles. This is an exact identity for every finite $\ell$, so it applies at every predeclared $\ell(k)$ and to products of $n$ paths. Conditionally averaging any full-address test through this kernel gives a duration-word test with the same risks. Thus the budget lower bound constrains all original records, while the upper test reads durations directly from those records. [Complete rays and exact jump times](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) are functions of the address record and recover its duration word, retaining the same distances and risks. Sparse endpoint readouts, hidden completions or unspecified noisy decoding can lose the signal.
 
 The main formulas always start from an ordinary instruction epoch and stop after a fixed number of completions. For comparison with the [existing stationary/Palm preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations), write $m_t(z)=\sum_jt_jf_j(z)$ and $\bar m_k=\mathbb E_pm_t(k\Lambda)$. The stationary suspension with epoch Palm mark law $p$ has random-time mark law $p_\lambda m_t(k\lambda)/\bar m_k$. Starting instead from a mixture of stationary time components with mark law $p$ and pooling events gives epoch mark law proportional to $p_\lambda/m_t(k\lambda)$. The instruction containing a time cut is additionally length biased and has hidden age; its residual is not a whole $t_j$. These mean-duration tilts and initial residuals require their own likelihoods rather than the ordinary-epoch coefficients above.
 
-At exact zero gain, the full duration row still identifies weight ratios, while the prefix summary retains the earlier sum ambiguity for $m\ge3$. For constant duration $m=1$, $v=R_\ell=0$ and gain is invisible at every length. On a nonexceptional orbit, positive weights and the full prior give strictly positive coefficients at every fixed $\ell\ge2$. The results fix the orbit, prior, true interior weights and finite $\ell$; they do not concern record lengths growing with $k$. Nor is detection uniform over all positive weights. Let $\pi_1\uparrow1$. Since $f_1(z)\ge\pi_1$, at every gain the probability of an all-shortest record is at least $\pi_1^\ell\to1$. All these laws approach the same point mass, although every finite parameter retains every legal address. Zero or infinite weights, an altered or unknown prior, mark refresh and selective retention do not meet this experiment's premises.
+At exact zero gain, the full duration row still identifies weight ratios, while the prefix summary retains the earlier sum ambiguity for $m\ge3$. For $\ell=1$, $q=\mu_k$ exactly matches any number $n$ of paths. For constant duration $m=1$, $v=R_\ell=0$ and gain is invisible at every length. On a nonexceptional orbit, positive weights and the full prior give strictly positive coefficients at every fixed $\ell\ge2$. Those expansions and profiled asymptotics fix $\ell$; the growing-length budget result uses its separately proved all-length bound, without replacing their remainders. At every finite $n,\ell$ the duration-word alphabet is finite, and every word has strictly positive probability under every positive null row and the alternative. A universally error-free finite certificate remains impossible.
+
+Alternative power cannot be uniform over all positive weights. For any pointwise finite $B(k)$, take legal positive rows $\pi(k)$ with $B(k)(1-\pi_1(k))\to0$, retaining positivity of the other coordinates. Since $f_1(z)\ge\pi_1$, both the alternative and the legal common null $q=\pi$ give the all-shortest word across all $B$ completions probability at least $\pi_1^B$. Hence
+
+$$
+\operatorname{TV}(\mathsf P_{k,\pi(k)},\pi(k)^{\otimes B})
+\le1-\pi_1(k)^B\le B(1-\pi_1(k))\to0.
+$$
+
+The reconstruction kernel transfers this obstruction to the full original records. Every finite parameter retains every legal address, and the obstruction does not contradict the pointwise budget result for fixed true weights. For every design the actual accumulated literal duration also satisfies pathwise
+
+$$
+t_1B\le\sum_{i=1}^n\sum_{r=1}^{\ell}\tau_{ir}\le t_mB.
+$$
+
+Thus, on this fixed orbit and in these units, completion cost and accumulated raw duration differ by fixed factors. This is not wall-clock time for parallel paths, and assigns no preparation or instrument cost. Zero or infinite weights, an altered or unknown prior, mark refresh and selective retention do not meet this experiment's premises. The budget theorem concerns predeclared common whole-completion lengths; it asserts no optimality for unequal lengths, adaptive allocation or data-dependent stopping. Optimal constants, risk curves at positive critical scales and actual instrument error budgets remain undetermined.
 
 These results use the original kernel and full spectral probability law. Classical RH supplies the zeros' critical-line positions; static Omega, Hopf or Gram identities do not supply sampling, persistence or physical gain. A domain-, connection- and clock-preserving identification from the minimal arc body to these paths, and physical preparation and calibration, still need their own arguments or observations. The written asymptotics and risk bounds here are neither full unification nor a numerical conditioning certificate.

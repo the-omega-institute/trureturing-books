@@ -103,71 +103,11 @@ $$
 
 见[原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md#ou-fiber-intergate-checkpoints-details)。
 
-## 两个四分之一转角分配的精确有限间隙临界点 {#ou-fiber-quarter-turn-threshold}
+- <a id="ou-fiber-quarter-turn-threshold"></a> [两个四分之一转角分配的精确有限间隙临界点](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
+- <a id="ou-fiber-quarter-turn-reduction"></a> [约化平面盒距](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
+- <a id="ou-fiber-quarter-turn-loss"></a> [测地线上界何时开始失效](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
 
-`ARGUED` 比较以恒等与绕 $i$ 半转为球心、半径分别为 $\alpha-t$ 和 $\pi-\alpha-t$ 的两个转角球。每个候选旋子在共同正交实验室标架下报告两条横向单位探针 $Rp,Rq$。当 $\alpha=\pi/4$ 或 $3\pi/4$ 时，最佳清洁盒距恰在 $0<t\le t_*$ 取得测地线上界 $2\sin t$。临界点是下式在 $(0,\pi/4)$ 的唯一解。
-
-$$
-\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1,\qquad t_*=0.5400195394\ldots.
-$$
-
-两对轴向测地线见证给出上界。取等要求每处接触至少有一个饱和的实验室坐标。两条探针不平行时，只有一个坐标饱和的接触允许用横向扰动降低盒距。两条探针平行时，可在单个读数的不同子午线中选取避开各坐标轴的报告差。因此只有两条正交探针的接触切向都对准实验室坐标轴，才可能取等。在 $\alpha=\pi/4$，可取探针 $j,k$，把实验室横向坐标轴绕 $i$ 转 $\pi/4$。左乘半转交换两球，得到 $3\pi/4$ 的结论。[饱和坐标与扰动](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
-
-### 约化平面盒距 {#ou-fiber-quarter-turn-reduction}
-
-把旋子提升写成 $a+bi+xj+yk$，两个复坐标记为 $w=a+\mathrm{i}b$ 与 $v=x+\mathrm{i}y$。旋转的平面块是 $z\mapsto w^2z+v^2\bar z$。令 $\ell=\alpha-t$、$A=\cos(\ell/2)$、$B=\sin((\alpha+t)/2)$、$\beta=B^2$、$m=\sqrt2\sin t$。选择满足 $a_1\ge A$、$b_2\ge B$ 的提升。用绕 $j$ 的半转共同共轭会交换两条实验室平面坐标轴，允许改号。再改第二个提升的符号，即可取 $a_2\ge0$。
-
-令 $P_r=\operatorname{Re}w_r^2$、$Q_r=\operatorname{Im}w_r^2$、$S_r=|v_r|^2$，并记 $p=P_1-P_2$、$q=|Q_2-Q_1|$、$s=|S_2-S_1|$。平面报告差的四个分量按两条对角线分组，得到最大值 $|\operatorname{Re} c|+|\operatorname{Re} d|$ 与 $|\operatorname{Im} c|+|\operatorname{Im} d|$。这里 $c,d$ 是旋转后的 $w^2,v^2$ 差。取这两个最大值的平均可得，平面盒范数乘以 $\sqrt2$ 至少是 $\max(p,q)+s/\sqrt2$。同时有
-
-$$
-p=m+S_1+S_2+2(a_1^2-A^2+b_2^2-\beta).
-$$
-
-仅 $w^2$ 差的最大坐标就有 $(p+q)/\sqrt2$。因此盒距若严格低于 $2\sin t$，必有 $q<m\le p$。固定 $w_1,w_2$，可选横向相位使 $v^2$ 差沿任意方向取最小半径 $s$。当 $p\ge q$ 时，缩放后的平面范数最小值为 $p+g(s,q)$，其中
-
-$$
-g(s,q)=
-\begin{cases}
-q,&s\le\sqrt2q,\\
-\sqrt{s^2-q^2},&s\ge\sqrt2q .
-\end{cases}
-$$
-
-半径落在较小分量最大值的余量内时，把它分给该分量。半径较大时，在半径 $s$ 的圆上平衡两个最大值。所得范数随 $s$ 弱增。
-
-令 $h=\sin\ell=1-2\beta$、$K=\cos\ell=h+m$、$k=1+1/\sqrt2$。对 $Y=b_2^2\ge\beta$，写 $S_Y(a)=1-Y-a^2$，并用下式定义正侧平衡根 $a_+(Y)$。
-
-$$
-2\sqrt Y\,a_+(Y)-h=\frac{S_Y(a_+(Y))}{\sqrt2}.
-$$
-
-当 $Y=\beta$，根在 $(0,\sqrt{1-\beta})$ 内。测地线对和平衡点分别给出缩放后的平面值 $2m$ 和 $m+kS_\beta(a_+(\beta))$，记其较小值为 $L$。
-
-若有一对旋子的值严格低于 $L$，取对角线最大值平均的下界给出 $kS_2+2(Y-\beta)<kS_\beta(a_+(\beta))$，所以
-
-$$
-a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).
-$$
-
-因为 $a_+(\beta)/B\ge h/(2\beta)\ge\tan(\ell/2)$，且 $\sqrt2-1\ge\tan(\ell/2)$，可得 $a_2/\sqrt Y\ge\tan(\ell/2)$。把第一提升换成轴向测地线上转角为 $\ell$ 的提升，在固定 $Y$ 下增大 $a_2$ 以保持 $Q_2-Q_1$。由 $p+q<L\le2m$，新的 $Q_2$ 至多为 $h+q<K-2(Y-\beta)$。这一步可行，因为 $2\sqrt{Y(1-Y)}+2Y$ 在 $[\beta,1]$ 上凹，且两端值都至少为 $K+2\beta=1+m$。
-
-当 $\ell>0$，用固定 $A$ 的平方根差估计，$Q_1$ 至少增加 $S_1\cot(\ell/2)$。因而 $a_2^2$ 至少增加 $S_1$，使 $p$ 与 $s$ 都弱减。当 $\ell=0$，第一球已只含恒等。因此若平面值能严格低于 $L$，第一提升在轴向测地线上时也能做到。
-
-### 测地线上界何时开始失效 {#ou-fiber-quarter-turn-loss}
-
-第一提升固定后，可能低于 $L$ 的缩放平面目标是 $K+2Y-1+S_Y(a)+g(S_Y(a),|2\sqrt Y\,a-h|)$。当 $Y\ge A^2$，首项 $K+2Y-1$ 已至少为 $2K\ge2m$。当 $Y\in[\beta,A^2]$，在 $a\in[0,\sqrt{1-Y}]$ 中的平衡区是区间。由两个非负凹函数 $S_Y(a)\pm(2\sqrt Y\,a-h)$ 的几何平均知，目标在平衡区上凹。区间外各段也凹，因此只需比较 $a$ 的两个端点和平衡点。
-
-当 $a=0$，目标至少为 $K+2Y-1+k(1-Y)$，随 $Y$ 增大且在 $\beta$ 已大于 $L$。当 $a=\sqrt{1-Y}$，目标为 $K+2Y-1+2\sqrt{Y(1-Y)}-h$，对 $Y$ 凹且两端值都至少为 $2m$。各平衡点中，最大根 $a_+(Y)$ 的 $S_Y$ 最小。由平衡方程知 $a_+(Y)$ 随 $Y$ 减小，故 $S_Y(a_+(Y))$ 在内部的导数至少为 $-1$。因而平衡值 $K+2Y-1+kS_Y(a_+(Y))$ 随 $Y$ 增大，在 $\beta$ 取最小值。对准切向的标架中，平面距离最小值即为 $L/\sqrt2$。
-
-令 $\gamma=1/k=2-\sqrt2$、$C^2=1-\beta$、$a_+=a_+(\beta)$。当 $C^2>\gamma m$ 时，在 $a=\sqrt{C^2-\gamma m}$ 比较平衡方程两侧可得，$S_\beta(a_+)<\gamma m$ 等价于
-
-$$
-2B\sqrt{C^2-\gamma m}<K-\gamma m .
-$$
-
-平方后利用 $K=h+m$，化为 $4\beta-2K+\gamma m>0$，即 $\sqrt2\cos t-(\sqrt2-1)\sin t<1$。当 $C^2\le\gamma m$ 时，由 $a_+>0$ 直接得到 $S_\beta(a_+)<\gamma m$。三角式严格下降，并在 $\pi/6$ 与 $\arctan(2/3)$ 之间穿过一。当 $t\le t_*$，有 $C^2>\gamma m$，故平面盒距最小值等于 $2\sin t$。
-
-当 $t>t_*$，由于两个球随 $t$ 增大而缩小，平面距离不会减小，故它至少为 $2\sin t_*>1$。平衡见证的第一旋子在轴向测地线上，第二旋子取 $a=a_+$、$b=B$、$v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$。轴向读数差的绝对值至多为一。因此切向对准标架对每个间隙的完整盒距都是 $L/\sqrt2$。当 $t>t_*$，此标架严格低于测地线上界。盒距关于探针与正交标架连续，设计空间紧，故最佳设计的盒距也严格较小。
+当 $\alpha=t=\pi/4$ 时，第一球只有恒等，$\beta=1/2$、$h=0$、$m=1$。于是平衡根满足 $2a_+=1/2-a_+^2$，代入得对准标架的精确盒距为 $(2+\sqrt2)(\sqrt3-1)/2$。在 $t$ 从 $\pi/4$ 下降时，第二球包含这个角隙的最优见证，第一球仍含恒等，故该数值也是同一标架上的上界。[单点端点的另一种计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298479126)
 
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
@@ -276,6 +216,119 @@ $$
 ### 实旋子射线上的标定 {#ou-fiber-real-spinor-ray-calibration}
 
 [实旋子射线的三轴标定与复算](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration)。
+
+### 增设有理右旋子后的纤维覆盖 {#ou-fiber-rational-right-rotor}
+
+`MODEL` 上面的四个相位限定了逐点保持霍普夫读数的原生门词。设想另给制备装置两个生成元，分别右乘 $c=(3+4i)/5$ 和 $c^{-1}=(3-4i)/5$。这里的步数只计这两个新增操作，64 个原生地址仍由前面的门词规则描述。
+
+`ARGUED` 写 $h_i(q)=qi\bar q$。因 $c\bar c=1$ 且 $ci=ic$，有 $h_i(qc)=qci\bar c\bar q=h_i(q)$。逆元也如此，故由这两个新增操作组成的词在每个前缀都保留读数。写 $q=z_1+jz_2$，$z_1,z_2\in\mathbb{C}_i$，右乘 $c$ 就是给两个复分量同时乘 $c$。令 $\theta=\arctan(4/3)$ 为弧度角，$\xi=\theta/(2\pi)$ 为以整周计的转角。若 $\xi$ 有理，$c$ 就是单位根，$c+c^{-1}=6/5$ 便是有理代数整数，必为整数，矛盾。
+
+取 $\xi$ 的相邻连分数收敛分数 $p/n$、$p'/m$，$n>m>0$。误差 $e=n\xi-p$、$e'=m\xi-p'$ 异号，行列式恒等式给出 $n|e'|+m|e|=1$。在 $0,\ldots,n-1$ 中按 $j\mapsto j+\operatorname{sgn}(e')m\bmod n$ 行进。因 $n,m$ 互素，恰好走遍这 $n$ 个索引。相位 $j\xi\bmod 1$ 每次向前走 $|e'|$，索引回绕时多走 $|e|$。恰有 $m$ 次回绕，步长之和为一整周，所以这就是圆周顺序，最大间隙为 $|e'|+|e|$ 周。
+
+令 $F_N=\{c^j:|j|\le N\}$。取 $N=\lfloor n/2\rfloor$，平移上述索引便可把这 $n$ 点纳入 $F_N$。每个间隙的中点离两侧相位最远。取最大间隙的一半并换算成弧度，覆盖半径满足
+
+$$
+\delta_N\le\pi(|e'|+|e|)<2\pi/n.
+$$
+
+末一界用了 $|e'|<1/n$ 和 $|e|<1/n$。收敛分母无界，故对任意单位旋子 $q$，整数次幂轨道 $\{qc^j:j\in\mathbb{Z}\}$ 在 $qU(1)_i$ 上稠密。用 $\theta$ 等于八分之一周加 $\arctan(1/7)$，以反正切交错级数和 Machin 恒等式夹出 $0.14758361765043327417<\xi<0.14758361765043327418$。该区间给出相邻收敛分数 $2043/13843$、$6526/44219$，代入半间隙公式得到 $N=22109$ 时 $\delta_N<9.504\times10^{-5}$ 弧度。
+
+### 配对高斯核的误差与奇模符号 {#ou-fiber-rational-rotor-paired-gaussian}
+
+`MODEL` 在十九站零移位的共同标架端点高斯模型中，固定一个由制备端外部给定的复增益 $K$，写 $s=|K|$、$D>s$、$x,y\in\mathbb{C}^2$ 和 $v=x^*y$。左、右端分别转过 $\alpha,\beta$ 时，$v$ 乘上 $e^{i(\beta-\alpha)}$，旋转核为
+
+$$
+\exp[-D(\|x\|^2+\|y\|^2)+2\Re(Kve^{i(\beta-\alpha)})].
+$$
+
+以均匀角概率为基准，泊松密度为 $P_z(\gamma)=(1-|z|^2)/|e^{i\gamma}-z|^2$。取 $M=32>s$，令 $a=\bar K/M$，$b=\sqrt{s/M}(1+\bar K/s)/2$，在 $s=0$ 时置 $b=0$。右端角密度为 $(P_a(2\gamma)+P_b(\gamma))/2$，左端把同一公式用于 $\bar K$。给定 $K$ 后独立抽取两角。将原核与在同一标架交换端点后的核等权平均。固定 $x,y$ 写交换项时，把 $(K,\alpha,\beta)$ 换成 $(\bar K,\beta,\alpha)$。记连续配对核为 $G$，两角各自先舍入到 $F_N$ 最近相位时记为 $G_N$。并列最近点在两端各自等概率选取，使舍入律与角度取反相容。
+
+`ARGUED` 在同一对原始角上比较两核，相对角的圆周距离至多 $2\delta_N$。指数由 $D>s$ 和 $2|v|\le\|x\|^2+\|y\|^2$ 保证非正，故旋转核对相对角的导数绝对值至多 $2s|v|$。对抽取及交换取平均可得
+
+$$
+\sup_{\|x\|,\|y\|\le L}|G_N(x,y)-G(x,y)|\le 4sL^2\delta_N .
+$$
+
+十九站模型的增益界 $s<26.286$ 给出 $L=1$、$N=22109$ 时的核误差小于 $0.01$。若把配对核对单位质量的正背景测度积分，此匀界仍成立。对支撑于单位球、按勒贝格测度积分的反射测试 $f$，把核误差乘以 $\|f\|_1^2$ 即得二次型误差。实四维单位球的体积小于 $5$，故误差小于 $0.05\|f\|_2^2$（$f\ne0$）。
+
+`MODEL` 也可按弧长权重在相邻两个轨道相位之间随机取整。对间隙内的输入角 $\gamma$，取相邻端点的实数提升 $\ell<\gamma<r$，跨过切口时将端点平移一整周。令 $a_\gamma=\gamma-\ell$、$b_\gamma=r-\gamma$，以概率 $b_\gamma/(a_\gamma+b_\gamma)$ 取 $\ell$，以概率 $a_\gamma/(a_\gamma+b_\gamma)$ 取 $r$，再将输出按整周取模。网格点确定取自身。给定原始两角，两端独立取整，所得配对核记为 $G_N^{\mathrm{cen}}$。数值界采用十九站精度证书给出的 $D-s>0.6723$。对消去变量极小化全精度二次型，将全精度的特征值下界传给端点 Schur 补，因为全向量的范数不小于端点向量的范数。端点 Schur 补的最小特征值为 $D-s$。
+
+`ARGUED` 在同一提升上，带符号误差 $E_\gamma$ 取值 $-a_\gamma,b_\gamma$，条件均值为零，条件方差为 $V_\gamma=a_\gamma b_\gamma\le\delta_N^2$，因为间隙长度至多为 $2\delta_N$。网格点处 $V_\gamma=0$。因两端条件独立，相对角误差 $E=E_\beta-E_\alpha$ 的条件均值为零，方差满足
+
+$$
+\operatorname{Var}(E\mid\alpha,\beta)=V_\alpha+V_\beta\le 2\delta_N^2.
+$$
+
+对实值 $2\pi$ 周期的 $C^2$ 相对角函数 $g$ 用泰勒公式，线性项的条件期望为零。条件平均误差的绝对值至多为 $\tfrac12(V_\alpha+V_\beta)\|g''\|_\infty\le\delta_N^2\|g''\|_\infty$。
+
+令 $A=\|x\|^2+\|y\|^2$、$d=2s|v|$。两种取向下的旋转核都可经移相或反向写成 $F(t)=e^{-DA+d\cos t}$。取 $w=d(1-\cos t)$，直接求导得
+
+$$
+F''(t)=d e^{-DA+d-w}\bigl[w+(w-1)\cos t\bigr].
+$$
+
+当 $0\le w\le1$ 时，方括号在 $[2w-1,1]$ 内，故其绝对值至多为 $1\le e^w$。当 $w\ge1$ 时，它在 $[1,2w-1]$ 内，且 $2w-1\le1+w+w^2/2\le e^w$。故 $\|F''\|_\infty=d e^{-DA+d}$，等号在 $t=0$ 取得。再用 $d\le sA$，对角度及两种取向取平均，得到
+
+$$
+\begin{aligned}
+|G_N^{\mathrm{cen}}(x,y)-G(x,y)|&\le \delta_N^2 d e^{-DA+d}\\
+&\le \delta_N^2 s A e^{-(D-s)A}.
+\end{aligned}
+$$
+
+在 $\|x\|,\|y\|\le L$ 上，末式在 $A_*=\min\{2L^2,1/(D-s)\}$ 处取最大值，且同时受 $2sL^2\delta_N^2$ 与 $s\delta_N^2/[\mathrm{e}(D-s)]$ 控制。将 $s<26.286$、$D-s>0.6723$ 和 $\delta_N<9.504\times10^{-5}$ 代入后一界，得到单位球上的核误差小于 $1.300\times10^{-7}$（$N=22109$）。区间消元采用固定的十九站矩阵，在每个时钟的 32 个等距节点检验精度下界，再用钟相位移动的算子范数外推到全相位环面。[十九站矩阵](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+`ARGUED` 连续配对核在此制备下给出非负二次型。记右端角矩为 $\mu_k=\mathbb E e^{ik\beta}$。左右律互为角度取反，独立抽取使相对角矩等于 $\mu_k^2$。当 $s>0$ 时，令 $t=(1+\Re K/s)/2$，则 $b^2=at$。展开泊松密度的几何级数，得 $\mu_{2j}=a^j(1+t^j)/2$（$j\ge1$）、$\mu_{2j+1}=ba^jt^j/2$（$j\ge0$）。于是 $K^k\mu_k^2=s^k|\mu_k|^2$（$k>0$）。展开高斯核的交叉指数，$v^m\bar v^n$ 的系数为 $s^{m+n}|\mu_{m-n}|^2/(m!n!)$，其中 $\mu_0=1$。乘上两端高斯因子后，每项都是映射 $x\mapsto e^{-D\|x\|^2}x^{\otimes m}\otimes\bar x^{\otimes n}$ 的 Gram 核乘以非负系数。级数在有界端点球上一致绝对收敛。$K=0$ 时只剩两端高斯因子的乘积。
+
+`ARGUED` 在固定的负实增益 $K=-s<0$，交换律 $L_K=R_{\bar K}$ 使独立抽取的左右角律相同。记共同角律的第 $k$ 矩为 $\nu_k$，相对角矩就是 $|\nu_k|^2$。把端点限制在第一复坐标轴上平方半径为 $u>0$ 的圆，配对核在两端角差上的第 $k$ 个傅里叶系数（$k>0$）为
+
+$$
+(-1)^k e^{-2Du}|\nu_k|^2
+\sum_{h\ge0}\frac{(su)^{2h+k}}{h!(h+k)!}.
+$$
+
+这是把两个共轭交叉指数展开并保留幂差 $k$ 所得。奇矩非零时，相应角模的环上二次型严格为负。先用有限个点质量的加权和逼近环上测试，再把每个点质量换成积分为一的光滑小支撑函数，保留原权重。取足够细的分点和足够小的支撑，核的连续性保证严格负号传给有界紧支撑的体积测试。
+
+连续泊松律在 $K=-s$ 时有 $b=0$，所有奇矩都为零。若共同角律支撑在有限的 $F_N$ 上，设其支撑点和质量为 $z_\ell,w_\ell$，共有 $J$ 点。$c$ 的非零整数次幂不可能等于 $-1$，故 $z_\ell^2$ 两两相异。前 $J$ 个奇矩是以 $z_\ell^2$ 为节点的 Vandermonde 矩阵乘向量 $(w_\ell z_\ell)_\ell$。矩阵可逆且该向量非零，因此某个奇 $k\le 2J-1\le 4N+1$ 给出严格负号。角度取反交换两侧距离，因此中心化取整与取反相容，两端仍是 $F_N$ 上的独立抽取，奇模障碍依然成立。这一障碍针对固定增益和指定交换下的独立抽取。要判定背景混合后的符号，还需用指定权重积分。
+
+`ARGUED` 误差虽小，配对核的精确正性仍取决于每个角模。固定背景和非零增益 $K=se^{i\phi}$，令 $\Pi$ 为前向角对 $(\alpha,\beta)$ 的联合概率律，允许两角相关，但同一个律用于所有端点和测试。记 $t=\phi+\beta-\alpha\bmod 2\pi$。在共同标架内，交换分支共轭增益并对调角对，故 $t$ 变为 $-t$。等权平均得到对称相位律 $\mu$，其傅里叶系数为
+
+$$
+a_k=\int e^{ikt}\,d\mu(t)=\mathbb E_\Pi\cos\bigl(k(\phi+\beta-\alpha)\bigr),\qquad a_{-k}=a_k,\quad a_0=1.
+$$
+
+在平方半径为 $u>0$ 的圆上，先前的交叉指数展开给出环系数 $e^{-2Du}a_k\sum_{h\ge0}(su)^{2h+k}/[h!(h+k)!]$（$k>0$）。乘子严格为正，故若 $a_k<0$，相应环测试为负，并可如上转为任意正半径端点球内的体积测试。若所有 $a_k\ge0$，张量 Gram 展开中 $v^m\bar v^n$ 的权重 $s^{m+n}a_{m-n}/(m!n!)$ 均非负，故逐背景精确反射正性等价于各模非负。
+
+对任一相位 $q$，$\frac1N\sum_{k=1}^N a_k e^{-ikq}$ 趋于 $\mu(\{q\})$。这是因为积分内的有限几何和平均在 $t=q$ 时为 $1$，其余处趋于 $0$，且模至多为 $1$，可用支配收敛。若 $a_k$ 最终非负，平均 $|a_k|$ 与平均 $a_k$ 的极限同为 $\mu(\{0\})$。三角不等式遂给出 $\mu(\{q\})\le\mu(\{0\})$。因此只要有原子，正性就要求零相位有原子。对有原子而零处无质量的律，严格负模有无穷多个。
+
+对固定的可数准许角对集（交换分支允许对调后的角对），配对律必有原子。由于零相位在取反下不动，其质量等于 $\Pi\{\beta-\alpha=-\phi\bmod 2\pi\}$。若可自由选择，则把全部概率放在任一匹配角对上便有 $a_k=1$，所以存在匹配对当且仅当存在正制备。指定律仍须检查各模。例如零相位质量为 $\epsilon$、其余在 $\pi$ 时，$a_1=2\epsilon-1$。每个角对只固定一条匹配射线，故匹配射线至多可数。
+
+若两端都允许 $S=\{j\theta+\ell\pi/2\bmod 2\pi:j\in\mathbb Z,\ 0\le\ell<4\}$，因 $S-S=S$，匹配恰要求 $K/s\in\langle c,i\rangle$。加入原生半转后，负实增益可选 $(0,\pi)$。
+
+若所有质量与零相位的圆周距离至少为 $\Delta\in(0,\pi]$，由几何求和，Fejér 核 $N^{-1}|\sum_{j=0}^{N-1}e^{ijt}|^2$ 在支撑上至多为 $1/[N\sin^2(\Delta/2)]$。取 $N=\lfloor\csc^2(\Delta/2)\rfloor+1$，其积分小于常数项 $1$。因其余弦系数在 $1\le k<N$ 时为正，故首个严格负模满足 $k_{\min}\le N-1$。精确的统一上界由正弦加权的 Fejér 和给出。令 $n=\lfloor\pi/\Delta\rfloor+1$、$\rho=\pi/n$、$b_j=\sin(j\rho)$（$1\le j<n$，其余为零），定义
+
+$$
+Q(t)=\left|\sum_{j=1}^{n-1} b_j e^{ijt}\right|^2,\qquad H(t)=(\cos t-\cos\Delta)Q(t).
+$$
+
+$Q$ 的复傅里叶系数为 $R_k=\sum_j b_jb_{j+k}\ge0$。由正弦递推，$(\cos t-\cos\rho)Q(t)$ 的常数项为零，第 $k$ 个系数（$1\le k<n$）为 $b_{n-1}b_{n-k}/2$，来自递推在 $j+k=n$ 处的边界项。于是 $H$ 的常数项为 $(\cos\rho-\cos\Delta)R_0>0$，其余系数非负，次数至多为 $n-1$。支撑上 $H\le0$，积分后必有负模，故 $k_{\min}\le n-1=\lfloor\pi/\Delta\rfloor$。
+
+此界对给定间隙的角度律是锐的。令 $m=n-1$，将全部 $m$ 次单位根的均匀律转过 $\Delta$ 后作取反对称化。因 $\Delta\le\pi/m$，其最近相位距零恰为 $\Delta$。前 $m-1$ 模为零，而 $a_m=\cos(m\Delta)<0$，因为 $\pi/(m+1)<\Delta\le\pi/m$。
+
+`ARGUED` 设相对角律在 $S$ 上仅有有限支撑，并假设 $1,\phi/(2\pi),\theta/(2\pi)$ 在 $\mathbb Q$ 上线性无关。每个相对角有唯一标签 $(j,\ell)$，记其质量为 $w_{j,\ell}$。按 $k\bmod 4$ 分组得到
+
+$$
+\begin{aligned}
+P_r(z)&=\sum_j z^j\sum_{\ell=0}^3 w_{j,\ell}i^{r\ell},\\
+a_k&=\Re\bigl(e^{ik\phi}P_r(e^{ik\theta})\bigr),\qquad r=k\bmod 4 .
+\end{aligned}
+$$
+
+在 $k=4n+r$ 上，每个非平凡环面特征标 $(h,d)\in\mathbb Z^2\setminus\{(0,0)\}$ 对应的指数项公比为 $e^{4i(h\phi+d\theta)}\ne1$。等比平均趋于零，故由 Weyl 判据，$(k\phi,k\theta)$ 在各余类内关于环面 Haar 测度等分布。若 $P_r\equiv0$，整个余类皆为零。否则乘单项式可化为非零普通多项式，故 $P_r(e^{iy})$ 仅在有限个 $y$ 处为零。对其余 $y$，$\Re(e^{ix}P_r(e^{iy}))$ 在 $x$ 的两个半圆上分别为正和为负。由 Fubini 定理，零集测度为零，又包含三种符号集合的边界，故该余类内负、正、零模的比例趋于 $(1/2,1/2,0)$。
+
+若有 $z_0$ 个恒零余类，则在 $1\le k\le N$ 上计数的比例趋于 $((4-z_0)/8,(4-z_0)/8,z_0/4)$。由于 $P_0(1)=1$，余类 $0$ 总有两种严格符号。余类 $1,3$ 同时恒零恰当每行 $w_{j,0}=w_{j,2}$ 且 $w_{j,1}=w_{j,3}$。余类 $2$ 恒零恰当每行 $w_{j,0}+w_{j,2}=w_{j,1}+w_{j,3}$。在 $j=0$ 行上分别均匀选取 $\ell$ 于 $\{0\}$、$\{0,1\}$、$\{0,2\}$ 或 $\{0,1,2,3\}$，即可实现负模密度 $1/2,3/8,1/4,1/8$。
+
+经典 RH 给出非平凡零点的实部 $1/2$。实际离散纵标对应的双钟增益是否为零、其非零相位是否匹配或满足上述线性无关条件，仍待判定。在 $64$ 地址体系中执行相应的端点制备和读出也仍待建立。[经典 RH 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ## 通过隐藏原生门字恢复相对相位 {#ou-fiber-hidden-native-phase}
 
@@ -448,46 +501,8 @@ $$
 
 <a id="ou-four-projective-continuation-readings"></a>[用四项标量读数辨认门作用](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
 
-## 三个原生直角回路的相位怎样确定同一根 Hopf 轴？ {#ou-fiber-three-scale-corner-axis}
-
-`MODEL` 三次独立制备都使用同一根有向单位轴 $n$，以四元数左平移确定共同的 $i,j,k$ 坐标，并使用一致的相位符号。令两直角边的弧长分别在三次试验中取 $h,2h,3h$。每次从 $q_t=(1+ti+tj+t^2k)/(1+t^2)$ 出发，其中 $t$ 为本次弧长的一半的正切。用 $W_i=(1,33)$、$W_j=(1,65)$ 的词端点确定两条短弧，再沿 $W_k=(1,14)$ 确定的直达弧反向闭合。取联络 $\langle q^{-1}dq,n\rangle$。对边长为 $s$ 的试验，有符号相位积分为 $J_n(s)=V(s)\cdot n$，其中
-$$
-V(s)=(f-s\cos s,\ f\cos s-s,\ s\sin s),\qquad
-f=\frac{\arccos(\cos^2 s)}{\sqrt{1+\cos^2 s}} .
-$$
-即使仪器只能记录复相位 $e^{-iJ_n}$，充分小的 $h$ 也使三个积分对所有单位 $n$ 都落入 $(-\pi,\pi)$，因而可以用主辐角还原符号和数值。[回路、联络与逐边计算](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
-
-`ARGUED` 令 $A_h$ 的三行为 $V(mh)^\mathsf{T}$，$m=1,2,3$。于是三读数组成 $A_hn$。记 $v_r=(1,2^r,3^r)^\mathsf{T}$。按 $k,(2i-j)/\sqrt5,(i+2j)/\sqrt5$ 排列三个正交单位方向，前述逐边公式给出矩阵三列
-$$
-h^2v_2+O(h^4),\qquad
-\frac{\sqrt5}{3}h^3v_3+O(h^5),\qquad
--\frac{1}{5\sqrt5}h^5v_5+O(h^7).
-$$
-由 $v_2\times v_3=(36,-18,4)$ 和 $(v_2\times v_3)\cdot v_5=432$ 得 $|\det A_h|\sim144h^{10}/5$。前两列的叉积为五阶，其余两对列的叉积为更高阶。故二阶外幂的算子范数，即两大奇异值的乘积，等价于 $(\sqrt5/3)\|v_2\times v_3\|h^5$。由行列式除以这个乘积得到
-$$
-\sigma_{\min}(A_h)\sim\frac{216}{5\sqrt{2045}}\,h^5 .
-$$
-
-对所有充分小的正 $h$，三读数因此唯一确定 $n$。若三个相位积分的误差向量的欧氏范数至多为 $\varepsilon$，线性反演给出轴向量误差上界 $\varepsilon/\sigma_{\min}(A_h)$。单位长度先验也无法一致改善此误差阶。取最小奇异值的右奇异向量 $v$ 和与它正交的单位向量 $w$，则两根单位轴 $\sqrt{1-r^2}\,w\pm rv$ 的读数距离恰为 $2r\sigma_{\min}(A_h)$。令 $r=\min(1,\varepsilon/\sigma_{\min}(A_h))$，两根轴就允许同一份带噪记录，任何估计的最坏误差至少为 $r$。于是当 $h\to0$ 时，一致恢复轴方向恰需 $\varepsilon=o(h^5)$。若只留任意两种尺度 $a h,b h$，两行的叉积首项是 $(\sqrt5/3)a^2b^2(b-a)h^5(i+2j)/\sqrt5$，故它们在充分小的正 $h$ 上线性独立。其正交方向为 $V(ah)\times V(bh)$。沿这条线的两根单位轴给出相同的两个零读数。这条线在 $h\to0$ 时趋向 $i+2j$ 所在的直线。
-
-`MODEL` 若基本尺度满足 $t=\tan(h/2)\in\mathbb Q$ 且 $0<t<2-\sqrt3$，则三次有理制备分别使用 $t$、$2t/(1-t^2)$ 和 $(3t-t^3)/(1-3t^2)$，三者均落在 $(0,1)$。例如 $t=1/20$ 给出另两个参数 $40/399$ 和 $1199/7940$。有理性保证三个初态、门端点及它们的内积可以精确构造。三次初态由制备提供，积分值则由所选联络和逐边相位读出确定。
-
-### 同一尺度的十二个原生回路能从平方相位恢复轴线吗？ {#ou-fiber-tetrahedral-squared-phase-axis}
-
-`MODEL` 固定探测轴 $n$，在同一边长 $h$ 下分别制备上述直角回路的十二个共轭。门址 $30030$ 循环置换 $i,j,k$，门词 $W_i=(1,33)$ 和 $W_j=(1,65)$ 绕对应轴转半周，产生偶数个坐标换号。它们的十二种组合写成 $P$。对选定的原生共轭 $q\mapsto u q\bar u$，制备共轭后的初态和各词端点，沿共轭后的短弧行进。共轭是等距变换，保留弧长、端点内积和对数钟时。它把 $q^{-1}dq$ 变为 $u(q^{-1}dq)\bar u$，故回路积分向量变为 $PV(h)$。若原初态坐标有理，这些原生共轭的端点也都有理。十二次试验只转动回路，探测器的坐标标定在各次试验间保持一致。若连探测轴也一起转动，每次内积都会回到原值。[原生共轭与逐边约定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
-
-设探测器报告实相位积分的平方 $y_P=(n\cdot PV)^2$，其中 $V=(a,b,c)=V(h)$。具有标定增益的余弦探测器在小相位也可给出这一记录。令 $x=J^2$，则 $2(1-\cos J)=2(1-\cos\sqrt{x})=x+O(x^2)$，在零附近可平滑反演。以上记录要求探测器具有指定的响应。[七条固定射线的标架读出](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)
-
-`ARGUED` 以 Frobenius 范数比较对称矩阵，以欧氏范数比较十二项原始读数。令 $(\mathcal L_h D)_P=(PV)^\mathsf T D(PV)$。对每个循环置换，按四种偶换号取平均，就得到平方分量 $a^2,b^2,c^2$ 的循环排列对 $D$ 对角元的作用。设这三行为矩阵 $C$，则从对角元到十二项读数的奇异值是 $2C$ 的奇异值。因为 $a\sim2h^3/3$、$b\sim-h^3/3$、$c\sim h^2$，故 $C/h^4$ 趋于一个置换矩阵，三个奇异值都等价于 $2h^4$。
-
-在每组四个读数中，三种交叉项的符号函数两两正交，且与常量正交。对非对角方向 $(E_{ij}+E_{ji})/\sqrt2$，设 $E_{ij}$ 为矩阵单位，其系数为 $\sqrt2(PV)_i(PV)_j$。在十二次读数上平方求和，非对角三列得到相同的长度
-$$
-\lambda_h=\sqrt{8(a^2b^2+b^2c^2+c^2a^2)}
-\sim \frac{2\sqrt{10}}{3}\,h^5 .
-$$
-三列相互正交，也与全部对角列正交。因此对于所有充分小的 $h>0$，最小奇异值恰为 $\lambda_h$。十二个读数确定 $nn^\mathsf T$，其正负两种单位代表给出同一记录。
-
-这个最弱增益可以用真正的轴线达到。沿 $(i+j)/\sqrt2$、$(i-j)/\sqrt2$ 的两根轴线，其投影矩阵之差只有非对角元，Frobenius 长度为 $\sqrt2$，读数距离恰为 $\sqrt2\lambda_h$。更一般地，$\cos\beta\,i\pm\sin\beta\,j$ 的投影矩阵距离为 $\sqrt2|\sin(2\beta)|$，其读数距离恰为该值乘以 $\lambda_h$。若总测量误差至多为 $\varepsilon$，线性反演所得矩阵误差至多为 $\varepsilon/\lambda_h$。对于读数距离至多 $2\varepsilon$ 的一对轴线，二者的读数中点都可能被观测到。因此在 $h\to0$ 时，一致恢复轴线的充要精度是 $\varepsilon=o(h^5)$。这是十二个实际收缩回路在绝对平方相位误差下的界。
+- <a id="ou-fiber-three-scale-corner-axis"></a> [三个原生直角回路的相位怎样确定同一根 Hopf 轴？](appendix-a-complementary-calibration-design.md#calibration-three-scale-corner-axis)
+- <a id="ou-fiber-tetrahedral-squared-phase-axis"></a> [同一尺度的十二个原生回路能从平方相位恢复轴线吗？](appendix-a-complementary-calibration-design.md#calibration-tetrahedral-squared-phase-axis)
 
 ## 一条霍普夫方向给有符号比较留下多大误差？ {#ou-fiber-clock-signed-score-interval}
 
@@ -765,6 +780,21 @@ $$
 
 反过来，每个立方体旋转都为四条源轴各选定一个目标，故有四条圆经过它。共轭作用把 $X$ 与 $-X$ 映到同一旋转，每个旋转恰有这两个提升，因此 $24$ 个射影交点对应 $S^3$ 上的 $48$ 个有符号种子。旋转群在八条有向体对角线上传递，故每条圆经过 $24/8=3$ 个射影交点（六个有符号点）。每点遇到的另外三条圆在各点间互不重复，所以每条圆与九条别的圆相交，共 $32\cdot9/2=144$ 对。圆外、仅在一条圆上、在交点处的种子，其同向续行的门标签数依次为 $0,2,8$。
 
+**有限转角容差下的续行。** 允许转角至多为 $\theta$，令 $r=\theta/2$。种子满足某门的容差条件，当且仅当到相应续接圆的射影球面距离至多为 $r$。单个圆管的 Haar 概率为 $\sin^2r$。当 $0\le\theta<\arcsin(1/3)$ 时，不相容圆管两两不交，所有交叠都落在 $24$ 个立方体旋转各自独立的邻域。每个交叠点将最近的入射方向计一次，再扣除其余重复计入的方向。最近的体对角线由节点处三个虚部坐标的符号决定。圆度量的 Hopf 坐标体积元为 $\rho\,d\rho\,dt\,da$。将一个圆管在其最近的两个八分体以外积分，再对四个方向求和，得到精确概率
+$$
+P(\theta)=32\sin^2r-\frac{24}{\pi^2}E(r),\qquad
+E(r)=24\int_0^{\sin r}\rho\,d\rho
+ \int_{-\pi/3}^{\pi/3}
+ \arcsin\!\left(\frac{\sqrt2\,\rho\cos a}{\sqrt{1-\rho^2}}\right) da.
+$$
+特别地，$P(\theta)=32\sin^2(\theta/2)-(24\sqrt6/\pi^2)\theta^3+O(\theta^5)$。三次修正来自节点附近同一个种子同时满足多条续接圆的容差。 [圆管几何与体积计算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
+**从实际零点制备种子。** 由[经典 RH 的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点的实部为 $1/2$。从正纵标 $\gamma\le T$ 中按重数均匀、独立抽取三次，各令 $U=\{\gamma\log6/(2\pi)\}$。对非素数幂 $6^j$ 应用一致 Landau 公式，再用 Erdős–Turán 不等式，得到区间差异 $D_T=O(1/\log T)$。将三次读数用作 Hopf 坐标的平方平面半径和两个相位，再左乘一个固定的单位四元数 $A$，使 $Ai\bar A=(i+j+k)/\sqrt3$。这样两条极纤维都与全部续接圆分离。固定其中两个坐标，角度不等式沿第三个坐标只给出有界个数的区间。使截面非空的另外两个坐标落在有限条投影曲线的 $O(r)$ 邻域内。逐次替换三个边缘分布，得到
+$$
+|P_T(\theta)-P(\theta)|=O\bigl(D_T(r+D_T)\bigr).
+$$
+若 $\theta$ 趋零且 $\theta^2\log T\to\infty$，实际零点制备仍保留 Haar 概率的三次修正。估计使用独立抽样及上述种子映射。 [零点抽样迁移的证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
 `ARGUED` 对已知种子 $X$，令 $R=\operatorname{Ad}_X$。把两段有向圆弧在 $P$ 处的转角放宽到 $\theta\le\delta$，门标签 $(a,b)$ 便在 $\angle(Rv,u_a)\le\delta$ 时通过，其中 $v=-u_b$。设 $0\le\delta<\delta_0=\arcsin(1/3)$，记 $\gamma=\arccos(1/3)=\pi/2-\delta_0$。不同有向目标之间至少相隔 $\gamma$。由于 $2\delta<2\delta_0=\pi-2\gamma<\gamma$，每个有向源至多有一个目标通过。源与目标同时反向保持转角，故通过的标签成对出现。
 
 若两条不同的无向源线上各有一个方向通过，可将其中一组源与目标同时反向，使有序源对 $x,y$ 的夹角为 $\gamma$。旋转保持夹角，而球面三角不等式使有序目标对的夹角与 $\gamma$ 至多相差 $2\delta$。体对角线的有向夹角只取 $0,\gamma,\pi-\gamma,\pi$，离 $\gamma$ 最近的另一取值相距 $2\delta_0$，所以目标夹角也等于 $\gamma$。由上面对有序对的计数，恰有一个立方体保定向旋转 $C$ 把两源送至各自的目标。若把上限也纳入容差，夹角就可能改变。取相隔 $\pi-\gamma$ 的两个目标，在连接它们的短弧上从两端各向内走 $\delta_0$，所得两点恰好相隔 $\gamma$。一个保定向旋转可把源对送到这两点，在 $\delta=\delta_0$ 时两者都通过。
@@ -905,7 +935,7 @@ $$
 
 整个双侧门字也可由两个带符号报告恢复，每种联络各测一次。对三顶点取四元数共轭会交换 $u$ 与 $v$，所以共轭三角上的右相位以同一 $a$ 读取 $b_L$。分别让左轴平行于 $(4,7,21)$，右轴平行于 $(7,9,20)$。两组点积绝对值为 $2\{5,9,12,16\}/\sqrt{506}$ 与 $2\{2,9,11,18\}/\sqrt{530}$，十六个正比值互异。计入两坐标的符号后，64 个门字给出 64 条不同的有向射线。复算核对了 2,016 对，证实小于 $19a/1000$ 的误差下仍可作最近角判别。若报告只含固定一侧的一个带符号相位和共同重叠 $c$，且种子可以随门字变化，另一侧地址仍不唯一。因为共轭 $b_L$ 可遍历半径为 $\sqrt3$ 的球面，各门字都能用合适的实单位种子实现同一个 $c$。
 
-显式以经典 RH 为输入，在正零点纵坐标 $\gamma$ 处指定 Cayley 半角 $\ell=\arctan(1/(2\gamma))$。于是 $a=1/(8\gamma^2)+O(\gamma^{-4})$。圆弧长度为 $\gamma^{-1}$ 阶，分辨地址的相位误差半径为 $\gamma^{-2}$ 阶。在指定零点处精确制备有理种子仍受独立的算术条件约束。
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，在正零点纵坐标 $\gamma$ 处指定 Cayley 半角 $\ell=\arctan(1/(2\gamma))$。于是 $a=1/(8\gamma^2)+O(\gamma^{-4})$。圆弧长度为 $\gamma^{-1}$ 阶，分辨地址的相位误差半径为 $\gamma^{-2}$ 阶。在指定零点处精确制备有理种子仍受独立的算术条件约束。
 
 ## 有限纤维变速率下的同钟区间 {#ou-fiber-clock-finite-slew}
 
