@@ -925,6 +925,24 @@ $$
 
 若把本次最优猜路率直接写作下一轮强度，更新 $V_{r+1}=f(V_r)$ 在角坐标中只作反射 $\theta\mapsto\theta_0-\theta$。因此 $f^2(V)=V$；除唯一平衡点外，每个初值都形成二周期，包括 $1$ 与 $1/10$ 的交替。唯一性本身无法给出耗散或吸引的时间律。这里的平衡角取决于十条等幅路径与所选标定。§30.10 的对角目录构造规定了函数、目录和捕获条件，提供另一种可逐项比较的自指检验。把两种角或物理引力量相联系还需给出对应的观测映射。[《量子几何》对角捕获条件](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
 
+### 三次跨端口功率能否恢复八点制备？ {#ou-eight-ordinate-cross-port-powers}
+
+`MODEL / ARGUED` 用 [@thm-ou-ch03-imported-rh] 给出临界线位置，沿用 [H.2 的八站纵坐标](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)，在较紧的公开包围内标定 $x_j=\gamma_j/44$。置 $y_j=x_j-\sum_k x_k/8$。减去均值只给演化乘共同相位。两个端口带标签且正交归一，每个频率只有一个谱方向。第 $j$ 点的端口谱原子 $G_j$ 半正定、秩至多一，满足 $\sum_j G_j=I_2$。各点的两个对角元已知，混合元 $g_j=(G_j)_{12}$ 的零至四阶矩为零。重复相干制备，在已知有符号时刻 $s$ 读功率 $I(s)=|\sum_j g_j e^{isy_j}|^2$。
+
+令 $P(Y)=\prod_j(Y-y_j)$、$b_j=1/P'(y_j)$。由重心插值，$\sum_j b_jy_j^m=0$ 对 $m<7$ 成立。五条矩约束独立，故混合元的全部解恰为 $g_j=b_jp(y_j)$，其中 $p$ 是系数向量为 $a$ 的复二次多项式。秩与已知对角元又固定每个 $|g_j|^2$。若另一相容向量为 $a'$，则 Hermitian 差矩阵 $D=aa^*-a'a'^*$ 的二次型在实向量 $(1,Y,Y^2)$ 上恒为零，因为四次式在八点都为零。用从零开始的下标，剩余条目为 $D_{01}=iu$、$D_{02}=r+iv$、$D_{12}=iw$、$D_{11}=-2r$，且 $D_{00}=D_{22}=0$。由秩至多二，$\det D=2r(r^2+v^2-uw)=0$。
+
+把功率展开并合并 $(j,k)$ 与 $(k,j)$，记 $\Delta=y_k-y_j$。时刻 $s$ 的功率差是如下行与 $(w,r,u,v)$ 的乘积。
+
+$$
+\sum_{j<k}2b_jb_k\Delta\bigl(y_jy_k\sin(s\Delta),\ \Delta\cos(s\Delta),\ \sin(s\Delta),\ (y_j+y_k)\sin(s\Delta)\bigr).
+$$
+
+在 $s=1,2,3$ 把四列依次记为 $W,R,U,Z$。区间复算给出 $[W,U,Z]$ 与 $[W,R,U]$ 可逆，且 $\|[W,R,U]^{-1}Z\|_\infty<1/500$。若 $r=0$，直接反演前三道对 $(w,u,v)$ 的作用。若 $r\ne0$，行列式条件给 $|v|\le\max(|u|,|w|)$，于是可把 $Z$ 项吸收到反演误差界的左侧。两种情况下，从最大逐道功率差到 $\max(|w|,|r|,|u|,|v|)$ 的增益均小于 $9.42\times10^8$。精确读数因而确定 $aa^*$，只余混合元的共同相位。若两份制备均与同一报告逐道相差至多 $\epsilon$，应用的是 $2\epsilon$ 的功率差界。
+
+若同一组预设时刻要适用于所有相容的对角权重表，任意两次都可能同读。在 $r=0$ 的三维实参数空间，两个功率约束留下非零核方向。相应的纯虚 Hermitian 矩阵具有一正一负两个互为相反数的非零特征值，其特征向量可取为共轭对。把它们用作两个多项式的系数，得到相同的逐点模长。共同归一化使 $\sum_j|g_j|=1$，再把 $|g_j|$ 填入两个对角元，两套秩至多一的原子都满足条件。
+
+固定 $s=1,2$ 时可显式取 $q(Y)=1-\alpha Y^2-i(Y+\beta Y^2)$ 及其共轭，其中 $(\alpha,1,\beta)$ 与两行在 $(w,u,v)$ 三列上的叉积平行。依上述方法归一化，八点全部活跃，两道功率精确相同。第三道 $s=3$ 的差约为 $3.05\times10^{-15}$。另一对制备用 $p_\pm(Y)=Y-y_1\pm i(y_8-y_1)$ 及同样的归一化。第八点相对第一点的相位在两份制备间相差 $\pi/2$。用 $1,2,3$ 三道时，最大逐道功率差的一半是这对制备的锐共报误差半径，约为 $2.59852\times10^{-12}$，逐道中点同时达界。[纵坐标包围、反演界与两对制备的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7272532605)
+
 ## 无时标记忆的相位、纯度与环矩
 
 <a id="mirror-arc-octant-untimed-paired-sign-cut"></a>
