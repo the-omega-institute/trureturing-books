@@ -285,14 +285,14 @@ $$
 ::: proof
 第 1 款由 `completedRiemannZeta₀` 去极点恒等式、对称性 $\Lambda_0(1 - s) = \Lambda_0(s)$ 与多项式因子 $s(s - 1)$ 在 $s \in \{0, 1\}$ 处归零直接给出；第 2 款由恒等式 $\lvert s - 1\rvert^2 - \lvert s\rvert^2 = 1 - 2\operatorname{Re}(s)$ 及拉格朗日插值检验向量对单位圆秩一正权外积分解双向证得。
 
-第 3 款在 `WholeFormula` 中由 $\operatorname{Re}(s) = 2$ 竖直拉普拉斯变换对消与 $L^1$ 傅里叶反演导出无条件显式恒等式，并在 `RHPowerThreshold` 中确立 $\frac{1}{2} < \theta$ 充要门槛；第 4 款对分子分母素因子分解逐素数对消实绝对值与 `padicNorm` 有限乘积证得恒等于 $1$；第 5 款在 `D5/S3/Zeros/GRH` 中由 $\theta$-提升协体积不等式导出的单侧加权素数余项界配合朗道引理给出 $\operatorname{Re}(s) > \frac{1}{2}$ 处的不消失性（主特征排除 $s = 1$），再由函数方程排除左半临界带零点并在模 $q = 1$ 处推出经典结论。完整证明由 Lean 内核检查。
+第 3 款在 `WholeFormula` 中由 $\operatorname{Re}(s) = 2$ 竖直拉普拉斯变换对消与 $L^1$ 傅里叶反演导出无条件显式恒等式，并在 `RHPowerThreshold` 中使用 `hRH` 确立 $\frac{1}{2} < \theta$ 充要门槛；第 4 款对分子分母素因子分解逐素数对消实绝对值与 `padicNorm` 有限乘积证得恒等于 $1$；第 5 款在 `D5/S3/Zeros/GRH` 中由 $\theta$-提升协体积不等式导出的单侧加权素数余项界配合极性朗道引理的实留数符号条件与二次扭曲的不抵消性，给出 $\operatorname{Re}(s) > \frac{1}{2}$ 处的不消失性（主特征排除 $s = 1$），再由函数方程排除左半临界带零点并在模 $q = 1$ 处推出经典结论。完整证明由 Lean 内核检查。
 :::
 
 现在审视 2026 年 11 月 Levent Alpöge 公布的 Lean 4 形式化证明架构及其在 `D5/S3/Zeros/GRH`（约 $76{,}000$ 行 `lsernau/grh-lean` 紧凑版与配套导读专著 *Symmetry on the Critical Line*）中的模块化实现：为什么全体非平凡零点被分毫不差地锁死在 $\sigma = \frac{1}{2}$，而不是 $\frac{3}{5}$ 或 $\frac{4}{7}$？其底层由三大环环相扣的数学引擎驱动，而每一台引擎都在 `OmegaMath` 的极小圆弧几何中亮出清晰的结构对应（`手工推导` / `MODEL`）：
 
 ### 31.9.2.1 朗道单侧正性与无折角斜坡平滑核 {#sec-ch31-9-2-1}
 
-若直接对冯·曼戈尔特函数做平直硬截断 $\psi(x) = \sum_{n \le x} \Lambda(n)$，不连续阶跃核 $\mathbf{1}_{u \ge 1}$ 的梅林变换仅为 $\frac{1}{s}$，在竖直线上仅按 $\mathcal{O}(\lvert t\rvert^{-1})$ 慢衰减并激发出剧烈的边界吉布斯—图兰假零点尖刺（[§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)）。反之，将不连续阶跃替换为在 $u = 1$ 处连续闭合的**分段线性斜坡平滑核** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$，构造积分平滑和 $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$，其梅林核即刻升阶为二次绝对可积核（`手工推导`）：
+若直接对冯·曼戈尔特函数做平直硬截断 $\psi(x) = \sum_{n \le x} \Lambda(n)$，不连续阶跃核 $\mathbf{1}_{u \ge 1}$ 的梅林变换仅为 $\frac{1}{s}$，在竖直线上仅按 $\mathcal{O}(\lvert t\rvert^{-1})$ 慢衰减并激发出剧烈的边界吉布斯—图兰假零点尖刺（[§31.2](ch34-s29-arithmetic-pivots-and-resonant-tunneling.md)）。反之，将不连续阶跃替换为在 $u = 1$ 处连续闭合的**分段线性斜坡平滑核** $k_{\mathrm{ramp}}(u) := (u - 1)_+ = \max(u - 1, 0)$，构造积分平滑和 $\psi_1(x) = \sum_{n \le x}\Lambda(n)\bigl(\frac{x}{n} - 1\bigr)$。这里 $\Lambda(p^j)=\log p$（$p$ 为素数，$j\ge1$），其余情形取零。扣除主项后得到 $U(x)=\psi_1(x)-x\log x+(1+\gamma)x$，其中 $\gamma$ 为欧拉常数。斜坡核的梅林变换具有二次竖直衰减。第二式的 `hRH` 由冻结的 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供。
 
 $$
 \begin{aligned}
@@ -301,9 +301,15 @@ $$
 \end{aligned}
 $$
 
-其极点分母 $\frac{1}{s(s - 1)}$ 与冻结积分显式公式 [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) 中的零点权重 $\frac{1}{\rho(1 - \rho)}$ 严丝合缝同构，并与平方根阈值 [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff) 精确接轨！
+第一式的分母对应积分显式公式中的零点权重 $1/(\rho(1-\rho))$。第二式表明对每个 $\beta=\tfrac12+\varepsilon$（$\varepsilon>0$），$x^\beta-U(x)$ 在充分大的 $x$ 上非负，起点可依赖于 $\varepsilon$。令 $v=\log x$ 并除以 $e^v$，同一不等式写成 $e^{-v}U(e^v)\le e^{(\beta-1)v}$。[`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)
 
-在 2026 形式化证明架构中（`文献结果`），利用斜坡型平滑组合消去 $s = 1$ 主极点尖刺，并结合**朗道（Landau 1905）非负系数狄利克雷级数实轴奇点引理**，证明 $\operatorname{Re}(s) > \frac{1}{2}$ 无零点便归约为对某一正性构造量建立**单侧上界** $G(x) \le x^{\frac{1}{2} + \varepsilon}$（而无需双侧绝对值夹逼）；在几何对照下（`MODEL`），用连续斜坡核抹除阶跃尖刺，恰如极小圆弧体 $\mathcal{B}_\Omega$ 用二阶光滑圆弧腰部（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）一举消除平直光锥小菱形 $\diamondsuit$ 在赤道中点 $u = \frac{1}{2}$ 处的 $90^\circ$ 导数折角棱 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）！
+冻结的广义黎曼猜想证明使用二次扭曲的余项。取素数 $d\equiv7\pmod8$ 与正整数 $M$，且 $(M,d)=1$。设 $\chi_d(n)=(n/d)$，权重 $w(n)=\Lambda(n)(1-\chi_d(n))$ 用于 $n\equiv1\pmod M$，其余取零。若 $C_{d,M}=\operatorname{Re}\operatorname{logDerivMean}(d,M,1)$，则对 $x>0$，斜坡尺度下的带扭曲余项为 $A_{d,M}(x)=R_w(x)-x\log x/\varphi(M)-xC_{d,M}$，其中 $R_w(x)=\sum_n w(n)(x/n-1)_+$。冻结引理以 $E(v)=e^{-v}A_{d,M}(e^v)=\operatorname{primeError}(d,M,e^v)$ 给出留数函数为 $r$ 的 `IsPolar` 表示。[`primeError_eq_sum`](lean:D5/S3/Zeros/GRH/New/Endgame/PrimeError.primeError_eq_sum)、[`isPolar_primeError`](lean:D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError)
+
+对 $\beta>0$，极性朗道引理同时要求 $E(v)\le e^{(\beta-1)v}$ 最终成立，以及对每个实数 $x>\beta$ 有 $\operatorname{Re}r(x)\ge0$。前一条件在斜坡尺度下等价于 $x^\beta-A_{d,M}(x)\ge0$ 最终成立。由此可推出 $\operatorname{Re}\rho>\beta$ 时 $r(\rho)=0$。留数含原函数与扭曲函数在同一点的零点重数之差，因此还需选择在目标处不消去重数的扭曲，才可从留数消失排除该零点。[`IsPolar.landau`](lean:D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau)、[`exists_entireL_quadTwist_ne_zero`](lean:D5/S3/Zeros/GRH/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.exists_entireL_quadTwist_ne_zero)
+
+在几何对照下（`MODEL`），用连续斜坡核抹除阶跃尖刺，恰如极小圆弧体 $\mathcal{B}_\Omega$ 用二阶光滑圆弧腰部（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）一举消除平直光锥小菱形 $\diamondsuit$ 在赤道中点 $u = \frac{1}{2}$ 处的 $90^\circ$ 导数折角棱 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）！
+
+八分球地址给出了一个可精确核验的正系数模型。给长度 $L$ 的地址 $w$ 赋权 $D(w)^{-t}$，其中 $t\ge0$，$D(w)$ 是三个本原列的格指数。将同层权重全部记在整数 $n=4^L$ 上，其余系数取零。每层的三个角分支保持指数，一个中心分支使指数加倍，故 $a_{4^L}=(3+2^{-t})^L$。在收敛半平面，狄利克雷级数为 $1/[1-(3+2^{-t})4^{-s}]$，实收敛横坐标 $\log_4(3+2^{-t})$ 处确有简单极点。这个地址模型同时满足系数非负和整数格体积下界，横坐标严格大于 $1/2$。实际素数余项的半平面控制还用到上文的单侧估计。[地址系数与极点计算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370039151)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
 **朗道单侧正性斜坡平滑核对比平直阶跃与菱形 $90^\circ$ 折角实验卡（`landau-ramp-smoothing-vs-diamond-crease`）。** 左台并置半透明品红色外切光锥小菱形 $\diamondsuit$ 在 `u = 1/2` 处的品红色 $90^\circ$ 折角环（$\Delta w' = -2$）与紫色极小圆弧体 $\mathcal{B}_\Omega$ 的青色光滑腰环（$\Delta w' = 0$），右板对照品红色阶跃虚线 $1[t \ge 1]$、青色连续斜坡 $(t - 1)_+$ 与墨色插值核；将琥珀色手柄由 $\lambda = 0$ 推至 $\lambda = 1$，折角斜率跳变 $-2(1-\lambda)$ 与 $t = 1$ 处品红色尖刺高 $1 - \lambda$ 同步归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。

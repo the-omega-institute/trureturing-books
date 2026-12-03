@@ -465,6 +465,94 @@ $$
 
 `CERT` 在书库根目录运行 `python3 books/omega-unification/replay/native-four-tick-reunion.py`，可用 Python 标准库逐拍核对两条路线的球面节点、标架和 FRACTRAN 整数。程序对全部 4096 个有序门对计算左右相对因子，在24 个有符号 Hurwitz 起点中的每一个数出 96 对全空间重逢和 72 对等速大圆重逢；对固定起点 $q=(3+4k)/5$，再从两个终点直接求弦长八次矩并与相对因子算法对照。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/0910e4e72557c38e6b7469f8909c2ec78a470a20/books/omega-unification/replay/native-four-tick-reunion.py)
 
+### 重逢、制备权重与素数频率
+
+上面的分类给出了可以重逢的门对。要计算它们重逢的频率，还需要指定地址与起始态的制备方式。
+
+<a id="measurement-arc-four-tick-reunion-resolution-law"></a>
+
+**仪器把距离不超过 $\epsilon$ 的两个末端读作重合时，会登记多少次重逢？** `MODEL` 在[四拍双侧门实验](#four-turn-gates-all-bilateral-native-right-turn-reunions)中独立均匀抽取有序地址 $A,B$，只比较两末端在单位 $S^3$ 中的欧氏弦长 $D$。每对门字从同一个 $q$ 出发。连续制备时 $q$ 独立于 $(A,B)$ 按 Haar 测度抽取，原生制备时取任一固定 Hurwitz 单位元。这项读数覆盖所有门字，包括共线转向或局部静止的情形。沿用两侧相对旋子 $C_L,C_R$。由四元数范数在单位元乘法下不变，
+
+$$
+D=|C_L q-qC_R|=|C_L-qC_Rq^{-1}| .
+$$
+
+`ARGUED` 在 $64^2$ 个有序门对中，256 对两侧相对旋子均为 $1$，给出 $D=0$。1536 对一侧为 $1$、另一侧为纯虚单位，给出 $D=\sqrt2$。余下 2304 对两侧均为带符号坐标轴。当 $q$ 按 Haar 制备时，$qC_Rq^{-1}$ 均匀分布在单位球面，它与固定 $C_L$ 的点积 $u$ 在 $[-1,1]$ 上均匀。因此这一类的 $D^2=2-2u$ 在 $[0,4]$ 上均匀。对 $0\le\epsilon\le2$，完整累积分布为
+
+$$
+\mathbb P(D\le\epsilon)=\frac1{16}+\frac9{64}\epsilon^2+\frac38\,\mathbf1_{\{\epsilon\ge\sqrt2\}}.
+$$
+
+若 $q$ 是任一给定的 Hurwitz 单位元，在上述第三类中 $C_L$ 和 $qC_Rq^{-1}$ 是独立均匀的带符号坐标轴。它们同向、正交、反向的概率分别为 $1/6,\,2/3,\,1/6$。合并三类后，$D$ 仅取 $0,\sqrt2,2$，相应概率为 $5/32,\,3/4,\,3/32$。
+
+两种制备的 $\mathbb E D^2,\mathbb E D^4,\mathbb E D^6$ 同为 $15/8,\,9/2,\,12$。首次不同的平方弦长整数矩是四阶，也就是 $\mathbb E D^8$，Haar 起点给 $174/5$，原生起点给 $36$。其中连续分支的第 $j$ 个平方弦长矩为 $4^j/(j+1)$，可逐项复核。于是仅以低阶矩标定的端点仪表会给相同的读数。直接测严格重逢率或扫描分辨阈值就能区分这两种制备。
+
+<a id="measurement-arc-native-reunion-preparation-measure"></a>
+
+**两次均匀选择卦门，直角重逢的频率如何随起点的制备方式改变？** `MODEL` 在[全部双侧卦门的四拍分类](#four-turn-gates-all-bilateral-native-right-turn-reunions)中，两个地址独立、均匀且有序地从 64 个地址抽取。成功要求两路同端点、每次换向的两切向均非零且正交。比较两种与地址选择独立的起点制备，在 $S^3$ 上按归一化 Haar 测度抽取，或者取 24 个带符号 Hurwitz 单位元中的任意一个。
+
+`ARGUED` 对 Haar 起点，需要落在特定重逢大圆上的 576 对各自成功概率为零。具有全空间相同终端映射而左右翻转奇偶不同的 128 对只排除 $R_qr=\pm\ell$ 的起点，这两个纤维都是零测集。因此成功概率为 $128/4096=1/32$。若还要求两轴的瞬时速率相等，又须 $\ell\cdot R_qr=0$，它是球面赤道在霍普夫投影下的原像，三维 Haar 测度也为零。在乘积度规中，取每拍时长使两轴速率均低于光速。两门字以每种速率各走两拍，因此总固有时相同。
+
+对任一个 Hurwitz 起点 $q$，共轭 $r\mapsto qrq^{-1}$ 置换八个三爻。把所有右侧因子按此置换即可在 $q=1$ 做计数。全空间重逢的 128 对中，左轴固定时右轴的八种符号有两种平行或反平行，剩 $96$ 对非退化。体对角的点积只能是 $\pm1,\pm3$（未归一化），所以这 96 对的两轴速率均不同。在左右都翻一位的类中，每侧 24 对的相对旋子 $C$ 等量分布于六条带符号坐标轴，每个取值四次。这来自保向立方体旋转对六个取值的可迁性。要求 $C_L=C_R$ 留下 $6\cdot4^2=96$ 对。静止要求 $A$ 的左右轴相等。两轴速度相等便也迫使 $B$ 的左右轴相等，故恰好删去左右两对完全一致的 24 种。剩余 72 对在等速下重逢。
+
+于是每个原生起点恰有 $168$ 个成功的有序门对，频率 $21/512$，其中 $72/4096=9/512$ 还满足逐段等速。24 个起点可以用双倍整数四元数逐个复算。枚举门对，先检验 $C_Lq=qC_R$，再对 $A,B$ 的切向检验非零且点积为零。满足上述条件即计为成功。只在成功项内比较平方范数，统计等速子类。两个制备使用同一组门和同一判别式，频率差来自起点落在精确重逢集合上的概率。
+
+<a id="measurement-arc-native-eighth-chord-prime-frequency"></a>
+
+**每行内共用一个起点、各行可取不同起点时，四拍弦长的哪个偶次矩首次反映这一选择？** `MODEL` 在[末端弦长实验](#measurement-arc-four-tick-reunion-resolution-law)中，固定单位旋子 $q$，遍历全部 $4096$ 个有序门对。令 $R$ 表示 $w\mapsto qwq^{-1}$ 在 $i,j,k$ 标架中的三维旋转矩阵，$D$ 为两条门字的末端弦长，$\mathbb E$ 只对门对取均值。
+
+`ARGUED` 在两相对因子均为纯虚单位的分支（占 $9/16$）中，点积 $u$ 取 $\pm R_{ij}$，每个坐标对与每个符号等权。于是 $\mathbb E[u^2\mid\text{此分支}]=1/3$，因为旋转矩阵三个列向量各有单位长度，所有奇次矩为零。结合另外两个分支的固定弦长，得到对每个 $q$ 都成立的公式
+
+$$
+\begin{aligned}
+(\mathbb E D^2,\mathbb E D^4,\mathbb E D^6)&=(15/8,9/2,12),\\
+\mathbb E D^8&=33+\sum_{i,j=1}^3 R_{ij}^4 .
+\end{aligned}
+$$
+
+例如 $q=(3+4k)/5$ 给出 $\mathbb E D^8=13949604/390625$，可逐项对整数卦门求和核验。若沿 $k$ 轴制备 $q=\exp(k\theta/2)$，则上式化为 $2\mathbb E D^8-71=\cos(4\theta)$。这一步只需测末端弦长。把持续变化的制备角赋给每一行需要外部校准。
+
+取固定整数 $m\ge2$，在第 $\gamma$ 行指定 $\theta=\gamma\log m$，其中 $0<\gamma\le X$ 按解析重数计入。利用[书中冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，在[附录 C.1 的显式公式](appendix-c.md)中取 $x=m^4$，得到
+
+$$
+\frac1X\sum_{0<\gamma\le X}(2\mathbb E_\gamma D^8-71)
+=-\frac{\Lambda(m)}{2\pi m^2}+O_m\!\left(\frac{\log^2 X}{X}\right).
+$$
+
+`CERT` 用 [128 位球算术程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-eighth-chord-window.py)（Python 3 与 python-flint 0.8）可复核这组数值。 以 128 位球算术计算高度 284 以内的 128 个正纵标，该归一化和在 $m=2,4,6$ 时分别为 $-0.01192,-0.02951,-0.06245$（五位小数）。相同的四拍门中，二、四、六次弦长矩对所有选择角均给常数。算术读数通过八次矩进入。
+
+<a id="measurement-arc-two-labelled-native-chords-determine-zero-phase"></a>
+
+**知道每条弦来自哪个地址，能否找回无标签统计中丢失的零点相位方向？** `MODEL` 沿用[轴向起点 $q=\exp(k\theta/2)$ 的四拍实验](#measurement-arc-native-eighth-chord-prime-frequency)，每次仍比较 $AABB$ 与 $ABBA$。让 $A$ 的两侧都是 $(+++)$。第一种设置让 $B$ 的左右侧都是 $(+-+)$。第二种让 $B$ 的左侧为 $(++-)$、右侧为 $(+-+)$。分别测两个设置的末端弦长 $D_1,D_2$，保留设置编号。
+
+`ARGUED` 一侧 $a=(+++)$、$b=(+-+)$ 时，相对旋子 $(ab^2a)^{-1}a^2b^2=-i$。把 $b$ 换为 $(++-)$ 时该旋子为 $-j$。因此第一种设置在左右两侧比较 $-i,-i$，第二种比较 $-j,-i$。沿 $k$ 轴的旋转把 $i$ 送到 $i\cos\theta+j\sin\theta$，从而
+
+$$
+(D_1^2,D_2^2)=(2-2\cos\theta,\,2-2\sin\theta).
+$$
+
+两读数确定 $\theta\bmod 2\pi$。对于任意两个输入角，读数向量的欧氏距离精确等于 $4|\sin((\theta-\phi)/2)|$。若要求在整个相位圆上通过固定、连续的单个实数读数作唯一辨认，则不可能，因为圆不能连续单射到实直线上。对 $\theta=\gamma\log m$，把纵标选为共轭的 $-\gamma$ 会保持第一项，第二项关于 $2$ 反射。它在 $\sin\theta\ne0$ 时辨认纵标方向。
+
+若仍走全部 $4096$ 对却丢掉设置编号，活动分支的点积仅按等概率记录带双符号的矩阵条目 $\pm R_{ij}$，只剩 $|\cos\theta|,|\sin\theta|$ 的无序信息及固定条目。两个轴向角的全体无标签弦长分布相同，恰好等价于 $\phi=\pm\theta+n\pi/2$（模 $2\pi$）。正向可由此前的八次矩恢复 $\cos4\theta$ 得到。反向由两个绝对值的交换和反号不改变分布得到。这给出了同一批原生门实验在保留和丢弃地址标签时各自的精确观测等价关系。
+
+<a id="measurement-arc-rational-seeds-preserve-prime-frequency"></a>
+
+**只允许有理单位旋子作为起点，还能得到四拍弦长的素数幂极限吗？** `MODEL` 在[八次弦长矩实验](#measurement-arc-native-eighth-chord-prime-frequency)中固定整数 $m\ge2$。每行把 $\gamma\log m$ 化为主角 $\theta\in[-\pi,\pi]$，取 $t=\tan(\theta/4)$。对整数精度参数 $Q\ge1$，以最近整数 $b$ 近似 $Qt$，平局任选其一。实际制备如下有理旋子。
+
+$$
+q_{Q,b}=\frac{Q^2-b^2+2Qb\,k}{Q^2+b^2}.
+$$
+
+其范数恰为一，两个非零坐标的公分母至多 $2Q^2$。所有卦门因子均有有理坐标，所以转移后的四个拍末状态和弦长平方也都是有理数。
+
+`ARGUED` 制备角为 $\widehat\theta=4\arctan(b/Q)$。由于 $\arctan$ 的导数绝对值至多一，$|\widehat\theta-\theta|\le2/Q$。每行的实际读数 $2\mathbb E D^8-71=\cos(4\widehat\theta)$ 与目标余弦最多相差 $8/Q$。若 $N(X)$ 为高度 $X$ 以下计入重数的正零点数，则在原有显式公式误差之外，高度归一化和只增加至多 $8N(X)/(XQ)$ 的绝对误差。取 $Q=\lceil(\log X)^2\rceil$，由 $N(X)=O(X\log X)$ 得到与连续制备相同的固定频率极限 $-\Lambda(m)/(2\pi m^2)$。这里的[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)用于确定零点项，而门的有理坐标负责每一行的精确执行。
+
+`CERT` 用 [128 位球算术程序](https://github.com/the-omega-institute/trureturing-books/blob/fe7b0e3656d47d1b1798b0ed4b5d9af84d58e17b/books/omega-unification/replay/native-eighth-chord-window.py)（Python 3 与 python-flint 0.8）可复核这组数值。 在 $X=284,\ Q=32$ 时，用 128 位球算术将首 128 个正零点对应的 $b$ 各自确定为唯一整数，再用有理切比雪夫恒等式计算 $\cos(4\widehat\theta)$。得到的高度归一化和在 $m=2,4,6$ 时分别为 $-0.01122,-0.03115,-0.06458$（五位小数）。同一批行与连续制备之差的绝对值分别小于 $0.00070,0.00165,0.00213$。
+
+若要比较已重逢路线的局部速率，可先求[有理起点的速率差](#mirror-arc-rational-equal-speed-approach)，再用[轴向分母界](#mirror-arc-axial-rational-height-sharp-law)判断给定制备精度下能分辨多小的差异。
+
+### 用整数程序复算四拍重逢
+
 <a id="four-turn-gates-native-four-tick-fractran-address-trace"></a>
 
 **一次与两次转向的四拍重逢能否由一个整数 FRACTRAN 程序实际读出？** `MODEL` 在[原生四拍路线](#mirror-arc-native-gate-right-turn-clock-reunion)中，用 §38.18 的六素数 $2,3,5,7,11,13$ 编译两侧相同的三爻。正号置位，六素数乘积为 $M=30030$。四个实验室地址 $(+++),(++-),(+-+),(+--)$ 分别为 $30030,462,910,14$。取一个普通有序 FRACTRAN 程序，每步使用从左到右第一条使当前整数乘积仍为整数的分式。每次成功转移时，先从转移前的整数 $n$ 读出 $\gcd(n,M)$，再在球面寄存器上施加这个地址的双侧门。
@@ -597,13 +685,19 @@ $$
 
 已有奇偶性下界 $|F|\ge1/H^2$。当分子绝对值为一时，模三余数为 $2(b+c+d)^2$，故只能取 $-1$。
 
-下面构造无穷多种取等的分母。从 $(s,H)=(1,1)$ 出发，迭代 $(s,H)\mapsto(5s+6H,4s+5H)$。直接展开可见 $2s^2-3H^2=-1$ 保持不变，$H$ 为严格递增的奇数。取 $S=\pm s$ 使 $S\equiv1\pmod3$，并令
-
+::: {.theorem #thm-ou-pell-sharp-diagonal-rotors title="任意大最小公分母上的 Pell 旋子" lean="D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors"}
+对每个自然数 $N$，存在整数 $H,x,y,z$，其中 $H>N$。纯有理四元数 $q=(xi+yj+zk)/H$ 的范数平方为 $1$。对 $\ell=i+j+k$，令 $F$ 为 $q\ell\bar q$ 的三个虚部坐标之和，则
 $$
-z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
+2(x+y+z)^2-3H^2=-1,\qquad H^2F=-1 .
 $$
+$Hq$ 的各坐标都是整数。对任意整数 $k$，若 $kq$ 的各坐标都是整数，则 $H\mid k$。因此 $H$ 是 $q$ 的最小正公分母。
+:::
 
-右侧给出的和与差均为奇数，所以 $x,y,z$ 为整数。它们的和为 $S$，平方和为 $H^2/2+(2S^2+1)/6=H^2$。若有公共素因子同时整除 $H,x,y,z$，它也整除 $H,S$，这与 Pell 恒等式矛盾。因此纯单位旋子 $q=(xi+yj+zk)/H$ 的最小分母就是 $H$，代入首式精确给出 $F=-1/H^2$。开头的两个非平凡起点是 $(i-8j-4k)/9$ 与 $(81i-8j+36k)/89$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
+::: proof
+从 $(s,H)=(1,1)$ 出发，沿 Pell 递推 $(s,H)\mapsto(5s+6H,4s+5H)$ 每次取两步。所得 $H$ 趋于无穷，$s\equiv 1\pmod 3$ 且 $2s^2-3H^2=-1$。取 $z=(s-1)/3$、$x+y=(2s+1)/3$、$x-y=H$，则 $x+y+z=s$ 且 $x^2+y^2+z^2=H^2$。代入共轭读数公式得到 $H^2F=-1$。若整数 $k$ 消去 $q$ 的所有分母，则 $H\mid ks$。由 $k=3kH^2-2s(ks)$ 得 $H\mid k$。完整证明由 Lean 内核检查。
+:::
+
+这族每次迭代两步的构造给出的前两个非平凡起点是 $(81i-8j+36k)/89$ 与 $(7921i-800j+3560k)/8721$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 
