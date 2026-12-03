@@ -947,12 +947,16 @@
   const SB4 = 1.05;
   const xOf = (u) => 2 * u - 1;
   /** The radius of ℬ_Ω(ν): the minor arc through (±1, 0) with sagitta S (world units before scaling). */
-  const apR = (S) => (u) => {
-    const x = xOf(u);
-    if (S < 0.0001) return S * (1 - x * x);
-    const rho = (1 + S * S) / (2 * S);
-    return Math.sqrt(Math.max(0, rho * rho - x * x)) - (rho - S);
+  const apR = (S) => {
+    const a = 1 + S * S,
+      b = 1 - S * S;
+    return (u) => {
+      const x = xOf(u);
+      // Rationalize the circular profile and scale by 2S so it also covers S = 0.
+      return (2 * S * (1 - x * x)) / (Math.sqrt(a * a - (2 * S * x) ** 2) + b);
+    };
   };
+  const spindlePoint = (profile, u, sign = 1) => [xOf(u) * SB4, 0, sign * profile(u) * SB4];
   const circlePt = (t, r = RS * 1.01) => scale(rot([0, 0, 1], [1, 0, 0], t), r);
   const T_FOOT = unit([0, TF[1], TF[2]]);
   function drawCollapse(m, a) {
@@ -986,13 +990,12 @@
       surf('o-env', body(apR(R_WAIST)), { u: [0, 1], v: [0, TAU], nu: 40, nv: 36, color: P.violet, alpha: 0.08, occlude: false }, a);
       if (S > 0.004) surf('o-body', body(profile), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
       sc.line([[-SB4 * 1.1, 0, 0], [SB4 * 1.1, 0, 0]], { color: P.ink, width: 1.3, alpha: 0.75 * a });
-      const clearance = open ? 0.012 : 0;
-      const meridian = (sgn) => sample(60, (u) => [xOf(u) * SB4, 0, sgn * (profile(u) * SB4 + clearance)]);
-      tube('o-gamma', meridian(1), P.cyan, 0.014, a * exact, 0.45);
+      tube('o-gamma', sample(60, (u) => spindlePoint(profile, u)), P.cyan, 0.014, a * exact, 0.45);
       if (open) {
-        if (S > 0.004) tube('o-partner', meridian(-1), P.magenta, 0.014, a * flat, 0.45);
-        else sc.line(meridian(-1), { color: P.magenta, width: 1.4, dash: [5, 4], alpha: 0.8 * a * flat });
-        sc.bead([0, 0, S * SB4 + clearance], { color: P.cyan, r: 4.4, alpha: a * exact, key: 'o-waist' });
+        const partner = sample(60, (u) => spindlePoint(profile, u, -1));
+        if (S > 0.004) tube('o-partner', partner, P.magenta, 0.014, a * flat, 0.45);
+        else sc.line(partner, { color: P.magenta, width: 1.4, dash: [5, 4], alpha: 0.8 * a * flat });
+        sc.bead(spindlePoint(profile, 0.5), { color: P.cyan, r: 4.4, alpha: a * exact, key: 'o-waist' });
       }
       for (const x of [-1, 1]) sc.bead([x * SB4, 0, 0], { color: P.violet, r: 5, alpha: a, key: 'o-end' + (x > 0 ? '1' : '0') });
     }
@@ -1361,7 +1364,7 @@
     const s = state.scene,
       tiny = small(),
       lens = state.lens === 1;
-    const N = (key, p, html, cls) => sc.tag(key, p, kept(html), 'raw backed ' + cls, { occlude: false });
+    const N = (key, p, html, cls, dx = 0, dy = 0) => sc.tag(key, p, kept(html), 'raw backed ' + cls, { occlude: false, dx, dy });
     if (s === 'gram') {
       const g = m.gram;
       N('legal', offOut(probeAt(1), gw(A0, 0, 0), 30), lens ? L('可制备 · 1/4', 'preparable · 1/4') : 'detGram3 = 1/4', 'c-cy');
@@ -1403,13 +1406,13 @@
         if (!tiny) N('floor', off(scale(unit(lerp3(TF, T_FOOT, 0.5)), 1.03), 40, 0), '≥ arcsin(3/13)', 'c-mg');
       } else {
         const sp = g.spin,
-          S = R_WAIST * sp.R;
-        N('gamma', off([-0.5 * SB4, 0, apR(S)(0.25) * SB4], 0, 16), 'γ', 'c-cy');
-        const open = sp.dphi !== null;
-        if (open) N('partner', off([0.5 * SB4, 0, -apR(S)(0.75) * SB4], 0, -16), 'γ*', 'c-mg');
-        N('R', off([0, 0, S * SB4], 30, 12), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${spindleApprox(sp.R, 3)}`, 'c-cy');
-        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), open ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : 'ℬ<sub>Ω</sub>(ν)') : L('一条路径 · Ṽ = 0', 'one path · Ṽ = 0'), 'c-vi');
-        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), open ? `ΔΦ ${spindleApprox(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
+          profile = apR(R_WAIST * sp.R),
+          open = sp.dphi !== null;
+        N('gamma', spindlePoint(profile, 0.25), 'γ', 'c-cy', 0, -16);
+        if (open) N('partner', spindlePoint(profile, 0.75, -1), 'γ*', 'c-mg', 0, 16);
+        N('R', spindlePoint(profile, 0.5), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${spindleApprox(sp.R, 3)}`, 'c-cy', 30, -12);
+        N('body', spindlePoint(profile, 0.15, -1), open ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : 'ℬ<sub>Ω</sub>(ν)') : L('一条路径 · Ṽ = 0', 'one path · Ṽ = 0'), 'c-vi', 0, 18);
+        if (!tiny) N('phase', [0.62 * SB4, 0, 0], open ? `ΔΦ ${spindleApprox(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik', 0, -44);
       }
     }
     if (s === 'bridge') {
@@ -1575,7 +1578,7 @@
         return gaugePt(v);
       case 'collapse': {
         const g = ms.collapse;
-        if (g.mode !== 'transverse') return [0, 0, R_WAIST * g.spin.R * SB4 + 0.03];
+        if (g.mode !== 'transverse') return spindlePoint(apR(R_WAIST * g.spin.R), 0.5);
         // the newest nodes sit at ±Lα on the circle: the handle takes the one that faces the viewer
         const a = circlePt(v * ALPHA, RS * 1.03),
           b = circlePt(-v * ALPHA, RS * 1.03);

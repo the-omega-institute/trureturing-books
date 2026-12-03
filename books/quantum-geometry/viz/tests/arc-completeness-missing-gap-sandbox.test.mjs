@@ -233,8 +233,6 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && equalsFraction(bridge.exact.face, (edges[2] - differences[2]) * 4, 4)
     && (await readout('roBridge')).includes(`Σ e_λ = ${bridge.exact.loop} · ${bridge.exact.locked}/6 · d₁e_λ = ${bridge.exact.face}`), JSON.stringify(bridge));
 }
-await lab.context().close();
-
 // The immediate binary64 neighbors expose rounding on both sides of every interior station.
 const railBits = new DataView(new ArrayBuffer(8));
 function adjacentRailValue(station, side) {
@@ -242,6 +240,99 @@ function adjacentRailValue(station, side) {
   railBits.setBigUint64(0, railBits.getBigUint64(0) + BigInt(side));
   return railBits.getFloat64(0);
 }
+// Observe the geometry passed to the real stage while it draws the requested frame.
+function collapseFrame({ t, lens, mode }) {
+  const sc = TRV.solids.find((solid) => solid.el.id === 'stage');
+  const frame = { tubes: {}, beads: {}, tags: {} };
+  const magenta = TRV.css('--tr-magenta') || TRV.palette.magenta;
+  const { tube, line, bead, tag } = sc;
+  sc.tube = (key, points, style) => {
+    frame.tubes[key.replace(/~$/, '')] = points;
+    return tube(key, points, style);
+  };
+  sc.line = (points, style) => {
+    if (style.color === magenta && style.dash) frame.magentaDash = points;
+    return line(points, style);
+  };
+  sc.bead = (point, style) => {
+    if (style.key) frame.beads[style.key] = point;
+    return bead(point, style);
+  };
+  sc.tag = (key, point, html, cls, style) => {
+    frame.tags[key] = { point, dx: style.dx, dy: style.dy };
+    return tag(key, point, html, cls, style);
+  };
+  try {
+    window.ARC_GAP_DEBUG.setState({ scene: 'collapse', mode, lens, t });
+    const gamma = frame.tubes['o-gamma'];
+    if (gamma) {
+      const handle = document.getElementById('stageHandle');
+      const [x, y] = sc.p(gamma[(gamma.length - 1) / 2]);
+      frame.handleAtWaist = Math.abs(parseFloat(handle.style.left) - x) < 0.001
+        && Math.abs(parseFloat(handle.style.top) - y) < 0.001;
+    }
+    return frame;
+  } finally {
+    Object.assign(sc, { tube, line, bead, tag });
+  }
+}
+
+const chordHalf = 1.05;
+function matchesMeridian(points, sagitta, sign) {
+  return points?.length > 2 && points.every(([x, y, z], i) => {
+    const chordX = 2 * i / (points.length - 1) - 1;
+    if (!close(x, chordHalf * chordX) || y !== 0) return false;
+    if (!sagitta || Math.abs(chordX) === 1) return z === 0;
+    // Circle equation with the height divided by S so near-zero heights are tested relatively.
+    const height = sign * z / chordHalf;
+    return height > 0 && close((height / sagitta) * (1 - sagitta ** 2 + sagitta * height), 1 - chordX ** 2);
+  });
+}
+
+const samePoint = (a, b) => a?.length === 3 && b?.length === 3 && a.every((x, i) => x === b[i]);
+await lab.evaluate(() => window.ARC_GAP_DEBUG.setPreset('missing-transverse-and-conjugate-collapse'));
+await settle(lab);
+for (const lens of ['omega', 'compilation']) {
+  const transverse = await lab.evaluate(collapseFrame, { t: 2.5, lens, mode: 'transverse' });
+  const circle = transverse.tubes['o-ring'];
+  const gap = transverse.magentaDash;
+  check(`transverse / ${lens}: the trapped circle and target gap retain their spherical geometry`,
+    circle?.length > 2 && circle.every((p) => p[0] === 0 && close(Math.hypot(...p), 1.012))
+    && gap?.length > 2 && close(gap.at(-1)[0], 0)
+    && close(Math.acos(dot(gap[0], gap.at(-1)) / 1.022 ** 2), Math.asin(3 / 13))
+    && !transverse.tubes['o-gamma']);
+
+  const cases = [
+    [0, 1], [1, 3 / 4], [2, 1 / 2], [2.5, 5 / 12], [3, 1 / 3],
+    ...[3.99, 3.9998, adjacentRailValue(4, -2), adjacentRailValue(4, -1)].map((t) => [t, (4 - t) / 3]),
+    [4, 0]
+  ];
+  for (const [t, nu] of cases) {
+    const { tubes, beads, tags, magentaDash, handleAtWaist } =
+      await lab.evaluate(collapseFrame, { t, lens, mode: 'conjugate' });
+    const sagitta = (Math.SQRT2 - 1) * Math.sin(2 * Math.atan(nu));
+    const gamma = tubes['o-gamma'];
+    const partner = tubes['o-partner'] ?? magentaDash;
+    const at = (points, u) => points?.[u * (points.length - 1)];
+    const tip = (points, i) => samePoint(at(points, i), beads['o-end' + i]);
+    const waist = at(gamma, 0.5);
+    const tagAt = (key, points, u) => samePoint(tags[key]?.point, at(points, u));
+    check(`conjugate / ${lens} / t = ${t}: circular meridians, shared tips and on-curve anchors`,
+      matchesMeridian(gamma, sagitta, 1) && tip(gamma, 0) && tip(gamma, 1)
+      && samePoint(beads['o-end0'], [-chordHalf, 0, 0]) && samePoint(beads['o-end1'], [chordHalf, 0, 0])
+      && tagAt('gamma', gamma, 0.25) && tags.gamma.dy < 0 && tagAt('R', gamma, 0.5) && handleAtWaist
+      && (nu > 0
+        ? matchesMeridian(partner, sagitta, -1) && tip(partner, 0) && tip(partner, 1)
+          && Boolean(magentaDash) === (sagitta <= 0.004)
+          && samePoint(beads['o-waist'], waist) && tagAt('partner', partner, 0.75) && tags.partner.dy > 0
+          && tagAt('body', partner, 0.15)
+        : !partner && !beads['o-waist'] && !tags.partner && tagAt('body', gamma, 0.15)),
+      JSON.stringify({ t, sagitta, cyan: [gamma?.[0], waist, gamma?.at(-1)],
+        magenta: [partner?.[0], at(partner, 0.5), partner?.at(-1)], tags, handleAtWaist }));
+  }
+}
+await lab.context().close();
+
 const bridgeCases = [
   [0, '= 1', '= 0', false],
   [Number.MIN_VALUE, '< 1', '> 0', false],
