@@ -2,6 +2,8 @@
 
 Consider the [raw-clock histories of a complete native orbit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification). Each path retains one spectral mark. The experiment below uses joint laws of durations from independently prepared paths to identify a common gain and the relative weights of legal gate addresses.
 
+If the width and center of the same full Poisson preparation are also unknown, the [population-law classification](#ou-population-unknown-preparation) still determines gain, width, squared center and relative weights. Center reflection and a common weight scale are invisible; on a predeclared compact box, a finite but unevaluated prefix length suffices. We first prove the explicit length bound for a known preparation, then treat the unknown preparation with its distinct premises.
+
 ## Identifying a retained mark from clock histories {#ou-population-mark-clock-histories}
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
@@ -157,6 +159,69 @@ Distinguishing zero from positive gain requires the joint dependence of just two
 
 Return to the [statement and observation contract](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration).
 
+## Population equivalence with an unknown Poisson preparation {#ou-population-unknown-preparation}
+
+`MODEL` Retain the preceding section's complete nonexceptional orbit, every actual duration and multiplicity, strict signed guard, positive finite weights, fixed raw units and independent preparations at ordinary instruction epochs. Each path still draws its mark once. The common unknown parameters are now $\kappa>0$, $a>0$, $u\in\mathbb R$ and the attained weights; $u$ denotes the original preparation center $u_0$, not a gate overlap. The full preparation family is unchanged. Set
+
+$$
+A=a^2>0,\quad V=u^2\ge0,\quad s=A+V,\quad c=A-V,\quad
+R_{A,V}(y)=\frac{y+s}{y^2+2cy+s^2},\qquad
+\mathcal S(A,V)=\sum_\lambda m_\lambda R_{A,V}(\lambda^2).
+$$
+
+Combining the original positive and negative ordinate terms gives exactly $Z_a(u)=2a\mathcal S(A,V)$, hence
+
+$$
+p_{A,V}(\lambda)=\frac{m_\lambda R_{A,V}(\lambda^2)}{\mathcal S(A,V)},\qquad
+M_h=\sum_\lambda p_{A,V}(\lambda)x(\lambda)^h\quad(h\ge1).
+$$
+
+Here $x(\lambda)$ remains the preceding section's conditional shortest-duration probability, and $M_h$ is the original probability that the first $h$ completions all have duration $t_1$. Varying the unknown parameters leaves the actual zero set, multiplicities and units fixed.
+
+**Exact classification (`ARGUED` written deduction).** For $m\ge2$ and two strictly positive gains, the following are equivalent: equality of all finite-length original population record laws; equality of every $M_h$; and
+
+$$
+\kappa'=\kappa,\qquad a'=a,\qquad (u')^2=u^2,\qquad
+w'(e^{-t_j})=Cw(e^{-t_j})\quad(1\le j\le m),\quad C>0.
+$$
+
+This is the complete observable parameter quotient. Off-orbit weights, the center sign, ordinate signs and occurrence labels at the same absolute ordinate remain invisible. The global classification here uses all prefixes; the [compact-box finite-prefix inverse](appendix-a-native-population-stability.md#ou-native-unknown-preparation-stability) separately proves a finite, box-dependent sufficient length. The known-preparation bound $2m-2$ cannot simply be transferred.
+
+**Recovering ordered atoms from moments.** Enumerate the actual distinct ordinates as $\lambda_1<\lambda_2<\cdots\to\infty$. Strict increase of $x$ makes
+
+$$
+\mu=\sum_{n\ge1}p_{A,V}(\lambda_n)\delta_{x(\lambda_n)}
+$$
+
+a probability measure on $[0,1]$ whose atoms are strictly increasing and individually isolated. Their sole accumulation point is one, which has no atom. Equal $M_h$ for every $h$, together with $M_0=1$, give equal polynomial integrals. This is the setting of [Hausdorff moment uniqueness on a compact interval](https://mathworld.wolfram.com/MomentProblem.html). The required approximation has a direct proof: for continuous $g$, the Bernstein polynomial is $B_ng(z)=\mathbb E g(K/n)$ with $K\sim\operatorname{Bin}(n,z)$. On $|K/n-z|\le\delta$, use uniform continuity; on its complement, use $\Pr(|K/n-z|>\delta)\le1/(4n\delta^2)$. Letting $n\to\infty$ and then $\delta\downarrow0$ gives uniform polynomial approximation. The two measures therefore integrate every continuous function equally. Continuous triangular functions shrinking to any point, followed by dominated convergence, recover its atom mass. Both measures are purely atomic, so they are equal.
+
+Strict positivity of every mass aligns the two atom sequences in increasing order: $x(\lambda_n)=x'(\lambda_n)$ and $p_{A,V}(\lambda_n)=p_{A',V'}(\lambda_n)$. This ordering is inferred from atom locations, not from observed latent labels. Full positive support also prevents skipping an initial mark or rescaling the zero set. Equality of $x,x'$ at infinitely many actual ordinates and the preceding exponential zero bound force the identity
+
+$$
+\sum_{j=2}^m r_je^{-\kappa d_j\lambda}
+=\sum_{j=2}^m r_j'e^{-\kappa'd_j\lambda}.
+$$
+
+Comparing the smallest exponents and using exponential independence gives $\kappa=\kappa'$ and every $r_j=r_j'$. We have first recovered the atoms; we have not integrated two different preparations as though they were one common known prior.
+
+**Recovering width and squared center from masses.** Canceling the known $m_{\lambda_n}$ in the equal masses gives $R_{A,V}(\lambda_n^2)/\mathcal S=R_{A',V'}(\lambda_n^2)/\mathcal S'$. Since $yR_{A,V}(y)\to1$, taking $\lambda_n\to\infty$ yields $\mathcal S=\mathcal S'$. The two rational functions then agree at infinitely many distinct points, so their cross-multiplied polynomial is identically zero:
+
+$$
+(y+s)(y^2+2c'y+(s')^2)=(y+s')(y^2+2cy+s^2).
+$$
+
+The constant coefficients give $s(s')^2=s's^2$. Since $s,s'>0$, we obtain $s=s'$; the $y^2$ coefficients then give $c=c'$. Thus $A=A'$, $V=V'$, or equivalently $a=a'$ and $(u')^2=u^2$. Cross multiplication includes $u=0$ and requires no assumption that the numerator and denominator are relatively prime. The known positive $c_j$ turn equal $r_j$ into one common positive scale on attained weights. Conversely, these parameter relations preserve the original mixing masses and each conditional kernel, hence every finite record law.
+
+**Original addresses add no hidden sensor.** For any length $\ell$, put $Q_\ell(J)=\sum_\lambda p_{A,V}(\lambda)\prod_hf_{\kappa\lambda}(t_{j_h})$. Recursively follow a legal address word $\boldsymbol\alpha$ from the known start. Its duration-class word $J=(j_1,\ldots,j_\ell)$ satisfies
+
+$$
+\Pr(\boldsymbol\alpha)=\frac{Q_\ell(J)}{\prod_hc_{j_h}}.
+$$
+
+Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given the class word, choose uniformly at each step among that class's addresses at the actual current state. This reconstruction kernel is independent of every unknown parameter; erasing address labels gives the reverse map. Exact equivalence and total variation distances are therefore preserved. The [full-ray and exact-jump-time contract](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) also recovers the class word and is a deterministic readout of the address record, so it has the same parameter quotient.
+
+At $\kappa=0$, the full row $b_j/\sum_i b_i$ still identifies weight ratios, while every $a,u$ is invisible. For $m\ge2$, $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ is strictly positive at positive gain and zero at zero gain, so exact population laws distinguish them. For $m=1$, each step is uniform within the sole duration class, and every gain and preparation is invisible. Every finite collection of realized legal records still has positive likelihood at every admissible tuple. Neither the global classification nor compact-box finite population identification therefore gives a universally error-free certificate from finite random data. Selecting a physical preparation, gain and clock unit remains separate. This classification is `ARGUED` mathematics within the stated `MODEL`, not new Lean verification or complete unification.
+
 ## How a reference bit changes the cost of recovering a clock partition law {#ou-reference-partition-sampling-cost}
 
 `MODEL` Fix a known starting ray among the twelve native Hurwitz rays. Use the three labeled depth-four offset settings of the [six-clock experiment](appendix-d-agreement-counts-and-height-reuse.md#ou-six-clock-partition-three-rates). The modulation amplitude $a$ is common to every trial and belongs to $[\eta,2\eta]$, where $0<2\eta\le1$. Each new ordinary batch draws a partition of the six prime clocks independently from the same unknown law, even conditional on all previous observations, and retains it for at most ten orthogonality trials. Each trial resets the ray, independently redraws either of the first two positive zeta ordinates with equal probability for each block, and draws fresh offsets. On each trial one of the three labeled settings may be selected. The record contains the chosen setting and its orthogonality bit. For a reference acquisition, the experimenter chooses its setting and imposes a known partition before the draw. Given the model parameters, the observations so far, and that current choice, the next reference bit uses fresh independent randomness with the prescribed Bernoulli law. Ordinary and reference acquisitions share the same amplitude.
@@ -278,107 +343,75 @@ $$
 
 For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-## Preparation, resolution and zero readings in four-tick reunions {#population-clock-four-tick-measurements}
+## Clock precision, denominators and the fourth moment
 
-<a id="population-clock-native-suffix-traces-compose"></a>
+<a id="measurement-arc-one-prime-speed-resolution-frequency"></a>
 
-**How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?** `MODEL` Use the final operators $P=T(-j,-j)$ and $Q=T(-i,-i)$ of the [four-tick reunion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-gate-right-turn-clock-reunion), where $T(l,r)x=lx\bar r$. At the single prepared start $-k$, both routes end at $k$. Appending the same laboratory gate $S$ preserves that endpoint equality. A calibrated operator reading uses four preparations. Feed in $1,i,j,k$, measure each output's signed component along the corresponding input axis and sum the four results. This gives the four-dimensional real trace of $SP$ or $SQ$.
+**How often does a single prime arc from §30.6 pass a local equal-speed test?** `MODEL` In the [fixed-axis experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-axial-rational-height-sharp-law), retain the [norm-five rotor from §30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) $1+2k$. Two applications of its normalized rotor give the unit spinor $z=(-3+4k)/5$. Start experiment $m$ at $q_m=z^m$ for $m=1,2,\ldots$. Read the local speed difference of the same four-tick routes as $E_m=|v_B^2-v_A^2|/(4\mu^2)$. With $\alpha=\arg z$ this gives $E_m=|1+2\cos(2m\alpha)|$.
 
-`ARGUED` Quaternion multiplication gives $\operatorname{tr} T(l,r)=4\operatorname{Re}(l)\operatorname{Re}(r)$. Both original traces vanish. After $S=T(u_\sigma,u_\tau)$ the two traces are $\sigma_j\tau_j$ and $\sigma_i\tau_i$, with subscripts indicating the corresponding imaginary-coordinate signs. Among the 64 suffix gates, 32 give equal readings and 16 each give trace differences $+2$ and $-2$. For example, left signs $(+++)$ and right signs $(-++)$ give traces $+1,-1$ respectively. The original equality of conjugacy-class readings can thus be distinguished in a continuation experiment.
-
-For any real linear transport $M$ in four dimensions, 16 such suffixes suffice to reconstruct the entire operator. On each side take the four trigrams $(+++),(+--),(-+-),(--+)$. Their unit quaternions form an orthonormal basis of $\mathbb R^4$. Let $\mathcal S$ comprise the 16 bilateral combinations. The trace formula gives $\operatorname{tr}(S^T S')=4\delta_{SS'}$. Hence
+`ARGUED` For a detector threshold $0\le e\le1$, the experiments that pass have natural density
 
 $$
-\begin{aligned}
-M&=\tfrac14\sum_{S\in\mathcal S}\operatorname{tr}(SM)S^T,\\
-\sum_{S\in\mathcal S}\big|\operatorname{tr}(S(M-N))\big|^2&=4\|M-N\|_F^2 .
-\end{aligned}
+\lim_{N\to\infty}\frac{\#\{1\le m\le N:E_m\le e\}}{N}
+=\frac{\arccos((-1-e)/2)-\arccos((-1+e)/2)}{\pi}.
 $$
 
-These readings give a finite calibrated test of interchangeability under all later gates. If the model class includes every four-dimensional real linear operator, it has dimension 16, and fewer than 16 fixed scalar trace readings cannot identify every operator. The exact norm identity gives the error gain of this linear readout in the specified norms.
+In the plane $\mathbb Z[k]$, the numerator and denominator of $z=(1+2k)/(1-2k)$ are nonassociate Gaussian primes. No positive power of $z$ is one. For every nonzero integer $h$, the sum of $z^{2hm}$ from $m=1$ to $N$ is a geometric sum with ratio different from one, so its average tends to zero. The circle equidistribution criterion gives the uniform limiting distribution of $2m\alpha$. The threshold selects the interval $(-1-e)/2\le\cos(2m\alpha)\le(-1+e)/2$. Dividing the lengths of its two arcs by the circumference gives the displayed density. As $e$ decreases to zero the density is asymptotic to $2e/(\pi\sqrt3)$. Every positive threshold is reached infinitely often. The rational parity obstruction excludes exact equality. This frequency counts run indices along the fixed-axis orbit.
 
-<a id="population-clock-four-tick-reunion-resolution-law"></a>
+<a id="measurement-arc-pell-sharp-full-rational-speed-gap"></a>
 
-**How many reunions does an instrument report when two endpoints within distance $\epsilon$ count as equal?** `MODEL` Draw the ordered addresses $A,B$ independently and uniformly in the [four-tick bilateral-gate experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions), and measure only the Euclidean chord $D$ between the two endpoints on the unit $S^3$. For each pair the two words begin at the same $q$. Draw a Haar start independently of $(A,B)$ in the continuous preparation and take any one fixed Hurwitz unit for the native preparation. This reading includes every word, including collinear turns and locally stationary legs. With the same relative factors $C_L,C_R$, invariance of quaternion norm under unit multiplication gives
-
-$$
-D=|C_L q-qC_R|=|C_L-qC_Rq^{-1}| .
-$$
-
-`ARGUED` Of the $64^2$ ordered pairs, 256 have both relative factors equal to $1$ and give $D=0$. Another 1536 have one factor $1$ and one unit imaginary factor, giving $D=\sqrt2$. In the remaining 2304 pairs both factors are signed coordinate axes. With a Haar start $q$, the direction $qC_Rq^{-1}$ is uniform on the unit sphere and its dot product $u$ with a fixed $C_L$ is uniform on $[-1,1]$. Thus $D^2=2-2u$ is uniform on $[0,4]$ in this class. The full cumulative distribution for $0\le\epsilon\le2$ is
+**Can a change of initial spin axis attain the lower speed-gap bound at arbitrarily large rational heights?** `ARGUED` In the [bilateral reversal experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-rational-equal-speed-approach), write $\ell=(1,1,1)$ and $q=(a+bi+cj+dk)/H$ with least common denominator $H>0$. Define the signed reading $F=\ell\cdot R_q\ell$. The absolute gap between squared segment speeds is $4\mu^2|F|$. Expanding conjugation and using $a^2+b^2+c^2+d^2=H^2$ gives
 
 $$
-\mathbb P(D\le\epsilon)=\frac1{16}+\frac9{64}\epsilon^2+\frac38\,\mathbf1_{\{\epsilon\ge\sqrt2\}}.
+H^2 F=6a^2+2(b+c+d)^2-3H^2 .
 $$
 
-For any given Hurwitz unit $q$, in the third class $C_L$ and $qC_Rq^{-1}$ are independent uniform signed coordinate axes. Their probabilities of agreeing, being perpendicular and being opposite are $1/6,\,2/3,\,1/6$. Combining all three classes gives $D=0,\sqrt2,2$ with probabilities $5/32,\,3/4,\,3/32$.
+The parity bound gives $|F|\ge1/H^2$. If the numerator has magnitude one, its residue modulo three is $2(b+c+d)^2$. Hence it can only be $-1$.
 
-Both preparations give $\mathbb E D^2,\mathbb E D^4,\mathbb E D^6$ equal to $15/8,\,9/2,\,12$. The first differing integer moment of the squared chord is the fourth, namely $\mathbb E D^8$. It is $174/5$ for a Haar start and $36$ for a native start. The continuous component has squared-chord moment $4^j/(j+1)$ at order $j$, which gives the values by direct substitution. Calibration with the lower moments gives identical readings. The exact reunion frequency or a threshold scan distinguishes the two preparations.
-
-<a id="population-clock-native-reunion-preparation-measure"></a>
-
-**How does the frequency of four-tick right-angle reunion change with the preparation of the starting state?** `MODEL` In the [classification for all bilateral gates](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions), draw the two ordered addresses independently and uniformly from the 64 addresses. Success requires a common endpoint and nonzero perpendicular tangents at each change of direction. Prepare the start independently of the addresses, either by normalized Haar measure on $S^3$ or at any one of the 24 signed Hurwitz units.
-
-`ARGUED` With a Haar start, the 576 pairs requiring a particular reunion great circle each succeed with probability zero. The 128 pairs with the same terminal map on the whole space and opposite flip parity exclude only $R_qr=\pm\ell$, two fibres of measure zero. Thus the success probability is $128/4096=1/32$. Equal instantaneous speeds on the two axes additionally require $\ell\cdot R_qr=0$, the inverse image of an equator under the Hopf projection, again of three-dimensional Haar measure zero. Unequal axial speeds still give equal total proper time on the two routes.
-
-For any Hurwitz start $q$, conjugation $r\mapsto qrq^{-1}$ permutes the eight trigrams. Relabeling all right factors this way reduces the count to $q=1$. Of the 128 whole-space pairs, two of the eight right sign vectors are parallel or antiparallel to each fixed left vector. This leaves 96 nondegenerate pairs. Unnormalized body-diagonal dot products take only the values $\pm1,\pm3$, so all 96 have unequal axial speeds. In the class with one flip on each side, the relative rotor $C$ of the 24 ordered pairs on each side takes each of the six signed coordinate axes four times, by transitivity of the proper cube rotations. Requiring $C_L=C_R$ leaves $6\cdot4^2=96$ pairs. A stationary start requires equal left and right axes for $A$. Equality of the axial speeds then forces equal left and right axes for $B$ as well. Thus the stationary cases are exactly the 24 identical left and right pairs. The remaining 72 reunite at equal speed.
-
-Every native start consequently has exactly 168 successful ordered gate pairs, a frequency of $21/512$, including $72/4096=9/512$ with equal speeds on every leg. Doubled integer quaternions give a direct check on all 24 starts. For each gate pair, test $C_Lq=qC_R$ and then accept the pair if both tangent norms are nonzero and their dot product vanishes. Among accepted pairs, compare the squared norms to count the equal-speed subset. The gate set and decision rule are the same for both preparations. The frequencies differ because their starting-state measures assign different mass to the exact reunion set.
-
-<a id="population-clock-rational-equal-speed-approach"></a>
-
-**When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?** `MODEL` Use the [four-tick bilateral experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-bilateral-native-right-turn-reunions) with all signs reversed only on the right. Take $A$ with signs $(+++)$ on both sides, and $B$ with $(+++)$ on the left and $(---)$ on the right. Write $\ell=r=(1,1,1)$, $R_qr=qrq^{-1}$ and $\mu=\pi/(3\sqrt3D)$ for tick duration $D$. At start $q$ the axial speeds are $v_A=\mu|\ell-R_qr|$ and $v_B=\mu|\ell+R_qr|$. Each word spends two ticks on each axis, giving exactly equal total proper times when both speeds are subluminal. Another observable is $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$.
-
-`ARGUED` For a rational unit $q$ let $R_qr=(x,y,z)/d$ be in lowest common-denominator form. Its squared norm is three, so $x^2+y^2+z^2=3d^2$. If $d$ were even, reduction modulo four would force all three numerators to be even. Thus $d$ is odd and all three numerators are odd. Their sum is odd as well, precluding exact speed equality. If the least common denominator of $q$ is $H$, quaternion conjugation gives $d\mid H^2$, so the squared-speed gap is at least $4\mu^2/H^2$. For example $q=(-2-2i+k)/3$ has $\ell\cdot R_qr=-1/9$, attaining this bound.
-
-Rational preparations can still approach equal speeds arbitrarily closely. For positive integers $n$ write $Q+P\sqrt3=(2+\sqrt3)^n$, so $Q^2-3P^2=1$. Set
+Infinitely many heights attain equality. Start at $(s,H)=(1,1)$ and iterate $(s,H)\mapsto(5s+6H,4s+5H)$. Expansion preserves $2s^2-3H^2=-1$, and the heights are strictly increasing odd integers. Choose $S=\pm s$ with $S\equiv1\pmod3$, and set
 
 $$
-H=Q^2+P^2,\qquad q=(Q^2-P^2+2PQk)/H .
+z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
 $$
 
-The integers $P,Q$ are coprime and of opposite parity, so the unit spinor has least common denominator $H$. Rotation about $k$ gives
+The sum and difference on the right are odd, so $x,y,z$ are integers. Their sum is $S$, and their squared norm is $H^2/2+(2S^2+1)/6=H^2$. A prime dividing $H,x,y,z$ would divide both $H$ and $S$, in contradiction with the Pell identity. The pure unit spinor $q=(xi+yj+zk)/H$ thus has least denominator $H$, and the first formula gives exactly $F=-1/H^2$. The first two nontrivial starts are $(i-8j-4k)/9$ and $(81i-8j+36k)/89$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
+
+<a id="measurement-arc-rational-height-prime-obstruction"></a>
+
+**Infinitely many denominators attain $1/H^2$. Which heights necessarily miss it?** `ARGUED` In the [rational spinor speed-gap experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-pell-sharp-full-rational-speed-gap), take odd $H$, write $s=b+c+d$ and put $N=H^2F$. Then
 
 $$
-\ell\cdot R_qr=\frac{(3Q^2-P^2)(Q^2-3P^2)}{H^2}=\frac{2H+1}{H^2}.
+s^2+3a^2=(3H^2+N)/2,\qquad N\equiv3\ \text{or}\ 11\pmod{12}.
 $$
 
-The squared-speed gap tends to zero as $n$ grows, with both tangents perpendicular and nonzero throughout the family. Endpoint and total clock equivalence hold exactly on every row. Equal local axial speeds are approached in the limit.
+Exactly one of the four numerators is odd, so $a,s$ have opposite parity, giving the residue modulo four. Modulo three we have $N\equiv2s^2$. For an odd prime $p\equiv2\pmod3$, divisibility of $s^2+3a^2$ by $p$ forces $p$ to divide both $a$ and $s$. Otherwise $s/a$ would be a square root of $-3$ modulo $p$, and $(-1+s/a)/2$ would be a nontrivial cube root of unity, contradicting $3\nmid(p-1)$. An exponent of one for such a prime on the right therefore rules out that $N$.
 
-<a id="population-clock-native-eighth-chord-prime-frequency"></a>
+Take $N=-1$ and $p=11$. For odd $H\equiv\pm2\pmod{11}$ the numerator $3H^2-1$ is divisible by eleven. Each class has eleven lifts modulo 121. Since $6H$ is nonzero modulo eleven, exactly one lift per class has $121\mid3H^2-1$. This single obstruction excludes a set of relative natural density $20/121$ among all odd heights from attaining equality.
 
-**When every pair in a row starts from the same chosen spinor, which even moment of the four-tick chord first records that choice?** `MODEL` In the [endpoint-chord experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-four-tick-reunion-resolution-law), fix a unit spinor $q$ and run all 4096 ordered gate pairs. Let $R$ be the rotation matrix of $w\mapsto qwq^{-1}$ in the $i,j,k$ frame, let $D$ be the chord between the two word endpoints and take $\mathbb E$ over the gate pairs alone.
+For example, at $H=13$ the only allowed numerators of magnitude below eleven are $-1,3,-9$. The corresponding right sides are $253=11\cdot23$, $255=3\cdot5\cdot17$ and $249=3\cdot83$, each with a prime of the stated kind to exponent one. The choice $(a,b,c,d)=(-9,-6,-4,6)$ has squared norm $169$, least denominator $13$, and gives $N=11$. The exact minimum normalized speed gap at this height is consequently $11/169$.
 
-`ARGUED` In the class where both relative factors are imaginary units, of weight $9/16$, the dot product $u$ takes the values $\pm R_{ij}$ with equal weights on the coordinate pairs and signs. Consequently $\mathbb E[u^2\mid\text{this class}]=1/3$, because the three columns of $R$ each have unit length, and all odd moments vanish. Together with the two constant-chord classes this gives, for every $q$,
+<a id="measurement-arc-native-clock-spectrum-height-doubling"></a>
 
-$$
-\begin{aligned}
-(\mathbb E D^2,\mathbb E D^4,\mathbb E D^6)&=(15/8,9/2,12),\\
-\mathbb E D^8&=33+\sum_{i,j=1}^3 R_{ij}^4 .
-\end{aligned}
-$$
-
-For example $q=(3+4k)/5$ gives $\mathbb E D^8=13949604/390625$, also obtained by direct summation over the integer-coded gates. For an axial preparation $q=\exp(k\theta/2)$ the formula becomes $2\mathbb E D^8-71=\cos(4\theta)$. Each reading uses endpoint chords alone. Setting a continuously varying starting angle across rows requires external calibration.
-
-For a fixed integer $m\ge2$ prescribe $\theta=\gamma\log m$ on row $\gamma$, counting $0<\gamma\le X$ with analytic multiplicity. The [book's frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^4$ yield
+**Does doubling an odd preparation height $h$ add local clock readings?** `ARGUED` Use the signed reading $F(q)=\ell\cdot(q\ell q^{-1})$ from the [bilateral reversal experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-pell-sharp-full-rational-speed-gap), with $\ell=i+j+k$. Let $\mathcal F_H$ consist of its values on rational unit spinors with least denominator exactly $H$. For every odd $h$,
 
 $$
-\frac1X\sum_{0<\gamma\le X}(2\mathbb E_\gamma D^8-71)
-=-\frac{\Lambda(m)}{2\pi m^2}+O_m\!\left(\frac{\log^2 X}{X}\right).
+\mathcal F_{2h}=\mathcal F_h .
 $$
 
-Using the 128 positive ordinates below height 284 in 128-bit ball arithmetic gives the height-normalized sums $-0.01192,-0.02951,-0.06245$ for $m=2,4,6$ respectively, rounded to five decimals. In the same four-tick experiment the second, fourth and sixth moments are constant for every choice of angle. The eighth moment carries the arithmetic readout.
+The native Hurwitz unit $t=(1+i+j+k)/2$ commutes with $\ell$, so right multiplication by $t$ or $\bar t$ preserves the whole vector $q\ell q^{-1}$. If $q=(a+bi+cj+dk)/h$, the sum of the four integer squares is an odd square. Exactly one numerator is odd by reduction modulo four. Each numerator of $qt$ over $2h$ is a signed sum of all four, hence odd. If an odd prime dividing $h$ divided all the new numerators, multiplying back by the conjugate and clearing powers of two would give the same divisor in every old numerator. Thus $qt$ has least denominator $2h$.
 
-<a id="population-clock-two-labelled-native-chords-determine-zero-phase"></a>
+Conversely, if a primitive preparation has even denominator $H$, the four squared numerators sum to zero modulo four. Primitivity forces all four to be odd, and reduction modulo eight then gives $H=2h$ with $h$ odd. Write both $qt$ and $q\bar t$ over $4h$. For the first spinor, the scalar numerator is $a-b-c-d$. The differences of its other numerators from the scalar are $2(b+c),2(c+d),2(b+d)$, all divisible by four. Since $qt+q\bar t=q$, corresponding numerators of the two spinors sum to twice the original odd numerator. Exactly one of the two spinors has four numerators divisible by four. Its least denominator is $h$, since any further common divisor would have an odd prime factor and inverse multiplication would cancel that prime in the original preparation. This degeneracy comes from the symmetry of the preparation. On the Pell family attaining the odd-height bound, the minimum absolute reading at height $2h$ is again $1/h^2$.
 
-**Can two labeled gate-pair chords recover the direction of a zero phase lost in the unlabeled statistics?** `MODEL` In the [four-tick experiment with axial start $q=\exp(k\theta/2)$](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-eighth-chord-prime-frequency), compare $AABB$ and $ABBA$ in each setting. Use signs $(+++)$ on both sides of $A$. In the first setting take both sides of $B$ to be $(+-+)$. In the second use $(++-)$ on the left and $(+-+)$ on the right. Measure the two endpoint chords $D_1,D_2$ and keep the setting labels.
+<a id="measurement-arc-octant-prime-fourth-clock-measure"></a>
 
-`ARGUED` For one side with $a=(+++)$ and $b=(+-+)$, the relative rotor $(ab^2a)^{-1}a^2b^2$ is $-i$. Changing $b$ to $(++-)$ gives $-j$. Thus the first setting compares $-i,-i$ on its two sides, and the second compares $-j,-i$. Rotation about $k$ sends $i$ to $i\cos\theta+j\sin\theta$, giving
+**Do equal limiting frequencies in all eight octants determine the preparation law?** `MODEL` Add the [octant cuts of §30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) to the [single norm-five arc experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-one-prime-speed-resolution-frequency). For each integer $1\le m\le N$, run the fixed pair of routes from each of four equally weighted starts $q=h z^m$, $h=1,i,j,k$. Average over all $4N$ preparations before taking $N\to\infty$. In unit radius and unit light speed choose a common tick length $D>2\pi/3$, so both segment speeds are subluminal for every start. Write $\ell=(1,1,1)$, $X=R_q\ell$ and $E=|\ell\cdot X|$ for the dimensionless local speed-gap reading. A second ensemble prepares its starts with normalized Haar measure on $S^3$.
+
+`ARGUED` In the first ensemble $X$ lies on two latitude circles at heights $+1$ and $-1$. For each fixed $h$ the prime rotation gives a uniform limiting planar angle. The four choices of $h$ act by coordinate sign changes, two preserving the height and two reversing it. The limiting law is therefore $X=(\sqrt2\cos\phi,\sqrt2\sin\phi,\epsilon)$ with uniform $\phi$ and an independent fair sign $\epsilon$. In the Haar ensemble $X$ covers the entire sphere of radius $\sqrt3$ uniformly. Both give weight $1/8$ to each open octant and satisfy $\mathbb E[XX^{\mathsf T}]=I_3$.
+
+Resolve the two segment speeds within their ticks and use their squared difference to obtain $E$. On the latitudes $E$ has the law of $|1+2\cos\phi|$. Using $\mathbb E[\cos^2\phi]=1/2$, $\mathbb E[\cos^4\phi]=3/8$ and the vanishing odd cosine moments gives $\mathbb E[E^4]=19$. On the uniform sphere, equal-height bands have equal areas, so the signed reading $\ell\cdot X$ is uniform on $[-3,3]$ and $\mathbb E[E^4]=81/5$. The fourth moments differ by $14/5$. The limiting octant frequencies and second moments therefore leave the preparation law of $X$ underdetermined. The accumulated proper time of either route also distinguishes the distributions. Each route spends two ticks at each of the two squared speeds $\{\mu^2(6-2E),\mu^2(6+2E)\}$. Thus both routes on the same preparation give
 
 $$
-(D_1^2,D_2^2)=(2-2\cos\theta,\,2-2\sin\theta).
+\tau(E)=2D\bigl(\sqrt{1-\mu^2(6-2E)}+\sqrt{1-\mu^2(6+2E)}\bigr).
 $$
 
-The two readings determine $\theta\bmod 2\pi$. For any two input angles the Euclidean separation of the reading vectors is exactly $4|\sin((\theta-\phi)/2)|$. A single fixed continuous real reading cannot identify every angle on the circle, since there is no continuous injection of a circle into the real line. When $\theta=\gamma\log m$, using the conjugate ordinate $-\gamma$ preserves the first component and reflects the second about $2$. The second resolves the orientation whenever $\sin\theta\ne0$.
-
-If the experiment still uses all 4096 pairs but discards their labels, the active branch records only the equally weighted signed entries $\pm R_{ij}$. It retains the unordered magnitudes $|\cos\theta|,|\sin\theta|$ together with fixed entries. Two axial angles have identical full unlabeled chord distributions precisely when $\phi=\pm\theta+n\pi/2$ modulo $2\pi$. Necessity follows by recovering $\cos4\theta$ from the eighth moment. Conversely, sign changes and the interchange of the two magnitudes leave the distribution invariant. This characterizes observational equivalence for the same native experiment with and without the address labels.
+For $0<E\le3$ the positive derivative of the first square root is smaller in magnitude than the negative derivative of the second. Thus $\tau$ is strictly decreasing on $[0,3]$. The two different laws of $E$ give different distributions of the accumulated clock reading.

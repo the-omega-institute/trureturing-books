@@ -966,7 +966,7 @@ $$
  =-\frac{282234883}{102400000}>-\frac{61977}{22400}>-\frac{121}{40}.
 $$
 
-限制到 $\mathcal S_{01}$ 也得到同一更强下界。平衡三扇区之外的 $1021$ 个相位扇区仍含有真实的连续尾方向；$s=2$ 的一个基向量就与 $\mathcal S_{\rm bal}$ 正交。要覆盖全连续混合尾，仍须控制这些方向的能量及全部耦合。完整残差 Gram 的验收和保留有限秩 Schur 修正的 $17/2$ 谱隙也仍未解决。[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)不变；一般 Dedekind、Hecke、Artin GRH 与零点单重性仍分别开放。
+限制到 $\mathcal S_{01}$ 也得到同一更强下界。平衡三扇区之外的 $1021$ 个相位扇区仍含有真实的连续尾方向；$s=2$ 的一个基向量就与 $\mathcal S_{\rm bal}$ 正交。[五扇区的完整混合型下界](appendix-b-cm-five-sector.md)把 $s=\pm2$ 及其全部耦合一并纳入；全连续混合尾仍须控制其余方向和跨空间耦合。完整残差 Gram 的验收和保留有限秩 Schur 修正的 $17/2$ 谱隙也仍未解决。[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)不变；一般 Dedekind、Hecke、Artin GRH 与零点单重性仍分别开放。
 
 ### 适合支撑穷尽的目标
 

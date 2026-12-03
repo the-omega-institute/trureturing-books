@@ -2,10 +2,6 @@
 
 记 $\gamma_n$ 为按重数排列的第 $n$ 个正零点的纵坐标。从[第 3.4 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4)围绕 $\gamma_{11431}$ 的有限窗口出发，这里的取样范围扩展到完整的带符号零点谱。选定中心后，按下文归一化的泊松权重抽样。若开放多个中心，先抽中心，再按给定中心的分布抽取正负纵坐标。味概率与时钟强度都对这一次抽样取平均。
 
-<a id="ou-native-bridge-weil-prime-trace"></a>
-
-[闭路面积相位与魏尔素数迹](appendix-a-two-shape-tangent-clocks.md#ou-native-bridge-weil-prime-trace)
-
 圆弧路径的几何检验包括[恒速计时与平行输运](#ou-isotropic-speed-transport)，以及[各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)。从输运差到素数读数的推导见[零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)。有序输运与端点辨识见[旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)。独立细分下的素数读数见[可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)。
 
 **在完整零点谱上，正核能给选定壳层多大的权重？** 由经典黎曼猜想的定理 [@thm-ou-ch03-imported-rh]（[冻结的 Lean 声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)），每个非平凡零点都在临界线上，写成 $1/2+i\gamma$，求和时均按重数计。取 $a>0$ 和实中心 $u$，将完备函数 $\xi$ 在高度 $\gamma$ 与 $-\gamma$ 处的零点配对。对配对后的阿达马乘积取对数导数，得到精确归一化

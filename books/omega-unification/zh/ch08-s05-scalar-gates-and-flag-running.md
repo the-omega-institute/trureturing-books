@@ -22,6 +22,30 @@ $f$ 与 $Q$ 在同一组正高度变号，故可选整体符号使 $fQ\ge0$。�
 
 将检验用于左上 $2\times2$ 的四项，行列和均为一便给出全部九项模方在每个正高度相等。若尺度相异，两分母互素，每个公共模方只能是多项式，由分子次数界可知它必为常数。因此任一模方随高度变化，就迫使 $\lambda_1=\lambda_2$。壳作用仍须给出质量标架、单门形式、共同高度律与条件联合响应。区分 CP 共轭还需随共轭变号的带符号观测量。
 
+若共同味响应还须逐零点保留折弧的干涉读数，可以在三点弧 $1,k,-j$ 上检验。以直达弧作参考，取霍普夫轴 $i$ 和右纤维作用 $x\mapsto xe^{it}$。两路总钟时均校为一，折弧每腿半拍。两路长度分别为 $\pi/2$ 和 $\pi$，因此采用不同角速度。两路的霍普夫终点相同。沿用第二章固定取向的扭转支增益 $\eta_\gamma=i(\rho-1)/\rho$，其模为一，负实部为 $b(\gamma)=\gamma/(\gamma^2+1/4)$。[水平输运](https://github.com/the-omega-institute/trureturing-books/blob/ec5f685f69629a304ed9d53a95816fe56cfade7c/books/omega-unification/zh/ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-2) · [扭转支增益](https://github.com/the-omega-institute/trureturing-books/blob/ec5f685f69629a304ed9d53a95816fe56cfade7c/books/omega-unification/zh/ch02-quaternion-clocks-and-haar-zeros.md#L168)
+
+假设参考臂与闭路臂保持相干，固定 $a_0,b_0>0$ 且 $a_0^2+b_0^2=1$。对复响应 $f$，制备 $s_f=(a_0,b_0f)^\top/\sqrt{a_0^2+b_0^2|f|^2}$，分别用 $t_\pm=(a_0,\pm b_0)^\top$ 探测。实射影核的秩一投影计算也适用于复振幅。$s_fs_f^*t_\pm t_\pm^*$ 的迹是 $(t_\pm^*s_f)(s_f^*t_\pm)$，所以两次概率为 $p_\pm=|a_0^2\pm b_0^2f|^2/(a_0^2+b_0^2|f|^2)$。相减得到
+
+$$
+Y(f)=\frac{p_--p_+}{4a_0^2b_0^2}=-\frac{\Re f}{a_0^2+b_0^2|f|^2},\qquad Y(\eta_\gamma)=b(\gamma).
+$$
+
+[实射影核](https://github.com/the-omega-institute/trureturing-books/blob/ec5f685f69629a304ed9d53a95816fe56cfade7c/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L218)
+
+记 $z_\gamma=(e^{i\gamma\omega_1},e^{i\gamma\omega_2})$，其中 $\omega_1=\theta_{724}-\theta_{244}$、$\omega_2=\theta_{804}-\theta_{244}$。固定整数 $d\ge0$，取 $f=P/Q$，两个 Laurent 多项式的指数都在 $[-d,d]^2$ 内，且每个样点均有 $Q(z_\gamma)\ne0$。同一对 $P,Q$ 用于整窗，系数可逐窗重选。对充分大的 $T$，令 $E_d(T)$ 为 $[T,2T]$ 内全部正零点纵坐标上 $|Y(f(z_\gamma))-b(\gamma)|$ 的最大值对这些响应取下确界。记 $m_T=(b(T)+b(2T))/2$、$\Delta_T=(b(T)-b(2T))/2$。由于 $b$ 在窗内递减，单位模常数 $f=-m_T+i\sqrt{1-m_T^2}$ 给出 $E_d(T)\le\Delta_T$。
+
+对任意固定的 $0<\delta<1/4$，两带 $(T,(1+\delta)T]$ 和 $((2-\delta)T,2T]$ 各自在双钟环面上等分布。整数模态 $(m,n)$ 的频率为 $\nu=m\omega_1+n\omega_2$。若频率为零，就得到一条只涉及 $244,724,804$ 的关系。唯一生成关系 $\theta_{136}=\theta_{12}+\theta_{68}$ 的支撑与之不交，故 $m=n=0$。对固定的 $\nu>0$，冻结的临界线结论给出 $(e^\nu)^\rho=e^{\nu/2}e^{i\nu\gamma}$，因此朗道公式给出任一带端点以前的 $e^{i\nu\gamma}$ 和为 $O_\nu(T)$。负频率取共轭。两端前缀和相减，再除以黎曼–冯·曼戈尔特公式给出的按重数计数 $\delta T\log T/(2\pi)+O_\delta(T)$，每个非零模态的均值为 $O_{\nu,\delta}(1/\log T)$，由韦伊判据即得等分布。[弧角关系](https://github.com/the-omega-institute/trureturing-books/blob/ec5f685f69629a304ed9d53a95816fe56cfade7c/books/omega-unification/zh/ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1) · [冻结临界线结论](https://github.com/the-omega-institute/trureturing/blob/a8466f5366a9955e26d34cf911d55e9c644ce3c8/D5/S3/Zeros/GRH.lean#L18)
+
+给定 $\varepsilon>0$，取 $\delta<\min(1/4,\varepsilon)$。窗内 $|b'(t)|\le T^{-2}$，因此若误差小于 $\Delta_T-\varepsilon/T$，则 $Y-m_T$ 在低带样点全正、高带样点全负。乘以样点处的正分母 $a_0^2|Q|^2+b_0^2|P|^2$，保号并得到
+
+$$
+H=-\Re(P\bar Q)-m_T(a_0^2|Q|^2+b_0^2|P|^2).
+$$
+
+将这个非零实三角多项式归一化到最大绝对值一。由傅里叶积分公式，每个系数的绝对值至多为一，频率落在 $[-2d,2d]^2$。逐项求和给出最大角距离下的 Lipschitz 界 $L=4d(4d+1)^2$，故在绝对极值点周围半径 $r=1/[2(1+L)]$ 内保持同号。用半径 $r/2$ 的球预先作一个有限覆盖，两带最终都到访每个球。即使极值随拟合移动，两带也各有样点距它小于 $r$，必有一带与所需符号矛盾。结合上界和 $\Delta_T=1/(4T)+O(T^{-3})$，得到锐误差 $E_d(T)=(1/4+o(1))/T$。
+
+这个锐界是相干模型内的手工推导。若味折叠要求逐点误差为 $o(1/T)$，响应就须超出上述固定绕数的有理模型。壳作用与轻谱投影仍须给出相干参考的制备，并确定投影后的响应保留哪些输入。该读数在 $f\mapsto\bar f$ 下保持不变。
+
 ## `IC24` 约束下的有序标架跑动预算 {#sec-ou-ch08-ic24-flag-running-budgets}
 
 在 [第 8.5 节](ch08-flavor-boundaries-and-gates.md#prob-ou-ch08-common-flavor-law) 设定的同一公共环境标识下的成对高能标幺正对齐条件下，变分跑动被积量 $\|[K,\Lambda]\|_{\mathrm{op}}/\delta$ 在等距常谱间距处取得下界 $\|[K,\mathrm{diag}(0,1,2)]\|_{\mathrm{op}}$。

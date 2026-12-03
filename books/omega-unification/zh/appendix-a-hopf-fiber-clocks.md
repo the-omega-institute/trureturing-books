@@ -213,26 +213,6 @@ $$
 
 这项标定还给出锐利的有限误差界。若所有矩阵单位测试的每个矩阵元都准确到 $\eta$，则每条射线的概率与 $1/12$ 之差至多为 $\eta$。这是因为每个概率等于该置换的总权重与三个带相应符号的权重和相加后除以四，四项的误差各不超过 $\eta$。因此，遗漏一条射线必使某个受测矩阵元出现至少 $1/12$ 的误差。在同组其余三条射线上保留原权重，把缺失质量均分给另外两组的八条射线，正好达到这个界。此处的最少制备数针对用同一分布标定整个共轭平均的要求。
 
-<a id="ou-native-hurwitz-triple-distance"></a>
-
-**三次重用同一旋子时，偏离最近原生方向能保证多大的告警概率？** `MODEL` 令 $\mathcal H$ 为十二条赫尔维茨射线，代表元取四个坐标单位向量及八个 $(1,\pm1,\pm1,\pm1)/2$。在标定好的标架内，用同一未知单位旋子 $q$ 制备三个独立的归一化 Choi 态。把 $q^{\otimes3}$ 投到 $\{h^{\otimes3}:h\in\mathcal H\}$ 的张成空间的正交补，告警概率为 $F(q)=5\sum_i q_i^4-4\sum_i q_i^6-1$。到最近原生射线的重叠亏损记为 $d(q)=1-\max_{h\in\mathcal H}|q\cdot h|^2$。
-
-`ARGUED / CERT` 全部单位旋子都满足 **$F(q)\ge(5/6)d(q)$**。系数不能提高。在 $(2,1,1,0)/\sqrt6$ 处，$F=5/18$、$d=1/3$。此向量各坐标独立变号、任意置换所得的方向，给出全部非原生取等情形。特别地，若已知 $d(q)\ge\delta$，在 $N$ 个独立的三次重用实验中始终未告警的概率至多为 $(1-5\delta/6)^N$。
-
-可用如下有限整数计算复核这个全局界。将绝对坐标递减排列，写成 $q=x/\sqrt S$，其中 $x_0\ge x_1\ge x_2\ge x_3\ge0$、$S=\sum_i x_i^2$。最近射线的绝对重叠为 $M/(2\sqrt S)$，其中 $M=\max(2x_0,\sum_i x_i)$。把下式看成四个非负变量 $\lambda_j$ 的多项式：
-$$
-24S^3(F-5d/6)=120S\sum_i x_i^4-96\sum_i x_i^6-44S^3+5M^2S^2,\qquad x=\sum_{j=1}^4\lambda_j v_j.
-$$
-取生成向量 $A=(1,0,0,0)$、$B=(1,1,0,0)$、$C=(2,1,1,0)$、$D=(3,1,1,1)$、$E=(1,1,1,0)$、$G=(1,1,1,1)$。在截面 $x_0=1$ 上，排序区域是四面体 $ABEG$。平面 $\sum_{i>0}x_i=1$ 经过 $B$，在 $AE,AG$ 上分别切出射线 $C,D$。平面的另一侧为以 $B$ 为顶点、底面为 $CEGD$ 的四棱锥，以 $CG$ 切底得到后两行。
-
-| 有序生成向量与 $M$ | 正系数个数（共 84 个） | 最小正系数 | 四个纯六次系数 | 六个 $\lambda_i^3\lambda_j^3$（$i<j$）的最小系数 |
-|---|---:|---:|---|---:|
-| $A,B,C,D$，$2x_0$ | 78 | 16 | $0,16,0,576$ | 112 |
-| $B,C,E,G$，$\sum_i x_i$ | 78 | 9 | $16,0,9,0$ | 448 |
-| $B,C,D,G$，$\sum_i x_i$ | 78 | 16 | $16,0,576,0$ | 896 |
-
-逐行按所列向量形成四个线性式 $x_i=\sum_j(v_j)_i\lambda_j$，代入上式，收集所有 $\lambda_1^{k_1}\cdots\lambda_4^{k_4}$、$\sum k_j=6$ 的系数即可再生表格。每行另外六个系数均为零。任意两个 $\lambda_j$ 同为正时，混合三次乘三次项严格为正；只剩一个正坐标时，纯六次项仅在 $A,C,G$ 上消失。其中 $A,G$ 属于原生射线，$C$ 给出上面的非原生取等方向。
-
 ### 实旋子射线上的标定 {#ou-fiber-real-spinor-ray-calibration}
 
 [实旋子射线的三轴标定与复算](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration)。
@@ -310,6 +290,45 @@ $$
 这是把两个共轭交叉指数展开并保留幂差 $k$ 所得。奇矩非零时，相应角模的环上二次型严格为负。先用有限个点质量的加权和逼近环上测试，再把每个点质量换成积分为一的光滑小支撑函数，保留原权重。取足够细的分点和足够小的支撑，核的连续性保证严格负号传给有界紧支撑的体积测试。
 
 连续泊松律在 $K=-s$ 时有 $b=0$，所有奇矩都为零。若共同角律支撑在有限的 $F_N$ 上，设其支撑点和质量为 $z_\ell,w_\ell$，共有 $J$ 点。$c$ 的非零整数次幂不可能等于 $-1$，故 $z_\ell^2$ 两两相异。前 $J$ 个奇矩是以 $z_\ell^2$ 为节点的 Vandermonde 矩阵乘向量 $(w_\ell z_\ell)_\ell$。矩阵可逆且该向量非零，因此某个奇 $k\le 2J-1\le 4N+1$ 给出严格负号。角度取反交换两侧距离，因此中心化取整与取反相容，两端仍是 $F_N$ 上的独立抽取，奇模障碍依然成立。这一障碍针对固定增益和指定交换下的独立抽取。要判定背景混合后的符号，还需用指定权重积分。
+
+`ARGUED` 误差虽小，配对核的精确正性仍取决于每个角模。固定背景和非零增益 $K=se^{i\phi}$，令 $\Pi$ 为前向角对 $(\alpha,\beta)$ 的联合概率律，允许两角相关，但同一个律用于所有端点和测试。记 $t=\phi+\beta-\alpha\bmod 2\pi$。在共同标架内，交换分支共轭增益并对调角对，故 $t$ 变为 $-t$。等权平均得到对称相位律 $\mu$，其傅里叶系数为
+
+$$
+a_k=\int e^{ikt}\,d\mu(t)=\mathbb E_\Pi\cos\bigl(k(\phi+\beta-\alpha)\bigr),\qquad a_{-k}=a_k,\quad a_0=1.
+$$
+
+在平方半径为 $u>0$ 的圆上，先前的交叉指数展开给出环系数 $e^{-2Du}a_k\sum_{h\ge0}(su)^{2h+k}/[h!(h+k)!]$（$k>0$）。乘子严格为正，故若 $a_k<0$，相应环测试为负，并可如上转为任意正半径端点球内的体积测试。若所有 $a_k\ge0$，张量 Gram 展开中 $v^m\bar v^n$ 的权重 $s^{m+n}a_{m-n}/(m!n!)$ 均非负，故逐背景精确反射正性等价于各模非负。
+
+对任一相位 $q$，$\frac1N\sum_{k=1}^N a_k e^{-ikq}$ 趋于 $\mu(\{q\})$。这是因为积分内的有限几何和平均在 $t=q$ 时为 $1$，其余处趋于 $0$，且模至多为 $1$，可用支配收敛。若 $a_k$ 最终非负，平均 $|a_k|$ 与平均 $a_k$ 的极限同为 $\mu(\{0\})$。三角不等式遂给出 $\mu(\{q\})\le\mu(\{0\})$。因此只要有原子，正性就要求零相位有原子。对有原子而零处无质量的律，严格负模有无穷多个。
+
+对固定的可数准许角对集（交换分支允许对调后的角对），配对律必有原子。由于零相位在取反下不动，其质量等于 $\Pi\{\beta-\alpha=-\phi\bmod 2\pi\}$。若可自由选择，则把全部概率放在任一匹配角对上便有 $a_k=1$，所以存在匹配对当且仅当存在正制备。指定律仍须检查各模。例如零相位质量为 $\epsilon$、其余在 $\pi$ 时，$a_1=2\epsilon-1$。每个角对只固定一条匹配射线，故匹配射线至多可数。
+
+若两端都允许 $S=\{j\theta+\ell\pi/2\bmod 2\pi:j\in\mathbb Z,\ 0\le\ell<4\}$，因 $S-S=S$，匹配恰要求 $K/s\in\langle c,i\rangle$。加入原生半转后，负实增益可选 $(0,\pi)$。
+
+若所有质量与零相位的圆周距离至少为 $\Delta\in(0,\pi]$，由几何求和，Fejér 核 $N^{-1}|\sum_{j=0}^{N-1}e^{ijt}|^2$ 在支撑上至多为 $1/[N\sin^2(\Delta/2)]$。取 $N=\lfloor\csc^2(\Delta/2)\rfloor+1$，其积分小于常数项 $1$。因其余弦系数在 $1\le k<N$ 时为正，故首个严格负模满足 $k_{\min}\le N-1$。精确的统一上界由正弦加权的 Fejér 和给出。令 $n=\lfloor\pi/\Delta\rfloor+1$、$\rho=\pi/n$、$b_j=\sin(j\rho)$（$1\le j<n$，其余为零），定义
+
+$$
+Q(t)=\left|\sum_{j=1}^{n-1} b_j e^{ijt}\right|^2,\qquad H(t)=(\cos t-\cos\Delta)Q(t).
+$$
+
+$Q$ 的复傅里叶系数为 $R_k=\sum_j b_jb_{j+k}\ge0$。由正弦递推，$(\cos t-\cos\rho)Q(t)$ 的常数项为零，第 $k$ 个系数（$1\le k<n$）为 $b_{n-1}b_{n-k}/2$，来自递推在 $j+k=n$ 处的边界项。于是 $H$ 的常数项为 $(\cos\rho-\cos\Delta)R_0>0$，其余系数非负，次数至多为 $n-1$。支撑上 $H\le0$，积分后必有负模，故 $k_{\min}\le n-1=\lfloor\pi/\Delta\rfloor$。
+
+此界对给定间隙的角度律是锐的。令 $m=n-1$，将全部 $m$ 次单位根的均匀律转过 $\Delta$ 后作取反对称化。因 $\Delta\le\pi/m$，其最近相位距零恰为 $\Delta$。前 $m-1$ 模为零，而 $a_m=\cos(m\Delta)<0$，因为 $\pi/(m+1)<\Delta\le\pi/m$。
+
+`ARGUED` 设相对角律在 $S$ 上仅有有限支撑，并假设 $1,\phi/(2\pi),\theta/(2\pi)$ 在 $\mathbb Q$ 上线性无关。每个相对角有唯一标签 $(j,\ell)$，记其质量为 $w_{j,\ell}$。按 $k\bmod 4$ 分组得到
+
+$$
+\begin{aligned}
+P_r(z)&=\sum_j z^j\sum_{\ell=0}^3 w_{j,\ell}i^{r\ell},\\
+a_k&=\Re\bigl(e^{ik\phi}P_r(e^{ik\theta})\bigr),\qquad r=k\bmod 4 .
+\end{aligned}
+$$
+
+在 $k=4n+r$ 上，每个非平凡环面特征标 $(h,d)\in\mathbb Z^2\setminus\{(0,0)\}$ 对应的指数项公比为 $e^{4i(h\phi+d\theta)}\ne1$。等比平均趋于零，故由 Weyl 判据，$(k\phi,k\theta)$ 在各余类内关于环面 Haar 测度等分布。若 $P_r\equiv0$，整个余类皆为零。否则乘单项式可化为非零普通多项式，故 $P_r(e^{iy})$ 仅在有限个 $y$ 处为零。对其余 $y$，$\Re(e^{ix}P_r(e^{iy}))$ 在 $x$ 的两个半圆上分别为正和为负。由 Fubini 定理，零集测度为零，又包含三种符号集合的边界，故该余类内负、正、零模的比例趋于 $(1/2,1/2,0)$。
+
+若有 $z_0$ 个恒零余类，则在 $1\le k\le N$ 上计数的比例趋于 $((4-z_0)/8,(4-z_0)/8,z_0/4)$。由于 $P_0(1)=1$，余类 $0$ 总有两种严格符号。余类 $1,3$ 同时恒零恰当每行 $w_{j,0}=w_{j,2}$ 且 $w_{j,1}=w_{j,3}$。余类 $2$ 恒零恰当每行 $w_{j,0}+w_{j,2}=w_{j,1}+w_{j,3}$。在 $j=0$ 行上分别均匀选取 $\ell$ 于 $\{0\}$、$\{0,1\}$、$\{0,2\}$ 或 $\{0,1,2,3\}$，即可实现负模密度 $1/2,3/8,1/4,1/8$。
+
+经典 RH 给出非平凡零点的实部 $1/2$。实际离散纵标对应的双钟增益是否为零、其非零相位是否匹配或满足上述线性无关条件，仍待判定。在 $64$ 地址体系中执行相应的端点制备和读出也仍待建立。[经典 RH 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ## 通过隐藏原生门字恢复相对相位 {#ou-fiber-hidden-native-phase}
 
@@ -978,16 +997,3 @@ $$
 - <a id="ou-body-normal-bilateral-rotor"></a>[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
 - <a id="ou-body-normal-right-join"></a>[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
 - <a id="ou-s3-transport-gram-deficit"></a>[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)
-
-## 用共轭类与纤维探针辨认四分之一转分支 {#hopf-native-component-probes}
-
-- <a id="hopf-probe-quarter-class-coherent-query-count"></a> [若测站以自旋门作用在探针上，要查询多少次才能分出一对已知候选？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-class-coherent-query-count)
-- <a id="hopf-probe-quarter-hopf-axis-parity"></a> [丢弃旋子的纤维相位，只留下它把 $i$ 送往的方向，还能读出正交分支吗？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-axis-parity)
-- <a id="hopf-probe-quarter-hopf-dark-zero-budget"></a> [要做多少次暗端口试验，才能分辨霍普夫轴的小偏转？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-dark-zero-budget)
-## 角分辨率、有理轨道与重复霍普夫测量 {#hopf-native-station-resolution}
-
-- <a id="hopf-probe-quarter-hopf-two-station-resolution"></a> [两端测站都可以移动时，单轴读数会把两个不同分支拉得多近？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-two-station-resolution)
-- <a id="hopf-probe-quarter-three-label-universal-probe"></a> [只知道一个自旋门的分母上限，不预先给出两个候选，怎样读出它属于哪个正交分支？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-three-label-universal-probe)
-- <a id="hopf-probe-quarter-hopf-rational-orbits"></a> [改变仪器的起始方向，哪些有理切片可以由同一个旋子相连？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-rational-orbits)
-- <a id="hopf-probe-quarter-hopf-two-input-risk"></a> [只有独立制备的自旋态可读时，增加一根正交输入轴能节省多少次重复？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-two-input-risk)
-- <a id="hopf-probe-quarter-hopf-spectrum-band"></a> [把细小的霍普夫轴读数差编码为延迟后，零点钟需要多宽的谱带才能辨认它？](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-spectrum-band)

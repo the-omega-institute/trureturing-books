@@ -226,6 +226,246 @@ $$
 
 在 $|d|=1$ 处按单组实验定义 $\mathcal I=1$。因此在整个四分之一转角模型中，$\mathcal I=1$ 当且仅当 $G=1$；$\mathcal I=0$ 当且仅当 $K=0$。一般情况下，一次调用的增益为 $G=k_1$，多次弱偏置实验的局部系数则为 $\mathcal I$，二者各由自己的精确实验决定。
 
+## 单角偏转如何分开一次与两次直角转向 {#ou-tft-rotation-detuned-right-joins}
+
+`MODEL / ARGUED` 在同一完整调用接口中，一次与两次实际直角转向可以有相同的一次增益，在四分之一转角处甚至有相同的完整统计实验；只改变一个已知角度，就能用两次调用严格分开它们的判别风险。下面给出精确通道、两次直角系统的全策略最优值，以及一次直角系统的可行严格改进。证明沿用本页的新鲜隐藏掩码与固定已知标定，所有控制标签仍隐藏。
+
+取右手坐标轴 $i,j,k$，并令
+
+$$
+\begin{aligned}
+a&=i,\quad b=j,\quad c=sj+uk,\quad
+u=\sqrt{1-s^2},\quad e=sk-uj,\\
+|s|&<1,\quad \beta=\gamma=\pi/2,\quad 0<\alpha<\pi,\quad 0\le\mu\le1.
+\end{aligned}
+$$
+
+这里 $e\perp c$，且 $c\times e=a$。按 $c$、逆 $b$、$a$ 的顺序，标定输入 $e$ 的实际轨迹是
+
+$$
+e\ \longrightarrow\ \epsilon_3a
+\ \longrightarrow\ \epsilon_2\epsilon_3k
+\ \longrightarrow\ \epsilon_2\epsilon_3\cos\alpha\,k
+-\epsilon_1\epsilon_2\epsilon_3\sin\alpha\,b.
+$$
+
+每段输入都垂直于该段旋转轴，所以三段都是单位球上的最短大圆弧，长度依次为 $\pi/2,\pi/2,\alpha$。两处入、出单位切向量的内积依次为 $-s\epsilon_2\epsilon_3$ 与 $0$；第一处用 $\epsilon_3c\times(\epsilon_3a)=-e$，第二处用逆 $b$ 的切向量 $-\epsilon_3a$ 即得。因此每个符号三元组在 $s\ne0$ 时恰有一次直角转向，在 $s=0$ 时恰有两次；输入 $-e$ 把所有端点与切向量取负，结论相同。这些直角数属于所示标定路径，后面的判别策略仍可更换探针。两系统的总球面长度同为 $\pi+\alpha$；[同一实际边界上的共同端点与等时构造](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-body-two-right-joins)另有逆 Gauss 度量与路径条件。
+
+叉乘与偶部可直接算出
+
+$$
+K=J_aJ_bJ_c=be^{\mathsf T},\qquad
+A_aA_bA_c=s\cos\alpha\,bc^{\mathsf T}.
+$$
+
+第一式可在正交基 $e,c,a$ 上核对：$Ke=b$、$Kc=Ka=0$；第二式用 $A_bA_c=sbc^{\mathsf T}$ 与 $A_ab=\cos\alpha\,b$。
+
+局部记 $X,Z$ 为沿 $-e,c$ 的 Pauli 算子，$x=\Tr(X\rho)$、$z=\Tr(Z\rho)$ 为输入坐标，并置 $A=\mu\sin\alpha$、$B=s\cos\alpha$。输出只沿 $b$，故读取其正交本征态 $\lvert t_b\rangle$ 的符号 $t\in\{\pm1\}$ 已取得整个输出。精确的测量后制备通道为
+
+$$
+\begin{aligned}
+E_{h,t}&=\frac{I+t(hAX+BZ)}2,\\
+\mathcal E_h^{(s)}(\rho)
+&=\sum_{t=\pm1}\Tr(E_{h,t}\rho)\lvert t_b\rangle\langle t_b\rvert,
+\qquad \mathbb E_h t=hAx+Bz.
+\end{aligned}
+$$
+
+因为 $A^2+B^2=\mu^2\sin^2\alpha+s^2\cos^2\alpha\le1$，这些效果算子均为正。该等式确定线性通道，故张量恒等通道后也适用于任意辅助系统。$\|K\|=1$，所以前述[一次完整调用最优值](#ou-tft-rotation-one-call)给出两系统相同的精确风险 $(1-A)/2$ 与几何增益 $\sin\alpha$。
+
+**零共同项的精确实验。** 当 $B=0$，取一个独立符号 $L$，使 $\mathbb E_hL=hA$；测输入的 $X$ 得 $r$，输出 $t=rL$，再制备 $\lvert t_b\rangle$。其效果算子恰为 $(I+thAX)/2$，因此也在保留辅助系统时模拟原通道。反向用 $+X$ 探针即可读出 $L$。逐次替换新鲜调用，任意有限预算、辅助系统与自适应策略便都精确等价于独立 $L$ 抽样。在 $\alpha=\pi/2$ 处，所有 $s$ 都有 $B=0,A=\mu$，一次与两次直角系统的完整实验由此等价。
+
+对 $s=0$ 的两次直角系统，上述等价在每个 $\alpha$ 都成立。两个符号中，$++$ 的两假设概率之差为 $A$，$--$ 为 $-A$，两个异号字符串的差都为零。因此总变差为 $A$，包括相等似然时的随机决定，所有允许策略的两次最优风险恰为
+
+$$
+R_{2,\mathrm{two\ right}}^*=\frac{1-A}{2}.
+$$
+
+**两次调用的严格分离。** 对 $s\ne0$，先送入 $+X$，得到 $r$；第二次送入纯态 $\rho_r=(I+(X+rBZ)/\sqrt{1+B^2})/2$，得到 $t$，并猜 $h=t$。由
+
+$$
+\mathbb E_h r=hA,\qquad
+\mathbb E_h[t\mid r]=\frac{hA+rB^2}{\sqrt{1+B^2}},\qquad
+\mathbb E_h t=hA\sqrt{1+B^2}
+$$
+
+可得该策略在两个假设下的错误率都为
+
+$$
+R_{2,\mathrm{feedback}}=\frac{1-A\sqrt{1+B^2}}2
+<R_{2,\mathrm{two\ right}}^*
+\qquad(A>0,\ B\ne0).
+$$
+
+这个值还在以下受限类中最优：每次重新制备单比特输入，不保留量子系统，两次之间只用第一次的经典符号反馈，允许经典随机化。为证明上界，设第一次坐标为 $x,z$，分支 $r$ 上第二次坐标为 $x_r,z_r$，各满足坐标平方和不超过一。联合概率差是
+
+$$
+P_+(r,t)-P_-(r,t)
+=\frac A2\left[rx+t\bigl((1+rBz)x_r+rBxz_r\bigr)\right].
+$$
+
+令 $w_r=(1+rBz)x_r+rBxz_r$。对 $t$ 求绝对值和后，分支 $r$ 的总变差贡献为 $A\max(|x|,|w_r|)/2$。Cauchy–Schwarz 给出
+
+$$
+|w_r|\le\sqrt{(1+rBz)^2+B^2x^2}
+\le\sqrt{1+B^2+2rBz}=:Q_r.
+$$
+
+同时 $Q_r^2-x^2\ge(B+rz)^2\ge0$。因此总变差不超过 $A(Q_++Q_-)/2\le A\sqrt{1+B^2}$，最后一步是平方根的凹性。前述策略取 $x=1,z=0$、$x_r=1/\sqrt{1+B^2}$、$z_r=rB/\sqrt{1+B^2}$ 达到此界。随机化是这些实验的混合，读取相互正交输出后的额外处理也不能增大总变差。
+
+**并行纠缠输入与最优值的范围。** 受限类的最优值并非一般两次最优值。选择 Pauli 坐标的计算基，令 $\lvert\Phi^+\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2$，并让已知 Hadamard 算子 $H$ 交换 $X,Z$。把 $(I\otimes H)\lvert\Phi^+\rangle$ 的两个输入分别送入两次独立调用。单比特均值为零，且
+
+$$
+\langle X\otimes X\rangle=\langle Z\otimes Z\rangle=0,\qquad
+\langle X\otimes Z\rangle=\langle Z\otimes X\rangle=1.
+$$
+
+由效果算子的张量积，两个输出符号满足
+
+$$
+P_h(t_1,t_2)=\frac{1+2hABt_1t_2}{4},\qquad
+R_{2,\mathrm{entangled}}=\frac{1-2A|B|}{2},
+$$
+
+其中 $B\ne0$ 时猜测为 $h=\operatorname{sgn}(B)t_1t_2$，$B=0$ 时随机猜测；$2A|B|\le A^2+B^2\le1$ 保证概率合法。对 $A>0$，它恰在 $B^2>1/3$ 时严格优于上述受限类最优值。例如 $\mu=1,s=9/10,\alpha=\pi/4$ 时，纠缠策略风险为 $1/20$，受限类最优风险为 $(1-\sqrt{281}/20)/2>1/20$。这里比较的是一个明确的并行纠缠输入与已定义的反馈类；一次直角系统允许任意量子记忆的两次全局最优值仍未由这些计算确定。
+
+最后，共同输入退相干 $\rho\mapsto(\rho+X\rho X)/2$ 保留 $X$、消去 $Z$，故能从一次直角通道模拟 $B=0$ 的两次直角通道，且保持任意调用预算。严格的两次风险差排除了在每个调用预算下都成立的反向模拟。已知输入、输出坐标旋转也不能消去该分离：两假设 Bloch 矩阵的中点与半差的 Frobenius 范数分别为 $|B|$ 与 $A$，在这些旋转下不变，策略可随坐标一同旋转。
+
+在 $s=0$ 或 $\alpha=\pi/2$ 处，$B=0$，严格改进消失；$\mu=0$ 时两假设相同，所有风险均为 $1/2$。若把通道公式延至 $\alpha=0,\pi$，则 $A=0$，同样没有奇偶信号，而前述非退化最短大圆弧条件已不适用。令 $\Delta=\alpha-\pi/2$，固定 $s$，反馈策略相对两次直角最优值的精确改进及其局部展开是
+
+$$
+\frac A2\left(\sqrt{1+B^2}-1\right)
+=\frac{\mu s^2}{4}\Delta^2+O(\mu\Delta^4).
+$$
+
+可选算术输入是[单素数相位制备](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)的 $\mu(T)=|c_p(T)|\sim\log p/(\sqrt p\log T)$，其临界线输入由冻结经典 RH 定理 [@thm-ou-ch03-imported-rh] 提供。固定满足 $s\ne0$、$\alpha\ne\pi/2$ 的参数时，上述改进因此渐近于 $[\sin\alpha(\sqrt{1+s^2\cos^2\alpha}-1)/2]\log p/(\sqrt p\log T)$。这些风险在已知标定偏置下计完整调用；[素数相位预算定理](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem)另计制备成本。
+
+## 偏转通道的尖锐局部风险 {#ou-tft-rotation-detuned-local-risk}
+
+`MODEL / ARGUED` 两次调用的优势是否在任意多次弱信号下保留？固定上述已知轴与角度，令 $B=s\cos\alpha$、$D=\sqrt{1-B^2}>0$，并使 $A=\mu\sin\alpha\to0$。记 $R_n^{\rm q}(A,B)$ 为至多 $n$ 次新鲜完整调用的最优等先验风险，允许任意量子记忆、自适应操作与并行输入纠缠。只要 $nA^2\to v\in[0,\infty)$，就有
+
+$$
+\boxed{R_n^{\rm q}(A,B)\longrightarrow
+\Phi\!\left(-\sqrt{\frac{v}{1-B^2}}\right)}.
+$$
+
+这是固定 $|B|<1$ 下的书面推导。精确凸混合给出全策略下界；一个与 $h$ 无关的并行纠缠探针达到它。固定 $B$ 的条件也用于下面的极限与误差估计。
+
+**精确模拟与全策略下界。** 对 $\ell=\pm1$，定义固定测量后制备通道 $\mathcal M_\ell$，其效果算子为
+
+$$
+F_{\ell,t}=\frac{I+t(BZ+\ell DX)}2,\qquad
+p_h(\ell)=\frac{1+h\ell A/D}{2}.
+$$
+
+向量 $(\ell D,0,B)$ 长度为一，所以 $F_{\ell,t}$ 是正交投影；输出仍制备 $\lvert t_b\rangle$。$A^2+B^2\le1$ 保证 $p_h$ 是概率，且逐项平均给出 $\sum_\ell p_h(\ell)F_{\ell,t}=E_{h,t}$。因此
+
+$$
+\mathcal E_h^{(s)}=\sum_{\ell=\pm1}p_h(\ell)\mathcal M_\ell
+$$
+
+是包括任意辅助系统的精确线性通道恒等式。每次先抽取均值为 $hA/D$ 的新鲜符号，再应用对应的固定通道，即可模拟原调用。逐次替换使任意量子策略成为 $n$ 枚独立符号的、与 $h$ 无关的后处理；未用调用可补未读符号。因此符号实验的最优风险是所有这些策略的下界，其二项似然正态极限恰为所示 $\Phi(-\sqrt v/D)$。
+
+这种把参数移入混合概率的机制见 Demkowicz-Dobrzański、Kołodyński 与 Guţă，*The elusive Heisenberg limit in quantum-enhanced metrology*（2012，[arXiv:1201.3940，图 3 与式 (6)–(7)](https://arxiv.org/abs/1201.3940)）的局部经典通道模拟，以及上文所引 [Wilde 等，VII.2，式 (239)–(240)](https://arxiv.org/html/1808.01498v2#S7.SS2) 的环境参数化。这里直接证明两假设通道的精确模拟；可达性由下面的探针另证。
+
+**并行 Dicke 态达到下界。** 先设 $B\ne0$、$v>0$，于是 $n\to\infty$。在 $Z$ 的计算基中，令 $\lvert D_{n,k}\rangle$ 为所有恰含 $k$ 个 $1$ 的字符串的归一化等幅叠加。取
+
+$$
+\begin{aligned}
+w_n&=\lfloor n^{1/4}\rfloor,\\
+K_n&=\{k\in\{0,\ldots,n\}:|k-n/2|\le w_n\},\\
+M_n&=|K_n|,\qquad
+\lvert\psi_n\rangle=M_n^{-1/2}\sum_{k\in K_n}\lvert D_{n,k}\rangle,\\
+J_Z&=\sum_{i=1}^n Z_i,\qquad J_X=\sum_{i=1}^n X_i.
+\end{aligned}
+$$
+
+集合 $K_n$ 在 $k\mapsto n-k$ 下对称，故 $\langle J_Z\rangle=0$、$\operatorname{Var}J_Z\le4w_n^2=o(n)$。翻转一个比特并计数给出
+
+$$
+\begin{aligned}
+J_X\lvert D_{n,k}\rangle
+&=\sqrt{(n-k)(k+1)}\lvert D_{n,k+1}\rangle\\
+&\quad+\sqrt{k(n-k+1)}\lvert D_{n,k-1}\rangle,\\
+\langle J_X\rangle
+&=\frac2{M_n}\sum_{\substack{k,k+1\in K_n}}
+\sqrt{(n-k)(k+1)}=n(1-o(1)).
+\end{aligned}
+$$
+
+边界项的系数为零时省略对应态。最后一步用 $M_n\to\infty$ 与 $w_n/n\to0$；又因 $\|J_X\|\le n$，有 $\operatorname{Var}J_X\le n^2-\langle J_X\rangle^2=o(n^2)$。
+
+把这 $n$ 个输入分别送入独立调用。记 $r_n=\sqrt{B^2+A^2}$。每个效果算子等价于先沿 $(BZ+hAX)/r_n$ 作投影测量，得到符号 $q_i$，再独立地以概率 $(1+r_n)/2$ 保留该符号、否则翻转，输出 $t_i$。这是效果算子的数学分解。令 $Q_h=\sum_iq_i$；其分布是算子 $(BJ_Z+hAJ_X)/r_n$ 的谱测量分布，因而
+
+$$
+\begin{aligned}
+\mathbb E_h(r_nQ_h)&=hA\langle J_X\rangle,\\
+\sqrt{\operatorname{Var}_h(r_nQ_h)}
+&\le |B|\sqrt{\operatorname{Var}J_Z}
++A\sqrt{\operatorname{Var}J_X}=o(\sqrt n).
+\end{aligned}
+$$
+
+这里用 $A=O(n^{-1/2})$，得 $r_nQ_h/\sqrt n\to h\sqrt v$（依概率）。给定整个投影符号串，后续翻转独立，且对每个固定实数 $u$ 一致地有
+
+$$
+\begin{aligned}
+\mathbb E_h\!\left[
+e^{iu(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&=1-\frac{u^2(1-r_n^2)}{2n}+O_u(n^{-3/2}),\\
+\mathbb E_h\!\left[
+e^{iu\sum_i(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&\longrightarrow e^{-u^2D^2/2}.
+\end{aligned}
+$$
+
+一致余项来自中心化符号的绝对值不超过二。将条件特征函数与 $e^{iu r_nQ_h/\sqrt n}$ 相乘后取平均，便得 $\sum_i t_i/\sqrt n\Rightarrow N(h\sqrt v,D^2)$。以零为阈值猜测 $h$，两侧错误率都趋于 $\Phi(-\sqrt v/D)$，平局概率趋零。
+
+在 $B=0$ 处直接使用前节的精确符号等价与 $+X$ 探针，得到方差一的同一极限。$A=0$ 时两假设完全相同，包括 $A=B=0$；当 $nA^2\to0$ 时，符号下界与随机猜测夹出风险 $1/2$。若 $nA^2\to\infty$，先用满足 $mA^2\to c$ 的子预算，再令 $c\to\infty$，风险由单调性趋零。对固定 $0<\delta<1/2$，以正态分位数 $z_\delta=\Phi^{-1}(1-\delta)$ 夹逼整数预算，得到
+
+$$
+n_\delta^{\rm q}(A,B)\sim
+\frac{z_\delta^2(1-B^2)}{A^2}.
+$$
+
+**新鲜单比特经典反馈的系数。** 若每次独立制备不与辅助系统纠缠的单比特、只保留经典记录，允许反馈、随机化与提前停止，则在同一 $nA^2\to v$ 下，其最优风险趋于 $\Phi(-\sqrt v)$。这说明前节的两次经典反馈优势不改变此类的弱偏置渐近系数。
+
+为同时处理相位预算，允许各次选择带符号且一致趋零的系数 $A_i$，并有确定的有限调用上限、逐路径 $\sum_iA_i^2\le V\to v$。给定过去，输入坐标满足 $x_i^2+z_i^2\le1$，输出均值为 $m_i+ha_i$，其中 $m_i=Bz_i$、$a_i=A_ix_i$。取条件输出概率为 $(1+m_it_i)/2$ 的共同参考律 $Q$，定义
+
+$$
+\begin{aligned}
+\xi_i&=\frac{a_it_i}{1+m_it_i},\\
+\mathbb E_Q(\xi_i\mid\mathrm{past})&=0,\\
+v_i&:=\mathbb E_Q(\xi_i^2\mid\mathrm{past})
+=\frac{a_i^2}{1-m_i^2}\le A_i^2.
+\end{aligned}
+$$
+
+不等式用 $x_i^2\le1-z_i^2\le1-B^2z_i^2$。设确定上界 $q\ge\max_i|A_i|$ 趋零，$q>0$；则 $|\xi_i|\le\kappa:=q/(1-|B|)\to0$。$q=0$ 的实验无信号。原实验相对 $Q$ 的逐步密度恰为 $1+h\xi_i$，最终都严格为正，故原来的逐路径约束也在 $Q$ 下成立。
+
+停止后只在比较实验中补加参考均值为零的人工符号，每次令其平方偏置为 $\min(q^2,V-\sum_jv_j)$，直至 $\sum_iv_i=V$，再补公平符号到确定长度。最多增加 $\lceil V/q^2\rceil$ 枚有偏符号。删除这些符号恢复原实验，所以补全只会降低最优风险。补全实验相对 $Q$ 的密度为 $D_h=\prod_i(1+h\xi_i)$，条件 Taylor 展开给出
+
+$$
+\mathbb E_Q(e^{iu\xi_i}\mid\mathrm{past})
+=1-\frac{u^2v_i}{2}+O_u(\kappa v_i).
+$$
+
+对 $\exp(iu\sum_{i\le k}\xi_i+u^2\sum_{i\le k}v_i/2)$ 逐步条件化并相减求和，总误差至多 $C_u e^{u^2V/2}\kappa V\to0$，故 $\sum_i\xi_i\Rightarrow N(0,v)$。同时平方项的鞅差满足
+
+$$
+\begin{aligned}
+\mathbb E_Q\left|\sum_i(\xi_i^2-v_i)\right|^2
+&\le\sum_i\mathbb E_Q\xi_i^4\le\kappa^2V\to0,\\
+\log D_h=\sum_i\log(1+h\xi_i)
+&=h\sum_i\xi_i-\tfrac12\sum_i\xi_i^2
++O\!\left(\kappa\sum_i\xi_i^2\right).
+\end{aligned}
+$$
+
+因此 $\min(D_+,D_-)\Rightarrow e^{-v/2-|N(0,v)|}$。又有 $0\le\min(D_+,D_-)\le\sqrt{D_+D_-}=\prod_i\sqrt{1-\xi_i^2}\le1$，可以取期望；补全风险趋于 $\tfrac12e^{-v/2}\mathbb E e^{-|N(0,v)|}=\Phi(-\sqrt v)$。所有余项只依赖 $q,V,B$，故此下界对变化的反馈策略也一致。恒取 $+X$、重复偏置为 $hA$ 的独立符号达到固定调用预算的下界。
+
+这些结论固定几何并计完整普通调用。纠缠输入的制备成本须另计；[偏转相位预算节](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-detuned)把同一局部系数接到既定的算术制备成本上。
+
 ## 固定一次增益时的完整信息次序 {#ou-tft-rotation-fixed-gain-order}
 
 `MODEL / ARGUED` 在上述四分之一转角、已知轴与新鲜隐藏掩码模型中，一次最优对比度相同的两个几何仍可携带不同的完整统计信息。固定输入偏置 $\mu$，记

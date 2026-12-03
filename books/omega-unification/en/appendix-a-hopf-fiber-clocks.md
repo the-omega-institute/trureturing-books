@@ -213,26 +213,6 @@ For a fixed nonzero ordinate $\gamma$, $F(t)=e^{i\gamma t}$ has $u/b\to0$. The o
 
 This calibration has a sharp finite tolerance. If every matrix-unit test is accurate to $\eta$ in each entry, every ray probability differs from $1/12$ by at most $\eta$. Indeed each probability is one quarter of the permutation weight plus its three appropriately signed sums, all four terms enclosed to accuracy $\eta$. Omitting one ray therefore costs at least $1/12$ in some tested entry. The bound is attained by leaving the other three weights in its permutation unchanged and distributing the missing mass equally among the eight rays of the other two permutations. This minimum concerns a single distribution that calibrates the entire conjugation average.
 
-<a id="ou-native-hurwitz-triple-distance"></a>
-
-**When a rotor is reused three times, how much detection probability does its distance from the nearest native ray guarantee?** `MODEL` Let $\mathcal H$ be the twelve Hurwitz rays, represented by the four coordinate units and the eight vectors $(1,\pm1,\pm1,\pm1)/2$. In a calibrated frame use the same unknown unit rotor $q$ to prepare three independent normalized Choi states. Projecting $q^{\otimes3}$ onto the orthogonal complement of the span of $\{h^{\otimes3}:h\in\mathcal H\}$ flags with probability $F(q)=5\sum_i q_i^4-4\sum_i q_i^6-1$. Write $d(q)=1-\max_{h\in\mathcal H}|q\cdot h|^2$ for the squared-overlap deficit from the nearest native ray.
-
-`ARGUED / CERT` Every unit rotor satisfies **$F(q)\ge(5/6)d(q)$**. The constant is sharp. At $(2,1,1,0)/\sqrt6$ the flag probability is $5/18$ and the deficit is $1/3$. Independent coordinate sign changes and permutations of this vector give all nonnative equality cases. In particular, if $d(q)\ge\delta$, the probability of missing the rotor in all $N$ independent three-use tests is at most $(1-5\delta/6)^N$.
-
-The following integer calculation verifies the bound globally. Sort the absolute coordinates and write $q=x/\sqrt S$ with $x_0\ge x_1\ge x_2\ge x_3\ge0$ and $S=\sum_i x_i^2$. The largest absolute overlap is $M/(2\sqrt S)$, where $M=\max(2x_0,\sum_i x_i)$. Regard the expression below as a polynomial in four nonnegative variables $\lambda_j$.
-$$
-24S^3(F-5d/6)=120S\sum_i x_i^4-96\sum_i x_i^6-44S^3+5M^2S^2,\qquad x=\sum_{j=1}^4\lambda_j v_j.
-$$
-Set $A=(1,0,0,0)$, $B=(1,1,0,0)$, $C=(2,1,1,0)$, $D=(3,1,1,1)$, $E=(1,1,1,0)$ and $G=(1,1,1,1)$. In the section $x_0=1$ the sorted region is the tetrahedron $ABEG$. The plane $\sum_{i>0}x_i=1$ passes through $B$ and meets $AE,AG$ on the rays $C,D$, respectively. On the far side the pyramid with apex $B$ has base $CEGD$. Splitting its base along $CG$ gives the last two rows.
-
-| Ordered generators and $M$ | Positive coefficients out of 84 | Least positive coefficient | Four pure sixth-power coefficients | Least of the six $\lambda_i^3\lambda_j^3$ coefficients, $i<j$ |
-|---|---:|---:|---|---:|
-| $A,B,C,D$, $2x_0$ | 78 | 16 | $0,16,0,576$ | 112 |
-| $B,C,E,G$, $\sum_i x_i$ | 78 | 9 | $16,0,9,0$ | 448 |
-| $B,C,D,G$, $\sum_i x_i$ | 78 | 16 | $16,0,576,0$ | 896 |
-
-To reproduce a row, form the four linear polynomials $x_i=\sum_j(v_j)_i\lambda_j$ from its ordered generators. Substitute them above and collect the coefficients of $\lambda_1^{k_1}\cdots\lambda_4^{k_4}$ for $\sum k_j=6$. The remaining six coefficients in each row are zero. When any two $\lambda_j$ are positive, their mixed cubic product is strictly positive. On a single generator the pure sixth-power coefficient vanishes only at $A,C,G$. The rays $A,G$ are native, and $C$ gives the stated nonnative equality direction.
-
 ### Calibration on real spinor rays {#ou-fiber-real-spinor-ray-calibration}
 
 [Calibration on real spinor rays](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration).
@@ -310,6 +290,45 @@ $$
 This follows by expanding the two conjugate cross exponentials and collecting terms with power difference $k$. A nonzero odd moment gives a strictly negative quadratic form for the corresponding character on the circle. Approximate the circle test by a finite weighted sum of point masses, then replace each point mass by a smooth bump of unit integral with the original coefficient. By continuity of the kernel, a sufficiently fine sum and small bumps give a bounded, compactly supported volume test with the same strict sign.
 
 The continuous Poisson law has $b=0$ at $K=-s$, so all its odd moments vanish. For a common law supported on finite $F_N$, let $z_\ell,w_\ell$ be its $J$ support points and masses. No nonzero integer power of $c$ equals $-1$, so the $z_\ell^2$ are pairwise distinct. The first $J$ odd moments are the product of the Vandermonde matrix on $z_\ell^2$ and the vector $(w_\ell z_\ell)_\ell$. The matrix is invertible and the vector is nonzero, so some odd $k\le 2J-1\le 4N+1$ gives a strict negative sign. Angle reversal interchanges the two distances, so centered rounding commutes with reversal and leaves independent draws on $F_N$ subject to the same odd-mode obstruction. This obstruction concerns independent draws at a fixed gain under the specified exchange. Determining the sign after mixing backgrounds requires the specified integration weights.
+
+`ARGUED` Even with small rounding error, exact positivity of the paired kernel depends on every angular mode. Fix the background and a nonzero gain $K=se^{i\phi}$. Let $\Pi$ be the joint law of the forward angles $(\alpha,\beta)$, allowing correlation and using the same law for all endpoints and tests. Write $t=\phi+\beta-\alpha\bmod 2\pi$. In the common frame the exchanged branch conjugates the gain and swaps the angles, sending $t$ to $-t$. Equal weights give a symmetric phase law $\mu$ with Fourier coefficients
+
+$$
+a_k=\int e^{ikt}\,d\mu(t)=\mathbb E_\Pi\cos\bigl(k(\phi+\beta-\alpha)\bigr),\qquad a_{-k}=a_k,\quad a_0=1.
+$$
+
+On the circle of squared radius $u>0$, the preceding expansion of the cross term gives the coefficient $e^{-2Du}a_k\sum_{h\ge0}(su)^{2h+k}/[h!(h+k)!]$ for $k>0$. The multiplier is strictly positive. If $a_k<0$, the circle test is negative and the same approximation as above gives a negative volume test in any endpoint ball of positive radius. If every $a_k\ge0$, the weights $s^{m+n}a_{m-n}/(m!n!)$ of $v^m\bar v^n$ in the tensor Gram expansion are nonnegative. Thus exact reflection positivity at the fixed background is equivalent to nonnegativity of every mode.
+
+For any phase $q$, $\frac1N\sum_{k=1}^N a_k e^{-ikq}$ tends to $\mu(\{q\})$. The finite exponential average under the integral equals $1$ at $t=q$, tends to $0$ elsewhere by the geometric sum, and has modulus at most $1$, so dominated convergence applies. If $a_k$ is eventually nonnegative, the averages of $|a_k|$ and $a_k$ both tend to $\mu(\{0\})$. The triangle inequality then gives $\mu(\{q\})\le\mu(\{0\})$. Consequently a law with any atom needs an atom at the zero phase for positivity. With atoms and zero mass there, infinitely many modes are negative.
+
+For a fixed countable set of admissible angle pairs, with their swaps available in the exchange branch, the paired law has atoms. Its mass at zero is $\Pi\{\beta-\alpha=-\phi\bmod 2\pi\}$ because reversal fixes zero. If the pair can be freely chosen, putting all probability on a matching pair gives $a_k=1$, so a positive preparation exists exactly when a matching pair is available. For a prescribed law, every mode must still pass the sign test. For example, mass $\epsilon$ at zero and the rest at $\pi$ gives $a_1=2\epsilon-1$. Each pair fixes one matching ray, so there are at most countably many.
+
+If both endpoints allow $S=\{j\theta+\ell\pi/2\bmod 2\pi:j\in\mathbb Z,\ 0\le\ell<4\}$, then $S-S=S$, so a match exists exactly when $K/s\in\langle c,i\rangle$. With the native half turn available, $(0,\pi)$ matches a negative real gain.
+
+Suppose all mass lies at circular distance at least $\Delta\in(0,\pi]$ from zero. The geometric sum bounds the Fejér kernel $N^{-1}|\sum_{j=0}^{N-1}e^{ijt}|^2$ on the support by $1/[N\sin^2(\Delta/2)]$. With $N=\lfloor\csc^2(\Delta/2)\rfloor+1$ its integral is less than its constant term $1$. The cosine coefficients for $1\le k<N$ are positive, so the first strictly negative mode satisfies $k_{\min}\le N-1$. A sine-weighted Fejér sum gives the sharp uniform bound. Put $n=\lfloor\pi/\Delta\rfloor+1$, $\rho=\pi/n$ and $b_j=\sin(j\rho)$ for $1\le j<n$, extended by zero, and define
+
+$$
+Q(t)=\left|\sum_{j=1}^{n-1} b_j e^{ijt}\right|^2,\qquad H(t)=(\cos t-\cos\Delta)Q(t).
+$$
+
+The complex Fourier coefficients of $Q$ are $R_k=\sum_j b_jb_{j+k}\ge0$. By the sine recurrence, $(\cos t-\cos\rho)Q(t)$ has zero constant term and coefficient $b_{n-1}b_{n-k}/2$ at index $k$ for $1\le k<n$, from the boundary term at $j+k=n$. Thus $H$ has constant term $(\cos\rho-\cos\Delta)R_0>0$, nonnegative other coefficients, and degree at most $n-1$. Since $H\le0$ on the support, integrating forces a strictly negative mode. Thus $k_{\min}\le n-1=\lfloor\pi/\Delta\rfloor$.
+
+The bound is sharp among angle laws with the given gap. Set $m=n-1$, rotate the uniform law on the $m$th roots of unity by $\Delta$, and symmetrize under reversal. Since $\Delta\le\pi/m$, the nearest phase is at distance exactly $\Delta$. The first $m-1$ modes vanish and $a_m=\cos(m\Delta)<0$ because $\pi/(m+1)<\Delta\le\pi/m$.
+
+`ARGUED` Suppose the relative angle law has finite support in $S$ and $1,\phi/(2\pi),\theta/(2\pi)$ are linearly independent over $\mathbb Q$. Each relative angle has a unique label $(j,\ell)$ with mass $w_{j,\ell}$. Grouping by $k\bmod 4$ gives
+
+$$
+\begin{aligned}
+P_r(z)&=\sum_j z^j\sum_{\ell=0}^3 w_{j,\ell}i^{r\ell},\\
+a_k&=\Re\bigl(e^{ik\phi}P_r(e^{ik\theta})\bigr),\qquad r=k\bmod 4 .
+\end{aligned}
+$$
+
+For $k=4n+r$, every nontrivial torus character $(h,d)\in\mathbb Z^2\setminus\{(0,0)\}$ gives a geometric progression of ratio $e^{4i(h\phi+d\theta)}\ne1$. Its mean tends to zero, so Weyl's criterion gives equidistribution of $(k\phi,k\theta)$ for Haar measure on the torus in each residue class. If $P_r\equiv0$, the whole class vanishes. Otherwise multiplying by a monomial gives a nonzero polynomial, so $P_r(e^{iy})$ vanishes at only finitely many $y$. For every other $y$, $\Re(e^{ix}P_r(e^{iy}))$ is positive and negative on two semicircles in $x$. By Fubini the zero set has measure zero and contains the boundaries of all three sign sets. Hence the fractions of negative, positive and zero modes in the class tend to $(1/2,1/2,0)$.
+
+With $z_0$ identically zero classes, the corresponding fractions for $1\le k\le N$ tend to $((4-z_0)/8,(4-z_0)/8,z_0/4)$. Since $P_0(1)=1$, class $0$ always contributes both strict signs. Classes $1,3$ vanish identically exactly when $w_{j,0}=w_{j,2}$ and $w_{j,1}=w_{j,3}$ in every row. Class $2$ vanishes identically exactly when $w_{j,0}+w_{j,2}=w_{j,1}+w_{j,3}$ in every row. At $j=0$, drawing $\ell$ uniformly from $\{0\}$, $\{0,1\}$, $\{0,2\}$ or $\{0,1,2,3\}$ attains the negative densities $1/2,3/8,1/4,1/8$, respectively.
+
+Classical RH gives real part $1/2$ for the nontrivial zeros. For the actual discrete ordinates, it remains open whether the two-clock gains vanish and whether their nonzero phases match or satisfy the stated independence. Execution of the corresponding endpoint preparation and readout in the $64$-address system also remains open. [Frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ## Recovering a relative phase through a hidden native word {#ou-fiber-hidden-native-phase}
 
@@ -978,16 +997,3 @@ For a direct and a folded path with the same starting point, compare boundary tr
 - <a id="ou-body-normal-bilateral-rotor"></a>[Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)
 - <a id="ou-body-normal-right-join"></a>[Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join)
 - <a id="ou-s3-transport-gram-deficit"></a>[The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)
-
-## Distinguishing quarter-turn components with class and fiber probes {#hopf-native-component-probes}
-
-- <a id="hopf-probe-quarter-class-coherent-query-count"></a> [How many spin-gate calls distinguish two calibrated candidate stations?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-class-coherent-query-count)
-- <a id="hopf-probe-quarter-hopf-axis-parity"></a> [If the fiber phase is discarded and only the image of $i$ is read, does the quadrant component survive?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-axis-parity)
-- <a id="hopf-probe-quarter-hopf-dark-zero-budget"></a> [How many dark-port trials resolve a small change in the Hopf axis?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-dark-zero-budget)
-## Angular resolution, rational orbits and repeated Hopf measurements {#hopf-native-station-resolution}
-
-- <a id="hopf-probe-quarter-hopf-two-station-resolution"></a> [With both stations free to move, how close can different components come in a single-axis reading?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-two-station-resolution)
-- <a id="hopf-probe-quarter-three-label-universal-probe"></a> [How can a spin oracle report its quadrant component when only its height cap is known and no binary candidate list is supplied?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-three-label-universal-probe)
-- <a id="hopf-probe-quarter-hopf-rational-orbits"></a> [When the initial direction of the apparatus changes, which rational slices can one rotor connect?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-rational-orbits)
-- <a id="hopf-probe-quarter-hopf-two-input-risk"></a> [With independently prepared spin outputs, how many repetitions can a second perpendicular input save?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-two-input-risk)
-- <a id="hopf-probe-quarter-hopf-spectrum-band"></a> [How much zero-clock bandwidth resolves a small Hopf-axis discrepancy encoded as a delay?](appendix-a-native-transverse-probe-resolution.md#resolution-probe-quarter-hopf-spectrum-band)

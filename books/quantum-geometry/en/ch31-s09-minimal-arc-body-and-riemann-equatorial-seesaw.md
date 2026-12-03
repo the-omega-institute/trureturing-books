@@ -224,6 +224,22 @@ $$
 
 Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses the band-limited Montgomery pair correlation formula above.
 
+### Noise confined to the final Cayley lag {#sec-ch31-9-cayley-final-lag}
+
+`ARGUED` Under the same classical RH input, let $T_n=(m_{j-k})_{0\le j,k<n}$, with $n\ge2$. Suppose the first $n-1$ lags are exact and only the final real lag may change by $\delta$. Set $A=(T_n^{-1})_{00}=(T_n^{-1})_{n-1,n-1}$ and $B=(T_n^{-1})_{0,n-1}$. The two inverse diagonal entries agree because reversal commutes with $T_n$. Its inverse is positive definite, so $A>|B|$.
+
+The corner update is $\delta(e_0e_{n-1}^{\mathsf T}+e_{n-1}e_0^{\mathsf T})$. Congruence by $T_n^{-1/2}$ takes the unperturbed block to the identity. The update with unit coefficient has eigenvalues $A+B$ and $B-A$ on $T_n^{-1/2}(e_0+e_{n-1})$ and $T_n^{-1/2}(e_0-e_{n-1})$, respectively. It is zero on their orthogonal complement. Thus strict positive definiteness holds exactly for
+$$
+-\frac1{A+B}<\delta<\frac1{A-B}.
+$$
+Either endpoint gives one zero eigenvalue. Their kernels in the original coordinates are respectively reversal-even and reversal-odd, spanned by $T_n^{-1}(e_0+e_{n-1})$ and $T_n^{-1}(e_0-e_{n-1})$. The least absolute error that can destroy positive definiteness is $b_n=(A+|B|)^{-1}$.
+
+The unit corner update has operator norm one, giving $b_n\ge\mu_n$. For the reverse bound, the monic trial polynomial in the preceding subsection has constant and leading coefficients of absolute value one. A corner update of proper sign therefore reduces its quadratic form by $2|\delta|$. If $Q(P)$ is the unperturbed quadratic form, this gives $b_n\le Q(P)/2$. Every root is on the unit circle, so $|P(-1)|^2\le4^{n-1}$. Applying the earlier bound to $Q(P)/|P(-1)|^2$ now gives
+$$
+\log b_n=-2n\log n+2n\log\log n+O(n).
+$$
+Thus the same first two logarithmic terms govern the error budget even when all preceding lags are exact. The statement concerns an error in the reported final lag.
+
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
 As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:
