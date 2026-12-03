@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "97be6150ea27d5693f8c9d93a1d5976565afedad",
-  "pinned_at": "2026-12-03T22:15:54Z",
+  "commit": "648ee39f5fcc5d1106b5d333d0bd7e912d084983",
+  "pinned_at": "2026-12-03T23:23:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1666,7 +1666,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 619,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
@@ -1674,7 +1674,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 386,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
     },
@@ -15167,6 +15167,19 @@
       "statement_id": "sha256:1a02058e249dd6fb34b4801b9219b3bb39203b44579ff86c37a1c68854b66f85",
       "line": 175,
       "signature": "theorem separates_excludes_near (a : ℝ → J → I → ℝ) (r y : I → ℝ) {u v τ L h : ℝ} (hτ : 0 ≤ τ) (hL : 0 ≤ L) (hv : |v - u| ≤ h) (hLip : ∀ j i, |a u j i - a v j i| ≤ L * |v - u|) (hy : Separates (a u) r y (τ + L * h)) : ¬ Fits (a v) r τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockReadoutBox.first_activation_box_iff": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockReadoutBox",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockReadoutBox.first_activation_box_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:241f719c925744e97fead6a01943c9574d93b6756954ed3bfd27c879f4bd5ac1",
+      "line": 225,
+      "signature": "theorem first_activation_box_iff {n : ℕ} (rate : Fin (n + 2) → ℝ) (b xl xh yl yh : ℝ) (hb : 0 < b) (hs : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) (hy : yl ≤ yh) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
