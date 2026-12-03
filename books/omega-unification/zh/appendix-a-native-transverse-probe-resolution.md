@@ -2,6 +2,55 @@
 
 这里沿用霍普夫纤维附录的共同制备与探针读数。[霍普夫纤维计时](appendix-a-hopf-fiber-clocks.md)
 
+## 后缀测量的误差、窗口与符号
+
+<a id="measurement-arc-eight-suffixes-distinguish-native-operators"></a>
+
+**若事先知道未知算子由原生卦门生成，最少需要几种固定后缀实迹读数？** `MODEL` 在[拼接后缀的迹实验](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-suffix-traces-compose)中，候选为 $U=T(l,r)$，其中 $l,r$ 为带符号 Hurwitz 单位，且同时换号表示同一算子。以 $l$ 的第一个非零坐标为正选代表，共 $12\cdot24=288$ 个。由恒等算子起，每次左乘任一原生卦门并按此约定化简，最短字长 $0,1,2,3$ 的算子数依次为 $1,64,222,1$。各次实验只读取四维实迹，所有后缀在实验前固定。
+
+`ARGUED` 把六个正负号转成 $0,1$（负为零，正为一），按左侧 $i,j,k$ 再右侧 $i,j,k$ 的顺序从最高位读到最低位，以这个二进制序号指代后缀。每个候选在后缀 $(\sigma,\tau)$ 上的整数读数是
+
+$$
+v_U(\sigma,\tau)=(l_0-\sigma\cdot\operatorname{Im}l)(r_0-\tau\cdot\operatorname{Im}r).
+$$
+
+依次使用序号 $5,12,19,30,32,42,49,63$，所得不同读数向量的数量依次为 $7,27,73,111,161,240,270,288$。因此八个后缀足够。最接近的两个向量在最大坐标差意义下相差一，单项绝对误差严格小于 $1/2$ 时逐项舍入即可恢复全部整数读数。
+
+`ARGUED` 七个后缀的下界可用下列有限整数组合检验复算。对每对不同行 $(U,U')$ 建立 64 位掩码，其第 $j$ 位等于一当且仅当 $v_U(j)\ne v_{U'}(j)$。去重后有 7649 个掩码。删除包含另一个掩码为真子集的项，余 5800 个。一个后缀集合能辨认全部候选，恰当其比特掩码与每个保留掩码的按位与均非零。任一非空集合可将其中一个序号异或平移至零。左右两侧分别翻转固定的虚坐标符号会置换候选行，重新规范 $l$ 时把 $r$ 同时换号即可保持乘积。故只需查含零的七元集合。删除已被零号列区分的项，还剩 2389 个掩码。遍历 $\{1,\ldots,63\}$ 的六元子集，将每个子集加上零号列测试，共 $\binom{63}{6}=67945521$ 次，满足全部掩码者为零。因此八是此仪器对原生算子作非自适应精确辨认的最小设置数。
+
+使用 Python 3.10 或更高版本，在书库根目录运行 `python3 books/omega-unification/replay/native-fixed-suffix-traces.py` 即可用整数重建 288 行读数。程序把含零号设置的其余六项分为两个三元组，对 39,711 个首组三元组逐一检验是否存在能区分全部算子的搭配。
+
+<a id="measurement-arc-native-suffix-trace-error-distance"></a>
+
+**读错或漏掉几项，观察者还能唯一恢复输运算子？** `ARGUED` 在[固定后缀实验](#measurement-arc-eight-suffixes-distinguish-native-operators)中，对同一算子独立制备，依次读完全部 64 个后缀。把 288 行整数读数视作码字。两个码字的汉明距离是同一设置给出不同读数的项数。为复算，按前文分式生成所有行，对每个无序行对 $(a,b)$ 累加 $\sum_{j=0}^{63}\mathbf1_{a_j\ne b_j}$。在 $41\,328$ 个行对中最小距离为 $20$，有 $1\,152$ 对达到。一个可直接核查的最近对为 $T(1,-t),T(i,-t)$，其中 $t=(1+i+j+k)/2$。左侧因子在四种左三爻上不同，右侧因子在五种右三爻上非零，乘积有 $4\cdot5=20$ 项不同。
+
+若观察者知道哪些设置被漏掉，漏掉 $s$ 项并另有至多 $e$ 项任意错读时，所有算子都能唯一恢复的充要条件为 $2e+s<20$，这里 $e,s$ 为允许的非负整数上限。删掉坐标至多把最近距离降低 $s$，其余错误最多把读数从真行移开 $e$ 步。反过来，在最近对不同的项里先删去最多 $s$ 项，若余下至多 $2e$ 项，就能在两行之间分派这些位置，得到双方都可能产生的同一记录。因此全部设置可以保证纠正九次任意错读，或十九次已标记的漏读。
+
+只使用书中顺序固定的八个设置时，最小汉明距离降为一，共有 $160$ 对只有一项不同。例子为 $T(i,-t)$ 和 $T(1,t)$，唯一差异在后缀编号 $12$。八项在精确读数下足以辨认全部算子；这个具体选择丢掉一项便可能无法辨认。
+
+<a id="measurement-arc-three-windows-test-hidden-prime-axis"></a>
+
+**若实验者不知道两条纬圈的共同转轴，几个预设方向一定能把它们与均匀球面区分？** `MODEL` 让[范数五弧的两纬圈分布](appendix-g-native-population-clock-calibration.md#measurement-arc-octant-prime-fourth-clock-measure)绕一个未知但固定的空间旋转整体转向。每个单位方向 $a$ 提供一个标量观测，即 $(a\cdot X)^4$ 的系综均值。均匀球面半径为 $\sqrt3$，此量恒为 $9/5$。
+
+`ARGUED` 记纬圈轴为单位向量 $n$，$w=(a\cdot n)^2$。纬圈上横向角均匀且高度为独立的公平符号。在选定窗内，横向项的振幅为 $\sqrt{2(1-w)}$，纵向项的大小为 $\sqrt w$。展开四次幂并取平均，得到相对均匀球面的偏差
+
+$$
+p(w)=\frac{-3+30w-35w^2}{10},\qquad
+\alpha,\beta=\frac{15\mp2\sqrt{30}}{35}.
+$$
+
+这里 $\alpha,\beta$ 是仅有的两个零点。任选两个不同且不平行的窗，把其中一个的方向号取到 $a\cdot b\ge0$，不影响四次读数。取 $n_0=\sqrt\alpha(a+b)/(1+a\cdot b)$，它在两窗上的投影均为 $\sqrt\alpha$，平方长度至多 $2\alpha<1$。加上垂直两窗的分量即可补成单位轴。因此两个窗可以同时失明，平行窗也只提供同一读数。
+
+三个正交窗则足够。其 $w_1+w_2+w_3=1$。从 $\alpha,\beta$ 任取三个数，所得和到一的最小距离为 $g=(2\sqrt{30}-10)/35>0$，可由取 $\beta$ 的个数 $0,1,2,3$ 直接比较。至少一个 $w_i$ 到最近零点的距离为 $g/3$ 或更大，到另一零点的距离至少为 $(\beta-\alpha)/2$。由 $|p(w)|=(7/2)|w-\alpha||w-\beta|$，至少一个窗的绝对四次矩差达到 $(12-2\sqrt{30})/105$。这个保证适用于预设窗口与系综矩的比较。
+
+<a id="measurement-arc-two-tick-prime-direction-lift-signs"></a>
+
+**若每一拍记录的钟读数都相同，两拍记忆能区分哪些变化？** `MODEL` 保留[纬圈实验](appendix-g-native-population-clock-calibration.md#measurement-arc-octant-prime-fourth-clock-measure)的四支初态，用 [§30.8 讨论的旋子双覆盖](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)区分两个符号。一步取 $g=\sigma z^\delta$，其中 $\delta=\pm1$ 选转动方向，$\sigma=\pm1$ 选同一空间转动的两个旋子原像。记 $q_m=hg^m$、$X_m=q_m\ell q_m^{-1}$。
+
+`ARGUED` 写 $c+ks=z^{2m}$。正向的四个单拍读数构成多重集 $\{|1+2c|,|1-2c|,|1+2s|,|1-2s|\}$。反向只将 $s$ 换成 $-s$，中心符号又在共轭时抵消。故四种一步操作在每个 $m$ 给出完全相同的无标签单拍记录。
+
+保留同一 $h$ 的相邻两拍。先在固定有向坐标系读 $J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x})$。纬圈的平面半径平方为 $2$。每个 $h$ 引入的平面定向号等于高度号，两者相乘为一。由于 $z^2=(-7-24k)/25$，所以 $J_m=-48\delta/25$。再保留带共同符号参照的旋子读数 $L_m=\operatorname{Re}(\overline{q_m}q_{m+1})=\operatorname{Re}g=-3\sigma/5$。同时翻转两拍的旋子符号保留该内积；若每拍独立重选符号，就会丢失这项读数。由 $(J_m,L_m)$ 可分别恢复方向和连续记录的原像选择。第一个读数只需空间方向，第二个需要旋子参照。
+
 ## 原生标架的稳定性与精确平面投影 {#ou-fiber-native-angle-band}
 
 `ARGUED` 原生探针 $j,k$ 的两个候选转角球，以恒等和绕 $i$ 半转为球心，半径分别为 $\alpha-t,\pi-\alpha-t$。清洁盒距是在两球各取一旋子时，最小化报告坐标差绝对值的最大值。记对三维实验室标架取最优后的盒距为 $D_{\rm nat}$。当实验室有一条轴沿 $i$ 时，也可只保留每次报告的另两个坐标，并测量其平面盒距。
@@ -72,6 +121,33 @@ $$
 当 $\varepsilon=0$，并集与扩大球相同。
 
 在测地线分支及两支同值处，第二轴向端点在半转两侧的偏移为 $\pm(r_2+\varepsilon)$，它们与相应偏移 $\pm\varepsilon$ 的球心相距 $r_2$。因此这两个见证对所有标架仍给出同一个上界，扩大球的最优标架给出相应下界。当 $\varepsilon>0$ 且扩大球的平衡分支严格较小，它的所有第二最小化提升在扩大球面上，且有正横向平方量。若真实并集上的点也在该球面，转角三角不等式须在一个极端移动球心处取等。因 $r_2+\varepsilon<\pi$，最短旋转测地线唯一，此时须为轴向线。真实并集因此排除扩大球的平衡最小化对，由紧致性，在该标架下的清洁盒距严格较大。
+
+## 有理等时路径的 Hopf 制备 {#ou-octant-ordered-trace-experiment}
+
+::: {.theorem #thm-ou-octant-ordered-trace title="有序三投影迹的 Bloch 公式" lean="D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch"}
+对任意 $u,v,w\in\mathbb R^3$，令 $P_u=(I+u\cdot\sigma)/2$，其中 $\sigma$ 为三个泡利矩阵。则
+$$
+\operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
+$$
+:::
+
+::: proof
+将三个矩阵代入乘积并取迹。实部含三个两两内积，虚部是依赖次序的标量三重积，各项共用因子 $1/4$。完整证明由 Lean 内核检查。
+:::
+
+`ARGUED` 对于单位向量 $u$，泡利矩阵关系给出 $(u\cdot\sigma)^2=I$。因此 $P_u$ 是厄米矩阵，满足 $P_u^2=P_u$ 且 $\operatorname{tr}(P_u)=1$。它的特征值属于 $\{0,1\}$ 且总和为一，所以它是秩一投影。
+
+`MODEL` 在 $e_1$ 处相干复合同一闭路的正、反向振幅，取相同振幅增益并匹配动力学相位。设 $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$、$b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$，其中 $c\ne0$ 是两臂共同的复增益。平衡差端口记录功率份额 $D=|a-b|^2/[2(|a|^2+|b|^2)]$。在自旋半几何相位为 $\pm\Omega/2$ 的模型中，它等于 $\sin^2(\Omega/2)=t^2/(1+t^2)$。
+
+`ARGUED` 令 $w=(x,y,z)$。上述有序迹的正、反向值分别为 $(1+x+y-iz)/4$ 与 $(1+x+y+iz)/4$。共同因子 $|c|^2$ 消去，得到 $D=z^2/[(1+x+y)^2+z^2]$。取 $w_0=(4/5,0,3/5)$ 与 $w_1=(12/25,16/25,3/5)$。两处 $1-\det G=1-z^2=16/25$，但相位斜率 $t$ 分别为 $1/3$ 和 $15/53$，暗端口概率分别为 $1/10$ 和 $225/3034$。因此在这一相干制备下，相同钟份额容许两种输运读数。
+
+<a id="mirror-arc-octant-rational-hopf-preparation"></a>
+
+**两条等时路线的中转点，能用同一个有理 Hopf 装置相互切换吗？** `MODEL` 记[第一次等时重合](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair)的两个单位中转方向为 $p=(2,2,1)/3$ 和 $w=(22,142,31)/147$，以纯四元数表示。允许用有理单位四元数 $g$ 作共轭 $v\mapsto gv\bar g$，对中转方向作主动制备。实验室端点 $e_1,e_2$ 由独立基准给定。
+
+`ARGUED` 最小所需旋子分母为 $7$。取 $g=(3i+6j+2k)/7$。它绕单位轴 $(3,6,2)/7$ 旋转半周，这一轴与 $p+w$ 同向，故把 $p$ 精确送到 $w$。另一方面，分母为 $d$ 的有理单位旋子，其共轭旋转矩阵各项分母都整除 $d^2$。从 $p$ 出发得到的方向分母必整除 $3d^2$。由于 $w$ 的最小公分母是 $147=3\cdot7^2$，可知 $7\mid d$。
+
+若装置只能从标准轴 $i$ 经过有理单位旋子制备 $g i\bar g$，则上述两点都无法制出。写 $g=a+bi+cj+dk$，所得方向第一坐标 $x$ 满足 $(1+x)/2=a^2+b^2$。两点对应的数分别为 $5/6$ 与 $169/294$，其中素数三的赋值都是 $-1$。有理平方和的非零值在三处有偶赋值，因为对分子清除公共三因子后，两整数的平方和模三非零，而分母本身是平方。由此可见，一旦提供初始方向 $p$，一次分母七的半转就足以切换中转制备。该操作只施加在中转方向上；固定两个有序正交端点的整体系适当旋转还会固定其叉积，因此只能是恒等变换。[有理 Hopf 轨道判据](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
 
 ## 从八分体的钟份额到三转区间重构
 

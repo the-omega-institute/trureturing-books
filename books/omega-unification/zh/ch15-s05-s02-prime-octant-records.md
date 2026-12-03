@@ -130,6 +130,30 @@ $$
 
 在有限算术样本中，最不利读数由最接近分界相位 $1/4$ 或 $3/4$ 的素数幂给出，距离按对数钟计算。取 $X=5000$，第一圈的最不利样本为 $15661$，裕量 $0.707116254243\ldots$；第二圈为 $14786221$，裕量 $0.707106784384\ldots$。这些值来自逐个核验分界两侧的相邻素数幂。对增大的 $X$，冻结的经典 RH 通过上述切比雪夫界控制相同的几何读数。令 $a=Xe^{T/4}$、$\epsilon=Cf(a)$。当 $\epsilon<1/3$ 时，取 $b=a(1+3\epsilon)$，由 $f$ 递减可得 $\psi(b)-\psi(a)\ge a\epsilon(1-3\epsilon)>0$。因此有样本在分界右侧至多 $\log(1+3\epsilon)/T$ 圈处。由坐标内积的连续性及其有界导数，样本最坏裕量高于 $1/\sqrt2$ 的量为 $O(\log^2 X/\sqrt X)$。门表的几何界独立于 RH。[整数门表、弧端点与素数幂复算](https://github.com/the-omega-institute/trureturing-books/blob/2d0b39933d6d42b622b7d1ec8fc1021cad08465b/books/omega-unification/replay/prime-octant-log-clock.py)
 
+`MODEL` **素数壳上，哪些门址会落到同一条射影射线？** 让 §38.18 的双侧门作用于整数格点。对素数 $p>3$，制备平方范数 $N(q)=\sum_{i=0}^3q_i^2=p$ 的全部有序整数四元组，分别计入 $q$ 与 $-q$。取地址 $(a,b)$，其中 $a,b\in\{\pm1\}^3$，置 $h_a=(1,a_1,a_2,a_3)$。只在实际输入 $q$ 的分子 $h_aq\bar h_b$ 逐坐标被 $4$ 整除时执行 $G_{ab}q=h_aq\bar h_b/4$。门保持平方范数，然后仪器只读一步输出的射影类，将相等或相反的输出归为同一类。累计 $3<p\le X$ 的壳时，每个带号输入记权 $\log p$。[§38.18.3 的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/e8b813180f3fb7adcc364fc41f05bb5376d1af94/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3) · [既有的整数门准入规则](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-native-integer-gate-parity)
+
+`CERT` 对四个坐标基向量逐一施加这 $64$ 个门，取其中 $32$ 个带符号置换矩阵。对每一对不同矩阵 $A,B$ 分别解 $Aq=Bq$ 与 $Aq=-Bq$，共 $992$ 个方程组。解集去重后得到原点及 $34$ 个平面。按整数自由参数，$6,16,12$ 个平面的平方范数分别为 $x^2+y^2$、$x^2+3y^2$、$2x^2+2y^2$。每个平面的方程配出 $16$ 对互不重复的门址，覆盖全部 $32$ 个。代码也单独核对样本壳。$p=11$ 的 $96$ 个输入各给 $32$ 个射影类，$p=13$ 的 $112$ 个输入各给 $16$ 个射影类。[固定提交的整数碰撞复算](https://github.com/the-omega-institute/trureturing-books/blob/21b03e3215585b18c03d946ba67ba1cfd139f8cc/books/omega-unification/replay/prime-shell-address-collisions.py#L76-L104)
+
+`ARGUED` 由奇偶准入规则，每个奇素数壳恰好允许上述 $32$ 个带符号置换门。证书已穷尽它们的成对碰撞方程。不同平面相交至多为一条直线，联立方程仍只会令坐标等于另一坐标、等于其相反数或为零。若交集为直线，整点由一个整数 $m$ 决定，非零坐标均为 $\pm m$，故平方范数为 $km^2$，其中 $1\le k\le4$，不能等于素数 $p>3$。因此每个碰撞输入恰落在一个平面上，得到 $16$ 个射影类，其余输入得到 $32$ 个。[碰撞方程与平面交集，评论第 11 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368038535)
+
+`ARGUED` 由高斯整数与艾森斯坦整数分解，每个前两类平面分别贡献 $8\mathbf{1}_{p\equiv1\pmod4}$ 和 $4\mathbf{1}_{p\equiv1\pmod3}$ 个壳上整点。第三类平面的平方范数为偶数。对任意素数 $p>3$，发生碰撞的带号输入数因此为 $E(p)=48\mathbf{1}_{p\equiv1\pmod4}+64\mathbf{1}_{p\equiv1\pmod3}$。[整数分解与计数推导，评论第 11–13 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7368038535)
+
+`ARGUED` 雅可比四平方公式给出每壳 $8(p+1)$ 个带号输入。用冻结的经典 RH 和狄利克雷 GRH 作解析输入，模 $3$ 和模 $4$ 的固定既约同余类各贡献 $X/2+O(\sqrt X\log^2 X)$ 的素数对数权重。乘以相应的 $64$ 和 $48$ 并相加，得到碰撞输入总权 $56X+O(\sqrt X\log^2 X)$。对素数对数权重之和分部求和，得到全部输入总权 $4X^2+O(X^{3/2}\log^2 X)$。两者相除，碰撞份额为 $14/X+O(X^{-3/2}\log^2 X)$。[雅可比四平方公式](https://dlmf.nist.gov/27.13.iv) · [冻结的经典 RH 与狄利克雷 GRH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Ethan Simpson Lee，*The prime number theorem for primes in arithmetic progressions at large values*（2023），推论 1.2](https://doi.org/10.1093/qmath/haad031)
+
+`MODEL` **四维射线保真度能辨认哪个门？** 在每次试验中，把同一个未知卦门施于同一个非零整数四元数 $q\in\mathbb Z^4$。地址 $g=(a,b)$ 是有序的，左右符号三元组 $a,b\in\{\pm1\}^3$ 给出 $u_a=(1,a)/2$、$u_b=(1,b)/2$ 及 $G_gq=u_aq\overline{u_b}$。要求六十四个候选地址的 $4G_gq$ 各坐标都能被 $4$ 整除，检验使用实际制备的整数代表。对已知且非零的固定参考 $w$，仪器报告 $F_w(g)=(w\cdot G_gq)^2/[N(w)N(q)]$，其中 $N(v)=v\cdot v$。读数把 $v$ 与 $-v$ 视为同一条射线。[四维读数模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367473048) · [从霍普夫投影辨认门作用](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification)
+
+`ARGUED` 因为 $u_a,u_b$ 是单位四元数，$G_g$ 正交，而 $u_{-a}=\overline{u_a}$，所以 $G_{(-a,-b)}=G_g^{-1}=G_g^{\mathsf T}$。以输入本身为参考时，$q\cdot G_gq=q\cdot G_g^{-1}q$。因此即使更换输入，任意多次这样的自参考试验也至多辨认三十二对互逆地址。
+
+`CERT` 输入 $q=(15,1,2,8)$ 的自参考读数恰有三十二种。穷举 $1\le N(q)\le18$ 的全部整数输入并逐址检验整除，首次在 $N(q)=18$ 得到六十四条不同端点射线。取该壳上的 $q=(0,1,1,4)$ 和独立制备的 $w=(14,-30,-26,-21)$，得到六十四个不同的保真度。最近的两项为 $25/39834$ 和 $36/39834$，间距为 $11/39834$。[整数复算，见 `replay.py` 中的 `outputs`、壳计数及最小间距断言（评论正文第 36–68 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367473048)
+
+`MODEL` 若每个参考都必须用一个已知卦门 $k$ 作用于同一输入制备，则 $w=G_kq$，保真度的分母为 $N(q)^2$。固定设置的参考均在读数前选好。自适应设置可根据第一次的精确读数选第二个参考。[单门制备与读数协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367998195)
+
+`CERT` 在 $q=(0,1,1,4)$ 上，两种预先固定的参考最多给出 $61$ 种读数组合。三种参考 $(0,4,1,1),(-3,2,-2,1),(-2,-1,3,-2)$ 则能辨认全部地址，读数向量在最大范数下的最小间距为 $17/324$。取 $q=(0,1,2,5)$ 和参考 $(0,5,1,2),(-2,-1,4,-3)$，两种参考就能辨认全部地址，最小间距为 $1/900$。逐一检查 $1\le N(q)\le30$ 内满足全地址整除条件的输入，两种固定参考首次在平方范数 $30$ 成功。若第一次读数精确并允许自适应地选第二个参考，最小平方范数为 $22$，例如 $q=(0,2,3,3)$。[固定参考与间距，见 Python 块的 `certificate`（第 46–71 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367998195) · [固定、自适应逐壳判定，见 C++ 块的 `main`（第 88–148 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367998195)
+
+`MODEL` 对上述单参考、固定双参考和固定三参考设置，假定制备精确，每项保真度读数可有任意加性误差 $|e_i|\le\epsilon$。
+
+`ARGUED` 设精确读数向量的最小最大范数间距为 $d$。当 $2\epsilon<d$ 时，各地址允许的报告集合两两不交，按最大范数选最接近的精确读数即可。当 $2\epsilon\ge d$ 时，最近两个精确读数的中点是两个地址都允许的报告。因此，这三套指定输入和参考保证唯一辨认的充要条件依次为 $\epsilon<11/79668$、$\epsilon<1/1800$、$\epsilon<17/648$。
+
 `ARGUED / CERT` **允许时钟跳拍或一拍输出多个符号，能否读出 §30.9 的 Mystic 比例？** 取范数为五的旋子，对它的每个长度为 $k$ 的八分体记录 $w$ 指定一个有限输出串。记串长为 $L_w$，其中的 Mystic 标签数为 $A_w$，允许空串。若平均输出长度 $D=\sum_w L_w\ell_w$ 为正，由起始相位的等分布性，依输出符号数计的比例为
 $$
 F=\frac{\sum_w A_w\ell_w}{\sum_w L_w\ell_w}.

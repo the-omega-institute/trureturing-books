@@ -34,6 +34,14 @@ $$
 
 换到起点 $gK$，稳定子变为 $gKg^{-1}$。设 $g$ 的最小公分母中 $3$ 的指数为 $d$。由于 $K$ 的分母与 $3$ 互素，稳定子全体的分母指数至多为 $2d$。一个非空约化字可写为 $vuv^{-1}$，其中 $u$ 非空且循环约化。其 $t$ 次幂的分母指数为 $2|v|+t|u|$，随 $t$ 无界，故这个字不可能固定 $gK$。从任一起点出发，长度 $m\ge1$ 的一层遂有 $4\cdot3^{m-1}$ 个类。把各层与起点相加即得计数。 [模三矩阵与路径计数](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366873194)
 
+`ARGUED` 从一个起点只能走遍其中一棵四正则树。以 $p=7$ 为例，三条坐标圆的分母都与 $7$ 互素，因为 $A^2+B^2\equiv0\bmod7$ 迫使两项均为零。四个字母也都在 $7$ 处整。由左右乘及再乘逆元，$d_7(g)=v_7(\operatorname{den}(g))$ 在每个双陪集 $\langle a,b\rangle gK$ 上恒定。令 $P=2+3i+6j$。它的范数为 $49$、迹为 $4$，故 $P^m\equiv4^{m-1}P\bmod7$ 对 $m\ge1$ 非零。于是 $(P/7)^m$ 的标号恰为 $m$，全图有可数无穷个树分支。对每个 $p\equiv3\bmod4,\ p\ne3$ 都有同样的分支不变量。四平方定理给出范数为 $p$、实部 $h\ne0$ 的整数四元数 $\alpha$。此时 $0<h^2<p$，$\alpha^2$ 的实部 $2h^2-p$ 是模 $p$ 的单位。把同一幂递推用于 $\alpha^2/p$，即可沿这个素数取任意标号，而在其他素数处保持整性。选有限个不同素数并将对应旋子幂相乘，就能同时指定完整的一组有限支撑标号。 [分支标号及整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367983953)
+
+`ARGUED` 现在用这些旋转共轭一个非中心状态，几步能让坐标分母首次出现因子 $3$？设 $x=(A+Bi+Cj+Ek)/D$ 已取最小正分母且 $3\nmid D$，令 $s=\min(v_3(B),v_3(C),v_3(E))$，其中 $v_3(0)=+\infty$。沿至多 $n$ 个字母，有
+$$
+\max_{|w|\le n}v_3\!\left(\operatorname{den}(w^{-1}xw)\right)=\max(0,2n-s).
+$$
+共轭保留标量部，每个字母与其逆的分母均为 $3$，给出右侧上界。为使它取等，先从虚部分子中除掉共同的 $3^s$。余下的纯虚四元数模 $3$ 为非零迹零矩阵 $Y$，因为上述表示把 $1,i,j,k$ 映为四个线性无关的矩阵。在四条像直线中选一条不受 $Y$ 保持的 $L$，这总能做到，因为非标量二阶矩阵至多保持两条直线。令 $P$ 为对应字母的分子矩阵，$Q$ 为其逆字母的分子矩阵。两者秩一、迹为 $2$，故 $P^n=2^{n-1}P$、$Q^n=2^{n-1}Q$，且 $\ker Q=L=\operatorname{im}P$。于是 $Q^n Y P^n\ne0$ 对每一 $n\ge1$ 都成立。同一字母反复使用便达到上界，首次出现分母因子 $3$ 恰需 $\lfloor s/2\rfloor+1$ 步。这提供离开 $K$ 的证据。取 $h=3^s$，第一条坐标圆上的状态 $((1-h^2)+2h\,i)/(1+h^2)$ 说明这项等待可以任意长。 [最短检出深度与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367620290)
+
 ## 普通有理法线标架上的加强整数间隙 {#ou-app-rational-normal-chart-integer-gap}
 
 `ARGUED` 在三个普通有理标架注册中使用公共正分母 $D$。每个整数法线为 $a=(Y-X,b)$，其中 $X,Y$ 为正整数，$X^2+Y^2=D^2$，二维或三维横向坐标满足 $b\cdot b=(X+Y)^2$。该法线模平方为 $N=2D^2$。对互异且两两锐角的法线顶点 $a,b_0,c$，令 $U=a\cdot b_0$、$V=b_0\cdot c$、$W=a\cdot c$、$P=UV$、$R=NW$。折行读数是逐腿重置的法线对数钟之和 $-\log(U/N)-\log(V/N)$。减去直达钟 $-\log(W/N)$，差值精确为 $\log(R/P)$。三个整数重叠均介于 1 与 $N-1$ 之间。 [法线对数钟与重置约定](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
