@@ -762,62 +762,15 @@ At the same order, a scalar clock $-\kappa\log$ with $\kappa>0$ multiplies each 
 
 ### Reduction to unit tangent increments
 
-Write $u_i=(q_i-q_{i-1})/h$ for the unit chords. The exact right-corner relation gives $u_i\cdot u_{i+1}=-h^2/4$. Each radial component $u_i\cdot q_0$ is $O(h)$, since $u_i\cdot q_{i-1}=-h/2$ and $\|q_{i-1}-q_0\|\le(i-1)h$. The projections onto $q_0^\perp$ have squared lengths $1+O(h^2)$ and consecutive inner products $O(h^2)$. Normalize the first and successively remove the component along the preceding normalized direction before normalizing the next. The resulting unit tangent chain $v_i$ has consecutive inner products zero and differs from the projections by $O(h^2)$ uniformly over the routes. The radial sum contributes only its square when comparing the squared norms of chord sums with those of tangent sums.
-
-Conversely prescribe any consecutive-orthogonal chain of unit vectors $v_i\in q_0^\perp$. At each leg use its prescribed direction transported along the preceding legs. The arriving previous direction is the parallel transport of the preceding prescribed vector. Hence these arcs meet at exact right angles. Transport from $q$ to $q'$ changes a tangent vector $v$ by $-(v\cdot q')(q+q')/(1+q\cdot q')$. Here $v\cdot q'=O(h)$ and the projection of $q+q'$ onto $q_0^\perp$ is $O(h)$. Thus each transported direction changes its initial-plane projection by $O(h^2)$. The projected unit chord differs from that direction by another $O(h^2)$, using $u_i=-\sin(\alpha/2)q_{i-1}+\cos(\alpha/2)v$.
-
-For $m\alpha<\pi/2$ every endpoint overlap is positive. The exact identity $q_i\cdot q_j=1-\tfrac12h^2\|\sum_{k=i+1}^j u_k\|^2$ and the product $(\cos\alpha)^{j-i}=1-(j-i)h^2/2+O(h^4)$ give
-$$
-C_m=\min_{\substack{v_i\in S^2\\ v_i\cdot v_{i+1}=0}}\qquad
-\max_{1\le i\le j\le m}
-\left|\sum_{i\le r<s\le j}v_r\cdot v_s\right|.
-$$
-The estimates in both directions are uniform because $m$ is fixed. Applying $-\kappa\log$ changes an overlap discrepancy by the factor $\kappa(1+O(h^2))$ uniformly.
+Project the unit chords onto the initial tangent space and adjust them to a chain of unit vectors with consecutive vectors perpendicular. Estimates in both directions reduce the leading coefficient to a minimax problem for sums of pairwise inner products on all contiguous intervals. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-tangent-reduction)
 
 ### The five-increment minimum
 
-With $v_1,v_2$ orthonormal, parameterize the chain by $v_{i+2}=a_i v_i+b_i(v_i\times v_{i+1})$ and $a_i^2+b_i^2=1$. The pairings at gaps two, three and four are, respectively,
-$$
-a_i,\qquad b_i b_{i+1},\qquad a_i a_{i+2}-b_i a_{i+1}b_{i+2}.
-$$
-For six steps the gap-five pairing is $a_4 b_1b_2+b_4(a_3a_2 b_1+b_3a_1)$. These identities follow from the cross product of consecutive vectors.
-
-If the objective is at most $e\le1/\sqrt5$, then $|a_i|\le e$. Suppose two consecutive gap-three pairings change sign. Reversing if necessary, consider a positive pairing followed by a negative one. Write $x,y,z$ for the associated three $a_i$, and $s=\sqrt{1-e^2}$. The two four-increment sums require
-$$
-x+y+\sqrt{(1-x^2)(1-y^2)}\le e,\qquad
-y+z-\sqrt{(1-y^2)(1-z^2)}\ge-e.
-$$
-The first expression increases in $x$ and the second increases in $z$ on $[-e,e]$. Using $x=-e,z=e$ gives $s\sqrt{1-y^2}+|y|\le2e$. Its left side increases with $|y|$ on the interval. A flip therefore requires $e\ge1/\sqrt5$.
-
-For two gap-three pairings of the same sign, a five-increment block equals
-$$
-x+y+z\ \pm\ s_y(s_x+s_z)+xz-y s_xs_z,\qquad s_x=\sqrt{1-x^2}
-$$
-with analogous $s_y,s_z$. In the positive case changing $x,z$ to nonpositive values can only lower the sum, since their sign-dependent linear terms are $x(1+z)$ and $z(1+x)$. On that negative quadrant both derivatives are positive, as $s_y-y s_z>0$ and $s_y-y s_x>0$. The minimum has $x=z=-e$, and the remaining concave function of $y$ has its lesser endpoint at $-e$. The minimum is $2-2e-e^2-e^3>e$ on the stated range. In the negative case change both $x,z$ to nonnegative values when maximizing. Both derivatives are then positive because $s_y+y s_z>0$ and $s_y+y s_x>0$. The maximum has $x=z=e$, and the remaining convex function has its greater endpoint at $y=e$. The maximum is $2e+3e^2+e^3-2$. Reaching $-e$ requires $(1+e)^3\ge3$.
-
-The value $e=\sqrt[3]3-1$ is less than $1/\sqrt5$. Take all three $a_i=e$, with the signs of the three $b_i$ alternating. The three-increment sums are $e$, the four-increment sums are $2e+e^2-1\in[-e,e]$, and the five-increment sum is $-e$. Together the bounds and the construction give $C_5$.
+For five increments, express the next vector in terms of its two predecessors and their cross product. Comparing the block sums of lengths three through five gives a lower bound attained by alternating the signs of the cross-product components. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-five-minimum)
 
 ### The six-increment minimum
 
-Use the parameter vector $(a_i)=(e,e,x,-e)$ with the signs of $(b_i)$ equal to $(+,-,+,+)$. Put $B=\sqrt{1-e^2}$ and $X=\sqrt{1-x^2}$. The first five-increment sum $F$ is $2e-B^2+(1+e)(x-BX)$. The six-increment sum $G$ is $2e-1-e^3+(1+e)(2-e^2)x$. The equalities $F=-e$ and $G=e$ give
-$$
-x=\frac{1-e+e^3}{(1+e)(2-e^2)},\qquad
-BX=x+g,\qquad g=\frac{e^2+3e-1}{1+e}.
-$$
-Squaring the last condition gives $p(e)=0$ after clearing the positive denominator. On the given bracket $p$ is strictly decreasing with opposite signs at the endpoints. Both $x$ and $x+g$ are positive there, so the root solves the unsquared equations. The remaining nontrivial sums are the three four-increment values $e^2+2e-1,e-g,2x-e+g$ and the other five-increment value $x(2-e^2)-e^2$. Rational substitution on the bracket shows that all four are strictly between $-e$ and $e$, and $0<x<e$. The root, denoted $e_*$, is attainable.
-
-To certify the global minimum, use closed integer interval endpoints at scale $10^{12}$ for $(a_1,a_2,a_3,a_4)$. Given $e\le0.536994845$, all four coordinates lie in $[-0.536994845,0.536994845]$. The first $b_i$ sign can be chosen positive since simultaneous reversal of all $b_i$ preserves every sum. For each of the eight sign cases, subdivide the widest interval and discard a box only when one complete block-sum interval misses $[-0.536994845,0.536994845]$. Products and square roots are rounded outward. In 26,294 boxes this confines all feasible chains, up to reversal, to the signs $(+,-,+,+)$ and the box
-$$
-a_1,a_2\in[0.536,0.538],\qquad a_3\in[0.234,0.236],\qquad a_4\in[-0.538,-0.536].
-$$
-The same replay excludes $e\le0.536994844$ in 99,856 boxes. In the surviving box, interval differentiation of the block sums with $d b_i/d a_i=-a_i/b_i$ certifies
-$$
-F_{a_1},F_{a_2},F_{a_3},G_{a_3},G_{a_4}>0,\qquad
-G_{a_i}F_{a_3}-G_{a_3}F_{a_i}<0\quad(i=1,2).
-$$
-The integer interval calculation and the derivative enclosures replay with Python 3 using the source file books/omega-unification/replay/short-orthogonal-clock-minimax.py.
-
-Any competitor with objective at most $e_*$ lies in that box. Lower $a_4$ to $-e_*$, decreasing $G$ while leaving $F$ fixed. At the given first two coordinates the value of $F$ at $a_3=x_*$ is at most $-e_*$, where $x_*$ is the displayed root coordinate. The starting $F$ is at least $-e_*$. Thus lowering $a_3$ reaches $F=-e_*$ within the box and decreases $G$. Raise $a_1,a_2$ to $e_*$ along this level. At every increase, $F$ at the current $a_3$ is at least $-e_*$ and $F$ at $x_*$ is at most $-e_*$. Strict increase in $a_3$ fixes the next coordinate between $x_*$ and its current value. The constrained derivatives decrease $G$ during both increases. At the final point $(e_*,e_*,x_*,-e_*)$ one has $G=e_*$. The competitor therefore has $G\ge e_*$. Strictness of the derivative bounds also determines the minimizing coefficients up to reversal and simultaneous reversal of the $b_i$.
+For six increments, two block sums attain their bounds at the extremal configuration. Integer interval exclusion and derivative bounds on the remaining box give the global lower bound. [Derivation and calculation](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
 
 ## How long can every contiguous absolute clock match? {#ou-projective-contiguous-five-leg-bound}
 
