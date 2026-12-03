@@ -66,3 +66,148 @@ $$
 Inflate each reported probability interval by $b_j$ before testing route $j$. Rejection excludes that finite-packet route. A unique surviving route identifies the preparation whenever the supplied intervals contain its true probabilities. The same allowed mounts index the reference and finite-packet sets, so the finite-packet distance is between $[D-b_1-b_2]_+$ and $D+b_1+b_2$. The midpoint equality argument pertains to the coherent sets and their adversarial errors.
 
 At the RH-matched waist scales $\eta=\Theta(\gamma_\ast^{-1})$, the geometric coefficients give $\theta_j=O(\eta^2)$. With fresh zeros drawn through $T=\gamma_\ast^\alpha$, $\alpha>0$, the [critical-line and Landau calibration](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-waist-high-zero-three-setting-drift) gives $m=\Theta(1/\log T)$. Taking $N$ nearest $4(\pi/3)/(m\theta_1)$ gives $b_j=O(\gamma_\ast^{-2}\log\gamma_\ast)$. For independent packet repetitions, if each setting has $M$ repetitions and $0<\beta<1$, its empirical probability differs from the true packet probability by at most $\sqrt{\log(6/\beta)/(2M)}$ on all three settings with probability at least $1-\beta$ by Hoeffding's inequality. Include this error and any calibrated measurement error in the reported intervals.
+
+## Exact finite-packet probabilities and feasibility {#ou-waist-bell-exact-packets}
+
+`MODEL / ARGUED` Native rotation averaging gives the finite-packet Bell loss as a polynomial and yields a necessary and sufficient test for three probability intervals directly. Retain the actual angles $\theta_j$, known common gain $0<m\le1$, and integer packet length $N\ge1$. For each route and setting, **the mount stays constant throughout every call of the whole packet and across its repetitions**. Mounts may change only between settings, with adjacent axis lines at projective distance at most $\delta$. The two routes choose their three mounts independently. Eliminating coordinate signs below relies on this constant mount within the whole packet.
+
+### From native rotations to Bell loss
+
+First use setting $e_1$ and write the unit axis as $n=(x,y,w)$ in a positively oriented native frame. After private random flips, the retained sign $s_1$ has mean $m$, and the other two signs are independent and fair, also independently of $s_1$. Draw afresh on every call, so
+$$
+ \Pr(s)=\frac{1+ms_1}{8},\qquad s=(s_1,s_2,s_3)\in\{-1,1\}^3.
+$$
+This product law results from the private randomization; it requires no independence of the original physical signs. The unit quaternion $(1+s_1i+s_2j+s_3k)/2$ has rotation matrix
+$$
+ R_s=\frac{ss^{\mathsf T}-I+[s]_\times}{2},\qquad
+ [s]_\times a=s\times a,\qquad v=R_s n.
+$$
+Sum over the eight signs, using $s_\ell^2=1$ and the vanishing expectation of every monomial with an odd power of a fair sign. This gives
+$$
+ \mu=\mathbb Ev=\frac m2(0,-w,y),\qquad
+ Q=\mathbb E[vv^{\mathsf T}]=\frac12
+ \begin{pmatrix}
+ 1-x^2&mxw&-mxy\\
+ mxw&1-y^2&0\\
+ -mxy&0&1-w^2
+ \end{pmatrix}.
+$$
+One call applies $U_v(\theta)=\exp(-i\theta\sigma(v)/2)$. Put $c=\cos\theta$ and $s_\theta=\sin\theta$. Rodrigues' formula gives the averaged channel's Bloch matrix $M=cI+(1-c)Q+s_\theta[\mu]_\times$, namely
+$$
+ M=\begin{pmatrix}
+ d_1&\frac m2((1-c)xw-s_\theta y)&\frac m2(-(1-c)xy-s_\theta w)\\
+ \frac m2((1-c)xw+s_\theta y)&d_2&0\\
+ \frac m2(-(1-c)xy+s_\theta w)&0&d_3
+ \end{pmatrix},\qquad
+ d_\ell=\frac{1+c}{2}-\frac{1-c}{2}n_\ell^2.
+$$
+With a constant mount, independence of successive draws makes the averaged composite channel's Bloch matrix exactly $M^N$. Let $\Phi=(|00\rangle+|11\rangle)/\sqrt2$ and apply the channel to one half. The identity
+$|\Phi\rangle\langle\Phi|=(I\otimes I+\sum_{\ell=1}^3\sigma_\ell\otimes\sigma_\ell^{\mathsf T})/4$
+and Pauli trace orthogonality give return probability $(1+\operatorname{tr}M^N)/4$. Thus the exact Bell loss is
+$$
+ P_{N,\theta,m}(n)=\frac{3-\operatorname{tr}M^N}{4}.
+$$
+
+This probability depends only on $r=(r_1,r_2,r_3)=(x^2,y^2,w^2)$, but generally uses all three squared coordinates. For direct computation, put
+$$
+ \begin{aligned}
+ b_2&=M_{12}M_{21}=\frac{m^2}{4}\bigl((1-c)^2r_1r_3-(1-c^2)r_2\bigr),\\
+ b_3&=M_{13}M_{31}=\frac{m^2}{4}\bigl((1-c)^2r_1r_2-(1-c^2)r_3\bigr),\\
+ a_1&=d_1+d_2+d_3,\\
+ a_2&=d_1d_2+d_1d_3+d_2d_3-b_2-b_3,\\
+ a_3&=d_1d_2d_3-d_3b_2-d_2b_3.
+ \end{aligned}
+$$
+Expanding the arrowhead determinant gives $\det(\lambda I-M)=\lambda^3-a_1\lambda^2+a_2\lambda-a_3$. Define
+$$
+ \begin{aligned}
+ S_0&=3,\qquad S_1=a_1,\qquad S_2=a_1^2-2a_2,\\
+ S_n&=a_1S_{n-1}-a_2S_{n-2}+a_3S_{n-3}\quad(n\ge3),\\
+ P_{N,\theta,m}(r)&=(3-S_N)/4.
+ \end{aligned}
+$$
+Multiply the Cayley–Hamilton identity by $M^{n-3}$ and take traces to prove $S_n=\operatorname{tr}M^n$ and the polynomial dependence on $r$. No division by eigenvalue differences occurs, so repeated eigenvalues, zero coordinates and the boundary $m=0$ are included. If the mount changes within a packet, the averaged channel instead involves an ordered product of different matrices; the argument for powers of one matrix gives no sign elimination for that model.
+
+### Two calls already require more than the longitudinal coordinate
+
+At fixed $r_1$, compare a split transverse mass with all of it in one coordinate:
+$$
+ P_{2,\theta,m}(r_1,r_2,r_3)
+ -P_{2,\theta,m}(r_1,r_2+r_3,0)
+ =\frac{(1-c)^2r_2r_3}{8}.
+$$
+Indeed $S_2=d_1^2+d_2^2+d_3^2+2b_2+2b_3$. Here $b_2+b_3$ depends only on $r_1$ and $r_2+r_3$, while the difference of diagonal square sums is $-(1-c)^2r_2r_3/2$. At $\theta=\pi/2$, the axes $(0,1/\sqrt2,1/\sqrt2)$ and $(0,1,0)$ have the same longitudinal coordinate and losses $21/32+m^2/8$ and $5/8+m^2/8$, respectively, differing by $1/32$. This disproves the reduction that finite-packet loss depends only on $(n\cdot e_i)^2$, already at $N=2$.
+
+### Polynomial feasibility for three independently mounted settings
+
+For setting $i$, write $r_{i\ell}=(n_i\cdot e_\ell)^2$ and cyclically put its setting axis first:
+$$
+ P_{N,\theta,m}^{(i)}(r_{i1},r_{i2},r_{i3})
+ =P_{N,\theta,m}(r_{ii},r_{i,i+1},r_{i,i+2}),
+$$
+with indices taken modulo $3$. Given raw probability intervals $[\alpha_i,\beta_i]\subseteq[0,1]$, route $j$ is exactly feasible if and only if there exist $r_{i\ell},t_{i\ell}$ satisfying these finitely many polynomial equations and inequalities:
+$$
+ \begin{aligned}
+ &t_{i\ell}\ge0,\qquad r_{i\ell}=t_{i\ell}^2,\qquad
+   \sum_{\ell=1}^3t_{i\ell}^2=1 &&(i=1,2,3),\\
+ &\sum_{\ell=1}^3t_{i\ell}t_{i+1,\ell}\ge\cos\delta &&(i=1,2),\\
+ &\alpha_i\le P_{N,\theta_j,m}^{(i)}(r_{i1},r_{i2},r_{i3})\le\beta_i &&(i=1,2,3).
+ \end{aligned}
+$$
+The parameters $\theta_j,m,\delta$ are fixed and known, so their cosine values are coefficients. There is no additional first-to-third constraint or equality between the two routes' unknown mounts.
+
+For necessity use
+$|n_i\cdot n_{i+1}|\le\sum_\ell|n_{i\ell}||n_{i+1,\ell}|$:
+setting $t_{i\ell}=|n_{i\ell}|$ preserves the exact probabilities, and the drift cap gives the second line. Conversely, a feasible solution gives unit axes $n_i=\sum_\ell t_{i\ell}e_\ell$ with adjacent dot products at least $\cos\delta$, hence the required projective drift and all three probabilities. Both adjacent constraints are realized simultaneously by taking all coordinates nonnegative. At $\delta=0$, equality in Cauchy–Schwarz forces all three $t_i$ to coincide; at $\delta=\pi/2$, the three mounts are unrestricted.
+
+### Exact distance and sharp noise threshold for compact record sets
+
+Let $\mathcal T_\delta$ be the set of $t$ defined by the normalization, nonnegativity and adjacent drift constraints above, and write $t_i^2$ for coordinatewise squaring. The finite-packet record sets are
+$$
+ \mathcal K_{j,N}=\left\{\bigl(P_{N,\theta_j,m}^{(i)}(t_i^2)\bigr)_{i=1}^3:
+ t\in\mathcal T_\delta\right\},\qquad
+ D_N=\min_{p\in\mathcal K_{1,N},\,q\in\mathcal K_{2,N}}\max_i|p_i-q_i|.
+$$
+The set $\mathcal T_\delta$ is nonempty, closed and bounded, and the probabilities are polynomial continuous maps. Thus both record sets are compact and the minimum is attained. For any $s\ge0$, $D_N\le s$ exactly when two independent copies $t,u\in\mathcal T_\delta$ satisfy
+$$
+ -s\le P_{N,\theta_1,m}^{(i)}(t_i^2)
+       -P_{N,\theta_2,m}^{(i)}(u_i^2)\le s\qquad(i=1,2,3).
+$$
+This expresses the exact distance through polynomial feasibility. With adversarial absolute error at most $\varepsilon$ per probability, every allowed record is identifiable if and only if $2\varepsilon<D_N$. With route-specific allowances $a_1,a_2\ge0$, the condition is $a_1+a_2<D_N$. The triangle inequality proves sufficiency. Conversely, take a minimizing pair $p,q$. If $a_1+a_2>0$ and $a_1+a_2\ge D_N$, the point $(a_2p+a_1q)/(a_1+a_2)$ is an allowed report for both routes, including at equality. If both the error sum and $D_N$ vanish, the compact sets already share a record.
+
+The formulas provide basic checks: $N=1$ gives $P_{1,\theta,m}=(1-c)/2=\sin^2(\theta/2)$ independently of mount and gain; $\theta=0$ gives $M=I$ and zero loss; at $m=0$, the diagonal matrix gives loss $(3-\sum_\ell d_\ell^N)/4$. Using the same allowed mounts as the preceding reference sets, their uniform probability bound still gives
+$$
+ [D-b_1-b_2]_+\le D_N\le D+b_1+b_2.
+$$
+Consequently, along any parameter sequence with $Nm\theta_1/4\to z\in(0,\pi/2]$, $\theta_2/\theta_1\to k\in(0,1)$ and $N\theta_1^2\to0$, the finite-packet record sets converge uniformly to the coherent record sets and $D_N\to D$. This follows from the uniform bound and uniform continuity of the reference probabilities in $z,k$. The frozen classical RH enters here solely as input to the preceding high-zero gain estimate; exact finite-packet computation is conditional on the actual known finite gain $m$. This mathematical criterion supplies no numerical $D_N$ for a realized calibration.
+
+## Separation at the critical drift cap {#ou-waist-bell-critical}
+
+At the coherent critical cap the two ideal records coincide. In the finite model they separate to first order. Take a sequence with $\theta_1\to0$, $m\to0$ through positive gains, $k=\theta_2/\theta_1\to k_0\in(1/\sqrt5,1/2)$, $z=Nm\theta_1/4\to\pi/3$, and $\epsilon=N\theta_1^2\to0$. At each scale take the [current coherent critical cap](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-waist-high-zero-three-setting-drift) $\delta=\delta_3(k)$. Write $D_N$ for the maximum-norm distance of the finite record sets. The limit of $D_N/\epsilon$ is positive and is given below.
+
+For setting $e_i$ let $u=1-n_i^2$, $\mu=(m/2)e_i\times n$, $\phi=N\theta|\mu|$, and $\chi=n_a^2n_b^2/u$, where $a,b$ are the other coordinates. Put $\chi=0$ when $u=0$. Set $A=[\mu]_\times$ and $C=\mathbb E(vv^{\mathsf T})-I$ for the native randomized route axis $v$. Rodrigues' formula and the matrix logarithm series give $\log M=\theta A+\theta^2(C-A^2)/2+O(\theta^3)$, uniformly in the mount and gain. In $M^N$ isolate the skew exponent $N\theta A$. Its exponential has operator norm one, and a Duhamel expansion in the remaining exponent has second-order remainder $O((N\theta^2)^2)$. Indeed conjugating along the skew evolution gives a time-dependent generator whose norm is bounded by the norm of the remaining exponent, and the terms of order at least two are bounded by the exponential series. Cyclicity of the trace reduces the first-order term to $N\theta^2\operatorname{tr}(e^{N\theta A}(C-A^2))/2$. The trace of $C-A^2$ is $-2+2|\mu|^2$. Its quadratic form on the axis $\mu/|\mu|$ is $-1/2-\chi$, by the native second moment. Applying Rodrigues' formula again, the skew part has zero trace against this symmetric matrix. Thus the finite Bell loss minus the coherent loss is
+$$
+ \frac{N\theta^2}{8}\left[2(1-|\mu|^2)\cos\phi
+          +(1-\cos\phi)(1/2+\chi)\right]
+ +O\!\left(N\theta^3+(N\theta^2)^2\right).
+$$
+For a blind mount $\phi=0$ and the same formula follows directly from the trace. Since $0\le\chi\le u/4$, it also follows by continuity.
+
+For the coherent collision at the current $k$, put $\beta=\arccos(k/\sqrt2)$ and $s=\sin(\beta-\delta)=k\sin(\pi/4+\delta)$. The common squared-response record is $(s^2,k^2,s^2)$. Write $g=G'(s^2)$ and $f=F'(s^2/k^2)$ at this cap. These slopes satisfy $f<g<0$, since $f=-1/\cos(2\delta)$, $g=-\sin(2\beta)/\sin(2(\beta-\delta))$, and $\sin(2(\beta-\delta))-\sin(2\beta)\cos(2\delta)=-\cos(2\beta)\sin(2\delta)>0$. Let $S_H,S_L$ be the sum of the two endpoint responses for the higher and lower route, respectively, minus $2s^2$. The convex lower and concave upper bounds in the box test give $x_{H,2}-k^2\ge gS_H$ and $x_{L,2}-k^2\le\min(0,fS_L)\le gS_L$. At a collision the endpoint sums agree, and the two bounds force that common sum to be zero. In detail, $gS_H\le0$ implies $S_H\ge0$, and $gS_H\le fS_H$ implies $S_H\le0$. Strict convexity of $G$ near $s^2$ then forces both endpoints to equal $s^2$.
+
+The critical record also fixes the squared mount coordinates. At the middle setting the higher route has squares $(k^2/2,1-k^2,k^2/2)$, and the lower route has $(1/2,0,1/2)$, from equality in the endpoint constraints. For an endpoint, its mount and the middle mount saturate the drift inequality. Orient both representatives toward the setting axis. Their axial components are strictly positive, so equality in the absolute inner-product bound requires parallel transverse components with the same direction. The transverse quadratic ratio $\chi$ is therefore $s^2(1-k^2)(k^2/2)/(1-k^2/2)^2$ or $0$ at an endpoint, and $k^2/4$ or $1/4$ at the middle, for the higher or lower route respectively.
+
+In the rest of the formula evaluate $k,s,z,g$ at their limits. Put $a_e=B'(s^2)$ and $a_m=B'(k^2)$, and define
+$$
+ P(x,\chi)=\left[2\cos(2z\sqrt{x})+(1-\cos(2z\sqrt{x}))(1/2+\chi)\right]/8 .
+$$
+For each endpoint and the middle let $d=(P(x,\chi_H)-k^2 P(x,\chi_L))/B'(x)$, using respectively $x=s^2$ and $x=k^2$. Denote the two resulting values by $d_e,d_m$. Both are positive, since $\cos(2z\sqrt{x})>0$ and $1/2+\chi$ belongs to $[1/2,3/4]$.
+
+A pair of finite records at the coherent collision mounts gives separation $O(\epsilon)$. Take minimizing finite record pairs. Compactness, continuity of the cap in $k$, and the uniform expansion force their coherent records to converge to the unique coherent collision, with the squared mounts just computed. The differences of the coherent responses are $O(\epsilon)$ because the divided differences of $B$ near the collision converge to the positive limit derivatives. Set $q=(S_L-S_H)/\epsilon$ and $v=(x_{L,2}-x_{H,2})/\epsilon$ with the *current* $s$ and $k$. The supporting lines imply $v\le g(k)q$ at every scale. The average endpoint difference and the middle difference give, along any convergent subsequence of the normalized differences, the lower bounds $a_e(d_e-q/2)$ and $a_m(d_m-gq)$ for the limiting normalized maximum absolute error. Eliminating $q$ gives a lower bound $a_ea_m(d_m-2gd_e)/(a_e-2a_mg)$.
+
+For attainment let $q_*=(a_e d_e-a_m d_m)/(a_e/2-a_mg)$. Keep the lower route at its current coherent collision mount. Give the higher route two coherent endpoint responses $s(k)^2-\epsilon q_*/2$ and take its middle response to be twice $G(s(k)^2-\epsilon q_*/2)$ at the current cap. The box construction realizes this record for small $\epsilon$. Taylor expansion at the current collision and the finite loss formula show that the normalized differences of all three readings tend to the same positive number. Consequently
+$$
+ \lim\frac{D_N}{N\theta_1^2}
+ =\frac{a_ea_m(d_m-2gd_e)}{a_e-2a_mg}.
+$$
+At the actual limiting waist ratio the [rational interval computation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391388314) bounds this limit strictly between $0.11917151$ and $0.11917152$. At the high-zero scales the preceding gain and angle estimates give $D_N=\Theta(\gamma_\ast^{-2}\log\gamma_\ast)$ at the cap retuned to the finite angle ratio.
