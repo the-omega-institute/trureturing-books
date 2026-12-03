@@ -144,6 +144,7 @@
     - [实际测地线的直角接合与等钟](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [有理等时腰圆路径的亏格一族](appendix-a-waist-genus-one.md)
       - [短腰面匹配与有理障碍](appendix-a-waist-short-matches.md)
+      - [两种单直角粗化与标架输运](appendix-a-two-coarsenings-clock-and-frame.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
     - [由正交路径复合读数标定时间](appendix-a-observed-clock-composition.md)
