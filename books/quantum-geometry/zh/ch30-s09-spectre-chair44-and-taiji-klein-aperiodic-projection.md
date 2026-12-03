@@ -318,7 +318,7 @@ Chair44 给出欧氏三维空间中独立的非周期拼砖结果。太极克莱
 
 条带实现了替换计数和相对定向符号，仍有秩为一的平移群。拟议的克莱因原胞若要读出无周期欧氏拼砖，仍须给出排除各方向周期的机制。
 
-下一章用素数极小圆弧体 $\Delta\mathcal T_p$ 探索赤道腰环与零点的几何联系。谱锁的 MODEL / OPEN 问题是能否定义从这些素数原胞读出 $\xi$ 零点的构造，并由该构造解释凯莱比的单位模。函数方程给出零点配对 $\rho\leftrightarrow1-\rho$。例如 $(s-\tfrac14)(s-\tfrac34)$ 同样关于 $s\mapsto1-s$ 对称，两个零点都偏离临界线。本书所引的冻结临界线定理独立给出黎曼非平凡零点的定位（[@conj-riemann-hypothesis]），凯莱等价式的前提是 $\rho\ne0$。[@thm-cayley-critical-line-criterion]
+[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)用素数极小圆弧体 $\Delta\mathcal T_p$ 探索赤道腰环与零点的几何联系。谱锁的 MODEL / OPEN 问题是能否定义从这些素数原胞读出 $\xi$ 零点的构造，并由该构造解释凯莱比的单位模。函数方程给出零点配对 $\rho\leftrightarrow1-\rho$。例如 $(s-\tfrac14)(s-\tfrac34)$ 同样关于 $s\mapsto1-s$ 对称，两个零点都偏离临界线。本书所引的冻结临界线定理独立给出黎曼非平凡零点的定位（[@conj-riemann-hypothesis]），凯莱等价式的前提是 $\rho\ne0$。[@thm-cayley-critical-line-criterion]
 
 $$
 \begin{aligned}
@@ -329,7 +329,7 @@ $$
 \end{aligned}
 $$
 
-下方实验室汇集接缝、代换、超椅组装和螺壳示意。[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)继续讨论[素数圆弧路径积分](ch34-s28-riemann-path-integral-and-prime-arcs.md)与[赤道腰环和黎曼谱](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)。
+下方实验室汇集接缝、代换、超椅组装和螺壳示意；接下来[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)先在八分之一球原胞上合拢贝里路径积分、观察者分级注意力反重力与本源“自指 $\theta^*$”时间引力，随后[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)继续讨论[素数圆弧路径积分](ch34-s28-riemann-path-integral-and-prime-arcs.md)与[赤道腰环和黎曼谱](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" height="620"}
 **Spectre、Chair44 与太极克莱因展开模型实验室（`spectre-chair44-taiji-klein-sandbox`）。** 五张实验卡分别调节弧高缩放系数 $\sigma\in[0,1]$、`Mystic` 代换层级 $L\in\{0,1,2,3\}$、`Chair44` 骨架组装进度 $\lambda\in[0,1]$、克莱因瓶喉环相位 $\theta\in[0^\circ,720^\circ]$ 和维数 $d\in\{2,3,4\}$。组装卡可切换同手性与镜像缺陷画法。喉环卡可切换有限螺壳与同高方格。
