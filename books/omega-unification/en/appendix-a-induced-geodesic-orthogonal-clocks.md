@@ -677,6 +677,24 @@ Applying the increasing Bell loss function to both coordinates gives the sharp l
 
 With signed vector readout, the [two-axis recovery calculation](#ou-two-axis-proper-time) applies to the same two settings. They observe the two components of $A(v)=(e\times v,f\times v)$ for $v=h_j u$. Up to the common known factor, these are the rotation vectors of the coherent limits. The operator $A^{\mathsf T}A=2I-ee^{\mathsf T}-ff^{\mathsf T}$ has eigenvalues $1-c,1+c,2$. The exact Euclidean separation of the two vector record sets is $(h_1-h_2)\sqrt{1-c}$: the smallest singular value and the reverse triangle inequality give the lower bound, and parallel alternatives along a smallest-singular direction attain it. This readout uses signed process tomography of each repeated channel, with a common angle scale below $\pi$ so the rotation logarithm is unique. One fixed singleton setting can lose the entire leading generator when the mount puts the rotation axis along that setting. At this mount the native average is within $O(\eta^4)$ of the identity in diamond norm, so the scalar and vector versions both need $\Omega(\eta^{-4})$ calls in the worst case with that single setting.
 
+#### How much can the mount drift between the two settings? {#ou-waist-high-zero-mount-drift}
+
+Use the two labeled Bell settings with the same gains and packet calibration. Use one fixed mount for all repetitions of each setting. The second mount may differ from the first by a rotation of angle at most $\delta$. In each route the measured axis may then move from a line $[u]$ to a line $[v]$ with $d([u],[v])\le\delta$, where $d([a],[b])=\arccos|a\cdot b|$. Conversely every such pair of lines is realizable by rotating the mount through their smaller angle. The two routes may choose different pairs of mounts. Write $\alpha=d([e],[f])$, $r=(\alpha-\delta)_+/2$, and $x_+=\max(x,0)$.
+
+The two sets of labeled squared responses have exact maximum-norm distance $(h_1^2\sin^2 r-h_2^2)_+$. To see the lower bound, the projective triangle inequality gives
+$$
+d([e],[u])+d([f],[v])\ \ge\ \alpha-\delta .
+$$
+At least one first-route squared response is therefore at least $h_1^2\sin^2 r$. Both second-route coordinates are at most $h_2^2$.
+
+Orient $e,f$ to have nonnegative dot product and move each along the shorter great-circle arc toward the other by $r$, arriving at $u_0,v_0$. Their mutual angle is $\min(\alpha,\delta)$ and their responses both equal the lower endpoint. A common unit normal $k$ to $e,f$ on the second route gives both upper endpoints. The two first-route axes can also move to that common normal by taking $u_t=\cos t\,u_0+\sin t\,k$, $v_t=\cos t\,v_0+\sin t\,k$ for $0\le t\le\pi/2$. Their dot product is $\cos^2t\cos(\min(\alpha,\delta))+\sin^2t$, so the drift cap continues to hold. Both first-route responses increase together from $h_1^2\sin^2r$ to $h_1^2$. Thus the two records collide whenever $h_2^2\ge h_1^2\sin^2r$. This also handles $\delta\ge\alpha$, with $u_0=e$ and $v_0=f$.
+
+For $0<z\le\pi/2$, the calibrated Bell transformation is increasing in the squared response. It gives exact limiting probability gap
+$$
+g_\delta=\bigl[\sin^2(z\sin r)-\sin^2(z h_2/h_1)\bigr]_+ .
+$$
+The strict per-reading noise allowance is half the positive gap. For finite packets first subtract the route-specific uniform approximation allowances from $g_\delta$. When that residual is positive, both settings can be sampled with a fixed number of repetitions at fixed confidence, keeping each packet's setting and mount fixed. A positive limiting gap occurs exactly when $\delta<\alpha-2\arcsin(h_2/h_1)$. For the actual waist coefficients and two orthogonal settings, the critical cap is about $30.1672^\circ$. For instance, at $\delta=15^\circ$ and $z=\pi/3$, the limiting probability gap is about $0.10539$.
+
 #### Exact risk for a single native coordinate setting {#ou-waist-high-zero-single-risk}
 
 For a fixed budget of $n$ forward calls, give the two routes equal prior probabilities and take the worst pair of allowed mountings. Restrict the experiment to the calibrated singleton setting on one native coordinate, with private fresh signs and no controller record. Put $p_j=\sin^2(\theta_j/2)$. The minimum worst-mount mean error, even with adaptive operations and quantum memory, is
