@@ -61,7 +61,30 @@ Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three cho
 
 `ARGUED` Write $c+ks=z^{2m}$. In the forward direction the four single-tick readings form the multiset $\{|1+2c|,|1-2c|,|1+2s|,|1-2s|\}$. Reversal changes the sign of $s$, and the central sign cancels in conjugation. The unlabelled single-tick record therefore agrees exactly at every $m$ for all four steps.
 
-Retain adjacent ticks on the same branch $h$. In a fixed oriented coordinate frame, first read $J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x})$. The squared planar radius is two. For each $h$ its orientation sign on the plane equals its height sign, so their product is one. Since $z^2=(-7-24k)/25$, we obtain $J_m=-48\delta/25$. Now retain a shared sign reference for the spinors and read $L_m=\operatorname{Re}(\overline{q_m}q_{m+1})=\operatorname{Re}g=-3\sigma/5$. A simultaneous sign change at both ticks preserves the inner product. Independent choices of sign at the two ticks lose this reading. The pair $(J_m,L_m)$ recovers the direction and the coherently recorded lift choice separately. The first reading uses spatial directions and the second uses a spinor reference.
+::: {.theorem #thm-ou-two-beat-prime-rotor title="Two-tick readings of the norm-five prime rotor" lean="D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings"}
+In the rational Hamilton quaternions, let $z=(-3+4k)/5$ and $\ell=i+j+k$. Fix $h\in\{1,i,j,k\}$ and $\sigma,\delta\in\{-1,1\}$, and put $g=\sigma z^\delta$. For any $m\in\mathbb N$, take the consecutive frames $q_r=hg^r$ and positions $X_r=q_r\ell\overline{q_r}$ at $r=m,m+1$. In the fixed oriented $(i,j,k)$ coordinates, the first squared horizontal radius, the first height times the signed horizontal determinant, and the scalar part of the relative spinor satisfy
+$$
+\begin{aligned}
+ X_{m,x}^2+X_{m,y}^2 &= 2,\\
+ J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x}) &= -48\delta/25,\\
+ L_m=\operatorname{Re}(\overline{q_m}q_{m+1}) &= -3\sigma/5 .
+\end{aligned}
+$$
+:::
+
+::: proof
+Write $g^m=a+bk$ and $g=c+dk$, and put $w=a^2+b^2$. Products of unit spinors have unit norm, so induction from $g^0=1$ gives $w=1$. Quaternion multiplication gives the three readings $2w^2,4cdw^3,cw$. For each of the four choices of $h$, the planar orientation sign equals the height sign, so the two signs cancel in $J_m$. Substituting $c=-3\sigma/5$ and $d=4\sigma\delta/5$ gives the result. The full proof is checked by the Lean kernel.
+:::
+
+The sign of $J_m$ determines the rotation direction. When the two frames share a spinor sign reference, the sign of $L_m$ also determines the central sign of the relative step. Negating both frames preserves $L_m$. Negating either frame alone reverses it.
+
+<a id="mirror-arc-two-tick-substitution-mixtures"></a>
+
+**At which level can a two-tick memory distinguish two seven-plus-one unfoldings?** `MODEL` Use the [two inventories of §30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) to weight the [two-tick rotation experiment](#measurement-arc-two-tick-prime-direction-lift-signs). In the Spectre inventory take a forward step for each single $S$ and a reverse step for each Mystic compound $M$, counting each compound once. At positive depth $d\ge1$ in the Chair44 address tree choose direction by the last child address, forward for the seven outer children and reverse for the central child. Run all four branches $h$ with equal weight for each object. These are experimental preparations weighted by the geometric inventories.
+
+`ARGUED` The four single-tick readings have exactly the same multiset in both directions. After normalizing each inventory by its own size, its single-tick clock record therefore agrees with the other at every positive depth. The adjacent-tick reading $J$ gives $-25\mathbb E[J]/48=p_+-p_-$. On the chair address tree this equals $3/4$ at every positive depth. Beginning at one $S$, the Spectre counts follow $(S,M)\mapsto(7S+6M,S+M)$. Level one gives $(7,1)$ and level two gives $(55,8)$. At level two the normalized directional readings are $47/63$ and $3/4$, giving the first separation in $\mathbb E[J]$, an absolute difference of $4/525$.
+
+The count matrix has eigenvalues $4\pm\sqrt{15}$. Its dominant eigenvector gives $S/M\to3+\sqrt{15}$. The Spectre normalized directional reading thus tends to $(2+\sqrt{15})/(4+\sqrt{15})=2\sqrt{15}-7$. Ordered two-tick coordinates can measure its difference from $3/4$. The matching rules of the respective tilings govern translation periods and legal assemblies.
 
 ## Stability of the native frame and the exact planar projection {#ou-fiber-native-angle-band}
 

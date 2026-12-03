@@ -61,7 +61,30 @@ $$
 
 `ARGUED` 写 $c+ks=z^{2m}$。正向的四个单拍读数构成多重集 $\{|1+2c|,|1-2c|,|1+2s|,|1-2s|\}$。反向只将 $s$ 换成 $-s$，中心符号又在共轭时抵消。故四种一步操作在每个 $m$ 给出完全相同的无标签单拍记录。
 
-保留同一 $h$ 的相邻两拍。先在固定有向坐标系读 $J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x})$。纬圈的平面半径平方为 $2$。每个 $h$ 引入的平面定向号等于高度号，两者相乘为一。由于 $z^2=(-7-24k)/25$，所以 $J_m=-48\delta/25$。再保留带共同符号参照的旋子读数 $L_m=\operatorname{Re}(\overline{q_m}q_{m+1})=\operatorname{Re}g=-3\sigma/5$。同时翻转两拍的旋子符号保留该内积；若每拍独立重选符号，就会丢失这项读数。由 $(J_m,L_m)$ 可分别恢复方向和连续记录的原像选择。第一个读数只需空间方向，第二个需要旋子参照。
+::: {.theorem #thm-ou-two-beat-prime-rotor title="范数五素数旋子的两拍读数" lean="D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings"}
+在有理哈密顿四元数中，令 $z=(-3+4k)/5$、$\ell=i+j+k$。固定 $h\in\{1,i,j,k\}$ 和 $\sigma,\delta\in\{-1,1\}$，置 $g=\sigma z^\delta$。对任意 $m\in\mathbb N$，取相邻两拍 $q_r=hg^r$ 与空间位置 $X_r=q_r\ell\overline{q_r}$，其中 $r=m,m+1$。在固定的 $(i,j,k)$ 有向坐标系内，第一拍的横向半径平方、第一拍高度乘两拍横向有向行列式、相对旋子的实部分别为
+$$
+\begin{aligned}
+ X_{m,x}^2+X_{m,y}^2 &= 2,\\
+ J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x}) &= -48\delta/25,\\
+ L_m=\operatorname{Re}(\overline{q_m}q_{m+1}) &= -3\sigma/5 .
+\end{aligned}
+$$
+:::
+
+::: proof
+写 $g^m=a+bk$、$g=c+dk$，令 $w=a^2+b^2$。单位旋子相乘仍为单位旋子，故从 $g^0=1$ 归纳得到 $w=1$。四元数乘法给出三个读数 $2w^2,4cdw^3,cw$。对四种 $h$，横向平面的定向号与高度号相同，故两者在 $J_m$ 中抵消。代入 $c=-3\sigma/5$、$d=4\sigma\delta/5$ 即得结论。完整证明由 Lean 内核检查。
+:::
+
+$J_m$ 的符号确定旋转方向。若两拍的旋子共享符号参照，$L_m$ 的符号还确定相对步进的中心符号。同时翻转两帧保留 $L_m$，只翻转其中一帧则使它变号。
+
+<a id="mirror-arc-two-tick-substitution-mixtures"></a>
+
+**同为七加一的展开，在第几层能用两拍记忆区分？** `MODEL` 从[§30.9 的两种清单](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)为[两拍旋转实验](#measurement-arc-two-tick-prime-direction-lift-signs)指定制备次数。在 Spectre 清单中，每个单体 $S$ 选正转，每个 Mystic 复合体 $M$ 选反转；每个复合体只计一次。取正深度 $d\ge1$，在 Chair44 地址树中按末一级地址选方向，七个外围子地址正转，一个中心子地址反转。每个对象都等权运行全部四支 $h$。这些是用几何清单指定的实验权重。
+
+`ARGUED` 每一拍的四读数多重集对正反转完全相同。因此将各自的对象总数归一化后，两种展开在任意正深度的单拍钟记录相同。相邻拍读数 $J$ 却满足 $-25\mathbb E[J]/48=p_+-p_-$。在 Chair44 地址树的任一正深度，此量都为 $3/4$。从一个 $S$ 开始，Spectre 计数递推为 $(S,M)\mapsto(7S+6M,S+M)$。第一层为 $(7,1)$，第二层为 $(55,8)$。第二层两种展开的方向差读数为 $47/63$ 和 $3/4$，均值 $\mathbb E[J]$ 首次分离，绝对差为 $4/525$。
+
+递推矩阵的特征值为 $4\pm\sqrt{15}$。占优向量给出 $S/M\to3+\sqrt{15}$，所以 Spectre 的归一化有向读数趋于 $(2+\sqrt{15})/(4+\sqrt{15})=2\sqrt{15}-7$。这个极限与 $3/4$ 的差可由带次序的两拍坐标测出。平移周期与拼接合法性仍由各铺砌的匹配规则决定。
 
 ## 原生标架的稳定性与精确平面投影 {#ou-fiber-native-angle-band}
 
