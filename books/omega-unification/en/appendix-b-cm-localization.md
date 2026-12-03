@@ -912,19 +912,27 @@ $$
 
 These are chord bounds for the convex function $\sqrt{1+t^2}$ at $t=0,5/12,3/4,1$, with the final endpoint enclosed above by $99/70>\sqrt2$. Upward-rounded full scalar row sums and integer square roots certify the norm. Before arithmetic, $|q_d|$ component bounds below $50D$ give $128N^2(50D)^2<2^{100}$ for all intermediates in signed $128$-bit arithmetic. Arbitrary-precision direct multiplication independently checks interior and endpoint entries in both certificates; for three sectors it checks $p=1,3890,8192$. No numerical eigenvalue or infinite Toeplitz symbol enters acceptance.
 
-**One boundary estimate controls both complete cross budgets.** Let $E_b$ inject an envelope vector at the last fine cell of each envelope cell. The exact identity $\mathsf S_1F_t=w_tF_t+M^{-1/2}E_b(\mathsf S_1-I)$ retains the last outer boundary. In the rightmost shift, $\mathsf S_1$ acts on envelope cells. Since each surviving column of $\mathsf S_dE_b$ has one fixed fine-cell residue, $\|F^*\mathsf S_dE_b\|\le\sqrt{|S|/M}$; the sector-summing row has norm $\sqrt{|S|}$. Consequently
+**The exact boundary symbol controls both complete cross budgets.** Work first with the balanced triple; compression to $S=\{0,1\}$ can only decrease the norm. Embed the finite zero-extended shifts in bilateral envelope shifts, with Fourier variable $|z|=1$. Set $W=\operatorname{diag}(w_s)$, $D=I-W$ and $J=\mathbf1\mathbf1^*$. Put $C_b(s,t)=M^{-1}\sum_{k=0}^{b-1}(w_t/w_s)^k$ for $0\le b<M$. For $d=aM+b$, direct finite summation gives
 
 $$
 \begin{aligned}
-\kappa_S:=\sup_d\|B_d-B_{d+1}\|
- &\le2\sin(\pi/M)+2|S|/M,\\
-\kappa_{01}&<9/896,\qquad \kappa_{\rm bal}<43/3584,\\
-\|V_{\mathrm{off}\ p}\|&\le A\kappa_S<\eta_S,
-\qquad \eta_{01}=873/896,\quad\eta_{\rm bal}=4171/3584.
+B_d(z)-B_{d+1}(z)&=z^aW^bH_b(z),\\
+H_b(z)&=D+(1-z)K_b,\qquad K_b=WJ/M-C_bD.
 \end{aligned}
 $$
 
-The arithmetic estimate follows from the full-integer Hilbert commutator above and includes opposite signs. It applies only to different carriers; matching-carrier sector coupling has already been certified inside $V^{pp}$.
+The identity $WC_{b+1}-C_b=WJ/M-C_bD$ includes the carry at $b=M-1$, where $C_M=I$. The original finite operator is an orthogonal compression of this bilateral operator, retaining both outer endpoints. The matrix $C_b$ compresses the projection onto the first $b$ rows of the unitary Fourier transform, so $0\preceq C_b\preceq I$ and $\|K_b\|\le3/M+\|D\|<65/7168$. Thus $H_b(e^{i\theta})$ is Lipschitz in angle with constant $65/7168$.
+
+The [rational interval program and complete acceptance receipts](https://gist.github.com/AlyciaBHZ/1030b14240b3c4d61cd6c4a5ba92ca8d/9c2765a616c60af78303f428b44a335dadea5dea) certify three strictly positive leading principal minors for all $1024\cdot64=65536$ matrices $(19/2000)^2I-H_b(e^{2\pi ij/64})^*H_b(e^{2\pi ij/64}),\quad(0\le j<64)$. Sylvester's criterion gives norm strictly below $19/2000$ on the grid; every angle lies within $\pi/64$ of it. Combining the bilateral Fourier norm and finite compression gives
+
+$$
+\begin{aligned}
+\kappa_S:=\sup_d\|B_d-B_{d+1}\|&<\frac{19}{2000}+\frac{22}{7\cdot64}\frac{65}{7168}\\
+ &<\frac1{100}.
+\end{aligned}
+$$
+
+The arithmetic bound $\|V_{\mathrm{off}\ p}\|\le A\kappa_S<97/100$ follows from the full-integer Hilbert commutator above, including opposite signs; all matching-carrier sector coupling remains covered by the unchanged $V^{pp}$ certificates. This is a manual derivation (`ARGUED`), not Lean verification.
 
 For the complete Gamma form set $\rho=e^{-\alpha h}$, $u_\alpha=1-\rho$, $Z_-=((\alpha-ipT)(\alpha-iqT))^{-1}$ and
 
@@ -942,26 +950,23 @@ Here $\mathsf S_m=0$. Exact fine-cell triangular integration gives diagonal erro
 
 $$
 \|G_J-D_J\|\le\kappa_S\left(\frac{64}{hT}+\frac{12}{hT^2}\right)
- <\varepsilon_S<\frac18,
-\qquad \varepsilon_{01}=\frac{47185947}{458752000},\quad
-\varepsilon_{\rm bal}=\frac{225443969}{1835008000}.
+ <\varepsilon:=\frac1{100}\left(\frac{256}{25}+\frac3{512000}\right)
+ =\frac{5242883}{51200000}<\frac18.
 $$
 
 This compares finite partial forms with finite partial diagonals. The preceding monotone argument identifies the exact form domain in $\mathcal S_S$ as $\sum_{s\in S}\sum_{p\ne0}\tau_0(|p|T)\|c_{s,p}\|^2<\infty$ and makes finite carrier sums a form core.
 
-For $|p|\ge8193$, use the lower endpoint $8193\cdot327680$. The first $64$ positive Gamma terms and the complete logarithmic tail give $\tau_0(|p|T)>473/10$; the positive twelve-term logarithm series certifies this rational comparison. Put $c_{01}=31/2$ and $c_{\rm bal}=82/5$. Combining all budgets gives the manual bound for $0\ne f\in\mathcal S_S\cap\operatorname{Dom}\mathfrak g$:
+For $|p|\ge8193$, use the lower endpoint $8193\cdot327680$. The first $64$ positive Gamma terms and the complete logarithmic tail give $\tau_0(|p|T)>473/10$; the positive twelve-term logarithm series certifies this rational comparison. Combining the complete Gamma error, certified arithmetic blocks and off-carrier budget gives the manual bound for every $0\ne f\in\mathcal S_{\rm bal}\cap\operatorname{Dom}\mathfrak g$:
 
 $$
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
- >\min\left\{\frac{2933}{200}-c_S,
+ >\min\left\{\frac{2933}{200}-\frac{82}{5},
               \frac{473}{20}-\frac{1269}{50}\right\}
- -\frac1{16}-\eta_S
- =\begin{cases}-61977/22400,&S=\{0,1\},\\
-                -265331/89600,&S=\{-1,0,1\}\end{cases}
- >-\frac{121}{40}.
+ -\frac\varepsilon2-\frac{97}{100}
+ =-\frac{282234883}{102400000}>-\frac{61977}{22400}>-\frac{121}{40}.
 $$
 
-The $1021$ phase sectors outside the balanced triple contain actual continuous tail directions; a basis vector with $s=2$ is orthogonal to $\mathcal S_{\rm bal}$. Their energies and every coupling remain necessary for the full continuous mixed floor. Complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction also remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
+Restriction to $\mathcal S_{01}$ gives the same stronger lower bound. The $1021$ phase sectors outside the balanced triple contain actual continuous tail directions; a basis vector with $s=2$ is orthogonal to $\mathcal S_{\rm bal}$. The [complete five-sector mixed bound](appendix-b-cm-five-sector.md) includes $s=\pm2$ and all its coupling; the full continuous mixed floor still needs the remaining directions and couplings between the spaces. Complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction also remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
 
 ### A Suitable Target for Support Exhaustion
 

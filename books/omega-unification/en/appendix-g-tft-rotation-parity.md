@@ -226,6 +226,246 @@ $$
 
 At $|d|=1$, define $\mathcal I=1$ using the single-group experiment. Throughout the quarter-turn model, $\mathcal I=1$ exactly when $G=1$, and $\mathcal I=0$ exactly when $K=0$. In general the one-call gain is $G=k_1$, while the local coefficient for repeated weak-bias experiments is $\mathcal I$; their respective exact experiments determine these quantities.
 
+## One-Angle Detuning Separates One and Two Right Joins {#ou-tft-rotation-detuned-right-joins}
+
+`MODEL / ARGUED` In the same complete-call interface, one and two actual right joins can have the same one-call gain, and at quarter turns even the same complete statistical experiment. Changing one known angle makes their discrimination risks strictly different with two calls. We give the exact channel, the optimum over all allowed strategies for the two-right system, and an achievable strict improvement for the one-right system. The proof retains this page's fresh hidden masks and fixed known calibration; all control labels remain hidden.
+
+Take right-handed coordinate axes $i,j,k$ and set
+
+$$
+\begin{aligned}
+a&=i,\quad b=j,\quad c=sj+uk,\quad
+u=\sqrt{1-s^2},\quad e=sk-uj,\\
+|s|&<1,\quad \beta=\gamma=\pi/2,\quad 0<\alpha<\pi,\quad 0\le\mu\le1.
+\end{aligned}
+$$
+
+Here $e\perp c$ and $c\times e=a$. In the order $c$, inverse $b$, then $a$, the actual trajectory of the calibrated input $e$ is
+
+$$
+e\ \longrightarrow\ \epsilon_3a
+\ \longrightarrow\ \epsilon_2\epsilon_3k
+\ \longrightarrow\ \epsilon_2\epsilon_3\cos\alpha\,k
+-\epsilon_1\epsilon_2\epsilon_3\sin\alpha\,b.
+$$
+
+Each segment's input is perpendicular to its rotation axis, so the three segments are minor great-circle arcs on the unit sphere, of lengths $\pi/2,\pi/2,\alpha$. The incoming and outgoing unit tangent inner products at the joins are $-s\epsilon_2\epsilon_3$ and $0$: at the first join use $\epsilon_3c\times(\epsilon_3a)=-e$; at the second, the inverse-$b$ tangent is $-\epsilon_3a$. Thus every sign triple has exactly one right join when $s\ne0$ and exactly two when $s=0$. Input $-e$ negates every endpoint and tangent and gives the same conclusion. These join counts concern the displayed calibrated paths; the discrimination strategies below may change probes. Both systems have total spherical length $\pi+\alpha$. The [common-endpoint and equal-time constructions on one actual boundary](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-body-two-right-joins) have their own inverse-Gauss metric and path hypotheses.
+
+The cross-product and even terms evaluate directly to
+
+$$
+K=J_aJ_bJ_c=be^{\mathsf T},\qquad
+A_aA_bA_c=s\cos\alpha\,bc^{\mathsf T}.
+$$
+
+For the first identity, check the orthonormal basis $e,c,a$: $Ke=b$ and $Kc=Ka=0$. For the second, use $A_bA_c=sbc^{\mathsf T}$ and $A_ab=\cos\alpha\,b$.
+
+Locally write $X,Z$ for the Pauli operators along $-e,c$, let $x=\Tr(X\rho)$ and $z=\Tr(Z\rho)$ be the input coordinates, and put $A=\mu\sin\alpha$, $B=s\cos\alpha$. The output lies along $b$, so reading its orthogonal eigenstates $\lvert t_b\rangle$ as a sign $t\in\{\pm1\}$ captures the entire output. The exact measure-and-prepare channel is
+
+$$
+\begin{aligned}
+E_{h,t}&=\frac{I+t(hAX+BZ)}2,\\
+\mathcal E_h^{(s)}(\rho)
+&=\sum_{t=\pm1}\Tr(E_{h,t}\rho)\lvert t_b\rangle\langle t_b\rvert,
+\qquad \mathbb E_h t=hAx+Bz.
+\end{aligned}
+$$
+
+Since $A^2+B^2=\mu^2\sin^2\alpha+s^2\cos^2\alpha\le1$, these effects are positive. This identity determines the linear channel, so it also holds with the identity channel on an arbitrary ancillary system. Since $\|K\|=1$, the earlier [one-call optimum](#ou-tft-rotation-one-call) gives both systems the same exact risk $(1-A)/2$ and geometric gain $\sin\alpha$.
+
+**Exact experiment with zero common term.** When $B=0$, draw an independent sign $L$ with $\mathbb E_hL=hA$, measure the input along $X$ to obtain $r$, output $t=rL$, and prepare $\lvert t_b\rangle$. The resulting effects are exactly $(I+thAX)/2$, so this simulates the channel while retaining arbitrary ancillas. Conversely, a $+X$ probe extracts $L$. Sequential replacement of fresh calls proves exact equivalence to independent $L$ sampling at every finite budget, including arbitrary ancillas and adaptation. At $\alpha=\pi/2$, every $s$ has $B=0,A=\mu$, proving equivalence of the full one-right and two-right experiments.
+
+For the two-right system $s=0$, this equivalence holds at every $\alpha$. For two signs, the hypothesis probability differences are $A$ on $++$, $-A$ on $--$, and zero on the two mixed strings. Their total variation is therefore $A$. With random decisions at equal likelihood, the exact optimal two-call risk over all allowed strategies is
+
+$$
+R_{2,\mathrm{two\ right}}^*=\frac{1-A}{2}.
+$$
+
+**Strict separation with two calls.** For $s\ne0$, first feed $+X$ and obtain $r$. Feed the second call the pure state $\rho_r=(I+(X+rBZ)/\sqrt{1+B^2})/2$, obtain $t$, and guess $h=t$. Since
+
+$$
+\mathbb E_h r=hA,\qquad
+\mathbb E_h[t\mid r]=\frac{hA+rB^2}{\sqrt{1+B^2}},\qquad
+\mathbb E_h t=hA\sqrt{1+B^2}
+$$
+
+the error under either hypothesis is exactly
+
+$$
+R_{2,\mathrm{feedback}}=\frac{1-A\sqrt{1+B^2}}2
+<R_{2,\mathrm{two\ right}}^*
+\qquad(A>0,\ B\ne0).
+$$
+
+This value is also optimal in the following restricted class: prepare a fresh single-qubit input for each call, retain no quantum system, and use only the first classical sign as feedback, allowing classical randomization. To prove the bound, write $x,z$ for the first input and $x_r,z_r$ for the second input on branch $r$, with each coordinate pair's squared norm at most one. The joint probability difference is
+
+$$
+P_+(r,t)-P_-(r,t)
+=\frac A2\left[rx+t\bigl((1+rBz)x_r+rBxz_r\bigr)\right].
+$$
+
+Put $w_r=(1+rBz)x_r+rBxz_r$. Summing absolute values over $t$ gives branch $r$ the total-variation contribution $A\max(|x|,|w_r|)/2$. Cauchy--Schwarz gives
+
+$$
+|w_r|\le\sqrt{(1+rBz)^2+B^2x^2}
+\le\sqrt{1+B^2+2rBz}=:Q_r.
+$$
+
+Also $Q_r^2-x^2\ge(B+rz)^2\ge0$. Hence the total variation is at most $A(Q_++Q_-)/2\le A\sqrt{1+B^2}$, using concavity of the square root. The displayed strategy attains the bound with $x=1,z=0$, $x_r=1/\sqrt{1+B^2}$, $z_r=rB/\sqrt{1+B^2}$. Randomization mixes these experiments, and further processing after reading the orthogonal outputs cannot increase total variation.
+
+**Parallel entangled inputs and the scope of optimality.** The restricted optimum need not be the general two-call optimum. Choose the computational basis for the Pauli coordinates, let $\lvert\Phi^+\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2$, and let the known Hadamard operator $H$ exchange $X,Z$. Send the two inputs of $(I\otimes H)\lvert\Phi^+\rangle$ through independent calls. The individual means vanish, and
+
+$$
+\langle X\otimes X\rangle=\langle Z\otimes Z\rangle=0,\qquad
+\langle X\otimes Z\rangle=\langle Z\otimes X\rangle=1.
+$$
+
+The tensor product of the effects therefore gives output signs with
+
+$$
+P_h(t_1,t_2)=\frac{1+2hABt_1t_2}{4},\qquad
+R_{2,\mathrm{entangled}}=\frac{1-2A|B|}{2},
+$$
+
+using the guess $h=\operatorname{sgn}(B)t_1t_2$ when $B\ne0$ and a random guess when $B=0$; $2A|B|\le A^2+B^2\le1$ ensures valid probabilities. For $A>0$, this strictly improves on the restricted optimum exactly when $B^2>1/3$. For example, $\mu=1,s=9/10,\alpha=\pi/4$ gives entangled risk $1/20$, whereas the restricted optimum is $(1-\sqrt{281}/20)/2>1/20$. This compares a specified parallel entangled input with the defined feedback class. The one-right system's global two-call optimum with arbitrary quantum memory remains undetermined by these calculations.
+
+Finally, common input dephasing $\rho\mapsto(\rho+X\rho X)/2$ preserves $X$ and removes $Z$. It therefore simulates the $B=0$ two-right channel from the one-right channel at every call budget. The strict two-call risk gap rules out a reverse simulation preserving every call budget. Known input and output frame rotations also preserve the separation: the Frobenius norms of the midpoint and half-difference of the two hypothesis Bloch matrices are $|B|$ and $A$, respectively, and are rotation invariant; the strategies rotate with the frames.
+
+At $s=0$ or $\alpha=\pi/2$, $B=0$ and the strict improvement vanishes. At $\mu=0$, the hypotheses coincide and all risks are $1/2$. Extending the channel formula to $\alpha=0,\pi$ gives $A=0$ and no parity signal; the nondegenerate minor-arc conditions above then no longer apply. With $\Delta=\alpha-\pi/2$ and fixed $s$, the feedback strategy's exact improvement over the two-right optimum and its local expansion are
+
+$$
+\frac A2\left(\sqrt{1+B^2}-1\right)
+=\frac{\mu s^2}{4}\Delta^2+O(\mu\Delta^4).
+$$
+
+An optional arithmetic input is $\mu(T)=|c_p(T)|\sim\log p/(\sqrt p\log T)$ from the [single-prime phase preparation](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity), whose critical-line input is supplied by the frozen classical RH theorem [@thm-ou-ch03-imported-rh]. At fixed parameters with $s\ne0$ and $\alpha\ne\pi/2$, the improvement is therefore asymptotic to $[\sin\alpha(\sqrt{1+s^2\cos^2\alpha}-1)/2]\log p/(\sqrt p\log T)$. These risks count complete calls at a known calibrated bias; the [prime-phase budget theorem](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem) separately accounts for preparation cost.
+
+## Sharp Local Risk for the Detuned Channel {#ou-tft-rotation-detuned-local-risk}
+
+`MODEL / ARGUED` Does the two-call advantage persist through arbitrarily many weak signals? Fix the known axes and angles above, put $B=s\cos\alpha$ and $D=\sqrt{1-B^2}>0$, and let $A=\mu\sin\alpha\to0$. Write $R_n^{\rm q}(A,B)$ for the optimal equal-prior risk using at most $n$ fresh complete calls, allowing arbitrary quantum memory, adaptive operations, and parallel input entanglement. Whenever $nA^2\to v\in[0,\infty)$,
+
+$$
+\boxed{R_n^{\rm q}(A,B)\longrightarrow
+\Phi\!\left(-\sqrt{\frac{v}{1-B^2}}\right)}.
+$$
+
+This is a written derivation at fixed $|B|<1$. An exact convex-mixture simulation gives the converse for every strategy; a parallel entangled probe independent of $h$ attains it. The fixed-$B$ assumption also enters the limits and error estimates below.
+
+**Exact simulation and the quantum converse.** For $\ell=\pm1$, define fixed measure-and-prepare channels $\mathcal M_\ell$ with effects
+
+$$
+F_{\ell,t}=\frac{I+t(BZ+\ell DX)}2,\qquad
+p_h(\ell)=\frac{1+h\ell A/D}{2}.
+$$
+
+The vector $(\ell D,0,B)$ has length one, so $F_{\ell,t}$ are orthogonal projections; the output is still prepared as $\lvert t_b\rangle$. Since $A^2+B^2\le1$, $p_h$ is a probability law, and averaging gives $\sum_\ell p_h(\ell)F_{\ell,t}=E_{h,t}$. Thus
+
+$$
+\mathcal E_h^{(s)}=\sum_{\ell=\pm1}p_h(\ell)\mathcal M_\ell
+$$
+
+is an exact linear channel identity, including arbitrary ancillary systems. Drawing a fresh sign of mean $hA/D$ and applying its fixed channel simulates each call. Sequential replacement makes every quantum strategy an $h$-independent post-processing of $n$ independent signs; pad unused calls with unread signs. The optimal sign-experiment risk therefore lower-bounds every such strategy, and its binomial likelihood limit is exactly $\Phi(-\sqrt v/D)$.
+
+Moving the parameter into mixing probabilities is the mechanism of local classical channel simulation in Demkowicz-Dobrzański, Kołodyński, and Guţă, *The elusive Heisenberg limit in quantum-enhanced metrology* (2012, [arXiv:1201.3940, Figure 3 and (6)–(7)](https://arxiv.org/abs/1201.3940)), and of the environment parametrization in [Wilde et al., VII.2, (239)–(240)](https://arxiv.org/html/1808.01498v2#S7.SS2) cited above. Here the displayed identity proves exact simulation of the two hypotheses; attainability follows separately from the probe below.
+
+**Attainment by a parallel superposition of Dicke states.** First suppose $B\ne0$ and $v>0$, so $n\to\infty$. In the computational basis of $Z$, let $\lvert D_{n,k}\rangle$ be the normalized equal superposition of strings containing exactly $k$ ones. Set
+
+$$
+\begin{aligned}
+w_n&=\lfloor n^{1/4}\rfloor,\\
+K_n&=\{k\in\{0,\ldots,n\}:|k-n/2|\le w_n\},\\
+M_n&=|K_n|,\qquad
+\lvert\psi_n\rangle=M_n^{-1/2}\sum_{k\in K_n}\lvert D_{n,k}\rangle,\\
+J_Z&=\sum_{i=1}^n Z_i,\qquad J_X=\sum_{i=1}^n X_i.
+\end{aligned}
+$$
+
+Symmetry of $K_n$ under $k\mapsto n-k$ gives $\langle J_Z\rangle=0$ and $\operatorname{Var}J_Z\le4w_n^2=o(n)$. Counting the strings obtained by flipping one bit gives
+
+$$
+\begin{aligned}
+J_X\lvert D_{n,k}\rangle
+&=\sqrt{(n-k)(k+1)}\lvert D_{n,k+1}\rangle\\
+&\quad+\sqrt{k(n-k+1)}\lvert D_{n,k-1}\rangle,\\
+\langle J_X\rangle
+&=\frac2{M_n}\sum_{\substack{k,k+1\in K_n}}
+\sqrt{(n-k)(k+1)}=n(1-o(1)).
+\end{aligned}
+$$
+
+Omit a boundary state when its coefficient vanishes. The last step uses $M_n\to\infty$ and $w_n/n\to0$. Since $\|J_X\|\le n$, also $\operatorname{Var}J_X\le n^2-\langle J_X\rangle^2=o(n^2)$.
+
+Send the $n$ inputs through independent calls and put $r_n=\sqrt{B^2+A^2}$. Each effect is equivalent to a projective measurement along $(BZ+hAX)/r_n$, producing a sign $q_i$, followed independently by retaining that sign with probability $(1+r_n)/2$ and otherwise flipping it, producing $t_i$. This is a mathematical decomposition of the effect. If $Q_h=\sum_iq_i$, its law is the spectral measurement of $(BJ_Z+hAJ_X)/r_n$, hence
+
+$$
+\begin{aligned}
+\mathbb E_h(r_nQ_h)&=hA\langle J_X\rangle,\\
+\sqrt{\operatorname{Var}_h(r_nQ_h)}
+&\le |B|\sqrt{\operatorname{Var}J_Z}
++A\sqrt{\operatorname{Var}J_X}=o(\sqrt n).
+\end{aligned}
+$$
+
+Here $A=O(n^{-1/2})$, giving $r_nQ_h/\sqrt n\to h\sqrt v$ in probability. Conditional on the entire projective sign string, the subsequent flips are independent, and for each fixed real $u$, uniformly over that string,
+
+$$
+\begin{aligned}
+\mathbb E_h\!\left[
+e^{iu(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&=1-\frac{u^2(1-r_n^2)}{2n}+O_u(n^{-3/2}),\\
+\mathbb E_h\!\left[
+e^{iu\sum_i(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&\longrightarrow e^{-u^2D^2/2}.
+\end{aligned}
+$$
+
+The uniform remainder follows because a centered sign has absolute value at most two. Multiply the conditional characteristic function by $e^{iu r_nQ_h/\sqrt n}$ and average to obtain $\sum_i t_i/\sqrt n\Rightarrow N(h\sqrt v,D^2)$. Thresholding at zero gives error tending to $\Phi(-\sqrt v/D)$ under each hypothesis, with vanishing tie probability.
+
+At $B=0$, use the preceding exact sign equivalence and a $+X$ probe directly, giving the same limit with variance one. When $A=0$, the hypotheses coincide, including $A=B=0$. If $nA^2\to0$, the sign converse and random guessing squeeze the risk to $1/2$. If $nA^2\to\infty$, first use a subbudget with $mA^2\to c$, then let $c\to\infty$; monotonicity gives risk tending to zero. For fixed $0<\delta<1/2$, squeezing integer budgets around the normal quantile $z_\delta=\Phi^{-1}(1-\delta)$ gives
+
+$$
+n_\delta^{\rm q}(A,B)\sim
+\frac{z_\delta^2(1-B^2)}{A^2}.
+$$
+
+**The coefficient for fresh single-qubit classical feedback.** If each call receives a fresh single-qubit preparation unentangled with any auxiliary system and only classical records are retained, allowing feedback, randomization, and stopping, the optimal risk under the same $nA^2\to v$ tends to $\Phi(-\sqrt v)$. Thus the preceding two-call classical-feedback advantage does not change this class's weak-bias asymptotic coefficient.
+
+To also cover phase budgets, allow signed coefficients $A_i$ tending uniformly to zero, a deterministic finite call cap, and a pathwise bound $\sum_iA_i^2\le V\to v$. Given the past, the input coordinates obey $x_i^2+z_i^2\le1$ and the output mean is $m_i+ha_i$, where $m_i=Bz_i$ and $a_i=A_ix_i$. Under a common reference law $Q$ with conditional output probability $(1+m_it_i)/2$, define
+
+$$
+\begin{aligned}
+\xi_i&=\frac{a_it_i}{1+m_it_i},\\
+\mathbb E_Q(\xi_i\mid\mathrm{past})&=0,\\
+v_i&:=\mathbb E_Q(\xi_i^2\mid\mathrm{past})
+=\frac{a_i^2}{1-m_i^2}\le A_i^2.
+\end{aligned}
+$$
+
+The inequality uses $x_i^2\le1-z_i^2\le1-B^2z_i^2$. Choose a deterministic bound $q\ge\max_i|A_i|$ tending to zero, with $q>0$. Then $|\xi_i|\le\kappa:=q/(1-|B|)\to0$; $q=0$ gives an uninformative experiment. The original one-step density relative to $Q$ is exactly $1+h\xi_i$, eventually strictly positive, so the original pathwise constraints hold under $Q$ too.
+
+After stopping, append signs solely in a comparison experiment, with reference mean zero and squared bias $\min(q^2,V-\sum_jv_j)$, until $\sum_iv_i=V$; then pad with fair signs to a deterministic length. At most $\lceil V/q^2\rceil$ biased signs are added. Deleting them recovers the original experiment, so completion can only lower optimal risk. Its densities relative to $Q$ are $D_h=\prod_i(1+h\xi_i)$, and conditional Taylor expansion gives
+
+$$
+\mathbb E_Q(e^{iu\xi_i}\mid\mathrm{past})
+=1-\frac{u^2v_i}{2}+O_u(\kappa v_i).
+$$
+
+Condition successively in $\exp(iu\sum_{i\le k}\xi_i+u^2\sum_{i\le k}v_i/2)$ and telescope. The total error is at most $C_u e^{u^2V/2}\kappa V\to0$, proving $\sum_i\xi_i\Rightarrow N(0,v)$. The martingale differences of the quadratic terms also satisfy
+
+$$
+\begin{aligned}
+\mathbb E_Q\left|\sum_i(\xi_i^2-v_i)\right|^2
+&\le\sum_i\mathbb E_Q\xi_i^4\le\kappa^2V\to0,\\
+\log D_h=\sum_i\log(1+h\xi_i)
+&=h\sum_i\xi_i-\tfrac12\sum_i\xi_i^2
++O\!\left(\kappa\sum_i\xi_i^2\right).
+\end{aligned}
+$$
+
+Thus $\min(D_+,D_-)\Rightarrow e^{-v/2-|N(0,v)|}$. Since $0\le\min(D_+,D_-)\le\sqrt{D_+D_-}=\prod_i\sqrt{1-\xi_i^2}\le1$, expectations converge, and the completed risk tends to $\tfrac12e^{-v/2}\mathbb E e^{-|N(0,v)|}=\Phi(-\sqrt v)$. All remainder bounds depend only on $q,V,B$, so this converse also holds uniformly for varying feedback policies. Always preparing $+X$ extracts independent signs of bias $hA$ and attains the fixed-call lower bound.
+
+These results fix the geometry and count ordinary complete calls. Entangled input preparation has a separate cost; the [detuned phase budget](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-detuned) connects the same local coefficient to the specified arithmetic preparation cost.
+
 ## Complete Information Ordering at Fixed One-Call Gain {#ou-tft-rotation-fixed-gain-order}
 
 `MODEL / ARGUED` In the quarter-turn model above, with known axes and fresh hidden masks, two geometries with the same optimal one-call contrast can carry different complete statistical information. Fix the input bias $\mu$ and write
@@ -509,3 +749,161 @@ $$
 The [growing-prime calibration](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) and [clipped-score preparation](appendix-a-ordered-mark-native-optimum.md#ou-ordered-clipped-prime-calibration) can supply their own $\mu$. These are choices of input bias; the RH zero-phase calibration and hidden correlated parity preparation retain their stated premises. The geometric identities use the listed rotations and axis inner products alone.
 
 For fixed probe and directed analyzer, let $\eta$ bound the absolute measurement-mean error. The two clean means are separated by $2\mu|q\,m\cdot Kv|$, so their error intervals are strictly disjoint exactly when $\eta<\mu|q\,m\cdot Kv|$. Optimal calibration raises this threshold to $\mu G$. This is a margin for a mean reading; finite-sample risk still comes from the corresponding experiment. If uncertainty instead concerns spherical directions or coordinate-box errors, use the error model of [spherical-cap and coordinate-box separation](appendix-g-spherical-cap-box-distance.md) to calculate the effective margin. Readout direction, axis and angle calibration, hidden resources, and the complete-call interface together determine the available information.
+
+## Robust Prime-Phase Weights and Recordwise Sensitivity {#ou-tft-rotation-robust-prime-phase}
+
+`MODEL / ARGUED` The clipped calibration above uses one particular cosine score. We now allow an unknown fixed phase frame at every prime and determine both the minimax weight and the separate scale for phase errors that change from record to record. All logarithms are natural and $T$ is sufficiently large. Put
+
+$$
+Y=\left\lfloor\frac{\sqrt T}{\log T}\right\rfloor,
+\qquad w_p=\frac{\log p}{\sqrt p},
+\qquad a_T=\frac{T}{2\pi N(T)},
+\qquad \sum_{p\le Y}(c_p^2+s_p^2)=2.
+$$
+
+The real coefficients are selected before the offsets. Here $N(T)$ counts positive zero ordinates $0<\gamma\le T$ with analytic multiplicity, and $\mathbb E_T$ is their equally weighted average. Fix a known radius $0\le\eta<\pi/2$; the asymptotic guarantees below keep $\eta$ fixed. Let the offsets $\delta_p$ be fixed across fresh records, common to both hypotheses, and satisfy $|\delta_p|\le\eta$. For a zero ordinate $\gamma$ define
+
+$$
+X=\sum_{p\le Y}\bigl[c_p\cos(\gamma\log p+\delta_p)+s_p\sin(\gamma\log p+\delta_p)\bigr].
+$$
+
+Writing $A_p=(c_p-i s_p)e^{i\delta_p}$ and $Z=\sum_{p\le Y}A_p e^{i\gamma\log p}$ gives $X=\Re Z$ and $|A_p|^2=c_p^2+s_p^2$. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] supplies the critical-line phases. The [earlier clipped-score proof](appendix-a-ordered-mark-native-optimum.md#ou-ordered-clipped-prime-calibration) derives from [C.1's sharp height cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) the following estimate for a reduced positive-integer ratio $x=A/B>1$ with $x\le T$:
+
+$$
+\mathbb E_Te^{i\gamma\log x}
+=-a_T\frac{\Lambda(x)}{\sqrt x}
++O\!\left(\frac{\sqrt{AB}\,\log^2(3T)}{N(T)}\right),
+$$
+
+Here $\Lambda(x)=0$ except at integer prime powers; the average is exactly $1$ at $x=1$, and conjugation covers $x<1$. Since
+
+$$
+\sum_{p\le Y}|A_p|\sqrt p
+\le\sqrt{2\sum_{p\le Y}p}=O(Y),
+$$
+
+the first moment is uniform in both the coefficients and the offsets:
+
+$$
+\begin{aligned}
+\mathbb E_TX
+&=-a_T\sum_{p\le Y}w_p(c_p\cos\delta_p+s_p\sin\delta_p)
++O\!\left(\frac{Y\log^2T}{N(T)}\right)\\
+&=-a_T\sum_{p\le Y}w_p(c_p\cos\delta_p+s_p\sin\delta_p)
++O(T^{-1/2}).
+\end{aligned}
+$$
+
+For the second moment, use $X^2=(\Re Z^2+|Z|^2)/2$. The diagonal of $|Z|^2$ is $\sum|A_p|^2=2$. The $p^2$ terms in $Z^2$ have total main term $O(a_T)$ because $\sum|A_p|^2(\log p)/p$ is bounded; unique factorization makes every product $pq$ and ratio $p/q$ with distinct primes nonresonant. After reciprocation where needed, all frequencies are at most $Y^2\le T$. The uniform error in all nonconstant terms, including $p^2$, is bounded by
+
+$$
+C\frac{\bigl(\sum_{p\le Y}|A_p|\sqrt p\bigr)^2\log^2T}{N(T)}
+=O\!\left(\frac{Y^2\log T}{T}\right)=O(1/\log T).
+$$
+
+Thus
+
+$$
+\mathbb E_TX^2=1+O(1/\log T)
+$$
+
+uniformly for every normalized coefficient choice and every fixed offset frame. Here we also used $N(T)\sim T\log T/(2\pi)$ and $a_T=1/\log T+O(1/\log^2T)$. The moment error constants are in fact uniform over unrestricted real fixed offsets; the radius constraint enters the game below. The derivation uses precisely the RH phase input and the previous C.1 estimate, with no probabilistic independence assertion about the zero phases.
+
+The [earlier Mertens calculation](appendix-a-ordered-mark-native-optimum.md#ou-ordered-growing-prime-calibration) gives $2\|w\|_2^2=(\log Y)^2+O(\log Y)$; combining this with $\log Y=\tfrac12\log T-\log\log T+o(1)$ gives $a_T\sqrt2\,\|w\|_2\to1/2$. If the offsets are known, Cauchy--Schwarz makes the leading signed drift largest at
+
+$$
+(c_p,s_p)=\frac{\sqrt2\,w_p}{\|w\|_2}(\cos\delta_p,\sin\delta_p),
+$$
+
+and the resulting maximum of $-\mathbb E_TX$ is $1/2+o(1)$. For unknown fixed offsets, let $D(c,s;\delta)$ denote the leading positive drift $a_T\sum w_p(c_p\cos\delta_p+s_p\sin\delta_p)$. The matched positive-cosine choice
+
+$$
+c_p=\frac{\sqrt2\,w_p}{\|w\|_2},\qquad s_p=0
+$$
+
+has $D\ge a_T\cos\eta\sqrt2\,\|w\|_2$, hence gives $\cos\eta/2+o(1)$ uniformly in the offsets. Conversely, average the two admissible common frames $\delta_p=+\eta$ and $\delta_p=-\eta$ over all $p$. Their average drift is $a_T\cos\eta\sum w_pc_p\le a_T\cos\eta\sqrt2\,\|w\|_2$. Therefore
+
+$$
+\max_{\sum(c_p^2+s_p^2)=2}\ \min_{|\delta_p|\le\eta}[-\mathbb E_TX]
+=\frac{\cos\eta}{2}+o(1).
+$$
+
+This is the sharp fixed-offset minimax statement. It is a game in which the same unknown frame is used under both hypotheses and on every fresh record; it does not describe recordwise phase noise.
+
+When only two moments are retained, reuse the [earlier two-point lemma](appendix-a-ordered-mark-native-optimum.md#ou-ordered-clipped-prime-calibration). Write $m=\mathbb E_TX<0$ and $v^2=\mathbb E_TX^2$. For $\alpha=-2m/v^2$, the odd bounded calibrator $g(X)=\operatorname{clip}_{[-1,1]}(\alpha X)$ obeys
+
+$$
+\mathbb Eg(X)\le\alpha m+\frac{\alpha^2v^2}{4}=-\frac{m^2}{v^2}.
+$$
+
+The bound is best possible from these moments alone: put mass $m^2/v^2$ at $v^2/m$ and the remaining mass at $0$. Every odd $|g|\le1$ then has absolute mean at most $m^2/v^2$, and the displayed clip attains it. For any coefficient choice, some admissible offset has $|m|\le\cos\eta/2+o(1)$. Indeed, if the actual mean changes sign along the common path $\delta_p=t$, $-\eta\le t\le\eta$, continuity gives a zero; otherwise orient the score so that $-m$ is nonnegative, average its two endpoint values, and apply the same Cauchy--Schwarz bound. If $m=0$, equal masses at $\pm v$ make every odd calibrator have mean zero; for $m>0$, reverse orientation. Together with $v^2=1+o(1)$, this gives the upper bound $\cos^2\eta/4+o(1)$ in the abstract moment-information game; the matched clip below attains the same guarantee. The worst-case laws range over general real distributions with the prescribed moments. This neither identifies the actual empirical zero-phase law with that extremal law nor determines its optimal clipped score.
+
+For the matched choice, take
+
+$$
+f_\eta=\operatorname{clip}_{[-1,1]}(\cos\eta\,X).
+$$
+
+The pointwise inequality $|\operatorname{clip}_{[-1,1]}u-u|\le u^2/4$ and the preceding moments give, uniformly over fixed offsets,
+
+$$
+\mathbb E_Tf_\eta
+\le\cos\eta\,\mathbb E_TX+\frac{\cos^2\eta}{4}\mathbb E_TX^2
+\le-\frac{\cos^2\eta}{4}+o(1).
+$$
+
+Simultaneously shifting every phase by $\pi$ changes $X$ and $f_\eta$ to their negatives, so the preparation remains Haar-balanced. With the same parity masks and forward directed quarter-turn $j$ readout as in the earlier calibration, set
+
+$$
+\Pr(\tau=1\mid\gamma,h)=\frac{1+h f_\eta}{2}.
+$$
+
+Independently redraw the ordinate and this Bernoulli preparation on every trial, and draw two mutually independent fair masks independent also of the ordinate, $h$, and $\tau$; set $\epsilon_3=\tau\epsilon_1\epsilon_2$. Ordinates, parity labels, and control records remain hidden, with only a complete ordinary call supplied each time. The fixed frame is common to the two hypotheses, and the sign of the mean is known from the displayed bound. Write $\mu=-\mathbb E_Tf_\eta>0$; uniformly for sufficiently large $T$, $\mu\ge\cos^2\eta/8$. Relabeling the known negative sign makes the forward $j$ reading have mean $h\mu$. Hoeffding's bound for a majority of $n$ fresh complete calls is therefore
+
+$$
+\Pr(\text{wrong majority})
+\le e^{-n\mu^2/2}
+\le\exp\!\left[-\frac{n\cos^4\eta}{128}\right].
+$$
+
+For fixed target risk $r\in(0,1/2)$, it suffices to take $n\ge\lceil128\cos^{-4}\eta\log(1/r)\rceil$, giving $O_{\eta,r}(1)$ fresh full calls. This decision uses the common sign and lower bound, without needing the exact offset-dependent value of $\mu$. The preparation still pays for evaluating $\pi(Y)\sim2\sqrt T/(\log T)^2$ prime phases per trial, phase precision, zero drawing, and the control resources.
+
+The quantifiers change when phase errors vary by record. Regard the raw score as $X(\theta)=\sum[c_p\cos(\theta_p+\delta_p)+s_p\sin(\theta_p+\delta_p)]$ on the full torus $(\mathbb R/2\pi\mathbb Z)^{\pi(Y)}$. Its exact modulus is
+
+$$
+W_T(\varepsilon):=\sup_{\theta,\,|e_p|\le\varepsilon}
+|X(\theta+e)-X(\theta)|
+=2\sin(\varepsilon/2)\sum_{p\le Y}\sqrt{c_p^2+s_p^2},
+\qquad 0\le\varepsilon\le\pi.
+$$
+
+Indeed, write each summand as $r_p\cos(\theta_p-\phi_p)$. The cosine difference identity gives $|\Delta_p|\le2r_p\sin(\varepsilon/2)$. Set $e_p=\varepsilon$ in every coordinate and choose each midpoint phase so that all sine factors equal $+1$, or all equal $-1$, attaining equality; zero coefficients cause no difficulty. In particular, the optimal global Lipschitz constant for the coordinate maximum norm is exactly $\sum r_p$. For the matched positive-cosine weights, the prime number theorem gives $\vartheta(u):=\sum_{p\le u}\log p\sim u$, and partial summation gives
+
+$$
+\sum_{p\le Y}\frac{\log p}{\sqrt p}
+=\frac{\vartheta(Y)}{\sqrt Y}+\frac12\int_2^Y\frac{\vartheta(u)}{u^{3/2}}\,du
+\sim2\sqrt Y.
+$$
+
+Together with $\|w\|_2\sim\log Y/\sqrt2$, this yields
+
+$$
+\sum_{p\le Y}c_p\sim\frac{4\sqrt Y}{\log Y},
+\qquad
+W_T(\varepsilon)=\frac{8\sqrt Y}{\log Y}(1+o(1))\sin(\varepsilon/2).
+$$
+
+Since $\varepsilon/\pi\le\sin(\varepsilon/2)\le\varepsilon/2$ on $[0,\pi]$, the raw modulus tends to zero exactly when $\varepsilon=o(\log Y/\sqrt Y)$, whose order in $T$ is $\log^{3/2}T/T^{1/4}$. For fixed raw tolerance $\rho>0$ and sufficiently large $T$, the exact threshold for $W_T(\varepsilon)\le\rho$ is
+
+$$
+\varepsilon\le2\arcsin\!\left(\frac{\rho}{2\sum_{p\le Y}c_p}\right)
+=\frac{\rho\log Y}{4\sqrt Y}(1+o(1)).
+$$
+
+The scalar map $x\mapsto\operatorname{clip}_{[-1,1]}(\cos\eta\,x)$ has Lipschitz constant $\cos\eta$. Thus even record-varying perturbations change each score by at most $B_T:=\cos\eta\,W_T(\varepsilon)$ and its mean by at most $B_T$. A common deterministic perturbation function of the ordinate, with independent fresh preparation randomness, preserves iid trials. A perturbation depending also on $h$ or the past need not preserve iid trials. Provided every call still freshly draws its ordinate, prepares parity, and draws fair masks as specified, the uniform pointwise bound gives the relabeled directed reading $U_k\in\{\pm1\}$ the conditional signed contrast
+
+$$
+h\,\mathbb E[U_k\mid\mathcal F_{k-1},h]\ge\mu-B_T\ge b>0,
+$$
+
+where $\mathcal F_{k-1}$ is the previous trial history. Conditional Hoeffding then still gives $\Pr(\text{wrong majority})\le e^{-nb^2/2}$. For example, $B_T\le\cos^2\eta/16$ permits $b=\cos^2\eta/16$. These sample bounds depend on the fresh preparation; without the conditional mean control they imply no majority-risk guarantee. The necessary error scale on the full torus concerns the raw score alone, and asserts neither a necessary scale for the actual zero samples nor optimal sensitivity of the clipped score.
