@@ -967,6 +967,8 @@ These choices have different timing costs in the preceding rank-clock model. For
 
 Continue with [closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops).
 
+Endpoint measurements reconstruct the two boosts before the idealized turn is replaced by smooth steering with a time bound. [Frame transport and smooth steering at reunion](ch03-lorentz-reunion-and-smooth-steering.md)
+
 ## Perpendicular boosts, ordered velocity triangles and marked frames {#clock-reunion-boost-comparisons}
 
 - <a id="clock-reunion-orthogonal-boost-clock-and-frame"></a> [Do two perpendicular transformations agree with one direct transformation at a common final velocity?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-clock-and-frame)

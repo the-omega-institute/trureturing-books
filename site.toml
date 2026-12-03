@@ -17,6 +17,7 @@ base_url = ""
 # 读者首次访问无语言前缀的书目和书籍首页时使用英文。
 languages = ["zh", "en"]
 default_language = "en"
+nyx_assistant = true
 
 [site.title]
 zh = "trureturing 书库"

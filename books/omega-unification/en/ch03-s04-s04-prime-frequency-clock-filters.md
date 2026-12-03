@@ -926,6 +926,8 @@ Interval evaluation on the four ordinates gives $w^Tp$ and the normalized rows, 
 
 Restoring the length scale $L$, the largest required phase gradient on the catalogue is $\gamma_4/(Lh)$. For a free probe with finite kinetic energy entering the phase element independently of the gradient sign, multiplication by $e^{\pm i\gamma Y/(Lh)}$ shifts transverse momentum by $\pm\hbar\gamma/(Lh)$. Averaging over the two signs increases kinetic energy by $\hbar^2\gamma^2/(2ML^2h^2)$. These are the phase-gradient and probe-energy scales for this resolution.
 
+The two atomic strengths in the mixed square lead to tests for resolving a window and calibrating its finite differences. [Mixed prime-power windows and their resolution](ch03-mixed-prime-power-windows.md)
+
 ## Prime-power crossings in experiments with two delays {#prime-filter-two-delay-crossing}
 
 - <a id="filter-two-delay-inverse-leg-prime-diagonals"></a> [Which prime powers are visible when two arc delays share one signed zero?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-inverse-leg-prime-diagonals)

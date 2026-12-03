@@ -54,4 +54,22 @@ $$
 
 **ARGUED.** 两谱取相同的正 $S$ 即可同时匹配一阶项。这个重合例针对单一投影 $A_3-\tfrac32 A_2$。 [谱的分离与相交证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296649198)
 
+**用一阶源响应检验共同质量倍率（ARGUED）。** 固定一枚候选谱，记 $N_q>0$ 和 $H_q(s)>0$ 分别为荷 $q=2,4,6$ 的原生质量平方块和正则归一后的物理质量平方块。设源保持荷块，且三块的 $H_q'(0)=aN_q$ 共用同一个实系数 $a\ne0$。从一圈超荷吸收谱中扣除其余场，再除以各源设置的高能平台。各设置使用同一类时动量平方标尺 $u$，电流权重固定，因此归一化谱 $R_s(u)$ 按 $\tau X=(\operatorname{Tr}X_2+4\operatorname{Tr}X_4+3\operatorname{Tr}X_6)/128$ 对各本征值的贡献取平均。对质量平方 $x$，切口从 $u=4x$ 开始。将归一化狄拉克角权 $\tfrac32(1-v^2)$ 从 $0$ 积到 $y=\sqrt{1-4x/u}$，得到 $r_x=(3y-y^3)/2$。第一条积分用 $du/u^2=y\,dy/(2x)$ 换元，第二条分部积分后用 $u\,dr_x=6x\,dy$，得
+
+$$
+F(s)=5\int_0^\infty R_s(u)\frac{du}{u^2}=\tau H(s)^{-1},\qquad
+G(s)=\frac16\int_0^\infty[1-R_s(u)]\,du=\tau H(s).
+$$
+
+在 $s=0$ 取谱矩和导数，记 $H=H(0)$。取形式变量 $\eta^3=0$，令 $V=\eta aH^{-1}N$。有限射流恒等式 $(I+V)(I-V+V^2)=I+V^3=I$ 给出 $H+\eta aN=H(I+V)$ 的逆 $(I-V+V^2)H^{-1}$，其一次系数为 $-aH^{-1}NH^{-1}$。由 $G'=a\tau N$ 和迹的循环性，得 $F'/G'=-\tau(NH^{-2})/\tau N$。令 $A=\tau N$、$B=GN/A$。展开 $(B-H)B^{-1}(B-H)=B-2H+HB^{-1}H$ 即得
+
+$$
+\mathcal D=A\tau N^{-1}-2GF-G^2\frac{F'}{G'}
+=G\,\tau\!\left[H^{-1}(B-H)B^{-1}(B-H)H^{-1}\right].
+$$
+
+右边为 $G\tau(C^*C)$，其中 $C=B^{-1/2}(B-H)H^{-1}$。各荷块权重严格为正，故 $\mathcal D$ 恰在 $H=B$ 时为零。此时三座塔共用质量倍率 $\sqrt{G/A}/\kappa$，判据允许荷块内有任意厄米混合。 [Omega Math §7.1.1](https://github.com/the-omega-institute/trureturing-books/blob/694e63039ff19f00b568bc1b463f8d8a4c27ad63/books/omega-math/zh/ch07-second-order-jet-calculus.md#L31)
+
+取一个两能级例子，令 $\tau=\operatorname{Tr}/2$、$H=\operatorname{diag}(1,5)$、$N=\left(\begin{smallmatrix}3&2\\2&3\end{smallmatrix}\right)$，在零点附近取 $H(s)=H+sN$。两矩阵的本征值同为 $1,5$，故 $F=\tau N^{-1}=3/5$、$G=A=3$。源导数能探测两矩阵本征基的相对取向。由 $\tau(NH^{-2})=3(1+1/25)/2=39/25$ 得 $F'/G'=-13/25$，代入即得 $\mathcal D=72/25$。用于实际谱时，仍须从同一作用量导出共同源插入和固定电流权重，并控制谱矩及其源导数的高阶圈贡献。
+
 **全局相交、锐反演模与联合低动量分离（CERT / ARGUED）。** 在锚定的原生内符号约定、单侧 $[0,10^{-12}]$ 本征值与中心扰动盒以及归一化极大模范数下，单一投影保留到 $Q^6$ 时全部 $91$ 对候选谱均相交（共 $248$ 个交点），而保留到 $Q^8$ 时的唯一最近谱对为 $(48067,58214)$，距离落在 $(3.930,3.934)\times10^{-7}$ 内。单谱内部的锐 $Q^6$ 反演模在谱 $12610$ 处取到唯一极小值，落在 $(0.02177568,0.02177584)$ 内。联合两路投影及其线性读数之比，仅到 $Q^6$ 即可区分全部 $14$ 个候选谱，最近谱对为 $(12336,22027)$，距离落在 $(8.02,8.10)\times10^{-10}$ 内。 [#5736](https://github.com/the-omega-institute/trureturing-books/issues/5736#issuecomment-7342821117)

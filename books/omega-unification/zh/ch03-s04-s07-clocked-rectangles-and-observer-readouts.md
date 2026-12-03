@@ -967,6 +967,8 @@ $$
 
 接续阅读[固定耗时下的闭合门字](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops)。
 
+先由终点读数反演两段推进，再从瞬时转向过渡到光滑操纵的时限。 [重逢中的标架输运与光滑转向](ch03-lorentz-reunion-and-smooth-steering.md)
+
 ## 正交推动、速度三角形的次序与有标记的标架 {#clock-reunion-boost-comparisons}
 
 - <a id="clock-reunion-orthogonal-boost-clock-and-frame"></a> [同一末态速度能否把两次正交变换等同于一次直达变换？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-clock-and-frame)

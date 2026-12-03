@@ -926,6 +926,8 @@ $$
 
 恢复长度尺度 $L$ 后，最高目录高度所需的相位梯度为 $\gamma_4/(Lh)$。对进入相位器时有有限动能、且与梯度符号独立的自由探针，乘 $e^{\pm i\gamma Y/(Lh)}$ 使横向动量平移 $\pm\hbar\gamma/(Lh)$，符号平均的动能增量为 $\hbar^2\gamma^2/(2ML^2h^2)$。这给出了上述分辨率所需的相位梯度与探针能量尺度。
 
+从混合方格中两个原子的强度出发，可以依次检查窗口、有限差分和标定的边界。 [混合素数幂窗口及其分辨率](ch03-mixed-prime-power-windows.md)
+
 ## 双延迟实验中的素数幂交点 {#prime-filter-two-delay-crossing}
 
 - <a id="filter-two-delay-inverse-leg-prime-diagonals"></a> [两段弧的延迟共享一个带符号零点时，哪些素数幂可以读出？](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-inverse-leg-prime-diagonals)

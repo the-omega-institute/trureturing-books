@@ -54,4 +54,22 @@ $$
 
 **ARGUED.** Choosing the same positive $S$ in both cases matches the linear term as well. This ambiguity concerns the single projected observable $A_3-\tfrac32 A_2$. [Separation and intersection certificates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296649198)
 
+**Testing for a common mass multiplier with the first source response (ARGUED).** Fix a candidate spectrum. Let $N_q>0$ and $H_q(s)>0$ be the native and canonically normalized physical mass-squared blocks for charges $q=2,4,6$. Assume that the source preserves these blocks and that $H_q'(0)=aN_q$ with the same real $a\ne0$ for all three. Subtract the other fields from the one-loop hypercharge absorption spectrum and normalize to the high-energy plateau at each source setting. Use a common timelike momentum-squared scale $u$ and fixed current weights, so that the normalized spectrum $R_s(u)$ averages the eigenvalue contributions with $\tau X=(\operatorname{Tr}X_2+4\operatorname{Tr}X_4+3\operatorname{Tr}X_6)/128$. For a mass squared $x$, the cut starts at $u=4x$. Integrating the normalized Dirac angular weight $\tfrac32(1-v^2)$ from $0$ to $y=\sqrt{1-4x/u}$ gives $r_x=(3y-y^3)/2$. Using $du/u^2=y\,dy/(2x)$ for the first integral and integrating by parts with $u\,dr_x=6x\,dy$ for the second gives
+
+$$
+F(s)=5\int_0^\infty R_s(u)\frac{du}{u^2}=\tau H(s)^{-1},\qquad
+G(s)=\frac16\int_0^\infty[1-R_s(u)]\,du=\tau H(s).
+$$
+
+Evaluate the moments and their derivatives at $s=0$ and write $H=H(0)$. In the formal expansion with $\eta^3=0$, take $V=\eta aH^{-1}N$. The finite jet identity $(I+V)(I-V+V^2)=I+V^3=I$ gives the inverse of $H+\eta aN=H(I+V)$ in the order $(I-V+V^2)H^{-1}$. Its linear coefficient is $-aH^{-1}NH^{-1}$. Since $G'=a\tau N$, cyclicity of the trace gives $F'/G'=-\tau(NH^{-2})/\tau N$. Set $A=\tau N$ and $B=GN/A$. Expanding $(B-H)B^{-1}(B-H)=B-2H+HB^{-1}H$ gives
+
+$$
+\mathcal D=A\tau N^{-1}-2GF-G^2\frac{F'}{G'}
+=G\,\tau\!\left[H^{-1}(B-H)B^{-1}(B-H)H^{-1}\right].
+$$
+
+The right side is $G\tau(C^*C)$ with $C=B^{-1/2}(B-H)H^{-1}$. Each block weight is positive, so $\mathcal D$ vanishes exactly when $H=B$. The three towers then share the mass multiplier $\sqrt{G/A}/\kappa$, with the test allowing arbitrary Hermitian mixing within each charge block. [Omega Math §7.1.1](https://github.com/the-omega-institute/trureturing-books/blob/694e63039ff19f00b568bc1b463f8d8a4c27ad63/books/omega-math/zh/ch07-second-order-jet-calculus.md#L31)
+
+For a two-level example, take $\tau=\operatorname{Tr}/2$, $H=\operatorname{diag}(1,5)$, $N=\left(\begin{smallmatrix}3&2\\2&3\end{smallmatrix}\right)$, and $H(s)=H+sN$ near zero. Both matrices have eigenvalues $1,5$, so $F=\tau N^{-1}=3/5$ and $G=A=3$. The source probes their relative orientation. From $\tau(NH^{-2})=3(1+1/25)/2=39/25$ we get $F'/G'=-13/25$ and hence $\mathcal D=72/25$. Applying the test to a physical spectrum still requires deriving the common source insertion and fixed current weights from the same action and bounding higher-loop contributions to the moments and their source derivatives.
+
 **Global intersections, sharp modulus, and joint low-momentum separation (CERT / ARGUED).** Under the anchored native interior-sign convention, the one-sided $[0,10^{-12}]$ eigenvalue and center perturbation box, and the normalized maximum norm, all $91$ candidate pairs intersect in the single projection through $Q^6$ ($248$ intersections in total), while the unique closest pair through $Q^8$ is $(48067,58214)$ at distance in $(3.930,3.934)\times10^{-7}$. Within each spectrum the sharp $Q^6$ inverse modulus attains its unique minimum at spectrum $12610$ in $(0.02177568,0.02177584)$. Combining both projected channels with the ratio of their linear readings separates all $14$ spectra through $Q^6$ alone, with closest pair $(12336,22027)$ at distance in $(8.02,8.10)\times10^{-10}$. [#5736](https://github.com/the-omega-institute/trureturing-books/issues/5736#issuecomment-7342821117)

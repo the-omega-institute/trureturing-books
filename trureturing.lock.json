@@ -14613,6 +14613,32 @@
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
     },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_pair": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_pair",
+      "kind": "theorem",
+      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
+      "line": 443,
+      "signature": "theorem stable_pair (p q : Fin 64 → ℝ) (hm : margins *ᵥ p = margins *ᵥ q) : ‖p - q‖ ≤ 600000 * ‖readings *ᵥ p - readings *ᵥ q‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_reconstruction": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDecoder.stable_reconstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:b71d2045bdd18c283cd6d8aeca583081304186c72bb9f64dc4d783f811db7e97",
+      "line": 463,
+      "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockObservation.adaptive_readings_not_injective",
