@@ -244,7 +244,7 @@ At positive time the bridge gives positive probability to tubes about the consta
 
 As $t\downarrow0$, the endpoints of each leg lie off one another's cut locus. After rescaling $u=s/t$, each bridge concentrates on its unique constant-speed minimizing arc, giving $r_j(tu)=\pi u/2+o_{\mathbb P}(1)$ uniformly in $u\in[0,1]$. It follows that $2Q/t$ converges in probability to $\int_0^1\tan^2(\pi u/4)\,du=4/\pi-1$. Using the circle law above, the principal argument of $D$ divided by $\sqrt t$ converges in distribution to a centered normal of variance $4/\pi-1$. This scaling quantifies transport-phase precision at identical endpoints, duration and observation slice. [Concentration of conditioned diffusions away from the cut locus](https://arxiv.org/abs/1505.03464)
 
-### Five exposures with mounting labels distinguish time reversal {#ou-waist-terminal-gate-time-reversal}
+## Five exposures with mounting labels distinguish time reversal {#ou-waist-terminal-gate-time-reversal}
 
 `MODEL / ARGUED` Hold the frames of the two equal-time routes after arrival. Their terminal spins are $q_1=(745+144i)/\sqrt{575761}$ and $q_2=(756+65i)/\sqrt{575761}$. The first conjugate pair $1/2\pm i\gamma_1$ supplies one fair sign $\sigma$ per run, independent of the gate controller. Calibrate away the initial Cayley factor and right-multiply by $e^{i\sigma\gamma_1 x}$ at time $x$. [Rational terminal spins](appendix-g-waist-spin-calibration.md) · [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Cayley criterion](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [First positive ordinate](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 

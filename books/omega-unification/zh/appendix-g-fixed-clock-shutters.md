@@ -244,7 +244,7 @@ $$
 
 在 $t\downarrow0$ 时，每一段的端点避开割迹，按 $u=s/t$ 缩放的桥集中到唯一匀速短弧 $r_j(tu)=\pi u/2+o_{\mathbb P}(1)$，误差在 $[0,1]$ 上一致。故 $2Q/t$ 依概率趋于 $\int_0^1\tan^2(\pi u/4)\,du=4/\pi-1$。用上述同分布表达式，$D$ 的主幅角除以 $\sqrt{t}$ 依分布趋于方差 $4/\pi-1$ 的中心正态。这个缩放给出了同一端点、时长和观察切片下的输运相位精度。[割迹以外的条件扩散路径集中](https://arxiv.org/abs/1505.03464)
 
-### 五次带安装标签的曝光区分门控时间反演 {#ou-waist-terminal-gate-time-reversal}
+## 五次带安装标签的曝光区分门控时间反演 {#ou-waist-terminal-gate-time-reversal}
 
 `MODEL / ARGUED` 两条等时路线到达后保持末端标架，旋子分别为 $q_1=(745+144i)/\sqrt{575761}$、$q_2=(756+65i)/\sqrt{575761}$。由首对共轭零点 $1/2\pm i\gamma_1$ 制备一轮共用的公平符号 $\sigma$，校准去除起始凯莱因子，在时刻 $x$ 右乘 $e^{i\sigma\gamma_1 x}$。这次抽样与门控制器独立。[有理末端旋子](appendix-g-waist-spin-calibration.md) · [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [凯莱判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [首枚正纵标](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 

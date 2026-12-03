@@ -26,7 +26,7 @@ $$
 
 时标达到 $\delta_*$ 时，两转快门可落在首角，一转快门仍可留在首腿，两路都能读到单位前缀旋子。
 
-每条记录制备同一路线的两份副本。它们共用按解析重数 $m_\gamma$ 加权的正纵标 $\gamma$，质量为 $m_\gamma/[\lambda_1(\gamma^2+1/4)]$，其中 $\lambda_1$ 为第一 Li 系数。临界线上的共轭两侧质量相等，故冻结恒等式给出的全质量 $2\lambda_1$ 在正侧恰取一半。写 $Z=200/(\gamma^2+1/4)$、$X=Z-\mathbb E Z$、$V=\operatorname{Var}Z>0$。从上式制备中独立抽公平开关 $B\in\{0,1\}$ 和公平符号 $S\in\{-1,1\}$，二者也相互独立。第 $\ell$ 份副本选地址 $2$ 的概率为 $p_\ell+BSA X$，否则选 $0$，其中 $A>0$ 是共用增益。两个符号下概率都须合法。基准 $p_\ell$ 与调时可依赖高度并在两份之间相关，但须独立于 $B,S$ 的抽样。给定上述控制量后，各副本的门址和点击各自抽取，两份的抽样相互独立。只保留 $B$ 与点击总数 $K$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [第一 Li 质量的冻结求和恒等式](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+每条记录制备同一路线的两份副本。它们共用按解析重数 $m_\gamma$ 加权的正纵标 $\gamma$，质量为 $m_\gamma/[\lambda_1(\gamma^2+1/4)]$，其中 $\lambda_1$ 为第一 Li 系数。临界线上的共轭两侧质量相等，故冻结恒等式给出的全质量 $2\lambda_1$ 在正侧恰取一半。写 $Z=200/(\gamma^2+1/4)$、$X=Z-\mathbb E Z$、$V=\operatorname{Var}Z>0$。从上式制备中独立抽公平开关 $B\in\{0,1\}$ 和公平符号 $S\in\{-1,1\}$，二者也相互独立。第 $\ell$ 份副本选地址 $2$ 的概率为 $p_\ell+BSA X$，否则选 $0$，其中 $A>0$ 是共用增益。两个符号下概率都须合法。先抽取包含高度、两份基准与两份调时的完整向量。这些量可在两份之间相关。给定整个向量后，$(B,S)$ 在四个设置上仍均匀。给定上述控制量后，各副本的门址和点击各自抽取，两份的抽样相互独立。只保留 $B$ 与点击总数 $K$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [第一 Li 质量的冻结求和恒等式](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
 
 在斜率 $t$ 处，地址 $0,2$ 的平方内积依次为 $1/(1+t^2)$、$(1-t)^2/[4(1+t^2)]$。用点击函数 $H(u)=8(1-u)(1+4u)/15$，记两地址响应依次为 $a(t)$、$a(t)+s(t)$。允许的斜率小于 $1/2$，在此范围 $s(t)>0$ 且从 $s(0)=4/5$ 严格递减。每份的点击均值为 $a(t_\ell)+s(t_\ell)(p_\ell+BSA X)$。取两均值的乘积，对 $S$ 平均，再用开关相减，基准双击率与一次项都消去：
 
