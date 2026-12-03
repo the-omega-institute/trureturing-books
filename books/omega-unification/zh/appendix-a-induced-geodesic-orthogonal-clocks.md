@@ -260,6 +260,26 @@ $$
 
 其中 $\theta$ 是 $u,w$ 的夹角，弧时相等对应 $\cos\theta=0$。固定三段角长后，中间两点的正交补为二维，故可任取 $\theta$ 并实现相应读数。若 $\eta<1$，时差的精确范围是 $[K\log(1-\eta),K\log(1+\eta)]$。若 $\eta\ge1$，端点内积仍为正时，时差的精确范围是 $(-\infty,K\log(1+\eta)]$。[原生旋子相位见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
+### 轴向投影能否分辨直角接合的次数？ {#ou-right-join-axial-clock-shares}
+
+`MODEL` 在单位旋量球面上取圆度量，沿用上面的对数钟（取 $K=1$）。若分段钟与直达弧的读数相等，标架还能辨认直角接合的次数吗？固定带号端点 $1$ 和 $P=\cos d+n\sin d$，其中 $0<d<\pi/2$，$n$ 是从 $1$ 沿直达弧出发的单位切向量。每段都是角长 $\ell_i\in(0,\pi/2)$ 的大圆短弧，段钟为 $s_i=-\log\cos\ell_i$，总钟满足 $S=\sum_i s_i=-\log\cos d$。
+
+`MODEL` 记 $T_{\rm route}$ 和 $T_{\rm dir}$ 分别为折线路线和直达弧上的圆度量 Levi-Civita 平行输运。把折线输运的结果带回直达弧的起点标架，得到旋转 $T_{\rm dir}^{-1}T_{\rm route}=\operatorname{Ad}_R$。只沿出发方向读一项投影 $B=n\cdot\operatorname{Ad}_R n$，它也等于终点处两个输运向量 $T_{\rm dir}n$ 和 $T_{\rm route}n$ 的内积。
+
+`ARGUED` 在上面的同钟条件下，有一处直角的两段路线和有两处直角的三段路线都给出
+
+$$
+B=\frac{\sum_{i=1}^k\sinh s_i}{\sinh S},\qquad k=2,3 .
+$$
+
+[标架归准与读数公式的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+
+`ARGUED` 固定 $S$，两类路线都能实现任意满足 $\sum_i s_i=S$ 的正份额。令 $x_j=e^{-s_j}$，在 $q_0=1$ 的正交补中取一组正交单位向量 $e_j$，逐段取 $q_j=x_jq_{j-1}+\sqrt{1-x_j^2}\,e_j$。每个新方向都垂直于此前顶点，故相邻两段成直角，且 $q_0\cdot q_k=e^{-S}$。对所有顶点施加同一个固定 $q_0$ 的旋转，即可把末点对准所定的 $P$。
+
+`ARGUED` 双曲正弦严格凸，等分 $S$ 时读数最小。正份额下 $\sinh(u+v)>\sinh u+\sinh v$，故读数严格小于 $1$。把钟份额向一段连续集中，读数趋向 $1$，途中取得每个中间值。因此 $k$ 段读数恰好填满 $[b_k(S),1)$，其中 $b_k(S)=k\sinh(S/k)/\sinh S$。由于 $\sinh x/x$ 随 $x>0$ 严格增加，$b_3(S)<b_2(S)$。在可达读数中，低于 $b_2(S)$ 的只能来自两处直角，达到或超过 $b_2(S)$ 的可来自两类路线。
+
+`ARGUED` 若给三段路线的每段加上统一下限 $s_i\ge S/4$，则每个固定的 $S$ 下都能用精确读数区分两类。凸性使三段的最大读数在分配 $(S/2,S/4,S/4)$ 或其排列处取得，且 $2\sinh(S/4)<\sinh(S/2)$，所以该最大值严格低于 $b_2(S)$。四分之一是对所有 $S$ 都有效的最小统一比例。若 $0<\lambda<1/4$，分配 $((1-2\lambda)S,\lambda S,\lambda S)$ 在足够大的 $S$ 下会越过 $b_2(S)$，因为 $1-2\lambda>1/2$。这个比例以各段的对数钟读数计。 [读数区间与四分之一界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

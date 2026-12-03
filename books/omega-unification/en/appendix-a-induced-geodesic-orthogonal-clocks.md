@@ -260,6 +260,26 @@ $$
 
 where $\theta$ is the angle between $u$ and $w$, and the clocks agree at $\cos\theta=0$. For fixed leg lengths the middle two vertices have a two-dimensional orthogonal complement, so every $\theta$ can be realized. If $\eta<1$, the exact range of the time difference is $[K\log(1-\eta),K\log(1+\eta)]$. If $\eta\ge1$, the exact range with positive endpoint inner product is $(-\infty,K\log(1+\eta)]$. [A native rotor phase witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
+### Can an axial projection count the right joins? {#ou-right-join-axial-clock-shares}
+
+`MODEL` Take the unit spinor sphere with its round metric and use the logarithmic clock above with $K=1$. Can a frame reading distinguish the number of right joins when the leg clocks add up to the direct reading? Fix signed endpoints $1$ and $P=\cos d+n\sin d$, where $0<d<\pi/2$ and $n$ is the unit tangent leaving $1$ along the direct arc. Each leg is a short great-circle arc of length $\ell_i\in(0,\pi/2)$. Its clock reads $s_i=-\log\cos\ell_i$, with total $S=\sum_i s_i=-\log\cos d$.
+
+`MODEL` Let $T_{\rm route}$ and $T_{\rm dir}$ be round Levi-Civita parallel transport along the broken route and the direct arc, respectively. Bring the result for the broken route back to the starting frame along the direct arc to obtain the rotation $T_{\rm dir}^{-1}T_{\rm route}=\operatorname{Ad}_R$. Read one projection onto the starting direction, $B=n\cdot\operatorname{Ad}_R n$. It is also the inner product of the two transported vectors $T_{\rm dir}n$ and $T_{\rm route}n$ at the endpoint.
+
+`ARGUED` Under the clock equality above, a two-leg route with one right join and a three-leg route with two right joins both give
+
+$$
+B=\frac{\sum_{i=1}^k\sinh s_i}{\sinh S},\qquad k=2,3 .
+$$
+
+[Direct-arc frame calibration and derivation of the reading](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+
+`ARGUED` At fixed $S$, either family realizes every positive split satisfying $\sum_i s_i=S$. Put $x_j=e^{-s_j}$. For $q_0=1$, choose orthonormal vectors $e_j$ perpendicular to it. Take the successive vertices to be $q_j=x_jq_{j-1}+\sqrt{1-x_j^2}\,e_j$. Each new direction is perpendicular to all previous vertices, so every join is right and $q_0\cdot q_k=e^{-S}$. Apply one rotation fixing $q_0$ to all vertices to bring the last vertex to the prescribed $P$.
+
+`ARGUED` Strict convexity of the hyperbolic sine gives the minimum at the equal split of $S$. Since $\sinh(u+v)>\sinh u+\sinh v$ for positive shares, the reading is strictly below $1$. As the clock is concentrated continuously in one leg, the reading tends to $1$ and passes through every intermediate value. The readings for $k$ legs therefore fill $[b_k(S),1)$ exactly, with $b_k(S)=k\sinh(S/k)/\sinh S$. As $\sinh x/x$ increases strictly for $x>0$, we have $b_3(S)<b_2(S)$. Among attainable readings, those below $b_2(S)$ identify two right joins, while readings at or above $b_2(S)$ can come from either family.
+
+`ARGUED` Impose the same lower bound $s_i\ge S/4$ on each of the three legs. At every fixed $S$, an exact reading then distinguishes the two families. By convexity, the maximum for three legs occurs at $(S/2,S/4,S/4)$ or a permutation. Since $2\sinh(S/4)<\sinh(S/2)$, that maximum is strictly below $b_2(S)$. One quarter is the smallest common fraction that works for every $S$. For $0<\lambda<1/4$, take the split $((1-2\lambda)S,\lambda S,\lambda S)$. For sufficiently large $S$, its reading exceeds $b_2(S)$ because $1-2\lambda>1/2$. The fraction measures each leg's share of the logarithmic clock. [Derivation of the ranges and the quarter bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366590041)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

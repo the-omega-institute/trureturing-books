@@ -36,6 +36,10 @@
 
 `ARGUED` 两窗对应同一长度为 $d$ 的圆弧，相差 $h\alpha$ 圈。交叠长度给出联合极限密度 $J(h)=\max(0,d-\|h\alpha\|)$，其中 $\|t\|$ 为到最近整数的距离。两窗各有极限密度 $d$，所以独立恰要求 $\|h\alpha\|=d-d^2$。由 $\alpha^2=8\alpha-1$ 得 $d=496\alpha-63$、$d^2=1905632\alpha-242047$，故 $h_*=1{,}905{,}136$ 满足 $h_*\alpha\equiv d^2-d\pmod1$。因 $0<d-d^2<1/2$，距离条件等价于 $h\alpha\equiv\pm h_*\alpha\pmod1$。$\alpha$ 无理，故整数解为 $h=\pm h_*$，唯一正偏移为 $h_*$。[双窗交叠公式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364821231) · [独立偏移推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365524710)
 
+`MODEL` 沿用上述根和标定，从奇素数瓦址 $p$ 起每隔 $h_*=1{,}905{,}136$ 格读一次，每个 25 格窗口都从 $+1$ 复位，以终态 $-1$ 为命中。后续地址可为合数。记 $\delta=d(1-d)$。`ARGUED` 给定首窗命中，归一化相位 $y=x_p/d$ 在素数取样极限下均匀分布于 $(0,1)$。它落在 $(1-d,1)$、$(0,\delta)$、$(\delta,1-d)$ 时，下次命中依次相隔 $1$、$3842$、$3843$ 个曝光步，极限条件概率依次为 $d$、$d(1-d)$、$(1-d)^2$。按全部奇素数首址取样时，每一对固定位置的相邻读数在极限下独立。长间隔仍会成串出现。每次 $3843$ 步返回都使 $y$ 增加 $d^2$，所以这样的间隔最多连续出现 $14{,}753{,}280$ 次，从首窗起达到上界的充要条件是 $x_p\in(d\delta,d\delta+d^4(2-d))$。[返回相位与次数上界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7366895830)
+
+`CERT` 相位落在上述区间的最小素数瓦址是 $5{,}641{,}314{,}137{,}588{,}713$。精确的取整和给出 $50$ 个更早的非负整数瓦址落在该相位区间，每个都有非平凡因子。[最小首址的整数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7367103169)
+
 `CERT` 使用上述根、25 格标定和相位 $(1/3,0,0)$ 的着色，枚举 $2<p\le10^8$ 的素数。负号窗命中 $1{,}501$ 次。在其中 $264$ 次，两条相距四格（$s=2$）的截线读出不同的比特。[精确整数复算及代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365441454)
 
 以上按瓦片地址选取素数起点。下面回到八分体记录，用对数尺度上的相位选取素数幂样本。
