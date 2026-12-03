@@ -389,6 +389,66 @@ $$
 $$
 Here the growing resource is the number of memories prepared from one chosen itinerary. The terminal position and both travel clock readings agree under the two direction preparations.
 
+## Equatorial crossing times and pointers on pole routes
+
+<a id="mirror-pole-midpoint-clock-speed-threshold"></a>
+
+**With a speed cap, how large a detour can still [match both clocks at the equator and the antipode](#mirror-poles-equal-clock-midpoint-transport)?** `MODEL` Let the broken route have length $L=\pi+\beta$ with $0<\beta<\pi$ and constant speed $3/5$. The direct semicircle has length $\pi$ and permits forward travel and waits with maximum speed $V<1$. On the broken route, coordinate duration minus proper time equals $L/3$. With $q(v)=v/(1+\sqrt{1-v^2})$, the direct-route deficit is $\int q(v)\,d\ell$, bounded above by $\pi q(V)$.
+
+`ARGUED` The necessary condition $q(V)\ge L/(3\pi)$ also suffices for the clocks to first reach $w$ and the antipode together and to show equal proper time at both events. Put $x=L/\pi$ and $q=x/3$. Move the direct clock at constant speed $v_q=2q/(1+q^2)$ whenever it is travelling. The broken route takes coordinate time $5L/3$. Divide the following waiting time equally between the quarter and three-quarter marks on the direct route:
+$$
+W=\frac{5L}{3}-\frac{\pi}{v_q}=\frac{3\pi}{2}(x-x^{-1}) .
+$$
+Symmetry gives the same first-arrival time for each half and a clock deficit of $L/6$ on each half. Proper times therefore match at both events. The minimum cap is exactly $v_q$. A cap of $4/5$ admits precisely $\beta\le\pi/2$, including equality. Admitting every $0<\beta<\pi$ requires $V\ge12/13$. These bounds use the prescribed broken-route speed and the permission for the direct clock to wait.
+
+<a id="mirror-pole-midpoint-pointer-reconstructs-waypoints"></a>
+
+**How much of the route can a single intermediate reading recover in the [experiment with equal clocks at the equator and antipode](#mirror-poles-equal-clock-midpoint-transport)?** `MODEL` On the unit three-sphere let $\alpha=\beta/2\in(0,\pi/2)$ and take orthonormal $w,h\in p^\perp$. The two equatorial waypoints are $u=\cos\alpha\,w+\sin\alpha\,h$ and $v=\cos\alpha\,w-\sin\alpha\,h$. The broken route runs from $p$ through $u$ to the midpoint $w$ of its equatorial segment, then goes through $v$ to $-p$. Write $B$ for spatial parallel transport on $p\to u\to w$ and $D$ for transport on the direct arc $p\to w$. Use the known direct reference to express the midpoint output in the starting frame, measuring $R=D^{-1}B$.
+
+`ARGUED` An initial vector pointing along $u$ reaches $-p$ after the first quadrant and stays at $-p$ on the equator, so $Bu=-p=Dw$. The map $R$ fixes the normal to $w,h$ and preserves orientation. It therefore rotates exactly by $-\alpha$ in the ordered plane $(w,h)$. Prepare a single directed pointer along $w$. Its calibrated reading is precisely the second waypoint:
+$$
+y=Rw=\cos\alpha\,w-\sin\alpha\,h=v,\qquad
+u=2(w\cdot y)w-y,\qquad \beta=2\arccos(w\cdot y).
+$$
+The arc angle $\beta$ may be unknown. This three-component midpoint observation determines the full ordered pair of waypoints. Waiting until the antipode to compare frames loses the intervening equatorial direction. The derivation uses a readable classical pointer and a calibrated oriented bisector $w$.
+
+<a id="mirror-pole-midpoint-pointer-angular-resolution"></a>
+
+**How does finite precision of the [midpoint pointer](#mirror-pole-midpoint-pointer-reconstructs-waypoints) affect the recovered waypoints?** `MODEL` Calibrate $w$ and first fix $\alpha=\beta/2\in(0,\pi/2)$. Prepare a unit pointer along $w$. Allow ambient Euclidean error at most $\epsilon$ in its calibrated reading $y$, so the reported three components may lie off the unit sphere. Estimate the second waypoint by the reported vector and the first by $2(w\cdot y)w-y$. The latter is an orthogonal linear map, so each waypoint estimate has error at most $\epsilon$.
+
+`ARGUED` For the unit transverse direction $h$, routes separated by azimuth $\delta\in[0,\pi]$ have pointer chord distance $2\sin\alpha\sin(\delta/2)$. Two closed error balls of radius $\epsilon$ intersect exactly when this distance is at most $2\epsilon$. The greatest angular separation compatible with a common report is therefore $2\arcsin(\min\{1,\epsilon/\sin\alpha\})$. As the detour angle shrinks, the waypoint estimates keep their absolute precision while the unit transverse direction becomes harder to resolve.
+
+One can also optimize the preparation before the direction is known. For opposite orders $h,-h$, any initial unit pointer $r$ yields midpoint outputs separated by $2\sin\alpha\sqrt{(r\cdot w)^2+(r\cdot h)^2}$. In the transverse plane one may choose $h$ perpendicular to the transverse projection of $r$, giving worst-case separation $2\sin\alpha|r\cdot w|$. Only $r=\pm w$ achieves the guarantee $2\sin\alpha$.
+
+<a id="mirror-pole-midpoint-spin-two-passes"></a>
+
+**If a spin replaces the [oriented midpoint pointer](#mirror-pole-midpoint-pointer-reconstructs-waypoints), how well can one measurement identify opposite waypoint orders?** `MODEL` The two equally likely preparations choose $h$ and $-h$, with the labelled direction $h$ defining the possible answers. This label is available to the measurement. Preparation only needs $w$. The two midpoint transports calibrated against the direct reference are inverses, rotating by $\mp\alpha$ in the plane $(w,h)$, where $\alpha=\beta/2$.
+
+`ARGUED` Prepare a pure spin with Bloch vector $w$. The two output Bloch vectors are separated by $2\alpha$, so the pure-state overlap has modulus $\cos\alpha$ and optimal equal-prior success is $(1+\sin\alpha)/2$. The relative unitary has eigenvalues $e^{\pm i\alpha}$. For any input and retained quantum reference, purify the input. The overlap of the outputs is a convex combination of the two eigenvalues and has modulus at least $\cos\alpha$. This bounds single-use performance even with an ancilla.
+
+For $\beta=\pi/2$ one has $\alpha=\pi/4$, giving single-use success $(2+\sqrt2)/4$. Keep the selected itinerary fixed over two calls. Coherently return the calibrated spin to its input frame and apply the same midpoint transport a second time. The successive rotations now turn by $\mp2\alpha$. The output Bloch vectors are the antipodal $h$ and $-h$, which a single final measurement distinguishes perfectly. The two calls share the route label and a reusable frame calibration.
+
+<a id="mirror-pole-tilted-spin-four-way-record"></a>
+
+**How does a [four-direction memory](#mirror-pole-circle-four-coherent-memory-copies) perform when spatial transport itself prepares the spin records?** `MODEL` Take $w=i$ and $h=(\cos\phi)j+(\sin\phi)k$. Compare four equally spaced, equiprobable azimuths with a second square rotated by $\theta$, where $(\cos\theta,\sin\theta)=(3/5,4/5)$. Each route preparation draws $\phi$ once. Prepare each spin with Bloch vector $w$, apply the same midpoint transport and calibrate against the direct frame. For $\alpha=\beta/2$, each output Bloch vector is $\cos\alpha\,w-\sin\alpha\,h$. In the $w$ eigenbasis the state can be written as $\cos(\alpha/2)|0\rangle-e^{i\phi}\sin(\alpha/2)|1\rangle$.
+
+`ARGUED` The four azimuths leave only matrix elements whose excitation counts differ by a multiple of four. Up to three spins give the same averaged state. With four spins only $|0000\rangle\langle1111|$ and its adjoint differ. Each coefficient difference has modulus $(\sin\alpha)^4|1-e^{4i\theta}|/16$. The optimal joint measurement of these four spins has equal-prior success
+$$
+P_4=\tfrac12+\frac{(\sin\alpha)^4|1-e^{4i\theta}|}{32}
+=\tfrac12+\tfrac3{50}\sin^4\alpha .
+$$
+For instance $\beta=\pi/2$ gives $103/200$. Changing the detour angle changes the transverse radius of the spin's Bloch circle and thus the contrast in this fourth-order reading. The rate applies to the specified $w$ inputs and shared direction draw.
+
+<a id="mirror-pole-midpoint-whichway-visibility"></a>
+
+**If an observer marks the spin at the [shared equatorial clock event](#mirror-poles-equal-clock-midpoint-transport) and both arms continue coherently to the antipode, what appears at the terminal port?** `MODEL` Calibrate the midpoint frame against the direct route. The direct and broken midpoint spin transports are $I,R$, with relative rotation $-\alpha$ in the Bloch plane $(w,h)$. The two routes originally have equal signed total transport. Prepare a pure spin along $w$ and apply the same marker to both arms at the midpoint, with $M|\pm w\rangle=|\pm w\rangle|m_\pm\rangle$. The normalized records have calibrated real overlap $\kappa\in[0,1]$. Balance the path weights, compensate other phases and align the final modes.
+
+`ARGUED` After undoing the common total transport, the two joint states are obtained by applying $M$ and $(R^\dagger\otimes I)MR$ to $|+w\rangle$. Write $p=(1-\cos\alpha)/2$. The direct arm leaves record $m_+$. The reduced broken-arm marker is a mixture of $m_+,m_-$ with weights $1-p,p$. Their marker-only trace distance is $D_{\rm mem}=p\sqrt{1-\kappa^2}$. The joint branch overlap is $V=1-p(1-\kappa)$: on projecting onto the original spin and $m_+$, the two broken-arm projections contribute $1-p$ and $p\kappa$. The calibrated dark-port probability is $P_{\rm dark}=(1-V)/2$, giving
+$$
+\left(1-\frac{2P_{\rm dark}}{p}\right)^2+\left(\frac{D_{\rm mem}}{p}\right)^2=1 .
+$$
+At $\alpha=\pi/4$ with orthogonal records, $P_{\rm dark}=(1-1/\sqrt2)/4$. Marking the spin changes the terminal reading even though the clock times and the unmarked terminal transports were separately matched.
+
 ## Calibration, direction and phase in reunion experiments
 
 <a id="mirror-three-station-common-drift-resolution"></a>
