@@ -227,6 +227,50 @@ $$
 For $5\le d\le22$ the common interval is exactly $(p_5,2]$, with $p_5\approx1.964236$, so it includes all of $[1.97,2]$. A few endpoint comparisons suffice to locate the threshold. The formula gives $41/40<T_5=(15/8)(\sqrt{12/5}-1)<103/100$. For $d=6$, $7\le d\le9$, and $10\le d\le22$, respectively, lower bounds for $T_d$ are $H_6/R_6$, $H_7/R_9$, and $H_{10}/(1+\sqrt2)$, all greater than $16/15$. Here $R_d$ increases to $1+\sqrt2$, and $H_{d+2}/H_d=(d+2)/(d+1)$. Substitute $H_6=32/(5\pi)$, $H_7=35/16$, $H_8=256/(35\pi)$, $H_{10}=512/(63\pi)$, and $H_{11}=693/256$. Now $(103/100)^{50}<5$ and $(16/15)^{50}>22$, so the minimum of $\log T_d/\log d$ occurs at $d=5$. Also $(41/40)^{197}>5^3$, giving $p_5<1.97$. Direct substitution yields $H_d\le R_d$ for $1\le d\le4$, where this comparison leaves the Euclidean endpoint undecided. In dimensions $d\ge23$, [@thm-appe-lp-hull-chordal-projection-gap] covers the whole range $1\le p\le2$.
 :::
 
+::: {.remark #rem-appe-lp-radius-insertion-projection-gap title="Insertion Directly in $\ell_p^d$: A Wider Gap Interval and the Obstruction at $p=1$"}
+The previous remark inserts vertices in the Euclidean norm and then returns to the $\ell_p$ norm, which costs the factor $d^{1/p-1/2}$ on the reconstruction side. The same insertion argument can be run directly in $\ell_p^d$.
+
+**Hand derivation.** Let $d\ge1$ and $1\le p\le2$, and put $\rho_{d,p}=\bigl(2^{1-p}d/(d+1)\bigr)^{1/p}$, which is less than $1$. The proof of [@thm-appe-lp-hull-chordal-cap] shows that a finite cloud of diameter at most $\delta$ in $\ell_p^d$ has a point in its convex hull whose distance to every point of the cloud is at most $\rho_{d,p}\delta$. When a vertex $v$ is inserted along the reverse perfect elimination order, the candidate cloud has diameter at most $r+1$, for the same reason as in the previous remark. Taking such a point as the new potential gives residual at most $\rho_{d,p}(r+1)$ on the new edges. Put
+
+$$
+Q_{d,p}=\frac{\rho_{d,p}}{1-\rho_{d,p}}.
+$$
+
+Then $\rho_{d,p}(Q_{d,p}+1)=Q_{d,p}$, and induction yields a potential with residual at most $Q_{d,p}$ on every directed edge. Since $C_{d,p}=4\rho_{d,p}$, we have $Q_{d,p}<C_{d,p}$ whenever $\rho_{d,p}<3/4$.
+
+On the projection-constant side there are two lower bounds. One is $\lambda(\ell_p^d)\ge H_d\,d^{1/2-1/p}$ from the previous remark, which relies on the literature formula quoted there. The other is the interpolation of [Section E.8.1.15.4](#sec-appe-lp-hull-fourth-moment), which gives $\lambda(\ell_p^d)\ge L_{d,p}=(A_d^{2-p}(d/K)^{p-1})^{1/p}$ for every $d>0$, with $K=3-2/d$. Because $\log\rho_{d,p}=\tfrac1p\log\tfrac{2d}{d+1}-\log2$, the quantity $Q_{d,p}$ is strictly decreasing in $p$, while $H_d\,d^{1/2-1/p}$ is increasing in $p$. Hence $Q_{d,p_0}<H_d\,d^{1/2-1/p_0}$ at a single $p_0$ gives $Q_{d,p}<\lambda(\ell_p^d)$ on all of $[p_0,2]$. Moreover $\log L_{d,p}$ is an affine function of $1/p$ and so is monotone in $p$, which lets the stretch that needs $L_{d,p}$ be split into small intervals and compared at their endpoints.
+
+Interval arithmetic at $200$ bits of precision confirms that, for every $d$ in the tables below and every $p\in[p_d',2]$, we have $Q_{d,p}<\max(H_d\,d^{1/2-1/p},L_{d,p})\le\lambda(\ell_p^d)$. The tables also list approximate values of the threshold $p_d$ of the previous remark.
+
+| $d$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_d$ | 1.964 | 1.923 | 1.890 | 1.864 | 1.842 | 1.823 | 1.807 | 1.793 | 1.781 |
+| $p_d'$ | 1.963 | 1.919 | 1.883 | 1.854 | 1.829 | 1.808 | 1.790 | 1.774 | 1.759 |
+
+| $d$ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|
+| $p_d$ | 1.770 | 1.760 | 1.751 | 1.743 | 1.735 | 1.728 | 1.722 | 1.716 | 1.710 |
+| $p_d'$ | 1.746 | 1.734 | 1.724 | 1.714 | 1.704 | 1.691 | 1.669 | 1.634 | 1.617 |
+
+For $5\le d\le18$ it suffices to compare $Q_{d,p}$ with $H_d\,d^{1/2-1/p}$ at the single point $p_d'$. For $19\le d\le22$ the bound $L_{d,p}$ is used from $p_d'$ up to a point below $1.70$, and $H_d\,d^{1/2-1/p}$ after that. Once $0.001$ is subtracted from any $p_d'$, the quantity $Q_{d,p}$ is no longer below either of the two lower bounds, so moving further to the left needs a different estimate.
+
+**Hand derivation.** Hull transfer and vertex-by-vertex insertion both use a single piece of information: a cloud of diameter $\delta$ is covered by a ball of radius $\rho\delta$. At $p=1$ this information is not enough, however far the constant $\rho$ is improved. Take a Hadamard matrix of order $N$, normalize its first column to all ones and delete it. The $N$ rows lie in $\mathbb R^{N-1}$, and after padding with zeros in every $\ell_p^d$ with $d\ge N-1$. Any two rows differ in exactly $N/2$ coordinates, so the $p$-th power of every pairwise distance equals $\tfrac N2\,2^p$. Each column has as many plus signs as minus signs, and $|1-c|^p+|1+c|^p\ge2$, so for an arbitrary point the $p$-th powers of its distances to the $N$ rows average at least $N-1$. A ball covering this cloud therefore has a radius-to-diameter ratio of at least
+
+$$
+\rho_N=\Bigl(2^{1-p}\,\frac{N-1}{N}\Bigr)^{1/p}.
+$$
+
+Consequently the bound from hull transfer is at least $4\rho_N$, and the bound from insertion is at least $\rho_N/(1-\rho_N)$. At $p=1$ take $N=4,8,16$ and use that $A_d$ is nondecreasing in $d$:
+
+| $d$ | $N$ | $4\rho_N$ | $\rho_N/(1-\rho_N)$ | Upper bound for $\lambda(\ell_1^d)=A_d$ |
+|---|---|---|---|---|
+| $5,6$ | $4$ | $3$ | $3$ | $A_6=15/8$ |
+| $7$ to $14$ | $8$ | $7/2$ | $7$ | $A_{14}=3003/1024$ |
+| $15$ to $22$ | $16$ | $15/4$ | $15$ | $A_{22}=969969/262144$ |
+
+In every row both methods give a bound larger than $\lambda(\ell_1^d)$. By $\lambda(\ell_p^d)\le d^{1-1/p}A_d$ and continuity, the same holds on a short stretch to the right of $p=1$. The remaining parameters therefore need a reconstruction estimate that does more than choose a center for a single cloud.
+:::
+
 ::: {.problem #prob-appe-lp-hull-lower-dimensional-projection-gap title="The Projection Gap in Lower Dimensions"}
-For $5\le d\le22$ and $1\le p\le2$, which sharper reconstruction bounds can establish a strict gap at parameters still uncovered by the hull bounds and the Euclidean comparison above?
+For $5\le d\le22$ and $1\le p\le2$, which sharper reconstruction bounds can establish a strict gap at parameters still uncovered by the hull bounds, the Euclidean comparison and the direct insertion above?
 :::
