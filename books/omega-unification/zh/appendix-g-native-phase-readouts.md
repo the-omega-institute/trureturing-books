@@ -168,6 +168,22 @@ $$
 
 七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
 
+## 五个一次作用概率确定三对射线的容差曲线 {#ou-five-threshold-joint-orthogonality}
+
+`MODEL` 在 4,096 个深度二原生双侧门字地址上固定任意联合分布。抽取门字 $F$，独立抽取一条 Haar 起始射线 $x$，连续两次使用同一门字。取单位代表，记 $S(t)$ 为 $|\langle x,Fx\rangle|\le t$ 的概率，记 $T(t)$ 为 $x,Fx,F^2x$ 的三对射线都通过该测试的概率。令 $a=1/2$、$b=\sqrt3/2$。例如，左右实部的绝对值分别为 $0$ 和 $1$ 的门字把每条射线送到正交射线，第二次作用后返回原射线。这类门字总能通过第一对测试，却在每个 $t<1$ 处都无法通过联合测试。[六类条件概率](https://github.com/the-omega-institute/trureturing-experiments/blob/6c716be6165625ae4f007795f82b346eb5596fc4/experiments/ch39-omega-research/replay/native-axis-order/haar-ray-angular-tolerance.md)
+
+`ARGUED` 在 $0\le t<1$ 时，六个无序类别 $(0,0),(0,a),(0,1),(a,a),(a,1),(1,1)$ 的第一对通过概率依次为 $t,\min(t/b,1),1,(\min(t,a)+t)/(1+a),\mathbf1_{t\ge a},0$。混合曲线 $S$ 在 $[0,a)$、$[a,b]$ 和 $[b,1)$ 上分段仿射。零点的值、$a$ 处的跳量、两处斜率变化和剩余的斜率，为归一化类别权重给出五个独立线性坐标。在 $0,1/4,a,3/4,15/16$ 处读取含等号的通过概率，插值和外推恰能恢复这五个量。将所得权重代入三对联合概率表，就得到整条 $T$。在阈值一以下，$T$ 确定 $(0,a),(a,a),(a,1)$ 三类的权重。另两类对应的干扰列 $1,t$ 在任意两个不同的有效阈值上线性独立。扣除这两列，若仍要分辨三个独立坐标，至少需要五个固定阈值。沿缺失方向从严格正的概率向量向两侧作小扰动，即得到读数相同的实际分布。[反演公式与下界](https://github.com/the-omega-institute/trureturing-experiments/blob/3c27b4a802d11284bc7f3df2d9f261667edf7f48/experiments/ch39-omega-research/replay/native-axis-order/one-step-tolerance-inversion.md)
+
+`ARGUED` 现在容许每个 $S$ 的总体读数带有绝对值至多为 $\varepsilon$ 的未知误差。允许选择五个阈值，并以任意分布函数估计 $T$。记 $h=2\varepsilon$、$k=b/(1-b)$，则最坏一致误差的下确界为
+$$
+\frac12\min\{(6+2k)h,\ b+(6-5b)h,\ 1\}.
+$$
+当 $0<h<1/(7+2k)$ 时，取 $0,a-d,a,b,1-d$ 并令 $d\downarrow0$ 可以逼近下确界，每个固定有限组阈值都留下严格差距。极限误差放大倍数为 $12+4\sqrt3$，约为 $18.93$。前述有理五点设计的放大倍数为 $(180+140\sqrt3)/11$，约为 $38.41$。当 $1/(7+2k)\le h\le1/(6+k)$ 时，只读 $S(0),S(a),S(b)$ 三处就达到最优界。更大噪声下，一个固定分布函数就能达到误差 $1/2$。若进一步要求输出自身来自一个原生门字混合分布，则在 $\varepsilon\ge1/2$ 时，精确误差为 $8/15$。[小误差推导](https://github.com/the-omega-institute/trureturing-experiments/blob/00e583c91b6e594e2ed74e1cc46f0e8f2023c4a5/experiments/ch39-omega-research/replay/native-axis-order/tolerance-error-amplification.md) · [全噪声推导](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.md)
+
+`CERT` 两条曲线的差在各段端点或单侧极限处给出上确界。符号程序核对了两个分段交界处的极端分布对、$a-,a,b,1-$ 四处目标行，以及由三个实测行推出的上界。在极端分布之间插值覆盖中间的噪声水平。对于给定数据，所有相容目标曲线的上下包络取中点，得到的仍为分布函数，一致误差至多为相容曲线直径的一半。[精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/bd6e79319d2df537f6c7e5648bda8dbc9f35f29d/experiments/ch39-omega-research/replay/native-axis-order/tolerance-finite-noise-risk.py)
+
+在正 ζ 零点纵坐标驱动的六素数符号门字实验中，每个非空高度截断都给出一个类别分布。对独立 Haar 起始射线取平均后，无噪声反演在该截断已精确成立。由 Hlawka 的纵坐标均匀分布及六个素数对数在有理数上的线性独立性，相位在高度极限下服从联合 Haar 分布。门字单元的边界为零测集。对任意阈值 $t$，两条曲线各自与极限的差都受类别分布的总变差控制。仓内钉版 RH 声明给出零点在临界线上的定位。[纵坐标定理及文献](https://arxiv.org/abs/math/0405459) · [钉版 RH 声明](https://github.com/the-omega-institute/trureturing/blob/82a4f52f8052be164f62d56ac1210b3cfda901c5/D5/S3/Zeros/GRH.lean#L18)
+
 ## 有限零点高度下的两次对称相位测量 {#ou-native-two-symmetric-finite-phase-tests-detail}
 
 `MODEL` 按解析重数均匀抽取正零点高度 $\gamma\le T$，对 $(p_j)=(2,3,5,7,11,13)$ 取 $\theta_j=\gamma\log p_j$。等概率选无序对 $a,b$，以 $(1+\cos(\theta_a-\theta_b))/2$ 的概率接收第一次比较。再独立地等概率选一个时钟，以 $(1+\cos\theta_j)/2$ 的概率接收第二次比较。给定高度与选中的时钟，两次比较的接收结果用相互独立的伯努利抽样生成。对两次都通过的试验，测量原来的深度一重复门字正交事件。给定高度后，其相关门偏移与两次比较独立生成。`CERT` 在 $T=284$ 以内有 128 个正零点高度。接收概率介于 $0.18682281670224314$ 和 $0.18682281670224315$ 之间。十二个标架的条件正交概率两两不同，最小间距介于 $0.00000545379605506208$ 和 $0.00000545379605506209$ 之间。
