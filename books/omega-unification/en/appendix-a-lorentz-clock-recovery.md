@@ -217,3 +217,17 @@ $$
   =-\frac{1-\lambda^2}{8(1-\lambda^2/4)}.
 $$
 Thus the derivative of $H$ in $z$ stays away from zero for sufficiently small $d$. Substitute the first-batch point estimates of $w,\lambda$ and invert to recover $z$ to error $O(R_z)$. For $d$ bounded away from zero the direct estimator already has this order. The equal-axis subclass gives the lower bounds for both rates.
+
+## Can many coordinate faces share one axis-ratio calibration? {#ou-forward-clock-lorentz-multiaxis-drift}
+
+`MODEL / ARGUED` On an $n\ge2$ axis forward chart put $\tau=\sum_i s_i$, $A_i=zq_i$, $D_{ij}=dzw_{ij}$ and $\sum_i q_i/n=1$. Let $z,q_i,w_{ij}$ lie in fixed positive compact ranges with derivative bounds $L$. Assume the pointwise Gram matrix is Lorentzian and all axes are future timelike. Two batches totaling $O_k(n^2+1+d^{-1/(\beta+1)})$ comparisons recover $z$ to $O(R_z)$ and each $q_i,w_{ij}$ to $O(R_w)$. The entrywise error constants are independent of dimension.
+
+On coordinate face $(i,j)$ the two-axis parameters are
+$$
+z_{ij}=\frac{z(q_i+q_j)}2,\qquad
+\lambda_{ij}=\frac{q_i-q_j}{q_i+q_j},\qquad
+w'_{ij}=\frac{2w_{ij}}{q_i+q_j}.
+$$
+They satisfy uniform positivity and smoothness bounds. Use the two-batch calibration only on face $(1,2)$ to estimate $z_{12}$ to $O(R_z)$. On every other face through axis one, the direct long and short comparisons estimate $\lambda_{1j},w'_{1j}$ to $O(R_w)$. On each remaining face take one short normalized defect report $U_{ij}$ in the middle direction. Preschedule the direct face comparisons together with the first calibration batch.
+
+Put $r_1=1$ and $r_j=(1-\lambda_{1j})/(1+\lambda_{1j})$. Then $q_j=r_j/(\sum_i r_i/n)$ and $z=z_{12}(1+\lambda_{12})(\sum_i r_i/n)$. The denominators are bounded away from zero and averaging introduces no factor of $n$ in the errors. The faces through axis one recover $w_{1j}$ from $w'_{1j}$. On each remaining face use $w_{ij}=q_tU_{ij}+dx_tU_{ij}^2/(2z)$, where $q_t=tq_i+(1-t)q_j$. Error in $z$ is scaled by $d$, leaving error $O(R_w)$. When the model contains the earlier equal-axis interior subclass, the lower bounds for $z$ and each $w_{ij}$ also apply.
