@@ -359,6 +359,20 @@ a=(m_2-m_1+1/6)/\Delta,\qquad d=6(m_1-1/2-Aa),\qquad h=1-a-d.
 $$
 With just one retained sign per independent path, the pure uniform-parameter preparation gives the same record law as a mixture drawing by disk area with probability $3(\pi-3)$ and by hemisphere area otherwise. Their means agree, and the former has a second moment larger by $\Delta$. With two copies sharing a path, its probability of equal signs is therefore larger by $\Delta/2\simeq0.01254$. Redrawing an independent path before the second copy makes the probability of equal signs $(1+m_1^2)/2$ in both cases.
 
+### How many observation angles does a three-peak clock need? {#jump-clock-finite-observation-angles}
+
+`MODEL / ARGUED` On each independent preparation, choose and record a reference angle $\theta$ on the circle of length one. Take independent uniform $X,Y$ on $[0,1)$ and an independent unknown shift $D\sim\mu$. For known $0<w<v=1-w$, measure $S=wX+vY-\{X+Y+D+\theta\}$. Keep $t=1-S$ exactly on $0<t<w$ and retain one censoring symbol on every other trial. The target is the entire Borel law $\mu$, including possible atoms.
+
+With exact population laws, $L>2/w$ equally spaced angles suffice. In particular $w=2-\log_2 3$ permits five, since $3^5<2^8$. For two laws giving the same data, project their signed difference onto each grid character. The periodic distribution $G$ in that character satisfies $G(x)-G(wx/v)+(v-w)G(wx)=0$ on $(0,1)$. The three summands obey the same character under translations by $1/L$, $v/(wL)$ and $1/(wL)$ respectively. Their sum of translation lengths is $2/(wL)<1$. Applying the three translation differences extends the zero identity across the line. The smallest nonzero input frequency would yield an uncancelled frequency in $G(wx)$. This identifies every shift law. The minimum number of angles at these weights is open. [Finite-angle identification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364135377)
+
+For $N$ samples, take the loss to be expected shortest-arc $W_1$ distance to the true law. If $\operatorname{dist}(nw,\mathbb Z)\ge c n^{-\tau}$ for every positive integer $n$, the same fixed grid with uniform recorded labels admits worst-case loss $O(N^{-1/(4\tau+4)})$. Applying two of the translation differences to the upper-tail density isolates a Fourier coefficient. Moving the derivatives onto a smooth test gives a sample statistic, and the arithmetic bound controls its variance. The optimal rate for five fixed native angles remains open. [Finite-grid sampling bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364315179)
+
+To attain the optimal continuous-angle loss of order $N^{-1/4}$, the number of available angles must itself have order at least $N^{1/4}$. For a predetermined set of $M$ angles, even a randomized choice based on earlier observations has worst-case loss at least
+$$
+c_w\max\{N^{-1/4},(NM)^{-1/5}\}.
+$$
+Perturb a positive density on disjoint short arcs by signs that the estimator must distinguish. Removing a neighborhood of each reference leaves enough perturbations away from all $M$ cuts to give the second term. The first term also holds with unrestricted adaptive angles. Conversely, an equally spaced grid with $M\ge cN^{1/4}$ achieves $O_{w,c}(N^{-1/4})$ with uniform labels. A smooth weight on the retained tail localizes each scale. Its Fourier transform decays rapidly, and the 1-Lipschitz transport tests control the frequencies mixed together by the finite grid. This angle requirement holds for every fixed pair of unequal positive weights. [Adaptive lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364424138) · [Matching grid estimator](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364551654)
+
 ### First-prime recovery of one clock-rate law {#jump-clock-single-law-first-prime}
 
 A fixed law for the rate gives three related questions about the first prime kink: the size of its tail, recovery of the law, and sensitivity to error.
