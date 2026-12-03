@@ -395,6 +395,10 @@ Chair44 给出欧氏三维空间中独立的非周期拼砖结果。太极克莱
 
 条带实现了替换计数和相对定向符号，仍有秩为一的平移群。拟议的克莱因原胞若要读出无周期欧氏拼砖，仍须给出排除各方向周期的机制。
 
+时间方向也有一个可算的投影。用素数 $p=2,3,5,7,11,13$ 的六只钟，从环面上的均匀初相位出发，每拍让第 $p$ 只钟前进 $\lambda\log p$ 圈，按半圆记一位。采用经典 RH，在固定宏观高度段 $[\epsilon T,T]$（$0<\epsilon<1$）内按重数均匀选起始零点。序号每隔 $k$ 拍摄一次，当 $k/\log(T/2\pi)\to\lambda$ 时，固定拍数的字分布趋于上述模型。当 $\lambda=1$，每只钟的 $m$ 次曝光有 $2m$ 个不同的正测度字，来自 $m$ 条互异直径切出的开弧。完整地址共有 $(2m)^6$ 个字，随长度只作多项式增长。只读右侧三钟 $7,11,13$ 的逐拍异或时，前四拍的 16 个字全能出现，五拍只余 30 个，缺少 $01010$ 与 $10101$。这些数来自时间字的圆周切点次序。 [零点序号取样](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368575731) · [有限字枚举](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368859297)
+
+可以用两种方式量出交替字与这套时钟的距离。理想高度间距固定为 $2\pi$ 时，容许逐拍改变曝光高度，同一拍三钟共用一个改变量。使交替字出现所需最大绝对改变量的下确界为 $\pi(1-5/(2\log13))=0.07955105\ldots$。若五拍始终严格等距，只把共同步长 $\lambda$ 从一向上调，则任一指定交替字的概率到 $\lambda_*={21}/({8\log13})=1.02341202\ldots$ 仍为零。在 $\lambda_*<\lambda<2/\log7$ 内该概率为正。刚过阈值时，八个三钟字分拆中素数 13 的允许弧长从零线性长出，素数 7、11 的允许弧长均为正，故每个交替字的概率为 $0.03218969\ldots(\lambda-\lambda_*)+O((\lambda-\lambda_*)^2)$。 [逐拍扰动的锐容差](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368859297) · [等距步长的首次开启](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7368890680)
+
 [第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)用素数极小圆弧体 $\Delta\mathcal T_p$ 探索赤道腰环与零点的几何联系。谱锁的 MODEL / OPEN 问题是能否定义从这些素数原胞读出 $\xi$ 零点的构造，并由该构造解释凯莱比的单位模。函数方程给出零点配对 $\rho\leftrightarrow1-\rho$。例如 $(s-\tfrac14)(s-\tfrac34)$ 同样关于 $s\mapsto1-s$ 对称，两个零点都偏离临界线。本书所引的冻结临界线定理独立给出黎曼非平凡零点的定位（[@conj-riemann-hypothesis]），凯莱等价式的前提是 $\rho\ne0$。[@thm-cayley-critical-line-criterion]
 
 $$
