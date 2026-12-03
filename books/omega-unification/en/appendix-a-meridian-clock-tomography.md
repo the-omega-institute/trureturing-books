@@ -187,6 +187,56 @@ The same minimum-size design attains the two-dimensional noise rate. Suppose all
 
 For the lower bound take $A_i=z$ and $D_{ij}=zd$ for $1\le z\le5/4$. The matrix $(z^2+zd)J-zdI$, where every entry of $J$ is one, has one positive and $n-1$ negative eigenvalues. For normalized weights put $Q=\sum_{i<j}a_i a_j\le1/2$. The defect is $2dQ/(\sqrt{1+2dQ/z}+1)$, with $z$ derivative uniformly $O(d^2)$, and the diagonal entries are $z^2$. This gives the same worst-case error $\min(1,\eta/d^2)$, including the constant-order regime.
 
+### How accurately can finite routes separate the common rate from the mixed term? {#ou-forward-clock-lorentz-slab-inversion}
+
+`MODEL / ARGUED` Put $\tau=s+t$. Suppose both axis rates are $z(\tau)\in[1,5/4]$ and the mixed parameter is $D=dzw$, with known $0<d\le1/4$ and $w(\tau)\in[1,2]$. Assume that $z,w$ each have first derivative supremum and $\alpha$-Hölder seminorm at most $0<L\le1$, with $0<\alpha\le1$. A same-endpoint comparison has absolute error at most $\eta$. When $\eta/(d^2L)$ is sufficiently small and the required routes fit in the regular chart, the optimal errors for the point values $z,w$ have orders
+$$
+\begin{aligned}
+R_z&=L^{1/(2+\alpha)}(\eta/d^2)^{(1+\alpha)/(2+\alpha)},\\
+R_w&=L^{1/(2+\alpha)}(\eta/d)^{(1+\alpha)/(2+\alpha)}.
+\end{aligned}
+$$
+The lower bounds allow randomized adaptive comparisons of arbitrary forward routes.
+
+For direction $(t,1-t)$ write $x=t(1-t)$. The endpoint increment $z(\tau)\,d\tau$ cancels between same-endpoint routes. The remaining directional term vanishes on the coordinate axes. The difference between the centered direct segment and its broken route with $\tau$ width $h$ is the integral of $G_x=2dwx/(\sqrt{1+2dwx/z}+1)$ over that interval. Fix $0<x_1<x_2\le1/4$, and set $U_x=G_x/(dx)$, $u=U_{x_1}$ and $V=(U_{x_1}-U_{x_2})/d$. The integral formula below bounds $V$ away from zero. The derivatives of $u$ and $V$ in $z,w$ stay bounded as $d$ tends to zero.
+$$
+V=\int_{x_1}^{x_2}
+\frac{2w^2\,dx}{z\sqrt{1+2dwx/z}\,(1+\sqrt{1+2dwx/z})^2}.
+$$
+Squaring gives $w=U_x+dxU_x^2/(2z)$ at either node. Subtract the equations to solve for $z$ and substitute back to obtain $w$.
+$$
+z=\frac{x_2(u-dV)^2-x_1u^2}{2V},
+\qquad w=u+\frac{dx_1u^2}{2z}.
+$$
+
+First compare both directions at width $h_z=(\eta/(d^2L))^{1/(2+\alpha)}$. Divide each report by $h_zdx_i$ to estimate its averaged $U_{x_i}$, then divide their difference by $d$ to estimate averaged $V$. Symmetric averaging has bias $O(Lh_z^{1+\alpha})$ and the normalized noise is at most $O(\eta/(d^2h_z))$, giving error $O(R_z)$ in $z$. Measure $x_1$ once more at the shorter width $h_w=(\eta/(dL))^{1/(2+\alpha)}$ for an estimate of $u$ with error $O(R_w)$. The substitution for $w$ weights the error from $z$ by $O(d)$, leaving total error $O(R_w)$.
+
+For the lower bounds, add a smooth bump of width $r$ and amplitude $cLr^{1+\alpha}$ to either $z$ or $w$, fixing the other. The derivatives of $G_x$ in the two parameters are uniformly bounded by $O(d^2)$ and $O(d)$ respectively. A forward route accumulates at most $2r$ of $\tau$ inside the support. Choose $r$ to be a small fixed multiple of $h_z$ or $h_w$. All same-endpoint comparisons can then return the baseline reports, and the perturbed point value changes by order $R_z$ or $R_w$.
+
+### Do two comparisons suffice when the paths may turn repeatedly? {#ou-forward-clock-lorentz-two-comparisons}
+
+`MODEL / ARGUED` With arbitrary forward same-endpoint routes in the same model, two comparisons attain $R_z,R_w$. Keep the ordinary direct-versus-broken comparison at direction $x_1$ and short width $h_w$. For the long width $h_z$ take total displacement $(h_z/2,h_z/2)$ and divide the $\tau$ interval into $m$ equal cells of length $\Delta=h_z/m$. In each cell the first path spends equal spans in the two complementary directions with $x=x_1$. The second spends only a central fraction $\theta=x_1/x_2$ in the two complementary directions with $x=x_2$. Use one coordinate axis in each outer span to complete the displacement. Both paths advance by $(\Delta/2,\Delta/2)$ in every cell.
+
+With $\chi$ the indicator of each central span, the long comparison reads $d^2x_1\int V\,d\tau+dx_2\int(\theta-\chi)U_{x_2}\,d\tau$. On each cell the weight $\theta-\chi$ has zero mean and zero first moment. The Hölder derivative bound limits the second term to $O(L\Delta^{1+\alpha}/d)$ after normalization. Take $m=\lceil d^{-1/(1+\alpha)}\rceil$ to make this $O(Lh_z^{1+\alpha})$, the order of the averaging bias. Together with the observation error, the long comparison gives $V$ to error $O(R_z)$. Substituting the short comparison estimate of $u$ into the inverse gives the two optimal rates above.
+
+A single deterministic exact comparison cannot distinguish all constant profiles. Restrict $z,w$ to a small circle in the parameter rectangle. The response of any fixed route pair is a continuous scalar function of the parameters. An injection would make the circle homeomorphic to a nondegenerate real interval. Removing an interior point disconnects the interval, while removing one point from the circle leaves it connected.
+
+### How many switches does the binary route design need? {#ou-forward-clock-lorentz-gated-switching}
+
+`MODEL / ARGUED` In the long comparison above keep the first route at $x_1$ and let the second alternate between $x_2$ and the coordinate axes. Let its indicator $\chi$ have total active time $\theta h$ and be constant on at most $M$ intervals. For $M\ge3$ and $h\le1$, the least worst-case extra error after normalization is of order $(L/d)(h/M)^{1+\alpha}$. Centering the active span of each cell gives the upper bound.
+
+For the lower bound fix $z=1$ and start with the constant $U_{x_2}$ corresponding to $w=3/2$. Add a smooth bump in each constant interval, with the sign of $\theta-\chi$ and amplitude $cL\ell^{1+\alpha}$ for interval length $\ell$. Each bump is supported in the interior of its interval, so the sum retains the derivative Hölder bound up to a constant. Set $w=U_{x_2}+dx_2 U_{x_2}^2/2$. Small $c$ keeps $w$ within the original bounds. The constant cancels and the bump integrals contribute at least $c'L\sum\ell^{2+\alpha}$, which is at least $c'Lh^{2+\alpha}/M^{1+\alpha}$ by convexity. Thus this binary design needs order $d^{-1/(1+\alpha)}$ constant spans to keep the extra error within the $O(Lh^{1+\alpha})$ averaging budget.
+
+### How many same-endpoint comparisons recover several mixed rates? {#ou-forward-clock-lorentz-mixed-profile-count}
+
+`MODEL / ARGUED` Suppose $n$ axes share the rate $z(\tau)$, with $\tau$ the sum of the coordinates, and each coordinate face has a relative mixed profile $w_{ij}(\tau)$ so that $D_{ij}=dzw_{ij}$. Keep the same profile bounds and require pointwise Lorentzian matrices with axes in a common time cone. One long comparison and one short comparison per coordinate face suffice. Use the long comparison in a reference face and combine it with that face's short report to estimate $z$ to error $O(R_z)$. Every short report estimates its own $U_{x_1}$. Substitution gives error $O(R_w)$ for each $w_{ij}$. The total is $1+n(n-1)/2$ comparisons, with entrywise error constants independent of dimension.
+
+For the lower bounds use the baseline $z=1$ and all $w_{ij}=3/2$. Perturbing $z$ preserves one positive and $n-1$ negative eigenvalues. Perturbing a single $w_{ij}$ gives a symmetric perturbation of operator norm at most $d/4$, below the baseline negative eigenvalues' magnitude $3d/2$. In any normalized direction $Q=\sum_{i<j}w_{ij}a_i a_j\le1$, so the residual sensitivity to $z$ is at most $O(d^2)$ and to one $w_{ij}$ at most $O(d)$. Using the corresponding widths for hidden local bumps gives the same pointwise error lower bounds.
+
+The comparison count is also necessary for deterministic exact recovery. For constant profiles the parameters vary in an open region of dimension $1+n(n-1)/2$. The output of each fixed route pair is $C^1$ in these parameters. Fix the reports already observed and consider the next output on a feasible parameter submanifold. If its derivative is nonzero somewhere, retain a local level set through that point, reducing dimension by one. If its derivative vanishes throughout a connected neighborhood, its report is constant there and the full neighborhood survives. With fewer than $1+n(n-1)/2$ comparisons, a positive-dimensional family of distinct metrics can therefore return the same adaptive transcript.
+
+Randomized route selection obeys the same exact count. A fixed route response is real analytic in the constant parameters because the root argument is uniformly positive on normalized directions and the integration interval is finite. Give the parameters a density and fix the algorithm's seed. A query constant on a connected feasible chart preserves its dimension. For a nonconstant query the critical set has measure zero. Using the query value as a local coordinate shows that almost every conditional distribution has a density on the level set of one lower dimension. Iterating leaves a nonatomic conditional distribution whenever fewer than the stated number of queries have been made. An estimate determined by that transcript has zero probability of an exact match. Integrating over the seed gives zero exact success probability for almost every constant profile.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.

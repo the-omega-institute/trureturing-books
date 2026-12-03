@@ -354,3 +354,17 @@ The shortest-arc lift of an edge of angle $\theta$ has round distance $\theta/2$
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-clock-spin.py
 ~~~
+
+#### Projective congruences rule out inner controls of unbounded height {#ou-waist-three-six-inner-projective-classes}
+
+The rational inner control $c$ of the positive fixed long-first target with signed departure $40/187$ cannot satisfy $c\equiv0\pmod{19}$ and $c\equiv-1\pmod{31}$ simultaneously. For a denominator coprime to $589$ this is the single class $c\equiv247\pmod{589}$. In particular it excludes the slice $c=5164212005502811/10^{17}$, which intersects the certified real branch of this target.
+
+Take primitive integral representatives of the degree $(8,8,8)$ reset polynomial and the degree $(6,6,6)$ length-phase polynomial for each of the thirty-two normalized sign systems. Homogenize separately in the first, last and inner controls $a,b,c$. A rational solution reduces to a projective common zero at every prime, since each coordinate has a primitive pair of integer entries. For each $c$ in $\mathbb P^1(\mathbb F_p)$, enumerate the first coordinate $a$ in the same projective line. At finite $b$ a linear factor of the univariate gcd detects a common zero. The leading homogeneous coefficients test $b=\infty$. The replay retains exactly the sign systems for which some $(a,b)$ passes. Modulo $19$ at $c=0$ there are twenty surviving sign systems, all of which are excluded modulo $31$ at $c=-1$.
+
+For the two fixed long-first targets, the full product of the projective lines at $19,31$ has $640$ residue classes. This test excludes $100$ classes for the negative departure and $106$ for the positive departure. At the six primes $19,31,43,59,71,83$, it excludes $2071056556$ and $2894705648$ classes, respectively, out of $10218700800$. To count, group the local $c$ residues by their sets of surviving signs at each prime. Intersect the sets when adjoining a prime and multiply their multiplicities. The classes with empty intersection cannot contain a rational reply regardless of the height of any of the controls.
+
+These fractions are also the limiting proportions of reduced acute controls rejected by this test as the denominator bound grows. For the fixed product $M$ of the six primes, each projective residue tuple has exactly $\prod_{p\mid M}(p-1)$ primitive lifts modulo $M$. Among integer pairs $(n,d)$ in $0<|n|<d\le B$, impose $\gcd(n,d)=1$ by Möbius inversion. In any of these primitive classes the common divisors in the inversion are coprime to $M$, and multiplication by their inverses modulo $M$ gives the same main lattice count for each class. The boundary errors sum to $O_M(B\log B)$. This proves equal limiting frequency for each projective tuple.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-inner-projective-classes.py
+~~~
