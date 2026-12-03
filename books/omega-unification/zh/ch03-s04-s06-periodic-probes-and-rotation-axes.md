@@ -101,15 +101,19 @@ $$
 `MODEL` 在嵌套原生 Chair44 超砖的正角柱上，把八分球整数壳 $v_n=(1,1,n)$ 配准到以它为下角的单位格。跨砖时同时运输根原点和赤道面的两根有向基向量。有向行列式因而读出 $n$，从 $v_n$ 到 $v_{n+1}$ 的短弧乘以 $\sqrt2$ 等于 $A_n=\int_n^{n+1}2/(t^2+2)\,dt$。实际接触姿态保持这些读数。原生第 16 号面允许两种邻砖，界面上的八个浮雕特征都互补，但根法向在两块候选邻砖的本地坐标中相反。这里的观察须登记根及邻砖姿态。[实际接触与严格整数恒等式](https://github.com/the-omega-institute/trureturing-experiments/blob/afd4dc75fc86b54d9e177b9765ab32eb5d2a997b/experiments/ch39-omega-research/replay/native-axis-order/chair-contact-shells.md) · [八分球整数壳构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370393542)
 
 `CERT` 在最低位之上的各层，这根柱的两个水平数字都是零。按钉版替换数据，可达的四个父标签为 $21,22,77,78$。竖直数字取零或一时，它们的子标签对分别是 $(21,22),(78,77),(78,77),(21,22)$。最低位的两个水平数字都是一，对应标签对为 $(27,21),(22,83),(77,83),(27,78)$。末三层替换把所有更高层的可达状态映到以下八周期柱字
+
 $$
 (27,21,22,83,27,78,77,83).
 $$
+
 自 $n=0$ 计，标签 $21$ 恰好读出 $n\equiv1\pmod8$。在严格后端 Lean 4.35.0 的新建内核中，以有限自动机的 `Omega.ChairColumn.period_eight` 和 `Omega.ChairColumn.label_identity` 为根共重放 $49$ 个声明，公理数为零。导入模块为 `OmegaInit.Prelude`、`OmegaInit.Core` 和 `OmegaChairColumn`。自动机的表由原始几何证书计算。[证书、替换表与重放](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md) · [证明根](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/OmegaChairColumn.lean) · [重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/ReplayChairColumn.lean) · [严格库版本](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8) · [状态转换表](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.py)
 
 `ARGUED` 以 $\Lambda(n)$ 加权观测到的正弧长，并只保留标签 $21$，令
+
 $$
 E(x)=\sum_{n>x,\,n\equiv1\bmod8}\Lambda(n)A_n-\frac1{2x}.
 $$
+
 对某个 $C>0$ 及所有充分大的 $x$，下界 $E(x)\ge-Cx^{-3/2}\log^2(2x)$ 和上界 $E(x)\le Cx^{-3/2}\log^2(2x)$ 各自等价于模八四个特征所对应的本原 Dirichlet 函数的全部非平凡零点都在 $\Re u=1/2$ 上。[@thm-ou-ch03-imported-rh] 所引冻结 Dirichlet 结果提供正向估计的解析输入。对固定模的等差数列估计作分部求和得到该误差，将 $2/(n^2+2)$ 替换为观测弧长只给尾和带来 $O(x^{-2})$ 的偏差。
 
 逆向将四个特征在偶数上延拓为零。它们在奇数上的和等于该标签指示函数的四倍。由于 $A_n=2n^{-2}+O(n^{-3})$，弧长加权 Dirichlet 变换的奇异项为 $-\tfrac12\sum_{\chi\bmod8}L'(s+2,\chi)/L(s+2,\chi)$，共同零点的重数相加。对实数 $u>0$，在 $1,3,5,7$ 上三种非主特征的符号行对 $t^{-u}$ 的每一块求和都严格为正。符号行 $(1,-1,1,-1),(1,1,-1,-1)$ 用单调性，$(1,-1,-1,1)$ 用严格凸性。减去 $1/(2x)$ 恰好消去主特征在 $s=-1$ 处的极点，Mellin 变换在实区间 $s>-3/2$ 上正则。在任一单侧误差界下，对补偿后的误差应用 Landau 正性论证，得到整个 $\Re s>-3/2$ 半平面的全纯性。临界线右侧的零点将留下极点，再由函数方程对称性即得临界线结论。这一等价性以配准壳、实际标签、冯·曼戈尔特权和正向弧长为输入。[完整变换与实轴核验](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md) · [单侧尾和论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7369913243) · [研究与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
