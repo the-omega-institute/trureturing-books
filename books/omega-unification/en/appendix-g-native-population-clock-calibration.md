@@ -343,7 +343,7 @@ $$
 
 For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-## Four-tick reunions and axial bounds for equal-speed approximation
+## Gates and horizontal lifts in a four-tick reunion
 
 <a id="mirror-arc-native-gate-right-turn-clock-reunion"></a>
 
@@ -360,7 +360,23 @@ To test the arcs between ticks, assign duration $D$ to each tick and interpolate
 
 The final frames are $A^2B^2=-j$ and $AB^2A=-i$. Both send $-k$ to $k$. Carry an oriented tangent marker $i$ by the differential of each gate and it arrives as $-i$ on the first route and $i$ on the second. This supplies explicit endpoint, clock and frame readings. The interpolation and metric are additional choices in the experiment, and the four gate addresses on each route are prescribed.
 
-<a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a>
+<a id="mirror-arc-four-native-ticks-horizontal-hopf-phase"></a>
+
+**What round Hopf-transport difference remains when the two four-tick native routes reunite?** `MODEL` In the [one-turn and two-turn native-gate experiment](#mirror-arc-native-gate-right-turn-clock-reunion), the spherical state moves from $q_0=-k$ to $k$. Use the Hopf projection $\pi(P)=Pq_0P^{-1}$ with right fibre group $\exp(q_0 u)$ over the round sphere. Orient the fibre by increasing $u$ and use the round connection $\mathcal A=\langle\operatorname{Im}(P^{-1}dP),q_0\rangle$. Both lifts begin at $P(0)=1$. The comparison concerns horizontal lifts of the spherical state routes in this principal bundle.
+
+`ARGUED` Each tick has duration $D$. The two moving-frame generators are $(i+j+k)\pi/(3\sqrt3D)$ and $(-i+j+k)\pi/(3\sqrt3D)$. Their components along $q_0$ both equal $-\pi/(3\sqrt3D)$, so both four-tick connection integrals equal $-4\pi/(3\sqrt3)$. Right multiplication of $P(t)$ by $\exp(-q_0\int_0^t\mathcal A)$ gives the horizontal lift $\widehat P(t)$ with the same starting point. The original lifts end at $P_1=-j$ and $P_2=-i$. The common horizontal correction belongs to the same abelian fibre group, and $P_2^{-1}P_1=-k=q_0$, giving
+
+$$
+\widehat P_2(4D)^{-1}\widehat P_1(4D)=q_0=\exp(q_0\pi/2).
+$$
+
+With this orientation the first horizontal endpoint is a quarter-turn ahead of the second. Subtraction of the two raw connection integrals alone would omit the fibre displacement between the final frames.
+
+One can also carry tangent arrows on the unit sphere. If $\widehat P^{-1}\dot{\widehat P}$ is perpendicular to $q_0$, the spatial angular velocity $2\widehat P(\widehat P^{-1}\dot{\widehat P})\widehat P^{-1}$ is perpendicular to the current point $q$. Its cross product with a carried tangent arrow is normal to the sphere, so the arrow has zero spherical covariant derivative. The horizontal lift therefore gives round-sphere parallel transport. Conjugation by the fibre element $\exp(q_0\pi/2)$ rotates every initial tangent through $\pi$. The same oriented arrow transported on the two routes points in opposite directions at reunion. This gives exact clock, spherical direction and phase-referenced fibre readings on one pair of routes.
+
+## Conditions, execution and suffixes of four-tick reunions {#four-turn-gates}
+
+<a id="four-turn-gates-all-diagonal-trigram-right-turn-reunions"></a>
 
 **Which trigrams allow four-tick right-angle reunion anywhere on the continuous sphere of starting states?** `MODEL` In the [experiment with the same trigram on both sides](#mirror-arc-native-gate-right-turn-clock-reunion), choose an ordered pair $A=u_\sigma,B=u_\tau$ from the eight trigrams. Compare $AABB$ with $ABBA$ in the moving frame. Allow any unit imaginary quaternion $q$ as the initial state, and let $h$ count the sign positions where the trigrams differ. The routes reach the same spherical endpoint with genuine right-angle changes of direction at nonzero speed exactly when $h=1$ and $q$ is one of the two starting states identified below.
 
@@ -373,9 +389,11 @@ The final frames are $A^2B^2=-j$ and $AB^2A=-i$. Both send $-k$ to $k$. Carry an
 
 Direct multiplication gives $P=-j,Q=-i$ in the first row and $P=(1+i-j-k)/2,Q=(1-i-j+k)/2$ in the second. In both classes $C$ is a unit imaginary rotor. The commutator of imaginary quaternions is twice their cross product, so the only reunion points of departure on the continuous sphere are $q=\pm C$. Negating the starting state negates both tangents and the endpoint, preserving the turn angles. Thus exactly 24 ordered trigram pairs each have two right-angle reunion starts, giving 48 preparations including the initial state. All reach their antipodes. The other nonparallel trigram pairs reverse direction at their reunion starts. The count applies to these two words and to addresses using equal left and right trigrams.
 
-<a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a>
+- <a id="mirror-arc-same-clock-one-two-turn-spin-readout"></a> [Under which spin observations do two right-angle routes with equal clocks remain equivalent?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-same-clock-one-two-turn-spin-readout)
 
-**Which of the 64 bilateral addresses can form a right-angle reunion on $S^3$ when the two trigrams may differ?** `MODEL` Use the [four-tick moving-frame words $AABB,ABBA$](#mirror-arc-all-diagonal-trigram-right-turn-reunions). Let $A=(a_L,a_R)$ act by $q\mapsto a_L q a_R^{-1}$ and similarly for $B=(b_L,b_R)$. Each factor is one of the eight §38.18 trigrams. Use the same principal one-parameter interpolation with tick duration $D$. Let $h_L,h_R$ count the signs flipped from $A$ to $B$ on each side. Allow any unit quaternion $q$ and require nonzero perpendicular tangents when letters change.
+<a id="four-turn-gates-all-bilateral-native-right-turn-reunions"></a>
+
+**Which of the 64 bilateral addresses can form a right-angle reunion on $S^3$ when the two trigrams may differ?** `MODEL` Use the [four-tick moving-frame words $AABB,ABBA$](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-all-diagonal-trigram-right-turn-reunions). Let $A=(a_L,a_R)$ act by $q\mapsto a_L q a_R^{-1}$ and similarly for $B=(b_L,b_R)$. Each factor is one of the eight §38.18 trigrams. Use the same principal one-parameter interpolation with tick duration $D$. Let $h_L,h_R$ count the signs flipped from $A$ to $B$ on each side. Allow any unit quaternion $q$ and require nonzero perpendicular tangents when letters change.
 
 `ARGUED` On each side compute $P=a^2b^2$, $Q=ab^2a$ and $C=Q^{-1}P$. The routes reunite at the image of $q$ exactly when $C_L q=q C_R$. If exactly one flip count belongs to $\{1,2\}$, one relative factor is a unit imaginary quaternion and the other is $1$, so there is no reunion start. If both counts belong to $\{1,2\}$, independent proper cube rotations on the left and right reduce the factors to the preceding representatives. Now $C_L=C_R=-k$ and the reunion starts form the great circle $q=\exp(kt)$.
 
@@ -387,9 +405,86 @@ Exactly $704$ of the $64^2$ ordered pairs thus admit at least one nondegenerate 
 
 `CERT` From the repository root, run `python3 books/omega-unification/replay/native-four-tick-reunion.py` with the Python standard library to check the spherical nodes, frames and FRACTRAN integers along both routes. The program computes both relative factors for all 4096 ordered gate pairs and counts 96 whole-space and 72 equal-speed great-circle reunions at each of the 24 signed Hurwitz starts. For the fixed start $q=(3+4k)/5$, it computes the eighth chord moment directly from the two endpoints and checks it against the relative factors. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/0910e4e72557c38e6b7469f8909c2ec78a470a20/books/omega-unification/replay/native-four-tick-reunion.py)
 
+<a id="four-turn-gates-native-four-tick-fractran-address-trace"></a>
+
+**Can one integer FRACTRAN program actually emit both four-tick reunion routes?** `MODEL` For the [native four-tick routes](#mirror-arc-native-gate-right-turn-clock-reunion), encode equal left and right trigrams with the six §38.18 primes $2,3,5,7,11,13$. A positive sign sets the corresponding bit, and the product of all six primes is $M=30030$. The four laboratory trigrams $(+++),(++-),(+-+),(+--)$ have bilateral addresses $30030,462,910,14$ respectively. Run an ordinary ordered FRACTRAN program using the first fraction from the left whose product with the current integer is integral. At each successful transition, decode $\gcd(n,M)$ from the pre-transition integer $n$ and apply the corresponding bilateral gate to the spherical register.
+
+$$
+\left(\frac{19}{17},\ \frac{23}{1235},\ \frac{29}{23},\ \frac{47}{13398},\
+\frac{37}{1023},\ \frac{41}{37},\ \frac{43}{2665},\ \frac{47}{602}\right).
+$$
+
+`ARGUED` Multiplication gives the two integer traces.
+
+| Route tag | Integer trace including the halted value | Four emitted addresses |
+| --- | --- | --- |
+| $17$ | $510510,\ 570570,\ 10626,\ 13398,\ 47$ | $30030,\ 30030,\ 462,\ 462$ |
+| $31$ | $930930,\ 33670,\ 37310,\ 602,\ 47$ | $30030,\ 910,\ 910,\ 14$ |
+
+For uniqueness, write each active integer as $p_j a_j$, where $a_j\mid M$ is its address. The stage primes are $(17,19,23,29)$ and $(31,37,41,43)$ respectively, all distinct and coprime to $M$. Before reduction each fraction is the next integer divided by the current integer, with final numerator 47. After reduction the stage prime still divides its outgoing denominator and divides no other denominator. Exactly one fraction is enabled at each active state, and none is enabled at 47. Both runs therefore start from spherical state $-k$ with the same first address and reach spherical state $k$ and integer 47 after four ticks. The different initial integers store the route tag. The arc interpolation supplies the within-tick proper times and frame transport.
+
+- <a id="mirror-arc-analytic-history-quarter-dwell-threshold"></a> [Do minimum-dwell blind intervals still destroy exact identification if the history has finite Fourier bandwidth?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-analytic-history-quarter-dwell-threshold)
+
+- <a id="mirror-arc-phase-grid-sharp-minimax-error"></a> [What is the exact worst-case error for each bin average relative to a reference?](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#four-turn-phase-phase-grid-sharp-minimax-error)
+
+<a id="four-turn-gates-native-suffix-traces-compose"></a>
+
+**How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?** `MODEL` Use the final operators $P=T(-j,-j)$ and $Q=T(-i,-i)$ of the [four-tick reunion](#mirror-arc-native-gate-right-turn-clock-reunion), where $T(l,r)x=lx\bar r$. At the single prepared start $-k$, both routes end at $k$. Appending the same laboratory gate $S$ preserves that endpoint equality. A calibrated operator reading uses four preparations. Feed in $1,i,j,k$, measure each output's signed component along the corresponding input axis and sum the four results. This gives the four-dimensional real trace of $SP$ or $SQ$.
+
+`ARGUED` Quaternion multiplication gives $\operatorname{tr} T(l,r)=4\operatorname{Re}(l)\operatorname{Re}(r)$. Both original traces vanish. After $S=T(u_\sigma,u_\tau)$ the two traces are $\sigma_j\tau_j$ and $\sigma_i\tau_i$, with subscripts indicating the corresponding imaginary-coordinate signs. Among the 64 suffix gates, 32 give equal readings and 16 each give trace differences $+2$ and $-2$. For example, left signs $(+++)$ and right signs $(-++)$ give traces $+1,-1$ respectively. The original equality of conjugacy-class readings can thus be distinguished in a continuation experiment.
+
+For any real linear transport $M$ in four dimensions, 16 such suffixes suffice to reconstruct the entire operator. On each side take the four trigrams $(+++),(+--),(-+-),(--+)$. Their unit quaternions form an orthonormal basis of $\mathbb R^4$. Let $\mathcal S$ comprise the 16 bilateral combinations. The trace formula gives $\operatorname{tr}(S^T S')=4\delta_{SS'}$. Hence
+
+$$
+\begin{aligned}
+M&=\tfrac14\sum_{S\in\mathcal S}\operatorname{tr}(SM)S^T,\\
+\sum_{S\in\mathcal S}\big|\operatorname{tr}(S(M-N))\big|^2&=4\|M-N\|_F^2 .
+\end{aligned}
+$$
+
+These readings give a finite calibrated test of interchangeability under all later gates. If the model class includes every four-dimensional real linear operator, it has dimension 16, and fewer than 16 fixed scalar trace readings cannot identify every operator. The exact norm identity gives the error gain of this linear readout in the specified norms.
+
+<a id="four-turn-gates-native-reunion-sign-tag-visibility"></a>
+
+**Why can two coherent native arcs show no fringe after their detection records are pooled?** `MODEL` In the [four-tick Hopf reunion](#mirror-arc-four-native-ticks-horizontal-hopf-phase), put $C=P_2^{-1}P_1=-k$. Each preparation fixes a spherical starting point $q_0=\sigma C$ with $\sigma=\pm1$. Within a preparation recombine the two routes coherently at equal amplitude and scan a calibrated phase $u$ at one output port. Orient each fibre by $\exp(q_0 v)$ and calibrate the scan origin and sign between preparations. The routes receive the same dynamical phase. Different starting points are used in separate runs, with detection probabilities pooled after readout.
+
+`ARGUED` Both words take two $A$ ticks and two $B$ ticks. Their raw-lift connection integrals thus agree for either start. Since $C=\exp(q_0\sigma\pi/2)$, the relative horizontal phase in preparation $\sigma$ is $\sigma\pi/2$. Equal-amplitude recombination gives
+
+$$
+p_+(u\mid\sigma)=\frac{1+\cos(u+\sigma\pi/2)}{2}
+=\frac{1-\sigma\sin u}{2}.
+$$
+
+With equally frequent starts at each value of $u$, pooling the two records gives probability $1/2$ at every $u$. Record a tag $b=\pm1$ before launch by flipping the true sign with independent symmetric probability $e$. Conditional on the true sign this tag error is independent of the output port, route and phase setting. Then $\mathbb E[\sigma\mid b]=(1-2e)b$. The sorted fringe is $p_+(u\mid b)=[1-(1-2e)b\sin u]/2$ with visibility $|1-2e|$. At $u=\pi/2$ the interferometer sends the two preparations to opposite ports, and a perfect tag records their respective starting signs. A fully dephased two-route mixture within each preparation gives $1/2$ at every setting in both tag classes. The tag records the polarity of the common starting point and can be read without identifying the one-turn or two-turn arm.
+
+<a id="four-turn-gates-four-tick-single-shot-prime-tag"></a>
+
+**Can one random detection per zero ordinate retain the prime-power limit of a four-tick interferometer?** `MODEL` Use the [starting-polarity tag of the four-tick reunion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-reunion-sign-tag-visibility). Make one independent preparation for each positive zero ordinate $\gamma$, counting analytic multiplicity. Choose the true starting sign $\sigma=\pm1$ with equal probability and record a possibly erroneous tag $b$. It flips symmetrically with fixed probability $e$ and is independent of the output port conditional on $\sigma$. For a fixed integer $m\ge2$, set the scan phase to $u_\gamma=\pi/2+2\gamma\log m$. Assign $Y=-1$ at the $+$ port and $Y=1$ at the other port. Each shot records the single sign $bY$.
+
+`ARGUED` From $p_+(u\mid\sigma)=(1-\sigma\sin u)/2$ and $\mathbb E[b\mid\sigma]=(1-2e)\sigma$ we obtain $\mathbb E[bY]=(1-2e)\cos(2\gamma\log m)$. For integer heights $X$ write $L_X=X^{-1}\sum_{0<\gamma\le X}b_\gamma Y_\gamma$. The [book's frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^2$ give
+
+$$
+\lim_{X\to\infty}\mathbb E L_X=-(1-2e)\frac{\Lambda(m)}{2\pi m}.
+$$
+
+If $N(X)$ is the number of rows, independence and the range $\{-1,1\}$ give the Hoeffding bound
+
+$$
+\mathbb P\{|L_X-\mathbb E L_X|\ge\delta\}
+\le 2\exp\!\left(-\frac{\delta^2 X^2}{2N(X)}\right).
+$$
+
+For sufficiently large $X$ there are $N(X)>0$ rows, with $N(X)=O(X\log X)$. For any fixed $\delta>0$ the bound is summable over positive integer heights. Taking $\delta=1/j$ and applying the Borel–Cantelli lemma gives almost-sure convergence of the actual one-shot statistic $L_X$ to the same limit. At $e=1/2$ the limit vanishes for every $m$. The zeros set the reference phase, the four native ticks supply the tag-oriented quarter-turn, and the probabilistic conclusion uses independent preparations across rows.
+
+- <a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a> [Which of the 64 bilateral addresses can form a right-angle reunion on $S^3$ when the two trigrams may differ?](appendix-g-native-population-clock-calibration.md#four-turn-gates-all-bilateral-native-right-turn-reunions)
+
+- <a id="mirror-arc-native-suffix-traces-compose"></a> [How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-suffix-traces-compose)
+
+## Clock precision, denominators and vector moments
+
 <a id="mirror-arc-rational-equal-speed-approach"></a>
 
-**When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?** `MODEL` Use the [four-tick bilateral experiment](#mirror-arc-all-bilateral-native-right-turn-reunions) with all signs reversed only on the right. Take $A$ with signs $(+++)$ on both sides, and $B$ with $(+++)$ on the left and $(---)$ on the right. Write $\ell=r=(1,1,1)$, $R_qr=qrq^{-1}$ and $\mu=\pi/(3\sqrt3D)$ for tick duration $D$. At start $q$ the axial speeds are $v_A=\mu|\ell-R_qr|$ and $v_B=\mu|\ell+R_qr|$. Each word spends two ticks on each axis, giving exactly equal total proper times when both speeds are subluminal. Another observable is $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$.
+**When two routes already have identical clocks, can rational starts also equalize the speeds on their two axes?** `MODEL` Use the [four-tick bilateral experiment](#four-turn-gates-all-bilateral-native-right-turn-reunions) with all signs reversed only on the right. Take $A$ with signs $(+++)$ on both sides, and $B$ with $(+++)$ on the left and $(---)$ on the right. Write $\ell=r=(1,1,1)$, $R_qr=qrq^{-1}$ and $\mu=\pi/(3\sqrt3D)$ for tick duration $D$. At start $q$ the axial speeds are $v_A=\mu|\ell-R_qr|$ and $v_B=\mu|\ell+R_qr|$. Each word spends two ticks on each axis, giving exactly equal total proper times when both speeds are subluminal. Another observable is $\left|v_B^2-v_A^2\right|=4\mu^2|\ell\cdot R_qr|$.
 
 `ARGUED` For a rational unit $q$ let $R_qr=(x,y,z)/d$ be in lowest common-denominator form. Its squared norm is three, so $x^2+y^2+z^2=3d^2$. If $d$ were even, reduction modulo four would force all three numerators to be even. Thus $d$ is odd and all three numerators are odd. Their sum is odd as well, precluding exact speed equality. If the least common denominator of $q$ is $H$, quaternion conjugation gives $d\mid H^2$, so the squared-speed gap is at least $4\mu^2/H^2$. For example $q=(-2-2i+k)/3$ has $\ell\cdot R_qr=-1/9$, attaining this bound.
 
@@ -418,8 +513,6 @@ $$
 A primitive Pythagorean triple has odd hypotenuse $H$, including the cases with a zero leg. The even integer $2|a|$ therefore differs from $H$ by at least one. Below $H$ its square is at most $(H-1)^2$. Above $H$ its square is at least $(H+1)^2$. The smaller of the resulting gaps is $2H-1$.
 
 Equality occurs at infinitely many heights. Write $Q+P\sqrt3=(2+\sqrt3)^{2m+1}$ for $m\ge0$. The binomial expansion gives $Q\equiv2\pmod3$. Set $a=(Q-2)/3$, $b=P$ and $H=2a+1$. Substitution in $Q^2-3P^2=1$ gives $b^2=3a^2+4a+1$, so $a^2+b^2=H^2$. Since $\gcd(a,H)=1$, this is the least denominator. The first two nontrivial preparations are $(8+15k)/17$ and $(120+209k)/241$. Over all rational preparations on this fixed axis the lower limit of $HE$ as $H$ grows is exactly $2$. This resolution limit concerns the local speed reading. The two four-tick routes retain identical endpoints and total clock readings in each experiment.
-
-## Clock precision, denominators and the fourth moment
 
 <a id="measurement-arc-one-prime-speed-resolution-frequency"></a>
 
@@ -454,7 +547,7 @@ The sum and difference on the right are odd, so $x,y,z$ are integers. Their sum 
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 
-**Infinitely many denominators attain $1/H^2$. Which heights necessarily miss it?** `ARGUED` In the [rational spinor speed-gap experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-pell-sharp-full-rational-speed-gap), take odd $H$, write $s=b+c+d$ and put $N=H^2F$. Then
+**Infinitely many denominators attain $1/H^2$. Which heights necessarily miss it?** `ARGUED` In the [rational spinor speed-gap experiment](#measurement-arc-pell-sharp-full-rational-speed-gap), take odd $H$, write $s=b+c+d$ and put $N=H^2F$. Then
 
 $$
 s^2+3a^2=(3H^2+N)/2,\qquad N\equiv3\ \text{or}\ 11\pmod{12}.
@@ -468,7 +561,7 @@ For example, at $H=13$ the only allowed numerators of magnitude below eleven are
 
 <a id="measurement-arc-native-clock-spectrum-height-doubling"></a>
 
-**Does doubling an odd preparation height $h$ add local clock readings?** `ARGUED` Use the signed reading $F(q)=\ell\cdot(q\ell q^{-1})$ from the [bilateral reversal experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-pell-sharp-full-rational-speed-gap), with $\ell=i+j+k$. Let $\mathcal F_H$ consist of its values on rational unit spinors with least denominator exactly $H$. For every odd $h$,
+**Does doubling an odd preparation height $h$ add local clock readings?** `ARGUED` Use the signed reading $F(q)=\ell\cdot(q\ell q^{-1})$ from the [bilateral reversal experiment](#measurement-arc-pell-sharp-full-rational-speed-gap), with $\ell=i+j+k$. Let $\mathcal F_H$ consist of its values on rational unit spinors with least denominator exactly $H$. For every odd $h$,
 
 $$
 \mathcal F_{2h}=\mathcal F_h .
@@ -480,7 +573,7 @@ Conversely, if a primitive preparation has even denominator $H$, the four square
 
 <a id="measurement-arc-octant-prime-fourth-clock-measure"></a>
 
-**Do equal limiting frequencies in all eight octants determine the preparation law?** `MODEL` Add the [octant cuts of §30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) to the [single norm-five arc experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-one-prime-speed-resolution-frequency). For each integer $1\le m\le N$, run the fixed pair of routes from each of four equally weighted starts $q=h z^m$, $h=1,i,j,k$. Average over all $4N$ preparations before taking $N\to\infty$. In unit radius and unit light speed choose a common tick length $D>2\pi/3$, so both segment speeds are subluminal for every start. Write $\ell=(1,1,1)$, $X=R_q\ell$ and $E=|\ell\cdot X|$ for the dimensionless local speed-gap reading. A second ensemble prepares its starts with normalized Haar measure on $S^3$.
+**Do equal limiting frequencies in all eight octants determine the preparation law?** `MODEL` Add the [octant cuts of §30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) to the [single norm-five arc experiment](#measurement-arc-one-prime-speed-resolution-frequency). For each integer $1\le m\le N$, run the fixed pair of routes from each of four equally weighted starts $q=h z^m$, $h=1,i,j,k$. Average over all $4N$ preparations before taking $N\to\infty$. In unit radius and unit light speed choose a common tick length $D>2\pi/3$, so both segment speeds are subluminal for every start. Write $\ell=(1,1,1)$, $X=R_q\ell$ and $E=|\ell\cdot X|$ for the dimensionless local speed-gap reading. A second ensemble prepares its starts with normalized Haar measure on $S^3$.
 
 `ARGUED` In the first ensemble $X$ lies on two latitude circles at heights $+1$ and $-1$. For each fixed $h$ the prime rotation gives a uniform limiting planar angle. The four choices of $h$ act by coordinate sign changes, two preserving the height and two reversing it. The limiting law is therefore $X=(\sqrt2\cos\phi,\sqrt2\sin\phi,\epsilon)$ with uniform $\phi$ and an independent fair sign $\epsilon$. In the Haar ensemble $X$ covers the entire sphere of radius $\sqrt3$ uniformly. Both give weight $1/8$ to each open octant and satisfy $\mathbb E[XX^{\mathsf T}]=I_3$.
 
