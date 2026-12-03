@@ -99,6 +99,49 @@ $$
 
 With $B=p\wedge q$ the gap is $\pi R^2/4$ for every $m$. This setting also maximizes the worst-case absolute gap. Write $a=\langle B,p\wedge q\rangle$ and represent the linear functional $m\mapsto\langle B,(p-q)\wedge m\rangle$ by $b\in\operatorname{span}(p,q)^\perp$. As $m$ ranges over its circle the functional covers $[-\|b\|,\|b\|]$. The normalized minimum absolute gap is $\max(0,|a|-\|b\|)\le1$, with equality only for $B=\pm p\wedge q$. Thus in the endpoint plane a single reading with absolute error at most $\epsilon$ always distinguishes the two routes for $\epsilon<\pi R^2/8$. At equality their error intervals first meet. Recording the projected path supplies an additional test for routes already matched by endpoints and clocks.
 
+<a id="mirror-arc-area-midpoint-tolerance"></a>
+
+**How far may the intermediate direction depart from orthogonality while the endpoint-plane area still separates the routes?** `MODEL` In the [signed area experiment in the endpoint plane](#mirror-arc-orthogonal-area-uniform-detour), keep the orthogonal unit vectors $p,q$ and allow a general unit waypoint direction $m$. Require $|\langle p,m\rangle|,|\langle q,m\rangle|\le d$, retaining the short great-circle arc on each leg. The tolerance $d$ is measured in dot products. Subtracting the detour reading from the direct reading gives the signed projected area of the closed route $Rp\to Rq\to Rm\to Rp$.
+
+`ARGUED` If $m$ lies outside the endpoint plane, the three directions determine a spherical triangle with interior on the round sphere in $\operatorname{span}(p,q,m)$. Let $h$ be the unit direction of the component of $m$ perpendicular to the endpoint plane. Orient this three-space by $(p,q,h)$, so $\langle m,h\rangle>0$. The convex triangle bounded by the three short arcs consists of normalized nonnegative combinations of $p,q,m$ on that sphere. The order $p,q,m$ gives the outward orientation since $\det(p,q,m)>0$. Throughout the interior the outward unit normal $n=x/R$ has $\langle n,h\rangle>0$. Stokes' formula gives the signed projected area as $\int\langle n,h\rangle\,dA$ over the triangle, which is strictly positive.
+
+For $0\le d<1/\sqrt2$, the inequality $|\langle p,m\rangle|^2+|\langle q,m\rangle|^2\le2d^2<1$ puts every admitted waypoint outside the endpoint plane. The short arcs depend continuously on their endpoints, and the admitted set is compact. The gap therefore has a strictly positive minimum depending on $d$. At $d=1/\sqrt2$, choose $m=(p+q)/\sqrt2$. The two short legs then divide the direct arc in half, giving zero gap. Thus $1/\sqrt2$ is the exact threshold for loss of worst-case distinguishability under this dot-product tolerance. The spatial curves coincide in the boundary example. A further measurement of dwell time would require a clock protocol at the midpoint.
+
+<a id="mirror-detour-area-sharp-midpoint-gap"></a>
+
+**How accurate must the area instrument be when both midpoint dot products have tolerance $d$?** `MODEL` In the [near-orthogonal midpoint experiment](#mirror-arc-area-midpoint-tolerance), take $0\le d<1/\sqrt2$ and write $a=\langle p,m\rangle,\ b=\langle q,m\rangle$. The minimum gap between the endpoint-plane area readings of the two routes is
+
+$$
+G(d)=R^2\left(\frac{\pi}{4}-\frac{d\arccos d}{\sqrt{1-d^2}}\right).
+$$
+
+`ARGUED` Use nonnegative weights $s=1-u-v,u,v$ and set $z=sp+uq+vm$. The map $Rz/\|z\|$ parameterizes the spherical triangle from the planar domain $D=\{u,v\ge0,\ u+v\le1\}$. Let $h$ point along the component of $m$ outside the endpoint plane and put $c=\sqrt{1-a^2-b^2}>0$. In the basis $(p,q,h)$ with $h$ unit, $\det(z,q-p,m-p)=c$. Radial projection gives the area element $R^2 c\,du\,dv/\|z\|^3$. Multiply by the component $vc/\|z\|$ of the outward unit normal along $h$ to obtain the signed projected area
+
+$$
+R^2(1-a^2-b^2)\int_D\frac{v\,du\,dv}{(s^2+u^2+v^2+2v(sa+ub))^2}.
+$$
+
+For $|a|,|b|\le d$ the prefactor is smallest at $1-2d^2$ after removing $R^2$, and the denominator in the integral is pointwise largest at $a=b=d$. Hence the minimum area occurs when both dot products equal $d$. For $d>0$, lowering either dot product strictly reduces the denominator throughout the interior.
+
+At this worst midpoint the central angle of each leg is $\arccos d$. For a short arc from unit direction $x$ to $y$, its signed endpoint-plane reading is $R^2\theta\langle p\wedge q,x\wedge y\rangle/(2\sin\theta)$ with $\theta=\arccos\langle x,y\rangle$. The two bivector inner products both equal $d$. Subtracting the sum from the direct reading $\pi R^2/4$ gives $G(d)$. A single area reading with absolute error strictly below $G(d)/2$ therefore guarantees discrimination. At equality the error intervals for the direct route and a worst-case detour touch.
+
+<a id="mirror-arc-area-phase-optimal-coupling"></a>
+
+**If area is observed through a periodic phase, which coupling best distinguishes the routes?** `MODEL` Use the [area experiment with near-orthogonal waypoint directions](#mirror-detour-area-sharp-midpoint-gap). Take $0<d<1/\sqrt2$. Fix the area origin and phase reference and let the instrument return the unit complex number $\exp(i\kappa I(\Gamma))$ for route $\Gamma$, with adjustable $\kappa>0$. Here $I$ is the signed spatial area integral in the oriented endpoint plane. On every wait, including at the endpoints, $dx=0$, so the assumed area-only detector acquires no phase during that wait.
+
+`ARGUED` Let $L=G(d)$ be the minimum area gap found above. Write $a,b$ for the waypoint dot products with the endpoint directions and $f(x)=\arccos(x)/\sqrt{1-x^2}$. The direct area minus the detour area is $R^2[\pi/4-(b f(a)+a f(b))/2]$. The function $f$ is positive and decreasing on $(-1,1)$. Substitution $x=\cos\theta$ gives $\theta/\sin\theta$, whose derivative has the sign of $\sin\theta-\theta\cos\theta>0$. Hence $b f(a)$ and $a f(b)$ are each bounded below by $-d f(-d)$ and both attain it at $a=b=-d$. Every point of $[-d,d]^2$ gives an admissible unit waypoint direction. By continuity the area gaps fill $[L,U]$ with $U=R^2[\pi/4+d f(-d)]$.
+
+For gap $\Delta$ the phase chord has length $2|\sin(\kappa\Delta/2)|$. A positive worst-case chord requires the entire interval $[\kappa L,\kappa U]$ to lie between consecutive multiples $2k\pi,2(k+1)\pi$. For a fixed feasible $k\ge0$, the smallest angular distance to either multiple is the lesser of $\kappa L-2k\pi$ and $2(k+1)\pi-\kappa U$. Equalizing them gives its maximum $\pi[1-(2k+1)(U-L)/(U+L)]$. This decreases with $k$, so the global optimum is
+
+$$
+\begin{aligned}
+\kappa_* &= \frac{2\pi}{L+U}, \\
+\min_{\Delta\in[L,U]}|1-e^{i\kappa_*\Delta}| &= 2\sin\!\left(\frac{\pi L}{L+U}\right).
+\end{aligned}
+$$
+
+With error measured by absolute distance in the complex plane, an error strictly below half this worst-case chord guarantees separation of the direct route and every admitted detour.
+
 <a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
 
 **On the [clock-matched orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching), can one transport agree perfectly while a phase readout distinguishes the azimuth?** `MODEL` Fix a left-invariant frame on $S^3=SU(2)$ and put $\omega=x^{-1}dx$. Transport a matrix pointer by $dU=-\omega U$. A separately calibrated scalar phase probe integrates the real one-form $\alpha_a=\langle a,\omega\rangle$ along a chosen frame direction $a$. Every route from $p=1$ to $q=i$ gives the same first transport $q^{-1}p=-i$, by direct differentiation of $x^{-1}p$.
@@ -752,3 +795,91 @@ Add the same atom $z\delta_{r_1}$ to each part with $z=(P-2N)/r_1$ and divide ea
 The classes of probability measures with means $m$ and $2m$ are each compact for weak convergence. For every pair from the two classes the preceding argument gives a rational setting $\lambda\in(0,1]$ with different readings. Each integrand is bounded and continuous, so the same setting distinguishes the pair throughout an open neighborhood. A finite subcover of the product supplies finitely many rational settings $\lambda_j$ that can be chosen in advance. The continuous function $\max_j|A_\mu(\lambda_j)-A_\nu(\lambda_j)|$ has a positive minimum $\delta$ on that compact product. Absolute errors strictly below $\delta/2$ per reading leave the two possible sets of readings disjoint.
 
 Here $L/T$ is specified before the instruments. In the [experiment prescribing the instruments first](#mirror-arc-length-double-evades-finite-clock-gains), the duration may grow with that choice and the length difference per unit laboratory time may shrink. Compactness gives existence at fixed duration. The settings and noise margin depend on the experimental parameters.
+
+## Scheduled snapshots, matched proper time and prime-clock hit rates
+
+Start from the [clock-matched orthogonal routes](#mirror-arc-orthogonal-octant-clock-matching), vary the sampling intervals and then check a finite zero table.
+
+<a id="mirror-orthogonal-snapshot-count-by-wait"></a>
+
+**How many intermediate observations ensure that an orthogonal detour cannot hide its entire transit between snapshots?** `MODEL` Use the short great-circle guides of the [one-arc and two-arc experiment](#mirror-arc-orthogonal-octant-clock-matching). On the sphere of radius $R$ take orthonormal unit directions $p,q,m$. The direct guide runs from $Rp$ to $Rq$ and the detour goes through $Rm$. Allow every forward schedule of speed at most $w>0$ that satisfies $x(0)=Rp$ and $x(T)=Rq$. Waiting at any point, including either endpoint, may take zero or positive time and counts toward $T$. Assume $T\ge t_*=\pi R/w$. The fixed laboratory snapshot times are $0=t_0<t_1<\cdots<t_k<t_{k+1}=T$. Record the orthogonal projection onto $\operatorname{span}(p,q)$ at every one of those times. Let $H=\max_j(t_{j+1}-t_j)$. Each route chooses its own admissible schedule.
+
+`ARGUED` The direct projection has radius $R$ throughout. Every interior point of either detour leg has projected radius strictly below $R$, and the common waypoint projects to zero. A pair of admissible schedules can therefore agree at all observations exactly when an observation gap can hide the entire detour. Indeed, agreement requires the detour to be at an endpoint at every observation. The interval from the last recorded start to the first recorded finish must last at least $t_*$. Conversely, a gap of length at least $t_*$ lets both routes complete their respective transits within that gap and wait at the endpoints for the remaining time. Thus $H<t_*$ is necessary and sufficient for every pair of routes to differ in at least one snapshot. Since $H\ge T/(k+1)$, uniform spacing attains the minimum number of intermediate snapshots,
+
+$$
+k_{\min}=\lfloor T/t_*\rfloor .
+$$
+
+A quantitative bound gives an instrument tolerance. Suppose $H<t_*$. At a time when the detour visits the waypoint, the nearest sampling time is at most $H/2$ away. The waypoint requires at least $t_*/2$ of travel time from either endpoint, so this observation is intermediate. By the speed cap the detour is at most $wH/(2R)<\pi/2$ radians of arc from the waypoint at that observation. Its projected radius is at most $R\sin(wH/(2R))$. Therefore the two projected positions in that snapshot are separated by at least $R[1-\sin(wH/(2R))]$. A per-snapshot Euclidean error strictly below half this quantity guarantees separation of the full records. This bound uses only the largest observation gap.
+
+<a id="mirror-orthogonal-single-scheduled-position-sample"></a>
+
+**If a single snapshot in the endpoint plane is allowed, when should it be taken to identify the detour?** `MODEL` In the [orthogonal-arc experiment](#mirror-arc-orthogonal-octant-clock-matching), use radius $R$. The direct route runs from $Rp$ to $Rq$, while the detour visits $Rm$ orthogonal to both endpoints. Both routes move forward on their short arcs, may wait, and have speed cap $w>0$. Require both routes to be at $Rp$ at laboratory time $0$ and at $Rq$ at $T$, allowing waiting at either endpoint within the run. Assume $wT/R\ge\pi$ so the detour is feasible. At the minimum duration $wT/R=\pi$ the detour moves at the cap throughout. Positive detour waits require a longer run. At a predetermined time $0\le t\le T$ record the two coordinates of the position in the endpoint plane. Each path uses its own admissible speed schedule.
+
+`ARGUED` The direct projection lies on the quarter-circle of radius $R$. If the detour has traversed a total angle $\theta$, its projected radius is $R|\cos\theta|$. Its projection is on the $p$-axis during the first leg and on the $q$-axis during the second. Put $a=wt/R,\ b=w(T-t)/R$. The reachable interval for the traversed angle is precisely $[\max(0,\pi-b),\min(\pi,a)]$, since motion within the cap and waiting realize every value. Put $M=\min(\pi,\max(a,b))$, with $\pi/2\le M\le\pi$. The largest projected radius on the interval is $-R\cos M$. When $b\ge a$ the left endpoint attains it, and the direct route can still be at $Rp$ since the remaining time suffices to finish. When $a\ge b$ the right endpoint and $Rq$ give the symmetric construction. Thus the exact minimum Euclidean distance between the two sets of possible projections is
+
+$$
+D(t)=R(1+\cos M).
+$$
+
+For $\pi R/w\le T<2\pi R/w$ the unique optimal sampling time is $T/2$. A combined two-coordinate Euclidean error strictly below $R[1+\cos(wT/(2R))]/2$ permits discrimination. At equality the error disks for a closest pair touch. For $T\ge2\pi R/w$, every fixed sampling time admits a pair of schedules with identical projected positions at an endpoint. The amount of time available for waiting sets the limit of the single snapshot.
+
+<a id="mirror-orthogonal-equal-proper-time-hidden-gap"></a>
+
+**How long must an observation gap be to hide one and two orthogonal arcs when the clocks must also accumulate equal proper time?** `MODEL` Use the [clock-matched orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching) and their ultrastatic metric, with light speed one. The direct arc has length $L=\pi R/2$ and the detour length $2L$. Each follows a forward schedule with $0\le v\le w<1$ and $w>0$. Require positions $Rp,Rq$ at laboratory times $0,T$. Waiting at either endpoint or along the way may take zero or positive time and counts toward $T$. Choose $k$ intermediate observation times in advance and include fixed snapshots at $0,T$. Each snapshot records orthogonal projection onto the endpoint plane. Let $H$ be the longest gap.
+
+`ARGUED` The direct projection stays on the circle of radius $R$. The detour reaches that projected radius exactly at its two endpoints. If all snapshots agree, the routes must complete their respective transits between the same pair of successive snapshots and remain stationary at the endpoints outside that gap. Those common stationary periods add equal proper time to the two clocks. Hiding the routes with equal total proper time is thus equivalent to matching their clocks within one gap.
+
+Put $a=(1-\sqrt{1-w^2})/w$. In a gap of duration $h$ write $u=L/h$. At any mean speed $v_0\le w$, concavity of $\sqrt{1-v^2}$ and its chord between $0,w$ give the full interval $[1-av_0,\sqrt{1-v_0^2}]$ of proper time per unit laboratory time. Cruising at the cap with waits attains the lower endpoint, constant speed attains the upper one, and time sharing between those two schedules of the same mean realizes intermediate values. Hence matching is possible exactly when $2u\le w$ and $1-au\le\sqrt{1-4u^2}$. Using $w=2a/(1+a^2)$ gives the shortest sufficient gap
+
+$$
+H_*=\frac{L(4+a^2)}{2a}.
+$$
+
+Assume $T\ge H_*$, so that clock-matched pairs exist. Such a pair can agree at every snapshot exactly when $H\ge H_*$, including equality. Uniform sampling therefore attains the minimum $\lfloor T/H_*\rfloor$ intermediate snapshots needed to distinguish every clock-matched pair. For example, $w=12/13$ and $T=6L$ give $H_*=10L/3$. One snapshot at $3L$ distinguishes all clock-matched pairs. If only laboratory time is prescribed, the detour can finish in $2L/w=13L/6$, so both transits can be hidden in the first half.
+
+<a id="mirror-arc-proper-time-prime-snapshot-probability"></a>
+
+**For fixed routes with equal proper time, how often does one zero schedule a snapshot that reveals the detour?** `MODEL` Keep $T,L,w,H_*$ from the [clock-matched observation-gap experiment](#mirror-orthogonal-equal-proper-time-hidden-gap). Fix the speed schedules before sampling, allow endpoint waits, and read the projected positions exactly. Choose distinct primes $\ell_1,\ldots,\ell_k$. Sample one actual positive zero ordinate $0<\gamma\le X$ uniformly with analytic multiplicity. Take snapshots at $t_j=T\{\gamma\log\ell_j/(2\pi)\}$, where braces denote fractional part. The times can be sorted for acquisition.
+
+`ARGUED` The direct route always has projected radius $R$. The times at which the detour has projected radius below $R$ form an interval of length $h$. This includes all travel on the two arcs and any intermediate waits. The total clock loss $T-\tau$ on the direct route is at most $aL$, where $a=(1-\sqrt{1-w^2})/w$. Concavity bounds the detour loss from below by $h-\sqrt{h^2-4L^2}$ for distance $2L$. Equal proper times therefore imply $h\ge H_*$. The bound is attained by cruising uniformly on the detour over that interval, traveling at the cap and waiting on the direct route, and resting at endpoints outside it.
+
+Use [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). Every nonzero integer vector gives a nonzero frequency $\lambda=\sum_j n_j\log\ell_j$ by unique factorization. Apply the [fixed-frequency Landau formula in Appendix C.1](appendix-c.md) at $x=\exp|\lambda|$ and normalize by critical-line location to bound the phase sum by $O_\lambda(X)$. Division by $N(X)\sim X\log X/(2\pi)$ gives a vanishing limit. By Weyl's criterion the $k$ fractional parts converge jointly in distribution to the uniform law on the unit cube. The interior transit interval has only two boundary points in each sampling coordinate. The limiting probability that at least one snapshot gives a radius below $R$ is exactly $1-(1-h/T)^k$. Its sharp lower bound over fixed clock-matched schedules is
+
+$$
+1-(1-H_*/T)^k .
+$$
+
+For $w=12/13,\ T=6L$, the two prime clocks $2,3$ give the lower bound $65/81$. This is a limiting zero-sampling frequency. Schedules chosen after seeing the sampling times are governed by the longest-gap criterion for fixed snapshots.
+
+<a id="mirror-arc-finite-prime-catalogue-worst-start"></a>
+
+**How many rows in an existing finite ordinate table detect the hardest-to-observe detour?** `MODEL` Use $w=12/13,\ T=6L$ from the [two-prime snapshot experiment](#mirror-arc-proper-time-prime-snapshot-probability). The shortest clock-matched transit interior occupies a fraction $b=5/9$ of the run. Optional endpoint waits realize any start $0\le s\le1-b$, and every longer interior contains an open interval of this length. Treat the film's 128 stored decimal ordinates as exact inputs and give each row equal weight. For row $g$ and prime $\ell$, put $u=\{g\log\ell/(2\pi)\}$. Count the row once if any of its selected phases lies in $(s,s+b)$. [Film ordinate data](https://github.com/the-omega-institute/trureturing-books/blob/04de747acc1348ccb08aad4183f7eea3c39d6960/books/omega-unification/films/two-quaternion-clocks/data/zeros.json)
+
+`CERT` Over all starts, prime $2$ alone hits at least $71$ rows, prime $3$ alone hits at least $70$, and using both hits at least $101$. All three bounds are attained. For prime $3$ choose $s=0$, and for the two other experiments choose $s=887/2000$. The worst-case two-clock frequency on this finite table is $101/128$.
+
+The integers can be reproduced by rational interval arithmetic. Enclose each $u$ outward on a $10^{-8}$ grid as $[l,r]$. In each row take the union of the open intervals $(r-b,l)$ for its selected primes. This is a set of starts guaranteed to hit. Count how many row sets cover each of $0,1-b$ and each interval endpoint between them, and take the minimum. Counts are constant between successive endpoints, and at an open-interval boundary the count is at most its value immediately to either side. At the given rational witness starts, count rows that could hit using the enlarged intervals $(l-b,r)$. The upper counts are also $71,70,101$.
+
+To enclose a phase, use $\log\ell=2\operatorname{atanh}z$ for $z=(\ell-1)/(\ell+1)$. Sum the first $36$ series terms with remainder bounded by $2z^{73}/[73(1-z^2)]$. For $\pi=16\arctan(1/5)-4\arctan(1/239)$, take the first $18$ alternating terms for each arctangent and bracket the remainder by the next term. Both endpoints of each phase quotient have the same integer part. Subtract it and round outward onto the grid. This computation certifies the stored decimals. A finite-height certificate for actual zeros additionally requires certified ordinate enclosures and a zero count.
+
+`ARGUED` For actual zeros, the two-prime large-height worst-start frequency is $1-(4/9)^2=65/81$. Joint equidistribution gives convergence uniformly in the start by bounding each shifted window union from above and below on a finite grid and letting the mesh shrink.
+
+<a id="mirror-orthogonal-clock-matched-band-dwell"></a>
+
+**If snapshots only resolve positions well inside the endpoint circle, how long must a clock-matched detour be visible?** `MODEL` In the [clock-matched orthogonal-arc experiment](#mirror-orthogonal-equal-proper-time-hidden-gap) put $D=2L=\pi R$ and take laboratory duration $T\ge H_*$. Require $x(0)=Rp$ and $x(T)=Rq$. Each endpoint hold is optional and may have zero duration. All waiting counts toward $T$. Select the central band extending a distance $R\eta$ on either side of the detour waypoint, with $0<\eta<\pi/2$. Its length is $d=2R\eta$. The projected radius in the band is at most $R\sin\eta$, while the direct guide has projected radius $R$. A per-snapshot position error strictly below $R(1-\sin\eta)/2$ separates every in-band reading from a direct reading.
+
+`ARGUED` Let $h$ be the detour time in the band. Its minimum lies in $d/w\le h\le Td/D$. On this interval the remaining distance $D-d$ can be covered in the remaining time. At fixed $h$, concavity gives the largest possible detour proper time as
+
+$$
+P(h)=\sqrt{h^2-d^2}+\sqrt{(T-h)^2-(D-d)^2}.
+$$
+
+Cruise at $d/h$ in the band and at $(D-d)/(T-h)$ on both exterior legs to attain this value with zero detour waiting time. The direct route may choose its own waits. The direct route has minimum proper time $Q=T-aL$, with $a=(1-\sqrt{1-w^2})/w$. The detour maximum is at most $\sqrt{T^2-D^2}$, strictly below the direct maximum. Since the direct route can attain every intermediate proper time, a match at this $h$ exists exactly when $P(h)\ge Q$. As $h$ increases from $d/w$ to $Td/D$, the in-band speed falls and the exterior speed rises to the same overall mean. Differentiating $P$ gives strict increase up to the upper endpoint, where the derivative vanishes. Thus the minimum is $d/w$ if $P(d/w)\ge Q$. Otherwise it is the unique root of $P(h)=Q$ on this interval.
+
+For example, take $w=12/13,\ T=6L,\ \eta=\pi/4$. The two distances are both $L$ and $Q=16L/3$. Write $h=3L+x$. The squares of the two radicals in $P(h)=Q$ differ by $12Lx$. Using their sum and difference to eliminate them gives the smaller root
+
+$$
+h_{\min}=L\left(3-\frac83\sqrt{\frac8{17}}\right).
+$$
+
+It strictly exceeds the speed-cap bound $13L/12$. The extra dwell time is enforced by the equality of the two proper times.
