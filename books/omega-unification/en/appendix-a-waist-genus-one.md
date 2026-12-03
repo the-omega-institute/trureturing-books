@@ -779,3 +779,15 @@ The sheet stabilizer $S_{47}$ is maximal, so the geometric transport map has no 
 ~~~sh
 python3 books/omega-unification/replay/waist-four-four-global-finiteness.py
 ~~~
+
+### No rational four-versus-four match through transport height 2048 {#ou-waist-four-four-global-height}
+
+For all four mountings at $z=11/24$, a strictly acute rational four-versus-four synchronization must have finite relative Cayley transport of height greater than $2048$. The direct and half-turn cases and the eight reflected-reversal transports already have exact exclusions. For a reduced finite transport $a/b$, the height is $\max(|a|,b)$ with $b>0$. The transformation $\tau\mapsto-1/\tau$ preserves this height. A first control from a strictly acute edge cannot be $0,1,-1$, and its reciprocal transform also avoids these values.
+
+Use the four representative phase sign systems in each mounting and both remaining phase factors, as in the finiteness proof. For every projected main factor $R$ the search covers all $5{,}102{,}343$ reduced finite transports of height at most $2048$. Its projective sieve retains a transport only when the reduced $t$ fibre has a projective root at each of 30 primes. It includes the first-angle chart point at infinity when the leading coefficient vanishes after reduction. Bihomogenization in $\tau$ likewise includes transport residues at infinity. The surviving characteristic-zero fibres are checked individually for rational roots outside $\{0,1,-1\}$, which covers both the original and the reciprocal first controls.
+
+In the order short-first negative, short-first positive, long-first negative and long-first positive, the remaining exact fibre counts across the eight factors per mounting are $2972,3887,4153,4050$. These counts include a transport once for each factor tested against it. None of these fibres contains a rational first-angle root outside $\{0,1,-1\}$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-global-height.py
+~~~

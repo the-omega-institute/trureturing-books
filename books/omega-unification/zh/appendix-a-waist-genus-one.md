@@ -781,3 +781,15 @@ python3 books/omega-unification/replay/waist-four-four-component-genus.py
 ~~~sh
 python3 books/omega-unification/replay/waist-four-four-global-finiteness.py
 ~~~
+
+### 输运高度 2048 内无有理四对四匹配 {#ou-waist-four-four-global-height}
+
+在 $z=11/24$ 的四种安置下，若严格急角的有理四对四同步存在，其有限相对 Cayley 输运的高度必大于 $2048$。直接输运、相对半转及八个反射逆行输运已有精确排除。对既约有限输运 $a/b$，以 $b>0$ 及 $\max(|a|,b)$ 定义高度。变换 $\tau\mapsto-1/\tau$ 保持这一高度。严格急角的首角控制及其倒数变换均避开 $0,1,-1$。
+
+沿用有限性证明中的每种安置四套代表相位符号及每套两个剩余相位因子。对每个投影主因子 $R$，检验全部 $5{,}102{,}343$ 个高度至 $2048$ 的既约有限输运。射影筛要求约化的 $t$ 纤维在 30 个素数处各有一个射影根。首角多项式首项系数约化为零时，保留无穷远首角。对 $\tau$ 作射影齐次化，亦纳入无穷远输运剩余类。逐一对筛后纤维求特征零中的有理根，检查 $\{0,1,-1\}$ 之外的首角，由此覆盖原首角及其倒数变换。
+
+按短弧先行负、正安置和长弧先行负、正安置的顺序，每种安置的八个因子合计分别剩余 $2972,3887,4153,4050$ 个精确纤维。同一输运在不同因子上分别计数。所有这些纤维均无 $\{0,1,-1\}$ 之外的有理首角根。
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-global-height.py
+~~~
