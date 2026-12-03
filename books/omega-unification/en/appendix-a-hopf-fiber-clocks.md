@@ -217,6 +217,80 @@ This calibration has a sharp finite tolerance. If every matrix-unit test is accu
 
 [Calibration on real spinor rays](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration).
 
+### Covering the fiber with an added rational right rotor {#ou-fiber-rational-right-rotor}
+
+`MODEL` For native words, the four phases above exhaust the actions that preserve the Hopf reading pointwise. Suppose the preparation can also right-multiply by $c=(3+4i)/5$ and $c^{-1}=(3-4i)/5$. The step count includes only the added operations. The native word rules still govern the 64 addresses.
+
+`ARGUED` Write $h_i(q)=qi\bar q$. Since $c\bar c=1$ and $ci=ic$, we have $h_i(qc)=qci\bar c\bar q=h_i(q)$. The same holds for the inverse, so every prefix of a word in the two added operations preserves the reading. In coordinates $q=z_1+jz_2$ with $z_1,z_2\in\mathbb{C}_i$, right multiplication by $c$ multiplies both complex components by $c$. Let $\theta=\arctan(4/3)$ be the angle in radians and $\xi=\theta/(2\pi)$ the angle in turns. If $\xi$ were rational, $c$ would be a root of unity. Then $c+c^{-1}=6/5$ would be a rational algebraic integer and hence an integer, a contradiction.
+
+Take consecutive continued-fraction convergents $p/n$ and $p'/m$ of $\xi$ with $n>m>0$. The errors $e=n\xi-p$ and $e'=m\xi-p'$ have opposite signs, and the determinant identity gives $n|e'|+m|e|=1$. Step through the indices $0,\ldots,n-1$ by $j\mapsto j+\operatorname{sgn}(e')m\bmod n$. Since $n,m$ are coprime, this visits all $n$ indices. The phase $j\xi\bmod 1$ advances by $|e'|$ each time, with an extra $|e|$ when the index wraps around. There are $m$ wraps and the steps sum to one turn. This gives the circular order and a largest gap of $|e'|+|e|$ turns.
+
+Set $F_N=\{c^j:|j|\le N\}$. For $N=\lfloor n/2\rfloor$, shifting the indices fits the $n$ points inside $F_N$. The midpoint of each gap is farthest from its two neighboring phases. Converted to radians, the covering radius satisfies
+
+$$
+\delta_N\le\pi(|e'|+|e|)<2\pi/n.
+$$
+
+The last inequality uses $|e'|<1/n$ and $|e|<1/n$. The convergent denominators grow without bound, so for any unit spinor $q$ the integer-power orbit $\{qc^j:j\in\mathbb{Z}\}$ is dense in $qU(1)_i$. To compute a finite cover, write $\theta$ as one eighth of a turn plus $\arctan(1/7)$. Alternating arctangent bounds and Machin's identity give $0.14758361765043327417<\xi<0.14758361765043327418$. This interval gives adjacent convergents $2043/13843$ and $6526/44219$. The half-gap formula then gives $\delta_N<9.504\times10^{-5}$ radians at $N=22109$.
+
+### Error and odd-mode signs for the paired Gaussian kernel {#ou-fiber-rational-rotor-paired-gaussian}
+
+`MODEL` In the nineteen-site zero-shift endpoint Gaussian with a common frame, take a complex gain $K$ supplied externally to the preparation. Write $s=|K|$, $D>s$, $x,y\in\mathbb{C}^2$ and $v=x^*y$. Rotating the left and right endpoints through $\alpha,\beta$ multiplies $v$ by $e^{i(\beta-\alpha)}$. The rotated kernel is
+
+$$
+\exp[-D(\|x\|^2+\|y\|^2)+2\Re(Kve^{i(\beta-\alpha)})].
+$$
+
+Relative to uniform angular probability, use the Poisson density $P_z(\gamma)=(1-|z|^2)/|e^{i\gamma}-z|^2$. Set $M=32>s$, $a=\bar K/M$ and $b=\sqrt{s/M}(1+\bar K/s)/2$, with $b=0$ when $s=0$. The right density is $(P_a(2\gamma)+P_b(\gamma))/2$. The left density uses the same formula at $\bar K$. Draw the two angles independently conditional on $K$. Average the original kernel and its endpoint exchange in the common frame with equal weights. With $x,y$ held fixed, the exchange term replaces $(K,\alpha,\beta)$ by $(\bar K,\beta,\alpha)$. Call the continuous paired kernel $G$ and the one with each angle rounded to a nearest phase of $F_N$ before rotation $G_N$. Break ties independently and uniformly so that the rounding law commutes with angle reversal.
+
+`ARGUED` Couple the kernels using the same two original draws. Rounding changes their relative angle by at most $2\delta_N$ in circular distance. The exponent is nonpositive because $D>s$ and $2|v|\le\|x\|^2+\|y\|^2$. The derivative of the rotated kernel with respect to the relative angle therefore has magnitude at most $2s|v|$. Averaging over the draws and the two orientations gives
+
+$$
+\sup_{\|x\|,\|y\|\le L}|G_N(x,y)-G(x,y)|\le 4sL^2\delta_N .
+$$
+
+The nineteen-site bound $s<26.286$ gives kernel error below $0.01$ at $L=1$, $N=22109$. The uniform bound also holds after integrating over a positive background measure of unit mass. For a reflection test $f$ supported on the unit ball and integrated against Lebesgue measure, multiply the kernel bound by $\|f\|_1^2$ to bound the quadratic-form error. The real four-dimensional unit ball has volume less than $5$, so this error is less than $0.05\|f\|_2^2$ for $f\ne0$.
+
+`MODEL` Another preparation rounds to the two adjacent orbit phases with probabilities proportional to the arc length to the opposite endpoint. For an input angle $\gamma$ in a gap, choose consecutive real lifts $\ell<\gamma<r$, shifting an endpoint by a full turn across the cut. Set $a_\gamma=\gamma-\ell$ and $b_\gamma=r-\gamma$. Choose $\ell$ with probability $b_\gamma/(a_\gamma+b_\gamma)$ and $r$ with probability $a_\gamma/(a_\gamma+b_\gamma)$, then reduce the output modulo a full turn. A grid point maps to itself. Conditional on the original angles, round the endpoints independently and call the resulting paired kernel $G_N^{\mathrm{cen}}$. For the numerical bound, the nineteen-site precision certificate supplies $D-s>0.6723$. Minimizing the full precision quadratic form over the eliminated variables passes its eigenvalue lower bound to the endpoint Schur complement because the full vector's norm bounds the endpoint norm from above. The least eigenvalue of this complement is $D-s$.
+
+`ARGUED` On the chosen lift the signed error $E_\gamma$ takes values $-a_\gamma,b_\gamma$, with conditional mean zero and conditional variance $V_\gamma=a_\gamma b_\gamma\le\delta_N^2$, since each gap is at most $2\delta_N$ long. At grid points $V_\gamma=0$. By conditional independence the relative angle error $E=E_\beta-E_\alpha$ has conditional mean zero and variance
+
+$$
+\operatorname{Var}(E\mid\alpha,\beta)=V_\alpha+V_\beta\le 2\delta_N^2.
+$$
+
+For a real $2\pi$-periodic $C^2$ function $g$ of the relative angle, the linear term in Taylor's formula has conditional mean zero. The absolute conditional averaging error is at most $\tfrac12(V_\alpha+V_\beta)\|g''\|_\infty\le\delta_N^2\|g''\|_\infty$.
+
+Set $A=\|x\|^2+\|y\|^2$ and $d=2s|v|$. In either orientation the rotated kernel is a shift or reversal of $F(t)=e^{-DA+d\cos t}$. Setting $w=d(1-\cos t)$ and differentiating gives
+
+$$
+F''(t)=d e^{-DA+d-w}\bigl[w+(w-1)\cos t\bigr].
+$$
+
+For $0\le w\le1$ the bracket lies in $[2w-1,1]$, so its magnitude is at most $1\le e^w$. For $w\ge1$ it lies in $[1,2w-1]$, and $2w-1\le1+w+w^2/2\le e^w$. Thus $\|F''\|_\infty=d e^{-DA+d}$, with equality at $t=0$. Using $d\le sA$ and averaging over the angles and both orientations gives
+
+$$
+\begin{aligned}
+|G_N^{\mathrm{cen}}(x,y)-G(x,y)|&\le \delta_N^2 d e^{-DA+d}\\
+&\le \delta_N^2 s A e^{-(D-s)A}.
+\end{aligned}
+$$
+
+For $\|x\|,\|y\|\le L$, the last expression is maximized at $A_*=\min\{2L^2,1/(D-s)\}$. It is at most $2sL^2\delta_N^2$ and at most $s\delta_N^2/[\mathrm{e}(D-s)]$. Substituting $s<26.286$, $D-s>0.6723$ and $\delta_N<9.504\times10^{-5}$ into the latter bound gives a unit-ball kernel error below $1.300\times10^{-7}$ at $N=22109$. Interval elimination tests the precision bound on 32 equidistant nodes for each clock and extends it to the full phase torus using the operator norm of the clock phase perturbation. [Nineteen-site matrix](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+`ARGUED` The continuous paired kernel gives a nonnegative quadratic form in this preparation. Write $\mu_k=\mathbb E e^{ik\beta}$ for the right angle moment. The left law reverses the right angle, so independence makes the relative angle moment $\mu_k^2$. For $s>0$, put $t=(1+\Re K/s)/2$, so $b^2=at$. Expanding the Poisson density as geometric series gives $\mu_{2j}=a^j(1+t^j)/2$ for $j\ge1$ and $\mu_{2j+1}=ba^jt^j/2$ for $j\ge0$. Thus $K^k\mu_k^2=s^k|\mu_k|^2$ for $k>0$. In the expansion of the Gaussian cross term, the coefficient of $v^m\bar v^n$ is $s^{m+n}|\mu_{m-n}|^2/(m!n!)$, with $\mu_0=1$. With the Gaussian factors included, each term is a nonnegative multiple of the Gram kernel of $x\mapsto e^{-D\|x\|^2}x^{\otimes m}\otimes\bar x^{\otimes n}$. The series converges absolutely and uniformly on bounded endpoint balls. At $K=0$ only the product of the two Gaussian factors remains.
+
+`ARGUED` At a fixed negative real gain $K=-s<0$, the exchange law $L_K=R_{\bar K}$ gives identical laws for the independent endpoint draws. If $\nu_k$ is the common law's $k$th moment, the relative angle moment is $|\nu_k|^2$. Restrict the endpoints to a circle of squared radius $u>0$ on the first complex coordinate axis. The $k$th Fourier coefficient of the paired kernel in the endpoint angle difference, for $k>0$, is
+
+$$
+(-1)^k e^{-2Du}|\nu_k|^2
+\sum_{h\ge0}\frac{(su)^{2h+k}}{h!(h+k)!}.
+$$
+
+This follows by expanding the two conjugate cross exponentials and collecting terms with power difference $k$. A nonzero odd moment gives a strictly negative quadratic form for the corresponding character on the circle. Approximate the circle test by a finite weighted sum of point masses, then replace each point mass by a smooth bump of unit integral with the original coefficient. By continuity of the kernel, a sufficiently fine sum and small bumps give a bounded, compactly supported volume test with the same strict sign.
+
+The continuous Poisson law has $b=0$ at $K=-s$, so all its odd moments vanish. For a common law supported on finite $F_N$, let $z_\ell,w_\ell$ be its $J$ support points and masses. No nonzero integer power of $c$ equals $-1$, so the $z_\ell^2$ are pairwise distinct. The first $J$ odd moments are the product of the Vandermonde matrix on $z_\ell^2$ and the vector $(w_\ell z_\ell)_\ell$. The matrix is invertible and the vector is nonzero, so some odd $k\le 2J-1\le 4N+1$ gives a strict negative sign. Angle reversal interchanges the two distances, so centered rounding commutes with reversal and leaves independent draws on $F_N$ subject to the same odd-mode obstruction. This obstruction concerns independent draws at a fixed gain under the specified exchange. Determining the sign after mixing backgrounds requires the specified integration weights.
+
 ## Recovering a relative phase through a hidden native word {#ou-fiber-hidden-native-phase}
 
 `MODEL` In the registered quaternion comparison, prepare fresh copies of $q_D=q$ and $q_B=q\exp(i\beta/2)$ with a common but unknown unit spinor $q$. Take the fixed alphabet $\beta\in\{0,\pi,+\alpha,-\alpha\}$, $0<\alpha\le\pi/2$. Before one shared hidden native gate word $G(z)=az\bar b$, choose a pure-right native tag $t$ and a candidate endpoint. The only report is the oriented vector $H_i(G(q_Dt))$ or $H_i(G(q_Bt))$ in a common output frame. For each report allow arbitrary additive Euclidean error at most $\eta$. The best uniform error threshold is $\eta<\sin(\alpha/4)$ for the signed sine or for the full relative phase pair. In this range four and five exposures, respectively, are sufficient and necessary in the worst case, even with adaptive tag selection.

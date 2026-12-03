@@ -28,7 +28,7 @@
       "mode": "100644"
     },
     ".chrono-harness/ci/github.json": {
-      "sha256": "89d6b1f9589b768dd3cc0ad26e8f4511fbf4cf8fde2ebe88cb95ddaff1076a0f",
+      "sha256": "fa98ce165cc7d5e9562027d18d64d2a27edf27903fa3224ec8ea78dcea63c172",
       "mode": "100644"
     },
     ".chrono-harness/config.json": {
@@ -192,7 +192,7 @@
       "mode": "100644"
     },
     ".github/workflows/file-checks.yml": {
-      "sha256": "c2bdb8d74cd4a44cd0b5fd8d0b5a993e52ce73ed0745da0aec3b3c98475834f9",
+      "sha256": "86f63b8f01fbb376d5dc51e51cd0ccafbe3ac89c0984d064ea3dedf0fa274d6f",
       "mode": "100644"
     },
     ".github/workflows/issue-roadmap.yml": {
@@ -760,7 +760,7 @@
       "mode": "100644"
     },
     "tools/ci/harness_check.py": {
-      "sha256": "7e95a9fe05ad8c3e0ed824afa91c3d3f707b6e5708c8545ef72da903cc8cb68b",
+      "sha256": "a313f78a6c742d3f0228479d6f8b05dd04a170d088c0befb1b2f096827765fcd",
       "mode": "100644"
     },
     "tools/ci/harness_release.py": {
