@@ -1393,6 +1393,19 @@
       "line": 124,
       "signature": "theorem elliptic_hyperbolic_reflection_trichotomy (delta gamma : ℝ) : (Matrix.trace (hyperbolicGenerator delta) = 0 ∧ Matrix.det (hyperbolicGenerator delta) = -(delta ^ 2) ∧ hyperbolicGenerator delta * hyperbolicGenerator delta = !![delta ^ 2, 0; 0, delta ^ 2]) ∧ (Matrix.trace neutralGenerator = 0 ∧ Matrix.det neutralGenerator = 0 ∧ neutralGenerator * neutralGenerator = 0) ∧ (Matrix.trace (ellipticGenerator gamma) = 0 ∧ Matrix.det (ellipticGenerator gamma) = gamma ^ 2 ∧ ellipticGenerator gamma * ellipticGenerator gamma = !![-(gamma ^ 2), 0; 0, -(gamma ^ 2)])"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualMultiplicityMoments.actual_multiplicity_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:95536b1c04754c67141a264a1b09ab85a2de70412033be9aca515b04c700e355",
+      "line": 295,
+      "signature": "theorem actual_multiplicity_moment (a : ℝ≥0) (q : ℕ) (hq : 1 ≤ q) : Summable (fun k : ℕ => (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im) ∧ HasSum (fun j : ℕ => (j + 1 : ℝ) ^ q * actualMultiplicityWeight a j) (∑' k : ℕ, (zetaZeroData.multiplicity k : ℝ) ^ q * cauchyPDFReal 0 a (zetaZeroData.zero k).im)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_boundary_energy",
@@ -1718,6 +1731,19 @@
       "statement_id": "sha256:5e4923dd1247f9b3cc9adfe3f884f74b72a58e0f6a7b70d348dabba7f743cfdf",
       "line": 117,
       "signature": "theorem singular_first_depth_iff {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) : let D (t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVariableTailThreshold.fixed_last_depth_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:27ce47ad5dee5e7a90f06e7820ea24b25b759b9603aac17b13bf4e8d42902bab",
+      "line": 236,
+      "signature": "theorem fixed_last_depth_classification {b : ℝ} (hb : b ∈ Ioc (0 : ℝ) 1) : let D (a t : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14702,6 +14728,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.fixed_schedule_stability": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.fixed_schedule_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "line": 238,
+      "signature": "theorem fixed_schedule_stability {p q : Fin 64 → ℝ} {x y μ η : ℝ} (hμ : 0 < μ) (hp : μ ≤ p 63) (hq : ∀ c, 0 ≤ q c) (hq1 : ∑ c, q c = 1) (hx : |x| ≤ offsetBound) (hy : |y| ≤ offsetBound) (hm : margins *ᵥ p = margins *ᵥ q) (hmain : ∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ η) (hextra : |mean p x extraCommand - mean q y extraCommand| ≤ η) : |x - y| ≤ 80 * η / μ ∧ ‖p - q‖ ≤ 620000 * (η + 160 * η / μ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability.small_top_mass_delay_ambiguity": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelayStability.small_top_mass_delay_ambiguity",
+      "kind": "theorem",
+      "statement_id": "sha256:f1a9744cb1d8cd10209657f4d71345c30e66f4eeb935678b1832f15b9b6c0e55",
+      "line": 433,
+      "signature": "theorem small_top_mass_delay_ambiguity : ∃ x y : ℝ, |x| ≤ offsetBound ∧ |y| ≤ offsetBound ∧ x ≠ y ∧ ∀ μ : ℝ, 0 < μ → μ ≤ 1 / 64 → ∃ p q : Fin 64 → ℝ, (∀ c, 0 < p c ∧ 0 < q c) ∧ (∑ c, p c) = 1 ∧ (∑ c, q c) = 1 ∧ margins *ᵥ p = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ margins *ᵥ q = margins *ᵥ (fun _ => (1 / 64 : ℝ)) ∧ p 63 = μ ∧ q 63 = μ ∧ (∀ i, |mean p x (mainCommand i) - mean q y (mainCommand i)| ≤ 128 * μ * |x - y|) ∧ |mean p x extraCommand - mean q y extraCommand| ≤ 128 * μ * |x - y|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
       "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockObservation.adaptive_readings_not_injective",
@@ -24865,6 +24917,14 @@
       "statement_id": "sha256:4a67af8bed068782c7112f9edf5eeb58010845563dde02230773a842bc9548a1",
       "line": 327,
       "signature": "theorem rational_endpoint_rank_le_three (L R : Matrix Bool Bool ℂ) : (∃ S : Matrix (Bool × Bool) (Bool × Bool) ℂ, S.PosSemidef ∧ partialTraceRight S = L ∧ partialTraceLeft S = R ∧ S.rank ≤ 3 ∧ ∀ i j, RationalEntry (S i j)) ↔ L.PosSemidef ∧ R.PosSemidef ∧ L.trace = R.trace ∧ (∀ i j, RationalEntry (L i j)) ∧ ∀ i j, RationalEntry (R i j)"
+    },
+    "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint.four_rational_squares": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.RationalQubitMixedEndpoint.four_rational_squares",
+      "kind": "theorem",
+      "statement_id": "sha256:c5c127040849bde61747012d1bc12b64d20c1fcf6596d1d4578cf2ec81610905",
+      "line": 30,
+      "signature": "theorem four_rational_squares (q : ℚ) (hq : 0 ≤ q) : ∃ p r s t : ℚ, p ^ 2 + r ^ 2 + s ^ 2 + t ^ 2 = q"
     },
     "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint.rational_rank_two_of_maximally_mixed_endpoint": {
       "module": "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint",

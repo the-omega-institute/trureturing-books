@@ -172,5 +172,6 @@
     - [I.2.2 Comparison-Family First Exit and Conditional Hybrid Hecke Bounds](appendix-b-hecke-hybrid-and-exit.md)
   - [I.3 CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
   - [I.4 CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md)
+    - [I.4.1 A Complete Mixed Lower Bound for Five Sectors](appendix-b-cm-five-sector.md)
   - [I.5 CM Cell Schur Certificates and Inverse Bounds](appendix-b-cm-schur-inverses.md)
   - [I.6 CM Multilevel Elimination and Signed Gamma Comparison](appendix-b-cm-multilevel-schur.md)
