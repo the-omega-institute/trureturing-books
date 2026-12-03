@@ -96,6 +96,28 @@ $$
 
 `ARGUED` 精确可辨性仍可成立。三个不同素数的两个基准复相位已在实纵标上单射：若两个纵标给出相同读数，它们的差同时使 $4\log(p_1/p_0)$ 与 $4\log(p_2/p_0)$ 成为整圈；非零差会使这两个对数之比为有理数，与不同素数的唯一分解矛盾。因此有限个不同正纵标的目录可以有正的最小分离度，但在所有实际纵标上，即使只比较任意高度尾部且相隔超过 $L$ 的对，下确界仍为零。这限制的是指定有限菜单的全域抗噪能力，不是下文使用全谱平均来比较有限时间记录的识别结论，也没有给出原始喉部概率的误差界。
 
+### 变换后的相邻弧读数能确定它们在柱中的位置吗？ {#ou-projective-arc-column-coordinate}
+
+`MODEL` 取沿轴每步前进一个节距的直柱。记 $d>0$ 为柱到根点的横向距离与节距之比。在无量纲高度 $u\ge0$，相邻射线在所张平面内可用 $(d,u),(d,u+1)$ 表示。夹角 $\theta^d(u)$ 的余切为 $C_d(u)=(u(u+1)+d^2)/d$。实际八分区角柱 $(1,1,n)$ 对应 $d=\sqrt2$。设同一个未知的 $\mathrm{PGL}_2(\mathbb R)$ 元素作用于每次余切观测，仪器记录所得射影点。该模型允许出现无穷远读数，也允许两种射影走向。[八分区登记几何](https://github.com/the-omega-institute/trureturing-experiments/blob/afd4dc75fc86b54d9e177b9765ab32eb5d2a997b/experiments/ch39-omega-research/replay/native-axis-order/chair-contact-shells.md)
+
+`ARGUED` 对四个连续读数取交比 $R(a,b,c,d)=[c,a][d,b]/([c,b][d,a])$，其中方括号表示齐次行列式。其值为
+$$
+r(u)=\frac43-\frac1{3(u+2)^2}.
+$$
+它严格递增，可以确定最低起点 $u$。四个读数逆序时交比相同，利用射影群在三个有序异点上的传递性，两个走向都能产生同一条记录。三个读数容许任一可行起点。若有五个连续读数，分别取前四个和后四个的交比。交比对 $(r(u),r(u+1))$ 与 $(r(u+1),r(u))$ 的顺序区分了走向。对于整数起点 $0\le n\le N$，计算两个不变量之后的统一加性误差阈值为最近码对间距的一半，
+$$
+\frac{2N+5}{6(N+2)^2(N+3)^2}.
+$$
+准确解码要求误差严格小于该阈值。取正壳编号时，向前首弧的权重为 $\Lambda(n)$，逆向首弧为 $\Lambda(n+4)$。两个严格 OmegaMath 根经过 166 条声明、以零公理核验了清除分母的交比公式及恒定的叉积模平方。[位置登记、歧义与误差模型](https://github.com/the-omega-institute/trureturing-experiments/blob/cfa27d6fce02506ababb20e0449323d2ea1089c9/experiments/ch39-omega-research/replay/native-axis-order/chair-projective-arcs.md)
+
+`ARGUED` 对任意两个半径 $d,e>0$，整个射影读数都可以相同，因为 $C_e=(d/e)C_d+(e^2-d^2)/e$。在已知正高度 $u$ 增测一个经过度量校准的余切，可行半径为 $d$ 与 $u(u+1)/d$。在 $u=2$ 时，半径二和三都给出余切五。在 $u=3$ 时，它们分别给出八和七。一般地，置 $a(u)=u(u+1)$，半径由 $d=(a(v)-a(u))/(C_d(v)-C_d(u))$ 给出，其中 $u,v$ 是两个不同的非负登记高度。两个整数严格根经过 192 条声明、以零公理核验了单读数的两种可能及两个不同乘积下的唯一性。[度量纤维与严格重放](https://github.com/the-omega-institute/trureturing-experiments/blob/90770dd66631fdb1f2a475ff0897f97b96dc7208/experiments/ch39-omega-research/replay/native-axis-order/chair-transverse-radius.md)
+
+为在素数钟上比较相应的几何变化，对每条正半径柱赋同样的 $n\equiv1\bmod8$ 标记，对标记壳的质量 $\Lambda(n)\theta^d(n)/d$ 在 $n>x$ 上求和，记为 $P_d(x)$。参考半径的标记由 Chair44 原生标签 21 给出。对积分 $\theta^d(n)/d=\int_n^{n+1}(t^2+d^2)^{-1}\,dt$，减去半径为 $e$ 的版本得到 $(e^2-d^2)n^{-4}+O_{d,e}(n^{-5})$。由固定等差数列的素数定理，
+$$
+P_d(x)-P_e(x)=\frac{e^2-d^2}{12x^3}+o_{d,e}(x^{-3}).
+$$
+每条尾和都有主项 $1/(4x)$。尺度 $x^{-3/2}\log^2(2x)$ 上的任一单侧界仍给出参考柱上的模八 Dirichlet 临界线判据。三阶差可以测量射影读数留作自由变量的几何参数。[算术比较](https://github.com/the-omega-institute/trureturing-experiments/blob/90770dd66631fdb1f2a475ff0897f97b96dc7208/experiments/ch39-omega-research/replay/native-axis-order/chair-transverse-radius.md) · [原生标签与 Dirichlet 判据](https://github.com/the-omega-institute/trureturing-experiments/blob/b1927cf4950bb3652204d45cecdfdd9ddb225e4e/experiments/ch39-omega-research/replay/native-axis-order/chair-column-characters.md) · [研究协作](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362754846)
+
 ### 谱时钟能从中途的时间标记恢复什么？ {#periodic-ou-finite-timed-markers}
 
 `MODEL` 让两条路线共用时间原点和钟速。在经过时刻 $t_j$ 时，仪器把已知复振幅 $c_j$ 计入记录。先合并同一时刻的振幅，得到有限测度 $\mu=\sum_j c_j\delta_{t_j}$。一次比较中，两条路线共用从中心泊松配备抽取的同一个有符号零点纵坐标 $\Gamma$，每个纵坐标都有正概率。具有稳定相位参考的仪器读出 $A_\mu(\Gamma)=\sum_j c_j e^{i\Gamma t_j}$，强度仪器读出 $|A_\mu(\Gamma)|^2$。两种仪器都先在共用的纵坐标上比较两条路线的读数，再对差的模平方取均值。下面所用的直达与折线路径见[直角接缝的相位输运](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport)。
