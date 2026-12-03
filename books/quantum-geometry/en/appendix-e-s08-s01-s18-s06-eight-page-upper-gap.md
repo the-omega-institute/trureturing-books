@@ -84,14 +84,14 @@ These bounds concern the same pair and the same smaller slack order $a$. Togethe
 
 Put the actual oriented unit reference axes $I_i$ of the three early pages in the rows of $S(\tau)$. For a unit turn direction $t$, the entries of $St$ are the three projections along that same direction. The smallest singular value $\sigma=\min_{\|t\|=1}\|St\|$ measures how small those projections can be made simultaneously. In a minimizing direction each projection has absolute value at most $\sigma$, so the linear terms of all three pinned branches can be controlled together.
 
-Consider any convergent semialgebraic arc of physical eight-page books of defect exactly $e$. Set $\tau=\cos e-\cos e_b\downarrow0$ and $u=\cos r(e)$, and suppose the height gap satisfies $G\sim g\tau^p$ with $g>0$. Assume $11/3<p\le4$, using the general upper bound for the second inequality. Write
+Consider any convergent semialgebraic arc of physical eight-page books of defect exactly $e$. Set $\tau=\cos e-\cos e_b\downarrow0$ and $u=\cos r(e)$, and suppose the height gap satisfies $G\sim g\tau^p$ with $g>0$. Assume $11/3\le p\le4$, using the general upper bound for the second inequality. Write
 
 $$
  q=p-2,\qquad r_0=p-1=q+1,\qquad
  \varepsilon=4-p=2-q,\qquad b=\frac{p-3}{2}=\frac{q-1}{2}.
 $$
 
-The strict inequality $p>11/3$ gives $\varepsilon<b$, and $\varepsilon\ge0$. By the three–three–two classification, the three early pages $\mathcal A$ have slack orders $q\le a_i\le2$, the three middle pages $\mathcal D$ have orders $r_0\le a_i<p$, and the two terminal pages $\mathcal T$ have slacks $O(G)$. Here $a_i=\operatorname{ord}_\tau s_i$ for $s_i=F_i(1)-u$, with order $+\infty$ for a slack that vanishes identically. All eight limits are critical and their oriented axes positively span three-space. A generic unit window immediately to the right of $2$ shows that at least two middle orders are at most $3$. The limiting middle axes have no common positive open hemisphere and have rank at most two. The terminal axes have opposite limits on the line $L$. If the middle axes have rank two, their plane contains $L$ by window transfer. At rank one their line and $L$ span at most two dimensions. The five-axis obstruction used in the classification excludes five critical pages on one limiting line, so the middle axes and $L$ together span a plane $P$.
+Here $0\le\varepsilon\le b$, with $\varepsilon=b$ exactly at $p=11/3$. By the three–three–two classification, the three early pages $\mathcal A$ have slack orders $q\le a_i\le2$, the three middle pages $\mathcal D$ have orders $r_0\le a_i<p$, and the two terminal pages $\mathcal T$ have slacks $O(G)$. Here $a_i=\operatorname{ord}_\tau s_i$ for $s_i=F_i(1)-u$, with order $+\infty$ for a slack that vanishes identically. All eight limits are critical and their oriented axes positively span three-space. A generic unit window immediately to the right of $2$ shows that at least two middle orders are at most $3$. The limiting middle axes have no common positive open hemisphere and have rank at most two. The terminal axes have opposite limits on the line $L$. If the middle axes have rank two, their plane contains $L$ by window transfer. At rank one their line and $L$ span at most two dimensions. The five-axis obstruction used in the classification excludes five critical pages on one limiting line, so the middle axes and $L$ together span a plane $P$.
 
 For a unit imaginary quaternion $t$ and angle $v>0$, the one physical endpoint shared by every page is $W=\exp(vt)$. Each page can fit its private vertices independently, with optimal height $F_i(W)$, and the shared edge has height $\operatorname{Re}W=\cos v$. Thus
 
@@ -113,25 +113,19 @@ The first uses a branch attaining the actual pinned optimum and has bounded sign
 
 ## How the smallest singular value protects the early slacks
 
-We first show $\sigma=O(\tau^b)$. This holds if $\sigma$ vanishes identically. Otherwise $\sigma>0$ on a shorter arc and has order $d=\operatorname{ord}_\tau\sigma\ge0$. Suppose $d<b$ and set
+If $S$ is singular throughout a sufficiently short arc, then $\sigma=0$. Otherwise shorten the arc so that $S$ is invertible, and define
 
 $$
- z=\frac{S^{-1}\mathbf 1}{\|S^{-1}\mathbf 1\|},
- \qquad \mathbf 1=(1,1,1)^{\mathsf T},
- \qquad m=\frac1{\|S^{-1}\mathbf 1\|}\ge\frac{\sigma}{\sqrt3}.
+ z=\frac{S^{-1}\mathbf 1}{\|S^{-1}\mathbf 1\|},\qquad
+ \mathbf 1=(1,1,1)^{\mathsf T},\qquad
+ m=\frac1{\|S^{-1}\mathbf 1\|}\ge\frac{\sigma}{\sqrt3}.
 $$
 
-At $z$ the three early projections are exactly equal to $m>0$. In the disk on the unit sphere with center $z$ and chordal radius $\sigma/10$, each projection changes by at most $\sigma/10$. All three therefore stay positive and between fixed positive multiples of $m$.
+The three projections at $z$ equal $m>0$. In the spherical disk of chordal radius $m/10$ about $z$, each remains between $9m/10$ and $11m/10$. By strip avoidance, choose a direction in this disk with all five later absolute projections at least $c_0m$ for a fixed $c_0>0$.
 
-The disk also contains a direction that avoids the five middle and terminal equatorial strips. In a disk of chordal radius $\rho\le1/10$, the strip $|I\cdot t|<\eta\rho$ for a unit axis $I$ has area $O(\eta\rho^2)$, uniformly in the axis and the center. If the strip meets the disk, the projection on $I$ is near zero at the center and its tangential gradient is bounded away from zero. In local coordinates along the gradient the strip has width $O(\eta\rho)$ and transverse length $O(\rho)$. The disk has area at least a fixed positive multiple of $\rho^2$. A sufficiently small fixed $\eta>0$ leaves room outside all five strips, including when some coincide. Here $\sigma\le1$, since the three squared singular values sum to the squared norms of the three unit rows, which sum to $3$. Choose $t(\tau)$ semialgebraically in the disk with all five absolute projections at least $c_0\sigma$ for some fixed $c_0>0$. This choice is independent of the angle exponent.
+Suppose $d=\operatorname{ord}_\tau m<b$. Choose $1+d<x<q-d$ with $x+d\ne a_i$ for every early page, and set $v=\tau^x$. Since $1+x+d<\min(2x,r_0)$, the five later weak gains dominate their slacks, the quadratic errors and $G$. An early page with $x+d<a_i$ gains strongly at order $\tau^{x+d}$, with $x+d<2x<p$. An early page with $x+d>a_i$ retains its slack by the pinned Taylor bound, since $2x>2\ge a_i$ and $a_i<p$. The common endpoint gives a contradiction, so $m=O(\tau^b)$ and $\sigma=O(\tau^b)$.
 
-Take rational $1+d<x<q-d$, avoiding the finitely many equalities $x+\operatorname{ord}_\tau m=a_i$ for early pages, and put $v=\tau^x$. The interval is nonempty because $2d<2b=q-1$. For the middle and terminal pages the weak gain is at least a positive multiple of $\tau^{1+x+d}$, and
-
-$$
- 1+x+d<2x,\qquad 1+x+d<r_0<p.
-$$
-
-It therefore dominates $v^2$, their slacks and $G$. On an early page, $\operatorname{ord}_\tau m\le d<x$, so $x+\operatorname{ord}_\tau m<2x<2q\le p$. If $s_i=o(vm)$, the positive projection yields a strong gain of order $vm$ that dominates $s_i,v^2,G$. If $vm=o(s_i)$, the pinned branch has signed loss $o(s_i)$, and its errors are $o(s_i)$ because $2x>2\ge a_i$. The retained slack dominates $G$ because $a_i\le2<p$. Excluding equality of orders makes the two comparisons exhaustive. This gives a common improving endpoint and proves $\sigma=O(\tau^b)$.
+For the strict upper bound, now assume $p>11/3$, so that $\varepsilon<b$.
 
 Choose a unit right singular vector $n(\tau)$ semialgebraically by minimizing $\|Sn\|$ on the unit sphere. The choice is available even if the minimum is attained on a space of dimension greater than one. Each early page has $|I_i\cdot n|\le\sigma$. On a shorter arc $n$ has a limit $n_*$ orthogonal to all limiting early axes. If $n_*$ were perpendicular to $P$, all eight limiting axes would lie in $n_*^\perp$, contradicting positive spanning in three-space. Thus $n_*^\perp\cap P$ is a line.
 
@@ -204,4 +198,114 @@ $$
  c\delta^{11/3}\le r(e)-M_8(e)\le C\delta^3 .
 $$
 
-The existence of a physical arc of exponent $11/3$, or of any physical arc of exponent strictly above $3$, remains open. [Exact-defect optimization and the eight-page cubic construction](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+## What would equality at $11/3$ require?
+
+**Manual derivation.** Suppose a convergent semialgebraic arc of physical eight-page books of defect exactly $e$ satisfies $G\sim g\tau^{11/3}$ with $g>0$. The optimizing arc above would satisfy this hypothesis if $p_8=11/3$. In the three–three–two classification, $q=5/3$, $r_0=8/3$ and $b=1/3$. Put $w_i=\tau^2/s_i$ for $i\in A$ and $S_w=\operatorname{diag}(w_i)S$. Equality requires
+
+$$
+ a_i=\frac83\quad(i\in D),\qquad
+ a_i=2\quad(i\in A),\qquad
+ \sigma_{\min}(S),\ \sigma_{\min}(S_w)=\Theta(\tau^{1/3}).
+$$
+
+The limiting oriented axes in each triple form a strictly positive rank-two circuit. In each triple, every pair is independent and the three axes have a linear relation with all coefficients positive. For sufficiently small $\tau$, the strong branch is the unique pinned maximizer on every early page, and the reference angle parameter on every middle page satisfies $U_i\cdot V_i+u=\Theta(\tau)$.
+
+The positive-disk estimate above gives $m=O(\tau^b)$ on every invertible arc and $\sigma_{\min}(S)=O(\tau^b)$ in either case.
+
+Write $\sigma_w=\sigma_{\min}(S_w)$ and let $d_w=\operatorname{ord}_\tau\sigma_w$, with $d_w=+\infty$ if $\sigma_w$ vanishes identically. Suppose $d_w>b$, and choose a minimizing unit direction $n$ semialgebraically. On a shorter arc it has a limit $n_*$. The early projections satisfy $|I_i\cdot n|\le \sigma_w/w_i=o(1)$ since $a_i\ge q$. Thus $n_*$ is perpendicular to the limiting early axes and has a nonzero projection onto $P$ by three-dimensional positive spanning. Let $\lambda$ be a unit vector spanning $L$. Choose
+
+$$
+ b<k<\min(d_w,1/2),\qquad \max(2-k,1+k)<x<q.
+$$
+
+At $v=\tau^x$, the early linear losses within $O(\tau^k)$ of either sign of $n$ are $O(v\sigma_w/w_i+v\tau^k)=o(s_i)$. When $\sigma_w=0$ the first term vanishes. Otherwise the first term divided by $s_i$ is $O(\tau^{x+d_w-2})$. The Taylor errors are also $o(s_i)$. The two terminal-projection tests above apply. If the limiting projection vanishes, the finite-angle exclusions allow at most one middle page on $L$. Give it a favorable direction and avoid both terminal strips. If the limiting projection is nonzero, (1) bounds the two middle projection orders outside the page chosen for a strong gain by $\min(a_i-r_0,b)$. The comparisons in both tests are strict with $k>b$, giving another common improving endpoint. Since $w_i=O(1)$, $\sigma_{\min}(S_w)\le O(1)\sigma_{\min}(S)$. The semialgebraic orders and these bounds give the stated $\Theta(\tau^b)$ estimates for both singular values and for $m$.
+
+Write $B_i=|I_j\times I_\ell|$ for the other two early rows and $B=\max_{i\in A}B_i$. Column $i$ of $S^{-1}$ has length $B_i/|\det S|$, and the corresponding column of $S_w^{-1}$ divides this length by $w_i$. Comparing the two inverse norms gives $B_i=O(w_iB)$. The triangle inequality for $|I_j\times I_\ell|=\|I_j I_j^{\mathsf T}-I_\ell I_\ell^{\mathsf T}\|_{\mathrm{op}}$ makes at least two $B_i$ comparable to $B$. Their weights are bounded below, so at most one early slack can have order less than $2$. If $a_i<2$, then $w_i\to0$ and the other two limiting early axes are collinear.
+
+Some middle page $C$ of order $r_0$ must satisfy $|I_C\cdot z|=O(\tau^b)$. Otherwise, in the positive disk of radius $\sigma_{\min}(S)/10$ about $z$, every middle page of order $r_0$ retains a projection of order less than $b$. Strip avoidance gives all other later pages absolute projections at least a constant times $\tau^b$. Taking $x$ just above $1+b$ makes the weak gains dominate the respective slacks and errors, while the early pages clear by the positive-disk test. Since $Sz=m\mathbf1$, the limit $z_*$ is perpendicular to the limiting early axes. Its projection onto $P$ is nonzero because all eight limiting axes span three-space. If $z_*$ is perpendicular to $L$, the zero-projection line in $P$ is $L$, and the finite-angle exclusions allow at most one middle page there. If $z_*$ has a nonzero projection onto $L$, the common-endpoint test proving (1) also applies to $z$, since it protects the early pages by the Lipschitz bound alone. Pairing $C$ with either other middle page forces that page's projection to have order zero. Thus $C$ is the unique middle page with $I_C^*\cdot z_*=0$.
+
+In fact $-I_C\cdot z=\Theta(\tau^b)$. If $I_C\cdot z\ge-\sigma_{\min}(S)/40$ along a sequence tending to zero, shift the center by $(\sigma_{\min}(S)/20)I_C$, normalize, and use a disk of radius $\sigma_{\min}(S)/100$. Early projections stay positive and $C$ gets a positive projection of order $\tau^b$. Avoid the terminal strips and take $x$ just above $1+b$. A strong gain on $C$ and weak gains on the other later pages again give a common improving endpoint. A second test rules out a middle slack order above $r_0$. If one exists, take $x$ just above $q$. Both signs of $z$ and their $O(\tau^b)$ neighborhoods protect the early slacks because $x+b>2$. Sign $z$ for the sole possible other middle page of order $r_0$, then tilt toward $I_C$ to give $C$ a positive projection of order $\tau^b$. Use strong gains on the order-$r_0$ pages and weak gains on the higher-order middle pages. After avoiding the two terminal strips, the terminal weak exponent $1+x+b$ is below $2x$ and $p$. This common endpoint would improve the book, so all three middle orders equal $8/3$.
+
+To determine the limiting middle axes, choose any middle pair $i,j$. In the common displacement $X=vt$, use the ellipsoid $X^{\mathsf T}Q_{ij}X\le\eta^2$, where
+
+$$
+ Q_{ij}=\tau^{-4}\mathrm{Id}+\frac{I_i I_i^{\mathsf T}}{s_i^2}+\frac{I_j I_j^{\mathsf T}}{s_j^2}.
+$$
+
+For small fixed $\eta>0$, the ellipsoid protects the selected pair and the early slacks. Choose the sign of $X$ for the selected linear term on the third middle page. In the ball obtained by rescaling the ellipsoid, avoiding two strips gives both terminal projections a fixed fraction of their respective ellipsoid supports. For this fixed middle pair, $\min_{T\in\mathcal T}h_T\le K_0 G/\tau$ for some fixed $K_0$ and all sufficiently small $\tau$, where $h_T=(I_T^{\mathsf T}Q_{ij}^{-1}I_T)^{1/2}$. Indeed, if both supports exceeded $K_0G/\tau$, strip avoidance would give simultaneous terminal weak gains above $G$ for large enough $K_0$, since $s_T=O(G)$ and $v^2=O(\tau^4)=o(G)$. By semialgebraicity one fixed terminal realizes the minimum on a sufficiently short arc, so its support is $O(\tau^{8/3})$. Its square $h_T^2$ is the minimum of $s_i^2c_i^2+s_j^2c_j^2+\tau^4\|E\|^2$ over $I_T=c_iI_i+c_jI_j+E$. Since $s_i,s_j=\Theta(\tau^{8/3})$, this gives
+
+$$
+ I_T=c_iI_i+c_jI_j+E,\qquad
+ |c_i|+|c_j|=O(1),\qquad \|E\|=O(\tau^{2/3}).
+$$
+
+The terminal may depend on the pair. If the pair has collinear limits, the bounded coefficients force their line to be $L$. Equally oriented axes would give the middle triple an open positive hemisphere or put five critical pages on $L$. Opposite axes would give two opposite pairs on $L$ with slacks $o(\tau^2)$. The earlier exclusions rule out these cases. The limiting middle axes are therefore pairwise independent. They lie in $P$ and have no common positive open hemisphere, so they form a strictly positive rank-two circuit. [Finite-angle trial for two collinear opposite pairs](appendix-e-s08-s01-s18-s03-quartic-obstruction.md#sec-appe-round-k4-quartic-obstruction)
+
+The same middle page $C$ constrains the early triple. Put $\nu=\tau^{1/3}$, so $m/\nu\to m_0>0$ and $-I_C\cdot z/\nu\to c_0>0$. The other two middle pages have nonzero projections of opposite signs on $z_*$ by the positive relation among the middle axes. Let $H_i^{\mathrm w}(W)$ be the actual weak branch height and $\gamma_i^{\mathrm w}$ its reference derivative coefficient along $I_i$. Write $d_i=U_i\cdot V_i$ and set $H=\sin(e/2)$, $K=\cos(e/2)$, $j=u/K$, and $h=\sqrt{1-j^2}$. The reference derivative formula and face constraints give
+
+$$
+ \gamma_i^{\mathrm w}
+ =-\frac{H(d_i+u)}{(4+K/j)(hE_i+jD_i)},\qquad
+ d_i+u\ge c\tau-C\sqrt{s_i},
+$$
+
+where $D_i=\sqrt{(1-d_i)/2}$ and $E_i=\sqrt{(1+d_i)/2}$. The factor multiplying $-(d_i+u)$ is bounded above and below by positive constants. Thus $\gamma_i^{\mathrm w}\to0$ on every critical page. Put $b_i=H_i^{\mathrm w}(1)-u$. The signed pin bound gives $|b_i|=O(s_i)$, and the actual derivative differs from the reference derivative by $O(\sqrt{s_i})$. Hence
+
+$$
+ H_i^{\mathrm w}(\exp(vt))-u
+ =b_i+v\gamma_i^{\mathrm w}(I_i\cdot t)+O(v\sqrt{s_i}+v^2).
+$$
+
+The remainder is uniform over all unit directions $t$. [Reference derivatives and actual branches](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent) · [The signed pin bound](appendix-e-s08-s01-s18-s04-signed-pin.md#sec-appe-round-k4-signed-pin)
+
+Select a pinned maximizing branch semialgebraically on each early page, allowing either choice at a tie. Let $\mathcal K$ be the closed convex cone generated by the limiting oriented axes of early pages of order $2$ whose selected branch is strong. Suppose $-I_C^*\notin\mathcal K$. Cone separation gives a fixed vector $\xi$ with $I_i^*\cdot\xi\ge0$ on every generator and $I_C^*\cdot\xi>0$. For a sufficiently large fixed $R$, normalize $z+R\nu\xi$ to obtain the disk center. At this center the actual early projections divided by $\nu$ tend to $m_0+R I_i^*\cdot\xi$, and the corresponding limit for $C$ is $-c_0+R I_C^*\cdot\xi$. In a disk of radius $\eta\nu$ for sufficiently small fixed $\eta>0$, the early pages generating the cone and page $C$ have positive projections bounded below by a constant times $\nu$. All early absolute projections are $O(\nu)$. Avoiding two terminal equatorial strips in the same disk gives both actual terminal absolute projections at least $c'\nu$.
+
+Take $v=\tau^x$ with $4/3<x<5/3$ sufficiently close to $5/3$. For each early page with $a_i<2$, take $x+1/3>a_i$, so a linear loss $O(v\nu)$ on its selected branch is $o(s_i)$. For each order-$2$ early page with a selected weak branch, $\gamma_i^{\mathrm w}$ either vanishes identically or has positive Puiseux order, so $x$ can also ensure $v\nu|\gamma_i^{\mathrm w}|=o(s_i)$. The Taylor errors are $o(s_i)$ for both sets of pages. The remaining early pages and $C$ gain strongly at exponent $x+1/3<2$. The other two middle pages gain weakly at exponent $1+x<\min(8/3,2x)$, and both terminal pages gain weakly at exponent $1+x+1/3<\min(11/3,2x)$. All eight pages would clear $u+G$ at the same $W=\exp(vt)$. The shared cosine tends to $1>u_b$ and clears the target too, contradicting the optimal height. Thus $-I_C^*\in\mathcal K$.
+
+If the early limits had rank one, their line would then lie in $P$, putting all eight axes in $P$. Hence the early limits have rank two. If one early order were less than $2$, the cofactor bound would make the two order-$2$ limiting axes collinear, and the cone inclusion would put their line in $P$. At most one early ray would have nonzero image in $\mathbb R^3/P$. A single ray cannot positively span this one-dimensional quotient, whereas the eight limiting axes positively span three-space. All three early orders therefore equal $2$.
+
+Now suppose $I_C^*\notin\mathcal K$. Separate with a vector $\xi$ that is again nonnegative on the generators and satisfies $I_C^*\cdot\xi<0$. Normalize $z+R\nu\xi$ as before. For all sufficiently large $R$, the constants $m_0+R I_i^*\cdot\xi$ have absolute values at least $m_0/2$, and those on the generators are positive. Fix $0<\eta<m_0/8$. For each sufficiently large fixed $R$ and sufficiently small $\tau$, the disk of radius $\eta\nu$ preserves these signs and margins of order $\nu$. It also gives $I_C\cdot t\le-cR\nu$ with $c>0$ independent of $R$. The strip argument gives both terminal absolute projections at least $c'\nu$ with $c'$ independent of the disk center and $R$.
+
+Set $v=\alpha\tau^{4/3}$. First fix $\alpha>0$ small enough that the two terminal weak gains, bounded below by a constant times $\alpha\tau^{8/3}$ before errors, dominate the quadratic error $O(\alpha^2\tau^{8/3})$. Their slacks are $O(G)=o(\tau^{8/3})$. Each positively projected early page clears the target by a strong gain at order $5/3$. A negatively projected early page has a selected weak branch. Since $\sqrt{s_i}=\Theta(\tau)$ there, the face bound gives $\gamma_i^{\mathrm w}\le C\tau$. The possible linear loss is at most $O_R(v\tau\nu)$, and the Taylor error $O(v\sqrt{s_i}+v^2)$ still leaves total loss $o(s_i)$. Both transverse middle weak gains have order $7/3$ and dominate their slacks and quadratic errors.
+
+On $C$, $\sqrt{s_C}=\Theta(\tau^{4/3})=o(\tau)$, so $\gamma_C^{\mathrm w}\le-c_1\tau$. The actual weak branch exceeds $u$ by at least
+
+$$
+ \big(c_2R\alpha-C_0-C_1\alpha-C_2\alpha^2\big)\tau^{8/3},
+$$
+
+where the constants are independent of $R$. The three subtracted terms bound the pinned offset, the derivative difference from the reference branch, and the quadratic remainder. With $\alpha$ fixed, choose a sufficiently large fixed $R$ and then take $\tau$ small. All eight pages would clear the target at one endpoint. Thus $I_C^*\in\mathcal K$.
+
+If two limiting early axes had the same orientation, the independent third axis would give the three a common positive open hemisphere, excluded by the scale window. If two were opposite, their line would be the only line contained in the cone of all three early axes. It would contain $I_C^*$ and thus lie in $P$, again leaving only one ray with nonzero image in $\mathbb R^3/P$. Hence all three pairs are independent. Rank two and the absence of a common positive open hemisphere give a nonzero nonnegative dependence, and pairwise independence forces all three coefficients to be positive. Positive spanning of the eight axes makes the two limiting planes distinct, so their intersection is $\mathbb R I_C^*$. Every proper subset generates a cone containing no line, while $\mathcal K$ contains both signs of $I_C^*$. All three selected maximizers must therefore be strong. If a weak branch tied along a sequence tending to zero, semialgebraicity would make it tie throughout a short arc. Selecting that weak branch there would contradict the cone inclusions. The strong branch on every early page is therefore the unique pinned maximizer.
+
+The same endpoint estimates bound the middle angle parameters. On every middle page, $|b_i|=O(\tau^{8/3})$ and $-\gamma_i^{\mathrm w}\ge c\tau$. For either transverse middle page $i$, take the sign of $z$ that makes its limiting projection negative. The other transverse page keeps a positive projection. An $O(\nu)$ tilt toward the actual axis $I_C$ makes the projection of $C$ positive by at least a constant times $\nu$. Avoid both terminal strips in a small disk there. At $v=\alpha\tau^{5/3}$, a sufficiently small fixed $\alpha>0$ preserves the early slacks against linear losses $O(\alpha\tau^2)$. The other two middle pages gain strongly, and the terminal weak gains are bounded below at order $3$, which dominates both the $O(\tau^{10/3})$ quadratic error and $G$. These seven pages clear $u+G$, so the weak branch on page $i$ must satisfy
+
+$$
+ b_i+c\alpha\tau^{5/3}(-\gamma_i^{\mathrm w})\le O(\tau^3).
+$$
+
+This gives $-\gamma_i^{\mathrm w}=O(\tau)$ and $b_i=-\Theta(\tau^{8/3})$ on both transverse pages.
+
+For $C$, keep the sign of $z$ and use a small disk of radius $\eta\nu$ where the early projections stay positive and $I_C\cdot t\le-c\nu$. Avoid both terminal strips and take $v=\alpha\tau^{4/3}$ with $\alpha>0$ fixed small enough that the terminal weak gains dominate the quadratic error. The early pages, the two transverse middle pages, and the terminals clear the target. Hence
+
+$$
+ b_C+c\alpha\tau^{5/3}(-\gamma_C^{\mathrm w})
+ \le G+O\big((\alpha+\alpha^2)\tau^{8/3}\big).
+$$
+
+The actual derivative error and the quadratic remainder are both $O(\tau^{8/3})$ here. With $|b_C|=O(\tau^{8/3})$, this gives $-\gamma_C^{\mathrm w}=O(\tau)$. The reference derivative formula then yields $d_i+u=\Theta(\tau)$ on all three middle pages.
+
+The projection conditions can coexist at the level of oriented axes and slacks. Normalize the rows below and assign slacks $\tau^2$ and $\tau^{8/3}$ to the early and middle groups, respectively.
+
+$$
+ \begin{array}{c|ccc}
+ A&(-1,0,\nu)&(3/5,4/5,\nu)&(3/5,-4/5,\nu)\\
+ D&(1,0,-4\nu)&(-1,0,1)&(-1,0,-1)
+ \end{array}
+$$
+
+Here $z=e_z$, and the two early matrices coincide and have smallest singular value $\Theta(\nu)$. The sole middle projection tending to zero is $-4\nu/\sqrt{1+16\nu^2}$. Both limiting triples are strictly positive rank-two circuits. Every actual middle pair spans the plane $y=0$, so the terminal pages can have zero slacks and axes either $\pm e_x$ or $\pm e_z$, where $e_x,e_z$ are coordinate unit vectors. The example specifies only axes and slacks. Whether the physical quaternion fit admits exponent $11/3$, or any exponent strictly above $3$, remains open. [Exact-defect optimization and the eight-page cubic construction](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+Even when both limiting triples form positive circuits, a book attaining the critical radius can have a cubic lower bound throughout its neighborhood. One explicit book has exactly three maximizing shared endpoints, and moving six of its pages gives the matching cubic upper bound. [The sharp rate near the double-triangle book](appendix-e-s08-s01-s18-s07-double-triangle.md#sec-appe-round-k4-double-triangle)
+
+An exact-defect eight-page family attains the eleven-thirds exponent on the closed cap around the pinned endpoint. A single finite turn outside the cap gives a positive lower bound on its full height gap. [The closed-cap construction](appendix-e-s08-s01-s18-s08-local-eight-exponent.md#local-eight-page-exponent)

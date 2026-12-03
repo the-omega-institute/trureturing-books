@@ -173,6 +173,16 @@ When the two octant routes reach their common endpoint, every axis gives the sam
 
 **Hand derivation (ARGUED).** Suppose both routes use the same calibrated axis $n$. At any two shutter times the two position differences have a common unit normal. An observer on that axis sees identical readings. Now take $t=1/4,1/2,3/4$ and form a matrix $M$ whose rows are the direct positions minus the broken positions. Write $c=\cos(\pi/8)$, $s=\sin(\pi/8)$ and $q=1/\sqrt2$. Its rows are $(c-q,-q,s)$, $(q,-1,q)$ and $(s,-q,c-q)$. Its determinant is approximately $-0.066455$, so every common axis distinguishes the routes in at least one reading. The least possible maximum discrepancy over unit axes is $1/\max_{v\in\{-1,1\}^3}\|M^{-1}v\|_2$, since the convex function $\|M^{-1}v\|_2$ attains its maximum on the cube at a vertex. With independent absolute errors on each reading, the closest records can meet at their midpoint. The sharp error radius for guaranteed separation is therefore half this discrepancy, approximately $0.05551085$, with a strict inequality.
 
+**Whole-trajectory separation at a fixed clock.** Keep the fractional clock and the shared calibrated axis. Let $\Delta(t)$ be the direct position minus the broken position. The worst-axis uniform separation over the whole record is
+
+$$
+\Gamma=\min_{\|n\|_2=1}\max_{t\in[0,1]}|n\cdot\Delta(t)|,\qquad 0.11858258\le\Gamma\le0.11858260.
+$$
+
+On the first half set $u=\tan(\pi t/4)$. Then $\Delta(t)=(6u^2-2u^4,-4u+4u^3,2u+2u^3)/(1+u^2)^2$. The second half exchanges the first and third coordinates at reflected times. Take 18 rational parameters and their reflected times, and enumerate the vertices of the polar polytope given by $|\Delta(t_i)\cdot n|\le1$. The reciprocal of its largest norm gives the lower certificate. For the upper bound use the unit axis in a rational direction and clear denominators in the squared comparison over the whole record. Rational Bernstein subdivision certifies both degree-eight polynomials as nonnegative. The certificate gives the exact inputs for the shutters and direction.
+
+Guaranteed separation under bounded absolute error at each time requires a radius strictly below $\Gamma/2$, which lies in $[0.05929129,0.05929130]$. At the sharp radius, the midpoint of the two worst-axis trajectories is a feasible report for both. If the axis is known before selecting a shutter time, one shutter at its maximum discrepancy attains the same uniform separation. For a fixed grid containing the turn with spacing $h$, the second derivative bound $5\pi^2/4$ on each half and the linear interpolation remainder put the grid separation within $5\pi^2h^2/32$ of $\Gamma$. [Rational certificate for whole-trajectory separation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294574919)
+
 On the unit sphere let a right triangle have legs $0<a,b\le\pi/2$. Each route runs at constant speed. With one common signed axis and a shared travel fraction, any four distinct interior shutters distinguish the routes in at least one reading. The three fractions $1/8,3/8,5/8$ can give identical readings for some triangle shapes and axes. With four fixed shutters and shrinking legs, the tolerance for relative shifts of the normalized shutter times is of order $ab$. [Four-shutter rank and timing estimate](appendix-a-native-gate-calibration-and-clocks.md#ou-clock-four-shutter-rank)
 
 Return to the octant paths from $e_1$ to $e_3$, directly or through $e_2$. If each route hypothesis may fit its own unknown unit axis, any three shutter times admit identical records. Form the three-row matrices $D$ from the $(e_1,e_3)$ components of the direct positions and $B$ from the broken positions. We seek $Du=Bv$, where the planar projection of the direct detector satisfies $\|u\|_2\le1$ and the broken detector has $\|v\|_2=1$. If $B$ is singular, use $u=0$ and a unit null vector of $B$. Otherwise $T=B^{-1}D$ satisfies $\|T\|_2\ge1$ because each row of both $D$ and $B$ has norm one. Scale a direction of maximal gain until $\|Tu\|_2=1$. Four shutters at $t=3/8,1/2,5/8,3/4$ do distinguish the routes. For these times the kernel of $[D,-B]$ is a line, and every nonzero vector $(u,v)$ on it has $\|u\|_2/\|v\|_2\approx1.361151>1$. The two compact sets of admissible records are disjoint and hence have positive distance. [Reading matrices and error calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290617266)
@@ -757,9 +767,7 @@ For $0<\gamma<1$, the power bound $M_s(\eta)=O(\eta^\gamma)$ as $\eta\downarrow0
 `ARGUED` For the rational loop pair let $z=e^{i\alpha}$ be the relative phase, with $0<\alpha<\pi$. The primitive polynomial of $z$ is $390625Z^2-482126Z+390625$. Both roots have modulus $1$, so its absolute logarithmic Weil height is $\log625$. For an integer $k\ge1$, take $m$ nearest to $k\alpha/(2\pi)$ and fix $\log z=i\alpha$ and $\log(-1)=i\pi$. The nonzero logarithmic form $\Lambda=k\log z-2m\log(-1)$ satisfies $|\Lambda|\le\pi$. With the Baker–Wüstholz normalization the modified heights of the two bases are $\log625$ and $\pi/2$, and the modified height of the integer coefficients is at most $\log(2k)$. Thus one can take
 
 $$
-\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2},
-\qquad
-|1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
+\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2}, \qquad |1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
 $$
 
 [Original theorem, pp. 19–22](https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002210908) · [Frequency separation in Appendix C](appendix-c.md)
@@ -878,22 +886,7 @@ Sample one positive zero ordinate through height $T$ with equal weight per analy
 
 ### Fixed Analyzers with Error Bounds at Every Word Length {#ou-s3-rounded-stable-axis}
 
-`ARGUED` Take the two free rounded loops at $m=2$. Their rotation matrices lie in a totally real degree-eight field and have common algebraic-integer denominator $D=5^4\cdot2251879892501^8$. For distinct $n$-letter positive words, write $W,V$ for their rotations and set $Q_\pm=\operatorname{Sym}(W\pm V)$. Freeness rules out equal and inverse rotations, so $Q_-\ne0$. Multiplication by $2D^n$ makes the entries of $Q_-$ algebraic integers, and each entry before scaling has conjugates of magnitude at most $2$. Taking the field norm of a nonzero entry gives $\|Q_-\|_{\mathrm{op}}\ge 2^{-15}D^{-8n}$.
-
-Rodrigues' formula gives $Q_+=cI+H$, where $c=\cos\theta_W+\cos\theta_V$ and $H$ is positive semidefinite with rank at most $2$ and trace $2-c$. Thus $c$ is an eigenvalue and the largest eigenvalue is at least $1+c/2$, giving $\|Q_+\|_{\mathrm{op}}\ge\max(|c|,1+c/2)\ge2/3$. Rotations about two orthogonal axes with both angle cosines equal to $-1/3$ attain this bound in $SO(3)$.
-
-For any nonzero real symmetric matrix $Q$, a uniform axis $a$ on $S^2$ satisfies $\Pr(|a^{\mathsf T}Qa|\le\epsilon\|Q\|_{\mathrm{op}})\le C\sqrt{\epsilon}$, where $C=4\sqrt{6/\pi}$. Write $a$ as the normalized direction of a standard three-dimensional Gaussian $G$. Its radius and direction are independent, and $\Pr(\|G\|^2\le6)\ge1/2$. The intersection of the small quadratic form event with this radius event implies $|G^{\mathsf T}QG|\le6\epsilon\|Q\|_{\mathrm{op}}$. In an eigenbasis, fix the other two coordinates. The square of the Gaussian coordinate for an eigenvalue of largest magnitude must lie in an interval of length at most $12\epsilon$. The allowed coordinate values have total length at most $2\sqrt{12\epsilon}$. Bound their probability by the maximum standard Gaussian density times this length and divide by the probability of the radius event.
-
-At depth $n$ there are at most $4^n$ quadratic forms. Put $c_0=1/(4C)$ and $\epsilon_n=c_0^2 2^{-4n}n^{-4}$. The total probability of the excluded events is at most $C c_0\sum_{n\ge1}n^{-2}<1/2$. Fix any axis outside those events, and write $M(W)=a^{\mathsf T}Wa$. At every positive depth the gaps satisfy
-
-$$
-\begin{aligned}
-|M(W)-M(V)| &> 2^{-15}c_0^2D^{-8n}2^{-4n}n^{-4},\\
-|M(W)^2-M(V)^2| &> \frac{2}{3}\,2^{-15}c_0^4D^{-8n}2^{-8n}n^{-8}.
-\end{aligned}
-$$
-
-The second gap is the product of the readouts of $Q_-$ and $Q_+$. Both gaps strictly exceed their displayed bounds, so nearest-reading decoding identifies the word uniquely with absolute error up to and including half the corresponding right-hand side.
+[Proof and bounds for a fixed analyzer at every word length](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-rounded-stable-axis)
 
 ### Tangent-Frame Projection Laws at Exact Clock Times {#ou-s3-rounded-projected-law}
 
@@ -989,4 +982,4 @@ With an unknown preparation phase, whether a known gate preserves the clock equi
 
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns}
 
-[Read the correlated-turn timing derivation](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details).
+On the short-arc branch $0<a<\pi/4$, a zero-mean turn cosine with positive variance forces strictly positive mean excess per pair. Its second moment gives sharp lower and upper bounds. [Read the correlated-turn timing derivation](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details).

@@ -104,4 +104,18 @@ $$
 
 每个非零有限 $x$ 在 $1+\gamma x>0$ 时都给出锐性见证：在 $u=(1+\gamma x)^{-1}$ 放置质量 $u(x^2+9)Q$，其中 $Q$ 是秩一正交投影，滤波后即得单位迹原子。这样可逐个实现上述方向的比值，因而非实紧集上的最优常数就是 $C$ 在其上的最大值。在虚轴上，伸长率的平方为 $(x^2+4)/(x^2+h^2)$。当 $0<|h|<2$ 且 $|h|\ne1$ 时令非零 $x\to0$，当 $|h|>2$ 时令 $x\to+\infty$；当 $|h|=2$ 时任一可取的非零原子都达到等号。在 $w=\pm i$ 处余项恒为零。
 
+**两条实读数能保住两个 TT 偏振吗？** `ARGUED` 固定上面的源归一化，并限制到秩二 TT 空间，记其单位算子为 $I$。沿用 $H=(G-L)/(w^2+9)$，其中 $L$ 由 $\pm3i$ 的原读数决定。取厄米实部，两条读数是 $R_s=\operatorname{Re}[-isH(-is)]=\int s^2/(x^2+s^2)\,d\rho(x)$，$s=1,2$。设正谱支撑在 $\{0\}\cup[g,\infty)$ 的有限质量坐标上，其中无量纲下界 $g>0$ 独立给定。在固定参照空间动量模 $M$ 的平直实现中，$m^2=\gamma M^2x$，所以有质量支满足 $m^2\ge\gamma M^2g$。固定非零动量处的能量下界与这个不变质量下界是不同的量。
+
+记 $K=\rho(\{0\})$。有质量部分在 $|w|<g$ 解析，故 $H$ 的零质量留数为 $K$，原交换 $G$ 在 $w=0$ 的留数为 $9K$。树级目标 $20I/w$ 的两条滤波读数都是 $bI$，其中 $b=20/9$。以 $d\rho/(1+x^2)$ 衡量有质量部分，它对 $R_1$ 的贡献是 $R_1-K$，而对 $R_2-R_1$ 的贡献还要乘 $3x^2/(4+x^2)$，其最小值是 $a=3g^2/(4+g^2)$。因此 $R_2-R_1\succeq a(R_1-K)$。若每条读数的绝对算子范数误差为 $\|R_s-bI\|_{\mathrm{op}}\le\varepsilon$，则 $R_1\succeq(b-\varepsilon)I$ 且 $R_2-R_1\preceq2\varepsilon I$，从而
+
+$$
+9K\succeq 9\max\!\left(0,b-(1+2/a)\varepsilon\right)I .
+$$
+
+这个下界可达到。令 $\varepsilon_* = ba/(a+2)=b\,3g^2/(8+5g^2)$，$\delta=\min(\varepsilon,\varepsilon_*)$。在一条偏振上取零质量滤波权 $b-(1+2/a)\delta$，并在 $x=g$ 放滤波权 $(1+g^2)2\delta/a$。该方向的两条读数是 $b-\delta,b+\delta$，另一偏振仍取纯零质量权 $b$。因此闭误差界仅在 $\varepsilon<\varepsilon_*$ 时强制秩二。$g=1$ 时，条件为 $\varepsilon<20/39$，原留数的锐下界为 $\max(0,20-39\varepsilon)I$。在等号处，一条偏振可失去零质量原子。若两条偏振都采用这一构造，则等号处也容许纯有质量谱。若谱类缺少共同正质量隙，让有质量原子趋向 $x=0$，任意正容差内都可出现秩一见证。零误差时，$R_2-R_1$ 的核只在 $x=0$ 消失，正性仍强制全部滤波权在零质量处。[两条实读数的锐界与有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4b107483009c8f659db6aa77299639f6d3f7505f/experiments/ch39-omega-research/replay/ch39-tt-mass-gap-probes.md#L44-L63)
+
+即使有共同的有质量支下界，任意一组共同读数也未必能分辨零质量极点。取 $\gamma=3/10$。一套正谱有留数 $20I$ 的零质量极点及从 $m^2=3M^2/5$ 开始的连续有质量谱，另一套只有从 $m^2=3M^2/10$ 开始的连续谱。两套 $G$ 在 $w=\pm i,\pm2i,\pm3i$ 及静态点 $w=10/3$ 完全相等。两套的有质量权都使 $R_2-R_1$ 在 TT 空间上正定，共同数据没有达到纯极点目标的零增量。[七点同读数的正谱构造与质量单位](https://github.com/the-omega-institute/trureturing-experiments/blob/3fe22eea6099225a20ea2fc370eff51c66c4ae90/experiments/ch39-omega-research/replay/ch39-seven-frequency-gravity-spectra.md)
+
+两条实读数界定的是固定 TT 源空间中的零质量留数。第四问还需从同一个相互作用配分函数的缩放极限导出正谱、所用质量隙或等效红外谱证据、洛伦兹协变性、物质与引力顶角以及绝对标定。[第四问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy)
+
 `ARGUED` **任意读数尺度。** 将上述 $(1,2)$ 误差界推广到任意尺度 $0<s_1<s_2$ 及任意非实频率 $w$，经尺度修正的预测式 $R_{s_1}/w-I_{s_1}/s_1$ 相对 $\sqrt{\mathrm{tr}\,R_{s_1}\,\mathrm{tr}(R_{s_2}-R_{s_1})}$ 的尺度一致锐常数为 $\frac{|s_1^2+w^2|}{|w|s_1\sqrt{s_2^2-s_1^2}}\frac{|w+i s_2|+|w-i s_2|}{2|\mathrm{Im}\,w|}$，而未作尺度修正、保留 $+I_{s_1}$ 的形式在 $s_1\ne1$ 时一致常数为无穷大。固定 $s_1$ 时，除有限尺度零误差例外 $w=\pm i s_1$ 外，该常数随 $s_2$ 严格递减并在 $s_2\to\infty$ 时趋近下确界 $|s_1^2+w^2|/(|w|s_1|\mathrm{Im}\,w|)$。加入第二读数项 $\kappa(R_{s_2}-R_{s_1})$ 能严格降低常数，当且仅当 $\mathrm{Re}\,w\ne0$ 或 $|\mathrm{Im}\,w|>s_2$（且 $w=\pm i s_1$ 除外）。 [#5745](https://github.com/the-omega-institute/trureturing-books/issues/5745#issuecomment-7342709878)
