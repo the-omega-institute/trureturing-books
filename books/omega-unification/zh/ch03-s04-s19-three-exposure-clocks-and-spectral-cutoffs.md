@@ -450,6 +450,64 @@ $$
 
 [返回泊松钟制备。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
+### 对数分辨尺度上的配对原生距离 {#ou-native-paired-critical-smooth-detector}
+
+对[同一零点的 XYZ 与 XYX 标架](appendix-a-native-population-stability.md#ou-native-prime-paired-orbit-tolerance)，令 $D$ 为原生双侧作用下的最小转角距离，$D_I$ 为只用右作用的最小距离。置 $L=\log T$。取任意实径向 Schwartz 函数 $K(z)=k(|z|)$，令其傅里叶支撑在 $\mathbb R^2$ 内充分小的固定球中。对含重数的实际正零点及精确截止，冻结的临界线输入给出
+
+$$
+\mathbb E_T k(LD)
+=\frac{\sqrt2}{\pi L}\int_{\mathbb R} k(|v|)\,dv
++\frac{\sqrt2\log L}{\pi^3L^2}\int_{\mathbb R^2} K(z)\,dz
++o(L^{-2}\log L).
+$$
+
+右作用项来自四个末端四分之一转。距每个中心角偏移 $\delta$ 时，$D_I=\sqrt2|\delta|+O(|\delta|^3)$。周期化轮廓 $k(\sqrt2 L|\delta|)$ 位于 Landau 盒内，因为 $K$ 的一维限制的傅里叶支撑在原支撑的投影内。利用 Schwartz 衰减及长度 $1/L$ 的任意区间的 $O(1/L)$ 质量界，距离误差在期望中代价为 $O(L^{-3})$。记 $a_T=T/(2\pi N(T))$。末端角的素数幂密度为 $1+a_T\log p_3(1-P_{p_3^{-1/2}}(c))$，其中 $P$ 为圆周 Poisson 核。四个四分之一转处的平均只保留四的倍数频率。故 $k(LD_I)$ 的期望等于首项乘以 $1-2a_T\log p_3/(p_3^2-1)$，误差为 $O(L^{-3})$。
+
+为控制两项限制的交集，记 $E=\{d_{UV}\le r,\ c\in J\}$，其中 $J$ 是任意末端区间或区间并。取 $M\asymp L$ 在可用盒内，以 $K_M$ 表示三个次数 $M$ 的归一化 Fejér 核之积。它在半径 $1/(M+1)$ 的立方体内有固定的正质量 $b_0$。令 $E^+=\{d_{UV}\le r+C/(M+1),\ \operatorname{dist}(c,J)\le1/(M+1)\}$。由 $d_{UV}$ 的 Lipschitz 性，$b_0^{-1}1_{E^+}*K_M$ 逐点给出非负上界。其傅里叶支撑在盒内，Haar 积分及每个系数均为 $O(m(E^+))$。修正密度有界，总系数误差为 $O(M^3T^{-3/4}m(E^+))$，故实际零点积分为 $O(m(E^+))$。对相切情形，令 $R=r+C/(M+1)$，在扩大后的每个 $c\in J^+$ 上应用均匀球冠界，得 $m(E^+)\ll\int_{J^+\cap\{|\delta|\ll\sqrt R\}}R^2/(|\delta|+R)\,dc$。
+
+另一项来自配对距离的八个半转相切情形。其余作用的均匀角体积为 $O(r^2)$，故用 $J$ 为整圆的上界得到实际质量 $O((r+1/L)^2)$。按二进半径求和，它们对光滑读数的影响为 $O(L^{-2})$。对一个相切情形，记 $\delta=c-c_0$，目标轴距相应极点的极角为 $\alpha(c)$。其实部为 $O(\delta^2)$，且 $\sin\alpha=|\delta|/\sqrt2+O(|\delta|^3)$。固定 $0<\eta<1/4$，在两侧分别取支撑于 $L^{-1+\eta}\le|\delta|\le L^{-1/2-\eta}$ 的光滑截断 $\chi$，离两端相差固定倍数时取一。对二进半径 $r=2^j/L$，在扩大后的上、下略去区间上积分上述联合界，得到 $O(r^2[1+\eta\log L+j])$。固定 $\eta$ 并取充分大的 $L$ 时，边界扩大 $1/(M+1)$ 至多改变固定倍数。按 Schwartz 权重求和给出 $O((1+\eta\log L)/L^2)$，常数对 $\eta$ 一致。
+
+在 $c_0=0,\pi/2,\pi,3\pi/2$ 处，$V^{-1}$ 的提升分别取 $j,(1+i+j-k)/2,1,(1-i+j+k)/2$。左乘 $\cos(c/2)+i\sin(c/2)$ 再右乘 $\cos(c/2)-k\sin(c/2)$，四处都得到同一形式的目标四元数
+
+$$q=\left(\sin^2(\delta/2),-\tfrac12\sin\delta,\cos^2(\delta/2),\tfrac12\sin\delta\right).$$
+
+对一般的 $w$，乘积按实部在前的顺序具有四个分量
+
+$$
+\begin{aligned}
+(x^2w_0+y^2w_2)+xy(w_3-w_1),&\quad (x^2w_1+y^2w_3)+xy(w_0-w_2),\\
+(x^2w_2+y^2w_0)+xy(w_1-w_3),&\quad (x^2w_3+y^2w_1)+xy(w_2-w_0),
+\end{aligned}
+$$
+
+其中 $x=\cos(c/2)$、$y=\sin(c/2)$。特别地，$ik=-j$ 给出 $w=1$ 时的乘积 $x^2+xyi+y^2j-xyk$。
+
+记其实部为 $h$，单位虚轴为 $\widehat q$。共轭后的两个左轴为 $W_j(a,b)=\cos(a)j+\sin(a)(\sin(b)i-\cos(b)k)$ 与 $W_k(a,b)=W_j(a-\pi/2,b)$。两者绕 $j$ 的极角均匀，给定极角后方位角也均匀。判据 $\left|W\cdot\widehat q\right|\sqrt{1-h^2}\ge\cos(R/2)$ 给出 $|\delta|\ll\sqrt R$，并将 $W$ 限制在以 $\widehat q$ 的两个符号为中心、角半径 $R/2$ 的球冠中。每个球冠内的极角区间长 $O(R)$。当 $\alpha\ge2R$ 时，球面弦长将方位角区间限制在 $O(R/\sin\alpha)$。当 $\alpha<2R$ 时可取整个方位角圆。由此得到上文所用的固定 $c$ 球冠界 $O(R^2/(|\delta|+R))$。
+
+每个目标符号对应两个原像，因为内点极角给出两个 $a$ 值，且各自唯一确定模 $2\pi$ 的方位角参数 $b$。每个原像满足 $a=a_*(c)$、$b=b_*$，其中 $a_*$ 为常数加或减 $\alpha(c)$，$b_*$ 在选定的 $c_0$ 一侧恒定。记 $u=a-a_*(c)$、$v=b-b_*$。局部坐标范围取 $|u|<\alpha/4$、$|v|<v_0$，其中 $v_0>0$ 为固定小常数。同号原像的 $a$ 相隔 $2\alpha$，异号原像分属相反的极点。两条左轴分别要求 $|\cos a|$ 或 $|\sin a|$ 接近一，对应的 $a$ 区间互不相交。其他相切右作用的实部在此远离零。在保留区间中，只用右作用的距离为 $\gg L^{-1+\eta}$。因此减掉只用右作用的读数后，各相切局部轮廓可相加。
+
+在一个坐标范围内，记到带符号的目标轴的球面弦长为 $s$。两个精确恒等式为
+
+$$
+s^2=4\sin^2(u/2)+4\sin\alpha\sin(\alpha\pm u)\sin^2(v/2),\qquad
+4\sin^2(d_{UV}/4)=2(1-\sqrt{1-h^2})+\sqrt{1-h^2}\,s^2 .
+$$
+
+坐标范围外，极角误差至少为 $\alpha/4$，或方位角项给出弦长至少为常数乘 $\alpha$。在坐标范围内，$d_{UV}$ 与 $\sqrt{h^2+u^2+\sin^2\alpha\,v^2}$ 一致可比。置 $z=(2Lu,2L\sin\alpha\,v)$。当 $|z|\le L^{\eta/4}$ 时，$|u|/\alpha$ 与 $|v|$ 均为 $O(L^{-3\eta/4})$，且 $L|h|=O(L^{-2\eta})$。对两个恒等式作带一致余项的正弦展开，得到 $|Ld_{UV}-|z||\ll L^{-\eta/2}(1+|z|)^3$。结合其余坐标范围内的距离比较和 Schwartz 衰减，局部轮廓 $K(z)$ 的误差为 $O_{N,\eta}(L^{-c_1\eta}(1+|z|)^{-N})$，其中 $c_1>0$ 为绝对常数。实际相切次水平集的界给出期望误差 $o(L^{-2}\log L)$。
+
+将局部轮廓在 $(a,b)$ 上周期化。固定 $c$ 的 $(k_1,k_2)$ 系数为
+
+$$
+\frac{\chi(c)e^{-i(k_1 a_*(c)+k_2 b_*)}}{(2\pi)^2\,4L^2\sin\alpha(c)}
+\widehat K\!\left(\frac{k_1}{2L},\frac{k_2}{2L\sin\alpha(c)}\right).
+$$
+
+小支撑使这两个频率在半宽 $M\asymp L$ 的 Landau 盒内，且 $|k_1a_*'(c)|\le M/2$。第三频率 $|n|>M$ 时，相位 $nc+k_1a_*(c)$ 的导数绝对值至少为 $|n|/2$。振幅的 $m$ 阶导数为 $O_m(L^{-2}|\delta|^{-1-m})$。分部积分 $A$ 次后，系数至多为 $O_A(L^{-2}\log L\,|n|^{-A}L^{A(1-\eta)})$。对盒外频率求和为 $O_A(L^{1-A\eta}\log L)$，取充分大的固定 $A$ 即可忽略。盒内利用轮廓的 $L^1$ 范数 $O(L^{-2}\log L)$，Landau 系数误差与密度修正都为 $o(L^{-2}\log L)$。
+
+每个均匀角积分等于 $(2\pi)^{-3}(4L^2)^{-1}\int K\int \chi/\sin\alpha$。末项积分为 $\sqrt2(1/2-2\eta)\log L+O(1)$。四个中心、两侧、两个左半转及四个角原像给出 $L^{-2}\log L$ 的系数 $(1-4\eta)(\sqrt2/\pi^3)\int K$。先取高度极限，再用略去范围的界令 $\eta$ 趋于零，得到 $\mathbb E_T[k(LD)-k(LD_I)]$ 的二阶项。
+
+半径 $\lambda/L$ 的硬区间需要同一傅里叶盒之外的信息。取充分小的固定 $b>0$ 和 $m_L\sim\omega L$，使 $4m_L>M$，对修正后的均匀密度加上 $\pm b\cos(4m_Lc)$。两密度保留盒内全部系数。扰动在四个只用右作用的区间上的积分为 $\sin(4m_Lw_L)/(\pi m_L)$，其中 $w_L=\lambda/(\sqrt2L)+O(L^{-3})$。取 $\sin(2\sqrt2\omega\lambda)\ne0$，两个硬区间计数相差 $1/L$ 同阶。在两个有界密度下，其他作用对计数的影响都至多为 $O(L^{-2}\log L)$。因而盒内数据足以处理上述光滑读数，同尺度的实际零点硬计数仍需更强输入。
+
 ## 下偏差事件与剩余混合能量估计 {#ou-three-clock-residual-mixed-energy}
 
 对三钟下偏差事件，取两个固定的不同钟素数 $p,q$。置 $L=\log T$、$n=\lceil D^{1+\epsilon}\rceil-1$ 与 $\lambda=k\log p+\ell\log q$，记 $\mu_T(k,\ell)$ 为同一零点纵坐标在该频率的经验 Fourier 系数。临界尺度为 $D^{1-2\epsilon}\asymp L$，其中 $0<\epsilon<1/2$。令 $S$ 为 $1\le |k|,|\ell|\le n$ 且 $|\lambda|>L$ 时 $|\mu_T|^2$ 的总和。半径 $D^{-1-\epsilon}$ 的有理相位邻域有一个有界 Fejér 上方多项式，其均值与 Fourier 系数平方和均为 $O(D^{-\epsilon})$。对两钟取乘积，在高频部分用 Cauchy–Schwarz，得贡献为 $O(D^{-\epsilon}\sqrt S)$。低条带混合频率由方向 Landau 估计给出可忽略贡献。因此 $S=o(D^{2\epsilon})$ 足以使下偏差事件比例趋于零。[精确高度截断的 Landau 公式](appendix-c.md#尖截断的陆道和)

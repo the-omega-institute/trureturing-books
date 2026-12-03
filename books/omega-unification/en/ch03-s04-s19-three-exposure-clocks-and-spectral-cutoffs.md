@@ -450,6 +450,64 @@ On an all-distinct draw at least $n-k$ channels fall outside any fixed $k$ value
 
 [Return to the Poisson clock preparation.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
+### The paired native distance at logarithmic resolution {#ou-native-paired-critical-smooth-detector}
+
+For the [same-ordinate XYZ and XYX frames](appendix-a-native-population-stability.md#ou-native-prime-paired-orbit-tolerance), let $D$ minimize rotation distance over both native actions and let $D_I$ minimize over right actions. Set $L=\log T$. Take any real radial Schwartz function $K(z)=k(|z|)$ on $\mathbb R^2$ with Fourier support in a sufficiently small fixed ball. For actual positive ordinates with multiplicity and the exact cutoff, the frozen critical-line input gives
+
+$$
+\mathbb E_T k(LD)
+=\frac{\sqrt2}{\pi L}\int_{\mathbb R} k(|v|)\,dv
++\frac{\sqrt2\log L}{\pi^3L^2}\int_{\mathbb R^2} K(z)\,dz
++o(L^{-2}\log L).
+$$
+
+The right-action term comes from the four terminal quarter-turns. In the offset $\delta$ from each, $D_I=\sqrt2|\delta|+O(|\delta|^3)$. The periodized profiles $k(\sqrt2 L|\delta|)$ lie inside the Landau box because the one-dimensional restriction of $K$ has Fourier support in the projection of that of $K$. The distance error costs $O(L^{-3})$ in expectation by Schwartz decay and the $O(1/L)$ mass bound for intervals of length $1/L$. Put $a_T=T/(2\pi N(T))$. The prime-power density in the terminal angle is $1+a_T\log p_3(1-P_{p_3^{-1/2}}(c))$, with $P$ the circle Poisson kernel. Averaging its values across the four quarter-turns keeps frequencies divisible by four. The resulting expectation of $k(LD_I)$ is the first term multiplied by $1-2a_T\log p_3/(p_3^2-1)$, up to $O(L^{-3})$.
+
+For joint localization let $E=\{d_{UV}\le r,\ c\in J\}$ for any terminal interval or union $J$. With $M\asymp L$ inside the available box, let $K_M$ be the product of the three normalized Fejér kernels of degree $M$. It has fixed positive mass $b_0$ on the cube of radius $1/(M+1)$. Enlarge $E$ to $E^+=\{d_{UV}\le r+C/(M+1),\ \operatorname{dist}(c,J)\le1/(M+1)\}$. Lipschitz continuity of $d_{UV}$ makes $b_0^{-1}1_{E^+}*K_M$ a positive majorant pointwise. It is supported in the box in frequency, with Haar integral and each coefficient bounded by $O(m(E^+))$. Its integral against actual zeros is $O(m(E^+))$ by the bounded density correction and the total coefficient error $O(M^3T^{-3/4}m(E^+))$. For the tangent cases, with $R=r+C/(M+1)$, the uniform cap estimate applies at each expanded $c\in J^+$ and gives $m(E^+)\ll\int_{J^+\cap\{|\delta|\ll\sqrt R\}}R^2/(|\delta|+R)\,dc$.
+
+The other term comes from the eight tangent half-turn cases of the paired distance. The remaining actions have actual sublevel mass $O((r+1/L)^2)$ by the joint majorant with $J$ the whole circle and their uniform $O(r^2)$ bounds. Their effect is $O(L^{-2})$ by a dyadic sum. For a tangent case let $\delta=c-c_0$, and write $\alpha(c)$ for the polar distance of the target axis from its pole. Its scalar is $O(\delta^2)$ and $\sin\alpha=|\delta|/\sqrt2+O(|\delta|^3)$. Fix $0<\eta<1/4$ and use a smooth cutoff $\chi$ on each side to $L^{-1+\eta}\le|\delta|\le L^{-1/2-\eta}$. Take $\chi=1$ away from fixed-factor end margins. At dyadic radius $r=2^j/L$, the omitted range has volume $O(r^2[1+\eta\log L+j])$ by integrating the joint bound over its enlarged lower and upper terminal ranges. The enlargement by $1/(M+1)$ moves the two boundaries by at most fixed multiplicative factors for fixed $\eta$ and large $L$. Summing with the Schwartz weights yields $O((1+\eta\log L)/L^2)$ with an absolute constant in $\eta$.
+
+For $c_0=0,\pi/2,\pi,3\pi/2$, take the lifts of $V^{-1}$ to be $j,(1+i+j-k)/2,1,(1-i+j+k)/2$, respectively. Multiplying by $\cos(c/2)+i\sin(c/2)$ on the left and $\cos(c/2)-k\sin(c/2)$ on the right gives the same target at every residue,
+
+$$q=\left(\sin^2(\delta/2),-\tfrac12\sin\delta,\cos^2(\delta/2),\tfrac12\sin\delta\right).$$
+
+In scalar-first order the product for general $w$ has entries
+
+$$
+\begin{aligned}
+(x^2w_0+y^2w_2)+xy(w_3-w_1),&\quad (x^2w_1+y^2w_3)+xy(w_0-w_2),\\
+(x^2w_2+y^2w_0)+xy(w_1-w_3),&\quad (x^2w_3+y^2w_1)+xy(w_2-w_0),
+\end{aligned}
+$$
+
+where $x=\cos(c/2)$ and $y=\sin(c/2)$. In particular $ik=-j$ gives $x^2+xyi+y^2j-xyk$ for $w=1$.
+
+Write $h$ for its scalar and $\widehat q$ for its unit imaginary direction. The conjugated left axes are $W_j(a,b)=\cos(a)j+\sin(a)(\sin(b)i-\cos(b)k)$ and $W_k(a,b)=W_j(a-\pi/2,b)$. Their polar angle about $j$ is uniform, as is longitude conditional on polar angle. The criterion $\left|W\cdot\widehat q\right|\sqrt{1-h^2}\ge\cos(R/2)$ implies $|\delta|\ll\sqrt R$ and confines $W$ to caps of angular radius $R/2$ about the two signs of $\widehat q$. In each cap the polar interval has length $O(R)$. For $\alpha\ge2R$ the spherical chord bounds the longitude interval by $O(R/\sin\alpha)$. For $\alpha<2R$ use the whole longitude circle. This proves the fixed-$c$ cap bound $O(R^2/(|\delta|+R))$ used above.
+
+Each target sign has two preimages because its interior polar level determines two $a$ values and each fixes a unique longitude parameter $b$ modulo $2\pi$. Each preimage has $a=a_*(c)$, a constant plus or minus $\alpha(c)$, and $b=b_*$, constant on the chosen side of $c_0$. For $u=a-a_*(c)$ and $v=b-b_*$, take charts $|u|<\alpha/4$ and $|v|<v_0$ with fixed small $v_0>0$. The same-sign preimages are $2\alpha$ apart in $a$. Opposite signs lie about opposite poles, and the two left axes require disjoint $a$ ranges with $|\cos a|$ or $|\sin a|$ near one. The other tangent right actions have scalar bounded away from zero here. The right-action-only distance is $\gg L^{-1+\eta}$ on the retained range. These separations let us add the localized tangent profiles after subtracting the right-action-only detector.
+
+With $s$ the chord to the signed target on a chart, the two exact identities are
+
+$$
+s^2=4\sin^2(u/2)+4\sin\alpha\sin(\alpha\pm u)\sin^2(v/2),\qquad
+4\sin^2(d_{UV}/4)=2(1-\sqrt{1-h^2})+\sqrt{1-h^2}\,s^2 .
+$$
+
+Outside the charts the polar error is at least $\alpha/4$ or the longitude term bounds the chord below by a fixed multiple of $\alpha$. On a chart $d_{UV}$ is uniformly comparable to $\sqrt{h^2+u^2+\sin^2\alpha\,v^2}$. Set $z=(2Lu,2L\sin\alpha\,v)$. For $|z|\le L^{\eta/4}$ both $|u|/\alpha$ and $|v|$ are $O(L^{-3\eta/4})$, and $L|h|=O(L^{-2\eta})$. Taylor expansion with uniform sine remainders in the two identities gives $|Ld_{UV}-|z||\ll L^{-\eta/2}(1+|z|)^3$. This estimate, the uniform comparison on the rest of the chart, and Schwartz decay bound the error of the local profile $K(z)$ by $O_{N,\eta}(L^{-c_1\eta}(1+|z|)^{-N})$ for an absolute $c_1>0$. The actual tangent sublevel bounds make the expected error $o(L^{-2}\log L)$.
+
+Periodize the local profile in $(a,b)$. The $(k_1,k_2)$ coefficient at fixed $c$ is
+
+$$
+\frac{\chi(c)e^{-i(k_1 a_*(c)+k_2 b_*)}}{(2\pi)^2\,4L^2\sin\alpha(c)}
+\widehat K\!\left(\frac{k_1}{2L},\frac{k_2}{2L\sin\alpha(c)}\right).
+$$
+
+The small support puts these two modes inside the Landau box of half-width $M\asymp L$ and gives $|k_1a_*'(c)|\le M/2$. For a third mode $|n|>M$ the phase derivative of $nc+k_1a_*(c)$ is at least $|n|/2$ in magnitude. Derivatives of the amplitude of order $m$ are $O_m(L^{-2}|\delta|^{-1-m})$. Integration by parts $A$ times bounds the coefficient by $O_A(L^{-2}\log L\,|n|^{-A}L^{A(1-\eta)})$. Summing the outer modes costs $O_A(L^{1-A\eta}\log L)$, which is negligible for fixed large $A$. Inside the box the Landau errors and the density correction are $o(L^{-2}\log L)$, using the profile's $O(L^{-2}\log L)$ norm in $L^1$.
+
+Each uniform integral equals $(2\pi)^{-3}(4L^2)^{-1}\int K\int \chi/\sin\alpha$. The last integral is $\sqrt2(1/2-2\eta)\log L+O(1)$. Four residues, two sides, two left half-turns and four angular preimages give $(1-4\eta)(\sqrt2/\pi^3)\int K$ as the coefficient of $L^{-2}\log L$. First take the height limit and then send $\eta$ to zero using the omitted-range bound. This gives the second term from $\mathbb E_T[k(LD)-k(LD_I)]$.
+
+The hard interval at radius $\lambda/L$ requires information beyond the same Fourier box. To see this, perturb the corrected uniform density by $\pm b\cos(4m_Lc)$ for fixed small $b>0$ and $m_L\sim\omega L$ with $4m_L>M$. Both densities retain all the box coefficients. The perturbation integrates over the four right-action intervals to $\sin(4m_Lw_L)/(\pi m_L)$, where $w_L=\lambda/(\sqrt2L)+O(L^{-3})$. Choosing $\omega$ with $\sin(2\sqrt2\omega\lambda)\ne0$ makes the two hard counts differ at order $1/L$. The remaining actions change these counts at most by $O(L^{-2}\log L)$ under either bounded density. Thus the box data suffice for the stated smooth observable, while the hard actual-zero count at the same scale still asks for a sharper input.
+
 ## The lower event and the residual mixed-energy estimate {#ou-three-clock-residual-mixed-energy}
 
 For the lower three-clock event use a fixed pair of distinct clock primes $p,q$. Put $L=\log T$, $n=\lceil D^{1+\epsilon}\rceil-1$ and $\lambda=k\log p+\ell\log q$, and let $\mu_T(k,\ell)$ be the empirical Fourier coefficient of the common zero ordinate at that frequency. The critical scale is $D^{1-2\epsilon}\asymp L$, with $0<\epsilon<1/2$. Let $S$ be the sum of $|\mu_T|^2$ over $1\le |k|,|\ell|\le n$ and $|\lambda|>L$. A bounded Fejér majorant of the radius-$D^{-1-\epsilon}$ rational phase neighbourhood has mean $O(D^{-\epsilon})$ and squared Fourier norm $O(D^{-\epsilon})$. Cauchy–Schwarz on its product for the two clocks bounds the high-frequency contribution by $O(D^{-\epsilon}\sqrt S)$. The mixed modes in the low strip give a negligible contribution by the directional Landau estimate. Thus $S=o(D^{2\epsilon})$ suffices for the lower-event fraction to vanish. [The sharp-height Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
