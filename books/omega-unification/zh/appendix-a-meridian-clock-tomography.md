@@ -433,6 +433,14 @@ $$
 
 下界把中心先验中的可行曲率球装入相距超过 $2\eta$ 的目标，数量至少为 $c(E_0/\eta)^3$。Fano 不等式要求记录提供 $\Omega(\log(1+E_0/\eta))$ 的互信息。相对公平硬币的相对熵至多为 $4\kappa^2$，所以无论如何自适应选择，每次读数的条件互信息都不超过该量。另一方面，前述单球扰动给出的每次相对熵至多为 $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$。用两种钟的检验将总相对熵下界为 $\Omega(\log(1/\rho))$，代入 $r\asymp(\eta/L)^{1/\alpha}$ 即得第二项。
 
+### 未知零点偏置和反差会增加采样量级吗？ {#ou-forward-clock-binary-phase-unknown-contrast}
+
+`ARGUED`。把设置 $i$ 的成功概率改为 $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$。偏置 $a_i(\gamma)\in[a_-,a_+]$ 可随纵坐标改变，每个设置的反差 $\kappa_i$ 在各纵坐标和参考相位下固定。两者的值均未知，且 $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$，$1/2\in[a_-,a_+]$。上节的最优采样量级仍成立，其中 $\kappa$ 换成已知下界 $\kappa_*$。
+
+第一批采样仍随机取 $\gamma$ 和参考相位。对候选 $t$，把每次的分数改为 $Y\sin(\gamma t-\phi)$，其中 $Y$ 是二元读数。给定 $\gamma$ 后，对均匀参考相位取平均得到 $(\kappa_i/2)\cos(\gamma(D_i-t))$，偏置项正好为零。用上节的频率分离界和相同网格，误差超过 $c_b/G$ 的候选与最近网格点的期望分数差至少为 $c\kappa_*$，所以 Hoeffding 不等式给出同阶的第一批成本。
+
+第二批固定一枚 $\gamma\in[G/2,G]$，将参考相位设为粗估计对应的 $\phi_0$，再分别加 $0,\pi/2,\pi,3\pi/2$。把相对两设置的样本均值相减并除以二，得到余弦与正弦分量的估计。其真实向量为 $\kappa_i(\cos\theta,\sin\theta)$，其中 $\theta=\gamma D_i-\phi_0$；未知偏置在相减时抵消。将此向量估到欧氏误差 $c\kappa_*Gd_*$，其辐角除以 $\gamma$ 后给出 $d_*$ 级的误差。这需要与上节同阶的读数。取 $a_i=1/2$、$\kappa_i=\kappa_*$ 的子模型给出匹配下界。
+
 ### 哪个固定球冠能稳定保留全部角向次数？ {#ou-forward-clock-stable-cap}
 
 `ARGUED` 沿用前向小圆绕行得到的球冠积分。取帽高 $t=\cos\theta$，其中 $\theta=\pi/3$，或 $\theta=\pi/2^{j+1}$ 且 $j\ge1$。这些高度处每个球谐次数 $\ell$ 的帽积分乘子非零，绝对值与 $(1+\ell)^{-3/2}$ 同阶，常数取决于固定的 $\theta$。第二族可以把绕行所需的横宽降到任意正值以内。

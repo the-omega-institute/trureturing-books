@@ -433,6 +433,14 @@ Draw the reference phase uniformly as well. The mean squared difference between 
 
 For the lower bound, pack the feasible curvature ball in the centered prior with targets separated by more than $2\eta$. There are at least $c(E_0/\eta)^3$ targets. Fano's inequality requires $\Omega(\log(1+E_0/\eta))$ mutual information. The relative entropy to a fair coin is at most $4\kappa^2$, which bounds the conditional mutual information per shot for every adaptive setting. Separately, the preceding single-ball perturbation gives relative entropy per shot at most $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$. Testing the two clocks requires total relative entropy $\Omega(\log(1/\rho))$. Substituting $r\asymp(\eta/L)^{1/\alpha}$ gives the second term.
 
+### Do unknown offsets and contrasts change the shot order? {#ou-forward-clock-binary-phase-unknown-contrast}
+
+`ARGUED`. Let setting $i$ have success probability $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$. The offset $a_i(\gamma)\in[a_-,a_+]$ may depend on the ordinate. Each setting's contrast $\kappa_i$ is fixed across ordinates and reference phases. Both are unknown, with $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$ and $1/2\in[a_-,a_+]$. The preceding optimal shot order holds with the known lower bound $\kappa_*$ in place of $\kappa$.
+
+Draw the same random ordinates and reference phases in the first batch. For a candidate $t$, use score $Y\sin(\gamma t-\phi)$, where $Y$ is the binary reading. Conditional on $\gamma$, averaging over uniform reference phase gives $(\kappa_i/2)\cos(\gamma(D_i-t))$ and cancels the offset. The preceding frequency separation and grid give an expected score gap of at least $c\kappa_*$ between the nearest grid point and any candidate farther than $c_b/G$ from the truth. Hoeffding's inequality gives the same order of acquisition cost.
+
+In the second batch fix one ordinate $\gamma\in[G/2,G]$ and take references at offsets $0,\pi/2,\pi,3\pi/2$ from the coarse reference $\phi_0$. Half the difference of opposite sample means estimates each component of $\kappa_i(\cos\theta,\sin\theta)$, where $\theta=\gamma D_i-\phi_0$. The difference cancels the unknown common offset. Euclidean error at most $c\kappa_*Gd_*$ in this vector suffices to estimate its argument divided by $\gamma$ to order $d_*$. The sample counts for the four means give the preceding shot order. The submodel $a_i=1/2$ and $\kappa_i=\kappa_*$ gives the matching lower bound.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
