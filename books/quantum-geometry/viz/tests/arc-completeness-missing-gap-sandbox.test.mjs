@@ -387,22 +387,60 @@ for (const lens of ['omega', 'compilation']) {
 }
 await lab.context().close();
 
-// Each frame lists L, rotations, endpoints, best cosine, and points in transit.
+// Each frame lists the effective L, rotations, endpoints, best cosine and points in transit.
 // Budget readings stay at floor(L), even between stations after the orbit saturates.
+const belowTwo = 1.999999999;
+const snapsToTwo = 1.9999999995;
 const rotorCases = [
   { scene: 'fill', frames: [[0, 1, 1, '3/13', 0], [0.5, 1, 1, '3/13', 4],
-    [1, 7, 5, '3/5', 0], [3, 187, 125, '323/325', 0]] },
+    [1, 7, 5, '3/5', 0], [belowTwo, 7, 5, '3/5', 20], [2, 37, 25, '63/65', 0],
+    [2, 37, 25, '63/65', 0, snapsToTwo], [3, 187, 125, '323/325', 0]] },
   { scene: 'cage', seed: 'e1', seedLabel: 'e₁', frames: [[0, 1, 1, '3/13', 0], [0.5, 1, 1, '3/13', 4],
+    [belowTwo, 7, 5, '12/13', 1], [2, 18, 6, '12/13', 0],
     [2.5, 18, 6, '12/13', 0], [5, 24, 6, '12/13', 0]] },
   { scene: 'cage', seed: 'g236', seedLabel: '(2, 3, 6)/7', frames: [[0, 1, 1, '90/91', 0],
     [0.5, 1, 1, '90/91', 6], [3.5, 24, 24, '90/91', 0], [5, 24, 24, '90/91', 0]] }
 ];
 
+async function setRotorFrame(page, t, rate) {
+  const usesPlayback = t === belowTwo || t === snapsToTwo;
+  const start = usesPlayback ? 1.99 : t;
+  await page.locator('#now').evaluate((input, value) => {
+    input.value = String(value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, start);
+  if (!usesPlayback) return;
+  // The range input steps by 0.01. Advance one continuous playback frame from a value it can represent.
+  await page.locator('#play').evaluate((button, elapsed) => {
+    const requestFrame = window.requestAnimationFrame;
+    const now = performance.now;
+    const reducedMotion = TRV.reduceMotion;
+    const callbacks = [];
+    try {
+      window.requestAnimationFrame = (callback) => callbacks.push(callback);
+      performance.now = () => 0;
+      TRV.reduceMotion = false;
+      button.click();
+      callbacks.pop()(elapsed);
+      button.click();
+    } finally {
+      window.requestAnimationFrame = requestFrame;
+      performance.now = now;
+      TRV.reduceMotion = reducedMotion;
+    }
+    // Deliver the pending paint and the stopped clock callback before another case uses the clock.
+    for (const callback of callbacks) callback(elapsed);
+  }, (t - start) * 1000 / rate);
+}
+
 async function checkRotorPlayback(page, lang) {
-  const stageDescription = lang === 'zh'
-    ? ['有理端点（由完整旋子词到达）', '转动中的点（由绘图插值得到）', '词长向下取整后的目标空球冠']
-    : ['rational endpoints reached by completed rotor words', 'points in transit drawn by interpolation',
-      'empty cap at the rounded-down word length'];
+  const stageName = lang === 'zh'
+    ? /^同一个问题的五个画面：.*有理端点（由完整旋子词到达）和转动中的点（由绘图插值得到）.*当前词长向下取整后的目标空球冠/
+    : /^Five pictures of one question:.*rational endpoints reached by completed rotor words and points in transit drawn by interpolation.*empty cap at the current word length rounded down/;
+  const stage = page.locator('#stage').and(page.getByRole('group', { name: stageName }));
+  const handleName = lang === 'zh' ? '拖动或用方向键移动当前的量' : 'Drag or use the arrow keys to move the current quantity';
+  const handle = stage.getByRole('button', { name: handleName, exact: true });
+  check(`stage exposes a named group and its handle in ${lang}`, await stage.count() === 1 && await handle.count() === 1);
   const transitLabel = lang === 'zh' ? '转动中的点' : 'points in transit';
   for (const { scene, seed, seedLabel, frames } of rotorCases) {
     const [preset, , , output] = CARDS.find(([, cardScene]) => cardScene === scene);
@@ -412,27 +450,24 @@ async function checkRotorPlayback(page, lang) {
     for (const lens of ['compilation', 'omega']) {
       const compilation = lens === 'compilation';
       if (await lensButton.getAttribute('aria-pressed') !== String(compilation)) await lensButton.click();
-      for (const [t, rotations, endpoints, cosine, moving] of frames) {
-        await page.locator('#now').evaluate((input, t) => {
-          input.value = String(t);
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        }, t);
+      for (const [t, rotations, endpoints, cosine, moving, input = t] of frames) {
+        await setRotorFrame(page, input, scene === 'fill' ? 0.8 : 1.25);
         await settle(page);
-        const shown = await page.evaluate((output) => {
-          const { lang, lens, t } = window.ARC_GAP_DEBUG.state;
+        const shown = await page.evaluate(({ output, scene }) => {
+          const { lang, lens, t, at } = window.ARC_GAP_DEBUG.state;
           const legendItem = (color) => document.querySelector(`#legend .sw.${color}`)?.parentElement.textContent;
-          return { lang, lens, t, stage: document.getElementById('stage').getAttribute('aria-label'),
+          return { lang, lens, t, effective: at[scene], rail: document.getElementById('tau').textContent,
             violet: legendItem('vi'), cap: legendItem('mg'), reading: document.getElementById(output).textContent };
-        }, output);
+        }, { output, scene });
         const fields = shown.reading.split(' · ');
         const depth = Math.floor(t);
         const cap = lang === 'zh' ? `L = ${depth} 时的空球冠` : `empty cap at L = ${depth}`;
         const transit = lang === 'zh' ? `转动中 ${moving}` : `${moving} in transit`;
         const counts = seed ? fields.slice(2, 4) : fields.slice(1, 3);
         const endpointLabel = lang === 'en' ? 'endpoints' : scene === 'fill' && compilation ? '终点' : '端点';
-        check(`${scene} / ${seed ?? 'p = 5'} / ${lang} / ${lens} / L = ${t}: endpoints and drawing interpolation`,
-          shown.lang === lang && shown.lens === lens && shown.t === t
-          && stageDescription.every((phrase) => shown.stage.includes(phrase))
+        check(`${scene} / ${seed ?? 'p = 5'} / ${lang} / ${lens} / rail input ${input}: endpoints and drawing interpolation`,
+          shown.lang === lang && shown.lens === lens && shown.t === t && shown.effective === t
+          && (Number.isInteger(t) ? shown.rail === `L = ${t}` : shown.rail.startsWith('L ≈ '))
           && shown.violet?.includes(endpointLabel)
           && shown.violet.includes(transitLabel) === (moving > 0) && shown.cap === cap
           && fields[0] === `L = ${depth}` && (!seed || fields[1] === seedLabel)

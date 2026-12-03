@@ -570,9 +570,9 @@
   const FRESH = () => ({ at: { ...STILL }, seed: 'e1', mode: 'transverse' });
   const state = { scene: 'gram', ...FRESH(), lens: 0, cam: 'panorama', from: null, blend: 1 };
   const strictRail = (scene, mode) => scene === 'bridge' || (scene === 'collapse' && mode === 'conjugate');
-  function split(t, max, tolerance = TINY) {
-    const k = Math.min(Math.floor(t + tolerance), max);
-    return { k, f: k >= max || t - k < tolerance ? 0 : t - k };
+  function split(t) {
+    const k = Math.floor(t);
+    return { k, f: t - k };
   }
   const lerpAt = (arr, { k, f }) => lerp(arr[k], arr[Math.min(k + 1, arr.length - 1)], f);
   function bridgeDefectLabel(p, q, loop) {
@@ -641,10 +641,10 @@
   }
   /** Everything the page shows of a state. */
   function compute(s) {
-    const g = split(s.at.gram, RAILS.gram.max),
-      f = split(s.at.fill, RAILS.fill.max),
-      c = split(s.at.cage, RAILS.cage.max),
-      o = split(s.at.collapse, RAILS.collapse.max, s.mode === 'conjugate' ? 0 : TINY);
+    const g = split(s.at.gram),
+      f = split(s.at.fill),
+      c = split(s.at.cage),
+      o = split(s.at.collapse);
     const sF = lerpAt(S_STF, g),
       det = detF(sF),
       cage = CAGE[s.seed];
@@ -1830,6 +1830,7 @@
       collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${spindleApprox(go.spin.gram, 4)}`,
       bridge: `Σ e_λ ${gb.defectLabel}`
     }[s];
+    $('tau').innerHTML = railLabel(s, m);
     put('roKey', key);
     put('roKeySub', ` · ${L(...SCENE_NAME[s][state.lens])}`);
     put('roGram', gg.st ? `s = ${fstr(gg.st.s)} · 1/2, 1/4, ${fstr(gg.st.k31)} · B = ${fstr(gg.st.B)} · detGram3 = ${fstr(gg.st.det)} · 2√2` : `s ${approx(gg.s, 3)} · 1/2, 1/4, ${fix(gg.k31, 3)} · B ${approx(gg.B, 3)} · detGram3 ${approx(gg.det, 4)} · 2√2`);
@@ -1892,8 +1893,8 @@
   /* ---------- the rail ---------- */
   const playButtons = [$('play'), $('playBtn')];
   let stopAt = null,
-    exactPlayStart = null,
-    exactWasPlaying = false;
+    playStart = null,
+    wasPlaying = false;
   const rail = () => RAILS[state.scene];
   /** The first station strictly in the chosen direction, bounded by the rail ends. */
   function adjacentStation(t, direction, max) {
@@ -1906,10 +1907,8 @@
     return abs(v - back) < TINY ? back : v;
   }
   /** The rail label: an exact station, or the rounded value between two stations (never a bare ellipsis). */
-  function railLabel(scene, v) {
-    const { k, f } = split(v, RAILS[scene].max);
-    const at = { ...state.at, [scene]: v },
-      m = compute({ ...state, at });
+  function railLabel(scene, m) {
+    const { k, f, v } = m[scene];
     switch (scene) {
       case 'gram':
         return f > 0 ? `s ${approx(m.gram.s, 2)}` : `s = ${fstr(S_ST[k])}`;
@@ -1926,7 +1925,6 @@
   const clockOpts = {
     range: $('now'),
     speeds: $('speedChips'),
-    label: $('tau'),
     keys: false,
     loop: false,
     rate: RAILS.gram.rate,
@@ -1935,39 +1933,30 @@
     rangeStep: '0.01',
     max: RAILS.gram.max,
     t: STILL.gram,
-    format: (t) => railLabel(state.scene, settled(t)),
     onChange: (t, c) => {
-      const strict = strictRail(state.scene, state.mode);
-      if (strict) {
-        let exact = t;
-        const previous = state.at[state.scene];
-        if (exactPlayStart != null) {
-          exact = exactPlayStart;
-          exactPlayStart = null;
-        } else if (TRV.reduceMotion && exactWasPlaying && t > previous) {
-          // Correct a reduced-motion tick before the shared clock either schedules the next frame or stops.
-          exact = adjacentStation(previous, 1, c.max);
-          c.playing = exact < c.max;
-        }
-        if (exact !== t) c.set(exact, true);
-        t = exact;
+      const previous = state.at[state.scene];
+      if (playStart != null) {
+        t = playStart;
+        playStart = null;
+      } else if (TRV.reduceMotion && wasPlaying && t > previous) {
+        // The shared reduced-motion clock uses a tolerance when choosing its next station.
+        t = adjacentStation(previous, 1, c.max);
+        c.playing = t < c.max;
       }
-      exactWasPlaying = strict && c.playing;
+      // Store a deliberate snap in both the clock and the displayed state.
+      t = settled(t);
+      if (stopAt != null && c.playing && t >= stopAt) {
+        t = stopAt;
+        c.playing = false;
+      }
+      if (t !== c.t) c.set(t, true);
+      state.at[state.scene] = t;
+      wasPlaying = c.playing;
+      if (!c.playing) stopAt = null;
       for (const button of playButtons) {
         button.textContent = c.playing ? '❚❚' : button.id === 'play' ? '▶' : '▷';
         button.setAttribute('aria-pressed', String(c.playing));
       }
-      // The bridge and conjugate rails keep values immediately beside a station.
-      state.at[state.scene] = settled(t);
-      // a card plays from its start up to its still and parks there; a step button plays one step
-      if (stopAt != null && c.playing && t >= (strict ? stopAt : stopAt - TINY)) {
-        const s = stopAt;
-        stopAt = null;
-        c.pause();
-        c.set(s);
-        return;
-      }
-      if (!c.playing) stopAt = null;
       paint();
     }
   };
@@ -1984,8 +1973,8 @@
     state.at[state.scene] = at;
   }
   function playRail() {
-    // The shared clock restarts near its end. On strict rails only the endpoint restarts.
-    if (strictRail(state.scene, state.mode) && !clock.playing) exactPlayStart = clock.t === clock.max ? 0 : clock.t;
+    // Restart only at the effective endpoint, even when the shared clock would restart earlier.
+    if (!clock.playing) playStart = clock.t === clock.max ? 0 : clock.t;
     clock.play();
   }
   function toggleRail() {
@@ -1997,8 +1986,7 @@
     clock.pause();
     if (key === 'Home') clock.set(0);
     else if (key === 'End') clock.set(clock.max);
-    else if (strictRail(state.scene, state.mode)) clock.set(adjacentStation(clock.t, RAIL_KEYS[key], clock.max));
-    else clock.stepBy(RAIL_KEYS[key]);
+    else clock.set(adjacentStation(clock.t, RAIL_KEYS[key], clock.max));
   }
   // The focused rail adds vertical arrows and PageUp/PageDown to the document shortcuts.
   const RAIL_KEYS = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1, Home: 0, End: 0 };
@@ -2055,7 +2043,7 @@
   }
   $('now').addEventListener('input', () => {
     stopBootPlay();
-    exactWasPlaying = false;
+    wasPlaying = false;
   }, true);
   document.addEventListener(
     'keydown',
@@ -2145,7 +2133,7 @@
     const next = normMode(mode);
     if (next === state.mode) return;
     state.mode = next;
-    if (state.scene === 'collapse') clock.set(clock.t, true);
+    if (state.scene === 'collapse') clock.set(clock.t);
     aim(600);
   }
   const sChips = kit.chips($('sChips'), 's', (v) => steer('gram', () => clock.set(stationIn('gram', v))));
@@ -2170,15 +2158,8 @@
   function nextStep() {
     stopBootPlay();
     clock.pause();
-    if (strictRail(state.scene, state.mode)) {
-      if (clock.t === clock.max) clock.set(0);
-      stopAt = adjacentStation(clock.t, 1, clock.max);
-    } else {
-      const k = Math.floor(state.at[state.scene] + TINY),
-        end = rail().max;
-      if (k >= end) clock.set(0);
-      stopAt = (k >= end ? 0 : k) + 1;
-    }
+    if (clock.t === clock.max) clock.set(0);
+    stopAt = adjacentStation(clock.t, 1, clock.max);
     playRail();
   }
   $('stageAct').addEventListener('click', nextStep);
