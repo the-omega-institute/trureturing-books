@@ -984,7 +984,7 @@ This seed also admits every one of the sixty-four possible first gates. Each coo
 
 Both inputs display payload $2$ at the midpoint. Their full registers there are $14$ and $38$, respectively. Both halt at $58$. If the complete midpoint states agreed, deterministic updates would give identical later payloads, yet the third-step readings differ for the two orders. At that stage the controller therefore needs at least two distinguishable states, or one binary choice. The table uses exactly two tags at that stage. The comparison budget assigns one unit per successful instruction. Prime ratios implement control and the payload uses the native bilateral gates.
 
-## Minimum four-step chord gap at a missing norm-five arc
+## Minimum four-step chord gap with the norm-thirteen arc missing
 
 <a id="mirror-arc-depth-four-missing-prime-exact-gap"></a>
 
