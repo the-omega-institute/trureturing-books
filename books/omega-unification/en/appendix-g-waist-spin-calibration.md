@@ -619,11 +619,31 @@ $$
 
 `MODEL / ARGUED` Hold the spatial metric, initial magnetic connections and zero preparations fixed. Allow the constant positive coupling $c=\kappa_{\mathrm E}w$ common to both factors to vary with the choice of initial data. With unit curvature generators in the orthonormal frame, normalize the magnetic energy density as $w\sum_{i<j}|F_{ij}|^2/2$. Put $x=2+1/f(s_\gamma)$, $A(y)=4y+y^2$, $P(y)=2y^2+y^4/4$, and $M(x)=(x+q_0)(1+(x^2+q_0^2)/4)$. The central Hamiltonian constraint gives $\kappa_{\mathrm E}\pi_0^2=2[A(q_0)-cP(q_0)]$, so $0<c<c_{\max}=A(q_0)/P(q_0)$ admits a smooth positive normal momentum near the center. The initial angular acceleration difference is $\partial_\tau^2D(0,s_\gamma)=(x-q_0)[1+(x+q_0)/2-cM(x)]$. Its leading $\gamma^{-2}$ coefficient changes from positive to negative at $c_*=(1+q_0)/M(q_0)$. `CERT` The thresholds are $c_*\approx0.02357614$ and $c_{\max}\approx0.11611652$. The admissible choices $c=1/256$ and $c=1/32$ give positive and negative initial differences, respectively, at both positive zeros 1 and 6709. For each noncritical coupling, smoothness preserves the high-zero sign over a sufficiently short positive proper-time interval for that coupling. [Critical coupling, initial constraint and interval replay](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367373662)
 
-`ARGUED / CERT` At $c=c_*$, set $d=x-q_0$ and $b_*=1/2-c_*(1+3q_0^2/2)$. The initial difference equals $d^2(b_*-c_*q_0d-c_*d^2/4)$. Since $\gamma^2d\to\sqrt2/8$, we have $\gamma^4\partial_\tau^2D(0,s_\gamma)\to b_*/32\approx-0.03664118$. `OPEN` The quartic decay describes the initial acceleration. At fixed nonzero proper time, the length difference may contain a $\tau^4s_\gamma^2$ term. Its sign and size require control of the mixed derivative in the evolution.
+`ARGUED / CERT` At $c=c_*$, set $d=x-q_0$ and $b_*=1/2-c_*(1+3q_0^2/2)$. The initial difference equals $d^2(b_*-c_*q_0d-c_*d^2/4)$. Since $\gamma^2d\to\sqrt2/8$, we have $\gamma^4\partial_\tau^2D(0,s_\gamma)\to b_*/32\approx-0.03664118$.
+
+`MODEL / CERT` Set $c=c_*$ in the smooth local Einstein–Yang–Mills–scalar development of the double-waist data above. The gauge fields evolve under their field equations. The calculation includes changes in the magnetic field and its metric contraction, as well as the electric field induced by the covariant divergence of the initial curvature. ADM evolution and an independent coordinate expansion give the same coefficients over $\mathbb Q(\sqrt2)$, and a separate Arb interval calculation checks them. [Field equations, exact certificate, and interval check](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367674938)
+
+$$
+\begin{aligned}
+J&=[\tau^4s^2]D=-\frac{1385246}{8405}-\frac{5884243}{50430}\sqrt2<0,\\
+B&=[\tau^2s^4]D=-\frac{3269}{41}-\frac{4615}{82}\sqrt2<0.
+\end{aligned}
+$$
+
+`ARGUED` The reflection and exchange symmetries above and Taylor's formula give $D(\tau,s)=\tau^2s^2[J\tau^2+Bs^2+O((\tau^2+s^2)^2)]$. Both coefficients are negative, so for every sufficiently small nonzero $s$ we have $D<0$ throughout a common short interval of positive proper times. At each fixed positive proper time in that interval, the RH Cayley label $s_\gamma$ gives
+
+$$
+\begin{aligned}
+D(\tau,s_\gamma)&=\frac{C_\tau}{\gamma^2}+O_\tau(\gamma^{-4}),\\
+C_\tau&=\frac{r_0^2J}{4}\tau^4+O(\tau^6)<0.
+\end{aligned}
+$$
+
+The high-zero tail thus decays as $\gamma^{-4}$ for the initial acceleration difference and as $\gamma^{-2}$ for the length difference at fixed positive proper time.
 
 `ARGUED` With the gravitational coupling and normalization specified, an independent measurement of the central scalar normal momentum $\pi_0$ gives $c=[A(q_0)-\kappa_{\mathrm E}\pi_0^2/2]/P(q_0)$ for the prediction, without measuring the angular difference first. The same geometry and RH scale admit both signs of the response above. `OPEN` Determining the coupling or the initial matter data from a single action remains part of the unification problem.
 
-`OPEN` Smoothness and the positive initial coefficient establish the existence of a common interval. Giving its duration in seconds or testing a specified timestamp still requires quantitative bounds on the remainder in the evolution. In the actual development it remains open whether the two marked routes can retain equal elapsed time and what relative holonomy they give in a common frame when elapsed times agree. Deriving the coupling, scalar data and zero-based preparation from one master connection remains open as well. [Smooth evolution argument, coefficient replay and samples at actual zeros](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367244300)
+`OPEN` To give the duration of these short intervals in seconds or test the sign at a specified positive proper time and zero ordinate, one still needs quantitative bounds on higher derivatives of the local evolution to control the Taylor remainder. In the actual development it remains open whether the two marked routes can retain equal elapsed time and what relative holonomy they give in a common frame when elapsed times agree. Deriving the coupling, scalar data and zero-based preparation from one master connection remains open as well. [Smooth evolution argument, coefficient replay and samples at actual zeros](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7367244300)
 
 The same native frame can probe how two observers see free fall. Equip a semi-Riemannian submersion $\pi$ from the seven-dimensional parent to four-dimensional spacetime with two direction selectors. The three left signs $s$ select the horizontal four-velocity $X_s=\Gamma(e_0+\beta s/\sqrt3)$, where $0<\beta<1$ and $\Gamma=(1-\beta^2)^{-1/2}$. The three right signs $t$ select a unit direction $n_t=t/\sqrt3$ in the three-dimensional vertical space. Launch a null geodesic along $X_s+n_t$ and measure the acceleration of its projection perpendicular to $d\pi X_s$ at the launch event. Direction preparation and acceleration measurement are additional instrument assumptions. Writing $B=\nabla d\pi$, each reading gives the transverse part of $B(X_s+n_t,X_s+n_t)$.
 
