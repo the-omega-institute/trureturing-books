@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "64bc1380f7ded1296d9be47a4965c2201db2fe87",
-  "pinned_at": "2026-12-03T05:43:01Z",
+  "commit": "e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c",
+  "pinned_at": "2026-12-03T05:51:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14799,6 +14799,19 @@
       "statement_id": "sha256:6fce0ca4546a1283b59987a919408596d4287557838aff1d7c61d73490201505",
       "line": 582,
       "signature": "theorem three_clock_uniform_stability : ∃ C : ℝ, 0 < C ∧ ∀ (p q : Fin 64 → ℝ) (x y η : ℝ), (∑ i, p i) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → (∀ i, |mean p x (threeClockCommand i) - mean q y (threeClockCommand i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability.exists_late_uniform_stable_schedule": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/LateRateDelayStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.LateRateDelayStability.exists_late_uniform_stable_schedule",
+      "kind": "theorem",
+      "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
+      "line": 301,
+      "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
