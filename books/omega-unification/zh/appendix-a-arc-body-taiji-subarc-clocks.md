@@ -566,6 +566,43 @@ $$
 
 若 $1148d<\sqrt2$，轨道上的每个像与 $q_0$ 的内积都为正。它们的平均是非零不动向量。五个端点与该向量的内积必须相同，这与仿射张成矛盾。在以 RH 为条件的 Cayley 准备中，$d=2/\sqrt{4\gamma^2+1}<1/\gamma$。所以 $\gamma>1148/\sqrt2$ 时，两种六腿最优构形的前四腿端点都无法置于同一个原生轨道，相邻端点之间允许多枚门时也如此。最优的角度阈值仍待确定。[64 个双侧原生门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
+## 对跖闭合的交叠界与转角误差 {#ou-antipodal-right-return-stability}
+
+$\mathbb{RP}^3$ 中的等长急角射影路线可以闭合到对跖旋子。取 $\mathbb R^4$ 中的单位提升，写 $q_{j+n}=-q_j$，共同相邻交叠为 $c\in(0,1)$。若 $t_j$ 是到达时的前进切向与出发切向的夹角余弦，则 $q_{j-1}\cdot q_{j+1}=c^2-(1-c^2)t_j$。以下几何界在闭合接点也使用带号比较。
+
+令 $Q=(q_0,\ldots,q_{n-1})/\sqrt n$，用带对跖符号的移位 $S$ 作用于顶点列。对称算子 $X=(S+S^{\mathsf T})/2$ 的谱点是 $\cos((2k+1)\pi/n)$。它在 $Q$ 上的一阶矩为 $c$，二阶矩为 $(1+M)/2$，其中 $M=c^2-(1-c^2)\bar t$，$\bar t$ 对所有循环接点取平均。这个两矩检验与 [Cayley 谱判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) 使用同一种正性原理。
+
+记 $\theta=\pi/n$、$a=\cos\theta$。奇数 $n\ge5$ 时，$(a-X)(X+1)$ 的正性给出 $M\le2a+2(a-1)c-1$。偶数 $n\ge6$ 时，$X^2\le a^2I$ 给出 $M\le2a^2-1$。在精确直角处，这两式化为 $c\le c_*$，其中奇数腿的 $c_*=2a-1$，偶数腿的 $c_*=\sqrt{2a^2-1}$。当 $n=3,4$ 时对应的上界为零。一条急角腿不能闭合，两腿对跖回返的隔步交叠为 $-1$。
+
+对奇数 $n\ge5$ 或偶数 $n\ge6$，当 $c_*\le c\le a$ 时，最坏转角余弦绝对值的最小值为
+
+$$
+\min \max_j|t_j|=\begin{cases}(c+1-2a)/(1-c),& n\text{ 为奇数},\\
+(c^2-2a^2+1)/(1-c^2),&n\text{ 为偶数}.\end{cases}
+$$
+
+平均转角余弦给出下界，达到下界的路线各接点有相同转角余弦。奇数腿取 $q_j=(A(-1)^j,B\cos(j\theta),B\sin(j\theta),0)$，其中 $A^2=(a-c)/(1+a)$，$B^2=(1+c)/(1+a)$。隔步交叠为 $A^2+B^2\cos(2\theta)$，达到谱矩上界。偶数腿用频率为 $\theta,\pi-\theta$ 的两个正交圆模，平方权重分别为 $(1+c/a)/2,(1-c/a)/2$，隔步交叠同为 $\cos(2\theta)$，达到偶数腿上界。当 $c=a$ 时，两种构造均退化为在一条大圆上细分，接点沿原切向继续。
+
+对五腿精确直角的负闭合 Gram，特征值为 $1+\varphi c+(\varphi-1)c^2$ 重二、$(1+c)(1-\varphi c)$ 重二、$1-2c+2c^2$ 单重，其中 $\varphi=(1+\sqrt5)/2$。仅当 $c=1/\varphi$ 时它半正定且秩至多四，此时秩为三。正闭合的五腿 Gram 对所有 $0<c<1$ 都正定且秩为五。因此 $\mathbb{RP}^3$ 中最短的奇数精确直角回返是五腿。其交叠为黄金比倒数，具有共同平方范数的整数或有理坐标代表元无法实现。
+
+在上述腿数范围，取 $\delta\in[0,1]$ 并要求 $\max_j|t_j|\le\delta$，最大交叠依奇偶性为 $(2a-1+\delta)/(1+\delta)$ 或 $\sqrt{(2a^2-1+\delta)/(1+\delta)}$。由[经典 RH 的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，真实正高度 $\gamma$ 的非平凡零点位于 $1/2+i\gamma$。其 Cayley 交叠为 $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$。奇数腿计数至少为 $\pi/\arccos(1-(1+\delta)(1-c_\gamma)/2)$，偶数腿至少为 $2\pi/\arccos(1-(1+\delta)(1-c_\gamma^2))$。取整前两个实数阈值均为 $\pi\sqrt{2/(1+\delta)}\,\gamma+O(\gamma^{-1})$。$\mathbb{RP}^3$ 中五腿精确直角回返的标定高度为 $\varphi^{3/2}/2<2$，低于第一正零点。[第一正零点证书](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+### 极值傅里叶模的稳定性 {#ou-antipodal-extremal-mode-stability}
+
+奇数腿时令 $P$ 投影到 $X$ 的 $-1,a$ 特征空间，偶数腿时取 $-a,a$。记 $E=\|(I-P)Q\|^2$。当 $n=3,4$ 时，这些空间覆盖整个谱且 $E=0$。奇数 $n\ge5$ 和偶数 $n\ge6$ 时，对应非负多项式在谱上的最小正值分别为 $g_o=(a+\cos(2\theta))(1-\cos(2\theta))$ 和 $g_e=a^2-\cos^2(3\theta)$。奇数腿余下的谱从 $-\cos(2\theta)$ 延伸到 $\cos(3\theta)$，多项式为凹函数，从左端点到右端点的函数差是区间长度乘以 $(1-a^2)(4a-2)$。偶数腿余下谱点的最大绝对值是 $\cos(3\theta)$。取二次型得到
+
+$$
+E\le\begin{cases}[\,(1+c)(c_*-c)+(1-c^2)\bar t\,]/(2g_o),&n\text{ 为奇数},\\
+[\,c_*^2-c^2+(1-c^2)\bar t\,]/(2g_e),&n\text{ 为偶数}.
+\end{cases}
+$$
+
+间隙尺度为 $g_o=4\pi^2/n^2+O(n^{-4})$ 和 $g_e=8\pi^2/n^2+O(n^{-4})$，故将交叠亏损换为均方投影距离上界时，系数按腿数的平方增长。
+
+偶数 $n\ge6$ 时，将投影顶点写为 $p_j=x_j+(-1)^j y_j$，其中 $x_j=v\cos(j\theta)+w\sin(j\theta)$，$y_j=r\cos(j\theta)+s\sin(j\theta)$。令 $D$ 逐顶点乘以 $(-1)^j$，且移位向前作用 $(Sp)_j=p_{j+1}$，其中 $p_n=-p_0$。$D$ 和 $DS$ 都保持投影子空间与余项子空间，所以范数与相邻交叠的交替分量在投影上的误差对余项是二次的。具体有 $|v\cdot r+w\cdot s|\le E$ 及 $|r\cdot w-v\cdot s|\le E/\sin\theta$。后一带号系数等于 $n^{-1}\sum_{j=0}^{n-1}(-1)^j p_j\cdot p_{j+1}$ 除以 $\sin\theta$。$DS$ 的对称部分 $D(S-S^{-1})/2$ 的平方为 $-(S-S^{-1})^2/4$。由其余项算子范数，当 $n\equiv0\pmod4$ 时，后一分子可收紧到 $E\cos\theta$。
+
+投影保持闭合符号。几何逼近精度与直角接点可以分离。取 $n=8$、$b=\cos(3\theta)$，让频率为 $\theta,5\theta$ 的两个正交圆模的平方权重为 $a/(a+b),b/(a+b)$。相邻与隔步交叠分别为 $a-b$、$(a-b)^2$。投影只保留第一个圆模，归一后隔步交叠为 $\cos(2\theta)<a^2$，各接点随即偏离直角。原路线走三周，仍然负闭合，在 $24$ 腿谱上的极值模投影则为零。投影界控制到指定模式的距离，恢复极值直角路线还需要范数与局部比较。
+
 ## 七段正交路径的最小竖向分量 {#ou-seven-leg-sharp-clock}
 
 在圆度量的单位四元数球面上取七段等长急弧，写成 $g_i=\cos\alpha+\sin\alpha\,u_i$，其中 $u_i$ 为单位纯虚四元数。所有循环接点都正交，即 $u_i\cdot u_{i+1}=0$。在左坐标中固定 Hopf 轴 $\mathbf k$。令 $H=\max_i|u_i\cdot\mathbf k|$、$s=\sin(\pi/14)$、$a=\sqrt{s/(1+s)}$ 及 $\phi=\arcsin\sqrt{s}$。射影闭合允许 $g_0\cdots g_6=\pm1$。锐界为 $H\ge a$。在下列三个角上，射影闭合路径恰能取等。

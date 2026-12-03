@@ -566,6 +566,43 @@ The native gates lie in the bilateral action group of the 24 Hurwitz units. The 
 
 If $1148d<\sqrt2$, each image has positive inner product with $q_0$. Their average is a nonzero fixed vector. All five endpoints must then have the same inner product with that vector, contradicting the affine span. In the RH-conditioned Cayley preparation, $d=2/\sqrt{4\gamma^2+1}<1/\gamma$. Thus $\gamma>1148/\sqrt2$ precludes placing even the first four legs of either six-leg optimum in a common native orbit, including when several gates are allowed between consecutive endpoints. The optimal angle threshold remains open. [64 bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
+## Overlap and turn error at an antipodal return {#ou-antipodal-right-return-stability}
+
+An acute equal-leg projective route in $\mathbb{RP}^3$ can close at the antipodal lift. Take unit lifts in $\mathbb R^4$, write $q_{j+n}=-q_j$, and let $c\in(0,1)$ be their common adjacent overlap. If $t_j$ is the cosine between the incoming forward tangent and the outgoing tangent, then $q_{j-1}\cdot q_{j+1}=c^2-(1-c^2)t_j$. The geometric bounds here use signed comparisons across the cyclic junction.
+
+Let $Q=(q_0,\ldots,q_{n-1})/\sqrt n$ and let $S$ shift the stack, including the antipodal sign. The symmetric operator $X=(S+S^{\mathsf T})/2$ has spectral points $\cos((2k+1)\pi/n)$. Its first moment on $Q$ is $c$ and the second is $(1+M)/2$, where $M=c^2-(1-c^2)\bar t$ and $\bar t$ averages all cyclic turns. This two-moment test uses the same positivity principle as the [Cayley spectral criterion](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap).
+
+Put $\theta=\pi/n$ and $a=\cos\theta$. For odd $n\ge5$, positivity of $(a-X)(X+1)$ gives $M\le2a+2(a-1)c-1$. For even $n\ge6$, $X^2\le a^2I$ gives $M\le2a^2-1$. At right joins these bounds become $c\le c_*$, where $c_*=2a-1$ for odd $n$ and $c_*=\sqrt{2a^2-1}$ for even $n$. At $n=3,4$ the corresponding upper bounds are zero. A one-leg acute cycle cannot close, and a two-leg antipodal cycle has gap-two overlap $-1$.
+
+For odd $n\ge5$ or even $n\ge6$ and $c_*\le c\le a$, the least possible worst turn cosine in absolute value is
+
+$$
+\min \max_j|t_j|=\begin{cases}(c+1-2a)/(1-c),& n\text{ odd},\\
+(c^2-2a^2+1)/(1-c^2),&n\text{ even}.\end{cases}
+$$
+
+The lower bounds follow from the mean turn, and a route at equality has the same turn cosine at every vertex. For odd $n$, take $q_j=(A(-1)^j,B\cos(j\theta),B\sin(j\theta),0)$ with $A^2=(a-c)/(1+a)$ and $B^2=(1+c)/(1+a)$. The overlap across two steps is $A^2+B^2\cos(2\theta)$, saturating the moment bound. For even $n$, use two orthogonal circle modes of frequencies $\theta,\pi-\theta$, with squared weights $(1+c/a)/2,(1-c/a)/2$. Both give gap-two overlap $\cos(2\theta)$, saturating the even bound. At $c=a$, both constructions reduce to a great circle subdivided into straight joins.
+
+For five exact right joins the negative-closing Gram has eigenvalues $1+\varphi c+(\varphi-1)c^2$ twice, $(1+c)(1-\varphi c)$ twice and $1-2c+2c^2$ once, where $\varphi=(1+\sqrt5)/2$. It is positive semidefinite of rank at most four exactly at $c=1/\varphi$, with rank three. The positively closed five-leg Gram is positive definite of rank five for all $0<c<1$. Thus five is the least odd exact right return in $\mathbb{RP}^3$. Its overlap is the reciprocal golden ratio, which excludes integer-coordinate or rational-coordinate representatives of a common squared norm.
+
+For these length ranges and turn error $\max_j|t_j|\le\delta\in[0,1]$, the largest overlap is $(2a-1+\delta)/(1+\delta)$ or $\sqrt{(2a^2-1+\delta)/(1+\delta)}$ according to parity. The [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places an actual nontrivial zero with positive ordinate $\gamma$ at $1/2+i\gamma$. Its Cayley overlap is $c_\gamma=(4\gamma^2-1)/(4\gamma^2+1)$. The required leg count is at least $\pi/\arccos(1-(1+\delta)(1-c_\gamma)/2)$ for odd $n$, and at least $2\pi/\arccos(1-(1+\delta)(1-c_\gamma^2))$ for even $n$. Both real thresholds are $\pi\sqrt{2/(1+\delta)}\,\gamma+O(\gamma^{-1})$ before rounding. The height for a five-leg exact right return in $\mathbb{RP}^3$ would be $\varphi^{3/2}/2<2$, below the first positive ordinate. [First positive ordinate certificate](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+### Stability of the extremal Fourier modes {#ou-antipodal-extremal-mode-stability}
+
+Let $P$ project onto the eigenspaces of $X$ at $-1,a$ in odd length, or at $-a,a$ in even length. Put $E=\|(I-P)Q\|^2$. For $n=3,4$ these spaces exhaust the spectrum and $E=0$. For odd $n\ge5$ and even $n\ge6$, the least positive values of the respective nonnegative polynomials are $g_o=(a+\cos(2\theta))(1-\cos(2\theta))$ and $g_e=a^2-\cos^2(3\theta)$. For the odd polynomial the remaining spectral interval runs from $-\cos(2\theta)$ to $\cos(3\theta)$. The polynomial is concave, and its change from the left endpoint to the right is the interval length times $(1-a^2)(4a-2)$. In the even case the largest remaining absolute spectral point is $\cos(3\theta)$. Taking quadratic forms gives
+
+$$
+E\le\begin{cases}[\,(1+c)(c_*-c)+(1-c^2)\bar t\,]/(2g_o),&n\text{ odd},\\
+[\,c_*^2-c^2+(1-c^2)\bar t\,]/(2g_e),&n\text{ even}.
+\end{cases}
+$$
+
+The gap scales are $g_o=4\pi^2/n^2+O(n^{-4})$ and $g_e=8\pi^2/n^2+O(n^{-4})$. Thus the coefficient converting overlap deficit to the upper bound on mean squared projection distance grows quadratically in the leg count.
+
+For even $n\ge6$, write the projected vertices as $p_j=x_j+(-1)^j y_j$, with $x_j=v\cos(j\theta)+w\sin(j\theta)$ and $y_j=r\cos(j\theta)+s\sin(j\theta)$. Let $D$ multiply by $(-1)^j$ and let the shift act forward as $(Sp)_j=p_{j+1}$ with $p_n=-p_0$. Both $D$ and $DS$ preserve the projected and residual subspaces, so the alternating norm and adjacent-overlap discrepancies on the projection are quadratic in the residual. In particular $|v\cdot r+w\cdot s|\le E$ and $|r\cdot w-v\cdot s|\le E/\sin\theta$. The latter signed coefficient equals $n^{-1}\sum_{j=0}^{n-1}(-1)^j p_j\cdot p_{j+1}$ divided by $\sin\theta$. The symmetric part $D(S-S^{-1})/2$ of $DS$ squares to $-(S-S^{-1})^2/4$. Its residual norm sharpens the numerator to $E\cos\theta$ for $n\equiv0\pmod4$.
+
+Projection preserves the closing sign. Its geometric accuracy and the right-join equations can separate. For $n=8$, let $b=\cos(3\theta)$ and take the two orthogonal circle modes at $\theta,5\theta$ with weights $a/(a+b),b/(a+b)$. Their adjacent and gap-two overlaps are $a-b$ and $(a-b)^2$. Projection retains only the first mode. Its normalized vertices have gap-two overlap $\cos(2\theta)<a^2$, so the joins cease to be right. Three traversals of the original route still close negatively and project to zero in the $24$-leg spectrum. The projection estimate controls distance to the specified modes. The norm and local comparisons are also needed to reconstruct an extremal right route.
+
 ## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
 
 Consider seven equal acute legs on the round unit quaternion sphere, written $g_i=\cos\alpha+\sin\alpha\,u_i$ with unit imaginary directions $u_i$. The cyclic joins are right, so $u_i\cdot u_{i+1}=0$. The Hopf axis $\mathbf k$ is fixed in left coordinates. Let $H=\max_i|u_i\cdot\mathbf k|$, $s=\sin(\pi/14)$, $a=\sqrt{s/(1+s)}$ and $\phi=\arcsin\sqrt{s}$. Projective closure allows $g_0\cdots g_6=\pm1$. The sharp bound is $H\ge a$. Equality at a projective return occurs at exactly these angles.
