@@ -16124,6 +16124,19 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Conditioning/TwoLevelContrastRadius.two_level_fit_radius_endpoints": {
+      "module": "D5/S3/Observer/Conditioning/TwoLevelContrastRadius",
+      "name": "D5.S3.Observer.Conditioning.TwoLevelContrastRadius.two_level_fit_radius_endpoints",
+      "kind": "theorem",
+      "statement_id": "sha256:76ad0c62fe84c9fa8f88b8d13a85dd2bee8e778fb5d1795a7915dd6531c2151f",
+      "line": 178,
+      "signature": "theorem two_level_fit_radius_endpoints {n : ℕ} (t : Trial n) (d : ℝ) : radiusLaw t d (error t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Conditioning/TwoSignGateImage.coefficient_body": {
       "module": "D5/S3/Observer/Conditioning/TwoSignGateImage",
       "name": "D5.S3.Observer.Conditioning.TwoSignGateImage.coefficient_body",

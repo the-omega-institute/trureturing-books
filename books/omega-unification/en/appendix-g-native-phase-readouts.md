@@ -127,6 +127,30 @@ $$
 
 A closest planar pair consists of a short-arc boundary point of the first cap and a point on the projected chord of the second. The negative term $-\cot(\nu/2-\epsilon)$ dominates the logarithmic derivative, so the optimal planar tilt is exactly zero. [Finite tilt and exact planar formula](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
 
+## When two readings must belong to one orthogonal frame {#ou-common-frame-corner-threshold}
+
+In the [right-corner transport experiment](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates), take two directed orthogonal input axes $e_1,e_2$. The two clean lists come from rotations with principal relative angle $\theta\in[0,\pi]$ about a unit axis $n$. After registering at the midpoint, write the clean rotations as $Q^{\pm1}$, where $Q$ turns through $\theta/2$. Every measured list must be $Re_1,Re_2$ for a single $R\in SO(3)$. Measure the largest of its four Euclidean direction errors. This is the common spinor conjugation model of the Clifford–Hopf readout. The two directed columns determine the rotation and retain the two opposite spinor lifts as one class.
+
+Set $c=\cos(\theta/2)$, $s=\sin(\theta/2)$, $h=1-c$, and order the two axes so that $a=n_1^2\le b=n_2^2$. The individual sphere ambiguity radius on $e_1$ is $\sqrt{2-2\sqrt{c^2+s^2a}}$. It equals the common-frame radius exactly when
+$$
+b-a\ge s^2b(1-a).
+$$
+A zero $a$ or angle gives equality of the two radii at the geodesic midpoint. The criterion includes its boundary.
+
+For the remaining case, $a>0$ and $s>0$. The clean column means and half-differences are $m_j=ce_j+h n_jn$ and $d_j=s(n\times e_j)$. The smaller dot on the first axis is at most $\sqrt L=\|m_1\|$, where $L=c^2+s^2a>0$, and attaining it fixes $Re_1=m_1/\sqrt L$. Project $m_2,d_2$ to its orthogonal plane by $P$. The largest simultaneous second-axis dot is the distance from zero to the segment $Pm_2+[-1,1]Pd_2$. The direction of a nonzero closest point attains that value by the closest-point inequality. A perpendicular direction attains zero when the segment contains zero. With $P_0=1-s^2b$, $U=\|Pm_2\|^2$, $V=\|Pd_2\|^2=s^2aP_0/L>0$, and $W=Pm_2\cdot Pd_2$, the full line has squared distance
+$$
+U-W^2/V=L+\frac{s^2}{P_0}\bigl(b-a-s^2b(1-a)\bigr).
+$$
+Here $W^2=s^6c^2ab(1-a-b)/L^2$. If $|W|>V$, then $s^2c^2b(1-a-b)>aP_0^2$ and $s^2(1-a-b)\le P_0$, giving $c^2b>aP_0$. This already makes the displayed correction positive. A negative correction therefore puts the minimizing point on the segment and prevents the threshold equality.
+
+### The tied axes at every angle
+
+For two or three orthogonal measured axes, suppose at least two tie for the smallest squared axis coordinate $m^2$. The midpoint attains the common-frame radius $\sqrt{2h(1-m^2)}$. At zero angle the only exact frame is $I$. When $m=0$, the mean on a limiting axis already bounds the score by $c$, and $I$ attains it. For a positive tie and $\theta>0$, the smaller dot for a unit reported column $u_j$ is $f_j(c)=m_j\cdot u_j-s|(n\times e_j)\cdot u_j|$. Subtracting the midpoint score gives $h(f_j(0)-n_j^2)-c(1-e_j\cdot u_j)-(s-h)|(n\times e_j)\cdot u_j|$. Thus attaining the midpoint score on both tied axes forces $f_j(0)\ge m^2$ on both.
+
+Choose signs with $n_j=m>0$ on the tied axes. At $c=0$, write $u_j=z_j(n+t_j)$, $z_j=n\cdot u_j>0$, with $t_j\perp n$. Let $k=\sqrt{1-m^2}$, $a_j=(e_j-mn)/k$, $p_j=n\times a_j$, and $t_j=x_j a_j+y_j p_j$. Then $f_j(0)\ge m^2$ gives $m\sqrt{1+x_j^2+y_j^2}+(k/m)|y_j|\le1$. Cauchy–Schwarz with $(1,k/m,0)$ puts $t_j$ in the convex hull of $\pm(e_j/m-n)$ and $\pm m(n\times e_j)$. For the two axes, the absolute dots between vertex types are $1,|n_3|,m^4$, respectively for two first-type, mixed, and two second-type vertices. Orthogonality requires $t_1\cdot t_2=-1$. This forces first-type vertices of matching signs, so the reported rotation is $I$ or the half-turn about $n$. At $c>0$ only $I$ retains the midpoint score. At $c=0$ both rotations attain it on the tied axes and meet the common error bound on an untied third axis.
+
+For the Cayley right-corner angle $\theta=2\arctan(1/(4\gamma^2))$, the criterion for $0<a<b$ becomes $\gamma^4\ge a(1-b)/(16(b-a))$. For a positive tie the squared-radius excess over independent sphere reports is asymptotic to $m^2(1-m^2)/(1024\gamma^8)$, since $2(\sqrt{c^2+s^2m^2}-c-hm^2)=2h^2m^2(1-m^2)/(\sqrt{c^2+s^2m^2}+c+hm^2)$. Classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line ordinates for this calibrated model.
+
 ## How should two probes and their laboratory frame be chosen? {#ou-fiber-shared-single-rotor-frame}
 
 Read $Rj,Rk$ from one rotor preparation. The rotation balls are centered at the identity and a half-turn about $i$, with radii $\alpha-t,\pi-\alpha-t$. The same laboratory frame measures both columns. For each frame, minimize the maximum absolute difference across the six coordinates. Write $D_{\rm best}(\alpha,t)$ for the maximum of this clean box distance over laboratory frames.
@@ -748,9 +772,7 @@ Each route has joint terminal state $\sum_h M_{r,h}\psi\otimes|h\rangle$. The tw
 For a unit input $\psi$ put $b_h=(M_{1,h}+M_{2,h})\psi/2$. Retain the pointers and read only the in-phase port. Then
 
 $$
-
 P_+=\sum_h\|b_h\|^2\ \ge\ \frac1m\left\|\sum_h b_h\right\|^2=\frac1m .
-
 $$
 
 The gap equals $\sum_h\|b_h-E\psi/m\|^2$, so equality requires and suffices that every $b_h=E\psi/m$. One binary record gives the floor $1/2$. Recording one of four children at each of three levels gives at most $4^3=64$ full addresses and hence the floor $1/64$. This comparison uses calibrated write phases. Reuse, feedback or added branch phases call for checking the operator sum again. [Common-endpoint history experiment](#mirror-arc-octant-ten-path-rh-memory-readout)

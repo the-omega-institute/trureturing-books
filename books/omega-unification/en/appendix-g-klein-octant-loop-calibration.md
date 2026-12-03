@@ -419,9 +419,7 @@ Add a coherently swappable path label, giving the direct sum $\mathbb H_{\mathbb
 In the common channel coordinates the added phase-preserving swap is $P(z,w)=(w,z)$, with unit phase on both transfers. Swap first and perform the compiled $L_i$ word in the first channel to obtain $B=\operatorname{diag}(L_i,I)P$. Applying the compiled $L_j$ and $L_{-k}$ words in their respective channels gives $S=\operatorname{diag}(L_j,L_{-k})$. In coordinates these act by
 
 $$
-
 B(z,w)=(iw,z),\qquad S(z,w)=(jz,-kw).
-
 $$
 
 One obtains $B^2(z,w)=(iz,iw)$, $B^4=S^2=-I$, and $SB=B^{-1}S$, with both sides of the last relation sending $(z,w)$ to $(-kw,-kz)$. Thus $B$ has order exactly eight, and the two channels attain the [rational dimension bound](#mirror-arc-octant-rational-klein-phase-dimension). The extra operations are the coherent swap and the ability to address a branch. Each quaternion rotation within a branch is compiled from the original 64 gates. The period and seam square use these signed lifts. To distinguish $B^4$ from $I$, or $S^2$ from $S^4$, use the same normalized payload in the operated arm and coherent identity reference. Give the arms equal positive amplitudes and recombine them at a balanced, phase-calibrated in-phase port. The negative sign gives zero bright-port probability and the positive sign gives one. Projective observations of the isolated payload coincide on these returns.
