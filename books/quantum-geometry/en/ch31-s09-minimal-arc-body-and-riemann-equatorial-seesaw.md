@@ -240,6 +240,30 @@ $$
 $$
 Thus the same first two logarithmic terms govern the error budget even when all preceding lags are exact. The statement concerns an error in the reported final lag.
 
+### The exact weighted Cayley lag-error budget {#sec-ch31-9-cayley-weighted-lag-budget}
+
+`ARGUED` Under the same classical RH input, use the fourth-weight Cayley moments. Every node $z_\rho=(\rho-1)/\rho$ lies in the open right half-plane. Indeed, at $s=1/2+it$ with $|t|\le1/2$, the alternating Dirichlet eta series gives $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$. The cosine is nonnegative through $x=e^\pi$, the real contribution from $[1,2]$ exceeds $(7/4)(1-1/\sqrt2)>1/2$, and the absolute tail is at most $2e^{-\pi/2}<1/2$. Thus no critical-line zero has $|t|\le1/2$. On the critical line $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$, positive for every zero ordinate.
+
+Let $T_n=(m_{j-k})_{0\le j,k<n}$ and $D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$. Put $S=DT_nD$. For the real monic orthogonal polynomials of the positive conjugation-symmetric node measure, a root $a$ of $P_j=(z-a)Q$ satisfies $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$ by orthogonality to $Q$. It has positive real part. Each real root and each conjugate pair then contributes a factor with strict alternating coefficient signs. If $C$ lists the normalized orthogonal polynomial coefficients in ascending order, $CT_nC^\top=I$ and $T_n^{-1}=C^\top C$. Nonzero products contributing to entry $(i,k)$ have sign $(-1)^{i+k}$ and the last row contributes at every entry. Hence $S^{-1}$ is strictly positive entrywise.
+
+Allow real lag errors $|e_k|\le\eta w_k$ with given weights $w_k\ge0$, and put $W_{ij}=w_{|i-j|}$, with $W\ne0$. The exact budget for first loss of strict positive definiteness is
+
+$$
+\eta_*=\rho(S^{-1}W)^{-1}
+=\lambda_{\max}(S^{-1/2}WS^{-1/2})^{-1}.
+$$
+
+After conjugation by $D$, the error matrix $F$ satisfies $|S^{-1}F|\le\eta S^{-1}W$ entrywise. Comparison of powers bounds its spectral radius by $\eta\rho(S^{-1}W)$. Below $\eta_*$, $S+tF$ is nonsingular for $0\le t\le1$ and remains positive definite. At $\eta_*$, choose $e_k=-\eta_*(-1)^kw_k$, giving $F=-\eta_*W$. The nonnegative matrix $S^{-1}W$ has positive Perron eigenvalue, so $S-\eta_*W$ is singular and positive semidefinite. Uniform weights give the alternating rank-one error and $\eta_n=1/K_n(-1,-1)$, where $K_n$ is the reproducing kernel for degrees below $n$. Sparse weights cover any prescribed set of noisy lags.
+
+For the discrete Cayley measure, multiplication by $z-1$ is compact on $L^2(\mu)$ since the nodes accumulate only at $1$. For orthonormal polynomials $\varphi_j$ with positive leading coefficients, the real Verblunsky parameters satisfy $\sqrt{1-\alpha_j^2}=\langle(z-1)\varphi_j,\varphi_{j+1}\rangle\to0$. Here compactness sends the orthonormal sequence to zero in norm. Alternating coefficients give $\operatorname{sgn}\alpha_j=(-1)^j$. The Szegő recurrence at $-1$ gives
+
+$$
+\frac{|\varphi_{j+1}(-1)|^2}{|\varphi_j(-1)|^2}
+=\frac{1+|\alpha_j|}{1-|\alpha_j|}\longrightarrow\infty.
+$$
+
+Consequently the last term dominates the sum $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$. The exact uniform budgets satisfy $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$ and $\eta_{n+1}/\eta_n\to0$.
+
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
 As the symmetric quartic counterexample in [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) proved, functional symmetry $\xi(s) = \xi(1 - s)$ alone cannot prevent zeros from drifting off the critical line. To anchor our analysis of the critical-line locking mechanism on machine-checked ground, we first record the ten general frozen theorems (green **`LEAN ✓`**) covering completed-$\xi$ reflection and endpoints, Cayley midline and Toeplitz circle positivity, the integrated explicit formula and RH power threshold, the rational Adelic product formula, and classical RH alongside Dirichlet GRH:
