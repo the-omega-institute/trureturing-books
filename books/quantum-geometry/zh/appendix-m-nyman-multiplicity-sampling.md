@@ -197,11 +197,11 @@ $$
 
 把核写成深度零处的有理极点项减去一个正积分，再把这两个部分分别作固定上部节点的插值。积分以 $1+u^2$ 为谱参数。若 $1\in B$，节点多项式产生的 $u^2$ 与积分密度中的同一因子约去。在 $g_B^{(k)}(z)=0$ 处，两部分除以 $k!$ 后正好相等。导数提高两阶并按新阶数归一时，积分的被积函数乘上 $(1+u^2-z)^{-2}\le z^{-2}$。极点部分在乘上 $z^{-2}$ 之外还增加严格正的一项。这个比较保留了同一个节点集与同一个阈值。取空上部节点集时，正偶阶阈值从右侧趋于 $1/2$，且下一偶阶导数在这些阈值处为负。因此任何更大的统一深度上界都包含二阶修正为正的例子。 [差商的预解核恒等式](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18) · [偶阶阈值的次序](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order) · [偶阶阈值的渐近式](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
 
-**上部两节点同时逼近深度一。** 固定正偶数 $k$，令 $b=1-\varepsilon^2$ 和 $B_\varepsilon=\{1,b\}$。对充分小的 $\varepsilon>0$，$g_{B_\varepsilon}^{(k)}$ 在 $(0,b)$ 有唯一零点 $z_\varepsilon$，且
+**上部两节点同时逼近深度一。** 固定非负偶数 $k$，令 $b=1-\varepsilon^2$ 和 $B_\varepsilon=\{1,b\}$。对充分小的 $\varepsilon>0$，$g_{B_\varepsilon}^{(k)}$ 在 $(0,b)$ 有唯一零点 $z_\varepsilon$，且
 $$
 \lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{\varepsilon}=2(k+1).
 $$
-两上部节点之间的距离为 $\varepsilon^2$，合流阈值因此按该距离的 $1/[2(k+2)]$ 次幂缩小。此极限固定阶数 $k$。对每个给定的 $\varepsilon$，前面的聚拢律再描述自由节点趋近对应的 $z_\varepsilon$ 时发生的变化。 [存在且唯一的阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.eventually_unique_endpoint_threshold) · [阈值尺度](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.endpoint_threshold_scale)
+两上部节点之间的距离为 $\varepsilon^2$，合流阈值因此按该距离的 $1/[2(k+2)]$ 次幂缩小。此极限固定阶数 $k$。当 $k>0$ 时，对每个给定的 $\varepsilon$，前面的聚拢律再描述自由节点趋近对应的 $z_\varepsilon$ 时发生的变化。 [存在且唯一的阈值](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.eventually_unique_endpoint_threshold) · [阈值尺度](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.endpoint_threshold_scale)
 
 两点插值在 $x$ 处等于 $1+\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2}(1-x)$。除以节点多项式后，被减去的插值斜率项变为 $-\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2(b-x)}$。将它和零深度的极点项提出，剩余项在 $(b,x)=(1,0)$ 附近平滑。对 $k$ 阶导数除以 $k!$，再乘 $\varepsilon x^{k+2}$，得到 $\varepsilon R(\varepsilon,x)-x^{k+2}A(\varepsilon,x)$，其中两项的系数在 $(0,0)$ 连续，且 $R(0,0)=4(k+1)$、$A(0,0)=2$。导数在 $x=\varepsilon$ 处最终为正，在任意固定 $0<x<1$ 处最终为负。奇总阶差商界给出严格递减，因此唯一零点趋于零。在零点处两项相等，所求比值正是 $R/A$ 的极限。
 

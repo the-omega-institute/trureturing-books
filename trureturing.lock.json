@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "b8c2c7fc2d7cfbd71cae67172f4dbaf45f0fb52a",
-  "pinned_at": "2026-12-03T16:26:46Z",
+  "pinned_at": "2026-12-03T16:43:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15011,6 +15011,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetSeparation.no_fit_has_radius",
+      "kind": "theorem",
+      "statement_id": "sha256:1a02058e249dd6fb34b4801b9219b3bb39203b44579ff86c37a1c68854b66f85",
+      "line": 204,
+      "signature": "theorem no_fit_has_radius [Nonempty J] (a : J → I → ℝ) (r : I → ℝ) {τ L : ℝ} (hτ : 0 ≤ τ) (hL : 0 ≤ L) (hno : ¬ Fits a r τ) : ∃ h > 0, ∃ y, Separates a r y (τ + L * h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_iff_separates": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetSeparation.no_fit_iff_separates",
+      "kind": "theorem",
+      "statement_id": "sha256:1a02058e249dd6fb34b4801b9219b3bb39203b44579ff86c37a1c68854b66f85",
+      "line": 122,
+      "signature": "theorem no_fit_iff_separates (a : J → I → ℝ) (r : I → ℝ) {τ : ℝ} (hτ : 0 ≤ τ) : ¬ Fits a r τ ↔ ∃ y, Separates a r y τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetSeparation.separates_excludes_near",
+      "kind": "theorem",
+      "statement_id": "sha256:1a02058e249dd6fb34b4801b9219b3bb39203b44579ff86c37a1c68854b66f85",
+      "line": 175,
+      "signature": "theorem separates_excludes_near (a : ℝ → J → I → ℝ) (r y : I → ℝ) {u v τ L h : ℝ} (hτ : 0 ≤ τ) (hL : 0 ≤ L) (hv : |v - u| ≤ h) (hLip : ∀ j i, |a u j i - a v j i| ≤ L * |v - u|) (hy : Separates (a u) r y (τ + L * h)) : ¬ Fits (a v) r τ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability.three_clock_uniform_stability": {
       "module": "D5/S3/Geometry/ProbabilityTransport/FiniteRateDelayStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.FiniteRateDelayStability.three_clock_uniform_stability",
@@ -15125,6 +15164,19 @@
       "statement_id": "sha256:9d9ecae35817d9c4cdd1960986258bf459cbbda2428c33ecb20233844a5ab9bb",
       "line": 523,
       "signature": "theorem exists_three_clock_scan : ∃ (coefficient : ℝ → ℝ → Fin 64 → ℝ) (step : List ℝ → ℝ), (∀ t x p, coefficient t x ⬝ᵥ p = mean p x t) ∧ (∀ history x, |x| ≤ offsetBound → Real.log 2 < step history + x ∧ step history + x < Real.log 3) ∧ ∀ (p q : Fin 64 → ℝ) (x y : ℝ), (∀ j, 0 ≤ p j) → (∀ j, 0 ≤ q j) → (∑ j, p j) = 1 → (∑ j, q j) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → transcript coefficient step p x 64 = transcript coefficient step q y 64 → p = q ∧ x = y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget",
+      "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveBudget.paired_command_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:9d9ecae35817d9c4cdd1960986258bf459cbbda2428c33ecb20233844a5ab9bb",
+      "line": 134,
+      "signature": "theorem paired_command_bounds {rate : Fin n → ℝ} {b : ℝ} (hb : 0 < b) (hrange : ∀ j, 0 < rate j ∧ rate j ≤ 1) (hgap : ∀ i j, i < j → 4 * b ≤ activation rate j - activation rate i) (hwindow : ∀ i k x, |x| ≤ b → pairedCommand rate b (i, k) + x ≤ Real.log 3) : Function.Injective (pairedCommand rate b) ∧ (∀ i k j x, |x| ≤ b → 0 ≤ coeff rate (pairedCommand rate b (i, k)) x j ∧ coeff rate (pairedCommand rate b (i, k)) x j ≤ 2) ∧ (∀ i k j x y, |x| ≤ b → |y| ≤ b → |coeff rate (pairedCommand rate b (i, k)) x j - coeff rate (pairedCommand rate b (i, k)) y j| ≤ 2 * |x - y|)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

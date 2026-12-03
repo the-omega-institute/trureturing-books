@@ -763,6 +763,22 @@ In the expansion of the intensity, $G_{jk}$ has frequency $p_k/p_j$. Unique fact
 
 Without the reference the mean intensity tends to $1/10$. The second centered moment tends to $\sum_{j\ne k}|G_{jk}|^2/10^4$ since two nontrivial ratios have product one exactly when they are reciprocal. Fully orthogonal and identical memory tags give the same mean, but their centered second moments are zero and $9/1000$, respectively.
 
+<a id="mirror-arc-octant-fresh-record-bright-floor"></a>
+
+**How dark can two routes with a common signed endpoint become when an observer retains every result of one or more orthogonal cuts?** `MODEL / ARGUED` Let two equally weighted, in-phase routes have the same signed terminal unitary $E$. Each cut is an ideal Lüders projection written into a fresh pointer. Distinct results have orthogonal labels, with no additional outcome phases, and the prescribed subsequent transport is independent of the recorded label. Let $m$ be the number of candidate full records, allowing zero branches in the list. Write $M_{r,h}$ for the unnormalized terminal operator on route $r$ with record $h$. Summing away the cuts one at a time, using completeness of each family of projections, gives $\sum_h M_{r,h}=E$. This also holds for consecutive noncommuting cuts.
+
+Each route has joint terminal state $\sum_h M_{r,h}\psi\otimes|h\rangle$. The two routes use the same orthonormal pointer state $|h\rangle$ for each full record, with any remaining apparatus states matched across routes for that record. Here $m$ counts these complete records, with a zero operator for any absent branch. The normalized equal split contributes $1/\sqrt2$ on entry and projection onto the balanced plus port another $1/\sqrt2$.
+
+For a unit input $\psi$ put $b_h=(M_{1,h}+M_{2,h})\psi/2$. Retain the pointers and read only the in-phase port. Then
+
+$$
+P_+=\sum_h\|b_h\|^2\ \ge\ \frac1m\left\|\sum_h b_h\right\|^2=\frac1m .
+$$
+
+The gap equals $\sum_h\|b_h-E\psi/m\|^2$, so equality requires and suffices that every $b_h=E\psi/m$. One binary record gives the floor $1/2$. Recording one of four children at each of three levels gives at most $4^3=64$ full addresses and hence the floor $1/64$. This comparison uses calibrated write phases. Reuse, feedback or added branch phases call for checking the operator sum again. [Common-endpoint history experiment](#mirror-arc-octant-ten-path-rh-memory-readout)
+
+The bound is sharp when the readout frames may implement rational orthogonal transformations. Take $m$ coordinate labels, $w=(1,\ldots,1)/\sqrt m$, and the rational orthogonal reflection $T=2ww^*-I$. Use $w$ as input. The first route reads coordinates directly, while the second applies $T$ both before and after that read. Both uncut transports are the identity. With $P_h=e_he_h^*$ one has $P_hw=e_h/\sqrt m$ and $TP_hTw=2w/m-e_h/\sqrt m$. This gives $b_h=w/m$ for every record. At $m=64$ both $w$ and $T$ are rational. Three consecutive four-outcome coordinate cuts can read the three base-four address digits, whose joint projectors are exactly the $P_h$. Attainment here uses the specified 64-dimensional readout frame.
+
 <a id="mirror-arc-octant-entangled-two-midpoint-payloads"></a>
 
 **Can two payloads passing through the same gate expose both sign bits perfectly at the midpoint?** `MODEL / ARGUED` Use the [sign products of the native bilateral gates](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query). Two four-dimensional real payloads undergo the same unknown gate $H=H_{a,b}$, or both remain idle. Stack a real four-by-four matrix $X$ as $\operatorname{vec}(X)$. The action of $H\otimes H$ gives $\operatorname{vec}(HXH^t)$. Define $K_{s,t}q=sq\bar t$ and prepare $\operatorname{vec}(K_{i,i})/2$. This is a unit state of the two payloads alone. Its output is

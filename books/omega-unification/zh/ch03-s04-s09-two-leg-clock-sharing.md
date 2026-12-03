@@ -149,7 +149,15 @@ C&=L+NT(2+BL)+\frac{4(1+2b)}{c}.
 \end{aligned}
 $$
 
-精确有理数计算给出 $1.08\cdot10^{59790}<C<1.09\cdot10^{59790}$。给定参数误差容差 $\epsilon>0$ 和失败概率上界 $0<\delta<1$，将均值容差取为 $\epsilon/C$，每批取 $m\ge A^2 C^2\log(128/\delta)/(2\epsilon^2)$ 次试验足以把偏移与每一格的误差同时控制在 $\epsilon$ 内。这个计算沿用固定共同制备律、固定偏移和独立试验。统一常数的量级使对应试验数极大，具体历史的较小可证误差界仍待求。 [显式稳定界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_explicit_noisy_scan) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/578e97ef911bd158ca51e91c629095bb6275bde5/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.md)
+精确有理数计算给出 $1.08\cdot10^{59790}<C<1.09\cdot10^{59790}$。给定参数误差容差 $\epsilon>0$ 和失败概率上界 $0<\delta<1$，将均值容差取为 $\epsilon/C$，每批取 $m\ge A^2 C^2\log(128/\delta)/(2\epsilon^2)$ 次试验足以把偏移与每一格的误差同时控制在 $\epsilon$ 内。这个计算沿用固定共同制备律、固定偏移和独立试验。统一常数的量级使对应试验数极大。固定一条历史后，可以直接检验哪些偏移与读数不相容。 [显式稳定界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_explicit_noisy_scan) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/578e97ef911bd158ca51e91c629095bb6275bde5/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.md)
+
+**一条历史能排除哪些偏移？** 固定观测向量 $r$ 和各历史前缀选出的配对命令。记 $a_j(u)_i$ 为偏移 $u$ 下第 $j$ 格对第 $i$ 个命令的均值系数。相容候选使用一张非负、总质量为一的表，各均值与 $r_i$ 的绝对差至多为 $\tau\ge 0$。在固定 $u$ 处无相容表，当且仅当存在实权重 $y$，使每一格 $j$ 都满足
+$$
+\sum_i y_i a_j(u)_i+\tau\sum_i |y_i|<\sum_i y_i r_i .
+$$
+所有候选均值组成列向量的凸包。误差盒的每个坐标可按 $y_i$ 的符号选取端点，得到加权最小值 $\sum_i y_i r_i-\tau\sum_i|y_i|$。即使 $\tau=0$，不相交的凸包与闭盒仍有严格分离证据。 [分离判据](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_iff_separates) · [严格分离的原理](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=63)
+
+首素数窗口中，每个配对系数随偏移的变化量至多为偏移差的两倍。把判据中的 $\tau$ 换成 $\tau+2h$，同一组权重便排除所有满足 $|v|\le 10^{-10}$ 且 $|v-u|\le h$ 的偏移 $v$，其中 $|u|\le 10^{-10}$ 且 $h\ge0$。若中心无相容表，取原不等式的最小严格余量 $g>0$，可用 $h=g/(1+2\sum_i|y_i|)$。这里允许零格和允许区间的端点。有限样本读数须满足前述均值误差事件。要对具体历史计算排除区间，还需对系数和读数有足以核对严格不等式的数值界。 [偏移排除](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.separates_excludes_near) · [正半径](lean:D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.no_fit_has_radius) · [配对系数界](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget.paired_command_bounds) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/be8512baba27d9f8e25fe03e0a50b884775c5661/Blueprint/D5/S3/Geometry/ProbabilityTransport/ClockOffsetSeparation.md)
 
 **抽象截断双曲正弦模型最少需要多少次读数？** 对任意有限组 $n$ 个互异的正钟率 $s_i$ 和给定的偏移上界 $b$，在抽象的 $F$ 公式中，取足够晚的 $T$，用 $0\le j<n$ 的 $n$ 个命令 $T+j$ 即可同时稳定恢复表和偏移。两张表的总和均为一，允许零格，比较表还可以含负数。若第一张表非负、两偏移的绝对值至多为 $b$，且最大的均值差为 $\eta$，则偏移差及每格的误差都至多为 $C\eta$，其中 $C$ 取决于所选命令和偏移上界。
 
