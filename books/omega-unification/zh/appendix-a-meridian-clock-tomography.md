@@ -163,160 +163,25 @@ $$
 
 两个误差量级都可以达到下界，即使允许随机、自适应地比较任意正向路线。取基准时率 $C(a+b)$，其中 $C$ 足够大，使扰动后的时率保持正值。在 $q$ 周围半径 $r$ 的圆盘加上正负两种扰动，振幅为 $cLr^{1+\alpha}$。检测 $G$ 时，扰动乘上一个关于方向的光滑因子，在两条轴上取零，在受测方向取一。检测 $K$ 时，扰动乘上轴线性因子 $a$，并令空间扰动函数在中心的 $t$ 导数为 $1/r$。因 $s+t$ 沿正向路线单调，路线在支撑区内的 $s+t$ 总增量至多为 $2\sqrt{2}r$。取 $r$ 为 $(\eta/L)^{1/(2+\alpha)}$ 的一小固定倍数，所有报告都能在误差允许范围内返回基准读数。两个扰动符号给出同一读数序列，却使被估计量相差上述量级。
 
-### 三个方向的直折钟差能否恢复子午面的洛伦兹形式？ {#ou-forward-clock-lorentz-defect-inversion}
+洛伦兹度量反演、路线门构造与轴比变化的推导集中在[由子午路线恢复洛伦兹钟率](appendix-a-lorentz-clock-recovery.md)。
 
-`MODEL / ARGUED` 在一点上，假设钟率来自符号为 $(+,-)$ 的洛伦兹形式，两条已知坐标轴为独立的未来向类时向量。记各轴的固有时率为 $A,B>0$，混合项为 $AB+D$。反向柯西–施瓦茨不等式给出 $D>0$。在方向 $(t,1-t)$ 上，记 $L(t)=At+B(1-t)$、$x(t)=t(1-t)$。直行的固有时率是 $F(t)=\sqrt{L(t)^2+2Dx(t)}$，上一节测得的方向缺陷为 $G(t)=F(t)-L(t)$。
-
-任取三个不同的内点，读取各点的 $G(t)>0$ 后计算 $H(t)=x(t)/G(t)$。由平方关系有 $L=DH-G/2$。若 $\ell$ 是这三个节点上消去仿射函数的二阶差分，则 $D=(\ell G)/(2\ell H)$。由于 $G''=-D(2AB+D)/F^3<0$，分母非零。恢复 $D$ 后，由任意两点恢复仿射函数 $L$，即得 $A^2,B^2,AB+D$。若只有两次精确读数，微调 $D$ 并解两条线性方程得到附近的 $A,B$，能够保持两个读数和三参数的正性。确定性自适应方案的两次方向选择也可用同一组读数复现。
-
-取固定节点 $1/4,1/2,3/4$，限制 $A,B\in[1/2,2]$、$d\le D\le1$，其中 $0<d\le1/2$。方向缺陷的绝对读数误差为 $\eta$ 时，矩阵系数的最坏误差量级为 $\min(1,\eta/d^2)$。这三个节点上的 $G$ 与 $D$ 同阶，而 $\lvert\ell G\rvert$ 与 $D$ 同阶，故 $\lvert\ell H\rvert$ 有正下界。当 $\eta\le cd^2$ 时，$H$ 的扰动是 $O(\eta/D^2)$，从两差分的商得到 $D$ 的误差 $O(\eta/D)$，再由 $L=DH-G/2$ 得到 $A,B$ 的误差 $O(\eta/D^2)$。更大误差下用一个固定矩阵即可满足常数阶的界。
-
-下界从 $A=B=1,D=d$ 出发，把三参数同时乘以 $z\in[1,5/4]$。此时 $G_z(t)=2dx(t)/(\sqrt{1+2dx(t)/z}+1)$，关于 $z$ 的导数在所有方向上一致为 $O(d^2)$。取 $\lvert z-1\rvert$ 为 $\min(1,\eta/d^2)$ 的小固定倍数，两个模型可给出完全相同的方向报告，矩阵对角项却相差这一量级。允许增加读数或随机自适应地选方向时，同一构造仍给出下界。
-
-### 更高维的固有时二次型需要多少个方向？ {#ou-forward-clock-lorentz-minimal-directions}
-
-`MODEL / ARGUED` 设已知坐标基中的 $n\ge2$ 个向量全为未来向类时，记 $A_i=\sqrt{g_{ii}}$，$D_{ij}=g_{ij}-A_iA_j$。对非负权重方向 $v=\sum_i a_i e_i$，直折缺陷 $G(v)=\sqrt{g(v,v)}-\sum_i a_i A_i$ 满足
-$$
-G(v)\sum_i a_i A_i-\sum_{i<j} a_i a_j D_{ij}=-G(v)^2/2.
-$$
-因此精确恢复整个形式恰需 $n(n+1)/2$ 次方向读数。先在 $(1,2)$ 面用三个比例恢复两个轴率与一个混合项。对每个剩余轴 $j$，在 $(1,j)$ 面测两个不同的比例来求 $A_j,D_{1j}$。此时两条线性方程独立，因为 $H(t)/(1-t)$ 随 $t$ 严格递增。写 $y=t/(1-t)$，它等于 $\bigl(\sqrt{(A_1y+A_j)^2+2D_{1j}y}+A_1y+A_j\bigr)/(2D_{1j})$。其余坐标面已有两个轴率，每面读一次便得到混合项。
-
-对于任何确定性自适应方案，固定实际读数和它选择的方向后，每次读数只给出上面的一条线性约束。少于 $n(n+1)/2$ 次时存在非零零空间方向。在参数开放域内沿该方向作小扰动，仍是轴均未来向类时的洛伦兹形式。原读数仍是相应二次方程的唯一非负根，因此同一组读数会使方案重复选择原来的方向。
-
-同一组最少读数也达到二维的噪声量级。设所有 $A_i\in[1/2,2]$、$D_{ij}\in[d,1]$，方向权重和为一。用前述三个节点估计 $A_1$，其误差为 $O(\eta/d^2)$。对 $(1,j)$ 面的两个节点，写 $P_i=G_i/t_i$、$E_i=(G_i^2+2A_1t_iG_i)/(2t_i(1-t_i))$，则 $D_{1j}=E_i+A_jP_i$。取 $t_1=1/4,t_2=3/4$，有 $P_1-P_2$ 与 $D_{1j}$ 同阶。读数误差使 $P_i$ 改变 $O(\eta)$，用估计的 $A_1$ 计算 $E_i$ 时，其误差为 $O(\eta+D_{1j}|\widehat A_1-A_1|)$。取两式相减求得 $A_j$，误差仍为 $O(\eta/d^2)$。其余混合项由各自的两个轴率和一个方向读数得到，系数误差同阶，常数与维数无关。
-
-下界取 $A_i=z,D_{ij}=zd$，其中 $1\le z\le5/4$。矩阵为 $(z^2+zd)J-zdI$，其中 $J$ 的各项均为一。它有一个正特征值和 $n-1$ 个负特征值。对权重和为一的方向，令 $Q=\sum_{i<j}a_i a_j\le1/2$，读到的缺陷为 $2dQ/(\sqrt{1+2dQ/z}+1)$。其关于 $z$ 的导数仍一致为 $O(d^2)$，而对角项为 $z^2$。这给出常数阶截断下的同一最坏误差 $\min(1,\eta/d^2)$。
-
-### 有限段路线能把共同钟率与混合项分开多准？ {#ou-forward-clock-lorentz-slab-inversion}
-
-`MODEL / ARGUED` 设 $\tau=s+t$，两条轴的固有时率都是 $z(\tau)\in[1,5/4]$，混合参数为 $D=dzw$，其中 $0<d\le 1/4$ 已知，$w(\tau)\in[1,2]$。设 $z,w$ 的一阶导数上界及 $\alpha$-Hölder 半范数都至多为 $0<L\le1$，其中 $0<\alpha\le1$。每次同端点路线比较的绝对误差至多为 $\eta$。在 $\eta/(d^2 L)$ 充分小、所需路线均位于规则坐标区时，点值 $z,w$ 的最坏误差分别为
-$$
-\begin{aligned}
-R_z&=L^{1/(2+\alpha)}(\eta/d^2)^{(1+\alpha)/(2+\alpha)},\\
-R_w&=L^{1/(2+\alpha)}(\eta/d)^{(1+\alpha)/(2+\alpha)}
-\end{aligned}
-$$
-的量级。即使允许随机自适应地选任意正向路线，这两个误差下界仍成立。
-
-对方向 $(t,1-t)$，令 $x=t(1-t)$。固有时中 $z(\tau)\,d\tau$ 是端点增量，在同端点比较中相消。剩下的方向项在坐标轴上为零。取 $\tau$ 宽度为 $h$ 的同中心直行与折行之差，得到 $G_x=2dwx/(\sqrt{1+2dwx/z}+1)$ 在该区间上的积分。固定 $0<x_1<x_2\le1/4$，记 $U_x=G_x/(dx)$、$u=U_{x_1}$ 和 $V=(U_{x_1}-U_{x_2})/d$。$V$ 是下面的积分，因而有一致的正下界，且它和 $u$ 对 $z,w$ 的导数在 $d$ 趋零时仍有界。
-$$
-V=\int_{x_1}^{x_2}
-\frac{2w^2\,dx}{z\sqrt{1+2dwx/z}\,(1+\sqrt{1+2dwx/z})^2}.
-$$
-对每个 $x$，平方关系给出 $w=U_x+dxU_x^2/(2z)$。两式相减可解出 $z$，再回代求 $w$。
-$$
-z=\frac{x_2(u-dV)^2-x_1u^2}{2V},
-\qquad w=u+\frac{dx_1u^2}{2z}.
-$$
-
-先在 $h_z=(\eta/(d^2 L))^{1/(2+\alpha)}$ 的宽度比较两个方向。两次报告分别除以 $h_zdx_i$，可估计 $u$ 的平均，两个归一化报告再相减除以 $d$ 可估计 $V$ 的平均。对称平均的偏差都是 $O(Lh_z^{1+\alpha})$，归一化观测误差至多为 $O(\eta/(d^2h_z))$，故先求得 $z$，误差 $O(R_z)$。再在较短的尺度 $h_w=(\eta/(dL))^{1/(2+\alpha)}$ 只测 $x_1$，得到误差 $O(R_w)$ 的 $u$。回代时 $z$ 的误差乘上 $O(d)$，于是 $w$ 的总误差仍是 $O(R_w)$。
-
-下界分别在 $z$ 或 $w$ 上放一个宽度 $r$、振幅 $cLr^{1+\alpha}$ 的光滑扰动，固定另一个参数。$G_x$ 对两参数的导数分别一致有界于 $O(d^2)$ 和 $O(d)$。每条正向路线在支撑区中的 $\tau$ 增量至多 $2r$。分别取 $r$ 为 $h_z,h_w$ 的小固定倍数，所有同端点比较都可返回基准读数，而被扰动的点值相差 $R_z$ 或 $R_w$ 的量级。
-
-### 容许路线多次折行时，两次比较是否足够？ {#ou-forward-clock-lorentz-two-comparisons}
-
-`MODEL / ARGUED` 同一个模型允许任意正向的同端点路线时，两次比较即可达到 $R_z,R_w$。在短尺度 $h_w$ 保留对 $x_1$ 的直折比较。在长尺度 $h_z$ 取总位移 $(h_z/2,h_z/2)$，把 $\tau$ 区间均分为 $m$ 段，记每段长 $\Delta=h_z/m$。第一条路线在每段用互补的两个 $x_1$ 方向各走一半。第二条路线只在每段中间的 $\theta=x_1/x_2$ 比例内用互补的两个 $x_2$ 方向，两端各用一条坐标轴补足。每段的两条路线都前进 $(\Delta/2,\Delta/2)$，所以对应端点相同。
-
-记 $\chi$ 为中间区间的指示函数。两条长路线的读数差为 $d^2x_1\int V\,d\tau+dx_2\int(\theta-\chi)U_{x_2}\,d\tau$。每段上 $\theta-\chi$ 的零阶和一阶矩都为零。由一阶导数的 Hölder 界，第二项在归一化后贡献 $O(L\Delta^{1+\alpha}/d)$。取 $m=\lceil d^{-1/(1+\alpha)}\rceil$，便把它压到 $O(Lh_z^{1+\alpha})$，与取平均自身的偏差同阶。加上读数误差，这次长比较给出误差 $O(R_z)$ 的 $V$。用短比较得到的 $u$ 回代，即得前述两个最优误差。
-
-一次确定性精确比较已经无法区分所有常数剖面。把 $z,w$ 限制在参数矩形内的一条小圆周上，任意固定路线对的读数是参数的连续实函数。若它单射，圆周就与一个非退化的实区间同胚。删掉一个内点会使区间断开，删掉圆周上的一个点仍保持连通。
-
-### 二值路线设计需要多少次切换？ {#ou-forward-clock-lorentz-gated-switching}
-
-`MODEL / ARGUED` 在上节的长比较中，保持 $x_1$ 路线的速率固定，并让另一条路线在 $x_2$ 与坐标轴之间切换。设指示函数 $\chi$ 的激活总时长为 $\theta h$，且它在至多 $M$ 个区间内各为常数。在 $M\ge3$、$h\le1$ 的条件下，归一化后的附加误差的最坏量级是 $(L/d)(h/M)^{1+\alpha}$。上界来自每段中央激活的布置。
-
-下界固定 $z=1$，从常数 $w=3/2$ 所对应的 $U_{x_2}$ 出发。在每个常值区间内放一个光滑扰动，符号与 $\theta-\chi$ 相同，振幅为 $c L\ell^{1+\alpha}$，其中 $\ell$ 是区间长。扰动支撑留在区间内部，各段拼接后的全局导数仍满足同阶 Hölder 界。用 $w=U_{x_2}+dx_2 U_{x_2}^2/2$ 回代，适当小的 $c$ 使 $w$ 符合原有条件。常数项相消，扰动的积分至少为 $c'L\sum \ell^{2+\alpha}$，由凸性至少为 $c'Lh^{2+\alpha}/M^{1+\alpha}$。因此在这一二值路线设计里，用 $O(Lh^{1+\alpha})$ 的预算控制附加误差，所需区间数恰为 $d^{-1/(1+\alpha)}$ 的量级。
-
-### 多个混合率需要几次同端点比较？ {#ou-forward-clock-lorentz-mixed-profile-count}
-
-`MODEL / ARGUED` 若 $n$ 条轴共用时率 $z(\tau)$，其中 $\tau$ 是坐标之和，各坐标面的相对混合剖面为 $w_{ij}(\tau)$，即 $D_{ij}=dzw_{ij}$，则一次长比较加上每个坐标面的一次短比较即可恢复所有点值。仍采用上节的剖面界，要求每点的矩阵为同一时间锥内的洛伦兹形式。指定一个坐标面作长比较，在该面唯需使用自己的短读数求出 $z$，误差为 $O(R_z)$。其余短读数各自估计对应的 $U_{x_1}$，经回代得到误差 $O(R_w)$ 的 $w_{ij}$。总比较数为 $1+n(n-1)/2$，逐项误差常数不随维数增长。
-
-下界用 $z=1$、所有 $w_{ij}=3/2$ 的基准矩阵。只扰动 $z$ 时，矩阵仍有一个正特征值和 $n-1$ 个负特征值。只在一对坐标中扰动 $w_{ij}$ 时，扰动矩阵的算子范数至多 $d/4$，小于基准负特征值的绝对值 $3d/2$。归一化方向的混合量 $Q=\sum_{i<j}w_{ij}a_i a_j$ 至多为一，因此方向余项对 $z$ 的灵敏度至多为 $O(d^2)$，对单个 $w_{ij}$ 至多为 $O(d)$。用前述各自的尺度隐藏局部扰动，即得所有这些点值的误差下界。
-
-该比较数对确定性精确恢复也必要。把剖面取为常数，参数在一个 $1+n(n-1)/2$ 维开区域内变化。每个固定路线对的输出在参数上是 $C^1$。固定此前的报告，在尚可行的参数子流形上看下一次比较。若其导数在某点非零，可取该点的报告并保留局部等值面，维数降一。若导数在一个连通邻域恒为零，报告恒定，保留整个邻域。这样，少于 $1+n(n-1)/2$ 次比较时，仍可留下具有正维数的一族不同度量，产生同一个自适应记录。
-
-允许随机选路也不能降低精确比较数。固定一路线对时，速率是对归一化方向上一致为正的二次式开平方，再对有限的 $\tau$ 区间积分，因此读数关于常数参数实解析。取有连续密度的参数先验，并固定算法随机种子。若本次读数在可行解析子流形的一个连通片上恒定，条件分布仍有原维数的密度。若读数非恒定，其临界集的测度为零，按读数用局部坐标分解后，条件分布在降一维的等值面上仍有密度。逐次应用这一论证，少于所需比较数时，最终分布在正维等值面上无原子。固定记录的估计因此精确命中的概率为零。对随机种子积分，几乎每个常数剖面上的精确成功概率仍为零。
-
-### 更光滑的时率怎样减少路线折行？ {#ou-forward-clock-lorentz-higher-moments}
-
-`MODEL / ARGUED` 仍用共同钟率与相对混合率模型。若两个剖面的空间导数直到 $k$ 阶以及第 $k$ 阶导数的 $\alpha$-Hölder 半范数均由 $0<L\le1$ 控制，令 $\beta=k+\alpha$，其中 $k\ge1$、$0<\alpha\le1$。局部小噪声时，两次比较可以同时达到最优误差 $L^{1/(\beta+1)}(\eta/d^2)^{\beta/(\beta+1)}$ 和 $L^{1/(\beta+1)}(\eta/d)^{\beta/(\beta+1)}$，长比较用 $O_k(d^{-1/\beta})$ 个直线段。
-
-在归一化区间 $[-1/2,1/2]$ 上，需要取值为 $\pm1$ 的权重 $S$，使其平均对次数至多 $k$ 的多项式只保留中心值。还需要在每个长路线小段内取二值函数 $\chi$，使 $\theta-\chi$ 的前 $k+1$ 个矩为零。两个构造都可用同一有限维矩集合。对所有 $0\le f\le1$ 的函数，收集其从零阶到 $k+1$ 阶的矩，得到紧凸集。如果目标的前 $k+1$ 个矩来自一个和 $0,1$ 均保持正距离的函数，它们位于投影的内部，因为次数至多 $k$ 的多项式扰动可以独立改变这些矩。固定这些矩并最大化下一阶矩。所得边界点的支撑超平面在末坐标的系数可取严格为正，因而极值函数是某个 $k+1$ 次首一多项式正集的指示函数。于是至多有 $k+2$ 个常值区间。
-
-对局部函数 $\chi$，目标取常数 $\theta=x_1/x_2$。对 $S$，先由正定的多项式矩阵求次数至多 $k$ 的多项式 $P$，使 $\int P(t)t^j\,dt$ 在 $j=0$ 时为一，其他 $j\le k$ 时为零。取足够小的 $c_k>0$，用 $(1+c_kP)/2$ 的矩构造二值函数，再令 $S$ 为其两倍减一，得到 $\int S=c_k$ 和所需的消失矩。
-
-短比较在 $S$ 的负区间交换两条子路线，测量 $d x_1\int S U_{x_1}$。长比较将每个符号区间分成 $m=\lceil d^{-1/\beta}\rceil$ 个小段，在每段使用匹配矩的 $\chi$，并同样按 $S$ 交换路线。互补方向和坐标轴腿使每段的两条路线端点相合。长读数为 $d^2x_1\int S V+dx_2\int S(\theta-\chi)U_{x_2}$。泰勒余项给出归一化偏差 $O_k(Lh^\beta)$，其中门控项的偏差为 $O_k((L/d)(h/m)^\beta)$。在两个读数中分别令宽度为 $(\eta/(dL))^{1/(\beta+1)}$ 和 $(\eta/(d^2L))^{1/(\beta+1)}$，平衡偏差和噪声，再用上文的反演式。
-
-任意选路的误差下界仍来自宽度 $r$、振幅 $cLr^\beta$ 的局部扰动。正向路线在扰动区里的 $\tau$ 增量至多 $2r$，相应读数变化分别是 $O(dLr^{\beta+1})$ 和 $O(d^2 Lr^{\beta+1})$。对上述二值设计的归一化附加误差，也可把幅度 $cL\ell^\beta$ 的扰动放进每个长度为 $\ell$ 的常值区间，由凸性得到 $(L/d)(h/M)^\beta$ 量级的下界。因此这个设计达到 $O(Lh^\beta)$ 的附加误差恰需 $d^{-1/\beta}$ 量级的常值区间。
-
-### 怎样从目标矩算出最少的切换位置？ {#ou-forward-clock-lorentz-moment-switches}
-
-`MODEL / ARGUED` 若目标函数与 $0,1$ 都保持正距离，匹配零阶到 $k$ 阶矩的二值函数至少要切换 $k+1$ 次。否则取一个以全部切换点为根、符号随二值函数与目标之差一起改变的多项式。它的次数至多为 $k$，与该差的乘积几乎处处为正，这和矩匹配矛盾。用恰好 $k+1$ 个切换点且在右端取一的函数，是下一阶矩的唯一最大化者，因为以所有切换点为根的首一多项式在激活区为正。右端取零的函数同理是唯一最小化者。各矩对有序切换点的导数列是带符号的 $(1,r_i,\ldots,r_i^k)$，范德蒙德行列式非零，因此切换点随目标矩局部实解析变化。
-
-把区间改为 $[-1,1]$。令 $n=k+1$，选择右端取一的方案，左端值记作 $e$。按切换的方向记跳跃符号 $\sigma_i=\pm1$。给定矩 $\mu_j$，分部积分给出 $s_m=\sum_i\sigma_i r_i^m=1-e(-1)^m-m\mu_{m-1}$，其中 $1\le m\le n$。展开
-$$
-\frac{\prod_{\sigma_i=1}(1-r_i z)}{\prod_{\sigma_i=-1}(1-r_i z)}
-=\exp\left(-\sum_{m=1}^n\frac{s_m}{m}z^m\right)+O(z^{n+1}).
-$$
-于是可由 $[\lceil n/2\rceil/\lfloor n/2\rfloor]$ 阶 Padé 匹配求分子和分母，再取倒数根。漏掉的最高次对应零切换点。两个候选有理式若匹配同一截断展开，其交叉乘积之差的次数至多为 $n$，却有 $n+1$ 阶零点，所以相等。真实分子与分母互素，且至少一个用满次数，归一化系数因此唯一。常数目标 $\theta$ 的指数级数也可直接写为 $(1-z)^{1-\theta}(1+z)^{\theta-e}$。
-
-### 恒定占空比的切换点来自哪些正交多项式？ {#ou-forward-clock-lorentz-jacobi-gates}
-
-`MODEL / ARGUED` 在 $[-1,1]$ 固定目标占空比 $\theta\in(0,1)$，取右端为一，并令 $u=1-\theta$。在正跳点和负跳点上分别作首一根多项式 $P,Q$。当切换数为 $n=2m$，$Q$ 的雅可比权重为 $(1-x)^u(1+x)^{-u}$，而 $P$ 用其倒数。当 $n=2m+1$，$Q$ 的权重改为 $(1-x)^u(1+x)^\theta$，$P$ 仍用其倒数。两个次数分别是 $\lceil n/2\rceil$ 和 $\lfloor n/2\rfloor$。
-
-在偶数情形，$P/Q$ 在无穷远处逼近 $((t-1)/(t+1))^u$，误差为 $O(t^{-2m-1})$。在奇数情形，逼近对象是 $(t-1)^u(t+1)^\theta$，误差同阶。沿 $[-1,1]$ 取支割，两式在上边界的虚部是 $\sin(\pi u)$ 乘上述 $Q$ 权重，倒数的虚部是 $-\sin(\pi u)$ 乘倒数权重。柯西公式将各式减去无穷远处的多项式部分后写为相应权重的柯西积分。乘以 $Q$ 并比较负次幂，得到 $Q$ 的 $m$ 个零矩。对倒数重复这一计算，得 $P$ 的正交性。占空比为一半时，切换点还可直接写为 $\cos(j\pi/(n+1))$，$1\le j\le n$。这是第二类切比雪夫多项式的根。代换 $x=\cos\phi$ 后，其符号在低于 $n+1$ 的正弦频率上没有分量，因此匹配所有低阶的一半矩。切换点可取右侧值。
-
-### 占空比逼近端点时，切换位置会放大多少误差？ {#ou-forward-clock-lorentz-gate-duty-conditioning}
-
-`MODEL / ARGUED` 令 $\varepsilon$ 为趋零的占空比或其补数。把稀有相位的区间测度除以 $\varepsilon$，便得到匹配零阶到 $n-1$ 阶勒贝格矩的正测度。区间都在收缩。偶数 $n=2m$ 时，激活趋零对应带两端点的 Lobatto 求积，未激活趋零对应 $m$ 点 Gauss 求积。奇数 $n=2m+1$ 时，激活趋零对应右端 Radau 求积，未激活趋零对应左端 Radau 求积，均为 $m+1$ 个节点。
-
-任取子序列的极限，用每个内部支撑点的平方因子、每个端点的非负一次因子造一个在支撑上消失的多项式。如有区间丢失或节点合并，多项式阶数至多 $n-1$，矩匹配却要求它的正积分等于零。故每个区间都收缩到不同的带正权节点。用端点因子乘内部节点多项式测试低阶矩，可确定内部节点的雅可比正交条件，权重再由低阶范德蒙德系统唯一确定。每条稀有区间的长度因此渐近于 $\varepsilon$ 乘对应的求积权重。
-
-有内部稀有区间时，它的两端切换点相距 $\Theta(\varepsilon)$。矩到切换点的局部逆导数范数为 $\Theta(1/\varepsilon)$。为得上界，把每对相邻列换成原列及它们除以间距的差，极限是合流范德蒙德矩阵，由节点的重数条件可知它可逆。下界用同一对列的单位差向量。若没有成对合拢的切换点，普通范德蒙德极限可逆，逆导数保持有界。
-
-### 等长时隙能否精确匹配高阶矩？ {#ou-forward-clock-digital-moments}
-
-`MODEL / ARGUED` 占空比为有理数 $\theta=a/b$ 时，把每个归一化小段均分成 $b^{k+1}$ 个时隙。给时隙按 $b$ 进制编号，按数字和模 $b$ 分组，任取 $a$ 组作为激活时隙。对任何非平凡的 $b$ 次单位根 $\omega$，各编号 $j$ 的带权指数和分解为
-$$
-\sum_j\omega^{s_b(j)}e^{jt}
-  =\prod_{\ell=0}^k\left(\sum_{d=0}^{b-1}\omega^d e^{d b^\ell t}\right).
-$$
-各因子在 $t=0$ 处为零。因此从零阶到 $k$ 阶的导数均为零，各数字和余数类有相同的编号幂和。每个时隙上的多项式积分是编号的同阶多项式，于是上述时隙构造精确保留所需矩。取 $b=2,k=5$，得到 $64$ 个等长时隙，按二进制数字和的奇偶激活其中一半，零阶到五阶矩均精确匹配。
-
-中心估计用的符号权重也可这样生成。先将 $[-1/2,1/2]$ 均分为 $k+1$ 段，令矩矩阵的第 $i$ 列是该段上 $1,t,\ldots,t^k$ 的积分。该矩阵的行列式是有序分段上的范德蒙德行列式积分，严格为正。因此可用有理分段常数实现非零零阶矩与其余规定的零矩。将常数统一缩放到绝对值小于一，再把每个常数 $v$ 改写成占空比 $(1+v)/2$，在该段使用数字和构造。所得二值函数的两倍减一即为所需的符号权重。
-
-实际可取互补方向比例 $t_1=1/4,t_2=1/2$，此时 $x_1/x_2=3/4$。每个时隙里按前文让两条路线在段末会合。长、短比较仍分别在各自优化尺度执行，所有切换位置除以其测量宽度后都是有理数。对固定 $k$，长比较的线段数仍为 $O_k(d^{-1/(k+\alpha)})$，点值误差保持同阶。
-
-### 五阶半占空比的等长时隙最少要几个？ {#ou-forward-clock-minimum-half-duty-slots}
-
-`MODEL / ARGUED` 对既约占空比 $a/b$ 和 $N$ 个等长时隙，零阶到 $k$ 阶矩匹配要求 $b\mid\binom Nr$ 对 $1\le r\le k+1$ 成立。因为每个时隙上的单项式积分是编号的同阶首一多项式，所以条件等价于编号多项式的分组比例。用 $\binom{j}{r-1}$ 测试并对连续编号求和，就得到上述整除。若 $p^e$ 恰整除 $b$，则必须有 $v_p(N)\ge e+\lfloor\log_p(k+1)\rfloor$。写 $s=v_p(N)$，当 $1\le r\le p^s$ 时，$\binom{N-1}{r-1}$ 的 $p$ 进赋值为零，故 $\binom Nr$ 的赋值为 $s-v_p(r)$。先用 $r=p^s$ 排除 $p^s\le k+1$，再取范围内最大的 $p$ 幂。
-
-半占空比在 $k=5$ 时最少需要 $48$ 个时隙。整除条件把小于 $48$ 的候选缩到 $8,16,24,32,40$。对每个候选，精确计算把编号分成两半。每个子集用零阶到五阶的六个整数幂和表示，完整枚举并排序右半子集和，再逐一查找每个左半子集所需的补量。五个候选均无匹配。$48$ 个时隙的正中心编号取 $1,3,\ldots,47$，激活 $\{1,3,9,11,13,19,31,33,37,39,41,43\}$ 及其负镜像。奇阶矩由对称性相消，正半部的零、二、四阶和分别为 $12,9212,12721772$，恰为该半部总和的一半。
-
-可从仓库根目录复算整数排除与构造。
-
-```sh
-c++ -std=c++20 -O2 books/omega-unification/replay/half-duty-five-moment-certificate.cpp -o /tmp/half-duty-five-moment
-/tmp/half-duty-five-moment
-```
-
-### 光滑转向能否保持同端点的观测精度？ {#ou-forward-clock-lorentz-smooth-routes}
-
-`MODEL / ARGUED` 以 $\tau=s+t$ 为参数，令 $a=ds/d\tau$，则另一个速度分量为 $1-a$。在转向点两侧长度分别为 $r$ 的区间，用偶对称平滑函数的积分 $H$ 把 $a_-$ 过渡到 $a_+$。由于 $H(-x)=1-H(x)$，这一段的 $s$ 位移恰为 $r(a_-+a_+)$，$t$ 位移也保持。各段首尾用常值速度光滑接合，两个坐标始终单调，因而仍处于该段端点围成的矩形内。
-
-物理读数里的端点增量 $z(\tau)\,d\tau$ 不受转向影响。令 $x=a(1-a)$，方向余项为 $G_x=z(\sqrt{1+2dwx/z}-1)$。其对 $x$ 的导数 $dw/\sqrt{1+2dwx/z}$ 至多为 $2d$。平滑只影响转向附近，所以含 $J$ 个转向的单条路线读数改变至多 $CdJr$。为一个路线对选择互不重叠的平滑区间，让两条路线的合计改变量至多与读数误差 $\eta$ 同阶，两次比较仍达到原来的误差阶。该构造的归一化速度导数随平滑半宽按 $O(1/r)$ 变化。
-
-作为独立的矩计算，二值开关本身也能平滑并保持其线性矩。设原门有 $k+1$ 个互异切换点 $a_i$，跳跃方向为 $\sigma_i$。改用半宽 $\delta$ 的偶核平滑，并让切换中心为 $r_i$。第 $j$ 阶矩中，第 $i$ 项变为 $\sigma_i(1-\mathbb E(r_i+\delta Z)^{j+1})/(j+1)$，其中 $Z$ 服从该偶核的密度。矩关于中心与宽度是多项式，对宽度为偶函数。在 $\delta=0$ 时，对中心的导数为带符号的范德蒙德矩阵。由隐函数定理，固定门的每个中心只需移动 $O(\delta^2)$，就能让零阶到 $k$ 阶矩继续精确匹配。这里保持的是标量开关的线性矩。
-
-### 保留方向矩能否放宽转向时间？ {#ou-forward-clock-lorentz-smooth-direction-moments}
-
-`MODEL / ARGUED` 长比较的两个方向余项可写为 $G_x=dwx+d^2 H_x$，其中 $H_x$ 在规定参数范围内一致有界。要使光滑转向对长读数的影响保持在二阶尺度，可以在每个小段精确匹配两条路线的 $x=a(1-a)$ 的零阶到 $k$ 阶矩。
-
-先取对称的二值门。只在正半段匹配偶数矩，令 $y=t^2$ 后，这是对正测度 $dy/(2\sqrt y)$ 的普通矩匹配，门有 $\lfloor k/2\rfloor+1$ 个正半段切换点。两条路径的控制取 $a(-t)=1-a(t)$，因而各坐标的位移均为段长的一半，$x$ 为偶函数。在各内部折点和段尾平滑，并使两条路径的段端速度均为 $(1/2,1/2)$，高阶导数均为零。这样可在每个段端光滑接合，也可按符号权重互换两条子路径。
-
-用 $\delta$ 表示归一化的转向半宽。控制量 $x$ 的偶阶矩对正半段的切换中心和 $\delta$ 有多项式延拓。在 $\delta=0$ 时，对中心的导数列为 $2x_2\sigma_i(1,r_i^2,\ldots,r_i^{2\lfloor k/2\rfloor})$，其中 $\sigma_i$ 为右值减左值。由隐函数定理，移动中心 $O(\delta)$ 即可使方向矩继续保持精确。单段与原控制不同的长度为 $O_k(\delta)$ 乘段长。
-
-比较平滑方案与原方案时，在每段从 $w$ 中扣去其 $k$ 阶泰勒多项式。因为两方案的方向差都消去这些矩，$dwx$ 只贡献局部余项。$d^2 H_x$ 在修改区内积分即可。对总宽度 $h$、最长小段 $h/m$ 的长比较，归一化改变量至多 $O_k\bigl(\delta[1+(L/d)(h/m)^\beta]\bigr)$。取 $m=\lceil d^{-1/\beta}\rceil$，可用与 $Lh^\beta$ 同阶的相对转向宽度维持原精度。
+- <a id="ou-forward-clock-lorentz-defect-inversion"></a> [三个方向的直折钟差能否恢复子午面的洛伦兹形式？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-defect-inversion)
+- <a id="ou-forward-clock-lorentz-minimal-directions"></a> [更高维的固有时二次型需要多少个方向？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-minimal-directions)
+- <a id="ou-forward-clock-lorentz-slab-inversion"></a> [有限段路线能把共同钟率与混合项分开多准？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)
+- <a id="ou-forward-clock-lorentz-two-comparisons"></a> [容许路线多次折行时，两次比较是否足够？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-two-comparisons)
+- <a id="ou-forward-clock-lorentz-gated-switching"></a> [二值路线设计需要多少次切换？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-gated-switching)
+- <a id="ou-forward-clock-lorentz-mixed-profile-count"></a> [多个混合率需要几次同端点比较？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-mixed-profile-count)
+- <a id="ou-forward-clock-lorentz-higher-moments"></a> [更光滑的时率怎样减少路线折行？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-higher-moments)
+- <a id="ou-forward-clock-lorentz-moment-switches"></a> [怎样从目标矩算出最少的切换位置？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-moment-switches)
+- <a id="ou-forward-clock-lorentz-jacobi-gates"></a> [恒定占空比的切换点来自哪些正交多项式？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-jacobi-gates)
+- <a id="ou-forward-clock-lorentz-gate-duty-conditioning"></a> [占空比逼近端点时，切换位置会放大多少误差？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-gate-duty-conditioning)
+- <a id="ou-forward-clock-digital-moments"></a> [等长时隙能否精确匹配高阶矩？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-digital-moments)
+- <a id="ou-forward-clock-minimum-half-duty-slots"></a> [五阶半占空比的等长时隙最少要几个？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-minimum-half-duty-slots)
+- <a id="ou-forward-clock-lorentz-smooth-routes"></a> [光滑转向能否保持同端点的观测精度？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-smooth-routes)
+- <a id="ou-forward-clock-lorentz-smooth-direction-moments"></a> [保留方向矩能否放宽转向时间？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-smooth-direction-moments)
+- <a id="ou-forward-clock-lorentz-fixed-axis-ratio"></a> [两轴时率比固定但未知时，有限比较还能达到原精度吗？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-fixed-axis-ratio)
+- <a id="ou-forward-clock-lorentz-variable-axis-ratio"></a> [轴比沿路线变化时，哪些精度可以保持？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-variable-axis-ratio)
+- <a id="ou-forward-clock-lorentz-axis-curl-budget"></a> [两种轴向顺序能否直接测出时率旋度？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-axis-curl-budget)
 
 ## 带误差的直角折行怎样测量局部环流？ {#ou-forward-clock-curl-noise}
 
@@ -614,6 +479,21 @@ $$
 
 下界把中心先验中的可行曲率球装入相距超过 $2\eta$ 的目标，数量至少为 $c(E_0/\eta)^3$。Fano 不等式要求记录提供 $\Omega(\log(1+E_0/\eta))$ 的互信息。相对公平硬币的相对熵至多为 $4\kappa^2$，所以无论如何自适应选择，每次读数的条件互信息都不超过该量。另一方面，前述单球扰动给出的每次相对熵至多为 $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$。用两种钟的检验将总相对熵下界为 $\Omega(\log(1/\rho))$，代入 $r\asymp(\eta/L)^{1/\alpha}$ 即得第二项。
 
+### 临界线二值读数恢复两种时率需要多少次观测？ {#ou-forward-clock-lorentz-critical-line-budget}
+
+`MODEL / ARGUED` 对[子午路线恢复的洛伦兹钟率](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)，采用上文的临界线二值模型，反差为已知的 $\kappa$，纵坐标上限为 $\Gamma$，允许失败概率为 $\rho\le1/4$。把经典黎曼猜想作为输入以登记临界线上的正纵坐标。对共同钟率 $z$ 和相对混合率 $w$ 分别要求精度 $\epsilon_z,\epsilon_w$。令 $\beta=k+\alpha$、$h(e)=(e/L)^{1/\beta}$、$t_z=d^2\epsilon_z h(\epsilon_z)$、$t_w=d\epsilon_w h(\epsilon_w)$。在所需尺度均可放入规则坐标区的小误差范围，最优固定二值观测次数为
+$$
+\Theta\!\left(\kappa^{-2}\left[
+\log\!\left(2+\frac{1}{\min(\epsilon_z,\epsilon_w)}\right)
++\max\!\left\{1,\frac{1}{\Gamma^2\min(t_z,t_w)^2}\right\}\log(1/\rho)
+\right]\right).
+$$
+只要求 $w$ 精度 $\epsilon_w$ 时，同一公式使用 $t_w$ 及 $\epsilon_w$。
+
+长比较取归一化误差 $e_V=\min(\epsilon_z,\epsilon_w/d)$，短比较取 $e_u=\min(e_V,\epsilon_w)$，分别在宽度 $h(e_V)$、$h(e_u)$ 的充分小固定倍数下读相位。两段实值报告的先验半宽分别为 $O(d^2h(e_V))$ 和 $O(dh(e_u))$，所需实值精度分别为 $d^2e_Vh(e_V)$ 和 $de_uh(e_u)$ 的量级。两者均至少是 $\min(t_z,t_w)$ 的固定倍数。例如 $e_V=\epsilon_w/d$ 时，长报告的精度为 $d\epsilon_w h(\epsilon_w/d)$，至少为 $t_w$。上节的标量读数方法将每个实报告定位到所需误差，再由反演式恢复 $z,w$。其中 $w$ 对 $z$ 的灵敏度为 $O(d)$。仅求 $w$ 时，若 $d$ 小到校正项低于目标误差，短比较已足够。其余情形用误差 $O(\epsilon_w/d)$ 的辅助长读数，在短比较的同一宽度计算即可。
+
+为得到纵坐标上限给出的下界，分别在 $z$ 或 $w$ 上放置振幅为目标误差固定倍数的光滑扰动。选择相应宽度，任何同端点实比较改变至多为 $O(t_z)$ 或 $O(t_w)$。两个二值概率的单次相对熵至多为 $C\kappa^2\min\{1,(\Gamma t_i)^2\}$。沿自适应记录用相对熵链式法则求和，得到置信度项的下界。定位项用常数剖面在精度更紧的坐标上作等间距打包。每次观测的条件互信息至多为 $C\kappa^2$，由 Fano 不等式得到所需对数项。
+
 ### 未知零点偏置和反差会增加采样量级吗？ {#ou-forward-clock-binary-phase-unknown-contrast}
 
 `ARGUED`。把设置 $i$ 的成功概率改为 $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$。偏置 $a_i(\gamma)\in[a_-,a_+]$ 可随纵坐标改变，每个设置的反差 $\kappa_i$ 在各纵坐标和参考相位下固定。两者的值均未知，且 $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$，$1/2\in[a_-,a_+]$。上节的最优采样量级仍成立，其中 $\kappa$ 换成已知下界 $\kappa_*$。
@@ -658,6 +538,18 @@ $$
 两顺序归一化后的共轭乘积，真值为 $e^{i(2\gamma D+b_+-b_-)}$，与理想相位的弦距离至多为 $B$。粗定位的候选分离是固定量级，小的 $B$ 仍保留分离。精化时取 $r\asymp(\eta/L)^{1/\alpha}$、$d_*\asymp r^2\eta$ 与 $G=\min(\Gamma,1/d_*)$。由 $\eta\ge C F_B$，调大 $C$ 可使 $B$ 至多为 $Gd_*$ 的小固定倍数。在粗相位附近解包后，确定性偏置和采样误差各占所需角误差的一小部分，除以 $2\gamma$ 便得到 $d_*$ 级的实数误差。
 
 下界取半径与 $(B/(\Gamma L))^{1/(2+\alpha)}$ 同阶的局部扰动。取小的半径系数，使任何允许设置的两种实数差值满足 $2\gamma|D-D'|\le B$。在基准钟上取零偏置，在扰动钟上为顺序 $j$ 取偏置 $j\gamma(D-D')$。两顺序之间的偏置差满足约束，两个钟对所有参考相位却给出相同概率。它们的目标曲率相差 $F_B$ 级，故增加采样也无法越过此下界。零偏置子模型继续给出可达精度下的采样下界。
+
+### 比较换序后的残余偏置给两种时率留下多大的误差？ {#ou-forward-clock-lorentz-differential-phase}
+
+`MODEL / ARGUED` 设每个路线对和纵坐标的两种顺序具有未知偏置，两偏置的圆周距离至多为充分小的 $B$。沿用上面的 $t_z,t_w$。若 $B$ 不超过 $\min(1,\Gamma\min(t_z,t_w))$ 的充分小固定倍数，前述最优观测次数仍成立，并把反差换为已知下界 $\kappa_*$。将两种实值报告交给换序后的标量读数，所需精度均至少与 $\min(t_z,t_w)$ 同阶。无偏置的常反差情形已给出同阶观测次数下界。
+
+当下列宽度足够小且路线能放入规则区域时，单独估计 $z,w$ 的偏置误差下界分别达到
+$$
+L^{1/(\beta+1)}(B/(\Gamma d^2))^{\beta/(\beta+1)},
+\qquad
+L^{1/(\beta+1)}(B/(\Gamma d))^{\beta/(\beta+1)}.
+$$
+为得到下界，在目标点加入宽度 $r\asymp (B/(\Gamma d^p L))^{1/(\beta+1)}$ 的局部扰动，其中 $p=2$ 用于 $z$，$p=1$ 用于 $w$。取充分小的常数，使任一路线对的实报告都满足 $2\Gamma|D-D'|\le B$。基准模型用零偏置，另一模型在顺序 $j=\pm1$ 下用 $j\gamma(D-D')$ 作为偏置。两种模型在每个参考相位的二值概率完全相同，自适应选路也得到相同的观测分布。两点值的距离是上述相应量级。取这些误差下界的充分大固定倍数即可满足上界所需的偏置条件。
 
 ### 能否在采样前固定全部参考相位？ {#ou-forward-clock-binary-phase-fixed-references}
 
