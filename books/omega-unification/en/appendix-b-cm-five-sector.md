@@ -372,9 +372,11 @@ $$
  >-\frac{121}{40}.
 $$
 
-The final strict margin is $988357543/1792000000000$. This establishes the complete mixed floor on the seven-sector closure, with all nonzero signed carriers and the full Gamma and arithmetic kernels. The other $1017$ phase sectors remain outside this subspace. The original continuous-tail floor, complete residual Gram acceptance, and the $17/2$ Schur gap with its finite-rank correction remain unresolved.
+The final strict margin is $988357543/1792000000000$. This establishes the complete mixed floor on the seven-sector closure, with all nonzero signed carriers and the full Gamma and arithmetic kernels. The other $1017$ phase sectors remain outside this subspace. The original continuous-tail floor and the $17/2$ Schur gap with its finite-rank correction remain unresolved. The [Schur appendix](appendix-b-cm-multilevel-schur.md#sec-ou-appb-cm-signed-residual-certificate) already gives complete residual Gram acceptance with coefficient $2/17$ and margin $1/10^8$; its matching continuous lower bound remains missing.
 
-## The Nine-Sector Boundary and the High-Carrier Lower Bound
+## The Nine-Sector Boundary and the Complete Mixed Floor
+
+<a id="the-nine-sector-boundary-and-the-high-carrier-lower-bound"></a>
 
 The seven-sector certificate controls a balanced phase compression, but it does not cover the additional fine-cell directions. We now enlarge it to $S_9=\{-4,-3,-2,-1,0,1,2,3,4\}$ and keep every cross-sector, signed-carrier, and finite-endpoint correction in one budget. This remains a manual derivation (`ARGUED`) supported by rational-interval and integer receipts; it is not Lean verification.
 
@@ -439,25 +441,391 @@ $$
 
 Finite carrier sums form a core; the weighted tail condition cannot be replaced by bare $L^2$ convergence.
 
-### The High-Carrier Result and the Unresolved Low-Carrier Blocks
+### A Complete Positive Lower Bound for the Lowest Carriers
 
-Combining the complete Gamma lower endpoint with $\|V_{10}\|<1269/50$ and subtracting the complete crossing loss, choose $61000$ as a sufficient high-carrier cutoff. Substituting $p=61000$ in the positive Gamma head and logarithmic tail above, and rounding down at denominator $10^9$, gives
+Gamma growth at high carriers cannot replace a matching-block certificate at the lowest carrier. For $p=1$, retaining all nine sectors, all $322$ signed arithmetic terms and both finite endpoints gives
+
+$$
+\begin{aligned}
+L_1&=\frac{14655530859}{500000000},\\
+\|V^{11}\|&\le C_1:=\frac{10916271}{1048576},\\
+\frac{L_1}{2}-C_1&=\frac{8693685402357}{2048000000000}.
+\end{aligned}
+$$
+
+Here $L_1<\tau_0(T)$. Use the first $64$ terms of the complete positive Gamma series above and its integral tail bound: at $t=327680<T$, the tail bound is $\log(1+4t^2/129^2)$. Write each logarithm argument as $2^e y$, $1\le y<2$, use $2\sum_{k=0}^{11}((y-1)/(y+1))^{2k+1}/(2k+1)$ to bound $\log y$ and $\log2$ below, and round down to denominator $10^9$. All omitted logarithm-series terms are positive.
+
+**An operator norm from the complete finite matrix.** Put $D=2^{20}$ and $W_0=2^{25}$. Round phases and weighted finite-overlap coefficients at denominator $W_0$, then their products at denominator $D$, to obtain a Hermitian block-Toeplitz matrix $Q$. Each weighted term has modulus below $49$, and each phase and coefficient has rounding error below $3/W_0$ in modulus. Thus $200/W_0+2/D$ bounds the product error per term. Integer intervals also check $d_n\not\equiv1023\pmod{1024}$ for every actual fine-cell shift, so adjacent interpolation shifts share two envelope lags; zero extension discards lags beyond the original interval. Each row has at most two lags, nine target sectors and two Hermitian orientations, giving
+
+$$
+\begin{aligned}
+\|V^{11}-Q\|&\le\delta_9,\\
+\delta_9&=36\cdot322\left(\frac{200}{2^{25}}+\frac2{2^{20}}\right)
+ =\frac{47817}{524288}.
+\end{aligned}
+$$
+
+All norms below are operator norms on complex Euclidean space. Write $Q_{ij}=q_{j-i}/D$, $q_{-d}=q_d^*$, where $q_d$ is a nine-by-nine Gaussian-integer matrix and $0\le i,j<N$. For $S_{ij}=\sum_{k=0}^{N-1}q_{k-i}q_{j-k}$, shifting the finite summation index gives
+
+$$
+S_{i+1,j+1}-S_{ij}
+ =q_{-i-1}q_{j+1}-q_{N-1-i}q_{-(N-1-j)}
+ \qquad(0\le i,j<N-1).
+$$
+
+The products add the left endpoint and remove the right endpoint, retaining their matrix order. This computes the complete $Q^2=S/D^2$, rather than substituting a periodic symbol. With $E=4096$, truncate each real and imaginary component of $EQ^2$ toward zero to obtain a Hermitian Gaussian-integer matrix $R$. Scalar entry errors are below $2/E$. In dimension $4608$, the finite Schur bound from row and column sums gives
+
+$$
+\|Q^2-R/E\|\le\frac{2\cdot4608}{E}=\frac94.
+$$
+
+The complete integer computation covers $R^2$ in all $4608$ scalar rows. For the ratio $\min(|\Re z|,|\Im z|)/\max(|\Re z|,|\Im z|)$, rational chords at $0,5/12,3/4,1$ bound complex moduli. The corresponding square-root upper bounds are $1,13/12,5/4,99/70$; convexity gives the upper direction. After upward integer rounding, twice every absolute row sum is at most $B=364595699334$, with $2\cdot426963^2<B\le2\cdot426964^2$. Hermitian symmetry also bounds the column sums, and the Euclidean operator norm satisfies $\|A\|^2=\|A^2\|$ for Hermitian matrices, hence
+
+$$
+\begin{aligned}
+\|R\|&\le426964,\\
+\|Q^2\|&\le\frac{426964+9216}{4096}=\frac{109045}{1024},\\
+\|Q\|&\le\frac{10820637}{1048576},\\
+\|V^{11}\|&\le\frac{10820637}{1048576}+\delta_9=C_1.
+\end{aligned}
+$$
+
+The last square root is rounded upward by integer inequalities. The original program checks overflow bounds before multiplication. Independent arbitrary-precision products check $405$ entries of the first square and five fourth-power entries; the complete matrix computation supplies the full row-sum certificate. Reproduction sources, hashes and original acceptance receipts are in [the complete lowest-carrier integer certificate](https://gist.github.com/AlyciaBHZ/a8f46b858663cc6923bfab231559fab9/871fdc12cacb4d0d0e603aca048fb6257205ec4c). This is a manual mathematical and integer-certificate result, not Lean verification.
+
+Complex conjugation sends $(s,1)$ to $(-s,-1)$ and preserves the balanced sector set and both complete forms. The same bound therefore covers $p=-1$. Let $\mathcal S_{9,\pm1}$ contain only these two carriers; it is finite-dimensional and lies in the complete Gamma form domain. Subtracting the established complete cross-sector and signed-carrier allowances, every nonzero $f\in\mathcal S_{9,\pm1}$ satisfies
+
+$$
+\begin{aligned}
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+ &>\frac{8693685402357}{2048000000000}
+  -\frac{47376384693}{14336000000}\\
+ &=\frac{13479413123499}{14336000000000}>\frac9{10}.
+\end{aligned}
+$$
+
+This positive floor covers only the two lowest signed carriers. The complete nine-sector bound also needs individual certificates for the other $60998$ positive matching blocks and their coupling to all other carriers; we combine these blocks with the high-carrier bound next.
+
+### Matching Blocks for All Carriers and the Complete Mixed Floor
+
+<a id="the-high-carrier-result-and-the-unresolved-low-carrier-blocks"></a>
+
+The lowest-carrier computation illustrates the complete finite argument. Higher carriers can pay more arithmetic cost from Gamma growth. At $p=61000$, the positive Gamma head and logarithmic tail give
 
 $$
 L_{61000}=\frac{12837080001}{250000000},\qquad
-\frac{L_{61000}}2-\frac{1269}{50}-\frac{47376384693}{14336000000}
-=-\frac{5394913363041}{1792000000000}>-\frac{121}{40}.
+\frac{L_{61000}}2-\frac{1269}{50}
+=\frac{147080001}{500000000}.
 $$
 
-Monotonicity of the complete Gamma symbol $\tau_0$ extends this matching-block lower bound to every $|p|\ge61000$. Thus, on the exact form domain of the nine-sector closure restricted to these carriers, every nonzero $f$ satisfies
+Since $\tau_0$ is increasing and $\|V_{10}\|<1269/50$, this is a strict matching-block lower bound for every $|p|\ge61000$. The remaining $60999$ positive blocks use their own complete $4608$-dimensional certificates; the seven-sector compression cannot supply them. The [reproduction sources](https://gist.github.com/AlyciaBHZ/a8f46b858663cc6923bfab231559fab9/871fdc12cacb4d0d0e603aca048fb6257205ec4c) retain all $322$ signed terms and both ordered finite endpoint corrections.
+
+**Complete finite matching blocks.** Use the same phase and weight denominator $2^{25}$, coefficient denominator $D=2^{20}$ and error $\delta_9=47817/524288$ as for the lowest carrier. For each $2\le p\le60999$, the complete Toeplitz-square recurrence gives all scalar row sums. If $u_p$ is the resulting integer upper bound for twice the largest scalar row sum, the least integer $r_p$ with $2r_p^2\ge u_p$ gives
 
 $$
+\|V^{pp}\|\le C_p^{(2)}:=r_p/D+\delta_9.
+$$
+
+These squared-row bounds suffice for $60915$ carriers. The other blocks, together with the previously established lowest one, are precisely
+
+$$
+\mathcal P_4=\{1,\ldots,71,74,75,78,79,81,82,84,85,92,96,101,125,127\}.
+$$
+
+For $p\in\mathcal P_4$, truncate each component of $E_pQ_p^2$ toward zero to obtain the Hermitian integer matrix $R_p$, with $E_1=4096$ and $E_p=512$ otherwise. Put $d=4608$. Every scalar row of $R_p^2$ participates in an upward-rounded integer certificate $\max_i\sum_j|(R_p^2)_{ij}|\le\rho_p^2$. The Euclidean operator-norm identity for Hermitian matrices therefore gives
+
+$$
+\|Q_p^2-R_p/E_p\|\le2d/E_p,\qquad
+\|V^{pp}\|\le\sqrt{\frac{\rho_p+2d}{E_p}}+\delta_9\le C_p^{(4)}.
+$$
+
+Define $C_p^{(4)}$ by rounding the last square root upward at denominator $D$ and adding $\delta_9$. Set $C_p=C_p^{(4)}$ on $\mathcal P_4$ and $C_p=C_p^{(2)}$ elsewhere. Integer range checks precede multiplication, endpoint updates and row accumulation. Each refined block also has $405$ independently multiplied rounded-square entries and five fourth-power entries, covering interior and boundary positions. Further direct products check five complete $9\times9$ square entries at carriers $2,3,1024,3890,60999$. These samples check the programs; the norm acceptance uses all $4608$ scalar rows.
+
+The [complete finite acceptance receipts](https://gist.github.com/AlyciaBHZ/4e92e70961499061698dae7666da0683/d3429dfe76dcf837fa65cb7169cf43beea93858e) verify every carrier separately:
+
+$$
+\begin{aligned}
+\frac{L_{b(p)}}2-C_p&>\frac{147080001}{500000000},
+ &&1\le p\le60999,\\
+b(p)&=\begin{cases}p,&p\in\mathcal P_4,\\\min(p,1024),&p\notin\mathcal P_4.\end{cases}
+\end{aligned}
+$$
+
+The endpoints $L_p$ use the positive rational logarithm expansion already defined above; monotonicity justifies reusing $L_{1024}$ for larger unrefined carriers. Conjugation sends $(s,p)$ to $(-s,-p)$ and preserves both forms, so the balanced sector set transfers all positive-block certificates to their negative partners.
+
+**The closed-subspace conclusion.** The preceding Gamma and arithmetic crossing estimates are linear in the boundary upper bound. Retaining the sharper certified value $\kappa_9^*=9152543/280985600$ makes the complete crossing loss strictly smaller than
+
+$$
+\ell_9^*:=\kappa_9^*\left(97+\frac{22}{7}+\frac3{2048000}\right)
+=\frac{13139830245067403}{4028209561600000}.
+$$
+
+Every matching block now has the same strict lower bound. Subtract $\ell_9^*$ once, including crossings between low and high carriers. First on finite carrier sums, then on their exact Gamma form closure, every nonzero $f\in\mathcal S_9\cap\operatorname{Dom}\mathfrak g$ satisfies
+
+$$
+\begin{aligned}
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
->-\frac{5394913363041}{1792000000000}>-\frac{121}{40}.
+&>\frac{147080001}{500000000}-\ell_9^*\\
+&=-\frac{7471807570231704923}{2517630976000000000}>-3>-\frac{121}{40}.
+\end{aligned}
 $$
 
-The strict margin is $25886636959/1792000000000$. This is a high-carrier closed-subspace result. The $60999$ positive nine-sector matching blocks still require individual complete $4608$-dimensional boundary certificates; conjugation covers negative blocks only after their positive partners are certified. It remains sufficient to prove $L_p/2-\|V^{pp}\|>147080001/500000000$ individually for $1\le p\le60999$. The seven-sector receipts cannot substitute for these new low-carrier blocks.
+The strict margin above $-3$ is $81085357768295077/2517630976000000000$. Form convergence follows from the weighted carrier condition above and the uniformly bounded complete crossing error. Any nonzero vector has a nonzero carrier component with a strictly positive diagonal margin, so strictness persists on the closure. This covers all nonzero signed carriers in the nine-sector closure, rather than only its high-carrier part.
 
-The remaining $1015$ phase sectors, the full continuous tail, the residual Gram acceptance, and the finite-rank-corrected $17/2$ Schur gap remain open. Reproduction programs, source hashes, and every strict-pivot receipt are available in [the nine-sector certificate](https://gist.github.com/AlyciaBHZ/35baf77c2bd86dc0cd515ccfd97c82bc/eaa4e27725f6cfad4273bae648995a37f76b5c96).
+The other $1015$ phase sectors remain outside this subspace. The full continuous tail and the finite-rank-corrected $17/2$ Schur gap remain unresolved. The [Schur appendix](appendix-b-cm-multilevel-schur.md#sec-ou-appb-cm-signed-residual-certificate) already supplies complete residual Gram acceptance with coefficient $2/17$ and margin $1/10^8$; its matching continuous lower bound is still missing. The boundary and complete crossing suppliers are recorded in [the nine-sector certificate](https://gist.github.com/AlyciaBHZ/35baf77c2bd86dc0cd515ccfd97c82bc/eaa4e27725f6cfad4273bae648995a37f76b5c96).
+
+## The Eleven-Sector Boundary and Its High-Carrier Domain {#sec-ou-appb-cm-eleven-sector-boundary}
+
+The complete nine-sector floor still controls only part of the fine-cell phase directions. Add one direction on each side, taking $S_{11}=\{-5,-4,\ldots,4,5\}$, and keep the same $N,M,h,T$, interval length, and zero extension at both endpoints. Every nonzero signed carrier has an independent eleven-sector envelope. We first control the complete crossing cost of these added directions, then determine which carriers Gamma growth can cover. These are manual derivations (ARGUED), not yet Lean verification.
+
+### The Complete Boundary Symbol
+
+Use the preceding $W,D_0,C_b,K_b,H_b$, with sector indices enlarged to $S_{11}$. For $0\le d<m$ and $d=aM+b$, the finite boundary difference is still an orthogonal compression of the bilateral envelope symbol $z^aW^bH_b(z)$. Since $C_b$ is a Fourier compression of a coordinate projection, $0\preceq C_b\preceq I$, and
+
+$$
+\begin{aligned}
+K_b&=W\mathbf1\mathbf1^*/M-C_bD_0,\qquad
+H_b(z)=D_0+(1-z)K_b,\\
+\|K_b\|&\le11/M+2\sin(5\pi/M)<\frac{297}{7168}.
+\end{aligned}
+$$
+
+For all $1024$ residues and eight angular samples, exact interval arithmetic checks
+
+$$
+(3/80)^2I-H_b(e^{2\pi i j/8})^*H_b(e^{2\pi i j/8})
+\succ0\qquad(0\le j<8).
+$$
+
+This gives $8192$ complete eleven-by-eleven matrices and $90112$ strictly positive LDL pivots, retaining all $55$ cross-sector pairs in every elimination. Interval endpoints are integers at scale $10^{40}$; Machin's alternating formula encloses $\pi$, a degree-sixty Taylor polynomial with remainder $4^{62}/62!$ encloses cosine after reduction to $|x|<4$, and every division requires a strictly positive denominator lower endpoint. Acceptance uses no floating eigenvalues.
+
+The preceding supporting-sinusoid lemma controls the gaps between the eight samples. At a global norm-maximizing angle, choose a maximizing unit input and its normalized image. The resulting scalar sinusoid attains its global maximum at the same point. At angular distance $\delta$, its loss is at most $\|K_b\|(1-\cos\delta)\le\|K_b\|\delta^2/2$. Thus, without assuming simplicity of the largest singular value,
+
+$$
+\begin{aligned}
+\kappa_{11}:=\sup_d\|B_d-B_{d+1}\|
+&<\frac3{80}+\frac{297}{7168}\frac{(22/7)^2}{2\cdot8^2}\\
+&=\frac{2287077}{56197120}<\frac1{24}.
+\end{aligned}
+$$
+
+Orthogonal compression cannot increase the norm, so both outer endpoints and the carry at $b=M-1$ remain in this result. Independent exact arithmetic over $\mathbb Q(\sqrt3,i)$ checks $40293$ finite-overlap entries at $M=12,N=3$ with eleven distinct sectors, including $35816$ entries touching an outer endpoint and $3267$ at carry residues. These checks establish identities, without extrapolating the small-scale spectrum to $M=1024$.
+
+### Complete Crossing Budgets and the High-Carrier Floor
+
+The finite resolvent formula above is unchanged apart from its eleven-dimensional sector factor. Its rank-one term still uses a transpose without conjugation, and the envelope shift still satisfies $\mathsf U^N=0$. Independent exact checks cover $5445$ finite resolvent entries, $1089$ twisted-symbol entries, and three signed quadratic factorizations.
+
+The signed Cauchy-operator bound is independent of the sector dimension. For any finite Gamma index set $J$ and any finite signed-carrier set, use the same indices to form the diagonal $D_J$. The reflection factorization and $\|\mathcal L_J\|^2\le2\pi^2/T+3/T^2$ give
+
+$$
+\begin{aligned}
+\|G_J-D_J\|&<\varepsilon_{11}
+ :=\frac1{24}\left(\frac{44}7+\frac3{1024000}\right)
+ =\frac{45056021}{172032000}<\frac{27}{100},\\
+\|V_{\mathrm{off}\ p}\|&<\eta_{11}:=\frac{97}{24},\\
+\frac{\varepsilon_{11}}2+\eta_{11}
+ &=\frac{1435648021}{344064000}.
+\end{aligned}
+$$
+
+These budgets retain the complete Gamma tail, coupling between carrier signs, all $322$ signed arithmetic terms, and the primitive corrections at $25,625,15625$. A finite carrier set need not be closed under sign reversal: it is an orthogonal compression of the bounded error operator on the full signed space. Monotone convergence of the positive partial forms, together with the uniform bounded error, also gives the exact domain
+
+$$
+\mathcal S_{11}\cap\operatorname{Dom}\mathfrak g
+=\left\{\sum_{p\ne0}c_p:
+\sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
+$$
+
+Finite carrier sums form a core; bare $L^2$ convergence remains insufficient. Restricting to high carriers also restricts the indices on the right.
+
+Use the positive Gamma head and logarithmic tail lower bound above, substitute $p=150000$, and round down at denominator $10^9$. This gives
+
+$$
+L_{150000}=\frac{3321740179}{62500000},\qquad
+\frac{L_{150000}}2-\frac{1269}{50}
+=\frac{149240179}{125000000}.
+$$
+
+Monotonicity of $\tau_0$ and the complete arithmetic bound $\|V_{10}\|<1269/50$ control every matching block with $|p|\ge150000$. After subtracting all the crossing losses above, every nonzero $f$ in the exact Gamma form domain of the eleven-sector closure restricted to these carriers satisfies
+
+$$
+\begin{aligned}
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+&>\frac{149240179}{125000000}
+ -\frac{1435648021}{344064000}\\
+&=-\frac{16013478709693}{5376000000000}>-3.
+\end{aligned}
+$$
+
+The strict margin is $114521290307/5376000000000$. The same monotone sufficient criterion first passes at $p=146839$; failure of that criterion at the preceding integer is not a negative Rayleigh-quotient witness.
+
+[Exact eleven-sector reproduction sources and complete pivot receipts](https://gist.github.com/AlyciaBHZ/a364ef3e175c9dec86618cfe153a1575/e845b665a620422eba5cc4c48294acc77f0f6763) provide the interval and algebraic evidence for the boundary, crossing budgets and high-carrier floor above. Low carriers require separate control of their complete matching blocks because Gamma growth alone is insufficient.
+
+### A Complete Lower Bound for the Lowest Carriers
+
+For $p=1$, apply the nine-sector finite-matrix method to all eleven sectors, retaining every ordered cross-sector product, all $322$ signed arithmetic terms and both finite endpoints. The complete $5632$-dimensional certificate gives
+
+$$
+\begin{aligned}
+L_1&=\frac{14655530859}{500000000}<\tau_0(T),\\
+\|V^{11}\|&\le C_1:=\frac{11153551}{1048576},\\
+\frac{L_1}{2}-C_1&=\frac{8230247902357}{2048000000000}.
+\end{aligned}
+$$
+
+The Gamma lower endpoint still evaluates the series at $t=327680<T$, using its first $64$ positive terms and the integral tail $\log(1+4t^2/129^2)$. The twelve-term positive rational logarithm expansion above, rounded down at denominator $10^9$, gives $L_1$. An independent fifty-term logarithm enclosure with an explicit positive tail also exceeds this endpoint.
+
+**The enlarged complete integer norm certificate.** Keep the phase and weight denominator $W_0=2^{25}$ and coefficient denominator $D=2^{20}$. Each weighted compression entry has modulus below $49$; phase and weight rounding each have modulus error below $3/W_0$, and each product error is at most $200/W_0+2/D$. Every actual displacement still satisfies $d_n\not\equiv1023\pmod{1024}$. Each row therefore needs only two envelope lags, eleven target sectors and both Hermitian orientations; lag $512$ is discarded by zero extension. The resulting Hermitian matrix $Q$ satisfies
+
+$$
+\|V^{11}-Q\|\le\delta_{11}
+=44\cdot322\left(\frac{200}{2^{25}}+\frac2{2^{20}}\right)
+=\frac{58443}{524288}.
+$$
+
+The finite Toeplitz-square recurrence above still retains the added left endpoint and removed right endpoint on eleven-by-eleven sector blocks, without interchanging the products. Set $E=4096$ and truncate each real and imaginary component of $EQ^2$ toward zero to obtain a Hermitian Gaussian-integer matrix $R$. Every complex entry error is below $2/E$, so the finite Schur row-and-column bound gives
+
+$$
+\|Q^2-R/E\|\le\frac{2\cdot5632}{4096}=\frac{11}{4}.
+$$
+
+For $R^2$, the complete integer computation covers all $5632$ scalar rows and $15862528$ upper-triangle entries, using the rational chords above and integer ceiling divisions to bound complex moduli. The largest upper bound on twice the absolute row sum is $B=391623085889$, with $2\cdot442505^2<B\le2\cdot442506^2$. Hermitian symmetry controls the column sums. In the complex Euclidean operator norm, $\|A\|^2=\|A^2\|$ for Hermitian matrices, giving
+
+$$
+\begin{aligned}
+\|R\|&\le442506,\\
+\|Q^2\|&\le\frac{442506+11264}{4096}=\frac{226885}{2048},\\
+\|Q\|&\le\frac{11036665}{1048576},\\
+\|V^{11}\|&\le\frac{11036665}{1048576}+\delta_{11}=C_1.
+\end{aligned}
+$$
+
+The final square root is rounded upward by the exact integer inequalities $11036664^2\cdot4096<D^2(442506+11264)\le11036665^2\cdot4096$. The program checks integer ranges before multiplication, endpoint updates and row-sum accumulation. Arbitrary-precision integer arithmetic independently checks $605$ first-square entries and five fourth-power entries, covering interior positions and both endpoints; the norm certificate uses every row, rather than these samples. [Eleven-sector lowest-carrier reproduction sources and complete receipts](https://gist.github.com/AlyciaBHZ/934ff83429256cebeb7ca127c15b5f1a/4dabd699d37a333cf2d34acd489ef4deadf73aeb) retain the exact interval coefficients, integer program and complete crossing suppliers. This is manual mathematics with integer certificates, not Lean verification.
+
+**The two signed unit carriers.** Complex conjugation sends $(s,1)$ to $(-s,-1)$ and preserves the balanced sector set and both complete forms, so the same matching bound covers $p=-1$. Write $\mathcal S_{11,\pm1}$ for the eleven-sector subspace containing only these two carriers. It is finite-dimensional and lies in the complete Gamma form domain. After subtracting the complete crossing loss above, every nonzero $f\in\mathcal S_{11,\pm1}$ satisfies
+
+$$
+\begin{aligned}
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+&>\frac{8230247902357}{2048000000000}
+ -\frac{1435648021}{344064000}\\
+&=-\frac{6620796675503}{43008000000000}>-\frac4{25}.
+\end{aligned}
+$$
+
+The strict margin above $-4/25$ is $260483324497/43008000000000$. This negative lower bound proves neither positivity nor a negative Rayleigh-quotient witness. It includes the complete Gamma tail, coupling between carrier signs and every signed arithmetic term.
+
+**From unit carriers to a finite carrier band.** For each $p=2,\ldots,32$, set $t_p=327680p<pT$ and use the same complete Gamma head and positive logarithmic tail bound to obtain $L_p<\tau_0(pT)$. Each complete matching block still has dimension $5632$ and retains the original length-ten interval, all $322$ signed arithmetic terms, the three primitive corrections and zero extension at both endpoints. The [complete finite-band reproduction sources and integer receipts](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65) and the [complete extended-band sources and receipts](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b) give the following exact rational endpoints; $C_p$ bounds $\|V^{pp}\|$ above.
+
+| $p$ | $L_p$ | $C_p$ |
+| ---: | ---: | ---: |
+| $2$ | $30697356079/1000000000$ | $1358503/131072$ |
+| $3$ | $6301657259/200000000$ | $11335573/1048576$ |
+| $4$ | $802091261/25000000$ | $1384461/131072$ |
+| $5$ | $32529937543/1000000000$ | $10806389/1048576$ |
+| $6$ | $2055911291/62500000$ | $5571093/524288$ |
+| $7$ | $1037590063/31250000$ | $10871619/1048576$ |
+| $8$ | $33469944801/1000000000$ | $11063581/1048576$ |
+| $9$ | $4213188859/125000000$ | $11057363/1048576$ |
+| $10$ | $1059882247/31250000$ | $1374819/131072$ |
+| $11$ | $34106852263/1000000000$ | $11339819/1048576$ |
+| $12$ | $34280875017/1000000000$ | $695425/65536$ |
+| $13$ | $34440960433/1000000000$ | $11001191/1048576$ |
+| $14$ | $34589176377/1000000000$ | $11352907/1048576$ |
+| $15$ | $868179053/25000000$ | $2745861/262144$ |
+| $16$ | $17428119581/500000000$ | $11077133/1048576$ |
+| $17$ | $17488744203/500000000$ | $11143039/1048576$ |
+| $18$ | $35091805233/1000000000$ | $11128629/1048576$ |
+| $19$ | $8799984919/250000000$ | $2808369/262144$ |
+| $20$ | $7060505253/200000000$ | $11052443/1048576$ |
+| $21$ | $35400106593/1000000000$ | $5512839/524288$ |
+| $22$ | $69322552/1953125$ | $11013725/1048576$ |
+| $23$ | $35582050149/1000000000$ | $2852783/262144$ |
+| $24$ | $17833584689/500000000$ | $11022651/1048576$ |
+| $25$ | $35748813367/1000000000$ | $11135525/1048576$ |
+| $26$ | $17913627397/500000000$ | $348945/32768$ |
+| $27$ | $718054709/20000000$ | $10941417/1048576$ |
+| $28$ | $17987735369/500000000$ | $11010029/1048576$ |
+| $29$ | $18022826689/500000000$ | $1393429/131072$ |
+| $30$ | $36113456481/1000000000$ | $10915099/1048576$ |
+| $31$ | $36179036127/1000000000$ | $5473411/524288$ |
+| $32$ | $36242533523/1000000000$ | $342293/32768$ |
+
+These upper bounds use the same interval coefficients, error $\delta_{11}$ and ordered finite-endpoint recurrence. Complete squared-row bounds are inconclusive for all thirty-one blocks; this supplies no counterexample. For each block, continue with the complete rounded fourth power above: let $R_p$ be the componentwise truncation of $EQ_p^2$ toward zero, let $B_p$ be an integer upper bound on the maximum of twice the absolute row sums of $R_p^2$, and choose an integer $r_p$ satisfying
+
+$$
+\begin{aligned}
+2(r_p-1)^2&<B_p\le2r_p^2,\\
+\|Q_p^2\|&\le\frac{r_p+11264}{4096},\\
+C_p&=\frac{\left\lceil D\sqrt{(r_p+11264)/4096}\right\rceil}{D}
+       +\delta_{11}.
+\end{aligned}
+$$
+
+All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The thirty-one complete fourth powers cover $174592$ scalar rows and $491738368$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $18755$ first-square entries and $155$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence
+
+$$
+\begin{aligned}
+\min_{2\le p\le32}\left(\frac{L_p}{2}-C_p\right)
+&=\frac{L_3}{2}-C_3
+ =\frac{2024938830091}{409600000000},\\
+\frac{L_3}{2}-C_3-\frac{149240179}{125000000}
+&=\frac{7679543057719}{2048000000000}>0.
+\end{aligned}
+$$
+
+Each of the sixteen added blocks $17\le p\le32$ strictly exceeds the inherited $p=3$ matching lower bound. Their smallest endpoint occurs at $p=17$, whose complete receipt gives $B_{17}=390093674892$ and $r_{17}=441642$, hence
+
+$$
+\begin{aligned}
+\min_{17\le p\le32}\left(\frac{L_p}{2}-C_p\right)
+&=\frac{14053200080869}{2048000000000},\\
+\frac{L_{17}}2-C_{17}-\frac{2024938830091}{409600000000}
+&=\frac{1964252965207}{1024000000000}>0.
+\end{aligned}
+$$
+
+On the $180224$-dimensional subspace $17\le|p|\le32$ alone, subtracting the same complete crossing loss once gives every nonzero $f$ the bound
+
+$$
+\begin{aligned}
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+&>\frac{14053200080869}{2048000000000}
+ -\frac{1435648021}{344064000}\\
+&=\frac{115661199073249}{43008000000000}>\frac52.
+\end{aligned}
+$$
+
+Joining the two finite bands uses the same complete crossing-error operator, so it incurs no additional joining charge. The separate bands' lower bounds cannot simply be added.
+
+Conjugation also covers all negative carriers. Orthogonally compressing the complete crossing-error operator to the sixty-two carriers $2\le|p|\le32$ cannot increase its norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Every nonzero $f$ in this $349184$-dimensional subspace satisfies
+
+$$
+\begin{aligned}
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+&>\frac{2024938830091}{409600000000}
+ -\frac{1435648021}{344064000}\\
+&=\frac{6632514906911}{8601600000000}>\frac34.
+\end{aligned}
+$$
+
+The strict margin above $3/4$ is $181314906911/8601600000000$. This proves positivity of the complete mixed form on this restricted subspace. Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $360448$-dimensional band $1\le|p|\le32$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
+
+The lowest carrier satisfies $L_1/2-C_1-149240179/125000000=5785096809621/2048000000000>14/5$, and all thirty-one blocks in the table exceed the same target. Thus, on the exact weighted Gamma form domain, the carrier union $\{p:1\le|p|\le32\}\cup\{p:|p|\ge150000\}$ admits the same complete crossing budget and the preceding common floor strictly above $-3$, retaining all coupling between low and high carriers.
+
+The exact form domain here is
+
+$$
+\begin{aligned}
+\mathcal P&=\{p:1\le|p|\le32\}\cup\{p:|p|\ge150000\},\\
+\mathcal D_{\mathcal P}
+&=\left\{(c_p)_{p\in\mathcal P}:c_p\in\mathbb C^{5632},\quad
+\sum_{p\in\mathcal P}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
+\end{aligned}
+$$
+
+Finite carrier sums form a core for this domain: weighted diagonal tails tend to zero and the complete crossing error is bounded. Every nonzero coefficient family has a nonzero component with a strictly positive diagonal margin, so the strict lower bound survives form closure.
+
+For the corresponding floor on the entire eleven-sector space, a sufficient remaining obligation is to certify every complete matching block with $33\le p\le149999$ by proving $L_p/2-\|V^{pp}\|>149240179/125000000$. These $149967$ positive blocks remain unresolved. Nine-sector certificates cannot replace these enlarged blocks. The other $1013$ phase sectors, the full continuous tail and the finite-rank-corrected $17/2$ Schur gap remain unresolved. These finite-band results are manual integer-certificate arguments, not Lean verification.
+
 
 All results above are manual derivations (`ARGUED`). The reference baseline remains the $76{,}149$-line compact Dirichlet GRH proof (November 25, 2026) and the [Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Classical RH and Dirichlet GRH have existing frozen Lean proofs; general Dedekind, Hecke and Artin GRH, zero simplicity and an independent complete human-readable proof retain their separate outstanding obligations.
