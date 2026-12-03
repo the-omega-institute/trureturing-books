@@ -562,7 +562,7 @@ $$
 ::: {.remark #rem-robin-criterion-literature title="罗宾判据"}
 **罗宾判据（G. Robin，1984）。** 正向蕴含由 [@thm-robin-of-rh] 给出，反向蕴含由上文的对称性与 [@thm-off-line-zero-robin-violation] 手工推出。将冻结的 [@conj-riemann-hypothesis] 代入正向蕴含，再除以 $n$，即得到每个 $n>5040$ 上的原不等式 $\sigma(n)/n < e^\gamma\ln\ln n$。
 
-**只取最小公倍数发生变化的端点（手工推导）。** 写 $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$。取素数幂 $q=p^a\ge11$，其中 $p$ 为素数，$a$ 为正整数，令 $L_q=\operatorname{lcm}(1,\ldots,q)$。这些端点从 $L_{11}=27720>5040$ 开始。对 $L_q$，只要能被 $64$ 整除且商仍大于 $5040$，就除以 $64$。写所得分解为 $L_q=64^{j_q}b_q$。在起点为 $b$ 的列 $64^k b$ 上，记 $J(b)$ 为尺子增量 $H_k$ 首次赶上或超过除数比增量 $B_k$ 的下标。由 [@ex-robin-5040-threshold]，余量先减后增，在 $J(b)$ 处取到最小值。截在 $L_q$ 处时，只须取
+**只取最小公倍数发生变化的端点（手工推导）。** 写 $R(N)=e^\gamma\ln\ln N-\sigma(N)/N$。取素数幂 $q=p^a\ge11$，其中 $p$ 为素数，$a$ 为正整数，令 $L_q=\operatorname{lcm}(1,\ldots,q)$。这些端点从 $L_{11}=27720>5040$ 开始。对 $L_q$，只要能被 $64$ 整除且商仍大于 $5040$，就除以 $64$。写所得分解为 $L_q=64^{j_q}b_q$。在起点为 $b$ 的列 $64^k b$ 上，记 $J(b)$ 为尺子增量 $H_k$ 首次赶上或超过除数比增量 $B_k$ 的下标。由 [@ex-robin-5040-threshold]，余量在 $J(b)$ 之前逐步下降，从 $J(b)$ 起不减，故在 $J(b)$ 处取到最小值。截在 $L_q$ 处时，只须取
 
 $$
 s_q=\min\{j_q,J(b_q)\},\qquad
