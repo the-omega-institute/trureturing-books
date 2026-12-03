@@ -819,3 +819,15 @@ The weight-four part in $x,z$ has pure coefficients of valuations $14$ and $21$ 
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-kummer-twist-five.py
 ~~~
+
+#### Local squareclasses at seven and shared twist support {#ou-waist-three-six-kummer-twist-seven}
+
+On all four selected components, a smooth Kummer twist has a $\mathbb Q_7$-point exactly when at least one twist valuation at $7$ is even. The replay uses representatives $1,3,7,21$. In each component the twelve pairs with at least one even valuation have Hensel lifts. The complete projective residue trees for the four remaining pairs are empty after one rescaling for target $4$ with positive middle sign and target $6$ with negative middle sign. They are empty after two rescalings for the other two components.
+
+The three local tests at $3,5,7$ constrain the common support of the two squarefree parameters of any rational marked physical solution. For a prime $p\equiv3\pmod4$, every rational circle pair $C_j,S_j$ with $C_j^2+S_j^2=1$ has both entries $p$-integral. A pole would force a pole of the same order in the other entry and a square root of $-1$ in the residue field. The six cosine valuations therefore sum to $v_p(\rho)$, using the common reset product $\rho=80196518556/105440311925$. Its only inert prime divisors are $3,7,11,227$, with respective valuations $4,3,1,1$.
+
+For an outer control $t=a,b$, the function $f_t=(t-1)/(t+1)$ is a unit unless $t\equiv1$ or $-1\pmod p$ in a finite chart. At either of those residues exactly one of $t-1,t+1$ is a nonunit, and $C(t)=(1-t^2)/(1+t^2)$ has valuation $|v_p(f_t)|$. Thus odd valuation of either twist parameter costs at least one unit of the reset valuation. The budgets at $11,227$ exclude a shared factor at those primes. Together with the local tables and the [dyadic exclusion](#ou-waist-three-six-dyadic-twist) for marked matches, this shows that every prime dividing $\gcd(|d|,|e|)$ must be congruent to $1\pmod4$ and distinct from $5$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-seven.py
+~~~

@@ -564,9 +564,11 @@ The least common denominator $Q$ of these amplitudes is exactly $N$. The first r
 **What minimum time is required for four steps and two steps if one continuous device must implement the designated gate for every input?** `MODEL / ARGUED` Use the same [signed checkpoints as in the input-adapted experiment](#mirror-arc-octant-signed-arc-duration-invariant) and change the control model to a common operator path. Between adjacent checkpoints, each input may follow any piecewise smooth spherical trajectory traced by this path. Shortest spherical distance supplies an individual lower bound on duration. At each step one real orthogonal operator path $U(t)\in SO(8)$ starts from the identity in relative coordinates and reaches the specified signed checkpoint on every input. Allow piecewise smooth controls with $\|\dot U(t)U(t)^\mathsf{t}\|_{\rm op}\le\omega$ almost everywhere. Each individual unit input then has spherical speed at most $\omega$. Some real inputs for $B$ have endpoint angle $3\pi/4$, giving universal gate time at least $3\pi/(4\omega)$. The corresponding bound for $S$ is $\pi/(2\omega)$.
 
 Both bounds can be achieved on all inputs at once. Put $H=(B+B^\mathsf{t})/2$, $C=(B-B^\mathsf{t})/\sqrt2$, and $P_\pm=(I\pm\sqrt2H)/2$. Since $B^2+B^{-2}=0$, one has $C^\mathsf{t}=-C$, $C^2=-I$, and $C$ commutes with the two complementary orthogonal projectors. Take
+
 $$
 A=C\left(\frac{\pi}{4}P_++\frac{3\pi}{4}P_-\right).
 $$
+
 Taking sine and cosine at the respective angles in the two eigenspaces gives $\exp A=B$ with $\|A\|_{\rm op}=3\pi/4$. A generator for $S$ is $\pi S/2$. Run each generator at constant allowed speed and concatenate at the actual gate checkpoints. The minimum universal durations for four $B$ steps and two $S$ steps are exactly $3\pi/\omega$ and $\pi/\omega$. The segment lower bounds add because translation between absolute and relative orthogonal operators preserves the speed norm.
 
 If only the common signed endpoint $-I$ is prescribed, following any real orthogonal complex structure $C_0^2=-I$ along $t\mapsto\exp(tC_0)$ through angle $\pi$ attains the optimum $\pi/\omega$, with the lower bound supplied by any antipodal input-output pair. Thus one speed calibration and one signed endpoint yield different verifiable timing statements once checkpoint obligations and input-dependent control are specified. The allowed continuous controls here are in $SO(8)$. The checkpoints $I,B,B^2,B^3,-I$ and $I,S,-I$ belong to the augmented two-channel model with the phase-preserving swap and branch addressing. The 64-gate inventory supplies the words within a block. This clock times whole $B$ and $S$ steps.
@@ -597,19 +599,25 @@ For a tunable rational rotation $U|0\rangle=c|0\rangle+s|1\rangle$ and $U|1\rang
 <a id="mirror-arc-octant-two-write-landau-orientation"></a>
 
 **Can a prime frequency recover the orientation of two writes after the terminal histogram loses it?** `MODEL / ARGUED` In the [two-write coherent memory experiment](#mirror-arc-octant-seam-two-read-memory), let an external readout device set the rotations to $\alpha=\gamma\log2$ and $\beta=\gamma\log(3/2)$ at positive zero ordinate $\gamma$. The readout supplies these angles. Reuse one memory bit and turn the second write in either the same or the opposite direction. The bright probabilities are
+
 $$
 P_+=\tfrac12(1+\cos(\gamma\log3)),\qquad
 P_-=\tfrac12(1+\cos(\gamma\log(4/3))).
 $$
+
 With fresh bits the probability is $P_f=(1+\cos\alpha\cos\beta)/2=(P_++P_-)/2$. Sampling positive ordinates with multiplicity and normalizing by their count $N(Y)$ gives $P_+$ and $P_-$ the same limiting histogram, the arcsine law on $[0,1]$. In fact $3$ and $4/3$ are multiplicatively independent since $3^a(4/3)^b=2^{2b}3^{a-b}=1$ forces $a=b=0$. By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula, the count average of each nonconstant integer character vanishes. The two angles are thus independent uniform variables in the torus limit. Each reused-bit reading has limiting variance $1/8$, whereas the fresh-bit reading has variance $1/16$.
 
 To recover the orientation, keep totals to a common height $Y$ and normalize the centered sum by height. Since $3$ is prime and $4/3$ is a noninteger,
+
 $$
 \lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_+-1/2)
 =-\frac{\log3}{4\pi\sqrt3},\qquad
 \lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(P_--1/2)=0 .
 $$
-Fresh bits give the mean of the two limits. For the first $100000$ positive ordinates of Odlyzko's table, divide by the last ordinate. Enclose each entry with radius $3\cdot10^{-9}$ and sum the two cosine formulas. The finite height readings lie in $[-0.05047206,-0.05047204]$ and $[0.000029779,0.000029781]$ for the two orientations, respectively. Only count, total intensity and height need be stored. The leading count law conceals an orientation difference retained by the height-normalized sums. [Zero data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+Fresh bits give the mean of the two limits.
+
+`CERT / NUM` For the first $100000$ positive ordinates of Odlyzko's table, divide by the last ordinate. Enclose each entry with radius $3\cdot10^{-9}$ and sum the two cosine formulas. The finite height readings lie in $[-0.05047206,-0.05047204]$ and $[0.000029779,0.000029781]$ for the two orientations, respectively. Only count, total intensity and height need be stored. The leading count law conceals an orientation difference retained by the height-normalized sums. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) · [Interval replay](https://github.com/the-omega-institute/trureturing-books/pull/6910#issuecomment-7386107504)
 
 <a id="mirror-arc-octant-real-cut-rank-parity"></a>
 
