@@ -1,4 +1,99 @@
-# 等权原生门的 Haar 矩分母
+# 双侧门的 Haar 矩与等权制备的分母
+
+## 从单位旋子出发的完整六次矩 {#ou-native-projective-sixth-moment}
+
+`MODEL` 每次从单位旋子 $1$ 出发，抽取一个有序地址 $(a,b)$，末态为 $q=a\bar b$。原八枚标签是 $u_\alpha=(1+\alpha_1 i+\alpha_2 j+\alpha_3 k)/2$，其中 $\alpha\in\{-1,1\}^3$。读出四维旋子射线 $\mathbb R q$，故 $q$ 与 $-q$ 给出相同读数。门作用可写成三元迁移 $[a,z,b^{-1}]=az\bar b$。单位代表元之间的 AXIOM-Ω 比较量是 $\kappa(s,q)=\langle s,q\rangle^2$。三维有向读数另有其输入和探针。例如对 $k$ 先绕 $i$ 轴、再绕 $j$ 轴各转半周会返回 $k$，只作其中一次则到达 $-k$。这四种选择给出同一条三维方向线。这里的四维射线保留整个旋转，单条三维方向线只记录一个探针的像。[《OMEGA MATH》§1.3](https://github.com/the-omega-institute/trureturing-books/blob/55c2934605de31d0e542b91c17f199a389f8ba3d/books/omega-math/zh/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
+
+`ARGUED` 记 $T$ 为十二条 Hurwitz 射线，$V$ 为其中四条坐标线。按四元数乘法再模去两种符号，$T$ 是四面体旋转群，$V$ 是其 Klein 四元子群。余下八条是半整数代表元所在的线。令 $M=\mathbb E[q^{\otimes6}]$，$M_H$ 为归一化 $S^3$ Haar 测度的同一张量，范数取四维欧氏内积诱导的张量范数。**原生地址的最小平方缺陷是 $1/64$，取等恰在十二条末态射线各占 $1/12$。** 这个下界也适用于从 $1$ 出发的任意有限原生门字。各拍可以相关，也可以共用一个零点高度来选址，因为每个因子都在 Hurwitz 单位群中。
+
+设 $w_s$ 为射线 $s$ 的权重，计算内积时取单位代表元。按 $V$ 与半整数代表元的虚部符号积，将十二条线分成三个正交四元组，半整数代表元取正实部。跨组的内积绝对值均为 $1/2$。所以格拉姆矩阵 $K_{st}=\kappa(s,t)^3$ 的每行由一个 $1$、三个 $0$ 和八个 $1/64$ 组成，行和为 $9/8$。Haar 的单坐标六次矩为 $5/64$。旋转不变性给 $\langle s^{\otimes6},M_H\rangle=\|M_H\|^2=5/64$，故平方缺陷为 $w^{\mathsf T}Kw-5/64$。[《OMEGA MATH》§11.2 的 Haar 阶乘泛函](https://github.com/the-omega-institute/trureturing-books/blob/55c2934605de31d0e542b91c17f199a389f8ba3d/books/omega-math/zh/ch11-pi-free-haar-integration.md#sec-ch11-intrinsic-functional-and-recurrence)
+
+令 $d_s=w_s-1/12$，$S_j$ 为第 $j$ 组的差权之和。由 $\sum_j S_j=0$ 及 $S_j^2\le4\sum_{s\text{ 在第 }j\text{ 组}}d_s^2$ 得
+
+$$
+\|M-M_H\|^2=\frac1{64}+\sum_s d_s^2-\frac1{64}\sum_{j=1}^3S_j^2
+\ \ge\ \frac1{64}+\frac{15}{16}\sum_s d_s^2.
+$$
+
+原生门址按汉明距离分组。偶距离命中 $V$，每线有八个原像。奇距离命中 $T\setminus V$，每线有四个原像。已有的重权法给偶、奇地址分别赋 $1/96$、$1/48$。每行与每列各有四个偶地址和四个奇地址，所以两侧边缘均为 $1/8$，且 $p(a,b)=p(b,a)$。若 64 个地址等权，四条坐标线每条重 $1/8$，其余八条每条重 $1/16$，代入得平方缺陷 $13/512$。若所有质量集中于一条线，平方缺陷为 $59/64$。十二线等权时，四次矩中的 $\mathbb E q_i^4=1/8$、$\mathbb E q_i^2q_j^2=1/24$（$i\ne j$），含奇指数的项因符号对称而为零。这已匹配完整四次张量，也使伴随旋转矩阵的每个元素平方的均值为 $1/3$。三截面联合矩则取自 $S^2$ 上的子午方向。[《量子计算的几何直觉》§38.18.3 的重权与截面矩](https://github.com/the-omega-institute/trureturing-books/blob/55c2934605de31d0e542b91c17f199a389f8ba3d/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-native-joint-curvature-moments)
+
+在同一末态上用十二条参考线的平方保真度构造读数
+
+$$
+F(q)=\frac1{12}\sum_{t\in T}\kappa(t,q)^3-\frac5{64}.
+$$
+
+用二十四个带符号、加倍的 Hurwitz 单位求六次投影和，会将每条线计两次并把每项乘 $2^6$，所以 $F$ 等于源码中 `moment` 除以 $1536$ 再减 $5/64$。已有的内核证明给出该多项式在有限原生门字下的不变性，并用于直达与折路的端点比较 [@thm-ou-hurwitz-endpoint-coincidence]。由上面的行和，$F$ 在每条原生末态射线上恒为 $1/64$，而其 Haar 均值为零。[原生门字的不变量](https://github.com/the-omega-institute/trureturing/blob/856829aa1fd7065ff79300b7768a5ad7afc00f4f/D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment.lean#L88)。
+
+`MODEL` 若同一观察标架下每项平方保真度的绝对误差至多为 $\eta$，先将读数截入 $[0,1]$，则 $F$ 的绝对误差至多为 $3\eta$。截断不会增大误差，而立方在该区间的导数至多为 $3$。C.10 的双窗公式精确恢复素数幂质量 $\Lambda(8)/\sqrt8$ 与 $\Lambda(9)/3$，其最大范数逆增益为 $7/4$。从这两个数得到门址概率还需指定并标定制备映射。凡只产生从 $1$ 出发的原生门字的映射，均受同一缺陷下界约束。实际读头的误差界、弧体的钟时与正交转接各需独立证据。[双窗读数与误差界](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)
+
+### 只加一枚有理单位标签为何不够 {#ou-native-one-label-sixth-moment}
+
+`ARGUED` 保留原八枚标签，在两侧加入同一组有理单位四元数，仍只作一次双侧门并要求 $p(a,b)=p(b,a)$。在以下群运算中，四元数射线与其在 $SO(3)$ 中的共轭旋转等同。令 $\rho$ 为旋转在三元调和三次式上的正交作用，取 $v$ 为归一化的 $xyz$。固定 $v$ 的旋转须置换三个坐标零平面并保持坐标符号积，故其稳定群恰为 $T$。作用的矩阵元是单位四元数坐标的六次齐次式，因为旋转矩阵元是二次式，代入三次多项式后给出六次式。Haar 平均投影到旋转不变子空间，该空间为零，因为旋转在单位二球面上传递，而三次式为奇函数。匹配完整六次矩因而要求 $\mathbb E[\rho(q)]v=0$。
+
+设唯一的新标签为 $g$。若 $g\in T$，所有末态仍落在 $T$。若 $g\notin T$，交群 $T\cap g^{-1}Tg$ 的阶至多为 $3$。事实上，$T\cong A_4$ 由三循环生成，因此没有指数二子群。大于 $3$ 的可能阶只有 $4,12$，此时交群包含 $V$。由于 $T$ 的三个非平凡二阶元恰是 $V$ 的三个半周转，$g$ 必须规范化 $V$，于是置换这三个转轴。偶置换的保向符号矩阵属于 $T$。奇置换必交换两轴并固定一轴。若固定轴的符号为正，迹为 $1$，从 $\operatorname{tr}R=4q_0^2-1$ 得 $q_0^2=1/2$。若符号为负，迹为 $-1$，且固定轴的对角元为 $-1$。此时 $q_0=0$，而被交换的两轴对角元为零，由 $R_{jj}=2q_j^2-1$ 得对应虚坐标平方为 $1/2$。两种情形均无有理单位四元数提升。
+
+旧旧地址和 $(g,g)$ 固定 $v$。令 $\lambda_u=p(g,u)=p(u,g)$，其中 $u$ 为原标签，令 $c=\langle v,\rho(g)v\rangle$、$s=\rho(g)v-cv$、$r=\rho(g^{-1})v-cv$。向 $v^\perp$ 投影，得
+
+$$
+\sum_u\lambda_u\rho(u)r=-\left(\sum_u\lambda_u\right)s.
+$$
+
+$\|r\|=\|s\|>0$。若两者为零，$g$ 将 $v$ 送到 $\pm v$，因而规范化 $T$，与交群阶的上界矛盾。若混合地址有正总权，上式取到三角不等式的等号，故每个正权项都满足 $\rho(u)r=-s$。选其中一个为 $u_0$，则 $u_0^{-1}u$ 固定 $r$。在 $T$ 内，固定 $r$ 等价于固定 $\rho(g^{-1})v$，即属于 $T\cap g^{-1}Tg$。因此至多有三个 $u$ 带正权，末态支撑至多有 $12+2\cdot3=18$ 条线。混合地址总权为零时支撑至多有十二条线。
+
+四个变量的齐次三次式空间是二十维。每条支撑线只给出一个线性消失条件，故少于二十条线一定允许某个非零三次式 $f$ 在所有节点取零。由于 $f$ 齐次，它在单位球面上某个开集非零，所以 $\int f^2\,d\mathrm{Haar}>0$。$f^2$ 恰是应当积分精确的六次式，矛盾。因而至少须加两枚标签。此论证允许任意非负实地址权重。
+
+### 四枚标签怎样配出精确的 Haar 矩 {#ou-native-four-label-sixth-moment}
+
+`ARGUED` 取 $g=(4+3i)/5$ 与 $h=(1+i+j+k)/2$，在两侧都加入 $g,gh,g^{-1},g^{-1}h$。按 $(1,i,j,k)$ 顺序，这四枚为
+
+$$
+\frac{(4,3,0,0)}5,\quad \frac{(1,7,1,7)}{10},\quad
+\frac{(4,-3,0,0)}5,\quad \frac{(7,1,7,1)}{10}.
+$$
+
+记 $U=T\setminus V$。因为 $U^{-1}=U$，且左乘 $h$ 循环置换 $V$ 的三个陪集，$U^{-1}\cup hU^{-1}=T$。从新增左标签对 $(g,gh)$ 与原右标签可得到 $gT$ 的所有射线。从 $(g^{-1},g^{-1}h)$ 与原右标签可得到 $g^{-1}T$。互换左右地址逐点给出这两个集合的逆像集合。按下表给各成分分配总质量，每个成分的十二条目标射线先平分质量，再由该成分中产生同一射线的地址平分。所有新新地址的权为零。互换左右将每条射线送到其逆元，原像数相同，故地址律对称。
+
+| 地址范围 | 目标射线集合 | 成分总质量 |
+| --- | --- | ---: |
+| 原左、原右 | $T$ | $527/1152$ |
+| $g,gh$ 在左，原标签在右 | $gT$ | $625/4608$ |
+| $g^{-1},g^{-1}h$ 在左，原标签在右 | $g^{-1}T$ | $625/4608$ |
+| 交换第二行的左右地址 | $(gT)^{-1}$ | $625/4608$ |
+| 交换第三行的左右地址 | $(g^{-1}T)^{-1}$ | $625/4608$ |
+
+在自旋 $1,2,3$ 的调和多项式空间，$T$ 的群平均分别为 $0,0,vv^{\mathsf T}$。偶数个坐标变号排除一次不变量，三轴循环使二次不变量只可能是平方和，其调和部分为零。三次不变量只剩 $xyz$。因此只需抵消自旋三。$g$ 绕 $i$ 轴的共轭转动余弦和正弦为 $7/25,24/25$。正、逆转动取平均时，$xyz$ 中的 $x(y^2-z^2)$ 项相消，$xyz$ 的系数为 $(7/25)^2-(24/25)^2=-527/625$。写 $P=vv^{\mathsf T}$ 与 $A=(\rho(g)+\rho(g^{-1}))/2$，四个混合成分对自旋三的总贡献为 $(625/2304)(AP+PA)$。因 $Av=-(527/625)v$ 且 $A$ 自伴，这恰抵消原成分的 $(527/1152)P$。在 $S^3$ 上按谐波分解，六次齐次式的限制由次数 $0,2,4,6$ 的谐波张成。这些恰对应 $SU(2)$ 上整数自旋 $0,1,2,3$ 的矩阵元。各非平凡自旋的平均都已为零，常数矩为 $1$。[《OMEGA MATH》§10.1 的 Peter–Weyl 分解](https://github.com/the-omega-institute/trureturing-books/blob/55c2934605de31d0e542b91c17f199a389f8ba3d/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#sec-ch10-flat-fourier-pathology)
+
+可直接用分数复算这个配方。枚举十二枚标签的 $144$ 个有序对，乘出 $a\bar b$，以首个非零坐标为正归并射线。对混合成分中的每条射线计数 $n$，每个原像领该行总质量的 $1/(12n)$。每个混合成分有八条线的 $n=1$，其余四条的 $n=2$。所得律在 $128$ 个地址上有正权，包括全部 $64$ 个原地址，合起来支持 $52$ 条线。枚举 $m_0+m_1+m_2+m_3=6$ 的非负整数元组。对每个元组，按地址累计 $\sum_{a,b}p(a,b)\prod_{j=0}^3(a\bar b)_j^{m_j}$，与以下目标比较
+
+$$
+H_m=\begin{cases}
+0 & \text{有奇指数},\\
+\displaystyle\frac{\prod_j m_j!}{4^3\,4!\,\prod_j(m_j/2)!} & \text{全为偶指数}.
+\end{cases}
+$$
+
+全部 $84$ 项差为零。作为原门的复算，用系数 $6!/\prod_j m_j!$ 对各项差的平方加权求和，即得到上面的完整张量平方缺陷。精确匹配六次矩也匹配较低的偶次矩，因为每个更低次的齐次式都可乘适当次幂的 $\|q\|^2=1$ 升到六次。
+
+::: {.problem #prob-ou-native-two-label-sixth-moment title="一次双侧制备的最少新增标签"}
+从 $1$ 出发，保留原八枚标签，两侧加入相同的有理单位旋子，且 $p(a,b)=p(b,a)$。恰加两枚能否精确实现完整 Haar 六次矩？若不能，三枚是否足够？
+:::
+
+### 球面指针的三次读数与原生制备 {#ou-native-cubic-pointer-preparations}
+
+`MODEL / ARGUED` 把空间中的单位指针装在一副 Hurwitz 标架上。指针在球面上的三次读数给出另一种可由原生门制备的实验。观察左右两副三维标架，原生门字可在每侧独立实施正四面体旋转群 $T$ 的十二个旋转。设 $\gamma$ 为正零点纵标，$\theta=2\arctan(1/(2\gamma))$。重复使用同一个额外回路，它在两侧分别绕已标定的轴转动。若两侧转角均在 $(0,2\theta]$ 内，可达标架对的闭包为 $SO(3)\times SO(3)$。某侧转角为零时，该侧的闭包恰为 $T$。这是因为四面体旋转总能将小转动的轴送到另一条直线。两条非共轴的小转动产生稠密的单侧旋转，而与单侧原生门取交换子又能单独驱动该侧。[小角稠密性、标架投影与三次读头](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363209035)
+
+`MODEL / ARGUED / CERT` 要看见这一变化，给原生坐标中的单位指针 $x$ 装上读头 $f(x)=x_1x_2x_3$。所有原生门都保持这个读数。将输入方向均匀分布在球面上，比较同一输入在转动前后的读数，用差的均方根除以初始读数的均方根。额外回路转过 $\theta$ 时，最小变化为 $\tfrac43\sin(3\theta/2)$，由体对角轴取到，最大变化为 $2\sin\theta$，由坐标轴取到。乘开三条旋转坐标后，符号对称性消去内积中所有含奇数次坐标的项，便可从旋转矩阵的六项积和式求出这两个界。第一正零点给出的范围约为 $[0.14117142,0.14131867]$。
+
+`ARGUED / CERT` 球面均匀平均还可用有限个初态精确复现。这里允许单独安装两根种子指针，每次安装后，等权走完同一侧的十二个原生旋转。令 $a<b<c$ 为 $t^3-t^2+t/5-1/105$ 的三根。种子取 $(\sqrt a,\sqrt b,\sqrt c)$ 和 $(\sqrt b,\sqrt a,\sqrt c)$，两组等权。对总次数为偶数的单项式，只要某个坐标指数为奇数，原生变号就使其平均为零，交换两种安装补齐平方坐标的全部排列。三个平方坐标的和为一，两两乘积之和为 $1/5$，乘积为 $1/105$，因此这 24 个方向精确复现球面的四次和六次偶矩。一个种子只能循环排列平方坐标。它们三对差的有向乘积沿单个原生轨道保持不变；球面平均却是零，而前两项矩要求三个平方坐标互异。即使只比较一个真实零点角下所有装轴的归一三次读数变化，仍须两个种子。制备是否合格可以少测。先测初始均方 $M=\mathbb{E}[f(x)^2]$。若 $M=0$，这一项已经偏离球面六次矩 $1/105$。对满足 $M>0$ 的原生旋转不变制备，固定同一个零点角，将 $e_1$、$(1,1,1)/\sqrt3$ 以及它的反向分别作转轴，三个归一平方响应都符合球面平均，即足以确认全部六次偶矩。一对体对角读数的差辨出坐标排列的手性，和给出另一个独立的矩约束。第一正零点上，三个平方响应若各有至多 $\varepsilon$ 的加性误差，反演初始均方读数倒数的误差最多约为 $719832\varepsilon$，这个增益可达到。[三个装轴的判据、误差模型与解码](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363624243) · [原生种子的下界与逐项复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363551993)
+
+<a id="ou-native-cubic-prime-averaging"></a>
+
+`ARGUED / CERT` 读取更高零点也无法降低这个局部最坏误差增益。在每个正零点，转过相应的凯莱角，并允许每项归一平方响应有不超过 $\varepsilon$ 的加性误差。在均匀制备附近，用首零点和上述三个有向轴估计 $1/M$，就达到最优增益 $719831.8583\ldots$。下界来自两份不同制备，它们在全部高度和装轴上都可产生同一组含噪读数。每个高度的无向轴系数由坐标轴和体对角轴的值夹住，下界用到的系数比随凯莱角增加，因此首零点控制整份带标签读数。
+
+若每副装轴只报告一次跨高度均值，取与 $(\gamma^2+1/4)^6/(\gamma^2+64)^7$ 成正比的权，按零点重数计入并归一成总权一。正权保留轴向界，同一组三轴达到约为原先 $14.01458$ 倍的误差增益。由经典 RH 的冻结定理，配对零点位于 $1/2\pm i\gamma$。记 $v_\gamma=(64+\gamma^2)^{-1}$，乘上权后，三个装轴系数的凯莱分母消去。平均系数和总权只用七个幂和 $S_k=\sum_{\gamma>0}v_\gamma^k$，其中 $1\le k\le7$。完成函数的配对乘积给出 $S_k=-k[z^k]\log\xi(1/2+\sqrt{64-z})$。在 $|z|=32$ 上，$1/2+\sqrt{64-z}$ 的实部大于六，故 $1024$ 之后的欧拉级数素数幂余项不超过 $1/(5\cdot1024^5)$。对这七个系数应用柯西估计并传播区间，得到平均后的增益 $10088140.26\pm0.00544$。素数端计算给出误差增益。三轴指针读数据此估计制备的六次矩倒数 $1/M$。[全轴下界与有限素数幂复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363987637)
+
+## 等权原生门的 Haar 矩分母
 
 Haar 矩的分母约束等权制备。
 
@@ -51,82 +146,359 @@ $$
 
 若一个 $N$ 项等权表精确积分这些多项式，且节点的矩阵元属于固定数域 $K$ 的 $\mathcal O_K[1/D]$，则每个 Haar 矩乘 $N$ 都属于 $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$，因为消去 $D$ 的幂后，有理代数整数必为整数。因此 $\prod_{p\nmid D}p^{v_p(H_B)}$ 整除 $N$。这里 $N$ 按重复次数计数。未圆滑的有理原生闭路取 $D=5$。
 
-## 二项式矩与等权制备次数 {#haar-count-padic-binomial}
-
-`ARGUED` 设 $N$ 项等权表精确积分旋转矩阵元中次数至多 $B$ 的多项式。有理闭路的矩阵元属于 $\mathbb Z[1/5]$，取奇素数 $p\ne5$。固定 $m=2$ 的圆角闭路取 $K=F'=\mathbb Q(\sqrt{3},\sqrt{14},\sqrt{1+s^2})$，其中 $s$ 为该圆角的正弦参数。其矩阵元属于 $\mathcal O_K[1/D]$，$D=5^4\cdot2251879892501^8$。取在此八次多二次域中完全分裂且 $p\nmid 2D$ 的素数，通过嵌入 $K\hookrightarrow\mathbb Q_p$ 计算。两种情形下，$x=(1+R_{33})/2$ 在每个节点都属于 $\mathbb Z_p$，而在 Haar 测度下均匀分布于 $[0,1]$。[固定圆角的参数与分母](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)
-
-二项式多项式 $\binom{x}{k}$ 在非负整数上取整数值，由稠密性与连续性，它把 $\mathbb Z_p$ 映入 $\mathbb Z_p$。设 $c_k=\int_0^1\binom{x}{k}\,dx$。将 $(1+t)^x$ 逐项积分得
-
-$$
-\sum_{k\ge0}c_kt^k=\frac{t}{\log(1+t)}
-=\left(1+\sum_{j\ge1}\frac{(-1)^j}{j+1}t^j\right)^{-1}.
-$$
-
-对 $j\ge1$，有 $v_p(j+1)\le j/(p-1)$，等号仅在 $j=p-1$ 时成立。事实上，若 $a=v_p(j+1)>0$，则 $j\ge p^a-1\ge a(p-1)$，后一不等式在 $a>1$ 时严格。展开倒数，次数为 $k$ 的每个乘积项的赋值都至少是 $-k/(p-1)$。当 $k=b(p-1)$ 时，只有取 $b$ 个次数 $p-1$ 的因子达到此值，故 $v_p(c_{b(p-1)})=-b$。取 $b=\lfloor B/(p-1)\rfloor$。精确性使 $Nc_{b(p-1)}$ 等于节点上 $p$-进整数值之和，因而
-
-$$
-v_p(N)\ge\left\lfloor\frac{B}{p-1}\right\rfloor .
-$$
-
-这是该坐标中次数至多 $B$ 的整值多项式能检出的最大分母指数。将有理矩泛函按 $\mathbb Q_p$ 线性延拓。若 $f\in\mathbb Q_p[x]$ 在 $\mathbb Z_p$ 上取整，则其 Newton 展开中 $\binom{x}{k}$ 的系数为前向差分 $(\Delta^k f)(0)\in\mathbb Z_p$。对 $k\le B$，$v_p(c_k)\ge-b$，而上面的单个二项式达到等号。
-
-将各素数的指数乘以 $\log p$ 后求和。舍去下取整至多损失 $\sum_{p\le B+1}\log p=O(B)$。有理情形去掉 $2,5$ 后，$\sum_{p\le B+1}\log p/(p-1)=\log B+O(1)$ 仍成立。圆角情形的三个独立二次特征同时取值 $1$ 的剩余类，占固定导子模数下既约剩余类的 $1/8$。对这些类用算术级数素数定理并作分部求和，略去 $p\mid 2D$ 后，同一加权和为 $\tfrac{1}{8}\log B+O_{K,D}(1)$。因此两种制备次数分别满足
-
-$$
-\begin{aligned}
-\log N &\ge B\log B-O(B) && \text{（有理闭路）},\\
-\log N &\ge \tfrac{1}{8} B\log B-O_{K,D}(B) && \text{（固定圆角闭路）}.
-\end{aligned}
-$$
-
-这些算术下界无须假设 RH。对上述同钟比较，整数带宽 $L\ge2$ 时取 $B=2L$，因为次数至多 $B$ 的矩阵元多项式属于 $V_B$。[能量精确性与前缀矩](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments) · [经典素数计数估计](https://dlmf.nist.gov/27.12)
-
-## 固定字长制备的同余障碍 {#haar-count-fixed-depth}
-
-`ARGUED` 在有理闭路对的共同底点标架中，设 $g,h$ 为其旋转矩阵。取 $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$。在 $\mathbb Z[1/5]$ 中代入两条闭路的四元数即可得到
-
-$$
-g\equiv\begin{pmatrix}0&3&0\\0&0&3\\1&0&0\end{pmatrix},\quad
-h\equiv\begin{pmatrix}0&1&0\\0&0&3\\3&0&0\end{pmatrix}\pmod4,
-\qquad g\equiv h\equiv P\pmod3.
-$$
-
-因此对任一长度恰为 $n$ 的正向词，其旋转 $X$ 满足 $Y=XP^{-n}$ 模 $4$ 为对角符号矩阵，且 $Y\equiv I\pmod3$。设由这类词组成的等权列表有 $N$ 项，可含重复，并精确积分 $V_{2J}$，其中 $J\ge1$。
-
-右乘 $P^{-n}$ 保持 Haar 测度及 $V_{2J}$，故可直接检验 $Y$ 的矩。其非对角元均为 $4$ 的倍数，对角元为奇数。两列的正交关系给出 $Y_{12}+Y_{21}\equiv0\pmod8$，且 $2Y_{21}\equiv0\pmod8$，故 $T=(Y_{12}-Y_{21})/8$ 在节点上属于 $\mathbb Z_2$。Haar 测度下，$Y_{12}-Y_{21}=\pm4wz$，其中 $(w,x,y,z)$ 为 $S^3$ 上的均匀单位四元数。$T$ 的奇次矩为零，对偶数 $k$，球面矩公式给出
-
-$$
-M_k=\int T^k\,d\mu=\frac{((k-1)!!)^2}{2^{2k}(k+1)!},
-\qquad v_2(M_k)=s_2(k)-3k .
-$$
-
-这里 $s_2(k)$ 为二进制数位和，$v_2(k!)=k-s_2(k)$，且偶数 $k$ 的 $k+1$ 为奇数。每加一，数位和至多增加一，因此非零矩的赋值随偶数次数严格递减。降阶乘 $(2J)!\binom{T}{2J}$ 首一且系数为整数，积分后仅最高次项达到最低赋值。除以 $(2J)!$，再用 $s_2(2J)=s_2(J)$，得到
-
-$$
-v_2\left(\int\binom{T}{2J}\,d\mu\right)=-8J+2s_2(J),
-\qquad v_2(N)\ge8J-2s_2(J).
-$$
-
-在素数 $3$ 处，第三列的单位长度给出 $(Y_{33}-1)(Y_{33}+1)=-Y_{13}^2-Y_{23}^2$。因 $Y\equiv I\pmod3$，右端是 $9$ 的倍数，而 $Y_{33}+1$ 是单位。因此 $U=(Y_{33}-1)/9$ 在节点上属于 $\mathbb Z_3$。Haar 测度下 $U$ 均匀分布在 $[a,0]$ 上，其中 $a=-2/9$，其 $j$ 次矩为 $a^j/(j+1)$。
-
-为比较 $k!\binom{U}{k}$ 各项积分的赋值，令 $E_d(k)$ 为 $0,\ldots,k-1$ 的 $d$ 次初等对称和。由 $E_0=1$ 和 $E_d(k+1)-E_d(k)=kE_{d-1}(k)$ 归纳可知，$E_d$ 是次数至多 $2d$ 的多项式。它在非负整数上取整数值，Newton 展开系数均为整数，故 $(2d)!E_d(X)\in\mathbb Z[X]$。当 $d\ge1$ 时，$E_d(d-1)=0$，所以此整系数多项式含因子 $X-d+1$。代入 $X=k$ 即可控制每个低次项的分母。对 $1\le d\le k$，
-
-$$
-\begin{aligned}
-v_3\left(E_d(k)\frac{a^{k-d}}{k-d+1}\right)
- &\ge -2(k-d)-v_3((2d)!)\\
- &> -2k \ge v_3\left(\frac{a^k}{k+1}\right),
-\end{aligned}
-$$
-
-其中 $v_3((2d)!)=\sum_{i\ge1}\lfloor 2d/3^i\rfloor\le d<2d$。因此只有最高次项达到最低赋值。除以 $k!$ 后，二项式矩的赋值恰为 $-2k-v_3((k+1)!)$。取 $k=2J$，节点处整值给出
-
-$$
-v_3(N)\ge4J+v_3((2J+1)!).
-$$
-
-在次数至多 $2J$ 的范围内，这两个指数分别对 $T$ 和 $U$ 的一元整值测试最优。对 $T$，任一较低次数降阶乘的非零幂矩赋值均高于 $v_2(M_{2J})$，所除阶乘的赋值至多为 $v_2((2J)!)$。对 $U$，二项式矩的分母指数随次数严格递增。两处均可用 Newton 展开推广到所有相应的一元整值多项式。对同一份有理前缀表，两个指数可与所有 $p\notin\{2,3,5\}$ 的二项式矩整除界同时使用。若比较能量在整数带宽 $L\ge2$ 满足前述精确性条件，则取 $J=L$。[二项式矩与等权制备次数](#haar-count-padic-binomial)
-
-由临界线定理与纵坐标等分布，高度 $T$ 的门字律与深度 $n$ 的公平选路律的总变差至多为 $C_{\mathrm{RH}}(2^n+1)/\log T$。在门字律适用范围内，若该误差小于 $2^{-n}$，则每个指定的深度 $n$ 词都有零点纵坐标代表。上述整除条件仍适用于从这些词中组成的精确等权列表。[有限高度门字律](ch03-s04-poisson-preparations-and-clock-readouts.md)
-
 返回[原生门制备](appendix-a-rational-orthogonal-gates.md#ou-s3-native-haar-moment-denominators)。
+
+## 坐标参照轴的精确两调用风险 {#ou-native-coordinate-reference-exact-risk}
+
+`MODEL / ARGUED` 四面体与 Haar 的完整矩不同，但同一判别实验仍可有相同最优值。本节证明[原生坐标参照轴下的两调用风险](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-coordinate-reference-risk)中的精确等式。固定 $u=-e_z$、单位轴 $v=(X,Y,Z)$、$\kappa=-Z$，以及 $w,a\ge0$、$w^2+a^2=1$。路线为 $U=wI+\mathrm ia\sigma_u$、$V=wI+\mathrm ia\sigma_v$；隐藏共同标架精确均匀于十二元四面体旋转群 $T$，独立于假设和入块记忆，且无标架相关旁信息。每个等先验假设下恰有一次参照和一次待测普通调用，顺序预选；允许任意辅助系统、量子记忆及与假设无关、保留全部结果的中间 CPTP 处理，不允许受控路线、逆路线或相干调用顺序。
+
+下标 $H$ 表示同一模型中的归一化 Haar 标架。记最优输出半迹距为 $D_T^*$，风险为 $R_T^*=(1-D_T^*)/2$，并令 $p=1-(w^2+a^2\kappa)^2$。若
+
+$$
+\sqrt3\,a|XY|\le w(1-\kappa)=w(1+Z),
+$$
+
+则任一种预选顺序均有
+
+$$
+D_T^*=D_H^*=p,\qquad R_T^*=R_H^*=\frac{(w^2-a^2Z)^2}{2}.
+$$
+
+这也在 $wa=0$ 时成立。充分条件包含其等号边界，并对所有单位 $v$ 在 $0\le a\le1/2$ 成立。以下是有限维书面推导；路线与读出能力属于 `MODEL`，数学结论属于 `ARGUED`。
+
+**Choi 差及其四维块。** 按 $(B_2,A_2,B_1,A_1)$ 排列两次调用的输出、输入腿。对矩阵 $M$ 采用未归一化向量 $\lvert M\rangle\!\rangle=\sum_{b,a}M_{ba}\lvert b,a\rangle$ 与 $J(M)=\lvert M\rangle\!\rangle\langle\!\langle M\rvert$。置 $\sigma_0=I$、$(\sigma_1,\sigma_2,\sigma_3)=(\sigma_x,\sigma_y,\sigma_z)$，用正交归一基
+
+$$
+\lvert ij\rangle=\frac{\lvert\sigma_i\rangle\!\rangle_{B_2A_2}\otimes
+\lvert\sigma_j\rangle\!\rangle_{B_1A_1}}2,
+\qquad 0\le i,j\le3.
+$$
+
+对单对 Choi 腿，缩写 $\lvert i\rangle=\lvert\sigma_i\rangle\!\rangle/\sqrt2$。先调用参照时，令 $r=Ru,t=Rv$、$U_r=wI+\mathrm ia\sigma_r$、$V_t=wI+\mathrm ia\sigma_t$。两个过程的 Choi 矩阵是 $J_0=\mathbb E_T[J(U_r)\otimes J(U_r)]$、$J_1=\mathbb E_T[J(V_t)\otimes J(U_r)]$。定义
+
+$$
+\begin{aligned}
+\lambda&=\frac{4w^2a^2(1-\kappa)}3,&
+\mu_x&=\frac{4a^4X^2}3,&\mu_y&=\frac{4a^4Y^2}3,\\
+\mu&=\mu_x+\mu_y,&\nu&=\frac{4wa^3XY}3,&
+p&=\frac{3\lambda}2+\frac{3\mu}4.
+\end{aligned}
+$$
+
+最后一个等式用 $X^2+Y^2=1-\kappa^2$ 与 $w^2+a^2=1$，即 $p=2w^2a^2(1-\kappa)+a^4(1-\kappa^2)$。以下所有循环和均取 $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$。差 $\Delta J=J_1-J_0$ 的全部可能非零矩阵元为
+
+$$
+\begin{aligned}
+(\Delta J)_{00,ii}&=(\Delta J)_{ii,00}=\lambda,\\
+(\Delta J)_{i0,0i}&=(\Delta J)_{0i,i0}=-\lambda,\\
+(\Delta J)_{ii,ii}&=-\mu,\\
+(\Delta J)_{ji,ji}&=\mu_x,\qquad (\Delta J)_{ki,ki}=\mu_y,\\
+(\Delta J)_{i0,jk}&=(\Delta J)_{i0,kj}=\mathrm i\nu,\\
+(\Delta J)_{jk,i0}&=(\Delta J)_{kj,i0}=-\mathrm i\nu.
+\end{aligned}
+$$
+
+这些条目可直接由源节的条件矩复算：$r=\epsilon e_i$ 各重 $1/6$；给定它，$t_i=\kappa\epsilon$，两横向均值为零，$t_j^2=X^2,t_k^2=Y^2,t_jt_k=-\epsilon XY$。把 $\lvert U_r\rangle\!\rangle=\sqrt2(w\lvert0\rangle+\mathrm ia\sum_i r_i\lvert i\rangle)$ 及 $V_t$ 的同式代入两个乘积 Choi 矩阵并平均，即得上列系数。矩阵分成 $\{00,11,22,33\}$ 与三个 $\{i0,0i,jk,kj\}$ 块，每块四维。
+
+**两份半正定分解。** 先设 $\lambda>0$。定义向量和投影
+
+$$
+\begin{aligned}
+\lvert d\rangle&=\sum_i\lvert ii\rangle,&
+\lvert D_i\rangle&=\lvert jk\rangle+\lvert kj\rangle,&
+\lvert q_i^\pm\rangle&=\lvert i0\rangle\pm\lvert0i\rangle,\\
+P_d&=\sum_i\lvert ii\rangle\langle ii\rvert-\frac{\lvert d\rangle\langle d\rvert}3,&
+P_s&=\frac12\sum_i\lvert D_i\rangle\langle D_i\rvert,&
+h&=\frac{2\nu^2}{\lambda}.
+\end{aligned}
+$$
+
+$Z_0$ 为对角矩阵，其全部可能非零条目为
+
+$$
+\begin{aligned}
+(Z_0)_{00,00}&=3\lambda,&(Z_0)_{ii,ii}&=\lambda+\mu,\\
+(Z_0)_{i0,i0}&=(Z_0)_{0i,0i}=\lambda,\\
+(Z_0)_{ji,ji}&=\mu_x,&(Z_0)_{ki,ki}&=\mu_y.
+\end{aligned}
+$$
+
+置
+
+$$
+\begin{aligned}
+Z_c&=-\mathrm i\nu\sum_i\lvert0i\rangle\langle D_i\rvert
++\mathrm i\nu\sum_i\lvert D_i\rangle\langle0i\rvert,\\
+Z_{\mathrm{dual}}&=Z_0-\lambda P_d+hP_s+Z_c.
+\end{aligned}
+$$
+
+这里物理坐标 $Z=v_z$ 是实数；$Z_0,Z_c,Z_{\mathrm{dual}}$ 均为证书算子。以 $\lvert x\rangle\langle x\rvert$ 表示未必归一化向量的外积，直接展开得到
+
+$$
+\begin{aligned}
+Z_{\mathrm{dual}}-\Delta J
+={}&\frac\lambda3(3\lvert00\rangle-\lvert d\rangle)(3\langle00\rvert-\langle d\rvert)
++2\mu\sum_i\lvert ii\rangle\langle ii\rvert\\
+&+\lambda\sum_i\left(\lvert q_i^+\rangle+\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^+\rvert-\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right),\\
+Z_{\mathrm{dual}}+\Delta J
+={}&\frac\lambda3(3\lvert00\rangle+\lvert d\rangle)(3\langle00\rvert+\langle d\rvert)\\
+&+2\sum_{\mathrm{cyc}}\left(\mu_x\lvert ji\rangle\langle ji\rvert+\mu_y\lvert ki\rangle\langle ki\rvert\right)\\
+&+\lambda\sum_i\left(\lvert q_i^-\rangle-\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^-\rvert+\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right).
+\end{aligned}
+$$
+
+所有外积的系数非负，故 $Z_{\mathrm{dual}}\ge\pm\Delta J$；这一步尚不需要小角条件。
+
+**部分迹的逐组核对。** 在两个输入腿施加 Pauli-$y$ 变基，令 $\mathsf Y=I_{B_2}\otimes(\sigma_y)_{A_2}\otimes I_{B_1}\otimes(\sigma_y)_{A_1}$，并用波浪号表示由 $\mathsf Y$ 共轭后的矩阵。在剩余次序 $(A_2,B_1,A_1)$ 上定义
+
+$$
+\begin{aligned}
+A&=\sum_i\sigma_i\otimes\sigma_i\otimes I,\\
+B&=\sum_i\sigma_i\otimes I\otimes\sigma_i,\\
+D&=\sum_i I\otimes\sigma_i\otimes\sigma_i.
+\end{aligned}
+$$
+
+由 $\sigma_y\sigma_i^{\mathsf T}\sigma_y=-\sigma_i$（$i=1,2,3$），以及
+
+$$
+\operatorname{Tr}_{B}\!\left(\frac{\lvert\sigma_i\rangle\!\rangle
+\langle\!\langle\sigma_j\rvert}{2}\right)
+=\frac{(\sigma_j\sigma_i)^{\mathsf T}}2,
+$$
+
+可逐项乘 Pauli 矩阵来检查下表。每行列出对 $\operatorname{Tr}_{B_2}\widetilde Z_{\mathrm{dual}}$ 的系数贡献，恒等算子 $I$ 为八维。
+
+| 证书部分 | $I$ | $A$ | $B$ | $D$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z_0$ | $p$ | $0$ | $0$ | $\mu/4-\lambda/2$ |
+| $-\lambda P_d$ | $-\lambda/4$ | $-\lambda/12$ | $-\lambda/12$ | $-\lambda/12$ |
+| $hP_s$ | $3h/8$ | $h/8$ | $h/8$ | $h/8$ |
+| $Z_c$ | $0$ | $0$ | $0$ | $0$ |
+
+先在每个外积的第一对 Choi 腿用上式取迹，再在两个输入腿用 Pauli-$y$ 变基，即可得到每行。交换两对 Choi 腿的酉记为 $S$；先调用待测时用 $S\Delta J S^\dagger$ 与 $SZ_{\mathrm{dual}}S^\dagger$。对交换后的四个部分逐组作同一运算，得到完全相同的表。因此两种顺序的部分迹都精确为
+
+$$
+\begin{aligned}
+N&=pI+\left(\frac\mu4-\frac\lambda2\right)D+e(3I+A+B+D),\\
+e&=-\frac\lambda{12}+\frac{\nu^2}{4\lambda}.
+\end{aligned}
+$$
+
+算子 $3I+A+B+D$ 为正。具体地，Pauli 乘法给出 $A^2=3I-2A$，$B,D$ 同理，且 $AB+BA=2D$、$AD+DA=2B$、$BD+DB=2A$。故 $H=A+B+D$ 满足 $H^2=9I$，于是 $P=(3I+H)/6$ 自伴且 $P^2=P$。它就是三个自旋 $1/2$ 的总自旋 $3/2$ 全对称投影：$\mathbf S_{\mathrm{tot}}^2=9I/4+H/2$ 在其像上为 $15/4$，在正交补上为 $3/4$。特别地，$3I+H=6P\ge0$。
+
+**由物理策略推导归一化与上界。** 将初态纯化为 $\psi_{a_1,m}$，并保留中间 Stinespring 等距映射 $V_{a_2,n;b_1,m}$ 的全部输出；$m$ 是第一次调用前的记忆，$n$ 包含中间环境与所有记录。定义从十六维 Choi 空间到最终联合输出的线性映射
+
+$$
+L\lvert b_2,a_2,b_1,a_1\rangle
+=\lvert b_2\rangle\otimes\sum_{m,n}
+V_{a_2,n;b_1,m}\psi_{a_1,m}\lvert n\rangle.
+$$
+
+对任意乘积 Choi 向量 $\lvert U_2\rangle\!\rangle\otimes\lvert U_1\rangle\!\rangle$，$L$ 的像恰是顺次施加 $U_1,V,U_2$ 的联合纯态。因此平均后的假设差为 $L\Delta J L^\dagger$。令 $W=L^\dagger L$，由 $b_2$ 输出的正交性与 $V$ 的等距性，
+
+$$
+\begin{aligned}
+W&=I_{B_2}\otimes\Xi,\qquad \Xi\ge0,\\
+\operatorname{Tr}_{A_2}\Xi&=I_{B_1}\otimes\rho_{A_1}^{\mathsf T},
+\qquad \operatorname{Tr}\rho_{A_1}=1.
+\end{aligned}
+$$
+
+这里 $\rho_{a,a'}=\sum_m\psi_{a,m}\overline{\psi_{a',m}}$。例如对 $\Xi$ 的矩阵元求 $A_2$ 迹时，恒等式 $\sum_{a_2,n}\overline{V_{a_2,n;b_1,m}}V_{a_2,n;b'_1,m'}=\delta_{b_1b'_1}\delta_{mm'}$ 正给出上述转置。Pauli-$y$ 输入变基将 $L$ 换成 $L\mathsf Y^\dagger$，不改变输出；它将约束右端的密度矩阵共轭为 $\sigma_y\rho^{\mathsf T}\sigma_y$，仍保留同一归一化形式。以下用变基后的 $L,W,\Xi$。于是
+
+$$
+\operatorname{Tr}\Xi=2,\qquad
+\operatorname{Tr}(\Xi D)=0.
+$$
+
+第二式只需将 $A_2$ 取迹，再用每个 $\sigma_i$ 的迹为零。若 $\nu^2\le\lambda^2/3$，则 $e\le0$，由 $\Xi\ge0$ 和 $3I+A+B+D\ge0$ 得
+
+$$
+\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})
+=\operatorname{Tr}(\Xi N)\le2p.
+$$
+
+半正定分解又给出 $L\widetilde Z_{\mathrm{dual}}L^\dagger\ge\pm L\widetilde{\Delta J}L^\dagger$。一般地，若 $K\ge\pm H$ 且 $H$ 自伴，则在 $H$ 的正、负谱投影上分别取迹，得到 $\|H\|_1\le\operatorname{Tr}K$；$K\ge0$ 保证剩余零空间不减小右端。因此
+
+$$
+\frac12\|L\widetilde{\Delta J}L^\dagger\|_1
+\le\frac12\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})\le p.
+$$
+
+丢弃中间环境或记忆只会收缩迹距。任意中间仪器及反馈可先保留记录再作这样的纯化，故此界覆盖全部允许策略；交换两对 Choi 腿并用同一部分迹表，便覆盖另一顺序。
+
+**达到、边界与源分支。** [普通两调用的单态比较](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-shared-frame-ordinary-pair)在每个标架下均有 $\langle\Psi^-\rvert(U_r\otimes V_t)\lvert\Psi^-\rangle=w^2+a^2\kappa$。两调用均为 $U_r$ 时非单态概率为零，待测为 $V_t$ 时为 $p$。这个二元测量已给出半迹距至少 $p$，并能按任一种顺序执行；结合上界即得原生精确值；Haar 值由所引普通两调用证明给出。
+
+在 $\lambda>0$ 时，$\nu/\lambda=aXY/[w(1-\kappa)]$，约去正因子可见 $\nu^2\le\lambda^2/3$ 恰等价于开头的充分条件，等号时 $e=0$，证明仍成立。若 $\lambda=0$，则 $a=0$、$w=0$ 或 $\kappa=1$；最后一种情形有 $X=Y=0$。源节不带对偶条件的区间 $p\le D_T^*\le p+2wa^3|XY|$ 在这些情形直接给出等式，不使用含 $1/\lambda$ 的证书。又因
+
+$$
+2|XY|\le X^2+Y^2=1-\kappa^2,
+\qquad 1+\kappa\le2,
+$$
+
+当 $\sqrt3\,a\le w$，即 $a\le1/2$ 时，有 $\sqrt3\,a|XY|\le w(1-\kappa)$；$\kappa=1$ 已直接处理。此范围允许横向三次项非零。一般更大角度下，该条件是充分条件，未给出条件之外最优值的完整分类。
+
+对[经典 RH 与 Cayley 标定的实际同报腰部分支](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)，采用[固定源安装的轴计算](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-equivalent-marginals)：$u=-e_z$ 精确成立，$g=\gamma^{-2}$、$a=(\sqrt2/384)g^2+O(g^3)$、$X/g\to-\sqrt2/24$、$Y\to1$、$Z=O(g)$。所以所有充分大的源零点高度均有 $a\le1/2$，从而
+
+$$
+R_T^*(\gamma)=R_H^*(\gamma)
+=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
+$$
+
+首项由 $p=2a^2(1-\kappa)+O(a^4)$ 与 $\kappa=O(g)$ 得到。源节的 $O(\gamma^{-14})$ 风险区间不依赖对偶条件，仍可使用；在此充分大高度范围内，它被精确零风险差取代。现有渐近余项没有给出显式数值高度阈值；经典 RH 冻结输入和路线的物理标定保持其各自证据身份。
+
+## 相干卦门程序与带符号的输入
+
+<a id="mirror-hexagram-coherent-path-sum"></a>
+
+**若把[六十四卦门的标号](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours)保持相干，到末端再擦除，一拍和两拍会给出怎样的端点？** `MODEL` 用十二个赫维茨旋子射影类作正交程序基底，组成四面体群 $A_4$。从单位类出发。每一拍令新控制寄存器在左、右卦的六十四个标号上等幅叠加，受控施行 $q\mapsto lqr^{-1}$，随后将该寄存器投影回初始等幅态。只在每次投影都成功的子样本上读取程序。单拍未归一化算子为 $K=(1/64)\sum_{l,r}U_{l,r}$。
+
+`ARGUED` 设 $H$ 为 $A_4$ 的四元克莱因子群。八枚卦旋子的射影类均匀填充 $A_4/H$ 的两个非单位陪集。对 $m\ge1$，设 $t=4^{-m}$。三陪集的振幅之和分别为 $\pi_0=(1+2t)/3$、$\pi_1=\pi_2=(1-t)/3$。这是因为振幅按有序门词直接求和，每拍的商群增量在两个非平凡特征标上的均值都是 $1/4$，且每个陪集内四个程序标签等权。每个实际标签的振幅是 $\pi_j/4$。故全部控制擦除成功的概率为
+$$
+S_m=\frac14\sum_j\pi_j^2=\frac{1+2\cdot16^{-m}}{12}.
+$$
+在成功的子样本上，三条霍普夫坐标轴线的概率是 $\pi_j^2/\sum_k\pi_k^2$。一拍时 $S_1=3/32$，三线概率为 $(2/3,1/6,1/6)$；两拍时 $S_2=43/512$，三线概率为 $(18/43,25/86,25/86)$。若直接舍去门标号而不作相干投影，则各拍的标号组合按概率混合，线概率为 $\pi_j$。此处的有限路径和由明确的门权和控制读出定义。
+
+<a id="mirror-hexagram-one-two-same-program-ray"></a>
+
+**在[六十四门的有限路径和](#mirror-hexagram-coherent-path-sum)中，能否让一次更新与两次更新给出完全相同的程序射线？** `MODEL` 在受控门标号上施加一个已标定相位。若左、右卦在 $A_4/H$ 中相同，施加负号；若不同，施加正号。每次仍从均匀标号制备并投影回该态。从单位程序出发，一拍的三陪集带符号振幅之和为 $(-1/2,1/4,1/4)$。
+
+`ARGUED` 这一卷积核的常量本征值是零，两个非平凡特征标上的本征值都是 $-3/4$。所以 $m\ge1$ 时，三陪集的振幅之和构成向量
+$$
+\frac{(-3/4)^m}{3}(2,-1,-1).
+$$
+每个陪集内的四个程序标签再均分该振幅。每一拍都选中均匀控制读出的概率为 $S_m=(9/16)^m/6$。在这组成功记录中，整个归一化程序仅随拍数改变一个总符号，三条线的概率恒为 $(2/3,1/6,1/6)$。于是只读成功子样本中的程序时，一拍与两拍完全等价；登记全部试次的成功旗标时，则能读到 $S_2/S_1=9/16$。若再相干比较两种拍数，并对齐各自的参考支路、计时和其他相位，还能测出额外一拍引入的相对负号。
+
+<a id="mirror-hexagram-signed-lift-parity"></a>
+
+**若把旋子 $q$ 与 $-q$ 存入两个可相干比较的标签，[一拍与两拍的重合](#mirror-hexagram-one-two-same-program-ray)还留下什么？** `MODEL` 取二十四个赫维茨单位旋子为正交程序基底，从 $|+1\rangle$ 出发。每拍仍用六十四个双侧门，商群增量零给负号，其余给正号，各控制投影回均匀态。可读出中心翻转 $J|q\rangle=|-q\rangle$ 的奇偶性。
+
+`ARGUED` 读者可直接用四元数乘法复算。记八枚卦为 $T$，门号的符号为 $\epsilon_{lr}$。一拍对任意振幅表的作用是 $(Kf)(q)=\sum_{l,r\in T}\epsilon_{lr} f(l^{-1}qr)/64$。令 $f=K|+1\rangle$，将它分成 $e=(f+Jf)/2$ 与 $o=(f-Jf)/2$。依 $\operatorname{Re}q=-1,-1/2,0,1/2,1$ 的顺序，每个标签的 $64e$ 读作 $(-4,2,-4,2,-4)$，$64o$ 读作 $(4,-1,0,1,-4)$。再对这两行代入同一求和式，得 $Ke=-3e/4$、$Ko=-3o/16$。故第 $m\ge1$ 拍的成功率与成功后测到奇分量的概率分别为
+$$
+S_m=\frac{(9/16)^m}{12}(1+4\,16^{-m}),\qquad
+P_m(J=-1\mid\text{成功})=\frac{4\,16^{-m}}{1+4\,16^{-m}}.
+$$
+奇分量读数从一拍的 $1/5$ 降到两拍的 $1/65$。初态若改为 $(|+1\rangle+|-1\rangle)/\sqrt2$，程序全程在偶子空间，复现原有十二标签程序。一开始保留哪种符号信息，因而足以改变可观测的拍数差异。
+
+<a id="mirror-hexagram-input-odd-weight-optimum"></a>
+
+**怎样制备起点的两个符号，使[一拍与两拍](#mirror-hexagram-signed-lift-parity)最容易分辨？** `MODEL` 用商群零增量给负号的设置。将起点的两个标签制备成偶态 $(|+1\rangle+|-1\rangle)/\sqrt2$ 与奇态 $(|+1\rangle-|-1\rangle)/\sqrt2$ 的相干叠加，偶态概率为 $E$。两种拍数共用制备相位，仅在各自成功的程序上比较读数。
+
+`ARGUED` 一拍滤波在偶、奇两部分保留的非零本征值分别是 $-3/4,-3/16$。由[两行有理振幅](#mirror-hexagram-signed-lift-parity)，两种纯宇称输入投到各自非零本征空间的概率为 $1/6,2/3$。置 $\rho=4(1-E)/E$。走 $m$ 拍成功后，奇态与偶态的概率比为 $\rho/16^m$。两部分内的射线固定，故一拍与两拍的纯态迹距离为
+$$
+D=\frac{12\sqrt{\rho}}{\sqrt{(\rho+16)(\rho+256)}}.
+$$
+对 $D^2$ 求导可得最大值在 $\rho=64$，即 $E=1/17$。这时两种拍数成功后的奇态概率分别为 $4/5$ 与 $1/5$。只测宇称便达到最大的区分度 $D=3/5$。若只制备一个宇称，两种拍数各自成功后的射线重合。比较的是成功样本中的分辨能力，所需试次数仍随擦除成功率改变。
+
+<a id="mirror-hexagram-one-two-rh-swap-prime"></a>
+
+**在[一拍与两拍程序射线重合](#mirror-hexagram-one-two-same-program-ray)的设置上，若零点钟给负号引入相位差，怎样读出偏离？** `MODEL` 两个各自从单位标签出发的程序，一边走一拍，另一边走两拍。每拍对商群增量零施加 $-e^{i\delta}$，另两个增量取正号。两边的控制寄存器独立制备，整对试次共享同一个 $\delta$。所有控制擦除都成功后，测两程序的交换算子。记 $Q$ 为每对尝试中同时擦除成功并读到反对称结果的概率。
+
+`ARGUED` 三个傅里叶系数依次为 $x=(1-e^{i\delta})/2$ 和重复两次的 $y=-(1+2e^{i\delta})/4$。令 $a=|x|^2=\sin^2(\delta/2)$、$b=|y|^2=(9-8a)/16$。每个陪集的四个标签等振幅，将逆傅里叶变换及这四个标签的归一化计入后，一拍和两拍的成功率为 $(a+2b)/12$ 与 $(a^2+2b^2)/12$。两路未归一化态的格拉姆行列式等于 $2ab|x-y|^2/12^2$。反对称投影取其一半；由 $x-y=3/4$ 得
+$$
+Q(\delta)=\frac{ab}{256}=\frac{3-\cos\delta-2\cos(2\delta)}{8192}.
+$$
+精确负号对应 $\delta=0$，此时成功程序给出零反对称事件。按书中[经典 RH 零点钟与显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的归一泊松权抽取一个带符号纵坐标 $\gamma$，令 $\delta=g\gamma$。全部试次的平均读数为 $[3-F_\eta(g)-2F_\eta(2g)]/8192$。首个正素数折点在 $g=(\log2)/2$，只有倍频项在此遇到素数二；读数右导数减左导数为 $-\eta\log2/(2048Z\sqrt2)$。这一折点属于全谱曲线；有限张零点表给出光滑的余弦和。
+
+<a id="mirror-hexagram-all-equal-one-two-phase-masks"></a>
+
+**给[六十四门的均匀控制](#mirror-hexagram-one-two-same-program-ray)加相位，哪些设置能让走一拍和两拍的程序态相同？** `MODEL` 从单位标签出发，仍只读所有控制擦除都成功的程序。相位只依赖门在三元循环商群中产生的增量 $r=0,1,2$，每一拍使用同一设置。令 $a_r$ 为三个增量的复振幅，其模按顺序为 $1/2,1/4,1/4$。这里比较十二个射影程序标签上的整条射线。
+
+`ARGUED` 令 $\omega=e^{2\pi i/3}$，定义 $\lambda_k=\sum_{r=0}^2 a_r\omega^{-kr}$。各陪集内部均匀，因此一拍和两拍的射线相同，当且仅当有同一个非零 $c$ 使每个 $\lambda_k^2=c\lambda_k$。每个非零频率系数于是都等于 $c$。若只有一个系数非零，傅里叶反演给出三个等模振幅；若三个都非零，反演给出 $a_1=a_2=0$。两种情形都与门权矛盾。故恰有一个系数消失。记其下标为 $j$，反演即得
+$$
+a_0=2c/3,\qquad a_r=-c\omega^{jr}/3\quad(r=1,2),\qquad |c|=3/4.
+$$
+反过来，每个 $j=0,1,2$ 都给出所需的射线。除去共同相位，恰有这三种设置。在每种设置下，追加一拍都把成功分支的振幅乘以 $c$，所以两拍与一拍的成功概率之比都是 $9/16$。若逐次保留成败记录，便能分辨拍数。
+
+<a id="mirror-hexagram-signed-phase-fidelity-bound"></a>
+
+**在[二十四标签程序](#mirror-hexagram-signed-lift-parity)里，能否重新调整三类门相位，把一拍与两拍的差异消掉？** `MODEL` 初态取 $|+1\rangle$，门相位可以任取，但只依赖三元商群增量，且各拍使用相同设置。令 $F_{\rm s},F_{\rm p}$ 分别是双方都成功时，带符号程序与十二标签射影程序各自的一拍、两拍纯态保真度，取归一化内积的模平方。
+
+`ARGUED` 八枚卦分属两个四元素共轭类。其类平均在商群特征标 $\chi_j$ 上分别为 $\omega^{\pm j}$，在自然二维旋子表示及其扭曲 $\rho\otimes\chi_j$ 上分别为 $\omega^{\pm j}/2$。因每枚卦的实部为 $1/2$，二维迹为一；在三维旋转表示中的迹为零。这三个一维、三个二维、一个三维表示给出二元四面体群的全部不可约表示，其维数平方和为二十四。每步含左类平均与右逆类平均各一个，因此若一维步长系数为 $\lambda_j$，对应的二维系数恰为 $\lambda_j/4$，三维系数为零。
+
+从单位标签出发，每个表示对范数的权重为维数平方除以群阶。故相对于射影程序，第 $m$ 拍未归一化的范数平方多出因子 $(1+4/16^m)/2$；一拍与两拍的未归一化内积多出因子 $(1+4/64)/2$。两态归一化后，
+$$
+F_{\rm s}=\frac{289}{325}\,F_{\rm p}\ \le\ \frac{289}{325}.
+$$
+[三种射影相位设置](#mirror-hexagram-all-equal-one-two-phase-masks)各自达到上界。即便采用最优设置，保留旋子符号的两个纯态之间仍有 $6/\sqrt{325}$ 的迹距离。这是在规定的门权、初态和成功读出下，对所有三类相位的锐界。
+
+## 用端点矩检验旋子平均
+
+<a id="mirror-hexagram-discrete-haar-endpoint-test"></a>
+
+**重复[六十四门的路径求和](#mirror-hexagram-coherent-path-sum)，怎样检验端点能否替代连续旋子平均？** `MODEL` 从 $+1$ 出发，写单位四元数 $q=(q_0,q_1,q_2,q_3)$。指定连续对照为圆球 $S^3$ 上归一化的 Haar 测度。每次先读程序端点的标签，再计算同一个函数
+$$
+A(q)=q_2^2(q_0^2-q_1^2)^2.
+$$
+双侧门对赫维茨单位群封闭。它的二十四个点是八个带符号的坐标轴端点和十六个各坐标为 $\pm1/2$ 的点。前一类要么 $q_2=0$，要么 $q_0=q_1=0$；后一类有 $q_0^2=q_1^2$。所以每个端点的读数都是零，无论走几拍、怎样加权或如何在门标号上后选择。读数在 $q\mapsto-q$ 下不变，射影标签也能完成这个实验。
+
+`ARGUED` 对圆球均匀测度，不同坐标的矩满足 $\mathbb E(q_0^4q_2^2)=3/192$ 与 $\mathbb E(q_0^2q_1^2q_2^2)=1/192$，展开得 $\mathbb E A=1/48$。六次是一个端点多项式能在全部二十四个赫维茨端点上消失、而连续平均非零的最低次数。这里给全部二十四个赫维茨端点各赋概率 $1/24$。该测度在坐标变号下对称，任一含奇数次坐标的单项式平均都为零；二次与四次只须核对 $\mathbb E q_i^2=1/4$、$\mathbb E q_i^4=1/8$、$\mathbb E q_i^2q_j^2=1/24$（$i\ne j$），都与圆球相同。这项比较给出了所指定连续端点测度的可检验差别。整条路径的积分还需指定路径权重与读出。
+
+<a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a>
+
+**把同一组端点从两个方位读取，能把[连续平均的六次偏差](#mirror-hexagram-discrete-haar-endpoint-test)消掉吗？** `MODEL` 在二十四个赫维茨端点 $G$ 上均匀制备 $q$。增加一个已标定的参考旋转 $h=(1+i)/\sqrt2$。以各半概率读取 $q$ 或 $hq$，并在同一坐标系中求平均。这里的等权制备和额外参考旋转均为实验设置。左乘 $h$ 将 $G$ 变为二十四个恰有两个非零坐标、且各为 $\pm1/\sqrt2$ 的点。
+
+`ARGUED` 两组分别对坐标置换与变号对称，且二、四次矩都与圆球相同。对不同下标 $i,j,k$，六次矩可逐点求和：
+
+| 端点读数 | $G$ | $hG$ | 各半平均 | 圆球 Haar 平均 |
+| --- | ---: | ---: | ---: | ---: |
+| $q_i^6$ | $3/32$ | $1/16$ | $5/64$ | $5/64$ |
+| $q_i^4q_j^2$ | $1/96$ | $1/48$ | $1/64$ | $1/64$ |
+| $q_i^2q_j^2q_k^2$ | $1/96$ | $0$ | $1/192$ | $1/192$ |
+
+故到七次为止，每个多项式端点平均都精确复现；第一行还说明，要得到圆球的六次矩，两种设置的权重必须各半。八次读数 $q_i^8$ 在合并样本中为 $15/256$，圆球则给出 $7/128$，仍相差 $1/256$。两个全等集合的观测方位足以消去一个确定阶数的偏差，下一阶可以用同一坐标直接检出。
+
+## 均匀门端点的制备与切面误差
+
+<a id="mirror-hexagram-uniform-two-step-source"></a>
+
+**[比较两个方位的端点平均](#mirror-hexagram-two-rotor-cuts-seventh-moments)需要均匀制备旋子，实际要走几次六十四门？** `MODEL` 从 $+1$ 出发，每一拍独立、等概率抽取一对左右卦，按 $q\mapsto lqr^{-1}$ 更新，并记录有序门地址。允许按整段地址记录接受或舍弃一次尝试。目标是让接受样本均匀覆盖所有二十四个带符号的端点。
+
+`ARGUED` 令 $N_0(+1)=1$，其余为零，逐拍计数 $N_{m+1}(q)=\sum_{l,r} N_m(l^{-1}qr)$。同一行各数都是**每个端点**的门词数。
+
+| $\operatorname{Re}q$ | $-1$ | $-1/2$ | $0$ | $1/2$ | $1$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 端点个数 | 1 | 8 | 6 | 8 | 1 |
+| 一拍 $N_1(q)$ | 0 | 1 | 4 | 3 | 8 |
+| 两拍 $N_2(q)$ | 144 | 140 | 192 | 180 | 240 |
+
+一拍不能达到 $-1$。两拍共有 $4096$ 个等概率门词，各端点至少有 $140$ 个。按事先约定的地址顺序为每个端点保留最先的 $140$ 个门词，接受率为 $24\cdot140/4096=105/128$；独立重试即可得到均匀样本。任一只筛选门词、保持输出端点的两拍方案，要使各端点的接受质量相同，每个端点至多接受 $140$ 个等权门词的质量，故该接受率最优。若观测只记射影标签，一拍已足够：把 $q,-q$ 的计数相加，每个标签至少有四个地址，保留各四个，接受率为 $3/4$。
+
+<a id="mirror-hexagram-rational-cut-signed-error"></a>
+
+**若只能用有理单位旋子逼近[第二个观测方位](#mirror-hexagram-two-rotor-cuts-seventh-moments)，同一偏角在测量中有多大？** `MODEL` 两个设置仍各占一半，但第二个左旋子换成 $h=(c,s,0,0)$，其中 $c=\cos\theta,\ s=\sin\theta$。记读出的前两个坐标为 $x,y$。以圆球平均为参考，测轴向偏差 $B=\mathbb E x^6-5/64$ 和有方向的混合矩 $M=\mathbb E(x^5y)$。两个读数在旋子总变号时都不变。
+
+`ARGUED` 在转过的那一半，前两坐标变为 $cx-sy,sx+cy$。用原端点的矩 $\mathbb E x^6=3/32$、$\mathbb E(x^4y^2)=1/96$ 展开，得 $B=(c^2-s^2)^2/64$。对 $\theta$ 求导，因第一组的混合矩为零，有 $B'=-6M$，所以
+$$
+M=\frac{cs(c^2-s^2)}{48},\qquad 144M^2=B(1-64B).
+$$
+设实际方位为 $\theta=\pi/4+\epsilon$。轴向偏差从 $\epsilon^2/16$ 起步，混合矩却从 $-\epsilon/48$ 起步，微小偏转的方向可以直接由后者读出。取有理 $r\in[0,1]$，以 $c=(1-r^2)/(1+r^2)$、$s=2r/(1+r^2)$ 代入，两项均能精确用分数核算。令 $r$ 逼近 $\sqrt2-1$ 可使偏差任意小。指数二与指数一来自同一批端点的不同读法；几何校准的有理射影方向 $[1:1:0:0]$ 则本来就能精确写下。
+
+<a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a>
+
+**若切面的微小转动来自零点钟，怎样从[轴向偏差与混合矩](#mirror-hexagram-rational-cut-signed-error)读出参考方位？** `MODEL` 依[显式公式中的泊松权](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)抽取同一带符号零点纵坐标 $\gamma$。将第二个读出方位设为 $\theta=\pi/4+e+g\gamma$，其中 $e$ 为固定偏角，$g$ 为增益。对给定 $\gamma$，仍按各半概率读取均匀端点或其左转像。以 $\overline B,\overline M$ 表示连同零点一起平均的两项读数。
+
+`ARGUED` 由 $B=\cos^2(2\theta)/64$、$M=\sin(4\theta)/192$ 以及正负零点配对，有
+$$
+1-128\overline B-i\,192\overline M=e^{4ie}F_\eta(4g).
+$$
+在 $g=0$，两个实读数合起来能把固定偏角定到模 $\pi/2$。取已对准的 $e=0$，平均混合矩在所有增益上都为零。要读它的波动，可在同一个 $\gamma$ 下独立制备两个端点、各自独立选择读取方位，将两次实测的 $x^5y$ 相乘。条件独立使平均乘积等于 $\mathbb E_\gamma[M(\gamma)^2]$，于是
+$$
+\overline B=\frac{1-F_\eta(4g)}{128},\qquad
+\mathbb E_\gamma[M(\gamma)^2]=\frac{1-F_\eta(8g)}{73728}.
+$$
+全谱显式公式把两项读数的首个正素数折点分别放在 $(\log2)/4$ 与 $(\log2)/8$。如果让两次制备各抽独立的零点，乘积的期望只有 $\overline M^2=0$。能否读到第二个折点，因而取决于两次观测是否共享同一只钟。
+
+<a id="mirror-hexagram-heat-endpoint-positive-time"></a>
+
+**从相同的单位旋子出发，要等多久才能分辨[有限门路径和](#mirror-hexagram-discrete-haar-endpoint-test)与连续扩散？** `MODEL` 连续实验取单位 $S^3$ 上从 $q=(1,0,0,0)$ 出发的布朗路径，生成元为 $\Delta_{S^3}/2$，在给定热时间 $t$ 读取自由终点。这给出了一个有明确定义的欧氏时间路径测度。离散实验也在终点读取 $A(q)=q_2^2(q_0^2-q_1^2)^2$，每条容许门路径都给出零。
+
+`ARGUED` 记 $L$ 为四维环境空间的欧氏拉普拉斯算子。对 $d$ 次齐次多项式 $P$，在单位球面上有 $\Delta_{S^3}P=LP-d(d+2)P$。直接微分得到 $LA=2(q_0^2-q_1^2)^2+8q_2^2(q_0^2+q_1^2)$、$L^2A=32(q_0^2+q_1^2+q_2^2)$、$L^3A=192$。写 $b_j(t)=\mathbb E[(L^j A)(q_t)]$。初值为 $(0,2,32,192)$。按次数从零升到六解热方程，得到 $b_1=1+\tfrac12e^{-4t}+\tfrac12e^{-12t}$，以及
+$$
+b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
+$$
+因 $b_0'+24b_0=b_1/2>0$ 且 $b_0(0)=0$，积分因子给出每个 $t>0$ 都有 $b_0(t)>0$。它从斜率一开始上升，长期趋于均匀端点的 $1/48$。因此在同一组端点坐标下，任意加长门词、改变门概率或按门史筛选，所得分布都不能弱收敛到任一固定正时间的上述热核分布：有界连续读数 $A$ 已经将两者分开。

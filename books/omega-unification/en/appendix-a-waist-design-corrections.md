@@ -1,0 +1,214 @@
+# G.12.4 Waist Design Bounds and Transport Corrections
+
+The finite-scale bounds and latitude dependence extend the equal-time design in the parent chapter. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
+
+## Bounds and corrections for equal-time routes
+
+[Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)
+
+### Spacetime Ricci curvature distinguishes the first legs {#ou-waist-spacetime-ricci-first-legs}
+
+Compare the one- and two-join paths in the same [equal-time waist family](appendix-a-waist-equal-time-designs.md#ou-waist-developed-triple-handedness).
+
+**Can changing the time direction superpose the two outgoing legs?** Take a second copy of the waist and use the product with the waist carrying the routes as initial spatial geometry for Einstein's equation. Start with zero extrinsic curvature and two purely magnetic gauge fields given by the respective frame connections, with positive kinetic coefficients. Allow a neutral scalar whose initial spatial value is constant and whose kinetic energy is nonnegative. Launch freely falling clocks along the future unit normal $n$ to the initial slice. The total momentum density vanishes, so $n$ is an eigenvector of the spacetime Ricci endomorphism. For every spatial unit vector $v$, contraction with at least one of the magnetic fields is nonzero. Hence $\operatorname{Ric}(n,n)+\operatorname{Ric}(v,v)>0$, placing the normal eigenvalue strictly below every spatial eigenvalue. The spacetime curvature thus identifies $n$. A local isometry must preserve this timelike line even when the choice of observer allows boosts. [Constraint-satisfying initial data and free-fall accelerations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356337949)
+
+Use this normal to project all four slots of the curvature tensor onto $n^\perp$. The Gauss equation gives the intrinsic spatial curvature because the initial extrinsic curvature vanishes. At the double waist put $q=4+2\sqrt2$. The spatial Ricci eigenvalues are $2q$ in the two meridional directions and $q+q^2/2$ in the four angular directions. Let $P_m$ project onto the meridional eigenplane. The outgoing leg of the two-join route lies on the waist sphere, so its unit tangent satisfies $|P_m v_2|=0$. The one-join route starts with a leg $AK$ of length $\ell$ ending at meridional distance $d$ from the waist. This short geodesic stays on one side of the waist. Its distance from the waist is concave along the leg, giving $|P_m v_1|\ge d/\ell$. In this family $d/\ell$ tends to $1/(6+\sqrt{15})$. The limiting spatial Ricci readings for the two tangents consequently differ by $0.1691218\ldots$ in the slice identified by curvature. For timelike lifts moving at nonzero speed, project each four-velocity into this space and normalize to obtain the same reading. The distinction persists when the initial relative accelerations of free-fall rulers have been tuned to isotropy. [Spacetime normal, finite-arclength bound and boost tolerance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356292406)
+
+### An enclosure for the best waist design {#ou-body-intrinsic-waist-global-enclosure}
+
+`ARGUED` For the curvature-calibrated analyzer, the supremum of the leading Cayley coefficient over the fully multiplicative near-waist equal-time designs lies in $(0.02032502,0.02032510)$. The strict feasible lower bound uses the angular middle leg. Normalize the shorter outer normal length to one, and call the longer one $c\ge1$ and the middle one $b>0$. Put $x=\cos\theta$, $s=\sin\theta$ with $x,s\ge0$, and write $h=1/\sqrt2$, $R=h-1/2$, and $e=R/h$. Up to reflections and exchanging outer legs, the two meridian sign choices give the same three-leg length
+$$
+T=h\sqrt{x^2+e^2s^2}+Rb+ch\sqrt{s^2+e^2x^2},
+$$
+with displacement magnitudes
+$$
+(M,U)=
+\begin{cases}
+\bigl(h(x+cs),R\sqrt{b^2+(cx-s)^2}\bigr),\quad &\text{aligned},\\
+\bigl(h|x-cs|,R\sqrt{b^2+(cx+s)^2}\bigr),\quad &\text{opposite}.
+\end{cases}
+$$
+The maximal competing one-join length in the tangent limit is $M+U$ for $M\ge U$ and $\sqrt{2(M^2+U^2)}$ for $M\le U$. The lower end of its range is $\sqrt{M^2+U^2}$. These length conditions follow from the common-angle calculation above, and a strict bracket lifts to the intrinsic geodesic configurations.
+
+The coefficient to enclose is $bc/[8(1+b^2+c^2)^{3/2}]$. Outside $1\le c\le2$ and $1/2\le b\le2$, maximizing analytically over the other length gives the upper bound $(2/5)/(12\sqrt3)$. Within this box the aligned case has $M>U$ because $x+cs\ge1$ and $U\le\sqrt8R<h$. Write $D=\sqrt{x^2+e^2s^2}+c\sqrt{s^2+e^2x^2}-x-cs$. The feasibility inequality has the equivalent upper cap
+$$
+b\le\frac{e(cx-s)^2}{2D}-\frac{D}{2e}.
+$$
+Indeed $D>0$ and squaring $D+eb\le e\sqrt{b^2+(cx-s)^2}$ gives the cap. Rationalizing the two differences in $D$ gives $D\ge e^2/2$. For fixed $c$, the coefficient increases in $b$ until $\sqrt{(1+c^2)/2}$, so the minimum of that value, the cap and the upper box edge is enough to bound this case.
+
+Bisect the longest interval in the $c,s$ box for the aligned case and in the $c,s,b$ box for the opposite case. Discard cells above the length limit or below the target coefficient. Use exact dyadic interval arithmetic with outward square roots. In cells where the aligned cap controls, a centered estimate uses the first partial derivatives in $c,s$. The replay verifies the upper bound with 8,637 aligned cells and 5,131 opposite cells. The meridian middle leg already has a smaller bound.
+
+For the lower witness take $c=8063/5000$, $b=98583/100000$, and $\tan(\theta/2)=201/1000$ with aligned signs. The replay verifies $M>U$ and $\sqrt{M^2+U^2}<T<M+U$ with outward bounds. Its coefficient exceeds $0.02032502$. Run `python3 books/omega-unification/replay/intrinsic-waist-design.py` from the repository root to reproduce the bounds.
+
+### The unique maximizing waist shape {#ou-body-intrinsic-waist-maximizing-shape}
+
+`ARGUED` Up to the reflections, exchange and scale used above, the unique maximizing limiting shape has aligned meridian signs and saturates $T=M+U$. Its normalized parameters satisfy
+$$
+\begin{aligned}
+1.612565231464&<c_*<1.612565231467,\\
+0.386359355248&<s_*<0.386359355251,\\
+0.98579857042&<b_*<0.98579857045 .
+\end{aligned}
+$$
+The optimal coefficient lies in $(0.02032509493820270,0.02032509493820285)$.
+
+To localize the optimum, rerun the upper-bound search against the strict feasible lower bound $0.02032502$. In the aligned search keep the rectangle $[1.605,1.620]\times[0.380,0.394]$ in $(c,s)$. The replay excludes every aligned cell outside it and every opposite-sign cell. Inside the rectangle, the length cap $b_{\max}(c,s)$ lies strictly between $1/2$ and $\min(2,\sqrt{(1+c^2)/2})$. Hence the coefficient is still strictly increasing in $b$ when it reaches the cap. Write $F(c,s)$ for the coefficient evaluated there.
+
+Outward interval differentiation on a $24\times24$ subdivision bounds the negative Hessian of $F$ below by $0.0056 I$. The replay takes the rational center $q=(1.612565231465483,0.386359355249521)$ and radius $r=2\times10^{-12}$. The ball lies inside the rectangle, and $2\|\nabla F(q)\|<0.0056r$. Strong concavity then gives $F(q+v)<F(q)$ for $\|v\|=r$, so the ball contains an interior stationary point. Strict concavity makes it the unique maximizer on the whole rectangle. The same curvature bound places it within $\|\nabla F(q)\|/0.0056$ of $q$ and bounds the increase in coefficient by $\|\nabla F(q)\|^2/(2\cdot0.0056)$.
+
+At the cap, $M,U>0$ and $\sqrt{M^2+U^2}<M+U$. With all other parameters held fixed, a sufficiently small reduction of $b_*$ gives $\sqrt{M^2+U^2}<T<M+U$. The resulting strict designs lift to intrinsic equal-time geodesic comparisons and their coefficients approach the boundary value. Thus the stationary point gives the supremum for the intrinsic families as well as the unique maximizing shape of the closed limiting problem.
+
+### The finite-scale length cap for the optimal tilt {#ou-body-intrinsic-waist-finite-cap}
+
+`ARGUED` Fix the normalized tilt $c_*,s_*$ and use the exact tilted three-leg vertices above with normal angles $\epsilon,b\epsilon,c_*\epsilon$. For sufficiently small positive $\epsilon$, the local equal-length threshold is
+$$
+b_\epsilon=b_*-\nu\epsilon^2+O(\epsilon^4),\qquad
+0.65338161<\nu<0.65338162 .
+$$
+Here $b_*$ is the tangent length cap from the unique maximizing shape. At $b=b_\epsilon$ a one-join route matches the three-leg length. Nearby lower values admit strict brackets, and nearby upper values give no matching intrinsic one-join route.
+
+Write $c=c_*$, $s=s_*$, $x=\sqrt{1-s^2}$, $a=x$, $d=cs$, $A=s$, $D=cx$, and $k=\sqrt{b^2+(D-A)^2}$. The endpoint latitudes are $a\epsilon+O(\epsilon^3)$ and $-d\epsilon+O(\epsilon^3)$. Their imaginary unit directions subtend $k\epsilon+\ell_3\epsilon^3+O(\epsilon^5)$, where
+$$
+\ell_3=\frac{(D-A)(c^3xs^2-sx^2)/3-b^2(A^2+AD+D^2)/6}{k}.
+$$
+Indeed the two outer azimuths along their angular sections are $\arctan(s\tan\epsilon)$ and $\arctan(x\tan(c\epsilon))$. The cosine of their resulting angular displacement equals the cosine of the difference of these azimuths plus their cosine product times $\cos(b\epsilon)-1$. Expanding the endpoint latitudes $\arcsin(x\sin\epsilon)$ and $-\arcsin(s\sin(c\epsilon))$ gives the meridional length coefficient $m_3=-h(xs^2+s x^2c^3)/6$.
+
+Since $M>U$, the two tangent maximizers have a whole angular leg and a meridian leg, in either order. The scaled corner of any candidate of comparable length stays bounded. Any sequence of corners approaching the tangent maximum must therefore approach one of these two maximizers. Near each maximizer, the implicit function theorem for the two right-join equations leaves a smooth curve of scaled corners. The free coordinate is the component perpendicular to the angular great circle of the endpoints. The derivative of the angular-law equation in the in-plane angular corner coordinate is nonzero because $k>0$. The meridional equation is independent because the two metrics have distinct meridional-to-angular ratios and $a+d>0$. Reflection across the section makes the length even in the free coordinate. At zero scale its length has a strictly negative second derivative there, since the length is increasing as the angular leg approaches $U$ and the angular leg has a strict quadratic maximum at $U$. Thus each local maximum stays in the section for small positive scale.
+
+Consider the branch with final angular leg in the tangent limit. Use longitude zero for the left endpoint. Write the latitude of the corner as the final latitude plus $v\epsilon^3$ and its longitude as $w\epsilon^3$, to cubic order. The actual and normal latitude Christoffel symbols in the angular direction are $R\lambda/h+O(\lambda^3)$ and $\lambda+O(\lambda^3)$, respectively. The cubic corner corrections satisfy
+$$
+h^2(a+d)\left(-v-\frac{R}{h}\frac{dk^2}{2}\right)-R^2kw=0,
+\qquad
+(a+d)\left(-v-\frac{dk^2}{2}\right)-kw=0 .
+$$
+These follow by taking the two inner products of geodesic logarithms at the corner to order $\epsilon^4$. In particular $v=-Rdk^2/[2(h+R)]$ and $w=-h(a+d)dk/[2(h+R)]$. The first leg's cubic contribution is $m_3-hv$. The second contributes $R(\ell_3-w)-hd^2k/2$, using the expansion of the angular radius $h\cos\lambda-1/2$. Reversing the route exchanges the endpoint magnitudes $a$ and $d$. The cubic coefficient on branch $t\in\{a,d\}$ is therefore
+$$
+J_3(t)=m_3+R\ell_3-\frac{ht^2k}{2}
+       +\frac{hRt k(k+a+d)}{2(h+R)}.
+$$
+
+For the three-leg route the middle leg is an exact waist geodesic, with zero cubic term. For an outer normal angular parameter $z$, the latitude and azimuth are $\arcsin(p\sin z)$ and $\arctan(q\tan z)$ with $p^2+q^2=1$. Expanding the speed in the actual metric gives the cubic length coefficient $p^2q^2(2R^2-Rh-h^2)/(6\sqrt{h^2p^2+R^2q^2})$. It is also the cubic coefficient of the intrinsic distance. In local latitude and longitude coordinates the metric has no linear term at the waist. The two paths agree to first order, and the cross term from a cubic change of path with fixed endpoints integrates to zero against the constant leading velocity. Summing the outer contributions gives
+$$
+T_3=\frac{x^2s^2(2R^2-Rh-h^2)}6
+\left(\frac1{\sqrt{h^2x^2+R^2s^2}}+
+\frac{c^3}{\sqrt{h^2s^2+R^2x^2}}\right).
+$$
+
+At $b=b_*$ the replay encloses $J_3(a)-T_3$ in $(-0.179629,-0.179627)$ and $J_3(d)-T_3$ in $(-0.045054,-0.045053)$. Both branches are shorter than the three-leg route, and the $d$ branch has the larger length. Reflection of latitude and signed longitude under $\epsilon\mapsto-\epsilon$ makes the scaled lengths even analytic functions. The length gap divided by $\epsilon$ has leading derivative $R(b_*/k-1)<0$ in $b$. The implicit function theorem now gives the displayed threshold with $\nu=(T_3-J_3(d))/[R(1-b_*/k)]$. An interior angular setting with smaller tangent length stays below the three-leg sum. Together with the smooth local maximum, this gives the stated bracketing and the exact match at the threshold. At a large RH zero the same result applies after Cayley calibration, since the positive scale still satisfies $\epsilon^2\sim1/[4(1+b_*^2+c_*^2)\gamma^2]$.
+
+### The next Cayley term in the normal transport readout {#ou-body-intrinsic-waist-cayley-correction}
+
+`ARGUED` For the angular-middle equal-time designs above, the maximum normal-sphere transverse readout at the Cayley overlap of a large positive RH ordinate satisfies
+$$
+\chi_{\max}(\gamma)=C_*\gamma^{-2}-B_*\gamma^{-4}+O(\gamma^{-6}),
+\qquad
+0.00291316702<B_*<0.00291316703 .
+$$
+The leading coefficient $C_*$ agrees with the curvature-calibrated leading coefficient. Here the measured transport is the exact spherical transport of the vertex normals. The vertices and travel times still arise from the intrinsic body geodesics. [Spherical transverse analyzer](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+Set $S=1+b_*^2+c_*^2$ and $P=1+b_*^4+c_*^4$. At $c_*,s_*$ the finite-scale length cap gives $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and the clock is
+$$
+-\log(\cos\epsilon\cos(b\epsilon)\cos(c_*\epsilon))
+=\tfrac12 S\epsilon^2+(P/12-b_*\nu)\epsilon^4+O(\epsilon^6).
+$$
+The Cayley overlap gives clock $\gamma^{-2}/8-\gamma^{-4}/64+O(\gamma^{-6})$. The determinant of the four normals has absolute value $\sin\epsilon\sin(b\epsilon)\sin(c_*\epsilon)$, and the angular endpoint separation has sine $1/\sqrt{4\gamma^2+1}$. Dividing that determinant by twice this sine and substituting the clock gives
+$$
+C_*=\frac{b_*c_*}{8S^{3/2}},\qquad
+B_*=C_*\left(\frac5{48}+\frac{P}{16S^2}
+          +\frac{\nu(S-3b_*^2)}{4b_*S^2}\right).
+$$
+The last term accounts for the intrinsic equal-time constraint. Its contribution to $B_*$ lies in $(0.00026691279,0.00026691281)$ by the same interval replay.
+
+To see why reoptimizing the shape leaves these two coefficients intact, normalize the three normal angles by their Euclidean norm. These ratios and the angular orientation belong to a compact set, allowing vanishing leg ratios at its boundary. The exact product clock sends the norm to zero uniformly, and the normalized readout converges uniformly to the leading coefficient. Any sequence of intrinsic matches with nonzero limiting coefficients has a tangent match after passing to a subsequence. Indeed the scaled corner stays bounded and the exact right-join and length equations reduce to their tangent equations. Thus the unique limiting optimum forces every maximizing sequence to approach $(c_*,s_*,b_*)$. Nearby, the same implicit functions give a smooth finite length cap at fixed $\gamma^{-2}$, with the same longer branch. The exact readout increases in $b$ up to the cap by continuity of its strict leading derivative. On the cap the scaled readout is a smooth perturbation of $F(c,s)$ with parameter $\gamma^{-2}$. Its critical point moves by $O(\gamma^{-2})$ by the invertible Hessian of $F$, and strict concavity persists locally. Because the first derivatives of $F$ vanish at $(c_*,s_*)$, this displacement changes the scaled readout only by $O(\gamma^{-4})$.
+
+The one-join normal transport readout vanishes exactly. With additive error bounded by $\eta$ on each of two readings, deterministic separation therefore holds exactly when $\eta<\chi_{\max}(\gamma)/2$ for the maximizing pair. At equality the readings can coincide at their midpoint.
+
+### Actual and normal transport separate at the next order {#ou-body-intrinsic-waist-actual-quartic}
+
+`ARGUED` Use the exact finite-scale equal-time pair at the fixed tilt $c_*,s_*$ and the Cayley overlap of a large positive RH ordinate. At the waist vertex $B$, register the unit analyzer along the inverse-curvature axis of the limiting endpoint displacement. In the meridian and two angular coordinates this axis is
+$$
+u=\frac{(-x-c_*s_*,\ b_*,\ c_*x-s_*)}{\sqrt{1+b_*^2+c_*^2}},\qquad x=\sqrt{1-s_*^2}.
+$$
+Carry that axis and the oriented transverse frame from $B$ to $A$ along the intrinsic edge. Compare the two transported frames after returning along the same direct geodesic from $D$ to $A$. Their absolute antisymmetric readout difference satisfies
+$$
+\Delta_{\mathrm{body}}(\gamma)=C_*\gamma^{-2}-B_{\mathrm{body}}\gamma^{-4}+O(\gamma^{-6}),
+\qquad 0.0013631012<B_{\mathrm{body}}<0.0013631017 .
+$$
+In this registration the one-join loop itself has a nonzero quartic readout with signed coefficient in $(0.0026087133,0.0026087136)$. The corresponding normal loop has zero transverse readout. The leading separation agrees in the two instruments, and at order $\gamma^{-4}$ the normal instrument has a larger loss by a coefficient in $(0.0015500653,0.0015500660)$.
+
+For the calculation, represent an actual tangent by its meridian coordinate $m$ and its angular vector $v$ in the unit-sphere tangent at the registered angular direction $n$. Both components use physical orthonormal lengths. For an edge with angular endpoints $n_0,n_1$, the angular great circle gives a totally geodesic meridian section. The perpendicular angular direction is parallel along that section. Its two in-plane frame vectors have connection rotation angle $\phi=\int\sin\lambda\,dr$, where $r$ is signed angular arclength along the unit great circle. Let $p_0,p_1$ be the initial and final angular headings, consistently oriented with $r$, and $H$ be the ordinary spherical short-arc transfer. The actual edge sends
+$$
+(m,v)\longmapsto
+\bigl(m\cos\phi-(v\cdot p_0)\sin\phi,\
+      Hv+p_1[m\sin\phi+(v\cdot p_0)(\cos\phi-1)]\bigr).
+$$
+For example, with $\xi=n_0\times n_1$ the spherical transfer is $Hv=v+\xi\times v+\xi\times(\xi\times v)/(1+n_0\cdot n_1)$. These expressions identify all transfers in a common ambient angular space.
+
+Write the endpoint latitudes as $\lambda_i=\epsilon l_i+\epsilon^3 j_i+O(\epsilon^5)$ and signed angular displacement as $k\epsilon+k_3\epsilon^3+O(\epsilon^5)$. Put $\bar l=(l_0+l_1)/2$ and $\bar j=(j_0+j_1)/2$. The coefficient of $\epsilon^2$ in $\phi$ is $k\bar l$ and the coefficient of $\epsilon^4$ is
+$$
+k\bar j+k_3\bar l+\frac{R}{12h}k^3\bar l
+  +\frac{h}{6R}k(l_1-l_0)^2\bar l
+  -\frac{k}{24}(l_0^3+l_0^2l_1+l_0l_1^2+l_1^3).
+$$
+To obtain it, parameterize the short geodesic affinely on $[0,1]$ with leading latitude $l(t)=l_0+(l_1-l_0)t$ and leading angular velocity $k$. The cubic corrections with zero endpoint values have second derivatives $-Rk^2l(t)/h$ in latitude and $2hk(l_1-l_0)l(t)/R$ in angular arclength, by the geodesic equation. Integrating $\sin\lambda\,dr$ gives the formula. It includes the edge from $A$ to the one-join corner, whose angular displacement starts at cubic order.
+
+The replay inserts the cubic endpoint and corner expansions, including $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and composes the edge transfers through degree four. It reads the antisymmetric part in the registered waist frame and substitutes the Cayley clock expansion. Simultaneous reversal of latitude and both angular coordinates fixes the waist vertex and acts there as minus the identity. It conjugates the loops at opposite signs of $\epsilon$, so the registered matrices are even in $\epsilon$. This gives the stated remainder after clock substitution. Run `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` from the repository root to reproduce the interval bounds.
+
+### Sharp loss under a common analyzer axis error {#ou-body-intrinsic-waist-analyzer-cone}
+
+`ARGUED` On the same intrinsic equal-time pair, let $V(\gamma)$ be the antisymmetric rotation vector of the difference between the one-join and two-join loops in the waist frame. The calibrated signed gap is $u\cdot V(\gamma)>0$ for sufficiently large $\gamma$. Suppose both route readings use one common unit axis within an angle $\alpha\in[0,\pi/2]$ of $u$. The smallest possible absolute gap is exactly
+$$
+\max\bigl(0,(u\cdot V)\cos\alpha-\|V-(u\cdot V)u\|\sin\alpha\bigr).
+$$
+Indeed the adverse transverse component of the axis points opposite the transverse part of $V$. As the tilt varies from zero to $\alpha$, the signed gap varies continuously from $u\cdot V$ down to the displayed value before truncation. With additive error at most $\eta$ on each report, certain separation holds exactly when twice $\eta$ is smaller than this gap.
+
+Write $a=x$, $d=c_*s_*$, $A=s_*$, $D=c_*x$, and $S=1+b_*^2+c_*^2$. In the meridian and two angular waist directions the vector term is
+$$
+V(\gamma)=\gamma^{-2}W+O(\gamma^{-4}),\qquad
+W=-\frac{(b_*(D+A),\ aA+2dA-dD,\ 2b_*d)}{8S}.
+$$
+For the two-join loop the leading oriented area is half the sum of the crosses of the consecutive vertex positions $C,D$ and $D,A$, taking $B$ as origin. For the one-join loop the tangent corner is $(-hd,0,RA)$, and its triangle area is half the cross of the corner and endpoint displacements from $A$. Applying the waist curvature operator and the scale $\epsilon^2\sim\gamma^{-2}/(4S)$ to their difference gives $W$. Its projection onto $u$ is $C_*$, and the interval replay gives
+$$
+0.05718985109<P_\perp<0.05718985112,\qquad
+P_\perp=\|W-C_*u\| .
+$$
+
+At the critical calibration scale $\alpha=\kappa\gamma^{-2}$ with fixed $\kappa\ge0$, the guaranteed gap is
+$$
+C_*\gamma^{-2}-(B_{\mathrm{body}}+\kappa P_\perp)\gamma^{-4}+O(\gamma^{-6}).
+$$
+Relative to the ideal normal readout, the actual readout retains its fourth-order advantage exactly when $\kappa<(B_*-B_{\mathrm{body}})/P_\perp$ at this order. The crossover is in $(0.02710385,0.02710387)$. This quantifies the resolution lost when the common linear readout axis is perturbed.
+
+The [obstruction to tilted joins away from the waist](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction) also applies to families approaching the tip.
+
+### The middle leg lies exactly on the waist {#ou-body-intrinsic-waist-middle-rigid}
+
+`ARGUED` For a shrinking tilted family satisfying the two pairs of right joins above, both vertices of its angular middle leg have latitude zero at every sufficiently small scale. Here both leading outer legs have nonzero meridional components, and the middle angular length is nonzero at leading order. Full normal orthogonality then gives nonzero leading angular components for both outer legs as well.
+
+Write the middle endpoint latitudes as $\lambda_B,\lambda_C$, their difference as $\Delta=\lambda_C-\lambda_B$, and their angular separation as $\beta$. The previous obstruction gives $\lambda_B,\lambda_C\to0$. The leading angular direction of the middle leg gives $\Delta=o(\beta)$. In each of the two metrics, the angular projection of the short geodesic follows the same angular great circle by reflection symmetry and conservation of angular momentum. Let $t$ run from zero to one along this circle at constant angular coordinate speed. The geodesic latitude graph satisfies
+$$
+\lambda_{tt}=\beta^2\frac{r_i r_i'}{a_i^2}
+               +2\frac{r_i'}{r_i}\lambda_t^2.
+$$
+Put $L=|\lambda_B|+|\lambda_C|$ and $d_1=R/h$, $d_2=1$, which are the negatives of the derivatives at zero of $r_i r_i'/a_i^2$. The two endpoint derivatives of the graph obey
+$$
+\begin{aligned}
+P_i^B&=\Delta+\beta^2d_i(\lambda_B/2+\Delta/6)+o(\beta^2L),\\
+P_i^C&=\Delta-\beta^2d_i(\lambda_B/2+\Delta/3)+o(\beta^2L).
+\end{aligned}
+$$
+For the remainder, the graph boundary problem depends analytically on $\beta^2,\lambda_B,\lambda_C$ near zero by shooting, since at zero the derivative of terminal latitude with respect to initial slope is one. It is odd under simultaneous reversal of both endpoint latitudes. At $\beta=0$ integration gives $\lambda_t$ proportional to $r_i(\lambda)^2$, and $r_i'/r_i=O(L)$ along this solution, giving $\Delta+O(L\Delta^2)$ at both endpoints. The linearization in the endpoint latitudes solves $\lambda_{tt}+\beta^2d_i\lambda=0$. Its endpoint derivatives give the displayed coefficients with remainder $O(\beta^4L)$. The nonlinear terms that also vanish at $\beta=0$ are $O(\beta^2 L^3)$ by oddness and analyticity. These bounds give the stated remainders even when the endpoint latitudes are much smaller than the angular scale.
+
+At each join, divide the actual and normal geodesic inner products by their angular speed products and their respective squared angular radii. The common angular cosine cancels. The two remaining equations are $K_B P_1^B=P_2^B$ and $K_C P_1^C=P_2^C$. Each $K_j$ is the ratio of the squared meridional-to-angular metric factors times the ratio of the actual and normal outer latitude slopes per unit angular displacement at that join. The outer slopes have the same nonzero first-order ratio in the latitude and angular coordinates, so both $K_j$ tend to $h^2/R^2$. The reversal of the middle direction at $C$ contributes the same sign to both metrics.
+
+If $L>0$ along a sequence of shrinking routes, the first equality and $K_B-1>0$ give $\Delta=O(\beta^2L)$. Divide the two equalities by $K_B-1$ and $K_C-1$ respectively, and subtract to remove $\Delta$. Both coefficients $(K_jd_1-1)/(K_j-1)$ tend to $(h/R+1)^{-1}>0$. The result forces $\lambda_B=o(L)$ and hence $\lambda_C=o(L)$, a contradiction. This proves exact waist registration of the middle leg. There the two normal outer residuals in the complement of the middle plane recover the tilted construction above.
+
+### The sharp leading value at each regular latitude {#ou-body-intrinsic-regular-latitude-optimum}
+
+`ARGUED` At a fixed nonzero regular latitude $\lambda_0$, the pure-leg upper bound above is sharp. Take a meridional middle leg and positive transverse angular lengths $X,Y$. In actual normal coordinates the Gauss differential squared at the base point has diagonal $(h^{-2},R_{\mathrm{eff}}^{-2},R_{\mathrm{eff}}^{-2})$. These scales are distinct throughout the regular band. The five-constraint construction for two actual and two normal right joins therefore has the same invertible Jacobian blocks as at the waist, with this local angular scale. It supplies the exact three-leg route with prescribed leading pure legs and full normal overlap product. The one-join corner construction also uses only the two different scales and the nonzero leading meridian displacement. Thus every strict tangent bracket for $M<(\sqrt X-\sqrt Y)^2$ lifts at this latitude.
+
+For $e=R_{\mathrm{eff}}/h$, let $s_e$ be the unique root in $(0,1)$ of
+$$
+1-2s+(s-2)s^4+e^2(1+s)(1-s)^4=0.
+$$
+Differentiating the pure-leg coefficient on the limiting length cap gives this polynomial as its derivative sign. As in the waist meridian case, its derivative is strictly negative, and its values at zero and one have opposite signs. The sharp leading value is the coefficient at $s=s_e$ and $m=(1-s_e)^2$, approached by strict designs. It decreases strictly as $|\lambda_0|$ increases because the coefficient increases strictly with $e$ and $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ decreases. The limit as nonzero latitudes tend to zero is the meridian-middle waist value in $(0.00209484,0.00209486)$. At zero latitude the tilted branch is feasible and gives the larger value in $(0.02032509493820270,0.02032509493820285)$. These are limits of families approaching regular points.

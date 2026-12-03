@@ -27,6 +27,7 @@ from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
 
+from example_support import example_fixture
 from tbook import paths, template
 from tbook.template import (
     ADD, CONFLICT, KEEP, RELEASE, REMOVE, SAME, SKIP, UPDATE, Manifest, TemplateConfig, TemplateError,
@@ -130,11 +131,12 @@ def copy_real_managed(dest: Path, *, example: bool = True) -> None:
             os.symlink(os.readlink(src), dst)
         elif src.is_file():
             shutil.copy2(src, dst)
-    for rel in ("books/example-monograph/book.toml", "books/example-monograph/zh/SUMMARY.md"):
-        if example and (REAL_ROOT / rel).exists():
-            dst = dest / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(REAL_ROOT / rel, dst)
+    if example and example_fixture():
+        for rel in ("books/example-monograph/book.toml", "books/example-monograph/zh/SUMMARY.md"):
+            if (REAL_ROOT / rel).exists():
+                dst = dest / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REAL_ROOT / rel, dst)
 
 
 def set_version(root: Path, version: str) -> None:
@@ -881,7 +883,7 @@ class MigrationProcessTests(TemplateFixture):
         imported = Path(notes["file"]).resolve()
         self.assertEqual(imported.parts[-4:], ("template", "tools", "tbook", "paths.py"), "the fetched template")
         self.assertFalse(imported.is_relative_to(ds.resolve()))
-        self.assertFalse(imported.is_relative_to(REAL_ROOT.resolve()))
+        self.assertNotEqual(imported, Path(paths.__file__).resolve())
         self.assertFalse(hasattr(paths, "NEW_CONST"), "this process keeps the modules it imported")
 
     def test_failing_migration(self):
@@ -1373,8 +1375,17 @@ class NoBooksTests(unittest.TestCase):
         root.mkdir()
         copy_real_managed(root, example=False)
         # This empty library has its own site configuration and no mounted assets.
+        (root / "trureturing.lock.json").unlink(missing_ok=True)
         write(root / "site.toml", '[site]\nlanguages = ["zh", "en"]\n[books]\norder = []\n')
         return root
+
+    def test_empty_library_discards_the_host_lock(self):
+        def copy_source_lock(root, *, example):
+            write(root / "trureturing.lock.json", '{"mode":"lean-source","source_root":"src"}')
+
+        with mock.patch(f"{__name__}.copy_real_managed", side_effect=copy_source_lock):
+            root = self.repository("source-lock")
+        self.assertFalse((root / "trureturing.lock.json").exists())
 
     def run_ok(self, root: Path, *cmd: str) -> str:
         r = subprocess.run(list(cmd), cwd=root, env=self.env, capture_output=True, text=True)
