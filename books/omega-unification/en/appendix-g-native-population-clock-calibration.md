@@ -343,11 +343,42 @@ $$
 
 For each exposure divide $[0,\ell]$ into $2048$ equal intervals. On each $[a,b]$, the monotonicity of $D$ on $[0,h]$ encloses $d_j=D(js)$ between the lower endpoint bound at $ja$ and the upper one at $jb$ for $j=1,2,3$. Set $k=(d_1/2)^3$. Sum the interval evaluations of $(15d_1-6d_2+d_3)/32-k$ and $(4d_1-d_2)d_1/16-k$, dividing each sum by $12\cdot2048$. These rectangles include the integration error. Rounding logarithms outwards to 35 significant digits suffices with rational endpoint arithmetic. With exact templates, absolute error $\eta$ in each mixture probability gives errors below $1080\eta$ and $5500\eta$ in the full-sharing and pair-sharing fractions for $\eta>0$. Finite-sample uncertainty enters through $\eta$. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+## Gates and horizontal lifts in a four-tick reunion
+
+<a id="mirror-arc-native-gate-right-turn-clock-reunion"></a>
+
+**Can native bilateral gates make one and two right-angle turns reunite with equal clocks after four ticks?** `MODEL` Use the [§38.18 gates](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) whose two sides use the same trigram rotor $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$. Their action is $q\mapsto u_\sigma q\bar u_\sigma$. Start at $q_0=-k$ on the sphere of unit imaginary quaternions. Take $A=(1+i+j+k)/2$ and $B=(1-i+j+k)/2$. Run the four-tick words $AABB$ and $ABBA$ in a moving frame. If $P$ is the accumulated frame and $G=A$ or $B$ is next, update the frame by $P\gets PG$. The laboratory rotor is $PGP^{-1}$ evaluated before the update and acts on the current state by the usual left conjugation.
+
+`ARGUED` Every laboratory rotor is again a native trigram, with the same sign triple on both sides. Multiplication gives the following gates and states.
+
+| Moving-frame word | Laboratory trigrams in time order | Spherical states including departure |
+| --- | --- | --- |
+| $AABB$ | $(+++),(+++),(++-),(++-)$ | $-k,-i,-j,-i,k$ |
+| $ABBA$ | $(+++),(+-+),(+-+),(+--)$ | $-k,-i,-k,j,k$ |
+
+To test the arcs between ticks, assign duration $D$ to each tick and interpolate each trigram at constant generator rate along its principal one-parameter subgroup of unit quaternions. The generators are $i+j+k$ and $-i+j+k$ multiplied by $\pi/(3\sqrt3 D)$. At $q_0$ their commutators give tangent vectors proportional by the same factor to $-2i+2j$ and $-2i-2j$. They are perpendicular and have equal length. At each junction the current $P$ conjugates both initial tangents, so changing letters makes an exact right-angle turn and repeating a letter gives smooth continuation. Both routes have spherical speed $v=2\sqrt2\pi/(3\sqrt3 D)$. With spacetime metric $-dt^2+d\ell^2$ and $D$ chosen so that $v<1$, both clocks accumulate $4D\sqrt{1-v^2}$.
+
+The final frames are $A^2B^2=-j$ and $AB^2A=-i$. Both send $-k$ to $k$. Carry an oriented tangent marker $i$ by the differential of each gate and it arrives as $-i$ on the first route and $i$ on the second. This supplies explicit endpoint, clock and frame readings. The interpolation and metric are additional choices in the experiment, and the four gate addresses on each route are prescribed.
+
+<a id="mirror-arc-four-native-ticks-horizontal-hopf-phase"></a>
+
+**What round Hopf-transport difference remains when the two four-tick native routes reunite?** `MODEL` In the [one-turn and two-turn native-gate experiment](#mirror-arc-native-gate-right-turn-clock-reunion), the spherical state moves from $q_0=-k$ to $k$. Use the Hopf projection $\pi(P)=Pq_0P^{-1}$ with right fibre group $\exp(q_0 u)$ over the round sphere. Orient the fibre by increasing $u$ and use the round connection $\mathcal A=\langle\operatorname{Im}(P^{-1}dP),q_0\rangle$. Both lifts begin at $P(0)=1$. The comparison concerns horizontal lifts of the spherical state routes in this principal bundle.
+
+`ARGUED` Each tick has duration $D$. The two moving-frame generators are $(i+j+k)\pi/(3\sqrt3D)$ and $(-i+j+k)\pi/(3\sqrt3D)$. Their components along $q_0$ both equal $-\pi/(3\sqrt3D)$, so both four-tick connection integrals equal $-4\pi/(3\sqrt3)$. Right multiplication of $P(t)$ by $\exp(-q_0\int_0^t\mathcal A)$ gives the horizontal lift $\widehat P(t)$ with the same starting point. The original lifts end at $P_1=-j$ and $P_2=-i$. The common horizontal correction belongs to the same abelian fibre group, and $P_2^{-1}P_1=-k=q_0$, giving
+
+$$
+\widehat P_2(4D)^{-1}\widehat P_1(4D)=q_0=\exp(q_0\pi/2).
+$$
+
+With this orientation the first horizontal endpoint is a quarter-turn ahead of the second. Subtraction of the two raw connection integrals alone would omit the fibre displacement between the final frames.
+
+One can also carry tangent arrows on the unit sphere. If $\widehat P^{-1}\dot{\widehat P}$ is perpendicular to $q_0$, the spatial angular velocity $2\widehat P(\widehat P^{-1}\dot{\widehat P})\widehat P^{-1}$ is perpendicular to the current point $q$. Its cross product with a carried tangent arrow is normal to the sphere, so the arrow has zero spherical covariant derivative. The horizontal lift therefore gives round-sphere parallel transport. Conjugation by the fibre element $\exp(q_0\pi/2)$ rotates every initial tangent through $\pi$. The same oriented arrow transported on the two routes points in opposite directions at reunion. This gives exact clock, spherical direction and phase-referenced fibre readings on one pair of routes.
+
 ## Conditions, execution and suffixes of four-tick reunions {#four-turn-gates}
 
 <a id="four-turn-gates-all-diagonal-trigram-right-turn-reunions"></a>
 
-**Which trigrams allow four-tick right-angle reunion anywhere on the continuous sphere of starting states?** `MODEL` In the [experiment with the same trigram on both sides](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-gate-right-turn-clock-reunion), choose an ordered pair $A=u_\sigma,B=u_\tau$ from the eight trigrams. Compare $AABB$ with $ABBA$ in the moving frame. Allow any unit imaginary quaternion $q$ as the initial state, and let $h$ count the sign positions where the trigrams differ. The routes reach the same spherical endpoint with genuine right-angle changes of direction at nonzero speed exactly when $h=1$ and $q$ is one of the two starting states identified below.
+**Which trigrams allow four-tick right-angle reunion anywhere on the continuous sphere of starting states?** `MODEL` In the [experiment with the same trigram on both sides](#mirror-arc-native-gate-right-turn-clock-reunion), choose an ordered pair $A=u_\sigma,B=u_\tau$ from the eight trigrams. Compare $AABB$ with $ABBA$ in the moving frame. Allow any unit imaginary quaternion $q$ as the initial state, and let $h$ count the sign positions where the trigrams differ. The routes reach the same spherical endpoint with genuine right-angle changes of direction at nonzero speed exactly when $h=1$ and $q$ is one of the two starting states identified below.
 
 `ARGUED` Put $P=A^2B^2$ and $Q=AB^2A$. The endpoints coincide precisely when the relative rotor $C=Q^{-1}P$ commutes with $q$. For $h=0$ or $3$ the two generator axes coincide or are opposite, giving collinear nonzero tangents at every regular start. For $h=1$ and $2$ the 24 proper rotations of the cube reduce the ordered pairs to the respective representatives below. Each class has $8\cdot3=24$ pairs. A proper rotation fixing two nonparallel vectors is the identity, so each class forms a single orbit. In the table $A$ has signs $(+++)$ throughout, and the tangents omit a common positive speed factor.
 
@@ -376,7 +407,7 @@ From the repository root, run `python3 books/omega-unification/replay/native-fou
 
 <a id="four-turn-gates-native-four-tick-fractran-address-trace"></a>
 
-**Can one integer FRACTRAN program actually emit both four-tick reunion routes?** `MODEL` For the [native four-tick routes](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-gate-right-turn-clock-reunion), encode equal left and right trigrams with the six §38.18 primes $2,3,5,7,11,13$. A positive sign sets the corresponding bit, and the product of all six primes is $M=30030$. The four laboratory trigrams $(+++),(++-),(+-+),(+--)$ have bilateral addresses $30030,462,910,14$ respectively. Run an ordinary ordered FRACTRAN program using the first fraction from the left whose product with the current integer is integral. At each successful transition, decode $\gcd(n,M)$ from the pre-transition integer $n$ and apply the corresponding bilateral gate to the spherical register.
+**Can one integer FRACTRAN program actually emit both four-tick reunion routes?** `MODEL` For the [native four-tick routes](#mirror-arc-native-gate-right-turn-clock-reunion), encode equal left and right trigrams with the six §38.18 primes $2,3,5,7,11,13$. A positive sign sets the corresponding bit, and the product of all six primes is $M=30030$. The four laboratory trigrams $(+++),(++-),(+-+),(+--)$ have bilateral addresses $30030,462,910,14$ respectively. Run an ordinary ordered FRACTRAN program using the first fraction from the left whose product with the current integer is integral. At each successful transition, decode $\gcd(n,M)$ from the pre-transition integer $n$ and apply the corresponding bilateral gate to the spherical register.
 
 $$
 \left(\frac{19}{17},\ \frac{23}{1235},\ \frac{29}{23},\ \frac{47}{13398},\
@@ -398,7 +429,7 @@ For uniqueness, write each active integer as $p_j a_j$, where $a_j\mid M$ is its
 
 <a id="four-turn-gates-native-suffix-traces-compose"></a>
 
-**How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?** `MODEL` Use the final operators $P=T(-j,-j)$ and $Q=T(-i,-i)$ of the [four-tick reunion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-gate-right-turn-clock-reunion), where $T(l,r)x=lx\bar r$. At the single prepared start $-k$, both routes end at $k$. Appending the same laboratory gate $S$ preserves that endpoint equality. A calibrated operator reading uses four preparations. Feed in $1,i,j,k$, measure each output's signed component along the corresponding input axis and sum the four results. This gives the four-dimensional real trace of $SP$ or $SQ$.
+**How can two routes with the same endpoint and clock but different final frames be compared after attaching the same gate?** `MODEL` Use the final operators $P=T(-j,-j)$ and $Q=T(-i,-i)$ of the [four-tick reunion](#mirror-arc-native-gate-right-turn-clock-reunion), where $T(l,r)x=lx\bar r$. At the single prepared start $-k$, both routes end at $k$. Appending the same laboratory gate $S$ preserves that endpoint equality. A calibrated operator reading uses four preparations. Feed in $1,i,j,k$, measure each output's signed component along the corresponding input axis and sum the four results. This gives the four-dimensional real trace of $SP$ or $SQ$.
 
 `ARGUED` Quaternion multiplication gives $\operatorname{tr} T(l,r)=4\operatorname{Re}(l)\operatorname{Re}(r)$. Both original traces vanish. After $S=T(u_\sigma,u_\tau)$ the two traces are $\sigma_j\tau_j$ and $\sigma_i\tau_i$, with subscripts indicating the corresponding imaginary-coordinate signs. Among the 64 suffix gates, 32 give equal readings and 16 each give trace differences $+2$ and $-2$. For example, left signs $(+++)$ and right signs $(-++)$ give traces $+1,-1$ respectively. The original equality of conjugacy-class readings can thus be distinguished in a continuation experiment.
 
@@ -415,7 +446,7 @@ These readings give a finite calibrated test of interchangeability under all lat
 
 <a id="four-turn-gates-native-reunion-sign-tag-visibility"></a>
 
-**Why can two coherent native arcs show no fringe after their detection records are pooled?** `MODEL` In the [four-tick Hopf reunion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-four-native-ticks-horizontal-hopf-phase), put $C=P_2^{-1}P_1=-k$. Each preparation fixes a spherical starting point $q_0=\sigma C$ with $\sigma=\pm1$. Within a preparation recombine the two routes coherently at equal amplitude and scan a calibrated phase $u$ at one output port. Orient each fibre by $\exp(q_0 v)$ and calibrate the scan origin and sign between preparations. The routes receive the same dynamical phase. Different starting points are used in separate runs, with detection probabilities pooled after readout.
+**Why can two coherent native arcs show no fringe after their detection records are pooled?** `MODEL` In the [four-tick Hopf reunion](#mirror-arc-four-native-ticks-horizontal-hopf-phase), put $C=P_2^{-1}P_1=-k$. Each preparation fixes a spherical starting point $q_0=\sigma C$ with $\sigma=\pm1$. Within a preparation recombine the two routes coherently at equal amplitude and scan a calibrated phase $u$ at one output port. Orient each fibre by $\exp(q_0 v)$ and calibrate the scan origin and sign between preparations. The routes receive the same dynamical phase. Different starting points are used in separate runs, with detection probabilities pooled after readout.
 
 `ARGUED` Both words take two $A$ ticks and two $B$ ticks. Their raw-lift connection integrals thus agree for either start. Since $C=\exp(q_0\sigma\pi/2)$, the relative horizontal phase in preparation $\sigma$ is $\sigma\pi/2$. Equal-amplitude recombination gives
 
