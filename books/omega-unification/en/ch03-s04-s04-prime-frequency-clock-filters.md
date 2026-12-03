@@ -726,18 +726,19 @@ $$
 $$
 For instance, at $t=\log m$ one has $2\cosh(t/2)=(m+1)/\sqrt m$ and $A(t\pm\eta)=e^{\mp\eta/2}/[\sqrt m(1-m^{-2}e^{\mp2\eta})]$. The enclosures follow by bounding the exponentials at $1/40$ and $1/10$ with their degree-12 Taylor sums and geometric remainder bounds, and using $\log2=2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)$. The measured orthogonal difference has the sign of $S(t)$ because $2K/Z>0$. A sign comparison already distinguishes the control at $6$ from both prime powers at these calibrated delays. Resolving their ratio $\sqrt2$ uses the background subtraction.
 
-`ARGUED` How much delay error preserves the three raw signs? Allow the three clock settings to have separate additive errors $|\Delta_m|\le d$. Write $S_m(v)=S(\log m+v)$ and keep the same $\eta=1/20$. The sharp radius $d_*$ for the sign pattern $(-,+,-)$ is the first positive root of $S_8(d_*)=0$, with
-$$
-0.02089<d_*<0.02090 .
-$$
-All allowed settings have those signs for $d<d_*$. At $d=d_*$ the eighth window can give zero.
+`ARGUED` How much delay error preserves the three raw signs of the triangular windows? Allow separate additive errors $|\Delta_m|\le d$ for $m=4,6,8$, write $S_m(v)=S(\log m+v)$, and keep $\eta=1/20$. The sharp threshold $d_*$ is the first positive zero of $S_8$, with $0.02089<d_*<0.02090$. Every allowed setting preserves the sign pattern $(-,+,-)$ for $d<d_*$. At $d=d_*$, the delay $\log 8+d_*$ gives a zero reading. Within this tolerance, the background-subtracted ratio is exactly $\sqrt2$ if and only if $|\Delta_4|=|\Delta_8|$, which allows equal offsets or offsets of the same magnitude and opposite signs.
 
-To verify the threshold, $B(t)$ is strictly increasing for $t>\eta$. Its pole term increases, while the integral subtracted from it decreases because $A$ decreases. For $m=4,8$ the prime subtraction depends only on $|v|$ for $|v|\le0.02090$. Thus $S_m(-v)\le S_m(v)$ for $v\ge0$, and $S_m(v)$ increases strictly on the positive side of this interval. The control at $6$ increases throughout the interval. The endpoint bounds are
-$$
-S_4(0.02090)<-0.102,\quad S_6(-0.02090)>0.120,\quad
-S_8(0.02089)<-0.000021,\quad S_8(0.02090)>0.000012 .
-$$
-Split each half of the tent into $32$ equal cells. A cell $[l,r]$ has mass $(r-l)g((l+r)/2)$. Enclose the two integrals using endpoint values of $\cosh(x/2)$ and $A(\log m+v+x)$. After taking out $\sqrt m$ and $m^{-2}$, the exponential arguments have magnitude below $0.15$. For $z\ge0$ the Taylor sum through degree ten has remainder at most $z^{11}/[11!(1-z/12)]$. Use reciprocals for negative arguments. The raw signs allow independent offsets, while the exact background-subtracted ratio uses a common offset.
+For $t>\eta$, the pole term increases and the subtracted integral decreases, so $B(t)$ is strictly increasing. For $m=4,8$ the prime-power term subtracted depends only on $|v|$ when $|v|\le0.02090$. Hence $S_m(-v)\le S_m(v)$ for $v\ge0$, and $S_m$ is strictly increasing on the positive half of this interval. The control at $6$ increases throughout. The endpoint bounds are $S_4(0.02090)<-0.102$, $S_6(-0.02090)>0.120$, $S_8(0.02089)<-0.000021$ and $S_8(0.02090)>0.000012$. Split each half of the tent into $32$ equal cells and multiply their exact masses $(r-l)g((l+r)/2)$ by endpoint bounds for $\cosh(x/2)$ and $A(\log m+v+x)$. After taking out $\sqrt m$ and $m^{-2}$, the exponential arguments have magnitude below $0.15$. For $z\ge0$ the Taylor sum through degree ten has remainder at most $z^{11}/[11!(1-z/12)]$. Use reciprocals for negative arguments.
+
+`MODEL / CERT` The equal-time waist readings can also use the zero spectra of $\zeta^2$ and the conjugate product of a primitive cubic character. With one arbitrary prime-channel fault allowed in each fit and prime conductor at most $39\,199$, primes through $31$ suffice to retain a channel with different coefficients in both fits. [Distinguishing spectra with one faulty prime channel](ch03-mixed-prime-power-windows.md#ou-cubic-prime-channel-fault)
+
+**Erasing contrast labels and sweep membership.** `MODEL` First consider four readings on a single sweep. On the reflected equal-time waist routes with outer-leg angle $\pi/8$, align a rank-one window with the one-turn arrival line. The labeled share $\kappa$ is $1$ for one turn and $0$ for two. Use it to program the delay before erasing the contrast labels. Replace the spectral weight above by $H_*(y)=H(y)\operatorname{sinc}^6(y/1600)$, take $T=2^{22}$, and sum the signed ordinates with multiplicity in $S_{*,T}(t)=\sum_{|\gamma|\le T}H_*(\gamma)\cos(t\gamma)$. At $j=0,1,2,3$ read $Y_j=u+vj+G S_{*,T}(t_j)+e_j$ with $t_j=\log4+\eta(1-\kappa)+\delta-\eta/2+(j-3/2)9/160$, a shared offset $|\delta|\le1/200$, gain $G\ge g_{\min}>0$, and $|e_j|\le\varepsilon$. Subtract the endpoint chord from each interior reading and report the two absolute differences in increasing order. The drift $u+vj$ cancels even when fitted separately. [Reflected waist routes](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles) · [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+`ARGUED / CERT` The $\log4$ prime-power term exchanges the two interior readings at $\delta=0$, giving the same noiseless sorted report with a shared gain. In the full formula the background curvature increases across the four delays. After allowing for the cutoff tail, a shared gain puts the first possible common report between $2.58\times10^{-6}g_{\min}$ and $2.62\times10^{-6}g_{\min}$ in raw error per reading. With separate gains there is a common noiseless report at a shared offset in $(1/2000,1/800)$. The determinant of the two sorted vectors changes sign across those endpoints. At a zero the vectors are proportional, and the one-turn gain is $2\%$ to $6\%$ larger at such a match. [Derivation and rational interval check](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369265084)
+
+**Erasing sweep membership at each setting.** `MODEL` Keep the two routes and the calibrated share $\kappa$. Form $W(y)=H(y)\operatorname{sinc}^{16}(y/8192)$ with the $H$ above. Set $T=2^{16}$ and $C_T(x)=\sum_{|\gamma|\le T}W(\gamma)\cos(\gamma\log4)\cos(\gamma x)$, counting both signs with multiplicity. At the six settings $u=(-70,-35,-15,15,35,70)/1000$, ports $p=\pm1$ scan in opposite directions and predict $a_p+b_pu+G_p C_T(pu+\delta+p(2\kappa-1)/500)$. Each fit chooses two affine responses and gains $G_p\ge g_0>0$, shares one origin $|\delta|\le1/250$ between its ports, and may choose any one of the twelve cells as an arbitrary fault once the route and settings are fixed. Keep the setting labels and report an unordered pair at each setting.
+
+`ARGUED / CERT` Set the one-turn and two-turn origins to $1/250$ and $-1/250$, with sweeps $A,B$ for the first route and $C,D$ for the second, each in positive then negative port order. Give them gains $g_0(a,a+2,1,2a+1)$ with $a=1105255429971/10^{12}$. Use the centers of the finite-reading intervals from the explicit formula to compute chords, then use the affine responses to subtract a chord from each of $A-C$, $A-D$, and $A+B-C-D$. Their endpoint settings are $(-70,35)$, $(-35,70)$, and $(-70,70)$, respectively, in thousandths. Pair $A$ with $C$ at $-70,15,35$ and with $D$ at $-35,70$. Pair the remaining ports and use both midpoints as the common report. The error in an honest cell is the difference between its final reported and predicted values. At $-15$ report the readings of the two honest cells $B,C$. The one-turn fit marks $A$ faulty and the two-turn fit marks $D$ faulty. The fits can share a report with absolute error below $2.16\times10^{-10}g_0$ in every honest cell. If the report preserves membership in whole sweeps, a common report requires error greater than $0.005869g_0$. [Finite-reading intervals, common report, and whole-sweep bound](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7381809235)
 
 **An oriented four-overlap readout (`MODEL`, hand calculation).** The same tent can make a coherence edge vanish near a prime power. Keep the classical RH weights above and set $\kappa(u)=S(u)/Z$. On $I=[\log4+27/800,\log4+3/80]$, $S$ increases strictly through a unique zero $d_4$, while $S(d/3)>1/40$ throughout $I$. Use the oriented direct and broken octant transports to calibrate $E=0,\pi/2$. The instrument is assumed to encode this angle in the arm phases and to set the spectral delays independently. The linked clock schedule can also match arrival event and proper time. [Octant transport](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) · [Matching clock schedules](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
 
@@ -865,9 +866,79 @@ since $J(z)=z/\pi+O(z^3)$ near zero. Here the two readouts scale as $t^3$ and $t
 
 `CERT` Fix $\eta=g=K=W=1$, use constant angular speed within each leg and take $t=1/32$, $H=1024$. The $668$ positive ordinates in range yield $0.788<I/(b_2m)<0.790$ and $0.0791<II/(b_2m)<0.0792$ at $p=2$. At $p=3$ the corresponding intervals are $(0.770,0.772)$ and $(0.0786,0.0787)$. These are finite-spectrum values. To reproduce them, take each tabulated ordinate within $3\cdot10^{-9}$ and use $\ell=2\arctan t$, $R_j=4t/(1+t^2)^2$. Integration of the spherical interpolation gives $m=TR_j(1+\sin\ell/\ell)/(4\cos^2(\ell/2))$. For $I$, use $1024$ midpoint panels per leg in $v\in[0,1]$. The quadratic form $R=2w(x-y)$ has operator norm $\sqrt2$, so $|R'|\le2\sqrt2\,\ell$ and $|R''|\le4\sqrt2\,\ell^2$. The midpoint error per cosine mean is therefore at most $\ell^2(8\gamma^2+4\sqrt2\,\gamma)/(24\cdot1024^2)$ before multiplying by the spectral coefficient and the transit fraction $T/W$. [Odlyzko's catalogue and ordinate accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-- <a id="filter-shutter-critical-retention"></a> [How high must the zero catalogue reach to retain a given fraction?](ch03-s04-s09-prime-power-local-recovery.md#prime-window-shutter-critical-retention)
-- <a id="filter-shutter-shared-prime-records"></a> [Can two prime channels tell whether they sampled the same zero?](ch03-s04-s09-prime-power-local-recovery.md#prime-window-shutter-shared-prime-records)
-- <a id="filter-fresnel-prime-tag"></a> [Can a prime-power phase reveal whether the midpoint cut keeps the same zero?](ch03-s04-s09-prime-power-local-recovery.md#prime-window-fresnel-prime-tag)
+<a id="filter-shutter-critical-retention"></a>
+
+**How high must the zero catalogue reach to retain a given fraction?** `ARGUED` Keep the uniform fixed-width shutter covering the entire run. At $p=2,3$, normalize by the respective full-spectrum leading signal $b_pm$. For the display that measures the spectrum first put $z=4gHt$. On bounded intervals of $z$,
+$$
+ \frac{I}{b_pm}=Q(z)+O_{p,\eta,g}(t\log(2/t)),\qquad
+ Q(z)=2\int_0^1 uJ(zu)\,du
+     =J(z)-\frac{2}{\pi z}\left(1-\frac{\sin z}{z}\right),\qquad Q(0)=0 .
+$$
+During the transit, sample the two legs for equal times. The leading delays divided by $4gt$ are $u=f_0(v)$ and $u=1-f_0(v)$, respectively. Under constant angular speed each is already uniform. For the logarithmic clock reset on each leg, $f_0(v)=\sqrt v$, so the two densities are $2u$ and $2(1-u)$. Their equal mixture is again uniform. Weighting by signal amplitude therefore gives the density $2u$ in the integral for both clock laws. Integration by parts gives the closed form. The error follows from the prime-weighted sum above and the uniform $O(t^2)$ error in the within-leg profile. For the display that averages the delay first, the original kernel gives $II/(b_pm)=J(Hm)+O_{p,\eta}(m\log(2/m))$.
+
+Since $Q'(z)=4(1-\sin z/z)/(\pi z^2)>0$ for all $z>0$, $Q$ increases strictly from zero to one. For a target fraction $0<q<1$, the leading critical heights are $Q^{-1}(q)/(4gt)$ and $J^{-1}(q)/m$, respectively, where $m\sim(8Kg/W)t^3$. For $q=1/2,0.9,0.95$, bisecting the closed form on $[0.1,128]$ with $160$-bit ball arithmetic puts $Q^{-1}(q)$ in $(2.63196225,2.63196226)$, $(12.65679038,12.65679039)$ and $(25.42645279,25.42645280)$. The corresponding values of $J^{-1}(q)$ are about $1.69957,5.33148,13.02469$. At finite $t$, the error budget for the measured fraction must include the asymptotic remainder along with catalogue and measurement errors. [Original cutoff kernel and its numerical inverse](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+The two critical readouts have different sensitivity to the height near $z_0=2\pi$. From $Q'(2\pi)=1/\pi^3$ and $J'(z)=2(1-\cos z)/(\pi z^2)$,
+$$
+ Q(z_0+y)-Q(z_0)=y/\pi^3+O(y^2),\qquad
+ J(z_0+y)-J(z_0)=y^3/(12\pi^3)+O(y^4).
+$$
+Suppose the normalized reading interval is centered at the respective critical value and has total error radius $\epsilon$. After inverting $Q$, both endpoints have parameter errors asymptotic to $\pi^3\epsilon$. After inverting $J$, the errors are asymptotic to $(12\pi^3\epsilon)^{1/3}$. These errors refer to the respective scaled heights. Both primes share the calibration after this normalization.
+
+<a id="filter-shutter-shared-prime-records"></a>
+
+**Can two prime channels tell whether they sampled the same zero?** `MODEL` Draw one uniform time from the fixed shutter of width $W$ on each trial. Both prime channels see the same delay $h=gR$, which vanishes outside the transit. At $p=2,3$ draw a signed ordinate $\Gamma_p$ from the centered Poisson law with half-width $\eta$ and normalizer $Z$. Within each channel evaluate all three cosines on its one label. Across channels compare a shared draw $S$ with independent draws $I$, independent of the shutter time in both cases. Record the real conditional cosine values and form
+$$
+ X_p=-2\cos(\Gamma_p\log p)(1-\cos(\Gamma_p h)),\qquad Y=X_2X_3 .
+$$
+Sampling fresh labels and times for each joint record makes the records independent. At $h=0$ the product vanishes identically.
+
+`ARGUED` Let $F=F_\eta$ be the full normalized characteristic function and let $\Delta_h^2$ be the symmetric second difference. With a shared label, the cosine product identity gives the exact conditional mean
+$$
+ \mathbb E_S[Y\mid h]=\tfrac12(\Delta_h^2)^2 F(\log6)
+                  +\tfrac12(\Delta_h^2)^2 F(\log(3/2)).
+$$
+Both centers lie strictly between prime-power locations. The explicit formula is smooth on neighborhoods of these points, so the leading term is $c_4 h^4$, where $c_4=[F^{(4)}(\log6)+F^{(4)}(\log(3/2))]/2$. Under independent draws the conditional mean factors, with leading term $j_2j_3h^2$ from the two derivative jumps $j_p=(\eta/Z)\log(p)/\sqrt p$. At $\eta=1/2$ the explicit half-width formula gives $142.34870<c_4<142.34873$ and $145.70406<j_2j_3<145.70409$. For instance on an atom-free interval use $F^{(4)}=\eta^4F-(\eta/Z)(\eta^2 B+B'')$ with the smooth forcing $B$. This evaluates the fourth derivative without differentiating a spectral moment series. [Half-width formula and prime-power terms](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
+
+Put $L=\log(1/t)$ and $a=\eta/Z$. Each calibrated clock gives a uniform limiting distribution of $h/(4gt)$ during the moving fraction $(4K/W)t^2+O(t^6)$ of the shutter. The resulting full-shutter means and variances obey the following equivalents when $\eta=1/2$.
+$$
+\begin{aligned}
+ \mathbb E_S Y&\sim(4K/W)c_4(4g)^4t^6/5,&
+ \operatorname{Var}_S Y&\sim(40Kg/W)a\,t^3L,\\
+ \mathbb E_I Y&\sim(4K/W)j_2j_3(4g)^2t^4/3,&
+ \operatorname{Var}_I Y&\sim(64Kg^2/(3W))a^2 t^4L^2 .
+\end{aligned}
+$$
+For the second moments first fix $h\downarrow0$. The signed Poisson weights in $y=h|\Gamma|$ have leading density $(a/\pi)h\log(1/h)\,dy/y^2$ on compact subintervals of $(0,\infty)$. In the squared readings the limiting phase averages of $\cos^2(\Gamma\log p)$ and $\cos^2(\Gamma\log2)\cos^2(\Gamma\log3)$ are $1/2$ and $1/4$. Every nonconstant mode has nonzero frequency and cumulative cosine sum $O(H)$ by Landau, compared with the $H\log H$ zero count. The integrals of $(1-\cos y)^2/y^2$ and $(1-\cos y)^4/y^2$ are $\pi/2$ and $5\pi/4$ over $(0,\infty)$, by expanding in cosines. The powers control the small-$y$ tail and $y^{-2}$ controls the large-$y$ tail. Consequently $\mathbb E[X_p^2\mid h]\sim a h\log(1/h)$ and $\mathbb E_S[Y^2\mid h]\sim5a h\log(1/h)$. Independence multiplies the two single-channel second moments. Integrating over the shutter gives the displayed variances. [Fixed-frequency formula](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+The gap between the model means has order $t^4$. For the empirical mean of $Y$ to have root-mean-square error at most a fixed fraction of that gap, the required record counts have orders $t^{-5}L$ under $S$ and $t^{-4}L^2$ under $I$. These rates also hold on conditioning each label on $|\Gamma|\le H=t^{-5}$. The omitted Poisson mass is $O((\log H)/H)$, and the bounded first and second moment integrands vanish outside the moving fraction. The resulting absolute errors are $O(t^2(\log H)/H)=o(t^6)$.
+
+`CERT` A finite test at $t=1/32$, $\eta=1/2$, $K=g=W=1$ uses constant angular speed within each leg and the $668$ positive ordinates through $H=1024$. Condition on these pairs. The shared and independent means of $Y$ lie respectively in $(0.0009132,0.0009151)$ and $(0.0018529,0.0018544)$, with second moments below $0.03265$ and $0.01921$. Classify an empirical mean above $0.001384$ as independent. With $3{,}000{,}000$ independent joint records, Chebyshev's inequality gives an error probability below $5\%$ under either model. This is a sufficient number for these conditional cosine measurements.
+
+To reproduce the bounds, normalize the positive pair weights proportional to $(1/4+\gamma^2)^{-1}$ and enclose each listed ordinate within $3\cdot10^{-9}$. Average over $2048$ midpoint panels in the angular time of one leg and multiply by $T/W$, since reversing the second leg preserves its delay profile. For $u_\gamma=1-\cos(\gamma h(v))$ use $|u_\gamma|\le2$, $|u_\gamma'|\le\gamma|h'|$ and $|u_\gamma''|\le\gamma^2|h'|^2+\gamma|h''|$. With the two interpolation derivative bounds in the preceding finite example, the product rule and the midpoint error bound $\sup|f''|/(24\cdot2048^2)$ enclose all four integrals. [Odlyzko's ordinate intervals](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="filter-fresnel-prime-tag"></a>
+
+**Can a prime-power phase reveal whether the midpoint cut keeps the same zero?** `MODEL` Use the native right corner with a randomized sign for the phase gradient and the matched aperture width $\sigma^2=a$. In the preceding calibration choose units and settings $M=L=\hbar=K=g=1$, giving $a=\operatorname{artanh}(t^2)$ and $d=\sqrt2\,t/(1+t^2)$. At a given positive ordinate $\gamma$, divide the intensities at the two aperture centers $d,0$ by their respective mask-off intensities, then take the difference. This gives
+$$
+ W_t(\gamma)=e^{-a\gamma^2/2}\bigl(\cosh(d\gamma)-1\bigr).
+$$
+Draw an ordinate from the centered Poisson law of width one. After pairing signs, the weight at positive $\gamma$ is proportional to $2m_\gamma/(1+\gamma^2)$ with multiplicity $m_\gamma$. For an integer $x>1$ also record $\cos(\Gamma'\log x)$ and weight this reading by the aperture contrast, giving $Q_x=\mathbb E[W_t(\Gamma)\cos(\Gamma'\log x)]/\mathbb E W_t(\Gamma)$. Both factors are even, so sharing the absolute ordinate suffices. This statistic is a ratio of population means. An independent redraw gives exactly $\mathbb E\cos(\Gamma'\log x)$ for every arc parameter. [Phase readings at matched aperture width](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-paired-phase-cut)
+
+`ARGUED` With a common draw from the full spectrum,
+$$
+ \lim_{t\downarrow0}\log(1/t)\,Q_x=-\frac{\Lambda(x)}{\sqrt x}.
+$$
+Write both numerator and denominator as unnormalized sums over positive heights. Replacing $(1+\gamma^2)^{-1}$ by $\gamma^{-2}$ changes each sum by $O(t^2)$ since $W_t(\gamma)\le C t^2\gamma^2$ and $\sum_\gamma(1+\gamma^2)^{-1}<\infty$. Put $u=t\gamma$ and $f_t(u)=e^{-a u^2/(2t^2)}(\cosh(du/t)-1)/u^2$, extending continuously at zero. Both $f_t$ and $f_t'$ are uniformly bounded on $[0,1]$ and have a common Gaussian bound at infinity. Write $I=\int_0^\infty e^{-u^2/2}(\cosh(\sqrt2 u)-1)u^{-2}\,du>0$. Since $a/t^2=1+O(t^4)$ and $d/t=\sqrt2+O(t^2)$, $\int f_t=I+O(t^2)$. Partial summation of $2t^2 f_t(t\gamma)$ against the Riemann–von Mangoldt count gives denominator $(t/\pi)[I\log(1/t)+O(1)]$. The corresponding Landau cosine count has main term $-H\Lambda(x)/(2\pi\sqrt x)$. Partial summation of its $O_x(\log(2+H))$ remainder costs $O_x(t^2\log(2/t))$, giving numerator $-tI\Lambda(x)/(\pi\sqrt x)+O_x(t^2\log(2/t))$. In particular $Q_x=O_x(t)$ at integers other than prime powers. For a fixed finite catalogue, $W_t(\gamma)/t^2\to\gamma^2$, so the common reading tends to the finite cosine mean with weights $m_\gamma\gamma^2/(1+\gamma^2)$. [Frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [Landau's fixed-frequency formula, equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+`CERT` At $t=1/64$ the following intervals enclose the full-spectrum population readings.
+
+| $x$ | Common absolute ordinate | Independent redraw |
+|---|---:|---:|
+| $2$ | $(-0.234440,-0.234439)$ | $(-0.3825,-0.3686)$ |
+| $6$ | $(0.040865,0.040866)$ | $(0.2843,0.2977)$ |
+
+Use the $668$ positive ordinates below $H=1024$ for the common draw and the $10142$ below $H=10000$ for the redraw. Enclose each tabulated height within $3\cdot10^{-9}$. By the bound $\sum_{\gamma>H}\gamma^{-2}\le L_H$ above, the unnormalized denominator tail for the redraw lies in $[0,2L_H]$ and the signed numerator tail has magnitude at most $2L_H$. For the common draw multiply both bounds by $e^{-aH^2/2+dH}$ since this envelope decreases beyond $H>d/a$. The tail bounds apply to unnormalized sums. A mean conditional on catalogue retention must first be multiplied by its retained weight. Interval division with the enlarged positive denominator and signed numerator includes all omitted zeros in the table. [Odlyzko's zero tables and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Tail bound for positive ordinates](https://doi.org/10.1090/mcom/3652)
 
 <a id="filter-fresnel-finite-mark-couplings"></a>
 
@@ -926,48 +997,4 @@ Interval evaluation on the four ordinates gives $w^Tp$ and the normalized rows, 
 
 Restoring the length scale $L$, the largest required phase gradient on the catalogue is $\gamma_4/(Lh)$. For a free probe with finite kinetic energy entering the phase element independently of the gradient sign, multiplication by $e^{\pm i\gamma Y/(Lh)}$ shifts transverse momentum by $\pm\hbar\gamma/(Lh)$. Averaging over the two signs increases kinetic energy by $\hbar^2\gamma^2/(2ML^2h^2)$. These are the phase-gradient and probe-energy scales for this resolution.
 
-## Prime-power crossings in experiments with two delays {#prime-filter-two-delay-crossing}
-
-- <a id="filter-two-delay-inverse-leg-prime-diagonals"></a> [Which prime powers are visible when two arc delays share one signed zero?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-inverse-leg-prime-diagonals)
-- <a id="filter-two-delay-two-delay-shifted-prime-crossing"></a> [Can the two diagonal contributions be measured separately at their crossing?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-shifted-prime-crossing)
-- <a id="filter-two-delay-two-delay-prime-noncancellation"></a> [Can the unshifted response cancel exactly at an interior prime-power crossing?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-prime-noncancellation)
-- <a id="filter-two-delay-two-delay-neighbor-prime-resolution"></a> [How close can two known prime-power locations be when only a finite zero catalogue is measured?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-neighbor-prime-resolution)
-- <a id="filter-two-delay-two-delay-primes-thirty-one-thirty-two"></a> [Can the finite catalogue distinguish the adjacent signals from $31$ and $32=2^5$?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-primes-thirty-one-thirty-two)
-- <a id="filter-two-delay-two-delay-common-reference-height"></a> [Can a shared reference lower the required cutoff?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-common-reference-height)
-
-## Locating two unknown prime-power responses {#prime-filter-locate-unknown-crossings}
-
-<a id="filter-locate-two-delay-unknown-prime-brackets"></a>
-
-**Where should two additional windows be centered when the prime-power locations are uncertain?** `MODEL` Use the empty reference band of the [two-delay measurement](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-two-delay-neighbor-prime-resolution) and subtract other calibrated terms. For two unknown positive responses, the net reading at center $c$ is $g(c)=\sum_{j=1}^2 a_jW_h(x_j-c)/\sinh h$, with $x_1<x_2$ and measured strengths $a_j>0$. The full explicit formula prescribes $x_j=\log n_j$ and $a_j=\Lambda(n_j)/\sqrt{n_j}$. Unknown transmission or position calibration makes their separate estimation an inverse problem.
-
-Let every window cover both locations. For centers to the left of both, the reading $g_L(c)$ satisfies
-$$
- 2\sinh h\,g_L(c)=e^{h+c}B-e^{-h-c}A,\qquad
- A=\sum_j a_je^{x_j},\quad B=\sum_j a_je^{-x_j}.
-$$
-Centers to the right also measure only $A,B$. Even a continuous exterior scan admits exact ambiguity. Consider the prime-power candidates $(m,n)=(29,37),(31,32)$, at the logarithms of these integers. For each pair put $b_m=(n^2-1000)/(n^2-m^2)$, $b_n=1-b_m$, and take strengths $(m b_m,n b_n)$. Both give $(A,B)=(1000,1)$ with positive strengths. This example compares two active responses. A common rescaling can bring every strength into the attenuation regime.
-
-Two distinct left centers first determine $A,B$. If calibrated position ranges leave an open gap between the two sources, take two further readings at distinct centers inside the gap. Continuing the formula for $g_L$ into the gap gives
-$$
- D(c)=\frac{g_L(c)-g(c)}{2\coth h}=a_1\sinh(c-x_1).
-$$
-Thus $2D(c)=e^c b-e^{-c}d$, where $b=a_1e^{-x_1},\ d=a_1e^{x_1}$. The two-row coefficient matrix has absolute determinant $2\sinh|c_2-c_1|$. This gives $x_1=\tfrac12\log(d/b)$ and $a_1=\sqrt{bd}$, and the remaining pair $(B-b,A-d)$ recovers the second response. With only one interior center, suppose both true positions lie strictly inside their continuous calibration ranges and the windows have positive margins to all side and support boundaries. A small variation of $x_1$ is then allowed. Set $a_1=D(c)/\sinh(c-x_1)$ and recover $x_2,a_2$ from the two remaining positive moments. Strict ordering and positivity persist under small perturbations, so these three readings admit a family of solutions.
-
-For bounded error write the four net readings as $g=Mq$, with $q=(b_1,d_1,b_2,d_2)$, $b_j=a_je^{-x_j}$ and $d_j=a_je^{x_j}$. In each row of $2\sinh h\,M$, the coefficient pair is $(e^{h+c},-e^{-h-c})$ for a source to the right of the center and $(-e^{c-h},e^{h-c})$ for one to its left. If the absolute reading errors are bounded by $\eta_i$, the componentwise error of $\widehat q=M^{-1}\widehat g$ is at most $|M^{-1}|\eta$, taking entrywise absolute values. Include [truncation and probability errors](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-two-delay-neighbor-prime-resolution) and background subtraction in $\eta_i$. A center error of $J_i$ adds at most $J_i\coth h\sum_j a_j$, using a calibrated upper bound on total strength. If the resulting intervals $b\in[b_-,b_+]$, $d\in[d_-,d_+]$ have positive lower endpoints, the position lies between $\tfrac12\log(d_-/b_+)$ and $\tfrac12\log(d_+/b_-)$, and the strength between $\sqrt{b_-d_-}$ and $\sqrt{b_+d_+}$. If the position interval intersected with its prior range covers exactly one candidate prime-power logarithm, the discrete position is identified.
-
-<a id="filter-locate-two-delay-unknown-prime-grid"></a>
-
-**How can a row of windows locate both responses without knowing where the gap is?** `ARGUED` Sample the [two-response signal](#filter-locate-two-delay-unknown-prime-brackets) on an equally spaced grid $c_j=c_0+j\delta$. Cover the nodes adjacent to both candidate locations and take one extra sample at each end. Require that the intervals $[c_j-\delta,c_j+\delta]$ used for differencing contain no outer kernel edge $x_i\pm h$. Form
-$$
- L_j=\frac{2\cosh\delta\,g(c_j)-g(c_j-\delta)-g(c_j+\delta)}{2\coth h}.
-$$
-On each smooth branch the hyperbolic sine obeys a three-point recurrence. Across the kernel center the two branches differ by $2\coth h\,\sinh|c-x_i|$, so each source contributes exactly $a_i\sinh((\delta-|x_i-c_j|)_+)$ to $L_j$. If the locations are more than $3\delta$ apart, at least one zero node separates the two nonzero clusters. A single nonzero node marks a source on that node. For a source lying inside a cell at $x=c_j+r$, the adjacent positive readings satisfy $(L,R)=(L_j,L_{j+1})=a(\sinh(\delta-r),\sinh r)$. Thus
-$$
- V_\pm=\frac{L+e^{\pm\delta}R}{\sinh\delta}=a e^{\pm r},\qquad
- r=\tfrac12\log(V_+/V_-),\quad a=\sqrt{V_+V_-}.
-$$
-
-If every net reading has absolute error at most $e$, each $L_j$ has error at most $b=(1+\cosh\delta)\tanh h\,e$. If every positive node has true value greater than $2b$, a threshold of $b$ finds the clusters. Given the correct cell and $a\ge a_{\min}>0$, put $q=e^\delta(1+e^\delta)b/(a_{\min}\sinh\delta)<1$. Both $V_\pm$ have relative error at most $q$, giving a location error at most $-\log(1-q)$ and relative strength error at most $q$. Include the [finite-spectrum and probability errors](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-two-delay-neighbor-prime-resolution) in $e$. A center error of $J$ contributes at most a further $J\coth h\sum_i a_i$ to the calibrated two-source signal, since the translated normalized kernel is $\coth h$-Lipschitz.
-
-`CERT` Take $h=0.06$ and read from $3.41$ to $3.49$ with spacing $\delta=0.01$, subtracting other known terms. With the arithmetic strengths at $31,32$, the positive nodes are $3.43,3.44$ and $3.46,3.47$. The smallest exceeds $0.000522$. If calibration achieves $e\le10^{-6}$ for every net reading, then $b<1.20\cdot10^{-7}$ and the location error above is below $0.000199$ in log coordinates. This precision is a measurement requirement. A common unknown shift of the centers and both locations leaves the net readings identical. Absolute locations require an external delay calibration.
+The two atomic strengths in the mixed square lead to tests for resolving a window and calibrating its finite differences. [Mixed prime-power windows and their resolution](ch03-mixed-prime-power-windows.md)
