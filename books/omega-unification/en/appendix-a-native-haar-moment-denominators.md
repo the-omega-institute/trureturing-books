@@ -79,6 +79,20 @@ All $84$ differences are zero. For the original addresses, summing the squares o
 Start at $1$ and keep the original eight labels. Add the same rational unit spinors on both sides and require $p(a,b)=p(b,a)$. Can exactly two new labels reproduce the full sixth Haar moment tensor? If two are impossible, do three suffice?
 :::
 
+### A cubic pointer reading from native preparations {#ou-native-cubic-pointer-preparations}
+
+`MODEL / ARGUED` Mount a unit pointer on a Hurwitz frame. A cubic reading on its sphere of directions gives another measurement that can be prepared with the native gates. Observe the two three-dimensional frames. Native words can apply any of the twelve rotations in the tetrahedral group $T$ independently on each side. For a positive zero ordinate $\gamma$, put $\theta=2\arctan(1/(2\gamma))$. Repeat a single additional circuit that rotates each frame about its own calibrated axis. If both angles belong to $(0,2\theta]$, the reachable frame pairs have closure $SO(3)\times SO(3)$. On a side where the angle vanishes, the closure is exactly $T$. A tetrahedral rotation can take the axis of any small turn to a different line. Two such small turns about distinct axes generate a dense rotation group on that side, and a commutator with a one-sided native gate isolates its motion. [Small rotations, frame projections and the cubic sensor](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363209035)
+
+`MODEL / ARGUED / CERT` To measure the change, express a unit pointer $x$ in native coordinates and use the sensor $f(x)=x_1x_2x_3$. Every native gate preserves this reading. Distribute the input uniformly on the sphere and compare each reading before and after rotating that same input. Divide the root mean square of the difference by the root mean square of the initial reading. For an additional turn of angle $\theta$, the minimum change is $\tfrac43\sin(3\theta/2)$ about a body diagonal, and the maximum is $2\sin\theta$ about a coordinate axis. Expanding the three rotated coordinates in the inner product, sign symmetry cancels the terms having an odd power of any coordinate. The remaining six products of matrix entries give the two bounds. At the first positive zero the range is approximately $[0.14117142,0.14131867]$.
+
+`ARGUED / CERT` A finite set of initial directions can reproduce the spherical average exactly. Allow two independently mounted seed pointers and apply each of the twelve native rotations on one side with equal weight after each mounting. Let $a<b<c$ be the three roots of $t^3-t^2+t/5-1/105$. Give the seeds $(\sqrt a,\sqrt b,\sqrt c)$ and $(\sqrt b,\sqrt a,\sqrt c)$ equal weight. For a monomial of even total degree, the native sign changes give mean zero whenever a coordinate has odd exponent. Swapping the mountings supplies every permutation of the squared coordinates. Their sum is one, their pairwise products sum to $1/5$, and their product is $1/105$. The 24 directions therefore reproduce the even spherical moments of orders four and six exactly. A single seed allows only cyclic permutations of its squared coordinates. The signed product of their three pairwise differences stays fixed along its native orbit. Its spherical mean is zero, while the other two moment conditions force the squared coordinates to be distinct. Two seeds are necessary even for the normalized change in the cubic reading at a single actual zero angle when every rotation axis is tested. The preparation itself can be checked with fewer settings. First measure the initial mean square $M=\mathbb{E}[f(x)^2]$. If $M=0$, this moment already differs from the spherical sixth moment $1/105$. For a preparation invariant under native rotations with $M>0$, at the same zero angle use $e_1$, $(1,1,1)/\sqrt3$ and the opposite of the latter as directed axes. Agreement with the spherical mean in all three normalized squared responses certifies all even moments through degree six. The difference of the two diagonal readings detects the handedness of the coordinate ordering, and their sum gives an independent moment constraint. At the first positive zero, if each squared response has additive error at most $\varepsilon$, the error in the reconstructed reciprocal of the initial mean square can be as large as about $719832\varepsilon$. [Three calibration axes, error model and decoder](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363624243) · [Lower bound on native preparations and exact moment calculation](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363551993)
+
+<a id="ou-native-cubic-prime-averaging"></a>
+
+`ARGUED / CERT` Access to readings at higher zeros does not improve that local worst-case gain. At each positive zero, turn through the corresponding Cayley angle and allow absolute error at most $\varepsilon$ in each normalized squared response. Near the uniform preparation, estimating $1/M$ at the first zero with the three directed axes above attains the optimal gain $719831.8583\ldots$. The lower bound uses two different preparations that can produce the same noisy readings at every height and axis. For each height the unsigned axis coefficients are bounded by their coordinate-axis and body-diagonal values, and the ratios used in the lower bound increase with the Cayley angle. The first zero therefore controls the full labeled record.
+
+If each axis instead reports one mean across heights, give the zeros weights proportional to $(\gamma^2+1/4)^6/(\gamma^2+64)^7$, counting multiplicity and normalizing to total weight one. Positivity preserves the axis bounds, and the same three axes attain an error gain about $14.01458$ times larger. The frozen classical RH places the paired zeros at $1/2\pm i\gamma$. With $v_\gamma=(64+\gamma^2)^{-1}$, the weight cancels the Cayley denominators in the three axis coefficients. Both the averaged coefficients and the weight normalization then use only the seven sums $S_k=\sum_{\gamma>0}v_\gamma^k$ for $1\le k\le7$. The paired product for the completed function gives $S_k=-k[z^k]\log\xi(1/2+\sqrt{64-z})$. On $|z|=32$, the real part of $1/2+\sqrt{64-z}$ exceeds six, so the Euler series tail past prime powers $1024$ is bounded by $1/(5\cdot1024^5)$. Applying Cauchy's estimate to those seven coefficients and propagating their intervals gives the averaged gain $10088140.26\pm0.00544$. The prime-side calculation gives the error gain for estimating the reciprocal sixth moment $1/M$ of the preparation from the three pointer readings. [All-axis lower bound and finite prime-power calculation](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363987637)
+
 ## Haar moment denominators for equal-weight native gates
 
 The denominators of Haar moments constrain equal-weight preparations.
@@ -132,82 +146,532 @@ The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear co
 
 Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
 
-## Binomial moments and the equal-weight preparation count {#haar-count-padic-binomial}
-
-`ARGUED` Suppose an equal-weight list of $N$ frames integrates polynomials of degree at most $B$ in the rotation entries exactly. For the rational loops the entries lie in $\mathbb Z[1/5]$, so take any odd prime $p\ne5$. For the fixed $m=2$ rounded loops put $K=F'=\mathbb Q(\sqrt{3},\sqrt{14},\sqrt{1+s^2})$, where $s$ is the sine of the rounding angle. The entries lie in $\mathcal O_K[1/D]$ with $D=5^4\cdot2251879892501^8$. Take a prime $p\nmid 2D$ that splits completely in this degree-eight multiquadratic field and use an embedding $K\hookrightarrow\mathbb Q_p$. In both cases $x=(1+R_{33})/2$ belongs to $\mathbb Z_p$ at every node and is uniform on $[0,1]$ under Haar probability. [Parameters and denominator for the fixed rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)
-
-The polynomial $\binom{x}{k}$ takes integer values at nonnegative integers, so by density and continuity it maps $\mathbb Z_p$ into $\mathbb Z_p$. Put $c_k=\int_0^1\binom{x}{k}\,dx$. Integrating $(1+t)^x$ coefficient by coefficient gives
-
-$$
-\sum_{k\ge0}c_kt^k=\frac{t}{\log(1+t)}
-=\left(1+\sum_{j\ge1}\frac{(-1)^j}{j+1}t^j\right)^{-1}.
-$$
-
-For $j\ge1$, we have $v_p(j+1)\le j/(p-1)$, with equality only at $j=p-1$. Indeed, if $a=v_p(j+1)>0$, then $j\ge p^a-1\ge a(p-1)$, with the second inequality strict for $a>1$. In the reciprocal series, each product of total degree $k$ has valuation at least $-k/(p-1)$. When $k=b(p-1)$, only the product of $b$ factors of degree $p-1$ attains that valuation. Thus $v_p(c_{b(p-1)})=-b$. Take $b=\lfloor B/(p-1)\rfloor$. Exactness makes $Nc_{b(p-1)}$ a sum of $p$-adic integers at the nodes, so
-
-$$
-v_p(N)\ge\left\lfloor\frac{B}{p-1}\right\rfloor .
-$$
-
-This is the largest denominator exponent detectable by an integer-valued polynomial in this coordinate through degree $B$. Extend the rational moment functional $\mathbb Q_p$-linearly. If $f\in\mathbb Q_p[x]$ is integer-valued on $\mathbb Z_p$, the coefficient of $\binom{x}{k}$ in its Newton expansion is the forward difference $(\Delta^k f)(0)\in\mathbb Z_p$. For $k\le B$ every $v_p(c_k)\ge-b$, and the single binomial above attains equality.
-
-Sum the exponents with weights $\log p$. Taking floors costs at most $\sum_{p\le B+1}\log p=O(B)$. For the rational loops, omitting $2,5$ still gives $\sum_{p\le B+1}\log p/(p-1)=\log B+O(1)$. For the rounded loops, the three independent quadratic characters are simultaneously $1$ on one eighth of the reduced residue classes modulo the fixed conductor. The prime number theorem in those progressions and partial summation give $\tfrac{1}{8}\log B+O_{K,D}(1)$ for the same weighted sum after omitting $p\mid 2D$. The resulting bounds are
-
-$$
-\begin{aligned}
-\log N &\ge B\log B-O(B) && \text{(rational loops)},\\
-\log N &\ge \tfrac{1}{8} B\log B-O_{K,D}(B) && \text{(fixed rounded loops)}.
-\end{aligned}
-$$
-
-These arithmetic bounds hold unconditionally. For the same-clock comparisons at integer bandwidth $L\ge2$, take $B=2L$, since all rotation-entry polynomials of degree at most $B$ belong to $V_B$. [Energy exactness and prefix moments](appendix-a-rational-orthogonal-gates.md#ou-s3-native-exact-energy-moments) · [Classical prime-counting estimates](https://dlmf.nist.gov/27.12)
-
-## Congruence obstructions for fixed-depth preparation {#haar-count-fixed-depth}
-
-`ARGUED` Let $g,h$ be the rational loop rotations in the common base frame and put $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$. Substituting the two quaternion lifts into the rotation formula over $\mathbb Z[1/5]$ gives
-
-$$
-g\equiv\begin{pmatrix}0&3&0\\0&0&3\\1&0&0\end{pmatrix},\quad
-h\equiv\begin{pmatrix}0&1&0\\0&0&3\\3&0&0\end{pmatrix}\pmod4,
-\qquad g\equiv h\equiv P\pmod3.
-$$
-
-For each depth-$n$ forward word with rotation $X$, the matrix $Y=XP^{-n}$ is diagonal with signs modulo $4$ and satisfies $Y\equiv I\pmod3$. Suppose an equal-weight list of $N$ such words integrates $V_{2J}$ exactly, where $J\ge1$. The count includes repetitions.
-
-Right multiplication by $P^{-n}$ preserves Haar probability and $V_{2J}$, so we can test the moments of $Y$ directly. Its off-diagonal entries are multiples of $4$ and its diagonal entries are odd. Column orthogonality gives $Y_{12}+Y_{21}\equiv0\pmod8$, and $2Y_{21}\equiv0\pmod8$. Thus $T=(Y_{12}-Y_{21})/8$ belongs to $\mathbb Z_2$ at the nodes. Under Haar probability, $Y_{12}-Y_{21}=\pm4wz$ for a uniform unit quaternion $(w,x,y,z)$ on $S^3$. The odd moments of $T$ vanish. For even $k$ the sphere moment formula gives
-
-$$
-M_k=\int T^k\,d\mu=\frac{((k-1)!!)^2}{2^{2k}(k+1)!},
-\qquad v_2(M_k)=s_2(k)-3k .
-$$
-
-Here $s_2(k)$ is the binary digit sum, $v_2(k!)=k-s_2(k)$, and $k+1$ is odd. Adding one increases the digit sum by at most one, so the valuations of the nonzero moments decrease strictly over even degrees. The falling factorial $(2J)!\binom{T}{2J}$ is monic with integer coefficients. Only its top term attains the least valuation after integration. Dividing by $(2J)!$ and using $s_2(2J)=s_2(J)$ gives
-
-$$
-v_2\left(\int\binom{T}{2J}\,d\mu\right)=-8J+2s_2(J),
-\qquad v_2(N)\ge8J-2s_2(J).
-$$
-
-At $3$, the unit length of the third column gives $(Y_{33}-1)(Y_{33}+1)=-Y_{13}^2-Y_{23}^2$. Since $Y\equiv I\pmod3$, the right side is divisible by $9$ and $Y_{33}+1$ is a unit. Thus $U=(Y_{33}-1)/9$ belongs to $\mathbb Z_3$ at the nodes. Under Haar probability $U$ is uniform on $[a,0]$ with $a=-2/9$, so its degree-$j$ moment is $a^j/(j+1)$.
-
-To compare the integrated terms of $k!\binom{U}{k}$, let $E_d(k)$ be the elementary symmetric sum of degree $d$ in $0,\ldots,k-1$. From $E_0=1$ and $E_d(k+1)-E_d(k)=kE_{d-1}(k)$, induction gives a polynomial $E_d$ of degree at most $2d$. Its values at nonnegative integers, hence its Newton coefficients, are integers. Thus $(2d)!E_d(X)\in\mathbb Z[X]$. For $d\ge1$, the zero $E_d(d-1)=0$ gives the factor $X-d+1$ over $\mathbb Z$. Evaluating at $X=k$ controls the denominator of each lower term. For $1\le d\le k$,
-
-$$
-\begin{aligned}
-v_3\left(E_d(k)\frac{a^{k-d}}{k-d+1}\right)
- &\ge -2(k-d)-v_3((2d)!)\\
- &> -2k \ge v_3\left(\frac{a^k}{k+1}\right),
-\end{aligned}
-$$
-
-since $v_3((2d)!)=\sum_{i\ge1}\lfloor 2d/3^i\rfloor\le d<2d$. Only the leading term attains the least valuation. After division by $k!$, the binomial moment therefore has valuation exactly $-2k-v_3((k+1)!)$. Taking $k=2J$ and using integrality at the nodes gives
-
-$$
-v_3(N)\ge4J+v_3((2J+1)!).
-$$
-
-Through degree $2J$ these exponents are optimal for univariate integer-valued tests in $T$ and $U$, respectively. For $T$, every nonzero power moment in a lower-degree falling factorial has valuation above $v_2(M_{2J})$, and its factorial divisor has valuation at most $v_2((2J)!)$. For $U$, the binomial moment denominator exponents increase strictly with degree. Newton expansion extends both bounds to every integer-valued polynomial in the respective coordinate. The same rational prefix list satisfies these two bounds together with the binomial divisibility conditions for all $p\notin\{2,3,5\}$. Under the comparison-energy exactness hypothesis at integer bandwidth $L\ge2$, take $J=L$. [Binomial moments and the equal-weight preparation count](#haar-count-padic-binomial)
-
-By the critical-line theorem and equidistribution of the ordinates, the height-$T$ gate-word law differs in total variation from the fair depth-$n$ word law by at most $C_{\mathrm{RH}}(2^n+1)/\log T$. In the range of the law, an error below $2^{-n}$ guarantees at least one zero ordinate representing each prescribed depth-$n$ word. The divisibility conditions apply to exact equal-weight lists formed from those words. [Finite-height gate-word law](ch03-s04-poisson-preparations-and-clock-readouts.md)
-
 Return to the [native gate preparations](appendix-a-rational-orthogonal-gates.md#ou-s3-native-haar-moment-denominators).
+
+## Exact two-call risk with a coordinate reference axis {#ou-native-coordinate-reference-exact-risk}
+
+`MODEL / ARGUED` The tetrahedral and Haar laws have different full moments, yet the same discrimination experiment can have the same optimum. This section proves the exact identity in [two-call risk with a native coordinate reference axis](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-coordinate-reference-risk). Fix $u=-e_z$, a unit axis $v=(X,Y,Z)$, $\kappa=-Z$, and $w,a\ge0$ with $w^2+a^2=1$. The routes are $U=wI+\mathrm ia\sigma_u$ and $V=wI+\mathrm ia\sigma_v$. The hidden common frame is exactly uniform on the twelve tetrahedral rotations $T$, independent of the hypothesis and incoming memory, with no frame-correlated side information. Under each equal-prior hypothesis there is exactly one ordinary reference call and one ordinary test call, in a preselected order. Allow arbitrary ancillas, quantum memory and hypothesis-independent interposed CPTP processing retaining all outcomes; controlled routes, inverse routes and coherent call order are excluded.
+
+The subscript $H$ denotes the normalized Haar frame law in the same model. Write $D_T^*$ for the optimal output half trace distance, $R_T^*=(1-D_T^*)/2$ for the risk, and $p=1-(w^2+a^2\kappa)^2$. If
+
+$$
+\sqrt3\,a|XY|\le w(1-\kappa)=w(1+Z),
+$$
+
+then either preselected order satisfies
+
+$$
+D_T^*=D_H^*=p,\qquad R_T^*=R_H^*=\frac{(w^2-a^2Z)^2}{2}.
+$$
+
+This also holds when $wa=0$. The sufficient condition includes its equality boundary and holds for every unit $v$ throughout $0\le a\le1/2$. What follows is a finite-dimensional written argument: the route and readout resources are `MODEL`, and the mathematical conclusion is `ARGUED`.
+
+**The Choi difference and its four-dimensional blocks.** Order the output and input legs of the two calls as $(B_2,A_2,B_1,A_1)$. For a matrix $M$, use the unnormalized vector $\lvert M\rangle\!\rangle=\sum_{b,a}M_{ba}\lvert b,a\rangle$ and $J(M)=\lvert M\rangle\!\rangle\langle\!\langle M\rvert$. Put $\sigma_0=I$, $(\sigma_1,\sigma_2,\sigma_3)=(\sigma_x,\sigma_y,\sigma_z)$, and use the orthonormal basis
+
+$$
+\lvert ij\rangle=\frac{\lvert\sigma_i\rangle\!\rangle_{B_2A_2}\otimes
+\lvert\sigma_j\rangle\!\rangle_{B_1A_1}}2,
+\qquad 0\le i,j\le3.
+$$
+
+On a single Choi pair, abbreviate $\lvert i\rangle=\lvert\sigma_i\rangle\!\rangle/\sqrt2$. For reference-first order, put $r=Ru,t=Rv$, $U_r=wI+\mathrm ia\sigma_r$ and $V_t=wI+\mathrm ia\sigma_t$. The two process Choi matrices are $J_0=\mathbb E_T[J(U_r)\otimes J(U_r)]$ and $J_1=\mathbb E_T[J(V_t)\otimes J(U_r)]$. Define
+
+$$
+\begin{aligned}
+\lambda&=\frac{4w^2a^2(1-\kappa)}3,&
+\mu_x&=\frac{4a^4X^2}3,&\mu_y&=\frac{4a^4Y^2}3,\\
+\mu&=\mu_x+\mu_y,&\nu&=\frac{4wa^3XY}3,&
+p&=\frac{3\lambda}2+\frac{3\mu}4.
+\end{aligned}
+$$
+
+The last identity uses $X^2+Y^2=1-\kappa^2$ and $w^2+a^2=1$: namely, $p=2w^2a^2(1-\kappa)+a^4(1-\kappa^2)$. Every cyclic sum below runs over $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$. The complete list of potentially nonzero entries of $\Delta J=J_1-J_0$ is
+
+$$
+\begin{aligned}
+(\Delta J)_{00,ii}&=(\Delta J)_{ii,00}=\lambda,\\
+(\Delta J)_{i0,0i}&=(\Delta J)_{0i,i0}=-\lambda,\\
+(\Delta J)_{ii,ii}&=-\mu,\\
+(\Delta J)_{ji,ji}&=\mu_x,\qquad (\Delta J)_{ki,ki}=\mu_y,\\
+(\Delta J)_{i0,jk}&=(\Delta J)_{i0,kj}=\mathrm i\nu,\\
+(\Delta J)_{jk,i0}&=(\Delta J)_{kj,i0}=-\mathrm i\nu.
+\end{aligned}
+$$
+
+These entries can be recomputed directly from the source section's conditional moments: each $r=\epsilon e_i$ has weight $1/6$; conditional on it, $t_i=\kappa\epsilon$, both transverse means vanish, and $t_j^2=X^2,t_k^2=Y^2,t_jt_k=-\epsilon XY$. Substitute $\lvert U_r\rangle\!\rangle=\sqrt2(w\lvert0\rangle+\mathrm ia\sum_i r_i\lvert i\rangle)$ and the corresponding expression for $V_t$ into the two product Choi matrices and average to obtain the listed coefficients. The matrix splits into $\{00,11,22,33\}$ and three $\{i0,0i,jk,kj\}$ blocks, each four-dimensional.
+
+**Two positive semidefinite factorizations.** First assume $\lambda>0$. Define vectors and projectors by
+
+$$
+\begin{aligned}
+\lvert d\rangle&=\sum_i\lvert ii\rangle,&
+\lvert D_i\rangle&=\lvert jk\rangle+\lvert kj\rangle,&
+\lvert q_i^\pm\rangle&=\lvert i0\rangle\pm\lvert0i\rangle,\\
+P_d&=\sum_i\lvert ii\rangle\langle ii\rvert-\frac{\lvert d\rangle\langle d\rvert}3,&
+P_s&=\frac12\sum_i\lvert D_i\rangle\langle D_i\rvert,&
+h&=\frac{2\nu^2}{\lambda}.
+\end{aligned}
+$$
+
+Let $Z_0$ be diagonal, with the following complete list of potentially nonzero entries:
+
+$$
+\begin{aligned}
+(Z_0)_{00,00}&=3\lambda,&(Z_0)_{ii,ii}&=\lambda+\mu,\\
+(Z_0)_{i0,i0}&=(Z_0)_{0i,0i}=\lambda,\\
+(Z_0)_{ji,ji}&=\mu_x,&(Z_0)_{ki,ki}&=\mu_y.
+\end{aligned}
+$$
+
+Set
+
+$$
+\begin{aligned}
+Z_c&=-\mathrm i\nu\sum_i\lvert0i\rangle\langle D_i\rvert
++\mathrm i\nu\sum_i\lvert D_i\rangle\langle0i\rvert,\\
+Z_{\mathrm{dual}}&=Z_0-\lambda P_d+hP_s+Z_c.
+\end{aligned}
+$$
+
+The physical coordinate $Z=v_z$ is a real number; $Z_0,Z_c,Z_{\mathrm{dual}}$ are certificate operators. Writing $\lvert x\rangle\langle x\rvert$ for the outer product of a vector that need not be normalized, direct expansion gives
+
+$$
+\begin{aligned}
+Z_{\mathrm{dual}}-\Delta J
+={}&\frac\lambda3(3\lvert00\rangle-\lvert d\rangle)(3\langle00\rvert-\langle d\rvert)
++2\mu\sum_i\lvert ii\rangle\langle ii\rvert\\
+&+\lambda\sum_i\left(\lvert q_i^+\rangle+\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^+\rvert-\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right),\\
+Z_{\mathrm{dual}}+\Delta J
+={}&\frac\lambda3(3\lvert00\rangle+\lvert d\rangle)(3\langle00\rvert+\langle d\rvert)\\
+&+2\sum_{\mathrm{cyc}}\left(\mu_x\lvert ji\rangle\langle ji\rvert+\mu_y\lvert ki\rangle\langle ki\rvert\right)\\
+&+\lambda\sum_i\left(\lvert q_i^-\rangle-\frac{\mathrm i\nu}{\lambda}\lvert D_i\rangle\right)
+\left(\langle q_i^-\rvert+\frac{\mathrm i\nu}{\lambda}\langle D_i\rvert\right).
+\end{aligned}
+$$
+
+Every outer-product coefficient is nonnegative, so $Z_{\mathrm{dual}}\ge\pm\Delta J$. This step does not yet require the small-angle condition.
+
+**Checking the partial trace in groups.** Apply a Pauli-$y$ change of basis on both input legs: put $\mathsf Y=I_{B_2}\otimes(\sigma_y)_{A_2}\otimes I_{B_1}\otimes(\sigma_y)_{A_1}$, and use a tilde for conjugation by $\mathsf Y$. On the remaining factors $(A_2,B_1,A_1)$, define
+
+$$
+\begin{aligned}
+A&=\sum_i\sigma_i\otimes\sigma_i\otimes I,\\
+B&=\sum_i\sigma_i\otimes I\otimes\sigma_i,\\
+D&=\sum_i I\otimes\sigma_i\otimes\sigma_i.
+\end{aligned}
+$$
+
+Using $\sigma_y\sigma_i^{\mathsf T}\sigma_y=-\sigma_i$ for $i=1,2,3$, together with
+
+$$
+\operatorname{Tr}_{B}\!\left(\frac{\lvert\sigma_i\rangle\!\rangle
+\langle\!\langle\sigma_j\rvert}{2}\right)
+=\frac{(\sigma_j\sigma_i)^{\mathsf T}}2,
+$$
+
+one can check the table by multiplying Pauli matrices term by term. Each row gives its contribution to the coefficients of $\operatorname{Tr}_{B_2}\widetilde Z_{\mathrm{dual}}$; $I$ is the eight-dimensional identity.
+
+| Certificate part | $I$ | $A$ | $B$ | $D$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z_0$ | $p$ | $0$ | $0$ | $\mu/4-\lambda/2$ |
+| $-\lambda P_d$ | $-\lambda/4$ | $-\lambda/12$ | $-\lambda/12$ | $-\lambda/12$ |
+| $hP_s$ | $3h/8$ | $h/8$ | $h/8$ | $h/8$ |
+| $Z_c$ | $0$ | $0$ | $0$ | $0$ |
+
+For each outer product, first apply the identity to its first Choi pair and then make the Pauli-$y$ changes on both input legs to obtain the corresponding row. Let $S$ be the unitary swapping the two Choi pairs. Test-first order uses $S\Delta J S^\dagger$ and $SZ_{\mathrm{dual}}S^\dagger$. Applying the same operations separately to the four swapped parts gives exactly the same table. Thus both call orders have the exact partial trace
+
+$$
+\begin{aligned}
+N&=pI+\left(\frac\mu4-\frac\lambda2\right)D+e(3I+A+B+D),\\
+e&=-\frac\lambda{12}+\frac{\nu^2}{4\lambda}.
+\end{aligned}
+$$
+
+The operator $3I+A+B+D$ is positive. Explicitly, Pauli multiplication gives $A^2=3I-2A$, likewise for $B,D$, and $AB+BA=2D$, $AD+DA=2B$, $BD+DB=2A$. Hence $H=A+B+D$ satisfies $H^2=9I$, so $P=(3I+H)/6$ is self-adjoint and $P^2=P$. It is the fully symmetric total-spin-$3/2$ projector for three spin-$1/2$ systems: $\mathbf S_{\mathrm{tot}}^2=9I/4+H/2$ equals $15/4$ on its range and $3/4$ on its orthogonal complement. In particular, $3I+H=6P\ge0$.
+
+**Deriving normalization and the bound from a physical strategy.** Purify the preparation as $\psi_{a_1,m}$ and retain every output of an intermediate Stinespring isometry $V_{a_2,n;b_1,m}$. Here $m$ denotes memory before the first call, and $n$ includes the intermediate environment and every record. Define the linear map from the sixteen-dimensional Choi space to the final joint output by
+
+$$
+L\lvert b_2,a_2,b_1,a_1\rangle
+=\lvert b_2\rangle\otimes\sum_{m,n}
+V_{a_2,n;b_1,m}\psi_{a_1,m}\lvert n\rangle.
+$$
+
+For any product Choi vector $\lvert U_2\rangle\!\rangle\otimes\lvert U_1\rangle\!\rangle$, its image under $L$ is exactly the joint pure state obtained by applying $U_1,V,U_2$ in sequence. The averaged hypothesis difference is therefore $L\Delta J L^\dagger$. Put $W=L^\dagger L$. Orthogonality of the $b_2$ outputs and the isometry property of $V$ give
+
+$$
+\begin{aligned}
+W&=I_{B_2}\otimes\Xi,\qquad \Xi\ge0,\\
+\operatorname{Tr}_{A_2}\Xi&=I_{B_1}\otimes\rho_{A_1}^{\mathsf T},
+\qquad \operatorname{Tr}\rho_{A_1}=1.
+\end{aligned}
+$$
+
+Here $\rho_{a,a'}=\sum_m\psi_{a,m}\overline{\psi_{a',m}}$. For example, tracing the entries of $\Xi$ over $A_2$ uses $\sum_{a_2,n}\overline{V_{a_2,n;b_1,m}}V_{a_2,n;b'_1,m'}=\delta_{b_1b'_1}\delta_{mm'}$, giving precisely the displayed transpose. The Pauli-$y$ input change replaces $L$ by $L\mathsf Y^\dagger$ without changing the output. It conjugates the density matrix on the constraint's right-hand side to $\sigma_y\rho^{\mathsf T}\sigma_y$, preserving the normalization form. Use the transformed $L,W,\Xi$ below. It follows that
+
+$$
+\operatorname{Tr}\Xi=2,\qquad
+\operatorname{Tr}(\Xi D)=0.
+$$
+
+For the second identity, trace out $A_2$ and use the zero trace of each $\sigma_i$. If $\nu^2\le\lambda^2/3$, then $e\le0$, and $\Xi\ge0$ together with $3I+A+B+D\ge0$ yields
+
+$$
+\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})
+=\operatorname{Tr}(\Xi N)\le2p.
+$$
+
+The positive factorizations also give $L\widetilde Z_{\mathrm{dual}}L^\dagger\ge\pm L\widetilde{\Delta J}L^\dagger$. In general, if $K\ge\pm H$ with $H$ self-adjoint, tracing on the positive and negative spectral subspaces of $H$ gives $\|H\|_1\le\operatorname{Tr}K$; $K\ge0$ ensures that the remaining kernel cannot reduce the right-hand side. Thus
+
+$$
+\frac12\|L\widetilde{\Delta J}L^\dagger\|_1
+\le\frac12\operatorname{Tr}(W\widetilde Z_{\mathrm{dual}})\le p.
+$$
+
+Discarding intermediate environment or memory can only contract trace distance. Every interposed instrument and its feedback can be purified in this way while retaining its records, so the bound covers all allowed strategies. Swapping the Choi pairs and using the same partial-trace table covers the other order.
+
+**Attainment, boundaries and the source branch.** The [ordinary two-call singlet comparison](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-shared-frame-ordinary-pair) has $\langle\Psi^-\rvert(U_r\otimes V_t)\lvert\Psi^-\rangle=w^2+a^2\kappa$ at every frame. The nonsinglet probability is zero when both calls are $U_r$ and is $p$ when the test is $V_t$. This binary measurement already gives half trace distance at least $p$ and can be executed in either order. Combining it with the upper bound proves the native value; the cited ordinary two-call argument supplies the Haar value.
+
+For $\lambda>0$, $\nu/\lambda=aXY/[w(1-\kappa)]$, so canceling positive factors shows that $\nu^2\le\lambda^2/3$ is exactly the opening sufficient condition. On its equality boundary $e=0$, so the proof still applies. If $\lambda=0$, then $a=0$, $w=0$ or $\kappa=1$; the last case has $X=Y=0$. In each case the source section's interval $p\le D_T^*\le p+2wa^3|XY|$, which needs no dual condition, gives equality directly without using the certificate containing $1/\lambda$. Also,
+
+$$
+2|XY|\le X^2+Y^2=1-\kappa^2,
+\qquad 1+\kappa\le2,
+$$
+
+so $\sqrt3\,a\le w$, equivalently $a\le1/2$, implies $\sqrt3\,a|XY|\le w(1-\kappa)$; $\kappa=1$ was handled directly. This range allows a nonzero transverse cubic term. At general larger angles, the condition is sufficient and supplies no full classification of the optimum outside it.
+
+For the [actual matched waist branch calibrated by classical RH and Cayley](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative), use the [fixed source mounting calculation](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-native-equivalent-marginals): $u=-e_z$ holds exactly, $g=\gamma^{-2}$, $a=(\sqrt2/384)g^2+O(g^3)$, $X/g\to-\sqrt2/24$, $Y\to1$ and $Z=O(g)$. Thus $a\le1/2$ at every sufficiently large source zero height, giving
+
+$$
+R_T^*(\gamma)=R_H^*(\gamma)
+=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
+$$
+
+The leading term follows from $p=2a^2(1-\kappa)+O(a^4)$ and $\kappa=O(g)$. The source section's $O(\gamma^{-14})$ risk interval remains available without the dual condition; at these sufficiently large heights, exact zero risk gap supersedes it. The available asymptotic remainders give no explicit numerical height threshold. The frozen classical-RH input and the physical route calibration retain their respective evidence status.
+
+## Coherent hexagram programs and signed inputs
+
+<a id="mirror-hexagram-coherent-path-sum"></a>
+
+**What endpoints do one and two rounds of the [64 gates](appendix-a-complementary-calibration-design.md#mirror-pole-marking-hexagram-hours) give when the gate labels remain coherent and are then erased?** `MODEL` Use the 12 projective Hurwitz rotor classes, forming the tetrahedral group $A_4$, as an orthonormal program basis. Start at its identity. At each step prepare a fresh control in the uniform superposition of the 64 left and right trigram labels, apply the controlled update $q\mapsto lqr^{-1}$ and project that control back onto its initial superposition. Read the program conditioned on success at every projection. The unnormalized one-step operator is $K=(1/64)\sum_{l,r}U_{l,r}$.
+
+`ARGUED` Let $H$ be the Klein four subgroup of $A_4$. The eight projective trigram rotors uniformly fill the two nonidentity cosets of $A_4/H$. For $m\ge1$ put $t=4^{-m}$. The sums of amplitudes in the three cosets are $\pi_0=(1+2t)/3$ and $\pi_1=\pi_2=(1-t)/3$. Amplitudes add over ordered gate histories. The one-step quotient increment has mean $1/4$ under either nontrivial character, and the four program labels within each coset have equal weight. Each actual label has amplitude $\pi_j/4$. The probability of successful erasure at every step is therefore
+$$
+S_m=\frac14\sum_j\pi_j^2=\frac{1+2\cdot16^{-m}}{12}.
+$$
+In the retained subensemble, the three Hopf coordinate-line probabilities are $\pi_j^2/\sum_k\pi_k^2$. One step gives $S_1=3/32$ and line probabilities $(2/3,1/6,1/6)$. Two steps give $S_2=43/512$ and probabilities $(18/43,25/86,25/86)$. Tracing out the gate labels without coherent projection gives a probability mixture of label histories with line probabilities $\pi_j$. The specified gate weights and control readout define this finite path sum.
+
+<a id="mirror-hexagram-one-two-same-program-ray"></a>
+
+**Can one and two updates in the [finite 64-gate path sum](#mirror-hexagram-coherent-path-sum) give exactly the same program ray?** `MODEL` Apply a calibrated phase to the controlled gate label. Use a minus sign when the left and right trigrams have the same image in $A_4/H$ and a plus sign otherwise. Keep the uniform control preparation and projection at every step. Starting from the identity program, the signed one-step amplitude sums in the three cosets are $(-1/2,1/4,1/4)$.
+
+`ARGUED` This convolution kernel has eigenvalue zero on constants and $-3/4$ on each nontrivial character. For $m\ge1$ the coset amplitude sums therefore form the vector
+$$
+\frac{(-3/4)^m}{3}(2,-1,-1).
+$$
+Its amplitude in each coset is shared equally among four program labels. The probability of obtaining the uniform control output at every step is $S_m=(9/16)^m/6$. Conditional on those outcomes, the full normalized program changes only by a global sign, and its three line probabilities stay at $(2/3,1/6,1/6)$. Reading only the retained program therefore gives exact equivalence of one and two steps. Recording all success flags instead gives $S_2/S_1=9/16$. A coherent comparison of step counts with aligned reference arms, clocks and other phases can also read the relative minus sign supplied by the extra step.
+
+<a id="mirror-hexagram-signed-lift-parity"></a>
+
+**What remains of the [coincident one- and two-step rays](#mirror-hexagram-one-two-same-program-ray) if the observer can compare separate labels for $q$ and $-q$ coherently?** `MODEL` Use the twenty-four Hurwitz unit rotors as orthogonal program labels and start at $|+1\rangle$. Each of the 64 bilateral gates still receives a minus sign for quotient increment zero and a plus sign otherwise. Project every control back onto its uniform state. Measure the parity of central inversion $J|q\rangle=|-q\rangle$.
+
+`ARGUED` The calculation uses quaternion multiplication. Write $T$ for the eight trigrams and $\epsilon_{lr}$ for the sign on a gate address. A step sends an amplitude array $f$ to $(Kf)(q)=\sum_{l,r\in T}\epsilon_{lr} f(l^{-1}qr)/64$. Take $f=K|+1\rangle$, $e=(f+Jf)/2$ and $o=(f-Jf)/2$. In order of $\operatorname{Re}q=-1,-1/2,0,1/2,1$, the values of $64e$ per label are $(-4,2,-4,2,-4)$, and those of $64o$ are $(4,-1,0,1,-4)$. Substitution in the same sum gives $Ke=-3e/4$ and $Ko=-3o/16$. At step $m\ge1$, the success probability and the conditional probability of odd parity are therefore
+$$
+S_m=\frac{(9/16)^m}{12}(1+4\,16^{-m}),\qquad
+P_m(J=-1\mid\text{success})=\frac{4\,16^{-m}}{1+4\,16^{-m}}.
+$$
+Odd parity occurs in one fifth of accepted one-step trials and one in 65 accepted two-step trials. Preparing $(|+1\rangle+|-1\rangle)/\sqrt2$ instead keeps the evolution in the even subspace and recovers the twelve-label program. The step-count distinction depends on the signed information in the preparation.
+
+<a id="mirror-hexagram-input-odd-weight-optimum"></a>
+
+**Which preparation of the two signs at the starting rotor best distinguishes [one successful step from two](#mirror-hexagram-signed-lift-parity)?** `MODEL` Use the minus sign for quotient increment zero. Prepare a coherent superposition of the even state $(|+1\rangle+|-1\rangle)/\sqrt2$ and the odd state $(|+1\rangle-|-1\rangle)/\sqrt2$ with even probability $E$. Use the same relative preparation phase in the two runs. Compare each program conditional on its success.
+
+`ARGUED` The surviving eigenvalues of the filter in the even and odd sectors are $-3/4$ and $-3/16$. The [two rational amplitude arrays](#mirror-hexagram-signed-lift-parity) give squared projections $1/6$ and $2/3$ from the pure even and odd inputs onto their respective surviving eigenspaces. Set $\rho=4(1-E)/E$. After $m$ successful steps the odd-to-even odds are $\rho/16^m$. The ray within either sector is fixed, so the pure-state trace distance between one and two steps is
+$$
+D=\frac{12\sqrt{\rho}}{\sqrt{(\rho+16)(\rho+256)}}.
+$$
+Differentiating $D^2$ gives the maximum at $\rho=64$, or $E=1/17$. The conditional odd probabilities are then $4/5$ and $1/5$. A parity measurement alone attains the maximum distance $D=3/5$. A pure parity input gives coincident accepted rays at the two depths. This comparison is per accepted preparation. The number of trials needed also depends on the erasure success rates.
+
+<a id="mirror-hexagram-one-two-rh-swap-prime"></a>
+
+**How can a zeta-zero clock reveal a phase error when the [one- and two-step program rays coincide](#mirror-hexagram-one-two-same-program-ray)?** `MODEL` Start two programs at the identity label. Apply one step to the first and two to the second. Each step gives quotient increment zero a phase $-e^{i\delta}$ and gives the other two increments a positive sign. Each program has fresh independent controls. The same $\delta$ applies to the whole pair. When all control erasures succeed, measure the swap of the two programs. Let $Q$ be the probability per attempted pair of both successful erasure and an antisymmetric outcome.
+
+`ARGUED` The three Fourier coefficients are $x=(1-e^{i\delta})/2$ and $y=-(1+2e^{i\delta})/4$ with multiplicity two. Set $a=|x|^2=\sin^2(\delta/2)$ and $b=|y|^2=(9-8a)/16$. Including the normalization of the inverse Fourier transform and the four equal-amplitude labels per coset gives success probabilities $(a+2b)/12$ and $(a^2+2b^2)/12$ at one and two steps. The Gram determinant of the two unnormalized outputs is $2ab|x-y|^2/12^2$. The antisymmetric projection takes half this value. Since $x-y=3/4$,
+$$
+Q(\delta)=\frac{ab}{256}=\frac{3-\cos\delta-2\cos(2\delta)}{8192}.
+$$
+At the calibrated sign $\delta=0$, the accepted programs give zero antisymmetric outcomes. Now draw one signed ordinate $\gamma$ with the book's normalized Poisson weights and set $\delta=g\gamma$. The mean per attempt is $[3-F_\eta(g)-2F_\eta(2g)]/8192$. By the [classical RH zero clock and explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), the first positive prime corner occurs at $g=(\log2)/2$. Only the doubled frequency reaches the prime two there. The right derivative minus the left is $-\eta\log2/(2048Z\sqrt2)$. This corner belongs to the full spectrum. A finite table gives a smooth cosine sum.
+
+<a id="mirror-hexagram-all-equal-one-two-phase-masks"></a>
+
+**Which phase choices for the [uniformly controlled 64 gates](#mirror-hexagram-one-two-same-program-ray) give the same program ray after one and two steps?** `MODEL` Start at the identity label and read the program when every control erasure has succeeded. The phase depends only on the gate's increment $r=0,1,2$ in the cyclic quotient of order three and is the same at every step. Write $a_r$ for the three complex amplitudes. Their magnitudes are $1/2,1/4,1/4$, in that order. The comparison uses the whole ray on the twelve projective program labels.
+
+`ARGUED` Put $\omega=e^{2\pi i/3}$ and $\lambda_k=\sum_{r=0}^2 a_r\omega^{-kr}$. Amplitudes are uniform within each coset. The one- and two-step outputs thus define the same ray exactly when $\lambda_k^2=c\lambda_k$ for every $k$ and a common nonzero $c$. Every nonzero Fourier coefficient must equal $c$. A single nonzero coefficient gives three amplitudes of equal magnitude by Fourier inversion. Three nonzero coefficients give $a_1=a_2=0$. Both possibilities contradict the gate weights. Exactly one coefficient therefore vanishes. Calling its index $j$, inversion gives
+$$
+a_0=2c/3,\qquad a_r=-c\omega^{jr}/3\quad(r=1,2),\qquad |c|=3/4.
+$$
+Conversely every $j=0,1,2$ gives the required ray. Up to a common phase these are the three possible settings. In each one an additional step multiplies the success-branch amplitude by $c$, giving a two-to-one-step success probability ratio of $9/16$. Recording successes and failures distinguishes the step counts statistically.
+
+<a id="mirror-hexagram-signed-phase-fidelity-bound"></a>
+
+**Can retuning the three gate phases erase the step-count difference in the [twenty-four-label program](#mirror-hexagram-signed-lift-parity)?** `MODEL` Start at $|+1\rangle$. Allow arbitrary phases depending only on the increment in the quotient of order three and reuse the setting at each step. Let $F_{\rm s}$ and $F_{\rm p}$ denote the fidelities between the accepted one- and two-step states in the signed and projective programs, respectively. Fidelity is the squared modulus of the normalized inner product.
+
+`ARGUED` The eight trigrams occupy two conjugacy classes of size four. Their class averages act as $\omega^{\pm j}$ in the quotient characters $\chi_j$ and as $\omega^{\pm j}/2$ in the defining two-dimensional rotor representation twisted by $\chi_j$. Each trigram has real part $1/2$, so its two-dimensional trace is one. Its trace in the three-dimensional rotation representation is zero. The three characters, three doublets and one triplet exhaust the irreducible representations of the binary tetrahedral group, with squared dimensions summing to twenty-four. Each step uses one left class average and one inverse right class average. Consequently a one-dimensional step coefficient $\lambda_j$ is paired with $\lambda_j/4$ in the corresponding doublet. The triplet coefficient vanishes.
+
+Starting from the identity label gives each representation a norm weight equal to its squared dimension divided by the group order. Relative to the projective program, the squared unnormalized norm at step $m\ge1$ gains a factor $(1+4/16^m)/2$. The unnormalized overlap at steps one and two gains a factor $(1+4/64)/2$. Normalization gives
+$$
+F_{\rm s}=\frac{289}{325}\,F_{\rm p}\ \le\ \frac{289}{325}.
+$$
+Each of the [three projective phase settings](#mirror-hexagram-all-equal-one-two-phase-masks) attains the bound. Even at the optimum the trace distance between the two pure signed programs is $6/\sqrt{325}$. The bound is sharp over all three phases with the specified gate weights, input and success readout.
+
+## Testing rotor averages with endpoint moments
+
+<a id="mirror-hexagram-discrete-haar-endpoint-test"></a>
+
+**How can an endpoint measurement test whether the [64-gate path sum](#mirror-hexagram-coherent-path-sum) reproduces a continuous rotor average?** `MODEL` Start at $+1$ and write a unit quaternion as $q=(q_0,q_1,q_2,q_3)$. Take normalized round Haar measure on $S^3$ as the continuous benchmark. Read the program's endpoint label and evaluate
+$$
+A(q)=q_2^2(q_0^2-q_1^2)^2.
+$$
+The bilateral gates preserve the group of Hurwitz units. Its twenty-four points consist of eight signed coordinate vectors and sixteen points with all coordinates $\pm1/2$. In the first set either $q_2=0$ or $q_0=q_1=0$. In the second $q_0^2=q_1^2$. Every endpoint thus reads zero for any number of steps, gate weights or postselection on gate labels. The observable is invariant under $q\mapsto-q$, so it also works on projective labels.
+
+`ARGUED` Under the round measure, distinct-coordinate moments give $\mathbb E(q_0^4q_2^2)=3/192$ and $\mathbb E(q_0^2q_1^2q_2^2)=1/192$. Expanding gives $\mathbb E A=1/48$. Six is the least degree of any polynomial vanishing at all twenty-four Hurwitz endpoints with nonzero continuous mean. Give each of the twenty-four Hurwitz endpoints probability $1/24$. Coordinate sign symmetry makes every monomial with an odd exponent average to zero under this endpoint measure. At degrees two and four the remaining moments are $\mathbb E q_i^2=1/4$, $\mathbb E q_i^4=1/8$ and $\mathbb E q_i^2q_j^2=1/24$ for $i\ne j$, all equal to their round values. The test distinguishes the specified endpoint measures. An integral on whole paths also needs path weights and a readout.
+
+<a id="mirror-hexagram-two-rotor-cuts-seventh-moments"></a>
+
+**Can two readings of the same endpoints at different orientations remove the [sixth-degree discrepancy](#mirror-hexagram-discrete-haar-endpoint-test) from the continuous average?** `MODEL` Prepare $q$ uniformly on the twenty-four Hurwitz endpoints $G$. Add a calibrated reference rotation $h=(1+i)/\sqrt2$. With equal probability read $q$ or $hq$ and average in a common coordinate system. The uniform preparation and the extra reference rotation are experimental settings. Left multiplication by $h$ sends $G$ onto the twenty-four points with exactly two nonzero coordinates, each $\pm1/\sqrt2$.
+
+`ARGUED` Each set is invariant under coordinate permutations and sign changes. Its second and fourth moments agree with the round measure. For distinct $i,j,k$, summing over the points gives the sixth moments below.
+
+| Endpoint reading | $G$ | $hG$ | Equal mixture | Round Haar mean |
+| --- | ---: | ---: | ---: | ---: |
+| $q_i^6$ | $3/32$ | $1/16$ | $5/64$ | $5/64$ |
+| $q_i^4q_j^2$ | $1/96$ | $1/48$ | $1/64$ | $1/64$ |
+| $q_i^2q_j^2q_k^2$ | $1/96$ | $0$ | $1/192$ | $1/192$ |
+
+Every polynomial endpoint average through degree seven is therefore exact. The first row also forces equal weights on the two settings to reproduce the round sixth moment. At degree eight the combined mean of $q_i^8$ is $15/256$ and the round mean is $7/128$, a difference of $1/256$. Two orientations of one endpoint set cancel a discrepancy of known degree, and the same coordinate reveals its next failure.
+
+## Preparing uniform gate endpoints and measuring cut errors
+
+<a id="mirror-hexagram-uniform-two-step-source"></a>
+
+**The [two-orientation endpoint average](#mirror-hexagram-two-rotor-cuts-seventh-moments) needs a uniform rotor input. How many native gate steps suffice?** `MODEL` Start at $+1$. At each step draw an independent uniform left and right trigram pair, update $q\mapsto lqr^{-1}$ and record the ordered address. Accept or discard a trial on the basis of its address history. The target is to make all twenty-four signed endpoint labels equiprobable among accepted trials.
+
+`ARGUED` Set $N_0(+1)=1$ and all other initial counts to zero. Count recursively by $N_{m+1}(q)=\sum_{l,r}N_m(l^{-1}qr)$. The gate-word counts below are **per individual endpoint**.
+
+| $\operatorname{Re}q$ | $-1$ | $-1/2$ | $0$ | $1/2$ | $1$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Number of endpoints | 1 | 8 | 6 | 8 | 1 |
+| One step $N_1(q)$ | 0 | 1 | 4 | 3 | 8 |
+| Two steps $N_2(q)$ | 144 | 140 | 192 | 180 | 240 |
+
+One step cannot reach $-1$. Among the $4096$ equally likely two-step words, at least $140$ lead to each endpoint. Fix an address ordering and retain the first $140$ words at each endpoint. Acceptance is $24\cdot140/4096=105/128$. Independent retries yield uniform samples. Any two-step filter that keeps the endpoint and accepts equal mass there is limited by the mass of $140$ words at the least frequent endpoint. This proves optimality for the specified filter. If only projective labels are read, a single step suffices. Pooling $q$ and $-q$ supplies at least four addresses per label. Keeping four at each gives acceptance $3/4$.
+
+<a id="mirror-hexagram-rational-cut-signed-error"></a>
+
+**If a rational unit rotor approximates the [second reading orientation](#mirror-hexagram-two-rotor-cuts-seventh-moments), how large does the angular error look to an observer?** `MODEL` Mix the two settings equally and take the second left rotor to be $h=(c,s,0,0)$ with $c=\cos\theta$, $s=\sin\theta$. Write $x,y$ for the first two observed coordinates. Use the round average as reference and measure the axial bias $B=\mathbb E x^6-5/64$ and the signed mixed moment $M=\mathbb E(x^5y)$. Both readings are invariant under a global rotor sign change.
+
+`ARGUED` In the rotated half the first two coordinates become $cx-sy,sx+cy$. Expanding with the original moments $\mathbb E x^6=3/32$ and $\mathbb E(x^4y^2)=1/96$ gives $B=(c^2-s^2)^2/64$. Differentiation in $\theta$ gives $B'=-6M$ because the unrotated mixed moment vanishes. Hence
+$$
+M=\frac{cs(c^2-s^2)}{48},\qquad 144M^2=B(1-64B).
+$$
+Put $\theta=\pi/4+\epsilon$. The leading axial bias is $\epsilon^2/16$, while the mixed moment starts at $-\epsilon/48$ and resolves the direction of a small misalignment. For a rational $r\in[0,1]$, take $c=(1-r^2)/(1+r^2)$ and $s=2r/(1+r^2)$. Both readings then use exact fractions and their errors can be made arbitrarily small by taking $r$ close to $\sqrt2-1$. The two orders of error come from reading the same endpoints in different ways. The calibrated homogeneous direction $[1:1:0:0]$ itself has an exact rational description.
+
+<a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a>
+
+**If a zeta-zero clock turns the observer's cut, how do the [axial and mixed moments](#mirror-hexagram-rational-cut-signed-error) locate the reference orientation?** `MODEL` Draw a signed zero ordinate $\gamma$ with the [Poisson weights of the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). Set the second reading orientation to $\theta=\pi/4+e+g\gamma$, where $e$ is a fixed offset and $g$ is the gain. Conditional on $\gamma$, read a uniform endpoint or its left-rotated image with equal probability. Let $\overline B,\overline M$ include averaging over the clock.
+
+`ARGUED` Using $B=\cos^2(2\theta)/64$, $M=\sin(4\theta)/192$ and the pairing of positive and negative ordinates gives
+$$
+1-128\overline B-i\,192\overline M=e^{4ie}F_\eta(4g).
+$$
+At $g=0$ the two real readings together determine the fixed offset modulo $\pi/2$. Set the calibrated offset $e=0$. The mean mixed moment vanishes at every gain. To read its fluctuations, prepare two independent endpoints and two independent choices of orientation conditional on a single common $\gamma$, then multiply the two observed values of $x^5y$. Conditional independence gives the expectation $\mathbb E_\gamma[M(\gamma)^2]$. Hence
+$$
+\overline B=\frac{1-F_\eta(4g)}{128},\qquad
+\mathbb E_\gamma[M(\gamma)^2]=\frac{1-F_\eta(8g)}{73728}.
+$$
+In the full-spectrum explicit formula the first positive prime corners of these readings occur at $(\log2)/4$ and $(\log2)/8$, respectively. Drawing the two zeros independently would give mean product $\overline M^2=0$. Seeing the second corner thus depends on sharing a clock across the two observations.
+
+<a id="mirror-hexagram-heat-endpoint-positive-time"></a>
+
+**Starting at the same unit rotor, how soon can an endpoint distinguish the [finite gate paths](#mirror-hexagram-discrete-haar-endpoint-test) from continuous diffusion?** `MODEL` In the continuous experiment use Brownian paths on the unit $S^3$ starting at $q=(1,0,0,0)$, with generator $\Delta_{S^3}/2$, and read the unrestricted endpoint at heat time $t$. This specifies a Euclidean-time path measure. In the discrete experiment read the same endpoint observable $A(q)=q_2^2(q_0^2-q_1^2)^2$. Every allowed gate path gives zero.
+
+`ARGUED` Let $L$ be the Euclidean Laplacian in the four ambient coordinates. For a homogeneous polynomial $P$ of degree $d$, restriction to the unit sphere gives $\Delta_{S^3}P=LP-d(d+2)P$. Direct differentiation gives $LA=2(q_0^2-q_1^2)^2+8q_2^2(q_0^2+q_1^2)$, $L^2A=32(q_0^2+q_1^2+q_2^2)$ and $L^3A=192$. Set $b_j(t)=\mathbb E[(L^j A)(q_t)]$, with initial values $(0,2,32,192)$. Solving the heat equation in ascending degree gives $b_1=1+\tfrac12e^{-4t}+\tfrac12e^{-12t}$ and
+$$
+b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
+$$
+Since $b_0'+24b_0=b_1/2>0$ and $b_0(0)=0$, the integrating factor gives $b_0(t)>0$ for every $t>0$. Its initial slope is one and its long-time limit is the uniform endpoint value $1/48$. In these fixed endpoint coordinates, arbitrarily long gate words, reweighting and selection by gate history therefore cannot give weak convergence to the heat-kernel law at any fixed positive time. The bounded continuous observable $A$ separates the distributions.
+
+## First-hit readings and clock sharing between registers
+
+<a id="mirror-hexagram-first-hit-pulse-reads-order"></a>
+
+**The routes through $i,j$ and $j,i$ share their bisector. Can one operation during travel reveal their order?** `MODEL` Both paths run from $p=1$ to $-p$ along three quarter circles at speed $3/5$, taking coordinate time $5\pi/2$ and proper time $2\pi$. Their endpoint pointer, spin and zero clocks coupled only to total proper time agree. Trigger an ideal pulse on the first equator hit that reverses the phase of the pointer component along $p$, acting as $I-2pp^\mathsf T$. At each equator point $p$ is a unit tangent, so the pulse requires no prior identification of the first waypoint.
+
+`ARGUED` Let $u$ be that first waypoint and $P_u$ the transport from the north pole to $u$. The first leg sends $P_uu=-p$, so the pulse pulled back to the input frame is $P_u^{-1}(I-2pp^\mathsf T)P_u=I-2uu^\mathsf T$. Removing the common known transport $H_w$ at the endpoint leaves exactly this operation. Prepare $x=(i+k)/\sqrt2$. A first hit at $i$ gives $(-i+k)/\sqrt2$ and a first hit at $j$ gives $(i+k)/\sqrt2$. These states are orthogonal, permitting a single ideal readout to distinguish the two orders. The additional observable comes from the pulse at first passage. On the real tangent space the pulse has determinant minus one. Its negative is a spatial half-turn about the polar tangent, producing the same two orthogonal final rays.
+
+<a id="mirror-hexagram-first-hit-rh-order-clock"></a>
+
+**With both paths synchronized in total proper time, can a [first-equator pulse](#mirror-hexagram-first-hit-pulse-reads-order) driven by the zero clock distinguish the waypoint order?** `MODEL` Compare first $i$ then $j$ with first $j$ then $i$. Set $\delta=g\gamma$, drawing a signed ordinate with the [zero clock using the frozen classical RH](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) and normalized characteristic function $F_\eta$. At first passage multiply the polar component of the pointer by $e^{i\delta}$. Path lengths, speeds, total proper times and endpoint calibration agree. Prepare $x=(i+k)/\sqrt2$ and detect $y=(-i+k)/\sqrt2$ in the calibrated output.
+
+`ARGUED` A first hit at $i$ gives $(e^{i\delta}i+k)/\sqrt2$ after calibration. A first hit at $j$ always gives $x$. Pairing makes $F_\eta(g)$ real. Averaging over the hidden ordinate makes the first output diagonal in $x,y$ with weights $(1+F_\eta(g))/2,(1-F_\eta(g))/2$. The $y$ port therefore never falsely reports first $i$ on the other order, and detects first $i$ with probability $[1-F_\eta(g)]/2$. This is the best such rate for the specified input since a zero-false-alarm effect must annihilate $x$. For equally likely orders with a guess required every time, the optimal correctness is $(3-F_\eta(g))/4$. The full-spectrum port probability has its first positive prime corner at $g=\log2$, with right-minus-left derivative jump $-\eta\log2/(2Z\sqrt2)$. The location of the pulse produces the distinction although the total clock difference vanishes.
+
+<a id="mirror-hexagram-first-hit-all-ordered-classes"></a>
+
+**How finely does a [first-hit phase pulse](#mirror-hexagram-first-hit-pulse-reads-order) resolve the twenty-four ordered waypoint pairs?** `MODEL` Multiply the polar component by a known $z=e^{i\delta}$ on first passage. Repeat the same unknown route and reconstruct its full three-dimensional endpoint pointer operation up to a common phase. In the $i,j$ plane let $s=\pm1$ be the product of the two waypoint coordinate signs. The spectator axis $k$ stays fixed.
+
+`ARGUED` The endpoint operation is $H_w[I+(z-1)uu^\mathsf T]$, where $u$ is the first waypoint. Fix the common phase using the spectator component. In the $i,j$ plane the orders starting on the $i$ and $j$ axes give respectively
+$$
+-s\begin{pmatrix}0&1\\z&0\end{pmatrix},\qquad
+-s\begin{pmatrix}0&z\\1&0\end{pmatrix}.
+$$
+The unique nonzero diagonal entry identifies the spectator and separates the three coordinate planes. Within a plane, for $z\ne\pm1$ the two off-diagonal entries identify both $s$ and the first axis. This gives twelve distinct processes, each retaining only the ambiguity of reversing both waypoints. For $z=1$ only the sign product is visible within a plane. For $z=-1$, reversing that product and swapping the order leave the matrix unchanged. Both cases give six processes. The half-cycle phase that cleanly separates a known pair of orders thus merges other routes in the full catalogue.
+
+<a id="mirror-hexagram-two-hit-echo-clock-sharing"></a>
+
+**If the [zero-clock pulse](#mirror-hexagram-first-hit-rh-order-clock) is applied on entering and leaving the equator, does the second pulse strengthen or erase the order reading?** `MODEL` The route first hits the equator at $u$ and starts leaving it at $v$. Both events add a phase to the polar component $p$. Throughout the equatorial leg from $u$ to $v$, $p$ is the same parallel tangent vector. Pulling the two pulses back to the initial frame makes both act on $u$, so their phases add. Continue reading the $y$ port on the first-$i$ route. The corresponding first-$j$ port stays dark.
+
+`ARGUED` With a common $\gamma$ and gains of the same sign, the port probability is $[1-F_\eta(2g)]/2$. Opposite gains on the same draw cancel the phase in every trial. Independent draws give $[1-F_\eta(g)^2]/2$ with either sign choice. Let $\alpha$ be the fraction of common-clock same-sign trials, $\beta$ the fraction of common-clock opposite-sign trials and $q=1-\alpha-\beta$ the independent fraction. Then
+$$
+P(g)=\frac{1-\alpha F_\eta(2g)-\beta-qF_\eta(g)^2}{2}.
+$$
+The right-minus-left derivative jump of the full-spectrum curve at $g=(\log2)/2$ is $-\alpha\eta\log2/(Z\sqrt2)$ because the independent term is smooth there. This jump fixes $\alpha$. At any gain with $F_\eta(g)^2\ne1$, divide the measured $2P(g)-\alpha[1-F_\eta(2g)]$ by $1-F_\eta(g)^2$ to obtain $q$, hence all three fractions. The comparison uses a known first-$i$ route and the specified phase intervention at both waypoints.
+
+<a id="mirror-hexagram-first-hit-quarter-phase-catalogue"></a>
+
+**Which equator pulse best distinguishes the [twelve ordered-route classes](#mirror-hexagram-first-hit-all-ordered-classes) in one traversal?** `MODEL` Use a uniform prior and a pointer maximally entangled with a three-dimensional reference. Apply $z=e^{i\delta}$ on the first equator hit. Different coordinate planes have disjoint matrix-entry support, so the plane can be identified exactly. The four normalized process vectors for one plane are $(1,-s,-sz)/\sqrt3$ and $(1,-sz,-s)/\sqrt3$ with $s=\pm1$.
+
+`ARGUED` Put $c=\cos\delta$. Distinct outputs have overlap magnitudes within a plane of $1/3,|1+2c|/3$ or $|1-2c|/3$. Taking $c=0$ minimizes the largest overlap. Every within-plane pair then has trace distance $2\sqrt2/3$. The frame operator, the sum of the four state projectors, has eigenvalues $4/3,4(1+c)/3,4(1-c)/3$. Swapping the off-diagonal coordinates and flipping their signs together permute the inputs transitively. The [symmetric square-root measurement](appendix-a-complementary-calibration-design.md#mirror-hexagram-k-successful-bisector-memories) therefore attains the best guessing probability
+$$
+P(\delta)=\frac{\bigl(1+\sqrt{1+c}+\sqrt{1-c}\bigr)^2}{12}.
+$$
+A quarter-cycle pulse $z=\pm i$ gives $P=3/4$. The four process states in each three-dimensional plane subspace form an equiangular tight frame. The information about waypoint order changes with the phase applied at the same cut. At $z=1$ or $z=-1$ there are six distinct processes for twelve equally likely route labels. The formula includes the ambiguity between labels sharing a process.
+
+<a id="mirror-hexagram-all-inputs-first-hit-bound"></a>
+
+**The [quarter-cycle pulse](#mirror-hexagram-first-hit-quarter-phase-catalogue) achieves $3/4$ correctness with a maximally entangled pointer. Can an arbitrary reference improve on this in one traversal?** `MODEL` The sole trigger is still the first equator hit, with one preset phase applied to the polar component. The twelve route classes are equally likely. The observer must guess one full class label and may prepare any joint pointer–reference state.
+
+`ARGUED` Even if the plane is supplied in advance, its four full process matrices belong to one three-dimensional operator space. One matrix entry is the spectator diagonal and the other two are the opposite transfers within the plane. Acting on any one purified input produces four states spanning at most three dimensions. Their average correct-label probability is bounded by the sum of the four measurement effects' traces on that space divided by four, hence by $3/4$. Increasing the reference dimension leaves the bound unchanged. The [constructed readout](#mirror-hexagram-first-hit-quarter-phase-catalogue) attains $3/4$ on every class and therefore also maximizes worst-case correctness. Reversing both waypoints still gives the same process label.
+
+## Two-traversal readings, input correlations and common reversal
+
+<a id="mirror-hexagram-two-traversals-exact-order-class"></a>
+
+**If the same unknown route can be used twice, can all twelve classes be decoded exactly beyond the [one-traversal bound of $3/4$](#mirror-hexagram-all-inputs-first-hit-bound)?** `MODEL` Send one three-dimensional pointer on each traversal. Apply the first-equator phases $+\mathrm i$ and $-\mathrm i$, where $\mathrm i$ denotes the imaginary unit. Prepare the two inputs and a reference as $\sum_{a,b}\sqrt{W_{ab}}\,|a,b\rangle|a,b\rangle_R$, indexed by the three coordinate axes. Give every diagonal pair $W_{aa}=1/12$ and each of the six off-diagonal pairs weight $1/8$. The weights sum to one. Keep the reference until the joint endpoint measurement.
+
+`ARGUED` Within a plane give the two plane axes values $e=1,-1$ and the spectator value zero. By the [two order matrices](#mirror-hexagram-first-hit-all-ordered-classes), the four classes relative to one fixed class have input phases $\mathrm i^{m e(a)}$ for $m=0,1,2,3$. The second pulse is conjugated, so the two uses together give $\mathrm i^{m(e(a)-e(b))}$. The difference is uniform modulo four: the three diagonal cells give residue zero total weight $1/4$, the two ordered cells between the plane axes give residue two weight $1/4$, and the remaining four cells give residues one and three weight $1/4$ each. The four characters are orthogonal, so the four joint outputs in a plane are pairwise orthogonal.
+
+Different coordinate planes implement different transpositions. Their output labels differ on every common input basis vector, and retaining the reference makes the corresponding joint states orthogonal as well. Thus one endpoint projection decodes all twelve classes when the same unknown class is used twice with calibrated phases and reference. Simultaneous reversal of the two waypoints still belongs to the same class.
+
+<a id="mirror-hexagram-two-cut-required-input-correlations"></a>
+
+**Are the correlated input weights in the [exact two-traversal readout](#mirror-hexagram-two-traversals-exact-order-class) necessary?** `MODEL` Keep the conjugate quarter-cycle pulses at first equator passage and allow a general parallel input. Purify it with a reference. Let $W_{ab}$ be the joint probabilities of the two pointers' coordinate labels. Perfect decoding of all twelve classes requires four mutually orthogonal joint outputs within each plane.
+
+`ARGUED` Within a plane every relative process is diagonal in the input basis, so orthogonality depends only on $W$. Vanishing of the nonconstant Fourier coefficients is equivalent to uniformity of $e(a)-e(b)$ modulo four. For plane axes $i,j$ and spectator $k$, residue zero gives $\sum_a W_{aa}=1/4$, residue two gives $W_{ij}+W_{ji}=1/4$, and residue one gives $W_{ik}+W_{kj}=1/4$. Apply these equations in all three planes. Put $D_{ab}=W_{ab}-1/8$ for $a\ne b$. Then $D_{ab}=-D_{ba}$, and the remaining equations give $D_{ik}=D_{jk}$, $D_{ij}=-D_{jk}$ and $D_{ij}=D_{ik}$. Every off-diagonal cell is thus exactly $1/8$. The diagonal cells may be nonnegative with total $1/4$. These weights suffice when orthogonal reference labels record the input pair coherently.
+
+Independent preparations would give $W_{ab}=p_aq_b$. Equal positive values for all off-diagonal cells force both marginals to be uniform, giving $1/9$ in each cell, incompatible with $1/8$. This proves a cross-traversal correlation requirement for this parallel readout.
+
+<a id="mirror-hexagram-controlled-spin-lifts-common-reversal"></a>
+
+**The [two pointer traversals](#mirror-hexagram-two-traversals-exact-order-class) identify twelve classes. How can the observer distinguish the two histories obtained by reversing both waypoints?** `MODEL` Common reversal preserves the pulsed pointer transport and sends the oriented bisector $w$ to $-w$. In a fixed spin frame the spin operations $S_w=-w$ and $S_{-w}=-S_w$ differ by an overall sign. If only the endpoint channel is available, every fixed number of channel calls with an auxiliary system gives identical statistics, since a channel is insensitive to the operator's common phase.
+
+`ARGUED` Add a calibrated spin bypass during the first traversal. For control zero, send the spin through an identity reference arm. For control one, transport it along the unknown route. In both arms the pointer traverses the prescribed route and receives its pulse. Start the control in equal superposition and align the branch clocks and auxiliary records. For spin input $\psi$ the additional state at the end is $(|0\rangle\psi+|1\rangle S_w\psi)/\sqrt2$ and can be held alongside the pointer outputs. Once the twelve-class label has been decoded, select a representative orientation $w_0$ and apply $S_{w_0}^\dagger$ on control one. The control then reads plus for the representative and minus for common reversal. The two outcomes are orthogonal, resolving all twenty-four signed histories within the same two traversals in this reference setting. An unknown fixed bypass phase can absorb a change of orientation by shifting by $\pi$, so the result requires phase calibration.
+
+## Rejection rates with fixed and moving zero cutoffs
+
+<a id="mirror-hexagram-two-quarter-pulse-rh-noise"></a>
+
+**When the [two-traversal decoder](#mirror-hexagram-two-traversals-exact-order-class) sees two imperfect pulses driven by a common zero clock, which labels can be confused?** `MODEL` Keep the ideal weights and endpoint projections, and apply the conjugate pulses $\mathrm i e^{i\delta}$ and $-\mathrm i e^{-i\delta}$ with $\delta=g\gamma$. Draw a signed zero with the [full-spectrum Poisson weights](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). Phases preserve each plane's support, so no event moves to a different plane.
+
+`ARGUED` Take the route starting on the $i$ axis. Group the nine input cells by $e(a)-e(b)$ modulo four. Their noise-weighted amplitude sums are
+$$
+\frac14,\qquad \frac{1+e^{i\delta}}8,\qquad \frac{\cos\delta}4,\qquad \frac{1+e^{-i\delta}}8 .
+$$
+The four in-plane readout amplitudes are the discrete Fourier transform of these entries. The label two positions from the true one has zero amplitude in every trial because the even and odd groups have equal sums. Pairing positive and negative zeros makes the two neighbors equiprobable. Put $F_1=F_\eta(g),F_2=F_\eta(2g)$. The per-trial probabilities are
+$$
+P_{\rm correct}=(3+4F_1+F_2)/8,\quad
+P_{\rm each\ neighbor}=(1-F_1)/8,\quad
+P_{\rm opposite}=0,\quad P_{\rm reject}=(3-2F_1-F_2)/8 .
+$$
+They sum to one. The correct and rejection probabilities meet their first positive prime corner at $g=(\log2)/2$, with derivative jumps $+\eta\log2/(4Z\sqrt2)$ and its negative. The neighboring labels first meet a positive corner at $\log2$. These gain locations use the full-spectrum explicit formula. A finite zero table gives smooth readings.
+
+<a id="mirror-hexagram-neighbor-rejection-region"></a>
+
+**Which noise models can be checked from one gain setting in the [two conjugate-pulse experiment](#mirror-hexagram-two-quarter-pulse-rh-noise)?** `MODEL` Allow an arbitrary symmetric calibration phase $\delta$. Write $N$ for the summed probability of the two neighbors, $R$ for rejection and $X=1-\cos\delta\in[0,2]$. The port formulas give
+$$
+\mathbb E X=4N,\qquad \mathbb E X^2=4(3N-R).
+$$
+
+`ARGUED` The moment bounds $(\mathbb EX)^2\le\mathbb EX^2\le2\mathbb EX$ place every readout in
+$$
+0\le N\le\tfrac12,\qquad N\le R\le3N-4N^2 .
+$$
+Both boundaries are attainable. For the lower boundary take phases zero and $\pi$ with probability $2N$ on $\pi$. For the upper boundary keep the cosine equal to $1-4N$ and choose opposite phases symmetrically. Mixing the two laws at the same $N$ fills the entire interval between the boundaries. The ports therefore measure the cosine-deficit variance $4(3N-R-4N^2)$, although multiple phase laws can give the same interior probability pair. The paired zero clock obeys this feasibility test at every gain.
+
+<a id="mirror-hexagram-only-rejection-recovers-zero-clock"></a>
+
+**Can the observer recover the zero clock using only the rejection flag of the [two-traversal reader](#mirror-hexagram-two-quarter-pulse-rh-noise)?** `MODEL` Keep the same symmetric frequency law at every gain and set $D(g)=1-F(g)$. The rejection probability $R(g)=[2D(g)+D(2g)]/8$ is common to all twelve true route labels. The identity of a wrong neighboring label may be discarded.
+
+`ARGUED` Solve for $D(g)=4R(g)-D(2g)/2$ and iterate to obtain
+$$
+D(g)=4\sum_{j=0}^{m-1}(-1/2)^j R(2^jg)+(-1/2)^m D(2^m g).
+$$
+The last term has magnitude at most $2^{1-m}$. With absolute error at most $\epsilon$ on every measured rejection probability, omitting the last term gives error at most $8(1-2^{-m})\epsilon+2^{1-m}$ and requires gains through $2^{m-1}g$. Exact rejection probabilities at all positive gains recover $F$. A symmetric probability law is uniquely determined by its characteristic function.
+
+For the [full-spectrum Poisson zero clock](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), take an integer $n\ge2$. At $g=\log n$ the fundamental and doubled frequencies sample $n$ and $n^2$. The rejection curve's right-minus-left derivative jump is $-\eta[\Lambda(n)/\sqrt n+\Lambda(n^2)/n]/(4Z)$. Both terms can be checked with the same arithmetic function. If $n$ is not a prime power the derivative is continuous there.
+
+<a id="mirror-hexagram-rejected-fraction-small-gain"></a>
+
+**At small gain the [two-traversal reader](#mirror-hexagram-two-quarter-pulse-rh-noise) rarely errs. Among the erroneous trials, does a fixed zero table give the same rejection share as the full zero clock?** `MODEL` Let $N$ be the total probability of either neighboring label and $R$ the rejection probability. Put $D(g)=1-F(g)$. The port probabilities give $N=D(g)/4$ and $R=[2D(g)+D(2g)]/8$. Wherever $D(g)>0$, the rejection share among errors is
+$$
+\frac{R}{R+N}=\frac{2+r}{4+r},\qquad r=\frac{D(2g)}{D(g)} .
+$$
+
+`ARGUED` For any symmetric phase sampling, $1-\cos(2x)=2(1-\cos x)(1+\cos x)$ implies $0\le r<4$. The upper bound is strict when $D(g)>0$ since every sample contributing positive weight has $\cos x<1$. For a fixed finite table with positive second moment $V$, $D(g)=Vg^2/2+O(g^4)$, so the rejection share tends to $3/4$ as the gain vanishes. The full Poisson-weighted paired spectrum has the small-gain cusp $D(g)\sim c_\eta |g|\log(1/|g|)$, giving $r\to2$ and a rejection share of $2/3$. The total error probabilities vanish in both cases while their internal proportions retain the effect of truncation.
+
+<a id="mirror-hexagram-moving-zero-cutoff-crossover"></a>
+
+**Can the [finite-table and full-spectrum rejection shares](#mirror-hexagram-rejected-fraction-small-gain) be joined by a computable limit as the zero table grows?** `MODEL` Keep signed ordinates through height $H$, normalize by their total mass $Z_H$, and fix the Poisson width $\eta>0$. Take $g\downarrow0$ with $gH\to a$ for $0<a<\infty$. Compare $g$ and $2g$ using the same table. Define
+$$
+J(a)=\int_0^a\frac{1-\cos u}{u^2}\,du .
+$$
+
+`ARGUED` Pairing gives $D_H(g)=1-F_{\eta,H}(g)$ as $2\eta/Z_H$ times the positive-ordinate sum $\sum_{\gamma\le H}(1-\cos(g\gamma))/(\eta^2+\gamma^2)$. The leading Riemann–von Mangoldt count is $T\log T/(2\pi)$. Restrict $u=g\gamma$ to $[\epsilon,a]$. The rescaled counting measure $g\,dN(u/g)/\log(1/g)$ converges weakly there to $du/(2\pi)$. Near zero, $1-\cos(g\gamma)\le g^2\gamma^2/2$ bounds the omitted part by $O(\epsilon)$ in the upper limit after division by $g\log(1/g)$. Take $g$ to zero and then $\epsilon$ to zero, using $Z_H\to Z$. Thus
+$$
+\frac{D_H(g)}{g\log(1/g)}\ \longrightarrow\ \frac{\eta}{\pi Z}J(a),\qquad
+\frac{D_H(2g)}{D_H(g)}\ \longrightarrow\ r(a)=\frac{2J(2a)}{J(a)} .
+$$
+The rejection share among errors tends to $(2+r(a))/(4+r(a))$. As $a\downarrow0$, $J(a)\sim a/2$ gives the limit $3/4$. As $a\to\infty$, $J(\infty)=\pi/2$ gives $2/3$. Each finite positive $a$ yields a share strictly between them.
+
+## Dark ports and observer memory on antipodal windings
+
+<a id="mirror-arc-antipodal-winding-dark-readout"></a>
+
+**When do opposite windings from a point on a circle to its antipode give a perfectly dark output?** `MODEL` On the unit circle let the integer $k$ label the lift from $0$ to $(2k+1)\pi$. Choose heat time $s>0$ and assign the orthogonal winding labels weights $h_k=(4\pi s)^{-1/2}\exp[-\pi^2(2k+1)^2/(4s)]$. Prepare the normalized superposition with amplitudes $\sqrt{h_k/\sum_l h_l}$, imprint the phase $e^{i\alpha(k+1/2)}$, and project back onto the prepared state. Adjacent windings acquire a relative phase $e^{i\alpha}$. The heat weights specify the preparation. [Path weights and action phases on a compact circle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-compact-rational-path-integral)
+
+`ARGUED` Put $q=e^{-\pi^2/s}$. The return amplitude and probability are
+$$
+A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}}
+=\frac{\vartheta_2(\alpha/2,q)}{\vartheta_2(0,q)},\qquad P_s=|A_s|^2 .
+$$
+At $\alpha=\pi$, the labels $k$ and $-k-1$ have equal weights and opposite phases, so each pair cancels. This step holds for any normalizable nonnegative weights with that symmetry. For the specified heat weights, every factor in the Jacobi product apart from $\cos(\alpha/2)$ is strictly positive on the real axis and their product converges to a nonzero value. Thus the dark settings are exactly $\alpha=\pi\bmod 2\pi$, all simple zeros of the amplitude. Increasing $\alpha$ by $2\pi$ reverses the amplitude's sign and preserves the return probability. Even with common endpoints, the measurement depends on the winding preparation, the relative phases and the state used for the final projection. [NIST, Jacobi product for the second theta function](https://dlmf.nist.gov/20.5.E2)
+
+<a id="mirror-arc-antipodal-winding-observer-memory"></a>
+
+**If the observer remembers only the winding number modulo $d$, how much of the [antipodal half-flux dark port](#mirror-arc-antipodal-winding-dark-readout) survives?** `MODEL` Write $p_k=h_k/\sum_l h_l$. Reversibly copy $k\bmod d$ to $d$ orthogonal memory states, imprint the phase at $\alpha=\pi$, project the winding register back onto its prepared state, and ignore the memory. Amplitudes add within a residue class, and probabilities add across classes.
+
+`ARGUED` Summing within each class and applying finite Fourier orthogonality gives the return probability
+$$
+P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
+=\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
+$$
+Thus $P_1=0$, while recording parity gives $P_2=1/2$ at every heat time $s$. For any even $d$ the sum contains one angle equal to zero modulo $2\pi$, with squared amplitude one, so $P_d\ge1/d$. As $s\downarrow0$ the two shortest lifts $k=0,-1$ have limiting weights one half each. For every $d\ge2$ the return probability then tends to $1/2$.
+
+As $s\to\infty$, even $d$ gives the limit $1/d$, while for fixed odd $d\ge3$, $P_d\sim(2/d)e^{-s/(2d^2)}$. Indeed, Gaussian Poisson summation gives
+$$
+A_s(\alpha)=
+\frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
+{\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
+$$
+For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the nearest multiple of $2\pi$, and the others are farther away. The specified observer memory is an orthogonal register entangled with the winding label. Each probability refers to the same final projection.
