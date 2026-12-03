@@ -304,7 +304,7 @@ O_m(x)&=\sum_{|\gamma|\le T}w_\gamma A^m B(q)\sin(qd)\sin(qx)/(1+\eta_d).
 \end{aligned}
 $$
 
-If $c\delta\le\pi/2$, $E_m$ decreases strictly and $|O_m|$ increases strictly with $|x|$. Matching the even contrasts requires a larger lag magnitude on the direct route, whose odd contrast then has strictly larger magnitude. The four readings thus separate the routes exactly.
+If $c\delta\le\pi/2$, $E_m$ decreases strictly and $|O_m|$ increases strictly with $|x|$. When the even contrasts agree, the direct lag is nonzero and its magnitude is at least that of the broken lag. The two magnitudes can coincide at the endpoint. Since $0<A^2<A$ at every retained frequency, the direct odd contrast still has strictly larger magnitude. The four readings thus separate the routes exactly.
 
 Allow absolute error $R$ in each raw reading for each route. The first radius $R_{T,d}$ that permits a common report is half the minimum $\ell^\infty$ distance after taking the quotient by the background. For contrast differences $(u,v)$ the quotient norm is
 
