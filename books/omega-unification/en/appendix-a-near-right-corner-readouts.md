@@ -47,7 +47,7 @@ $$
 \widetilde k\cdot d=\xi X+CY_0-\eta\beta.
 $$
 
-At $\beta_2$ the bounds give $9p<Q(\beta_2)<29p$ and $|\xi(X-1)-\eta\beta_2|<9p$. Hence the displacement of this dot from $\xi$ has modulus greater than $5\eta/2$ and less than $1/6$. The native dot $k\cdot v$ belongs to $\{-1,-1/3,1/3,1\}$, ruling out the nonzero root. With exact first-corner, endpoint and frame conditions, the native routes therefore have a right second corner throughout the stated band.
+At $\beta_2$ the bounds give $9p<Q(\beta_2)<29p$ and $|\xi(X-1)-\eta\beta_2|<9p$. Hence the displacement of this dot from $\xi$ has modulus greater than $5\eta/2$ and less than $1/6$. The native dot $k\cdot v$ belongs to $\{-1,-1/3,1/3,1\}$, ruling out the nonzero root. With $\alpha=0$, $r=t$, and the frame target $H=H(0)$, the native routes therefore have a right second corner throughout the stated band.
 
 ## Transport of the direct terminal tangent {#ou-corner-near-right-direct-tangent}
 
@@ -60,7 +60,7 @@ $$
 
 At $\beta_2>4\eta(1-2p)>2t\lambda$, both the decrease in $Q$ and the increase in the denominator make $Z(\beta_2)<Z(0)$. Expanding gives $Z(0)\sim12p^3$ and $Z(0)-Z(\beta_2)\sim288p^4$. Therefore the $J_*$ gap is asymptotic to $1/(36\gamma^8)$, while the gap in the absolute direct tangent component of the unit rotation axis is asymptotic to $1/(2\sqrt3\,\gamma^3)$. Both distinguish the two preparations after aligning their signed endpoints.
 
-More generally put $D=1+p$, $w=D+2\eta\beta$, and $\sigma=2\eta A/B-D$. Then $H^2/k_H=w+2\sigma+\sigma^2/w$ for $k_H=B^2/(4pD)$. Also $Z/k_Z=Q(\beta)/w=a_Zw+b_Z+c_Z/w$ with $k_Z=(1-m)^2(1-t)^2D/[4(1+mt)^2]$. The coefficients $a_Z,b_Z,c_Z$ are the coefficients of the quadratic $Q((w-D)/(2\eta))$, from quadratic through constant. All distinct $w_1,w_2$ of equal $H$ have $w_1w_2=\sigma^2$. Their $Z$ difference is $k_Z(w_2-w_1)(a_Z-c_Z/\sigma^2)$, whose nonzero factor is certified by the pair $0,\beta_2$.
+For the fixed legs $(\pi/3,b,\pi/3)$ in the stated band with $\alpha=0$ and $r=t$, the feasible interval is $Q(\beta)\ge0$. At the identity rotation the readings are $H^2=1$ and $Z=0$. Put $D=1+p$, $w=D+2\eta\beta$, and $\sigma=2\eta A/B-D$. Then $H^2/k_H=w+2\sigma+\sigma^2/w$ for $k_H=B^2/(4pD)$. Also $Z/k_Z=Q(\beta)/w=a_Zw+b_Z+c_Z/w$ with $k_Z=(1-m)^2(1-t)^2D/[4(1+mt)^2]$. The coefficients $a_Z,b_Z,c_Z$ are the coefficients of the quadratic $Q((w-D)/(2\eta))$, from quadratic through constant. All distinct $w_1,w_2$ of equal $H$ have $w_1w_2=\sigma^2$. Their $Z$ difference is $k_Z(w_2-w_1)(a_Z-c_Z/\sigma^2)$, whose nonzero factor is certified by the pair $0,\beta_2$.
 
 The two linear equations in $w,1/w$ therefore recover $\beta$. In their solution for $w$, the denominator is $c_Z-a_Z\sigma^2\sim36p$, from the explicit pair whose $w$ gap is $2\eta\beta_2\sim8p$. Using $k_H\sim1/4$, $k_Z\sim p^2$, and $c_Z\sim-1/(4p)$, the affine inverse for $\beta$ has absolute coefficients asymptotic to $1/(72p^{5/2})$ for $H^2$ and $1/(72p^{7/2})$ for $Z$. These quantify amplification of independent additive errors in these two inputs. [Transport, clock, and inverse replay](../replay/two-coarsenings-clock-and-frame.py)
 
