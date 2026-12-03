@@ -140,7 +140,18 @@ Use the same deterministic error model for linear inversion of three readings, w
 Fix $r=x/y$ and write the cost as a numerator divided by $(1-r)y^3$. The numerator depends on the physical outer depth $ty$ and separates into the anchor, inner-reading and outer-reading terms. The earlier radial comparison with zero anchor tolerance controls the last two terms. Rationalizing the square root differences in the anchor term gives a uniform bound proportional to $1-r$ on the difference between the reciprocal root sums, provided both outer depths are at most $1/2$. This gives the required decrease of the anchor term and preserves the strict comparison for the whole objective. The full proof is checked by the Lean kernel.
 :::
 
-The interval $0<t\le1/2$ is a uniform sufficient range. The exact transition for a tighter outer tolerance remains open.
+The interval $0<t\le1/2$ is a uniform sufficient range.
+
+**Uniqueness and the outer-depth transition.** In the same three-reading inversion problem, assume $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the cost has a unique minimizer over $0<x<y\le1$. Let $v_*$ be the actual outer depth at the scale-one optimum. Then the actual outer depth at scale $t$ satisfies
+$$
+ty=\min(t,v_*).
+$$
+
+Write the two actual positive depths as $tx=a(2-a)$ and $ty=b(2-b)$, where $0<a<b\le1$. The gap between them factors as $(b-a)(2-a-b)$. After dividing by the common positive factor $t^3$ at each scale, the terms of the cost are nonnegative tolerances times positive quotients. Each quotient has a convex logarithm. The denominator of the inner-reading term contains both $a$ and $b-a$. Together these factors distinguish any two different designs and give strict convexity. Since $\beta>0$, the total cost is strictly convex.
+
+In the new coordinates, the scale imposes only an upper bound on $b$. If the scale-one optimum satisfies this bound, it remains the unique optimum. If it exceeds the bound, any candidate strictly below the bound can move along the line toward the scale-one optimum until it reaches the bound, strictly lowering the cost. The optimal outer depth is therefore the smaller of the available depth and $v_*$. [Lean proof source](https://github.com/the-omega-institute/trureturing/blob/05a6d3419c99e838fe1ac8c7f8250f3ba41e572c/D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.lean#L511)
+
+When $\alpha\le\gamma$, $v_*=1$. When $\gamma<\alpha$, the half-scale theorem and the exclusion of the endpoint at scale one give $1/2\le v_*<1$. In this case, the optimum uses the largest available outer depth through $t=v_*$. At larger scales, both actual sampling depths stay at those of the scale-one optimum. An explicit expression for $v_*$ in terms of the tolerances remains open.
 
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
