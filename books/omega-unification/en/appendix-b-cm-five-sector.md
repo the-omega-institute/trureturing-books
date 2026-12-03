@@ -714,7 +714,7 @@ $$
 
 The strict margin above $-4/25$ is $260483324497/43008000000000$. This negative lower bound proves neither positivity nor a negative Rayleigh-quotient witness. It includes the complete Gamma tail, coupling between carrier signs and every signed arithmetic term.
 
-**From unit carriers to a finite carrier band.** For each $p=2,\ldots,96$, set $t_p=327680p<pT$ and use the same complete Gamma head and positive logarithmic tail bound to obtain $L_p<\tau_0(pT)$. Each complete matching block still has dimension $5632$ and retains the original length-ten interval, all $322$ signed arithmetic terms, the three primitive corrections and zero extension at both endpoints. The [complete finite-band reproduction sources and integer receipts](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65), the [complete extended-band sources and receipts](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b), the [complete sources and original integer receipts for carriers $33$ through $48$](https://gist.github.com/AlyciaBHZ/3835faa11ef166b5656a35d404bda0c9/50cffbdefb5f1f8bf005c89aa10d4cf3d98f98a9), the [complete sources and original integer receipts for carriers $49$ through $64$](https://gist.github.com/AlyciaBHZ/0ec6976ba90d7f9a663b6a12279c9eba/cb04d785c068dde0e7657774f92eb18ec7a68b6d), and the [complete sources and original integer receipts for carriers $65$ through $80$](https://gist.github.com/AlyciaBHZ/5e4160a172406dccd9e4a9831ab9db9c/55b8d7fef2f7451adb439f94959366534c8e5723) and [complete sources and original integer receipts for carriers $81$ through $96$](https://gist.github.com/AlyciaBHZ/a111dd58bbb62811aeb94d671d85e528/a6f60608e0bcd65f905e78e5b05d6f98447b2778) give the following exact rational endpoints; $C_p$ bounds $\|V^{pp}\|$ above.
+**From unit carriers to a finite carrier band.** For each $p=2,\ldots,112$, set $t_p=327680p<pT$ and use the same complete Gamma head and positive logarithmic tail bound to obtain $L_p<\tau_0(pT)$. Each complete matching block still has dimension $5632$ and retains the original length-ten interval, all $322$ signed arithmetic terms, the three primitive corrections and zero extension at both endpoints. Complete reproduction sources and original integer receipts are grouped by carrier: [$2\le p\le16$](https://gist.github.com/AlyciaBHZ/affc3027a4f1adfaee0cb596818317ec/4444c16640768148087f654e5c5aabc6244e0e65), [$17\le p\le32$](https://gist.github.com/AlyciaBHZ/a992b751a82c12f81b294520f0711547/91d328f5063b6faa648eedbdcc9b7dafb7ba3d1b), [$33\le p\le48$](https://gist.github.com/AlyciaBHZ/3835faa11ef166b5656a35d404bda0c9/50cffbdefb5f1f8bf005c89aa10d4cf3d98f98a9), [$49\le p\le64$](https://gist.github.com/AlyciaBHZ/0ec6976ba90d7f9a663b6a12279c9eba/cb04d785c068dde0e7657774f92eb18ec7a68b6d), [$65\le p\le80$](https://gist.github.com/AlyciaBHZ/5e4160a172406dccd9e4a9831ab9db9c/55b8d7fef2f7451adb439f94959366534c8e5723), [$81\le p\le96$](https://gist.github.com/AlyciaBHZ/a111dd58bbb62811aeb94d671d85e528/a6f60608e0bcd65f905e78e5b05d6f98447b2778), [$97\le p\le112$](https://gist.github.com/AlyciaBHZ/40488b0add18c373b90f899f2a25443a/97c775c755098505a12a86737e74b66753fe61f6). The table gives exact rational endpoints; $C_p$ bounds $\|V^{pp}\|$ above.
 
 | $p$ | $L_p$ | $C_p$ |
 | ---: | ---: | ---: |
@@ -813,8 +813,24 @@ The strict margin above $-4/25$ is $260483324497/43008000000000$. This negative 
 | $94$ | $19198825641/500000000$ | $11199061/1048576$ |
 | $95$ | $38418815501/1000000000$ | $10823953/1048576$ |
 | $96$ | $38439758101/1000000000$ | $11786585/1048576$ |
+| $97$ | $1538419347/40000000$ | $11012173/1048576$ |
+| $98$ | $1539239867/40000000$ | $11009819/1048576$ |
+| $99$ | $19250650709/500000000$ | $11171061/1048576$ |
+| $100$ | $3852140209/100000000$ | $11230723/1048576$ |
+| $101$ | $38541302751/1000000000$ | $11220271/1048576$ |
+| $102$ | $2410062959/62500000$ | $2743575/262144$ |
+| $103$ | $19290259847/500000000$ | $5508457/524288$ |
+| $104$ | $9649960879/250000000$ | $11044879/1048576$ |
+| $105$ | $19309491209/500000000$ | $11284443/1048576$ |
+| $106$ | $19318969953/500000000$ | $2762015/262144$ |
+| $107$ | $38656719387/1000000000$ | $11178441/1048576$ |
+| $108$ | $9668831043/250000000$ | $10984531/1048576$ |
+| $109$ | $19346878741/500000000$ | $5406157/524288$ |
+| $110$ | $38712022449/1000000000$ | $5500355/524288$ |
+| $111$ | $968253053/25000000$ | $11092381/1048576$ |
+| $112$ | $1937402973/50000000$ | $11042189/1048576$ |
 
-These upper bounds use the same interval coefficients, error $\delta_{11}$ and ordered finite-endpoint recurrence. Complete squared-row bounds are inconclusive for all ninety-five blocks; this supplies no counterexample. For each block, continue with the complete rounded fourth power above: let $R_p$ be the componentwise truncation of $EQ_p^2$ toward zero, let $B_p$ be an integer upper bound on the maximum of twice the absolute row sums of $R_p^2$, and choose an integer $r_p$ satisfying
+These upper bounds use the same interval coefficients, error $\delta_{11}$ and ordered finite-endpoint recurrence. Complete squared-row bounds are inconclusive for all 111 blocks; this supplies no counterexample. For each block, continue with the complete rounded fourth power above: let $R_p$ be the componentwise truncation of $EQ_p^2$ toward zero, let $B_p$ be an integer upper bound on the maximum of twice the absolute row sums of $R_p^2$, and choose an integer $r_p$ satisfying
 
 $$
 \begin{aligned}
@@ -825,11 +841,11 @@ C_p&=\frac{\left\lceil D\sqrt{(r_p+11264)/4096}\right\rceil}{D}
 \end{aligned}
 $$
 
-All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The ninety-five complete fourth powers cover $535040$ scalar rows and $1506940160$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $57475$ first-square entries and $475$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence
+All norms here are complex Euclidean operator norms; the final ceiling is checked by integer squared inequalities. The 111 complete fourth powers cover $625152$ scalar rows and $1760740608$ upper-triangle entries, with integer ranges checked before products, endpoint updates and row-sum accumulation. Arbitrary-precision integers independently check $67155$ first-square entries and $555$ fourth-power entries, including interior positions and both endpoints; these independent entry checks supplement the complete row-sum computation. The smallest certified matching lower bound in the table occurs at $p=3$, whose receipt gives $B_3=418788713682$ and $r_3=457597$, hence
 
 $$
 \begin{aligned}
-\min_{2\le p\le96}\left(\frac{L_p}{2}-C_p\right)
+\min_{2\le p\le112}\left(\frac{L_p}{2}-C_p\right)
 &=\frac{L_3}{2}-C_3
  =\frac{2024938830091}{409600000000},\\
 \frac{L_3}{2}-C_3-\frac{149240179}{125000000}
@@ -837,125 +853,43 @@ $$
 \end{aligned}
 $$
 
-Each of the sixteen added blocks $17\le p\le32$ strictly exceeds the inherited $p=3$ matching lower bound. Their smallest endpoint occurs at $p=17$, whose complete receipt gives $B_{17}=390093674892$ and $r_{17}=441642$, hence
+The same argument covers every subband. For a positive-carrier interval $I$ in the tables below, put
 
 $$
-\begin{aligned}
-\min_{17\le p\le32}\left(\frac{L_p}{2}-C_p\right)
-&=\frac{14053200080869}{2048000000000},\\
-\frac{L_{17}}2-C_{17}-\frac{2024938830091}{409600000000}
-&=\frac{1964252965207}{1024000000000}>0.
-\end{aligned}
+m_I:=\min_{p\in I}\left(\frac{L_p}{2}-C_p\right),\qquad
+\ell_{11}:=\frac{1435648021}{344064000}.
 $$
 
-On the $180224$-dimensional subspace $17\le|p|\le32$ alone, subtracting the same complete crossing loss once gives every nonzero $f$ the bound
+The complete integer receipts identify a carrier $p_*$ attaining the smallest matching endpoint and its fourth-power parameters:
+
+| $I$ | $p_*$ | $B_{p_*}$ | $r_{p_*}$ |
+| ---: | ---: | ---: | ---: |
+| $17\le p\le32$ | $17$ | $390093674892$ | $441642$ |
+| $33\le p\le48$ | $33$ | $410642098240$ | $453124$ |
+| $49\le p\le64$ | $49$ | $413575022225$ | $454739$ |
+| $65\le p\le80$ | $67$ | $395679085151$ | $444792$ |
+| $81\le p\le96$ | $96$ | $492136023583$ | $496053$ |
+| $97\le p\le112$ | $105$ | $411021105952$ | $453333$ |
+
+Conjugation covers each negative carrier. Each signed subband $|p|\in I$ has dimension $180224$. Every nonzero $f$ in it retains the complete Gamma form, all arithmetic terms and all crossings, and satisfies
 
 $$
-\begin{aligned}
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
-&>\frac{14053200080869}{2048000000000}
- -\frac{1435648021}{344064000}\\
-&=\frac{115661199073249}{43008000000000}>\frac52.
-\end{aligned}
+>m_I-\ell_{11}.
 $$
 
-On the higher finite subband $33\le p\le48$, all sixteen complete fourth powers also pass. The smallest matching endpoint occurs at $p=33$, whose original receipt gives $B_{33}=410642098240$ and $r_{33}=453124$, hence
+| $I$ | $m_I$ | $m_I-\ell_{11}$ |
+| ---: | ---: | ---: |
+| $17\le p\le32$ | $14053200080869/2048000000000$ | $115661199073249/43008000000000>5/2$ |
+| $33\le p\le48$ | $7570177576967/1024000000000$ | $69245727803807/21504000000000>3$ |
+| $49\le p\le64$ | $994504307471/128000000000$ | $19337180585657/5376000000000>7/2$ |
+| $65\le p\le80$ | $4196807467611/512000000000$ | $43268956163581/10752000000000>4$ |
+| $81\le p\le96$ | $16341638467299/2048000000000$ | $163718405188279/43008000000000>19/5$ |
+| $97\le p\le112$ | $17505910261657/2048000000000$ | $188168112869797/43008000000000>35/8$ |
 
-$$
-\begin{aligned}
-\min_{33\le p\le48}\left(\frac{L_p}{2}-C_p\right)
-&=\frac{7570177576967}{1024000000000},\\
-\frac{L_{33}}2-C_{33}-\frac{2024938830091}{409600000000}
-&=\frac{5015661003479}{2048000000000}>0.
-\end{aligned}
-$$
+On $97\le|p|\le112$, the strict margin above $35/8$ is $8112869797/43008000000000$. The weakest carrier is $p=105$; Gamma growth alone does not identify it. The certificate for $81\le|p|\le96$ still gives only a floor above $19/5$; it neither establishes nor refutes the stronger floor $4$. Every $m_I$ in the table strictly exceeds the $p=3$ matching endpoint. Joining bands takes the minimum matching endpoint and subtracts the complete crossing loss once; separate bands' lower bounds cannot be added.
 
-On the $180224$-dimensional subspace $33\le|p|\le48$ alone, the same complete crossing budget gives every nonzero $f$ the bound
-
-$$
-\begin{aligned}
-\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
-&>\frac{7570177576967}{1024000000000}
- -\frac{1435648021}{344064000}\\
-&=\frac{69245727803807}{21504000000000}>3.
-\end{aligned}
-$$
-
-The strict margin above $3$ is $4733727803807/21504000000000$. Joining the finite bands uses the same complete crossing-error operator, so subtract the complete loss only once. The separate bands' lower bounds cannot simply be added.
-
-Among the sixteen complete blocks $49\le p\le64$, the smallest matching endpoint occurs at $p=49$; the original integer receipt gives $B_{49}=413575022225$ and $r_{49}=454739$, so
-
-$$
-\begin{aligned}
-\min_{49\le p\le64}\left(\frac{L_p}{2}-C_p\right)
-&=\frac{994504307471}{128000000000},\\
-\frac{L_{49}}2-C_{49}-\frac{2024938830091}{409600000000}
-&=\frac{5787374769081}{2048000000000}>0.
-\end{aligned}
-$$
-
-On the $180224$-dimensional subspace $49\le|p|\le64$ alone, the same complete crossing budget gives every nonzero $f$ the bound
-
-$$
-\begin{aligned}
-\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
-&>\frac{994504307471}{128000000000}
- -\frac{1435648021}{344064000}\\
-&=\frac{19337180585657}{5376000000000}>\frac72.
-\end{aligned}
-$$
-
-The strict margin above $7/2$ is $521180585657/5376000000000$. Joining these subbands takes the minimum matching endpoint and subtracts the complete crossing loss once; the new band leaves the minimum at $p=3$.
-
-Among the sixteen complete blocks $65\le p\le80$, the smallest matching endpoint occurs at $p=67$; its complete receipt gives $B_{67}=395679085151$ and $r_{67}=444792$, so
-
-$$
-\begin{aligned}
-\min_{65\le p\le80}\left(\frac{L_p}{2}-C_p\right)
-&=\frac{4196807467611}{512000000000},\\
-\frac{L_{67}}2-C_{67}-\frac{2024938830091}{409600000000}
-&=\frac{6662535719989}{2048000000000}>0.
-\end{aligned}
-$$
-
-On the $180224$-dimensional subspace $65\le|p|\le80$ alone, the same complete crossing budget gives every nonzero $f$ the bound
-
-$$
-\begin{aligned}
-\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
-&>\frac{4196807467611}{512000000000}
- -\frac{1435648021}{344064000}\\
-&=\frac{43268956163581}{10752000000000}>4.
-\end{aligned}
-$$
-
-The strict margin above $4$ is $260956163581/10752000000000$. These blocks still strictly exceed the $p=3$ matching endpoint, so joining the bands changes neither the minimum matching endpoint nor the complete crossing loss.
-
-Among the sixteen complete blocks $81\le p\le96$, the smallest matching endpoint occurs at $p=96$; its complete receipt gives $B_{96}=492136023583$ and $r_{96}=496053$, so
-
-$$
-\begin{aligned}
-\min_{81\le p\le96}\left(\frac{L_p}{2}-C_p\right)
-&=\frac{16341638467299}{2048000000000},\\
-\frac{L_{96}}2-C_{96}-\frac{2024938830091}{409600000000}
-&=\frac{1554236079211}{512000000000}>0.
-\end{aligned}
-$$
-
-On the $180224$-dimensional subspace $81\le|p|\le96$ alone, the same complete crossing budget gives every nonzero $f$ the bound
-
-$$
-\begin{aligned}
-\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
-&>\frac{16341638467299}{2048000000000}
- -\frac{1435648021}{344064000}\\
-&=\frac{163718405188279}{43008000000000}>\frac{19}{5}.
-\end{aligned}
-$$
-
-The strict margin above $19/5$ is $288005188279/43008000000000$. This complete-band certificate does not establish a floor above $4$ and does not refute that stronger bound. Joining the bands leaves the minimum matching endpoint at $p=3$ and subtracts the complete crossing loss once.
-
-Conjugation also covers all negative carriers. Orthogonally compressing the complete crossing-error operator to the 190 carriers $2\le|p|\le96$ cannot increase its norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Every nonzero $f$ in this $1070080$-dimensional subspace satisfies
+Conjugation also covers all negative carriers. Orthogonally compressing the complete crossing-error operator to the 222 carriers $2\le|p|\le112$ cannot increase its norm, so subtract $\varepsilon_{11}/2+\eta_{11}$ only once. Every nonzero $f$ in this $1250304$-dimensional subspace satisfies
 
 $$
 \begin{aligned}
@@ -966,15 +900,15 @@ $$
 \end{aligned}
 $$
 
-The strict margin above $3/4$ is $181314906911/8601600000000$. This proves positivity of the complete mixed form on this restricted subspace. Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $1081344$-dimensional band $1\le|p|\le96$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
+The strict margin above $3/4$ is $181314906911/8601600000000$. This proves positivity of the complete mixed form on this restricted subspace. Adding $p=\pm1$ leaves the unit carriers as the smallest matching lower bound, so the entire $1261568$-dimensional band $1\le|p|\le112$ retains the preceding $-4/25$ floor. This still proves neither positivity of the enlarged band nor a negative witness.
 
-The lowest carrier satisfies $L_1/2-C_1-149240179/125000000=5785096809621/2048000000000>14/5$, and all ninety-five blocks in the table exceed the same target. Thus, on the exact weighted Gamma form domain, the carrier union $\{p:1\le|p|\le96\}\cup\{p:|p|\ge150000\}$ admits the same complete crossing budget and the preceding common floor strictly above $-3$, retaining all coupling between low and high carriers.
+The lowest carrier satisfies $L_1/2-C_1-149240179/125000000=5785096809621/2048000000000>14/5$, and all 111 blocks in the table exceed the same target. Thus, on the exact weighted Gamma form domain, the carrier union $\{p:1\le|p|\le112\}\cup\{p:|p|\ge150000\}$ admits the same complete crossing budget and the preceding common floor strictly above $-3$, retaining all coupling between low and high carriers.
 
 The exact form domain here is
 
 $$
 \begin{aligned}
-\mathcal P&=\{p:1\le|p|\le96\}\cup\{p:|p|\ge150000\},\\
+\mathcal P&=\{p:1\le|p|\le112\}\cup\{p:|p|\ge150000\},\\
 \mathcal D_{\mathcal P}
 &=\left\{(c_p)_{p\in\mathcal P}:c_p\in\mathbb C^{5632},\quad
 \sum_{p\in\mathcal P}\tau_0(|p|T)\|c_p\|^2<\infty\right\}.
@@ -983,7 +917,7 @@ $$
 
 Finite carrier sums form a core for this domain: weighted diagonal tails tend to zero and the complete crossing error is bounded. Every nonzero coefficient family has a nonzero component with a strictly positive diagonal margin, so the strict lower bound survives form closure.
 
-For the corresponding floor on the entire eleven-sector space, a sufficient remaining obligation is to certify every complete matching block with $97\le p\le149999$ by proving $L_p/2-\|V^{pp}\|>149240179/125000000$. These $149903$ positive blocks remain unresolved. Nine-sector certificates cannot replace these enlarged blocks. The other $1013$ phase sectors, the full continuous tail and the finite-rank-corrected $17/2$ Schur gap remain unresolved. These finite-band results are manual integer-certificate arguments, not Lean verification.
+For the corresponding floor on the entire eleven-sector space, a sufficient remaining obligation is to certify every complete matching block with $113\le p\le149999$ by proving $L_p/2-\|V^{pp}\|>149240179/125000000$. These $149887$ positive blocks remain unresolved. Nine-sector certificates cannot replace these enlarged blocks. The other $1013$ phase sectors, the full continuous tail and the finite-rank-corrected $17/2$ Schur gap remain unresolved. These finite-band results are manual integer-certificate arguments, not Lean verification.
 
 
 All results above are manual derivations (`ARGUED`). The reference baseline remains the $76{,}149$-line compact Dirichlet GRH proof (November 25, 2026) and the [Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Classical RH and Dirichlet GRH have existing frozen Lean proofs; general Dedekind, Hecke and Artin GRH, zero simplicity and an independent complete human-readable proof retain their separate outstanding obligations.

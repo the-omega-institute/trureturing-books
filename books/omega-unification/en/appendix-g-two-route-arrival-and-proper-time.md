@@ -167,3 +167,78 @@ It is one for a single block and $3/4$ for two or three blocks. Ordinary bilater
 Continue with [closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops).
 
 Endpoint measurements reconstruct the two boosts before the idealized turn is replaced by smooth steering with a time bound. [Frame transport and smooth steering at reunion](ch03-lorentz-reunion-and-smooth-steering.md)
+
+## Rational clock rates and signed moments of segment order
+
+<a id="mirror-arc-rational-clock-dispersion"></a>
+
+**The [rational minimal-arc allocation](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget) has squared norm one at every instant. When do the two readings averaged over a whole route satisfy the same identity?** `MODEL` Use the book's moving-clock calibration and set light speed to one. Take spatial speed along the guide to be $r=2\nu/(1+\nu^2)$ and clock rate to be $q=(1-\nu^2)/(1+\nu^2)$, with $0\le\nu\le1$. Sample uniformly in laboratory time $T$. The accumulated proper time and arclength give $M=(Q,R)=(\tau/T,\ell/T)=\mathbb E(q,r)$.
+
+`ARGUED` Read parameters $u,v$ at two independent uniform times. Substitution of the rational coordinates gives
+$$
+\Delta=1-Q^2-R^2
+=2\,\mathbb E\frac{(u-v)^2}{(1+u^2)(1+v^2)}.
+$$
+This is half the mean squared chord length between the two unit-circle readings. The mean lies on the circle precisely for an almost everywhere constant allocation. Also $\operatorname{Var}(\nu)\le\Delta\le4\operatorname{Var}(\nu)$ since the denominator lies between one and four and the mean squared difference of independent draws is twice the variance. Two distinct rational levels localized near one or zero approach the respective limiting factors.
+
+Concatenate two segments of duration fractions $p,1-p$, with means $M_j$ and deficits $\Delta_j$. The result has
+$$
+\Delta=p\Delta_1+(1-p)\Delta_2+p(1-p)\|M_1-M_2\|^2 .
+$$
+The last term is accessible from the two segment clocks and arclengths. It quantifies the effect of replacing the two segment means by a single allocation.
+
+<a id="mirror-arc-four-rates-endpoint-clock-match"></a>
+
+**Can two schedules with completely different [rational speeds](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget) share a guide, laboratory duration and final proper time?** `MODEL` In a flat inertial laboratory, set duration and light speed to one. Fix the two endpoint events and let each schedule determine its intermediate arrival times. Both clocks travel forward from the same point on the guide. Each instantaneous pair $(r,q)$ consists of spatial speed and proper-time rate with $r^2+q^2=1$. The duration fractions below use laboratory time.
+
+| Route | First $(r,q)$ and time fraction | Second $(r,q)$ and time fraction |
+| --- | --- | --- |
+| A | $(5/13,12/13)$, $13/48$ | $(4/5,3/5)$, $35/48$ |
+| B | $(3/5,4/5)$, $35/48$ | $(12/13,5/13)$, $13/48$ |
+
+`ARGUED` Taking the two weighted sums in either row gives arclength and proper time both equal to $11/16$. The clocks reach the same point on the guide simultaneously. Coupling the same zero frequency solely to total proper time gives identical endpoint phase at every frequency. The time average of squared speed, however, is larger on A by $7/520$, separating the speed distributions.
+
+Why do four available speeds suffice? If at most three speeds are specified in advance, three distinct points on a circle are noncollinear. Duration, arclength and proper time uniquely determine their time fractions. For four distinct circle points these give three independent linear constraints and one direction of ambiguity. The two rows exhibit normalized nonnegative solutions with disjoint supports along this direction. Time fractions themselves allow arbitrary reordering of the segments.
+
+<a id="mirror-arc-clock-spatial-signed-order-area"></a>
+
+**When [endpoint time and distance](#mirror-arc-four-rates-endpoint-clock-match) agree, which recorded quantity can reveal the order of two segments?** `MODEL` Log cumulative arclength $X$ and proper time $\Theta$ along the same guide, both starting at zero. In the $(X,\Theta)$ readout plane record the signed area $A=\tfrac12\int(X\,d\Theta-\Theta\,dX)$. Closing by the chord back to the origin adds zero to this integral. The experiment needs time-resolved records of both readings.
+
+`ARGUED` If $P$ ends with record vector $D_P$, appending $Q$ translates its record by $D_P$. Hence
+$$
+A(PQ)=A(P)+A(Q)+\tfrac12\det(D_P,D_Q).
+$$
+Each constant segment has zero area by itself. Exchanging two such segments preserves total distance and proper time and reverses the signed area. For half a beat each at $(r,q)=(3/5,4/5),(4/5,3/5)$, both orders end at $(7/10,7/10)$. Slow then fast gives $-7/200$ and fast then slow gives $7/200$. Replacing path concatenation by addition of the endpoints discards this signed determinant term.
+
+<a id="mirror-arc-two-segment-shared-zero-covariance"></a>
+
+**The [two speed orders](#mirror-arc-clock-spatial-signed-order-area) agree in total proper time at every frequency. What survives when the observer cuts the record at half a beat and shares one zero between segments?** `MODEL` The clock rates on the two half beats are $4/5$ and $3/5$ in opposite orders on the two routes. Subtracting route B from A gives segment delays $D_1=1/10$ and $D_2=-1/10$. Use the same signed ordinate $\gamma$ in separate referenced phase measurements of the two delays. The quadrature result $Y_j$ is $\pm1$, with conditional mean $\sin(g\gamma D_j)$. Prepare the two probes independently given $\gamma$. The whole-route relative phase is always one because total proper time agrees.
+
+`ARGUED` Zero pairing makes each individual mean vanish. Sharing the ordinate gives the product mean
+$$
+\mathbb E(Y_1Y_2)=-\mathbb E\sin^2(g\gamma/10)
+=-\frac{1-F_\eta(g/5)}2 .
+$$
+Independent zero draws on the two segments give zero mean product. By the [full-spectrum explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), the shared-clock covariance meets its first positive prime corner at $g=5\log2$, with right-minus-left derivative jump $\eta\log2/(10Z\sqrt2)$. This test uses paired records from each trial. Averaging the two segments separately discards their correlation.
+
+<a id="mirror-arc-palindrome-clock-order-moment"></a>
+
+**If even the [signed area in the time–distance plane](#mirror-arc-clock-spatial-signed-order-area) agrees, what can a clock record during the trip?** `MODEL` Take a unit laboratory beat and two settings $a=(r,q)=(3/5,4/5)$ and $b=(4/5,3/5)$. Schedule A uses $a$ for a quarter beat, $b$ for half a beat and $a$ for the last quarter. Schedule B interchanges $a$ and $b$. Both spend half a beat at each setting and end at $(X,\Theta)=(7/10,7/10)$. Both schedules are symmetric about half time. Each term in the signed-area composition sum has a partner of opposite order, giving zero area for both.
+
+`ARGUED` Set $U(t)=5[X(t)-\Theta(t)]$. The readings also recover laboratory time as $t=5[X(t)+\Theta(t)]/7$. On A the three values of $U'$ are $-1,+1,-1$, and on B their signs reverse. Accumulate the time-weighted reading $C=\int_0^1t\,U(t)\,dt$. Since $U(0)=U(1)=0$, integration by parts gives
+$$
+C=-\tfrac12\int_0^1t^2 U'(t)\,dt.
+$$
+This gives $C=1/32$ on A and $-1/32$ on B. A time-resolved weighted reading thus separates two schedules that agree in total arclength, total proper time, time spent at each speed and signed area.
+
+<a id="mirror-arc-arbitrary-finite-clock-signature"></a>
+
+**Can the [signed area and higher records](#mirror-arc-palindrome-clock-order-moment) determine every schedule up to some fixed order?** `MODEL` Use a beat of duration one and the constant settings $a=(3/5,4/5)$ and $b=(4/5,3/5)$ for $(r,q)$. Start with $P_0,Q_0$ using $a,b$ respectively. To make the next pair, fit each old schedule into half a beat at the original speeds and concatenate in the orders $P_m Q_m$ and $Q_m P_m$. Record the time-ordered iterated integrals of $dX,d\Theta$, with degree-zero component one.
+
+`ARGUED` Splitting the ordered integration domain shows that the integral series multiply under concatenation. Half-beat compression scales each degree-$j$ component by $2^{-j}$. If two series $S,T$ agree through degree $m$, their commutator $ST-TS=(S-T)(T-1)-(T-1)(S-T)$ vanishes through degree $m+1$. Induction gives equality of all readings of order at most $m$ for $P_m,Q_m$.
+
+For a separating reading put $u=5(r-q)$. On cell $j$ of $P_m$ its value is $-(-1)^{b(j)}$, where $b(j)$ counts the ones in the binary expansion. The identity $\sum_{j<2^m}(-1)^{b(j)}z^j=\prod_{k=0}^{m-1}(1-z^{2^k})$ has a zero of order $m$ at one. Integrating cell by cell gives
+$$
+\int_0^1 t^m u_{P_m}(t)\,dt=(-1)^{m+1}m!\,2^{-m(m+3)/2}.
+$$
+For $Q_m$ the sign reverses. Since $dt=5(dX+d\Theta)/7$ and $u\,dt=5(dX-d\Theta)$, this is a linear combination of readings of degree $m+1$. For every prescribed finite order one can therefore construct two different schedules agreeing through that order with rational speeds and dyadic switching times.
