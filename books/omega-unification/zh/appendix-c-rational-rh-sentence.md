@@ -340,10 +340,10 @@ $$
 **手工推导（`ARGUED`）加精确复算（`CERT`）。** 对每个整数 $L\ge2$，存在整数 $n$ 满足 $c(c(n))=L$ 且
 
 $$
-\frac{\sigma_1(n)}{n}>\frac76L-13 .
+\frac{\sigma_1(n)}{n}>\max\Bigl(\frac76L-13,\ \frac65L-18\Bigr).
 $$
 
-所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge\frac76$，而上面已证 $a=\frac54$ 可行。证明分六步，素数仍只通过两侧的二进估计进入。
+所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge\frac65$，而上面已证 $a=\frac54$ 可行。满足 $c(c(n))=L$ 的 $n$ 只有有限个，取其中 $\sigma_1(n)/n$ 最大的一个，所以只需对两个界分别给出 $n$。第一个界在 $L<150$ 时较大，它只减去一个和，证明分六步。第二个界再加回一个和，另用五步。素数仍只通过两侧的二进估计进入。
 
 *构造。* 取整数 $m\ge3$，置 $k=3m$，$D=8m$，
 
@@ -387,13 +387,80 @@ $L\le12$ 时 $\frac76L-13\le1$，而 $n\ge2$ 时 $\sigma_1(n)/n>1$。
 
 `CERT` 同一个复算程序的第四部分核对：$2^{24}$ 以下每个块的素数个数、$6\le k\le200$ 的 $s_k$ 与 $m\le4$ 的 $c(c(n_m))$；$m\le120$ 的弦界；$m=1,2$ 时在真实素数上从 $\sigma_1(n_m)/n_m$ 到分部求和之前的每个中间不等式，以及 $m=1,2,3$ 时分部求和这一步；最后是上面的常数。
 
-**手工推导（`ARGUED`）。** 上侧的两层与下侧的一层来自同一个恒等式：最大素因子为 $p$ 的整数 $d=pe$ 里，$e$ 取遍素因子不超过 $p$ 的一切整数。把它逐层展开，上界与下界交替出现。把素数倒数和换成积分以后，上侧展开到第 $s$ 层得到的乘法常数是 $c_s\log2$，其中
+*加回一个和。* 设 $k\ge3$，$k<D\le3k+3$，记 $S(m)=\sum_{i<m}h_i$。“两层”一步把 $e'$ 放大成了小于 $2^{D-k'}$ 的全部整数。其实 $e'$ 的素因子都不超过 $p'$，所以被减去的倒数和至多 $\sum_{k'=k}^{D-1}W_{k'}\Psi(D-k',k'+1)$。记 $m=D-k'$。“扣除”一步给出 $\Psi(m,k'+1)$ 的上界：取块 $[2^{\kappa},2^{\kappa+1})$ 里的素数 $p''$，$\kappa\ge k'+1$，再取素因子都小于 $2^{\kappa}$ 的整数 $1\le e''<2^{m-\kappa-1}$。乘积 $p''e''$ 小于 $2^m$，两两不同，且有素因子不小于 $2^{k'+1}$。由 $D\le3k'+3$ 得 $m-\kappa-1\le\kappa$，所以每个 $e''<2^{m-\kappa-1}$ 都合格，它们的倒数和是 $S(m-\kappa-1)$。于是 $\Psi(D-k',k'+1)\le S(D-k')-G(k')$，其中
+
+$$
+G(k')=\sum_{\kappa=k'+1}^{D-k'-2}W_{\kappa}\,S(D-k'-\kappa-1).
+$$
+
+记 $K=\lfloor(D-3)/2\rfloor$；$k'>K$ 时 $G(k')$ 是空和。所以
+
+$$
+\Psi(D,k)\ \ge\ S(D)-\sum_{k'=k}^{D-1}W_{k'}S(D-k')+\sum_{k'=k}^{K}W_{k'}G(k').
+$$
+
+被减去的和照“一层”处理，下面估计加回的和。
+
+*内层。* 固定 $k\le k'\le K$。“分部求和”一步的恒等式对任何非负且不增的 $\varphi$ 与整数 $3\le a\le b$ 给出
+
+$$
+\sum_{\kappa=a}^{b}\varphi(\kappa)\bigl(\beta_\kappa-\beta_{\kappa-1}\bigr)\ \ge\ \sum_{\kappa=a}^{b}\varphi(\kappa)-\delta_a\,\varphi(a),\qquad \delta_a=\frac{145}{28}+\frac{a-1}q .
+$$
+
+由 $W_{\kappa}\ge(\beta_{\kappa}-\beta_{\kappa-1})/(\kappa+1)$，可取 $\varphi(\kappa)=S(D-k'-1-\kappa)/(\kappa+1)$ 与 $a=k'+1$。求和项用 $S(m)\ge\lambda m$，被减去的一项用 $S(m)\le mh_j+g_j$ 与 $\delta_{k'+1}\le\delta^*=\frac{145}{28}+\frac Kq$：
+
+$$
+\begin{aligned}
+G(k')&\ \ge\ \lambda J(k')-B(k'),\\
+J(k')&=\sum_{x=k'+2}^{D-k'-1}\frac{D-k'-x}{x},\qquad B(k')=\delta^*\,\frac{(D-2k'-2)h_j+g_j}{k'+2}.
+\end{aligned}
+$$
+
+*外层。* $J$ 非负，$B$ 为正，$J(k')/(k'+1)$ 与 $B(k')/k'$ 都随 $k'$ 不增。正的部分与负的部分各自单调，所以分开估计。含 $J$ 的和用 $W_{k'}\ge(\beta_{k'}-\beta_{k'-1})/(k'+1)$ 与上一步的不等式；含 $B$ 的和用 $W_{k'}\le(\beta_{k'}-\beta_{k'-1})/k'$ 与“第二层的下界”里的分部求和：
+
+$$
+\sum_{k'=k}^{K}W_{k'}G(k')\ \ge\ \lambda\Bigl(\mathcal D-\delta_k\frac{J(k)}{k+1}\Bigr)-\Bigl(1+\frac1q\Bigr)\sum_{k'=k}^{K}\frac{B(k')}{k'}-\delta_k\frac{B(k)}{k},
+$$
+
+其中
+
+$$
+\mathcal D=\sum_{k'=k}^{K}\frac{J(k')}{k'+1}=\sum_{k<a<b\le D-a}\frac{D+1-a-b}{ab}.
+$$
+
+再把两处分母放大：$J(k)\le\frac{(D-2k-2)(D-2k-1)}{2(k+2)}$，$\sum_{k'=k}^{K}B(k')/k'\le\frac{\delta^*}{k(k+2)}\sum_{k'=k}^{K}\bigl((D-2k'-2)h_j+g_j\bigr)$。
+
+*切线。* 取 $D=3k$ 与 $k=4s$。于是 $K=6s-2$，上一步末尾的和有 $\frac12(k-2)$ 项，$\sum_{k'=k}^{K}(D-2k'-2)=\frac14k(k-2)$。$\sum_{x=4s}^{12s-1}1/x$ 用八段弦，至多 $\frac{30581}{27720}+\frac1{12s}$。$\mathcal D$ 要从下侧估计，改用切线：对 $c>0$ 与 $x>0$，由 $(x-c)^2\ge0$ 得 $1/x\ge(2c-x)/c^2$。对 $is\le a<(i+1)s$ 取 $c=(i+\frac12)s$，对 $i's<b\le(i'+1)s$ 取 $c=(i'+\frac12)s$。两个切线值都为正，权 $D+1-a-b$ 也为正，所以把 $1/(ab)$ 换成两个切线值的乘积，得到 $\mathcal D$ 的下界 $\mathcal D^-$。求和范围里 $(i,i')$ 只取六对，每一对上求和的端点都是 $s$ 的一次式，所以 $s^4\mathcal D^-$ 是 $s$ 的至多五次的多项式。
+
+*合并。* 以上各步合起来是 $\Psi(12s,4s)>\Lambda(s)$，其中
+
+$$
+\begin{aligned}
+\Lambda(s)={}&\lambda D-\Bigl(1+\frac1q\Bigr)\Bigl[(Dh_j+g_j)\Bigl(\frac{30581}{27720}+\frac1{12s}\Bigr)-2kh_j\Bigr]-\delta_k\,\frac{2kh_j+g_j}{k}\\
+&+\lambda\Bigl(\mathcal D^--\delta_k\,\frac{(k-2)(k-1)}{2(k+1)(k+2)}\Bigr)\\
+&-\frac{\delta^*}{k(k+2)}\Bigl[\Bigl(1+\frac1q\Bigr)\Bigl(\frac{k(k-2)}4h_j+\frac{k-2}2g_j\Bigr)+\delta_k\bigl((k-2)h_j+g_j\bigr)\Bigr].
+\end{aligned}
+$$
+
+第一行是“一层”，后两行是加回的和。$\Lambda(s)$ 乘以 $s^4(4s+1)(4s+2)$ 后是 $s$ 的至多七次的多项式。取 $j=9$。`CERT` 多项式 $s^4(4s+1)(4s+2)\bigl(\Lambda(s)-\frac65\cdot4s+12\bigr)$ 在 $s=3$ 处的值为正，前七阶差分都非负。所以 $k=4s\ge12$ 时 $\Psi(3k,k)>\frac65k-12$。$\Lambda(s)/(4s)$ 的极限约为 $1.2027$（`NUM`）。
+
+“大小”一步对 $D=3k$ 给出 $Ds_k\le3k\cdot\frac{2^{k+1}}{k-3}\le2^{k+3}$，只要 $k\ge12$。所以把“构造”里的 $D$ 换成 $3k$ 所得的整数 $n'_k$ 满足 $c(c(n'_k))\le k+2$ 与 $\sigma_1(n'_k)/n'_k\ge\Psi(3k,k)$。设 $L\ge14$，取 $k=4\lfloor(L-2)/4\rfloor$，则 $k\ge12$，$k\ge L-5$，$k+2\le L$。同“换成 $L$”一步，必要时乘上 $2$ 的幂，得到 $c(c(n))=L$ 的 $n$，并且
+
+$$
+\frac{\sigma_1(n)}{n}>\frac65k-12\ge\frac65(L-5)-12=\frac65L-18 .
+$$
+
+$L\le15$ 时 $\frac65L-18\le0$。
+
+`CERT` 复算程序的第五部分核对：$s\le12$ 时的弦界、切线下界与每个切线值为正，以及 $J(k)$ 与 $\sum B(k')/k'$ 的上界，都用精确有理数逐项求和；$12\le k\le200$ 时的大小条件；在真实素数上，$(k,D)=(3,9),(3,12),(4,12),(4,15),(5,15)$ 时“加回一个和”末尾的不等式；$s=1,2$ 时在 $2^{24}$ 以下的真实素数上，被减去的和小于、加回的和大于 $\Lambda(s)$ 里与之对应的部分；最后是上面的多项式与常数。
+
+**手工推导（`ARGUED`）。** 上侧与下侧的各层来自同一个恒等式：最大素因子为 $p$ 的整数 $d=pe$ 里，$e$ 取遍素因子不超过 $p$ 的一切整数。把它逐层展开，上界与下界交替出现。把素数倒数和换成积分以后，上侧展开到第 $s$ 层得到的乘法常数是 $c_s\log2$，其中
 
 $$
 e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
-这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$。下侧展开到第 $s$ 层时，对 $D\le(s+1)k$ 是等式，乘法常数至少是 $\log2\cdot\int_0^{s+1}\rho$，它随 $s$ 递增并趋于 $e^\gamma\log2$。所以在这一极限下，两侧逐层加深时乘法常数都趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，$\log2\cdot\int_0^2\rho\approx1.11854$，$\log2\cdot\int_0^3\rho\approx1.21961$，而 $e^\gamma\log2\approx1.23455$。一层的下界在 $D>2k$ 时不再是等式，但仍然成立：记 $u=D/k$，它的首项是 $\log2\cdot(2u-1-u\log u)$，在 $u=e$ 处最大，为 $(e-1)\log2\approx1.19102$，所以一层取不到 $\frac65$。上面的有理证明在上侧用两层取到 $\frac54$，在下侧用一层取到 $\frac76$；更深各层的有理证明本书没有给出。
+这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$。下侧展开到第 $s$ 层时，对 $D\le(s+1)k$ 是等式，乘法常数至少是 $\log2\cdot\int_0^{s+1}\rho$，它随 $s$ 递增并趋于 $e^\gamma\log2$。所以在这一极限下，两侧逐层加深时乘法常数都趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，$\log2\cdot\int_0^2\rho\approx1.11854$，$\log2\cdot\int_0^3\rho\approx1.21961$，而 $e^\gamma\log2\approx1.23455$。一层的下界在 $D>2k$ 时不再是等式，但仍然成立：记 $u=D/k$，它的首项是 $\log2\cdot(2u-1-u\log u)$，在 $u=e$ 处最大，为 $(e-1)\log2\approx1.19102$，所以一层取不到 $\frac65$。上面的有理证明在上侧用两层取到 $\frac54$，在下侧用一层取到 $\frac76$、用两层取到 $\frac65$；更深各层的有理证明本书没有给出。
 
 ## C.13.5 素数阶乘尺 {#ou-primorial-ruler}
 

@@ -54,7 +54,27 @@ where F(k') = ((D-k') h_j + g_j)/k', the sum of 1/k' is replaced by its chord bo
 line equals A m - rest(m).  With j = 9 it then checks A >= 7/2, rest(3) <= 15/2 and the two
 inequalities that turn 7m/2 - 15/2 into (7/6) L - 13.
 
-Run with Python, no third-party package (about fifteen seconds):
+Part 5 (lower side, one sum added back).  With k = 4s, D = 3k = 12s, K = (D-4)/2,
+S(m) = H(2^m - 1), delta_k = C + (k-1)/q and delta* = C + K/q, the appendix proves
+    Psi(D, k) >= S(D) - sum_{k'=k}^{D-1} W_k' S(D-k')
+                      + sum_{k'=k}^{K} W_k' sum_{kappa=k'+1}^{D-k'-2} W_kappa S(D-k'-kappa-1)
+              >  Lambda(s),
+where Lambda(s) is the rational function obtained from the chord bound 30581/27720 + 1/(12s)
+of the sum of 1/x over 4s <= x < 12s, and from the tangent lower bound of
+    Delta = sum of (D+1-a-b)/(ab) over k < a < b <= D - a
+on the cells is <= a < (i+1)s, is < b <= (i+1)s with midpoints (i + 1/2)s.  The run checks
+    for s <= 12, in exact rationals: the chord bound, the tangent bound with every tangent
+        value positive, J(k) <= (k-2)(k-1)/(2(k+2)), and the bound of the sum of B(k')/k',
+    3k s_k <= 2^(k+3) for 12 <= k = 4s <= 200,
+    the displayed expansion on the actual primes for five pairs (k, n) with n <= 3k + 3,
+    for s = 1, 2 on the actual primes below 2^24: the single sum is below, and the double sum
+        above, the closed forms that enter Lambda(s),
+    s^4 (4s+1)(4s+2) (Lambda(s) - (6/5) 4s + 12), a polynomial of degree at most 7 in s, has a
+        positive value and non-negative first seven differences at s = 3, and its eighth and
+        ninth differences vanish,
+and the two inequalities that turn (6/5) k - 12 into (6/5) L - 18.
+
+Run with Python, no third-party package (about half a minute):
     python large-prime-removal-certificate.py"""
 from fractions import Fraction as F
 from math import lcm
@@ -413,6 +433,136 @@ def lower_side(j=9, a=F(7, 6), b=F(13), first=3, shift=96):
     return counts and sizes and harmonic and chain_ok and final
 
 
+def two_sums(j=9, a=F(6, 5), c0=F(12), b=F(18), first=3, shift=96):
+    """Part 5: k = 4s, D = 3k; one more sum is added back."""
+    q, hj = 2 ** j, H_BLOCK[j]
+    gj = sum(H_BLOCK[i] - hj for i in range(j))
+    chord = sum(F(i + 1, i) - F(i, i + 1) for i in range(4, 12)) / 2
+
+    def delta(k):
+        return C + F(k - 1, q)
+
+    def double_sum(k, n):
+        """Delta = sum of (n+1-a-b)/(ab) over k < a < b <= n - a."""
+        return sum(F(n + 1 - x - y, x * y) for x in range(k + 1, (n - 1) // 2 + 1) for y in range(x + 1, n - x + 1))
+
+    def cells(s):
+        """Tangent form of Delta: a in [is, (i+1)s), b in (is, (i+1)s], midpoints (i + 1/2)s."""
+        k, n, total, valid = 4 * s, 12 * s, F(0), True
+        for x in range(k + 1, (n - 1) // 2 + 1):
+            cx = F((2 * (x // s) + 1) * s, 2)
+            for y in range(x + 1, n - x + 1):
+                cy = F((2 * ((y - 1) // s) + 1) * s, 2)
+                tangent = (2 * cx - x) * (2 * cy - y) / (cx * cx * cy * cy)
+                valid = valid and 2 * cx > x and 2 * cy > y and tangent * x * y <= 1
+                total += (n + 1 - x - y) * tangent
+        return total, valid
+
+    def pieces(s):
+        k, n = 4 * s, 12 * s
+        top = (n - 3) // 2                                    # K_2
+        star = C + F(top, q)
+        j_up = F((k - 2) * (k - 1), 2 * (k + 2))
+        b_sum_up = star * (hj * F(k * (k - 2), 4) + gj * F(k - 2, 2)) / (k * (k + 2))
+        b_first = star * ((k - 2) * hj + gj) / (k + 2)
+        return k, n, top, star, j_up, b_sum_up, b_first
+
+    def closed(s, form):
+        k, n, _, _, j_up, b_sum_up, b_first = pieces(s)
+        single = ((1 + F(1, q)) * ((n * hj + gj) * (chord + F(1, 12 * s)) - (n - k) * hj)
+                  + delta(k) * ((n - k) * hj + gj) / k)
+        return (LAM * n - single + LAM * (form - delta(k) * j_up / (k + 1))
+                - (1 + F(1, q)) * b_sum_up - delta(k) * b_first / k)
+
+    # envelopes, exact, without primes
+    envelopes = True
+    for s in range(1, 13):
+        k, n, top, star, j_up, b_sum_up, _ = pieces(s)
+        form, valid = cells(s)
+        j_first = sum(F(n - k - x, x) for x in range(k + 2, n - k))
+        b_sum = sum(star * ((n - 2 * kk - 2) * hj + gj) / ((kk + 2) * kk) for kk in range(k, top + 1))
+        envelopes = (envelopes and valid and form <= double_sum(k, n) and j_first <= j_up and b_sum <= b_sum_up
+                     and sum(F(1, x) for x in range(k, n)) <= chord + F(1, 12 * s))
+    print("Part 5: chord %s + 1/(12s), tangent cells, J(k) and the sum of B(k')/k' for s <= 12: %s" % (chord, envelopes))
+
+    # sizes
+    s_k, sizes = F(0), True
+    for k in range(2, 201):
+        s_k += F(2 ** k, k - 1)
+        if k >= 12 and k % 4 == 0:
+            sizes = sizes and 3 * k * s_k <= 2 ** (k + 3)
+    print("  3k s_k <= 2^(k+3) for 12 <= k = 4s <= 200: %s" % sizes)
+
+    # the expansion and the two summations by parts on actual primes
+    top_bits = 24
+    sieve = bytearray([1]) * 2 ** top_bits
+    sieve[0:2] = b"\x00\x00"
+    for p in range(2, 2 ** (top_bits // 2) + 1):
+        if sieve[p]:
+            sieve[p * p::p] = bytearray(len(sieve[p * p::p]))
+    one = 1 << shift
+    w_low, w_high = [0] * top_bits, [0] * top_bits
+    for i in range(1, top_bits):
+        for p in range(2 ** i, 2 ** (i + 1)):
+            if sieve[p]:
+                w_low[i] += one // p
+                w_high[i] += one // p + 1
+    wl = [F(v, one) for v in w_low]
+    wh = [F(v, one) for v in w_high]
+    spf = smallest_factor(2 ** 15)
+    largest = [1] * 2 ** 15
+    h_low, h_high = [0] * 16, [0] * 16                    # H(2^g - 1) from below and above
+    for d in range(1, 2 ** 15):
+        if d > 1:
+            largest[d] = max(spf[d], largest[d // spf[d]])
+        g = d.bit_length()
+        h_low[g] += one // d
+        h_high[g] += one // d + 1
+    for g in range(1, 16):
+        h_low[g] += h_low[g - 1]
+        h_high[g] += h_high[g - 1]
+    expansion, shown = True, []
+    for k, n in ((3, 9), (3, 12), (4, 12), (4, 15), (5, 15)):
+        psi_low = sum(one // d for d in range(1, 2 ** n) if largest[d] < 2 ** k)
+        x1_low = sum(wl[kk] * F(h_low[n - kk], one) for kk in range(k, n))
+        x2_high = sum(wh[kk] * sum(wh[ka] * F(h_high[n - kk - ka - 1], one) for ka in range(kk + 1, n - kk - 1))
+                      for kk in range(k, (n - 3) // 2 + 1))
+        upper = F(h_high[n], one) - x1_low + x2_high
+        expansion = expansion and F(psi_low, one) >= upper
+        shown.append("%.4f >= %.4f" % (psi_low / one, upper))
+    print("  Psi(n, k) >= S(n) - single sum + double sum for (k, n) = (3,9), (3,12), (4,12), (4,15), (5,15): %s" % expansion)
+    print("    " + ", ".join(shown))
+    parts_ok = True
+    for s in (1, 2):
+        k, n, top, star, j_up, b_sum_up, b_first = pieces(s)
+        single_high = sum(wh[kk] * ((n - kk) * hj + gj) for kk in range(k, n))
+        single_bound = ((1 + F(1, q)) * ((n * hj + gj) * (chord + F(1, 12 * s)) - (n - k) * hj)
+                        + delta(k) * ((n - k) * hj + gj) / k)
+        double_low = sum(wl[kk] * sum(wl[ka] * LAM * (n - kk - ka - 1) for ka in range(kk + 1, n - kk - 1))
+                         for kk in range(k, top + 1))
+        double_bound = (LAM * (cells(s)[0] - delta(k) * j_up / (k + 1))
+                        - (1 + F(1, q)) * b_sum_up - delta(k) * b_first / k)
+        parts_ok = parts_ok and single_high < single_bound and double_low > double_bound
+        print("  s = %d: single sum %.4f < %.4f, double sum %.4f > %.4f" % (s, single_high, single_bound, double_low, double_bound))
+
+    # the polynomial s^4 (4s+1)(4s+2) (LB(s) - a 4s + c0) has degree at most 7
+    values = []
+    for s in range(first, first + 10):
+        values.append(s ** 4 * (4 * s + 1) * (4 * s + 2) * (closed(s, cells(s)[0]) - a * 4 * s + c0))
+    diffs = [values]
+    for _ in range(9):
+        diffs.append([y - x for x, y in zip(diffs[-1], diffs[-1][1:])])
+    positive = all(row[0] >= 0 for row in diffs[:8]) and diffs[0][0] > 0 and diffs[8] == [0, 0] and diffs[9] == [0]
+    slope = (closed(400, cells(400)[0]) - closed(399, cells(399)[0])) / 4
+    least = min(closed(s, cells(s)[0]) - a * 4 * s for s in range(first, first + 10))
+    print("  Lambda(s) > %s (4s) - %s for every s >= %d: %s" % (a, c0, first, positive))
+    print("    slope of Lambda per k near k = 1600: %.5f; least Lambda(s) - %s (4s) for %d <= s <= %d: %.4f"
+          % (slope, a, first, first + 9, least))
+    final = a * 5 + c0 <= b and a * 15 - b <= 1 and 4 * first + 2 <= 16
+    print("  (6/5)(L-5) - %s >= %s L - %s, and %s L - %s <= 1 for L <= 15: %s" % (c0, a, b, a, b, final))
+    return envelopes and sizes and expansion and parts_ok and positive and final
+
+
 if __name__ == "__main__":
     first = mertens()
     print("Part 2: the eight quantities of the chain, left to right")
@@ -423,4 +573,5 @@ if __name__ == "__main__":
     second = second_layer_on_primes() and second
     third = constants()
     fourth = lower_side()
-    print("RESULT:", "as stated" if first and second and third and fourth else "NOT as stated")
+    fifth = two_sums()
+    print("RESULT:", "as stated" if first and second and third and fourth and fifth else "NOT as stated")

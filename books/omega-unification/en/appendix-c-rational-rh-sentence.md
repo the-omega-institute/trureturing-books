@@ -340,10 +340,10 @@ That lower bound needs real numbers, $e^\gamma$ and $\log\log n$. Integers and f
 **Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** For every integer $L\ge2$ there is an integer $n$ with $c(c(n))=L$ and
 
 $$
-\frac{\sigma_1(n)}{n}>\frac76L-13 .
+\frac{\sigma_1(n)}{n}>\max\Bigl(\frac76L-13,\ \frac65L-18\Bigr).
 $$
 
-Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge\frac76$, while $a=\frac54$ was shown above to suffice. The proof has six steps, and the primes still enter only through the two-sided dyadic estimate.
+Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge\frac65$, while $a=\frac54$ was shown above to suffice. Only finitely many $n$ satisfy $c(c(n))=L$; take one with the largest $\sigma_1(n)/n$, so it is enough to produce an $n$ for each of the two bounds separately. The first bound is the larger one for $L<150$; it subtracts a single sum, and its proof has six steps. The second bound adds one sum back and takes five more steps. The primes still enter only through the two-sided dyadic estimate.
 
 *Construction.* Take an integer $m\ge3$ and put $k=3m$, $D=8m$,
 
@@ -387,13 +387,80 @@ For $L\le12$ we have $\frac76L-13\le1$, while $\sigma_1(n)/n>1$ for $n\ge2$.
 
 `CERT` Part 4 of the same verification program checks the number of primes in every block below $2^{24}$, $s_k$ for $6\le k\le200$ and $c(c(n_m))$ for $m\le4$; the chord bound for $m\le120$; on actual primes, every intermediate inequality from $\sigma_1(n_m)/n_m$ down to the summation by parts for $m=1,2$, and the summation by parts itself for $m=1,2,3$; and finally the constants above.
 
-**Hand derivation (`ARGUED`).** The two layers of the upper side and the one layer of the lower side come from one identity: among the integers $d=pe$ with largest prime factor $p$, the cofactor $e$ runs over all integers whose prime factors do not exceed $p$. Expanding it layer by layer produces upper and lower bounds in turn. After the sums of prime reciprocals are replaced by integrals, the expansion of the upper side to layer $s$ yields the multiplicative constant $c_s\log2$, where
+*Adding one sum back.* Let $k\ge3$ and $k<D\le3k+3$, and write $S(m)=\sum_{i<m}h_i$. The step "Two layers" enlarges $e'$ to all integers below $2^{D-k'}$. In fact no prime factor of $e'$ exceeds $p'$, so the subtracted sum of reciprocals is at most $\sum_{k'=k}^{D-1}W_{k'}\Psi(D-k',k'+1)$. Write $m=D-k'$. The step "Removal" bounds $\Psi(m,k'+1)$ from above: take a prime $p''$ in a block $[2^{\kappa},2^{\kappa+1})$ with $\kappa\ge k'+1$ and an integer $1\le e''<2^{m-\kappa-1}$ whose prime factors are all below $2^{\kappa}$. The products $p''e''$ are below $2^m$, pairwise distinct, and each has a prime factor at least $2^{k'+1}$. From $D\le3k'+3$ we get $m-\kappa-1\le\kappa$, so every $e''<2^{m-\kappa-1}$ qualifies and their reciprocals sum to $S(m-\kappa-1)$. Hence $\Psi(D-k',k'+1)\le S(D-k')-G(k')$, where
+
+$$
+G(k')=\sum_{\kappa=k'+1}^{D-k'-2}W_{\kappa}\,S(D-k'-\kappa-1).
+$$
+
+Let $K=\lfloor(D-3)/2\rfloor$; for $k'>K$ the sum $G(k')$ is empty. Therefore
+
+$$
+\Psi(D,k)\ \ge\ S(D)-\sum_{k'=k}^{D-1}W_{k'}S(D-k')+\sum_{k'=k}^{K}W_{k'}G(k').
+$$
+
+The subtracted sum is handled as in "One layer"; the next steps estimate the sum that is added back.
+
+*Inner sum.* Fix $k\le k'\le K$. For every nonnegative nonincreasing $\varphi$ and integers $3\le a\le b$, the identity of the step "Summation by parts" gives
+
+$$
+\sum_{\kappa=a}^{b}\varphi(\kappa)\bigl(\beta_\kappa-\beta_{\kappa-1}\bigr)\ \ge\ \sum_{\kappa=a}^{b}\varphi(\kappa)-\delta_a\,\varphi(a),\qquad \delta_a=\frac{145}{28}+\frac{a-1}q .
+$$
+
+Since $W_{\kappa}\ge(\beta_{\kappa}-\beta_{\kappa-1})/(\kappa+1)$, we may take $\varphi(\kappa)=S(D-k'-1-\kappa)/(\kappa+1)$ and $a=k'+1$. Use $S(m)\ge\lambda m$ in the sum, and $S(m)\le mh_j+g_j$ with $\delta_{k'+1}\le\delta^*=\frac{145}{28}+\frac Kq$ in the subtracted term:
+
+$$
+\begin{aligned}
+G(k')&\ \ge\ \lambda J(k')-B(k'),\\
+J(k')&=\sum_{x=k'+2}^{D-k'-1}\frac{D-k'-x}{x},\qquad B(k')=\delta^*\,\frac{(D-2k'-2)h_j+g_j}{k'+2}.
+\end{aligned}
+$$
+
+*Outer sum.* Here $J$ is nonnegative, $B$ is positive, and neither $J(k')/(k'+1)$ nor $B(k')/k'$ increases with $k'$. The positive part and the negative part are each monotone, so they are estimated separately. The sum with $J$ uses $W_{k'}\ge(\beta_{k'}-\beta_{k'-1})/(k'+1)$ and the inequality of the previous step; the sum with $B$ uses $W_{k'}\le(\beta_{k'}-\beta_{k'-1})/k'$ and the summation by parts of "A lower bound for the second layer":
+
+$$
+\sum_{k'=k}^{K}W_{k'}G(k')\ \ge\ \lambda\Bigl(\mathcal D-\delta_k\frac{J(k)}{k+1}\Bigr)-\Bigl(1+\frac1q\Bigr)\sum_{k'=k}^{K}\frac{B(k')}{k'}-\delta_k\frac{B(k)}{k},
+$$
+
+where
+
+$$
+\mathcal D=\sum_{k'=k}^{K}\frac{J(k')}{k'+1}=\sum_{k<a<b\le D-a}\frac{D+1-a-b}{ab}.
+$$
+
+Two denominators are then enlarged: $J(k)\le\frac{(D-2k-2)(D-2k-1)}{2(k+2)}$ and $\sum_{k'=k}^{K}B(k')/k'\le\frac{\delta^*}{k(k+2)}\sum_{k'=k}^{K}\bigl((D-2k'-2)h_j+g_j\bigr)$.
+
+*Tangents.* Take $D=3k$ and $k=4s$. Then $K=6s-2$, the last sum of the previous step has $\frac12(k-2)$ terms, and $\sum_{k'=k}^{K}(D-2k'-2)=\frac14k(k-2)$. Eight chords give $\sum_{x=4s}^{12s-1}1/x\le\frac{30581}{27720}+\frac1{12s}$. The sum $\mathcal D$ has to be bounded from below, which calls for tangents: for $c>0$ and $x>0$, the inequality $(x-c)^2\ge0$ gives $1/x\ge(2c-x)/c^2$. Take $c=(i+\frac12)s$ for $is\le a<(i+1)s$ and $c=(i'+\frac12)s$ for $i's<b\le(i'+1)s$. Both tangent values are positive, and so is the weight $D+1-a-b$; replacing $1/(ab)$ by the product of the two tangent values therefore gives a lower bound $\mathcal D^-$ of $\mathcal D$. Only six pairs $(i,i')$ occur in the range of summation, and on each of them the limits of summation are linear in $s$, so $s^4\mathcal D^-$ is a polynomial in $s$ of degree at most five.
+
+*Assembly.* The steps above combine to $\Psi(12s,4s)>\Lambda(s)$, where
+
+$$
+\begin{aligned}
+\Lambda(s)={}&\lambda D-\Bigl(1+\frac1q\Bigr)\Bigl[(Dh_j+g_j)\Bigl(\frac{30581}{27720}+\frac1{12s}\Bigr)-2kh_j\Bigr]-\delta_k\,\frac{2kh_j+g_j}{k}\\
+&+\lambda\Bigl(\mathcal D^--\delta_k\,\frac{(k-2)(k-1)}{2(k+1)(k+2)}\Bigr)\\
+&-\frac{\delta^*}{k(k+2)}\Bigl[\Bigl(1+\frac1q\Bigr)\Bigl(\frac{k(k-2)}4h_j+\frac{k-2}2g_j\Bigr)+\delta_k\bigl((k-2)h_j+g_j\bigr)\Bigr].
+\end{aligned}
+$$
+
+The first line is "One layer", and the other two are the sum that is added back. After multiplication by $s^4(4s+1)(4s+2)$, $\Lambda(s)$ becomes a polynomial in $s$ of degree at most seven. Take $j=9$. `CERT` The polynomial $s^4(4s+1)(4s+2)\bigl(\Lambda(s)-\frac65\cdot4s+12\bigr)$ is positive at $s=3$, and its first seven differences there are nonnegative. Hence $\Psi(3k,k)>\frac65k-12$ for $k=4s\ge12$. The limit of $\Lambda(s)/(4s)$ is about $1.2027$ (`NUM`).
+
+For $D=3k$ the step "Size" gives $Ds_k\le3k\cdot\frac{2^{k+1}}{k-3}\le2^{k+3}$ as soon as $k\ge12$. The integer $n'_k$ obtained from "Construction" with $D$ replaced by $3k$ therefore satisfies $c(c(n'_k))\le k+2$ and $\sigma_1(n'_k)/n'_k\ge\Psi(3k,k)$. Let $L\ge14$ and $k=4\lfloor(L-2)/4\rfloor$. Then $k\ge12$, $k\ge L-5$ and $k+2\le L$. As in "Passing to $L$", multiplying by a power of $2$ if necessary gives an $n$ with $c(c(n))=L$ and
+
+$$
+\frac{\sigma_1(n)}{n}>\frac65k-12\ge\frac65(L-5)-12=\frac65L-18 .
+$$
+
+For $L\le15$ we have $\frac65L-18\le0$.
+
+`CERT` Part 5 of the verification program checks, by exact term-by-term rational sums for $s\le12$, the chord bound, the tangent lower bound with every tangent value positive, and the upper bounds for $J(k)$ and $\sum B(k')/k'$; the size condition for $12\le k\le200$; on actual primes, the final inequality of "Adding one sum back" for $(k,D)=(3,9),(3,12),(4,12),(4,15),(5,15)$; for $s=1,2$, on the actual primes below $2^{24}$, that the subtracted sum lies below and the added sum lies above the corresponding parts of $\Lambda(s)$; and finally the polynomial and the constants above.
+
+**Hand derivation (`ARGUED`).** The layers of the upper side and of the lower side come from one identity: among the integers $d=pe$ with largest prime factor $p$, the cofactor $e$ runs over all integers whose prime factors do not exceed $p$. Expanding it layer by layer produces upper and lower bounds in turn. After the sums of prime reciprocals are replaced by integrals, the expansion of the upper side to layer $s$ yields the multiplicative constant $c_s\log2$, where
 
 $$
 e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
-with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$. The expansion of the lower side to layer $s$ is an equality for $D\le(s+1)k$, and its multiplicative constant is at least $\log2\cdot\int_0^{s+1}\rho$, which increases with $s$ and tends to $e^\gamma\log2$. In this limit the multiplicative constants of both sides therefore tend to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$, $c_2\log2\approx1.23490$, $\log2\cdot\int_0^2\rho\approx1.11854$ and $\log2\cdot\int_0^3\rho\approx1.21961$, while $e^\gamma\log2\approx1.23455$. For $D>2k$ the one-layer lower bound is no longer an equality, but it still holds: with $u=D/k$ its leading term is $\log2\cdot(2u-1-u\log u)$, largest at $u=e$ with value $(e-1)\log2\approx1.19102$, so one layer cannot reach $\frac65$. The rational proofs above reach $\frac54$ with two layers on the upper side and $\frac76$ with one layer on the lower side; this book does not give rational proofs for deeper layers.
+with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$. The expansion of the lower side to layer $s$ is an equality for $D\le(s+1)k$, and its multiplicative constant is at least $\log2\cdot\int_0^{s+1}\rho$, which increases with $s$ and tends to $e^\gamma\log2$. In this limit the multiplicative constants of both sides therefore tend to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$, $c_2\log2\approx1.23490$, $\log2\cdot\int_0^2\rho\approx1.11854$ and $\log2\cdot\int_0^3\rho\approx1.21961$, while $e^\gamma\log2\approx1.23455$. For $D>2k$ the one-layer lower bound is no longer an equality, but it still holds: with $u=D/k$ its leading term is $\log2\cdot(2u-1-u\log u)$, largest at $u=e$ with value $(e-1)\log2\approx1.19102$, so one layer cannot reach $\frac65$. The rational proofs above reach $\frac54$ with two layers on the upper side, and on the lower side $\frac76$ with one layer and $\frac65$ with two; this book does not give rational proofs for deeper layers.
 
 ## C.13.5 The primorial ruler {#ou-primorial-ruler}
 
