@@ -515,6 +515,20 @@ $$
 
 The bound uses the unrestricted signed preparation law. Prefix corner and clock constraints can concentrate preparations on an exceptional set and require a separate test. The grid and the finite action counts extend `books/quantum-geometry/replay/native-generic-right-continuation.py`.
 
+### Exact spherical law for quadratic corner residuals {#sec-ch38-18-native-quadratic-residual}
+
+The quadratic class in the preceding bound has an exact residual law. Let one adjacent action have constant acute overlap $m=1/2$. After exchanging quaternion sides if needed, write $L=mI+\ell\mathcal L_j$, where $\ell=\sqrt3/2$, $j$ is a unit imaginary body diagonal, and $\mathcal L_a$ denotes left multiplication by $a$. Write the other action as $Gq=pq\bar b$. On the unit sphere the raw corner residual is the quadratic form with matrix
+$$
+\operatorname{Sym}(L^\top G-mG)=-\ell\operatorname{Sym}(\mathcal L_{jp}\mathcal R_{\bar b}).
+$$
+Here $\mathcal R_a$ denotes right multiplication by $a$.
+
+Write $jp=c+w$ and $b=b_0+v$ with imaginary parts $w,v$. The symmetric matrix is $\mu I+\ell\mathcal L_w\mathcal R_v$, where $\mu=-\ell cb_0$. Its second summand has trace zero and squares to $\delta^2 I$, where $\delta=\ell\|w\|\|v\|$. If $\delta>0$, the two eigenspaces for $\pm\delta$ both have dimension two. For a uniform point on $S^3$, its squared projection length on either plane is $X/(X+Z)$ for independent two-degree chi-squared variables $X,Z$. This gives the uniform law on $[0,1]$. The residual is therefore uniform on $[\mu-\delta,\mu+\delta]$. If $\delta=0$, it is the constant $\mu$.
+
+The factor $w$ never vanishes because that would require a pure imaginary Hurwitz unit parallel to $j$. Also $|c|\le\sqrt3/2$. If $v\ne0$, the Hurwitz units satisfy $\|v\|\ge\sqrt3/2$, giving $\delta\ge3/8$. If $v=0$, the acute overlap of $G$ requires a body-diagonal rotor in its other factor. The absolute constant values $1/4$ and $3/4$ occur in 48 and 24 of the 4,008 pairs. For $0\le\epsilon<1/4$, those constants contribute zero. Each other pair has probability at most $8\epsilon/3$ of realizing a raw residual with modulus at most $\epsilon$. In the preceding union bound, the quadratic contribution including its Gaussian prefactor can therefore be replaced by $3936(8\epsilon/3)$.
+
+When $Lq=aq\bar b$ is a single registered gate inverse, choose the representative with real parts $1/2$ for both factors. For an appended constant-acute action with skew part $\ell\mathcal L_j$, the residual matrix is $\ell\operatorname{Sym}(\mathcal L_{\bar a j}\mathcal R_b)$. Quaternion conjugation exchanges the sides. The absolute center and half-width are $(3/8,3/8)$ for four actions with parallel or antiparallel axes and $(1/8,\sqrt{33}/8)$ for the other twelve. For $0\le\epsilon<1/4$, the exact probabilities of $|Q|\le\epsilon$ under the unrestricted signed spherical law are $4\epsilon/3$ and $8\epsilon/\sqrt{33}$, respectively. Opposite skew axes negate the residual, and the four parallel or antiparallel cases all have modulus $(1-y\cdot Ly)/2$. Thus the probability that any of these 16 actions meets the raw tolerance is at most $(4/3+48/\sqrt{33})\epsilon$. Under the same ambient law these bounds also apply to the respective events intersected with incoming acuteness. The exact matrix replay verifies the spectra and counts.
+
 ## 38.18.4 64-Hexagram Rational Rotor Transitions and Minimal Two-Tier Gate Encoding in $\Omega\text{-FRACTRAN}$ {#sec-ch38-18-4}
 
 We now answer our closing research question head-on: **does there exist a minimal gate encoding between all $64$ rational rotor transitions and the elementary instruction gates of $\Omega\text{-FRACTRAN}$?** Yes—and across both the Abelian scalar register layer and the three-dimensional non-Abelian spinor layer, it attains the sharp information-theoretic and group-theoretic floors (`manual derivation` / `NUM`, two-tier architecture `MODEL`):

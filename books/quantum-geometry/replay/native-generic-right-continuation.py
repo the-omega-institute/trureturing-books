@@ -147,6 +147,51 @@ def verify_witness_grid():
     print("Both composite-action families have the claimed exact grid floors.")
 
 
+def verify_quadratic_spectra():
+    """Verify multiplicities, interval endpoints and constant exceptions."""
+    from collections import Counter
+
+    trigrams = [tuple(Fraction(entry, 2) for entry in (1, *signs))
+                for signs in product((-1, 1), repeat=3)]
+    gates = list(product(trigrams, repeat=2))
+    matrices = sorted(map(doubled_matrix, action_closure(gates)))
+    constant_acute = [matrix for matrix in matrices
+                      if has_scalar_symmetric_part(matrix) and matrix[0][0] == 1]
+    nonconstant = [matrix for matrix in matrices if not has_scalar_symmetric_part(matrix)]
+
+    def spectrum(constant, other):
+        core = matrix_product(transpose(constant), other)
+        # This symmetric integer matrix represents eight times the residual.
+        scaled = tuple(tuple(core[i][j] + core[j][i] - other[i][j] - other[j][i]
+                             for j in range(4)) for i in range(4))
+        center = Fraction(sum(scaled[i][i] for i in range(4)), 4)
+        traceless = tuple(tuple(entry - center*(i == j) for j, entry in enumerate(row))
+                          for i, row in enumerate(scaled))
+        square = matrix_product(traceless, traceless)
+        width_squared = square[0][0]
+        assert width_squared >= 0
+        assert all(square[i][j] == width_squared*(i == j)
+                   for i, j in product(range(4), repeat=2))
+        return abs(center)/8, width_squared/64
+
+    assert (len(matrices), len(constant_acute), len(nonconstant)) == (288, 16, 242)
+    composite = Counter(spectrum(matrix, other)
+                        for index, matrix in enumerate(constant_acute)
+                        for other in nonconstant + constant_acute[index:])
+    assert sum(composite.values()) == 4008
+    constants = {center: count for (center, width_squared), count in composite.items()
+                 if width_squared == 0}
+    assert constants == {Fraction(1, 4): 48, Fraction(3, 4): 24}
+    assert min(width for (_, width) in composite if width) == Fraction(9, 64)
+
+    expected_registered = {(Fraction(3, 8), Fraction(9, 64)): 4,
+                           (Fraction(1, 8), Fraction(33, 64)): 12}
+    for gate in gates:
+        inverse = transpose(doubled_matrix(gate))
+        assert Counter(spectrum(appended, inverse) for appended in constant_acute) == expected_registered
+    print("Verified 4,008 quadratic spectra, including 72 nonzero constants and both registered spectra.")
+
 if __name__ == "__main__":
     verify()
     verify_witness_grid()
+    verify_quadratic_spectra()
