@@ -103,15 +103,12 @@ For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ 
 ## D.5.7 Which integer hubs can only approach unit contrast? {#mirror-integer-hub-height}
 
 [Which integer hubs can only approach unit contrast?](ch03-s04-norm-thirty-ray-contrast.md#hub-integer-hub-height).
-
 ## D.5.8 What does it cost to distinguish mirrors on a shrinking arc? {#mirror-shrinking-arc-cost}
 
 [What does it cost to distinguish mirrors on a shrinking arc?](ch03-s04-norm-thirty-ray-contrast.md#hub-shrinking-arc-cost).
-
 ## D.5.9 Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity? {#mirror-finite-unit-contrast}
 
 [Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity?](ch03-s04-norm-thirty-ray-contrast.md#hub-finite-unit-contrast).
-
 ## D.5.10 How much contrast survives a paired-zero readout of a perfect geometric test? {#mirror-ou-ray-rh-binary-transport}
 
 `MODEL` Let the ordered spinor comparison first generate a classical bit $X$, with click probabilities $P_+,P_-$ on the mirrors. Use the same gain $g>0$ to convert this bit to a clock lag $gX$, then independently draw a signed ordinate $\Gamma$ from the full centered Poisson spectrum. Let the probe click, $Y=1$, with probability $(1-\cos(gX\Gamma))/2$. Observing only this probe gives
@@ -143,7 +140,6 @@ M_B\sim\frac{\log(1/\alpha)}{64g^2 V_B}\,p^6 .
 $$
 
 If the powered test above is run first, using $O(\log p)$ ternary operations with reusable preparations, then $\Delta\to1$ and the full-band click probability tends to $(1-F_\eta(g))/2>0$. A uniformly bounded number of independent readings suffices as $p$ grows. The same holds for a bounded spectrum satisfying $F_B(g)<1$. This calculation assumes an instrument with the stated gain and prediction-dependent bias. It counts independent readings. Elapsed time also depends on preparation, calibration, and the duration of each reading.
-
 ### Can a coarse scale retain a height threshold? {#ou-gate-spread-rounded-grid}
 
 `MODEL / ARGUED` To recover an individual height from a ray reading, sample a positive zeta zero ordinate uniformly among occurrences, counting multiplicity, in the six-prime Gaussian ray experiment. Write $U=\gamma/n$ at integer cutoff $n$, and measure the bin $\lfloor(S_b(\gamma)-D_n)/h_n\rfloor$. At cutoff $n$ the risk is the minimum expected squared error for predicting $U$ given the bin. The predictor knows the cutoff, the multiplicity-weighted catalogue, the width and the applicable offset law, and also observes the realized offset in the experiments that record it. The width $h_n$ tends to zero and $nh_n$ tends to infinity. With known origin $D_n=0$, the least possible limiting mean-square risk for recovering $U$, over such grids, is $1/12-24025/829952$. The largest is $1/12$. Both occur with $h_n\sim1/(5\sqrt n)$. [Gaussian spread and six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-gate-selected-projective-spread)
@@ -254,6 +250,18 @@ Since $z^2=1-x^2-y^2$ and $\tan(|\Omega|/2)=z/(1+x+y)$, we have $K=(1+x+y)/\sqrt
 `CERT` An integer enumeration certifies the lower bound. Loop over $1\le d\le147$, $0\le i<d$ and $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$. Keep $d^2-i^2-j^2=k^2$ only for positive integer $k$ with $\gcd(i,j,k,d)=1$. This gives all $2279$ off-floor rational pivots up to coordinate exchange in the stated range. Test whether $(ij)^2+(kd)^2$ is a perfect square $m^2$. Exactly $85$ rows pass and have rational $H$. Group these by the reduced fraction $(m-ij)/d^2$. The sole group with more than one row consists of the displayed pair with $H=1/9$. This finite check includes every smaller denominator.
 
 `CERT` From the repository root, run `python3 books/omega-unification/replay/rational-octant-clock.py` to reproduce the enumeration. The program visits every pivot of least denominator at most 147, tests rationality of $H$ with integer squares and groups the results by reduced fractions. For each route in the sole matching pair it prints the half-solid-angle tangent and dark-port probability. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/72b151e25c7bfb763ea415c13cc71625b42df175/books/omega-unification/replay/rational-octant-clock.py)
+
+<a id="mirror-arc-rational-isochrone-phase-reference"></a>
+
+**How much readout amplitude should the reference receive when the phase origin is unknown?** `MODEL` Use the [isochronous pivots of denominators $3$ and $147$](#mirror-arc-first-rational-same-duration-pair). Choose the common loop orientation so that both fringe phases $\Omega_1,\Omega_2$ are positive. Take quadratures of a reference loop of known zero geometric phase and of the route to be identified, using the same phase origin. Subtract the DC terms and represent the cosine and sine readings in each pair by one complex number. For calibrated reference and target amplitudes $r,s>0$, the joint noiseless data are $e^{i\beta}(r,s e^{i\Omega_j})$. The unknown offset $\beta$ is shared within a reference–target observation. Bound the measurement error by $\eta$ in the Euclidean norm on $\mathbb C^2$.
+
+`ARGUED` Put $z_j=e^{i\Omega_j}$. Substituting the half-angle tangents $1/7,31/311$ in $z=(1-t^2+2it)/(1+t^2)$ gives $|z_1-z_2|=94/1105$ and $\cos((\Omega_1-\Omega_2)/2)=1104/1105$. Each candidate permits every $\beta$. The shortest distance $D$ between their two data orbits satisfies
+
+$$
+D^2=2(r^2+s^2)-2\left|r^2+s^2 z_1\overline{z_2}\right|.
+$$
+
+In the squared distance, the cross term is the real part of the inner product times a free phase, so it can attain the magnitude of the inner product. For fixed $r^2+s^2$, the squared magnitude equals $(r^2+s^2)^2-r^2s^2|z_1-z_2|^2$. The unique optimal balance is therefore $r=s$. In units with $r^2+s^2=2$, this gives $D=2/\sqrt{1105}$. At the optimal balance, identification for every admissible offset and error is guaranteed exactly when $\eta<1/\sqrt{1105}$. At equality the midpoint of a closest pair fits both routes. With the reference turned off, $r=0$, the two data circles coincide.
 
 - <a id="mirror-arc-two-rational-isochrones-read-primes"></a> [Which prime signal can port counts read by switching only between two exactly isochronous rational paths?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-two-rational-isochrones-read-primes)
 - <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a> [At the first rational clock coincidence, are there only two fringe probabilities?](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-fixed-clock-elliptic-density)
