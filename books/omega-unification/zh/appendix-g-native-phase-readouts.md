@@ -168,6 +168,122 @@ $$
 
 七零点目录 $[26,52]$、高度差至少 $26/5$ 时，在全部未饱和的角预算下，$W_k$ 的最佳制备尺度仍由 $(\gamma_8,\gamma_{10})$ 的互反尺度给出，临界角约为 $0.06930031633$。十零点目录 $[31,62]$、高度差至少 $48/5$ 时，两控制对的半角在 $\lambda\approx103.9218409663$ 相等，临界角 $\gamma_*\approx0.09998052519$。两对的相反斜率使最佳尺度随 $\gamma_*-\delta$ 一次移动。固定 $W_k$ 的间距一次系数约 $1.99539867001164$。允许为整个目录选一个平面轴时，系数约 $1.99539868190111$，其极限轴在 $W_k$ 旁约 $0.00010866374$ 弧度。名义坐标使用经典临界线校准。 [固定轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [可选平面轴的饱和展开](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
 
+## 整数角间隙何时取到首个负模的上界？ {#ou-fiber-integer-gap-endpoint}
+
+§G.8 的首个严格负模定理给出 $k_{\min}\le\lfloor\pi/\Delta\rfloor$，其中所有相位都与零相位相距至少 $\Delta$。在整数端点 $\Delta=\pi/m$，取等要求全部相位落在一个以 $\pm\Delta$ 为最近顶点的正 $m$ 边形上，且各点等权。[G.8 配对高斯核与首个严格负模定理](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+`MODEL` 固定背景、外部给定的增益 $K=se^{i\phi}$ 及 $D>s>0$。
+沿用 G.8 的新增右旋子 $c=(3+4i)/5=e^{i\theta}$，把两端可选角扩为角圆 $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ 中的 $S=\mathbb Z\theta+(\pi/2)\mathbb Z$。前向角对 $(\alpha,\beta)$ 产生 $t=\phi+\beta-\alpha$。与交换分支等权合并，把前向律按 $t\mapsto-t$ 对称化为 $\mu$。
+记 $d(t)$ 为到零的圆周距离，$a_k=\int\cos(kt)\,d\mu(t)$，$k_{\min}=\min\{k\ge1:a_k<0\}$。这里的间隙只要求 $d(t)\ge\Delta$ 几乎处处。构造允许自由选择一个固定的前向联合律，并将它用于所有端点和检验。
+
+`ARGUED` 设 $m\ge2$。取 $b_j=\sin(j\Delta)$（$1\le j<m$，其余为零）、$B(z)=\sum_j b_jz^j$。用 G.8 的正弦递推，令
+
+$$
+H(t)=(\cos t-\cos\Delta)|B(e^{it})|^2
+    =\sum_{k=1}^{m-1}b_{m-1}b_{m-k}\cos(kt).
+$$
+
+各余弦系数严格为正，且在 $d(t)\ge\Delta$ 时 $H\le0$。若前 $m-1$ 模非负，则 $\int H\,d\mu=0$，这些模全为零，$\mu$ 集中在 $H$ 的零点。递推还给出
+
+$$
+(1-2\cos\Delta\,z+z^2)B(z)=\sin\Delta\,z(1+z^m).
+$$
+
+被消去的两根 $e^{\pm i\Delta}$ 来自距离边界，其余 $1+z^m$ 的根由 $B$ 给出。因此零点集正是 $E_m=\{\Delta+2\pi j/m:0\le j<m\}$。对称性使复傅里叶矩等于 $a_k$。将第 $0$ 至 $m-1$ 个矩乘以 $e^{-ik\Delta}$ 后作离散傅里叶反演，得到 $E_m$ 上唯一的等权律。此律的前 $m-1$ 模为零，$a_m=-1$。当 $m=1$，阈值 $\pi$ 只允许 $\pi$ 处的点质量，同样给出 $a_1=-1$。
+
+前向相位落在 $\phi+S$，故配对律集中在 $A_\phi=(\phi+S)\cup(-\phi+S)$。
+只要可自由选权重，就能实现集中在 $A_\phi$ 的任一对称律。对每个取反轨道，在 $\phi+S$ 选一个代表 $t$，将轨道总质量配给角对 $(0,t-\phi)$，再按交换规则对称化。
+因 G.8 的 $\theta/(2\pi)$ 无理，$S$ 的有限阶元素恰是四个四分之一转。在代数商群 $\mathbb T/S$ 中，步长 $2\pi/m$ 的阶是 $m/\gcd(m,4)$。$E_m$ 的像有这么多个类，必须装进 $\pm\phi$ 的至多两个类。像为一类时 $m=1,2,4$，代表分别为 $0,0,\pi/4$。像为两类时只有 $m=8$，代表为 $\pm\pi/8$。故整数端点的取等条件恰为
+
+| $m$ | 允许 $k_{\min}=m$ 的增益角 |
+| --- | --- |
+| $1,2$ | $\phi\in S$ |
+| $4$ | $\phi\in\pi/4+S$ |
+| $8$ | $\phi\in(\pi/8+S)\cup(-\pi/8+S)$ |
+| 其余 | 无 |
+
+对指定前向律，表中条件仅保证可选到取等律。取等仍要求其配对律在 $E_m$ 上等权。
+
+表中排除的端点若 $m\ge2$，最大可取的 $k_{\min}$ 恰是 $m-1$。唯一性已给出上界。令 $n=m-1$，取
+$r\in(\max\{\Delta,\pi/(2n)\},\pi/n)$。正 $n$ 边形的相位 $r+2\pi j/n$（$0\le j<n$）都满足 $d(t)\ge r>\Delta$ 和 $\cos(nt)=\cos(nr)<0$，前 $n-1$ 个余弦的等权平均为零。各顶点的余弦值互异，因为若两角互为相反角，就须有 $r\in(\pi/n)\mathbb Z$。
+矩阵 $(\cos(kt_j))_{0\le k,j<n}$ 可逆，因为第 $k$ 行是次数 $k$ 的切比雪夫多项式在这些互异余弦值上的求值。
+利用 $\phi+S$ 的稠密性，把顶点分别换成足够近的实际前向相位。间隙和第 $n$ 模的严格符号得以保留，而方程右端仍取 $(1,0,\ldots,0)$ 时，解出的权重连续地接近 $1/n$，因而全为正。对称化保持余弦矩，遂以 $n$ 个前向相位取到 $k_{\min}=n$。这也覆盖 $n=1$。若 $m=1$ 且 $\phi\notin S$，则无合格律。
+
+有限制备预算会改变答案。若两端各只准用 $j\theta+\ell\pi/2$ 且 $|j|\le N$，相对角的指数至多为 $2N$。取 $\Delta=\pi/2$ 和 $\phi=(2N+1)\theta$。全群允许 $k_{\min}=2$，而有限预算下两个边界相位 $\pm\pi/2$ 都不可用，否则 $\theta/(2\pi)$ 将为有理数。
+只取四分之一转已能把某个前向相位放在开负余弦半圆内，因此有限预算有合格律，且每个合格律均有 $a_1<0$。
+
+允许少量相位进入间隙内时，须改问一个定量问题。固定要检验的模数 $m\ge1$ 和 $0<\Delta\le\pi$，记近匹配质量为 $p=\mu\{d(t)<\Delta\}$，距离恰为 $\Delta$ 的相位仍归入远侧。若要求前 $m$ 个模均非负，圆周上的任意对称概率律最少需要多少 $p$？
+
+`ARGUED` 令 $q=\cos\Delta$、$x=\cos t$，记切比雪夫多项式 $T_k(x)=\cos(k\arccos x)$。余弦坐标内，近侧为 $x>q$，远侧为 $-1\le x\le q$，任一内点 $x$ 对应等权的两相反相位。设 $p_{\min}(m,\Delta)$ 为所有使 $a_1,\ldots,a_m\ge0$ 的对称圆周概率律的最小近匹配质量，则
+
+$$
+\begin{aligned}
+r&=\max\left\{0,\ \max_{\substack{w_k\ge0\\\sum_{k=1}^m w_k=1}}
+          \left[-\max_{-1\le x\le q}\sum_{k=1}^m w_kT_k(x)\right]\right\},\\
+p_{\min}(m,\Delta)&=\frac{r}{1+r}.
+\end{aligned}
+$$
+
+把近侧质量移到零相位可保持 $p$，且因 $T_k(x)\le1$ 而不减任一矩。远侧的条件矩向量 $b=(b_1,\ldots,b_m)$ 遍历曲线 $(T_1(x),\ldots,T_m(x))$（$-1\le x\le q$）的紧凸包 $C$。可行性遂等价于存在 $b\in C$ 使 $p+(1-p)b_k\ge0$（每个 $1\le k\le m$）。在 $p<1$ 时即要求 $\max_{b\in C}\min_k b_k\ge-p/(1-p)$。在 $C$ 和权重单纯形上用有限维双线性极小极大等式，把 $\max_b\min_k b_k$ 写成 $\min_w\max_{x\in[-1,q]}\sum_k w_k T_k(x)$，便得到上式。紧性保证取到极值，$r\le1$。由 Carathéodory 定理，远侧至多需 $m+1$ 个余弦值。对固定 $w$，远侧的多项式最大值只须比较区间端点和实驻点（常数多项式只看端点）。
+
+这个计算还给出可手验的下界。若 $P(x)=\lambda+\sum_{k=1}^m\beta_k T_k(x)$ 满足 $\beta_k\ge0$，在远侧 $P(x)\le0$ 且 $P(1)\le1$，则在近侧也有 $P(x)\le1$。积分得到 $p\ge\lambda+\sum_k\beta_ka_k\ge\lambda$。当 $r>0$ 时，取达到上式的权重，令 $P(x)=(r+\sum_k w_k T_k(x))/(1+r)$，即取得最优下界。
+
+开圆弧的阈值恰为 $\Delta>\pi/(m+1)$ 时 $p_{\min}>0$。令 $\rho=\pi/(m+1)$。若 $\Delta\le\rho$，把正 $(m+1)$ 边形的均匀律转过 $\Delta$ 后作取反对称化，最近顶点距零为 $\Delta$，前 $m$ 个矩皆为零，因此 $p=0$，临界等号也包括在内。若 $\Delta>\rho$，取 $b_j=\sin(j\rho)$（$1\le j\le m$），$Q(t)=|\sum_{j=1}^m b_je^{ijt}|^2$，$H(t)=(\cos t-q)Q(t)$。沿用上文的正弦递推，$(\cos t-\cos\rho)Q(t)$ 常数项为零，第 $k$ 个余弦系数为 $b_mb_{m+1-k}>0$（$1\le k\le m$）。$Q$ 的各傅里叶系数非负，故 $H$ 有正的常数项 $(\cos\rho-q)\sum_j b_j^2$ 和非负的余弦系数。远侧上 $H\le0$，全圆上 $H\le H(0)=(1-q)(\sum_j b_j)^2$。前 $m$ 模非负时，积分至少为常数项且至多为 $pH(0)$，所以
+
+$$
+p\ge\frac{(\cos\rho-q)\sum_j b_j^2}{(1-q)(\sum_j b_j)^2}>0 .
+$$
+
+在整数端点 $m=3$、$\Delta=\pi/3$，要连第三模也通过，最小质量恰为 $1/7$。此时 $q=1/2$，取三次多项式
+
+$$
+\begin{aligned}
+P(x)&=\frac{(x-1/2)(x+3/4)^2}{49/32}\\
+&=\frac17+\frac{18}{49}T_1(x)
+            +\frac{16}{49}T_2(x)+\frac8{49}T_3(x).
+\end{aligned}
+$$
+
+远侧的非正性由因式分解直接可见，$P(1)=1$，三个余弦系数全为正，所以 $p\ge1/7$。在余弦坐标上分别给 $1,1/2,-3/4$ 赋质量 $1/7,2/5,16/35$。后两点的各自质量均等分到两相反相位，尤其 $\pm\pi/3$ 位于远侧边界。代入 $T_1=x$、$T_2=2x^2-1$、$T_3=4x^3-3x$，得到 $a_1=a_2=a_3=0$，而 $p=1/7$，故下界可达。取等时，三个矩必须全为零，且近侧必须集中在 $P=1$ 的唯一点 $x=1$（因 $T_1$ 的系数为正），远侧必须集中在 $P=0$ 的两点 $1/2,-3/4$。归一化和前两个矩的方程唯一确定以上三项质量，因此对称律唯一。第四模用 $T_4=8x^4-8x^2+1$ 手算即得
+
+$$
+a_4=\frac17-\frac25\cdot\frac12-\frac{16}{35}\cdot\frac{31}{32}=-\frac12 .
+$$
+
+有限次检验的容差也可以折算为质量。若 $a_k\ge-\epsilon_k$（$\epsilon_k\ge0$），上述多项式给出 $p\ge\lambda-\sum_k\beta_k\epsilon_k$。当 $r>0$ 时，最优权重满足 $\min_{1\le k\le m}a_k\le\sum_k w_ka_k\le(1+r)p-r$。将达到最优远侧矩的律与零相位质量混合，可取到最小矩的这一上界。故在统一容差 $\epsilon_k=\epsilon$ 下，圆周最小质量为
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{r-\epsilon}{1+r}\right\}.
+$$
+
+当 $r=0$ 时，无近侧质量的可行律已存在，此式仍成立。三模算例中 $r=1/6$，所以 $p_{\min,\epsilon}=\max\{0,(1-6\epsilon)/7\}$。
+
+在平方半径 $u>0$ 的圆上，G.8 的固定背景环系数可写为
+
+$$
+\begin{aligned}
+g_k(u)&=J_k(u)a_k,\\
+J_k(u)&=e^{-2Du}I_k(2su)
+       =e^{-2Du}\sum_{h\ge0}\frac{(su)^{2h+k}}{h!(h+k)!}>0 .
+\end{aligned}
+$$
+
+这里 $I_k$ 是修正贝塞尔函数。若实测系数满足 $\widehat g_k\ge-\tau_k$，且有误差界 $|\widehat g_k-g_k|\le e_k$（$\tau_k,e_k\ge0$），便可代入 $\epsilon_k=(\tau_k+e_k)/J_k(u)$。乘子越小，同样的绝对读数误差允许的矩误差越大。反过来，若 $r>0$ 且 $p<r/(1+r)$，在前 $m$ 个环系数中至少有一个不超过 $-[r-(1+r)p]\min_{1\le k\le m} J_k(u)<0$。第四模的算例则直接给出 $g_4(u)=-J_4(u)/2$。
+
+圆周最小值也约束原生相位。有限制备预算下，设 $X$ 为所有可选前向相位的余弦值集合。若可自由选择同一个联合律，实际最小质量由有限线性规划给出
+
+$$
+\min_{\substack{v_x\ge0,\ \sum_{x\in X}v_x=1\\
+                 \sum_{x\in X}v_x T_k(x)\ge0,\ 1\le k\le m}}
+     \sum_{x\in X,\ x>q}v_x .
+$$
+
+它可能无可行律，或最小值大于圆周下界。若允许使用全群 $S$、任意有限支撑及自由的关联权重，当 $0<\Delta<\pi$ 时原生下确界等于圆周最小值。先给圆周有限支撑最优律混入任意少的零相位质量，使前 $m$ 个矩严格为正。再利用 $\phi+S$ 的稠密性，从各自的近侧、远侧内逼近每个前向代表（边界点从远侧逼近），保留各点质量及严格矩符号，按交换规则对称化。令混入的质量趋于零即可。三模算例的 $1/7$ 不能在全群中精确取到。唯一最优律要求零相位，故须有 $\phi\in S$，同时需要 $\pm\pi/3$。但 $S$ 的有限阶元素只有四分之一转，故 $\pi/3\notin S$。若 $\Delta=\pi$，远侧只含 $\pi$，其可用性等价于 $\phi\in S$。此时零相位也可用，等权的零与半转相位取到 $p_{\min}=1/2$。否则所有可选相位均在近侧，$p=1$。指定制备律的质量与各矩仍须逐一核定。
+
+对 Q4 的反射正性问题，严格间隙给出首个负模的上界，近匹配质量不足也会在所检验的模内留下严格负号，并按 G.8 转为端点球中的负体积检验。有限个模通过检验后，其他模仍须判定。
+应用到实际零点纵标仍须核定增益、指定相位律、近匹配质量或间隙，以及检验的误差界。混合背景须用实际权重逐模积分。经典 RH 的冻结定理在这里给出实部 $1/2$。
+从抽象相位与权重到 64 地址上的制备和读出，还需给出相应的门字与取样实现。[Q4 的反射正性问题](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## 五个一次作用概率确定三对射线的容差曲线 {#ou-five-threshold-joint-orthogonality}
 
 `MODEL` 在 4,096 个深度二原生双侧门字地址上固定任意联合分布。抽取门字 $F$，独立抽取一条 Haar 起始射线 $x$，连续两次使用同一门字。取单位代表，记 $S(t)$ 为 $|\langle x,Fx\rangle|\le t$ 的概率，记 $T(t)$ 为 $x,Fx,F^2x$ 的三对射线都通过该测试的概率。令 $a=1/2$、$b=\sqrt3/2$。例如，左右实部的绝对值分别为 $0$ 和 $1$ 的门字把每条射线送到正交射线，第二次作用后返回原射线。这类门字总能通过第一对测试，却在每个 $t<1$ 处都无法通过联合测试。[六类条件概率](https://github.com/the-omega-institute/trureturing-experiments/blob/6c716be6165625ae4f007795f82b346eb5596fc4/experiments/ch39-omega-research/replay/native-axis-order/haar-ray-angular-tolerance.md)
