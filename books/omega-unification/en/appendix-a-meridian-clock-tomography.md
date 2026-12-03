@@ -334,6 +334,27 @@ Let $\delta$ be the normalized turn half-width. The even moments of the directio
 
 To compare the smooth and original designs, subtract the degree-$k$ Taylor polynomial of $w$ within each cell. Both direction contrasts kill its moments, so $dwx$ contributes only the local remainder. Integrate $d^2H_x$ over the modified part. For total width $h$ and maximum cell length $h/m$, the normalized change is $O_k\bigl(\delta[1+(L/d)(h/m)^\beta]\bigr)$. Taking $m=\lceil d^{-1/\beta}\rceil$ allows a relative turn width of order $Lh^\beta$ at the original accuracy.
 
+### Do finite comparisons keep their accuracy with an unknown fixed axis ratio? {#ou-forward-clock-lorentz-fixed-axis-ratio}
+
+`MODEL / ARGUED` Put $\tau=s+t$, $A=z(\tau)(1+\lambda)$, $B=z(\tau)(1-\lambda)$, and $D=dzw$, with unknown constant $|\lambda|\le\lambda_0<1$. Keep the previous range and smoothness assumptions on $z,w$. Use widths $h_z=(\eta/(d^2L))^{1/(\beta+1)}$ and $h_w=(\eta/(dL))^{1/(\beta+1)}$. Three long and two short comparisons attain the same optimal errors $R_z,R_w$ and estimate $\lambda$ to error $O(R_w)$.
+
+At direction ratio $t$ write $q_t=1+\lambda(2t-1)$, $x_t=t(1-t)$ and $U_t=G_t/(dx_t)$. Within each cell compare a straight segment with a gated axis route whose gate $\chi$ has target duty $t$ and matches moments through degree $k$. Both reach the same cell endpoint. Applying the sign weight gives the integral of $G_t$ plus the integral of $(t-\chi)(A-B)$. At total width $h$ and maximum cell width $h/m$, the latter has order at most $Lh(h/m)^\beta$. Use $m=\lceil d^{-2/\beta}\rceil$ in long comparisons and $m=\lceil d^{-1/\beta}\rceil$ in short ones.
+
+Take all three long readings at $t=1/4,1/2,3/4$ with the same width. Let $\ell$ be the second difference and $Q_i=1/U_i$. The identity $wQ_i=q_i+dx_iU_i/(2z)$ gives
+$$
+zw=\frac{\ell(xU)}{2\ell(Q)/d},\qquad
+z=(zw)Q_2-\frac{d\,x_2U_2}{2}.
+$$
+Strict concavity of the direct-minus-broken defect bounds $\ell(Q)/d$ away from zero on the parameter range. The common sign weight preserves the leading cancellation. Write $U_i=w/q_i+dV_i$, with uniformly smooth $V_i$ even as $d$ tends to zero. For signed averages indicated by bars,
+$$
+\frac{1}{\overline U_i}
+=\frac{q_i}{\overline w}
+-d\frac{q_i^2\overline V_i}{\overline w(\overline w+dq_i\overline V_i)} .
+$$
+The second difference kills the first term exactly. Bias from the other averages is $O(Lh_z^\beta)$ after the difference is divided by $d$. Including gate error and observation noise gives $O(Lh_z^\beta+\eta/(d^2h_z))$ error in $z$.
+
+The two short readings at the outer directions give $U_1,U_3$ to error $O(R_w)$. Solve $w-\lambda(2t_i-1)U_i=U_i+dx_iU_i^2/(2z)$ for $w,\lambda$. The coefficients of $\lambda$ have opposite signs and magnitudes bounded below. Error in $z$ enters with an $O(d)$ factor, leaving error $O(R_w+dR_z)=O(R_w)$ in both. The subclass $\lambda=0$ gives the same lower bounds for $z,w$.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
@@ -630,6 +651,21 @@ Draw the reference phase uniformly as well. The mean squared difference between 
 
 For the lower bound, pack the feasible curvature ball in the centered prior with targets separated by more than $2\eta$. There are at least $c(E_0/\eta)^3$ targets. Fano's inequality requires $\Omega(\log(1+E_0/\eta))$ mutual information. The relative entropy to a fair coin is at most $4\kappa^2$, which bounds the conditional mutual information per shot for every adaptive setting. Separately, the preceding single-ball perturbation gives relative entropy per shot at most $C\kappa^2\min\{1,\Gamma^2 L^2 r^{4+2\alpha}\}$. Testing the two clocks requires total relative entropy $\Omega(\log(1/\rho))$. Substituting $r\asymp(\eta/L)^{1/\alpha}$ gives the second term.
 
+### How many critical-line binary shots recover both rates? {#ou-forward-clock-lorentz-critical-line-budget}
+
+`MODEL / ARGUED` Use the critical-line binary model above with known contrast $\kappa$, ordinate cap $\Gamma$, and failure probability $\rho\le1/4$. Take the classical Riemann hypothesis as input for registering positive critical-line ordinates. Require accuracies $\epsilon_z,\epsilon_w$ for the common rate $z$ and the relative mixed rate $w$. Write $\beta=k+\alpha$, $h(e)=(e/L)^{1/\beta}$, $t_z=d^2\epsilon_z h(\epsilon_z)$ and $t_w=d\epsilon_w h(\epsilon_w)$. In the small-error regime where the required widths fit in the regular chart, the optimal fixed shot count is
+$$
+\Theta\!\left(\kappa^{-2}\left[
+\log\!\left(2+\frac{1}{\min(\epsilon_z,\epsilon_w)}\right)
++\max\!\left\{1,\frac{1}{\Gamma^2\min(t_z,t_w)^2}\right\}\log(1/\rho)
+\right]\right).
+$$
+For $w$ alone the formula uses $t_w$ and $\epsilon_w$.
+
+Use normalized tolerance $e_V=\min(\epsilon_z,\epsilon_w/d)$ for the long comparison and $e_u=\min(e_V,\epsilon_w)$ for the short one. Take their widths to be small fixed multiples of $h(e_V)$ and $h(e_u)$. The two real reports have prior radii $O(d^2h(e_V))$ and $O(dh(e_u))$. Their required real precisions have orders $d^2 e_Vh(e_V)$ and $d e_u h(e_u)$. Both are at least a fixed multiple of $\min(t_z,t_w)$. For example, $e_V=\epsilon_w/d$ gives long-report precision $d\epsilon_w h(\epsilon_w/d)$, at least $t_w$. Apply the scalar readout above at each required precision and invert for $z,w$, using the $O(d)$ sensitivity of $w$ to $z$. For $w$ alone the short comparison suffices when $d$ makes the correction smaller than the target tolerance. Otherwise an auxiliary long comparison to estimate $z$ at accuracy $O(\epsilon_w/d)$ can use the same aperture as the short one.
+
+For the cap lower bound put a smooth bump in either $z$ or $w$ with amplitude a fixed multiple of its target accuracy and the corresponding width. Every same-endpoint real comparison changes by at most $O(t_z)$ or $O(t_w)$. The per-shot relative entropy between the two binary laws is at most $C\kappa^2\min\{1,(\Gamma t_i)^2\}$. The relative entropy chain rule along an adaptive transcript gives the confidence term. For the localization term, pack constant profiles at separated values of the more accurately measured coordinate. Each shot contributes at most $C\kappa^2$ in conditional mutual information, so Fano's inequality gives the logarithmic lower bound.
+
 ### Do unknown offsets and contrasts change the shot order? {#ou-forward-clock-binary-phase-unknown-contrast}
 
 `ARGUED`. Let setting $i$ have success probability $a_i(\gamma)+\kappa_i\sin(\gamma D_i-\phi)$. The offset $a_i(\gamma)\in[a_-,a_+]$ may depend on the ordinate. Each setting's contrast $\kappa_i$ is fixed across ordinates and reference phases. Both are unknown, with $0<\kappa_*\le\kappa_i\le\kappa_{\max}<\min(a_-,1-a_+)$ and $1/2\in[a_-,a_+]$. The preceding optimal shot order holds with the known lower bound $\kappa_*$ in place of $\kappa$.
@@ -674,6 +710,18 @@ For target error $\eta$ at least a sufficiently large fixed multiple of $F_B$, t
 The normalized conjugate product has true value $e^{i(2\gamma D+b_+-b_-)}$, within chordal distance $B$ of the ideal phase. A small fixed $B$ preserves the coarse separation. For refinement take $r\asymp(\eta/L)^{1/\alpha}$, $d_*\asymp r^2\eta$ and $G=\min(\Gamma,1/d_*)$. The inequality $\eta\ge CF_B$ makes $B$ a small fixed multiple of $Gd_*$ when $C$ is large enough. After unwrapping around the coarse phase, the deterministic bias and shot error each use only part of the allowed angle error. Dividing by $2\gamma$ gives real error of order $d_*$.
 
 For the lower bound, take a local perturbation of radius comparable to $(B/(\Gamma L))^{1/(2+\alpha)}$. A small radius factor ensures $2\gamma|D-D'|\le B$ for all permitted comparisons. Use zero bias in the baseline and bias $j\gamma(D-D')$ in order $j$ for the perturbed clock. The pair of ordered biases meets the mismatch bound. The clocks give identical probabilities at every reference while their target curvatures differ by order $F_B$. The zero-bias submodel supplies the shot lower bound at attainable accuracies.
+
+### What error does residual order bias leave in the two rates? {#ou-forward-clock-lorentz-differential-phase}
+
+`MODEL / ARGUED` Suppose the two order biases for each route pair and ordinate have circular distance at most a sufficiently small $B$. Use $t_z,t_w$ from the preceding rate estimates. If $B$ is at most a small fixed multiple of $\min(1,\Gamma\min(t_z,t_w))$, the same optimal shot order holds with the known contrast floor $\kappa_*$ in place of $\kappa$. Apply the scalar two-order readout to each report, whose real tolerance is at least of order $\min(t_z,t_w)$. The unbiased constant-contrast subclass gives the matching shot lower bound.
+
+When the widths below are sufficiently small and the routes fit in the regular chart, the respective bias floors for estimating $z,w$ have orders
+$$
+L^{1/(\beta+1)}(B/(\Gamma d^2))^{\beta/(\beta+1)},
+\qquad
+L^{1/(\beta+1)}(B/(\Gamma d))^{\beta/(\beta+1)}.
+$$
+For a lower bound put a local perturbation at the target with width $r\asymp (B/(\Gamma d^p L))^{1/(\beta+1)}$, with $p=2$ for $z$ and $p=1$ for $w$. Choose its prefactor so every route pair satisfies $2\Gamma|D-D'|\le B$. Give the baseline zero bias and the alternative bias $j\gamma(D-D')$ in order $j=\pm1$. Both models have identical binary probabilities at every reference, so adaptive choices also have the same observation law. The two point values are separated by the corresponding error order. A sufficiently large fixed multiple of each floor meets the bias condition for the upper bound.
 
 ### Can every reference phase be fixed before sampling? {#ou-forward-clock-binary-phase-fixed-references}
 
@@ -924,58 +972,9 @@ Choose $c_s\ge 2^{2s+4}$. Multiplying each level's error by $L_j^{2s+3}$ makes t
 
 Divide the coefficients of $\widehat g_J$ by the cap multipliers to estimate curvature. This amplifies the squared in-band error by at most a constant times $L_J^3$. The squared curvature tail is $O(R^2L_J^{-2s})$. Use the largest level affordable with budget $N$. Its cumulative count is comparable to $L_J^2$, and successive cumulative budgets have a bounded ratio. Thus the root-mean-square $L^2$ curvature error is $O_s(RN^{-s/2})$. Returning zero below the first-level budget fits the same bound after changing the constant. This noiseless random-axis rate matches the lower bound for arbitrary exact adaptive axes.
 
-## How much angular curvature do the native-gate Hopf axes measure? {#ou-forward-clock-native-cap-axes}
+## Continued derivations
 
-`MODEL / ARGUED` Start at $q=1$ and use the 64 native bilateral letters $q\mapsto u q\bar v$ to select cap axes $n=qi\bar q$. Each factor $u$ or $v$ is one of the eight trigram units $(1\pm i\pm j\pm k)/2$. Every native word stays among the 24 Hurwitz units, so the only oriented axes are $\pm i,\pm j,\pm k$. For literal one-step addresses, examples in that order are $(+++,+++),(+++,+--),(++-,+--),(++-,+++),(+++,++-),(+++,+-+)$. With the strict clock guard $0<\langle q,q'\rangle<1$, the first step gives only $\pm j,\pm k$. Starting at $1$, take $(+++,++-)$ and then either $(++-,+--)$ or $(++-,-+-)$ to reach the $+i$ or $-i$ Hopf axis. Each traversed leg has overlap $1/2$. The spinor identification $q\sim-q$ preserves all six oriented axes.
-
-At a stable cap height the nonzero harmonic multipliers preserve the sampling rank. For mean-zero real angular curvature through degree $L$, the rank on the six axes is $0,3,5,5,6$ for $L=0,1,2,3,\ge4$. The three linear coordinates fill the odd readings. Trace-free diagonal quadratics contribute two even readings, and mixed quadratic terms vanish on the axes. Cubics remain in the odd space. The harmonic quartic $x^4+y^4+z^4-(3/5)(x^2+y^2+z^2)^2$ is $2/5$ on all six axes, filling the last even dimension. If the instrument averages the two readings on each antipodal pair, the ranks become $0,0,2,2,3$.
-
-At the level of normalized gate actions, the existing extra rational letter with dense closure can approximate any finite axis grid. Let the ideal Gauss–Legendre grid have total weight $4\pi$. Suppose each implemented axis is within angular distance $\epsilon$ of its target. The addition formula and Laplace eigenvalues give
-
-$$
-\|\nabla g\|_\infty\le
-\sqrt{\frac{L(L+1)^2(L+2)}{8\pi}}\|g\|_2
-$$
-
-for bandlimited cap data $g$ through degree $L$. Integrating along the short angular arcs bounds the perturbation of the weighted sampling operator by $\epsilon\sqrt{L(L+1)^2(L+2)/2}$. If this is at most $1/2$, the singular values of the actual sample map remain in $[1/2,3/2]$. Weighted least squares on the known realized axes, followed by inversion of the stable multipliers, then retain curvature error $O(\delta L^{3/2})$ for weighted data noise of norm at most $\delta$. The density of the normalized gate actions supplies finite words at these angular tolerances. [Density from a rational gate](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
-
-### Changing the known starting spinor {#ou-forward-clock-rotated-native-axes}
-
-Allow a known unit starting spinor $q$. The existing single-sided constructions generate all Hurwitz pairs from the native letters. Let $R$ denote conjugation by $q$ and $G$ the order-12 tetrahedral rotation group. The Hopf axes are $\{g(\pm R e_a):g\in G,\ 1\le a\le3\}$. For almost every $R$ there are 72 oriented axes. The generic ranks for mean-zero angular curvature of maximum permitted degree $1$ through $9$ are $3,8,15,24,35,48,60,69,72$, and remain 72 thereafter. This uses the full native word actions.
-
-The antipodally odd and even readings each carry three regular representations of $G$. For the real irreducibles of dimensions $1,2,3$, the sampling multiplicities are $(3,3,9)$. Summing $\chi_\ell(\vartheta)=1+2\sum_{m=1}^\ell\cos(m\vartheta)$, odd harmonics through degree $7$ have character $(36,-4,0)$ on the identity, half-turns and one-third-turns, giving multiplicities $(2,2,10)$. The odd rank is at most $33$. The even space through degree $7$ has dimension $27$, and the even sample space caps the degree-$8$ rank at $36$. The resulting total upper bounds are $60,69$ in degrees $7,8$. The row and column counts give the other upper bounds.
-
-At $q=(1,2,3,4)/\sqrt{30}$ the 72 axes have rational coordinates. Homogeneous harmonic polynomials of degree $\ell$ are determined by their value and normal derivative at $z=0$. For each $\epsilon$, take all monomials $F(x,y)$ of degree $\ell-\epsilon$. The recursion $\partial_z^2=-\partial_x^2-\partial_y^2$ gives the columns
-
-$$
-H_{\ell,\epsilon,F}(x,y,z)=
-\sum_{k\ge0}\frac{(-1)^k z^{2k+\epsilon}}{(2k+\epsilon)!}
-(\partial_x^2+\partial_y^2)^k F(x,y),
-\qquad \epsilon\in\{0,1\}.
-$$
-
-All denominators are units modulo the prime $1\,000\,003$. The modular ranks give the matching real lower bounds at this anchor. A selected nonzero minor is polynomial in the entries of $R$ and remains nonzero away from its proper zero set. The finitely many collision tests are also polynomial. Thus the bounds are attained on an open dense set of full measure.
-
-### Does the acute clock guard change the native endpoints? {#ou-forward-clock-native-guard-orbit}
-
-Let $q$ be the unit starting spinor and set $R=\operatorname{Ad}_q$. Write $H$ for the 24 Hurwitz units and $Q_8$ for the eight coordinate units. Label a state $Aq\bar B$ by $(A,B)$. To multiply the labels on the right by trigram factors $(s,t)$, apply the native factors $(As\bar A,Bt\bar B)$. Hurwitz conjugation preserves the trigram set. For the sign triples $a,b\in\{\pm1\}^3$ of $s,t$, the overlap of consecutive states is always $(1+a^{\mathsf T}Rb)/4$, independent of the current labels. Negating both sign triples inverts both factors and preserves the overlap. The reachable labels are therefore the subgroup generated by factor pairs satisfying the strict guard.
-
-If $R$ maps two distinct cube body-diagonal lines to body-diagonal lines, orient their representatives to have dot product $1$. The proper signed-permutation group acts freely and transitively on the 24 ordered cube-corner pairs with dot product $1$. A proper rotation is determined by the images of two noncollinear vectors, so $R$ belongs to that group.
-
-For a rotation outside the signed-permutation group, at most one antipodal pair of left triples aligns perfectly with right triples. Discard that pair on the left and keep all eight right candidates. For a remaining $a$, let $w=R^{\mathsf T}a$. A dot product of $3$ is excluded by nonalignment, and each antipodal pair contributes at least one legal $b$. If there are exactly four legal candidates, every $|w\cdot b|$ is at least $1$. Write the sorted absolute coordinate magnitudes of $w$ as $U,V,W$. Then $|U-V-W|\ge1$. Nonalignment gives $W<1$, so $U\ge1+V+W$. Since $U^2+V^2+W^2=3$, we have $U\ge(1+\sqrt5)/2$. The four legal signs form the coordinate half-cube with the same sign as the dominant coordinate.
-
-Two distinct nonantipodal remaining triples share a legal candidate. Disjoint sets would each have size four and be opposite half-cubes along the same coordinate. The dot product of their two vectors $w$ would be at most $-\sqrt5$, while the sign triples have dot product $\pm1$. Taking quotients through a common partner produces pure left factors. Among the at least six remaining triples there are pairs differing in one sign and pairs differing in two. Their quotients give a real-part-$1/2$ Hurwitz unit and a pure imaginary coordinate unit, respectively. Conjugation by the trigram unit cycles the coordinate axes, so these two quotients generate $H$. The same reasoning on the right gives every label in $H\times H$.
-
-For a proper signed permutation $R$, the guard requires $a$ and $Rb$ to differ in exactly one sign. Write $[A]$ for the class in $H/Q_8\cong\mathbb Z_3$, and let $\eta\in\{1,-1\}$ describe the change in the sign product under $R$. Legal labels satisfy $[A]+\eta[B]=0$. Pairs of triples differing in two signs have a common partner, and their quotients generate $Q_8$ on each side. One legal pair generates the remaining order-three quotient. This gives the full reachable label subgroup of size 192. The physical endpoint is $A\operatorname{Ad}_q(B)^{-1}q$, with prefactor class $[A]-\eta[B]=-2\eta[B]$, ranging over all three classes. The available $Q_8$ then gives every endpoint in $Hq$. Thus the strict acute guard preserves the full native endpoint set for every starting spinor.
-
-### How many guarded steps suffice to reach an endpoint? {#ou-forward-clock-native-guard-depth}
-
-For $R$ outside the proper signed-permutation group, at most two aligned trigrams are discarded on each side. Any two distinct, nonantipodal remaining trigrams share a legal partner. For each coordinate imaginary unit $e\in\{i,j,k\}$, take the four trigrams $s$ with positive $e$ coefficient. Each $-es$ is a trigram with negative $e$ coefficient. These four pairs $(s,-es)$ are disjoint, so at least one pair survives the deletions. The quotient $s(-es)^{-1}=e$ through a common partner gives a pure single-sided coordinate factor in two steps. Reversing the path gives $-e$.
-
-For each trigram $r$, exactly three trigrams $t$ have sign-triple dot product $-1$ with it. Each $rt$ is again a trigram. Since $r^2=r-1$, the real part of $r^2t$ is zero whenever both $t$ and $rt$ have real part $1/2$. The three pairs $(rt,t)$ are therefore disjoint, and at least one survives the deletions. Quotients through common partners give every real-part-$1/2$ factor in two steps on either side. The real-part-$-1/2$ Hurwitz units are squares of trigrams, and $-1$ is a square of a coordinate imaginary unit. Each single-sided factor therefore takes at most four guarded steps, and each bilateral label takes at most eight.
-
-Now let $R$ be a proper signed permutation. At every endpoint $p\in Hq$, the relative output $p'\bar p$ is a Hurwitz unit. The strict acute guard requires its real part to be $1/2$. For each trigram $r$, choose $v$ with $rv$ also a trigram. Conjugation by $p$ preserves the trigram set, so the native pair $(rv,\operatorname{Ad}_p^{-1}(v))$ sends $p$ to $rp$ in one guarded step. The shortest endpoint paths can therefore be read from products of trigrams. Products of at most two trigrams attain every Hurwitz unit except $-1$. The identity $-r^{-1}$ has negative real part, so no pair of trigrams can multiply to $-1$, and $r^3=-1$ gives it in three steps. The signed endpoint diameter is three. For spinor rays and oriented Hopf axes, two steps suffice.
-
-For the labels at a proper signed-permutation rotation, conjugating the right factor reduces the legal generators to $R=I$. Breadth-first enumeration with the 24 ordered factor pairs whose sign triples differ in one place gives layer counts $1,24,138,29$ at distances $0,1,2,3$ among the 192 labels. The label diameter is therefore three.
-
-[Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)
+- <a id="ou-forward-clock-native-cap-axes"></a>[How much angular curvature do the native-gate Hopf axes measure?](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+- <a id="ou-forward-clock-rotated-native-axes"></a>[Changing the known starting spinor](appendix-g-native-hopf-curvature.md#ou-forward-clock-rotated-native-axes)
+- <a id="ou-forward-clock-native-guard-orbit"></a>[Does the acute clock guard change the native endpoints?](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-guard-orbit)
+- <a id="ou-forward-clock-native-guard-depth"></a>[How many guarded steps suffice to reach an endpoint?](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-guard-depth)

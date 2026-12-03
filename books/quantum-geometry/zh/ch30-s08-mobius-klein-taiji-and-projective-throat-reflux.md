@@ -336,6 +336,10 @@ $$
 
 将子午坐标交换 $[w:x]\mapsto[x:w]$ 复化，在黎曼球面 $\mathbb{CP}^1$ 上得到全纯对合 $\zeta\mapsto1/\zeta$，互换 $0$ 与 $\infty$，固定 $\pm1$。共轭反演 $\zeta\mapsto1/\bar\zeta$ 则固定单位圆。四维实算子 $\mathcal J$ 在 $S^3$ 上无法诱导霍普夫商的映射。对霍普夫映射 $q\mapsto q\mathbf i\bar q$，写 $q=a+\mathbf j b$，其中 $a=w+ix,\ b=y-iz$。将 $(1,1)$ 与 $(i,i)$ 归一化，得到同一条纤维上的两个代表元。由于 $\mathcal J(a,b)=(i\bar a,-ib)$，它们的像分别落在不同的复射线 $[1:-1]$ 与 $[1:1]$ 上。
 
+选定三级子胞后，以其三个本原列组成可逆矩阵 $B$。新地址的单位方向 $x$ 对应原球面上的 $f_B(x)=Bx/\lVert Bx\rVert$。沿正向单位切基 $u,v$ 微分，计算 $f_B(x),df_B(u),df_B(v)$ 的标量三重积时，微分中沿 $Bx$ 的项消失，有向面积因子为 $\det B/\lVert Bx\rVert^3$。因此 $L=3$ 回到 $L'=0$ 时可以保留原胞的度量。连续两次重置满足 $f_B\circ f_C=f_{BC}$，面积因子按链式法则相乘。要读出相应的旋量返回符号，还须指定标架的旋转路径和初始提升。
+
+父地址可用一个正整数保存。从哨兵 $h=1$ 开始，选中门 $0\le d<64$ 时写入 $h\gets64h+d$。对 $64$ 取商和余数就能逐层找回父地址与门号。一个七条分数的 FRACTRAN 程序把 $5\cdot2^h19^d$ 送到停机态 $17\cdot2^{64h+d}$，执行步数为 $130h+2d+2$。每轮增加六个地址比特，累计历史和执行步数都随寻址深度增长。[分数程序与停机证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370247089)
+
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
 :::
