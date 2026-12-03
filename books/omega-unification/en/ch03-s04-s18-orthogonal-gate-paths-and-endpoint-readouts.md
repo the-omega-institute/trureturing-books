@@ -41,44 +41,6 @@ Return to the [octant routes](#orthogonal-octant-frame-routes) on the unit two-s
 
 Among the $24$ orientation-preserving rotations of the coordinate axes, $8$ preserve this equivalence for all inputs and $16$ separate the routes. For each of the latter rotations the two readings on the accepted-record octant probe differ by $\pm\sin\phi$. The mean squared difference on the accepted signed-zero records is again between $0.50399$ and $0.50401$. The counting and gluing criterion are exact geometry. The average uses the conditional clock law. A path equivalence used to compose physical operations needs a specified set of observable quantities and allowed subsequent operations.
 
-<a id="orthogonal-comparison-equator-acceleration-limited-clock"></a>
-
-[If the clock must stop at the equator before returning, how far can it travel and how much proper time can it accumulate?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
-
-<a id="orthogonal-comparison-equator-bounded-clock-range"></a>
-
-[Which proper times can a traveling clock attain under the same acceleration cap and equatorial budget?](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
-
-<a id="orthogonal-comparison-right-rail-equal-clock-threshold"></a>
-
-**How soon can a clock on a diagonal rail and one on a right-angle rail arrive together with equal readings?** `MODEL` In an inertial laboratory in flat spacetime the diagonal rail has length $\sqrt2\,\ell$, and the other rail consists of two perpendicular straight legs, each of length $\ell>0$. Both clocks depart at rest at the same event and reunite at rest at the same endpoint at laboratory time $T$. Their proper acceleration has magnitude at most $a$. Motion is monotone on each leg and time at rest is allowed. The clock on the bent rail must stop at the corner, with its corner arrival time free. [Attainable clock interval on one leg](#orthogonal-comparison-equator-bounded-clock-range)
-
-`ARGUED` For a leg of length $\ell$ and duration $H$, write $x=a\ell/(2c^2)$ and $S=aH/c$. Measure clock loss $H-\tau$ in units of $2c/a$. Its maximum is $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$. For the minimum let $z$ be the hyperbolic tangent of half the peak cruise rapidity. Expressing the acceleration, cruise and deceleration solution in this parameter gives
-$$
-S_x(z)=\frac{x}{z}+(x+2)z,\qquad J_x(z)=(x+2)z-2\operatorname{artanh}z,\qquad
-0<z\le z_0=\sqrt{\frac{x}{x+2}} .
-$$
-Here $J_x$ is the minimum loss. As the available duration $S$ grows, $z$ decreases and $dJ_x/dS=-z^2/(1-z^2)$ strictly increases. The loss is strictly convex in duration. Since the two legs have equal lengths, giving each $T/2$ uniquely maximizes the proper time on the bent rail.
-
-Put $S=aT/(2c)$ and take $S=S_x(z)$. Both routes are feasible for $S\ge S_{\min}=2\sqrt{x(x+2)}$. The diagonal needs only $2\sqrt{\sqrt2 x(\sqrt2 x+2)}<2S_{\min}$ units of $c/a$. The loss interval on the bent rail is $[2J_x(z),2F(x)]$, all of it attainable with the equal split. The largest loss on the diagonal is $F(\sqrt2 x)<2F(x)$, since $F'(x)=\sqrt{x/(2+x)}$ gives $F(kx)<k^{3/2}F(x)$ for $k>1$. The diagonal can attain its largest loss at every feasible duration by adding rest time. Once the lower end of the bent-rail interval falls to or below that loss, the bent rail can attain the very same value. Thus equal readings are possible exactly when $2J_x(z)\le F(\sqrt2 x)$. The equality defines a unique $z_*$ because $J_x$ increases from zero to $F(x)$. Throughout $S_{\min}\le S<S_x(z_*)$ both clocks can reach the reunion event, yet even the largest reading on the bent rail falls below the smallest one on the diagonal.
-
-`CERT` At $x=1/4$, $S_{\min}=1.5$ and $1.64220<S_x(z_*)<1.64221$. The critical equation brackets $z_*$ between $0.21638873$ and $0.21638875$.
-
-`ARGUED` Shortening the rails leaves a relative time gap. As $x\downarrow0$, expanding at $z=yz_0$ gives $2J_x(yz_0)/F(x)\to3y-y^3$ uniformly on $0\le y\le1$, while $F(\sqrt2 x)/F(x)\to2^{3/4}$. Let $y_*\in(0,1)$ be the unique solution to $3y_*-y_*^3=2^{3/4}$. The earliest possible equal reading $T_*$ divided by the earliest feasible arrival $T_{\min}$ on the bent rail tends to $(y_*+1/y_*)/2\simeq1.09171347$. This ratio applies to straight rails with a finite proper acceleration bound and mandatory rest at the corner.
-
-<a id="orthogonal-comparison-right-rail-midtime-clock-rate"></a>
-
-**When the diagonal and bent rails first allow equal endpoint readings, can a further clock reading distinguish the paths?** `MODEL` In the [first-equality experiment](#orthogonal-comparison-right-rail-equal-clock-threshold) take $x=a\ell/(2c^2)=1/4$ and require equal readings at the reunion time $T_*$. The two legs on the bent rail must then use the unique maximum-proper-time schedule and equal durations. The diagonal must minimize proper time. Its momentum parameter $u=\gamma |v|/c$ rises from zero to $h=\sqrt{\sqrt2 x(\sqrt2 x+2)}$ at the maximum slope and falls to zero at the opposite limit, allowing waits at either endpoint. This follows from the equality conditions for the lower clock bound. Attaining $F(\sqrt2 x)$ requires reaching $h$, and the two saturated crossings already exhaust the available displacement. If the diagonal clock splits its wait equally between the endpoints, both cumulative readings at $T_*/2$ are exactly half their common terminal reading.
-
-`ARGUED` Use synchronized laboratory time tags to mark $[T_*/2-\Delta t,T_*/2+\Delta t]$. Each clock reports its proper-time increment divided by $2\Delta t$, so their rates can be compared at different spatial locations. Write $S=aT_*/(2c)$, $s=a(t-T_*/2)/c$, $w=a\Delta t/c$ and $m=2h-S$. The clock on the bent rail stops at the corner and has $u=|s|$ within the window if $w$ is below its peak momentum parameter. On the diagonal the peak can shift to $s=b$ with $|b|\le S-h$, giving $u=(h-|s-b|)_+$. For $0<w<\min(m,S-h)$ every diagonal schedule is moving throughout the window. Its rate $1/\sqrt{1+u^2}$ increases with $|s-b|$, so its average over the symmetric window is largest at $|b|=S-h$. The resulting values are
-$$
-B=\frac{\operatorname{arsinh}w}{w},\qquad D_{\max}
-=\frac{\operatorname{arsinh}(m+w)-\operatorname{arsinh}(m-w)}{2w},
-$$
-where $B$ is the rate on the bent rail and $D_{\max}$ is the attainable maximum on the diagonal.
-
-`CERT` Here $m\simeq0.18219494$, $S-h\simeq0.73000393$, and the peak momentum parameter on the bent rail exceeds $0.45$. Taking $w=1/10$ gives $B\simeq0.99834079$ and $D_{\max}\simeq0.98237534$. An absolute error strictly below $(B-D_{\max})/2\simeq0.00798273$ in the reported mean rate guarantees discrimination between the two routes. At equality the midpoint report fits both. If the laboratory time tags are exact and each of the two proper-time stamps has absolute error at most $\varepsilon$, the rate error is at most $\varepsilon/\Delta t$. The threshold applies to the specified preparation and exact terminal equality at $T_*$.
-
 ## Rational quarter turns and clock comparisons {#orthogonal-rational-quarter-turn-parity}
 
 `ARGUED` Allow each beat to use any unit axis with rational components in a fixed oriented orthonormal basis. A single oriented probe can still miss a beat. A turn about $e_3$ sends $e_1$ to $e_2$, and a second turn about $e_2$ leaves that probe at $e_2$. Read two nonparallel oriented probes from the same initial frame and the rotation must also carry their cross product to the final cross product. The three vectors span space. Express both the initial and final orthonormal frames as column matrices $F_0,F$ in the prescribed coordinates. The two probes then determine the active rotation $R=FF_0^{\mathsf T}$. Write $Q_u=(1,u)$ for one beat. On the rational quaternion rays used in the AXIOM-Ω model, representatives of the same conjugation differ by a nonzero rational factor. Clearing denominators extends multiplicativity of the squared norm $N$ to these rational representatives. Each beat has $N(Q_u)=2$. The ray for an $\ell$-beat word therefore has square class $[2^\ell]$, where $[s]$ denotes a positive rational number $s$ modulo rational squares. [The rational ray model in Omega Math, §3.2](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/en/ch03-canonical-ternion-manifold.md#sec-ch03-canonical-ternions) · [Rational adjoint action in §5.3](https://github.com/the-omega-institute/trureturing-books/blob/bcb437580689d072cc3121685f53286e0961d750/books/omega-math/en/ch05-rational-cayley-rotations.md#def-ch05-rational-adjoint) · [Squared norm multiplicativity for integer quaternions](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul)
@@ -459,7 +421,7 @@ Here $I_{\rm joint}$ is the noiseless joint information at the start of this sec
 
 The registered six prime weights give $1.471998096766<I_{\rm line}<1.471998096790$. To reproduce the bound, group the 64 contrast values $D(m,b)$ by parity, line, and endpoint. Enclose each weight using the logarithm series and square-root brackets as above, then form the vector differences at the rational midpoint weights. The squared edge distances are rational. Enclosing their square roots outward yields two radius programs per parity whose minima bound the exact radius minimum at the midpoint weights. A radius program is solved by projecting the origin onto each independent set of active constraint rows and taking the smallest feasible squared norm. To propagate the weight errors, let $x,y$ be two full contrast tables and let $\|\cdot\|_0$ be the common baseline norm. For each fixed instrument the change in information is at most $(\|x\|_0+\|y\|_0)\|x-y\|_0$ by contraction of conditional expectation. The same bound applies to the minima.
 
-The contrast uses the registered bilateral gates and the equal-time observation model of the [three-dimensional Clifford–Hopf manifold](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3). The higher information lower bound comes from restricting the instrument input. Frozen classical RH and the sharp-cutoff Landau estimate still supply the uniform arithmetic remainder.
+The contrast uses the registered bilateral gates and the equal-time observation model of the [three-dimensional Clifford–Hopf manifold](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3). The higher information lower bound comes from restricting the instrument input. Frozen classical RH and the sharp-cutoff Landau estimate still supply the uniform arithmetic remainder. For a midpoint instrument that reads a partial endpoint label, see [the finite label calculation](appendix-g-hopf-axial-calibration.md#ou-native-midpoint-endpoint-labels).
 
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
@@ -541,40 +503,6 @@ For these local data to guarantee vanishing global error, $\epsilon=o(\rho^2)$ s
 A short arc also lets us ask how many dimensions the instrument itself needs. The rank-five Ω comparison reads $(1+\cos\alpha)/2$ at spherical angle $\alpha$. Suppose we require it to read zero at that small angle. On signed unit quaternions retain continuity, left and right invariance, a nonnegative positive-semidefinite comparison, and the requirement that only identical points read one. Write $R(\alpha)$ for the least feature rank admitting the prescribed zero. `ARGUED` As $\alpha\downarrow0$, $\alpha^2R(\alpha)\to z^2+\pi^2\simeq30.06033$, where $z$ is the first positive root of $\tan z=z$. Two growing irreducible representations determine the asymptotic coefficient. A zero with a horizontal tangent forces one dimension times $\alpha$ above $z$. For the lower bound on minimum rank it suffices to consider candidates with $\alpha^2\operatorname{rank}<5.5^2$, since a larger value already exceeds $z^2+\pi^2$. Under this ceiling, central-sign separation and nonnegativity at the reflected angle force a block of the opposite parity to have dimension times $\alpha$ at least $\pi$. Every asymptotically optimal sequence eventually satisfies the ceiling. Shift the mixture of their characters to make its minimum zero and normalize it. The shift adds the one-dimensional trivial representation. For block dimensions $e,o$, the resulting nonnegative kernel has rank $1+e^2+o^2$, and the constant term vanishes after multiplication by $\alpha^2$. At the optimal rate and coefficient the comparison of $1$ with $-1$ tends to one. An experiment that must maintain a fixed gap between those two readings needs additional dimensions. [Sharp short-arc bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266622822) · [Central-sign contrast](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266656140)
 
 An instrument usually only needs to place the target reading within a tolerance. Suppose the short arc reads at most $\varepsilon>0$, while the central sign must produce a gap of at least $2\varepsilon$. As $\alpha$ and $\varepsilon$ tend to zero, the least rank times $\alpha^2$ tends to $z^2+v^2\simeq23.78363$, where $v\in(0,\pi)$ satisfies $\sin(v)/v=1/2$. That extra dimension cost has a measurable consequence elsewhere on the arc. At angle $\alpha u$, divide the difference between the two spinor-sign readings by their gap at the center. Every asymptotically rank-optimal instrument gives the same limiting curve, $\sin(vu)/(vu)$. Its first zero places the first angle where the two signs read alike at about $1.6574\,\alpha$. If the lowest positive zero drives the clock, take its crossing time as one time unit. Averaging the full spectrum of positive ordinates with normalized weights proportional to $(1/4+\gamma^2)^{-1}$ moves the first crossing to a limiting time between $0.8793$ and $0.8799$ in these units. At that time the lowest zero alone still resolves about $13.4\%$ of the central gap. [Rank cost at finite precision](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267360791) · [First crossing of the two sign readings](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267382854) · [Single-zero and full-spectrum crossings on the RH clock](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267497100)
-
-<a id="orthogonal-comparison-minimal-arc-four-marker-loop-phase"></a>
-
-[Can four adjacent fringe measurements put a lower bound on a loop phase?](appendix-d-marked-native-words.md#marked-clock-minimal-arc-four-marker-loop-phase)
-
-<a id="orthogonal-comparison-minimal-arc-rh-spectral-marker-loop"></a>
-
-[Can changing the observation delays reverse a loop phase when all four directions carry the same zero spectrum?](appendix-d-marked-native-words.md#marked-clock-minimal-arc-rh-spectral-marker-loop)
-
-<a id="orthogonal-comparison-minimal-arc-rh-spectral-loop-errors"></a>
-
-[Can the two loops be distinguished when each delay drifts and a small part of the spectrum has asymmetric frequencies?](appendix-d-marked-native-words.md#marked-clock-minimal-arc-rh-spectral-loop-errors)
-
-<a id="orthogonal-comparison-minimal-arc-sharp-spectral-staircase"></a>
-
-[How large a positive loop reading can an arbitrary common frequency spectrum produce with the four direction markers calibrated?](appendix-d-marked-native-words.md#marked-clock-minimal-arc-sharp-spectral-staircase)
-
-<a id="orthogonal-comparison-minimal-arc-closed-lag-moment-disk"></a>
-
-[Can an additional triangular loop determine whether several lag readings fit one spectrum?](appendix-d-marked-native-words.md#marked-clock-minimal-arc-closed-lag-moment-disk)
-
-<a id="orthogonal-comparison-minimal-arc-rh-clock-rank-resolution"></a>
-
-**Can one sampling interval show the loop sign reversal and resolve four linearly independent clock states?** `MODEL` Read the four delay states of the [pure spectral register](#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop) at equal spacing $s$. Calibrate their complex inner products against a common phase reference and put $m_j=M_H(js)$. The sign-symmetric law has real moments. In the [finite clock dimension test](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-finite-clock-resolution) the four-state Gram matrix has unit diagonal and superdiagonals $m_1,m_2,m_3$. Its even and odd subspaces under index reversal give the blocks
-
-$$
- \begin{pmatrix}1\pm m_3&m_1\pm m_2\\m_1\pm m_2&1\pm m_1\end{pmatrix}.
-$$
-
-`CERT` Take $s=1/8$. Over all prefixes of at least two zero pairs and the full spectrum, the smallest eigenvalue exceeds $0.01719278$. Its minimum occurs at the three-pair prefix. Enclose each of the first seven positive ordinates within $3\cdot10^{-9}$ and evaluate the two blocks. For $H=2,3,4,5,6$ the approximate minima are $0.020968,0.017193,0.021958,0.022431,0.027106$, each within $10^{-6}$ of the displayed value. At $H=3$ a tighter enclosure is $(0.01719278,0.01719280)$. For every $H\ge7$ the unnormalized Gram matrix sums positive semidefinite contributions from individual pairs. The first seven alone give the uniform lower bound $\lambda_{\min}(G_7)Z_7/0.04614>0.03253$, where $Z_H=\sum_{j\le H}2/(1+\gamma_j^2)$. Retaining only the first pair gives four states of rank two.
-
-Every nonempty prefix and the complete law still satisfy $M_H(s)<-0.18$ and $M_H(3s)>0.07$. Interval summation on each of the tabulated first $10142$ prefixes gives $M_n(s)<-0.19479$ and $M_n(3s)>0.08538$. Enlarging the sums by the remaining mass bound $0.04614-\inf Z_{10142}$ gives bounds of $-0.18857$ and $0.07902$ for all larger prefixes and the complete law. Thus the alternating and staircase delay settings retain opposite loop signs. At the other sign-reversing interval $s=3/20$, the two-pair smallest eigenvalue lies in $(3.768,3.774)\cdot10^{-6}$. Changing to $1/8$ improves the worst gap over $H\ge2$ by a factor exceeding $4500$. [Odlyzko's zero tables](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
-
-Suppose the three calibrated complex lags each have absolute error at most $0.0028$. Holding the diagonal at one and imposing Hermitian symmetry bounds the maximum absolute row sum of the error by $0.0084$. At $s=1/8$, thresholding the smallest reconstructed eigenvalue at $0.0085$ separates stationary markers of dimension at most three from the stated $H\ge2$ preparations. For a comparison preparation of unknown stationarity, measure all six pairwise inner products of the four states independently. The same row-sum bound then applies if each pair meets the stated error tolerance.
 
 ## Gate identification from endpoint observations {#orthogonal-gate-identification}
 
@@ -936,15 +864,124 @@ $$
 
 For the converse, use the three-face switch. Drive all its edges by a single angle $u$, giving the three active faces angles $w_fu$ with $|w_f|=1$. From zero let the two protocols go to $+a,-a$, then in one sampling interval to $\pi-a,-\pi+a$, respectively. That change has magnitude $\pi-2a$. Continue to $+\pi,-\pi$ and finally advance both by $+\pi$. If $Vh\ge\pi-2a$, the critical step meets the speed bound and the other stages can use as many intervals as needed. At the ends of the critical gap and throughout the two preparation stages the complex sample pairs are at most $2|s|\sin a=2\eta$ apart. They coincide during the final advance. Samplewise midpoints are consistent with both a final angle of $2\pi$ and one of zero. This gives the worst case when the run can be long enough. At $p=3/4,\eta=1/4$ the required grid satisfies $Vh<2\pi/3$, with ambiguity already at equality.
 
-- <a id="orthogonal-flat-frame-spin-defects"></a> [When the spatial frame closes on every triangular face, can one choose a spinor on each edge that also closes on every face?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-flat-frame-spin-defects)
-- <a id="orthogonal-defect-gate-word-cost"></a> [Which hexagram addresses produce a negative spinor on the three faces?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-defect-gate-word-cost)
-- <a id="orthogonal-central-lift-twist"></a> [Which lifts remain possible with the same spatial edge table and the same three negative faces?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-central-lift-twist)
-- <a id="orthogonal-signed-loop-coherent-port"></a> [How well does one interference measurement identify the lift when the signed reference axis is known within an angular cap?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-signed-loop-coherent-port)
-- <a id="orthogonal-spin-defect-zero-spectrum"></a> [After randomizing the edge lift signs, does counting the negative faces distinguish the two frame classes?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-spin-defect-zero-spectrum)
-- <a id="orthogonal-noisy-spin-face-readouts"></a> [Can a single incorrect face sign hide the global frame class?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-noisy-spin-face-readouts)
-- <a id="orthogonal-spin-count-optimal-gain"></a> [If the probe sees only the total defect count, which zero-clock gain best resolves the frame class?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-spin-count-optimal-gain)
-- <a id="orthogonal-spin-face-erasure-budget"></a> [How many face detectors must be chosen in advance to tolerate a missing report?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-spin-face-erasure-budget)
-- <a id="orthogonal-spin-face-tag-redraw"></a> [What happens if the count clock draws a new zero sign at every negative face?](ch03-s04-s01-finite-signed-hopf-grid.md#grid-twelve-ray-spin-face-tag-redraw)
+<a id="orthogonal-flat-frame-spin-defects"></a>
+
+**When the spatial frame closes on every triangular face, can one choose a spinor on each edge that also closes on every face?** `MODEL` Assign a three-dimensional rotation to each directed edge of the twelve-ray graph, with the inverse on reversal. Suppose the frame returns to its starting orientation around all $48$ genuine triangular faces. The net rotation around a generator of the fundamental group squares to the identity, so it is either the identity or a half-turn. Changing the starting frame can align any two half-turn axes. Lift each edge to a unit quaternion $U_{pq}$, with $U_{qp}=U_{pq}^{-1}$. Its ordered product on each face is $+1$ or $-1$. Both project to the identity spatial rotation.
+
+`ARGUED` In the identity class all face products can be $+1$. In the half-turn class the minimum number of faces with product $-1$ is **three**. With no negative faces the spinor transports too would represent the fundamental group. The image of its generator would square to $+1$. The only such unit quaternions are $\pm1$, both projecting to the identity rotation. A half-turn actually lifts to one of two opposite unit imaginary quaternions, each squaring to $-1$ when the same loop is repeated using the same edge lifts. The doubled loop is contractible in the face complex. With negative faces its ordered spin product still depends on the path. Now restrict to an octahedral cell boundary. This sphere is simply connected, so vertex frame changes can make its projected edge transports the identity. Lifting those changes makes the edge spinors central signs while preserving the face signs. Multiplying the eight faces then cancels every edge with its inverse. Each octahedron therefore meets an even number of negative faces. These faces form an even-degree subgraph of the simple dual graph, containing a cycle if nonempty. Every cycle of a simple graph has at least three edges.
+
+To attain the bound, use the three-face winding above. Take real edge angles $a_e$ with face sum $2\pi$ on $003,112,221$ and zero elsewhere, and with sum $\pi$ on $000$. Choose a unit imaginary quaternion $I$ and set $U_e=\exp(Ia_e/2)$. Precisely those three faces give $-1$, and the spatial holonomy of $000$ is a half-turn. Every flat frame table in this class is related to this example by vertex frame changes. Fix the frames along a spanning tree and align the half-turn axes at the root. Lifting those changes preserves the central face products, so the minimum applies to each such frame table.
+
+<a id="orthogonal-defect-gate-word-cost"></a>
+
+**Which hexagram addresses produce a negative spinor on the three faces?** Fix the axis $I=i$ in the [three-face construction](#orthogonal-flat-frame-spin-defects). The primes $2,3,5$ specify the left trigram signs, and $7,11,13$ the right signs, with a positive sign when the corresponding prime divides the address. Each instruction acts by $q\mapsto Lq\bar R$. Executing the addresses in the displayed order gives these actions for every input $q$. The empty word costs zero instructions.
+
+| Action | Addresses in execution order | Composed $(L,R)$ | Minimum |
+| --- | --- | --- | ---: |
+| $q\mapsto q$ | empty | $(1,1)$ | 0 |
+| $q\mapsto iq$ | $2,10010$ | $(i,1)$ | 2 |
+| $q\mapsto-iq$ | $1,3003$ | $(-i,1)$ | 2 |
+| $q\mapsto-q$ | $1,6,10$ | $(1,-1)$ | 3 |
+
+`ARGUED` Every single gate has a right trigram of scalar part $1/2$, so none acts by pure left multiplication on every input. The smallest scalar part of a product of two trigrams is $-1/2$. Both factor pairs $(1,-1),(-1,1)$ for the antipodal action require a factor $-1$, proving the three-step lower bound. To implement $\operatorname{Ad}(i)=\operatorname{Ad}(-i)$ directly on labelled spatial vectors, the word $1,33$ gives the pair $(-i,-i)$. A single bilateral gate implementing this half-turn on the three imaginary basis vectors would also have to fix $1$, since it preserves four-dimensional orientation and the half-turn preserves spatial orientation. This gives $L=R$, and conjugation by a single trigram has order three. The half-turn thus requires two steps. Both $\operatorname{Ad}(\pm1)$ take the empty word.
+
+`CERT` A reproducible edge table uses row and column indices from $0$ through $3$. The three matrices record exponents $e$ on the forward edges $A_iB_j,B_jC_k,A_iC_k$, respectively. The lift is $i^e$ and the reverse edge takes its inverse.
+$$
+E_{AB}=\begin{pmatrix}0&0&0&0\\0&2&1&1\\0&1&2&1\\0&1&1&0\end{pmatrix},\quad
+E_{BC}=\begin{pmatrix}1&0&0&2\\0&-1&0&0\\0&0&-1&0\\0&0&0&1\end{pmatrix},\quad
+E_{AC}=\begin{pmatrix}0&0&0&0\\1&1&0&2\\1&0&1&2\\1&0&0&1\end{pmatrix}.
+$$
+Around $A,B,C,A$, add the first two edge exponents and subtract the third. Among the $48$ genuine faces, $003,112,221$ give $2$ and the others give $0$. The additional loop $000$ gives $1$, so its spatial transport is a half-turn. On a negative face the final spinor $-q$ has signed inner product $-1$ with the input $q$. The other faces give $+1$. A spatial frame returns to its starting orientation on all of them.
+
+Executing every edge separately once requires $27$ identities, $14$ left multiplications by $i$, two by $-i$ and five antipodal actions. The total is $47$ instructions for the signed table or $32$ for spatial conjugations. The minimum signed total remains $47$ under central sign changes at the vertices. Fix $\sigma_{A_0}=0$, enumerate the other eleven binary labels and replace every exponent by $e_{pq}+2(\sigma_p-\sigma_q)\bmod 4$. Sixteen edges always have odd exponent. Among the $2048$ labellings, the least number of edges with exponent $2$ is five, attained by five labellings. The edge table also gives a direct lower bound. The three negative triangles and the two six-edge loops $A_0B_1C_3A_1B_0C_1A_0$ and $A_0B_2C_3A_2B_0C_2A_0$ share no edges. Each uses only central edges and has product $-1$, so each must retain a negative central edge. These totals count independent prescribed inputs and outputs on each edge. If only the final action of a negative face is required, the three-step word in the table suffices.
+
+<a id="orthogonal-central-lift-twist"></a>
+
+**Which lifts remain possible with the same spatial edge table and the same three negative faces?** Fix each spatial rotation and each signed face product from the [native gate table](#orthogonal-defect-gate-word-cost). Any two admissible lifts differ on each edge by a central sign. These relative signs multiply to $+1$ on every face, so their products around loops define a homomorphism from $\pi_1(\mathbb{RP}^3)$ to $\{\pm1\}$. Fix the sign at $A_0$. Changing signs at the other eleven vertices gives distinct tables. The relative sign around a generating loop can be $+1$ or $-1$, and any two tables in the same class can be matched by propagating vertex signs along a spanning tree. There are exactly two classes of $2^{11}$ tables each.
+
+`ARGUED` Write the edge lift as $U_e=i^{e}$. Inverting every edge exchanges the two classes. Indeed $U_e^{-1}=(-1)^e U_e$, every face has an even exponent sum, and the sum around loop $000$ is odd. Corresponding edges have the same minimum instruction count. Inversion fixes $\pm1$ and exchanges $i$ with $-i$, each costing two instructions. This pairs all $4096$ tables with costs preserved on every edge. In the preceding enumeration of vertex signs, if $n_2$ edges have exponent $2\bmod4$, the table costs $32+3n_2$ instructions. Five tables in each class attain the minimum of $47$, and one per class attains the maximum of $104$.
+
+One traversal of the oriented loop $A_0B_0C_0A_0$ distinguishes the classes. Calibrate the signed $i$ axis at the root and prepare any unit spinor $q$. The two outputs are $iq$ and $-iq$. Their real inner products with the reference $iq$ are $+1$ and $-1$, giving AXIOM-Ω readings $1$ and $0$. In the two tree-gauge representatives the native words $2,10010$ and $1,3003$ implement the respective transports. Comparison with the input $q$ itself gives zero in both cases. Traversing the loop twice ends at $-q$ in either class. The single traversal and signed reference axis supply the distinction.
+
+<a id="orthogonal-signed-loop-coherent-port"></a>
+
+**How well does one interference measurement identify the lift when the signed reference axis is known within an angular cap?** `MODEL` Give the [two lifts of the generating loop](#orthogonal-central-lift-twist) equal prior probabilities and write $\sigma=\pm1$ for their sign. A balanced splitter takes the same unknown unit input $q$ into both arms. Express the relative calibration error in a common real four-dimensional frame. The signal arm returns $\sigma w$ with $\angle(w,iq)\le\varepsilon$, and the reference arm executes a hexagram word $G$. Phase-lock the arms with calibrated path visibility $v\in[0,1]$. Read a binary output port after recombination and retain the setting used. Its probability is
+$$
+\Pr(+\mid\sigma,G,q,w)=\tfrac12[1+\sigma v\langle w,Gq\rangle].
+$$
+At full coherence this is one quarter of the squared norm of the sum of the two amplitudes. Partial coherence scales the interference term by $v$. A projective reading confined to the signal arm gives the same projector for both signs. The physical measurement also requires a coherent splitter, phase lock and recombiner in addition to the native gates.
+
+`ARGUED` Fix the input and the relative calibration error before the reader privately chooses a setting. The reader knows the cap, the setting and the port. Write $c_\varepsilon=\max(0,\cos\varepsilon)$ for $0\le\varepsilon\le\pi$. Express the discrimination bias as $2P_{\rm correct}-1$. With two reference gates, $2,10010$ give $Gq=iq$ and the optimal worst-case bias is $v c_\varepsilon$. For one fixed gate the worst-case bias is zero. Indeed for $G(q)=Lq\bar R$ one has $\langle iq,Gq\rangle=\Re(-iLq\bar R\bar q)$. Varying $q$ makes $q\bar R\bar q$ range over the sphere with real part $1/2$ and imaginary radius $\sqrt3/2$. The overlap therefore ranges over an interval centered at $\pm1/4$ with half-width $3/4$. Even at $w=iq$ some input makes the port independent of the sign.
+
+With a single reference gate and a randomized setting, the optimal bias is exactly $v c_\varepsilon/4$. Draw the addresses $30,30030,15,15015$ with equal probabilities, reversing the port labels for the last two. Adding the bilateral trigram actions with these signs gives the following identity for every $q$.
+$$
+G_{30}q+G_{30030}q-G_{15}q-G_{15015}q=iq .
+$$
+The resulting mean signed port contrast is $v\langle w,iq\rangle/4$. For optimality, draw $q$ uniformly on the unit spinor sphere and $w$ uniformly at angle $\min(\varepsilon,\pi/2)$ from $iq$. Then $\mathbb E[w\mid q]=c_\varepsilon\,iq$. Every single native gate satisfies $|\mathbb E_q\langle iq,Gq\rangle|=1/4$ because the imaginary part of $q\bar R\bar q$ averages to zero. A binary decoder depending on the labelled gate multiplies that setting's contrast by a number in $[-1,1]$. The resulting average bounds the worst case from above for every randomized one-gate strategy. With any two-gate word, the same argument uses $|\langle iq,Gq\rangle|\le1$ to give the two-gate upper bound. Once the cap reaches the equator, a fair guess attains zero bias. At $\varepsilon=\pi/3,\ v=4/5$, the worst-case single-shot success probabilities are $7/10$ for two gates, $11/20$ for one randomized gate and $1/2$ for one fixed gate.
+
+<a id="orthogonal-spin-defect-zero-spectrum"></a>
+
+**After randomizing the edge lift signs, does counting the negative faces distinguish the two frame classes?** `MODEL` Fix a face-flat spatial frame table. Use $b=0,1$ for identity or half-turn frame transport around the generator. Independently choose either spin lift with equal probability on each of the $48$ undirected edges, using its inverse on reversal. Let $W$ count the faces with spin product $-1$ among the $48$ faces. One trial uses the same edge sign in every face that contains it.
+
+`ARGUED` On the dual graph the negative faces form an edge set with even degree at each vertex. Let $M$ be the sixteen faces in the identity for twice the $000$ loop. The parity of the negative faces in $M$ equals $b$, since the spin transport around the generator squares to $(-1)^b$. First gauge the flat frame table to the common-axis representative above and apply the sixteen-face identity to its commuting lifts. Flipping one edge lift preserves the parity since each edge occurs an even number of times in the doubled boundary. Vertex frame changes also preserve central face signs. This condition and eleven independent even-degree conditions at dual vertices give all constraints. Indeed, after fixing a spanning tree the integer face matrix on the remaining edges has $36$ unit factors and one factor of $2$, giving rank $36$ modulo two. All $2^{36}$ defect patterns in a class are equally likely.
+
+Put $F_b(t)=\mathbb E_b e^{itW}$. Take a dual vertex subset $S$ up to complementation, and let $d_S$ be the size of the symmetric difference of $M$ with the edge cut $\partial S$. Averaging sign characters for the twelve parity constraints gives
+$$
+F_0(t)-F_1(t)=2^{-47}\sum_{S\ {\rm mod}\ S^c}
+(1+e^{it})^{48-d_S}(1-e^{it})^{d_S}.
+$$
+To reproduce the count, keep one dual vertex outside $S$ and vary membership of the other eleven. For each face compare the memberships of its two neighboring cells and take the exclusive-or of that bit with membership in $M$. The values $d_S=16,18,20,22,24,26,28,30$ occur $96,96,288,96,672,288,480,32$ times, respectively. The first fifteen moments of $W$ therefore agree between the classes.
+
+`MODEL` Accumulate one calibrated delay $\tau$ per negative face. Draw independently from an equally weighted pair of actual zero ordinates $\pm\gamma$, $\gamma>0$, retaining one ordinate throughout the accumulation. At gain $g$ the paired reading is $\Re F_b(t)$ with $t=g\gamma\tau$. The difference of the two readings at small delay is $3t^{16}/1024+O(t^{18})$. At $t=\pi/2$ the difference is exactly $1/8192$. This spectral readout uses the total number of negative faces in the table. Recording their positions also permits direct measurement of the intersection parity on the sixteen faces. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+<a id="orthogonal-noisy-spin-face-readouts"></a>
+
+**Can a single incorrect face sign hide the global frame class?** `MODEL` Continue to randomize the edge lift signs fairly, with equal class priors. Now let each of the $48$ face detectors independently report the wrong sign with probability $0<q<1/2$. On the dual graph each erroneous face toggles degree parity at its two incident cells. A single erroneous face is identified by these two odd vertices, after which the intersection parity on the sixteen faces $M$ can be corrected.
+
+`ARGUED` Let $A_v(k)$ be the joint probability that the erroneous edges have odd vertex set $v$ and intersection parity $k$ with $M$. When all $48$ signs are recorded, the smallest class error probability is
+$$
+\sum_v \min\{A_v(0),A_v(1)\}.
+$$
+The true configurations are uniform within each class. The likelihood of a reported configuration thus depends only on its odd vertex set and its sixteen-face parity. For reported parity $j$ and true class $b$, the error parity is $j\mathbin{\oplus}b$. To compute $A$, start with unit mass at $(\varnothing,0)$ and process one face at a time. Retain the state with weight $1-q$. With weight $q$, toggle the two incident vertices and the parity bit if the face lies in $M$.
+
+The error probability at small $q$ is $336q^2+O(q^3)$. Group pairs of distinct erroneous faces by their odd vertices to reproduce the coefficient. There are $48$ boundaries consisting of adjacent vertices. In each case one two-edge path through the third part gives parity opposite to the single edge. There are $18$ same-part pairs, each with eight two-edge paths split four to four between the parities. Among four-vertex boundaries, $216$ have two matchings of opposite parity, and $180$ have two matchings of the same parity. Thus the second-order coefficient is $48+18\cdot4+216$. At $q=1/100$, the optimal error from all faces is about $0.026611$. Reading only the fixed sixteen faces gives parity error $[1-(1-2q)^{16}]/2$, about $0.138101$.
+
+<a id="orthogonal-spin-count-optimal-gain"></a>
+
+**If the probe sees only the total defect count, which zero-clock gain best resolves the frame class?** `MODEL` Keep the independent fair edge lifts. Prepare the two frame classes with equal prior probabilities and measure the paired-ordinate phase at a balanced output port. Given the count $W$, the port clicks with probability $(1+\cos(tW))/2$, where $t=g\gamma\tau$. The optimal gain settings satisfy $t=\pi/2\bmod\pi$. Even then the one-trial success probability is only $1/2+1/32768$.
+
+`ARGUED` Set $x=\cos t$. Inserting the eight cut counts above gives $F_0-F_1=e^{24it}f(x)$, with
+$$
+8192 f(x)=(1-x)^8(1+x)^9 P(x),\qquad
+P(x)=2x^7-2x^6+6x^5+2x^4+x^3+3x^2-x+1 .
+$$
+To check the maximum, write $f'=3x(x-1)^7(x+1)^8Q(x)/2048$ with $Q=4x^7-4x^6+10x^5+4x^4-x^3+4x^2-2x+1$. In the degree-seven Bernstein basis on $[-2/3,0]$ and $[0,2/3]$, the minimum coefficients of $P$ are $1,55/63$ and those of $Q$ are $1,91/135$, respectively. Both polynomials are positive on these intervals. Thus $f$ increases up to its maximum at zero and then decreases within this range. For $2/3\le|x|\le1$, $|P|\le18$ gives $8192|f(x)|\le36(5/9)^8<1$. Therefore $|F_0-F_1|$ attains $1/8192$ only at $x=0$, where $e^{24it}=1$ and the real part attains the same value.
+
+The difference in click probabilities is half this real part. The optimal one-trial success with equal priors is one half plus half the absolute difference in click probabilities. Reading the integer $W$ directly and comparing the two count polynomials coefficient by coefficient instead gives optimal success $8590515233/17179869184$, about $0.500034$. Discarding the defect locations leaves only a small statistical difference from a globally distinguishable sign.
+
+<a id="orthogonal-spin-face-erasure-budget"></a>
+
+**How many face detectors must be chosen in advance to tolerate a missing report?** `MODEL` The task is to identify the global frame class from one static sign table, allowing any valid configuration in the class. Every functioning detector reports its sign correctly. With no fault the minimum is $16$ faces. Allowing one flagged missing report requires $32$. Two flagged missing reports or one unflagged sign reversal require all $48$.
+
+`ARGUED` The sixteen nontrivial three-edge loops of the dual graph partition the faces into disjoint triples. Each triple can support the difference of two allowed tables in opposite classes. To tolerate one erasure each triple must be covered at least twice. Two erasures require all three. With one unflagged error the two projected classes must be separated by distance at least three, again requiring all three faces in every triple. Conversely the full interclass distance is three, enough for either of the latter two faults.
+
+For one erasure there is an explicit layout with $32$ faces. The dual vertices are the rays of the coordinate normals $e_i\pm e_j$. Partition them into the following three blocks, choosing the displayed representatives.
+$$
+\begin{aligned}
+&\{e_0-e_1,e_0-e_2,e_0-e_3,-e_1-e_2,-e_1-e_3,-e_2-e_3\},\\
+&\{e_0+e_1,e_0+e_2,e_1-e_3,e_2-e_3\},\qquad
+\{e_0+e_3,e_1-e_2\}.
+\end{aligned}
+$$
+Monitor only the edges between blocks. The blocks contain $12,4,0$ internal edges. The chosen representatives have positive dot product across each internal edge, so every loop within a block closes on its signed lift. On a dual cycle $C$ its lift sign is $(-1)^{|M\cap C|}$. To check this directly, first orient each normal by its first nonzero coordinate. The set of negative-dot-product edges then differs from $M$ by the cut of the six vertices $[e_i+e_j]$, which meets each cycle evenly. After one crossing edge goes unreported, at most one unobserved edge joins distinct blocks. No simple cycle can use that edge. The difference of two opposite-class sign tables must therefore appear in the surviving reports.
+
+<a id="orthogonal-spin-face-tag-redraw"></a>
+
+**What happens if the count clock draws a new zero sign at every negative face?** `MODEL` Fix one randomly lifted table per trial and add the same delay $\tau$ at each negative face. Previously the whole trial shared one zero ordinate. Now redraw independently with equal weights from the same pair $\pm\gamma$ at every negative face, reading phase at the end as before. Write $t=g\gamma\tau$. Given $W$, the complex mean phase is $(\cos t)^W$, with unit phase when the count is zero.
+
+`ARGUED` Let $P_0,P_1$ be the count polynomials for the two classes, with $P_b(1)=2^{36}$. Redrawing gives contrast $[P_0(\cos t)-P_1(\cos t)]/2^{36}$. The dual cut formula now takes the real argument $x=\cos t$, so every term is nonnegative. The smallest symmetric difference has size $16$ and $1-\cos t=t^2/2+O(t^4)$. The first term near zero delay is therefore $3t^{32}/2^{26}$ with remainder $O(t^{34})$. Sharing an ordinate gives first term $3t^{16}/1024$. At the common setting $t=\pi/2$, redrawing retains only $W=0$, giving contrast $2^{-36}$. Sharing the sign gives $2^{-13}$, a factor of $2^{23}$ larger.
+
+Even after retuning the gain, the maximum contrast with redraws is only about $1.67628\times10^{-11}$. To reproduce the maximum, differentiate the cut polynomial for the unnormalized $P_0-P_1$ and divide by $48x^2(x-1)^{15}(x+1)^{17}$. The remaining polynomial has degree thirteen. Its Sturm sequence has $7,7,6,6$ sign variations at the four rational points $-1,0.25373187,0.25373189,1$, respectively. Apart from the known stationary point zero and the endpoints, the unique root in the indicated interval gives the optimum. Both preparations have the same one-face ordinate distribution. The difference comes from whether a trial retains its sampled sign.
 
 ## A stronger integer gap on the ordinary rational normal chart {#ou-orthogonal-normal-chart-integer-gap}
 
@@ -960,38 +997,3 @@ Q|P-R|\ge\min(P,R),\qquad
 $$
 
 Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound. Equality is realized at $D=5$ by normals $a=(1,2,3,6)$, $b_0=(1,0,0,7)$, $c=(1,-3,2,6)$, where $N=50,U=V=43,W=37$ and $R/P=1850/1849$. Each is registered by $X=3,Y=4$ and a length-seven integer transverse vector. More generally if $m^2=2D^2-1$ and $2m-1=r^2+s^2$ for integers $r,s$, these registered examples have the form $b_0=(1,0,0,m)$, $a=(1,r,s,m-1)$, $c=(1,-s,r,m-1)$, with $X=(m-1)/2,Y=(m+1)/2$. For them $P=(N-m)^2$, $R=P+1$, and the integer bound is attained. The shells $D=5,29,169,985$ admit such examples. This certificate uses ordinary rational normalized chart data. The rational projective waist examples can have irrational normalized spinor coordinates and require their own denominator convention.
-
-## Equal-clock controls for reading the sign of a resonant phase {#orthogonal-resonant-clock-controls}
-
-<a id="orthogonal-phase-resonant-clock-inverse-pair-trace"></a>
-
-**Which equal-clock continuations of the zero detector preserve the conjugacy class of the input?** `MODEL` On the four-vertex rational graph let $q=w+\boldsymbol v$ be a registered unit spinor and $C=c+\boldsymbol u$ the continuation control. At the rational tuning near the first ordinate and crossed mesh $N=35$, the raw real root report is $Y_C=\beta\operatorname{Re}(Cq)$ with $0.0798<\beta<0.0799$. This scalar response is calibrated on that graph. [Forward and reversed triangle paths](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/replay/rational-spin-shared-triangles.py) · [Detector calibration and equal-clock transports](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/en/appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-equal-clock-trace-basis)
-
-`ARGUED` Choose calibrated equal-clock continuations with known probabilities and retain the arithmetic mean of the raw reports. Writing $\mathbb EC=\bar c+\bar{\boldsymbol u}$ gives the population report $\beta(\bar c w-\bar{\boldsymbol u}\cdot\boldsymbol v)$. On the whole unit sphere it is constant on every input conjugacy class exactly when $\bar{\boldsymbol u}=0$. If the mean vector is nonzero, the two pure unit spinors along its opposite directions are conjugate and give different reports. If the mean vector vanishes and $\bar c\ne0$, one population mean determines the class because $2w$ is the $\mathrm{SU}(2)$ trace and $w$ indexes the conjugacy classes. If both means vanish the report is identically zero. The controls are fixed in the instrument frame while the input is conjugated.
-
-Number the root, shared vertex, left tip and right tip $0,1,2,3$. Use the six-edge walk $0120310$ and its reverse $0130210$. Reflection exchanging $2$ and $3$ takes each edge of the first walk to the corresponding edge of the second, preserving physical lengths and normal overlaps. Their leg durations therefore match at a common constant physical speed. For the forward triangle returns $L,R$, these controls give $C=R^{-1}L$ and $C^{-1}=L^{-1}R$. Their scalar part is $L\cdot R=2009/2025$. Retain the half sum of their two reports. The half sum is $\beta(2009/2025)w$. If every raw error has magnitude at most $\epsilon$, the half sum also has error at most $\epsilon$. With an independently measured $\widehat\beta$ such that $|\widehat\beta-\beta|\le\eta<0.0798$, the estimator $\widehat w=(Y_C+Y_{C^{-1}})/(2\widehat\beta\,(2009/2025))$ using the measured reports satisfies
-$$
- |\widehat w-w|\le\frac{2025\epsilon/2009+\eta}{0.0798-\eta}.
-$$
-If a known pair $q,-q$ is tested and $w\ne0$, a positive gain suffices to read the central sign. The half sum has the correct sign when $\epsilon<0.0798(2009/2025)|w|$. For $w=0$ the two spinors are themselves conjugate and any measurement retaining only the input class assigns them the same value.
-
-<a id="orthogonal-phase-resonant-clock-order-k-sign"></a>
-
-**How can equal-clock controls read opposite spinor components of two actual paths with identical trace?** `CERT` On the [four-vertex graph with forward triangles](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/replay/rational-spin-shared-triangles.py), take $L=(403,40,-4,0)/405$ and $R=(403,4,-40,0)/405$ with the right factor acting first. The inputs $a=LR$ and $b=RL$ are conjugate, with respective registered $k$ coordinates $-1584/164025$ and $+1584/164025$. Test two continuations $C=L^n R^n$ and $D=R^n L^n$ for a positive integer $n$. Both consist of $2n$ forward triangles. The triangle types have identical edge lengths and clocks at each leg position. Use the [same tuning and root gain](#orthogonal-phase-resonant-clock-inverse-pair-trace) for both readings, $Y_C=\beta\operatorname{Re}(Cq)$.
-
-Put $\theta=\arccos(403/405)$. The two unit axes have cross product $-(99/101)\boldsymbol k$. Reversing the order of the two blocks changes only the $k$ coordinate of their product, so every input $q$ satisfies
-$$
- \frac{Y_C-Y_D}{2}=\beta\,\kappa_n q_k,
- \qquad \kappa_n=\frac{99}{101}\sin^2(n\theta).
-$$
-For the decision between $a$ and $b$, the inputs interchange the two labeled raw reports. With raw errors of magnitude at most $\epsilon$, the sign of the half difference guarantees identification exactly when $\epsilon<\beta\kappa_n(1584/164025)$. At equality the componentwise midpoint fits both inputs. Discard the two control labels and the inputs give the same unordered pair of reports even at zero error.
-
-Take $n=16$. The rational recurrence $x_0=403/405,\ x_{j+1}=2x_j^2-1$ gives $\kappa_{16}=(99/101)(1-x_4^2)\in(0.97980,0.97982)$. The certified gain $\beta>0.0798$ gives a sufficient raw error bound $\epsilon<0.00075507$. The margin increases by a factor exceeding $101.46$ relative to this pair of controls with each triangle used once, while the cost per continuation rises from two to thirty-two triangles. The reading resolves the $k$ coordinate in the registered frame. Both inputs retain the same intrinsic trace.
-
-<a id="orthogonal-phase-resonant-clock-shortest-positive-control"></a>
-
-**How many forward triangles are necessary for the specified raw-noise margin?** `CERT` Use the [order probe](#orthogonal-phase-resonant-clock-order-k-sign) with candidates $a=LR,b=RL$ and put $d=1584/164025$. Each control $C$ uses only forward $L,R$, and each raw real report has a separately bounded error of at most $\epsilon$. Words of equal length have equal physical clocks leg by leg. The two noiseless reports differ in magnitude by exactly $2\beta d|C_k|$, since $a,b$ differ only in their $k$ coordinates. For any set of labeled controls with known gain the exact discrimination threshold is $\epsilon<\beta d\max_C |C_k|$. At or above that boundary, the componentwise midpoint of the two predictions is a shared record. The same midpoint can be returned at every stage of an adaptive choice of controls.
-
-A finite integer search covered each length $0\le n\le32$. At every such length a two-block word $L^{\lfloor n/2\rfloor}R^{\lceil n/2\rceil}$ attains the maximum of $|C_k|$. To reproduce the certificate, start with the integer quaternion generators $A=(403,40,-4,0),B=(403,4,-40,0)$. Generate $P_0=\{1\},\ P_{j+1}=\{pA,pB:p\in P_j\}$, storing four integers per word. Set $m=\lfloor n/2\rfloor$. For each suffix $q=(w,x,y,z)\in P_{n-m}$ set $t=(z,y,-x,w)$ and maximize $p\cdot t$ over $P_m$. This is the unnormalized product’s $k$ coordinate. Word reversal flips only $k$, since reflection of $k$ is an antiautomorphism fixing $A,B$, so maximizing the positive value suffices. To accelerate the search, repeatedly sort each prefix cluster on the coordinate of widest span and bisect it at its median. For coordinate endpoints $l_j,u_j$, the integer upper bound is $\sum_j\max(t_j l_j,t_j u_j)$. Start with the absolute two-block value as a lower bound, prune only clusters whose upper bound does not exceed it, and compare directly inside surviving clusters of at most eight points. Finally divide by $405^n$. Every prefix–suffix pair is covered and all pruning comparisons use integers.
-
-For $n\le31$ the maximum occurs at $15+16$ triangles and lies in $(0.97690995,0.97690996)$. Even using the upper gain bound $\beta<0.0799$, the raw-error margin is below $0.00075379$. At $n=32$, the $16+16$ word and $\beta>0.0798$ give a margin above $0.00075507$. Thus **32 forward triangles is the minimum worst-case length per continuation** to handle every $\epsilon<0.00075507$ in this two-candidate experiment. The two-block maximum has been checked length by length through 32. Larger budgets and other control alphabets require separate analysis.
