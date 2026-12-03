@@ -280,9 +280,118 @@ $$
 
 This problem may be infeasible or have a minimum above the lower bound on the circle. If the full group $S$, arbitrary finite support and freely chosen correlated weights are allowed, then for $0<\Delta<\pi$ the native infimum equals the minimum on the circle. First mix the finitely supported optimal law on the circle with arbitrarily little mass at zero phase to make the first $m$ moments strictly positive. Then use the density of $\phi+S$ to approximate each forward representative within its own near or far region (approach boundary points from the far side), preserving the weights and strict moment signs, and symmetrize by exchange. Let the added mass tend to zero. In the three-mode example the full group cannot attain $1/7$. The unique optimal law requires zero phase, so $\phi\in S$, and it also requires $\pm\pi/3$. The finite-order elements of $S$ consist only of the quarter turns, however, so $\pi/3\notin S$. For $\Delta=\pi$ the far region contains only $\pi$, which is available exactly when $\phi\in S$. In that case zero phase is available too, and equal mass at zero and the half turn attains $p_{\min}=1/2$. Otherwise every available phase is near and $p=1$. For a prescribed preparation law, its own mass and moments must still be checked.
 
-For reflection positivity in Q4, the strict gap gives a cutoff for the first negative mode, and insufficient near-match mass also forces a strictly negative mode among the tested modes. By G.8, either yields a negative volume test in an endpoint ball. Passing finitely many modes leaves the remaining modes to be determined.
-Applying these bounds at actual zero ordinates requires checking the gain, the prescribed phase law, the near-match mass or gap, and the test error bounds. For background mixtures the modes must be integrated with the actual weights. The frozen classical RH theorem supplies real part $1/2$.
-Implementing the abstract phases and weights on the 64 addresses still requires gate words for preparation and readout and a sampling rule. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+The three-mode example at $\Delta=\pi/3$ gives $1/7$. Testing one more mode yields a stronger bound. More generally, take an integer $n\ge3$ and $\Delta=2\pi/n$, and place one vertex of a regular $n$-gon at zero. Its two neighbours mark the boundary of the open near arc.
+
+`ARGUED` Nonnegativity of the first $n-2$ modes forces $p\ge1/n$ for symmetric probability laws on the circle. The unique equality law is uniform on $G_n=\{j\Delta:0\le j<n\}$. Even with freely chosen positive frequencies, fewer than $n-2$ tests cannot guarantee this bound. Following the polynomial lower bound above, retain $q=\cos\Delta$ and construct
+
+$$
+\begin{aligned}
+b_k&=\frac{n-k+\sin(k\Delta)/\sin\Delta}{n^2},
+     \qquad 0\le k\le n-2,\\
+F_n(t)&=\left|\sum_{j=0}^{n-1}e^{ijt}\right|^2,\\
+P_n(t)&=b_0+2\sum_{k=1}^{n-2}b_k\cos(kt)\\
+      &=\frac{1-q}{n^2}\frac{F_n(t)}{\cos t-q}.
+\end{aligned}
+$$
+
+The last expression extends by continuity at $t=\pm\Delta$. Extend $b_k$ evenly and set $b_k=0$ for $|k|\ge n-1$. The sine recurrence gives
+
+$$
+\frac{b_{k-1}+b_{k+1}}2-qb_k
+ =\frac{1-q}{n^2}(n-k),\qquad 0\le k\le n-1.
+$$
+
+These are the Fourier coefficients of the product $(\cos t-q)P_n(t)$, verifying the factorization. For $h=n-k\ge2$, the numerator is $h-\sin(h\Delta)/\sin\Delta>0$ because the sine ratio sums $h$ unit complex numbers with common ratio $e^{2i\Delta}\ne1$. The sum has modulus strictly less than $h$. Since $P_n(0)=1$ and all coefficients are strictly positive, $P_n<1$ away from zero. In the far region $P_n\le0$, with zeros exactly at $G_n\setminus\{0\}$. At the boundary the double zero of $F_n$ leaves a zero after division by the simple zero of the denominator. Hence
+
+$$
+\begin{aligned}
+\mathbf{1}_{\{d(t)<\Delta\}}&\ge P_n(t),\\
+p&\ge\frac1n+2\sum_{k=1}^{n-2}b_k a_k.
+\end{aligned}
+$$
+
+If $p=1/n$ and the first $n-2$ moments are nonnegative, equality under integration concentrates the law on $G_n$ and forces $a_1=\cdots=a_{n-2}=0$. On this grid $a_{n-1}=a_1$. Symmetry makes the complex Fourier moments real, so discrete Fourier inversion gives mass $1/n$ at each vertex. This law has moments $a_k=\mathbf{1}_{n\mid k}$, giving the same minimum and unique equality law for longer prefixes and for all modes. In particular, $p_{\min}(4,\pi/3)=1/6$.
+
+To prove minimality of the number of tests, suppose a nonempty finite set $I$ of positive frequencies forces $p\ge1/n$. The compact convex hull minimax argument above applies equally to $I$. The uniform polygon attains $1/n$, so an optimal polynomial lower bound has the form $P(t)=1/n+\sum_{k\in I}\beta_k\cos(kt)$ with $\beta_k\ge0$. The empty set plainly permits a symmetrized far point mass with $p=0$. For a nonempty set, equality under integration against the uniform polygon gives $P(j\Delta)=\mathbf{1}_{j=0}$ and zero coefficients at all multiples of $n$. Group the frequencies with positive coefficients by $k\equiv\pm j\pmod n$ for $1\le j<n/2$. Discrete Fourier inversion gives total coefficient $2/n$ in each group. For even $n$, the self-opposite class $n/2$ has total coefficient $1/n$.
+
+Derivatives at these grid points vanish except possibly at $\pm\Delta$, since strictly far vertices are local maxima of the polynomial and $P$ is even. Put $L=-2P'(\Delta)\ge0$, using $P\le0$ on the far side of the boundary. In group $j$, use signed integers $\ell_k=k$ or $\ell_k=-k$ with $\ell_k\equiv j\pmod n$. The discrete sine transform of the derivative samples gives
+
+$$
+\sum_{k\equiv\pm j\bmod n}\beta_k\ell_k
+ =\frac{2L}{n}\sin(j\Delta).
+$$
+
+Indeed, the group's derivative samples are $-(\sum_k\beta_k\ell_k)\sin(jv\Delta)$, where $v$ indexes grid points, and the two boundary samples are opposite. If the group has only one frequency, write its signed integer as $\ell^{(j)}$. It must satisfy $\ell^{(j)}=L\sin(j\Delta)>0$. No such group exists when $L=0$.
+
+If two distinct groups $j,j'$ each have only one frequency, then $\sin(j\Delta)/\sin(j'\Delta)=\ell^{(j)}/\ell^{(j')}=A/B$ for coprime positive integers $A,B$. Put $\zeta=e^{i\Delta}$ and $X_j=\zeta^j-\zeta^{-j}$. By Bézout's identity the common value $X_j/A=X_{j'}/B$ is a nonzero algebraic integer. If either $A$ or $B$ exceeds $2$, every conjugate has modulus less than $1$, contradicting the nonzero integer norm. If $A=B=1$, the signed integers coincide, contradicting the distinct classes. After exchanging the groups if necessary, the remaining case is $A=2,B=1$. Every conjugate of $X_j/2$ has modulus at most $1$, so the integral norm forces modulus $1$ at this embedding as well. Thus $j\Delta=\pi/2$ and $j'\Delta\in\{\pi/6,5\pi/6\}$. These angles contradict $j\equiv2j'\pmod n$, which would follow from $\ell^{(j)}=2\ell^{(j')}$.
+
+Consequently at most one paired residue class can use only one frequency, and each other paired class needs at least two. Odd $n$ requires at least $2((n-1)/2)-1=n-2$ frequencies. Even $n$, counting the self-opposite class, requires at least $2(n/2-1)-1+1=n-2$. Every smaller frequency set therefore allows a symmetric law with $p<1/n$.
+
+Since $P_n(0)=1$, we have $2\sum_{k=1}^{n-2}b_k=1-1/n$. Under a common normalized moment tolerance $a_k\ge-\epsilon$ ($\epsilon\ge0$), the exact circle minimum for the first $n-2$ modes is
+
+$$
+p_{\min,\epsilon}=\max\left\{0,\frac{1-(n-1)\epsilon}{n}\right\}.
+$$
+
+The bound is attained by placing this mass at zero and dividing the remainder equally among the other $n-1$ vertices. This law has $a_k=1$ at multiples of $n$ and $a_k=(np_{\min,\epsilon}-1)/(n-1)$ otherwise, so the same minimum holds for all modes. Ring coefficient errors are still converted mode by mode using the multiplier $J_k(u)$ above.
+
+In this section's model with fixed gain $K=se^{i\phi}$, $D>s>0$ and equal exchange in the common frame, the infimum for the first $n-2$ tests at zero tolerance is still $1/n$ on the full abstract group $S$ with one freely chosen correlated preparation law, by the finite-mode density approximation above. Exact attainment requires the uniform law on $G_n$, in particular availability of phase zero, so $\phi\in S$. Then $G_n\subset S$ holds precisely when $n\mid4$, giving exact attainment for $n\ge3$ only when $n=4$ and $\phi\in S$. Finite budgets and actual preparations on the original 64 addresses must use their own available phases and weights.
+
+For reflection positivity in Q4, a strict phase gap bounds the first negative mode from above. Insufficient near-match mass also gives a negative coefficient among the tested modes. In either case G.8 turns the negative mode into a negative volume test in an endpoint ball. [Reflection positivity in Q4](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q4-lorentzian-gravity-and-dark-energy)
+
+### Mixed ring tests on 128 actual zeros {#ou-fiber-mixed-zero-ring-tests}
+
+`MODEL` Draw uniformly from the first 128 zeros with positive ordinates, counted with multiplicity. The original weights are $w_i=1/128$, with zero indices starting at 1. The critical-line theorem gives $\rho_i=1/2+\mathrm i\gamma_i$. Arb encloses the indexed ordinates and checks $N(284)=128$, where $N(T)$ counts positive ordinates at most $T$ with multiplicity. Evaluate the published nineteen-site matrix at zero energy shift as $M_i=\operatorname{matrix}(0,\operatorname{phases}(\gamma_i))$. Eliminate the sixteen sites outside the zero-based indices $6,7,8$, then eliminate site $8$ with pivot $d_i$. The resulting two-endpoint Schur complement has diagonals $D_{Li},D_{Ri}$. In the original common frame the complex coupling $K_i$ is minus its off-diagonal entry $S_{i,01}$, and $s_i=|K_i|$. [@thm-ou-ch03-imported-rh] · [Published matrix and phase functions](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+
+Given background $i$, use one selectable joint law for the endpoint angles $(\alpha,\beta)$ in both tests. Give the forward and exchanged orientations equal weight. Exchange sends $(K_i,\alpha,\beta,D_{Li},D_{Ri})\mapsto(\bar K_i,\beta,\alpha,D_{Ri},D_{Li})$, so the paired law $\mu_i$ of $t=\arg K_i+\beta-\alpha$ modulo a full turn is symmetric about $t=0$. Continuous preparation can choose $\alpha=0$ and $\beta=t-\arg K_i$ before the fair exchange, allowing any such conditional law. The Poisson preparation in G.8 specifies one particular law. [Paired Gaussian kernel in G.8](appendix-a-hopf-fiber-clocks.md#ou-fiber-rational-rotor-paired-gaussian)
+
+On the ring $\sqrt u(e^{\mathrm i\eta},0)$ of squared radius $u=1/8$, both orientations have the diagonal Gaussian factor $e^{-u(D_{Li}+D_{Ri})}$. The choice $F_i=1$ uses the G.8 kernel with value one at the origin. The choice $F_i=d_i^{-2}$ retains the relative Gaussian integration factor for two complex components per site. The sixteen eliminated sites contribute a common constant that cancels. Multiply each row's ring coefficients by its $F_i$ before mixing. Let $X=\cos t$ and write $\mathbb E_i$ for expectation under $\mu_i$.
+
+$$
+\begin{aligned}
+J_{ik}&=F_i e^{-u(D_{Li}+D_{Ri})}I_k(2s_i u),\qquad
+Z_k=\sum_i w_iJ_{ik},\\
+q_i&=\frac{w_iJ_{i1}}{Z_1},\qquad
+r_i=\frac{J_{i2}}{J_{i1}},\qquad \bar r=\sum_i q_i r_i,\\
+m_1&=\sum_i q_i\mathbb E_i X,\qquad
+m_2=\sum_i q_i r_i\mathbb E_i(2X^2-1).
+\end{aligned}
+$$
+
+`ARGUED` The modified Bessel function $I_k$ comes from the Fourier expansion of the cross exponential. The mixed ring coefficients at modes $1,2$ are $Z_1m_1,Z_1m_2$. Normalizing the second by its own total gain $Z_2$ gives $m_2/\bar r$. The two tests pass exactly when $m_1,m_2\ge0$. The open semicircle is the near-match event $X>0$, with $X=0$ on the far side. The objective $p=\sum_i q_i\mu_i(X>0)$ uses the first-mode reweighting. The original uniform probability $p_w=\sum_i w_i\mu_i(X>0)$ is a separate objective.
+
+For continuous preparation, move the near mass to $X=1$ and split far mass at $X$ between $-1,0$ in proportions $-X,1+X$. This preserves $p$ and weakly increases both moments. If $y_i$ is row $i$'s total mass at $\pm1$, the first test requires $2p\ge\sum_i q_i y_i$ and the second requires $\sum_i q_i r_i y_i\ge\bar r/2$. Splitting $y_i$ equally between $\pm1$ attains equality in the first test. Split the remaining mass equally between phases $\pm\pi/2$. Each unit of occupied mass $q_i y_i$ contributes $r_i$ toward the second requirement, so fill rows in decreasing order of $r_i$ up to $\bar r/2$, taking only the needed fraction of the crossing row. The resulting minimum is $E=\frac12\sum_i q_i y_i$, with both moments zero. The two prefactors give the same $r_i$ and both cross at zero number 83. The $q_i$ and the fraction of the crossing row change. With a single background the same calculation gives $1/4$.
+
+Let $r_*$ be the crossing ratio and set $c_i=r_i/(4r_*)$. The exact lower bound follows from the rowwise inequality
+
+$$
+P_i(X)=\min\{c_i,\tfrac12-c_i\}+\tfrac12 X+c_i(2X^2-1)
+\le \mathbf{1}_{\{X>0\}} .
+$$
+
+On $[-1,0]$, $P_i$ is strictly convex and both endpoint values are at most zero. On $0<X\le1$, $P_i(X)\le P_i(1)\le1$, with the first inequality strict for $X<1$. Integrating with weights $q_i$ gives $E$ as the sum of the constant terms because the allocation above uses only equality points and both moments vanish.
+
+When the endpoints can use only quarter turns, the forward phase difference is $j\pi/2$ for $j=0,1,2,3$. With $z_i=K_i/s_i$, the four cosines $x_{ij}$ in order are $(\Re z_i,-\Im z_i,-\Re z_i,\Im z_i)$. Exchange reverses the phase, preserving both moments and the near indicator. Taking expectations on these four points with nonnegative row probabilities $v_{ij}$ summing to one gives a finite linear program. Minimize $p$ subject to $m_1,m_2\ge0$. Uniform turn weights make both moments zero. All 512 cosines here satisfy $0<|x_{ij}|<1$, so the inequality for $P_i$ is strict at every available point. Taking the smallest of the four positive gaps in each row and summing with weights $q_i$ gives a strict positive lower bound on the excess of the quarter-turn minimum $E_{\rm QT}$ over $E$.
+
+`ARGUED` To verify the quarter-turn optimum, label the two positive cosines in a row $0<B_i<A_i<1$. For $\lambda,\nu\ge0$ score each point by
+$L_{ij}=\mathbf{1}_{\{x_{ij}>0\}}-\lambda x_{ij}-\nu r_i(2x_{ij}^2-1)$.
+Then $p\ge\sum_i q_i\min_j L_{ij}$. Tie $+A_h,-A_h$ in row $h$ and $+A_\ell,-B_\ell$ in row $\ell$ to obtain
+
+$$
+\lambda=\frac{1}{2A_h},\qquad
+\nu=\frac{1-\lambda(A_\ell+B_\ell)}{2r_\ell(A_\ell^2-B_\ell^2)} .
+$$
+
+Use Arb to check that the multipliers are positive, that the specified ties minimize their row scores, and that every other row has a unique minimum. Start at the negative cosine in the two tied rows. Solve $m_2=0$ for the fraction moved to the positive cosine in row $\ell$, then solve $m_1=0$ for the fraction moved in row $h$. The move in row $h$ leaves $m_2$ unchanged. With both fractions in $(0,1)$, this law attains the dual bound. Apply these checks and enclose the value for each prefactor in the table.
+
+| Factor | Continuous $E$ | Quarter-turn $E_{\rm QT}$ | Increase |
+| --- | ---: | ---: | ---: |
+| $1$ | $0.207530329568$ | $0.227002674344$ | $0.019472344776$ |
+| $d_i^{-2}$ | $0.206854934076$ | $0.227028383229$ | $0.020173449153$ |
+
+The table gives values in the original common frame rounded to 12 decimal places. The tied rows $(h,\ell)$ are $(50,123)$ and $(23,118)$, respectively. The original uniform probabilities $p_w$ of the continuous minimizing laws are about $0.140091484798$ and $0.139859976639$. Continuous angle differences absorb the fixed rotation $\bar C_0/|C_0|$, where $C_0$ is the coupling at zero clock phases, leaving $E$ the same. Rotating the couplings while holding the four endpoint differences fixed changes the four cosines. The quarter-turn minima in that frame are about $0.226874733622$ and $0.226966881272$, respectively.
+
+These bounds apply to modes $1,2$ at the stated radius with selectable conditional weights. Below the corresponding bound, at least one of the two coefficients is strictly negative. Reflection positivity still requires the other tests, and a prescribed preparation with noisy readouts needs its own moments and error bounds. The word $1\to330$ and its repetitions supply algebraic support for the quarter turns. Sampling the zero index and background-dependent pair weights, exchanging the endpoints with equal probability, and obtaining a readout tied to the Gaussian ring moments remain open on the original 64 addresses. [Native quarter-turn word](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-native-word-readouts)
 
 ## Five one-step probabilities determine a three-pair tolerance curve {#ou-five-threshold-joint-orthogonality}
 
