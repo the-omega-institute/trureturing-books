@@ -938,6 +938,21 @@ Set $C=0$ for readings outside the allowed congruence classes. For preparations 
 
 Even an adaptive choice of the second setting requires three readings in the worst case over all real angles. Coordinate and sign symmetry allow the first setting to be $U$. After $U=1$, the candidates are $(-1,0),(0,-1),(0,1)$. Each remaining setting takes only two distinct values on these three points. If the axial unit spinor $a+bk$ has rational coefficients, $x=a^2-b^2$ cannot vanish, since this would give $a^2=1/2$. The pair of readings then determines every realized direction exactly. Finite precision changes this conclusion. Rational axial unit spinors are dense on the unit circle, so their doubled angles approach the missing direction $(0,-1)$. The corresponding readings approach those of the realized direction $(-1,0)$ while the distance between directions tends to $\sqrt2$. Consequently no uniform direction-recovery error bound over all rational seeds tends to zero with the error bound on the two readings.
 
+<a id="mirror-arc-cubic-clock-rational-feedback"></a>
+
+**How can one rational axial seed per zero control the accumulated preparation error?** `MODEL` Each row of the [cubic-moment experiment](#mirror-arc-native-speed-cubic-prime-readout) still uses all $384$ signed coordinate preparations of its selected seed. Reduce the externally supplied $\theta=\gamma\log(m)/2$ to $[-\pi,\pi)$ and put $t=\tan(\theta/4)$. A grid point $x=k/Q$ gives the rational seed $q(x)=(1-x^2+2xk_0)/(1+x^2)$, where $k_0$ is the third quaternion unit and $Q$ is a positive integer. Its reading is $f(x)=\cos(8\arctan x)$, also evaluated exactly by the cubic-moment polynomial in rational coordinates.
+
+`ARGUED` Put $j=\lfloor Qt\rfloor$ and compute the readings $L,R$ at the two neighboring grid points $j/Q,(j+1)/Q$. Round the interpolation weight $Qt-j$ to a nearest multiple $w$ of $1/Q$ and put $\bar C=(1-w)L+wR$. Since $|f'|\le8$ and $|f''|\le80$, linear interpolation with the original weight differs from the target by at most $10/Q^2$. Rounding the weight adds at most $4/Q^2$. Every selected seed has least denominator at most $2Q^2$.
+
+Keep a rational register $\Delta$, initially zero. If $\Delta>0$ choose the seed with the lower reading, otherwise choose the higher, allowing either in a tie. After reading $C$, update $\Delta\gets\Delta+C-\bar C$. Since $\bar C$ lies between the endpoint readings, the increment opposes the accumulated error or is zero, and has magnitude at most $8/Q$. Thus $|\Delta|\le8/Q$ at every step. Processing the $N(T)$ rows with $0<\gamma\le T$ in order of increasing ordinate and counting analytic multiplicity gives
+
+$$
+\left|\frac1T\sum_{\gamma}(C_\gamma-\cos(\gamma\log m))\right|
+\le\frac{14N(T)}{TQ^2}+\frac8{TQ}.
+$$
+
+This guarantee uses calibrated endpoint responses and grid locations and weights set by external zero ordinates. If $Q/\sqrt{\log T}\to\infty$, then $N(T)=O(T\log T)$ gives the same prime-power limit as the ideal readings. For the 128 zeros through $T=284$ and $Q=16$, the height-normalized readings for $m=2,4,6$ are approximately $-0.072603,-0.054323,0.000619$. The absolute discrepancies from the corresponding ideal finite sums are approximately $0.001240,0.000933,0.000241$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
