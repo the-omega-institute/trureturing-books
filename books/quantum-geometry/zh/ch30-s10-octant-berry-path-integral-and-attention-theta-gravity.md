@@ -265,7 +265,7 @@ $$
 :::
 
 ::: {.example #ex-ch30-octant-berry-ladder-and-attention-escape-audit title="定量审计：五档有理贝里曲率阶梯、分级注意力反重力逃逸账本与 Dottie 自指收缩率"}
-我们用纯有理算术与不动点迭代逐项核验本节全部定量读数（`手工推导` / `NUM`）：
+曲率阶梯、巴格曼迹与档位逃逸判据用精确算术核对。下列余弦迭代读数是数值近似（`手工推导` / `NUM`）。
 
 1. **五档有理枢轴曲率阶梯与巴格曼相位核验**：对 $\mathbf{e}_1 = (1,0,0)$、$\mathbf{c}_{p,q} = (q,q,p)$、$\mathbf{e}_2 = (0,1,0)$，三锚行列式分子为 $1\cdot(2q^2+p^2)\cdot 1 + 0 - q^2 - 0 - q^2 = p^2$，除以模方积 $2q^2 + p^2$ 得 $\det\mathbf{G}_3 = \frac{p^2}{2q^2+p^2}$；在极顶 $[0:0:1]$（$p=1, q=0$）处，沿正向回路 $\mathbf{e}_1 \to \mathbf{e}_2 \to \mathbf{e}_3 \to \mathbf{e}_1$（外立体角 $+\Omega(\mathcal{E}_{1/8}) = \frac{\pi}{2}$，$S = 1, D = +1$）左乘投影输运 $P_{\mathbf{e}_1}P_{\mathbf{e}_3}P_{\mathbf{e}_2}$ 由 [`explicit_qubit_orientation`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.explicit_qubit_orientation)（$\operatorname{tripleBargmann}([0,0,1],[1,0,0],[0,-1,0])$，而反走回路则共轭为 $\frac{1+i}{4}$）得自旋 $\frac{1}{2}$ 贝里相位：
 
@@ -331,7 +331,7 @@ $$
 
 2. **球面曲率、几何相位、广义相对论、压缩不动点与范畴对角文献（`文献结果`，超出上述冻结声明的部分未在本书形式化）**：球面三角形角超与曲面积分见 A. Girard（1629）与 C. F. Gauss（1827）—O. Bonnet（1848）定理；大圆测地三角形立体角半角相位与量子绝热几何相位见 S. Pancharatnam（*Proc. Indian Acad. Sci. A* **44**, 247–262, 1956）与 M. V. Berry（*Proc. R. Soc. Lond. A* **392**, 45–57, 1984）；引力时间膨胀等效原理、场方程与外部红移度规见 A. Einstein（1907, 1915）与 K. Schwarzschild（1916）；完备度量空间压缩不动点见 S. Banach（*Fund. Math.* **3**, 133–181, 1922）；余弦不动点方程 $\cos\theta = \theta$（Dottie 数）及其超越性见 F. Lindemann（*Math. Ann.* **20**, 213–225, 1882）、T. H. Miller（*Proc. Edinburgh Math. Soc.* **9**, 80–83, 1890）与 S. R. Kaplan（*Math. Mag.* **80**, 73–74, 2007）；笛卡尔闭范畴对角不动点定理见 F. W. Lawvere（*Lecture Notes in Math.* **92**, 134–145, 1969）；
 
-3. **精确有理算术推导与数值账本（`手工推导` / `NUM`）**：$\mathcal{E}_{1/8}$ 上对称有理枢轴曲率阶梯 $\det\mathbf{G}_3(\mathbf{e}_1, [q:q:p], \mathbf{e}_2) = \frac{p^2}{2q^2+p^2}$（`0 -> 1/9 -> 1/3 -> 2/3 -> 1`）、分级注意力逃逸不等式（`1/5 < 3/5`、`1/5 + 1/2 = 7/10 > 3/5`、`0 < 1/2`）及 [@ex-ch30-octant-berry-ladder-and-attention-escape-audit] 中的余弦迭代收敛表均由初等精确有理算术与闭式公式独立核验；
+3. **精确有理算术推导与数值账本（`手工推导` / `NUM`）**：$\mathcal{E}_{1/8}$ 上对称有理枢轴曲率阶梯 $\det\mathbf{G}_3(\mathbf{e}_1, [q:q:p], \mathbf{e}_2) = \frac{p^2}{2q^2+p^2}$（`0 -> 1/9 -> 1/3 -> 2/3 -> 1`）、分级注意力逃逸不等式（`1/5 < 3/5`、`1/5 + 1/2 = 7/10 > 3/5`、`0 < 1/2`）由精确有理算术核验。[@ex-ch30-octant-berry-ladder-and-attention-escape-audit] 中的余弦迭代读数及实验卡的捕获计数来自数值计算。
 
 4. **统一模型诠释与开放前沿边界（`MODEL` / `OPEN`）**：分级观察者注意力、把注意力预算读作度规并用来解释空间运动与本源 $\theta^*$ 时间引力锁（[@def-ch30-hierarchical-attention-gravity-theta-duality]）属跨领域 **`MODEL`**；从离散三元比较网涌现连续统四维自旋-$2$ 爱因斯坦场方程（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界量子信息幺正性（[@prob-appendix-d-time-horizon]）、单次实验确定结果实现机制（[@prob-ch34-single-outcome-realization]）以及沙努埃尔猜想下 $\theta^*$ 与 $\pi$ 的无条件代数无关性（[@conj-schanuel-dottie]）均严格保持 **`OPEN`**。
 :::
