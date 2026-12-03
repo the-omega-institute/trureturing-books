@@ -108,6 +108,14 @@ $$
 
 三个相位差来自跨接触选择同一探针或交换探针。若探针夹角也可校准，取 $\delta$ 为 $2\alpha$ 模 $\pi/2$ 在 $[\pi/4,3\pi/4)$ 内的代表，便达到系数一，并有 $\sin\delta\ge1/\sqrt2$。若两旋转的相对转角为 $\theta$，两组报告的盒距 $D$ 满足 $6D^2\ge4\sin^2(\theta/2)(1-|\cos\delta|)$，所以该探针选择同时给出统一的旋转恢复误差界。 [非正交探针和条件数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297876739)
 
+<a id="ou-waist-separate-frame-four-gates"></a>
+
+**分别拟合标架时的相位反馈（算例）。** 从单位球面北极 $\mathbf e_3$ 沿四分之一大圆到 $\mathbf e_1$。第一路在此停止，第二路再绕 $\mathbf e_3$ 走四分之一圈至 $\mathbf e_2$。允许每种解释各选一副固定的有向探测标架 $(a,b,n)$。每次查询都从重新制备的端点出发。令 $C$ 将 $(\mathbf e_1,\mathbf e_2,\mathbf e_3)$ 依次送到 $(\mathbf e_3,\mathbf e_1,\mathbf e_2)$，令 $D$ 固定 $\mathbf e_1$ 并反转其余两轴。控制限于 $I,C,D,CD$，其中 $CD$ 先施行 $D$。对应的两路端点依次为 $(\mathbf e_1,\mathbf e_3,\mathbf e_1,\mathbf e_3)$ 与 $(\mathbf e_2,\mathbf e_1,-\mathbf e_2,-\mathbf e_1)$。
+
+以 [@thm-ou-ch03-imported-rh] 提供临界线输入。取 $H=2^{100}$，在 $(H/2,3H]$ 内按重数给正零点纵坐标加权，权重为 $\lvert t/H-2\rvert\le 3/16384$ 的指标函数与正比于 $\operatorname{sinc}^{12}(t/(12\sqrt H))$ 的单位质量核的卷积。在受控端点 $v$，独立于纵坐标抽取参数为 $z=a\cdot v+i b\cdot v$ 的圆周泊松相位，再从 $0,2\pi/3,4\pi/3$ 中均匀抽取一个偏移并加到相位上，且不记录这个偏移。四个中心费耶尔门共用掩蔽后的相位和同一纵坐标，阶数为 $(2,3,2,3)$，宽度为 $(\pi/3,\pi/3,\pi,\pi/3)$。载波相位为 $(3\theta_6,2\theta_6,3\theta_5,2\theta_5)$，其中 $\theta_6=(\log 2+1/1024)\gamma/6$，$\theta_5=(\log 2)\gamma/5$。前两门另加所选偏移 $x$，后两门另加 $y$。读数取门值乘积的平均。若用点击实现，同一次查询的四门点击须在给定共用纵坐标和掩蔽相位时独立。
+
+保留的模态给出读数 $1/432+2\operatorname{Re}(Bz^3e^{i(x+2y)})+E$，其中 $\lvert B\rvert<2.219503826\times10^{-7}$，$\lvert E\rvert<3.322\times10^{-17}$。第一副标架的横轴取 $(\mathbf e_1-\mathbf e_3)/\sqrt2$ 和 $\mathbf e_2$，第二副取 $-\mathbf e_3$ 和 $(\mathbf e_2-\mathbf e_1)/\sqrt2$。法向取相应的有向叉积。四种控制下，第一路的 $z$ 为实数，第二路的 $z$ 为纯虚数，模均为 $1/\sqrt2$。两个立方项复系数之差的模为 $\lvert B\rvert/2$，所以在任意设置下，两路精确实读数的中点离各自读数均不超过 $\lvert B\rvert/2+3.322\times10^{-17}<1.10975192\times10^{-7}$。在这个对所有查询同时适用的逐项误差额度内，每次都报告该中点，两种解释便有同一份反馈记录。在单位球面上，两路弧长为 $\pi/2$ 与 $\pi$，以相同正速率行进时，独立计时仍可将它们区分。[四门推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296196149)
+
 ## 怎样核定有限次自适应曝光的闭误差阈值？ {#ou-fiber-finite-adaptive-threshold}
 
 固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。对实际零点，[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出临界线坐标。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。

@@ -146,6 +146,20 @@ To obtain it, parameterize the short geodesic affinely on $[0,1]$ with leading l
 
 The replay inserts the cubic endpoint and corner expansions, including $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and composes the edge transfers through degree four. It reads the antisymmetric part in the registered waist frame and substitutes the Cayley clock expansion. Simultaneous reversal of latitude and both angular coordinates fixes the waist vertex and acts there as minus the identity. It conjugates the loops at opposite signs of $\epsilon$, so the registered matrices are even in $\epsilon$. This gives the stated remainder after clock substitution. Run `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` from the repository root to reproduce the interval bounds.
 
+### How does a shared frame resolve the relative transport on the double-null branch? {#ou-waist-double-null-fixed-frame-expansion}
+
+Use the small parameter for the [equal-radius, equal-axis waist routes](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative).
+
+`ARGUED` On the equal-radius and equal-axis branch, $x/g\to(\sqrt2-1)/24$ and $z/g^2\to(2\sqrt2-1)/576$. Each imaginary magnitude is $(\sqrt2/384)g^2+O(g^3)$ and the two directions approach orthogonal axes. For the two registered lifts,
+$$
+\delta=\arccos\langle q_1,q_3\rangle
+=\frac{\sqrt2 h}{16R}\frac{C_*q}{1-q}g^2+O(g^3)
+=\frac{g^2}{192}+O(g^3).
+$$
+The relative loop $q_3\bar q_1$ has scalar part $\cos\delta$ in any shared frame. It records a relation between the two transports when each single-loop conjugacy class is the same.
+
+With the frame registered, the leading directions are $v_1/|v_1|\to-e_z$ and $v_3/|v_3|\to e_a$, as obtained by applying $e_m\times$ to the angular increments of this branch. A Hurwitz half-unit with positive $e_a,e_z$ signs gives a probability gap of order $\sin\delta$. With a calibrated common flip rate bounded away from $1/2$ and $0<\rho\le1/4$, the optimal fixed shot budget is $\Theta(\gamma^8\log(1/\rho))$, including the lower bound for arbitrary adaptive unit probes. All endpoint-axis-plane references have exactly equal probabilities on this branch.
+
 ### Sharp loss under a common analyzer axis error {#ou-body-intrinsic-waist-analyzer-cone}
 
 `ARGUED` On the same intrinsic equal-time pair, let $V(\gamma)$ be the antisymmetric rotation vector of the difference between the one-join and two-join loops in the waist frame. The calibrated signed gap is $u\cdot V(\gamma)>0$ for sufficiently large $\gamma$. Suppose both route readings use one common unit axis within an angle $\alpha\in[0,\pi/2]$ of $u$. The smallest possible absolute gap is exactly

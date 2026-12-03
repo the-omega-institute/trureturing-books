@@ -841,7 +841,7 @@ $$
 
 在共用探测标架时，取得两路最高复系数后，取 $\sum_a D_{a,3}\overline{D_{a,2}}$ 的单位复相位。每个窗内的乘积等于 $|B_a|^2 e^{i\phi}$，即使两路同乘一个单位复数也一样。先从 $\mathbf e_3$ 转到 $\mathbf e_1$，再绕 $\mathbf e_3$ 转到 $\mathbf e_2$，两次端点读数分别为 $1$ 和 $i$。若以端点为单位状态，已知记忆窗为 $\mathbf e_1$ 张成的直线，则两个端点的投影平方分别为 $1$ 和 $0$。 [双窗推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266951999)
 
-若允许两路各拟合一副固定探测标架，四次控制下得到的相位反馈会怎样？在本例的四门读出中，每次容许绝对误差 $1.10975192\times10^{-7}$ 时，两条路径能始终报告同一个中点值。但在相同正速率下，独立的钟仍可按弧长 $\pi/2$ 与 $\pi$ 区分它们。[两副标架的四门读数](appendix-a-waist-equal-time-designs.md#ou-waist-separate-frame-four-gates)
+若允许两路各拟合一副固定探测标架，四次控制下得到的相位反馈会怎样？在本例的四门读出中，每次容许绝对误差 $1.10975192\times10^{-7}$ 时，两条路径能始终报告同一个中点值。但在相同正速率下，独立的钟仍可按弧长 $\pi/2$ 与 $\pi$ 区分它们。[两副标架的四门读数](appendix-g-native-phase-readouts.md#ou-waist-separate-frame-four-gates)
 
 **未知权重下的三设置读数（ARGUED）。** 若共同谱权未知，提取最高复系数也需要付出设置代价。另在 $(Y,2Y]$ 内按重数计入正零点纵坐标，令 $z_\gamma=e^{i\gamma\log 2/6}$。两路以 $(\log 2)\gamma/d+t+\phi$ 入同一个宽为 $\pi/3$ 的中心门，仍用二阶与三阶费耶尔核平滑。记 $M_k=\langle w z_\gamma^k\rangle$，其中未知正权 $w$ 的均值为一，每次准备后在两路及所有设置中保持固定。令 $Q_d$ 为归一化计数，$U=Q_2-1/6$、$V=\sqrt3(Q_3-1/6)$，并记 $a_0=\alpha_2/9600$。
 

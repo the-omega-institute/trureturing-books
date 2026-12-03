@@ -146,6 +146,20 @@ $$
 
 重放将端点与折点的三次展开代入，包括 $b=b_*-\nu\epsilon^2+O(\epsilon^4)$，并把各边输运复合至四次。在腰部配准标架中取反对称部分，再代入 Cayley 时钟展开。同时反转纬度和两个角坐标固定腰部顶点，并在该点作用为负恒等。它将 $\epsilon$ 异号时的闭路互相共轭，故配准后的矩阵是 $\epsilon$ 的偶函数。代入时钟即得所述余项。在仓库根目录运行 `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` 可复算区间界。
 
+### 共同标架如何读出双零分支的相对输运？ {#ou-waist-double-null-fixed-frame-expansion}
+
+[等半径、等轴量的腰面路线](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)给出以下小参数展开。
+
+`ARGUED` 在半径和轴量同时同报的分支，$x/g\to(\sqrt2-1)/24$，$z/g^2\to(2\sqrt2-1)/576$。两虚半径各为 $(\sqrt2/384)g^2+O(g^3)$，方向趋正交。在已登记的共同标架中，两 lift 的夹角为
+$$
+\delta=\arccos\langle q_1,q_3\rangle
+=\frac{\sqrt2 h}{16R}\frac{C_*q}{1-q}g^2+O(g^3)
+=\frac{g^2}{192}+O(g^3).
+$$
+相对闭环 $q_3\bar q_1$ 的标量部是 $\cos\delta$，在两条路线共享的任意标架下保持。它记录两输运之间的关系，而两个单闭环的共轭类在这里相同。
+
+共同标架已登记时，按该分支的角增量作 $e_m\times$ 旋转，得到 $v_1/|v_1|\to-e_z$、$v_3/|v_3|\to e_a$。在 $e_a,e_z$ 坐标同取正号的 Hurwitz 半单位上，翻位前概率差为 $\sin\delta$ 阶。公共翻位率已校准且与 $1/2$ 分离，并取 $0<\rho\le1/4$，最优固定样本阶为 $\Theta(\gamma^8\log(1/\rho))$，下界涵盖任意自适应单位探针。端点轴平面的所有参照在此分支都严格同报。
+
 ### 共同分析轴偏角下的锐损失 {#ou-body-intrinsic-waist-analyzer-cone}
 
 `ARGUED` 在同一对内在等时构造中，记 $V(\gamma)$ 为腰部标架下一次接合闭路与两次接合闭路之差的反对称旋转向量。对充分大的 $\gamma$，配准后的带符号间隔为 $u\cdot V(\gamma)>0$。若两次读数用同一个单位轴，其与 $u$ 的夹角至多为 $\alpha\in[0,\pi/2]$，最小的绝对间隔恰为

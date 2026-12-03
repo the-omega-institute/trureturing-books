@@ -945,24 +945,10 @@ $$
 
 当正零点纵坐标充分大时，两条短腿均为正长，分别是 $\gamma^{-3}$ 和 $\gamma^{-5}$ 阶，长腿是 $\gamma^{-1}$ 阶。两路线共享端点、实际弧长、恒速时长、端点法向乘积、带符号轴量与闭环共轭类。角先闭环位于经线与端点角方向所张的反射固定面，该面全测地且包含 $u$。闭环旋转轴垂直于此面，所以端点轴虚分量恒零。正标量 lift 的精确反对称向量同报又使另一闭环的轴虚分量为零。因此两条闭环对任意 $s_\theta=(\cos\theta,\sin\theta u)$ 的概率严格相同。在同一物理标架内，两虚向量除以 $xg$ 后趋于正交轴，因此完整输运差仍为 $g^2=\gamma^{-4}$ 阶。
 
-<a id="ou-waist-separate-frame-four-gates"></a>
-
-**分别拟合标架时的相位反馈（算例）。** 从单位球面北极 $\mathbf e_3$ 沿四分之一大圆到 $\mathbf e_1$。第一路在此停止，第二路再绕 $\mathbf e_3$ 走四分之一圈至 $\mathbf e_2$。允许每种解释各选一副固定的有向探测标架 $(a,b,n)$。每次查询都从重新制备的端点出发。令 $C$ 将 $(\mathbf e_1,\mathbf e_2,\mathbf e_3)$ 依次送到 $(\mathbf e_3,\mathbf e_1,\mathbf e_2)$，令 $D$ 固定 $\mathbf e_1$ 并反转其余两轴。控制限于 $I,C,D,CD$，其中 $CD$ 先施行 $D$。对应的两路端点依次为 $(\mathbf e_1,\mathbf e_3,\mathbf e_1,\mathbf e_3)$ 与 $(\mathbf e_2,\mathbf e_1,-\mathbf e_2,-\mathbf e_1)$。
-
-以 [@thm-ou-ch03-imported-rh] 提供临界线输入。取 $H=2^{100}$，在 $(H/2,3H]$ 内按重数给正零点纵坐标加权，权重为 $\lvert t/H-2\rvert\le 3/16384$ 的指标函数与正比于 $\operatorname{sinc}^{12}(t/(12\sqrt H))$ 的单位质量核的卷积。在受控端点 $v$，独立于纵坐标抽取参数为 $z=a\cdot v+i b\cdot v$ 的圆周泊松相位，再从 $0,2\pi/3,4\pi/3$ 中均匀抽取一个偏移并加到相位上，且不记录这个偏移。四个中心费耶尔门共用掩蔽后的相位和同一纵坐标，阶数为 $(2,3,2,3)$，宽度为 $(\pi/3,\pi/3,\pi,\pi/3)$。载波相位为 $(3\theta_6,2\theta_6,3\theta_5,2\theta_5)$，其中 $\theta_6=(\log 2+1/1024)\gamma/6$，$\theta_5=(\log 2)\gamma/5$。前两门另加所选偏移 $x$，后两门另加 $y$。读数取门值乘积的平均。若用点击实现，同一次查询的四门点击须在给定共用纵坐标和掩蔽相位时独立。
-
-保留的模态给出读数 $1/432+2\operatorname{Re}(Bz^3e^{i(x+2y)})+E$，其中 $\lvert B\rvert<2.219503826\times10^{-7}$，$\lvert E\rvert<3.322\times10^{-17}$。第一副标架的横轴取 $(\mathbf e_1-\mathbf e_3)/\sqrt2$ 和 $\mathbf e_2$，第二副取 $-\mathbf e_3$ 和 $(\mathbf e_2-\mathbf e_1)/\sqrt2$。法向取相应的有向叉积。四种控制下，第一路的 $z$ 为实数，第二路的 $z$ 为纯虚数，模均为 $1/\sqrt2$。两个立方项复系数之差的模为 $\lvert B\rvert/2$，所以在任意设置下，两路精确实读数的中点离各自读数均不超过 $\lvert B\rvert/2+3.322\times10^{-17}<1.10975192\times10^{-7}$。在这个对所有查询同时适用的逐项误差额度内，每次都报告该中点，两种解释便有同一份反馈记录。在单位球面上，两路弧长为 $\pi/2$ 与 $\pi$，以相同正速率行进时，独立计时仍可将它们区分。[四门推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296196149)
+两路各自拟合固定标架时，四个 Fejér 门的每次读数若容许 $1.10975192\times10^{-7}$ 的绝对误差，逐次共报中点便能产生相同的反馈记录。 [测量设置与推导](appendix-g-native-phase-readouts.md#ou-waist-separate-frame-four-gates)
 
 ### 共同物理标架中的相对输运 {#ou-body-waist-double-null-relative}
 
-`ARGUED` 在半径和轴量同时同报的分支，$x/g\to(\sqrt2-1)/24$，$z/g^2\to(2\sqrt2-1)/576$。两虚半径各为 $(\sqrt2/384)g^2+O(g^3)$，方向趋正交。在已登记的共同标架中，两 lift 的夹角为
-$$
-\delta=\arccos\langle q_1,q_3\rangle
-=\frac{\sqrt2 h}{16R}\frac{C_*q}{1-q}g^2+O(g^3)
-=\frac{g^2}{192}+O(g^3).
-$$
-相对闭环 $q_3\bar q_1$ 的标量部是 $\cos\delta$，在两条路线共享的任意标架下保持。它记录两输运之间的关系，而两个单闭环的共轭类在这里相同。
-
-共同标架已登记时，按上面的角增量作 $e_m\times$ 旋转，得到 $v_1/|v_1|\to-e_z$、$v_3/|v_3|\to e_a$。在 $e_a,e_z$ 坐标同取正号的 Hurwitz 半单位上，翻位前概率差为 $\sin\delta$ 阶。公共翻位率已校准且与 $1/2$ 分离，并取 $0<\rho\le1/4$，最优固定样本阶为 $\Theta(\gamma^8\log(1/\rho))$，下界涵盖任意自适应单位探针。端点轴平面的所有参照在此分支都严格同报。
+两条已登记提升的相对角为 $\delta=g^2/192+O(g^3)$。共同标架中的 Hurwitz 探针给出 $\sin\delta$ 阶的概率差，端点轴平面内的参照则仍同报。 [角度展开与探针样本阶](appendix-a-waist-design-corrections.md#ou-waist-double-null-fixed-frame-expansion)
 
 若实验可运行相对闭环，可用一个比特记录它与恒等输运的标量比较。两种情形的原始稀有失败率分别为零与 $\sin^2\delta=g^4/36864+O(g^5)$。公共独立翻位率 $b_\gamma$ 已校准时，记增益 $c_\gamma=1-2b_\gamma>0$。两观测失败率分别是 $b_\gamma$ 与 $b_\gamma+c_\gamma\sin^2\delta$。当 $0\le b_\gamma<1/2$ 时，$b_\gamma+c_\gamma\sin^2\delta=b_\gamma(1-2\sin^2\delta)+\sin^2\delta$ 与 $b_\gamma+\sin^2\delta$ 一致可比。用两失败率平方根之和作差商的分母，得到 Bernoulli 亲和度亏损为 $c_\gamma^2g^8/(b_\gamma+g^4)$ 阶。因此标量协议需要 $\Theta(c_\gamma^{-2}(\gamma^8+b_\gamma\gamma^{16})\log(1/\rho))$ 报告。若参考标架未知而翻位率同样已校准，虚方向独立的三个原生半单位恢复相对闭环的小虚部，需要 $\Theta(c_\gamma^{-2}\gamma^8\log(1/\rho))$ 报告。$b_\gamma=1/2$ 时，两种情况都只报告公平比特。 若在等长有理路线的三次点击中先保存准确总数，再以概率 $p$ 翻转末位副本，$p=1/4$ 使最小总变差减半。 [测量设置与区间计算](appendix-d-agreement-counts-and-height-reuse.md#ou-waist-count-and-noisy-last-bit)
