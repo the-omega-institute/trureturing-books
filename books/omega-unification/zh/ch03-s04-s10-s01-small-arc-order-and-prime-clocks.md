@@ -256,7 +256,7 @@ $$
 
 存在同一个整数 $K$，使每个 $k\ge K$、每个 $0\le\eta<1/2$ 都只有奇偶及其补码使误判率最小。接近零噪声时，各备选在干净数据上的误判率有统一下界。接近半噪声时写 $\lambda=1-2\eta$，按 $\lambda\sqrt k$ 趋于零、有限正数或无穷分类。三种情形中，只有奇偶及其补码使正序与倒序标记概率之差的平方积分最大。内部噪声率的指数间隙覆盖其余子列。[统一样本数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363489411)
 
-`OPEN` 明确给出一个可用的 $K$、确定最小的 $K$，以及完成 $13\le k<K$ 的全范围比较，仍是开放问题。
+`OPEN` 明确给出一个可用的 $K$、确定最小的 $K$，以及完成 $13\le k<K$ 的全范围比较，仍是开放问题。附录说明了[奇偶标签在 Blackwell 意义下的支配范围与局限](appendix-d-marked-native-words.md#ou-marked-ray-tag-priors)。
 
 ## 长程素数游走的终点还可以区分哪些步数？ {#ou-native-prime-walk-parity}
 
@@ -924,6 +924,15 @@ $$
 为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。记 $B_s(y)=\sum_{t=s}^k(-1)^{t-s}\binom{k-s}{t-s}y_t$、$L(y)=\sum_{s=0}^k\binom{k}{s}|B_s(y)|$。布尔格 Möbius 反演给出 $m(S)=\mathbb E[B_s(y)\mid C_s=S]$。先取绝对值再按秩求和，得 $\|m\|_1\le\mathbb E L(y)$。在每条固定链上，分别对 $y$ 的正部和负部取超过给定阈值的集合。每个集合是若干连续区间之并，每个区间各有一次进入和离开。按相邻阈值的增量加权后，区间系数绝对值之和恰为链上变差的一半，至多为 $D$。[Richard P. Stanley，《Enumerative Combinatorics》第一卷第二版，例 3.8.3，第 306 页](https://math.mit.edu/~rstan/ec/ec1.pdf)
 
 对层区间 $[a,b]$，将指标写成两道层阈值之差。$b<k$ 时，两道阈值在第 $k$ 层的末项相消。$b=k$ 时，剩下的一个末项的绝对值为 $c_k=1$。由二项式交错部分和，$L(1_{[a,b]})$ 的上界为 $c_{a-1}+c_b$。其中 $c_k=1$，$c_0,\ldots,c_{k-1}$ 是 $F_k(x)=((1+2x)^k-x^k)/(1+x)$ 的系数，展开可得 $c_i=\sum_{s\le i}\binom{k}{s}\binom{k-s-1}{i-s}$。这些系数单峰。$k=1,2,3$ 时依次为 $(1),(1,3),(1,5,7)$。在系数列外补零并取一阶差分 $d_i$，乘 $1+2x$ 后差分为 $d_i+2d_{i-1}$。在原来的符号转折以前两项均非负，以后均非正，至多一对异号，因而仍单峰。在 $F_k=(1+2x)F_{k-1}+x^{k-1}$ 中，$k\ge4$ 时修正后的末项 $2^k-1$ 仍小于倒数第二项 $(k-2)2^{k-1}+1$。末尾添上 $c_k=1$ 也保持单峰。因此不同位置的两项之和至多是最大的相邻和，而 $c_{r-1}+c_r=2^r\binom{k}{r}$。由此 $\|m\|_1\le M_kD$，得到所述下界。[完整推导与奇偶算例对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328060975)
+
+`MODEL / ARGUED` 在同一公共壳上允许素因子重复。写 $d=b\prod_i p_i^{x_i}$，其中 $0\le x_i\le m_i$，允许指数向量在整个盒上有任意联合分布。归一化读数仍消去尺度，守卫则能逐级检验同一素数的指数。每乘一次标量 $1/p_i^2$，就把该指数的通过下界提高一。若至少有一个指数可变，最佳单次记录距离满足
+
+$$
+D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M},\qquad
+M=\max_r [t^r]\prod_i\left(1+2\sum_{a=1}^{m_i}t^a\right).
+$$
+
+支撑不交的两总体可以达到 $2/M$。五个素数的指数上限都为 $2$ 或都为 $3$ 时，最大系数分别为 $720$ 和 $2800$，对应的距离为 $1/360$ 和 $1/1400$。沿从原点到完整盒顶点的极大链执行标量指令，取等构造的累计通过概率只在第 $r$ 步后有差异，此时到达最重秩层。因此概率质量只在第 $r$ 步与第 $r+1$ 步的首败记录之间转移。[指数下集证明与可复算的制备](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-power-proof)
 
 ## 反复复位同一向量，能多准确地区分所选素数个数的奇偶？ {#ou-hurwitz-reset-budget}
 

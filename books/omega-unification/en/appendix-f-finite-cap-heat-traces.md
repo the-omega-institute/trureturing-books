@@ -325,3 +325,16 @@ Since $(\mathrm D+a)(\mathrm D+b)K_{a,b}=(b-a)\delta_0$, the weight extended by 
 By the critical-line theorem [@thm-ou-ch03-imported-rh], the difference between the real parts of the two sharp sums at frequencies $\lambda,2\lambda$, each rotated back by the same right-closed height cutoff at its own frequency, uses $g(s)=\cos(\lambda s)-\cos(2\lambda s)$. This cancels the multiplicity of the atom at $s=0$ and weights earlier layers by the cosine difference. A single rotated real part uses $g(s)=\cos(\lambda s)$. Moving an atom from $T-\delta$ to $T+\delta$ changes the difference trace by at most $(b-a)\delta$, while the change in the single-frequency target tends to one. If the two exponential traces are retained separately, either trace reports a jump equal to the multiplicity of an entering atom.
 
 A taper also approximates the hard count. Take $g(s)=\min(s/r,1)$ with $0<r<T$. Its corner contributes $-F(T-r)/(r(b-a))$, and its exact gain is $\big(2/r+a+b+ab(T-r/2)\big)/(b-a)$. For $a=1,b=3,T=2,r=1$ the gain is $21/4$. Narrowing the taper leaves fewer layers with weights different from the hard count and increases the noise gain in proportion to $1/r$. The reconstruction uses a continuous difference trace and an independently calibrated common clock.
+
+## The short-time heat trace of a compact round shell
+
+<a id="mirror-compact-round-shell-heat-resolution"></a>
+
+**Does restricting paths to a compact three-sphere remove contributions at arbitrarily fine resolution?** `MODEL` Choose the unit round sphere $S^3$ and weight paths by scalar diffusion at Euclidean time $s>0$. The heat trace $H(s)=\operatorname{Tr}e^{-s\Delta}$ integrates the return kernel over the starting point, with the nonnegative Laplacian convention. Homogeneous harmonic polynomials of degree $\ell$ in four variables restrict to spherical eigenfunctions of eigenvalue $\ell(\ell+2)$ and dimension $\binom{\ell+3}{3}-\binom{\ell+1}{3}=(\ell+1)^2$. These spherical harmonics exhaust the scalar spectrum. [Sphere heat kernels and scalar spectra, Table 4](https://doi.org/10.1140/epjc/s10052-020-7784-2)
+
+`ARGUED` Set $n=\ell+1$. Then
+$$
+H(s)=e^s\sum_{n\ge1}n^2 e^{-sn^2},\qquad
+\lim_{s\downarrow0}s^{3/2}H(s)=\int_0^\infty x^2e^{-x^2}dx=\frac{\sqrt\pi}{4}.
+$$
+The series converges for each $s>0$. The limit follows from a Riemann sum of mesh $\sqrt s$. Keeping only fields with equal values at antipodes $u,-u$ selects even $\ell$, hence odd $n$, and halves the leading trace coefficient. The antipodal quotient $\mathbb{RP}^3$ also halves the original volume $2\pi^2$. Both spaces are homogeneous, so dividing the trace by volume gives the diagonal heat kernel. In both cases it is asymptotic to $(4\pi s)^{-3/2}$ as $s\downarrow0$. Finite volume thus permits arbitrarily small diffusion scales. Interpreting a finite sum over rational gates as a continuum path integral requires a choice of weights, refinements and sense of convergence.

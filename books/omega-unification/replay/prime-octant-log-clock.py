@@ -166,24 +166,29 @@ def integer_cuts(scale, length):
     return [floor_certified(end) for end in boundaries(scale, length)]
 
 
+def prime_power_atoms(lower, upper):
+    """Yield the prime powers and their von Mangoldt log weights on (lower, upper]."""
+    sieve = prime_table(upper)
+    p = sieve.find(b"\x01", 2)
+    while p != -1:
+        log_p = arb(p).log()
+        n = p
+        while n <= upper:
+            if n > lower:
+                yield n, log_p/n
+            n *= p
+        p = sieve.find(b"\x01", p+1)
+
+
 def weight_prefix(cuts):
     """Cumulative von Mangoldt log mass and support count on (cuts[0], cuts[-1]]."""
     assert all(a < b for a, b in zip(cuts, cuts[1:]))
-    upper = cuts[-1]
-    sieve = prime_table(upper)
     mass = [arb(0) for _ in cuts]
     count = [0] * len(cuts)
-    p = sieve.find(b"\x01", 2)
-    while p != -1:
-        weight = arb(p).log()
-        n = p
-        while n <= upper:
-            if n > cuts[0]:
-                cell = bisect_left(cuts, n)
-                mass[cell] += weight/n
-                count[cell] += 1
-            n *= p
-        p = sieve.find(b"\x01", p+1)
+    for n, weight in prime_power_atoms(cuts[0], cuts[-1]):
+        cell = bisect_left(cuts, n)
+        mass[cell] += weight
+        count[cell] += 1
     for i in range(1, len(cuts)):
         mass[i] += mass[i-1]
         count[i] += count[i-1]
@@ -1291,7 +1296,134 @@ def verify_axis_drift(p_two, p_lower):
     print("Two-call mean only, prime-weighted residue gap at this limit:", (p_two/9).str(16))
 
 
-def verify_path_handedness(p_two, p_lower):
+def verify_heaviest_split(weights, order):
+    """Certify the closest 24/24 partition, with complementary splits identified."""
+    from itertools import combinations
+
+    heavy = order[-48:]
+    chosen = {8, 10, 13, 24, 25, 32, 37, 45, 46, 48, 62, 65,
+              70, 75, 76, 97, 102, 103, 121, 139, 163, 229, 239, 401}
+    assert len(chosen) == 24 and heavy[0] in chosen and chosen <= set(heavy)
+    mass = sum((weights[i] for i in heavy), arb(0))
+    chosen_mass = sum((weights[i] for i in chosen), arb(0))
+    optimum = min(chosen_mass, mass-chosen_mass)
+    # Omitting even the lightest member of the top 48 makes the best
+    # possible half-total smaller than this witness.
+    assert (mass-weights[heavy[0]]+weights[order[-49]])/2 < optimum
+
+    scale = 10**24
+    q = [floor_certified(weights[i]*scale+arb(1)/2) for i in heavy]
+    total = sum(q)
+    witness_gap = abs(2*sum(v for i, v in zip(heavy, q) if i in chosen)-total)
+    # Rounding 48 masses to nearest integers changes a signed difference
+    # by at most 24. Any competing partition must be within this band.
+    radius = witness_gap+48
+    def partial_sums(values):
+        return [[sum(xs) for xs in combinations(values, n)] for n in range(len(values)+1)]
+
+    first, second, third, fourth = map(partial_sums, (q[1:12], q[12:24], q[24:36], q[36:]))
+    def pairs(left, right, n):
+        for i, xs in enumerate(left):
+            if 0 <= n-i < len(right):
+                yield xs, right[n-i]
+
+    near = 0
+    for k in range(24):
+        # Fix the first heavy cell on the chosen side to remove complements.
+        # Materialize only right sums with the required cardinality.
+        right_sums = sorted(u+v for xs, ys in pairs(third, fourth, 23-k)
+                            for u in xs for v in ys)
+        for xs, ys in pairs(first, second, k):
+            for u in xs:
+                for v in ys:
+                    center = total-2*(q[0]+u+v)
+                    first_index = bisect_left(right_sums, (center-radius+1)//2)
+                    last_index = bisect_right(right_sums, (center+radius)//2, lo=first_index)
+                    near += last_index-first_index
+        del right_sums
+    assert near == 1
+    assert arb("0.05876211649097872719") < optimum < arb("0.05876211649097872720")
+    print("Maximum over arbitrary address assignments:", optimum.str(23))
+
+
+def verify_seam_extrema(ambiguous, groups, weights):
+    """Move the seam of the fixed sample, including boundary atoms on the right."""
+    sides = [set(ambiguous[0]), set(ambiguous[4])]
+    def sums_at(c):
+        return [sum((weights[(j+c) % 512] for j in side), arb(0)) for side in sides]
+
+    symmetries = []
+    for direction in (1, -1):
+        for c in range(512):
+            image = [{(direction*j+c) % 512 for j in side} for side in sides]
+            if image == sides or image == sides[::-1]:
+                symmetries.append((direction, c))
+    assert symmetries == [(1, 0), (1, 256), (-1, 4), (-1, 260)]
+    readings = {j: (gram, endpoint) for gram, fiber in groups.items()
+                for endpoint, indices in fiber.items() for j in indices}
+    expected = [(512, 512), (512, 464), (128, 224), (128, 176)]
+    for (direction, c), counts in zip(symmetries, expected):
+        pairs = [(row, readings[(direction*j+c) % 512]) for j,row in readings.items()]
+        same_gram = sum(first[0] == second[0] for first, second in pairs)
+        same_endpoint = sum(first[1] == second[1] for first, second in pairs)
+        assert (same_gram, same_endpoint) == counts
+    assert all(row[0] == readings[(j+64) % 512][0] for j,row in readings.items())
+    assert readings[18][0] == readings[82][0] == readings[146][0]
+    assert [readings[j][1] for j in (18, 82, 146)] == [0, 4, 4]
+    integer_risks = [min(sums_at(c)) for c in range(256)]
+    assert all(integer_risks[236] < z for i,z in enumerate(integer_risks) if i != 236)
+    assert all(integer_risks[110] > z for i,z in enumerate(integer_risks) if i != 110)
+    print("Integer seam extremes:", integer_risks[236].str(17), integer_risks[110].str(17))
+
+    # For fractional shift f, a seed at j+r changes address at f=r.
+    # Integer masses make the running updates exact up to one common,
+    # explicitly enclosed rounding error for the final normalized readings.
+    scale = 10**24
+    events = []
+    bins = [0]*512
+    total = arb(0)
+    end = floor_certified(5000*period.exp())
+    for n, weight in prime_power_atoms(5000, end):
+        position = 512*(arb(n)/5000).log()/period
+        cell = floor_certified(position)
+        phase = position-cell
+        assert phase > 0
+        rounded = floor_certified(weight*scale+arb(1)/2)
+        events.append((phase, cell, rounded))
+        bins[cell] += rounded
+        total += weight
+    events.sort(key=lambda event: float(event[0]))
+    assert all(x[0] < y[0] for x, y in zip(events, events[1:]))
+    # Rotation by 256 exchanges the two classes. Only half of the integer
+    # offsets can give distinct risks, also during a fractional rotation.
+    a, b = [[sum(bins[(j+c) % 512] for j in side) for c in range(256)] for side in sides]
+    low = min(min(a), min(b))
+    high = max(min(x,y) for x,y in zip(a,b))
+    changes = []
+    for cell in range(512):
+        effects = []
+        for c in range(256):
+            j = (cell-c) % 512
+            diff = [int((j-1) % 512 in side)-int(j in side) for side in sides]
+            if any(diff):
+                effects.append((c, *diff))
+        changes.append(effects)
+    for _, cell, rounded in events:
+        for c, da, db in changes[cell]:
+            a[c] += da*rounded
+            b[c] += db*rounded
+            risk = min(a[c], b[c])
+            low = min(low, risk)
+            high = max(high, risk)
+    def enclosure(value):
+        return arb(value, arb(len(events))/2)/(scale*total)
+    lower, upper = enclosure(low), enclosure(high)
+    assert arb("0.04171824001907742230") < lower < arb("0.04171824001907742232")
+    assert arb("0.04933971290795733212") < upper < arb("0.04933971290795733215")
+    print("Continuous seam extrema:", lower.str(19), upper.str(19))
+
+
+def verify_path_handedness(p_two, p_lower, address_order):
     """Compare a native word with its mirror using exact doubled quaternions."""
     from collections import Counter, deque
     from math import gcd
@@ -1344,24 +1476,28 @@ def verify_path_handedness(p_two, p_lower):
 
     # The same graph tracks forward and reverse projective products of a
     # Markov word. Equal indegrees certify stationarity of the uniform law.
-    start = (u, identity, identity)
-    distance = {start: 0}
-    indegrees = Counter()
-    todo = deque([start])
-    period = 0
-    while todo:
-        state = todo.popleft()
-        depth = distance[state]+1
-        for q in next_letters(state[0], 1):
-            target = step(state, q)
-            indegrees[target] += 1
-            if target not in distance:
-                distance[target] = depth
-                todo.append(target)
-            period = gcd(period, depth-distance[target])
+    def reachable_graph(start, allowed):
+        distance = {start: 0}
+        indegrees = Counter()
+        todo = deque([start])
+        graph_period = 0
+        while todo:
+            state = todo.popleft()
+            depth = distance[state]+1
+            for q in allowed(state[0]):
+                target = step(state, q)
+                indegrees[target] += 1
+                if target not in distance:
+                    distance[target] = depth
+                    todo.append(target)
+                graph_period = gcd(graph_period, depth-distance[target])
+        return distance, indegrees, graph_period
+
+    distance, indegrees, graph_period = reachable_graph(
+        (u, identity, identity), lambda last: next_letters(last, 1))
     assert len(distance) == 384 and set(indegrees.values()) == {4}
     assert all((q, q, q) in distance for q in letters)
-    assert period == 1
+    assert graph_period == 1
     differing = [s for s in distance if mismatch(s)]
     assert len(differing) == 48
     assert all({f[0]**2, r[0]**2} == {0, 4} for _, f, r in differing)
@@ -1370,8 +1506,146 @@ def verify_path_handedness(p_two, p_lower):
     print("Native walk stationary forward/reverse mismatch:", Fraction(len(differing), len(distance)))
     print("Prime-weighted stationary mean absolute error from the Gram record:", (p_two/16).str(16))
 
+    # A signed cube isometry fixes the stationary fiber size. Each of the
+    # four possible preceding letters has exactly one predecessor per state.
+    assert set(Counter(state[0] for state in distance).values()) == {48}
+    assert set(Counter(state[0] for state in differing).values()) == {6}
+    predecessor_axes = {state: set() for state in distance}
+    for state in distance:
+        for target_axis in next_letters(state[0], 1):
+            predecessor_axes[step(state, target_axis)].add(state[0])
+    assert all(len(axes) == 4 for axes in predecessor_axes.values())
 
-def verify_hidden_reset():
+    # Compare missing steps starting at +++. With no holds all eight
+    # vertices remain reachable, but no reversed endpoint pair disagrees.
+    def flips_only(last):
+        return [q for q in next_letters(last, 1) if q != last]
+
+    # Adjacent letters multiply to a coordinate half-turn. In each pair
+    # (first, second), reversing the order cycles its axis by the parity
+    # of the first sign triple. All paired starts in a flip-only word have
+    # the same parity, so reversal acts by one automorphism of the Klein four.
+    for first in letters:
+        parity = first[1]*first[2]*first[3]
+        for second in flips_only(first):
+            forward = multiply(second, first)
+            reverse = multiply(first, second)
+            assert forward[0] == reverse[0] == 0
+            axis = forward[1:].index(2)
+            assert reverse[1:].index(2) == (axis+parity) % 3
+
+    def face_with_holds(last):
+        return [q for q in next_letters(last, 1) if q[3] == last[3]]
+
+    for allowed, vertices, states, cycle, count in (
+        (flips_only, 8, 32, 2, 0), (face_with_holds, 4, 192, 1, 24),
+    ):
+        rows, inc, graph_cycle = reachable_graph((u, u, u), allowed)
+        assert len({s[0] for s in rows}) == vertices and len(rows) == states
+        assert set(inc) == set(rows) and set(inc.values()) == {3}
+        observed = sum(mismatch(s) for s in rows)
+        assert graph_cycle == cycle and observed == count
+        print(allowed.__name__, "vertices, product states, mismatches:",
+              len({s[0] for s in rows}), len(rows), observed)
+
+    # Appending a whole block of three identical letters preserves both
+    # projective products, including at every boundary of a Fibonacci tail.
+    assert all(multiply(multiply(q, q), q) == identity for q in letters)
+
+    # Decode each of 512 equal log-phase cells into one of the four-letter
+    # words. The seed is hidden from the observer who sees only the Gram data.
+    from collections import defaultdict
+    from itertools import combinations
+    starts = [(1, *signs) for signs in product((1, -1), repeat=3)]
+    groups = defaultdict(lambda: defaultdict(list))
+    for index in range(512):
+        start_index, moves = divmod(index, 64)
+        letters_used = [starts[start_index]]
+        state = (letters_used[0], letters_used[0], letters_used[0])
+        digits = (moves//16, moves//4 % 4, moves % 4)
+        for coordinate in digits:
+            q = list(letters_used[-1])
+            if coordinate:
+                q[coordinate] *= -1
+            letters_used.append(tuple(q))
+            state = step(state, tuple(q))
+        key = tuple(sum(x*y for x, y in zip(v, w))
+                    for v, w in combinations(letters_used, 2))
+        groups[key][state[1][0]**2].append(index)
+        i, j, k = digits
+        assert mismatch(state) == (j == 0 and i != 0 and k != 0 and i != k)
+    assert len(groups) == 15
+    ambiguous, = [fiber for fiber in groups.values() if len(fiber) > 1]
+    assert set(ambiguous) == {0, 4} and all(len(side) == 24 for side in ambiguous.values())
+
+    cuts = [floor_certified(5000*(period*j/512).exp()) for j in range(513)]
+    prefix = weight_prefix(cuts)
+    total, sample_size = prefix[cuts[-1]]
+    assert sample_size == 39578
+    weights, counts = [], []
+    for outcome in (0, 4):
+        indices = ambiguous[outcome]
+        weights.append(sum((prefix[cuts[j+1]][0]-prefix[cuts[j]][0] for j in indices), arb(0))/total)
+        counts.append(sum(prefix[cuts[j+1]][1]-prefix[cuts[j]][1] for j in indices))
+    assert counts == [1858, 1912]
+    assert arb("0.04536428862434") < weights[0] < arb("0.04536428862435")
+    assert arb("0.04633008797141") < weights[1] < arb("0.04633008797142")
+    print("Four-letter prime address, ambiguous counts and masses (zero, one):",
+          counts, *(v.str(16) for v in weights))
+
+    # Partial summation for the von Mangoldt mass. Each eta bounds
+    # |psi(v)-v|/v at the corresponding cut for every scale X >= 10^12.
+    scale = arb(10**12)
+    width = period/512
+    def allowance(j, k):
+        a, b = scale*(j*width).exp(), scale*(k*width).exp()
+        la, lb = a.log(), b.log()
+        # Endpoint discrepancies plus the exact integral of log²(v)/v^(3/2).
+        return constant*((3*la**2+8*la+16)/a.sqrt() - (lb**2+8*lb+16)/b.sqrt())
+
+    side_errors = [sum((allowance(j, j+1) for j in ambiguous[outcome]), arb(0))
+                   for outcome in (0, 4)]
+    runs = []
+    for j in sorted(ambiguous[0]+ambiguous[4]):
+        if runs and runs[-1][1] == j:
+            runs[-1][1] = j+1
+        else:
+            runs.append([j, j+1])
+    assert Counter(k-j for j, k in runs) == {1: 16, 2: 16}
+    joint_error = sum((allowance(j, k) for j, k in runs), arb(0))
+    center = 24*width
+    total_error = allowance(0, 512)
+    lower = (center-max(side_errors))/(period+total_error)
+    # The smaller mass is bounded above by half the joint mass.
+    upper = (center+min(*side_errors, joint_error/2))/(period-total_error)
+    assert arb("0.04380423660") < lower < upper < arb("0.04893515429")
+    print("All-scale frozen-RH enclosure for the hidden prime-address error:",
+          lower.str(16), upper.str(16))
+
+
+    if address_order:
+        cell_mass = [(prefix[b][0]-prefix[a][0])/total for a,b in zip(cuts, cuts[1:])]
+        by_mass = sorted(range(512), key=lambda j: float(cell_mass[j]))
+        assert all(cell_mass[i] < cell_mass[j] for i,j in zip(by_mass, by_mass[1:]))
+        least = sum((cell_mass[i] for i in by_mass[:24]), arb(0))
+        assert arb("0.03321511765372010549") < least < arb("0.03321511765372010550")
+        print("Minimum over arbitrary address assignments:", least.str(23))
+        verify_heaviest_split(cell_mass, by_mass)
+        verify_seam_extrema(ambiguous, groups, cell_mass)
+
+        # Under any relabeling and seam shift a union of k cells has at most
+        # k+1 components on this fixed turn, with total log width k*width.
+        eta = constant*scale.log()**2/scale.sqrt()
+        def shifted_error(k):
+            return (2*(k+1)+k*width)*eta
+        uniform_lower = (center-shifted_error(24))/(period+total_error)
+        uniform_upper = (center+shifted_error(48)/2)/(period-total_error)
+        assert arb("0.03951158269") < uniform_lower < uniform_upper < arb("0.05409882838")
+        print("All seams and assignments, frozen-RH enclosure:",
+              uniform_lower.str(16), uniform_upper.str(16))
+
+
+def verify_hidden_reset(address_order=False):
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
 
@@ -1460,7 +1734,1349 @@ def verify_hidden_reset():
     verify_spectral_residue(p_two, both_lower)
     verify_coherent_queries(p_two, both_lower)
     verify_axis_drift(p_two, both_lower)
-    verify_path_handedness(p_two, both_lower)
+    verify_path_handedness(p_two, both_lower, address_order)
+
+
+def verify_axis_coupling(signs, mass, active, signed_error):
+    """Certify the two-slot endpoint readout for independent, symmetric and ordered axes."""
+    # Directed source masses in the order +x,-x,+y,-y,+z,-z.
+    p = [sum(mass[4*i+k+1] for i,s in enumerate(signs) if s[k] == direction)
+         for k in range(3) for direction in (1,-1)]
+    h = [p[2*k].max(p[2*k+1]) for k in range(3)]
+    off_axis = [(p[2*k]-p[2*k+1])*(1-(p[2*k]+p[2*k+1])/active) for k in range(3)]
+    independent = sum(v*v for v in off_axis).sqrt()
+    assert all(x < sum(h)-x for x in h)
+    reversible = sum(v*v for v in h).sqrt()
+    assert arb("0.00161765782105970") < independent < arb("0.00161765782105971")
+    assert arb("0.21768578852483") < reversible < arb("0.21768578852484")
+    print("Independent active redraw and best exchangeable endpoints:",
+          independent.str(17), reversible.str(17))
+    print("Spin witness for ordered cycles on actual prime-power addresses:", (2*active/3).str(17))
+    # A circulation of constant mass per edge in each three-cycle retains
+    # both finite marginals. Put each vertex's leftover mass on its own loop.
+    circulation = 2*(p[0].min(p[2]).min(p[5])+p[1].min(p[4]).min(p[3]))
+    print("Two three-cycles with both finite marginals fixed:", circulation.str(17))
+    variation = sum(abs(v-active/6) for v in p)/2
+    directed_upper = 2*active/3+4*variation
+    assert circulation > arb("0.49354016") and directed_upper < arb("0.51413500")
+    print("Marginal perturbation upper bound:", directed_upper.str(17))
+
+    # Each signed class has four of the 32 equal log cells. Use the
+    # centered indicator, so the discrepancy already includes normalization.
+    radii = []
+    for k in range(3):
+        for direction in (1,-1):
+            centered = [7 if move==k and s[k]==direction else -1
+                        for s in signs for move in (-1,0,1,2)]
+            radii.append(signed_error(centered)/8)
+    radius = max(radii, key=float)
+    assert all(r < arb(1)/24 for r in radii)
+    reversible_radius = arb(3).sqrt()*radius
+    assert arb(3).sqrt()*radius < arb("0.00150047423")
+    print("Frozen-RH radius around sqrt(3)/8:", reversible_radius.str(16))
+    activity_radius = signed_error([-3,1,1,1]*8)/4
+    redraw_terms = []
+    for k in range(3):
+        imbalance = signed_error([s[k] if j==k else 0 for s in signs for j in (-1,0,1,2)])
+        axis_radius = signed_error([3 if j==k else -1 for s in signs for j in (-1,0,1,2)])/4
+        redraw_terms.append(imbalance*(1-(arb(1)/4-axis_radius)/(arb(3)/4+activity_radius)))
+    redraw_upper = sum(v*v for v in redraw_terms).sqrt()
+    assert redraw_upper < arb("0.001232712111")
+    print("Frozen-RH upper bound for independent redraw:", redraw_upper.str(16))
+
+
+    verify_uniform_axis_bound()
+
+
+def verify_uniform_axis_bound(free_second=False):
+    from itertools import permutations
+    from flint import fmpz_mat
+
+    # For coordinate e, a signed quarter-turn on the Bloch sphere is
+    # P_e ± C_e, with P_e the axis projection and C_e the cross product.
+    identity = fmpz_mat([[1,0,0],[0,1,0],[0,0,1]])
+    projectors, crosses = [], []
+    for k in range(3):
+        for direction in (1,-1):
+            proj, cross = 0*identity, 0*identity
+            proj[k,k] = 1
+            cross[(k+1)%3,(k+2)%3] = -direction
+            cross[(k+2)%3,(k+1)%3] = direction
+            projectors.append(proj)
+            crosses.append(cross)
+    blocks = [[projectors[j]*crosses[i]+crosses[j]*projectors[i]
+               for j in range(6)] for i in range(6)]
+    def endpoint(mapping):
+        return sum((blocks[i][j] for i,j in enumerate(mapping)), 0*identity)
+    # Uniform directed marginals give a doubly stochastic coupling after
+    # scaling by 6/A. The convex endpoint norm is bounded on permutations.
+    tested = 0
+    maps = product(range(6), repeat=6) if free_second else permutations(range(6))
+    for mapping in maps:
+        matrix = endpoint(mapping)
+        gram = matrix.transpose()*matrix
+        # Positive semidefiniteness of 16 I - gram certifies sigma_max <= 4.
+        cap = 16*identity-gram
+        assert all(cap[k,k] >= 0 for k in range(3))
+        assert all(cap[i,i]*cap[j,j] >= cap[i,j]**2 for i,j in ((0,1),(1,2),(2,0)))
+        assert cap.det() >= 0
+        if sum(gram[k,k] for k in range(3)) > 21:
+            # The remaining spectrum is 16,4,4. At trace <= 21, Cauchy
+            # bounds the sum of the three singular values by sqrt(63).
+            assert gram.charpoly().coeffs() == [-256,144,-24,1]
+        tested += 1
+    mapping = (2,4,5,1,3,0)
+    n = fmpz_mat([[1],[1],[-1]])
+    assert all((n.transpose()*blocks[i][j]*n)[0,0] == 2 for i,j in enumerate(mapping))
+    assert tested == (46656 if free_second else 720) and endpoint(mapping)*n == 4*n
+    bell = endpoint((0,2,4,3,1,5))
+    assert bell.transpose()*bell == 4*identity
+    if free_second:
+        print("All 46656 second-direction rules attain at most 2A/3 with a uniform first direction.")
+    print("Uniform directed coupling maximum 2A/3; Bell witness A/2 versus spin A/3.")
+
+
+def root_reference_phase():
+    lower = arb("0.73908513321516064165")
+    upper = arb("0.73908513321516064166")
+    assert lower.cos() > lower and upper.cos() < upper
+    return lower.union(upper)
+
+
+def verify_berry_attention():
+    """Enclose the two-arm orientation contrast with a calibrated cosine fixed point."""
+    theta = root_reference_phase()
+    pole_factor = ((1-theta**2)/2).sqrt()
+    for height, floor in ((1, "0.28578938"), (14, "0.47510209")):
+        coherence_floor = 1-arb(1)/(2*(arb(height)**2+arb(1)/4))
+        assert coherence_floor*pole_factor > arb(floor)
+        print("Height cutoff", height, "pole contrast lower envelope:",
+              (coherence_floor*pole_factor).str(17))
+    print("Pole contrast upper envelope:", pole_factor.str(17))
+    for p, q in ((0, 1), (1, 2), (1, 1), (2, 1), (1, 0)):
+        norm = arb(2*q*q + p*p).sqrt()
+        tan_phase = p/(norm+2*q)
+        sin_phase = tan_phase/(1+tan_phase**2).sqrt()
+        assert sin_phase >= 0 and sin_phase <= 1
+        print("Pivot", (q,q,p), "floor share", Fraction(2*q*q, 2*q*q+p*p),
+              "calibrated phase factor", (theta.sin()*sin_phase).str(15))
+
+
+    for depth in (1, 2, 16, 128):
+        m = 3*depth
+        radius = arb(m*m+1).sqrt()
+        phase_tangent = 1/(radius+m)**2
+        assert (phase_tangent-(radius-m)**2).contains(0)
+        assert 1/(4*arb(m*m+1)) < phase_tangent < 1/(4*arb(m*m))
+    print("Three primitive corner steps per frame; 36 h² tan(phi) tends to one.")
+    total, mystic = 1, 0
+    for _ in range(32):
+        assert mystic*mystic-8*mystic*total+total*total == 1
+        next_total = 8*total-mystic
+        assert total*total-mystic*next_total == 1
+        total, mystic = next_total, total
+    odd = Fraction(7, 64)/(1-Fraction(1, 64))
+    assert odd == Fraction(1, 9) and 1-2*odd == Fraction(7, 9)
+    print("Spectre signed routing factor", (2*arb(15).sqrt()-7).str(17),
+          "and cubic Haar parity factor", 1-2*odd)
+
+
+def repeated_frame_tangents(frames):
+    power = 64**frames
+    central = 3*arb(3*power).sqrt()/((4*power-1)*arb(power+2).sqrt())
+    corner = 1/(arb(9*frames**2+1).sqrt()+3*frames)**2
+    return corner, central
+
+
+def verify_coherent_addresses():
+    """Certify a two-path phase comparator with prime-weighted arm intensities."""
+    width = period/64
+    scale = arb(10)**12
+    remainder = constant*scale.log()**2/scale.sqrt()
+    error = (2+width)*remainder
+    visibility = (1-(error/width)**2).sqrt()
+    acceptance = 2*(width-error)/(period+(2+period)*remainder)
+    assert visibility > arb("0.99981") and acceptance > arb("0.03061")
+    print("RH lower bounds on arm visibility and accepted mass:",
+          visibility.str(14), acceptance.str(14))
+
+    cuts = [floor_certified(5000*(j*width).exp()) for j in (0, 1, 63, 64)]
+    prefix = weight_prefix(cuts)
+    first, last = prefix[cuts[1]][0], prefix[cuts[3]][0]-prefix[cuts[2]][0]
+    assert prefix[cuts[1]][1] == 41 and prefix[cuts[3]][1]-prefix[cuts[2]][1] == 2547
+    print("First and last cells at scale 5000: visibility and acceptance",
+          (2*(first*last).sqrt()/(first+last)).str(14),
+          ((first+last)/prefix[cuts[-1]][0]).str(14))
+
+    gain = root_reference_phase().sin()
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    threshold = arb(43)/10000
+    for frames in (1, 2, 3, 9, 10):
+        corner, central = repeated_frame_tangents(frames)
+        separation = (corner-central)/((1+corner**2)*(1+central**2)).sqrt()
+        upper = gain*abs(separation)
+        lower = visibility*coherence*upper
+        if frames == 2:
+            assert lower > threshold
+        else:
+            assert upper < threshold
+        print("Frame", frames, "conditional contrast in", lower.union(upper).str(14))
+    corner, central = repeated_frame_tangents(3)
+    # Both positive phases decrease thereafter. Their separation stays below
+    # the larger of the two third-frame phases, regardless of their ordering.
+    assert gain*max(corner, central) < threshold
+
+
+def majority_error(n, margin):
+    """Enclose a binomial left tail by a positive sum and a geometric remainder."""
+    assert n % 2 == 1 and 0 < margin < 1
+    p = (1+margin)/2
+    q = 1-p
+    k = n//2
+    log_term = (arb(n+1).lgamma()-arb(k+1).lgamma()-arb(n-k+1).lgamma()
+                +k*p.log()+(n-k)*q.log())
+    term = log_term.exp()
+    total = term
+    while k:
+        ratio = arb(k)*q/((n-k+1)*p)
+        remainder = term*ratio/(1-ratio)
+        if remainder < arb("1e-16"):
+            return total.union(total+remainder)
+        term *= ratio
+        total += term
+        k -= 1
+    return total
+
+def verify_eraser_shots():
+    """Bound orientation errors for counting detections and for coherent echo pairs."""
+    margin = arb(21941)/5000000
+    threshold = arb(1)/20
+    count = 140501
+    previous = majority_error(count-2, margin)
+    current = majority_error(count, margin)
+    assert previous > threshold and current < threshold
+    rate = arb(3061)/100000
+    proposals = 4700000
+    mean = proposals*rate
+    shortage = (-(mean-count)**2/(2*mean)).exp()
+    assert mean > count and current+shortage < threshold
+    print("Majority errors at", count-2, "and", count, previous.str(17), current.str(17))
+    print("Expected proposals at the admission floor:", (count/rate).str(17),
+          "shortage bound at", proposals, shortage.str(12))
+
+    corner, central = repeated_frame_tangents(2)
+    delta = corner.atan()-central.atan()
+    reference = root_reference_phase().sin()
+    visibility = arb("0.99981")
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    assert visibility*coherence*reference*delta.sin() > margin
+    echoes = floor_certified(arb.pi()/(4*delta)+arb(1)/2)
+    assert echoes == 120
+    for name, gain, trials in (("Same zero within each pair", arb(1), 5),
+                               ("Independent zero on every traversal", coherence**(2*echoes), 19)):
+        contrast = visibility*gain*reference*(2*echoes*delta).sin()
+        risk = majority_error(trials, contrast)
+        assert risk < threshold
+        print(name, echoes, "echoes per trial,",
+              trials, "trials, error envelope", risk.str(14))
+
+
+def verify_spectral_cost():
+    """Price independent parity votes at fixed depth using upper spectral moments."""
+    gain_floor = arb("0.99981") * root_reference_phase().sin()
+    for depth in (4, 16, 64, 256):
+        corner, central = repeated_frame_tangents(depth)
+        delta = corner.atan() - central.atan()
+        assert 0 < delta < arb(1)/8
+        low = 1/(arb(14)**2 + arb(1)/4)
+        high = 1/(arb(10*depth)**2 + arb(1)/4)
+        low_weight = arb(1)/(depth**2)
+        mixed = low_weight*low + (1-low_weight)*high
+        samples = [("shared", arb(0)), ("height-14 floor", low),
+                   ("two height floors", mixed)]
+        if depth == 64:
+            assert 8**4 == depth**2
+            total, mystics = 1, 0
+            for _ in range(2):
+                total, mystics = 8*total-mystics, total
+            assert total == 63 and total**2-8*mystics*total+mystics**2 == 1
+            double_hit = arb(1)/total**2
+            samples.append(("Spectre level 2", double_hit*low+(1-double_hit)*high))
+        for sample, moment in samples:
+            damping = -2*(1-moment/2).log()
+            pairs = floor_certified(1/(4*(delta+damping)))
+            assert pairs >= 1 and 0 < 2*pairs*delta < arb.pi()/2
+            margin = gain_floor*(-pairs*damping).exp()*(2*pairs*delta).sin()
+            trials = floor_certified(2*arb(20).log()/margin**2) + 1
+            if trials % 2 == 0:
+                trials += 1
+            assert (-trials*margin**2/2).exp() < arb(1)/20
+            print("Depth", depth, sample, "pairs per vote", pairs, "votes", trials,
+                  "total traversals", 2*pairs*trials)
+
+
+def verify_heralded_loss():
+    """Price the two-arm readout when a herald terminates a preparation early."""
+    depth = 64
+    corner, central = repeated_frame_tangents(depth)
+    delta = corner.atan() - central.atan()
+    reference = arb("0.99981") * root_reference_phase().sin()
+    first_pass = (arb(1) + arb("0.99"))/2
+    for name, eta_a, eta_b in (("asymmetric", arb(1), arb("0.99")),
+                               ("balanced", first_pass, first_pass)):
+        assert ((eta_a+eta_b)/2 - first_pass).contains(0)
+        pair_survival = eta_a*eta_b
+        loss = -pair_survival.log()/2
+        pairs = floor_certified(1/(4*(delta+loss)))
+        survival = pair_survival**pairs
+        assert 0 < 2*pairs*delta < arb.pi()/2
+        parity_margin = reference*(2*pairs*delta).sin()
+        mean_vote = survival*parity_margin
+        trials = floor_certified(2*arb(20).log()/mean_vote**2) + 1
+        if trials % 2 == 0:
+            trials += 1
+        assert (-trials*mean_vote**2/2).exp() < arb(1)/20
+        mean_attempts = (1+first_pass)*(1-survival)/(1-pair_survival)
+        assert 0 < mean_attempts < 2*pairs
+        print("Heralded", name, "depth", depth, "pairs", pairs, "trials", trials,
+              "attempt cap", 2*pairs*trials, "expected attempts per preparation",
+              mean_attempts.str(14))
+
+        # Price premature losses separately from a wrong surviving vote.
+        # For a zero vote on loss, this is the minimum one-trial exponential moment.
+        factor = 1-survival+survival*(1-parity_margin**2).sqrt()
+        stop_trials = floor_certified(arb(25).log()/(-factor.log()))+1
+        assert factor**stop_trials < arb(1)/25
+        length_range = 2*pairs-1
+        slack = length_range*(arb(stop_trials)*arb(100).log()/2).sqrt()
+        cap = floor_certified(stop_trials*mean_attempts+slack)+1
+        excess = cap-stop_trials*mean_attempts
+        assert (-2*excess**2/(stop_trials*length_range**2)).exp() < arb(1)/100
+        assert cap < 2*pairs*trials
+        print("Capped at actual attempts:", cap, "for up to", stop_trials,
+              "preparations, sign risk < 0.04, overrun risk < 0.01")
+
+
+def verify_loss_timing():
+    """Find the smallest hard caps for timing-only decisions at one percent loss."""
+    target = Fraction(1, 20)
+    perfect = 1
+    while Fraction(99, 100)**perfect/2 > target:
+        perfect += 1
+    assert Fraction(99, 100)**(perfect-1)/2 > target
+    print("Perfect mark: minimum attempted passes", perfect)
+
+    # On the positive orientation the corrected score increment is +1, -1 or 0
+    # with probabilities 3/400, 1/400 and 396/400. The tie receives half credit.
+    # returns stores 400**n times P(score=0); error stores 2*400**n times risk.
+    returns_previous, returns = 0, 1
+    denominator, error = 2, 1
+    n = 0
+    while 20*error > denominator:
+        last_risk = Fraction(error, denominator)
+        error = 400*error - 2*returns
+        denominator *= 400
+        numerator = (2*n+1)*396*returns - n*(396**2-12)*returns_previous
+        next_returns, remainder = divmod(numerator, n+1)
+        assert remainder == 0
+        returns_previous, returns = returns, next_returns
+        n += 1
+    assert last_risk > target >= Fraction(error, denominator)
+    print("Three-quarter accurate mark: minimum attempted passes", n,
+          "previous and current risks", float(last_risk), float(Fraction(error, denominator)))
+
+    # Largest single-copy timing bias with orientation supplied only by the phase.
+    corner, central = repeated_frame_tangents(64)
+    trace_distance = (corner.atan()-central.atan()).sin()
+    overlap = (1-trace_distance**2).sqrt()
+    gap = trace_distance**2/(1+overlap)
+    mark_rate = arb(1)/100
+    gap_per_mark = gap/mark_rate
+    assert 0 < gap_per_mark < 1
+    filtered_bias = (gap_per_mark*(2-gap_per_mark)).sqrt()
+    efficiency_at_half_bias = gap/(1-(arb(3)/4).sqrt())
+    assert trace_distance < arb("0.000006782") and filtered_bias < arb("0.000067816")
+    assert arb("1.71636e-10") < efficiency_at_half_bias < arb("1.71638e-10")
+    print("Depth 64 pure-state limits, scalar survival and unrestricted filter:",
+          trace_distance.str(16), filtered_bias.str(16))
+    print("Largest half-bias mark probability:", efficiency_at_half_bias.str(16))
+
+
+
+def verify_one_bit_exit_record(weights, biases, calibration):
+    """Enclose the best worst-prior excess error using one prior-independent bit."""
+    ordered = sorted(zip(biases, range(1, len(weights)+1), weights),
+                     key=lambda row: float(row[0]))
+    assert all(a[0] < b[0] for a, b in zip(ordered, ordered[1:]))
+    total_bias = sum(bias*weight for bias, _, weight in ordered)
+    prefix_mass = arb(0)
+    prefix_bias = arb(0)
+
+    def tails(fraction):
+        mass = prefix_mass + fraction*weight
+        moment = prefix_bias + fraction*weight*bias
+        low = moment/mass
+        high = (total_bias-moment)/(1-mass)
+        left = sum(w*(low-b).max(0) for b, _, w in ordered)
+        right = sum(w*(b-high).max(0) for b, _, w in ordered)
+        return left, right
+
+    for rank, (bias, index, weight) in enumerate(ordered):
+        if 0 < rank < len(ordered)-1:
+            left_lo, right_lo = tails(0)
+            left_hi, right_hi = tails(1)
+            if left_lo < right_lo and left_hi > right_hi:
+                break
+        prefix_mass += weight
+        prefix_bias += weight*bias
+    else:
+        raise AssertionError("Expected the crossing inside an interior exit atom")
+
+    lo, hi = arb(0), arb(1)
+    for _ in range(40):
+        middle = (lo+hi)/2
+        left, right = tails(middle)
+        if left < right:
+            lo = middle
+        else:
+            assert left > right
+            hi = middle
+    # The low tail increases throughout the bracket, the high tail decreases.
+    fraction = lo.union(hi)
+    optimum = (tails(lo)[0]/2).union(tails(hi)[0]/2)
+    whole_atom = right_lo.min(left_hi)/2
+    assert optimum < whole_atom
+    print(calibration, "pass", index, "fraction sent low", fraction.str(11),
+          "minimax excess risk", optimum.str(12),
+          "best deterministic threshold", whole_atom.str(12))
+
+
+def verify_stopped_phase():
+    """Price the phase in the accessible output of the terminating pass."""
+    corner, central = repeated_frame_tangents(64)
+    delta = corner.atan() - central.atan()
+    loss = arb(1)/100
+    survival = 1-loss
+    limit = 400
+    gain = arb("0.99981")
+    coherence = 1-1/(2*(arb(14)**2+arb(1)/4))
+    weights = [survival**(j-1)*(loss if j < limit else 1)
+               for j in range(1, limit+1)]
+    assert (sum(weights)-1).contains(0)
+    mean_length = (1-survival**limit)/loss
+    assert (sum(j*w for j,w in enumerate(weights,1))-mean_length).contains(0)
+    second_moment = sum(j*j*w for j,w in enumerate(weights,1))
+    assert second_moment/mean_length < (2-loss)/loss
+    print("400-pass cap: mean paid length", mean_length.str(14),
+          "coherent small-gap coefficient at unit visibility",
+          (second_moment/(2*mean_length)).str(14))
+    coefficient_ratio = second_moment/mean_length**2
+    assert 1 < coefficient_ratio < 2-loss
+    print("Tagged / erased small-gap coefficients:", coefficient_ratio.str(14),
+          "uncapped geometric limit", (2-loss).str(8))
+    # In the fully coherent calibration the positive Y biases increase on this interval.
+    assert limit*delta < arb.pi()/2
+    biases = []
+    earlier_mass = arb(0)
+    earlier_signal = arb(0)
+    improvement = arb(0)
+    for j, weight in enumerate(weights, 1):
+        bias = (j*delta).sin()
+        biases.append(bias)
+        improvement += weight*(earlier_mass*bias-earlier_signal)/2
+        earlier_mass += weight
+        earlier_signal += weight*bias
+    one_risk = (1-earlier_signal)/2
+    assert 0 < improvement < one_risk
+    print("Fixed Y readout, erased risk and tagged two-trial risk:",
+          one_risk.str(15), (one_risk-improvement).str(15))
+
+    mean_bias = earlier_signal
+    first_above = next(j for j,b in enumerate(biases,1) if b > mean_bias)
+    assert biases[first_above-2] < mean_bias < biases[first_above-1]
+    prior_gain = sum(w*abs(b-mean_bias) for w,b in zip(weights,biases))/4
+    assert 0 < prior_gain <= improvement < 2*prior_gain
+    print("First pass above the mean bias:", first_above,
+          "prior maximizing the one-vote gain:", ((1+mean_bias)/2).str(16))
+    print("One vote at that prior, erased and tagged risks:", one_risk.str(16),
+          (one_risk-prior_gain).str(16), "gain:", prior_gain.str(16))
+
+    verify_one_bit_exit_record(weights, biases, "Pure coherent calibration")
+    from flint import acb
+    first_height = acb.zeta_zero(1).imag
+    first_moment = 1-1/(2*(first_height**2+arb(1)/4))
+    finite_biases = [b*first_moment**j for j, b in enumerate(biases, 1)]
+    assert all(a < b for a, b in zip(finite_biases, finite_biases[1:]))
+    verify_one_bit_exit_record(weights, finite_biases, "First RH pair, independent draws")
+
+    for name in ("shared in a pair", "redrawn on each pass"):
+        deficit = arb(0)
+        for j, weight in enumerate(weights, 1):
+            attenuation = coherence**(j % 2 if name == "shared in a pair" else j)
+            bias = gain*attenuation*(j*delta).sin()
+            assert 0 < bias < 1
+            deficit += weight*bias**2/(1+(1-bias**2).sqrt())
+        # Half the product affinity bounds each sign error by symmetry with fair ties.
+        trials = floor_certified((arb(25)/2).log()/(-(1-deficit).log()))+1
+        assert (1-deficit)**trials/2 < arb(1)/25
+        slack = (limit-1)*(arb(trials)*arb(100).log()/2).sqrt()
+        cap = floor_certified(trials*mean_length+slack)+1
+        excess = cap-trials*mean_length
+        assert (-2*excess**2/(trials*(limit-1)**2)).exp() < arb(1)/100
+        print(name, "trials", trials, "hard traversal cap", cap)
+
+
+def verify_corner_prefix_radius(records):
+    """Compare the worst pair against every competitor for all corner frames."""
+    from itertools import combinations
+    from math import lcm
+    from flint import fmpz_poly
+
+    # n = 3 + u allows every coefficient test below to cover u >= 0.
+    n = fmpz_poly([3, 1])
+    reference_denominator = (6*n+7)*(4*n+5)
+    rays = []
+    for word, marker, gate in records:
+        total = lcm(*(v.denominator for v in marker))
+        y, z = (int(total*v) for v in marker[1:])
+        transverse = y+z
+        # The axial difference equals the negative of the transverse-total difference.
+        rays.append((word, (transverse, y, z), total+n*transverse, gate))
+    witness = ((3,0,0), (3,0,3))
+    for (u, a, du, gu), (v, b, dv, gv) in combinations(rays, 2):
+        target = 2*du*dv
+        coordinates = [(x*dv-y*du)*reference_denominator for x,y in zip(a,b)]
+        if (u,v) == witness:
+            assert gu == gv == (2,0,0,0)
+            assert 6*du == (6*n+7)*a[0] and 4*dv == (4*n+5)*b[0]
+            assert coordinates[0] in (target,-target)
+            assert 2*coordinates[1] == 2*coordinates[2] == coordinates[0]
+            continue
+        for coordinate in coordinates:
+            signed = coordinate if coordinate[0] >= 0 else -coordinate
+            excess = signed-target
+            if excess[0] > 0 and all(c >= 0 for c in excess.coeffs()):
+                break
+        else:
+            raise AssertionError((u, v))
+    print("Corner-prefix radius 1/((18h+7)(12h+5)) for h >= 1; unique pair 300,303")
+    from flint import acb
+    height = acb.zeta_zero(1).imag
+    # Equate the two off-axis ports' combined uniform and marker probabilities.
+    for address, tau in (("300", arb(7)/6), ("303", arb(5)/4)):
+        crossing = 2*height**2-tau/3
+        assert 399 < crossing < 400
+        print("First-zero background crossover", address, crossing.str(12))
+
+
+def verify_cyclic_prefix_radius(children, records):
+    """Test address recovery for a rotating corner frame, with either readout."""
+    from itertools import combinations
+
+    frame = children[0] * children[1] * children[2]
+    assert tuple(frame.charpoly().coeffs()) == (-1, 5, -7, 1)
+    expected = [
+        ((Fraction(1, 754), "131", "133"), (Fraction(1, 682), "030", "033")),
+        ((Fraction(3, 38306), "131", "133"), (Fraction(13, 132012), "030", "033")),
+        ((Fraction(13, 2537423), "101", "103"), (Fraction(1, 134512), "030", "033")),
+    ]
+    for depth, (ray_only, with_gate) in enumerate(expected, 1):
+        transform = frame**depth
+        markers = []
+        for word, marker, gate in records:
+            coords = [sum(int(transform[i,j])*marker[j] for j in range(3))
+                      for i in range(3)]
+            total = sum(coords)
+            markers.append(("".join(map(str, word)), [x/total for x in coords], gate))
+        pairs = []
+        for (u, x, gate_u), (v, y, gate_v) in combinations(markers, 2):
+            distance = max(abs(a-b) for a,b in zip(x,y))
+            pairs.append(((distance/2, u, v), gate_u == gate_v))
+        for eligible, witness in (([r for r, _ in pairs], ray_only),
+                                  ([r for r, same in pairs if same], with_gate)):
+            minimum = min(r[0] for r in eligible)
+            assert [r for r in eligible if r[0] == minimum] == [witness]
+        print("012 prefix", depth, "ray radius", ray_only, "with signed gate", with_gate)
+
+
+def verify_registered_gate_cuts(records):
+    """Resolve suffix markers after reading specified signed quaternion coordinates."""
+    from collections import Counter
+    from itertools import combinations
+
+    basis = [tuple(int(i == j) for i in range(4)) for j in range(4)]
+    scaled_identity = tuple(tuple(4*x for x in axis) for axis in basis)
+
+    def hamilton(a, b):
+        w, x, y, z = a
+        t, i, j, k = b
+        return (w*t-x*i-y*j-z*k, w*i+x*t+y*k-z*j,
+                w*j-x*k+y*t+z*i, w*k+x*j-y*i+z*t)
+
+    # Rows are stored at four times their physical value.
+    matrices, markers = [scaled_identity], []
+    for word, marker, _ in records:
+        left = (1, *(2*(d//2)-1 for d in word))
+        right_conjugate = (1, *(1-2*(d%2) for d in word))
+        columns = [hamilton(hamilton(left, axis), right_conjugate) for axis in basis]
+        matrices.append(tuple(zip(*columns)))
+        transverse = marker[1]+marker[2]
+        markers.append((marker[1]/transverse, 1/transverse))
+
+    units = {tuple(4*sign*x for x in axis) for axis in basis for sign in (-1, 1)}
+    units.update(product((-2, 2), repeat=4))
+    for axis in range(4):
+        absent = tuple(-4*x for x in basis[axis])
+        assert {matrix[axis] for matrix in matrices} == units-{absent}
+
+    def scaled_values(v):
+        return {sum(x*y for x,y in zip(row, v)) for row in units}
+
+    probe = (1, 2, 4, 17)
+    assert len(scaled_values(probe)) == 24
+    assert all(x % 4 == 0 for x in scaled_values(probe))
+    optimal = []
+    for candidate in combinations(range(1, 18), 4):
+        norm = sum(x*x for x in candidate)
+        if norm <= 310 and norm % 2 == 0 and len(scaled_values(candidate)) == 24:
+            optimal.append(candidate)
+    assert len(optimal) == 6 and all(sum(x*x for x in v) == 310 for v in optimal)
+    verify_auxiliary_error(matrices[1:], markers, optimal)
+
+    spectra = ({1: 8, 3: 8, 4: 6, 9: 1}, {1: 33, 2: 16}, {1: 65}, {1: 65})
+    for width, spectrum in enumerate(spectra, 1):
+        for mask in combinations(range(4), width):
+            keys = [tuple(matrix[j] for j in mask) for matrix in matrices]
+            counts = Counter(keys)
+            assert Counter(counts.values()) == spectrum
+            assert counts[keys[0]] == (9 if width == 1 else 1)
+
+    bounds = [(4, Fraction(3,4)), (6, Fraction(5,12)), (4, Fraction(1,3)),
+              (0, Fraction(1,84)), (0, Fraction(1,12)), (0, Fraction(1,4))]
+    for mask, (expected_equal, coefficient) in zip(combinations(range(4), 2), bounds):
+        keys = [tuple(matrix[j] for j in mask) for matrix in matrices[1:]]
+        pairs = [(markers[i], markers[j]) for i,j in combinations(range(64), 2)
+                 if keys[i] == keys[j]]
+        equal = [abs(t-u) for (p,t),(q,u) in pairs if p == q]
+        assert len(pairs) == 16 and len(equal) == expected_equal
+        gaps = equal or [abs(p-q) for (p,_),(q,_) in pairs]
+        assert min(gaps) == coefficient
+        print("Signed gate coordinates", mask, "equal transverse proportions", len(equal),
+              "leading distance coefficient", coefficient)
+        if mask in ((0, 1), (2, 3)):
+            verify_two_cut_radius(mask, pairs)
+
+
+def verify_auxiliary_error(matrices, markers, universal_probes):
+    """Price overlap of two bounded, signed integer-coordinate readouts."""
+    from collections import Counter
+    from itertools import combinations, permutations
+    from flint import fmpq_poly
+
+    def integer_readout(matrix, probe):
+        return tuple(sum(a*b for a,b in zip(row, probe))//4 for row in matrix[2:])
+
+    pairs = list(combinations(range(len(markers)), 2))
+    parallel = [(i,j) for i,j in pairs if markers[i][0] == markers[j][0]]
+    assert len(parallel) == 96
+
+    def distance(outputs, i, j):
+        return max(abs(a-b) for a,b in zip(outputs[i],outputs[j]))
+
+    outputs = [integer_readout(matrix, (1,2,4,17)) for matrix in matrices]
+    verify_common_drift(outputs, markers, pairs)
+    verify_spectral_bracket(outputs, parallel)
+    gaps = {(i,j): distance(outputs, i, j) for i,j in pairs}
+    # With closed error boxes the middle regime admits distances 1 through 14,
+    # as well as zero. Check its two endpoints to cover every intermediate set.
+    for limit in (1, 14):
+        possible = [(i,j) for i,j in pairs if gaps[i,j] <= limit]
+        n = fmpq_poly([6, 1])
+        count = verify_radius_polynomial([(markers[i], markers[j]) for i,j in possible],
+                                         n, 2*(7*n+9)*(7*n+10)/7)
+        assert count == (1 if limit == 1 else 2)
+        rays = [(1/(3+t), p/(3+t), (1-p)/(3+t)) for p,t in markers]
+        assert min(distance(rays, i, j) for i,j in possible)/2 == Fraction(2,649)
+    assert gaps[int("301",4),int("332",4)] == 1
+    assert gaps[int("300",4),int("303",4)] == 15
+
+    thresholds = Counter()
+    for magnitudes in universal_probes:
+        for order in permutations(magnitudes):
+            for signs in product((-1,1), repeat=4):
+                probe = tuple(a*b for a,b in zip(order, signs))
+                readings = [integer_readout(matrix, probe) for matrix in matrices]
+                thresholds[min(distance(readings, i, j) for i,j in parallel)] += 1
+    assert thresholds == {1: 1256, 2: 852, 3: 132, 4: 64}
+    best = [integer_readout(matrix, (1,16,7,2)) for matrix in matrices]
+    assert min(distance(best, i, j) for i,j in parallel) == 4
+    print("Half-unit error boundary; universal probes by doubled threshold:",
+          sorted(thresholds.items()))
+
+
+def verify_spectral_bracket(outputs, equal_slope_pairs):
+    """Find the offset and contrast gaps that first hide a transverse slope."""
+    gaps = set()
+    for i, j in equal_slope_pairs:
+        dy = outputs[i][0] - outputs[j][0]
+        dz = outputs[i][1] - outputs[j][1]
+        gaps.add((max(abs(dy), abs(dz)), abs(dy-dz)))
+    minimal = {(m, c) for m, c in gaps
+               if not any((a, b) != (m, c) and a <= m and b <= c for a, b in gaps)}
+    assert minimal == {(1, 2), (2, 0)}
+    # The independent prime-window certificate encloses the first ordinate here.
+    gamma = arb("14.134725142 +/- 0.000000003")
+    response = 1 - (gamma * arb(2).log()).cos()
+    assert arb("1.9313") < response < arb("1.9314")
+    noise = arb(1)/8
+    free_phase = 3*response/5
+    aligned = free_phase/2
+    assert arb(1)/2 < aligned + noise < 1 < free_phase + noise < arb(3)/2
+    verify_poisson_reference(response, gamma)
+    print("Spectral reference at log 2: minimal offset and contrast gaps", sorted(minimal))
+
+
+def verify_poisson_reference(first, gamma):
+    """Propagate the full Li-weighted spectrum and its omitted tail into the gate thresholds."""
+    two = arb(2)
+    euler = arb.const_euler()
+    mass = (2 + euler - (4*arb.pi()).log())/2
+    background = 6 + 4*euler - 3*arb(3).log() - 2*two.log() - 2*(2*arb.pi()).log()
+    full = 1 - background/(4*two.sqrt()*mass)
+    gain, noise = arb(3)/5, arb(1)/8
+    fraction = ((1-noise)/gain - full)/(first-full)
+    assert arb("1.3752242883") < full < arb("1.3752242884")
+    assert arb("0.14944032") < fraction < arb("0.14944033")
+    assert arb(1)/2 < gain*full + noise < 1 < gain*first + noise < arb(3)/2
+    assert arb(1)/2 < gain*full/2 + noise < gain*first/2 + noise < 1
+
+    height = arb(10000)
+    inverse_square_tail = (((height/(2*arb.pi())).log() + 1)/(2*arb.pi()*height)
+                           + arb("0.28")*(2*height.log() + arb(1)/2)/height**2)
+    omitted = inverse_square_tail/mass
+    retained_low = (full-2*omitted)/(1-omitted)
+    retained_high = full/(1-omitted)
+    assert omitted < arb("0.005772")
+    assert arb("0.9479") < gain*retained_low + noise < gain*retained_high + noise < arb("0.9550")
+    verify_prime_threshold_jump(gamma, mass, (1-noise)/gain)
+    verify_prime_window_moments(gamma, mass, (1-noise)/gain)
+    verify_rational_octant_stations(gamma, mass, (1-noise)/gain)
+    verify_aperture_gains(gamma, (1-noise)/gain)
+    print("Full-spectrum response", full.str(13), "first-zero mixture threshold", fraction.str(9))
+
+
+def poisson_gate_calibration(delay, gamma):
+    """Smooth Poisson background and first-zero response at a positive delay."""
+    x = delay.exp()
+    numerator = ((x-1)*(x-1).log() - (x+1)*(x+1).log() - 2*(x-1)*x.log()
+                 + 2*x*(1+arb.const_euler()) + 2 - 2*(2*arb.pi()).log())
+    return numerator/(4*x.sqrt()), 1-(gamma*delay).cos()
+
+
+def verify_prime_threshold_jump(gamma, mass, threshold):
+    """Recover the first Mangoldt atom from three synthetic compatibility thresholds."""
+    two = arb(2)
+    center, step = two.log(), arb(1)/1024
+    kernel = (step/2).sinh()
+    weight = -2*(step/2).cosh()
+    calibration_error = arb("0.00001")
+    # Rounded model predictions, in increasing delay order. The control removes the atom.
+    examples = [(center, ("0.155269262", "0.149440322", "0.159359674")),
+                (arb(0), ("0.155269262", "0.149440322", "0.143413122"))]
+    for atom, rounded in examples:
+        residuals = []
+        uncertainty = arb(0)
+        for j, observation in zip((-1, 0, 1), rounded):
+            delay = center + j*step
+            background, first = poisson_gate_calibration(delay, gamma)
+            surplus = atom*kernel/two.sqrt() if j == 1 else arb(0)
+            full = 1 - (background+surplus)/mass
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            value = arb(observation)
+            assert abs(fraction-value) < arb("0.000000002")
+            if j == 0 and atom > 0:
+                jump = (1-fraction)*center/((first-full)*2*two.sqrt()*mass)
+                assert arb("16.22831") < jump < arb("16.22833")
+
+            # Invert the reported threshold without passing the input atom to the inverse.
+            response = 1 - threshold + (first-threshold)*value/(1-value)
+            residuals.append(mass*response-background)
+            # Independent absolute perturbations about each true threshold.
+            loss_error = ((first-threshold)*calibration_error
+                          / ((1-fraction)*(1-fraction-calibration_error)))
+            uncertainty += (abs(weight) if j == 0 else 1)*loss_error
+
+        estimate = two.sqrt()*(residuals[0]+weight*residuals[1]+residuals[2])/kernel
+        bound = two.sqrt()*mass*uncertainty/kernel
+        assert abs(estimate-atom) < arb("0.000001")
+        assert bound < arb("0.002")
+        print("Three rounded gate thresholds", *rounded, "recovered mass", estimate.str(9),
+              "calibration error bound", bound.str(6))
+
+
+def verify_prime_window_moments(gamma, mass, threshold):
+    """Test what four outer thresholds and one interior threshold can distinguish."""
+    outer = [arb(i)/1000 for i in (690, 692, 694, 696)]
+    inner = arb(69315)/100000
+    step = outer[1]-outer[0]
+    kernel = (step/2).sinh()
+    middle_weight = 2*(step/2).cosh()
+    prime = arb(2).log()
+    split = arb(1)/4000
+    components = [(-(arb(1)/2+split).log(), prime/2),
+                  (-(arb(1)/2-split).log(), prime/2)]
+    models = [[(prime, prime)], components]
+    # Both inputs have the same total mass and the same weighted mean of exp(-xi).
+    # Include a nonzero smooth homogeneous nuisance in both simulated instruments.
+    first_thresholds = []
+    for count, atoms in enumerate(models, 1):
+        readouts = []
+        for index, delay in enumerate([*outer, inner]):
+            background, first = poisson_gate_calibration(delay, gamma)
+            hinge = sum((weight*(-position/2).exp()*((delay-position)/2).sinh()
+                         for position, weight in atoms if delay > position), arb(0))
+            nuisance = ((delay-prime)/2).sinh()/50
+            full = 1 - (background+hinge+nuisance)/mass
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            if count == 1:
+                first_thresholds.append(fraction)
+            elif index < 4:
+                assert abs(fraction-first_thresholds[index]) < arb("0.00000001")
+            else:
+                assert fraction-first_thresholds[index] > arb("0.004")
+            noisy = fraction+arb("0 +/- 0.00001")
+            response = 1-threshold+(first-threshold)*noisy/(1-noisy)
+            readouts.append(mass*response-background)
+
+        # The two differences remove the unknown homogeneous response.
+        t0, t1, t2, t3, interior = readouts
+        left = t0-middle_weight*t1+t2
+        right = t1-middle_weight*t2+t3
+        assert left > 0 and right > 0
+        low_weight = (outer[1]/2).exp()*left
+        high_weight = (outer[2]/2).exp()*right
+        total = (low_weight+high_weight)/kernel
+        # Compute -log(N/M) near the left endpoint to avoid interval cancellation.
+        location = outer[1]-(1-(1-(-step).exp())*high_weight/(low_weight+high_weight)).log()
+        assert abs(total-prime) < arb("0.004")
+        assert abs(location-prime) < arb("0.000012")
+
+        def extend(lo, hi):
+            return (((outer[hi]-inner)/2).sinh()*readouts[lo]
+                    + ((inner-outer[lo])/2).sinh()*readouts[hi])/kernel
+
+        gap = interior - extend(0, 1).max(extend(2, 3))
+        if count == 1:
+            assert abs(gap) < arb("0.000002")
+        else:
+            assert arb("0.000058") < gap < arb("0.000064")
+        print("Positive masses in window", count, "mass error", (total-prime).abs_upper().str(5),
+              "position error", (location-prime).abs_upper().str(5), "interior surplus", gap.str(8))
+
+
+def verify_rational_octant_stations(gamma, mass, threshold):
+    """Realize five spectral exposures on a primitive octant edge."""
+    two = arb(2)
+    prime = two.log()
+    split = arb(1)/4000
+    inverse_positions = [arb(1)/2+split, arb(1)/2-split]
+    lower, upper = (-x.log() for x in inverse_positions)
+
+    def less(a, b):
+        if a < b:
+            return True
+        assert a > b, (a, b)
+        return False
+
+    def response(delay, positions):
+        x = delay.exp()
+        background, first = poisson_gate_calibration(delay, gamma)
+        ramp = sum(((x*r-1).nonnegative_part() for r in positions), arb(0))*prime/len(positions)
+        full = 1-(background+ramp/(2*x.sqrt()))/mass
+        return full, first, background
+
+    single = [arb(1)/2]
+    leg_loss, leg_first, _ = response(prime/2, single)
+    assert arb("0.95199") < leg_loss < arb("0.95201") < threshold
+    assert arb("0.8147") < leg_first < arb("0.8148") < threshold
+
+    # Every primitive edge direction first appears as one mediant.
+    intervals = [((0, 1), (1, 0))]
+    eligible = [dict(), dict()]
+    cutoff = arb(3).log()
+    for depth in range(1, 13):
+        children = []
+        for left, right in intervals:
+            p, q = (left[i]+right[i] for i in range(2))
+            children.extend([(left, (p, q)), ((p, q), right)])
+            if p == q:
+                continue
+            k = arb(p)/q
+            leg = (1+k*k).log()/2
+            delay = prime/2+leg
+            if not less(delay, cutoff) or not (less(delay, lower) or less(upper, delay)):
+                continue
+            full, first, _ = response(delay, single)
+            if less(full, threshold) and less(threshold, first):
+                full_leg, first_leg, _ = response(leg, single)
+                if less(full_leg, threshold) and less(first_leg, threshold):
+                    eligible[int(p > q)][Fraction(p, q)] = depth
+        if depth == 11:
+            assert [len(group) for group in eligible] == [1, 5]
+        intervals = children
+    assert [len(group) for group in eligible] == [2, 10]
+    slopes = [Fraction(10, 11), Fraction(11, 12), Fraction(12, 11), Fraction(11, 10)]
+    assert [eligible[int(k>1)][k] for k in slopes] == [11, 12, 12, 11]
+
+    def extend(x, left, right):
+        x0, y0 = left
+        x1, y1 = right
+        return ((x1-x)*y0+(x-x0)*y1)/(x1-x0)
+
+    for positions in (single, inverse_positions):
+        samples = []
+        for slope in [*slopes, Fraction(1)]:
+            k = arb(slope.numerator)/slope.denominator
+            x = (2*(1+k*k)).sqrt()
+            full, first, background = response(x.log(), positions)
+            assert full < threshold < first
+            fraction = (threshold-full)/(first-full)
+            noisy = fraction+arb("0 +/- 0.00001")
+            measured = mass*(1-threshold+(first-threshold)*noisy/(1-noisy))-background
+            samples.append((x, 2*x.sqrt()*measured))
+            if slope == 1 and len(positions) == 1:
+                assert arb("0.14944032") < fraction < arb("0.14944033")
+        target, value = samples[-1]
+        gap = value-extend(target,*samples[:2]).max(extend(target,*samples[2:4]))
+        if len(positions) == 1:
+            assert abs(gap) < arb("0.00008")
+        else:
+            assert arb("0.00009") < gap < arb("0.00020")
+        print("Rational octant stations at depths 11,12,12,11,1",
+              "masses",len(positions),"fifth excess endpoints", gap.lower().str(8),gap.upper().str(8))
+    phase = -(3-2*two.sqrt()).atan()
+    assert arb("-0.169919") < phase < arb("-0.169918")
+
+
+def verify_inherited_apertures(children):
+    """Certify the sharp cell delays and one common rational angle in all 64 cells."""
+    from itertools import combinations, permutations
+    from flint import fmpz_mat
+
+    # Local nonnegative coefficients for one representative of each axis-permutation orbit.
+    rays = {
+        (0, 0, 0): ((223, 68, 1), (22, 1, 7)),
+        (0, 0, 1): ((41, 125, 40), (3, 0, 70)),
+        (0, 0, 3): ((5, 123, 69), (2, 9, 41)),
+        (0, 1, 0): ((0, 28, 1), (23, 48, 235)),
+        (0, 1, 1): ((41, 188, 4), (4, 7, 14)),
+        (0, 1, 2): ((1, 0, 0), (0, 0, 1)),
+        (0, 1, 3): ((76, 7, 0), (11, 11, 69)),
+        (0, 3, 0): ((0, 1, 0), (1, 7, 13)),
+        (0, 3, 1): ((8, 31, 0), (13, 13, 46)),
+        (0, 3, 3): ((0, 1, 0), (21, 45, 89)),
+        (3, 0, 0): ((17, 87, 13), (7, 8, 18)),
+        (3, 0, 1): ((123, 1519, 161), (8, 64, 241)),
+        (3, 0, 3): ((17, 169, 53), (15, 5, 41)),
+        (3, 3, 0): ((17, 55, 3), (17, 6, 30)),
+        (3, 3, 3): ((53, 5, 13), (1, 13, 5)),
+    }
+    diameters = {}
+    pivot_types = []
+    for word, ray_pair in rays.items():
+        for perm in permutations(range(3)):
+            suffix = tuple(3 if digit == 3 else perm[digit] for digit in word)
+            if suffix in diameters:
+                continue
+            matrix = children[suffix[0]] * children[suffix[1]] * children[suffix[2]]
+            gram = matrix.transpose()*matrix
+            squared_cosines = [Fraction(int(gram[i,j])**2, int(gram[i,i]*gram[j,j]))
+                               for i,j in combinations(range(3),2)]
+            diameters[suffix] = min(squared_cosines)
+            minors = []
+            for pivot in range(3):
+                i,j = sorted({0,1,2}-{pivot})
+                minors.append(int(gram[pivot,pivot]*gram[i,j]-gram[pivot,i]*gram[pivot,j]))
+            pivot_types.append(min(minors))
+            coefficients = fmpz_mat([[v[perm.index(i)] for v in ray_pair] for i in range(3)])
+            assert min(coefficients.entries()) >= 0
+            pair = matrix*coefficients
+            products = pair.transpose()*pair
+            assert products[0,1] > 0
+            assert 126*products[0,1]**2 == 121*products[0,0]*products[1,1]
+    assert set(diameters) == set(product(range(4), repeat=3))
+    widest, tightest = min(diameters.values()), max(diameters.values())
+    assert widest == Fraction(81,100) and tightest == Fraction(121,126)
+    assert {w for w,v in diameters.items() if v == widest} == {
+        (i,i,j) for i in range(3) for j in (i,3)}
+    assert {w for w,v in diameters.items() if v == tightest} == set(permutations(range(3)))
+    assert [sum(x>0 for x in pivot_types), pivot_types.count(0), sum(x<0 for x in pivot_types)] == [25,15,24]
+
+    print("Inherited apertures",widest,tightest,"64 exact rational common-angle pairs")
+
+
+def verify_aperture_gains(gamma, threshold):
+    """Use the first crossing of the first-zero-only response."""
+    first_crossing = (1-threshold).acos()/gamma
+    broad = (arb(10)/9).log()
+    narrow = (arb(126)/121).log()/2
+    assert first_crossing < arb("0.15256548578")
+    assert arb("1.37446") < first_crossing/broad < arb("1.37448")
+    assert arb("7.15286") < first_crossing/narrow < arb("7.15288")
+    assert arb("6.57880") < arb(2).log()/broad < arb("6.57882")
+    assert arb("34.23678") < arb(2).log()/narrow < arb("34.23681")
+    print("First compatibility gains", (first_crossing/broad).str(10), (first_crossing/narrow).str(10))
+
+
+def verify_common_drift(outputs, markers, pairs):
+    """Certify the exact ray margins after two bracketed scalar references."""
+    from flint import fmpq_poly
+
+    retained = [(i, j, abs(y - u))
+                for i, j in pairs
+                for (y, z), (u, v) in [(outputs[i], outputs[j])]
+                if y - z == u - v]
+    assert len(retained) == 104
+    equal_slope = [(i, j, gap) for i, j, gap in retained
+                   if markers[i][0] == markers[j][0]]
+    assert len(equal_slope) == 6 and min(gap for _, _, gap in equal_slope) == 2
+    # A symbol 3 doubles the dyadic index of the suffix. Its parity separates
+    # every equal-slope pair left by the integer contrast y-z.
+    words = list(product(range(4), repeat=3))
+    assert all((words[i].count(3) - words[j].count(3)) % 2 == 1
+               for i, j, _ in equal_slope)
+    n = fmpq_poly([3, 1])
+    # Test the smallest and largest sets in the final, nested regime.
+    full_gap = max(gap for _, _, gap in retained)
+    regimes = [(0, 8*n+9, 1, 1), (1, 2*(4*n+13)*(3*n+8), n+5, 1),
+               (2, 2*(2*n+3)*(3*n+5), 1, 2), (full_gap, 2*(2*n+3)*(3*n+5), 1, 2)]
+    for limit, denominator, numerator, ties in regimes:
+        admitted = [(markers[i], markers[j]) for i, j, gap in retained if gap <= limit]
+        assert verify_radius_polynomial(admitted, n, denominator, numerator) == ties
+    print("Common scalar drift: 104 residual address pairs, 6 equal transverse slopes, "
+          "critical offsets 1/2 and 1")
+
+
+def verify_two_cut_radius(mask, pairs):
+    """Certify the minimum for every n=3h using polynomials in n-3."""
+    from flint import fmpq_poly
+
+    n = fmpq_poly([3, 1])
+    inverse_radius = (2*n+3)*(4*n+9)/3 if mask == (0, 1) else 8*n+9
+    assert verify_radius_polynomial(pairs, n, inverse_radius) == 1
+
+
+def verify_radius_polynomial(pairs, n, radius_denominator, radius_numerator=1):
+    from flint import fmpq
+
+    matches = 0
+    for (p, t), (q, u) in pairs:
+        p, t, q, u = (fmpq(x.numerator, x.denominator) for x in (p, t, q, u))
+        d, e = n+t, n+u
+        target = 2*radius_numerator*d*e
+        signed = [radius_denominator*(a*e-b*d) for a,b in zip((1,p,1-p),(1,q,1-q))]
+        # Nonnegative coefficients certify the inequality for every nonnegative shift.
+        excesses = [sign*x-target for x in signed for sign in (-1, 1)]
+        if any(e[0] > 0 and all(c >= 0 for c in e.coeffs()) for e in excesses):
+            continue
+        assert any(x in (target, -target) for x in signed)
+        assert all(c >= 0 for x in signed for slack in (target+x, target-x)
+                   for c in slack.coeffs())
+        matches += 1
+    return matches
+
+
+def verify_registered_ray_gaps(children):
+    """Check one-frame marker reconstruction and its sharp readout tolerance."""
+    from itertools import combinations
+    from flint import fmpz_mat
+
+    unit_marker = fmpz_mat([[1], [1], [1]])
+    gates = native_seed_outputs()
+    records = []
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        coords = tuple(int(v) for v in matrix * unit_marker)
+        marker = tuple(Fraction(v, sum(coords)) for v in coords)
+        for digit in word:
+            total = sum(coords)
+            corner = next((j for j,x in enumerate(coords) if 2*x > total), 3)
+            assert corner == digit
+            if corner == 3:
+                coords = tuple(total-2*x for x in coords)
+            else:
+                coords = tuple(2*x-total if j == corner else x for j,x in enumerate(coords))
+            assert min(coords) > 0
+        assert len(set(coords)) == 1
+        left = sum((x//2)*place for x,place in zip(word, (4,2,1)))
+        right = sum((x%2)*place for x,place in zip(word, (4,2,1)))
+        records.append((word, marker, gates[8*left+right]))
+
+    verify_registered_gate_cuts(records)
+    verify_corner_prefix_radius(records)
+    verify_cyclic_prefix_radius(children, records)
+    distances = []
+    for (u,x,g), (v,y,k) in combinations(records, 2):
+        gap = max(abs(a-b) for a,b in zip(x,y))
+        distances.append((gap,u,v,g==k))
+    minimum = min(row[0] for row in distances)
+    closest = [(u,v) for gap,u,v,_ in distances if gap == minimum]
+    same_gate = [(u,v) for gap,u,v,equal in distances if equal and gap == minimum]
+    assert minimum == Fraction(2,45) and len(closest) == 9
+    assert same_gate == [((0,3,0),(0,3,3))]
+    assert records[12][1] == (Fraction(5,9), Fraction(2,9), Fraction(2,9))
+    assert records[15][1] == (Fraction(3,5), Fraction(1,5), Fraction(1,5))
+    assert records[12][2] == records[15][2] == (2,0,0,0)
+    print("Registered rays: closest pairs", len(closest),
+          "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
+
+
+def verify_frame_signals():
+    """Read the parent-frame Berry contrast for a repeated three-digit address."""
+    from collections import Counter
+    from flint import fmpz_mat
+    from math import gcd
+
+    corners = [fmpz_mat([[int(i == j or i == k) for j in range(3)]
+                          for i in range(3)]) for k in range(3)]
+    center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
+    children = corners + [center]
+    verify_registered_ray_gaps(children)
+    verify_inherited_apertures(children)
+    counts = Counter()
+    mixed_minors = {}
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        determinant = 2**word.count(3)
+        assert matrix.det() == determinant
+        gram = matrix.transpose()*matrix
+        minor = int(gram[1,1]*gram[0,2]-gram[0,1]*gram[1,2])
+        mixed_minors[word] = minor
+        if word in ((3,1,0), (3,1,3)):
+            denominator = int((gram[1,1]+gram[0,1])*(gram[1,1]+gram[1,2]))
+            ratio = Fraction(denominator+minor, denominator)
+            expected = {(3,1,0): Fraction(714,713), (3,1,3): Fraction(506,507)}
+            assert ratio == expected[word]
+        counts[tuple(int(x) for x in matrix.charpoly().coeffs())] += 1
+        for frames in (1, 2, 9):
+            columns = matrix**frames
+            assert columns.det() == determinant**frames
+            assert all(gcd(*(int(columns[i, j]) for i in range(3))) == 1
+                       for j in range(3))
+    assert {word for word, minor in mixed_minors.items() if minor == 0} == {
+        (1,0,0), (1,0,1), (1,1,1), (1,2,1), (1,2,2)}
+    assert sum(minor > 0 for minor in mixed_minors.values()) == 51
+    assert sum(minor < 0 for minor in mixed_minors.values()) == 8
+    print("Transported right-corner Gram minor: 51 positive, 5 zero, 8 negative.")
+    assert counts == {(-1, 3, -3, 1): 3, (-1, 5, -5, 1): 18,
+                      (-1, 5, -7, 1): 6, (-2, -7, -4, 1): 9,
+                      (-2, -7, -5, 1): 18, (-4, 11, -8, 1): 9,
+                      (-8, -15, -6, 1): 1}
+    print("Repeated three-digit addresses: 3 inverse-square and 61 exponential.")
+
+    # Common reference and common finite, conjugate-paired spectral sample.
+    gain = root_reference_phase().sin()
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    threshold = arb(1)/5000
+    for frames in (1, 2, 3, 9, 10):
+        corner, central = repeated_frame_tangents(frames)
+        basis = center**(3*frames)
+        gram = basis.transpose()*basis
+        squared = gram[0, 0]
+        pair = gram[0, 1]
+        assert all(gram[i, j] == (squared if i == j else pair)
+                   for i in range(3) for j in range(3))
+        direct = arb(basis.det())/(arb(squared).sqrt()*(squared+3*pair))
+        assert (direct-central).contains(0)
+        for name, phase, last in (("333", central, 2), ("000", corner, 9)):
+            maximum = gain*phase/(1+phase**2).sqrt()
+            minimum = coherence*maximum
+            if frames <= last:
+                assert minimum > threshold
+            else:
+                assert maximum < threshold
+            print(name, frames, "port contrast in", minimum.union(maximum).str(12))
+
+
+def verify_reserved_addresses(groups, normalizer):
+    """Route four explicit sets of prime addresses without splitting their weights."""
+    # Each entry specifies the prime tail length, the nonreserve prefix count,
+    # and a bit mask on 40 equally spaced ranks in the prime tail.
+    rules = {2: (2048, 2509, 0xb93a09f95a), 5: (2048, 7099, 0xffe1526234),
+             1: (4096, 8022, 0x75a0945acf), 3: (4096, 7362, 0x92a08d5f3b)}
+    sieve = prime_table(max(n for group in groups for n, _ in group))
+    sent = []
+    for label, group in enumerate(groups):
+        selected = sorted(group)
+        if label in rules:
+            width, prefix, mask = rules[label]
+            primes = [n for n, _ in selected if sieve[n]][-width:]
+            assert len(primes) == width
+            reserve = {primes[j*(width-1)//39]: j for j in range(40)}
+            base = [(n,w) for n,w in selected if n not in reserve][:prefix]
+            selected = base + [(n,w) for n,w in selected if n in reserve and mask & (1 << reserve[n])]
+        sent.append(sum(w for _,w in selected)/normalizer)
+    tv = sum(sum(abs(sent[i]-sent[cycle[j-1]]) for j,i in enumerate(cycle))/2
+             for cycle in ((0,2,5), (1,4,3)))
+    contrast = 2*sum(sent)/3
+    assert arb("3.96930999855121920509e-16") < tv < arb("3.96930999855121920510e-16")
+    assert arb("0.49354016153950481427280270030690") < contrast < arb("0.49354016153950481427280270030691")
+    print("Reserved prime addresses, marginal TV and endpoint probability difference:",
+          tv.str(18), contrast.str(18))
+
+
+def verify_indivisible_paths(direction_precision=False):
+    """Certify two endpoint probabilities using only whole prime-power addresses."""
+    cuts = [floor_certified(5000*(period*j/32).exp()) for j in range(33)]
+    octants = list(product((1, -1), repeat=3))
+    groups = [[] for _ in range(6)]
+    normalizer = arb(0)
+    count = 0
+    for n, weight in prime_power_atoms(cuts[0], cuts[-1]):
+        count += 1
+        normalizer += weight
+        octant, move = divmod(bisect_left(cuts, n)-1, 4)
+        if move:
+            axis = move-1
+            direction = 2*axis + int(octants[octant][axis] < 0)
+            groups[direction].append((n, weight))
+    assert count == 39578
+    if direction_precision:
+        verify_reserved_addresses(groups, normalizer)
+        verify_uniform_axis_bound(free_second=True)
+        return
+    row_mass = [sum(weight for _, weight in group) for group in groups]
+    sent = [arb(0) for _ in groups]
+    variation = arb(0)
+    for cycle in ((0, 2, 5), (1, 4, 3)):
+        smallest = min(cycle, key=lambda i: float(row_mass[i]))
+        target = row_mass[smallest]
+        for i in cycle:
+            if i == smallest:
+                sent[i] = target
+                continue
+            assert target < row_mass[i]
+            for _, weight in sorted(groups[i]):
+                next_mass = sent[i]+weight
+                if next_mass > target:
+                    break
+                assert next_mass < target
+                sent[i] = next_mass
+        variation += sum(abs(sent[i]-sent[cycle[j-1]]) for j, i in enumerate(cycle))/2
+    variation /= normalizer
+    contrast = 2*sum(sent)/(3*normalizer)
+    assert arb("0.00000865734255186") < variation < arb("0.00000865734255187")
+    assert arb("0.49353170945090") < contrast < arb("0.49353170945091")
+    print("Deterministic prefix marginal TV and endpoint probability difference:",
+          variation.str(16), contrast.str(16))
+
+    scale = arb(10**12)
+    log_x = scale.log()
+    mass_error = constant*(3*log_x**2+8*log_x+16)/scale.sqrt()
+    assert period-mass_error > arb("4.56465")
+    atom_bound = log_x/(scale*(period-mass_error))
+    assert 2*atom_bound < arb("1.211e-11") and 15*atom_bound < arb("9.080e-11")
+    print("Uniform upper bounds on two and fifteen atom masses:",
+          (2*atom_bound).str(16), (15*atom_bound).str(16))
+
+
+def verify_midpoint_gate(axis_coupling=False):
+    """Compare passive and controlled readouts on the same held coordinate axis."""
+    from itertools import combinations
+
+    axes = range(3)
+    signs = list(product((1, -1), repeat=3))
+    # Only the three starting signs and the first move affect this experiment.
+    cuts = [floor_certified(5000*(period*j/32).exp()) for j in range(33)]
+    prefix = weight_prefix(cuts)
+    total, sample_count = prefix[cuts[-1]]
+    assert sample_count == 39578
+    mass = [(prefix[v][0]-prefix[u][0])/total for u,v in zip(cuts,cuts[1:])]
+    active = sum(mass[4*i+k+1] for i in range(8) for k in axes)
+    d = [sum(s[k]*mass[4*i+k+1] for i,s in enumerate(signs)) for k in axes]
+    single = sum(v*v for v in d).sqrt()
+    controlled = sum(abs(v) for v in d)
+    assert arb("0.00241942008758") < single < arb("0.00241942008760")
+    assert arb("0.00392160276689") < controlled < arb("0.00392160276690")
+    assert arb("0.75013729078900") < active < arb("0.75013729078901")
+    print("Held axes, normalized signed mass differences:", *(v.str(16) for v in d))
+    print("One call, controlled pair, known signed directions:",
+          single.str(16), controlled.str(16), active.str(16))
+    print("Fixed calibrated gate with a single spin:", (controlled-min(abs(v) for v in d)).str(16))
+
+    # Doubled rational coordinates of q b q for b a native half-unit.
+    for s in signs:
+        midpoint = (1, *s)
+        accept = (-1, *s)
+        rejected = []
+        for k in axes:
+            for h in (1, -1):
+                after = list(midpoint)
+                after[0] = -h*s[k]*midpoint[1+k]
+                after[k+1] = h*s[k]*midpoint[0]
+                overlap = sum(a*b for a,b in zip(after, accept))
+                if h == 1:
+                    assert tuple(after) == accept and overlap == 4
+                else:
+                    assert overlap == 0
+                    rejected.append(after)
+        assert all(sum(x*y for x,y in zip(u,v)) == 0 for u,v in combinations(rejected, 2))
+
+    # A flag given before the move picks one of K calibrated sign frames.
+    # Optimize the source-dependent Hamming cost over all native codebooks.
+    def frontier(weights):
+        from functools import reduce
+        def minimum(items):
+            return reduce(arb.min, items) if isinstance(weights[0], arb) else min(items)
+        costs = [[sum((weights[4*i+k+1] for k in axes if u[k] != v[k]), 0*weights[0])
+                  for v in signs] for i,u in enumerate(signs)]
+        activity = sum(weights[4*i+k+1] for i in range(8) for k in axes)
+        values = []
+        for k in range(1,9):
+            loss = minimum(sum(minimum(row[c] for c in centers) for row in costs)
+                       for centers in combinations(range(8), k))
+            values.append(activity-2*loss)
+        return values
+
+    uniform = frontier([Fraction(1,32)]*32)
+    finite = frontier(mass)
+    assert uniform == [Fraction(x,16) for x in (0,6,7,8,9,10,11,12)]
+    assert arb("0.37940067716216") < finite[1] < arb("0.37940067716218")
+    assert all(x < y for x,y in zip(finite,finite[1:]))
+    print("Uniform early-flag distinguishability by number of messages:", list(map(str,uniform)))
+    print("Prime-weighted early-flag distinguishability:", *(x.str(15) for x in finite))
+
+    # Partial summation for a step function. Shared endpoints contribute
+    # exactly the jump of its coefficient, also at the boundaries of the turn.
+    scale = arb(10**12)
+    endpoints = [scale*(j*period/32).exp() for j in range(33)]
+    eta = [constant*t.log()**2/t.sqrt() for t in endpoints]
+    primitive = [2*constant*(t.log()**2+4*t.log()+8)/t.sqrt() for t in endpoints]
+    interiors = [a-b for a,b in zip(primitive, primitive[1:])]
+    denominator = period-eta[0]-eta[-1]-sum(interiors)
+    assert denominator > 0
+    def signed_error(factors):
+        jumps = [a-b for a,b in zip([0]+factors, factors+[0])]
+        error = sum(abs(v)*e for v,e in zip(jumps,eta))
+        error += sum(abs(v)*e for v,e in zip(factors,interiors))
+        return error/denominator
+
+    bounds = []
+    for frame in signs:
+        factors = [v[k]*frame[k] if k >= 0 else 0 for v in signs for k in (-1,0,1,2)]
+        bounds.append(signed_error(factors))
+    upper = max(bounds, key=float)
+    assert all(bound < arb("0.00226783866") for bound in bounds)
+    print("Frozen-RH upper bound for the unrevealed controlled pair:", upper.str(16))
+    activity_error = signed_error([-3,1,1,1]*8)/4
+    assert activity_error < arb("0.00120224383")
+    print("Frozen-RH upper bound for |active mass - 3/4|:", activity_error.str(16))
+
+
+    if axis_coupling:
+        verify_axis_coupling(signs, mass, active, signed_error)
 
 
 if __name__ == "__main__":
@@ -1488,11 +3104,57 @@ if __name__ == "__main__":
                        help="recover return-clock offsets from anonymous ensemble readings")
     modes.add_argument("--hidden-reset", action="store_true",
                        help="compare scalar and paired clock readings under uniform initial directions")
+    modes.add_argument("--address-order", action="store_true",
+                       help="certify prime-weighted errors under moving seams and address reassignments")
+    modes.add_argument("--midpoint-gate", action="store_true",
+                       help="compare a held-axis quarter turn with two calls and a midpoint gate")
+    modes.add_argument("--axis-coupling", action="store_true",
+                       help="certify passive two-slot readings for correlated signed axes")
+    modes.add_argument("--indivisible-paths", action="store_true",
+                       help="check whole-atom path selection and endpoint precision")
+    modes.add_argument("--direction-precision", action="store_true",
+                       help="check a reserved prime address witness and all second-direction maps")
+    modes.add_argument("--berry-attention", action="store_true",
+                       help="enclose the octant orientation contrast at the root phase setting")
+    modes.add_argument("--frame-signals", action="store_true",
+                       help="check parent-frame octant phase decay and orientation resolution")
+    modes.add_argument("--coherent-addresses", action="store_true",
+                       help="compare two coherent octant addresses using prime-weighted intensities")
+    modes.add_argument("--eraser-shots", action="store_true",
+                       help="certify orientation trial counts and phase-swap echo budgets")
+    modes.add_argument("--spectral-cost", action="store_true",
+                       help="price octant traversals for shared and independently sampled phases")
+    modes.add_argument("--heralded-loss", action="store_true",
+                       help="price attempted traversals with immediate loss heralds")
+    modes.add_argument("--loss-timing", action="store_true",
+                       help="check exact risk thresholds for within-pass loss timing")
+    modes.add_argument("--stopped-phase", action="store_true",
+                       help="price the phase recorded at a randomly terminating pass")
     args = parser.parse_args()
-    if args.native_references:
+    if args.stopped_phase:
+        verify_stopped_phase()
+    elif args.loss_timing:
+        verify_loss_timing()
+    elif args.heralded_loss:
+        verify_heralded_loss()
+    elif args.spectral_cost:
+        verify_spectral_cost()
+    elif args.eraser_shots:
+        verify_eraser_shots()
+    elif args.coherent_addresses:
+        verify_coherent_addresses()
+    elif args.frame_signals:
+        verify_frame_signals()
+    elif args.berry_attention:
+        verify_berry_attention()
+    elif args.indivisible_paths or args.direction_precision:
+        verify_indivisible_paths(args.direction_precision)
+    elif args.midpoint_gate or args.axis_coupling:
+        verify_midpoint_gate(args.axis_coupling)
+    elif args.native_references:
         verify_native_references()
-    elif args.hidden_reset:
-        verify_hidden_reset()
+    elif args.hidden_reset or args.address_order:
+        verify_hidden_reset(args.address_order)
     elif args.untagged_clock:
         verify_untagged_clock()
     elif args.midpoint_boundary:
