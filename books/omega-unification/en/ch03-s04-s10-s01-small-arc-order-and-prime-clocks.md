@@ -1,7 +1,6 @@
 # Small-Arc Order and Prime Clock Readouts
 
 ## Which readings agree on a direct arc and two orthogonal legs? {#ou-small-arc-order-comparison}
-
 `MODEL / ARGUED` Start at the identity of the unit quaternions. At a retained positive zero ordinate $\gamma$, form the angles $\Theta=\gamma H$ and $\Theta'=\gamma(H_2-H_1)$ modulo $2\pi$, using independent exponential delays of rate $A>0$. The difference of two such delays has density $Ae^{-A|h|}/2$. Thus $\Theta'$ has the law of $\Theta$ with an independent fair sign. Fold each angle to its distance $s\in[0,\pi]$ from zero on the circle. The resulting distances have the same distribution. In the paired preparation the sign of the principal angle is fair conditional on $s$. [Angular clock and frequency normalization](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-angular-sector-frequency-source)
 
 Choose a total leg length $0<L\le\pi/2$, write $t=s/\pi$, and set $a=Lt$, $b=L(1-t)$. In the single preparation take the shortest geodesic to $Q_+=e^{ia}e^{jb}$. In the paired preparation traverse the two axial legs, using the principal sign before folding to select between $Q_+$ and the reversed product $Q_-=e^{jb}e^{ia}$. Length is angular distance on the unit three-sphere. With coordinates $(w,x,y,z)$ in the basis $1,i,j,k$, multiplication gives
