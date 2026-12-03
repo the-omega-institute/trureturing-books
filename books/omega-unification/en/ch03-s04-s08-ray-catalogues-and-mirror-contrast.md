@@ -943,6 +943,16 @@ $$
 
 The two directions $(3,4)/5$ and $(5,12)/13$ have first coefficients $1/6,2/15$ and second coefficients $19/240,503/3900$ respectively. Both probability curves are strictly increasing near zero. For sufficiently small $e$, the signed gap between prediction intervals is $P_1((1-\delta)e)-P_2((1+\delta)e)=(1-9\delta)e/30+O(e^2)$. Positive values give separation and negative values give overlap. At $\delta=1/9$ the first-order term vanishes and the second-order term is $-509e^2/5265$, giving overlap. Thus for fixed $\delta$, an exact probability measurement guarantees identification for all sufficiently small positive $e$ precisely when $\delta<1/9$. If the probability measurement has absolute error at most $\eta$, subtract a further $2\eta$ from the signed gap to obtain the gap between measured intervals.
 
+<a id="mirror-arc-first-rational-same-duration-pair"></a>
+
+**What is the first pair of different rational octant paths with the same endpoints, fixed speed and elapsed time?** `MODEL` In the [octant clock experiment](#mirror-arc-octant-recover-two-leg-lengths), use rational unit pivots $w=(x,y,z)$ with $z>0$ and identify shapes that exchange $x$ and $y$. Allow arbitrary rational preparations with no waiting on either leg. Measure the height of a pair by the larger of the least common denominators of its two pivots.
+
+`ARGUED` The total angle $\ell$ gives $H=-\cos\ell>0$, satisfying $H^2+2xyH-z^2=0$. Subtract the equations for two rational pivots with the same $H$. If their products $xy$ differ, then $H$ is rational. If the products agree, their values of $z$ and $x^2+y^2$ also agree, fixing the unordered pair $\{x,y\}$. Thus different shapes can coincide only at rational $H$.
+
+The first coincidence has pair height $147$. The pivots are $(2,2,1)/3$ and $(22,142,31)/147$. Both have $H=1/9$, so the prescribed common angular speed gives exactly equal elapsed times. With matched dynamical phases in the forward and reverse loops, $\tan(|\Omega|/2)$ takes the respective values $1/7$ and $31/311$, giving dark-port probabilities $1/50$ and $961/97682$.
+
+An integer enumeration certifies the lower bound. Loop over $1\le d\le147$, $0\le i<d$ and $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$. Keep $d^2-i^2-j^2=k^2$ only for positive integer $k$ with $\gcd(i,j,k,d)=1$. This gives all $2279$ off-floor rational pivots up to coordinate exchange in the stated range. Test whether $(ij)^2+(kd)^2$ is a perfect square $m^2$. Exactly $85$ rows pass and have rational $H$. Group these by the reduced fraction $(m-ij)/d^2$. The sole group with more than one row consists of the displayed pair with $H=1/9$. This finite check includes every smaller denominator.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
