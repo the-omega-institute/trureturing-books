@@ -768,3 +768,21 @@ The exact half-word replay retains the two outer quotient residues along with th
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
 ~~~
+
+#### Local squareclasses at three {#ou-waist-three-six-kummer-twist-three}
+
+On each of the four selected components, the smooth Kummer twist has a $\mathbb Q_3$-point exactly when at least one of the twist parameters $d,e$ has even $3$-adic valuation. Each squareclass has a representative in $\{1,2,3,6\}$. The only plane points with both valuations odd occur for target $6$ with negative middle sign and $d=e=3$ or $d=e=6$. They are isolated singular points with irrational first outer control.
+
+The replay reconstructs each selected outer factor and substitutes the two twist maps above. It covers each projective coordinate by its integral chart and its reciprocal chart with coordinate in $3\mathbb Z_3$. Within each chart it enumerates every pair of residues modulo $3$ of the primitive integral equation. For each retained pair $(r,s)$ it substitutes $(r+3x,s+3y)$, divides by the common coefficient content, and repeats the calculation. Every $3$-adic solution would survive at each step, since the substitutions exhaust the residue balls and division preserves the exact zero set.
+
+For the twelve pairs per component with at least one even valuation, the replay produces a residue zero with a nonzero partial derivative after at most four rescalings. Hensel's lemma gives a smooth point over $\mathbb Q_3$ for each. The two deepest witnesses use the finite charts for target $4$. In the negative middle sign, the pair $(1,3)$ uses $(x,y)\equiv(1,111)\bmod 3^5$ and has final gradient $(2,2)$. In the positive middle sign, the pair $(2,3)$ uses $(13,156)\bmod 3^5$ and has gradient $(1,2)$.
+
+For target $4$ with either sign and for target $6$ with positive middle sign, the successive counts are $7,0$ for each pair. For target $6$ with negative middle sign, the mixed pairs have counts $12,12,0$. For the equal-class pairs the first six counts are $12,12,36,36,36,36$. For $d=e=3$ the last balls are in the reciprocal first-coordinate chart and satisfy $(x,y)\equiv(\pm279,\pm25)\bmod(3^6,3^4)$. For $d=e=6$ they are in the reciprocal second-coordinate chart and satisfy $(x,y)\equiv(\pm17,\pm171)\bmod(3^4,3^6)$. The signs are independent. The plane polynomial is even in each variable.
+
+An exact coordinate certificate gives polynomials $A,B$ with $\deg A=20$ and $\deg B=19$. For the selected outer equation $F$, the replay verifies $F(a,B(a))=F_a(a,B(a))=F_b(a,B(a))=0$ in $\mathbb Q[a]/(A)$. It also checks that $A$ has no rational root. Strong Hensel lifting from $a=379322$ and $a=231359$ gives a root of $A$ in the respective charts. The companion value is $B(a)$. Applying strong Hensel to the two square-root equations places a lift in each displayed positive-sign ball, with the other lifts obtained by sign changes. These are exact singular points because the three identities survive the chart substitutions and denominator clearing.
+
+In each ball, rescale to integral coordinates and make the polynomial primitive. Its reduction modulo $3$ has exactly one zero. The homogeneous quadratic part is anisotropic over $\mathbb F_3$. Translate by the exact singular point. The constant and linear terms vanish. At any other point in its residue class, let $m>0$ be the smaller valuation of the two coordinate differences. The quadratic term has valuation $2m$, and every term of degree at least three has valuation at least $3m$. The equation cannot vanish there. A smooth $\mathbb Q_3$-point above an isolated plane point would have a one-dimensional local analytic neighborhood. The finite normalization map would send infinitely many points in that neighborhood to distinct nearby plane points. This excludes the two remaining pairs on the smooth curves.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-three.py
+~~~
