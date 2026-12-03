@@ -770,3 +770,20 @@ $$
 E=\delta\sqrt{\sum_{r=1}^{90}r^2\sum_{i\ne j}(d_j-d_i)^2}.
 $$
 The extremal singular values of the cyclic matrix are $\sqrt{91}$ and one. For $E<1$ the rational design therefore has two-norm condition number at most $(\sqrt{91}+E)/(1-E)$. For $(a,b)=(22,637)$, evaluating the arctangent in 96-bit real balls gives $\delta<3.470\cdot10^{-7}$ and $E<0.06759$, yielding condition number below $10.31$. With $(309,8947)$ one has $\delta<3.560\cdot10^{-9}$ and $E<0.000694$, giving a bound below $9.547$. The actual controls require only integer powers of one rational rotor. The real angle is used to certify stability against the ideal condition number $\sqrt{91}\approx9.5394$.
+
+## Landau drift against a stationary reference arm
+
+<a id="mirror-arc-octant-stationary-reference-landau-drift"></a>
+
+**What complex phase can a stationary reference arm recover after individual zero timestamps are discarded?** `MODEL / ARGUED` Give each of the [ten two-step histories](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout) a distinct prime $p_j$ and a unit memory tag $m_j$. Add a stationary unit reference $r$. Use the inner product linear in its second argument and set $g_j=\langle r,m_j\rangle$. Only the known phase $\alpha$ is applied to the reference. Equal weighting gives the bright-port intensity
+$$
+W_\alpha(\gamma)=\frac1{121}\Big\|e^{i\alpha}r+\sum_{j=1}^{10}p_j^{i\gamma}m_j\Big\|^2.
+$$
+Let $W_{\alpha,k}^{-}$ negate path $k$. Sample the same positive zero ordinates with multiplicity at each setting, retaining only the total intensity and cutoff height $Y$. The book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula give
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(W_\alpha-W_{\alpha,k}^{-})(\gamma)
+=-\frac{2\log p_k}{121\pi\sqrt{p_k}}\operatorname{Re}(e^{-i\alpha}g_k).
+$$
+Expansion leaves just the cross terms incident to path $k$, each with factor $4/121$. A ratio of two distinct primes, taken in the direction greater than one, is a noninteger and has zero Landau main term. The stationary arm instead leaves frequency $p_k$, whose exponential sum divided by $Y$ tends to $-\log p_k/(2\pi\sqrt{p_k})$. Choosing $\alpha=0,\pi/2$ reads the real and imaginary parts of $g_k$. Dividing by the count $N(Y)$ suppresses each height drift through $Y/N(Y)\to0$. Giving the reference its own eleventh distinct prime clock also makes the first-order height drift vanish. These alternatives specify which reference converts a prime frequency into a measurable mean. [Fixed-frequency formula](https://arxiv.org/abs/2601.18025)
+
+For $p_k=2$, take $m_k=e^{i\pi/4}r$ and the other nine unit tags orthogonal to $r$. Both readings tend to $-\log2/(121\pi)$. Use the first $100000$ positive ordinates in Odlyzko's table and divide by the last ordinate. With input intervals of radius $3\cdot10^{-9}$, sum $\cos(\gamma\log2)$ and $\sin(\gamma\log2)$ separately. Multiply their difference and sum respectively by $4/(121\sqrt2\,\gamma_{100000})$. The resulting enclosures are $[-0.001822190,-0.001822188]$ and $[-0.001823097,-0.001823095]$ for this finite sample. The two exposures require the same height window and zero set. Individual readings within each exposure may be freely reordered. [Zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
