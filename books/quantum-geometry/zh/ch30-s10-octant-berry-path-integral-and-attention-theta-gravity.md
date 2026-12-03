@@ -56,6 +56,46 @@ $$
 | **`[1:1:2]`**（$p=2, q=1$） | 高仰角极区绕行枢轴 | $\mathbf{\frac{2}{3}}$ | $\Omega = 2\arctan(\sqrt{6}-2) \approx 0.845\;\mathrm{rad},\quad \gamma_B \approx -24.20^\circ$ | $\mathbf{\frac{1}{3}}$（深度时钟膨胀） |
 | **`[0:0:1]`**（$p=1, q=0$） | **两次正交最长极弧**（$180^\circ$） | $\mathbf{1}$ | $\Omega = \frac{\pi}{2},\quad \gamma_B = -\frac{\pi}{4}\;(-45^\circ)$ | $\mathbf{0}$（弧长时钟率减半为 $\frac{1}{2}$） |
 
+**四拍局部坐标重置（手工推导）。** 本原射线和四分法的每一步产生三个角胞和一个中心胞，内部分离。连续三次细分得到 $4^3=64$ 个不同分支字，四拍对应局部层级 $L=0,1,2,3$（胞数 $1,4,16,64$）。对有序母胞 $(a,b,c)$，以 $0,1,2,3$ 依次标记子胞 $(a,a+b,a+c)$、$(b,b+c,b+a)$、$(c,c+a,c+b)$、$(a+b,b+c,c+a)$。三位四进制字 $(d_1,d_2,d_3)$ 可编码为 $16d_1+4d_2+d_3\in\{0,\ldots,63\}$，按固定长度解码即可恢复分支。[§30.7.3](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)
+
+令 $B=[b_1,b_2,b_3]$ 的列为选定胞在原始坐标系中的有序本原整数代表。以标准球面八分胞 $Q=\{u\in S^2:u_i\ge0\}$ 为局部坐标域，有双射
+
+$$
+H_B(u)=\frac{Bu}{\lVert Bu\rVert},\qquad H_B^{-1}(x)=H_{B^{-1}}(x)\quad(x\in H_B(Q)),\qquad
+H_{B_1}\circ H_{B_2}=H_{B_1B_2}.
+$$
+
+逆映射与复合式均由两次正归一化的尺度相消得到。把 Output($L=3$) 称为下一帧的 Input($L'=0$) 是地址约定。若下一块三层细分的局部列矩阵为 $M$，则原始坐标中的新胞由 $BM$ 表示。持续保存完整分支字或累积列矩阵，可恢复胞的射线、嵌套关系及几何。要建立真正的 TRUE 程序解码门，仍需给出 FRACTRAN 整数编码、有序分数程序及其对所有合法地址实现上述解码和换帧的正确性证明。冻结的单步等价、确定性及停机稳定定理给出既定程序的求值性质，这里给出的是待实现的地址语义。[§38.14.1.2](ch38-s14-omega-fractran-observer-rational-isa.md#sec-ch38-14-1-2)、[@thm-ch30-attention-theta-omega-axiom-free-anchors]
+
+以 $G=B^{\mathsf T}B$ 度量未归一化坐标中的内积，有 $\langle H_B(u),H_B(v)\rangle=u^{\mathsf T}Gv/\sqrt{(u^{\mathsf T}Gu)(v^{\mathsf T}Gv)}$。球面诱导度量还要计入径向归一化和切空间投影。记 $x=H_B(u)$、$r=\lVert Bu\rVert$，对于 $v,w\in T_uS^2$，微分为 $dH_B(v)=(I-xx^{\mathsf T})Bv/r$，故
+
+$$
+\begin{aligned}
+g_B(u)(v,w)
+&=\frac{v^{\mathsf T}Gw}{u^{\mathsf T}Gu}
+-\frac{(v^{\mathsf T}Gu)(w^{\mathsf T}Gu)}{(u^{\mathsf T}Gu)^2},\\
+H_B^*(d\Omega)
+&=\frac{\det B}{\lVert Bu\rVert^3}\,d\Omega,\qquad
+\gamma_B(H_B(\partial D))=-\frac12\int_D\frac{\det B}{\lVert Bu\rVert^3}\,d\Omega\pmod{2\pi}.
+\end{aligned}
+$$
+
+此处 $d\Omega$ 是单位球面的标准有向面积形式，$D\subset Q$ 按其边界方向取向。面积拉回式由 $x\cdot(dH_B(v)\times dH_B(w))=\det(B)\,u\cdot(v\times w)/r^3$ 得出。按本节自旋 $\frac12$ 的负半立体角约定，须保存列的定向，列次序变化引起的符号由 $\det B$ 携带。
+
+例如连续三次保留 $\mathbf e_1$ 的角胞有 $B=[\mathbf e_1,(3,1,0),(3,0,1)]$，$\det B=1$。其未归一化及归一化格拉姆行列式分别为 $1$ 和 $1/(1\cdot10\cdot10)=1/100$。第二、三列单位向量的内积为 $9/10$，故没有旋转能把这个胞映回标准八分胞。代入 §30.7 的立体角公式，无向面积为 $\Omega=2\arctan(1/(19+6\sqrt{10}))$。沿列序的正向边界，$\gamma_B\approx-0.0263279541$ 弧度。若重置时丢弃 $B$ 所给的诱导度量并按标准八分胞量面积，则相位变为 $-\pi/4$。克莱因瓶比较中的自旋闭合仍需指定连续标架路径及其自旋提升，Chair44 读出仍需指定拼接规则。注意力与时间引力的动力学解释仍属 **MODEL**。[立体角公式](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-octant-area-inverse)、[§30.8.3](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3)、[§30.9.3](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3)
+
+**行列式和非负级数（手工推导）。** §30.7 的递推已证明边和仍为本原向量，故每个中心步将整数行列式的绝对值乘以 $2$，每个角步保持不变。从单位矩阵出发，若 $k$ 个三层块内共有 $C$ 个中心步，则 $|\det B|=2^C$、$\det G=4^C$。归一化格拉姆行列式为 $4^C/P$，其中 $P=\prod_{i=1}^3\lVert b_i\rVert^2$。整数 $\det G$ 的素数赋值为 $v_2(\det G)=2C$、$v_p(\det G)=0$（奇素数 $p$），乘积公式给出 $4^C\,2^{-2C}=1$。约分后的归一化格拉姆行列式分子为 $2^{\max(2C-v_2(P),0)}$。[§31.9.2.2](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-2)
+
+取不限深度的上述四叉树作为解析计数域，令 $W_{3k}$ 为全部长度 $3k$ 的分支字（含 $k=0$ 的空字），$B_w$ 为其累积列矩阵。给每个字指定高度 $H(w)=64^k$ 与权重 $|\det B_w|^t$，其中 $t\in\mathbb R$、$s\in\mathbb C$。恰含 $C$ 个中心步的字有 $\binom{3k}{C}3^{3k-C}$ 个，故有限深度权重总和为 $(3+2^t)^{3k}$，且
+
+$$
+F_t(s)=\sum_{k\ge0}\sum_{w\in W_{3k}}|\det B_w|^t H(w)^{-s}
+=\frac{1}{1-(3+2^t)^3\,64^{-s}}
+\quad\bigl(\operatorname{Re}(s)>\log_4(3+2^t)\bigr).
+$$
+
+这给出一个非负系数的狄利克雷级数（其他整数高度的系数为零），其收敛横坐标恰为 $\sigma_t=\log_4(3+2^t)$，并在实点 $\sigma_t$ 有简单极点。当 $t=0$ 时 $\sigma_0=1$。这是树计数自身的朗道型实轴奇点例子，与 $\zeta$ 的系数或 Weil 测试函数类建立相应恒等式仍待证明。§31.9 的 RH 结论另有冻结证据。[§31.9.2.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-1)、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]
+
 下面在第一张预设实验卡中亲手拖动有理枢轴 $[q:q:p]$，检验最短一次正交弧与最长两次正交弧之间的贝里相位—固有时谱：
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" preset="octant-short-vs-long-berry-path-spectrum" height="540"}

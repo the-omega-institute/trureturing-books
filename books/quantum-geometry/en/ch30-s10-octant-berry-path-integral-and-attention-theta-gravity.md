@@ -56,6 +56,46 @@ Each rational pivot $[q:q:p]$ ($n = \sqrt{2q^2+p^2}$, enclosed solid angle $\tan
 | **`[1:1:2]`** ($p=2, q=1$) | Steep high-latitude polar pivot | $\mathbf{\frac{2}{3}}$ | $\Omega = 2\arctan(\sqrt{6}-2) \approx 0.845\;\mathrm{rad},\quad \gamma_B \approx -24.20^\circ$ | $\mathbf{\frac{1}{3}}$ (deep clock dilation) |
 | **`[0:0:1]`** ($p=1, q=0$) | **2-orthogonal long pole detour** ($180^\circ$) | $\mathbf{1}$ | $\Omega = \frac{\pi}{2},\quad \gamma_B = -\frac{\pi}{4}\;(-45^\circ)$ | $\mathbf{0}$ (arc-length clock rate $\frac{1}{2}$) |
 
+**Four-beat local coordinate reset (manual derivation).** Each primitive-ray-sum split gives three corner cells and one center cell with disjoint interiors. Three successive splits give $4^3=64$ distinct branch words. The four beats correspond to local levels $L=0,1,2,3$ (cell counts $1,4,16,64$). For an ordered parent $(a,b,c)$, label the children $(a,a+b,a+c)$, $(b,b+c,b+a)$, $(c,c+a,c+b)$, $(a+b,b+c,c+a)$ by $0,1,2,3$, respectively. The three-digit base-four word $(d_1,d_2,d_3)$ has code $16d_1+4d_2+d_3\in\{0,\ldots,63\}$, with fixed-length decoding recovering the branch. [§30.7.3](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3)
+
+Let the columns of $B=[b_1,b_2,b_3]$ be the chosen cell's ordered primitive integer representatives in the original coordinates. The standard spherical octant $Q=\{u\in S^2:u_i\ge0\}$ supplies the local domain of the bijection
+
+$$
+H_B(u)=\frac{Bu}{\lVert Bu\rVert},\qquad H_B^{-1}(x)=H_{B^{-1}}(x)\quad(x\in H_B(Q)),\qquad
+H_{B_1}\circ H_{B_2}=H_{B_1B_2}.
+$$
+
+Both the inverse and the composition follow by cancellation of the positive normalization factors. Calling Output($L=3$) the next frame's Input($L'=0$) is an address convention. If $M$ is the local column matrix of the next block of three refinements, the new cell in the original coordinates has matrix $BM$. Keeping the complete branch word or accumulated column matrix allows recovery of the cell's rays, nesting and geometry. Establishing an actual programmed TRUE decoder still requires a FRACTRAN integer encoding, an ordered fraction program and proof that it implements this decoding and frame transition for every valid address. The frozen step equivalence, determinism and halting stability theorems describe evaluation for a given program. The construction here supplies the address semantics to be implemented. [§38.14.1.2](ch38-s14-omega-fractran-observer-rational-isa.md#sec-ch38-14-1-2), [@thm-ch30-attention-theta-omega-axiom-free-anchors]
+
+The matrix $G=B^{\mathsf T}B$ measures inner products in unnormalized coordinates, giving $\langle H_B(u),H_B(v)\rangle=u^{\mathsf T}Gv/\sqrt{(u^{\mathsf T}Gu)(v^{\mathsf T}Gv)}$. The induced spherical metric also incorporates radial normalization and tangent projection. With $x=H_B(u)$, $r=\lVert Bu\rVert$ and $v,w\in T_uS^2$, the differential is $dH_B(v)=(I-xx^{\mathsf T})Bv/r$, so
+
+$$
+\begin{aligned}
+g_B(u)(v,w)
+&=\frac{v^{\mathsf T}Gw}{u^{\mathsf T}Gu}
+-\frac{(v^{\mathsf T}Gu)(w^{\mathsf T}Gu)}{(u^{\mathsf T}Gu)^2},\\
+H_B^*(d\Omega)
+&=\frac{\det B}{\lVert Bu\rVert^3}\,d\Omega,\qquad
+\gamma_B(H_B(\partial D))=-\frac12\int_D\frac{\det B}{\lVert Bu\rVert^3}\,d\Omega\pmod{2\pi}.
+\end{aligned}
+$$
+
+Here $d\Omega$ is the standard oriented area form on the unit sphere, and $D\subset Q$ is oriented according to its boundary. The area pullback follows from $x\cdot(dH_B(v)\times dH_B(w))=\det(B)\,u\cdot(v\times w)/r^3$. Under this section's negative-half-solid-angle convention for spin $\frac12$, the column orientation must be retained, with $\det B$ recording the sign when the column order changes.
+
+For example, retaining $\mathbf e_1$ three times gives $B=[\mathbf e_1,(3,1,0),(3,0,1)]$, with $\det B=1$. Its raw and normalized Gram determinants are $1$ and $1/(1\cdot10\cdot10)=1/100$, respectively. The inner product of the second and third unit columns is $9/10$, so no rotation takes this cell onto the standard octant. The solid-angle formula in §30.7 gives unsigned area $\Omega=2\arctan(1/(19+6\sqrt{10}))$. Along its positively ordered boundary $\gamma_B\approx-0.0263279541$ radians. Discarding the induced metric from $B$ during the reset and measuring area as in the standard octant instead gives phase $-\pi/4$. The Klein-bottle comparison of spin closure still requires a specified continuous frame path and spin lift, and a Chair44 readout requires specified matching rules. The dynamical interpretations of attention and time gravity remain **MODEL**. [Solid-angle formula](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-octant-area-inverse), [§30.8.3](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-3), [§30.9.3](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3)
+
+**Determinants and a nonnegative series (manual derivation).** The recursion in §30.7 establishes that edge sums remain primitive. Each center step therefore doubles the absolute integer determinant and each corner step preserves it. Starting from the identity, if $C$ center steps occur among $k$ blocks of three refinements, then $|\det B|=2^C$ and $\det G=4^C$. The normalized Gram determinant is $4^C/P$, where $P=\prod_{i=1}^3\lVert b_i\rVert^2$. The integer $\det G$ has prime valuations $v_2(\det G)=2C$ and $v_p(\det G)=0$ for odd primes $p$, giving the product formula $4^C\,2^{-2C}=1$. The numerator of the normalized Gram determinant in lowest terms is $2^{\max(2C-v_2(P),0)}$. [§31.9.2.2](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-2)
+
+For analytic counting, take this quadtree at unlimited depth. Let $W_{3k}$ be all branch words of length $3k$ (including the empty word at $k=0$), with accumulated column matrices $B_w$. Assign each word height $H(w)=64^k$ and weight $|\det B_w|^t$, with $t\in\mathbb R$ and $s\in\mathbb C$. There are $\binom{3k}{C}3^{3k-C}$ words with exactly $C$ center steps, so the sum of weights at finite depth is $(3+2^t)^{3k}$ and
+
+$$
+F_t(s)=\sum_{k\ge0}\sum_{w\in W_{3k}}|\det B_w|^t H(w)^{-s}
+=\frac{1}{1-(3+2^t)^3\,64^{-s}}
+\quad\bigl(\operatorname{Re}(s)>\log_4(3+2^t)\bigr).
+$$
+
+This Dirichlet series has nonnegative coefficients (zero at all other integer heights), abscissa of convergence exactly $\sigma_t=\log_4(3+2^t)$, and a simple pole at the real point $\sigma_t$. At $t=0$, $\sigma_0=1$. This is a Landau-type real-axis singularity example for the tree's own counting series. An identity relating it to the coefficients of $\zeta$ or the Weil test-function class remains to be proved. The RH statement in §31.9 has independent frozen evidence. [§31.9.2.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-1), [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]
+
 Sweep the rational pivot $[q:q:p]$ between the 1-orthogonal floor geodesic and the 2-orthogonal pole detour in the first preset card below:
 
 ::: {.viz src="octant-attention-gravity-theta-sandbox" preset="octant-short-vs-long-berry-path-spectrum" height="540"}
