@@ -1,6 +1,6 @@
 # E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps {#sec-appe-l1-jung-exact-cube-gap}
 
-How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights and distance constraints give a written upper bound of $451/512$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights and distance constraints give a written upper bound of $449/510$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
 
 The real coordinate space $\ell_1^d$ has norm $\|x\|_1=\sum_{k=1}^d |x_k|$. Write $F_d(r)$ for the assertion that every nonempty finite cloud $S\subset\ell_1^d$ of diameter at most $1$ has a center $c\in\ell_1^d$ with $\|y-c\|_1\le r$ for every $y\in S$. Allowing any nonempty cloud of diameter at most $1$ gives the assertion $A_d(r)$. Set $J(\ell_1^d)=\inf\{r:A_d(r)\}$. Positive diameters can be rescaled to $1$, and a cloud of diameter zero is covered by a ball centered at its sole site.
 
@@ -270,14 +270,18 @@ Order the four groups by decreasing weight. Call a shore mixed if it selects two
 
 In the second type, omitting a particular combination of a middle pair and a light label from the mixed shores gives $R\le28661/32760$. Thus at least six mixed shores are needed. Full rank requires another shore containing three heavy and two light labels, since otherwise the same vector lies in the null space. At most three coordinates can cover the two lightest labels, one per coordinate. One of these labels therefore belongs to just one selected shore. Fixing it and that shore leaves $855$ allowed layers and gives $R\le296/341<7/8$.
 
-Consequently $R>7/8$ requires $m=A/(2D)>5/42$. Write $k=21A-5D$. If $k\ge2$, then $m-5/42=k/(42D)>1/(42\cdot256)$. If $k=1$, then $D\equiv4\pmod{21}$, and the order-eleven determinant spectrum excludes all three values $277,298,319$ of this residue class in $(256,320]$. Hence $m\ge61/512$ and $R\le1-m\le451/512$. Compactness and the finite intersection property for closed balls extend the bound to bounded clouds. [Three integer certificates for the shore restrictions](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7366232409)
+Consequently, a cloud with $R>7/8$ must have $m>5/42$. [Three integer certificates for the shore restrictions](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7366232409)
+
+For $5/42<m\le11/92$, the endpoint conditions are $D<3n$ and $23n\le8D$. The order-eleven determinant spectrum and the volume bound leave $38$ parameter ranges. The searches modulo $503$ and $509$ each test $2{,}466{,}911{,}788$ candidates and return the same $4{,}367$ full-rank rows with multiplicity. Reconstructing the half-weight shores on the original labels and checking the ranks modulo $331$ gives $1{,}724$ normalized weight types. Their integer cut certificates cover $909{,}833$ admissible layers. The largest certified radius bound is $1786/2043<7/8$. [Weight types, multiplicities and layer certificates](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7366595027)
+
+Thus $R>7/8$ requires $m=A/(2D)>11/92$. Put $k=46A-11D$. If $k\ge2$, then $D\le320$ gives $m-11/92=k/(92D)>1/(92\cdot255)$. If $k=1$, then $D\equiv25\pmod{46}$. The only integer in this residue class in $(255,320]$ is $301$, which the order-eleven determinant spectrum excludes. Hence $m\ge61/510$ and $R\le1-m\le449/510$. Compactness and the finite intersection property for closed balls extend the bound to bounded clouds. [Orrick, §6, Table 2](https://doi.org/10.1007/s00184-005-0410-3)
 
 ::: {.problem #prob-appe-l1-jung-ten-exact title="Determine the Jung constant of $\ell_1^{10}$"}
 What is the exact value of $J(\ell_1^{10})$? The known interval satisfies
 
 $$
-\frac78\le J(\ell_1^{10})\le\frac{451}{512}<\frac{25}{28}.
+\frac78\le J(\ell_1^{10})\le\frac{449}{510}<\frac{25}{28}.
 $$
 
-The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual cap is $7$ in dimensions eight and nine. In dimension ten the frozen cap is $25/3$, and substituting the written radius bound into $r/(1-r)$ gives $451/61$. The corresponding even-dimensional cap is $Q_{h,\kappa}/(1-Q_{h,\kappa})$.
+The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual cap is $7$ in dimensions eight and nine. In dimension ten the frozen cap is $25/3$, and substituting the written radius bound into $r/(1-r)$ gives $449/61$. The corresponding even-dimensional cap is $Q_{h,\kappa}/(1-Q_{h,\kappa})$.
 :::
