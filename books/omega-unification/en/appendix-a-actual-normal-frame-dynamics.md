@@ -600,7 +600,7 @@ K_{ij}=C(\kappa(t_j-t_i))\,\frac{\operatorname{tr}(T_i^*T_j)}{d},
 K^E_{ij}=L(\kappa(t_i+t_j))\,\frac{\operatorname{tr}(T_i^*T_j)}{d}.
 $$
 
-Both are positive semidefinite. Their exact features in the complexified Hilbert–Schmidt matrix space with squared norm $\operatorname{tr}(M^*M)/d$ are $e^{i\kappa\Gamma t_i}T_i$ and $e^{-\kappa\Lambda t_i}T_i$, integrated against the corresponding full mark laws. For a uniformly prepared common unit tangent $V$, the inner products of the transported vectors, with the same sampled mark in both observations, yield these Grams because $\mathbb E VV^T=I/d$. Composition of a marked path multiplies the elapsed factors and ordered tangent matrices. The actual simultaneous reflection carries the input and output calibrations by the same ambient isometry and preserves each normal time, leaving both kernels invariant.
+Both are positive semidefinite. On the complexified Hilbert–Schmidt matrix space take $\|M\|_{\rm HS}^2=\operatorname{tr}(M^*M)/d$; their exact features are $e^{i\kappa\Gamma t_i}T_i$ and $e^{-\kappa\Lambda t_i}T_i$, integrated against the corresponding full mark laws. For a uniformly prepared common unit tangent $V$, sharing the sampled mark between observations gives the same Grams from transported-vector inner products, since $\mathbb E VV^T=I/d$. Path composition multiplies elapsed factors and ordered tangent matrices. Actual simultaneous reflection carries both endpoint calibrations by the same ambient isometry and preserves normal times, leaving both kernels invariant.
 
 For the rational actual direct/folded right join with overlaps $24/25$, $23/41$, and $552/1025$, the clocks agree at $t=\log(1025/552)$. The relative tangent rotation has cosine $1559/1577$ and in dimension three the invariant trace reading is $1565/1577$. Hence the two real-time feature distance squares are determined by the Gram entry $K_{DF}=1565/1577$, giving $\|\Phi_D-\Phi_F\|^2=24/1577$. The Euclidean feature distance square is $L(2\kappa t)\,24/1577>0$. In the rotated plane the fixed unit probe separation is $6/\sqrt{1577}$. The scalar elapsed equivalence and path-dependent frame distinction therefore coexist in an explicitly positive spectral algebra.
 
@@ -610,31 +610,20 @@ $$
 \rho=\frac{\mathbb E\operatorname{tr}(Z_1^*Z_2)/d}
 {\sqrt{\mathbb E\|Z_1\|_{\rm HS}^2\,\mathbb E\|Z_2\|_{\rm HS}^2}}
 =r\,\frac{\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}
-{\sqrt{L(2s_1)L(2s_2)}},
-\qquad \|M\|_{\rm HS}^2=\operatorname{tr}(M^*M)/d .
+{\sqrt{L(2s_1)L(2s_2)}}.
 $$
 
-Then exactly
-
-$$
-0<\rho\le r,\qquad
-\rho=r\quad\Longleftrightarrow\quad
-s_1=s_2\ \text{and}\ \Lambda_1=\Lambda_2\ \text{almost surely}.
-$$
-
-To prove this, the two positive exponential variables have finite nonzero second moments, so normalization cancels $a_1,a_2$ and Cauchy–Schwarz gives the bound. Equality holds exactly when $e^{-s_1\Lambda_1}=c e^{-s_2\Lambda_2}$ almost surely for some $c>0$. Taking logarithms gives $s_1\Lambda_1=s_2\Lambda_2-\log c$. Let $Q(p)$ be the common marginal quantile for $0<p<1$. Positive affine transformations preserve quantiles, so $s_1Q(p)=s_2Q(p)-\log c$ for every $p$. A nondegenerate finite mark has two different finite quantiles; subtracting yields $s_1=s_2$, then $c=1$ and $\Lambda_1=\Lambda_2$ almost surely. Substitution proves the converse. No first or second moment of the marks is required.
+The positive exponential variables have finite nonzero second moments. Normalization cancels $a_1,a_2$, and Cauchy–Schwarz gives $0<\rho\le r$. Equality holds exactly when $e^{-s_1\Lambda_1}=c e^{-s_2\Lambda_2}$ almost surely for some $c>0$, equivalently $s_1\Lambda_1=s_2\Lambda_2-\log c$. Positive affine transformations of the common marginal quantiles $Q(p)$, $0<p<1$, satisfy $s_1Q(p)=s_2Q(p)-\log c$. A nondegenerate finite mark has two distinct finite quantiles; subtraction gives $s_1=s_2$, then $c=1$ and $\Lambda_1=\Lambda_2$ almost surely. Conversely these conditions give $\rho=r$. Saturation thus means precisely equal effective delays and persistent marks, without any first or second mark moment assumption.
 
 For the rational direct/folded witness, insert $r=1565/1577$ and the common $t=\log(1025/552)>0$. Saturation at this one population reading certifies both $\kappa_D=\kappa_F$ and persistence of the absolute mark across routes. In general it certifies $\kappa_1t_1=\kappa_2t_2$, or relative gain $\kappa_1/\kappa_2=t_2/t_1$; the saturation value alone determines neither the common absolute gain nor the detector amplitudes. The witness transports remain different at saturation because $r<1$. This supplements [the equal scalar clock example in G.2](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) with a normalized cross second moment of positive exponential outputs.
 
 The common nondegenerate marginal is essential to the equivalence. If both marks are the same constant $\lambda_0>0$, then $\rho=r$ for any positive $s_1,s_2$. Allowing different marginals also permits saturation with $s_1\ne s_2$ by setting $\Lambda_2=(s_1/s_2)\Lambda_1$. At $r=0$ the reading is always zero, hence its exclusion. The saturation criterion uses exact population readings. The critical-line input is [the imported RH](lean:D5/S3/Zeros/GRH.riemannHypothesis): it makes the frequencies of the book's full zero occurrence law real; zero counting supplies normalization and nondegeneracy. The equivalence itself applies to any $\mu$ as above. Positive exponential response, fixed detector amplitudes, common marginals and registered transport are separate instrument assumptions, which RH does not imply; the test does not identify zero signs.
 
-`ARGUED` **Sharp ceiling and near-saturation stability.** Retain exactly the preceding population model, with fixed positive gains and amplitudes, registered isometries and arbitrary coupling of the common nondegenerate absolute-mark marginal. For fixed $s_1,s_2>0$ put $K=\sqrt{L(2s_1)L(2s_2)}>0$ and $C=L(s_1+s_2)/K$. Then
+`ARGUED` **Sharp ceiling and near-saturation stability.** Retain the preceding population model. For fixed $s_1,s_2>0$ put $K=\sqrt{L(2s_1)L(2s_2)}>0$ and $C=L(s_1+s_2)/K$. The maximum of $\rho/r$ over all common-marginal couplings is exactly $C\le1$; start with the deficit decomposition
 
 $$
 1-\frac{\rho}{r}
-=(1-C)+\frac{L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}{K},
-\qquad
-\max_{\text{couplings of }\mu}\frac{\rho}{r}=C\le1.
+=(1-C)+\frac{L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}{K}.
 $$
 
 Both summands are nonnegative. Log-convexity of $L$ gives the first. The second is the [unequal-delay directed gap](#ou-rh-mark-persistence-stability), with the following quantitative proof. Write $F(u)=\mathbb P(\Lambda_i\le u)$ and $H(u,v)=\mathbb P(\Lambda_1\le u,\Lambda_2\le v)$. The identity $e^{-sx}=\int_x^\infty s e^{-su}du$ and Tonelli give
@@ -672,42 +661,23 @@ Two different mechanisms can give the same positive deficit. Fix $c>0$. Persiste
 
 The compact delay range matters. As $s_1=s_2\downarrow0$, bounded convergence gives $\rho/r\to1$ for every fixed coupling, including independent marks with positive clipped mismatch. For the full absolute RH law, the smallest ordinate $\lambda_0$ has mass $p_0>0$, and bounded convergence gives $e^{\lambda_0u}L(u)\to p_0$ as $u\to\infty$. Persistent marks with $s_2=ks_1$ for fixed $k>0$, $k\ne1$, then satisfy $\rho/r\to1$ as $s_1\to\infty$ despite $|s_1-s_2|\to\infty$.
 
-`ARGUED` **One reference shift per route distinguishes the mechanisms.** Retain the preceding population model and additionally assume that $L$ is known and an additive delay $d>0$, independently calibrated in effective units, can be applied to each route, keeping its detector amplitude, mark marginal and geometry fixed. Each shifted trial multiplies the original response by $e^{-d\Lambda_i}$ using that trial's retained mark. Individual samples need not be shared across experimental settings, but the preparation must be reproducible. A commanded route-time shift under unknown gain requires a different calibration. The three baseline readings are the two squared norms and their cross moment, and two added scalar squared norms give
+`ARGUED` **One reference shift per route distinguishes the mechanisms.** Retain the preceding population model, assume $L$ is known, and allow an additive delay $d>0$ independently calibrated in effective units on each route, preserving amplitude, mark marginal and geometry. Each trial retains its mark and multiplies the response by $e^{-d\Lambda_i}$; settings may use independent samples but must reproduce the same preparation. A commanded route-time shift under unknown gain still needs separate calibration. In addition to the baseline squared norms and cross moment, add one population squared-norm reading $Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d)$ per route. Cancelling amplitudes gives $Q_i(d)/Q_i(0)=R_d(s_i)$, where $R_d(s)=L(2s+2d)/L(2s)$.
 
-$$
-Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d),\qquad
-\frac{Q_i(d)}{Q_i(0)}=R_d(s_i),\qquad
-R_d(s)=\frac{L(2s+2d)}{L(2s)}.
-$$
-
-By the continuous strictly positive second derivative of $h=\log L$ established above, for every $s>0$ we have
+The established continuous, strictly positive second derivative of $h=\log L$ gives
 
 $$
 \frac{d}{ds}\log R_d(s)
 =2\int_{2s}^{2s+2d}h''(u)du>0.
 $$
 
-Thus each ratio uniquely determines $s_i$ within its range, recovering $\kappa_i=s_i/t_i$ and $a_i=\sqrt{Q_i(0)/L(2s_i)}$. The sharp ceiling then gives the exact persistence test
-
-$$
-\frac{\rho}{r}=C(s_1,s_2)
-=\frac{L(s_1+s_2)}{\sqrt{L(2s_1)L(2s_2)}}
-\quad\Longleftrightarrow\quad
-\Lambda_1=\Lambda_2\ \text{almost surely},
-$$
-
-whether or not $s_1=s_2$. If $0<a\le s,\widehat s\le b<\infty$, put $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$. The derivative above is at least $4dm_d$, so $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ implies $|\widehat s-s|\le\eta/(4dm_d)$.
+Each ratio uniquely determines $s_i$ within its range, hence $\kappa_i=s_i/t_i$ and $a_i=\sqrt{Q_i(0)/L(2s_i)}$. Apply the proved ceiling equality case directly: $\rho/r=C(s_1,s_2)$ exactly when $\Lambda_1=\Lambda_2$ almost surely, without requiring equal delays. For $0<a\le s,\widehat s\le b<\infty$, put $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$. The derivative is at least $4dm_d$, so $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ implies $|\widehat s-s|\le\eta/(4dm_d)$.
 
 Two added readings are minimal within this experiment family. Fix $c>0$. Nondegeneracy gives $J=L(c)^2/L(2c)\in(0,1)$. Model A uses persistent marks with $s_1=c$ and $s_2=c+e$. For sufficiently small $e>0$, continuity and strict log-convexity give $J<C(c,c+e)<1$. Model B has both delays equal to $c$ and mixes the diagonal coupling with independent marks, with diagonal weight $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$. Its normalized reading is also $C(c,c+e)$. The positive independent component and nondegenerate marginal make its marks nonpersistent. For any common positive baseline squared norms $q_i$, choose $a_i=\sqrt{q_i/L(2s_i)}$ in each model. Both squared norms and the baseline cross moment $rC(c,c+e)\sqrt{q_1q_2}$ then agree. Route 1 also gives the same $Q_1(x)=q_1L(2c+2x)/L(2c)$ in both models for every added effective delay $x>0$, so even arbitrarily many extra norm readings on that route cannot suffice. Swapping route labels gives the route 2 obstruction. Since the $q_i$ are arbitrary and $C$ is symmetric, the same obstruction holds when the route for the sole added measurement is chosen after the baseline readings. The minimum counts population marginal squared norms in this experiment family.
 
-`ARGUED` **A fixed commanded duration multiplier for the full RH marginal.** For the known full absolute Poisson ordinate law, one fixed integer multiplier replaces the independently calibrated additive effective delay. Retain the preceding positive-response population model and assume that a command multiplies route duration by $k$ while preserving the unknown gain, detector amplitude, registered geometry and full mark marginal. Each retimed trial retains its own single mark throughout and has response $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$. Each setting uses the same repeatable preparation and can draw its own samples. There is an integer $k>1$ depending only on this known marginal, independently of either unknown $s_i>0$, such that
+`ARGUED` **A fixed commanded duration multiplier for the full RH marginal.** Retain the positive-response population model and suppose a command multiplies route duration by $k$, preserving the unknown gain, amplitude, registered geometry and full absolute Poisson ordinate marginal. Settings reproduce the same preparation and may sample independently; each trial retains its mark throughout, with response $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$. There is an integer $k>1$ depending only on this known marginal for which the following function is continuous, strictly decreasing on all of $(0,\infty)$ and onto $(0,1)$:
 
 $$
-R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
-\quad\text{is continuous and strictly decreasing on }(0,\infty)\text{ onto }(0,1),
-\qquad
-\frac{\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2}
-{\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
+R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}.
 $$
 
 Here is an existence criterion for such a $k$. The frozen [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies real ordinates. Count every signed ordinate $\gamma$ with its analytic multiplicity, using the fixed width $b>0$ and normalization $A=b/Z_b(0)$ of this section, so each occurrence has weight $A/(b^2+\gamma^2)$ and $\Lambda=|\gamma|\ge\lambda_0>0$. Here $\lambda_0$ is the smallest absolute ordinate used above. Write $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$. Riemann–von Mangoldt gives $N(x)\lesssim x\log(2+x)$ and $N(2R)-N(R)\sim R\log R/\pi$. For the tilted law $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$ put $m(t)=\mathbb E_t\Lambda$ and $f(t)=tm(t)$. Exponential domination at positive $t$ justifies differentiation, giving $m'(t)=-\operatorname{Var}_t\Lambda$ and $f'(t)=m(t)-t\operatorname{Var}_t\Lambda.$
@@ -723,26 +693,15 @@ t\mathbb E_t\Lambda^2
 =O(\log(1/t)).
 $$
 
-Consequently $f'(t)>0$ on some $(0,B]$ with $0<B<1$. Also $0\le t\Lambda e^{-t\Lambda}\le1/e$ tends pointwise to zero, so bounded convergence and $L(t)\to1$ give $f(t)\to0$. Choose $0<\epsilon<B$ with $f(\epsilon)<\lambda_0B$, then an integer $k>\max(1,m(\epsilon)/\lambda_0)$. If $0<t\le\epsilon$ and $kt\le B$, local strict increase gives $f(kt)>f(t)$. If $0<t\le\epsilon$ and $kt>B$, then $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$. If $t\ge\epsilon$, then $m(t)\le m(\epsilon)<k\lambda_0$, so again $f(kt)\ge k\lambda_0t>tm(t)=f(t)$. Thus $f(kt)>f(t)$ for every $t>0$. Hence
+Consequently $f'(t)>0$ on some $(0,B]$, $0<B<1$. Since $0\le t\Lambda e^{-t\Lambda}\le1/e$ tends pointwise to zero and $L(t)\to1$, bounded convergence gives $f(t)\to0$. Choose $0<\epsilon<B$ with $f(\epsilon)<\lambda_0B$, then an integer $k>\max(1,m(\epsilon)/\lambda_0)$. If $0<t\le\epsilon$ and $kt\le B$, local strict increase gives $f(kt)>f(t)$. If $0<t\le\epsilon$ and $kt>B$, then $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$. If $t\ge\epsilon$, then $m(t)\le m(\epsilon)<k\lambda_0$, so again $f(kt)\ge k\lambda_0t>tm(t)=f(t)$. These cases cover every $t>0$, giving $\frac{d}{ds}\log R_k^{\rm mult}(s)=[f(2s)-f(2ks)]/s<0$ without requiring global monotonicity of $f$.
 
-$$
-\frac{d}{ds}\log R_k^{\rm mult}(s)
-=\frac{f(2s)-f(2ks)}s<0,
-\qquad
-R_k^{\rm mult}(s)
-=\mathbb E_{2s}e^{-2(k-1)s\Lambda}
-\le e^{-2(k-1)s\lambda_0}.
-$$
+The tilted law also gives $R_k^{\rm mult}(s)=\mathbb E_{2s}e^{-2(k-1)s\Lambda}\le e^{-2(k-1)s\lambda_0}$, hence limit zero at infinity; dominated convergence gives limit one at zero. The norm ratios $\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2/\mathbb E\|Z_i\|_{\rm HS}^2=R_k^{\rm mult}(s_i)$ cancel amplitudes, so inversion recovers $s_i$, $\kappa_i$ and $a_i$, followed by the proved ceiling test for persistence. Two added population squared norms remain minimal: set the controlled delay to $c$ in both earlier alternatives, so every multiplier $\ell>1$ gives the same mean $q_1L(2\ell c)/L(2c)$; route swapping and choice after baseline readings remain valid. The integer $k$ exists independently of all unknown delays, and the command must implement $s_i\mapsto ks_i$ exactly in the same registered model; all readings and inversions are at exact population level.
 
-Dominated convergence gives $R_k^{\rm mult}(s)\to1$ as $s\downarrow0$, and the upper bound makes the ratio tend to zero as $s\to\infty$. This proves strict decrease and the stated range. The two route-local ratios each cancel the fixed amplitude, so inversion on $(0,1)$ recovers $s_i$ and then $\kappa_i$ and $a_i$ as above. With the baseline cross moment, the preceding sharp ceiling still gives $\rho/r=C(s_1,s_2)$ if and only if $\Lambda_1=\Lambda_2$ almost surely. The preceding one-route lower bound also remains valid by taking the controlled route delay to be $c$ in both alternatives, since every commanded factor $\ell>1$ gives the same mean $q_1L(2\ell c)/L(2c)$ on that route. The route swap and choice after baseline readings still apply, so two additional population mean squared norms are minimal in this experiment family. The instrument assumption is that the command sends $s_i$ exactly to $ks_i$ with the same registered model. The choice of $k$ is existential and all readings and inverses here are at exact population level.
-
-These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
+These kernels connect directly to the book's prime smoothing. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$. Remove its pole and gamma terms under the composable-window convention to obtain $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$, with real frequencies by the imported RH. The identity $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$ and the Poisson normalization give absolute control of the integrated zero sum for this combined residual, yielding the formula below. Setting $s=\kappa(t_j-t_i)$ in the path Gram leaves its geometric transport factor unchanged:
 
 $$
 C(s)=-\frac{A}{2}\int_0^\infty e^{-b^2 v/2}R_v(s)\,dv .
 $$
-
-Set $s=\kappa(t_j-t_i)$ in the path Gram. This is an exact link to the same prime-power heat smoothing after the stated background removal, with the geometric transport factor unchanged. The integral is applied to the combined residual, whose absolute control follows from the zero sum and the Poisson normalization.
 
 Both path Grams have exactly the same nullspace. For a coefficient vector $z$, group coincident elapsed times into distinct values $s$, and put $M_s=\sum_{i:t_i=s}z_i T_i$. If the real-time feature combination has squared norm zero, every positive-weight actual zero occurrence obeys $\sum_s e^{i\kappa\gamma s}M_s=0$. For different times, apply the fixed-number Landau formula at $x=\exp(\kappa|s-r|)>1$. By critical-line RH, $\sum_{0<\gamma\le Q}e^{i\kappa\gamma(s-r)}=O_x(Q)$. The positive occurrence count is asymptotic to $Q\log Q/(2\pi)$. Expanding the squared norm and averaging over these occurrences, each distinct-time cross term tends to zero, whereas the diagonal terms give $\sum_s\|M_s\|^2$. Thus every $M_s=0$. For the Euclidean feature combination, divide the equation $\sum_s e^{-\kappa\lambda s}M_s=0$ by its least-time factor and let the unbounded actual ordinate tend to infinity. This forces the least-time coefficient to vanish, and induction gives all $M_s=0$. The converse for each Gram is immediate. Their ranks are consequently the sums, over distinct clock groups, of the complex dimensions of the spans of their transport matrices. In particular the full cosine satisfies $|C(\ell)|<1$ at every nonzero real lag, since equality would force all signed phases to coincide, contradicting the fixed-number Landau mean.
 
@@ -756,13 +715,11 @@ when the bracket is positive, where the Hilbert–Schmidt norms use the divided-
 
 If the full signed zero law is truncated and renormalized, with omitted probability $\epsilon_Q$, every entry of either Gram changes by at most $2\epsilon_Q$, because the integrands have modulus at most one. Both truncated matrices remain positive semidefinite as finite feature sums. The weighted tail is $O(\log Q/Q)$ for fixed Poisson width by zero counting and partial summation. For the equal-clock direct/folded real-time example the spectral factor is exactly one on every retained zero, so normalized spectral truncation makes no change to the value $1565/1577$. The route-to-preparation map, shared calibration, and carried mark specify which of these spectral and geometric comparisons is measured.
 
-There is a sharp leading uniform real-time separation coefficient in the original occurrence law. For $j\ge2$ distinct effective times $b_i=\kappa t_i$ of span at most a fixed $B$, let $\delta=\min_{i\ne k}|b_i-b_k|\downarrow0$, and keep $j,B$ fixed. Define $\beta(u)=(\sin(u/2)/(u/2))^2$ and $\tau(x)=(1-|x|)_+$. Then $\beta(u)=\int_{-1}^1\tau(x)e^{iux}dx$ and $0\le\beta\le1$, $u^2\beta(u)\le4$. For the unnormalized smooth zero sum $Q_H(\nu)=\sum_\gamma\beta(\gamma/H)\cos(\nu\gamma)$, the original Poisson feature Gram on distinct times obeys the positive-form inequality
+There is a sharp leading uniform real-time separation coefficient in the original occurrence law. For $j\ge2$ distinct effective times $b_i=\kappa t_i$ of span at most a fixed $B$, let $\delta=\min_{i\ne k}|b_i-b_k|\downarrow0$, keeping $j,B$ fixed. Define $\beta(u)=(\sin(u/2)/(u/2))^2$ and $\tau(x)=(1-|x|)_+$. Then $\beta(u)=\int_{-1}^1\tau(x)e^{iux}dx$, $0\le\beta\le1$ and $u^2\beta(u)\le4$. Put $Q_H(\nu)=\sum_\gamma\beta(\gamma/H)\cos(\nu\gamma)$. Each Poisson occurrence weight is at least $A\beta(\gamma/H)/(b^2+4H^2)$, giving the following positive-form inequality for scalar or Hilbert-valued grouped coefficients:
 
 $$
 [C(b_i-b_k)]\succeq\frac{A}{b^2+4H^2}[Q_H(b_i-b_k)].
 $$
-
-Indeed each occurrence has weight at least $A\beta(\gamma/H)/(b^2+4H^2)$ by the displayed scalar bound. This also applies to Hilbert-valued grouped coefficients.
 
 The even explicit formula gives an exact local prime dictionary. For $H>1/\log2$ and $\nu>1/H$ take the test $h(t)=\beta(t/H)\cos(\nu t)$. With Fourier transform $\hat h(v)=\int h(t)e^{-ivt}dt$ one has $\hat h(v)=\pi H[\tau(H(v-\nu))+\tau(H(v+\nu))]$. The test is entire and quadratically decreasing on each fixed horizontal strip, and $\hat h(0)=0$. Inserting the integral representation of the real digamma term in the explicit formula, the constant part vanishes. Its oscillatory part is $-(2\pi)^{-1}\int_0^\infty e^{-u/4}\hat h(u/2)/(1-e^{-u})\,du$. The absolute interchange is controlled by $\int |h(t)|(1+\log(2+|t|))dt<\infty$, using $1-\cos(ut/2)\le\min(2,u^2t^2/8)$ near $u=0$. Substitution in the remaining integral yields the exact formula
 

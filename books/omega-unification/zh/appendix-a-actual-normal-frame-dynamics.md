@@ -600,7 +600,7 @@ K_{ij}=C(\kappa(t_j-t_i))\,\frac{\operatorname{tr}(T_i^*T_j)}{d},
 K^E_{ij}=L(\kappa(t_i+t_j))\,\frac{\operatorname{tr}(T_i^*T_j)}{d}.
 $$
 
-两者均半正定。在范数平方为 $\operatorname{tr}(M^*M)/d$ 的复化 Hilbert–Schmidt 矩阵空间上，其精确特征分别为 $e^{i\kappa\Gamma t_i}T_i$ 与 $e^{-\kappa\Lambda t_i}T_i$，按相应完整标记律积分。对共同均匀制备单位切向量 $V$，两次观测共享同一抽样标记时，由 $\mathbb E VV^T=I/d$，输运所得向量的内积均值也给出这些 Gram。带标记路径的复合将历时因子及有序切矩阵相乘。实际同时反射以同一环境等距变换搬运输入及输出校准并保持每个法线时间，因此两个核均不变。
+两者均半正定。在复化 Hilbert–Schmidt 矩阵空间上，取 $\|M\|_{\rm HS}^2=\operatorname{tr}(M^*M)/d$；精确特征分别为 $e^{i\kappa\Gamma t_i}T_i$ 与 $e^{-\kappa\Lambda t_i}T_i$，按相应完整标记律积分。对共同均匀制备单位切向量 $V$，两次观测共享同一抽样标记时，由 $\mathbb E VV^T=I/d$，输运向量的内积均值也给出这些 Gram。路径复合将历时因子及有序切矩阵相乘。实际同时反射以同一环境等距变换搬运两端校准并保持法线时间，因此两个核均不变。
 
 在内积为 $24/25$、$23/41$、$552/1025$ 的有理实际直达／折行正交接头中，时钟均为 $t=\log(1025/552)$。相对切向旋转余弦为 $1559/1577$，三维不变迹读数为 $1565/1577$。故两实时特征距离由 Gram 元 $K_{DF}=1565/1577$ 决定，平方距离为 $\|\Phi_D-\Phi_F\|^2=24/1577$。Euclidean 特征距离平方为 $L(2\kappa t)\,24/1577>0$。旋转平面内的固定单位探针差为 $6/\sqrt{1577}$。标量历时等价与路径相关标架差别由此在显式正谱代数上共存。
 
@@ -610,31 +610,20 @@ $$
 \rho=\frac{\mathbb E\operatorname{tr}(Z_1^*Z_2)/d}
 {\sqrt{\mathbb E\|Z_1\|_{\rm HS}^2\,\mathbb E\|Z_2\|_{\rm HS}^2}}
 =r\,\frac{\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}
-{\sqrt{L(2s_1)L(2s_2)}},
-\qquad \|M\|_{\rm HS}^2=\operatorname{tr}(M^*M)/d .
+{\sqrt{L(2s_1)L(2s_2)}}.
 $$
 
-则精确地有
-
-$$
-0<\rho\le r,\qquad
-\rho=r\quad\Longleftrightarrow\quad
-s_1=s_2\ \text{且}\ \Lambda_1=\Lambda_2\ \text{几乎处处}.
-$$
-
-证明如下。两个正指数变量均有有限且非零的二阶矩，故归一化消去 $a_1,a_2$，Cauchy–Schwarz 给出上界。取等当且仅当 $e^{-s_1\Lambda_1}=c e^{-s_2\Lambda_2}$ 几乎处处，其中 $c>0$。取对数得 $s_1\Lambda_1=s_2\Lambda_2-\log c$。令 $Q(p)$ 为共同边际的分位数，$0<p<1$；正仿射变换保持分位数，故每个 $p$ 都满足 $s_1Q(p)=s_2Q(p)-\log c$。非退化且标记有限，保证存在两个不同的有限分位数；相减得 $s_1=s_2$，继而 $c=1$、$\Lambda_1=\Lambda_2$ 几乎处处。逆向直接代入即得。此证明不要求标记具有有限一阶或二阶矩。
+两个正指数变量的二阶矩有限且非零，归一化消去 $a_1,a_2$，Cauchy–Schwarz 给出 $0<\rho\le r$。取等当且仅当 $e^{-s_1\Lambda_1}=c e^{-s_2\Lambda_2}$ 几乎处处，其中 $c>0$，即 $s_1\Lambda_1=s_2\Lambda_2-\log c$。共同边际的分位数 $Q(p)$（$0<p<1$）在正仿射变换下满足 $s_1Q(p)=s_2Q(p)-\log c$。非退化且有限的标记有两个不同的有限分位数，相减得 $s_1=s_2$，继而 $c=1$、$\Lambda_1=\Lambda_2$ 几乎处处。反之，这两个条件直接给出 $\rho=r$，故饱和恰好等价于有效延时相等且标记持久，无需标记的一阶或二阶矩。
 
 对有理直达／折行见证，代入 $r=1565/1577$ 和共同 $t=\log(1025/552)>0$，单次总体饱和值便同时认证 $\kappa_D=\kappa_F$ 与两路绝对标记的持久性。一般情形认证的是 $\kappa_1t_1=\kappa_2t_2$，即相对增益 $\kappa_1/\kappa_2=t_2/t_1$；该饱和值本身不能确定共同绝对增益或探测幅度。即使饱和，见证的两输运仍不同，因为 $r<1$。这补充了 [G.2 的等标量钟例](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)：新增可读量是正指数输出的归一化交叉二阶矩。
 
 共同非退化边际是等价式的必要限制。若两标记恒为同一 $\lambda_0>0$，则任意正 $s_1,s_2$ 都有 $\rho=r$；若允许不同边际，取 $\Lambda_2=(s_1/s_2)\Lambda_1$ 也可在 $s_1\ne s_2$ 时饱和。$r=0$ 时读数恒零，故已排除。饱和判据使用精确总体读数。所用临界线输入是 [导入 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)：它使本书完整零点出现律的频率为实数；零点计数提供其归一化和非退化性。等价式本身适用于任意上述 $\mu$。正指数响应、固定探测幅度、共同边际与配准输运是独立仪器假设，RH 不推出这些假设，也不辨认零点符号。
 
-`ARGUED` **锐上限与近饱和稳定性。** 完整沿用上述总体模型，增益与探测幅度固定且为正，等距变换已配准，共同非退化绝对标记边际允许任意耦合。对固定 $s_1,s_2>0$，令 $K=\sqrt{L(2s_1)L(2s_2)}>0$、$C=L(s_1+s_2)/K$。则
+`ARGUED` **锐上限与近饱和稳定性。** 沿用上述总体模型。对固定 $s_1,s_2>0$，令 $K=\sqrt{L(2s_1)L(2s_2)}>0$、$C=L(s_1+s_2)/K$。所有共同边际耦合中 $\rho/r$ 的最大值恰为 $C\le1$；证明从亏损分解开始：
 
 $$
 1-\frac{\rho}{r}
-=(1-C)+\frac{L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}{K},
-\qquad
-\max_{\text{couplings of }\mu}\frac{\rho}{r}=C\le1.
+=(1-C)+\frac{L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}{K}.
 $$
 
 两项均非负。第一项由 $L$ 的对数凸性得出。第二项为[不等延时的有向差值](#ou-rh-mark-persistence-stability)，其定量证明如下。记 $F(u)=\mathbb P(\Lambda_i\le u)$、$H(u,v)=\mathbb P(\Lambda_1\le u,\Lambda_2\le v)$。由恒等式 $e^{-sx}=\int_x^\infty s e^{-su}du$ 和 Tonelli 定理，有
@@ -672,42 +661,23 @@ $$
 
 延时的紧区间限制不可忽略。当 $s_1=s_2\downarrow0$ 时，由有界收敛，任意固定耦合均有 $\rho/r\to1$，其中包括截断标记均方差为正的独立耦合。对完整绝对 RH 律，最小纵坐标 $\lambda_0$ 的质量为 $p_0>0$，由有界收敛，$u\to\infty$ 时 $e^{\lambda_0u}L(u)\to p_0$。持久标记配以 $s_2=ks_1$，其中固定 $k>0$、$k\ne1$，则 $s_1\to\infty$ 时 $\rho/r\to1$，尽管 $|s_1-s_2|\to\infty$。
 
-`ARGUED` **每路一次参考平移可区分两种机制。** 沿用上述总体模型，另设 $L$ 已知，并能对每路施加独立校准、以有效单位计量的加性延时 $d>0$，保持该路的探测幅度、标记边际与几何不变。每个平移试次在原响应上乘以 $e^{-d\Lambda_i}$，保留该试次的同一标记。不同实验设置无需共享逐个样本，但须可复现同一制备。未知增益下的指令路径时间平移需要另行校准。三个基线读数为两路范数平方及交叉矩，新增两个标量范数平方给出
+`ARGUED` **每路一次参考平移可区分两种机制。** 沿用上述总体模型，另设 $L$ 已知，并能对每路施加独立校准、以有效单位计量的加性延时 $d>0$，保持探测幅度、标记边际与几何不变。每个试次保留同一标记，将原响应乘以 $e^{-d\Lambda_i}$；不同设置可独立取样，但须复现同一制备。未知增益下的指令路径时间平移仍需另行校准。除两路基线范数平方及交叉矩外，每路新增一个总体范数平方读数 $Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d)$。幅度消去后，$Q_i(d)/Q_i(0)=R_d(s_i)$，其中 $R_d(s)=L(2s+2d)/L(2s)$。
 
-$$
-Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d),\qquad
-\frac{Q_i(d)}{Q_i(0)}=R_d(s_i),\qquad
-R_d(s)=\frac{L(2s+2d)}{L(2s)}.
-$$
-
-由上文 $h=\log L$ 的连续严格正二阶导数，对每个 $s>0$ 有
+已证 $h=\log L$ 的二阶导数连续且严格正，故
 
 $$
 \frac{d}{ds}\log R_d(s)
 =2\int_{2s}^{2s+2d}h''(u)du>0.
 $$
 
-故每个比值在其值域内唯一确定 $s_i$，继而恢复 $\kappa_i=s_i/t_i$ 与 $a_i=\sqrt{Q_i(0)/L(2s_i)}$。锐上限于是给出精确持久性判据
-
-$$
-\frac{\rho}{r}=C(s_1,s_2)
-=\frac{L(s_1+s_2)}{\sqrt{L(2s_1)L(2s_2)}}
-\quad\Longleftrightarrow\quad
-\Lambda_1=\Lambda_2\ \text{几乎处处},
-$$
-
-无需 $s_1=s_2$。若 $0<a\le s,\widehat s\le b<\infty$，令 $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$。上式导数至少为 $4dm_d$，故 $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ 蕴含 $|\widehat s-s|\le\eta/(4dm_d)$。
+每个比值在其值域内唯一确定 $s_i$，继而恢复 $\kappa_i=s_i/t_i$ 与 $a_i=\sqrt{Q_i(0)/L(2s_i)}$。直接应用已证锐上限的取等刻画：$\rho/r=C(s_1,s_2)$ 当且仅当 $\Lambda_1=\Lambda_2$ 几乎处处，无需两延时相等。对 $0<a\le s,\widehat s\le b<\infty$，令 $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$。导数至少为 $4dm_d$，故 $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ 蕴含 $|\widehat s-s|\le\eta/(4dm_d)$。
 
 在此实验族内，两个新增读数为最少。固定 $c>0$，由非退化性有 $J=L(c)^2/L(2c)\in(0,1)$。模型 A 采用持久标记，令 $s_1=c$、$s_2=c+e$。对充分小的 $e>0$，连续性与严格对数凸性给出 $J<C(c,c+e)<1$。模型 B 令两延时均为 $c$，以权重 $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$ 混合对角耦合与独立耦合。其归一化读数同为 $C(c,c+e)$。独立部分权重为正且边际非退化，故标记不持久。对任意共同基线范数平方 $q_i>0$，各模型取 $a_i=\sqrt{q_i/L(2s_i)}$，便同时匹配两范数及交叉矩 $rC(c,c+e)\sqrt{q_1q_2}$。第一路在两模型中还对每个新增有效延时 $x>0$ 给出相同的 $Q_1(x)=q_1L(2c+2x)/L(2c)$，故只在该路增加任意多个范数读数仍不足。交换路标即得第二路的反例。由于 $q_i$ 可任取且 $C$ 对称，即使读取基线后才选择唯一新增测量所在路线，同一反例仍适用。这个最小读数计数适用于上述总体边际范数平方实验族。
 
-`ARGUED` **完整 RH 边际下的固定指令时长倍乘。** 对已知的完整绝对纵坐标 Poisson 律，一个固定整数倍乘即可替代独立校准的加性有效延时。沿用上述正响应总体模型，假设指令将路径时长乘以 $k$，同时保持未知增益、探测幅度、配准几何与完整标记边际不变。每个重定时试次全程保留自己的同一标记，响应为 $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$。不同设置可使用不同样本，但制备须可复现。存在仅依赖该已知边际、与任一未知 $s_i>0$ 无关的整数 $k>1$，使
+`ARGUED` **完整 RH 边际下的固定指令时长倍乘。** 沿用上述正响应总体模型，设指令将路径时长乘以 $k$，保持未知增益、探测幅度、配准几何与完整绝对纵坐标 Poisson 边际不变。各设置复现同一制备，可独立取样；每个试次全程保留其标记，响应为 $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$。存在仅依赖该已知边际的整数 $k>1$，使下列函数在整个 $(0,\infty)$ 上连续严格递减且满射到 $(0,1)$：
 
 $$
-R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
-\quad\text{在 }(0,\infty)\text{ 上连续严格递减，值域为 }(0,1),
-\qquad
-\frac{\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2}
-{\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
+R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}.
 $$
 
 以下给出这样的 $k$ 的存在判据。冻结的 [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供实纵坐标。按解析重数计入全部带符号纵坐标 $\gamma$，仍取本节的固定宽度 $b>0$ 与归一量 $A=b/Z_b(0)$，使每次出现的权重为 $A/(b^2+\gamma^2)$，并令 $\Lambda=|\gamma|\ge\lambda_0>0$。这里 $\lambda_0$ 是前述最小绝对纵坐标。记 $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$。Riemann–von Mangoldt 计数给出 $N(x)\lesssim x\log(2+x)$ 及 $N(2R)-N(R)\sim R\log R/\pi$。对倾斜律 $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$，记 $m(t)=\mathbb E_t\Lambda$、$f(t)=tm(t)$。正 $t$ 处的指数支配允许求导，得到 $m'(t)=-\operatorname{Var}_t\Lambda$ 和 $f'(t)=m(t)-t\operatorname{Var}_t\Lambda.$
@@ -723,26 +693,15 @@ t\mathbb E_t\Lambda^2
 =O(\log(1/t)).
 $$
 
-因此 $f'(t)>0$ 在某个 $(0,B]$ 上成立，其中 $0<B<1$。又因 $0\le t\Lambda e^{-t\Lambda}\le1/e$ 且逐点趋零，有界收敛与 $L(t)\to1$ 给出 $f(t)\to0$。选取 $0<\epsilon<B$ 使 $f(\epsilon)<\lambda_0B$，再选整数 $k>\max(1,m(\epsilon)/\lambda_0)$。若 $0<t\le\epsilon$ 且 $kt\le B$，局部严格递增给出 $f(kt)>f(t)$。若 $0<t\le\epsilon$ 且 $kt>B$，则 $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$。若 $t\ge\epsilon$，则 $m(t)\le m(\epsilon)<k\lambda_0$，所以仍有 $f(kt)\ge k\lambda_0t>tm(t)=f(t)$。这证明了全局比较 $f(kt)>f(t)$，无需 $f$ 全局递增。于是
+因此 $f'(t)>0$ 在某个 $(0,B]$ 上成立，其中 $0<B<1$。由 $0\le t\Lambda e^{-t\Lambda}\le1/e$、逐点趋零及 $L(t)\to1$，有界收敛给出 $f(t)\to0$。选取 $0<\epsilon<B$ 使 $f(\epsilon)<\lambda_0B$，再选整数 $k>\max(1,m(\epsilon)/\lambda_0)$。若 $0<t\le\epsilon$ 且 $kt\le B$，局部严格递增给出 $f(kt)>f(t)$。若 $0<t\le\epsilon$ 且 $kt>B$，则 $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$。若 $t\ge\epsilon$，则 $m(t)\le m(\epsilon)<k\lambda_0$，仍有 $f(kt)\ge k\lambda_0t>tm(t)=f(t)$。这覆盖全部 $t>0$，故 $\frac{d}{ds}\log R_k^{\rm mult}(s)=[f(2s)-f(2ks)]/s<0$，无需 $f$ 全局递增。
 
-$$
-\frac{d}{ds}\log R_k^{\rm mult}(s)
-=\frac{f(2s)-f(2ks)}s<0,
-\qquad
-R_k^{\rm mult}(s)
-=\mathbb E_{2s}e^{-2(k-1)s\Lambda}
-\le e^{-2(k-1)s\lambda_0}.
-$$
+倾斜律还给出 $R_k^{\rm mult}(s)=\mathbb E_{2s}e^{-2(k-1)s\Lambda}\le e^{-2(k-1)s\lambda_0}$，故无穷端极限为零；控制收敛给出零端极限为一。两路范数比 $\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2/\mathbb E\|Z_i\|_{\rm HS}^2=R_k^{\rm mult}(s_i)$ 消去幅度，反演即可恢复 $s_i$、$\kappa_i$ 与 $a_i$，再用已证锐上限判定持久性。最少仍需两个新增总体范数平方：在前述两备选模型中令受控路延时均为 $c$，则每个倍乘 $\ell>1$ 都给出相同均值 $q_1L(2\ell c)/L(2c)$；交换路标及基线后选路的论证不变。这里 $k$ 的存在与全部未知延时无关，指令须在同一配准模型中精确实现 $s_i\mapsto ks_i$；读数及反演均为精确总体量。
 
-$s\downarrow0$ 时由控制收敛，$R_k^{\rm mult}(s)\to1$，上界则使 $s\to\infty$ 时该比值趋零。这完成严格递减及值域的证明。两路局部比值各自消去固定幅度，在 $(0,1)$ 上反演即可恢复 $s_i$，继而如上恢复 $\kappa_i$ 与 $a_i$。使用基线交叉矩，前述锐上限仍给出 $\rho/r=C(s_1,s_2)$ 当且仅当 $\Lambda_1=\Lambda_2$ 几乎处处。前述单路下界也保留，在两种备选模型中令受控路延时同为 $c$，则任意指令倍乘 $\ell>1$ 都给出相同的该路均值 $q_1L(2\ell c)/L(2c)$。交换路标及基线后的选路论证仍适用，故此实验族内最少需要两个新增总体范数平方均值。仪器模型要求指令将 $s_i$ 精确变为 $ks_i$，并沿用同一配准模型。这里对 $k$ 的选择是存在性的，所有读数及反演均在精确总体层面。
-
-这些核还直接连接原书素数平滑。令 $P_v(s)$ 为在 $\pm\log n$ 的双侧素数幂权重的方差 $v$ Gaussian 平滑，按可复合平滑窗口一节的约定去除极点与 gamma 项，得余项 $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$。导入 RH 使频率为实数。由 $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$，Poisson 律的绝对可和性允许对该整体余项积分，得到
+这些核直接连接原书素数平滑。令 $P_v(s)$ 为在 $\pm\log n$ 的双侧素数幂权重的方差 $v$ Gaussian 平滑，按可复合平滑窗口的约定去除极点与 gamma 项，得余项 $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$。导入 RH 给出实频率。由 $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$ 和 Poisson 归一量，零点和对整体余项的积分提供绝对控制，得到下式；在路径 Gram 中取 $s=\kappa(t_j-t_i)$，几何输运因子保持不变：
 
 $$
 C(s)=-\frac{A}{2}\int_0^\infty e^{-b^2v/2}R_v(s)\,dv .
 $$
-
-在路径 Gram 中取 $s=\kappa(t_j-t_i)$。这是去除所述背景后与同一素数幂热平滑的精确连接，保持几何输运因子。积分作用于整体余项，其绝对控制由零点和及 Poisson 归一量给出。
 
 两路径 Gram 还具有完全相同的零空间。对系数向量 $z$，将相同历时合并为不同值 $s$ 并令 $M_s=\sum_{i:t_i=s}z_i T_i$。若实时特征组合平方范数为零，则每个正权实际零点出现满足 $\sum_s e^{i\kappa\gamma s}M_s=0$。对不同时间，在固定数 $x=\exp(\kappa|s-r|)>1$ 应用 Landau 公式。由临界线 RH，$\sum_{0<\gamma\le Q}e^{i\kappa\gamma(s-r)}=O_x(Q)$，而正纵坐标出现数渐近于 $Q\log Q/(2\pi)$。展开平方范数并对这些出现取平均，不同时钟的交叉项皆趋零，对角项给出 $\sum_s\|M_s\|^2$，故每个 $M_s=0$。对 Euclidean 特征组合，将 $\sum_s e^{-\kappa\lambda s}M_s=0$ 除以最小时间的指数因子，令无界实际纵坐标趋于无穷，迫使最小时间的系数为零，归纳得所有 $M_s=0$。两 Gram 的逆向均直接成立。其秩遂为各不同时间组输运矩阵所张复空间维数之和。特别在任意非零实滞后 $\ell$，完整余弦满足 $|C(\ell)|<1$，因为取等要求全部带符号相位相同，与固定数 Landau 均值矛盾。
 
@@ -756,13 +715,11 @@ $$
 
 若截断完整带符号零点律并重新归一，遗漏概率为 $\epsilon_Q$，任一 Gram 元改变至多 $2\epsilon_Q$，因为各被积量的模至多为一。截断矩阵作为有限特征和仍半正定。由零点计数及分部求和，固定 Poisson 宽度下带权尾为 $O(\log Q/Q)$。在等时钟实时直达／折行实例中，每个保留零点的谱因子精确为一，故归一后的谱截断不会改变 $1565/1577$。路径到制备的映射、共同校准及携带标记规定所测量的谱或几何比较。
 
-原始出现律上的实时分离还有锐的统一首项系数。对跨度至多为固定 $B$ 的 $j\ge2$ 个不同有效时钟 $b_i=\kappa t_i$，令 $\delta=\min_{i\ne k}|b_i-b_k|\downarrow0$，保持 $j,B$ 固定。定义 $\beta(u)=(\sin(u/2)/(u/2))^2$、$\tau(x)=(1-|x|)_+$。则 $\beta(u)=\int_{-1}^1\tau(x)e^{iux}dx$ 且 $0\le\beta\le1$、$u^2\beta(u)\le4$。令未归一光滑零点和 $Q_H(\nu)=\sum_\gamma\beta(\gamma/H)\cos(\nu\gamma)$，原始 Poisson 不同时钟特征 Gram 具有正形式比较
+原始出现律上的实时分离还有锐的统一首项系数。对跨度至多为固定 $B$ 的 $j\ge2$ 个不同有效时钟 $b_i=\kappa t_i$，令 $\delta=\min_{i\ne k}|b_i-b_k|\downarrow0$，保持 $j,B$ 固定。定义 $\beta(u)=(\sin(u/2)/(u/2))^2$、$\tau(x)=(1-|x|)_+$。则 $\beta(u)=\int_{-1}^1\tau(x)e^{iux}dx$ 且 $0\le\beta\le1$、$u^2\beta(u)\le4$。令 $Q_H(\nu)=\sum_\gamma\beta(\gamma/H)\cos(\nu\gamma)$。每个 Poisson 出现权至少为 $A\beta(\gamma/H)/(b^2+4H^2)$，故对标量或 Hilbert 值分组系数均有正形式比较
 
 $$
 [C(b_i-b_k)]\succeq\frac{A}{b^2+4H^2}[Q_H(b_i-b_k)].
 $$
-
-确实由标量界，每个出现的权至少为 $A\beta(\gamma/H)/(b^2+4H^2)$。该比较也适用于 Hilbert 值分组系数。
 
 偶显式公式给出精确局部素数词典。对 $H>1/\log2$、$\nu>1/H$ 取测试 $h(t)=\beta(t/H)\cos(\nu t)$。按 Fourier 变换 $\hat h(v)=\int h(t)e^{-ivt}dt$，有 $\hat h(v)=\pi H[\tau(H(v-\nu))+\tau(H(v+\nu))]$。测试在每个固定水平带上整且二次衰减，$\hat h(0)=0$。在显式公式中插入实 digamma 项的积分表示，常数部分消失，振荡部分为 $-(2\pi)^{-1}\int_0^\infty e^{-u/4}\hat h(u/2)/(1-e^{-u})du$。由 $u=0$ 附近 $1-\cos(ut/2)\le\min(2,u^2t^2/8)$，绝对交换受 $\int |h(t)|(1+\log(2+|t|))dt<\infty$ 控制。在剩余积分中作替换即得精确公式
 
