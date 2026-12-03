@@ -926,3 +926,21 @@ $$
 - <a id="mirror-arc-cubic-clock-sharp-axial-trough"></a> [在上一实验中，波形的正峰和负峰都能用有理起点精确制备吗？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-cubic-clock-sharp-axial-trough)
 - <a id="mirror-arc-two-unsigned-speed-reads-prime-signal"></a> [取绝对值的观察者，最少需要哪些制备来读出同一轴角的素数幂信号？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-two-unsigned-speed-reads-prime-signal)
 - <a id="mirror-arc-unsigned-axial-phase-collision"></a> [从钟速大小能否重建整个轴向角？](appendix-g-rational-clock-gap-readouts.md#mirror-arc-unsigned-axial-phase-collision)
+
+## 半拍门转移与两种盲切
+
+<a id="mirror-arc-native-tick-readout-law-gap"></a>
+
+**六十四门的仪表要保留哪些标签，才分得出一拍和两拍？** `MODEL` 从十二个射影旋子标签 $x\in A_4$ 中任选起点，每一拍独立、等概率抽取一个原生地址。按[原生门的转移律](appendix-a-complementary-calibration-design.md#mirror-arc-native-fractional-clock-gate-law)，终点分为三个各含四个标签的陪集。仪表用同一个确定函数 $f$ 给每个标签指定一种输出。令 $\mu_i$ 为第 $i$ 个陪集内四个输出各取权 $1/4$ 所得的分布，$\bar\mu=(\mu_1+\mu_2+\mu_3)/3$。对同一起点重复试验，比较一拍和两拍的完整输出分布。
+
+`ARGUED` 若起点属于陪集 $i$，经过 $t=1,2$ 拍所得的读数分布为 $\bar\mu+4^{-t}(\mu_i-\bar\mu)$。因为终点在每个陪集内均匀，而三个陪集间的转移保留常数分量、每拍将零和分量乘 $1/4$。所以在所有起点上两种输出分布都相同，恰好要求三个陪集各自的四个输出构成相同的多重集。举例来说，在各陪集内分别把四个标签赋予数字 $1,2,3,4$，观察者每拍后都能读到两比特，却不能由这个末端读数的分布分辨拍数。
+
+若多重集不同，在最容易区分的起点，两分布之间的总变差至少为 $1/32$，至多为 $1/8$。总变差按事件概率之差的最大绝对值定义。选一个在三个陪集出现次数 $n_i$ 不全相等的输出，令 $\bar n=(n_1+n_2+n_3)/3$。三个整数若极差至少为二，则 $\max_i|n_i-\bar n|\ge1$；极差为一时，一侧有两个相同整数，最大偏差为 $2/3$。这一事件在一拍与两拍的概率差为 $3|n_i-\bar n|/64$。仅给一个标签亮灯的二值仪表达到下界。另一方面，$\bar\mu$ 中有 $1/3$ 来自 $\mu_i$，故 $\|\mu_i-\bar\mu\|_{\rm TV}\le2/3$；乘上 $1/4-1/16=3/16$ 即得上界。输出陪集名的仪表达到上界。这里检验的是独立抽取原生门地址的端点分布。
+
+<a id="mirror-arc-two-blind-cuts-same-endpoint"></a>
+
+**两位观察者各自看不出走了一拍还是两拍，把同一终点的读数对齐以后能看出吗？** `MODEL` 使用[十二个射影标签上的六十四门实验](appendix-a-complementary-calibration-design.md#mirror-arc-native-fractional-clock-gate-law)，每拍独立均匀抽取地址。将三个四元陪集标为 $C_0,C_1,C_2$。在每个陪集内任选两个标签记作 $u=0$，余下两个记作 $u=1$。第一只仪表读 $F=u$，第二只读 $G=u\mathbin{\oplus}\mathbf1_{C_0}$，其中 $\oplus$ 是模二加法。两只仪表可共同读取一个终点，不改变经典门抽样。
+
+`ARGUED` 无论给定哪一个输入和哪一个输出陪集，两只仪表的单独读数都各为公平比特。对只保留 $F$ 的观察者，即使把许多拍后的比特按顺序记下来，每一步的新比特在给定全部过去状态后仍然公平；故任意固定次数的读数是独立公平的。观察者若在相邻两次读数之间插入一个未记录的原生门拍，同一串记录仍有同样的分布。单独使用 $G$ 也一样。
+
+在同一终点共同读取时，$F\oplus G=\mathbf1_{C_0}$。从 $C_0$ 中的任意初态出发，一拍后该事件概率为 $1/2$；两拍后为 $1/3+(2/3)4^{-2}=3/8$。因此同一终点的联合读数在一拍与两拍间有 $1/8$ 的总变差。给定异或结果后，$F$ 是公平比特，$(F,G)$ 的剩余分布与拍数无关，所以 $1/8$ 也是精确值。若两只仪表各自读取一次独立重复制备，两读数的联合分布在两种拍数下都是均匀的四种组合。这个实例把“同一空间的两个观测切片”落实为可检验的操作要求，即保留它们是否来自同一个终点。

@@ -320,7 +320,9 @@ $$
 
 展开 $\Re(\zeta'/\zeta)$ 后，对每个整数 $n\ge2$，得到系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$ 的 $J_T(\lambda\pm\log n)$。所有加号项及 $n\notin[x/2,2x]$ 的减号项用 $|J_T(v)|\le2/|v|$ 控制，再用 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 求和。后一界可逐个区间 $[n-1,n]$ 积分 $\log(t+1)t^{-\sigma}$ 得到。
 
-在 $[x/2,2x]$ 内保留最近的素数幂 $q$。其余素数幂中，第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 合并各项即得尖截断估计。文献式 (1.6) 给出带大 O 余项的统一公式。上面的数值常数来自本节的逐项估计。[Ford、Soundararajan 与 Zaharescu，第 4 页式 (1.6)](https://arxiv.org/pdf/0805.2745#page=4) [三组素数钟的无标签端口读数](ch03-mixed-prime-power-windows.md#ou-three-clock-erased-ports)
+在 $[x/2,2x]$ 内保留最近的素数幂 $q$。其余素数幂中，第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 合并各项即得尖截断估计。文献式 (1.6) 给出带大 O 余项的统一公式。上面的数值常数来自本节的逐项估计。[Ford、Soundararajan 与 Zaharescu，第 4 页式 (1.6)](https://arxiv.org/pdf/0805.2745#page=4) 这条公式还给出一个对仪器安装原点一致的结论。固定素数 $p$，按重数取 $0<\gamma\le T$ 的全部零点相位 $\{\gamma\log p/(2\pi)\}$。对固定整数 $m\ge1$，令 $x=p^m$。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，第 $m$ 个傅里叶均值是 $\sum x^\rho/(\sqrt{x}\,N(T))$；固定 $x$ 的陆道主项为 $-T\Lambda(x)/(2\pi)$，而 $N(T)\sim T\log T/(2\pi)$。所有非零次平均因此趋于零，Weyl 判别给出圆弧差异度 $D_T\to0$。在等终端的腰球曝光算例中，计圈与连续往返快门的时刻分布函数都由转动后的圆弧求值，两路各自的分位偏差至多为 $D_T$。取 $0<e\le1/8$，按[一转和两转的腰球路线与回闭后相同的终端旋子](https://github.com/the-omega-institute/trureturing-books/blob/f7eadafaf566c1717c8ab6ee21b38eecd0d61796/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)以相同恒速曝光。此时第一路活动段的读数密度大于 $0.4802$，第二路两段各大于 $1.0268$ 和 $0.2793$。各段归一化前缀的斜率为相应密度的倒数，平台上为零，连续拼接后分别以 $2.1$ 和 $3.6$ 为 Lipschitz 上界。[三段密度的区间证明](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366617343) 因此经验共律误差半径与均匀曝光半径相差至多 $(2.1+3.6)D_T/2=2.85D_T$，对两路原点同时成立。取 $e_T=\arctan(\log2/T)$，均匀曝光半径趋于 $1/8$，经验半径也有此极限。 [快门分位界与实际相位差异](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367149219) 这个极限还有无条件的收敛阶。星差异 $D^*$ 以一端固定在零点的区间定义，所以任意圆弧的差异至多 $2D^*$。对每个固定 $p$，Fujii 给出无条件界 $D^*=O_p(\log\log T/\log T)$，Hlawka 在 RH 下给出 $O_p(1/\log T)$。均匀半径为 $1/8-(1+\sqrt2)e^2/16+O(e^4)$，所以经验半径对 $1/8$ 的误差分别具有同样的上界，且对所有安装一致。 [两项差异估计的文献与半径展开](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367293468)
+
+[三组素数钟的无标签端口读数](ch03-mixed-prime-power-windows.md#ou-three-clock-erased-ports)
 
 ## 分辨逐渐缩小的弧需要多少次零点谱读数？ {#ou-exposure-shrinking-arc-counts}
 
@@ -740,6 +742,32 @@ $$
 分离后的部分带符号和已有超过目标尺度的正贡献。对 $1\le s\le B$，令 $U=T/s$、$V=1+\max_{k\in R}k\log p\asymp |R|$。由 $[U/4,U/2]$ 内两个正纵坐标组成的有序对和有 $\asymp U^2L^2$ 个，将其分入 $O(UV)$ 个宽度为 $1/(8V)$ 的箱。对箱计数用 Cauchy–Schwarz，至少有常数倍的 $U^3L^4/V$ 个同箱四元组。若其中某个交叉差不超过 $W$，一个纵坐标须在另一纵坐标的 $W$ 邻域内，且同箱约束把第四个纵坐标限制在单位区间内。四类交叉差合计至多剔除 $O(U^2(W+1)L^4)$ 个四元组。由 $(W+1)V=o(U)$，该比例趋于零。两组同号的对和本就超过 $W$。
 
 对剩余四元组，由 $a_s(\gamma)=\int_0^{1/U}e^{t/2+i\gamma t}dt$，四个系数的乘积之模至少为常数倍的 $U^{-4}$，辐角在 $[-1,1]$ 内。在每个观测中心和 $H_s$ 支集上的每个 $v$，$e^{i(k\log p+v)\Delta}$ 增加的辐角绝对值至多为 $1/8$。$H_s$ 非负且质量有固定正下界，故每项积分的实部至少为常数倍的 $U^{-4}$。交换两对纵坐标得到共轭项，仍在所选集合内。对 $s$ 积分后，这些项的带符号贡献至少为常数倍的 $T^{4/5}L^5/|R|$。目标估计需要集合外的项与此子和相消。
+
+**原窗口上的中心化素数相关。** 取 $X=p^k$、$q=e^{s/T}$、$c(m)=\Lambda(m)-1$，令 $D_s(x)=\sum_{x<m\le qx}c(m)$。中心化素数增量恰为 $D_s(x)+\{x\}-\{qx\}$。对允许重复整数的有序四元组，记最小及最大项为 $m_-,m_+$。在区间 $[l,u]$ 内，四项都落在 $(x,qx]$ 中的长度为 $K(l,u;q;m)=[\min(u,m_-)-\max(l,m_+/q)]_+$。故加权四次矩的精确算术形式为
+
+$$
+A_T=\frac{T^2}{B|R|}\sum_{k\in R}\int_0^B\frac{X^{-3}}{(1+s)^2}
+\sum_{m_1,m_2,m_3,m_4}\prod_i c(m_i)
+\left[K(X/2,2X;q;m)+qK(X/(2q),2X/q;q;m)\right]ds.
+$$
+
+在两个精确窗口中作代换 $x=Xe^v$ 后，余下的 $x$ 幂相消。小数部分修正有界，支集上 $x\gg T^2L^{-A}$，加权测度总质量为 $O(T^2/B)$，故修正的四次范数为 $O(T^{-11/20}L^{A/2})$。由 Minkowski 不等式及前述显式公式尾界，$|I_{T,T^{3/2}}^{1/4}-A_T^{1/4}|\ll T^{3/40}L^{5/4}+o(1)$。两个矩中，一个能取严格低于 $7/20$ 的幂次上界，当且仅当另一个也能取这样的上界。[精确重叠长度复演](../replay/prime-four-zero-arithmetic-overlap.py)
+
+**消去短整数差。** 当 $H\ge0$ 时，有某对满足 $|m_i-m_j|\le H$ 的四元组对 $A_T$ 的合计带符号贡献为 $O((H+1)^2L^C)$。令 $\delta=s/T$、$h=\delta X$，取上式中的任一 $x$ 窗口。若 $h\ge1$，同一局部显式公式给出 $\int |D_s(x)|^2dx\ll X^2\delta\log^2(2+1/\delta)$。直接证明时，先以对数窗口上的紧支集光滑上界函数积分辅助零点和的平方。由其傅里叶衰减及单位区间零点计数，每个纵坐标与另一纵坐标的绝对傅里叶权之和为 $O(\log(2+|\gamma|))$。用 $2ab\le a^2+b^2$ 得 $\sum_\gamma\min(\delta,(1+|\gamma|)^{-1})^2\log(2+|\gamma|)\ll\delta\log^2(2+1/\delta)$。Fatou 不等式及半密度的变量代换给出 $X^2$ 因子。取整误差多出 $O(X)$，在 $h\ge1$ 时可吸收。
+
+对六个对差约束作容斥。任一非空约束集在四个带标签的位置上构成一幅图，按连通分量分别求和。孤立点贡献带符号的 $D_s(x)$。令 $D=\min(H+1,C_0 h)$、$Z=\log(2X)$，对大小为 $r\ge2$ 的连通分量沿生成树选整数，绝对值之和为 $O(hD^{r-1}Z^r)$。四种分量大小 $2+1+1$、$2+2$、$3+1$、$4$ 的上界依次为 $O(hDZ^2D_s(x)^2)$、$O(h^2D^2Z^4)$、$O(hD^2Z^3|D_s(x)|)$、$O(hD^3Z^4)$。由二次矩与 Cauchy–Schwarz 不等式及 $D\le C_0h$，各项积分除以 $X^3$ 后均为 $O((H+1)^2\delta^2(Z+\log(2+1/\delta))^4)$。$h<1$ 时，每个 $x$ 对应的整数个数有固定上界，任一整数对应的 $x$ 区间长为 $O(\delta X)$，故归一化后的全部贡献为 $O(\delta Z^4/X)$。$\log X$ 为 $T$ 的多对数阶且 $X>T^2L^{-A}$，按上式权对 $s$ 积分即得所述界。
+
+取 $H=0$ 即消去所有重复整数指标。取 $H=\lfloor T^{7/40-\nu}\rfloor$、$0<\nu<7/40$ 时，只需证明其余四个互异整数、六个对差均超过 $H$ 的带符号和有严格低于 $7/20$ 的幂次上界。余下估计沿用原重叠长度和观测截断。
+
+**较大的聚集截断。** 除成对截断外，还可消去含三个位置跨度不超过 $D_3$ 或四项跨度不超过 $D_4$ 的贡献。三项连通分量及带符号孤立点的图在步长平均前为 $O((D_3+1)^2\delta^{3/2}X^{-1/2}(Z+\log(2+1/\delta))^4)$。边长上界不超过 $D_4+D_3+H$ 的四项连通图贡献 $O((D_4+D_3+H+1)^3\delta Z^4/X)$。这是上面生成树计数尚未用 $h\ge1$ 化简的形式。步长平均分别给出因子 $T^{1/2}/\sqrt{BX}\ll T^{-3/5}L^C$、$T/(BX)\ll T^{-6/5}L^C$，后者的步长积分再给一个对数。对成对、三项及四项跨度约束作容斥时仍只出现这些分量类型。因此 $D_3=T^{19/40-\nu}$、$D_4=T^{31/60-\nu}$ 也可在严格低于 $7/20$ 的幂次内消去。
+
+**积分后的端点权。** 重叠权只依赖两端 $n,m$。令 $J_B(y)=[(1+y)^{-1}-(1+B)^{-1}]_+$，其中 $y\ge0$。把 $K+qK$ 对 $s$ 按 $(1+s)^{-2}$ 积分，恰得
+
+$$
+\int_{X/2}^{\min(2X,n)} J_B(T\log(m/x))\,dx+\int_{\max(X/2,m)}^{2X}J_B(T\log(x/n))\,dx,
+$$
+
+空区间贡献为零。第一个窗口中 $x\le n$，步长下界为 $T\log(m/x)$。平移窗口按 $q$ 缩放后有 $x\ge m$，步长下界为 $T\log(x/n)$。当端点位于固定内部子区间且 $s_0=T\log(m/n)\le B$ 时，精确权为 $T^{-1}\int_{s_0}^B(m e^{-y/T}+n e^{y/T})J_B(y)\,dy$。故 $s_0$ 趋于 $B$ 时内部权二次消失。余下带符号和只需对两个极值整数和其间两项求和，系数中的步长积分已经消去。
 
 ### Montgomery 低频带仍允许三个素数轴的高频聚集 {#ou-three-clock-infinite-small-alpha-obstruction}
 
