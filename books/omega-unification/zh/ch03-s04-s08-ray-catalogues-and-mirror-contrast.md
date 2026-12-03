@@ -953,6 +953,20 @@ $$
 
 这项保证使用已标定的端点响应和由外部零点纵坐标确定的格点、权重。若 $Q/\sqrt{\log T}\to\infty$，由 $N(T)=O(T\log T)$ 得到与原读数相同的素数幂极限。在 $T=284,Q=16$ 的 128 个零点上，$m=2,4,6$ 的高度归一化读数依次约为 $-0.072603,-0.054323,0.000619$，与各自的理想有限和之差的绝对值约为 $0.001240,0.000933,0.000241$。
 
+<a id="mirror-arc-octant-equal-clock-phase-interval"></a>
+
+**在八分球中，知道钟份额以后，几何相位还有多少自由？** `MODEL` 在《量子几何》§30.7 的闭球面八分体取 $e_1,e_2$ 为两端点。把 §30.10 中线上的中转点推广到任意单位向量 $w=(x,y,z)$，其中 $x,y,z\ge0$。走最短大圆弧 $e_1\to w\to e_2$，沿直达弧折返。比较仪记录 $\det G(e_1,w,e_2)=z^2$ 及按该模型定义的底面钟份额 $1-z^2$。把这份额换算为随行钟的秒数仍需给出时空度规和行进时程。[八分球的定义](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [中线实验](https://github.com/the-omega-institute/trureturing-books/blob/2c1bff7593f8085ff5ac9667624e4c8f0c0c2b7d/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+`ARGUED` 设 $\Omega$ 为闭路所围的有向立体角，$t=\tan(|\Omega|/2)$，$r=\sqrt{1-z^2}$。球三角形公式给出 $t=z/(1+x+y)$，其中分子为三个顶点行列式的绝对值，分母为一加三个两两内积之和。固定 $0<z<1$ 时，八分球内可取得的全部值为
+
+$$
+\frac{z}{1+\sqrt2\,r}\ \le\ t\ \le\ \frac{z}{1+r}.
+$$
+
+因为 $x^2+y^2=r^2$，$x+y$ 在四分之一圆上连续取遍 $[r,\sqrt2\,r]$。中线 $x=y$ 取得最小相位幅度，边界 $xy=0$ 取得最大相位幅度。反过来，由 $z,t$ 可求和 $s=x+y=z/t-1$ 及积 $xy=(s^2-r^2)/2$，所以这两个读数把中转点确定到交换 $x,y$ 为止。
+
+`MODEL` 用等振幅相干叠加同一闭路的正向与逆向，共同起止于 $e_1$，匹配动力学相位。两方向的自旋半几何相位为 $\pm\Omega/2$，暗端口概率为 $\sin^2(\Omega/2)=t^2/(1+t^2)$。取 $w=(4/5,0,3/5)$ 和 $w'=(12/25,16/25,3/5)$，两条中转路线的端点及钟份额 $16/25$ 相同，$t$ 却分别为 $1/3$ 和 $15/53$，暗端口概率分别为 $1/10$ 和 $225/3034$。因此，只要相干制备和复合条件成立，即可用两个有理数检验相同钟份额是否足以预言相同的输运读数。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
