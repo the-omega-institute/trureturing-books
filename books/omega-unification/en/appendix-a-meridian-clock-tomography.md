@@ -300,6 +300,24 @@ c++ -std=c++20 -O2 books/omega-unification/replay/half-duty-five-moment-certific
 /tmp/half-duty-five-moment
 ```
 
+### Can smooth turns preserve the same-endpoint measurement rates? {#ou-forward-clock-lorentz-smooth-routes}
+
+`MODEL / ARGUED` Parameterize by $\tau=s+t$ and put $a=ds/d\tau$, so the other velocity component is $1-a$. On a span of radius $r$ around a turn, join $a_-$ to $a_+$ using the integral $H$ of a smooth even kernel. Since $H(-x)=1-H(x)$, the $s$ displacement is still $r(a_-+a_+)$, and the $t$ displacement is preserved as well. The transition joins smoothly to the constant velocities. Both coordinates remain monotone within the rectangle defined by the span endpoints.
+
+The endpoint increment $z(\tau)\,d\tau$ is unaffected. For $x=a(1-a)$ the directional residual is $G_x=z(\sqrt{1+2dwx/z}-1)$. Its derivative $dw/\sqrt{1+2dwx/z}$ is at most $2d$. A route with $J$ turns therefore changes its reading by at most $CdJr$. Choose disjoint smoothing spans so the total change for either pair is of the same order as the observation tolerance $\eta$. The two comparisons then attain the original error orders. The normalized velocity derivative of the smoothed path is $O(1/r)$ in each turn span.
+
+The scalar binary gate also admits a smooth selector with the same linear moments. Let the gate have $k+1$ distinct switches $a_i$, with jump signs $\sigma_i$. Smooth with an even kernel of half-width $\delta$ and allow the centers to move to $r_i$. The contribution of switch $i$ to moment $j$ becomes $\sigma_i(1-\mathbb E(r_i+\delta Z)^{j+1})/(j+1)$, where $Z$ has the even kernel density. This formula is polynomial in the centers and even in the width. At $\delta=0$ its derivative in the centers is a signed Vandermonde matrix. The implicit function theorem moves each center of a fixed gate by $O(\delta^2)$ to keep moments through degree $k$ exact. These are the linear moments of the scalar selector.
+
+### Can direction moments allow wider smooth turns? {#ou-forward-clock-lorentz-smooth-direction-moments}
+
+`MODEL / ARGUED` For the long comparison, write the directional residual as $G_x=dwx+d^2H_x$, with $H_x$ uniformly bounded on the parameter range. To keep the smoothing effect at the second-order scale, match the moments of $x=a(1-a)$ through degree $k$ exactly between the two routes in each cell.
+
+First choose an even binary gate. On the positive half, match only the even moments. The substitution $y=t^2$ gives the ordinary moment problem with positive measure $dy/(2\sqrt y)$ and $\lfloor k/2\rfloor+1$ interior switches. Use controls satisfying $a(-t)=1-a(t)$. Each coordinate advances by half the cell width and $x$ is even. Smooth the interior turns and bring both controls to $(1/2,1/2)$ at the cell ends with all higher derivatives zero there. The cells join smoothly, including when the sign weight swaps their two paths.
+
+Let $\delta$ be the normalized turn half-width. The even moments of the direction contrast have a polynomial extension in the positive switch centers and $\delta$. At $\delta=0$ the center derivative columns are $2x_2\sigma_i(1,r_i^2,\ldots,r_i^{2\lfloor k/2\rfloor})$, where $\sigma_i$ is the right-minus-left jump. The implicit function theorem moves the centers by $O(\delta)$ to preserve the exact moments. The modified control differs from the original only on $O_k(\delta)$ times the cell length.
+
+To compare the smooth and original designs, subtract the degree-$k$ Taylor polynomial of $w$ within each cell. Both direction contrasts kill its moments, so $dwx$ contributes only the local remainder. Integrate $d^2H_x$ over the modified part. For total width $h$ and maximum cell length $h/m$, the normalized change is $O_k\bigl(\delta[1+(L/d)(h/m)^\beta]\bigr)$. Taking $m=\lceil d^{-1/\beta}\rceil$ allows a relative turn width of order $Lh^\beta$ at the original accuracy.
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
