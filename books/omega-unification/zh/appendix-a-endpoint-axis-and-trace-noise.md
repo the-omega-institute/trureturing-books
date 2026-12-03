@@ -53,6 +53,127 @@ $$
 
 为得到 Lipschitz 构造，取 $1,i$、四个满足 $s_1=1$ 的半单位，以及两个满足 $s_1=-1$、$s_2=1$ 且 $s_3$ 各取一符号的半单位。记 $p=(c,x)$、$w=(y,z)$、$a=c+x$ 与 $b=c-x$。前六报告对四个半单位按符号平均，给出 $pp^\mathsf T$、$yz$、$ay$ 及 $az$。在两个新增迹中扣除 $b^2$、$y^2+z^2$ 与已知带符号交叉项，给出 $b(y+z)$、$b(y-z)$。故观测还给出全部 $pw^\mathsf T$。若两个单位提升的报告接近，则要么两者的平面范数都离零有正距离，要么两者的横向范数都离零有正距离，因为平面范数平方差受报告差的常数倍控制。在第一种情形下，$pp^\mathsf T$ 在符号意义下以 Lipschitz 精度恢复 $p$，且 $\|pw^\mathsf T\|_{\mathrm F}/\|p\|$ 恢复横向范数。第二种情形下，由单位范数恒等式以 Lipschitz 精度恢复横向范数，再以该范数除 $pw^\mathsf T$。两个单位横向因子的内积绝对值至多为一，因此归一化张量的 Frobenius 距离控制平面坐标的射影距离。两种估计给出一致线性商弦距界。在正则商空间点作光滑扰动给出匹配的线性下界。
 
+## 未知共同标架下的两次普通路线调用 {#ou-body-shared-frame-ordinary-pair}
+
+两条闭路分别落在同一共轭类，仍可保留相互之间的输运关系。[腰部的同报路线](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)给出这样的几何实例。若只能各运行一次普通路线，单态比较能读出相对输运的射影标量，并且在下述随机标架模型中达到精确最优风险。
+
+`MODEL` 固定已知的两条基点闭路，均包含同一返回腿，其 $SU(2)$ 提升写为
+
+$$
+U=wI+\mathrm i a\sigma_u,\qquad V=wI+\mathrm i a\sigma_v,
+\qquad w,a\ge0,\quad w^2+a^2=1,\quad u\cdot v=\kappa\in[-1,1].
+$$
+
+这里 $u,v$ 是单位三维向量，$\sigma_n=n\cdot(\sigma_x,\sigma_y,\sigma_z)$ 是 Pauli 矩阵组合。一次路线调用提供普通自旋量子比特信道 $X\mapsto UXU^\dagger$ 或 $X\mapsto VXV^\dagger$。每对曝光前，独立抽取隐藏的 Haar 元素 $G\in SU(2)$，两次调用分别使用同一个共轭 $GUG^\dagger$、$GVG^\dagger$。$G$ 独立于假设和曝光前全部量子存储，实验者没有与 $G$ 相关的旁寄存器或对它的访问。假设 $h=0$ 时，参照和待测路线都为 $U$；$h=1$ 时，参照为 $U$，待测为 $V$，先验各为 $1/2$。
+
+允许任意输入、输出辅助寄存器和量子存储，以及两次调用之间任意已知、与假设无关的量子仪器。所有制备与处理规则均不依赖未知假设。保留仪器的全部经典结果后，它是一个完全正保迹映射 $\mathcal M$。每对内恰有一次参照调用和一次待测调用，采用第一次调用前选定的任一定序；允许的省略或提前停止可用不再读取的辅助比特补齐调用。路线内部不可访问，调用既无逆路线或受控路线，也无相干叠加的调用顺序。
+
+`ARGUED` 令
+
+$$
+s=\tfrac12\operatorname{tr}(U^\dagger V)=w^2+a^2\kappa,
+\qquad \delta=\arccos s\in[0,\pi],\qquad p=1-s^2=\sin^2\delta.
+$$
+
+任意允许策略的两输出态 $\rho_0,\rho_1$ 均满足 $\|\rho_1-\rho_0\|_1/2\le p$，且此界可达。因此一对调用的最优等先验错误率精确为
+
+$$
+R_1^*=\frac{1-p}{2}=\frac{s^2}{2}.
+$$
+
+射影相对标量 $s^2$ 不受共同共轭或任一提升变号影响；这里的 $U^\dagger V$ 用于计算不变量，无须作为路线执行。分别观察任一单次调用的 Haar 平均信道均无假设信息。若两次调用各自抽取独立标架，则整个两调用过程也无信息。
+
+若在同一假设下连续 $n$ 对各用独立的新共同标架，每对内的两次调用相邻，跨对允许任意量子存储、纠缠和经典反馈，则最优等先验风险满足
+
+$$
+\max\{0,(1-np)/2\}\ \le\ R_n^*\ \le\ (1-p)^n/2.
+$$
+
+::: proof
+先看无信息结论。对单位方向 $n$，定义
+
+$$
+\begin{aligned}
+\mathcal C_n&=w^2\operatorname{Id}+a^2\mathcal P_n+wa\mathcal L_n,\\
+\mathcal P_n(X)&=\sigma_nX\sigma_n,\qquad
+\mathcal L_n(X)=\mathrm i[\sigma_n,X].
+\end{aligned}
+$$
+
+Haar 平均使一次矩为零，二次矩为 $\delta_{ij}/3$，故两条路线的单调用平均都为 $\overline{\mathcal C}=w^2\operatorname{Id}+(a^2/3)\sum_{j=x,y,z}\mathcal P_{e_j}$。独立标架下，即使有任意 $\mathcal M$，两假设的过程均为 $\overline{\mathcal C}\mathcal M\overline{\mathcal C}$，其中未调用寄存器上补恒等映射。独立刷新此实验任意多对也保持完全相同。
+
+为达到共同标架的界，制备 $\lvert\Psi^-\rangle=(\lvert01\rangle-\lvert10\rangle)/\sqrt2$，一比特通过参照，另一比特通过待测，再测量是否仍为单态。对任意 $U\in SU(2)$，$(U\otimes U)\lvert\Psi^-\rangle=\lvert\Psi^-\rangle$，且
+
+$$
+\langle\Psi^-\rvert(U\otimes V)\lvert\Psi^-\rangle
+=\tfrac12\operatorname{tr}(U^\dagger V)=s.
+$$
+
+所以每个隐藏标架下，非单态结果在 $h=0$ 时概率为零，在 $h=1$ 时概率为 $p$。非单态时判 $h=1$，否则判 $h=0$，错误率为 $(1-p)/2$。这使用 Andersson、Jex 与 Barnett 的双量子比特单态比较法，*Comparison of unitary transforms*（2003），[DOI:10.1088/0305-4470/36/9/310](https://doi.org/10.1088/0305-4470/36/9/310)；所核对的 [arXiv:quant-ph/0208153v1](https://arxiv.org/abs/quant-ph/0208153v1) §II.2，式 (21)–(26) 给出单态及其不同变换检出概率。下面给出本模型中涵盖任意中间仪器的上界。
+
+设 $\chi\in SO(3)$ 为 $G$ 的像，$r=\chi u$、$t=\chi v$。先调用参照时，两假设的差映射为
+
+$$
+\Delta_{\mathcal M}
+=\mathbb E[(\mathcal C_t-\mathcal C_r)\mathcal M\mathcal C_r].
+$$
+
+右侧第一调用中的恒等项因两边缘平均相同而消失。绕 $u,v$ 所张平面的法向转 $\pi$ 可同时使两向量变号；共线时取任一垂直轴。Haar 不变性使 $(r,t)$ 与 $(-r,-t)$ 同分布。$\mathcal P$ 为偶、$\mathcal L$ 为奇，因此混合项也消失，只留下
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}
+={}&a^4\mathbb E[(\mathcal P_t-\mathcal P_r)\mathcal M\mathcal P_r]\\
+&+w^2a^2\mathbb E[(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal L_r].
+\end{aligned}
+$$
+
+给定 $r$，$t$ 在 $r\cdot t=\kappa$ 的圆上均匀。取 $r^\perp$ 中任一正交单位对 $e,f$，其条件一、二次矩给出
+
+$$
+\begin{aligned}
+\mathbb E[\mathcal P_t-\mathcal P_r\mid r]
+&=(1-\kappa^2)[(\mathcal P_e+\mathcal P_f)/2-\mathcal P_r],\\
+\mathbb E[\mathcal L_t-\mathcal L_r\mid r]
+&=(\kappa-1)\mathcal L_r.
+\end{aligned}
+$$
+
+确切地，$t=\kappa r+\sqrt{1-\kappa^2}(e\cos\phi+f\sin\phi)$，对均匀 $\phi$ 平均即可；$\kappa=\pm1$ 时圆缩为一点，同式仍成立。以 $\|\cdot\|_\diamond$ 表示允许任意辅助系统的稳定迹范数。完全正保迹映射及 Pauli 共轭的该范数为一；左右乘 $\sigma_r$ 的范数各为一，故 $\|\mathcal L_r\|_\diamond\le2$。条件平均、三角不等式和复合的次乘性于是给出
+
+$$
+\begin{aligned}
+\|\Delta_{\mathcal M}\|_\diamond
+&\le2a^4(1-\kappa^2)+4w^2a^2(1-\kappa)\\
+&=2(1-\kappa)a^2[2w^2+(1+\kappa)a^2]\\
+&=2[1-(w^2+a^2\kappa)^2]=2p.
+\end{aligned}
+$$
+
+先调用待测时，差映射改为 $\mathbb E[\mathcal C_r\mathcal M(\mathcal C_t-\mathcal C_r)]$。同一边缘与奇偶消去后，余下 $\mathcal P_r\mathcal M(\mathcal P_t-\mathcal P_r)$ 和 $\mathcal L_r\mathcal M(\mathcal L_t-\mathcal L_r)$；给定同一个 $r$ 使用上述条件矩，得到相同界。已知交换可把不同被调用比特送入统一调用寄存器。仪器的条件反馈包含在固定的 $\mathcal M$ 及其经典记录中，因此此估计涵盖任意辅助输入及全部无条件策略，不能通过只保留某个测量分支提高总判别率。初态、末端处理和测量的迹范数收缩给出输出半迹距至多 $p$。等先验二元态判别公式 $R=(1-\|\rho_1-\rho_0\|_1/2)/2$ 与单态构造合起来证明精确最优值。
+
+所有边界均包含在计算中。$a=0$ 时两信道恒等；$\kappa=1$ 时两提升相同；$w=0,\kappa=-1$ 时两提升相反，仍是同一信道。由于 $s$ 是两个单位四元数提升的欧氏内积，$p=0$ 当且仅当 $V=\pm U$，即两普通信道相同，此时任何对数的风险均为 $1/2$。$p=1$ 当且仅当 $s=0$，单态测量一对即可精确判别。
+
+对独立刷新标架的 $n$ 对，把全 $h=0$ 过程逐对替换为 $h=1$。每次替换前的任意存储均独立于该对的新标架；刚证得的辅助系统一致界使每次输出半迹距至多增加 $p$。后续处理收缩迹距，故混合过程的望远镜求和给出半迹距至多 $\min\{1,np\}$，即所述风险下界。每对独立使用单态，任一非单态结果就判 $h=1$，其错误率为 $(1-p)^n/2$，给出上界。零对时风险为 $1/2$。固定 $0<\epsilon<1/2$ 且 $0<p<1$，达到风险至多 $\epsilon$ 的最小对数 $N_\epsilon$ 满足
+
+$$
+\left\lceil\frac{1-2\epsilon}{p}\right\rceil
+\le N_\epsilon\le
+\left\lceil\frac{\log(2\epsilon)}{\log(1-p)}\right\rceil.
+$$
+
+因此 $p\to0$ 时 $N_\epsilon=\Theta(p^{-1})$。此处给出阶数和上下界，并未给出一般 $n$ 对的精确最优风险。跨对保持同一个隐藏标架时，旧存储可与下一对标架相关，望远镜论证所用的独立性不再成立。
+:::
+
+应用于[腰部同半径、同轴量的分支](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative)，取参照 $q_1$，待测 $q_1$ 或 $q_3$。源构造在共同物理标架中给出正标量、相同虚半径、相同端点、实际弧长与恒速时长。经典 RH 输入 [@thm-ou-ch03-imported-rh] 用于选择充分大的正零点纵坐标，源段落的 Cayley 标定给出
+
+$$
+\delta=\frac{\gamma^{-4}}{192}+O(\gamma^{-6}),\qquad
+p=\frac{\gamma^{-8}}{36864}+O(\gamma^{-10}).
+$$
+
+故在这里指定的无噪自旋信道实验中，每对独立刷新共同标架时，固定错误率的最优预算为 $\Theta(\gamma^8)$ 对，每对两次普通调用。源段落可执行相对闭环时读到的同一个 $\sin^2\delta$，现在由两次前向调用的单态比较读出。几何与 RH 提供路线及标定；提供相干量子比特、辅助系统和单态测量属于这里另列的读出模型，不由几何提升或 RH 自动构成，也不据此断言 TFT 或 $\Omega$-FRACTRAN 控制器可原生实现任意连续输运。
+
 ## 弱支轴向零点的长墙过渡 {#ou-body-intrinsic-tip-unequal-wall}
 
 `ARGUED` 在弱支构造中取正的法向腿角比例 $X,M,Y$，沿用三分量输运计算的有向登记。记 $L=\log(1/\epsilon)$，以 $V$ 表示精确相对输运的反对称向量。近恒等的单位旋子提升为 $q=w+\mathbf v$，满足 $V=2w\mathbf v$。记 $\chi$ 为使用公共返回腿的两条端点轴读数之差。因各闭路输运均为 $I+O(\epsilon^2)$，它与 $e\cdot V$ 相差 $O(\epsilon^4)$。[不等法向腿角](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)
