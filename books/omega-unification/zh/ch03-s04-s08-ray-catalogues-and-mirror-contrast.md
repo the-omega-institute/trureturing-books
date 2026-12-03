@@ -976,7 +976,7 @@ $$
 
 ## 本节实验所用的圆弧与门
 
-- <a id="mirror-arc-eight-octant-clock-metric"></a> [静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric)
+- <a id="mirror-arc-eight-octant-clock-metric"></a> [静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric) · <a id="mirror-arc-octant-berry-dark-port-poles"></a> [同一条贝里回路用两种方式读相位，素幂级数的实极点还会重合吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-dark-port-poles) · <a id="mirror-arc-octant-linear-readout-exit"></a> [同一个线性读数可以对应相差一帧的两条门历史吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-linear-readout-exit) · <a id="mirror-arc-octant-angular-readout-conditioning"></a> [一个固定的线性读头能判定多少个帧边界？](appendix-g-octant-gate-area.md#mirror-arc-octant-angular-readout-conditioning) · <a id="mirror-arc-octant-berry-divisor-overlap"></a> [同一只贝里读头能从乘积缺额读出两个整数是否互素吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-divisor-overlap)
 - <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [只读到达终点的钟，能否恢复途中何时沿哪个方向变慢？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction)
 - <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [共端点的两轴钟实验能否放在克利福德环面上，并回到同一条霍普夫纤维？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)
 - <a id="mirror-arc-axis-conformal-clock-holonomy"></a> [一次与两次坐标直角转弯读出同一钟时，平行输运也一定相同吗？](appendix-a-lorentz-clock-recovery.md#mirror-arc-axis-conformal-clock-holonomy)
