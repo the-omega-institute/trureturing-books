@@ -185,7 +185,7 @@ Concatenate two segments of duration fractions $p,1-p$, with means $M_j$ and def
 $$
 \Delta=p\Delta_1+(1-p)\Delta_2+p(1-p)\|M_1-M_2\|^2 .
 $$
-The last term is accessible from the two segment clocks and arclengths. It quantifies the effect of replacing the two segment means by a single allocation.
+The last term is accessible from the two segment clocks and arclengths. It is the additional deficit due to the difference between their means. If both means equal $(7/10,7/10)$, this term vanishes and the combined deficit is $1/50$.
 
 <a id="mirror-arc-four-rates-endpoint-clock-match"></a>
 
@@ -242,3 +242,13 @@ $$
 \int_0^1 t^m u_{P_m}(t)\,dt=(-1)^{m+1}m!\,2^{-m(m+3)/2}.
 $$
 For $Q_m$ the sign reverses. Since $dt=5(dX+d\Theta)/7$ and $u\,dt=5(dX-d\Theta)$, this is a linear combination of readings of degree $m+1$. For every prescribed finite order one can therefore construct two different schedules agreeing through that order with rational speeds and dyadic switching times.
+
+## Clock moments with a bounded switch count
+
+<a id="mirror-arc-bounded-switch-clock-moments"></a>
+
+**If a beat has at most $s$ speed changes, do [finitely many clock moments](#mirror-arc-arbitrary-finite-clock-signature) identify the complete switching schedule?** `MODEL` Use the two known speeds with $u(t)=5(r-q)\in\{-1,1\}$. Allow real switching times and ignore values at individual switching instants. Keep consecutive readings $L_j=\int_0^1 t^j u(t)\,dt$.
+
+`ARGUED` The difference between two schedules has at most $s$ alternations of sign on its nonzero intervals. Between sample points of opposite difference sign both schedules must switch at least once. Choose a real polynomial of degree at most $s$ with a root at each change of sign, including changes separated by a zero interval. Its overall sign can be chosen so its product with the difference is nonnegative almost everywhere and positive on an interval. Equality of $L_0,\ldots,L_s$ would force this integral to vanish. These moments thus determine the schedule up to equality almost everywhere.
+
+For $s\ge1$, retaining only $L_0,\ldots,L_{s-1}$ permits a pair with identical readings. Use switch times $t_j=[1-\cos(j\pi/(s+1))]/2$ and alternate signs between them. Under $t=(1-\cos\theta)/2$ the signal becomes $\operatorname{sgn}\sin((s+1)\theta)$. For $k<s$ the function $(1-\cos\theta)^k\sin\theta$ contains only sine frequencies at most $s$, orthogonal to this sign function on $[0,\pi]$. Thus the schedule and its sign reversal give zero for the first $s$ moments. The instantaneous speed settings may be rational while this sharpness construction allows irrational switch times.
