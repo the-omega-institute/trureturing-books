@@ -777,6 +777,26 @@ $$
 
 where empty intervals contribute zero. In the first window the lower step is $T\log(m/x)$ with $x\le n$. Rescaling the shifted window by $q$ makes its lower step $T\log(x/n)$ with $x\ge m$. For endpoints in a fixed interior subinterval and $s_0=T\log(m/n)\le B$, the exact kernel is $T^{-1}\int_{s_0}^B(m e^{-y/T}+n e^{y/T})J_B(y)\,dy$. The interior kernel therefore vanishes quadratically as $s_0$ approaches $B$. This gives an explicit signed sum over the extreme integers and the two intervening integers, with no step integration left in the coefficient.
 
+**Additive variance for the two constrained pairs.** The signed $2+2$ term is $P_H(x)^2$, where $P_H(x)=\sum_{n,m\in(x,qx],\,|m-n|\le H}c(n)c(m)$. The additive variance bound needed for this term follows from the explicit formula under the same critical-line input. For $1\le u\le X/4$, split the zero terms of $\psi(x+u)-\psi(x)-u$ at $V=X/u$. The low terms are integrals of $(x+t)^{-1/2+i\gamma}$ for $0\le t\le u$. At fixed $t$, the measure $dx/(x+t)$ becomes the logarithmic measure, so a compact smooth majorant and unit-interval counts bound the squared sum by $O(V\log^2(2V))$. Minkowski gives the contribution $O(u^2 V\log^2(2V))$. For high terms estimate the two endpoints separately. In logarithmic coordinates their second moments are bounded by $O(X^2\sum_{|\gamma|>V}\log(2+|\gamma|)/(1+|\gamma|)^2)=O(X^2V^{-1}\log^2(2V))$. Thus the additive variance over a fixed-ratio window is $O(Xu\log^2 X)$. Finite symmetric cutoffs and Fatou give the estimate for the actual increments.
+
+For integer $H$ with $H+1\le X/8$ let $U_H(n)=\sum_{|m-n|\le H}c(m)$. The additive increment of length $2H+1$ is exactly $U_H(n)$ on the unit cell $[n-H-1,n-H)$, so $\sum_n U_H(n)^2\ll X(H+1)Z^2$ in the relevant fixed-ratio range, $Z=\log(2X)$. With $h=\delta X\ge1$, the sum $\sum_{n\in(x,qx]}c(n)U_H(n)$ differs from $P_H(x)$ only through endpoints, by $O((H+1)^2Z^2)$. Cauchy–Schwarz and the $O(h)$ measure of $x$ covering each $n$ give
+
+$$
+\int |P_H(x)|^2dx\ll X h^2(H+1)Z^4+X(H+1)^4Z^4.
+$$
+
+After the original step weighting, the two terms are $O((H+1)L^C)$ and $O((H+1)^4T^{-11/5}L^C)$ for $B=T^{1/5}$. A single pair also contributes $O((H+1)L^C)$. The previously estimated triple and four-slot components cover all remaining intersections. Thus the arithmetic pair cutoff may be increased to $H=T^{7/20-\nu}$ at the original bandwidth.
+
+**An auxiliary bandwidth at the logarithmic boundary.** Retain the same observed $w=T^{-3/4}$, the inclusive observation cutoff and the same rational-phase event. Write $D=L^\kappa$ and choose a fixed $K>\kappa/2$. Take the auxiliary spline bandwidth $b=T^{-7/8}L^K$ and $B=Tb$. With this choice the same Stieltjes and three-point comparison gives
+
+$$
+\frac{c_w}{wL/D}\ll \frac{D}{L} T^{-3/8}B\sqrt{W_T}+\frac{D T^{1/4}}{B^2},
+$$
+
+where $W_T$ is the true fourth moment in the two exact windows with the averaging weight $T^2/[B(1+s)^2]$. The transform estimate before normalization is $O(TB w^{-1/2}L\sqrt{W_T})$, and the squared sharp-cutoff error is $O(wD/(b^2T))$. Hence the last term tends to zero, and $W_T=O(T^\eta L^C)$ with any fixed $\eta<1/2$ suffices. At $Y=T^{3/2}$ the symmetric auxiliary tail has fourth power $O(T^2\log^5(2Y)/(BY))=O(T^{3/8}L^{5-K})$. Centering contributes $O(T^2/(BX_*^2))$ for $X_* = \min_{k\in R}p^k>T^2L^{-A}$. Both fit the strict $1/2$ threshold. Thus the same criterion may use the finite zero sum or the centered arithmetic overlap at this auxiliary bandwidth.
+
+In the arithmetic reduction the disjoint-pair endpoint term now costs $T^{-17/8}$ times $(H+1)^4$ and logarithms. The three-plus-one term costs $T^{-9/16}$ times $(H+D_3+1)^2$ and the four-slot term costs $T^{-9/8}$ times $(H+D_3+D_4+1)^3$, up to logarithms. Consequently one can remove pair gaps through $T^{1/2-\nu}$, triple spans through $T^{17/32-\nu}$, and total spans through $T^{13/24-\nu}$ for fixed sufficiently small $\nu>0$. The remaining requirement is a signed bound below power $1/2$ for the exact overlap of the separated centered prime tuples.
+
 ### The restricted Montgomery band also permits high prime-axis concentration {#ou-three-clock-infinite-small-alpha-obstruction}
 
 With the critical-line input and the classical Montgomery theorem, one can construct a single increasing sequence of distinct unit-mass ordinates that retains sharp counting, the full signed low directional strip, and the qualitative Montgomery formula on every fixed compact subset of $|v|/L<1$. At every sufficiently large dyadic cutoff its three high prime-axis means satisfy $c_w\gg w(L/D)^{3/4}$ for $T^{-1/2}\le w\le1$, simultaneously. These means exceed the scale $wL/D$ by an unbounded factor. The construction tests which estimates suffice for the high three-point criterion. The problem of estimating that criterion for the actual zeros remains open.
