@@ -26,6 +26,31 @@ $$
 
 代入 $x=tL$ 并展开 $\arccos(e^{-x})$，首项目标是 $(\sqrt t-t)/(1+t)$，在 $t=s^2$ 取得非退化最大值。该处的第一修正项系数为 $s^2/12$。又因 $\varepsilon_L\sim s\sqrt{2L}/v$，故 $E_L/\varepsilon_L$ 趋于二分之一。 [取等斜率与渐近系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910)
 
+## 未知噪声律下的参考读数 {#ou-orthogonal-unknown-noise-reference}
+
+零增量参考将带符号弧段比较扩展到噪声律未知的仪器。见[高斯仪器的参考钟](appendix-a-two-shape-tangent-clocks.md#ou-orthogonal-variance-reference-clock)。
+
+`ARGUED` 沿用带符号的一段和两正交段制备，设腿长为 $\ell_1,\ell_2>0$，异号概率为 $0<q\le1$。一段信号 $X_1$ 在 $\pm\epsilon(\ell_1+\ell_2)$ 等权取值。两腿信号 $X_2$ 把总质量 $1-q$ 平分给这两点，把总质量 $q$ 平分给 $\pm\epsilon(\ell_1-\ell_2)$，重合点的质量相加。每项实验中，$n$ 个信号读数的独立噪声及 $m$ 个独立的零增量参考读数服从同一未知对称律 $\nu$，其二阶矩至多为 $V>0$。两个假设各自在容许的仪器律上取最坏误判概率。记允许随机化的检验所能达到的最小最大误判率为 $R_{n,m}(\epsilon)$。
+
+当 $\epsilon$ 足够小且 $n,m$ 均为正时，存在仅依赖于固定制备及 $V$ 的常数 $c,C>0$，使
+$$
+\frac14e^{-C\epsilon^4\min(n,m)}
+\le R_{n,m}(\epsilon)
+\le \min\left(\frac12,\exp\left[-\frac{c\epsilon^4}{1/n+1/m}\right]\right).
+$$
+
+取 $t=1/\sqrt V$。对服从 $\nu$ 的 $Z$，余弦均值 $\phi_\nu(t)$ 至少为 $1-t^2\mathbb E Z^2/2\ge1/2$。记 $f_j=\mathbb E\cos(tX_j)$，则 $f_2-f_1=2q\ell_1\ell_2t^2\epsilon^2+O(\epsilon^4)$，信号的余弦均值为 $\phi_\nu(t)f_j$。从信号的余弦样本均值中减去参考的余弦样本均值乘 $(f_1+f_2)/2$。所得统计量在两假设下的期望异号，且其绝对值至少为 $(f_2-f_1)/4$。对独立有界读数应用 Hoeffding 不等式即得上界。
+
+求下界时，以 $G$ 表示方差为 $V/2$ 的高斯量，以 $p_j$ 表示 $G+X_j$ 的密度。两假设共用仪器律 $G$ 时，只有 $n$ 个信号读数携带判别信息。另一对实验分别用 $G+X_2'$ 与 $G+X_1'$ 作仪器律，其中撇号表示独立副本。$\epsilon$ 足够小时两律都合规，两次实验的信号律为同一个卷积，只有 $m$ 个参考读数携带判别信息。令 $g$ 为 $G$ 的密度，$\sigma^2=V/2$，当 $\epsilon>0$ 时令 $W_j=X_j/\epsilon$。取独立副本 $W_j'$ 得
+$$
+\int (p_j/g-1)^2g
+=\mathbb E\exp(\epsilon^2W_jW_j'/\sigma^2)-1
+=O(\epsilon^4).
+$$
+中心化使线性项消失，Jensen 不等式给出 $p_j/g$ 的下界 $\exp(-\epsilon^2\mathbb E W_j^2/(2\sigma^2))$。因此 $D_{\mathrm{KL}}(p_1\Vert p_2)\le\int(p_1-p_2)^2/p_2=O(\epsilon^4)$。用 KL 散度的可加性及检验下界 $\max(\text{两种误判率})\ge e^{-D_{\mathrm{KL}}}/4$，选携带信息的一批较少的实验即得下界。
+
+若任意一批缺失，在充分小的 $\epsilon$ 下上述构造使可观测律完全相同，误判率为 $1/2$。当 $\epsilon\to0$ 时，一致可分辨的充要条件是 $\epsilon^4\min(n,m)\to\infty$。以 [@thm-ou-ch03-imported-rh] 的冻结 RH 为输入，实际零点高度 $\gamma$ 给出 $\epsilon=2\arctan(1/(2\gamma))\asymp\gamma^{-1}$。在此制备下，达到固定且充分小的目标误判率需要两批都达到 $\gamma^4$ 的读数阶。
+
 ## 正交绕行的钟差、单增益与重构阈值
 
 <a id="schedule-orthogonal-octant-clock-matching"></a>
