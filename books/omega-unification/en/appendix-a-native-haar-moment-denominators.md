@@ -451,3 +451,54 @@ The bilateral gates preserve the group of Hurwitz units. Its twenty-four points 
 | $q_i^2q_j^2q_k^2$ | $1/96$ | $0$ | $1/192$ | $1/192$ |
 
 Every polynomial endpoint average through degree seven is therefore exact. The first row also forces equal weights on the two settings to reproduce the round sixth moment. At degree eight the combined mean of $q_i^8$ is $15/256$ and the round mean is $7/128$, a difference of $1/256$. Two orientations of one endpoint set cancel a discrepancy of known degree, and the same coordinate reveals its next failure.
+
+## Preparing uniform gate endpoints and measuring cut errors
+
+<a id="mirror-hexagram-uniform-two-step-source"></a>
+
+**The [two-orientation endpoint average](#mirror-hexagram-two-rotor-cuts-seventh-moments) needs a uniform rotor input. How many native gate steps suffice?** `MODEL` Start at $+1$. At each step draw an independent uniform left and right trigram pair, update $q\mapsto lqr^{-1}$ and record the ordered address. Accept or discard a trial on the basis of its address history. The target is to make all twenty-four signed endpoint labels equiprobable among accepted trials.
+
+`ARGUED` Set $N_0(+1)=1$ and all other initial counts to zero. Count recursively by $N_{m+1}(q)=\sum_{l,r}N_m(l^{-1}qr)$. The gate-word counts below are **per individual endpoint**.
+
+| $\operatorname{Re}q$ | $-1$ | $-1/2$ | $0$ | $1/2$ | $1$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Number of endpoints | 1 | 8 | 6 | 8 | 1 |
+| One step $N_1(q)$ | 0 | 1 | 4 | 3 | 8 |
+| Two steps $N_2(q)$ | 144 | 140 | 192 | 180 | 240 |
+
+One step cannot reach $-1$. Among the $4096$ equally likely two-step words, at least $140$ lead to each endpoint. Fix an address ordering and retain the first $140$ words at each endpoint. Acceptance is $24\cdot140/4096=105/128$. Independent retries yield uniform samples. Any two-step filter that keeps the endpoint and accepts equal mass there is limited by the mass of $140$ words at the least frequent endpoint. This proves optimality for the specified filter. If only projective labels are read, a single step suffices. Pooling $q$ and $-q$ supplies at least four addresses per label. Keeping four at each gives acceptance $3/4$.
+
+<a id="mirror-hexagram-rational-cut-signed-error"></a>
+
+**If a rational unit rotor approximates the [second reading orientation](#mirror-hexagram-two-rotor-cuts-seventh-moments), how large does the angular error look to an observer?** `MODEL` Mix the two settings equally and take the second left rotor to be $h=(c,s,0,0)$ with $c=\cos\theta$, $s=\sin\theta$. Write $x,y$ for the first two observed coordinates. Use the round average as reference and measure the axial bias $B=\mathbb E x^6-5/64$ and the signed mixed moment $M=\mathbb E(x^5y)$. Both readings are invariant under a global rotor sign change.
+
+`ARGUED` In the rotated half the first two coordinates become $cx-sy,sx+cy$. Expanding with the original moments $\mathbb E x^6=3/32$ and $\mathbb E(x^4y^2)=1/96$ gives $B=(c^2-s^2)^2/64$. Differentiation in $\theta$ gives $B'=-6M$ because the unrotated mixed moment vanishes. Hence
+$$
+M=\frac{cs(c^2-s^2)}{48},\qquad 144M^2=B(1-64B).
+$$
+Put $\theta=\pi/4+\epsilon$. The leading axial bias is $\epsilon^2/16$, while the mixed moment starts at $-\epsilon/48$ and resolves the direction of a small misalignment. For a rational $r\in[0,1]$, take $c=(1-r^2)/(1+r^2)$ and $s=2r/(1+r^2)$. Both readings then use exact fractions and their errors can be made arbitrarily small by taking $r$ close to $\sqrt2-1$. The two orders of error come from reading the same endpoints in different ways. The calibrated homogeneous direction $[1:1:0:0]$ itself has an exact rational description.
+
+<a id="mirror-hexagram-rotor-readout-paired-zero-corners"></a>
+
+**If a zeta-zero clock turns the observer's cut, how do the [axial and mixed moments](#mirror-hexagram-rational-cut-signed-error) locate the reference orientation?** `MODEL` Draw a signed zero ordinate $\gamma$ with the [Poisson weights of the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). Set the second reading orientation to $\theta=\pi/4+e+g\gamma$, where $e$ is a fixed offset and $g$ is the gain. Conditional on $\gamma$, read a uniform endpoint or its left-rotated image with equal probability. Let $\overline B,\overline M$ include averaging over the clock.
+
+`ARGUED` Using $B=\cos^2(2\theta)/64$, $M=\sin(4\theta)/192$ and the pairing of positive and negative ordinates gives
+$$
+1-128\overline B-i\,192\overline M=e^{4ie}F_\eta(4g).
+$$
+At $g=0$ the two real readings together determine the fixed offset modulo $\pi/2$. Set the calibrated offset $e=0$. The mean mixed moment vanishes at every gain. To read its fluctuations, prepare two independent endpoints and two independent choices of orientation conditional on a single common $\gamma$, then multiply the two observed values of $x^5y$. Conditional independence gives the expectation $\mathbb E_\gamma[M(\gamma)^2]$. Hence
+$$
+\overline B=\frac{1-F_\eta(4g)}{128},\qquad
+\mathbb E_\gamma[M(\gamma)^2]=\frac{1-F_\eta(8g)}{73728}.
+$$
+In the full-spectrum explicit formula the first positive prime corners of these readings occur at $(\log2)/4$ and $(\log2)/8$, respectively. Drawing the two zeros independently would give mean product $\overline M^2=0$. Seeing the second corner thus depends on sharing a clock across the two observations.
+
+<a id="mirror-hexagram-heat-endpoint-positive-time"></a>
+
+**Starting at the same unit rotor, how soon can an endpoint distinguish the [finite gate paths](#mirror-hexagram-discrete-haar-endpoint-test) from continuous diffusion?** `MODEL` In the continuous experiment use Brownian paths on the unit $S^3$ starting at $q=(1,0,0,0)$, with generator $\Delta_{S^3}/2$, and read the unrestricted endpoint at heat time $t$. This specifies a Euclidean-time path measure. In the discrete experiment read the same endpoint observable $A(q)=q_2^2(q_0^2-q_1^2)^2$. Every allowed gate path gives zero.
+
+`ARGUED` Let $L$ be the Euclidean Laplacian in the four ambient coordinates. For a homogeneous polynomial $P$ of degree $d$, restriction to the unit sphere gives $\Delta_{S^3}P=LP-d(d+2)P$. Direct differentiation gives $LA=2(q_0^2-q_1^2)^2+8q_2^2(q_0^2+q_1^2)$, $L^2A=32(q_0^2+q_1^2+q_2^2)$ and $L^3A=192$. Set $b_j(t)=\mathbb E[(L^j A)(q_t)]$, with initial values $(0,2,32,192)$. Solving the heat equation in ascending degree gives $b_1=1+\tfrac12e^{-4t}+\tfrac12e^{-12t}$ and
+$$
+b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
+$$
+Since $b_0'+24b_0=b_1/2>0$ and $b_0(0)=0$, the integrating factor gives $b_0(t)>0$ for every $t>0$. Its initial slope is one and its long-time limit is the uniform endpoint value $1/48$. In these fixed endpoint coordinates, arbitrarily long gate words, reweighting and selection by gate history therefore cannot give weak convergence to the heat-kernel law at any fixed positive time. The bounded continuous observable $A$ separates the distributions.
