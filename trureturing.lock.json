@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "acd1d41ff97e6db4eadb2fb208529f07658eee83",
-  "pinned_at": "2026-12-03T07:38:51Z",
+  "commit": "7380ac37ad6c3e492855355da7b20e2389c3d037",
+  "pinned_at": "2026-12-03T08:23:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1864,6 +1864,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock.prescribed_upper_block": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanPrescribedUpperBlock.prescribed_upper_block",
+      "kind": "theorem",
+      "statement_id": "sha256:c84e958bf08d1ad9b6243872844a62105127520474bbc9a5b33b587ad7a85ef8",
+      "line": 179,
+      "signature": "theorem prescribed_upper_block (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (heven : Even (B.card + k)) : let D (x : ℝ) (j : ℕ) (T : Finset ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanThreeTailThreshold.singular_first_depth_iff",
@@ -1980,7 +1993,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.fixed_tail_slope",
       "kind": "theorem",
-      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "statement_id": "sha256:de0a1d193ad377d0c7626136cf535355c7776e11b3a2afad5d39578b3d12b33e",
       "line": 452,
       "signature": "theorem fixed_tail_slope (tail : Finset ℝ) (hn : Odd (tail.card + 1)) {t s : ℝ} (ht : 0 < t) (hts : t < s) (hs : s ≤ 1) (hrest : ∀ x ∈ tail, s < x ∧ x ≤ 1) : let D (u : ℝ)"
     },
@@ -1988,7 +2001,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.translated_sampling_classification",
       "kind": "theorem",
-      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
+      "statement_id": "sha256:de0a1d193ad377d0c7626136cf535355c7776e11b3a2afad5d39578b3d12b33e",
       "line": 294,
       "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b"
     },
