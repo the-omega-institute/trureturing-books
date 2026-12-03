@@ -256,7 +256,7 @@ Only parity and its complement attain this exponent, and they alone minimize err
 
 There exists one integer $K$ such that parity and its complement alone minimize the error for every $k\ge K$ and every $0\le\eta<1/2$. Near zero noise every alternative has a uniform clean-data error lower bound. Near half noise write $\lambda=1-2\eta$ and compare subsequences on which $\lambda\sqrt k$ tends to zero, to a positive finite limit, or to infinity. In all three cases only parity and its complement maximize the integrated squared difference $\int_0^1[p(x)-p(1-x)]^2\,dx$, where $p(x)$ is the probability of a one before noise in the group at quantile $x$ of the depth-two order. The fixed-interior exponent gap handles the remaining subsequences. [Uniform sample threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363489411)
 
-`OPEN` Finding an explicit valid $K$, determining the least such $K$, and completing the comparison for $13\le k<K$ remain open. Compare [the optimal tags for arbitrary priors](appendix-d-marked-native-words.md#ou-marked-ray-tag-priors).
+`OPEN` Finding an explicit valid $K$, determining the least such $K$, and completing the comparison for $13\le k<K$ remain open. See [the range and limits of parity's Blackwell dominance](appendix-d-marked-native-words.md#ou-marked-ray-tag-priors).
 
 ## Which step counts can a long prime walk still distinguish? {#ou-native-prime-walk-parity}
 
