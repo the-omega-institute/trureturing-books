@@ -340,6 +340,16 @@ $$
 
 父地址可用一个正整数保存。从哨兵 $h=1$ 开始，选中门 $0\le d<64$ 时写入 $h\gets64h+d$。对 $64$ 取商和余数就能逐层找回父地址与门号。一个七条分数的 FRACTRAN 程序把 $5\cdot2^h19^d$ 送到停机态 $17\cdot2^{64h+d}$，执行步数为 $130h+2d+2$。每轮增加六个地址比特，累计历史和执行步数都随寻址深度增长。[分数程序与停机证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370247089)
 
+**写入一个罗宾候选需要多少帧？（手工推导）** 把要传送的正整数 $x$ 写成不带前导零的 $k$ 位六十四进制数 $d_1\cdots d_k$。每一位由一次三级寻址提交。接收端从末地址 $H=64^k+x$ 去掉最高位的哨兵，便取回 $x$。若要指定 [§22.4](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature) 的候选端点 $L_q=\operatorname{lcm}(1,\ldots,q)$，可以约定传端点本身，也可以约定传素数幂索引 $q\ge11$，由接收端计算 $L_q$。例如 $q=64$ 写成 $(10)_{64}$，只占两帧，父地址依次为 $1,65$；同一个 $L_{64}$ 写成六十四进制则占十五帧。两种方式最终都须检验 $e^\gamma\ln\ln L_q-\sigma(L_q)/L_q$ 的符号。
+
+单帧的步数还给出整段地址的确切写入成本。设 $S=\sum_{i=1}^k d_i$。累加 $h_i-h_{i-1}=63h_{i-1}+d_i$ 得 $63\sum_i h_{i-1}=H-1-S$，因此上述七分数程序的 $k$ 次调用一共执行
+
+$$
+T=\sum_{i=1}^k(130h_{i-1}+2d_i+2)=\frac{130(H-1)-4S}{63}+2k
+$$
+
+次成功的分数应用。传索引 $64$ 时，写入两位所用的步数为 $134+8452=8586$。这个计数从每一帧已装好的输入态算起。重装下一帧的输入、从索引展开最小公倍数、验证余量的严格符号，各需另外计算。
+
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
 :::
