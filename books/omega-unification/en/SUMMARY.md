@@ -127,6 +127,7 @@
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)
+      - [Denominators, frequencies and signed readings of rational clock gaps](appendix-g-rational-clock-gap-readouts.md)
     - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
     - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
