@@ -497,3 +497,57 @@ Sum these norms by the triangle inequality in weighted $L^2$. The last two sums 
 For $|v|\le2L$, slabs with $L_j<3L/4$ contribute at most their combined absolute mass $O(T^{3/4}L)$. In every later slab $K_j\lambda_0>2L+\lambda_0/2$ for large $T$, so the only potentially nonzero closest coefficient is the constant term. The remaining mean bound after summing slabs is $O(L^2(1+|v|^{-1}))$. The two-logarithm bound, concentration and division by $N$ give the same superpolylogarithmic bound for the summed low mixed coefficients. At real cutoffs one can also apply this mean estimate directly and use the empirical-mean extension from the integer boxes.
 
 To check that the diagonal energy survives the varying slab densities, let $j$ be such that $T\in I_j$, and use the modes $K_j<m\le\lfloor L_j^B/2\rfloor$. Let $s=\lceil10\log_2 L\rceil$. The integral of $g$ in slabs before $j-s$ is $O(TL\,2^{-s})$. For $j-s\le i\le j$ and the listed $m$, the low projection has no effect because $K_i\le K_j<m$, and $m$ lies in both Fejér supports for large $T$. The shared phase sequence gives $|c_{-m,i}-c_{-m,j}|\le 2(J_j-J_i)/J_j=O(s/L)$, and the Fejér coefficients on those modes also differ by $O(s/L)$, since $Q_i/Q_j=1+O(s/L)$. Thus $|w_{-m}^{(i)}-w_{-m}^{(j)}|=O(s/L)$ uniformly. Nonnearest terms over all slabs total $O(L^2)$ in the unnormalized Fourier mean, and the coefficients at the nearest harmonic multiply the nonnegative integrals $H_i(0)$. Because $\int^{\tau} g(t)\,dt\asymp TL$, after normalization the vector at the listed diagonal modes differs from $w^{(j)}_{-m}\int^{\tau} g/N$ by per-mode error $O(s/L+2^{-s}+L^2/N+N^{-1/3})=o((L\log L)^{-1/2})$, including empirical error. The coefficient energy bound on this set is $\gg L_j^B/J_j\asymp n/(L\log L)$. The error vector is negligible in Euclidean norm, so this lower bound persists for the actual empirical Fourier coefficients at every sufficiently large real $T$ on the same realization. All these modes are above $3L_j>2L$ eventually and hence in $R_A$ for any fixed $A$. The exponential-form obstruction follows for each cutoff as before.
+
+### Sharp counting and the full low directional strip allow persistent rational matches {#ou-three-clock-infinite-directional-obstruction}
+
+Fix three distinct primes $p_j$ and put $\alpha_j=\log p_j$, $L=\log T$, $D=L^{1/(1-2\epsilon)}$, $r=D^{-1-\epsilon}$ and $n=\lceil1/r\rceil-1$. For $0<\epsilon<1/24$, there is one increasing sequence of distinct positive real ordinates with count $N(T)=\int_0^T\rho(t)\,dt+O(1)$, where $\rho(t)=\max(0,\log(t/(2\pi)))/(2\pi)$. The fraction whose three phases lie simultaneously within chord distance $r$ of rational unit-circle points of reduced denominator at most $D$ has positive lower limit. On the entire strip $0<|k\cdot\alpha|\le L$, $\|k\|_\infty\le n$, the pure moment at $k=\pm m e_j$ equals
+$$
+-\frac{T\log p_j}{2\pi N(T)}p_j^{-m/2}+\text{error}.
+$$
+All mixed main terms vanish. The sum of absolute errors over the strip is $O_M(L^{-M})$ for every fixed $M$. This shows that the signed low directional moments and a sharp count alone permit a nonvanishing lower-event fraction. Montgomery control at higher frequencies and the distribution of actual zeta zeros remain separate inputs.
+
+#### The short-time thickening of the rational phase set
+
+Take the phases of angle $2\arctan(a/q)$ with $Q/2\le q\le Q=\lfloor\sqrt{D/2}\rfloor$, $0\le a<q$ and $(a,q)=1$. Their reduced denominators are at most $D$. The totient sum gives order $D$ centers, and Farey separation gives distinct-center angular distance $\gg D^{-1}$. The disjoint chord-$r$ neighborhoods $U$ of these phases have Haar measure $u\asymp D^{-\epsilon}$. The estimates below also hold after reducing $r$ by any fixed factor.
+
+Fix $s$ between $C r$ and $2\tau$, where $C$ depends on the clocks and $\tau\asymp L^{-1}$. An overlapping pair in $U\cap(U+s\alpha_j)$ has positive angular difference within $O(r)$ of $s\alpha_j$. Put $x=a/q$ for its earlier center and $m=a'q-aq'>0$. The half-angle tangent is $m/[qq'(1+x^2)+xm]$. In particular $m\ll Ds$. At fixed $q,m$, the allowed $q'$ lie within $O(Qr/s)$ of
+$$
+\frac{m[\cot(s\alpha_j/2)-x]}{q(1+x^2)}.
+$$
+This center has derivative $O(Q)$ in $x$. Partition $[0,1]$ into $J=\lceil s/r\rceil$ pieces. Each piece then restricts $q'$ to an interval of $O(Qr/s+1)$ integers. Its $a,q'$ satisfy $a q'\equiv-m\pmod q$.
+
+For intervals of residues $I,B$, the number of such pairs with $a\in I$, $q'\in B$ and $a$ a unit is at most
+$$
+\frac{|I||B|}{q}+O_\delta(q^{1/2+\delta}(m,q)^{1/2}).
+$$
+Expand both interval indicators in finite Fourier series and apply the Weil bound $|S_q(v,-mw)|\le d(q)q^{1/2}(v,mw,q)^{1/2}$. For $v\ne0$ bound the gcd by $(v,q)$ and use $\sum_{v\ne0}|\widehat{1_I}(v)|(v,q)^{1/2}\ll_\delta q^{1+\delta}$ with unnormalized coefficients. The latter follows by summing the geometric bound $O(q/\min(v,q-v))$ over multiples of each divisor of $q$. For $v=0,w\ne0$ use $(mw,q)\le(m,q)(w,q)$ and the same estimate in $w$. The zero-frequency term is at most $|I||B|/q$.
+
+At fixed $q,m$, sum the main term over all $J$ pieces to get $O(Qr/s+1)$. For the errors, $\sum_{m\le M}(m,q)^{1/2}\le M\sum_{d\mid q}d^{-1/2}$. Summing over $q\asymp Q$ and $m\ll Ds$ gives total pair count
+$$
+O_\delta(D^2 r+D^{3/2}s+JQ^{3/2+2\delta}Ds)
+ = O(D^{1-\epsilon}).
+$$
+Indeed the last term is $O_\delta(D^{3/4+5\epsilon+\delta})$ and $\epsilon<1/24$ leaves room for $\delta>0$. Each overlap has measure $O(r)$, so $A_j(s)=m_{\rm Haar}(U\cap(U+s\alpha_j))\ll D^{-2\epsilon}$ in this range. For $0\le s<C r$, use $A_j(s)\le u$. For Haar-distributed $\theta$, the time spent in $U^3$ by $\theta+t\alpha$ for $|t|\le\tau$ has mean $2\tau u^3$ and second moment at most $4\tau\int_0^{2\tau}\prod_j A_j(s)\,ds\ll\tau^2u^6$, using $r u^3\asymp\tau u^6$. Thus $U^3+[-\tau,\tau]\alpha$ has Haar measure bounded below by a positive constant. [Weil bounds for Kloosterman sums](https://doi.org/10.1090/coll/053)
+
+#### Move the mass while retaining the low Fourier moments
+
+For large $t$ put $g(t)=1-2\sum_j\beta_j(t)\sum_{m\ge1}p_j^{-m/2}\cos(m\alpha_j t)$ with $\beta_j(t)=\log p_j/(2\pi\rho(t))$. Extend it at bounded heights so $1/2\le g\le3/2$. On the dyadic interval $I_j=[2^j,2^{j+1}]$, let $L_j=\log(2^j)$ and use the associated denominator bound $D_j$ and a quarter of its radius $r_j$. Move each eligible $t$ by a rational displacement of absolute value at most $c/(2L_j)$ so that the common orbit enters all three neighborhoods. Choose the first admissible displacement in a fixed rational enumeration. Keep the shifts inside the interval and use zero outside it.
+
+Eligibility has positive time proportion in each sufficiently large interval. Convolve the indicator of the angular thickening for a smaller fixed radius with a smooth probability bump supported in a sufficiently small fixed fraction of $r_j$. The resulting function is bounded by the eligibility indicator and has a positive mean bounded away from zero. The bound for linear forms in the fixed prime logs gives a fixed inverse-power lower bound in $\|k\|_\infty$ for the nonzero frequencies. Fourier integration along the orbit makes the time average differ from the mean by $2^{-j}$ times a fixed power of $r_j^{-1}$. This tends to zero.
+
+Let $\lambda_j$ be the push-forward of $g(t)\,dt$ by the displacement on the whole line. The signed crossing flux $J_j$ satisfies $\lambda_j-g\,dt=-J_j'$ and $\|J_j\|_\infty\ll c/L_j$. The identity follows by integrating a test function's derivative along each displacement. Let $K_j$ be a real even Schwartz kernel with Fourier transform equal to one for $|v|\le2L_j$, obtained by rescaling a fixed kernel, and put
+$$
+\mu_j=\tfrac12\bigl[\lambda_j+(g+J_j*K_j')\,dt\bigr].
+$$
+This is positive for small fixed $c$, since $\|K_j'\|_1=O(L_j)$. It retains at least half the moved mass and satisfies $\mu_j-g\,dt=-\tfrac12(J_j-J_j*K_j)'$.
+
+On any interval $I$, the integral of $e^{ivt}$ against this last difference is $O(1/L_j)$ uniformly for $|v|\le2L_j$. Integration by parts gives the bound for the endpoint terms. For the other term, use the multiplier identity at $v$ and $|I\triangle(I+s)|\le2|s|$ to bound
+$$
+\bigl\|1_I e^{iv\cdot}-K_j*(1_I e^{iv\cdot})\bigr\|_1
+\le 2\int |sK_j(s)|\,ds=O(1/L_j).
+$$
+Multiplication by $|v|\|J_j\|_\infty$ proves the estimate. After multiplying by $\rho$, integration by parts on each complete or partial dyadic interval gives Fourier and cumulative mass errors $O(1)$. Normalize the mass of each dyadic interval to $\int_{I_j}\rho$ exactly and concatenate. The normalization costs another $O(1)$ for bounded tests and keeps a positive three-clock fraction in each interval. The cumulative mass error remains $O(1)$.
+
+For a cutoff $T$, the intervals beginning below $\sqrt T$ have combined mass $O(\sqrt T\log T)$. All later intervals have correction bandwidth at least $L$, and cost $O(L)$ in total Fourier error. The pure coefficients in $\rho g$ are $-(\log p_j)p_j^{-m/2}/(2\pi)$ at frequencies $\pm m\alpha_j$. The resonant term yields the asserted main term. For the nonresonant terms with $m\le C L$, integration by parts and the same logarithmic form bound cost a fixed power of $L$. Choose $C>1/\min_j\alpha_j$. The sum of coefficients with $m>C L$ is exponentially small in $L$, so their time integrals cost at most $T$ times this tail.
+
+Finally partition the concatenated measure into successive strata of mass one and choose a point independently from each. The density is absolutely continuous because the displacement takes countably many values. The points are distinct almost surely, and the count differs from the cumulative measure by at most one. Hoeffding's bound and a union bound control all stratum prefixes and polylogarithmically many frequencies in a dyadic block $[X/2,X]$ with fluctuation $O(\sqrt X\log X)$ and summable failure probability. The two partial strata of an interval cost at most a constant. Event counts in the complete dyadic intervals concentrate with summable failures as well. This gives one realization with the stated properties at every sufficiently large cutoff. For $T\in[2^j,2^{j+1}]$ the preceding complete dyadic interval supplies a fixed fraction of the ordinates, with denominator bound at most $D(T)$ and radius $r_{j-1}/4\le r(T)$.
