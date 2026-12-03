@@ -11090,12 +11090,12 @@
           "en": "Walls of non-generability: the Gram pillow, the Tsirelson bound and the diagonal blind spot"
         },
         "complete-prime-rotor-spherical-filling": {
-          "zh": "素旋子完备生成：p = 5 的词逐层铺满球面",
-          "en": "Prime-rotor completeness: words in the p = 5 rotors fill the sphere layer by layer"
+          "zh": "p = 5 旋子词从第 0 层到第 3 层逐步逼近目标",
+          "en": "Words in the p = 5 rotors approach the target through depths 0–3"
         },
         "missing-odd-prime-clifford-24-cage": {
-          "zh": "缺奇素数：p = 2 的四分之一转锁死在 24 元克利福德笼里",
-          "en": "Missing odd prime: the p = 2 quarter turns lock into the 24-element Clifford cage"
+          "zh": "只用 p = 2 四分之一转生成 24 个转动",
+          "en": "The p = 2 quarter turns generate the 24 rotations of the Clifford cage"
         },
         "missing-transverse-and-conjugate-collapse": {
           "zh": "缺横向弧与缺共轭弧：态困在一条圆上，纺锤瘪成一条线",
@@ -11346,8 +11346,8 @@
           "en": "Antipodal octant: back in place at 360° with the spinor reversed, restored at 720°"
         },
         "lawson-s3-lift-zero-self-intersection": {
-          "zh": "ℝ³ 影子里瓶颈穿墙，第四坐标 w 把两叶分开",
-          "en": "In the ℝ³ shadow the neck pierces the wall; the fourth coordinate w pulls the sheets apart"
+          "zh": "追踪瓶颈与瓶壁的交线，调节第四坐标 λ sin 2u",
+          "en": "Trace the neck–wall crossing and vary the fourth coordinate λ sin 2u"
         }
       },
       "tags": [
@@ -11461,8 +11461,8 @@
           "en": "Seven octant chairs round one central chair make a superchair twice the size"
         },
         "klein-solenoid-frustration-aperiodic-projection": {
-          "zh": "克莱因螺线管：喉环上走两圈，地面投出不重复的手性螺壳",
-          "en": "Klein solenoid: two laps of the throat ring cast non-repeating chiral shells"
+          "zh": "克莱因瓶喉环的法向与有限螺壳示意",
+          "en": "Klein-bottle throat normal and finite spiral-shell drawing"
         },
         "dimension-three-homochiral-lock-vs-4d-obstruction": {
           "zh": "二维、三维、四维的砖与代换并排对账",
