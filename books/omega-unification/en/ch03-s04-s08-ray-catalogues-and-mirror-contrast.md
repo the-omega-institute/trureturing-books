@@ -967,6 +967,31 @@ $$
 
 Since $\mathbb E Y_j=p_-+\Delta b_j$, deterministic rounding places $\mathbb E S_T$ within $1/T$ of $T^{-1}\sum\cos(\gamma_j\log m)$. Independence and the Bernoulli variance bound give $\operatorname{Var}S_T\le N/(\Delta^2T^2)$. The [book's classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency explicit formula in Appendix C.1](appendix-c.md) give the mean limit $-\Lambda(m)/(2\pi\sqrt m)$. Since $N(T)=O(T\log T)$, $S_T$ converges to this limit in mean square. The external zero ordinates and routing program supply the prime-power frequency. The clock reads the same duration on every row.
 
+<a id="mirror-arc-octant-fixed-clock-elliptic-density"></a>
+
+**At the first rational clock coincidence, are there only two fringe probabilities?** `MODEL` Keep the speed, endpoints and recombination rule of the [rational equal-time experiment](#mirror-arc-first-rational-same-duration-pair), fixing $H=-\cos\ell=1/9$. Represent each unordered pivot with $0\le x\le y$ and write $u=x+y,\ v=y-x$.
+
+`ARGUED` The dark-port probabilities of rational pivots are dense in the following closed interval. Its upper endpoint is attained exactly and its lower endpoint can be approached arbitrarily closely:
+
+$$
+\left[\frac{9-4\sqrt5}{18},\ \frac1{50}\right].
+$$
+
+The unit-sphere constraint and $z^2=H^2+2Hxy$ give $45u^2+36v^2=80$ and $z^2=u^2/8-1/9$. Parameterize the real arc from the median $v=0$ to the boundary $x=0$ by
+
+$$
+u=\frac{4(1-5t^2)}{3(1+5t^2)},\quad
+v=\frac{20t}{3(1+5t^2)},\quad
+Z=3z(1+5t^2),\qquad
+Z^2=25t^4-30t^2+1 .
+$$
+
+Here $0\le t\le(\sqrt{45}-5)/10$ and $Z>0$. For $t>0$, put $b=2(Z+1)/t^2,\ X=b-10,\ Y=t(b^2-100)/2$. Substitution gives the elliptic curve $Y^2=X^3-400X$. Conversely, $b=X+10,\ t=2Y/(b^2-100),\ Z=bt^2/2-1$. The pivot with denominator $147$ maps to $S=(180,2400)$. The tangent slope is $121/6$, so $2S$ has abscissa $1681/36$. By the Nagell–Lutz theorem every rational torsion point with finite coordinates on this nonsingular integral short Weierstrass equation has integer coordinates. Hence $S$ has infinite order. [Integrality theorem](https://math.mit.edu/classes/18.783/2025/ProblemSet3.pdf)
+
+The real component containing the point at infinity is a circle group and contains the branch $X>20$. The entire octant arc at $t>0$ lies there since $t<1/5$ and $Z>0$. The integer multiples of the infinite-order point $S$ are dense in this component. Near each interior point of the parameter interval, the inverse map is continuous and preserves $0<x<y,\ z>0$, so rational multiples give a dense set of rational pivots along the real arc. [Real elliptic curve groups](https://abel.math.harvard.edu/~elkies/M223.24/index.html)
+
+Finally, $\tan^2(|\Omega|/2)=(u^2/8-1/9)/(1+u)^2$ increases strictly with $u$, as does $P$ with $\tan^2(|\Omega|/2)$. The median pivot $(2,2,1)/3$ attains $1/50$. The other endpoint $(0,4\sqrt5/9,1/9)$ has probability $(9-4\sqrt5)/18$ and an irrational coordinate. Thus rational preparation can approximate every transport reading in the interval at one fixed elapsed time.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

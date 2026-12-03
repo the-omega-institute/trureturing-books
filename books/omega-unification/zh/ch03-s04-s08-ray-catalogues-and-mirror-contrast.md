@@ -969,6 +969,31 @@ $$
 
 因为 $\mathbb E Y_j=p_-+\Delta b_j$，确定性舍入使 $\mathbb E S_T$ 与 $T^{-1}\sum\cos(\gamma_j\log m)$ 之差至多为 $1/T$。由独立性和伯努利方差上界，$\operatorname{Var}S_T\le N/(\Delta^2T^2)$。[书库的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[附录 C.1 的固定频率显式公式](appendix-c.md)给出均值极限 $-\Lambda(m)/(2\pi\sqrt m)$。因 $N(T)=O(T\log T)$，$S_T$ 也均方收敛到这一极限。素数幂频率通过外部零点与路径选择程序进入实验；时钟在每一行给出相同读数。
 
+<a id="mirror-arc-octant-fixed-clock-elliptic-density"></a>
+
+**在第一次有理重合的总用时上，干涉概率只有两种吗？** `MODEL` 保持[等时有理路径实验](#mirror-arc-first-rational-same-duration-pair)的速度、端点与复合约定，固定 $H=-\cos\ell=1/9$。按 $0\le x\le y$ 表示每个无序中转点，记 $u=x+y,\ v=y-x$。
+
+`ARGUED` 所有有理路径的暗端口概率在下列闭区间中稠密，右端可精确达到，左端可任意逼近：
+
+$$
+\left[\frac{9-4\sqrt5}{18},\ \frac1{50}\right].
+$$
+
+由单位球约束和 $z^2=H^2+2Hxy$ 有 $45u^2+36v^2=80$、$z^2=u^2/8-1/9$。用下式参数化从中线 $v=0$ 到边界 $x=0$ 的实曲线：
+
+$$
+u=\frac{4(1-5t^2)}{3(1+5t^2)},\quad
+v=\frac{20t}{3(1+5t^2)},\quad
+Z=3z(1+5t^2),\qquad
+Z^2=25t^4-30t^2+1 .
+$$
+
+此处 $0\le t\le(\sqrt{45}-5)/10$，取 $Z>0$。在 $t>0$ 时令 $b=2(Z+1)/t^2,\ X=b-10,\ Y=t(b^2-100)/2$，代入得椭圆曲线 $Y^2=X^3-400X$。逆变换为 $b=X+10,\ t=2Y/(b^2-100),\ Z=bt^2/2-1$。分母为 $147$ 的那条路径对应点 $S=(180,2400)$。切线斜率为 $121/6$，故倍点 $2S$ 的横坐标为 $1681/36$。Nagell–Lutz 定理给出整系数非奇异短 Weierstrass 方程上有理挠点的坐标为整数，因此 $S$ 的阶无限。[整性定理](https://math.mit.edu/classes/18.783/2025/ProblemSet3.pdf)
+
+实曲线上包含无穷远点的连通分支是圆群，在本例包含 $X>20$ 的支。上述全部 $t>0$ 的八分球弧均满足 $X>20$，因为 $t<1/5$ 且 $Z>0$。无穷阶点 $S$ 的整数倍在这一分支中稠密。对参数区间的每一内点取其小邻域，逆变换连续且保有 $0<x<y,\ z>0$，所以有理倍点给出的有理中转点稠密填入实弧。[实椭圆曲线的群结构](https://abel.math.harvard.edu/~elkies/M223.24/index.html)
+
+最后，$\tan^2(|\Omega|/2)=(u^2/8-1/9)/(1+u)^2$ 随 $u$ 严格增加，而 $P=\tan^2(|\Omega|/2)/(1+\tan^2(|\Omega|/2))$。中线点 $(2,2,1)/3$ 达到 $1/50$。另一端的点是 $(0,4\sqrt5/9,1/9)$，其概率为 $(9-4\sqrt5)/18$，其中转点坐标含无理数。因而在给定总用时下，限制制备为有理数仍能逼近两端之间每一个输运读数。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
