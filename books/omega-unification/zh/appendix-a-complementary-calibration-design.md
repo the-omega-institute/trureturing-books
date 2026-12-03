@@ -67,9 +67,7 @@ $$
 
 这个最弱增益可以用真正的轴线达到。沿 $(i+j)/\sqrt2$、$(i-j)/\sqrt2$ 的两根轴线，其投影矩阵之差只有非对角元，Frobenius 长度为 $\sqrt2$，读数距离恰为 $\sqrt2\lambda_h$。更一般地，$\cos\beta\,i\pm\sin\beta\,j$ 的投影矩阵距离为 $\sqrt2|\sin(2\beta)|$，其读数距离恰为该值乘以 $\lambda_h$。若总测量误差至多为 $\varepsilon$，线性反演所得矩阵误差至多为 $\varepsilon/\lambda_h$。对于读数距离至多 $2\varepsilon$ 的一对轴线，二者的读数中点都可能被观测到。因此在 $h\to0$ 时，一致恢复轴线的充要精度是 $\varepsilon=o(h^5)$。这是十二个实际收缩回路在绝对平方相位误差下的界。
 
-<a id="ou-great-circle-three-point-orders-details"></a><a id="ou-two-settings-round-waist-pointers"></a>
-
-沿同一大圆作三点读数后，还可以用两个已知门设置检验圆腰指针的配准。 [大圆三点读数与两设置指针](appendix-a-native-calibration-inversion.md#ou-great-circle-three-point-orders-details)
+<a id="ou-great-circle-three-point-orders-details"></a><a id="ou-two-settings-round-waist-pointers"></a>沿同一大圆作三点读数后，还可以用两个已知门设置检验圆腰指针的配准。 [大圆三点读数与两设置指针](appendix-a-native-calibration-inversion.md#ou-great-circle-three-point-orders-details)
 
 ## 两圈以后，哪些轴向读数能分辨正交回路的方位？ {#ou-heading-projections-two-laps}
 
@@ -442,9 +440,7 @@ $$
 
 `CERT` 枚举各坐标大圆的四条边中删去哪一条，再取六个带向起点中的任一个，共 $4^3\cdot6$ 种输入。起点和四元数 $1$ 的状态计数置一。每一拍沿每条保留边 $u\to v$，把当前四元数分子 $Q$ 变为 $(1+u\times v)Q$，并将计数加到新状态 $(v,(1+u\times v)Q)$。第 $t$ 拍的公共分母是 $(\sqrt2)^t$，偶数拍用起点处的分子 $-2^{t/2}$ 读取负号返回次数，奇数拍的整数分子无法等于 $-(\sqrt2)^t$。依次迭代到第六拍。按使用相反端点的轴数 $0,1,2,3$ 分组，四组分别有 $48,144,144,48$ 种输入，各组在第六拍的返回次数依次为 $2,2,6,6$，之前均为零。此复算枚举的是每个大圆缺一边的八面体及其带向起点。[删边同异与路线数的对应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739)
 
-<a id="ou-noisy-radial-clock-gaps-calculation"></a>
-
-若参考谱在某个原子两侧留出空隙，快门读数需要多大的误差才会混淆两个支持？ [径向支持空隙与快门校准](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation)
+<a id="ou-noisy-radial-clock-gaps-calculation"></a>若参考谱在某个原子两侧留出空隙，快门读数需要多大的误差才会混淆两个支持？ [径向支持空隙与快门校准](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation)
 
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
@@ -991,3 +987,13 @@ $$
 `ARGUED` 在每个可达阶段负载的平方范数都是 $4$，指定的门和它的逆都给出整数负载。对一条错误指令，设其分母标签为 $s$。当前标签与 $s$ 是不同奇素数，故 $\Psi$ 模 $s$ 非零。双侧门 $G$ 的矩阵系数以四为公分母，$G$ 在模 $s$ 下可逆，因为其逆门也只有二的幂作分母。该指令自身的分子标签亦与 $s$ 互素。因此错误指令至少留下一个不能被 $s$ 整除的坐标。正确指令恰好唯一，终止标签 $29$ 处无指令可用。
 
 两种输入在半拍均显示负载 $2$，完整寄存器分别为 $14$ 和 $38$，最后都到达 $58$ 并停机。若半拍的完整状态也相等，确定性更新会给出相同的后续负载，但这两条路线的第三步读数不同。因此半拍至少需要两个可区分的控制状态，即一个二元选择。表中在同一程序阶段恰好用了两个标签。比较预算约定为每条成功指令一单位。素数比负责控制，负载部分使用原生双侧门。
+
+## 缺少范数十三弧时的最小四步弦距
+
+<a id="mirror-arc-depth-four-missing-prime-exact-gap"></a>
+
+**缺少范数十三的弧时，走四枚范数五旋子，最近能把霍普夫方向送到哪里？** `MODEL` 在[缺弧生成实验](#mirror-arc-klein-throat-prime-denominator-gap)中，目标为 $T=(3,4,12)/13=H(t)$，其中 $t=(2,2,-1,2)$，$H(v)=vi\bar v/\|v\|^2$。从 $1$ 开始，恰用 $d$ 次范数五的原生左乘，期间及末端允许任意既定的咽喉门和带符号坐标置换。所得整数四元数 $v$ 的模方仍为 $5^d$。观测量是单位二球上 $H(v)$ 到目标的弦距。
+
+`ARGUED` 写 $\bar t v=(a,b,c,e)$，$k=c^2+e^2$。用 $t/\sqrt{13}$ 的逆旋转同时作用于两方向，目标变成 $i$。由霍普夫公式，另一方向在 $i$ 轴上的分量是 $1-2k/(13\cdot5^d)$。故弦距平方恰为 $4k/(13\cdot5^d)$，并且 $13\cdot5^d-k=a^2+b^2$。精确到达要求 $13\mid5^d$，故 $k>0$。若 $d\equiv0,4\pmod6$，$13\cdot5^d-1$ 模九分别为三或六。平方和被三整除时，两个整数都须被三整除，其平方和因而被九整除。故这些深度无法达到 $k=1$。
+
+深度四时可以给出精确最小值。此时 $13\cdot5^4=8125$。小于八的正两平方和只有 $1,2,4,5$。去掉 $1$ 或 $4$ 后得到 $8124,8121$，各只含一次因子三。去掉 $2$ 后得到 $8123\equiv3\pmod4$。去掉 $5$ 后得到 $8120=7\cdot1160$，其中 $7\nmid1160$；因 $-1$ 模七不是平方，七若整除两个平方之和，就同时整除其两项的底数。四种余数均不能作为 $a^2+b^2$。另一方面，先左乘 $1-2i$ 两次，再左乘 $1-2j$ 两次，得到 $(9,12,12,-16)$。施以允许的带符号置换得 $v=(-12,16,12,9)$，则 $\bar t v=(14,89,-2,2)$，确有 $k=8$。深度四的最短弦距因此为 $4\sqrt{2}/(25\sqrt{13})$。这个例子在同一观察球面上量出了缺少生成弧所留下的有限深度间隙。

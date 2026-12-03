@@ -328,6 +328,42 @@ $$
 
 若已知指针的角速率绝对值至多 $\pi/T$，两种窗只需在有限多个预先安排的起点读取。每个窗口以报告到所选站心的角距离，加上仪器经校准的角误差上界，两者之和至多 $0.004$ 弧度才算通过。该总和约束真实增量到该站心的偏差。从 $t=7/10$ 起，若 $t<c$ 则取短窗并令 $t\gets t+1$，否则取起于 $t-c$ 的正向长窗并令 $t\gets t-c$。共作 $169$ 步。每种时长的相邻起点足够接近，限速使所选中心保持一致。沿同一条记录加上 $99$ 个短窗增量、减去 $70$ 个长窗增量，末点与起点仅相距 $|99-70c|T$。按限速和单窗误差折算，得到 $|cA-B|<0.010111$。非单位短窗中心所需的失配至少为 $0.0126637$，因此只要每个窗口都通过这项总误差检验，全部短窗只能读到单位相位附近。[有限个起点的取法与误差核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
 
+### 用相位与反向时钟恢复标记位置 {#ou-taiji-reversal-phase-station}
+
+在已注册的弧臂 $z=R(e^{i\pi x}-1)/2$ 上，设 $R>0$ 已知，记 $g=\sqrt{1+R^2}$。归一化圆度规时钟为 $q_R(x)=2\arctan(g\tan(\pi x/2))/\pi$，端点取连续值。该式来自对正比于 $(1+R^2\sin^2(\pi x/2))^{-1}$ 的圆度规弧长密度积分。在同一标记位置测得正向与反向的时钟读数差 $d_R(x)=q_R(x)+q_R(1-x)-1$。[注册的径向返回相位](#ou-taiji-join-phase-scale-inverse)为 $\Phi_R(x)=\pi x/2-\pi q_R(x)/(2g)$。两个读数满足
+
+$$
+f_R(x)=\Phi_R(x)+\frac{\pi}{4g}d_R(x)
+      =\frac{\Phi_R(x)+\Phi_R(1)-\Phi_R(1-x)}2.
+$$
+
+记 $A=1+R^2/2$、$B=R^2/2$、$t=\cos(\pi x)$。求导得到
+
+$$
+f_R'(x)=\frac{\pi B}{2}\frac{A-Bt^2}{A^2-B^2t^2},
+\qquad
+\frac{\pi R^2}{4(1+R^2)}\le f_R'(x)\le\frac{\pi R^2}{2(2+R^2)}.
+$$
+
+由于 $A-B=1$，分式随 $t^2$ 严格递减。两端点达到下界，中点达到上界。因此由 $f_R$ 恢复位置具有全局 Lipschitz 界，接合点也包含在内。在 $\Phi_R+\lambda d_R$ 中，$\pi/(4g)$ 唯一最大化最小斜率。两端斜率分别为 $a\lambda$ 和 $b-a\lambda$，其中 $a=R^2/g$、$b=\pi R^2/[2(1+R^2)]$。两端斜率的最小值至多为 $b/2$，该系数使整条弧臂的最小斜率达到此界。
+
+临界线输入给出单位 Cayley 半径。将合成读数截到 $[0,\Phi_1(1)]$ 后求逆。若已注册相位与反向差的误差分别至多为 $\epsilon_\phi$ 和 $\epsilon_d$，位置误差至多为 $(8/\pi)\epsilon_\phi+\sqrt2\,\epsilon_d$。双倍原生相位位于已知的弧上，宽度为 $\pi(1-1/\sqrt2)<\pi$，所以该弧上的辐角提升唯一。小角误差下可将读数投影到已注册相位弧，再将角度减半。
+
+**在内部位置同时恢复未知半径。** 记 $\theta=\pi x$、$t=\tan(\theta/2)$。两个正反正切值之和在 $(\pi/2,\pi)$ 内，反正切加法公式给出 $d_R=(2/\pi)\arctan((g-1/g)\sin\theta/2)$。固定读数 $d\in(0,1)$ 时，由 $g-1/g=2\tan(\pi d/2)/\sin\theta$ 得到半径候选。沿此曲线有 $g'=-g(g^2-1)\cot\theta/(g^2+1)$。
+
+相位 $\Phi(\theta,g)=\theta/2-\arctan(gt)/g$ 的偏导为
+
+$$
+\Phi_\theta=\frac{(g^2-1)t^2}{2(1+g^2t^2)},\qquad
+\Phi_g=\frac{\arctan(gt)-gt/(1+g^2t^2)}{g^2}.
+$$
+
+两者皆正。当 $\theta\ge\pi/2$ 时，$g'\ge0$，固定 $d$ 曲线上的相位导数为正。当 $\theta<\pi/2$ 时，对 $u=gt$ 使用 $\arctan u-u/(1+u^2)<u^3/(1+u^2)$，并代入 $\cot\theta=(1-t^2)/(2t)$。负项 $\Phi_g g'$ 的绝对值小于 $\Phi_\theta g^2(1-t^2)/(g^2+1)<\Phi_\theta$。因此相位沿整条固定 $d$ 曲线严格递增。趋于任何一端时 $g\to\infty$，相位分别趋于 $0$ 和 $\pi/2$。每个 $(0,1)\times(0,\pi/2)$ 内的报告都唯一确定一个内部位置和一个正半径。固定 $\theta$ 时 $d$ 对 $g$ 的偏导为正，固定 $d$ 时相位导数也为正，因此反演光滑，并在内部报告域的每个紧矩形上具有统一 Lipschitz 界。
+
+当 $g$ 在 $(1,\infty)$ 的紧子区间内，接合点展开为 $d=(g-1/g)\theta/\pi+O(\theta^3)$ 和 $\Phi=(g^2-1)\theta^3/24+O(\theta^5)$。雅可比行列式 $\det(\partial(d,\Phi)/\partial(\theta,g))$ 为 $-(g^2-1)(1+3/g^2)\theta^3/(24\pi)+O(\theta^5)$。所以固定 $d$ 时，相位误差到角度的局部放大量级为 $\theta^{-2}$，到半径的局部放大量级为 $\theta^{-3}$，两者皆为锐阶。
+
+已注册转子 $e^{-i\Phi}$ 的[原生自返公式](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)只需一个门地址。地址 $30030$ 给出 $(3+\cos(2\Phi))/4$。对任意正半径和任意内部位置，$2\Phi\in(0,\pi)$，因而可唯一恢复相位。固定 $d$ 时，余弦读数增加 $\theta^{-3}$ 量级的放大，接合点附近概率误差到角度和半径的放大量级分别为 $\theta^{-5}$ 和 $\theta^{-6}$。若单位半径已知，改用地址 $6006$ 读正弦。此时 $2\Phi\in[0,M]$，$M=\pi(1-1/\sqrt2)<\pi/2$。将正弦读数截到标定范围，再取反正弦的一半，概率误差 $\epsilon_b$ 对应的相位误差至多 $2\epsilon_b/\cos M$。全弧臂上的位置误差至多为 $16\epsilon_b/(\pi\cos M)+\sqrt2\,\epsilon_d$。
+
 ### 水平直达弧何时能保住端点或钟读数 {#ou-hopf-right-join-one-horizontal-leg}
 
 `ARGUED` 在 $q\mapsto qK\bar q$ 的水平分布内取两条角长为 $\alpha_1,\alpha_2$ 的急角圆弧，以直角相接。从 $1$ 出发，取体坐标轴 $I,J$ 使 $IJ=\epsilon K$，其中 $\epsilon=\pm1$。记 $c_i=\cos\alpha_i$、$s_i=\sin\alpha_i$、$m=c_1c_2$、$V=s_1s_2$，以及 $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$。依序相乘得

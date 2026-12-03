@@ -253,25 +253,9 @@ $$
 
 达到 $\epsilon=L/8$ 时，首组报告 $(0,5L/8,5L/8)$ 同时容许四个门。末地址为 $2$ 的两个门可保留地址序列 $022$ 并取 $A=L$，末地址为 $1$ 的两个门可保留 $011$ 并取 $A=2L$。无论第二组如何选择右续接，四个候选中至少两个会落到同一个末地址。保留 $M$ 和末尾两项，取相同的 $A=L$，就能让这两个门再次同读。对每个固定门，两条路线的折叠报告始终相同。 [精确误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378103259)
 
-## 八个带标记读数能分开哪两枚谱权？ {#ou-eight-marked-spectral-weights-calculation}
+<a id="ou-eight-marked-spectral-weights-calculation"></a><a id="ou-coherent-eight-spectral-scores-calculation"></a>
 
-从同一离散分布 $w$ 独立抽取两次序号。对同一个二元标记，记录标记质量，以及两次序号相等且带有该标记的概率。后者减去前者的 $t$ 倍，在全部标记上取最大值，得 $H(t)=\sum_i w_i(w_i-t)_+$。选择 $w_i>t$ 的序号达到最大值。以下推论以取得这八个最优读数为条件。[带标记观测的定义与反演](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7314978272)
-
-取 $t=(16,17,18,19,24,25,26,27)/512$。八个读数的中心值依次为 $(503851794210,494664056374,485476318537,476288580700,433188467763,425693235897,418198004031,410702772166)/10^{13}$。每项绝对误差至多 $10^{-10}$ 时，任何与这些读数相容的可数概率律，在 $[18/512,25/512]$ 内按重数计恰有两枚权重。较大的落在 $(0.046752,0.046760)$，较小的落在 $(0.039896,0.039905)$。
-
-`ARGUED` 对间距为 $h$ 的四个阈值 $a,b,c,d$，差 $H(a)+H(d)-H(b)-H(c)$ 中各枚权重的贡献均非负。对 $x\in[b,c]$，其贡献恰为 $hx$。若差的上界低于 $hb$，则闭区间 $[b,c]$ 中没有权重。前四个和后四个阈值各自通过这项检验。在每个空区间上写 $H(t)=B-St$，由两个内端点得 $S=(H(b)-H(c))/h$、$B=(cH(b)-bH(c))/h$。以左侧的 $S,B$ 分别减去右侧的值，得中间区间 $[L,R]=[18/512,25/512]$ 内权重之和 $M$ 与平方和 $Q$。
-
-`CERT` 由柯西不等式及 $(x-L)(R-x)\ge0$，权重枚数 $k$ 满足 $M^2/Q\le k\le((L+R)M-Q)/(LR)$。将八个读数各自的误差计入，左端大于 $1.98$，右端小于 $2.05$。故 $k=2$，两枚权重分别为 $(M\pm\sqrt{2Q-M^2})/2$。由 [@thm-ou-ch03-imported-rh]，每个非平凡零点的实部为 $1/2$。将正纵坐标 $\gamma_i$ 按重数排序，取 $S_2=\xi''(1/2)/(2\xi(1/2))$、$w_i=1/(S_2\gamma_i^2)$，第六枚权重已低于最小阈值。前五枚给出所列读数，被分开的两枚在此参考律中排第四、第五。它们在所有相容分布中也排第四、第五。置 $A=26/512$，右侧空区间给出大于 $A$ 的全部权重之和 $S$ 与平方和 $B$。区间计算给出 $S^2/B>2.40213$，故上方至少有三枚。若有四枚或更多，可分为四个非空组，合并正权重会增大平方和。各组质量至少为 $A$，将超过 $4A$ 的质量全部集中到一组，给出 $B\le(S-3A)^2+3A^2<0.061287824$。实测 $B$ 的下界超过 $0.061307398$，故上方恰有三枚。相容先验的原始序号标签可任意置换。八项误差界须同时覆盖实际最优得分，也包括未达到最优值的偏差。两组权重 $(446,20,23,23)/512$ 与 $(446,21,21,24)/512$ 则在同样的八个阈值上给出另一张完全相同的读数表，因为内侧三枚的分子和均为 $66$，分子平方和均为 $1458$。[临界线声明](https://github.com/the-omega-institute/trureturing/blob/e38bec90e0cbaa89370ee5f6cd7dfa7c7a6dbf86/D5/S3/Zeros/GRH.lean#L18) [八个读数的区间复算与两根的界](https://github.com/the-omega-institute/trureturing-experiments/blob/ab8b8efa1cad3b91b3df64d87891c4899fc3f8a6/experiments/ch39-omega-research/replay/ch39-eight-marked-weights.py)
-
-## 如何用相干时钟读出八个谱分数 {#ou-coherent-eight-spectral-scores-calculation}
-
-按本书采用的临界线零点乘积，正零点纵坐标按重数计，$S_2=\sum_i\gamma_i^{-2}=\xi''(1/2)/(2\xi(1/2))$。按质量 $w_i=1/(S_2\gamma_i^2)$ 抽取一个序号 $i$，整组保留其频率。每次获取比特时都独立制备相干 Haar 旋子态，施加对数时钟，再对两个参考分量张成的实平面作全局投影测量。Haar 重叠 $u=|z_1|^2$ 均匀分布，故 $h=-K\log\sqrt u$ 的指数率为 $A=2/K$。取精确标定 $A=S_2^{-1/2}$，相干平均振幅为 $A/(A-i\gamma_i)$，全局投影的成功概率为 $p_i=w_i/(1+w_i)$。对单个随机 Haar 方向作局部纤维回归测量，成功率恒为一。[相干时钟与全局投影](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308552002)
-
-八个分数共用一组试验。独立于序号和试验随机性抽取层数 $J$，其中 $P(J=j)=2/3^j$，$j\ge1$。把 $2^J$ 个比特分半，记两半的均值为 $U,V$。对每个阈值 $t$，令 $r=\min(u,1/2)$，$F_t(u)=(r/(1-r)-t)_+$。用这组的第一个比特 $X_1$ 得到
-$$F_t(X_1)+\frac{F_t((U+V)/2)-(F_t(U)+F_t(V))/2}{2/3^J}.$$
-逐层求和时，相邻样本长度的期望相消，故条件期望为 $(w_i-t)_+$，再对序号取平均得到最优标记谱分数 $H_w(t)=\sum_i w_i(w_i-t)_+$。八个带符号的输出可以相关。每组抽取一次序号，平均作四次相干二元试验，单组长度无固定上限。制备、全局测量、标定和经典后处理的实现成本另计。对该参考分布，伯努利参数与八个变换后阈值 $t/(1+t)$ 以及裁剪点 $1/2$ 间的最小距离大于 $0.00010867584070$，由此可得方差有限。若序号质量变为 $\mu_i$，而探测器的成功赔率仍为 $w_i$，则期望成为 $\sum_i\mu_i(w_i-t)_+$。对 $\mu$ 使用八分数反演，需要取得它自身的最优分数，例如独立验证探测器在各序号的赔率为 $\mu_i$。[随机多层估计](https://doi.org/10.1287/opre.2015.1404)
-
-对指定参考律，取 $N$ 个相互独立的样本组，八个样本均值的绝对误差同时小于 $e$，其失败概率至多为 $11277/(Ne^2)$。将八个方差上界求和并应用切比雪夫不等式即可得到此界。保证所用的谱隙取自该参考律。 [标定参数与二阶矩复算](https://github.com/the-omega-institute/trureturing-experiments/blob/1563d671513fffbdccc4b6c02d2347c0b414ea88/experiments/ch39-omega-research/replay/ch39-eight-coherent-radial-readouts.py)
+八个阈值处的带标记碰撞得分可以分开两段谱权重。[谱权重区间与相干得分读出](appendix-d-agreement-counts-and-height-reuse.md#ou-eight-marked-spectral-weights-calculation)
 
 ## 用一次符号比较读出共同素数相位 {#ou-shared-phase-cycle-agreement}
 

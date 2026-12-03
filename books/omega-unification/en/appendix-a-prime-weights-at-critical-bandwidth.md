@@ -210,6 +210,25 @@ Interval evaluation on the four ordinates gives $w^Tp$ and the normalized rows, 
 
 Restoring the length scale $L$, the largest required phase gradient on the catalogue is $\gamma_4/(Lh)$. For a free probe with finite kinetic energy entering the phase element independently of the gradient sign, multiplication by $e^{\pm i\gamma Y/(Lh)}$ shifts transverse momentum by $\pm\hbar\gamma/(Lh)$. Averaging over the two signs increases kinetic energy by $\hbar^2\gamma^2/(2ML^2h^2)$. These are the phase-gradient and probe-energy scales for this resolution.
 
+## How does a smoothed count distinguish split momentum intervals? {#ou-finite-band-variance-gap}
+
+Take the Fourier window $\widehat g(h)=[1-(8h/7)^2]_+^2$. For the unfolded positive zeros counted with multiplicity, smoothing the count with $g$ at a uniform origin in the unfolded height window gives a limiting variance of $49/320$. In the stationary scalar determinantal model of intensity $1$, a fully occupied momentum set $E$ of length $1$ gives $S_E(h)=1-|E\cap(E+h)|$ and variance $V(E)=\int|\widehat g(h)|^2S_E(h)\,dh$. Compare $I=[0,1]$ and $E_\delta=[0,1-\delta]\cup[1,1+\delta]$ for $0<\delta\le1/8$. Both structure factors equal $|h|$ when $2\delta\le|h|\le7/8$. At positive frequencies their difference near zero is a triangle of base $2\delta$ and height $\delta$. Thus $V(I)=49/320$, the variance gap is asymptotic to $2\delta^2$, and the $L^1$ distance to the nearest occupied unit interval is $2\delta$. At the split $\delta=1/8$, the variance gap is $4816531/169414560$. [Band-limited variance derivation and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294519185)
+
+## How much coherent phase do three-point correlations recover? {#ou-determinantal-phase-recovery}
+
+**Exact recovery (MODEL / ARGUED).** Use the stationary scalar determinantal model of intensity one from Chapter 3, allowing partial occupation $0\le f\le1$ with $\int f=1$. Put $k(t)=\int e^{2\pi i pt}f(p)\,dp$ and $P=|k|^2$, and write $\rho_j$ for the determinant of $[k(t_b-t_a)]_{a,b=1}^j$. The two-point reading is $1-P$. Translating the momenta conjugates the matrix by a diagonal unitary, so we can center the momentum law first. If the second moment is finite, the three-point reading gives the coalescence limit
+
+$$
+D(x)=\lim_{h\to0}\frac{\rho_3(0,x-h/2,x+h/2)}{h^2}
+    =v(1-P(x))-|k'(x)|^2,\qquad v=-P''(0)/2.
+$$
+
+Replace the third Gram vector by the difference of the last two divided by $h$. The limiting vectors are $1,e^{2\pi ixp},2\pi ip e^{2\pi ixp}$. Centering makes the last two orthogonal, and the last has squared norm $v$. Near the origin write $k=\sqrt P e^{i\theta}$. Then $P(\theta')^2=v(1-P)-D-(P')^2/(4P)$. If each candidate has a finite exponential moment $\int e^{a|p|}f(p)\,dp$ for some $a>0$, its kernel is holomorphic in a strip around the real axis. The local phase derivatives are then real analytic. Equality of their squares forces the derivatives to agree identically or to be negatives of one another near zero. Integration with $\theta(0)=0$, analytic continuation and Fourier uniqueness show that exact $P,D$ determine the spectrum up to translation and reflection. Compactly supported occupations satisfy the moment condition.
+
+**Three-band counterexample (ARGUED).** Convolve the indicator of a centered interval of width $31/64$ with the law of a sum of independent centered uniform variables, the $j$th on an interval of width $1/[64j(j+1)]$, to obtain $u$. Put $g=|\widehat u|^2/\int u^2$ and $L=7/4$, and compare $f_\phi(p)=g(p)[1+\cos(2\pi Lp-\phi)/2]$ for $\phi=0,\pi/2$. Both occupations have unit mass and zero mean, and Cauchy–Schwarz gives $f_\phi\le3/4$. Each kernel is the normalized autocorrelation $H(t)=\int u(y)u(y+t)\,dy/\int u^2$ plus two copies shifted to $\pm L$ with coefficients $e^{\pm i\phi}/4$. The three bands are intervals on the kernel's lag axis and have half-width $1/2$. Each lag in a nonzero determinant cycle is a band center plus an offset. In cycles of order two or three the lags sum to zero and the total offset has magnitude less than $L$. The centers therefore sum to zero and their phases cancel. The two occupations have identical two- and three-point determinants and identical $D$, while $k(L)$ is $1/4$ for one and $i/4$ for the other. The first occupation is even, so reflection cannot remove the difference.
+
+**Error bounds with compact support (NUM).** Truncate at $|p|\le R_N=128N(N+1)$, then normalize and center each occupation. For $|p|\ge R_N$ the first $N$ uniform-convolution factors in $\widehat u$ have modulus at most $1/6$ each. Summing the resulting bounds over successive tail intervals controls the discarded mass and second moment. The mass controls the Gram entries, and both bounds control $D$ through the coalescence formula and bound the phase shift due to centering. At $N=48$ ($R_N=301056$), rational bounds give two- and three-point discrepancies below $10^{-20}$ for every probe tuple and a discrepancy in $D$ below $10^{-10}$ at every lag. The centered kernels still differ by more than $1/4$ at $L$. As $N$ increases, the three input discrepancies tend to zero while the coherent gap stays bounded away from zero. Compact support for each occupation, with no common bound on support size, therefore gives no uniform inverse error bound tending to zero with the input error. These are constructed occupations. Chapter 3 gives Montgomery's own near-origin benchmark for the zero-pair statistic. [Chapter 3 occupation model](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Three-band construction, tail bounds and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267608996)
+
 ## Euler factors and zero-height cutoffs
 
 **A prime-power weight outside the open critical strip.** Let $L_2(z)=\zeta(z)(1-2^{-z})$ be the principal Dirichlet $L$-function modulo $2$. The extra factor is nowhere zero in the open strip, so the two lists of zeros agree with multiplicities. The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$ for these common zeros. The two sources therefore give identical normalized centered Poisson readings at each shared lag and width $\eta>0$. [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Positive-lag explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -707,3 +726,79 @@ $$
 The first two frequencies are prime powers and the third has two distinct prime factors. The error holds entrywise. Thus $G_{13}=O_{p,q}(\log T/T)$, while the independent-leg product has leading term $ABh_T^2$. Since $h_T\log T\to1$, we get $(\log T)^2(G_{13}-G_{12}G_{23})\to-AB$. The same positive semidefinite matrix supplies a combination insensitive to the first-order shift: use weights $B,-A$ on labels $1,pq$ and zero on the middle label. The matrix multiplying $h_T$ annihilates this combination. The other two eigenvalue shifts are $\pm h_T\sqrt{A^2+B^2}+O_{p,q}(\log T/T)$.
 
 For $p=2,q=3,T=284$, interval enclosures of the 128 positive ordinates give $G_{13}\in(0.00779,0.00780)$ and $G_{12}G_{23}\in(0.01427,0.01428)$. Both observations use the same primes and zero catalogue. Keeping the same row and sign across the join changes the measured contrast.
+
+## Complementary visibility and finite-height prime-power responses
+
+<a id="mirror-arc-prime-square-one-two-turn-holonomy"></a>
+
+**Can the horizontal phase difference between one and two right-angle turns identify prime-power frequencies in the height limit for each fixed integer frequency?** `MODEL` On the [common-endpoint Clifford routes](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier), use $S_1=[0,T/2]$ and $S_2=[0,T/4]\cup[3T/4,T]$ respectively for first-axis travel, using the second axis on the complement. Keep the one-turn and two-turn schedules fixed across all rows. Use a known positive zero ordinate $\gamma$ and fixed integer $m\ge2$ to set the metric parameter
+
+$$
+d_\gamma(t)=\epsilon\cos(2\pi t/T-3\pi/4+2\gamma\log m),\qquad 0<\epsilon<1 .
+$$
+
+This is a family of experimental inputs selected by the zeros. Read the horizontal endpoint phases against a common reference, calibrating the sign as the first-minus-second difference of metric-connection integrals, denoted $\Delta_\gamma$.
+
+`ARGUED` The two schedules exchange only $I=[T/4,T/2]$ and $J=I+T/2$. The modulation changes sign on $J$, and $I$ has midpoint $3T/8$. Direct integration gives
+
+$$
+\Delta_\gamma=\sqrt2s\left(\int_I d_\gamma-\int_J d_\gamma\right)
+=\frac{2s\epsilon T}{\pi}\cos(2\gamma\log m).
+$$
+
+If $2s\epsilon T/\pi<\pi$, the principal phase reading gives this signed real value. Both routes reach the same spinor on each row and have zero difference in their round-connection phases.
+
+Normalize by height $X$ and count $0<\gamma\le X$ with analytic multiplicity. Use the [book’s frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) in the [explicit formula of Appendix C.1](appendix-c.md) at fixed $x=m^2$, divide by $m$, and take real parts. This yields
+
+$$
+\frac1X\sum_{0<\gamma\le X}\Delta_\gamma
+=-\frac{s\epsilon T}{\pi^2m}\Lambda(m)
++O_{m,s,\epsilon,T}\!\left(\frac{\log^2 X}{X}\right).
+$$
+
+For a prime power $m$ the resonant integral equals $X$. If $m$ has at least two distinct prime factors the nearest prime power gives a bounded integral. Set $s=\epsilon=1/2$ and $T=2\pi$ so that the calibrated phase difference has amplitude one radian. Multiplying the [certified height-normalized gate contrast $D_m(284)$](#mirror-arc-rotor-prime-power-height-contrast) by $-4$, the height-normalized phase sum is about $-0.05526$ for $m=2$ and $0.00351$ for $m=6$. Their limits are $-\log2/(4\pi)$ and zero. The zeros select the calibrated metric schedules here. The resulting signal belongs to this specified transport experiment.
+
+<a id="mirror-arc-complementary-visibility-prime-frequency"></a>
+
+**How can a prime-power signal survive after complementary routes erase the sign of each individual transport phase?** `MODEL` In the [experiment with route inputs selected by classical RH zeros](#mirror-arc-prime-square-one-two-turn-holonomy), fix an integer $m\ge2$ and put $\theta=2\gamma\log m$. Give equal weights to the first-axis set $S=[0,T/4]\cup[T/2,3T/4]$ and its complement. Under the drive $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$, direct integration gives phases $\pm A\cos(\theta+\phi)$ relative to round transport, where $A=\sqrt2s\epsilon T/\pi$. Read the real part $V_\phi=\cos(A\cos(\theta+\phi))$ of the normalized coherent sum against the same reference. Use two preparations, $\phi=0,\pi/2$, for each positive zero ordinate.
+
+`ARGUED` Put $Q_\gamma(A)=2(V_{\pi/2}-V_0)/A^2$. The second-order expansion of cosine at zero with remainder at most $|x|^4/24$ gives
+
+$$
+|Q_\gamma(A)-\cos(4\gamma\log m)|\le (A^2/12)(\sin^4\theta+\cos^4\theta)\le A^2/12 .
+$$
+
+Let $N(X)$ count $0<\gamma\le X$ with analytic multiplicity. The [book's frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) identifies the real part of each normalized zero contribution with the critical-line cosine. At fixed $x=m^4$ in the [explicit formula of Appendix C.1](appendix-c.md), $\Lambda(m^4)=\Lambda(m)$ and $\sqrt{x}=m^2$. Thus
+
+$$
+\frac1X\sum_{0<\gamma\le X}Q_\gamma(A)=-\frac{\Lambda(m)}{2\pi m^2}
++O_m\!\left(\frac{\log^2 X}{X}\right)+E_X,\qquad |E_X|\le\frac{N(X)A^2}{12X}.
+$$
+
+Since $N(X)=O(X\log X)$, using $A=1/\log X$ gives the fixed-$m$ limit with a finite nonzero gain at each height. The limit is strictly negative for prime powers and zero for integers with at least two distinct prime factors. If each visibility reading has absolute error at most $\eta$, the additional per-row error in $Q_\gamma$ is at most $4\eta/A^2$. Lower gains therefore require more precise readout.
+
+If each visibility has absolute error at most $\eta$, the height-normalized measurement error is at most $4\eta N(X)/(XA^2)$. For $A=1/\log X$, the bound $N(X)=O(X\log X)$ gives the sufficient condition $\eta=o((\log X)^{-3})$.
+
+`CERT` For height 284 and $A=1/4$, evaluate the first 129 positive zeros with 128-bit ball arithmetic and check that ordinates 128 and 129 bracket 284. Summing $Q_\gamma$ over the first 128 ordinates and dividing by 284 gives $-0.01186,-0.02936,-0.06213$ for $m=2,4,6$ respectively, rounded to five decimal places. At this height the two-prime integer $m=6$ gives the largest magnitude of the three, an explicit distinction between finite-height amplitude ranking and the prime-power limit criterion.
+
+<a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
+
+**Can a change in route weights move the first angle-dependent prime-power signal from second to fourth order?** `MODEL` In the [coherent sum over complementary arcs](#mirror-arc-complementary-visibility-prime-frequency), put $H=T/2$, $\omega=2\pi/H$ and $\lambda=s/\sqrt2$. A three-turn route uses the first-axis set $S(a,c)=[0,a]\cup[a+c,H+c]$. For the drive $d(t)=\epsilon\sin(\omega t+\theta)$ its connection integral relative to round transport is $(2\lambda\epsilon/\omega)\operatorname{Re}(e^{i\theta} Z)$ with $Z=(1-e^{i\omega a})(1-e^{i\omega c})$. Take $(a,c)/H=(1/4,3/4)$ or $(1/4,1/4)$, giving $Z=2$ or $-2i$, respectively. Include the complementary route for each setting and weight all four equally. Every turn takes place at an integer multiple of one eighth of a run.
+
+`ARGUED` Writing $B=4\lambda\epsilon/\omega$ for the gain, the normalized coherent sum is
+
+$$
+V(\theta)=\tfrac12[\cos(B\cos\theta)+\cos(B\sin\theta)] .
+$$
+
+Its quadratic term $-B^2/4$ is independent of $\theta$, and its quartic term is $B^4(3+\cos4\theta)/192$. Rotate the input angle by $\pi/4$ and take the difference to get
+
+$$
+\left|\frac{96[V(\theta)-V(\theta+\pi/4)]}{B^4}-\cos4\theta\right|\le\frac{2B^2}{15}.
+$$
+
+For this bound use the sixth-order remainder $|x|^6/720$ for each cosine and $\cos^6\theta+\sin^6\theta\le1$. An error of at most $\eta$ in each coherent-sum reading contributes at most $192\eta/B^4$ to the scaled difference.
+
+Set $\theta=2\gamma\log m$ for a fixed integer $m\ge2$, counting $0<\gamma\le X$ with analytic multiplicity. With the [book's verified classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis), the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^8$ gives $-\Lambda(m)/(2\pi m^4)$ as the limit of the sum of $\cos4\theta$ divided by $X$. The additional height-normalized error of the four-route difference is at most $2N(X)B^2/(15X)$, which tends to zero for $B=1/\log X$. With absolute error at most $\eta$ per coherent reading, the height-normalized measurement error is at most $192\eta N(X)/(XB^4)$. For $B=1/\log X$, the sufficient condition $\eta=o((\log X)^{-5})$ makes this error vanish.
+
+`CERT` At $B=1/4$ and height 284, 128-bit ball arithmetic on the first 128 positive ordinates gives the summed scaled differences divided by 284 as $-0.02942,-0.05601,-0.00105$ for $m=2,4,6$ respectively, rounded to five decimal places. The same endpoint budget thus permits different leading angular harmonics according to the symmetry of the four-route preparation.

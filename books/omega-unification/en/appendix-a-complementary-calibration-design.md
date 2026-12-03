@@ -67,9 +67,7 @@ These three columns are mutually orthogonal and orthogonal to all diagonal colum
 
 Actual axis lines attain this weakest gain. The lines through $(i+j)/\sqrt2$ and $(i-j)/\sqrt2$ have a purely off-diagonal projector difference of Frobenius length $\sqrt2$. Their readings are exactly $\sqrt2\lambda_h$ apart. More generally, the lines through $\cos\beta\,i\pm\sin\beta\,j$ have projector distance $\sqrt2|\sin(2\beta)|$ and reading distance exactly $\lambda_h$ times this value. At total measurement error at most $\varepsilon$, linear inversion estimates the projector with error at most $\varepsilon/\lambda_h$. Any two lines with reading distance at most $2\varepsilon$ allow the same midpoint record. Uniform recovery of the axis line as $h\to0$ is therefore possible precisely when $\varepsilon=o(h^5)$. This bound concerns absolute squared-phase errors on the twelve shrinking loops.
 
-<a id="ou-great-circle-three-point-orders-details"></a><a id="ou-two-settings-round-waist-pointers"></a>
-
-Three points on one great circle give a calibration control. A related two-setting test compares registered pointers on the round waist. [Great-circle triples and two-setting pointers](appendix-a-native-calibration-inversion.md#ou-great-circle-three-point-orders-details)
+<a id="ou-great-circle-three-point-orders-details"></a><a id="ou-two-settings-round-waist-pointers"></a>Three points on one great circle give a calibration control. A related two-setting test compares registered pointers on the round waist. [Great-circle triples and two-setting pointers](appendix-a-native-calibration-inversion.md#ou-great-circle-three-point-orders-details)
 
 ## Which axial readings distinguish the headings of the two orthogonal loops? {#ou-heading-projections-two-laps}
 
@@ -442,9 +440,7 @@ Draw $N$ once for the whole trial. Each round is one three-coordinate query. The
 
 `CERT` Choose one of the four edges to delete on each coordinate great circle, then choose any of the six signed starting axes. This gives $4^3\cdot6$ inputs. Initialize the count at the starting axis with quaternion $1$ to one. At each step along a retained edge $u\to v$, change the current quaternion numerator $Q$ to $(1+u\times v)Q$ and add its count to the new state $(v,(1+u\times v)Q)$. The common denominator at step $t$ is $(\sqrt2)^t$. At even steps the count of negative returns is the count at the starting axis with numerator $-2^{t/2}$. At odd steps no integer numerator equals $-(\sqrt2)^t$. Iterate through step six. Grouping by the number $0,1,2,3$ of axes with opposite endpoints gives $48,144,144,48$ inputs. The respective counts at step six are $2,2,6,6$, and all earlier counts are zero. The replay covers octahedra with one missing edge per great circle and their signed starting axes. [Deletion incidences and route counts](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739)
 
-<a id="ou-noisy-radial-clock-gaps-calculation"></a>
-
-How much shutter error can hide a gap around an atom of the reference spectrum? [Radial support gaps and shutter calibration](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation)
+<a id="ou-noisy-radial-clock-gaps-calculation"></a>How much shutter error can hide a gap around an atom of the reference spectrum? [Radial support gaps and shutter calibration](appendix-g-fixed-clock-shutters.md#ou-noisy-radial-clock-gaps-calculation)
 
 ## A detector with common gain and bias {#ou-native-complementary-affine-detector}
 
@@ -991,3 +987,13 @@ This seed also admits every one of the sixty-four possible first gates. Each coo
 `ARGUED` Every reachable payload has squared norm $4$, and each designated gate or inverse yields an integer payload. For any wrong instruction let $s$ be its denominator tag. The current tag and $s$ are distinct odd primes, so $\Psi$ is nonzero modulo $s$. The bilateral matrix $G$ has common denominator four and is invertible modulo $s$ because its inverse also has a power-of-two denominator. The wrong instruction's numerator tag is coprime to $s$. Hence at least one coordinate fails divisibility by $s$. Each nonterminal stage has exactly one enabled instruction, and tag $29$ enables none.
 
 Both inputs display payload $2$ at the midpoint. Their full registers there are $14$ and $38$, respectively. Both halt at $58$. If the complete midpoint states agreed, deterministic updates would give identical later payloads, yet the third-step readings differ for the two orders. At that stage the controller therefore needs at least two distinguishable states, or one binary choice. The table uses exactly two tags at that stage. The comparison budget assigns one unit per successful instruction. Prime ratios implement control and the payload uses the native bilateral gates.
+
+## Minimum four-step chord gap with the norm-thirteen arc missing
+
+<a id="mirror-arc-depth-four-missing-prime-exact-gap"></a>
+
+**Without the norm-thirteen arc, how close can four norm-five rotors bring the Hopf direction to its target?** `MODEL` In the [missing-arc generation experiment](#mirror-arc-klein-throat-prime-denominator-gap) the target is $T=(3,4,12)/13=H(t)$ with $t=(2,2,-1,2)$ and $H(v)=vi\bar v/\|v\|^2$. Start at $1$ and use exactly $d$ native norm-five left multiplications. The prescribed throat gates and signed coordinate permutations may be inserted along the way and at the end. The integer quaternion $v$ still has squared norm $5^d$. Measure chordal distance from $H(v)$ to the target on the unit two-sphere.
+
+`ARGUED` Write $\bar t v=(a,b,c,e)$ and $k=c^2+e^2$. Apply the inverse rotation of $t/\sqrt{13}$ to both directions, sending the target to $i$. The Hopf formula gives $1-2k/(13\cdot5^d)$ for the other direction’s $i$ component. The squared chordal distance is therefore exactly $4k/(13\cdot5^d)$, with $13\cdot5^d-k=a^2+b^2$. Reaching the target would require $13\mid5^d$, so $k>0$. For $d\equiv0,4\pmod6$, the residue of $13\cdot5^d-1$ modulo nine is three or six, respectively. If three divides a sum of two squares, it divides both bases and hence nine divides their squared sum. These depths exclude $k=1$.
+
+At depth four we can find the exact minimum. Here $13\cdot5^4=8125$. The positive sums of two squares below eight are $1,2,4,5$. Subtracting $1$ or $4$ leaves $8124,8121$, each divisible by three exactly once. Subtracting $2$ leaves $8123\equiv3\pmod4$. Subtracting $5$ leaves $8120=7\cdot1160$ with $7\nmid1160$. Since $-1$ is not a square modulo seven, seven dividing a sum of two squares forces both bases to be multiples of seven. None of the four remainders can equal $a^2+b^2$. To attain eight, left multiply twice by $1-2i$, then twice by $1-2j$, reaching $(9,12,12,-16)$. An allowed signed coordinate permutation gives $v=(-12,16,12,9)$, for which $\bar t v=(14,89,-2,2)$ and $k=8$. The shortest depth-four chord is thus $4\sqrt{2}/(25\sqrt{13})$. This gives the finite-depth gap left by the missing generator on the same observation sphere.

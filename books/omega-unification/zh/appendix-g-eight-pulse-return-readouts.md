@@ -1,0 +1,188 @@
+# 八拍回路的素数相位与路径顺序
+
+[共同八拍回路](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word)固定每个区块的输运。其[素数因子计算](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor)为下面的相干路径和与寄存器测量提供参照。
+
+## 素数相位与回返记忆
+
+<a id="mirror-arc-eight-pulse-coherent-landau-return"></a>
+
+**所有路线具有相同钟长与输运时，路径和还能随观察而变吗？** `MODEL / ARGUED` 取[相同旋子 $H$ 的两个八段环](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word)。在每轮开始用平衡分束器制备两条路的等幅叠加，在 $B$ 路施加相位 $e^{i\theta}$，轮末用平衡合束器回收和端口。保留连续 $m$ 轮都从和端口出来的事件，各轮使用同一相位且没有额外的路线标记。归一的单轮成功振幅作用为 $H(1+e^{i\theta})/2$；多轮振幅是 $2^m$ 条路径的有限和，提取共同输运 $H^m$ 后，成功概率化为
+
+$$
+P_m(\theta)=\left|\frac{1+e^{i\theta}}2\right|^{2m}
+=\cos^{2m}(\theta/2).
+$$
+
+若每轮另把路径写入互相正交且不读回的标记态，该轮不再有交叉项，连续成功概率为 $2^{-m}$。几何比较给出共同输运，以上两种概率各自还用到了具体的分束、相位与读出操作。
+
+`MODEL / ARGUED` 令 $\theta=\gamma\log x$，在每轮使用同一个零点，$x>1$ 为固定有理数。记 $c_k=4^{-m}\binom{2m}{m-k}$。有限傅里叶展开给出 $P_m(\theta)=c_0+2\sum_{k=1}^m c_k\cos(k\theta)$，全部系数非负。由书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)及固定底数兰道公式，
+
+$$
+-\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}\bigl(P_m(\gamma\log x)-c_0\bigr)
+=\frac1\pi\sum_{k=1}^m c_k\,\frac{\Lambda(x^k)}{x^{k/2}}.
+$$
+
+正零点按重数计，扩展的 $\Lambda$ 在正整数素数幂以外取零。固定正整数 $m$ 时，此极限对有理 $x>1$ 非负，并恰在 $x$ 本身为整数素数幂时为正。按零点个数归一的平均成功率则趋于 $c_0$，因为零点个数与高度之比趋于无穷。这个相干路径和是上述有限装置的预测。[Gonek，固定底数兰道公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+`CERT / NUM` 取 $m=8$、表中最初十万个正纵坐标，每行半径 $3\cdot10^{-9}$，用末行纵坐标作分母。$128$ 位区间算术给出上述带负号的去基线高度读数，底数 $2$ 时在 $(0.04781291,0.04781294)$，底数 $4$ 时在 $(0.02824815,0.02824819)$。底数 $3/2$ 的有限读数在 $(0.00001928,0.00001931)$，底数 $6$ 的在 $(-0.00003639,-0.00003635)$。后两者的极限均为零，有限高度可以给出不同符号。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/coherent_return.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-landau-register-bank"></a>
+
+**端点旋子相同的多轮拼接，能用几个黎曼零点符号读出正交次数？** `MODEL / ARGUED` 对[两个八段闭路的素数寄存器](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-positive-spin-divisor)固定 $m=63$ 轮，设一次正交的 $A$ 环走了 $a$ 次，两次正交的 $B$ 环走了 $63-a$ 次。各路线都以旋子 $H^{63}$ 返回同一起点。附加寄存器为 $N_a=2^a3^{63-a}$，累计正交次数为 $126-a$。有 $64$ 个可能的计数标签。这里的标签描述整段历史的计数，同一标签下仍有 $\binom{63}{a}$ 种排列。假定端口能比较真实寄存器与已知参考寄存器 $N_r$ 的对数相位，只向接收者交付六个二值符号。
+
+采用书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)。先从实际寄存器相位减去参考相位，再加上独立的 $\gamma\log5$，总相位为 $\gamma(\log N_a-\log N_r+\log5)$。令 $x_k=5(2/3)^k$，$k=a-r$，定义 $K_Y(k)=-Y^{-1}\sum_{0<\gamma\le Y}\cos(\gamma\log x_k)$，正零点按重数计。共轭配对取实部，RH 给出实部为半的因子，固定底数兰道公式遂给出
+
+$$
+\lim_{Y\to\infty}K_Y(k)=\frac{\log5}{2\pi\sqrt5}\,\mathbf1_{\{k=0\}}.
+$$
+
+事实上 $k\ne0$ 时，$x_k$ 在素数 $2,3$ 处的赋值符号相反，故它及其倒数均不是整数。若 $x_k<1$，可用余弦的偶性在底数 $1/x_k>1$ 处应用公式。$k=0$ 时惟一共振底数为 $5$。[Gonek，固定底数兰道公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+对位 $j=0,\ldots,5$，以 $s_j(r)=(-1)^{\lfloor r/2^j\rfloor}$ 给第 $r$ 个参考加权，读 $D_j(a)=\sum_{r=0}^{63}s_j(r)K_Y(a-r)$ 的符号。其极限为 $s_j(a)\log5/(2\pi\sqrt5)$，故六个符号恰给出 $a$ 的六位。任何保证区分这 $64$ 种计数且只交付二值读数的方案至少需六位。六位指交付的记录长度，运算还使用多个参考和零点。若只读共同边界旋子，则各排列及各计数仍共用一个值。
+
+`CERT / NUM` 令 $Y$ 为奥德里兹科表中第十万个正纵坐标，各输入行用半径 $3\cdot10^{-9}$ 的区间，末行区间也用于分母。以 $128$ 位区间算术计算 $127$ 个差值 $k$ 的核，再合成 $64\times6$ 个报告。全部 $s_j(a)D_j(a)$ 均在 $(0.07125,0.15423)$ 内。因此每个合成报告的附加绝对误差小于 $0.07125$ 时，六个符号仍能无误读回表中这 $64$ 种计数。此数值使用指定零点表，端口的制备与噪声另由实验规定。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/register_bank.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-landau-quadrature-sampler"></a>
+
+**六个谱符号若只能用逐次二元点击来读，需要多少次制备？** `MODEL / ARGUED` 对[六十三轮的寄存器](#mirror-arc-eight-pulse-landau-register-bank)，记 $d=\log(2/3)$，$z_\gamma=e^{-i\gamma d}$。第 $j$ 位的全部参考相位可预先合成
+
+$$
+P_j(z)=\sum_{r=0}^{63}s_j(r)z^r=(1-z^{2^j})\prod_{\ell\ne j,\ 0\le\ell<6}(1+z^{2^\ell}).
+$$
+
+因子分解来自六位地址逐位求和。对同一计数 $a$ 的每次新制备，按 $|P_j(z_\gamma)|/S_j$ 的概率从给定表中抽一行，$S_j=\sum_\gamma|P_j(z_\gamma)|$，零权行跳过。假设理想的二元相位端口可给出 $X\in\{-1,1\}$，条件期望为 $-\cos(\gamma(\log5+ad)+\arg P_j(z_\gamma))$。未知的 $ad$ 由寄存器与 $N_0$ 的相对相位提供，抽样概率和参考角均可事前计算。于是 $\mathbb E X=Y D_j(a)/S_j$，可用样本和的符号读该位。
+
+`CERT / NUM` 用同一份十万行零点表及各行 $3\cdot10^{-9}$ 的输入半径，以六因子的绝对正弦、余弦乘积计算 $|P_j|$。六个 $S_j/100000$ 都在 $(2.66,3.84)$ 内。对每个 $j$ 先取 $\mu_j$ 为 $64$ 种计数中 $s_j(a)YD_j(a)/S_j$ 的保守正下界。在每位的制备独立、路线计数固定且相位标定理想的条件下，使用 $n_j$ 次、将零和也计作失败，单个位的错误概率至多为 $\exp(-n_j\mu_j^2/2)$。按从低位到高位取 $n_j=31937,33096,29605,38940,42046,27270$，每项上界均小于 $1/600$；并集界给出六位同时读对的概率大于 $99\%$。合计 $202894$ 次是这个采样方案的充分制备数。参考相位计算、选频与同一路线的重复制备都是实现条件。
+
+[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/quadrature_samples.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-landau-detuned-quadrature"></a>
+
+**素数参考若偏离目标底数一个倒高度，六位信号会移到哪一个相位？** `MODEL / ARGUED` 在[六位闭路计数端口](#mirror-arc-eight-pulse-landau-register-bank)中取 $x_k=5(2/3)^k$。设同一高度 $Y$ 对所有参考的对数频率统一多出 $c/Y$，其中 $c$ 固定。用正零点构造复核
+
+$$
+J_{Y,c}(k)=-\frac1Y\sum_{0<\gamma\le Y}
+ e^{i\gamma(\log x_k+c/Y)}.
+$$
+
+余弦通道是其实部。要取得虚部，还须以正纵坐标为准，保留带符号的正弦读数，例如把读头相位旋转四分之一圈。直接将正、负纵坐标的复振幅等权相加，会消去这个正弦通道。
+
+记 $L=\log5/(2\pi\sqrt5)$。由[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)和固定底数的复数兰道公式，未失谐的负号累加量 $A_k(t)=-\sum_{0<\gamma\le t}e^{i\gamma\log x_k}$ 满足 $A_k(t)=L\mathbf1_{\{k=0\}}t+o(t)$。小于一的底数用倒数与复共轭处理。对 $\int_0^Y e^{ict/Y}\,dA_k(t)$ 分部求和并除以 $Y$，得到
+
+$$
+\lim_{Y\to\infty} J_{Y,c}(k)
+=L\mathbf1_{\{k=0\}}\int_0^1e^{icu}\,du
+=L\mathbf1_{\{k=0\}}\frac{e^{ic}-1}{ic},
+$$
+
+$c=0$ 时按连续性取值。于是 $c=\pi$ 时，实部主项消失，虚部仍有 $2L/\pi$。若 $c=2\pi$，两个通道的主项都消失。这里固定的是 $c$，仪器的对数偏移随所用零点高度改变。[Gonek，兰道公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+
+`CERT / NUM` 对表中前十万个正纵坐标取 $128$ 位区间算术，每行半径 $3\cdot10^{-9}$，用末行区间作 $Y$，在 $c=\pi$ 时重算 $127$ 个复核及其六位加权和。$384$ 个按应有位号定向的实部中有 $220$ 个为正、$164$ 个为负。改取虚部则 $384$ 个全部为正，并都落在 $(0.04509,0.11815)$ 中。因而在这一表高与标定下，四分之一圈相移足以恢复全部六位读数。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/detuned_quadrature.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)
+
+<a id="mirror-arc-eight-pulse-zero-memory-reset"></a>
+
+**八段环结束后回到同一基点，观察者若重置参考相位，会在下一轮留下什么可测差别？** `MODEL / ARGUED` 在[双环相干和端口](#mirror-arc-eight-pulse-coherent-landau-return)中，令表中正零点按行等概率抽取，单轮成功概率为 $f_\gamma=(1+\cos(\gamma\log x))/2$。首轮取平稳的均匀分布。每次重置独立抛一次硬币，以概率 $q$ 留用上轮零点，以概率 $1-q$ 独立重抽（可偶然抽回同一行）。给定零点序列，各轮成功条件独立。对表取 $\mu=\mathbb E f$、$v=\operatorname{Var}f$，两轮均成功的概率为
+
+$$
+P_2=\mu^2+qv.
+$$
+
+当 $v>0$，理想总体概率给出 $q=(P_2-\mu^2)/v$。这里的 $q$ 是留用旧参考的硬币概率，区别于两个零点行号实际相同的概率。用独立的一组两轮校准试验估计 $P_2$，用已知表矩代入上式估计 $q$；固定该估计与表均值 $\mu$，在另外一组完整的三轮试验中，将观测的中心化乘积平均与所预测的三阶矩比较。给定同一试验三轮的二元结果 $X_1,X_2,X_3$，检验该重置模型还可读 $\mathbb E[(X_1-\mu)(X_2-\mu)(X_3-\mu)]=q^2\mathbb E[(f-\mu)^3]$。只要任一接缝独立重抽，中心化乘积便含一个独立的零均值端点；两次留用才贡献右侧。这需要在每一独立试验中取得三轮结果，包括前轮失败后仍能定义后轮结果的制备，例如在同一参考控制下分别制备三轮。
+
+`CERT / NUM` 在前十万个正零点、每行半径 $3\cdot10^{-9}$ 的同一张表上，取 $x=2$ 得 $\mu\in(0.47079114,0.47079116)$、$v\in(0.11898375,0.11898377)$。八轮都留用同一行时，八轮全成功的概率 $\mathbb E f^8$ 在 $(0.16055877,0.16055879)$；每轮独立重抽时，$\mu^8$ 在 $(0.00241338,0.00241339)$。换成无固定素数幂兰道主项的 $x=3/2$，方差仍在 $(0.12499881,0.12499884)$。因此这个复用检验可以在缺少素数共振的对照上实施。两种重置方式在几何上都保留同一条闭路输运规律，改变的是各轮参考的相关性。
+
+<a id="mirror-arc-eight-pulse-landau-common-phase"></a>
+
+**两种正交路线的计数读数若共同转过一个未知角，还能区分互补计数吗？** `MODEL / ARGUED` 用[六个复相位读数](#mirror-arc-eight-pulse-landau-detuned-quadrature)，在准确调谐时令 $Z_{a,j}(Y)=\sum_{r=0}^{63}s_j(r)J_{Y,0}(a-r)$，$Z_a=(Z_{a,0},\ldots,Z_{a,5})\in\mathbb C^6$。前面的实余弦读数 $D_j(a)$ 等于 $Z_{a,j}$ 的实部。观察者可以同时取得两路正交分量，但仪器在所有通道上共享一个未知相位 $\phi$，故一个计数 $a$ 的预测集合是 $\{e^{i\phi}Z_a\}$。在准确谐振、零点高度趋于无穷时，第 $j$ 个分量趋于 $L s_j(a)$，其中 $L=\log5/(2\pi\sqrt5)>0$。由于 $s_j(63-a)=-s_j(a)$，计数 $a$ 与 $63-a$ 有同一组极限预测。其余计数仍能从各位的相对符号分开，一共留下 $32$ 个可区分类。
+
+`CERT / NUM` 取前十万个正纵坐标，准确调谐，保留正高度的复数读数。在此表高，余项能区分全部 $64$ 个计数，即便整体相位未知。比较 $Z_a,Z_b$ 时，两个相位轨道间的最小均方根距离平方是
+
+$$
+d_{ab}^2=\frac{\|Z_a\|^2+\|Z_b\|^2-2|\langle Z_a,Z_b\rangle|}{6}.
+$$
+
+这是将两个向量的相对相位取到使交叉项最大所得。逐行取 $3\cdot10^{-9}$ 半径并以 $128$ 位区间算术检查所有 $2016$ 对。最接近的是 $a=9,b=54$，半间距落在 $(0.0090830,0.0090927)$；其余每对的半间距均大于 $0.0101986$。若加性报告噪声容许取任意复六元组，按最近轨道解码，在允许的闭均方根半径严格低于最小半间距时可保证辨路，等号处最近两预测的中点同时属于两个误差球。固定正容差无法靠这个余项一直维持，因为互补计数的轨道间距随高度趋于零。[奥德里兹科零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-eight-pulse-phase-pilot"></a>
+
+**当观察者既不知道总相位，也不知道一个高度单位内的失谐量，怎样保住全部六位？** `MODEL / ARGUED` 在[共同相位未知的计数读头](#mirror-arc-eight-pulse-landau-common-phase)外，加一个参考通道 $Z_{a,*}=\sum_{r=0}^{63}J_{Y,c}(a-r)$，所有权均为 $+1$。记六个复数据通道为 $Z_{a,j}(Y,c)=\sum_{r=0}^{63}s_j(r)J_{Y,c}(a-r)$。仪器观测到的七个复数都带有同一因子 $e^{i\phi}$。参考与六个数据通道读取同一寄存器、共用整体相位与对数失谐 $c/Y$，均保留正纵坐标的两个相位分量。第 $j$ 位从 $\operatorname{Re}(Z_{a,j}\overline{Z_{a,*}})$ 的符号读出，乘于所有通道的 $e^{i\phi}$ 严格消去。写 $h(c)=\int_0^1e^{icu}\,du$，每个固定位的定向相关量在固定 $c$ 时满足
+
+$$
+s_j(a)\operatorname{Re}(Z_{a,j}\overline{Z_{a,*}})\longrightarrow L^2|h(c)|^2,\qquad L=\frac{\log5}{2\pi\sqrt5}.
+$$
+
+对 $|c|\le\pi$，右端至少为 $4L^2/\pi^2$。即使一个相位分量的极限消失，同一参考的另一分量仍参与判定。
+
+`CERT / NUM` 对前十万个正零点，在全部 $|c|\le\pi$ 与 $64\times6$ 种计数、位号上，定向相关量严格大于 $0.00137$，七个复通道的模均小于 $0.164$。为覆盖连续区间，可先把共同因子 $e^{ic/2}$ 提出，将 $\gamma/Y-1/2$ 分到 $1024$ 个等宽区间，以区间中心近似。每个通道的误差受最大时间偏移乘 $|c|\sum_\gamma |P(z_\gamma)|/Y$ 控制，其中 $P$ 是该通道的参考多项式。再将剩余的单位复指数展开至十六次，以 $(\pi/2)^{17}/17!$ 乘同一绝对权总和控制余项。在 $c/\pi$ 的 $128$ 个闭子区间上用区间算术求值，两个端点都计入。若读出的每个复数另有不超过 $0.0041$ 的欧氏误差，相关量的误差至多 $2(0.164)(0.0041)+0.0041^2<0.00137$，故六位符号均保持。这是指定零点表与共同相位模型下的充分界。[覆盖连续区间的复算程序](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7391483472)
+
+## 循环历程与路径顺序
+
+<a id="mirror-arc-eight-pulse-cyclic-order-memory"></a>
+
+**连正交总数也一样的两条闭路，喉道处的有限记忆还能保存什么？** `MODEL / ARGUED` 用[两个等输运的八段环](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word)组成有限字。设 $A$ 出现 $a>0$ 次、$B$ 出现 $b>0$ 次，所有排列都以 $8(a+b)$ 段、$a+2b$ 个直角、相同的 $H^{a+b}$ 回到基点。令 $z$ 计数字中一个 $A$ 在一个 $B$ 之前的有序位置对。固定 $g=\gcd(a,b)$，在独立的 $g$ 态记忆上用移位 $X|n\rangle=|n+1\bmod g\rangle$ 与钟 $Z|n\rangle=\omega^n|n\rangle$，其中 $\omega=e^{2\pi i/g}$。每走完一个 $A$ 从左乘入 $X$，每走完一个 $B$ 从左乘入 $Z$。由 $ZX=\omega XZ$，记忆总输运为
+
+$$
+M(w)=\omega^z X^a Z^b=\omega^z I.
+$$
+
+每次追加 $B$ 都跨过此前所有 $A$，这正给出指数 $z$。把最前的 $A$ 移到末尾使 $z$ 减 $b$，移动最前的 $B$ 则使 $z$ 加 $a$。故在任一完整八段环的接缝重选时间原点，都保留 $z\bmod g$。把整个字反读则将其变为 $ab-z\equiv-z\pmod g$。通过逐次交换相邻异类字母，从 $B^bA^a$ 到 $A^aB^b$ 可依次得到 $0$ 至 $ab$ 的所有 $z$。所以这个接缝无关的记忆能产生全部 $g$ 种相位。
+
+例如 $a=b=2$，$AABB$ 与 $ABAB$ 的 $z$ 分别为 $4,3$。两条路线都走 $32$ 段，计六个直角，却在两态记忆上得到 $I,-I$。单独读取记忆的末态密度矩阵会消去该标量。若另有相干参考臂对记忆执行恒等操作，并校准其余相对相位，平衡和端口的成功概率分别为一与零。对规定的钟移关系，任何 $d$ 维可逆实现取行列式都给出 $\omega^d=1$，故 $g\mid d$。上述 $g$ 维时钟达到下界。这项最小性限定于实现原始 $g$ 次单位根对易相位的装置。
+
+<a id="mirror-arc-eight-pulse-fourth-signature-order"></a>
+
+**能直接从真实圆弧取出顺序信息吗？** `MODEL / ARGUED` 把[两条八段闭环](appendix-g-finite-clock-calibration.md#mirror-arc-eight-pulse-closed-orthogonal-word)按原短大圆弧嵌入 $S^3\subset\mathbb R^4$。固定同一个环境坐标系与起始接缝，沿路线取坐标增量的陈氏迭代积分 $S_n(q)=\int_{t_1<\dots<t_n}dq(t_1)\otimes\cdots\otimes dq(t_n)$。这些读数需要沿途坐标。路线闭合给出 $S_1=0$，与行进快慢无关。
+
+令 $\theta=\arccos(2/3)$，$F=\theta/(72\sin\theta)$。对等级二的坐标 $ij$，闭合使 $S_2^{ij}=\frac12\oint(q_i\,dq_j-q_j\,dq_i)$。整数端点 $X,Y$ 均除以六才是单位球上的点，短弧在其张成的平面内扫过 $\theta$，故该边贡献 $F(X_iY_j-X_jY_i)$。按 $01,02,03,12,13,23$ 的顺序将八条边相加，得到
+
+$$
+S_2(A)/F=(4,28,24,0,-28,20),\qquad
+S_2(B)/F=(0,28,12,-4,12,32).
+$$
+
+这里列出反对称张量的六个独立坐标。
+
+把积分域按拼接时刻划开，整条路的张量级数是各段级数依时序相乘。每个环的一级为零，故直到三级，各字母只按所出现的次数相加。固定字母数 $a,b$ 后，四级多出从前后两环各取二级的项。若 $z$ 是 $A$ 在 $B$ 前的位置对数，则四级随排列而变的部分是
+
+$$
+z\bigl(S_2(A)\otimes S_2(B)-S_2(B)\otimes S_2(A)\bigr).
+$$
+
+其 $0102$ 坐标为 $112F^2z$，其余加项对固定 $a,b$ 都相同。故 $AABB$ 与 $ABAB$ 的前三阶完全重合，四阶的这个坐标差恰为 $112F^2$。在完整环接缝之间移动起点，$z$ 只改变 $a$ 或 $b$ 的倍数，因此从该坐标扣除共同项、除以 $112F^2$ 并对 $\gcd(a,b)$ 取余，还能读回与起始整环无关的顺序标记。这个计算使用圆弧的连续坐标；相同的端点旋子本身给不出这项积分。[Kuo-Tsai Chen，路径迭代积分与几何不变量](https://doi.org/10.2307/1969671)
+
+<a id="mirror-arc-eight-pulse-seam-measures"></a>
+
+**观察结果不随接缝改变，先选接缝还是先选闭路，会给出相同的系综吗？** `MODEL / ARGUED` 沿用[顺序相位](#mirror-arc-eight-pulse-cyclic-order-memory)，固定 $a,b>0$、$m=a+b$、$g=\gcd(a,b)$，只将相差循环移位的字视为同一闭路，保留行进方向。记 $F_r(a,b)$ 为有标记接缝的字中 $z\equiv r\pmod g$ 的个数。用 $c_d(r)=\sum_{1\le h\le d,\ (h,d)=1}\exp(2\pi ihr/d)$ 表示拉马努金和，则
+
+$$
+F_r(a,b)=\frac1g\sum_{d\mid g} c_d(r)\binom{m/d}{b/d}.
+$$
+
+以从零开始的下标记录所有 $B$ 的位置，则其下标和减去 $\binom b2$ 恰为 $z$。在 $d\mid g$、$q$ 为 $d$ 次原始单位根时，生成式 $\prod_{j=0}^{m-1}(1+tq^j)=(1-(-t)^d)^{m/d}$。取 $t^b$ 的系数，再乘 $q^{-\binom b2}$，符号约去得到 $\binom{m/d}{b/d}$。对模 $g$ 的特征作有限傅里叶反演即得公式。
+
+若改为每条无标记循环轨道等权，设相位为 $r$ 的轨道有 $U_r$ 条。阶为 $d$ 的移位固定的字，必须由较短的字重复 $d$ 次，故 $d\mid g$。令 $x=a/d,\ y=b/d$。若短字的顺序数为 $s$，整字的顺序数是 $ds+\binom d2xy$，后一项来自跨副本的有序对。将每个移位固定的字按相位计数，伯恩赛德引理给出
+
+$$
+U_r=\frac1m\sum_{d\mid g}\varphi(d)\Bigl[
+\sum_{s=0}^{g/d-1}F_s(x,y)\,
+\mathbf1_{\{ds+\binom d2xy\equiv r\;(\mathrm{mod}\ g)\}}\Bigr],
+\qquad x=a/d,\quad y=b/d .
+$$
+
+当 $a=b=2$，六个有接缝的字给出 $F_0,F_1=4,2$，两个循环轨道则给出 $U_0,U_1=1,1$。在校准过的两态和端口，相位为正时必成功、为负时必失败。均匀制备有接缝的字，再忘记接缝，成功概率为 $2/3$；直接均匀制备两个循环轨道，成功概率为 $1/2$。这两次都是经典随机制备后在每条路径内干涉。换测度已足以改变结果，无需改变任何一条路径的输运。
+
+<a id="mirror-arc-eight-pulse-signature-word-depth"></a>
+
+**对越来越长的闭路历史，有没有统一的有限积分阶数足以认出次序？** `MODEL / ARGUED` 在[真实八段环的环境坐标签名](#mirror-arc-eight-pulse-fourth-signature-order)中，从一个指定的整环接缝开始。令 $U=S(A)-1,\ V=S(B)-1$，其最低齐次项是线性无关的二阶张量 $X,Y$。对任意两个不同的有限字，设 $k$ 为第一个有差异的子序列长度：存在一个长度为 $k$ 的模式，在两字中作为保序子序列出现的次数不同，允许跳过中间字母。则最先能区分两路的坐标迭代积分等级**恰为 $2k$**。
+
+确实，每个 $A,B$ 的签名因子分别为 $1+U,1+V$。依时序展开乘积，某个模式所给出的 $U,V$ 有序乘积的系数就是该模式的子序列数。长度小于 $k$ 的模式全部相消，长度大于 $k$ 的只能从 $2k+2$ 级起贡献。在 $2k$ 级，各个长度 $k$ 的模式给出不同的 $X,Y$ 张量字。给 $\operatorname{span}(X,Y)$ 取对偶基，再对各个位置作张量积，就能分别取出每个字的系数，故非零差异无法彼此抵消。对于长度均不超过 $m$ 的字，总有 $k\le m$，较长的完整字本身就可用来检验。因此前 $2m$ 级足以在这个两环族内唯一重建有标记接缝的有限历史。
+
+这个上界不能由与字长无关的阶数取代。令 $u_0=A,\ v_0=B$，递推 $u_{n+1}=u_nv_n,\ v_{n+1}=v_nu_n$。第一对的签名差从二级开始，下一对是四级的 $XY-YX$。此后每次取差都再与共同二级项 $2^{n-1}(X+Y)$ 取对易子，所以每轮恰推迟两级。为见首项不消失，可换用独立字母 $X,T=X+Y$：首个对易子是 $XT-TX$，与 $T$ 继续作对易子时，首字 $XT^j$ 的系数始终非零。这样长度 $2^n$ 的两字第一次在 $2(n+1)$ 级分开。
+
+对于 $n\ge1$，原来的 $u_n,v_n$ 本身相差一次循环切割。若还要保证两种整环循环确实不同，给两字追加同一个标记 $AB^K A^K B$，取 $K=2^n+2$。标记内部从 $K$ 个连续 $B$ 转到 $K$ 个连续 $A$ 的位置在整圈唯一，任何保向循环对应都须将它对齐，接着便须将两个不同的原字对齐。追加同一后缀是右乘一个常数项为一的签名级数，首个差异等级不变。此处的低阶重合指从对应的标记接缝起算。
