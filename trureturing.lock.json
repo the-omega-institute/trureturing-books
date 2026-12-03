@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "b46be96802c0616c583bb1000b7593628df2d701",
-  "pinned_at": "2026-12-03T23:10:39Z",
+  "pinned_at": "2026-12-03T23:34:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1661,6 +1661,22 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_early_scale": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
+      "line": 619,
+      "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
+      "line": 386,
+      "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
@@ -15112,6 +15128,45 @@
       "statement_id": "sha256:b565049e35ca50352824a2da1ab58bde75213b5108879fbfd3232419e45531f6",
       "line": 132,
       "signature": "theorem adaptive_transcript_collision (coefficient : ℝ → ℝ → Fin n → ℝ) (step : List ℝ → ℝ) (budget : ℕ) (hbudget : budget < n) (p : Fin n → ℝ) (hp : ∀ j, 0 < p j) (hp1 : ∑ j, p j = 1) {b x ε : ℝ} (hb : 0 < b) (hx : |x| ≤ b) (hε : 0 < ε) (hcontinuous : budget + 1 = n → ∀ i < budget, ∀ j, ContinuousAt (fun y => coefficient (step (transcript coefficient step p x i)) y j) x) : ∃ (q : Fin n → ℝ) (y : ℝ), (∑ j, q j) = 1 ∧ |y| ≤ b ∧ |y - x| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ y ≠ x) ∧ transcript coefficient step p x budget = transcript coefficient step q y budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_fits_iff_rationalized_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 187,
+      "signature": "theorem midpoint_fits_iff_rationalized_tolerance {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hs : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : let J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_bounds": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 139,
+      "signature": "theorem midpoint_tolerance_factor_bounds {d : ℝ} (hd : 0 < d) (hsmall : d ≤ 1/1000) : (5/21) * d^3 ≤ midpointToleranceFactor d ∧ midpointToleranceFactor d ≤ ((101/100)^3/4) * d^3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointMagnitude",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointMagnitude.midpoint_tolerance_factor_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ad5f9b5bb3fd080413b9a0cd52d86143498c99dc7b6427bbba25152f4c719524",
+      "line": 84,
+      "signature": "theorem midpoint_tolerance_factor_cubic_limit : Tendsto (fun d => midpointToleranceFactor d / d ^ 3) (𝓝[>] (0 : ℝ)) (𝓝 (1/4))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
