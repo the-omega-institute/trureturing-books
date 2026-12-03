@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "af823fb46706f1982538f22310e6acddfe7489aa",
-  "pinned_at": "2026-12-03T16:55:26Z",
+  "commit": "28d47664db9f3520a71bb0a9c41be8270850349e",
+  "pinned_at": "2026-12-03T18:04:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1811,7 +1811,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 559,
       "signature": "theorem early_threshold_derivative_pos (B : Finset ℝ) (k : ℕ) {z : ℝ} (hz : z ∈ Ioc 0 (1/2 : ℝ)) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (heven : Even (B.card + k)) : let D",
       "axioms": [
@@ -1824,7 +1824,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.endpoint_block_has_early_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 727,
       "signature": "theorem endpoint_block_has_early_threshold {e : ℝ} (he : 0 < e) (he' : e ≤ 1/2048) : let D",
       "axioms": [
@@ -15020,6 +15020,19 @@
       "statement_id": "sha256:b565049e35ca50352824a2da1ab58bde75213b5108879fbfd3232419e45531f6",
       "line": 132,
       "signature": "theorem adaptive_transcript_collision (coefficient : ℝ → ℝ → Fin n → ℝ) (step : List ℝ → ℝ) (budget : ℕ) (hbudget : budget < n) (p : Fin n → ℝ) (hp : ∀ j, 0 < p j) (hp1 : ∑ j, p j = 1) {b x ε : ℝ} (hb : 0 < b) (hx : |x| ≤ b) (hε : 0 < ε) (hcontinuous : budget + 1 = n → ∀ i < budget, ∀ j, ContinuousAt (fun y => coefficient (step (transcript coefficient step p x i)) y j) x) : ∃ (q : Fin n → ℝ) (y : ℝ), (∑ j, q j) = 1 ∧ |y| ≤ b ∧ |y - x| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ y ≠ x) ∧ transcript coefficient step p x budget = transcript coefficient step q y budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockOffsetMidpoint.endpoint_midpoint_pointwise_only": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockOffsetMidpoint",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockOffsetMidpoint.endpoint_midpoint_pointwise_only",
+      "kind": "theorem",
+      "statement_id": "sha256:853cfd360287aec6d797ffc2d7ffdf7b8e716ee869a086dd4950ba7547f03c2c",
+      "line": 86,
+      "signature": "theorem endpoint_midpoint_pointwise_only {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hr0 : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : (∀ u, |u| ≤ b → ¬ Fits (firstColumns rate b u) (endpointMidpoint rate b) 0 ∧ ∃ w, Separates (firstColumns rate b u) (endpointMidpoint rate b) w 0) ∧ (∀ w, ¬ Separates (firstColumns rate b (-b)) (endpointMidpoint rate b) w 0 ∨ ¬ Separates (firstColumns rate b b) (endpointMidpoint rate b) w 0)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
