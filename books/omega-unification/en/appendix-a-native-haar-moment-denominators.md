@@ -79,6 +79,12 @@ All $84$ differences are zero. For the original addresses, summing the squares o
 Start at $1$ and keep the original eight labels. Add the same rational unit spinors on both sides and require $p(a,b)=p(b,a)$. Can exactly two new labels reproduce the full sixth Haar moment tensor? If two are impossible, do three suffice?
 :::
 
+### A cubic pointer reading from native preparations {#ou-native-cubic-pointer-preparations}
+
+Mount a unit pointer on a Hurwitz frame. A cubic reading on its sphere of directions gives another measurement that can be prepared with the native gates. Observe the two three-dimensional frames. Native words can apply any of the twelve rotations in the tetrahedral group $T$ independently on each side. For a positive zero ordinate $\gamma$, put $\theta=2\arctan(1/(2\gamma))$. Repeat a single additional circuit that rotates each frame about its own calibrated axis. If both angles belong to $(0,2\theta]$, the reachable frame pairs have closure $SO(3)\times SO(3)$. On a side where the angle vanishes, the closure is exactly $T$. A tetrahedral rotation can take the axis of any small turn to a different line. Two such small turns about distinct axes generate a dense rotation group on that side, and a commutator with a one-sided native gate isolates its motion. [Small rotations, frame projections and the cubic sensor](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7363209035)
+
+To measure the change, express a unit pointer $x$ in native coordinates and use the sensor $f(x)=x_1x_2x_3$. Every native gate preserves this reading. Distribute the input uniformly on the sphere and compare each reading before and after rotating that same input. Divide the root mean square of the difference by the root mean square of the initial reading. For an additional turn of angle $\theta$, the minimum change is $\tfrac43\sin(3\theta/2)$ about a body diagonal, and the maximum is $2\sin\theta$ about a coordinate axis. Expanding the three rotated coordinates in the inner product, sign symmetry cancels the terms having an odd power of any coordinate. The remaining six products of matrix entries give the two bounds. At the first positive zero the range is approximately $[0.14117142,0.14131867]$.
+
 ## Haar moment denominators for equal-weight native gates
 
 The denominators of Haar moments constrain equal-weight preparations.
