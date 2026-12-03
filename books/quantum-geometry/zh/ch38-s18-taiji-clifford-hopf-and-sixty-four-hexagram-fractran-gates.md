@@ -421,6 +421,20 @@ $$
 
    次数为 $8$ 的球面谐波可在一侧取平凡字符，另一侧取商群 $2T/Q_8$ 的非平凡字符。取实部给出等号见证。 [完整比较、卷积谱与整数四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7279308672)
 
+### 原生双侧门怎样标定截面曲率的误差矩？ {#sec-ch38-18-native-curvature-moments}
+
+`ARGUED` 在极小圆弧体的三维正则边界选一个固定顶点，把它的已配准单位切标架识别为纯四元数空间。令 $e_1$ 为子午方向。若截面单位法向为 $n$，则截面曲率为 $K(n)=K_m+(K_t-K_m)(e_1\cdot n)^2$，其中 $K_m=2+1/f$、$K_t=(2+1/f)^2/2$，$f$ 为此处的角向半径。这个分解来自曲率算子在两个子午截面与纯角向截面上的特征值。对径向读数 $T(\ell)=\alpha\ell^2+\beta\ell^4+o(\ell^4)$，两条长度分别为 $a,b$ 的正交测地腿按固定正比例缩短时，折行读数减去直达读数为 $a^2b^2[\alpha K(n)/3-2\beta+o(1)]$。若在 $S^2$ 均匀抽取法向，$\xi=(e_1\cdot n)^2$ 的一、二阶矩分别为 $1/3,1/5$。
+
+原生双侧门给出一项有限标定。取乘法恒等旋量 $q_0=1$ 作种子，每步独立均匀地选一个 64 卦门。末态旋量的共轭作用用来旋转这个顶点的预先配准切标架。记射影四面体群及其对角半转子子群的均匀测度为 $t,v$。单侧卦的分布为 $(3t-v)/2$，逆元保持其分布。两边各取 $d\ge1$ 步后独立卷积，末态射影律为 $t+4^{-d}(v-t)$。对给定初始法向 $n$，半转子子群保留第一坐标的平方，另两个陪集分别把第二、第三坐标平方送入第一轴。因此 $\xi$ 取三个坐标平方的权重依次为
+
+$$
+w_0=\frac{1+2\cdot4^{-d}}3,\qquad w_1=w_2=\frac{1-4^{-d}}3 .
+$$
+
+对任一有限正步数，若只用一个初始法向，匹配 Haar 的一阶矩要求 $n_1^2=1/3$。余下两个平方坐标之和为 $2/3$，故 $\mathbb E\xi^2\le (2-w_0)/9$，在其中一个平方坐标为零时取等。相较 Haar 的 $1/5$，二阶矩最少缺少 $(5w_0-1)/45$。这也给出在保持均值标定时四阶钟误差系数的方差差。
+
+用两个初始法向可以同时匹配。令 $r=\sqrt{2/5}$，两个法向的平方坐标向量取 $(1-r)(1,1,1)/3+r e_1$ 与 $(1-r)(1,1,1)/3+r e_2$，选择概率分别为 $1/3,2/3$。归入第一轴的较大平方坐标权重恰为 $(w_0+2w_1)/3=1/3$，其余权重为 $2/3$。故 $\mathbb E\xi=1/3$、$\mathbb E\xi^2=(1+2r^2)/9=1/5$，任一正步数都适用。如果探针只接收有理法向方向和有理抽样权，可用 $[e_1],[e_2],[(1,1,1)]$，概率分别为 $2/15,4/15,3/5$。前两方向使 $\xi$ 在 $0,1$ 间取值，按条件概率 $1/3,2/3$ 混合时其均值为 $1/3$。第三方向恒给 $1/3$。按上述总权混合时得到同一组一、二阶矩。
+
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="eight-trigrams-and-sixty-four-bilateral-rotors" height="520"}
 **伏羲八卦体对角旋量 $\mathcal{O}_8$ 与 $8 \times 8 = 64$ 卦双侧有理旋转变爻分层实验卡（`eight-trigrams-and-sixty-four-bilateral-rotors`）。** 紫色三维球极舞台点亮 `Hurwitz.Core` 的 12 枚晶核（8 枚青色体对角八卦旋量 $\mathcal{O}_8$ 全部锁在 $\kappa_+ = \kappa_- = 1/2$ 环面与 $\kappa = 1/4$ 鱼眼层上，配 4 枚品红色坐标轴单位），下方条带同步展开可点选的 $8 \times 8 = 64$ 双侧算子卦格 $H_{\boldsymbol{\alpha},\boldsymbol{\beta}}(q) = u_{\boldsymbol{\alpha}} q \overline{u_{\boldsymbol{\beta}}}$；拨动琥珀色外卦 $\boldsymbol{\beta}$ 手柄或按变爻汉明距离 $d_H \in \{0, 1, 2, 3\}$ 筛选按钮点选任一重卦，实时核验 `8 + 24 + 24 + 8 = 64` 四壳层与系综均值 $\langle\kappa\rangle_{64} = 16/64 = 1/4$（蓝色 `LEAN ✓ · 无公理` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)，绿色 `LEAN ✓` 锚定 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 与 [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation)）。
 :::
