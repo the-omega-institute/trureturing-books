@@ -171,7 +171,6 @@ $$
 将 $L$ 以外的射线按它们与 $L$ 张成的平面分组。不同组之间的射线必正交，否则它们的边平面必须包含 $L$，两组便重合。由满秩可知至少有两个组，连通性遂要求 $L$ 本身是目录中的射线。若某组有两条不同射线，它们就张成包含 $L$ 的整个平面，其他组都将垂直于 $L$，与连通性矛盾。因此每组只含一条叶射线，且都与 $L$ 非正交。四维满秩要求有三条或四条这样的叶射线。把任三条叶射线用保定向变换送到 $1,i,j$，中心在这三个方向上的分量非零，其第四分量由满秩或第四条叶射线的非零重叠保证。上文的两次共轭合成遂给出严格正的分离量。保定向的四维坐标变换均可写成左右单位旋子作用，因而保三元运算和射影读数。
 
 `CERT` 作为有限复算，取全部 $12$ 条 Hurwitz 单位射线，四条来自坐标轴，八条来自模整体符号的半整数单位。逐一检查所有子集，满秩子集中有 $3410$ 个只需一次，$120$ 个恰需两次，另有 $3$ 个与其镜像保定向等价。
-
 ## D.5.13 成对零点的算术投影能否读出镜像符号？ {#mirror-ou-ray-rh-biased-comparison}
 
 `MODEL` 由 [@thm-ou-ch03-imported-rh]，使用本章全带宽、以零为中心的带符号零点泊松谱 $F_\eta(t)=\mathbb E\cos(t\Gamma)$。在星形目录上，设接口能把有序射影读数相对两种预测平均值的偏差直接转成带符号滞后。增益为 $g>0$，两个镜像给出相反的滞后 $\pm\lambda$，其中 $\lambda=8g|wxyz|$。零点配对使 $F_\eta$ 为偶函数，因此从零开始的这一个谱读数对两个符号完全相同。
@@ -266,6 +265,9 @@ $$
 - <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a> [在第一次有理重合的总用时上，干涉概率只有两种吗？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-fixed-clock-elliptic-density)
 - <a id="mirror-arc-octant-clock-inert-height"></a> [仅凭总角长，能排除哪些有理制备？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-clock-inert-height)
 - <a id="mirror-arc-octant-rational-clock-farey-density"></a> [有理八分球制备能把钟调得任意近，若要求精确命中，按分母统计又有多少？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-rational-clock-farey-density)
+
+- <a id="mirror-arc-two-rational-isochrones-read-primes"></a> [只切换两条严格等时的有理路径，能从端口计数读出哪项素数信号？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-two-rational-isochrones-read-primes)
+- <a id="mirror-arc-octant-swap-shutter-time"></a> [总时钟和干涉仪都认不出两段弧的先后，何时拍一张位置照片最有效？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-octant-swap-shutter-time)
 
 <a id="mirror-s-arc-rational-clock-split"></a>
 
@@ -595,7 +597,6 @@ $$
 其中 $B$ 是折线的平均钟率，$D_{\max}$ 是直达路线的最大平均钟率。
 
 `CERT` 此例 $m\simeq0.18219494$、$S-h\simeq0.73000393$，折线的峰值动量大于 $0.45$。取 $w=1/10$ 得 $B\simeq0.99834079$，$D_{\max}\simeq0.98237534$。在这两种候选中，平均钟率读数的绝对误差严格小于 $(B-D_{\max})/2\simeq0.00798273$ 即能保证判别，等于此界时中间读数与两者均相容。如果只给两端固有时时戳的误差界 $\varepsilon$，而实验室定时准确，则平均钟率误差至多为 $\varepsilon/\Delta t$。此精度针对规定初态与严格终点同读的临界实验。
-
 ### D.5.13.1 四面体路径记录及其判别 {#mirror-tetrahedral-path-discrimination}
 
 从[四路见证](#mirror-native-four-path-phase-witness)出发，[三相位可见度阈值](#mirror-tetra-three-phase-threshold)和[可行混合](#mirror-tetra-native-mask-weights)刻画哪些标量相位制备可以重现这些记录。要在实验中区分制备，可把[单次通过](#mirror-tetra-single-use-distance)与[重复二元读出](#mirror-tetra-repeated-binary-readout)相比较。
@@ -627,7 +628,6 @@ $$
 <a id="mirror-tetra-repeated-binary-readout"></a>
 
 [一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
-
 
 ### D.5.13.2 观察窗与六拍输运 {#mirror-observer-window-and-six-beat-transport}
 

@@ -179,6 +179,20 @@ Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every 
 
 ## Reduced denominators and counting density for rational octant clocks
 
+<a id="mirror-arc-two-rational-isochrones-read-primes"></a>
+
+**Which prime signal can port counts read by switching only between two exactly isochronous rational paths?** `MODEL` Use the [two routes in the first denominator coincidence](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair). Both have angular length $\arccos(-1/9)$. At the same angular speed, traversal via the pivot and return along the direct arc gives the same total duration for both preparations and for each reversed loop. The dark-port probabilities are $p_+=1/50$ and $p_-=961/97682$. Set $\Delta=p_+-p_->0$ and $\bar p=(p_++p_-)/2$.
+
+`ARGUED` Fix an integer $m\ge2$. Supply the positive zero ordinates $\gamma_j$ in increasing order with analytic multiplicity. Start at $A_0=K_0=0$, then set $A_j=A_{j-1}+(1+\cos(\gamma_j\log m))/2$ and $K_j=\lfloor A_j+1/2\rfloor$. The increment $b_j=K_j-K_{j-1}$ is zero or one. Select the $p_+$ route for one and the $p_-$ route for zero. On every prefix, $\sum_{j\le n}(2b_j-1)-\sum_{j\le n}\cos(\gamma_j\log m)=2(K_n-A_n)$ has absolute value at most one. Through $T=284$ there are $128$ rows. For $m=2,4,6$ the positive route is selected $54,56,64$ times respectively.
+
+Use one independent port trial per row, with $Y_j=1$ for a dark-port click and $Y_j=0$ otherwise. From $N=N(T)$ rows form
+
+$$
+S_T=\frac{2}{\Delta T}\left(\sum_{j=1}^{N}Y_j-N\bar p\right).
+$$
+
+Since $\mathbb E Y_j=p_-+\Delta b_j$, deterministic rounding places $\mathbb E S_T$ within $1/T$ of $T^{-1}\sum\cos(\gamma_j\log m)$. Independence and the Bernoulli variance bound give $\operatorname{Var}S_T\le N/(\Delta^2T^2)$. The [book's classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [fixed-frequency explicit formula in Appendix C.1](appendix-c.md) give the mean limit $-\Lambda(m)/(2\pi\sqrt m)$. Since $N(T)=O(T\log T)$, $S_T$ converges to this limit in mean square. The external zero ordinates and routing program supply the prime-power frequency. The clock reads the same duration on every row.
+
 <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a>
 
 **At the first rational clock coincidence, are there only two fringe probabilities?** `MODEL` Keep the speed, endpoints and recombination rule of the [rational equal-time experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair), fixing $H=-\cos\ell=1/9$. Represent each unordered pivot with $0\le x\le y$ and write $u=x+y,\ v=y-x$.
@@ -203,6 +217,26 @@ Here $0\le t\le(\sqrt{45}-5)/10$ and $Z>0$. For $t>0$, put $b=2(Z+1)/t^2,\ X=b-1
 The real component containing the point at infinity is a circle group and contains the branch $X>20$. The entire octant arc at $t>0$ lies there since $t<1/5$ and $Z>0$. The integer multiples of the infinite-order point $S$ are dense in this component. Near each interior point of the parameter interval, the inverse map is continuous and preserves $0<x<y,\ z>0$, so rational multiples give a dense set of rational pivots along the real arc. [Real elliptic curve groups](https://abel.math.harvard.edu/~elkies/M223.24/index.html)
 
 Finally, $\tan^2(|\Omega|/2)=(u^2/8-1/9)/(1+u)^2$ increases strictly with $u$, as does $P$ with $\tan^2(|\Omega|/2)$. The median pivot $(2,2,1)/3$ attains $1/50$. The other endpoint $(0,4\sqrt5/9,1/9)$ has probability $(9-4\sqrt5)/18$ and an irrational coordinate. Thus rational preparation can approximate every transport reading in the interval at one fixed elapsed time.
+
+<a id="mirror-arc-octant-swap-shutter-time"></a>
+
+**If the total clock and fringe leave the leg order ambiguous, when should a single position snapshot be taken?** `MODEL` In the [octant route-recovery experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-recover-two-leg-lengths), compare $w=(x,y,z)$ and $w'=(y,x,z)$ with $0<x<y$ and $z>0$. Assume these two candidate preparations are known and use a common fixed coordinate frame and constant speed without holds. Set $a=\arccos x>b=\arccos y$, $\ell=a+b$ and $H=-\cos\ell$. Compare positions at the same angular time $t=\omega T$, writing $D(t)$ for their Euclidean chord distance.
+
+`ARGUED` The two optimal observation times are precisely $b$ and $a$, when the respective candidates reach their pivots. With $C=\ell/2$ and $d=(a-b)/2$,
+
+$$
+D(C)=\frac{\sqrt2\,H\sin d}{\sin a},\qquad
+D(a)=D(b)=D(C)\sqrt{1+\frac{z^2}{H^2}}.
+$$
+
+For $0\le t\le b$, both great-circle legs start at $e_1$. The distance is the norm of the difference of their initial unit velocity directions times $\sin t$, so it increases strictly. Reversing time and exchanging the coordinates gives a strict decrease on the final segment. For $b\le t\le a$ the positions are
+
+$$
+\left(\cos t,\frac{y\sin t}{\sin a},\frac{z\sin t}{\sin a}\right),\qquad
+\left(\frac{y\sin(\ell-t)}{\sin a},\cos(\ell-t),\frac{z\sin(\ell-t)}{\sin a}\right).
+$$
+
+The identity $H\cos(a-b)=z^2$ follows by multiplying the sum- and difference-angle cosine formulas with the appropriate sign. Expanding the squared distance gives $D(t)^2=2[H^2\sin^2d+z^2\sin^2(t-C)]/\sin^2a$, strictly increasing with the distance from the center on the middle segment. For a synchronized snapshot with Euclidean position error at most $\eta$, the candidate error balls are disjoint exactly when $D(t)>2\eta$. Fix an off-median interior floor direction with $0<x/\sqrt{1-z^2}<y/\sqrt{1-z^2}$ and let $z\downarrow0$. Then $d$ has a nonzero limit and $H$ is of order $z^2$. The optimal snapshot has chord separation of order $z$, while the halfway snapshot has separation of order $z^2$.
 
 <a id="mirror-arc-octant-clock-inert-height"></a>
 
