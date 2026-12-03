@@ -311,6 +311,16 @@ $$
 
 再指定一个三端口读出。每次独立制备辅助比特 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$，从有限共轭配对样本抽取零点 $\rho$，每对内的权重相等。只在 $|1\rangle$ 支路施加相位 $(\rho-1)/\rho$。测得 $X=+$ 时按标记的三个坐标抽样，其余情况均匀抽样，只保留最终端口。把 $c$ 记为凯莱相位的加权均值，则 $X=+$ 的概率为 $\lambda=(1+c)/2$。样本高度至少为 $14$ 时，冻结 RH 给出 $\lambda\ge784/785$。在已知标定下，端口概率的可辨半径是 $\lambda/(45\cdot8^h)$。对 $h\ge1$，要使每个地址的误判率均不超过 $5\%$，独立制备次数的上下界同阶，均为 $64^h/\lambda^2$ 量级。[最坏地址对与三端口读数的上下界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377296858)
 
+**始终选择同一角胞时，能读多深？** 在末帧前共同经过 $h\ge1$ 帧 `000`，令 $n=3h$。对起始射线 $(X,Y,Z)$，每次角胞选择向 $X$ 加入 $Y+Z$。写 $\tau=(X+Y+Z)/(Y+Z)$、$p=Y/(Y+Z)$，末端标记便是 $(1-r,pr,(1-p)r)$，其中 $r=1/(n+\tau)$。此时唯一最近的地址对变成 `300` 与 `303`。两者的末帧门在新单位种子上都返回 $+1$，横向比例均为 $p=1/2$，而 $\tau$ 分别为 $7/6$ 和 $5/4$。可辨误差半径恰为
+$$
+r_h=\frac{1}{(18h+7)(12h+5)}.
+$$
+误差达到该值时，中点已兼容两种地址。其余 $2015$ 对的严格间距由整数多项式逐对验证，覆盖所有 $h\ge1$。[间距证书](https://github.com/the-omega-institute/trureturing-books/blob/66d2e470b54c65ca3163dd32c329c68a8734cf9b/books/omega-unification/replay/prime-octant-log-clock.py)
+
+在同样的地址高度 $64^h$ 上，$F(s)=\sum_{h\ge1}r_h64^{-hs}$ 的实收敛边界是零。因为 $r_h=1/(216h^2)+O(h^{-3})$，$F(0)$ 有限，但 $F'(s)=-(\log64)\log(1/s)/216+O(1)$ 随实数 $s\downarrow0$ 发散。这个正系数级数给出兰道边界奇点的一个例子，其边界值和导数已排除极点型延拓。几何半径的倒数是整数，所有素数处绝对值之积也恰好抵消实绝对值。[级数与乘积公式的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378082297)
+
+沿用上面的三端口仪器，设标定好的 $\lambda=\Pr(X=+)>0$。只读最终端口时，为把每个地址的误判率压到 $5\%$ 以内，所需独立制备次数为 $\Theta(n^3/\lambda+(1-\lambda)n^4/\lambda^2)$。连同辅助比特的 $X$ 结果一起记录，只需 $\Theta(n^3/\lambda)$ 次。横向标记概率随 $1/n$ 缩小，最近两地址的概率差随 $1/n^2$ 缩小；擦去 $X$ 后，均匀背景也进入两个横向端口。等概率采用第一对实际共轭黎曼零点时，$\lambda/(1-\lambda)=4\gamma_1^2$。对上述两地址，横向背景超过标记贡献的首个整数帧都是 $400$。这里比较的是两个横向端口的期望计数。[采样上下界与零点复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7378082297)
+
 **观察者怎样抽取一条路径？** 从全部子胞一致定向的边界读出贝里相位大小 $\phi_j$，它们因球面面积可加而满足 $\sum_j\phi_j=\pi/4$。在同一个双臂探测器上，设 $K=c\sin\theta^*$，比较两组系综，一组始终正向绕行，另一组始终反向绕行。每次先抽取子胞，再测其端口概率。若每帧的 $64$ 个地址等权，$h$ 帧后平均端口概率差渐近于 $K\pi/(4\cdot64^h)$。若按球面面积抽取，单是三条同角路径就使平均差满足 $\liminf_{h\to\infty} h^4\mathbb E_{\mathrm{面积}}\Delta\ge K/(108\pi)$。两帧后除去相同的 $K$，两种读数分别约为 $0.000192$ 和 $0.000727$。这项实验平均各路径的条件概率。要让不同子胞的振幅相干相加，还须指定各条路径的相对相位与振幅。[路径测度、面积上界与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370559946)
 
 **保留路径标签，还能看见两条圆弧的相位差吗？** 把地址 $000$ 和 $333$ 制备成两条相干臂，循环方向共同取正或共同取负。设 $\delta_h=\phi_{000}(h)-\phi_{333}(h)$。在第一臂加参考角 $\theta^*$，只让这一臂经过前述共轭配对的零点相位。若第一臂强度为 $p$，第二臂为 $1-p$，两种方向在同一端口的概率差大小为 $2\sqrt{p(1-p)}\,c\sin\theta^*\,|\sin\delta_h|$。若两臂都经历同一个零点相位，它作为公共相位消去。若把路径复制进两个正交的记忆标签，再忽略标签，两种方向的端口概率都为 $1/2$。在这两个标签的和、差基中测量并按结果分组，便得到符号相反的两条干涉项，每组的概率为 $1/2$。[环境偏迹与记录格拉姆矩阵](lean:D5/S3/Quantum/Decoherence/EnvironmentMarginalChannel.environment_marginal_channel) · [探测器的联合概率与路径擦除](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370864829)
