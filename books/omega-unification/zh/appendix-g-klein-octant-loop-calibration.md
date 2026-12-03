@@ -280,3 +280,24 @@ $$
 前两式只用四元数实部与固定的相位表。调用书中[冻结的经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)与兰道显式公式，对固定 $X=P^m$ 有 $\sum_{0<\gamma\le Y}\cos(\gamma\log X)=-Y\log(P)/(2\pi\sqrt{P^m})+o_P(Y)$，这里 $m=1,3$。两个平均共用的计数 $N(Y)$ 消去，便得比值。若把素数钟换为底 $6$，底与三次幂均无 von Mangoldt 项，两路按高度 $Y$ 归一的和均趋零。
 
 用前十万个已列出的正纵坐标重算，$P=2$ 时两路平均约为 $-0.02920885,+0.02922620$，比值 $-1.00059$。$P=5$ 时分别为 $-0.04290343,+0.01716039$，比值 $-0.39998$。零点表误差至多 $3\cdot10^{-9}$，每个余弦项的改变量至多 $m\log(P)$ 乘该误差。该比较需要固定的相干参考、素数钟与明确的观测权重。[零点表及其精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## 带标号旋量的手性与替换树的标记
+
+<a id="mirror-arc-octant-four-quaternion-loop-reconstruction"></a>
+
+**把四条独立闭环的记忆升为旋量后，要拼接几条路径才能识别手性？** `MODEL / ARGUED` 在[六顶点历史图](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-free-four-spinor-loop)选一棵树，把各基本闭环都接回同一基点。给四条有向生成环赋单位四元数 $q_j=s_j+v_j$，其中 $v_j\in\mathbb R^3$。该附加记忆按行进次序右乘，用归一化旋量迹 $\mathrm{Re}\,q$ 读数。树边归一后，基点参考的变换对四个 $q_j$ 同时共轭。四个单环读数给出 $s_j$，六个双环读数给出 $v_j\cdot v_k=s_js_k-\mathrm{Re}(q_jq_k)$；对角项为 $1-s_j^2$。所得格拉姆矩阵把所有 $v_j$ 确定到同一个正交变换。
+
+若秩至多为二，可在像空间的正交补中再施一次反射，把任一反向等距延拓为同样作用于这四向量的正向旋转。若秩为三，选格拉姆子式非零的三项 $i,j,k$，补测一次有序三重拼接。下式决定有向体积的符号：
+$$
+\mathrm{Re}(q_iq_jq_k)=s_is_js_k-s_i v_j\cdot v_k-s_jv_i\cdot v_k-s_kv_i\cdot v_j-\det(v_i,v_j,v_k).
+$$
+单位四元数的共轭作用给出全部三维正向旋转，因此至多十一次迹读数便确定带标签输运的共同共轭类。取两组 Hurwitz 单位 $(i,j,k,1)$ 与 $(i,j,-k,1)$，所有单环与双环实迹逐项相同，按前三环顺序拼接却分别得到 $-1$ 与 $+1$。合环后的旋量符号可由单个实数端口观测；原生门的端点动作仍由原模型定义。
+
+<a id="mirror-arc-octant-width-and-spectre-period"></a>
+
+**在六比特计数窗中，§30.9 的 Spectre 读数最小周期是多少，Chair44 从第几代起恒为零？** `MODEL / ARGUED` 用[有符号叶计数](#mirror-arc-octant-spectre-chair-signed-leaf-count)的步数赋值，从一枚 $S$ 开始。令 $A=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$，初始列 $e=(1,0)^t$。在第 $r$ 代存入一个 $b$ 位无符号计数器的是 整数步数 $a_r=(1,2)A^re$ 的余数 $m_r=a_r\bmod2^b$。Chair44 的每枚叶计一步，等宽窗口记录 $8^r\bmod 2^b$。后者从第 $\lceil b/3\rceil$ 代起恒为零。前者从第零代开始就是周期序列，最小周期为
+$$
+p_b=\begin{cases}1,&b=1,\\4,&2\le b\le4,\\2^{b-2},&b\ge5.\end{cases}
+$$
+
+因 $A^2=8A-I$，有 $A^4-I=16A(4A-I)$，商模二同余于 $A$，且 $A$ 模二可逆。平方迭代给 $A^{4\cdot2^k}=I+2^{4+k}U_k$，其中 $U_k\equiv A\bmod2$。事实上若 $I+2^sU$ 平方，除去 $I$ 再除以 $2^{s+1}$ 得 $U+2^{s-1}U^2$。而 $(1,2)U_k e$ 是奇数，故上述各步在标量读数中也恰好只增加一个二进位精度。模二有 $m_r\equiv1$。在模四时，整数 $a_2=71$ 存为 $m_2=3$，与 $m_0=1$ 不同，模八和模十六也因此排除二步返回。给出的候选周期均是二的幂，最小周期必须整除候选周期；在候选周期的一半处与初值不符就排除了所有真因子。对更大位宽，这个不符正由上面的精确二进位阶给出。据此在一个六比特窗中 Spectre 读数每十六代完整重复，Chair44 读数从第二代起为零。这里测量的是指定叶计数器的复归；六比特寄存器逐一增量会由 $63$ 回到 $0$。逐代读取时 Spectre 从第十五代的 $63$ 变到第十六代的 $1$，Chair44 则从 $1,8,0$ 起步，之后保持零。两者仅在第零代读数相同。空间拼贴的平移周期须从几何放置另行判定。
