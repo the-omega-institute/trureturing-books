@@ -179,6 +179,20 @@ $$
 
 ## 八分球有理时钟的最简分母与计数密度
 
+<a id="mirror-arc-two-rational-isochrones-read-primes"></a>
+
+**只切换两条严格等时的有理路径，能从端口计数读出哪项素数信号？** `MODEL` 使用[最小分母重合中的两条路线](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair)。它们的角长均为 $\arccos(-1/9)$。在相同角速度下走完正向中转路线，再沿直达弧返回，或反向走完整个闭路，两种制备有相同的总用时。暗端口概率分别为 $p_+=1/50$、$p_-=961/97682$。记 $\Delta=p_+-p_->0$，$\bar p=(p_++p_-)/2$。
+
+`ARGUED` 固定整数 $m\ge2$。按升序输入外部给定的正零点纵坐标 $\gamma_j$，计解析重数。置 $A_0=K_0=0$，更新 $A_j=A_{j-1}+(1+\cos(\gamma_j\log m))/2$、$K_j=\lfloor A_j+1/2\rfloor$。增量 $b_j=K_j-K_{j-1}$ 只取零或一。一时制备 $p_+$ 路，零时制备 $p_-$ 路。于是对每个前缀，$\sum_{j\le n}(2b_j-1)-\sum_{j\le n}\cos(\gamma_j\log m)=2(K_n-A_n)$ 的绝对值至多为一。以 $T=284$ 为界，共有 $128$ 行；对于 $m=2,4,6$，选取正路的次数分别为 $54,56,64$。
+
+每行只做一次独立端口试验，记暗端口点击为 $Y_j=1$，否则 $Y_j=0$。在 $N=N(T)$ 个输入上构造
+
+$$
+S_T=\frac{2}{\Delta T}\left(\sum_{j=1}^{N}Y_j-N\bar p\right).
+$$
+
+因为 $\mathbb E Y_j=p_-+\Delta b_j$，确定性舍入使 $\mathbb E S_T$ 与 $T^{-1}\sum\cos(\gamma_j\log m)$ 之差至多为 $1/T$。由独立性和伯努利方差上界，$\operatorname{Var}S_T\le N/(\Delta^2T^2)$。[书库的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)与[附录 C.1 的固定频率显式公式](appendix-c.md)给出均值极限 $-\Lambda(m)/(2\pi\sqrt m)$。因 $N(T)=O(T\log T)$，$S_T$ 也均方收敛到这一极限。素数幂频率通过外部零点与路径选择程序进入实验；时钟在每一行给出相同读数。
+
 <a id="mirror-arc-octant-fixed-clock-elliptic-density"></a>
 
 **在第一次有理重合的总用时上，干涉概率只有两种吗？** `MODEL` 保持[等时有理路径实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair)的速度、端点与复合约定，固定 $H=-\cos\ell=1/9$。按 $0\le x\le y$ 表示每个无序中转点，记 $u=x+y,\ v=y-x$。
@@ -203,6 +217,26 @@ $$
 实曲线上包含无穷远点的连通分支是圆群，在本例包含 $X>20$ 的支。上述全部 $t>0$ 的八分球弧均满足 $X>20$，因为 $t<1/5$ 且 $Z>0$。无穷阶点 $S$ 的整数倍在这一分支中稠密。对参数区间的每一内点取其小邻域，逆变换连续且保有 $0<x<y,\ z>0$，所以有理倍点给出的有理中转点稠密填入实弧。[实椭圆曲线的群结构](https://abel.math.harvard.edu/~elkies/M223.24/index.html)
 
 最后，$\tan^2(|\Omega|/2)=(u^2/8-1/9)/(1+u)^2$ 随 $u$ 严格增加，而 $P=\tan^2(|\Omega|/2)/(1+\tan^2(|\Omega|/2))$。中线点 $(2,2,1)/3$ 达到 $1/50$。另一端的点是 $(0,4\sqrt5/9,1/9)$，其概率为 $(9-4\sqrt5)/18$，其中转点坐标含无理数。因而在给定总用时下，限制制备为有理数仍能逼近两端之间每一个输运读数。
+
+<a id="mirror-arc-octant-swap-shutter-time"></a>
+
+**总时钟和干涉仪都认不出两段弧的先后，何时拍一张位置照片最有效？** `MODEL` 在[八分球路径反演实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-recover-two-leg-lengths)中比较 $w=(x,y,z)$ 和 $w'=(y,x,z)$，其中 $0<x<y,\ z>0$。已知两种备选制备，使用同一个固定坐标架和无停等的恒速时钟。令 $a=\arccos x>b=\arccos y$、$\ell=a+b$、$H=-\cos\ell$，以角时间 $t=\omega T$ 对齐同步位置。记两位置的欧氏弦距为 $D(t)$。
+
+`ARGUED` 两个最优观察时刻恰好是 $b$ 和 $a$，即两种候选各自到达中转点的时刻。令 $C=\ell/2,\ d=(a-b)/2$，则
+
+$$
+D(C)=\frac{\sqrt2\,H\sin d}{\sin a},\qquad
+D(a)=D(b)=D(C)\sqrt{1+\frac{z^2}{H^2}}.
+$$
+
+在 $0\le t\le b$，两路都从 $e_1$ 沿大圆出发，弦距是两初速度方向之差的范数乘以 $\sin t$，严格增加。交换首尾与两坐标即得最后一段严格减少。在 $b\le t\le a$，两位置分别为
+
+$$
+\left(\cos t,\frac{y\sin t}{\sin a},\frac{z\sin t}{\sin a}\right),\qquad
+\left(\frac{y\sin(\ell-t)}{\sin a},\cos(\ell-t),\frac{z\sin(\ell-t)}{\sin a}\right).
+$$
+
+用 $H\cos(a-b)=z^2$（由两角和差的余弦相乘可得）展开平方，得到 $D(t)^2=2[H^2\sin^2d+z^2\sin^2(t-C)]/\sin^2a$，故中段距中点越远，弦距越大。若同步照片的位置误差限于半径 $\eta$ 的球，两候选的误差球恰在 $D(t)>2\eta$ 时分离。固定非中线的底面方位 $0<x/\sqrt{1-z^2}<y/\sqrt{1-z^2}$，令 $z\downarrow0$。此时 $d$ 有非零极限，$H$ 按 $z^2$ 的量级趋零，最佳快门的弦距为 $z$ 的量级，在全程中点拍摄则只有 $z^2$ 的量级。
 
 <a id="mirror-arc-octant-clock-inert-height"></a>
 
