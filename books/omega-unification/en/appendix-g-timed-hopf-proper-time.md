@@ -99,6 +99,36 @@ The first term bounds the change in horizontal speed. The unit Hopf connection h
 
 The rate $\epsilon^{1/4}$ is sharp for a fixed variation bound. In one unit of laboratory time, use the same great circle. Alternate the first horizontal speed between $v$ and $v-2\delta$ in $n$ equal periods, with $\delta=v/(4n)$, and use constant speed $v-\delta$ for the second route. Then hold both projections fixed for one further unit. Their horizontal endpoints coincide and the maximum projected difference is of order $\delta^2$. A common signed terminal phase can require the first route's full capacity. The second has extra phase capacity of order $\sqrt{\delta}$ during motion and can use less phase speed during the last unit, increasing its proper time by that order. [Endpoint phase estimate, sharp example and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721)
 
+## Clock-rate separation under throat inversion with fiber rest {#ou-s-arc-throat-rest-lapse-gap}
+
+**MODEL / ARGUED.** Take the [unit S-arc and outer semicircle](appendix-g-s-arc-common-native-readout.md#s-arc-ordered-base-tracks) with a common signed initial spinor and synchronized arclength stations $s\in[0,\pi]$, with $t=s/v$. Fix $av=1/13$ and $(b/a)^2=3$ in the static Berger product metric $-dt^2+g_{a,b}$, with light speed one. Use that same metric before and after actively applying $J(q)=\bar q i$. The right-fiber rates per unit $s$ are $w$ on the S-arc and $o$ on the outer route. They satisfy $|w|\le1$ and $0\le o\le1$, are $1$-Lipschitz in $s$, and vanish at both ends. Rest applies to the fiber motion alone, and the terminal phases are free. Classical RH supplies the unit radius, the only spectral calibration used in the clock-rate calculation.
+
+Set $u=\cos^2s$, $C=(1-u)/(1+u)$, $B=1-C^2$, $H=(1+u)^{-2}$, and $D=H-1/4$. Let $\sigma=1$ on the first half of the S-arc and $-1$ on the second. In the lift $q=(1+jz)e^{i\psi}/\sqrt{1+|z|^2}$, the horizontal speed squared is $|z'|^2/(1+|z|^2)^2$. Projecting $q'$ onto $iq$ gives left-axis rates $A=Cw+\sigma B/2$ and $1/2$ on the two tracks. Since $J(iq)=-J(q)i$, the squared left-axis rate enters the vertical term of the fixed metric after applying $J$. In units of $(av)^2$ the squared speeds before inversion are $H+3w^2$ and $1/4+3o^2$. After inversion they are
+
+$$
+Y_S=H+w^2+2A^2,\qquad Y_O=3/4+o^2.
+$$
+
+The proper-time rate per unit coordinate time for squared speed $Y$ in these units is $\lambda(Y)=\sqrt{1-Y/169}$. The proper-time histories agree before inversion exactly when $o^2=w^2+D/3$. For example, $w=0$ and $o=\sqrt{D/3}$ match the histories and satisfy the endpoint constraints. At $s=\pi/4$ they both give squared speed $4/9$ before inversion. After inversion they give $68/81$ and $22/27$, an exact example of a mismatch despite the original agreement.
+
+A match after inversion as well requires $A^2=1/4-D/3$. On the first half take $A=a_*=\sqrt{1/4-D/3}$. With $x=\cos s$, $U=1+x^2$, and $g=\sqrt{(2+x^2)/3}$, this gives
+
+$$
+w_0=\frac{x(2-5x^2-x^4)}{3U(Ug+2x)},\qquad o_0=\sqrt{w_0^2+D/3}.
+$$
+
+Reflect $w_0$ oddly and $o_0$ evenly about the join to match the clocks throughout when the endpoint rates are free. This pair meets the speed and Lipschitz bounds, with $w_0(0)=-1/6$. Fiber rest imposes $o\le s$ near departure, hence $|w|\le W=\sqrt{s^2-D/3}$. On $0\le s\le1/5$, use $w=\max(w_0,-W)$ and $o=\min(o_0,s)$. Use the same odd and even reflections near arrival and the free solution in between. The edge bound satisfies $0\le W'\le1$, and $o_0(1/5)<1/5$. The controls join continuously, remain $1$-Lipschitz, and preserve the pre-inversion equality pointwise.
+
+At a positive departure station where clipping is necessary, $W<-w_0$. For fixed $r=|w|\le W$, taking $w=-r$ minimizes $Y_S$ and keeps $Y_O$ fixed. Then $A=B/2-Cr>a_*$, giving $\lambda(Y_O)-\lambda(Y_S)>0$. The derivative of this gap with respect to $r$ has the sign of $r(1-\lambda(Y_S)/\lambda(Y_O))-2CA$. It is negative in the clipped interior, so $r=W$ minimizes the gap at that station. Reflection gives the same bound near arrival. The chosen pair matches exactly at the other stations. One pair thus attains all the pointwise bounds, and its largest rate gap is the minimax value $2\eta_*$. [Rate bounds, derivative sign and attainment](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7390187460)
+
+**NUM.** At each synchronized station, allow an additive offset shared by the two routes and a separate deterministic error of absolute size at most $\eta$ on each route. The offset cancels in the difference, and the two errors can cancel at most $2\eta$. The routes can share a full post-inversion report exactly when $\eta\ge\eta_*$. The pointwise midpoint of the attaining traces works at equality. The departure station at $\sin s=281/2500$ gives a lower bound, and rational intervals covering the full departure segment give an upper bound. Together they give $1.060890\times10^{-6}<\eta_*<1.060901\times10^{-6}$. This threshold uses instantaneous rates with station and inversion labels retained. Integrating the rates to read arrival proper time gives a different observable. [Interval enclosure and witness](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7390187460)
+
+### Memory readings and prime-rotor orbits {#ou-throat-memory-gram-rotor-orbits}
+
+**ARGUED.** A fixed memory axis $i$ gives a different endpoint measurement. For a unit pointer $v$, record $(v_i^2,1-v_i^2)$ together with the real Gram rank of $(i,j,v)$. Define the arithmetic orbits by conjugating with the letters $1\pm2i,1\pm2j,1\pm2k$. Each conjugation divides by the squared quaternion norm $5$. Take $j$, $u=(-3j+4k)/5$, and $w=(32039j-6840k)/32761$. All three have memory readings $(0,1)$ and their Gram ranks are $2,3,3$. The determinants are the squared $k$ components of the pointers, namely $0,16/25,46785600/1073283121$.
+
+The letter $1+2i$ sends $j$ to $u$ in one step, so Gram rank can change within an orbit. Conversely, $u,w$ have identical memory readings and rank. Every finite word from $j$ gives coordinates whose reduced denominators are powers of $5$. Both nonzero coordinates of $w$ have reduced denominator $181^2$, placing it outside the orbit of $u$. Neither equivalence relation implies the other. Interpreting labeled squared components as time and space readings on the arc body requires an inner-product-preserving identification of the planes and a fixed memory line. [Two rational counterexamples](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7391634320)
+
 ## Stability of proper time under a speed margin {#ou-native-proper-time-speed-margin}
 
 For compatible signed endpoints, use the [proper-time maximization problem](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756) and the [general variation estimate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721). The two absolutely continuous timed Hopf curves have duration $L$, uniform chord difference at most $\epsilon<2$ and derivative variation sum at most $B$.
