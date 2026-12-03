@@ -200,6 +200,59 @@ Four pulses are necessary in the model whose product contains only pure signed c
 
 Use the [equal-clock schedule](#ou-zero-pis-four-call-equal-clock-witness) with its original sixteen outer gates and successive calls $U_\sigma^{-1},U_\sigma,U_\sigma^{-1},U_\sigma$. Its outer overlap product is $25/(2^8 7^{14})$ in each branch. The shared exposure and the cumulative outer clocks agree at the end of stage 3, where the same rational body probe gives opposite results. At the end of stage 4 the clocks agree again, the spatial frames coincide and the spinors are antipodal. The signed phase and calibrated steering are apparatus premises. The imported RH gives real signed ordinates for the spectral register. A physical coupling from the S-arc to that register remains to be derived.
 
+### Five coordinate pulses suffice for the native steering clocks {#ou-zero-pis-registered-native-steering-obstruction}
+
+Keep the outer entrance and restoration words of the [equal-clock schedule](#ou-zero-pis-four-call-equal-clock-witness). Implement each oriented coordinate pulse by a common native entrance word, the calibrated $i$-axis call or its inverse, and a common native restoration with the full inverse frame action. Each word must be acute on both marks. The two words can be chosen independently and may have arbitrary length. Every four-pulse product with endpoints $U_\sigma$ has unequal fourth-stage clock increments, even with native words around the $i$-axis pulse. Five pulses per stage suffice to recover both shared clock readings.
+
+**Classification of the four pulses.** At least three axes must occur, and adjacent equal axes would combine to yield three pulses. Denote the repeated axis by $A$ and the other two by $B,C$. In the separated repeat $A,B,A$ let the angles be $x,y,z$. Its even scalar, odd $A$, odd $B$, and even $C$ coefficients are
+
+$$
+p=\cos y\cos(x+z),\quad a=\cos y\sin(x+z),\quad
+b=\sin y\cos(x-z),\quad c=\varepsilon\sin y\sin(x-z),
+\qquad AB=\varepsilon C .
+$$
+
+The last distinct pulse $D_C(w)$ may multiply this triple on either side. In both orders the even scalar is $p\cos w$, the even $C$ coefficient is $c\cos w$, the odd scalar is $-c\sin w$ and the odd $C$ coefficient is $p\sin w$. Matching $U_\sigma$ forces $p=0$, $\tan w=1$ and $C=i$, the unique vanishing odd vector coordinate. The target odd $B$ coefficient is $\varepsilon$ times the even $C$ coefficient. Thus $b=\varepsilon c$. Left multiplication by $D_C(w)$ would then give even $A$ coefficient $-\varepsilon b\sin w=-c\cos w$, contradicting equality of the even vector coefficients. Right multiplication gives $a=-\varepsilon c$ and hence $x+z=\pi/2\bmod\pi$ and $x-z=\pi/4\bmod\pi$. In particular the cosines of $x,z$ are nonzero. Putting $t=\tan z$ gives $\tan x=t+2$, $t(t+2)=1$ and $\tan y=-(t+1)$, so $t=-1\pm\sqrt2$.
+
+In the remaining arrangement $A,B,C,A$ with angles $x,y,z,w$, the middle product has even scalar $p=\cos y\cos z$, even $A$ coefficient $a=\pm\sin y\sin z$, and odd coefficients $b=\sin y\cos z$ and $c=\cos y\sin z$ on $B,C$. The outer pulses give even scalar $p\cos(x+w)$, even $A$ coefficient $a\cos(x+w)$, and odd $A$ coefficient $p\sin(x+w)$. The target forces $p=0$ and then $A=i$. The odd $B,C$ coefficients are $b\cos(x-w)$ and $c\cos(x-w)$. Both must be nonzero, forcing $\cos y\cos z\ne0$, a contradiction. This covers all four-pulse arrangements. The two choices of $t$ for each order $j,k,j,i$ and $k,j,k,i$ give four sets of tangents. The central sign from the choices of angle representatives is common to both marks. It does not affect overlaps.
+
+The pulse tangents in stage 4, in time order, are $1,-1-\sqrt2,\sqrt2,1-\sqrt2$ on axes $i,j,k,j$. With positive common normalization factors removed, all the intermediate marked states have coordinates in $\mathbb Z[\sqrt2]$. For each entrance leg compute the two root overlaps by taking dot products of the two incoming states with their images under one of the 64 gates. For each restoration leg use the two outgoing states in the unmounted frame and reverse the restoration word. An orthogonal gate and its inverse have the same overlap on the respective ends of the same edge, so the reverse word has the same overlap product. If a word has already accumulated action $F$, conjugating its next gate by $F^{-1}$ brings both overlap calculations to the initial states for that word. This preserves the 64-gate palette.
+
+For an acute root gate let $R=c_-/c_+$ and $V_p(R)=v_p(|\operatorname{Norm}_{\mathbb Q(\sqrt2)/\mathbb Q}R|)$. The functional
+
+$$
+-V_{23}+V_{31}+V_{73}-V_{89}+V_{113}+V_{601}+V_{743}-V_{6079}+V_{9319}
+$$
+
+is additive on products and applies to both sets of tangents in the $j,k,j,i$ order. For the exchanged order the replay uses
+
+$$
+V_{23}-V_{31}+V_{97}-V_{113}+V_{223}-V_{263}-V_{601}+V_{4663}+V_{5233}+V_{6079}+V_{7417}.
+$$
+
+Over all gates acute on both marks, each certificate gives the same minima on the eight entrance and reversed restoration legs in chronological pulse order, $(0,0,0,1,1,0,0,0)$. The second and third pulses require nonempty steering on both sides, since each changes the coordinate line of the base call. The total functional is positive, and an overlap-product ratio of one has value zero. The fixed outer words have ratio one in stage 4, and each pulse has the same spectral exposure on both marks. Equal clocks at the end of stage 3 therefore preclude equal clocks at the end of stage 4 for every minimal four-pulse product with these outer frames. [Exact steering replay](../replay/zero-pis-registered-clock-native-steering.py)
+
+For the original [pulse sequence](#ou-zero-pis-registered-spectral-axis-drive), impose the stricter rule that every restoration is the literal reverse inverse of its entrance and that $i$ calls run directly. The first three stages already cannot have equal accumulated clocks. For each root gate use the product of its entrance and corresponding outgoing ratio. The replay checks a norm-valuation functional that is nonnegative at all nine nontrivial steering positions and has minimum $2$ at the $k$ pulse of stage 1. That pulse requires a nonempty entrance.
+
+**Five-pulse construction.** Use the original pulse sequence in each forward call and its inverse in each inverse call. In each stage split one coordinate pulse of angle $z$ into successive pulses of angles $\arctan t$ and $z-\arctan t$ on the same axis. Use the gate addresses below for the steering entrances around the four non-$i$ pulses in execution order. Their restorations are the literal inverse gates. The $i$ pulses run directly.
+
+| Stage | Pulse to split | Steering entrance addresses | Interval for $t$ |
+| --- | --- | --- | --- |
+| 1 | $k$ | $(42,21,33,91)$ | $(-15/16,-7/8)$ |
+| 2 | $k$ | $(6006,3003,39,6006)$ | $(7/16,1/2)$ |
+| 3 | first $j$ | $(66,78,429,66)$ | $(0,1/16)$ |
+| 4 | $k$ | $(858,3003,2730,11)$ | $(7/16,1/2)$ |
+
+At the split location the unmounted midpoint on sign $\sigma$ is proportional by a positive factor to $(1+\sigma t A)q_\sigma$ for its incoming state $q_\sigma$ and axis $A$. Hence all numerators of overlap and of one minus overlap at these midpoints are quadratic polynomials in $t$ over $\mathbb Q(\sqrt2)$. The replay checks their three Bernstein coefficients on each closed interval, including positivity of the two end values and the mixed coefficient obtained by polarizing at the interval endpoints. All four modified midpoint gates remain strictly acute throughout each interval on both marks. The clock product ratio minus one has opposite signs at the endpoints. After multiplying by its positive denominator the numerator is a polynomial of degree at most four, so one can choose the smallest real root in each open interval. Each bracket is between zero and the original pulse tangent, with pulse angles chosen in $(-\pi/2,\pi/2)$. The two pieces have the original sign at the chosen root. This retains the original total spectral exposure. [Exact interval and overlap replay](../replay/zero-pis-registered-clock-native-steering.py)
+
+The inner overlap products now agree across marks in each stage. The outer products still have ratio one cumulatively through stage 3 and through stage 4. Since splitting preserves each mounted operator, the same rational body probe gives opposite results at the common third-stage time. At the common final time the frames coincide and the spinors are antipodal. Under the fixed outer schedule, five is the least uniform cap on coordinate pulses per stage for this steering model. The construction uses calibrated real angles and the registered signed clock.
+
+Only stages 3 and 4 need a split if the clocks need to agree at the two prescribed observations. Use uncut steering addresses $(1,3,42)$ and $(13,21,91)$ for stages 1 and 2, from the independent native-clock reconstruction. In stage 3 split the first $j$ pulse, use $(13,13,3,462)$, and take the root in $(0,1/16)$ of the ratio including the first two stages. The same strictly acute interval check and opposite endpoint signs apply. Use the stage-4 row above. This schedule uses 18 spectral pulses and 44 native gates and retains the total spectral exposure of the four-pulse endpoint products.
+
+The relative rotation at the common third-stage time is a half-turn about the body axis $n=(40i-15j+24k)/49$. Quaternion multiplication gives $\bar q_-q_+=n$ for the two unit spinors. Thus for a unit body probe $v$ the distance between readings is $2\sqrt{1-(n\cdot v)^2}$. The two readings agree precisely on the axis and are opposite on its perpendicular plane. At the common final time all body probes agree because the relative spinor is central.
+
+The third-stage pair lies in one native bilateral orbit. Their integer representatives after removing a common factor are $(2,5,3,16)$ and $(-11,8,10,-3)$, both of squared norm $294$. From the first state, the native word $(3,5)$ reaches the second, and $(3,10010)$ returns to the first. Both words have overlaps $(2/3,2/3)$ and therefore duration $2K\log(3/2)$. One acute gate cannot reach the orthogonal spinor because its overlap with the initial spinor would be zero. This gives a two-gate equal-time realization of the native orbit relation, with the half-turn still observable to probes perpendicular to $n$ in a fixed frame.
+
 ## The information available to the sign pointer {#ou-zero-pis-cayley-sign-interface}
 
 Let $\rho_+$ and $\rho_-$ be the states of all accessible registers immediately before the sign is recorded. A fixed channel can write an exact orthogonal sign record precisely when the two supports are orthogonal. For necessity, pull the positive-sign effect back through the channel to $0\le E\le I$. Perfect recording gives $\operatorname{tr}((I-E)\rho_+)=\operatorname{tr}(E\rho_-)=0$. Positivity makes $I-E$ vanish on the positive support and $E$ vanish on the negative support, which lie in different eigenspaces of the self-adjoint $E$. For sufficiency let $Q_-$ be the negative support projection and $Q_+=I-Q_-$. The unitary $Q_+\otimes I+Q_-\otimes X$ writes the corresponding bit into an initialized pointer. Its use requires access to the indicated projectors.
