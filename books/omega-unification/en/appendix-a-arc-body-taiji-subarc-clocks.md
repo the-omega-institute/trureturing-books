@@ -72,6 +72,32 @@ The inverse loses resolution on small arcs. Its latitude sensitivities are $b_\P
 
 For $\rho=\sigma+i\gamma$ at known $\gamma>0$, the Cayley scale satisfies $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. It decreases strictly in $\sigma\in[0,1]$ and the classical RH input gives $R=1$. In a perturbation of the chart scale at fixed height, the derivative of the inverse at $R=1$ is $-(\gamma^2+1/4)$. Thus recovering the real part near the centre of the strip incurs local measurement gain of order $(\gamma^2+1/4)d^{-3}$. [Pinned Cayley norm criterion](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
 
+### When one phase recovers the Cayley scale {#ou-taiji-join-phase-scale-inverse}
+
+`ARGUED` On the upper arm $z_R(t)=R(e^{it}-1)/2$, mark the join $t=0$ and an endpoint with known normalized planar angle $0<\theta\le\pi$. Close by the shorter round geodesic. From the stereographic origin this is the radial return, on which $\operatorname{Im}(\bar z\,dz)=0$. Take the positive phase to be the connection circulation along the increasing arc, equivalently the horizontal lift angle for the reversed loop. Then
+
+$$
+\Phi_R(\theta)=\frac12\int_0^\theta
+\frac{R^2\sin^2(t/2)}{1+R^2\sin^2(t/2)}\,dt
+=\frac{\theta}{2}-\frac{\arctan(\sqrt{1+R^2}\tan(\theta/2))}{\sqrt{1+R^2}}.
+$$
+
+Use the continuous value at $\theta=\pi$. Differentiating inside the integral gives the strictly positive derivative $R\int_0^\theta\sin^2(t/2)/(1+R^2\sin^2(t/2))^2\,dt$. As $R$ rises from zero to infinity, the phase increases from zero to $\theta/2$. The phase therefore determines $R$ without a calibrated length unit. A second report of the round excess then determines the round radius by the subarc formula. At a fixed interior $R$ the small-angle expansion is $\Phi_R=R^2\theta^3/24+O(\theta^5)$, so the inverse differential gain is $12/(R\theta^3)(1+O(\theta^2))$. At fixed $\theta>0$, the small-$R$ phase is $R^2(\theta-\sin\theta)/4+O(R^4)$. At large $R$ the phase deficit is $\theta/2-\Phi_R=\pi/(2R)+O(R^{-2})$.
+
+Now mark $0<\theta_a<\theta_b\le\pi$, both away from the join. Put $l=\cot(\theta_b/2)$, $h=\cot(\theta_a/2)$, $p=lh$, $w=h-l$, and $Y=1+R^2$. Write $u=w/(Y+p)$ and $v=\sqrt Y\,u$. The half-longitude is $\arctan v$ and the positive phase is $\arctan u-Y^{-1/2}\arctan v$. It tends to zero at both ends of the scale range. At large $R$ its leading term is $w^3/(3R^4)$.
+
+There is exactly one maximum in $R$. Differentiation gives
+
+$$
+\frac{d\Phi}{dY}=\frac{v^3}{2Y^{3/2}(1+v^2)}\bigl(K(v)-J(Y)\bigr),\quad
+K(v)=\int_0^1\frac{1-t^2}{1+v^2t^2}\,dt,\quad
+J(Y)=\frac{2(Y-1)}{(Y+p)(1+u^2)}.
+$$
+
+The function $J$ increases from zero to two and $0<K<2/3$. When $v$ increases, $K$ decreases. When $v$ decreases, the integral gives $(\log K)'<-2v'/v\le1/(Y+p)$. As long as $J\le2/3$, its logarithmic derivative satisfies $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$. This follows from $1/(1+u^2)\le(Y+p)/(3(Y-1))$. The ratio $J/K$ therefore increases through one before $J$ reaches $2/3$, and stays above one thereafter. Every phase strictly between zero and the maximum has exactly two scale preimages for these marked endpoints. With classical RH as input the scale is the specified value $R=1$.
+
+The crossing has $J'>K'$ and occurs at $R_*>0$, so $\Phi_{RR}(R_*)<0$. For phase deficit $s=\Phi(R_*)-\Phi>0$ the two local preimages are $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$. The inverse thus has square-root resolution near the maximum even when a separate measurement identifies its branch.
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are

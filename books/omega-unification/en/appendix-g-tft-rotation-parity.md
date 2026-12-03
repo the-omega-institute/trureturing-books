@@ -226,6 +226,120 @@ $$
 
 At $|d|=1$, define $\mathcal I=1$ using the single-group experiment. Throughout the quarter-turn model, $\mathcal I=1$ exactly when $G=1$, and $\mathcal I=0$ exactly when $K=0$. In general the one-call gain is $G=k_1$, while the local coefficient for repeated weak-bias experiments is $\mathcal I$; their respective exact experiments determine these quantities.
 
+## One-Angle Detuning Separates One and Two Right Joins {#ou-tft-rotation-detuned-right-joins}
+
+`MODEL / ARGUED` In the same complete-call interface, one and two actual right joins can have the same one-call gain, and at quarter turns even the same complete statistical experiment. Changing one known angle makes their discrimination risks strictly different with two calls. We give the exact channel, the optimum over all allowed strategies for the two-right system, and an achievable strict improvement for the one-right system. The proof retains this page's fresh hidden masks and fixed known calibration; all control labels remain hidden.
+
+Take right-handed coordinate axes $i,j,k$ and set
+
+$$
+\begin{aligned}
+a&=i,\quad b=j,\quad c=sj+uk,\quad
+u=\sqrt{1-s^2},\quad e=sk-uj,\\
+|s|&<1,\quad \beta=\gamma=\pi/2,\quad 0<\alpha<\pi,\quad 0\le\mu\le1.
+\end{aligned}
+$$
+
+Here $e\perp c$ and $c\times e=a$. In the order $c$, inverse $b$, then $a$, the actual trajectory of the calibrated input $e$ is
+
+$$
+e\ \longrightarrow\ \epsilon_3a
+\ \longrightarrow\ \epsilon_2\epsilon_3k
+\ \longrightarrow\ \epsilon_2\epsilon_3\cos\alpha\,k
+-\epsilon_1\epsilon_2\epsilon_3\sin\alpha\,b.
+$$
+
+Each segment's input is perpendicular to its rotation axis, so the three segments are minor great-circle arcs on the unit sphere, of lengths $\pi/2,\pi/2,\alpha$. The incoming and outgoing unit tangent inner products at the joins are $-s\epsilon_2\epsilon_3$ and $0$: at the first join use $\epsilon_3c\times(\epsilon_3a)=-e$; at the second, the inverse-$b$ tangent is $-\epsilon_3a$. Thus every sign triple has exactly one right join when $s\ne0$ and exactly two when $s=0$. Input $-e$ negates every endpoint and tangent and gives the same conclusion. These join counts concern the displayed calibrated paths; the discrimination strategies below may change probes. Both systems have total spherical length $\pi+\alpha$. The [common-endpoint and equal-time constructions on one actual boundary](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-body-two-right-joins) have their own inverse-Gauss metric and path hypotheses.
+
+The cross-product and even terms evaluate directly to
+
+$$
+K=J_aJ_bJ_c=be^{\mathsf T},\qquad
+A_aA_bA_c=s\cos\alpha\,bc^{\mathsf T}.
+$$
+
+For the first identity, check the orthonormal basis $e,c,a$: $Ke=b$ and $Kc=Ka=0$. For the second, use $A_bA_c=sbc^{\mathsf T}$ and $A_ab=\cos\alpha\,b$.
+
+Locally write $X,Z$ for the Pauli operators along $-e,c$, let $x=\Tr(X\rho)$ and $z=\Tr(Z\rho)$ be the input coordinates, and put $A=\mu\sin\alpha$, $B=s\cos\alpha$. The output lies along $b$, so reading its orthogonal eigenstates $\lvert t_b\rangle$ as a sign $t\in\{\pm1\}$ captures the entire output. The exact measure-and-prepare channel is
+
+$$
+\begin{aligned}
+E_{h,t}&=\frac{I+t(hAX+BZ)}2,\\
+\mathcal E_h^{(s)}(\rho)
+&=\sum_{t=\pm1}\Tr(E_{h,t}\rho)\lvert t_b\rangle\langle t_b\rvert,
+\qquad \mathbb E_h t=hAx+Bz.
+\end{aligned}
+$$
+
+Since $A^2+B^2=\mu^2\sin^2\alpha+s^2\cos^2\alpha\le1$, these effects are positive. This identity determines the linear channel, so it also holds with the identity channel on an arbitrary ancillary system. Since $\|K\|=1$, the earlier [one-call optimum](#ou-tft-rotation-one-call) gives both systems the same exact risk $(1-A)/2$ and geometric gain $\sin\alpha$.
+
+**Exact experiment with zero common term.** When $B=0$, draw an independent sign $L$ with $\mathbb E_hL=hA$, measure the input along $X$ to obtain $r$, output $t=rL$, and prepare $\lvert t_b\rangle$. The resulting effects are exactly $(I+thAX)/2$, so this simulates the channel while retaining arbitrary ancillas. Conversely, a $+X$ probe extracts $L$. Sequential replacement of fresh calls proves exact equivalence to independent $L$ sampling at every finite budget, including arbitrary ancillas and adaptation. At $\alpha=\pi/2$, every $s$ has $B=0,A=\mu$, proving equivalence of the full one-right and two-right experiments.
+
+For the two-right system $s=0$, this equivalence holds at every $\alpha$. For two signs, the hypothesis probability differences are $A$ on $++$, $-A$ on $--$, and zero on the two mixed strings. Their total variation is therefore $A$. With random decisions at equal likelihood, the exact optimal two-call risk over all allowed strategies is
+
+$$
+R_{2,\mathrm{two\ right}}^*=\frac{1-A}{2}.
+$$
+
+**Strict separation with two calls.** For $s\ne0$, first feed $+X$ and obtain $r$. Feed the second call the pure state $\rho_r=(I+(X+rBZ)/\sqrt{1+B^2})/2$, obtain $t$, and guess $h=t$. Since
+
+$$
+\mathbb E_h r=hA,\qquad
+\mathbb E_h[t\mid r]=\frac{hA+rB^2}{\sqrt{1+B^2}},\qquad
+\mathbb E_h t=hA\sqrt{1+B^2}
+$$
+
+the error under either hypothesis is exactly
+
+$$
+R_{2,\mathrm{feedback}}=\frac{1-A\sqrt{1+B^2}}2
+<R_{2,\mathrm{two\ right}}^*
+\qquad(A>0,\ B\ne0).
+$$
+
+This value is also optimal in the following restricted class: prepare a fresh single-qubit input for each call, retain no quantum system, and use only the first classical sign as feedback, allowing classical randomization. To prove the bound, write $x,z$ for the first input and $x_r,z_r$ for the second input on branch $r$, with each coordinate pair's squared norm at most one. The joint probability difference is
+
+$$
+P_+(r,t)-P_-(r,t)
+=\frac A2\left[rx+t\bigl((1+rBz)x_r+rBxz_r\bigr)\right].
+$$
+
+Put $w_r=(1+rBz)x_r+rBxz_r$. Summing absolute values over $t$ gives branch $r$ the total-variation contribution $A\max(|x|,|w_r|)/2$. Cauchy--Schwarz gives
+
+$$
+|w_r|\le\sqrt{(1+rBz)^2+B^2x^2}
+\le\sqrt{1+B^2+2rBz}=:Q_r.
+$$
+
+Also $Q_r^2-x^2\ge(B+rz)^2\ge0$. Hence the total variation is at most $A(Q_++Q_-)/2\le A\sqrt{1+B^2}$, using concavity of the square root. The displayed strategy attains the bound with $x=1,z=0$, $x_r=1/\sqrt{1+B^2}$, $z_r=rB/\sqrt{1+B^2}$. Randomization mixes these experiments, and further processing after reading the orthogonal outputs cannot increase total variation.
+
+**Parallel entangled inputs and the scope of optimality.** The restricted optimum need not be the general two-call optimum. Choose the computational basis for the Pauli coordinates, let $\lvert\Phi^+\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2$, and let the known Hadamard operator $H$ exchange $X,Z$. Send the two inputs of $(I\otimes H)\lvert\Phi^+\rangle$ through independent calls. The individual means vanish, and
+
+$$
+\langle X\otimes X\rangle=\langle Z\otimes Z\rangle=0,\qquad
+\langle X\otimes Z\rangle=\langle Z\otimes X\rangle=1.
+$$
+
+The tensor product of the effects therefore gives output signs with
+
+$$
+P_h(t_1,t_2)=\frac{1+2hABt_1t_2}{4},\qquad
+R_{2,\mathrm{entangled}}=\frac{1-2A|B|}{2},
+$$
+
+using the guess $h=\operatorname{sgn}(B)t_1t_2$ when $B\ne0$ and a random guess when $B=0$; $2A|B|\le A^2+B^2\le1$ ensures valid probabilities. For $A>0$, this strictly improves on the restricted optimum exactly when $B^2>1/3$. For example, $\mu=1,s=9/10,\alpha=\pi/4$ gives entangled risk $1/20$, whereas the restricted optimum is $(1-\sqrt{281}/20)/2>1/20$. This compares a specified parallel entangled input with the defined feedback class. The one-right system's global two-call optimum with arbitrary quantum memory remains undetermined by these calculations.
+
+Finally, common input dephasing $\rho\mapsto(\rho+X\rho X)/2$ preserves $X$ and removes $Z$. It therefore simulates the $B=0$ two-right channel from the one-right channel at every call budget. The strict two-call risk gap rules out a reverse simulation preserving every call budget. Known input and output frame rotations also preserve the separation: the Frobenius norms of the midpoint and half-difference of the two hypothesis Bloch matrices are $|B|$ and $A$, respectively, and are rotation invariant; the strategies rotate with the frames.
+
+At $s=0$ or $\alpha=\pi/2$, $B=0$ and the strict improvement vanishes. At $\mu=0$, the hypotheses coincide and all risks are $1/2$. Extending the channel formula to $\alpha=0,\pi$ gives $A=0$ and no parity signal; the nondegenerate minor-arc conditions above then no longer apply. With $\Delta=\alpha-\pi/2$ and fixed $s$, the feedback strategy's exact improvement over the two-right optimum and its local expansion are
+
+$$
+\frac A2\left(\sqrt{1+B^2}-1\right)
+=\frac{\mu s^2}{4}\Delta^2+O(\mu\Delta^4).
+$$
+
+An optional arithmetic input is $\mu(T)=|c_p(T)|\sim\log p/(\sqrt p\log T)$ from the [single-prime phase preparation](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity), whose critical-line input is supplied by the frozen classical RH theorem [@thm-ou-ch03-imported-rh]. At fixed parameters with $s\ne0$ and $\alpha\ne\pi/2$, the improvement is therefore asymptotic to $[\sin\alpha(\sqrt{1+s^2\cos^2\alpha}-1)/2]\log p/(\sqrt p\log T)$. These risks count complete calls at a known calibrated bias; the [prime-phase budget theorem](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem) separately accounts for preparation cost.
+
 ## Complete Information Ordering at Fixed One-Call Gain {#ou-tft-rotation-fixed-gain-order}
 
 `MODEL / ARGUED` In the quarter-turn model above, with known axes and fresh hidden masks, two geometries with the same optimal one-call contrast can carry different complete statistical information. Fix the input bias $\mu$ and write

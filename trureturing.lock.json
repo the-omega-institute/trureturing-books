@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1f46d2cce10db6f2869961a893ccd13f800d81b1",
-  "pinned_at": "2026-12-03T01:12:19Z",
+  "commit": "f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d",
+  "pinned_at": "2026-12-03T00:57:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14688,6 +14688,32 @@
       "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
       "line": 465,
       "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q"
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.adaptive_readings_with_delay_not_injective": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelay.adaptive_readings_with_delay_not_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:a7230a4cc57a3694cf2e9f46bdce5f887a4bc07ab5b2e7c061a085d7a45f4a64",
+      "line": 161,
+      "signature": "theorem adaptive_readings_with_delay_not_injective (step : List ℝ → ℝ) (n : ℕ) (hn : n ≤ 54) (p : Fin 64 → ℝ) (hp : ∀ j, 0 < p j) {bound offset ε : ℝ} (hb : 0 < bound) (ho : |offset| ≤ bound) (hε : 0 < ε) : ∃ (q : Fin 64 → ℝ) (offset' : ℝ), margins *ᵥ q = margins *ᵥ p ∧ |offset'| ≤ bound ∧ |offset' - offset| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ offset' ≠ offset) ∧ transcript step p offset n = transcript step q offset' n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.fixed_schedule_identifies": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelay.fixed_schedule_identifies",
+      "kind": "theorem",
+      "statement_id": "sha256:a7230a4cc57a3694cf2e9f46bdce5f887a4bc07ab5b2e7c061a085d7a45f4a64",
+      "line": 436,
+      "signature": "theorem fixed_schedule_identifies {p q : Fin 64 → ℝ} {x y : ℝ} (hp : 0 < p 63) (hq : 0 < q 63) (hx : |x| ≤ offsetBound) (hy : |y| ≤ offsetBound) (hm : margins *ᵥ p = margins *ᵥ q) (hmain : ∀ i, mean p x (mainCommand i) = mean q y (mainCommand i)) (hextra : mean p x extraCommand = mean q y extraCommand) : p = q ∧ x = y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
