@@ -258,11 +258,11 @@ $K=(1+x+y)/\sqrt{(1+x)(1+y)}=(1+2AB)/(A+B)$。
 
 `ARGUED` 总角长 $\ell$ 给出 $H=-\cos\ell>0$，满足 $H^2+2xyH-z^2=0$。若两个有理中转点给出同一 $H$，把两个方程相减。当两点的 $xy$ 不同时，$H$ 必为有理数；当两点的 $xy$ 相同时，$z$ 和 $x^2+y^2$ 也相同，因而无序对 $\{x,y\}$ 相同。因此只需要在有理 $H$ 中寻找不同形状的重合。
 
-第一次重合的分母是 $147$。两个中转点为 $(2,2,1)/3$ 与 $(22,142,31)/147$。二者均有 $H=1/9$，所以同角速度下的实际总用时严格相等。用已匹配动力学相位的正反闭路干涉，则 $\tan(|\Omega|/2)$ 分别为 $1/7$ 与 $31/311$，暗端口概率分别为 $1/50$ 与 $961/97682$。
+`CERT` 第一次重合的分母是 $147$。两个中转点为 $(2,2,1)/3$ 与 $(22,142,31)/147$。二者均有 $H=1/9$，所以同角速度下的实际总用时严格相等。用已匹配动力学相位的正反闭路干涉，则 $\tan(|\Omega|/2)$ 分别为 $1/7$ 与 $31/311$，暗端口概率分别为 $1/50$ 与 $961/97682$。
 
-下界可完全用整数复算。依次取 $1\le d\le147$、$0\le i<d$ 和 $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$。只保留 $d^2-i^2-j^2=k^2$、$k>0$ 且 $\gcd(i,j,k,d)=1$ 的行，这恰好列出 $2279$ 个按坐标交换归并的离面有理点。再检查 $(ij)^2+(kd)^2$ 是否为完全平方 $m^2$；命中的 $85$ 行才有有理 $H$。按约分后的 $(m-ij)/d^2$ 分组，唯一包含多行的组是上述 $H=1/9$ 的两行。这一有限校验覆盖了所有更小分母。
+`CERT` 下界可完全用整数复算。依次取 $1\le d\le147$、$0\le i<d$ 和 $i\le j\le\lfloor\sqrt{d^2-i^2}\rfloor$。只保留 $d^2-i^2-j^2=k^2$、$k>0$ 且 $\gcd(i,j,k,d)=1$ 的行，这恰好列出 $2279$ 个按坐标交换归并的离面有理点。再检查 $(ij)^2+(kd)^2$ 是否为完全平方 $m^2$；命中的 $85$ 行才有有理 $H$。按约分后的 $(m-ij)/d^2$ 分组，唯一包含多行的组是上述 $H=1/9$ 的两行。这一有限校验覆盖了所有更小分母。
 
-在书库根目录运行 `python3 books/omega-unification/replay/rational-octant-clock.py` 可复算这张表。程序逐个枚举最小公分母不超过 147 的中转点，用整数平方判定筛出有理 $H$，再按约分后的值分组。输出分别列出两条重合路线的半立体角正切与暗端口概率。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/rational-octant-clock.py)
+`CERT` 在书库根目录运行 `python3 books/omega-unification/replay/rational-octant-clock.py` 可复算这张表。程序逐个枚举最小公分母不超过 147 的中转点，用整数平方判定筛出有理 $H$，再按约分后的值分组。输出分别列出两条重合路线的半立体角正切与暗端口概率。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/72b151e25c7bfb763ea415c13cc71625b42df175/books/omega-unification/replay/rational-octant-clock.py)
 
 <a id="mirror-arc-rational-isochrone-phase-reference"></a>
 
