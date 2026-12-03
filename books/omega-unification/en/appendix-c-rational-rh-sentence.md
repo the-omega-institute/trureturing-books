@@ -343,7 +343,7 @@ $$
 \frac{\sigma_1(n)}{n}>\max\Bigl(\frac76L-13,\ \frac65L-18\Bigr).
 $$
 
-Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge\frac65$, while $a=\frac54$ was shown above to suffice. Only finitely many $n$ satisfy $c(c(n))=L$; take one with the largest $\sigma_1(n)/n$, so it is enough to produce an $n$ for each of the two bounds separately. The first bound is the larger one for $L<150$; it subtracts a single sum, and its proof has six steps. The second bound adds one sum back and takes five more steps. The primes still enter only through the two-sided dyadic estimate.
+Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge\frac65$, while $a=\frac54$ was shown above to suffice. The end of this subsection changes the weight and improves these two numbers to $1.2345$ and $1.2346$. Only finitely many $n$ satisfy $c(c(n))=L$; take one with the largest $\sigma_1(n)/n$, so it is enough to produce an $n$ for each of the two bounds separately. The first bound is the larger one for $L<150$; it subtracts a single sum, and its proof has six steps. The second bound adds one sum back and takes five more steps. The primes still enter only through the two-sided dyadic estimate.
 
 *Construction.* Take an integer $m\ge3$ and put $k=3m$, $D=8m$,
 
@@ -461,6 +461,196 @@ e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
 with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$. The expansion of the lower side to layer $s$ is an equality for $D\le(s+1)k$, and its multiplicative constant is at least $\log2\cdot\int_0^{s+1}\rho$, which increases with $s$ and tends to $e^\gamma\log2$. In this limit the multiplicative constants of both sides therefore tend to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$, $c_2\log2\approx1.23490$, $\log2\cdot\int_0^2\rho\approx1.11854$ and $\log2\cdot\int_0^3\rho\approx1.21961$, while $e^\gamma\log2\approx1.23455$. For $D>2k$ the one-layer lower bound is no longer an equality, but it still holds: with $u=D/k$ its leading term is $\log2\cdot(2u-1-u\log u)$, largest at $u=e$ with value $(e-1)\log2\approx1.19102$, so one layer cannot reach $\frac65$. The rational proofs above reach $\frac54$ with two layers on the upper side, and on the lower side $\frac76$ with one layer and $\frac65$ with two; this book does not give rational proofs for deeper layers.
+
+Each further layer of the expansion moves the multiplicative constant only a little. A different route pins both sides to four decimal places at once: weight every integer by a factor that decays geometrically with its size. The Euler product then splits into two factors, one compared with a weighted harmonic sum and the other with a truncated exponential sum, and both can be estimated from the two sides by finite rational facts.
+
+**Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** Write $P_K=\prod_{p<2^K}p/(p-1)$. For every integer $K\ge512$,
+
+$$
+\frac{2469}{2000}K-33<P_K<\frac{6173}{5000}K+57 .
+$$
+
+Consequently, for every integer $n\ge16$,
+
+$$
+\frac{\sigma_1(n)}{n}<\frac{6173}{5000}L+60 ,
+$$
+
+and for every integer $L\ge2$ there is an integer $n$ with $c(c(n))=L$ and
+
+$$
+\frac{\sigma_1(n)}{n}>\frac{2469}{2000}L-36 .
+$$
+
+Hence any bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$ has $a\ge1.2345$, while $a=1.2346$ suffices; the value $e^\gamma\log2\approx1.234545$ obtained above with real numbers lies between the two. The upper bound is stronger than $\frac54L+11$ for $L\ge3182$, and the lower bound is stronger than $\frac65L-18$ for $L\ge522$. The proof has fourteen steps, and the primes still enter only through the two-sided dyadic estimate.
+
+*Multiplicative weights.* Take an integer $j\ge1$, $q=2^j$ and a rational number $0<y<1$, and set $\xi=y^q$, $\xi_1=y^{q+1}$. Let $v_p(e)$ be the exponent of the prime $p$ in the integer $e$, and extend $w$ to the positive integers by $w(e)=\sum_pv_p(e)\,w(p)$. Then $w(de)=w(d)+w(e)$, and $\xi^{w(e)}=y^{qw(e)}$ is a rational number. Let $2^i\le e<2^{i+1}$. From $p^q\le2^{m_p}$ we get $e^q\le2^{qw(e)}$, so $w(e)\ge i$. From $2^{m_p-1}<p^q$ we get $2^{qw(e)-\Omega(e)}\le e^q<2^{q(i+1)}$, and $\Omega(e)\le i$, so $qw(e)<(q+1)(i+1)$. Therefore
+
+$$
+\xi_1^{\,i+1}\le\xi^{w(e)}\le\xi^{i}.
+$$
+
+*Splitting the product.* For each prime $p$ write $y_p=\bigl(1-\xi^{w(p)}\bigr)/(p-1)$; then $p/(p-1)=\bigl(1-\xi^{w(p)}/p\bigr)^{-1}(1+y_p)$. Hence
+
+$$
+P_K=Z\prod_{p<2^K}(1+y_p),\qquad Z=\prod_{p<2^K}\Bigl(1-\frac{\xi^{w(p)}}p\Bigr)^{-1}.
+$$
+
+*Upper side of $Z$.* Write $u_p=\xi^{w(p)}/p$, which is below $\frac12$. For an integer $A\ge1$ put $Z_A=\prod_{p<2^K}(1+u_p+\dots+u_p^A)$. Expanded, it is the sum of $\xi^{w(e)}/e$ over pairwise distinct integers $e$: those with all prime factors below $2^K$ and all exponents at most $A$. All of them are below some $2^{I+1}$, and $\xi^{w(e)}\le\xi^{c(e)}$, so
+
+$$
+Z_A\le\sum_{i\le I}\xi^ih_i\le\sum_{i<j}(h_i-h_j)+h_j\sum_{i\le I}\xi^i<g_j+\frac{h_j}{1-\xi}.
+$$
+
+Moreover $Z_A=Z\prod_p\bigl(1-u_p^{A+1}\bigr)\ge Z\bigl(1-\pi_K2^{-A-1}\bigr)$, where $\pi_K$ is the number of primes below $2^K$. Since $A$ is arbitrary, $Z\le g_j+h_j/(1-\xi)$.
+
+*Lower side of $Z$.* Let $K\ge3$ and $n>K$. In an integer below $2^n$ every prime has exponent below $n$, so $Z\ge Z_n\ge\Sigma_n-\Sigma_n^*$, where $\Sigma_n=\sum_{e<2^n}\xi^{w(e)}/e$ and $\Sigma_n^*$ is the sum of its terms with a prime factor at least $2^K$. Such an $e$ can be written as $pe'$ with a prime $p\ge2^K$ and $e'<2^n$, and $\xi^{w(pe')}=\xi^{w(p)}\xi^{w(e')}$, so $\Sigma_n^*\le\Sigma_n\sum_{2^K\le p<2^n}\xi^{w(p)}/p$. A prime in the block $[2^k,2^{k+1})$ has $w(p)\ge k$, hence $\xi^{w(p)}/p\le\frac{\xi^k}k\cdot\frac{w(p)}p$. Since $\xi^k/k$ is positive and decreasing in $k$, the summation by parts in the lower bound for the second layer gives
+
+$$
+\sum_{2^K\le p<2^n}\frac{\xi^{w(p)}}p\le\sum_{k=K}^{n-1}\frac{\xi^k}k\bigl(\beta_k-\beta_{k-1}\bigr)<\Bigl(1+\frac1q\Bigr)\sum_{k=K}^{n-1}\frac{\xi^k}k+\delta_K\,\frac{\xi^K}K\le\bar\omega,
+$$
+
+$$
+\omega=\frac{\xi^K}{K(1-\xi)},\qquad\bar\omega=\Bigl(1+\frac1q\Bigr)\omega+\delta_K\,\frac{\xi^K}K,\qquad\delta_K=\frac{145}{28}+\frac{K-1}q .
+$$
+
+On the other hand, the step on multiplicative weights gives $\Sigma_n\ge\sum_{i<n}\xi_1^{\,i+1}h_i$. Write $\lambda_j=h_j-2^{-j-1}$; the argument of the rational lower bound for $h_i$ gives $h_i>\lambda_j$ for every $i\ge0$. So when $\bar\omega<1$, for every $n>K$,
+
+$$
+Z\ \ge\ \lambda_j\,\xi_1\,\frac{1-\xi_1^{\,n}}{1-\xi_1}\,(1-\bar\omega).
+$$
+
+Since $\xi_1^{\,n}$ falls below every positive rational number, $Z\ge\lambda_j\,\frac{\xi_1}{1-\xi_1}\,(1-\bar\omega)$.
+
+*The prime sum.* For a positive integer multiple $t$ of $1/q$ write $f(t)=(1-\xi^t)/t$. Since $f(m/q)=q(1-y)\,(1+y+\dots+y^{m-1})/m$ is the mean of a decreasing list of terms, $f$ is non-increasing, and $f(t)\le f(1)=1-\xi$ for $t\ge1$. We have $y_p=f(w(p))\cdot\frac{w(p)}{p-1}$, and a prime in the block $[2^k,2^{k+1})$ has $k\le w(p)\le k+1$. Write $\mu_k=\sum_{p<2^{k+1}}w(p)/(p-1)$ and $\mu_0=0$. For every integer $k\ge1$,
+
+$$
+k-1<\mu_k<\Bigl(1+\frac1q\Bigr)k+\frac{117}{28}.
+$$
+
+For $k\ge2$ the lower bound was proved in the two-sided dyadic estimate, and the upper bound is the upper bound for $\beta_k$ plus the $\frac74$ of item 4; for $k=1$ we have $\mu_1=1+w(3)/2$ and $1<w(3)\le2$. Write $Y_1=\sum_{p<2^K}y_p$. Summing block by block gives $\sum_{k=1}^{K-1}f(k+1)(\mu_k-\mu_{k-1})\le Y_1\le\sum_{k=1}^{K-1}f(k)(\mu_k-\mu_{k-1})$; summing by parts in $k$ and replacing $\mu_k$ by its lower or upper bound,
+
+$$
+U'\le Y_1\le\Bigl(1+\frac1q\Bigr)U+\frac{117}{28}(1-\xi),\qquad U=\sum_{k=1}^{K-1}f(k),\quad U'=\sum_{k=3}^{K}f(k).
+$$
+
+*The sum of squares.* We have $1-\xi^{w(p)}\le1-\xi^{c(p)+1}\le(c(p)+1)(1-\xi)$. Write $Y_2=\sum_{p<2^K}y_p^2$; then
+
+$$
+Y_2\le(1-\xi)^2\sum_{d=2}^{2^K-1}\frac{(c(d)+1)^2}{(d-1)^2}<12\,(1-\xi)^2 .
+$$
+
+In the sum on the right, the part with $d<2^{10}$ is summed exactly and is below $10.95$. For $i\ge10$, by $1/(d-1)^2<1/(d-2)-1/(d-1)$ the sum of $1/(d-1)^2$ over the block $[2^i,2^{i+1})$ is below $\frac1{2^i-2}-\frac1{2^{i+1}-2}\le2^{-i}$, so the part of this block is at most $(i+1)^2/2^i$. And $(i+1)^2/2^i=t_i-t_{i+1}$ with $t_i=(i^2+4i+6)/2^{i-1}$, so these blocks together contribute less than $t_{10}=\frac{146}{512}$.
+
+*Truncated exponential sums.* For an integer $M\ge0$ and a rational number $s\ge0$ write $E_M(s)=\sum_{m=0}^{M}s^m/m!$, and write $H_n=\sum_{k=1}^{n}1/k$ and $\ell_n=\sum_{k=1}^{n}\xi^k/k$. The following three statements are finite facts. (i) Comparing the expansions term by term, for $a,b\ge0$ we have $E_M(a)\,E_{M'}(b)\le E_{M+M'}(a+b)$ and $E_M(a+b)\le E_M(a)\,E_M(b)$; and $E_M(u)\le1/(1-u)$ for $0\le u<1$. (ii) When $E_M(\ell_n)$ is expanded in powers of $\xi$, the coefficient of $\xi^m$ equals the proportion, among all permutations of $m$ elements, of those with at most $M$ cycles, all of length at most $n$: there are $m!/(k_1\cdots k_r)$ ordered lists of cycles with lengths $k_1,\dots,k_r$ in this order, and a permutation with exactly $r$ cycles corresponds to $r!$ of these lists. So every coefficient lies between $0$ and $1$ and equals $1$ for $m\le\min(M,n)$, whence
+
+$$
+\frac{1-\xi^{\min(M,n)+1}}{1-\xi}\le E_M(\ell_n)\le\frac1{1-\xi}.
+$$
+
+(iii) By (i), $E_M(H_{n+1})\le\frac{n+1}n\,E_M(H_n)$ and $E_{M+1}(H_{n+1})\ge\frac{n+2}{n+1}\,E_M(H_n)$. Let $\Gamma^-<\Gamma^+$ be rational numbers such that $E_M(H_q)\le\Gamma^+q$ for every $M$ and $E_M(H_q)\ge\Gamma^-(q+1)$ for some $M$. For $n\ge q$ the first inequality shows that $E_M(H_n)/n$ is non-increasing in $n$, and the second gives $E_{M+n-q}(H_n)/(n+1)\ge E_M(H_q)/(q+1)$; for $n<q$ they are used the other way round, $E_M(H_n)/(n+1)\le E_{M+q-n}(H_q)/(q+1)$ and $E_M(H_n)/n\ge E_M(H_q)/q$. Hence for every $n\ge1$: every $M$ satisfies $E_M(H_n)\le\Gamma^+(n+1)$, and some $M$ satisfies $E_M(H_n)\ge\Gamma^-n$.
+
+*Product and sum.* Expand $\prod_{p<2^K}(1+y_p)$ and let $\Pi_m$ be the sum of the products of $y_p$ over $m$ distinct primes. The power $Y_1^m$ is the sum over all ordered $m$-tuples: the tuples with pairwise distinct entries contribute $m!\,\Pi_m$, and those with equal entries in some two positions contribute at most $\binom m2Y_2Y_1^{m-2}$. So $\frac{Y_1^m}{m!}-\frac{Y_2}2\cdot\frac{Y_1^{m-2}}{(m-2)!}\le\Pi_m\le\frac{Y_1^m}{m!}$, without the subtracted term when $m<2$. Summing over $m$, for every integer $M\ge0$,
+
+$$
+\Bigl(1-\frac{Y_2}2\Bigr)E_M(Y_1)\le\prod_{p<2^K}(1+y_p)\le E_{\pi_K}(Y_1).
+$$
+
+*Parameters.* Take a rational number $0<\vartheta<qK$ and $y=1-\frac{\vartheta}{qK}$. For $0\le u<1$ we have $1-qu\le(1-u)^q\le(1+u)^{-q}\le(1+qu)^{-1}$, so
+
+$$
+\frac{\vartheta}{K+\vartheta}\le1-\xi\le\frac{\vartheta}K .
+$$
+
+Hence $U\le(K-1)(1-\xi)<\vartheta$, $\xi^K\le\bigl(\frac K{K+\vartheta}\bigr)^K$ and $\omega\le\frac1{\vartheta}\bigl(\frac K{K+\vartheta}\bigr)^{K-1}$.
+
+*Upper side.* Let $n\ge K$. Then $U+\ell_n=H_{K-1}+\sum_{k=K}^{n}\xi^k/k\le H_{K-1}+\omega$. Assume $\omega<1$. By (i), (ii) and (iii),
+
+$$
+E_{\pi_K}(U)\,\frac{1-\xi^{n+1}}{1-\xi}\le E_{\pi_K}(U)\,E_n(\ell_n)\le E_{\pi_K+n}(H_{K-1}+\omega)\le\frac{\Gamma^+K}{1-\omega}.
+$$
+
+Since $n$ is arbitrary, $E_{\pi_K}(U)\le\Gamma^+K(1-\xi)/(1-\omega)$. By the step on the prime sum and (i), $E_{\pi_K}(Y_1)\le E_{\pi_K}(U)\,E_{\pi_K}\bigl(\frac Uq+\frac{117}{28}(1-\xi)\bigr)\le E_{\pi_K}(U)/\bigl(1-\frac{\vartheta}q-\frac{117}{28}\cdot\frac{\vartheta}K\bigr)$. Multiplying by the upper side of $Z$ and using $K(1-\xi)\le\vartheta$,
+
+$$
+P_K\le\frac{\Gamma^+\bigl(h_jK+g_j\vartheta\bigr)}{(1-\omega)\bigl(1-\frac{\vartheta}q-\frac{117}{28}\cdot\frac{\vartheta}K\bigr)},
+$$
+
+provided both factors of the denominator are positive.
+
+*Lower side.* We have $U'=H_K-\ell_K-f(1)-f(2)$, and $f(1)+f(2)\le2(1-\xi)\le2\vartheta/K$. By (i) and (ii), every $M$ satisfies $E_M(H_K)\le E_M(U')\,E_M(\ell_K)\,E_M\bigl(f(1)+f(2)\bigr)\le E_M(U')/\bigl((1-\xi)(1-2\vartheta/K)\bigr)$; by (iii) choose $M$ with $E_M(H_K)\ge\Gamma^-K$. Moreover $\frac{1-\xi}{1-\xi_1}=\frac{1+y+\dots+y^{q-1}}{1+y+\dots+y^{q}}\ge\frac q{q+1}$ and $\xi_1=\xi y\ge\bigl(1-\frac{\vartheta}K\bigr)\bigl(1-\frac{\vartheta}{qK}\bigr)$, so $(1-\xi)\frac{\xi_1}{1-\xi_1}\ge\frac q{q+1}-\frac{\vartheta}K$. Combining the lower side of $Z$, the lower side of the step on product and sum, $Y_1\ge U'$ and $Y_2\le12\vartheta^2/K^2$,
+
+$$
+P_K\ge\lambda_j\,\Gamma^-K\Bigl(\frac q{q+1}-\frac{\vartheta}K\Bigr)(1-\bar\omega)\Bigl(1-\frac{6\vartheta^2}{K^2}\Bigr)\Bigl(1-\frac{2\vartheta}K\Bigr),
+$$
+
+provided all four brackets are positive.
+
+*Uniformity in $K$.* By the inequality of arithmetic and geometric means, $(1+\vartheta/K)^K$ and $(1+\vartheta/K)^{K-1}$ are non-decreasing in $K$. Take an integer $K_0\ge3$. For $K\ge K_0$ we then have $\xi^K\le\nu_0$, $\omega\le\omega_0$ and $\bar\omega\le\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}K$, where
+
+$$
+\nu_0=\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0},\qquad\omega_0=\frac1{\vartheta}\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0-1},\qquad\bar\omega_0=\Bigl(1+\frac1q\Bigr)\omega_0+\frac{\nu_0}q .
+$$
+
+The second denominator of the upper side equals $(1-\vartheta/q)(1-\chi_1/K)$ with $\chi_1=\frac{117}{28}\vartheta/(1-\vartheta/q)$, and $1/(1-\chi_1/K)\le1+\chi_2/K$ with $\chi_2=\chi_1K_0/(K_0-\chi_1)$. The lower side uses $(1-r_1)(1-r_2)(1-r_3)\ge1-r_1-r_2-r_3$ for $0\le r_i\le1$. Assume $\vartheta<q$, $\omega_0<1$, $\chi_1<K_0$, and that the four brackets of the lower side are positive at $K=K_0$ after $\bar\omega$ is replaced by $\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}{K_0}$. Then for every integer $K\ge K_0$,
+
+$$
+a^-K-b^-\le P_K\le a^+K+b^+ ,
+$$
+
+$$
+a^+=\frac{\Gamma^+h_j}{(1-\omega_0)(1-\vartheta/q)},\qquad b^+=\frac{\Gamma^+\bigl(g_j\vartheta+h_j\chi_2+g_j\vartheta\chi_2/K_0\bigr)}{(1-\omega_0)(1-\vartheta/q)},
+$$
+
+$$
+a^-=\lambda_j\Gamma^-\frac q{q+1}(1-\bar\omega_0),\qquad b^-=\lambda_j\Gamma^-\Bigl[\vartheta(1-\bar\omega_0)+\frac q{q+1}\cdot\frac{145}{28}\nu_0+\frac q{q+1}(1-\bar\omega_0)\Bigl(\frac{6\vartheta^2}{K_0}+2\vartheta\Bigr)\Bigr].
+$$
+
+*Numbers.* Take $j=20$, $\vartheta=\frac{17}2$ and $K_0=512$. `CERT` Part 6 of the verification program rounds every division to $2^{-256}$ in the unfavourable direction and obtains admissible $\Gamma^->1.781071$ and $\Gamma^+<1.781074$, together with
+
+$$
+a^->1.23451,\qquad b^-<32.6,\qquad a^+<1.23459,\qquad b^+<56.6 .
+$$
+
+So the two lines stated at the beginning hold for $K\ge512$.
+
+*Back to $L$.* Upper side: the primes in $S$ are below $2^{L+1}$, so $\sigma_1(n)/n<P_{L+1}\cdot L/(L-1)$. Write $a=\frac{6173}{5000}$. For $L\ge511$,
+
+$$
+\frac{\sigma_1(n)}n<\bigl(a(L+1)+57\bigr)\frac L{L-1}=aL+2a+57+\frac{2a+57}{L-1}<aL+60 .
+$$
+
+For $L\le510$ we have $\frac54L+11\le aL+60$. Lower side: let $K\ge6$ and take $n_K=\prod_{p<2^K}p^{a_p}$ with $p^{a_p}<2^{2K}\le p^{a_p+1}$. Apart from $2$, the primes below $2^K$ are odd, so $\pi_K\le2^{K-1}$ and
+
+$$
+\frac{\sigma_1(n_K)}{n_K}=\prod_{p<2^K}\frac p{p-1}\Bigl(1-\frac1{p^{a_p+1}}\Bigr)\ge P_K\bigl(1-\pi_K2^{-2K}\bigr)\ge P_K\bigl(1-2^{-K-1}\bigr).
+$$
+
+The size step gives $n_K<2^{2Ks_K}$ and $2Ks_K\le2K\cdot\frac{2^{K+1}}{K-3}\le2^{K+3}$, so $c(c(n_K))\le K+2$. Let $L\ge514$ and $K=L-2$. As in the step passing to $L$, multiplying by a power of $2$ if necessary gives an $n$ with $c(c(n))=L$ and
+
+$$
+\frac{\sigma_1(n)}n\ge P_{L-2}\bigl(1-2^{-L+1}\bigr)>\frac{2469}{2000}(L-2)-33-\frac{2L}{2^{L-1}}>\frac{2469}{2000}L-36 .
+$$
+
+For $L\le513$ we have $\frac65L-18\ge\frac{2469}{2000}L-36$.
+
+`CERT` Part 6 of the verification program checks: the inequalities and coefficients of (i), (ii) and (iii) on small exact cases; that the sum of squares is below $12$; the two bounds for $\mu_k$ for $q=2,4$ and $k\le9$; for $q=2,4$, $K=3,5,8$ and $\vartheta=1,\frac52$, every inequality from the splitting of the product to the lower side on actual primes, the final bounds of the upper-side and lower-side steps being checked for the parameters that meet their conditions; the four numbers above; that for seven values $K\ge512$ the bounds at the end of the upper-side and lower-side steps lie between the two lines given by the closed forms; that with $\vartheta$ and $K_0$ replaced by $2$ and $16$ the closed forms give two lines close to $1.1291K-9.44$ and $1.3499K+28.32$, and that for $16\le K\le22$ the value of $P_K$ computed from the actual primes below $2^{22}$ lies between them, for instance $P_{22}\approx27.161$; the inequalities of the step back to $L$, and the integers $n_K$ for $6\le K\le9$.
+
+**Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** These steps hold for every choice of the parameters, so the slopes of the two lines can be brought arbitrarily close. For every integer $j\ge8$ take $q=K_0=2^j$ and $\vartheta=j$. The sums $E_M(H_q)$ are non-decreasing in $M$, and beyond $M>2H_q$ every term is at most half of the previous one, so $\Gamma^\pm$ can be chosen with $\Gamma^+/\Gamma^-\le\bigl(1+\frac1q\bigr)\bigl(1+\frac1{100(q+1)}\bigr)$. Write $a_j^\pm$ and $b_j^\pm$ for the resulting four numbers. Then
+
+$$
+a_j^-K-8j<P_K<a_j^+K+8j\quad(K\ge2^j),\qquad a_j^+-a_j^-<\frac{2j+6}{2^j}.
+$$
+
+The derivation estimates the factors of the closed forms one by one. Since $h_j>\frac12$, we have $h_j/\lambda_j\le1/(1-\frac1q)$. For $j\ge8$ we have $j/q\le\frac1{32}$ and $j^2/q\le\frac14$. With $s=\lceil q/j\rceil$, the inequality $(1+\frac1s)^s\ge2$ gives $(1+\frac jq)^q\ge(1+\frac1s)^{j(s-1)}\ge2^j(1+\frac jq)^{-j}\ge\frac34\,2^j$, so $\nu_0\le\frac4{3q}$, $\omega_0\le\frac{11}{8jq}$ and $\bar\omega_0\le\frac1{5q}$. Therefore
+
+$$
+\frac{a_j^+}{a_j^-}=\frac{\Gamma^+}{\Gamma^-}\cdot\frac{h_j}{\lambda_j}\cdot\frac{1+1/q}{(1-\omega_0)(1-j/q)(1-\bar\omega_0)}\le1+\frac{1.04\,j+3.6}{q}.
+$$
+
+It was shown above that $P_K<\frac54K+8$ for $K\ge16$, so $a_j^-\le\frac54$ and $a_j^+-a_j^-\le\frac54\cdot\frac{1.04j+3.6}q$. The additive constants are estimated term by term in the same way: $E_M(H_n)/n$ is non-increasing in $n$, and its value at $n=256$ gives $\Gamma^+<1.79$; $h_j\le h_8<0.6942$; $g_j<g_8+\frac1{64}+\frac1{256}<0.59$; $\chi_2<5j$. This gives $b_j^+<7.7j$ and $b_j^-<4j$. For $8\le j\le16$ the verification program computes the four numbers directly and checks both conclusions; for instance $a_{16}^->1.2345$ and $a_{16}^+<1.2349$.
+
+Hence $\lvert P_K/K-P_{K'}/K'\rvert<(18j+6)/2^j$ for $K,K'\ge2^j$: the rational sequence $P_K/K$ converges with an explicit rational error, and no real number is needed. The step back to $L$ applies to every $j$ as well: for $L\ge2^j+2$, every $n$ with $c(c(n))=L$ satisfies $\sigma_1(n)/n<\bigl(a_j^+(L+1)+8j\bigr)\frac L{L-1}$, and some such $n$ satisfies $\sigma_1(n)/n>a_j^-(L-2)-8j-1$. So in a bound $\sigma_1(n)/n\le aL+b$ valid for all $n\ge16$, every admissible multiplicative constant $a$ is at least $a_j^-$, while $a=a_j^+$ is admissible, for every $j\ge8$. Classical analysis identifies the infimum of the admissible constants as $e^\gamma\log2$ (Mertens' third theorem; literature result, not formalized in this book). In this family the additive constants grow with $j$; how small the additive constant can be made for a fixed slope is not addressed by the rational proofs above.
 
 ## C.13.5 The primorial ruler {#ou-primorial-ruler}
 

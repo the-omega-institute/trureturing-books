@@ -343,7 +343,7 @@ $$
 \frac{\sigma_1(n)}{n}>\max\Bigl(\frac76L-13,\ \frac65L-18\Bigr).
 $$
 
-所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge\frac65$，而上面已证 $a=\frac54$ 可行。满足 $c(c(n))=L$ 的 $n$ 只有有限个，取其中 $\sigma_1(n)/n$ 最大的一个，所以只需对两个界分别给出 $n$。第一个界在 $L<150$ 时较大，它只减去一个和，证明分六步。第二个界再加回一个和，另用五步。素数仍只通过两侧的二进估计进入。
+所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge\frac65$，而上面已证 $a=\frac54$ 可行。本小节末尾换一种权，把这两个数改进为 $1.2345$ 与 $1.2346$。满足 $c(c(n))=L$ 的 $n$ 只有有限个，取其中 $\sigma_1(n)/n$ 最大的一个，所以只需对两个界分别给出 $n$。第一个界在 $L<150$ 时较大，它只减去一个和，证明分六步。第二个界再加回一个和，另用五步。素数仍只通过两侧的二进估计进入。
 
 *构造。* 取整数 $m\ge3$，置 $k=3m$，$D=8m$，
 
@@ -461,6 +461,196 @@ e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
 这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$。下侧展开到第 $s$ 层时，对 $D\le(s+1)k$ 是等式，乘法常数至少是 $\log2\cdot\int_0^{s+1}\rho$，它随 $s$ 递增并趋于 $e^\gamma\log2$。所以在这一极限下，两侧逐层加深时乘法常数都趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，$\log2\cdot\int_0^2\rho\approx1.11854$，$\log2\cdot\int_0^3\rho\approx1.21961$，而 $e^\gamma\log2\approx1.23455$。一层的下界在 $D>2k$ 时不再是等式，但仍然成立：记 $u=D/k$，它的首项是 $\log2\cdot(2u-1-u\log u)$，在 $u=e$ 处最大，为 $(e-1)\log2\approx1.19102$，所以一层取不到 $\frac65$。上面的有理证明在上侧用两层取到 $\frac54$，在下侧用一层取到 $\frac76$、用两层取到 $\frac65$；更深各层的有理证明本书没有给出。
+
+逐层展开每加深一层，乘法常数只移动一小步。换一条路可以把两侧直接夹到四位小数：给每个整数乘上一个随大小几何衰减的权。欧拉乘积于是拆成两个因子，一个与带权的调和和比较，另一个与截断的指数和比较，两者都能用有限的有理事实从两侧估计。
+
+**手工推导（`ARGUED`）加精确复算（`CERT`）。** 记 $P_K=\prod_{p<2^K}p/(p-1)$。对每个整数 $K\ge512$，
+
+$$
+\frac{2469}{2000}K-33<P_K<\frac{6173}{5000}K+57 .
+$$
+
+由此，对每个整数 $n\ge16$，
+
+$$
+\frac{\sigma_1(n)}{n}<\frac{6173}{5000}L+60 ,
+$$
+
+而对每个整数 $L\ge2$，存在整数 $n$ 满足 $c(c(n))=L$ 且
+
+$$
+\frac{\sigma_1(n)}{n}>\frac{2469}{2000}L-36 .
+$$
+
+所以任何对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都有 $a\ge1.2345$，而 $a=1.2346$ 可行；上面由实数给出的 $e^\gamma\log2\approx1.234545$ 落在两者之间。上侧在 $L\ge3182$ 时强于 $\frac54L+11$，下侧在 $L\ge522$ 时强于 $\frac65L-18$。证明分十四步，素数仍只通过两侧的二进估计进入。
+
+*乘法权。* 取整数 $j\ge1$，$q=2^j$，再取有理数 $0<y<1$，置 $\xi=y^q$，$\xi_1=y^{q+1}$。记 $v_p(e)$ 为素数 $p$ 在整数 $e$ 中的指数，把 $w$ 延拓到正整数：$w(e)=\sum_pv_p(e)\,w(p)$。于是 $w(de)=w(d)+w(e)$，$\xi^{w(e)}=y^{qw(e)}$ 是有理数。设 $2^i\le e<2^{i+1}$。由 $p^q\le2^{m_p}$ 得 $e^q\le2^{qw(e)}$，所以 $w(e)\ge i$。由 $2^{m_p-1}<p^q$ 得 $2^{qw(e)-\Omega(e)}\le e^q<2^{q(i+1)}$，而 $\Omega(e)\le i$，所以 $qw(e)<(q+1)(i+1)$。于是
+
+$$
+\xi_1^{\,i+1}\le\xi^{w(e)}\le\xi^{i}.
+$$
+
+*拆开乘积。* 对每个素数 $p$ 记 $y_p=\bigl(1-\xi^{w(p)}\bigr)/(p-1)$，则 $p/(p-1)=\bigl(1-\xi^{w(p)}/p\bigr)^{-1}(1+y_p)$。所以
+
+$$
+P_K=Z\prod_{p<2^K}(1+y_p),\qquad Z=\prod_{p<2^K}\Bigl(1-\frac{\xi^{w(p)}}p\Bigr)^{-1}.
+$$
+
+*$Z$ 的上侧。* 记 $u_p=\xi^{w(p)}/p$，它小于 $\frac12$。对整数 $A\ge1$ 置 $Z_A=\prod_{p<2^K}(1+u_p+\dots+u_p^A)$。把它展开，得到 $\xi^{w(e)}/e$ 对两两不同的整数 $e$ 的和：$e$ 取遍素因子都小于 $2^K$、各指数不超过 $A$ 的整数。这些 $e$ 都小于某个 $2^{I+1}$，而 $\xi^{w(e)}\le\xi^{c(e)}$，所以
+
+$$
+Z_A\le\sum_{i\le I}\xi^ih_i\le\sum_{i<j}(h_i-h_j)+h_j\sum_{i\le I}\xi^i<g_j+\frac{h_j}{1-\xi}.
+$$
+
+又 $Z_A=Z\prod_p\bigl(1-u_p^{A+1}\bigr)\ge Z\bigl(1-\pi_K2^{-A-1}\bigr)$，其中 $\pi_K$ 是小于 $2^K$ 的素数个数。$A$ 可以任意大，所以 $Z\le g_j+h_j/(1-\xi)$。
+
+*$Z$ 的下侧。* 设 $K\ge3$，$n>K$。小于 $2^n$ 的整数里每个素数的指数都小于 $n$，所以 $Z\ge Z_n\ge\Sigma_n-\Sigma_n^*$，其中 $\Sigma_n=\sum_{e<2^n}\xi^{w(e)}/e$，$\Sigma_n^*$ 是其中有素因子不小于 $2^K$ 的各项之和。这样的 $e$ 可以写成 $pe'$，$p\ge2^K$ 是素数，$e'<2^n$，而 $\xi^{w(pe')}=\xi^{w(p)}\xi^{w(e')}$，所以 $\Sigma_n^*\le\Sigma_n\sum_{2^K\le p<2^n}\xi^{w(p)}/p$。块 $[2^k,2^{k+1})$ 里的素数满足 $w(p)\ge k$，于是 $\xi^{w(p)}/p\le\frac{\xi^k}k\cdot\frac{w(p)}p$。$\xi^k/k$ 为正且随 $k$ 递减，“第二层的下界”里的分部求和给出
+
+$$
+\sum_{2^K\le p<2^n}\frac{\xi^{w(p)}}p\le\sum_{k=K}^{n-1}\frac{\xi^k}k\bigl(\beta_k-\beta_{k-1}\bigr)<\Bigl(1+\frac1q\Bigr)\sum_{k=K}^{n-1}\frac{\xi^k}k+\delta_K\,\frac{\xi^K}K\le\bar\omega,
+$$
+
+$$
+\omega=\frac{\xi^K}{K(1-\xi)},\qquad\bar\omega=\Bigl(1+\frac1q\Bigr)\omega+\delta_K\,\frac{\xi^K}K,\qquad\delta_K=\frac{145}{28}+\frac{K-1}q .
+$$
+
+另一方面，由“乘法权”一步，$\Sigma_n\ge\sum_{i<n}\xi_1^{\,i+1}h_i$。记 $\lambda_j=h_j-2^{-j-1}$；“$h_i$ 的有理下界”一步的论证对每个 $i\ge0$ 给出 $h_i>\lambda_j$。所以 $\bar\omega<1$ 时，对每个 $n>K$，
+
+$$
+Z\ \ge\ \lambda_j\,\xi_1\,\frac{1-\xi_1^{\,n}}{1-\xi_1}\,(1-\bar\omega).
+$$
+
+$\xi_1^{\,n}$ 可以小于任何正有理数，所以 $Z\ge\lambda_j\,\frac{\xi_1}{1-\xi_1}\,(1-\bar\omega)$。
+
+*素数和。* 对 $1/q$ 的正整数倍 $t$ 记 $f(t)=(1-\xi^t)/t$。$f(m/q)=q(1-y)\,(1+y+\dots+y^{m-1})/m$ 是一列递减的项的平均，所以 $f$ 不增，$t\ge1$ 时 $f(t)\le f(1)=1-\xi$。$y_p=f(w(p))\cdot\frac{w(p)}{p-1}$，而块 $[2^k,2^{k+1})$ 里的素数满足 $k\le w(p)\le k+1$。记 $\mu_k=\sum_{p<2^{k+1}}w(p)/(p-1)$，$\mu_0=0$。对每个整数 $k\ge1$，
+
+$$
+k-1<\mu_k<\Bigl(1+\frac1q\Bigr)k+\frac{117}{28}.
+$$
+
+$k\ge2$ 时，下界已在两侧的二进估计里证明，上界是 $\beta_k$ 的上界加第 4 条的 $\frac74$；$k=1$ 时 $\mu_1=1+w(3)/2$，而 $1<w(3)\le2$。记 $Y_1=\sum_{p<2^K}y_p$。按块求和得 $\sum_{k=1}^{K-1}f(k+1)(\mu_k-\mu_{k-1})\le Y_1\le\sum_{k=1}^{K-1}f(k)(\mu_k-\mu_{k-1})$，再对 $k$ 分部求和，并把 $\mu_k$ 换成它的下界或上界：
+
+$$
+U'\le Y_1\le\Bigl(1+\frac1q\Bigr)U+\frac{117}{28}(1-\xi),\qquad U=\sum_{k=1}^{K-1}f(k),\quad U'=\sum_{k=3}^{K}f(k).
+$$
+
+*平方和。* $1-\xi^{w(p)}\le1-\xi^{c(p)+1}\le(c(p)+1)(1-\xi)$。记 $Y_2=\sum_{p<2^K}y_p^2$，则
+
+$$
+Y_2\le(1-\xi)^2\sum_{d=2}^{2^K-1}\frac{(c(d)+1)^2}{(d-1)^2}<12\,(1-\xi)^2 .
+$$
+
+右端的和里，$d<2^{10}$ 的部分精确求和，小于 $10.95$。$i\ge10$ 时由 $1/(d-1)^2<1/(d-2)-1/(d-1)$，块 $[2^i,2^{i+1})$ 上 $1/(d-1)^2$ 之和小于 $\frac1{2^i-2}-\frac1{2^{i+1}-2}\le2^{-i}$，这个块的部分至多 $(i+1)^2/2^i$。而 $(i+1)^2/2^i=t_i-t_{i+1}$，$t_i=(i^2+4i+6)/2^{i-1}$，所以这些块合计小于 $t_{10}=\frac{146}{512}$。
+
+*截断的指数和。* 对整数 $M\ge0$ 与有理数 $s\ge0$ 记 $E_M(s)=\sum_{m=0}^{M}s^m/m!$，并记 $H_n=\sum_{k=1}^{n}1/k$，$\ell_n=\sum_{k=1}^{n}\xi^k/k$。下面三条都是有限事实。（i）逐项比较两边的展开式，$a,b\ge0$ 时 $E_M(a)\,E_{M'}(b)\le E_{M+M'}(a+b)$，$E_M(a+b)\le E_M(a)\,E_M(b)$；$0\le u<1$ 时 $E_M(u)\le1/(1-u)$。（ii）把 $E_M(\ell_n)$ 按 $\xi$ 的幂展开，$\xi^m$ 的系数等于 $m$ 个元素的全部置换中，圈数不超过 $M$ 且圈长都不超过 $n$ 的置换所占的比例：圈长依次为 $k_1,\dots,k_r$ 的有序圈组有 $m!/(k_1\cdots k_r)$ 组，每个恰有 $r$ 个圈的置换对应其中 $r!$ 组。所以每个系数都在 $0$ 与 $1$ 之间，$m\le\min(M,n)$ 时等于 $1$，从而
+
+$$
+\frac{1-\xi^{\min(M,n)+1}}{1-\xi}\le E_M(\ell_n)\le\frac1{1-\xi}.
+$$
+
+（iii）由（i），$E_M(H_{n+1})\le\frac{n+1}n\,E_M(H_n)$，$E_{M+1}(H_{n+1})\ge\frac{n+2}{n+1}\,E_M(H_n)$。设有理数 $\Gamma^-<\Gamma^+$ 满足：对每个 $M$ 有 $E_M(H_q)\le\Gamma^+q$，并且对某个 $M$ 有 $E_M(H_q)\ge\Gamma^-(q+1)$。$n\ge q$ 时，第一式说明 $E_M(H_n)/n$ 随 $n$ 不增，第二式给出 $E_{M+n-q}(H_n)/(n+1)\ge E_M(H_q)/(q+1)$；$n<q$ 时反过来，$E_M(H_n)/(n+1)\le E_{M+q-n}(H_q)/(q+1)$，$E_M(H_n)/n\ge E_M(H_q)/q$。所以对每个 $n\ge1$：每个 $M$ 都满足 $E_M(H_n)\le\Gamma^+(n+1)$，并且存在 $M$ 满足 $E_M(H_n)\ge\Gamma^-n$。
+
+*乘积与和。* 把 $\prod_{p<2^K}(1+y_p)$ 展开，记 $\Pi_m$ 为 $m$ 个不同素数上 $y_p$ 的乘积之和。$Y_1^m$ 是全部有序 $m$ 元组上的和：分量两两不同的元组合计 $m!\,\Pi_m$，某两个位置相同的元组合计至多 $\binom m2Y_2Y_1^{m-2}$。所以 $\frac{Y_1^m}{m!}-\frac{Y_2}2\cdot\frac{Y_1^{m-2}}{(m-2)!}\le\Pi_m\le\frac{Y_1^m}{m!}$，$m<2$ 时没有被减去的一项。对 $m$ 求和，对每个整数 $M\ge0$，
+
+$$
+\Bigl(1-\frac{Y_2}2\Bigr)E_M(Y_1)\le\prod_{p<2^K}(1+y_p)\le E_{\pi_K}(Y_1).
+$$
+
+*参数。* 取有理数 $0<\vartheta<qK$ 与 $y=1-\frac{\vartheta}{qK}$。对 $0\le u<1$ 有 $1-qu\le(1-u)^q\le(1+u)^{-q}\le(1+qu)^{-1}$，所以
+
+$$
+\frac{\vartheta}{K+\vartheta}\le1-\xi\le\frac{\vartheta}K .
+$$
+
+于是 $U\le(K-1)(1-\xi)<\vartheta$，$\xi^K\le\bigl(\frac K{K+\vartheta}\bigr)^K$，$\omega\le\frac1{\vartheta}\bigl(\frac K{K+\vartheta}\bigr)^{K-1}$。
+
+*上侧。* 设 $n\ge K$。$U+\ell_n=H_{K-1}+\sum_{k=K}^{n}\xi^k/k\le H_{K-1}+\omega$。设 $\omega<1$，由（i）（ii）（iii），
+
+$$
+E_{\pi_K}(U)\,\frac{1-\xi^{n+1}}{1-\xi}\le E_{\pi_K}(U)\,E_n(\ell_n)\le E_{\pi_K+n}(H_{K-1}+\omega)\le\frac{\Gamma^+K}{1-\omega}.
+$$
+
+$n$ 可以任意大，所以 $E_{\pi_K}(U)\le\Gamma^+K(1-\xi)/(1-\omega)$。再由“素数和”一步与（i），$E_{\pi_K}(Y_1)\le E_{\pi_K}(U)\,E_{\pi_K}\bigl(\frac Uq+\frac{117}{28}(1-\xi)\bigr)\le E_{\pi_K}(U)/\bigl(1-\frac{\vartheta}q-\frac{117}{28}\cdot\frac{\vartheta}K\bigr)$。与 $Z$ 的上侧相乘，并用 $K(1-\xi)\le\vartheta$：
+
+$$
+P_K\le\frac{\Gamma^+\bigl(h_jK+g_j\vartheta\bigr)}{(1-\omega)\bigl(1-\frac{\vartheta}q-\frac{117}{28}\cdot\frac{\vartheta}K\bigr)},
+$$
+
+只要分母的两个因子都为正。
+
+*下侧。* $U'=H_K-\ell_K-f(1)-f(2)$，而 $f(1)+f(2)\le2(1-\xi)\le2\vartheta/K$。由（i）（ii），对每个 $M$ 有 $E_M(H_K)\le E_M(U')\,E_M(\ell_K)\,E_M\bigl(f(1)+f(2)\bigr)\le E_M(U')/\bigl((1-\xi)(1-2\vartheta/K)\bigr)$；由（iii）取 $M$ 使 $E_M(H_K)\ge\Gamma^-K$。又 $\frac{1-\xi}{1-\xi_1}=\frac{1+y+\dots+y^{q-1}}{1+y+\dots+y^{q}}\ge\frac q{q+1}$，$\xi_1=\xi y\ge\bigl(1-\frac{\vartheta}K\bigr)\bigl(1-\frac{\vartheta}{qK}\bigr)$，所以 $(1-\xi)\frac{\xi_1}{1-\xi_1}\ge\frac q{q+1}-\frac{\vartheta}K$。把 $Z$ 的下侧、“乘积与和”的下侧、$Y_1\ge U'$ 与 $Y_2\le12\vartheta^2/K^2$ 合起来：
+
+$$
+P_K\ge\lambda_j\,\Gamma^-K\Bigl(\frac q{q+1}-\frac{\vartheta}K\Bigr)(1-\bar\omega)\Bigl(1-\frac{6\vartheta^2}{K^2}\Bigr)\Bigl(1-\frac{2\vartheta}K\Bigr),
+$$
+
+只要四个括号都为正。
+
+*对 $K$ 一致。* 由算术—几何平均不等式，$(1+\vartheta/K)^K$ 与 $(1+\vartheta/K)^{K-1}$ 都随 $K$ 不减。取整数 $K_0\ge3$，则 $K\ge K_0$ 时 $\xi^K\le\nu_0$，$\omega\le\omega_0$，$\bar\omega\le\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}K$，其中
+
+$$
+\nu_0=\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0},\qquad\omega_0=\frac1{\vartheta}\Bigl(\frac{K_0}{K_0+\vartheta}\Bigr)^{K_0-1},\qquad\bar\omega_0=\Bigl(1+\frac1q\Bigr)\omega_0+\frac{\nu_0}q .
+$$
+
+上侧的第二个分母等于 $(1-\vartheta/q)(1-\chi_1/K)$，$\chi_1=\frac{117}{28}\vartheta/(1-\vartheta/q)$，而 $1/(1-\chi_1/K)\le1+\chi_2/K$，$\chi_2=\chi_1K_0/(K_0-\chi_1)$。下侧用：$0\le r_i\le1$ 时 $(1-r_1)(1-r_2)(1-r_3)\ge1-r_1-r_2-r_3$。设 $\vartheta<q$，$\omega_0<1$，$\chi_1<K_0$，且下侧的四个括号在 $K=K_0$ 处把 $\bar\omega$ 换成 $\bar\omega_0+\frac{145}{28}\cdot\frac{\nu_0}{K_0}$ 后都为正。那么对每个整数 $K\ge K_0$，
+
+$$
+a^-K-b^-\le P_K\le a^+K+b^+ ,
+$$
+
+$$
+a^+=\frac{\Gamma^+h_j}{(1-\omega_0)(1-\vartheta/q)},\qquad b^+=\frac{\Gamma^+\bigl(g_j\vartheta+h_j\chi_2+g_j\vartheta\chi_2/K_0\bigr)}{(1-\omega_0)(1-\vartheta/q)},
+$$
+
+$$
+a^-=\lambda_j\Gamma^-\frac q{q+1}(1-\bar\omega_0),\qquad b^-=\lambda_j\Gamma^-\Bigl[\vartheta(1-\bar\omega_0)+\frac q{q+1}\cdot\frac{145}{28}\nu_0+\frac q{q+1}(1-\bar\omega_0)\Bigl(\frac{6\vartheta^2}{K_0}+2\vartheta\Bigr)\Bigr].
+$$
+
+*取数。* 取 $j=20$，$\vartheta=\frac{17}2$，$K_0=512$。`CERT` 复算程序的第六部分把每次除法向不利的一侧舍入到 $2^{-256}$，得到可用的 $\Gamma^->1.781071$ 与 $\Gamma^+<1.781074$，以及
+
+$$
+a^->1.23451,\qquad b^-<32.6,\qquad a^+<1.23459,\qquad b^+<56.6 .
+$$
+
+所以 $K\ge512$ 时开头的两条直线成立。
+
+*回到 $L$。* 上侧：$S$ 里的素数都小于 $2^{L+1}$，所以 $\sigma_1(n)/n<P_{L+1}\cdot L/(L-1)$。记 $a=\frac{6173}{5000}$。$L\ge511$ 时
+
+$$
+\frac{\sigma_1(n)}n<\bigl(a(L+1)+57\bigr)\frac L{L-1}=aL+2a+57+\frac{2a+57}{L-1}<aL+60 .
+$$
+
+$L\le510$ 时 $\frac54L+11\le aL+60$。下侧：设 $K\ge6$，取 $n_K=\prod_{p<2^K}p^{a_p}$，$p^{a_p}<2^{2K}\le p^{a_p+1}$。小于 $2^K$ 的素数除 $2$ 以外都是奇数，所以 $\pi_K\le2^{K-1}$，
+
+$$
+\frac{\sigma_1(n_K)}{n_K}=\prod_{p<2^K}\frac p{p-1}\Bigl(1-\frac1{p^{a_p+1}}\Bigr)\ge P_K\bigl(1-\pi_K2^{-2K}\bigr)\ge P_K\bigl(1-2^{-K-1}\bigr).
+$$
+
+“大小”一步给出 $n_K<2^{2Ks_K}$ 与 $2Ks_K\le2K\cdot\frac{2^{K+1}}{K-3}\le2^{K+3}$，所以 $c(c(n_K))\le K+2$。设 $L\ge514$，取 $K=L-2$。同“换成 $L$”一步，必要时乘上 $2$ 的幂，得到 $c(c(n))=L$ 的 $n$，并且
+
+$$
+\frac{\sigma_1(n)}n\ge P_{L-2}\bigl(1-2^{-L+1}\bigr)>\frac{2469}{2000}(L-2)-33-\frac{2L}{2^{L-1}}>\frac{2469}{2000}L-36 .
+$$
+
+$L\le513$ 时 $\frac65L-18\ge\frac{2469}{2000}L-36$。
+
+`CERT` 复算程序的第六部分核对：（i）（ii）（iii）里的不等式与系数在小的精确情形上成立；平方和小于 $12$；$q=2,4$ 且 $k\le9$ 时 $\mu_k$ 的两个界；$q=2,4$、$K=3,5,8$、$\vartheta=1,\frac52$ 时，在真实素数上从“拆开乘积”到“下侧”的每个不等式，其中“上侧”与“下侧”末尾的界只在其条件成立的参数上核对；上面的四个数；七个 $K\ge512$ 上，“上侧”与“下侧”两步末尾的界落在闭式给出的两条直线之间；把 $\vartheta$ 与 $K_0$ 换成 $2$ 与 $16$ 时，闭式给出的两条直线约为 $1.1291K-9.44$ 与 $1.3499K+28.32$，$16\le K\le22$ 时用 $2^{22}$ 以下的真实素数算出的 $P_K$ 落在它们之间，例如 $P_{22}\approx27.161$；“回到 $L$”里的各个不等式，以及 $6\le K\le9$ 时的 $n_K$。
+
+**手工推导（`ARGUED`）加精确复算（`CERT`）。** 这些步骤对每组参数都成立，所以两条直线的斜率可以任意接近。对每个整数 $j\ge8$ 取 $q=K_0=2^j$ 与 $\vartheta=j$。$E_M(H_q)$ 随 $M$ 不减，$M>2H_q$ 以后每一项至多是前一项的一半，所以可以取 $\Gamma^\pm$ 满足 $\Gamma^+/\Gamma^-\le\bigl(1+\frac1q\bigr)\bigl(1+\frac1{100(q+1)}\bigr)$。记这时的四个数为 $a_j^\pm$、$b_j^\pm$。那么
+
+$$
+a_j^-K-8j<P_K<a_j^+K+8j\quad(K\ge2^j),\qquad a_j^+-a_j^-<\frac{2j+6}{2^j}.
+$$
+
+推导是逐个估计闭式里的因子。$h_j>\frac12$，所以 $h_j/\lambda_j\le1/(1-\frac1q)$。$j\ge8$ 时 $j/q\le\frac1{32}$，$j^2/q\le\frac14$。取 $s=\lceil q/j\rceil$，由 $(1+\frac1s)^s\ge2$ 得 $(1+\frac jq)^q\ge(1+\frac1s)^{j(s-1)}\ge2^j(1+\frac jq)^{-j}\ge\frac34\,2^j$，所以 $\nu_0\le\frac4{3q}$，$\omega_0\le\frac{11}{8jq}$，$\bar\omega_0\le\frac1{5q}$。于是
+
+$$
+\frac{a_j^+}{a_j^-}=\frac{\Gamma^+}{\Gamma^-}\cdot\frac{h_j}{\lambda_j}\cdot\frac{1+1/q}{(1-\omega_0)(1-j/q)(1-\bar\omega_0)}\le1+\frac{1.04\,j+3.6}{q}.
+$$
+
+$K\ge16$ 时上面已证 $P_K<\frac54K+8$，所以 $a_j^-\le\frac54$，$a_j^+-a_j^-\le\frac54\cdot\frac{1.04j+3.6}q$。加法常数同样逐项估计：$E_M(H_n)/n$ 随 $n$ 不增，在 $n=256$ 处算出 $\Gamma^+<1.79$；$h_j\le h_8<0.6942$；$g_j<g_8+\frac1{64}+\frac1{256}<0.59$；$\chi_2<5j$。由此 $b_j^+<7.7j$，$b_j^-<4j$。复算程序对 $8\le j\le16$ 直接算出这四个数并核对两条结论，例如 $a_{16}^->1.2345$，$a_{16}^+<1.2349$。
+
+所以对 $K,K'\ge2^j$ 有 $\lvert P_K/K-P_{K'}/K'\rvert<(18j+6)/2^j$：有理数列 $P_K/K$ 的收敛带着显式的有理误差，不用实数。“回到 $L$”一步对每个 $j$ 同样适用：$L\ge2^j+2$ 时，$c(c(n))=L$ 的每个 $n$ 满足 $\sigma_1(n)/n<\bigl(a_j^+(L+1)+8j\bigr)\frac L{L-1}$，其中又有 $n$ 满足 $\sigma_1(n)/n>a_j^-(L-2)-8j-1$。因此对全部 $n\ge16$ 成立的界 $\sigma_1(n)/n\le aL+b$ 里，可行的乘法常数 $a$ 都不小于 $a_j^-$，而 $a=a_j^+$ 可行，对每个 $j\ge8$ 都如此。经典分析把可行常数的下确界认作 $e^\gamma\log2$（Mertens 第三定理，文献结果，未在本书形式化）。这一族界的加法常数随 $j$ 增长；斜率固定时加法常数能压到多小，上面的有理证明没有处理。
 
 ## C.13.5 素数阶乘尺 {#ou-primorial-ruler}
 
