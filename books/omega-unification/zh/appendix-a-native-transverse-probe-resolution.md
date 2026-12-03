@@ -63,6 +63,14 @@ $$
 
 完整对角盒距恰在 $Z\le(M+\kappa S_+)/\sqrt2$ 时等于平面值。若轴向约束不满足，紧致性给出严格较大的完整盒距。取 $\alpha=3\pi/8$、$t=\arctan(7/20)$，平面值、测地线值及平衡见证的轴向值分别落在 $(0.6081,0.6082)$、$(0.6104,0.6105)$、$(0.6376,0.6377)$。代入 $\sin t=7/\sqrt{449}$ 与 $\cos t=20/\sqrt{449}$ 并区间包住各根式即可核对。当方位角最优平面值至少为一，含 $i$ 轴的完整标架最优值等于它，因为上面每对固定第一轴向旋子的见证，其轴向坐标绝对值均至多为一。这覆盖所有单点端 $t=\alpha$，此时 $M\ge1$。
 
+### 用四条材料线从两条等时路线读回零点高度 {#ou-native-material-lines-height}
+
+把一副四面体标线沿圆三维球面的直接弧与正交两折各搬运一次。两路等时，取相同的物理初始装架，终端只报所选体对角线的无序集合。几何协议给出相对输运角 $\Phi=2\arctan(n^{-2})$，其中 $n=2\gamma$，$\gamma$ 是用于制备的实际零点纵标。不同体对角线的射影夹角为 $\alpha=\arccos(1/3)$。若 $\Phi<\alpha/2$，原线到自身转像的角不超过 $\Phi$，换线则至少有一对相距 $\alpha-\Phi$，所以端点记录可唯一匹配。一条标线可以恰落在旋转轴上。两条线就能在每种共同装架上辨别这两路，三条则达到四条线相同的最坏角差保证。[逐线角差、最优装架与实际精度](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366839919)
+
+对匹配后的四个偏转角 $\delta_i$，记 $s=(3\sum_i\sin^2(\delta_i/2)/8)^{1/2}$。取单位旋转轴 $m$ 与单位标线 $v_i$。每一项的半角平方为 $\sin^2(\Phi/2)(1-(m\cdot v_i)^2)$。四条体对角线满足 $\sum_i v_iv_i^\top=4I/3$；原生旋转平均的轴向二阶矩也由[冻结的四面体标定定理](lean:D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law)给出。于是 $s=(1+16\gamma^4)^{-1/2}$，可精确读回 $\gamma=(s^{-2}-1)^{1/4}/2$。这一步同时消去了装架和线名。若只保留三条线各自的偏转大小，不同连续高度却可在两种装架下给出完全相同的三个值。[三线反例与四线反演](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366919610)
+
+这里线性误差放大的量可以计算。每条线在每个终端若有角误差 $\epsilon$，且 $2\Phi+4\epsilon<\alpha$，则 $s$ 的误差至多 $\sqrt{3/2}\,\epsilon$。高窗 $[T,2T]$ 中的高度误差为 $O(T^3\epsilon)$，其中假定 $\epsilon=o(T^{-2})$。因此 $\epsilon=o(1/(T^3\log T))$ 足以让按实际零点样本恢复的相位保留固定频率的 Landau 素数项。第 6709、6710 个正零点的前向输运经打乱线名后再反演，给出的高度区间在每端 $10^{-16}$ 弧度的角误差下仍分开。[有限高度的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7366919610)
+
 ### 两条同钟路径的 Cayley 半径校准 {#ou-fiber-native-cayley-angle-calibration}
 
 同钟 S 弧与外半圆的比较中，所选霍普夫联络给出的端点相对相位是 $e^{-\mathrm{i}\pi R^2/(1+R^2)}$。对 Cayley 校准 $R=|(\rho-1)/\rho|$，经典 RH 输入给出 $R=1$，横向报告因而看到半转。若校准半径可取遍整个区间 $|\log R|\le\eta$，则球心可沿旋转轴移动，带符号角移取遍 $[-\varepsilon,\varepsilon]$，其中 $\varepsilon=\pi\tanh\eta$。报告转角是旋量相位的两倍，且 $(R^2-1)/(1+R^2)=\tanh(\log R)$，因此互反半径给出等幅反向角移。[同钟路径及端点相位](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
