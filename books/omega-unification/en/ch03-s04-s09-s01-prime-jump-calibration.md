@@ -188,7 +188,7 @@ $$
  <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
 $$
 
-Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<161$. Finiteness of the integral also gives absolute convergence. At half the height the same estimate applies with a $2^{21}$-fold increase in the inverse-power factor. Keeping the $2.113\times10^{-30}$ error budget for the signed tail at $T/2$ would require a further estimate, such as a bound on oscillatory cancellation. [Multiplicity-weighted count](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [Count bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
+Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<161$. Finiteness of the integral also gives absolute convergence. At half the height the same estimate applies with a $2^{21}$-fold increase in the inverse-power factor. To lower the cutoff to $T/32$, estimate the signed tail directly as below. [Multiplicity-weighted count](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [Count bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
 
 <a id="jump-signed-prime-power-zero-replay"></a>
 
@@ -276,6 +276,28 @@ assert endpoints == (-9070745513978753948782663367803,
 print(prime_lo, prime_hi)
 print(*endpoints)
 ```
+
+<a id="jump-signed-prime-power-grouped-tail"></a>
+
+**Lowering the closed cutoff to one thirty-second of its original height.** Set $U=T/32=250(X+1)$ and keep the same test $g$. Write $S_U=\sum_{|\gamma|\le U}m_\gamma H(\gamma)$ and $R_U=\sum_{|\gamma|>U}m_\gamma H(\gamma)=S_\infty-S_U$. Both signs count with analytic multiplicity. Any zeros at $\pm U$ belong to $S_U$.
+
+$$
+\begin{aligned}
+R_U&\in (2.731879038729397618745629725382,\,
+          2.731879038729397618745629725389)\times10^{-30},\\
+S_U&\in (-9.070752,\,-9.070751)\times10^{-25}.
+\end{aligned}
+$$
+
+`CERT` The signed tail is positive and its interval has width $7\times10^{-60}$. Subtracting that tail from the full-spectrum sum leaves a negative closed-window sum. The rational replay checks the outward rounding of both intervals from the fixed test data. [Rational replay and fixed inputs](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
+
+`ARGUED` Lower powers have more room between integer logarithms. Their bumps can spread farther while still sampling only the original integer logarithm. This concentrates the averaging in a narrower range of heights, reducing the number of zeros that can cross the boundary when the window shifts. Applying Weil's formula to each group keeps the von Mangoldt weights of all $120$ terms, with a nearly common factor. The closed-window count controls crossings at $\pm U$, and kernel decay controls distant shifts. The error also includes the pole and archimedean integrals. [Bandwidth and closed-endpoint derivation](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-proof)
+
+`MODEL` Suppose a calibrated reading for each fixed ordinate in the closed window approximates $H(\gamma)$ with absolute error at most $e_\gamma$. Weight those readings by $m_\gamma$ and add the midpoint of the tail interval. The full-spectrum estimate has absolute error at most $\sum_{|\gamma|\le U}m_\gamma e_\gamma+3.5\times10^{-60}$. An experiment with shared or independently redrawn heights needs a calibration from the recorded phases or endpoints to these readings, with multiplicities and the closed-window index set. [Paired-zero clock preparation](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+A two-gate example shows why the observable matters. Start with the pure unit quaternion $k$. Successive conjugations by $(1,1)$ or $(i,j)$ both end at $k$. The crossed pairs $(1,j)$ and $(i,1)$ both end at $-k$. If the two gates share a fair choice bit, the endpoint is always $k$. If each gate draws its own fair bit, the mean directed endpoint is zero. All four endpoints lie on one $\mathrm{RayEquiv}$ line. The Gaussian height protocol with weights $e^{-\gamma^2/512}$ uses the angle scale $\log 2$ and targets a directed mean matrix difference under its prescribed synchronous conjugation gates. Applying the closed-window error bound to that preparation requires a proof that its readout realizes the signed weighted sum above. [Gaussian height experiment with synchronous gates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+
+`OPEN` At the same $U$, can bounds for $|\widehat\phi(ht)|$ near $t=\pm U$ reduce the translation error and bring the width of the signed-tail interval below $10^{-62}$? Keep the window closed at both endpoints.
 
 ### Does averaging the corner reading before the spectral measurement change the required zero height? {#jump-native-shutter-prime-bandwidth}
 
