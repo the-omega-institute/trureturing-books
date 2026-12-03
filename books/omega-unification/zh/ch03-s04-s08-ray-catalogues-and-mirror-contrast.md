@@ -958,6 +958,16 @@ $$
 
 可取等高度的上密度至多是这项乘积。固定模数 $12$ 的等差数列 Mertens 公式给出 $\sum_{p\le y,\ p\equiv11\bmod12}1/p=\tfrac14\log\log y+O(1)$，见 [Languasco 与 Zaccagnini 的公式](https://arxiv.org/abs/0906.2132)。因此令 $P$ 逐渐包含该剩余类的全部素数时，乘积趋于零。此处先对固定有限 $P$ 令 $X\to\infty$。前述 Pell 序列给出的每个高度仍精确取等，密度描述的是按高度等权取样的结果。
 
+<a id="mirror-arc-fixed-quadratic-speed-precision-density"></a>
+
+**若允许常数倍的误差，会有正比例的分母达到二次精度吗？** `ARGUED` 固定实数 $B>0$。在所有正奇数高度 $H$ 中，存在最小分母为 $H$ 的有理单位旋子且 $|F|\le B/H^2$ 的高度，仍具有相对自然密度零。这个结论把[精确取等的零密度](#mirror-arc-zero-density-sharp-rational-heights)扩展到每个固定精度常数。
+
+只需考察有限多个非零整数 $N=H^2F$，满足 $|N|\le B$ 且 $N\equiv3$ 或 $11\pmod{12}$。它们均非有理平方，因为两种余数都等于 $3\bmod4$。固定一个这样的 $N$。我们需要一条既满足 $p\equiv2\pmod3$ 又使 $-3N$ 成为非零平方剩余的素数等差数列，从中略去有限多个整除 $6N$ 的素数。
+
+若 $-3N$ 是整数平方，任取 $p\equiv5\pmod6$ 即可。其余情形取 $\mathbb Q(\sqrt{-3N})$ 的二次特征 $\chi$ 与 $\mathbb Q(\sqrt{-3})$ 的二次特征 $\psi$。在两基本判别式绝对值的最小公倍数的单位群上，它们都是非平凡特征，而且不同，因为两个平方类之比 $N$ 不是有理平方。因此 $\ker\chi$ 中存在 $\psi=-1$ 的单位剩余类，否则两个指数二的核必相等，特征也相等。在选定的素数类上，$\psi(p)=-1$ 给出 $p\equiv2\bmod3$，而 $\chi(p)=1$ 给出所需的平方剩余。
+
+对其中每个素数，$3H^2+N\equiv0\bmod p$ 有两个单根，因为 $(3H)^2\equiv-3N\bmod p$。若 $p$ 恰整除 $3H^2+N$ 一次，恒等式 $s^2+3a^2=(3H^2+N)/2$ 即不可能成立。沿这条固定等差数列的素数倒数之和发散，前文的有限中国剩余筛于是给出固定 $N$ 的上密度零。最后对允许的有限个 $N$ 取并集。Pell 初态仍给出无穷多个 $H$ 上的精确 $1/H^2$ 读数，而对高度等权取样时，任何固定 $B$ 的成功比例都趋于零。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

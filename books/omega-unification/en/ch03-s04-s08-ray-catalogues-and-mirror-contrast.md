@@ -958,6 +958,16 @@ $$
 
 This bounds the upper density of sharp heights. The fixed-modulus Mertens formula for modulus twelve gives $\sum_{p\le y,\ p\equiv11\bmod12}1/p=\tfrac14\log\log y+O(1)$, as in [Languasco and Zaccagnini](https://arxiv.org/abs/0906.2132). The product therefore tends to zero as $P$ exhausts the primes in this class. Here $X$ first tends to infinity for fixed finite $P$. Each height in the explicit Pell sequence still attains the floor exactly. The density describes uniform sampling over heights.
 
+<a id="mirror-arc-fixed-quadratic-speed-precision-density"></a>
+
+**Does allowing a constant factor in the error give a positive proportion of heights with quadratic precision?** `ARGUED` Fix a real $B>0$. Among the positive odd heights $H$, the set admitting a rational unit spinor of least denominator $H$ with $|F|\le B/H^2$ still has relative natural density zero. This extends the [zero density of exact attainment](#mirror-arc-zero-density-sharp-rational-heights) to every fixed precision constant.
+
+There are only finitely many possible nonzero integers $N=H^2F$ with $|N|\le B$ and $N\equiv3$ or $11\pmod{12}$. None is a rational square, since both classes are $3\bmod4$. Fix one such $N$. We seek a reduced prime progression in which $p\equiv2\pmod3$ and $-3N$ is a nonzero quadratic residue, dropping finitely many primes dividing $6N$.
+
+If $-3N$ is an integer square, take $p\equiv5\pmod6$. Otherwise take the quadratic character $\chi$ of $\mathbb Q(\sqrt{-3N})$ and the character $\psi$ of $\mathbb Q(\sqrt{-3})$. Both are nontrivial on the units modulo the least common multiple of the absolute fundamental discriminants. They are distinct because the ratio of the two square classes is $N$, a nonsquare. Some unit class in $\ker\chi$ therefore has $\psi=-1$, since otherwise the two index-two kernels, and hence the characters, would coincide. For the primes in that class, $\psi(p)=-1$ gives $p\equiv2\bmod3$ and $\chi(p)=1$ gives the required quadratic residue.
+
+For each such prime the congruence $3H^2+N\equiv0\bmod p$ has two simple roots, since $(3H)^2\equiv-3N\bmod p$. If $p$ divides $3H^2+N$ exactly once, the identity $s^2+3a^2=(3H^2+N)/2$ is impossible. The reciprocal prime sum in the chosen fixed progression diverges, so the preceding finite Chinese remainder sieve gives upper density zero for this $N$. Take the finite union over the allowed $N$. The Pell preparations still give the exact reading $1/H^2$ at infinitely many heights. Under uniform sampling over heights, the success proportion tends to zero for every fixed $B$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
