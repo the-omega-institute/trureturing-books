@@ -336,3 +336,21 @@ python3 books/omega-unification/replay/waist-three-six-fixed-inner-elimination.p
 python3 books/omega-unification/replay/waist-three-six-outer-monodromy.py
 python3 books/omega-unification/replay/waist-three-six-sign-symmetry.py
 ~~~
+
+#### 公共复位保证正钟并固定 Spin 符号 {#ou-waist-three-six-clock-spin}
+
+固定长弧先行目标 $4$ 和 $6$ 的三段复位同为 $\rho=80196518556/105440311925$。精确界 $\rho>1/8$ 和 $\rho>\cos(3/10)^6$ 给出 $L_3<\pi$，以及同复位急角六段路径的 $L_6<9/5<\pi$。这是因为 $k$ 条总角长为 $L_k$ 的急角边满足凹性界 $\prod\cos(\theta_j)\le\cos(L_k/k)^k$。目标的长度余弦为 $296616696/626874625$，从而 $L_3<27/25$。在公共复位约束下，两角都在 $(0,\pi)$ 内，且腰面半径相同，因此长相位相等蕴含实际长度相等。
+
+设 $K$ 为反射后的固定起点读钟方向。纬度函数 $b(X)=\arcsin(K\cdot X)=\pi/2-d(K,X)$ 在球面距离下是 $1$-Lipschitz 的。总角长为 $L$ 的路径从 $A$ 到 $D$，走过角长 $t$ 时三角不等式给出
+
+$$
+b(X)\ge\max(b(A)-t,b(D)-(L-t))\ge \frac{b(A)+b(D)-L}{2}.
+$$
+
+由端点内积得 $b(D)>81/100$，目标 $4$ 和 $6$ 的 $b(A)$ 分别大于 $113/100$ 和 $33/25$。代入 $L_6<9/5$，两条路径沿途分别有 $K\cdot X>1/16$ 和 $K\cdot X>4/25$。在等长条件下分别加强到 $K\cdot X>2/5$ 和 $K\cdot X>1/2$，顶点之间也成立。回放用有理 Taylor 界验证数值不等式。
+
+角长为 $\theta$ 的最短弧升 lift 在单位四元数上的圆度量距离为 $d(+1,Q)=\theta/2$。双不变性给出两条路径的乘积距 $+1$ 分别至多 $L_3/2,L_6/2$，都小于 $\pi/2$。普通输运相等时两个 lift 至多相差中心符号，而对跖点距离为 $\pi$，所以两者带符号相等。因此在这两个目标上，急角六段路径的复位和普通输运相等已保证正钟与带符号 Spin。
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-clock-spin.py
+~~~

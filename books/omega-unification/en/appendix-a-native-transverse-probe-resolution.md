@@ -20,6 +20,14 @@ Using the indices $5,12,19,30,32,42,49,63$ in this order gives $7,27,73,111,161,
 
 With Python 3.10 or later, run the following command from the repository root. Use `python3 books/omega-unification/replay/native-fixed-suffix-traces.py` to reconstruct the 288 integer trace rows. The program splits the six settings in addition to index zero into two triples and checks all 39,711 first triples for a partner that distinguishes every operator.
 
+<a id="measurement-arc-seven-observer-selected-native-suffixes"></a>
+
+**How many trials can an observer save in the worst case by choosing the next gate after reading the previous result?** `MODEL` Use the [native suffix-trace table](#measurement-arc-eight-suffixes-distinguish-native-operators). The unknown operator is fixed across repeated preparations and belongs to the same set of 288. Prepare anew on each trial, append one chosen suffix and read one exact integer. The observer may choose the next setting from the readings already obtained. Costs count complete trace settings, each with its required basis preparations.
+
+`ARGUED` Seven settings suffice. Start at index zero. Subsequently, for each suffix partition the remaining candidates by their predicted readings and sort the nonempty group sizes in descending order. Consider suffixes with at least two groups. Select the lexicographically smallest size list, breaking ties by the smallest suffix index. Keep the group matching the actual reading and repeat until one candidate remains. Direct application to the integer table yields $2,0,30,64,116,60,16$ leaves at depths $1,2,3,4,5,6,7$ respectively, covering all 288 operators. Under a uniform prior this strategy uses $1400/288=175/36$ trials on average.
+
+For the lower bound let $F(S,d)$ record whether the set $S$ can be distinguished within $d$ additional trials. A singleton gives true. At $d=0$ a set of size at least two gives false. Otherwise test each column for a split into at least two nonempty groups for which every group has $F(\cdot,d-1)$ true. Each column has at most seven integer outcomes, so $|S|>7^d$ gives false immediately. Memoizing by the candidate bit set and remaining depth reproduces the check. Sign-flip symmetry permits first index zero. The first readings $-4,-2,-1,0,1,2,4$ have group sizes $1,16,64,126,64,16,1$. With five further trials their feasibility values are respectively true, true, true, false, true, true, true. The zero-reading branch rules out total depth six. Seven is therefore the adaptive worst-case optimum, saving one setting relative to fixing all suffixes in advance.
+
 <a id="measurement-arc-native-suffix-trace-error-distance"></a>
 
 **How many wrong or missing readings can the observer tolerate and still recover the transport?** `ARGUED` In the [fixed-suffix experiment](#measurement-arc-eight-suffixes-distinguish-native-operators), prepare the same unknown operator independently and read all 64 suffixes. Treat its 288 possible integer rows as codewords. The Hamming distance between two rows counts settings with distinct readings. Generate the rows by the preceding formula and, for each unordered pair $(a,b)$, sum $\sum_{j=0}^{63}\mathbf1_{a_j\ne b_j}$. Among $41\,328$ pairs the minimum distance is $20$, attained by $1\,152$ pairs. An explicit nearest pair is $T(1,-t),T(i,-t)$, where $t=(1+i+j+k)/2$. The left factors differ on four left trigrams and the common right factor is nonzero on five right trigrams, giving $4\cdot5=20$ differing positions.
@@ -121,6 +129,33 @@ With rotation-angle budgets $r_1,r_2$ and $r_1+r_2+\varepsilon<\pi$, the union o
 When $\varepsilon=0$, the union coincides with the enlarged ball.
 
 On the geodesic branch, including the branch tie, both second axial endpoints are at offsets $\pm(r_2+\varepsilon)$ from the half-turn. They lie at distance $r_2$ from the corresponding shifted centers at offsets $\pm\varepsilon$. They therefore give the same upper bound for all frames, and the enlarged-ball optimal frame gives the matching lower bound. When $\varepsilon>0$ and the enlarged balanced branch is strictly smaller, its second minimizing lifts are nonaxial and lie on the enlarged sphere. A point of the true union on that sphere would force equality in the rotation-angle triangle inequality through an extremal shifted center. The minimizing rotation geodesic is unique at distance $r_2+\varepsilon<\pi$ and then stays axial. Thus the union excludes the enlarged balancing minimizers, and compactness makes its clean distance in that frame strictly larger.
+
+## Hopf preparation of the rational isochrones {#ou-octant-ordered-trace-experiment}
+
+::: {.theorem #thm-ou-octant-ordered-trace title="Bloch formula for the ordered three-projector trace" lean="D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch"}
+For any $u,v,w\in\mathbb R^3$, put $P_u=(I+u\cdot\sigma)/2$, where $\sigma$ denotes the three Pauli matrices. Then
+$$
+\operatorname{tr}(P_uP_vP_w)=\frac{1+u\cdot v+v\cdot w+w\cdot u+i\,u\cdot(v\times w)}{4}.
+$$
+:::
+
+::: proof
+Expand the three matrices in the ordered product and take its trace. The real part contains the three pairwise dot products, and the imaginary part contains their oriented scalar triple product, all with the common factor $1/4$. The full proof is checked by the Lean kernel.
+:::
+
+`ARGUED` If $u$ is a unit vector, the Pauli relations give $(u\cdot\sigma)^2=I$. Thus $P_u$ is Hermitian, $P_u^2=P_u$ and $\operatorname{tr}(P_u)=1$. Its eigenvalues belong to $\{0,1\}$ and sum to one, so it is a rank-one projector.
+
+`MODEL` Recombine the forward and reverse loop amplitudes coherently at $e_1$, with equal amplitude gains and matched dynamical phases. Let $a=c\operatorname{tr}(P_{e_1}P_wP_{e_2})$ and $b=c\operatorname{tr}(P_{e_1}P_{e_2}P_w)$, with the same nonzero complex gain $c$ in both arms. The balanced difference port records the power fraction $D=|a-b|^2/[2(|a|^2+|b|^2)]$. In the spin-half model with geometric phases $\pm\Omega/2$, this is $\sin^2(\Omega/2)=t^2/(1+t^2)$.
+
+`ARGUED` Write $w=(x,y,z)$. The ordered trace formula gives forward and reverse values $(1+x+y-iz)/4$ and $(1+x+y+iz)/4$. Cancelling the common factor $|c|^2$ gives $D=z^2/[(1+x+y)^2+z^2]$. Take $w_0=(4/5,0,3/5)$ and $w_1=(12/25,16/25,3/5)$. Both give $1-\det G=1-z^2=16/25$. Their phase slopes $t$ are $1/3$ and $15/53$, and their dark-port probabilities are $1/10$ and $225/3034$. This coherent preparation therefore gives two distinct transport readings at the same clock share.
+
+<a id="mirror-arc-octant-rational-hopf-preparation"></a>
+
+**Can a rational Hopf apparatus switch between the pivot directions of the two isochrones?** `MODEL` Represent the unit pivots $p=(2,2,1)/3$ and $w=(22,142,31)/147$ of the [first equal-time coincidence](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-first-rational-same-duration-pair) as pure quaternions. Allow a rational unit quaternion $g$ to act by conjugation $v\mapsto gv\bar g$ on the pivot preparation. Independent laboratory references specify the endpoints $e_1,e_2$.
+
+`ARGUED` The least possible spinor denominator is $7$. Take $g=(3i+6j+2k)/7$. Its conjugation is a half-turn about the unit axis $(3,6,2)/7$, parallel to $p+w$, and sends $p$ exactly to $w$. Conversely, the entries of the conjugation matrix of a rational unit spinor of denominator $d$ have denominators dividing $d^2$. Applied to $p$, it can produce only directions with denominator dividing $3d^2$. The least common denominator of $w$ is $147=3\cdot7^2$, forcing $7\mid d$.
+
+An apparatus initialized solely on the standard axis $i$ cannot prepare either pivot using rational unit spinors. For $g=a+bi+cj+dk$, the first coordinate $x$ of $g i\bar g$ satisfies $(1+x)/2=a^2+b^2$. The two pivots give $5/6$ and $169/294$, each of valuation $-1$ at three. A nonzero sum of two rational squares has even valuation there. After removing common factors of three from the two integer numerators, their squared sum is nonzero modulo three, and the common denominator is squared. Once $p$ is supplied, one denominator-seven half-turn suffices to switch the pivot. This acts on the intermediate preparation. A proper rotation of the entire setup fixing the ordered orthogonal endpoints would also fix their cross product and must be the identity. [Rational Hopf orbit criterion](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
 
 ## From octant clock shares to three-turn interval reconstruction
 
@@ -233,16 +268,6 @@ Every admissible route stays on the same axis throughout any one interval outsid
 `ARGUED` Use two sets of runs. Travel along the first axis in the specified bins and along the second axis elsewhere. First take sliding half-windows $W_k=\{k,\ldots,k+N-1\}$ for $0\le k\le N$. Passing from $W_i$ to $W_{i+1}$ measures $D_{i+N}-D_i$. For the second set use reference bin $r=N-1$. Take $Q_j=(W_0\setminus\{r\})\cup\{N+j\}$ for $0\le j<N-1$. Passing from $W_0$ to $Q_j$ measures $D_{N+j}-D_r$. Divide each angular difference by $\sqrt2s\Delta$. Together the two sets give $2N$ settings, each with at most three turns, the same spinor endpoint and the same total laboratory time.
 
 Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every second-half vertex is adjacent to $r$, including the last bin via the last sliding exchange. Every other first-half vertex is adjacent to its second-half partner. At most two edges from $r$ therefore recover each $D_i-D_r$, with absolute error at most $4\eta/(\sqrt2s\Delta)$ per bin. For this phase-difference instrument, $K$ settings give at most $K-1$ independent real contrasts. All bin differences have dimension $2N-1$, so at least $2N$ settings are needed on any open set where phases unwrap locally. Taking $N=32$ gives an explicit 64-bin design. The waveform inside each bin enters only through its average.
-
-## Native suffix experiments
-
-<a id="measurement-arc-seven-observer-selected-native-suffixes"></a>
-
-**How many trials can an observer save in the worst case by choosing the next gate after reading the previous result?** `MODEL` Use the [native suffix-trace table](#measurement-arc-eight-suffixes-distinguish-native-operators). The unknown operator is fixed across repeated preparations and belongs to the same set of 288. Prepare anew on each trial, append one chosen suffix and read one exact integer. The observer may choose the next setting from the readings already obtained. Costs count complete trace settings, each with its required basis preparations.
-
-`ARGUED` Seven settings suffice. Start at index zero. Subsequently, for each suffix partition the remaining candidates by their predicted readings and sort the nonempty group sizes in descending order. Consider suffixes with at least two groups. Select the lexicographically smallest size list, breaking ties by the smallest suffix index. Keep the group matching the actual reading and repeat until one candidate remains. Direct application to the integer table yields $2,0,30,64,116,60,16$ leaves at depths $1,2,3,4,5,6,7$ respectively, covering all 288 operators. Under a uniform prior this strategy uses $1400/288=175/36$ trials on average.
-
-For the lower bound let $F(S,d)$ record whether the set $S$ can be distinguished within $d$ additional trials. A singleton gives true. At $d=0$ a set of size at least two gives false. Otherwise test each column for a split into at least two nonempty groups for which every group has $F(\cdot,d-1)$ true. Each column has at most seven integer outcomes, so $|S|>7^d$ gives false immediately. Memoizing by the candidate bit set and remaining depth reproduces the check. Sign-flip symmetry permits first index zero. The first readings $-4,-2,-1,0,1,2,4$ have group sizes $1,16,64,126,64,16,1$. With five further trials their feasibility values are respectively true, true, true, false, true, true, true. The zero-reading branch rules out total depth six. Seven is therefore the adaptive worst-case optimum, saving one setting relative to fixing all suffixes in advance.
 
 ## Reduced denominators and counting density for rational octant clocks
 

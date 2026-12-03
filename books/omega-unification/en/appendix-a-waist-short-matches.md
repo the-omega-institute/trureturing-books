@@ -336,3 +336,21 @@ Three projective changes reduce future polynomial searches to four phase charts 
 python3 books/omega-unification/replay/waist-three-six-outer-monodromy.py
 python3 books/omega-unification/replay/waist-three-six-sign-symmetry.py
 ~~~
+
+#### Common reset forces positive clock and fixes the Spin sign {#ou-waist-three-six-clock-spin}
+
+For fixed long-first targets $4$ and $6$, both three-edge targets have reset $\rho=80196518556/105440311925$. The exact bounds $\rho>1/8$ and $\rho>\cos(3/10)^6$ imply $L_3<\pi$ and $L_6<9/5<\pi$ for an acute six-edge path with the same reset. Indeed, for $k$ acute edges of total angle $L_k$, concavity gives $\prod\cos(\theta_j)\le\cos(L_k/k)^k$. The target length satisfies $L_3<27/25$ by its exact cosine $296616696/626874625$. On the common-reset locus equality of length phases gives equality of actual length, since both angles lie in $(0,\pi)$ and use the same waist radius.
+
+Let $K$ be the reflected fixed-start clock direction. Its latitude function $b(X)=\arcsin(K\cdot X)=\pi/2-d(K,X)$ is $1$-Lipschitz in spherical distance. At angular progress $t$ along a path between $A$ and $D$ of length $L$, the triangle inequality gives
+
+$$
+b(X)\ge\max(b(A)-t,b(D)-(L-t))\ge \frac{b(A)+b(D)-L}{2}.
+$$
+
+The exact endpoint dots give $b(D)>81/100$ and $b(A)>113/100$ or $33/25$, for targets $4$ and $6$, respectively. The bound $L_6<9/5$ then gives $K\cdot X>1/16$ and $K\cdot X>4/25$ along the respective paths. With equal lengths it gives $K\cdot X>2/5$ and $K\cdot X>1/2$. These bounds hold between vertices as well. The replay verifies all numerical inequalities by rational Taylor bounds.
+
+The shortest-arc lift of an edge of angle $\theta$ has round distance $\theta/2$ from $+1$ in the unit quaternions. By bi-invariance, the two ordered products have distances at most $L_3/2,L_6/2$, both strictly below $\pi/2$. Ordinary transport equality gives equality up to the central sign. The distance between antipodal lifts is $\pi$, so the two products agree with sign. Thus an acute six-edge candidate with equal reset and ordinary transport already has defined clock and equal signed Spin on both targets.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-clock-spin.py
+~~~
