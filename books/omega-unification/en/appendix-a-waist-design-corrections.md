@@ -217,6 +217,35 @@ Relative to the ideal normal readout, the actual readout retains its fourth-orde
 
 The [obstruction to tilted joins away from the waist](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction) also applies to families approaching the tip.
 
+### Delayed coherent readouts on two ports {#ou-waist-delayed-coherent-ports}
+
+`MODEL / ARGUED` Align the ordered endpoints of a one-turn route on the waist sphere with angular lengths $(3\pi/8,3\pi/8)$ and a same-side two-turn route with lengths $(\pi/8,\pi/2,\pi/8)$. Both routes have total angular length $3\pi/4$. In the ultrastatic product spacetime, they depart together at the same constant subluminal speed and have equal coordinate and proper durations. Close them along the common short geodesic and take their positive spin half-angles $\alpha_1,\alpha_2$ in the common oriented spin plane. With $c=\sin(\pi/8)$, the ratios of spinor components give $\tan\alpha_1=(1-c)/(1+c)$ and $\tan\alpha_2=c$, both in the first quadrant. Write $\delta=\alpha_1-\alpha_2>0$. [Waist spin comparison](appendix-a-actual-normal-frame-dynamics.md#thm-ou-waist-spin-angle-order)
+
+The two labelled ports share a frequency origin and the carrier $Z(t)=\frac18\sum_{0<\gamma\le46}e^{it\gamma/46}$, with equal weights per zero copy. The critical-line theorem [@thm-ou-ch03-imported-rh] supplies the real parts, and the enclosures and count specify the eight ordinates. Write $A(t)=|Z(t)|$. The cosine transform of the complete ordered difference law of $\gamma/46$, including coincident draws, gives $A(t)^2$. [Finite autocorrelation identity](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq) · [Eight ordinate enclosures](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [Count through height 46](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
+
+At lag $t\in[-1,1]$, port $j$ acquires at time $t+j-1$, with a known delay of one time unit between the ports. For $\sigma_1=1,\sigma_2=-1$, the ideal reading is
+
+$$
+Z(t)\exp\bigl(i[2\alpha_j t+\chi(t+j-1)+\phi_j+\sigma_j v(t)/2]\bigr).
+$$
+
+The second route assignment interchanges $\alpha_1,\alpha_2$. Each assignment may fit its own constant offsets $\phi_j$, real reference phase $\chi$ shared by the ports, and real differential phase $v$. Their Lipschitz bounds are $M=0.044$ and $L=0.02$, respectively, for $\chi$ and $v$. Each report $X_j(t)$ may independently take any value in a closed complex disk of radius $r$ about its ideal reading.
+
+Put $\kappa=\delta-L/2$. Read port one at lags $1,-s$ and port two at $s,-1$, with $0\le s\le1$. Use the sign of the principal argument of $X_1(1)\overline{X_2(s)}\,\overline{X_1(-s)}X_2(-1)$. The carrier contributes the positive factor $A(1)^2A(s)^2$, and each port's constant offset cancels. The ideal spin term is $\pm2\delta(1+s)$. Differential drift contributes at most $L(1+s)$, and each of the two reference differences spans $s$ time units, giving at most $2Ms$ in total. The remaining half-angle margin is $\Theta(s)=\kappa(1+s)-Ms$.
+
+A tangent from the origin to the error disk bounds the phase error of one report by $e_r(t)=\arcsin(r/A(t))$. The four errors contribute at most $2[e_r(1)+e_r(s)]$, and within the threshold below the total argument stays in $(-\pi,\pi)$. The two assignments necessarily give opposite signs when $e_r(1)+e_r(s)<\Theta(s)$. Solving the equality gives the threshold for this setting,
+
+$$
+r_s=\frac{ab\sin\Theta(s)}{\sqrt{a^2+b^2+2ab\cos\Theta(s)}},
+\qquad a=A(1),\quad b=A(s).
+$$
+
+The sharp full-trace radius is $R=\max_{0\le s\le1}r_s$. The four readings above give the lower bound. To control the whole trace, write $D$ for the normalized frequency difference. It satisfies $|D|\le1$ and $\mathbb E D^2\le1/2$. From $A^2=\mathbb E\cos(tD)$ we get $A^2\ge3/4$ and $|A'/A|\le1/3$. Since $A(t)\sin(\kappa t)$ increases on $[0,1]$, the radius $r=A(1)\sin\kappa$ already gives $e_r(1)+e_r(s)\ge\kappa(1+s)\ge\Theta(s)$ at every $s$. Thus $e_R(1)\le\kappa$. As $A$ decreases with $|t|$, we also get $|e_R'|\le\tan(\kappa)/3<\kappa$.
+
+For a common report at $R$, set $q=e_R(1)$ and $w=q-\kappa/2$, and center the acquisition time at $u=t+j-1-1/2$. In the two assignments use opposite reference phases $\pm[w+M\max(0,|u|-1/2)]$, differential phases $\mp Lt$, and constant offsets $\mp\kappa/2$. The half-difference of the resulting phases is $\sigma_j\kappa u+w+M\max(0,|u|-1/2)$. On the acquisition overlap $|u|\le1/2$, the absolute half-difference minus $e_R(t)$ is largest at an endpoint since $|e_R'|<\kappa$. The endpoints are controlled by $e_R(1)=q$ and $e_R(1)+e_R(0)\ge\kappa$. Outside the overlap, $R\ge r_s$ gives $\Theta(s)-q\le e_R(s)$ for the right port's lags $s\in[0,1]$, with the left side obtained by reflection. The clean complex readings are therefore at distance at most $2R$ at each point. Their pointwise arithmetic midpoint is a common report for the full trace.
+
+`NUM` The eight actual ordinate intervals bound the maximum of the concave function $\Theta(s)-e_r(1)-e_r(s)$ over continuous $s$. They give $s_*\in(0.445,0.447)$ and $R\in(0.02201786,0.02201788)$. The setting $s=0.446$ already guarantees separation at $r=0.02201786$. The simultaneous pairing $s=0$ has threshold about $0.02197152$, and the endpoint pairing $s=1$ has threshold about $0.02194539$. If the ports can shift their carrier origins separately, multiplying the two swapped carriers by $e^{2i\delta t}$ and $e^{-2i\delta t}$ cancels the change in spin slopes. It preserves each port's own difference law and produces identical complex readings even at zero error. [Sharp construction and rational interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346490048)
+
 ### The middle leg lies exactly on the waist {#ou-body-intrinsic-waist-middle-rigid}
 
 `ARGUED` For a shrinking tilted family satisfying the two pairs of right joins above, both vertices of its angular middle leg have latitude zero at every sufficiently small scale. Here both leading outer legs have nonzero meridional components, and the middle angular length is nonzero at leading order. Full normal orthogonality then gives nonzero leading angular components for both outer legs as well.
