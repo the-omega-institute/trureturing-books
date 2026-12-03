@@ -1,6 +1,6 @@
 # Complete inverse sandwiches for positive Nyman kernels {#sec-appm-nyman-positive-kernel-certificates}
 
-[Integrated absolute coefficients for signed kernels](appendix-m-nyman-signed-kernel-certificates.md) retain the cost of sign changes. Here the geometric question changes: once the shared kernel is positive again, how can one control anchor error, the finite Gram tail and their mixed terms together? The sixteen-function complete inverse sandwich, seventeen-function precision obstructions and repair, and eighteen- to nineteen-function row-sum tail bounds form one argument. A positive kernel controls anchor energy; complete direction error still requires a separate proof.
+[Integrated absolute coefficients for signed kernels](appendix-m-nyman-signed-kernel-certificates.md) retain the cost of sign changes. Here the geometric question changes: once the shared kernel is positive again, how can one control anchor error, the finite Gram tail and their mixed terms together? The sixteen-function complete inverse sandwich, seventeen-function precision obstructions and repair, eighteen- to nineteen-function row-sum tail bounds, and a twenty-function endpoint obstruction form one argument. A positive kernel controls anchor energy; complete direction error still requires a separate proof, even when the residue period stays unchanged.
 
 Everything below is a **manual derivation, not formalized in Lean**. Retain $P_k,R_k,S_{15},H_{15}^{\pm}$, the quadrature kernel $K$ and polynomials $G^{\pm}$ from the preceding page's factor-by-factor proof; its [complete definitions and reciprocal bounds](appendix-m-nyman-signed-kernel-certificates.md#sec-appm-nyman-k14-signed-kernel) supply the analytic inputs. Each dimension and enclosure has a newly defined midpoint; earlier certificates and obstructions retain their own objects. These fixed-dimensional bounds do not prove growing-dimensional Nyman density, zero simplicity or an independent RH route; the derivation does not use the separate frozen classical RH theorem.
 
@@ -734,3 +734,130 @@ The final sufficient budget lies in $(0.99717324,0.99717325)$ and strictly excee
 Two exact algorithms agree on all thirty-six moments, $119$ positive masses, the complete kernels at selected cutoffs, all $493$ finite budgets and the infinite tail. The first uses power-basis integration, rational inversion and rank-one updates. The second recomputes inputs by cyclotomic recursion, closed binomial reciprocal sums, shifted moments and rational Newton interpolation, then performs fresh fraction-free positive LDL factorizations of common-denominator integer Gram sums. Every symmetric Bareiss division has zero remainder, every pivot is positive, and every solve residual is exactly zero. It also checks every entry of $\mathcal D_0$ and the absolute row sums. These are two algorithms by the same worker, neither independent review nor Lean verification; open-cell integration, measurable membership and matrix order are supplied by the manual proof above.
 
 The nineteen-function certificate keeps its midpoint separate from those of eighteen functions and each seventeen-function enclosure. Once the midpoint is fixed, deepening the sandwich does repair this section's inconclusive coarse budget. It does not repair strict endpoint obstructions proved at other midpoints or compare actual errors across dimensions. This fixed-dimensional result does not prove growing-dimensional Nyman density, zero simplicity or an independent RH route.
+
+## M.8.7.10 Twenty functions: the same period and subunit anchor energy still do not suffice {#sec-appm-nyman-k20-endpoint-obstruction}
+
+The nineteen-function coarse sandwich was merely inconclusive, and a deeper finite cutoff repaired it. Adding the twentieth function leaves the residue period unchanged, the complete first-cutoff kernel positive and the maximum anchor energy below one; nevertheless, the new enclosure contains an endpoint whose complete squared direction error exceeds one. This is a **manual derivation, not formalized in Lean**, for the specified midpoint and shared-error set. It is not a lower bound for actual analytic anchor error, and deepening the Gram sandwich alone cannot remove it.
+
+### M.8.7.10.1 The new enclosure requires all thirty-eight moments to be recomputed
+
+Take $Tc=\sum_{k=1}^{20}c_k\rho_k$, $a_k=1/k$, and let $Z_0$ have columns $e_k-e_1/k$ for $2\le k\le20$. Replace the upper limits in the sixteen-function definitions of $v_j,A_M,A,\mathsf J_M,q,B$ by $20$. Open-cell integration and telescoping still give convergence and
+
+$$
+B=\sum_{k=2}^{20}\left(\frac{k-1}{k}\right)^2
+ =\frac{156081455609383441}{10838475198270720},
+\qquad 0\preceq A-A_N\preceq\frac BN I.
+$$
+
+The first nineteen residue vectors are independent: coordinate twenty first gives $\sum_jjc_j=0$, and the other coordinates give $\sum_j\lfloor j/k\rfloor c_j=0$. Descending from coordinate nineteen to two eliminates the coefficients, and the first equality then eliminates $c_1$. Thus $A_M$ is positive definite exactly when $M\ge20$, and $A$ is positive definite. The constraint $a^{\top}c=1$ remains an affine normalization.
+
+Retain the fully specified nineteen-function $H_{19}^{\pm}$, adding only one new cyclotomic factor and its reciprocal bounds. On $[0,1]$, put
+
+$$
+\begin{aligned}
+\Phi_{20}(x)&=1-x^2+x^4-x^6+x^8,&
+S_{20}&=S_{19}\Phi_{20}=\prod_{d=2}^{20}\Phi_d,\\
+Q_k&=R_kS_{20}/P_k\quad(2\le k\le20),&
+z&=1-\Phi_{20}=x^2(1-x^2)(1+x^4),\\
+0&\le z\le2x^2(1-x^2)\le\tfrac12,&
+h_{20}^-&=1+z,&h_{20}^+&=1+z+2z^2,\\
+\Phi_{20}h_{20}^-&=1-z^2,&
+\Phi_{20}h_{20}^+-1&=z^2(1-2z)\ge0,\\
+H_{20}^{\pm}&=H_{19}^{\pm}h_{20}^{\pm},&
+H_{20}^-&\le1/S_{20}\le H_{20}^+.
+\end{aligned}
+$$
+
+The retained precisions are $\ell_{17}=\ell_{19}=31$, $\ell_{13}=7$, $\ell_{11}=3$ and $\ell_3=\ell_4=\ell_5=\ell_7=1$; all other factors retain their reciprocal bounds. Every $P_k$ divides $S_{20}$, and $S_{20}$ divides $P_{232792560}$. The period and $S_{20}(1)$ are both $232792560=\operatorname{lcm}(1,\ldots,20)$, unchanged from nineteen functions; $S_{20}(0)=1$. But the degrees of $S_{20}$ and each $Q_k$ become $127$ and $126$. The quotient's cyclotomic factors are positive on the interval, so $Q_k\ge0$. The lower and upper reciprocal products have degrees $1239,1366$.
+
+The residue generating identity and nonnegative integration give $q=\int_0^1Q(x)K(x)/S_{20}(x)\,dx$. Retain the established quadrature factors $G^{\pm}$ and redefine
+
+$$
+\begin{aligned}
+L(t)&=\tfrac12t(1+t+2t^2)G^-(t)H_{20}^-(t^4),\\
+U(t)&=\tfrac18(1+3t+5t^2+7t^3)G^+(t)H_{20}^+(t^4),\\
+D&=(U-L)/2,&m&=(U+L)/2,\\
+b&=\int_0^1 4t^3D(t)Q(t^4)\,dt,&
+\widehat q&=\int_0^1 4t^3m(t)Q(t^4)\,dt,\\
+\mathcal C_{20}&=\left\{\int_0^1 4t^3D(t)Q(t^4)\xi(t)\,dt:
+ \xi\in L^\infty((0,1);\mathbb R),\ \lVert\xi\rVert_\infty\le1\right\}.
+\end{aligned}
+$$
+
+Here $L\le K(t^4)/S_{20}(t^4)\le U$, both $D,m$ have degree $5479$, and the moment integrands have degree at most $5986$. Termwise monomial integration retains the full Jacobian $4t^3$ and recomputes nineteen width moments and nineteen midpoint moments; no midpoint coordinate is borrowed from nineteen functions. Set $\xi=(K(t^4)/S_{20}(t^4)-m)/D$ where $D>0$, and zero elsewhere; the enclosure makes the numerator vanish where $D=0$. This measurable bounded function proves $q-\widehat q\in\mathcal C_{20}$, and the constant choices $\xi=\pm1$ prove $\pm b\in\mathcal C_{20}$.
+
+### M.8.7.10.2 The entire positive kernel exactly controls anchor energy
+
+Use the degree-$126$ Bernstein basis and integrate every mass:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{126}{i}x^i(1-x)^{126-i},&Q&=Z\beta,\\
+Z_{ki}&=\sum_{r\le i}[x^r]Q_k\frac{\binom{i}{r}}{\binom{126}{r}},&
+\omega_i&=\int_0^1 4t^3D(t)\beta_i(t^4)\,dt\quad(0\le i\le126),\\
+\mathcal B_{20}&=\{Z\eta:|\eta_i|\le\omega_i\},&
+\mathcal C_{20}&\subseteq\mathcal B_{20},&b&=Z\omega.
+\end{aligned}
+$$
+
+Since $D\ge0$ is continuous with $D(0)>0$, all $127$ masses are strictly positive. The shared-error box inclusion follows from $\eta_i=\int_0^1 4t^3D(t)\beta_i(t^4)\xi(t)\,dt$. Exact rational computation of the complete $127\times127$ coefficient matrix gives
+
+$$
+\begin{aligned}
+\min_{i,j}(Z^{\top}\mathsf J_{20}Z)_{ij}&=2,\\
+0.92496972&<b^{\top}\mathsf J_{20}b<0.92496973<1,\\
+\max_{e\in\mathcal C_{20}}e^{\top}\mathsf J_{20}e
+ &=\max_{e\in\mathcal B_{20}}e^{\top}\mathsf J_{20}e
+ =b^{\top}\mathsf J_{20}b.
+\end{aligned}
+$$
+
+The entire nonnegative Bernstein basis proves positivity on the whole square, beyond a sampled grid. For $e=Z\eta$, taking absolute values entrywise gives $e^{\top}\mathsf J_{20}e\le\omega^{\top}Z^{\top}\mathsf J_{20}Z\omega$; both constant-sign endpoints attain equality. This controls only anchor energy, leaving the mixed terms involving the midpoint and finite cutoff to be controlled.
+
+### M.8.7.10.3 A strict endpoint obstruction for the complete infinite-Gram quadratic
+
+For this section's new midpoint, redefine $y_M=\mathsf J_M\widehat q$, $r_M=e_1-Z_0y_M$, $w_*=T(e_1-Z_0A^{-1}q)$. Affine square completion gives the unique minimum-norm direction and
+
+$$
+\mathcal F_M(e)=(Ay_M-\widehat q-e)^{\top}A^{-1}(Ay_M-\widehat q-e),
+\qquad \lVert Tr_M-w_*\rVert_2^2=\mathcal F_M(q-\widehat q).
+$$
+
+Only the actual-anchor error identifies $w_*$ in the last equality. Other allowed errors correspond to the synthetic comparison direction $T(e_1-Z_0A^{-1}(\widehat q+e))$ and do not change the analytic anchor $q$.
+
+Take $N=4096$, $A_N^+=A_N+(B/N)I$, $y=\mathsf J_{20}\widehat q$, and $u_\varepsilon=\widehat q+\varepsilon b$ for $\varepsilon=\pm1$. Expand completely before applying matrix order separately to $A$ and $A^{-1}$:
+
+$$
+\begin{aligned}
+(A_N^+)^{-1}&\preceq A^{-1}\preceq\mathsf J_N,\\
+\lambda_\varepsilon&:=y^{\top}A_Ny-2y^{\top}u_\varepsilon
+ +u_\varepsilon^{\top}(A_N^+)^{-1}u_\varepsilon,\\
+\upsilon_\varepsilon&:=y^{\top}A_N^+y-2y^{\top}u_\varepsilon
+ +u_\varepsilon^{\top}\mathsf J_Nu_\varepsilon,\\
+\lambda_\varepsilon&\le\mathcal F_{20}(\varepsilon b)\le\upsilon_\varepsilon.
+\end{aligned}
+$$
+
+Both bounds retain the mixed term $-2y^{\top}u_\varepsilon$ identically. Every decimal denotes an exact rational number; the table gives outward intervals for the sandwich quantities:
+
+| $\varepsilon$ | Interval containing $\lambda_\varepsilon$ | Interval containing $\upsilon_\varepsilon$ |
+| --- | --- | --- |
+| $-1$ | $(1.03097994,1.03097995)$ | $(1.06340682,1.06340683)$ |
+| $+1$ | $(0.74760150,0.74760151)$ | $(0.81827721,0.81827722)$ |
+
+Consequently,
+
+$$
+\begin{aligned}
+-b&\in\mathcal C_{20},&
+1&<1.03097994<\mathcal F_{20}(-b)<1.06340683,\\
+\neg\bigl(&\forall M\in\mathbb N,\ M\ge20\ \Longrightarrow
+ \forall e\in\mathcal C_{20},\ \mathcal F_M(e)<1\bigr).
+\end{aligned}
+$$
+
+This is a strict counterexample for the specified enclosure, already inside the genuine measurable shared-error set; enlarging to the Bernstein box does not cause the obstruction. The current lower bound exceeds one, so further Gram-tail refinement cannot make this same endpoint subunit. Changing reciprocal precision would redefine the midpoint, radius and allowed set, requiring all objects to be recomputed; this section's numbers cannot be inherited.
+
+Two exact algorithms match all thirty-eight moments, $127$ positive masses, $16129$ kernel coefficients and both complete endpoint sandwiches. The first uses power-basis integration, rational matrix inversion and native rational Gram sums. The second reconstructs reciprocal products by cyclotomic recursion and closed binomial sums, reconstructs $Q$ by coefficient recurrence, the quadrature kernel at sixteen rational nodes and Bernstein polynomials by Newton interpolation, then integrates with shifted moments; fraction-free positive LDL on common-denominator integer Gram matrices has zero remainder at every division, positive pivots and zero solve residuals. These are two algorithms run by the same worker, neither independent review nor Lean verification; analytic integration, measurable membership and inverse order remain the responsibility of the manual proof above.
+
+The twenty-function conclusion preserves the nineteen-function certificate and every earlier midpoint's results. It refutes a uniform subunit guarantee for one fixed enclosure, supplies no actual-anchor error lower bound, compares no actual errors across dimensions, and proves neither growing-dimensional Nyman density, zero simplicity nor independent RH; the derivation does not use the separate frozen classical RH theorem.

@@ -595,7 +595,7 @@ $$
 
 <a id="mirror-arc-high-energy-clock-transport-resolution"></a>
 
-**若按搬移钟速值的代价来衡量误差，[高能钟的分辨率限制](#mirror-arc-free-clock-histogram-precision)还有多大？** `MODEL` 使用前述两种光滑剖面和相同的固定参数 $a,b,\eta,E_0$。用一阶 Wasserstein 距离 $W_1$ 比较均匀雷达取样下 $q=N^2$ 的两个分布。它衡量把一个分布的质量搬到另一个分布所需的最小平均钟速平方位移，在实线上等于两个累积分布函数之差的绝对值积分。
+**若按搬移钟速值的代价来衡量误差，[高能钟的分辨率限制](#mirror-arc-free-clock-histogram-precision)还有多大？** `MODEL` 沿用该高能分辨率算例中的光滑剖面 $N_+,N_-$ 和固定参数 $a,b,\eta,E_0$。用一阶 Wasserstein 距离 $W_1$ 比较均匀雷达取样下 $q=N^2$ 的两个分布。它衡量把一个分布的质量搬到另一个分布所需的最小平均钟速平方位移，在实线上等于两个累积分布函数之差的绝对值积分。
 
 `ARGUED` 对 $u=a+b\cos\theta,\ 0\le\theta\le\pi$，积分两个低于 $u$ 的角区间得到 $F_+(u)-F_-(u)=-2\eta\sin(m\theta)/(\pi m)$。于是
 

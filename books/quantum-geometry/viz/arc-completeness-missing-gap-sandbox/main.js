@@ -9,15 +9,15 @@
      fill     the glass unit sphere with the ink p = 2 frame, the violet nodes w·e₁ of the p = 5 words of length ≤ L,
               the cyan shortest word to the node nearest the target T = (3, 4, 12)/13 along the turning arcs of its
               letters, the magenta blind cap round T and the ink p = 13 step that reaches T at once;
-     cage     the same sphere round a lit octahedron, the orbit of the seed under the p = 2 words (6 poles or 24
-              points), the magenta cap that never shrinks, and a depth gauge with the violet count column;
+     cage     the same sphere round a lit octahedron, the points reached by the p = 2 words of length ≤ L,
+              the magenta cap for that layer, and a depth gauge with the violet count column;
      collapse (a) the sphere shaded by |x| with the cyan great circle x = 0 that traps the co-axial words, or (b) the
               spindle ℬ_Ω(ν) held open by the cyan arc γ and its magenta conjugate partner γ*;
      bridge   a hexagonal umbrella over the hub H: its heights are the potential rebuilt along the ring from v₁; the
               bridge arc v₃ → v₄ carries λ·d₀f, the seam at v₁ shows the loop sum, unlocked nodes turn magenta.
-   Fractions are pairs of big integers [p, q], q > 0; a number is printed after "=" only when the printed digits are the
-   value and after "≈" when they round it. A rail value between two stations is a real state of its own: its numbers are
-   computed in floating point and printed after "≈". Colours are read from the CSS tokens at every frame, so a change of
+   Fractions are pairs of big integers [p, q] with q > 0. Between stations, the bridge labels use exact fractions
+   of the binary64 rail input to round their values or show strict endpoint bounds. Other continuous readouts use
+   floating-point approximations. Colours are read from the CSS tokens at every frame, so a change of
    theme repaints at once; amber stays with the HTML handle and the active controls, red stays in the OPEN boxes.
    Probe and controls: window.ARC_GAP_DEBUG. */
 (() => {
@@ -429,13 +429,13 @@
   const CAGE_INFO = (() => {
     const set = CAGE.e1.rots,
       keys = new Set(set.keys()),
-      classes = { id: 0, face180: 0, quarter: 0, edge180: 0, third: 0 };
+      classes = { id: 0, vertex180: 0, quarter: 0, edge180: 0, third: 0 };
     for (const { q } of set.values()) {
       const n = qn2(q),
         w2 = frac(q[0] * q[0], n),
         support = q.slice(1).filter((x) => x !== 0n).length;
       if (equal(w2, ONE)) classes.id++;
-      else if (isZero(w2)) classes[support === 1 ? 'face180' : 'edge180']++;
+      else if (isZero(w2)) classes[support === 1 ? 'vertex180' : 'edge180']++;
       else if (equal(w2, HALF)) classes.quarter++;
       else if (equal(w2, QUARTER)) classes.third++;
     }
@@ -499,26 +499,25 @@
       spread = frac(p * p, n),
       Q = [n, q * q - p * p, 2n * p * q, 0n],
       gram = detGram3(Q_ONE, P_HALF, Q);
-    return { k, p, q, nu: frac(p, q), R, V: powQ(R, 3), kappa, spread, gram, ok: equal(gram, times(kappa, spread)) && equal(gram, quo(sq(R), whole(4))), dphi: 2 * Math.atan2(p0, q0) };
+    return { k, p, q, nu: frac(p, q), R, V: powQ(R, 3), kappa, spread, gram, ok: equal(gram, times(kappa, spread)) && equal(gram, quo(sq(R), whole(4))) };
   });
   const NUF = SPINDLE.map((s) => fval(s.nu));
   const RF = (nu) => (2 * nu) / (1 + nu * nu);
+  function spindleAt(t) {
+    const k = Math.floor(t),
+      st = Number.isInteger(t) ? SPINDLE[k] : null;
+    // Interpolate from the right station to keep the opening positive up to the zero station.
+    const nu = st ? NUF[k] : NUF[k + 1] + (NUF[k] - NUF[k + 1]) * (k + 1 - t);
+    const R = RF(nu);
+    return { st, nu, R, V: R ** 3, gram: R ** 2 / 4, dphi: nu > 0 ? 2 * Math.atan(nu) : null };
+  }
 
   /* ---------- card 5: the bridge arc, the loop sum and the downstream nodes ---------- */
   const F_RING = [1, 2, 2, -1, 0, 1];
   const BRIDGE = 2;
   const D_BRIDGE = F_RING[BRIDGE + 1] - F_RING[BRIDGE];
   const LAM = [ONE, Qf(3, 4), HALF, QUARTER, ZERO];
-  const LAMF = LAM.map(fval);
-  /** The ring transport at completeness λ: e(i → i + 1) = d₀f, the bridge carries only λ·d₀f. */
-  function ringAt(lam) {
-    const e = range(6).map((i) => (i === BRIDGE ? lam * D_BRIDGE : F_RING[(i + 1) % 6] - F_RING[i])),
-      g = [F_RING[0]];
-    for (let i = 0; i < 5; i++) g.push(g[i] + e[i]);
-    const back = g[5] + e[5],
-      loop = e.reduce((s, x) => s + x, 0);
-    return { e, g, back, loop, face: (lam - 1) * D_BRIDGE, locked: F_RING.map((_, i) => i <= BRIDGE || lam === 1) };
-  }
+  const bridgeLocks = (intact) => F_RING.map((_, i) => intact || i <= BRIDGE);
   /* exact at the stations, on the full simplex of the hub 0 and the ring 1…6 (values scaled by 4, so integers) */
   const BR = LAM.map((lam, k) => {
     const l4 = Number(lam[0]) * (4 / Number(lam[1])),
@@ -541,11 +540,10 @@
           if (dCone(x, y, z) !== F(x, y, z)) coneBad++;
           for (let w = 0; w < V; w++) if (dF(x, y, z, w) !== 0) d2bad++;
         }
-    const r = ringAt(fval(lam)),
-      loop = minus(sumQ(range(6).map((i) => (i === BRIDGE ? times(lam, whole(D_BRIDGE)) : whole(F_RING[(i + 1) % 6] - F_RING[i])))), ZERO),
+    const loop = minus(sumQ(range(6).map((i) => (i === BRIDGE ? times(lam, whole(D_BRIDGE)) : whole(F_RING[(i + 1) % 6] - F_RING[i])))), ZERO),
       face = times(minus(lam, ONE), whole(D_BRIDGE)),
       shift = times(minus(lam, ONE), whole(D_BRIDGE));
-    return { k, lam, loop, face, shift, locked: r.locked.filter(Boolean).length, faces, d2bad, coneBad, triples: V ** 3, quads: V ** 4 };
+    return { k, lam, loop, face, shift, locked: bridgeLocks(isZero(loop)).filter(Boolean).length, faces, d2bad, coneBad, triples: V ** 3, quads: V ** 4 };
   });
   /** The ring rotors: the six LPS letters in the order x+, y+, z+, x−, y−, z−; the bridge closes as [y, x, x] = ‖x‖² y. */
   const RING_ROTORS = [0, 2, 4, 1, 3, 5].map((i) => GEN5[i]);
@@ -571,23 +569,85 @@
   const MODES = ['transverse', 'conjugate'];
   const FRESH = () => ({ at: { ...STILL }, seed: 'e1', mode: 'transverse' });
   const state = { scene: 'gram', ...FRESH(), lens: 0, cam: 'panorama', from: null, blend: 1 };
-  function split(t, max) {
-    const k = Math.min(Math.floor(t + TINY), max);
-    return { k, f: k >= max || t - k < TINY ? 0 : t - k };
+  const strictRail = (scene, mode) => scene === 'bridge' || (scene === 'collapse' && mode === 'conjugate');
+  function split(t) {
+    const k = Math.floor(t);
+    return { k, f: t - k };
   }
   const lerpAt = (arr, { k, f }) => lerp(arr[k], arr[Math.min(k + 1, arr.length - 1)], f);
+  function bridgeDefectLabel(p, q, loop) {
+    // Keep the sign-only readout when the geometry's binary64 loop is subnormal.
+    if (loop < 2 ** -1022) return '&gt; 0';
+    if (100n * p >= q) return `≈ ${decimals([p, q], 3).text}`;
+
+    // Use the float to locate the decade, then normalize the exact fraction.
+    let exponent = Number(loop.toExponential().split('e')[1]),
+      scaled = p * 10n ** BigInt(-exponent);
+    if (scaled < q) {
+      exponent--;
+      scaled *= 10n;
+    } else if (scaled >= 10n * q) {
+      exponent++;
+      scaled /= 10n;
+    }
+    let { text } = decimals([scaled, q], 1);
+    if (text === '10.0') {
+      text = '1.0';
+      exponent++;
+    }
+    if (exponent < -6) return `≈ ${text}e${exponent}`;
+    return `≈ 0.${'0'.repeat(-exponent - 1)}${text.replace('.', '')}`;
+  }
+
+  const bridgeRailBits = new DataView(new ArrayBuffer(8));
+  let lastBridgeT, lastBridgeLabels;
+  function bridgeLabels(t, st, loop) {
+    if (t === lastBridgeT) return lastBridgeLabels;
+    if (st) {
+      lastBridgeLabels = { lambdaLabel: `= ${fstr(st.lam)}`, defectLabel: `= ${fstr(st.loop)}` };
+    } else {
+      // p/q is exactly t/4. Subnormals have the smallest normal exponent and no implicit bit.
+      bridgeRailBits.setFloat64(0, t);
+      const bits = bridgeRailBits.getBigUint64(0),
+        exponent = Number(bits >> 52n),
+        implicitBit = 1n << 52n,
+        p = (bits & (implicitBit - 1n)) + (exponent ? implicitBit : 0n),
+        q = 4n << BigInt(1023 + 52 - (exponent || 1)),
+        lambdaDecimal = decimals([q - p, q], 4).text;
+      // Only the endpoints attain 0 or 1.
+      let lambdaLabel = `≈ ${lambdaDecimal}`;
+      if (lambdaDecimal === '1.0000') lambdaLabel = '&lt; 1';
+      else if (lambdaDecimal === '0.0000') lambdaLabel = '&gt; 0';
+      lastBridgeLabels = { lambdaLabel, defectLabel: bridgeDefectLabel(BigInt(-D_BRIDGE) * p, q, loop) };
+    }
+    lastBridgeT = t;
+    return lastBridgeLabels;
+  }
+
+  function bridgeAt(t) {
+    const k = Math.floor(t),
+      f = t - k,
+      st = f === 0 ? BR[k] : null,
+      intact = t === 0,
+      max = RAILS.bridge.max,
+      lam = (max - t) / max;
+    // The unchanged edges telescope. The weakened edge shifts the downstream nodes,
+    // the return and the face curl by the same amount. Multiply by 3/4 in one operation.
+    const loop = t * (-D_BRIDGE / max),
+      g = F_RING.map((h, i) => i <= BRIDGE ? h : h + loop),
+      back = g[0] + loop,
+      locked = bridgeLocks(intact);
+    return { v: t, k, f, st, intact, lam, g, back, loop, face: loop, locked, ...bridgeLabels(t, st, loop) };
+  }
   /** Everything the page shows of a state. */
   function compute(s) {
-    const g = split(s.at.gram, RAILS.gram.max),
-      f = split(s.at.fill, RAILS.fill.max),
-      c = split(s.at.cage, RAILS.cage.max),
-      o = split(s.at.collapse, RAILS.collapse.max),
-      b = split(s.at.bridge, RAILS.bridge.max);
+    const g = split(s.at.gram),
+      f = split(s.at.fill),
+      c = split(s.at.cage),
+      o = split(s.at.collapse);
     const sF = lerpAt(S_STF, g),
       det = detF(sF),
-      cage = CAGE[s.seed],
-      nu = lerpAt(NUF, o),
-      lam = lerpAt(LAMF, b);
+      cage = CAGE[s.seed];
     return {
       gram: { v: s.at.gram, ...g, st: g.f ? null : G1[g.k], s: sF, c: sF * A0, det, B: sF / 4, k31: (sF * sF) / 2, legal: det >= -TINY },
       fill: { v: s.at.fill, ...f, st: f.f ? null : f.k, best: FILL.best[f.k], rots: FILL.rotCount[f.k], nodes: FILL.nodeCount[f.k], next: f.f ? FILL.layers[f.k + 1].length : 0 },
@@ -598,9 +658,9 @@
         st: o.f ? null : o.k,
         mode: s.mode,
         ring: { best: RING.best[o.k], nodes: RING.nodeCount[o.k], next: o.f ? RING.layers[o.k + 1].length : 0, turn: s.at.collapse * ALPHA },
-        spin: { st: o.f ? null : SPINDLE[o.k], nu, R: RF(nu), V: RF(nu) ** 3, gram: RF(nu) ** 2 / 4, dphi: 2 * Math.atan(nu) }
+        spin: spindleAt(s.at.collapse)
       },
-      bridge: { v: s.at.bridge, ...b, st: b.f ? null : BR[b.k], lam, ...ringAt(lam) }
+      bridge: bridgeAt(s.at.bridge)
     };
   }
   const calc = () => compute(state);
@@ -884,15 +944,20 @@
   }
 
   /* ---------- card 4: the trapping great circle, or the spindle and its partner ---------- */
-  const SB4 = 1.05;
+  const SB4 = 1.05,
+    SPINDLE_MESH_CUTOFF = 0.004;
   const xOf = (u) => 2 * u - 1;
   /** The radius of ℬ_Ω(ν): the minor arc through (±1, 0) with sagitta S (world units before scaling). */
-  const apR = (S) => (u) => {
-    const x = xOf(u);
-    if (S < 0.0001) return S * (1 - x * x);
-    const rho = (1 + S * S) / (2 * S);
-    return Math.sqrt(Math.max(0, rho * rho - x * x)) - (rho - S);
+  const apR = (S) => {
+    const a = 1 + S * S,
+      b = 1 - S * S;
+    return (u) => {
+      const x = xOf(u);
+      // Rationalize the circular profile and scale by 2S so it also covers S = 0.
+      return (2 * S * (1 - x * x)) / (Math.sqrt(a * a - (2 * S * x) ** 2) + b);
+    };
   };
+  const spindlePoint = (profile, u, sign = 1) => [xOf(u) * SB4, 0, sign * profile(u) * SB4];
   const circlePt = (t, r = RS * 1.01) => scale(rot([0, 0, 1], [1, 0, 0], t), r);
   const T_FOOT = unit([0, TF[1], TF[2]]);
   function drawCollapse(m, a) {
@@ -919,17 +984,30 @@
       sc.bead(scale(r.best.node.f, RS * 1.024), { color: P.cyan, r: 6.4, alpha: a * exact, key: 'o-best' });
     } else {
       const s = g.spin,
+        open = s.dphi !== null,
         S = R_WAIST * s.R,
+        profile = apR(S),
         body = (rr) => (u, v) => [xOf(u) * SB4, rr(u) * SB4 * cs(v), rr(u) * SB4 * sn(v)];
       surf('o-env', body(apR(R_WAIST)), { u: [0, 1], v: [0, TAU], nu: 40, nv: 36, color: P.violet, alpha: 0.08, occlude: false }, a);
-      if (S > 0.004) surf('o-body', body(apR(S)), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
+      if (S > SPINDLE_MESH_CUTOFF) surf('o-body', body(profile), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
       sc.line([[-SB4 * 1.1, 0, 0], [SB4 * 1.1, 0, 0]], { color: P.ink, width: 1.3, alpha: 0.75 * a });
-      const meridian = (sgn) => sample(60, (u) => [xOf(u) * SB4, 0, sgn * (apR(S)(u) * SB4 + 0.012)]);
-      tube('o-gamma', meridian(1), P.cyan, 0.014, a * exact, 0.45);
-      if (S > 0.004) tube('o-partner', meridian(-1), P.magenta, 0.014, a * flat, 0.45);
-      else sc.line(meridian(-1), { color: P.magenta, width: 1.4, dash: [5, 4], alpha: 0.8 * a * flat });
+      const meridianRadius = 0.014;
+      tube('o-gamma', sample(60, (u) => spindlePoint(profile, u)), P.cyan, meridianRadius, a * exact, 0.45);
+      if (open) {
+        const partner = sample(60, (u) => spindlePoint(profile, u, -1));
+        if (S > SPINDLE_MESH_CUTOFF) tube('o-partner', partner, P.magenta, meridianRadius, a * flat, 0.45);
+        else {
+          // Ink the whole partner over the cyan tube, with cyan still visible along its sides.
+          const width = Math.min(1.4, meridianRadius * sc.unit / sc.lw);
+          const ink = sc.tube('o-partner-overlay', partner, { color: P.magenta, width, alpha: 0.8 * a * flat, occlude: false, pick: false });
+          if (ink) {
+            ink.material.depthTest = false;
+            ink.renderOrder = 3;
+          }
+        }
+        sc.bead(spindlePoint(profile, 0.5), { color: P.cyan, r: 4.4, alpha: a * exact, key: 'o-waist' });
+      }
       for (const x of [-1, 1]) sc.bead([x * SB4, 0, 0], { color: P.violet, r: 5, alpha: a, key: 'o-end' + (x > 0 ? '1' : '0') });
-      sc.bead([0, 0, S * SB4 + 0.012], { color: P.cyan, r: 4.4, alpha: a * exact, key: 'o-waist' });
     }
   }
   /* ---------- card 5: the umbrella over the hub, the bridge arc and the seam ---------- */
@@ -995,9 +1073,9 @@
   ];
   const SCENE_NAME = {
     gram: [['不可生成之墙 · 格拉姆枕', 'NON-GENERABILITY WALLS · GRAM PILLOW'], ['态制备上限 · 齐雷尔松', 'STATE PREPARATION · TSIRELSON']],
-    fill: [['素旋子 p = 5 · 铺满球面', 'PRIME ROTORS p = 5 · FILLING'], ['通用门集 · 逼近目标', 'UNIVERSAL GATES · APPROACH']],
-    cage: [['缺奇素数 · 24 元笼', 'NO ODD PRIME · 24-CAGE'], ['克利福德群 · 不通用', 'CLIFFORD GROUP · NOT UNIVERSAL']],
-    collapse: [['缺横向弧 · 缺共轭弧', 'NO TRANSVERSE · NO CONJUGATE'], ['单轴门 · 无干涉', 'ONE-AXIS GATES · NO INTERFERENCE']],
+    fill: [['素旋子 p = 5 · 逐层逼近', 'PRIME ROTORS p = 5 · FINITE WORDS'], ['通用门集 · 逼近目标', 'UNIVERSAL GATES · APPROACH']],
+    cage: [['仅用 p = 2 · 24 元笼', 'p = 2 ONLY · 24-CAGE'], ['克利福德群 · 不通用', 'CLIFFORD GROUP · NOT UNIVERSAL']],
+    collapse: [['同轴轨道 · 共轭纺锤', 'CO-AXIAL ORBIT · CONJUGATE SPINDLE'], ['单轴门 · 路径相位', 'ONE-AXIS GATES · PATH PHASE']],
     bridge: [['桥边权重 · 闭链和', 'BRIDGE WEIGHT · LOOP SUM'], ['沿环输运 · 累积差', 'RIM TRANSPORT · DISCREPANCY']]
   };
   const seedName = (seed) => (seed === 'e1' ? 'e₁' : '(2, 3, 6)/7');
@@ -1008,6 +1086,12 @@
     const extra = state.scene === 'cage' ? '-' + state.seed : state.scene === 'collapse' ? '-' + state.mode : '';
     return (g.f ? 'moving' : state.scene[0] + g.k) + extra;
   }
+  // Positive spindle readings can be smaller than the last displayed decimal.
+  function spindleDecimal(value, digits) {
+    const rounded = fix(value, digits);
+    return Number(rounded) === 0 && value > 0 ? value.toExponential(1) : rounded;
+  }
+  const spindleApprox = (value, digits) => `≈ ${spindleDecimal(value, digits)}`;
   function keyOf(m, s = state.scene) {
     switch (s) {
       case 'gram': {
@@ -1025,11 +1109,11 @@
       case 'collapse': {
         const g = m.collapse;
         if (g.mode === 'transverse') return g.st != null ? `detGram3 = 0 · ${nodeCount(g.ring.nodes)}` : `L ${approx(g.v, 2)}`;
-        return g.spin.st ? `detGram3 = ${fstr(g.spin.st.gram)}` : `detGram3 ${approx(g.spin.gram, 4)}`;
+        return g.spin.st ? `detGram3 = ${fstr(g.spin.st.gram)}` : `detGram3 ${spindleApprox(g.spin.gram, 4)}`;
       }
       default: {
         const g = m.bridge;
-        return g.st ? `Σe = ${fstr(g.st.loop)}` : `Σe ${approx(g.loop, 3)}`;
+        return `Σe ${g.defectLabel}`;
       }
     }
   }
@@ -1059,25 +1143,25 @@
       const g = m.fill,
         b = g.best;
       if (g.st == null) return L(`L ${approx(g.v, 2)}：${g.nodes} 个节点之外，第 ${g.k + 1} 层的 ${g.next} 个正沿旋子圆弧转出（${pct(g.f)}）。`, `L ${approx(g.v, 2)}: beyond ${g.nodes} nodes, the ${g.next} of layer ${g.k + 1} are turning out along their rotor arcs (${pct(g.f)}).`);
-      if (tiny) return `L = ${g.k} · ${g.rots} · ${g.nodes} · cos = ${fstr(b.cos)}`;
+      if (tiny) return L(`L = ${g.k} · ${g.rots} 转动 · ${g.nodes} 点 · cos = ${fstr(b.cos)}`, `L = ${g.k} · ${g.rots} rot. · ${g.nodes} pts · cos = ${fstr(b.cos)}`);
       if (lens)
         return L(
-          `门编译（MODEL）：把节点读作长度 ≤ ${g.k} 的门序列，最近的一个离目标 ${degText(b.gap)}；层数每加一，误差就缩一截，但分母只含 5，永远不等于目标。`,
-          `Gate compilation (MODEL): read the nodes as gate sequences of length ≤ ${g.k}; the nearest lies ${degText(b.gap)} from the target; each layer shrinks the error, but the denominators contain only 5 and never equal the target.`
+          `门编译（MODEL）中，每个紫色端点都由长度不超过 ${g.k} 的门词到达。最近点距目标 ${degText(b.gap)}。逐层可以逼近，但这些端点的最简分母都是 5 的幂，任何词都无法精确到达分母为 13 的目标。`,
+          `In gate compilation (MODEL), each violet endpoint is reached by a gate word of length at most ${g.k}. The nearest is ${degText(b.gap)} from the target. More layers give closer approximations. Every such endpoint has a power of 5 as its least denominator, so no word reaches the target of denominator 13 exactly.`
         );
       return L(`L = ${g.k}：${g.rots} 个转动、${nodeCount(g.nodes)}，最近节点 ${ptStr(b.node.pt)}，余弦 ${fstr(b.cos)}（${degText(b.gap)}）。`, `L = ${g.k}: ${g.rots} rotations, ${nodeCount(g.nodes)}; nearest node ${ptStr(b.node.pt)}, cosine ${fstr(b.cos)} (${degText(b.gap)}).`);
     }
     if (s === 'cage') {
       const g = m.cage,
         b = g.best;
-      if (g.st == null) return L(`L ${approx(g.v, 2)}：${g.rots} 个转动之外还有 ${g.set.rotCount[g.k + 1] - g.rots} 个正在到来（${pct(g.f)}）。`, `L ${approx(g.v, 2)}: ${g.set.rotCount[g.k + 1] - g.rots} more rotations arriving beyond ${g.rots} (${pct(g.f)}).`);
-      if (tiny) return `L = ${g.k} · ${g.rots} ≤ 24 · ${g.nodes} · cos = ${fstr(b.cos)}`;
+      if (g.st == null) return L(`L ${approx(g.v, 2)}：第 ${g.k} 层有 ${g.rots} 个转动，第 ${g.k + 1} 层有 ${g.set.rotCount[g.k + 1]} 个。`, `L ${approx(g.v, 2)}: ${g.rots} rotations at layer ${g.k}, ${g.set.rotCount[g.k + 1]} at layer ${g.k + 1}.`);
+      if (tiny) return L(`L = ${g.k} · ${g.rots} ≤ 24 转动 · ${g.nodes} 点 · cos = ${fstr(b.cos)}`, `L = ${g.k} · ${g.rots} ≤ 24 rot. · ${g.nodes} pts · cos = ${fstr(b.cos)}`);
       if (lens)
         return L(
-          '克利福德群（MODEL）：单量子比特克利福德门模去相位只有 24 个；只用它们的线路可被经典高效模拟，再长的序列也补不上目标周围的品红空洞。',
-          'Clifford group (MODEL): up to phase there are only 24 single-qubit Clifford gates; circuits of them alone can be simulated classically, and no longer sequence fills the magenta void round the target.'
+          '克利福德群（MODEL）模去相位有 24 个单量子比特转动，只用这类门的线路可由经典计算机高效模拟。品红球冠按当前整数层绘制。两个起点在词长不限时都仍有正的角距。',
+          'The single-qubit Clifford group (MODEL) has 24 rotations up to phase. Circuits using only these gates can be simulated efficiently on a classical computer. The magenta cap shows the gap at the current integer layer. Both seeds retain a positive gap at unrestricted word length.'
         );
-      return L(`L = ${g.k}：${g.rots} 个转动${g.k >= 3 ? '（已封顶）' : ''}，从 ${seedName(g.seed)} 只到 ${nodeCount(g.nodes)}；余弦停在 ${fstr(b.cos)}（${degText(b.gap)}）。`, `L = ${g.k}: ${g.rots} rotations${g.k >= 3 ? ' (the ceiling)' : ''}, only ${nodeCount(g.nodes)} from ${seedName(g.seed)}; the cosine stays at ${fstr(b.cos)} (${degText(b.gap)}).`);
+      return L(`L = ${g.k}：${g.rots} 个转动${g.k >= 3 ? '（已封顶）' : ''}，从 ${seedName(g.seed)} 只到 ${nodeCount(g.nodes)}；当前最近点的余弦为 ${fstr(b.cos)}（${degText(b.gap)}）。`, `L = ${g.k}: ${g.rots} rotations${g.k >= 3 ? ' (the ceiling)' : ''}, only ${nodeCount(g.nodes)} from ${seedName(g.seed)}; current nearest cosine ${fstr(b.cos)} (${degText(b.gap)}).`);
     }
     if (s === 'collapse') {
       const g = m.collapse;
@@ -1094,20 +1178,17 @@
       }
       const sp = g.spin,
         st = sp.st;
-      if (!st) return L(`ν ${approx(sp.nu, 3)}：R ${approx(sp.R, 4)}，detGram3 ${approx(sp.gram, 4)}。`, `ν ${approx(sp.nu, 3)}: R ${approx(sp.R, 4)}, detGram3 ${approx(sp.gram, 4)}.`);
-      if (tiny) return `ν = ${fstr(st.nu)} · R = ${fstr(st.R)} · detGram3 = ${fstr(st.gram)}`;
-      if (lens)
-        return L(
-          '无干涉（MODEL）：一条路径没有伙伴，就没有可比的第二条路径；相位差无从定义，干涉消失。',
-          'No interference (MODEL): a path without a partner has no second path to compare with; the phase difference is undefined and the interference is gone.'
-        );
-      return isZero(st.R)
-        ? L('ν = 0：伙伴并进 γ，只剩一条曲线；R = 0，体积 0，detGram3 = 0，ΔΦ 无定义。', 'ν = 0: the partner has merged into γ and one curve is left; R = 0, volume 0, detGram3 = 0, ΔΦ undefined.')
-        : L(`ν = ${fstr(st.nu)}：R = ${fstr(st.R)}，Ṽ = R³ = ${fstr(st.V)}，detGram3 = R²/4 = ${fstr(st.gram)}。`, `ν = ${fstr(st.nu)}: R = ${fstr(st.R)}, Ṽ = R³ = ${fstr(st.V)}, detGram3 = R²/4 = ${fstr(st.gram)}.`);
+      if (sp.dphi === null) return L('ν = 0 · 只剩一条路径 · ΔΦ 无定义', 'ν = 0 · one path left · ΔΦ undefined');
+      if (lens || tiny) return L(`两条路径 · ΔΦ = 2 arctan ν ${spindleApprox(sp.dphi, 4)}`, `two paths · ΔΦ = 2 arctan ν ${spindleApprox(sp.dphi, 4)}`);
+      if (!st) return `ν ${spindleApprox(sp.nu, 3)} · R ${spindleApprox(sp.R, 4)} · detGram3 ${spindleApprox(sp.gram, 4)}`;
+      return `ν = ${fstr(st.nu)} · R = ${fstr(st.R)} · Ṽ = R³ = ${fstr(st.V)} · detGram3 = R²/4 = ${fstr(st.gram)}`;
     }
     const g = m.bridge,
       st = g.st;
-    if (!st) return L(`λ ${approx(g.lam, 3)}：Σe ${approx(g.loop, 3)}，锁住 ${g.locked.filter(Boolean).length}/6。`, `λ ${approx(g.lam, 3)}: Σe ${approx(g.loop, 3)}, ${g.locked.filter(Boolean).length}/6 locked.`);
+    if (!st) {
+      const locked = g.locked.filter(Boolean).length;
+      return L(`λ ${g.lambdaLabel}：Σe ${g.defectLabel}，锁住 ${locked}/6。`, `λ ${g.lambdaLabel}: Σe ${g.defectLabel}, ${locked}/6 locked.`);
+    }
     if (tiny) return `λ = ${fstr(st.lam)} · Σe = ${fstr(st.loop)} · ${st.locked}/6`;
     if (lens)
       return L(
@@ -1120,7 +1201,7 @@
   }
   /** The legend entry of the current point: the amber handle on a live stage, the ink ring that replaces it on a still. */
   const HANDLE_ITEM = () => (TRV.still ? ['ik', L('墨色圆环 · 当前', 'ink ring · current')] : ['am', L('琥珀手柄 · 当前', 'amber handle · current')]);
-  function legendItems() {
+  function legendItems(m) {
     const lens = state.lens;
     switch (state.scene) {
       case 'gram':
@@ -1131,22 +1212,28 @@
           ['ik', L('墙 detGram3 = 0 · ε<sub>self</sub> 环', 'wall detGram3 = 0 · ε<sub>self</sub> rings')],
           HANDLE_ITEM()
         ];
-      case 'fill':
+      case 'fill': {
+        const g = m.fill,
+          endpoints = lens ? L('门词终点', 'gate endpoints') : L('p = 5 有理端点', 'p = 5 rational endpoints');
         return [
-          ['vi', lens ? L('编译出的门序列', 'compiled gate sequences') : L('p = 5 词的有理节点', 'rational nodes of p = 5 words')],
-          ['cy', L('最短的词 · 最近节点', 'shortest word · nearest node')],
-          ['mg', L('目标周围的盲洞', 'blind void round the target')],
+          ['vi', g.next ? endpoints + L(' · 转动中的点', ' · points in transit') : endpoints],
+          ['cy', L('最短的词 · 最近端点', 'shortest word · nearest endpoint')],
+          ['mg', L(`L = ${g.k} 时的空球冠`, `empty cap at L = ${g.k}`)],
           ['ik', L('目标 [0:3:4:12] · p = 13 一步', 'target [0:3:4:12] · one p = 13 step')],
           HANDLE_ITEM()
         ];
-      case 'cage':
+      }
+      case 'cage': {
+        const g = m.cage,
+          items = L('八面体 · 计数柱 · 端点', 'cage · count · endpoints');
         return [
-          ['vi', lens ? L('24 个克利福德转动 · 轨道', '24 Clifford turns · orbit') : L('八面体笼 · 轨道 · 转动数', 'octahedral cage · orbit · count')],
-          ['cy', L('最短的词 · 最近节点', 'shortest word · nearest node')],
-          ['mg', L('不再缩小的盲洞', 'blind void that never shrinks')],
+          ['vi', g.next ? items + L(' · 转动中的点', ' · points in transit') : items],
+          ['cy', L('最短的词 · 最近端点', 'shortest word · nearest endpoint')],
+          ['mg', L(`L = ${g.k} 时的空球冠`, `empty cap at L = ${g.k}`)],
           ['ik', L('目标 · 词长刻度 · 24 封顶', 'target · word-length gauge · ceiling 24')],
           HANDLE_ITEM()
         ];
+      }
       case 'collapse':
         return state.mode === 'transverse'
           ? [
@@ -1156,18 +1243,24 @@
               ['ik', L('共同的轴 · 目标', 'shared axis · target')],
               HANDLE_ITEM()
             ]
-          : [
-              ['vi', 'ℬ<sub>Ω</sub>(ν) · ℬ<sub>Ω</sub>(1)'],
-              ['cy', L('弧 γ · 腰', 'arc γ · waist')],
-              ['mg', L('共轭伙伴 γ*', 'conjugate partner γ*')],
-              ['ik', L('弦 [0 ↦ 1]', 'chord [0 ↦ 1]')],
-              HANDLE_ITEM()
-            ];
+          : m.collapse.spin.dphi === null
+            ? [
+                ['vi', L('参照轮廓 ℬ<sub>Ω</sub>(1)', 'reference outline ℬ<sub>Ω</sub>(1)')],
+                ['cy', L('弦上的路径 γ', 'path γ on the chord')],
+                HANDLE_ITEM()
+              ]
+            : [
+                ['vi', R_WAIST * m.collapse.spin.R > SPINDLE_MESH_CUTOFF ? 'ℬ<sub>Ω</sub>(ν) · ℬ<sub>Ω</sub>(1)' : L('参照轮廓 ℬ<sub>Ω</sub>(1)', 'reference outline ℬ<sub>Ω</sub>(1)')],
+                ['cy', L('弧 γ · 腰', 'arc γ · waist')],
+                ['mg', L('共轭伙伴 γ*', 'conjugate partner γ*')],
+                ['ik', L('弦 [0 ↦ 1]', 'chord [0 ↦ 1]')],
+                HANDLE_ITEM()
+              ];
       default:
         return [
           ['vi', lens ? L('编译图 · 根 H', 'compiler graph · root H') : L('单纯伞面 · 中心 H', 'simplicial umbrella · hub H')],
           ['cy', L('锁住的节点 · 完整的弧', 'locked nodes · whole arcs')],
-          ['mg', L('桥的缺口 · 接缝 · 失锁', 'bridge gap · seam · unlocked')],
+          ['mg', L('减弱的桥弧 · 接缝 · 失锁', 'weakened bridge · seam · unlocked')],
           ['ik', L('辐条读数', 'spoke readings')],
           HANDLE_ITEM()
         ];
@@ -1222,13 +1315,14 @@
         b = g.best;
       if (g.st == null)
         return {
-          long: two(`p = 2 的四分之一转正在长出第 ${g.k + 1} 层：转动从 ${g.rots} 个向 ${g.set.rotCount[g.k + 1]} 个走（${pct(g.f)}），紫色计数柱跟着升高。`, `The p = 2 quarter turns are growing layer ${g.k + 1}: the rotations go from ${g.rots} towards ${g.set.rotCount[g.k + 1]} (${pct(g.f)}) and the violet count column rises with them.`),
-          fig: two(`L ${approx(g.v, 2)}：转动个数正在增加。`, `L ${approx(g.v, 2)}: the rotation count is rising.`)
+          long: two(`正在从第 ${g.k} 层过渡到第 ${g.k + 1} 层（${pct(g.f)}），这两层的转动数分别为 ${g.rots} 和 ${g.set.rotCount[g.k + 1]}。`, `Moving from layer ${g.k} to layer ${g.k + 1} (${pct(g.f)}). The two layers have ${g.rots} and ${g.set.rotCount[g.k + 1]} rotations.`),
+          fig: two(`L ${approx(g.v, 2)}，正在过渡到下一层。`, `L ${approx(g.v, 2)}, moving to the next layer.`)
         };
-      const orbit = g.seed === 'e1' ? two('（八面体的 6 个顶点 ±e₁、±e₂、±e₃）', ' (the 6 vertices ±e₁, ±e₂, ±e₃ of the octahedron)') : two('（任一起点最多 24 个）', ' (at most 24 from any seed)');
+      const fullOrbitBest = g.set.best.at(-1);
+      const orbit = g.seed === 'e1' ? two('（均为八面体的轴极点）', ' (among the six axial poles of the octahedron)') : two('（任一起点最多 24 个）', ' (at most 24 from any seed)');
       return {
-        long: two(`长度 ≤ ${g.k} 的 p = 2 词给出 ${g.rots} 个转动${g.k >= 3 ? '，紫色计数柱已顶到墨色的 24' : ''}；从 ${seedName(g.seed)} 出发只到 ${g.nodes} 个紫色节点${orbit[0]}。离墨色目标环最近的余弦停在 ${fstr(b.cos)}（${degText(b.gap)}），品红盲洞再长的词也不缩小：没有奇素数，就没有新的分母。`, `The p = 2 words of length ≤ ${g.k} give ${g.rots} rotations${g.k >= 3 ? ', and the violet count column has reached the ink ceiling 24' : ''}; from ${seedName(g.seed)} they reach only ${g.nodes} violet nodes${orbit[1]}. The nearest cosine to the ink target ring stays at ${fstr(b.cos)} (${degText(b.gap)}) and no longer word shrinks the magenta void: without an odd prime there is no new denominator.`),
-        fig: two(`L = ${g.k}：${g.rots} 个转动（封顶 24），${g.nodes} 个节点，余弦 ${fstr(b.cos)}。`, `L = ${g.k}: ${g.rots} rotations (ceiling 24), ${g.nodes} nodes, cosine ${fstr(b.cos)}.`)
+        long: two(`长度 ≤ ${g.k} 的 p = 2 词给出 ${g.rots} 个转动${g.k >= 3 ? '，紫色计数柱已顶到墨色的 24' : ''}；从 ${seedName(g.seed)} 出发只到 ${g.nodes} 个紫色节点${orbit[0]}。当前最近节点与墨色目标环之间的夹角余弦为 ${fstr(b.cos)}（${degText(b.gap)}）。词长不限时，该起点的最小角距为 ${degText(fullOrbitBest.gap)}，余弦为 ${fstr(fullOrbitBest.cos)}。所有 p = 2 词都只对起点做带符号的坐标置换，保持其最简分母。`, `The p = 2 words of length ≤ ${g.k} give ${g.rots} rotations${g.k >= 3 ? ', and the violet count column has reached the ink ceiling 24' : ''}; from ${seedName(g.seed)} they reach only ${g.nodes} violet nodes${orbit[1]}. The cosine of the angle from the current nearest node to the ink target ring is ${fstr(b.cos)} (${degText(b.gap)}). At unrestricted word length the minimum gap for this seed is ${degText(fullOrbitBest.gap)} at cosine ${fstr(fullOrbitBest.cos)}. The p = 2 turns act by signed coordinate permutations of the seed and preserve its least common denominator.`),
+        fig: two(`L = ${g.k}：${g.rots} 个转动（上限 24），${g.nodes} 个节点，余弦 ${fstr(b.cos)}。`, `L = ${g.k}: ${g.rots} rotations (ceiling 24), ${g.nodes} nodes, cosine ${fstr(b.cos)}.`)
       };
     }
     if (scene === 'collapse') {
@@ -1247,29 +1341,30 @@
       }
       const sp = g.spin,
         st = sp.st;
+      if (sp.dphi === null)
+        return {
+          long: two('ν = 0 时，品红伙伴 γ* 并入青色的 γ，纺锤在墨色弦上只剩一条路径。R、腰半径立方 Ṽ 和 detGram3 均为零，路径间相位差 ΔΦ 无定义。', 'At ν = 0 the magenta partner γ* merges into the cyan γ, leaving one path along the ink chord. R, the cubed waist radius Ṽ and detGram3 are all zero. The phase difference ΔΦ is undefined.'),
+          fig: two('ν = 0 时只剩一条路径，Ṽ = 0，detGram3 = 0，ΔΦ 无定义。', 'At ν = 0 one path remains, Ṽ = 0 and detGram3 = 0. ΔΦ is undefined.')
+        };
+      const phase = `ΔΦ = 2 arctan ν ${spindleApprox(sp.dphi, 4)}`;
       if (!st)
         return {
-          long: two(`伙伴 γ* 正向 γ 收拢：ν ${approx(sp.nu, 3)}，R ${approx(sp.R, 4)}，Ṽ ${approx(sp.V, 4)}，detGram3 ${approx(sp.gram, 4)}。`, `The partner γ* is closing onto γ: ν ${approx(sp.nu, 3)}, R ${approx(sp.R, 4)}, Ṽ ${approx(sp.V, 4)}, detGram3 ${approx(sp.gram, 4)}.`),
-          fig: two(`ν ${approx(sp.nu, 3)}：detGram3 ${approx(sp.gram, 4)}。`, `ν ${approx(sp.nu, 3)}: detGram3 ${approx(sp.gram, 4)}.`)
-        };
-      if (isZero(st.R))
-        return {
-          long: two('缺共轭弧：品红伙伴 γ* 已并进青色的 γ，紫色纺锤瘪成墨色弦上的一条曲线：R = 0，腰半径立方 Ṽ = 0，月牙 detGram3 = 0；只剩一条路径，没有第二条可比，相位差 ΔΦ 无定义。', 'Missing conjugate arc: the magenta partner γ* has merged into the cyan γ and the violet spindle has flattened to one curve on the ink chord: R = 0, cubed waist radius Ṽ = 0, lune detGram3 = 0; only one path is left, with no second one to compare, so the phase difference ΔΦ is undefined.'),
-          fig: two('ν = 0：只剩一条曲线，体积 0，detGram3 = 0，ΔΦ 无定义。', 'ν = 0: one curve left, volume 0, detGram3 = 0, ΔΦ undefined.')
+          long: two(`两条共轭路径仍分开。ν ${spindleApprox(sp.nu, 3)}，R ${spindleApprox(sp.R, 4)}，腰半径立方 Ṽ ${spindleApprox(sp.V, 4)}，detGram3 ${spindleApprox(sp.gram, 4)}，${phase}。`, `The two conjugate paths remain distinct. ν ${spindleApprox(sp.nu, 3)}, R ${spindleApprox(sp.R, 4)}, cubed waist radius Ṽ ${spindleApprox(sp.V, 4)}, detGram3 ${spindleApprox(sp.gram, 4)}, ${phase}.`),
+          fig: two(`两条路径 · ${phase}。`, `Two paths · ${phase}.`)
         };
       return {
-        long: two(`紫色纺锤 ℬ<sub>Ω</sub>(ν) 由青色的弧 γ 与它的品红共轭伙伴 γ* 撑开：ν = ${fstr(st.nu)} 时腰半径 R = ${fstr(st.R)}，腰半径立方 Ṽ = R³ = ${fstr(st.V)}，月牙 detGram3 = R²/4 = ${fstr(st.gram)}，相位差 ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}。伙伴越靠近 γ，纺锤越瘪。`, `The violet spindle ℬ<sub>Ω</sub>(ν) is held open by the cyan arc γ and its magenta conjugate partner γ*: at ν = ${fstr(st.nu)} the waist radius is R = ${fstr(st.R)}, the cubed waist radius Ṽ = R³ = ${fstr(st.V)}, the lune detGram3 = R²/4 = ${fstr(st.gram)} and the phase difference ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}. The closer the partner comes to γ, the flatter the spindle.`),
-        fig: two(`ν = ${fstr(st.nu)}：R = ${fstr(st.R)}，Ṽ = ${fstr(st.V)}，detGram3 = ${fstr(st.gram)}。`, `ν = ${fstr(st.nu)}: R = ${fstr(st.R)}, Ṽ = ${fstr(st.V)}, detGram3 = ${fstr(st.gram)}.`)
+        long: two(`青色弧 γ 和品红伙伴 γ* 撑开紫色纺锤。开口 ν = ${fstr(st.nu)} 时，归一化腰半径 R = ${fstr(st.R)}，腰半径立方 Ṽ = R³ = ${fstr(st.V)}，detGram3 = R²/4 = ${fstr(st.gram)}，${phase}。`, `The cyan arc γ and its magenta partner γ* hold the violet spindle open. At aperture ν = ${fstr(st.nu)}, the normalized waist radius is R = ${fstr(st.R)}, the cubed waist radius is Ṽ = R³ = ${fstr(st.V)}, detGram3 = R²/4 = ${fstr(st.gram)}, and ${phase}.`),
+        fig: two(`ν = ${fstr(st.nu)} 时有两条路径，${phase}。`, `At ν = ${fstr(st.nu)} there are two paths, with ${phase}.`)
       };
     }
     const g = m.bridge,
       st = g.st;
     if (!st)
       return {
-        long: two(`桥弧正在变弱：λ ${approx(g.lam, 3)}，闭链和 ${approx(g.loop, 3)}，接缝处的品红缺口跟着张开。`, `The bridge arc is weakening: λ ${approx(g.lam, 3)}, loop sum ${approx(g.loop, 3)}, and the magenta gap at the seam opens with it.`),
-        fig: two(`λ ${approx(g.lam, 3)}：Σe ${approx(g.loop, 3)}。`, `λ ${approx(g.lam, 3)}: Σe ${approx(g.loop, 3)}.`)
+        long: two(`桥弧正在变弱：λ ${g.lambdaLabel}，闭链和 ${g.defectLabel}，接缝处的品红缺口跟着张开。`, `The bridge arc is weakening: λ ${g.lambdaLabel}, loop sum ${g.defectLabel}, and the magenta gap at the seam opens with it.`),
+        fig: two(`λ ${g.lambdaLabel}：Σe ${g.defectLabel}。`, `λ ${g.lambdaLabel}: Σe ${g.defectLabel}.`)
       };
-    if (st.locked === 6)
+    if (g.intact)
       return {
         long: two('桥弧 v₃ → v₄ 完整（λ = 1）：沿环一圈的边差之和 Σe = 0，紫色伞面在 v₁ 处闭合；六个节点经环重建的值与墨色辐条读数一致，全部青色锁住。桥弧走去再走回，回到原射线：[y, x, x] = ‖x‖² y。', 'The bridge arc v₃ → v₄ is whole (λ = 1): the edge differences round the ring add up to Σe = 0 and the violet umbrella closes at v₁; the six nodes rebuilt along the ring agree with the ink spoke readings and are all locked in cyan. Out along the bridge and back returns to the same ray: [y, x, x] = ‖x‖² y.'),
         fig: two('λ = 1：Σe = 0，伞面闭合，六个节点锁住。', 'λ = 1: Σe = 0, the umbrella closes, six nodes locked.')
@@ -1285,7 +1380,7 @@
     const s = state.scene,
       tiny = small(),
       lens = state.lens === 1;
-    const N = (key, p, html, cls) => sc.tag(key, p, kept(html), 'raw backed ' + cls, { occlude: false });
+    const N = (key, p, html, cls, dx = 0, dy = 0) => sc.tag(key, p, kept(html), 'raw backed ' + cls, { occlude: false, dx, dy });
     if (s === 'gram') {
       const g = m.gram;
       N('legal', offOut(probeAt(1), gw(A0, 0, 0), 30), lens ? L('可制备 · 1/4', 'preparable · 1/4') : 'detGram3 = 1/4', 'c-cy');
@@ -1327,12 +1422,15 @@
         if (!tiny) N('floor', off(scale(unit(lerp3(TF, T_FOOT, 0.5)), 1.03), 40, 0), '≥ arcsin(3/13)', 'c-mg');
       } else {
         const sp = g.spin,
-          S = R_WAIST * sp.R;
-        N('gamma', off([-0.5 * SB4, 0, apR(S)(0.25) * SB4], 0, 16), 'γ', 'c-cy');
-        N('partner', off([0.5 * SB4, 0, -apR(S)(0.75) * SB4], 0, -16), 'γ*', 'c-mg');
-        N('R', off([0, 0, S * SB4], 30, 12), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`, 'c-cy');
-        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), sp.R > 0 ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : `ℬ<sub>Ω</sub>(ν ${approx(sp.nu, 2)})`) : L('一条曲线 · 体积 0', 'one curve · volume 0'), 'c-vi');
-        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), sp.R > 0 ? `ΔΦ ${approx(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
+          S = R_WAIST * sp.R,
+          profile = apR(S),
+          open = sp.dphi !== null;
+        N('gamma', spindlePoint(profile, 0.25), 'γ', 'c-cy', 0, -16);
+        if (open) N('partner', spindlePoint(profile, 0.75, -1), 'γ*', 'c-mg', 0, 16);
+        N('R', spindlePoint(profile, 0.5), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${spindleApprox(sp.R, 3)}`, 'c-cy', 30, -12);
+        if (!open || S > SPINDLE_MESH_CUTOFF)
+          N('body', spindlePoint(profile, 0.15, -1), open ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : 'ℬ<sub>Ω</sub>(ν)') : L('一条曲线 · 体积 0', 'one curve · volume 0'), 'c-vi', 0, 18);
+        if (!tiny) N('phase', [0.62 * SB4, 0, 0], open ? `ΔΦ ${spindleApprox(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik', 0, -44);
       }
     }
     if (s === 'bridge') {
@@ -1341,8 +1439,9 @@
       for (let i = 0; i < 6; i++) N('v' + i, offOut(nodeAt(i, g.g[i]), HUB, 20, [0, 6]), `v${'₁₂₃₄₅₆'[i]}`, g.locked[i] ? 'c-cy' : 'c-mg');
       N('hub', off(HUB, 0, -16), 'H', 'c-vi');
       const mid = [RR * 1.02 * cs(betaAt(BRIDGE + 0.5)), RR * 1.02 * sn(betaAt(BRIDGE + 0.5)), ZB + HS * heightAt(hs, BRIDGE + 0.5)];
-      const whole = g.lam === 1;
-      N('bridge', offOut(mid, HUB, 26, [0, -10]), whole ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, whole ? 'c-cy' : 'c-mg');
+      // Only the rail value 0 is whole; a positive rail value can round λ to 1 in binary64.
+      const whole = g.intact;
+      N('bridge', offOut(mid, HUB, 26, [0, -10]), whole ? '[y, x, x] = y' : `λ ${g.lambdaLabel}`, whole ? 'c-cy' : 'c-mg');
       const visibleGap = abs(g.back - g.g[0]) > 0.002;
       if (visibleGap || !tiny) {
         const anchor = visibleGap ? offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30) : offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]);
@@ -1352,7 +1451,7 @@
     }
   }
   /** A relation and its digits stay on one line; ‖ in the data face. */
-  const kept = (html) => String(html).replace(/(?:&lt;|[=≈≥≤]) −?\d[\d./]*/g, '<span class="nb">$&</span>').replace(/‖/g, '<span class="nm">$&</span>');
+  const kept = (html) => String(html).replace(/(?:&lt;|[=≈≥≤]) −?\d[\d./]*(?:e[+-]\d+)?/g, '<span class="nb">$&</span>').replace(/‖/g, '<span class="nm">$&</span>');
   const ACTS = {
     gram: ['下一站 ▸', 'Next station ▸'],
     fill: ['下一层 ▸', 'Next layer ▸'],
@@ -1363,7 +1462,7 @@
   function hud(m) {
     $('hudBig').innerHTML = bigline(m);
     $('hudSub').innerHTML = kept(subline(m));
-    $('legend').innerHTML = legendItems()
+    $('legend').innerHTML = legendItems(m)
       .map(([k, s]) => `<span><i class="sw ${k}"></i>${s}</span>`)
       .join('');
     const b = $('stageAct'),
@@ -1498,7 +1597,7 @@
         return gaugePt(v);
       case 'collapse': {
         const g = ms.collapse;
-        if (g.mode !== 'transverse') return [0, 0, R_WAIST * g.spin.R * SB4 + 0.03];
+        if (g.mode !== 'transverse') return spindlePoint(apR(R_WAIST * g.spin.R), 0.5);
         // the newest nodes sit at ±Lα on the circle: the handle takes the one that faces the viewer
         const a = circlePt(v * ALPHA, RS * 1.03),
           b = circlePt(-v * ALPHA, RS * 1.03);
@@ -1630,7 +1729,7 @@
       });
     } else if (s === 'fill') {
       const g0 = m.fill;
-      $('plotTitle').innerHTML = kept(L('离目标的间隙随词长 L：p = 5 的词逐层逼近，p = 2 的笼从 L = 1 起停在 arccos(12/13) ≈ 22.62°', 'Gap to the target against the word length L: p = 5 words close in layer by layer, the p = 2 cage stops at arccos(12/13) ≈ 22.62° from L = 1 on'));
+      $('plotTitle').innerHTML = kept(L('各整数词长上限下，从 e₁ 出发的最小角距。p = 5 逐层逼近，p = 2 从 L = 1 起保持 arccos(12/13) ≈ 22.62°', 'Minimum angle to the target from e₁ at each integer word-length cap. The p = 5 words close in layer by layer. The p = 2 cage stays at arccos(12/13) ≈ 22.62° from L = 1 on.'));
       $('plotMeta').innerHTML = kept(g0.st != null ? `cos = ${fstr(g0.best.cos)}` : `L ${approx(g0.v, 2)}`);
       strip(cv, [[P.cyan, 'p = 5'], [P.ink, L('p = 2 笼', 'p = 2 cage'), 'dash'], NOW], [-0.15, 3.15], 0, 82, { xTicks: [[0, '0'], [1, '1'], [2, '2'], [3, '3']], yTicks: [[0, '0°'], [22.62, '22.6°'], [45, '45°'], [76.66, '76.7°']] }, (g) => {
         const cage = CAGE.e1.best.slice(0, 4).map((b, k) => [k, b.gap / DEG]);
@@ -1642,7 +1741,7 @@
       });
     } else if (s === 'cage') {
       const g0 = m.cage;
-      $('plotTitle').innerHTML = kept(L('长度 ≤ L 的词给出的转动个数（对数轴）：p = 2 停在 24，p = 5 按 (3·5^L − 1)/2 增长', 'Rotations of the words of length ≤ L (log axis): p = 2 stops at 24, p = 5 grows as (3·5^L − 1)/2'));
+      $('plotTitle').innerHTML = kept(L('各整数词长上限的转动数（对数轴）。p = 2 停在 24，p = 5 按 (3·5^L − 1)/2 增长。两站之间的读图标记取插值。', 'Rotation counts at integer word-length caps (log axis). The p = 2 count stops at 24 and p = 5 grows as (3·5^L − 1)/2. The current marker interpolates between stations.'));
       $('plotMeta').innerHTML = kept(g0.st != null ? `${g0.rots} ≤ 24` : `L ${approx(g0.v, 2)}`);
       strip(
         cv,
@@ -1678,7 +1777,7 @@
       } else {
         const sp = g0.spin;
         $('plotTitle').innerHTML = kept(L('开口 ν 上：腰半径 R、腰半径立方 Ṽ = R³ 与月牙 detGram3 = R²/4，伙伴并进 γ（ν = 0）时一起归零', 'Over the aperture ν: the waist radius R, the cubed waist radius Ṽ = R³ and the lune detGram3 = R²/4 all vanish when the partner merges into γ (ν = 0)'));
-        $('plotMeta').innerHTML = kept(sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`);
+        $('plotMeta').innerHTML = kept(sp.st ? `R = ${fstr(sp.st.R)}` : `R ${spindleApprox(sp.R, 3)}`);
         strip(cv, [[P.cyan, 'R'], [P.violet, 'Ṽ = R³'], [P.magenta, 'detGram3'], NOW], [0, 1], 0, 1.04, { xTicks: narrow ? [[0, '0'], [0.5, '1/2'], [1, '1']] : SPINDLE.map((st) => [fval(st.nu), fstr(st.nu)]), yTicks: [[0, '0'], [0.25, '1/4'], [1, '1']] }, (g) => {
           g.line(sample(100, (t) => [t, RF(t)]), P.cyan, { width: 2 });
           g.line(sample(100, (t) => [t, RF(t) ** 3]), P.violet, { width: 2 });
@@ -1690,7 +1789,7 @@
     } else {
       const g0 = m.bridge;
       $('plotTitle').innerHTML = kept(L('闭链和 Σe = 3(1 − λ)：只有桥弧完整（λ = 1）时为 0', 'The loop sum Σe = 3(1 − λ): zero only with the bridge arc whole (λ = 1)'));
-      $('plotMeta').innerHTML = kept(g0.st ? `Σe = ${fstr(g0.st.loop)}` : `Σe ${approx(g0.loop, 3)}`);
+      $('plotMeta').innerHTML = kept(`Σe ${g0.defectLabel}`);
       strip(cv, [[P.magenta, L('闭链和', 'loop sum')], [P.cyan, L('完整 λ = 1', 'whole λ = 1'), 'dot'], NOW], [-0.05, 1.05], 0, 3.2, { xTicks: LAM.map((l) => [fval(l), fstr(l)]), yTicks: [[0, '0'], [1.5, '3/2'], [3, '3']] }, (g) => {
         g.hline(0, P.ink, { width: 1.1, alpha: 0.7 });
         g.line(sample(40, (t) => [t, 3 * (1 - t)]), P.magenta, { width: 2 });
@@ -1706,9 +1805,9 @@
       case 'gram':
         return L('detGram3 = 1 + 2B − (κ₁₂ + κ₂₃ + κ₃₁) 是相关矩阵的行列式；它非负恰好等于三个向量存在（格拉姆可实现）。正交三元组的三个 κ 配 B = 1/4 在墙内，配 B = −1/4 在墙外：只看两两重叠，分不出能造与不能造。', 'detGram3 = 1 + 2B − (κ₁₂ + κ₂₃ + κ₃₁) is the determinant of the correlation matrix; it is nonnegative exactly when three vectors exist (Gram realizability). The three κ of the orthogonal triad with B = 1/4 lie inside the wall and with B = −1/4 outside: the pairwise overlaps alone cannot tell what can be made from what cannot.');
       case 'fill':
-        return L('长度 L 的约化词有 6·5^(L − 1) 个；页面数得长度 ≤ L 的词给出 (3·5^L − 1)/2 个互不相同的转动（L ≤ 3）。绕 x 轴的字母固定 e₁，从 e₁ 出发的节点是 1、5、25、125 = 5^L 个，分母都是 5 的幂。', 'There are 6·5^(L − 1) reduced words of length L; the page counts (3·5^L − 1)/2 distinct rotations among the words of length ≤ L (L ≤ 3). The letters about the x axis fix e₁, and 1, 5, 25, 125 = 5^L nodes start from e₁, all with powers of 5 as denominators.');
+        return L('L = 0 只有一个空词。整数 L ≥ 1 时，恰长 L 的约化词有 6·5^(L − 1) 个。在卡中 L = 0 至 3 的整数站，长度不超过 L 的词给出 (3·5^L − 1)/2 个射影转动。从 e₁ 出发有 5^L 个不同的球面点，最简分母都是 5 的幂。绕 x 轴的字母固定 e₁。', 'At L = 0 there is one empty word. At integer L ≥ 1 there are 6·5^(L − 1) reduced words of length exactly L. At the displayed integer stations L = 0 to 3, words of length at most L give (3·5^L − 1)/2 projective rotations. From e₁ they reach 5^L distinct sphere points, with powers of 5 as their least denominators. The letters about the x axis fix e₁.');
       case 'cage':
-        return L('四分之一转的词只生成八面体的 24 个转动：恒等 1、绕面轴 180° 3 个、±90° 6 个、绕棱轴 180° 6 个、绕顶点轴 ±120° 8 个；其中 12 个是赫维茨核，其余 12 个是它们乘 1 + i。', 'Quarter-turn words generate only the 24 rotations of the octahedron: the identity, 3 half turns about face axes, 6 quarter turns, 6 half turns about edge axes and 8 turns of ±120° about vertex axes; 12 of them form the Hurwitz core, the other 12 are those times 1 + i.');
+        return L('词长不限时，四分之一转生成八面体的 24 个转动：恒等转动 1 个，绕连接相对顶点的坐标轴转 180° 的 3 个、转 ±90° 的 6 个，绕连接相对棱中点的轴转 180° 的 6 个，绕连接相对三角面中心的轴转 ±120° 的 8 个。其中 12 个是赫维茨核，其余 12 个由 1 + i 左乘核中的元素得到。', 'At unrestricted word length, the quarter turns generate the 24 rotations of the octahedron: the identity, 3 half turns and 6 quarter turns about the coordinate axes joining opposite vertices, 6 half turns about axes through opposite edge midpoints, and 8 turns of ±120° about axes through the centers of opposite triangular faces. The Hurwitz core contains 12 of these rotations. The other 12 are obtained by left multiplication by 1 + i.');
       case 'collapse':
         return state.mode === 'transverse'
           ? L('同一根轴上的旋子彼此对易，它们的词只是绕 x 轴的转动 kα（cos α = −3/5）；所以节点留在 x = 0 上，三个节点的行列式为 0，detGram3 = 0。', 'Rotors about one axis commute, and their words are only the turns kα about x (cos α = −3/5); so the nodes stay on x = 0, any three have determinant 0 and detGram3 = 0.')
@@ -1729,36 +1828,38 @@
       gram: gg.st ? `detGram3 = ${fstr(gg.st.det)} ${gg.st.legal ? '≥' : '<'} 0` : `detGram3 ${approx(gg.det, 4)}`,
       fill: gf.st != null ? L(`${gf.rots} 个转动 · 余弦 ${fstr(gf.best.cos)}`, `${gf.rots} rotations · cosine ${fstr(gf.best.cos)}`) : `L ${approx(gf.v, 2)}`,
       cage: gc.st != null ? L(`${gc.rots} 个转动 ≤ 24`, `${gc.rots} rotations ≤ 24`) : `L ${approx(gc.v, 2)}`,
-      collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${approx(go.spin.gram, 4)}`,
-      bridge: gb.st ? `Σe = ${fstr(gb.st.loop)}` : `Σe ${approx(gb.loop, 3)}`
+      collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${spindleApprox(go.spin.gram, 4)}`,
+      bridge: `Σe ${gb.defectLabel}`
     }[s];
+    $('tau').innerHTML = railLabel(s, m);
     put('roKey', key);
     put('roKeySub', ` · ${L(...SCENE_NAME[s][state.lens])}`);
     put('roGram', gg.st ? `s = ${fstr(gg.st.s)} · 1/2, 1/4, ${fstr(gg.st.k31)} · B = ${fstr(gg.st.B)} · detGram3 = ${fstr(gg.st.det)} · 2√2` : `s ${approx(gg.s, 3)} · 1/2, 1/4, ${fix(gg.k31, 3)} · B ${approx(gg.B, 3)} · detGram3 ${approx(gg.det, 4)} · 2√2`);
-    put('roFill', gf.st != null ? `L = ${gf.k} · ${gf.rots} · ${gf.nodes} · ${ptStr(gf.best.node.pt)} · ${fstr(gf.best.cos)}` : `L ${approx(gf.v, 2)} · ${gf.rots} · ${gf.nodes} + ${gf.next} · ${ptStr(gf.best.node.pt)} · ${fstr(gf.best.cos)}`);
-    put('roCage', `${gc.st != null ? `L = ${gc.k}` : `L ${approx(gc.v, 2)}`} · ${seedName(gc.seed)} · ${gc.rots} · ${gc.nodes} · ${fstr(gc.best.cos)}`);
+    put('roFill', `L = ${gf.k} · ${gf.rots} · ${gf.nodes} · ${ptStr(gf.best.node.pt)} · ${fstr(gf.best.cos)}` + (gf.next ? L(` · 转动中 ${gf.next}`, ` · ${gf.next} in transit`) : ''));
+    put('roCage', `L = ${gc.k} · ${seedName(gc.seed)} · ${gc.rots} · ${gc.nodes} · ${fstr(gc.best.cos)}` + (gc.next ? L(` · 转动中 ${gc.next}`, ` · ${gc.next} in transit`) : ''));
     put(
       'roCollapse',
       go.mode === 'transverse'
         ? `${L('缺横向', 'no transverse')} · ${go.st != null ? `L = ${go.k}` : `L ${approx(go.v, 2)}`} · ${nodeCount(go.ring.nodes)} · detGram3 = 0`
-        : `${L('缺共轭', 'no conjugate')} · ${go.spin.st ? `ν = ${fstr(go.spin.st.nu)} · R = ${fstr(go.spin.st.R)} · ${fstr(go.spin.st.gram)}` : `ν ${approx(go.spin.nu, 3)} · R ${approx(go.spin.R, 4)} · ${fix(go.spin.gram, 4)}`}`
+        : `${L('共轭模式', 'conjugate mode')} · ${go.spin.st ? `ν = ${fstr(go.spin.st.nu)} · R = ${fstr(go.spin.st.R)} · ${fstr(go.spin.st.gram)}` : `ν ${spindleApprox(go.spin.nu, 3)} · R ${spindleApprox(go.spin.R, 4)} · ${spindleApprox(go.spin.gram, 4)}`}`
     );
-    put('roBridge', gb.st ? `λ = ${fstr(gb.st.lam)} · Σe = ${fstr(gb.st.loop)} · ${gb.st.locked}/6 · d₁e = ${fstr(gb.st.face)}` : `λ ${approx(gb.lam, 3)} · Σe ${approx(gb.loop, 3)} · ${gb.locked.filter(Boolean).length}/6 · d₁e ${approx(gb.face, 3)}`);
+    const locked = gb.st ? gb.st.locked : gb.locked.filter(Boolean).length;
+    // On the fixed simplex the bridge-face curl equals the loop sum, so both read the same label.
+    put('roBridge', `λ ${gb.lambdaLabel} · Σe ${gb.defectLabel} · ${locked}/6 · d₁e ${gb.defectLabel}`);
     put('roNote', readNote());
     put('scenePill', `${L(...LENS_NAME[state.lens])} <strong>${L(...SCENE_NAME[s][state.lens])}</strong>`);
     const pillKey = {
       gram: ['detGram3', gg.st ? fstr(gg.st.det) : fix(gg.det, 3)],
       fill: ['cos', fstr(gf.best.cos)],
       cage: [L('转动', 'turns'), String(gc.rots)],
-      collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : fix(go.spin.R, 3)],
-      bridge: ['Σe', gb.st ? fstr(gb.st.loop) : fix(gb.loop, 3)]
+      collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : spindleDecimal(go.spin.R, 3)]
     }[s];
-    const exactPill = { gram: !!gg.st, fill: true, cage: true, collapse: go.mode === 'transverse' || !!go.spin.st, bridge: !!gb.st }[s];
-    put('keyPill', `${pillKey[0]} <strong>${(exactPill ? '' : '≈ ') + pillKey[1]}</strong>`);
+    const exactPill = { gram: !!gg.st, fill: true, cage: true, collapse: go.mode === 'transverse' || !!go.spin.st }[s];
+    put('keyPill', s === 'bridge' ? `Σe <strong>${gb.defectLabel}</strong>` : `${pillKey[0]} <strong>${(exactPill ? '' : '≈ ') + pillKey[1]}</strong>`);
     $('hint').textContent = L('拖琥珀手柄改本卡的量 · 拖空白处转视角 · 空格播放', 'drag the amber handle to change the card · drag empty space to orbit · Space plays');
     $('formula').innerHTML = kept({
       gram: 'detGram3 = 1 + 2B − (κ₁₂ + κ₂₃ + κ₃₁) ≥ 0 · bell² = 8 · diag ∉ range g',
-      fill: 'κ(g) = 1/5 · #words(≤ L) = (3·5^L − 1)/2 · nodes = 5^L',
+      fill: L('整数 L · κ(g) = 1/5 · 约化词（≤ L）= (3·5^L − 1)/2 · e₁ 的球面端点 = 5^L', 'integer L · κ(g) = 1/5 · reduced words (≤ L) = (3·5^L − 1)/2 · e₁ sphere endpoints = 5^L'),
       cage: '24 = 1 + 3 + 6 + 6 + 8 · ‖u.doubled‖² = 4',
       collapse: state.mode === 'transverse' ? 'u × u = 0 ⇒ detGram3 = 0 · gap ≥ arcsin(3/13)' : 'R = 2ν/(1 + ν²) · detGram3 = κ · spread = R²/4',
       bridge: 'Σe = 3(1 − λ), Σ d₀f = 0, [y, x, x] = ‖x‖² y'
@@ -1792,18 +1893,24 @@
   }
 
   /* ---------- the rail ---------- */
-  const playBtn = $('playBtn');
-  let stopAt = null;
+  const playButtons = [$('play'), $('playBtn')];
+  let stopAt = null,
+    playStart = null,
+    wasPlaying = false;
   const rail = () => RAILS[state.scene];
+  /** The first station strictly in the chosen direction, bounded by the rail ends. */
+  function adjacentStation(t, direction, max) {
+    const next = direction > 0 ? Math.floor(t) + 1 : Math.ceil(t) - 1;
+    return clamp(next, 0, max);
+  }
   function settled(v) {
+    if (strictRail(state.scene, state.mode)) return v;
     const back = Math.round(v);
     return abs(v - back) < TINY ? back : v;
   }
   /** The rail label: an exact station, or the rounded value between two stations (never a bare ellipsis). */
-  function railLabel(scene, v) {
-    const { k, f } = split(v, RAILS[scene].max);
-    const at = { ...state.at, [scene]: v },
-      m = compute({ ...state, at });
+  function railLabel(scene, m) {
+    const { k, f, v } = m[scene];
     switch (scene) {
       case 'gram':
         return f > 0 ? `s ${approx(m.gram.s, 2)}` : `s = ${fstr(S_ST[k])}`;
@@ -1811,16 +1918,16 @@
       case 'cage':
         return f > 0 ? `L ${approx(v, 2)}` : `L = ${k}`;
       case 'collapse':
-        return state.mode === 'transverse' ? (f > 0 ? `L ${approx(v, 2)}` : `L = ${k}`) : f > 0 ? `ν ${approx(m.collapse.spin.nu, 3)}` : `ν = ${fstr(SPINDLE[k].nu)}`;
+        if (state.mode === 'transverse') return f > 0 ? `L ${approx(v, 2)}` : `L = ${k}`;
+        return m.collapse.spin.st ? `ν = ${fstr(m.collapse.spin.st.nu)}` : `ν ${spindleApprox(m.collapse.spin.nu, 3)}`;
       default:
-        return f > 0 ? `λ ${approx(m.bridge.lam, 3)}` : `λ = ${fstr(LAM[k])}`;
+        return `λ ${m.bridge.lambdaLabel}`;
     }
   }
   const clockOpts = {
     range: $('now'),
-    play: $('play'),
     speeds: $('speedChips'),
-    label: $('tau'),
+    keys: false,
     loop: false,
     rate: RAILS.gram.rate,
     // the arrow keys and the step button move by whole stations; the slider itself is continuous
@@ -1828,21 +1935,30 @@
     rangeStep: '0.01',
     max: RAILS.gram.max,
     t: STILL.gram,
-    format: (t) => railLabel(state.scene, settled(t)),
     onChange: (t, c) => {
-      playBtn.textContent = c.playing ? '❚❚' : '▷';
-      playBtn.setAttribute('aria-pressed', String(c.playing));
-      // the rail is continuous: a value between two stations stays there and reads as ≈; only a whole station is exact
-      state.at[state.scene] = settled(t);
-      // a card plays from its start up to its still and parks there; a step button plays one step
-      if (stopAt != null && c.playing && t >= stopAt - TINY) {
-        const s = stopAt;
-        stopAt = null;
-        c.pause();
-        c.set(s);
-        return;
+      const previous = state.at[state.scene];
+      if (playStart != null) {
+        t = playStart;
+        playStart = null;
+      } else if (TRV.reduceMotion && wasPlaying && t > previous) {
+        // The shared reduced-motion clock uses a tolerance when choosing its next station.
+        t = adjacentStation(previous, 1, c.max);
+        c.playing = t < c.max;
       }
+      // Store a deliberate snap in both the clock and the displayed state.
+      t = settled(t);
+      if (stopAt != null && c.playing && t >= stopAt) {
+        t = stopAt;
+        c.playing = false;
+      }
+      if (t !== c.t) c.set(t, true);
+      state.at[state.scene] = t;
+      wasPlaying = c.playing;
       if (!c.playing) stopAt = null;
+      for (const button of playButtons) {
+        button.textContent = c.playing ? '❚❚' : button.id === 'play' ? '▶' : '▷';
+        button.setAttribute('aria-pressed', String(c.playing));
+      }
       paint();
     }
   };
@@ -1852,27 +1968,44 @@
     const r = rail();
     clock.rate = r.rate;
     clock.step = 1;
-    $('now').step = '0.01';
+    $('now').step = state.scene === 'bridge' ? 'any' : '0.01';
     const at = Math.min(state.at[state.scene], r.max);
     clock.setMax(r.max, true);
     clock.set(at, true);
     state.at[state.scene] = at;
   }
-  // a focused slider steps by whole stations from the keyboard (the clock's step), not by the 0.01 of its drag
+  function playRail() {
+    // Restart only at the effective endpoint, even when the shared clock would restart earlier.
+    if (!clock.playing) playStart = clock.t === clock.max ? 0 : clock.t;
+    clock.play();
+  }
+  function toggleRail() {
+    stopBootPlay();
+    if (clock.playing) clock.pause();
+    else playRail();
+  }
+  function seekRail(key) {
+    clock.pause();
+    if (key === 'Home') clock.set(0);
+    else if (key === 'End') clock.set(clock.max);
+    else clock.set(adjacentStation(clock.t, RAIL_KEYS[key], clock.max));
+  }
+  // The focused rail adds vertical arrows and PageUp/PageDown to the document shortcuts.
   const RAIL_KEYS = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1, Home: 0, End: 0 };
   $('now').addEventListener('keydown', (ev) => {
     if (!(ev.key in RAIL_KEYS) || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     ev.preventDefault();
     stopBootPlay();
-    clock.pause();
-    if (ev.key === 'Home') clock.set(0);
-    else if (ev.key === 'End') clock.set(clock.max);
-    else clock.stepBy(RAIL_KEYS[ev.key]);
+    seekRail(ev.key);
   });
-  playBtn.addEventListener('click', () => {
-    stopBootPlay();
-    clock.toggle();
+  kit.keys({
+    ' ': toggleRail,
+    ArrowRight: () => seekRail('ArrowRight'),
+    ArrowLeft: () => seekRail('ArrowLeft'),
+    Home: () => seekRail('Home'),
+    End: () => seekRail('End')
   });
+  for (const button of playButtons) button.addEventListener('click', toggleRail);
   for (const id of ['rew', 'rewindBtn'])
     $(id).addEventListener('click', () => {
       stopBootPlay();
@@ -1893,7 +2026,7 @@
           started = true;
           clock.set(0);
           stopAt = target;
-          clock.play();
+          playRail();
         } else if (!inView && clock.playing) {
           // the reader did not choose this frame: the card waits on the nearest whole station
           clock.pause();
@@ -1910,8 +2043,10 @@
       bootIO = null;
     }
   }
-  $('play').addEventListener('click', stopBootPlay, true);
-  $('now').addEventListener('input', stopBootPlay, true);
+  $('now').addEventListener('input', () => {
+    stopBootPlay();
+    wasPlaying = false;
+  }, true);
   document.addEventListener(
     'keydown',
     (ev) => {
@@ -2000,7 +2135,7 @@
     const next = normMode(mode);
     if (next === state.mode) return;
     state.mode = next;
-    if (state.scene === 'collapse') clock.set(clock.t, true);
+    if (state.scene === 'collapse') clock.set(clock.t);
     aim(600);
   }
   const sChips = kit.chips($('sChips'), 's', (v) => steer('gram', () => clock.set(stationIn('gram', v))));
@@ -2025,12 +2160,9 @@
   function nextStep() {
     stopBootPlay();
     clock.pause();
-    // the station at or just below the present value: from between two stations the next one is the upper of them
-    const k = Math.floor(state.at[state.scene] + TINY),
-      end = rail().max;
-    if (k >= end) clock.set(0);
-    stopAt = (k >= end ? 0 : k) + 1;
-    clock.play();
+    if (clock.t === clock.max) clock.set(0);
+    stopAt = adjacentStation(clock.t, 1, clock.max);
+    playRail();
   }
   $('stageAct').addEventListener('click', nextStep);
   const camChips = kit.chips($('camChips'), 'cam', (v) => {
@@ -2066,7 +2198,7 @@
     clock.set(parked ? p.still : 0);
     if (!parked) {
       stopAt = p.still;
-      clock.play();
+      playRail();
     } else if (booting && p.play && TRV.embed && !TRV.still && !TRV.reduceMotion) bootAutoplay(p.still);
     paint();
   }
@@ -2142,9 +2274,7 @@
     ev.stopPropagation();
     ev.preventDefault();
     leave();
-    if (ev.key === 'Home') clock.set(0);
-    else if (ev.key === 'End') clock.set(clock.max);
-    else clock.stepBy(ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 1 : -1);
+    seekRail(ev.key);
   };
 
   /* ---------- the NUM box and the numbers of the drawer: computed once, when the page opens ---------- */
@@ -2220,7 +2350,7 @@
     traces: () => BENCH.traces.join(', '),
     p13: () => `(2, 2, −1, 2) · e₁ = ${ptStr(P13)}`,
     cage: () => BENCH.cage.join(', '),
-    classes: () => `${BENCH.classes.id} + ${BENCH.classes.face180} + ${BENCH.classes.quarter} + ${BENCH.classes.edge180} + ${BENCH.classes.third} = 24`,
+    classes: () => `${BENCH.classes.id} + ${BENCH.classes.vertex180} + ${BENCH.classes.quarter} + ${BENCH.classes.edge180} + ${BENCH.classes.third} = 24`,
     hurwitz: () => `${BENCH.coreUnit}/12, ${BENCH.coreIn}/12`,
     orbits: () => `e₁: ${BENCH.orbits.e1[5]}, (2, 3, 6)/7: ${BENCH.orbits.g236[5]}`,
     ring: () => `${BENCH.ring.onCircle}/${BENCH.ring.nodes[4]}, ${BENCH.ring.flat}/${BENCH.ring.triples}`,
@@ -2229,7 +2359,7 @@
     loop: () => BENCH.loop.join(', '),
     locked: () => BENCH.locked.map((n) => `${n}/6`).join(', '),
     exact: () => `d₂F = 0: ${BENCH.d2bad.every((n) => n === 0) ? '5/5' : '—'}, ${L('锥', 'cone')} ${BENCH.coneBad.every((n) => n === 0) ? '5/5' : '—'}`,
-    absorb: () => `${BENCH.absorb}/6`
+    absorb: () => `[y, x, x] = [x, x, y] = 5y (${BENCH.absorb}/6)`
   };
   /** The text of the NUM box. */
   function numText(say) {
@@ -2240,8 +2370,8 @@
       c = B.classes,
       r = B.ring;
     return say(
-      `打开页面时由脚本用整数与分数现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：探针 s = 1、1/2、0、−1/2、−1 的 detGram3 依次为 ${list(B.probe)}，与 1/4 + s/2 − s²/2 相符 ${B.closed}/5，B² = κ₁₂κ₂₃κ₃₁ 成立 ${B.bLedger}/5；LDLᵀ 第三个主元等于 2·detGram3 ${B.pivotOk}/5，三个主元全非负 ${B.legal}/5；整四元数三元组 (1, pHalf, qHalf) 与 (1, pHalf, (0, 1, 1, 0)) 的 detGram3 依次为 ${B.triads.map((t) => t.gram).join(say('、', ' and '))}，κ 与 B 和探针在 s = 1、0 处相符 ${B.triads.filter((t) => t.ok).length}/2；在 ℚ(√2) 中 bell² = ${B.bellSq} ${yes(B.bellOk, say)}；十六个确定性 ±1 赋值的 CHSH 最大为 ${B.lhv}；Z ⊗ Z + X ⊗ X 的特征值为 ${list(B.zzxx.map((x) => fix(x, 0)))}，所以 CHSH 的最大期望是 2√2 ≈ ${fix(B.tsirelson, 6)}；4 × 4 表的翻转对角 (${B.diag.join(', ')}) 与每一行在对角处不同 ${B.mismatches}/4，${B.inRange ? '在' : '不在'}行集合中。卡 2：六个生成元范数 5、κ = 1/5 成立 ${B.norm5}/6；长度 ≤ 0、1、2、3 的词给出 ${list(B.words)} 个转动，与 (3·5^L − 1)/2 = ${list(B.free)} 相符，从 e₁ 出发的节点 ${list(B.nodes)} 个；最近节点 ${list(B.bestNodes)}，余弦 ${list(B.gaps)}；转动圆弧的终点与精确节点的最大偏差 ${B.pathDev.toExponential(1)}（浮点）；长度 1–3 的 ${u.words} 个词都恰有一个右门 conj(g) 使 q·conj(g) 的坐标全被 5 整除且就是末字母 ${u.one}/${u.words}，ψ<sub>XY</sub> = (${u.psiXY.join(', ')})、ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) 的分辨 ${yes(u.order, say)}；FRACTRAN [1/5] 从 125 走 ${fr.run.join(' → ')}，在 1 停机后不变 ${yes(fr.stable, say)}；迹代表 ${list(B.traces)} 与 κ = 1/5 的偶切比雪夫值相符 ${yes(B.traceOk, say)}，与 sin((2n + 1)θ)/sin θ 的最大偏差 ${B.traceDev.toExponential(1)}（浮点）；20 − (−2/5)² = ${B.margin}；${B.ledger.fives}/${B.ledger.total} 个节点的分母只含素数 5，等于目标的节点 ${B.ledger.hits} 个，目标分母的账本为 ${ledgerText(B.ledger.target)}，(2, 2, −1, 2) 把 e₁ 送到目标 ${yes(B.ledger.p13, say)}。卡 3：p = 2 的词给出 ${list(B.cage)} 个转动；按转角 ${c.id} + ${c.face180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24；十二个赫维茨核代表模方为 4 ${B.coreUnit}/12、都在笼中 ${B.coreIn}/12，核与 (1 + i)·核合起来恰为笼 ${yes(B.cosetOk, say)}；从 e₁ 出发 ${list(B.orbits.e1)} 个节点，从 (2, 3, 6)/7 出发 ${list(B.orbits.g236)} 个；最近余弦停在 ${B.cageGaps.e1}（e₁）与 ${B.cageGaps.g236}（(2, 3, 6)/7）。卡 4：同轴的词给出 ${list(r.nodes)} 个节点，在 x = 0 上 ${r.onCircle}/${r.nodes[4]}，三点行列式为 0 ${r.flat}/${r.triples}，对应四元数的 detGram3 = 0 ${r.quatFlat}/${r.triples}，两轴叉积的长度 ${fix(r.axisCross, 0)}；余弦 ${list(r.gaps)}，余弦平方都不超过 160/169 ${r.under}/${r.nodes[4]}；大圆倍增 detGram3(a, b, triad(b, a, b)) = 0 ${B.doubling.zero}/${B.doubling.pairs}；纺锤五站的 detGram3 = κ · spread = R²/4 依次为 ${list(B.spindle.map((s) => s.gram))}，相符 ${B.spindle.filter((s) => s.ok).length}/5。卡 5：五站的闭链和 ${list(B.loop)}，锁住的节点 ${list(B.locked.map((n) => n + '/6'))}；在中心与六个节点的全单纯形上，d₁e 非零的三元组 ${list(B.faces)} 个（共 ${B.triples}），d₂(d₁e) 非零的四元组 ${list(B.d2bad)} 个（共 ${B.quads}），从中心的锥重建面值不符 ${list(B.coneBad)} 处；六条环弧上 [y, x, x] = [x, x, y] = 5y ${B.absorb}/6。数值演示，不是证明。`,
-      `Computed in integers and fractions by the script when the page opens, single instances of the theorems and literature results above; it does not check their hypotheses. Card 1: detGram3 at the probe stations s = 1, 1/2, 0, −1/2 and −1 is ${list(B.probe)}, agreeing with 1/4 + s/2 − s²/2 at ${B.closed}/5, with B² = κ₁₂κ₂₃κ₃₁ at ${B.bLedger}/5; the third LDLᵀ pivot equals 2·detGram3 at ${B.pivotOk}/5 and all three pivots are nonnegative at ${B.legal}/5; the integer-quaternion triads (1, pHalf, qHalf) and (1, pHalf, (0, 1, 1, 0)) have detGram3 ${B.triads.map((t) => t.gram).join(' and ')}, with κ and B matching the probe at s = 1 and 0 for ${B.triads.filter((t) => t.ok).length}/2; in ℚ(√2), bell² = ${B.bellSq} ${yes(B.bellOk, say)}; the largest CHSH value of the sixteen deterministic ±1 assignments is ${B.lhv}; Z ⊗ Z + X ⊗ X has eigenvalues ${list(B.zzxx.map((x) => fix(x, 0)))}, so the largest CHSH expectation is 2√2 ≈ ${fix(B.tsirelson, 6)}; the flipped diagonal (${B.diag.join(', ')}) of the 4 × 4 table differs from each row on the diagonal at ${B.mismatches}/4 and is ${B.inRange ? '' : 'not '}a row. Card 2: the six generators have norm 5 and κ = 1/5 at ${B.norm5}/6; the words of length ≤ 0, 1, 2, 3 give ${list(B.words)} rotations, agreeing with (3·5^L − 1)/2 = ${list(B.free)}, and ${list(B.nodes)} nodes from e₁; the nearest nodes are ${list(B.bestNodes)} with cosines ${list(B.gaps)}; the turning arcs end on the exact nodes within ${B.pathDev.toExponential(1)} (floating point); each of the ${u.words} words of length 1 to 3 has exactly one right gate conj(g) for which every coordinate of q·conj(g) is divisible by 5, its last letter, at ${u.one}/${u.words}, and the separation of ψ<sub>XY</sub> = (${u.psiXY.join(', ')}) from ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) ${yes(u.order, say)}; FRACTRAN [1/5] runs ${fr.run.join(' → ')} from 125 and stays at 1 after halting: ${yes(fr.stable, say)}; the trace representatives ${list(B.traces)} agree with the even Chebyshev values at κ = 1/5: ${yes(B.traceOk, say)}, and differ from sin((2n + 1)θ)/sin θ by at most ${B.traceDev.toExponential(1)} (floating point); 20 − (−2/5)² = ${B.margin}; ${B.ledger.fives}/${B.ledger.total} nodes have only the prime 5 in their denominators, ${B.ledger.hits} node equals the target, the target's denominator has the ledger ${ledgerText(B.ledger.target)}, and (2, 2, −1, 2) takes e₁ to the target: ${yes(B.ledger.p13, say)}. Card 3: the p = 2 words give ${list(B.cage)} rotations; by angle ${c.id} + ${c.face180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24; the twelve Hurwitz core representatives have squared norm 4 at ${B.coreUnit}/12 and lie in the cage at ${B.coreIn}/12, and the core with (1 + i)·core is exactly the cage: ${yes(B.cosetOk, say)}; ${list(B.orbits.e1)} nodes from e₁ and ${list(B.orbits.g236)} from (2, 3, 6)/7; the nearest cosine stays at ${B.cageGaps.e1} (e₁) and ${B.cageGaps.g236} ((2, 3, 6)/7). Card 4: the co-axial words give ${list(r.nodes)} nodes, on x = 0 at ${r.onCircle}/${r.nodes[4]}, with a zero three-point determinant at ${r.flat}/${r.triples} triples and detGram3 = 0 of their quaternions at ${r.quatFlat}/${r.triples}; the cross product of the two axes has length ${fix(r.axisCross, 0)}; cosines ${list(r.gaps)}, every squared cosine at most 160/169 at ${r.under}/${r.nodes[4]}; great-circle doubling detGram3(a, b, triad(b, a, b)) = 0 at ${B.doubling.zero}/${B.doubling.pairs}; the spindle's detGram3 = κ · spread = R²/4 at the five stations is ${list(B.spindle.map((s) => s.gram))}, agreeing at ${B.spindle.filter((s) => s.ok).length}/5. Card 5: the loop sums at the five stations are ${list(B.loop)}, the locked nodes ${list(B.locked.map((n) => n + '/6'))}; on the full simplex of the hub and the six nodes, d₁e is nonzero on ${list(B.faces)} triples (of ${B.triples}), d₂(d₁e) on ${list(B.d2bad)} quadruples (of ${B.quads}), and the cone from the hub rebuilds the face values with ${list(B.coneBad)} failures; [y, x, x] = [x, x, y] = 5y on the six ring arcs at ${B.absorb}/6. A numerical illustration, not a proof.`
+      `打开页面时由脚本用整数与分数现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：探针 s = 1、1/2、0、−1/2、−1 的 detGram3 依次为 ${list(B.probe)}，与 1/4 + s/2 − s²/2 相符 ${B.closed}/5，B² = κ₁₂κ₂₃κ₃₁ 成立 ${B.bLedger}/5；LDLᵀ 第三个主元等于 2·detGram3 ${B.pivotOk}/5，三个主元全非负 ${B.legal}/5；整四元数三元组 (1, pHalf, qHalf) 与 (1, pHalf, (0, 1, 1, 0)) 的 detGram3 依次为 ${B.triads.map((t) => t.gram).join(say('、', ' and '))}，κ 与 B 和探针在 s = 1、0 处相符 ${B.triads.filter((t) => t.ok).length}/2；在 ℚ(√2) 中 bell² = ${B.bellSq} ${yes(B.bellOk, say)}；十六个确定性 ±1 赋值的 CHSH 最大为 ${B.lhv}；Z ⊗ Z + X ⊗ X 的特征值为 ${list(B.zzxx.map((x) => fix(x, 0)))}，所以 CHSH 的最大期望是 2√2 ≈ ${fix(B.tsirelson, 6)}；4 × 4 表的翻转对角 (${B.diag.join(', ')}) 与每一行在对角处不同 ${B.mismatches}/4，${B.inRange ? '在' : '不在'}行集合中。卡 2：六个生成元范数 5、κ = 1/5 成立 ${B.norm5}/6；长度 ≤ 0、1、2、3 的词给出 ${list(B.words)} 个转动，与 (3·5^L − 1)/2 = ${list(B.free)} 相符，从 e₁ 出发的节点 ${list(B.nodes)} 个；最近节点 ${list(B.bestNodes)}，余弦 ${list(B.gaps)}；转动圆弧的终点与精确节点的最大偏差 ${B.pathDev.toExponential(1)}（浮点）；长度 1–3 的 ${u.words} 个词都恰有一个右门 conj(g) 使 q·conj(g) 的坐标全被 5 整除且就是末字母 ${u.one}/${u.words}，ψ<sub>XY</sub> = (${u.psiXY.join(', ')})、ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) 的分辨 ${yes(u.order, say)}；FRACTRAN [1/5] 从 125 走 ${fr.run.join(' → ')}，在 1 停机后不变 ${yes(fr.stable, say)}；迹代表 ${list(B.traces)} 与 κ = 1/5 的偶切比雪夫值相符 ${yes(B.traceOk, say)}，与 sin((2n + 1)θ)/sin θ 的最大偏差 ${B.traceDev.toExponential(1)}（浮点）；20 − (−2/5)² = ${B.margin}；${B.ledger.fives}/${B.ledger.total} 个节点的分母只含素数 5，等于目标的节点 ${B.ledger.hits} 个，目标分母的账本为 ${ledgerText(B.ledger.target)}，(2, 2, −1, 2) 把 e₁ 送到目标 ${yes(B.ledger.p13, say)}。卡 3：在 L = 0 至 5，p = 2 的词依次给出 ${list(B.cage)} 个转动；按转角与转轴分类 ${c.id} + ${c.vertex180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24；十二个赫维茨核代表模方为 4 ${B.coreUnit}/12、都在笼中 ${B.coreIn}/12，核与 (1 + i)·核合起来恰为笼 ${yes(B.cosetOk, say)}；从 e₁ 出发 ${list(B.orbits.e1)} 个节点，从 (2, 3, 6)/7 出发 ${list(B.orbits.g236)} 个；词长不限时，最近点的余弦分别为 ${B.cageGaps.e1}（e₁）和 ${B.cageGaps.g236}（(2, 3, 6)/7）。卡 4：同轴的词给出 ${list(r.nodes)} 个节点，在 x = 0 上 ${r.onCircle}/${r.nodes[4]}，三点行列式为 0 ${r.flat}/${r.triples}，对应四元数的 detGram3 = 0 ${r.quatFlat}/${r.triples}，两轴叉积的长度 ${fix(r.axisCross, 0)}；余弦 ${list(r.gaps)}，余弦平方都不超过 160/169 ${r.under}/${r.nodes[4]}；大圆倍增 detGram3(a, b, triad(b, a, b)) = 0 ${B.doubling.zero}/${B.doubling.pairs}；纺锤五站的 detGram3 = κ · spread = R²/4 依次为 ${list(B.spindle.map((s) => s.gram))}，相符 ${B.spindle.filter((s) => s.ok).length}/5。卡 5：五站的闭链和 Σ e_λ 为 ${list(B.loop)}，锁住的节点 ${list(B.locked.map((n) => n + '/6'))}；在中心与六个节点的全单纯形上，d₁e_λ 非零的三元组 ${list(B.faces)} 个（共 ${B.triples}），d₂(d₁e_λ) 非零的四元组 ${list(B.d2bad)} 个（共 ${B.quads}），从中心的锥重建面值不符 ${list(B.coneBad)} 处；环弧上 [y, x, x] = [x, x, y] = 5y，与 y 在同一条射影射线上（${B.absorb}/6 条）。数值演示，不是证明。`,
+      `Computed in integers and fractions by the script when the page opens, single instances of the theorems and literature results above; it does not check their hypotheses. Card 1: detGram3 at the probe stations s = 1, 1/2, 0, −1/2 and −1 is ${list(B.probe)}, agreeing with 1/4 + s/2 − s²/2 at ${B.closed}/5, with B² = κ₁₂κ₂₃κ₃₁ at ${B.bLedger}/5; the third LDLᵀ pivot equals 2·detGram3 at ${B.pivotOk}/5 and all three pivots are nonnegative at ${B.legal}/5; the integer-quaternion triads (1, pHalf, qHalf) and (1, pHalf, (0, 1, 1, 0)) have detGram3 ${B.triads.map((t) => t.gram).join(' and ')}, with κ and B matching the probe at s = 1 and 0 for ${B.triads.filter((t) => t.ok).length}/2; in ℚ(√2), bell² = ${B.bellSq} ${yes(B.bellOk, say)}; the largest CHSH value of the sixteen deterministic ±1 assignments is ${B.lhv}; Z ⊗ Z + X ⊗ X has eigenvalues ${list(B.zzxx.map((x) => fix(x, 0)))}, so the largest CHSH expectation is 2√2 ≈ ${fix(B.tsirelson, 6)}; the flipped diagonal (${B.diag.join(', ')}) of the 4 × 4 table differs from each row on the diagonal at ${B.mismatches}/4 and is ${B.inRange ? '' : 'not '}a row. Card 2: the six generators have norm 5 and κ = 1/5 at ${B.norm5}/6; the words of length ≤ 0, 1, 2, 3 give ${list(B.words)} rotations, agreeing with (3·5^L − 1)/2 = ${list(B.free)}, and ${list(B.nodes)} nodes from e₁; the nearest nodes are ${list(B.bestNodes)} with cosines ${list(B.gaps)}; the turning arcs end on the exact nodes within ${B.pathDev.toExponential(1)} (floating point); each of the ${u.words} words of length 1 to 3 has exactly one right gate conj(g) for which every coordinate of q·conj(g) is divisible by 5, its last letter, at ${u.one}/${u.words}, and the separation of ψ<sub>XY</sub> = (${u.psiXY.join(', ')}) from ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) ${yes(u.order, say)}; FRACTRAN [1/5] runs ${fr.run.join(' → ')} from 125 and stays at 1 after halting: ${yes(fr.stable, say)}; the trace representatives ${list(B.traces)} agree with the even Chebyshev values at κ = 1/5: ${yes(B.traceOk, say)}, and differ from sin((2n + 1)θ)/sin θ by at most ${B.traceDev.toExponential(1)} (floating point); 20 − (−2/5)² = ${B.margin}; ${B.ledger.fives}/${B.ledger.total} nodes have only the prime 5 in their denominators, ${B.ledger.hits} node equals the target, the target's denominator has the ledger ${ledgerText(B.ledger.target)}, and (2, 2, −1, 2) takes e₁ to the target: ${yes(B.ledger.p13, say)}. Card 3: across L = 0 to 5 the p = 2 words give ${list(B.cage)} rotations; by angle and axis ${c.id} + ${c.vertex180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24; the twelve Hurwitz core representatives have squared norm 4 at ${B.coreUnit}/12 and lie in the cage at ${B.coreIn}/12, and the core with (1 + i)·core is exactly the cage: ${yes(B.cosetOk, say)}; ${list(B.orbits.e1)} nodes from e₁ and ${list(B.orbits.g236)} from (2, 3, 6)/7; at unrestricted word length the nearest points have cosines ${B.cageGaps.e1} (e₁) and ${B.cageGaps.g236} ((2, 3, 6)/7). Card 4: the co-axial words give ${list(r.nodes)} nodes, on x = 0 at ${r.onCircle}/${r.nodes[4]}, with a zero three-point determinant at ${r.flat}/${r.triples} triples and detGram3 = 0 of their quaternions at ${r.quatFlat}/${r.triples}; the cross product of the two axes has length ${fix(r.axisCross, 0)}; cosines ${list(r.gaps)}, every squared cosine at most 160/169 at ${r.under}/${r.nodes[4]}; great-circle doubling detGram3(a, b, triad(b, a, b)) = 0 at ${B.doubling.zero}/${B.doubling.pairs}; the spindle's detGram3 = κ · spread = R²/4 at the five stations is ${list(B.spindle.map((s) => s.gram))}, agreeing at ${B.spindle.filter((s) => s.ok).length}/5. Card 5: the loop sums Σ e_λ at the five stations are ${list(B.loop)}, the locked nodes ${list(B.locked.map((n) => n + '/6'))}; on the full simplex of the hub and the six nodes, d₁e_λ is nonzero on ${list(B.faces)} triples (of ${B.triples}), d₂(d₁e_λ) on ${list(B.d2bad)} quadruples (of ${B.quads}), and the cone from the hub rebuilds the face values with ${list(B.coneBad)} failures; on the ring arcs, [y, x, x] = [x, x, y] = 5y, on the same projective ray as y (${B.absorb}/6 arcs). A numerical illustration, not a proof.`
     );
   }
   for (const [lang, say] of [
@@ -2297,7 +2427,7 @@
         moving: o.f > 0,
         mode: o.mode,
         transverse: { L: o.v, nodes: o.ring.nodes, best: { node: ptStr(o.ring.best.node.pt), cos: fstr(o.ring.best.cos), gapDeg: o.ring.best.gap / DEG }, nodePoints: RING.nodes.filter((n) => n.depth <= o.k).map((n) => ptStr(n.pt)) },
-        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.R > 0 ? o.spin.dphi : null, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
+        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.dphi, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
       },
       bridge: { k: b.k, moving: b.f > 0, lam: b.lam, loop: b.loop, g: b.g, back: b.back, locked: b.locked, lockedCount: b.locked.filter(Boolean).length, face: b.face, exact: b.st ? { lam: fstr(b.st.lam), loop: fstr(b.st.loop), face: fstr(b.st.face), locked: b.st.locked } : null, f: F_RING, bridge: [BRIDGE + 1, BRIDGE + 2] },
       layers: layers(),
