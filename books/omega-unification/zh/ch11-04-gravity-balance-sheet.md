@@ -80,6 +80,20 @@ $$
 
 若第一问与第四问共用原五座费米子塔、九份周期复标量家族和八份周期复弱双态，取规范匹配的物理质量盒及 $M_{\rm KK}=2\times10^{16}\,\mathrm{GeV}$。沿半径变分固定四维外度量、物理体质量、无量纲味联络、紧致空间形状及短线 Wilson 参数 $d$（$|d|\le10^{-3}$）。一圈物质非零绕行项随半径增大而上升，因此匹配点附近若要使半径驻定，其余势项对 $\log M_{\rm KK}$ 的导数之和须大于 $0.0820733\,M_{\rm KK}^4$。[书面推导与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/92a00e9166783878e502aa26335901f41e766c8a/experiments/ch39-omega-research/replay/ch39-periodic-scalars-nonzero-winding-radial.md)
 
+第二问的手征通量也给第四问设下一个曲率符号限制。首枚正非平凡黎曼零点在十九点贝伦德球壳的时钟中给出平坦酉扭转，原秩五内丛在物理取向下有 $\operatorname{ind}D_E^+=\int_{T^4}\operatorname{ch}_2(E)=+3$，因此其曲率 $F$ 必在某处非零。这里的有限 RH 输入是这枚实际零点的纵坐标。整数绕数由有限搜索按质量目标选取，平坦扭转保持曲率荷。四环面拓扑、标记和荷三扇区在此模型中预先给定，从共同作用动力学导出它们仍属开放问题。[首枚零点与秩五构造](https://github.com/the-omega-institute/trureturing-experiments/blob/4a06a5461c643fb0557e5f4aa141149394644e1c/experiments/ch39-omega-research/replay/ch39-first-zero-traceless-flat-completion.md)
+
+在经典八维二导数 Einstein 引力中，设 $\kappa_8>0$，内空间为光滑、闭且连通的 $T^4$，静态翘曲度规为 $G=e^{2A(y)}(g_4+\bar h)$，外部为 Lorentzian Einstein 度规 $\operatorname{Ric}(g_4)=\lambda_4g_4$，取圆球 Ricci 曲率为正。由该度规的 Einstein 方程，总应力的外块正比于 $g_4$，外内混合块为零。对内向量 $v$ 和 $g_4$ 单位类时向量 $U$，记混合零向量 $N_v=|v|_{\bar h}U+v$ 上的总应力为 $S(v,v)=T(N_v,N_v)$。按来源的书面论证（`ARGUED`），零向 Einstein 方程消去裸宇宙学项。对任一非零的加权调和一形式 $\eta$，Bochner 恒等式给出
+
+$$
+0=\lambda_4\int_{T^4}|\eta|^2\,d\mu
+  +\kappa_8\int_{T^4}S(\eta^\sharp,\eta^\sharp)\,d\mu
+  +D_\eta,\qquad D_\eta\ge0.
+$$
+
+这里 $d\mu=e^{6A}dV_{\bar h}$，范数和升指标用 $\bar h$，$D_\eta$ 是梯度平方项之和。只要总应力满足混合零能量条件 $S\ge0$，就有 $\lambda_4\le0$。若 $\lambda_4=0$，四个独立的加权调和一形式组成平行余标架，翘曲恒定、内度规平坦，且所有混合零应力为零。[加权 Hodge 论证，式 (1)–(3)](https://github.com/the-omega-institute/trureturing-experiments/blob/23f8b99d0056b3db23062ddc73b1b7119879749e/experiments/ch39-omega-research/replay/ch39-weighted-hodge-torus-nec.md#null-contraction-and-one-form-identity)
+
+对这组纯内部通量，度规变分固定 Wilson 标记路径，正定动能权 $B=17I+C^2$（$C$ 为 Wilson 和乐定义的自伴算子）使规范应力在每个混合零方向非负，并在某处的某个方向严格为正。若其余源也满足混合零能量条件，零曲率情形即被排除，故 **$\lambda_4<0$**，外部最大对称时截面曲率为 $\lambda_4/3<0$。纯规范源的独立迹推导也给出这个负号。要在同一静态 Einstein 设定下得到观测所需的正曲率，其余源必须补入足够的负混合零应力。第二问的动力学三代选择与相互作用手征格点测度、第四问的洛伦兹自旋二极限、绝对牛顿标定与辐射稳定的微正宇宙学项均仍为 `OPEN`。[通量的混合应力](https://github.com/the-omega-institute/trureturing-experiments/blob/23f8b99d0056b3db23062ddc73b1b7119879749e/experiments/ch39-omega-research/replay/ch39-weighted-hodge-torus-nec.md#scalar-and-gauge-matter) · [纯规范源的迹推导](https://github.com/the-omega-institute/trureturing-experiments/blob/6372c66d6f0d91fdb258c479a1e2291673478e33/experiments/ch39-omega-research/replay/ch39-torus-warp-yang-mills-traces.md)
+
 但在**第一性原理的无循环推导**一侧，真正的核心问题依然完整地立在原地：
 
 ## 两个圆弧矩能否确定无质量谱权重？ {#ou-octant-spectral-residue}
@@ -289,6 +303,14 @@ $$
 
 取同一组共轭配对、零点高度至少为 $14$ 的有限 RH 样本，在 $\theta^*$ 平衡双臂设置下判别同一路径的正反方向。若每个方向的端口概率估计绝对误差至多为 $10^{-4}$，这两个概率的间隔须严格超过 $2\times10^{-4}$ 才保证区间分离。沿 $333$ 最后一个保证可辨的帧是第 $2$ 帧，沿 $000$ 是第 $9$ 帧。这个深度针对已选路径和经过标定的概率读数。把读数转成钟速或力还需要指定钟或测力计与路径的耦合。[区间复算 --frame-signals](https://github.com/the-omega-institute/trureturing-books/blob/3b32d58992180ea63d2017ea39f8f7a86f056e5a/books/omega-unification/replay/prime-octant-log-clock.py)
 
+**一条内部射线能找回被旋子门隐去的地址吗？** 固定根坐标架，在每个候选子胞中照射同一条局部射线 $[1:1:1]$。将返回的物理射线写成正坐标 $x=B_w(1,1,1)^{\mathsf T}$，读出 $z=x/\sum_i x_i$。若某一坐标大于其余两坐标之和，首位就是对应的角胞，减去另两坐标即可退回上一级。若三个坐标都没有占优，首位是中心胞，上一层坐标正比于 $(\sum_jx_j-2x_i)_i$。给定深度即可逐位读回。若省去深度，地址末尾追加中心步会使局部射线仅作标量倍增。
+
+一帧的 $64$ 个标记中，按三坐标最大绝对差衡量，最小间距是 $2/45$，共九对达到。用新单位种子另读末帧的 §38.18 双侧门，九对中仅有地址 `030` 和 `033` 的带符号输出相同，两者都返回 $+1$。对应射线读数是 $(5,2,2)/9$ 与 $(3,1,1)/5$。每个坐标的误差严格小于 $1/45$ 时，可恢复全部地址；等于 $1/45$ 时，两读数的中点已无法区分这对地址。[有理数穷举](https://github.com/the-omega-institute/trureturing-books/blob/148bd16210bb112c9def467f396e7e2a3e62f108/books/omega-unification/replay/prime-octant-log-clock.py)
+
+若两路在末帧之前共同经过 $h$ 帧 `333`，记 $m=(1,1,1)/3$，则标记变为 $m+(-1/8)^h(z-m)$。坐标误差的逆向放大倍数恰为 $8^h$。令几何误差半径为 $r_h=1/(45\cdot8^h)$。其二、三、五进绝对值依次是 $8^h,9,5$，恰与实绝对值乘得一。取地址高度 $64^h$ 后，正系数级数 $\sum_{h\ge0}r_h64^{-hs}$ 是几何级数，在实收敛边界 $s=-1/2$ 有简单极点。此处的指数来自所选地址高度。
+
+再指定一个三端口读出。每次独立制备辅助比特 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$，从有限共轭配对样本抽取零点 $\rho$，每对内的权重相等。只在 $|1\rangle$ 支路施加相位 $(\rho-1)/\rho$。测得 $X=+$ 时按标记的三个坐标抽样，其余情况均匀抽样，只保留最终端口。把 $c$ 记为凯莱相位的加权均值，则 $X=+$ 的概率为 $\lambda=(1+c)/2$。样本高度至少为 $14$ 时，冻结 RH 给出 $\lambda\ge784/785$。在已知标定下，端口概率的可辨半径是 $\lambda/(45\cdot8^h)$。对 $h\ge1$，要使每个地址的误判率均不超过 $5\%$，独立制备次数的上下界同阶，均为 $64^h/\lambda^2$ 量级。[最坏地址对与三端口读数的上下界](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7377296858)
+
 **观察者怎样抽取一条路径？** 从全部子胞一致定向的边界读出贝里相位大小 $\phi_j$，它们因球面面积可加而满足 $\sum_j\phi_j=\pi/4$。在同一个双臂探测器上，设 $K=c\sin\theta^*$，比较两组系综，一组始终正向绕行，另一组始终反向绕行。每次先抽取子胞，再测其端口概率。若每帧的 $64$ 个地址等权，$h$ 帧后平均端口概率差渐近于 $K\pi/(4\cdot64^h)$。若按球面面积抽取，单是三条同角路径就使平均差满足 $\liminf_{h\to\infty} h^4\mathbb E_{\mathrm{面积}}\Delta\ge K/(108\pi)$。两帧后除去相同的 $K$，两种读数分别约为 $0.000192$ 和 $0.000727$。这项实验平均各路径的条件概率。要让不同子胞的振幅相干相加，还须指定各条路径的相对相位与振幅。[路径测度、面积上界与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370559946)
 
 **保留路径标签，还能看见两条圆弧的相位差吗？** 把地址 $000$ 和 $333$ 制备成两条相干臂，循环方向共同取正或共同取负。设 $\delta_h=\phi_{000}(h)-\phi_{333}(h)$。在第一臂加参考角 $\theta^*$，只让这一臂经过前述共轭配对的零点相位。若第一臂强度为 $p$，第二臂为 $1-p$，两种方向在同一端口的概率差大小为 $2\sqrt{p(1-p)}\,c\sin\theta^*\,|\sin\delta_h|$。若两臂都经历同一个零点相位，它作为公共相位消去。若把路径复制进两个正交的记忆标签，再忽略标签，两种方向的端口概率都为 $1/2$。在这两个标签的和、差基中测量并按结果分组，便得到符号相反的两条干涉项，每组的概率为 $1/2$。[环境偏迹与记录格拉姆矩阵](lean:D5/S3/Quantum/Decoherence/EnvironmentMarginalChannel.environment_marginal_channel) · [探测器的联合概率与路径擦除](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370864829)
@@ -322,6 +344,26 @@ $$
 **早晚标记能从圆弧相位本身读出多少方向信息？** 固定探测器，只给它一份新制备的态 $\sqrt p\,|A\rangle+\sqrt{1-p}\,e^{i\sigma\delta_h}|B\rangle$，方向为 $\sigma=\pm1$。两种态的迹距离为 $t=2\sqrt{p(1-p)}|\sin\delta_h|$，重叠模为 $s=\sqrt{1-t^2}$。若探测器以相同概率 $\varepsilon>0$ 给出早晚标记，并在其余样本上仅将振幅乘以 $\sqrt{1-\varepsilon}$，则条件标记偏差最大为 $b=t$。在被标记的样本上测量泡利 $Y$ 可达到它。若两个输入先经历同一实退相干因子 $c$，精确上界变为 $|c|t$。若只固定标记概率，并允许探测器扰动其余样本，对纯态可达到的最大偏差为 $\sqrt{u(2-u)}$，其中 $u=\min(1,(1-s)/\varepsilon)$。[格拉姆矩阵构造与固定未决率判别](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7373720963) · [Bagan 等的固定未决率判别](https://doi.org/10.1103/PhysRevA.86.040303)
 
 第 $64$ 帧即使取单位可见度，在 $\varepsilon=1/100$ 时，保持存活态的装置也只有 $b<0.000006782$；允许扰动后仍有 $b<0.000067816$。要单凭该相位把标记准确率提高到 $3/4$，标记概率最多约为 $1.71637\times10^{-10}$。前述 1037 次排程用的是能按方向交换吸收位置的外部探测器。比较这两项实验，即可检验方向信息是由哪一环节提供的。连续相干往返后，探测器收到的态可能已经积累了更大的相位，需要用实际输入重算。[第 64 帧区间复算](https://github.com/the-omega-institute/trureturing-books/blob/64eaf17e623e0b47ea895218dd77da9a634da642/books/omega-unification/replay/prime-octant-log-clock.py)
+
+**在发生损失的那一程，还能读出多少已积累的相位？** 设每次遍历先积累方向相位 $\sigma\delta_h$，再通过一个对两臂作用相同的分束器。它以概率 $\varepsilon$ 将完整的两臂态送到可测端口，本次制备随即结束。若一直存活，也可在第 $N$ 程主动读出。记实际经过的程数为 $J$。在校正回程方向的坐标中，第 $j$ 程的泡利 $Y$ 读数均值为 $\sigma b_j$，其中 $b_j=V c_j\sin(j\delta_h)$。逐程独立抽取零点给出 $c_j=c^j$；同对内复用零点时，偶数程有 $c_{2k}=1$，奇数程仍有 $c_{2k+1}=c$。因此在一对往返中途退出时，算术相位仍会影响读数。分束器的退出概率与路径方向及零点独立。实验上须在退出端保持两臂的相干性。
+
+用亲和度 $A=\sum_y\sqrt{P_+(y)P_-(y)}$ 比较两方向的记录，已知退出程数时，单次制备可达到的最小亲和度是 $A_N=\mathbb E\sqrt{1-b_J^2}$。在前述低损耗范围，固定两方向各 $5\%$ 的误判率，独立抽取零点的最小遍历硬预算为 $\Theta(h^2+h^4(\varepsilon+J_h))$，其中 $J_h$ 是冻结 RH 给出的凯莱相干系数所用的零点矩。同对复用时，预算为 $\Theta(h^2+h^4\varepsilon)$。此处允许根据已获取的经典记录选择下一次的遍历上限。以第 $64$ 帧、每程 $1\%$ 退出、每次至多 $400$ 程为例，实际每次平均走约 $98.205$ 程。读出所有退出端口，同对复用时 **598722922 次**遍历足够，逐程独立抽取时 **1851100725 次**足够。[上下界与退出端口的条件](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7374803034) · [区间复算 `--stopped-phase`](https://github.com/the-omega-institute/trureturing-books/blob/14b7c9aeacce6e300326b9437368bcc94397b9ce/books/omega-unification/replay/prime-octant-log-clock.py)
+
+在对量子态进行任何依赖程数的操作前，若同时擦去退出程数和端口标签，同一批态的最小亲和度变为 $\sqrt{1-(\mathbb E b_J)^2}$。两种亲和度相等，恰好要求 $b_J$ 在所有可能的退出程数上相同。若各程偏差同号，两种观测的单次等先验最优误判率仍相等。在完全相干的小相位标定中，保留程数使每次实际遍历的亲和度损失首项增大为原来的 $\mathbb E[J^2]/(\mathbb E J)^2$ 倍。放开遍历上限时，该比值趋于 $2-\varepsilon$。
+
+这个差别在两次读数时即可直接测出。固定使用泡利 $Y$，取等先验并独立制备两份，且各程 $b_j\ge0$。若两个符号相反，知道程数的观察者采用 $b_j$ 较大的那一票，擦去程数的观察者面对平票。保留程数使两票最优误判率精确降低 $\mathbb E|b_J-b_K|/4$，其中 $K$ 为第二份制备的退出程数。第 $64$ 帧的完全相干、单位可见度标定给出擦去标签后的两票误判率约 $0.4996670072$，保留标签后约 $0.4995043512$。
+
+**单票判向时，哪些退出程数可以合并？** 保留上述固定泡利 $Y$ 读出。设正向遍历的先验概率为 $\pi$，退出程数 $J$ 的抽样律与方向无关，各程的偏差 $B=b_J$ 非负。观察者只记录程数所属的组 $C$ 和最终一票。组内平均偏差为 $M=\mathbb E[B\mid C]$，写 $t=|2\pi-1|$。比较一票的两种可能结果各自支持哪一方向，可得最小误判率 $(1-\mathbb E\max(t,M))/2$。若同组的偏差以正概率分布在 $t$ 的两侧，合并该组会增加误判。要在所有先验下保留判向能力，每个正概率组内的偏差必须恒定。改变先验后，从误判率曲线的单侧导数还能读回各组平均偏差的概率分布。[可靠度分布与实验比较](appendix-g-tft-rotation-parity.md#ou-tft-rotation-complete-experiment-order)
+
+完全擦去程数时，记 $\mu=\mathbb E B$。在 $t=\mu$ 时保留程数所减少的单票误判率最大，为 $\mathbb E|B-\mu|/4$。取前述第 64 帧的全相干、单位可见度标定。令正向先验为 $0.5003329928$，第 99 程是偏差首次超过阈值的一程。此时擦去程数的误判率约为 $0.4996670072$，保留程数后约为 $0.4995467193$。这里调整的是观察者判读同一张票时使用的先验。若采用有限 RH 零点样本，先把相应的衰减系数计入各程偏差，再使用同一公式。[区间复算](https://github.com/the-omega-institute/trureturing-books/blob/f801385fcae718b6a0e9b3ab1a027aee790119c8/books/omega-unification/replay/prime-octant-log-clock.py) · [判向误差推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7375763063)
+
+**退出程数只存一位，怎样兼顾所有先验？** 观察者读同一张泡利 $Y$ 票，可用一位记忆记录退出程数属于哪组。若写入时已知方向先验，存下 $B\ge t$ 是否成立就能达到完整记录的判向准确度。若先写这一位、再获知先验，记两组的平均偏差为 $u\le v$。相对完整记录，在所有先验中最大的额外误判率恰为
+$$
+\frac12\max\{\mathbb E[(u-B)_+],\ \mathbb E[(B-v)_+]\},\qquad (x)_+=\max(x,0).
+$$
+固定低组的概率，将偏差最小的记录分给它，可以同时压低这两项。增大低组概率时，左项上升、右项下降。两项相等时达到最优值，至多需要在一个边界偏差处随机分组，解码者只收到组别和最终一票。[最坏先验与上下界的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376506027)
+
+第 64 帧的全相干标定把第 120 程以前的退出记入低组，第 120 程以约 $0.29306827$ 的概率进入低组，其后进入高组。最坏额外误判率约为 $0.00003364428$。改为每程独立等概率抽取第一对共轭黎曼零点，输入偏差变为 $b_j=c^j\sin(j\delta_{64})$，其中 $c=1-1/[2(\gamma_1^2+1/4)]$。此时边界移到第 83 程，低组概率在该程约为 $0.26895991$，最坏额外误判率约为 $0.00001580394$。两行各自以同一标定的完整程数记录为参照。对高度至少为 $T\ge1$ 的配对样本，在各程正弦非负、单位可见度且独立抽样时，冻结 RH 给出的凯莱矩界将该最优值相对全相干标定的变化控制在 $\delta_h\mathbb E[J^2]/[4(T^2+1/4)]$ 以内。[区间复算](https://github.com/the-omega-institute/trureturing-books/blob/42641735da032076feeb5d6348168a445a507920/books/omega-unification/replay/prime-octant-log-clock.py)
 
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="从单一主联络无循环导出协变洛伦兹引力、牛顿常数与暗能量"}
 从同一极小圆弧主联络与单一离散配分函数出发，在不事后引入裸雷吉作用系数、外部面积单位 $A_*$、数百份手工配平的规范单态、人为选定的固有时截止 $Q$ 或外加等深树级希格斯势的前提下：
