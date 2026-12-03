@@ -464,6 +464,59 @@ Any equal-weight table in this alphabet that reproduces the uniform sphere's sec
 
 Suppose each throat supplies an independent uniform base-64 digit and the next frame can continue an unfinished address. No fixed cap $n$ gives an exact uniform selection among 120 labels, since $120\nmid64^n$. Allowing variable length, the least mean number of frames is $8207/4095$. For any exact sampling tree, extend stopped prefixes to depth $n$. Each output then occupies at most $\lfloor64^n/120\rfloor$ addresses, giving survival probability at least $(64^n\bmod120)/64^n$. All depth bounds can be attained at once. Start with one unassigned state, read a digit, allocate each complete group of 120 equal-weight children bijectively to the outputs, and carry the remainder forward. The numbers of unassigned states after depths $1,2,3,4,\ldots$ alternate as $64,16,64,16,\ldots$. Summing survival probabilities from depth zero gives $1+(4096+16)/4095=8207/4095$, and this sampler stops almost surely. The mean counts frames used to choose a direction. Payload preparation and detection have separate costs.
 
+<a id="mirror-arc-octant-zero-clock-rational-frame-selector"></a>
+
+**Can the classical zeros drive the six-bit address selector, with the actual stopping ticks checked from the table?** `MODEL / ARGUED` For each positive zero ordinate $\gamma$ take $u_\gamma=\{\gamma\log2/(2\pi)\}\in[0,1)$ and read its standard base-64 digits using half-open intervals. Address the [equal-weight 120-probe table](#mirror-arc-octant-120-equal-window-code). Start with residual state $v=0,r=1$. For each digit $b$ set $v\leftarrow64v+b$, $K=64r$ and $A=120\lfloor K/120\rfloor$. If $v<A$, return $v\bmod120$ and stop. Otherwise set $v\leftarrow v-A,\ r\leftarrow K-A$ and continue. With this ordering all inputs surviving tick $n$ lie in the top interval $[1-r_n/64^n,1)$ with $r_n=64^n\bmod120$. Its length tends to zero, so every $u<1$ eventually stops.
+
+By the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), the fixed-frequency Landau formula makes the count average of $e^{ik\gamma\log2}$ tend to zero for each nonzero integer $k$, sampling positive ordinates with multiplicity. Hence the $u_\gamma$ are equidistributed, and each finite prefix or finite-horizon stopping event has limiting frequency given by its interval length. At tick $n$ each label has been assigned exactly $\lfloor64^n/120\rfloor$ of the base-64 addresses. Bounding the remainder by the surviving interval and sending $n$ to infinity gives each eventual output frequency $1/120$. The mean cost truncated at a fixed cap converges as well. Removing the cap after that limit gives the uniform model's $8207/4095$. Direct convergence of the empirical **uncapped** mean would also require controlling its contribution on very short tail intervals. Equidistribution alone gives the corresponding lower limit bound.
+
+`CERT / NUM` Enclose the first $100000$ positive ordinates of Odlyzko's table with input radii $3\cdot10^{-9}$. On each tick use interval arithmetic to multiply by 64, take the integer part and pass the fraction forward. The stopping counts at ticks $2,3,4$ are $99783,204,13$, giving exact sample mean $2.00230$ ticks. Two second-tick labels remain ambiguous at the stated input precision. With one-based table indices, entry $25961$ gives two-digit integer $551$ or $552$, and entry $80110$ gives $854$ or $855$. All four integers are below $4080$, so the stopping ticks are determined. The respective possible zero-based outputs are $\{71,72\}$ and $\{14,15\}$. The finite-precision data thus certify the cost while preserving the ambiguity of those two addresses. [Zero table and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+<a id="mirror-arc-octant-fejer-selector-landau-deficit"></a>
+
+**Why are fewer zeros waiting for another throat after the second frame, and how can the sign be tested?** `MODEL / ARGUED` For the [six-bit selector on the zero clock](#mirror-arc-octant-zero-clock-rational-frame-selector), survival beyond tick $n$ corresponds to the phase interval $I_h=[1-h,1)$, where $h=(64^n\bmod120)/64^n$ and $h=1/256$ at tick two. Give the instrument response $F_{K,h}$ by convolving the interval indicator with the periodic Fejér kernel of unit integral, retaining frequencies $|m|\le K$ with weights $1-|m|/(K+1)$. It takes values in $[0,1]$ and has mean $h$. With $u_\gamma=\{\gamma\log2/(2\pi)\}$ form $D_K(Y)=Y^{-1}\sum_{0<\gamma\le Y}(F_{K,h}(u_\gamma)-h)$, counting multiplicity.
+
+Fix $K$ first. The real cosine coefficient for $m>0$ is $(1-m/(K+1))\sin(2\pi mh)/(\pi m)$, and the height main term of the sine vanishes. The book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and Landau's formula at $2^m$ give $\lim_{Y\to\infty}Y^{-1}\sum\cos(m\gamma\log2)=-(\log2)2^{-m/2}/(2\pi)$. Now send $K$ to infinity. The geometric factor gives absolute convergence of the limiting frequency sum. Put $r=2^{-1/2}$ and take the imaginary part of $-\log(1-r e^{2\pi ih})$ to obtain
+
+$$
+\lim_{K\to\infty}\lim_{Y\to\infty}D_K(Y)
+=-\frac{\log2}{2\pi^2}\arctan\!\frac{r\sin(2\pi h)}{1-r\cos(2\pi h)} .
+$$
+
+For $0<h<1/2$ this iterated smoothed drift is strictly negative. Its sign tests the combined contribution of the powers of two. Taking a height main term directly for the sharp indicator would involve a different limiting assertion. [Distribution of zero phases](https://www.ford126.web.illinois.edu/wwwpapers/fz.pdf)
+
+For $h=1/256$ the formula gives approximately $-0.00207656$. With fixed bandwidth $K=16$ the limit is approximately $-0.00166188$.
+
+`CERT / NUM` On Odlyzko's first $100000$ positive ordinates, dividing by the last ordinate, the same smoothed reading lies between $-0.00165517$ and $-0.00165515$. To reproduce it put $w_m=1-m/17$ and use cosine coefficients $w_m\sin(2\pi mh)/(\pi m)$ and sine coefficients $-w_m(1-\cos(2\pi mh))/(\pi m)$. Enclose each tabulated ordinate with radius $3\cdot10^{-9}$ or propagate that input uncertainty using an absolute derivative bound. [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+<a id="mirror-arc-octant-selector-calibration-all-depths"></a>
+
+**Can one observer phase calibration remove the Landau deficit at every throat depth?** `MODEL / ARGUED` Use the [reading that sends zero height to infinity before Fejér bandwidth](#mirror-arc-octant-fejer-selector-landau-deficit). Write $r=2^{-1/2}$ and $P_r(t)=(1-r^2)/(1-2r\cos(2\pi t)+r^2)$. Move the right endpoint of a tail window of length $h$ from zero to phase $t$. Its height drift integrates the density $g=-(\log2)(P_r-1)/(2\pi)$ over the circular interval $[t-h,t]$. For $0<h<1$ the integral vanishes exactly when
+
+$$
+\cos(2\pi t-\pi h)=r\cos(\pi h).
+$$
+
+Integrating the Fourier series shows that the phase angle comes from $(1-r e^{2\pi i(t-h)})(1-r e^{-2\pi it})$. Its imaginary part is $2r\sin(\pi h)[\cos(2\pi t-\pi h)-r\cos(\pi h)]$, and when it vanishes the real part is $1-r^2>0$. One shift can calibrate any one nontrivial depth. If the same $t$ cancels two different widths in $0<h<1/2$, expanding and dividing by $\cos(\pi h)$ gives $\cos(2\pi t)+\sin(2\pi t)\tan(\pi h)=r$. This forces both $\sin(2\pi t)=0$ and $\cos(2\pi t)=r$, incompatible with $0<r<1$.
+
+More generally draw a calibration endpoint $t$ from a fixed depth-independent probability measure $\mu$. To cancel the height drifts **exactly** at all six-bit tail widths $h_n=(64^n\bmod120)/64^n$, the law $\mu$ must be uniform on the circle. Indeed $\int\int_{t-h}^t g(x)\,dx\,d\mu(t)$ is real analytic in $h$ by geometric Fourier decay. The distinct positive widths $h_n$ accumulate at zero, so vanishing on them forces identically zero drift. Differentiation gives $\int g(t-h)d\mu(t)=0$. Every nonzero Fourier coefficient of $g$ is nonzero, so every nonconstant coefficient of $\mu$ vanishes. Density of trigonometric polynomials identifies the uniform law. Uniform shifting also gives a sharp-window acceptance probability of exactly $h$ at each fixed zero.
+
+Finite calibrations give a quantitative approximation. With equal weights on $L$ equally spaced phases only multiples of $L$ survive. Thus any tail of length $h$ has $|\text{drift}|\le(\log2/\pi)\,h\,r^L/(1-r^L)$, giving $(\log2/\pi)h/(2^{32}-1)$ at $L=64$. These 64 settings calibrate an external clock. Synthesis by a particular gate inventory would require a specified clock interface.
+
+<a id="mirror-arc-octant-indexed-zero-window-anisotropy"></a>
+
+**What weights do the first hundred thousand zeros actually give the observation planes?** `MODEL / ARGUED` Resolve the two table entries straddling labels in the [base-64 selector](#mirror-arc-octant-zero-clock-rational-frame-selector) by computing their indexed zeros directly with FLINT.
+
+`CERT / NUM` At 128-bit precision let $t_n=4096\{\gamma_n\log2/(2\pi)\}$. Outward enclosures give $551.99999900516<t_{25961}<551.99999900518$ and $854.99999975362<t_{80110}<854.99999975365$. The two-digit integers are therefore $551,854$, yielding labels $71,14$ modulo 120. Substituting these two entries and retaining the original table intervals elsewhere fixes all hundred thousand labels. Their multiplicities range from $743$ to $951$. [Rigorous indexed zero enclosures](https://flintlib.org/doc/acb_dirichlet/index.html#zeros-of-the-riemann-zeta-function) [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+`MODEL / ARGUED` Assign the first eight labels to the axes $0,\ldots,7$, then order the four-point planes $n\cdot x=b$ by the integer value $n=1,\ldots,7$ of the three-bit normal and then by $b=0,1$, using the dot product modulo two. Each support occupies eight consecutive sign labels. Their internal order has no effect in the coordinate-plane experiment below. For a half-turn in $W_{ij}$ a probe $v$ gives dark probability $2p(1-p)$, with $p=v_i^2+v_j^2$.
+
+`CERT / NUM` Weighting by the actual label counts gives a minimum over the 28 coordinate planes of $59863/200000=0.299315$ at $(1,7)$ and a maximum of $12059/40000=0.301475$ at $(0,5)$. Equal weighting gives $3/10$ for every plane. These values are mean Born probabilities for a deterministic address schedule. Actual detector counts introduce sampling fluctuations. [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
+`MODEL / ARGUED` Now fix one coordinate plane but allow the same multiplicities to be reassigned to the 120 probes. Each coordinate belongs to seven four-point supports and a pair belongs to three. Exactly 24 probes score $1/2$, 64 score $3/8$, and the other 32 score zero. Sort the counts as $h_1\le\cdots\le h_{120}$ and the scores as $f_j$ in increasing order. The rearrangement inequality gives the minimum and maximum weighted probabilities over label permutations as $\sum h_{121-j}f_j/10^5$ and $\sum h_jf_j/10^5$.
+
+`CERT / NUM` The two numerical extrema are $235099/800000=0.29387375$ and $24469/80000=0.3058625$. The preceding 28 values use the prescribed calibration. These extrema quantify how much a change of calibration can alter the reading. [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
+
 <a id="mirror-arc-octant-native-paired-gate-address-stability"></a>
 
 **If each quaternion channel takes a legal six-bit gate, does their joint action preserve all 120 rational observation directions?** `MODEL / ARGUED` Split the [eight coordinates](#mirror-arc-octant-120-equal-window-code) by their high bit into two quaternion blocks, with low indices $0,1,2,3$ standing for $1,i,j,k$. Of the projective lines, 24 lie within a block, giving the twelve Hurwitz unit lines in each. The other 96 meet both blocks in two nonzero entries $\pm1/2$ apiece. The exclusive-or of the two low indices must be the same $d=1,2,3$ in both blocks. This is the affine-plane condition that the four three-bit addresses sum to zero bitwise. For each $d$ there are two choices of support per block and eight projective signs, giving 32 lines.
@@ -577,6 +630,125 @@ One obtains $B^2(z,w)=(iz,iw)$, $B^4=S^2=-I$, and $SB=B^{-1}S$, with both sides 
 Put $H=(B+B^\mathsf{t})/2$. Since $B^{-2}=-B^2$, one has $H^2=I/2$ and $\operatorname{tr}H=0$. The Rayleigh quotient of $H$ ranges over $[-1/\sqrt2,1/\sqrt2]$ on real unit vectors, so $T_B/T_S$ ranges over $[1,3]$. Equal durations occur exactly for $Hx=x/\sqrt2$. The matrix $H$ is rational, so no nonzero rational input lies in this eigenspace. Rational unit points are dense on the sphere and approach equality arbitrarily closely. Both routes can use a preset common clock by waiting for the longer route, in which case waiting counts toward the clock duration.
 
 Restrict now to the eight axes and the 112 rational sign lines on the fourteen affine four-point supports. Enumerate $x^\mathsf{t}Bx$ with $0,1,2,3$ indexing $1,i,j,k$, the first four coordinates forming the left block, and all eight projective sign choices on each support. The values $1/2,0,-1/2$ have multiplicities $24,72,24$, respectively. The catalogue duration ratios are therefore $4/3,2,8/3$. The two endpoint transports coincide and every catalogue input registers a time difference under this continuous arc-speed calibration. These are minimum experimental durations for the specified state-space trajectories. Physical proper time requires an independent metric.
+
+<a id="mirror-arc-octant-pell-arc-clock-resolution"></a>
+
+**How closely do the four-arc and two-arc clocks agree at a given squared-norm cost for a rational projective address?** `MODEL / ARGUED` Use the [arc-speed clock that visits every gate checkpoint](#mirror-arc-octant-signed-arc-duration-invariant). Let a nonzero primitive integer vector $w\in\mathbb Z^8$ specify the input line. Take address cost $N=w^\mathsf{t}w$ and evaluate spherical angles on $x=w/\sqrt N$. The line projector $ww^\mathsf{t}/N$ is rational. Put $K=w^\mathsf{t}Bw$ and $D=N^2-2K^2$ for $B(z,u)=(iu,z)$. The rational matrix $J=B+B^\mathsf{t}$ satisfies $J^2=2I$, and a nonzero rational vector cannot attain either irrational extreme eigenvalue. Thus $D$ is a positive integer. For $K\ge0$ the angle $\theta=\arccos(K/N)$ lies in $[\pi/4,\pi/2]$ and $\cos(2\theta)=-D/N^2$. The exact timing error is therefore
+
+$$
+\frac{T_B}{T_S}-1=\frac2\pi\arcsin\frac{D}{N^2}\ \ge\ \frac2\pi\arcsin\frac1{N^2}.
+$$
+
+For $K<0$ the ratio exceeds two, so the stated lower bound still holds. The integer update $w\mapsto(I+J)w$ attains equality at infinitely many actual address costs. Since $(I+J)(J-I)=I$, primitivity is preserved. From $J^2=2I$ the pair updates by $(N,K)\mapsto(3N+4K,2N+3K)$, preserving the Pell difference $N^2-2K^2$. Starting at coordinate vector $e_0$ gives $(1,0),(3,2),(17,12),(99,70)$ in succession, always with $D=1$. Along this family $N^2(T_B/T_S-1)\to2/\pi$. The bound on all primitive addresses gives the same lower limit over $N\to\infty$. Here $N$ measures the integer description of an input line. The recurrence selects experimental inputs, while each run uses the prescribed gate word and common arc-speed limit.
+
+<a id="mirror-arc-octant-same-arcs-phase-clock"></a>
+
+**Can two routes approach equal duration while retaining a half-turn of phase separation when time and phase are read on exactly the same arcs?** `MODEL / ARGUED` Transport phase on each actual segment of the [input-adapted shortest-arc clock](#mirror-arc-octant-signed-arc-duration-invariant). Use the complex structure $C=(B-B^\mathsf{t})/\sqrt2$ and the spherical connection $\mathcal A_y(v)=\langle Cy,v\rangle_{\mathbb R}$. For unit input $x$, each $B$ step spans angle $\theta=\arccos\langle x,Bx\rangle\in[\pi/4,3\pi/4]$. Starting one segment at $u=B^jx$, its unit tangent is $v=(Bu-u\cos\theta)/\sin\theta$. Its shortest arc is $y(s)=u\cos s+v\sin s$, $0\le s\le\theta$. The connection value along it is constant at $\langle Cu,v\rangle$. Write $B=H+C/\sqrt2$, with symmetric $H=(B+B^\mathsf{t})/2$ commuting with $C$. Then $\langle Cu,Hu\rangle=0$, so this value is exactly $1/(\sqrt2\sin\theta)$. Both $S$ segments trace arcs $u\cos s+Su\sin s$ with zero connection value because $SC=-CS$.
+
+Each route ends at $-x$. Subtracting the integrated connection phase from this common endpoint phase gives the two holonomies and the duration ratio on these arcs.
+
+$$
+\Phi_B=\exp\!\left[C\left(\pi-\frac{2\sqrt2\,\theta}{\sin\theta}\right)\right],\qquad \Phi_S=-1,\qquad \frac{T_B}{T_S}=\frac{4\theta}{\pi}.
+$$
+
+Along the [Pell addresses](#mirror-arc-octant-pell-arc-clock-resolution) with $N^2-2K^2=1$, $K\ge0$, the angle is $\theta=\pi/4+\tfrac12\arcsin(N^{-2})$. The real phase representative $\beta_B=\pi-2\sqrt2\,\theta/\sin\theta$ vanishes at $\theta=\pi/4$. The derivative of $2\sqrt2\,\theta/\sin\theta$ there is $4-\pi$. Consequently $N^2\beta_B\to-(4-\pi)/2$ while $N^2(T_B/T_S-1)\to2/\pi$. On the very trajectories used to measure time, the duration ratio tends to one and the circular separation of the two Berry phases tends to $\pi$. At $N=17$, for example, substituting $\theta=\pi/4+\arcsin(1/289)/2$ gives both readings from a single choice of paths. The experiment specifies the Hopf connection and a common angular speed.
+
+<a id="mirror-arc-octant-shortest-arc-transcendental-phase-match"></a>
+
+**At which shortest-arc input do the two Berry transports agree exactly, and can algebraic coordinates prepare it?** `MODEL / ARGUED` For the [joint time and transport readouts on the actual arcs](#mirror-arc-octant-same-arcs-phase-clock), the phases agree precisely when $2\sqrt2\,\theta/\sin\theta$ is an integer multiple of $2\pi$. Its endpoint values on $[\pi/4,3\pi/4]$ are $\pi$ and $3\pi$. It increases strictly because $\sin\theta-\theta\cos\theta$ starts at zero and has derivative $\theta\sin\theta>0$ throughout the relevant positive angles. Thus there is one phase-matching angle $\theta_0$, satisfying $\sin\theta_0=\sqrt2\,\theta_0/\pi$. Real inputs realize the full Rayleigh quotient interval of $H=(B+B^\mathsf{t})/2$, hence realize this angle. Bisection gives $\theta_0\approx2.01031143$ and $\cos\theta_0\approx-0.42550071$, with duration ratio approximately $2.55960801$.
+
+Write $a=\theta_0/\pi$. If $a$ were algebraic, $\sin(\pi a)=\sqrt2 a$ and $\cos(\pi a)$ would both be algebraic, making $e^{i\pi a}$ algebraic. The Gelfond–Schneider theorem for $(-1)^a$, using the logarithm $i\pi$, would force $a$ to be rational. Then $e^{2\pi i a}$ would be a root of unity and $2\cos(2\pi a)=2-8a^2$ would be a rational algebraic integer, hence one of $-2,-1,0,1,2$. This would give $a^2$ in $\{1/2,3/8,1/4,1/8,0\}$. The only rational candidate in $1/4\le a\le3/4$ is $a=1/2$, which fails $\sin(\pi a)=\sqrt2 a$. Thus $a$ is transcendental. If $\cos\theta_0$ were algebraic, so would be $\sin\theta_0$ and hence $a=\sin\theta_0/\sqrt2$, again impossible. [Independent formalization of the Gelfond–Schneider theorem](https://arxiv.org/abs/2603.24823)
+
+For every nonzero vector $w$ with real algebraic coordinates the quotient $w^\mathsf{t}Bw/(w^\mathsf{t}w)$ is algebraic, so such a preparation cannot hit the exact phase-matching slice. Dense rational addresses can approach it. The gates, shortest-arc rule and Hopf connection define this angle. Identifying it with any self-referential attention parameter in the book would require a further equation.
+
+<a id="mirror-arc-octant-phase-reset-depth-pell"></a>
+
+**How do small timing differences and parallel transport accumulate when the output at level three becomes the next level-zero input?** `MODEL / ARGUED` Consider a throat interface that preserves the input ray, phase reference and angular speed $\omega$ at each normalization. Use the [paired time and phase readouts on the same arcs](#mirror-arc-octant-same-arcs-phase-clock). One arm repeats the four-step route $m$ times and the other repeats the two-step route $m$ times. The endpoint $-x$ starts the next pass on the same ray, and the common sign change preserves the connection. Durations therefore add within each arm and the holonomy factors multiply. For Pell address cost $N$, put $\beta_N=\pi-2\sqrt2\,\theta_N/\sin\theta_N$, where $\theta_N=\pi/4+\arcsin(N^{-2})/2$. The absolute time difference and the relative phase factor of the two arms are exactly
+
+$$
+\Delta T_m=\frac{2m}{\omega}\arcsin(N^{-2}),\qquad Z_m=(-1)^m e^{Cm\beta_N}.
+$$
+
+If $N\to\infty$ with $m/N^2\to\lambda<\infty$, then $\Delta T_m\to2\lambda/\omega$. On a subsequence of fixed parity, $Z_m$ tends to $(-1)^m\exp[-C(4-\pi)\lambda/2]$. In particular when $m=o(N^2)$ the absolute clock difference vanishes, yet odd concatenations retain a half-turn while even concatenations approach zero relative phase. For depths of order $N^2$, vanishing single-pass clock errors accumulate to a finite time difference.
+
+The time difference $\Delta T_m$ measures traversal of the arcs before any additional compensation. Reading a coherent port also requires a clock-aligned balanced recombiner that matches the spatiotemporal arrival modes. For example, coherently buffer the faster arm and calibrate out the phase introduced by that compensation so the relative factor at the coupler is $Z_m$. With equal amplitudes and calibrated input and output phases, the sum-port probability is $(1+\operatorname{Re}Z_m)/2$. Under the same balanced readout, if a reset leaves persistent orthogonal records distinguishing the arms, ignoring those records removes the cross term and gives sum-port probability $1/2$. These predictions require explicit interface conventions for phase preservation or distinguishable records. The identification of the level-three output address with the next level-zero input leaves that convention to be specified.
+
+<a id="mirror-arc-octant-rational-amplitude-pell-lift"></a>
+
+**Can fully rational unit amplitudes reproduce the Pell clock even when the original normalization contains a square root?** `MODEL / ARGUED` Take the [Pell family approaching equal durations](#mirror-arc-octant-pell-arc-clock-resolution). Write $(1+\sqrt2)^n=a+b\sqrt2$. The integers $a,b$ are coprime, $a$ is odd, and $a^2-2b^2=(-1)^n$. Let $w=(a,b(1-i))$, with squared norm $N=a^2+2b^2$ and $w^\mathsf{t}Bw=2ab$. Direct normalization by $\sqrt N$ gives a rational projector but can leave a radical in the unit amplitudes. For a rational unit preparation take the right quaternion $h=a+bi+bj$ of squared norm $N$, and put
+
+$$
+y=\frac{(ah,\,b(1-i)h)}{N}.
+$$
+
+Then $\|y\|=1$ with all components rational. Both $B$ and $S$ use left multiplication and block exchange. Common right multiplication by the unit quaternion $h/\sqrt N$ is an orthogonal transformation commuting with both. Thus normalized $w$ and $y$ have exactly the same arc angles at all checkpoints and $T_B/T_S-1=(2/\pi)\arcsin(1/N^2)$. This transformation preserves the times while generally changing the input's projective address.
+
+The least common denominator $Q$ of these amplitudes is exactly $N$. The first real coordinate is $a^2/N$ and $\gcd(a,N)=\gcd(a,2b^2)=1$. Hence unit-amplitude denominators $Q=3,17,99,\ldots$ realize clock error $(2/\pi)\arcsin(1/Q^2)$. For example $a=b=1$ gives $y=(1,1,1,0,2,0,1,-1)/3$. For an arbitrary rational unit preparation, the integer representative $Qy$ has squared norm $Q^2$. Substitution in the preceding lower bound gives the universal bound $(2/\pi)\arcsin(1/Q^4)$, illustrating the distinction between denominator cost and squared-norm address cost.
+
+<a id="mirror-arc-octant-universal-gate-clock"></a>
+
+**What minimum time is required for four steps and two steps if one continuous device must implement the designated gate for every input?** `MODEL / ARGUED` Use the same [signed checkpoints as in the input-adapted experiment](#mirror-arc-octant-signed-arc-duration-invariant) and change the control model to a common operator path. Between adjacent checkpoints, each input may follow any piecewise smooth spherical trajectory traced by this path. Shortest spherical distance supplies an individual lower bound on duration. At each step one real orthogonal operator path $U(t)\in SO(8)$ starts from the identity in relative coordinates and reaches the specified signed checkpoint on every input. Allow piecewise smooth controls with $\|\dot U(t)U(t)^\mathsf{t}\|_{\rm op}\le\omega$ almost everywhere. Each individual unit input then has spherical speed at most $\omega$. Some real inputs for $B$ have endpoint angle $3\pi/4$, giving universal gate time at least $3\pi/(4\omega)$. The corresponding bound for $S$ is $\pi/(2\omega)$.
+
+Both bounds can be achieved on all inputs at once. Put $H=(B+B^\mathsf{t})/2$, $C=(B-B^\mathsf{t})/\sqrt2$, and $P_\pm=(I\pm\sqrt2H)/2$. Since $B^2+B^{-2}=0$, one has $C^\mathsf{t}=-C$, $C^2=-I$, and $C$ commutes with the two complementary orthogonal projectors. Take
+
+$$
+A=C\left(\frac{\pi}{4}P_++\frac{3\pi}{4}P_-\right).
+$$
+
+Taking sine and cosine at the respective angles in the two eigenspaces gives $\exp A=B$ with $\|A\|_{\rm op}=3\pi/4$. A generator for $S$ is $\pi S/2$. Run each generator at constant allowed speed and concatenate at the actual gate checkpoints. The minimum universal durations for four $B$ steps and two $S$ steps are exactly $3\pi/\omega$ and $\pi/\omega$. The segment lower bounds add because translation between absolute and relative orthogonal operators preserves the speed norm.
+
+If only the common signed endpoint $-I$ is prescribed, following any real orthogonal complex structure $C_0^2=-I$ along $t\mapsto\exp(tC_0)$ through angle $\pi$ attains the optimum $\pi/\omega$, with the lower bound supplied by any antipodal input-output pair. Thus one speed calibration and one signed endpoint yield different verifiable timing statements once checkpoint obligations and input-dependent control are specified. The allowed continuous controls here are in $SO(8)$. The checkpoints $I,B,B^2,B^3,-I$ and $I,S,-I$ belong to the augmented two-channel model with the phase-preserving swap and branch addressing. The 64-gate inventory supplies the words within a block. This clock times whole $B$ and $S$ steps.
+
+<a id="mirror-arc-octant-observer-rms-universal-timing"></a>
+
+**How does a shared clock based on the observer's root-mean-square input speed change the ratio of the two universal route times?** `MODEL / ARGUED` Use the [common device implementing every gate checkpoint on all inputs](#mirror-arc-octant-universal-gate-clock). The observer's preparations have second-moment matrix $G=\mathbb E[xx^\mathsf{t}]\ge0$, $\operatorname{tr}G=1$. One operator path moves all these inputs. Impose $\operatorname{tr}(G\dot U^\mathsf{t}\dot U)\le\omega^2$ and suppose $G$ commutes with $B$. Keep the input labels fixed for the whole run. Passing to relative coordinates on each of the four $B$ segments preserves $G$ by commutation. On each of the two $S$ segments every input traverses a right angle. Write $P_-$ for the negative spectral projector of $H=(B+B^\mathsf{t})/2$ and $t=\operatorname{tr}(GP_-)$. The minimum time for four $B$ gates divided by that for two $S$ gates is exactly $\sqrt{1+8t}$.
+
+For the lower bound choose unit eigenvectors $v_i$ of $G$ with weights $g_i$. Since $G$ commutes with $H$, choose a simultaneous eigenbasis. The checkpoint angles $\theta_i$ on a $B$ segment are $\pi/4$ and $3\pi/4$ on the two subspaces. Let $s_i(t')$ be the instantaneous speeds of the corresponding inputs. Individual arc-length bounds and the integral triangle inequality for the weighted Euclidean norm give
+$$
+\left(\sum_i g_i\theta_i^2\right)^{1/2}
+\le\left(\sum_i g_i\left[\int s_i(t')dt'\right]^2\right)^{1/2}
+\le\int\left(\sum_i g_i s_i(t')^2\right)^{1/2}dt'\le\omega T .
+$$
+The constant-speed logarithm of $B$ on the two subspaces attains every inequality and takes $\pi\sqrt{1+8t}/(4\omega)$ per segment. The same argument gives $\pi/(2\omega)$ per $S$ segment, attained by its constant-speed complex-structure path without requiring $G$ to commute with $S$. Summing the segment times gives the claimed ratio.
+
+The equal-weight rational 120-line table has $G=I/8$ and $t=1/2$, giving time ratio $\sqrt5$. A rationally parameterized covariance $G_\lambda=(I+\lambda(B+B^\mathsf{t}))/8$ with $|\lambda|<1/\sqrt2$ is positive definite of trace one and gives ratio $\sqrt{5-4\sqrt2\,\lambda}$. This example specifies the second-moment matrix. A preparation device must realize that matrix. The input distribution over which the budget is averaged changes the timing of the same signed transport.
+
+<a id="mirror-arc-octant-hopf-phase-pell-clock"></a>
+
+**When two routes reach the same signed endpoint and their arc-clock readings approach one another, must their Berry phases also approach one another?** `MODEL / ARGUED` Give the [continuous two-channel gate implementations](#mirror-arc-octant-universal-gate-clock) a specified phase readout. Use $C=(B-B^\mathsf{t})/\sqrt2$ as the complex structure and the Hopf fibration $S^7\to\mathbb{CP}^3$ for the circle action $y\mapsto e^{C\alpha}y$. The connection on the unit sphere is $\mathcal A_y(v)=\langle Cy,v\rangle_{\mathbb R}$. For unit input $x$ implement the four $B$ gates by $y(s)=e^{sA}x$, $0\le s\le4$, with $A=C(\pi P_+/4+3\pi P_-/4)$ as above. Implement the two $S$ gates by $z(u)=e^{uS}x$, $0\le u\le\pi$, visiting the first gate at $u=\pi/2$. Both spherical curves run from $x$ to $-x$ and project to closed loops.
+
+Write $t=\|P_-x\|^2$. The connection integral along the first path is $\pi(1-t)+3\pi t=\pi+2\pi t$, since both spectral components have constant norm. Multiplying by the negative accumulated connection phase gives the horizontal lift. Its endpoint relative to its start is therefore $e^{-2\pi Ct}$. On the second path $SBS^{-1}=B^{-1}$ implies $SC=-CS$, so $CS$ is skew-symmetric and $\langle Cz,Sz\rangle_{\mathbb R}=0$. This path is horizontal and its holonomy is $-1$. The two Berry transports agree exactly at $t=1/2$. Specifying the continuous interpolation matters here. The complex rays of $x$ and $Sx$ are orthogonal, so their endpoint inner product has no phase angle.
+
+For a [Pell address](#mirror-arc-octant-pell-arc-clock-resolution) $x=w/\sqrt N$, the spectral mass satisfies $2t=1-\sqrt2 K/N$. Along the sequence $D=N^2-2K^2=1$, $K\ge0$, the first horizontal phase has angle $-\pi(1-\sqrt{1-N^{-2}})$, whose product with $N^2$ tends to $-\pi/2$. The second path always has half-turn holonomy. Thus on the same inputs and gate checkpoints the input-adapted shortest-arc duration ratio tends to one, while the circular separation between the Hopf phases of the specified continuous gate implementations tends to $\pi$. The duration experiment uses shortest arcs for each input. The phase experiment transports along the stated control paths. A physical interference measurement would require a coherent reference calibrated to this complex structure and connection.
+
+<a id="mirror-arc-octant-four-rational-directions-clock"></a>
+
+**How closely can an observer using the fewest rational preparation directions bring the two route times together?** `MODEL / ARGUED` Use the [shared device with a root-mean-square speed budget](#mirror-arc-octant-observer-rms-universal-timing). Choose a primitive address $w\in\mathbb Z^8$, with $N=w^\mathsf{t}w$ and $K=w^\mathsf{t}Bw$. Prepare unit representatives of the four lines $w,Bw,B^2w,B^3w$ with equal probabilities. Each line projector has rational entries. Since $B^4=-I$, conjugation by $B$ cycles the four projectors and their average $G$ commutes with $B$. The four integer representatives are independent. A rational dependence would give a nonzero polynomial $p$ of degree at most three with $p(B)w=0$. The relation $B^4+I=0$ and irreducibility of $X^4+1$ over the rationals would then give $w=0$ by Bézout's identity. This also proves minimality. The image of any nonzero rational second-moment matrix commuting with $B$ is a rational $B$-invariant space. A nonzero rational vector in that space supplies four independent orbit vectors by the same argument. A finite mixture of pure directions realizing such a moment matrix therefore needs at least four directions.
+
+On each of the four lines the expectation of $H=(B+B^\mathsf{t})/2$ in the normalized input is $K/N$. Its negative spectral weight is $t=(1-\sqrt2 K/N)/2$. The ratio of the minimum RMS-clock duration of the four $B$ steps to that of the two $S$ steps is $R=\sqrt{5-4\sqrt2 K/N}$. The [integer address defect](#mirror-arc-octant-pell-arc-clock-resolution) $D=N^2-2K^2\ge1$ gives
+
+$$
+R\ge\sqrt{5-4\sqrt{1-N^{-2}}}.
+$$
+
+Iterating $I+B+B^\mathsf{t}$ from $w=e_0$ attains the bound at $N=1,3,17,99,\ldots$ since $D=1$ and $K\ge0$ along this sequence. Consequently the global lower limit of $N^2(R-1)$ over these four-direction orbit preparations as $N\to\infty$ is $1$. On the same address sequence the input-adapted shortest-arc clock gives the limiting coefficient $2/\pi$. The coefficients distinguish two specified timing operations on the same signed endpoint and gate checkpoints. The cost $N$ is the squared norm of the integer orbit seed.
+
+<a id="mirror-arc-octant-pell-prime-landau-readout"></a>
+
+**Which frequencies contribute a height drift when the Pell arc clock and a prime clock use the same classical zero?** `MODEL / ARGUED` The [integer recurrence approaching equal arc times](#mirror-arc-octant-pell-arc-clock-resolution) multiplies $N+\sqrt2 K$ by $\eta=3+2\sqrt2$ at each step. Give an external readout the two angles $\theta=\gamma\log2$ and $\phi=\gamma\log\eta$ modulo $2\pi$ at positive zero ordinate $\gamma$. This specifies an additional observation rule. For integer frequency $(k,m)$ the base is $X=2^k\eta^m$. If $m\ne0$, conjugating $\sqrt2$ to $-\sqrt2$ gives $X'=2^k\eta^{-m}\ne X$. Both $X$ and its reciprocal are then irrational. For $m=0$ and $k\ne0$ the base taken in the direction greater than one is the prime power $2^{|k|}$.
+
+Counting positive ordinates with multiplicity, the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula give independent uniform angles in the count limit. At the finer height scale, any finite Fourier polynomial $F(\theta,\phi)=\sum_{k,m}c_{k,m}e^{i(k\theta+m\phi)}$ satisfies
+
+$$
+\lim_{Y\to\infty}\frac1Y\sum_{0<\gamma\le Y}(F(\theta,\phi)-c_{0,0})
+=-\frac{\log2}{2\pi}\sum_{k\ne0}2^{-|k|/2}c_{k,0}.
+$$
+
+The count mean divides by $N(Y)$ and the height drift divides by $Y$. At this order averaging uniformly over the Pell angle before computing the prime-clock drift gives exactly the joint two-angle result. The formula applies to the indicated finite Fourier readouts. Hard stopping thresholds also require control of the limiting operations.
+
+For example, take the nonnegative readings $F_\pm=(1+\cos\theta)(1\pm\cos\phi)/4$. Both have count limit $1/4$ and common height drift $-\log2/(8\pi\sqrt2)\approx-0.01950162$.
+
+`CERT / NUM` For the first hundred thousand positive ordinates in Odlyzko's table, use input radii $3\cdot10^{-9}$, subtract $1/4$ from each reading and divide the total by the last ordinate. Interval arithmetic encloses the $F_+$ result between $-0.01948073$ and $-0.01948071$ and the $F_-$ result between $-0.01950559$ and $-0.01950557$. The finite-height readings resolve a difference. [Zero data and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) [128-bit replay](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
 
 <a id="mirror-arc-octant-seam-two-read-memory"></a>
 
