@@ -75,6 +75,19 @@ For $z=1/2+x+\mathrm{i}T$ with $T>0$ and $|x|\le1/2$, use $R=|(z-1)/z|$. Use the
 
 For $0<\theta=|\delta\phi|\le\pi/2$, the half-turn report and one displaced report have clean box distance $\sin\theta$ in the native axes. The two symmetric displacements have distance $2\sin\theta$. Their closed common-radius error boxes first intersect at radii $\sin\theta/2$ and $\sin\theta$, respectively. For fixed nonzero $x$ both scales decay as $T^{-2}$. For the zero inputs the same arithmetic theorem gives $x=0$, yielding the reference half-turn exactly under this calibration.
 
+## Hopf overlap at a fixed pole and a shared gate {#ou-shared-gate-fixed-pole}
+
+When both arms always receive the same address, we can also compare directed pointers. Take the unit spins $q_1,q_2$ of the [two waist routes](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes). Take left and right half-unit gates $l,r$, each with real part $+1/2$. Apply $Q_a=lq_a\bar r$ on both routes. Start with one pure quaternion $n=xi+yj+zk$ and read the real inner product $A_n(l,r)$ of the two pointers $Q_a n\bar Q_a$.
+
+::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="Shared-gate Hopf overlap by right-address parity" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}
+Let $\kappa=(180^2-19^2)/181^2$ and let $e$ be the product of the three signs of the right address. For every real vector $n$ and every address, the reading is $A_n(l,r)=\kappa\|n\|^2+(1-\kappa)t_e$, where $t_{+1}=y^2$ and $t_{-1}=z^2$.
+The reading is constant across all addresses exactly when $y=z$ or $y=-z$. The mean over independent uniform left and right addresses is $\kappa\|n\|^2+(1-\kappa)(y^2+z^2)/2$.
+:::
+
+::: proof
+Each of the planes $y=z$ and $y=-z$ cuts the unit sphere in a great circle. Choosing a pole on either circle gives the same overlap for every gate address. The inner product cancels the left rotation shared by the two pointers. Since $q_1=q_2(180+19i)/181$, the cosine of their relative rotation is $\kappa$. Pulling the pole back by the right gate gives a squared projection onto the $i$-axis of $y^2$ for positive parity and $z^2$ for negative parity. At $n=j$ the reading therefore switches between $1$ and $\kappa$, while at $n=i$ both address classes give $\kappa$. The full proof is checked by the Lean kernel.
+:::
+
 ## Mixed axial calibration and the switch of the closest pair {#ou-native-mixed-axial-calibration}
 
 `ARGUED` Keep the native probes $j,k$ and the two rotation-angle balls of radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$ about $I$ and the half-turn about $i$. Add a shared axial offset $s\in[-e,e]$ and independent offsets of magnitude at most $2v,2u$ to the respective centers. For a fixed $s$ the common rotation carries the comparison into a frame whose azimuth is shifted by $-s$. [One-center and shared calibration](https://github.com/the-omega-institute/trureturing-books/pull/4975)
