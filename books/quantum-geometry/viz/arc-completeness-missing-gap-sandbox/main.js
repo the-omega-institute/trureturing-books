@@ -499,10 +499,18 @@
       spread = frac(p * p, n),
       Q = [n, q * q - p * p, 2n * p * q, 0n],
       gram = detGram3(Q_ONE, P_HALF, Q);
-    return { k, p, q, nu: frac(p, q), R, V: powQ(R, 3), kappa, spread, gram, ok: equal(gram, times(kappa, spread)) && equal(gram, quo(sq(R), whole(4))), dphi: 2 * Math.atan2(p0, q0) };
+    return { k, p, q, nu: frac(p, q), R, V: powQ(R, 3), kappa, spread, gram, ok: equal(gram, times(kappa, spread)) && equal(gram, quo(sq(R), whole(4))) };
   });
   const NUF = SPINDLE.map((s) => fval(s.nu));
   const RF = (nu) => (2 * nu) / (1 + nu * nu);
+  function spindleAt(t) {
+    const k = Math.floor(t),
+      st = Number.isInteger(t) ? SPINDLE[k] : null;
+    // Interpolate from the right station to keep the opening positive up to the zero station.
+    const nu = st ? NUF[k] : NUF[k + 1] + (NUF[k] - NUF[k + 1]) * (k + 1 - t);
+    const R = RF(nu);
+    return { st, nu, R, V: R ** 3, gram: R ** 2 / 4, dphi: nu > 0 ? 2 * Math.atan(nu) : null };
+  }
 
   /* ---------- card 5: the bridge arc, the loop sum and the downstream nodes ---------- */
   const F_RING = [1, 2, 2, -1, 0, 1];
@@ -561,9 +569,10 @@
   const MODES = ['transverse', 'conjugate'];
   const FRESH = () => ({ at: { ...STILL }, seed: 'e1', mode: 'transverse' });
   const state = { scene: 'gram', ...FRESH(), lens: 0, cam: 'panorama', from: null, blend: 1 };
-  function split(t, max) {
-    const k = Math.min(Math.floor(t + TINY), max);
-    return { k, f: k >= max || t - k < TINY ? 0 : t - k };
+  const strictRail = (scene, mode) => scene === 'bridge' || (scene === 'collapse' && mode === 'conjugate');
+  function split(t, max, tolerance = TINY) {
+    const k = Math.min(Math.floor(t + tolerance), max);
+    return { k, f: k >= max || t - k < tolerance ? 0 : t - k };
   }
   const lerpAt = (arr, { k, f }) => lerp(arr[k], arr[Math.min(k + 1, arr.length - 1)], f);
   function bridgeDefectLabel(p, q, loop) {
@@ -635,11 +644,10 @@
     const g = split(s.at.gram, RAILS.gram.max),
       f = split(s.at.fill, RAILS.fill.max),
       c = split(s.at.cage, RAILS.cage.max),
-      o = split(s.at.collapse, RAILS.collapse.max);
+      o = split(s.at.collapse, RAILS.collapse.max, s.mode === 'conjugate' ? 0 : TINY);
     const sF = lerpAt(S_STF, g),
       det = detF(sF),
-      cage = CAGE[s.seed],
-      nu = lerpAt(NUF, o);
+      cage = CAGE[s.seed];
     return {
       gram: { v: s.at.gram, ...g, st: g.f ? null : G1[g.k], s: sF, c: sF * A0, det, B: sF / 4, k31: (sF * sF) / 2, legal: det >= -TINY },
       fill: { v: s.at.fill, ...f, st: f.f ? null : f.k, best: FILL.best[f.k], rots: FILL.rotCount[f.k], nodes: FILL.nodeCount[f.k], next: f.f ? FILL.layers[f.k + 1].length : 0 },
@@ -650,7 +658,7 @@
         st: o.f ? null : o.k,
         mode: s.mode,
         ring: { best: RING.best[o.k], nodes: RING.nodeCount[o.k], next: o.f ? RING.layers[o.k + 1].length : 0, turn: s.at.collapse * ALPHA },
-        spin: { st: o.f ? null : SPINDLE[o.k], nu, R: RF(nu), V: RF(nu) ** 3, gram: RF(nu) ** 2 / 4, dphi: 2 * Math.atan(nu) }
+        spin: spindleAt(s.at.collapse)
       },
       bridge: bridgeAt(s.at.bridge)
     };
@@ -971,17 +979,22 @@
       sc.bead(scale(r.best.node.f, RS * 1.024), { color: P.cyan, r: 6.4, alpha: a * exact, key: 'o-best' });
     } else {
       const s = g.spin,
+        open = s.dphi !== null,
         S = R_WAIST * s.R,
+        profile = apR(S),
         body = (rr) => (u, v) => [xOf(u) * SB4, rr(u) * SB4 * cs(v), rr(u) * SB4 * sn(v)];
       surf('o-env', body(apR(R_WAIST)), { u: [0, 1], v: [0, TAU], nu: 40, nv: 36, color: P.violet, alpha: 0.08, occlude: false }, a);
-      if (S > 0.004) surf('o-body', body(apR(S)), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
+      if (S > 0.004) surf('o-body', body(profile), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
       sc.line([[-SB4 * 1.1, 0, 0], [SB4 * 1.1, 0, 0]], { color: P.ink, width: 1.3, alpha: 0.75 * a });
-      const meridian = (sgn) => sample(60, (u) => [xOf(u) * SB4, 0, sgn * (apR(S)(u) * SB4 + 0.012)]);
+      const clearance = open ? 0.012 : 0;
+      const meridian = (sgn) => sample(60, (u) => [xOf(u) * SB4, 0, sgn * (profile(u) * SB4 + clearance)]);
       tube('o-gamma', meridian(1), P.cyan, 0.014, a * exact, 0.45);
-      if (S > 0.004) tube('o-partner', meridian(-1), P.magenta, 0.014, a * flat, 0.45);
-      else sc.line(meridian(-1), { color: P.magenta, width: 1.4, dash: [5, 4], alpha: 0.8 * a * flat });
+      if (open) {
+        if (S > 0.004) tube('o-partner', meridian(-1), P.magenta, 0.014, a * flat, 0.45);
+        else sc.line(meridian(-1), { color: P.magenta, width: 1.4, dash: [5, 4], alpha: 0.8 * a * flat });
+        sc.bead([0, 0, S * SB4 + clearance], { color: P.cyan, r: 4.4, alpha: a * exact, key: 'o-waist' });
+      }
       for (const x of [-1, 1]) sc.bead([x * SB4, 0, 0], { color: P.violet, r: 5, alpha: a, key: 'o-end' + (x > 0 ? '1' : '0') });
-      sc.bead([0, 0, S * SB4 + 0.012], { color: P.cyan, r: 4.4, alpha: a * exact, key: 'o-waist' });
     }
   }
   /* ---------- card 5: the umbrella over the hub, the bridge arc and the seam ---------- */
@@ -1049,7 +1062,7 @@
     gram: [['不可生成之墙 · 格拉姆枕', 'NON-GENERABILITY WALLS · GRAM PILLOW'], ['态制备上限 · 齐雷尔松', 'STATE PREPARATION · TSIRELSON']],
     fill: [['素旋子 p = 5 · 逐层逼近', 'PRIME ROTORS p = 5 · FINITE WORDS'], ['通用门集 · 逼近目标', 'UNIVERSAL GATES · APPROACH']],
     cage: [['仅用 p = 2 · 24 元笼', 'p = 2 ONLY · 24-CAGE'], ['克利福德群 · 不通用', 'CLIFFORD GROUP · NOT UNIVERSAL']],
-    collapse: [['缺横向弧 · 缺共轭弧', 'NO TRANSVERSE · NO CONJUGATE'], ['单轴门 · 无干涉', 'ONE-AXIS GATES · NO INTERFERENCE']],
+    collapse: [['同轴轨道 · 共轭纺锤', 'CO-AXIAL ORBIT · CONJUGATE SPINDLE'], ['单轴门 · 路径相位', 'ONE-AXIS GATES · PATH PHASE']],
     bridge: [['桥弧权重 · 闭链和', 'BRIDGE WEIGHT · LOOP SUM'], ['闭链和 · 和乐模型', 'LOOP SUM · HOLONOMY MODEL']]
   };
   const seedName = (seed) => (seed === 'e1' ? 'e₁' : '(2, 3, 6)/7');
@@ -1060,6 +1073,12 @@
     const extra = state.scene === 'cage' ? '-' + state.seed : state.scene === 'collapse' ? '-' + state.mode : '';
     return (g.f ? 'moving' : state.scene[0] + g.k) + extra;
   }
+  // Positive spindle readings can be smaller than the last displayed decimal.
+  function spindleDecimal(value, digits) {
+    const rounded = fix(value, digits);
+    return Number(rounded) === 0 && value > 0 ? value.toExponential(1) : rounded;
+  }
+  const spindleApprox = (value, digits) => `≈ ${spindleDecimal(value, digits)}`;
   function keyOf(m, s = state.scene) {
     switch (s) {
       case 'gram': {
@@ -1077,7 +1096,7 @@
       case 'collapse': {
         const g = m.collapse;
         if (g.mode === 'transverse') return g.st != null ? `detGram3 = 0 · ${nodeCount(g.ring.nodes)}` : `L ${approx(g.v, 2)}`;
-        return g.spin.st ? `detGram3 = ${fstr(g.spin.st.gram)}` : `detGram3 ${approx(g.spin.gram, 4)}`;
+        return g.spin.st ? `detGram3 = ${fstr(g.spin.st.gram)}` : `detGram3 ${spindleApprox(g.spin.gram, 4)}`;
       }
       default: {
         const g = m.bridge;
@@ -1146,16 +1165,10 @@
       }
       const sp = g.spin,
         st = sp.st;
-      if (!st) return L(`ν ${approx(sp.nu, 3)}：R ${approx(sp.R, 4)}，detGram3 ${approx(sp.gram, 4)}。`, `ν ${approx(sp.nu, 3)}: R ${approx(sp.R, 4)}, detGram3 ${approx(sp.gram, 4)}.`);
-      if (tiny) return `ν = ${fstr(st.nu)} · R = ${fstr(st.R)} · detGram3 = ${fstr(st.gram)}`;
-      if (lens)
-        return L(
-          '无干涉（MODEL）：一条路径没有伙伴，就没有可比的第二条路径；相位差无从定义，干涉消失。',
-          'No interference (MODEL): a path without a partner has no second path to compare with; the phase difference is undefined and the interference is gone.'
-        );
-      return isZero(st.R)
-        ? L('ν = 0：伙伴并进 γ，只剩一条曲线；R = 0，体积 0，detGram3 = 0，ΔΦ 无定义。', 'ν = 0: the partner has merged into γ and one curve is left; R = 0, volume 0, detGram3 = 0, ΔΦ undefined.')
-        : L(`ν = ${fstr(st.nu)}：R = ${fstr(st.R)}，Ṽ = R³ = ${fstr(st.V)}，detGram3 = R²/4 = ${fstr(st.gram)}。`, `ν = ${fstr(st.nu)}: R = ${fstr(st.R)}, Ṽ = R³ = ${fstr(st.V)}, detGram3 = R²/4 = ${fstr(st.gram)}.`);
+      if (sp.dphi === null) return L('ν = 0 · 只剩一条路径 · ΔΦ 无定义', 'ν = 0 · one path left · ΔΦ undefined');
+      if (lens || tiny) return L(`两条路径 · ΔΦ = 2 arctan ν ${spindleApprox(sp.dphi, 4)}`, `two paths · ΔΦ = 2 arctan ν ${spindleApprox(sp.dphi, 4)}`);
+      if (!st) return `ν ${spindleApprox(sp.nu, 3)} · R ${spindleApprox(sp.R, 4)} · detGram3 ${spindleApprox(sp.gram, 4)}`;
+      return `ν = ${fstr(st.nu)} · R = ${fstr(st.R)} · Ṽ = R³ = ${fstr(st.V)} · detGram3 = R²/4 = ${fstr(st.gram)}`;
     }
     const g = m.bridge,
       st = g.st;
@@ -1175,7 +1188,7 @@
   }
   /** The legend entry of the current point: the amber handle on a live stage, the ink ring that replaces it on a still. */
   const HANDLE_ITEM = () => (TRV.still ? ['ik', L('墨色圆环 · 当前', 'ink ring · current')] : ['am', L('琥珀手柄 · 当前', 'amber handle · current')]);
-  function legendItems() {
+  function legendItems(m) {
     const lens = state.lens;
     switch (state.scene) {
       case 'gram':
@@ -1211,18 +1224,24 @@
               ['ik', L('共同的轴 · 目标', 'shared axis · target')],
               HANDLE_ITEM()
             ]
-          : [
-              ['vi', 'ℬ<sub>Ω</sub>(ν) · ℬ<sub>Ω</sub>(1)'],
-              ['cy', L('弧 γ · 腰', 'arc γ · waist')],
-              ['mg', L('共轭伙伴 γ*', 'conjugate partner γ*')],
-              ['ik', L('弦 [0 ↦ 1]', 'chord [0 ↦ 1]')],
-              HANDLE_ITEM()
-            ];
+          : m.collapse.spin.dphi === null
+            ? [
+                ['vi', L('参照轮廓 ℬ<sub>Ω</sub>(1)', 'reference outline ℬ<sub>Ω</sub>(1)')],
+                ['cy', L('弦上的路径 γ', 'path γ on the chord')],
+                HANDLE_ITEM()
+              ]
+            : [
+                ['vi', 'ℬ<sub>Ω</sub>(ν) · ℬ<sub>Ω</sub>(1)'],
+                ['cy', L('弧 γ · 腰', 'arc γ · waist')],
+                ['mg', L('共轭伙伴 γ*', 'conjugate partner γ*')],
+                ['ik', L('弦 [0 ↦ 1]', 'chord [0 ↦ 1]')],
+                HANDLE_ITEM()
+              ];
       default:
         return [
           ['vi', lens ? L('编译图 · 根 H', 'compiler graph · root H') : L('单纯伞面 · 中心 H', 'simplicial umbrella · hub H')],
           ['cy', L('锁住的节点 · 完整的弧', 'locked nodes · whole arcs')],
-          ['mg', L('桥的缺口 · 接缝 · 失锁', 'bridge gap · seam · unlocked')],
+          ['mg', L('减弱的桥弧 · 接缝 · 失锁', 'weakened bridge · seam · unlocked')],
           ['ik', L('辐条读数', 'spoke readings')],
           HANDLE_ITEM()
         ];
@@ -1303,26 +1322,27 @@
       }
       const sp = g.spin,
         st = sp.st;
+      if (sp.dphi === null)
+        return {
+          long: two('ν = 0 时，品红伙伴 γ* 并入青色的 γ，纺锤在墨色弦上只剩一条路径。R、立方体积代理量 Ṽ 和 detGram3 均为零，路径间相位差 ΔΦ 无定义。', 'At ν = 0 the magenta partner γ* merges into the cyan γ, leaving one path along the ink chord. R, the cubic volume proxy Ṽ and detGram3 are all zero. The phase difference ΔΦ is undefined.'),
+          fig: two('ν = 0 时只剩一条路径，Ṽ = 0，detGram3 = 0，ΔΦ 无定义。', 'At ν = 0 one path remains, Ṽ = 0 and detGram3 = 0. ΔΦ is undefined.')
+        };
+      const phase = `ΔΦ = 2 arctan ν ${spindleApprox(sp.dphi, 4)}`;
       if (!st)
         return {
-          long: two(`伙伴 γ* 正向 γ 收拢：ν ${approx(sp.nu, 3)}，R ${approx(sp.R, 4)}，Ṽ ${approx(sp.V, 4)}，detGram3 ${approx(sp.gram, 4)}。`, `The partner γ* is closing onto γ: ν ${approx(sp.nu, 3)}, R ${approx(sp.R, 4)}, Ṽ ${approx(sp.V, 4)}, detGram3 ${approx(sp.gram, 4)}.`),
-          fig: two(`ν ${approx(sp.nu, 3)}：detGram3 ${approx(sp.gram, 4)}。`, `ν ${approx(sp.nu, 3)}: detGram3 ${approx(sp.gram, 4)}.`)
-        };
-      if (isZero(st.R))
-        return {
-          long: two('缺共轭弧：品红伙伴 γ* 已并进青色的 γ，紫色纺锤瘪成墨色弦上的一条曲线：R = 0，体积 Ṽ = 0，月牙 detGram3 = 0；只剩一条路径，没有第二条可比，相位差 ΔΦ 无定义。', 'Missing conjugate arc: the magenta partner γ* has merged into the cyan γ and the violet spindle has flattened to one curve on the ink chord: R = 0, volume Ṽ = 0, lune detGram3 = 0; only one path is left, with no second one to compare, so the phase difference ΔΦ is undefined.'),
-          fig: two('ν = 0：只剩一条曲线，体积 0，detGram3 = 0，ΔΦ 无定义。', 'ν = 0: one curve left, volume 0, detGram3 = 0, ΔΦ undefined.')
+          long: two(`两条共轭路径仍分开。ν ${spindleApprox(sp.nu, 3)}，R ${spindleApprox(sp.R, 4)}，立方体积代理量 Ṽ ${spindleApprox(sp.V, 4)}，detGram3 ${spindleApprox(sp.gram, 4)}，${phase}。`, `The two conjugate paths remain distinct. ν ${spindleApprox(sp.nu, 3)}, R ${spindleApprox(sp.R, 4)}, cubic volume proxy Ṽ ${spindleApprox(sp.V, 4)}, detGram3 ${spindleApprox(sp.gram, 4)}, ${phase}.`),
+          fig: two(`两条路径 · ${phase}。`, `Two paths · ${phase}.`)
         };
       return {
-        long: two(`紫色纺锤 ℬ<sub>Ω</sub>(ν) 由青色的弧 γ 与它的品红共轭伙伴 γ* 撑开：ν = ${fstr(st.nu)} 时腰半径 R = ${fstr(st.R)}，体积 Ṽ = R³ = ${fstr(st.V)}，月牙 detGram3 = R²/4 = ${fstr(st.gram)}，相位差 ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}。伙伴越靠近 γ，纺锤越瘪。`, `The violet spindle ℬ<sub>Ω</sub>(ν) is held open by the cyan arc γ and its magenta conjugate partner γ*: at ν = ${fstr(st.nu)} the waist radius is R = ${fstr(st.R)}, the volume Ṽ = R³ = ${fstr(st.V)}, the lune detGram3 = R²/4 = ${fstr(st.gram)} and the phase difference ΔΦ = 2·arctan ν ${approx(st.dphi, 4)}. The closer the partner comes to γ, the flatter the spindle.`),
-        fig: two(`ν = ${fstr(st.nu)}：R = ${fstr(st.R)}，Ṽ = ${fstr(st.V)}，detGram3 = ${fstr(st.gram)}。`, `ν = ${fstr(st.nu)}: R = ${fstr(st.R)}, Ṽ = ${fstr(st.V)}, detGram3 = ${fstr(st.gram)}.`)
+        long: two(`青色弧 γ 和品红伙伴 γ* 撑开紫色纺锤。开口 ν = ${fstr(st.nu)} 时，归一化腰半径 R = ${fstr(st.R)}，立方体积代理量 Ṽ = R³ = ${fstr(st.V)}，detGram3 = R²/4 = ${fstr(st.gram)}，${phase}。`, `The cyan arc γ and its magenta partner γ* hold the violet spindle open. At aperture ν = ${fstr(st.nu)}, the normalized waist radius is R = ${fstr(st.R)}, the cubic volume proxy is Ṽ = R³ = ${fstr(st.V)}, detGram3 = R²/4 = ${fstr(st.gram)}, and ${phase}.`),
+        fig: two(`ν = ${fstr(st.nu)} 时有两条路径，${phase}。`, `At ν = ${fstr(st.nu)} there are two paths, with ${phase}.`)
       };
     }
     const g = m.bridge,
       st = g.st;
     if (!st)
       return {
-        long: two(`桥弧完整度 λ ${g.lambdaLabel}。闭链和等于桥面上的旋度，Σ e_λ = d₁e_λ ${g.defectLabel}。`, `Bridge completeness λ ${g.lambdaLabel}. The loop sum equals the curl on the bridge face, Σ e_λ = d₁e_λ ${g.defectLabel}.`),
+        long: two(`桥弧权重 λ ${g.lambdaLabel}。闭链和等于桥面上的旋度，Σ e_λ = d₁e_λ ${g.defectLabel}。`, `Bridge weight λ ${g.lambdaLabel}. The loop sum equals the curl on the bridge face, Σ e_λ = d₁e_λ ${g.defectLabel}.`),
         fig: two(`λ ${g.lambdaLabel}，Σ e_λ ${g.defectLabel}。`, `λ ${g.lambdaLabel}, Σ e_λ ${g.defectLabel}.`)
       };
     if (g.intact)
@@ -1331,7 +1351,7 @@
         fig: two('λ = 1 时 Σ e_λ = 0，伞面闭合，六个节点锁住。[y, x, x] = 5y，与 y 在同一条射影射线上。', 'At λ = 1, Σ e_λ = 0, the umbrella closes and all six nodes lock. The result [y, x, x] = 5y shares the projective ray of y.')
       };
     return {
-      long: two(`桥弧只剩 λ = ${fstr(st.lam)}：闭链和 Σ e_λ = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e_λ = ${fstr(st.face)} ≠ 0（品红环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge arc keeps only λ = ${fstr(st.lam)}: the loop sum is Σ e_λ = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e_λ = ${fstr(st.face)} ≠ 0 (the magenta ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
+      long: two(`桥弧权重 λ = ${fstr(st.lam)}：闭链和 Σ e_λ = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e_λ = ${fstr(st.face)} ≠ 0（品红环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge has weight λ = ${fstr(st.lam)}: the loop sum is Σ e_λ = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e_λ = ${fstr(st.face)} ≠ 0 (the magenta ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
       fig: two(`λ = ${fstr(st.lam)}：Σ e_λ = ${fstr(st.loop)}，锁住 ${st.locked}/6。`, `λ = ${fstr(st.lam)}: Σ e_λ = ${fstr(st.loop)}, ${st.locked}/6 locked.`)
     };
   }
@@ -1385,10 +1405,11 @@
         const sp = g.spin,
           S = R_WAIST * sp.R;
         N('gamma', off([-0.5 * SB4, 0, apR(S)(0.25) * SB4], 0, 16), 'γ', 'c-cy');
-        N('partner', off([0.5 * SB4, 0, -apR(S)(0.75) * SB4], 0, -16), 'γ*', 'c-mg');
-        N('R', off([0, 0, S * SB4], 30, 12), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`, 'c-cy');
-        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), sp.R > 0.001 ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : `ℬ<sub>Ω</sub>(ν ${approx(sp.nu, 2)})`) : L('一条曲线 · 体积 0', 'one curve · volume 0'), 'c-vi');
-        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), sp.R > 0.001 ? `ΔΦ ${approx(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
+        const open = sp.dphi !== null;
+        if (open) N('partner', off([0.5 * SB4, 0, -apR(S)(0.75) * SB4], 0, -16), 'γ*', 'c-mg');
+        N('R', off([0, 0, S * SB4], 30, 12), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${spindleApprox(sp.R, 3)}`, 'c-cy');
+        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), open ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : 'ℬ<sub>Ω</sub>(ν)') : L('一条路径 · Ṽ = 0', 'one path · Ṽ = 0'), 'c-vi');
+        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), open ? `ΔΦ ${spindleApprox(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
       }
     }
     if (s === 'bridge') {
@@ -1408,7 +1429,7 @@
     }
   }
   /** A relation and its digits stay on one line; ‖ in the data face. */
-  const kept = (html) => String(html).replace(/(?:&lt;|[=≈≥≤]) −?\d[\d./]*/g, '<span class="nb">$&</span>').replace(/‖/g, '<span class="nm">$&</span>');
+  const kept = (html) => String(html).replace(/(?:&lt;|[=≈≥≤]) −?\d[\d./]*(?:e[+-]\d+)?/g, '<span class="nb">$&</span>').replace(/‖/g, '<span class="nm">$&</span>');
   const ACTS = {
     gram: ['下一站 ▸', 'Next station ▸'],
     fill: ['下一层 ▸', 'Next layer ▸'],
@@ -1419,7 +1440,7 @@
   function hud(m) {
     $('hudBig').innerHTML = bigline(m);
     $('hudSub').innerHTML = kept(subline(m));
-    $('legend').innerHTML = legendItems()
+    $('legend').innerHTML = legendItems(m)
       .map(([k, s]) => `<span><i class="sw ${k}"></i>${s}</span>`)
       .join('');
     const b = $('stageAct'),
@@ -1733,8 +1754,8 @@
         });
       } else {
         const sp = g0.spin;
-        $('plotTitle').innerHTML = kept(L('开口 ν 上：腰半径 R、体积 Ṽ = R³ 与月牙 detGram3 = R²/4，伙伴并进 γ（ν = 0）时一起归零', 'Over the aperture ν: the waist radius R, the volume Ṽ = R³ and the lune detGram3 = R²/4 all vanish when the partner merges into γ (ν = 0)'));
-        $('plotMeta').innerHTML = kept(sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`);
+        $('plotTitle').innerHTML = kept(L('伙伴并入 γ 时，归一化腰半径 R、立方体积代理量 Ṽ = R³ 和 detGram3 = R²/4 在 ν = 0 一起归零', 'The normalized waist radius R, cubic volume proxy Ṽ = R³ and detGram3 = R²/4 vanish when the partner merges into γ at ν = 0'));
+        $('plotMeta').innerHTML = kept(sp.st ? `R = ${fstr(sp.st.R)}` : `R ${spindleApprox(sp.R, 3)}`);
         strip(cv, [[P.cyan, 'R'], [P.violet, 'Ṽ = R³'], [P.magenta, 'detGram3'], NOW], [0, 1], 0, 1.04, { xTicks: narrow ? [[0, '0'], [0.5, '1/2'], [1, '1']] : SPINDLE.map((st) => [fval(st.nu), fstr(st.nu)]), yTicks: [[0, '0'], [0.25, '1/4'], [1, '1']] }, (g) => {
           g.line(sample(100, (t) => [t, RF(t)]), P.cyan, { width: 2 });
           g.line(sample(100, (t) => [t, RF(t) ** 3]), P.violet, { width: 2 });
@@ -1785,7 +1806,7 @@
       gram: gg.st ? `detGram3 = ${fstr(gg.st.det)} ${gg.st.legal ? '≥' : '<'} 0` : `detGram3 ${approx(gg.det, 4)}`,
       fill: gf.st != null ? L(`${gf.rots} 个转动 · 余弦 ${fstr(gf.best.cos)}`, `${gf.rots} rotations · cosine ${fstr(gf.best.cos)}`) : `L ${approx(gf.v, 2)}`,
       cage: gc.st != null ? L(`${gc.rots} 个转动 ≤ 24`, `${gc.rots} rotations ≤ 24`) : `L ${approx(gc.v, 2)}`,
-      collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${approx(go.spin.gram, 4)}`,
+      collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${spindleApprox(go.spin.gram, 4)}`,
       bridge: `Σ e_λ ${gb.defectLabel}`
     }[s];
     put('roKey', key);
@@ -1797,7 +1818,7 @@
       'roCollapse',
       go.mode === 'transverse'
         ? `${L('缺横向', 'no transverse')} · ${go.st != null ? `L = ${go.k}` : `L ${approx(go.v, 2)}`} · ${nodeCount(go.ring.nodes)} · detGram3 = 0`
-        : `${L('缺共轭', 'no conjugate')} · ${go.spin.st ? `ν = ${fstr(go.spin.st.nu)} · R = ${fstr(go.spin.st.R)} · ${fstr(go.spin.st.gram)}` : `ν ${approx(go.spin.nu, 3)} · R ${approx(go.spin.R, 4)} · ${fix(go.spin.gram, 4)}`}`
+        : `${L('共轭模式', 'conjugate mode')} · ${go.spin.st ? `ν = ${fstr(go.spin.st.nu)} · R = ${fstr(go.spin.st.R)} · ${fstr(go.spin.st.gram)}` : `ν ${spindleApprox(go.spin.nu, 3)} · R ${spindleApprox(go.spin.R, 4)} · ${spindleApprox(go.spin.gram, 4)}`}`
     );
     const locked = gb.st ? gb.st.locked : gb.locked.filter(Boolean).length;
     put('roBridge', `λ ${gb.lambdaLabel} · Σ e_λ ${gb.defectLabel} · ${locked}/6 · d₁e_λ ${gb.defectLabel}`);
@@ -1807,7 +1828,7 @@
       gram: ['detGram3', gg.st ? fstr(gg.st.det) : fix(gg.det, 3)],
       fill: ['cos', fstr(gf.best.cos)],
       cage: [L('转动', 'turns'), String(gc.rots)],
-      collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : fix(go.spin.R, 3)]
+      collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : spindleDecimal(go.spin.R, 3)]
     }[s];
     const exactPill = { gram: !!gg.st, fill: true, cage: true, collapse: go.mode === 'transverse' || !!go.spin.st }[s];
     put('keyPill', s === 'bridge' ? `Σ e_λ <strong>${gb.defectLabel}</strong>` : `${pillKey[0]} <strong>${(exactPill ? '' : '≈ ') + pillKey[1]}</strong>`);
@@ -1850,16 +1871,16 @@
   /* ---------- the rail ---------- */
   const playButtons = [$('play'), $('playBtn')];
   let stopAt = null,
-    bridgePlayStart = null,
-    bridgeWasPlaying = false;
+    exactPlayStart = null,
+    exactWasPlaying = false;
   const rail = () => RAILS[state.scene];
-  /** The first bridge station strictly in the chosen direction, bounded by the rail ends. */
-  function bridgeStation(t, direction) {
+  /** The first station strictly in the chosen direction, bounded by the rail ends. */
+  function adjacentStation(t, direction, max) {
     const next = direction > 0 ? Math.floor(t) + 1 : Math.ceil(t) - 1;
-    return clamp(next, 0, RAILS.bridge.max);
+    return clamp(next, 0, max);
   }
   function settled(v) {
-    if (state.scene === 'bridge') return v;
+    if (strictRail(state.scene, state.mode)) return v;
     const back = Math.round(v);
     return abs(v - back) < TINY ? back : v;
   }
@@ -1875,7 +1896,8 @@
       case 'cage':
         return f > 0 ? `L ${approx(v, 2)}` : `L = ${k}`;
       case 'collapse':
-        return state.mode === 'transverse' ? (f > 0 ? `L ${approx(v, 2)}` : `L = ${k}`) : f > 0 ? `ν ${approx(m.collapse.spin.nu, 3)}` : `ν = ${fstr(SPINDLE[k].nu)}`;
+        if (state.mode === 'transverse') return f > 0 ? `L ${approx(v, 2)}` : `L = ${k}`;
+        return m.collapse.spin.st ? `ν = ${fstr(m.collapse.spin.st.nu)}` : `ν ${spindleApprox(m.collapse.spin.nu, 3)}`;
       default:
         return `λ ${m.bridge.lambdaLabel}`;
     }
@@ -1894,28 +1916,30 @@
     t: STILL.gram,
     format: (t) => railLabel(state.scene, settled(t)),
     onChange: (t, c) => {
-      if (state.scene === 'bridge') {
+      const strict = strictRail(state.scene, state.mode);
+      if (strict) {
         let exact = t;
-        if (bridgePlayStart != null) {
-          exact = bridgePlayStart;
-          bridgePlayStart = null;
-        } else if (TRV.reduceMotion && bridgeWasPlaying && t > state.at.bridge) {
+        const previous = state.at[state.scene];
+        if (exactPlayStart != null) {
+          exact = exactPlayStart;
+          exactPlayStart = null;
+        } else if (TRV.reduceMotion && exactWasPlaying && t > previous) {
           // Correct a reduced-motion tick before the shared clock either schedules the next frame or stops.
-          exact = bridgeStation(state.at.bridge, 1);
+          exact = adjacentStation(previous, 1, c.max);
           c.playing = exact < c.max;
         }
         if (exact !== t) c.set(exact, true);
         t = exact;
-        bridgeWasPlaying = c.playing;
       }
+      exactWasPlaying = strict && c.playing;
       for (const button of playButtons) {
         button.textContent = c.playing ? '❚❚' : button.id === 'play' ? '▶' : '▷';
         button.setAttribute('aria-pressed', String(c.playing));
       }
-      // Card 5 keeps the represented rail value, including values immediately beside a station.
+      // The bridge and conjugate rails keep values immediately beside a station.
       state.at[state.scene] = settled(t);
       // a card plays from its start up to its still and parks there; a step button plays one step
-      if (stopAt != null && c.playing && t >= (state.scene === 'bridge' ? stopAt : stopAt - TINY)) {
+      if (stopAt != null && c.playing && t >= (strict ? stopAt : stopAt - TINY)) {
         const s = stopAt;
         stopAt = null;
         c.pause();
@@ -1939,8 +1963,8 @@
     state.at[state.scene] = at;
   }
   function playRail() {
-    // The shared clock restarts near its end. On the bridge only the endpoint restarts.
-    if (state.scene === 'bridge' && !clock.playing) bridgePlayStart = clock.t === clock.max ? 0 : clock.t;
+    // The shared clock restarts near its end. On strict rails only the endpoint restarts.
+    if (strictRail(state.scene, state.mode) && !clock.playing) exactPlayStart = clock.t === clock.max ? 0 : clock.t;
     clock.play();
   }
   function toggleRail() {
@@ -1952,7 +1976,7 @@
     clock.pause();
     if (key === 'Home') clock.set(0);
     else if (key === 'End') clock.set(clock.max);
-    else if (state.scene === 'bridge') clock.set(bridgeStation(clock.t, RAIL_KEYS[key]));
+    else if (strictRail(state.scene, state.mode)) clock.set(adjacentStation(clock.t, RAIL_KEYS[key], clock.max));
     else clock.stepBy(RAIL_KEYS[key]);
   }
   // The focused rail adds vertical arrows and PageUp/PageDown to the document shortcuts.
@@ -2010,7 +2034,7 @@
   }
   $('now').addEventListener('input', () => {
     stopBootPlay();
-    bridgeWasPlaying = false;
+    exactWasPlaying = false;
   }, true);
   document.addEventListener(
     'keydown',
@@ -2125,9 +2149,9 @@
   function nextStep() {
     stopBootPlay();
     clock.pause();
-    if (state.scene === 'bridge') {
+    if (strictRail(state.scene, state.mode)) {
       if (clock.t === clock.max) clock.set(0);
-      stopAt = bridgeStation(clock.t, 1);
+      stopAt = adjacentStation(clock.t, 1, clock.max);
     } else {
       const k = Math.floor(state.at[state.scene] + TINY),
         end = rail().max;
@@ -2399,7 +2423,7 @@
         moving: o.f > 0,
         mode: o.mode,
         transverse: { L: o.v, nodes: o.ring.nodes, best: { node: ptStr(o.ring.best.node.pt), cos: fstr(o.ring.best.cos), gapDeg: o.ring.best.gap / DEG }, nodePoints: RING.nodes.filter((n) => n.depth <= o.k).map((n) => ptStr(n.pt)) },
-        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.R > 1e-12 ? o.spin.dphi : null, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
+        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.dphi, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
       },
       bridge: { k: b.k, moving: b.f > 0, lam: b.lam, loop: b.loop, g: b.g, back: b.back, locked: b.locked, lockedCount: b.locked.filter(Boolean).length, face: b.face, exact: b.st ? { lam: fstr(b.st.lam), loop: fstr(b.st.loop), face: fstr(b.st.face), locked: b.st.locked } : null, f: F_RING, bridge: [BRIDGE + 1, BRIDGE + 2] },
       layers: layers(),

@@ -203,11 +203,11 @@ for (const [station, [p, q]] of [[1, 1], [3, 4], [1, 2], [1, 3], [0, 1]].entries
   const numerator = 2 * p * q;
   const denominator = p ** 2 + q ** 2;
   const radius = Math.sin(2 * Math.atan2(p, q));
-  const volume = radius ** 3;
+  const volumeProxy = radius ** 3;
   const gram = gramDet([[1, 0, 0, 0], [1, 1, 0, 0], [denominator, q ** 2 - p ** 2, numerator, 0]]);
-  check(`conjugate aperture ${p}/${q} gives radius, cubic volume and detGram3 = R²/4`,
+  check(`conjugate aperture ${p}/${q} gives radius, cubic volume proxy and detGram3 = R²/4`,
     collapse.mode === 'conjugate' && collapse.k === station && close(spindle.R, radius)
-    && close(spindle.V, volume) && close(spindle.gram, gram) && close(gram, radius ** 2 / 4)
+    && close(spindle.V, volumeProxy) && close(spindle.gram, gram) && close(gram, radius ** 2 / 4)
     && equalsFraction(spindle.exact.nu, p, q) && equalsFraction(spindle.exact.R, numerator, denominator)
     && equalsFraction(spindle.exact.V, numerator ** 3, denominator ** 3)
     && equalsFraction(spindle.exact.gram, (p * q) ** 2, denominator ** 2)
@@ -365,6 +365,35 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
             JSON.stringify({ start: before.t, end: after.t, playing: after.playing }));
         }
       }
+    }
+    for (const t of [2, 3.999, adjacentRailValue(4, -1), 4]) {
+      await page.evaluate((t) => {
+        window.ARC_GAP_DEBUG.setState({ scene: 'collapse', mode: 'conjugate', lens: 'compilation', t });
+      }, t);
+      await settle(page);
+      const shot = await state(page);
+      const { nu, R, V, gram, dphi, exact } = shot.collapse.conjugate;
+      const shown = await page.evaluate(() => {
+        const text = (id) => document.getElementById(id).textContent;
+        const tags = [...document.querySelectorAll('#stage .tag:not([hidden])')].map((tag) => tag.textContent);
+        return { tags, legend: text('legend'), tour: text('tourBody'), rail: text('tau'), plot: text('plotTitle') };
+      });
+      const open = t !== 4;
+      const expectedNu = t === 2 ? 0.5 : (4 - t) / 3;
+      const phaseText = open ? 'ΔΦ = 2 arctan ν' : lang === 'zh' ? 'ΔΦ 无定义' : 'ΔΦ undefined';
+      const proxyText = lang === 'zh' ? '立方体积代理量' : 'cubic volume proxy';
+      check(`conjugate spindle ${lang} / ${viewport.width}px / t = ${t} has ${open ? 'two paths' : 'one path'}`,
+        shot.at.collapse === t && shot.clock === t && close(nu, expectedNu)
+        && (open ? nu > 0 && R > 0 && V > 0 && gram > 0 && dphi > 0 && close(dphi, 2 * Math.atan(expectedNu))
+          : nu === 0 && R === 0 && V === 0 && gram === 0 && dphi === null)
+        && Boolean(exact) === Number.isInteger(t)
+        && shot.hud.sub.includes(phaseText) && shown.tour.includes(!open && lang === 'en' ? 'ΔΦ is undefined' : phaseText)
+        && shown.plot.includes(proxyText) && shown.legend.includes('γ*') === open
+        && (open ? shown.rail !== 'ν = 0' && !shown.tags.some((tag) => tag.includes('Ṽ = 0'))
+          : shown.rail === 'ν = 0' && !shown.tags.includes('γ*'))
+        && (viewport.width !== 1440 || (open ? shown.tags.some((tag) => tag.startsWith('ΔΦ ≈ '))
+          : shown.tags.includes(phaseText))),
+        JSON.stringify({ t, hud: shot.hud, shown, spindle: shot.collapse.conjugate }));
     }
     await page.context().close();
   }

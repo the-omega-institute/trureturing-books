@@ -383,11 +383,11 @@ $$
 
 第四张卡用两种模式分别展示第 I 类和第 II 类退化（`MODEL` 与 `NUM`）。
 
-- **第 I 类缺口（缺共轭伴生半弧 $\Gamma_-$）**。纺锤把[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)至[§30.5](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md)中的两条路径合并，以此表示伴生弧的缺失。开口 $\nu$ 趋于零时，腰半径 $R=2\nu/(1+\nu^2)$、归一化体积 $\widetilde V=R^3$ 和格拉姆行列式 $R^2/4$ 均趋于零。$\nu=0$ 时只剩一条曲线，两条路径之间的相位差无定义。梯度沿任意链求和仍等于端点之差，沿任意闭链求和仍为零（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）。
+- **第 I 类缺口（缺共轭伴生半弧 $\Gamma_-$）**。纺锤把[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)至[§30.5](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md)中的两条路径合并，以此表示伴生弧的缺失。当 $0<\nu\le 1$ 时，模型保留两条路径，相位差为 $\Delta\Phi=2\arctan\nu$。开口 $\nu$ 趋于零时，归一化腰半径 $R=2\nu/(1+\nu^2)$、立方体积代理量 $\widetilde V=R^3$ 和格拉姆行列式 $R^2/4$ 均趋于零。$\nu=0$ 时两条路径合为一条，路径间的相位差无定义。梯度沿任意链求和仍等于端点之差，沿任意闭链求和仍为零（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）。
 - **第 II 类缺口（缺横向正交圆弧 $q_{1/2}$）**。同轴模式只保留绕 $x$ 轴的两个 $p=5$ 转动。从 $\mathbf e_3$ 出发，任意门词的终点都在 $x=0$ 上。两个转动彼此可交换，任取三个轨道点，其向量共面，格拉姆行列式为零。同轴旋子的流群运算也留在同一单轴子群内（[`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-transverse-and-conjugate-collapse" height="540"}
-**同轴轨道与共轭纺锤（`missing-transverse-and-conjugate-collapse`）。** 只保留绕 $x$ 轴的旋子时，从 $\mathbf e_3$ 出发的轨道落在青色大圆 $x=0$ 上。任意词长下，轨道点到目标 `[0:3:4:12]` 的角距至少为 $\arcsin(3/13)\approx13.34^\circ$。在完整实验室中切换到共轭模式，将纺锤开口 $\nu$ 调至零，体积与格拉姆行列式归零，只剩一条曲线。Lean 锚点分别描述正交与退化的格拉姆情形（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
+**同轴轨道与共轭纺锤（`missing-transverse-and-conjugate-collapse`）。** 只保留绕 $x$ 轴的旋子时，从 $\mathbf e_3$ 出发的轨道落在青色大圆 $x=0$ 上。任意词长下，轨道点到目标 `[0:3:4:12]` 的角距至少为 $\arcsin(3/13)\approx13.34^\circ$。在完整实验室中切换到共轭模式，将纺锤开口 $\nu$ 调至零，立方体积代理量 $\widetilde V$ 与格拉姆行列式归零，青色弧与品红伙伴合为弦上的一条路径。Lean 锚点分别描述正交与退化的格拉姆情形（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 :::
 
 **第 IV 类缺口（减弱局部跨胞桥接弧 $e_{ij}$）**。保留由中心 $H$ 和环上顶点 $v_1,\ldots,v_6$ 组成的完整单纯形。将有向边 $v_3\to v_4$ 上的梯度值 $-3$ 改为 $-3\lambda$，反向边取相反数，其余边仍取 $d_0f$。当 $0\le\lambda\le1$ 时，原梯度在环上的和逐项抵消，所以这次替换给环路和及定向桥面值带来同样的增量。
