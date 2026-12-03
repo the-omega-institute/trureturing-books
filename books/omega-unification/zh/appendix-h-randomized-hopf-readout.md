@@ -65,6 +65,24 @@ $$
 
 四份也达到这个误差目标的副本数下界。两纯态重叠平方为 $16/25$。在两个乘积态的张成平面上，对角化等先验密度矩阵之差，任意联合测量的最低平均误判率为 $(1-\sqrt{1-(16/25)^n})/2$，三份时超过 $0.05$。这个下界适用于指定的纯比特输出。探针的斜轴是相对于共同标架标定的，副本序号由实验时钟提供。[两纯态的自适应逐份判别，Acín 等](https://doi.org/10.1103/PhysRevA.71.032338) · [书中的两态联合测量下界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
 
+## 短弧旋转读数的背景点击与试验次数 {#ou-randomized-short-arc-background-clicks}
+
+`MODEL` 取固定的零假设参数 $0<\lambda<1,\ \lambda\ne1/2$。对每个已知弧长 $c$，固定两条镜像路线的顺序和带标号的定向初始标架。在测量前将参考装置设为该参数预测的 $R_\lambda(c)$。比较器读出实际相对旋转与预设值之差，即 $R_\lambda(c)^{-1}R_{\rm actual}(c)$ 的主转角。若实际联络参数为 $\lambda$，输入的转角差为零。若为 $1-\lambda$，输入完整带标号标架与参考的距离 $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$，其中 $a=2\lambda(1-\lambda)|2\lambda-1|$。这个读数需要方向参考。只测两条路之间的无符号转角，会给出完全相同的结果。在[分辨缩小弧段的零点谱检测器](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts)中，每轮重新制备，取固定增益 $g>0$。由临界线上的三角窗尖点，备择参数产生信号点击的概率为
+$$
+p=(1-F(g\Delta))/2\sim\frac{3ga}{2\eta Z}\,c^3\log(1/c).
+$$
+再允许每轮独立地以已知概率 $q$ 触发一次背景点击，仪器在信号或背景任一触发时记一。两种参数下的记录分别为伯努利分布，点击概率为 $q$ 和 $r=q+(1-q)p$。
+
+`ARGUED` 设两种参数先验等可能，$N_\alpha$ 为使最优平均误判率不超过固定 $0<\alpha<1/2$ 所需的最少轮数。令 $\rho=\sqrt{qr}+\sqrt{(1-q)(1-r)}$。独立 $N$ 轮的分布亲和度为 $\rho^N$。对两分布的逐点较小值用几何平均作上界，对总变差用柯西不等式作上界，得到最优平均误判率介于 $(1-\sqrt{1-\rho^{2N}})/2$ 与 $\rho^N/2$ 之间。又有 $2(1-\rho)=(\sqrt r-\sqrt q)^2+(\sqrt{1-r}-\sqrt{1-q})^2$。用共轭因式将两个根式之差有理化，对 $0\le q\le q_{\max}<1$，可得 $1-\rho$ 与 $p^2/(q+p)$ 之比有一致的正上下界。因此
+$$
+N_\alpha=\Theta_{\alpha,q_{\max}}\!\left(\frac{q+p}{p^2}\right).
+$$
+背景概率为 $O(p)$ 时，轮数仍为 $1/p$ 量级。有固定正背景时，轮数增至 $1/p^2$ 量级，亦即本例中的 $c^{-6}/\log^2(1/c)$ 量级。这里的背景概率、重复制备与参考标架都是探测模型的条件。
+
+固定 $0<q<1$ 时还可求首项。记 $z_{1-\alpha}$ 为标准正态分布的 $1-\alpha$ 分位数。对总点击数作似然比检验，其每轮点击率的判决阈值展开为 $q+(r-q)/2+O_q((r-q)^2)$。若 $N(r-q)^2$ 趋于正的有限值，两种参数下的二项分布分别中心化并标准化后都趋于标准正态。由误判率随 $N$ 单调不增可得 $N_\alpha\sim4q z_{1-\alpha}^2/((1-q)p^2)$。在 $q=0$ 时，最优平均误判率恰为 $(1-p)^N/2$，给出 $N_\alpha\sim\log(1/(2\alpha))/p$。
+
+背景与信号相近时，还能直接求极限误判率。若 $q/p\to\kappa\ge0$ 且 $Np\to t<\infty$，则两种假设的总点击数分别在总变差意义下趋于 $\operatorname{Pois}(t\kappa)$ 与 $\operatorname{Pois}(t(\kappa+1))$。这是因为两者每轮点击率 $x=q,r$ 均有 $Nx^2\to0$，使二项分布的泊松逼近误差趋于零。总数是充分统计量，故极限最优平均误判率为这两个泊松律逐点较小概率之和的一半。单轮亲和度也有 $1-\rho\sim p(\sqrt{\kappa+1}-\sqrt\kappa)^2/2$。
+
 ## 固定轨道、原始时钟与有限查询 {#ou-native-finite-channel-contract}
 
 以下分类及证明为既有 `MODEL` 内的 `ARGUED` 书面推导。经典 RH 是已证明的冻结输入 [@thm-ou-ch03-imported-rh]，提供实际零点的临界线身份；此处新增的概率论证没有新的 Lean 验证。固定[统一负证书中的已知完整有限原生射线轨道及其制备](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-preparation)，记为 $O$，$d=|O|$。完整射线只识别 $q$ 与 $-q$；已知轨道包含全部状态、字面地址及合法重叠，不是一次有限观测得到的轨迹片段。
