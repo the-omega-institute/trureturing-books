@@ -243,9 +243,13 @@ function adjacentRailValue(station, side) {
 // Observe the geometry passed to the real stage while it draws the requested frame.
 function collapseFrame({ t, lens, mode }) {
   const sc = TRV.solids.find((solid) => solid.el.id === 'stage');
-  const frame = { tubes: {}, beads: {}, tags: {} };
+  const frame = { tubes: {}, beads: {}, tags: {}, surfaces: [] };
   const magenta = TRV.css('--tr-magenta') || TRV.palette.magenta;
-  const { tube, line, bead, tag } = sc;
+  const { tube, line, bead, tag, surface } = sc;
+  sc.surface = (key, profile, style) => {
+    frame.surfaces.push(key.replace(/~$/, ''));
+    return surface(key, profile, style);
+  };
   sc.tube = (key, points, style) => {
     frame.tubes[key.replace(/~$/, '')] = points;
     return tube(key, points, style);
@@ -259,7 +263,7 @@ function collapseFrame({ t, lens, mode }) {
     return bead(point, style);
   };
   sc.tag = (key, point, html, cls, style) => {
-    frame.tags[key] = { point, dx: style.dx, dy: style.dy };
+    frame.tags[key] = { point, text: html.replace(/<[^>]+>/g, ''), dx: style.dx, dy: style.dy };
     return tag(key, point, html, cls, style);
   };
   try {
@@ -271,9 +275,10 @@ function collapseFrame({ t, lens, mode }) {
       frame.handleAtWaist = Math.abs(parseFloat(handle.style.left) - x) < 0.001
         && Math.abs(parseFloat(handle.style.top) - y) < 0.001;
     }
+    frame.legend = document.querySelector('#legend .sw.vi').parentElement.textContent;
     return frame;
   } finally {
-    Object.assign(sc, { tube, line, bead, tag });
+    Object.assign(sc, { tube, line, bead, tag, surface });
   }
 }
 
@@ -304,30 +309,47 @@ for (const lens of ['omega', 'compilation']) {
 
   const cases = [
     [0, 1], [1, 3 / 4], [2, 1 / 2], [2.5, 5 / 12], [3, 1 / 3],
-    ...[3.99, 3.9998, adjacentRailValue(4, -2), adjacentRailValue(4, -1)].map((t) => [t, (4 - t) / 3]),
+    ...[3.98, 3.99, 3.9998, adjacentRailValue(4, -2), adjacentRailValue(4, -1)].map((t) => [t, (4 - t) / 3]),
     [4, 0]
   ];
-  for (const [t, nu] of cases) {
-    const { tubes, beads, tags, handleAtWaist } =
-      await lab.evaluate(collapseFrame, { t, lens, mode: 'conjugate' });
-    const sagitta = (Math.SQRT2 - 1) * Math.sin(2 * Math.atan(nu));
-    const gamma = tubes['o-gamma'];
-    const partner = tubes['o-partner'] ?? tubes['o-partner-overlay'];
-    const at = (points, u) => points?.[u * (points.length - 1)];
-    const tip = (points, i) => samePoint(at(points, i), beads['o-end' + i]);
-    const waist = at(gamma, 0.5);
-    const tagAt = (key, points, u) => samePoint(tags[key]?.point, at(points, u));
-    check(`conjugate / ${lens} / t = ${t}: circular meridians, shared tips and on-curve anchors`,
-      matchesMeridian(gamma, sagitta, 1) && tip(gamma, 0) && tip(gamma, 1)
-      && samePoint(beads['o-end0'], [-chordHalf, 0, 0]) && samePoint(beads['o-end1'], [chordHalf, 0, 0])
-      && tagAt('gamma', gamma, 0.25) && tags.gamma.dy < 0 && tagAt('R', gamma, 0.5) && handleAtWaist
-      && (nu > 0
-        ? matchesMeridian(partner, sagitta, -1) && tip(partner, 0) && tip(partner, 1)
-          && samePoint(beads['o-waist'], waist) && tagAt('partner', partner, 0.75) && tags.partner.dy > 0
-          && tagAt('body', partner, 0.15)
-        : !partner && !beads['o-waist'] && !tags.partner && tagAt('body', gamma, 0.15)),
-      JSON.stringify({ t, sagitta, cyan: [gamma?.[0], waist, gamma?.at(-1)],
-        magenta: [partner?.[0], at(partner, 0.5), partner?.at(-1)], tags, handleAtWaist }));
+  for (const lang of ['zh', 'en']) {
+    await lab.locator(`[data-lang-set="${lang}"]`).click();
+    for (const [t, nu] of cases) {
+      const { tubes, beads, tags, surfaces, legend, handleAtWaist } =
+        await lab.evaluate(collapseFrame, { t, lens, mode: 'conjugate' });
+      const sagitta = (Math.SQRT2 - 1) * Math.sin(2 * Math.atan(nu));
+      const open = nu > 0;
+      const bodyVisible = sagitta > 0.004;
+      const gamma = tubes['o-gamma'];
+      const partnerTube = tubes['o-partner'];
+      const partnerOverlay = tubes['o-partner-overlay'];
+      const partner = partnerTube ?? partnerOverlay;
+      const at = (points, u) => points?.[u * (points.length - 1)];
+      const tip = (points, i) => samePoint(at(points, i), beads['o-end' + i]);
+      const waist = at(gamma, 0.5);
+      const tagAt = (key, points, u) => samePoint(tags[key]?.point, at(points, u));
+      const referenceOutline = lang === 'zh' ? '参照轮廓 ℬΩ(1)' : 'reference outline ℬΩ(1)';
+      const onePath = lang === 'zh' ? '一条路径 · Ṽ = 0' : 'one path · Ṽ = 0';
+      const label = `conjugate / ${lang} / ${lens} / t = ${t}`;
+      check(`${label}: circular meridians, shared tips and on-curve anchors`,
+        matchesMeridian(gamma, sagitta, 1) && tip(gamma, 0) && tip(gamma, 1)
+        && samePoint(beads['o-end0'], [-chordHalf, 0, 0]) && samePoint(beads['o-end1'], [chordHalf, 0, 0])
+        && tagAt('gamma', gamma, 0.25) && tags.gamma.dy < 0 && tagAt('R', gamma, 0.5) && handleAtWaist
+        && (open
+          ? matchesMeridian(partner, sagitta, -1) && tip(partner, 0) && tip(partner, 1)
+            && samePoint(beads['o-waist'], waist) && tagAt('partner', partner, 0.75) && tags.partner.dy > 0
+          : !partner && !beads['o-waist'] && !tags.partner),
+        JSON.stringify({ t, sagitta, cyan: [gamma?.[0], waist, gamma?.at(-1)],
+          magenta: [partner?.[0], at(partner, 0.5), partner?.at(-1)], tags, handleAtWaist }));
+      check(`${label}: body mesh above the cutoff, partner at every positive aperture`,
+        surfaces.includes('o-env') && surfaces.includes('o-body') === bodyVisible
+        && Boolean(partnerTube) === bodyVisible && Boolean(partnerOverlay) === (open && !bodyVisible)
+        && (bodyVisible
+          ? tagAt('body', partner, 0.15) && legend === 'ℬΩ(ν) · ℬΩ(1)'
+          : legend === referenceOutline && (open ? !tags.body
+            : tagAt('body', gamma, 0.15) && tags.body.text === onePath)),
+        JSON.stringify({ sagitta, surfaces, tubeKeys: Object.keys(tubes), body: tags.body, legend }));
+    }
   }
   for (const t of [3.9, 3.99, adjacentRailValue(4, -1), 4]) {
     const magentaPixels = await lab.evaluate(({ t, lens }) => {
@@ -365,6 +387,63 @@ for (const lens of ['omega', 'compilation']) {
 }
 await lab.context().close();
 
+// Each frame lists L, rotations, endpoints, best cosine, and points in transit.
+// Budget readings stay at floor(L), even between stations after the orbit saturates.
+const rotorCases = [
+  { scene: 'fill', frames: [[0, 1, 1, '3/13', 0], [0.5, 1, 1, '3/13', 4],
+    [1, 7, 5, '3/5', 0], [3, 187, 125, '323/325', 0]] },
+  { scene: 'cage', seed: 'e1', seedLabel: 'e₁', frames: [[0, 1, 1, '3/13', 0], [0.5, 1, 1, '3/13', 4],
+    [2.5, 18, 6, '12/13', 0], [5, 24, 6, '12/13', 0]] },
+  { scene: 'cage', seed: 'g236', seedLabel: '(2, 3, 6)/7', frames: [[0, 1, 1, '90/91', 0],
+    [0.5, 1, 1, '90/91', 6], [3.5, 24, 24, '90/91', 0], [5, 24, 24, '90/91', 0]] }
+];
+
+async function checkRotorPlayback(page, lang) {
+  const stageDescription = lang === 'zh'
+    ? ['有理端点（由完整旋子词到达）', '转动中的点（由绘图插值得到）', '词长向下取整后的目标空球冠']
+    : ['rational endpoints reached by completed rotor words', 'points in transit drawn by interpolation',
+      'empty cap at the rounded-down word length'];
+  const transitLabel = lang === 'zh' ? '转动中的点' : 'points in transit';
+  for (const { scene, seed, seedLabel, frames } of rotorCases) {
+    const [preset, , , output] = CARDS.find(([, cardScene]) => cardScene === scene);
+    await page.locator(`[data-preset="${preset}"]`).click();
+    if (seed) await page.locator(`[data-seed="${seed}"]`).click();
+    const lensButton = page.locator('#lens');
+    for (const lens of ['compilation', 'omega']) {
+      const compilation = lens === 'compilation';
+      if (await lensButton.getAttribute('aria-pressed') !== String(compilation)) await lensButton.click();
+      for (const [t, rotations, endpoints, cosine, moving] of frames) {
+        await page.locator('#now').evaluate((input, t) => {
+          input.value = String(t);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }, t);
+        await settle(page);
+        const shown = await page.evaluate((output) => {
+          const { lang, lens, t } = window.ARC_GAP_DEBUG.state;
+          const legendItem = (color) => document.querySelector(`#legend .sw.${color}`)?.parentElement.textContent;
+          return { lang, lens, t, stage: document.getElementById('stage').getAttribute('aria-label'),
+            violet: legendItem('vi'), cap: legendItem('mg'), reading: document.getElementById(output).textContent };
+        }, output);
+        const fields = shown.reading.split(' · ');
+        const depth = Math.floor(t);
+        const cap = lang === 'zh' ? `L = ${depth} 时的空球冠` : `empty cap at L = ${depth}`;
+        const transit = lang === 'zh' ? `转动中 ${moving}` : `${moving} in transit`;
+        const counts = seed ? fields.slice(2, 4) : fields.slice(1, 3);
+        const endpointLabel = lang === 'en' ? 'endpoints' : scene === 'fill' && compilation ? '终点' : '端点';
+        check(`${scene} / ${seed ?? 'p = 5'} / ${lang} / ${lens} / L = ${t}: endpoints and drawing interpolation`,
+          shown.lang === lang && shown.lens === lens && shown.t === t
+          && stageDescription.every((phrase) => shown.stage.includes(phrase))
+          && shown.violet?.includes(endpointLabel)
+          && shown.violet.includes(transitLabel) === (moving > 0) && shown.cap === cap
+          && fields[0] === `L = ${depth}` && (!seed || fields[1] === seedLabel)
+          && same(counts, [String(rotations), String(endpoints)]) && fields[4] === cosine
+          && (moving > 0 ? fields.length === 6 && fields[5] === transit : fields.length === 5),
+          JSON.stringify(shown));
+      }
+    }
+  }
+}
+
 const bridgeCases = [
   [0, '= 1', '= 0', false],
   [Number.MIN_VALUE, '< 1', '> 0', false],
@@ -398,6 +477,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   for (const lang of ['zh', 'en']) {
     const page = await T.open(BOOK, ID, `?lang=${lang}`, { viewport, reducedMotion: 'reduce' });
     if (viewport.width === 1440) {
+      await checkRotorPlayback(page, lang);
       await page.evaluate(() => window.ARC_GAP_DEBUG.setState({ scene: 'cage', t: 5 }));
       await settle(page);
       const cageNote = await page.locator('#roNote').textContent();
