@@ -143,7 +143,7 @@ $$
 
 沿各胞的正向边界，内边成对抵消，所以原八分胞的 $64$ 个三层子胞满足 $\prod_{j=0}^{63}e^{i\gamma_j}=\exp(-i\sum_{j=0}^{63}\Omega_j/2)=\exp(-i\pi/4)$。
 
-**行列式和非负级数（手工推导）。** §30.7 的递推已证明边和仍为本原向量，故每个中心步将整数行列式的绝对值乘以 $2$，每个角步保持不变。从单位矩阵出发，若 $k$ 个三层块内共有 $C$ 个中心步，则 $|\det B|=2^C$、$\det G=4^C$。归一化格拉姆行列式为 $4^C/P$，其中 $P=\prod_{i=1}^3\lVert b_i\rVert^2$。整数 $\det G$ 的素数赋值为 $v_2(\det G)=2C$、$v_p(\det G)=0$（奇素数 $p$），乘积公式给出 $4^C\,2^{-2C}=1$。约分后的归一化格拉姆行列式分子为 $2^{\max(2C-v_2(P),0)}$。[§31.9.2.2](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-2)
+**行列式和非负级数（手工推导）。** §30.7 的递推已证明边和仍为本原向量，故每个中心步将整数行列式的绝对值乘以 $2$，每个角步保持不变。从单位矩阵出发，若 $k$ 个三层块内共有 $C$ 个中心步，则 $|\det B|=2^C$、$\det G=4^C$。归一化格拉姆行列式为 $4^C/P$，其中 $P=\prod_{i=1}^3\lVert b_i\rVert^2$。整数 $\det G$ 的素数赋值为 $v_2(\det G)=2C$、$v_p(\det G)=0$（奇素数 $p$），乘积公式给出 $4^C\,2^{-2C}=1$。第一次取中心前，角步保持行列式为 $1$，所以三个父列模 $2$ 构成一组基。中心步取三个两两之和，得到三个互异的非零类，且其和为零。此后，任取两个类相加都得到第三个类，因此每一步只置换这三个类。三个分量的本原向量恰在有两个奇分量时模方为偶，此时模方模 $4$ 等于 $2$。故有中心步时，$v_2(P)=e$ 等于第一次取中心后的偶模方个数。这个数等于该中心步之前，三个父列的坐标和中奇偶性相同的配对数。若三个坐标和同为奇数（模 $2$ 的基排除了全偶），则 $e=3$，否则 $e=1$。因此既约分子 $N$ 在 $C\ge1$ 时为 $2^{\max(2C-e,0)}$，在 $C=0$ 时为 $1$。按实验室编号，三层地址 `330` 和 `033` 均有 $C=2$，归一化行列式依次为 $2/363$ 和 $8/3969$。[§31.9.2.2](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-2)
 
 取不限深度的上述四叉树作为解析计数域，令 $W_{3k}$ 为全部长度 $3k$ 的分支字（含 $k=0$ 的空字），$B_w$ 为其累积列矩阵。给每个字指定高度 $H(w)=64^k$ 与权重 $|\det B_w|^t$，其中 $t\in\mathbb R$、$s\in\mathbb C$。恰含 $C$ 个中心步的字有 $\binom{3k}{C}3^{3k-C}$ 个，故有限深度权重总和为 $(3+2^t)^{3k}$，且
 
@@ -153,7 +153,7 @@ F_t(s)=\sum_{k\ge0}\sum_{w\in W_{3k}}|\det B_w|^t H(w)^{-s}
 \quad\bigl(\operatorname{Re}(s)>\log_4(3+2^t)\bigr).
 $$
 
-这给出一个非负系数的狄利克雷级数（其他整数高度的系数为零），其收敛横坐标恰为 $\sigma_t=\log_4(3+2^t)$，并在实点 $\sigma_t$ 有简单极点。当 $t=0$ 时 $\sigma_0=1$。这是树计数自身的朗道型实轴奇点例子，与 $\zeta$ 的系数或 Weil 测试函数类建立相应恒等式仍待证明。§31.9 的 RH 结论另有冻结证据。[§31.9.2.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-1)、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]
+这给出一个非负系数的狄利克雷级数（其他整数高度的系数为零），其收敛横坐标恰为 $\sigma_t=\log_4(3+2^t)$，并在实点 $\sigma_t$ 有简单极点。当 $t=0$ 时 $\sigma_0=1$。若以最简分子的 $N^t$ 加权，由 $4^C/8\le N\le4^C$，第 $3k$ 层的权重和与 $(3+4^t)^{3k}$ 之比介于 $8^{-|t|}$ 和 $8^{|t|}$ 之间。沿用高度 $64^k$，与几何级数比较可得收敛横坐标 $\log_4(3+4^t)$。系数非负，朗道定理给出该实点的奇性。把这些地址计数与 $\zeta$ 的系数或 Weil 测试函数类建立相应恒等式仍待证明。§31.9 的 RH 结论另有冻结证据。[§31.9.2.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-1)、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]
 
 **截断顺序（手工推导）。** 即使每个地址都保留完结后的权重总量 $\sum a_n$ 和倒数加权总量 $\sum a_n/n$，也无法据此恢复斜坡和 $R_a(X)=\sum_n a_n(X/n-1)_+$。以 $n\bmod 64$ 为地址，只在 $128$ 赋权 $192$，或在 $64$、$256$ 分别赋权 $64$、$128$。两组非负输入都落在地址 $0$，两项总量均为 $192$ 和 $3/2$，但在 $X=128$ 的斜坡和分别为 $0$ 和 $64$。若先按 $n\le X$ 截断，再求前缀量 $M(X)=\sum_{n\le X}a_n$、$V(X)=\sum_{n\le X}a_n/n$，就有 $R_a(X)=XV(X)-M(X)$。保存按算术下标排序的前缀量，便可事后查询任意截点。代入经典冯·曼戈尔特权重后，实斜坡余项还要扣除主项，得到 $U(X)=R_\Lambda(X)-X\log X+(1+\gamma)X$。冻结的极性朗道引理以另一余项为输入。它把二次扭曲后扣除主项与常数项的余项记为 $\operatorname{primeError}(d,M,X)$，在对数坐标中取 $E(v)=\operatorname{primeError}(d,M,e^v)$。对 $\beta>0$，须有留数函数为 $r$ 的 `IsPolar` 表示、对每个实数 $x>\beta$ 有 $\operatorname{Re}r(x)\ge0$，并且最终有 $E(v)\le e^{(\beta-1)v}$，才能推出 $\operatorname{Re}\rho>\beta$ 时 $r(\rho)=0$。要从留数为零推出目标无零点，还要选取不抵消该零点重数的扭曲。详见[§31.9.2.1](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md#sec-ch31-9-2-1)及冻结声明 [`isPolar_primeError`](lean:D5/S3/Zeros/GRH/New/Endgame/PrimeError.isPolar_primeError)、[`IsPolar.landau`](lean:D5/S3/Zeros/GRH/Lib/Analytic/Landau/PolarLandau.IsPolar.landau)。
 
