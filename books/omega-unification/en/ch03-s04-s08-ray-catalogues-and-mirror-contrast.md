@@ -947,6 +947,20 @@ $$
 
 The sum and difference on the right are odd, so $x,y,z$ are integers. Their sum is $S$, and their squared norm is $H^2/2+(2S^2+1)/6=H^2$. A prime dividing $H,x,y,z$ would divide both $H$ and $S$, in contradiction with the Pell identity. The pure unit spinor $q=(xi+yj+zk)/H$ thus has least denominator $H$, and the first formula gives exactly $F=-1/H^2$. The first two nontrivial starts are $(i-8j-4k)/9$ and $(81i-8j+36k)/89$. This family has $H^2|F|=1$ throughout. Fixed coordinate-axis preparations have the [first-order resolution floor](#mirror-arc-axial-rational-height-sharp-law). With common tick duration $D>2\pi/3$, the two four-tick routes have the same endpoint and the same total proper time for every start in the family.
 
+<a id="mirror-arc-rational-height-prime-obstruction"></a>
+
+**Infinitely many denominators attain $1/H^2$. Which heights necessarily miss it?** `ARGUED` In the [rational spinor speed-gap experiment](#mirror-arc-pell-sharp-full-rational-speed-gap), take odd $H$, write $s=b+c+d$ and put $N=H^2F$. Then
+
+$$
+s^2+3a^2=(3H^2+N)/2,\qquad N\equiv3\ \text{or}\ 11\pmod{12}.
+$$
+
+Exactly one of the four numerators is odd, so $a,s$ have opposite parity, giving the residue modulo four. Modulo three we have $N\equiv2s^2$. For an odd prime $p\equiv2\pmod3$, divisibility of $s^2+3a^2$ by $p$ forces $p$ to divide both $a$ and $s$. Otherwise $s/a$ would be a square root of $-3$ modulo $p$, and $(-1+s/a)/2$ would be a nontrivial cube root of unity, contradicting $3\nmid(p-1)$. An exponent of one for such a prime on the right therefore rules out that $N$.
+
+Take $N=-1$ and $p=11$. For odd $H\equiv\pm2\pmod{11}$ the numerator $3H^2-1$ is divisible by eleven. Each class has eleven lifts modulo 121. Since $6H$ is nonzero modulo eleven, exactly one lift per class has $121\mid3H^2-1$. This single obstruction excludes a set of relative natural density $20/121$ among all odd heights from attaining equality.
+
+For example, at $H=13$ the only allowed numerators of magnitude below eleven are $-1,3,-9$. The corresponding right sides are $253=11\cdot23$, $255=3\cdot5\cdot17$ and $249=3\cdot83$, each with a prime of the stated kind to exponent one. The choice $(a,b,c,d)=(-9,-6,-4,6)$ has squared norm $169$, least denominator $13$, and gives $N=11$. The exact minimum normalized speed gap at this height is consequently $11/169$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
