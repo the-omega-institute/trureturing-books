@@ -346,6 +346,12 @@ Chair44 给出欧氏三维空间中独立的非周期拼砖结果。太极克莱
 
    若存在到上述二维奇偶着色包壳 $X$ 的平移协变着色，再用连续映射 $X\to\mathbb Z_2^2$ 恢复相位，就会得到这个不可能的相位。因此，此观测格上连几乎处处可测的着色也不存在，全局 Borel 或连续着色也随之排除。以砖内标点定义的横截面、使用可变观测格或余循环的读出，以及其他类型的非周期输出，仍需各自分析。这里由拼砖寻找二进相位，§30.9.2 的读出则由标准二进螺线管生成拼砖。
 
+**沿缺角对角线观察（MODEL / ARGUED）。** 固定外围七把骨架，只让密度均匀的中心椅绕缺角对角线转动。原位有 $21$ 个单位接触面。转过 $60^\circ$ 后，每一列的投影质量都保持原值，共面接触面积却降为零，中心椅还与一把邻椅有体积重叠。循环置换坐标使椅身具有 $120^\circ$ 对称。把投影写成大立方体与缺角立方体的投影之差，两块立方体各自的投影都关于轴心中心对称，因此再有 $180^\circ$ 对称。两种对称合起来给出 $60^\circ$ 对称。
+
+把端点对齐、等时等长的两条腰路的共同法向装在这条对角线上，以四元数共轭施加终端自旋。两路从同一指针出发，终端指针的带符号轴向分量相同。若将二转路线校准到恰好就位，一转路线会留下角差 $\delta=2\arctan(19/180)$。在质心坐标中取 $t=x+y+z$、$w=x+\omega y+\omega^2z$，其中 $\omega=e^{2\pi i/3}$。保留深度时，首次能随转角 $\theta$ 改变的矩出现在四阶，$\mathbb E[tw^3]=-(127/280)e^{3i\theta}$。只保留各列质量时，首次出现在六阶，$\mathbb E[w^6]=(73/84)e^{6i\theta}$。在同一安装下，两种矩都能辨别这对路线。
+
+也可给两路共用一个随零点变化的安装相位 $\gamma\log 2+\beta_0$，其中 $\beta_0$ 固定。先将每种矩除以其原位值，再在同一探测标架中各取实部的符号。由经典 RH 定位零点，用含端点的 Landau 界与零点计数得到相位等分布。按重数计入 $0<\gamma\le T$ 的零点，四阶读数的两路异号比例趋于 $3\delta/\pi$，六阶读数趋于 $6\delta/\pi$。每路单独看，两种读法的正负号比例各趋于 $1/2$。[经典 RH](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) · [含端点的 Landau 界](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope) · [骨架算例的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371505962)
+
 第三张卡展示无修饰椅的组装。完整实验室逐格核对覆盖。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="chair44-seven-eighths-octant-superchair" height="540"}

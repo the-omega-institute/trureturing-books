@@ -269,7 +269,15 @@ $$ G_N=\frac4{5N^2}\operatorname{dist}(T_N,2\mathbb Z)\,[1+O(N^{-1})]. $$
 
 ## 只保留无向直线读数，还能恢复多少信息？ {#ou-waist-unoriented-winding}
 
-相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
+`MODEL` 取《量子几何》§30.8.3 中等速同时出发的一转与两转短弧路线。两路同时抵达，平行输运所得的终线互相正交。以第一条终线为零角。经典 RH 给出 $13^{\rho-1/2}=e^{i\gamma\log 13}$。对首两个正零点纵坐标 $\gamma_j$，仪器先施加转角 $a_j=\gamma_j\log 13$，再施加带标签的恒等操作或关于零角线的反射，最后由探测器读出。每种拟合在全部读数中共用一个安装角，两种拟合可选不同安装角。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [首两个正纵坐标的包络](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+在探测坐标中，$Z=e^{2i\phi}$ 的实部和虚部分别是分析器在 $0,\pi/4$ 时的有序平方份额之差。折叠读数 $W=Z^2$ 在两条正交线上相同。每种带标签操作均保留 $W^3e^{12ia_j}$ 与 $W^5e^{-20ia_j}$ 各自对两次曝光的等权均值，误差半径均为 $27/50$。在未经时钟转动的已知零角参考线上保留 $W^3,W^5,Z$，误差半径分别为 $1/2,1/2,r$。另在恒等操作下保留两次时钟曝光的 $Z$ 的等权均值，误差半径取 $0.10$。各项误差可在各自的闭复圆盘内任意取值。
+
+两拟合的安装差以倍角圈数计，记其最短距离为 $x\in[0,1/2]$。两份折叠参考能够共报，当且仅当 $6x$ 与 $10x$ 到最近整数的距离都不超过 $1/6$。折叠目标均值的模至多为一，故这两个限制也足以让各项折叠目标共报。新增参考还要求 $\sin(\pi x)\le r$。时钟曝光使新增目标均值的模变为 $A=|\cos(a_2-a_1)|$。两种拟合的新增目标中心相距 $2A\cos(\pi x)$，所以最大的可行 $x$ 给出最小半间距。
+
+`ARGUED / CERT` 当 $r=0.99$，最大的可行安装差是 $19/60$ 圈，新增目标的最小半间距约为 $0.20548$，超过误差半径 $0.10$。当 $r$ 达到 $\cos(\pi/60)\approx0.99863$ 时，$29/60$ 圈首次可行，最小半间距骤降到约 $0.01975$。因此在 $r=0.999$ 时，两拟合可取相差 $29/60$ 圈的安装角，再对每项预测取两中心的中点，得到同一份报告。[锐阈值推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371310417)
+
+在另一组四面体安装比较中，相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
 
 ::: {.theorem #thm-ou-waist-mixed-lines title="坐标线与体对角线的混合均值" lean="D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law"}
 以 $2/5$ 的概率选择坐标线、$3/5$ 的概率选择体对角线，再对每类直线在十二种安装上均匀平均。对任意相对转轴，混合损失为 $M(h)=(32/15)h(5/4-h)$。它至少是 $(8/15)h$，半转时取等号。
@@ -397,7 +405,11 @@ $\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
 
 ## 同一零点相位上的两次曝光 {#ou-waist-correlated-exposures}
 
-同轴旋转还有一种保留方向的读法。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
+`MODEL / ARGUED` 比较腰球上等长的一转与两转路线时，可以沿用同一纵标分布做两次曝光。沿最短大圆腿输运同一初始指针，在同一个终点切标架中得到单位指针 $u,v$，其中 $u\cdot v=47959/48841$。取单位分析轴 $n=(v-u)/\|v-u\|$，两路投影为 $-21/221$ 与 $+21/221$，平方相同。加入与切平面正交的单位参照 $e$。由 [@thm-ou-ch03-imported-rh] 取临界线上的零点 $\rho=1/2+i\gamma$。对随路线固定的指针 $w\in\{u,v\}$，用相位 $U=e^{i\pi/4}(\gamma+iqs)/(\gamma-iqs)$ 制备 $\Re(U)e+\Im(U)w$。测量交换 $e,n$ 并在其正交补上取零的算子 $H$，两个有标签端口对应 $(I\pm H)/2$。若同次曝光的两端口共用一个正增益，由平均功率得到的归一化端口差为 $D(q)=(n\cdot w)\,\mathbb E R(qs/|\gamma|)$，其中 $R(x)=1-8x^2/(1+x^2)^2$。[等长腰球路线的输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+取 $q_-=0.2546$、$q_+=0.3628$，每条候选路线在两次曝光中共用一个 $s\in[23,24]$，并沿用 $|\gamma|=\gamma_1,\gamma_2$ 的概率，增益可以变动。对每个 $q$，首两枚正纵标的标定区间给出 $R(qs/\gamma_1)<0<R(qs/\gamma_2)$，所以单次曝光总有一种混合能使两端口同读。保留 $Z=D(q_-)-D(q_+)$。在 $0<x<1$ 上 $R$ 递减，共用权重使两个纵标的差都为正。区间核算给出最小系数大于 $0.40611833$，所以两路分别给出负、正的 $Z$。每次归一化读数的绝对误差小于 $0.01929521$ 时，$Z$ 仍保号。若两次曝光可分别调整纵标权重，则可分别配平两个端口，使 $Z=0$。[首两枚正纵标的标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [差值下界和误差半径的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371305853)
+
+两次曝光共用同一个相位时，也可以用读数的乘积辨认方向。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
 
 两个参考设置总有一对有向角同读。取三个不同圈数，若它们不成等差数列，就能区分所有有向角。若成等差数列，公差为 $\ell$，可区分的条件恰为 $|\cos(\ell\eta)|\le1/4$。例如取 $(-2,-1,2)$，三维读数向量间的欧氏距离至少为相位弦长的 $0.0069245$ 倍。允许七圈后，$(-7,0,7)$ 把该系数提高到至少 $0.4269463$。这些证书来自两候选角 $m\pm h$ 的差分式，其在每个设置上的零点满足 $\sin(m-k\eta)[1+4\cos h\cos(m-k\eta)]=0$。[三次设置的分类与连续角度界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331328244)
 
