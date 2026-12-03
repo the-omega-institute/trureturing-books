@@ -254,7 +254,7 @@ $$
 
 若平均概率的上界 $b<19/240$，则真实钟差满足 $|D|\le\sqrt{240b/19}/(G\gamma_1)$，无须预设延迟范围。
 
-对[全部 $528$ 项两步比较](#native-clock-minimum-native-clock-comparison-bank)各做 $n$ 次独立试验。若所有端口全暗，而实际至少有一项 $\bar p>b$，发生这一结果的概率至多为 $(1-b)^n$：只看该项的 $n$ 次已给出此界。因此预先指定该全暗认证规则，便能控制错误认证的概率。在通过时用上式作为每项钟差容差 $\epsilon$，同端 $m$ 步路线之间的全局界为 $4m\epsilon$。
+对[全部 $528$ 项两步比较](#native-clock-minimum-native-clock-comparison-bank)各做 $n$ 次独立试验。若所有端口全暗，而实际至少有一项 $\bar p>b$，发生这一结果的概率至多为 $(1-b)^n$：只看该项的 $n$ 次已给出此界。因此预先指定该全暗认证规则，便能控制错误认证的概率。在通过时用上式作为每项钟差容差 $\epsilon$，若实现同一有向边的所有地址共用一个时长，则每项比较的容差 $\epsilon$ 给出同端 $m$ 步路线钟差的上界 $4m\epsilon$。
 
 <a id="native-clock-native-character-optimal-erased-endpoint"></a>
 
