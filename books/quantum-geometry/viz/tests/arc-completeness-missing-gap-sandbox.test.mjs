@@ -308,11 +308,11 @@ for (const lens of ['omega', 'compilation']) {
     [4, 0]
   ];
   for (const [t, nu] of cases) {
-    const { tubes, beads, tags, magentaDash, handleAtWaist } =
+    const { tubes, beads, tags, handleAtWaist } =
       await lab.evaluate(collapseFrame, { t, lens, mode: 'conjugate' });
     const sagitta = (Math.SQRT2 - 1) * Math.sin(2 * Math.atan(nu));
     const gamma = tubes['o-gamma'];
-    const partner = tubes['o-partner'] ?? magentaDash;
+    const partner = tubes['o-partner'] ?? tubes['o-partner-overlay'];
     const at = (points, u) => points?.[u * (points.length - 1)];
     const tip = (points, i) => samePoint(at(points, i), beads['o-end' + i]);
     const waist = at(gamma, 0.5);
@@ -323,12 +323,44 @@ for (const lens of ['omega', 'compilation']) {
       && tagAt('gamma', gamma, 0.25) && tags.gamma.dy < 0 && tagAt('R', gamma, 0.5) && handleAtWaist
       && (nu > 0
         ? matchesMeridian(partner, sagitta, -1) && tip(partner, 0) && tip(partner, 1)
-          && Boolean(magentaDash) === (sagitta <= 0.004)
           && samePoint(beads['o-waist'], waist) && tagAt('partner', partner, 0.75) && tags.partner.dy > 0
           && tagAt('body', partner, 0.15)
         : !partner && !beads['o-waist'] && !tags.partner && tagAt('body', gamma, 0.15)),
       JSON.stringify({ t, sagitta, cyan: [gamma?.[0], waist, gamma?.at(-1)],
         magenta: [partner?.[0], at(partner, 0.5), partner?.at(-1)], tags, handleAtWaist }));
+  }
+  for (const t of [3.9, 3.99, adjacentRailValue(4, -1), 4]) {
+    const magentaPixels = await lab.evaluate(({ t, lens }) => {
+      const sc = TRV.solids.find((solid) => solid.el.id === 'stage');
+      const { tube } = sc;
+      const settings = { scene: 'collapse', mode: 'conjugate', cam: 'panorama', t, lens };
+      const canvas = sc.el.querySelector('canvas.solid-gl');
+      const copy = document.createElement('canvas');
+      copy.width = canvas.width;
+      copy.height = canvas.height;
+      const ctx = copy.getContext('2d', { willReadFrequently: true });
+      const pixels = () => {
+        window.ARC_GAP_DEBUG.setState(settings);
+        ctx.clearRect(0, 0, copy.width, copy.height);
+        ctx.drawImage(canvas, 0, 0);
+        return ctx.getImageData(0, 0, copy.width, copy.height).data;
+      };
+
+      const withPartner = pixels();
+      sc.tube = (key, ...args) => /^o-partner(?:~|-overlay)?$/.test(key) ? null : tube(key, ...args);
+      try {
+        const withoutPartner = pixels();
+        let count = 0;
+        for (let i = 0; i < withPartner.length; i += 4) {
+          if (withPartner[i] - withPartner[i + 1] > withoutPartner[i] - withoutPartner[i + 1] + 16) count++;
+        }
+        return count;
+      } finally {
+        sc.tube = tube;
+      }
+    }, { t, lens });
+    check(`conjugate / ${lens} / t = ${t}: the partner contributes magenta pixels exactly at positive aperture`,
+      t < 4 ? magentaPixels > 32 : magentaPixels === 0, String(magentaPixels));
   }
 }
 await lab.context().close();

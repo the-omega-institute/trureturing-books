@@ -990,11 +990,20 @@
       surf('o-env', body(apR(R_WAIST)), { u: [0, 1], v: [0, TAU], nu: 40, nv: 36, color: P.violet, alpha: 0.08, occlude: false }, a);
       if (S > 0.004) surf('o-body', body(profile), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
       sc.line([[-SB4 * 1.1, 0, 0], [SB4 * 1.1, 0, 0]], { color: P.ink, width: 1.3, alpha: 0.75 * a });
-      tube('o-gamma', sample(60, (u) => spindlePoint(profile, u)), P.cyan, 0.014, a * exact, 0.45);
+      const meridianRadius = 0.014;
+      tube('o-gamma', sample(60, (u) => spindlePoint(profile, u)), P.cyan, meridianRadius, a * exact, 0.45);
       if (open) {
         const partner = sample(60, (u) => spindlePoint(profile, u, -1));
-        if (S > 0.004) tube('o-partner', partner, P.magenta, 0.014, a * flat, 0.45);
-        else sc.line(partner, { color: P.magenta, width: 1.4, dash: [5, 4], alpha: 0.8 * a * flat });
+        if (S > 0.004) tube('o-partner', partner, P.magenta, meridianRadius, a * flat, 0.45);
+        else {
+          // Ink the whole partner over the cyan tube, with cyan still visible along its sides.
+          const width = Math.min(1.4, meridianRadius * sc.unit / sc.lw);
+          const ink = sc.tube('o-partner-overlay', partner, { color: P.magenta, width, alpha: 0.8 * a * flat, occlude: false, pick: false });
+          if (ink) {
+            ink.material.depthTest = false;
+            ink.renderOrder = 3;
+          }
+        }
         sc.bead(spindlePoint(profile, 0.5), { color: P.cyan, r: 4.4, alpha: a * exact, key: 'o-waist' });
       }
       for (const x of [-1, 1]) sc.bead([x * SB4, 0, 0], { color: P.violet, r: 5, alpha: a, key: 'o-end' + (x > 0 ? '1' : '0') });
