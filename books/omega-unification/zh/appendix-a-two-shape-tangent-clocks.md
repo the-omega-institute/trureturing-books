@@ -431,7 +431,7 @@ $$
 
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
 
-标定范围有界时，锐常数随之改变。若只在 $x+y\le L$ 上已知同一误差界，其中 $L>0$，则在 $[0,L]$ 上有 $|f(x)-xf(L)/L|\le2\varepsilon$。对 $0\le r<L$，把 $nL+r$ 处的函数值延拓为 $nf(L)+f(r)$。相加后越过 $L$ 的整数倍时，按距 $L$ 的余量切分其中一个加数，即可两次应用原误差界。延拓所得非负函数的拼接误差至多为 $2\varepsilon$，极限斜率为 $f(L)/L$。取 $L=\varepsilon=1$，对 $x>0$ 令 $f(x)=2\lceil Mx\rceil-1$，其中 $M$ 为正整数，另令 $f(0)=0$。其拼接误差至多为一。在略大于 $1-1/M$ 处，与端点标定之差可随 $M$ 增大逼近二。若可用全范围选择斜率，最小一致误差的锐界为 $\varepsilon$。这些结论都要求误差界在相应连续范围内的所有双弧组合上一致成立。 [有限范围内的拟合](#ou-clock-free-finite-calibration)
+标定范围有界时，锐常数随之改变。若只在 $x+y\le L$ 上已知同一误差界，其中 $L>0$，则在 $[0,L]$ 上有 $|f(x)-xf(L)/L|\le2\varepsilon$。对 $0\le r<L$，把 $nL+r$ 处的函数值延拓为 $nf(L)+f(r)$。相加后越过 $L$ 的整数倍时，按距 $L$ 的余量切分其中一个加数，即可两次应用原误差界。延拓所得非负函数的拼接误差至多为 $2\varepsilon$，极限斜率为 $f(L)/L$。取 $L=\varepsilon=1$，对 $x>0$ 令 $f(x)=2\lceil Mx\rceil-1$，其中 $M$ 为正整数，另令 $f(0)=0$。其拼接误差至多为一。在略大于 $1-1/M$ 处，与端点标定之差可随 $M$ 增大逼近二。若可用全范围选择斜率，最小一致误差的锐界为 $\varepsilon$。这些结论都要求误差界在相应连续范围内的所有双弧组合上一致成立。 [有限范围内的拟合](#ou-clock-free-finite-calibration) [由原始复合读数标定时间](appendix-a-observed-clock-composition.md)
 
 ## 用有符号通量标定平移图表 {#ou-chart-flux-translations}
 
@@ -764,6 +764,10 @@ $$
 
 取约束的内点，可在两球边界上实现小 $t$ 的可行见证。测地线见证对每个未饱和坐标都有严格余量，所以边界点可以取内点极限。与最小报告对的局域化合用即得固定设计的系数。
 
+在分配角 $\alpha$ 不是 $\pi/4$ 的倍数时，每个允许的正角隙上，最优完整盒距均严格小于 $2\sin t$。若两轴平行，沿标量球冠的不同子午线取到偏离所有坐标轴的位移。若两轴不平行，测地线候选要求各接触处至少一个坐标饱和。若一处有两个坐标饱和，则两探针正交，另一处要有坐标饱和便要求 $2\alpha$ 是 $\pi/2$ 的倍数。因此在某一接触处仅有一个坐标饱和。交换两球可令 $0<\alpha<\pi/2$。保持第二个旋子的轴向分量不变，将其实分量 $a$ 改为 $\sqrt{a^2-u^2}$，并在饱和探针和它绕 $i$ 转四分之一圈的方向上加入 $u(\cos\chi,\sin\chi)$ 的横向分量。这保持角球边界。饱和值的二次系数为 $\sin\alpha-\cos\alpha\tan((\alpha+t)/2)+\sin(2\chi-\alpha)$。最后一项可取 $-1$，使系数为负。其余坐标仍有余量。设计空间紧致，故最优值严格低于测地线上界。[有限角隙的扰动计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+在对称分配 $\alpha=\pi/2$ 时，取探针 $j,k$ 和原生坐标轴。由实分量约束，第一球内的 $j$ 向对角读数至少为 $\sin t$。由轴向分量约束，第二球内的同一读数至多为 $-\sin t$。两条轴向测地线给出取等，故所有允许角隙的最优盒距为 $2\sin t$。
+
 ### 随间隙改变的实验室标架 {#ou-fiber-transverse-quadratic-moving-frame-derivation}
 
 对趋于最优的设计序列取收敛子序列。固定标架的 $O(t^2)$ 亏量迫使极限设计的首阶系数为一。每处接触的饱和坐标唯一，其余坐标都有首阶余量。测地线见证给出饱和实验室坐标轴的 $O(\sqrt t)$ 对准误差。该坐标轴沿旋转轴的分量更小，为 $O(t)$。若更大，则取幅度为 $t$ 且符号合适的横向变化，仍保留其他坐标的首阶余量，但使饱和坐标的亏量超过 $t^2$ 量级。
@@ -832,9 +836,9 @@ $$
 
 ## 相关转角的计时 {#ou-isotropic-correlated-turns-details}
 
-沿用[共享零点时钟的独立转角实验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-shared-phase)的各向同性标架重置、单位 $K=1$ 和逐对直达弧读数，现允许各对的转角相关。第 $j$ 对的转角余弦为 $Z_j$，首尾内积为 $X_j=s+(1-s)Z_j$，其中 $s=\cos^2 a>1/2$。累积的直达读数减双腿读数为 $\delta_N=-\sum_{j=1}^N\log X_j+N\log s=\sum_{j=1}^N f(Z_j)$，其中 $f$ 定义如下。
+沿用各向同性标架重置、单位 $K=1$ 和逐对读取直达弧的实验设置，允许不同弧对的转角相关。每对的两腿等长，单腿弧角取短弧支路 $0<a<\pi/4$。令 $s=\cos^2 a$、$k=(1-s)/s\in(0,1)$，并定义 $f(z)=-\log(1+kz)$。第 $j$ 对的转角余弦为 $Z_j$，首尾内积为 $X_j=s+(1-s)Z_j\ge 2s-1>0$。累积的直达弧读数减双腿读数为 $\delta_N=-\sum_{j=1}^N\log X_j+N\log s=\sum_{j=1}^N f(Z_j)$。 [共享零点时钟的独立转角实验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-shared-phase)
 
-`ARGUED` 平均转角余弦为零时，在相邻各对之间引入相关性，仍无法抵消直达弧对数时钟的**平均**超额读数。取 $s=\cos^2 a>1/2$ 且 $a>0$，令 $k=(1-s)/s$，$f(z)=-\log(1+kz)$。从记录中等概率抽取一对弧，记其转角余弦为 $Z$。若 $\mathbb E Z=0$、$v=\mathbb E Z^2$，每对弧的平均超额读数满足下列锐界。
+`ARGUED` 从记录中等概率抽取一对弧，记其转角余弦为 $Z$。设 $\mathbb E Z=0$、$v=\mathbb E Z^2$。每对弧的**平均**超额读数 $\mathbb E\delta_N/N=\mathbb E f(Z)$ 满足下列锐界。
 
 $$
 \frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
@@ -842,7 +846,11 @@ $$
 
 下界与上界分别由支撑在 $\{-v,1\}$ 与 $\{-1,v\}$ 上的转角分布达到，概率由零均值确定。为得下界，取二次多项式在 $-v$ 处同时匹配 $f$ 及其导数，并在 $1$ 处匹配 $f$。插值余项的符号取决于 $f'''(z)(z+v)^2(z-1)$，其中三阶导数取于中间点，故余项非负。在 $v$ 与 $-1$ 处作相应插值即得上界。由 $f$ 的严格凸性，平均超额读数为零，当且仅当每对弧都几乎必然精确正交。这一推导允许各对弧之间有任意相关性。
 
-`MODEL` 各对之间的相关性会改变谱读数。固定 $t>0$，取充分大的偶数 $N$，令 $s=e^{-t/N}$。把相邻两对分在一起，各给一个互为相反数的转角余弦 $+z,-z$，其中 $0<z\le1$，其顺序可由公平硬币决定。每份记录都有 $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$。沿用所引实验的完整带符号四中心泊松制备，独立于转角抽取一次纵标 $\Gamma$，两份路径记录共用它。记 $\Phi_{\mathrm P}(x)=\mathbb E e^{ix\Gamma}$、$L_N=\mathbb E[1-\cos(\Gamma\delta_N)]$。其[短延迟尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)为 $1-\Re\Phi_{\mathrm P}(x)\sim(A_{\mathrm P}/2)|x|\log(1/|x|)$，其中 $A_{\mathrm P}=\sum_jp_j a_{\mathrm P}/Z_j$，$p_j$ 为中心概率，$a_{\mathrm P}$ 为共用泊松宽度，$Z_j$ 为各中心按重数计的完整带符号谱归一化因子。因此 $L_N\sim(A_{\mathrm P}t^2z^2/4)(\log N)/N$。在[独立转角实验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-shared-phase)中独立等概率取 $Z_j=\pm z$，便有相同的单个转角分布、方差 $v=z^2$，但同一完整谱制备给出 $L_N\sim(A_{\mathrm P}tz/4)\sqrt{2/\pi}(\log N)/\sqrt N$。
+`MODEL` 固定 $t>0$ 与 $0<z\le1$，对充分大的偶数 $N$ 取 $s=e^{-t/N}$。把相邻弧对两两分组，每组的两个转角余弦分别为 $+z$ 和 $-z$，组内顺序由公平硬币决定。每份记录都有 $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$。
+
+从前述实验的完整带符号四中心泊松制备中抽取一次零点纵标 $\Gamma$。这次抽样独立于转角，两份路径记录共用同一纵标。记 $\Phi_{\mathrm P}(x)=\mathbb E e^{ix\Gamma}$，平均相位亏损为 $L_N=\mathbb E[1-\cos(\Gamma\delta_N)]$。当 $x\to0$ 时，$1-\Re\Phi_{\mathrm P}(x)\sim(A_{\mathrm P}/2)|x|\log(1/|x|)$，其中 $A_{\mathrm P}=\sum_r p_r a_{\mathrm P}/Z_{\mathrm P,r}$，$p_r$ 为第 $r$ 个中心的概率，$a_{\mathrm P}$ 为共用泊松宽度，$Z_{\mathrm P,r}$ 为该中心按重数计入完整带符号谱所得的归一化因子。 [泊松时钟的短延迟尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+代入上述 $\delta_N$，得 $L_N\sim(A_{\mathrm P}t^2z^2/4)(\log N)/N$。在前述独立转角实验中令各 $Z_j$ 独立等概率取 $\pm z$，单对转角分布相同，方差同为 $v=z^2$。用同一完整谱制备读取时，独立情形的相位亏损为 $L_N\sim(A_{\mathrm P}tz/4)\sqrt{2/\pi}\,(\log N)/\sqrt N$。
 
 [回到恒速时钟与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
@@ -877,7 +885,7 @@ $$
 
 ## 抹去高度标签后，哪一阶矩还能辨路？ {#ou-clock-untagged-octave-even-moments}
 
-`MODEL` 取一个正零点高度 $\gamma\in[T,2T)$，按解析重数抽样。在临界线输入下，以 $x=T/\gamma$ 表示归一化尺度。零点计数给出极限倍频程密度 $x^{-2}$，支撑为 $[1/2,1]$。固定 $\kappa>0$，令短腿为 $b=\kappa\gamma/(\gamma^2+1/4)$，长腿为 $3b$。直达弧长为 $\arccos(\cos(3b)\cos b)$。乘 $T/\kappa$ 后，两腿的和与差在整段倍频程上一致趋于 $4x,2x$，直达弧一致趋于 $y=\sqrt{10}\,x$。以下矩方程使用这些极限半径。两次正交的边际符号各自公平，符号间的相关性可以依赖高度，故折行半径以概率 $t(x)$ 取 $4x$，以其余概率取 $2x$。读数只保留 $y$。[临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [倍频程模型与低阶矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
+`MODEL` 取一个正零点高度 $\gamma\in[T,2T)$，按解析重数抽样。以 $x=T/\gamma$ 表示归一化尺度。零点计数给出极限倍频程密度 $x^{-2}$，支撑为 $[1/2,1]$。固定 $\kappa>0$，令短腿为 $b=\kappa\gamma/(\gamma^2+1/4)$，长腿为 $3b$。直达弧长为 $\arccos(\cos(3b)\cos b)$。乘 $T/\kappa$ 后，两腿的和与差在整段倍频程上一致趋于 $4x,2x$，直达弧一致趋于 $y=\sqrt{10}\,x$。以下矩方程使用这些极限半径。两次正交的边际符号各自公平，符号间的相关性可以依赖高度，故折行半径以概率 $t(x)$ 取 $4x$，以其余概率取 $2x$。读数只保留 $y$。[临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [倍频程模型与低阶矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
 
 `ARGUED` 要让第 $2j$ 阶矩相同，折行所选的外半径必须满足
 
@@ -964,7 +972,7 @@ $$
 
 若 $g\le0$，可选两校准使方差完全相同。样本第四累积量取 $\overline{Y^4}-3(\overline{Y^2})^2$。在标准高斯极限处其中心化影响函数为 $H_4(Y)=Y^4-6Y^2+3$，方差为 $24$。均值差在紧校准带上一致以 $\Delta_4\epsilon^4$ 为首项。精确配平方差后，两密度的相对 Hermite 展开从 $H_4$ 开始分离，单次卡方首项为 $\Delta_4^2\epsilon^8/24$。独立读数的似然极限与第四累积量中点阈值给出相同误判。首项试验量为 $96z^2\epsilon^{-8}/\Delta_4^2$，包括两个方差带正好接触。
 
-若 $c>0$ 且 $q=q(\epsilon)$ 趋零，配平方差后的密度差带有因子 $q$，因为 $q=0$ 时两律完全相同。对配平密度作 $q$ 微分后，第四项之后的 Hermite 余项在高斯加权范数中由 $O(q\epsilon^6)$ 控制。同一阈值和似然比较此时给出首项 $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$。若用实际零点择门，以经典 RH 为零点制备输入，并在该协议中标定异号概率。[零点窗门制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
+若 $c>0$ 且 $q=q(\epsilon)$ 趋零，配平方差后的密度差带有因子 $q$，因为 $q=0$ 时两律完全相同。对配平密度作 $q$ 微分后，第四项之后的 Hermite 余项在高斯加权范数中由 $O(q\epsilon^6)$ 控制。同一阈值和似然比较此时给出首项 $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$。若用实际零点择门，用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)确定制备所用零点的位置，并在该协议中标定异号概率。[零点窗门制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
 
 ### 用零增量参考读数校准方差 {#ou-orthogonal-variance-reference-clock}
 
