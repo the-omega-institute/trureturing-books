@@ -168,6 +168,33 @@ $$
 
 对 $qy\le1$，将 $g_j(qy)-qg_j(y)$ 分为角坐标平移项与截断变化项。平移项至多 $C_q\epsilon a_j$，可直接求和。截断变化只发生在 $y/2<a_j<qy$，对固定 $y$ 只有 $O_q(1)$ 个尺度，每项为 $O_q(\epsilon)$。因此未截断复合缺差为 $O_q(c\epsilon)$。各饱和阈值相同，截断后的原始读数差由逆映射的 Lipschitz 界控制。取小的固定 $c$，所有段数都可在同一对标定之间共享中点读数。
 
+## 选定一个更大的复合段数时，局部时率会更容易恢复吗？ {#ou-observed-clock-single-count-rate}
+
+`ARGUED`。观测只用一个选定的等长段数 $q\ge2$。单次误差至多为 $\epsilon y^b$，并保留同一光滑标定先验。记 $\delta=\epsilon q^{-b}$。用 $T$ 次读数恢复局部速率 $H'$ 的最坏均匀误差为
+$$
+\Theta\!\left(T^{-\alpha}+R_{q,b}(\epsilon)\right),\qquad
+R_{q,b}(\epsilon)=
+\begin{cases}
+\epsilon^\beta\left(1+\dfrac{\log(1/\epsilon)}{\log q}\right),& b=0,\\[4pt]
+\delta^\beta,& b>0 .
+\end{cases}
+$$
+令 $R_{q,b}(0)=0$。完整读数去掉预算项。常数对整数 $q\ge2$ 一致。绝对噪声下，较大的 $q$ 减少沿尺度向零追溯的次数。正指数下，较短的原始输入本身也降低读数误差。
+
+仍令 $G=H_2\circ H_1^{-1}$，并改用 $E_q(t)=G(t)-qG(t/q)$。在 $y=H_1^{-1}(t/q)$，第一标定的饱和余量至少为 $(1-t)/M$，两原始输出至多相差 $C\delta t^b$。所以 $t\le d=1-C\delta$ 时两者都未饱和，并有 $|E_q(t)|\le C\delta t^b$。有限查询改在缩放原始坐标 $x=qy$ 上使用分带网格。其上端取 $\min(2/m,q)$，超出饱和点；未饱和段的导数与导数的 Hölder 界都对 $q$ 一致。网格下探至不大于 $\tau/(2M)$，其中 $\tau=\max(T^{-1},\delta^{1/(1+\alpha)})$，完整读数时去掉 $T^{-1}$。因 $qH_1^{-1}(t/q)$ 与 $t$ 同阶，$\tau\le t\le1-C(\delta+T^{-1})$ 上有
+$$
+|E_q(t)|\le C\bigl(\delta t^b+T^{-1-\alpha}t^{1+\alpha/2}\bigr).
+$$
+网格仅用 $O(\log T)$ 个尺度带，与段数 $q$ 无关。
+
+在 $t\ge2\tau$ 的区间内，对 $E_q$ 作向后差分，用[局部时率估计](#ou-observed-clock-local-rate)的一阶余项界，得到 $C(\delta^\beta t^{b\beta}+T^{-\alpha}t^{(1+\alpha/2)\beta})$ 的导数界。再沿 $t,t/q,t/q^2,\ldots$ 追溯到第一个不超过 $2\tau$ 的时刻。最后一步可跨过 $\tau$，因为只需比较该处导数与 $G'(0)$，花费 $O(\tau^\alpha)$。预算项与 $b>0$ 的噪声项均作几何求和。$b=0$ 时有 $O(1+\log(1/\epsilon)/\log q)$ 项。饱和端的延伸误差与底部误差均落在目标量级内。最后用 $\int_0^1G'=1$ 和链式法则得到 $H'$ 的界。
+
+绝对噪声的下界沿用局部时率构造，将中心改为 $t_j=(3/4)q^{-j}$，保留全部 $t_j\ge16h$，其中 $h=\epsilon^{1/(1+\alpha)}$。令 $E_0$ 为这些中心上的宽度 $2h$、幅度 $c\epsilon$ 的光滑扰动之和，中心导数均为 $c\epsilon/h$。定义 $g(t)=\sum_{\ell\ge0}q^\ell E_0(t/q^\ell)$。各支撑互离，且避开所有 $q^{-\ell}$，所以恒等标定与 $y+g(y)$ 的饱和阈值一致。导数的 Hölder 半范数由 $Cc\sum_{\ell\ge0}q^{-\ell\alpha}$ 控制。未截断复合缺差是 $E_0$，故小的固定 $c$ 允许中点读数。$g'(3/4)$ 把每个中心的导数贡献相加，项数与 $1+\log(1/\epsilon)/\log q$ 同阶。
+
+正指数时，在 $(1/4,1/2)$ 内放置幅度 $c\delta$、宽度与 $\delta^{1/(1+\alpha)}$ 同阶的光滑凸起。任何受影响的输入满足 $y\ge1/(4q)$。当 $q\ge8$ 且输入位于凸起支撑内，两标定都已饱和。其余未饱和输入的标定扰动发生在求逆输出时，原始差为 $O(c\delta)$。$q<8$ 的固定倍数也可计入这一界。足够小的 $c$ 使中点读数符合 $\epsilon y^b$ 误差，而导数差为 $\Omega(\delta^\beta)$。预算下界仍用固定恒等记录中所有输入和输出的间隙凸起。
+
+若仪器只接收素数段数，在绝对误差下，令目标段数 $Q$ 至少为 $1/\epsilon$ 的某个固定正幂，就能使对数比值有界。以经典黎曼猜想给出的[素数区间估计](#ou-observed-clock-adapted-repeat-counts)为条件，可在 $[Q,Q+C\sqrt Q\log^2 Q]$ 选取素数段数，超出目标的相对量为 $O(Q^{-1/2}\log^2 Q)$。该条件用于选素数段数，时率误差界对所有整数段数成立。
+
 ## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
 
 `ARGUED`。除倍增外，固定观测 $D_{m_i}$，$i=1,\ldots,d$，其中各 $m_i\ge2$。保留归一化和严格的双 Lipschitz 上下界。写 $\omega_i=\log_2 m_i\bmod1$、$\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$。对小的正噪声 $\epsilon$，定义
