@@ -264,6 +264,22 @@ $$
 
 故末项主导 $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$。精确统一容错预算满足 $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$，且 $\eta_{n+1}/\eta_n\to0$。
 
+### 反射 Cayley 四元组的两滞后分辨率 {#sec-ch31-9-two-lag-quartet-resolution}
+
+取由 $\rho=1/2+\alpha+i\gamma$ 生成并在共轭和反射下封闭的合成四元组，其中 $0<|\alpha|<1/2$、$\gamma>0$。写 $z=(\rho-1)/\rho=e^{u+i\theta}$，同高的反射点 Cayley 坐标为 $e^{-u+i\theta}$。取等权或四次权 $w=[\rho(1-\rho)]^{-2}=W+iZ$。反射点的权为 $\bar w$。对实际零点采用经典 RH 作为输入。每个对称有限截断的等权零点给出单位圆上的正矩测度。整个零点多重集用四次权时矩有限，因为权为 $O(\gamma^{-4})$，高度 $T$ 以内的零点计数为 $O(T\log T)$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+若 $W>0$，令 $\tau=Z/W$、$a=m_1/m_0$、$b=m_2/m_0$、$x=\cos\theta$、$y=\sin\theta$、$C=\cosh u$、$S=\sinh u$。四元组给出 $a=Cx-\tau Sy$ 与 $b=(C^2+S^2)(x^2-y^2)-4\tau SCxy$。二阶实 Toeplitz 块恰在 $2a^2-1\le b\le1$ 时半正定。权虚部的一阶项在下边界亏量中抵消。
+$$
+g=2a^2-1-b=2(1+\tau^2)S^2y^2.
+$$
+若 $W<0$，对角元为负。若 $W=0$，非零一阶矩 $-4ZSy$ 与零对角也使矩阵不定。投到单位相位后，同高反射点合并。当 $W>0$，投影后的四次权在两相共轭点上各合为正质量 $2W$，归一化相位矩块半正定。
+
+令 $B=\gamma^2+1/4+\alpha^2$、$P=B^2-\alpha^2$。直接得 $S=-\alpha/\sqrt P$、$y=\gamma/\sqrt P$、$g=2(1+\tau^2)\alpha^2\gamma^2/P^2$。当 $\gamma\ge2$，四次权满足 $W>0$，且 $\tau=2k/(1-k^2)$、$k=2\alpha\gamma/(\gamma^2+1/4-\alpha^2)$。两种权均在 $0<|\alpha|<1/2$ 上一致地给出 $g=2\alpha^2\gamma^{-6}(1+O(\gamma^{-2}))$。
+
+在 $\gamma\ge2$ 时有 $0<g<a<1$。等权的 $a$ 为 $B(B-1/2)/P$，四次权修正为 $0\le\tau\alpha\gamma/P\le4/(3P)$，小于等权到一的差 $(B/2-\alpha^2)/P$。另有 $P\ge\gamma^4$、$|\tau|\le4/3$。在 $(a,b)$ 的 $\ell^\infty$ 度量中，到半正定区域的精确距离是 $(4a+1)\epsilon-2\epsilon^2=g$ 的较小非负根。由于 $g<a$ 且 $b+g<1$，误差方形最先接触区域的角点是 $(a-\epsilon,b+\epsilon)$。距离首项为 $(2/5)\alpha^2\gamma^{-6}$。
+
+光学距离取两条欧氏弦距的最大值。在克利福德—霍普夫坐标中，将原始矩对编码为 $p=1+ai+bj$，并读出它对 $i,j$ 的归一化共轭。两轴保留两个原坐标，因为反演用带号横向分量除以 $2/(1+a^2+b^2)$。沿 $(v,w)$ 的微分最大弦速为 $2\sqrt{\max(v^2,w^2)+(bv-aw)^2}/(1+a^2+b^2)$。半正定下边界在 $(a,b)=(1,1)$ 的梯度为 $(-4,1)$。在此弦速度量下，其对偶范数是 $3\sqrt{10}/2$，由对 $-3v-(v-w)$ 使用柯西–施瓦茨不等式得到，方向 $(-3,-2)$ 取等。此方向也使上边界保持松弛。在 $(1,1)$ 的邻域中，坐标光滑且反演有界，最近比较的参数位移为 $O(g)$，故光学距离为 $2g/(3\sqrt{10})(1+O(\gamma^{-2}))$。这个编码模型中的两条有向读数对原始两矩亏量的分辨尺度为 $\alpha^2\gamma^{-6}$。原本的单位相位投影在进入此坐标前便合并四元组。代数和有理样例可用 `books/quantum-geometry/replay/two-lag-cayley-quartet-resolution.py` 复算。[克利福德—霍普夫读数](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
+
 ### 逐滞后误差与 Cayley 最小特征值 {#sec-ch31-9-cayley-lag-eigenvalue-ratio}
 
 `ARGUED` 沿用经典 RH 条件，记 $\mu_n$ 为 $T_n$ 的最小特征值，$\eta_n=1/K_n(-1,-1)$ 为统一实滞后误差预算。则
