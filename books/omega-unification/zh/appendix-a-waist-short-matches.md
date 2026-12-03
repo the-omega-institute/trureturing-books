@@ -620,3 +620,24 @@ $$
 python3 books/omega-unification/replay/waist-three-six-local-slices.py
 python3 books/omega-unification/replay/waist-three-six-geometric-reduction.py
 ~~~
+
+#### 外控制圆坐标和差的分歧 {#ou-waist-three-six-mixed-letter-ramification}
+
+设 $C(t)=(1-t^2)/(1+t^2)$、$S(t)=2t/(1+t^2)$，取 $X$ 为四条选定外曲线之一的光滑射影正规化。对 $\phi,\psi\in\{C,S\}$，每个符号 $(-1,\phi(a)\pm\psi(b))$ 均在 $X$ 上分歧。若这些符号的某个和延拓到 $\operatorname{Br}(X)$，则该和为常值类。
+
+为核验所有组合，使用以下八个图方程。
+$$
+\begin{aligned}
+(r_1,r_2,r_3,r_4)&=(b-a,b+a,1-ab,1+ab),\\
+(s_1,s_2,s_3,s_4)&=(1-a-b-ab,1+a-b+ab,1-a+b+ab,1+a+b-ab).
+\end{aligned}
+$$
+公分母 $(1+a^2)(1+b^2)$ 和因子 $2$ 都是高斯范数。忽略有理常因子，$C(a)-C(b),C(a)+C(b),S(a)-S(b),S(a)+S(b)$ 的分子依次为 $r_1r_2,r_3r_4,r_1r_3,r_2r_4$。$C(a)-S(b),C(a)+S(b),S(a)-C(b),S(a)+C(b)$ 的相应分子为 $s_1s_2,s_3s_4,s_1s_3,s_2s_4$。复现程序核验这些恒等式。
+
+对每条选定曲线上的每一个图，复现程序找到一个奇惰性素数及有限交点，在该点其余七个图函数非零，且 $a,b$ 避开 $0,\pm1$。图方程与曲线方程的二变量 Jacobian 行列式是单位。Hensel 提升给出特征零中的横截交点，该交点在 $\mathbb Q$ 上孤立，剩余域嵌入该惰性局部域。这是曲线的光滑点，选定的图在此阶为一、其余图阶为零，且 $-1$ 在剩余域中非平方。相应图出现奇数次时，驯剩余非平凡。要延拓到 $\operatorname{Br}(X)$，八个图的指数均须为偶数。模常数与高斯范数，乘积遂为平方。
+
+见证素数惰性，也避开 $a,b=\pm i$。乘上除子支撑在 $0,\infty,\pm1,\pm i$ 的 $f(a)g(b)$ 无法抵消上述八种剩余检验。因此合并后的函数族所给非分歧子群模常数仍由两个外余弦类生成。
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-mixed-letter-ramification.py
+~~~
