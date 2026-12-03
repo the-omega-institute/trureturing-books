@@ -188,7 +188,7 @@ $$
  <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
 $$
 
-这里 $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$，且 $\log T<161$。积分有限也保证绝对收敛。若把高度减半，同样估计可用，但 $T^{-21}$ 因子增至原来的 $2^{21}$ 倍。要在 $T/2$ 仍给真实带符号尾和 $2.113\times10^{-30}$ 的误差预算，需要另一个界，例如控制振荡抵消的估计。 [带重数计数定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [计数上界](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
+这里 $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$，且 $\log T<161$。积分有限也保证绝对收敛。若把高度减半，同样估计可用，但 $T^{-21}$ 因子增至原来的 $2^{21}$ 倍。若要把截止高度降到 $T/32$，下面直接估计带符号尾和。 [带重数计数定义](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [计数上界](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
 
 <a id="jump-signed-prime-power-zero-replay"></a>
 
@@ -276,6 +276,35 @@ assert endpoints == (-9070745513978753948782663367803,
 print(prime_lo, prime_hi)
 print(*endpoints)
 ```
+
+<a id="jump-signed-prime-power-grouped-tail"></a>
+
+**把闭窗降到原高度的三十二分之一。** 取 $U=T/32=250(X+1)$，仍用同一个 $g$。令 $S_U=\sum_{|\gamma|\le U}m_\gamma H(\gamma)$，$R_U=\sum_{|\gamma|>U}m_\gamma H(\gamma)=S_\infty-S_U$。正负纵标均按解析重数计，$\pm U$ 上若有零点，归入 $S_U$。
+
+$$
+\begin{aligned}
+R_U&\in (2.731879038729397618745629725382,\,
+          2.731879038729397618745629725389)\times10^{-30},\\
+S_U&\in (-9.070752,\,-9.070751)\times10^{-25}.
+\end{aligned}
+$$
+
+`CERT` 尾和为正，区间宽 $7\times10^{-60}$。从全谱和减去这一尾和，得到仍为负的闭窗和。从下列复算程序可用固定测试数据核对两个区间的外舍入。[有理复算与固定输入](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
+
+`ARGUED` 低次幂的整数对数间隔更大，相应凸起可以向两侧扩张得更远，依旧只采到原来的整数对数。这样可以把高度端的平均集中在更窄的范围内，减少平移闭窗时跨过边界的零点。逐组应用 Weil 公式，保留全部 $120$ 项的 von Mangoldt 权，以近乎公共的系数合并。平移跨过 $\pm U$ 时用闭窗重数界控制，远距离平移用核的衰减控制。极点和无穷处积分也计入误差。[分组带宽与闭端点的推导](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-proof)
+
+`MODEL` 若固定闭窗内每个纵标的标定读数与 $H(\gamma)$ 的绝对误差至多为 $e_\gamma$，将读数按 $m_\gamma$ 加权，再加上上述尾和区间的中点。所得全谱估计的绝对误差至多为 $\sum_{|\gamma|\le U}m_\gamma e_\gamma+3.5\times10^{-60}$。应用于共用或独立重抽高度的实验，需要从实际记录的相位或端点标定这些读数，保留重数与闭窗索引。[配对零点钟制备](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+一个两门例子说明为什么要指定观测量。以纯虚单位四元数 $k$ 为输入，先后用 $(1,1)$ 或 $(i,j)$ 共轭，终点都是 $k$。交叉配对 $(1,j)$ 或 $(i,1)$ 时，终点都是 $-k$。如果两个门共用一个公平位来选择，终点恒为 $k$。若两门各抽一个独立公平位，有向终点的均值为零。这四个终点都在同一条过零直线上，因此代表同一个 $\mathrm{RayEquiv}$ 类。议题中的高斯高度按正纵标抽样，概率与 $m_\gamma e^{-\gamma^2/512}$ 成正比，使用 $\log 2$ 角度刻度，目标是规定同步共轭门制备下、针对特定正纵标分布的有向平均矩阵差。要把闭窗误差界用于这种制备，仍需把其读数映射到 $H(\gamma)$，将归一化的正纵标分布换算为正负两侧按解析重数加权的和，并核实同一个闭窗 $|\gamma|\le U$ 的索引，包括端点归属。相位误差预算之外，还需单独核实索引归属。四元数算例只涉及抽象共轭。用于原生门或硬件时，还需独立论证门的可达性和运行时间。[同步门的高斯高度实验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+
+`CERT` 对同一个 $g$ 和闭截止，精度目标已经解决。在所有 $|v|\le U/2$ 的近区平移中，只要示性函数发生变化，相应零点就满足 $h|\gamma|\ge125/4$，包括端点零点。采用 $96/15625$ 的局部两次分部积分因子、$10^{58}$ 的四次根夹逼尺度、$10^{72}$ 的组权重外舍入尺度，以及 $1{,}200$ 个每板 $36$ 节点的有理复算，得到
+
+$$
+R_U\in [2731879038729397618745629725385244796,
+          2731879038729397618745629725385253362]\times10^{-66}.
+$$
+
+区间宽为 $8566\times10^{-66}=8.566\times10^{-63}<10^{-62}$。采用此区间的中点，前述标定误差界可收紧为 $\sum_{|\gamma|\le U}m_\gamma e_\gamma+4.283\times10^{-63}$。闭窗仍包含两个端点。[细化后的有理复算](appendix-a-prime-weights-at-critical-bandwidth.md#grouped-prime-power-tail-replay)
 
 ### 在谱测量前平均转角读数，会改变所需的零点高度吗？ {#jump-native-shutter-prime-bandwidth}
 
@@ -570,6 +599,20 @@ c_n=-\frac{\sin^2(\pi n w)}{\pi^2n^2wv}.
 $$
 
 取指数后整数部分消去。两个独立均匀变量的积分给出 $nw,nv$ 处的正弦基数函数因子，再由 $v=1-w$ 得上式的实乘子。若 $v=a/b$ 有理，则有正整数 $a,b$ 使 $3^b=2^{a+b}$，违背唯一分解。故每个 $c_n$ 均非零，逐项相除便可恢复 $\mu$ 的全部傅里叶系数。三角多项式的一致稠密性保证这些系数能确定任意 Borel 概率测度。对密度 $1\pm\varepsilon\cos(2\pi nd)$、$0<\varepsilon\le1$，两输入的总变差为 $2\varepsilon/\pi$，两输出的总变差等于该数乘 $|c_n|$。当 $n\to\infty$，两输出都在总变差下趋于均匀分布，两输入之间的距离保持固定。[傅里叶反演及其总变差边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356054654)
+
+### 第二次模一读数能否稳定恢复受抑制的移位谐波？ {#jump-clock-paired-shared-shift}
+
+`MODEL / ARGUED` 沿用已校准的[三峰扫描](#jump-clock-random-shift-law)，令 $w=2-\log_2 3$、$v=1-w$。每对扫描从未知圆周分布抽一次移位 $D$，两次扫描都使用它。两次扫描各自的两个均匀相位噪声彼此独立，也独立于 $D$。仪器只记录 $Z_i=-D-vX_i-wY_i\pmod1$。不同扫描对相互独立。记 $m_n=\mathbb E e^{-2\pi i nD}$，令 $c_n=-\sin^2(\pi n w)/(\pi^2 n^2wv)$（$n\ne0$），另取 $c_0=1$。
+
+联合频率 $(k,l)$ 的读数是 $c_kc_l m_{k+l}$。对每个 $n\ge1$，分别读取 $(n,0)$ 与 $(n-1,1)$，可用两个已知权重测同一个未知系数。$nw$ 与 $(n-1)w$ 到最近整数的距离不可能同时小于 $w$ 到整数距离的一半。因此两个乘子的模至少有一个达到 $A_w n^{-2}$，其中 $A_w>0$。在已校准的无理权重下，用模较大的乘子反演，误差的放大倍数至多为 $A_w^{-1}n^2$。若 $0<w<1$ 的权重写成既约分数 $w=a/b$，单次扫描的乘子在 $n=b$ 时为零。成对读数仍能恢复每一阶谐波。
+
+取 $N$ 个独立扫描对，在**所有**移位分布上，最优估计器的最坏期望圆周运输误差 $W_1$ 为 $N^{-1/5}$ 量级。在频率 $L$ 以内，每阶选乘子绝对值较大的模式，用该模式的经验特征均值除以这个带符号的乘子，所得第 $n$ 阶均方误差为 $O_w(n^4/N)$。按 $1/n^2$ 加权系数的平方误差，拟合一个概率分布。将次数为 $\lfloor L/2\rfloor$ 的 Fejér 核平方后归一化，用它平滑只使每个分布移动 $O(1/L)$，帕塞瓦尔等式将其余运输误差控制为 $O_w(L^{3/2}/\sqrt N)$。取 $L$ 为 $N^{1/5}$ 量级即可。反向界利用联合乘子的平方和 $\sum_k|c_kc_{n-k}|^2\asymp_w(1+|n|)^{-4}$。在 $L$ 段互不重叠的短弧上各放一个独立符号扰动，令每个扰动的积分及一阶矩为零。相邻符号配置的成对读数密度具有 $O_w(L^{-5})$ 的卡方散度。每个判错的符号产生 $L^{-2}$ 量级的运输误差，在上述样本量下仍有固定比例的符号无法分清。[上下界证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+各扫描对独立地以同一个未知概率 $p$ 复用移位，其余时候从同一分布独立重抽两次。给定固定且已知的下界 $p_*>0$，上述速率对所有移位分布与 $p\in[p_*,1]$ 一致成立，常数可依赖 $w$ 和 $p_*$。是否复用独立于移位和相位噪声，仪器可以丢弃复用标签。联合频率 $(1,-1)$ 的读数除以 $c_1^2$，再减去 $|m_1|^2$，便得到 $p(1-|m_1|^2)$。在分布接近点质量时，关于 $p$ 的信息会变弱，但相应未知协方差也按 $|m_n-m_{n-1}m_1|\le(n-1)(1-|m_1|^2)$ 缩小。若分布恰为点质量，一阶边缘矩已给出其位置。$p=0$ 时成对读数只有边缘分布的乘积。[隐藏复用与总体精度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370028085)
+
+有限版本有四个相位。每对读数使用同一个移位和四个相互独立的公平位，位与移位独立。每次把本次的两个位之和加到移位上，再模四。均匀偶移位与均匀奇移位给出相同的单次读数分布。在同一移位上读两次，$(0,0)$ 事件的概率分别为 $2/32$ 和 $4/32$。若 $m_x$ 为自然数输入计数、$J_{xy}$ 为有序输出对的计数，关系 $J_{xx}-J_{x,x+2}=4m_{x-1}$ 能还原全部四个计数。
+
+固定版本的 `trureturing-experiments` 实验使用 Lean 4.35.0、`trureturing` 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8`，以及严格 Omega 库根 `.lake/build/omega-strict/lib/lean`。声明模块导入 `OmegaInit.Data.Nat.Basic`。库的导入闭包沿 `OmegaInit.Prelude` → `OmegaInit.Core` → `OmegaInit.Data.Nat.Basic` 展开，`Basic` 还直接导入 `Prelude`。实验记录显示，空内核以 `Omega.SharedQuarterPhase` 中的 4 条有限计数声明为根完成重放，传递闭包共 96 条声明，公理数为零。四条根声明分别是 `singleParityCollision`（偶、奇输入在每个相位的单次读数计数相同）、`sharedParitySeparation`（两种输入的 $(0,0)$ 计数分别为 $2$ 和 $4$）、`recoverFour`（上式对任意自然数输入计数成立）和 `sharedIdentifies`（由四个对角计数和四个相对相位的计数唯一确定各相位的输入计数）。[实验记录](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/shared-quarter-phase.md) · [Lean 声明](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/OmegaSharedQuarterPhase.lean) · [重放程序](https://github.com/the-omega-institute/trureturing-experiments/blob/780afbcab6843a3186c0f516c9892926e151774c/experiments/ch39-omega-research/replay/native-axis-order/ReplaySharedQuarterPhase.lean) · [从源码构建并重放四个根](https://github.com/the-omega-institute/trureturing-books/pull/6705#issuecomment-7377140790)
 
 ### 单一钟率分布的首素数恢复 {#jump-clock-single-law-first-prime}
 

@@ -168,6 +168,20 @@ Among the $12$ real rays determined by the $24$ Hurwitz units, this choice maxim
 
 [Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
+## How do two reference arms identify scale and efficiency? {#ou-reference-click-scale-efficiency}
+
+**Reference clicks with unknown efficiency (worked model, ARGUED).** Use [@thm-ou-ch03-imported-rh] for the critical-line input. Fix a known positive-ordinate catalogue through $T$ with at least two distinct heights, counting analytic multiplicity and normalizing the inverse-square weights by $C_T=\sum_{0<\gamma\le T}\gamma^{-2}$. Let $A>0$ be the common scale to be calibrated. The registered multiplier is $\sqrt{18}$, giving the unknown effective scale $u=\sqrt{18}A$ and put $r_u(\gamma)=\gamma^2/(\gamma^2+u^2)$, $m_j=\mathbb E[r_u^j]$. The first moment is the reference resolvent $C_T^{-1}\sum_{0<\gamma\le T}(\gamma^2+u^2)^{-1}$. For the full spectrum, the paired logarithmic derivative gives $m_1=\xi'(1/2+u)/(2u\xi(1/2+u)C_\infty)$, with $C_\infty=\xi''(1/2)/(2\xi(1/2))$. The second moment is $m_1+(u/2)m_1'(u)$. [Shared arithmetic clock](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+Draw one height per pair of arms. Given the height, generate two independent ideal clicks, each with probability $r_u(\gamma)$, and let each survive independently of both ideal clicks, the height, and the other survival event with the same unknown efficiency $0<\eta\le1$. Record the number $K$ of surviving clicks, including the zero count. Then $a=\mathbb E[K]/2=\eta m_1$ and $b=\Pr(K=2)=\eta^2m_2$. The ratio $R=b/a^2$ cancels the efficiency. Differentiating the kernel gives
+
+$$
+\frac{d\log R}{d\log u}=4\left(\frac{m_3}{m_2}-\frac{m_2}{m_1}\right)>0.
+$$
+
+Strictness follows from $m_2^2<m_1m_3$ by Cauchy–Schwarz at distinct positive heights. Thus exact population readings determine $u$, then $\eta=a/m_1$. The inverse can be sensitive when the heights are nearly equal.
+
+For synthetic heights $1,2$ the inverse-square weights are $4/5,1/5$. At $u^2=1$, $\eta=1/2$, the full count law is $(261/500,99/250,41/500)$ and $R=205/196$. At $u^2=2$ the independent survival model has $R=10/9$ for every positive efficiency. Now allow correlated survival with common marginal $\eta$ and joint survival probability $\kappa$. At $u^2=2$, choose $\eta=7/10$, $\kappa=369/800$. The complete three-count law is again $(261/500,99/250,41/500)$. The scale ambiguity persists for actual positive-ordinate weights: starting with independent survival at $\eta=1/2$, increasing $u^2$ by $25\%$ permits suitable correlated losses that preserve all three count probabilities. Absolute scale calibration also requires known gain, since replacing $\gamma^2$ in the kernel by $g\gamma^2$ for unknown $g>0$ leaves only $A/\sqrt g$ identifiable. [Derivation, prime-power smoothing and exact count calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295938557)
+
 ## A detector with common gain and bias {#ou-native-complementary-affine-detector}
 
 `ARGUED` Allow every separation report to have the same unknown multiplicative gain $a>0$. Use two strict geodesic gaps $0<t_1<t_2<t_*$ and the complementary balance pair at $t_b$. With $W=\max(Q_+,Q_-)-P$, the measured values are $g_j=2a\sin(t_j-P)\cos W$ for $j=1,2$, and $b_\pm=a\mathscr B(P,Q_\pm)$. The ratio $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ strictly decreases with $P$. Its derivative is $-\sin(t_2-t_1)/\sin^2(t_2-P)$.

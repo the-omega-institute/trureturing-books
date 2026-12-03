@@ -12228,6 +12228,155 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "positivity-convex-klein64-synthesis-sandbox",
+      "code": "OMEGA//CONVEX-64",
+      "title": "有理格拉姆外凸、赫克—黎曼凸盾、射影常曲率与 Base-64 克莱因穿喉七环总串联沙盘",
+      "title_en": "Rational Gram Convexity, the Hecke-Riemann Shield, Projective Constant Curvature & the Base-64 Klein Throat Seven-Ring Synthesis",
+      "summary": "沿有理格拉姆表盘比较外凸、平面与反事实鞍面，核对赫克—拉马努金余量与射影常曲率。穿过克莱因喉两次，追踪六十四块补片的定向翻转与正格拉姆行列式，再逐环查看七环综合的不变量。",
+      "summary_en": "Compare convex, flat and counterfactual saddle stops on the rational Gram dial. Check Hecke-Ramanujan margins and projective curvature, follow the orientation of 64 leaves through two Klein throat passes, and inspect the invariants of all seven synthesis rings.",
+      "path": "positivity-convex-klein64-synthesis-sandbox/",
+      "thumbnail": "positivity-convex-klein64-synthesis-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 39,
+      "section": "39.9",
+      "presets": [
+        "positivity-convex-dome-vs-hyperbolic-saddle",
+        "hecke-riemann-arithmetic-convexity-shield",
+        "liebmann-euclidean-saddle-vs-projective-convexity",
+        "klein-sixty-four-two-generation-flip-drilling",
+        "seven-ring-grand-unified-klein-engine"
+      ],
+      "preset_titles": {
+        "positivity-convex-dome-vs-hyperbolic-saddle": {
+          "zh": "正定外凸穹顶与双曲内凹鞍面",
+          "en": "Positive convex dome against the hyperbolic saddle"
+        },
+        "hecke-riemann-arithmetic-convexity-shield": {
+          "zh": "赫克—黎曼算术凸盾",
+          "en": "The Hecke-Riemann arithmetic convexity shield"
+        },
+        "liebmann-euclidean-saddle-vs-projective-convexity": {
+          "zh": "欧氏克莱因瓶的鞍颈对射影常曲率",
+          "en": "The Euclidean saddle neck against projective constant curvature"
+        },
+        "klein-sixty-four-two-generation-flip-drilling": {
+          "zh": "六十四块补片两代穿喉翻面钻探",
+          "en": "Sixty-four leaves drilled through the throat twice"
+        },
+        "seven-ring-grand-unified-klein-engine": {
+          "zh": "七环总串联克莱因引擎",
+          "en": "The seven-ring grand unified Klein engine"
+        }
+      },
+      "tags": [
+        "有理格拉姆",
+        "赫克—拉马努金",
+        "射影常曲率",
+        "克莱因喉",
+        "七环总串联"
+      ],
+      "tags_en": [
+        "Rational Gram",
+        "Hecke-Ramanujan",
+        "Projective constant curvature",
+        "Klein throat",
+        "Seven-ring synthesis"
+      ],
+      "theory": [
+        {
+          "label": "§39.9 · 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联",
+          "label_en": "39.9 - Positivity as Outward Convexity, Base-64 Klein Throat Renormalization & Seven-Ring Synthesis",
+          "href": "../zh/ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.html#sec-ch39-positivity-as-convexity-and-base64-klein-synthesis",
+          "href_en": "../en/ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.html#sec-ch39-positivity-as-convexity-and-base64-klein-synthesis"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/GramRealizability.gram_realizability"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_ramanujan_margin"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_ramanujan_margins"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.riemannHypothesis"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH.LFunction_eq_zero_re"
+        },
+        {
+          "gid": "D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

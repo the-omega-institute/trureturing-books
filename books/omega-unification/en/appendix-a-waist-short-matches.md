@@ -768,3 +768,54 @@ The exact half-word replay retains the two outer quotient residues along with th
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-dyadic-twist.py
 ~~~
+
+#### Local squareclasses at three {#ou-waist-three-six-kummer-twist-three}
+
+On each of the four selected components, the smooth Kummer twist has a $\mathbb Q_3$-point exactly when at least one of the twist parameters $d,e$ has even $3$-adic valuation. Each squareclass has a representative in $\{1,2,3,6\}$. The only plane points with both valuations odd occur for target $6$ with negative middle sign and $d=e=3$ or $d=e=6$. They are isolated singular points with irrational first outer control.
+
+The replay reconstructs each selected outer factor and substitutes the two twist maps above. It covers each projective coordinate by its integral chart and its reciprocal chart with coordinate in $3\mathbb Z_3$. Within each chart it enumerates every pair of residues modulo $3$ of the primitive integral equation. For each retained pair $(r,s)$ it substitutes $(r+3x,s+3y)$, divides by the common coefficient content, and repeats the calculation. Every $3$-adic solution would survive at each step, since the substitutions exhaust the residue balls and division preserves the exact zero set.
+
+For the twelve pairs per component with at least one even valuation, the replay produces a residue zero with a nonzero partial derivative after at most four rescalings. Hensel's lemma gives a smooth point over $\mathbb Q_3$ for each. The two deepest witnesses use the finite charts for target $4$. In the negative middle sign, the pair $(1,3)$ uses $(x,y)\equiv(1,111)\bmod 3^5$ and has final gradient $(2,2)$. In the positive middle sign, the pair $(2,3)$ uses $(13,156)\bmod 3^5$ and has gradient $(1,2)$.
+
+For target $4$ with either sign and for target $6$ with positive middle sign, the successive counts are $7,0$ for each pair. For target $6$ with negative middle sign, the mixed pairs have counts $12,12,0$. For the equal-class pairs the first six counts are $12,12,36,36,36,36$. For $d=e=3$ the last balls are in the reciprocal first-coordinate chart and satisfy $(x,y)\equiv(\pm279,\pm25)\bmod(3^6,3^4)$. For $d=e=6$ they are in the reciprocal second-coordinate chart and satisfy $(x,y)\equiv(\pm17,\pm171)\bmod(3^4,3^6)$. The signs are independent. The plane polynomial is even in each variable.
+
+An exact coordinate certificate gives polynomials $A,B$ with $\deg A=20$ and $\deg B=19$. For the selected outer equation $F$, the replay verifies $F(a,B(a))=F_a(a,B(a))=F_b(a,B(a))=0$ in $\mathbb Q[a]/(A)$. It also checks that $A$ has no rational root. Strong Hensel lifting from $a=379322$ and $a=231359$ gives a root of $A$ in the respective charts. The companion value is $B(a)$. Applying strong Hensel to the two square-root equations places a lift in each displayed positive-sign ball, with the other lifts obtained by sign changes. These are exact singular points because the three identities survive the chart substitutions and denominator clearing.
+
+In each ball, rescale to integral coordinates and make the polynomial primitive. Its reduction modulo $3$ has exactly one zero. The homogeneous quadratic part is anisotropic over $\mathbb F_3$. Translate by the exact singular point. The constant and linear terms vanish. At any other point in its residue class, let $m>0$ be the smaller valuation of the two coordinate differences. The quadratic term has valuation $2m$, and every term of degree at least three has valuation at least $3m$. The equation cannot vanish there. A smooth $\mathbb Q_3$-point above an isolated plane point would have a one-dimensional local analytic neighborhood. The finite normalization map would send infinitely many points in that neighborhood to distinct nearby plane points. This excludes the two remaining pairs on the smooth curves.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-three.py
+~~~
+
+#### Local squareclasses at five {#ou-waist-three-six-kummer-twist-five}
+
+On each of the four selected components, the smooth Kummer twist has a $\mathbb Q_5$-point exactly when at least one of the two twist valuations at $5$ is even. The replay gives smooth Hensel lifts for all twelve pairs of that form per component, with classes represented by $1,2,5,10$.
+
+For the pairs with both valuations odd, and outer controls $a,b$ away from $\pm1$, one must have $b\equiv21\pmod{25}$, second squareclass $10$, and $v_5(a-s)=1$ for $s\in\{-1,1\}$. The possible unit digits of $(a-s)/5$ are as follows.
+
+| Target | Middle sign | $s=-1$ | $s=1$ |
+| --- | --- | --- | --- |
+| 4 | − | $3$ | $4$ |
+| 4 | + | $4$ | $3$ |
+| 6 | − | $1$ | $2$ |
+| 6 | + | $2$ | none |
+
+Each of the seven nonempty entries contains exactly one isolated singular point of the plane curve $F(a,b)=0$. The first coordinate at each of these points is quadratic over $\mathbb Q$.
+
+For the leading-weight check, expand $F(s+x,t+y)$ at the four sign corners. Odd valuations of the squareclasses imply $m=v_5(x)$ and $n=v_5(y)$ are both positive odd integers. Each monomial of the expansion has weight $im+jn+v_5(A_{ij})$. The constant coefficient bounds the least weight. Once either order exceeds that bound, every term of positive degree in the corresponding variable is above the least weight. This makes the weight and unit-digit enumeration finite. It gives $n=1$, $y/5\equiv-1\pmod 5$, and $m\ge3$ in the negative second chart.
+
+For the negative second chart at each first sign, the boundary fibre has a double root $r\equiv-6\pmod {25}$ obtained from its quadratic factor by Hensel lifting. Expand at $(s,r)$ and put $z=b-r$. The terms of weight $2i+j<2$ vanish. The coefficients of $x$ and $z^2$ both have valuation $2$. The replay checks that all higher weighted terms have valuations above the smaller of the two leading valuations when $m\ge3$ and $v_5(z)\ge2$. The leading valuations cannot coincide for odd $m$.
+
+For the positive second chart and $m\ge5$, a residue calculation in $b$ places every possible solution in one of two verified balls about exact double or quadruple roots $r$ of the first boundary fibre. The enumeration allows every first-coordinate residue at each step. In each ball let $L$ be the boundary multiplicity and $c_i=v_5(A_{i,L-2i})$. All terms of weight $2i+j<L$ vanish by the boundary expansion. Write $D=(c_{L/2}-c_0)/(L/2)$. If the ball has precision $N$, the replay verifies for each higher-weight coefficient that
+$$
+v_5(A_{ij})-iD+(2i+j-L)\min((5+D)/2,N)>c_0.
+$$
+This puts every higher term above the smaller pure leading term. Among the remaining terms the relative weights are $i(m-2v_5(b-r))+c_i$. Their minimum is unique for odd $m$. The possible ties are checked by intersecting the finitely many affine weight functions. The same pure-term inequalities cover $b=r$ by setting its difference to zero in the polynomial. Thus the entire range $m\ge5$ is excluded. The finite residue refinement excludes $m=3$ and gives the displayed digits for $m=1$.
+
+In the $m=1$ charts, further residue refinement puts every remaining point within coordinate differences of valuation at least $44$ from an exact algebraic point $(\alpha,\beta)$. The coordinate certificate has a quadratic polynomial $A$ for $\alpha$ and a linear expression $B(\alpha)$ for $\beta$. Hensel locates the indicated root of $A$, which has no rational root. Write $a=\alpha+x$, $b=\beta+\lambda x+y$ with $\lambda=-F_{ab}(\alpha,\beta)/F_{bb}(\alpha,\beta)$. The identities in the quadratic field make all terms of weight $i+2j<4$ vanish. The weight-four part is $C y^2+E x^2y+G x^4$ with $v_5(C)=14$, $v_5(E)\ge14$ and $v_5(E^2-4CG)=35$. Both the shear and the further substitution $y=z-E x^2/(2C)$ have integral coefficients.
+
+The weight-four part in $x,z$ has pure coefficients of valuations $14$ and $21$ on $z^2$ and $x^4$. At a point distinct from the centre the least finite valuation of these two terms is unique, by parity. Put $\eta=\min(v_5(x),v_5(z)/2)\ge22$. The least valuation is at most $4\eta+21$, whereas every higher-weight term has valuation at least $5\eta$. This leaves only the isolated centre. A smooth $\mathbb Q_5$-point over an isolated plane point or over a boundary fibre would have nearby points away from those finitely many plane points, by the local analytic parameter and finiteness of the morphism to the plane curve. This excludes all sixteen double-odd pairs across the four smooth curves.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-kummer-twist-five.py
+~~~

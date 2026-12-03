@@ -168,6 +168,20 @@ $$
 
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
+## 两个参考臂如何分别标定尺度与效率？ {#ou-reference-click-scale-efficiency}
+
+**效率未知时的参考点击（手工推导，ARGUED）。** 采用临界线定理 [@thm-ou-ch03-imported-rh]。固定截至 $T$ 的已知正零点高度目录，至少含两个不同高度，按解析重数计入，并以 $C_T=\sum_{0<\gamma\le T}\gamma^{-2}$ 归一化逆平方权重。设 $A>0$ 为待标定的共同尺度。已登记的倍率为 $\sqrt{18}$，相应的未知有效尺度为 $u=\sqrt{18}A$，令 $r_u(\gamma)=\gamma^2/(\gamma^2+u^2)$、$m_j=\mathbb E[r_u^j]$。第一矩即参考预解式 $C_T^{-1}\sum_{0<\gamma\le T}(\gamma^2+u^2)^{-1}$。对于全谱，由配对对数导数得到 $m_1=\xi'(1/2+u)/(2u\xi(1/2+u)C_\infty)$，其中 $C_\infty=\xi''(1/2)/(2\xi(1/2))$。第二矩为 $m_1+(u/2)m_1'(u)$。[共享算术钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+每对实验臂共抽取一次高度。给定高度，两次理想点击独立发生，概率均为 $r_u(\gamma)$。每次点击以未知共同效率 $0<\eta\le1$ 保留，两个保留事件彼此独立，并且独立于高度与两次理想点击。记录保留的点击数 $K$，包括零次点击。于是 $a=\mathbb E[K]/2=\eta m_1$、$b=\Pr(K=2)=\eta^2m_2$。比值 $R=b/a^2$ 消去效率。对核函数求导得到
+
+$$
+\frac{d\log R}{d\log u}=4\left(\frac{m_3}{m_2}-\frac{m_2}{m_1}\right)>0.
+$$
+
+由柯西–施瓦茨不等式，不同的正高度给出严格不等式 $m_2^2<m_1m_3$。故精确总体读数先确定 $u$，再以 $\eta=a/m_1$ 确定效率。高度接近时，反演可能对误差敏感。
+
+取合成高度 $1,2$，对应逆平方权重 $4/5,1/5$。取 $u^2=1$、$\eta=1/2$，完整点击计数分布为 $(261/500,99/250,41/500)$，且 $R=205/196$。取 $u^2=2$ 时，独立保留模型在任一正效率下均有 $R=10/9$。现允许保留事件相关，记共同边缘保留概率为 $\eta$、联合保留概率为 $\kappa$。在 $u^2=2$ 时取 $\eta=7/10$、$\kappa=369/800$，完整的三格计数分布又为 $(261/500,99/250,41/500)$。这种尺度歧义也适用于实际正零点权重：从 $\eta=1/2$ 的独立保留出发，将 $u^2$ 提高 $25\%$，适当选取相关损失即可使三格计数概率全部保持原值。绝对尺度标定还需要已知增益，因为若将核函数中的 $\gamma^2$ 换为带未知 $g>0$ 的 $g\gamma^2$，则只能确定 $A/\sqrt g$。[推导、素数幂平滑与精确计数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295938557)
+
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
 `ARGUED` 允许每条分辨率读数共用一个未知乘性增益 $a>0$。取两个严格测地线间隙 $0<t_1<t_2<t_*$，并在 $t_b$ 取一对互补平衡设置。令 $W=\max(Q_+,Q_-)-P$，测得 $g_j=2a\sin(t_j-P)\cos W$，其中 $j=1,2$，以及 $b_\pm=a\mathscr B(P,Q_\pm)$。比值 $g_1/g_2=\sin(t_1-P)/\sin(t_2-P)$ 随 $P$ 严格递减。其导数为 $-\sin(t_2-t_1)/\sin^2(t_2-P)$。

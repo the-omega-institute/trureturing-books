@@ -374,7 +374,7 @@ $$
 
 `ARGUED` 取误差上限 $7\pi/(2Z_T)$。三份计数的分布相同要求消去一次和三次余弦矩，五份计数还要求消去五次。一次矩的目标为零时，归一化的三次和五次抵消量 $(z_3,z_5)$ 在极限中须满足 $|z_5|\le 1-z_3^2$。由[显式公式](#clock-ou-native-rectangle-prime-slopes)得到此处的目标 $z_j=(2^j-1/[2^j(2^{4j}-1)])/(7j)$。两个目标约为 $0.38095$ 和 $0.91429$，各自都小于一，但 $z_3^2+z_5\approx1.05941$。因此 $T$ 充分大时，三份计数可完全重合，五份计数仍能分辨路线。使五份计数重合的最小误差上限乘以 $Z_T/\pi$ 趋于 $3.68273\ldots$。[素数幂校准与计数证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332242932)
 
-也可以用一次交换实验辨认中点是否重抽纵坐标。两臂按相反次序执行等钟时的两段，半程点击概率为 $p$。在共享半程参考、独立重抽概率为 $r$ 且仪器无额外相位漂移时，完整交换的点击概率为 $2r p(1-p)$。一旦 $0<p<1$，这两个读数便确定 $r$。 [交换两半程后测量中点重抽概率](appendix-g-native-phase-readouts.md#ou-midpoint-ordinate-redraw-echo)
+也可以用一次交换实验辨认中点是否重抽纵坐标。两臂各走两种闭路一次，顺序相反，所以总钟时相等。两种闭路各自的钟时不同，产生的半程点击概率为 $p$。在共享半程参考、独立重抽概率为 $r$ 且仪器无额外相位漂移时，完整交换的点击概率为 $2r p(1-p)$。一旦 $0<p<1$，这两个读数便确定 $r$。 [交换两半程后测量中点重抽概率](appendix-g-native-phase-readouts.md#ou-midpoint-ordinate-redraw-echo)
 
 两段交换得到 $\mathbb E\cos(t(X-Y))$，故它在平稳转移与时间反向之间取同一值。比较两种三段回波可以辨向。在前三对零点构成的循环转移算例中，第三段独立重抽，两种设置的理想点击概率相差超过 $0.025$。 [三段回波能辨认平稳转移的方向吗？](appendix-g-native-phase-readouts.md#ou-midpoint-stationary-direction-echo)
 

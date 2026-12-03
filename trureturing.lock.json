@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "07da9cc375eedabafd69429fdd34eccd061c4af7",
-  "pinned_at": "2026-12-03T12:02:36Z",
+  "commit": "950e9e8b5ba2773e375b9afedd83f80ff2d51e2c",
+  "pinned_at": "2026-12-03T12:47:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -7039,6 +7039,32 @@
       "statement_id": "sha256:21cfbcef33510168535c20f012b8dedf1af2c2703064bedec1e4717ddfffc433",
       "line": 73,
       "signature": "theorem landauer_strict_iff (beta heat entropyChange mutualInfo divergence : Real) (hbalance : beta * heat = -entropyChange + mutualInfo + divergence) (hmutualInfo : 0 <= mutualInfo) (hdivergence : 0 <= divergence) : -entropyChange < beta * heat ↔ 0 < mutualInfo + divergence"
+    },
+    "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le": {
+      "module": "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling",
+      "name": "D5.S3.Estimation.DataProcessing.OrderedCoordinateHistoryInterpreter.reveal_mean_failure_le",
+      "kind": "theorem",
+      "statement_id": "sha256:c04c706cb55f22e57738be6f4bd283475a8609e1563def7dfc5531a477932edc",
+      "line": 296,
+      "signature": "theorem reveal_mean_failure_le [Fintype Ω] [Nonempty Ω] [MeasurableSingletonClass Ω] (ν : Measure Ω) [IsProbabilityMeasure ν] (m n : ℕ) (hm : 0 < m) (f : I → Ω → ℝ) (hf : ∀ i, Measurable (f i)) (A : ℝ) (hA : 0 < A) (hrange : ∀ i, ∀ᵐ ω ∂ν, f i ω ∈ Set.Icc 0 A) {η : ℝ} (hη : 0 ≤ η) (schedule : (t : Fin n) → ScheduleTable (X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_next_mass": {
+      "module": "D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling",
+      "name": "D5.S3.Estimation.DataProcessing.OrderedCoordinateHistoryInterpreter.reveal_next_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:c04c706cb55f22e57738be6f4bd283475a8609e1563def7dfc5531a477932edc",
+      "line": 71,
+      "signature": "theorem reveal_next_mass [∀ i, MeasurableSpace (X i)] (μ : (i : I) → Measure (X i)) [∀ i, IsProbabilityMeasure (μ i)] (k : ℕ) (schedule : (t : Fin (k+1)) → ScheduleTable (X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder": {
       "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
@@ -32642,6 +32668,14 @@
       "statement_id": "sha256:2e25be5f3d4f281c5e40346298a47aaaf2b592df231e08153ad153676d8f2213",
       "line": 777,
       "signature": "theorem mem_criticalStrip_of_isNontrivialZetaZero {s : ℂ} (hs : IsNontrivialZetaZero s) : 0 < s.re ∧ s.re < 1"
+    },
+    "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis": {
+      "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral",
+      "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis",
+      "kind": "theorem",
+      "statement_id": "sha256:a81f0bea500b89e5a5d18826303bbb1db25d5748f35236aa5baef7a76981ee74",
+      "line": 683,
+      "signature": "theorem sum_analyticOrderNatAt_fourWindow_le_of_riemannHypothesis (hRH : RiemannHypothesis) {y : ℝ} (hy : 8 ≤ |y|) : ((∑ ρ ∈ nontrivialZetaZerosInFourWindow y, analyticOrderNatAt riemannZeta ρ : ℕ) : ℝ) ≤ (256 / 41) * Real.log (|y| + 4)"
     },
     "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.cusp_remainder_bound": {
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp",
