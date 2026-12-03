@@ -1,6 +1,6 @@
 # C.13 第一条红线的规范句子与纯有理证书 {#sec-ou-appc-red-line-one-rational}
 
-[@prob-ou-ch15-three-unclosed-red-lines] 的第一条红线要求在 `axioms = []` 的库里陈述并证明一条与经典黎曼猜想同强度的纯算术句子。[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)给出了对任意素数秩成立的有理除数和界，[附录 C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) 给出了 Robin 判官的预定成功索引。本节补上三件事：一条只含自然数的规范句子，它在经典栈里与黎曼猜想互推；任意素数秩界的更小常数与一把不含常数的素数阶乘尺；有界素数秩时不含实数的 Robin 型句子及其有限证书。三者都是手工推导（`ARGUED`）加精确复算，都还没有进入零公理库。
+[@prob-ou-ch15-three-unclosed-red-lines] 的第一条红线要求在 `axioms = []` 的库里陈述并证明一条与经典黎曼猜想同强度的纯算术句子。[第 15.5.4 节](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-arbitrary-prime-rank-rational-bound)给出了对任意素数秩成立的有理除数和界，[附录 C.1](appendix-c.md#sec-ou-appc-robin-explicit-precision) 给出了 Robin 判官的预定成功索引。本节补上三件事：一条只含自然数的规范句子，它在经典栈里与黎曼猜想互推；任意素数秩界的更小常数与一把不含常数的素数阶乘尺；有界素数秩时不含实数的 Robin 型句子及其有限证书。三者都是手工推导（`ARGUED`）加精确复算或区间复算（`CERT`），都还没有进入零公理库。
 
 ## C.13.1 只含自然数的规范句子 {#ou-red-line-one-canonical-sentence}
 
@@ -133,16 +133,37 @@ $$
 
 **与 Robin 不等式的关系（经典推理）。** 若 $T_k(g,K)$ 成立且 $g<e^\gamma$，则 $e^{e^{y}}\le U_K(U_K(y))\le n$，即 $\sigma_1(n)\le g\,n\log\log n<e^\gamma n\log\log n$。对 $g=177/100$，不等式 $g<e^\gamma$ 有一个有理证书。$H_N-\log(N+1)$ 递增趋于 $\gamma$，所以 $e^\gamma>e^{H_N}/(N+1)\ge\prod_{j\le N}E_4(1/j)/(N+1)$，其中 $E_4(x)=\sum_{i\le4}x^i/i!$。取 $N=211$，精确有理运算给出 $\prod_{j\le211}E_4(1/j)>\tfrac{177}{100}\cdot212$；$211$ 是使这一不等式成立的最小 $N$。
 
-**手工推导（`ARGUED`）：$T_{11}(177/100,1024)$ 成立。** 对素数集合 $S$，凡素因子集合恰为 $S$ 的 $n$ 都满足 $y<Y(S)$ 与 $n\ge\operatorname{rad}(S)$，其中
+**手工推导（`ARGUED`）：$T_{22}(177/100,1024)$ 成立，$T_{23}(177/100,1024)$ 不成立。** 记 $h(n)=\sigma_1(n)/n$。下文把三条不全成立的整数 $n\ge2$ 叫作反例，不论它是否大于 $5040$。$U_K$ 递增，所以检验是单调的：若一族整数都满足 $h(n)\le H$ 与 $n\ge N$，而 $y=H/g$ 满足 $y<K$、$U_K(y)<K$、$U_K(U_K(y))\le N$，这一族就不含反例。这时说 $(H,N)$ 通过检验。
+
+*压缩。* 设 $n$ 恰有 $m$ 个不同的素因子。把它们依次换成前 $m$ 个素数 $p_1<\dots<p_m$，再把指数按不增的次序分给 $p_1,\dots,p_m$，得到 $n'$。则 $\omega(n')=m$，$n'\le n$，$h(n')\ge h(n)$。理由有两条。其一，$h(p^a)=1+p^{-1}+\dots+p^{-a}$ 关于 $p$ 递减。其二，对素数 $p<q$ 与指数 $a<b$，有 $p^bq^a<p^aq^b$ 与 $h(p^b)h(q^a)\ge h(p^a)h(q^b)$，因为 $h(p^b)/h(p^a)$ 关于 $p$ 递减。于是 $n'$ 不是反例时，$(h(n'),n')$ 通过检验，$n$ 也不是反例；反例的压缩形仍是反例。某个秩没有压缩形的反例时，这个秩就没有反例。有的话，这个秩的每个反例都不小于其中最小的压缩形反例。
+
+*压缩形。* 压缩形由不增的指数向量 $(a_1,\dots,a_m)$ 决定。固定前 $j$ 个指数，其中末一个为 $b$，再添 $t$ 个素数的全部延拓满足
 
 $$
-Y(S)=\frac1g\prod_{p\in S}\frac{p}{p-1},\qquad \operatorname{rad}(S)=\prod_{p\in S}p .
+h\le h\bigl(p_1^{a_1}\cdots p_j^{a_j}\bigr)\prod_{j<i\le j+t}h\bigl(p_i^{\,b}\bigr),\qquad n\ge p_1^{a_1}\cdots p_j^{a_j}\,p_{j+1}\cdots p_{j+t}.
 $$
 
-$U_K$ 递增，所以只要 $U_K\bigl(U_K(Y(S))\bigr)\le\operatorname{rad}(S)$，这些 $n$ 就全部满足句子。把 $S$ 中某个素数换成更大的素数，$Y(S)$ 不增而 $\operatorname{rad}(S)$ 增大，所以这一检验是单调的：按递增顺序逐个选取素数，一旦“其后紧接最小可用素数”的补全通过检验，这一分支余下的全部集合都通过。$\lvert S\rvert\le11$ 的全部集合由此归结为有限个未通过检验的集合。对其中每一个，再枚举素因子集合恰为 $S$ 且 $n<U_K(U_K(Y(S)))$ 的整数，逐一判定。
+这一对界对每个 $0\le t\le k-j$ 都通过检验时，整个分支不含秩不超过 $k$ 的反例。$a_1$ 没有上界：对 $a_1\ge a$ 的整族，改用 $h<\prod_{i\le1+t}p_i/(p_i-1)$ 与 $n\ge2^{a}p_2\cdots p_{1+t}$，其中 $0\le t\le k-1$。它对某个 $a$ 通过后，对更大的 $a$ 也通过。
 
-复算结果：未通过检验的集合共 $701637$ 个，需要逐一判定的 $n>5040$ 共 $6079034$ 个，都小于 $2^{60}$。它们全部满足句子，没有一例落在 256 位区间算术的不可判定带内。最紧的是 $n=10080$，$U_K(U_K(y))/n\approx0.904$。同一判定对 $n=5040$ 与 $n=2520$ 给出“不满足”，与这两个数是 Robin 不等式的例外一致。$\lvert S\rvert\le8$ 的部分（$12280$ 个集合，$102360$ 个整数，都小于 $2^{40}$）另由一套按指数交换正规形枚举的独立程序复算，结论相同。
+*全部整数。* 对有压缩形反例的秩 $m$，记其中最小者为 $\ell_m$。按递增次序选取素数及其指数。已选部分为 $d$，下一个素数不小于 $q$，其后还要 $r$ 个素数时，记 $Q$ 为 $q$ 与紧接它的 $r$ 个素数之积。分支内的整数满足 $h<h(d)\prod_{p\mid Q}p/(p-1)$ 与 $n\ge dQ$，反例还须满足 $n\ge\ell_m$。这两个界关于 $q$ 单调，固定 $q$ 后关于它的指数也单调，所以每一层只检查有限个情形。
 
-经典栈里已有 [`robin_of_card_primeFactors_le_eight`](lean:D5/S3/Arith/Robin/FewDistinctPrimes.robin_of_card_primeFactors_le_eight)，它给出 $\omega(n)\le8$ 时的 Robin 不等式。$T_{11}$ 在更大的范围内给出不含实数的加强陈述，证明只用有限几何和、$U_K$ 的单调性与有限枚举，不经过黎曼猜想。固定 $g=177/100$ 时，句子不可能对所有 $k$ 成立，否则与上面引用的 Gronwall 下包络矛盾；增大 $k$ 需要同时让 $g$ 更接近 $e^\gamma$。
+`CERT` 复算程序用 $192$ 位 Arb 球算术判定上述比较，只采用确定的结论，没有一处不可判定。[复算程序](../assets/bounded-rank-robin-certificate.py) 记
 
-这几项结果把第一条红线的义务分成两层。$T_{11}$ 的证明是有限的，把它写进零公理库只缺除数和、素因子分解与有理幂的基本引理。规范句子则与黎曼猜想同强度：在 `axioms = []` 下证明它，等于给出一个不经过选择公理与实数连续统的证明，这仍是 [@prob-ou-ch15-three-unclosed-red-lines] 中的 `OPEN` 项。
+$$
+n_0=2^8\cdot3^4\cdot5^3\cdot7^2\cdot11^2\cdot13\cdot17\cdots83=1776726809977614383898695466902433312000,
+$$
+
+其中 $13$ 到 $83$ 的 $18$ 个素数各出现一次。结果有四条。
+
+1. 秩不超过 $23$ 的压缩形反例只出现在秩 $1$ 至 $4$（共 $22$ 个）与秩 $23$（$3$ 个）。
+2. 秩 $1$ 至 $4$ 的反例共 $29$ 个，最大的是 $5040$，其中也有 $2520$，与这两个数是 Robin 不等式的例外一致。所以 $T_{22}(177/100,1024)$ 成立。
+3. 秩 $23$ 的反例恰有三个：$n_0$、$\tfrac32n_0$ 与 $3n_0$。三者的 $U_K(U_K(y))/n$ 依次约为 $1.0772$、$1.0046$、$1.1598$。对 $n_0$ 另用精确整数运算确认了 $U_K(U_K(y))>n_0$。所以 $T_{23}(177/100,1024)$ 不成立。
+4. $5040<n<n_0$ 的整数都不是反例，不论它有多少个素因子。前 $27$ 个素数之积大于 $n_0$，所以 $n<n_0$ 推出 $\omega(n)\le26$；对秩不超过 $26$ 且 $n\le n_0$ 的整数重做上面两步，只剩不超过 $5040$ 的 $29$ 个反例与 $n_0$ 本身。
+
+这四条另由一份独立编写的同法程序复算，结果相同。$T_{22}$ 成立与秩 $23$ 的三个反例还由一套不经压缩、方法不同的程序得到。$\omega(n)\le11$ 的部分另按素因子集合直接枚举过，共判定 $6079034$ 个 $n>5040$ 的整数。[各套程序的复算记录](https://github.com/the-omega-institute/trureturing-books/issues/6839)
+
+经典栈里已有 [`robin_of_card_primeFactors_le_eight`](lean:D5/S3/Arith/Robin/FewDistinctPrimes.robin_of_card_primeFactors_le_eight)，它给出 $\omega(n)\le8$ 时的 Robin 不等式。$T_{22}$ 在更大的范围内给出不含实数的加强陈述。由上面的经典推理，$\omega(n)\le22$ 且 $n>5040$ 时 $\sigma_1(n)\le\tfrac{177}{100}n\log\log n$，对 $5040<n<n_0$ 的全部整数也是如此。证明只用有限几何和、$U_K$ 的单调性与有限多次比较，不经过黎曼猜想。
+
+句子在 $n_0$ 处失败，不是因为这个不等式吃紧：$\sigma_1(n_0)/(n_0\log\log n_0)\approx1.7493<g$。损失来自 $K$ 有限。在 $n_0$ 处 $y\approx4.4513$，$e^{y}\approx85.73$，而 $u=U_K(y)\approx86.57$；外层 $\log U_K(u)=u+u^2/(2K)+\cdots$ 又比 $u$ 多出约 $3.88$。合起来 $\log U_K(U_K(y))\approx90.45$，越过了 $\log n_0\approx90.38$。同一程序在 $K=512$ 与 $K=2048$ 时给出的最大成立秩分别是 $14$ 与 $29$。对任何固定的 $K$，句子都不可能对所有 $k$ 成立：三条合起来要求 $e^y\le U_K(y)<K$，而 $\sigma_1(n)/n$ 无界。固定 $g<e^\gamma$ 时，不论怎样随 $k$ 增大 $K$，句子也不可能对所有 $k$ 成立，否则与上面引用的 Gronwall 下包络矛盾。所以要让 $k$ 无界增长，必须同时增大 $K$ 并让 $g$ 趋近 $e^\gamma$。
+
+这几项结果把第一条红线的义务分成两层。$T_{22}$ 的证明是有限的：压缩引理之外只有有限多次有理数比较。把它写进零公理库，需要除数和与素因子分解的基本引理，还要把这些比较换成库内可计算的有理上下界，后一步尚未做。规范句子则与黎曼猜想同强度：在 `axioms = []` 下证明它，等于给出一个不经过选择公理与实数连续统的证明，这仍是 [@prob-ou-ch15-three-unclosed-red-lines] 中的 `OPEN` 项。
