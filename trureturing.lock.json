@@ -18203,6 +18203,14 @@
       "line": 59,
       "signature": "lemma inner_feature (p q : ℍ[ℝ]) : ⟪feature p, feature q⟫_ℝ = (1 + ⟪p, q⟫_ℝ) / 2"
     },
+    "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel": {
+      "module": "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel",
+      "name": "D5.S3.Quantum.AURICOmega.QuaternionComparisonModel.quaternionModel",
+      "kind": "def",
+      "statement_id": "sha256:8fcbf6f1a50e938336b037b295e52dec4f54b3d9aa68241b1359f134d54b16e8",
+      "line": 72,
+      "signature": "def quaternionModel : TernaryComparison (unitary ℍ[ℝ]) where tri x y z"
+    },
     "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_chainConnected": {
       "module": "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel",
       "name": "D5.S3.Quantum.AURICOmega.QuaternionComparisonModel.quaternionModel_chainConnected",

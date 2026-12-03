@@ -32,7 +32,7 @@ $$
 h_2=4ab\,h_1+1-2(a^2+b^2).
 $$
 
-`ARGUED` 用起始射线对左转子的虚部作共轭，得到 $h_1=ab+u\cdot v$，其中 $|u|=\sqrt{1-a^2}$、$|v|=\sqrt{1-b^2}$。改变起始射线便能取得点积的整个容许区间。冻结声明 `kappa_mul_mul` 保证两侧乘单位四元数时读数 $\kappa(p,q)=(1+\langle p,q\rangle)/2$ 不变，因而内积不变。冻结声明 `exists_unitary_mul_eq_mul` 保证实部相同的实单位四元数可由单位四元数共轭。[读数不变性](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul) · [读数定义](https://github.com/the-omega-institute/trureturing/blob/62fa73c32c7791f376b5f423df539f8b7d4fcae6/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L71-L74) · [单位共轭](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_unitary_mul_eq_mul)
+`ARGUED` 用起始射线对左转子的虚部作共轭，得到 $h_1=ab+u\cdot v$，其中 $|u|=\sqrt{1-a^2}$、$|v|=\sqrt{1-b^2}$。改变起始射线便能取得点积的整个容许区间。冻结声明 `kappa_mul_mul` 保证两侧乘单位四元数时读数 $\kappa(p,q)=(1+\langle p,q\rangle)/2$ 不变，因而内积不变。冻结声明 `exists_unitary_mul_eq_mul` 保证实部相同的实单位四元数可由单位四元数共轭。[读数不变性](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.kappa_mul_mul) · [读数定义](lean:D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel) · [单位共轭](lean:D5/S3/Quantum/AURICOmega/QuaternionTwoPointHomogeneity.exists_unitary_mul_eq_mul)
 
 `ARGUED` 存在首跳正交的射线当且仅当 $a^2+b^2\le1$。在首跳正交的射线上，两跳端点也正交当且仅当 $a^2+b^2=1/2$。对满足此式的门，内积绝对值的增益为 $4|ab|\le1$，且恰在 $|a|=|b|=1/2$ 时等于一。取 $x=1$ 为例，左转子 $i$ 与单位右转子的首跳内积为零，两跳端点内积却为 $-1$。若改用分别与 $(1,1,1,1)$、$(1,-1,1,-1)$ 成比例的单位转子，两个内积都为零。
 
