@@ -953,3 +953,10 @@ $$
 [用四项标量读数辨认门作用](ch03-s04-s01-finite-signed-hopf-grid.md#finite-hopf-four-scalar-gate)
 
 [带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)。
+
+## 本节实验所用的圆弧与门
+
+- <a id="mirror-arc-native-suffix-traces-compose"></a> [同端点、同钟而末标架不同的两条路，拼接同一个卦门后还能怎样比较？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-native-suffix-traces-compose)
+- <a id="mirror-arc-native-gate-right-turn-clock-reunion"></a> [在 64 个原生双侧卦门里，能否让一次与两次直角转向在四拍后同钟重逢？](appendix-g-native-population-clock-calibration.md#mirror-arc-native-gate-right-turn-clock-reunion)
+- <a id="mirror-arc-all-diagonal-trigram-right-turn-reunions"></a> [四拍直角重逢在整个连续起点球上还允许哪些三爻？](appendix-g-native-population-clock-calibration.md#mirror-arc-all-diagonal-trigram-right-turn-reunions)
+- <a id="mirror-arc-all-bilateral-native-right-turn-reunions"></a> [放开左右三爻相同的限制，64 个地址中哪些门对能在 $S^3$ 上直角重逢？](appendix-g-native-population-clock-calibration.md#mirror-arc-all-bilateral-native-right-turn-reunions)
