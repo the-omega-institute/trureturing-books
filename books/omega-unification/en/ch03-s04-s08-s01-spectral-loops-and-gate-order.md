@@ -855,64 +855,49 @@ $$
 
 The design maximizes the smallest amplitude response $|\Delta A|/\|\Delta p\|_2$ over real zero-sum perturbations. To bound this response, subtract their mean $\bar v$ from the three phase columns. The two squared singular values of the resulting real map on the zero-sum plane sum to $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$. The smaller squared value is at most $3/2$. The equilateral setting attains $3/2$ in both directions, giving the stated conversion. Equality requires the three unit phases to have zero sum, so they form an equilateral triangle. All optimal settings therefore satisfy $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$. This criterion concerns errors in calibrated complex amplitude. With finite quadrature counts their sampling variances must be propagated separately.
 
-## Phase visibility and prime samples {#spectral-four-tick-measurements}
+## Phases, dwell times and observations on arc paths {#four-turn-phase}
 
-<a id="spectral-complement-recovers-missing-phase-bin"></a>
+<a id="four-turn-phase-clifford-path-sum-depends-on-route-measure"></a>
 
-**When can a missing route record be recovered with its full terminal phase?** `MODEL` The [missing-arc question in §30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) has a test in the [finite-bin common-endpoint experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-finite-grid-three-turn-reconstruction). Pair every allowed first-axis time set $S$ with its complement $S^c=[0,T]\setminus S$. Both routes turn at the same times and spend half the run on each axis, with the two axes interchanged. Write the circle-valued dial reading as $z_S=e^{ib}\exp(i\lambda\int_0^T(2\mathbf1_S-1)d(t)\,dt)$, with the same history $d$ on each repetition. Here $b$ is a common unknown phase origin and $\lambda$ includes the speed factor and the dial orientation.
+**Do equal-budget arcs on the same compact torus with the same endpoint determine a unique normalized path sum?** `MODEL` Use the [Clifford-torus carrier and its connection](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier). This experiment allows turns at any of the subdivision boundaries. Divide laboratory time $T$ into $M=2N$ equal bins of duration $\Delta=T/M$. Each route takes the first axis in exactly $N$ bins and the second axis in the rest. Every route reaches the same spinor at the same laboratory time. Let $D_j$ be the bin average of the metric history $d$. Assign $\sigma_j=1$ on the first axis and $\sigma_j=-1$ on the second. Relative to the round transport, take the route phase to be $\Phi=(s\Delta/\sqrt2)\sum_j\sigma_jD_j$ and form the normalized weighted sum of $e^{i\Phi}$. This specifies the connection, weights and phase reference.
 
-`ARGUED` Complementing the time set reverses the sign of the integrand pointwise, so every pair satisfies $z_Sz_{S^c}=e^{2ib}$. If another complete pair $z_P,z_{P^c}$ and the missing route's partner $z_{S^c}$ survive, then
-
-$$
-z_S=z_Pz_{P^c}\,\overline{z_{S^c}} .
-$$
-
-This recovers the missing value directly on the circle even when phase wraps by a full turn. If each surviving record has angular error at most $\eta$, the triangle inequality for circle distance bounds the reconstructed error by $3\eta$. Measure each finite-bin setting and its complement. All original settings can then be recovered whenever at least one member of every pair and both members of at least one pair survive. Starting with the 64 settings of the 64-bin design gives at most 126 distinct settings because the first and last sliding half-windows already form a complementary pair. This reconstruction uses redundant observations with a single history and calibration. Removing a physical arc changes the evolution and requires checking the product identity for that new evolution.
-
-<a id="spectral-complementary-visibility-prime-frequency"></a>
-
-**How can a prime-power signal survive after complementary routes erase the sign of each individual transport phase?** `MODEL` In the [experiment with route inputs selected by classical RH zeros](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-prime-square-one-two-turn-holonomy), fix an integer $m\ge2$ and put $\theta=2\gamma\log m$. Give equal weights to the first-axis set $S=[0,T/4]\cup[T/2,3T/4]$ and its complement. Under the drive $d(t)=\epsilon\sin(4\pi t/T+\theta+\phi)$, direct integration gives phases $\pm A\cos(\theta+\phi)$ relative to round transport, where $A=\sqrt2s\epsilon T/\pi$. Read the real part $V_\phi=\cos(A\cos(\theta+\phi))$ of the normalized coherent sum against the same reference. Use two preparations, $\phi=0,\pi/2$, for each positive zero ordinate.
-
-`ARGUED` Put $Q_\gamma(A)=2(V_{\pi/2}-V_0)/A^2$. The second-order expansion of cosine at zero with remainder at most $|x|^4/24$ gives
+`ARGUED` First, give equal weight to all $\binom{M}{N}$ balanced routes. Complementary routes reverse $\Phi$, making the path sum $V_M=\mathbb E e^{i\Phi}=\mathbb E\cos\Phi$ real. Symmetry gives $\mathbb E\sigma_i=0$. Squaring $\sum_i\sigma_i=0$ and averaging gives $\mathbb E(\sigma_i\sigma_j)=-1/(M-1)$ for $i\ne j$. With $\bar D=M^{-1}\sum_jD_j$ this gives
 
 $$
-|Q_\gamma(A)-\cos(4\gamma\log m)|\le (A^2/12)(\sin^4\theta+\cos^4\theta)\le A^2/12 .
+\begin{aligned}
+\operatorname{Var}\Phi
+&=\frac{s^2\Delta^2}{2}\frac{M}{M-1}\sum_{j=1}^{M}(D_j-\bar D)^2,\\
+0\le 1-V_M&\le\tfrac12\operatorname{Var}\Phi .
+\end{aligned}
 $$
 
-Let $N(X)$ count $0<\gamma\le X$ with analytic multiplicity. The [book's frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) identifies the real part of each normalized zero contribution with the critical-line cosine. At fixed $x=m^4$ in the [explicit formula of Appendix C.1](appendix-c.md), $\Lambda(m^4)=\Lambda(m)$ and $\sqrt{x}=m^2$. Thus
+The last bound uses $1-\cos x\le x^2/2$. If $|d|\le d_{\max}$, then $1-V_M\le s^2 T^2 d_{\max}^2/[4(M-1)]$. Refinement with these weights therefore gives $V_M\to1$, even though most routes make many turns.
+
+Now fix $d(t)=\epsilon\sin(4\pi t/T)$ in the same experiment. Take $M$ divisible by four and give half the weight to the first-axis set $[0,T/4]\cup[T/2,3T/4]$ and half to its complement. Their phases are $\pm\sqrt2s\epsilon T/\pi$. At every refinement the coherent sum is $\cos(\sqrt2s\epsilon T/\pi)$. Taking $0<\sqrt2s\epsilon T/\pi<\pi/2$ makes this strictly different from the first limit. Both comparisons use the same compact space, spinor endpoint, total laboratory time and input history. Predicting an interference amplitude from a path integral requires a choice of path preparation or weight and the action or phase accumulated along each path.
+
+<a id="four-turn-phase-same-clock-one-two-turn-spin-readout"></a>
+
+**Under which spin observations do two right-angle routes with equal clocks remain equivalent?** `MODEL` Set the metric history to $d(t)=0$ in the [common-endpoint Clifford-torus routes](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier). Compare one turn, with half a run on each axis, against two turns, with a quarter on axis one, a half on axis two and a quarter on axis one. They share their spinor endpoint, proper time and round Hopf transport. Equip a traveling probe with an additional calibrated spin transport. Its generators on the two axes are perpendicular unit imaginary quaternions $I,J$. Let $u$ be the rotor parameter for a half-run on either axis. Put $X=\exp(Iu/2)$ and $Y=\exp(Ju)$. Multiplying successive factors on the right gives the probe records $U_1=X^2Y$ and $U_2=XYX$.
+
+`ARGUED` Since $U_2=X^{-1}U_1X$, any readout of the conjugacy class of an individual probe rotor gives the same result for every $u$. In a common fixed spin frame, the calibrated model gives the relative rotor $C=U_1^{-1}U_2$. The measured output-ray fidelity is invariant under a change of sign of $C$. Resolving that sign also requires a coherent comparison of the two arms with a calibrated phase reference. The relation $IJ=-JI$ gives $|U_1-U_2|=|XY-YX|=2|\sin(u/2)\sin u|$. Both records are unit quaternions, so
 
 $$
-\frac1X\sum_{0<\gamma\le X}Q_\gamma(A)=-\frac{\Lambda(m)}{2\pi m^2}
-+O_m\!\left(\frac{\log^2 X}{X}\right)+E_X,\qquad |E_X|\le\frac{N(X)A^2}{12X}.
+r=\operatorname{Re} C=1-2\sin^2(u/2)\sin^2 u .
 $$
 
-Since $N(X)=O(X\log X)$, using $A=1/\log X$ gives the fixed-$m$ limit with a finite nonzero gain at each height. The limit is strictly negative for prime powers and zero for integers with at least two distinct prime factors. If each visibility reading has absolute error at most $\eta$, the additional per-row error in $Q_\gamma$ is at most $4\eta/A^2$. Lower gains therefore require more precise readout.
+Write $v$ for the imaginary part of $C$. For a pure input with Bloch vector $n$ the output rays have fidelity $r^2+(v\cdot n)^2$, by the Pauli-matrix expansion of $|\langle n|C|n\rangle|^2$. If $v\ne0$, preparing the input along $v$ gives fidelity one, while a perpendicular input gives $r^2$. For instance, $u=\pi/2$ gives $U_1=IJ$, $U_2=J$ and $C=I$. An input along $I$ gives the same output ray, and a perpendicular input gives orthogonal output rays. This distinction can be measured with the additional probe transport and the specified readout frame.
 
-For height 284 and $A=1/4$, evaluate the first 129 positive zeros with 128-bit ball arithmetic and check that ordinates 128 and 129 bracket 284. Summing $Q_\gamma$ over the first 128 ordinates and dividing by 284 gives $-0.01186,-0.02936,-0.06213$ for $m=2,4,6$ respectively, rounded to five decimal places. At this height the two-prime integer $m=6$ gives the largest magnitude of the three, an explicit distinction between finite-height amplitude ranking and the prime-power limit criterion.
+<a id="four-turn-phase-analytic-history-quarter-dwell-threshold"></a>
 
-<a id="spectral-four-route-fourth-order-prime-harmonic"></a>
+**Do minimum-dwell blind intervals still destroy exact identification if the history has finite Fourier bandwidth?** `MODEL` In the [three-turn experiment with minimum dwell time](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals), keep the total on each axis at $H=T/2$ and require each leg to last at least $h$. Use $0<s<1/\sqrt2$ and histories valued in $(-1,1)$. Impose the additional model restriction that the history is real analytic on a connected open interval containing the observation interval. Finite Fourier polynomials satisfy this restriction.
 
-**Can a change in route weights move the first angle-dependent prime-power signal from second to fourth order?** `MODEL` In the [coherent sum over complementary arcs](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-complementary-visibility-prime-frequency), put $H=T/2$, $\omega=2\pi/H$ and $\lambda=s/\sqrt2$. A three-turn route uses the first-axis set $S(a,c)=[0,a]\cup[a+c,H+c]$. For the drive $d(t)=\epsilon\sin(\omega t+\theta)$ its connection integral relative to round transport is $(2\lambda\epsilon/\omega)\operatorname{Re}(e^{i\theta} Z)$ with $Z=(1-e^{i\omega a})(1-e^{i\omega c})$. Take $(a,c)/H=(1/4,3/4)$ or $(1/4,1/4)$, giving $Z=2$ or $-2i$, respectively. Include the complementary route for each setting and weight all four equally. Every turn takes place at an integer multiple of one eighth of a run.
+`ARGUED` When $0<h<T/4$, the three-turn timings still vary over an open set. By the interval-integral argument, identical phases force $f=\tilde d-d$ to be constant on a nonempty open interval. Identical terminal clocks also make $g(\tilde d)-g(d)$ constant there, with $g(x)=\sqrt{1-s^2-s^2x}-\sqrt{1-s^2+s^2x}$. Both differences are real analytic and hence constant across the entire observation interval. Thus $\tilde d=d+k$. If $d$ is nonconstant then $g'(x+k)=g'(x)$ in the interior of its range. Strict decrease of $g'$ with $|x|$ gives $k=0$. This argument uses exact data on the allowed routes and the analytic prior.
 
-`ARGUED` Writing $B=4\lambda\epsilon/\omega$ for the gain, the normalized coherent sum is
+The threshold $T/4$ is attained by a degree-one Fourier example. Take $0<b<c$ and $b+c<1$, and set $d_\pm(t)=\pm c+b\cos(2\pi t/T)$. For $T/4\le h\le H$, every allowed setting with at most three turns uses a union of complete quarters. Equal axis durations remove the constant difference $2c$ from the phase. Put $u=b\cos(2\pi t/T)$. The sum of the axial clock rates is even in $d$, so its full-run integral agrees between preparations by a half-period shift. The preparation contrast in the difference of axial rates is $g(c+u)+g(c-u)$, even in $u$, with the same integral on each quarter. Every allowed setting assigns two quarters to the first axis, so this contribution to the clock difference cancels as well. The analytic histories differ by $2c$ throughout yet give identical terminal clocks and phases.
 
-$$
-V(\theta)=\tfrac12[\cos(B\cos\theta)+\cos(B\sin\theta)] .
-$$
+<a id="four-turn-phase-phase-grid-sharp-minimax-error"></a>
 
-Its quadratic term $-B^2/4$ is independent of $\theta$, and its quartic term is $B^4(3+\cos4\theta)/192$. Rotate the input angle by $\pi/4$ and take the difference to get
-
-$$
-\left|\frac{96[V(\theta)-V(\theta+\pi/4)]}{B^4}-\cos4\theta\right|\le\frac{2B^2}{15}.
-$$
-
-For this bound use the sixth-order remainder $|x|^6/720$ for each cosine and $\cos^6\theta+\sin^6\theta\le1$. An error of at most $\eta$ in each coherent-sum reading contributes at most $192\eta/B^4$ to the scaled difference.
-
-Set $\theta=2\gamma\log m$ for a fixed integer $m\ge2$, counting $0<\gamma\le X$ with analytic multiplicity. With the [book's verified classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis), the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^8$ gives $-\Lambda(m)/(2\pi m^4)$ as the limit of the sum of $\cos4\theta$ divided by $X$. The additional height-normalized error of the four-route difference is at most $2N(X)B^2/(15X)$, which tends to zero for $B=1/\log X$. At $B=1/4$ and height 284, 128-bit ball arithmetic on the first 128 positive ordinates gives the summed scaled differences divided by 284 as $-0.02942,-0.05601,-0.00105$ for $m=2,4,6$ respectively, rounded to five decimal places. The same endpoint budget thus permits different leading angular harmonics according to the symmetry of the four-route preparation.
-
-<a id="spectral-phase-grid-sharp-minimax-error"></a>
-
-**What is the exact worst-case error for each bin average relative to a reference?** `MODEL` Use the [finite-bin terminal-phase instrument](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-finite-grid-three-turn-reconstruction), with $g=\sqrt2s\Delta>0$, circular error at most $\eta$ per report and a common unknown phase origin. Estimate all real contrasts $D_i-D_r$ with $|D_i|<1$, using maximum absolute component error. Start with $W=\{0,\ldots,N-1\}$ and $r=N-1$. Set $Q_j=(W\setminus\{r\})\cup\{j\}$ for $N\le j<2N$, and $P_i=(W\setminus\{i\})\cup\{N\}$ for $0\le i<r$. Including $W$ gives $2N$ settings. Each route makes at most three turns. The phase difference of $Q_j$ and $W$ measures $g(D_j-D_r)$, while $Q_N$ and $P_i$ measure $g(D_i-D_r)$. Each output therefore uses a single subtraction.
+**What is the exact worst-case error for each bin average relative to a reference?** `MODEL` Use the [finite-bin terminal-phase instrument](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction), with $g=\sqrt2s\Delta>0$, circular error at most $\eta$ per report and a common unknown phase origin. Estimate all real contrasts $D_i-D_r$ with $|D_i|<1$, using maximum absolute component error. Start with $W=\{0,\ldots,N-1\}$ and $r=N-1$. Set $Q_j=(W\setminus\{r\})\cup\{j\}$ for $N\le j<2N$, and $P_i=(W\setminus\{i\})\cup\{N\}$ for $0\le i<r$. Including $W$ gives $2N$ settings. Each route makes at most three turns. The phase difference of $Q_j$ and $W$ measures $g(D_j-D_r)$, while $Q_N$ and $P_i$ measure $g(D_i-D_r)$. Each output therefore uses a single subtraction.
 
 `ARGUED` Write $\|u\|_{2\pi}$ for distance to $2\pi\mathbb Z$. The smallest guaranteed worst-case error is exactly
 
@@ -923,35 +908,3 @@ $$
 A difference of two reported angles has error at most $2\eta$. For each bin, all compatible real contrasts lie in $(-2,2)$. The separation $z$ of any two must satisfy the displayed constraint. The midpoint between the infimum and supremum of this feasible set attains the upper bound.
 
 For the lower bound fix $i\ne r$. For any eligible $z$ take the two bin-average vectors $D^\pm=\pm(z/4)(2e_i-\mathbf1)$. Their targets at bin $i$ differ by $z$. These averages have magnitude strictly less than one and can be realized by bin plateaus with sufficiently short smooth transitions. On any balanced route the phase separation at a common origin is $\pm gz/2$. Let $n$ be a nearest integer to $gz/(2\pi)$ and offset the origins of the two preparations by $n\pi$. The circular separation on every route is then at most $2\eta$, so midpoint reports are compatible with both. Even using all balanced routes leaves worst-case error at least $z/2$. For $2g+2\eta<\pi$ and $\eta\le g$ the formula reduces to $E_*=2\eta/g$. At $g=\pi/2$ any $\eta>0$ gives $E_*=2$.
-
-<a id="spectral-native-reunion-sign-tag-visibility"></a>
-
-**Why can two coherent native arcs show no fringe after their detection records are pooled?** `MODEL` In the [four-tick Hopf reunion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-four-native-ticks-horizontal-hopf-phase), put $C=P_2^{-1}P_1=-k$. Each preparation fixes a spherical starting point $q_0=\sigma C$ with $\sigma=\pm1$. Within a preparation recombine the two routes coherently at equal amplitude and scan a calibrated phase $u$ at one output port. Orient each fibre by $\exp(q_0 v)$ and calibrate the scan origin and sign between preparations. The routes receive the same dynamical phase. Different starting points are used in separate runs, with detection probabilities pooled after readout.
-
-`ARGUED` Both words take two $A$ ticks and two $B$ ticks. Their raw-lift connection integrals thus agree for either start. Since $C=\exp(q_0\sigma\pi/2)$, the relative horizontal phase in preparation $\sigma$ is $\sigma\pi/2$. Equal-amplitude recombination gives
-
-$$
-p_+(u\mid\sigma)=\frac{1+\cos(u+\sigma\pi/2)}{2}
-=\frac{1-\sigma\sin u}{2}.
-$$
-
-With equally frequent starts at each value of $u$, pooling the two records gives probability $1/2$ at every $u$. Record a tag $b=\pm1$ before launch by flipping the true sign with independent symmetric probability $e$. Conditional on the true sign this tag error is independent of the output port, route and phase setting. Then $\mathbb E[\sigma\mid b]=(1-2e)b$. The sorted fringe is $p_+(u\mid b)=[1-(1-2e)b\sin u]/2$ with visibility $|1-2e|$. At $u=\pi/2$ the interferometer sends the two preparations to opposite ports, and a perfect tag records their respective starting signs. A fully dephased two-route mixture within each preparation gives $1/2$ at every setting in both tag classes. The tag records the polarity of the common starting point and can be read without identifying the one-turn or two-turn arm.
-
-<a id="spectral-four-tick-single-shot-prime-tag"></a>
-
-**Can one random detection per zero ordinate retain the prime-power limit of a four-tick interferometer?** `MODEL` Use the [starting-polarity tag of the four-tick reunion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-reunion-sign-tag-visibility). Make one independent preparation for each positive zero ordinate $\gamma$, counting analytic multiplicity. Choose the true starting sign $\sigma=\pm1$ with equal probability and record a possibly erroneous tag $b$. It flips symmetrically with fixed probability $e$ and is independent of the output port conditional on $\sigma$. For a fixed integer $m\ge2$, set the scan phase to $u_\gamma=\pi/2+2\gamma\log m$. Assign $Y=-1$ at the $+$ port and $Y=1$ at the other port. Each shot records the single sign $bY$.
-
-`ARGUED` From $p_+(u\mid\sigma)=(1-\sigma\sin u)/2$ and $\mathbb E[b\mid\sigma]=(1-2e)\sigma$ we obtain $\mathbb E[bY]=(1-2e)\cos(2\gamma\log m)$. For integer heights $X$ write $L_X=X^{-1}\sum_{0<\gamma\le X}b_\gamma Y_\gamma$. The [book's frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the [explicit formula of Appendix C.1](appendix-c.md) at $x=m^2$ give
-
-$$
-\lim_{X\to\infty}\mathbb E L_X=-(1-2e)\frac{\Lambda(m)}{2\pi m}.
-$$
-
-If $N(X)$ is the number of rows, independence and the range $\{-1,1\}$ give the Hoeffding bound
-
-$$
-\mathbb P\{|L_X-\mathbb E L_X|\ge\delta\}
-\le 2\exp\!\left(-\frac{\delta^2 X^2}{2N(X)}\right).
-$$
-
-For sufficiently large $X$ there are $N(X)>0$ rows, with $N(X)=O(X\log X)$. For any fixed $\delta>0$ the bound is summable over positive integer heights. Taking $\delta=1/j$ and applying the Borel–Cantelli lemma gives almost-sure convergence of the actual one-shot statistic $L_X$ to the same limit. At $e=1/2$ the limit vanishes for every $m$. The zeros set the reference phase, the four native ticks supply the tag-oriented quarter-turn, and the probabilistic conclusion uses independent preparations across rows.

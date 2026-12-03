@@ -1513,6 +1513,19 @@
       "line": 308,
       "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.bestAnchoredAmplification_tendsto",
+      "kind": "theorem",
+      "statement_id": "sha256:dcbcb39ab0d44c135067e5ab34f0e2a7211aa0a392696468ae4c87f8e688b294",
+      "line": 534,
+      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredOptimalSampling.optimal_inverse_amplification",
@@ -1520,6 +1533,19 @@
       "statement_id": "sha256:dcbcb39ab0d44c135067e5ab34f0e2a7211aa0a392696468ae4c87f8e688b294",
       "line": 502,
       "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingStability.eventually_lower_of_bounded_polynomial",
+      "kind": "theorem",
+      "statement_id": "sha256:a8adcde881f4333a49563f6f151bef2f0f7fd482f5e0c5cd4905c1c440156e89",
+      "line": 668,
+      "signature": "theorem eventually_lower_of_bounded_polynomial (n : ℕ) (P : ℝ[X]) (hdeg : P.natDegree ≤ n+2) (hlinear : P.coeff 1 = 0) (hbounded : ∀ x ∈ Icc (0:ℝ) 1, |P.eval x| ≤ 1) (ε : ℝ) (hε : 0 < ε) : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), ∀ z : Fin (n+1) → ℝ, (∀ j, z j ∈ Ioc (0:ℝ) 1) → Function.Injective z → ((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * |P.coeff (n+2)| - ε ≤ t ^ (n+2) * ‖(samplingMatrix z t)⁻¹‖",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15067,32 +15093,6 @@
         "propext"
       ]
     },
-    "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors": {
-      "module": "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal",
-      "name": "D5.S3.Geometry.UnitQuaternions.PellSharpDiagonal.unbounded_pell_rotors",
-      "kind": "theorem",
-      "statement_id": "sha256:9b845f2cb2158ee911cbd228fdd59f1f8663967ae5d88171581d2a289e12349e",
-      "line": 74,
-      "signature": "theorem unbounded_pell_rotors (bound : ℕ) : ∃ H x y z : ℤ, (bound:ℤ) < H ∧ 2*(x+y+z)^2-3*H^2 = -1 ∧ Quaternion.normSq (pureRotor H x y z) = 1 ∧ (H:ℚ)^2 * diagonalReading (pureRotor H x y z) = -1 ∧ Clears H (pureRotor H x y z) ∧ ∀ k : ℤ, Clears k (pureRotor H x y z) → H ∣ k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings": {
-      "module": "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat",
-      "name": "D5.S3.Geometry.UnitQuaternions.PrimeRotorTwoBeat.two_beat_sign_readings",
-      "kind": "theorem",
-      "statement_id": "sha256:44dbd6641b4a1765b298e4dca40ac3e5693a8d2bd0c2ab766b959c3b963f6d12",
-      "line": 81,
-      "signature": "theorem two_beat_sign_readings (setting : Setting) (lift : Bool) : observe setting lift = (2, -48/25 * sign setting.forward, -3/5 * sign lift)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
     "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame.quartic_frame_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/QuaternionQuarticFrame",
       "name": "D5.S3.Geometry.UnitQuaternions.QuaternionQuarticFrame.quartic_frame_law",
@@ -16082,19 +16082,6 @@
       "statement_id": "sha256:4d86c1b7ff7c99800f162ac7319bab51d82b516154ca2d39a9a6d4444ebf6a3e",
       "line": 36,
       "signature": "theorem finite_stage_expansion (S E : ℕ → ClosedSubmodule ℝ H) (hstep : ∀ k, (S (k + 1)).toSubmodule = (S k).toSubmodule ⊔ (E (k + 1)).toSubmodule) (hshell : ∀ k, (E (k + 1)).toSubmodule ≤ (S k).toSubmoduleᗮ) (n : ℕ) : (S n).toSubmodule = (S 0).toSubmodule ⊔ finiteShellSpan E n ∧ (⊤ : Submodule ℝ H) = (S 0).toSubmodule ⊔ finiteShellSpan E n ⊔ (S n).toSubmoduleᗮ ∧ (S n).toSubmoduleᗮ = (E (n + 1)).toSubmodule ⊔ (S (n + 1)).toSubmoduleᗮ"
-    },
-    "D5/S3/Observer/Tomography/OctantClockKernel.octant_clock_kernel_and_two_axis_recovery": {
-      "module": "D5/S3/Observer/Tomography/OctantClockKernel",
-      "name": "D5.S3.Observer.Tomography.OctantClockKernel.octant_clock_kernel_and_two_axis_recovery",
-      "kind": "theorem",
-      "statement_id": "sha256:e88ee83798171ca0cafca863ab8f111ec4523f36dc7734328d31cb29eca35cba",
-      "line": 47,
-      "signature": "theorem octant_clock_kernel_and_two_axis_recovery (c : Coefficients) (s : ℝ) (hs : s ≠ 0) : (octantDark c s ↔ traceFreeDiagonal c) ∧ (octantDark c s ∧ rate c s 0 0 = 0 ∧ rate c 0 s 0 = 0 ↔ traceFreeDiagonal c ∧ c.xx = 0 ∧ c.yy = 0 ∧ c.zz = 0)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
     },
     "D5/S3/Observer/WindowRegister.clockMatrix": {
       "module": "D5/S3/Observer/WindowRegister",
