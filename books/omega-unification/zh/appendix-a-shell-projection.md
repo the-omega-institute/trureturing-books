@@ -52,6 +52,22 @@ $$
 
 记 $d_\phi(x,y)=\min_{|\alpha|=1}\|x-\alpha y\|_2$。同范数 $r>0$ 的外积差满足 $\|xx^*-yy^*\|_{\mathrm F}^2=(r^2+|x^*y|)d_\phi(x,y)^2$。对齐投影向量的相位再拆外积，有 $\|P_j(xx^*-yy^*)P_j\|_{\mathrm F}\le 2r\,d_\phi(P_jx,P_jy)$。截断逆把振幅欧氏误差放大至多 $1/\beta$，逆控制为等距，故加权联合原读数距离至少为 $\beta\sqrt{\lambda/2}\,d_\phi(x,y)/2$。正交三轴下，若两组拟合各距同一记录至多 $\varepsilon$，其相位类距离至多 $4\sqrt2\varepsilon/\beta$。正交三轴的正下界也证明已知范数时三次足够。任意非负配权下，正向读数的 Lipschitz 常数至多为 $\sqrt m\|B\|$。这一误差保证要求标定各荷的二维酉控制与同次读数的跨荷相位。
 
+### 单位制备时的极点偏差 {#ou-shell-unit-pole-offset}
+
+**手工推导。** 固定第七章双盒中的一个普通站秩十四盲点。保持钟角、亏额和相干相位参考已知，取单位极点增益，并令健康与故障制备的范数都为一。健康与故障解释的普通站欧氏误差各至多为 $\varepsilon$。极点故障叠加复振幅 $f$，极点读数没有额外误差。令 $d$ 为健康输入减去故障输入。两份记录可以相同，当且仅当 $pd=f$、$\|Bd\|\le 2\varepsilon$、$\|d\|\le2$。前一个范数约束可由相反的半差误差达到。对后一个约束，在 $\pm d/2$ 上加入相同的实正交中点，使两个输入均为单位向量。因为约束集紧、凸且可共同转相，可隐藏的 $f$ 恰填满半径为 $r(\varepsilon)=\max\{|pd|:\|d\|\le2,\ \|Bd\|\le2\varepsilon\}$ 的闭圆盘。
+
+令 $v$ 为单位盲向量，$g=|pv|>0$。零噪声半径为 $2g$。当 $\varepsilon\ge\varepsilon_{\mathrm{sat}}=\|Bp^*\|/\|p\|$ 时，半径饱和于 $2\|p\|$。这是达到无约束极点上界的最小预算，因为达到上界的半差必须沿 $p^*$。中间预算可由一个实参数精确求出。设 $H=B^*B$、$w_\lambda=(I+\lambda H)^{-1}p^*$。对半差 $u=d/2$，在内积矩阵 $I+\lambda H$ 下应用柯西–施瓦茨不等式，得
+
+$$
+|pu|^2\le (1+\lambda\varepsilon^2)\,p w_\lambda,\qquad \lambda\ge0 .
+$$
+
+当 $0<\varepsilon<\varepsilon_{\mathrm{sat}}$ 时，选取满足 $\|Bw_\lambda\|^2/\|w_\lambda\|^2=\varepsilon^2$ 的唯一 $\lambda>0$。这个商是 $H$ 的本征值 $h$ 的加权平均，各项权重与 $\|\Pi_h p^*\|^2/(1+\lambda h)^2$ 成正比，$\Pi_h$ 是相应的谱投影。随 $\lambda$ 增大，正本征值相对于零本征值的权重下降，且任意一对权重中较大本征值的相对权重也下降。因此平均严格从 $\varepsilon_{\mathrm{sat}}^2$ 降至零。取 $u=w_\lambda/\|w_\lambda\|$ 使上式取等，得到 $r(\varepsilon)=2\sqrt{(1+\lambda\varepsilon^2)p w_\lambda}$。
+
+普通站可见分量的欧氏逆范数是 $1/\beta$，$\beta$ 为 $B$ 的最小正奇异值。到极点可见分量的放大系数是 $\Delta=\|pB^+\|$。调盲向量相位使 $pv=g$，把 $d$ 写成 $u_\perp+cv$。当 $\Delta>0$ 时，取 $u_\perp=2\varepsilon B^+(pB^+)^*/\Delta$，于是 $pu_\perp=2\varepsilon\Delta$ 且 $\|u_\perp\|\le2\varepsilon/\beta$。在 $0\le\varepsilon\le\beta$ 时，取 $c=\sqrt{4-\|u_\perp\|^2}$ 给出下界 $2g\sqrt{1-(\varepsilon/\beta)^2}+2\varepsilon\Delta$。两部分分别取上界则得 $r(\varepsilon)\le2g+2\varepsilon\Delta$。因此初始斜率是 $2\Delta$。若 $\Delta=0$，可直接取 $d=2v$，所有预算下的半径均为 $2g$。
+
+例如取 $B=\operatorname{diag}(1,2,0)$、$p=(4,15,-6i)$。$\varepsilon^2=40/49$ 时取 $\lambda=1$，得到 $w_1=(2,3,6i)$，其范数为 $7$。反号单位制备 $\pm w_1/7$ 与相反的普通站误差给出相同的全零普通读数。故障加上 $178/7$ 后，两份极点读数也相同，都为 $89/7$。上式排除任何更大的隐藏偏差。首个饱和预算的平方为 $916/277$。
+
 ## 交换哪两步壳边可以测出时钟角？ {#ou-shell-two-edge-clock-swaps}
 
 比较从同一个 $i$ 到同一个 $k$ 的两条路径。第一条依次走平方弦长为 $a<b$ 的两条边，第二条交换这两个长度的次序。只要每步用时仅依赖边长并且可加，它们就同时到达 $k$。单位电荷的 Wilson 比含有时钟因子 $e^{i(r\theta_1+s\theta_2)}$，其中 $(r,s)$ 是两路沿 $724$、$804$ 边的有向计数之差。[壳图相位与路径比较](ch07-chiral-three-generations.md)
