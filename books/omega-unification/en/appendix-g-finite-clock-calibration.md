@@ -43,6 +43,7 @@ Substituting $x=tL$ and expanding $\arccos(e^{-x})$ gives the leading objective 
 
 ## Clock gaps, single gain and reconstruction thresholds on orthogonal detours
 
+<a id="mirror-arc-orthogonal-octant-clock-matching"></a>
 <a id="schedule-orthogonal-octant-clock-matching"></a>
 
 **When can one orthogonal great-circle step and a detour of two orthogonal steps on $S^3$ finish with matching clocks?** `MODEL` Take the ultrastatic metric $ds^2=-dt^2+R^2d\Omega_3^2$ with unit light speed. In unit rotor coordinates put $p=1$, $q=i$ and $m=j$. Compare $p\to q$ with $p\to m\to q$ along minor great-circle arcs. Each leg joins orthogonal endpoints and has length $L=\pi R/2$. The two detour tangents at $m$ are also perpendicular. The common endpoints here are orthogonal to one another. The clocks leave the same event and arrive at $q$ at coordinate time $T$. Allow waiting and ideal speed changes, with forward travel along the guides and speed cap $0<w\le1$.
@@ -54,6 +55,67 @@ $$
 The greatest possible direct-route loss must cover the least detour loss. With lightlike segments allowed and $w=1$, the threshold is $T\ge5L/2$. At equality the direct route requires a lightlike segment with zero proper time.
 
 For a strictly timelike example take $T=10L/3$ and $w=12/13$. The detour cruises at $3/5$, while the direct route waits $9L/4$ and then travels at $12/13$. Both clocks read $8L/3$. Separately parallel transport a spatial unit vector for the round metric. Starting along $i$, it finishes along $-1$ on the direct leg and along $-j$ after traveling via $j$. These final pointers have Euclidean separation $\sqrt2$. A pointer starting along $k$ stays along $k$ on both paths. Thus a choice of measured direction decides whether the routes are distinguishable even with the same endpoint events and proper time.
+
+<a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
+
+**On the [clock-matched orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching), can one transport agree perfectly while a phase readout distinguishes the azimuth?** `MODEL` Fix a left-invariant frame on $S^3=SU(2)$ and put $\omega=x^{-1}dx$. Transport a matrix pointer by $dU=-\omega U$. A separately calibrated scalar phase probe integrates the real one-form $\alpha_a=\langle a,\omega\rangle$ along a chosen frame direction $a$. Every route from $p=1$ to $q=i$ gives the same first transport $q^{-1}p=-i$, by direct differentiation of $x^{-1}p$.
+
+`ARGUED` On a great circle $x=x_0\exp(un)$ one has $\omega=n\,du$. The direct leg has generator $i$, while the two legs via $m=j\cos\phi+k\sin\phi$ have generators $m$ and $-mi$. Each leg has parameter length $\pi/2$. Going forward along the detour and back along the direct leg gives the vector of component integrals
+
+$$
+V=\oint\omega=\frac{\pi}{2}\bigl[-i+(\cos\phi-\sin\phi)j+(\sin\phi+\cos\phi)k\bigr].
+$$
+
+The $i$ component is always $-\pi/2$. Read the scalar phases $e^{i\lambda V_j}$ and $e^{i\lambda V_k}$ in the $j,k$ directions. For $0<\lambda<\sqrt2$ both can be unwrapped using the principal arguments. The midpoint follows from $\cos\phi=(V_j+V_k)/\pi$ and $\sin\phi=(V_k-V_j)/\pi$.
+
+The full connection satisfies $d\omega+\omega\wedge\omega=0$. For left-invariant vector fields $X,Y$ its scalar component has $d\alpha_a(X,Y)=-\langle a,[X,Y]\rangle$, using the bracket in the chosen frame. Selecting this frame and measuring the scalar connection is an independently specified operation. Its predicted phase and the final matrix transport are separately testable.
+
+<a id="mirror-arc-octant-spin-connection-strength"></a>
+
+**On the same [orthogonal arcs](#mirror-arc-orthogonal-projected-maurer-cartan-phase), how does a closed pointer reading change with the connection it follows?** `MODEL` Put $\omega=x^{-1}dx$ in a fixed left-invariant frame and take spin connection $A_t=t\omega$ for a calibrated real parameter $t$. Its curvature is $t(t-1)\omega\wedge\omega$. In the adjoint representation on tangent vectors, left-invariant fields obey $\nabla_XY=t[X,Y]$. Thus $t=1/2$ gives the Levi–Civita connection of the bi-invariant round metric.
+
+`ARGUED` Compare $1\to i$ with $1\to j\to i$, calibrating the latter by the inverse direct transport. The three forward leg generators are $i,j,k$, each with arc parameter length $\pi/2$. Write $c=\cos(\pi t/2)$ and $s=\sin(\pi t/2)$. The spin loop and its half-trace are
+
+$$
+W_t=(c+si)(c-sk)(c-sj),\qquad \tfrac12\operatorname{tr}W_t=c^3+s^3.
+$$
+
+Rotating the intermediate direction about the $i$ axis conjugates the loop and preserves this trace. On $0\le t\le1$ the values at $t$ and $1-t$ agree. The unique minimum $1/\sqrt2$ occurs at $t=1/2$, giving a $\pi/2$ turn of the vector pointer.
+
+The vector transport returns every pointer direction exactly when $|c^3+s^3|=1$. A pointer along the rotation axis returns for any $t$. Since $|c|^3+|s|^3\le1$ with equality only for $cs=0$, this occurs exactly at integer $t$. The spin loop is $W_t=+1$ for $t\equiv0,1\pmod4$ and $W_t=-1$ for $t\equiv2,3\pmod4$. At $t=4$, for example, the spin loop returns to $+1$ for every rotated octant, yet the curvature is nonzero. The shapes of the loops available to the measurement matter when inferring the geometry.
+
+<a id="mirror-arc-orthogonal-four-native-detour-azimuths"></a>
+
+**When all [two-step orthogonal detours](#mirror-arc-orthogonal-octant-clock-matching) have matched clocks, can endpoint pointers tell how many intermediate directions were available?** `MODEL` Fix $p=1,q=i$ and take $m(\phi)=j\cos\phi+k\sin\phi$ on their common orthogonal circle. Among the twenty-four signed Hurwitz labels this circle contains exactly $\pm j,\pm k$. Compare a uniform choice of these four midpoints with a uniform choice on the circle. Choose the midpoint once per run and transport several spin pointers along that same detour, each initially polarized along $i$. Calibrate the endpoint by the inverse direct transport. The resulting Bloch vector is $-m(\phi)$, an equatorial pure state of azimuth $\phi+\pi$ in a basis with polar axis $i$.
+
+`ARGUED` For $h$ such pointers the density matrix element indexed by bit strings $a,b$ contains a phase $e^{i(|a|-|b|)(\phi+\pi)}$, where $|a|$ counts the ones. Both preparations have vanishing Fourier harmonics of orders one through three. Every joint endpoint measurement therefore has identical outcome laws for $h\le3$. For $h=4$ the difference of the averaged states is
+
+$$
+\rho_{\rm native}-\rho_{\rm circle}
+=\frac{|0000\rangle\langle1111|+|1111\rangle\langle0000|}{16}.
+$$
+
+Their trace distance is $1/16$. The optimal success probability for a single equal-prior decision is $17/32$, attained by resolving the symmetric and antisymmetric superpositions of these two strings. If the directions are redrawn independently for the pointers, both preparations yield tensor powers of the same one-pointer average at any copy count. The four-pointer threshold refers to the shared direction and fixed initial polarization specified here.
+
+<a id="mirror-arc-orthogonal-two-entangled-detour-probes"></a>
+
+**How strongly can a joint spin preparation distinguish the four native detours from the continuous circle, given the same intermediate direction on both probes?** `MODEL` Keep the inverse direct transport for calibration as in the [fixed-polarization experiment](#mirror-arc-orthogonal-four-native-detour-azimuths). Relative transport makes a quarter turn of the Bloch sphere about an equatorial axis. Its azimuth $\theta$ differs by a fixed quarter turn from that of the midpoint. Choose the basis so $e^{4i\theta}=1$ at the four native axes. A spin lift is
+
+$$
+U_\theta=\frac{I-i(e^{-i\theta}|0\rangle\langle1|+e^{i\theta}|1\rangle\langle0|)}{\sqrt2}.
+$$
+
+Both probes undergo this transport in parallel with the same unknown midpoint. An external reference is allowed. An overall sign on the lift leaves each unitary conjugation unchanged.
+
+`ARGUED` A single use on any input has conjugation harmonics of order at most two, so the two averages agree. With two uses only the positive and negative fourth harmonics contribute to their difference. Write $A=|00\rangle\langle11|$. Native minus circular averaging gives the channel difference $\Delta(X)=(AXA+A^\dagger X A^\dagger)/4$, with identities on the reference if present. In input blocks labeled by the two spins, the trace norm of the output difference is $\|X_{11,00}\|_1/2$. Input positivity bounds $\|X_{11,00}\|_1\le\sqrt{p_{11}p_{00}}\le1/2$, where $p_{aa}=\operatorname{tr}X_{aa,aa}$. Thus the greatest trace distance is $1/8$, giving optimal equal-prior success $9/16$. The probe input $(|00\rangle+|11\rangle)/\sqrt2$ attains it. This threshold concerns two parallel transports with a freely chosen input and a joint endpoint measurement.
+
+<a id="mirror-arc-orthogonal-repeated-turn-query-limit"></a>
+
+**With controls between repeated transports of one pointer, how soon can discrete detour azimuths be distinguished?** `MODEL` Use the [spin operator of the orthogonal detours](#mirror-arc-orthogonal-two-entangled-detour-probes) with the same $\theta$ throughout a run. Compare a reference-aligned uniform grid of $2r$ azimuths with a uniform circle, for $r\ge1$. The four native directions have $r=2$. Each use applies the ordinary forward transport. Ancillas, intermediate measurements and controls conditioned on recorded outcomes are allowed, with no independent access to the unknown angle.
+
+`ARGUED` Preserve intermediate measurements coherently in auxiliary registers until the end. After $k$ uses the amplitude has Fourier degree at most $k$ in the azimuth, and the output density matrix has degree at most $2k$. For $k<r$ the two averages agree on every accessible harmonic. At $k=r$ only orders $\pm2r$ distinguish the laws. They pair the two extreme amplitude histories that select the raising term at every use or the lowering term at every use. Factor their common amplitude $(-i)^r2^{-r/2}$ out of the resulting vectors and call the remaining vectors $u_+,u_-$. Their squared norms are bounded by the opposite initial polarization probabilities at the first use, since later operations are contractions. The difference of the averaged outputs is $2^{-r}(|u_+\rangle\langle u_-|+|u_-\rangle\langle u_+|)$, giving trace distance at most $2^{-r-1}$.
+
+Start with $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ and flip the bit between successive uses. The extreme histories each have norm $1/\sqrt2$ after factoring and end in orthogonal states. This attains the bound, giving optimal equal-prior success $1/2+2^{-r-2}$. With the four Hurwitz midpoints, two transports and one intervening flip attain $9/16$, matching the parallel two-pointer experiment.
 
 <a id="schedule-arc-relative-detour-finite-order-trigram"></a>
 
@@ -276,3 +338,173 @@ J_g^a(n_g)_a\,d\Sigma_g=J_{\bar g}^a(n_{\bar g})_a\,d\Sigma_{\bar g}.
 $$
 
 Take a spacelike Cauchy slice after the source support and before the detector window. Let $\phi$ be the retarded source field and $\psi$ the advanced field of the adjoint detector source $h$. After the slice, $P_g\phi=0$ and $P_g\psi=h$. Integrate $\nabla_aJ^a=\phi P_g\psi-\psi P_g\phi$ over this future region. The advanced field vanishes after the detector window. With the future unit conormal the result is $\int_\Sigma J^a(n_g)_a\,d\Sigma_g=\int\phi h\,d{\rm vol}_g$, the full detector response. One can apply the identity first to smooth packets and then take the time-smeared fixed-site limit in the kernel convention. At a slice point $z$ the forward field in that convention acquires $V(a)^{-1/2}V(z)^{-1/2}$ and the backward field acquires $V(b)^{-1/2}V(z)^{-1/2}$ relative to the reference. The pointwise current identity therefore leaves the same external factor $(V(a)V(b))^{-1/2}$ on any common window. The window reading equals the full response exactly when the complement contributes zero net flux. The wave dynamics, source and measure specify the comparison between an end-to-end reading and one cut at an intermediate slice.
+
+<a id="mirror-arc-octant-thue-morse-landau-clock-drift"></a>
+
+**How well can a six-bit observation address distinguish a Landau prime signal from drift in the detector?** `MODEL / ARGUED` For the [paired-zero port](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-paired-zero-throat-phase-port), fix the arm phase $Z$ and base $X>1$. The ideal centered signal is $a_\gamma=(\operatorname{Re}Z/2)\cos(\gamma\log X)$. Repeat the preparation at the same ordinate $\gamma$. For $0\le j<2^r$ let $s_j=(-1)^{s_2(j)}$, using the binary digit sum of the address. Apply this sign with calibrated reference settings of zero or $\pi$. Write the $j$th expected detector reading as $q_{\gamma,j}=b_\gamma(jh)+s_j a_\gamma$ with time $h>0$ between readings. The additive background may vary with the zero and is independent of the reference sign within each frame. A six-bit address specifies the external readout order at $r=6$.
+
+Multiply each reading by $s_j$ and average the frame. The signal survives with unit coefficient. The background contribution is $2^{-r}\prod_{k=0}^{r-1}(I-T_{2^kh})b_\gamma(0)$ where $T_d b(u)=b(u+d)$. Each difference lowers polynomial degree by one, so every background of degree below $r$ cancels. If $|\partial_u^r b_\gamma|\le M_r$ throughout the frame, iterated integration of the differences gives the sharp bound
+
+$$
+|\widehat a_\gamma-a_\gamma|\le M_r h^r\,2^{r(r-1)/2-r}.
+$$
+
+The additive background $M_r u^r/r!$ attains equality in this model. Sixty-four readings cancel all polynomial drifts up to degree five, leaving a residual of at most $512M_6h^6$. The corresponding four-reading bound is $M_2h^2/2$. These statements concern expectation values. Photon counting noise adds a separate error.
+
+Let $N(Y)$ count positive ordinates through height $Y$ with multiplicity. Summing the recovered signals and dividing by height multiplies the per-frame instrumental bound by $N(Y)/Y$. Since $N(Y)/Y\sim(\log Y)/(2\pi)$, for fixed $r$ and a uniform derivative bound the condition $M_r h^r\log Y\to0$ preserves the fixed-base Landau limit. The same-sign extremizing polynomial at every frame makes this a worst-case necessary condition for vanishing bias in the stated error class. The address labels specify the phase switching schedule. Implementation with a given rotor inventory requires a gate-to-instrument interface.
+
+At a fixed height $Y$ the calibration can be tested directly. Calibrate $Z$ and the bound $M_6$ independently, and evaluate $S_Y=(\operatorname{Re}Z/2Y)\sum_{0<\gamma\le Y}\cos(\gamma\log X)$ from enclosed ordinates. Compare the signal-run measurement with the interval for its own $S_Y$. Extend both ends of that interval by $512M_6h^6N(Y)/Y$. A confidence interval from independent repeated preparations disjoint from the extended interval challenges the calibrated additive-drift model at the stated coverage. Include uncertainty from estimating $Z$ or $M_6$ in the joint coverage. The asymptotic Landau limit has a separate finite-height truncation error. A setting-synchronous offset $c s_j$ survives demodulation as $c$ and cannot be separated from the desired signal using that frame alone. In a separate blank, independently null the ideal paired-port contrast, for example by setting $\operatorname{Re}Z=0$. Preserve the same physical $0/\pi$ phase switches, digit-sum sequence, cadence, detector readout and demodulation as in the signal experiment. Compare a confidence interval for the repeated blank measurements with a zero-centered reference range including the blank-specific drift and calibration allowances. Disjoint intervals challenge the blank model at the reported coverage. If the allowances are estimated, use joint coverage for the measurements and the allowances. Inferring a switch-induced offset in the signal run from the blank also requires independent evidence that the instrumental coupling transfers between the runs.
+
+<a id="mirror-arc-octant-all-prior-likelihood-register"></a>
+
+**How many bits of one observation at the first hundred thousand zeros must be retained if the route prior is specified only after the record is sealed?** `MODEL / ARGUED` Use the same physical observation as in the [one-shot equal-prior test](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-sign-memory-route-test) and change the decision task. Put $z=(2D-1)\cos(\gamma\log 2)$. The single-observation likelihood ratio is $L(z)=(1+2u_2z)/(1+2u_1z)$, where $u_2>u_1$ and $|u_m|\le1/4$. Its derivative is $2(u_2-u_1)/(1+2u_1z)^2>0$. For any positive prior weights $\pi_1,\pi_2$ and zero-one loss, the full-record decision compares $L(z)$ with $\pi_1/\pi_2$.
+
+If two distinct $z$ values give the same stored symbol, choose prior odds strictly between their likelihood ratios. Both outcomes have positive probability under both routes and their optimal full-data decisions are opposite, so merging them incurs strictly positive Bayes loss. Even a randomized encoder must have disjoint output supports for the two values, since a shared output gives the same contradiction. Conversely the rank of $z$ suffices for every subsequent prior threshold. The minimum alphabet size is exactly the number of distinct $z$ values. Only the sealed record is accessible afterwards. A prior specified at acquisition permits storing just its decision.
+
+`CERT / NUM` Give every entry in Odlyzko's table radius $3\cdot10^{-9}$ and compute $|\cos(\gamma_j\log2)|$ in 128-bit Arb arithmetic. Every resulting interval is strictly positive. Sort by lower endpoint and sweep, comparing each new lower endpoint with all upper endpoints still active. This gives $30$ overlapping pairs involving $60$ indices. For just those $60$ one-based indices, refine each ordinate with FLINT's `acb.zeta_zero(j).imag`, check that its enclosure intersects the original ordinate interval, recompute the absolute cosines, and repeat the sweep. All $100000$ absolute-value intervals are then pairwise disjoint. Either click outcome is possible, giving $200000$ signed likelihood levels and the sharp fixed-length storage requirement $\lceil\log_2 200000\rceil=18$ bits. Lossless decision storage here means attaining the full observation's optimal success for every prior specified after acquisition. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) · [FLINT indexed zeros](https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html#acb_dirichlet_zeta_zero)
+
+<a id="mirror-arc-octant-gray-three-tap-phase-readout"></a>
+
+**How many address bits must a phase switch read to cancel fifth-degree drift while only one address bit changes per visit?** `MODEL / ARGUED` At times $j=0,\ldots,63$ visit the reflected Gray code $g(j)=j\mathbin{\mathrm{xor}}\lfloor j/2\rfloor$. Consecutive addresses differ in one bit, and the final address $100000_2$ is one bit from the start. Number bits from zero at the least significant end. A parity mask $w$ on the address wires applies sign $(-1)^{w\cdot g(j)}$ with dot product modulo two. Its mask on the binary digits of the time index is $v_i=w_i\mathbin{\mathrm{xor}}w_{i-1}$ with $w_{-1}=0$. The demodulation coefficients have generating polynomial
+
+$$
+\sum_{j=0}^{63}(-1)^{w\cdot g(j)}z^j=\prod_{i=0}^{5}(1+(-1)^{v_i}z^{2^i}).
+$$
+
+The order of its zero at $z=1$ is exactly the number $k$ of ones in $v$. Since $(z\partial_z)^n z^j=j^n z^j$, precisely the time moments of orders zero through $k-1$ vanish before the first nonzero moment. Inverting the relation bit by bit, the unique parity mask producing $k=6$ is $w=010101_2=21$. Taking the parity of Gray bits $0,2,4$ reproduces the [sixth-order cancellation from the digit sum of the time index](#mirror-arc-octant-thue-morse-landau-clock-drift). Taking all six Gray bits gives $v=000001_2$ and merely alternates signs at consecutive ticks.
+
+Three address bits are also minimal among all memoryless Boolean readouts. If only two wires are read, canceling the constant background requires two positive and two negative entries in the four-row truth table since the Gray code visits every address. The six such sign tables are exactly the nonempty subset parities and their negatives. Their masks $w$ have at most two ones, so $v$ has at most four. None gives a sixth-order zero. This minimum assumes equally spaced visits, equal-weight demodulation and a switch determined by the currently tapped Gray bits. An instrument with its own clock memory has a different input cost.
+
+<a id="mirror-arc-four-segment-orthogonal-tangent-report"></a>
+
+**Can a single pointer at the common endpoint distinguish one orthogonal turn from two?** `MODEL / ARGUED` Give $S^3$ its unit round metric. Two sequences of native bilateral gates traverse four shortest great-circle arcs at the same constant speed. Divide all table entries by six. Adjacent integer vertices have dot product $24$, giving length $\arccos(2/3)$ and the same travel time on each leg. The three second-neighbor dot products are $(0,24,16)$ and $(16,16,24)$. An orthogonal tangent turn requires second-neighbor dot product $16$, giving one and two right angles respectively. [Native gates, seed and enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+| Tick | One orthogonal turn $A$ | Two orthogonal turns $B$ |
+| --- | --- | --- |
+| $0$ | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| $1$ | $(-4,0,4,-2)$ | $(-4,0,4,-2)$ |
+| $2$ | $(-4,-4,2,0)$ | $(-4,2,0,-4)$ |
+| $3$ | $(-4,-2,0,-4)$ | $(0,4,2,-4)$ |
+| $4$ | $(-2,0,4,-4)$ | $(-2,0,4,-4)$ |
+
+Initialize the same unit tangent $e_4=(0,0,0,1)$ and use Levi–Civita parallel transport for the round metric. A step from integer vertex $X$ to $Y$ updates the tangent by
+
+$$
+v'=v-\frac{\langle v,Y\rangle}{36+\langle X,Y\rangle}(X+Y).
+$$
+
+Within the great-circle plane this takes the departure tangent to the arrival tangent. The component perpendicular to that plane is constant along the arc. Both components have zero covariant derivative. Substitution gives terminal vectors $v_A=(-144,-47,76,148)/225$ and $v_B=(-394,168,257,454)/675$. The second coordinate of the common endpoint vanishes, so $e_2$ is a shared unit tangent probe in the same frame. A single terminal reading gives $-47/225$ or $56/225$. Their midpoint is $1/50$. A closed absolute error bound strictly below $103/450$ guarantees separation, and at equality the two report intervals touch. The endpoints and clock lengths agree on these routes. A carried direction with a specified transport law makes part of the intervening path observable at reunion. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388424664)
+
+<a id="mirror-arc-octant-six-bit-all-prior-risk-bound"></a>
+
+**If only a six-bit gate address is stored, how much route discrimination can be lost when the prior is chosen afterwards?** `MODEL / ARGUED` Use the [single observation with all likelihood thresholds available](#mirror-arc-octant-all-prior-likelihood-register). Put the uniform reference distribution $Q$ on the $200000$ signed observations $z$. Route $m$ then has density $1+2u_mz$ with respect to $Q$. When the prior is supplied, the difference between the weighted densities is $w(z)=\pi_2-\pi_1+bz$, where $b=2(\pi_2u_2-\pi_1u_1)$ and $|b|\le1/2$. Encode $z$ by a contiguous interval. The loss in optimal success from storing its interval index is
+
+$$
+\tfrac12\sum_I Q(I)\big(\mathbb E_I|w|-|\mathbb E_I w|\big).
+$$
+
+Omit empty intervals. The affine function $w$ takes strictly opposite signs within at most one interval. If its width is $d$ and its conditional mean observation is $\mu=\mathbb E_I z$, the triangle inequality bounds the expression in parentheses by $|b|\mathbb E_I|z-\mu|$. Interval support gives $\operatorname{Var}_I(z)\le d^2/4$, hence $\mathbb E_I|z-\mu|\le d/2$. The total loss is therefore at most $|b|Q(I)d/4$ for that interval.
+
+Take $K=32$. Divide $[-1,1]$ into $K$ equal intervals. Also group the $200000$ sorted readings into consecutive blocks of $6250$ and choose one boundary between each pair of blocks. The union of these two sets of cuts produces at most $2K-1=63$ bins, each of width at most $2/K$ and reference mass at most $1/K$. Store just its index in six bits, then apply the chosen prior to the aggregate probability of the bin under each route. The loss relative to a full record is at most $1/(4K^2)=1/4096$ for every prior, about $0.02442$ percentage points. This is a guaranteed bound. The bin formula gives the actual loss. The same physical observation thus has different storage requirements for a fixed equal prior, for exact decisions at every prior, and for decisions at this specified tolerance.
+
+<a id="mirror-arc-octant-randomized-polarity-prime-clock"></a>
+
+**Can the height-normalized readout reject residual drift while the time between pulses stays fixed?** `MODEL / ARGUED` Extend the [digit-sum phase schedule](#mirror-arc-octant-thue-morse-landau-clock-drift). Index the positive ordinates up to $Y$ by occurrence $\gamma_i$, $1\le i\le N(Y)$, counting multiplicity. Two occurrences at the same ordinate receive separate frames. Draw a sign $\epsilon_i$ for frame $i$, send $\epsilon_i s_j$ and demodulate with the same signs. Put $e_i=2^{-r}\sum_j s_j b_i(jh)$ with $|e_i|\le B$. The conditional mean port reading after demodulation is $a_i+\epsilon_i e_i$. For fixed baselines use independent identically distributed fair signs. For baselines that depend on past records, include both the past records and the current residual $e_i$ in the pre-draw information $\mathcal F_{i-1}$ and require $\Pr(\epsilon_i=1\mid\mathcal F_{i-1})=\Pr(\epsilon_i=-1\mid\mathcal F_{i-1})=1/2$.
+
+For every real $\lambda$, each frame satisfies $\mathbb E[\exp(\lambda\epsilon_i e_i)\mid\mathcal F_{i-1}]=\cosh(\lambda e_i)\le\exp(\lambda^2B^2/2)$. Iterating conditional expectations bounds the moment generating function of the sum by $\exp(N(Y)\lambda^2B^2/2)$. Applying the exponential bound on both tails and optimizing $\lambda$ gives, for $0<\delta<1$, with probability at least $1-\delta$,
+
+$$
+\left|\frac1Y\sum_{i=1}^{N(Y)}\epsilon_i e_i\right|
+\le\frac{B}{Y}\sqrt{2N(Y)\log(2/\delta)}.
+$$
+
+Each frame contributes zero conditional mean and cross-frame second moments vanish. The root-mean-square error is at most $B\sqrt{N(Y)}/Y$, tending to zero for fixed $B$. The deterministic 64-pulse schedule can first reduce smooth drift to $B=512M_6h^6$. At $Y=\gamma_{100000}\approx74920.827498994$ the sum includes the first $100000$ positive ordinates. At confidence at least $95\%$ the bound is approximately $0.011465B$. This error comes from random reference signs. Finite photon counts introduce a further sampling error. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+A baseline that responds directly to the current sign can take the form $b_i(jh)=\epsilon_i s_j b_*$ on an otherwise blank channel, with $0<|b_*|\le B$. Then $e_i=\epsilon_i b_*$ satisfies the same residual bound, but the demodulated error equals $b_*$ in every frame. Its accumulated height-normalized bias is exactly $b_*N(Y)/Y$. A blank reference channel with matched switching can test for this response. Independent sign draws are a separate instrument resource.
+
+<a id="mirror-arc-octant-finite-photon-prime-sign"></a>
+
+**With finitely many counts at the first hundred thousand positive zeros, how much background and counting noise are compatible with distinguishing one throat traversal from two?** `MODEL / ARGUED` Set $L=2^r$ in the [readout with a fresh random polarity at each zero](#mirror-arc-octant-randomized-polarity-prime-clock). At position $j$ take $K$ conditionally independent Bernoulli readings with probability $1/2+b_{\gamma j}+\epsilon_\gamma s_j a_\gamma$. Assume these are valid probabilities for either sign and that, conditional on the frame settings and past, all $LK$ trials in the frame are independent. Choose the full baseline array before revealing the current fair sign. Its demodulated coefficient $e_\gamma=L^{-1}\sum_j s_j b_{\gamma j}$ satisfies $|e_\gamma|\le B$. Substitute the mean observed click at each setting for its expectation to form $\widehat a_\gamma$. The offset $1/2$ cancels because $\sum_js_j=0$.
+
+Given the current coin and the previous record, the $LK$ signed bounded observations each enter with weight $1/(LK)$. Hoeffding's moment generating function bound gives variance proxy $1/(4LK)$ for the centered counting error. Averaging over the fair coin then adds at most $B^2$ from $\epsilon_\gamma e_\gamma$. Iterating the conditional bounds gives, at confidence at least $1-\delta$ for $0<\delta<1$,
+
+$$
+\left|\frac1Y\sum_{0<\gamma\le Y}(\widehat a_\gamma-a_\gamma)\right|
+\le\frac{\sqrt{2N(Y)\log(2/\delta)}}{Y}\sqrt{B^2+\frac1{4LK}}.
+$$
+
+At Pell address cost $17$, attenuate the coherent contrast of the prime reference $X=2$ by a calibrated factor $1/2$, giving $a_\gamma=\operatorname{Re}Z_m\cos(\gamma\log2)/4$. Allow $|b_{\gamma j}|\le1/8$, so $B=1/8$ suffices. Use the first $100000$ positive ordinates in Odlyzko's table, with input radius $3\cdot10^{-9}$ on each entry and the last ordinate in the denominator. Interval arithmetic encloses the ideal one-pass and two-pass height readings in $[0.019493124,0.019493126]$ and $[-0.019493061,-0.019493059]$, respectively. Taking $L=64$, $K=1$ and assigning failure probability $0.025$ to each of the two measurements gives radii below $0.001747$. Thus both measurements have the indicated opposite signs with probability at least $95\%$ under the stated instrument model, using $6{,}400{,}000$ preparations per route. The intervals use the tabulated zeros. The confidence calculation concerns a hypothetical detector. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+<a id="mirror-arc-four-segment-spin-lift"></a>
+
+**Which sign of the $720^\circ$ double cover is selected around the equal-time route pair?** `MODEL / ARGUED` For the [four-segment routes with one or two orthogonal turns](#mirror-arc-four-segment-orthogonal-tangent-report), identify the round sphere $S^3=SU(2)$ with unit quaternions and choose the left-translated frame at departure. Along a shortest great-circle arc write $g(t)=x\exp(tA)$ and express a tangent as $g(t)V(t)$, where $A,V(t)$ are imaginary quaternions. For the bi-invariant round metric, $\nabla_A B=[A,B]/2$ on left-invariant fields. Thus $V'=-[A,V]/2$ and $V(t)=\exp(-tA/2)V(0)\exp(tA/2)$. Each half-angle factor is lifted continuously from the identity, fixing its sign. [Bi-invariant metric and connection, §8.3](https://math.uchicago.edu/~dannyc/courses/riem_geo_2019/differential_geometry.pdf)
+
+Write the vertices as $x=X/6,y=Y/6$ so that $\operatorname{Re}(\bar xy)=2/3$. In the left-translated frame a single arc acts by the rotor $h=(1+\bar yx)/\sqrt{2(1+2/3)}=(36+\bar YX)/(12\sqrt{30})$, where $36$ is a real quaternion. Later factors multiply on the left. Every numerator has squared norm $4320$, so four successive factors have a rational product. The two routes give
+
+$$
+h_A=(27,-13,-1,-1)/30,\qquad h_B=(29,-7,3,1)/30.
+$$
+
+Traversing $A$ and returning along $B$ gives $h_B^{-1}h_A=(145,-31,-15,-17)/150$, with real part $29/30$. Conjugation on the initial three-dimensional tangent space has rotation cosine $2(29/30)^2-1=391/450$ and trace $616/225$. A tangent rotation alone admits the two opposite lifts. Continuous lifting from the identity on the specified shortest arcs gives the positive real part here. The fixed-axis rotation in Quantum Geometry §30.8.3 closes in $SO(3)$. Here the vertex path closes in $S^3$ and its tangent transport is the nonidentity rotation just computed. Both constructions fix the sign by continuously lifting the path from the identity. Section 30.10.1 treats Berry transport of state rays on the Bloch sphere. Predicting an optical phase from this rotor would require a state, projection, connection and interferometric readout. [Quantum Geometry §30.8.3, pinned edition](https://github.com/the-omega-institute/trureturing-books/blob/4155d111b6f512e21b9d587591df4a063f35df11/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md?plain=1#L387-L396) · [§30.10.1 in the same edition](https://github.com/the-omega-institute/trureturing-books/blob/4155d111b6f512e21b9d587591df4a063f35df11/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L31)
+
+<a id="mirror-arc-octant-worst-prior-bin-calibration"></a>
+
+**At which prior does six-bit storage lose the most route information?** `MODEL / ARGUED` For the [six-bit record partitioned by both width and mass](#mirror-arc-octant-six-bit-all-prior-risk-bound), set $\Delta=u_2-u_1>0$ and $s=u_1+u_2$. When the decision threshold is $t\in[-1,1]$, one has $\pi_2=(1+2u_1t)/(2+2st)$ and the weighted density difference is $\Delta(z-t)/(1+st)$. Let $I$ contain the threshold and let $\mu$ denote its conditional mean under $Q$. For $t\le\mu$, the compression loss is $\Delta Q(I)\mathbb E_I[(t-z)_+]/(1+st)$. For $t\ge\mu$ replace the positive part by $(z-t)_+$. Every nonzero summand increases with $t$ in the first case and decreases in the second because the derivative has sign determined by the positive factor $1+sz$. The worst threshold for a bin is therefore attained at its conditional mean. The exact supremum of the loss over all priors is
+
+$$
+\max_{I:Q(I)>0}\frac{\Delta\,Q(I)}{2(1+s\mu_I)}\,\mathbb E_I|z-\mu_I|.
+$$
+
+Thresholds outside the observed range cost nothing. The formula applies to any fixed partition into contiguous intervals, giving a direct check for a specified encoder.
+
+`CERT / NUM` Use the same $200000$ signed levels with interval ordering certified after indexed-zero refinement. For zero-based rank $i$, group a point by $(\lfloor i/6250\rfloor,\lfloor16(z+1)\rfloor)$, clamping the second index to $0,\ldots,31$ at the endpoints. In 128-bit Arb arithmetic every point has a unique second index. There are $62$ nonempty groups. Compute each mean, sum the absolute deviations and enclose the displayed expression in its bin. Taking the maxima of the lower and upper endpoints separately encloses the worst success loss in $[0.00010600266,0.00010600271]$, approximately $0.01060027$ percentage points. This measures the cost of the specified six-bit encoder relative to full labels on the same detector.
+
+<a id="mirror-arc-five-segment-full-spin-orthogonal-equivalence"></a>
+
+**Can one and two orthogonal turns agree when the observer keeps the clock, endpoint and full parallel transport?** `MODEL / ARGUED` Use the [seed, round metric and 64 native gates of the four-segment experiment](#mirror-arc-four-segment-spin-lift). Keep shortest great-circle arcs of signed adjacent overlap $2/3$, equal speed, and pairwise projectively distinct vertices on each route. Under these constraints five segments are first to give routes with the two different turn counts, a common signed endpoint and identical continuously lifted spin transport. Divide each table entry by six.
+
+| Tick | One orthogonal turn | Two orthogonal turns |
+| --- | --- | --- |
+| $0$ | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| $1$ | $(-4,4,0,2)$ | $(-4,4,0,-2)$ |
+| $2$ | $(-4,0,-2,4)$ | $(0,4,2,-4)$ |
+| $3$ | $(0,2,-4,4)$ | $(-2,0,4,-4)$ |
+| $4$ | $(-2,4,0,4)$ | $(-4,2,0,-4)$ |
+| $5$ | $(-4,4,2,0)$ | $(-4,4,2,0)$ |
+
+The second-neighbor integer dot products are $(0,16,24,0)$ and $(24,16,24,16)$. Each $16$ marks an orthogonal turn. The short-arc lifting formula gives exactly $(16,-1,-3,2)/\sqrt{270}$ for both transport rotors in the same left-translated frame. Every initial tangent therefore has the same transported value at reunion. Appending the same framed continuation also preserves equality of the products. An observer recording the fourth vertex coordinate at the first intermediate tick obtains $+1/3$ on the one-turn route and $-1/3$ on the two-turn route. Retaining that intermediate reading determines whether these routes remain observationally equivalent.
+
+`CERT / NUM` Count geometric vertex sequences, deduplicating gate labels that give the same successor. Start at $H=1$ and update $H\leftarrow(36+\bar YX)H$ on every integer edge $X,Y$. At depth $d$ the common normalization is $4320^{d/2}$. Group by $(Y,H)$ for continuous spin transport or by $(Y,\min(H,-H))$ for tangent transport, taking the lexicographic minimum. At depths one through three the two exact turn counts share no signed endpoint. At depth four the $2600$ routes have $42$ common endpoints and zero common classes after requiring equal tangent transport. At depth five the $17264$ routes have $89$ common endpoints. Requiring equal continuous spin transport leaves $56$ common classes containing $64$ pairs, counting one route of each turn count per pair. These counts come from direct enumeration. The equivalence is specific to this finite gate set, seed, no-revisit condition and choice of connection. [Integer enumeration and five-segment witness](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388519906)
+
+<a id="mirror-arc-octant-minimax-sixty-four-contiguous-gates"></a>
+
+**How small can the worst-prior loss be when the observer can move all 64 gate boundaries?** `MODEL / ARGUED` In the [single-read, two-route experiment](#mirror-arc-octant-worst-prior-bin-calibration), sort the $n=200000$ signed readings of equal reference weight. Before acquisition, assign at most 64 contiguous rank intervals to six-bit addresses. The prior can be specified after acquisition. At a fixed prior, the success probability lost in one interval $I$ equals
+
+$$
+\min\left\{\frac1n\sum_{i\in I}(w_i)_+,\frac1n\sum_{i\in I}(-w_i)_+\right\},
+\qquad w_i=\pi_2(1+2u_2z_i)-\pi_1(1+2u_1z_i).
+$$
+
+Both sums are nondecreasing when the interval grows. The worst-prior cost $C(I)$ therefore respects inclusion. A single prior has only one sign threshold, so the worst loss of a partition is the largest $C(I)$ of its cells. Given a tolerance $\varepsilon$, start at the first uncovered rank and take the longest prefix with $C(I)\le\varepsilon$. Repeat until all ranks are covered. After each step this procedure has reached at least as far as any feasible partition using the same number of intervals. Inductively, any suffix of the competitor's next cell left to cover remains feasible. This gives both an encoder and a test for an insufficient address count.
+
+`CERT / NUM` Use the verified ordering of the zero table and the $N=17$ port calibration. Set $D=2^{40}$ and round interval midpoints for $z_i,u_1,u_2$ to $Z_i/D,U/D,V/D$. Entrywise checks give nondecreasing integer readings, reading errors below $5\cdot10^{-9}$ and coefficient errors below $2\cdot10^{-12}$. For every prior the change in each $w_i$ is below $3\cdot10^{-9}$, using $|u_m|\le1/4$ and $|Z_i/D|\le1$. The positive and negative parts and the minimum preserve the pointwise bound. Weighting by the reference mass gives the same error bound for the loss of a partition and for the minimax value.
+
+To reproduce the address-count test, let $m$ be the number of entries in a cell and $S$ their integer sum. Let $k$ count the entries with $mZ_i\le S$ and $A$ be their integer sum. The worst-prior formula at the cell mean gives the grid cost $(V-U)(kS-mA)/[n(mD^2+(U+V)S)]$. Integer prefix sums evaluate the expression and binary search finds the longest feasible prefix. At tolerance $2861942/10^{11}$ the first 64 cells cover only $199999$ ranks. Increasing the numerator by one covers all $200000$. After including input uncertainty, the optimal worst-case loss on the actual finite table lies between $0.002861642$ and $0.002862243$ percentage points. This interval applies to deterministic six-bit observers that assign contiguous likelihood ranks to each address.
+
+<a id="mirror-arc-six-segment-orthogonal-splice-equivalence"></a>
+
+**How many segments are needed if other paths must join with the same departure and arrival velocities?** `MODEL / ARGUED` Use the [native gates and fixed overlap of the five-segment witness](#mirror-arc-five-segment-full-spin-orthogonal-equivalence). An observer can read the parallel-transported pointer and the route's instantaneous terminal velocity separately. With adjacent overlap $c=2/3$ and common speed, the initial unit tangent $t$ at $x$ determines the next vertex $cx+\sqrt{1-c^2}\,t$. At the endpoint $y$, the arriving unit tangent $u$ similarly determines the preceding vertex $cy-\sqrt{1-c^2}\,u$. To require equal velocities at both boundaries, add the first successor and penultimate vertex to the endpoint and lifted-rotor grouping key.
+
+`CERT / NUM` At depth five, fixing the signed endpoint, lifted rotor and arrival direction leaves 24 common classes. Fixing the departure direction instead also leaves 24. Requiring both gives zero common classes. At depth six, $112592$ geometric routes form $111988$ classes under the first successor, penultimate vertex, endpoint and lifted rotor. Exactly 152 classes admit both one and two orthogonal turns, with one cross-count pair in each. Together with the exclusions through depth four, this makes six segments the first such depth. Divide all entries in the witness below by six. Ticks zero, one, five and six are shared.
+
+| Tick | One orthogonal turn | Two orthogonal turns |
+| --- | --- | --- |
+| $0$ | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| $1$ | $(-4,4,0,-2)$ | $(-4,4,0,-2)$ |
+| $2$ | $(0,4,2,-4)$ | $(-4,2,-4,0)$ |
+| $3$ | $(2,0,4,-4)$ | $(-4,0,-2,-4)$ |
+| $4$ | $(4,2,4,0)$ | $(-2,4,0,-4)$ |
+| $5$ | $(0,4,4,-2)$ | $(0,4,4,-2)$ |
+| $6$ | $(-4,2,4,0)$ | $(-4,2,4,0)$ |
+
+Second-neighbor dot products are $(24,0,16,24,4)$ and $(0,24,16,0,16)$ in integer coordinates, with orthogonality at $16$. Both continuous lifts equal $(44,6,-2,-7)/45$. Prepend and append the same path segments to both routes, subject to the extended routes satisfying the chosen path constraints. The two junction angles agree in each comparison because the boundary velocities agree. The lifted products acquire the same left and right factors. The extended routes therefore still differ by exactly one right turn and have equal clock length and transport. At the second tick, however, the first coordinate reads $0$ or $-2/3$. This interior observable specifies the scope of the equivalence retained by the boundary data.
