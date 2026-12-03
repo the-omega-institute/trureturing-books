@@ -2803,6 +2803,7 @@ def verify_native_prime_brackets(cells, children, gain, target):
     tolerances = [arb("1e-3"), arb("1e-5"), arb("1e-7")]
     depths = [{} for _ in tolerances]
     derivatives = {}
+    orbits = {}
     tapes = []
 
     def delay_error(r):
@@ -2821,6 +2822,7 @@ def verify_native_prime_brackets(cells, children, gain, target):
             edge_max = Fraction(discriminant, mixed**2)
             if edge_max <= target:
                 continue
+            orbits[word, other] = verify_edge_return_form(norm, mixed, discriminant)
             # Uniform derivative upper bound in u=p/(p+q) on this edge, divided by g.
             eligible.append(Fraction(discriminant*norm, min(norm, mixed)**3))
 
@@ -2874,6 +2876,7 @@ def verify_native_prime_brackets(cells, children, gain, target):
                 tape_candidates.append((depth, tuple(address)))
         tapes.append(word + min(tape_candidates)[1])
         derivatives[word] = min(eligible)
+    summarize_edge_returns(orbits)
     verify_native_address_tapes(tapes)
     worst_derivative = max(derivatives.values())
     assert worst_derivative == 1
@@ -2885,6 +2888,66 @@ def verify_native_prime_brackets(cells, children, gain, target):
         words = ["".join(map(str,w)) for w,v in sorted(result.items()) if v == limits[1]]
         print("Native prime edge bracket tolerance", tol.str(3), "additional depths", *limits,
               "three-level frames", (limits[1]+2)//3, "worst cells", *words)
+
+
+def verify_edge_return_form(norm, mixed, discriminant):
+    """Follow the signed integer form for the squared tangent target 7/256."""
+    from math import gcd
+    from flint import fmpz_mat
+
+    lower = -7 * norm**2
+    cross = -14 * norm * mixed
+    upper = 256 * discriminant - 7 * mixed**2
+    divisor = gcd(gcd(abs(lower), abs(cross)), abs(upper))
+    start = (lower // divisor, cross // divisor, upper // divisor)
+    form = start
+    visited = set()
+    transform = fmpz_mat([[1,0],[0,1]])
+    while form not in visited:
+        visited.add(form)
+        previous = form
+        a,b,c = form
+        assert a < 0 < c and a+b+c != 0
+        if a+b+c < 0:
+            form = (a+b+c, b+2*c, c)
+            transform = transform * fmpz_mat([[1,0],[1,1]])
+        else:
+            form = (a, b+2*a, a+b+c)
+            transform = transform * fmpz_mat([[1,1],[0,1]])
+        a,b,c = form
+        former_endpoint = a-b+c
+        before = ((former_endpoint, b-2*c, c) if former_endpoint < 0
+                  else (a, b-2*a, former_endpoint))
+        assert before == previous
+    assert form == start and transform.det() == 1 and min(transform.entries()) > 0
+    a,b,c = start
+    binary = fmpz_mat([[2*a,b],[b,2*c]])
+    assert transform.transpose()*binary*transform == binary
+    for power in (transform, transform*transform):
+        q,p = int(power[0,0]), int(power[1,0])
+        trace = int(power[0,0] + power[1,1])
+        assert 256 * discriminant * p**2 * trace**2 == 7 * (norm*q+mixed*p)**2 * (trace**2-4)
+    return len(visited), transform
+
+
+def summarize_edge_returns(orbits):
+    assert len(orbits) == 112 and len({w for w,j in orbits}) == 64
+    lengths = {key: data[0] for key,data in orbits.items()}
+    assert min(lengths.values()) == 33 and max(lengths.values()) == 9053
+    assert {key for key,value in lengths.items() if value == 9053} == {
+        ((3,3,0),2), ((3,3,2),0), ((3,3,3),0), ((3,3,3),2)}
+    length, matrix = orbits[(1,1,1),0]
+    assert length == 33 and matrix.tolist() == [[64,579],[21,190]]
+    gain = 2 * arb(2).log() / (arb(263)/256).log()
+    print("Fixed addresses: 112 eligible edges in 64 children; integer-form periods 33 to 9053; exact trace law at both returns")
+    for cycle, height in enumerate([219963, 14190850588], 1):
+        power = matrix**cycle
+        q,p = int(power[0,1]), int(power[1,1])
+        ratio = (1 + Fraction(p*p, (q+3*p)**2)) / (1+Fraction(7,256))
+        error = (arb(ratio.numerator) / ratio.denominator).log() * gain/2
+        assert height*error < arb.pi() < (height+1)*error
+        print("111 upper endpoint, periods",cycle,"integer observing height",height,
+              "scaled error", (height*error).str(14))
 
 
 def verify_native_address_tapes(tapes):
