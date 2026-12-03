@@ -441,6 +441,92 @@ Draw the same random ordinates and reference phases in the first batch. For a ca
 
 In the second batch fix one ordinate $\gamma\in[G/2,G]$ and take references at offsets $0,\pi/2,\pi,3\pi/2$ from the coarse reference $\phi_0$. Half the difference of opposite sample means estimates each component of $\kappa_i(\cos\theta,\sin\theta)$, where $\theta=\gamma D_i-\phi_0$. The difference cancels the unknown common offset. Euclidean error at most $c\kappa_*Gd_*$ in this vector suffices to estimate its argument divided by $\gamma$ to order $d_*$. The sample counts for the four means give the preceding shot order. The submodel $a_i=1/2$ and $\kappa_i=\kappa_*$ gives the matching lower bound.
 
+### What if the contrast varies with the ordinate as well? {#ou-forward-clock-binary-phase-variable-contrast}
+
+`ARGUED`. Allow $\kappa_i(\gamma)$ to vary arbitrarily with the setting and ordinate while remaining fixed across references and repetitions at each setting and ordinate. Keep the known lower bound $\kappa_*>0$. Maximize the first batch's empirical correlation over the entire real candidate interval $I$. The population score $C(t)$ has deficit from the true difference $D$ given by
+$$
+C(D)-C(t)=\tfrac14\mathbb E_\gamma\!
+    \left[\kappa_i(\gamma)\left|e^{i\gamma(D-t)}-1\right|^2\right].
+$$
+The frequency separation bound makes this at least $c\kappa_*$ for candidates farther than $c_b/G$ from $D$.
+
+Partition $I$ into $O(1+GS)$ intervals of length at most $1/G$, then bisect them successively. At level $j$, each single-shot score increment from a parent node to a child is bounded by $2^{-j}$. Apply Hoeffding's inequality to the $O((1+GS)2^j)$ edges at that level, allocating failure probabilities proportional to $2^{-j}$. With probability at least $1-q$, summing the fluctuations along parent chains from the coarse nodes bounds the uniform difference between empirical and population scores by
+$$
+C\sqrt{\log((2+GS)/q)/n},
+$$
+where $n$ is the number of shots in the same batch. The sum uses $\sum_{j\ge1}2^{-j}\sqrt{A+j}=O(\sqrt A)$, and continuity extends the bound to $I$. The empirical maximizer's population deficit is at most twice that uniform bound. Thus $n$ of order $\kappa_*^{-2}\log((2+GS)/q)$ localizes $D$ within $c_b/G$. For the second batch, opposite references at one fixed ordinate still cancel the local offset and recover the angle without its unknown contrast. The same shot order and calibrated lower bound apply.
+
+### Can reversing the comparison remove a shared phase bias? {#ou-forward-clock-binary-phase-order-reversal}
+
+`MODEL / ARGUED`. Suppose the instrument can reverse the order of the same route comparison. With order $j=\pm1$, its binary success probability is $a_j(\gamma)+\kappa_j(\gamma)\sin(j\gamma D+b(\gamma)-\phi)$. The bias $b(\gamma)$ may depend on the route pair and positive ordinate and is shared by its two orders. The offset and contrast may differ by order, with $\kappa_j(\gamma)\ge\kappa_*>0$. The preceding optimal shot order still holds in this model.
+
+Use four equally spaced references in each order. Opposite-reference differences estimate a complex vector with true value $\kappa_j e^{i(j\gamma D+b)}$. Normalize each estimate to a unit complex number $w_j$, choosing any unit value at zero. Then $w_+\overline{w_-}$ estimates $e^{2i\gamma D}$ with the shared bias canceled. With $m$ shots per reference, its expected chordal error is at most $C/(\kappa_*\sqrt m)$. The bound with failure probability $q$ gains a factor of $\sqrt{\log(16/q)}$. Normalization amplifies the vector error by at most $2/\kappa_*$.
+
+For coarse localization, sample the same random ordinates. Use a fixed multiple of $\kappa_*^{-2}$ shots per reference to make the expected normalized error a small fraction of the separation gap. Score candidate $t$ by the real part of $(w_+\overline{w_-})e^{-2i\gamma t}$. The ideal mean is $\mathbb E_\gamma\cos(2\gamma(D-t))$, so the bounded-gap ordinate sampler still separates candidates. The grid, Hoeffding's inequality and a union bound localize $D$ to $c_b/G$. For refinement, fix one ordinate and unwrap the normalized report around twice the coarse phase. A budget of $O(\kappa_*^{-2}(Gd_*)^{-2}\log(1/\rho))$ shots reduces the real error to $d_*$. The calibrated submodel still supplies the lower bound.
+
+If the biases of the two orders can vary independently, any two clocks with real differences $D,D'$ can share every success probability by adding $j\gamma(D-D')$ to each ordered bias. Distinct curvatures can then give the same law for all adaptive records.
+
+### What if the phase biases differ slightly between comparison orders? {#ou-forward-clock-binary-phase-differential-bias}
+
+`MODEL / ARGUED`. Allow separate phase biases $b_+,b_-$ and bound their circular distance by a small constant $B$ for every route pair and ordinate. With $0<\gamma\le\Gamma$, the resulting curvature error floor is of order
+$$
+F_B=L^{2/(2+\alpha)}(B/\Gamma)^{\alpha/(2+\alpha)} .
+$$
+For target error $\eta$ at least a sufficiently large fixed multiple of $F_B$, the preceding optimal shot order still holds.
+
+The normalized conjugate product has true value $e^{i(2\gamma D+b_+-b_-)}$, within chordal distance $B$ of the ideal phase. A small fixed $B$ preserves the coarse separation. For refinement take $r\asymp(\eta/L)^{1/\alpha}$, $d_*\asymp r^2\eta$ and $G=\min(\Gamma,1/d_*)$. The inequality $\eta\ge CF_B$ makes $B$ a small fixed multiple of $Gd_*$ when $C$ is large enough. After unwrapping around the coarse phase, the deterministic bias and shot error each use only part of the allowed angle error. Dividing by $2\gamma$ gives real error of order $d_*$.
+
+For the lower bound, take a local perturbation of radius comparable to $(B/(\Gamma L))^{1/(2+\alpha)}$. A small radius factor ensures $2\gamma|D-D'|\le B$ for all permitted comparisons. Use zero bias in the baseline and bias $j\gamma(D-D')$ in order $j$ for the perturbed clock. The pair of ordered biases meets the mismatch bound. The clocks give identical probabilities at every reference while their target curvatures differ by order $F_B$. The zero-bias submodel supplies the shot lower bound at attainable accuracies.
+
+### Can every reference phase be fixed before sampling? {#ou-forward-clock-binary-phase-fixed-references}
+
+`ARGUED`. In the same two-order model, the three fixed references $0,\pi/2,\pi$ attain the preceding shot order. The settings, ordinates, and counts for both batches can be chosen before any shots. At one order and ordinate, write $p_\phi=a+\kappa\sin(\theta-\phi)$. Then
+$$
+C=\frac{p_0+p_\pi}{2}-p_{\pi/2},\qquad
+S=\frac{p_0-p_\pi}{2},\qquad C+iS=\kappa e^{i\theta}.
+$$
+Use sample means for the probabilities and normalize each complex estimate to the unit circle, mapping zero to $1$. The conjugate product across the two orders still estimates the doubled phase. With $m$ shots per group its expected chordal error is $O(1/(\kappa_*\sqrt m))+B$. With failure probability $q$, the corresponding bound multiplies the sampling term by $\sqrt{\log(12/q)}$.
+
+Use the preceding random-ordinate design and fixed grid for coarse localization. Each ordinate uses three references in each order. The expected score approximates $\mathbb E_\gamma\cos(2\gamma(D-t))$, and independent blocks localize the error to $c_b/G$. Break grid ties by choosing the smallest candidate. The fine ordinate and its six groups are fixed in advance as well. After observing the readings, subtract twice the coarse phase in postprocessing and unwrap the small residual using the principal argument. Its error satisfies the preceding bound, so the two preplanned batches attain the optimal order.
+
+For one isolated setting with nonempty interior ranges of offsets and contrasts, exact probabilities at two distinct references generically leave local phase ambiguity. The two readings provide two independent linear equations in $(a,\kappa\cos\theta,\kappa\sin\theta)$. Their kernel projects nontrivially to the last two coordinates. For a generic phase, a small change along that kernel changes the argument. Three distinct references provide independent equations because three distinct points on the unit circle cannot be collinear.
+
+### How many fixed zero ordinates suffice for coarse phase localization? {#ou-forward-clock-fixed-ordinate-library}
+
+`ARGUED`. Let $S$ be the enclosure half-width for a real comparison and $G$ the acquisition scale. Under the same short-enclosure and zero-counting assumptions, choose $m=O(\log(2+GS))$ fixed ordinates $\gamma_j\in[G/2,G]$, with repetitions allowed, such that
+$$
+\frac1m\sum_{j=1}^m [1-\cos(2\gamma_j d)]\ge c
+\qquad (c_b/G\le |d|\le 2S)
+$$
+for a fixed $c>0$. A uniform constant separation over this range also requires logarithmic size as $GS$ grows.
+
+Take a grid of positive displacements with spacing at most $c_0/(16G)$ and $N=O(1+GS)$ nodes, where $c_0$ is the expected separation bound for the bounded-gap sampler. Put $X_\ell(\gamma)=1-\cos(2\gamma d_\ell)$ at grid point $d_\ell$ and set $a=\lambda=c_0/2$. Hoeffding's lemma gives $e^{\lambda a}\mathbb E e^{-\lambda X_\ell}\le e^{-c_0^2/8}$. Take $m=\lceil8\log(4N)/c_0^2\rceil$. After choosing $i$ ordinates use the potential
+$$
+P_i=\sum_{\ell=1}^{N}
+ e^{\lambda(ma-\sum_{j\le i}X_\ell(\gamma_j))}
+ \left(\mathbb E e^{-\lambda X_\ell}\right)^{m-i}.
+$$
+Initially $P_0\le1/4$. Averaging the next choice gives $\mathbb E[P_{i+1}]=P_i$, so some candidate avoids an increase. Even if every candidate score is accurate only to $1/(16m)$, choosing the smallest estimated score gives $P_m\le3/8$. Every grid average then exceeds $a$. The displacement Lipschitz bound $2G$ retains a uniform margin between nodes. With cached exponential terms and powers, a list of $Z$ candidate ordinates and their sampler weights requires $O(mNZ)$ scalar operations and elementary-function evaluations.
+
+For the lower bound, place points in $[0,S]$ at spacing $c_b/G$ and put their phase vectors on the $m$-dimensional torus. Split each circle into a fixed number $Q$ of arcs narrow enough that two phases in the same arc have cosine deficit below the certificate's separation constant. At most one point occupies each product box. Hence $Q^m\ge\lfloor SG/c_b\rfloor+1$.
+
+For acquisition, take independent shots over complete cycles of the fixed list and use the normalized two-order products. Hoeffding's inequality applies to the independent block scores at different fixed ordinates. Rounding the block count up to complete cycles adds at most $m$ blocks, preserving the additive confidence term. With the preplanned refinement batch, the whole setting schedule is deterministic and retains the optimal shot order.
+
+### How much differential phase bias makes every pair of clocks confusable? {#ou-forward-clock-order-bias-threshold}
+
+`MODEL / ARGUED`. Let the ordered phase biases vary across routes and ordinates, with circular distance at most $B$. The threshold is exactly $B=\pi/2$. For $B\ge\pi/2$, admissible biases can give any pair of clocks identical complete observation laws. For fixed $B<\pi/2$, sufficiently high ordinates permit any prescribed small curvature error. At fixed $0<B<\pi/2$, the error floor at cap $\Gamma$ is of order $L^{2/(2+\alpha)}\Gamma^{-\alpha/(2+\alpha)}$, with constants that can depend on $B$.
+
+The normalized conjugate product has phase in a closed arc of radius $B$ centered at $2\gamma D$. If the arcs for $D,D'$ intersect, use any common phase $w$ and give the two orders shared phases $w,0$. Their required bias differences are $w-2\gamma D$ and $w-2\gamma D'$, so identical offsets and contrasts give identical binary probabilities. Any two centers have circular distance at most $\pi$. At $B=\pi/2$ the closed arcs already always intersect. Choose the overlap independently for each setting to match all adaptive records.
+
+For $B<\pi/2$, put $\tau=(\pi-2B)/8$. Use three comparisons at scale $r\asymp(\eta/L)^{1/\alpha}$, with required real accuracy $d_*\asymp r^2\eta$. Set $G=C_1/d_*$ for a large fixed $C_1$ and require $\Gamma\ge G$. Draw $u$ uniformly from $[G/2,3G/4]$ and round upward to an available ordinate. For every displacement $d_*\le|d|\le2S$, the angle $2ud$ covers a real interval of length at least $C_1/2$. A fixed positive fraction of this interval lies within $\tau$ of an odd multiple of $\pi$. Rounding to the ordinate changes the angle by at most $4HS$, which is at most $\tau$ at sufficiently small scales. Thus with fixed positive probability the two candidate phases are separated by at least $\pi-2\tau=2B+6\tau$.
+
+At each ordinate use both orders and the three fixed references to read the conjugate product. With $O_B(\kappa_*^{-2})$ shots per reference, the probability of angular sampling error above $\tau/2$ is a small fraction of the separation probability. Use a real grid of spacing at most $\tau/(4G)$. A candidate's score is the fraction of products within circular distance $B+\tau$ of its ideal phase. The nearest candidate scores on every block with small sampling error. A candidate at distance at least $d_*$ fails to score when separation and small sampling error occur together. Its expected score is lower by a fixed positive constant. Hoeffding's inequality and the union bound over grid points and the three settings give the optimal shot order
+$$
+\Theta_B\!\left(\kappa_*^{-2}
+  [\log(1+E_0/\eta)+\log(1/\rho)]\right).
+$$
+The error $\eta$ is at least a sufficiently large fixed multiple of the displayed floor, ensuring $\Gamma\ge G$. The shot lower bound uses the calibrated submodel. The preceding local perturbation gives the cap-dependent floor for fixed positive $B$.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
