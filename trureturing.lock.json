@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "64592e98803f0b5f02132d0342ff2a54d3bfc7b0",
-  "pinned_at": "2026-12-03T09:05:52Z",
+  "pinned_at": "2026-12-03T09:25:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1879,6 +1879,19 @@
       "statement_id": "sha256:f687e0faa9aae2f74d5f10d8c848f6b1b24fe4273a21daca6ab864231a2acf49",
       "line": 176,
       "signature": "theorem singular_grid_ending_at_iff {n : ℕ} (hn : Even n) (hnPos : 0 < n) {b : ℝ} (hb : b ∈ Ioo (0 : ℝ) 1) : let D (s : Finset ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock.prescribed_upper_block": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanPrescribedUpperBlock.prescribed_upper_block",
+      "kind": "theorem",
+      "statement_id": "sha256:c84e958bf08d1ad9b6243872844a62105127520474bbc9a5b33b587ad7a85ef8",
+      "line": 179,
+      "signature": "theorem prescribed_upper_block (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (heven : Even (B.card + k)) : let D (x : ℝ) (j : ℕ) (T : Finset ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
