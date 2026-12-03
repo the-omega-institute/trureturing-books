@@ -1022,6 +1022,20 @@ $$
 
 The inequality uses monotonicity of $d^2(2H^2-d^2)$ on this range. Infinitely many heights attain equality. Write $s+H\sqrt2=(1+\sqrt2)(3+2\sqrt2)^n$, and take $a=(s+1)/2$, $b=(s-1)/2$. Then $s^2-2H^2=-1$ gives $a^2+b^2=H^2$ and the consecutive integers are coprime with $d=1$. The first three nontrivial heights are $5,29,169$. Thus a continuous target waveform can take the value $-1$ while every finite-height rational axial preparation has a quantified deficit there.
 
+<a id="mirror-arc-two-unsigned-speed-reads-prime-signal"></a>
+
+**Which preparations suffice for an observer using unsigned clock rates to read the prime-power signal of an axial angle?** `MODEL` Use an axial seed $q=a+bk$ in the [cubic-moment experiment](#mirror-arc-native-speed-cubic-prime-readout), with $a=\cos(\theta/2)$, $b=\sin(\theta/2)$, $x=\cos\theta$ and $y=\sin\theta$. Moving either of the two designated coordinates to the scalar position gives signed segment-speed readings $1+2x$ and $1-2x$. Putting both in imaginary positions with either relative sign gives $-1+2y$ and $-1-2y$. Each of the four cases has weight one quarter when preparations are counted with multiplicity, including zero coordinates and coincident readings. Representatives are $a+bk$, $b+ak$, $ai+bj$ and $ai-bj$.
+
+`ARGUED` Suppose the instrument reports only the magnitude of the normalized local squared-speed gap. Retain the first two settings and write $E_1=|1+2x|$, $E_2=|1-2x|$. Then
+
+$$
+\cos(2\theta)=\frac{E_1^2+E_2^2-6}{4}.
+$$
+
+Even the unordered pair therefore determines each summand in the height average. If each reading has absolute error at most $\eta$, the error in this formula is at most $2\eta+\eta^2/2$ because $E_1+E_2\le4$. This holds for all real axial angles without supplying $\theta$ to the decoder.
+
+One setting does not suffice when the instrument must choose from these four in advance, sees only a magnitude, and the unknown angle can vary continuously. At setting $|1+2x|$, the values $x=0,-1$ both give one, while the targets $\cos(2\theta)$ are $-1,1$. For $|1-2x|$ take $x=0,1$. For $|-1\pm2y|$ take $y=0,\pm1$ with the corresponding sign. Two settings are therefore minimal for this instrument. With a known rational start and an exact reading, the [modulo-four test](#mirror-arc-rational-clock-phase-sign-decoder) recovers the signed $1+2x$ from $E_1$, so a single setting suffices in that domain.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
