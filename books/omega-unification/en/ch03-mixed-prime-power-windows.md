@@ -43,6 +43,42 @@ with exactly calibrated delays, center differences and background integrals. Add
 
 Use the tabulated heights with radius $3\cdot10^{-9}$, sum their pair weights with outward rounding, and take $U_H=0.04614-\inf Z_H$. The last positive heights are approximately $9998.85$ and $74920.83$. To check the direct finite-catalogue prediction, put $C_H(x)=2\sum_{\gamma>0}^{H}w_\gamma(\cos(h\gamma)-\cosh h)\cos(x\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. At each center evaluate $(C_H(x)-C_H(v)+I_h(x)-I_h(v))/\sinh h$ and invert the two-by-two matrix. Bound each background integral by dividing $[-h,h]$ into 512 equal closed cells, enclosing its integrand on each and summing the cell widths times these enclosures. For the $100000$-pair prefix the resulting zero-noise strengths lie in $(0.61462,0.61868)$ and $(0.12051,0.12459)$. For measured $B_i$ use the matrix $A$ with diagonal entries one and off-diagonal entries $\rho$. Calibrate its inverted additive offset by taking the midpoint of each component of $A^{-1}(I_h(x_i)-I_h(v)-2(\cosh h-1)(F_i-F_v))_i/\sinh h$, where $F_i=\sum_{0<\gamma\le H}w_\gamma\cos(x_i\gamma)$ and $F_v$ uses $v$. The same 512-cell interval calculation gives radius below $0.002034$ per component. For the measured part use the midpoint of $Z_H$ in $4Z_H A^{-1}(B_i)_i/\sinh h$. Its resulting calibration error is below $4.4\cdot10^{-9}$, since $|B_i|\le4+16\epsilon$. Together with $E$, total uncertainty is below $0.0152$. Within this calibrated two-site response model, a threshold of $0.061$ separates an empty site from either stated strength. [Odlyzko's zero table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Complete Poisson mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+<a id="ou-two-wilson-prime-bandwidth"></a>
+
+**When does widening the window let prime 19 open a second direction?** `ARGUED` Use the 19-point Behrend shell of squared radius $867$. Write $\theta_d=\arccos(1-d/1734)$, $a=\theta_{724}-\theta_{244}$, $b=\theta_{804}-\theta_{244}$, and $s=3822025/12563572$. Set $A=\sin^2(at)$, $D=\sin^2(bt)$, and $E=sAD$. The original Wilson loops $[U,V]$ and $[U,[U,V]^{-1}]$ have unit-stiffness half-trace deficits $F_{12}=2E$ and $F_{15}=8E(A-E)$, respectively. Observe both with the same window and multiply each by the carrier $\cos(t\log m)$ for $m=16,17,18$. Take
+
+$$
+h_B(t)=\frac{3B}{8\pi}\left(\frac{\sin(Bt/4)}{Bt/4}\right)^4,\qquad
+H_{jm}(t)=h_B(t)F_j(t)\cos(t\log m).
+$$
+
+The sine ratio is one at zero. The Fourier kernel is $e^{-it\xi}$, so $B$ is the angular-frequency half-width and $\xi$ is measured in radians per unit of $t$. With $e^{-2\pi itx}$ the half-width would be $B/(2\pi)$. The transform $W_B=\widehat h_B$ is the cubic spline obtained by convolving four uniform densities of equal width and normalizing to $W_B(0)=1$. Its support is $[-B,B]$. It is positive inside the band and zero at the edges, with value $2(1-|\xi|/B)^3$ on $B/2\le|\xi|\le B$.
+
+For each $H=H_{jm}$ write $Z(H)=\sum_\rho H((\rho-\tfrac12)/i)$. The Guinand–Weil explicit formula gives
+
+$$
+\begin{aligned}
+M_{jm}(B)&=2\pi\sqrt m\,[P(H)+\mathcal A(H)-Z(H)]\\
+&=\sqrt m\sum_{q=p^k}\frac{\log p}{\sqrt q}
+             [\widehat H(\log q)+\widehat H(-\log q)],\\
+P(H)&=H(i/2)+H(-i/2),\\
+\mathcal A(H)&=\frac{1}{2\pi}\int_{\mathbb R} H(t)
+  \left(\Re\frac{\Gamma'}{\Gamma}(\tfrac14+it/2)-\log\pi\right)\,dt .
+\end{aligned}
+$$
+
+Here $P$ is the pole term and $\mathcal A$ is the gamma-factor term, including the $\pi$ normalization. The sum $Z$ runs over all nontrivial zeros with multiplicity. In a fixed horizontal strip $H$ decays as $O((1+|\Re t|)^{-4})$, so $N(T)=O(T\log T)$ gives absolute convergence. The formula holds unconditionally at the complex zero coordinates. Using [@thm-ou-ch03-imported-rh] gives $\rho=\tfrac12+i\gamma$ and hence $Z=2\sum_{\gamma>0}H(\gamma)$ on actual positive ordinates. Compact support of $\widehat H$ makes the prime sum finite.
+
+Each matrix column is the pair of corrected loop readings at one carrier. As the bandwidth varies continuously, the rank counts how many independent directions the three vectors span. Expanding the loops gives $25$ possible band centers $\log m+2(ua+vb)$ in each column, with $|u|,|v|\le2$, together with their mirrors from the cosine carrier. Before any off-center contact, only the central atoms at $16=2^4$ and $17$ carry weight. The columns are $(c\log 2,c\log 17,0)$, where $c$ is the vector of constant Fourier coefficients of the two loops. The first additional contact occurs when the $(-1,1)$ mode in column $17$ reaches $\log19$, at
+
+$$
+B_1=\log(19/17)-2(b-a)\in[0.000127578090,\ 0.000127578091]
+$$
+
+At contact $W_{B_1}(B_1)=0$, so the rank is one for $0<B\le B_1$. Just above $B_1$, the atom has coefficient vector $v=(s/8,s(1-s)/2)^{\mathsf T}$ with $\det(c,v)=s^2(4-7s)/64>0$. On $B_1<B\le2B_1$ the determinant of columns $16,17$ is a strictly positive multiple of $(1-B_1/B)^3$. Exact rational and Arb interval certificates exclude earlier atoms and mirrors. The later contacts are $41$, $541$, and $607$ in that order. Once the weight at $41$ is positive, the determinant of columns $16,18$ stays negative. Thus the rank is two throughout $B_1<B\le1/512$, even though the entries are continuous at contact.
+
+The rank transition exposes structure that a continuous prime baseline smooths away. For a band whose center has absolute value $f>B$, write $\Psi(x)=\sum_{q\le x}\Lambda(q)$, where $\Lambda(p^k)=\log p$ and the other integer weights are zero. Replacing $d\Psi(x)$ by $dx$ gives a smooth reading. The exact reading minus that smooth value is the linear functional $\int_1^\infty x^{-1/2}W_B(\log x-f)\,d(\Psi(x)-x)$. The smooth term receives mass throughout the band, while the discrete measure starts to give an atom weight only after the band reaches its prime power. The rank belongs to the full corrected reading. A same-index linear approximation on a smooth zero grid also requires the grid background and Taylor remainder. [Original loops, explicit formula, and written derivation](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.md) · [Pinned replay script](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.py)
+
 ## Erasing prime-window reading labels {#ou-erased-prime-window-labels}
 
 **Two unordered prime pairs (`MODEL / ARGUED`).** Take classical RH from [@thm-ou-ch03-imported-rh] and use all signed ordinates with multiplicity up to $|\gamma|\le3600$. For this example use the smoothed tent weight $H_*(\gamma)=\tfrac1{16}\operatorname{sinc}^2(\gamma/32)\operatorname{sinc}^8(\gamma/1280)$ and the raw reading $S_*(t)=\sum_{|\gamma|\le3600}H_*(\gamma)\cos(t\gamma)$. For each arm the instrument encodes registered progress $u\in[0,1]$ in the two delays $t_\pm=\log p+\delta\pm(1/64+u/32)$, with $|\delta|\le1/128$ shared across $p=2,3$. Keep the prime labels and absolute gain, but forget which exposure gave which value within each pair. The different normalized slopes of the two backgrounds exclude a simultaneous reversal of the two pairs within the stated reading tolerance. On the round waist, take endpoints $\cos(\pi/8)e_j+\sin(\pi/8)e_3$ for $j=1,2$ and compare the route through $e_3$ with that through $e_1,e_2$. Both have angular length $3\pi/4$. Use equal constant subluminal speeds and, in a buffered registration, assign progress $7/18,5/18$ at date $5/12$, respectively. An absolute error at most $1/13000$ in each of the eight readings ensures that every consistent fit gives a progress gap within $16/11375$ of $1/9$. If the instrument encodes progress as a line at angle $(o+u)/2$ with common origin $o$ and takes the first line as its memory window, the complementary memory share at that date is $\sin^2(1/18)$. If offsets may be fitted independently at each prime, progress $1/2$ and $1/2+1/156250$ can give identical unordered pairs. [Conditional derivation and rational check](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186266)

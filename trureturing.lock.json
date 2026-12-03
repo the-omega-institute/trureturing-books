@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "64592e98803f0b5f02132d0342ff2a54d3bfc7b0",
-  "pinned_at": "2026-12-03T09:24:43Z",
+  "pinned_at": "2026-12-03T10:22:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1096,6 +1096,19 @@
       "statement_id": "sha256:bd616fea876ba5f5da9aac18386cadb4f7c83dfee909100dad84e6cf3a83f687",
       "line": 226,
       "signature": "theorem three_node_slope_sub_slope_neg_of_lobe_bound {left mid right a b c : ℝ} {f fp fpp : ℝ → ℝ} (hlm : left < mid) (hmr : mid < right) (hab : a < b) (hbc : b < c) (hcr : c ≤ right) (hf : ∀ t ∈ Icc left right, HasDerivAt f (fp t) t) (hfp : ∀ t ∈ Icc left right, HasDerivAt fp (fpp t) t) (hfpp : ContinuousOn fpp (Icc (min a left) right)) (hneg : ∀ t ∈ Ioo left right \\ Icc a b, fpp t < 0) (hbound : (∫ t in a..b, max (fpp t) 0) < ∫ t in b..c, -fpp t * ((c - t) / (c - a))) : (f right - f mid) / (right - mid) < (f mid - f left) / (mid - left)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/DyadicCentralElementary.central_elementary_ne_zero": {
+      "module": "D5/S3/Analytic/Interpolation/DyadicCentralElementary",
+      "name": "D5.S3.Analytic.Interpolation.DyadicCentralElementary.central_elementary_ne_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:a9514b71b6d691a2c5633c74771d131e4324736fe6234198e739d1f2c9aec30e",
+      "line": 155,
+      "signature": "theorem central_elementary_ne_zero {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (hunit : ¬ IsUnit (2:R)) (d : ℕ) (u : Fin (2*d) → R) : ∑ S ∈ (univ : Finset (Fin (2*d))).powersetCard d, (∏ i ∈ S, (1 + 4*u i)) ≠ 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18470,6 +18483,14 @@
       "line": 59,
       "signature": "lemma inner_feature (p q : ℍ[ℝ]) : ⟪feature p, feature q⟫_ℝ = (1 + ⟪p, q⟫_ℝ) / 2"
     },
+    "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel": {
+      "module": "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel",
+      "name": "D5.S3.Quantum.AURICOmega.QuaternionComparisonModel.quaternionModel",
+      "kind": "def",
+      "statement_id": "sha256:8fcbf6f1a50e938336b037b295e52dec4f54b3d9aa68241b1359f134d54b16e8",
+      "line": 72,
+      "signature": "def quaternionModel : TernaryComparison (unitary ℍ[ℝ]) where tri x y z"
+    },
     "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.quaternionModel_chainConnected": {
       "module": "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel",
       "name": "D5.S3.Quantum.AURICOmega.QuaternionComparisonModel.quaternionModel_chainConnected",
@@ -33918,6 +33939,19 @@
       "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
       "line": 24,
       "signature": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re_of_isPrimitive": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 26,
+      "signature": "theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

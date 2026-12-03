@@ -148,7 +148,15 @@ $$
 
 `CERT` 取三个模式 $(5,3,0,-1,-2,0)$、$(0,5,3,0,-1,-2)$ 和 $(3,0,5,-2,0,-1)$。每个概率都能区分十二个标架与四个受调制时钟的十五种分组所成的全部 180 种组合。每一对时钟至少在一个设定中同时出现，所以三个限制就能恢复整个等价关系。203 种分组与十二个标架给出 2436 个不同的概率向量。任意两个不同向量间的最大坐标差，其最小值为 $\epsilon D$，其中 $D\simeq2.27916115761852\times10^{-10}$。若每个概率的绝对读数误差至多为 $\eta$，则各假设对应的闭盒两两不交，当且仅当 $\eta<\epsilon D/2$。取等时，距离最近的一对向量都可报告二者的中点。若只允许一个高度，所有分组都给出相同的相位律。这些总体概率所辨认的是跨试验固定的高度抽样规则。[整数四元数与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/41d131e20b05a0d6dd19ec33aaa8d2a52d927b7c/experiments/ch39-omega-research/replay/native-axis-order/three-readout-height-partition.py) · [推导与间距界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355550608)
 
-### 多少个正交比特可以恢复随机分组律？ {#ou-repeat-orthogonality-partitions}
+## 从带标签的高度记录恢复随机分组律 {#ou-batched-random-height-partitions}
+
+`MODEL` 六个素数时钟的高度共享方式可以逐批改变。每批从未知概率律抽取一个分组 $P$，在整批中保留它。批内每次试验，各组独立等概率抽取 $q$ 个已知高度之一，各次重新抽取。记录每个高度，保留时钟和试验标签。在双高度实验中，若六个复相位的偏移已知，扣除偏移即可解码。高度 $g,h$ 在素数 $p$ 对应的弦距为 $2|\sin((h-g)\log p/2)|$。取前两个正黎曼零点纵标时，六个素数上的最小弦距约为 $0.811615193428034$。[`main()` 的弦距区间计算](https://github.com/the-omega-institute/trureturing-experiments/blob/d95be1e5b6f913048679c7a537e34c5ceb48fd50/experiments/ch39-omega-research/replay/native-axis-order/repeated-height-partition-laws.py#L68-L76)复平面上的绝对误差严格小于该值的一半时，每个高度标签均可读出。下面讨论已知这些标签阵列的总体分布时能恢复什么。
+
+`ARGUED` 一般地，令 $n\ge1$ 个时钟各有标签。经过 $k$ 次试验，每组得到一个均匀的高度序列，共有 $m=q^k$ 种可能。给定一张具体的记录阵列，将序列完全相同的时钟归在一起，得到分组 $Q$。若 $P$ 细分 $Q$，则在 $P$ 下得到该阵列的条件概率为 $m^{-|P|}$，否则为零。每个至多有 $m$ 组的相等模式给出一个不同的矩阵行。每种模式取一行，同时取这些分组所对应的列，两者均按组数递减排序。各列乘以正数后得到对角元全为一的三角矩阵。它与完整观测矩阵的秩都是 $\sum_{j=1}^{\min(n,m)} S(n,j)$，其中 $S(n,j)$ 是把 $n$ 个标签分为 $j$ 组的方法数。若 $m\ge n$，在细分偏序上反演可得整个混合律。若 $m<n$，则存在非零零空间向量。由于各列所给的阵列概率之和为一，该向量各项之和为零。把它的正负部分分别归一化，即得两个产生相同观测分布的不同概率律。[四时钟的反演与非等概率高度的影响](appendix-a-window-cutoffs-and-path-memory.md#ou-app-three-heights-clock-partitions)
+
+`CERT` 对六个时钟和两个等概率高度，做一、二、三次试验时的秩依次为 $32,187,203$。两次试验有一对概率律在每张阵列上都相同。固定一个把六个标签分为五组的分组 $U$，给每个比它粗的分组 $P$（含 $U$ 自身）赋有符号权 $4^{|P|}\mu(U,P)$，其中 $\mu$ 是分组格的莫比乌斯函数。每个可观测的 $Q$ 都给出零加权行和。若 $U$ 细分 $Q$，它是区间 $[U,Q]$ 上 $\mu(U,P)$ 之和，而 $|Q|\le4$ 保证 $Q\ne U$。其余情形区间为空。正负两侧的支撑分别有 27 和 25 个分组，权的绝对值各合计 3360。第三次试验使 $Q=U$ 成为可观测模式，两个支撑中只有 $P=U$ 能产生这个模式。若每次试验连分组也重新独立抽取，得到的只是单次边缘分布的独立重复。[Loning 的精确整数复算 `main()`](https://github.com/the-omega-institute/trureturing-experiments/blob/d95be1e5b6f913048679c7a537e34c5ceb48fd50/experiments/ch39-omega-research/replay/native-axis-order/repeated-height-partition-laws.py#L44-L67) · [推导与同分布实例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356094547)
+
+## 多少个正交比特可以恢复随机分组律？ {#ou-repeat-orthogonality-partitions}
 
 `MODEL` 每批从一个未知概率律抽取六个带标签素数时钟的分组。起始射线已知。每次试验重置这条射线，各组重新独立等概率抽取两个高度之一，并按已知正调制幅度重新抽取偏移。只记录三条射线是否两两正交。对上文的三个四时钟设置，令 $p_j(P)$ 表示给定分组 $P$ 时设置 $j$ 的成功概率。设能取得观测记录的总体分布。
 
@@ -158,7 +166,7 @@ $$
 
 若每批都使用同一确定的设置序列，并对三个设置分别测量 $(s_1,s_2,s_3)$ 次，可取得的幂次满足 $0\le a_j\le s_j$。对每个 $j$，都有七种分组在另两个设置下的限制完全相同。在这七种分组上，所有可观测函数只依赖 $p_j$，次数至多为 $s_j$。恢复任意概率律需要 $s_j\ge6$。取 $(6,6,6)$ 时秩为 203，所以这类固定序列的最短长度为十八次。[Loning 的秩与纤维复算 main()](https://github.com/the-omega-institute/trureturing-experiments/blob/288c513fdcda9d50a775eda7eeeb835bde8aaffa/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py#L64) · [记录分布与次数下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356530045)
 
-#### 调制较弱时需要多少个独立批次？ {#ou-weak-modulation-batch-cost}
+### 调制较弱时需要多少个独立批次？ {#ou-weak-modulation-batch-cost}
 
 在同一三个设置的实验中，让已知的正调制幅度 $\epsilon$ 趋向零。固定总变差误差 $0<\delta<1/2$、成功概率 $1/2<s<1$ 和已知起始射线 $F$。各设置的成功概率为 $b+\epsilon v_j(P)$，其中 $b=75/512$，已标定的 $v_j$ 取决于分组 $P$ 与起始射线。对于 203 种分组上的任意概率律，每批至多九次试验并保留可变设置标签时，所需独立批次数的极小极大阶为 $\Theta_{F,\delta,s}(\epsilon^{-18})$。若每批按同一固定序列在三个设置各测六次，则为 $\Theta_{F,\delta,s}(\epsilon^{-20})$。
 
@@ -166,7 +174,7 @@ $$
 
 证明下界时，取一个非零带符号向量，消去次数至多 $d-1$ 的全部可用单项式。其正部和负部的质量相等，分别归一化，可得总变差距离为一的两种分组律。把任一带标签的单批比特记录概率按 $\epsilon$ 展开，两种规律直到 $d-1$ 阶的系数完全相同。在弱调制下，给定公开随机种子和以往的观测，每个可达的单批结果都具有一致的正概率下界。单批记录集有限，故其 KL 散度为 $O_F(\epsilon^{2d})$。即使九次试验按此前的观测选择设置，对应的决策树也满足此界。各批独立抽取分组，用 KL 链式法则和两点检验界即得相同阶的下界。其中常数取决于精度、置信度和标定。[固定序列的区间秩证书](https://github.com/the-omega-institute/trureturing-experiments/blob/353f48c45464a635ac83c609fd70a7b4084c6127/experiments/ch39-omega-research/replay/native-axis-order/weak-modulation-orthogonality-ranks.py) · [弱调制推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357106518)
 
-#### 调制幅度也未知时需要几次试验？ {#ou-ten-uncalibrated-partition-trials}
+### 调制幅度也未知时需要几次试验？ {#ou-ten-uncalibrated-partition-trials}
 
 仍取同一个已知标架与三个设置，让共同幅度 $0<\epsilon\le 1$ 未知。在设置 $j$ 下，将一次观测的比特减去 $75/512$，再除以该设置已知的非零响应系数。给定分组 $P$，所得均值为 $\epsilon x_{P,j}$，其中 $x_{P,j}$ 为各组余弦的乘积。让不同批次采用不同的带标签序列，便可取得 $\epsilon x_P$ 的矩，总次数可达每批试验次数。
 

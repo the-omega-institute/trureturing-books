@@ -43,6 +43,42 @@ $$
 
 给表列纵坐标各取半径 $3\cdot10^{-9}$ 的区间，向外舍入求配对权重和，并取 $U_H=0.04614-\inf Z_H$。两次截断的最后一个正纵坐标分别约为 $9998.85$、$74920.83$。直接核验有限目录的预测时，令 $C_H(x)=2\sum_{\gamma>0}^{H}w_\gamma(\cos(h\gamma)-\cosh h)\cos(x\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$。在每个中心计算 $(C_H(x)-C_H(v)+I_h(x)-I_h(v))/\sinh h$，再对二阶矩阵求逆。为包住各背景积分，将 $[-h,h]$ 等分为 512 个闭区间，在每段求被积函数的区间包络，乘以段宽后相加。取前 $100000$ 对时，两个无噪声反推强度分别落在 $(0.61462,0.61868)$ 与 $(0.12051,0.12459)$。对实测 $B_i$，取矩阵 $A$ 的对角元为一、非对角元为 $\rho$。记 $F_i=\sum_{0<\gamma\le H}w_\gamma\cos(x_i\gamma)$，将 $x_i$ 换为 $v$ 得到 $F_v$。对偏移向量 $A^{-1}(I_h(x_i)-I_h(v)-2(\cosh h-1)(F_i-F_v))_i/\sinh h$ 的各分量取区间中点校准，同一套 512 格计算给出的各半径均小于 $0.002034$。对实测项 $4Z_H A^{-1}(B_i)_i/\sinh h$ 取 $Z_H$ 的区间中点。因 $|B_i|\le4+16\epsilon$，该步增加的标定误差小于 $4.4\cdot10^{-9}$。与 $E$ 合计后的不确定度小于 $0.0152$。在此两位置的校准响应模型内，阈值 $0.061$ 可以分开零强度和上述任一强度。[Odlyzko 零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [全泊松谱质量上界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+<a id="ou-two-wilson-prime-bandwidth"></a>
+
+**扩大窗口时，素数 19 怎样打开第二个读数方向？** `ARGUED` 在十九点贝伦德球壳上，取平方半径 $867$，记 $\theta_d=\arccos(1-d/1734)$、$a=\theta_{724}-\theta_{244}$、$b=\theta_{804}-\theta_{244}$，以及 $s=3822025/12563572$。令 $A=\sin^2(at)$、$D=\sin^2(bt)$、$E=sAD$。两条原始 Wilson 环 $[U,V]$ 与 $[U,[U,V]^{-1}]$ 的单位刚度半迹亏量分别为 $F_{12}=2E$ 和 $F_{15}=8E(A-E)$。用同一个窗观测这两项，各自乘上载波 $\cos(t\log m)$，其中 $m=16,17,18$。取
+
+$$
+h_B(t)=\frac{3B}{8\pi}\left(\frac{\sin(Bt/4)}{Bt/4}\right)^4,\qquad
+H_{jm}(t)=h_B(t)F_j(t)\cos(t\log m).
+$$
+
+正弦比在零点取 $1$。傅里叶核用 $e^{-it\xi}$，所以 $B$ 是角频率半宽，$\xi$ 以每单位 $t$ 的弧度计。若用 $e^{-2\pi itx}$，半宽就是 $B/(2\pi)$。窗的变换 $W_B=\widehat h_B$ 是四个等宽均匀密度卷积后归一到 $W_B(0)=1$ 的三次样条，支集为 $[-B,B]$。它在带内为正，在带边为零，并在 $B/2\le|\xi|\le B$ 上等于 $2(1-|\xi|/B)^3$。
+
+对每个 $H=H_{jm}$，记 $Z(H)=\sum_\rho H((\rho-\tfrac12)/i)$。Guinand–Weil 显式公式给出
+
+$$
+\begin{aligned}
+M_{jm}(B)&=2\pi\sqrt m\,[P(H)+\mathcal A(H)-Z(H)]\\
+&=\sqrt m\sum_{q=p^k}\frac{\log p}{\sqrt q}
+             [\widehat H(\log q)+\widehat H(-\log q)],\\
+P(H)&=H(i/2)+H(-i/2),\\
+\mathcal A(H)&=\frac{1}{2\pi}\int_{\mathbb R} H(t)
+  \left(\Re\frac{\Gamma'}{\Gamma}(\tfrac14+it/2)-\log\pi\right)\,dt .
+\end{aligned}
+$$
+
+$P$ 是极点项，$\mathcal A$ 是伽马因子项，包含 $\pi$ 的归一化。$Z$ 按重数遍历全体非平凡零点。$H$ 在固定水平条带内以 $O((1+|\Re t|)^{-4})$ 衰减，配合 $N(T)=O(T\log T)$ 给出绝对收敛。公式在复零点坐标上无条件成立。应用 [@thm-ou-ch03-imported-rh] 后，$\rho=\tfrac12+i\gamma$，这才把 $Z$ 写成真实正纵坐标上的 $2\sum_{\gamma>0}H(\gamma)$。素数侧则因 $\widehat H$ 的支集紧致而是有限和。
+
+矩阵每列是在一个载频上得到的两环校正读数。把带宽作为连续参数，秩记的是三个向量张成了几个独立方向。展开两环后，每列有 $25$ 个可能的频带中心 $\log m+2(ua+vb)$，其中 $|u|,|v|\le2$，并计入余弦载波给出的镜像。直到第一个非中心接触前，仅有载频处的 $16=2^4$ 和 $17$ 有权，故三列是 $(c\log 2,c\log 17,0)$，其中 $c$ 是两环的常数傅里叶系数向量。第一个额外接触是第 $17$ 列的 $(-1,1)$ 模式碰到 $\log19$，在
+
+$$
+B_1=\log(19/17)-2(b-a)\in[0.000127578090,\ 0.000127578091]
+$$
+
+发生。恰好接触时 $W_{B_1}(B_1)=0$，因此 $0<B\le B_1$ 时秩为一。刚越过 $B_1$，这一原子的系数向量 $v=(s/8,s(1-s)/2)^{\mathsf T}$ 满足 $\det(c,v)=s^2(4-7s)/64>0$。列 $16,17$ 的行列式在 $B_1<B\le2B_1$ 上是 $(1-B_1/B)^3$ 的严格正倍数。精确有理与 Arb 区间证书排除了其他更早的原子或镜像。再往后，$41$、$541$、$607$ 依次进入，$41$ 的权重转正后列 $16,18$ 的行列式始终为负。因此在整个 $B_1<B\le1/512$ 上秩为二，矩阵各项在接触处仍连续。
+
+这个突变指出了连续素数主项会抹去的结构。对一个绝对中心为 $f>B$ 的频带，记 $\Psi(x)=\sum_{q\le x}\Lambda(q)$，其中 $\Lambda(p^k)=\log p$，其余整数权重为零。用 $dx$ 代替 $d\Psi(x)$ 时，原读数减去平滑读数恰为线性泛函 $\int_1^\infty x^{-1/2}W_B(\log x-f)\,d(\Psi(x)-x)$。平滑项在整个带内贡献质量，离散测度则在碰到素数幂后才开始给该原子加权。这里的秩属于完整的校正读数。若用平滑零点网格逐点线性近似，还要计入网格背景与泰勒余项。[原始环、显式公式与书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.md) · [固定复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.py)
+
 ## 素数窗读数的标签擦除 {#ou-erased-prime-window-labels}
 
 **两组无序素数读数对（`MODEL / ARGUED`）。** 以 [@thm-ou-ch03-imported-rh] 的经典 RH 为输入，保留 $|\gamma|\le3600$ 的全部带符号纵坐标并计重。本例用平滑帐篷窗权重 $H_*(\gamma)=\tfrac1{16}\operatorname{sinc}^2(\gamma/32)\operatorname{sinc}^8(\gamma/1280)$，原始读数为 $S_*(t)=\sum_{|\gamma|\le3600}H_*(\gamma)\cos(t\gamma)$。每条路线的装置把登记进度 $u\in[0,1]$ 编入延迟 $t_\pm=\log p+\delta\pm(1/64+u/32)$，其中 $|\delta|\le1/128$，且素数 $p=2,3$ 共用同一偏移。保留素数标签与绝对增益，但丢失各对读数内部的曝光次序。两个背景经归一化后的斜率不同，因而在下述读数误差内可排除两对读数同时反序的歧义。在圆球腰面上取端点 $\cos(\pi/8)e_j+\sin(\pi/8)e_3$（$j=1,2$），比较经过 $e_3$ 的一次转向路线与经过 $e_1,e_2$ 的两次转向路线，两路总弧角均为 $3\pi/4$。两路以相同的恒定亚光速行进。另用缓冲登记时钟，令两路在时刻 $5/12$ 的进度依次为 $7/18,5/18$。若八项读数的逐项绝对误差至多为 $1/13000$，所有相容拟合的进度差与 $1/9$ 相差至多 $16/11375$。若另由装置把进度编为角度 $(o+u)/2$ 的直线且共用原点 $o$，并以第一条直线作为记忆窗，则该时刻的真实记忆窗外份额为 $\sin^2(1/18)$。若允许各素数独立拟合偏移，进度 $1/2$ 和 $1/2+1/156250$ 可给出完全相同的无序读数对。 [条件推导与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7359186266)
