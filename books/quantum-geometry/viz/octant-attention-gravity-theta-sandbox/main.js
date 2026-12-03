@@ -213,8 +213,8 @@
     [0, 0, 1]
   ];
   const apexAt = (el) => [cs(el) / SQ2, cs(el) / SQ2, sn(el)];
-  /** The path e₁ → apex → e₂ for the apex at the elevation el: solid angle of the triangle (e₁, apex, e₂), Berry phase,
-      length, clock rate (the 90° of the floor over the length) and detGram3 = sin² el. */
+  /** Length and arc-length clock rate for e₁ → apex → e₂, detGram3 = sin² el, and signed solid angle
+      and Berry phase for the loop e₁ → e₂ → apex → e₁. */
   function pathGeom(el) {
     const c = cs(el),
       s = sn(el),
@@ -648,7 +648,7 @@
     return {
       berry: { v: s.at.berry, ...sb, st: sb.f ? null : APEX[sb.k], ...pathGeom(lerpAt(APEX_EL, sb)) },
       well: { v: s.at.well, ...sw, K, st: sw.f ? null : WELL[sw.k], paths, captured: paths.filter((p) => p.captured).length },
-      escape: { v: s.at.escape, ...se, b, drive: 0.2 + b, can: se.f ? 0.2 + b > 0.6 + TINY : ESC[se.k].can, reach: (0.2 + b) / 1.2, st: se.f ? null : ESC[se.k], geo: geoE },
+      escape: { v: s.at.escape, ...se, b, drive: 0.2 + b, can: se.f ? b > 0.4 : ESC[se.k].can, reach: (0.2 + b) / 1.2, st: se.f ? null : ESC[se.k], geo: geoE },
       funnel: { v: s.at.funnel, ...sf, main, theta, err: abs(theta - THETA_STAR), maxErr: Math.max(...STARTS.map((x) => abs(orbitAt(x, s.at.funnel) - THETA_STAR))) },
       lock: { v: s.at.lock, ...sl, row: Math.min(3, sl.k), lift: ease(clamp(s.at.lock - 3, 0, 1)), locked: s.at.lock > 4 - TINY }
     };
@@ -757,7 +757,7 @@
     farBowl('b-bowl', C0, 1, a, 0.12, 14, 52);
     glass('b-glass', C0, 1, a);
     octantCell('b-cell', a, 0.3);
-    // the Berry sector: the spherical triangle (e₁, apex, e₂), shaded violet
+    // the Berry sector bounded by e₁ → e₂ → apex → e₁, shaded violet
     if (g.el > 0.01) surf('b-sector', (u, v) => scale(triPt(g.apex, E[1], E[0])(u, v), 1.002), { u: [0, 1], v: [0, 1], nu: 16, nv: 16, color: P.violet, alpha: 0.55, occlude: false }, a);
     // the five stations and, faint, the paths through the other four
     APEX.forEach((s) => {
@@ -797,7 +797,7 @@
       { u: [0, 1], v: [0, 1], nu: 46, nv: 46, colors: [P.stage, P.violet], range: [0, 1], value: (u, v) => 0.16 + 0.8 * kappaAt(K, span(u), span(v)), grid: { every: [3, 3], alpha: 0.26, color: P.ink } },
       a
     );
-    // the ring x = r/w = 1, where the well reads κ_attn · kappaJetAt(1)
+    // the ring x = r/w = 1, where the well has value κ_attn/2
     if (K > 0.004) sc.line(sample(72, (t) => [WELL_W * cs(TAU * t), WELL_W * sn(TAU * t), sheetZ(K, WELL_W, 0) + 0.01]), { color: P.ink, width: 1.2, dash: [4, 4], alpha: 0.7 * a });
     // +∇κ = −∇g₀₀: inward arrows on the sheet, longer for a deeper well
     if (K > 0.004)
@@ -827,13 +827,14 @@
       }, { u: [0, 1], v: [0, 1], nu: 4, nv: 28, color: P.magenta, alpha: 0.55, occlude: false }, a);
     }
     NODES.forEach(([x, y], i) => sc.bead([x, y, sheetZ(K, x, y) + 0.02], { color: P.ink, r: i ? 3.2 : 4.4, alpha: a, key: 'w-node' + i }));
-    // two cyan proper clocks: on the flat rim (g₀₀ = 1) and above the well, tied to its bottom (g₀₀ = 1 − κ); while the rim
-    // clock turns its hand by 3/4 of a turn, the clock over the well turns it by 3/4 · g₀₀
+    // The rim dial marks the coordinate interval and the well dial shows its remaining model budget.
+    // The static-metric clock rate appears in the strip plot.
     sc.line([[0, 0, sheetZ(K, 0, 0) + 0.03], add(WELL_CLOCK(K), [0, 0, -CLOCK_R])], { color: P.ink, width: 1.1, dash: [3, 3], alpha: 0.6 * a });
     clockFace('w-clock-well', WELL_CLOCK(K), 1 - K, a);
     clockFace('w-clock-rim', RIM_CLOCK, 1, a);
   }
-  const CLOCK_R = 0.13,
+  const RIM_TURNS = Qf(3, 4),
+    CLOCK_R = 0.13,
     RIM_CLOCK = [-1.05, 1.05, 0.2],
     WELL_CLOCK = () => [0, 0, 0.34];
   /** A clock face turned to the viewer: rim, four ticks, and a hand at 3/4 · rate of a turn. */
@@ -843,7 +844,7 @@
       at = (ang, r) => add(c, add(scale(R, r * sn(ang)), scale(U, r * cs(ang))));
     sc.line(sample(48, (t) => at(TAU * t, CLOCK_R)), { color: P.cyan, width: 1.8, alpha: a });
     for (let i = 0; i < 4; i++) sc.line([at((i * PI) / 2, CLOCK_R * 0.76), at((i * PI) / 2, CLOCK_R)], { color: P.cyan, width: 1.4, alpha: a });
-    sc.line([c, at(TAU * 0.75 * rate, CLOCK_R * 0.86)], { color: P.cyan, width: 2.4, alpha: a });
+    sc.line([c, at(TAU * fval(RIM_TURNS) * rate, CLOCK_R * 0.86)], { color: P.cyan, width: 2.4, alpha: a });
     sc.bead(c, { color: P.cyan, r: 2.6, alpha: a, key: key + '-hub' });
   }
 
@@ -1041,6 +1042,15 @@
   const subN = (n) => [...String(n)].map((c) => SUBS[Number(c)]).join('');
   const rateText = (st) => (st.k === 0 ? '= 1' : st.k === 4 ? '= 1/2' : approx(st.rate, 4));
   const rel = (can) => (can ? '&gt;' : '&lt;');
+  const floorFirstLoop = (apex) => `e₁ → e₂ → ${apex} → e₁`;
+  const POLE_LOOP = floorFirstLoop('e₃');
+  const POLE_PHASE = [
+    `先走底边再经极点返回 ${POLE_LOOP} 有 Ω = π/2、贝里相位 ${BERRY_TEXT[4]}，反向为 +π/4。`,
+    `Floor-first loop ${POLE_LOOP} back over the pole. Ω = π/2 and Berry phase ${BERRY_TEXT[4]}. Reverse phase +π/4.`
+  ];
+  const wellDialText = (g) => g.st
+    ? `= ${fstr(times(RIM_TURNS, g.st.g00))}`
+    : approx(fval(RIM_TURNS) * (1 - g.K), 3);
   /** The live regime of the scene: the HUD line and the card note both read it. */
   function regimeOf(m) {
     const g = m[state.scene];
@@ -1083,10 +1093,12 @@
     if (s === 'berry') {
       const g = m.berry,
         st = g.st;
-      if (!st) return L(`顶点在 ${APEX[g.k].label} 与 ${APEX[g.k + 1].label} 之间：detGram3 ${approx(g.gram, 3)}，Ω ${approx(g.omega / DEG, 1)}°，贝里相位 ${approx(g.berry, 4)}，时钟率 ${approx(g.rate, 3)}。`, `The apex is between ${APEX[g.k].label} and ${APEX[g.k + 1].label}: detGram3 ${approx(g.gram, 3)}, Ω ${approx(g.omega / DEG, 1)}°, Berry phase ${approx(g.berry, 4)}, clock rate ${approx(g.rate, 3)}.`);
+      if (!st) return L(`顶点在 ${APEX[g.k].label} 与 ${APEX[g.k + 1].label} 之间：detGram3 ${approx(g.gram, 3)}，底边先行闭环 Ω ${approx(g.omega / DEG, 1)}°，贝里相位 ${approx(g.berry, 4)}，时钟率 ${approx(g.rate, 3)}。`, `The apex is between ${APEX[g.k].label} and ${APEX[g.k + 1].label}: detGram3 ${approx(g.gram, 3)}, floor-first loop Ω ${approx(g.omega / DEG, 1)}°, Berry phase ${approx(g.berry, 4)}, clock rate ${approx(g.rate, 3)}.`);
+      if (!lens && st.k === 4) return L(...POLE_PHASE);
       if (tiny) return `${st.label} · detGram3 = ${fstr(st.gram)} · Ω = ${OMEGA_TEXT[st.k]}`;
       if (lens) return L(`时钟代价（MODEL）：青色底边长 90°，时钟率 1；品红绕极路径长 180°，时钟率 1/2；紫色路径经过 ${st.label}，长 ${approx(st.len / DEG, 2)}°，时钟率 ${rateText(st)}。`, `Clock tax (MODEL): the cyan floor is 90° long, clock rate 1; the magenta pole detour is 180° long, clock rate 1/2; the violet path through ${st.label} is ${approx(st.len / DEG, 2)}° long, clock rate ${rateText(st)}.`);
-      return L(`紫色路径经过 ${st.label}：detGram3 = ${st.p}²/(2·${st.q}² + ${st.p}²) = ${fstr(st.gram)}，围住 Ω = ${OMEGA_TEXT[st.k]}，自旋 1/2 的贝里相位 ${BERRY_TEXT[st.k]}。`, `The violet path runs through ${st.label}: detGram3 = ${st.p}²/(2·${st.q}² + ${st.p}²) = ${fstr(st.gram)}, it encloses Ω = ${OMEGA_TEXT[st.k]}, and the spin-1/2 Berry phase is ${BERRY_TEXT[st.k]}.`);
+      const loop = floorFirstLoop(st.label);
+      return L(`紫色路径经过 ${st.label}，detGram3 = ${fstr(st.gram)}。底边先行闭环 ${loop} 有 Ω = ${OMEGA_TEXT[st.k]}，贝里相位 ${BERRY_TEXT[st.k]}。`, `The violet path via ${st.label} has detGram3 = ${fstr(st.gram)}. The floor-first loop ${loop} has Ω = ${OMEGA_TEXT[st.k]} and Berry phase ${BERRY_TEXT[st.k]}.`);
     }
     if (s === 'well') {
       const g = m.well,
@@ -1096,13 +1108,13 @@
       if (lens)
         return isZero(st.k)
           ? L('引力反转（MODEL）：没有注意力，时钟面是平的，g₀₀ = 1，十条路径都笔直穿过。', 'Gravity inverted (MODEL): no attention, the clock sheet is flat, g₀₀ = 1, and all ten paths go straight through.')
-          : L(`引力反转（MODEL）：注意力 κ<sub>attn</sub> = ${fstr(st.k)} 吃掉比较预算，井底的钟以 g₀₀ = ${fstr(st.g00)} 走，红移比的平方 ${fstr(st.red2)}；路径沿 +∇κ<sub>attn</sub> 向内偏折。`, `Gravity inverted (MODEL): attention κ<sub>attn</sub> = ${fstr(st.k)} eats the comparison budget, the clock at the bottom runs at g₀₀ = ${fstr(st.g00)}, squared redshift ratio ${fstr(st.red2)}; the paths bend inward along +∇κ<sub>attn</sub>.`);
+          : L(`引力反转（MODEL）：注意力 κ<sub>attn</sub> = ${fstr(st.k)} 吃掉比较预算，井底 g₀₀ = ${fstr(st.g00)}，静态度规下静止钟的固有时率是 √g₀₀。红移比的平方为 ${fstr(st.red2)}。路径沿 +∇κ<sub>attn</sub> 向内偏折。`, `Gravity inverted (MODEL): attention κ<sub>attn</sub> = ${fstr(st.k)} eats the comparison budget, g₀₀ = ${fstr(st.g00)} at the bottom and a clock at rest under the static metric has proper-time rate √g₀₀. The squared redshift ratio is ${fstr(st.red2)}. The paths bend inward along +∇κ<sub>attn</sub>.`);
       return L(`κ<sub>attn</sub> = ${fstr(st.k)}，g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}，κ<sub>attn</sub> + g₀₀ = 1；十条入射路径中 ${st.captured} 条被捕获。`, `κ<sub>attn</sub> = ${fstr(st.k)}, g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}, κ<sub>attn</sub> + g₀₀ = 1; ${st.captured} of ten incoming paths are captured.`);
     }
     if (s === 'escape') {
       const g = m.escape,
         st = g.st;
-      if (!st) return L(`b₃ ${approx(g.b, 3)}：驱动 1/5 + b₃ ${approx(g.drive, 3)}，${g.can ? '已经超过' : '还不到'}拉力 3/5。`, `b₃ ${approx(g.b, 3)}: drive 1/5 + b₃ ${approx(g.drive, 3)}, ${g.can ? 'already above' : 'still below'} the pull 3/5.`);
+      if (!st) return L(`b₃ ${approx(g.b, 3)}：驱动 1/5 + b₃ ${approx(g.drive, 3)}，${g.can ? '已经超过' : '未超过'}拉力 3/5。`, `b₃ ${approx(g.b, 3)}: drive 1/5 + b₃ ${approx(g.drive, 3)} ${g.can ? 'clears' : 'does not clear'} the pull 3/5.`);
       if (tiny) return `b₃ = ${fstr(st.b)} · ${fstr(st.drive)} ${rel(st.can)} 3/5 · ${st.arch.label}`;
       if (lens) return L(`分级注意力（MODEL）：A<sup>(2)</sup> 只在底边上，本层反向注意力 1/5 抵不过拉力 3/5；向 A<sup>(1)</sup> 借 b₃ = ${fstr(st.b)} 的 e₃ 份额${st.can ? '，越过拱到达 e₂。' : '，仍滑回 e₁。'}`, `Hierarchical attention (MODEL): A<sup>(2)</sup> lives on the floor, and its counter-attention 1/5 cannot beat the pull 3/5; borrowing b₃ = ${fstr(st.b)} of e₃ from A<sup>(1)</sup>${st.can ? ', it clears the arch and reaches e₂.' : ', it still slides back to e₁.'}`);
       return st.can
@@ -1113,7 +1125,7 @@
       const g = m.funnel;
       if (g.f) return L(`第 ${g.k + 1} 次迭代：θ ${approx(g.theta, 4)}，离 θ* 还有 ${approx(g.err, 4)}。`, `Iteration ${g.k + 1}: θ ${approx(g.theta, 4)}, still ${approx(g.err, 4)} from θ*.`);
       if (tiny) return `n = ${g.k} · θ${subN(g.k)} ${approx(g.theta, 4)} · θ* ${approx(THETA_STAR, 4)}`;
-      if (lens) return L(`本源没有外部（MODEL）：外部预算 0 &lt; κ* = 1/2，改不动本源的时间引力；n = ${g.k} 时四条轨道离 θ* 至多 ${approx(g.maxErr, 4)}。`, `The root has no exterior (MODEL): outer budget 0 &lt; κ* = 1/2, so nothing can alter its temporal gravity; at n = ${g.k} the four orbits are at most ${approx(g.maxErr, 4)} from θ*.`);
+      if (lens) return L(`模型将外部预算设为 0，低于阈值 κ* = 1/2。n = ${g.k} 时四条轨道离 θ* 至多 ${approx(g.maxErr, 4)}。`, `The model sets the outer budget to 0, below the threshold κ* = 1/2. At n = ${g.k} the four orbits are at most ${approx(g.maxErr, 4)} from θ*.`);
       const now = g.k === 0 ? `θ₀ = ${g.main.name}` : `θ${subN(g.k)} ${approx(g.theta, 4)}`;
       return L(`${now}${g.k ? `（θ₀ = ${g.main.name}）` : ''}，离 θ* ${approx(THETA_STAR, 6)} 还有 ${approx(g.err, 4)}；κ ↦ 1 − κ 的不动点 κ* = 1/2 是精确的。`, `${now}${g.k ? ` (θ₀ = ${g.main.name})` : ''}, still ${approx(g.err, 4)} from θ* ${approx(THETA_STAR, 6)}; the fixed point κ* = 1/2 of κ ↦ 1 − κ is exact.`);
     }
@@ -1122,7 +1134,7 @@
     if (tiny) return g.locked ? 'f(g(a₀, a₀)) = g(a₀, a₀) = 1/2' : `${ROW_NAMES[g.row]} · ${TABLES.sub.deficits[g.row]} / ${TABLES.root.deficits[g.row]}`;
     if (g.locked)
       return lens
-        ? L('自应用锁定（MODEL）：下层观察者的对角逃到外一层 A<sup>(k−1)</sup>；本源没有外一层，对角落在自己的 a₀ 行上，ψ = ψ(ψ)。', 'Self-application lock (MODEL): the diagonal of a lower observer escapes to the outer level A<sup>(k−1)</sup>; the root has no outer level, its diagonal lands on its own row a₀, and ψ = ψ(ψ).')
+        ? L('自应用模型中，目录表的扭曲对角逃到外一层 A<sup>(k−1)</sup>。右表的 a₀ 行恰与扭曲对角相同，所得不动格用 ψ = ψ(ψ) 表示。', 'In the self-application model, the catalog’s twisted diagonal escapes to the outer level A<sup>(k−1)</sup>. Row a₀ of the right-hand table matches its twisted diagonal, and ψ = ψ(ψ) represents the resulting fixed cell.')
         : L('锁定：目录表的扭曲对角不是它的任何一行，升到外一层；本源表的扭曲对角就是 a₀ 行，f(g(a₀, a₀)) = g(a₀, a₀) = 1/2。', 'Lock: the twisted diagonal of the catalog is none of its rows and rises to the outer level; the twisted diagonal of the root table is the row a₀, and f(g(a₀, a₀)) = g(a₀, a₀) = 1/2.');
     const r = g.row,
       ds = TABLES.sub.deficits[r],
@@ -1139,7 +1151,7 @@
       case 'berry':
         return [
           ['cy', L('底边测地线 · Ω = 0', 'floor geodesic · Ω = 0')],
-          ['mg', L('绕极路径 · Ω = π/2', 'pole detour · Ω = π/2')],
+          ['mg', L('绕极路径 · 180°', 'pole detour · 180°')],
           ['vi', lens ? L('中间路径 · 时钟代价', 'intermediate path · clock tax') : L('中间路径 · 贝里扇形', 'intermediate path · Berry sector')],
           ['ik', L('平移的切向量 · 站点', 'transported vectors · stations')],
           legendOf(HANDLE_ITEM())
@@ -1147,8 +1159,8 @@
       case 'well':
         return [
           ['vi', lens ? L('注意力时钟井', 'attention clock well') : L('时钟面 g₀₀ = 1 − κ', 'clock sheet g₀₀ = 1 − κ')],
-          ['cy', L('自由路径 · 时钟', 'free paths · clocks')],
-          ['mg', L('被捕获的路径 · 密度核', 'captured paths · density kernel')],
+          ['cy', L('自由路径 · 模型预算盘', 'free paths · model budget dials')],
+          ['mg', L('捕获路径 · 计数圆斑', 'captured paths · count marker')],
           ['ik', L('共识节点 · +∇κ', 'consensus nodes · +∇κ')],
           legendOf(HANDLE_ITEM())
         ];
@@ -1186,40 +1198,43 @@
         st = g.st;
       if (!st)
         return {
-          long: two(`紫色路径的顶点正在 ${APEX[g.k].label} 与 ${APEX[g.k + 1].label} 之间移动：detGram3 ${approx(g.gram, 3)}，围住的立体角 Ω ${approx(g.omega / DEG, 1)}°，自旋 1/2 的贝里相位 ${approx(g.berry, 4)}，时钟率 ${approx(g.rate, 3)}。青色底边与品红绕极路径不动。`, `The apex of the violet path is moving between ${APEX[g.k].label} and ${APEX[g.k + 1].label}: detGram3 ${approx(g.gram, 3)}, enclosed solid angle Ω ${approx(g.omega / DEG, 1)}°, spin-1/2 Berry phase ${approx(g.berry, 4)}, clock rate ${approx(g.rate, 3)}. The cyan floor and the magenta pole detour stay.`),
+          long: two(`紫色路径的顶点正在 ${APEX[g.k].label} 与 ${APEX[g.k + 1].label} 之间移动：detGram3 ${approx(g.gram, 3)}，底边先行闭环的立体角 Ω ${approx(g.omega / DEG, 1)}°，自旋 1/2 的贝里相位 ${approx(g.berry, 4)}，时钟率 ${approx(g.rate, 3)}。青色底边与品红绕极路径不动。`, `The apex of the violet path is moving between ${APEX[g.k].label} and ${APEX[g.k + 1].label}: detGram3 ${approx(g.gram, 3)}, floor-first loop solid angle Ω ${approx(g.omega / DEG, 1)}°, spin-1/2 Berry phase ${approx(g.berry, 4)}, clock rate ${approx(g.rate, 3)}. The cyan floor and the magenta pole detour stay.`),
           fig: two(`顶点在 ${APEX[g.k].label} 与 ${APEX[g.k + 1].label} 之间：detGram3 ${approx(g.gram, 3)}，Ω ${approx(g.omega / DEG, 1)}°。`, `Apex between ${APEX[g.k].label} and ${APEX[g.k + 1].label}: detGram3 ${approx(g.gram, 3)}, Ω ${approx(g.omega / DEG, 1)}°.`)
         };
       if (st.k === 0)
         return {
-          long: two('顶点在 [1:1:0]：紫色路径与青色底边测地线 e₁ → [1:1:0] → e₂ 重合，长 90°，围住 Ω = 0，detGram3 = 0，贝里相位 0，时钟率 1；墨色切向量绕回 e₁ 时没有转动。品红绕极路径 e₁ → e₃ → e₂ 长 180°，围住整个八分体，Ω = π/2。', 'Apex at [1:1:0]: the violet path is the cyan floor geodesic e₁ → [1:1:0] → e₂, 90° long, enclosing Ω = 0, with detGram3 = 0, Berry phase 0 and clock rate 1; the ink tangent vector comes back to e₁ unturned. The magenta pole detour e₁ → e₃ → e₂ is 180° long and encloses the whole octant, Ω = π/2.'),
+          long: two('顶点在 [1:1:0]：紫色路径与青色底边测地线 e₁ → [1:1:0] → e₂ 重合，长 90°，围住 Ω = 0，detGram3 = 0，贝里相位 0，时钟率 1；墨色切向量绕回 e₁ 时没有转动。品红绕极路径 e₁ → e₃ → e₂ 长 180°。沿底边去、经极点回的闭环围住整个八分体，Ω = π/2。', 'Apex at [1:1:0]: the violet path is the cyan floor geodesic e₁ → [1:1:0] → e₂, 90° long, enclosing Ω = 0, with detGram3 = 0, Berry phase 0 and clock rate 1; the ink tangent vector comes back to e₁ unturned. The magenta pole detour e₁ → e₃ → e₂ is 180° long. The floor-first loop returning over the pole encloses the whole octant, Ω = π/2.'),
           fig: two('[1:1:0]：紫色路径就是青色底边，Ω = 0，detGram3 = 0。', '[1:1:0]: the violet path is the cyan floor, Ω = 0, detGram3 = 0.')
         };
       if (st.k === 4)
         return {
-          long: two('顶点在 [0:0:1]：紫色路径与品红绕极路径 e₁ → e₃ → e₂ 重合，长 180°，围住整个八分体，Ω = π/2，detGram3 = 1；墨色切向量沿 e₁ → e₂ → e₃ → e₁ 平移一圈，回到 e₁ 时转过 90°，自旋 1/2 的贝里相位 −π/4，时钟率 1/2。', 'Apex at [0:0:1]: the violet path is the magenta pole detour e₁ → e₃ → e₂, 180° long, enclosing the whole octant, Ω = π/2, with detGram3 = 1; the ink tangent vector carried once round e₁ → e₂ → e₃ → e₁ comes back to e₁ turned by 90°, the spin-1/2 Berry phase is −π/4 and the clock rate 1/2.'),
-          fig: two('[0:0:1]：绕极路径，Ω = π/2，detGram3 = 1，相位 −π/4。', '[0:0:1]: the pole detour, Ω = π/2, detGram3 = 1, phase −π/4.')
+          long: two(`品红绕极路径 e₁ → e₃ → e₂ 长 180°，detGram3 = 1，弧长时钟率为 1/2。墨色切向量沿闭环转过 90°。${POLE_PHASE[0]}`, `The magenta pole detour e₁ → e₃ → e₂ is 180° long, with detGram3 = 1 and arc-length clock rate 1/2. The loop turns the ink tangent vector by 90°. ${POLE_PHASE[1]}`),
+          fig: POLE_PHASE
         };
       return {
         long: two(`顶点在 ${st.label}：紫色路径 e₁ → ${st.label} → e₂ 长 ${approx(st.len / DEG, 2)}°，与青色底边围出紫色的贝里扇形，Ω = ${OMEGA_TEXT[st.k]}（tan(Ω/2) = ${TAN_TEXT[st.k]}），detGram3 = ${st.p}²/(2·${st.q}² + ${st.p}²) = ${fstr(st.gram)}；墨色切向量绕 e₁ → e₂ → ${st.label} → e₁ 一圈转过 Ω，自旋 1/2 的贝里相位 ${BERRY_TEXT[st.k]}，时钟率 ${rateText(st)}。`, `Apex at ${st.label}: the violet path e₁ → ${st.label} → e₂ is ${approx(st.len / DEG, 2)}° long and closes with the cyan floor round the violet Berry sector, Ω = ${OMEGA_TEXT[st.k]} (tan(Ω/2) = ${TAN_TEXT[st.k]}), detGram3 = ${st.p}²/(2·${st.q}² + ${st.p}²) = ${fstr(st.gram)}; the ink tangent vector carried once round e₁ → e₂ → ${st.label} → e₁ turns by Ω, the spin-1/2 Berry phase is ${BERRY_TEXT[st.k]} and the clock rate ${rateText(st)}.`),
-        fig: two(`${st.label}：detGram3 = ${fstr(st.gram)}，Ω = ${OMEGA_TEXT[st.k]}，相位 ${BERRY_TEXT[st.k]}。`, `${st.label}: detGram3 = ${fstr(st.gram)}, Ω = ${OMEGA_TEXT[st.k]}, phase ${BERRY_TEXT[st.k]}.`)
+        fig: two(`底边先行闭环 ${floorFirstLoop(st.label)} 的 Ω = ${OMEGA_TEXT[st.k]}，贝里相位 ${BERRY_TEXT[st.k]}。`, `Floor-first loop ${floorFirstLoop(st.label)} with Ω = ${OMEGA_TEXT[st.k]} and Berry phase ${BERRY_TEXT[st.k]}.`)
       };
     }
     if (scene === 'well') {
       const g = m.well,
         st = g.st;
+      const dial = wellDialText(g);
+      const rim = fstr(RIM_TURNS);
+      const dialNote = two(`井缘盘走 ${rim} 圈，井底预算盘读数 ${dial} 圈。`, `Rim dial ${rim} turn. Well budget dial ${dial} turns.`);
       if (!st)
         return {
-          long: two(`注意力焦点正在变化（κ<sub>attn</sub> ${approx(g.K, 3)}）：井底的钟 g₀₀ ${approx(1 - g.K, 3)}，十条入射路径中 ${g.captured} 条被捕获。`, `The attention focus is changing (κ<sub>attn</sub> ${approx(g.K, 3)}): the clock at the bottom has g₀₀ ${approx(1 - g.K, 3)}, and ${g.captured} of ten incoming paths are captured.`),
-          fig: two(`κ ${approx(g.K, 3)}：g₀₀ ${approx(1 - g.K, 3)}，捕获 ${g.captured}/10。`, `κ ${approx(g.K, 3)}: g₀₀ ${approx(1 - g.K, 3)}, ${g.captured}/10 captured.`)
+          long: two(`注意力焦点在两档之间（κ<sub>attn</sub> ${approx(g.K, 3)}），井底 g₀₀ ${approx(1 - g.K, 3)}。十条入射路径中有 ${g.captured} 条到 t = 5 为止每个积分步都留在时钟面内，记为捕获。`, `The attention focus is between chips (κ<sub>attn</sub> ${approx(g.K, 3)}), with g₀₀ ${approx(1 - g.K, 3)} at the bottom. Through t = 5, ${g.captured} of ten paths stay inside the sheet at every integration step and count as captured.`),
+          fig: two(`κ ${approx(g.K, 3)} · g₀₀ ${approx(1 - g.K, 3)}。${g.captured}/10 条路径到 t = 5 为止每步都留在时钟面内。`, `κ ${approx(g.K, 3)} · g₀₀ ${approx(1 - g.K, 3)}. ${g.captured}/10 paths stay inside the sheet at every step through t = 5.`)
         };
       if (isZero(st.k))
         return {
-          long: two('没有注意力焦点：时钟面是平的，g₀₀ = 1，十条青色路径都笔直地越过墨色的共识节点，两只青色时钟走得一样快。', 'No attention focus: the clock sheet is flat, g₀₀ = 1, all ten cyan paths run straight past the ink consensus nodes, and the two cyan clocks keep the same pace.'),
+          long: two('没有注意力焦点：时钟面是平的，g₀₀ = 1，十条青色路径都笔直地越过墨色的共识节点，两只青色预算盘各走 3/4 圈。', 'No attention focus: the clock sheet is flat, g₀₀ = 1, all ten cyan paths run straight past the ink consensus nodes, and both cyan budget dials show 3/4 turn.'),
           fig: two('κ = 0：时钟面平直，g₀₀ = 1，十条路径都不弯。', 'κ = 0: a flat clock sheet, g₀₀ = 1, no path bends.')
         };
       return {
-        long: two(`注意力焦点 κ<sub>attn</sub> = ${fstr(st.k)} 在时钟面上挖出紫色的井，井底 g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}，κ<sub>attn</sub> + g₀₀ = 1。墨色箭头沿 +∇κ<sub>attn</sub> = −∇g₀₀ 指向井心；十条入射路径中 ${st.captured} 条品红路径被捕获，在井底聚成品红的密度核，其余青色路径向井心偏折后离开。两只青色时钟：边缘的钟走 3/4 圈时，井上的钟只走 3/4 × g₀₀ = ${fstr(times(Qf(3, 4), st.g00))} 圈。`, `The attention focus κ<sub>attn</sub> = ${fstr(st.k)} carves a violet well in the clock sheet with g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)} at the bottom, and κ<sub>attn</sub> + g₀₀ = 1. The ink arrows point along +∇κ<sub>attn</sub> = −∇g₀₀ to the centre; ${st.captured} of ten incoming paths are captured (magenta) and gather into the magenta density kernel at the bottom, and the cyan ones bend towards the centre and leave. Two cyan clocks: while the clock on the rim turns by 3/4, the clock over the well turns by 3/4 × g₀₀ = ${fstr(times(Qf(3, 4), st.g00))} of a turn.`),
-        fig: two(`κ = ${fstr(st.k)}：井底 g₀₀ = ${fstr(st.g00)}，捕获 ${st.captured}/10。`, `κ = ${fstr(st.k)}: g₀₀ = ${fstr(st.g00)} at the bottom, ${st.captured}/10 captured.`)
+        long: two(`注意力焦点 κ<sub>attn</sub> = ${fstr(st.k)} 在时钟面上挖出紫色的井，井底 g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}，κ<sub>attn</sub> + g₀₀ = 1。墨色箭头沿 +∇κ<sub>attn</sub> = −∇g₀₀ 指向井心；十条入射路径中有 ${st.captured} 条到 t = 5 为止每个积分步都留在时钟面内，记为捕获并以品红绘出。井底品红圆斑的大小标记捕获条数。离开时钟面的路径用青色绘出。${dialNote[0]}井底读数为 ${rim} × g₀₀。`, `The attention focus κ<sub>attn</sub> = ${fstr(st.k)} carves a violet well in the clock sheet with g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)} at the bottom, and κ<sub>attn</sub> + g₀₀ = 1. The ink arrows point along +∇κ<sub>attn</sub> = −∇g₀₀ to the centre. Through t = 5, ${st.captured} of ten paths stay inside the sheet at every integration step. These count as captured and are drawn in magenta. The size of the magenta patch at the bottom marks the count. Paths that leave the sheet are cyan. ${dialNote[1]} The well dial shows ${rim} × g₀₀.`),
+        fig: two(`g₀₀ = ${fstr(st.g00)}。${st.captured}/10 条路径到 t = 5 为止每步都留在时钟面内。${dialNote[0]}`, `g₀₀ = ${fstr(st.g00)}. ${st.captured}/10 paths stay inside the sheet at every step through t = 5. ${dialNote[1]}`)
       };
     }
     if (scene === 'escape') {
@@ -1227,8 +1242,8 @@
         st = g.st;
       if (!st)
         return {
-          long: two(`借用份额 b₃ ${approx(g.b, 3)}：驱动 1/5 + b₃ ${approx(g.drive, 3)}，${g.can ? '已经超过' : '还不到'}拉力 3/5；紫色的拱随 b₃ 升高。`, `Borrowed share b₃ ${approx(g.b, 3)}: drive 1/5 + b₃ ${approx(g.drive, 3)}, ${g.can ? 'already above' : 'still below'} the pull 3/5; the violet arch rises with b₃.`),
-          fig: two(`b₃ ${approx(g.b, 3)}：驱动 ${approx(g.drive, 3)}，拉力 3/5。`, `b₃ ${approx(g.b, 3)}: drive ${approx(g.drive, 3)}, pull 3/5.`)
+          long: two(`借用份额 b₃ ${approx(g.b, 3)}：驱动 1/5 + b₃ ${approx(g.drive, 3)}，${g.can ? '已经超过' : '未超过'}拉力 3/5。紫色拱顶的仰角在相邻档位之间线性插值。`, `Borrowed share b₃ ${approx(g.b, 3)}: drive 1/5 + b₃ ${approx(g.drive, 3)} ${g.can ? 'clears' : 'does not clear'} the pull 3/5. The violet apex elevation is interpolated linearly between adjacent chips.`),
+          fig: two(`b₃ ${approx(g.b, 3)} · 驱动 ${approx(g.drive, 3)} · 拉力 3/5。拱顶仰角为插值。`, `b₃ ${approx(g.b, 3)} · drive ${approx(g.drive, 3)} · pull 3/5. The apex elevation is interpolated.`)
         };
       if (st.can)
         return {
@@ -1253,7 +1268,7 @@
           fig: two('n = 0：四个起点，青色环 θ* ≈ 0.7391。', 'n = 0: four starts, the cyan ring θ* ≈ 0.7391.')
         };
       return {
-        long: two(`n = ${g.k}：θₙ₊₁ = cos θₙ 把四条螺线收进青色环 θ* ≈ 0.739085（约 42.35°），每一步误差约乘以 −sin θ* ≈ −0.6736，所以螺线在环内外交替；主轨道 θ${subN(g.k)} ${approx(g.theta, 4)}。墨色蛛网在 y = cos θ 与 y = θ 之间往返；紫色方框是 κ ↦ 1 − κ 从 1/5 出发的 2-循环，它不收敛，只有 κ* = 1/2 本身不动。`, `n = ${g.k}: θₙ₊₁ = cos θₙ draws the four spirals into the cyan ring θ* ≈ 0.739085 (about 42.35°); each step multiplies the error by about −sin θ* ≈ −0.6736, so the spirals alternate inside and outside the ring; the main orbit is at θ${subN(g.k)} ${approx(g.theta, 4)}. The ink cobweb runs between y = cos θ and y = θ; the violet square is the 2-cycle of κ ↦ 1 − κ from 1/5, which does not converge: only κ* = 1/2 itself stays.`),
+        long: two(`n = ${g.k}：θₙ₊₁ = cos θₙ 把四条螺线收进青色环 θ* ≈ 0.739085（约 42.35°），整数步的带符号误差正负交替，接近 θ* 时相邻误差之比趋于 −sin θ* ≈ −0.6736。主轨道 θ${subN(g.k)} ${approx(g.theta, 4)}。墨色蛛网在 y = cos θ 与 y = θ 之间往返；紫色方框是 κ ↦ 1 − κ 从 1/5 出发的 2-循环，它不收敛，只有 κ* = 1/2 本身不动。`, `n = ${g.k}: θₙ₊₁ = cos θₙ draws the four spirals into the cyan ring θ* ≈ 0.739085 (about 42.35°); the signed errors alternate at integer steps. Near θ*, their successive ratio approaches −sin θ* ≈ −0.6736. The main orbit is at θ${subN(g.k)} ${approx(g.theta, 4)}. The ink cobweb runs between y = cos θ and y = θ; the violet square is the 2-cycle of κ ↦ 1 − κ from 1/5, which does not converge: only κ* = 1/2 itself stays.`),
         fig: two(`n = ${g.k}：四条螺线收向 θ* ≈ 0.7391，最远还差 ${approx(g.maxErr, 4)}。`, `n = ${g.k}: four spirals close in on θ* ≈ 0.7391, at most ${approx(g.maxErr, 4)} away.`)
       };
     }
@@ -1291,7 +1306,7 @@
     if (s === 'berry') {
       const g = m.berry;
       N('floor', offOut(scale(unit([1, 1, 0]), 1.0), C0, 20), lens ? L('时钟率 1', 'clock rate 1') : 'Ω = 0', 'c-cy');
-      N('pole', offOut(scale(unit([0.35, 0, 1]), 1.0), C0, 20), lens ? L('时钟率 1/2', 'clock rate 1/2') : 'Ω = π/2 · −π/4', 'c-mg');
+      N('pole', offOut(scale(unit([0.35, 0, 1]), 1.0), C0, 20), lens ? L('时钟率 1/2', 'clock rate 1/2') : 'e₁ → e₃ → e₂', 'c-mg');
       if (g.el > 0.02 && g.el < PI / 2 - 0.02) N('apex', offOut(scale(g.apex, 1.02), C0, 24, [0, 6]), g.st ? `${g.st.label} · detGram3 = ${fstr(g.st.gram)}` : `detGram3 ${approx(g.gram, 3)}`, 'c-vi');
       if (!tiny)
         APEX.forEach((st) => {
@@ -1305,8 +1320,9 @@
         K = g.K,
         bottom = [0, 0, sheetZ(K, 0, 0)];
       N('focus', off(bottom, 0, -30), g.st ? `κ<sub>attn</sub> = ${fstr(g.st.k)}` : `κ<sub>attn</sub> ${approx(K, 3)}`, 'c-vi');
-      N('clockWell', off(WELL_CLOCK(K), 0, 24), g.st ? `g₀₀ = ${fstr(g.st.g00)}` : `g₀₀ ${approx(1 - K, 3)}`, 'c-cy');
-      N('clockRim', off(RIM_CLOCK, 0, 24), lens ? L('远处的钟 · g₀₀ = 1', 'far clock · g₀₀ = 1') : 'g₀₀ = 1', 'c-cy');
+      const dial = wellDialText(g), rim = fstr(RIM_TURNS);
+      N('clockWell', off(WELL_CLOCK(K), 0, 24), L(`预算盘 ${dial} 圈`, `budget dial ${dial} turns`), 'c-cy');
+      N('clockRim', off(RIM_CLOCK, 0, 24), L(`井缘盘 ${rim} 圈`, `rim dial ${rim} turn`), 'c-cy');
       N('budget', off([SHEET, SHEET, 0], 0, 16), 'κ<sub>attn</sub> + g₀₀ = 1', 'c-ik');
       if (K > 0.02 && !tiny) N('grad', off([0.86 * cs(TAU / 16), 0.86 * sn(TAU / 16), sheetZ(K, 0.8, 0.33)], 14, 12), lens ? '−∇g₀₀' : '+∇κ<sub>attn</sub>', 'c-ik');
       if (K > 0.02 && !tiny) N('jet', off([-WELL_W * 0.7, -WELL_W * 0.7, sheetZ(K, WELL_W, 0)], -10, -16), lens ? L('r = w 处的井坡', 'slope at r = w') : 'κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩', 'c-ik');
@@ -1622,7 +1638,7 @@
     const NOW = [P.sigma, L('当前', 'current'), 'ring'];
     if (s === 'berry') {
       const g0 = m.berry;
-      $('plotTitle').innerHTML = marks(L('路径谱：顶点从 [1:1:0] 升到 [0:0:1]，detGram3 = p²/(2q² + p²) 与围住的 Ω 一起从 0 增到满，时钟率从 1 降到 1/2', 'The path spectrum: as the apex rises from [1:1:0] to [0:0:1], detGram3 = p²/(2q² + p²) and the enclosed Ω grow from 0 to full while the clock rate falls from 1 to 1/2'));
+      $('plotTitle').innerHTML = marks(L('路径谱：顶点从 [1:1:0] 升到 [0:0:1]，detGram3 = p²/(2q² + p²) 与底边先行闭环的 Ω 一起从 0 增到满，时钟率从 1 降到 1/2', 'The path spectrum: as the apex rises from [1:1:0] to [0:0:1], detGram3 = p²/(2q² + p²) and the floor-first loop’s Ω grow from 0 to full while the clock rate falls from 1 to 1/2'));
       $('plotMeta').innerHTML = marks(g0.st ? `${g0.st.label} · detGram3 = ${fstr(g0.st.gram)}` : `detGram3 ${approx(g0.gram, 3)}`);
       const curve = (fn) => sample(160, (t) => [4 * t, fn(pathGeom(lerpAt(APEX_EL, split(4 * t, 4))))]);
       strip(cv, [[P.violet, 'detGram3'], [P.magenta, 'Ω ÷ (π/2)'], [P.cyan, L('时钟率', 'clock rate')], NOW], [-0.15, 4.15], 0, 1.04, { xTicks: narrow ? [[0, '[1:1:0]'], [2, '[1:1:1]'], [4, '[0:0:1]']] : APEX.map((st) => [st.k, st.label]), yTicks: [[0, '0'], [0.5, '1/2'], [1, '1']] }, (g) => {
@@ -1634,9 +1650,13 @@
       });
     } else if (s === 'well') {
       const g0 = m.well;
-      $('plotTitle').innerHTML = marks(L('注意力焦点 κ<sub>attn</sub> 上：井底 g₀₀ = 1 − κ<sub>attn</sub>、时钟率 √g₀₀ 与被捕获的份额；比较预算 κ<sub>attn</sub> + g₀₀ = 1 不变', 'Over the attention focus κ<sub>attn</sub>: g₀₀ = 1 − κ<sub>attn</sub> at the bottom, the clock rate √g₀₀ and the captured share; the comparison budget κ<sub>attn</sub> + g₀₀ = 1 stays'));
-      $('plotMeta').innerHTML = marks(g0.st ? `κ = ${fstr(g0.st.k)} · ${g0.st.captured}/10` : `κ ${approx(g0.K, 3)}`);
-      strip(cv, [[P.violet, 'g₀₀ = 1 − κ'], [P.cyan, L('时钟率 √g₀₀', 'clock rate √g₀₀')], [P.magenta, L('捕获份额', 'captured share'), 'dot'], [P.ink, 'κ + g₀₀ = 1', 'dash'], NOW], [0, 0.85], 0, 1.04, { xTicks: narrow ? [[0, '0'], [0.5, '1/2'], [0.8, '4/5']] : KAPS.map((k) => [fval(k), fstr(k)]), yTicks: [[0, '0'], [0.5, '1/2'], [1, '1']] }, (g) => {
+      $('plotTitle').innerHTML = marks(L('比较预算 κ<sub>attn</sub> + g₀₀ = 1。静态度规下，静止钟的固有时率 dτ/dt = √g₀₀。', 'The comparison budget κ<sub>attn</sub> + g₀₀ = 1. A clock at rest under the static metric has dτ/dt = √g₀₀.'));
+      const properRate = Math.sqrt(1 - g0.K);
+      const rate = g0.K === 0 ? '= 1' : approx(properRate, 6);
+      const rim = fstr(RIM_TURNS);
+      const properTurns = g0.K === 0 ? `= ${rim}` : approx(fval(RIM_TURNS) * properRate, 6);
+      $('plotMeta').innerHTML = kept(L(`dτ/dt ${rate} · ${rim} × √g₀₀ ${properTurns} 圈`, `dτ/dt ${rate} · ${rim} × √g₀₀ ${properTurns} turns`));
+      strip(cv, [[P.violet, 'g₀₀ = 1 − κ'], [P.cyan, L('固有时率 √g₀₀', 'proper-time rate √g₀₀')], [P.magenta, L('捕获份额', 'captured share'), 'dot'], [P.ink, 'κ + g₀₀ = 1', 'dash'], NOW], [0, 0.85], 0, 1.04, { xTicks: narrow ? [[0, '0'], [0.5, '1/2'], [0.8, '4/5']] : KAPS.map((k) => [fval(k), fstr(k)]), yTicks: [[0, '0'], [0.5, '1/2'], [1, '1']] }, (g) => {
         g.line([[0, 1], [0.85, 0.15]], P.violet, { width: 2 });
         g.line(sample(80, (t) => [0.85 * t, Math.sqrt(1 - 0.85 * t)]), P.cyan, { width: 2 });
         g.hline(1, P.ink, { width: 1.2, dash: [5, 4] });
@@ -1645,7 +1665,7 @@
       });
     } else if (s === 'escape') {
       const g0 = m.escape;
-      $('plotTitle').innerHTML = marks(L('借用份额 b₃ 上：驱动 1/5 + b₃ 在 b₃ = 2/5 处越过拉力 3/5；拱的代价 Δκ₃ 始终不超过 b₃', 'Over the borrowed share b₃: the drive 1/5 + b₃ passes the pull 3/5 at b₃ = 2/5; the tax Δκ₃ of the arch never exceeds b₃'));
+      $('plotTitle').innerHTML = marks(L('借用份额 b₃ 上：驱动 1/5 + b₃ 在 b₃ = 2/5 时等于拉力 3/5，只有 b₃ &gt; 2/5 才能逃逸。拱的代价 Δκ₃ 始终不超过 b₃', 'Over the borrowed share b₃: the drive 1/5 + b₃ equals the pull 3/5 at b₃ = 2/5. Escape requires b₃ &gt; 2/5. The tax Δκ₃ of the arch never exceeds b₃'));
       $('plotMeta').innerHTML = marks(g0.st ? `b₃ = ${fstr(g0.st.b)} · ${g0.st.can ? L('逃逸', 'escapes') : L('滑回', 'slides back')}` : `b₃ ${approx(g0.b, 3)}`);
       strip(cv, [[P.cyan, L('驱动 1/5 + b₃', 'drive 1/5 + b₃')], [P.magenta, L('拉力 3/5', 'pull 3/5')], [P.violet, L('拱的代价 Δκ₃', 'tax of the arch Δκ₃'), 'dot'], [P.ink, 'b₃ = 2/5', 'dash'], NOW], [-0.02, 0.77], 0, 1.04, { xTicks: narrow ? [[0, '0'], [0.4, '2/5'], [0.75, '3/4']] : [...B3.map((b) => [fval(b), fstr(b)]), [0.4, '2/5']], yTicks: [[0, '0'], [0.2, '1/5'], [0.6, '3/5'], [1, '1']] }, (g) => {
         g.line([[0, 0.2], [0.75, 0.95]], P.cyan, { width: 2 });
@@ -1656,7 +1676,7 @@
       });
     } else if (s === 'funnel') {
       const g0 = m.funnel;
-      $('plotTitle').innerHTML = marks(L('迭代次数 n 上：四条轨道的误差 |θₙ − θ*| 都在 Lean 的误差界 (sin 1)ⁿ⁻²(1 − θ*) 之下，并交替变号收缩', 'Over the iterations n: the errors |θₙ − θ*| of the four orbits all stay under the Lean bound (sin 1)ⁿ⁻²(1 − θ*), shrinking with alternating sign'));
+      $('plotTitle').innerHTML = marks(L('四条轨道的绝对误差 |θₙ − θ*| 在 n ≥ 2 时至多为 Lean 误差界 (sin 1)ⁿ⁻²(1 − θ*)', 'For n ≥ 2, the absolute errors |θₙ − θ*| of all four orbits are at most the Lean bound (sin 1)ⁿ⁻²(1 − θ*)'));
       $('plotMeta').innerHTML = marks(g0.f ? `n ${approx(g0.v, 2)}` : `n = ${g0.k}`);
       strip(cv, [[P.magenta, '|θₙ − θ*| · θ₀ = 0, 1.2'], [P.violet, '|θₙ − θ*| · θ₀ = π/2, arctan(1/√2)'], [P.ink, L('Lean 误差界', 'Lean error bound'), 'dash'], NOW], [-0.2, 10.2], 0, 0.9, { xTicks: [0, 2, 4, 6, 8, 10].map((n) => [n, String(n)]), yTicks: [[0, '0'], [0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75']] }, (g) => {
         STARTS.forEach((st) => g.line(st.orbit.map((t, n) => [n, abs(t - THETA_STAR)]), st.col === 'violet' ? P.violet : P.magenta, { width: 1.6 }));
@@ -1680,13 +1700,13 @@
   function readNote() {
     switch (state.scene) {
       case 'berry':
-        return L('对 b = (q, q, p)、n² = 2q² + p²：detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n²，这也是 b 在 e₃ 上的读数。同一个三角形的立体角满足 tan(Ω/2) = p/(n + 2q)，自旋 1/2 的贝里相位是 −Ω/2。读数 κ(·, e₁) 这样的 0 上链沿每条路径的边差之和都是 −1，分不出路径；曲率才分得出。', 'For b = (q, q, p) with n² = 2q² + p²: detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n², which is also the reading of b on e₃. The solid angle of the same triangle satisfies tan(Ω/2) = p/(n + 2q), and the spin-1/2 Berry phase is −Ω/2. A 0-cochain such as the reading κ(·, e₁) has edge differences adding up to −1 along every path and cannot tell the paths apart; the curvature can.');
+        return L('对 b = (q, q, p)、n² = 2q² + p²：detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n²，这也是 b 在 e₃ 上的读数。沿 e₁ → e₂ → b/n → e₁ 的闭环，有向立体角满足 tan(Ω/2) = p/(n + 2q)，自旋 1/2 的贝里相位是 −Ω/2。读数 κ(·, e₁) 这样的 0 上链沿每条路径的边差之和都是 −1，分不出路径；曲率才分得出。', 'For b = (q, q, p) with n² = 2q² + p²: detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n², which is also the reading of b on e₃. For the loop e₁ → e₂ → b/n → e₁, the oriented solid angle satisfies tan(Ω/2) = p/(n + 2q) and the spin-1/2 Berry phase is −Ω/2. A 0-cochain such as the reading κ(·, e₁) has edge differences adding up to −1 along every path and cannot tell the paths apart; the curvature can.');
       case 'well':
-        return L('井形 κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) 是射影圆读数 κ = 1/(1 + x²) 乘以 κ<sub>attn</sub>，x = r/w；在 x = 1 处它的二阶射流是 κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩。比较预算按 FRACTRAN [3/2, 5/2] 记账：30 个单位里有 30κ<sub>attn</sub> 个从 2 移到 3，第二条规则永远轮不到，指数之和始终是 30。', 'The well κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) is the projective-circle reading κ = 1/(1 + x²) times κ<sub>attn</sub>, with x = r/w; at x = 1 its second-order jet is κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩. The comparison budget is kept by FRACTRAN [3/2, 5/2]: 30κ<sub>attn</sub> of 30 units move from 2 to 3, the second rule never gets its turn, and the exponents always add up to 30.');
+        return L('井形 κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) 是射影圆读数 κ = 1/(1 + x²) 乘以 κ<sub>attn</sub>，x = r/w。在 r = w 处井形值为 κ<sub>attn</sub>/2。在 x = 1 处它的二阶射流是 κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩。五个注意力档位用 FRACTRAN [3/2, 5/2] 记账。只有 30κ<sub>attn</sub> 为整数时，才表示从质数 2 的指数向质数 3 的指数逐步转移的单位数。第二条规则永远轮不到，指数之和始终是 30。', 'The well κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) is the projective-circle reading κ = 1/(1 + x²) times κ<sub>attn</sub>, with x = r/w. Its value at r = w is κ<sub>attn</sub>/2. Its second-order jet at x = 1 is κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩. FRACTRAN [3/2, 5/2] accounts for the comparison budget at the five attention chips. The value 30κ<sub>attn</sub> counts the units transferred from the exponent of 2 to the exponent of 3 when it is an integer. The second rule never fires, and the exponents always add up to 30.');
       case 'escape':
-        return L('canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull，即 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5。拱是代价 Δκ₃ = detGram3(e₁, [q:q:p], e₂) 不超过 b₃ 的最高站点：b₃ = 0、1/4、1/2、3/4 依次取 [1:1:0]、[2:2:1]、[1:1:1]、[1:1:2]，代价 0、1/9、1/3、2/3。', 'canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull, that is 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5. The arch is the highest station whose tax Δκ₃ = detGram3(e₁, [q:q:p], e₂) does not exceed b₃: b₃ = 0, 1/4, 1/2 and 3/4 take [1:1:0], [2:2:1], [1:1:1] and [1:1:2] at the taxes 0, 1/9, 1/3 and 2/3.');
+        return L('canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull，即 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5。四个借用份额档位各取代价 Δκ₃ = detGram3(e₁, [q:q:p], e₂) 不超过 b₃ 的最高拱顶。b₃ = 0、1/4、1/2、3/4 依次取 [1:1:0]、[2:2:1]、[1:1:1]、[1:1:2]，代价 0、1/9、1/3、2/3。两档之间，滑杆按仰角线性插值拱顶，再计算该拱的代价。', 'canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull, that is 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5. Each of the four borrow chips selects the highest arch apex whose tax Δκ₃ = detGram3(e₁, [q:q:p], e₂) is at most b₃. The chips b₃ = 0, 1/4, 1/2 and 3/4 select [1:1:0], [2:2:1], [1:1:1] and [1:1:2] at costs 0, 1/9, 1/3 and 2/3. Between chips, the slider interpolates the apex elevation linearly and calculates the tax from that elevation.');
       case 'funnel':
-        return L('cos 在两步之内把任何实数送进 [cos 1, 1]，在那里是常数 sin 1 &lt; 1 的压缩，所以从任何起点出发都收敛到唯一的 θ*；相邻误差之比趋于 −sin θ* ≈ −0.6736。有理映射 κ ↦ 1 − κ 的导数是 −1，不是压缩：它的不动点 κ* = 1/2 是精确的，别的起点却只会来回往返。', 'Within two steps cos sends every real number into [cos 1, 1], where it contracts with the constant sin 1 &lt; 1, so every start converges to the unique θ*; the ratio of consecutive errors tends to −sin θ* ≈ −0.6736. The rational map κ ↦ 1 − κ has derivative −1 and is no contraction: its fixed point κ* = 1/2 is exact, but every other start only swings back and forth.');
+        return L('cos 在两步之内把任何实数送进 [cos 1, 1]，在那里是常数 sin 1 &lt; 1 的压缩，所以从任何起点出发都收敛到唯一的 θ*。若轨道始终未到达 θ*，相邻带符号误差之比趋于 −sin θ* ≈ −0.6736。有理映射 κ ↦ 1 − κ 的导数是 −1，不是压缩：它的不动点 κ* = 1/2 是精确的，别的起点却只会来回往返。', 'Within two steps cos sends every real number into [cos 1, 1], where it contracts with the constant sin 1 &lt; 1, so every start converges to the unique θ*. If the orbit never reaches θ*, the ratio of consecutive signed errors tends to −sin θ* ≈ −0.6736. The rational map κ ↦ 1 − κ has derivative −1 and is no contraction: its fixed point κ* = 1/2 is exact, but every other start only swings back and forth.');
       default:
         return L('扭曲对角 diagonal(f, g)(a) = f(g(a, a)) 与第 a 行在第 a 格一定不同，除非 g(a, a) 是 f 的不动点。f(κ) = 1 − κ 在 {0, 1} 上没有不动点，所以这样的表都让对角逃出（Lean 陈述的第 (3) 条）；在 {0, 1/2, 1} 上，只要有一行落在扭曲对角上，它的对角格就是 1/2。', 'The twisted diagonal diagonal(f, g)(a) = f(g(a, a)) differs from row a in cell a unless g(a, a) is a fixed point of f. f(κ) = 1 − κ has no fixed point on {0, 1}, so every such table lets the diagonal escape (part (3) of the Lean statement); on {0, 1/2, 1}, whenever a row lands on the twisted diagonal, its diagonal cell is 1/2.');
     }
@@ -2158,8 +2178,8 @@
       e = B.escape,
       t = B.tables;
     return say(
-      `打开页面时由脚本用整数与分数现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：站点 ${list(B.spectrum.map((s) => s.label))} 的 detGram3(e₁, [q:q:p], e₂) 依次为 ${list(B.spectrum.map((s) => s.gram))}，与 p²/(2q² + p²) 相符 ${count(B.spectrum, (s) => s.ok)}/5，≥ 0 的有 ${count(B.spectrum, (s) => s.nonneg)}/5；三锚公式与格拉姆矩阵按余子式展开的行列式在整数向量上相等，除以范数之积又等于 detGram3 的有 ${count(B.anchor, (s) => s.ok)}/5（[1:1:1] 给出 ${B.anchor[2].formula}，[1:1:2] 给出 ${B.anchor[3].formula}）；triad(b, e₁, b) 依次为 ${list(B.doubled.map((d) => d.doubled))}，detGram3(e₁, b, triad(b, e₁, b)) = 0 的有 ${count(B.doubled, (d) => d.zero)}/5；detGram3(1, pHalf, qHalf) = ${B.quarter}；tan(Ω/2) 与 0、1/7、2 − √3、√6 − 2、1 相符 ${count(B.omega, (o) => o.tanOk)}/5，Ω ≈ ${list(B.omega.map((o) => fix(o.deg, 3) + '°'))}，墨色切向量绕 e₁ → e₂ → b → e₁ 一圈的转角 ≈ ${list(B.omega.map((o) => fix(o.turnDeg, 3) + '°'))}，路长 ≈ ${list(B.omega.map((o) => fix(o.len, 3) + '°'))}，时钟率 ≈ ${list(B.omega.map((o) => fix(o.rate, 4)))}；2 × 2 有理矩阵直接相乘得 tripleBargmann(e₃, e₁, e₂) = ${B.bargmann.lean1}、tripleBargmann(e₃, e₁, −e₂) = ${B.bargmann.lean2}；回路 ${lp[0].name} 的 S = ${lp[0].S}、D = ${lp[0].D}，S² + D² = ${lp[0].lhs}，2(1 + a·b)(1 + b·c)(1 + c·a) = ${lp[0].rhs}，三重迹 ${lp[0].trace}，回程相位 −arctan(D/S) ≈ ${fix(lp[0].phase, 6)}；回路 ${lp[1].name}（b = (2, 2, 1)/3）的 S = ${lp[1].S}、D = ${lp[1].D}，S² + D² = ${lp[1].lhs} = ${lp[1].rhs}，三重迹 ${lp[1].trace}；0 上链 κ(·, e₁) 沿五条路径的边差之和都是 ${B.cochain[0].path}（= κ(e₂, e₁) − κ(e₁, e₁)），绕五个回路都是 ${B.cochain[0].loop}。卡 2：κ<sub>attn</sub> = ${list(w.map((x) => x.k))} 时 g₀₀ = ${list(w.map((x) => x.g00))}，κ<sub>attn</sub> + g₀₀ = 1 的有 ${count(w, (x) => x.budget === '1')}/5；使 κ(p, q) = κ<sub>attn</sub> 的整数比 [p:q] 依次为 ${list(w.map((x) => (x.pq ? `[${x.pq[0]}:${x.pq[1]}]` : '—')))}（1/3 没有），在这些点上 κ + spread = 1；取 r₁ = 1、r₂ = 4、2M = κ<sub>attn</sub>，红移比的平方 4(1 − κ<sub>attn</sub>)/(4 − κ<sub>attn</sub>) = ${list(w.filter((x) => x.red2).map((x) => x.red2))}，都在 0 与 1 之间（${count(w, (x) => x.redOk)}/4）；十条路径中被捕获的有 ${list(w.map((x) => x.captured))} 条；kappaJetAt(1) = ⟨${B.jet.join(', ')}⟩；FRACTRAN [3/2, 5/2] 从 2³⁰ 走 ${list(w.map((x) => x.fr.steps))} 步后依次是 ${list(w.map((x) => `2^${x.fr.two} · 3^${x.fr.three}`))}，5 的指数都是 0；前 30 步中 step 与 Step 一致 ${B.fractran.iffOk}/30、第二条规则的候选不是后继 ${B.fractran.detOk}/30，30 步后是 3^${B.fractran.endThree}，${B.fractran.halted ? '没有规则可用' : '仍可继续'}，再走 1 到 5 步不变 ${B.fractran.stable}/5。卡 3：b₃ = ${list(e.map((x) => x.b))} 时驱动 1/5 + b₃ = ${list(e.map((x) => x.drive))}，大于 3/5 的有 ${list(e.map((x) => (x.can ? '是' : '否')))}，阈值 b₃ = ${B.threshold}；行者被推到路长的 ${list(e.map((x) => x.reach))}；拱依次取 ${list(e.map((x) => x.arch))}，代价 Δκ₃ = ${list(e.map((x) => x.tax))}，不超过 b₃ 的有 ${count(e, (x) => x.paid)}/4。卡 4：θ* ≈ ${fix(B.theta.star, 9)}（≈ ${fix(B.theta.deg, 4)}°），|cos θ* − θ*| ≈ ${sci(B.theta.fixedDev)}，sin θ* ≈ ${fix(B.theta.sin, 6)}；四个起点的误差 |cos<sup>[n+2]</sup> x − θ*| 在 n = 0 到 8 共 ${B.bound.all} 处不超过 (sin 1)ⁿ(1 − θ*) 的有 ${B.bound.ok}/${B.bound.all}；从 0.3 出发第 31 与第 30 步误差之比 ≈ ${fix(B.theta.ratio, 6)}，与 −sin θ* 相差 ${sci(B.theta.ratioDev)}；κ ↦ 1 − κ 把 ${B.kstar.k} 送回自己，从 1/5 出发 ${B.kstar.cycle.join(' → ')}；[1:1] 的 κ + spread = ${B.kstar.waist}；[1:1:1] 在 e₁、e₂、e₃ 上的读数 ${list(B.kstar.axisReadings)}，detGram3(e₁, [1:1:1], e₂) = ${B.kstar.axis}；外部预算 ${B.kstar.outer} &lt; κ* = 1/2，能否改动本源：${B.kstar.alter ? '能' : '否'}。卡 5：目录表的扭曲对角 (${t.sub.twisted.join(', ')})，四行的缺口 ${list(t.sub.deficits)}，${t.sub.escaped ? '逃出表外' : '落在表内'}；本源表的扭曲对角 (${t.root.twisted.join(', ')}) 就是 a₀ 行，四行的缺口 ${list(t.root.deficits)}，f(g(a₀, a₀)) = g(a₀, a₀) = ${t.root.fixed}；{0, 1} 上的 3 × 3 表 ${t.bits3.all} 张中逃逸的 ${t.bits3.esc} 张，4 × 4 表 ${t.bits4.all} 张中逃逸的 ${t.bits4.esc} 张；{0, 1/2, 1} 上的 2 × 2 表 ${t.halves.all} 张中有 ${t.halves.lands} 张落地，落地行的对角格是 1/2 的有 ${t.halves.fixedOk}/${t.halves.lands}；f₀ = id、g₀ = 常值 true 时${t.unitEscaped ? '逃逸' : '不逃逸'}；ψ<sub>X</sub>ψ<sub>Y</sub> = ${B.order.XY}、ψ<sub>Y</sub>ψ<sub>X</sub> = ${B.order.YX}，范数平方 ${list(B.order.n2)}，乘以门 (1, 0, −2, 0) 依次得 ${B.order.xa}${B.order.stepXY ? ' = 5ψ<sub>X</sub>' : ''} 与 ${B.order.ya}${B.order.enabledYX ? '' : '，后者不能被 5 整除'}。数值演示，不是证明。`,
-      `Computed in integers and fractions by the script when the page opens, single instances of the theorems and literature results above; it does not check their hypotheses. Card 1: at the stations ${list(B.spectrum.map((s) => s.label))}, detGram3(e₁, [q:q:p], e₂) is ${list(B.spectrum.map((s) => s.gram))}, matching p²/(2q² + p²) at ${count(B.spectrum, (s) => s.ok)}/5 and ≥ 0 at ${count(B.spectrum, (s) => s.nonneg)}/5; the three-anchor formula equals the cofactor determinant of the Gram matrix of the integer vectors and, divided by the product of the norms, equals detGram3 at ${count(B.anchor, (s) => s.ok)}/5 ([1:1:1] gives ${B.anchor[2].formula}, [1:1:2] gives ${B.anchor[3].formula}); triad(b, e₁, b) is ${list(B.doubled.map((d) => d.doubled))}, and detGram3(e₁, b, triad(b, e₁, b)) = 0 at ${count(B.doubled, (d) => d.zero)}/5; detGram3(1, pHalf, qHalf) = ${B.quarter}; tan(Ω/2) matches 0, 1/7, 2 − √3, √6 − 2 and 1 at ${count(B.omega, (o) => o.tanOk)}/5, Ω ≈ ${list(B.omega.map((o) => fix(o.deg, 3) + '°'))}, the ink tangent vector carried once round e₁ → e₂ → b → e₁ turns by ≈ ${list(B.omega.map((o) => fix(o.turnDeg, 3) + '°'))}, the paths are ≈ ${list(B.omega.map((o) => fix(o.len, 3) + '°'))} long and the clock rates ≈ ${list(B.omega.map((o) => fix(o.rate, 4)))}; multiplying rational 2 × 2 matrices gives tripleBargmann(e₃, e₁, e₂) = ${B.bargmann.lean1} and tripleBargmann(e₃, e₁, −e₂) = ${B.bargmann.lean2}; the loop ${lp[0].name} has S = ${lp[0].S}, D = ${lp[0].D}, S² + D² = ${lp[0].lhs} and 2(1 + a·b)(1 + b·c)(1 + c·a) = ${lp[0].rhs}, triple trace ${lp[0].trace} and return phase −arctan(D/S) ≈ ${fix(lp[0].phase, 6)}; the loop ${lp[1].name} (b = (2, 2, 1)/3) has S = ${lp[1].S}, D = ${lp[1].D}, S² + D² = ${lp[1].lhs} = ${lp[1].rhs} and triple trace ${lp[1].trace}; the edge differences of the 0-cochain κ(·, e₁) add up to ${B.cochain[0].path} along each of the five paths (= κ(e₂, e₁) − κ(e₁, e₁)) and to ${B.cochain[0].loop} round each of the five loops. Card 2: for κ<sub>attn</sub> = ${list(w.map((x) => x.k))}, g₀₀ = ${list(w.map((x) => x.g00))}, with κ<sub>attn</sub> + g₀₀ = 1 at ${count(w, (x) => x.budget === '1')}/5; the integer ratios [p:q] with κ(p, q) = κ<sub>attn</sub> are ${list(w.map((x) => (x.pq ? `[${x.pq[0]}:${x.pq[1]}]` : '—')))} (none for 1/3), and κ + spread = 1 at them; with r₁ = 1, r₂ = 4 and 2M = κ<sub>attn</sub> the squared redshift ratio 4(1 − κ<sub>attn</sub>)/(4 − κ<sub>attn</sub>) is ${list(w.filter((x) => x.red2).map((x) => x.red2))}, between 0 and 1 at ${count(w, (x) => x.redOk)}/4; ${list(w.map((x) => x.captured))} of the ten paths are captured; kappaJetAt(1) = ⟨${B.jet.join(', ')}⟩; FRACTRAN [3/2, 5/2] run from 2³⁰ for ${list(w.map((x) => x.fr.steps))} steps gives ${list(w.map((x) => `2^${x.fr.two} · 3^${x.fr.three}`))}, with exponent 0 on 5 every time; over the first 30 steps step agrees with Step at ${B.fractran.iffOk}/30 and the candidate of the second rule is not a successor at ${B.fractran.detOk}/30; after 30 steps the state is 3^${B.fractran.endThree}, ${B.fractran.halted ? 'no rule applies' : 'a rule still applies'}, and 1 to 5 further steps leave it at ${B.fractran.stable}/5. Card 3: for b₃ = ${list(e.map((x) => x.b))} the drive 1/5 + b₃ is ${list(e.map((x) => x.drive))}, above 3/5: ${list(e.map((x) => (x.can ? 'yes' : 'no')))}, the threshold being b₃ = ${B.threshold}; the walker gets ${list(e.map((x) => x.reach))} of the way; the arches are ${list(e.map((x) => x.arch))} at the taxes Δκ₃ = ${list(e.map((x) => x.tax))}, no more than b₃ at ${count(e, (x) => x.paid)}/4. Card 4: θ* ≈ ${fix(B.theta.star, 9)} (≈ ${fix(B.theta.deg, 4)}°), |cos θ* − θ*| ≈ ${sci(B.theta.fixedDev)}, sin θ* ≈ ${fix(B.theta.sin, 6)}; the errors |cos<sup>[n+2]</sup> x − θ*| of the four starts for n = 0 to 8 stay within (sin 1)ⁿ(1 − θ*) at ${B.bound.ok}/${B.bound.all}; from 0.3 the ratio of the errors at steps 31 and 30 is ≈ ${fix(B.theta.ratio, 6)}, ${sci(B.theta.ratioDev)} from −sin θ*; κ ↦ 1 − κ sends ${B.kstar.k} to itself and runs ${B.kstar.cycle.join(' → ')} from 1/5; [1:1] has κ + spread = ${B.kstar.waist}; [1:1:1] reads ${list(B.kstar.axisReadings)} on e₁, e₂ and e₃, and detGram3(e₁, [1:1:1], e₂) = ${B.kstar.axis}; the outer budget ${B.kstar.outer} &lt; κ* = 1/2, root alterable: ${B.kstar.alter ? 'yes' : 'no'}. Card 5: the twisted diagonal of the catalog is (${t.sub.twisted.join(', ')}), its four rows differ from it in ${list(t.sub.deficits)} cells, and it ${t.sub.escaped ? 'escapes the table' : 'lands in the table'}; the twisted diagonal (${t.root.twisted.join(', ')}) of the root table is its row a₀, the deficits are ${list(t.root.deficits)}, and f(g(a₀, a₀)) = g(a₀, a₀) = ${t.root.fixed}; over {0, 1}, ${t.bits3.esc} of ${t.bits3.all} tables of size 3 × 3 and ${t.bits4.esc} of ${t.bits4.all} of size 4 × 4 escape; over {0, 1/2, 1}, ${t.halves.lands} of the ${t.halves.all} tables of size 2 × 2 land, with the diagonal cell of the landing row equal to 1/2 at ${t.halves.fixedOk}/${t.halves.lands}; f₀ = id with the constant g₀ = true ${t.unitEscaped ? 'escapes' : 'does not escape'}; ψ<sub>X</sub>ψ<sub>Y</sub> = ${B.order.XY} and ψ<sub>Y</sub>ψ<sub>X</sub> = ${B.order.YX} have squared norms ${list(B.order.n2)}, and times the gate (1, 0, −2, 0) they give ${B.order.xa}${B.order.stepXY ? ' = 5ψ<sub>X</sub>' : ''} and ${B.order.ya}${B.order.enabledYX ? '' : ', the latter not divisible by 5'}. A numerical illustration, not a proof.`
+      `页面打开时，脚本用整数和分数精确核对格拉姆行列式、巴格曼迹、时钟井预算、档位逃逸不等式、FRACTRAN 步进和有限表格等例子。三角函数、平行移动、弧长、贝里相位、余弦迭代和时钟井轨迹用浮点计算。卡 1：站点 ${list(B.spectrum.map((s) => s.label))} 的 detGram3(e₁, [q:q:p], e₂) 依次为 ${list(B.spectrum.map((s) => s.gram))}，与 p²/(2q² + p²) 相符 ${count(B.spectrum, (s) => s.ok)}/5，≥ 0 的有 ${count(B.spectrum, (s) => s.nonneg)}/5；三锚公式与格拉姆矩阵按余子式展开的行列式在整数向量上相等，除以范数之积又等于 detGram3 的有 ${count(B.anchor, (s) => s.ok)}/5（[1:1:1] 给出 ${B.anchor[2].formula}，[1:1:2] 给出 ${B.anchor[3].formula}）；triad(b, e₁, b) 依次为 ${list(B.doubled.map((d) => d.doubled))}，detGram3(e₁, b, triad(b, e₁, b)) = 0 的有 ${count(B.doubled, (d) => d.zero)}/5；detGram3(1, pHalf, qHalf) = ${B.quarter}；tan(Ω/2) 与 0、1/7、2 − √3、√6 − 2、1 相符 ${count(B.omega, (o) => o.tanOk)}/5，Ω ≈ ${list(B.omega.map((o) => fix(o.deg, 3) + '°'))}，墨色切向量绕 e₁ → e₂ → b → e₁ 一圈的转角 ≈ ${list(B.omega.map((o) => fix(o.turnDeg, 3) + '°'))}，路长 ≈ ${list(B.omega.map((o) => fix(o.len, 3) + '°'))}，时钟率 ≈ ${list(B.omega.map((o) => fix(o.rate, 4)))}；2 × 2 有理矩阵直接相乘得 tripleBargmann(e₃, e₁, e₂) = ${B.bargmann.lean1}、tripleBargmann(e₃, e₁, −e₂) = ${B.bargmann.lean2}；回路 ${lp[0].name} 的 S = ${lp[0].S}、D = ${lp[0].D}，S² + D² = ${lp[0].lhs}，2(1 + a·b)(1 + b·c)(1 + c·a) = ${lp[0].rhs}，三重迹 ${lp[0].trace}，回程相位 −arctan(D/S) ≈ ${fix(lp[0].phase, 6)}；回路 ${lp[1].name}（b = (2, 2, 1)/3）的 S = ${lp[1].S}、D = ${lp[1].D}，S² + D² = ${lp[1].lhs} = ${lp[1].rhs}，三重迹 ${lp[1].trace}；0 上链 κ(·, e₁) 沿五条路径的边差之和都是 ${B.cochain[0].path}（= κ(e₂, e₁) − κ(e₁, e₁)），绕五个回路都是 ${B.cochain[0].loop}。卡 2：κ<sub>attn</sub> = ${list(w.map((x) => x.k))} 时 g₀₀ = ${list(w.map((x) => x.g00))}，κ<sub>attn</sub> + g₀₀ = 1 的有 ${count(w, (x) => x.budget === '1')}/5；使 κ(p, q) = κ<sub>attn</sub> 的整数比 [p:q] 依次为 ${list(w.map((x) => (x.pq ? `[${x.pq[0]}:${x.pq[1]}]` : '—')))}（1/3 没有），在这些点上 κ + spread = 1；取 r₁ = 1、r₂ = 4、2M = κ<sub>attn</sub>，红移比的平方 4(1 − κ<sub>attn</sub>)/(4 − κ<sub>attn</sub>) = ${list(w.filter((x) => x.red2).map((x) => x.red2))}，都在 0 与 1 之间（${count(w, (x) => x.redOk)}/4）；每档对十条入射路径做浮点 RK4 积分，步长 0.01，每条最多 500 步。到第 500 步（t = 5）为止，每一步都留在时钟面内的路径才计为捕获，各档依次为 ${list(w.map((x) => x.captured))} 条。单位幅值的射流 kappaJetAt(1) = ⟨${B.jet.join(', ')}⟩；FRACTRAN [3/2, 5/2] 从 2³⁰ 走 ${list(w.map((x) => x.fr.steps))} 步后依次是 ${list(w.map((x) => `2^${x.fr.two} · 3^${x.fr.three}`))}，5 的指数都是 0；前 30 步中 step 与 Step 一致 ${B.fractran.iffOk}/30、第二条规则的候选不是后继 ${B.fractran.detOk}/30，30 步后是 3^${B.fractran.endThree}，${B.fractran.halted ? '没有规则可用' : '仍可继续'}，再走 1 到 5 步不变 ${B.fractran.stable}/5。卡 3：b₃ = ${list(e.map((x) => x.b))} 时驱动 1/5 + b₃ = ${list(e.map((x) => x.drive))}，大于 3/5 的有 ${list(e.map((x) => (x.can ? '是' : '否')))}，阈值 b₃ = ${B.threshold}；行者被推到路长的 ${list(e.map((x) => x.reach))}；拱依次取 ${list(e.map((x) => x.arch))}，代价 Δκ₃ = ${list(e.map((x) => x.tax))}，不超过 b₃ 的有 ${count(e, (x) => x.paid)}/4。卡 4：θ* ≈ ${fix(B.theta.star, 9)}（≈ ${fix(B.theta.deg, 4)}°），|cos θ* − θ*| ≈ ${sci(B.theta.fixedDev)}，sin θ* ≈ ${fix(B.theta.sin, 6)}；四个起点的误差 |cos<sup>[n+2]</sup> x − θ*| 在 n = 0 到 8 共 ${B.bound.all} 处不超过 (sin 1)ⁿ(1 − θ*) 的有 ${B.bound.ok}/${B.bound.all}；从 0.3 出发第 31 与第 30 步误差之比 ≈ ${fix(B.theta.ratio, 6)}，与 −sin θ* 相差 ${sci(B.theta.ratioDev)}；κ ↦ 1 − κ 把 ${B.kstar.k} 送回自己，从 1/5 出发 ${B.kstar.cycle.join(' → ')}；[1:1] 的 κ + spread = ${B.kstar.waist}；[1:1:1] 在 e₁、e₂、e₃ 上的读数 ${list(B.kstar.axisReadings)}，detGram3(e₁, [1:1:1], e₂) = ${B.kstar.axis}；外部预算 ${B.kstar.outer} &lt; κ* = 1/2，能否改动本源：${B.kstar.alter ? '能' : '否'}。卡 5：目录表的扭曲对角 (${t.sub.twisted.join(', ')})，四行的缺口 ${list(t.sub.deficits)}，${t.sub.escaped ? '逃出表外' : '落在表内'}；本源表的扭曲对角 (${t.root.twisted.join(', ')}) 就是 a₀ 行，四行的缺口 ${list(t.root.deficits)}，f(g(a₀, a₀)) = g(a₀, a₀) = ${t.root.fixed}；{0, 1} 上的 3 × 3 表 ${t.bits3.all} 张中逃逸的 ${t.bits3.esc} 张，4 × 4 表 ${t.bits4.all} 张中逃逸的 ${t.bits4.esc} 张；{0, 1/2, 1} 上的 2 × 2 表 ${t.halves.all} 张中有 ${t.halves.lands} 张落地，落地行的对角格是 1/2 的有 ${t.halves.fixedOk}/${t.halves.lands}；f₀ = id、g₀ = 常值 true 时${t.unitEscaped ? '逃逸' : '不逃逸'}；ψ<sub>X</sub>ψ<sub>Y</sub> = ${B.order.XY}、ψ<sub>Y</sub>ψ<sub>X</sub> = ${B.order.YX}，范数平方 ${list(B.order.n2)}，乘以门 (1, 0, −2, 0) 依次得 ${B.order.xa}${B.order.stepXY ? ' = 5ψ<sub>X</sub>' : ''} 与 ${B.order.ya}${B.order.enabledYX ? '' : '，后者不能被 5 整除'}。数值演示，不是证明。`,
+      `At page load, the script uses exact integer and fraction arithmetic for checks such as Gram determinants, Bargmann traces, clock-well budgets, escape inequalities at the chips, FRACTRAN steps and finite tables. It uses floating-point arithmetic for trigonometry, parallel transport, arc lengths, Berry phases, cosine iteration and clock-well trajectories. Card 1: at the stations ${list(B.spectrum.map((s) => s.label))}, detGram3(e₁, [q:q:p], e₂) is ${list(B.spectrum.map((s) => s.gram))}, matching p²/(2q² + p²) at ${count(B.spectrum, (s) => s.ok)}/5 and ≥ 0 at ${count(B.spectrum, (s) => s.nonneg)}/5; the three-anchor formula equals the cofactor determinant of the Gram matrix of the integer vectors and, divided by the product of the norms, equals detGram3 at ${count(B.anchor, (s) => s.ok)}/5 ([1:1:1] gives ${B.anchor[2].formula}, [1:1:2] gives ${B.anchor[3].formula}); triad(b, e₁, b) is ${list(B.doubled.map((d) => d.doubled))}, and detGram3(e₁, b, triad(b, e₁, b)) = 0 at ${count(B.doubled, (d) => d.zero)}/5; detGram3(1, pHalf, qHalf) = ${B.quarter}; tan(Ω/2) matches 0, 1/7, 2 − √3, √6 − 2 and 1 at ${count(B.omega, (o) => o.tanOk)}/5, Ω ≈ ${list(B.omega.map((o) => fix(o.deg, 3) + '°'))}, the ink tangent vector carried once round e₁ → e₂ → b → e₁ turns by ≈ ${list(B.omega.map((o) => fix(o.turnDeg, 3) + '°'))}, the paths are ≈ ${list(B.omega.map((o) => fix(o.len, 3) + '°'))} long and the clock rates ≈ ${list(B.omega.map((o) => fix(o.rate, 4)))}; multiplying rational 2 × 2 matrices gives tripleBargmann(e₃, e₁, e₂) = ${B.bargmann.lean1} and tripleBargmann(e₃, e₁, −e₂) = ${B.bargmann.lean2}; the loop ${lp[0].name} has S = ${lp[0].S}, D = ${lp[0].D}, S² + D² = ${lp[0].lhs} and 2(1 + a·b)(1 + b·c)(1 + c·a) = ${lp[0].rhs}, triple trace ${lp[0].trace} and return phase −arctan(D/S) ≈ ${fix(lp[0].phase, 6)}; the loop ${lp[1].name} (b = (2, 2, 1)/3) has S = ${lp[1].S}, D = ${lp[1].D}, S² + D² = ${lp[1].lhs} = ${lp[1].rhs} and triple trace ${lp[1].trace}; the edge differences of the 0-cochain κ(·, e₁) add up to ${B.cochain[0].path} along each of the five paths (= κ(e₂, e₁) − κ(e₁, e₁)) and to ${B.cochain[0].loop} round each of the five loops. Card 2: for κ<sub>attn</sub> = ${list(w.map((x) => x.k))}, g₀₀ = ${list(w.map((x) => x.g00))}, with κ<sub>attn</sub> + g₀₀ = 1 at ${count(w, (x) => x.budget === '1')}/5; the integer ratios [p:q] with κ(p, q) = κ<sub>attn</sub> are ${list(w.map((x) => (x.pq ? `[${x.pq[0]}:${x.pq[1]}]` : '—')))} (none for 1/3), and κ + spread = 1 at them; with r₁ = 1, r₂ = 4 and 2M = κ<sub>attn</sub> the squared redshift ratio 4(1 − κ<sub>attn</sub>)/(4 − κ<sub>attn</sub>) is ${list(w.filter((x) => x.red2).map((x) => x.red2))}, between 0 and 1 at ${count(w, (x) => x.redOk)}/4. At each station the script integrates ten incoming paths with floating-point RK4, using a step size of 0.01 and at most 500 steps per path. It counts a path as captured if it stays inside the sheet at every step through step 500 (t = 5). The counts are ${list(w.map((x) => x.captured))}, respectively. The unit-amplitude profile has jet kappaJetAt(1) = ⟨${B.jet.join(', ')}⟩. FRACTRAN [3/2, 5/2] run from 2³⁰ for ${list(w.map((x) => x.fr.steps))} steps gives ${list(w.map((x) => `2^${x.fr.two} · 3^${x.fr.three}`))}, with exponent 0 on 5 every time; over the first 30 steps step agrees with Step at ${B.fractran.iffOk}/30 and the candidate of the second rule is not a successor at ${B.fractran.detOk}/30; after 30 steps the state is 3^${B.fractran.endThree}, ${B.fractran.halted ? 'no rule applies' : 'a rule still applies'}, and 1 to 5 further steps leave it at ${B.fractran.stable}/5. Card 3: for b₃ = ${list(e.map((x) => x.b))} the drive 1/5 + b₃ is ${list(e.map((x) => x.drive))}, above 3/5: ${list(e.map((x) => (x.can ? 'yes' : 'no')))}, the threshold being b₃ = ${B.threshold}; the walker gets ${list(e.map((x) => x.reach))} of the way; the arches are ${list(e.map((x) => x.arch))} at the taxes Δκ₃ = ${list(e.map((x) => x.tax))}, no more than b₃ at ${count(e, (x) => x.paid)}/4. Card 4: θ* ≈ ${fix(B.theta.star, 9)} (≈ ${fix(B.theta.deg, 4)}°), |cos θ* − θ*| ≈ ${sci(B.theta.fixedDev)}, sin θ* ≈ ${fix(B.theta.sin, 6)}; the errors |cos<sup>[n+2]</sup> x − θ*| of the four starts for n = 0 to 8 stay within (sin 1)ⁿ(1 − θ*) at ${B.bound.ok}/${B.bound.all}; from 0.3 the ratio of the errors at steps 31 and 30 is ≈ ${fix(B.theta.ratio, 6)}, ${sci(B.theta.ratioDev)} from −sin θ*; κ ↦ 1 − κ sends ${B.kstar.k} to itself and runs ${B.kstar.cycle.join(' → ')} from 1/5; [1:1] has κ + spread = ${B.kstar.waist}; [1:1:1] reads ${list(B.kstar.axisReadings)} on e₁, e₂ and e₃, and detGram3(e₁, [1:1:1], e₂) = ${B.kstar.axis}; the outer budget ${B.kstar.outer} &lt; κ* = 1/2, root alterable: ${B.kstar.alter ? 'yes' : 'no'}. Card 5: the twisted diagonal of the catalog is (${t.sub.twisted.join(', ')}), its four rows differ from it in ${list(t.sub.deficits)} cells, and it ${t.sub.escaped ? 'escapes the table' : 'lands in the table'}; the twisted diagonal (${t.root.twisted.join(', ')}) of the root table is its row a₀, the deficits are ${list(t.root.deficits)}, and f(g(a₀, a₀)) = g(a₀, a₀) = ${t.root.fixed}; over {0, 1}, ${t.bits3.esc} of ${t.bits3.all} tables of size 3 × 3 and ${t.bits4.esc} of ${t.bits4.all} of size 4 × 4 escape; over {0, 1/2, 1}, ${t.halves.lands} of the ${t.halves.all} tables of size 2 × 2 land, with the diagonal cell of the landing row equal to 1/2 at ${t.halves.fixedOk}/${t.halves.lands}; f₀ = id with the constant g₀ = true ${t.unitEscaped ? 'escapes' : 'does not escape'}; ψ<sub>X</sub>ψ<sub>Y</sub> = ${B.order.XY} and ψ<sub>Y</sub>ψ<sub>X</sub> = ${B.order.YX} have squared norms ${list(B.order.n2)}, and times the gate (1, 0, −2, 0) they give ${B.order.xa}${B.order.stepXY ? ' = 5ψ<sub>X</sub>' : ''} and ${B.order.ya}${B.order.enabledYX ? '' : ', the latter not divisible by 5'}. A numerical illustration, not a proof.`
     );
   }
   for (const [lang, say] of [
