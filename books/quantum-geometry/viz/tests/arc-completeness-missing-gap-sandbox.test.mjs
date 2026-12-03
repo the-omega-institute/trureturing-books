@@ -307,6 +307,39 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         && shown.seam === expectedSeam && shown.bridge === lambda && returnDrawn === seamDrawn,
         JSON.stringify({ shown, bridge: current.bridge, returnDrawn }));
     }
+    if (viewport.width === 1440) {
+      // A pointer click makes the stage focusable for the document shortcuts.
+      await page.locator('[data-br="4"]').click();
+      const navigation = [
+        [adjacentRailValue(1, -1), 'ArrowRight', 1],
+        [adjacentRailValue(1, 1), 'ArrowLeft', 1],
+        [0.9999999995, 'ArrowRight', 1, true],
+        [1.0000000005, 'ArrowLeft', 1, true],
+        [1, 'ArrowRight', 2],
+        [1, 'ArrowLeft', 0]
+      ];
+      for (const target of ['#now', '#stageHandle', '#stage']) {
+        for (const [start, key, expected, useInput] of navigation) {
+          if (useInput) {
+            await page.locator('#now').evaluate((input, start) => {
+              input.value = String(start);
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+            }, start);
+          } else {
+            // Some browsers round the adjacent binary64 values when serializing a range input.
+            await page.evaluate((t) => window.ARC_GAP_DEBUG.setState({ t }), start);
+          }
+          const before = await state(page);
+          await page.locator(target).focus();
+          await page.locator(target).press(key);
+          const after = await state(page);
+          check(`bridge ${lang} / ${target} / ${start} then ${key} parks at ${expected}`,
+            before.t === start && after.t === expected && after.at.bridge === expected
+            && Boolean(after.bridge.exact) && !after.playing,
+            JSON.stringify({ start: before.t, end: after.t, playing: after.playing }));
+        }
+      }
+    }
     await page.context().close();
   }
 }

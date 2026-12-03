@@ -1807,9 +1807,16 @@
   }
 
   /* ---------- the rail ---------- */
-  const playBtn = $('playBtn');
-  let stopAt = null;
+  const playButtons = [$('play'), $('playBtn')];
+  let stopAt = null,
+    bridgePlayStart = null,
+    bridgeWasPlaying = false;
   const rail = () => RAILS[state.scene];
+  /** The first bridge station strictly in the chosen direction, bounded by the rail ends. */
+  function bridgeStation(t, direction) {
+    const next = direction > 0 ? Math.floor(t) + 1 : Math.ceil(t) - 1;
+    return clamp(next, 0, RAILS.bridge.max);
+  }
   function settled(v) {
     if (state.scene === 'bridge') return v;
     const back = Math.round(v);
@@ -1834,9 +1841,9 @@
   }
   const clockOpts = {
     range: $('now'),
-    play: $('play'),
     speeds: $('speedChips'),
     label: $('tau'),
+    keys: false,
     loop: false,
     rate: RAILS.gram.rate,
     // the arrow keys and the step button move by whole stations; the slider itself is continuous
@@ -1846,12 +1853,28 @@
     t: STILL.gram,
     format: (t) => railLabel(state.scene, settled(t)),
     onChange: (t, c) => {
-      playBtn.textContent = c.playing ? '❚❚' : '▷';
-      playBtn.setAttribute('aria-pressed', String(c.playing));
+      if (state.scene === 'bridge') {
+        let exact = t;
+        if (bridgePlayStart != null) {
+          exact = bridgePlayStart;
+          bridgePlayStart = null;
+        } else if (TRV.reduceMotion && bridgeWasPlaying && t > state.at.bridge) {
+          // Correct a reduced-motion tick before the shared clock either schedules the next frame or stops.
+          exact = bridgeStation(state.at.bridge, 1);
+          c.playing = exact < c.max;
+        }
+        if (exact !== t) c.set(exact, true);
+        t = exact;
+        bridgeWasPlaying = c.playing;
+      }
+      for (const button of playButtons) {
+        button.textContent = c.playing ? '❚❚' : button.id === 'play' ? '▶' : '▷';
+        button.setAttribute('aria-pressed', String(c.playing));
+      }
       // Card 5 keeps the represented rail value, including values immediately beside a station.
       state.at[state.scene] = settled(t);
       // a card plays from its start up to its still and parks there; a step button plays one step
-      if (stopAt != null && c.playing && t >= stopAt - TINY) {
+      if (stopAt != null && c.playing && t >= (state.scene === 'bridge' ? stopAt : stopAt - TINY)) {
         const s = stopAt;
         stopAt = null;
         c.pause();
@@ -1874,21 +1897,39 @@
     clock.set(at, true);
     state.at[state.scene] = at;
   }
-  // a focused slider steps by whole stations from the keyboard (the clock's step), not by the 0.01 of its drag
+  function playRail() {
+    // The shared clock restarts near its end. On the bridge only the endpoint restarts.
+    if (state.scene === 'bridge' && !clock.playing) bridgePlayStart = clock.t === clock.max ? 0 : clock.t;
+    clock.play();
+  }
+  function toggleRail() {
+    stopBootPlay();
+    if (clock.playing) clock.pause();
+    else playRail();
+  }
+  function seekRail(key) {
+    clock.pause();
+    if (key === 'Home') clock.set(0);
+    else if (key === 'End') clock.set(clock.max);
+    else if (state.scene === 'bridge') clock.set(bridgeStation(clock.t, RAIL_KEYS[key]));
+    else clock.stepBy(RAIL_KEYS[key]);
+  }
+  // The focused rail adds vertical arrows and PageUp/PageDown to the document shortcuts.
   const RAIL_KEYS = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1, Home: 0, End: 0 };
   $('now').addEventListener('keydown', (ev) => {
     if (!(ev.key in RAIL_KEYS) || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     ev.preventDefault();
     stopBootPlay();
-    clock.pause();
-    if (ev.key === 'Home') clock.set(0);
-    else if (ev.key === 'End') clock.set(clock.max);
-    else clock.stepBy(RAIL_KEYS[ev.key]);
+    seekRail(ev.key);
   });
-  playBtn.addEventListener('click', () => {
-    stopBootPlay();
-    clock.toggle();
+  kit.keys({
+    ' ': toggleRail,
+    ArrowRight: () => seekRail('ArrowRight'),
+    ArrowLeft: () => seekRail('ArrowLeft'),
+    Home: () => seekRail('Home'),
+    End: () => seekRail('End')
   });
+  for (const button of playButtons) button.addEventListener('click', toggleRail);
   for (const id of ['rew', 'rewindBtn'])
     $(id).addEventListener('click', () => {
       stopBootPlay();
@@ -1909,7 +1950,7 @@
           started = true;
           clock.set(0);
           stopAt = target;
-          clock.play();
+          playRail();
         } else if (!inView && clock.playing) {
           // the reader did not choose this frame: the card waits on the nearest whole station
           clock.pause();
@@ -1926,8 +1967,10 @@
       bootIO = null;
     }
   }
-  $('play').addEventListener('click', stopBootPlay, true);
-  $('now').addEventListener('input', stopBootPlay, true);
+  $('now').addEventListener('input', () => {
+    stopBootPlay();
+    bridgeWasPlaying = false;
+  }, true);
   document.addEventListener(
     'keydown',
     (ev) => {
@@ -2041,19 +2084,16 @@
   function nextStep() {
     stopBootPlay();
     clock.pause();
-    // the station at or just below the present value: from between two stations the next one is the upper of them
-    const t = state.at[state.scene],
-      bridge = state.scene === 'bridge',
-      k = Math.floor(bridge ? t : t + TINY),
-      end = rail().max;
-    // The shared clock restarts near its end. Finish this deliberate step at the endpoint instead.
-    if (bridge && k === end - 1 && end - t <= TINY) {
-      clock.set(end);
-      return;
+    if (state.scene === 'bridge') {
+      if (clock.t === clock.max) clock.set(0);
+      stopAt = bridgeStation(clock.t, 1);
+    } else {
+      const k = Math.floor(state.at[state.scene] + TINY),
+        end = rail().max;
+      if (k >= end) clock.set(0);
+      stopAt = (k >= end ? 0 : k) + 1;
     }
-    if (k >= end) clock.set(0);
-    stopAt = (k >= end ? 0 : k) + 1;
-    clock.play();
+    playRail();
   }
   $('stageAct').addEventListener('click', nextStep);
   const camChips = kit.chips($('camChips'), 'cam', (v) => {
@@ -2089,7 +2129,7 @@
     clock.set(parked ? p.still : 0);
     if (!parked) {
       stopAt = p.still;
-      clock.play();
+      playRail();
     } else if (booting && p.play && TRV.embed && !TRV.still && !TRV.reduceMotion) bootAutoplay(p.still);
     paint();
   }
@@ -2165,9 +2205,7 @@
     ev.stopPropagation();
     ev.preventDefault();
     leave();
-    if (ev.key === 'Home') clock.set(0);
-    else if (ev.key === 'End') clock.set(clock.max);
-    else clock.stepBy(ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 1 : -1);
+    seekRail(ev.key);
   };
 
   /* ---------- the NUM box and the numbers of the drawer: computed once, when the page opens ---------- */
