@@ -114,9 +114,29 @@ $$
 
 `ARGUED` 这十六胞的 $Z$ 属于 $\mathbb Q(i,\sqrt2,\sqrt3,\sqrt5)$。该域中单位根的阶整除 $24$。上述证书给出 $\rho(Z^{24})\ne1$，故 $Z$ 具有无穷阶，$E/(4\pi)$ 无理。反复走同一组回路使旋量 $u^m$ 在定轴相位圆上稠密，任意正整数 $m$ 都有 $u^m\ne\pm1$。粗格一面回路 $g$ 与 $u$ 交换，两者的循环子群仅交于单位元，因而这两个操作生成 $C_8\times\mathbb Z$。[单位根阶数与面积分类](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md?plain=1#L352-L362) · [定轴旋量的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363280319)
 
-回到两圈对数钟的实验，下面将带号内积的参照进一步限定为由一枚双侧门制备。
+### 八分体换框会遗忘什么？ {#ou-octant-forgotten-frame}
+
+`MODEL` 仍用上面的本原和细分，这次只记录位置。从三个坐标轴张成的闭正八分体出发。在每个有序整数坐标框内，将三个齐次坐标除以它们的和。把相邻顶点的整数列相加并约成本原向量。若父胞的有序顶点是 $(a,b,c)$，三个本原边和记作 $ab,bc,ca$，则编号 $0,1,2,3$ 的子胞依次取 $(a,ab,ca)$、$(ab,b,bc)$、$(ca,bc,c)$、$(bc,ca,ab)$。每个子胞用这个顶点顺序作为新框，三个细分数字组成一帧。[子胞的本原和与顶点顺序](https://github.com/the-omega-institute/trureturing-books/blob/cd059a16cf576bd205c9a848e7ba6281abb4e9e9/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L532-L561)
+
+`ARGUED` 据《量子计算的几何直觉》§30.7 的行列式与模 $2$ 归纳，从根框出发，三个边和在每层都已是本原向量。 中心胞的嵌入矩阵为 $J-I$，其中 $J$ 是 $3\times3$ 全一矩阵，$I$ 是单位矩阵。它把局部齐次坐标送回父框。全中心帧的矩阵是 $(J-I)^3=3J-I$。令 $b=(1,1,1)/3$，$\sum_i h_i=0$。矩阵在 $b$ 方向乘以 $8$，在零和方向乘以 $-1$，所以归一化的嵌入为 $f(b+h)=b-h/8$，三次整帧迭代为 $f^3(b+h)=b-h/512$。[§30.7 的本原性推导](https://github.com/the-omega-institute/trureturing-books/blob/4c930376a0cbf78fb3f37aeb0081bfbb523aab4e/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md?plain=1#L330-L334) · [整帧迭代](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370687405)
+
+`ARGUED` §38.18 的双侧门在有理四元数上作用为 $G_{ab}(q)=u_aq\bar u_b$，两枚旋子均形如 $(1,\pm1,\pm1,\pm1)/2$。写 $u=(1+v)/2$，则 $v^2=-3$，所以 $u^2=u-1$，$u^3=-1$。因此同一枚门三次作用后 $G_{ab}^3=I$。一帧的三个四进制数字和一枚门的编号各占六位。若编码 $E$ 在全中心轨道上满足 $E(f(x))=G_{ab}E(x)$，且每次都用同一枚门，那么 $E(f^3(x))=E(x)$。只要 $x\ne b$，两个位置不同，单凭这个门状态便无法区分。保留累计嵌入矩阵和当前局部坐标即可恢复根框中的射线。[§38.18 双侧门定义](https://github.com/the-omega-institute/trureturing-books/blob/e8b813180f3fb7adcc364fc41f05bb5376d1af94/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L225-L245) · [固定门的三次迭代与编码条件，评论第 5–7 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370687405)
+
+`MODEL` 现在观察者只知道当前局部射线恰为 $b$，并知道恰好遗忘了一帧。三个缺失数字各可取四个几何子胞之一。要估计的是原坐标框内某个指定的归一化坐标。以所有这些地址中的最大绝对误差衡量估计。[一帧遗忘的输入与读出](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370592608)
+
+`ARGUED` 角胞 $i$ 将第 $i$ 项齐次坐标换成三项之和，中心胞将每项换成另外两项之和，随后都归一化。从局部射线回到原框时按地址的逆序作用。穷尽所有三位地址时，倒序只重排这组地址。若当前最大份额为 $M$，角胞所得最大份额至多为 $1/(2-M)$，中心胞的至多为 $1/2$。从 $1/3$ 迭代三步，连续选指定坐标的角胞达到 $7/9$。为求下界，将正坐标除以最小项并排序为 $(u,v,1)$，其中 $u\ge v\ge1$。选四个子胞之一时，选中间项的角胞得到的下一对最大比值 $(u+v+1,u)$ 逐项支配其余三种结果。这个更新对两项单调，从 $(1,1)$ 迭代三步得 $(9,5)$。交替选另外两个角胞可使指定坐标一直是最小项，最终份额为 $1/(9+5+1)=1/15$。两个端点都可达，报中点 $19/45$ 将最坏绝对误差降至最小值 $16/45$。[极值递推与中点论证，评论第 5–15 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370592608)
+
+`CERT` 从局部整数代表 $(1,1,1)$ 出发，逐步枚举四种整数嵌入，再用精确分数读取第一项。复算覆盖缺失深度 $0\le t\le7$。在 $t=3$ 时包含全部 $64$ 个三位地址，重得端点 $1/15$、$7/9$ 和半宽 $16/45$。另两项的端点由坐标置换得到。[评论第 17–43 行的 Exact enumeration 代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370592608)
+
+`MODEL` 若逐步保留细分数字，只要有角胞包含该射线就选角胞。有多个可选角胞时，取最小的局部编号。在无并列的内部，四个分支就是 Arnoux 与 Labbé 的 Reverse 算法在这里的局部射影坐标形式。[Reverse 算法 §4](https://arxiv.org/pdf/1508.07814v3#page=8) · [闭八分体的边界约定，评论第 3、7 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370549367)
+
+`ARGUED` 闭正八分体的一条射线可由非零非负整数三元组表示，当且仅当它的地址从某位起恒定。将整数坐标约成本原向量，记 $S=\sum_i x_i$，$R=\max_i x_i-\min_i x_i$。角胞的整数逆映射把所选坐标减少 $S-x_i$，而 $R$ 至多减少同样的量。中心逆映射给出与 $(S-2x_i)_i$ 成比例的坐标。$S$ 为偶数时除以二即得本原向量，因为再有公因子也会整除父坐标。$S$ 为奇数时各项都是奇数，若有共同奇因子，它也会整除这些坐标在中心嵌入下的像 $2x$，与父坐标本原矛盾。因此中心步在 $S$ 为偶数时使 $S$ 减半而 $R$ 不变，在 $S$ 为奇数时使 $S$ 不变而 $R$ 加倍。正整数 $2S-R$ 在非固定角胞步至少减少 $S-x_i$，在中心步按奇偶分别减少 $S$ 或 $R$。因此每个非固定步都严格下降，直至抵达局部坐标轴或重心。反过来，连续选同一角胞时，子胞收敛到对应局部轴端点。连续选中心时，每步把离局部重心的偏移乘以 $-1/2$。有限前缀的整数矩阵将这两类有理极限射线送回原框。[整数逆映射、下降量与逆命题，评论第 7–11 行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370549367)
+
+`CERT` 按上述边界规则复算全部 $38\,983$ 个坐标和至多 $64$ 的本原非负整数三元组。代码用精确整数检查每步的逆映射和严格下降，并得到 $(13,7,5)$ 的地址以 $0,1,2,2$ 开头、此后恒为 $3$。[评论第 15–77 行的 Complete finite replay 代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370549367)
 
 ### 参考只能由 64 卦门制备时 {#ou-native-spin-reference}
+
+回到两圈对数钟的实验，下面将带号内积的参照进一步限定为由一枚双侧门制备。
 
 在上述带符号读数中，现从单位种子出发，用 §38.18 的双侧门制备参考。仪器保留校准好的相对符号，可以在输出端反转读数极性。枚举 $h_a\bar h_b/4$ 得到 23 个不同输出。加入反向极性恰得 24 个 Hurwitz 单位，含八个有符号坐标轴向量和十六个四坐标皆为 $\pm1/2$ 的向量。单位种子的一步输出只缺 $-1$。每个门的左右因子 $h_a/2,\bar h_b/2$ 都是 Hurwitz 单位，这个有限群对乘法封闭。任意长度的原生门字给出的参考也落在其中。若要求每步整除，留下的单位整点都在坐标轴上。[§38.18 的门表](https://github.com/the-omega-institute/trureturing-books/blob/e8b813180f3fb7adcc364fc41f05bb5376d1af94/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
 
