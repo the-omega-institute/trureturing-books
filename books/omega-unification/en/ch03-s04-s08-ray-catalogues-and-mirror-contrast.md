@@ -992,6 +992,26 @@ The real component containing the point at infinity is a circle group and contai
 
 Finally, $\tan^2(|\Omega|/2)=(u^2/8-1/9)/(1+u)^2$ increases strictly with $u$, as does $P$ with $\tan^2(|\Omega|/2)$. The median pivot $(2,2,1)/3$ attains $1/50$. The other endpoint $(0,4\sqrt5/9,1/9)$ has probability $(9-4\sqrt5)/18$ and an irrational coordinate. Thus rational preparation can approximate every transport reading in the interval at one fixed elapsed time.
 
+<a id="mirror-arc-octant-swap-shutter-time"></a>
+
+**If the total clock and fringe leave the leg order ambiguous, when should a single position snapshot be taken?** `MODEL` In the [octant route-recovery experiment](#mirror-arc-octant-recover-two-leg-lengths), compare $w=(x,y,z)$ and $w'=(y,x,z)$ with $0<x<y$ and $z>0$. Assume these two candidate preparations are known and use a common fixed coordinate frame and constant speed without holds. Set $a=\arccos x>b=\arccos y$, $\ell=a+b$ and $H=-\cos\ell$. Compare positions at the same angular time $t=\omega T$, writing $D(t)$ for their Euclidean chord distance.
+
+`ARGUED` The two optimal observation times are precisely $b$ and $a$, when the respective candidates reach their pivots. With $C=\ell/2$ and $d=(a-b)/2$,
+
+$$
+D(C)=\frac{\sqrt2\,H\sin d}{\sin a},\qquad
+D(a)=D(b)=D(C)\sqrt{1+\frac{z^2}{H^2}}.
+$$
+
+For $0\le t\le b$, both great-circle legs start at $e_1$. The distance is the norm of the difference of their initial unit velocity directions times $\sin t$, so it increases strictly. Reversing time and exchanging the coordinates gives a strict decrease on the final segment. For $b\le t\le a$ the positions are
+
+$$
+\left(\cos t,\frac{y\sin t}{\sin a},\frac{z\sin t}{\sin a}\right),\qquad
+\left(\frac{y\sin(\ell-t)}{\sin a},\cos(\ell-t),\frac{z\sin(\ell-t)}{\sin a}\right).
+$$
+
+The identity $H\cos(a-b)=z^2$ follows by multiplying the sum- and difference-angle cosine formulas with the appropriate sign. Expanding the squared distance gives $D(t)^2=2[H^2\sin^2d+z^2\sin^2(t-C)]/\sin^2a$, strictly increasing with the distance from the center on the middle segment. For a synchronized snapshot with Euclidean position error at most $\eta$, the candidate error balls are disjoint exactly when $D(t)>2\eta$. Fix an off-median interior floor direction with $0<x/\sqrt{1-z^2}<y/\sqrt{1-z^2}$ and let $z\downarrow0$. Then $d$ has a nonzero limit and $H$ is of order $z^2$. The optimal snapshot has chord separation of order $z$, while the halfway snapshot has separation of order $z^2$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
