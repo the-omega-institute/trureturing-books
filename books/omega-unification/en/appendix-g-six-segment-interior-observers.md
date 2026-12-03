@@ -1,0 +1,11 @@
+# Interior observations on six-segment routes
+
+## Reading a path through its Hopf projection
+
+<a id="mirror-arc-six-segment-five-tick-visibility"></a>
+
+**Does five-tick discrimination require calibrating how often the two copies share an axis?** `CERT / NUM` With an [unknown strictly positive sharing probability](appendix-g-fixed-clock-shutters.md#mirror-arc-six-segment-hidden-axis-sharing), $11$ of the five-tick schedules still distinguish all $152$ route pairs, including the first five consecutive ticks. Of the [thirteen schedules](appendix-g-fixed-clock-shutters.md#mirror-arc-six-segment-minimum-gram-ticks) that worked at sharing probability one, exactly $01346$ and $02356$ lose this property. In each, exactly two route pairs can give the same report at different sharing probabilities. The equal-probability collisions for all four-tick schedules remain admissible.
+
+For a given pair of routes, divide both matrices by the true route's sharing probability. This gives $\operatorname{tr}U=1$ and $\operatorname{tr}V>0$ and preserves the ten equal-report equations. Positive semidefiniteness of both matrices is then necessary and sufficient for a collision. Any finite positive trace ratio can be scaled back to two physical probabilities at most one. In each proposed universal schedule, the ten equations and the first trace constraint express the matrix entries as affine functions of one real parameter $t$. Trace one and positivity give $0\le U_{ii}\le1$ and $|U_{ij}|\le1/2$ ($i\ne j$), bounding the parameter in a rational closed interval. Every principal minor on either side is a polynomial of degree at most three in $t$.
+
+On an interval $[l,h]$ the cubic Bernstein coefficients of a polynomial $f$ of degree at most three are $f(l),\, f(l)+(h-l)f'(l)/3,\, f(h)-(h-l)f'(h)/3,\, f(h)$. If all four coefficients of one minor are strictly negative, that entire closed interval is infeasible. Rational bisection on the remaining intervals excludes every pair in all eleven universal schedules. Each of the other ten schedules has at least one rational positive semidefinite collision witness. The five-tick test recovers the route label without having to recover unique instrument parameters.
