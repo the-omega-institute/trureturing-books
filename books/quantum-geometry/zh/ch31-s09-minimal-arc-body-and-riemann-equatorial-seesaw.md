@@ -240,6 +240,30 @@ $$
 $$
 因此即使此前的滞后全都精确，误差预算的前两个对数项也相同。这里的误差加在最后的报告值上。
 
+### Cayley 滞后的精确加权容错预算 {#sec-ch31-9-cayley-weighted-lag-budget}
+
+`ARGUED` 沿用经典 RH 条件及四阶加权 Cayley 矩。每个节点 $z_\rho=(\rho-1)/\rho$ 都在开右半平面。事实上，对 $s=1/2+it$、$|t|\le1/2$，交错 Dirichlet eta 级数给出 $\eta_{\rm Dir}(s)/s=\sum_{k\ge1}\int_{2k-1}^{2k}x^{-3/2}e^{-it\log x}\,dx$。到 $x=e^\pi$ 之前余弦非负，$[1,2]$ 内的实部贡献大于 $(7/4)(1-1/\sqrt2)>1/2$，尾部绝对值至多为 $2e^{-\pi/2}<1/2$。故临界线上 $|t|\le1/2$ 无零点。临界线上 $\operatorname{Re}z_\rho=1-1/[2(t^2+1/4)]$，在每个零点对应的节点上为正。
+
+令 $T_n=(m_{j-k})_{0\le j,k<n}$、$D=\operatorname{diag}(1,-1,\ldots,(-1)^{n-1})$、$S=DT_nD$。对正且共轭对称的节点测度，实首一正交多项式 $P_j=(z-a)Q$ 对 $Q$ 正交，给出 $a=\int z|Q|^2\,d\mu/\int|Q|^2\,d\mu$。根 $a$ 的实部为正。每个实根和每对共轭根都给出系数严格交错的因子。令 $C$ 按升幂排列归一正交多项式的系数，则 $CT_nC^\top=I$、$T_n^{-1}=C^\top C$。对矩阵元 $(i,k)$，每一非零乘积的符号都是 $(-1)^{i+k}$，且最后一行对每个位置均有贡献。故 $S^{-1}$ 逐项严格为正。
+
+给实滞后误差的约束 $|e_k|\le\eta w_k$，其中 $w_k\ge0$，令 $W_{ij}=w_{|i-j|}$ 且 $W\ne0$。首次失去严格正定性的精确预算为
+
+$$
+\eta_*=\rho(S^{-1}W)^{-1}
+=\lambda_{\max}(S^{-1/2}WS^{-1/2})^{-1}.
+$$
+
+由 $D$ 共轭后的误差矩阵 $F$ 满足逐项界 $|S^{-1}F|\le\eta S^{-1}W$。逐次取幂比较给出谱半径上界 $\eta\rho(S^{-1}W)$。低于 $\eta_*$ 时，$S+tF$ 在 $0\le t\le1$ 始终非奇异，因连续性仍正定。在 $\eta_*$ 处取 $e_k=-\eta_*(-1)^kw_k$，使 $F=-\eta_*W$。非负矩阵 $S^{-1}W$ 有正的 Perron 特征值，故 $S-\eta_*W$ 奇异且半正定。统一权重给出交错秩一误差和 $\eta_n=1/K_n(-1,-1)$，其中 $K_n$ 是次数小于 $n$ 的再生核。稀疏权重适用于任意指定的带误差滞后集。
+
+对离散 Cayley 测度，节点只在 $1$ 聚集，故 $L^2(\mu)$ 上乘以 $z-1$ 的算子紧。记 $\varphi_j$ 为首项系数为正的正交归一多项式，则实 Verblunsky 参数满足 $\sqrt{1-\alpha_j^2}=\langle(z-1)\varphi_j,\varphi_{j+1}\rangle\to0$，因为紧算子把此正交归一列送至范数趋零。系数交错给出 $\operatorname{sgn}\alpha_j=(-1)^j$。在 $-1$ 处，Szegő 递推给出
+
+$$
+\frac{|\varphi_{j+1}(-1)|^2}{|\varphi_j(-1)|^2}
+=\frac{1+|\alpha_j|}{1-|\alpha_j|}\longrightarrow\infty.
+$$
+
+故末项主导 $K_n(-1,-1)=\sum_{j<n}|\varphi_j(-1)|^2$。精确统一容错预算满足 $\eta_n\sim|\varphi_{n-1}(-1)|^{-2}$，且 $\eta_{n+1}/\eta_n\to0$。
+
 ## 31.9.2 为什么锁死在 1/2？从 2026 形式化证明架构看圆弧链的三大“拉锯平衡” {#sec-ch31-9-2}
 
 如 [§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md) 四次对称整函数反例所示，单凭反射方程 $\xi(s) = \xi(1 - s)$ 本身并不足以阻止零点滑出临界线。为了严格锚定下文对临界线锁死机制的剖析，我们将本书锁文件中关于完备 $\xi$ 端点与反射、凯莱单位圆与托普利茨正定、积分显式公式与平方根阈值、有理阿代尔乘积守恒以及经典 RH 与狄利克雷 GRH 的十条通用冻结定理（绿色 **`LEAN ✓`**）完整列出：
@@ -280,6 +304,8 @@ $$
 其极点分母 $\frac{1}{s(s - 1)}$ 与冻结积分显式公式 [`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) 中的零点权重 $\frac{1}{\rho(1 - \rho)}$ 严丝合缝同构，并与平方根阈值 [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff) 精确接轨！
 
 在 2026 形式化证明架构中（`文献结果`），利用斜坡型平滑组合消去 $s = 1$ 主极点尖刺，并结合**朗道（Landau 1905）非负系数狄利克雷级数实轴奇点引理**，证明 $\operatorname{Re}(s) > \frac{1}{2}$ 无零点便归约为对某一正性构造量建立**单侧上界** $G(x) \le x^{\frac{1}{2} + \varepsilon}$（而无需双侧绝对值夹逼）；在几何对照下（`MODEL`），用连续斜坡核抹除阶跃尖刺，恰如极小圆弧体 $\mathcal{B}_\Omega$ 用二阶光滑圆弧腰部（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）一举消除平直光锥小菱形 $\diamondsuit$ 在赤道中点 $u = \frac{1}{2}$ 处的 $90^\circ$ 导数折角棱 $\Delta w_\diamondsuit'(\frac{1}{2}) = -2$（[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）！
+
+八分球地址给出了一个可精确核验的正系数模型。给长度 $L$ 的地址 $w$ 赋权 $D(w)^{-t}$，其中 $t\ge0$，$D(w)$ 是三个本原列的格指数。将同层权重全部记在整数 $n=4^L$ 上，其余系数取零。每层的三个角分支保持指数，一个中心分支使指数加倍，故 $a_{4^L}=(3+2^{-t})^L$。在收敛半平面，狄利克雷级数为 $1/[1-(3+2^{-t})4^{-s}]$，实收敛横坐标 $\log_4(3+2^{-t})$ 处确有简单极点。这个地址模型同时满足系数非负和整数格体积下界，横坐标严格大于 $1/2$。实际素数余项的半平面控制还用到上文的单侧估计。[地址系数与极点计算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370039151)
 
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="landau-ramp-smoothing-vs-diamond-crease" height="520"}
 **朗道单侧正性斜坡平滑核对比平直阶跃与菱形 $90^\circ$ 折角实验卡（`landau-ramp-smoothing-vs-diamond-crease`）。** 左台并置半透明品红色外切光锥小菱形 $\diamondsuit$ 在 `u = 1/2` 处的品红色 $90^\circ$ 折角环（$\Delta w' = -2$）与紫色极小圆弧体 $\mathcal{B}_\Omega$ 的青色光滑腰环（$\Delta w' = 0$），右板对照品红色阶跃虚线 $1[t \ge 1]$、青色连续斜坡 $(t - 1)_+$ 与墨色插值核；将琥珀色手柄由 $\lambda = 0$ 推至 $\lambda = 1$，折角斜率跳变 $-2(1-\lambda)$ 与 $t = 1$ 处品红色尖刺高 $1 - \lambda$ 同步归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
