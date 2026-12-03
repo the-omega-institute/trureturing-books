@@ -917,7 +917,22 @@ Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three cho
 
 `ARGUED` Write $c+ks=z^{2m}$. In the forward direction the four single-tick readings form the multiset $\{|1+2c|,|1-2c|,|1+2s|,|1-2s|\}$. Reversal changes the sign of $s$, and the central sign cancels in conjugation. The unlabelled single-tick record therefore agrees exactly at every $m$ for all four steps.
 
-Retain adjacent ticks on the same branch $h$. In a fixed oriented coordinate frame, first read $J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x})$. The squared planar radius is two. For each $h$ its orientation sign on the plane equals its height sign, so their product is one. Since $z^2=(-7-24k)/25$, we obtain $J_m=-48\delta/25$. Now retain a shared sign reference for the spinors and read $L_m=\operatorname{Re}(\overline{q_m}q_{m+1})=\operatorname{Re}g=-3\sigma/5$. A simultaneous sign change at both ticks preserves the inner product. Independent choices of sign at the two ticks lose this reading. The pair $(J_m,L_m)$ recovers the direction and the coherently recorded lift choice separately. The first reading uses spatial directions and the second uses a spinor reference.
+::: {.theorem #thm-ou-two-beat-prime-rotor title="Two-tick readings of the norm-five prime rotor" lean="D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings"}
+In the rational Hamilton quaternions, let $z=(-3+4k)/5$ and $\ell=i+j+k$. Fix $h\in\{1,i,j,k\}$ and $\sigma,\delta\in\{-1,1\}$, and put $g=\sigma z^\delta$. For any $m\in\mathbb N$, take the consecutive frames $q_r=hg^r$ and positions $X_r=q_r\ell\overline{q_r}$ at $r=m,m+1$. In the fixed oriented $(i,j,k)$ coordinates, the first squared horizontal radius, the first height times the signed horizontal determinant, and the scalar part of the relative spinor satisfy
+$$
+\begin{aligned}
+ X_{m,x}^2+X_{m,y}^2 &= 2,\\
+ J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x}) &= -48\delta/25,\\
+ L_m=\operatorname{Re}(\overline{q_m}q_{m+1}) &= -3\sigma/5 .
+\end{aligned}
+$$
+:::
+
+::: proof
+Write $g^m=a+bk$ and $g=c+dk$, and put $w=a^2+b^2$. Products of unit spinors have unit norm, so induction from $g^0=1$ gives $w=1$. Quaternion multiplication gives the three readings $2w^2,4cdw^3,cw$. For each of the four choices of $h$, the planar orientation sign equals the height sign, so the two signs cancel in $J_m$. Substituting $c=-3\sigma/5$ and $d=4\sigma\delta/5$ gives the result. The full proof is checked by the Lean kernel.
+:::
+
+The sign of $J_m$ determines the rotation direction. When the two frames share a spinor sign reference, the sign of $L_m$ also determines the central sign of the relative step. Negating both frames preserves $L_m$. Negating either frame alone reverses it.
 
 <a id="mirror-arc-rational-clock-phase-sign-decoder"></a>
 

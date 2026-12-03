@@ -917,7 +917,22 @@ $$
 
 `ARGUED` 写 $c+ks=z^{2m}$。正向的四个单拍读数构成多重集 $\{|1+2c|,|1-2c|,|1+2s|,|1-2s|\}$。反向只将 $s$ 换成 $-s$，中心符号又在共轭时抵消。故四种一步操作在每个 $m$ 给出完全相同的无标签单拍记录。
 
-保留同一 $h$ 的相邻两拍。先在固定有向坐标系读 $J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x})$。纬圈的平面半径平方为 $2$。每个 $h$ 引入的平面定向号等于高度号，两者相乘为一。由于 $z^2=(-7-24k)/25$，所以 $J_m=-48\delta/25$。再保留带共同符号参照的旋子读数 $L_m=\operatorname{Re}(\overline{q_m}q_{m+1})=\operatorname{Re}g=-3\sigma/5$。同时翻转两拍的旋子符号保留该内积；若每拍独立重选符号，就会丢失这项读数。由 $(J_m,L_m)$ 可分别恢复方向和连续记录的原像选择。第一个读数只需空间方向，第二个需要旋子参照。
+::: {.theorem #thm-ou-two-beat-prime-rotor title="范数五素数旋子的两拍读数" lean="D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings"}
+在有理哈密顿四元数中，令 $z=(-3+4k)/5$、$\ell=i+j+k$。固定 $h\in\{1,i,j,k\}$ 和 $\sigma,\delta\in\{-1,1\}$，置 $g=\sigma z^\delta$。对任意 $m\in\mathbb N$，取相邻两拍 $q_r=hg^r$ 与空间位置 $X_r=q_r\ell\overline{q_r}$，其中 $r=m,m+1$。在固定的 $(i,j,k)$ 有向坐标系内，第一拍的横向半径平方、第一拍高度乘两拍横向有向行列式、相对旋子的实部分别为
+$$
+\begin{aligned}
+ X_{m,x}^2+X_{m,y}^2 &= 2,\\
+ J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x}) &= -48\delta/25,\\
+ L_m=\operatorname{Re}(\overline{q_m}q_{m+1}) &= -3\sigma/5 .
+\end{aligned}
+$$
+:::
+
+::: proof
+写 $g^m=a+bk$、$g=c+dk$，令 $w=a^2+b^2$。单位旋子相乘仍为单位旋子，故从 $g^0=1$ 归纳得到 $w=1$。四元数乘法给出三个读数 $2w^2,4cdw^3,cw$。对四种 $h$，横向平面的定向号与高度号相同，故两者在 $J_m$ 中抵消。代入 $c=-3\sigma/5$、$d=4\sigma\delta/5$ 即得结论。完整证明由 Lean 内核检查。
+:::
+
+$J_m$ 的符号确定旋转方向。若两拍的旋子共享符号参照，$L_m$ 的符号还确定相对步进的中心符号。同时翻转两帧保留 $L_m$，只翻转其中一帧则使它变号。
 
 <a id="mirror-arc-rational-clock-phase-sign-decoder"></a>
 
