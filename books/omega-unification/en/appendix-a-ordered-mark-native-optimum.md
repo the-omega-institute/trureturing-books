@@ -853,6 +853,8 @@ When $n\to\infty$ and $na^2\to s^2$ with $s\ge0$, the centered Bernoulli triangu
 
 Each sample here is one independently prepared complete product. Each explicit $f_*$ preparation uses $d$ prime-phase evaluations, $d$ independent Fejér offsets, one sign score, two fair masks and the specified three-gate product. The quantity $n_\delta$ counts complete calls; total preparation cost must also include these operations that grow with $T$, zero sampling, required precision and hidden control. The evidence level is `MODEL / ARGUED`, and the proved optimal coefficient belongs to this Fourier class and call interface.
 
+When preparation cost counts declared prime coordinates, the [sharp phase-budget theorem](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem) gives the optimal risk with adaptive choices and stopping, and explains its difference from the complete-call optimum.
+
 ### Clipping a wider prime score for constant parity signal {#ou-ordered-clipped-prime-calibration}
 
 `MODEL / ARGUED` In the same complete-product interface, directly clipping a score over a wider prime set gives a Haar-balanced preparation whose signal stays a constant distance from zero. For a sufficiently large finite height $T$, put

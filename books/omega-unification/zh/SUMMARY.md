@@ -138,6 +138,7 @@
     - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
     - [等时路线输运读数的新鲜调用数](appendix-a-holonomy-fresh-calls.md)
     - [首个可见顺序阶与原生槽的最优读数](appendix-a-ordered-mark-native-optimum.md)
+    - [TFT 素数相位预算与尖锐自适应风险](appendix-g-tft-phase-information-cost.md)
     - [TFT 旋转轴、奇偶保真与完整调用风险](appendix-g-tft-rotation-parity.md)
     - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
     - [由重逢阈值的二阶响应恢复慢路钟速](appendix-a-clock-threshold-second-response.md)
