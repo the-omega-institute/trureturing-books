@@ -334,6 +334,25 @@ For independent postprocessing of the bit at each exposure, suppose some output 
 
 Averaging a uniform arm at a single time makes the bit fair, but averaging its entire persistent path retains the displayed temporal correlations. Drawing a fresh uniform arm at each exposure changes the joint law and cannot be justified by the one-time average. All times here retain the original $-\log u$ units, without arm synchronization, phase resets or a clock change.
 
+## When does error in the first Li-type reading admit mass at a distant level? {#ou-li-first-reading-support-threshold}
+
+`ARGUED` Use the real Cayley phase coordinate $y=1-2/(1+4g^2)$ along the axis. Fix six synthetic levels $(x,\ell,s_1,s_2,s_3,r)=(-12/13,0.995,0.996,0.997,0.998,0.999)$. Give each conjugate pair a nonnegative weight $a_y$ and take raw readings $L_j=2\sum_y a_y(1-T_j(y))$ for $1\le j\le6$, where $T_j$ is the Chebyshev polynomial of the first kind. In units of the reference $M=L_1>0$, the mass $2a_y(1-y)/M$ is $1/3$ at each of $s_1,s_2,s_3$ and zero elsewhere. A competing preparation may vary all weights and the total mass. The target is the combined normalized mass at $x,\ell$. [Cayley map](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [Raw Li-type readings for axial memory](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
+
+Put $\delta_j=(L'_j-L_j)/M$ and impose the deterministic budget $\delta_1^2/t+\sum_{j=2}^6\delta_j^2\le\varepsilon^2$, with $t=0$ fixing the first reading. For a mass increment $v$ measured in units of $M$, define $A_{j,y}=(1-T_j(y))/(1-y)$, so $Av=\delta$. The polynomials have successive degrees $0$ through $5$, which makes their evaluation matrix invertible at the six distinct levels. Set $c=(1,1,0,0,0,0)^{\mathsf T}$. Since the first row of $A$ is all ones, the target mass is exactly $c^{\mathsf T}v/(1+\delta_1)$. At fixed $t$ as $\varepsilon\downarrow0$, the first-order problem maximizes $c^{\mathsf T}v$ in the ellipsoid subject to $v_x,v_\ell,v_r\ge0$ at the three initially empty levels.
+
+$$
+\begin{aligned}
+B&=A^{-1},\
+K_t&=B\operatorname{diag}(t,1,1,1,1,1)B^{\mathsf T},\
+F&=K_t c,\
+N&=F-K_te_xF_x/(K_t)_{xx}.
+\end{aligned}
+$$
+
+Here $e_x$ is the coordinate vector for the distant level. By Cauchy–Schwarz the unrestricted maximizing direction is parallel to $F$. If $F_x\le0$, the objective vector $c-e_x F_x/(K_t)_{xx}$ gives an upper bound on the half-space $v_x\ge0$. Equality holds in direction $N$, where $v_x=0$. The denominator $(K_t)_{xx}$ is positive even at $t=0$. Rational arithmetic gives positive intercepts and slopes for $F_\ell,F_r$ and for $(K_t)_{xx}N_r$. The last expression is affine because the dependence of $K_t$ on $t$ is through a rank-one term, and the quadratic terms cancel. The value $N_\ell=c^{\mathsf T}N$ is the squared sharp slope on the section where $v_x=0$, and is at least its positive value at $t=0$.
+
+The affine function $F_x(t)$ has negative intercept and positive slope. Its zero $t_*=-F_x(0)/(F_x(1)-F_x(0))$ satisfies $2.320889<t_*<2.320890$. The worst first-order direction is therefore along $N$ for $t\le t_*$ and along $F$ for $t>t_*$. Only the latter gives the distant level positive mass. When the distant level is allowed, the squared sharp slopes in the two regimes are $c^{\mathsf T}N$ and $c^{\mathsf T}F$. Excluding it gives $c^{\mathsf T}N$ throughout. At $t=16$ their ratio is about $1.527946$. The initially positive masses stay positive for sufficiently small perturbations, and $|\delta_1|\le\varepsilon\sqrt t$, so the sharp maximum of the target is $C_t\varepsilon+O_t(\varepsilon^2)$, with $C_t$ the slope above. This threshold concerns the synthetic catalogue in the small-error limit. [Derivation and rational calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7267408939)
+
 ## Correspondence with the positive intrinsic prime-clock target {#ou-native-finite-channel-positive-target}
 
 The [positive transfer on the intrinsic arc body](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-guarded-intrinsic-epoch) uses the two-leg epoch transfer $A_h^2$ with observation time $h^2/7$ and yields the scalar Friedrichs operator $H=-\Delta_F$ and tangent operator $K=\nabla^*\nabla$. Its prime-power random clock, the bounded-energy $O(N^{-1/2})$ error supplied by proved RH, and positive theta compensation retain their own probability, mass and clock contracts. [Prime-power clock](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-prime-power-clock) · [Curvature gap](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-tangent-curvature-clock-gap)
