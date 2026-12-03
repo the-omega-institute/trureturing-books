@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "062eedccdae3f3a2816aa520436647a03bc88ad1",
-  "pinned_at": "2026-12-03T17:02:47Z",
+  "pinned_at": "2026-12-03T17:47:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1892,6 +1892,32 @@
       "statement_id": "sha256:5ad5602316fd9ec71caf6f0d3574dd73548dc1ae66dc763316bcbbc21fbfba66",
       "line": 185,
       "signature": "theorem singular_right_endpoint_exists (n : ℕ) (hn : Even (n + 1)) : ∃ (x : Fin (n + 2) → ℝ), StrictMono x ∧ 0 < x 0 ∧ x (Fin.last (n + 1)) = 1 ∧ translationCoeff n x 0 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.endpoint_threshold_scale": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointThresholdScale.endpoint_threshold_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:217640ef2ef264595c6a2f62e63f54604bc52f6a44fa37eb3869ca65f31e8b16",
+      "line": 354,
+      "signature": "theorem endpoint_threshold_scale (k : ℕ) (hk : Even k) (z : ℝ → ℝ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.eventually_unique_endpoint_threshold": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointThresholdScale.eventually_unique_endpoint_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:217640ef2ef264595c6a2f62e63f54604bc52f6a44fa37eb3869ca65f31e8b16",
+      "line": 335,
+      "signature": "theorem eventually_unique_endpoint_threshold (k : ℕ) (hk : Even k) : let D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
