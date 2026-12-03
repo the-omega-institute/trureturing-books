@@ -81,6 +81,7 @@
   - [C.11 双钟共同真空的绕数证书与临界计数](appendix-c-winding-vacua.md)
   - [C.12 第一频带稳定性、第二频带命中下界与方向通量](appendix-c-band-stability-and-flux.md)
   - [C.13 第一条红线的规范句子与纯有理证书](appendix-c-rational-rh-sentence.md)
+  - [C.14 用八个素数幂标定首两枚正纵标](appendix-c-eight-prime-power-certificate.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
   - [D.5 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [零点谱闭环与原生门序辨认](ch03-s04-s08-s01-spectral-loops-and-gate-order.md)

@@ -81,6 +81,7 @@
   - [C.11 Winding certificates and critical counts for joint clock vacua](appendix-c-winding-vacua.md)
   - [C.12 First-Band Stability, Second-Band Hit Minimum, and Directional Flux](appendix-c-band-stability-and-flux.md)
   - [C.13 The Canonical Sentence for the First Red Line and Its Rational Certificates](appendix-c-rational-rh-sentence.md)
+  - [C.14 Calibrating the First Two Positive Ordinates with Eight Prime Powers](appendix-c-eight-prime-power-certificate.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
   - [D.5 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [Spectral Loops and Native Gate Order](ch03-s04-s08-s01-spectral-loops-and-gate-order.md)

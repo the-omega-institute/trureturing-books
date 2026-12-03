@@ -182,8 +182,8 @@ This budget covers ordinate substitution alone. With $v=n=e_z$ in the appendix's
 The ternary transport and rational fidelity kernel in *Omega Math* §1.3 have their own definitions. In *Quantum Geometry* §38.18, the one-axis Hopf readout is $H_n(q)=qn\bar q$ for a unit rotor $q$ and a unit pure imaginary axis $n$. Let $T_n$ be the circle of unit rotors commuting with $n$. The fiber through $q$ is the right-multiplication orbit $qT_n$, a left coset of $T_n$. Using the two angles for arc-route equivalence, a common constant-rate S-arc clock, or bilateral native gates still requires the corresponding joint preparation and transport connection, along with calibration of the clock and the angles reachable by the native gates. Instrument error requires observations.
 :::
 
-::: {.problem #prob-ou-first-two-ordinates-smaller-band title="Can eight prime powers suffice?"}
-Can both localization windows and the counting window have half-bandwidth strictly below $\log13$ while certifying the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$? In that bandwidth the prime sum can use at most $2,3,4,5,7,8,9,11$.
+::: {.problem #prob-ou-first-two-ordinates-smaller-band title="The smallest half-bandwidth that certifies the first two positive ordinates"}
+[Appendix C.14](appendix-c-eight-prime-power-certificate.md#sec-ou-appc-eight-prime-power-certificate) certifies the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$ with two localization windows and a counting window that all have half-bandwidth $64/25<\log13$; its prime sum uses only $2,3,4,5,7,8,9,11$. What is the infimum of the half-bandwidths for which this certification is possible? In particular, can all three half-bandwidths be strictly below $\log11$, so that the prime sum contains only $2,3,4,5,7,8,9$?
 :::
 
 ::: {.example #ex-ou-two-zero-window-prime-certificate title="Distinguishing a double zero from two simple zeros with prime powers"}

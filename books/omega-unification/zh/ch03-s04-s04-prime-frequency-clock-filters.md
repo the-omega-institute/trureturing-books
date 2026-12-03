@@ -182,8 +182,8 @@ $$
 《OMEGA MATH》§1.3 的三元比较迁移与有理保真核有各自的定义。《量子几何》§38.18 中，对单位旋子 $q$ 和单位纯虚轴 $n$，单轴 Hopf 读数为 $H_n(q)=qn\bar q$。令 $T_n$ 为与 $n$ 对易的单位旋子圆群。经过 $q$ 的纤维是右乘轨道 $qT_n$，在群论术语中是 $T_n$ 的左陪集。将这两个转角用于圆弧路线等价、共同恒速的 S 弧时钟或双侧原生门，仍须指定相应的共同制备与输运联络，并校准时钟和原生门可实现的转角。仪器误差须由观测给出。
 :::
 
-::: {.problem #prob-ou-first-two-ordinates-smaller-band title="能否只用八个素数幂？"}
-能否使两个定位窗和计数窗的半带宽都严格小于 $\log13$，仍认证同样的两个开框以及 $(0,21.1]$ 内恰有两重？在这个带宽下，素数和至多用到 $2,3,4,5,7,8,9,11$。
+::: {.problem #prob-ou-first-two-ordinates-smaller-band title="认证首两枚正纵标所需的最小半带宽"}
+[附录 C.14](appendix-c-eight-prime-power-certificate.md#sec-ou-appc-eight-prime-power-certificate) 用半带宽都是 $64/25<\log13$ 的两个定位窗和一个计数窗，认证了同样的两个开框以及 $(0,21.1]$ 内恰有两重，素数和只用到 $2,3,4,5,7,8,9,11$。使这一认证成立的半带宽下确界是多少？特别地，三个半带宽能否都严格小于 $\log11$，使素数和只含 $2,3,4,5,7,8,9$？
 :::
 
 ::: {.example #ex-ou-two-zero-window-prime-certificate title="用素数幂读数分辨双计数零点窗"}
