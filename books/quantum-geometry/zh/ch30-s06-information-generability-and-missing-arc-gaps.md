@@ -533,11 +533,17 @@ $$
 | **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。只留实验门和 Clifford 时，连部分最简分母为 $13$ 的点也无法精确到达 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克尼尔笼 |
 | **IV. 缺局部跨胞桥接圆弧 $e_{ij}$** | 穿孔面片 $\oint \omega \neq 0$，锥基点路径断裂 | 非零和乐拓扑涡旋与下游 `Atlas DAG` 节点失联 | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)；阿哈罗诺夫—玻姆穿孔缺陷 |
 
-下面在第五张预设实验卡中亲手拔除跨胞桥接圆弧，观察穿孔面片和乐涡旋与 `Atlas DAG` 下游断连的同步浮现：
+第五张预设实验卡把桥弧 $v_3\to v_4$ 的原始势差 $-3$ 缩放为 $-3\lambda$。沿轮缘回到起点得到闭链和 $H=3(1-\lambda)$，它也等于桥面上的 $(d_1e)(0,3,4)$。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-bridge-arc-holonomy-and-dag-gap" height="540"}
-**缺失局部跨胞桥接圆弧引发的非零闭链和与下游节点失锁实验卡（`missing-bridge-arc-holonomy-and-dag-gap`）。** 在围绕中心枢纽 $H$ 的紫色六角伞面势场网格上，桥接圆弧完整（$\lambda = 1$）时青色锁合节点满足闭链和归零（$\sum d_0 f = 0,\; d_2 F = 0$）；拖动舞台手柄切断关键桥接弧（$\lambda \to 0$）后，闭链和跃变为 $3$，断桥缺口与失锁下游节点 `v₄, v₅, v₆` 同步亮起醒目品红色警示（蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）。
+**缺失局部跨胞桥接圆弧引发的非零闭链和与下游节点失锁实验卡（`missing-bridge-arc-holonomy-and-dag-gap`）。** 桥弧完整时（$\lambda=1$），沿轮缘累加的读数与从枢纽沿辐条取得的势值吻合。拖动手柄直至切断桥弧（$\lambda=0$），闭链和升到 $3$，下游节点 $v_4,v_5,v_6$ 的两种读数相差 $3$，节点转为品红色。在实验卡的完整单纯形上，任意 $\lambda$ 都有 $d_2d_1e=0$。[闭链和归零](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) · [两次余边界归零](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1) · [二上链正合判据](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)
 :::
+
+**三条迹线怎样读出桥弧缺口？** `MODEL` 设单圈与双圈腰球路线等时且端点可对齐。取自旋 $q_1=(745+144i)/\sqrt{575761}$、$q_2=(756+65i)/\sqrt{575761}$，并设缺口只把双圈自旋改为 $q_2[(57+iH)/(57-iH)]^2$，同时保留等时与端点对齐。每种拟合可自行选取钟原点 $\phi$，并在所有地址共用。由[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点都在临界线上。两种拟合都等权扫过三个零点，高度分别在 $40.918719012$、$52.970321478$、$65.112544048$ 的 $3\times10^{-9}$ 邻域内。高度 $\gamma$ 给出相位 $z=e^{i(\phi+\gamma\log(2)/2)}$。
+
+用 $l,r=(1,\pm1,\pm1,\pm1)/2$ 的所有左右组合做双边寻址。每个地址测量平方读数 $[\operatorname{Re}(lzs\bar r)]^2$，三条迹线的 $s$ 分别取原单圈自旋、乘上 $e^{i\beta/2}$ 的单圈自旋和改过的双圈自旋。每条迹线允许有各自的非零带符号增益与偏置，观测保留地址、设置、常值标记和地址内的 Pearson 相关矩阵。平方读数有 $16$ 个常值地址，其余分成 $16$ 个轴向地址和 $32$ 个对角地址。把 $\cot\beta_j=1/2+j/62$（$j=0,\ldots,31$）分别赋给对角地址，轴向地址复用前 $16$ 个设置。
+
+两个不同缺口若在某个地址吻合，校准夹角在该族至多容许一个共同的相移设置。若两族各有一个地址吻合，两个缺口就相同。因此不同缺口至少有 $47$ 个地址的无噪声报告不同。选第一个对角设置，闭合桥与 $H'\approx0.0565182$ 的桥可用不同的钟原点恰好吻合一个有响应的地址。把其余 $47$ 个有差别的地址按 $23$ 和 $24$ 个从两套报告中取出，就能构造一份共同读数。因此每种拟合至多容许 $23$ 个整地址被替换。若两族共用单一设置，无噪声下只容许 $7$ 个替换。[桥环量的三迹线计算与碰撞构造](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7372453892)
 
 ---
 
