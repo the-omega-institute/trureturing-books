@@ -693,6 +693,8 @@ The function on the left is increasing for $s\ge k/\sqrt{1+k^2}$, by differentia
 
 For the actual waist pair, $\delta_3\simeq39.58078^\circ$. Below this cap the compact limiting record sets have positive separation. At the cap the interval construction gives explicit coincident limiting records.
 
+For noisy reports, the [probability interval test](appendix-a-waist-bell-error.md#ou-waist-bell-box) gives the sharp limiting error allowance and an explicit finite-packet correction.
+
 #### Exact risk for a single native coordinate setting {#ou-waist-high-zero-single-risk}
 
 For a fixed budget of $n$ forward calls, give the two routes equal prior probabilities and take the worst pair of allowed mountings. Restrict the experiment to the calibrated singleton setting on one native coordinate, with private fresh signs and no controller record. Put $p_j=\sin^2(\theta_j/2)$. The minimum worst-mount mean error, even with adaptive operations and quantum memory, is
