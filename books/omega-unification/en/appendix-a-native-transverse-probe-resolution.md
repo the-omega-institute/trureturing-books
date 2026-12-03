@@ -276,6 +276,62 @@ Every admissible route stays on the same axis throughout any one interval outsid
 
 Taking the bins as vertices, the $2N-1$ measured differences form a tree. Every second-half vertex is adjacent to $r$, including the last bin via the last sliding exchange. Every other first-half vertex is adjacent to its second-half partner. At most two edges from $r$ therefore recover each $D_i-D_r$, with absolute error at most $4\eta/(\sqrt2s\Delta)$ per bin. For this phase-difference instrument, $K$ settings give at most $K-1$ independent real contrasts. All bin differences have dimension $2N-1$, so at least $2N$ settings are needed on any open set where phases unwrap locally. Taking $N=32$ gives an explicit 64-bin design. The waveform inside each bin enters only through its average.
 
+## Octant fringe precision and the limits of finite sampling
+
+<a id="mirror-arc-all-starts-even-readout"></a>
+
+**Which fixed endpoint readings have the same mean after one and two orthogonal arcs at every start?** `MODEL` Use the [quarter-arc experiment with finite aperture](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-quarter-hop-finite-aperture). On the unit quaternion sphere $S^3$, a step from $p$ chooses a point uniformly on the unit two-sphere in $p^\perp$. A second step applies the same rule at the first endpoint. Fix a continuous real-valued readout $f$ before the experiment and read $f(x)$ at the final point $x$. For each start compare the one-step mean $Pf(p)$ with the two-step mean $P^2f(p)$. The same $f$ is used at every start.
+
+`ARGUED` The means agree at every start exactly when $f(x)+f(-x)=2c$ holds for a constant $c$ and every $x$. Consequently every nonconstant continuous readout of the projective spinor $[x]=\{x,-x\}$ distinguishes the two means at some start. For example, fix a unit reference $a$ and read $f(x)=\langle a,x\rangle^2$. Starting at $p=a$, the one-step reading is always zero and the two-step mean is $1/3$. This test of an observation slice requires no choice of a physical clock on the arcs.
+
+To determine which means coincide, write a degree-$d$ spherical harmonic as the contraction of a symmetric trace-free tensor $H$ with $x^{\otimes d}$. Odd degrees vanish upon antipodal averaging. For $d=2r$, put $Q=I-pp^\mathsf T$. The moment of order $2r$ on the unit two-sphere is the sum over pairings of the indices with one $Q$ for each pair, divided by $3\cdot5\cdots(2r+1)$. This follows from Gaussian pairing and independence of the direction and radius of a standard three-dimensional Gaussian. Contracting with $H$ eliminates every term containing an $I$, leaving $(-1)^rH(p,\ldots,p)$ for each pairing. There are $(2r-1)!!$ pairings, so the one-step multiplier in degree $2r$ is $\lambda_{2r}=(-1)^r/(2r+1)$, with multiplier one on constants. The two-step multiplier is $\lambda_{2r}^2$. These two values differ at every positive even degree. Uniformly sampled ordered orthogonal pairs are exchangeable, so $P$ is self-adjoint for normalized spherical measure. Completeness of the spherical harmonics now gives the criterion for all continuous readouts. A readout allowed to depend on the starting point needs its own calibration rule. [Harmonic analysis of the Funk–Radon transform](https://doi.org/10.1007/s11854-024-0348-x)
+
+<a id="mirror-arc-24-native-starts-miss-quartic"></a>
+
+**Can testing all twenty-four Hurwitz starts rule out a quartic error in the observer's orthogonal slice?** `MODEL` Use the [equatorial mean experiment](#mirror-arc-all-starts-even-readout), sampling uniformly from the current point's orthogonal equator on each step. Prepare each of the twenty-four signed Hurwitz units in turn. They comprise eight signed coordinate axes and sixteen points with all coordinates equal to $\pm1/2$. Use the fixed endpoint readout $f(q)=4q_0q_1(q_0^2-q_1^2)$ in both the one- and two-step means.
+
+`ARGUED` Every one of these twenty-four starting-point comparisons gives zero discrepancy. The Laplacian of the polynomial $f$ vanishes because its two nonzero pure second derivatives $24q_0q_1$ and $-24q_0q_1$ cancel. Its restriction is a degree-four spherical harmonic, so the mean discrepancy is $(1/5-1/25)f=4f/25$. Each coordinate axis has $q_0q_1=0$, and each half-integral unit has $q_0^2=q_1^2$. One extra rational start $(3,4,0,0)/5$ gives the signed discrepancy $-1344/15625$ with the same readout.
+
+Under normalized uniform spherical measure, $\mathbb E(q_0^6q_1^2)=15/1920$ and $\mathbb E(q_0^4q_1^4)=9/1920$, from the eighth moments of the direction of a standard four-dimensional Gaussian. Expanding $f^2$ gives $\mathbb E(f^2)=1/10$ and thus an all-start root mean square discrepancy of $4/(25\sqrt{10})$. This quantifies the discrepancy missed by the finite set of starts. The transitions still have their continuous uniform laws. Only the initial preparation uses a finite catalogue.
+
+<a id="mirror-arc-octant-small-excess-fringe"></a>
+
+**At exactly matched elapsed times, how much fringe precision is needed near the direct arc?** `MODEL` Use the [octant clock and interferometer](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-octant-recover-two-leg-lengths) with constant angular speed and no holds. Parameterize the pivot as $w=(\sqrt{1-z^2}\cos h,\sqrt{1-z^2}\sin h,z)$ for $0<h<\pi/2$. Let $\varepsilon=\omega T-\pi/2$ be the total angular length in excess of the direct arc, and let $P$ be the dark-port probability for interference between the loop and its reverse.
+
+`ARGUED` Fix the floor direction $h$ and put $s=\cos h+\sin h$. As $z$ tends to zero,
+
+$$
+\varepsilon=\frac{z^2}{\sin(2h)}+O_h(z^4),\qquad
+P=\frac{z^2}{(1+s)^2}+O_h(z^4).
+$$
+
+For the first expansion, differentiate the two leg lengths in $\arccos w_x+\arccos w_y$ with respect to $z^2$ at zero. Their derivatives are $(\cot h)/2$ and $(\tan h)/2$. The second follows from $P=z^2/[(1+w_x+w_y)^2+z^2]$. The derivative of the excess with respect to $z^2$ is positive at zero. Hence every sufficiently small positive $\varepsilon$ is realized at a unique nearby height for this floor direction, with total length exactly $\pi/2+\varepsilon$. Substituting $\sin(2h)=s^2-1$ eliminates the height and gives
+
+$$
+P=\frac{s-1}{s+1}\,\varepsilon+O_h(\varepsilon^2).
+$$
+
+Use the two floor directions $(\cos h,\sin h)=(3,4)/5$ and $(5,12)/13$, adjusting their heights to match the elapsed time. The dark-port probabilities are $\varepsilon/6+O(\varepsilon^2)$ and $2\varepsilon/15+O(\varepsilon^2)$ respectively. Their difference is $\varepsilon/30+O(\varepsilon^2)$. If time is known and the absolute error of a probability reading is at most $\eta$, the two prediction intervals are disjoint exactly when $2\eta<|P_1-P_2|$. The floor directions stay a fixed angle apart while the admissible readout error tends to zero with the excess length.
+
+<a id="mirror-arc-octant-clock-error-one-ninth"></a>
+
+**Can an interferometer identify the floor direction if the clock reports an interval?** `MODEL` In the [two-direction experiment](#mirror-arc-octant-small-excess-fringe), the indicated excess angle is $e>0$, while the true excess $\varepsilon$ can lie in $[(1-\delta)e,(1+\delta)e]$ with $0\le\delta<1$. The relative timing tolerance refers to the excess above the direct arc. Each candidate may fit any true elapsed time in the reported interval. First suppose the dark-port probability can be read exactly.
+
+`ARGUED` Write $H=\sin\varepsilon$, $v=\sin(2h)$ and $s=\cos h+\sin h$. Given the true duration and floor direction, the required height satisfies the exact formula
+
+$$
+z^2=\frac{H(H+v)}{1+Hv}.
+$$
+
+Indeed, $-\cos(a+b)=\sqrt{(1-x^2)(1-y^2)}-xy=H$. Rearranging and squaring gives $z^2=H^2+2Hxy$, while $2xy=(1-z^2)v$. Hence $z^2=v\varepsilon+(1-v^2)\varepsilon^2+O_h(\varepsilon^3)$. Substituting into the exact probability $P=z^2/[(1+s\sqrt{1-z^2})^2+z^2]$ gives
+
+$$
+P_h(\varepsilon)=\frac{s-1}{s+1}\varepsilon+
+\frac{-s^3+3s-1}{(s+1)^2}\varepsilon^2+O_h(\varepsilon^3).
+$$
+
+The two directions $(3,4)/5$ and $(5,12)/13$ have first coefficients $1/6,2/15$ and second coefficients $19/240,503/3900$ respectively. Both probability curves are strictly increasing near zero. For sufficiently small $e$, the signed gap between prediction intervals is $P_1((1-\delta)e)-P_2((1+\delta)e)=(1-9\delta)e/30+O(e^2)$. Positive values give separation and negative values give overlap. At $\delta=1/9$ the first-order term vanishes and the second-order term is $-509e^2/5265$, giving overlap. Thus for fixed $\delta$, an exact probability measurement guarantees identification for all sufficiently small positive $e$ precisely when $\delta<1/9$. If the probability measurement has absolute error at most $\eta$, subtract a further $2\eta$ from the signed gap to obtain the gap between measured intervals.
+
 ## Reduced denominators and counting density for rational octant clocks
 
 <a id="mirror-arc-two-rational-isochrones-read-primes"></a>
