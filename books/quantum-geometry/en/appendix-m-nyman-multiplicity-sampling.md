@@ -142,14 +142,18 @@ Fix $r=x/y$ and write the cost as a numerator divided by $(1-r)y^3$. The numerat
 
 The interval $0<t\le1/2$ is a uniform sufficient range.
 
-**Uniqueness and the outer-depth transition.** In the same three-reading inversion problem, assume $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the cost has a unique minimizer over $0<x<y\le1$. Let $v_*$ be the actual outer depth at the scale-one optimum. Then the actual outer depth at scale $t$ satisfies
+::: {.theorem #thm-app-m-nyman-weighted-outer-transition title="Uniqueness and the outer-depth transition" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition"}
+In the same three-reading inversion problem, assume $\alpha,\gamma\ge0$ and $\beta>0$. For each $0<t\le1$, the cost has a unique minimizer over $0<x<y\le1$. Let $v_*$ be the actual outer depth at the scale-one optimum. Then the actual outer depth at scale $t$ satisfies
 $$
 ty=\min(t,v_*).
 $$
+:::
 
+::: proof
 Write the two actual positive depths as $tx=a(2-a)$ and $ty=b(2-b)$, where $0<a<b\le1$. The gap between them factors as $(b-a)(2-a-b)$. After dividing by the common positive factor $t^3$ at each scale, the terms of the cost are nonnegative tolerances times positive quotients. Each quotient has a convex logarithm. The denominator of the inner-reading term contains both $a$ and $b-a$. Together these factors distinguish any two different designs and give strict convexity. Since $\beta>0$, the total cost is strictly convex.
 
-In the new coordinates, the scale imposes only an upper bound on $b$. If the scale-one optimum satisfies this bound, it remains the unique optimum. If it exceeds the bound, any candidate strictly below the bound can move along the line toward the scale-one optimum until it reaches the bound, strictly lowering the cost. The optimal outer depth is therefore the smaller of the available depth and $v_*$. [Lean proof source](https://github.com/the-omega-institute/trureturing/blob/05a6d3419c99e838fe1ac8c7f8250f3ba41e572c/D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.lean#L511)
+In the new coordinates, the scale imposes only an upper bound on $b$. If the scale-one optimum satisfies this bound, it remains the unique optimum. If it exceeds the bound, any candidate strictly below the bound can move along the line toward the scale-one optimum until it reaches the bound, strictly lowering the cost. The optimal outer depth is therefore the smaller of the available depth and $v_*$. The full proof is checked by the Lean kernel.
+:::
 
 When $\alpha\le\gamma$, $v_*=1$. When $\gamma<\alpha$, the half-scale theorem and the exclusion of the endpoint at scale one give $1/2\le v_*<1$. In this case, the optimum uses the largest available outer depth through $t=v_*$. At larger scales, both actual sampling depths stay at those of the scale-one optimum. An explicit expression for $v_*$ in terms of the tolerances remains open.
 
@@ -271,6 +275,21 @@ x^{k+2}P_\varepsilon(x)
 =\frac{4(k+1)+x(2+4/d_a+4/d_b)}{d_a d_b}.
 $$
 It tends to $4(k+1)$ as $(\varepsilon,x)\to(0,0)$ and stays bounded at each fixed positive depth $x<1/2$. At $x=\varepsilon^2$, the derivative is eventually positive because $x^{k+2}I_\varepsilon(x)$ equals $\varepsilon^{2k+1}$ times a bounded quantity. At each fixed $x\in(0,1/2)$, the integral $I_\varepsilon(x)$ diverges to positive infinity, so the derivative is eventually negative. Continuity and strict decrease from the fixed-upper-block derivative bound give a unique zero and force it to converge to zero. At the zero, $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Taking the ratio of the normalized limits gives the constant. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
+
+**Gaps shrinking at different rates.** Fix an odd order $k$. As $\varepsilon\downarrow0$, let $q=q(\varepsilon)\to0$ and assume eventually $0<p(\varepsilon)<q(\varepsilon)$. Then $p\to0$ as well. For the upper block $B_\varepsilon=\{1,1-p^2,1-q^2\}$, the derivative $g_{B_\varepsilon}^{(k)}$ eventually has a unique zero $z_\varepsilon$ in $(0,1-q^2)$. With $N=pq(p+q)$,
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{N}=2(k+1).
+$$
+The non-endpoint depths are at distances $p^2$ and $q^2$ from one. The ratio $p/q$ of their square roots may vary or oscillate in $(0,1)$, or tend to either endpoint. Taking $p=a\varepsilon$ and $q=b\varepsilon$ recovers the fixed-shape limit above. Taking $p=\varepsilon^2$, $q=\varepsilon$, and $k=1$ gives $N=\varepsilon^4(1+\varepsilon)$ and hence $z_\varepsilon^3/\varepsilon^4\to4$. [Unique zero for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold) · [Normalized limit for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.varying_threshold_scale)
+
+In the same decomposition into pole and integral, substitute $u=pv$ and set $r=p/q$. Then $N I_\varepsilon(x)$ is $4/\pi$ times $\int_0^\infty K_r(v)F_{p,x}(v)\,dv$, where
+$$
+K_r(v)=\frac{1+r}{(1+v^2)(1+r^2v^2)},\qquad
+F_{p,x}(v)=\frac{1}{(1+(pv)^2)^2(1+(pv)^2-x)^{k+1}}.
+$$
+For each $0<r<1$, the partial-fraction integral above with $a=1$ and $b=1/r$ gives $\int_0^\infty K_r(v)\,dv=\pi/2$. Set $C_k=2^{k+2}(k+2)$. For $x\le1/2$, comparing the two inverse powers bounds $(1-x)^{-(k+1)}-F_{p,x}(v)$ between zero and $C_k(pv)^2/(1+(pv)^2)$. Since $K_r(v)\le2/(1+v^2)$, the error in the integrand is bounded by $2C_kp^2/(1+(pv)^2)$. Integration bounds the error by $\pi C_kp$ uniformly for $0<r<1$.
+
+At $x=pq$, the ratio $x^{k+2}/N$ tends to zero, so the derivative is eventually positive. At each fixed $x\in(0,1/2)$, $N I_\varepsilon(x)$ has a strictly positive limit and the derivative is eventually negative. Strict decrease forces the zero to tend to zero. At the zero, the normalized pole and integral tend to $4(k+1)$ and $2$, respectively. Their ratio gives the scale. Applying it to the coalescence law for the free nodes uses the error constant for each fixed $B_\varepsilon$.
 
 **The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
 

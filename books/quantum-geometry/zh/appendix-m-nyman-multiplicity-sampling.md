@@ -142,14 +142,18 @@ $$
 
 区间 $0<t\le1/2$ 是统一的充分范围。
 
-**最优设计的唯一性与外深度转折。** 在同一三点反演问题中，设 $\alpha,\gamma\ge0$ 且 $\beta>0$。对每个 $0<t\le1$，代价在 $0<x<y\le1$ 上有唯一的最优设计。记 $v_*$ 为尺度 $1$ 的最优设计的实际外深度。则尺度 $t$ 的最优设计的实际外深度满足
+::: {.theorem #thm-app-m-nyman-weighted-outer-transition title="最优设计的唯一性与外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition"}
+在同一三点反演问题中，设 $\alpha,\gamma\ge0$ 且 $\beta>0$。对每个 $0<t\le1$，代价在 $0<x<y\le1$ 上有唯一的最优设计。记 $v_*$ 为尺度 $1$ 的最优设计的实际外深度。则尺度 $t$ 的最优设计的实际外深度满足
 $$
 ty=\min(t,v_*).
 $$
+:::
 
+::: proof
 对两个实际正深度分别作代换 $tx=a(2-a)$、$ty=b(2-b)$，得到 $0<a<b\le1$。节点间距分解为 $(b-a)(2-a-b)$。去掉各固定尺度共有的正因子 $t^3$ 后，代价的各项是非负容差乘以正的商。各商的对数都是凸函数。内侧读数项的分母同时含 $a$ 和 $b-a$，这两个因子合起来能区分任意两个不同的设计，因此该项严格凸。$\beta>0$ 保证总代价也严格凸。
 
-尺度上限在新坐标中只约束 $b$ 的上界。如果尺度 $1$ 的最优点满足这个上界，它仍是唯一的最优点。如果它超过上界，严格低于上界的任一候选点都能沿直线朝尺度 $1$ 的最优点移动到上界，并严格降低代价。因而最优外深度等于可用深度和 $v_*$ 中较小者。 [Lean 证明源码](https://github.com/the-omega-institute/trureturing/blob/05a6d3419c99e838fe1ac8c7f8250f3ba41e572c/D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.lean#L511)
+尺度上限在新坐标中只约束 $b$ 的上界。如果尺度 $1$ 的最优点满足这个上界，它仍是唯一的最优点。如果它超过上界，严格低于上界的任一候选点都能沿直线朝尺度 $1$ 的最优点移动到上界，并严格降低代价。因而最优外深度等于可用深度和 $v_*$ 中较小者。完整证明由 Lean 内核检查。
+:::
 
 当 $\alpha\le\gamma$ 时，$v_*=1$。当 $\gamma<\alpha$ 时，半尺度定理和尺度 $1$ 的端点排除共同给出 $1/2\le v_*<1$。此时直到 $t=v_*$，最优外深度都取允许的最大值。再增大 $t$，最优采样的两个实际深度都保持在尺度 $1$ 的最优设计。$v_*$ 随容差变化的显式公式仍待确定。
 
@@ -269,6 +273,21 @@ x^{k+2}P_\varepsilon(x)
 =\frac{4(k+1)+x(2+4/d_a+4/d_b)}{d_a d_b}.
 $$
 它在 $(\varepsilon,x)\to(0,0)$ 时趋于 $4(k+1)$，在每个固定正深度 $x<1/2$ 处有界。导数在 $x=\varepsilon^2$ 处最终为正，因为此时 $x^{k+2}I_\varepsilon(x)$ 是 $\varepsilon^{2k+1}$ 乘一个有界量。在每个固定的 $x\in(0,1/2)$ 处，$I_\varepsilon(x)$ 发散至正无穷，导数最终为负。连续性和固定上部节点导数界给出的严格递减性保证零点唯一，并迫使它趋于零。在零点处 $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$，取两个归一化极限之比即得常数。 [差商的预解核恒等式](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
+
+**两段间距以不同速率缩小。** 固定奇数阶 $k$。当 $\varepsilon\downarrow0$ 时，令 $q=q(\varepsilon)\to0$，并要求最终有 $0<p(\varepsilon)<q(\varepsilon)$。这也推出 $p\to0$。在上部节点集 $B_\varepsilon=\{1,1-p^2,1-q^2\}$ 下，$g_{B_\varepsilon}^{(k)}$ 最终在 $(0,1-q^2)$ 内有唯一零点 $z_\varepsilon$。记 $N=pq(p+q)$，则
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{N}=2(k+1).
+$$
+两个非端点的深度距一分别为 $p^2$ 和 $q^2$。平方根之比 $p/q$ 可以在 $(0,1)$ 内变化或振荡，也可以趋于零或一。取 $p=a\varepsilon$、$q=b\varepsilon$ 就得到上面的固定形状极限。若取 $p=\varepsilon^2$、$q=\varepsilon$ 和 $k=1$，则 $N=\varepsilon^4(1+\varepsilon)$，所以 $z_\varepsilon^3/\varepsilon^4\to4$。 [变化间距下的唯一零点](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold) · [变化间距下的归一化极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.varying_threshold_scale)
+
+在同一个极点与积分分解中改用 $u=pv$，并记 $r=p/q$。此时 $N I_\varepsilon(x)$ 等于 $4/\pi$ 乘以 $\int_0^\infty K_r(v)F_{p,x}(v)\,dv$，其中
+$$
+K_r(v)=\frac{1+r}{(1+v^2)(1+r^2v^2)},\qquad
+F_{p,x}(v)=\frac{1}{(1+(pv)^2)^2(1+(pv)^2-x)^{k+1}}.
+$$
+对每个 $0<r<1$，用上面的部分分式积分取 $a=1$、$b=1/r$，得到 $\int_0^\infty K_r(v)\,dv=\pi/2$。令 $C_k=2^{k+2}(k+2)$。当 $x\le1/2$ 时，分别比较两个倒数幂，把 $(1-x)^{-(k+1)}-F_{p,x}(v)$ 夹在零和 $C_k(pv)^2/(1+(pv)^2)$ 之间。再用 $K_r(v)\le2/(1+v^2)$，把被积函数的误差控制在 $2C_kp^2/(1+(pv)^2)$ 以内。积分误差至多为 $\pi C_kp$，对所有 $0<r<1$ 一致。
+
+在 $x=pq$ 处，$x^{k+2}/N\to0$，所以导数最终为正。在每个固定的 $x\in(0,1/2)$ 处，$N I_\varepsilon(x)$ 趋于严格正的极限，导数最终为负。严格递减性迫使零点趋于零。在零点处，极点与积分的归一化极限分别为 $4(k+1)$ 和 $2$，二者的比给出所求尺度。将该尺度用于自由节点的聚拢律时，聚拢估计仍对每个固定的 $B_\varepsilon$ 使用其对应的误差常数。
 
 **最深处为一的三节点阈值。** 固定 $0<a<1$，取深度 $t,a,1$，其中 $0<t<a$。当且仅当 $a>(3\sqrt5-5)/2$ 时，存在唯一首点 $t$ 使二次项系数为零。若 $a\le(3\sqrt5-5)/2$，该系数在整个可取区间严格为正。
 

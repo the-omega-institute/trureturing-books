@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e325a5ebfa65b3c3ee36f006869012c6031d1137",
-  "pinned_at": "2026-12-03T20:23:11Z",
+  "commit": "48af2df4e1dc906a51ae67e149fa3fc2d8bc9d31",
+  "pinned_at": "2026-12-03T22:04:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1666,7 +1666,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 619,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
@@ -1674,9 +1674,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:50a6ef84c4161ba38842b724c1c595b9d7d83b6e0d23966d1c5d6f2ffc483637",
+      "statement_id": "sha256:03402876d8d1bbf39d1afc18c885a4f0db76e5e0c6be7a830c7e1c5104a0c41d",
       "line": 386,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:581ed9e7dc714d2a0501b4ef30aed3d765e5910c4ad0f89a6cd893136f0f6ffe",
+      "line": 511,
+      "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
@@ -2039,6 +2052,32 @@
       "statement_id": "sha256:27ce47ad5dee5e7a90f06e7820ea24b25b759b9603aac17b13bf4e8d42902bab",
       "line": 236,
       "signature": "theorem fixed_last_depth_classification {b : ℝ} (hb : b ∈ Ioc (0 : ℝ) 1) : let D (a t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:9b65343506449c454c7957cbf7631617f675112ad94a75d1da64d321d8d8e7b0",
+      "line": 465,
+      "signature": "theorem eventually_unique_varying_threshold (k : ℕ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.varying_threshold_scale": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdScale.varying_threshold_scale",
+      "kind": "theorem",
+      "statement_id": "sha256:9b65343506449c454c7957cbf7631617f675112ad94a75d1da64d321d8d8e7b0",
+      "line": 493,
+      "signature": "theorem varying_threshold_scale (k : ℕ) : let D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15539,6 +15578,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedHopfRightParity.paired_hopf_right_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:a0822cb41e994e5d137fc1fd3dde6e98da2667888a65bea95c73eed09b589315",
+      "line": 121,
+      "signature": "theorem paired_hopf_right_parity (n : Axis) : overlapLaw n (overlap n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport.paired_range": {
       "module": "D5/S3/Geometry/UnitQuaternions/PairedHopfSupport",
       "name": "D5.S3.Geometry.UnitQuaternions.PairedHopfSupport.paired_range",
@@ -16278,6 +16330,32 @@
       "statement_id": "sha256:d4eaf5a88e12d502fcfa9c225baff7ffbef2f26bd4331f5385c7c1ecfcf24d1e",
       "line": 67,
       "signature": "theorem retention_crossing (n : ℕ) (m v : ℕ → ℝ) (r : ℝ) : (r ≠ 1 → gap n m v r = (1-r)^n * (oddsPoly n m v).eval (r/(1-r))) ∧ ∀ l h : ℝ, 0 ≤ l → l < h → h ≤ 1 → (oddsPoly n m v).signVariations ≤ 1 → 0 < gap n m v l → gap n m v h < 0 → ∃ t ∈ Ioo l h, gap n m v t = 0 ∧ ∀ u ∈ Ioo (0:ℝ) 1, (gap n m v u = 0 ↔ u = t) ∧ (u < t → 0 < gap n m v u) ∧ (t < u → gap n m v u < 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures": {
+      "module": "D5/S3/Observer/Conditioning/ShutterOutputMeasures",
+      "name": "D5.S3.Observer.Conditioning.ShutterOutputMeasures.shutter_output_measures",
+      "kind": "theorem",
+      "statement_id": "sha256:73f7af88a5c9043a0b24d3069834b85ad9220fd331e0dded501c1df3412d7bb8",
+      "line": 312,
+      "signature": "theorem shutter_output_measures (L : ℝ≥0) (μ : Measure ℝ) [IsProbabilityMeasure μ] (carried : μ (Icc (0 : ℝ) 1)ᶜ = 0) : distributionLaw L μ output",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/TriangleShutterRigidity.triangle_shutter_rigidity": {
+      "module": "D5/S3/Observer/Conditioning/TriangleShutterRigidity",
+      "name": "D5.S3.Observer.Conditioning.TriangleShutterRigidity.triangle_shutter_rigidity",
+      "kind": "theorem",
+      "statement_id": "sha256:fd3604c61712f5cd8c717bd77de5b960fb855947c105426381d97b096d2e4b60",
+      "line": 130,
+      "signature": "theorem triangle_shutter_rigidity (a : Phase) : shutterLaw (triangle a)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -2,6 +2,18 @@
 
 [Independent calibration errors and a shared axial drift](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)
 
+## Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-half-turn-stabilizer}
+
+For the readout protocol, see [Aperture threshold for unoriented Hopf readouts](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-unoriented-hopf-layer).
+
+`ARGUED` Fix two nonparallel unit imaginary axes $n,m$. The endpoint spinor lies on the known polar layer $q=\cos c+u\sin c$, where $0<c<\pi/2$ and $\lVert u\rVert=1$. The instrument reports the unoriented lines spanned by $qn\bar q$ and $qm\bar q$, with both axis labels retained. The readout is injective on the entire layer exactly when $c<\pi/4$.
+
+If $q,r$ give the same reports, conjugation by $\bar q r$ preserves both input lines. A nonidentity spatial rotation with angle other than $\pi$ has only one real invariant line, so distinct endpoints can differ only by a half-turn. A half-turn fixes vectors on its axis and reverses vectors in the perpendicular plane. For nonorthogonal $n,m$, its axis must lie along $n\times m$. For orthogonal $n,m$, its axis can lie along $n$, $m$, or $n\times m$. The identity rotation has spinor lifts $\pm1$, and the fixed positive real part excludes $r=-q$.
+
+For any allowed unit half-turn axis $w$, we have $r=\pm qw$. Since $\operatorname{Re}(qw)=-\sin c\,(u\cdot w)$, a choice of sign puts $r$ on the same layer exactly when $|u\cdot w|=\cot c$. There is no solution for $c<\pi/4$. At equality take $u=w$, and for $c>\pi/4$ take $u$ on a cone satisfying the equation. Both cases give distinct endpoints on the same layer with identical reports. For two equal orthogonal arc legs with $\cos c=\cos^2 a$, the first ambiguous leg angle is $a=\arccos(2^{-1/4})$.
+
+A third labeled unoriented axis can remove all these ambiguities. For example, take $n=(1,0,0)$, $m=(1,1,0)/\sqrt2$, and third axis $(1,1,1)/\sqrt3$. The half-turn about the common normal to the first two axes sends the third axis to a different line. With three mutually orthogonal axes, a half-turn about any coordinate axis still preserves all three lines. [Half-turn classification and aperture derivation for unoriented readouts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285708663)
+
 ## Exact native resolution under a small axial calibration error {#ou-native-cayley-balance-sensitivity}
 
 `ARGUED` The two nominal rotations are the identity and the half-turn about $i$. Keep cap radii $r_1=\alpha-t$ and $r_2=\pi-\alpha-t$, and let the second center vary through all signed axial shifts in $[-\varepsilon,\varepsilon]$. Use two native transverse probes $j,k$. This calibration interval arises from $|\log R|\le\eta$ by $\varepsilon=\pi\tanh\eta$ in the same-clock S-arc comparison. For a nontrivial zeta zero, the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives $R=1$ and calibrates the nominal half-turn. [Calibration and the enlarged-ball bound](https://github.com/the-omega-institute/trureturing-books/pull/4940)
@@ -62,6 +74,19 @@ The switch slopes in $\varepsilon$ for the union and the enlarged ball are $(\co
 For $z=1/2+x+\mathrm{i}T$ with $T>0$ and $|x|\le1/2$, use $R=|(z-1)/z|$. Use the signed center displacement $\delta\phi=-\pi x/(T^2+x^2+1/4)$ in the chosen axis orientation. At known height, the angular error gain near the critical line is $(T^2+1/4)/\pi$ for the inverse. For an unknown height, a nonzero offset can admit a continuum of $(T,x)$ pairs. [Critical-line calibration and its inverse](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 For $0<\theta=|\delta\phi|\le\pi/2$, the half-turn report and one displaced report have clean box distance $\sin\theta$ in the native axes. The two symmetric displacements have distance $2\sin\theta$. Their closed common-radius error boxes first intersect at radii $\sin\theta/2$ and $\sin\theta$, respectively. For fixed nonzero $x$ both scales decay as $T^{-2}$. For the zero inputs the same arithmetic theorem gives $x=0$, yielding the reference half-turn exactly under this calibration.
+
+## Hopf overlap at a fixed pole and a shared gate {#ou-shared-gate-fixed-pole}
+
+When both arms always receive the same address, we can also compare directed pointers. Take the unit spins $q_1,q_2$ of the [two waist routes](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes). Take left and right half-unit gates $l,r$, each with real part $+1/2$. Apply $Q_a=lq_a\bar r$ on both routes. Start with one pure quaternion $n=xi+yj+zk$ and read the real inner product $A_n(l,r)$ of the two pointers $Q_a n\bar Q_a$.
+
+::: {.theorem #thm-ou-shared-gate-hopf-right-parity title="Shared-gate Hopf overlap by right-address parity" lean="D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity"}
+Let $\kappa=(180^2-19^2)/181^2$ and let $e$ be the product of the three signs of the right address. For every real vector $n$ and every address, the reading is $A_n(l,r)=\kappa\|n\|^2+(1-\kappa)t_e$, where $t_{+1}=y^2$ and $t_{-1}=z^2$.
+The reading is constant across all addresses exactly when $y=z$ or $y=-z$. The mean over independent uniform left and right addresses is $\kappa\|n\|^2+(1-\kappa)(y^2+z^2)/2$.
+:::
+
+::: proof
+Each of the planes $y=z$ and $y=-z$ cuts the unit sphere in a great circle. Choosing a pole on either circle gives the same overlap for every gate address. The inner product cancels the left rotation shared by the two pointers. Since $q_1=q_2(180+19i)/181$, the cosine of their relative rotation is $\kappa$. Pulling the pole back by the right gate gives a squared projection onto the $i$-axis of $y^2$ for positive parity and $z^2$ for negative parity. At $n=j$ the reading therefore switches between $1$ and $\kappa$, while at $n=i$ both address classes give $\kappa$. The full proof is checked by the Lean kernel.
+:::
 
 ## Mixed axial calibration and the switch of the closest pair {#ou-native-mixed-axial-calibration}
 

@@ -270,6 +270,36 @@ $$
 
 达到，精确极小极大误差为 $\tfrac12[p_* /(1-A)-A/(1-p_*)]$。固定差 $p-a$ 后，轴点积差随 $a$ 递减。取 $a=A$ 后，只需在允许区间内比较单变量驻点及端点。 [交换歧义及中点见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
 
+## 标架精确回归和落入角度窗口的概率有何不同？ {#ou-app-norm17-random-frame-returns}
+
+`MODEL` 从单位标架出发，每步独立等概率选择两个已标定的原生直角回路之一及其正逆方向，记空间旋转为 $A,A^{-1},B,B^{-1}$。每圈都回到基点，耗用相同的对数钟时 $\tau=-4K\log(3/5)$。令 $\alpha_m\in[0,\pi]$ 为 $m$ 圈后净标架的主转角，钟时为 $m\tau$。以下考察标架何时回归。[两种原生标架回路](appendix-a-native-gate-calibration-and-clocks.md#ou-native-corner-haar-gap)
+
+`ARGUED` 由范数 $17$ 自由词判据，精确返回 $\alpha_m=0$ 当且仅当生成词约化为空词。因此它的概率 $p_m$ 等于四正则树随机游走在第 $m$ 步位于根的概率。令 $D(z)$ 为从子节点首次到达其父节点的步数生成函数，未到达的路径贡献零。第一步向父节点的概率是 $1/4$，向下走时要先后向上穿过两条边，故 $D=z(1+3D^2)/4$。从根离开后第一次回根的生成函数为 $zD$。由更新分解得
+$$
+\sum_{m\ge0}p_m z^m=\frac1{1-zD(z)}
+=\frac3{1+2\sqrt{1-3z^2/4}},\qquad
+p_{2n}\sim\frac3{\sqrt\pi}(3/4)^n n^{-3/2},\qquad p_{2n+1}=0 .
+$$
+令 $u=z^2$，生成函数在 $u=4/3$ 附近的首个非解析项是 $-6\sqrt{1-3u/4}$，其二项式系数给出上述渐近常数。前两次可能的回归概率为 $p_2=1/4$、$p_4=7/64$。离开根后最终曾经精确回归的概率为 $D(1)=1/3$。[Kesten，《Symmetric random walks on groups》，定理 3](https://doi.org/10.1090/S0002-9947-1959-0109367-6) [范数 $17$ 自由词判据](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding)
+
+`ARGUED` 已知钟时和最终标架后，还剩多少种实际执行的路线？钟时给出原始圈数 $m$，精确标架或标定的 $j$ 射线给出长为 $n$ 的既约词 $w$。记 $G(z)=\sum_{m\ge0}p_m z^m$，沿用上文的相邻顶点首次到达生成函数 $D(z)$。产生这项特定记录的原始路线数为
+$$
+C_{m,n}=4^m[z^m]D(z)^nG(z).
+$$
+在树上，游走必须依次首次到达通向 $w$ 的测地线上的 $n$ 个顶点。由树的对称性与强马尔可夫性质，每次从当前顶点首次到达下一顶点都给出因子 $D$。到达 $w$ 后，从那里出发又在该处的生成函数为 $G$。每条原始路线等概率，故把概率乘以 $4^m$ 就给出条数。例如由 $D(z)=z/4+3z^3/64+O(z^5)$ 与 $G(z)=1+z^2/4+O(z^4)$ 得 $C_{n+2,n}=3n+4$。若钟时是三圈，而末端给出一个指定的单字母词，仍有七条等概率的原始路线。 [标定射线的解码](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-single-ray-decoder)
+
+`ARGUED` 设 $N_m$ 为 $m$ 圈后的既约长度，$R_m$ 为此时的空间标架。记 $H$ 为以比特计的香农熵，令 $s_0=1$，$n>0$ 时 $s_n=4\cdot3^{n-1}$。给定长度 $n$，既约词均匀分布在对应的 $s_n$ 个终点上，故 $H(R_m)=H(N_m)+\mathbb E\log_2 s_{N_m}$。正半径处每步的平均径向增量为 $1/2$，树根处为 $1$。由 $G(1)=3/2$，有 $\mathbb E N_m=m/2+\tfrac12\sum_{j<m}p_j=m/2+3/4+o(1)$。再用 $H(N_m)\le\log_2(m+1)$，得到自由群游走的终点熵率为每圈 $\tfrac12\log_2 3$ 比特。原始路线每圈提供两比特，因而给定精确钟时与最终标架后，实际执行字母的平均条件熵**按每圈计**趋于 $2-\tfrac12\log_2 3\simeq1.2075$ 比特。[Gouëzel、Mathéus 与 Maucourant，自由群游走的渐近熵](https://doi.org/10.4171/GGD/325)
+
+`MODEL` 从同一单位标架出发，用主转角的闭窗 $\alpha_m\le\varepsilon$ 判定命中。先固定 $0<\varepsilon<\pi$，再增加圈数。
+
+`ARGUED` 在这个固定角窗下，
+$$
+\lim_{m\to\infty}\Pr(\alpha_m\le\varepsilon)=\frac{\varepsilon-\sin\varepsilon}{\pi}.
+$$
+为看清点初态的作用，对 $SO(3)$ 的任一非平凡不可约酉表示 $\rho$，将四个 $\rho(A^{\pm1}),\rho(B^{\pm1})$ 取平均得自伴矩阵 $T_\rho$。若某单位向量有特征值 $+1$ 或 $-1$，等长向量的平均达到范数等号，四项必须都把它送到同一个正号或负号的自身。于是 $\rho(A^2),\rho(B^2)$ 都固定它。两个平方旋转仍各自在正交轴的圆中生成稠密子群，故它们合起来在 $SO(3)$ 稠密，与非平凡不可约性矛盾。因此 $T_\rho^m\to0$。从单位元出发，矩阵系数的期望正由此幂给出。Peter–Weyl 定理遂给出向 Haar 测度的弱收敛。由均匀单位四元数的球面体积元，Haar 主转角的密度是 $(1-\cos\alpha)/\pi$，角窗边界质量为零。
+
+`ARGUED` 若已知步数 $m\ge1$，一个非空既约词长度 $r\le m$，其整数四元数分子的向量部分范数至少为一，故 $\sin(\alpha_m/2)\ge17^{-r/2}\ge17^{-m/2}$。因而只要闭角窗取 $\varepsilon<2\arcsin(17^{-m/2})$，它在该步的命中概率就恰为 $p_m$。这一有限步分辨率保证与上式先固定角窗、再增加钟时的实验对应两种测量设置。
+
 ## 双侧卦门平方迹能恢复什么？ {#ou-native-bilateral-squared-trace}
 
 `MODEL / ARGUED` 两条路线即使共享端点与总钟时，仍可比较它们在同一定向标架中的输运算子。把算子写成 $T(x)=a x\bar b$，其中 $a,b$ 是单位四元数。用《量子几何》`38.18 的双侧门 $G_{\sigma,\tau}(x)=u_\sigma x\bar u_\tau$，其中 $u_\sigma=(1,\sigma_1,\sigma_2,\sigma_3)/2$。在四元基上展开迹，只有两侧均为标量的项有贡献，故 $\operatorname{tr}(G_{\sigma,\tau}T)=4\operatorname{Re}(u_\sigma a)\operatorname{Re}(u_\tau b)$。
@@ -684,7 +714,9 @@ $$
 
 在 $f=M$ 的最大点前两项消失，后一项的系数是 $M(M-1)$，可任意大。故即使给出所有原生门的对称、相同的大圆速率、相同的对数钟及有限次理想标架检验，仍须另外约束联络的空间变化，才可从这些局部观测推出全局平坦性。
 
-- <a id="ou-return-real-spinor-ray-calibration"></a> [实旋子射线上的标定](appendix-a-complementary-calibration-design.md#calibration-ou-return-real-spinor-ray-calibration)
+## 实旋子射线上的标定 {#ou-return-real-spinor-ray-calibration}
+
+固定四条回路后，探测器在同一射线上识别旋子及其负元。要判定双侧标架，还需比较不同制备间的相对符号。 [三条制备射线的选取、误差界与最优 Gram 界](appendix-a-complementary-calibration-design.md#ou-complementary-real-ray-calibration)
 
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fixed-lag-two-ray-calibration}
 
@@ -940,59 +972,12 @@ $$
 
 ### 两条原生轴在有限间隙的等式延续 {#ou-frame-quarter-turn-native-persistence}
 
-对任意固定 $0<t_0<t_*$，在 $(\pi/4,t_0)$ 附近，两条原生探针 $j,k$ 对所有实验室标架取最优所得盒距仍为 $2\sin t\cos(\alpha-\pi/4)$。这里 $t_*$ 是方程 $\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1$ 的根。先在方位角 $\pi/4$ 的标架中刻画中央角的取等对。把提升的实部、轴向分量记为 $a_j,b_j$，横向平方量为 $S_j=1-a_j^2-b_j^2$。本小节令 $\ell=\pi/4-t_0$、$A=\cos(\ell/2)$、$\beta=\sin^2((\pi/4+t_0)/2)$、$Y=b_2^2$、$K=\cos\ell$、$h=\sin\ell$、$m=\sqrt2\sin t_0$、$\kappa=1+1/\sqrt2$，其中 $Y\ge\beta$。写 $S_Y(a)=1-Y-a^2$，正侧平衡根 $a_+(Y)$ 满足 $2\sqrt Y\,a_+(Y)-h=S_Y(a_+(Y))/\sqrt2$。
-
-缩放后的平衡值 $m+\kappa S_\beta(a_+(\beta))$ 大于 $2m$。取到 $2m$ 的候选对满足 $\kappa S_2+2(Y-\beta)\le m<\kappa S_\beta(a_+(\beta))$。在弱上界下使用有限间隙的第一提升替换。如有需要先用绕 $j$ 的半转共同共轭。保持 $Y$ 和有符号差 $2a_2b_2-2a_1b_1$，把第一提升替换为正向轴端边界提升。这使 $s=|S_2-S_1|$ 弱减，且除非第一提升本来就在该轴端，否则 $p=(a_1^2-b_1^2)-(a_2^2-b_2^2)$ 严格减少。严格减少与缩放平面目标 $p+g(s,|2a_2b_2-2a_1b_1|)$ 的取等矛盾。[平面约化及第一提升替换](https://github.com/the-omega-institute/trureturing-books/pull/4873)
-
-第一提升固定后，平衡点及 $a_2=0$ 端点严格大于 $2m$。另一端点 $a_2=\sqrt{1-Y}$ 的凹函数在 $\beta$ 的值为 $2m$，在 $A^2$ 的值为 $2K>2m$，故必取 $Y=\beta$。各段凹性排除所有非端点处的最小化对。中央角的最小化对只有正向和负向的两对轴向测地线见证，二者也使完整盒距最小。
-
-由连续性和紧致性，邻近参数在方位角 $\pi/4$ 下的最小对必落在这两个邻域。在正向邻域，把探针 $j,k$ 的平面报告作为两列，取左下项减右上项后除以二，消去反线性项。两个报告的这一读数之差是 $F_2-F_1$，其中 $F_j=F(a_j,b_j)$、$F(a,b)=\sqrt2 ab-(a^2-b^2)/\sqrt2$。由于两组极限提升都满足 $a>b>0$，有 $\partial_b F>0$、$\partial_a F<0$。固定 $a_1$ 去掉第一横向部分可增大 $F_1$，固定 $b_2$ 去掉第二横向部分可减小 $F_2$。由轴向转角约束，其差至少为 $\sin(\alpha+t-\pi/4)-\sin(\alpha-t-\pi/4)$。共同共轭处理负向邻域。结合测地线上界即得等式，取有限覆盖可使它对 $(0,t_*)$ 内任意紧子区间上的 $t_0$ 一致。当 $(\alpha,t)\to(\pi/4,0)$，两条不平行的原生探针也能把最小对局域化到接触点，因此同一导数论证给出原生联合极限。
+[推导与计算](appendix-a-complementary-calibration-design.md#ou-frame-quarter-turn-native-persistence-derivation)
 
 ### 两条原生轴的有限间隙分支交接曲线 {#ou-frame-quarter-turn-native-transition}
 
-令 $(\alpha,t)$ 接近 $(\pi/4,t_*)$，仍取两条原生轴 $j,k$，先把方位角定为 $\phi=\pi/4$。设 $B=\sin((\alpha+t)/2)$、$\beta=B^2$、$h=\sin(\alpha-t)$、$M=2\sin\alpha\sin t$、$N=2\cos\alpha\sin t$。令 $S_+=1-\beta-a_+^2$，其中 $2Ba_+-h=S_+/\sqrt2$。平面标架的盒距为
-
-$$
-\frac{M+\min(N,\kappa S_+)}{\sqrt2}.
-$$
-
-在中央参数，取等论证改用 $m=\kappa S_+$。因为 $a_+/B\ge h/(2\beta)$ 与 $\sqrt2-1$ 都严格大于 $\tan((\alpha-t)/2)$，弱不等式仍支持第一提升的替换。平面最小化的端点比较此时保留轴向和平衡两类见证，均取 $Y=\beta$。平衡见证的横向平方量全部落在较小的平面分量，符号可任取。轴向分量差的绝对值至多为一。因此由紧致性，附近最小化对必在轴向或平衡邻域。轴向邻域由反对称投影估计给出测地线值 $(M+N)/\sqrt2$。
-
-在平衡邻域，缩放后的平面最小值仍为 $p+g(s,q)$，且 $p>q>0$、$q=2a_2b_2-2a_1b_1$。固定 $Y$、$q$ 的第一提升替换仍可行，因为中央平衡见证的第二提升横向平方量严格为正，且 $a_2/\sqrt Y>\tan((\alpha-t)/2)$。替换使 $p,s$ 弱减。保持第一提升在轴上，令 $S=1-Y-a_2^2$。在平衡点下方，由 $S'<0$、$q'>0$，$S+\sqrt{S^2-q^2}$ 随 $a_2$ 下降。在平衡点上方，由 $a_2<\sqrt Y$，$S+q$ 在邻域内上升。中央根满足此不等式，因为把 $a_2=B$ 代进平衡方程并用 $h<1/3$，得到方程左侧大于右侧。正侧平衡根随 $Y$ 下降，故沿根有 $dS/dY\ge-1$。完整缩放平衡值对 $Y$ 的上升速率至少为 $2-\kappa$，在 $\beta$ 取最小。邻域内平衡见证的轴向坐标仍小于平面值。
-
-对所有实验室标架取最优时，测地线上界 $(M+N)/\sqrt2$ 恰在下式成立时可取。
-
-$$
-(\cos\alpha+\sin\alpha)\cos t-
-[\sin\alpha-(\sqrt2-1)\cos\alpha]\sin t\ge1 .
-$$
-
-在平面标架中，令 $\gamma=1/\kappa$，把 $a_2=\sqrt{1-\beta-\gamma N}$ 代入平衡方程。平衡值小于测地线值，等价于 $2B\sqrt{1-\beta-\gamma N}<\sin(\alpha+t)-\gamma N$。两边在交接附近均为正。平方后化为 $4\beta-2\sin(\alpha+t)+\gamma N>0$，即上式取反。
-
-允许改变标架时，令 $\delta=|\alpha-\pi/4|$。两对轴向见证都须取得标架上界。若二者使用同一条实验室轴，两条见证切向的射影角为 $2\delta$，该轴必须在横向中点。若使用不同的实验室轴，两条切向相距 $\pi/2-2\delta$，两条正交实验室轴间的三角不等式必须取等，故它们在横向圆上，把切向弧两端各延伸 $\delta$。这些位置给出上述两条标准横向轴。若只有中点轴横向，而实验室正交补倾斜，则在正向接触只有一个报告坐标饱和。固定第二提升的轴向部分，通过横向相位可使该饱和项的二次变化系数为 $\sin\phi-\cos\phi\tan((\alpha+t)/2)-1<0$。其他坐标保有严格余量，故范数下降。$\delta=0$ 的单饱和情形也可作同样扰动。因此取上界的标架在允许改号、换序后必须为上述平面标架。由标架空间紧致，平衡分支较小时最佳值严格低于上界。
-
-上式左侧在交接点对 $t$ 的导数为负，因此取等边界是光滑函数 $t_c(\alpha)$，且 $t_c(\pi/4)=t_*$。其斜率为
-
-$$
-t_c'(\pi/4)=-\frac{\sin t_*}{\sqrt2\sin t_*+(\sqrt2-1)\cos t_*}
-=-0.4750152029\ldots .
-$$
+[推导与计算](appendix-a-complementary-calibration-design.md#ou-frame-quarter-turn-native-transition-derivation)
 
 ### 平衡分支上平面标架的最优性 {#ou-frame-quarter-turn-native-frame-optimum}
 
-在交接邻域，对所有标架取最优也得到同一个双分支公式。对正向平衡见证，写 $F=(M+\kappa S_+)/\sqrt2$、$S=S_+$，令实验室坐标中的横向平方量为正实数。平面报告差矩阵为 $\left(\begin{smallmatrix}2S-F&-F\\ F&-F\end{smallmatrix}\right)$。轴向行为 $(z_p,z_q)$，欧氏范数是 $2\sqrt{S(1-S)}>0$。轴向行与左上项都有严格余量。
-
-固定 $b_2=B$ 时，两个取等的非对角项的绝对值对 $a_2$ 的导数是 $L'=\sqrt2(B-a_+)>0$。取等对角项的绝对值的导数是 $H'=-\sqrt2(B+a_+)-2a_+<0$。改变横向平方的相位时，两个非对角项的绝对值以速率 $S$ 朝相反方向变化，对角项的一阶变化为零。因此使三个取等项相等的两个方程，对 $a_2$ 与相位的导数可逆。由隐函数定理，邻近标架存在可行的三项平衡见证，其余项仍有余量。
-
-若实验室在标准有向标架中作微小转动 $\omega$，报告的行受到 $-[\omega]_\times$ 的作用。两个非对角绝对项的有向变化平均值和取等对角绝对项的有向变化分别为
-
-$$
-L_{\rm fr}=(F-S)\omega_3+(z_p\omega_1+z_q\omega_2)/2,\qquad
-H_{\rm fr}=-F\omega_3-z_q\omega_1 .
-$$
-
-调平后的见证变化为 $\ell(\omega)=(-H'L_{\rm fr}+L'H_{\rm fr})/(L'-H')$。因为 $(z_p,z_q)\ne0$，其横向部分非零。在交接点 $F=(1+\sqrt2)S$，轴向系数的分子为 $S[(4+3\sqrt2)a_+-\sqrt2 B]>0$。由 $h\ge0$、$\beta\le1/2$ 的平衡方程可得 $a_+/B\ge\sqrt3-\sqrt2$。这两个非零分量在交接附近保持非零。
-
-用绕 $i$ 的四分之一转共轭见证，候选球不变，探针与实验室坐标只改号或换序。四个共轭见证转动 $\ell$ 的横向部分而保持轴向部分。用绕 $j$ 的半转共轭可反转轴向部分。当 $\omega_3\ne0$，选轴向符号与 $\omega_3$ 相反的一组，其四个见证的平均严格为负。当 $\omega_3=0$，四个转动后的横向部分中至少一个在 $\omega$ 上为负。因此在单位球面上，轨道中最小的线性泛函有一个负的统一上界。随标架光滑变化的见证由此给出盒距上界 $F-c\|\omega\|+O(\|\omega\|^2)$，其中交接附近可统一取 $c>0$。
-
-由连续性和中央角的取等标架刻画，参数趋向交接时，任何最优标架在改号与换序后都接近上述平面标架。测地线分支较小时，由其上界即得最优。平衡分支较小时，由平衡见证上界的局部严格下降也得到最优。因此整个邻域对标架取最大值的精确公式为 $(M+\min(N,\kappa S_+))/\sqrt2$。
+[实验室标架转动与最优性推导](appendix-a-complementary-calibration-design.md#calibration-frame-balance-local-optimum)

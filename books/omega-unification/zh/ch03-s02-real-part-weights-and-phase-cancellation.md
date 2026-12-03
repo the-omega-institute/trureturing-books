@@ -57,6 +57,25 @@ $$
 
 在腰面模型中，实验装置可给两条同长路线分别分配这两扇窗。若终点指针互为关于记忆轴的镜像且共用一扇窗，则两项平方投影与谱读数都相同。[同长腰面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
 
+<a id="ou-landau-three-imaginary-endpoint"></a>
+
+**一个载频，三个截止（手工推导，`ARGUED`）。** 要读出截止高度 $T$ 的重数，可以固定非共振频率 $\lambda=\log X>0$，把左右两次快门置于 $a<T<b$，并取三道旋回虚部并扣除已知光滑背景 $v(t)=\operatorname{Im}\sum_{0<\gamma\le t} e^{-i\lambda(t-\gamma)}$。由临界线定理，每枚实际零点的实部权重为一。在中心恰好入窗的原子以实数进入，故 $v(T)$ 本身看不到它。设 $\alpha=\lambda(T-a)$、$\beta=\lambda(b-T)$，两角均在 $(0,\pi/2]$，且 $a>0$。除中心外，$(a,b]$ 内至多有已知整数 $M\ge0$ 份重数，每份离中心至少 $d>0$。记 $\delta=\lambda d$，$k(\theta)=\sin(\max(\theta-\delta,0))/\sin\theta$，$B=M\max(k(\alpha),k(\beta))$。若给出的是非整数计数上限，先向下取整。
+
+将 $Z(t)=\sum_{0<\gamma\le t}e^{-i\lambda(t-\gamma)}$ 从 $T$ 向左旋回、向右推进，再分别取虚部。两式中的 $\operatorname{Re}Z(T)$ 相消，得到
+
+$$
+D(v)=\frac{-v(a)+v(T)\cos\alpha}{\sin\alpha}
++\frac{-v(b)+v(T)\cos\beta}{\sin\beta}=m+r,\qquad 0\le r\le B.
+$$
+
+这里 $m$ 是 $T$ 处的重数。$r$ 将 $(a,T)$ 内的重数乘以 $\sin(\lambda(\gamma-a))/\sin\alpha$，将 $(T,b]$ 内的重数乘以 $\sin(\lambda(b-\gamma))/\sin\beta$，再相加。$a$ 处的原子归入旧态，$b$ 处的原子贡献为零。每路误差至多 $\eta$ 时，$D$ 的误差至多 $G\eta$，其中 $G=\cot(\alpha/2)+\cot(\beta/2)$。只需在闭区间 $[D(\widetilde v)-G\eta-B,D(\widetilde v)+G\eta]$ 中找非负整数。$B+2G\eta<1$ 时至多一个整数，实际零点的应用需要独立核定 $M,d$。
+
+`MODEL` 在合成整数谱中，允许任意复旧态 $Z(a)$，并可独立移动局部原子。
+
+`ARGUED` 在此制备下，该区间给出全部可行重数。若要求由正高度上的整数历史制备任意旧态，$a\ge2\pi/\lambda$ 即为充分条件。选 $k$ 较大的一侧，将 $M$ 份放在同一可移动的高度，正弦权连续覆盖直到最大值，零污染由空尾实现。旧态的两个实坐标可配平前两路，因为 $\sin\alpha>0$，第三路随 $D$ 确定。因而端点相差一份的报告带在 $B<1$ 时相距 $(1-B)/G$，沿 $(-1,1,-1)$ 取等。两份真报告的中点在误差半径 $(1-B)/(2G)$ 时同时相容。$B\ge1$ 时精确读数也可简并。
+
+固定总跨度 $\alpha+\beta$、隔离距离和计数上限，若对称快门可用且有正的噪声阈值，则左右均分唯一使阈值最大。$k(\theta)$ 不减，故均分使 $B$ 最小。$\cot(\theta/2)$ 严格凸，故均分也使 $G$ 严格最小。比如左右角的余弦、正弦分别为 $(3/5,4/5)$ 与 $(4/5,3/5)$，取 $M=1$、$\sin\delta=7/25$、$\delta<\pi/2$，则 $B=3/4$，$G=5$，阈值为 $1/40$。均分相同的总跨度后，阈值为 $2(\sqrt2-1)/25$。
+
 **整数端点读数的最优窗长（手工推导，`ARGUED`）。** 也可保留单路在截止处的跳量。由 [@thm-ou-ch03-imported-rh]，零点的实部权重为一。把右闭硬和在 $T$ 处的跳量乘以 $e^{-i\lambda T}$，得到该高度的解析重数 $J$。考虑以 $T$ 为共同相位原点的局部读头，已校准并扣去 $T$ 左侧的响应。写 $x=\gamma-T$，取因果差核 $k(s)=e^{-as}-e^{-bs}$（$s\ge0$，$s<0$ 时取零），其中 $0<a<b$。在延迟 $u$ 的实读数为 $Jk(u)+\int k(u-x)\cos(\lambda x)\,\mathrm d\mu_+(x)$，$\mu_+$ 是 $x>0$ 上按整数计重的模型谱。两个指数权的比较与[第五章的正热迹](ch05-kinetic-trace-and-uv-ceilings.md#def-ou-ch05-kinetic-trace)同样需要固定谱权。此处指数的自变量是相对高度产生的延迟，第五章的指数权使用平方质量。
 
 设 $\mu_+((0,s])\le Ms^\alpha$，其中 $M,\alpha>0$，令 $d=M^{-1/\alpha}$。首枚与第二枚右原子分别最早在 $d$ 与 $2^{1/\alpha}d$ 到达。设 $d<\log(b/a)/(b-a)$，记 $A=e^{-ad}$、$B=e^{-bd}$、$c=|\cos(\lambda d)|$。若 $0<c<(bB-aA)/(b-a)$，令
