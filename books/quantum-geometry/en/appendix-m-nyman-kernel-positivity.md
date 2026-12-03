@@ -1,6 +1,6 @@
 # M.7 Shared Nyman kernel positivity and exact error energy {#sec-appm-nyman-kernel-positivity}
 
-The [spatial certificate](appendix-m-nyman-spatial-certificates.md) bounds shared error by an interval polytope or a panel trace. This section first computes exact worst energies with fixed anchor midpoints, then constructs rational anchors in seven- and eight-function spaces. The inverse-Gram kernel comparisons for $K=4,5,6,7$ each cover every Gram cutoff. Negative monomial coefficients in the six- and eight-function cases motivate Bernstein bases. For the eighth function, finite Bernstein certificates and inverse order control the actual direction at every cutoff without requiring a uniform kernel-positivity theorem.
+The [spatial certificate](appendix-m-nyman-spatial-certificates.md) bounds shared error by an interval polytope or a panel trace. This section first computes exact worst energies with fixed anchor midpoints, then constructs rational anchors in the seven-function space; [complete direction certificates](appendix-m-nyman-direction-certificates.md) extend the construction to eight and nine functions. The inverse-Gram kernel comparisons for $K=4,5,6,7$ each cover every Gram cutoff. Negative monomial coefficients in the six- and eight-function cases motivate Bernstein bases. For the eighth function, finite Bernstein certificates and inverse order control the actual direction at every cutoff without requiring a uniform kernel-positivity theorem.
 
 Retain the spatial certificate's nonnegative polynomial width $D=(B^+-B^-)/2$, residue polynomial $V$ and Gram inverse $\mathsf J_M$ at $J=1$. Write $P_p(x)=1+x+\cdots+x^{p-1}$. This section contains **manual derivations, not separately checked in Lean**. It uses neither RH nor Dirichlet GRH nor zero simplicity.
 
@@ -719,7 +719,7 @@ r_M&=e_1-Z_0\mathsf J_M\widehat q,&a^{\top}r_M&=1.
 \end{aligned}
 $$
 
-Here $e_k$ are the standard basis vectors. The functions $TZ_0$ vanish on the tail $x\ge1$ and have values $v_j^{(7)}$ on reciprocal cells, proving both Gram and anchor identities. The coefficients satisfying $a^{\top}c=1$ are exactly $e_1+Z_0z$. Their synthesized functions share the tail $1/x$ for $x\ge1$; the strictly convex interior squared norm is controlled by $A>0$. Stationarity $Z_0^{\top}H_0b_*=0$ therefore makes $w_*$ the unique synthesized direction of minimum norm with tail moment $1$.
+Here $e_k$ are the standard basis vectors. The functions $TZ_0$ vanish on the tail $x>1$ and have values $v_j^{(7)}$ on reciprocal cells, proving both Gram and anchor identities. The coefficients satisfying $a^{\top}c=1$ are exactly $e_1+Z_0z$. Their synthesized functions share the tail $1/x$ for $x>1$; the strictly convex interior squared norm is controlled by $A>0$. Stationarity $Z_0^{\top}H_0b_*=0$ therefore makes $w_*$ the unique synthesized direction of minimum norm with tail moment $1$.
 
 Let $R_M=A-A_M$, $e=q-\widehat q$ and $y=\mathsf J_M\widehat q$. Expanding the error and applying the variational formula for a quadratic form gives
 
@@ -830,130 +830,4 @@ This construction repairs the anchor-precision budget in a fixed seven-function 
 
 ## M.7.5 The eighth function from its first cutoff {#sec-appm-nyman-k8-direction}
 
-**Cancel factors before certifying the direction (manual derivation, not formalized).** Adding a function changes the residue vector, Gram matrix and actual minimum direction together, so the seven-function error values cannot be reused. Yet when the period doubles from $420$ to $840$, the canceled denominator gains only $1+x^4$. We reconstruct the rational midpoint and prove that the eight-function direction has squared error below $37/40$ at every invertible cutoff. Retain the preceding $P_k,R_k,K$ and define
-
-$$
-\begin{aligned}
-S_8&=S_7(1+x^4),&g_8&=P_{840}/S_8,&
-Q_{8,k}&=R_kS_8/P_k\quad(2\le k\le8),\\
-v_j^{(8)}&=((j\bmod k)/k)_{k=2}^8,&
-V_8&=\sum_{j=1}^{840}v_j^{(8)}x^{j-1}=g_8Q_8,\\
-A_M^{(8)}&=\sum_{j=1}^{M-1}\frac{v_j^{(8)}(v_j^{(8)})^{\top}}{j(j+1)},&
-\mathsf J_M^{(8)}&=(A_M^{(8)})^{-1},&A^{(8)}&=A_\infty^{(8)},\\
-B_8&=\sum_{k=2}^8((k-1)/k)^2=\frac{2887109}{705600}<\frac{41}{10}.&&&
-\end{aligned}
-$$
-
-Here $R_k=\sum_{j=1}^{k-1}(j/k)x^{j-1}$. Since $P_8=P_4(1+x^4)$, each quotient $S_8/P_k$ is a polynomial; $S_8$ has degree $21$ and $Q_{8,k}$ degree $20$. Periodic residue summation gives the factorization, which can also be checked by multiplication. All denominators and $Q_{8,k}$ are strictly positive on $[0,1]$.
-
-**A rational enclosure for the new factor.** Denote the preceding seven-function products by $H_7^-,H_7^+$ and set
-
-$$
-\begin{aligned}
-z_8&=(1-x^4)/2,&h_8^-&=(1+z_8)/2,&h_8^+&=h_8^-+z_8^2,\\
-H_8^-&=H_7^-h_8^-,&H_8^+&=H_7^+h_8^+,&
-H_8^-&\le1/S_8\le H_8^+,\\
-D_8&=(H_8^+-xH_8^-)/4,&B_8^0&=(H_8^++xH_8^-)/4,\\
-b_8&=\int_0^1D_8Q_8\,dx,&\widehat q_8&=\int_0^1B_8^0Q_8\,dx,&
-q_8&=\int_0^1Q_8K/S_8\,dx.
-\end{aligned}
-$$
-
-The new reciprocal bounds follow from $0\le z_8\le1/2$ and
-
-$$
-(1+x^4)h_8^-=1-z_8^2,\qquad
-(1+x^4)h_8^+-1=x^4z_8^2\ge0.
-$$
-
-Together with $x/2\le K\le1/2$, these give $D_8\ge0$ and
-
-$$
-q_8-\widehat q_8\in\mathcal C_8
- :=\left\{\int_0^1D_8Q_8\xi\,dx:
- \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
-$$
-
-On $[0,1)$ one has $D_8>0$. The midpoint and half-width both have degree $42$, and the fourteen component integrands have degree at most $62$. Integrating each monomial $x^n$ as $1/(n+1)$ determines every rational input exactly; the old seven-function midpoint is not reused.
-
-**Negative monomial coefficients do not prevent kernel positivity.** Write $Q_8=U_8(1,x,\ldots,x^{20})^{\top}$. Direct computation gives
-
-$$
-\mathsf J_8^{(8)}=\begin{pmatrix}
-14&-2&-10&4&-8&4&36/35\\
--2&20&-8&2&-16&2&88/35\\
--10&-8&40&-22&16&-2&-648/35\\
-4&2&-22&52&-34&2&-52/35\\
--8&-16&16&-34&92&-46&-176/35\\
-4&2&-2&2&-46&100&-2012/35\\
-36/35&88/35&-648/35&-52/35&-176/35&-2012/35&109152/1225
-\end{pmatrix}.
-$$
-
-The first Gram matrix is a positively weighted sum of outer products of the seven vectors $v_1^{(8)},\ldots,v_7^{(8)}$, and multiplying it by the displayed matrix gives the identity. It is therefore positive definite, as are all later Gram matrices. The minimum entry of the monomial coefficient matrix $U_8^{\top}\mathsf J_8^{(8)}U_8$ is $-46/35$, so that coefficient test fails. Instead use the degree-twenty Bernstein basis:
-
-$$
-\begin{aligned}
-\beta_i(x)&=\binom{20}{i}x^i(1-x)^{20-i},&
-\mathcal R_{ki}&=\begin{cases}\binom{i}{k}/\binom{20}{k},&k\le i,\\0,&k>i,\end{cases}\\
-Z_8&=U_8\mathcal R,&H_M^{(8)}&=Z_8^{\top}\mathsf J_M^{(8)}Z_8.
-\end{aligned}
-$$
-
-Rational matrix multiplication gives $\min_{i,j}(H_8^{(8)})_{ij}=2$ and $\min_{i,j}(H_M^{(8)})_{ij}>9/5$ for every integer $8\le M\le39$. The nonnegative basis functions sum to one, proving strict kernel positivity on the whole square at these finite cutoffs. The preceding Fubini energy-gap argument therefore gives
-
-$$
-E_M^{(8)}:=\max_{e\in\mathcal C_8}e^{\top}\mathsf J_M^{(8)}e
- =b_8^{\top}\mathsf J_M^{(8)}b_8\qquad(8\le M\le39).
-$$
-
-At these cutoffs the maximizing vectors are exactly $\pm b_8$; equality forces one constant sign for the common function $\xi$ almost everywhere for $D_8(x)\,dx$. This concerns the entire shared set, without choosing the component error signs independently.
-
-**The actual direction and all later cutoffs.** Replace the function count by eight in the preceding synthesis construction: $Tc=\sum_{k=1}^8c_k\rho_k$, $Z_0=[e_k-e_1/k]_{k=2}^8$, $w_*^{(8)}=T(e_1-Z_0(A^{(8)})^{-1}q_8)$ and $r_M^{(8)}=e_1-Z_0\mathsf J_M^{(8)}\widehat q_8$. The same zero-tail, stationarity and variational arguments apply. With $y_M^{(8)}=\mathsf J_M^{(8)}\widehat q_8$, they give
-
-$$
-\begin{aligned}
-\lVert Tr_M^{(8)}-w_*^{(8)}\rVert_2^2
- &\le e^{\top}\mathsf J_M^{(8)}e+
- \frac{B_8}{M}\lVert y_M^{(8)}\rVert_2^2,\qquad e=q_8-\widehat q_8,\\
-C_M^{(8)}&:=E_M^{(8)}+\frac{B_8}{M}\lVert y_M^{(8)}\rVert_2^2
- <\frac{37}{40}\qquad(8\le M\le39).
-\end{aligned}
-$$
-
-The last line comprises $32$ individual exact rational comparisons, whose inputs are completely determined by the displayed polynomials, finite Gram sums and inverses. At $M=8$, more specific strict bounds are
-
-$$
-\begin{aligned}
-\frac{26765}{100000}&<E_8^{(8)}<\frac{26766}{100000},&
-\frac{41791}{100000}&<\widehat q_8^{\top}\mathsf J_8^{(8)}\widehat q_8<\frac{41792}{100000},\\
-\frac{92306}{100000}&<C_8^{(8)}<\frac{92307}{100000}<\frac{37}{40}.
-\end{aligned}
-$$
-
-A finite table cannot cover every later cutoff. Put $L_{256}^{(8)}=(A_{256}^{(8)}+(B_8/256)I)^{-1}$ and $\mathsf D=\mathsf J_{32}^{(8)}-L_{256}^{(8)}$. The Gram-tail bound and inverse order give, for every $M\ge32$,
-
-$$
-\begin{aligned}
-0&\preceq\Delta_M:=\mathsf J_{32}^{(8)}-\mathsf J_M^{(8)}\preceq\mathsf D,\\
-\lVert y_{32}^{(8)}\rVert_2^2&<\frac34<\left(\frac9{10}\right)^2,&
-\operatorname{tr}\mathsf D&<111,&
-\widehat q_8^{\top}\mathsf D\widehat q_8&<\frac9{400},&E_{32}^{(8)}&<\frac6{25}.
-\end{aligned}
-$$
-
-The four numerical bounds again use finite rational arithmetic. The square of a positive semidefinite matrix is bounded by its trace times itself, so
-
-$$
-\begin{aligned}
-\lVert\Delta_M\widehat q_8\rVert_2^2
- &\le(\operatorname{tr}\mathsf D)\widehat q_8^{\top}\mathsf D\widehat q_8
- <\frac{999}{400}<\left(\frac85\right)^2,\\
-\lVert y_M^{(8)}\rVert_2&<\frac9{10}+\frac85=\frac52,\\
-\lVert Tr_M^{(8)}-w_*^{(8)}\rVert_2^2
- &<\frac6{25}+\frac{41}{10M}\left(\frac52\right)^2
- \le\frac{1409}{1600}<\frac{37}{40}\qquad(M\ge40).
-\end{aligned}
-$$
-
-The last line requires only $e^{\top}\mathsf J_M^{(8)}e\le e^{\top}\mathsf J_{32}^{(8)}e\le E_{32}^{(8)}$, without assuming positivity of every later kernel. Combining it with the finite comparisons gives squared error below $37/40<1$ for every integer $M\ge8$. For $M<8$, the Gram rank is at most $M-1<7$, so the matrix is singular. The new reciprocal factor, Bernstein certificate and recomputed midpoint thus cover the first invertible cutoff and the entire tail. This remains a manual error certificate in a fixed eight-function space; it supplies no error sequence tending to zero as the number of functions grows and proves neither Nyman density nor an independent RH route.
+The eight-function construction certifies actual squared direction error below $37/40$ at every integer $M\ge8$. Its full midpoint recomputation, finite Bernstein comparisons and infinite-tail argument are in [complete error certificates for rational directions](appendix-m-nyman-direction-certificates.md#sec-appm-nyman-k8-direction-certificate), alongside the nine-function case. The preceding seven-function shared-kernel results continue to apply independently.
