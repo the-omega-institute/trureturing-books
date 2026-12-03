@@ -522,3 +522,21 @@ For the finite search, put the exceptional edge in one of the two three-edge hal
 ~~~sh
 python3 books/omega-unification/replay/waist-three-six-prime227-witnesses.py
 ~~~
+
+#### First-control denominators through 65536 on the four certified components {#ou-waist-three-six-projective-fibre-bound}
+
+For the four bidegree-$(20,20)$ outer components selected by the real six-edge branches at targets $4$ and $6$, the first signed half-angle parameter $a=n/d$ of a rational point has reduced denominator $d>65536$ whenever $0<|n|<d$. This conclusion imposes no height bound on the second outer parameter or the middle control.
+
+For each integral primitive component equation $F(a,b)$, homogenize both coordinates to degree twenty. In each of 32 prime fields from $19$ through $311$, compute the first-coordinate support by finding all $a\in\mathbb P^1(\mathbb F_p)$ at which the polynomial in the second coordinate has a projective root. At a finite first coordinate the coefficient of $b^{20}$ tests the second point at infinity. At the first point at infinity evaluate the leading first-coordinate coefficient in each second-coordinate coefficient. Both reductions apply to a primitive integral representative of any rational point, including when either rational denominator is divisible by the test prime.
+
+For each $2\le d\le65536$, mark the integers $1-d,\ldots,d-1$. Each support restricts the marked integers periodically modulo its prime. When $p\nmid d$, a numerator survives if $nd^{-1}$ is in the finite support. When $p\mid d$, it survives only if infinity is in the support and $p\nmid n$. Intersect these masks and retain the nonzero numerators coprime to $d$. For the components in order $(4,-),(4,+),(6,-),(6,+)$, with the signs denoting the middle branch, the survivor counts are $78,92,135,143$.
+
+For each of the $448$ survivors a prime between $313$ and $389$ makes its entire second-coordinate fibre empty in $\mathbb P^1(\mathbb F_p)$. The replay recomputes the four selected factors from the exact projection, tests every finite second-coordinate residue in each excluding fibre and checks the point at infinity. Thus the four certified components have no such rational point in the stated range. The other sign components and the range above this bound remain part of the global problem.
+
+The same components have more specific restrictions at arbitrary height. Modulo $17$ the affine reduction is a nonzero multiple of $a^2b^2(a^2-1)^8(b^2-1)^8$. Its bidegree-twenty homogenization adds the points at infinity. Thus one of the two outer controls reduces to $0,\infty,1$ or $-1$. Suppose it reduces to $0$ or $\infty$ and the other control has residue $t\notin\{0,\infty,1,-1\}$. Take the local coordinate $x$ or $1/x$ that vanishes at the first of these two points. In each of the four choices of outer control and local coordinate, write that vanishing coordinate as $17X$. After division by $17^2$, the equation modulo $17$ is a nonzero multiple of $X^2$. Upon writing the vanishing coordinate as $17^2Y$ and dividing by $17^4$, the residual is a quadratic with two simple roots for every such $t$. The replay checks the coefficient divisibilities and both simple roots. Each root gives a unique $17$-adic solution in its digit class at every fixed lift of the other control.
+
+At $29$ all projective residue zeros are singular and survive modulo $29^2$. In each affine chart substitute two new digits, divide the residual by $29^2$ and reduce modulo $29$. The replay recovers this quadratic in the two digits by finite differences. It has no root in $16$ projective residue pairs at either component for target $4$, and in $18$ at either component for target $6$. These residue pairs are excluded for rational controls of every height.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-projective-fibre-bound.py
+~~~
