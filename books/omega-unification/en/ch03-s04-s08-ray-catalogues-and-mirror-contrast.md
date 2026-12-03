@@ -1008,6 +1008,20 @@ It remains to decide the binary representation. The integer $n$ is odd and prime
 
 For sufficiency work in the Euclidean ring $\mathbb Z[\omega]$, where $\omega^2+\omega+1=0$. If $p\equiv1\bmod3$, choose a nontrivial cube root $r$ modulo $p$. Then $\gcd(p,r-\omega)$ has norm $p$. Indeed both elements lie in the kernel of evaluation at $\omega\mapsto r\bmod p$, so their gcd is a nonunit. Since $p$ does not divide $r-\omega$, the gcd’s norm is a nontrivial proper divisor of $p^2$. Multiply these norm-$p$ elements with the required exponents, and use the integer $p^e$ for an inert prime of exponent $2e$. The resulting element has norm $n$. Modulo two the ring is the field of four elements, whose nonzero classes are represented by $1,\omega,\omega^2$. Multiplication by a unit therefore makes the resulting $x+y\omega$ congruent to one modulo two. Now $y$ is even and $n=(x-y/2)^2+3(y/2)^2$, supplying $S,a$ for the construction. Among the 500 odd heights $1\le H\le999$, the criterion selects 299 sharp heights.
 
+<a id="mirror-arc-cubic-clock-sharp-axial-trough"></a>
+
+**Can rational starts reach both the positive and negative peaks of the cubic clock waveform?** `ARGUED` For the [cubic clock reading](#mirror-arc-native-speed-cubic-prime-readout), put $C=\mathbb EF^3/6$ and $y_i=q_i^2$. The four nonnegative $y_i$ sum to one and $C=5-20\sum_i y_i^2+16\sum_i y_i^3$. Its range is $[-1,1]$. The maximum occurs at permutations of $(1,0,0,0)$ or $(1/4,1/4,1/4,1/4)$ in squared coordinates, both admitting rational preparations. The minimum occurs only at permutations of $(1/2,1/2,0,0)$, whose nonzero spinor coordinates have magnitude $1/\sqrt2$.
+
+To check the endpoints, use a Lagrange multiplier on the relative interior of each simplex face. Every positive coordinate satisfies the same equation $48y^2-40y=\lambda$. When all $k$ positive coordinates are equal, $k=1,2,3,4$ gives $C=1,-1,1/9,1$, respectively. If two distinct values occur, their sum is $5/6$. The unit sum and the multiplicities then allow only permutations of $(2/3,1/6,1/6)$ and $(3/4,1/12,1/12,1/12)$ among the positive coordinates, giving $-1/9$ and $1/9$. Continuity supplies the full range.
+
+For a rational axial seed $q=(a+bk)/H$ of least denominator $H$, let $d=\bigl||a|-|b|\bigr|$. The two legs of a primitive Pythagorean preparation have opposite parity, so $1\le d\le H$. The double-angle identity gives
+
+$$
+1+C=\frac{2(a^2-b^2)^2}{H^4}=\frac{2d^2(2H^2-d^2)}{H^4}\ \ge\ \frac4{H^2}-\frac2{H^4}.
+$$
+
+The inequality uses monotonicity of $d^2(2H^2-d^2)$ on this range. Infinitely many heights attain equality. Write $s+H\sqrt2=(1+\sqrt2)(3+2\sqrt2)^n$, and take $a=(s+1)/2$, $b=(s-1)/2$. Then $s^2-2H^2=-1$ gives $a^2+b^2=H^2$ and the consecutive integers are coprime with $d=1$. The first three nontrivial heights are $5,29,169$. Thus a continuous target waveform can take the value $-1$ while every finite-height rational axial preparation has a quantified deficit there.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
