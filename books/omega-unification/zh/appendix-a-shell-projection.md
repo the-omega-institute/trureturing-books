@@ -74,6 +74,42 @@ $$
 
 相位参考已知时，换序可辨两角取向。若只读强度，增益和荷内布居会改变可辨性，下面改用三站的两个交叉比。
 
+## 模七特征怎样改变镜像壳层的平面读数？ {#ou-mod-seven-mirror-shell-projections-details}
+
+`MODEL` 取两套七格铺砌在平方范数五处的镜像壳层 $A=\{\pm(2,-1,0),\pm(0,2,-1),\pm(-1,0,2)\}$ 与 $B$，交换 $A$ 的前两轴就得到 $B$。令 $\chi$ 为模七二次特征，在 $1,2,4$ 上取 $+1$，在 $3,5,6$ 上取 $-1$，在七的倍数上取零。对 $X\ge2$，从全部素数幂 $p^k\le X$（$p\ne7,\ k\ge1$）中按 $\log p$ 的相对权重抽取一次。按 $\chi(p^k)=\chi(p)^k$ 的符号选壳，再从该壳均匀抽取一点。第一种制备正号取 $A$、负号取 $B$，第二种制备对调两壳。仪器只报告该点在共同标定的过原点平面 $P=n^\perp$ 上的精确正交投影。[镜像壳层](appendix-a-complementary-calibration-design.md#ou-bilateral-registered-chair-observer) · [素数幂制备规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358807476) · [共标定投影仪器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357846853)
+
+`ARGUED` 令 $T=\sum_{m\le X,\,7\nmid m}\Lambda(m)$，$D=\sum_{m\le X}\Lambda(m)\chi(m)$。$\Lambda$ 是冯·曼戈尔特函数。素数幂 $2$ 保证 $T\ge\log 2>0$。正负事件的未归一化权重分别是 $(T+D)/2$ 和 $(T-D)/2$。记 $U_A,U_B$ 为两个均匀壳层的投影分布。按 $T$ 归一化后，两份混合分布之差为 $(D/T)(U_A-U_B)$，所以总变差恰为 $v(P)|D|/T$，其中 $v(P)=d_{\rm TV}(U_A,U_B)$。两壳不相交，跨壳两点的投影重合当且仅当它们的差平行于法向。因此 $36$ 个跨壳差已给出全部可能重合的方向，其余方向两份投影分布的支撑集不相交，故 $v(P)=1$。若两壳投影到各点的计数分别为 $c_A(u),c_B(u)$，则 $v(P)=1-\frac16\sum_u\min\{c_A(u),c_B(u)\}$。[投影重合判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357846853) · [交换制备与总变差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358807476)
+
+`CERT` 输入为上述两个六点整数壳层。遍历 $36$ 个跨壳差，将平行向量视为同一法向，共得十二个方向。对每个法向 $n$，以 $a\times n$ 作投影的等值检验，逐值取两壳计数较小者并求和。$(1,-1,0)$ 的排列给出三个方向，重合份数均为六，故 $v(P)=0$。$(1,1,0),(4,-1,-1),(1,1,-1)$ 的排列给出九个方向，重合份数均为二，故 $v(P)=2/3$。计数适用于这对六点壳层在共标定平面上的精确正交投影。[十二个无向法向的整数复算](appendix-a-complementary-calibration-design.md#ou-seven-chair-shadow-integer-replay)
+
+`ARGUED` [@thm-ou-ch03-imported-rh] 中的冻结定理给出模七的 Dirichlet GRH 与模一的经典 RH。Ernvall-Hytönen 与 Palojärvi 的定理 3 按 $\log p$ 计入每个素数幂，对模七的六个既约类分别给出主项 $X/6$ 和误差 $O(\sqrt X\log^2 X)$。相加得 $T=X+O(\sqrt X\log^2 X)$，按 $\chi$ 加权则六个主项相消，得 $D=O(\sqrt X\log^2 X)$。故该制备与仪器下两份读数的总变差在 $X\to\infty$ 时为 $O(v(P)\log^2 X/\sqrt X)$。[Ernvall-Hytönen 与 Palojärvi，定理 3](https://arxiv.org/pdf/2003.01925v4#page=2)
+
+### 有界读数误差下，素数钟的两类权重差还剩多少？ {#ou-complementary-prime-clock-transport-details}
+
+`MODEL` 固定非空有限奇素数集 $S$ 与相反的二次特征表 $\sigma,-\sigma$。令 $Q=\prod_{\ell\in S}\ell$，取与 $Q$ 互素且特征表为这两者之一的素数幂 $n=p^k\le X$，每项按 $\log p$ 加权。两类总权为 $T_+,T_-$，在分母为正时记 $b=|T_+-T_-|/(T_++T_-)$。选两条欧氏高度至多为 $H$ 的本原整射线，使各自平方范数在除尽每个 $\ell$ 的幂后具有这两种符号表。一份制备按抽得的符号表选射线，另一份交换两条编码射线。两份制备共用九条探针，每个 Hurwitz 正交基取三条。两份读数的距离取九项均方根差。仪器可在理想报告的闭半径 $\epsilon$ 球内任意输出，同一编码射线在两份制备中使用同一输出分布。[制备与观测约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360064009)
+
+`ARGUED` 若两份理想报告相距 $d$，两种制备的输出律之间，最小平均运输距离 $W_1$ 恰为 $b\max(d-2\epsilon,0)$。误差球不交时，沿两球心连线比较报告的均值，差的绝对值至少为此数。将两份报告各向对方移 $\epsilon$，只需搬运质量 $b$，正好达到下界。两球相交后可共用中点。[运输距离的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360064009)
+
+`ARGUED` 当高度至多为 $H$ 的两类编码均非空时，记它们之间的最小理想报告距离为 $\Delta(H)$。固定 $S$ 和符号表时，两类在充分大的 $H$ 均非空，且 $H^2\Delta(H)\to1/3$。若两条整射线的二阶子式平方和至少为二，九探针的角距界给出 $1/(3H^2)$ 的下界。若该和为一，输入同在坐标平面中，直接计算给出相同下界。在含缺失坐标轴的平面内，射线 $(m+1,m)$ 与 $(m,m-1)$ 在 $m\to\infty$ 时使报告距离渐近达到下界 $1/(3H^2)$，其中 $H$ 为两者中较大的高度。两平方范数的乘积为 $4m^4+1$。逐个素数选定 $m$ 的同余条件并用中国剩余定理拼合，就能按指定次序得到相反符号。因此在所有容许编码和共同仪器上，最小运输距离为 $b\max(\Delta(H)-2\epsilon,0)$。[九探针角距界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359875399) · [整数子式与逐素数构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359949403)
+
+`ARGUED` 固定 $S$ 时，[引入的零点定位定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 给出 $Q$ 及其各因子模下的 GRH，包括模一的经典输入。由 Ernvall-Hytönen 与 Palojärvi 定理 3 的既约类估计，每种符号表的质量都是 $X/2^{|S|}+O_S(\sqrt X\log^2 X)$，因为恰有 $\varphi(Q)/2^{|S|}$ 个既约类给出指定符号表。因此 $b=O_S(\log^2 X/\sqrt X)$。这项算术界控制总体权重，$\Delta(H)$ 则取决于编码高度。[既约类估计](https://arxiv.org/pdf/2003.01925v4#page=2) · [符号表权重恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360064009)
+
+### 几份同一射线的制备能显出素数钟的权重差？ {#ou-prime-clock-joint-copy-readout-details}
+
+`MODEL` 沿用上面的两张相反特征表与权重差 $b$，总权须为正。第一种制备约定用第一类选十二条 Hurwitz 原生射线 $A=\{[e_i]:0\le i\le3\}\cup\{[(1,\pm1,\pm1,\pm1)]\}$，用第二类选十二条二坐标射线 $B=\{[e_i\pm e_j]:0\le i<j\le3\}$。族的选择只使用抽到的特征表。另一种制备交换两族。给两种制备相同的先验。每次在指定族中均匀抽一条射线，按单位代表制备同一纯态的 $n$ 重张量积。观察者通过任意联合测量判断使用了哪种制备。 [均匀抽样与制备约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361229393)
+
+`CERT` 对上述两组各十二条射线的单位代表取均匀平均，两族具有相同的二阶和四阶张量矩。因此观察者收到一份或两份时，两种制备的密度矩阵相同。三份时令 $M=16(\rho_{A,3}-\rho_{B,3})$，其中 $\rho_{F,3}$ 是族 $F$ 内对同一射线三重张量积取均匀混合所得的密度矩阵。精确有理矩阵满足 $M^3=M$、$\operatorname{tr}M=0$、$\operatorname{tr}M^2=16$，故三个副本的两族密度差各有八个 $+1/16$ 和 $-1/16$ 特征值。[精确有理程序 replay() 中的等矩与 64 维谱断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361229393)
+
+`ARGUED` 交换编码使两种混合态之差等于族间密度差乘以带符号的权重差，后者的绝对值为 $b$。由等先验的迹范数公式，取差矩阵的正谱投影及其补，最优猜对率在一、两份时为 $1/2$，三份时恰为 $1/2+b/4$，故在 $b>0$ 时三份首次可区分。固定非空有限奇素数集 $S$ 并令 $X\to\infty$，前述 GRH 权重估计给出优势 $O_S(\log^2X/\sqrt X)$。若每一份都重新独立抽射线，每族的单份混合均为 $I/4$，任意份数的联合态也相同。[Watrous 定理 3.4](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf#page=5) · [既约类估计，定理 3](https://arxiv.org/pdf/2003.01925v4#page=2)
+
+`MODEL` 用门地址制备时，仍按上面的两种编码选族，在每族固定一个种子。每步在 $64$ 个带标号的双侧有理门地址中独立均匀抽取一个，施行 $q\mapsto h_aq\bar h_b/4$，其中 $h_a,h_b$ 各取 $(1,\pm1,\pm1,\pm1)$ 的八种取值。保留全部射影输出。每次试验只抽一条门词，施于分别制备的两份同一种子。制备端留存门词，观察者只收到两份输出纯态。 [门制备与观察约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923)
+
+`CERT` 对上述两族的每条输入射线逐一枚举全部 $64$ 个地址，共 $1,536$ 个门作用。每族分成三个正交基，种子所在基的每条目标射线一步各有八个地址，其他八条各有四个。九对跨族基的双副本内积表经行列重排均由两个 $2\times2$ 的全 $1/2$ 块组成，其余项为零。 [整数程序 replay() 中的门像计数和九对基的重叠断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923)
+
+`ARGUED` 设 $J$ 为族内均分，$K$ 为每个基内均分。由上述门像计数，一步转移为 $P=J+(K-J)/4$。因 $JK=KJ=J$ 且 $J,K$ 均幂等，整数 $t\ge1$ 步后的分布为 $(1-4^{-t})U_F+4^{-t}U_C$，其中 $U_F$ 是族内均匀律，$U_C$ 是初始基内均匀律。两族的均匀双副本态相等，剩余差由两种子的初始基贡献。跨族基的内积表有两个奇异值为一、两个为零。两组双副本向量的张成空间共享两维，各自余下的两维互相正交。各基的均匀态是相应投影的四分之一，故两态之差具有两个 $+1/4$ 和两个 $-1/4$ 特征值，迹范数为一。按同一条门词制备两份并沿用等先验交换编码，最优猜对率为 $1/2+b4^{-t}/4$。 [基间谱与有限步推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923) · [等先验最优二元测量](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf#page=5)
+
+`MODEL` 若要精确均匀制备，一次门抽样落回初始基时以一半概率接受，其余全收。拒绝后从原种子重新独立抽样。 `ARGUED` 初始基内外每条射线的单次接受质量均为 $1/16$，故接受后的射线在族内均匀，总接受率为 $3/4$，平均需 $4/3$ 次门抽样。 [接受规则及其推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361277923)
+
 ## 三站两荷的混合强度证书 {#sec-ou-appa-three-station-charge-mix}
 
 `MODEL` 在比较完带相位参考的换序读数后，考虑另一种双钟读出。沿用[第七章](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)的两角盒、共同辐边亏额和循环对角布居。设 $P_q$ 为三维轻带的谱投影，$Q_\ell$ 为站点循环 $Ue_v=e_{(v_2,v_3,v_1)}$ 的 $\omega^\ell$ 特征投影，$\omega=e^{2\pi i/3}$。纯强度为 $T_{rq\ell}=(P_qQ_\ell)_{rr}$。三个站依次记为 $i,j,k$。以 $j$ 作分母，每荷的 $(s,t)=(I_{iq}/I_{jq},I_{kq}/I_{jq})$ 遍历三点 $(T_{iq\ell}/T_{jq\ell},T_{kq\ell}/T_{jq\ell})$ 的凸包，凸权正比于 $\pi_{q\ell}T_{jq\ell}$。反过来，将凸权除以 $T_{jq\ell}$ 再归一即可取得所需布居。
