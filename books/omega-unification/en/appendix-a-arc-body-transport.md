@@ -20,25 +20,13 @@ The oriented analyzer reads zero for the direct route followed by its reverse an
 
 `ARGUED` Write the regular boundary of the revolved minimal-arc body as $X=(U,rv)$ with $x=\cos\theta$, $y=\sin\theta$, $h=x-y$, $M=x+y$, $U=(1-h)/2$, $r=(M-1)/2$ and $v\in S^{k-1}$ for $k=2,3$. The meridian derivative is $(M,hv)/2$ and the angular tangents are $(0,rw)$ with $w\cdot v=0$. Hence a unit normal is $N=(-h,Mv)/\sqrt2$. The cleared normal $n=\sqrt2N$ is rational whenever the book chord chart $x=2m/(1+m^2)$, $y=(1-m^2)/(1+m^2)$ and the unit direction $v$ are rational. The actual past–future reflection has ambient linear part $S=\operatorname{diag}(-1,1,\ldots,1)$ and sends $n$ to $Sn$. Its chord slope map is $m\mapsto(1-m)/(1+m)$.
 
-For two unit normals $N,P$ with $c=N\cdot P>-1$, define
-
-$$
-B=PN^T-NP^T,\qquad C(P,N)=I+B+\frac{B^2}{1+c}.
-$$
-
-When $N=P$ this is the identity. Otherwise in the orthonormal plane basis $N,(P-cN)/\sqrt{1-c^2}$ it is the rotation matrix with cosine $c$ and positive sine $\sqrt{1-c^2}$, and fixes the common perpendicular. This follows from $BN=\sqrt{1-c^2}\,e$, $Be=-\sqrt{1-c^2}\,N$, and $1-(1-c^2)/(1+c)=c$. Thus $C\in SO(k+1)$ maps $N$ to $P$ and exactly maps the registered tangent hyperplanes. With cleared normals $n=\sqrt2N,p=\sqrt2P$ its entries are rational, since $B=(pn^T-np^T)/2$ and $c=n\cdot p/2$. Reversal gives $C(N,P)=C(P,N)^{-1}$ and actual simultaneous reflection gives $C(SP,SN)=S C(P,N)S^T$. Composing the steps in path order gives exact finite rational tangent isometries with these reflection and reversal laws.
+For unit normals $N,P$ with $c=N\cdot P>-1$, set $B=PN^T-NP^T$ and $C(P,N)=I+B+B^2/(1+c)$. For $N=P$ this is the identity. Otherwise, in the orthonormal plane basis $N,e=(P-cN)/\sqrt{1-c^2}$, $BN=\sqrt{1-c^2}e$, $Be=-\sqrt{1-c^2}N$ and $1-(1-c^2)/(1+c)=c$. Thus $C$ rotates with cosine $c$ and positive sine $\sqrt{1-c^2}$, fixing the common perpendicular. It belongs to $SO(k+1)$ and exactly matches normals and tangent hyperplanes. Rational cleared normals $n=\sqrt2N,p=\sqrt2P$ give rational entries through $B=(pn^T-np^T)/2$ and $c=n\cdot p/2$. Reversal gives $C(N,P)=C(P,N)^{-1}$ and simultaneous reflection gives $C(SP,SN)=SC(P,N)S^T$; composition in path order preserves these laws.
 
 For a $C^2$ normal path $N(t)$ of a body path, the ambient equation $Q'=A Q$, $Q(0)=I$, where $A=N'N^T-N(N')^T$, transports its normal by $AN=N'$ and its tangent vectors by $A V=-N(N'\cdot V)$. Therefore the induced tangent connection is exactly Levi-Civita, since the tangent component of the ambient derivative vanishes. The solution is special orthogonal. Let $\|N'\|\le M_1$, $\|N''\|\le M_2$. Then $\|A\|\le2M_1$, $\|A'\|\le2M_2$ in operator norm. On a step of length $\Delta$ with $M_1\Delta\le1$, Taylor's formula gives $\|B-\Delta A(t)\|\le M_2\Delta^2$, $\|B\|\le2M_1\Delta$, and $c\ge1/2$. Therefore $\|C-I-\Delta A(t)\|\le(M_2+4M_1^2)\Delta^2$. The exact step solution $E$ satisfies $\|E(s)-I\|\le2M_1s$ by orthogonality and the differential equation. Integration gives $\|E(\Delta)-I-\Delta A(t)\|\le(M_2+2M_1^2)\Delta^2$. Telescoping products of orthogonal factors proves the global error bound on a time interval of length $T$ with partition mesh $\epsilon$: $\|C_{\rm path}-Q(T)\|\le(2M_2+6M_1^2)T\epsilon$.
 
 For piecewise smooth paths sum the estimates on each smooth portion. Rational piecewise-linear chart paths have rational sampled cleared normals. For arbitrary smooth paths approximate the finitely many samples by rational chart vertices with normal error $o(\epsilon)$ on uniform partitions. When adjacent normal dots are bounded below by $1/2$, the displayed rational matrix formula is uniformly Lipschitz in both unit normals, so the accumulated perturbation also tends to zero. The formula is independent of the angular chart and preserves the tangent registration at each rational vertex, including when adjacent samples cross a chart boundary.
 
-For $k=3$ identify the four ambient coordinates with quaternions. For unit normals the factors $a=(1+P\bar N)/\sqrt{2+2c}$ and $b=(1+\bar N P)/\sqrt{2+2c}$ are units and $aN=Nb$. Write $X=NY$. If $P\ne N$, put $b=\cos(\alpha/2)+e\sin(\alpha/2)$ with $\alpha=\arccos c$ and $e$ the imaginary unit along $\bar N P-c$. The map $aXb=NbYb$ multiplies by $b^2$ for $Y$ in $\operatorname{span}\{1,e\}$, while $eY=-Ye$ on the perpendicular imaginary plane gives $bYb=Y$. This is exactly $C(P,N)$. In particular, the identity and all tangent maps admit the bilateral form
-
-$$
-A=2+p\bar n,\qquad B_0=2+\bar n p,\qquad D=4(2+n\cdot p),\qquad C(P,N)X=\frac{AXB_0}{D}.
-$$
-
-Here $|A|^2=|B_0|^2=D>0$. Clearing the rational denominators realizes the step by the same left and right arithmetic operations as a bilateral quaternion FRACTRAN numerator, with state-dependent factors. The fixed native 64-letter alphabet would require its own factorization theorem. Applying the first step and then the second gives numerator $A_2A_1 X B_{0,1}B_{0,2}$ and multiplies their denominators. Reflection in ambient quaternion coordinates is $S(X)=-\bar X$ and satisfies $S(aXb)=\bar b S(X)\bar a$.
+For $k=3$ identify the four ambient coordinates with quaternions. For unit normals the factors $a=(1+P\bar N)/\sqrt{2+2c}$ and $b=(1+\bar N P)/\sqrt{2+2c}$ are units and $aN=Nb$. Write $X=NY$. If $P\ne N$, put $b=\cos(\alpha/2)+e\sin(\alpha/2)$ with $\alpha=\arccos c$ and $e$ the imaginary unit along $\bar N P-c$. The map $aXb=NbYb$ multiplies by $b^2$ for $Y$ in $\operatorname{span}\{1,e\}$, while $eY=-Ye$ on the perpendicular imaginary plane gives $bYb=Y$. This is exactly $C(P,N)$. Including the identity, set $A=2+p\bar n$, $B_0=2+\bar n p$ and $D=4(2+n\cdot p)$ to obtain the exact bilateral form $C(P,N)X=AXB_0/D$, with $|A|^2=|B_0|^2=D>0$. Clearing the rational denominators realizes the step by the same left and right arithmetic operations as a bilateral quaternion FRACTRAN numerator, with state-dependent factors. The fixed native 64-letter alphabet would require its own factorization theorem. Applying the first step and then the second gives numerator $A_2A_1 X B_{0,1}B_{0,2}$ and multiplies their denominators. Reflection in ambient quaternion coordinates is $S(X)=-\bar X$ and satisfies $S(aXb)=\bar b S(X)\bar a$.
 
 The spin lift along the actual normal path has differential equation $X'=\frac12 N'\bar N X+\frac12 X\bar N N'$. Indeed for $X=NY$, putting $d=\bar N N'$ gives the right side $N(dY+Yd)/2$. Since $d$ is imaginary, its value on real $Y$ is the normal derivative and on imaginary $Y$ it is $-N(d\cdot Y)$, exactly the induced tangent transport. The two unit factors solve $a'=(N'\bar N/2)a$ and $b'=b(\bar N N'/2)$, starting from one. The normalized finite edge factors have the same first-order expansions with second-order local errors. Along a closed path based at $N_0$, $aN_0b=N_0$ implies $b=\bar N_0\bar aN_0$, so in the tangent identification $X=N_0Y$ the holonomy is conjugation by $\bar N_0aN_0$ on imaginary $Y$. This retains the lifted spin sign as well as the ordinary tangent rotation.
 
@@ -119,45 +107,40 @@ Correlated preparation with a persistent mark cannot remove this obstruction. If
 
 ### Reversible real-sphere preparation and the exact mean duration {#ou-body-real-epoch-preparation}
 
-The positive construction uses real $S^3$ and normalized Haar surface measure $m$, explicitly with 66 addresses and $w=1$. For finite $z\ge0$, set $Z_z=\int D_zdm$, $\pi_z=D_zm/Z_z$ and $\nu_z(dq,a)=c_z(q,a)m(dq)/Z_z$. Edge inversion $(q,a)\mapsto(aq,a^{-1})$ preserves overlap, guard, multiplicity and Haar measure, hence preserves $\nu_z$ and proves detailed balance. The bounds $4^{-z}\le D_z\le66$ give full support; the countable rational sphere $Q$ has zero mass. The original height preparation has changed.
+The positive construction uses real-sphere Haar probability $m$, 66 addresses and $w=1$. For finite $z\ge0$, set $Z_z=\int D_zdm$, $\pi_z=D_zm/Z_z$ and $\nu_z(dq,a)=c_z(q,a)m(dq)/Z_z$. Edge inversion $(q,a)\mapsto(aq,a^{-1})$ preserves overlap, guard, multiplicity and Haar measure, hence $\nu_z$, proving detailed balance. The bounds $4^{-z}\le D_z\le66$ give full support. The rational sphere $Q$ is null: this changes the original rational-height preparation.
 
-Projection onto a two-plane gives the normalizer directly. The Haar coordinates $(\sqrt{1-t}e^{i\alpha},\sqrt t e^{i\beta})\in\mathbb C^2$ have volume element $dt\,d\alpha\,d\beta/2$; division by $2\pi^2$ makes $t$ uniform on $[0,1]$. Conjugate both native factors to the same scalar-$1/2$ half-unit. The action fixes one plane and rotates its perpendicular by $2\pi/3$, giving overlap $1-3t/2$ with density $2/3$. For $E^{\pm1}$, overlap $1-2t/5$ has density $5/2$ on $[r,1]$, $r=3/5$. Fixed circles and zero-overlap boundaries are null but remain excluded instructions. Set $b=\log(5/3)$, $t_z=z+1$ and $A_z=128/3+5(1-r^{t_z})$; integration gives
+In $\mathbb C^2$ coordinates $(\sqrt{1-t}e^{i\alpha},\sqrt t e^{i\beta})$, the volume element $dt\,d\alpha\,d\beta/2$, divided by $2\pi^2$, makes $t$ uniform on $[0,1]$. Conjugating native factors to the same scalar-$1/2$ half-unit shows a fixed two-plane and a $2\pi/3$ rotation on its perpendicular. Native overlap $1-3t/2$ therefore has density $2/3$. For $E^{\pm1}$, overlap $1-2t/5$ has density $5/2$ on $[r,1]$, $r=3/5$. Fixed circles and zero-overlap boundaries are null but remain excluded. Put $b=\log(5/3)$, $t_z=z+1$ and $A_z=128/3+5(1-r^{t_z})$. Integration and differentiation give
 
 $$
 \begin{aligned}
 Z_z&=\frac{128}{3}\int_0^1u^zdu+5\int_r^1u^zdu=\frac{A_z}{t_z},\\
-R_z&=-\partial_zZ_z=\frac{A_z}{t_z^2}-\frac{5br^{t_z}}{t_z},&
-M_z&=\frac{R_z}{Z_z}=\frac1{t_z}-\frac{5br^{t_z}}{A_z}.
+R_z&=-\partial_zZ_z=\frac{A_z}{t_z^2}-\frac{5br^{t_z}}{t_z},\qquad M_z=\frac{R_z}{Z_z}=\frac1{t_z}-\frac{5br^{t_z}}{A_z}.
 \end{aligned}
 $$
 
-Integrability of $u^z|\log u|^k$ for each finite integer $k\ge0$ permits these derivatives and gives all roof moments. Here $R_z=\int\sum_a c_z\tau_a\,dm$ is the actual-duration integral and $M_z$ the epoch mean roof. Positive durations give $0<M_z<1/(z+1)$, including $z=0$. A further derivative yields $M'_z=-\operatorname{Var}_{\nu_z}(\tau)<0$, strictly because the native duration distribution is continuous and nonconstant.
-
-Enumerate the signed zero occurrences of the [original full Poisson law](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), retaining multiplicity, by $\ell$. Write their probabilities as $p_\ell$, with $\lambda_\ell=|\gamma_\ell|$ and $z_\ell=\kappa\lambda_\ell$ for fixed $\kappa>0$. The critical-line identity is supplied by classical RH [@thm-ou-ch03-imported-rh]. Sampling $\ell$ once and retaining it gives the stationary reversible epoch law $p_\ell\pi_{z_\ell}$ with the original mark marginal; state and mark are generally correlated.
+Every $u^z|\log u|^k$ is integrable, justifying differentiation and all finite roof moments. Here $R_z=\int\sum_a c_z\tau_a dm$ is the duration integral and $M_z$ the epoch mean roof. Positivity gives $0<M_z<1/(z+1)$, including $z=0$. Further differentiation gives $M'_z=-\operatorname{Var}_{\nu_z}(\tau)<0$, strictly because native roofs have a continuous nonconstant distribution. Let $\ell$ enumerate the signed occurrences of the [original full Poisson law](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), retaining multiplicities and probabilities $p_\ell$, and set $\lambda_\ell=|\gamma_\ell|$, $z_\ell=\kappa\lambda_\ell$ for fixed $\kappa>0$. The critical-line identity comes from [@thm-ou-ch03-imported-rh]. Drawing $\ell$ once and retaining it gives stationary reversible law $p_\ell\pi_{z_\ell}$ with unchanged mark marginal; state and mark are generally correlated.
 
 ### A stationary raw clock retaining the complete mark {#ou-body-raw-clock-marked-suspension}
 
-The following suspension argument applies to any addressed kernel with detailed balance, positive roofs, finite mean and nonexplosion in both directions. Let $Q_z$ be its two-sided stationary epoch-chain law. Bias the entire chain by the actual duration $\tau_0/M_z$, then take uniform age $s\in[0,\tau_0)$. Extend the surrounding chain conditionally; at completion use the next edge and reset age to zero. Normalizing within each mark gives the current source/address/age law
+Suppose an addressed kernel has detailed balance, positive roofs with finite mean $M_z$, and two-sided nonexplosion. Bias its two-sided stationary epoch chain $Q_z$ by $\tau_0/M_z$, then choose uniform current age $s\in[0,\tau_0)$ and extend the rest of the chain conditionally. At completion join the next edge. Separate per-mark normalization gives current law
 
 $$
-\Pr(dq,a,ds,\ell)=p_\ell\frac{c_{z_\ell}(q,a)m(dq)\,ds}{R_{z_\ell}},\qquad0\le s<\tau_a(q).
+\Pr(dq,a,ds,\ell)=p_\ell\frac{c_{z_\ell}(q,a)m(dq)ds}{R_{z_\ell}},\qquad0\le s<\tau_a(q).
 $$
 
-The suspension measure is $Q_z(d\omega)ds/M_z$. Translation preserves interior age mass, and shift invariance of $Q_z$ cancels roof exits against shifted entries, proving ordinary-time stationarity. Wordwise nonexplosion for 66 addresses was proved above. Detailed balance gives the same backward kernel and hence backward nonexplosion. Finite-mean roof bias preserves these probability-one events. The time-zero edge and age are part of the preparation; epoch stationarity cannot replace them.
-
-For each legal edge $q\to p=aq$, set $\alpha=\arccos(q\cdot p)\in(0,\pi/2)$ and traverse the shortest signed arc at constant angular speed over its actual duration $\tau=-\log(q\cdot p)$:
+In the suspension measure $Q_z(d\omega)ds/M_z$, interior age mass is translation invariant. Roof outflow cancels shifted inflow by shift invariance of $Q_z$, proving ordinary-time stationarity. The 66-address process is wordwise nonexplosive; detailed balance gives the same reverse kernel and backward nonexplosion. Finite-mean bias preserves these probability-one events. Preparation includes the current edge and age; epoch stationarity cannot replace it. On a legal edge $q\to p=aq$, put $\alpha=\arccos(q\cdot p)\in(0,\pi/2)$ and traverse the shortest signed arc at constant angular speed over actual roof $\tau=-\log(q\cdot p)$:
 
 $$
 \gamma(q,p,s)=\frac{\sin((1-s/\tau)\alpha)q+\sin((s/\tau)\alpha)p}{\sin\alpha},\qquad0\le s\le\tau.
 $$
 
-Joining endpoints makes the path continuous. Inverse address and $s\mapsto\tau-s$ preserve the interior-edge measure and reverse its arc. Age endpoints are null, while two-sided detailed balance reverses the entire edge order, proving time reversibility jointly with the persistent mark. Holding the source on each half-open edge gives another stationary observation; spatial time reversibility is not asserted for that observation.
+Endpoint joins give continuity. Edge inversion and $s\mapsto\tau-s$ preserve interior measure and reverse the arc; age endpoints are null, and detailed balance reverses the two-sided edge order. Thus the joint spatial-path/mark law is time-reversible. Holding the source on half-open edges remains stationary but is not asserted spatially time-reversible here. Each mark integrates to one, so Tonelli gives total mass one, original marginal $p$ and mixture nonexplosion. Bounded-observation tails are bounded by their supremum norm times original tail probability, without a spectral moment or model truncation. This preparation does not restore rational heights.
 
-Each conditional integral is $R_z/R_z=1$. Tonelli gives total mass one, the original ordinary-time mark marginal $p_\ell$, and mixture nonexplosion. For a bounded observation, omitting a set of marks changes its integral by at most its supremum norm times their original mass, without a spectral moment or truncating the actual model. This preparation does not restore the rational height law. A single global roof bias of the epoch mixture instead has mean $\overline M=\sum p_\ell M_{z_\ell}\in(0,1]$ and ordinary-time weights $p_\ell M_{z_\ell}/\overline M$. Strict decrease of $M_z$ biases different absolute heights differently, preserving sign and multiplicity ratios within a height. Roof-boundary flux and Tonelli give per-mark-preparation completion intensity $\sum p_\ell/M_{z_\ell}$. A global event Palm mark law proportional to $p_\ell/M_{z_\ell}$ can be normalized only when this sum is finite.
+A single global roof bias of the epoch mixture instead gives $\overline M=\sum p_\ell M_{z_\ell}\in(0,1]$ and weights $p_\ell M_{z_\ell}/\overline M$. Strict decrease of $M_z$ biases distinct absolute heights differently, preserving sign and multiplicity ratios at equal height. Boundary flux and Tonelli give per-mark-preparation completion intensity $\sum p_\ell/M_{z_\ell}$; only when finite can the event Palm mark law be normalized proportionally to $p_\ell/M_{z_\ell}$.
 
-The enlarged untimed envelope still differs from a timed path law. Use the [original-64 closed-guard chord arcs $H_e$ and registration](appendix-a-actual-body-transport.md#ou-boundary-native-literal-arc-pair), now indexed by $e=(g,L)$ with $g\in\Gamma$, $L\in\mathcal A_{66}\cup\{\mathrm{id}\}$; 65 addresses work as well. Two arcs share a seed and have one phase each, so their envelope $\mathcal B$ is a countable union of Lipschitz images of compact five-parameter domains. The original denominator bound $1/\sqrt2$ and covering proof give zero six-volume in regular band products; at a fixed seed the dimension is at most two. Yet legal travel first to one endpoint and then the other already includes $\widehat\rho(\Gamma q)^2$. Endpoint density and continuous surjectivity of registration imply $\overline{\mathcal B}=K^2$, even at a fixed seed. The original closed-null-support separation therefore does not transfer. Boundary overlaps zero and one still do not become instructions.
+The enlarged untimed envelope differs from timed paths. Use the [original 64-address closed-guard chord arcs $H_e$ and registration](appendix-a-actual-body-transport.md#ou-boundary-native-literal-arc-pair), now with $e=(g,L)$, $g\in\Gamma$ and $L\in\mathcal A_{66}\cup\{\mathrm{id}\}$, also for 65 addresses. Two common-seed arcs with one phase each give an envelope $\mathcal B$ that is a countable union of Lipschitz images of compact five-parameter domains. The original denominator bound $1/\sqrt2$ and covering argument give zero six-dimensional volume in the regular-belt product; fixed-seed dimension is at most two. Yet reaching the first endpoint and then the second already includes $\widehat\rho(\Gamma q)^2$. Endpoint density and continuous surjective registration give $\overline{\mathcal B}=K^2$, also at a fixed seed. The old closed-null-support separation therefore does not transfer; overlaps zero and one remain excluded instructions.
 
-This dense envelope specifies no reading times. A fixed seed has finitely many legal addresses and a positive first-completion floor. At $q=1$ the added addresses are excluded and every legal native overlap is $1/2$, so the floor is $\log2$. A finite word library does not make durations freely compressible. Countability of $\Gamma$ gives a trivial exact stabilizer at almost every normal; approximate operators need not fix that normal exactly. The exact $\mathbb Z[1/2,1/5]$ obstruction remains. Holding or spherical interpolation alone supplies neither an actual Levi-Civita intertwiner nor mark-erased Markov closure or a tilt energy law. The next sections separately examine fixed and varying alphabets at the raw clock.
+The envelope specifies no reading times. A fixed seed has a finite nonempty legal initial-address set, hence a positive first-completion lower bound. At $q=1$ added addresses are excluded and all legal native overlaps are $1/2$, giving $\log2$. A finite word library cannot compress durations arbitrarily. Countable $\Gamma$ has only the identity in its exact stabilizer at almost every normal; approximate operators need not fix a normal exactly, and the $\mathbb Z[1/2,1/5]$ obstruction remains. Neither holding nor spherical interpolation has intertwined the actual Levi-Civita connection or supplied an unmarked Markov closure or tilted energy law. We next distinguish fixed- and changing-alphabet raw-clock limits.
 
 ### A closed increment restriction at the fixed raw clock {#ou-body-fixed-raw-clock-path-boundary}
 
@@ -193,7 +176,7 @@ The restriction uses a fixed finite alphabet's positive transverse factor and or
 
 ### Shrinking rotors retaining native addresses at the raw clock {#ou-body-retained-native-raw-limit}
 
-With all 64 native addresses retained, six rotors approaching the identity yield two kinds of path limit at the raw clock. A lower gain gives round diffusion; a logarithmic scale separates fixed marks into diffusion and freezing. The division comes from actual roof integrals. Freezing also requires control of type changes and macroscopic native arcs, beyond time-occupation ratios.
+With all 64 native addresses retained, six rotors approaching the identity give preparation-dependent path limits at the raw clock. At logarithmic gain the unconditioned stationary suspension separates marks into diffusion and freezing. Conditioning separately at each mark on a current added edge instead gives the same diffusion for every fixed mark on bounded time intervals, while a high mark remains far from its stationary spatial law throughout a logarithmically growing raw-time window. We first prove the stationary dichotomy, then quantify the preparation difference with a discrete stopping estimate.
 
 `MODEL` At each finite stage use real signed $S^3$, $w=1$ and the per-mark preparation below. For rational $0<\epsilon<1$, put $\delta=2\arctan\epsilon$, $c=\cos\delta=(1-\epsilon^2)/(1+\epsilon^2)$ and $b=-\log c$. The complete literal multiset $\mathcal A_{70,\epsilon}$ contains all 64 pairs $q\mapsto Aq\bar B_0$ from the eight scalar-$1/2$ trigram half-units, and adds once each
 
@@ -222,14 +205,10 @@ Here $F_a=\ker(a-I)\cap S^3$ and $\sigma_{F_a}$ is normalized arclength. The sum
 The [real-sphere projection integral](#ou-body-real-epoch-preparation) makes $x_a$ uniform on $[0,1]$ under Haar measure $m$, with independent uniform angular directions in both planes. Each native overlap therefore has density $2/3$. Fixed circles and zero-overlap boundaries are null, but remain excluded instructions. Put $C_0=128/3$, $t_z=z+1$, $S=6c^z$ and $N(q)=\sum_{a\ \mathrm{native}}c_z(q,a)$. Direct integration of all 70 addresses gives
 
 $$
-\begin{aligned}
-H_k&:=\int\sum_a c_z\tau_a^k\,dm=Sb^k+\frac{C_0k!}{t_z^{k+1}},\\
-Z&=H_0=S+\frac{C_0}{t_z},\qquad M=R/Z\in(0,\infty),\\
-R&=H_1=Sb+\frac{C_0}{t_z^2}.
-\end{aligned}
+H_k:=\int\sum_a c_z\tau_a^k\,dm=Sb^k+\frac{C_0k!}{t_z^{k+1}}.
 $$
 
-This holds for every integer $k\ge0$; epoch and time-biased current whole-roof moments are $H_k/Z,H_{k+1}/R$. Also $S\le D_z=N+S\le70$. Native inverses are $(\bar A,\bar B_0)$ and added inverses exchange signs. The identity $u_{a^{-1}}(aq)=u_a(q)$ preserves the guard, roof, literal multiplicity and Haar measure. Edge inversion preserves $\nu_z=c_zm/Z$, giving detailed balance and full support for $\pi_z=D_zm/Z$, with zero rational-sphere mass.
+This holds for every integer $k\ge0$, with $Z=H_0=S+C_0/t_z$, $R=H_1=Sb+C_0/t_z^2$ and $M=R/Z\in(0,\infty)$; epoch and time-biased current whole-roof moments are $H_k/Z,H_{k+1}/R$. Also $S\le D_z=N+S\le70$. Native inverses are $(\bar A,\bar B_0)$ and added inverses exchange signs. The identity $u_{a^{-1}}(aq)=u_a(q)$ preserves the guard, roof, literal multiplicity and Haar measure. Edge inversion preserves $\nu_z=c_zm/Z$, giving detailed balance and full support for $\pi_z=D_zm/Z$, with zero rational-sphere mass.
 
 Nonexplosion holds wordwise. Infinitely many added instructions contribute infinitely many copies of the positive roof $b$. With only finitely many added instructions, the remaining native tail lies in one finite $G$ orbit, whose finite legal-edge set has a positive minimum roof. Inverse closure gives the backward conclusion. The [complete stationary suspension proof](#ou-body-raw-clock-marked-suspension) now applies: bias the two-sided stationary epoch chain by $\tau_0/M$ and take uniform age to obtain exactly $c_zm\,ds/R$. This is ordinary-time stationary, spatially time-reversible and two-sided nonexplosive. Bias uses actual duration and does not restore the rational height preparation.
 
@@ -251,28 +230,15 @@ Discrete smooth-test martingale identities have initial/final residual errors $O
 
 Conditional on an initial added edge, construct $Y_\epsilon$ with the same source, symbol, age and later added symbols. Conditional added choices are always uniform among six; added probability per epoch is at least $S/70>0$, so the extracted symbols are iid uniform and every one is used. With comparison clock $A(s)=s-B_N(s)$, added arcs apply common left isometries, while the reference freezes along native arcs. Induction over finite joins gives $\sup_{s\le T}d(X_\epsilon(s),Y_\epsilon(A(s)))\le V_N(T)$ and $\|A-\mathrm{id}\|_\infty\le B_N(T)$. Supply an independent reference on the bad initial event. Errors and its probability vanish; reference continuous tightness controls the time error without independence. The actual process is always read at raw time. This proves the first gain's full path limit; these accumulated bounds are not transferred to the logarithmic scale below.
 
-**Logarithmic scale and polar fixed circles.** Put $L=\log(1/\epsilon)$ and $r=\lambda/\Lambda_*$. Then $z=rL/\epsilon^2$, $b=2\epsilon^2+O(\epsilon^6)$ and $c^z=\epsilon^{2r}(1+o(1))$. The exact integrals yield
+**Logarithmic scale and polar fixed circles.** Put $L=\log(1/\epsilon)$ and $r=\lambda/\Lambda_*$. Then $z=rL/\epsilon^2$, $b=2\epsilon^2+O(\epsilon^6)$ and $c^z=\epsilon^{2r}(1+o(1))$. Exact integration gives $R_N/R_A\sim C_0\epsilon^{2-2r}/(12r^2L^2)$, so added time occupation tends to one for $r<1$ and native occupation to one for $r>1$. The epoch ratio $Z_N/Z_A\sim C_0\epsilon^{2-2r}/(6rL)$, with $Z_N=C_0/t_z,Z_A=S$, cannot replace the time ratio.
 
-$$
-\frac{R_N}{R_A}\sim\frac{C_0}{12r^2}\frac{\epsilon^{2-2r}}{L^2}.
-$$
+For a fixed circle, $x=|P_{V^\perp}q|^2$ satisfies $\Delta x=4-8x$ and $|\nabla x|^2=4x(1-x)$, hence $(\Delta/3)(-\log x)=4/3$. Stop $B$ at its first arrival at $x\le\eta^2$. Localized Itô's formula and nonnegativity bound the probability by $[-\log x(q)+4T/3]/\log(\eta^{-2})$, also at least one for a start inside the tube. Under Haar preparation $\mathbb E[-\log x]=1$. Letting $\eta\downarrow0$ shows that every off-circle start avoids the circle; the finite union $F=\bigcup_aF_a$ is polar. This hitting estimate does not follow from zero volume and does not by itself control growing time windows.
 
-Added time occupation tends to one for $r<1$ and native occupation to one for $r>1$. The epoch ratio is instead $Z_N/Z_A\sim C_0\epsilon^{2-2r}/(6rL)$, with $Z_N=C_0/t_z,Z_A=S$, and cannot replace the time ratio. For a fixed circle put $x(q)=|P_{V^\perp}q|^2$. On the round sphere $\Delta x=4-8x$ and $|\nabla x|^2=4x(1-x)$, so $(\Delta/3)(-\log x)=4/3$. Stop $B$ at its first arrival at $x\le\eta^2$. Localized Itô's formula and nonnegativity bound the arrival probability by $[-\log x(q)+4T/3]/\log(\eta^{-2})$. For a start already inside the tube this bound is also at least one. Under Haar preparation $x$ is uniform and $\mathbb E[-\log x]=1$, giving bound $(1+4T/3)/\log(\eta^{-2})$. As $\eta\downarrow0$, every off-circle start avoids the circle; the finite union $F=\bigcup_aF_a$ is polar as well. This is a hitting estimate, rather than an inference from zero volume.
-
-For $r<1$, initial-native probability vanishes and conditional added preparation agrees exactly with $Y_\epsilon$. Couple subsequent added choices until either the first native selection or reference entry into $\min_a\sqrt{x_a}\le\eta$. Outside that tube $N(q)\le64e^{-3z\eta^2/2}$, and at most $T/b+2$ choices occur before $T$. Thus the probability of coupling failure outside the tube is at most $(T/b+2)64e^{-3z\eta^2/2}/S\to0$. Until failure the complete continuous paths and actual clocks agree. Entry into the closed tube is a closed event in the uniform path topology; reference convergence and Portmanteau bound its limsup by the Brownian tube-arrival probability. First let $\epsilon\to0$, then use polarity to let $\eta\downarrow0$. Whole-path coupling succeeds with probability tending to one, transferring continuous tightness and the low-branch limit.
+The low-branch whole-path limit follows directly from the finite-step common-preparation coupling proved below. Conditional on a current added edge, the full kernel's path law on each fixed time interval approaches that of $Y_\epsilon$ in TV. The unconditioned stationary law has initial-native probability $R_N/R\to0$, so its complete path law has the same limit. This uses the same current edge, age and full future kernel; it does not treat a reference conditioned on coupling success as Haar.
 
 **High-branch switch flux and whole-path freezing.** Set $I=\int NS/(N+S)\,dm$. At a stationary epoch vertex $q$, inverse-edge detailed balance gives incoming type probabilities $N/(N+S),S/(N+S)$. Given the vertex, past and future addresses are independent. Multiplying by epoch density $(N+S)m/Z$ gives directional type-switch probability $I/Z$. Roof-boundary flux divides by $M$, so the exact raw-time native-to-added flux is $J=I/R=(S/R)\int N/(N+S)\,dm$, with equal reverse flux and total switch flux $2J$.
 
-For $S<1$, $NS/(N+S)\le\sum_a\min(c_z(q,a),S)$. Splitting the native integral at $w=S^{1/z}$ gives $\int_0^1\min(u^z,S)du=S[w/t_z+1-w]\le S[1/t_z+\log(1/S)/z]$. Therefore
-
-$$
-\begin{aligned}
-J&\le\frac{C_0S}{R}\left(\frac1{t_z}+\frac{\log(1/S)}z\right)\\
-&\le S(t_z+t_z^2b)=O_r(\epsilon^{2r-2}L^2)\longrightarrow0\quad(r>1).
-\end{aligned}
-$$
-
-The last inequality uses $R\ge C_0/t_z^2$ and $\log(1/S)=zb-\log6$. Stationarity makes the expected number of native-to-added switches in $[0,T]$ equal to $TJ$. Traversing any added arc requires either an initially added edge or a switch in this direction, so its probability is at most $R_A/R+TJ\to0$. This controls entrances into added bursts; total added-start intensity $S/R$ itself can diverge.
+For $S<1$, $NS/(N+S)\le\sum_a\min(c_z(q,a),S)$. Splitting the native integral at $w=S^{1/z}$ gives $\int_0^1\min(u^z,S)du=S[w/t_z+1-w]\le S[1/t_z+\log(1/S)/z]$. Thus $J\le(C_0S/R)[1/t_z+\log(1/S)/z]\le S(t_z+t_z^2b)=O_r(\epsilon^{2r-2}L^2)\to0$ for $r>1$, using $R\ge C_0/t_z^2$ and $\log(1/S)=zb-\log6$. Stationarity makes the expected number of native-to-added switches in $[0,T]$ equal to $TJ$. Traversing any added arc requires either an initially added edge or a switch in this direction, so its probability is at most $R_A/R+TJ\to0$. This controls entrances into added bursts; total added-start intensity $S/R$ itself can diverge.
 
 Macroscopic native arcs must also be excluded. Fix $0<\eta<\pi/2$, put $v=\cos\eta$ and $d_\eta=-\log v$. The current-native probability of an arc longer than $\eta$ is at most $v^{t_z}(1+t_zd_\eta)$; the expected number of such starts in $(0,T]$ is at most $Tt_zv^{t_z}$. Integrate $(C_0/R)\int_0^v u^z(-\log u)du$ and $(TC_0/R)\int_0^v u^zdu$, respectively, and use $R\ge C_0/t_z^2$. Both bounds vanish exponentially, covering the initial residual segment.
 
@@ -282,28 +248,102 @@ Fix the desired error, choose small $\eta$, then let $\epsilon\to0$. Whole-path 
 
 **Phase, the full mark and its information boundary.** Keep the same roof-biased whole chain, replacing uniform age by any measurable current age, even one depending on the entire chain. The paths differ only by a time shift of magnitude at most $\tau_0$, and $\mathbb E\tau_0\le b+2/t_z\to0$. Stationarity makes the canonical paths continuously tight also on $[-1,T+1]$. Their uniform modulus makes these random shifts negligible in probability. Both branches and the lower gain retain their limits, without asserting finite-stage stationarity for nonuniform ages.
 
-Let $\ell$ enumerate the original full signed occurrences with multiplicities, $\lambda_\ell=|\gamma_\ell|\in(0,\infty)$. Normalize each time law by its own $R_{\epsilon,\lambda_\ell}$, then mix with the original $p_\ell$, sampling one mark per path. The mark marginal is exactly $p$; two-sided nonexplosion passes by countable averaging. For a bounded continuous joint test, pass fixed-mark limits on a finite occurrence set $E$. The two tails differ by at most $2\|F\|_\infty\sum_{\ell\notin E}p_\ell$, then exhaust all occurrences. Finite-set path tightness and the same probability-tail bound give joint tightness. No spectral moment, moving mark or truncation of the actual model is used. The logarithmic-scale full joint limit is
-
-$$
-\sum_{\lambda_\ell<\Lambda_*}p_\ell\delta_\ell\otimes\operatorname{Law}(B)
-+\sum_{\lambda_\ell>\Lambda_*}p_\ell\delta_\ell\otimes\operatorname{Law}(s\mapsto Q),\qquad Q\sim\mu_F.
-$$
+Let $\ell$ enumerate the original full signed occurrences with multiplicities, $\lambda_\ell=|\gamma_\ell|\in(0,\infty)$. Normalize each time law by its own $R_{\epsilon,\lambda_\ell}$, then mix with the original $p_\ell$, sampling one mark per path. The mark marginal is exactly $p$; two-sided nonexplosion passes by countable averaging. For a bounded continuous joint test, pass fixed-mark limits on a finite occurrence set $E$. The two tails differ by at most $2\|F\|_\infty\sum_{\ell\notin E}p_\ell$, then exhaust all occurrences. Finite-set path tightness and the same probability-tail bound give joint tightness. No spectral moment, moving mark or truncation of the actual model is used. The full joint limit is $\sum_\ell p_\ell\delta_\ell\otimes\mathcal L_{\lambda_\ell}$, with the two branches $\mathcal L_\lambda$ defined above.
 
 Since $m(F)=0$ and $\mu_F(F)=1$, the branch is already almost surely identified by initial support. Within a branch the entire conditional path law is independent of the particular height, sign and multiplicity; the occurrence posterior after observing the path is the original $p_\ell$ renormalized on that branch. At the lower gain every mark instead has the same Brownian law, recovering the product limit. A single global roof bias of an epoch mixture would change mark weights to be proportional to $p_\ell M_\ell$, a different contract. No finiteness of $\sum p_\ell/M_\ell$ is needed here. The binary distinction identifies no full height and creates no additive energy $\kappa\lambda$: for example the low branch has $\Delta_{\rm round}q=-3q$, still giving coordinate-mode energy one.
 
-**Actual registration and observable increments.** Always use $\widehat\rho(a+b)=((1+|b|-|a|)/2,ab/(1+|a|+|b|))$. Its preceding global Lipschitz bound gives continuity on uniform continuous-path space. The limits are therefore $\widehat\rho(B)$ and a constant path with initial law $\widehat\rho_*\mu_F$. Put $\Sigma_F=\widehat\rho(F)$. A regular fiber is exactly an antipodal pair: $U$ and $|W|$ recover $|a|,|b|$, while the direction of $ab$ recovers the projective imaginary direction. The two tip fibers are $b=0$ and $a=0$. Thus $\widehat\rho^{-1}(\Sigma_F)\subset F\cup\{a=0\}\cup\{b=0\}$, a Haar-null set. The low initial law gives $\Sigma_F$ mass zero and the high law mass one. The continuous body observation $\operatorname{dist}(x,\Sigma_F)^2/(1+\operatorname{dist}(x,\Sigma_F)^2)$ has positive low expectation and zero high expectation.
+**Common current preparation and whole-path conclusions.** Keep logarithmic gain and change only the initial preparation. At each fixed mark, first normalize the whole stationary suspension separately, then condition on the current address being one of the six added letters. That event has probability $Sb/R$; dividing $c_zm\,ds/R$ by it gives independent Haar source $q_0$, uniform six-way symbol and uniform age $s_0\in[0,b)$. Bias and conditioning involve only the current edge, so the future beyond its endpoint still uses the original full $K_z$. The past and whole conditional chain may depend on the mark. This preparation is generally nonstationary for the 70-address process. Only after this per-mark normalization and conditioning do we mix with the original $p_\ell$, preserving its marginal.
+
+`ARGUED` For each fixed finite $0<\lambda\ne\Lambda_*$ and finite $T$, the complete continuous path from this preparation converges in uniform $C([0,T],S^3)$ to the same Haar-stationary Brownian motion with generator $\Delta_{\rm round}/3$. The full occurrence/path limit is $p\otimes\operatorname{Law}(B)$. More strongly, let $P_\epsilon$ be the joint occurrence/path law and $P_\epsilon^X$ its actual path marginal. The explicit per-occurrence errors $e_{\epsilon,\ell}(T)\to0$ below satisfy
+
+$$
+\operatorname{TV}(P_\epsilon,p\otimes P_\epsilon^X)
+\le2\sum_\ell p_\ell e_{\epsilon,\ell}(T)\longrightarrow0,
+\qquad \operatorname{TV}(\mu,\nu):=\sup_A|\mu(A)-\nu(A)|.
+$$
+
+For any one fixed finite high mark $\lambda>\Lambda_*$, there is also $\epsilon_0(r)>0$ such that every rational $0<\epsilon<\epsilon_0(r)$ and every real $0\le t\le c_*\log(1/\epsilon)$ satisfy
+
+$$
+\operatorname{TV}(\rho_{\epsilon,\lambda,t},\nu_{\epsilon,\lambda}^{\rm stat})\ge\frac34,
+\qquad c_*=\frac1{4096}.
+$$
+
+Here $\rho_t$ is the actual arc-point law from common preparation and $\nu^{\rm stat}$ the actual arc-point marginal of the full unconditioned stationary suspension. The sufficient constants $c_*,3/4$ are universal across fixed marks and are not asserted optimal; the small-$\epsilon$ cutoff depends on fixed $r=\lambda/\Lambda_*>1$. We prove the entire-window bound, then a $1/2$ bound on the same window after actual registration.
+
+**A finite-step logarithmic barrier.** Set $\eta=\epsilon^{1/4}$. Fix one native plane $V$, and write $x=|P_{V^\perp}q|^2$, $f_V=-\log x$. The preceding sphere calculation gives $\Delta f_V=4$, $f_V\ge0$ and $\int f_Vdm=1$. If $x(q)>\eta^2$ and $\epsilon\le1/4096$, then $\delta\le\eta/2$. Along every segment $\exp(te_j)q$, $|t|\le\delta$, transverse radius is at least $\eta/2$, since projection contracts distances and displacement is at most $|t|$. A first endpoint crossing into the tube still has $x\ge\eta^2/4$, controlling inward overshoot.
+
+For the discrete drift, put $v=P_{V^\perp}\exp(te_j)q$, $w=|v|^2$ and $\rho=|v|$ along the segment. Derivatives of $v$ have norm at most one, so $|w'|\le2\rho,|w''|\le4,|w'''|\le8,|w''''|\le16$, and
+
+$$
+(-\log w)''''=\frac{6(w')^4}{w^4}-\frac{12(w')^2w''}{w^3}
++\frac{3(w'')^2+4w'w'''}{w^2}-\frac{w''''}{w}.
+$$
+
+Its absolute value is at most $416\rho^{-4}\le6656\eta^{-4}$. Pairing the signed Taylor expansions and averaging the three axes gives $(P_\epsilon-I)f_V\le2\delta^2/3+(6656/24)\delta^4\eta^{-4}\le2b$ for $x>\eta^2$. The last inequality uses $b\ge\delta^2/2$ and $\delta\le2\epsilon$: after division by $b$, the leading term is at most $4/3$ and the remainder at most $(6656/3)\epsilon\le2/3$. The step size and roof remain unchanged.
+
+Starting at the endpoint of the initial residual edge, let $Q_n$ be the Haar-started pure-added endpoint chain with independent uniform future symbols. That endpoint is Haar and independent of subsequent symbols. Set $\sigma_V=\inf\{n:x(Q_n)\le\eta^2\}$. Starts already in the tube contribute at most $\int f_Vdm=1$ to the stopped expectation. A later first crossing has finite stopped potential at most $\log(4\eta^{-2})$ by the overshoot bound. Every endpoint is Haar, so exact circle hits have probability zero. Summing conditional drift before stopping for finite $n$ gives $\mathbb Ef_V(Q_{n\wedge\sigma_V})\le1+2bn$. At a hit the potential is at least $\log(\eta^{-2})$. A union bound over all literal planes, including coincidences and intersections, yields
+
+$$
+\Pr\{\min_{0\le k\le n,a}x_a(Q_k)\le\eta^2\}
+\le\frac{64(1+2bn)}{\log(\eta^{-2})}.
+$$
+
+Every added arc stays within $\delta<\eta/2$ of its source. Interior entry into transverse radius $\eta/2$ therefore puts a source endpoint within radius $\eta$; the source and endpoint of the initial residual edge obey the same control. A continuous limit has not replaced this finite-step hitting estimate.
+
+**Coupling with the full future kernel retained.** Let $Y_\epsilon$ share the current source, symbol and age of the actual path $X_\epsilon$, then use iid uniform six-way symbols. Conditional on all symbols and the age, $Y_\epsilon(t)$ at any deterministic time is a fixed left rotation of the independent Haar source. Its spatial law is therefore exactly $m$. At each matched future source, use the true native-choice probability $N/(N+S)$; conditional on an added choice, share the next symbol of $Y$. Until the first native choice, the continuous paths, speeds and raw clocks coincide, including the initial residual edge. After failure, continue $X$ with its full kernel.
+
+Before the first failure, the raw window $[0,H]$ involves at most $n_H=\lceil H/b\rceil+2$ future sources, with $bn_H\le H+3b$. We bound no native completion count after failure. Outside all the tubes, $N\le64e^{-3z\eta^2/2}$. The union bound for a first native choice gives
+
+$$
+\begin{aligned}
+\Pr\{X_\epsilon\ne Y_\epsilon\text{ on }[0,H]\}&\le\min(1,D_\epsilon(r,H)),\\
+D_\epsilon(r,H)&=\frac{64(1+2bn_H)}{\log(\eta^{-2})}
++\frac{64n_H}{S}e^{-3z\eta^2/2}.
+\end{aligned}
+$$
+
+The first term concerns tube arrival by the unconditional pure endpoint chain. The second is used only at true matched decisions outside the tubes, without claiming that conditioning on success preserves Haar. The initial residual is coupled exactly; its duration is at most $b$ and displacement at most $\delta$, with no new duration or reset. For fixed $r>0,T<\infty$, $\log(\eta^{-2})=L/2$, $S=6\epsilon^{2r}(1+o(1))$ and $z\eta^2=rL\epsilon^{-3/2}$, hence $D_\epsilon(r,T)\to0$. The pure-added complete-path tightness, martingale-problem uniqueness and initial residual control proved in this section transfer the full path limit to each fixed mark.
+
+Set $e_{\epsilon,\ell}(T)=\min(1,D_\epsilon(\lambda_\ell/\Lambda_*,T))$. Every per-mark coupling uses the same finite-stage reference path law $Q_\epsilon=\operatorname{Law}(Y_\epsilon)$. Thus the joint law is within $a_\epsilon=\sum p_\ell e_{\epsilon,\ell}$ of $p\otimes Q_\epsilon$ in TV, and its actual path marginal is within $a_\epsilon$ of $Q_\epsilon$. The triangle inequality gives the stated $2a_\epsilon$ bound. For any finite occurrence set $E$, $a_\epsilon\le\sum_{\ell\in E}p_\ell e_{\epsilon,\ell}+\sum_{\ell\notin E}p_\ell$; take the limit and exhaust $E$ to obtain zero. The same tail bound and the pure-path weak limit give the full product limit, without a changed model, spectral moment or uniform estimate over varying unbounded marks. Countable-mark disintegration also gives $\operatorname{TV}(P_\epsilon,p\otimes P_\epsilon^X)=\mathbb E\operatorname{TV}(\Pr(\ell\in\cdot\mid X_\epsilon),p)$, so every bounded path decision advantage vanishes. This asserts neither TV convergence of piecewise-smooth paths to Brownian paths nor convergence of infinite Shannon information.
+
+**Actual arc points and logarithmic time cost.** Put $U_\eta=\{q:\min_a x_a(q)\le\eta^2\}$. The Haar projection integral gives $m(U_\eta)\le64\eta^2$. In the unconditioned stationary law the added probability is $\alpha_\epsilon=Sb/R$. Conditional on a native edge, the Gamma density above gives $\mathbb Ex_a(q)\le(2/3)\mathbb E\tau_0=4/(3t_z)$. For an actual arc point $y=A_vq+B_vaq$, the nonnegative interpolation coefficients satisfy $A_v+B_v\ge1$. Since $a$ fixes $V_a$, $|P_{V_a}y|\ge|P_{V_a}q|$, hence $x_a(y)\le x_a(q)$ at every phase. Consequently
+
+$$
+\nu_{\epsilon,\lambda}^{\rm stat}(U_\eta^c)
+\le\alpha_\epsilon+\frac4{3t_z\eta^2},\qquad
+\alpha_\epsilon=O_r(\epsilon^{2r-2}L^2)\longrightarrow0\quad(r>1).
+$$
+
+Take $H=c_*L$. One coupling covering the whole window, together with exact Haar marginals, gives $\rho_t(U_\eta)\le64\eta^2+D_\epsilon(r,H)$ for every $0\le t\le H$. Since $bn_H\le H+3b$,
+
+$$
+\begin{aligned}
+\operatorname{TV}(\rho_t,\nu^{\rm stat})
+&\ge1-256c_*-E_\epsilon(r),\\
+E_\epsilon(r)&=\alpha_\epsilon+\frac4{3t_z\eta^2}+64\eta^2
++\frac{128}{L}+\frac{768b}{L}+\frac{64n_H}{S}e^{-3z\eta^2/2}\longrightarrow0.
+\end{aligned}
+$$
+
+The final limit holds for every fixed $r>1$: $t_z\eta^2\sim rL\epsilon^{-3/2}$, and the exponential dominates its polynomial and logarithmic prefactors. Choose $\epsilon_0(r)\le1/4096$ so that $E_\epsilon(r)\le3/16$ for all smaller $\epsilon$. Since $256c_*=1/16$, the $3/4$ bound holds simultaneously at every time; restricting to rational $\epsilon$ preserves it. This is a complete existential cutoff, and even gives $\liminf_{\epsilon\to0}\inf_{0\le t\le c_*L}\operatorname{TV}\ge15/16$. Actual discrete steps, inward overshoot, selection bias and the initial residual edge are controlled, and the stationary comparison is the current arc point.
+
+**Actual registration and observable increments.** Use $\widehat\rho(a+b)=((1+|b|-|a|)/2,ab/(1+|a|+|b|))$, with global Lipschitz constant $L_R=\sqrt5$. Its action on uniform continuous-path spaces is continuous. The stationary branches register as $\widehat\rho(B)$ and a constant path with initial law $\widehat\rho_*\mu_F$; common preparation gives $p\otimes\operatorname{Law}(\widehat\rho(B))$, and contraction transfers the finite-window dependence TV upper bound. Put $\Sigma_F=\widehat\rho(F)$. A regular fiber is exactly an antipodal pair: the first coordinate gives $|b|-|a|$, which with $a^2+|b|^2=1$ uniquely recovers both magnitudes; nonzero $ab$ then recovers the pair. The full tip fibers are the two points $b=0$ and the entire $S^2$ with $a=0$. Since $F$ is antipodally invariant, $\widehat\rho^{-1}(\Sigma_F)\subset F\cup\{a=0\}\cup\{b=0\}$ is Haar-null. The stationary low initial law gives $\Sigma_F$ mass zero and the high law mass one. The continuous body observation $\operatorname{dist}(x,\Sigma_F)^2/(1+\operatorname{dist}(x,\Sigma_F)^2)$ has positive low expectation and zero high expectation.
+
+A registered TV lower bound needs its own event. In the compact body image $K$ define the closed set $B_\eta=\{x:\operatorname{dist}(x,\Sigma_F)\le\sqrt2L_R\eta\}$. Because $\operatorname{dist}(q,F_a)^2=2(1-\sqrt{1-x_a(q)})\le2x_a(q)$, $\widehat\rho(U_\eta)\subset B_\eta$. Set $h(\eta)=m(\widehat\rho^{-1}(B_\eta))$. These closed sets decrease to the null saturated preimage above, so continuity from above gives $h(\eta)\to0$, including both singular fibers. Therefore every time in the same raw window satisfies
+
+$$
+\operatorname{TV}(\widehat\rho_*\rho_t,\widehat\rho_*\nu^{\rm stat})
+\ge1-\alpha_\epsilon-\frac4{3t_z\eta^2}-h(\eta)-D_\epsilon(r,c_*L).
+$$
+
+Its lower limit is again at least $15/16$. Decrease the cutoff so that $D_\epsilon\le1/4$, $\alpha_\epsilon+4/(3t_z\eta^2)\le1/8$ and $h(\eta)\le1/8$. This gives the registered bound $1/2$ at every time. The cutoff additionally uses only the fixed registration and alphabet geometry. No data-processing inequality has been reversed.
+
+The entire fixed-window path from common preparation asymptotically loses mark information, showing that high-branch stationary support can be encoded in preparation. The finite-stage full kernel still depends on the mark. The logarithmic window gives a lower raw-time cost for approaching that high mark's stationary spatial law from common preparation. It does not measure the physical cost of synthesizing the conditioned ensemble, determine eventual convergence, or give a mixing upper bound, mean hitting time, stationary uniqueness or an exchange of long-time and small-$\epsilon$ limits.
 
 Tip collapse has an exact count. Write $A=(1+\alpha)/2,B_0=(1+\beta)/2$, $\alpha,\beta\in\{\pm1\}^3$. A pure imaginary $v$ is fixed exactly when $(\beta-\alpha)\cdot v=0$ and $(\alpha+\beta)\times v=0$. The entire fixed two-plane is imaginary exactly for $\beta=-\alpha$, giving eight literal pairs. Every other fixed circle meets the imaginary fiber in at most two points, with zero arclength mass. The high initial registered law therefore has future-tip atom exactly $8/64=1/8$; the low law has no tip atom.
 
-A continuous increment observation also avoids support indicators. For the first coordinate $U$, put $d=2U-1$ and $g(U)=((\sqrt{2-d^2}-d)/2)^2-1/4$. Then $g\circ\widehat\rho=a^2-1/4$, including both tips. On the round sphere $\Delta a=-3a$ and $|\nabla a|^2=1-a^2$, so $\Delta(a^2-1/4)=-8(a^2-1/4)$. In the Haar plane coordinates above, the uniform squared radius is independent of the circle angle, giving $\mathbb Ea^2=1/4$ and $\mathbb Ea^4=1/8$, hence variance $1/16$. Hence for every fixed $t>0$ the limiting conditional increment is
-
-$$
-\mathbb E[(g(U_t)-g(U_0))^2\mid\ell]
-=\begin{cases}(1-e^{-8t/3})/8,&\lambda_\ell<\Lambda_*,\\0,&\lambda_\ell>\Lambda_*.
-\end{cases}
-$$
-
-The full mixture gives $p_-(1-e^{-8t/3})/8$, where $p_-=\sum_{\lambda_\ell<\Lambda_*}p_\ell$. The low branch uses the stationary semigroup on this eigenfunction; the high branch uses whole-path constancy. This distinguishes prepared support from conditional increment dynamics, while retaining only binary mark information.
+A continuous increment observation also avoids support indicators. For the first coordinate $U$, put $d=2U-1$ and $g(U)=((\sqrt{2-d^2}-d)/2)^2-1/4$. Then $g\circ\widehat\rho=a^2-1/4$, including both tips. On the round sphere $\Delta a=-3a$ and $|\nabla a|^2=1-a^2$, so $\Delta(a^2-1/4)=-8(a^2-1/4)$. In the Haar plane coordinates above, the uniform squared radius is independent of the circle angle, giving $\mathbb Ea^2=1/4$ and $\mathbb Ea^4=1/8$, hence variance $1/16$. For every fixed $t>0$, the unconditioned stationary branches therefore have limiting conditional increment $\mathbb E[(g(U_t)-g(U_0))^2\mid\ell]$ equal to $(1-e^{-8t/3})/8$ on the low branch and zero on the high branch; common preparation gives the former value at every mark. The full stationary mixture gives $p_-(1-e^{-8t/3})/8$, where $p_-=\sum_{\lambda_\ell<\Lambda_*}p_\ell$. The low branch uses the stationary semigroup on this eigenfunction; the high branch uses whole-path constancy. This distinguishes prepared support from conditional increment dynamics, while retaining only binary mark information.
 
 **The local geometric boundary after registration.** On an ordinary chart in the Brownian branch take $q=\cos\theta+\sin\theta\,v$, $0<\theta<\pi/2$, $\theta=\pi/4+\sqrt2u$. The round metric is $2du^2+\sin^2\theta\,g_{S^2}$ and the actual metric is $g=du^2+f^2g_{S^2}$. Up to exit from a compact ordinary chart, registration sends $\Delta_{\rm round}/3$ to
 
@@ -634,33 +674,21 @@ The bound is attained by $q_\sigma=cj+\sqrt{s^2-\xi^2}\,T-\sigma\xi k$. Reflecti
 
 ## Single-port clicks with a hidden gate address {#ou-transport-hidden-port-clicks}
 
-`MODEL` Fix the three vertices $e_1$, $(\cos(rx),\sin(rx),0)$ and $(\cos(rx)\cos x,\sin(rx)\cos x,\sin x)$ on the unit sphere, with $r>0$ fixed and $x\downarrow0$. Compare the path along the two right-angled legs with the short arc between its endpoints. Extend tangent parallel transport along each route to the ambient rotation carrying the initial unit normal to the final one. Square the entries of this rotation in the displayed frame to obtain conditional transition probabilities, with input in the columns and output in the rows. Each block draws two independent uniform cyclic permutations, one relabelling inputs and one relabelling outputs. Preparations within a block are independent given that address. For each preparation the observer chooses an input and records one categorical output. Each new block draws a fresh address. A single click is uniform on both routes. If all nine probabilities at one address are observed exactly, the broken table has a zero entry and the direct table has positive entries throughout. [Exact transport tables](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304783614)
+`MODEL` Fix unit-sphere vertices $e_1,(\cos(rx),\sin(rx),0),(\cos(rx)\cos x,\sin(rx)\cos x,\sin x)$, with fixed $r>0$ and $x\downarrow0$. Compare the right-angled two-leg route with the short endpoint arc. Extend tangent transport to a three-dimensional rotation carrying the normal, and square each matrix entry to give the conditional probability from input column to output row. Each block draws two independent uniform cyclic addresses, permuting inputs and outputs separately. Preparations within a block are conditionally independent; the observer selects one input and reads one output click. Addresses are redrawn between blocks. A single click is uniform on either route, whereas the complete nine-probability table has a zero entry only on the bent route. [Exact tables](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304783614)
 
-`ARGUED` For a block of $m$ clicks put $H_m^2=1-\sum_y\sqrt{P_D(y)P_B(y)}$. When two clicks show different cyclic offsets, they reveal that a rare transition occurred. With three or more clicks, a single observed deviation from the modal offset comes at leading order from one anomalous transition. The mode then identifies the common offset and the deviation identifies the transition direction. A competing offset requires at least two rare transitions. Its contribution can be of order $x^4$ in the record probability, while its contribution to the difference between routes is $O(x^6)$. Each direction has leading probability $(1+r^2)x^2/3$. The direct-minus-broken differences in the two directions are $5r^2x^4/12$ and $-7r^2x^4/12$. Two clicks square their sum, while three or more allow the squared differences to be added. A rare record of mass $q$ with difference $\delta=o(q)$ contributes $\delta^2/(8q)$ to leading order. The resulting coefficient per click is
+`ARGUED` Write $H_m^2=1-\sum_y\sqrt{P_D(y)P_B(y)}$ for an $m$-click block. Two different cyclic offsets indicate a rare jump but not its direction. For $m\ge3$, one offset differing from the mode identifies the common offset and jump direction at leading order. A competing latent offset requires at least two rare jumps, contributing $O(x^4)$ mass but only $O(x^6)$ difference between routes. Each directional jump has leading probability $(1+r^2)x^2/3$, with route differences $5r^2x^4/12,-7r^2x^4/12$. Two clicks add these differences before squaring; three or more square separately. The contribution $\delta^2/(8q)$ for mass $q$ and difference $\delta=o(q)$ gives the fixed-$m$ limit of $H_m^2/(mx^6)$ as $r^4/[192(1+r^2)]$ times one for $m=2$ and $37$ for $m\ge3$. Inputs may depend deterministically on earlier clicks. Any number of single-click blocks remains uninformative; fixed nontrivial discrimination requires order $x^{-6}$ total clicks. [Fixed-block proof](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304887337)
+
+If each input is sampled $L$ times under one address and $Lx^2\to c>0$, estimate the common offset by its mode and test whether three specified directions all appear. This gives
 
 $$
-\lim_{x\downarrow0}\frac{H_m^2}{m x^6}
-=\frac{r^4}{192(1+r^2)}
-\begin{cases}1,&m=2,\\37,&m\ge3.\end{cases}
+\liminf_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}\ge\frac{r^2}{24}(1-e^{-cr^2})(1-e^{-c}).
 $$
 
-Here $m\ge2$ is fixed. The input may be any deterministic function of previous clicks. With only one click per block, each freshly drawn address gives a uniform output and any number of independent blocks remains indistinguishable. Independent blocks therefore require order $x^{-6}$ total clicks for fixed nontrivial discrimination. [Fixed-length block calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304887337)
+On the direct route the two strong directions appear with limiting probabilities $1-e^{-cr^2},1-e^{-c}$; the third has block probability $cr^2x^2/4+o(x^2)$. Relative to the true offset the bent route lacks the third direction. Mode errors can cause false positives in finite blocks but decay faster than every positive power of $x$ at this scale. Even with the address supplied, conditional single-click TV is at most $\sin^2(rx)\sin^2x$. Sequential coupling of matched histories makes total TV vanish for $N=o(x^{-4})$. Thus this preparation requires exactly order $x^{-4}$ total clicks. [Holding duration and sample size](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304958627)
 
-Now hold the address for $L$ observations at each input, with $Lx^2\to c>0$. Estimate the common offset from the modal output-minus-input value and test whether three specified cyclic transitions have all occurred. This gives
-$$
-\liminf_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}\ \ge\
-\frac{r^2}{24}(1-e^{-cr^2})(1-e^{-c}).
-$$
-On the direct route the two stronger directions are each seen at least once with limiting probabilities $1-e^{-cr^2}$ and $1-e^{-c}$. The weak direction appears with probability $cr^2x^2/4+o(x^2)$ per block. At the true offset the broken route lacks the third transition. Estimating the offset by its mode allows a false positive in a finite block. Under the scaling $Lx^2\to c$, the probability of this error decays faster than every positive power of $x$. Even given the address, the conditional total variation per click is at most $\sin^2(rx)\sin^2x$. Coupling the outputs as long as their histories agree shows that $N=o(x^{-4})$ clicks have vanishing total variation. Thus order $x^{-4}$ total clicks is both sufficient and necessary for fixed nontrivial discrimination in this experiment. [Inverse-square address duration and sample size](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304958627)
+For equal legs $r=1$, retain the complete-block coefficient. Put $u=1-e^{-2c},s=2c/(e^{2c}-1)$, $K=1+\operatorname{Binomial}(2,s)$ and $J\mid K\sim\operatorname{Binomial}(K,1/2)$. When all three unoriented edges appear, the weak edge appears once at leading order. Counts on the other edges approach Poisson laws of mean $2c$, with singleton probability $s$ conditional on being nonempty. Among the $K$ singleton edges, $J$ directions are allowed by the bent route, giving leading record ratio $P_B/P_D=4J/K$. Hence $H_{\rm block}^2/(3Lx^4)\to u^2\mathbb E[(1-2\sqrt{J/K})^2]/12$. For $c=1/4,1,3$ this retains $7.7823\%,57.1172\%,98.2811\%$ of the known-address uniform-polling coefficient $1/12$. Taking the small-arc limit first and then increasing $c$ makes the fraction tend to one. [Equal-leg counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305023713)
 
-For equal legs $r=1$, the complete block gives an explicit coefficient. Put $u=1-e^{-2c}$ and $s=2c/(e^{2c}-1)$, and let $K=1+\operatorname{Binomial}(2,s)$ with $J\mid K\sim\operatorname{Binomial}(K,1/2)$. When all three undirected edges are observed, the weak edge occurs once to leading order. The other two counts approach Poisson variables of mean $2c$, with a conditional probability $s$ of a singleton given occupancy. Of the $K$ singleton edges, $J$ have the orientation available to the broken path. The leading probability ratio of the record is then $P_B/P_D=4J/K$. Consequently
-$$
-\lim_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}
-=\frac{u^2}{12}\,\mathbb E[(1-2\sqrt{J/K})^2].
-$$
-At $c=1/4,1,3$ the retained fractions of the calibrated uniform-input coefficient $1/12$ are $7.7823\%,57.1172\%,98.2811\%$, respectively. Taking the small-arc limit first and then increasing $c$ brings the fraction to one. [Equal-leg limit and finite counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305023713)
-
-`MODEL` Suppose the detector independently reports either wrong port with probability $q$ each at every click. A transition of probability $p$ is then recorded with probability $q+(1-3q)p$. At fixed $c>0$ and $0\le q\le q_0<1/3$, the squared Hellinger distance per click in the complete equal-leg block has order $x^8/(q+x^4)$. A fixed positive error floor therefore raises the total click count to order $x^{-8}$. When $q/x^4\to\lambda<\infty$ the coefficient above becomes $u^2\mathbb E[(\sqrt{\lambda+1/4}-\sqrt{\lambda+J/K})^2]/3$, recovering the zero-background coefficient at $\lambda=0$. [Independent background and its limiting coefficient](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305278182)
+`MODEL` Independent misreading to each other port with probability $q$ sends $p$ to $q+(1-3q)p$. For fixed $c>0$ and $0\le q\le q_0<1/3$, the equal-leg complete-block squared Hellinger distance per click has order $x^8/(q+x^4)$. A fixed positive error rate raises total clicks to order $x^{-8}$. If $q/x^4\to\lambda<\infty$, the coefficient becomes $u^2\mathbb E[(\sqrt{\lambda+1/4}-\sqrt{\lambda+J/K})^2]/3$, recovering the background-free value at $\lambda=0$. [Misreading bounds and limits](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305278182)
 
 ## An endpoint clock integrated along a path {#ou-arc-body-path-integral-clock}
 
@@ -728,78 +756,50 @@ Suppose proper time depended only on endpoints for all local piecewise smooth pa
 
 ### What do arrival readings at different constant speeds determine? {#ou-clairaut-proper-time-speed-sweep}
 
-`ARGUED` Fix a positive bounded smooth lapse $n$ in the static metric $g=-c^2n^2dt^2+g_B$. Repeat the trip on the two equal-length Clairaut routes above. On each run, choose a coordinate speed $v=ds/dt$ and hold it constant along both routes. Along either route $\Gamma$, write $\lambda(s)=n(\Gamma(s))$ with common bounds $0<m\le\lambda(s)\le M$. For any interval $E$ of stationary clock rates, $\mu(E)$ is the length of the route on which the rate lies in $E$. Thus $\mu=(n\circ\Gamma)_*ds$ has total mass $L$, the route length. For $0<v<cm$, substituting $dt=ds/v$ gives the following integral for the total proper time $\tau(v)$.
+`ARGUED` Fix the static metric $g=-c^2n^2dt^2+g_B$ and a smooth positive lapse $n$ on the two equal-length Clairaut routes. Repeat each trip at the same constant coordinate speed $v=ds/dt$. Write $\lambda(s)=n(\Gamma(s))$, with $0<m\le\lambda\le M$, and let $\mu=(n\circ\Gamma)_*ds$ record the length occupied by each lapse range, with total mass $L$. For $0<v<cm$, substitution of $dt=ds/v$ gives
 
 $$
-v\tau(v)=G(z)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu(\lambda),
-\qquad z=(v/c)^2.
+v\tau(v)=G(z)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu(\lambda),\qquad z=(v/c)^2.
 $$
 
-Equal measures give equal arrival readings at every admissible speed by this integral. Conversely, suppose the readings agree exactly on a set of speeds in $(0,cm)$ with an accumulation point in $[0,cm)$. Expand the square root as
+Thus equal $\mu$ gives equal arrival readings at every admissible constant speed. Conversely, exact equality on any speed set accumulating in $[0,cm)$ determines $\mu$. Expand $\sqrt{\lambda^2-z}=\lambda\sum_{k\ge0}\binom{1/2}{k}(-z/\lambda^2)^k$ on $|z|<m^2$. Uniform convergence over $\lambda\in[m,M]$ on compact subdisks permits integration term by term. The accumulation point, including zero, lies in the analytic domain. The identity theorem and nonzero binomial coefficients give equality of all $\int\lambda^{1-2k}d\mu$. These are the moments of $\nu=T_*(\lambda d\mu)$ for $T(\lambda)=\lambda^{-2}$. Polynomial density on $[M^{-2},m^{-2}]$ determines $\nu$; push back by $T^{-1}(x)=x^{-1/2}$ and divide by the positive weight $\lambda$ to recover $\mu$.
 
-$$
-\sqrt{\lambda^2-z}
-=\lambda\sum_{k=0}^{\infty}\binom{1/2}{k}(-z/\lambda^2)^k.
-$$
+Totals still lose order. The preceding reflection preserves arclength and $\mu$, but only $\Gamma_2$ has crossed the bump at the waist, so $\tau_2>\tau_1$. Uniqueness uses exact subcritical readings; behavior at $v=cm$ and noisy inversion are separate questions. The [cutoff-frequency inversion](appendix-c.md#sec-ou-cutoff-rate-inversion) instead obtains the lapse cosine transform by differentiating a limiting coefficient.
 
-On each compact subset of $|z|<m^2$, the series converges uniformly for $\lambda\in[m,M]$. Termwise integration thus gives an analytic $G$. The speed accumulation point maps inside the disk, even when it is zero. The identity theorem gives the two routes identical Taylor coefficients. Each binomial coefficient is nonzero, so the moments $\int\lambda^{1-2k}\,d\mu$ agree for all $k\ge0$. With $T(\lambda)=\lambda^{-2}$, these are precisely the moments of $\nu=T_*(\lambda\,d\mu)$. Polynomials are dense in the continuous functions on $[M^{-2},m^{-2}]$, so the moments determine $\nu$. Pushing $\nu$ back by $T^{-1}(x)=x^{-1/2}$ and dividing by the positive weight $\lambda$ recovers $\mu$.
+If only $N$ speeds $v_i\in(0,cm)$ are preselected and $m<M$, even $\mu$ is not determined. Choose $N+2$ distinct $\lambda_j\in(m,M)$ and a nonzero kernel vector $d$ for the matrix with one all-ones row and rows $\sqrt{\lambda_j^2-(v_i/c)^2}$. In a common arclength interval where the angular tracks are disjoint, visit these lapse plateaus in the same order, starting and ending at $m$. Use identical smooth monotone transitions of fixed length, flat to all orders at their ends. Choose positive plateau lengths that fit the interval and sufficiently small $\varepsilon>0$ so that both $\ell_j\pm\varepsilon d_j>0$. The identity $\sum d_j=0$ preserves total length; transitions only translate and give equal occupation measures. Thus $\mu_1-\mu_2=2\varepsilon\sum d_j\delta_{\lambda_j}\ne0$, while the other matrix rows cancel every prescribed speed integral, giving exact equal readings at $(L/v_i,B)$.
 
-The totals lose the order in which the clocks encounter the rates. Reflection preserves arclength in the preceding example, so the two routes have the same $\mu$. At the waist only $\Gamma_2$ has crossed the region of increased lapse, and the carried clocks read $\tau_2>\tau_1$. The uniqueness argument uses exact readings below $cm$. Behavior at the boundary $v=cm$ and numerical inversion from noisy readings are separate questions. Appendix C varies a frequency cutoff and obtains a cosine transform of clock rates by differentiating a limiting coefficient. [Cutoff-frequency inversion](appendix-c.md#sec-ou-cutoff-rate-inversion)
-
-For any $N$ speeds $v_i\in(0,cm)$ fixed in advance, different measures can give exactly the same readings when $m<M$. Choose $N+2$ distinct levels $\lambda_j\in(m,M)$. Form a matrix with first row all ones and $N$ further rows with entries $\sqrt{\lambda_j^2-(v_i/c)^2}$. It has more columns than rows, so take a nonzero real vector $d=(d_j)$ in its kernel.
-
-Choose a common arclength interval inside the band where the two angular tracks are disjoint. On each route, start at $m$, visit plateaus at the levels $\lambda_j$ in the same order, and return to $m$. Use the same smooth monotone transition between each pair of successive levels, with fixed arclength and all derivatives zero at its ends. Choose positive plateau lengths $\ell_j$ that fit alongside the transitions. Give the two routes lengths $\ell_j+\varepsilon d_j$ and $\ell_j-\varepsilon d_j$ on plateau $j$, taking $\varepsilon>0$ small enough to keep both positive. The first row gives $\sum_j d_j=0$, so the profiles occupy equal lengths. Corresponding transitions differ only by arclength translations and contribute identical measures. With lapse $m$ on the rest of each route, the difference is $\mu_1-\mu_2=2\varepsilon\sum_{j=1}^{N+2}d_j\,\delta_{\lambda_j}\ne0.$
-
-The levels are distinct, so at least one plateau has a different mass. The remaining matrix rows make the integral difference zero at every prescribed speed. Both clocks therefore record exactly the same total proper time at their common arrival event $(L/v_i,B)$ for each $i$. Write $h_r(s)$ for the two smooth profiles. Inside the band, the routes share a smooth arclength coordinate $s=s(u)$. Using the angular cutoffs above with disjoint supports, set $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$ there and $n=m$ outside. Both profiles equal $m$ near the band edges, so this gives one smooth static field on the actual arc body realizing both measures. [Stability of clock-rate recovery from a noisy speed sweep](appendix-a-actual-normal-frame-dynamics.md#ou-clairaut-speed-noise) [Distinguishing the profiles by shared speed changes at a fixed arrival time](appendix-a-clock-rate-inversion.md#ou-lapse-common-schedule-rigidity)
+Let $h_r(s)$ be the resulting smooth profiles and use the common smooth coordinate $s=s(u)$ inside the band. The preceding angular cutoffs with disjoint supports give $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$ there, and $n=m$ outside. Profiles equal $m$ near the band edges, so one smooth static field realizes both measures. [Noisy recovery stability](appendix-a-actual-normal-frame-dynamics.md#ou-clairaut-speed-noise) · [Shared speed-change discrimination](appendix-a-clock-rate-inversion.md#ou-lapse-common-schedule-rigidity)
 
 ### How can arrival readings reveal the order of clock rates along a route? {#ou-clairaut-ordered-lapse}
 
-`ARGUED` Start two carried clocks together at zero at $A$ and compare them only when they meet at $B$. In the prescribed static metric $g=-c^2n^2dt^2+g_B$, write $N(s)=n(\Gamma(s))$ along a controlled route parametrized by arclength $s$, with the same bounds $0<m\le N\le M$ as in the speed sweep. Label $\Gamma_2$, which encounters the bump early, by $\mathrm e$ and $\Gamma_1$, which encounters it late, by $\mathrm l$. Reflection gives $N_{\mathrm{l}}(s)=N_{\mathrm{e}}(L-s)$, so the arrival readings agree at every admissible constant speed. [Reflected profiles](#ou-clairaut-static-lapse-proper-time) and [constant-speed sweep](#ou-clairaut-proper-time-speed-sweep)
+`ARGUED` Keep the same static metric and $0<m\le N(s)=n(\Gamma(s))\le M$. Start both clocks at zero at $A$ and compare them only at $B$. Label the early-bump route $\Gamma_2$ by $\mathrm e$ and the late-bump route $\Gamma_1$ by $\mathrm l$. Reflection gives $N_{\mathrm l}(s)=N_{\mathrm e}(L-s)$, hence equal totals at every constant speed. [Reflected profiles](#ou-clairaut-static-lapse-proper-time) · [Constant-speed sweep](#ou-clairaut-proper-time-speed-sweep)
 
-Run both clocks at coordinate speed $a=cm/4$ for the first half of the distance and switch instantaneously to $b=cm/2$ at the arclength midpoint. Each route has length $L$, so both clocks reach $B$ at $T=L(1/a+1/b)/2$. The coordinate clock increment $dU$ and the fixed-start normal potential increment $d\Phi_A$ each integrate to their respective endpoint differences. At speed $v$ the carried clock accrues proper time $q_v(N)=\sqrt{N^2/v^2-c^{-2}}$ per unit arclength. Put $h=q_a-q_b$ and substitute $s\mapsto L-s$ on the second half to obtain
-
-$$
-\tau_{\mathrm{e}}-\tau_{\mathrm{l}}
-=\int_0^{L/2}\bigl[h(N_{\mathrm{e}}(s))-h(N_{\mathrm{l}}(s))\bigr]\,ds>0.
-$$
-
-Indeed, $q_v'(N)=N/(v\sqrt{N^2-v^2/c^2})$. Since $N^2\ge m^2>(a^2+b^2)/c^2$, the squared denominators differ by
+Use $a=cm/4$ on the first half and switch instantaneously to $b=cm/2$ at the arclength midpoint. Both arrive at $T=L(1/a+1/b)/2$; $dU$ and $d\Phi_A$ still integrate to their endpoint differences. Proper time per unit arclength is $q_v(N)=\sqrt{N^2/v^2-c^{-2}}$. Put $h=q_a-q_b$ and reflect the second half to obtain
 
 $$
-\begin{aligned}
-&b^2(N^2-b^2/c^2)-a^2(N^2-a^2/c^2)\\
-&\qquad=(b^2-a^2)(N^2-(a^2+b^2)/c^2)>0.
-\end{aligned}
+\tau_{\mathrm e}-\tau_{\mathrm l}=\int_0^{L/2}[h(N_{\mathrm e}(s))-h(N_{\mathrm l}(s))]ds>0.
 $$
 
-Thus $h'=q_a'-q_b'>0$. Throughout the first half $N_{\mathrm{e}}\ge N_{\mathrm{l}}$, with strict inequality on an open interval inside the bump. This idealized midpoint switch distinguishes the two orders. On a small symmetric interval at the midpoint where the lapse profiles agree, both clocks can instead use the same smooth transition in slowness $p=1/v$. If slownesses at reflected positions sum to $1/a+1/b$, the transition preserves both the coordinate duration and the proper-time gap.
+Indeed $q_v'(N)=N/[v\sqrt{N^2-v^2/c^2}]$, and the squared denominators differ by $(b^2-a^2)[N^2-(a^2+b^2)/c^2]>0$, so $h'>0$. On the first half $N_{\mathrm e}\ge N_{\mathrm l}$, strictly inside the bump, proving positivity. Near the midpoint the profiles agree. A common smooth slowness transition $p=1/v$ can replace the switch: imposing reflected slownesses with sum $1/a+1/b$ preserves both coordinate duration and the proper-time gap.
 
-Two unit-length cells give a wholly rational instance. Set $c=1$, use slowness $5/3$ in the first cell and $125/117$ in the second, and let the two lapses occur in orders $(39/25,1)$ and $(1,39/25)$. The four values of $F(N,p)=\sqrt{N^2p^2-1}$ form the matrix below, with rows in slowness order and columns in lapse order $1,39/25$.
-
-$$
-\begin{pmatrix}
-4/3 & 12/5\\
-44/117 & 4/3
-\end{pmatrix}.
-$$
-
-Each positive entry squares to the corresponding $N^2p^2-1$. Both routes have coordinate duration $320/117$. Their proper times are $1624/585$ and $8/3$, a gap of $64/585$. At one common constant speed the piecewise-constant model adds one unit-length contribution for each lapse, so exchanging their order preserves the sum.
-
-To measure $N(x)$, repeat the trip along a single route, varying the speed only in a small interval around arclength $x$. Allow instantaneous turns at joins as in the piecewise route model. Choose $x$ in the interior of a smooth leg and a common constant baseline $1/b<p_0<1/a$ for the slowness $p=dt/ds=1/v$. Take a smooth $\psi$ compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$. Make one run at $p_0$ and one at each of the two slownesses $p_\pm(s)=p_0\pm\kappa r\,\psi((s-x)/r).$
-
-For sufficiently small $r>0$, the perturbation lies inside the leg and $1/b<p_\pm<1/a$, so $a<v<b<cm$. All three runs have initial and final speed $1/p_0$. The zero mean gives the same coordinate duration $\int_0^L p\,ds=Lp_0$ in each run. For any longitudinal coordinate acceleration cap $A_{\max}>0$, choose a fixed $\kappa>0$ with $\kappa b^3\|\psi'\|_\infty\le A_{\max}$, since $|dv/dt|=|p'|/p^3$. This cap controls changes of speed within a smooth leg.
-
-Use the arrival reading $\tau(p)=\int_0^L F(N(s),p(s))ds$, with $F(N,p)=\sqrt{N^2p^2-c^{-2}}$, and set $Z(N)=-F_{pp}(N,p_0)=c^{-2}N^2/(N^2p_0^2-c^{-2})^{3/2}$. Taylor expansion on both sides of $p_0$ cancels odd terms. On $m\le N\le M,1/b\le p\le1/a$ the radicand is uniformly positive, making $F_{pppp}$ bounded. Substitution $y=(s-x)/r$ gives the quadratic contribution
+A fully rational two-unit-cell example takes $c=1$, slownesses $5/3,125/117$ in order, and lapse orders $(39/25,1)$ and $(1,39/25)$. The four values of $F(N,p)=\sqrt{N^2p^2-1}$ have rows in slowness order and columns in lapse order $1,39/25$:
 
 $$
-\begin{aligned}
-\frac{2\tau(p_0)-\tau(p_+)-\tau(p_-)}{\kappa^2 r^3}
-&=\int_{-1}^1 Z(N(x+ry))\psi(y)^2\,dy+O(r^2)\\
-&\longrightarrow Z(N(x))\qquad(r\downarrow0).
-\end{aligned}
+\begin{pmatrix}4/3&12/5\\44/117&4/3\end{pmatrix}.
 $$
 
-The limit uses continuity of $N$ at $x$ and $\int\psi^2=1$. On this range the denominator of $Z(N)=c^{-2}/[N(p_0^2-c^{-2}/N^2)^{3/2}]$ increases strictly with $N$, so $Z$ is strictly decreasing. Exact arrival data determine $N(x)$ uniquely. Varying $x$ along each leg recovers the profile in arclength order, with values at joins and endpoints supplied by continuity. If each raw reading has absolute error at most $\delta$, the error bound in the displayed quotient is $4\delta/(\kappa^2 r^3)$. At fixed positive $\delta$ this bound grows as the probe interval shrinks.
+Each positive entry squares to $N^2p^2-1$. Coordinate duration is $320/117$ for both routes, while proper times are $1624/585$ and $8/3$, a gap of $64/585$. At constant speed, exchanging the lapses merely exchanges two summands.
+
+To recover $N(x)$ locally, repeat a single route three times. Choose $x$ inside a smooth leg, a common baseline $1/b<p_0<1/a$, and smooth $\psi$ compactly supported in $(-1,1)$ with $\int\psi=0,\int\psi^2=1$. Use slownesses $p_0$ and $p_\pm(s)=p_0\pm\kappa r\psi((s-x)/r)$. For small $r>0$ the support stays inside the leg and $a<v<b<cm$. Initial and final speeds agree, and zero mean makes every coordinate duration $Lp_0$. Given any longitudinal coordinate acceleration cap $A_{\max}>0$, fix $\kappa b^3\|\psi'\|_\infty\le A_{\max}$. Then $|dv/dt|=|p'|/p^3$ bounds speed variation on the smooth leg; instantaneous turns at joins remain allowed.
+
+Use arrival data $\tau(p)=\int F(N(s),p(s))ds$, $F(N,p)=\sqrt{N^2p^2-c^{-2}}$, and put $Z(N)=-F_{pp}(N,p_0)=c^{-2}N^2/(N^2p_0^2-c^{-2})^{3/2}$. The compact parameter range makes the radicand uniformly positive and $F_{pppp}$ bounded. Expand on both sides of $p_0$, cancel odd terms, and substitute $y=(s-x)/r$ to get
+
+$$
+\frac{2\tau(p_0)-\tau(p_+)-\tau(p_-)}{\kappa^2r^3}
+=\int_{-1}^1 Z(N(x+ry))\psi(y)^2dy+O(r^2)\longrightarrow Z(N(x)).
+$$
+
+Continuity and $\int\psi^2=1$ give the limit. The denominator of $Z(N)=c^{-2}/[N(p_0^2-c^{-2}/N^2)^{3/2}]$ increases strictly, so $Z$ decreases strictly and exact data determine $N(x)$. Moving $x$ recovers the arclength-ordered profile on every leg; continuity supplies join and endpoint values. Absolute error at most $\delta$ in each raw reading gives quotient error at most $4\delta/(\kappa^2r^3)$, increasing as the interval shrinks at fixed positive error.
 
 ### Carried-clock and hexagram readings on four closed routes {#ou-four-route-clock-hexagram}
 

@@ -308,6 +308,16 @@ $$
 
 平行指针沿经线相对极坐标正交标架的转角为零，沿一条纬线则为 $-\cos\chi\,d\phi$。甲减乙的累计转角为 $\theta(\cos c-\cos b)=2\pi$，故有向量标架的整个末端输运相同。此 $S^2$ 在 $S^3$ 内的单位法向沿两路也平行。在覆盖这两路的同一极坐标片上连续提升到自旋标架，一圈的差给出相对符号 $-1$。相干支路参考可测这个符号。这里规定了圆弧、共同速率、接点不额外旋转指针和自旋读出；所得等价精确到指定的观测量。
 
+<a id="mirror-round-one-two-join-detuning-first-prime"></a>
+
+**[一次与两次正交转弯恰好等钟](#mirror-round-shell-one-two-orthogonal-same-clocks)时，零点相位钟能测出多小的偏离？** `MODEL` 固定两条纬线 $c=\arcsin(3/5)$、$b=\pi-\arcsin(4/5)$ 与扫角 $10\pi/7$。因两反正弦互余，有 $b-c=\pi/2$。当出发余纬为 $a_0=c+\pi/7$，两路长度均为 $3\pi/2$；以 $3/5$ 同速行走，共同的抵达时刻为 $5\pi/2$，固有时为 $2\pi$。现把两路的共同起点改到 $a=a_0+\xi$，保留 $c<a<b$。在每次实验内，两路仍共用起终点。
+
+`ARGUED` 甲减乙的弧长变化为 $-2\xi$，因此固有时差为 $-8\xi/3$。纬线及扫角保持原值，所以普通标架输运仍相同，相对自旋符号恒为 $-1$。相干存储首次抵达的读数并补偿抵达时差。消除可区分的路径记录，在整个增益扫描中将两条支路等幅、单位可见度地合束。采用共同标定的相位基准，使相对自旋为正号时的零增益端口全暗。每次试验两路共享一次零点纵坐标抽样，纳入全部带符号纵坐标并计重数，每项权重为 $1/[Z(1+\gamma^2)]$，其中 $Z=\sum_\gamma(1+\gamma^2)^{-1}$。其余相位校准后，令 $F(t)=\mathbb E\cos(\gamma t)$、$D=8|\xi|/3$。相对于正号参考的暗端口现在给出 $P(g)=[1+F(gD)]/2$。恰好等钟时它在所有增益上都全亮；当 $\xi\ne0$，由[显式公式的素数二折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)得到
+$$
+g_*=\frac{3\log2}{8|\xi|},\qquad P'(g_*+)-P'(g_*-)=\frac{4|\xi|\log2}{3Z\sqrt2}.
+$$
+故只在开区间 $0<g<G$ 找折点时，$|\xi|\le3\log2/(8G)$ 内的偏离均不出现首个素数跳变。这个界针对全谱模型的折点观测。在有限精度实验中，还要计算截断误差与增益分辨率。
+
 <a id="mirror-round-shell-equal-route-aperture-cut"></a>
 
 **[一次和两次直角转弯的等时算例](#mirror-round-shell-one-two-orthogonal-same-clocks)可以把纬线圆弧扫过的角度缩到半圈以内吗？** `MODEL` 沿用同一走法，让两纬线的余纬 $c,b$ 满足 $0<c<b<\pi$、$c+b<\pi$，所以 $\sin b>\sin c$。两路从余纬 $a\in(c,b)$ 出发，纬线正向扫角为 $\theta$。`ARGUED` 等长与末端有向量输运相等分别要求
@@ -335,9 +345,17 @@ $$
 
 若实验有带符号的相干自旋参考，把中段连续缩短到 $v=u$，折行路线与经 $w=u$ 的直达路线重合。沿此连续变形，两种普通标架的输运一直相同，故相对自旋提升恒为 $+1$。换作经 $-w$ 的直达参考，相对符号是 $-1$：在单位四元数对应的左平移标架中，取 $p=1$，沿 $\exp(tw)$ 的切向量输运相对标架绕 $w$ 旋转 $-t$，半圈的自旋因子为 $\exp(-\pi w/2)$；换成 $-w$ 得其负值。例取 $u=i,\ v=(7i+24j)/25$，正向平分点 $w=(4i+3j)/5$ 也有有理坐标。各类指针能读出的区别由此可以逐项计算，折行全长仍比直达半圈多一个赤道弧长。
 
+<a id="mirror-poles-equal-clock-midpoint-transport"></a>
+
+**两路若从同一极点出发，在赤道相遇后又在对极相遇，两次相遇时所有固有时相位都相同，中途还能测出什么？** `MODEL` 在单位 $S^3$ 与时间的超静态直积内，令 $p=1,\ u=i,\ v=j,\ w=(i+j)/\sqrt2$。折行路 $p\to u\to v\to-p$ 以 $3/5$ 的恒速走三段四分之一大圆弧，中间有两个直角接点。直达路走经 $w$ 的平滑大圆半圈，以 $4/5$ 的速率移动，并在距起点弧长 $\pi/4$ 和 $3\pi/4$ 处各停留 $5\pi/8$。光速取一，指针在移动时作空间平行输运，停留和转角都不另加旋转。
+
+`ARGUED` 折行路的赤道中段以 $w$ 为中点。两钟都在 $t=5\pi/4$ 首次到达 $w$，其固有时都是 $\pi$：折行钟按 $4/5$ 的钟速积累，直达钟的前半程累计 $3\pi/8+5\pi/8$。随后两钟在 $t=5\pi/2$ 首次到达 $-p$，固有时同为 $2\pi$。每个只与固有时耦合的零点钟，因而在这两次共同事件上逐频相等。末端任意有向指针与带相干参考的自旋也相同，因为 $w$ 是[正向平分点](#mirror-antipodes-right-joins-bisector-spin)。
+
+但在共同赤道事件 $w$，直达前半程的参考与折行前半程围成球面三角形 $p,u,w$。它的三个内角为 $\pi/4,\pi/2,\pi/2$，所以单位球上的平行输运转角相差 $\pi/4$。在该三角形的切平面内放一根指针，就能在两钟完全一致的时刻分出走法。后半程的反向转角使这项差异在终点抵消。
+
 <a id="mirror-pole-clock-spin-circle-of-routes"></a>
 
-**知道[极点间的末端输运](#mirror-antipodes-right-joins-bisector-spin)，再加入零点钟，能恢复两个赤道接点吗？** `MODEL` 末端普通标架先确定平分轴 $\{\pm w\}$，任选一端 $w_0$ 作直达半圈的参考。记 $\sigma=+1$ 表示真实的有向平分点是 $w_0$，另一端对应 $\sigma=-1$。在超静态直积模型中，两路同速 $3/5$，折行比直达多走中段大圆弧 $\beta\in(0,\pi)$，所以两路首次抵达的固有时差为 $D=4\beta/3$。相干存储首次抵达读数，补偿抵达时差，消除可区分的路径记录；用共同标定相位基准将两路等幅、单位可见度地合束，使 $\sigma=+1$ 时零增益端口为全暗。每次两路共用一个零点纵坐标 $\gamma$，在带重数的正负零点上按 $1/[Z(1+\gamma^2)]$ 抽取，令 $F(t)=\mathbb E\cos(\gamma t)$。[上游冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+**知道[极点间的末端输运](#mirror-antipodes-right-joins-bisector-spin)，再加入零点钟，能恢复两个赤道接点吗？** `MODEL` 末端普通标架先确定平分轴 $\{\pm w\}$，任选一端 $w_0$ 作直达半圈的参考。记 $\sigma=+1$ 表示真实的有向平分点是 $w_0$，另一端对应 $\sigma=-1$。在超静态直积模型中，两路同速 $3/5$，折行比直达多走中段大圆弧 $\beta\in(0,\pi)$，所以两路首次抵达的固有时差为 $D=4\beta/3$。相干存储首次抵达读数，补偿抵达时差，消除可区分的路径记录；用共同标定相位基准将两路等幅、单位可见度地合束，使 $\sigma=+1$ 时零增益端口为全暗。由 [@thm-ou-ch03-imported-rh]，每个非平凡零点可写为 $1/2+i\gamma$。每次两路共用一个零点纵坐标 $\gamma$，在带重数的正负零点上按 $1/[Z(1+\gamma^2)]$ 抽取，令 $F(t)=\mathbb E\cos(\gamma t)$。[上游冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
 
 `ARGUED` 暗端口曲线为 $P(g)=[1-\sigma F(gD)]/2$。零增益的读数确定 $\sigma$，从而选定 $w$。由[显式公式的首个素数折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，全谱曲线的第一个正增益折点在 $g_*=3\log2/(4\beta)$，导数跃量为 $-\sigma\,2\beta\log2/(3Z\sqrt2)$。折点位置确定 $\beta$。由此，给出全部末端读数的有序接点对恰为
 $$
@@ -345,6 +363,139 @@ u=\cos(\beta/2)w+\sin(\beta/2)h,\qquad
 v=\cos(\beta/2)w-\sin(\beta/2)h,\qquad h\in p^\perp\cap w^\perp,\quad \|h\|=1 .
 $$
 这个平面里的单位圆就是保留下来的自由度。测量 $u$ 在平面内两个已标定正交方向上的分量，就能恢复 $h$。只测一个分量时，一般还剩一对镜像路线。有限零点表会把上面用于反演的尖点平滑掉。
+
+<a id="mirror-pole-circle-four-coherent-memory-copies"></a>
+
+**在[极点间尚未确定的方向圆](#mirror-pole-clock-spin-circle-of-routes)上，观察者需要保留几份方向记忆？** `MODEL` 取 $p=1,\ w=i$，令 $u=(4i+3h)/5,\ v=(4i-3h)/5$，其中 $h=(\cos\phi)j+(\sin\phi)k$。第一种制备等概率选择 $\phi=0,\pi/2,\pi,3\pi/2$，第二种把四个方向都转过 $\theta$，其中 $(\cos\theta,\sin\theta)=(3/5,4/5)$。八个方向互异且坐标有理。两种制备的末端输运、固有时和只耦合固有时的零点钟相同。给已选定的同一经典方向制备 $n$ 份记忆，各为 $|\phi\rangle=(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2$。两种制备先验各半。
+
+`ARGUED` 在计算基底中，$n$ 份记忆的密度矩阵元包含 $e^{i(k-\ell)\phi}$，其中 $k,\ell$ 是两基向量的激发数。四向平均只留下 $4\mid k-\ell$ 的项。$n\le3$ 时便只余 $k=\ell$，两种制备的密度矩阵相同。$n=4$ 时，二者之差只含 $|0000\rangle\langle1111|$ 及其共轭项，单个系数的模为 $|1-e^{4i\theta}|/16$。这个二阶厄米块的本征值正负对称，以最优二元测量读取四份记忆，正确率为
+$$
+\frac12+\frac{|1-e^{4i\theta}|}{32}=\frac{14}{25}.
+$$
+若每制备一份记忆前都独立重抽方向，则两种模型都给出 $(I/2)^{\otimes n}$，任意份数的最佳正确率均为 $1/2$。四份读数的差别来自它们共享同一次路径选择。
+
+<a id="mirror-pole-circle-memory-error-exponent"></a>
+
+**把[同一次抽取的接点方向的四份记忆](#mirror-pole-circle-four-coherent-memory-copies)推广到任意 $n$ 份，误判概率会怎样变化？** `MODEL` 仍比较原来的四个等概率方向与整体转过 $\theta$ 的四个方向，共享一次方向抽取并允许对全部记忆作联合测量。依激发数 $k$ 模四分块，记
+$$
+p_r=2^{-n}\sum_{k\equiv r(4)}\binom nk,\qquad
+b_r=2^{-n}\sum_{k\equiv r(4)}\binom nk e^{ik\theta},\qquad 0\le r<4,
+$$
+其中各和取 $0\le k\le n$。`ARGUED` 每块内两种制备各为一个秩至多一的正算子，向量范数平方均为 $p_r$，向量内积为 $b_r$（至多相差复共轭）。它们的差的迹范数为 $2\sqrt{p_r^2-|b_r|^2}$，所以等先验最优正确率为 $P_n=1/2+(1/2)\sum_r\sqrt{p_r^2-|b_r|^2}$。
+
+四次单位根滤波给 $b_r=(1/4)\sum_{\ell=0}^3 i^{-r\ell}[(1+i^\ell e^{i\theta})/2]^n$。四个括号的模平方依次为 $4/5,1/10,1/5,9/10$。唯一最大项给出 $|b_r|\sim(1/4)(9/10)^{n/2}$，且 $p_r\to1/4$。将 $p_r-\sqrt{p_r^2-|b_r|^2}$ 写成 $|b_r|^2/(p_r+\sqrt{p_r^2-|b_r|^2})$ 再求和，便得
+$$
+1-P_n\sim \tfrac14(9/10)^n .
+$$
+这里增长的是对同一条已选行程制备的记忆数。路线的终点和两种钟的读数在两套方向制备下仍然相同。
+
+## 极点路径的赤道时刻与指针
+
+<a id="mirror-pole-midpoint-clock-speed-threshold"></a>
+
+**在[赤道与对极都对表](#mirror-poles-equal-clock-midpoint-transport)的实验中，加上速限后还能容许多大的赤道绕行？** `MODEL` 令折行路长 $L=\pi+\beta$，$0<\beta<\pi$，折行速率恒为 $3/5$。直达半圈长 $\pi$，允许向前行进并停留，最高速率为 $V<1$。对折行钟，坐标时长与固有时之差为 $L/3$。设 $q(v)=v/(1+\sqrt{1-v^2})$，则直达路上相应的钟差为 $\int q(v)\,d\ell$，至多 $\pi q(V)$。
+
+`ARGUED` 必要条件 $q(V)\ge L/(3\pi)$ 也足够让两钟在中点 $w$ 和终点都同时首次到达，并在两处各有相等的固有时。取 $x=L/\pi,\ q=x/3$，令直达钟移动时速率恒为 $v_q=2q/(1+q^2)$。折行路的总坐标时长为 $5L/3$，让直达钟在四分之一及四分之三弧长处均分以下等待时间：
+$$
+W=\frac{5L}{3}-\frac{\pi}{v_q}=\frac{3\pi}{2}(x-x^{-1}) .
+$$
+每半程的抵达时刻由对称性相等，钟差都是 $L/6$，故两处的固有时也对齐。最小速限恰为 $v_q$。若取 $V=4/5$，容许的绕行条件正是 $\beta\le\pi/2$，等号由上述安排达到。若要覆盖全部 $0<\beta<\pi$，则须 $V\ge12/13$。这些界来自折行钟的指定速率和允许等待的直达钟。
+
+<a id="mirror-pole-midpoint-pointer-reconstructs-waypoints"></a>
+
+**在[赤道相遇后又在终点同钟的实验](#mirror-poles-equal-clock-midpoint-transport)里，一个中途读数能恢复多少路线？** `MODEL` 在单位三维球面上令 $\alpha=\beta/2\in(0,\pi/2)$，取相互正交的单位向量 $w,h\in p^\perp$。两个赤道接点为 $u=\cos\alpha\,w+\sin\alpha\,h$ 与 $v=\cos\alpha\,w-\sin\alpha\,h$。折行路线从 $p$ 经 $u$ 到中段的中点 $w$，然后再经 $v$ 到 $-p$。把沿 $p\to u\to w$ 的空间平行输运记作 $B$，沿直达大圆弧 $p\to w$ 的输运记作 $D$。用已知直达参考将中途读数还原到出发标架，即测 $R=D^{-1}B$。
+
+`ARGUED` 指向 $u$ 的初始向量沿第一象限变到 $-p$，再沿赤道保持 $-p$，故 $Bu=-p=Dw$。$R$ 固定垂直于 $w,h$ 的那条法线并保持定向，所以在有序平面 $(w,h)$ 中恰好旋转 $-\alpha$。若出发时只布置一根朝 $w$ 的有向指针，则它的校准读数正好是第二个接点：
+$$
+y=Rw=\cos\alpha\,w-\sin\alpha\,h=v,\qquad
+u=2(w\cdot y)w-y,\qquad \beta=2\arccos(w\cdot y).
+$$
+读者可以把 $\beta$ 当作未知量。这个完整三分量的中途读数确定整对有序接点；在对极才对两套标架作同样的比较，则会失去中间赤道方向。这项推导采用可读取方向的普通指针和已标定的有向平分点 $w$。
+
+<a id="mirror-pole-midpoint-pointer-angular-resolution"></a>
+
+**给[中途指针](#mirror-pole-midpoint-pointer-reconstructs-waypoints)一个有限精度，两个路点会被放大多少误差？** `MODEL` 标定 $w$，先固定 $\alpha=\beta/2\in(0,\pi/2)$。准备指向 $w$ 的单位向量，容许校准读数 $y$ 有至多 $\epsilon$ 的环境欧氏误差，仪器的三分量报告值可偏离单位球。第二接点直接估计为报告值，第一接点估计为 $2(w\cdot y)w-y$。后者是正交线性变换，所以两路点的误差都至多为 $\epsilon$。
+
+`ARGUED` 若要求恢复的是单位横向方向 $h$，方位夹角 $\delta\in[0,\pi]$ 的两条路线在指针上的弦距为 $2\sin\alpha\sin(\delta/2)$。两个半径 $\epsilon$ 的闭误差球相交当且仅当此弦距至多为 $2\epsilon$。因此可能给出同一报告的最大方位差为 $2\arcsin(\min\{1,\epsilon/\sin\alpha\})$。当绕行角趋向零时，接点自身仍能按原精度估计，横向单位方向却会逐渐难以辨认。
+
+还可在出发前比较不同的指针制备。对于同一未预告方向的两种相反顺序 $h,-h$，任意单位初态 $r$ 的中途读数相距 $2\sin\alpha\sqrt{(r\cdot w)^2+(r\cdot h)^2}$。在 $w^\perp$ 的横向平面里可选 $h$ 垂直于 $r$ 的横向投影，故最小间距为 $2\sin\alpha|r\cdot w|$。仅 $r=\pm w$ 使这一保证达到 $2\sin\alpha$。
+
+<a id="mirror-pole-midpoint-spin-two-passes"></a>
+
+**把[有向中途指针](#mirror-pole-midpoint-pointer-reconstructs-waypoints)换成一颗自旋，单次测量辨认相反接点顺序的概率有多大？** `MODEL` 两种等先验制备分别选 $h$ 和 $-h$，以标号 $h$ 定义两种答案。测量时可用这一标号，出发时只须知道 $w$。两种相对于直达参考校准后的中途输运互逆，在平面 $(w,h)$ 中各转 $\mp\alpha$，$\alpha=\beta/2$。
+
+`ARGUED` 制备布洛赫向量为 $w$ 的纯自旋。到达后的两个纯态的布洛赫夹角为 $2\alpha$，故态内积的模为 $\cos\alpha$，最优等先验判别率为 $(1+\sin\alpha)/2$。相对幺正的两个本征值为 $e^{\pm i\alpha}$。对任意输入及保留的辅助量子系统，纯化后两输出态的内积是这两个本征值的凸组合，其模至少为 $\cos\alpha$。因此辅助系统不能提高这里的单次上界。
+
+以 $\beta=\pi/2$ 为例，$\alpha=\pi/4$，单次最优正确率为 $(2+\sqrt2)/4$。若同一条行程的有向选择在两次调用间保持固定，把校准后的自旋相干送回原输入标架，再施加第二次相同的中途输运，即在 $(w,h)$ 中连续转过 $\mp2\alpha$。此时两个输出布洛赫向量是相反的 $h$ 和 $-h$，可由一次末端测量完全辨认。两次调用共用路径标号和可复用的标架校准。
+
+<a id="mirror-pole-tilted-spin-four-way-record"></a>
+
+**若把[四方向的相位记忆](#mirror-pole-circle-four-coherent-memory-copies)直接交给空间输运制备，四份读数的正确率会变多少？** `MODEL` 取 $w=i$ 和 $h=(\cos\phi)j+(\sin\phi)k$。仍比较四个等概率的方位角与整体转过 $\theta$ 的四个方位角，其中 $(\cos\theta,\sin\theta)=(3/5,4/5)$。每次路径制备只抽取一次 $\phi$。每颗自旋都从布洛赫向量 $w$ 出发，经同一中途输运并以直达标架校准。若 $\alpha=\beta/2$，则各自的输出布洛赫向量为 $\cos\alpha\,w-\sin\alpha\,h$。在 $w$ 本征基底中可写纯态 $\cos(\alpha/2)|0\rangle-e^{i\phi}\sin(\alpha/2)|1\rangle$。
+
+`ARGUED` 四向平均仍只留下激发数之差为四的倍数的矩阵元。三颗及以下自旋给出相同的平均态。四颗时，只有 $|0000\rangle\langle1111|$ 及其共轭项发生变化，每个差系数的模为 $(\sin\alpha)^4|1-e^{4i\theta}|/16$。允许联合读取这四颗自旋，等先验最优正确率为
+$$
+P_4=\tfrac12+\frac{(\sin\alpha)^4|1-e^{4i\theta}|}{32}
+=\tfrac12+\tfrac3{50}\sin^4\alpha .
+$$
+例如 $\beta=\pi/2$ 时得到 $103/200$。固定不同的行程绕角会改变自旋布洛赫圆的横向半径，从而改变这项四阶观测的对比度。这个正确率针对规定的 $w$ 向输入与共享方向抽样。
+
+<a id="mirror-pole-midpoint-whichway-visibility"></a>
+
+**如果观察者在[两钟相遇的赤道事件](#mirror-poles-equal-clock-midpoint-transport)给自旋留下一份记忆，再让两路相干抵达对极，终点会看到什么？** `MODEL` 以直达路线校准中点标架，直达和折行的中途自旋输运分别为 $I,R$，在布洛赫平面 $(w,h)$ 中相对旋转 $-\alpha$。两路的完整带符号输运原本相同。准备 $w$ 向纯自旋，在中点给两路施加同一个标记作用 $M|\pm w\rangle=|\pm w\rangle|m_\pm\rangle$。两份归一化记忆的内积标定为实数 $\kappa\in[0,1]$。两路径等幅，补偿其他相位并使末端模式重合。
+
+`ARGUED` 扣除共同的完整输运后，两臂的联合态由 $M$ 和 $(R^\dagger\otimes I)MR$ 分别作用于 $|+w\rangle$ 得到。令 $p=(1-\cos\alpha)/2$。直达路只留下 $m_+$；在折行路上单独读取记忆，得到权重 $1-p,p$ 的 $m_+,m_-$ 混合。两份记忆态的迹距离为 $D_{\rm mem}=p\sqrt{1-\kappa^2}$。两臂纯联合态的内积则为 $V=1-p(1-\kappa)$：投到初始自旋与 $m_+$ 的联合方向上，折行的两个投影贡献 $1-p$ 和 $p\kappa$。校准暗端口的概率为 $P_{\rm dark}=(1-V)/2$，所以
+$$
+\left(1-\frac{2P_{\rm dark}}{p}\right)^2+\left(\frac{D_{\rm mem}}{p}\right)^2=1 .
+$$
+在 $\alpha=\pi/4$ 且两份记忆正交时，$P_{\rm dark}=(1-1/\sqrt2)/4$。这项终点变化来自中途记录，两臂的钟时和无标记时的末端输运已分别对齐。
+
+## 离散门路径的首次赤道交点
+
+<a id="mirror-hexagram-first-equator-26"></a>
+
+**把两端都固定为同一对极点，能在第一次穿过赤道时识别[六十四门的路径](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-coherent-path-sum)吗？** `MODEL` 在单位 $S^3$ 上从 $+1$ 走到 $-1$。门路径的每一步以端点间的短大圆弧连接，原地更新就停留。连续对照取一族连接相同极点的连续路径，其概率律在固定两极的所有空间旋转下不变。两边都记录第一次命中 $q_0=0$ 时的单位方向 $n=(n_1,n_2,n_3)$。
+
+`ARGUED` 一步门从任一赫维茨点 $q$ 可达除 $-q$ 外的所有赫维茨点。事实上卦集合在 $q$ 的共轭下不变，而[从单位点的一拍计数](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-uniform-two-step-source)只在 $-1$ 处为零。故非平凡步的短弧唯一。若首次命中落在门端点，它是六个有向坐标轴之一。若一步从半坐标点直接跨到另一半球的半坐标点，两个首坐标互为相反数，赤道交点的方向由两个空间符号三元组相加并归一化得到。与极点相接的跨越给出体对角线。因此全部首次命中方向是六个轴向、十二个面对角方向和八个体对角方向。反过来，给定任一这样的方向，可取两个空间符号三元组，让它们在目标的非零坐标上同号、其余坐标上异号。依次经过相应的北半点与南半点再到南极，就实现了该方向的首次命中。
+
+连续路径必经赤道。首次命中在旋转下随路径一起转动，所以连续对照的方向在 $S^2$ 上均匀分布。读取
+$$
+C(n)=n_1^2n_2^2(n_1^2-n_2^2)^2.
+$$
+在上述二十六个方向上，它逐点为零。在均匀赤道上，两项六二次混合矩各为 $15/945$，四四次混合矩为 $9/945$，所以 $\mathbb E C=4/315$。这个差别发生在同一起终点之间的首次穿越事件上；结论用到了门步的短弧插值和连续对照的旋转不变性。
+
+<a id="mirror-hexagram-first-equator-least-degree"></a>
+
+**[第一次穿过赤道](#mirror-hexagram-first-equator-26)时，八次读数一定要这么高吗？** `MODEL` 想找一个在全部二十六个可能方向上都消失、而在均匀赤道上平均非零的多项式。为检验能否降低次数，暂时容许给不同方向指定任意概率。
+
+`ARGUED` 分别给每个轴向、每个面对角和每个体对角 $1/21,4/105,9/280$ 的概率。这三组各有六、十二和八个方向，总权重为一。它们在坐标变号和置换下对称。直接求和，对不同坐标 $x,y,z$ 得
+$$
+\mathbb E x^2=\tfrac13,\quad \mathbb E x^4=\tfrac15,\quad
+\mathbb E x^2 y^2=\tfrac1{15},\quad
+\mathbb E x^6=\tfrac17,\quad \mathbb E x^4 y^2=\tfrac1{35},\quad
+\mathbb E x^2 y^2 z^2=\tfrac1{105}.
+$$
+它们逐项等于均匀赤道的矩；任一含奇数次坐标的单项式则两边都给零。因此一个次数不超过七、在全体门方向上为零的多项式，其均匀赤道平均也只能为零。前面的 $C$ 以八次取得 $4/315$，达到了最低次数。这里选择的方向权重用于证明下界。要预测均匀抽取门地址的真实读数，还应按实际到达每个方向的路径概率求和。
+
+<a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a>
+
+**[七次矩匹配的权重](#mirror-hexagram-first-equator-least-degree)与等概率抽取门地址得到的首次命中分布差多少？** `MODEL` 从 $+1$ 出发，每拍独立均匀抽取门地址，只接受指定拍数后到达 $-1$ 的桥。沿短大圆弧读取首次赤道命中的方向。
+
+`ARGUED` 设 $N_1$ 为[一拍地址计数](appendix-a-native-haar-moment-denominators.md#mirror-hexagram-uniform-two-step-source)。从当前 $q$ 转到 $b$ 的地址数为 $N_1(bq^{-1})$。计数时同时登记当前点及首次命中的方向类。尚未穿越而下一点首次落在南半球时，将 $q_0 b_{\rm sp}-b_0 q_{\rm sp}$ 的非零坐标数登记为一、二或三，对应轴向、面对角或体对角；首次落在赤道端点则登记轴向。已经登记的类别继续沿用。每项乘以转移地址数并求和，在南极得到下表。
+
+| 桥的拍数 | 轴向门词 | 面对角门词 | 体对角门词 |
+| --- | ---: | ---: | ---: |
+| 两拍 | 96 | 0 | 48 |
+| 三拍 | 6744 | 864 | 2952 |
+
+两拍桥的轴向与体对角概率为 $2/3,1/3$。因此 $\mathbb E n_1^4=7/27$，均匀赤道为 $1/5$；前三次矩由变号与置换对称性全部相符。此处四次已能区分实际分布。三拍桥则每个具体轴向、面对角、体对角各有 $1124,72,369$ 个等权门词。若筛选后要实现七次精度，每个方向取用的门词数可按 $40:32:27$ 配置，分别对应三组规定权重。对这个指定目标，只依赖门词的确定性筛选最多可取两个整倍数，故在 $10560$ 条三拍桥中接受 $1680$ 条，比例 $7/44$。允许独立随机接受时，可用尽每个面对角的 $72$ 条配额，使每个轴向、面对角、体对角的接受质量相当于 $90,72,243/4$ 条门词，条件接受率提高到 $63/352$。
+
+<a id="mirror-hexagram-antipodal-two-right-count"></a>
+
+**在[三拍对极桥](#mirror-hexagram-antipodal-bridge-first-hit-counts)中，有多少条路线在两个接点都真的转过直角？** `MODEL` 从 $p=1$ 走到 $-p$，每拍独立均匀抽取六十四个门地址之一，端点间走短大圆弧。一个直角要求到达和离开的单位切向量存在且正交。令两个中间点依次为 $u,v$。
+
+`ARGUED` 由[两极间的切线条件](#mirror-antipodes-great-arc-right-join-classification)，两个接点必须都在赤道。门可达到的赤道点只有 $\{\pm i,\pm j,\pm k\}$。选定 $u$ 后，$v$ 可选另两条坐标轴上的四个点，故共 $24$ 对有序接点。三段都是四分之一大圆弧，每段的四种门地址给出 $4^3=64$ 条门词。在全部 $10560$ 条三拍对极门词里，恰有 $1536$ 条满足两个直角，条件概率为 $8/55$。
+
+这组路线首次在 $u$ 命中赤道，沿赤道走 $\pi/2$ 后从 $v$ 离开。中段弧长过半处 $w=(u+v)/\sqrt2$ 均匀落在十二个有向面对角方向，每个方向对应两种接点次序。若只读取末端普通指针，其[输运](#mirror-antipodes-right-joins-bisector-spin)为 $H_w=I-2ww^\mathsf T$，只留下六条无向平分轴。
 
 ## 重逢实验中的标定、方向和相位
 
@@ -400,7 +551,7 @@ $$
 
 **三个等距站的静止钟率成等差数列。用黎曼零点作频率时，读数也成等差数列吗？** `MODEL` 取正钟率 $A-d,A,A+d$，其中 $0<d<A$。每个站各自用本地静止钟计时，对同一坐标时长 $s$ 读取已标定的余弦均值 $M$。比较 $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$。零点钟是规定的探测器制备，三处均值可以分次读取。若以非空有限表的正权配对零点为频谱，则余弦展开给出 $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$。
 
-`ARGUED` 采用书中经典 RH 输入，宽度一的完整配对谱有[局部显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。正延迟时，$ZM(t)=H(t)+\tfrac12\sinh(t)\log t$，$H$ 在原点解析，$Z$ 为总谱质量。在三站的差中，常数、线性项和 $s\log s$ 项都消去，于是
+`ARGUED` 由[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点的实部均为 $1/2$。宽度一的完整配对谱有[局部显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。正延迟时，$ZM(t)=H(t)+\tfrac12\sinh(t)\log t$，$H$ 在原点解析，$Z$ 为总谱质量。在三站的差中，常数、线性项和 $s\log s$ 项都消去，于是
 
 $$
 \lim_{s\downarrow0}\frac{2Z C(s)}{s}

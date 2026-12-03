@@ -2384,6 +2384,7 @@ def verify_auxiliary_error(matrices, markers, universal_probes):
         return max(abs(a-b) for a,b in zip(outputs[i],outputs[j]))
 
     outputs = [integer_readout(matrix, (1,2,4,17)) for matrix in matrices]
+    verify_common_drift(outputs, markers, pairs)
     gaps = {(i,j): distance(outputs, i, j) for i,j in pairs}
     # With closed error boxes the middle regime admits distances 1 through 14,
     # as well as zero. Check its two endpoints to cover every intermediate set.
@@ -2412,6 +2413,30 @@ def verify_auxiliary_error(matrices, markers, universal_probes):
           sorted(thresholds.items()))
 
 
+def verify_common_drift(outputs, markers, pairs):
+    """Certify the exact ray margins after two bracketed scalar references."""
+    from flint import fmpq_poly
+
+    retained = [(i, j, abs(y - u))
+                for i, j in pairs
+                for (y, z), (u, v) in [(outputs[i], outputs[j])]
+                if y - z == u - v]
+    assert len(retained) == 104
+    equal_slope = [(i, j, gap) for i, j, gap in retained
+                   if markers[i][0] == markers[j][0]]
+    assert len(equal_slope) == 6 and min(gap for _, _, gap in equal_slope) == 2
+    n = fmpq_poly([3, 1])
+    # Test the smallest and largest sets in the final, nested regime.
+    full_gap = max(gap for _, _, gap in retained)
+    regimes = [(0, 8*n+9, 1, 1), (1, 2*(4*n+13)*(3*n+8), n+5, 1),
+               (2, 2*(2*n+3)*(3*n+5), 1, 2), (full_gap, 2*(2*n+3)*(3*n+5), 1, 2)]
+    for limit, denominator, numerator, ties in regimes:
+        admitted = [(markers[i], markers[j]) for i, j, gap in retained if gap <= limit]
+        assert verify_radius_polynomial(admitted, n, denominator, numerator) == ties
+    print("Common scalar drift: 104 residual address pairs, 6 equal transverse slopes, "
+          "critical offsets 1/2 and 1")
+
+
 def verify_two_cut_radius(mask, pairs):
     """Certify the minimum for every n=3h using polynomials in n-3."""
     from flint import fmpq_poly
@@ -2421,15 +2446,15 @@ def verify_two_cut_radius(mask, pairs):
     assert verify_radius_polynomial(pairs, n, inverse_radius) == 1
 
 
-def verify_radius_polynomial(pairs, n, inverse_radius):
+def verify_radius_polynomial(pairs, n, radius_denominator, radius_numerator=1):
     from flint import fmpq
 
     matches = 0
     for (p, t), (q, u) in pairs:
         p, t, q, u = (fmpq(x.numerator, x.denominator) for x in (p, t, q, u))
         d, e = n+t, n+u
-        target = 2*d*e
-        signed = [inverse_radius*(a*e-b*d) for a,b in zip((1,p,1-p),(1,q,1-q))]
+        target = 2*radius_numerator*d*e
+        signed = [radius_denominator*(a*e-b*d) for a,b in zip((1,p,1-p),(1,q,1-q))]
         # Nonnegative coefficients certify the inequality for every nonnegative shift.
         excesses = [sign*x-target for x in signed for sign in (-1, 1)]
         if any(e[0] > 0 and all(c >= 0 for c in e.coeffs()) for e in excesses):

@@ -366,6 +366,22 @@ Write $n=3h$ for $h\ge1$ known `000` prefix frames. The table gives the critical
 
 Permuting the probe coordinates can move the threshold. Among the $2304$ oriented integer probes of squared norm $310$ that execute every gate and realize every cut’s maximal partition, $v=(1,16,7,2)$ retains first-order resolution for $\eta<2$. At equality, `000` and `303` can already report the same coordinate pair. With the three-port branch bit retained, the worst-case number of independent preparations changes from $\Theta(n/\lambda)$ to $\Theta(n^3/\lambda)$, with the conjugate-zero calibration of $\lambda$ defined above. These counts include every three-port preparation. The instrument must separately guarantee the stated accuracy of the auxiliary coordinates. [All-depth certificate and equal-norm enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7381543765)
 
+<a id="ou-octant-bracket-reference"></a>
+
+**Can reference shots before and after the final gate resolve deeper cells?** `MODEL / ARGUED` Keep the integer probe $(1,2,4,17)$ and the laboratory axes fixed. Suppose the same scalar offset $b(t)$ is added to both auxiliary coordinates at each exposure. Addresses `301` and `332` have contrasts $y-z$ of $-1$ and $+1$, so any common offset preserves their distinction. Addresses `310` and `313` give $(-12,9)$ and $(-10,11)$. Both have contrast $-21$ and transverse proportion $1/3$. For this pair, the reference timing determines how precisely the observer must read the geometric marker.
+
+Use known reference states to read the offset exactly at times $-a$ and $c$, with $a,c>0$. Read the unknown gate at time $0$. If the instrument satisfies $|b''|\le M$, subtracting the linearly interpolated reference leaves the same residual $e\in[-K,K]$ in each coordinate, where $K=Mac/2$. Varying the coefficient of $(t+a)(t-c)$ attains every residual while preserving both endpoint readings. The references remove constant and linear drift exactly. All other auxiliary readings here are exact. [Three-exposure interpolation bound](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
+
+Write $n=3h$ for $h\ge1$ known `000` prefix frames. The table uses the largest absolute error among the three normalized geometric coordinates. Error strictly below the radius guarantees unique decoding. At equality the listed suffixes admit identical auxiliary and geometric readings.
+
+| Common residual half-width | Critical geometric error radius | Attaining suffixes |
+| --- | --- | --- |
+| $0\le K<1/2$ | $1/(8n+9)$ | `123 / 213` |
+| $1/2\le K<1$ | $(n+5)/[2(4n+13)(3n+8)]$ | `001 / 032` |
+| $K\ge1$ | $1/[2(2n+3)(3n+5)]$ | `310 / 313` |
+
+At $K=1$ the last pair can report $(-11,10)$ in both cases. The geometric separation that must be resolved drops from order $1/n$ to order $1/n^2$. If the instrument separately certifies $0\le b''\le M$, the residual is confined to $[-K,0]$. Center this interval and use the table with half-width $K/2$. Frozen classical RH supplies the arithmetic phase calibration used in this chapter. The sign of the curvature requires evidence about the instrument itself. [Common-record construction and all-depth certificate](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7383211200)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.
