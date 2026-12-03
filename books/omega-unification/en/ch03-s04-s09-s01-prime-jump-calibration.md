@@ -106,6 +106,177 @@ For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout g
 
 [Can a finite zero catalogue reject one location in the 31/32 cell?](ch03-s04-s09-prime-power-local-recovery.md#prime-local-native-lap-finite-zero-certificate)
 
+### Can prime powers determine the sign of a finite sum over zeros? {#jump-signed-prime-power-closed-zero-sum}
+
+Center a smooth bump of height $1$ at $\log n$. Choose its half-width smaller than the distance to either neighboring integer logarithm. Sampling at integer logarithms then picks out $n$ alone. For $n=150001$, the right neighbor is $\log(150002/150001)>1/150002$ away, and the left neighbor is farther. Reflect the bump across zero to get an even test. The construction below takes the first twelve powers of ten primes and gives the bumps a sign for each prime. There are only $120$ terms on the prime side. Can they determine the sign of the reading over an entire finite range of zero heights?
+
+`ARGUED` Use classical RH to write each actual nontrivial zero as $\rho=1/2+i\gamma$, and write $m_\gamma$ for its analytic multiplicity. Set $X=300000^{12}$, $h=1/[4(X+1)]$, and $T=8000(X+1)$. For the real even test $g$ specified below, put $H(t)=\int_{\mathbb R}g(u)e^{-itu}\,du$ for $t\in\mathbb C$. The reading is $S_T=\sum_{|\gamma|\le T}m_\gamma H(\gamma)$. Both signs of the ordinate count. If $T$ is an ordinate, the corresponding terms belong to the finite sum. This cutoff includes the upper endpoint as in the Landau sum of C.1. Here the weights are given by $H$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Height cutoff in C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+`CERT` For the test data below, using the cited explicit formula and multiplicity-weighted count bound, the finite sum lies strictly between the following endpoints.
+
+$$
+S_T\in\frac{1}{10^{55}}
+ \bigl[-9070745513978753948782663367803,\,
+       -9070703273478554604049064264525\bigr].
+$$
+
+Thus $S_T<0$. The sum of absolute values in the tail is less than $2.113\times10^{-30}$, too small to change the sign. The support cuts off the prime side exactly, and the tail estimate controls the cutoff on the zero side. The smoothed remainder of C.9.5 uses a positive probability window. [Exact test data](#jump-signed-prime-power-test-data) · [Rational replay program](#jump-signed-prime-power-zero-replay) · [Positive probability window in C.9.5](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-rh-prime-smoothing-window)
+
+`MODEL` To use $S_T$ as a native gate-clock reading, the calibration must show that the apparatus realizes this signed linear functional, including both signs with analytic multiplicity and the closed endpoint. If the calibrated output differs from $S_T$ by at most $\delta$ and $\delta<9070703273478554604049064264525/10^{55}$, the output remains negative. A measurement protocol must establish the shared-ordinate preparation, the conversion of gate angles to times, and the stated error bound. The corner averaging below uses its own observation kernel. [Paired-zero clock preparation](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+<a id="jump-signed-prime-power-test-data"></a>
+
+**Test data and derivation (`ARGUED`).** Assign the sign $\epsilon_p$ to each prime $p$ in the listed order.
+
+$$
+\begin{aligned}
+p&=(150001,150011,160001,160009,194483,194507,234259,234271,279847,279857),\\
+\epsilon&=(1,-1,-1,1,1,-1,-1,1,1,-1).
+\end{aligned}
+$$
+
+Set $c_4=1$ and solve the four equations $\sum_{j=0}^4c_jW_j(k)=0$, with $W_j(k)=\sum_{m\in\{8+j,12+j\}}m/(k^m-1)$ and $k=20,21,22,23$. Rational elimination verifies four nonzero pivots. For $n=p^r$ with $1\le r\le12$, put
+
+$$
+E_n=\sum_{j=0}^4c_j\bigl(n^{-(8+j)/4}+n^{-(12+j)/4}\bigr),\qquad
+a_n=\frac{\epsilon_p\sqrt n}{2\log n}E_n .
+$$
+
+Let $\phi(y)=\exp(1-1/(1-y^2))$ for $|y|<1$, with value zero at and beyond the endpoints. Define
+
+$$
+g(u)=\sum_{n=p^r}a_n
+ \left[\phi\!\left(\frac{u-\log n}{h}\right)
+       +\phi\!\left(\frac{u+\log n}{h}\right)\right].
+$$
+
+Every $n<X$ and $\log(n+1)-\log n=\int_n^{n+1}dx/x>1/(n+1)\ge4h$. The left neighbor is farther away. Thus the positive support intervals are disjoint, and each contains just one integer logarithm. The reflected intervals are disjoint as well. All lie in $|u|>1$, so $g(0)=0$. The derivative estimate below shows that $\phi$ is flat at the endpoints. Hence $g$ is a real even smooth compactly supported test, and $H$ is real and even on the real axis. [Test function and Fourier convention](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/TestFunctions.lean#L18-L27) · [Integral for the transform](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/FourierLaplace.lean#L17-L23)
+
+Apply the Weil explicit formula with the canonical zero data and with its convergence hypotheses discharged. Write $S_\infty=\lim_{U\to\infty}S_U$. Substituting $g(\pm\log n)=a_n$ and $\Lambda(p^r)=\log p$ gives
+
+$$
+S_\infty=P-C+I,\qquad
+C=2\sum_{n=p^r}\frac{\Lambda(n)a_n}{\sqrt n}
+ =\sum_{p}\sum_{r=1}^{12}\frac{\epsilon_p E_{p^r}}{r}.
+$$
+
+Here $P$ is the pole term and $I$ the archimedean term. The pole term is $H(-i/2)+H(i/2)=\int_{\mathbb R}2\cosh(u/2)g(u)\,du$. [Canonical zero data](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.lean#L52-L76) · [Weil formula](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Separator/UnconditionalExplicitFormula.lean#L46-L54) · [Prime term](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L18-L22) · [Pole and archimedean terms](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L70-L86)
+
+Put $\psi=\Gamma'/\Gamma$ in the archimedean term. Integrating the summands of the digamma series gives
+
+$$
+\Re\psi(1/4+it/2)-\psi(1/4)
+ =\int_0^\infty \frac{e^{-v/4}}{1-e^{-v}}\bigl(1-\cos(tv/2)\bigr)\,dv.
+$$
+
+Use $1-\cos z\le \min(2,z^2/2)$ and split at $v=\min(1,1/|t|)$ and $v=1$. The integral is $O(\log(2+|t|))$ and vanishes at $t=0$. Interchange of integrals follows from the rapid decay of $H$. Fourier inversion gives $(2\pi)^{-1}\int H(t)\,dt=g(0)=0$, and the cosine gives $g(v/2)$. Set $v=2u$ on the positive half-line and use evenness to obtain
+
+$$
+I=-\int_{\mathbb R}g(u)\frac{e^{-|u|/2}}{1-e^{-2|u|}}\,du.
+$$
+
+On the pair of intervals for $n$, $\bigl||u|-\log n\bigr|\le h<1$, so the pole kernel is at most $e^{h/2}(\sqrt n+1/\sqrt n)<4\sqrt n$. Since $|u|>1$, the archimedean kernel has absolute value less than $1/(1-e^{-2})<2$. Each pair has total length $4h$ and $0\le\phi\le1$. With $A=\sum_{n=p^r}|a_n|$ and $B=\sum_{n=p^r}\sqrt n|a_n|$, this gives $|P|\le16hB$ and $|I|\le8hA$. [Digamma series](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/ZetaGamma/GammaSeries.lean#L357)
+
+**Absolute tail at the closed cutoff (`ARGUED`).** For $|y|<1$ let $d=1-|y|$. In the complex disk $|z-y|<d$, the nearer endpoint gives $w=1\pm z$ with $|w-d|<d$, so $\Re(1/w)>1/(2d)$. The other reciprocal has positive real part. Since $1/(1-z^2)=\tfrac12[(1-z)^{-1}+(1+z)^{-1}]$, the Cauchy estimate with radius tending to $d$ yields $|\phi^{(k)}(y)|\le e\,k!\,d^{-k}e^{-1/(4d)}$. The right side vanishes faster than every positive power of $d$, so all derivatives extend by zero. Integrating with $v=1/(4d)$ gives $\|\phi^{(22)}\|_1\le 2e\,22!\,4^{21}\,20!$. For the lower bound, use $\int y^{22}\phi^{(22)}(y)\,dy=22!\int\phi(y)\,dy$ and $\phi(y)\ge e^{-1/3}\ge2/3$ on $|y|\le1/2$. This gives $\|\phi^{(22)}\|_1\ge (2/3)22!$.
+
+Disjoint support gives $D_{22}=\|g^{(22)}\|_1=2Ah^{-21}\|\phi^{(22)}\|_1$. Integrating by parts $22$ times gives $|H(t)|\le D_{22}|t|^{-22}$ for $t\ne0$. With classical RH, the closed count of both signs with analytic multiplicity satisfies $N(v)=\sum_{|\gamma|\le v}m_\gamma\le v[(16/5)\log v+11/5]$ for $v\ge6$. Write $|\gamma|^{-22}=22\int_{|\gamma|}^{\infty}v^{-23}\,dv$ and sum over $|\gamma|>T$. Bounding the omitted count by $N(v)$ yields
+
+$$
+\sum_{|\gamma|>T}m_\gamma|H(\gamma)|
+ \le 22D_{22}\int_T^\infty
+       \bigl[(16/5)\log v+11/5\bigr]v^{-22}\,dv
+ <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
+$$
+
+Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<161$. Finiteness of the integral also gives absolute convergence. At half the height the same estimate applies with a $2^{21}$-fold increase in the inverse-power factor. Keeping the $2.113\times10^{-30}$ error budget for the signed tail at $T/2$ would require a further estimate, such as a bound on oscillatory cancellation. [Multiplicity-weighted count](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [Count bound](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.lean#L30-L35)
+
+<a id="jump-signed-prime-power-zero-replay"></a>
+
+**Rational replay (`CERT`).** Use the exact data above. Each fourth-root bracket is checked by $b^4\le pJ^4<(b+1)^4$, with $J=10^{45}$. Bound $p^{-1/4}$ by $[J/(b+1),J/b]$ and choose endpoints according to the signs of the coefficients. The program checks primality by trial division and verifies a positive lower endpoint for each $E_n$. The inequalities $11r<\log(p^r)<13r$ and the integer square-root bounds give rational estimates for $A,B$. The bounds on $e$ come from its series, whose remainder after $1/4!$ is less than $1/100$. Using $hT=2000$ and $e<11/4$ gives $3\times10^{-65}<D_{22}/T^{21}<3.896\times10^{-33}$. Widen the interval for $-C$ at each end by the upper bounds for $16hB+8hA$ and the tail, then round outward. The program checks the rational inequalities. The analytic argument above identifies the enclosed quantity with the sum over zeros. [Exact test data](#jump-signed-prime-power-test-data)
+
+```python
+from fractions import Fraction as F
+from math import factorial, isqrt
+
+primes = (150001, 150011, 160001, 160009, 194483,
+          194507, 234259, 234271, 279847, 279857)
+signs = (1, -1, -1, 1, 1, -1, -1, 1, 1, -1)
+X = 300000**12
+h = F(1, 4 * (X + 1))
+T = 8000 * (X + 1)
+J, Q = 10**45, 10**55
+
+def W(k, j):
+    return sum(F(m, k**m - 1) for m in (8 + j, 12 + j))
+
+def floor(x):
+    return x.numerator // x.denominator
+
+def ceil(x):
+    return -floor(-x)
+
+rows = [[W(k, j) for j in range(4)] + [-W(k, 4)]
+        for k in (20, 21, 22, 23)]
+for j in range(4):
+    pivot = next(i for i in range(j, 4) if rows[i][j] != 0)
+    rows[j], rows[pivot] = rows[pivot], rows[j]
+    rows[j] = [x / rows[j][j] for x in rows[j]]
+    for i in range(4):
+        if i != j:
+            factor = rows[i][j]
+            rows[i] = [x - factor * y for x, y in zip(rows[i], rows[j])]
+c = [row[-1] for row in rows] + [F(1)]
+assert all(sum(c[j] * W(k, j) for j in range(5)) == 0
+           for k in (20, 21, 22, 23))
+
+e_lo = F(1359, 500)
+e_hi = F(11, 4)
+assert e_lo < sum(F(1, factorial(k)) for k in range(7))
+assert sum(F(1, factorial(k)) for k in range(5)) + F(1, 100) < e_hi
+assert e_hi**11 < min(primes) and max(primes) < e_lo**13
+assert T < e_lo**161 and h * T == 2000
+
+prime_lo = prime_hi = a_lo = a_hi = b_hi = 0
+for p, sign in zip(primes, signs):
+    s = isqrt(p)
+    assert p > 1 and all(p % d != 0 for d in range(2, s + 1))
+    b = isqrt(isqrt(p * J**4))
+    assert b**4 <= p * J**4 < (b + 1)**4
+    x_lo, x_hi = F(J, b + 1), F(J, b)
+    for r in range(1, 13):
+        lo = hi = F(0)
+        for j, weight in enumerate(c):
+            for m in (8 + j, 12 + j):
+                v = weight * x_lo**(r * m)
+                w = weight * x_hi**(r * m)
+                lo += min(v, w)
+                hi += max(v, w)
+        assert 0 < lo <= hi
+        v, w = sign * lo / r, sign * hi / r
+        prime_lo += floor(Q * min(v, w))
+        prime_hi += ceil(Q * max(v, w))
+        a_lo += floor(Q * lo * s**r / (26 * r))
+        a_hi += ceil(Q * hi * (s + 1)**r / (22 * r))
+        b_hi += ceil(Q * hi * (s + 1)**(2 * r) / (22 * r))
+
+A_lo, A_hi, B_hi = F(a_lo, Q), F(a_hi, Q), F(b_hi, Q)
+derivative_lo = F(4, 3) * A_lo * factorial(22) / 2000**21
+derivative_hi = 11 * A_hi * factorial(22) * 4**21 * factorial(20) / 2000**21
+assert F(3, 10**65) < derivative_lo <= derivative_hi < F(3896, 10**36)
+count_factor = 22 * (F(16, 5) * (F(161, 21) + F(1, 21**2)) + F(11, 105))
+assert count_factor == F(1195546, 2205)
+tail = count_factor * derivative_hi
+assert tail < F(2113, 10**33)
+correction = 16 * h * B_hi + 8 * h * A_hi
+assert correction < F(2122, 10**82)
+error = correction + tail
+endpoints = (floor(-prime_hi - Q * error), ceil(-prime_lo + Q * error))
+assert endpoints == (-9070745513978753948782663367803,
+                     -9070703273478554604049064264525)
+print(prime_lo, prime_hi)
+print(*endpoints)
+```
+
 ### Does averaging the corner reading before the spectral measurement change the required zero height? {#jump-native-shutter-prime-bandwidth}
 
 [Does averaging the corner reading before the spectral measurement change the required zero height?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-shutter-prime-bandwidth)
