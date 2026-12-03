@@ -3,6 +3,7 @@
 <a id="素数幂的局部跳跃与非线性钟的曲率"></a>
 
 <a id="从积分读数局部恢复素数幂跳跃"></a>
+
 ## 从积分读数恢复跳跃
 
 局部二阶差分测量积分读数跨过一个孤立素数幂时的变化。
@@ -82,7 +83,7 @@ $$
 
 窗口在整数轴上的长度为 $2x\sinh b\asymp x/H$。在 $x\le H^{3/2}$ 时，窗内整数个数直接给出 $P_\Lambda\ll(\log x)/\sqrt{x}+\sqrt{x}\log x/H$。第一项在所设低端以后为 $O_a(L^{-1/2})$，第二项至多为 $O(H^{-1/4}\log H)$。在 $x\ge H^{3/2}$ 时，窗长的对数与 $\log x$ 同阶，由 Brun–Titchmarsh 不等式，窗内素数个数为 $O(x/(H\log x))$。于是 $P_p\ll\sqrt{x}/H$。对 $k\ge2$，窗内 $k$ 次幂的底数至多有 $O(1+bx^{1/k}/k)$ 个，分别乘以 $O(\log x/(k\sqrt{x}))$ 再求和，得 $P_\Lambda-P_p\ll(\log x)\log\log x/\sqrt{x}+(\log x)/H$。这些量在给定上沿以内都满足目标界。[短区间筛上界](https://doi.org/10.1112/S0025579300004708)
 
-低端的常数可以从一个素数读出。取 $X\sim aL(\log L)^2$。在 $X\le x\le2X$ 上，每个窗口至多含一个整数，$B$ 与谱尾都是 $o(L^{-1/2})$。窗权最大值为 $w(0)=1/6$，素数定理保证可取 $p\in[X,2X]$ 使 $p/X\to1$。令 $x=p$，该素数恰处于窗顶。因此两种读数的绝对值在该区间的上确界分别乘以 $\sqrt L$ 后，都趋于 $1/(6\sqrt a)$。在高端，$B\asymp\sqrt{x}/H$ 到 $x\asymp H^2/L$ 才达到目标尺度。要从这个频带走到指定中心 $3L$，就须估计原子和与连续主项的抵消。[连续频带与低端的精确标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356067886)
+低端的常数可以从一个素数读出。取 $X\sim aL(\log L)^2$。在 $X\le x\le2X$ 上，每个窗口至多含一个整数，$B$ 与谱尾都是 $o(L^{-1/2})$。窗权最大值为 $w(0)=1/6$，素数定理保证可取 $p\in[X,2X]$ 使 $p/X\to1$。令 $x=p$，该素数恰处于窗顶。因此两种读数的绝对值在该区间的上确界分别乘以 $\sqrt L$ 后，都趋于 $1/(6\sqrt a)$。这一单素数响应还给出超标中心的测度。令 $S=L(\log L)^2$，对两种读数分别在 $2\le x\le\delta_\lambda H^2/L$ 内标出绝对值超过 $\lambda/\sqrt L$ 的中心，其中 $\lambda>0$ 固定，$\delta_\lambda>0$ 充分小。在 $t=p/S$ 的任一正紧区间内反解窗权，每个素数贡献的对数宽度为 $2b(\sqrt{\max(0,1-(6\lambda\sqrt t)^{1/3})}+o(1))$；在原坐标中还须乘 $p(1+O(b))$。按素数定理求和，超标中心的对数测度除以 $bL\log L$ 趋于 $512/(27027\lambda^2)$。在原坐标中，普通长度除以 $bSL\log L$ 则趋于 $262144/(1368978975\lambda^4)$。这个常数来自对同一窗宽再乘 $t$ 的积分，$x\le\epsilon S$ 的归一贡献至多为 $O(\epsilon^2)$。在素数峰值恰好触及阈值的边界，令 $X$ 为 $\sqrt L\log X/(6\sqrt X)=\lambda$ 的大根，写 $D=\log X$、$a=1/6-1/(3D)$。在 $|x/X-1|\le h$ 内，两种读数各自的超标测度 $\int x^r\,d\log x$ 具有首项 $4bX^{r+1}\sqrt a\,h^{3/2}/(3D)$，其中 $r=0,1$ 分别给对数长度和普通长度。当 $h\to0$、$D/X^{1/4}=o(h)$ 时，平方根窗宽的展开还能分辨相对次项 $\frac35[(1-a)/4-1/(12aD^2)+1/D-r]h$。在高端，$B\asymp\sqrt{x}/H$ 到 $x\asymp H^2/L$ 才达到目标尺度。在 $\delta_\lambda H^2/L\le e^c\le e^{3L+1}$ 上，实际零点读数的平方积分为 $O(bL^2)$。将零点对之和与原点附近的正核比较，显式公式中互不相交的素数幂窗给出这个界，故两种读数的超标对数测度均为 $O_\lambda(bL^3)$。要从这个频带走到指定中心 $3L$，就须估计原子和与连续主项的抵消。[连续频带与低端的精确标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356067886) · [两种测度的积分与误差估计](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7360885025) · [普通长度与高端平方积分](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7362609898) · [边界带的窗宽与误差](https://github.com/the-omega-institute/trureturing-books/issues/6176#issuecomment-7364267787)
 
 **去常数的累计能量。** `ARGUED` 回到 $c=3L$。令 $D(v)$ 为区间 $(-b,v]$ 上素数原子 $\log(p)/\sqrt p$ 的累计值减去密度 $\sqrt x\,e^{v/2}$ 的累计值，其中素数原子的位置为 $v=\log(p/x)$。令 $P$ 减去 $[-b,b]$ 上的平均，记 $\|f\|_T^2=T\int_{-b}^b|f(v)|^2\,dv$。定义
 
@@ -217,6 +218,7 @@ $$
 有限谱还有一个可直接检验的边界。只取 $|\gamma|\le256$ 的 111 对零点，保留同一中心相关背景。此时每窗有限余弦和的极值都须计算，包括名义上没有素数幂的第一窗。把三窗得分的实际范围按次序记为 $[l_j,h_j]$，$j=1,2,3$，置 $v=l_2-h_1$、$w=h_3-l_2$。最小直接路线差与最大折线差（均除以 $g_0$）分别是 $\min(v,2v)$、$\max(w,2w)$。背景在正半轴可展开为 $e^{u/2}-\sum_{k\ge1}e^{-(2k+1/2)u}$，与三次样条逐项积分后加上有限余弦和，得分关于窗心的二阶导数绝对值小于 $4400$。故间距 $h$ 的网格在线性插值后最多漏计 $4400h^2/8$。每窗用 4096 段得实际无噪辨路漂移比的上确界介于 $0.64986$ 和 $0.64987$。归一化的两端点差在 $s=0.64986$ 时大于 $0.000020647$，在 $s=0.64987$ 时小于 $-0.000007036$。取 $s=5/8$，用 1024 段包住该差，得 $[0.074064129510,0.074092718100]$。除以四，所得每读数锐误差半径介于 $0.0185160g_0$ 和 $0.0185232g_0$。[有限零点和、背景尾项及连续窗心的区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318909121)
 
 回到原先的漂移比 $s=1/4$，此处余量为 $m=(23/32)g_0w_5$。若只保留 $|\gamma|\le256$ 并沿用全谱权重，计数界给出每次截断误差小于 $0.019g$。因此仪器另有至多 $g_0/5$ 的逐次误差时，总误差仍小于 $0.238g_0<m/2$。 [计数界、截断误差与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302831890)
+
 ## 三个无标号的素数幂跳跃能否给标架转角定标？ {#prime-local-three-label-calibration}
 
 `MODEL` 取书中冻结的临界线定理，以重数计入所有成对的零点纵坐标，使用前面中心泊松制备的实特征函数 $F_\eta$。设仪器在一个正延迟区间内沿控制坐标 $u$ 报出 $Y(u)=aF_\eta(b+vu)+B(u)$。这里 $a,v>0$ 为常数，延迟原点 $b$ 未知，背景 $B$ 有连续的一阶导数。由显式公式，当 $b+vu_i=\log n_i$ 且 $n_i$ 为素数幂时，导数的跳跃高度为 $H_i=av(\eta/Z)\Lambda(n_i)/\sqrt{n_i}$。求导时的因子 $v$ 来自控制坐标。[冻结的临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [显式公式与局部斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -492,6 +494,7 @@ $$
 \le\frac{8A\,T(H)}{\delta}\le\frac{8A\,U(H)}{H\delta}.
 $$
 第一步用到 $|\Delta_\delta^2 C|\le4$，第二步用到 $\gamma^2>H^2$。$H=10^{11}$ 时尾界小于 $0.002969$，四窗的曲率偏差至多 $12A\delta<0.003792$。两界加上 $0.04$ 仍小于 $\sqrt2/30$，恰为原目录与掺入一成 $1/6$ 钟时残差之差的一半。以该中点为阈值，即得两类的 $95\%$ 检验。尚余约 $0.0003804$ 的残差误差空间。若各余弦的绝对误差至多 $e$ 且权重准确，只需为它们另计 $4Ae\,\max_{|\gamma|\le H}[T_H(\kappa)(\kappa^2+\gamma^2)/(1+\gamma^2)]/\delta$。这个预算以同一记录可复读、余弦校准和上述完整目录或全谱抽样器为条件。冻结声明给出零点实部，目录与读数属于独立输入。
+
 ## 由两个已标记的跳跃测量钟的曲率 {#prime-local-two-label-clock-curvature}
 
 `MODEL` 现在允许延迟为单调光滑函数 $s(u)>0$，在观测窗内 $s'(u)>0$。幅度 $a>0$ 恒定，背景仍有连续的一阶导数。对已经独立确定标号为 $n_i=p_i^{k_i}$ 的两个跳跃，令 $D_i=H_i\sqrt{n_i}/\log p_i$。对 $aF_\eta(s(u))$ 求导可得 $D_i=(a\eta/Z)s'(u_i)$。因此
@@ -627,13 +630,111 @@ assert response(Q(0)) == 1 and response(Q(1)) == 0
 
 ## 从素数幂读数恢复路径时，反演在哪个权重下稳定？ {#prime-local-mangoldt-probe-stability}
 
-[校准权重与反演稳定性](ch03-s04-s09-s01-prime-jump-calibration.md#jump-calibrated-mangoldt-probe-stability)
+`ARGUED` 前述消去探针的论证给出精确读数的唯一性。有噪声时还需要知道除以探针乘子会把误差放大多少。对 $\beta>1$ 保留原始权重 $\mu_\beta$，其傅里叶乘子是 $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$。全频段上最小的乘子模为
+
+$$
+m_\beta=\inf_{\xi\in\mathbb R}|P_\beta(\xi)|
+=\max\left(0,\frac{2\log 2}{2^\beta-2^{-\beta}}+\frac{\zeta'(\beta)}{\zeta(\beta)}\right).
+$$
+
+若 $m_\beta>0$，则从观测误差反推路径误差的 $L^2$ 算子范数恰为 $1/m_\beta$。若 $m_\beta=0$，可把单位范数的误差集中在乘子任意小的频带；连续性给出有正长度的此类频带。
+
+`ARGUED` 由绝对收敛的欧拉积，令 $q=p^{-\beta}$、$z=e^{i\xi\log p}$，每个素数对乘子的贡献为 $(\log p)qz/(1-qz)$。当 $z$ 绕单位圆变化时，这个贡献恰走过以 $c_p=(\log p)q^2/(1-q^2)$ 为实中心、半径 $r_p=(\log p)q/(1-q^2)$ 的圆。任意有限组素数对数在有理数上独立，故共同频率生成稠密的相位组合。尾项绝对一致收敛，因此乘子值域的闭包等于全部圆的向量和。记 $C=\sum c_p$、$R=\sum r_p$。各半径中 $r_2$ 最大，因为 $y/\sinh(\beta y)$ 在 $y>0$ 上递减。有限多个给定长度的向量和填满半径从最大剩余长度到总长度的圆环：旋转一条向量给出两边长的三角不等式区间，逐条加入即可。取尾长趋于零的极限，得到以 $C$ 为中心、内外半径为 $\max(0,2r_2-R),R$ 的闭圆环。由于 $0<C<R$ 且 $C+R=P_\beta(0)$，原点到圆环的距离就是上式。
+
+`ARGUED` 阈值 $\beta_*$ 是下式的唯一解，且恰在 $\beta>\beta_*$ 时反演有界。
+
+$$
+\sum_{p\ge3}\frac{(2^\beta+1)\log p}{p^\beta-1}=\log 2.
+$$
+
+这是把 $2r_2=P_\beta(0)$ 中的素数 $2$ 项移到左边得到的方程。对每个 $p\ge3$，比值 $(2^\beta+1)/(p^\beta-1)$ 严格递减。其加权和在 $\beta\downarrow1$ 时由 $\zeta$ 的简单极点而发散，在 $\beta\to\infty$ 时由支配收敛趋于零。此阈值也是 Arias de Reyna 与 van de Lune 求出的 $\zeta'$ 零点实部上确界。[原论文](https://arxiv.org/abs/1107.5134)
+
+`CERT` 在 $2.8130140202528$ 与 $2.8130140202530$ 两端对 $2r_2+\zeta'(\beta)/\zeta(\beta)$ 作区间计算，所得符号依次为负、正。故在 $\beta=3$ 时全频反演已稳定，在 $\beta=2$ 时仍可精确辨识路径，却没有统一的全频误差界。
+
+`ARGUED` 两个分别位于阈值以下的观测权重可以共同稳定反演。对同一个路径误差 $f\in L^2$，用 $a=5/2$、$b=14/5$ 观测 $\mu_a*f,\mu_b*f$。两者单独的全频下界都是零，但对于任意实频率 $\xi$ 有
+
+$$
+|2P_b(\xi)-P_a(\xi)|>0.02629 .
+$$
+
+这个界来自单个可控的素数幂项。置 $w(n)=2n^{-b}-n^{-a}$，它在 $n<2^{10/3}$ 时为正，在该阈值以外为负。令 $M_s=-\zeta'(s)/\zeta(s)$。正系数只需加到整数 $10$，故无穷和的绝对质量精确为
+
+$$
+S=\sum_{n\ge2}\Lambda(n)|w(n)|
+=2\sum_{n=2}^{10}\Lambda(n)w(n)-(2M_b-M_a).
+$$
+
+提出 $n=2$ 的系数，其余项任意取相位，由反三角不等式得模至少为 $2(\log2)w(2)-S$。这一计算允许所有与某个共同频率相容的素数相位。
+
+`CERT` 区间计算把这个下界夹在 $0.02629742$ 与 $0.02629744$ 之间。由 Cauchy–Schwarz 不等式及 Plancherel 等式，得到
+
+$$
+\|f\|_2 \le \frac{\sqrt5}{0.02629}
+\left(\|\mu_a*f\|_2^2+\|\mu_b*f\|_2^2\right)^{1/2}.
+$$
+
+因此这两组采用原始权重、分别标定的读数，合在一起可控制同一条路径的误差。系数来自一个显式线性组合，最优联合常数还可更小。
+
+`ARGUED` 如果仪器只能在别的权重范围内调节，还能否选出稳定的观测组合？对任意 $1<a<b$，在 $I=[a,b]$ 内总能选出有限多个权重，使联合读数有严格正的全频下界。整个区间都低于 $\beta_*$ 时也成立。这个存在性结论不预先指定所需权重的个数。
+
+为每个素数选相位 $z_p$，$|z_p|=1$，并以完全积性延拓成 $z_n$。置 $F_z(s)=\sum_{n\ge2}\Lambda(n)z_n n^{-s}$。在 $\Re s>1$ 中，此级数在每个紧集上一致绝对收敛，故全纯。所有相位选择组成紧空间，其上 $z\mapsto\max_{\beta\in I}|F_z(\beta)|$ 连续，这是因为截断后的有限和连续且余项对相位一致。该函数不可能取零，否则解析唯一性将给出 $F_z\equiv0$，然而沿实轴 $\sigma\to\infty$ 时有 $2^\sigma F_z(\sigma)\to(\log 2)z_2\ne0$。所以这个最大值在所有相位选择上的最小值 $A_I$ 严格为正。
+
+取 $B_I=\sum_{n\ge2}\Lambda(n)(\log n)n^{-a}<\infty$。在 $I$ 内取有限网格，使任一权重到最近网格点的距离小于 $A_I/(2B_I)$。导数的模至多为 $B_I$，故对于每种相位选择，至少一个网格点处的乘子模大于或等于 $A_I/2$。取实际的相位 $z_p=e^{i\xi\log p}$，即得对全部频率统一有效的有限观测。上一段的两个有理权重额外给出了可复算的数值下界。
 
 ## 整条延迟曲线、短区间与有限采样 {#prime-local-what-delay-data-identify}
 
-- <a id="prime-local-all-delay-clock-law"></a> [若不事先列出可能的钟率，一条完整的延迟曲线能读出什么？](ch03-s04-s09-clock-duration-splits.md#duration-observation-all-delay-clock-law)
-- <a id="prime-local-finite-window-stopped-fraction"></a> [只观察到主钟时刻 $T$，怎样估计真正停止的钟占多少？](ch03-s04-s09-clock-duration-splits.md#duration-observation-finite-window-stopped-fraction)
-- <a id="prime-local-clock-law-local-logarithm"></a> [在第一个素数幂跳跃之前，精确的短延迟曲线已经包含多少钟率信息？](ch03-s04-s09-clock-duration-splits.md#duration-observation-clock-law-local-logarithm)
+<a id="prime-local-all-delay-clock-law"></a>
+
+**若不事先列出可能的钟率，一条完整的延迟曲线能读出什么？** `MODEL` 每次制备独立抽取一个在 $[0,1]$ 上的钟率 $X$，在该次实验中保持恒定，并与抽取的零点独立。以[中心泊松谱](ch03-s04-s09-s01-prime-jump-calibration.md#jump-observer-clock-mixture)为标尺，记 $Y(t)=\sum_{\gamma>0}2\cos(\gamma t)/(1+\gamma^2)$，正纵标按重数计。冻结的临界线输入给出这项谱读数的零点解释。实验给出各个延迟的精确均值 $G(t)=\mathbb E Y(Xt)$。例如半数停钟、半数按 $1/4$ 走时，直接得到 $G(t)=[Y(0)+Y(t/4)]/2$。
+
+`ARGUED` 对 $0<a<1$ 定义 $I_a(H)=\int_0^\infty [Y(0)-H(t)]t^{-1-a}\,dt$。核 $K_a=\int_0^\infty(1-\cos u)u^{-1-a}\,du$ 为正且有限，因分子在零点附近至多为 $u^2/2$，在远处至多为二。对每个非负被积项换元，再用 Tonelli 定理求和与取期望，可得
+$$
+I_a(Y)=K_a\sum_{\gamma>0}\frac{2\gamma^a}{1+\gamma^2},\qquad
+\frac{I_a(G)}{I_a(Y)}=\mathbb E X^a .
+$$
+经典零点计数界 $N(T)=O(T\log T)$ 保证第一式收敛：在 $2^k\le\gamma<2^{k+1}$ 内，该和为 $O((1+k)2^{-k(1-a)})$。停钟样本对分子贡献为零。上例取 $a=1/2$ 时，积分比值为 $1/4$。[由特征函数求分数阶绝对矩](https://arxiv.org/abs/1809.07460)
+
+令 $M(z)=\int_{(0,1]}x^z\,d\mu(x)$，其中 $\mu$ 是钟率的概率分布。它在 $\operatorname{Re}z>0$ 上全纯，因为每个闭的正实部下界 $b>0$ 上，$x^b|\log x|^k$ 对任意固定 $k$ 均有界。两个给出同一条完整延迟曲线的分布，其 $M$ 在 $0<a<1$ 上相等，故在整个半平面相等。特别地，所有正整数阶矩吻合，同为概率测度又给出相同零阶矩。以多项式一致逼近 $[0,1]$ 上的连续函数，即得两分布相同。停钟占比也可直接写为 $1-\lim_{a\downarrow0}M(a)$。这一唯一性结论采用全部延迟的精确均值。
+
+<a id="prime-local-finite-window-stopped-fraction"></a>
+
+**只观察到主钟时刻 $T$，怎样估计真正停止的钟占多少？** `MODEL` 沿用[完整延迟曲线](#prime-local-all-delay-clock-law)的独立抽样。以 $p_0=\Pr(X=0)$ 记停钟占比。将正谱权重 $2/(1+\gamma^2)$ 除以 $Y(0)$ 归一化，把 $\gamma$ 看成从该谱抽出的随机纵标，$F(t)=G(t)/Y(0)=\mathbb E\cos(\gamma Xt)$。用三角时间窗平均，并令 $\operatorname{sinc}(u)=\sin(u)/u$ 在零点取一。对余弦积分得到
+$$
+A_T=\frac2T\int_0^T(1-t/T)F(t)\,dt
+=\mathbb E\operatorname{sinc}^2(\gamma XT/2).
+$$
+`ARGUED` 停钟的每条记录贡献一，运行钟的贡献非负且在 $T\to\infty$ 时趋于零。有界收敛给出 $A_T\ge p_0$ 及 $A_T\to p_0$。若每只运行钟的速率都有共同下界 $\eta>0$，记最小正纵标为 $\gamma_1$，则有可用的有限窗界
+$$
+0\le A_T-p_0\le(1-p_0)\min\left(1,\frac{4}{\gamma_1^2\eta^2T^2}\right).
+$$
+若全窗口的归一均值误差至多为 $\epsilon$，因三角权重非负且积分为一，所算 $A_T$ 的读出误差至多也是 $\epsilon$。
+
+若允许任意缓慢的钟，同一有限窗口内会出现实质性的歧义。比较全部停钟与全部按小速率 $x>0$ 运行的两种制备，它们的停钟占比分别为一和零。对任意谱截止 $H>0$，两条归一均值曲线的最大距离满足
+$$
+\sup_{0\le t\le T}|1-\mathbb E\cos(\gamma xt)|
+\le \tfrac12 (xTH)^2+2\Pr(\gamma>H).
+$$
+先取 $H$ 控制谱尾，再减小 $x$，便能使整个观测区间的差小于任何给定正误差。于是对固定 $T$ 和任意正误差容限，存在一条带误差的曲线与上述两类制备都相容，停钟占比的最坏绝对估计误差至少为 $1/2$。
+
+<a id="prime-local-clock-law-local-logarithm"></a>
+
+**在第一个素数幂跳跃之前，精确的短延迟曲线已经包含多少钟率信息？** `MODEL` 仍取[独立抽取的钟率](#prime-local-all-delay-clock-law) $X\in[0,1]$。在 $0<s<\log2$，[配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出
+$$
+Y''(s)-Y(s)=-2\cosh(s/2)+\frac{e^{-s/2}}{1-e^{-2s}}.
+$$
+右边在零点的奇项为 $1/(2s)$，减去它便在零点解析。对 $\sinh(s)\log s$ 作同样的二阶运算，得到 $2\cosh(s)/s-\sinh(s)/s^2=1/s+O(s)$，余项也解析。减去一半这个对数解后，所得线性常微分方程右端在零点解析，解是解析特解与齐次解的和。因此在零点右邻域
+$$
+Y(s)=H(s)+\tfrac12\sinh(s)\log s,\qquad H(0)=Y(0),
+$$
+其中 $H$ 在零点解析。
+
+`ARGUED` 将 $s=Xt$ 代入再取期望，得到 $G(t)=A(t)+\tfrac12\log t\,\mathbb E\sinh(Xt)$。函数 $A$ 在零点解析，因为 $H(Xt)$ 的幂级数在小圆盘上一致收敛，$\sinh(Xt)\log X$ 的级数可由有界的 $X|\log X|$ 控制。对 $X=0$ 取连续极限。于是 $t^{2k+1}\log t$ 的系数恰为
+$$
+\frac{\mathbb E X^{2k+1}}{2(2k+1)!},\qquad k=0,1,2,\ldots .
+$$
+例如 $t\log t$ 的系数是平均钟率的一半。两个解析函数在零点的展开中，若一个非零解析系数函数从第 $n$ 阶开始，乘以 $\log t$ 后第 $n$ 阶导数无界。因此解析部分和对数部分的分解唯一。在整个 $0<t<\log2$ 内，$H(s)=Y(s)-\sinh(s)\log(s)/2$ 由同一常微分方程实解析延拓；在任意内部紧区间，$0\le X\le1$ 使均值也实解析。该区间内任一非空开子区间上的精确读数均确定零点邻域的对数系数。
+
+这些奇数阶矩足以决定钟率分布。把测度 $x\,d\mu(x)$ 经 $x\mapsto x^2$ 推到 $[0,1]$，所得测度的第 $k$ 阶矩就是 $\mathbb E X^{2k+1}$。紧区间上的多项式逼近给出该测度的唯一性。由它可恢复任意远离零的区间上的 $\mu$，再由概率归一化确定零点的质量。这个推论使用一整个开区间上无限精度的均值。[有限窗与读数误差](#prime-local-finite-window-stopped-fraction)
 
 <a id="prime-local-clock-finite-exact-alias"></a>
 
@@ -649,8 +750,25 @@ $$
 
 ## 带零点标签的钟率读数 {#prime-local-clock-rate-spectral-tags}
 
-- <a id="prime-local-correlated-clock-spectral-label"></a> [若观察者的钟率随所抽零点改变，所有延迟的读数还能唯一确定钟率吗？](ch03-s04-s09-clock-duration-splits.md#duration-tagged-correlated-clock-spectral-label)
-- <a id="prime-local-two-ordinate-clock-values"></a> [前两个正零点给出的带标签差值有多大？](ch03-s04-s09-clock-duration-splits.md#duration-tagged-two-ordinate-clock-values)
+<a id="prime-local-correlated-clock-spectral-label"></a>
+
+**若观察者的钟率随所抽零点改变，所有延迟的读数还能唯一确定钟率吗？** `MODEL` 沿用[归一化正谱](#prime-local-all-delay-clock-law)，但允许同一记录的钟率 $X$ 与纵标 $\gamma$ 相关。取两个不同的正纵标 $g<h$，令 $r=g/h$。从这两处的谱概率中各取一份相同的质量 $\lambda>0$，剩余概率质量全部配上停钟 $X=0$。
+
+| 被选择的纵标 | 第一种制备的钟率 | 第二种制备的钟率 |
+|---|---:|---:|
+| $g$ | $1$ | $r$ |
+| $h$ | $r^2$ | $r$ |
+
+`ARGUED` 第一种制备的两项频率 $\gamma X$ 依次为 $g,gr$，第二种依次为 $gr,g$。由此两条完整的 $\mathbb E\cos(\gamma Xt)$ 曲线逐点相等，两次使用的零点频率分布也相同。它们都有停钟占比 $1-2\lambda$，而第一种的平均钟率高出 $\lambda(1-r)^2>0$。若在抽取时保留纵标标签，改读 $\mathbb E[\mathbf1_{\{\gamma=g\}}\cos(\gamma Xt)]$，两种制备相差 $\lambda[\cos(gt)-\cos(grt)]$。取 $t=\pi/g$，因 $0<r<1$，差值严格为负。一次设定的带标签均值已能在这两个模型之间作出区分。该构造保持每处的谱概率，并改变钟率与纵标在同一记录中的配对。
+
+<a id="prime-local-two-ordinate-clock-values"></a>
+
+**前两个正零点给出的带标签差值有多大？** `CERT` 取[两种相关制备](#prime-local-correlated-clock-spectral-label)中的 $g=14.134725142$、$h=21.022039639$，各表值按 $3\cdot10^{-9}$ 的半宽包围。由 $Y(0)<0.047$，两处的单个正纵标概率均至少为 $2/[(1+h^2)\,0.047]>0.05$，因此可从每处选择全体记录的 $5\%$，其余 $90\%$ 全用停钟。将两个纵标区间代入公式，得到
+$$
+0.00536685<0.05(1-g/h)^2<0.00536687,\qquad
+0.02422732<0.05[1+\cos(\pi g/h)]<0.02422734.
+$$
+第一项是两组的平均钟率差。第二项是在校准延迟 $t=\pi/g\simeq0.22226061$ 时，读数 $\mathbf1_{\{\gamma=g\}}\cos(\gamma Xt)$ 的全体平均值之差的绝对值。若只对标签为 $g$ 的记录作条件平均，需要再除以该标签的总概率。[Odlyzko 正零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
 ## 三个有误差的函数值怎样恢复一个跳跃高度？ {#prime-local-noisy-function-values}
 
@@ -832,9 +950,42 @@ $$
 
 ## 钟率矩的测量与暗端口检出 {#prime-local-clock-moments-and-detection}
 
-- <a id="prime-local-mean-clock-three-samples"></a> [只用三个有误差的延迟读数，平均钟率可以测到多准？](ch03-s04-s09-clock-duration-splits.md#duration-observation-mean-clock-three-samples)
-- <a id="prime-local-clock-shared-orthogonal-signs"></a> [观察者是在一条路径上重复读数，还是每次重新选择路径？](ch03-s04-s09-clock-duration-splits.md#duration-observation-clock-shared-orthogonal-signs)
-- <a id="prime-local-six-delay-third-clock-moment"></a> [只读六个延迟，能把钟率三阶矩与平均钟率分开吗？](ch03-s04-s09-clock-duration-splits.md#duration-observation-six-delay-third-clock-moment)
+<a id="prime-local-mean-clock-three-samples"></a>
+
+**只用三个有误差的延迟读数，平均钟率可以测到多准？** `MODEL` 沿用[对数项给出平均钟率](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)的标尺，以未经归一化的 $G(0),G(t),G(2t)$ 为输入，取 $0<t\le1/4$。只需这三个延迟，便可以使用估计量
+$$
+D_t=\frac{G(2t)-2G(t)+G(0)}{t\log2}.
+$$
+`ARGUED` 在 $0<s\le1/2$，显式公式给出 $Y''(s)=1/(2s)+E(s)$，其中 $|E(s)|\le3$。具体地，$|Y(s)|<0.047$，$2\cosh(s/2)\le2\cosh(1/4)$。余下两项之差满足
+$$
+\left|\frac{e^{s/2}}{2\sinh s}-\frac1{2s}\right|
+\le\frac{e^{1/4}}4+\frac{s\cosh(1/2)}{12},
+$$
+可由 $e^{s/2}-1\le se^{1/4}/2$ 和 $\sinh s-s\le s^3\cosh(1/2)/6$ 得到。对速率 $x>0$ 的曲线 $Y(xs)$，曲率的奇项是 $x/(2s)$，余项绝对值至多为 $3x^2$。函数 $(x/2)s\log s$ 连续延拓至零，其三点差恰为 $xt\log2$。减去此项后，余下函数的三点差是其曲率对底宽 $2t$、面积 $t^2$ 的三角权积分。速率为零时三点差为零。因此
+$$
+|D_t-\mathbb E X|\le \frac{3t\,\mathbb E X^2}{\log2}.
+$$
+若三个读数的绝对误差均至多为 $\epsilon$，总误差至多为 $(3t+4\epsilon/t)/\log2$。取 $\epsilon=10^{-6}$ 和 $t=2\sqrt{\epsilon/3}$，该界小于 $0.0100$。最慢的运行钟可以任意接近零。
+
+<a id="prime-local-clock-shared-orthogonal-signs"></a>
+
+**观察者是在一条路径上重复读数，还是每次重新选择路径？** `MODEL` 在[平直时空折返协议](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)中，固定实验室总时长 $T$ 和中途时刻 $T/2$。每次选定路径参数 $\nu$ 后，将该路径的中途位移大小设为 $d=\nu cT/(1+\nu^2)$，使每半程作匀速直线运动，以 $X=\tau/T=(1-\nu^2)/(1+\nu^2)$ 记该路线的固有时比例。再校准[两次理想投影测量](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-retained-clock-angle)的读出轴，使轴夹角的余弦满足 $n\cdot m=X$，保留两个符号的乘积 $U=st$。同一路径可以供多份独立制备的量子比特共用，测量之间取恒等演化。这一装置规定了钟与读出轴之间的关系。
+
+`ARGUED` 每份制备上 $\mathbb E[U\mid X]=X$。同一条记录中若两份制备共享路径，并且在给定路径后独立，则 $\mathbb E[U_1U_2]=\mathbb E X^2$；若各自独立重抽路径，则该期望为 $(\mathbb EX)^2$。差值恰为路径钟率的方差。在等权选择 $\nu=1/2$ 与 $\nu=1/3$ 的例子中，两种钟率为 $3/5,4/5$。两种协议的单份乘积均值均为 $7/10$，双份乘积均值分别为 $1/2$ 和 $49/100$。只记录 $U_1,U_2$ 是否相等也可以检验，两种相等概率相差 $1/200$。
+
+对 $k$ 份共享路径的条件独立制备，同理得到 $\mathbb E\prod_{i=1}^kU_i=\mathbb E X^k$。若另用同一钟率分布独立抽取零点，则奇数 $k$ 的结果可以与[素数跳跃前的对数项](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)交叉核对。上例的三份乘积均值为 $91/250$，故零点曲线中 $t^3\log t$ 的系数应为 $91/3000$。
+
+<a id="prime-local-six-delay-third-clock-moment"></a>
+
+**只读六个延迟，能把钟率三阶矩与平均钟率分开吗？** `MODEL` 取 $t,2t,4t,8t,16t,32t$ 六个延迟，均在首个素数幂跳跃之前。定义倍增算子 $(Ef)(t)=f(2t)$，以 $P(E)=(E-1)(E-2)^2(E-4)(E-8)$ 对[短延迟曲线](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)作线性组合。因为 $E(t^k)=2^kt^k$，次数不超过三的多项式都被消去。对 $t\log t$，第一次施加 $E-2$ 留下 $2t\log2$，第二次又将其消去。
+
+`ARGUED` 对 $t^3\log t$ 先施加 $E-8$，留下 $8t^3\log2$。其余因子在 $t^3$ 上再乘以 $(8-1)(8-2)^2(8-4)=1008$。原曲线这一项的系数为 $\mathbb E X^3/12$，故
+$$
+\frac{P(E)G(t)}{672(\log2)t^3}=\mathbb E X^3+O(t),\qquad t\downarrow0.
+$$
+解析部分从四阶起的余量是 $O(t^4)$，下一项对数余量为 $O(t^5(1+|\log t|))$。这些界可对所有 $[0,1]$ 上的钟率分布统一选取：在固定小圆盘内 $H(Xt)$ 的级数一致有界，$X^k|\log X|\le1/(ke)$ 对 $k\ge1$ 成立，这里的 $e$ 为自然对数的底。
+
+将 $P$ 展开，其系数绝对值之和为 $(1+1)(1+2)^2(1+4)(1+8)=810$。若每个原始均值的误差至多为 $\epsilon$，三阶矩估计的额外误差至多为 $810\epsilon/[672(\log2)t^3]$。在足够小的误差下取 $t=\epsilon^{1/4}$，可得总误差 $O(\epsilon^{1/4})$。这个幂次是这项六点估计的保证。
 
 <a id="prime-local-clock-stopped-dark-port"></a>
 
@@ -847,154 +998,3 @@ $$
 [短延迟展开](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)给出 $p(s)=s\log(1/s)/[4Y(0)]+O(s)$。当 $s\downarrow0$、$\alpha$ 固定时，$N_{\min}\sim4Y(0)\log(1/(2\alpha))/[s\log(1/s)]$。若装置只用固定有限目录、按目录内的重新归一化权重抽取零点，逐项展开余弦则得 $p_H(s)=s^2\mathbb E_H[\gamma^2]/4+O_H(s^4)$，所需份数按 $s^{-2}$ 增长。这两种预算对应实际使用的谱带宽。此处判别的是两个指定的制备。
 
 返回[素数幂校准实验](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)。
-
-## 快门与菲涅耳素数读数的有限频谱分辨率 {#prime-local-shutter-retention-gain}
-
-<a id="prime-window-shutter-critical-retention"></a>
-
-**要保留给定比例的信号，需要多高的零点？** `ARGUED` 沿用上文覆盖整段行程的均匀定宽快门。对 $p=2,3$，分别以自己的全谱首项 $b_pm$ 归一化。先测谱时取 $z=4gHt$，在 $z$ 有界的区间内，得到
-$$
- \frac{I}{b_pm}=Q(z)+O_{p,\eta,g}(t\log(2/t)),\qquad
- Q(z)=2\int_0^1 uJ(zu)\,du
-     =J(z)-\frac{2}{\pi z}\left(1-\frac{\sin z}{z}\right),\qquad Q(0)=0 .
-$$
-在行程的两腿上各均匀采时，首项的延迟除以 $4gt$ 分别为 $u=f_0(v)$ 和 $u=1-f_0(v)$。匀角速时两者本来都是均匀分布。对每腿重置的对数钟，$f_0(v)=\sqrt v$，两腿的密度分别为 $2u$ 和 $2(1-u)$，等时混合后又是均匀分布。因此按信号幅度加权后，两种钟律都给出积分中的密度 $2u$。分部积分给出闭式。误差来自上文按素数加权的求和估计及一致的 $O(t^2)$ 段内轮廓误差。先平均延迟时，已有截断核直接给 $II/(b_pm)=J(Hm)+O_{p,\eta}(m\log(2/m))$。
-
-由于 $Q'(z)=4(1-\sin z/z)/(\pi z^2)>0$ 对所有 $z>0$ 成立，$Q$ 从零严格增加至一。目标比例 $0<q<1$ 所需的临界高度首项分别为 $Q^{-1}(q)/(4gt)$ 和 $J^{-1}(q)/m$，其中 $m\sim(8Kg/W)t^3$。例如对 $q=1/2,0.9,0.95$，将闭式用 $160$ 位球算术在 $[0.1,128]$ 上二分，$Q^{-1}(q)$ 依次落在 $(2.63196225,2.63196226)$、$(12.65679038,12.65679039)$、$(25.42645279,25.42645280)$。相应的 $J^{-1}(q)$ 约为 $1.69957,5.33148,13.02469$。按此渐近标定时，有限 $t$ 的余项、目录和测量误差均须计入比例误差。[原截断核及其数值反演](ch03-s04-s04-prime-frequency-clock-filters.md#filter-shutter-prime-bandwidth)
-
-在临界参数 $z_0=2\pi$ 附近，两种读数对高度误差的敏感度也不同。由 $Q'(2\pi)=1/\pi^3$ 和 $J'(z)=2(1-\cos z)/(\pi z^2)$ 得
-$$
- Q(z_0+y)-Q(z_0)=y/\pi^3+O(y^2),\qquad
- J(z_0+y)-J(z_0)=y^3/(12\pi^3)+O(y^4).
-$$
-若归一化读数区间以各自的临界值为中心、总半径为 $\epsilon$，用 $Q$ 反演时，区间两端的参数偏差均渐近于 $\pi^3\epsilon$。用 $J$ 反演时则渐近于 $(12\pi^3\epsilon)^{1/3}$。这些是各自缩放高度的误差。两个素数在上述归一化下共享同一条标定曲线。
-
-<a id="prime-window-shutter-shared-prime-records"></a>
-
-**素数 2、3 两个通道能否识别所抽的是不是同一零点？** `MODEL` 每次在固定宽度 $W$ 的快门内均匀抽一个时刻。两个通道使用同一延迟 $h=gR$，停在端点时 $h=0$。对 $p=2,3$，由半宽 $\eta$、归一化常数 $Z$ 的零中心泊松律抽取带符号纵坐标 $\Gamma_p$。每个通道用自己的同一标签计算三个余弦。通道间有两种制备，共用同一抽取记为 $S$，独立抽取记为 $I$，两种情况下所抽纵坐标均独立于快门时刻。记录给定标签时的实余弦值，取乘积
-$$
- X_p=-2\cos(\Gamma_p\log p)(1-\cos(\Gamma_p h)),\qquad Y=X_2X_3 .
-$$
-每条联合记录都重新抽取时刻和标签，各记录独立。$h=0$ 时乘积恒为零。
-
-`ARGUED` 记 $F=F_\eta$ 为全谱归一化特征函数，$\Delta_h^2$ 为对称二阶差分。共用标签时，由余弦积公式得到精确条件均值
-$$
- \mathbb E_S[Y\mid h]=\tfrac12(\Delta_h^2)^2 F(\log6)
-                  +\tfrac12(\Delta_h^2)^2 F(\log(3/2)).
-$$
-两个中心都处于相邻素数幂位置之间，显式公式在其邻域内光滑。因此首项为 $c_4h^4$，其中 $c_4=[F^{(4)}(\log6)+F^{(4)}(\log(3/2))]/2$。独立抽取时条件均值分解为两个因子，两个导数跳高 $j_p=(\eta/Z)\log(p)/\sqrt p$ 给出首项 $j_2j_3h^2$。取 $\eta=1/2$，由半宽显式公式得 $142.34870<c_4<142.34873$、$145.70406<j_2j_3<145.70409$。具体可在无原子区间用光滑强迫项 $B$ 计算 $F^{(4)}=\eta^4F-(\eta/Z)(\eta^2 B+B'')$，无须对谱矩级数逐项求四阶导数。[半宽公式与素数幂项](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
-
-记 $L=\log(1/t)$、$a=\eta/Z$。对于两种已标定的钟律，运动时间占比均为 $(4K/W)t^2+O(t^6)$，这段时间内 $h/(4gt)$ 的极限分布均匀。取 $\eta=1/2$，整个快门上的均值与方差满足
-$$
-\begin{aligned}
- \mathbb E_S Y&\sim(4K/W)c_4(4g)^4t^6/5,&
- \operatorname{Var}_S Y&\sim(40Kg/W)a\,t^3L,\\
- \mathbb E_I Y&\sim(4K/W)j_2j_3(4g)^2t^4/3,&
- \operatorname{Var}_I Y&\sim(64Kg^2/(3W))a^2 t^4L^2 .
-\end{aligned}
-$$
-先固定 $h$ 求二阶矩，再令 $h\downarrow0$。在 $(0,\infty)$ 的紧子区间上，正负成对的泊松权在 $y=h|\Gamma|$ 坐标中的首项密度为 $(a/\pi)h\log(1/h)\,dy/y^2$。在读值的平方中，$\cos^2(\Gamma\log p)$ 与 $\cos^2(\Gamma\log2)\cos^2(\Gamma\log3)$ 的极限相位均值分别为 $1/2,1/4$。每个非常数模的频率都非零，Landau 公式给出其累计余弦和为 $O(H)$，零点计数则为 $H\log H$ 阶。展开余弦即可得到 $(1-\cos y)^2/y^2$、$(1-\cos y)^4/y^2$ 在 $(0,\infty)$ 上的积分分别为 $\pi/2,5\pi/4$。分子的幂次控制小 $y$ 端，$y^{-2}$ 控制大 $y$ 端。由此 $\mathbb E[X_p^2\mid h]\sim a h\log(1/h)$，$\mathbb E_S[Y^2\mid h]\sim5a h\log(1/h)$。独立制备的条件二阶矩是两个单通道二阶矩之积。对快门时刻积分即得所列方差。[定频显式公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
-
-两模型的均值之差为 $t^4$ 阶。若要求 $Y$ 的样本均值的均方根误差至多为该间隙的固定比例，所需联合记录数在 $S$ 下为 $t^{-5}L$ 阶，在 $I$ 下为 $t^{-4}L^2$ 阶。各通道改用条件 $|\Gamma|\le H=t^{-5}$ 的截断分布时，上述阶数仍成立。被截掉的泊松质量为 $O((\log H)/H)$，一、二阶矩的被积函数有界且在停驻时为零，故绝对误差为 $O(t^2(\log H)/H)=o(t^6)$。
-
-`CERT` 取 $t=1/32$、$\eta=1/2$、$K=g=W=1$，每腿内匀角速，以 $H=1024$ 内的 $668$ 个正纵坐标及其负配对为条件制备。共用和独立两种模型的 $Y$ 均值分别落在 $(0.0009132,0.0009151)$、$(0.0018529,0.0018544)$，相应二阶矩分别小于 $0.03265$、$0.01921$。样本均值高于 $0.001384$ 时判为独立。采集 $3{,}000{,}000$ 条独立联合记录，切比雪夫不等式给出每种模型下的误判率均低于 $5\%$。这是对给定标签直接读取余弦时的充分记录数。
-
-复算时，正配对权取 $(1/4+\gamma^2)^{-1}$ 后归一化，每个表列纵坐标的误差半径取 $3\cdot10^{-9}$。在第一腿的匀角时间上取 $2048$ 个中点小区间并乘 $T/W$，第二腿的延迟轮廓是第一腿的时间反转。令 $u_\gamma=1-\cos(\gamma h(v))$，有 $|u_\gamma|\le2$、$|u_\gamma'|\le\gamma|h'|$、$|u_\gamma''|\le\gamma^2|h'|^2+\gamma|h''|$。用[有限算例的大圆插值导数界](ch03-s04-s04-prime-frequency-clock-filters.md#filter-shutter-prime-bandwidth)、乘积法则及中点积分余项 $\sup|f''|/(24\cdot2048^2)$，即可给四个积分逐一包围。[Odlyzko 纵坐标精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
-
-<a id="prime-window-fresnel-prime-tag"></a>
-
-**素数幂相位能检验中间切口是否沿用同一零点吗？** `MODEL` 取原生直角切口和随机正负相位梯度，匹配孔宽 $\sigma^2=a$。在上一实验的标定单位中取 $M=L=\hbar=K=g=1$，于是 $a=\operatorname{artanh}(t^2)$，$d=\sqrt2\,t/(1+t^2)$。给定正纵坐标 $\gamma$，在孔径中心 $d,0$ 分别以相位关闭时本处的强度作除数，然后将两处归一强度相减，得到
-$$
- W_t(\gamma)=e^{-a\gamma^2/2}\bigl(\cosh(d\gamma)-1\bigr).
-$$
-按中心宽度为一的泊松律抽取纵坐标，正负合并后第 $\gamma$ 项的权重正比于 $2m_\gamma/(1+\gamma^2)$，$m_\gamma$ 为重数。对整数 $x>1$，同步记录余弦 $\cos(\Gamma'\log x)$，以切口强度差加权，读 $Q_x=\mathbb E[W_t(\Gamma)\cos(\Gamma'\log x)]/\mathbb E W_t(\Gamma)$。余弦与强度差均为偶函数，故两路沿用同一绝对纵坐标即可。这个统计量取两个总体均值之比。若独立重抽，读数恰为 $\mathbb E\cos(\Gamma'\log x)$，与弧参数无关。[匹配孔宽处的相位读数](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-paired-phase-cut)
-
-`ARGUED` 共用全谱抽样时，
-$$
- \lim_{t\downarrow0}\log(1/t)\,Q_x=-\frac{\Lambda(x)}{\sqrt x}.
-$$
-具体地，把分子与分母都写成未归一的正纵坐标和。以 $\gamma^{-2}$ 代替 $(1+\gamma^2)^{-1}$ 各只产生 $O(t^2)$ 误差，因为 $W_t(\gamma)\le C t^2\gamma^2$ 且 $\sum_\gamma(1+\gamma^2)^{-1}<\infty$。置 $u=t\gamma$，$f_t(u)=e^{-a u^2/(2t^2)}(\cosh(du/t)-1)/u^2$ 并在零处连续延拓。$f_t,f_t'$ 在 $[0,1]$ 上一致有界，在无穷远处有共同的高斯衰减上界。令 $I=\int_0^\infty e^{-u^2/2}(\cosh(\sqrt2 u)-1)u^{-2}\,du>0$。由 $a/t^2=1+O(t^4)$、$d/t=\sqrt2+O(t^2)$，积分 $\int f_t=I+O(t^2)$。将 $2t^2 f_t(t\gamma)$ 分部求和，黎曼–冯·曼戈尔特零点计数给出分母 $(t/\pi)[I\log(1/t)+O(1)]$。相应的朗道余弦计数主项为 $-H\Lambda(x)/(2\pi\sqrt x)$，其 $O_x(\log(2+H))$ 余项经分部求和贡献 $O_x(t^2\log(2/t))$，故分子为 $-tI\Lambda(x)/(\pi\sqrt x)+O_x(t^2\log(2/t))$。因此非素数幂处有更强的 $Q_x=O_x(t)$。若固定有限目录再缩弧，$W_t(\gamma)/t^2\to\gamma^2$，共用读数趋于以 $m_\gamma\gamma^2/(1+\gamma^2)$ 加权的有限余弦均值。[冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [朗道固定频率公式，式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
-
-`CERT` $t=1/64$ 时，以下区间包含全谱的总体读数。
-
-| $x$ | 共用绝对纵坐标 | 独立重抽 |
-|---|---:|---:|
-| $2$ | $(-0.234440,-0.234439)$ | $(-0.3825,-0.3686)$ |
-| $6$ | $(0.040865,0.040866)$ | $(0.2843,0.2977)$ |
-
-共用时取 $H=1024$ 以下的 $668$ 个正纵坐标，独立时取 $H=10000$ 以下的 $10142$ 个。对各纵坐标加减 $3\cdot10^{-9}$ 作区间运算。以本页已有的 $\sum_{\gamma>H}\gamma^{-2}\le L_H$ 为界，独立时未归一的分母尾项在 $[0,2L_H]$，分子尾项绝对值不超过 $2L_H$。共用时上述两界再乘 $e^{-aH^2/2+dH}$，因为 $H>d/a$ 后该包络递减。上述尾界作用于未归一的和。从有限目录的条件均值出发时，须先乘回其保留权重。对扩大后的正分母和带符号分子作区间除法，就把未列出的全部零点纳入表中。[Odlyzko 零点表与精度说明](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [正纵坐标尾项估计](https://doi.org/10.1090/mcom/3652)
-
-## 随机切割与观察窗的频率响应 {#prime-local-window-exposure-and-cuts}
-
-- <a id="prime-exposure-open-arc-random-cut"></a> [从过去极点到未来极点只走一遍，怎样检验中途的累计钟差？](ch03-s04-s09-clock-duration-splits.md#duration-open-arc-random-cut)
-- <a id="prime-exposure-moving-window-blindness"></a> [移动记忆窗的起点，能把固定切口漏掉的钟差全部找出来吗？](ch03-s04-s09-clock-duration-splits.md#duration-moving-window-blindness)
-- <a id="prime-exposure-ou-rational-clock-window-powers"></a> [不标记窗口的起点，用几个有理宽度能读出周期钟的各项频率功率？](ch03-s04-s09-clock-duration-splits.md#duration-ou-rational-clock-window-powers)
-
-- <a id="prime-exposure-ou-clock-bispectrum-reconstruction"></a> [起点没有时间标签，怎样从三次读数恢复周期内的钟速？](ch03-s04-s09-clock-duration-splits.md#duration-ou-clock-bispectrum-reconstruction)
-- <a id="prime-exposure-random-width-excursion"></a> [能否随机选择窗宽，让重复路径的累计钟差都有机会进入读数？](ch03-s04-s09-clock-duration-splits.md#duration-random-width-excursion)
-- <a id="prime-exposure-full-spectrum-peak-exposure"></a> [随机检查中途钟差时，保留多少零点会改变所需的试验次数吗？](ch03-s04-s09-clock-duration-splits.md#duration-full-spectrum-peak-exposure)
-
-<a id="prime-exposure-cut-ordinate-maximal-drift"></a>
-
-**两只钟终点同步，途中曾相差 $A$，随机检查一次至少有多大概率看见？** `MODEL` 固定一条钟率 $v\in[0,1]$ 的路径，整程均速 $0<S=\int_0^1v<1$。在独立均匀切点 $u$，把累计钟与同一条路径的均速参考比较，记 $F(u)=\int_0^u(v-S)$、$A=\max|F|$。两臂使用同一带符号纵标，理想平衡干涉仪去除共同相位后，暗端口的条件概率为 $\sin^2(\theta F(u)/2)$，其中 $\theta$ 是所选纵标绝对值乘以已知增益和暴露时长。比较需要两臂相干、参考的 $S$ 已知、可见度为一。若需在终点读出，则须在切点后保持相对相位。[整条路径的累计读数](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
-
-`ARGUED` 令 $c=S(1-S)$，则 $A\le c$。例如 $F$ 达到正峰 $A$ 时，由 $F'\le1-S$ 和 $-F'\le S$，从零到峰、从峰回零分别至少用时 $A/(1-S)$ 和 $A/S$。负峰交换这两段。把任意非负连续权重 $w(F)$ 乘以这两条斜率上界并积分，即使中途折返，其在正峰两侧的总积分也至少为 $\int_0^A w(z)\,dz/c$（负峰对偶地取 $w(-z)$）。取偶函数 $w(z)=\sin^2(\theta z/2)$，得到精确的最小暗端口概率
-$$
-p_{\min}(\theta,A,S)=\frac{A-\sin(\theta A)/\theta}{2S(1-S)} .
-$$
-它对任何正 $\theta$ 都成立。钟率先取 $1$ 历时 $A/(1-S)$，再取 $0$ 历时 $A/S$，剩下时间取 $S$，即可达到该值。这里的钟率是模型参数。若把零钟率实现为相对论的类时钟，需要取趋光速的极限。
-
-取 $\theta=4\pi$，由于 $|F|\le1/4$，端口概率随 $|F|$ 从零单调升至一；正峰与负峰给出相同读数。对可重复的同一条路径，若最大钟差至少为 $A$，每次重抽切点且独立探测，$N$ 次均无计数的概率至多为 $[1-p_{\min}(\theta,A,S)]^N$。端点相同的两只钟因此可以用中途读数作定量比较。
-
-## 最优固定切割与无标签的观察时刻 {#prime-local-fixed-and-unlabelled-exposure}
-
-<a id="prime-exposure-minimum-phase-exposure"></a>
-
-**允许观察者每次调整相位增益，怎样以最低总代价探出一次中途钟差？** `MODEL` 对同一可重复路径，固定整程均速 $0<S<1$，记 $c=S(1-S)$，已知最大累计钟差至少为 $0<A\le c$。一次记录先选相位增益 $\theta>0$，再独立抽均匀切点 $u$。暗端口概率为 $\sin^2(\theta F(u)/2)$，其中 $F(u)=\int_0^u(v-S)$。把该记录的资源消耗约定为 $\theta$，累计到首次暗端口计数。这一资源标尺适用于可调暴露或参考增益的理想装置。
-
-`ARGUED` 峰高恰为 $A$ 的三角形累计钟差以最大允许速度到峰、返回，然后保持为零。对每个 $\theta$，同一条路径都给出最小计数概率 $p_{\min}=A[1-\sin(\theta A)/(\theta A)]/(2c)$。令 $z=\theta A$，则
-$$
-\frac{p_{\min}}{\theta}=\frac{A^2}{2c}\frac{z-\sin z}{z^2}\le\frac{A^2}{2\pi c}.
-$$
-最后一个分式在 $z=\pi$ 取得唯一全局最大值。它的导数分子为 $2\sin z-z(1+\cos z)$，在 $(0,\pi)$ 为正，因为 $\tan(z/2)>z/2$；在 $(\pi,2\pi)$ 为负。对 $z\ge2\pi$ 用 $(z+1)/z^2<1/\pi$。因此固定 $\theta=\pi/A$，平均至多作 $2c/A$ 次独立试验就有首次计数，最差路径上的期望总代价为 $2\pi c/A^2$。
-
-允许依据既有记录改变下一次的增益也不能降低这个最差值。仍取同一三角形路径，在试验 $j$ 开始前给定全部历史，其成功概率 $p_j\le\theta_j A^2/(2\pi c)$。对首次成功时刻 $T$ 几乎必然有限的策略，$\mathbb E\sum_{j=1}^T p_j=1$，因为这些条件概率的期望和就是首次成功概率之和。故 $\mathbb E\sum_{j=1}^T\theta_j\ge2\pi c/A^2$。例如 $S=1/2,A=1/20$ 时，最佳增益为 $20\pi$，最差单次成功率为 $1/10$，期望总代价为 $200\pi$。这些数值计入切点抽取之前设定的增益，每次探测的其他固定耗费仍由仪器规定。
-
-<a id="prime-exposure-fraction-of-full-peak-signal"></a>
-
-**峰值钟差为 $A$ 时，要把零点目录扩到多高才能保留一定比例的探测信号？** `MODEL` 固定暴露 $t=1/10$，令 $w=tA$、$c=S(1-S)>0$。在均匀切点的相干暗端口实验中，仅抽取 $0<|\gamma|\le H$ 的纵标，按保留总权重 $Z_H=2\sum_{0<\gamma\le H}(1+\gamma^2)^{-1}$ 归一化，计入重数。两臂共用这一抽取。对峰值至少为 $A$ 的路径，最弱信号由最快到峰再返回的钟给出。将每个频率的端口概率沿三角形钟差积分，得到
-$$
-p_H(A)=\frac{A}{2cZ_H}\sum_{0<\gamma\le H}\frac{2[1-\operatorname{sinc}(w\gamma)]}{1+\gamma^2},
-\qquad \operatorname{sinc}(x)=\sin(x)/x.
-$$
-
-`ARGUED` 当 $A\downarrow0$，取 $H=L/w$，固定 $L>0$，记完整目录的最弱信号为 $p_\infty(A)$。保留的比例趋于
-$$
-\frac{p_H(A)}{p_\infty(A)}\longrightarrow
-\Phi(L)=\frac4\pi\int_0^L\frac{1-\operatorname{sinc}u}{u^2}\,du .
-$$
-具体地，正纵标计数 $N(T)=T[\log(T/(2\pi))-1]/(2\pi)+O(\log T)$ 表明 $w\,dN(u/w)/\log(1/w)$ 在固定正区间内弱收敛到 $du/(2\pi)$。靠近零时，被积因子 $[1-\operatorname{sinc}u]/(u^2+w^2)$ 一致有界，缩放后的计数在 $[0,\delta]$ 的质量为 $O(\delta)$（先令 $w\downarrow0$）。且 $Z_H\to Y(0)$。这就给出有限上限的积分。完整谱的系数也可从 $\operatorname{sinc}u=\int_0^1\cos(ru)\,dr$ 和 $\int_0^\infty(1-\cos v)v^{-2}dv=\pi/2$ 核对，完整积分为 $\pi/4$。当 $L$ 逐渐增大，$\Phi(L)$ 从零严格增至一，在零附近为 $2L/(3\pi)+O(L^3)$。例如 $0.5523<\Phi(3)<0.5525$，$0.9025<\Phi(13)<0.9027$。这两个数是极限比例。复算时把 $1-\operatorname{sinc}u$ 的幂级数除以 $u^2$ 后积分，将 $(-1)^{j+1}L^{2j-1}/[(2j-1)(2j+1)!]$ 从 $j=1$ 累加到 $50$，用首个省略项控制余项，再乘 $4/\pi$。[冻结临界线输入与零点谱](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
-
-若采用每条记录收费 $t|\gamma|$ 的增益标尺，对零点计数作分部求和得 $\mathbb E_H[t|\gamma|]\sim t(\log H)^2/[2\pi Y(0)]$。每次重新独立抽取纵标和切点，下一次付费的条件只是以往尚无计数，因此直到首次计数的最差期望总代价为 $\mathbb E_H[t|\gamma|]/p_H(A)$，等价于 $[4c/(\pi\Phi(L))]A^{-2}\log(1/A)$。不截断的宽度一分布在此标尺下连单次期望代价都发散。这里的收益和成本对应同一个明确的谱抽样规则。
-
-<a id="prime-exposure-optimal-fixed-cuts"></a>
-
-**若初、终极点已标定，还需标记几个切点，才能保证途中峰值钟差 $A$ 不会被全部漏掉？** `MODEL` 在同一可重复的开弧上固定平均钟率 $0<S<1$，记 $c=S(1-S)$、$F(u)=\int_0^u(v-S)$，其中 $0\le v\le1$。两个端点的 $F$ 都为零。允许在 $n$ 个内部标记处读取累计钟差。先考察精确读数，再计算相位端口有限次取样的误差。
-
-`ARGUED` 若所有标记与端点都满足 $|F|\le\delta$，相邻两标记相距 $b$，距左端 $x$ 处的上偏差至多为 $\delta+\min((1-S)x,S(b-x))$。负偏差交换 $S$ 与 $1-S$。故该格内 $|F|\le\delta+cb$。特别地，若每个标记均读到零，最长一格宽为 $b_{\max}$，仍可能有峰值 $cb_{\max}$：只在该格先以钟率 $1$ 运行 $Sb_{\max}$，再以钟率 $0$ 运行 $(1-S)b_{\max}$，其余处取 $S$。这个构造也说明，模型中的零钟率若对应类时世界线，要取趋光速极限。
-
-把 $n$ 个标记等距放置可使 $b_{\max}$ 最小，为 $1/(n+1)$。因此在所有峰值至少为 $A$ 的路径上，保证某个内部标记精确读到非零所需的最少标记数为 $\lfloor c/A\rfloor$，其中 $0<A\le c$。当 $c/A$ 为整数，少一个标记恰好可以藏下高度 $A$。即使观察者依照先前的精确读数确定下一标记，也可以在其全零读数产生的最终分割中构造同一反例。[记忆窗内的累计钟差](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
-
-例如 $S=1/2,A=1/20$，四个等距内部标记仍会漏检。五个等距内部标记则有一处 $|F|\ge1/120$。用独立的相干探测重复每个标记 $N$ 次，取相位增益 $\theta=4\pi$，条件暗端口概率为 $\sin^2(2\pi F)$。因为 $|F|\le1/4$，所有标记均无计数的概率至多为 $[1-\sin^2(\pi/60)]^N$。这个界以已知平均钟率与校准过的相位参考为前提。
-
-<a id="prime-exposure-unlabelled-cut-time-origin"></a>
-
-**两条路径在每个增益下都给出同一切片直方图，能否断定它们在同一时刻有相同的钟读数？** `MODEL` 只用弧参数 $\nu=1/3,1/2$ 对应的钟率 $4/5,3/5$。把整程分成两个时间块，每块前半用快钟，后半用慢钟。路径一依次使用长度 $1/3,2/3$ 的块，路径二依次使用 $2/3,1/3$ 的块。两条路径的全程均速均为 $S=7/10$。钟差 $F(u)=\int_0^u(v-S)$ 在每块内以斜率 $\pm1/10$ 走出三角形，在块端点回到零。
-
-`ARGUED` 长度为 $b$ 的块的峰值是 $b/20$。在块内均匀取时刻，上升段和下降段的钟差都均匀分布在 $[0,b/20]$。所以只保留均匀切点的钟差、丢弃时刻标签，两条路径的读数都服从
-$$
-\tfrac13\,{\rm Unif}[0,1/60]+\tfrac23\,{\rm Unif}[0,1/30].
-$$
-这包括任意增益与独立零点谱制备下只依赖当前钟差的读数。如果两块在同一路径上周期重复，还可从一个匿名均匀起点按任意一组固定时差作多次读数。第二条周期路径是第一条平移 $1/3$ 所得，因此全部有序读数的联合分布也相同。这个多时刻结论用到了重复制备。
-
-保留起点极点的标记就可以实际区分。在 $u=1/3$，第一条路径有 $F=0$，第二条有 $F=1/30$。以同一已选纵标驱动均速参考和在途钟，取相位增益 $\theta=30\pi$，理想平衡合束器的暗端口概率 $\sin^2(\theta F/2)$ 分别为 $0,1$。极点标记规定了观察者将哪两个事件放在一起比较。[开弧的累计钟差读数](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)

@@ -336,7 +336,31 @@ Indeed, the factors are positive near one, and $-\log F_\eta(x)\sim c_\eta|x|\lo
 
 For example, at fixed aspect ratio and fixed total logarithmic time take each of the $N$ laps as an independent block. When the total absolute lag tends to $V_*>0$, the reading is $N^{-c_\eta V_*+o(1)}$. Reversing every other lap in an even-length sequence gives exactly one for a single ordinate retained throughout, while refreshing at each lap still gives this decay. With fixed total time on the constant-speed clock, a fixed aspect ratio gives per-lap lag $O(N^{-2})$. The total logarithmic loss with refresh is then $O(\log N/N)$ and tends to zero. The arithmetic distinction depends on both the clock and the timing of spectral sampling.
 
-[Testing for a midpoint redraw and its direction from terminal readings](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-terminal-spectral-redraw)
+`MODEL` With both arms matched in endpoint and accumulated time, can a terminal reading test whether the spectral reference was refreshed along the way? Use the [two native closed words of the Pell family](appendix-a-rational-orthogonal-gates.md), writing $B=(30030,14,33)$ for the broken route and $D=(910,33)$ for the direct route. Each cycle returns to the starting spinor and the normalized time difference is $d_H>0$. One arm executes $B^mD^m$ and the other $D^mB^m$. The arms have relative lags $t=md_H$ and $-t$ before and after the exchange, with exactly equal total clock times. Assume a shared zero ordinate held fixed within each half. At the midpoint redraw it from the same symmetric law with probability $r$ independent of the ordinate. Under ideal cosine detection, let $p$ be the click probability for the first half alone and $p_{\rm e}$ the probability for the complete exchange. The centered spectral characteristic function $F$ is real, giving
+
+$$
+p=(1-F(t))/2,\qquad p_{\rm e}=r[1-F(t)^2]/2=2r p(1-p).
+$$
+
+Whenever $0<p<1$, these two population rates identify $r$ in this model. A retained ordinate cancels its own phase exactly across the exchange. An independent redraw gives the squared modulus of the characteristic function. The test assumes a shared reference within each half and an instrument with no additional phase drift.
+
+`CERT` Take $H=25,\ m=1805$, so $t=1805\log(1+16/673^2)$. By the critical-line theorem [@thm-ou-ch03-imported-rh], with the centered Poisson preparation of width $1/2$, $|F(t)|<0.0015$. For the first $100000$ tabulated positive ordinates $g$, use half-width $0.000000003$ and lower pair masses $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$. Take the absolute value of their weighted interval cosine sum and add the entire unallocated mass $1-\sum_gw_g$ to obtain the bound. With a redraw at every midpoint, the probability of missing every click in $10$ independent records is below $0.001$. Holding the same reference throughout gives exactly zero click probability in the ideal instrument.
+
+`MODEL` Can two equal halves distinguish the direction of a general stationary transition at the midpoint? Let $(X,Y)$ be the signed zero ordinates for the two halves, with the same marginal distribution. At every delay $t$ the exchange reads $\mathbb E\cos(t(X-Y))$, invariant under exchanging $X,Y$. In the preceding centered spectrum of width $1/2$, take the first three positive ordinates $g_i$, indexed cyclically. From the mass of each pair that would keep its original value, move $0.06$, split equally between signs, from $\pm g_i$ to the same sign of $\pm g_{i+1}$. Keep all remaining mass at its original value. Each pair has mass exceeding $0.06$, and incoming and outgoing masses agree at every pair. Reversing the cycle gives a second transition with the same marginals. Their entire cosine curves agree for all balanced two-block exchanges.
+
+Both endpoints and total arm times can still be matched in a discriminating experiment. Take $H=25$ and set $s=11200d_H,\ t=10600d_H$. Use the native closed words above to implement successive relative lags $(s,-t,t-s)$ and make an independent centered spectral draw for the third block. Use a second set of independent records for $(t,-s,s-t)$. Both sums of lags vanish, with a common real factor $F(s-t)$ from the third block. For the forward cycle, the mean cosine in the first setting minus that in the second is
+
+$$
+0.06F(s-t)\sum_i[\cos(sg_i-tg_{i+1})-\cos(sg_{i+1}-tg_i)] .
+$$
+
+The reverse cycle changes its sign. Every diagonal mass contributes equally to the two cosine means and cancels in their difference.
+
+`CERT` For the specified full spectrum and precision, $F(600d_H)>0.43$ and the bracketed terms sum to more than $1.97$. Hence the ideal click probabilities of the settings differ by more than $0.025$. The first bound uses the same table of $100000$ pairs and the entire unallocated mass. The second uses only the first three pairs. Take $7500$ independent records per setting and classify the direction by the sign of the difference of the two click rates. Hoeffding's inequality for the independent bounded readings gives error at most $\exp[-7500(0.025)^2]<0.01$. The two candidate transition directions are specified by construction. An independently refreshed third block is a separately calibratable observation assumption.
+
+For $a,b$ independent records in the two settings, count a tie as an error. In either direction the one-sided Hoeffding bound on the error probability is $\exp[-2(0.025)^2ab/(a+b)]$. With $N=a+b$ fixed, the product $ab$ is largest when the counts differ by at most one. At $N=14736$ the best bound is about $0.01000170$. At $N=14737$ a split of $7368$ and $7369$ gives about $0.00999858$. Thus $14737$ is the smallest total that certifies an error probability below one percent using this inequality and the established lower bound $0.025$ on the probability gap.
+
+Keeping both spectral bounds before rounding reduces the record count. The detector assigns click probability $(1-C)/2$ to a mean cosine $C$. The forward cycle gives the first setting the larger cosine mean and the smaller click probability. The ordering reverses for the reverse cycle. The absolute click-probability gap exceeds $0.06\cdot0.43\cdot1.97/2=0.025413$. Using this margin gives a best bound of about $0.01000147$ at a total of $14261$ and about $0.00999824$ at $7131$ records per setting. Thus the two spectral bounds lower the total needed for this guarantee from $14737$ to $14262$.
 
 `ARGUED` If the viewing axis may turn between two observations of one route, how far must it turn to hide both displacements within tolerance? Use the [native right turn](appendix-a-rational-orthogonal-gates.md) and the [notation for a common Hopf axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-common-hopf-axis), with initial spinor $q$, junction $y$, and endpoint $z$. Put $v=\operatorname{Im}(\bar q y),\ w=\operatorname{Im}(\bar q z)$, and let $\theta$ be the acute angle between their unoriented real axes. In each reading use the same axis for the initial-state control and the relevant vertex, allowing a projected chord of at most $\epsilon$. If the projective angle between the viewing axes is at most $\delta$, a choice hiding both displacements exists exactly when
 
@@ -967,22 +991,4 @@ These choices have different timing costs in the preceding rank-clock model. For
 
 Continue with [closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops).
 
-## Perpendicular boosts, ordered velocity triangles and marked frames {#clock-reunion-boost-comparisons}
-
-- <a id="clock-reunion-orthogonal-boost-clock-and-frame"></a> [Do two perpendicular transformations agree with one direct transformation at a common final velocity?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-clock-and-frame)
-- <a id="clock-reunion-reunion-ordered-velocity-triangle"></a> [Can order leave a trace when both clocks actually reunite and their entire elapsed proper times are counted?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-reunion-ordered-velocity-triangle)
-- <a id="clock-reunion-orthogonal-boost-inverse"></a> [Can the endpoint clock and a marked axis recover the rates of the two perpendicular boosts?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-inverse)
-
-<a id="clock-reunion-two-boost-angle-from-reversal"></a>
-
-**If the axes may be oblique, can the observer separate their angle from the two elementary clock rates?** `MODEL` Keep the [standard final frame](#clock-reunion-orthogonal-boost-clock-and-frame). The first boost is along $x$. Use the same two finite positive rapidities $\alpha,\beta$ and the same noncollinear oriented angle $\phi$ in two experiments. Reverse only the second boost in the second experiment. In each run remove the standard boost to its own final four-velocity and measure the oriented marked-axis angle $\Omega_+,\Omega_-$. Also read the forward final clock rate $1/g_+$. Write $\nu_1=\tanh(\alpha/2),\nu_2=\tanh(\beta/2)$ and set $d+ie=\nu_1\nu_2 e^{i\phi}$.
-
-`ARGUED` In the disk representation of the planar Lorentz group, the boost along direction $\theta$ with half-rapidity parameter $\nu$ has diagonal entries $1/\sqrt{1-\nu^2}$, upper right entry $\nu e^{i\theta}/\sqrt{1-\nu^2}$ and its conjugate below. Multiplying the two boosts gives upper left entry $(1+d+ie)/\sqrt{(1-\nu_1^2)(1-\nu_2^2)}$. When a standard boost is multiplied on the right by a rotation, the argument of the upper left entry is the rotation half-angle and its squared magnitude is $(g_++1)/2$. Reversing the second boost changes both $d,e$ to their negatives. Thus $t_\pm=\tan(\Omega_\pm/2)$ satisfy $t_+=e/(1+d),\ t_-=-e/(1-d)$. Inverting gives
-
-$$
-d=\frac{t_++t_-}{t_--t_+},\qquad
-e=\frac{-2t_+t_-}{t_+-t_-},\qquad
-R=\frac{2((1+d)^2+e^2)}{g_++1}.
-$$
-
-Here $R=(1-\nu_1^2)(1-\nu_2^2)$ and $P=d^2+e^2=\nu_1^2\nu_2^2$. The numbers $\nu_1^2,\nu_2^2$ are the two roots of $z^2-(1+P-R)z+P$, and $\phi$ is the argument of $d+ie$. The elementary clock rates are recovered up to order. For $\nu_1=1/2,\nu_2=1/3$ and $(\cos\phi,\sin\phi)=(3/5,4/5)$, the three instrument readings are $t_+=4/33,\ t_-=-4/27,\ g_+=161/60$. For collinear axes both rotations vanish and the single forward clock constrains only the magnitude of the combined signed rapidity.
+Endpoint measurements reconstruct the two boosts before the idealized turn is replaced by smooth steering with a time bound. [Frame transport and smooth steering at reunion](ch03-lorentz-reunion-and-smooth-steering.md)
