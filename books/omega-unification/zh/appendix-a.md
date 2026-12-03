@@ -342,7 +342,7 @@ $$
 
 仓库中全部脚本按依赖分为两档：纯整数、有理数与组合证书仅需 **Python 3 标准库**；使用严格实复球算术（Arb）或精确有理矩阵（FLINT `fmpq_mat`）的证书需要 **`python-flint 0.9.0`**。少数多面体有限元探索与连续试探拟合脚本另使用 **`NumPy 2.x`**（其最终不等式仍由 `python-flint` 独立外包认证），八面体手征精确矩阵运算另使用 **`SymPy 1.14`**；`ShellProjection.lean` 使用 **Lean `v4.35.0`** 核验。
 
-以下规程适用于本归档快照索引中的证书。正文直接链接到某次提交中的复算文件时，请使用该提交。正文引用的研究议题提供相应推导或支持数据。 四拍奇偶计分的两份证书使用 Python 与 python-flint 0.9。第一份包围全距驻点，第二份包围端点方差驻点并核验六个 Bernstein 系数的正性。 [全距](https://github.com/the-omega-institute/trureturing-books/blob/fd78f4366b039b6b1fc95af16253a326c01c8c5b/books/omega-unification/replay/four-exposure-score-range.py) · [方差](https://github.com/the-omega-institute/trureturing-books/blob/fd78f4366b039b6b1fc95af16253a326c01c8c5b/books/omega-unification/replay/four-exposure-score-variance.py)
+以下规程适用于本归档快照索引中的证书。正文直接链接到某次提交中的复算文件时，请使用该提交。正文引用的研究议题提供相应推导或支持数据。 四拍奇偶计分的两份证书使用 Python 与 python-flint 0.9。第一份包围全距驻点，第二份包围端点方差驻点并核验六个 Bernstein 系数的正性。 [全距](https://github.com/the-omega-institute/trureturing-books/blob/bf11a3ecd8f5e6db496b68e3ffb2e5d7daafaf97/books/omega-unification/replay/four-exposure-score-range.py) · [方差](https://github.com/the-omega-institute/trureturing-books/blob/bf11a3ecd8f5e6db496b68e3ffb2e5d7daafaf97/books/omega-unification/replay/four-exposure-score-variance.py)
 
 1. 获取本索引所列证书的脚本与 JSON 参考输入时，可使用提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 或配套的离线包 `ch39-omega-math-replay.zip`。
 2. **先探测、后严包**：凡使用 `NumPy` 搜寻试探解、极值点或系数向量的步骤，其最终不等式与符号判定均由 `python-flint` 的有向舍入球算术独立复核，不采信裸浮点输出；
