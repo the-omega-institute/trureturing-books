@@ -888,3 +888,31 @@ At transport $\tau=2$, the residue $t=26$ is a simple root modulo $59$. It lifts
 ~~~sh
 python3 books/omega-unification/replay/waist-four-four-degree48-residues.py
 ~~~
+
+### Nonsingular local points in a fixed rational transport fibre {#ou-waist-four-four-padical}
+
+Take the long-first negative mounting and fix the relative Cayley coordinate at $\tau=1/1000$. Its certified real solution box has strict acute edges, positive clocks and matching signed Spin. The same sign branch of the equations has a point over each of $\mathbb Q_{23}$ and $\mathbb Q_{31}$. The rational elimination above excludes the fibre over $\mathbb Q$ under strict acuteness. Thus congruences at these two primes, even through arbitrary powers, allow points on the same algebraic sign branch as the certified real solution.
+
+Use the rational starting and terminal frames of the four-edge construction. Write $F$ for the first edge's terminal tangent, $p$ for the prescribed image of the starting normal, and $m=F\cdot D$, $n=F\cdot p$. Use a signed root $q$ of $q^2=m^2+n^2$, so the penultimate point is $W=(mD+np)/q$ and its tangent toward $D$ lies along $T=(-nD+mp)/q$. The other intermediate point is $-F\times T$ on both arms. In the real box, the signed root is $q=\operatorname{sgn}(m)\sqrt{m^2+n^2}$. Arb checks the oriented edge sines relative to the axes $(u,F,T,D\times p)$ on a slight enlargement of the certified real box with the same centers. The signs that make them positive are $(+,-,-,-)$ on the first arm and $(+,-,-,+)$ on the second. Use the same signs in the local equations.
+
+For edge cosines $c_j$ and the corresponding signed sines $s_j$, write $L=\prod_j(1+c_j+i s_j)$ and let $Q$ be the ordered quaternion product of $(1+c_j,X_j\times X_{j+1})$, with the last edge multiplying on the left. Both have squared norm $\prod_j 2(1+c_j)$. The simultaneous equations used for Hensel lifting are the reset difference and $\operatorname{Im}(L_1\overline{L_2})=0$. In the residue classes in the table, all edge cosines avoid $0,\pm1$ and the normalization roots are units. They lift as analytic functions of their first controls by the simple-root criterion.
+
+For real acute four-edge arms with the same ordinary transport, equality of $Q/L$ is equivalent to simultaneous equality of signed Spin and total angle. In fact each normalized quaternion equals the other up to sign, and the normalized complex numbers are the half-length phases. Equality of the quotients forces those phases to differ by the same sign. Both total angles lie strictly between $0$ and $2\pi$, so their difference cannot be a nonzero multiple of $2\pi$. The phases and the signed quaternions therefore agree. The reverse implication follows by dividing the normalized quaternions by the normalized phases.
+
+| Prime | First controls $(t,s)$ modulo $p$ | Signed roots $(q_1,q_2)$ modulo $p$ | Jacobian columns modulo $p$ | Determinant modulo $p$ | Controls modulo $p^2$ |
+| --- | --- | --- | --- | --- | --- |
+| $23$ | $(18,10)$ | $(9,11)$ | $(19,9)$ and $(1,21)$ | $22$ | $(340,470)$ |
+| $31$ | $(20,21)$ | $(20,27)$ | $(15,30)$ and $(20,6)$ | $17$ | $(702,548)$ |
+
+On either arm the edge rotations send each vertex to the next and fix the edge's normal. The first rotation leaves $u$ fixed. At the first join the line of $u$ is the second edge's tangent line. The second rotation maps it to the second edge's terminal tangent, which is the third edge's normal line by the right join. The third rotation fixes this line. The fourth rotation maps it from the fourth edge's initial tangent line to its terminal tangent line $\mathbb Q_p p$. Hence the ordinary transport takes $A$ to $D$ and carries the incoming normal to $p$ or $-p$. The replay checks both vector images in the residue field and selects the directed choice $p$. The two choices stay distinct in the residue class since the terminal tangent is a unit vector and the residue characteristic is odd. The lifted rotations therefore agree and $Q_1,Q_2$ are proportional over $\mathbb Q_p$. At a solution of the two Hensel equations $L_1,L_2$ are proportional over $\mathbb Q_p$ as well. Equality of the squared norms on each arm gives $Q_1/L_1=\pm Q_2/L_2$ in the quaternion algebra over $\mathbb Q_p(i)$. Equality of these unit-norm quotients modulo the prime, checked by the replay, selects the plus sign. The common quotient expresses the signed Spin and half-length phase comparison without choosing a square root of their shared squared norm.
+
+At the inert primes $43,59,127$, the same chart has a local obstruction. A primitive projective pair for either first half-angle has square-sum a unit. The rational first frame is therefore integral at the test prime. If $q$ is a unit, reduce $m/q,n/q$ using both residue roots of $q^2$. If $q$ has positive valuation, anisotropy of the sum of two squares implies $v(q)=\min(v(m),v(n))$. The pair $(m/q,n/q)$ is then integral and reduces to some point of the residue unit circle. The replay includes every point of this circle in that case.
+
+For an edge reducing to $c_j=-1$, divide its quaternion and complex numerators by $s_j$. They reduce to $(0,\epsilon_j a_j)$ and $i$ respectively, where $a_j$ is the prescribed axis and $s_j=\epsilon_j(X_j\times X_{j+1})\cdot a_j$. The scalar coefficient is $s_j/(1-c_j)$, integral and zero modulo the prime. The original representatives have unit norms in the remaining cases. These choices leave the quotient $Q/L$ unchanged and make it reducible even on the indicated boundary. The two sets of pairs $(\rho,Q/L)$ have sizes $(48,48)$, $(48,42)$ and $(118,112)$ at $43,59,127$ respectively. The two sets at each prime are disjoint.
+
+Allowing the transport to vary on this sign branch gives additional exclusions, valid at arbitrary rational heights. The replay reduces primitive projective pairs for $\tau$ in the same inert-prime chart and checks all $p+1$ transport residues. At $p=19,23,31,43,59,67,127$ the numbers excluded are $2,7,21,14,28,18,49$, respectively.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-padical.py
+python3 books/omega-unification/replay/waist-four-four-signed-inert.py
+~~~

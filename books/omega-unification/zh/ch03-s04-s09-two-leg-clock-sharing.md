@@ -99,6 +99,14 @@ $$
 
 用 $B$ 表示所选均值的观测矩阵，用 $M$ 表示总质量和九条非基准边缘约束的矩阵。先用三次多项式包住首素数响应的各项系数。整数核查给出两个缩放后的有理矩阵 $G$ 和 $H$，并在计入真实系数误差后得到 $\lVert G\rVert_\infty\le575000$ 和 $\lVert GB+HM-I\rVert_\infty\le1/100$。同边缘两张表的差 $x$ 满足 $Mx=0$，所以 $(1-1/100)\lVert x\rVert_\infty\le575000\lVert Bx\rVert_\infty$。允许的联合表改变量与读数向量各有 54 个自由度，单射性给出任意读数向量在该仿射空间内的唯一拟合。误差界适用于同一制备下扣除校准背景的总体均值。三段共用一个与整组三段钟率独立的零点纵标。估计均值所需的试验次数仍待分析。[同边缘稳定性](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_pair) · [仿射重建与误差界](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDecoder.stable_reconstruction)
 
+<a id="jump-clock-three-leg-shared-delay-budget"></a>
+
+**时刻原点未知时需要多少读数？** `MODEL` 若时刻命令 $t$ 实际在 $t+\Delta$ 执行，三个边缘仍已知，但要与联合表一起辨认共同偏移 $\Delta$。在 $|\Delta|\le 10^{-10}$ 且联合表严格为正时，最少需要 55 次精确总体均值读数。对于任意半径为正的对称闭区间、其中任意一个起始偏移（包括端点）和任意严格正的起始表，任一使用至多 54 次精确读数的确定性自适应策略，都有任意近的不同对手。对手的偏移留在区间内，联合表具有相同的边缘，策略接收到相同的读数序列。
+
+下界固定原联合表和原偏移产生的命令序列。至多 54 条读数约束连同十条边缘约束，可补成一组 64 行的线性系统。系统奇异时保持偏移不变，沿核小幅移动表格。系统可逆时，在允许区间内稍微移动偏移，再解新系统。逆矩阵的连续性保证所得表仍严格为正。两种构造都逐步复现原读数，因而自适应策略发出同一串命令。
+
+上界适用于边缘相同、最高率格均为正的两张实数表，其余格可以为零，两个偏移都须满足 $|\Delta|\le 10^{-10}$。沿用前述 54 个明确时刻，把首个命令 $t_2$ 提前 $2\cdot10^{-10}$，再加上 $(t_1+t_2)/2$。这两个早期命令在整个偏移区间内都只读到最高率格。将双曲正弦拆成两个指数，就能解出 $p_* e^{s_*\Delta}$ 与 $p_* e^{-s_*\Delta}$。最高率格的质量 $p_*$ 为正，因此两式之比确定 $\Delta$。偏移相等后，54 行观测矩阵随时刻扰动的无穷范数变化至多为 $384\cdot10^{-10}$。乘以前节的固定边缘稳定性常数，得到 $0.02304<1$，所以相同读数的两个表必须相等。这里的辨认使用同一制备下扣除校准背景的精确总体均值，三段共用与整个钟率三元组独立的零点纵标。联合有噪误差界与有限试验次数仍待分析。[至多 54 次读数的下界](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.adaptive_readings_with_delay_not_injective) · [55 个指定时刻的辨认定理](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.fixed_schedule_identifies) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/104ced6408e43bb25088d8a7e7a77d17202adc35/Blueprint/D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.md)
+
 <a id="jump-native-clock-crossing-bound"></a>
 
 **单门和两步门的素数贡献几乎相等时，有多少路径还能在中途把快钟换成慢钟？** `MODEL` 沿用[大壮门的被动计时](#jump-native-two-gate-clock-coupling)，两腿的钟率均在 $[0,1]$，未知联合分布可任意。与整对钟率独立的零点在两腿共用，全谱宽度为一且未经归一化。两条边缘须等于单门钟群的分布。在 $L<t<\log3$ 读素数 $2$ 的校准贡献，$L=\log2$。令 $d$ 为单门减双门的素数项除以 $J=L/\sqrt2$，$q=L/t$。对每个钟率对 $(x,y)$，相应的差为

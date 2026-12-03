@@ -120,6 +120,32 @@ $E$ 在 $\arccos(2/\pi)$ 处最大。低于最大值时，记 $b_-<b_+$ 为 $E(b
 
 对已知高度 $\gamma>0$ 的 $\rho=\sigma+i\gamma$，Cayley 尺度满足 $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$。它在 $\sigma\in[0,1]$ 上严格递减，经典 RH 输入给出 $R=1$。固定高度扰动图册尺度时，反演在 $R=1$ 处的导数为 $-(\gamma^2+1/4)$。故在临界带中央附近恢复实部，局部误差增益为 $(\gamma^2+1/4)d^{-3}$ 阶。 [钉版 Cayley 范数判据](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
 
+### 一次相位在何种制备下能恢复 Cayley 尺度 {#ou-taiji-join-phase-scale-inverse}
+
+`ARGUED` 在太极上半弧 $z_R(t)=R(e^{it}-1)/2$ 标记接合点 $t=0$ 和已知归一化平面角 $0<\theta\le\pi$ 的端点。以较短大圆弧闭合。从立体投影原点返回时，短测地线在图册中是径向线，沿它有 $\operatorname{Im}(\bar z\,dz)=0$。正向相位取增角弧的联络环量，也就是反向闭路的水平提升相位。于是
+
+$$
+\Phi_R(\theta)=\frac12\int_0^\theta
+\frac{R^2\sin^2(t/2)}{1+R^2\sin^2(t/2)}\,dt
+=\frac{\theta}{2}-\frac{\arctan(\sqrt{1+R^2}\tan(\theta/2))}{\sqrt{1+R^2}}.
+$$
+
+$\theta=\pi$ 时取连续值。在积分内求导，得严格正的导数 $R\int_0^\theta\sin^2(t/2)/(1+R^2\sin^2(t/2))^2\,dt$。$R$ 从零增至无穷，读数从零严格增至 $\theta/2$。因此单相位即可确定 $R$，无需预先标定长度单位。若再给圆球弧长差，便能用子弧公式确定圆球半径。固定内部 $R$ 时，小角展开为 $\Phi_R=R^2\theta^3/24+O(\theta^5)$，反演微分增益为 $12/(R\theta^3)(1+O(\theta^2))$。固定 $\theta>0$ 时，小尺度相位为 $R^2(\theta-\sin\theta)/4+O(R^4)$。尺度很大时，相位缺口为 $\theta/2-\Phi_R=\pi/(2R)+O(R^{-2})$。
+
+另取都离开接合点的标记 $0<\theta_a<\theta_b\le\pi$。记 $l=\cot(\theta_b/2)$、$h=\cot(\theta_a/2)$、$p=lh$、$w=h-l$、$Y=1+R^2$，再令 $u=w/(Y+p)$、$v=\sqrt Y\,u$。经度半跨为 $\arctan v$，正向相位为 $\arctan u-Y^{-1/2}\arctan v$。尺度在两个端点极限下，相位都趋零。尺度大时首项为 $w^3/(3R^4)$。
+
+相位关于 $R$ 恰有一个最大点。求导可得
+
+$$
+\frac{d\Phi}{dY}=\frac{v^3}{2Y^{3/2}(1+v^2)}\bigl(K(v)-J(Y)\bigr),\quad
+K(v)=\int_0^1\frac{1-t^2}{1+v^2t^2}\,dt,\quad
+J(Y)=\frac{2(Y-1)}{(Y+p)(1+u^2)}.
+$$
+
+$J$ 从零增至二，且 $0<K<2/3$。$v$ 增加时 $K$ 递减。$v$ 递减时，从积分式得 $(\log K)'<-2v'/v\le1/(Y+p)$。在 $J\le2/3$ 的区段，$1/(1+u^2)\le(Y+p)/(3(Y-1))$，故 $(Y+p)(\log J)'=(p+1)/(Y-1)+2u^2/(1+u^2)\ge4/3+(p+1)/(3(Y-1))>1$。因此 $J/K$ 在 $J$ 达到 $2/3$ 之前严格递增并穿过一，此后始终大于一。对这两个标记端点，任何严格介于零和最大值之间的相位恰有两个尺度原像。输入经典 RH 时，指定尺度为 $R=1$。
+
+交点满足 $J'>K'$，且对应 $R_*>0$，因此 $\Phi_{RR}(R_*)<0$。若相位缺口为 $s=\Phi(R_*)-\Phi>0$，两支局部原像为 $R_* \pm \sqrt{2s/|\Phi_{RR}(R_*)|}+O(s)$。即使另有读数确定所在支，最大值附近的尺度反演也只有平方根分辨率。
+
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
