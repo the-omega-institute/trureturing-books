@@ -1,8 +1,12 @@
-"""Exact checks for the large-prime removal bound of Appendix C.13.4.
+"""Exact checks for the two-layer large-prime removal bound of Appendix C.13.4.
 
 Notation of the appendix: c(u) is the binary depth, h_i the harmonic sum of the block
 [2^i, 2^(i+1)), q = 2^j, m_p the least m with p^q <= 2^m, w(p) = m_p/q, R = L+1, M = 2r,
-lambda = h_10 - 2^(-11), C = 11/4 + 17/7 = 145/28.
+lambda = h_10 - 2^(-11), C = 11/4 + 17/7 = 145/28, W_k the reciprocal sum of the primes in
+[2^k, 2^(k+1)), and
+    gamma(d) = alpha d - alpha_0 - (theta_2 d^2 + theta_1 d + theta_0)/R,
+    alpha = lambda - h_j/q,  alpha_0 = g_j/q,  theta_2 = (1 + 1/q) h_j/2,
+    theta_1 = (1 + 1/q)(h_j/2 + g_j) + C h_j,  theta_0 = C g_j.
 
 Part 1 (two-sided dyadic estimate).  For q = 512 and 2 <= K <= 17 it checks
     K - 11/4 < beta_K < (1 + 1/q) K + 17/7,   beta_K = sum of w(p)/p over primes p < 2^(K+1),
@@ -11,23 +15,31 @@ with every 1/p rounded in the direction that makes the check harder.
 Part 2 (the chain on actual primes).  For a few (L, j, r), with S the primes below 2^(L+1),
 it evaluates as exact rationals
     P_S (M - mu) <= (1/q) sum_t T(t) <= sum_tau (H(2^(tau+1)-1) - N(tau))
-                 <= sum_tau H - sum_k W_k sum_tau H(2^min(tau-k,k) - 1)
-                 <= sum_tau H - lambda sum_k W_k I(k)
-                 <= sum_tau H - lambda (Xi - psi(R) (C + L/q))
-                 <= h_j r (2r+1) + 2 g_j r - lambda (Xi_0 - psi(R) (C + L/q)),
-where N(tau) is the reciprocal sum of the integers below 2^(tau+1) that are not S-smooth and
-Xi_0 is the polynomial lower bound of Xi, and checks every inequality.
+                 <= sum_tau H - sum_k W_k sum_tau E(tau, k)
+                 <= sum_tau H - sum_k W_k sum_tau (H(2^min(tau-k,k) - 1) + max(G(tau-k, k), 0))
+                 <= sum_tau H - sum_k W_k (lambda I(k) + S(k))
+                 <= sum_tau H - lambda (Xi - psi(R) e) - (Xi' - Phi(R) e)
+                 <= h_j r (2r+1) + 2 g_j r - lambda (Xi_0 - psi(R) e) - (Xi'_0 - Phi(R) e),
+where e = C + L/q, N(tau) is the reciprocal sum of the integers below 2^(tau+1) that are not
+S-smooth, E(tau, k) the reciprocal sum of the e < 2^(tau-k) with all prime factors below 2^k,
+G(n, k) the second-layer term (zero for n <= k), S(k) the sum of max(gamma(d), 0) over
+1 <= d <= M-1-2k, Phi(k) = S(k)/(k+1), Xi' the sum of Phi(k) over R <= k < r, and Xi_0, Xi'_0
+the closed lower bounds of Xi, Xi'.  It checks every inequality.  For these small L every
+gamma(d) is negative, so a second run checks the second-layer bound where it is positive:
+    G(n, k) > alpha (n-k) - alpha_0 - (theta_2 (n-k)^2 + theta_1 (n-k) + theta_0)/k
+for q = 512 and 16 <= k < n <= 20, on the actual primes below 2^20 with directed rounding.
 
-Part 3 (constants).  With j = 9, a = 63/50, b0 = 39/4 and r = R + ceil(R/4) it checks
-    U_0(r, R) <= (a (R-1) + b0) (2r - mubar)   for every R >= 16,
-where U_0 is the last line of Part 2 and mubar = (1 + 1/q)(R-1) + 9/2 + 3/(8q).  After
-multiplication by R+1 the difference is a cubic polynomial in s = ceil(R/4) on each residue
-class of R modulo 4; its value and its first three differences at the first s are not
-positive, and a fifth value confirms that the third difference is constant.  It then checks
-    (a L + b0) L/(L-1) <= a L + 12 for L >= 15,  and
-    prod_{p < 2^(L+1)} p/(p-1) * L/(L-1) < a L + 12 for 2 <= L <= 14.
+Part 3 (constants).  With j = 9, a = 5/4, b0 = 9 and r = ceil(3R/2) it checks, for R >= 16,
+that gamma(d) > 0 for 1 <= d <= R, so that S(k) is the cubic Q(M-1-2k), and
+    U_2(r, R) <= (a (R-1) + b0) (2r - mubar)   for every R >= 16,
+where U_2 is the last line of Part 2 and mubar = (1 + 1/q)(R-1) + 9/2 + 3/(8q).  After
+multiplication by R (R+1) (R+r+1) the difference is a polynomial of degree 5 in s on each
+parity class R = 2s, 2s+1; its value and its first five differences at the first s are not
+negative, and two more values confirm that the sixth difference vanishes.  It then checks
+    (a L + b0) L/(L-1) <= a L + 11 for L >= 15,  and
+    prod_{p < 2^(L+1)} p/(p-1) * L/(L-1) < a L + 11 for 2 <= L <= 14.
 
-Run with Python, no third-party package (a few seconds):
+Run with Python, no third-party package (about ten seconds):
     python large-prime-removal-certificate.py"""
 from fractions import Fraction as F
 from math import lcm
@@ -85,10 +97,40 @@ def psi(r, big_r):
     return F(big_r * (4 * r - 3 * big_r - 1), 2 * (big_r + 1))
 
 
-def closed(j, r, big_r):
+def second_layer(j):
+    """The coefficients (alpha, alpha_0, theta_2, theta_1, theta_0) of gamma."""
+    q, hj = 2 ** j, H_BLOCK[j]
+    gj = sum(H_BLOCK[i] - hj for i in range(j))
+    return LAM - hj / q, gj / q, (1 + F(1, q)) * hj / 2, (1 + F(1, q)) * (hj / 2 + gj) + C * hj, C * gj
+
+
+def gamma(j, scale, d):
+    al, al0, th2, th1, th0 = second_layer(j)
+    return al * d - al0 - (th2 * d * d + th1 * d + th0) / scale
+
+
+def cubic(j, big_r, top):
+    """Q(D) = sum of gamma(d) over 1 <= d <= D."""
+    al, al0, th2, th1, th0 = second_layer(j)
+    pairs, squares = F(top * (top + 1), 2), F(top * (top + 1) * (2 * top + 1), 6)
+    return al * pairs - al0 * top - (th2 * squares + th1 * pairs + th0 * top) / big_r
+
+
+def xi2_0(j, r, big_r):
+    """Xi'_0 = 2/(R+r+1) times the sum of Q(2i+1) over 0 <= i < m, m = r - R."""
+    al, al0, th2, th1, th0 = second_layer(j)
+    m = r - big_r
+    pairs, squares = F(m * (m + 1) * (4 * m - 1), 6), F(m * (m + 1) * (4 * m * m - 1), 6)
+    return 2 * (al * pairs - al0 * m * m - (th2 * squares + th1 * pairs + th0 * m * m) / big_r) / (big_r + r + 1)
+
+
+def closed(j, r, big_r, phi):
+    """U_2(r, R) with a given value of Phi(R)."""
     hj = H_BLOCK[j]
     gj = sum(H_BLOCK[i] - hj for i in range(j))
-    return hj * r * (2 * r + 1) + 2 * gj * r - LAM * (xi0(r, big_r) - psi(r, big_r) * (C + F(big_r - 1, 2 ** j)))
+    e = C + F(big_r - 1, 2 ** j)
+    return (hj * r * (2 * r + 1) + 2 * gj * r - LAM * (xi0(r, big_r) - psi(r, big_r) * e)
+            - (xi2_0(j, r, big_r) - phi * e))
 
 
 def chain(depth, j, r):
@@ -98,12 +140,14 @@ def chain(depth, j, r):
     spf = smallest_factor(top)
     den = lcm(*range(1, top + 1))
     weight = {p: (p ** q - 1).bit_length() for p in range(2, x + 1) if spf[p] == p}
-    value, smooth = [0] * (top + 1), [False] * (top + 1)
+    value, smooth, largest = [0] * (top + 1), [False] * (top + 1), [1] * (top + 1)
     smooth[1] = True
     hist = [0] * (q * m)
     hist[0] = den
     harmonic, smooth_sum, at = [0] * (m + 1), [0] * (m + 1), 1   # prefix sums at 2^t - 1
     prime_block = [0] * m
+    by_size = [[0] * (m + 1) for _ in range(m)]   # by_size[g][b]: 2^g <= e < 2^(g+1), largest prime factor of b bits
+    by_size[0][1] = den
     run_h = run_s = den
     for d in range(2, top + 1):
         if d == 2 ** at:
@@ -111,6 +155,8 @@ def chain(depth, j, r):
             at += 1
         p, inv = spf[d], den // d
         run_h += inv
+        largest[d] = max(p, largest[d // p])
+        by_size[d.bit_length() - 1][largest[d].bit_length()] += inv
         if p == d and d > x:
             prime_block[d.bit_length() - 1] += inv
         if p <= x and smooth[d // p]:
@@ -129,46 +175,100 @@ def chain(depth, j, r):
         p_s *= F(p, p - 1)
         mu += F(mp, q * (p - 1))
     all_h = F(sum(harmonic[1:]), den)
-    steps = [p_s * (m - mu), F(total, q * den), F(sum(smooth_sum[1:]), den)]
+    w = [F(v, den) for v in prime_block]
+    hsum = [F(v, den) for v in harmonic]                 # hsum[g] = H(2^g - 1)
     ks = range(big_r, m - 1)
-    steps.append(all_h - sum(F(prime_block[k], den) * F(sum(harmonic[min(t - k, k)] for t in range(k + 1, m)), den)
-                             for k in ks))
-    steps.append(all_h - LAM * sum(F(prime_block[k], den) * inner(m, k) for k in ks))
+
+    def rough_free(n, k):                                # E(tau, k) with n = tau - k
+        return F(sum(by_size[g][b] for g in range(n) for b in range(1, k + 1)), den)
+
+    def gain(n, k):                                      # G(n, k)
+        if n <= k:
+            return F(0)
+        return hsum[n] - hsum[k] - sum(w[kk] * hsum[n - kk] for kk in range(k, n))
+
+    def s_of(k):                                         # S(k)
+        return sum(max(gamma(j, big_r, d), F(0)) for d in range(1, m - 2 * k))
+
+    steps = [p_s * (m - mu), F(total, q * den), F(sum(smooth_sum[1:]), den)]
+    steps.append(all_h - sum(w[k] * rough_free(t - k, k) for k in ks for t in range(k + 1, m)))
+    steps.append(all_h - sum(w[k] * (hsum[min(t - k, k)] + max(gain(t - k, k), F(0)))
+                             for k in ks for t in range(k + 1, m)))
+    steps.append(all_h - sum(w[k] * (LAM * inner(m, k) + s_of(k)) for k in ks))
     xi = sum(F(inner(m, k), k + 1) for k in ks)
-    assert psi(r, big_r) == F(inner(m, big_r), big_r + 1) and xi > xi0(r, big_r)
-    steps.append(all_h - LAM * (xi - psi(r, big_r) * (C + F(depth, q))))
-    steps.append(closed(j, r, big_r))
+    xi2 = sum(s_of(k) / (k + 1) for k in range(big_r, r))
+    phi = s_of(big_r) / (big_r + 1)
+    e = C + F(depth, q)
+    assert psi(r, big_r) == F(inner(m, big_r), big_r + 1) and xi > xi0(r, big_r) and xi2 >= xi2_0(j, r, big_r)
+    steps.append(all_h - LAM * (xi - psi(r, big_r) * e) - (xi2 - phi * e))
+    steps.append(closed(j, r, big_r, phi))
     ok = all(a <= b for a, b in zip(steps, steps[1:]))
     print("  L = %d, q = %d, M = %d: %s  %s" % (depth, q, m, " <= ".join("%.3f" % s for s in steps), ok))
     return ok, min((float(b / a), n) for n, (a, b) in enumerate(zip(steps, steps[1:])))
 
 
-def constants(j=9, a=F(63, 50), b0=F(39, 4), b=F(12), first=16):
+def second_layer_on_primes(j=9, first=16, last=20, shift=96):
+    """G(n, k) > gamma with R replaced by k, for first <= k < n <= last, rounding against the claim."""
+    top = 2 ** last
+    sieve = bytearray([1]) * top
+    sieve[0:2] = b"\x00\x00"
+    for p in range(2, int(top ** 0.5) + 1):
+        if sieve[p]:
+            sieve[p * p::p] = bytearray(len(sieve[p * p::p]))
+    one = 1 << shift
+    low, high, w_high = [0] * last, [0] * last, [0] * last   # block sums of 1/d below and above; W_k above
+    for i in range(last):
+        for d in range(2 ** i, 2 ** (i + 1)):
+            floor = one // d
+            low[i] += floor
+            high[i] += floor + 1
+            if sieve[d]:
+                w_high[i] += floor + 1
+    ok, least = True, None
+    for k in range(first, last):
+        for n in range(k + 1, last + 1):
+            removed = sum(w_high[kk] * sum(high[:n - kk]) for kk in range(k, n))
+            g_low = F(sum(low[k:n]), one) - F(removed, one * one)
+            gap = g_low - gamma(j, k, n - k)
+            ok = ok and gap > 0
+            least = min(least, (gap, k, n)) if least else (gap, k, n)
+    print("  second layer on the primes below 2^%d: G(n, k) above its lower bound for %d <= k < n <= %d: %s"
+          % (last, first, last, ok))
+    print("  smallest gap %.4f at k = %d, n = %d; lower bound there %.4f"
+          % (float(least[0]), least[1], least[2], float(gamma(j, least[1], least[2] - least[1]))))
+    return ok
+
+
+def constants(j=9, a=F(5, 4), b0=F(9), b=F(11), first=16):
     q = 2 ** j
+    al, al0, th2, _, _ = second_layer(j)
+
     def length(big_r):
-        """2r - mubar for r = R + ceil(R/4); linear in s on each residue class."""
-        r = big_r + -(-big_r // 4)
-        assert big_r <= r and 2 * r <= 3 * big_r + 2
+        """2r - mubar for r = ceil(3R/2); linear in s on each parity class."""
+        r = -(-3 * big_r // 2)
+        assert big_r <= r and 2 * r <= 3 * big_r + 2 and 2 * (r - big_r) - 1 <= big_r
         return r, 2 * r - (1 + F(1, q)) * (big_r - 1) - F(9, 2) - F(3, 8 * q)
 
     def excess(big_r):
         r, den = length(big_r)
-        return (big_r + 1) * (closed(j, r, big_r) - (a * (big_r - 1) + b0) * den)
+        phi = cubic(j, big_r, 2 * (r - big_r) - 1) / (big_r + 1)
+        return big_r * (big_r + 1) * (big_r + r + 1) * ((a * (big_r - 1) + b0) * den - closed(j, r, big_r, phi))
 
-    ok = True
-    worst = None
-    for start in range(first, first + 4):
-        e = [excess(start + 4 * n) for n in range(5)]
-        d1 = [y - x for x, y in zip(e, e[1:])]
-        d2 = [y - x for x, y in zip(d1, d1[1:])]
-        d3 = [y - x for x, y in zip(d2, d2[1:])]
-        den0, den1 = length(start)[1], length(start + 4)[1]
-        ok = ok and d3[0] == d3[1] and e[0] <= 0 and d1[0] <= 0 and d2[0] <= 0 and d3[0] <= 0
+    # gamma is concave in d; R gamma(1) and gamma(R) increase with R because alpha > alpha_0, theta_2
+    sign = al > al0 and al > th2 and gamma(j, first, 1) > 0 and gamma(j, first, first) > 0
+    ok, worst = True, None
+    for start in (first, first + 1):
+        diffs = [[excess(start + 2 * n) for n in range(8)]]
+        for _ in range(7):
+            diffs.append([y - x for x, y in zip(diffs[-1], diffs[-1][1:])])
+        ok = ok and all(row[0] >= 0 for row in diffs[:6]) and diffs[6] == [0, 0] and diffs[7] == [0]
+        (r, den0), den1 = length(start), length(start + 2)[1]
         ok = ok and 0 < den0 < den1
-        slack = -e[0] / ((start + 1) * den0)
+        slack = diffs[0][0] / (start * (start + 1) * (start + r + 1) * den0)
         worst = min(worst, (slack, start)) if worst else (slack, start)
-    print("Part 3: U_0 <= (a (R-1) + b0)(2r - mubar) for all R >= %d with a = %s, b0 = %s: %s" % (first, a, b0, ok))
-    print("  smallest slack in b0 at the four starting values: %.4f at R = %d" % (float(worst[0]), worst[1]))
+    print("Part 3: gamma(d) > 0 for 1 <= d <= R and all R >= %d: %s" % (first, sign))
+    print("  U_2 <= (a (R-1) + b0)(2r - mubar) for all R >= %d with a = %s, b0 = %s: %s" % (first, a, b0, ok))
+    print("  smallest slack in b0 at the two starting values: %.4f at R = %d" % (float(worst[0]), worst[1]))
     depth0 = first - 1
     tail = (b - b0 - a) * depth0 >= b
     spf = smallest_factor(2 ** depth0)
@@ -184,15 +284,16 @@ def constants(j=9, a=F(63, 50), b0=F(39, 4), b=F(12), first=16):
     print("  (a L + b0) L/(L-1) <= a L + %s for L >= %d: %s" % (b, depth0, tail))
     print("  direct products for 2 <= L <= %d below a L + %s: %s, smallest margin %.4f at L = %d"
           % (depth0 - 1, b, direct, float(margin[0]), margin[1]))
-    return ok and tail and direct
+    return sign and ok and tail and direct
 
 
 if __name__ == "__main__":
     first = mertens()
-    print("Part 2: the seven quantities of the chain, left to right")
+    print("Part 2: the eight quantities of the chain, left to right")
     runs = [chain(*args) for args in ((3, 2, 4), (3, 2, 5), (3, 3, 6), (4, 2, 5), (4, 3, 7), (5, 2, 6), (5, 3, 8))]
     second = all(ok for ok, _ in runs)
     ratio, where = min(tight for _, tight in runs)
     print("  smallest ratio between neighbours: %.5f at step %d" % (ratio, where + 1))
+    second = second_layer_on_primes() and second
     third = constants()
     print("RESULT:", "as stated" if first and second and third else "NOT as stated")

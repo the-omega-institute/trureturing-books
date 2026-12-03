@@ -227,22 +227,26 @@ $A_j$ 随 $j$ 严格递减。经典分析给出 $h_j\to\log2$，所以这一族�
 **手工推导（`ARGUED`）加精确复算（`CERT`）。** 对每个整数 $n\ge16$，
 
 $$
-\frac{\sigma_1(n)}{n}<\frac{63}{50}L+12 .
+\frac{\sigma_1(n)}{n}<\frac54L+11 .
 $$
 
-它对每个 $L$ 都强于 $\frac32L+22$。它来自下面的一般不等式。记 $R=L+1$，$\lambda=h_{10}-2^{-11}$。取整数 $r$ 满足 $R\le r\le(3R+2)/2$，平均长度取 $M=2r$，并记
+它对每个 $L$ 都强于 $\frac32L+22$。它来自下面的一般不等式。记 $R=L+1$，$\lambda=h_{10}-2^{-11}$，$\delta=\frac{145}{28}+\frac Lq$。取整数 $r$ 满足 $R\le r\le(3R+2)/2$，平均长度取 $M=2r$，并记
 
 $$
-I(k)=\sum_{d=1}^{M-1-k}\min(d,k),\qquad \psi(k)=\frac{I(k)}{k+1},\qquad \Xi=\sum_{k=R}^{M-2}\psi(k).
+I(k)=\sum_{d=1}^{M-1-k}\min(d,k),\qquad \psi(k)=\frac{I(k)}{k+1},\qquad \Xi=\sum_{k=R}^{M-2}\psi(k),
 $$
 
-则对每个整数 $j\ge1$，
-
 $$
-P_S\,(2r-\mu)<h_j\,r(2r+1)+2g_jr-\lambda\Bigl(\Xi-\psi(R)\Bigl(\frac{145}{28}+\frac Lq\Bigr)\Bigr).
+\gamma(d)=\alpha d-\alpha_0-\frac{\theta_2d^2+\theta_1d+\theta_0}{R},\qquad \Phi(k)=\frac1{k+1}\sum_{d=1}^{M-1-2k}\max\bigl(\gamma(d),0\bigr),\qquad \Xi'=\sum_{k=R}^{r-1}\Phi(k),
 $$
 
-证明沿用上面的权重、平均与 $\mu$ 的上界。前四步证明一般不等式，后两步由它得到 $\frac{63}{50}L+12$。
+其中 $\alpha=\lambda-h_j/q$，$\alpha_0=g_j/q$，$\theta_2=\frac12\bigl(1+\frac1q\bigr)h_j$，$\theta_1=\bigl(1+\frac1q\bigr)\bigl(\frac12h_j+g_j\bigr)+\frac{145}{28}h_j$，$\theta_0=\frac{145}{28}g_j$。则对每个整数 $j\ge1$，
+
+$$
+P_S\,(2r-\mu)<h_j\,r(2r+1)+2g_jr-\lambda\bigl(\Xi-\psi(R)\,\delta\bigr)-\bigl(\Xi'-\Phi(R)\,\delta\bigr).
+$$
+
+含 $\Xi$ 的一项与含 $\Xi'$ 的一项分别来自下面的第一层与第二层扣除。证明沿用上面的权重、平均与 $\mu$ 的上界。前六步证明一般不等式，后两步由它得到 $\frac54L+11$。
 
 *两侧的二进估计。* 记 $\beta_K=\sum_{p<2^{K+1}}w(p)/p$。对每个整数 $K\ge2$，
 
@@ -258,21 +262,41 @@ $$
 
 $K=2$ 时后两项是 $3/7$ 与 $0$；$K\ge3$ 时 $(K+1)/N\le4/15$，括号为负。下界用相反方向的事实：$u\ge2^{c(u)}$ 给出 $N!\ge2^{(K-1)(N+1)+2}$，$p^q\le2^{m_p}$ 再给出 $\sum_pm_pv_p\ge q\bigl((K-1)(N+1)+2\bigr)$，而 $v_p=\sum_{i\ge1}\lfloor N/p^i\rfloor<N/(p-1)$。所以 $\sum_{p\le N}w(p)/(p-1)>K-1$，减去第 4 条的 $7/4$ 即得下界。
 
-*扣除。* 设 $\tau=\lfloor t/q\rfloor$，$k\ge R$。二进块 $[2^k,2^{k+1})$ 里的素数 $p$ 都大于 $x$。对这样的 $p$ 和整数 $1\le e<2^{\min(\tau-k,k)}$，乘积 $d=pe$ 小于 $2^{\tau+1}$，且不是 $S$-光滑数。由 $e<2^k\le p$，$p$ 是 $d$ 的最大素因子，$e=d/p$，所以不同的 $(p,e)$ 给出不同的 $d$，没有重复扣除。记 $W_k=\sum_{2^k\le p<2^{k+1}}1/p$，就有
+*扣除。* 设 $\tau=\lfloor t/q\rfloor$，$k\ge R$。二进块 $[2^k,2^{k+1})$ 里的素数 $p$ 都大于 $x$。取这样的 $p$ 和一个素因子都小于 $2^k$ 的整数 $1\le e<2^{\tau-k}$，乘积 $d=pe$ 小于 $2^{\tau+1}$，且不是 $S$-光滑数。$p$ 是 $d$ 的最大素因子，$e=d/p$，所以不同的 $(p,e)$ 给出不同的 $d$，没有重复扣除。记 $W_k=\sum_{2^k\le p<2^{k+1}}1/p$，并记 $E(\tau,k)$ 为这些 $e$ 的倒数和，就有
 
 $$
-T(t)\le\sum_{i\le\tau}h_i-\sum_{k=R}^{\tau-1}W_k\sum_{i<\min(\tau-k,k)}h_i .
+T(t)\le\sum_{i\le\tau}h_i-\sum_{k=R}^{\tau-1}W_k\,E(\tau,k) .
 $$
+
+*两层。* 记 $n=\tau-k$。小于 $2^k$ 的整数的素因子都小于 $2^k$，所以 $E(\tau,k)\ge\sum_{i<\min(n,k)}h_i$，这是第一层。$n>k$ 时，小于 $2^n$ 而有素因子不小于 $2^k$ 的整数可以写成 $p'e'$：$p'$ 是它的最大素因子，落在某个块 $[2^{k'},2^{k'+1})$ 里，$k\le k'<n$，而 $1\le e'<2^{n-k'}$。这些整数的倒数和至多 $\sum_{k'=k}^{n-1}W_{k'}\sum_{i<n-k'}h_i$，从 $\sum_{i<n}h_i$ 里减去它，得到 $E(\tau,k)$ 的另一个下界。两个下界合起来是
+
+$$
+E(\tau,k)\ge\sum_{i<\min(n,k)}h_i+\max\bigl(G(n,k),0\bigr),\qquad G(n,k)=\sum_{i=k}^{n-1}h_i-\sum_{k'=k}^{n-1}W_{k'}\sum_{i<n-k'}h_i ,
+$$
+
+其中 $n\le k$ 时两个和都是空的，$G(n,k)=0$。$G$ 是第二层。
 
 *$h_i$ 的有理下界。* 记 $\eta_N=\sum_{d=N+1}^{2N}1/d$。于是 $\eta_{N+1}-\eta_N=1/((2N+1)(2N+2))>0$，$h_i=\eta_{2^i}+2^{-i-1}$，$\lambda=\eta_{2^{10}}$。所以 $i\ge10$ 时 $h_i>\eta_{2^i}\ge\lambda$，$i<10$ 时 $h_i\ge h_{10}>\lambda$。又 $1/((2u+1)(2u+2))<\frac14\bigl(\frac1u-\frac1{u+1}\bigr)$，所以 $N<2^{10}$ 时 $\lambda-\eta_N<\frac14\bigl(\frac1N-2^{-10}\bigr)$。于是对每个 $N\ge1$ 有 $\eta_N>\lambda-1/(4N)$。
 
-*分部求和。* 对 $\tau<M$ 求和并用 $h_i>\lambda$，扣除的总量大于 $\lambda\sum_{k=R}^{M-2}W_kI(k)$。由 $w(p)\le c(p)+1$ 得 $W_k\ge(\beta_k-\beta_{k-1})/(k+1)$。逐项比较两个和得 $I(k)-I(k+1)=\min(M-1-k,k)-\max(0,M-2-2k)$，它在 $k\ge R$ 且 $M\le3R+2$ 时非负，所以 $\psi$ 在 $R\le k\le M-1$ 上不增，且 $\psi(M-1)=0$。置 $\varepsilon_k=\beta_k-k$，则
+*第二层的下界。* 设 $n>k\ge R$，$d=n-k$。由 $p^q\le2^{m_p}$，块 $[2^{k'},2^{k'+1})$ 里的素数满足 $w(p)\ge k'$，所以 $W_{k'}\le(\beta_{k'}-\beta_{k'-1})/k'$。调和比较对每个整数 $u\ge1$ 给出 $\sum_{i<u}h_i\le uh_j+g_j$。记 $F(k')=\bigl((n-k')h_j+g_j\bigr)/k'$，它为正，且随 $k'$ 递减。对 $k'$ 分部求和，再对 $\beta_{k'}$（$k'\ge k$）用上界、对 $\beta_{k-1}$ 用下界：
+
+$$
+\sum_{k'=k}^{n-1}W_{k'}\sum_{i<n-k'}h_i\le\sum_{k'=k}^{n-1}\bigl(\beta_{k'}-\beta_{k'-1}\bigr)F(k')<\Bigl(1+\frac1q\Bigr)\sum_{k'=k}^{n-1}F(k')+\Bigl(\frac{145}{28}+\frac{k-1}q\Bigr)F(k) .
+$$
+
+由 $1/k'\le1/k$，右端小于 $(\theta_2d^2+\theta_1d+\theta_0)/k+(dh_j+g_j)/q$。再由 $\sum_{i=k}^{n-1}h_i>\lambda d$ 与 $k\ge R$ 得
+
+$$
+G(n,k)>\gamma(n-k) .
+$$
+
+*分部求和。* 对 $\tau<M$ 求和。第一层用 $h_i>\lambda$，扣除的量大于 $\lambda\sum_{k=R}^{M-2}W_kI(k)$。第二层里 $\tau=2k+d$，$1\le d\le M-1-2k$，扣除的量不小于 $\sum_{k=R}^{r-1}W_k\,(k+1)\,\Phi(k)$。由 $w(p)\le c(p)+1$ 得 $W_k\ge(\beta_k-\beta_{k-1})/(k+1)$。逐项比较两个和得 $I(k)-I(k+1)=\min(M-1-k,k)-\max(0,M-2-2k)$，它在 $k\ge R$ 且 $M\le3R+2$ 时非负，所以 $\psi$ 在 $R\le k\le M-1$ 上不增，且 $\psi(M-1)=0$。置 $\varepsilon_k=\beta_k-k$，则
 
 $$
 \sum_{k=R}^{M-2}\psi(k)\bigl(\beta_k-\beta_{k-1}\bigr)=\Xi+\psi(M-2)\,\varepsilon_{M-2}-\psi(R)\,\varepsilon_{L}+\sum_{k=R}^{M-3}\bigl(\psi(k)-\psi(k+1)\bigr)\varepsilon_k .
 $$
 
-对 $k\ge R$ 用 $\varepsilon_k>-11/4$，对 $\varepsilon_L$ 用上界 $L/q+17/7$，右端大于 $\Xi-\psi(R)(145/28+L/q)$。与平均和调和比较合并，即得一般不等式。
+对 $k\ge R$ 用 $\varepsilon_k>-11/4$，对 $\varepsilon_L$ 用上界 $L/q+17/7$，右端大于 $\Xi-\psi(R)\,\delta$。$\Phi$ 非负，在 $R\le k\le r$ 上不增，且 $\Phi(r)=0$；把 $\psi$ 与 $M-1$ 换成 $\Phi$ 与 $r$，同一恒等式给出 $\sum_{k=R}^{r-1}\Phi(k)(\beta_k-\beta_{k-1})\ge\Xi'-\Phi(R)\,\delta$。与平均和调和比较合并，即得一般不等式。
 
 *主项。* 把 $I(k)=k\bigl(M-\frac{3k+1}2\bigr)+\frac12(2k+1-M)_+(2k-M)_+$ 代入并求和，其中 $t_+=\max(t,0)$：
 
@@ -286,29 +310,38 @@ $$
 \Xi>2\lambda r^2-2rR+\frac34R^2+(1+\lambda)r-\frac74R-\frac14-\frac{(2r+1)(r-R)}{R+1} .
 $$
 
-*取 $r$。* 当 $r/R$ 接近一个定值 $\kappa$ 时，一般不等式的右端除以 $2r-\bar\mu$，关于 $L$ 的首项系数是
+对 $\Xi'$，记 $m=r-R$，$Q(D)=\sum_{d=1}^{D}\gamma(d)$。$(k+1)\Phi(k)$ 与 $1/(k+1)$ 都随 $k$ 不增。两个同向单调的序列 $u_k$、$v_k$ 满足 $m\sum u_kv_k\ge\sum u_k\sum v_k$，这由 $\sum_{k,k'}(u_k-u_{k'})(v_k-v_{k'})\ge0$ 展开得到；而 $\sum_{k=R}^{r-1}1/(k+1)\ge m^2/\sum_{k=R}^{r-1}(k+1)=2m/(R+r+1)$。再由 $\max(\gamma,0)\ge\gamma$，
+
+$$
+\Xi'\ge\frac{2}{R+r+1}\sum_{i=0}^{m-1}Q(2i+1)=\frac{2}{R+r+1}\Bigl[\Bigl(\alpha-\frac{\theta_1}R\Bigr)\frac{m(m+1)(4m-1)}6-\frac{\theta_2}R\cdot\frac{m(m+1)(4m^2-1)}6-\Bigl(\alpha_0+\frac{\theta_0}R\Bigr)m^2\Bigr].
+$$
+
+*取 $r$。* 取 $j=9$ 与 $r=\lceil3R/2\rceil$，于是 $2m-1\le R$。$\gamma$ 是 $d$ 的凹函数；由 $\alpha>\alpha_0$ 与 $\alpha>\theta_2$，$R\,\gamma(1)$ 与 $\gamma(R)$ 都随 $R$ 递增，$R=16$ 时两者为正。所以 $R\ge16$ 时 $\gamma$ 在 $1\le d\le R$ 上为正，$\Phi(R)=Q(2m-1)/(R+1)$。`CERT` 复算程序用精确有理数核对三件事。其一，$R\ge16$ 时把 $\Xi$、$\Xi'$ 换成上面的下界后，一般不等式的右端不超过 $\bigl(\frac54L+9\bigr)(2r-\bar\mu)$：两端之差乘以 $R(R+1)(R+r+1)$ 后，在 $R$ 的每个奇偶类上是五次多项式，程序核对它在起点的值与各阶差分非负。所以 $L\ge15$ 时 $P_S<\frac54L+9$，乘以 $L/(L-1)$ 后不超过 $\frac54L+11$。其二，$2\le L\le14$ 时直接算出 $\prod_{p<2^{L+1}}p/(p-1)$，乘以 $L/(L-1)$ 后小于 $\frac54L+11$。其三，取 $L=3,4,5$ 并让 $S$ 为 $2^{L+1}$ 以下的全部素数，从 $P_S(M-\mu)$ 到一般不等式右端的每个中间不等式都成立；对 $q=512$ 与 $2\le K\le17$，两侧的二进估计成立；对 $q=512$ 与 $16\le k<n\le20$，用 $2^{20}$ 以下的素数算出的 $G(n,k)$ 大于 $\gamma(n-k)$ 中把 $R$ 换成 $k$ 所得的值，这是“第二层的下界”在用 $k\ge R$ 之前的形式。[复算程序](../assets/large-prime-removal-certificate.py)
+
+第二层不能省。只扣第一层并让 $r/R$ 接近一个定值 $\kappa$ 时，右端除以 $2r-\bar\mu$，关于 $L$ 的首项系数是
 
 $$
 a_j(\kappa)=\frac{2(h_j-\lambda^2)\kappa^2+2\lambda\kappa-\frac34\lambda+\frac{\lambda}{q}\bigl(2\kappa-\frac32\bigr)}{2\kappa-1-\frac1q}.
 $$
 
-取 $j=9$ 与 $r=R+\lceil R/4\rceil$，此时 $a_9(5/4)<1.2558$。`CERT` 复算程序用精确有理数核对三件事。其一，$R\ge16$ 时把 $\Xi$ 换成上面的下界后，一般不等式的右端不超过 $\bigl(\frac{63}{50}L+\frac{39}4\bigr)(2r-\bar\mu)$，所以 $L\ge15$ 时 $P_S<\frac{63}{50}L+\frac{39}4$，乘以 $L/(L-1)$ 后不超过 $\frac{63}{50}L+12$。其二，$2\le L\le14$ 时直接算出 $\prod_{p<2^{L+1}}p/(p-1)$，乘以 $L/(L-1)$ 后小于 $\frac{63}{50}L+12$。其三，取 $L=3,4,5$ 并让 $S$ 为 $2^{L+1}$ 以下的全部素数，从 $P_S(M-\mu)$ 到一般不等式右端的每个中间不等式都成立；对 $q=512$ 与 $2\le K\le17$，两侧的二进估计成立。[复算程序](../assets/large-prime-removal-certificate.py)
 
-同样的论证对每个 $i$ 给出下界 $h_i-2^{-i-1}$，可以代替 $\lambda$。令 $i\to\infty$、$j\to\infty$，经典分析给出 $a_j(\kappa)\to\log2\cdot\frac{2(1-\log2)\kappa^2+2\kappa-3/4}{2\kappa-1}$。它在 $\kappa=\frac12+\frac12\sqrt{1+\frac1{2(1-\log2)}}\approx1.3108$ 处最小，所以只扣这一层时，乘法常数的下确界是
+同样的论证对每个 $i$ 给出下界 $h_i-2^{-i-1}$，可以代替 $\lambda$。令 $i\to\infty$、$j\to\infty$，经典分析给出 $a_j(\kappa)\to\log2\cdot\frac{2(1-\log2)\kappa^2+2\kappa-3/4}{2\kappa-1}$。它在 $\kappa=\frac12+\frac12\sqrt{1+\frac1{2(1-\log2)}}\approx1.3108$ 处最小，所以只扣第一层时，乘法常数的下确界是
 
 $$
-\log2\cdot\Bigl(2-\log2+\sqrt{(1-\log2)\bigl(\tfrac32-\log2\bigr)}\Bigr)\approx1.2507 .
+\log2\cdot\Bigl(2-\log2+\sqrt{(1-\log2)\bigl(\tfrac32-\log2\bigr)}\Bigr)\approx1.2507>\frac54 .
 $$
 
-另一方面，[`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) 说明对任意 $\varepsilon>0$ 都有任意大的 $n$ 满足 $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$，而 $\log\log n\ge L\log2+\log\log2$。因此任何对全部 $n$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都必须有 $a\ge e^\gamma\log2\approx1.2345$。扣一层后的下确界与这个下界只差因子 $1.013$；不扣时差 $2/e^\gamma\approx1.123$。
+加上第二层并取 $r=\lceil3R/2\rceil$，$j=9$ 时首项系数小于 $1.2452$；在同一极限下它趋于 $\log2\cdot\bigl(\frac{67}{20}-\frac94\log2\bigr)\approx1.2410$。
 
-**手工推导（`ARGUED`）。** 扣除步骤只用了 $e<p$ 的那些 $d=pe$。最大素因子为 $p$ 的整数里，$e$ 可以取遍素因子不超过 $p$ 的一切整数；把这一恒等式逐层展开，上界与下界交替出现。把素数倒数和换成积分以后，展开到第 $s$ 层得到的乘法常数是 $c_s\log2$，其中
+另一方面，[`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) 说明对任意 $\varepsilon>0$ 都有任意大的 $n$ 满足 $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$，而 $\log\log n\ge L\log2+\log\log2$。因此任何对全部 $n$ 成立的界 $\sigma_1(n)/n\le aL+b$ 都必须有 $a\ge e^\gamma\log2\approx1.2345$。$\frac54$ 与这个下界只差因子 $1.013$；不扣时差 $2/e^\gamma\approx1.123$。
+
+**手工推导（`ARGUED`）。** 上面的两层是同一个恒等式的前两步：最大素因子为 $p$ 的整数 $d=pe$ 里，$e$ 取遍素因子不超过 $p$ 的一切整数。把它逐层展开，上界与下界交替出现。把素数倒数和换成积分以后，展开到第 $s$ 层得到的乘法常数是 $c_s\log2$，其中
 
 $$
 e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
-这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$，所以在这一极限下，逐层加深时乘法常数趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，而 $e^\gamma\log2\approx1.23455$。第二层起的有理证明本书没有给出。
+这里 $\rho$ 是 Dickman 函数，推导用到 $\int_0^\infty\rho=e^\gamma$（文献结果，未在本书形式化）。右端趋于 $e^\gamma$，所以在这一极限下，逐层加深时乘法常数趋于 $e^\gamma\log2$。数值上（`NUM`）$c_1\log2\approx1.25074$，$c_2\log2\approx1.23490$，而 $e^\gamma\log2\approx1.23455$。上面的有理证明用两层取到 $\frac54$，没有取到 $c_2\log2$；第三层起的有理证明本书没有给出。
 
 ## C.13.5 素数阶乘尺 {#ou-primorial-ruler}
 

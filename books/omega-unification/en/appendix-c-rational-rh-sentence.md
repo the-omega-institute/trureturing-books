@@ -227,22 +227,26 @@ $A_j$ decreases strictly in $j$. Classical analysis gives $h_j\to\log2$, so the 
 **Hand derivation (`ARGUED`) with exact recomputation (`CERT`).** For every integer $n\ge16$,
 
 $$
-\frac{\sigma_1(n)}{n}<\frac{63}{50}L+12 .
+\frac{\sigma_1(n)}{n}<\frac54L+11 .
 $$
 
-For every $L$ this is stronger than $\frac32L+22$. It follows from a general inequality. Write $R=L+1$ and $\lambda=h_{10}-2^{-11}$. Take an integer $r$ with $R\le r\le(3R+2)/2$, use the averaging length $M=2r$, and put
+For every $L$ this is stronger than $\frac32L+22$. It follows from a general inequality. Write $R=L+1$, $\lambda=h_{10}-2^{-11}$ and $\delta=\frac{145}{28}+\frac Lq$. Take an integer $r$ with $R\le r\le(3R+2)/2$, use the averaging length $M=2r$, and put
 
 $$
-I(k)=\sum_{d=1}^{M-1-k}\min(d,k),\qquad \psi(k)=\frac{I(k)}{k+1},\qquad \Xi=\sum_{k=R}^{M-2}\psi(k).
+I(k)=\sum_{d=1}^{M-1-k}\min(d,k),\qquad \psi(k)=\frac{I(k)}{k+1},\qquad \Xi=\sum_{k=R}^{M-2}\psi(k),
 $$
 
-Then, for every integer $j\ge1$,
-
 $$
-P_S\,(2r-\mu)<h_j\,r(2r+1)+2g_jr-\lambda\Bigl(\Xi-\psi(R)\Bigl(\frac{145}{28}+\frac Lq\Bigr)\Bigr).
+\gamma(d)=\alpha d-\alpha_0-\frac{\theta_2d^2+\theta_1d+\theta_0}{R},\qquad \Phi(k)=\frac1{k+1}\sum_{d=1}^{M-1-2k}\max\bigl(\gamma(d),0\bigr),\qquad \Xi'=\sum_{k=R}^{r-1}\Phi(k),
 $$
 
-The proof keeps the weights, the averaging step and the upper bound for $\mu$ from above. The first four steps prove the general inequality, and the last two derive $\frac{63}{50}L+12$ from it.
+where $\alpha=\lambda-h_j/q$, $\alpha_0=g_j/q$, $\theta_2=\frac12\bigl(1+\frac1q\bigr)h_j$, $\theta_1=\bigl(1+\frac1q\bigr)\bigl(\frac12h_j+g_j\bigr)+\frac{145}{28}h_j$ and $\theta_0=\frac{145}{28}g_j$. Then, for every integer $j\ge1$,
+
+$$
+P_S\,(2r-\mu)<h_j\,r(2r+1)+2g_jr-\lambda\bigl(\Xi-\psi(R)\,\delta\bigr)-\bigl(\Xi'-\Phi(R)\,\delta\bigr).
+$$
+
+The terms with $\Xi$ and with $\Xi'$ come from the first and the second layer of removal below. The proof keeps the weights, the averaging step and the upper bound for $\mu$ from above. The first six steps prove the general inequality, and the last two derive $\frac54L+11$ from it.
 
 *A two-sided dyadic estimate.* Write $\beta_K=\sum_{p<2^{K+1}}w(p)/p$. For every integer $K\ge2$,
 
@@ -258,21 +262,41 @@ $$
 
 For $K=2$ the last two terms are $3/7$ and $0$; for $K\ge3$ we have $(K+1)/N\le4/15$ and the bracket is negative. The lower bound uses the facts in the opposite direction: $u\ge2^{c(u)}$ gives $N!\ge2^{(K-1)(N+1)+2}$, then $p^q\le2^{m_p}$ gives $\sum_pm_pv_p\ge q\bigl((K-1)(N+1)+2\bigr)$, and $v_p=\sum_{i\ge1}\lfloor N/p^i\rfloor<N/(p-1)$. Hence $\sum_{p\le N}w(p)/(p-1)>K-1$, and subtracting the $7/4$ of item 4 gives the lower bound.
 
-*Removal.* Let $\tau=\lfloor t/q\rfloor$ and $k\ge R$. Every prime $p$ in the binary block $[2^k,2^{k+1})$ exceeds $x$. For such a $p$ and an integer $1\le e<2^{\min(\tau-k,k)}$, the product $d=pe$ is below $2^{\tau+1}$ and is not $S$-smooth. Since $e<2^k\le p$, the prime $p$ is the largest prime factor of $d$ and $e=d/p$, so distinct pairs $(p,e)$ give distinct $d$ and nothing is removed twice. With $W_k=\sum_{2^k\le p<2^{k+1}}1/p$ this gives
+*Removal.* Let $\tau=\lfloor t/q\rfloor$ and $k\ge R$. Every prime $p$ in the binary block $[2^k,2^{k+1})$ exceeds $x$. Take such a $p$ and an integer $1\le e<2^{\tau-k}$ whose prime factors are all below $2^k$. The product $d=pe$ is below $2^{\tau+1}$ and is not $S$-smooth. The prime $p$ is the largest prime factor of $d$ and $e=d/p$, so distinct pairs $(p,e)$ give distinct $d$ and nothing is removed twice. With $W_k=\sum_{2^k\le p<2^{k+1}}1/p$ and $E(\tau,k)$ the sum of the reciprocals of these $e$, this gives
 
 $$
-T(t)\le\sum_{i\le\tau}h_i-\sum_{k=R}^{\tau-1}W_k\sum_{i<\min(\tau-k,k)}h_i .
+T(t)\le\sum_{i\le\tau}h_i-\sum_{k=R}^{\tau-1}W_k\,E(\tau,k) .
 $$
+
+*Two layers.* Write $n=\tau-k$. Every integer below $2^k$ has all its prime factors below $2^k$, so $E(\tau,k)\ge\sum_{i<\min(n,k)}h_i$; this is the first layer. For $n>k$, an integer below $2^n$ with a prime factor at least $2^k$ can be written as $p'e'$, where $p'$ is its largest prime factor, lying in a block $[2^{k'},2^{k'+1})$ with $k\le k'<n$, and $1\le e'<2^{n-k'}$. The reciprocals of these integers sum to at most $\sum_{k'=k}^{n-1}W_{k'}\sum_{i<n-k'}h_i$, and subtracting this from $\sum_{i<n}h_i$ gives a second lower bound for $E(\tau,k)$. The two lower bounds together are
+
+$$
+E(\tau,k)\ge\sum_{i<\min(n,k)}h_i+\max\bigl(G(n,k),0\bigr),\qquad G(n,k)=\sum_{i=k}^{n-1}h_i-\sum_{k'=k}^{n-1}W_{k'}\sum_{i<n-k'}h_i ,
+$$
+
+where for $n\le k$ both sums are empty and $G(n,k)=0$. The term $G$ is the second layer.
 
 *A rational lower bound for $h_i$.* Write $\eta_N=\sum_{d=N+1}^{2N}1/d$. Then $\eta_{N+1}-\eta_N=1/((2N+1)(2N+2))>0$, $h_i=\eta_{2^i}+2^{-i-1}$ and $\lambda=\eta_{2^{10}}$. So $h_i>\eta_{2^i}\ge\lambda$ for $i\ge10$, and $h_i\ge h_{10}>\lambda$ for $i<10$. Moreover $1/((2u+1)(2u+2))<\frac14\bigl(\frac1u-\frac1{u+1}\bigr)$, so $\lambda-\eta_N<\frac14\bigl(\frac1N-2^{-10}\bigr)$ for $N<2^{10}$. Therefore $\eta_N>\lambda-1/(4N)$ for every $N\ge1$.
 
-*Summation by parts.* Summing over $\tau<M$ and using $h_i>\lambda$, the total removed exceeds $\lambda\sum_{k=R}^{M-2}W_kI(k)$. From $w(p)\le c(p)+1$ we get $W_k\ge(\beta_k-\beta_{k-1})/(k+1)$. Comparing the two sums term by term gives $I(k)-I(k+1)=\min(M-1-k,k)-\max(0,M-2-2k)$, which is nonnegative for $k\ge R$ and $M\le3R+2$, so $\psi$ does not increase on $R\le k\le M-1$, and $\psi(M-1)=0$. With $\varepsilon_k=\beta_k-k$,
+*A lower bound for the second layer.* Let $n>k\ge R$ and $d=n-k$. Since $p^q\le2^{m_p}$, every prime in the block $[2^{k'},2^{k'+1})$ has $w(p)\ge k'$, so $W_{k'}\le(\beta_{k'}-\beta_{k'-1})/k'$. The harmonic comparison gives $\sum_{i<u}h_i\le uh_j+g_j$ for every integer $u\ge1$. Put $F(k')=\bigl((n-k')h_j+g_j\bigr)/k'$, which is positive and decreases in $k'$. Sum by parts in $k'$, then use the upper bound for $\beta_{k'}$ with $k'\ge k$ and the lower bound for $\beta_{k-1}$:
+
+$$
+\sum_{k'=k}^{n-1}W_{k'}\sum_{i<n-k'}h_i\le\sum_{k'=k}^{n-1}\bigl(\beta_{k'}-\beta_{k'-1}\bigr)F(k')<\Bigl(1+\frac1q\Bigr)\sum_{k'=k}^{n-1}F(k')+\Bigl(\frac{145}{28}+\frac{k-1}q\Bigr)F(k) .
+$$
+
+Since $1/k'\le1/k$, the right-hand side is less than $(\theta_2d^2+\theta_1d+\theta_0)/k+(dh_j+g_j)/q$. With $\sum_{i=k}^{n-1}h_i>\lambda d$ and $k\ge R$ this gives
+
+$$
+G(n,k)>\gamma(n-k) .
+$$
+
+*Summation by parts.* Sum over $\tau<M$. In the first layer, $h_i>\lambda$ shows that the amount removed exceeds $\lambda\sum_{k=R}^{M-2}W_kI(k)$. In the second layer $\tau=2k+d$ with $1\le d\le M-1-2k$, and the amount removed is at least $\sum_{k=R}^{r-1}W_k\,(k+1)\,\Phi(k)$. From $w(p)\le c(p)+1$ we get $W_k\ge(\beta_k-\beta_{k-1})/(k+1)$. Comparing the two sums term by term gives $I(k)-I(k+1)=\min(M-1-k,k)-\max(0,M-2-2k)$, which is nonnegative for $k\ge R$ and $M\le3R+2$, so $\psi$ does not increase on $R\le k\le M-1$, and $\psi(M-1)=0$. With $\varepsilon_k=\beta_k-k$,
 
 $$
 \sum_{k=R}^{M-2}\psi(k)\bigl(\beta_k-\beta_{k-1}\bigr)=\Xi+\psi(M-2)\,\varepsilon_{M-2}-\psi(R)\,\varepsilon_{L}+\sum_{k=R}^{M-3}\bigl(\psi(k)-\psi(k+1)\bigr)\varepsilon_k .
 $$
 
-Use $\varepsilon_k>-11/4$ for $k\ge R$ and the upper bound $L/q+17/7$ for $\varepsilon_L$: the right-hand side exceeds $\Xi-\psi(R)(145/28+L/q)$. Combined with the averaging step and the harmonic comparison, this is the general inequality.
+Use $\varepsilon_k>-11/4$ for $k\ge R$ and the upper bound $L/q+17/7$ for $\varepsilon_L$: the right-hand side exceeds $\Xi-\psi(R)\,\delta$. The function $\Phi$ is nonnegative, does not increase on $R\le k\le r$, and $\Phi(r)=0$; with $\Phi$ and $r$ in place of $\psi$ and $M-1$, the same identity gives $\sum_{k=R}^{r-1}\Phi(k)(\beta_k-\beta_{k-1})\ge\Xi'-\Phi(R)\,\delta$. Combined with the averaging step and the harmonic comparison, this is the general inequality.
 
 *The main term.* Insert $I(k)=k\bigl(M-\frac{3k+1}2\bigr)+\frac12(2k+1-M)_+(2k-M)_+$, where $t_+=\max(t,0)$, and sum:
 
@@ -286,29 +310,38 @@ $$
 \Xi>2\lambda r^2-2rR+\frac34R^2+(1+\lambda)r-\frac74R-\frac14-\frac{(2r+1)(r-R)}{R+1} .
 $$
 
-*Choice of $r$.* When $r/R$ stays close to a fixed value $\kappa$, the right-hand side of the general inequality divided by $2r-\bar\mu$ has the leading coefficient, as a function of $L$,
+For $\Xi'$, write $m=r-R$ and $Q(D)=\sum_{d=1}^{D}\gamma(d)$. Both $(k+1)\Phi(k)$ and $1/(k+1)$ are non-increasing in $k$. Two sequences $u_k$, $v_k$ that are monotone in the same direction satisfy $m\sum u_kv_k\ge\sum u_k\sum v_k$, as the expansion of $\sum_{k,k'}(u_k-u_{k'})(v_k-v_{k'})\ge0$ shows; and $\sum_{k=R}^{r-1}1/(k+1)\ge m^2/\sum_{k=R}^{r-1}(k+1)=2m/(R+r+1)$. Since $\max(\gamma,0)\ge\gamma$,
+
+$$
+\Xi'\ge\frac{2}{R+r+1}\sum_{i=0}^{m-1}Q(2i+1)=\frac{2}{R+r+1}\Bigl[\Bigl(\alpha-\frac{\theta_1}R\Bigr)\frac{m(m+1)(4m-1)}6-\frac{\theta_2}R\cdot\frac{m(m+1)(4m^2-1)}6-\Bigl(\alpha_0+\frac{\theta_0}R\Bigr)m^2\Bigr].
+$$
+
+*Choice of $r$.* Take $j=9$ and $r=\lceil3R/2\rceil$, so that $2m-1\le R$. The function $\gamma$ is concave in $d$; since $\alpha>\alpha_0$ and $\alpha>\theta_2$, both $R\,\gamma(1)$ and $\gamma(R)$ increase with $R$, and both are positive at $R=16$. Hence for $R\ge16$ the function $\gamma$ is positive on $1\le d\le R$, and $\Phi(R)=Q(2m-1)/(R+1)$. The `CERT` program checks three things in exact rational arithmetic. First, for $R\ge16$, with $\Xi$ and $\Xi'$ replaced by the lower bounds above, the right-hand side of the general inequality is at most $\bigl(\frac54L+9\bigr)(2r-\bar\mu)$: after multiplication by $R(R+1)(R+r+1)$ the difference of the two sides is a polynomial of degree five on each parity class of $R$, and the program checks that its value and its differences of every order at the starting point are nonnegative. So $P_S<\frac54L+9$ for $L\ge15$, and after multiplication by $L/(L-1)$ this is at most $\frac54L+11$. Second, for $2\le L\le14$ it computes $\prod_{p<2^{L+1}}p/(p-1)$ directly, and the product times $L/(L-1)$ is less than $\frac54L+11$. Third, for $L=3,4,5$ with $S$ the set of all primes below $2^{L+1}$, every intermediate inequality from $P_S(M-\mu)$ to the right-hand side of the general inequality holds; the two-sided dyadic estimate holds for $q=512$ and $2\le K\le17$; and for $q=512$ and $16\le k<n\le20$, the value of $G(n,k)$ computed from the primes below $2^{20}$ exceeds the value of $\gamma(n-k)$ with $R$ replaced by $k$, which is the form of the second-layer lower bound before $k\ge R$ is used. [Verification program](../assets/large-prime-removal-certificate.py)
+
+The second layer cannot be dropped. With the first layer alone and $r/R$ close to a fixed value $\kappa$, the right-hand side divided by $2r-\bar\mu$ has the leading coefficient, as a function of $L$,
 
 $$
 a_j(\kappa)=\frac{2(h_j-\lambda^2)\kappa^2+2\lambda\kappa-\frac34\lambda+\frac{\lambda}{q}\bigl(2\kappa-\frac32\bigr)}{2\kappa-1-\frac1q}.
 $$
 
-Take $j=9$ and $r=R+\lceil R/4\rceil$; then $a_9(5/4)<1.2558$. The `CERT` program checks three things in exact rational arithmetic. First, for $R\ge16$, with $\Xi$ replaced by the lower bound above, the right-hand side of the general inequality is at most $\bigl(\frac{63}{50}L+\frac{39}4\bigr)(2r-\bar\mu)$; so $P_S<\frac{63}{50}L+\frac{39}4$ for $L\ge15$, and after multiplication by $L/(L-1)$ this is at most $\frac{63}{50}L+12$. Second, for $2\le L\le14$ it computes $\prod_{p<2^{L+1}}p/(p-1)$ directly, and the product times $L/(L-1)$ is less than $\frac{63}{50}L+12$. Third, for $L=3,4,5$ with $S$ the set of all primes below $2^{L+1}$, every intermediate inequality from $P_S(M-\mu)$ to the right-hand side of the general inequality holds; and the two-sided dyadic estimate holds for $q=512$ and $2\le K\le17$. [Verification program](../assets/large-prime-removal-certificate.py)
 
-The same argument gives the lower bound $h_i-2^{-i-1}$ for every $i$, and it can replace $\lambda$. Letting $i\to\infty$ and $j\to\infty$, classical analysis gives $a_j(\kappa)\to\log2\cdot\frac{2(1-\log2)\kappa^2+2\kappa-3/4}{2\kappa-1}$. This is smallest at $\kappa=\frac12+\frac12\sqrt{1+\frac1{2(1-\log2)}}\approx1.3108$, so with this single layer of removal the infimum of the multiplicative constant is
+The same argument gives the lower bound $h_i-2^{-i-1}$ for every $i$, and it can replace $\lambda$. Letting $i\to\infty$ and $j\to\infty$, classical analysis gives $a_j(\kappa)\to\log2\cdot\frac{2(1-\log2)\kappa^2+2\kappa-3/4}{2\kappa-1}$. This is smallest at $\kappa=\frac12+\frac12\sqrt{1+\frac1{2(1-\log2)}}\approx1.3108$, so with the first layer alone the infimum of the multiplicative constant is
 
 $$
-\log2\cdot\Bigl(2-\log2+\sqrt{(1-\log2)\bigl(\tfrac32-\log2\bigr)}\Bigr)\approx1.2507 .
+\log2\cdot\Bigl(2-\log2+\sqrt{(1-\log2)\bigl(\tfrac32-\log2\bigr)}\Bigr)\approx1.2507>\frac54 .
 $$
 
-In the other direction, [`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) shows that for every $\varepsilon>0$ there are arbitrarily large $n$ with $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$, while $\log\log n\ge L\log2+\log\log2$. Any bound $\sigma_1(n)/n\le aL+b$ valid for all $n$ must therefore have $a\ge e^\gamma\log2\approx1.2345$. The infimum after one layer of removal differs from this lower bound by the factor $1.013$ only; without removal the factor is $2/e^\gamma\approx1.123$.
+With the second layer and $r=\lceil3R/2\rceil$, the leading coefficient is below $1.2452$ for $j=9$; in the same limit it tends to $\log2\cdot\bigl(\frac{67}{20}-\frac94\log2\bigr)\approx1.2410$.
 
-**Hand derivation (`ARGUED`).** The removal step uses only the integers $d=pe$ with $e<p$. Among the integers with largest prime factor $p$, the cofactor $e$ runs over all integers whose prime factors do not exceed $p$; expanding this identity layer by layer produces upper and lower bounds in turn. After the sums of prime reciprocals are replaced by integrals, the expansion to layer $s$ yields the multiplicative constant $c_s\log2$, where
+In the other direction, [`gronwall_envelopes`](lean:D5/S3/Weil/GronwallLowerEnvelope.gronwall_envelopes) shows that for every $\varepsilon>0$ there are arbitrarily large $n$ with $\sigma_1(n)\ge(1-\varepsilon)e^\gamma n\log\log n$, while $\log\log n\ge L\log2+\log\log2$. Any bound $\sigma_1(n)/n\le aL+b$ valid for all $n$ must therefore have $a\ge e^\gamma\log2\approx1.2345$. The constant $\frac54$ differs from this lower bound by the factor $1.013$ only; without removal the factor is $2/e^\gamma\approx1.123$.
+
+**Hand derivation (`ARGUED`).** The two layers above are the first two steps of one identity: among the integers $d=pe$ with largest prime factor $p$, the cofactor $e$ runs over all integers whose prime factors do not exceed $p$. Expanding it layer by layer produces upper and lower bounds in turn. After the sums of prime reciprocals are replaced by integrals, the expansion to layer $s$ yields the multiplicative constant $c_s\log2$, where
 
 $$
 e^\gamma\le c_s\le e^\gamma+\frac1s\int_{s+1}^\infty(u-s-1)\,\rho(u)\,du ,
 $$
 
-with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$, so in this limit the multiplicative constant tends to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$ and $c_2\log2\approx1.23490$, while $e^\gamma\log2\approx1.23455$. This book does not give a rational proof from the second layer on.
+with $\rho$ the Dickman function; the derivation uses $\int_0^\infty\rho=e^\gamma$ (literature result, not formalized in this book). The right-hand side tends to $e^\gamma$, so in this limit the multiplicative constant tends to $e^\gamma\log2$ as the layers deepen. Numerically (`NUM`), $c_1\log2\approx1.25074$ and $c_2\log2\approx1.23490$, while $e^\gamma\log2\approx1.23455$. The rational proof above reaches $\frac54$ with two layers and does not reach $c_2\log2$; this book does not give a rational proof from the third layer on.
 
 ## C.13.5 The primorial ruler {#ou-primorial-ruler}
 
