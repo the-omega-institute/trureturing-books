@@ -360,7 +360,7 @@ $$
 
 `CERT` 有限复算枚举模 $105$ 的 $48$ 个单位类，并对八种符号输入的点质量核对反演。[单位类枚举的 `replay()`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363376739) · [点质量反演的 `replay()`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363455581)
 
-`MODEL` 如果仪器只比较抽到的路线，在两种设置间保持同一个 $n$。给定 $n$ 和两个删边配置，各设置从自己的允许有向最短路线中均匀有放回抽两次，四次抽样相互独立。每个设置只报告两条路线是否相同。[匿名路线采样协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363510385)
+`MODEL` 如果仪器只比较抽到的路线，在两种设置间保持同一个 $n$。给定 $n$ 和两个删边配置，各设置从自己的 $M_e$ 条最短有向负号回返路线中均匀有放回抽两次，四次抽样相互独立。每个设置只报告两条路线是否相同。[匿名路线采样协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363510385)
 
 `ARGUED` 同一设置中的相同指示量 $I$ 满足 $\Pr(I=1\mid M)=1/M$，故 $6I-2$ 对 $b=(4-M)/2$ 无偏。给定输入及两个删边配置，两设置的指示量独立，所以两个估计量的乘积对 $b_0b_i$ 无偏。[碰撞率与符号关联](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363510385)
 
