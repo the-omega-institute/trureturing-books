@@ -391,7 +391,15 @@ $\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
 
 两个参考设置总有一对有向角同读。取三个不同圈数，若它们不成等差数列，就能区分所有有向角。若成等差数列，公差为 $\ell$，可区分的条件恰为 $|\cos(\ell\eta)|\le1/4$。例如取 $(-2,-1,2)$，三维读数向量间的欧氏距离至少为相位弦长的 $0.0069245$ 倍。允许七圈后，$(-7,0,7)$ 把该系数提高到至少 $0.4269463$。这些证书来自两候选角 $m\pm h$ 的差分式，其在每个设置上的零点满足 $\sin(m-k\eta)[1+4\cos h\cos(m-k\eta)]=0$。[三次设置的分类与连续角度界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331328244)
 
-若两次曝光本身带独立的零均值高斯误差，记其共同方差为 $u>0$，观测记为 $A,B$，不同记录间误差独立。在第一曝光使用零圈参考 $k=0$，取非负权重 $\sum_i w_i=1$ 消去前六阶相位矩。若参考改为 $k$ 圈，下式估计的相对角余弦为 $\cos(\theta-k\eta)$。统计量 $2(A^2-u-1)B+2A(B^2-u-1)-2AB$ 的加权平均对每个 $\alpha,\theta$ 都无偏给出 $\cos\theta$。在所有满足此要求的至多三次多项式中，若把条件噪声方差再对两个角独立均匀平均，该式达到最小值 $(38u+52u^2+16u^3)\sum_i w_i^2$。取 $x=\sqrt2$ 与前 512 个正零点，使 $\sum_i w_i^2$ 最小的六阶校准权重全为正，等效样本数 $1/\sum_iw_i^2$ 约为 $470.0342634$。因此 $u=1$ 时，这套实验的平均条件方差约为 $106/470.0342634$。[最优三次去偏](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331259409) · [实际零点目录的权重](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331198964)
+若两次曝光 $A,B$ 带有方差为 $u>0$ 的独立零均值高斯误差，取零圈参考与消去前六阶相位矩的非负归一权重。统计量 $2(A^2-u-1)B+2A(B^2-u-1)-2AB$ 的加权平均对每个 $\alpha,\theta$ 都无偏给出 $\cos\theta$。参考若绕 $k$ 圈，估计量给出 $\cos(\theta-k\eta)$。在满足此要求的至多三次多项式中，对两个独立均匀的角再取平均，最小条件噪声方差为 $(38u+52u^2+16u^3)\sum_iw_i^2$。取 $x=\sqrt2$ 与前 512 个正零点，使 $\sum_iw_i^2$ 最小的六阶校准权重全为正，等效样本数 $1/\sum_iw_i^2\approx470.0342634$。在 $u=1$ 时，平均条件方差约为 $106/470.0342634$。不同记录的误差彼此独立。[最优三次去偏](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331259409) · [实际零点目录的权重](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331198964)
+
+**带噪设置标签的一次点击。** `MODEL` 采用经典黎曼猜想的冻结定理，记前面的单圈与双圈球腰自旋为 $q_1,q_2$。令 $a=4\arg(q_1\overline{q_2})$，用 $\tau=+1,-1$ 标记单圈与双圈路径。按解析重数和权重 $w(\gamma/T)$ 抽取一枚正零点纵坐标 $\gamma\le T$，其中 $w(x)=3/4+\mathbf 1_{(3/8,5/8]}(x)$。两端口的相位分别设为 $4\gamma\log2-\tau a/2$ 与 $4\gamma\log4+u\gamma/T+\tau a/2+e_T(\gamma)$。两路可各自拟合安装角 $\theta$ 和失谐 $u\in[3.26\pi,3.27\pi]$，共用零点表、加权窗和修正 $e_T$，且对固定 $B$ 有 $|e_T(\gamma)|\le B/T$。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+等概率抽取指令 $J\in\{0,1\}$，取隐藏设置 $H=0,\pi/2$，概率分别为 $3/4,1/4$，再给每个端口各抽取两个相位误差。这些抽取彼此独立，也与零点高度独立。每个相位误差相对于归一化圆周测度的密度为 $|1+e^{it}+e^{2it}+e^{3it}|^2/4$。记加噪后的单位端口为 $A,C$，令 $X=\mathbf 1_{\{\operatorname{Im}(e^{-i(\theta+H+J\pi/2)}C\overline A)>0\}}$。只保留 $(L,X)$，其中 $L$ 是以概率 $1/4$ 独立翻转后的指令标签。
+
+`ARGUED / CERT` 令 $r_j=\Pr(X=1\mid J=j)$，则标签为 $0,1$ 的两个点击事件的概率分别为 $(3r_0+r_1)/8$ 和 $(r_0+3r_1)/8$。噪声使中心化的点击率只保留 $1$ 和 $3$ 阶谐波。在复数读数 $-(r_1-1/2)+i(r_0-1/2)$ 中，带符号的陆道主谐波振幅随失谐严格变化，确定失谐后可从相位读取安装角。第三谐波及其导数的界保证加入它后仍可联合反演。[带符号的陆道估计](appendix-c.md#尖截断的陆道和)
+
+充分大的 $T$ 下，两路同分布当且仅当失谐相同、安装角之差 $\theta_+-\theta_-\equiv2a\bmod 2\pi$，其中 $2a\approx0.84133$ 弧度。即使两路各自拟合失谐，共用安装角时的总变差距离仍大于 $0.00036/\log T$，圆周安装角之差不超过 $a$ 时仍大于 $0.00018/\log T$。擦去标签后只剩平均点击率。对任意共用失谐，总存在某个共同安装角使两路平均点击率相等。[四格概率计算与一致界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7369762174)
 
 ### 两只零点时钟最多错开一个序号时 {#ou-waist-adjacent-clock-depth}
 
