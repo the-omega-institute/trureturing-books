@@ -63,9 +63,25 @@ $$
 
 素数和只取满足 $|\log(n/X)|\le1/T$ 的整数 $n$。非精确项有 $|\log(n/X)|\ge1/(2A)$，在本带宽内仅当 $X\ge\sqrt T/2$ 才会出现。直到 $X=T^{3/2}$，数整数即可给出每模态 $O(T^{-1/4})$ 的归一化权重。精确素数幂项沿用赋值论证，合计 $O(1/\log T)$。当 $X\ge T^{3/2}$ 时，区间长度与 $X/T$ 同阶。Brun–Titchmarsh 将其中的素数个数限制为 $O(X/(T\log T))$，而高次素数幂的间距给出总 von Mangoldt 权重 $o(X/T)$。因此每模态归一化素数权至多 $O(\sqrt X/(T\log T))$。对带标记模态盒作几何求和，这些高频项之和为 $O(\sqrt m\,30030^{H/2}/(T\log T))$。[模数为一的短区间素数估计](https://doi.org/10.1112/S0025579300004708)
 
-在此高度尺度把上文单词盒子的论证用于未标记和带标记分布。记 $L=\log T$，条件余弦的绝对值为 $O(\min\{1,,2^d/H+1/L+\sqrt m\,30030^{H/2}/(TL)\})$。对每个固定 $\eta>0$，当 $m\le T^2L^{2-\eta}$ 时，取 $H$ 为 $\log\log T$ 乘以依赖 $\eta$ 的充分小常数，上界化为 $O_\eta(\min\{1,2^d/\log\log T\})$。
+在此高度尺度把上文单词盒子的论证用于未标记和带标记分布。记 $L=\log T$，条件余弦的绝对值为 $O(\min\{1,2^d/H+1/L+\sqrt m\,30030^{H/2}/(TL)\})$。对每个固定 $\eta>0$，当 $m\le T^2L^{2-\eta}$ 时，取 $H$ 为 $\log\log T$ 乘以依赖 $\eta$ 的充分小常数，上界化为 $O_\eta(\min\{1,2^d/\log\log T\})$。
 
 截断也有逐词估计。当 $2^d\le c\log T$ 时，每个门词在所有尺度 $S\ge T$ 的质量都与 $64^{-d}$ 同阶。在 $S<|t|\le2S$ 上，$w_S$ 下有正常数界，$w_T$ 则为 $O((S/T)^{-6})$。对二进高度壳求和，并用 $Z_S/Z_T\asymp S\log S/(T\log T)$，可知截去 $|t|>UT$ 后每个门词的条件尾量为 $O(U^{-5}(1+\log U/\log T))$。保留部分重新归一化，条件均值的变化至多是该尾量的两倍。在最大保留高度 $Q$ 下，取 $U=(\log\log Q)^{1/5}$ 和 $T=Q/U$。于是对 $m\le Q^2(\log Q)^{2-\eta}$，有限加权样本上保持一致界 $O_\eta(\min\{1,2^d/\log\log Q\})$。相对恒零预测的均方损失改善至多是该上界的平方。
+
+## 等先验下最优的标签能否处理全部先验？ {#ou-marked-ray-tag-priors}
+
+`MODEL / ARGUED` 从截高以内的正零点纵坐标中独立、有放回地均匀抽取 $k$ 次，零点按解析重数计入。固定 $k$，令截高趋于无穷。极限中，每次抽样得到 64 个等概率六位符号词之一。两种共同深度将含 32、26、6 个词的三个散布组按相反次序排列。每次抽样取自身符号词的确定性二元标签，以已知概率 $0\le\eta\le1/2$ 翻转，翻转彼此独立且与抽样和深度独立。观测包括按精确散布排序的带噪标签位，以及抽样编号的排列。在任一深度下，编号排列均匀且与排序后的位串独立。给定排好序的组别序列，各秩上的词相互独立，且在各自组内均匀分布，因此每组标为一的词数决定带噪位串的分布。如果能用同一条随机规则从一个标签的输出模拟另一个标签在两种深度下的观测，就称前者在 Blackwell 意义下支配后者。这条规则可用于每种先验和决策损失。[标记射线的带噪秩模型](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-marked-ray-noisy-parity) · [有限实验的随机后处理与贝叶斯风险](lean:D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing)
+
+`ARGUED` 抽样两次时，奇偶标签在整个噪声区间内支配每种确定性标签。两位带噪奇偶标签不同时，位序给出偏差为 $1-2\eta$ 的深度信号。按一定概率舍弃这种信号或另行随机翻转，即可模拟任一备选标签。[两次抽样的模拟规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365128654)
+
+`CERT` 抽样四次或六次时，奇偶标签也在整个噪声区间内支配每种确定性标签。令 $P,Q$ 为某标签在两个深度下的词分布，在奇偶标签的每个似然比节点上比较函数 $\sum_y(P(y)-tQ(y))_+$。后验概率的凸序给出有限二元实验的 Blackwell 判据。整数 Bernstein 证书覆盖 3,118 类补码备选，四次抽样给出 31,180 次节点比较，六次抽样给出 109,130 次。一般偶数抽样次数的情形仍待确定。[四次与六次抽样的整数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365605003)
+
+`CERT` 抽样三次时，奇偶标签能模拟全部确定性标签，当且仅当 $\eta=0$ 或 $9/850\le\eta\le1/2$。在 $0<\eta<9/850$ 内，按补码归类后，唯一不能模拟的是只标记末组六个词的标签。在这个区间内，等先验下奇偶标签的误判率仍严格更低。[精确噪声阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365563828)
+
+`ARGUED` 抽样三次，取 $\eta=1/100$，正向深度的先验概率为 $1/301$，反向深度为 $300/301$。对这两个标签，干净位串中一的个数服从二项分布，并决定正向的阈值位串。反向深度将位串倒序。施加独立翻转后，对八种带噪位串逐一取两项先验加权似然中的较小者，再求和。奇偶标签和末组标签的贝叶斯误判率分别为 $1/301$ 和 $2047541261/616448000000$，相差 $458739/616448000000$。[模型与归一化](https://github.com/the-omega-institute/trureturing-experiments/blob/12f3609361fbfd8e20b0b3f0c757255638e7b4ec/experiments/ch39-omega-research/replay/native-axis-order/noisy-rank-prior.md)
+
+`EXT-LEAN` 对这个三次抽样实例，`Omega.NoisyRankPrior` 中的 `parityMass` 和 `rareMass` 核验两个整数似然总量，均为 32,768,000,000。`parityLoss` 和 `rareLoss` 核验两项损失的分子 32,768,000,000 和 32,760,660,176，`priorGap` 核验两者之差 7,339,824。两项损失及其差都按每单位 $1/9{,}863{,}168{,}000{,}000$ 的误判概率计数。重放使用 Lean 4.35.0 和 trureturing 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 `OmegaInit` 库，载入 `OmegaNoisyRankPrior` 与 `OmegaInit.Prelude`。五个根在空内核中可达 54 个声明，公理数为零。[五个严格 Lean 根声明](https://github.com/the-omega-institute/trureturing-experiments/blob/12f3609361fbfd8e20b0b3f0c757255638e7b4ec/experiments/ch39-omega-research/replay/native-axis-order/OmegaNoisyRankPrior.lean) · [重放程序](https://github.com/the-omega-institute/trureturing-experiments/blob/12f3609361fbfd8e20b0b3f0c757255638e7b4ec/experiments/ch39-omega-research/replay/native-axis-order/ReplayNoisyRankPrior.lean) · [严格重放记录](https://github.com/the-omega-institute/trureturing-experiments/blob/12f3609361fbfd8e20b0b3f0c757255638e7b4ec/experiments/ch39-omega-research/replay/native-axis-order/noisy-rank-prior.md#strict-replay)
+
+`ARGUED` 对每个固定奇数 $k\ge3$，当正翻转率 $\eta$ 充分小时，也可选取依赖于 $\eta$ 的先验，使末组标签严格优于奇偶。证明比较两个中央正序阈值词到反序词的最近距离，并按先验给这些词的似然加权。[奇数抽样次数的比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7365219882)
 
 ## 对两个翻转位重新做一次校准，能恢复什么？ {#native-two-rank-calibration-budget}
 

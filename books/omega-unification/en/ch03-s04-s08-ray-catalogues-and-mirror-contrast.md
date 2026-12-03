@@ -684,7 +684,6 @@ The return leg can contribute at most $qD$ proper time, so the outward leg must 
 The sum $s_1+s_2$ decreases with $y$ and equals $\sqrt{|1-2u|}$ at $y=v$. If this is below $a$, solving $s_1+s_2=a$ gives the second branch. Attaining the first branch requires lightlike motion in the shorter sampling interval. On the second branch with $p=0$, both outward segments are lightlike at the bound. For strictly timelike clocks at positive readings these boundary values are suprema. Zero proper time represents a piecewise lightlike limit. In particular, at laboratory time $T/4$ the bound reduces to $y_{\max}=\tfrac12\sqrt{q^2-p^2}$. For rational extent $\nu=1/3$ we have $r=3/5$ and $q=4/5$. A reunion reading of $3T/5$ allows at most $(\sqrt3/5)cD$ off axis at that instant, attained by an ideal polygonal route. At $4T/5$ the bound vanishes at every outward time. An endpoint clock and one time-stamped position reading can thus check one another.
 
 <a id="mirror-minimal-arc-composable-camera-slices"></a>
-
 **Can two photographs, each compatible with an endpoint clock, come from one route?** `MODEL` Use the [single-time excursion experiment](#mirror-minimal-arc-clock-transverse-excursion). Each leg takes $D=T/2$ and the outward axial displacement is $rcD$, with $0<r<1$ and $q=\sqrt{1-r^2}$. At times $u_iD$ on the outward leg, record transverse position vectors $z_i$ in units of $cD$, leaving the axial coordinates free. Take $0=u_0<\cdots<u_m=1$ and $z_0=z_m=0$. The elapsed proper time from departure to reunion is $BT$.
 
 `ARGUED` Write $\delta_i=u_i-u_{i-1}$ and $d_i=|z_i-z_{i-1}|$. Every $d_i$ must be at most $\delta_i$. Then put $s_i=\sqrt{\delta_i^2-d_i^2}$ and $C=\sum_i s_i$. The photographs and clock reading fit one piecewise causal route exactly when $0\le B\le q$ and
@@ -698,7 +697,6 @@ Given axial displacement $x_i$ in segment $i$, its proper time in units of $D$ i
 Take $r=3/5$ and $B=3/5$. At one third and two thirds of the outward leg the camera sees the clock $4cD/25$ from the axis. If the two transverse directions coincide, then $C=(2\sqrt{481}+25)/75$ and the largest possible $B$ is about $0.74751$. If they are opposite, $C=(2\sqrt{481}+7)/75$. The segments still permit causal travel, but their greatest $B$ is about $0.55806$, below the reunion reading. For angle $\theta\in[0,\pi]$ between the directions, the transverse displacement on the middle segment is $2(4/25)\sin(\theta/2)$. The criterion bounds $\theta$ by about $143.85^\circ$. A common rotation of the observing coordinates preserves that angle and the test.
 
 <a id="mirror-minimal-arc-simultaneous-peak-radii"></a>
-
 **Can one route attain the largest possible excursion at each of two observation times?** `MODEL` In the [multi-time composition test](#mirror-minimal-arc-composable-camera-slices), expose a camera at $uD$ and $(1-u)D$ on the outward leg, with $0<u<1/2$. Each exposure records only distance from the axis. Let $a=\sqrt{r^2+\max(2B-q,0)^2}$. We seek the greatest possible value of the smaller of the two normalized radii.
 
 `ARGUED` If both radii are at least $y$, the first and last segment each have $s_i\le\sqrt{u^2-y^2}$, and the middle one has $s_i\le1-2u$. Using the same transverse vector of length $y$ in both photographs attains all three bounds together. Hence the requested radius is
@@ -716,7 +714,6 @@ With a single exposure, reaching the light-cone radius $u$ requires $a^2\le1-2u$
 Take $r=B=3/5$, $q=4/5$ and $u=1/5$. Each exposure separately allows radius $cD/5$. With freely chosen azimuths, the largest radius one route can reach on both exposures is $cD\sqrt{(3\sqrt{13}-9)/50}\simeq0.190612\,cD$. Three timelike straight outward segments and a straight return attain the joint bound. Allowing the observing direction to vary still leaves the two exposures drawing on the same intervening travel time.
 
 <a id="mirror-minimal-arc-camera-quarter-power"></a>
-
 **How far can a small camera-position error move the inferred clock ceiling?** `MODEL` In the [single outward exposure](#mirror-minimal-arc-clock-transverse-excursion), fix $0<u<1$ and $0<r<1$. Compare two feasible transverse radii $y,y'$ in units of $cD$ with $|y-y'|\le e$. Put $C(y)=\sqrt{u^2-y^2}+\sqrt{(1-u)^2-y^2}$ and $q=\sqrt{1-r^2}$. The greatest possible reunion clock reading as a fraction of laboratory duration is
 
 $$
@@ -918,6 +915,9 @@ The advantage is strict exactly for $0<k<32/49$, where the optimal $x$ lies in t
 - <a id="mirror-arc-octant-ten-path-rh-memory-readout"></a> [Can a single terminal intensity reveal what the midpoint recorded about ten equal-terminal paths?](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-path-rh-memory-readout)
 - <a id="mirror-arc-octant-entangled-two-midpoint-payloads"></a> [Can two payloads passing through the same gate expose both sign bits perfectly at the midpoint?](appendix-g-native-phase-readouts.md#mirror-arc-octant-entangled-two-midpoint-payloads)
 - <a id="mirror-arc-octant-ten-route-information-and-interference"></a> [How much interference can ten equal-terminal histories retain after a midpoint memory records their paths?](appendix-g-native-phase-readouts.md#mirror-arc-octant-ten-route-information-and-interference)
+- [Inversion and conditioning at classical zeros](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ninety-classical-zero-memory-certificate)
+- [Port fluctuations, attention weights, and observer memory](appendix-g-native-phase-readouts.md#mirror-arc-octant-zero-variance-memory-dimension)
+- [Distinguishing native gates with a finite number of calls](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-uses-all-native-labels)
 - <a id="mirror-arc-octant-unital-first-zero-floor"></a> [Can a sequence of cuts erase the first zero from a single port?](appendix-g-octant-gate-area.md#mirror-arc-octant-unital-first-zero-floor)
 - <a id="mirror-arc-octant-adaptive-rational-dark-port"></a> [Can an observer who carries the selected boundary address into the next frame tune one port exactly dark?](appendix-g-octant-gate-area.md#mirror-arc-octant-adaptive-rational-dark-port)
 - <a id="mirror-arc-octant-dark-port-address-bits"></a> [How many bits must survive a frame reset for exact selection of a dark port?](appendix-g-octant-gate-area.md#mirror-arc-octant-dark-port-address-bits)
