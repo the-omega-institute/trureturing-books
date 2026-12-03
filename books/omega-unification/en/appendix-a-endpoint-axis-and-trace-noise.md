@@ -296,6 +296,257 @@ The earlier [frame-lifetime comparison for routes with different principal angle
 
 Zero calls have error $1/2$. If $a=0$ or $\kappa=1$, the ordinary channels coincide and every budget still has error $1/2$. Even with $m\ge1$, if external resets force every block to have length one, the two labels have identical Haar-averaged channels and no strategy across blocks obtains information. Thus selectable lengths and independent new frames are substantive hypotheses. Readout and storage retain the preceding noiseless channel model; call count is not physical gate count or elapsed time, and the result supplies no extension to arbitrary frame distributions or actual hardware.
 
+## Finite native shared frames: preserved budgets and different exact risks {#ou-body-native-shared-frame}
+
+`MODEL / ARGUED` Replacing the hidden Haar frame by an exactly uniform native tetrahedral frame preserves the averaged one-call channel, the absence of information with independent frames, and the lifetime budget above. At small angles, the optimal risks for any fixed schedule also admit a uniform comparison bound. The exact finite-angle Haar risk for one pair, however, need not survive. We give the model-internal arguments and compare two native sampling laws on the actual waist branch.
+
+**Native conjugation and route supply.** Use the existing [native Hamiltonian slots and bilateral encoding](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-native-timing): for a native unit $c$, the diagonal slot $H_{c,c}$ implements $D_c(q)=cq\bar c$ on encoded spinors. For an address $(A,B)$ from the eight half-units, apply $D_{\bar B}$ first and $D_A$ second, obtaining
+
+$$
+D_A D_{\bar B}(q)=(A\bar B)q\overline{A\bar B}.
+$$
+
+Both slots are native, since $\bar B$ remains among the eight labels. The [existing address reweighting](appendix-a-native-haar-moment-denominators.md#ou-native-projective-sixth-moment) assigns probability $1/96$ to each address of even Hamming distance and $1/48$ to each odd address. Each of the four coordinate lines has eight even preimages; each of the other eight lines has four odd preimages. Thus the projective line of $G=A\bar B$ is exactly uniform on $2T/\{\pm1\}$. An independent fair lift sign gives uniform $2T$ itself; conjugation does not require that sign.
+
+Route supply is a separate `MODEL` assumption: $U,V$ are supplied ordinary spinor channels, and the native words supply their common frame conjugation. This does not synthesize arbitrary continuous routes as finite TFT or bilateral $\Omega$-FRACTRAN words, and conjugation slots are not counted as route calls. Retain the access and storage resources above. The sampling law does not vary with the fixed route parameters, hypothesis or prior; each fresh draw is independent of all incoming block memory, with no frame-correlated side information.
+
+Write $T$ for the twelve conjugation rotations. Each $R\in T$ has a unique expression $D C^j$, where $j=0,1,2$, $C$ cyclically permutes the coordinates, and $D=\operatorname{diag}(s_1,s_2,s_3)$ with $s_i=\pm1$ and $s_1s_2s_3=1$. Drawing $D,j$ independently and uniformly gives $\mathbb E s_i=0$ and $\mathbb E s_i s_k=\delta_{ik}$. Averaging the cyclic permutations then yields
+
+$$
+\mathbb E_T R=0,\qquad
+\mathbb E_T(Ru)_i(Rv)_j=\frac{u\cdot v}{3}\delta_{ij}.
+$$
+
+Consequently, the earlier channel $\mathcal C_n=w^2\operatorname{Id}+a^2\mathcal P_n+wa\mathcal L_n$, for any unit axis, has average $w^2\operatorname{Id}+(a^2/3)\sum_i\mathcal P_{e_i}$, exactly as under Haar sampling. If every call has an independent fresh frame, replace each call by this common averaged channel. Induction in chronological order gives identical full processes under the two hypotheses. The induction retains all quantum memory and feedback records, so the data cannot update any prior; the equal-prior risk is $1/2$.
+
+**Lifetime budgets and risk transfer.** The preceding individual-call lower bound uses no sampling law; cancellation of the first block derivative uses only $\mathbb E R=0$; the second-derivative bound holds for each frame; and the singlet experiment also works for each frame. Its proof therefore gives, for $-1\le\kappa\le1-c_0$ and $0<c_0\le2$, uniformly over $m\ge1$,
+
+$$
+N_{\epsilon,T}^*(a,m,\kappa)
+=\Theta_{\epsilon,c_0}\!\left(\max\{a^{-1},(ma^2)^{-1}\}\right).
+$$
+
+The actual waist branch still uses the [classical RH input and Cayley calibration](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative): $a=(\sqrt2/384)\gamma^{-4}+O(\gamma^{-6})$ and $\kappa\to0$. Its budget remains $\Theta_\epsilon(\max\{\gamma^4,\gamma^8/m\})$. This step requires a vanishing first moment, rather than the full Haar distribution.
+
+The second moments give a stronger risk comparison. Fix one block length $L$ from the preceding model and all strategy rules. Replace each call angle by a variable $t$, write $T_{h,R}(t)$ for the block channel including all feedback records, and put $\theta=\arcsin a$. At zero, every product term of derivative order $j=1,2$ is homogeneous of degree $j$ in $R$: each generator $\mathcal L_{Rn}$ is linear in $R$, and the fixed instruments and record controls do not depend on $R$. The moment identities therefore match the averaged derivatives of orders zero, one and two under the two frame laws. This compares complete instruments; it never assumes that the frame stays uniform after conditioning on an observed within-block branch.
+
+For every real $t$, a single call has derivative of order $k$ bounded in diamond norm by $2^k$. The product rule and multinomial sum give
+
+$$
+\|T_{h,R}^{(3)}(t)\|_\diamond
+\le \sum_{k_1+\cdots+k_L=3}
+\frac{3!}{k_1!\cdots k_L!}\prod_{i=1}^L2^{k_i}
+=(2L)^3.
+$$
+
+Classical label control obeys the same bound on the direct-sum blocks retaining its records, including arbitrary ancillary registers. Let subscript $H$ denote normalized Haar frame sampling. The second-order Taylor formula for each averaged channel has integral remainder at most $(2L)^3\theta^3/6$. Hence, for each hypothesis,
+
+$$
+\|\overline T_{h,T}(\theta)-\overline T_{h,H}(\theta)\|_\diamond
+\le\frac83L^3\theta^3.
+$$
+
+Fresh frames are independent of incoming block memory, so telescope across blocks. For the same strategy and final binary measurement, each hypothesis's event probability changes by at most half the corresponding channel distance. Writing $R_T^*,R_H^*$ for the optimal equal-prior risks gives, for a fixed schedule,
+
+$$
+|R_T^*-R_H^*|\le\frac43\theta^3\sum_jL_j^3.
+$$
+
+The bound is uniform over all strategies, so it survives taking infima over their common choice set. Allow also schedules selected in advance with $L_j\le2m$ and $\sum_jL_j=N$. Since $\sum_jL_j^3\le4m^2N$,
+
+$$
+|R_T^*(N,m)-R_H^*(N,m)|\le\frac{16}3\theta^3m^2N.
+$$
+
+In particular, $ma=o(1)$ and $N=O((ma^2)^{-1})$ imply an $o(1)$ risk difference. For one reference and one test, write $D_T^*=1-2R_T^*$ for the optimal output half trace distance. Taking $L=2$ and using the pointwise singlet lower bound gives $p\le D_T^*\le p+O(a^3)$. Thus the optimal one-pair risk on the actual branch is
+
+$$
+R_{1,T}^*(\gamma)=\frac12-\frac{\gamma^{-8}}{73728}+O(\gamma^{-10}).
+$$
+
+This preserves the leading term. The exact optimum for the fixed physical axes at finite $\gamma$ remains undetermined.
+
+**Two calls already disprove the exact Haar identity.** Consider the assertion that the one-pair optimum under uniform $T$ is always $s^2/2$. Take $w=1/2$, $a=\sqrt3/2$, $u=(1,1,1)/\sqrt3$ and $v=-u$; both lifts are Hurwitz half-units. The reference-axis orbit under $T$ consists of the four sign vectors $\eta\in\{\pm1\}^3$ with $\eta_1\eta_2\eta_3=1$, each with probability $1/4$. Write
+
+$$
+U_\eta=\frac{I+\mathrm i\sum_j\eta_j\sigma_j}{2},\qquad
+\lvert J_\eta\rangle=(U_\eta\otimes I)\lvert\Phi^+\rangle,
+\qquad \lvert\Phi^+\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}.
+$$
+
+Their inner products are $(1+\eta\cdot\zeta)/4$. Distinct sign vectors have dot product $-1$, so the four $J_\eta$ are orthonormal. Apply the reference to half of a Bell pair and measure both registers to identify its channel exactly. This determines the two possible test channels as $U_\eta$ and $U_\eta^\dagger$. Query the test on another Bell pair. The conditional pure outputs have overlap $\operatorname{tr}(U_\eta^{\dagger2})/2=-1/2$, attaining half trace distance $\sqrt3/2$.
+
+This value is optimal. Freely revealing the whole frame can only help, and then the reference is a known operation, leaving one test call. The relative unitary has eigenvalues $-1/2\pm\mathrm i\sqrt3/2$. For any pure system-and-ancilla input, the output overlap is a convex combination of these eigenvalues and has magnitude at least $1/2$. Its half trace distance is therefore at most $\sqrt3/2$. Convexity covers mixed inputs and trace-distance contraction covers fixed processing, in either call order. Consequently,
+
+$$
+R_{1,T}^*=\frac{2-\sqrt3}{4}<\frac18=R_{1,H}^*.
+$$
+
+One call has identical averaged channels under both frame laws, so two is the smallest call count witnessing a difference. Tetrahedral rotations preserve the cubic $xyz$, which also shows directly why matching second moments does not match all Haar moments.
+
+**A different native law on the actual waist axes.** Sample just the even addresses uniformly, giving each probability $1/32$. This yields the uniform Klein four group $V_4$ consisting of the identity and the three coordinate half-turns. Again $\mathbb E_{V_4}R=0$, so the same lifetime budget survives. Its second moments are not isotropic, however, and the one-call averaged channel can depend on the route axis. The optima below remain restricted to the one-pair model with one reference and one test.
+
+Fix the native coordinates $x=e_m,y=e_a,z=e_z$. The [source branch's imaginary directions](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative) satisfy $u\to-e_z,v\to e_y$. If the spinor matrix representation uses the opposite Pauli sign, both axes reverse; all probabilities and bounds below are unchanged. At the limiting axes, the two $h=0$ calls have the same $z$ sign under $V_4$, whereas the $z,y$ signs under $h=1$ are independent and fair. Prepare the two query qubits in $\Phi^+$, call each route once, and measure the Bell basis. In the order $\Phi^+,\Phi^-,\Psi^-,\Psi^+$, the probabilities are
+
+$$
+\begin{aligned}
+P_0&=((w^2-a^2)^2,\ 4w^2a^2,\ 0,\ 0),\\
+P_1&=(w^4,\ w^2a^2,\ w^2a^2,\ a^4).
+\end{aligned}
+$$
+
+Expanding the two unitaries on the Bell state and combining terms gives these four basis components; averaging the signs removes cross terms between distinct Bell components. For $a^2<2w^2$, the half $\ell^1$ distance of the displayed probability vectors is exactly $3w^2a^2$.
+
+To cover every allowed strategy, put $r=Ru,t=Rv$ and call the reference first. Expand the earlier channel decomposition and use the vanishing first moment to cancel $w^3a\mathbb E(\mathcal L_t-\mathcal L_r)\mathcal M$. Uniformly over all CPTP maps $\mathcal M$,
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}
+=w^2a^2\bigl\{&\mathbb E[(\mathcal P_t-\mathcal P_r)\mathcal M]\\
+&+\mathbb E[(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal L_r]\bigr\}
++O_\diamond(a^3).
+\end{aligned}
+$$
+
+The remainder norm is at most $8wa^3+2a^4$. At the limiting axes the marginal term in braces is $(\mathcal P_y-\mathcal P_z)\mathcal M$, of norm at most $2$. Independent signs reduce the cross term to $-\mathcal L_z\mathcal M\mathcal L_z$, of norm at most $4$. Calling the test first reverses the placements and gives the same bounds.
+
+These bounds also control the passage to the actual axes uniformly: $\|\mathcal P_n-\mathcal P_{n'}\|_\diamond\le2\|n-n'\|$ and $\|\mathcal L_n-\mathcal L_{n'}\|_\diamond\le2\|n-n'\|$. Since $R$ is an isometry, the expression in braces changes by at most a constant times $\|u+e_z\|+\|v-e_y\|$, independently of $\mathcal M$. Every strategy thus has half trace distance at most $3a^2+o(a^2)$. Applying the same expansion to the fixed Bell probe and measurement gives the matching lower bound. On the actual zero-ordinate branch,
+
+$$
+D_{1,V_4}^*=3a^2+o(a^2)
+=\frac{\gamma^{-8}}{24576}+o(\gamma^{-8}),\qquad
+D_{1,T}^*=2a^2+o(a^2).
+$$
+
+This compares the same actual routes and two ordinary calls under different hidden native frame laws. The larger leading coefficient for $V_4$ includes marginal axis information; uniform $T$ erases that information exactly from a single call.
+
+## Native shared-frame gain with identical marginal channels {#ou-body-native-equivalent-marginals}
+
+`MODEL / ARGUED` Can a native law hide each route's one-call label exactly while strengthening the shared-frame signal? The nuclear norm of a three-by-three matrix determines the answer to leading order. The formula below covers this page's one-reference, one-test experiment. A three-point native law attains the global leading bound with a mounting calibrated to each pair; the fixed source mounting also permits exact marginal equality and a strict leading gain.
+
+**Hypotheses and scope.** Retain $U=wI+\mathrm ia\sigma_u,V=wI+\mathrm ia\sigma_v$, $w^2+a^2=1$ and $u\cdot v=\kappa$. Assume $w,a>0$; the weak-angle limit is $a\downarrow0$. Under both hypotheses draw hidden $R\in SO(3)$ from the same known law and share it between the calls. The law may depend on the known route geometry, but not on the hypothesis. Put $r=Ru,t=Rv,d=t-r,A=\mathbb ER$ and $B=\mathbb E[d r^{\mathsf T}]$.
+
+Allow arbitrary ancillas, quantum memory, known interposed instruments retaining every outcome and classical feedback, and either definite call order selected in advance. Calls are ordinary forward channels, without inverse, controlled, coherently selected or coherently ordered access. Routes remain externally supplied; native gates supply their conjugation frames. Known control unitaries and Bell preparation and projection are explicit readout resources. The sampled frame is undisclosed, with no correlated side information. Under independent refresh, each new sample is independent of all incoming memory.
+
+Require the two averaged one-call channels to agree exactly. This is equivalent to the following two separate conditions; individual centering is unnecessary:
+
+$$
+\mathbb Er=\mathbb Et,\qquad
+\mathbb E[rr^{\mathsf T}]=\mathbb E[tt^{\mathsf T}].
+$$
+
+Indeed, the earlier channel polynomial acts on a Bloch vector $b$ as $(w^2-a^2)b+2a^2nn^{\mathsf T}b-2wa[n]_\times b$, where $[n]_\times b=n\times b$. Equality of its antisymmetric parts gives the first condition, and equality of its symmetric parts gives the second; substitution proves sufficiency. At $a=0$ or $w=0$, channel equality need not imply both conditions.
+
+**Universal two-call coefficient and its attainment.** Call the reference first and reuse $\mathcal C_n=w^2\operatorname{Id}+a^2\mathcal P_n+wa\mathcal L_n$. Equal marginals remove the entire identity contribution from the first call, $w^2\mathbb E(\mathcal C_t-\mathcal C_r)\mathcal M$. Thus
+
+$$
+\begin{aligned}
+\Delta_{\mathcal M}&=w^2a^2\sum_{i,j}B_{ij}\mathcal L_{e_i}\mathcal M\mathcal L_{e_j}+\mathcal E,\\
+\|\mathcal E\|_\diamond&\le8wa^3+2a^4.
+\end{aligned}
+$$
+
+The remainder is exactly $wa^3\mathbb E[(\mathcal P_t-\mathcal P_r)\mathcal M\mathcal L_r+(\mathcal L_t-\mathcal L_r)\mathcal M\mathcal P_r]+a^4\mathbb E[(\mathcal P_t-\mathcal P_r)\mathcal M\mathcal P_r]$. The bounds $\|\mathcal P_n\|_\diamond=1$ and $\|\mathcal L_n\|_\diamond\le2$ give the displayed constants term by term. Reverse order replaces the leading sum by $\sum B_{ij}\mathcal L_{e_j}\mathcal M\mathcal L_{e_i}$ and reverses the remainder placements. A singular value decomposition of $B$ bounds each product of two unit-direction generators by $4$. Consequently the optimal output half trace distance obeys
+
+$$
+D^*\le2w^2a^2\|B\|_*+4wa^3+a^4,
+$$
+
+where $\|B\|_*$ is the sum of the singular values. Swaps of query registers, retained instrument outcomes and their feedback all belong to the fixed CPTP map $\mathcal M$, so the bound is uniform over these resources.
+
+If $B=P_0\Sigma Q_0^{\mathsf T}$, the known orthogonal matrix $O=P_0Q_0^{\mathsf T}$ always satisfies $\operatorname{tr}(O^{\mathsf T}B)=\|B\|_*$. When $\det O=+1$, take a known spin lift $K$, so $K\sigma_nK^\dagger=\sigma_{On}$. Prepare $\Phi^+$, apply $U_r,K,V_t,K^\dagger$ chronologically on one arm, and measure the $\Phi^+$ projector. The total unitary is $K^\dagger V_tKU_r$, with Bell amplitude
+
+$$
+\tfrac12\operatorname{tr}(K^\dagger V_tKU_r)=w^2-a^2t\cdot Or.
+$$
+
+Under $h=0$ replace $t$ by $r$. When $\det O=-1$, put $F=\operatorname{diag}(1,-1,1)$ and $S=OF\in SO(3)$, and lift $S$ to $K$. Query $U_r$ on one arm, and apply $K$ before the test call and $K^\dagger$ after it on the other. The identities $\langle\Phi^+|(U\otimes V)|\Phi^+\rangle=\operatorname{tr}(U^{\mathsf T}V)/2$ and $\sigma_r^{\mathsf T}=\sigma_{Fr}$ give the same amplitude $w^2-a^2t\cdot SFr=w^2-a^2t\cdot Or$. Reverse query order is also available: apply $V_t,K^\dagger,U_r,K$ chronologically on one arm and use cyclicity of trace; the two-arm calls commute.
+
+The difference of the averaged projection probabilities is $-2w^2a^2\operatorname{tr}(O^{\mathsf T}B)+a^4\mathbb E[(t\cdot Or)^2-(r\cdot Or)^2]$, whose final term has absolute value at most $a^4$. This binary observation and the upper bound give
+
+$$
+\begin{aligned}
+2w^2a^2\|B\|_*-a^4&\le D^*\le2w^2a^2\|B\|_*+4wa^3+a^4,\\
+D^*&=2a^2\|B\|_*+O(a^3).
+\end{aligned}
+$$
+
+Since $\|B\|_*\le2$, the remainder constant is uniform in the axis angle, frame law and all allowed strategies. This is a weak-angle coefficient, not an exact finite-angle optimal risk.
+
+The marginal conditions also give directly checkable structure:
+
+$$
+\begin{aligned}
+B+B^{\mathsf T}&=-\mathbb E[dd^{\mathsf T}],\\
+B-B^{\mathsf T}&=[A(u\times v)]_\times,\\
+\operatorname{tr}B&=\kappa-1.
+\end{aligned}
+$$
+
+Thus $\|B\|_*\ge-\operatorname{tr}B=1-\kappa$, with equality exactly when $B$ is symmetric negative semidefinite. For necessity, write $B=\sum_\ell s_\ell p_\ell q_\ell^{\mathsf T}$. Equality forces $p_\ell\cdot q_\ell=-1$ for each $s_\ell>0$, giving $B=-\sum_\ell s_\ell p_\ell p_\ell^{\mathsf T}$; the converse follows immediately. Together with the sign of the symmetric part, this proves that strict leading gain over Haar is equivalent to $A(u\times v)\ne0$: the retained quantity is mean oriented area.
+
+Independent refresh carries no information, since replacing each call by the common average still gives identical full processes. The lifetime lower bound also needs no separate centering. Fix $a,u,v$ and the strategy before varying the angle. The first derivative at zero of the block hypothesis difference vanishes because $A(v-u)=0$, even if each block channel has a nonzero first derivative. The pointwise bound $\|T_{h,R}''\|_\diamond\le4L^2$ gives a Taylor remainder for the difference of at most $4L^2\theta^2$, and the remaining hybrid proof is unchanged. Pointwise, the singlet construction still has amplitude $\cos^2(k\theta)+\kappa\sin^2(k\theta)$. Independent fresh blocks with selectable lengths capped at $2m$ therefore retain $\Theta_{\epsilon,c_0}(\max\{a^{-1},(ma^2)^{-1}\})$, or $\Theta_\epsilon(\max\{\gamma^4,\gamma^8/m\})$ under the source RH calibration. Here retain the ranges $0<\epsilon<1/2$, $0<c_0\le2$ and $-1\le\kappa\le1-c_0$.
+
+**Sharp bound with a mounting calibrated to each pair.** For any rotation law, convexity gives
+
+$$
+\|B\|_*\le\mathbb E\|d r^{\mathsf T}\|_*
+=\sqrt{2(1-\kappa)}.
+$$
+
+Assume the known route plane is physically mounted perpendicular to the native body diagonal $e=(1,1,1)/\sqrt3$. Sample the native rotations $I,C,C^2$ uniformly, where $C$ rotates through $120^\circ$ about $e$. Put $P_e=I-ee^{\mathsf T}$. For every unit $n$ in that plane, the three-point average gives $\mathbb ERn=0$ and $\mathbb E(Rn)(Rn)^{\mathsf T}=P_e/2$, since the nonconstant angular harmonics of degrees one and two sum to zero.
+
+Choose the oriented angle $\alpha$ with $v=\operatorname{rot}_e(\alpha)u$. Then $\cos\alpha=\kappa$ and $B=(\operatorname{rot}_e(\alpha)-I)P_e/2$, giving $BB^{\mathsf T}=(1-\kappa)P_e/2$. Its two planar singular values are both $\sqrt{2(1-\kappa)}/2$, with third value zero. It attains the global leading coefficient $2\sqrt{2(1-\kappa)}$ among all rotation laws making the two marginal channels equal, while independent refresh remains uninformative. For linearly independent $u,v$, a centered law with equal marginals needs at least three support points. One support point cannot center a unit vector; two force fair opposite pairs for both axes, and equality of the resulting rank-one second moments forces $u,v$ to be collinear. This support minimum does not assert uniqueness of all optimal laws.
+
+Mounting each actual RH source pair this way, $a^2=\gamma^{-8}/73728+O(\gamma^{-10})$ and $\kappa\to0$, so
+
+$$
+D^*=\frac{2\sqrt2}{73728}\gamma^{-8}+o(\gamma^{-8}).
+$$
+
+The mounting is a declared physical calibration; finite native gates do not thereby synthesize arbitrary continuous rotations. The known $K$ and Bell resources above must also be supplied.
+
+**Strict gain with the fixed source mounting and pair-dependent weights.** Now fix the native coordinates $(e_x,e_y,e_z)=(e_m,e_a,e_z)$, without the preceding pair-dependent rotation. The [source branch's](appendix-a-waist-equal-time-designs.md#ou-body-waist-double-null-relative) angular-first loop and common return stay in the reflection-fixed totally geodesic $x,y$ plane. Its imaginary part is nonzero and points towards $-e_z$, so exactly $u=-e_z$. Write $v=(X,Y,Z)$, with $Y\to1$. The exact axial zero gives $v\perp\mathcal L^{-1}D$.
+
+To separate source shapes from call amplitude $a$, denote them by $a_{\rm shape},b_{\rm shape},w_{\rm shape}$. Their sum is $H$, and each tends to zero. The source endpoint $D=p+xHm$, with $p=\sigma e_x+x\sigma e_y$ and $m=-x\sigma e_x+\sigma e_y$, gives
+
+$$
+\begin{aligned}
+\frac{D_y}{D_x}&=\frac{x(1+H)}{1-x^2H},\qquad
+\frac XY=-\frac hR\frac{D_y}{D_x},\\
+\frac Xg&\longrightarrow-\frac{\sqrt2}{24}\ne0,\qquad g=\gamma^{-2}.
+\end{aligned}
+$$
+
+Here $h=1/\sqrt2,R=h-1/2$, the $x,y$ eigenvalues of $\mathcal L^{-1}$ are $R^2,hR$, and $x/g\to(\sqrt2-1)/24$. The source's based transports are analytic in $g$ along the actual branch, with imaginary lifts $O(g^2)$. Divide the imaginary lifts by $g^2$, then by the positive analytic factor $a/g^2\to\sqrt2/384$, to obtain analytic directions. Since $Z\to0$, this gives $Z=O(g)$ without needing its first coefficient.
+
+Define $\phi(n)=(n_y n_z,n_z n_x,n_x n_y)$ and $N=(u-v)\times(\phi(u)-\phi(v))$. Direct expansion gives
+
+$$
+\begin{aligned}
+N&=\bigl(X[Y^2-Z(1+Z)],\ Y[Z(1+Z)-X^2],\ Z[X^2-Y^2]\bigr),\\
+N\cdot(u\times v)&=XY(1+Z)(1-3Z).
+\end{aligned}
+$$
+
+Thus $N=O(g)$ but $N\cdot(u\times v)/g\to-\sqrt2/24$. At sufficiently large $\gamma$, $N\ne0$ and $|N\cdot(u\times v)|/\|N\|_\infty$ has a uniform positive lower bound.
+
+Number the coordinates $x=0,y=1,z=2$, with $(C^k n)_i=n_{(i+k)\bmod3}$. Set $\eta=N/\|N\|_\infty$. For $R=D_sC^k$, $D_s=\operatorname{diag}(s_x,s_y,s_z)$ and $s_xs_ys_z=1$, assign
+
+$$
+\Pr(R=D_sC^k)=\frac{1+s_x\eta_{(x+k)\bmod3}}{12},\qquad k=0,1,2.
+$$
+
+These probabilities are nonnegative and each cyclic class has mass $1/3$. The four sign choices satisfy $\sum_s s_i=0$ and $\sum_s s_is_j=4\delta_{ij}$, so only row $x$ can have nonzero mean: $A=\frac13e_x\eta^{\mathsf T}$. Hence $A(u-v)=0$. For a unit $n$, every averaged squared coordinate is $1/3$. The off-diagonal second-moment vector in $(yz,zx,xy)$ order is exactly $A\phi(n)$: for example $s_ys_z=s_x$, with the other entries following from the same sign identity and cyclic shifts. Since $N\perp\phi(u)-\phi(v)$, the complete second moments also agree. Thus the one-call channels are exactly equal and
+
+$$
+\|A(u\times v)\|=\frac{|N\cdot(u\times v)|}{3\|N\|_\infty}\ge c>0.
+$$
+
+The strict gain therefore survives the source limit uniformly. Indeed, if $\liminf\|B\|_*=1$, boundedness of $B$ supplies a convergent subsequence. Its limit has trace $-1$ and nuclear norm $1$, so the equality criterion forces it to be symmetric negative semidefinite, contradicting the last bound and $B-B^{\mathsf T}=[A(u\times v)]_\times$. Consequently $\liminf D^*/a^2>2$, whereas uniform $T$ has $D_T^*/a^2\to2$. This is a uniform strict leading gain at the fixed mounting, without finite-height optimality. Target rotation masses can be distributed among existing address preimages; exact real weights depending on known route geometry are an explicit model premise. Disclosing the sampled frame invalidates the hidden-marginal argument.
+
+**The same algebraic component in TFT.** The [published three-input operation](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition) $XY^{-1}Z$ is $XY^\dagger Z$ in the $SU(2)$ matrix representation and $XY^{\mathsf T}Z$ in $SO(3)$. For supplied rotors take $X=I,Y=U_r,Z=V_t$. In the present Pauli convention the relative rotor $(s,z)$ has $s=w^2+a^2\kappa$ and $z=wa(t-r)+a^2(r\times t)$. Depending on the rotor-to-rotation sign convention, the probe is $\pm2sz$. Equal first moments make its mean $\pm2sa^2A(u\times v)$, precisely the retained oriented area above. Reversing the product can change the cross-product sign, with the same magnitude. This uses supplied values and common conjugation; the identity supplies no additional inverse-route access, experimental implementation or algorithm runtime claim.
+
 ## The long-wall transition along axial-zero weak routes {#ou-body-intrinsic-tip-unequal-wall}
 
 `ARGUED` Prescribe normal-angle proportions $X,M,Y>0$ in the weak-branch construction. Use the signed register of the three-component transport calculation. Put $L=\log(1/\epsilon)$, and let $V$ be the skew vector of the exact relative transport. Its unit spin lift near identity is $q=w+\mathbf v$, with $V=2w\mathbf v$. Let $\chi$ denote the difference of the two endpoint-axis reports with their common return. Its difference from $e\cdot V$ is $O(\epsilon^4)$, since the separate loop transports are $I+O(\epsilon^2)$. [Unequal normal leg angles](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)

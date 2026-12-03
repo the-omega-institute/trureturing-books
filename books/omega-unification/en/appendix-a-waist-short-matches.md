@@ -336,3 +336,81 @@ Three projective changes reduce future polynomial searches to four phase charts 
 python3 books/omega-unification/replay/waist-three-six-outer-monodromy.py
 python3 books/omega-unification/replay/waist-three-six-sign-symmetry.py
 ~~~
+
+#### Common reset forces positive clock and fixes the Spin sign {#ou-waist-three-six-clock-spin}
+
+For fixed long-first targets $4$ and $6$, both three-edge targets have reset $\rho=80196518556/105440311925$. The exact bounds $\rho>1/8$ and $\rho>\cos(3/10)^6$ imply $L_3<\pi$ and $L_6<9/5<\pi$ for an acute six-edge path with the same reset. Indeed, for $k$ acute edges of total angle $L_k$, concavity gives $\prod\cos(\theta_j)\le\cos(L_k/k)^k$. The target length satisfies $L_3<27/25$ by its exact cosine $296616696/626874625$. On the common-reset locus equality of length phases gives equality of actual length, since both angles lie in $(0,\pi)$ and use the same waist radius.
+
+Let $K$ be the reflected fixed-start clock direction. Its latitude function $b(X)=\arcsin(K\cdot X)=\pi/2-d(K,X)$ is $1$-Lipschitz in spherical distance. At angular progress $t$ along a path between $A$ and $D$ of length $L$, the triangle inequality gives
+
+$$
+b(X)\ge\max(b(A)-t,b(D)-(L-t))\ge \frac{b(A)+b(D)-L}{2}.
+$$
+
+The exact endpoint dots give $b(D)>81/100$ and $b(A)>113/100$ or $33/25$, for targets $4$ and $6$, respectively. The bound $L_6<9/5$ then gives $K\cdot X>1/16$ and $K\cdot X>4/25$ along the respective paths. With equal lengths it gives $K\cdot X>2/5$ and $K\cdot X>1/2$. These bounds hold between vertices as well. The replay verifies all numerical inequalities by rational Taylor bounds.
+
+The shortest-arc lift of an edge of angle $\theta$ has round distance $\theta/2$ from $+1$ in the unit quaternions. By bi-invariance, the two ordered products have distances at most $L_3/2,L_6/2$, both strictly below $\pi/2$. Ordinary transport equality gives equality up to the central sign. The distance between antipodal lifts is $\pi$, so the two products agree with sign. Thus an acute six-edge candidate with equal reset and ordinary transport already has defined clock and equal signed Spin on both targets.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-clock-spin.py
+~~~
+
+#### Projective congruences rule out inner controls of unbounded height {#ou-waist-three-six-inner-projective-classes}
+
+The rational inner control $c$ of the positive fixed long-first target with signed departure $40/187$ cannot satisfy $c\equiv0\pmod{19}$ and $c\equiv-1\pmod{31}$ simultaneously. For a denominator coprime to $589$ this is the single class $c\equiv247\pmod{589}$. In particular it excludes the slice $c=5164212005502811/10^{17}$, which intersects the certified real branch of this target.
+
+Take primitive integral representatives of the degree $(8,8,8)$ reset polynomial and the degree $(6,6,6)$ length-phase polynomial for each of the thirty-two normalized sign systems. Homogenize separately in the first, last and inner controls $a,b,c$. A rational solution reduces to a projective common zero at every prime, since each coordinate has a primitive pair of integer entries. For each $c$ in $\mathbb P^1(\mathbb F_p)$, enumerate the first coordinate $a$ in the same projective line. At finite $b$ a linear factor of the univariate gcd detects a common zero. The leading homogeneous coefficients test $b=\infty$. The replay retains exactly the sign systems for which some $(a,b)$ passes. Modulo $19$ at $c=0$ there are twenty surviving sign systems, all of which are excluded modulo $31$ at $c=-1$.
+
+For the two fixed long-first targets, the full product of the projective lines at $19,31$ has $640$ residue classes. This test excludes $100$ classes for the negative departure and $106$ for the positive departure. At the six primes $19,31,43,59,71,83$, it excludes $2071056556$ and $2894705648$ classes, respectively, out of $10218700800$. To count, group the local $c$ residues by their sets of surviving signs at each prime. Intersect the sets when adjoining a prime and multiply their multiplicities. The classes with empty intersection cannot contain a rational reply regardless of the height of any of the controls.
+
+These fractions are also the limiting proportions of reduced acute controls rejected by this test as the denominator bound grows. For the fixed product $M$ of the six primes, each projective residue tuple has exactly $\prod_{p\mid M}(p-1)$ primitive lifts modulo $M$. Among integer pairs $(n,d)$ in $0<|n|<d\le B$, impose $\gcd(n,d)=1$ by Möbius inversion. In any of these primitive classes the common divisors in the inversion are coprime to $M$, and multiplication by their inverses modulo $M$ gives the same main lattice count for each class. The boundary errors sum to $O_M(B\log B)$. This proves equal limiting frequency for each projective tuple.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-inner-projective-classes.py
+~~~
+
+#### An inert-prime sieve from the common reset and transport {#ou-waist-three-six-reset-prime-sieve}
+
+For either fixed long-first target and for each of the three rational controls independently, at most $O(B^2/\log B)$ reduced acute values with denominator at most $B$ survive the following sieve. It uses the common reset and ordinary transport.
+
+Let $p\equiv 3\pmod4$ be an odd prime at which the fixed endpoint and tangent frames are integral. In the six-edge chart write $C(t)=(1-t^2)/(1+t^2)$ and $S(t)=2t/(1+t^2)$. For a reduced rational $t=n/d$, $d^2+n^2$ is a unit at $p$, so both circle functions are integral even when the reduced projective coordinate is infinite. In the moving frames of the six-edge chart, $(U,V,U\times V)$ and $(L,W,H)$ are orthonormal. Write $\ell=U\cdot L$, $m=U\cdot W$, $n_5=U\cdot H$, $g=-V\cdot L$, and $h=(U\times V)\cdot L$. The rational controls give integral entries for all these vectors and scalar products, and orthogonality gives
+
+$$m^2+n_5^2=1-\ell^2=g^2+h^2.$$
+
+The common reset identity is $C(a)C(b)C(c)\ell gm=\rho(m^2+n_5^2)$. The common squared norm is positive for a strictly acute reply. Since $-1$ is a nonresidue at $p$, the valuation of each of these sums of two squares is twice the minimum valuation of its two entries. Thus $v_p(m)=v_p(m^2+n_5^2)/2$ or larger, and likewise for $g$. This gives the exact bound
+
+$$v_p(C(a))+v_p(C(b))+v_p(C(c))+v_p(\ell)\le v_p(\rho).$$
+
+For both fixed long-first targets, every frame denominator has only prime factors $1$ modulo $4$. The reset is $80196518556/105440311925$, with numerator $2^2\cdot3^4\cdot7^3\cdot11\cdot17^2\cdot227$ and denominator $5^2\cdot13\cdot29^2\cdot41\cdot97^2$. Consequently the product of all inert-prime parts of the six positive integers $d\pm n$ from the three controls divides $3^4\cdot7^3\cdot11\cdot227$. Every inert prime outside this budget excludes the residues $\pm1$ for each control separately. For example, the positive real branch has a certified reply at $c=6455265006878513758372520491/125000000000000000000000000000$. This control survives the six-prime phase test and has $c=1$ modulo $23$.
+
+The three controlled reset readings $-\log C(a),-\log C(b),-\log C(c)$ cannot be combined with rational gains to produce $\log19$. If such an identity held, clearing the coefficient denominators and exponentiating would make a product of integer powers of the three cosines equal a positive power of $19$. The cosines have zero $19$-adic valuation. This gives an obstruction to using these controls as the $19$ clock from the rational waist right-join calibration.
+
+For any surviving control $a/b$ in $(-1,1)$, neither $b-a$ nor $b+a$ has a prime factor among the primes $p\equiv3\pmod4$ outside a fixed finite exceptional set. Write $f(n)$ for the completely multiplicative indicator of integers with no such prime factor, and $F(X)=\sum_{n\le X}f(n)$. The identity $\log n=\sum_{p^j\mid n}\log p$ and the Chebyshev estimate give $\sum_{n\le X} f(n)\log n\ll X\sum_{n\le X} f(n)/n$. Also $\sum_{n\le X}f(n)\log(X/n)\le X$. The harmonic sum is bounded by the product of $(1-1/p)^{-1}$ over allowed primes up to $X$. The Mertens estimate in the two classes modulo four shows that this product is $O(\sqrt{\log X})$. Hence $F(X)\ll X/\sqrt{\log X}$. The map $(a,b)\mapsto(b-a,b+a)$ is injective and its entries lie between $1$ and $2B$. Therefore at most $F(2B)^2$ controls survive.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-reset-prime-sieve.py
+~~~
+
+#### Split-prime compensation for length and reset {#ou-waist-split-prime-phase-budget}
+
+Suppose a strictly acute route has rational cosine and sine at every edge. Write $z_j=C_j+iS_j$ for its unit edge phases, $\Phi=\prod_j z_j$ for its length phase, and $\rho=\prod_j C_j$ for its reset. At a split prime $p\equiv1\pmod4$, fix one of the two places $\pi$ of $\mathbb Q(i)$ over $p$, normalized by $v_\pi(p)=1$. Set $k_j=v_\pi(z_j)$. Then
+
+$$\sum_j k_j=v_\pi(\Phi),\qquad \sum_{j:k_j=0}v_p(C_j)=v_p(\rho)+\sum_j|k_j|.$$
+
+Indeed, $C_j=(z_j+z_j^{-1})/2$. When $k_j\ne0$, the two summands have distinct valuations, giving $v_p(C_j)=-|k_j|$. When $k_j=0$, the cosine is integral at $p$. Summing gives the second identity. The two places over $p$ reverse all the $k_j$ by conjugation, so the absolute-valuation identity is independent of this choice.
+
+In particular, take a split prime at which both the target phase and the target reset are units. If $p$ enters any edge denominator of a matching rational route, at least two edge denominators must contain $p$. Their phase valuations have both signs. The sum of their absolute valuations is positive and even, so a third edge with unit phase must have positive cosine valuation. Its cosine and the cosines of any other compensating edges have an even total valuation. This restriction uses the common length phase as well as the common reset. At either fixed long-first target the reset in the preceding section and the phase $(296616696+552259297i)/626874625$ show that the rule applies to every split prime outside $5,13,17,29,41,97$.
+
+#### The unique even cosine lies on an odd-numbered edge {#ou-waist-three-six-dyadic-edge}
+
+In a rational strictly acute reply to either fixed long-first target, exactly one of the six edge cosines has positive $2$-adic valuation. Its valuation is two and its edge number is $1,3$, or $5$.
+
+Start with a rational unit tangent and a rational unit normal in the first edge plane. A rational end vertex determines the cosine and signed sine by dot products with the start vertex and the unit tangent. The arrival tangent is rational, and a right join swaps it with the unit plane normal, with the join signs included. Thus all six sines and cosines are rational. A rational pair $C^2+S^2=1$ is $2$-integral, since clearing a negative minimum valuation would give one or two odd squares summing to zero modulo four. Exactly one entry is odd, and the even entry has valuation at least two by reduction modulo eight. The shared reset has valuation two, so there is exactly one even cosine and its valuation is two.
+
+Reduce the moving vertex, tangent and normal frame modulo two. At an odd cosine the edge preserves the three frame axes. At the even cosine it swaps the vertex and tangent axes. A right join interchanges tangent and normal for either sign. The fixed frames have $A=e_1,D=e_2,u=e_3$ modulo two, so the first moving frame is $(e_1,e_2,e_3)$. Before edge $j$, the tangent is $e_2$ for odd $j$ and $e_3$ for even $j$, provided the even cosine has yet to occur. The exceptional edge makes that tangent the vertex, which stays fixed through all subsequent edges and joins. The target vertex $e_2$ therefore forces $j$ odd.
+
+The half-angle controls $c,b$ are on edges $2,6$. Their primitive numerators and denominators have opposite parity. If the first control $a=n/d$ has both entries odd, its edge is exceptional and $v_2(d^2-n^2)=3$. Equivalently, the two odd squares have different residues modulo sixteen.
+
+~~~sh
+python3 books/omega-unification/replay/waist-three-six-dyadic-edge.py
+~~~

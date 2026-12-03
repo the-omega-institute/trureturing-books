@@ -599,6 +599,16 @@ $$
 
 权重接近时写 $\delta=1-2w$。在整个 $1/4\le w\le1/2$ 上，单角最坏期望误差介于 $cN^{-1/3}$ 与 $C(N^{-1/3}+\delta)$ 之间。上界对每个 1-Lipschitz 测试函数比较不等权三角切片与等权统计量的期望。给出同一不等权总体观测分布的两个输入律在 $W_1$ 中至多相距 $C\delta$。对奇数 $m\ge3$，取 $0<q<1$ 满足 $q^m+q^{m-2}=1$，并令 $w=q^m$。对每个充分大的奇数 $m$，都存在两条严格正的连续密度，单角观测同分布，输入距离至少为 $c\delta$。因此沿该列的采样误差量级为 $N^{-1/3}+\delta$。[总体歧义的大小](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364740476) · [一致采样界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364797389)
 
+### 偏移密度要多光滑，其上尾才能识别它？ {#ou-prime-clock-tail-holder}
+
+**MODEL / ARGUED。** 沿用[三峰钟校准的循环相位模型](ch03-s04-s09-prime-power-local-recovery.md#prime-local-cyclic-phase-moments)，固定 $0<w<v=1-w$。独立抽取均匀分布于 $[0,1)$ 的 $X,Y$ 以及具有待识别分布的圆周偏移 $D$。理想化的固定参考残差为 $S=wX+vY-\{X+Y+D\}$，其中 $\{z\}=z-\lfloor z\rfloor$ 是小数部分，表示 $z$ 在单位周长圆上的位置。当 $S\ge v$ 时记录其精确值，低于阈值只记一个删失符号。设 $\log w/\log v$ 无理，记 $\delta=v-w$，令 $\kappa\in(0,1)$ 满足 $w^{-\kappa}-v^{-\kappa}=\delta$。在圆周 Hölder 类 $C^\alpha$ 的密度中，$0<\alpha\le1$，观测律恰在 $\alpha\ge\kappa$ 时能区分该类中全部偏移律。原生权重 $w=2-\log_2 3$ 给出 $\kappa\simeq0.37851208$。由素因子唯一分解知 $\log_2 3$ 无理，再由 $2^{\log_2 3}=3$ 和 Gelfond–Schneider 定理知其为超越数。因此 $v=\log_2 3-1$ 为超越数，而若 $\log w/\log v=m/n$（$m,n$ 为正整数），则有 $(1-v)^n=v^m$，使 $v$ 成为代数数，矛盾。该结论使用精确的删失分布。[光滑度阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [原生权重](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
+
+对同观测的两个密度取差 $g$，置 $r=w/v$，取 $H''=g$。在 $0<t<w$ 时，$1-t$ 处的上尾密度差为 $H(t)/(wv)-vH(t/v)/(w\delta)+wH(t/w)/(v\delta)$。令 $t=wx$ 后求两次导数，得到 $g(x)=g(rx)-\delta g(wx)$ 和 $g(0)=0$。若 $\alpha>\kappa$，$|g(x)|/x^\alpha$ 的上确界受因子 $r^\alpha+\delta w^\alpha<1$ 压缩，故 $g=0$。若 $\alpha<\kappa$，$v^q-w^q=\delta$ 有无穷多个复根满足 $\Re q<-\alpha$。各模态 $(x^{2-q})''$ 的实部属于 $C^\alpha$ 且上尾输出为零。施加两个线性条件，可取非零组合，其积分与接缝值均为零。以小系数正负扰动均匀密度即得严格正的同观测偏移律。[上尾三角形与复根](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662) · [每个低于阈值的指数都有反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+在端点处，$p=r^\kappa$ 满足 $p+\delta w^\kappa=1$。令 $A=-\log r$、$B=-\log w$，并在 $u\ge0$ 上置 $h(u)=e^{\kappa u}g(e^{-u})$。有界连续函数 $(-1)^jh(u)$ 对步长 $(A,0),(B,1)$、概率 $p,1-p$ 的随机游走调和，第二个坐标按模二相加。两种首步各接 $n$ 步所得的平均值之差，绝对值至多为 $2\|h\|_\infty$ 乘以二项分布的最大点概率，后者趋于零。因此 $A$ 是 $h$ 的周期，$B$ 是反周期。作周期延拓后，$A$ 与 $2B$ 生成稠密子群。连续性使 $h$ 为常数，反周期使该常数为零。[端点证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+在 $\alpha=\kappa$ 时，精确识别与临界 Hölder 范数下的不稳定性同时成立。对输入密度 $f$，令 $K_f(t)$ 为 $S=1-t$ 处保留读数的次概率密度，其中 $0<t<w$。则在 $0<x<1$ 上有 $vw\delta\,K_f''(wx)=Lf(x)=f(x)-f(rx)+\delta f(wx)$，两端点的值由该式的单侧极限给出。在这一求导观测的值域上，从区间 $C^\kappa$ 到圆周 $C^\kappa$ 的逆算子无界，其中输入的 Hölder 半范数按最短圆弧距离计算。取任何大于 $\|1\|_{C^\kappa}$ 的范数上界，均能在该约束内取两列严格正的密度，其间距保持正下界，而求导观测相互逼近。实际上，令 $\phi_T(x)=x^{\kappa+iT}$，则 $L\phi_T=m(T)\phi_T$，其中 $m(T)=1-pr^{iT}+(1-p)w^{iT}$。取 $T\to\infty$ 的一列频率，使 $r^{iT}\to1$、$w^{iT}\to-1$，则 $m(T)$ 与 $m(3T)$ 同时趋于零。令 $a=1+\kappa$、$c_T=(a^2+9T^2)/(3(a^2+T^2))$，取 $g_T=\Im(\phi_T-c_T\phi_{3T})$。由 $\int_0^1\phi_T(x)\,dx=1/(a+iT)$ 可知该组合的积分为零，两端点值也都为零。振幅与导数界给出 $\|\phi_T\|_{C^\kappa([0,1])}=O_\kappa(T^\kappa)$。相同的端点值保证 $g_T$ 的圆周范数上界，比较 $x=e^{-\pi/(2T)}$ 与 $1$ 则得到下界，故 $\|g_T\|_{C^\kappa(\mathrm{circle})}\asymp T^\kappa$。这样，取固定的充分小的 $\lambda>0$ 作归一化扰动 $1\pm\lambda T^{-\kappa}g_T$，即可满足所述正性、范数约束和间距下界。两者的求导观测之差为 $O_\kappa(\lambda(|m(T)|+|m(3T)|))$，趋于零。高于临界点时，因子 $r^\alpha+\delta w^\alpha<1$ 给出相应 Hölder 范数下的有界逆估计。[临界不稳定性与归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362697028)
+
 ### 两段门路径上的共用与切换 {#jump-clock-switch-two-legs}
 
 [两段钟率实验与推导](ch03-s04-s09-two-leg-clock-sharing.md)
@@ -617,6 +627,20 @@ $$
 - <a id="jump-clock-parity-without-reference"></a>[纵标符号没有记录，参考臂也不能跟随它时，哪些双钟率仍可逐次判别换层？](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-parity-without-reference)
 - <a id="jump-clock-reference-marginal-error"></a>[参考钟的制备稍有偏差，会影响“两段同速”的判断多少？](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-reference-marginal-error)
 - <a id="jump-clock-switch-absolute-calibration"></a>[把弧参数固定在 $1/3$ 和 $1/2$ 时，零点谱的一次短延迟比较能估计几成路径换了层吗？](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-switch-absolute-calibration)
+
+### 固定参考的扫描次数怎样影响偏移分布的恢复？ {#ou-prime-clock-fixed-tail-sample}
+
+**MODEL / ARGUED。** 每次扫描重新抽取彼此独立的 $X,Y,D$，各次扫描也独立。$X,Y$ 在 $[0,1)$ 上均匀，$D$ 服从待估计的圆周密度 $f$。取原生权重 $w=2-\log_2 3$、$v=1-w$。当 $S=wX+vY-\{X+Y+D\}\ge v$ 时保留实数读数，否则只记同一删失符号。固定 $M>1$ 和 $0<\alpha\le1$，在 $f\ge1/2$、$\int f=1$、$\|f\|_\infty+[f]_{C^\alpha(\mathbb T)}\le M$ 的密度类上，令 $R_N$ 为 $N$ 次扫描后最优的最坏期望圆周 $W_1$ 误差。令 $w^{-\kappa}-v^{-\kappa}=v-w$，则 $\kappa\simeq0.37851208$。[统计恢复定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+| 偏移密度的光滑度 | 样本量增加时的最优最坏误差 |
+| --- | --- |
+| $0<\alpha<\kappa$ | 所有 $N$ 的 $R_N$ 均有同一正下界。 |
+| $\alpha=\kappa$ | $R_N\to0$，且每个 $s>0$ 都有 $N^sR_N\to\infty$。 |
+| $\kappa<\alpha\le1$ | $\lim_{N\to\infty}\log R_N/\log N=-(\alpha-\kappa)/(2\alpha+3)$。 |
+
+Lipschitz 密度的指数约为 $0.12430$。端点的缓慢收敛可由局部反例得到。固定 $0<\gamma<\kappa$，取上尾三角形观测不到的零积分带符号扰动 $b$，满足 $b(0)=b(1)=0$，且在 $0<x<1$ 上有 $|b(x)|\le Cx^\gamma$、$|b'(x)|\le Cx^{\gamma-1}$。取 $0<h<w$，在 $[0,h]$ 内光滑截断，并用同一区间内的光滑凸起恢复零积分。由上述两项界和接缝处的零值，截断补偿后的函数在 $\alpha\ge\kappa$ 时的圆周 $C^\alpha$ 半范数至多为 $Ch^{\gamma-\alpha}$。乘以 $h^{\alpha-\gamma}$ 后，$C^\alpha$ 范数有界，固定的 Lipschitz 测试函数仍能以 $h^{\alpha-\gamma}$ 的量级分辨加在均匀密度两侧的小扰动。写 $t=1-S$，当 $0<t<w$ 时，上尾三角形只采样 $[t,t/w]$，面积为 $t^2/(2wv)$。两种观测律中保留读数的次概率密度在 $h\le t<w$ 时相同，在 $0<t<h$ 时相差 $O(h^\alpha t^2)$，各自又均有常数倍 $t^2$ 的下界。删失符号在两种观测律下的质量可以不同，质量差的绝对值为 $O(h^{\alpha+3})$，且二者均有正下界。计入删失质量，单次相对熵至多为 $O(h^{2\alpha+3})$。令 $h$ 为 $N^{-1/(2\alpha+3)}$ 量级，并取 $\gamma\uparrow\kappa$ 即得下界。在端点处，由精确识别与密度类的紧性仍得一致相合。[不可见扰动与精确识别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [两点下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
+
+高于阈值时，用单侧核估计上尾观测密度的二阶导数。在尺度 $d\ge h$ 上取带宽为 $h(d/h)^{\beta/\alpha}$ 的常数倍，其中 $\kappa<\beta<\alpha$，$h=(\log N/N)^{1/(2\alpha+3)}$。局部方差使用同一个 $t^2$ 界。伸缩方程以 $(w/v)^\beta+(v-w)w^\beta<1$ 的因子压缩加权误差。合起来得到 $R_N\le C_\beta h^{\alpha-\beta}$，令 $\beta\downarrow\kappa$ 即得表中的对数极限。[上界及其对观测方式的依赖](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362917178)
 
 ### 开弧、滑动时间窗与标记切点 {#jump-clock-open-arcs-and-windows}
 
