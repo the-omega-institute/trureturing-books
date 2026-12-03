@@ -16288,6 +16288,32 @@
         "propext"
       ]
     },
+    "D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures": {
+      "module": "D5/S3/Observer/Conditioning/ShutterOutputMeasures",
+      "name": "D5.S3.Observer.Conditioning.ShutterOutputMeasures.shutter_output_measures",
+      "kind": "theorem",
+      "statement_id": "sha256:73f7af88a5c9043a0b24d3069834b85ad9220fd331e0dded501c1df3412d7bb8",
+      "line": 312,
+      "signature": "theorem shutter_output_measures (L : ℝ≥0) (μ : Measure ℝ) [IsProbabilityMeasure μ] (carried : μ (Icc (0 : ℝ) 1)ᶜ = 0) : distributionLaw L μ output",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/TriangleShutterRigidity.triangle_shutter_rigidity": {
+      "module": "D5/S3/Observer/Conditioning/TriangleShutterRigidity",
+      "name": "D5.S3.Observer.Conditioning.TriangleShutterRigidity.triangle_shutter_rigidity",
+      "kind": "theorem",
+      "statement_id": "sha256:fd3604c61712f5cd8c717bd77de5b960fb855947c105426381d97b096d2e4b60",
+      "line": 130,
+      "signature": "theorem triangle_shutter_rigidity (a : Phase) : shutterLaw (triangle a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Conditioning/TwoLevelContrastRadius.two_level_fit_radius_endpoints": {
       "module": "D5/S3/Observer/Conditioning/TwoLevelContrastRadius",
       "name": "D5.S3.Observer.Conditioning.TwoLevelContrastRadius.two_level_fit_radius_endpoints",

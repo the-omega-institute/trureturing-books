@@ -41,6 +41,20 @@ $$
 
 Substituting $x=tL$ and expanding $\arccos(e^{-x})$ gives the leading objective $(\sqrt t-t)/(1+t)$, whose maximum at $t=s^2$ stays nondegenerate. The first correction there is $s^2/12$. Since $\varepsilon_L\sim s\sqrt{2L}/v$, the ratio $E_L/\varepsilon_L$ tends to one half. [Attaining slope and asymptotic coefficients](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291074910)
 
+## Gain and exposure laws of a circle shutter
+
+The ideal shutter gives a distribution of exposure times that can then be compared with the phases in a finite prime-clock catalogue. Draw a phase by normalized arc length on a circle of circumference $1$. A full-travel shutter is a function $g$ into $[0,1]$ that attains both endpoints. A gain bound $L$ limits changes in its reading in terms of the shortest arc distance by $|g(s)-g(t)|\le L\,d(s,t)$.
+
+::: {.theorem #thm-ou-circle-shutter-output-laws title="Minimum gain and attainable output laws of a circle shutter" lean="D5/S3/Observer/Conditioning/TriangleShutterRigidity.triangle_shutter_rigidity D5/S3/Observer/Conditioning/ShutterOutputMeasures.shutter_output_measures"}
+Every full-travel shutter requires a gain bound of at least $2$. A bound of $2$ holds exactly for the functions $g(t)=2d(t,a)$ with some phase $a$. Each such triangular shutter has uniform output on $[0,1]$. More generally, let $L\ge0$ and let $\mu$ be a Borel probability carried by $[0,1]$. There exists a full-travel shutter with Lipschitz bound $L$ and output law $\mu$ exactly when $2|E|\le L\mu(E)$ for every Borel set $E\subseteq[0,1]$. Here $|E|$ is real Lebesgue measure.
+:::
+
+::: proof
+Cut the phase circle at a zero reading and a unit reading. Each of the two arcs covers the full interval. On each arc, $L$ times the length of the preimage of $E$ is at least $|E|$. Taking $E=[0,1]$ gives $L\ge2$. At gain $2$ each arc must cover half the circle at constant slope. For the converse, the measure lower bound gives the generalized quantile of $\mu$ a Lipschitz bound of $L/2$. Apply the quantile to the uniform output of a triangular shutter to obtain $\mu$. An atom gives a flat segment of the quantile. The full proof is checked by the Lean kernel.
+:::
+
+For example, at $L>2$ a shutter may produce a uniform value with weight $2/L$ and spend the remaining weight at zero. The phases and empirical output law of a finite catalogue still depend on its calibration.
+
 ## Reference readings with an unknown noise law {#ou-orthogonal-unknown-noise-reference}
 
 Zero-increment references extend the signed-arc comparison to an instrument with an unknown noise law. [Reference readings with a Gaussian instrument](appendix-a-two-shape-tangent-clocks.md#ou-orthogonal-variance-reference-clock)
