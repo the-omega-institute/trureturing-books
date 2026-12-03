@@ -64,6 +64,24 @@ $$
 
 The first term in parentheses measures the anchor's contribution. For $M=2$, substituting $I_2=\pi/2$ and $\beta_1=1/z_1^2$ gives $8/(\pi z_1^2)$. The bound $M$ and the depth ratios are fixed, and the errors are measured on the original coefficient readings. [Exact amplification constant](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
 
+**Choosing the depth ratios.** Among the designs with one anchor and $M-1$ distinct positive depth ratios in $(0,1]$, the smallest leading amplification constant is
+
+$$
+\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}\,2^{M-1}(1+\cos(\pi/M))^M.
+$$
+
+Put $a=\cos((M-1)\pi/M)$. The unique optimal set of positive ratios is
+
+$$
+\left\{\frac{\cos(j\pi/M)-a}{1-a}:0\le j\le M-2\right\}.
+$$
+
+For $M=3$ these ratios are $2/3$ and $1$, so the positive depths are $2t/3$ and $t$. This design minimizes the limit as $t\downarrow0$ over fixed ratios for a known support bound $M$, with the same absolute error bound at every original reading. Optimization at finite $t$, or over ratios that vary with $t$, requires a separate estimate. [Optimal anchored amplification](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification)
+
+To see where the geometry of the design enters, take a polynomial $P$ of degree at most $M$ with $P'(0)=0$. Interpolate $(P(X)-P(0))/X^2$ at the positive nodes and read its $X^{M-2}$ coefficient. This gives $[X^M]P=\sum_i\beta_i(P(z_i)-P(0))$. The polynomial $P(X)=T_M(a+(1-a)X)$ has $P'(0)=0$ and takes values in $[-1,1]$ on $[0,1]$. Its leading coefficient is $2^{M-1}(1-a)^M$, so the interpolation identity bounds the amplification expression from below. Equality forces every positive node to satisfy $|P(z_i)|=1$. The $M-1$ such positive nodes give the displayed set.
+
+At those nodes, in increasing order $z_i$, the signs of $P(z_i)$ and $\beta_i$ are both $(-1)^{M-1-i}$. To check the anchor, use $Q(X)=\prod_i(z_i-X)$. The polynomial $Q(X)(Q(0)-Q'(0)X)$ has zero linear term, positive value at the anchor and vanishes at every positive node. Its leading coefficient has sign $(-1)^{M-1}$ since $Q'(0)<0$. Applying the same interpolation identity gives that sign for $-\sum_i\beta_i$, which agrees with $P(0)$. Thus all terms attain the absolute-value bound together. [Chebyshev trigonometric formula](https://dlmf.nist.gov/18.5.E1)
+
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 Order the sample locations and keep their readings in the same order. Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is
@@ -83,6 +101,14 @@ $$
 $$
 
 The three exact readings distinguish all nonnegative weights precisely when the bracket is nonzero. At $k=26/79,13/22,52/53$, the rescaled triple is $(a,b,c)=(26,39,52)/105$, and both expressions in the bracket equal $4394/11025$. The positive and negative parts of a nonzero kernel vector then give distinct nonnegative weights with the same three readings and unrestricted total mass. [Criterion for three samples](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
+
+**Prescribed last depth for three samples.** Write $0<t<a<b\le1$ for the three depths $r$, and let $D(a,b,t)$ be the quadratic coefficient in the interpolant of $H$ on this triple. Set $y=(1-\sqrt{1-a})/2$ and $z=(1-\sqrt{1-b})/2$. The sign of the limit of $D(a,b,t)$ as $t$ approaches $a$ from below is the sign of $y+2z-2(y+z)^2$. For fixed $a,b$, the coefficient decreases with $t$ and tends to $+\infty$ as $t\to0^+$. The limit is negative precisely when
+
+$$
+y>\frac{1-4z+\sqrt{1+8z}}4.
+$$
+
+Above the cutoff there is exactly one $t\in(0,a)$ with $D(a,b,t)=0$. At or below it $D(a,b,t)$ is strictly positive throughout $0<t<a$. As $a$ varies in $(0,b)$, its coordinate $y$ runs through $(0,z)$. Evaluating the limiting sign polynomial at $y=z$ gives $z(3-8z)$, which is negative exactly when $b>15/16$. Thus a prescribed last depth admits a singular three-point grid exactly for $15/16<b\le1$. At $b=15/16$ every admissible grid has positive coefficient. This is a classification for three distinct positive depths and weights with multiplicity bound three. [Fixed last-depth classification](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification)
 
 **Translating an odd sampling grid.** Let $M\ge3$ be odd and fix offsets $0=u_0<\cdots<u_{M-1}<1$. Write $b=1-u_{M-1}$. For $0<t\le b$ the depths are $r_i=t+u_i$ and the positive sampling parameters are $k_i=(1-\sqrt{1-r_i})/(1+\sqrt{1-r_i})$. Let $D(t)$ be the coefficient of $r^{M-1}$ in the Lagrange interpolant of $H(r)=(1+\sqrt{1-r})^2/r^2$ at these depths. The $M$ exact readings determine every real weight vector supported on $\{1,\ldots,M\}$ precisely when $D(t)\ne0$. At a zero, the positive and negative parts of a nonzero kernel vector give a collision with unrestricted total mass. [Classification of translated grids](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification)
 
@@ -172,7 +198,21 @@ For $z\in[3/4,1]$, average to the left over an interval of length $h$, with $0<h
 
 The profile difference gives $\sum_{m\ge1}(w_m-v_m)t^m=f(1)-f(1-t)$. The uniform profile bound applies at both points. Truncate after $2N$ terms. On $0\le t\le1/100$ the discarded terms have combined absolute value at most $4(1/100)^{2N+1}$. After an affine change to $[-1,1]$, the Chebyshev endpoint derivative bound controls the coefficients at the original origin. For the first $N$ terms the contribution of truncation remains exponentially small. For small tolerances, choosing $N$ proportional to $\log(1/\delta)$ controls the contribution of the observation error to those terms. The higher moments bound the remaining first-moment weighted distance by $4/(N+1)^{q-1}$. At larger tolerances the first moments bound the full weighted distance by four.
 
-The estimate uses the full observation interval, including $k=0$. Applying the upper bound to actual zeros requires checking the higher moment bound for the chosen weights. Transferring the lower bound also requires a realization of its witness weights.
+**A moment budget for the actual zero weights.** Fix a Cauchy scale $a\ge0$. For the $j$-th distinct nontrivial zero, write $\gamma_j$ for its signed ordinate and $m_j$ for its analytic multiplicity. Put $W_m=\sum_{j:m_j=m}P_a(\gamma_j)$. For each integer $q\ge1$,
+
+$$
+Q_q(W)=\sum_{m\ge1}m^q W_m=\sum_j m_j^q P_a(\gamma_j)<\infty .
+$$
+
+On each unit height window $h<|\gamma_j|\le h+1$ with $h=10,11,\ldots$, the total multiplicity from both signs is at most $256\log(h+3)$. The sum of the $q$-th powers in the window is at most the $q$-th power of that total, and $P_a(\gamma_j)\le a/(\pi h^2)$. For fixed $q$, the window bounds are eventually dominated by a constant times the summable sequence $h^{-3/2}$. The portion with $|\gamma_j|\le10$ contains finitely many zeros. Grouping the convergent nonnegative series by analytic multiplicity gives the equality. At scale zero the density $P_0$ vanishes everywhere and so do the moments. [Higher moments of the actual zeros](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment)
+
+For nonnegative comparison weights $v$ with a summable $q$-th moment series, set $B=\max\{1,(Q_q(W)+Q_q(v))/4\}$. Dividing both weight sequences by $B$ makes their joint moment at most four. Suppose the two full observation curves differ by at most $\delta$ uniformly in $k\in[0,1]$, with $0<\delta<B$. The full coefficient is linear in the weights, so the normalized error is at most $\delta/B$. Scaling back to the original weights gives
+
+$$
+\sum_{m\ge1}m|W_m-v_m|\le B\min\!\left\{4,\frac{A_q}{(\log(B/\delta))^{q-1}}\right\}.
+$$
+
+A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family. Every positive scale gives positive weight to each zero. Thus changing the positive scale on the same canonical zero set leaves the support of the multiplicity weights fixed. The parity examples in the abstract lower bound have different supports, so varying these positive scales cannot produce that pair. A sharp lower bound within a specified arithmetic comparison family remains open.
 
 **Prescribing the first moment.** For an integer $q\ge2$, take probability weights on the positive integer multiplicities with $q$-th moment at most two. The feasible first moments $s$ form the interval $[1,1+(2^q-1)^{-1}]$. For every positive integer $m$, the secant inequality $m^q\ge1+(2^q-1)(m-1)$ holds and is strict for $m\ge3$. Summing against the weights gives the upper endpoint. Masses $2-s$ and $s-1$ on multiplicities one and two realize every value in the interval. At the lower endpoint all mass lies at multiplicity one. At the upper endpoint the secant inequality must be an equality, so the two-point law is unique there as well. [Feasible interval](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_mean_iff) · [Endpoint uniqueness](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_endpoint_unique)
 
