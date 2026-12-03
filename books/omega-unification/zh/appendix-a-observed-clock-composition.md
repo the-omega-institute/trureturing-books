@@ -43,6 +43,52 @@ $$
 
 下界取 $H_2(y)=y[1+a\sin(2\pi q_j\log_2 y)]$，其中 $a$ 为上述量级的小常数倍。扰动的导数有界且 $aq_j$ 足够小，所以保持原双 Lipschitz 界。倍增报告与恒等标定完全相同。未饱和的三倍比较中，标定差的缺陷至多为 $C a\|q_j\omega\|_{\mathbb R/\mathbb Z}$。在饱和处用单调性，把可能的差控制在 $y=1/3$ 的同阶缺陷。经逆函数转换，三倍原始报告差至多为 $C a/q_{j+1}$，故可用同一含噪报告。取 $y=2^{-1/(4q_j)}$，标定差仍与 $a$ 同阶。
 
+## 有限次等长两段读数能达到怎样的精度？ {#ou-observed-clock-finite-doubling}
+
+`ARGUED`。只允许在 $T$ 个原始输入处读取倍增映射，误差至多为 $\epsilon$，并沿用 $[H']_\alpha\le\Lambda$ 的先验。足够大的预算和小噪声下，最坏一致误差为 $\Theta(T^{-1-\alpha}+\epsilon^{\alpha/(1+\alpha)})$。上界使用固定网格，下界允许自适应选点。
+
+设 $\tau=\max\{\epsilon^{1/(1+\alpha)},T^{-(1+\alpha)/\alpha}\}$。把原始坐标分成带 $I_j=[2^{-j-1},2^{-j}]$，直到最小已测坐标不超过 $\tau/(2M)$。在第 $j$ 条带内等分为 $n_j=\max\{1,\lfloor cT2^{-\gamma j}\rfloor\}$ 项，其中 $\gamma=\alpha/[2(1+\alpha)]$，$c>0$ 充分小。几何级数与 $O(\log T)$ 个端点保证不超过预算。第 $j$ 条带内的网格间距满足 $h_j\le C T^{-1}2^{-j(1-\gamma)}$。
+
+对两个相容标定取 $G=H_2\circ H_1^{-1}$。未饱和时，$D_H=H^{-1}\circ2H$ 的导数及其 Hölder 常数一致有界。设 $d=1-A(\epsilon+1/T)$，其中 $A$ 为固定大常数。若 $t=2H_1(y)\le d$，$D_1(y)$ 与饱和端点至少相差 $(1-d)/M$。原始坐标的右网格端点只使该报告改变 $O(1/T)$，而两个候选在该端点的报告相差至多 $2\epsilon$。因此两个映射在该小区间均未饱和。对两端报告作线性插值，得到 $|D_1(y)-D_2(y)|\le2\epsilon+C h_j^{1+\alpha}$，从而
+$$
+|G(t)-2G(t/2)|\le C(\epsilon+h_j^{1+\alpha}).
+$$
+
+对 $t\le d$ 连续折半，直到末时刻在 $(\tau/2,\tau]$。每个已用原始坐标 $y_k=H_1^{-1}(t/2^k)$ 都位于已测范围。它所在的带号 $j$ 与 $k-\log_2 t$ 只差有界常数。逐项放大插值误差时，$2^{k-1}h_j^{1+\alpha}$ 至多为 $CT^{-1-\alpha}2^{-j\alpha/2}$，故总和仍是 $O(T^{-1-\alpha})$。噪声项总共为 $O(\epsilon/\tau)$。以 $B=G'(0)$ 作零点泰勒估计，末时刻的余项放大后至多为 $O(\tau^\alpha)$。对 $t\le\tau$ 可直接用同一泰勒估计。这给出 $[0,d]$ 上 $G(t)-Bt$ 的统一误差 $U=O(T^{-1-\alpha}+\epsilon^{\alpha/(1+\alpha)})$。
+
+在饱和端点设 $\ell=1-d$。二阶差分 $G(1)-2G(1-\ell)+G(1-2\ell)$ 至多为 $O(\ell^{1+\alpha})$。内侧两项已经落在上述区间，由 $G(1)=1$ 得 $|1-B|=O(U+\ell^{1+\alpha})$。最后在 $[d,1]$ 插值，延伸同一误差量级。
+
+连续倍增报告的截断扰动给出噪声下界。对半径预算项，在恒等标定上运行任一确定性策略，标记各原始输入和精确倍增输出以及两端点。相邻标记之间有长度至少 $1/(2T+1)$ 的空隙。在其中加入振幅为 $c h^{1+\alpha}$ 的光滑扰动，其中 $h$ 是空隙长度、$c$ 充分小。扰动满足导数先验，固定全部已测输入和输出，所以两个候选可共享完整的自适应记录。
+
+## 小读数更精确时，倍增标定误差怎样改变？ {#ou-observed-clock-scale-dependent-doubling}
+
+`ARGUED`。保持上文 $C^{1,\alpha}$ 标定先验。现在在原始输入 $y$ 处，倍增报告误差至多为 $\epsilon y^b$，其中 $b\ge0$ 固定。最坏一致标定误差的量级为
+$$
+\begin{cases}
+\epsilon^{\alpha/(1+\alpha-b)},&0\le b<1,\\
+\epsilon\log(1/\epsilon),&b=1,\\
+\epsilon,&b>1.
+\end{cases}
+$$
+
+仍取 $G=H_2\circ H_1^{-1}$。在 $t\le1-3M\epsilon$ 时，原始输入 $y=H_1^{-1}(t/2)$ 的两个报告均未饱和，且 $y\le t/(2m)$。所以 $|G(t)-2G(t/2)|\le C\epsilon t^b$。令 $B=G'(0)$，连续折半 $k$ 次给出
+$$
+|G(t)-Bt|
+\le C\epsilon t^b\sum_{j=0}^{k-1}2^{j(1-b)}
+   +C t^{1+\alpha}2^{-k\alpha}.
+$$
+若 $b<1$，取 $2^k$ 与 $\epsilon^{-1/(1+\alpha-b)}$ 同阶。若 $b=1$，取 $k$ 与 $\log(1/\epsilon)/\alpha$ 同阶。若 $b>1$，让 $k$ 趋于无穷。由 $G(1)=1$ 和末端小区间的 Lipschitz 界，同一量级扩展到全带。
+
+当 $b<1$，沿用截断正弦扰动，取 $\tau=\epsilon^{1/(1+\alpha-b)}$，振幅 $a$ 为 $\tau^\alpha$ 的小常数倍。倍增缺陷只出现在 $y$ 与 $\tau$ 同阶的区间，至多为 $O(a\tau)$，可使原始报告差小于 $2\epsilon y^b$。固定内点的标定差仍与 $a$ 同阶。
+
+在 $b=1$ 时，设 $\tau=\epsilon^{1/\alpha}$，令光滑函数 $\chi_1$ 在 $s\le0$ 处为零，在 $s\ge1$ 处等于 $s$，一、二阶导数有界。给恒等标定加上
+$$
+g(y)=c\epsilon y\chi_1(\log_2(y/\tau))\sin(2\pi\log_2 y).
+$$
+倍增只改变 $\chi_1$ 的参数一个单位，故缺陷为 $O(c\epsilon y)$。在 $y\ge\tau$ 处，$|g'(y)|\le Cc\epsilon(1+\log(y/\tau))$，且 $|g''(y)|$ 再多一个 $1/y$ 因子。比较两点时，若间距不超过较大点的一半，用二阶导数界，否则用一阶导数的幅度界。两种估计都把 $[g']_\alpha$ 界在 $Cc\epsilon\tau^{-\alpha}=Cc$ 内。取小的固定 $c$，保持先验，并在固定内点得到 $\epsilon\log(1/\epsilon)$ 量级的标定差。
+
+当 $b>1$，只在 $(1/4,3/8)$ 内加固定光滑凸起的 $c\epsilon$ 倍。受影响的倍增输入均在 $y\ge1/8$，故原始报告差仍可控制在 $2\epsilon y^b$ 内。三个构造都固定 $1/2$ 和 $1$，从而在同一个输入处开始饱和。各用共同中点报告，得到匹配的最坏下界。
+
 ## 增加若干复合段数后，怎样估计标定误差？ {#ou-observed-clock-repeat-library}
 
 `ARGUED`。除倍增外，固定观测 $D_{m_i}$，$i=1,\ldots,d$，其中各 $m_i\ge2$。保留归一化和严格的双 Lipschitz 上下界。写 $\omega_i=\log_2 m_i\bmod1$、$\lambda_k=\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}$。对小的正噪声 $\epsilon$，定义
@@ -58,3 +104,19 @@ $$
 下界仍取 $H_2(y)=y[1+a\sin(2\pi k\log_2 y)]$、$H_1(y)=y$，其中 $a$ 为 $\min(k^{-1},\epsilon/\lambda_k)$ 的小常数倍。各复合段数的原始报告差至多为 $C_i a\|k\omega_i\|_{\mathbb R/\mathbb Z}$。饱和附近由单调性把差控制在 $1/m_i$ 的同阶缺陷。小常数保证所有报告都能共用中点，而标定差在固定相位处与 $a$ 同阶。对 $k$ 取上确界得到匹配下界。
 
 若至少一个 $\omega_i$ 无理，则 $\Delta(\epsilon)$ 随噪声趋零而趋零，故精确标定唯一。若全有理，则共同分母给出精确对数周期歧义。若已有丢番图下界 $\lambda_k\ge c k^{-1/d}$，优化上式给出 $\epsilon^{d/(d+1)}$。同时丢番图逼近给出匹配的通用下界，因为可取 $k\lesssim\epsilon^{-d/(d+1)}$ 且 $\lambda_k\lesssim\epsilon^{1/(d+1)}$。
+
+## 能否按噪声水平选择复合段数？ {#ou-observed-clock-adapted-repeat-counts}
+
+`ARGUED`。保留倍增报告，并读取一个二幂基准段数 $m_0$ 与 $d$ 个额外整数段数 $m_i$。允许段数随误差上界 $\epsilon$ 选择。取段数与 $\epsilon^{-1}$ 同阶，可使最坏标定误差达到 $\Theta(\epsilon^{d/(d+1)})$，且界的常数不随段数增大。若要求额外段数均为素数，则以经典黎曼猜想为输入，段数与 $\epsilon^{-2}\log^4(1/\epsilon)$ 同阶也达到相同误差。
+
+令 $c_i=m_i/m_0\in(1,2)$。两个相容标定的过渡函数仍记为 $G$。对未到上界的时间 $t\le 1-3M\epsilon$，把两个段数的查询取在同一个原始点 $H_1^{-1}(t/m_i)$，可得
+$$
+|G(t)-c_iG(t/c_i)|\le2M(1+c_i)\epsilon .
+$$
+这是因为将 $m_0$ 对应的不等式乘以 $c_i$ 后，两式都含同一个中间项 $m_iG(t/m_i)$。因此可对 $\widetilde\omega_i=\log_2 c_i$ 用上节的格覆盖推导，其误差常数只依赖于比值范围。
+
+取 $\theta=2^{1/(d+1)}$ 与目标移位 $\omega_i=\theta^i-1$。由 Eisenstein 判别法，$\theta$ 的次数为 $d+1$。非零整向量 $p$ 和整数 $r$ 给出的非零线性式 $p\cdot\omega-r$ 若绝对值至多一，其其余 $d$ 个共轭值至多为 $C\|p\|_\infty$。代数范数是非零整数，故该线性式的绝对值至少为 $c\|p\|_\infty^{-d}$。对任一 $k$，把 $k\omega_i$ 舍入为 $a_i$。在边长 $\lceil k^{1/d}\rceil+1$ 的整数盒内按 $p\cdot a\bmod k$ 分组，由两个同类点之差得到非零 $p$，使 $p\cdot a$ 被 $k$ 整除且 $\|p\|_\infty\le\lceil k^{1/d}\rceil$。代入代数范数界，得 $\max_i\|k\omega_i\|_{\mathbb R/\mathbb Z}\ge c' k^{-1/d}$。
+
+令 $m_0$ 是与 $A/\epsilon$ 同阶的二幂，并把 $m_0 2^{\omega_i}$ 舍入到最近整数。取 $A$ 足够大可使 $|\widetilde\omega_i-\omega_i|\le c_0\epsilon$，其中 $c_0$ 为足够小的固定常数。对 $k\le\epsilon^{-d/(d+1)}$，移位误差至多为 $k c_0\epsilon$，原同时逼近下界仍保留一半。更大的 $k$ 已由模度中的 $1/k$ 项控制。下界用同时逼近选择频率 $k$，再用上节的正弦扰动。由于 $m_0$ 为二幂，倍增与基准段数的报告都完全保持。额外段数的扰动界仍为 $C a\|k\widetilde\omega_i\|$，因为未饱和时 $m_i y\le1$，跨饱和的误差由 $y=1/m_i$ 控制。这给出同阶下界，且常数同样独立于段数。
+
+若额外段数取素数，使用经典黎曼猜想所给的 $|\psi(x)-x|=O(\sqrt x\log^2 x)$。不超过 $3x$ 的高次素数幂总权重为 $O(\sqrt x\log^2 x)$，由逐次幂计数得到。因此长度为足够大常数乘 $\sqrt x\log^2 x$ 的区间从 $x$ 向上必遇到素数。对每个 $x=m_0 2^{\omega_i}$ 作这一选择，对数移位为 $O(\log^2m_0/\sqrt{m_0})$。所给的二幂基准尺度使它仍不超过 $c_0\epsilon$，故保持上述误差界。 [条件切比雪夫估计](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)

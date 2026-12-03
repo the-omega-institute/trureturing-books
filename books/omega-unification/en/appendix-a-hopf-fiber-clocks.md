@@ -1,5 +1,4 @@
 # G.8 Timing the Hopf Fiber with Native Gates
-
 Spinors on a single Hopf fiber share a reading on the base sphere. The spherical clock in Chapter 3 assigns length density $c/(1+|z|^2)$ in a stereographic chart. We fix the standard horizontal distribution and measure time along prescribed spinor arcs. [Return to the clock experiments in Chapter 3](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-fiber-clock-readouts).
 
 ## Two length scales from four-gate circuits {#ou-fiber-clock-circuits}
@@ -290,6 +289,45 @@ $$
 This follows by expanding the two conjugate cross exponentials and collecting terms with power difference $k$. A nonzero odd moment gives a strictly negative quadratic form for the corresponding character on the circle. Approximate the circle test by a finite weighted sum of point masses, then replace each point mass by a smooth bump of unit integral with the original coefficient. By continuity of the kernel, a sufficiently fine sum and small bumps give a bounded, compactly supported volume test with the same strict sign.
 
 The continuous Poisson law has $b=0$ at $K=-s$, so all its odd moments vanish. For a common law supported on finite $F_N$, let $z_\ell,w_\ell$ be its $J$ support points and masses. No nonzero integer power of $c$ equals $-1$, so the $z_\ell^2$ are pairwise distinct. The first $J$ odd moments are the product of the Vandermonde matrix on $z_\ell^2$ and the vector $(w_\ell z_\ell)_\ell$. The matrix is invertible and the vector is nonzero, so some odd $k\le 2J-1\le 4N+1$ gives a strict negative sign. Angle reversal interchanges the two distances, so centered rounding commutes with reversal and leaves independent draws on $F_N$ subject to the same odd-mode obstruction. This obstruction concerns independent draws at a fixed gain under the specified exchange. Determining the sign after mixing backgrounds requires the specified integration weights.
+
+`ARGUED` Even with small rounding error, exact positivity of the paired kernel depends on every angular mode. Fix the background and a nonzero gain $K=se^{i\phi}$. Let $\Pi$ be the joint law of the forward angles $(\alpha,\beta)$, allowing correlation and using the same law for all endpoints and tests. Write $t=\phi+\beta-\alpha\bmod 2\pi$. In the common frame the exchanged branch conjugates the gain and swaps the angles, sending $t$ to $-t$. Equal weights give a symmetric phase law $\mu$ with Fourier coefficients
+
+$$
+a_k=\int e^{ikt}\,d\mu(t)=\mathbb E_\Pi\cos\bigl(k(\phi+\beta-\alpha)\bigr),\qquad a_{-k}=a_k,\quad a_0=1.
+$$
+
+On the circle of squared radius $u>0$, the preceding expansion of the cross term gives the coefficient $e^{-2Du}a_k\sum_{h\ge0}(su)^{2h+k}/[h!(h+k)!]$ for $k>0$. The multiplier is strictly positive. If $a_k<0$, the circle test is negative and the same approximation as above gives a negative volume test in any endpoint ball of positive radius. If every $a_k\ge0$, the weights $s^{m+n}a_{m-n}/(m!n!)$ of $v^m\bar v^n$ in the tensor Gram expansion are nonnegative. Thus exact reflection positivity at the fixed background is equivalent to nonnegativity of every mode.
+
+For any phase $q$, $\frac1N\sum_{k=1}^N a_k e^{-ikq}$ tends to $\mu(\{q\})$. The finite exponential average under the integral equals $1$ at $t=q$, tends to $0$ elsewhere by the geometric sum, and has modulus at most $1$, so dominated convergence applies. If $a_k$ is eventually nonnegative, the averages of $|a_k|$ and $a_k$ both tend to $\mu(\{0\})$. The triangle inequality then gives $\mu(\{q\})\le\mu(\{0\})$. Consequently a law with any atom needs an atom at the zero phase for positivity. With atoms and zero mass there, infinitely many modes are negative.
+
+For a fixed countable set of admissible angle pairs, with their swaps available in the exchange branch, the paired law has atoms. Its mass at zero is $\Pi\{\beta-\alpha=-\phi\bmod 2\pi\}$ because reversal fixes zero. If the pair can be freely chosen, putting all probability on a matching pair gives $a_k=1$, so a positive preparation exists exactly when a matching pair is available. For a prescribed law, every mode must still pass the sign test. For example, mass $\epsilon$ at zero and the rest at $\pi$ gives $a_1=2\epsilon-1$. Each pair fixes one matching ray, so there are at most countably many.
+
+If both endpoints allow $S=\{j\theta+\ell\pi/2\bmod 2\pi:j\in\mathbb Z,\ 0\le\ell<4\}$, then $S-S=S$, so a match exists exactly when $K/s\in\langle c,i\rangle$. With the native half turn available, $(0,\pi)$ matches a negative real gain.
+
+Suppose all mass lies at circular distance at least $\Delta\in(0,\pi]$ from zero. The geometric sum bounds the Fejér kernel $N^{-1}|\sum_{j=0}^{N-1}e^{ijt}|^2$ on the support by $1/[N\sin^2(\Delta/2)]$. With $N=\lfloor\csc^2(\Delta/2)\rfloor+1$ its integral is less than its constant term $1$. The cosine coefficients for $1\le k<N$ are positive, so the first strictly negative mode satisfies $k_{\min}\le N-1$. A sine-weighted Fejér sum gives the sharp uniform bound. Put $n=\lfloor\pi/\Delta\rfloor+1$, $\rho=\pi/n$ and $b_j=\sin(j\rho)$ for $1\le j<n$, extended by zero, and define
+
+$$
+Q(t)=\left|\sum_{j=1}^{n-1} b_j e^{ijt}\right|^2,\qquad H(t)=(\cos t-\cos\Delta)Q(t).
+$$
+
+The complex Fourier coefficients of $Q$ are $R_k=\sum_j b_jb_{j+k}\ge0$. By the sine recurrence, $(\cos t-\cos\rho)Q(t)$ has zero constant term and coefficient $b_{n-1}b_{n-k}/2$ at index $k$ for $1\le k<n$, from the boundary term at $j+k=n$. Thus $H$ has constant term $(\cos\rho-\cos\Delta)R_0>0$, nonnegative other coefficients, and degree at most $n-1$. Since $H\le0$ on the support, integrating forces a strictly negative mode. Thus $k_{\min}\le n-1=\lfloor\pi/\Delta\rfloor$.
+
+The bound is sharp among angle laws with the given gap. Set $m=n-1$, rotate the uniform law on the $m$th roots of unity by $\Delta$, and symmetrize under reversal. Since $\Delta\le\pi/m$, the nearest phase is at distance exactly $\Delta$. The first $m-1$ modes vanish and $a_m=\cos(m\Delta)<0$ because $\pi/(m+1)<\Delta\le\pi/m$.
+
+`ARGUED` Suppose the relative angle law has finite support in $S$ and $1,\phi/(2\pi),\theta/(2\pi)$ are linearly independent over $\mathbb Q$. Each relative angle has a unique label $(j,\ell)$ with mass $w_{j,\ell}$. Grouping by $k\bmod 4$ gives
+
+$$
+\begin{aligned}
+P_r(z)&=\sum_j z^j\sum_{\ell=0}^3 w_{j,\ell}i^{r\ell},\\
+a_k&=\Re\bigl(e^{ik\phi}P_r(e^{ik\theta})\bigr),\qquad r=k\bmod 4 .
+\end{aligned}
+$$
+
+For $k=4n+r$, every nontrivial torus character $(h,d)\in\mathbb Z^2\setminus\{(0,0)\}$ gives a geometric progression of ratio $e^{4i(h\phi+d\theta)}\ne1$. Its mean tends to zero, so Weyl's criterion gives equidistribution of $(k\phi,k\theta)$ for Haar measure on the torus in each residue class. If $P_r\equiv0$, the whole class vanishes. Otherwise multiplying by a monomial gives a nonzero polynomial, so $P_r(e^{iy})$ vanishes at only finitely many $y$. For every other $y$, $\Re(e^{ix}P_r(e^{iy}))$ is positive and negative on two semicircles in $x$. By Fubini the zero set has measure zero and contains the boundaries of all three sign sets. Hence the fractions of negative, positive and zero modes in the class tend to $(1/2,1/2,0)$.
+
+With $z_0$ identically zero classes, the corresponding fractions for $1\le k\le N$ tend to $((4-z_0)/8,(4-z_0)/8,z_0/4)$. Since $P_0(1)=1$, class $0$ always contributes both strict signs. Classes $1,3$ vanish identically exactly when $w_{j,0}=w_{j,2}$ and $w_{j,1}=w_{j,3}$ in every row. Class $2$ vanishes identically exactly when $w_{j,0}+w_{j,2}=w_{j,1}+w_{j,3}$ in every row. At $j=0$, drawing $\ell$ uniformly from $\{0\}$, $\{0,1\}$, $\{0,2\}$ or $\{0,1,2,3\}$ attains the negative densities $1/2,3/8,1/4,1/8$, respectively.
+
+Classical RH gives real part $1/2$ for the nontrivial zeros. For the actual discrete ordinates, it remains open whether the two-clock gains vanish and whether their nonzero phases match or satisfy the stated independence. Execution of the corresponding endpoint preparation and readout in the $64$-address system also remains open. [Frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ## Recovering a relative phase through a hidden native word {#ou-fiber-hidden-native-phase}
 

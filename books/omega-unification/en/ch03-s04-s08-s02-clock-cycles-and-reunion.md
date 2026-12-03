@@ -495,3 +495,248 @@ G_{4,\delta}(R)=1-2P_{\rm odd}(R/2)=\tfrac12\bigl(M(cR)+M(sR)\bigr).
 $$
 
 `ARGUED` At orientation $\delta=0$ one has $M(R)=2G_{4,0}(R)-1$. At $\delta=\pi/4$ the reading is directly $M(R/\sqrt2)$. For the full centered width-one paired spectrum, the explicit formula gives the following corners. If $c>s>0$, the first corner is at $R=(\log2)/c$, with right-minus-left derivative jump $cJ_2/2$, where $J_2=\log2/(Z\sqrt2)$. The second location is the earlier of $(\log2)/s$ and $(\log3)/c$, with jumps added if they coincide. For instance, $c=4/5,\ s=3/5$ give the first two locations $5\log2/4$ and $5\log2/3$, both due to the prime two. The second jump is three quarters of the first. For equal rates the entire first jump is $cJ_2$. With the same zero input, the continuous circle gives a [three-halves power onset](#mirror-midpoint-parity-prime-abel) and the four directions retain a first-derivative jump. Changing the midpoint preparation tests the difference. A finite zero table gives an analytic four-point mean with zero derivative jump.
+
+<a id="mirror-resonant-clock-one-calibrated-control"></a>
+
+**Can 32 triangles still attain the target margin when the two continuations are charged in total?** `CERT` Keep the decision between $a=LR$ and $b=RL$. With calibrated detector offset and gain, one raw real report using $C=L^{16}R^{16}$ suffices. Exact quaternion products give $\operatorname{Re}(Ca)\in(-0.199953115,-0.199953114)$ and $\operatorname{Re}(Cb)\in(-0.181028980,-0.181028978)$. To obtain a fixed decision threshold, use the certified normalized crossed response on meshes $35,70$, $B\in(0.13284409178549,0.13284409178551)$. The raw gain is $\beta=B\log(35)/\sqrt{35}$. Multiplying by this gain interval places the raw reports in $(-0.015963148,-0.015963146)$ and $(-0.014452351,-0.014452348)$, respectively. For absolute raw error below $0.00075539$, the fixed threshold $-0.015207748$ separates the two inputs. [Mesh and normalization certificate](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/en/appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rh-resonance-crossed)
+
+Thus 32 is also the minimum **total number of continuation triangles** for the $0.00075507$ margin under these calibrations. With any smaller total, every continuation lies within the [bound for at most 31 triangles](ch03-s04-radar-clock-inversion.md#orthogonal-phase-resonant-clock-shortest-positive-control). This cost counts continuation triangles per setting and assumes that a calibrated raw report is available at the stated precision. Input preparation, statistical repetitions and gain calibration are separate resources. With an arbitrary unknown common additive offset in the real report, a single reading fits either input by adjusting that offset. The earlier pair of opposite-order readings cancels it by subtraction and uses 64 continuation triangles in total.
+
+If the same unknown constant is added to every report and only these continuation reports are available, 64 is also the minimum total cost for the target. Let $k_i$ denote control $i$’s $k$ coordinate. The two templates differ by $\pm2\beta d k_i$ with one consistent sign. After fitting a common offset, their maximum-norm distance is $\beta d(\max k_i-\min k_i)$, half the range of the template difference. The two error vectors can share that distance, giving raw margin $\beta d(\max k_i-\min k_i)/2$. For adaptively chosen controls, return the midpoint of the two unshifted predictions at each query. Once the sequence is known, opposite constant offsets can center the extreme errors and realize that transcript under both candidates whenever their error boxes overlap.
+
+With total length at most 63, two distinct controls attaining the extreme $k_i$ values have combined length at most 63. Extend the preceding exact integer search through length 34. If one word has length at least 35, the other has length at most 28 and the range is bounded by $1+0.94917$. If both lengths are at most 34, comparing all pairs of lengths with sum at most 63 gives a maximum attainable range in $(1.95671784,1.95671785)$. Lengths $31,32$ with opposite $k$ signs attain it. Multiplication by $\beta d/2$ and $\beta<0.0799$ give a margin below $0.00075491$ in both cases. The pair of reflected orderings with total length 64 attains the target. This lower bound allows empty controls, shorter references and unequal route lengths, so it applies also to pairs with matching leg clocks.
+
+<a id="mirror-four-angle-clock-inverse"></a>
+
+**Can a continuous scan at one fixed four-direction orientation untangle the two delays?** `MODEL` In the [four-midpoint preparation](#mirror-four-midpoint-prime-corners) take $0<s<c$, set $q=s/c$ and rescale the axis to $D(t)=G_{4,\delta}(t/c)=[M(t)+M(qt)]/2$. For $M$ continuous at zero with $M(0)=1$, repeated substitution gives
+
+$$
+M(t)-1=2\sum_{j=0}^{m-1}(-1)^j[D(q^jt)-1]+(-1)^m[M(q^mt)-1].
+$$
+
+`ARGUED` The remainder vanishes as $m\to\infty$, proving uniqueness from exact data. If $D$ has absolute error at most $\epsilon$ and a calibrated bound $|M(u)-1|\le\omega(u)$ is available, truncation at $m$ gives error at most $2m\epsilon+\omega(q^mt)$.
+
+General positive spectra exhibit a concrete instability. Take $q=1/3$. In one preparation use the frequencies $3^j$ with even indices among $j=0,\ldots,2m-1$, and in the other use the odd indices. Give the $m$ frequencies equal weights in each preparation and sample either sign equally. The difference of means is $\Delta M(t)=m^{-1}\sum_j(-1)^j\cos(3^jt)$. At $t=\pi/4$ the cosines alternate between $\sqrt2/2$ and $-\sqrt2/2$, giving $\Delta M(\pi/4)=\sqrt2$. In the mixed reading the interior frequencies cancel, leaving $\Delta D(t)=[\cos(t/3)-\cos(3^{2m-1}t)]/(2m)$, bounded by $1/m$ on the entire axis. Thus over unrestricted finite even spectra, positivity alone supplies no frequency-independent stability modulus for this inverse. For the book's specified RH spectrum its origin expansion supplies additional information about $\omega$.
+
+<a id="mirror-midpoint-rotated-grid-mode-error"></a>
+
+**How closely does a finite grid with a fresh random orientation reproduce the continuous midpoint circle?** `MODEL` For the [midpoint zero clock](#mirror-midpoint-rh-parity-clock), use $N\ge3$ angles $\delta+2\pi j/N$, $0\le j<N$, in each trial. Draw the offset $\delta$ uniformly on $[0,2\pi/N)$ and independently of the trial frequency $\gamma$. Prepare and measure coherently on the selected grid with the discrete Fourier readout. Use the polarization reading to remove the shifts from winding and the direction marker. Let $b_k(\gamma)$ be the Fourier coefficients of the continuous phase $e^{\mathrm i a\gamma\cos\theta}$.
+
+`ARGUED` At fixed $\gamma,\delta$ the probability of residue $r$ is $\big|\sum_j b_{r+jN}(\gamma)e^{\mathrm i(r+jN)\delta}\big|^2$, summed over integer $j$. This follows from orthogonality of exponentials on the finite grid. At fixed $\gamma$ the series converges absolutely. Averaging over $\delta$ removes every cross term between distinct $j$. Averaging the resulting nonnegative terms over frequency gives
+
+$$
+Q_r=\sum_{j\in\mathbb Z}p_{r+jN},\qquad p_k=\mathbb E|b_k(\gamma)|^2.
+$$
+
+For $N=2B+1$ report each residue as its representative in $[-B,B]$. Inside the window the reported mass at each point is at least $p_r$, and outside the window it is zero. Its total variation distance from the full mode law is therefore exactly $\sum_{|k|>B}p_k$. By the [full paired-spectrum window tail](#mirror-rh-midpoint-mode-tail), at fixed $0<2a<\log2$ this is asymptotic to $2a\log B/(\pi^2 ZB)$. This distance compares the distributions of the two measurements. Keeping the same grid orientation across trials retains coherent cross terms.
+
+<a id="mirror-native-fixed-endpoint-midpoint-circle"></a>
+
+**Which orientations of the midpoint window can the 64 addresses of §38.18 reach while keeping both endpoints fixed?** `MODEL` Take signed endpoints $1,i$ and the [midpoint circle](#mirror-right-turn-midpoint-vector) $m=j\cos\theta+k\sin\theta$. Compare [native bilateral rotor](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-native-joint-subgroup) addresses in a fixed external frame. Each step is $x\mapsto u_s x\bar u_t$, where $u_s=(1+s_1i+s_2j+s_3k)/2$ with each sign equal to $\pm1$. A word therefore acts as $x\mapsto Lx\bar R$ with both factors in the group of 24 Hurwitz units.
+
+`ARGUED` Fixing $1$ requires $L=R$. Fixing $i$ further requires $Ri=iR$. The only units in $\operatorname{span}(1,i)$ are $\pm1,\pm i$. A signed midpoint consequently stays at $m$ or goes to $-m$. If both endpoints are preserved as labeled rays, $L=\pm R$ and $Ri\bar R=\pm i$. The anticommuting units lie in $\operatorname{span}(j,k)$ and are just $\pm j,\pm k$. The allowed $R$ thus belong to the quaternion group of order eight. On the $j,k$ plane the actions change the two coordinate signs separately. On midpoint rays, where $\theta$ is taken modulo $\pi$, only $\theta$ and $-\theta$ remain.
+
+Legal addresses realize all these actions. Left multiplication by $u_{+++}$ sends $u_{+-+},u_{++-},u_{-++}$ to $i,j,k$, respectively. Choosing the same two factors on both sides implements each conjugation. A factor and its inverse implement the identity in two steps. A single address fixing $[1]$ must have equal factors because both real parts are positive. Conjugation by any such factor takes the $i$ axis to a different coordinate axis. Thus no single address preserves both labeled endpoint rays. Even with arbitrarily many steps, a word fixing the endpoints cannot move the midpoint $j$ onto $[k]$. An additional rotation of the observation window requires a calibrated operation that implements it.
+
+<a id="mirror-hurwitz-hub-midpoint-rationality"></a>
+
+**If both stations are rational unit spinors, can two great-circle quadrants always meet at a rational unit midpoint?** `MODEL` Take $p=1$ and the [native hub](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-native-joint-subgroup) $H=(1+i+j+k)/2$. Requiring both legs to be quadrants forces the unit midpoint $m$ to be perpendicular to both $p$ and $H$. On the real sphere the solutions form a circle, including $(i-j)/\sqrt2$. The constraint here specifies the central angle of each leg. Since $p\cdot H=1/2$, the incoming and outgoing tangents have inner product $-1/2$ at the midpoint.
+
+`ARGUED` Write a putative rational unit solution as $(Xi+Yj+Zk)/D$, with $D>0$ and no common integer factor. Its conditions give $X+Y+Z=0$ and $X^2+Y^2+Z^2=D^2$, hence $D^2=2(X^2+XY+Y^2)$. Thus $D$ is even and $X^2+XY+Y^2$ is even. Checking the two residues of each variable shows that $X,Y$ must both be even, and $Z=-X-Y$ is then even too, a contradiction. The rational ray $[i-j]$ requires a factor of $\sqrt2$ for unit normalization. An instrument that reads projective directions and one that requires rational unit preparations therefore have different feasibility conditions.
+
+A native word preserving both signed endpoints acts by conjugation with a Hurwitz unit commuting with $H$. There are six such units, $\pm1,\pm H,\pm H^2$, since their imaginary parts must be parallel to $i+j+k$. Their action gives three rotations of the midpoint circle. Either nonidentity rotation is realized by a single legal address using equal left and right factors $H$ or $\bar H$.
+
+<a id="mirror-midpoint-exchanging-endpoints"></a>
+
+**If the instrument permits the endpoints to exchange places, can native gates carry the midpoint $j$ to $k$?** `MODEL` Use the [fixed-endpoint midpoint experiment](#mirror-native-fixed-endpoint-midpoint-circle) with $p=1,\ u=i$ and midpoints on the unit circle in the $j,k$ plane. First retain the endpoint signs and allow either pointwise preservation or interchange. Write the word as $T(x)=Lx\bar R$. If $T(1)=i$ and $T(i)=1$, then $L=iR$ and $Ri\bar R=-i$, so $R=\pm j,\pm k$. Taking $(L,R)=(k,j)$ gives $j\mapsto k,\ k\mapsto j$ by direct multiplication. Taking $R=k$ gives the negatives of both outputs. Together with pointwise preservation this gives exactly $I,-I,S,-S$ on the signed midpoint circle, where $S$ exchanges $j,k$.
+
+`ARGUED` If only the unordered pair of endpoint rays is retained, their pointwise stabilizer allows independent coordinate signs. Adding the exchange $S$ gives all eight signed coordinate permutations in the plane. Reading the midpoint itself as a ray removes the common minus sign and leaves four actions. Each action takes at most two native addresses. Two octant factors can produce each of $1,i,j,k$ independently on the left and right. A negative axial unit can also be produced by inverting a two-factor decomposition of the positive unit. No single address preserves even the unordered endpoint rays. Whether the rays are fixed or exchanged, one needs $Ri\bar R=\pm i$, while each single-step right factor sends the $i$ axis to another coordinate axis. Thus two steps can take $j$ to $k$ when the ordered endpoint record is allowed to change.
+
+<a id="mirror-hurwitz-hub-midpoint-height"></a>
+
+**How large a denominator is needed to approach a second quadrant with a rational unit midpoint?** `MODEL` For the [native hub](#mirror-hurwitz-hub-midpoint-rationality) $H=(1+i+j+k)/2$, take the first leg from $1$ to $m=(Xi+Yj+Zk)/D$, exactly a great-circle quadrant. Assume $D>0$ with no common factor among the four integers. Unit norm gives $X^2+Y^2+Z^2=D^2$. If $D$ were even, reduction modulo four would force all three numerators to be even. Hence $D$ is odd and $X+Y+Z$ is odd. The overlap with the hub and the angular error of the second leg satisfy
+
+$$
+|\langle m,H\rangle|=\frac{|X+Y+Z|}{2D}\ge\frac1{2D},\qquad
+\left|\arccos\langle m,H\rangle-\frac{\pi}{2}\right|\ge\arcsin\frac1{2D}.
+$$
+
+`ARGUED` Let $D_r+X_r\sqrt2=(3+2\sqrt2)^r$ for $r\ge1$. The Pell identity $D_r^2-2X_r^2=1$ makes $m_r=(X_ri-X_rj+k)/D_r$ a unit spinor. Its $k$ numerator is one, so the representation is reduced. Every term has $\langle m_r,H\rangle=1/(2D_r)$, with denominators beginning $3,17,99$ and increasing without bound. The midpoints converge to $(i-j)/\sqrt2$. The order $1/D$ is therefore optimal, with constant $1/2$ attained at infinitely many denominators. An instrument reading squared overlap instead has lower bound $1/(4D^2)$.
+
+<a id="mirror-native-register-axis-ambiguity"></a>
+
+**Does adding the exponents of each of the six address primes determine whether its axis returns after three steps?** `MODEL` Use the §38.18 squarefree address $N\mid30030$ for each selected bilateral rotor. Read the three unoriented axes of $i,j,k$. The right factor induces one of two opposite three-cycles on these axes. Write $\chi(N)=(N\mid71)$ for the Legendre symbol modulo 71. Its values on the address primes $2,3,5,7,11,13$ are $+,+,+,-,-,-$, respectively. For right-trigram signs $\beta_l$ this gives $\chi(N)=-\beta_1\beta_2\beta_3$. Direct conjugation of $i$ takes it to the $j$ axis precisely when $\beta_1\beta_2\beta_3=1$. After choosing which three-cycle to call positive, the steps are thus $\chi(N)$ up to a common sign. The final axis returns exactly when their sum vanishes modulo three.
+
+`ARGUED` Compare the addresses in chronological order $(1,462,1)$ and $(14,33,1)$. Each address has the same left and right trigram, so the signed starting station $1$ stays fixed throughout. Both address products are $462$, giving identical aggregate exponents in all six prime registers. The first word has characters $(+,+,+)$ and conjugation takes $i$ to $-i$. The second has characters $(-,-,+)$ and takes $i$ to $j$. Only the first returns to $[i]$. There is no return at depth one. At depth two the axis returns precisely for opposite characters, which the character of the address product determines. Therefore three is the smallest fixed depth at which equal aggregate ledgers can mask different returns. This comparison uses the rotor actions of selected addresses. Running a first-divisible-fraction priority program additionally depends on the input registers.
+
+<a id="mirror-hurwitz-pell-zero-dark-samples"></a>
+
+**How does denominator growth change the number of zero-clock records needed for a Pell midpoint?** `MODEL` For the [rational midpoint](#mirror-hurwitz-hub-midpoint-height) $m_r=(X_ri-X_rj+k)/D_r$, add a calibrated detector coupling that assigns phase delay $s=|\langle m_r,H\rangle|^j=(2D_r)^{-j}$ with $j=1$ or $2$. Independently draw an ordinate $\gamma$ from the width-one Poisson spectrum on each trial and retain only a balanced interferometer’s dark-port click, of conditional probability $\sin^2(\gamma s/2)$. Take unit gain and zero dark counts. Prepare the reference by setting its delay to zero. Both preparations can thus be performed, with zero delay supplied by the instrument. The conversion from overlap to phase delay is an additional experimental assumption.
+
+For equal priors and a target risk $0<\alpha<1/2$, put $A=\log(1/(2\alpha))$. Substitution in the [optimal dark-port test](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-stopped-dark-port) gives the minimum independent record counts
+$$
+ N_{\rm full}\sim\frac{4ZA(2D_r)^j}{j\log(2D_r)},\qquad
+ N_{\rm prefix}\sim\frac{4A(2D_r)^{2j}}{\mathbb E_n\gamma^2}.
+$$
+The first expression uses the full Poisson mass $Z$ and the logarithmic expansion before the first prime. The second holds for a fixed nonempty prefix normalized on that prefix. Changing from overlap to squared overlap multiplies the sample requirement by a factor asymptotic to $D_r$ for the complete spectrum and $4D_r^2$ for a fixed finite spectrum.
+
+`CERT` Take $\alpha=0.05$ and the [first 10142 positive heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) with their negative partners, enclosing each height within $3\cdot10^{-9}$ of its entry. The table gives the **exact minimum record counts** for this normalized finite spectrum. Sum $P_n=\sum_{\gamma>0}2\sin^2(s\gamma/2)/(1+\gamma^2)$ and $Z_n=\sum_{\gamma>0}2/(1+\gamma^2)$ by interval arithmetic. With $p=P_n/Z_n$ use $\lceil A/[-\log(1-p)]\rceil$ to check both sides of each integer threshold.
+
+| Pell denominator $D_r$ | Overlap delay | Squared delay |
+|---|---:|---:|
+| 3 | 3 | 6 |
+| 17 | 6 | 98 |
+| 99 | 21 | 32,075 |
+
+<a id="mirror-hurwitz-pell-neighbor-counts"></a>
+
+**How many dark-port records distinguish two preparable rational midpoints?** `ARGUED` Compare adjacent Pell midpoints $m_r,m_{r+1}$ using the [calibrated phase delay](#mirror-hurwitz-pell-zero-dark-samples) $s_r=(2D_r)^{-j}$. Give the preparations equal prior probabilities and let $p_r$ be the dark probability of $m_r$. Since $D_{r+1}/D_r\to3+2\sqrt2$, write $v=3-2\sqrt2$. Then $p_{r+1}/p_r\to c$, with $c=v^j$ for the full spectrum and $c=v^{2j}$ for a fixed nonempty catalogue. These ratios follow from the leading terms $s\log(1/s)$ and $s^2$. Both preparations use the positive delay supplied by their geometrical residuals.
+
+The total click count in $n$ independent one-bit records is sufficient for this binary decision. As $r\to\infty$ with $np_r\to\lambda>0$, the two binomial count distributions converge in total variation to Poisson laws of means $\lambda,c\lambda$. Individual count probabilities converge and bounded means control the tails. Put $k=\lceil\lambda(1-c)/\log(1/c)\rceil$. The Poisson likelihood ratio crosses one at this count. Hence the optimal risk tends to
+$$
+ R_c(\lambda)=\tfrac12\{\Pr_{\lambda}(K<k)+\Pr_{c\lambda}(K\ge k)\}.
+$$
+This function decreases continuously from $1/2$ to zero. At fixed $k$ its derivative is $(-\Pr_{\lambda}(K=k-1)+c\Pr_{c\lambda}(K=k-1))/2$, strictly negative within each threshold interval. Likelihood ties give continuity at integer thresholds. Concentration around the two distinct means gives the limit zero. Let $R_c(\lambda_c)=0.05$. Bracketing by fixed points on either side of $\lambda_c$ and using monotonicity of optimal risk with sample size gives $n_{\min}p_r\to\lambda_c$.
+
+| Limiting ratio $c$ | Interval for $\lambda_c$ | Clicks $k$ needed to choose $m_r$ |
+|---|---|---:|
+| $v$ | $(7.5435,7.5436)$ | 4 |
+| $v^2$ | $(3.9716,3.9717)$ | 2 |
+| $v^4$ | $(2.3228,2.3230)$ | 1 |
+
+Check each endpoint with $\Pr_\lambda(K<k)=e^{-\lambda}\sum_{a=0}^{k-1}\lambda^a/a!$. These are asymptotic constants scaled by $p_r$. For instance the full spectrum with overlap delay takes about $7.5435/p_r$ records at risk $5\%$, compared with $\log10/p_r$ for the zero-delay reference.
+
+<a id="mirror-hurwitz-pell-full-spectrum-sample-bracket"></a>
+
+**How can the full-spectrum sample requirement be certified at a small squared delay?** `ARGUED` For the [Pell midpoint dark-port experiment](#mirror-hurwitz-pell-zero-dark-samples), write $Y=ZM$ for the complete spectrum and $p=(1-M)/2$. Take $S=1/8$ and use the [explicit equation before the first prime](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) on $0<s<S$. Write $V(x)=Y(x)-\tfrac12\sinh x\log x$. Then $V(0)=Z$ and $V''-V=f$ with
+$$
+ f(x)=-2\cosh(x/2)+\frac{e^{x/2}}{2\sinh x}
+             -\frac{\cosh x}{x}+\frac{\sinh x}{2x^2}.
+$$
+On $(0,S]$ one has $-2<f<-3/2$. To bound the regular terms, first cancel $1/(2x)$, then use $x\le\sinh x\le x\cosh S$, $0\le\sinh x-x\le x^3\cosh S/6$, $0\le\cosh x-1\le x^2\cosh S/2$, and $x/2\le e^{x/2}-1\le x e^{S/2}/2$.
+
+Put $r=\sinh s/\sinh S$ and $J=1-\cosh s+r(\cosh S-1)$. The zero-boundary Green kernel $G(s,x)$ of $-\partial_x^2+1$ on this interval is nonnegative and integrates in $x$ to $J$, since $J$ vanishes at both ends and $-J''+J=1$. Expressing the solution as the homogeneous interpolation of its boundary values minus $\int Gf$ yields
+$$
+ p(s)=\frac J2+rp(S)+
+ \frac{\tfrac12\sinh s\log(S/s)+E}{2Z},
+ \qquad -2J\le E=\int_0^S G(s,x)f(x)\,dx\le-3J/2 .
+$$
+One spectral calibration suffices at $S$. Use $Z_n,P_n(S)$ from the first 10142 positive ordinates and $Z<0.04614$. The omitted dark numerator lies in $[0,Z-Z_n]$, so $P_n(S)/0.04614\le p(S)\le1-(Z_n-P_n(S))/0.04614$. Outward rounding gives $0.59428546<p(S)<0.60015014$. [Complete mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
+
+`CERT` With squared delay $s=1/(4D_r^2)$ and equal-prior risk $5\%$, insert $\inf Z_n\le Z\le0.04614$ into the displayed bounds. Convert probabilities to sample budgets using $\lceil\log10/[-\log(1-p)]\rceil$. For $D_r=17,99,577$ the full-spectrum minimum record counts belong respectively to the closed intervals $[85,87]$, $[1801,1824]$ and $[44231,44724]$. At $D_r=99$ the dark probability lies in $(0.00126161,0.00127822)$. The same finite catalogue normalized on its own requires 32,075 trials at that denominator. The interval calculation uses both the spectral mass and the explicit equation. It applies to a detector independently sampling the stated zero law.
+
+<a id="mirror-rational-quarter-midpoint-criterion"></a>
+
+**For two arbitrary rational unit endpoints, when is an exact rational two-quadrant path possible?** `ARGUED` Given $p,q\in S^3(\mathbb Q)$, write $c=\langle p,q\rangle=A/B$ in lowest terms with $B>0$. For $|c|<1$, a rational unit midpoint of two great-circle quadrants exists exactly when every prime congruent to three modulo four occurs with even exponent in the positive integer $B^2-A^2$.
+
+Left multiplication by $\bar p$ preserves rational coordinates, norms and inner products. It takes the endpoints to $1$ and $(c,v)$ with $v\in\mathbb Q^3$ satisfying $|v|^2=1-c^2$. A midpoint is now a rational unit vector perpendicular to $v$. If such a vector $m$ exists, a rational orthogonal reflection can take $m$ to $e_3$. The image of $v$ lies in the coordinate plane, so $1-c^2$ is a sum of two rational squares. Conversely, given $a^2+b^2=1-c^2$, reflect $(a,b,0)$ to $v$. The same reflection takes $e_3$ to the required midpoint. For equal-length rational vectors $u,v$ the reflection is $z\mapsto z-2\langle z,u-v\rangle(u-v)/|u-v|^2$, with the identity used when they coincide.
+
+Finally $1-c^2=(B^2-A^2)/B^2$. If this is a sum of two rational squares, clearing denominators expresses a square multiple of $B^2-A^2$ as a sum of integer squares. A square multiple preserves the parity of every prime exponent. The [frozen classification of natural sums of two squares](lean:D5/S3/PrimeForms/SumTwoSquaresClassification.eq_sq_add_sq_iff_even_factorization) now gives the criterion and supplies the two-square representation in the converse direction. When $q=\pm p$, the quaternion product $p\,i$ is an immediate choice of midpoint. For $c=1/2$ the odd exponent of three gives the [native hub obstruction](#mirror-hurwitz-hub-midpoint-rationality). For $p=1,\ q=(2+i+2j)/3$ one has $B^2-A^2=5$ and $k$ is a rational unit midpoint.
+
+<a id="mirror-native-quarter-midpoint-census"></a>
+
+**Which native endpoints of §38.18 can be joined by two rational great-circle quadrants?** `ARGUED` Let $p,q$ belong to the 24 signed Hurwitz units. Left multiplication by $\bar p$ reduces the problem to endpoints $1,\bar p q$. For relative endpoint $\pm1$ there are six native midpoints, both signs of each imaginary coordinate axis. For a signed imaginary coordinate axis, there are four, both signs of the other two axes. The remaining 16 half-integral units are excluded by the [parity proof for the hub](#mirror-hurwitz-hub-midpoint-rationality), which is preserved by coordinate sign changes. Thus $24\cdot8=192$ of the $24^2=576$ ordered endpoint pairs allow a rational unit midpoint. On endpoint rays the count is $48$ of $12^2=144$.
+
+`CERT` The 64 single addresses weight their endpoints differently. At $p=1$, eight output $1$, four output each signed imaginary axis, three output each unit with real part $+1/2$, and one outputs each unit with real part $-1/2$. Thus 32 single addresses have endpoints that can be connected by two rational quadrants. To reproduce the count, set $u_s=(1+s_1i+s_2j+s_3k)/2$ and tally the four doubled coordinates of $u_s p\bar u_t$ over the eight choices for each sign triple. The relative one-step distribution is the same for every native start because conjugation by a native unit permutes the eight one-sided factors.
+
+Among two independently uniform addresses, 24 first steps trace a quadrant and 24 second steps do likewise, for $576$ of the $4096$ ordered words, a fraction $9/64$. Each allowed geometric midpoint and endpoint combination has $4\cdot4=16$ words. There are 96 words returning to $p$, 96 ending at $-p$, and 64 for each of the six orthogonal native endpoints. In these last $384$ words the incoming and outgoing tangents are also perpendicular at the midpoint, since their inner product is $-\langle p,q\rangle$.
+
+<a id="mirror-rational-quarter-path-denominator"></a>
+
+**If two rational endpoints have no exact rational two-quadrant path, can more quadrants always connect them?** `ARGUED` Require every station to be a rational unit spinor and every adjacent pair to have zero real inner product. For a step $x\to y$ the relative spinor $\bar x y$ is a rational pure imaginary unit. In reduced form its three squared numerators sum to the squared denominator. An even denominator would force all three numerators to be even modulo four, so the reduced denominator is odd. Along any finite path from $p$ to $q$, the relative spinors multiply in order to $\bar p q$. Quaternion multiplication has integer coefficients, and a product of odd denominators remains odd after reduction.
+
+Starting at $1$, no finite path of this kind reaches $H=(1+i+j+k)/2$. This obstruction coexists with the [real circle of midpoints](#mirror-hurwitz-hub-midpoint-rationality) and rational approximations. Other pairs become exactly reachable with one extra step. Set $u=(3+4i)/5,\ w=(1+2j+2k)/3$. Their inner product is $1/5$, ruling out one quadrant. By the [two-square criterion](#mirror-rational-quarter-midpoint-criterion), two quadrants are also impossible because three has odd exponent in $5^2-1=24$. All three legs of $u\to j\to i\to w$ have exactly orthogonal adjacent endpoints. Thus the minimum number of rational quadrants for this pair is three.
+
+<a id="mirror-hurwitz-hub-station-error"></a>
+
+**How accurately must the endpoint direction be calibrated to detect the rational quadrant obstruction?** `MODEL` Fix the start at $1$ and nominal endpoint at $H=(1+i+j+k)/2$. Restrict midpoints to [rational pure units of denominator at most $B$](#mirror-hurwitz-hub-midpoint-height). For fixed $m$, the least angle through which the endpoint must move to a unit $H'$ perpendicular to $m$ is $\arcsin|\langle m,H\rangle|$. This is the spherical distance from $H$ to the unit section in $m^\perp$. Normalizing $H-\langle m,H\rangle m$ gives the closest real unit endpoint.
+
+`ARGUED` Since $|\langle m,H\rangle|\ge1/(2B)$, an angular error smaller than $\delta_B=\arcsin(1/(2B))$ excludes every allowed midpoint. For a Pell denominator $B=3,17,99,\ldots$ the constructed midpoint has overlap exactly $1/(2B)$. With real unit endpoints, a shift of exactly $\delta_B$ therefore suffices to give two exact quadrants.
+
+Requiring the actual endpoint to be a rational unit changes the boundary case. At these Pell denominators, attainment at the critical angle requires a projection normalization factor $2B/\sqrt{4B^2-1}$. The integer $4B^2-1$ lies strictly between consecutive squares $(2B-1)^2$ and $(2B)^2$, so normalizing the nonzero rational projection gives an irrational coordinate. The section $S^3\cap m^\perp$ contains the rational point $1$. A rational line through that point in the hyperplane has a rational second intersection with the sphere, and approximating real lines by rational ones shows density of rational points in the section. Thus at a Pell denominator an angular tolerance strictly larger than $\delta_B$ admits a rational endpoint within calibration.
+
+<a id="mirror-two-leg-joint-denominator-bound"></a>
+
+**Can sharing the orthogonality error between the two legs improve the bound at a fixed denominator height?** `MODEL` Keep endpoints $1,H=(1+i+j+k)/2$ and take a reduced rational unit midpoint $m=(W+Xi+Yj+Zk)/D$. Measure the larger absolute endpoint overlap of the two legs,
+
+$$
+E(m)=\max\left\{\frac{|W|}{D},\frac{|W+X+Y+Z|}{2D}\right\}.
+$$
+
+`ARGUED` The four squares sum to $D^2$. For odd $D$ the numerator sum is odd, forcing $E(m)\ge1/(2D)$. For even $D$, reduction modulo four and primitivity force all four numerators to be odd. Reduction modulo eight then shows $D$ is twice an odd number. Since $|W|\ge1$, this gives $E(m)\ge1/D$.
+
+Both bounds are attained infinitely often. Let $D_0^2-2X^2=1$ come from the [pure midpoint family](#mirror-hurwitz-hub-midpoint-height), with $D_0$ odd. At denominator $D_0$ choose $m=(Xi-Xj+k)/D_0$. The first leg is exactly orthogonal and the second overlap is $1/(2D_0)$. The Euclidean reflection with normal $1-H$ interchanges the endpoints and takes this example to
+
+$$
+m'=\frac{1+(2X-1)i-(2X+1)j+k}{2D_0}.
+$$
+
+The second leg is now exactly orthogonal and the first overlap is $1/(2D_0)$. A numerator of one ensures the new denominator $2D_0$ is reduced. This reflection has determinant $-1$, while native bilateral gates have determinant $+1$. To carry the particular pure midpoint $m$ to $m'$, a single legal address $x\mapsto\bar H x\bar H$ suffices. Direct expansion on pure imaginary $x$ gives the same image as the reflection. The address takes $1$ to $-H$ and $H$ to $\bar H$.
+
+<a id="mirror-rational-quarter-path-three-classes"></a>
+
+**Is there a label at every starting station that must survive every rational quadrant?** `ARGUED` Let $\mathbb Z_{(2)}$ be the rationals writable with odd denominators. The unit quaternions with all coordinates in $\mathbb Z_{(2)}$ form a subgroup $K$ of $S^3(\mathbb Q)$. Multiplication and inversion by conjugation preserve this property. The [relative spinor of every rational quadrant](#mirror-rational-quarter-path-denominator) belongs to $K$.
+
+Set $H=(1+i+j+k)/2$. Conjugation by $H$ cycles the three imaginary coordinates and preserves $K$. If a rational unit $x$ has even reduced denominator, the square residues modulo four and eight show that the denominator is twice an odd number and all four numerators are odd. Thus $2x=(a,b,c,d)$ has four odd coordinates in $\mathbb Z_{(2)}$. Compute residues modulo four using the inverse of each odd denominator. The scalar parts of $\bar H x$ and $H x$ are respectively
+
+$$
+\frac{a+b+c+d}{4},\qquad \frac{a-b-c-d}{4}.
+$$
+
+Both numerators are even and their sum is $2a\equiv2\bmod4$, so exactly one is divisible by four. Within each product the other coordinate numerators agree with its scalar numerator up to sign modulo four. The corresponding sign sums either differ in an even number of positions or do so after an overall sign change. Consequently exactly one of $\bar Hx,Hx$ lies in $K$. Since $H^3=-1\in K$ and $H,H^2\notin K$, there are three distinct cosets $K,HK,H^2K$. The element $H$ normalizes $K$, and the three cosets exhaust the group, so $K$ is normal with cyclic quotient of order three.
+
+The relative spinor of each step belongs to $K$, so its coset label stays fixed along any path of rational quadrants. Among the 24 native units each class has eight elements. The relative spinor of a pair in one class then lies in the quaternion group of order eight, and at most two native quadrants connect them. For general rational units the argument gives equality of labels as a necessary condition.
+
+<a id="mirror-hub-two-paths-same-transport"></a>
+
+**Can a traveling clock distinguish two routes when the endpoints and the entire directional transport already agree?** `MODEL` On the unit round $S^3$ fix $p=1,\ q=H=(1+i+j+k)/2$. Use either $m=i$ or $m'=-(i+2j+2k)/3$ as midpoint and follow the shorter great-circle arc on each leg. Both first legs are quadrants. The second-leg endpoint overlaps are $1/2$ and $-5/6$, giving respective total lengths $L=\pi/2+\pi/3$ and $L'=\pi/2+\arccos(-5/6)$.
+
+`ARGUED` For nonantipodal $x,y$, round parallel transport is $P_{xy}(v)=v-\langle v,y\rangle(x+y)/(1+\langle x,y\rangle)$ for $v\perp x$. Applying this formula first to the incoming and then to the outgoing leg gives the same matrix for both midpoints on the initial tangent basis $i,j,k$. In ambient coordinates ordered as $1,i,j,k$ its three columns are
+
+$$
+\frac16
+\begin{pmatrix}
+-5 &-1 &-1\\
+3 &-3 &-3\\
+1 &5 &-1\\
+1 &-1 &5
+\end{pmatrix}.
+$$
+
+Thus even a full frame carried from start to finish has the same transport on both routes. For a timing experiment choose the static product spacetime $dt^2-ds_{S^3}^2$. Prescribe common departure and reunion times with total laboratory duration $T>L'$, and traverse each route at its own constant spatial speed, allowing an instantaneous change of direction at the corner. The clocks accumulate $\sqrt{T^2-L^2}$ and $\sqrt{T^2-(L')^2}$ respectively, with the smaller reading on the longer route. This clock difference uses the specified metric, itinerary and speed protocol.
+
+<a id="mirror-rational-quarter-components"></a>
+
+**Does a common label guarantee a finite path of rational quadrants between two stations?** `ARGUED` Yes. The [three labels](#mirror-rational-quarter-path-three-classes) give the connected components when stations range over all signed rational unit quaternions. Write $G=S^3(\mathbb Q)$ and let $N$ be the subgroup generated by rational pure units. Starting at $1$, right multiplication by these generators gives exactly the stations reachable in finitely many quadrants, since $\langle p,q\rangle=\operatorname{Re}(p^{-1}q)$. Conjugation preserves real part and norm, so $N$ is normal. It contains $i$ and $j$ and is noncentral.
+
+Let $G_2$ be the norm-one Hamilton group over $\mathbb Q_2$. Apply Margulis's normal subgroup theorem with the full group $G$ as its finite-index subgroup. The sole finite ramified prime is $2$. An isotropic four-square vector over $\mathbb Q_2$ could be scaled to integral coordinates including an odd one. Reduction modulo four would force all four odd, giving a sum of four modulo eight. At an odd prime $\ell$, the squares and the residues $-1-y^2$ each occupy $(\ell+1)/2$ classes and must intersect. A solution of $x^2+y^2=-1$ modulo $\ell$ has a nonzero partial derivative, so Hensel lifting supplies an isotropic vector and the algebra splits. Margulis's theorem therefore gives $N=G\cap W$ for an open subgroup $W$ of $G_2$. An open subgroup is closed, hence $N=G\cap\overline N$, with closure in $G_2$. [Margulis, Theorem 1](https://www.mathnet.ru/eng/dan43603) · [Segev’s corollary for division algebras over number fields](https://arxiv.org/abs/math/9901151)
+
+To compute the closure, let $K_2$ be the norm-one subgroup with all four coordinates in $\mathbb Z_2$. Rational pure units have odd denominators, so $\overline N\subset K_2$. Any $x\in K_2$ has exactly one odd coordinate modulo four. Left multiplication by an element of $\{\pm1,\pm i,\pm j,\pm k\}\subset N$ can move it to the scalar position and make it $1\bmod4$. Reduction of the norm modulo eight leaves either zero or two imaginary coordinates equal to $2\bmod4$. The identity, $((i+2j+2k)/3)i$, and the conjugates of the latter by $H,H^2$ realize all four patterns. Thus $N$ reaches every residue of $K_2$ modulo four.
+
+Given an approximation modulo $2^r$ for $r\ge2$, put $t=2^{r-1}$. For $e=i,j,k$ take
+
+$$
+C_e=\frac{1-t^2+2te}{1+t^2}\equiv 1+2^r e\pmod{2^{r+1}}.
+$$
+
+For a coordinate unit $f$ perpendicular to $e$, the element $f^{-1}C_e$ is pure of norm one, so $C_e\in N$. A residual factor $1+2^rz$ of norm one satisfies $\operatorname{Re}z=-2^{r-1}\lVert z\rVert^2$. Its next scalar bit is fixed, and products of the three $C_e$ correct any choice of the next imaginary bits. Induction gives $\overline N=K_2$. Intersecting with $G$ gives $N=G\cap K_2=K$. Thus equal labels imply a finite rational quadrant path. The successive approximations determine the closure, while the passage to a finite path also uses the normal subgroup theorem. This proof gives no upper bound on path length.
+
+<a id="mirror-hub-full-transport-mates"></a>
+
+**How many intermediate stations are compatible with the transport of the entire frame?** `ARGUED` In the [equal-transport experiment](#mirror-hub-two-paths-same-transport), fix $p=1$ and $q=H=1/2+h$, with $h=(i+j+k)/2$, and take the shorter great-circle arc on each leg. Write a pure rational unit station as $m=(4t/3)h+v$, where $t=m\cdot h$ and $v\perp h$. Append the common direct return from $q$ to $p$ to get a rotation $U$ on $T_pS^3$. In the ordered basis $i,j,k$, applying the preceding arc transport formula along the three edges gives the Cayley vector
+
+$$
+w=\frac{m\times h}{3/2+t},\qquad
+U=(I+[w]_\times)(I-[w]_\times)^{-1},\qquad [w]_\times a=w\times a.
+$$
+
+Thus the full oriented transport determines $w$. Put $u=1+t>0$. Then $\lVert w\rVert^2=-1+3u/(u+1/2)^2$. Equal vectors have equal squared lengths, giving $u'=u$ or $uu'=1/4$. Once $u$ is known, $v=(4/3)(u+1/2)(h\times w)$ is unique. The other candidate station is therefore
+
+$$
+u'=\frac1{4u},\qquad v'=\frac v{2u},\qquad
+m'=\frac{4(u'-1)}3 h+v'.
+$$
+
+The map preserves rationality. The identity $3/4-(u'-1)^2=(3/4-(u-1)^2)/(4u^2)$ gives unit norm for $m'$, and $u'+1/2=(u+1/2)/(2u)$ gives the same vector $w$. Applying the map twice restores $m$. Every attainable transport therefore has exactly two rational stations except on the fixed latitude $t=-1/2$, where it has one. The two real unit stations parallel to $h$ have coordinates involving $1/\sqrt3$ and lie outside the rational model.
+
+The [Pell paths](#mirror-hurwitz-hub-midpoint-height) give a timing distinction. A route with $t=1/(2D)$ has a partner with $t'=-(3D+2)/(2(2D+1))$. As $D$ grows, the second leg of the first route approaches a quadrant, while its partner's second leg approaches $\arccos(-3/4)$, about $138.6^\circ$. Each pair transports the whole frame identically. A signed endpoint-overlap reading on the second leg or a calibrated arc-length reading distinguishes the routes.
