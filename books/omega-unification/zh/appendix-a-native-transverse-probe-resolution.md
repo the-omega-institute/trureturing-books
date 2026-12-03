@@ -172,6 +172,20 @@ $$
 
 若装置只能从标准轴 $i$ 经过有理单位旋子制备 $g i\bar g$，则上述两点都无法制出。写 $g=a+bi+cj+dk$，所得方向第一坐标 $x$ 满足 $(1+x)/2=a^2+b^2$。两点对应的数分别为 $5/6$ 与 $169/294$，其中素数三的赋值都是 $-1$。有理平方和的非零值在三处有偶赋值，因为对分子清除公共三因子后，两整数的平方和模三非零，而分母本身是平方。由此可见，一旦提供初始方向 $p$，一次分母七的半转就足以切换中转制备。该操作只施加在中转方向上；固定两个有序正交端点的整体系适当旋转还会固定其叉积，因此只能是恒等变换。[有理 Hopf 轨道判据](ch03-s04-s08-s03-component-readouts-and-zero-clocks.md#mirror-quarter-hopf-rational-orbits)
 
+### 哪些成对的 Hopf 读数具有共同的有理提升？ {#ou-klein-hopf-octant-lift}
+
+§30.8 已指出，同一 Hopf 方向的两个四元数代表经过克莱因变换，可以得到不同方向。若观察者已知整个原始三角形和八分球时钟份额，能否预知变换后的输运相位？取 §30.8 的克莱因映射和 §30.10 的自旋二分之一回路，约定右手坐标轴 $(e_1,e_2,e_3)=(j,k,i)$。[克莱因变换](https://github.com/the-omega-institute/trureturing-books/blob/9b550f0da68fe89fb7ab467451dfb9ffab09ea6f/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#sec-ch30-8-2) · [八分球贝里阶梯](https://github.com/the-omega-institute/trureturing-books/blob/9b550f0da68fe89fb7ab467451dfb9ffab09ea6f/books/quantum-geometry/zh/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+`ARGUED` 对非零有理四元数 $Q$，令 $H(Q)=QiQ^{-1}$、$J(Q)=\bar Q i$。两项读数为 $u=H(Q)$ 和 $v=H(JQ)=Q^{-1}iQ$。将 $Q$ 乘任意非零有理标量保持两项读数。这样的射影有理升元恰好实现所有满足 $u_z=v_z$ 的有理单位向量对。事实上，给定 $Q=w+ai+bj+ck$，两项的共同高度为 $(w^2+a^2-b^2-c^2)/N(Q)$，其中 $N(Q)=Q\bar Q$。反过来，在非极点的共同高度 $z$ 处，将 $u$ 视为纯四元数，取 $Q_0=i+u$。由 $Q_0i=uQ_0$ 及 $Q_0$ 为纯四元数，两个读数均为 $u$。写 $U=u_x+iu_y$、$V=v_x+iv_y$、$h=V/U$。右乘 $R\in\mathbb Q(i)^\times$ 保持 $H(Q_0)$，并将第二读数的横向分量乘以 $\bar R/R$。当 $h\ne-1$ 时取 $R=1+\bar h$，当 $h=-1$ 时取 $R=i$，即得 $v$。在两极，升元 $1$ 和 $j$ 分别给出北极和南极读数。
+
+若要求**单位有理升元**，在非极点处令 $m=(1+z)/2$。充要条件是 $m(1+\Re h)/2$ 和 $m(1-\Re h)/2$ 同为有理平方，允许零。展开有 $U=2(a-iw)(b+ic)$、$V=2(a+iw)(b+ic)$，且 $a^2+w^2=m$。待检两量分别是 $a^2$ 和 $w^2$。反之，选择有理平方根的符号使 $2aw=m\Im h$，再取 $b+ic=U/[2(a-iw)]$。由此 $b^2+c^2=(1-z)/2$，所得四元数的范数为一。两个平方和带符号的乘积确定 $(a,w)$，只差整体符号。由重构公式，非极点处的单位升元也只差整体符号。[联合提升判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7370003049)
+
+`ARGUED` 固定变换后的两个顶点 $e_1,e_2$，将所得枢轴记作正八分球中的 $(x,y,z)$，允许边界。对 $0<z<1$，归一化 Gram 行列式为 $z^2$。由 [@thm-ou-octant-ordered-trace]，正向振幅为 $B=\operatorname{tr}(P_{e_1}P_{(x,y,z)}P_{e_2})=(1+x+y-iz)/4$。取其辐角，得到回路 $e_1\to e_2\to(x,y,z)\to e_1$ 的相位为 $-\arctan t$，其中 $t=z/(1+x+y)$。因此，在含有有理起点的固定有理高度上，正有理数 $t$ 能在同一射影 Hopf 纤维施加 $J$ 后实现，当且仅当 $s=z/t-1$ 满足 $2(1-z^2)-s^2=d^2$，其中 $d$ 为有理数且 $s\ge |d|$。解 $x+y=s$、$x^2+y^2=1-z^2$ 即得两个坐标 $(s+d)/2,(s-d)/2$。交换两坐标保持相位。要求单位有理升元时，对每个有序枢轴另用上段判据。
+
+`CERT` 按四元数顺序 $(w,a,b,c)$，固定两端升元 $A=(0,1,1,0)$、$B=(0,1,0,1)$，枢轴取 $Q=(0,2,1,1)$ 与 $Q'=Q(3-i)/2=(1,3,1,2)$。施加 $J$ 前，两次实验的有序 Hopf 方向逐点相同。施加 $J$ 后，两端为 $e_1,e_2$，两枢轴分别为 $(2,2,1)/3$ 与 $(2,14,5)/15$。两者的 Gram 行列式均为 $1/9$，有序迹分别为 $(7-i)/12$ 与 $(31-5i)/60$。将第二个单位和乐 $B/|B|$ 除以第一个得 $(111-2i)/\sqrt{12325}$。其平方 $(12317-444i)/12325$ 属于 $\mathbb Q(i)$，且异于该域的四个单位根 $\pm1,\pm i$。故相对相位具无限阶，两组实验将各自闭回路重复同样次数，所得相对相位在单位圆上稠密。重复 174 次时实部已经小于 $-9999/10000$。[四元数与整数乘方的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
+
+高度 $1/3$ 的枢轴若有单位升元，则 $w^2+a^2=2/3$。非零有理两平方和在素数 3 处的赋值为偶数，因为清去分母后，$3\mid n^2+k^2$ 必有 $3\mid n,k$。故此枢轴有射影有理升元，而单位归一化需要无理坐标。另一个例子的**全部升元均有理且范数为一**。取 $A=(-1,1,1,1)/2$、$B=(1,1,1,1)/2$、$Q=(0,7,4,4)/9$ 以及 $Q'=Q(24-7i)/25=(49,168,68,124)/225$。两次实验的原始有序三角形都是 $e_2,e_1,(56,56,17)/81$。施加 $J$ 后，端点为 $e_1,e_2$，两枢轴分别为 $(56,56,17)/81$ 与 $(10696,48328,10625)/50625$。两行列式皆为 $289/6561$，相位斜率分别为 $17/193$ 和 $10625/109649$。[单位升元复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7369993029)
+
 ## 从八分体的钟份额到三转区间重构
 
 <a id="mirror-arc-eight-octant-clock-metric"></a>
