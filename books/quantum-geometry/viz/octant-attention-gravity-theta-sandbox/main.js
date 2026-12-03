@@ -1160,7 +1160,7 @@
         return [
           ['vi', lens ? L('注意力时钟井', 'attention clock well') : L('时钟面 g₀₀ = 1 − κ', 'clock sheet g₀₀ = 1 − κ')],
           ['cy', L('自由路径 · 模型预算盘', 'free paths · model budget dials')],
-          ['mg', L('被捕获的路径 · 密度核', 'captured paths · density kernel')],
+          ['mg', L('捕获路径 · 计数圆斑', 'captured paths · count marker')],
           ['ik', L('共识节点 · +∇κ', 'consensus nodes · +∇κ')],
           legendOf(HANDLE_ITEM())
         ];
@@ -1224,8 +1224,8 @@
       const dialNote = two(`井缘盘走 ${rim} 圈，井底预算盘读数 ${dial} 圈。`, `Rim dial ${rim} turn. Well budget dial ${dial} turns.`);
       if (!st)
         return {
-          long: two(`注意力焦点正在变化（κ<sub>attn</sub> ${approx(g.K, 3)}）：井底 g₀₀ ${approx(1 - g.K, 3)}，十条入射路径中 ${g.captured} 条被捕获。`, `The attention focus is changing (κ<sub>attn</sub> ${approx(g.K, 3)}): g₀₀ ${approx(1 - g.K, 3)} at the bottom, and ${g.captured} of ten incoming paths are captured.`),
-          fig: two(`κ ${approx(g.K, 3)}：g₀₀ ${approx(1 - g.K, 3)}，捕获 ${g.captured}/10。`, `κ ${approx(g.K, 3)}: g₀₀ ${approx(1 - g.K, 3)}, ${g.captured}/10 captured.`)
+          long: two(`注意力焦点在两档之间（κ<sub>attn</sub> ${approx(g.K, 3)}），井底 g₀₀ ${approx(1 - g.K, 3)}。十条入射路径中有 ${g.captured} 条到 t = 5 为止每个积分步都留在时钟面内，记为捕获。`, `The attention focus is between chips (κ<sub>attn</sub> ${approx(g.K, 3)}), with g₀₀ ${approx(1 - g.K, 3)} at the bottom. Through t = 5, ${g.captured} of ten paths stay inside the sheet at every integration step and count as captured.`),
+          fig: two(`κ ${approx(g.K, 3)} · g₀₀ ${approx(1 - g.K, 3)}。${g.captured}/10 条路径到 t = 5 为止每步都留在时钟面内。`, `κ ${approx(g.K, 3)} · g₀₀ ${approx(1 - g.K, 3)}. ${g.captured}/10 paths stay inside the sheet at every step through t = 5.`)
         };
       if (isZero(st.k))
         return {
@@ -1233,8 +1233,8 @@
           fig: two('κ = 0：时钟面平直，g₀₀ = 1，十条路径都不弯。', 'κ = 0: a flat clock sheet, g₀₀ = 1, no path bends.')
         };
       return {
-        long: two(`注意力焦点 κ<sub>attn</sub> = ${fstr(st.k)} 在时钟面上挖出紫色的井，井底 g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}，κ<sub>attn</sub> + g₀₀ = 1。墨色箭头沿 +∇κ<sub>attn</sub> = −∇g₀₀ 指向井心；十条入射路径中 ${st.captured} 条品红路径被捕获，在井底聚成品红的密度核，其余青色路径向井心偏折后离开。${dialNote[0]}井底读数为 ${rim} × g₀₀。`, `The attention focus κ<sub>attn</sub> = ${fstr(st.k)} carves a violet well in the clock sheet with g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)} at the bottom, and κ<sub>attn</sub> + g₀₀ = 1. The ink arrows point along +∇κ<sub>attn</sub> = −∇g₀₀ to the centre; ${st.captured} of ten incoming paths are captured (magenta) and gather into the magenta density kernel at the bottom, and the cyan ones bend towards the centre and leave. ${dialNote[1]} The well dial shows ${rim} × g₀₀.`),
-        fig: two(`g₀₀ = ${fstr(st.g00)}，捕获 ${st.captured}/10。${dialNote[0]}`, `g₀₀ = ${fstr(st.g00)} with ${st.captured}/10 captured. ${dialNote[1]}`)
+        long: two(`注意力焦点 κ<sub>attn</sub> = ${fstr(st.k)} 在时钟面上挖出紫色的井，井底 g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)}，κ<sub>attn</sub> + g₀₀ = 1。墨色箭头沿 +∇κ<sub>attn</sub> = −∇g₀₀ 指向井心；十条入射路径中有 ${st.captured} 条到 t = 5 为止每个积分步都留在时钟面内，记为捕获并以品红绘出。井底品红圆斑的大小标记捕获条数。离开时钟面的路径用青色绘出。${dialNote[0]}井底读数为 ${rim} × g₀₀。`, `The attention focus κ<sub>attn</sub> = ${fstr(st.k)} carves a violet well in the clock sheet with g₀₀ = 1 − κ<sub>attn</sub> = ${fstr(st.g00)} at the bottom, and κ<sub>attn</sub> + g₀₀ = 1. The ink arrows point along +∇κ<sub>attn</sub> = −∇g₀₀ to the centre. Through t = 5, ${st.captured} of ten paths stay inside the sheet at every integration step. These count as captured and are drawn in magenta. The size of the magenta patch at the bottom marks the count. Paths that leave the sheet are cyan. ${dialNote[1]} The well dial shows ${rim} × g₀₀.`),
+        fig: two(`g₀₀ = ${fstr(st.g00)}。${st.captured}/10 条路径到 t = 5 为止每步都留在时钟面内。${dialNote[0]}`, `g₀₀ = ${fstr(st.g00)}. ${st.captured}/10 paths stay inside the sheet at every step through t = 5. ${dialNote[1]}`)
       };
     }
     if (scene === 'escape') {
@@ -1242,8 +1242,8 @@
         st = g.st;
       if (!st)
         return {
-          long: two(`借用份额 b₃ ${approx(g.b, 3)}：驱动 1/5 + b₃ ${approx(g.drive, 3)}，${g.can ? '已经超过' : '未超过'}拉力 3/5。紫色的拱随 b₃ 升高。`, `Borrowed share b₃ ${approx(g.b, 3)}: drive 1/5 + b₃ ${approx(g.drive, 3)} ${g.can ? 'clears' : 'does not clear'} the pull 3/5. The violet arch rises with b₃.`),
-          fig: two(`b₃ ${approx(g.b, 3)}：驱动 ${approx(g.drive, 3)}，拉力 3/5。`, `b₃ ${approx(g.b, 3)}: drive ${approx(g.drive, 3)}, pull 3/5.`)
+          long: two(`借用份额 b₃ ${approx(g.b, 3)}：驱动 1/5 + b₃ ${approx(g.drive, 3)}，${g.can ? '已经超过' : '未超过'}拉力 3/5。紫色拱顶的仰角在相邻档位之间线性插值。`, `Borrowed share b₃ ${approx(g.b, 3)}: drive 1/5 + b₃ ${approx(g.drive, 3)} ${g.can ? 'clears' : 'does not clear'} the pull 3/5. The violet apex elevation is interpolated linearly between adjacent chips.`),
+          fig: two(`b₃ ${approx(g.b, 3)} · 驱动 ${approx(g.drive, 3)} · 拉力 3/5。拱顶仰角为插值。`, `b₃ ${approx(g.b, 3)} · drive ${approx(g.drive, 3)} · pull 3/5. The apex elevation is interpolated.`)
         };
       if (st.can)
         return {
@@ -1702,9 +1702,9 @@
       case 'berry':
         return L('对 b = (q, q, p)、n² = 2q² + p²：detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n²，这也是 b 在 e₃ 上的读数。沿 e₁ → e₂ → b/n → e₁ 的闭环，有向立体角满足 tan(Ω/2) = p/(n + 2q)，自旋 1/2 的贝里相位是 −Ω/2。读数 κ(·, e₁) 这样的 0 上链沿每条路径的边差之和都是 −1，分不出路径；曲率才分得出。', 'For b = (q, q, p) with n² = 2q² + p²: detGram3(e₁, b, e₂) = 1 − 2q²/n² = p²/n², which is also the reading of b on e₃. For the loop e₁ → e₂ → b/n → e₁, the oriented solid angle satisfies tan(Ω/2) = p/(n + 2q) and the spin-1/2 Berry phase is −Ω/2. A 0-cochain such as the reading κ(·, e₁) has edge differences adding up to −1 along every path and cannot tell the paths apart; the curvature can.');
       case 'well':
-        return L('井形 κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) 是射影圆读数 κ = 1/(1 + x²) 乘以 κ<sub>attn</sub>，x = r/w。在 r = w 处井形值为 κ<sub>attn</sub>/2。在 x = 1 处它的二阶射流是 κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩。比较预算按 FRACTRAN [3/2, 5/2] 记账：30 个单位里有 30κ<sub>attn</sub> 个从 2 移到 3，第二条规则永远轮不到，指数之和始终是 30。', 'The well κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) is the projective-circle reading κ = 1/(1 + x²) times κ<sub>attn</sub>, with x = r/w. Its value at r = w is κ<sub>attn</sub>/2. Its second-order jet at x = 1 is κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩. The comparison budget is kept by FRACTRAN [3/2, 5/2]: 30κ<sub>attn</sub> of 30 units move from 2 to 3, the second rule never gets its turn, and the exponents always add up to 30.');
+        return L('井形 κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) 是射影圆读数 κ = 1/(1 + x²) 乘以 κ<sub>attn</sub>，x = r/w。在 r = w 处井形值为 κ<sub>attn</sub>/2。在 x = 1 处它的二阶射流是 κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩。五个注意力档位用 FRACTRAN [3/2, 5/2] 记账。只有 30κ<sub>attn</sub> 为整数时，才表示从质数 2 的指数向质数 3 的指数逐步转移的单位数。第二条规则永远轮不到，指数之和始终是 30。', 'The well κ(r) = κ<sub>attn</sub>/(1 + (r/w)²) is the projective-circle reading κ = 1/(1 + x²) times κ<sub>attn</sub>, with x = r/w. Its value at r = w is κ<sub>attn</sub>/2. Its second-order jet at x = 1 is κ<sub>attn</sub> · ⟨1/2, −1/2, 1/4⟩. FRACTRAN [3/2, 5/2] accounts for the comparison budget at the five attention chips. The value 30κ<sub>attn</sub> counts the units transferred from the exponent of 2 to the exponent of 3 when it is an integer. The second rule never fires, and the exponents always add up to 30.');
       case 'escape':
-        return L('canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull，即 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5。拱是代价 Δκ₃ = detGram3(e₁, [q:q:p], e₂) 不超过 b₃ 的最高站点：b₃ = 0、1/4、1/2、3/4 依次取 [1:1:0]、[2:2:1]、[1:1:1]、[1:1:2]，代价 0、1/9、1/3、2/3。', 'canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull, that is 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5. The arch is the highest station whose tax Δκ₃ = detGram3(e₁, [q:q:p], e₂) does not exceed b₃: b₃ = 0, 1/4, 1/2 and 3/4 take [1:1:0], [2:2:1], [1:1:1] and [1:1:2] at the taxes 0, 1/9, 1/3 and 2/3.');
+        return L('canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull，即 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5。四个借用份额档位各取代价 Δκ₃ = detGram3(e₁, [q:q:p], e₂) 不超过 b₃ 的最高拱顶。b₃ = 0、1/4、1/2、3/4 依次取 [1:1:0]、[2:2:1]、[1:1:1]、[1:1:2]，代价 0、1/9、1/3、2/3。两档之间，滑杆按仰角线性插值拱顶，再计算该拱的代价。', 'canEscape ⇔ localCounterAttn + higherDimBorrow &gt; spatialWellPull, that is 1/5 + b₃ &gt; 3/5 ⇔ b₃ &gt; 2/5. Each of the four borrow chips selects the highest arch apex whose tax Δκ₃ = detGram3(e₁, [q:q:p], e₂) is at most b₃. The chips b₃ = 0, 1/4, 1/2 and 3/4 select [1:1:0], [2:2:1], [1:1:1] and [1:1:2] at costs 0, 1/9, 1/3 and 2/3. Between chips, the slider interpolates the apex elevation linearly and calculates the tax from that elevation.');
       case 'funnel':
         return L('cos 在两步之内把任何实数送进 [cos 1, 1]，在那里是常数 sin 1 &lt; 1 的压缩，所以从任何起点出发都收敛到唯一的 θ*。若轨道始终未到达 θ*，相邻带符号误差之比趋于 −sin θ* ≈ −0.6736。有理映射 κ ↦ 1 − κ 的导数是 −1，不是压缩：它的不动点 κ* = 1/2 是精确的，别的起点却只会来回往返。', 'Within two steps cos sends every real number into [cos 1, 1], where it contracts with the constant sin 1 &lt; 1, so every start converges to the unique θ*. If the orbit never reaches θ*, the ratio of consecutive signed errors tends to −sin θ* ≈ −0.6736. The rational map κ ↦ 1 − κ has derivative −1 and is no contraction: its fixed point κ* = 1/2 is exact, but every other start only swings back and forth.');
       default:
