@@ -23,6 +23,66 @@ $$
 $$
 The two nonzero orientation signs have mean gap at least $4c\lambda$ by the positive secant bound for $R_Q$. The spectral draw and reported score are an independent postprocessing of the one-bit observation, so the reflected form remains positive on the resulting record. [Finite-height prime-two score](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
 
+## Port discrimination and copy counts for equal-clock routes {#ou-labelled-native-port-discrimination}
+
+**Can pooling native addresses hide a difference between equal-clock routes?** In the arithmetic proof of classical RH, the one-sided criterion selects a quadratic twist whose $L$-functions are nonzero throughout the rectangle containing a putative zero. This prevents the twisted terms from cancelling the log-derivative pole under examination. A related experimental choice is to retain a label on a probe whose response can change sign. The following calculation uses the bilateral gate model and a spin port along $+k$. [One-sided criterion, twist selection](https://github.com/the-omega-institute/trureturing/blob/16e7c342b89d321134d741b131168ac1dbf2b96b/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean#L43)
+
+`MODEL` Prepare repeatable unit spinors $Q,Q'=Qe^{i\theta}$ sharing the Hopf direction $h=Qi\bar Q$. Apply address $(L,R)$ before measuring the port, retaining the spinor until this gate. Write $O_Qv=Qv\bar Q$. The click probability is $p=(1+n\cdot O_Qv)/2$ with $n=\bar L kL$ and $v=\bar R iR$. Across the 64 addresses these two effective axes range independently and uniformly over $\{\pm i,\pm j\}$ and $\{\pm j,\pm k\}$. Their unlabelled mean click probability is exactly $1/2$ for each preparation. The four addresses $1,11,2,22$ give the positive axis pairs $(i,j),(i,k),(j,j),(j,k)$ in that order. For the [direct arc and right-angle detour](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts) of time $K_0\log10$, their four probabilities are $(1/5,9/10,9/10,4/5)$ and $(4/5,9/10,9/10,1/5)$.
+
+`ARGUED` Let $\Delta p$ be the difference of the two probabilities at a labelled address. Its mean square on the four settings equals that on all 64 and satisfies
+$$
+\operatorname{mean}\bigl((\Delta p)^2\bigr)=\frac{\sin^2\theta}{4}\bigl(1+(k\cdot h)^2\bigr).
+$$
+Indeed, on $i^\perp$ the difference $O_{Q'}-O_Q$ is $2|\sin\theta|$ times an isometry onto $h^\perp$ when $\sin\theta\ne0$. Projection of that plane onto $k^\perp$ has singular values $1,|k\cdot h|$. The four probability contrasts are half the entries of this projected difference. At least one has magnitude $\ge|\sin\theta|/2$. At $\theta\in\pi\mathbb Z$ all four vanish. In the stated route pair the mean square is $9/50$.
+
+Four is the minimum fixed list when the spin port is fixed, the addresses are applied one at a time, and the common Hopf direction and spinor can vary freely. If an axis pair $(u,v)$ is missing even up to sign, choose $O_Q$ sending $v$ to $u$ and the other transverse coordinate axis to $k$, with the third image determined by orientation. Set $\theta=\pi/2$. Among the four matrix entries, only the omitted entry changes. Thus any three fixed addresses admit a blind pair of spinors. This minimum concerns the continuous input model. In the displayed native route pair the single known address $1$ already separates the endpoints.
+
+<a id="ou-fiber-twin-coordinate-decisions"></a>
+
+**How many copies distinguish the two routes if the observer can change native gates and coordinate probes after each reading?** `MODEL` Choose $Q=D$ or $E$ once with equal priors in the [direct-arc and right-corner experiment](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts). Each independent preparation repeats that same route, and each copy gives one port reading. Previous outcomes may select any native word $T(q)=Lq\bar R$, followed by measurement of $H_i(T(Q))$ along a signed coordinate axis. The click probability is always $(1+n\cdot Qm\bar Q)/2$ for signed coordinate axes $n,m$. Conjugation by a native rotor permutes these axes, so both word factors can be absorbed into the probe choices.
+
+`ARGUED` In the ordered basis $i,j,k$, the three columns of each conjugation $v\mapsto Qv\bar Q$ are
+
+$$
+R_D=\frac15\begin{pmatrix}0&-3&4\\0&4&3\\-5&0&0\end{pmatrix},\qquad
+R_E=\frac15\begin{pmatrix}0&3&4\\0&4&-3\\-5&0&0\end{pmatrix}.
+$$
+
+Corresponding entries are equal or have opposite signs with magnitude $3/5$. Each setting therefore produces a route-independent bit or the bit from a probe clicking with probabilities $1/5,4/5$, up to reversing the labels. Independent randomness simulates the first type, and a fresh outcome from the fixed probe supplies the second. Applying that simulation successively to the settings specified by each history reproduces any adaptive coordinate-probe experiment using the same number of fixed-probe copies. Address $1$ and the fixed $+k$ detector attain these probabilities.
+
+The equal-prior decision uses a majority vote with random tie breaking. Six copies give conditional error $181/3125$ on either route. Seven give $521/15625$. Extra copies may always be discarded, so seven is the minimum in this measurement class for error at most $5\%$ on both routes.
+
+<a id="ou-fiber-twin-rational-feedback"></a>
+
+**How many preparations distinguish the equal-clock routes if the observer stores just the previous bit?** `MODEL` Apply the same address $1$ to the endpoints of the [two equal-clock arcs](appendix-a-hopf-fiber-clocks.md#ou-fiber-right-corner-two-lifts) and extract ideal pure qubits. Choose one route with equal priors and prepare copies independently conditional on that choice. Label the broken route $+$ and the direct route $-$. Their Bloch vectors are $(a,0,\pm b)$ with $a=4/5,\ b=3/5$. Calibrate projective detectors along the following rational directions. Measure the first copy along $+k$ and store its outcome $s=\pm1$. Measure the second along $(3s/5,0,4/5)$ and each of the third and fourth along $(4s/5,0,3/5)$. Overwrite $s$ after every measurement and report its final sign.
+
+`ARGUED` Let $q$ be the current probability of a wrong decision. With probe $(sd,0,e)$, the next error probability conditional on a correct preceding decision is $(1-ad-be)/2$. A wrong preceding decision increases it by $ad$. Symmetry gives the same recursion $q'=(1-ad-be)/2+adq$ on either true route. After one copy $q_1=1/5$, and after two $q_2=29/250$. On each of the last two copies a correct decision is retained with certainty, while an error persists with probability $16/25$. Thus
+
+$$
+q_4=\frac{29}{250}\left(\frac{16}{25}\right)^2
+=\frac{3712}{78125}<0.05 .
+$$
+
+Four copies also attain the minimum copy count for this error goal. The two pure states have squared overlap $16/25$. Diagonalizing the equal-prior density-matrix difference on the span of the two product states gives minimum average error $(1-\sqrt{1-(16/25)^n})/2$ for arbitrary joint measurements. For three copies it exceeds $0.05$. The bound applies to the specified pure-qubit outputs. The tilted probes require calibration in a common frame, and the experimental clock supplies the copy index. [Acín et al. on adaptive individual measurements](https://doi.org/10.1103/PhysRevA.71.032338) · [Two-state collective bound in the text](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
+
+## Background clicks and sample size for short-arc rotation readings {#ou-randomized-short-arc-background-clicks}
+
+`MODEL` Fix a null parameter $0<\lambda<1$, $\lambda\ne1/2$. At each known arc scale $c$, fix the order of the mirrored routes and a common oriented, labeled initial frame. Before measurement, preset a reference to the predicted $R_\lambda(c)$. The comparator reads the principal angle of $R_\lambda(c)^{-1}R_{\rm actual}(c)$, the mismatch between the observation and the preset. If the actual connection has parameter $\lambda$, the angular mismatch is zero. At $1-\lambda$ the input is the distance of the full labeled frame from the reference, $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$, where $a=2\lambda(1-\lambda)|2\lambda-1|$. This reading needs a directional reference. The unsigned angle between the routes alone is identical at both parameters. Prepare a fresh trial of the [zero-spectrum detector for shrinking arcs](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts) each time, at fixed gain $g>0$. The triangular-window cusp on the critical line gives the signal-click probability under the alternative,
+$$
+p=(1-F(g\Delta))/2\sim\frac{3ga}{2\eta Z}\,c^3\log(1/c).
+$$
+Allow an independent background click with known probability $q$ on each trial, and record one when either signal or background fires. The two parameter values now give Bernoulli laws with click probabilities $q$ and $r=q+(1-q)p$.
+
+`ARGUED` Give the two parameters equal prior probability. Let $N_\alpha$ be the least number of trials for which the optimal average error is at most a fixed $0<\alpha<1/2$. Put $\rho=\sqrt{qr}+\sqrt{(1-q)(1-r)}$. The affinity of the two laws for $N$ independent trials is $\rho^N$. Bounding the pointwise minimum by the geometric mean and bounding total variation by Cauchy–Schwarz place the optimal average error between $(1-\sqrt{1-\rho^{2N}})/2$ and $\rho^N/2$. Also $2(1-\rho)=(\sqrt r-\sqrt q)^2+(\sqrt{1-r}-\sqrt{1-q})^2$. Rationalizing each difference shows that $1-\rho$ is bounded above and below by positive multiples of $p^2/(q+p)$ uniformly for $0\le q\le q_{\max}<1$. Consequently
+$$
+N_\alpha=\Theta_{\alpha,q_{\max}}\!\left(\frac{q+p}{p^2}\right).
+$$
+A background probability of order $p$ or smaller preserves the trial count of order $1/p$. A fixed positive background raises it to order $1/p^2$, or $c^{-6}/\log^2(1/c)$ for these connections. The background probability, fresh preparations and reference frame are conditions on the detector model.
+
+For fixed $0<q<1$ the leading constant is also accessible. Write $z_{1-\alpha}$ for the standard normal quantile at $1-\alpha$. The likelihood-ratio threshold for the observed click fraction expands to $q+(r-q)/2+O_q((r-q)^2)$. If $N(r-q)^2$ tends to a finite positive limit, the centered and standardized binomial counts under both parameters converge to the standard normal law. Monotonicity of the optimal error in $N$ then gives $N_\alpha\sim4q z_{1-\alpha}^2/((1-q)p^2)$. At $q=0$ the optimal average error is exactly $(1-p)^N/2$, giving $N_\alpha\sim\log(1/(2\alpha))/p$.
+
+When background and signal are comparable, the limiting error has a direct count interpretation. If $q/p\to\kappa\ge0$ and $Np\to t<\infty$, the total counts under the two hypotheses converge in total variation to $\operatorname{Pois}(t\kappa)$ and $\operatorname{Pois}(t(\kappa+1))$, respectively. Indeed, both one-trial probabilities $x=q,r$ satisfy $Nx^2\to0$, so the binomial-to-Poisson approximation error vanishes. The count is sufficient, and the limiting optimal average error is half the sum of the pointwise minimum of the two Poisson mass functions. The single-trial affinity also satisfies $1-\rho\sim p(\sqrt{\kappa+1}-\sqrt\kappa)^2/2$.
+
 ## The fixed orbit, raw clock and finite queries {#ou-native-finite-channel-contract}
 
 The classification and proofs below are `ARGUED` written deductions within the existing `MODEL`. Classical RH is the proved frozen input [@thm-ou-ch03-imported-rh], supplying the critical-line identity of the actual zeros; the probability arguments added here have no new Lean verification. Fix the [known complete finite native ray orbit and preparation of the uniform negative certificate](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-preparation), writing $O$ and $d=|O|$. Complete rays identify only $q$ and $-q$. Knowing the orbit means knowing all states, literal addresses and legal overlaps, rather than a finite observed path segment.
@@ -287,3 +347,68 @@ $$
 The image can lie only in the target transfer's fixed subspace, retaining no strictly positive-energy mode. For a declared probability-preserving intrinsic heat target, that space is $\ker H$; scalar zero-energy functions on the connected intrinsic body are constants. The original prime clock, however, includes a mass $m>0$: $\Phi_N(0)=m$, so $e^{-h\Phi_N(H)}1=e^{-hm}1$. This is a killed subprobability transfer, not fixing even constants, and cannot silently be treated as a normalized stationary probability transfer.
 
 If a comparison separately declares removal of the mass factor, it must explicitly use $\psi(E)=\Phi(E)-\Phi(0)$. If the proposed image $Jv$ of a source quotient vector $v$ is a target eigenmode of energy $E>0$, this strictly increasing clock makes its correlation decay by $e^{-h\psi(E)}<1$, differing from the source's static correlation by $(1-e^{-h\psi(E)})\|Jv\|^2$. In particular, the existing $K\ge4+2\sqrt2$ gives $\|e^{-h\psi(K)}\|\le e^{-h\psi(4+2\sqrt2)}<1$, leaving no nonzero fixed vector to receive a static image. This is an obstruction under a specified correspondence contract. A dynamic correspondence from the native raw clock to the intrinsic target, and a physical realization, remain unsupplied; the full unification problem remains unresolved.
+
+## Hidden randomized labels in the midpoint erasure experiment {#ou-native-midpoint-hidden-random-labels}
+
+Use the eight numbered midpoint lines and the nonloop comparison graphs from the deterministic endpoint-label experiment. Let $0<t\le1/4$, $N=1+2t^2$, $C_*=(1-t)^2/(2N)$, and $C_i=(1-2t+3t^2)/(2N)$. The instrument now sees a label sampled from $p_e$ using the exact endpoint $e$. It receives the nominal midpoint $v$ and emits a report according to $K_v^\ell$, supported in the overlap cap $H_v$ at squared threshold $r$. The decoder receives $e$ and the report. It compares the mixed laws $\sum_\ell p_e(\ell)K_v^\ell$ on the edges of $e$. For $C_*<r\le C_i$, five labels suffice for exact erasure. With four hidden labels the optimal worst total variation lies strictly above $1/56$ and at most $1/5$. The deterministic four-label optimum is $1/3$. [Deterministic endpoint labels and comparison graphs](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-midpoint-erasure-label-budget)
+
+### A bound from the common report mass on trees
+
+Let each law $P_v$ be supported in $H_v$ and write its density $f_v$ with respect to the sum of the laws on a tree. Root the tree at $z$. Follow a path from $z$ to a vertex of minimum density at each report value. The sum of the positive density decreases along that path bounds $f_z-\min_v f_v$. Integrating gives
+$$
+P_z\bigl((\bigcap_v H_v)^c\bigr)\le
+\int(f_z-\min_v f_v)\le\sum_{u\to v}\operatorname{TV}(P_u,P_v).
+$$
+Here the minimum density vanishes outside the common cap. This also applies to mixture laws, because all labels at a nominal vertex respect its cap.
+
+Write $K,J,I,O$ for $[k],[j],[i]$ and the identity. In each row below the two trees share the listed root and their vertices contain one of the forbidden cap sets $0137,0457,1236,2456$. The two edge lists belong to the corresponding two endpoint graphs. If a label has weights $w,z>0$ on the two endpoints and their trees have $A,B$ edges respectively, the root label law has mass outside the two cap intersections at most $A\delta/w$ and $B\delta/z$, with $\delta$ the worst edge variation. The two intersections are disjoint, so their mass bounds give $w\le A\delta/(1-B\delta/z)$ when the denominator is positive.
+
+| Endpoints | Root | First tree | Second tree |
+| --- | ---: | --- | --- |
+| $K,J$ | 3 | $13$ | $23,26$ |
+| $K,I$ | 2 | $26$ | $13,23$ |
+| $K,O$ | 2 | $26,46$ | $25$ |
+| $J,K$ | 1 | $01$ | $13,37$ |
+| $J,I$ | 2 | $26$ | $13,23$ |
+| $J,O$ | 0 | $04,45$ | $07$ |
+| $I,K$ | 1 | $01$ | $13,37$ |
+| $I,J$ | 3 | $13$ | $23,26$ |
+| $I,O$ | 0 | $01,13$ | $07$ |
+| $O,K$ | 2 | $25$ | $26,46$ |
+| $O,J$ | 0 | $07$ | $04,45$ |
+| $O,I$ | 0 | $07$ | $01,13$ |
+| $3,J$ | 2 | $12$ | $23,26$ |
+| $3,I$ | 4 | $24$ | $45,46$ |
+| $4,K$ | 3 | $03$ | $13,37$ |
+| $4,I$ | 5 | $05$ | $45,57$ |
+
+Suppose $\delta\le1/56$. With four labels, each axial endpoint has a label of weight at least $1/4$. These labels are distinct, since a shared label of weight at least $1/4$ at both endpoints would give $1\le4(A+B)\delta=12\delta$. Let $\alpha_j,\beta_j$ bound the main label weights below for the half turns and the identity, starting at $\alpha_0=\beta_0=1/4$. The first twelve tree pairs bound the total weights outside the main labels by $a_{h,j}\delta,a_{o,j}\delta$, where
+$$
+a_{h,j}=\frac2{1-2\delta/\alpha_j}+\frac2{1-\delta/\beta_j},
+\qquad
+a_{o,j}=\frac3{1-2\delta/\alpha_j},
+\qquad
+(\alpha_{j+1},\beta_{j+1})=(1-a_{h,j}\delta,1-a_{o,j}\delta).
+$$
+Use $j=0,1$. Extracting the main label from an axial edge mixture bounds its edge variation by $h\delta$ for a half turn and $o\delta$ for the identity, with $h=(1+a_{h,1})/\alpha_2$ and $o=(1+a_{o,1})/\beta_2$. The last four tree pairs bound the two conflicting labels at either third-turn endpoint by total weight $u\delta=2\delta/(1-2\delta/\alpha_2)$.
+
+For endpoint $3$, the $K$ label has variation at least $1-2h\delta$ on edge $12$, since it forms a forbidden tree with $K$ edges $13,26$. For endpoint $4$, the $J$ label obeys the same bound on edge $03$ via $J$ edges $01,37$. The other labels' edge variations are at most one. Extraction from the mixture bounds the $K$ weight at endpoint $3$ and the $J$ weight at endpoint $4$ by $p=(1+\delta)/(2-2h\delta)$. The identity label therefore has weight at least $1-p-u\delta$ on both endpoints. Edge $24$ of endpoint $3$ lies within a $K$ four-cycle at distance two, and edge $05$ of endpoint $4$ lies at distance two in a $J$ four-cycle. The identity label's variation on these two edges is at most $s\delta$, where $s=(1+2hp+u)/(1-p-u\delta)$.
+
+The tree with edges $42,25,50,07$ covers the forbidden set $0457$. Its two identity edges $25,07$ each have variation at most $o\delta$ in the identity label. The tree inequality requires $(2s+2o)\delta\ge1$. The denominators above are positive up to $1/56$, and the upper bound is nondecreasing there. Evaluating it at $1/56$ gives $46805529597987700/47190406744058921<1$. The same argument applies to the finite laws obtained by reporting the set of caps that contain each report. The weights and finite laws then range over compact simplexes, so their minimum cannot have value $1/56$. This gives the strict bound for the original experiment as well.
+
+### Four labels attaining worst variation $1/5$
+
+Use six report directions, with columns of the following table in order $012467,013456,023567,123457,0123,4567$. The first four are the unit directions of $(0,1+t,1-t),(0,1-t,-1-t),(0,1-t,1+t),(0,-1-t,1-t)$. They serve the named sets at squared overlap $L=(1+t^2)/(2N)\ge C_i$. The last two are the directions of $(2t,t-1,1-t)$ and $(-2t,t-1,1-t)$. In the first of these two directions the dot products on vertices $0,2$ have squared overlap $C_i$, and those at $1,3$ have at least that size. Reflection of the first coordinate gives the last set. Each row entry is a six-digit vector of masses in units of $1/5$.
+
+| Nominal vertex | $K$ | $J$ | $I$ | $O$ |
+| --- | --- | --- | --- | --- |
+| 0 | 410000 | 041000 | 000050 | 203000 |
+| 1 | 100400 | 040100 | 000050 | 320000 |
+| 2 | 400100 | 004010 | 000050 | 002300 |
+| 3 | 001400 | 014000 | 000050 | 030200 |
+| 4 | 400100 | 040001 | 000005 | 020300 |
+| 5 | 000401 | 041000 | 000005 | 003200 |
+| 6 | 410000 | 014000 | 000005 | 230000 |
+| 7 | 100400 | 004001 | 000005 | 302000 |
+
+The four axial endpoints each use their own label. Third-turn endpoints $3,6,8,9$ use $K,O$ with equal probabilities, and $4,5,7,10$ use $J,O$ with equal probabilities. Their edge unions are the complete graphs on $1247$ and $0356$ respectively. The largest half $L^1$ difference of the rows of each axial group is $1/5,1/5,0,1/5$, in order $K,J,I,O$. Each of the two mixed groups also has maximum $1/5$. The six support constraints and the row differences hold throughout $C_*<r\le C_i$. The exact four-label optimum within these bounds remains open.

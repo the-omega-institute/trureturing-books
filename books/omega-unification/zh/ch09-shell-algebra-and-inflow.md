@@ -22,6 +22,45 @@ $$
 
 只要两份矩阵标量保持单位靶数，重新分配原三代连续荷也无法抹平这一混合行列式磁通—三重性相位（仅靠带行列式荷与外部三重荷的规范单态外尔场抵消全部四个自旋配边生成元，最少恰需 $4$ 场，满秩质量最低维数 $13$）。更深刻的是，行列式角绕行 $k$ 圈在涡旋弦上留下 $k \bmod 3$ 的离散反常流入；能够把这类三阶上链彻底平凡化的最小有限群扩张正是九阶循环群 **$\mathbb{Z}_9$**。在第 9.3.1 节的直积母群补全中（`PROVED`，`#3226`），全部 $45/50/60$ 外尔无反常荷分配（包括全部 $36$ 组固定 $F$ 配对）继承的 $G_6$ 行列式磁通相位均平凡（$\equiv 0 \bmod 3$），而独立靶行列式磁通探针须依赖显式连续扩张：对带有不变满秩锁定汤川的单线背景 $U(10)$ 扩张，新增的 $60$ 外尔扇区对 $2\pi i m k^2/3$ 的系数贡献 $+1 \bmod 3$，而若用所列场将同一扩张规范化并消去连续混合反常，则原始扇区的该系数必模 $3$ 为零。在模 $9$ 层面上，拉回的 $\mathbb{Z}_3$ 标量荷 $(6, 0)$ 容许对应的 $36$ 组拉回配对，而限制到三阶子群为 $(2, 0)$ 的真 $\mathbb{Z}_9$ 特征扩张则违背双汤川平移判据。
 
+在另一种阿贝尔味通量模型中，涡旋核心的对称性取决于凝聚场的剖面。取标记四环面上的味线 $B$，使它在两个坐标二环面上的通量数为 $1,3$，其余周期为零。这个陈类在七权模型中给出共同净指标 $+3$。若固定均匀曲率和非零总模长，Maxwell 方程要求总电流为零。在相同的最小耦合动能且无其他电流的条件下，仅靠荷三标量满足这一条件并处处保持 $\mathbb Z_3$，恰好最少要五份。在标准平坦乘积度规上，若再要求通常的标量运动方程，且势只依赖总模长的平方，任何有限份定模标量都无法满足。 [三代通量模型](https://github.com/the-omega-institute/trureturing-experiments/blob/614d6afe9dfdbe86257eed725260e72f272b1b36/experiments/ch39-omega-research/replay/ch39-three-family-flux-proton-remnant-mass-obstruction.md) · [定模障碍的书面证明](https://github.com/the-omega-institute/trureturing-experiments/blob/1eb066040ce67cb02c7472e186880c8dcae9bb30/experiments/ch39-omega-research/replay/ch39-five-current-free-condensates.md)
+
+让总模长与曲率一同变化，便可在选定的临界耦合阿贝尔 Higgs 作用中求得解。取 $B^3$ 上的单位荷记法，静态能量密度为 $\lvert F\rvert^2/(2e^2)+\sum_j\lvert D_a s_j\rvert^2+e^2(\tau-\sum_j\lvert s_j\rvert^2)^2/2$，其中 $F$ 是联络 $a$ 的曲率，$\tau$ 是真空模长的平方。在两个面积均为一的方形环面之积上，$e^2\tau>24\pi$ 时，从三个没有共同零点的全纯截面出发，可使能量分解中的平方项同时为零，得到 BPS 最低能态，同时满足规范场与标量方程，处处保留 $\mathbb Z_3$。同一通量和度规下，等能量的另一极小态可在涡旋核心恢复 $U(1)$，故最低能量还不能确定逐点保护。足够接近阈值时，七个规范权的连续 Dirac 算子确实各有三个正手征零模而无反手征零模（按每种颜色计，费米子仅作探针）。然而在固定体积、允许平移不变 Hermitian 形状弛豫的通量族 $(1,N)$ 中，同一经典能量随正整数 $N$ 严格增加，即使加入净指标的线性能量项也无法严格选出 $N=3$。质子衰变振幅及四个统一问题的共同动力学解释仍待求。 [BPS 构造与等能量解的书面证明](https://github.com/the-omega-institute/trureturing-experiments/blob/90853d2451c5f793e86caa5e1c6a4fb9a60715cf/experiments/ch39-omega-research/replay/ch39-three-condensate-vortex-shape.md) · [手征核的书面论证](https://github.com/the-omega-institute/trureturing-experiments/blob/9714a9fd9f7e02b054158d6628d1c7b4eb93e60e/experiments/ch39-omega-research/replay/ch39-vortex-seven-chiral-kernels.md) · [扇区选择的书面论证](https://github.com/the-omega-institute/trureturing-experiments/blob/ffa4a2aab81d71d17d355e5d2d655f93fe3d2a86/experiments/ch39-omega-research/replay/ch39-vortex-flux-selection.md)
+
+`MODEL` 五维背景还可以用同一枚单位荷探针读出多条平坦角色的合成相位。取闭连通普通自旋五流形 $Y$、平凡连续规范丛和 $r$ 条带标记的独立三重角色 $a_i$。对 $a(x)=\sum_i x_i a_i$，以 $x_i=0,\pm1$ 为平衡代表，读附录 A 的纯九阶坐标 $k(x)\in\mathbb Z/9$，即 $\xi(D_{\mathcal L_{a(x)}})-\xi(D_1)=-k(x)/9\bmod1$。对给定背景逐点改变 $x$ 时，要恢复的是整张相位表。在所有这样的标记背景中，最坏情形的最少单点读数为 $d=\binom{r+2}{3}$（`ARGUED`）。例如两条角色要读 $a_1,a_2,a_1+a_2,a_1-a_2$，两项带符号的合成读数可以分开两种混合系数。 [附录 A 的纯相位坐标](appendix-a.md#sec-ou-appa-ch09-electron-bordism)
+
+`ARGUED` 记 $A_i=k(e_i)$，$T_{ijk}=\langle a_i\bar u_j\bar u_k,[Y]\rangle$，其中 $u_i=c_1(\mathcal L_{a_i})$。$T$ 对称，因为交换前两槽产生整顶次 Bockstein 的模三约化，整顶次上同调无挠。延拓到辅助圆丛时，两幂份边界足以取得自旋填充，因为辅助圆的分类空间只有偶次整同调，而反演二后的自旋系数在总度五只能用零次和四次。在 APS 六次密度中扣去各 $x_i$ 倍的单线项，引力项和单线立方项消去。将余项乘二以后，用边界平坦特征标计算整曲率乘积，每组三因子读出 $T_{ijk}/3$。乘二和边界份数都在九阶群上可逆。结果为 $\sum_i A_i x_i+3\sum_{i\ne j}T_{iij}x_i^2 x_j+6\sum_{i<j<k}T_{ijk}x_ix_jx_k$，其中 $A_i\bmod3=T_{iii}$。读基点得 $A_i$，每对的和与差读出两项重复指标，三个基点之和再扣去已知项就读出三异指标。 [平坦特征标的乘法，Bär–Becker 第 6 章](https://arxiv.org/pdf/1303.6457#page=33)
+
+`ARGUED` 每组系数都能实现。把三阶五维透镜的纤维送到对偶角色 $\ell$，其相位表为 $k(x)=\sigma(\ell(x))$，其中 $\sigma$ 取平衡代表。它的杯积张量为 $\ell^{\otimes3}$。依次取 $\ell$ 支持在一、二、三个基方向上，这些张量张满对称三线型。三份同向单轴透镜可独立改变 $A_i$ 的九阶提升。带角色的自旋连通和把各份相位相加。可先接入带圆方向角色的零配边份件，使联合角色映射满射。沿其核的生成圈作自旋手术，便把第一同调化为 $(\mathbb Z/3)^r$ 并保留全部相位。特别地，取 $A_i$ 全为三的倍数得到 $3^d$ 张表，每次读数只有三种结果。即使可根据旧读数选择下一项，少于 $d$ 次仍无法区分。 [APS 符号约定、背景实现与查询下界](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7368444503)
+
+`OPEN` 物理三代测度与各扇区权重的确定仍取决于谱和主配分函数的选取。
+
+**右味双重态的二阶符号。** `MODEL` 这里考察平坦和乐的绝对二阶符号。取三代标准模型和三枚左手共轭右中微子，只让第一味有非零 Dirac 质量。其余两枚构成独立的右味 $SU(2)$ 基本双重态，其他场都是右味单态。取闭定向普通自旋五流形，把 $G_6$ 和三重背景取平凡。自旋结构和右味群独立，绝对费米相位以平凡右味背景归一，为 $(-1)^{\operatorname{ind}_2D}$。
+
+`ARGUED` 若右味和乐是循环群，丛的分类映射经由 $BU(1)$，其五维自旋配边群为零。事实上，唯一待检的 $(4,1)$ 项被 $\mathrm{Sq}^2(c_1\bmod2)=c_1^2\bmod2$ 的对偶微分消去。单位右味瞬子在 $S^4$ 上的四维手征指标为奇数，乘周期自旋圆给 $-1$，校准了 $\Omega_5^{\mathrm{Spin}}(BSU(2))$ 的非平凡元。 [普通自旋的模二指标](https://arxiv.org/pdf/1810.00844v4#page=8) · [自旋配边微分](https://arxiv.org/html/1910.11277v3#S3)
+
+`ARGUED` 取平坦右味和乐 $Q_8\subset SU(2)$。通用双重态的单位球面丛与 $S^3/Q_8$ 同伦等价。纤维到该空间的覆盖次数是八，故 Gysin 序列给出 $H^4(BQ_8;\mathbb Z)=\mathbb Z/8$，生成元是限制后的 $c_2$，其模二约化 $\bar c_2$ 生成 $H^4(BQ_8;\mathbb F_2)$。模二环中，两枚一次生成元 $x,y$ 满足 $x^2+xy+y^2=x^2y+xy^2=0$。这给出 $x^3=y^3=0$，故 $H^2$ 的基 $x^2,y^2$ 平方均为零。$\mathrm{Sq}^2\bar c_2=0$ 则由 $H^6(BSU(2);\mathbb F_2)=0$ 拉回得到。于是 $(4,1)$ 的入射和出射 $d_2$ 均为零。更高微分无法消去此项，在约化序列中可能的出射靶也都为零。包含映射拉回的 $\bar c_2$ 生成四次上同调，故由自然性，它在存活的 $(4,1)$ 层非零。其五维自旋配边像包含单位瞬子乘周期圆的类。 [模二环与四次滤层](https://arxiv.org/pdf/2207.10700v2#page=39)
+
+因此某个平坦 $Q_8$ 背景给 $-1$。$Q_8$ 的每个真子群都循环，所以该负号需要整个群的和乐。八也是能检出此符号的有限 $SU(2)$ 子群的最小阶。低于八阶的非循环候选只有 Klein 四元群与三个字母的对称群 $S_3$，两者都有多个二阶元，而 $SU(2)$ 只有 $-I$ 一个。这个独立推导给出非平凡符号。Davighi、Gripaios 与 Lohitsiri 的 arXiv:2207.10700v2 第 4.2 节式 (24) 对该双重态给出平凡符号。同篇附录 B 的 $T^2_{\mathrm{PP}}\times S^3/Q_8$ 见证只经过三维骨架，在 $BSU(2)$ 中给 $+1$。负号来自 $(4,1)$ 滤层。由于 $c_2$ 的整阶整除八，其模三约化为零。固定同一右味丛取三重相位比值时，绝对二阶符号在分子和分母中相消。 [文献式 (24)](https://arxiv.org/html/2207.10700v2#S4.SS2) · [右味配边映射与文献对读](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7360171036)
+
+`MODEL` 把连续靶联络固定后，平坦三重线还可以用来读出五维流入。取一个 $L(3;1,1,1)$ 与三个 $L(9;1,1,1)$ 的自旋连通和，以 $\mathbb{CP}^2$ 上 $\mathcal O(n)$ 的圆盘丛边界为定向。令 $G_6=S(U(3)\times U(2))$，色、弱丛记为 $E,W$。四件的色、弱平坦权依次取 $((-1,0,0),(1,0))$、$((1,-1,0),(0,0))$、$((0,0,0),(1,-1))$、$((-1,0,0),(1,0))$。每件的总权为零。每次试验只改三重线，在第 $i$ 件透镜空间上给它权 $n_i a_i/3$，$a_i\in\{0,1,2\}$。相位以同一靶上的平凡线归一，用九分之一转为单位。 六次试验中若漏读一项，记录保留该项的位置。
+
+`ARGUED` 对普通自旋的 $BG_6\times B\mu_3$ 背景，相对于 $BG_6$ 有 $729$ 个五维配边特征标。记 $D=\det W$，$\Phi_R$ 为丛 $R$ 张量三重线前后的约化 $\eta$ 差。平坦三重线的 Chern 字符在实上等于一，因此指标密度之差为零，谱差给出相对配边特征标。每个平坦权 $k$ 在角色权 $b$ 下给出 $f_n(k+b)-f_n(k)$，其中 $f_n(k)=k^3/(6n)-(3+n^2)k/(24n)\bmod1$。取 $h$ 为 $\mathbb{CP}^2$ 的正生成元。圆盘束的 Thom 类 $T$ 满足 $\int Th^2=1$、$T^2=nhT$，相对曲率类为 $kT/n$，而 $p_1=(3+n^2)h^2$，代入指标密度即得该式。取基候选 $(\Phi_1,\Phi_D-\Phi_{D^{-1}},\Phi_D+\Phi_{D^{-1}}-2\Phi_1,\Phi_E-3\Phi_1,\Phi_W-2\Phi_1)$，系数依次记为 $(u,m,j,c,q)$。在三阶件单独开正、反角色，再在三件九阶空间逐件开单位角色，读数依次为
+
+$$
+(p,n,e,w,d)=(-u+3(m+j+q),\ u+3(m-j-c),\ 3(u+c),\ 3(u+q),\ 3(u+j-c-q))\pmod9.
+$$
+
+`ARGUED` 由 $2m=(p+n-w+e)/3\bmod3$ 和 $u\equiv-p\bmod3$，先用后三项反求 $c,q,j$，再由第一项求 $u\bmod9$。所以让 $u$ 遍历模九、让其余系数遍历模三即可给出 $729$ 种五元组，恰好填满 $p+n\equiv0\bmod3$ 与 $e,w,d\in3\mathbb Z/9$ 的取值域。相对自旋配边谱序列在总度五的两项阶数为 $3^5$ 和 $3$。这里 $BG_6$ 的整同调偶次自由，零、二、四次秩为 $1,1,3$，$B\mu_3$ 的正奇次整同调为 $\mathbb Z/3$，约化模二同调为零。故配边群的阶至多为 $729$，上述构造已用尽全数。[APS 指标积分](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/aps001.pdf#page=12) [相对指标与角色推导](https://github.com/the-omega-institute/trureturing-books/issues/2206#issuecomment-7342656728)
+
+`ARGUED` 因为五元组的约束为 $p+n\equiv0\bmod3$ 及 $e,w,d\in3\mathbb Z/9$，去掉任一已知位置的读数都会使每份报告对应三个特征标，只剩 $243$ 种报告。六读可以补齐。保留前四项，把最后两项改为组合角色 $(1,0,0,1)$ 和 $(2,1,1,1)$。九阶件的谱差对角色线性，连通和上各件相加，故新六项是
+
+$$
+x=(p,n,e,w,p+d,n+e+w+d),\qquad x_1-x_2-x_3-x_4-x_5+x_6=0\pmod9.
+$$
+
+`ARGUED` 校验式的每个系数都是单位，补任意一项后用 $d=x_5-x_1$ 解码。六次是最少次数，因为 $243$ 个阶整除三的特征标在任一试次至多给出三值，五次中漏去一次至多留下 $3^4$ 种报告。保留原五项而只加一项也无法做到。缺少 $p$ 或 $n$ 时，相应的三阶核只有该坐标非零，而新增角色在同一三阶件只能读取 $0,p,n$ 三者之一。
+
+`ARGUED` 各路按转数计圆距离，存活报告取最大距离。五元组 $(1,-1,0,0,0)$ 给新六元组 $(1,-1,0,0,1,-1)$，它与零在删去任一项后的距离均为 $1/9$ 转。所有坐标都落在九分格上，所以此距离最小。逐路误差严格小于 $1/18$ 转时先把读数投回相位格，再补缺项，特征标唯一。直接用实数校验式补值时，五项误差的绝对值之和给出上界，最大范数下的误差放大恰为五倍。恰在阈值处，两份签名的中点可以同报。六读计数针对指定连续靶的允许配边相位。代入[第 9.4.3 节的手征谱](ch09-proton-stability-and-baryon-triality.md#sec-ou-ch09-nonliftable-b3-and-character-fork)，单代的六项相位指数为 $(2/3,0,0,2/3,2/3,2/3)$ 转。同荷三代的总指数逐项为零。
 <a id="sec-ou-ch09-independent-flux-bordism"></a>
 
 荷九扩张还约束四维通量可携带的相位。沿用[第 9.4.3 节的边面约束](ch09-proton-stability-and-baryon-triality.md#ou-ch09-charge-nine-flux)，在闭普通自旋四流形 $M$ 上取 $G_6=S(U(3)\times U(2))$ 丛。记 $d=c_1(\det W)$、$a\in H^1(M;\mathbb F_3)$、$T=\beta_{\mathbb Z}(a)$。若把 $B\in H^2(M;\mathbb F_3)$ 作为独立的二形式背景，能在自旋配边下保持且对不交并可乘的单位圆相位，在 $a=B=0$ 处归一化后有 $27$ 种（手工推导）。相位可写成 $\exp(2\pi i\,k/3)$，其中 $k$ 由 $\langle B^2,[M]\rangle$、$\langle B\bar d,[M]\rangle$、$\langle B\bar T,[M]\rangle$ 各乘一个任意模三系数后相加得到。上划线表示模三约化，并列表示杯积。 [平凡连续丛上的两个坐标，Wan–Wang 定理 87–88](https://archive.intlpress.com/site/pub/files/_fulltext/journals/amsa/2019/0004/0002/AMSA-2019-0004-0002-a002.pdf#page=143)

@@ -64,6 +64,54 @@ $$
 
 The first term in parentheses measures the anchor's contribution. For $M=2$, substituting $I_2=\pi/2$ and $\beta_1=1/z_1^2$ gives $8/(\pi z_1^2)$. The bound $M$ and the depth ratios are fixed, and the errors are measured on the original coefficient readings. [Exact amplification constant](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
 
+**Choosing the depth ratios.** Among the designs with one anchor and $M-1$ distinct positive depth ratios in $(0,1]$, the smallest leading amplification constant is
+
+$$
+\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}\,2^{M-1}(1+\cos(\pi/M))^M.
+$$
+
+Put $a=\cos((M-1)\pi/M)$. The unique optimal set of positive ratios is
+
+$$
+\left\{\frac{\cos(j\pi/M)-a}{1-a}:0\le j\le M-2\right\}.
+$$
+
+For $M=3$ these ratios are $2/3$ and $1$, so the positive depths are $2t/3$ and $t$. This design minimizes the limit as $t\downarrow0$ over fixed ratios for a known support bound $M$, with the same absolute error bound at every original reading. [Optimal anchored amplification](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification)
+
+To see where the geometry of the design enters, take a polynomial $P$ of degree at most $M$ with $P'(0)=0$. Interpolate $(P(X)-P(0))/X^2$ at the positive nodes and read its $X^{M-2}$ coefficient. This gives $[X^M]P=\sum_i\beta_i(P(z_i)-P(0))$. The polynomial $P(X)=T_M(a+(1-a)X)$ has $P'(0)=0$ and takes values in $[-1,1]$ on $[0,1]$. Its leading coefficient is $2^{M-1}(1-a)^M$, so the interpolation identity bounds the amplification expression from below. Equality forces every positive node to satisfy $|P(z_i)|=1$. The $M-1$ such positive nodes give the displayed set.
+
+At those nodes, in increasing order $z_i$, the signs of $P(z_i)$ and $\beta_i$ are both $(-1)^{M-1-i}$. To check the anchor, use $Q(X)=\prod_i(z_i-X)$. The polynomial $Q(X)(Q(0)-Q'(0)X)$ has zero linear term, positive value at the anchor and vanishes at every positive node. Its leading coefficient has sign $(-1)^{M-1}$ since $Q'(0)<0$. Applying the same interpolation identity gives that sign for $-\sum_i\beta_i$, which agrees with $P(0)$. Thus all terms attain the absolute-value bound together. [Chebyshev trigonometric formula](https://dlmf.nist.gov/18.5.E1)
+
+**Choosing the ratios at each scale.** Take the infimum of $t^M\|L(t)^{-1}\|_{\infty\to\infty}$ over the admissible ratios for each $0<t\le1$. As $t\downarrow0$, this infimum converges to the same leading constant. The bound is uniform even when the ratios approach one another or approach zero. For a cap of three, the positive-scale optimum can be located more precisely. [Optimal leading amplification over scale-dependent designs](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.bestAnchoredAmplification_tendsto)
+
+For the lower bound use the same polynomial $P$ and choose the perturbations of the original readings to be $a_0=P(0)$ and $a_i=a_0-(1+k_i)(a_0-P(z_i)+t z_i a_0/4)$. The anchor and positive-node interpolation values then come from $(P(0)-P(X))/X+tP(0)/4$, a polynomial independent of the chosen ratios. Its value at zero is $tP(0)/4$ because the linear coefficient of $P$ vanishes. Since $0\le k_i\le t z_i\le t$, the reading norm is at most $1+3t$. In the scaled reconstruction the central coordinate tends in magnitude to the displayed optimum. Dividing by the bound on the reading norm gives a lower bound that holds for every design at the same scale. The fixed Chebyshev ratios supply the matching upper limit. [Uniform polynomial lower bound](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial)
+
+**The optimal three-point design at positive scale.** Let the multiplicity cap be three, with depths $0,tx,ty$ where $0<t\le1$ and $0<x<y\le1$. The inverse amplification on the original readings satisfies
+$$
+\pi t^3\|L_{x,y}(t)^{-1}\|_{\infty\to\infty}
+=
+\frac{(8-2ty)(1+\sqrt{1-tx})}{x^2(y-x)}
++\frac{-2t+t^2(x+y)/2}{xy}.
+$$
+The absolute row sum for the weight of multiplicity two gives this norm. The quadratic interpolation of the normalized readings gives the three reconstruction rows after inserting $I_2=\pi/2$ and $I_3=3\pi/8$. These moments follow from $2jI_{j+1}=(2j-1)I_j$ for $j\ge1$. [Exact three-point inverse norm](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.three_anchored_inverse_norm) · [Cauchy moment recurrence](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.moment_succ_recurrence)
+
+At fixed $x/y$, increasing $y$ decreases the displayed cost strictly. At $y=1$, the cost is bounded below by $4/[x^2(1-x)]$. The lower bound lets us restrict the search to a closed interval inside $(0,1)$, where continuity gives a minimum. The cost strictly decreases up to $x=2/3$ and has negative derivative there. Every minimizing design therefore uses $y=1$ and $x>2/3$ at every positive scale in the stated range. [Three-point optimum at positive scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios)
+
+**Uniqueness of the optimal design.** Set $y=1$ and write $s=\sqrt{1-tx}$. Subtract $t^2/2$ from the scaled amplification above and divide by the positive factor $8-2t$ to obtain
+$$
+\frac{1}{x^2} + \frac{1-t/4}{x} + \frac{1}{1-x}
++ \frac{t}{x^2s} + \frac{1-t}{x^2(1-x)s}.
+$$
+On $0<x<1$, the affine factors $x$, $1-x$, and $1-tx$ are all positive. Their negative logarithms are convex. Each reciprocal product is the exponential of a nonnegative weighted sum of these negative logarithms. The exponential is increasing and convex, and the coefficients are nonnegative, so every displayed term is convex. The second derivative of $1/x^2$ is $6/x^4>0$, giving strict convexity of the sum even at $t=1$, where the last term vanishes. A minimum is attained, and every minimizer has $y=1$, so there is exactly one minimizing ordered pair. [Strict convexity and the unique optimal design](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum)
+
+**How the optimal ratio varies with scale.** Let $x_t$ be the inner ratio of the unique optimal design at scale $t$. For $0<s<t\le1$, one has $x_s<x_t$. With $F(t,x)=(1+\sqrt{1-tx})/[x^2(1-x)]-t/(4x)$ the normalized cost at $y=1$, rationalization gives
+$$
+F(t,x)-F(s,x)
+=-(t-s)\left(\frac{1}{x(1-x)\bigl(\sqrt{1-sx}+\sqrt{1-tx}\bigr)}+\frac{1}{4x}\right).
+$$
+
+On $2/3<x<1$, the sum $R=\sqrt{1-sx}+\sqrt{1-tx}$ satisfies $0<R\le2$ and $R'\le0$. The derivative of the expression in parentheses is positive because $4(2x-1)>(1-x)^2R$. The cost difference therefore strictly decreases on the interval containing both minimizers. The minimizing inequalities rule out $x_s>x_t$. Equal ratios would make both cost derivatives vanish there, although their difference has negative derivative. This orders the optimal designs for the same common absolute error bound on the three original readings, including at $t=1$. An exact formula for $x_t$ remains open. [Strict ordering by scale](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered)
+
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 Order the sample locations and keep their readings in the same order. Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is
@@ -84,9 +132,164 @@ $$
 
 The three exact readings distinguish all nonnegative weights precisely when the bracket is nonzero. At $k=26/79,13/22,52/53$, the rescaled triple is $(a,b,c)=(26,39,52)/105$, and both expressions in the bracket equal $4394/11025$. The positive and negative parts of a nonzero kernel vector then give distinct nonnegative weights with the same three readings and unrestricted total mass. [Criterion for three samples](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
 
+**Prescribed last depth for three samples.** Write $0<t<a<b\le1$ for the three depths $r$, and let $D(a,b,t)$ be the quadratic coefficient in the interpolant of $H$ on this triple. Set $y=(1-\sqrt{1-a})/2$ and $z=(1-\sqrt{1-b})/2$. The sign of the limit of $D(a,b,t)$ as $t$ approaches $a$ from below is the sign of $y+2z-2(y+z)^2$. For fixed $a,b$, the coefficient decreases with $t$ and tends to $+\infty$ as $t\to0^+$. The limit is negative precisely when
+
+$$
+y>\frac{1-4z+\sqrt{1+8z}}4.
+$$
+
+Above the cutoff there is exactly one $t\in(0,a)$ with $D(a,b,t)=0$. At or below it $D(a,b,t)$ is strictly positive throughout $0<t<a$. As $a$ varies in $(0,b)$, its coordinate $y$ runs through $(0,z)$. Evaluating the limiting sign polynomial at $y=z$ gives $z(3-8z)$, which is negative exactly when $b>15/16$. Thus a prescribed last depth admits a singular three-point grid exactly for $15/16<b\le1$. At $b=15/16$ every admissible grid has positive coefficient. This is a classification for three distinct positive depths and weights with multiplicity bound three. [Fixed last-depth classification](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVariableTailThreshold.fixed_last_depth_classification)
+
 **Translating an odd sampling grid.** Let $M\ge3$ be odd and fix offsets $0=u_0<\cdots<u_{M-1}<1$. Write $b=1-u_{M-1}$. For $0<t\le b$ the depths are $r_i=t+u_i$ and the positive sampling parameters are $k_i=(1-\sqrt{1-r_i})/(1+\sqrt{1-r_i})$. Let $D(t)$ be the coefficient of $r^{M-1}$ in the Lagrange interpolant of $H(r)=(1+\sqrt{1-r})^2/r^2$ at these depths. The $M$ exact readings determine every real weight vector supported on $\{1,\ldots,M\}$ precisely when $D(t)\ne0$. At a zero, the positive and negative parts of a nonzero kernel vector give a collision with unrestricted total mass. [Classification of translated grids](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification)
 
 All denominators $\prod_{j\ne i}(r_i-r_j)$ in the divided difference stay fixed under translation. Its derivative is the divided difference of $H'$ and is bounded above by $-2M$ through the order-$M$ derivative of $H$. Continuity extends the resulting secant bound to $t=b$. As $t\to0^+$ the first node produces a positive pole, while the other terms stay finite. Thus $D(b)>0$ gives no singular translate, $D(b)=0$ gives a unique singular translate at $b$, and $D(b)<0$ gives a unique singular translate in $(0,b)$. If $c$ is that translate, then $|D(t)|\ge2M|t-c|$ throughout $(0,b]$. Converting this coefficient estimate into a bound for noisy weight recovery requires control of the full inverse sampling map. [Divided differences and derivatives](https://dlmf.nist.gov/3.3.E36)
+
+**Moving the first node with the tail fixed.** For odd $M\ge3$, fix $0<r_1<\cdots<r_{M-1}\le1$ and let $D_{\mathrm{tail}}(t)$ be the coefficient of $r^{M-1}$ in the interpolant of $H$ at $t,r_1,\ldots,r_{M-1}$. For $0<t<s<r_1$,
+
+$$
+D_{\mathrm{tail}}(s)-D_{\mathrm{tail}}(t)\le -2(s-t).
+$$
+
+For each fixed tail, at most one first node makes the grid singular. If there is such a node $c$, then every admissible first node satisfies $|D_{\mathrm{tail}}(t)|\ge2|t-c|$. The divided-difference recurrence identifies the left-hand side divided by $s-t$ with the order-$M$ divided difference of $H$ at $t,s,r_1,\ldots,r_{M-1}$. First shift the argument of $H$ slightly left at every node and use the odd derivative bound in the interior. Continuity then removes the shift and includes the case where the last depth equals one. Existence for a prescribed tail still depends on the coefficient limit as the first node approaches $r_1$. [Fixed-tail secant bound](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.fixed_tail_slope) · [Divided-difference recurrence](https://dlmf.nist.gov/3.3.E34)
+
+**Deciding whether a fixed tail has a singular first node.** Set $a=r_1$, write $B$ for the remaining fixed nodes, and let $Q(x)=\prod_{b\in B}(x-b)$. As the first node approaches $a$ from below, the terms for $t$ and $a$ combine into the secant quotient $[(H/Q)(t)-(H/Q)(a)]/(t-a)$. The other terms have nonzero limiting denominators. Thus
+
+$$
+L=\lim_{t\uparrow a}D_{\mathrm{tail}}(t)
+=\left(\frac{H}{Q}\right)'(a)
++\sum_{b\in B}\frac{H(b)}{(b-a)^2\prod_{z\in B\setminus\{b\}}(b-z)}.
+$$
+
+The derivative is taken only at $0<a<1$. The remaining fixed nodes may include depth one. If $L<0$, there is exactly one singular first node in $0<t<a$. If $L\ge0$, the coefficient is strictly positive throughout that interval. Near zero, positivity follows from $t^2H(t)\to4$ and the even number of negative node differences in the moving term's denominator. The secant estimate gives $D_{\mathrm{tail}}(t)\ge L+2(a-t)$ all the way up to $a$, so $L=0$ excludes a singular first node as well. Coalescing nodes define the limit, and the singularity criterion applies to distinct sampling depths. [Sign criterion for a fixed tail](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanConfluentFirstDepth.confluent_fixed_tail) · [Confluence in Newton interpolation](https://dlmf.nist.gov/3.3.iv)
+
+**Prescribing upper nodes while varying several lower nodes.** Fix an interior depth $0<a<1$ and a finite set $B\subset(a,1]$. Let $T$ consist of $k\ge1$ distinct depths in $(0,a)$, and suppose $n=|B|+k$ is even. Write $D(T)$ for the degree-$n$ coefficient of the interpolant of $H$ on $B\cup\{a\}\cup T$. Let $P_B$ be the interpolant of $H$ on $B$ and set $Q_B(x)=\prod_{b\in B}(x-b)$. The local quotient and its confluent value are
+
+$$
+g_B(x)=\frac{H(x)-P_B(x)}{Q_B(x)},\qquad C=\frac{g_B^{(k)}(a)}{k!}.
+$$
+
+The infimum of $D(T)$ is $C$. Every admissible grid satisfies $D(T)>C$, and for every $\varepsilon>0$ some admissible grid gives $D(T)<C+\varepsilon$. A singular grid therefore exists exactly when $C<0$. At $C=0$ the coefficient can approach zero arbitrarily closely, and every grid of distinct depths still has strictly positive coefficient. [Criterion for prescribed upper nodes](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock.prescribed_upper_block)
+
+Let $R_T$ interpolate $g_B$ on $\{a\}\cup T$. By uniqueness the full interpolant is $P_B+Q_B R_T$. Monicity of $Q_B$ identifies $D(T)$ with the degree-$k$ coefficient of $R_T$. Apply the same factorization with one more local node and let the local nodes coalesce. The odd divided-difference bound yields $g_B^{(k+1)}(x)/(k+1)!\le-2$ for $0<x\le a$. The divided-difference mean-value theorem then gives $D(T)\ge C$. Moving only the shallowest node slightly to the right strictly lowers the coefficient, so the original coefficient is strictly above $C$. When $C<0$, a grid with all free nodes close to $a$ has a negative coefficient. Keeping the other nodes fixed, the fixed-tail criterion supplies a first node at which the coefficient vanishes. [Integral representation of divided differences](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf)
+
+The derivatives are evaluated only at interior points at or below $a$, so $B$ may contain depth one. When $B=\varnothing$, $g_B=H$ and the criterion reduces to the interior last-depth test. When $k=1$, $g_B'(a)$ is the fixed-tail limit $L$ written in quotient form. The secant estimate still gives uniqueness for each fixed tail.
+
+**How singular grids coalesce at the threshold.** Keep the finite upper set $B$ and the free-node count $k\ge1$ as above, with $|B|+k$ even. Suppose $z\in(0,1)$ lies below every upper node and satisfies $g_B^{(k)}(z)=0$. Let $a$ approach $z$ from above and put $h=a-z$. Every admissible singular grid sufficiently close to the threshold satisfies
+$$
+\left|\sum_{t\in T}(a-t)-(k+1)h\right|\le K h^2,
+$$
+where $K$ and the allowed range of $h$ depend only on $B,k,z$. Sort the normalized deficits $(a-t)/h$ in decreasing order. Their possible limit vectors are exactly those with $y_1\ge\cdots\ge y_k\ge0$ and $\sum_i y_i=k+1$. Each such vector is realized as a limit along singular grids whose anchor depths decrease strictly to $z$. Every finite grid has distinct free nodes. Ties and zero coordinates can occur in the limit. The fixed set $B$ may include depth one. [Coalescence rate and limiting shapes for singular grids](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence)
+
+On the local knots $U=\{a\}\cup T$, the interpolant of $x^{k+1}$ is $x^{k+1}-\prod_{u\in U}(x-u)$. Its degree-$k$ coefficient is $\sum_{u\in U}u$. Comparing the residual quotient to a polynomial with this identity and the derivative bound gives $D(T)\ge C+2\sum_{t\in T}(a-t)$. Every free node of a singular grid therefore lies within $O(h)$ of $z$. Expanding the coefficient on this neighborhood gives a first-order term proportional to the sum of the local knot offsets from $z$ and gives a uniform $O(h^2)$ remainder. To approach a prescribed shape, blend it with a strictly decreasing positive vector of the same sum and scale all the deficits together. The coefficient is continuous in the scale and takes opposite signs at $1/2$ and $3/2$, so some intermediate grid has coefficient exactly zero.
+
+The total deficit also has a second-order term. With the same fixed upper nodes and threshold, write
+$$
+S=\sum_{t\in T}(a-t),\quad q_t=\frac{a-t}{h},\quad
+c=\frac{g_B^{(k+1)}(z)}{(k+1)!},\quad d=\frac{g_B^{(k+2)}(z)}{(k+2)!}.
+$$
+The odd divided-difference bound gives $c\le-2$. For sufficiently small $h>0$, every admissible singular grid satisfies
+$$
+\left|S-(k+1)h-\frac{d}{2c}\left(1+\sum_{t\in T}(1-q_t)^2\right)h^2\right|\le K_3 h^3,
+$$
+with a single constant $K_3$ for all admissible grids. Along singular grids approaching $z$, if the decreasingly sorted $q_t$ converge to $y$, then $(S-(k+1)h)/h^2$ tends to $\frac{d}{2c}(1+\sum_i(1-y_i)^2)$. The upper set can include depth one. The limiting profile can have ties or zero coordinates. When $d=0$, the second-order term vanishes for every profile. [Quadratic correction for singular grids](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanQuadraticCorrection.singular_grid_quadratic_correction)
+
+Let $A=\sum_{u\in U}(u-z)=(k+1)h-S$ and $Q=\sum_{u\in U}(u-z)^2$. On the centered nodes, subtracting $(X+A)$ times the monic nodal polynomial from $X^{k+2}$ yields an interpolant with degree-$k$ coefficient $(A^2+Q)/2$. Apply the divided-difference mean-value theorem to the residual quotient minus its Taylor polynomial. This gives $D(T)=cA+d(A^2+Q)/2+O(h^3)$. The bound uses the Taylor remainder of the normalized $k$th derivative, so its constant is independent of knot spacing. The estimate follows from $D(T)=0$ and $A=O(h^2)$.
+
+**The correction at early thresholds.** Keep the same fixed upper nodes, $k\ge1$, and confluent threshold. If $0<z\le 1/2$, then $g_B^{(k+2)}(z)>0$. Hence $d/(2c)<0$, and the total deficit $S$ of a singular grid lies below $(k+1)h$ sufficiently close to the threshold. For $B=\{1,1-\varepsilon^2\}$ with $0<\varepsilon\le1/2048$, the second derivative $g_B''$ has a zero in $(\varepsilon,1/2)$. These early thresholds can therefore occur with depth one in the upper block. [Early-threshold sign](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.early_threshold_derivative_pos) · [Upper blocks containing depth one](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign.endpoint_block_has_early_threshold)
+
+Write the kernel as the rational pole terms at zero minus a positive integral, then interpolate both parts on the same upper block. The integral uses the spectral parameter $1+u^2$. If $1\in B$, the factor $u^2$ in the node polynomial cancels the corresponding factor in the integral density. At a zero of $g_B^{(k)}$, the two contributions divided by $k!$ agree. Raising the order by two and normalizing by the new factorial multiplies the integrand by $(1+u^2-z)^{-2}\le z^{-2}$. The pole contribution gains the same factor $z^{-2}$ and a strictly positive additional term. The comparison uses the same block and the same threshold. With the upper block empty, the positive even-order thresholds approach $1/2$ from above, and the derivative two orders higher is negative at those thresholds. Every larger uniform depth bound therefore includes examples with a positive quadratic correction. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18) · [Order of the even thresholds](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order) · [Even-threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+**When the two upper nodes approach depth one.** Fix a nonnegative even order $k$, and let $b=1-\varepsilon^2$ and $B_\varepsilon=\{1,b\}$. For sufficiently small $\varepsilon>0$, $g_{B_\varepsilon}^{(k)}$ has a unique zero $z_\varepsilon$ in $(0,b)$, and
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{\varepsilon}=2(k+1).
+$$
+The upper nodes are separated by $\varepsilon^2$, so the threshold shrinks like the $1/[2(k+2)]$ power of their separation. The order $k$ stays fixed. For $k>0$, at each given $\varepsilon$, the preceding coalescence law then describes how the free nodes approach the corresponding threshold $z_\varepsilon$. [Existence and uniqueness of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.eventually_unique_endpoint_threshold) · [Threshold scale](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointThresholdScale.endpoint_threshold_scale)
+
+The linear interpolant at $x$ is $1+\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2}(1-x)$. Division by the node polynomial isolates the subtracted interpolant’s slope term $-\frac{2-\varepsilon}{\varepsilon(1-\varepsilon)^2(b-x)}$. Extracting this term and the poles at zero leaves a smooth remainder near $(b,x)=(1,0)$. Divide the $k$th derivative by $k!$ and multiply by $\varepsilon x^{k+2}$ to obtain $\varepsilon R(\varepsilon,x)-x^{k+2}A(\varepsilon,x)$. The coefficients are continuous at $(0,0)$, with $R(0,0)=4(k+1)$ and $A(0,0)=2$. The derivative is eventually positive at $x=\varepsilon$ and eventually negative at every fixed $0<x<1$. The divided-difference bound at odd total order gives strict decrease, so the unique zero tends to zero. The two terms agree at that zero and the normalized ratio tends to the limit of $R/A$.
+
+**The threshold as three upper nodes approach depth one.** Fix $0<a<b$ and an odd order $k$, and put $B_\varepsilon=\{1,1-\varepsilon^2a^2,1-\varepsilon^2b^2\}$. For all sufficiently small positive $\varepsilon$, $g_{B_\varepsilon}^{(k)}$ has a unique zero $z_\varepsilon$ in $(0,1-\varepsilon^2b^2)$, and
+$$
+\lim_{\varepsilon\to0^+}\frac{z_\varepsilon^{k+2}}{\varepsilon^3}=2(k+1)ab(a+b).
+$$
+For example, $z_\varepsilon^3/\varepsilon^3$ tends to $24$ when $a=1$, $b=2$, and $k=1$. The limit holds with $a,b,k$ fixed. When this threshold is used in the coalescence law above, the error constants still depend on the chosen fixed block $B_\varepsilon$. [Existence and uniqueness of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.eventually_unique_three_node_threshold) · [Asymptotic scale of the threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeEndpointThresholdScale.three_node_threshold_scale)
+
+Write $g_{B_\varepsilon}^{(k)}(x)/k!$ as the pole term $P_\varepsilon(x)$ at depth zero minus the positive integral term $I_\varepsilon(x)$. In the spectral parameter $1+u^2$, the factor for the node at one cancels the numerator's $u^2$. Setting $u=\varepsilon v$ gives a factor $\varepsilon^{-2}$ from each remaining node and a factor $\varepsilon$ from the differential. Thus $\varepsilon^3 I_\varepsilon(x)$ is $4/\pi$ times
+$$
+\int_0^\infty
+\frac{dv}{(v^2+a^2)(v^2+b^2)(1+\varepsilon^2v^2)^2
+(1+\varepsilon^2v^2-x)^{k+1}}.
+$$
+For $x<1/2$, the integrand is bounded by $2^{k+1}b^{-2}(v^2+a^2)^{-1}$. As $(\varepsilon,x)$ tends to $(0,\xi)$ with $0\le\xi<1/2$, dominated convergence gives the limit $2(1-\xi)^{-(k+1)}/[ab(a+b)]$. The integral that depends on the shape of the block follows by partial fractions,
+$$
+\int_0^\infty\frac{dv}{(v^2+a^2)(v^2+b^2)}
+=\frac{\pi}{2ab(a+b)}.
+$$
+Write $d_c=1-\varepsilon^2c^2$. After interpolation, the pole term satisfies
+$$
+x^{k+2}P_\varepsilon(x)
+=\frac{4(k+1)+x(2+4/d_a+4/d_b)}{d_a d_b}.
+$$
+It tends to $4(k+1)$ as $(\varepsilon,x)\to(0,0)$ and stays bounded at each fixed positive depth $x<1/2$. At $x=\varepsilon^2$, the derivative is eventually positive because $x^{k+2}I_\varepsilon(x)$ equals $\varepsilon^{2k+1}$ times a bounded quantity. At each fixed $x\in(0,1/2)$, the integral $I_\varepsilon(x)$ diverges to positive infinity, so the derivative is eventually negative. Continuity and strict decrease from the fixed-upper-block derivative bound give a unique zero and force it to converge to zero. At the zero, $P_\varepsilon(z_\varepsilon)=I_\varepsilon(z_\varepsilon)$. Taking the ratio of the normalized limits gives the constant. [Resolvent divided-difference formula](https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf#page=18)
+
+**Gaps shrinking at different rates.** Fix an odd order $k$. As $\varepsilon\downarrow0$, let $q=q(\varepsilon)\to0$ and assume eventually $0<p(\varepsilon)<q(\varepsilon)$. Then $p\to0$ as well. For the upper block $B_\varepsilon=\{1,1-p^2,1-q^2\}$, the derivative $g_{B_\varepsilon}^{(k)}$ eventually has a unique zero $z_\varepsilon$ in $(0,1-q^2)$. With $N=pq(p+q)$,
+$$
+\lim_{\varepsilon\downarrow0}\frac{z_\varepsilon^{k+2}}{N}=2(k+1).
+$$
+The non-endpoint depths are at distances $p^2$ and $q^2$ from one. The ratio $p/q$ of their square roots may vary or oscillate in $(0,1)$, or tend to either endpoint. Taking $p=a\varepsilon$ and $q=b\varepsilon$ recovers the fixed-shape limit above. Taking $p=\varepsilon^2$, $q=\varepsilon$, and $k=1$ gives $N=\varepsilon^4(1+\varepsilon)$ and hence $z_\varepsilon^3/\varepsilon^4\to4$. [Unique zero for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.eventually_unique_varying_threshold) · [Normalized limit for varying gaps](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdScale.varying_threshold_scale)
+
+In the same decomposition into pole and integral, substitute $u=pv$ and set $r=p/q$. Then $N I_\varepsilon(x)$ is $4/\pi$ times $\int_0^\infty K_r(v)F_{p,x}(v)\,dv$, where
+$$
+K_r(v)=\frac{1+r}{(1+v^2)(1+r^2v^2)},\qquad
+F_{p,x}(v)=\frac{1}{(1+(pv)^2)^2(1+(pv)^2-x)^{k+1}}.
+$$
+For each $0<r<1$, the partial-fraction integral above with $a=1$ and $b=1/r$ gives $\int_0^\infty K_r(v)\,dv=\pi/2$. Set $C_k=2^{k+2}(k+2)$. For $x\le1/2$, comparing the two inverse powers bounds $(1-x)^{-(k+1)}-F_{p,x}(v)$ between zero and $C_k(pv)^2/(1+(pv)^2)$. Since $K_r(v)\le2/(1+v^2)$, the error in the integrand is bounded by $2C_kp^2/(1+(pv)^2)$. Integration bounds the error by $\pi C_kp$ uniformly for $0<r<1$.
+
+At $x=pq$, the ratio $x^{k+2}/N$ tends to zero, so the derivative is eventually positive. At each fixed $x\in(0,1/2)$, $N I_\varepsilon(x)$ has a strictly positive limit and the derivative is eventually negative. Strict decrease forces the zero to tend to zero. At the zero, the normalized pole and integral tend to $4(k+1)$ and $2$, respectively. Their ratio gives the scale. Applying it to the coalescence law for the free nodes uses the error constant for each fixed $B_\varepsilon$.
+
+**The three-node threshold at depth one.** Fix $0<a<1$ and use the depths $t,a,1$ with $0<t<a$. Exactly one first depth makes the quadratic coefficient zero if and only if $a>(3\sqrt5-5)/2$. When $a\le(3\sqrt5-5)/2$, that coefficient is strictly positive at every admissible first depth.
+
+The confluent formula above has just one other node in this case. With $s=\sqrt{1-a}$, the limit is $(3s-1-s^2)/(s^3(1-s)^3)$. The denominator is positive, and the numerator has its only zero on $0<s<1$ at $(3-\sqrt5)/2$. At the threshold the confluent limit vanishes, and the fixed-tail criterion keeps the coefficient strictly positive for distinct admissible nodes. This cutoff applies to grids of three sampling depths whose last depth is one. [Exact three-node threshold](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanThreeTailThreshold.singular_first_depth_iff)
+
+**Prescribing the last depth of an odd grid.** Fix an odd number $M\ge3$ and a last depth $0<b<1$. Let the other $M-1$ positive depths vary below $b$, keeping all nodes distinct. A singular grid exists if and only if $H^{(M-1)}(b)<0$. If this derivative is nonnegative, the degree-$(M-1)$ coefficient of the interpolant is strictly positive on every admissible grid. For a prescribed tail, the confluent criterion above decides whether a singular first node exists. [Interior last-depth criterion](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddLastDepth.singular_grid_ending_at_iff)
+
+The derivative $H^{(M)}$ is negative throughout $0<r<1$, so $H^{(M-1)}$ is strictly decreasing. If $H^{(M-1)}(b)\ge0$, the divided-difference mean-value formula gives a nonnegative coefficient for every admissible grid. Move the first depth slightly to the right, keeping it below the second. The new coefficient is still nonnegative, and the fixed-tail secant bound makes the original coefficient strictly positive. If $H^{(M-1)}(b)<0$, continuity gives an interval ending at $b$ on which the derivative is negative. Choose distinct nodes in that interval, keeping $b$ as the last depth. The mean-value formula gives a negative coefficient. Fix the tail of this grid and apply the confluent criterion to obtain a first depth where the coefficient vanishes. [Divided-difference mean-value formula](https://dlmf.nist.gov/3.3.E36)
+
+For $M=3$, the criterion agrees with the three-point classification above. At an interior last depth $b$, $H''(b)$ is strictly negative exactly when $b>15/16$. At $b=15/16$, every admissible distinct grid still has positive coefficient. The endpoint construction below gives existence when the last depth is one.
+
+**The last-depth threshold as the sample count grows.** Write the odd sample count as $M=n+1$, with $n$ positive and even. Let $b_n$ be the unique zero of $H^{(n)}$ in $(0,1)$, where the derivative of order $n$ is strictly decreasing. By the last-depth criterion, a prescribed $b\in(0,1)$ admits a singular grid with the earlier depths free exactly when $b>b_n$. For $b\le b_n$ the leading interpolation coefficient is strictly positive on every admissible grid of distinct positive nodes. Three samples give $b_2=15/16$. When every node except the first is prescribed, use the confluent criterion for a fixed tail. The existence result at the endpoint covers last depth one. [Unique interior zero](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.kernel_even_unique_root)
+
+As $n$ tends to infinity through the positive even integers,
+
+$$
+b_n=\frac12+\frac{\tfrac58\log n+\tfrac14\log(16\sqrt{2\pi})}{n}
+       +o(n^{-1}).
+$$
+
+[Last-depth threshold asymptotic](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridAsymptotic.threshold_asymptotic)
+
+Adding two nodes strictly lowers the threshold. Every positive even $n$ satisfies $1/2<b_{n+2}<b_n$. Thus at $0<b\le1/2$ every admissible odd grid has a strictly positive leading interpolation coefficient. At a fixed depth $1/2<b<1$, the sample counts that admit a singular grid start at some odd number and include every larger odd number. If $b=b_n$, all admissible $(n+1)$-node designs have positive coefficients, and a singular $(n+3)$-node design is possible. The last depth stays fixed while the earlier nodes can vary with the sample count. [Thresholds for successive odd grid sizes](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanOddGridMonotone.threshold_successor_order)
+
+For $0<b<1$, set $F(b)=(1+\sqrt{1-b})^{-2}$, so $H(b)=4b^{-2}-2b^{-1}-F(b)$. Differentiating the positive integral for $F$ gives
+
+$$
+\frac{F^{(n)}(b)}{n!}
+=\frac{4}{\pi}\int_0^\infty
+  \frac{u^2}{(1+u^2)^2(1+u^2-b)^{n+1}}\,du.
+$$
+
+Substitute $u=\sqrt{(1-b)x/(1-x)}$. After taking out the factor $(2/\pi)(1-b)^{1/2-n}$, the density is $x^{1/2}(1-x)^{n+1/2}/(1-bx)^2$. For $n\ge2$ and $0<x<1$, it lies between $x^{1/2}(1-x)^{n+1}$ and $x^{1/2}(1-x)^{n-2}$. Both bounding integrals tend to $\Gamma(3/2)$ after multiplication by $n^{3/2}$, and the squeeze holds uniformly over $0<b<1$.
+
+At a fixed depth $b$, the ratio of the pole contribution to the square-root contribution has the exponential factor $((1-b)/b)^n$. At fixed test depths on either side of $1/2$, this factor dominates powers of $n$. Thus $H^{(n)}$ is eventually positive at the left depth and negative at the right depth, giving $b_n\to1/2$. At the zero the two contributions balance, yielding
+
+$$
+\frac{(b_n/(1-b_n))^n}{n^{5/2}}\longrightarrow16\sqrt{2\pi}.
+$$
+
+Taking logarithms gives $n\log(b_n/(1-b_n))=(5/2)\log n+\log(16\sqrt{2\pi})+o(1)$. The linear coefficient of the log odds at $1/2$ is $4$, so $b_n-1/2=O(\log n/n)$. The quadratic remainder times $n$ tends to zero, yielding the depth expansion. [Euler beta integral](https://dlmf.nist.gov/5.12.E3) · [Gamma ratio](https://dlmf.nist.gov/5.11.E12)
+
+**Singular designs that reach depth one.** For every odd $M\ge3$, some strictly increasing grid of $M$ positive depths ends at $r=1$ and has $D_{\mathrm{tail}}=0$. Start with a singular interior grid and translate it until its last depth reaches one. The new coefficient is negative by strict decrease. Keep all but the first depth fixed and call the first depth $t$. On the interval from zero to its translated value, all pairs of nodes remain distinct. The divided-difference formula writes the coefficient as a sum of the node values divided by products of node gaps. Multiplying by $t^2$ removes the singularity of the first node's value at zero. The extended function is continuous. At zero its value is $4/\prod_{i=1}^{M-1}(-r_i)>0$ because $M-1$ is even, whereas at the translated grid it is negative. A zero occurs at a positive first depth while the last depth stays one. [Lean existence theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSingularDesign.singular_right_endpoint_exists) · [Divided differences](https://dlmf.nist.gov/3.3.E35)
+
+**Manual derivation.** Subtracting the first depth from every node gives fixed offsets. The original grid is the right endpoint of this translation family. Approaching it from below gives the inverse-square-root amplification rate by the endpoint theorem below. Such a grid exists for each odd multiplicity bound $M\ge3$. The rate measures worst-case errors in the signed readings and signed weights for each fixed array. [Inverse-square-root amplification](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
 
 Finite inversion here uses a known multiplicity bound and exact readings. For the actual zeros, the frozen classical Riemann Hypothesis theorem gives their critical-line location. Applying any finite-design criterion requires that the multiplicities lie within the chosen bound. [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
@@ -146,4 +349,24 @@ For $z\in[3/4,1]$, average to the left over an interval of length $h$, with $0<h
 
 The profile difference gives $\sum_{m\ge1}(w_m-v_m)t^m=f(1)-f(1-t)$. The uniform profile bound applies at both points. Truncate after $2N$ terms. On $0\le t\le1/100$ the discarded terms have combined absolute value at most $4(1/100)^{2N+1}$. After an affine change to $[-1,1]$, the Chebyshev endpoint derivative bound controls the coefficients at the original origin. For the first $N$ terms the contribution of truncation remains exponentially small. For small tolerances, choosing $N$ proportional to $\log(1/\delta)$ controls the contribution of the observation error to those terms. The higher moments bound the remaining first-moment weighted distance by $4/(N+1)^{q-1}$. At larger tolerances the first moments bound the full weighted distance by four.
 
-The estimate uses the full observation interval, including $k=0$. Applying the upper bound to actual zeros requires checking the higher moment bound for the chosen weights. Transferring the lower bound also requires a realization of its witness weights.
+**A moment budget for the actual zero weights.** Fix a Cauchy scale $a\ge0$. For the $j$-th distinct nontrivial zero, write $\gamma_j$ for its signed ordinate and $m_j$ for its analytic multiplicity. Put $W_m=\sum_{j:m_j=m}P_a(\gamma_j)$. For each integer $q\ge1$,
+
+$$
+Q_q(W)=\sum_{m\ge1}m^q W_m=\sum_j m_j^q P_a(\gamma_j)<\infty .
+$$
+
+On each unit height window $h<|\gamma_j|\le h+1$ with $h=10,11,\ldots$, the total multiplicity from both signs is at most $256\log(h+3)$. The sum of the $q$-th powers in the window is at most the $q$-th power of that total, and $P_a(\gamma_j)\le a/(\pi h^2)$. For fixed $q$, the window bounds are eventually dominated by a constant times the summable sequence $h^{-3/2}$. The portion with $|\gamma_j|\le10$ contains finitely many zeros. Grouping the convergent nonnegative series by analytic multiplicity gives the equality. At scale zero the density $P_0$ vanishes everywhere and so do the moments. [Higher moments of the actual zeros](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment)
+
+For nonnegative comparison weights $v$ with a summable $q$-th moment series, set $B=\max\{1,(Q_q(W)+Q_q(v))/4\}$. Dividing both weight sequences by $B$ makes their joint moment at most four. Suppose the two full observation curves differ by at most $\delta$ uniformly in $k\in[0,1]$, with $0<\delta<B$. The full coefficient is linear in the weights, so the normalized error is at most $\delta/B$. Scaling back to the original weights gives
+
+$$
+\sum_{m\ge1}m|W_m-v_m|\le B\min\!\left\{4,\frac{A_q}{(\log(B/\delta))^{q-1}}\right\}.
+$$
+
+A shared upper bound on $Q_q(v)$ gives one choice of $B$ for a comparison family. Every positive scale gives positive weight to each zero. Thus changing the positive scale on the same canonical zero set leaves the support of the multiplicity weights fixed. The parity examples in the abstract lower bound have different supports, so varying these positive scales cannot produce that pair. A sharp lower bound within a specified arithmetic comparison family remains open.
+
+**Prescribing the first moment.** For an integer $q\ge2$, take probability weights on the positive integer multiplicities with $q$-th moment at most two. The feasible first moments $s$ form the interval $[1,1+(2^q-1)^{-1}]$. For every positive integer $m$, the secant inequality $m^q\ge1+(2^q-1)(m-1)$ holds and is strict for $m\ge3$. Summing against the weights gives the upper endpoint. Masses $2-s$ and $s-1$ on multiplicities one and two realize every value in the interval. At the lower endpoint all mass lies at multiplicity one. At the upper endpoint the secant inequality must be an equality, so the two-point law is unique there as well. [Feasible interval](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_mean_iff) · [Endpoint uniqueness](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_endpoint_unique)
+
+Fix an interior $s$ and put $t=(2^q-1)(s-1)$ and $\tau=\min(t,1-t)/2$. For each integer $n\ge2$, use the parity witnesses above and write $u=(2^q-1)(s_n-1)\in[0,1]$ for their normalized first moment. Keep a fraction $\tau$ of each witness and fill the remaining mass with a common two-point law of normalized first moment $(t-\tau u)/(1-\tau)$. This value lies in $[0,1]$. The mixtures have first moment exactly $s$, are supported on $m\le2n$, and each has $q$-th moment at most $2-(1-t)/2-\tau/(2n)^q$. The common part cancels in the difference of the weights. Their first-moment weighted distance is exactly $3n\tau/(2n)^q$ and their full-curve discrepancy is at most $2\pi\tau/((2n)^q8^{n-1})$. [Instability at a prescribed first moment](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
+
+For fixed $q,s$ the fraction $\tau$ is positive and independent of $n$, so the upper and lower bounds still give the order $(\log(1/\delta))^{1-q}$ at each interior mean. The inverse modulus is zero within either endpoint class because that class contains a single weight sequence. The result concerns abstract probability weights. Whether actual zeros can realize the witness weights remains open.

@@ -504,7 +504,7 @@ The interval has width below $8\times10^{-8}$. Its lower end already exceeds the
 
 `ARGUED` Order the qubits as $Y_3X_3Y_2X_2Y_1X_1$, with outputs $Y_i$ and inputs $X_i$. Let $\Delta$ be the difference of the two mean **unnormalized** Choi operators, positive-axis-product hypothesis first. The positive decision operators $E,F$ of a tester satisfy $E+F=I_{Y_3}\otimes S_2$, $\operatorname{Tr}_{X_3}S_2=I_{Y_2}\otimes S_1$, $\operatorname{Tr}_{X_2}S_1=I_{Y_1}\otimes S_0$, and $\operatorname{Tr}S_0=1$. Every such tester is physically realizable. Its success is $(1+\operatorname{Tr}E\Delta)/2$. For an upper bound take $U\succeq0,\ U\succeq\Delta$, $\operatorname{Tr}_{Y_3}U\preceq I_{X_3}\otimes V$, $\operatorname{Tr}_{Y_2}V\preceq I_{X_2}\otimes W$, and $\operatorname{Tr}_{Y_1}W\preceq uI_{X_1}$. Success is at most $(1+u)/2$ by tracing through the three constraints. [Tester realization and normalization, Theorem 12](https://arxiv.org/abs/0904.4483)
 
-To reproduce the bounds, run `python3 books/omega-unification/replay/three-axis-comb-certificate.py` in the book repository. The script constructs $\Delta$ using the fifteen pairings of the six axis indices $(a,a,b,b,c,c)$. Contracting a pairing against the contrast gives $2/27$ when all three pairs link different axes and zero otherwise. The Haar average is an even isotropic tensor, so these contractions determine it in the span of the pairing tensors. Each gate contributes a half-turn weight $3/4$ after averaging its two senses, giving the factor $27/64$. Integer elimination checks the positive definiteness of the rational tester blocks and their dual slacks. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [Integer witnesses](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
+To reproduce the bounds, run `python3 books/omega-unification/replay/three-axis-comb-certificate.py` in the book repository. The script constructs $\Delta$ using the fifteen pairings of the six axis indices $(a,a,b,b,c,c)$. Contracting a pairing against the contrast gives $2/27$ when all three pairs link different axes and zero otherwise. The Haar average is an even isotropic tensor, so these contractions determine it in the span of the pairing tensors. After averaging the two rotation senses, each gate has weight $3/4$ in the imaginary sector of its unit quaternion, giving the three-gate factor $27/64$. Integer elimination checks the positive definiteness of the rational tester blocks and their dual slacks. [Replay source](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [Integer witnesses](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
 
 <a id="mirror-serial-bell-prime-aliases"></a>
 
@@ -554,7 +554,7 @@ $$
 $$
 The pair swap readouts already determine the $r_{ij}$. The probability of sharing only $ij$ is then $r_{ij}-a$, and that of three separate blocks is $1-R+2a$. For $a>0$ the cyclic readout $B$ gives $b_0=((27B-3+2R)/a-3)/27$. For $a=0$ every block contains at most two paths. The full joint channel laws then agree for the two intrinsic triples even under repeated queries to the fixed gates within a trial.
 
-Four is the minimum worst-case per-trial call cap for identifying these population parameters under an unrestricted partition law. In the earlier collision all three $r_{ij}$ equal $1/2$, but $K$ is $5/81$ for the native triple and $17/405$ for the acute one. With at most three calls, a record visiting all labels uses each exactly once, where the joint Choi states coincide. For a record visiting at most two labels the sampled channels already have the same joint law, including under repeated use. For adaptive schedules one can compare unnormalized record probabilities for each full label schedule. The four-call procedure identifies population parameters, with sampling fluctuations in the individual swap scores.
+Four is the minimum worst-case per-trial call cap for identifying all five partition probabilities over unrestricted partition laws. When the all-shared probability $a>0$, these readings together with the cyclic readout also determine the intrinsic cycle $b_0$. At $a=0$ the two values of $b_0$ induce identical full data laws for any number of calls. In the earlier collision all three $r_{ij}$ equal $1/2$, but $K$ is $5/81$ for the native triple and $17/405$ for the acute one. With at most three calls, a record visiting all labels uses each exactly once, where the joint Choi states coincide. For a record visiting at most two labels the sampled channels already have the same joint law, including under repeated use. For adaptive schedules one can compare unnormalized record probabilities for each full label schedule. The four-call procedure identifies the five partition probabilities across trials. Individual signed swap scores fluctuate from trial to trial.
 
 <a id="mirror-three-axis-rare-frame-sample-cost"></a>
 
@@ -711,7 +711,7 @@ For $c=0$ both rotors are purely imaginary. The matching states span the full sy
 
 <a id="mirror-inverse-leg-calibrates-order"></a>
 
-### Calibrating the effect of order with both axes hidden
+## Calibrating the effect of order with both axes hidden
 
 `MODEL` The two fixed rotors $A,B$ have known spatial angles $t_1,t_2\in[0,\pi]$. The observer cannot see their axes $n,m$, but can repeatedly implement $AB$ and the word $AB^{-1}$ with the second leg reversed. Let $p_+,p_-$ be the probabilities of returning to the original Bell state after applying these operations to one half of a maximally entangled qubit pair. The same axes are required throughout. The two readings determine the signed overlap between the two forward orders:
 
@@ -854,3 +854,112 @@ p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
 $$
 
 The design maximizes the smallest amplitude response $|\Delta A|/\|\Delta p\|_2$ over real zero-sum perturbations. To bound this response, subtract their mean $\bar v$ from the three phase columns. The two squared singular values of the resulting real map on the zero-sum plane sum to $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$. The smaller squared value is at most $3/2$. The equilateral setting attains $3/2$ in both directions, giving the stated conversion. Equality requires the three unit phases to have zero sum, so they form an equilateral triangle. All optimal settings therefore satisfy $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$. This criterion concerns errors in calibrated complex amplitude. With finite quadrature counts their sampling variances must be propagated separately.
+
+## Phases, dwell times and observations on arc paths {#four-turn-phase}
+
+<a id="four-turn-phase-clifford-path-sum-depends-on-route-measure"></a>
+
+**Do equal-budget arcs on the same compact torus with the same endpoint determine a unique normalized path sum?** `MODEL` Use the [Clifford-torus carrier and its connection](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier). This experiment allows turns at any of the subdivision boundaries. Divide laboratory time $T$ into $M=2N$ equal bins of duration $\Delta=T/M$. Each route takes the first axis in exactly $N$ bins and the second axis in the rest. Every route reaches the same spinor at the same laboratory time. Let $D_j$ be the bin average of the metric history $d$. Assign $\sigma_j=1$ on the first axis and $\sigma_j=-1$ on the second. Relative to the round transport, take the route phase to be $\Phi=(s\Delta/\sqrt2)\sum_j\sigma_jD_j$ and form the normalized weighted sum of $e^{i\Phi}$. This specifies the connection, weights and phase reference.
+
+`ARGUED` First, give equal weight to all $\binom{M}{N}$ balanced routes. Complementary routes reverse $\Phi$, making the path sum $V_M=\mathbb E e^{i\Phi}=\mathbb E\cos\Phi$ real. Symmetry gives $\mathbb E\sigma_i=0$. Squaring $\sum_i\sigma_i=0$ and averaging gives $\mathbb E(\sigma_i\sigma_j)=-1/(M-1)$ for $i\ne j$. With $\bar D=M^{-1}\sum_jD_j$ this gives
+
+$$
+\begin{aligned}
+\operatorname{Var}\Phi
+&=\frac{s^2\Delta^2}{2}\frac{M}{M-1}\sum_{j=1}^{M}(D_j-\bar D)^2,\\
+0\le 1-V_M&\le\tfrac12\operatorname{Var}\Phi .
+\end{aligned}
+$$
+
+The last bound uses $1-\cos x\le x^2/2$. If $|d|\le d_{\max}$, then $1-V_M\le s^2 T^2 d_{\max}^2/[4(M-1)]$. Refinement with these weights therefore gives $V_M\to1$, even though most routes make many turns.
+
+Now fix $d(t)=\epsilon\sin(4\pi t/T)$ in the same experiment. Take $M$ divisible by four and give half the weight to the first-axis set $[0,T/4]\cup[T/2,3T/4]$ and half to its complement. Their phases are $\pm\sqrt2s\epsilon T/\pi$. At every refinement the coherent sum is $\cos(\sqrt2s\epsilon T/\pi)$. Taking $0<\sqrt2s\epsilon T/\pi<\pi/2$ makes this strictly different from the first limit. Both comparisons use the same compact space, spinor endpoint, total laboratory time and input history. Predicting an interference amplitude from a path integral requires a choice of path preparation or weight and the action or phase accumulated along each path.
+
+<a id="four-turn-phase-same-clock-one-two-turn-spin-readout"></a>
+
+**Under which spin observations do two right-angle routes with equal clocks remain equivalent?** `MODEL` Set the metric history to $d(t)=0$ in the [common-endpoint Clifford-torus routes](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier). Compare one turn, with half a run on each axis, against two turns, with a quarter on axis one, a half on axis two and a quarter on axis one. They share their spinor endpoint, proper time and round Hopf transport. Equip a traveling probe with an additional calibrated spin transport. Its generators on the two axes are perpendicular unit imaginary quaternions $I,J$. Let $u$ be the rotor parameter for a half-run on either axis. Put $X=\exp(Iu/2)$ and $Y=\exp(Ju)$. Multiplying successive factors on the right gives the probe records $U_1=X^2Y$ and $U_2=XYX$.
+
+`ARGUED` Since $U_2=X^{-1}U_1X$, any readout of the conjugacy class of an individual probe rotor gives the same result for every $u$. In a common fixed spin frame, the calibrated model gives the relative rotor $C=U_1^{-1}U_2$. The measured output-ray fidelity is invariant under a change of sign of $C$. Resolving that sign also requires a coherent comparison of the two arms with a calibrated phase reference. The relation $IJ=-JI$ gives $|U_1-U_2|=|XY-YX|=2|\sin(u/2)\sin u|$. Both records are unit quaternions, so
+
+$$
+r=\operatorname{Re} C=1-2\sin^2(u/2)\sin^2 u .
+$$
+
+Write $v$ for the imaginary part of $C$. For a pure input with Bloch vector $n$ the output rays have fidelity $r^2+(v\cdot n)^2$, by the Pauli-matrix expansion of $|\langle n|C|n\rangle|^2$. If $v\ne0$, preparing the input along $v$ gives fidelity one, while a perpendicular input gives $r^2$. For instance, $u=\pi/2$ gives $U_1=IJ$, $U_2=J$ and $C=I$. An input along $I$ gives the same output ray, and a perpendicular input gives orthogonal output rays. This distinction can be measured with the additional probe transport and the specified readout frame.
+
+<a id="four-turn-phase-analytic-history-quarter-dwell-threshold"></a>
+
+**Do minimum-dwell blind intervals still destroy exact identification if the history has finite Fourier bandwidth?** `MODEL` In the [three-turn experiment with minimum dwell time](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals), keep the total on each axis at $H=T/2$ and require each leg to last at least $h$. Use $0<s<1/\sqrt2$ and histories valued in $(-1,1)$. Impose the additional model restriction that the history is real analytic on a connected open interval containing the observation interval. Finite Fourier polynomials satisfy this restriction.
+
+`ARGUED` When $0<h<T/4$, the three-turn timings still vary over an open set. By the interval-integral argument, identical phases force $f=\tilde d-d$ to be constant on a nonempty open interval. Identical terminal clocks also make $g(\tilde d)-g(d)$ constant there, with $g(x)=\sqrt{1-s^2-s^2x}-\sqrt{1-s^2+s^2x}$. Both differences are real analytic and hence constant across the entire observation interval. Thus $\tilde d=d+k$. If $d$ is nonconstant then $g'(x+k)=g'(x)$ in the interior of its range. Strict decrease of $g'$ with $|x|$ gives $k=0$. This argument uses exact data on the allowed routes and the analytic prior.
+
+The threshold $T/4$ is attained by a degree-one Fourier example. Take $0<b<c$ and $b+c<1$, and set $d_\pm(t)=\pm c+b\cos(2\pi t/T)$. For $T/4\le h\le H$, every allowed setting with at most three turns uses a union of complete quarters. Equal axis durations remove the constant difference $2c$ from the phase. Put $u=b\cos(2\pi t/T)$. The sum of the axial clock rates is even in $d$, so its full-run integral agrees between preparations by a half-period shift. The preparation contrast in the difference of axial rates is $g(c+u)+g(c-u)$, even in $u$, with the same integral on each quarter. Every allowed setting assigns two quarters to the first axis, so this contribution to the clock difference cancels as well. The analytic histories differ by $2c$ throughout yet give identical terminal clocks and phases.
+
+<a id="four-turn-phase-phase-grid-sharp-minimax-error"></a>
+
+**What is the exact worst-case error for each bin average relative to a reference?** `MODEL` Use the [finite-bin terminal-phase instrument](appendix-a-native-transverse-probe-resolution.md#mirror-arc-finite-grid-three-turn-reconstruction), with $g=\sqrt2s\Delta>0$, circular error at most $\eta$ per report and a common unknown phase origin. Estimate all real contrasts $D_i-D_r$ with $|D_i|<1$, using maximum absolute component error. Start with $W=\{0,\ldots,N-1\}$ and $r=N-1$. Set $Q_j=(W\setminus\{r\})\cup\{j\}$ for $N\le j<2N$, and $P_i=(W\setminus\{i\})\cup\{N\}$ for $0\le i<r$. Including $W$ gives $2N$ settings. Each route makes at most three turns. The phase difference of $Q_j$ and $W$ measures $g(D_j-D_r)$, while $Q_N$ and $P_i$ measure $g(D_i-D_r)$. Each output therefore uses a single subtraction.
+
+`ARGUED` Write $\|u\|_{2\pi}$ for distance to $2\pi\mathbb Z$. The smallest guaranteed worst-case error is exactly
+
+$$
+E_*=\tfrac12\sup\{0\le z<4:\ \|gz\|_{2\pi}\le4\eta\}.
+$$
+
+A difference of two reported angles has error at most $2\eta$. For each bin, all compatible real contrasts lie in $(-2,2)$. The separation $z$ of any two must satisfy the displayed constraint. The midpoint between the infimum and supremum of this feasible set attains the upper bound.
+
+For the lower bound fix $i\ne r$. For any eligible $z$ take the two bin-average vectors $D^\pm=\pm(z/4)(2e_i-\mathbf1)$. Their targets at bin $i$ differ by $z$. These averages have magnitude strictly less than one and can be realized by bin plateaus with sufficiently short smooth transitions. On any balanced route the phase separation at a common origin is $\pm gz/2$. Let $n$ be a nearest integer to $gz/(2\pi)$ and offset the origins of the two preparations by $n\pi$. The circular separation on every route is then at most $2\eta$, so midpoint reports are compatible with both. Even using all balanced routes leaves worst-case error at least $z/2$. For $2g+2\eta<\pi$ and $\eta\le g$ the formula reduces to $E_*=2\eta/g$. At $g=\pi/2$ any $\eta>0$ gives $E_*=2$.
+
+## Prime words, endpoints and histories at a Klein throat
+
+<a id="schedule-prime-throat-signed-octant-word"></a>
+
+**If the same generators are each used once, which observation can reveal their order?** `MODEL` Take the norm-five prime rotor $1+2i$ from the information-generability lab. Here it acts by left multiplication $A(q)=(1+2i)q$ on a quaternion register. The source lab acts on spatial directions by rotor conjugation. Use the signs from three orthogonal cuts to label the spatial octant and also record the four normalized coordinate squares. Choose the output representative with $w>0$ to fix its overall sign. [§30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js) · [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js)
+
+Use the throat operation $J(q)=\bar q i$, namely $J(w,x,y,z)=(x,w,-z,y)$. Starting at $q=(0,1,1,1)$, integer arithmetic gives
+$$
+A(Jq)=(1,2,-3,-1),\qquad J(Aq)=(1,-2,-3,-1).
+$$
+`ARGUED` Both outputs have squared norm $15$ and all four squared coordinate shares agree at $(1,4,9,1)/15$. Their spatial octants are $(+,-,-)$ and $(-,-,-)$. The squared projection $(w+x)^2/(2\|q\|^2)$ onto the common waist ray $(1,1,0,0)$ gives $3/10$ and $1/30$. Adding this one rational reading reveals an order contrast of $4/15$. [§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js)
+
+Append six identical $A$ steps to each instruction sequence. Both now use seven $A$ operations and one $J$. Inverting their known common rotation for calibration recovers the same contrast. This borrows the seven-to-one counts of the first Spectre/Mystic substitution column as a controlled word inventory. The seven outer chairs and central chair of Chair44 specify a spatial assembly. Its legality and the aperiodicity question require the respective tile matching rules. The experiment here measures how much order information survives in counts. [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
+
+<a id="mirror-arc-klein-prime-eight-meridian-words"></a>
+<a id="schedule-klein-prime-eight-meridian-words"></a>
+
+**Can every placement of a single throat operation among seven prime rotations be identified in the [prime-rotor order experiment](#schedule-prime-throat-signed-octant-word)?** `MODEL` Restrict the register to the meridian $z=w+ix$. Normalize the rotation to $A(z)=e^{i\theta}z$ with $\tan\theta=2$ and $0<\theta<\pi/2$. The throat is $J(z)=i\bar z$. Start at $1$, apply $h$ rotations, one throat, and the remaining $7-h$ rotations, allowing all $0\le h\le7$ as abstract gate schedules. [§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js) · [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [lab source](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
+
+`ARGUED` On the meridian $J^2=1$ and $JAJ=A^{-1}$, giving endpoint $z_h=i e^{i(7-2h)\theta}$. Since $\cos(2\theta)=-3/5$, the ratio $\theta/\pi$ is irrational. Otherwise the sum of a root of unity and its inverse, $2\cos(2\theta)=-6/5$, would be a rational algebraic integer. Even as projective rays the eight endpoints are distinct. Reading only the two coordinate squares pairs precisely $h$ with $7-h$, leaving four outcomes, since $\sin^2(u\theta)=\sin^2(v\theta)$ for integer exponents requires $u=\pm v$. The common waist projection is $[1-\sin(2(7-2h)\theta)]/2$, strictly different on the two members of each pair. A sign record relative to the axes or a waist reading can therefore recover the handedness lost by squared coordinates.
+
+<a id="mirror-arc-klein-word-growth-and-octree"></a>
+<a id="schedule-klein-word-growth-and-octree"></a>
+
+**Do two unfoldings that both count eight at the first level still count the same objects at the second?** `MODEL` Take the [substitution counts of §30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md), $(S_d,M_d)^\mathsf T=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)^d(1,0)^\mathsf T$. Use them as inventories of rotations and throat operations in the [meridian experiment](#schedule-klein-prime-eight-meridian-words), allowing all orders with the same counts. Start each word on the coordinate-axis ray $[1:0:0:0]$. On the meridian, read $(w^2,x^2)/(w^2+x^2)$ and use the diagonal window $[1:1:0:0]$ for the additional reading $(w+x)^2/[2(w^2+x^2)]$. For the growth comparison, extend the branching rule of [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) formally to every depth. This gives $8^d$ spatial octree addresses at depth $d$. The source lab stops at its finite cutoff $L_{\max}$.
+
+`ARGUED` Since $J^2=1$ and $JA=A^{-1}J$, each word reduces to $A^eJ^{M_d\bmod2}$ with $e$ among $-S_d,-S_d+2,\ldots,S_d$. At depth $d\ge1$ there is at least one throat. Placing one between two groups of rotations and the rest at a common end realizes every exponent. The irrational rotation angle in units of $\pi$ gives $S_d+1$ distinct projective rays. The coordinate squares determine only $|e|$, giving $\lfloor S_d/2\rfloor+1$ outcomes. For each nonzero pair of opposite exponents, $wx$ changes sign and the diagonal window distinguishes the pair. At the first level $(7,1)$ gives eight rays and four square readings. At the second $(55,8)$ gives fifty-six rays and twenty-eight square readings, while the octree has sixty-four addresses. The substitution matrix has dominant eigenvalue $4+\sqrt{15}<8$, so $(S_d+1)/8^d\to0$.
+
+These counts refer to instruction endpoints and spatial addresses, respectively. The meridian throat returns after two operations. Off the meridian, $J^2(w,x,y,z)=(w,x,-y,-z)$. Testing a $720^\circ$ spinor return additionally tracks a continuous spin lift and its central sign. Substitution counts alone do not determine the translational periods of Spectre or Chair44 assemblies.
+
+<a id="mirror-arc-klein-prime-endpoint-history-multiplicity"></a>
+
+**When every instruction history is equally likely, how many histories reach a given projective endpoint?** `MODEL` In the [prime-rotor and throat experiment on the meridian](#schedule-klein-word-growth-and-octree), fix $S$ rotations $A$ and $M\ge1$ throat operations $J$. Start at $1$ and choose uniformly among all distinct orderings. This specifies a sampling protocol. Using $JA=A^{-1}J$, write the endpoint as $A^eJ^{M\bmod2}(1)$. Distinct exponents give distinct projective rays. The coordinate-square window resolves $|e|$.
+
+`ARGUED` Write each ordering as an operator product acting from right to left. The $M$ throats leave $M+1$ slots for rotations. Moving all the throats to the right gives the rotation exponents alternating signs, starting with a positive sign at the left. There are $p=1+\lfloor M/2\rfloor$ positive slots and $q=\lceil M/2\rceil$ negative slots. If $k$ rotations occupy negative slots, the resulting exponent is $e=S-2k$. Counting weak compositions in each group gives the number of histories at that endpoint,
+$$
+N_{S-2k}=\binom{S-k+p-1}{p-1}\binom{k+q-1}{q-1},\qquad 0\le k\le S.
+$$
+The total is $\binom{S+M}{M}$. Under uniform ordering, symmetry among the slots gives a mean of $S/(M+1)$ rotations per slot, so the signed exponent has mean $(p-q)S/(M+1)$.
+
+Each endpoint ray at the first level $(7,1)$ has one history. At the second level $(55,8)$, the mean signed exponent rises to $55/9$. The extreme pair alone gives $N_{55}/N_{-55}=\binom{59}{4}/\binom{58}{3}=59/4$. For $e>0$ the square window gives probability $(N_e+N_{-e})/\binom{S+M}{M}$ for $|e|$, counting $e=0$ just once if present. To estimate the two frequencies separately, keep each sampled schedule on record. Repeat it on independent preparations to estimate the coordinate-square and diagonal projection probabilities, identify the endpoint from this calibrated pair, and then count schedules. Pooling one diagonal port across schedules gives only a weighted mean of the endpoint projection probabilities. These are counts of abstract gate orderings. A physical interference prediction also requires complex amplitudes for the histories and their relative phases.
+
+<a id="mirror-arc-klein-prime-zero-pair-quadrature"></a>
+
+**Does a prime clock read at conjugate zeros retain the directional bias of the throat order?** `MODEL` In the [meridian gate experiment](#schedule-klein-word-growth-and-octree), sample uniformly among orderings of $S\ge1$ rotations and $M\ge1$ throats. Write $p_e$ for the probability of signed endpoint exponent $e$. For each recorded schedule assign the unit phase $\exp(iet)$ and read its average $F(t)=\sum_e p_e\exp(iet)$. This is a phase average over labeled histories. Set $C(t)=\operatorname{Re}F(t)$.
+
+`ARGUED` An odd number of throats leaves equally many positive and negative slots. Exchanging the two groups gives $p_e=p_{-e}$. If $M=2h$, there are $h+1$ positive slots and $h$ negative slots. Write $e=S-2k>0$. Distributing rotations among the two groups gives $p_e/p_{-e}=(S-k+h)/(k+h)$, hence
+$$
+p_e-p_{-e}=\frac{e}{S+M}(p_e+p_{-e}),\qquad
+\operatorname{Im}F(t)=-\frac{C'(t)}{S+M}.
+$$
+The second identity follows by differentiating the finite cosine sum term by term. It gives a calibration check for the uniform preparation: the slope measured by scanning the cosine reading predicts the sine reading at the same setting.
+
+Fix a prime $\ell$. By [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), write a nontrivial zero as $\rho=1/2+i\gamma$. Use the normalized prime factor $\ell^{\rho-1/2}$ as the clock, giving $t=\gamma\log\ell$. The conjugate zero supplies $-t$. The equal-weight pair average is exactly $[F(t)+F(-t)]/2=C(t)$, so it loses the signed sine reading even when the gate distribution is biased. Keeping the two signed readings separately tests the bias at settings with a nonzero sine component. The calculation uses one zero pair at a time.

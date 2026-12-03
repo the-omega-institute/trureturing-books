@@ -242,8 +242,11 @@ function nearbyPairs(rows, columns, distance) {
   points.sort((a, b) => a.xyz[0] - b.xyz[0]);
   const wrapped = (angle) => Math.abs(angle - tau * Math.round(angle / tau));
   const threshold = distance ** 2;
+  const bucket = (point) => point.map((value) => Math.floor(value / distance)).join();
   let three = 0;
   let four = 0;
+  let sameBucket3 = 0;
+  let sameBucket4 = 0;
   for (const [i, a] of points.entries()) for (let j = i + 1; j < points.length; j++) {
     const b = points[j];
     const dx = b.xyz[0] - a.xyz[0];
@@ -255,9 +258,14 @@ function nearbyPairs(rows, columns, distance) {
     const acrossSeam = Math.hypot(Math.PI - du, wrapped(a.v + b.v - Math.PI));
     if (Math.min(direct, acrossSeam) < 0.3) continue;
     three++;
-    if (spatial + (a.w - b.w) ** 2 < threshold) four++;
+    const sameXYZBucket = bucket(a.xyz) === bucket(b.xyz);
+    if (sameXYZBucket) sameBucket3++;
+    if (spatial + (a.w - b.w) ** 2 < threshold) {
+      four++;
+      if (sameXYZBucket && bucket([a.w]) === bucket([b.w])) sameBucket4++;
+    }
   }
-  return { three, four };
+  return { three, four, sameBucket3, sameBucket4 };
 }
 
 const curve = doubleCurve(96);
@@ -265,14 +273,17 @@ const minGap = Math.min(...curve.map(({ gap }) => gap));
 const maxGap = Math.max(...curve.map(({ gap }) => gap));
 const residual = Math.max(...curve.map((crossing) => crossing.residual));
 const pairs = nearbyPairs(360, 180, 0.012);
+check('the lift benchmark reports all samples including both endpoints', bench.lift.samples === curve.length,
+  JSON.stringify({ samples: bench.lift.samples, expected: curve.length }));
 for (const station of [0, 2, 4]) {
   const { lift } = await click(`[data-lift="${station}"]`);
   const lambda = station / 4;
   check(`lift at λ = ${lambda} separates the sampled double curve by λ times Δw`,
     residual < 1e-10 && minGap > 1.69 && close(lift.dwMin, minGap, 1e-9) && close(lift.dwMax, maxGap, 1e-9)
     && close(lift.gap, lambda * minGap, 1e-9) && lift.lambda === lambda
-    && pairs.three >= lift.pairs3 && lift.pairs3 > 0 && pairs.four === 0 && lift.pairs4 === pairs.four
-    && (await readout('roLift')).includes(`Δw ≥ ${minGap.toFixed(3)} · ${lift.pairs3} → 0`),
+    && pairs.three > pairs.sameBucket3 && pairs.sameBucket3 > 0 && pairs.four === 0
+    && lift.pairs3 === pairs.sameBucket3 && lift.pairs4 === pairs.sameBucket4
+    && (await readout('roLift')).includes(`sampled min Δw ≈ ${minGap.toFixed(3)} · ${pairs.sameBucket3} → ${pairs.sameBucket4}`),
     JSON.stringify({ lift, minGap, maxGap, residual, pairs }));
 }
 await lab.context().close();
