@@ -87,5 +87,66 @@ def verify():
     print("Verified 288 signed actions and 2,816 noncentral scalar-symmetric pair checks.")
 
 
+def dot(first, second):
+    return sum(a*b for a, b in zip(first, second, strict=True))
+
+
+def verify_witness_grid():
+    simplex = [tuple(Fraction(entry, 2) for entry in (1, *signs))
+               for signs in product((-1, 1), repeat=3)]
+    gates = list(product(simplex, repeat=2))
+    actions = action_closure(gates)
+    identity = UNIT
+    actions -= {(identity, identity), (identity, (-1, 0, 0, 0))}
+    assert len(actions) == 286
+    matrices = [doubled_matrix(action) for action in actions]
+
+    grid = [point for point in product((-1, 0, 1), repeat=4) if any(point)]
+    squared_norms = [dot(point, point) for point in grid]
+
+    def overlaps(matrix):
+        images = [tuple(dot(row, point) for row in matrix) for point in grid]
+        scalars = [dot(image, point) for image, point in zip(images, grid, strict=True)]
+        return images, scalars
+
+    def grid_score(first, second):
+        left_images, left_overlaps = first
+        right_images, right_overlaps = second
+        best = 0
+        for norm, left, right, before, after in zip(
+                squared_norms, left_images, right_images, left_overlaps, right_overlaps, strict=True):
+            numerator = norm*dot(left, right) - before*after
+            best = max(best, abs(numerator)*(144//norm**2))
+        return best
+
+    destinations = [overlaps(matrix) for matrix in matrices]
+    worst = None
+    for gate in gates:
+        inverse = transpose(doubled_matrix(gate))
+        previous = overlaps(inverse)
+        for endpoint in destinations:
+            score = grid_score(previous, endpoint)
+            worst = score if worst is None else min(worst, score)
+
+    assert Fraction(worst, 576) == Fraction(5, 12)
+    print("All 18,304 registered pairs have grid witness magnitude at least 5/12.")
+
+    scalar = has_scalar_symmetric_part
+    eligible = [(scalar(matrix), readings) for matrix, readings in zip(matrices, destinations, strict=True)
+                if not scalar(matrix) or matrix[0][0] == 1]
+    pair_counts = {2: 0, 4: 0}
+    floors = {2: 576, 4: 576}
+    for index, (scalar_left, left) in enumerate(eligible):
+        for scalar_right, right in eligible[index:]:
+            degree = 2 if scalar_left or scalar_right else 4
+            pair_counts[degree] += 1
+            floors[degree] = min(floors[degree], grid_score(left, right))
+    assert pair_counts == {2: 4008, 4: 29403}
+    assert Fraction(floors[2], 576) == Fraction(1, 4)
+    assert Fraction(floors[4], 576) == Fraction(2, 9)
+    print("Both composite-action families have the claimed exact grid floors.")
+
+
 if __name__ == "__main__":
     verify()
+    verify_witness_grid()
