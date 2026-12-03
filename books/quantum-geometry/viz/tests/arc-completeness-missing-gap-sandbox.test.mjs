@@ -8,7 +8,7 @@ const CARDS = [
   ['complete-prime-rotor-spherical-filling', 'fill', 3, 'roFill', '323/325'],
   ['missing-odd-prime-clifford-24-cage', 'cage', 5, 'roCage', '· 24 · 6 · 12/13'],
   ['missing-transverse-and-conjugate-collapse', 'collapse', 4, 'roCollapse', 'detGram3 = 0'],
-  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σ = 3']
+  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σ e_λ = 3 · 3/6 · d₁e_λ = 3']
 ];
 const OMEGA = 'D5/S3/Quantum/AURICOmega/';
 const LEAN = [
@@ -231,7 +231,7 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && same(bridge.g, lifted) && same(bridge.locked, locked) && bridge.back === lifted[0] + loop
     && equalsFraction(bridge.exact.lam, quarters, 4) && equalsFraction(bridge.exact.loop, loop * 4, 4)
     && equalsFraction(bridge.exact.face, (edges[2] - differences[2]) * 4, 4)
-    && (await readout('roBridge')).includes(`Σ = ${bridge.exact.loop}`), JSON.stringify(bridge));
+    && (await readout('roBridge')).includes(`Σ e_λ = ${bridge.exact.loop} · ${bridge.exact.locked}/6 · d₁e_λ = ${bridge.exact.face}`), JSON.stringify(bridge));
 }
 await lab.context().close();
 
@@ -242,6 +242,12 @@ for (const [preset, scene, station, id, expected] of CARDS) for (const lang of [
   check(`still ${lang} / ${scene} shows the exact parked reading`, shot.lang === lang && shot.preset === preset
     && shot.scene === scene && shot.t === station && !shot.playing && !shot[scene].moving
     && reading.includes(expected), JSON.stringify({ t: shot.t, reading }));
+  if (scene === 'bridge') {
+    const caption = await page.locator('#tourBody').textContent();
+    check(`still ${lang} / bridge identifies the modified cochain at λ = 0`,
+      shot.bridge.lam === 0 && shot.hud.big.includes('Σ e_λ = 3') && caption.includes('Σ e_λ = 3'),
+      JSON.stringify({ hud: shot.hud.big, caption }));
+  }
   await page.context().close();
 }
 

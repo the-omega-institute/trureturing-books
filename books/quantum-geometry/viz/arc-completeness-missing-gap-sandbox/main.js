@@ -1029,7 +1029,7 @@
       }
       default: {
         const g = m.bridge;
-        return g.st ? `Σ d₀f = ${fstr(g.st.loop)}` : `Σ d₀f ${approx(g.loop, 3)}`;
+        return g.st ? `Σ e_λ = ${fstr(g.st.loop)}` : `Σ e_λ ${approx(g.loop, 3)}`;
       }
     }
   }
@@ -1107,16 +1107,16 @@
     }
     const g = m.bridge,
       st = g.st;
-    if (!st) return L(`λ ${approx(g.lam, 3)}：Σ d₀f ${approx(g.loop, 3)}，锁住 ${g.locked.filter(Boolean).length}/6。`, `λ ${approx(g.lam, 3)}: Σ d₀f ${approx(g.loop, 3)}, ${g.locked.filter(Boolean).length}/6 locked.`);
-    if (tiny) return `λ = ${fstr(st.lam)} · Σ d₀f = ${fstr(st.loop)} · ${st.locked}/6`;
+    if (!st) return L(`λ ${approx(g.lam, 3)}：Σ e_λ ${approx(g.loop, 3)}，锁住 ${g.locked.filter(Boolean).length}/6。`, `λ ${approx(g.lam, 3)}: Σ e_λ ${approx(g.loop, 3)}, ${g.locked.filter(Boolean).length}/6 locked.`);
+    if (tiny) return `λ = ${fstr(st.lam)} · Σ e_λ = ${fstr(st.loop)} · ${st.locked}/6`;
     if (lens)
       return L(
-        '和乐（MODEL）：沿闭环搬运一圈回不到原值，差额就是缺口包住的“曲率”；编译图里少一条桥，下游的复合门就失去校验。',
-        'Holonomy (MODEL): transport round the loop does not come back to its start, and the difference is the curvature the gap encloses; a compiler graph missing one bridge leaves its downstream composite gates unchecked.'
+        '和乐（MODEL）：桥弧减弱后，沿闭环搬运一圈回不到原值，差额就是缺口包住的“曲率”；编译图里少一条桥，下游的复合门就失去校验。',
+        'Holonomy (MODEL): with the bridge weakened, transport round the loop does not come back to its start, and the difference is the curvature the gap encloses; a compiler graph missing one bridge leaves its downstream composite gates unchecked.'
       );
     return st.locked === 6
-      ? L('λ = 1：桥弧完整，Σ d₀f = 0，伞面闭合，六个节点全部锁住；[y, x, x] = ‖x‖² y。', 'λ = 1: the bridge arc is whole, Σ d₀f = 0, the umbrella closes and all six nodes are locked; [y, x, x] = ‖x‖² y.')
-      : L(`λ = ${fstr(st.lam)}：Σ d₀f = ${fstr(st.loop)}，桥面 d₁e = ${fstr(st.face)}，下游三个节点失锁。`, `λ = ${fstr(st.lam)}: Σ d₀f = ${fstr(st.loop)}, d₁e = ${fstr(st.face)} on the bridge face, three downstream nodes unlocked.`);
+      ? L('λ = 1：桥弧完整，Σ e_λ = 0，伞面闭合，六个节点全部锁住；[y, x, x] = ‖x‖² y。', 'λ = 1: the bridge arc is whole, Σ e_λ = 0, the umbrella closes and all six nodes are locked; [y, x, x] = ‖x‖² y.')
+      : L(`λ = ${fstr(st.lam)}：Σ e_λ = ${fstr(st.loop)}，桥面 d₁e_λ = ${fstr(st.face)}，下游三个节点失锁。`, `λ = ${fstr(st.lam)}: Σ e_λ = ${fstr(st.loop)}, d₁e_λ = ${fstr(st.face)} on the bridge face, three downstream nodes unlocked.`);
   }
   /** The legend entry of the current point: the amber handle on a live stage, the ink ring that replaces it on a still. */
   const HANDLE_ITEM = () => (TRV.still ? ['ik', L('墨色圆环 · 当前', 'ink ring · current')] : ['am', L('琥珀手柄 · 当前', 'amber handle · current')]);
@@ -1267,17 +1267,17 @@
       st = g.st;
     if (!st)
       return {
-        long: two(`桥弧正在变弱：λ ${approx(g.lam, 3)}，闭链和 ${approx(g.loop, 3)}，接缝处的品红缺口跟着张开。`, `The bridge arc is weakening: λ ${approx(g.lam, 3)}, loop sum ${approx(g.loop, 3)}, and the magenta gap at the seam opens with it.`),
-        fig: two(`λ ${approx(g.lam, 3)}：Σ d₀f ${approx(g.loop, 3)}。`, `λ ${approx(g.lam, 3)}: Σ d₀f ${approx(g.loop, 3)}.`)
+        long: two(`桥弧正在变弱：λ ${approx(g.lam, 3)}，闭链和 Σ e_λ ${approx(g.loop, 3)}，接缝处的品红缺口跟着张开。`, `The bridge arc is weakening: λ ${approx(g.lam, 3)}, loop sum Σ e_λ ${approx(g.loop, 3)}, and the magenta gap at the seam opens with it.`),
+        fig: two(`λ ${approx(g.lam, 3)}：Σ e_λ ${approx(g.loop, 3)}。`, `λ ${approx(g.lam, 3)}: Σ e_λ ${approx(g.loop, 3)}.`)
       };
     if (st.locked === 6)
       return {
-        long: two('桥弧 v₃ → v₄ 完整（λ = 1）：沿环一圈的边差之和 Σ d₀f = 0，紫色伞面在 v₁ 处闭合；六个节点经环重建的值与墨色辐条读数一致，全部青色锁住。桥弧走去再走回，回到原射线：[y, x, x] = ‖x‖² y。', 'The bridge arc v₃ → v₄ is whole (λ = 1): the edge differences round the ring add up to Σ d₀f = 0 and the violet umbrella closes at v₁; the six nodes rebuilt along the ring agree with the ink spoke readings and are all locked in cyan. Out along the bridge and back returns to the same ray: [y, x, x] = ‖x‖² y.'),
-        fig: two('λ = 1：Σ d₀f = 0，伞面闭合，六个节点锁住。', 'λ = 1: Σ d₀f = 0, the umbrella closes, six nodes locked.')
+        long: two('桥弧 v₃ → v₄ 完整（λ = 1）：沿环一圈的边差之和 Σ e_λ = Σ d₀f = 0，紫色伞面在 v₁ 处闭合；六个节点经环重建的值与墨色辐条读数一致，全部青色锁住。桥弧走去再走回，回到原射线：[y, x, x] = ‖x‖² y。', 'The bridge arc v₃ → v₄ is whole (λ = 1): the ring circulation is Σ e_λ = Σ d₀f = 0 and the violet umbrella closes at v₁; the six nodes rebuilt along the ring agree with the ink spoke readings and are all locked in cyan. Out along the bridge and back returns to the same ray: [y, x, x] = ‖x‖² y.'),
+        fig: two('λ = 1：Σ e_λ = 0，伞面闭合，六个节点锁住。', 'λ = 1: Σ e_λ = 0, the umbrella closes, six nodes locked.')
       };
     return {
-      long: two(`桥弧只剩 λ = ${fstr(st.lam)}：闭链和 Σ d₀f = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e = ${fstr(st.face)} ≠ 0（品红穿孔环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge arc keeps only λ = ${fstr(st.lam)}: the loop sum is Σ d₀f = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e = ${fstr(st.face)} ≠ 0 (the magenta puncture ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
-      fig: two(`λ = ${fstr(st.lam)}：Σ d₀f = ${fstr(st.loop)}，锁住 ${st.locked}/6。`, `λ = ${fstr(st.lam)}: Σ d₀f = ${fstr(st.loop)}, ${st.locked}/6 locked.`)
+      long: two(`桥弧只剩 λ = ${fstr(st.lam)}：闭链和 Σ e_λ = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e_λ = ${fstr(st.face)} ≠ 0（品红穿孔环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge arc keeps only λ = ${fstr(st.lam)}: the loop sum is Σ e_λ = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e_λ = ${fstr(st.face)} ≠ 0 (the magenta puncture ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
+      fig: two(`λ = ${fstr(st.lam)}：Σ e_λ = ${fstr(st.loop)}，锁住 ${st.locked}/6。`, `λ = ${fstr(st.lam)}: Σ e_λ = ${fstr(st.loop)}, ${st.locked}/6 locked.`)
     };
   }
 
@@ -1343,8 +1343,8 @@
       N('hub', off(HUB, 0, -16), 'H', 'c-vi');
       const mid = [RR * 1.02 * cs(betaAt(BRIDGE + 0.5)), RR * 1.02 * sn(betaAt(BRIDGE + 0.5)), ZB + HS * heightAt(hs, BRIDGE + 0.5)];
       N('bridge', offOut(mid, HUB, 26, [0, -10]), g.lam > 1 - TINY ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, g.lam > 1 - TINY ? 'c-cy' : 'c-mg');
-      if (abs(g.back - g.g[0]) > 0.002) N('seam', offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30), g.st ? `Σ = ${fstr(g.st.loop)}` : `Σ ${approx(g.loop, 2)}`, 'c-mg');
-      else if (!tiny) N('seam', offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]), 'Σ d₀f = 0', 'c-cy');
+      if (abs(g.back - g.g[0]) > 0.002) N('seam', offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30), g.st ? `Σ e_λ = ${fstr(g.st.loop)}` : `Σ e_λ ${approx(g.loop, 2)}`, 'c-mg');
+      else if (!tiny) N('seam', offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]), 'Σ e_λ = 0', 'c-cy');
     }
   }
   /** A relation and its digits stay on one line; ‖ in the data face. */
@@ -1685,9 +1685,9 @@
       }
     } else {
       const g0 = m.bridge;
-      $('plotTitle').innerHTML = kept(L('闭链和 Σ d₀f = 3(1 − λ)：只有桥弧完整（λ = 1）时为 0', 'The loop sum Σ d₀f = 3(1 − λ): zero only with the bridge arc whole (λ = 1)'));
-      $('plotMeta').innerHTML = kept(g0.st ? `Σ d₀f = ${fstr(g0.st.loop)}` : `Σ d₀f ${approx(g0.loop, 3)}`);
-      strip(cv, [[P.magenta, L('闭链和', 'loop sum')], [P.cyan, L('完整 λ = 1', 'whole λ = 1'), 'dot'], NOW], [-0.05, 1.05], 0, 3.2, { xTicks: LAM.map((l) => [fval(l), fstr(l)]), yTicks: [[0, '0'], [1.5, '3/2'], [3, '3']] }, (g) => {
+      $('plotTitle').innerHTML = kept(L('闭链和 Σ e_λ = 3(1 − λ)：只有桥弧完整（λ = 1）时为 0', 'The loop sum Σ e_λ = 3(1 − λ): zero only with the bridge arc whole (λ = 1)'));
+      $('plotMeta').innerHTML = kept(g0.st ? `Σ e_λ = ${fstr(g0.st.loop)}` : `Σ e_λ ${approx(g0.loop, 3)}`);
+      strip(cv, [[P.magenta, 'Σ e_λ'], [P.cyan, L('完整 λ = 1', 'whole λ = 1'), 'dot'], NOW], [-0.05, 1.05], 0, 3.2, { xTicks: LAM.map((l) => [fval(l), fstr(l)]), yTicks: [[0, '0'], [1.5, '3/2'], [3, '3']] }, (g) => {
         g.hline(0, P.ink, { width: 1.1, alpha: 0.7 });
         g.line(sample(40, (t) => [t, 3 * (1 - t)]), P.magenta, { width: 2 });
         BR.forEach((st) => g.dot(fval(st.lam), fval(st.loop), st.locked === 6 ? P.cyan : P.magenta, st.locked === 6 ? 4.4 : 3.4));
@@ -1710,7 +1710,7 @@
           ? L('同一根轴上的旋子彼此对易，它们的词只是绕 x 轴的转动 kα（cos α = −3/5）；所以节点留在 x = 0 上，三个节点的行列式为 0，detGram3 = 0。', 'Rotors about one axis commute, and their words are only the turns kα about x (cos α = −3/5); so the nodes stay on x = 0, any three have determinant 0 and detGram3 = 0.')
           : L('ν = p/q 时 R = 2pq/(p² + q²)，月牙 detGram3 = κ · spread = R²/4；ν = 1 时为 1/4，正是正交三元组的格拉姆超额。', 'For ν = p/q, R = 2pq/(p² + q²) and the lune has detGram3 = κ · spread = R²/4; at ν = 1 it is 1/4, the Gram excess of the orthogonal triad.');
       default:
-        return L('d₀f 沿任何闭链求和为 0；桥弧只剩 λ·d₀f 时，边函数 e 不再是任何势的 d₀，闭链和等于桥面上的 d₁e 之和 (λ − 1)·d。d₂(d₁e) 仍处处为 0，所以 e 能从中心 H 的锥重建出面值，却重建不出节点的势。', 'd₀f adds up to 0 along any closed chain; when the bridge keeps only λ·d₀f, the edge function e is no longer d₀ of any potential, and the loop sum equals the d₁e on the bridge face, (λ − 1)·d. d₂(d₁e) still vanishes everywhere, so the cone from the hub H rebuilds the face values but not the potential of the nodes.');
+        return L('未修改的梯度 d₀f 沿任何闭链求和为 0。e_λ 只把桥弧 v₃ → v₄ 上的边差 −3 乘以 λ，反向边取相反数。闭链和 Σ e_λ = 3(1 − λ)，等于桥面 (H, v₃, v₄) 上的 d₁e_λ。λ < 1 时，非零闭链和排除了任何生成 e_λ 的节点势。d₂(d₁e_λ) 仍处处为 0，从中心 H 取锥可重建面值。', 'The unmodified gradient d₀f sums to 0 around every closed chain. The cochain e_λ scales the edge difference −3 on the bridge v₃ → v₄ by λ, with the opposite sign on the reverse edge. The loop sum Σ e_λ = 3(1 − λ) equals d₁e_λ on the bridge face (H, v₃, v₄). For λ < 1, the nonzero loop sum rules out any vertex potential with gradient e_λ. The cone from H still recovers the face values because d₂(d₁e_λ) vanishes everywhere.');
     }
   }
   function readings(m) {
@@ -1726,7 +1726,7 @@
       fill: gf.st != null ? L(`${gf.rots} 个转动 · 余弦 ${fstr(gf.best.cos)}`, `${gf.rots} rotations · cosine ${fstr(gf.best.cos)}`) : `L ${approx(gf.v, 2)}`,
       cage: gc.st != null ? L(`${gc.rots} 个转动 ≤ 24`, `${gc.rots} rotations ≤ 24`) : `L ${approx(gc.v, 2)}`,
       collapse: go.mode === 'transverse' ? (go.st != null ? `detGram3 = 0 · ${nodeCount(go.ring.nodes)}` : `L ${approx(go.v, 2)}`) : go.spin.st ? `detGram3 = R²/4 = ${fstr(go.spin.st.gram)}` : `detGram3 ${approx(go.spin.gram, 4)}`,
-      bridge: gb.st ? `Σ d₀f = ${fstr(gb.st.loop)}` : `Σ d₀f ${approx(gb.loop, 3)}`
+      bridge: gb.st ? `Σ e_λ = ${fstr(gb.st.loop)}` : `Σ e_λ ${approx(gb.loop, 3)}`
     }[s];
     put('roKey', key);
     put('roKeySub', ` · ${L(...SCENE_NAME[s][state.lens])}`);
@@ -1739,7 +1739,7 @@
         ? `${L('缺横向', 'no transverse')} · ${go.st != null ? `L = ${go.k}` : `L ${approx(go.v, 2)}`} · ${nodeCount(go.ring.nodes)} · detGram3 = 0`
         : `${L('缺共轭', 'no conjugate')} · ${go.spin.st ? `ν = ${fstr(go.spin.st.nu)} · R = ${fstr(go.spin.st.R)} · ${fstr(go.spin.st.gram)}` : `ν ${approx(go.spin.nu, 3)} · R ${approx(go.spin.R, 4)} · ${fix(go.spin.gram, 4)}`}`
     );
-    put('roBridge', gb.st ? `λ = ${fstr(gb.st.lam)} · Σ = ${fstr(gb.st.loop)} · ${gb.st.locked}/6 · d₁e = ${fstr(gb.st.face)}` : `λ ${approx(gb.lam, 3)} · Σ ${approx(gb.loop, 3)} · ${gb.locked.filter(Boolean).length}/6 · d₁e ${approx(gb.face, 3)}`);
+    put('roBridge', gb.st ? `λ = ${fstr(gb.st.lam)} · Σ e_λ = ${fstr(gb.st.loop)} · ${gb.st.locked}/6 · d₁e_λ = ${fstr(gb.st.face)}` : `λ ${approx(gb.lam, 3)} · Σ e_λ ${approx(gb.loop, 3)} · ${gb.locked.filter(Boolean).length}/6 · d₁e_λ ${approx(gb.face, 3)}`);
     put('roNote', readNote());
     put('scenePill', `${L(...LENS_NAME[state.lens])} <strong>${L(...SCENE_NAME[s][state.lens])}</strong>`);
     const pillKey = {
@@ -1747,7 +1747,7 @@
       fill: ['cos', fstr(gf.best.cos)],
       cage: [L('转动', 'turns'), String(gc.rots)],
       collapse: go.mode === 'transverse' ? ['detGram3', '0'] : ['R', go.spin.st ? fstr(go.spin.st.R) : fix(go.spin.R, 3)],
-      bridge: ['Σ d₀f', gb.st ? fstr(gb.st.loop) : fix(gb.loop, 3)]
+      bridge: ['Σ e_λ', gb.st ? fstr(gb.st.loop) : fix(gb.loop, 3)]
     }[s];
     const exactPill = { gram: !!gg.st, fill: true, cage: true, collapse: go.mode === 'transverse' || !!go.spin.st, bridge: !!gb.st }[s];
     put('keyPill', `${pillKey[0]} <strong>${(exactPill ? '' : '≈ ') + pillKey[1]}</strong>`);
@@ -1757,7 +1757,7 @@
       fill: L('κ(g) = 1/5 · 约化词（≤ L）= (3·5^L − 1)/2 · e₁ 的球面点 = 5^L', 'κ(g) = 1/5 · reduced words (≤ L) = (3·5^L − 1)/2 · e₁ sphere points = 5^L'),
       cage: '24 = 1 + 3 + 6 + 6 + 8 · ‖u.doubled‖² = 4',
       collapse: state.mode === 'transverse' ? 'u × u = 0 ⇒ detGram3 = 0 · gap ≥ arcsin(3/13)' : 'R = 2ν/(1 + ν²) · detGram3 = κ · spread = R²/4',
-      bridge: 'Σ d₀f = 0 · [y, x, x] = ‖x‖² y · d₂F = 0 ⇔ F = d₁e'
+      bridge: 'Σ e_λ = 3(1 − λ) · [y, x, x] = ‖x‖² y · d₂F = 0 ⇔ ∃e (F = d₁e)'
     }[s]);
     for (const id of ['lens', 'lensMirror']) $(id).setAttribute('aria-pressed', String(state.lens === 1));
     sChips.set(gg.st ? String(gg.k) : null, true);
@@ -2236,8 +2236,8 @@
       c = B.classes,
       r = B.ring;
     return say(
-      `打开页面时由脚本用整数与分数现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：探针 s = 1、1/2、0、−1/2、−1 的 detGram3 依次为 ${list(B.probe)}，与 1/4 + s/2 − s²/2 相符 ${B.closed}/5，B² = κ₁₂κ₂₃κ₃₁ 成立 ${B.bLedger}/5；LDLᵀ 第三个主元等于 2·detGram3 ${B.pivotOk}/5，三个主元全非负 ${B.legal}/5；整四元数三元组 (1, pHalf, qHalf) 与 (1, pHalf, (0, 1, 1, 0)) 的 detGram3 依次为 ${B.triads.map((t) => t.gram).join(say('、', ' and '))}，κ 与 B 和探针在 s = 1、0 处相符 ${B.triads.filter((t) => t.ok).length}/2；在 ℚ(√2) 中 bell² = ${B.bellSq} ${yes(B.bellOk, say)}；十六个确定性 ±1 赋值的 CHSH 最大为 ${B.lhv}；Z ⊗ Z + X ⊗ X 的特征值为 ${list(B.zzxx.map((x) => fix(x, 0)))}，所以 CHSH 的最大期望是 2√2 ≈ ${fix(B.tsirelson, 6)}；4 × 4 表的翻转对角 (${B.diag.join(', ')}) 与每一行在对角处不同 ${B.mismatches}/4，${B.inRange ? '在' : '不在'}行集合中。卡 2：六个生成元范数 5、κ = 1/5 成立 ${B.norm5}/6；长度 ≤ 0、1、2、3 的词给出 ${list(B.words)} 个转动，与 (3·5^L − 1)/2 = ${list(B.free)} 相符，从 e₁ 出发的节点 ${list(B.nodes)} 个；最近节点 ${list(B.bestNodes)}，余弦 ${list(B.gaps)}；转动圆弧的终点与精确节点的最大偏差 ${B.pathDev.toExponential(1)}（浮点）；长度 1–3 的 ${u.words} 个词都恰有一个右门 conj(g) 使 q·conj(g) 的坐标全被 5 整除且就是末字母 ${u.one}/${u.words}，ψ<sub>XY</sub> = (${u.psiXY.join(', ')})、ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) 的分辨 ${yes(u.order, say)}；FRACTRAN [1/5] 从 125 走 ${fr.run.join(' → ')}，在 1 停机后不变 ${yes(fr.stable, say)}；迹代表 ${list(B.traces)} 与 κ = 1/5 的偶切比雪夫值相符 ${yes(B.traceOk, say)}，与 sin((2n + 1)θ)/sin θ 的最大偏差 ${B.traceDev.toExponential(1)}（浮点）；20 − (−2/5)² = ${B.margin}；${B.ledger.fives}/${B.ledger.total} 个节点的分母只含素数 5，等于目标的节点 ${B.ledger.hits} 个，目标分母的账本为 ${ledgerText(B.ledger.target)}，(2, 2, −1, 2) 把 e₁ 送到目标 ${yes(B.ledger.p13, say)}。卡 3：在 L = 0 至 5，p = 2 的词依次给出 ${list(B.cage)} 个转动；按转角 ${c.id} + ${c.face180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24；十二个赫维茨核代表模方为 4 ${B.coreUnit}/12、都在笼中 ${B.coreIn}/12，核与 (1 + i)·核合起来恰为笼 ${yes(B.cosetOk, say)}；从 e₁ 出发 ${list(B.orbits.e1)} 个节点，从 (2, 3, 6)/7 出发 ${list(B.orbits.g236)} 个；词长不限时，最近点的余弦分别为 ${B.cageGaps.e1}（e₁）和 ${B.cageGaps.g236}（(2, 3, 6)/7）。卡 4：同轴的词给出 ${list(r.nodes)} 个节点，在 x = 0 上 ${r.onCircle}/${r.nodes[4]}，三点行列式为 0 ${r.flat}/${r.triples}，对应四元数的 detGram3 = 0 ${r.quatFlat}/${r.triples}，两轴叉积的长度 ${fix(r.axisCross, 0)}；余弦 ${list(r.gaps)}，余弦平方都不超过 160/169 ${r.under}/${r.nodes[4]}；大圆倍增 detGram3(a, b, triad(b, a, b)) = 0 ${B.doubling.zero}/${B.doubling.pairs}；纺锤五站的 detGram3 = κ · spread = R²/4 依次为 ${list(B.spindle.map((s) => s.gram))}，相符 ${B.spindle.filter((s) => s.ok).length}/5。卡 5：五站的闭链和 ${list(B.loop)}，锁住的节点 ${list(B.locked.map((n) => n + '/6'))}；在中心与六个节点的全单纯形上，d₁e 非零的三元组 ${list(B.faces)} 个（共 ${B.triples}），d₂(d₁e) 非零的四元组 ${list(B.d2bad)} 个（共 ${B.quads}），从中心的锥重建面值不符 ${list(B.coneBad)} 处；六条环弧上 [y, x, x] = [x, x, y] = 5y ${B.absorb}/6。数值演示，不是证明。`,
-      `Computed in integers and fractions by the script when the page opens, single instances of the theorems and literature results above; it does not check their hypotheses. Card 1: detGram3 at the probe stations s = 1, 1/2, 0, −1/2 and −1 is ${list(B.probe)}, agreeing with 1/4 + s/2 − s²/2 at ${B.closed}/5, with B² = κ₁₂κ₂₃κ₃₁ at ${B.bLedger}/5; the third LDLᵀ pivot equals 2·detGram3 at ${B.pivotOk}/5 and all three pivots are nonnegative at ${B.legal}/5; the integer-quaternion triads (1, pHalf, qHalf) and (1, pHalf, (0, 1, 1, 0)) have detGram3 ${B.triads.map((t) => t.gram).join(' and ')}, with κ and B matching the probe at s = 1 and 0 for ${B.triads.filter((t) => t.ok).length}/2; in ℚ(√2), bell² = ${B.bellSq} ${yes(B.bellOk, say)}; the largest CHSH value of the sixteen deterministic ±1 assignments is ${B.lhv}; Z ⊗ Z + X ⊗ X has eigenvalues ${list(B.zzxx.map((x) => fix(x, 0)))}, so the largest CHSH expectation is 2√2 ≈ ${fix(B.tsirelson, 6)}; the flipped diagonal (${B.diag.join(', ')}) of the 4 × 4 table differs from each row on the diagonal at ${B.mismatches}/4 and is ${B.inRange ? '' : 'not '}a row. Card 2: the six generators have norm 5 and κ = 1/5 at ${B.norm5}/6; the words of length ≤ 0, 1, 2, 3 give ${list(B.words)} rotations, agreeing with (3·5^L − 1)/2 = ${list(B.free)}, and ${list(B.nodes)} nodes from e₁; the nearest nodes are ${list(B.bestNodes)} with cosines ${list(B.gaps)}; the turning arcs end on the exact nodes within ${B.pathDev.toExponential(1)} (floating point); each of the ${u.words} words of length 1 to 3 has exactly one right gate conj(g) for which every coordinate of q·conj(g) is divisible by 5, its last letter, at ${u.one}/${u.words}, and the separation of ψ<sub>XY</sub> = (${u.psiXY.join(', ')}) from ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) ${yes(u.order, say)}; FRACTRAN [1/5] runs ${fr.run.join(' → ')} from 125 and stays at 1 after halting: ${yes(fr.stable, say)}; the trace representatives ${list(B.traces)} agree with the even Chebyshev values at κ = 1/5: ${yes(B.traceOk, say)}, and differ from sin((2n + 1)θ)/sin θ by at most ${B.traceDev.toExponential(1)} (floating point); 20 − (−2/5)² = ${B.margin}; ${B.ledger.fives}/${B.ledger.total} nodes have only the prime 5 in their denominators, ${B.ledger.hits} node equals the target, the target's denominator has the ledger ${ledgerText(B.ledger.target)}, and (2, 2, −1, 2) takes e₁ to the target: ${yes(B.ledger.p13, say)}. Card 3: across L = 0 to 5 the p = 2 words give ${list(B.cage)} rotations; by angle ${c.id} + ${c.face180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24; the twelve Hurwitz core representatives have squared norm 4 at ${B.coreUnit}/12 and lie in the cage at ${B.coreIn}/12, and the core with (1 + i)·core is exactly the cage: ${yes(B.cosetOk, say)}; ${list(B.orbits.e1)} nodes from e₁ and ${list(B.orbits.g236)} from (2, 3, 6)/7; at unrestricted word length the nearest points have cosines ${B.cageGaps.e1} (e₁) and ${B.cageGaps.g236} ((2, 3, 6)/7). Card 4: the co-axial words give ${list(r.nodes)} nodes, on x = 0 at ${r.onCircle}/${r.nodes[4]}, with a zero three-point determinant at ${r.flat}/${r.triples} triples and detGram3 = 0 of their quaternions at ${r.quatFlat}/${r.triples}; the cross product of the two axes has length ${fix(r.axisCross, 0)}; cosines ${list(r.gaps)}, every squared cosine at most 160/169 at ${r.under}/${r.nodes[4]}; great-circle doubling detGram3(a, b, triad(b, a, b)) = 0 at ${B.doubling.zero}/${B.doubling.pairs}; the spindle's detGram3 = κ · spread = R²/4 at the five stations is ${list(B.spindle.map((s) => s.gram))}, agreeing at ${B.spindle.filter((s) => s.ok).length}/5. Card 5: the loop sums at the five stations are ${list(B.loop)}, the locked nodes ${list(B.locked.map((n) => n + '/6'))}; on the full simplex of the hub and the six nodes, d₁e is nonzero on ${list(B.faces)} triples (of ${B.triples}), d₂(d₁e) on ${list(B.d2bad)} quadruples (of ${B.quads}), and the cone from the hub rebuilds the face values with ${list(B.coneBad)} failures; [y, x, x] = [x, x, y] = 5y on the six ring arcs at ${B.absorb}/6. A numerical illustration, not a proof.`
+      `打开页面时由脚本用整数与分数现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：探针 s = 1、1/2、0、−1/2、−1 的 detGram3 依次为 ${list(B.probe)}，与 1/4 + s/2 − s²/2 相符 ${B.closed}/5，B² = κ₁₂κ₂₃κ₃₁ 成立 ${B.bLedger}/5；LDLᵀ 第三个主元等于 2·detGram3 ${B.pivotOk}/5，三个主元全非负 ${B.legal}/5；整四元数三元组 (1, pHalf, qHalf) 与 (1, pHalf, (0, 1, 1, 0)) 的 detGram3 依次为 ${B.triads.map((t) => t.gram).join(say('、', ' and '))}，κ 与 B 和探针在 s = 1、0 处相符 ${B.triads.filter((t) => t.ok).length}/2；在 ℚ(√2) 中 bell² = ${B.bellSq} ${yes(B.bellOk, say)}；十六个确定性 ±1 赋值的 CHSH 最大为 ${B.lhv}；Z ⊗ Z + X ⊗ X 的特征值为 ${list(B.zzxx.map((x) => fix(x, 0)))}，所以 CHSH 的最大期望是 2√2 ≈ ${fix(B.tsirelson, 6)}；4 × 4 表的翻转对角 (${B.diag.join(', ')}) 与每一行在对角处不同 ${B.mismatches}/4，${B.inRange ? '在' : '不在'}行集合中。卡 2：六个生成元范数 5、κ = 1/5 成立 ${B.norm5}/6；长度 ≤ 0、1、2、3 的词给出 ${list(B.words)} 个转动，与 (3·5^L − 1)/2 = ${list(B.free)} 相符，从 e₁ 出发的节点 ${list(B.nodes)} 个；最近节点 ${list(B.bestNodes)}，余弦 ${list(B.gaps)}；转动圆弧的终点与精确节点的最大偏差 ${B.pathDev.toExponential(1)}（浮点）；长度 1–3 的 ${u.words} 个词都恰有一个右门 conj(g) 使 q·conj(g) 的坐标全被 5 整除且就是末字母 ${u.one}/${u.words}，ψ<sub>XY</sub> = (${u.psiXY.join(', ')})、ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) 的分辨 ${yes(u.order, say)}；FRACTRAN [1/5] 从 125 走 ${fr.run.join(' → ')}，在 1 停机后不变 ${yes(fr.stable, say)}；迹代表 ${list(B.traces)} 与 κ = 1/5 的偶切比雪夫值相符 ${yes(B.traceOk, say)}，与 sin((2n + 1)θ)/sin θ 的最大偏差 ${B.traceDev.toExponential(1)}（浮点）；20 − (−2/5)² = ${B.margin}；${B.ledger.fives}/${B.ledger.total} 个节点的分母只含素数 5，等于目标的节点 ${B.ledger.hits} 个，目标分母的账本为 ${ledgerText(B.ledger.target)}，(2, 2, −1, 2) 把 e₁ 送到目标 ${yes(B.ledger.p13, say)}。卡 3：在 L = 0 至 5，p = 2 的词依次给出 ${list(B.cage)} 个转动；按转角 ${c.id} + ${c.face180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24；十二个赫维茨核代表模方为 4 ${B.coreUnit}/12、都在笼中 ${B.coreIn}/12，核与 (1 + i)·核合起来恰为笼 ${yes(B.cosetOk, say)}；从 e₁ 出发 ${list(B.orbits.e1)} 个节点，从 (2, 3, 6)/7 出发 ${list(B.orbits.g236)} 个；词长不限时，最近点的余弦分别为 ${B.cageGaps.e1}（e₁）和 ${B.cageGaps.g236}（(2, 3, 6)/7）。卡 4：同轴的词给出 ${list(r.nodes)} 个节点，在 x = 0 上 ${r.onCircle}/${r.nodes[4]}，三点行列式为 0 ${r.flat}/${r.triples}，对应四元数的 detGram3 = 0 ${r.quatFlat}/${r.triples}，两轴叉积的长度 ${fix(r.axisCross, 0)}；余弦 ${list(r.gaps)}，余弦平方都不超过 160/169 ${r.under}/${r.nodes[4]}；大圆倍增 detGram3(a, b, triad(b, a, b)) = 0 ${B.doubling.zero}/${B.doubling.pairs}；纺锤五站的 detGram3 = κ · spread = R²/4 依次为 ${list(B.spindle.map((s) => s.gram))}，相符 ${B.spindle.filter((s) => s.ok).length}/5。卡 5：五站的闭链和 Σ e_λ 为 ${list(B.loop)}，锁住的节点 ${list(B.locked.map((n) => n + '/6'))}；在中心与六个节点的全单纯形上，d₁e_λ 非零的三元组 ${list(B.faces)} 个（共 ${B.triples}），d₂(d₁e_λ) 非零的四元组 ${list(B.d2bad)} 个（共 ${B.quads}），从中心的锥重建面值不符 ${list(B.coneBad)} 处；六条环弧上 [y, x, x] = [x, x, y] = 5y ${B.absorb}/6。数值演示，不是证明。`,
+      `Computed in integers and fractions by the script when the page opens, single instances of the theorems and literature results above; it does not check their hypotheses. Card 1: detGram3 at the probe stations s = 1, 1/2, 0, −1/2 and −1 is ${list(B.probe)}, agreeing with 1/4 + s/2 − s²/2 at ${B.closed}/5, with B² = κ₁₂κ₂₃κ₃₁ at ${B.bLedger}/5; the third LDLᵀ pivot equals 2·detGram3 at ${B.pivotOk}/5 and all three pivots are nonnegative at ${B.legal}/5; the integer-quaternion triads (1, pHalf, qHalf) and (1, pHalf, (0, 1, 1, 0)) have detGram3 ${B.triads.map((t) => t.gram).join(' and ')}, with κ and B matching the probe at s = 1 and 0 for ${B.triads.filter((t) => t.ok).length}/2; in ℚ(√2), bell² = ${B.bellSq} ${yes(B.bellOk, say)}; the largest CHSH value of the sixteen deterministic ±1 assignments is ${B.lhv}; Z ⊗ Z + X ⊗ X has eigenvalues ${list(B.zzxx.map((x) => fix(x, 0)))}, so the largest CHSH expectation is 2√2 ≈ ${fix(B.tsirelson, 6)}; the flipped diagonal (${B.diag.join(', ')}) of the 4 × 4 table differs from each row on the diagonal at ${B.mismatches}/4 and is ${B.inRange ? '' : 'not '}a row. Card 2: the six generators have norm 5 and κ = 1/5 at ${B.norm5}/6; the words of length ≤ 0, 1, 2, 3 give ${list(B.words)} rotations, agreeing with (3·5^L − 1)/2 = ${list(B.free)}, and ${list(B.nodes)} nodes from e₁; the nearest nodes are ${list(B.bestNodes)} with cosines ${list(B.gaps)}; the turning arcs end on the exact nodes within ${B.pathDev.toExponential(1)} (floating point); each of the ${u.words} words of length 1 to 3 has exactly one right gate conj(g) for which every coordinate of q·conj(g) is divisible by 5, its last letter, at ${u.one}/${u.words}, and the separation of ψ<sub>XY</sub> = (${u.psiXY.join(', ')}) from ψ<sub>YX</sub> = (${u.psiYX.join(', ')}) ${yes(u.order, say)}; FRACTRAN [1/5] runs ${fr.run.join(' → ')} from 125 and stays at 1 after halting: ${yes(fr.stable, say)}; the trace representatives ${list(B.traces)} agree with the even Chebyshev values at κ = 1/5: ${yes(B.traceOk, say)}, and differ from sin((2n + 1)θ)/sin θ by at most ${B.traceDev.toExponential(1)} (floating point); 20 − (−2/5)² = ${B.margin}; ${B.ledger.fives}/${B.ledger.total} nodes have only the prime 5 in their denominators, ${B.ledger.hits} node equals the target, the target's denominator has the ledger ${ledgerText(B.ledger.target)}, and (2, 2, −1, 2) takes e₁ to the target: ${yes(B.ledger.p13, say)}. Card 3: across L = 0 to 5 the p = 2 words give ${list(B.cage)} rotations; by angle ${c.id} + ${c.face180} + ${c.quarter} + ${c.edge180} + ${c.third} = 24; the twelve Hurwitz core representatives have squared norm 4 at ${B.coreUnit}/12 and lie in the cage at ${B.coreIn}/12, and the core with (1 + i)·core is exactly the cage: ${yes(B.cosetOk, say)}; ${list(B.orbits.e1)} nodes from e₁ and ${list(B.orbits.g236)} from (2, 3, 6)/7; at unrestricted word length the nearest points have cosines ${B.cageGaps.e1} (e₁) and ${B.cageGaps.g236} ((2, 3, 6)/7). Card 4: the co-axial words give ${list(r.nodes)} nodes, on x = 0 at ${r.onCircle}/${r.nodes[4]}, with a zero three-point determinant at ${r.flat}/${r.triples} triples and detGram3 = 0 of their quaternions at ${r.quatFlat}/${r.triples}; the cross product of the two axes has length ${fix(r.axisCross, 0)}; cosines ${list(r.gaps)}, every squared cosine at most 160/169 at ${r.under}/${r.nodes[4]}; great-circle doubling detGram3(a, b, triad(b, a, b)) = 0 at ${B.doubling.zero}/${B.doubling.pairs}; the spindle's detGram3 = κ · spread = R²/4 at the five stations is ${list(B.spindle.map((s) => s.gram))}, agreeing at ${B.spindle.filter((s) => s.ok).length}/5. Card 5: the loop sums Σ e_λ at the five stations are ${list(B.loop)}, the locked nodes ${list(B.locked.map((n) => n + '/6'))}; on the full simplex of the hub and the six nodes, d₁e_λ is nonzero on ${list(B.faces)} triples (of ${B.triples}), d₂(d₁e_λ) on ${list(B.d2bad)} quadruples (of ${B.quads}), and the cone from the hub rebuilds the face values with ${list(B.coneBad)} failures; [y, x, x] = [x, x, y] = 5y on the six ring arcs at ${B.absorb}/6. A numerical illustration, not a proof.`
     );
   }
   for (const [lang, say] of [
