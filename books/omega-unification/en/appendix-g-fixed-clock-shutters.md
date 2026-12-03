@@ -250,6 +250,64 @@ A half-period aperture cancels the nonzero even harmonics exactly at finite heig
 
 Use $r=1,-1$ for the one- and two-turn routes. On a registered analyzer axis the unit phase is $e^{i(v+r\alpha)}U$, where the independent factor $U$ is $1$ with probability $19/20$ and uniform on the circle otherwise. The grid spacing in height is $\pi/\lambda$. An independent uniform grid origin gives uniform midpoint phase error $J$ on $[-\pi/2,\pi/2]$. The tag editor receives $B$ and $v+r\alpha+\delta_r+J+G$ modulo $2\pi$, with independent centered Gaussian noise $G$ of standard deviation $\sigma\ge0.04$ radians and $|\delta_+-\delta_-|\le0.02$ radians. The grid and Gaussian errors enter only the editor input used to choose a tag flip. The real part weighted by the tag comes from the analyzer phase $e^{i(v+r\alpha)}U$. Both routes use the same measurable flip rule, with its randomization independent of $U$ given the editor inputs. The per-route budgets are $2\times10^{-6}$ for tag-flip probability, $10^{-8}$ for subsequent phase-negation probability and $5\times10^{-7}$ for absolute scalar reporting error. Within each tag, only odd spectral moments enter the deviation of the editor input density from uniform. In the cosine-marked kernel difference, the nonconstant modes use even moments, and the constant mode uses the first moment. The written Landau estimate with constant $400$ bounds the first $78$ moments. The Gram matrix for $40$ frequencies spaced two apart uses only the even moments from these bounds. The one-turn population mean of edited tag times the real part of the edited phase exceeds the two-turn mean by at least $2.33\times10^{-10}$ after allowing for the report errors. Sampling adds a separate estimation error. [Kernel difference, tail bound, and rational computation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7377407282)
 
+<a id="ou-shared-detuning-box-tent-moments"></a>
+
+**Odd moments of box and tent windows at a shared detuning (`MODEL / ARGUED`, rational bounds `CERT`).** Keep the equal-time routes and frame above. Recover the quadrupled endpoint phases with labeled analyzer readings at $0$ and $\pi/8$. Reference the midpoint of the two transport phases. Stipulate gain three and opposite route biases of magnitude $0.652787$ in the calibration of the coherent endpoint phase ratio $Q$. Combining its square $Q^2$ with the common clock phase gives the clean reading with route phase offset of magnitude $\alpha=12(E_1-E_2)-1.305574$, with $0.000473<\alpha<0.000474$. Again use $(H,2H]$, $H=2^{64}$ and $c=3H/2$. Sample positive zero ordinates with weights equal to analytic multiplicity times the box weight $w_B=1$ or tent weight $w_T=2-4|\gamma-c|/H$. Both routes share $z=4\pi+\delta$. Put $x=2e^{z/H}$ and $W=e^{i\gamma\log x-izc/H}$. The clean registered phase is $Y_r=e^{ir\alpha}WU$, $r=1,-1$, where $U$, independent of the ordinate, equals $1$ with probability $A=19/20$ and is uniform on the unit circle with probability $1/20$. This full noise law is common to both routes and window shapes.
+
+Each record also carries an independent fair pilot sign $G$, initially copied into both pilots. At the population level, each route may select exactly a fraction $q=10^{-8}$ of records, pair records with the same clean state and opposite pilot signs, and swap the second pilot within each pair. The registered phase $V=Y_r\overline{A_1}A_0$ changes from $Y_r$ to $-Y_r$ on selected records, while each pilot marginal is preserved. The report retains complex population moments and omits the height, pilot, swap and uniform-component labels. Each reported moment on each route has additive complex error of modulus at most $5\times10^{-8}$.
+
+Write $Z=\sum_{\gamma}m_\gamma w(\gamma)$ and $M_j=\mathbb E[W^j]$. By [@thm-ou-ch03-imported-rh] and the [signed Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), the nearest prime power for $x^j$ is $2^j$, $j=1,2,3$. Partial summation of the right-continuous prefix discrepancy $R(t)$ gives the window error $w(2H)R(2H)-w(H)R(H)-\int_H^{2H}w'(t)R(t)\,dt$. The box includes the upper edge and excludes the lower edge, while both edges of the tent have zero weight. Both height integrals equal $H$, and the [explicit unfiltered positive-zero count](https://doi.org/10.1016/j.jnt.2021.06.032) gives $6.76H-64<Z<6.89H+64$. The uniform Landau prefix error after division by $\sqrt{x^j}$ is below $E=2.3\times10^{10}$, so
+
+$$
+\left|M_j+\frac{H\log2}{2\pi x^{j/2}Z}P_w(jz)\right|
+\le\frac{k_w E}{Z},
+$$
+
+where $k_B=2,\ k_T=4$, $P_B(t)=\operatorname{sinc}(t/2)$, $P_T(t)=\operatorname{sinc}^2(t/4)$ and $\operatorname{sinc}(0)=1$. The two profiles have simple and double zeros, respectively, at $4\pi$.
+
+The clean $j$th moment is $Ae^{ijr\alpha}M_j$. Swapping changes each odd moment by at most $2q$ and preserves every even moment. For $1/5\le\delta\le3/10$, the box satisfies $P_B(z)\ge\sin(1/10)/(z/2)$, so the first-moment report gap has lower bound $2A\sin\alpha\,|M_1|-4q-10^{-7}>1.49\times10^{-8}$. For the tent, $P_T(jz)\le(\delta/z)^2$, making the odd moments easier to cancel by paired swaps.
+
+An exact collision requires one selection to correct both moments. In the uniform noise component, $Y_r$ remains uniform conditional on height. Let $S=A\sum_{j=1,3}|\sin(j\alpha)M_j|$. Relative to normalized Haar measure on the circle, select records using the subdensity of total mass $q$
+
+$$
+f_r(v)=q+2\Re\sum_{j=1,3}c_{r,j}\bar v^j,
+\qquad c_{r,j}=\frac{irA\sin(j\alpha)M_j}{2}
+$$
+
+(with conditional probability $f_r(v)/(1-A)$, independent of the pilot sign). If $S\le q$ and $2q\le1-A$, then $0\le q-S\le f_r\le q+S\le1-A$. By Haar orthogonality the selected subdensity has $j$th moment $c_{r,j}$, and the swaps change the population moment by $-2c_{r,j}$. The same exact odd moments $A\cos(j\alpha)M_j$ result for both routes after the swaps. Throughout the outer detuning band above, the tent satisfies $S<7.47\times10^{-9}$. Near the node, $0\le\delta\le1/125$, both windows satisfy $S<8.35\times10^{-9}$ and both admit a collision.
+
+The tent on the outer band still has a second-moment gap $2A\sin(2\alpha)|M_2|$ before reporting error, greater than $3.38\times10^{-9}$ and below $10^{-8}$. The reporting disks can intersect, so a common report remains possible even with all three moments. These are population moments at a fixed detuning. A sample estimator needs its own error guarantee, and equality of odd moments alone leaves the full phase distribution undetermined. [Box and tent bounds and paired selection](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370742225)
+
+<a id="ou-folded-waist-phase-jitter"></a>
+
+**One unlabelled folded projection (`MODEL / ARGUED`, rational bounds `CERT`).** When the detector retains only the smaller squared projection onto two orthogonal lines and noise acts directly on phase, the full probability laws matter. Take the two routes of the [rational equal-time waist calibration](appendix-g-waist-spin-calibration.md#can-random-inputs-recover-the-same-terminal-angle). From their relative spin $(180+19i)/181$, orient the tangent plane so the extra transport rotation of the two-turn route is $J=2\arcsin(19/181)$. Use the same constant subluminal speed in a static product spacetime, with ideal joins. A preparation lap follows the two-turn route out and the one-turn route back, giving net rotation $J$. Reset the pointer for each record and provide two equal-time preparation slots. Fill unused slots by retracing the one-turn route, with zero net rotation.
+
+Use [@thm-ou-ch03-imported-rh] and sample a positive ordinate $\gamma$ with weight equal to analytic multiplicity times $K(v)=(1-|v|)_+$, where $v=(\gamma-H)/L$, $H=2^{96}$ and $L=2^{84}$. Take $n=0$ laps for $v\le0$ and $n=2$ for $v>0$. Both routes share a fixed detector, fixed detuning $|u|\le2\pi$ and common phase origin. Program the input phase according to the ordinate. In quadrupled-angle units the arrival phase is
+
+$$
+\Phi_\pm=\gamma\log2+uv+(4n-4)J\pm2J+\varepsilon.
+$$
+
+The minus sign denotes one turn and the plus sign two turns. The folded angle $t=\arccos(\cos\Phi_\pm)\in[0,\pi]$ gives the smaller squared projection $Q=(1-\cos(t/2))/2$ bijectively. Only $Q$ is reported. Ordinate, lap count, jitter and projection labels are erased. With exact phase control $\varepsilon=0$, a collision requires $\Phi_-(\gamma)\equiv\pm\Phi_+(\gamma')\bmod 2\pi$. With the same sign, a zero slope in detuning requires $\gamma=\gamma'$, giving the nonzero difference $-4J$. With the opposite sign, a zero slope requires $\gamma+\gamma'=2H$. The phase sum is $2H\log2$, or $2H\log2-8J$ if both ordinates are at the center and use zero laps. The first phase has residue modulo $2\pi$ in $(1.0553,1.0554)$, with $1.0554<8J<2\pi$, excluding both zero-slope collisions. The finite height band contains finitely many zeros and every other comparison has finitely many detuning solutions. Hence outside a finite set of detunings the ideal supports are disjoint and total variation is one.
+
+Now let $\varepsilon$ be the sum of eight independent uniform $[-1/8,1/8]$ offsets, with the same law on both routes and independent of the ordinate. Write $W_0=\sum m_\gamma K(v)$ and $C_m=\mathbb E[\exp(im(\gamma\log2+uv+(4n-4)J))]$. For $1\le m\le74$, put $x_m=2^m e^{mu/L}$, whose nearest prime power is $2^m$. Divide the [inclusive signed Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) by $\sqrt{x_m}$. The unit-phase prefix $F_m(T)$ has main term $-\frac{\log2}{2\pi\sqrt{x_m}}\int_0^T e^{imut/L}\,dt$ and error at most $E_m=10^6[\sqrt{x_m}\log^2(3x_m(H+L))+\log(2(H+L))/(\sqrt{x_m}\log x_m)]$. The [explicit zero-count error](https://doi.org/10.1016/j.jnt.2021.06.032) is below $18$ throughout the window, and partial summation gives $W_0/L\ge\log((H-L)/(2\pi))/(2\pi)-36/L>10.25$.
+
+Put $c_\pm=e^{\pm4imJ}$. The jump at the window center means that $W_0 C_m e^{imuH/L}$ equals
+
+$$
+\begin{aligned}
+&(c_--c_+)F_m(H)\\
+&-c_-\int_{-1}^{0}F_m(H+Lv)K'(v)\,dv\\
+&-c_+\int_0^1 F_m(H+Lv)K'(v)\,dv .
+\end{aligned}
+$$
+
+The inclusive $F_m(H)$ assigns any central zero to the zero-lap branch. Both outer endpoint weights vanish. Substituting the continuous main term leaves an integral whose factor $K(v)c(v)e^{imuv}$ is conjugated by reflection $v\mapsto-v$, with $c_-$ on the left and $c_+$ on the right. The signed main term is therefore real and the discrepancy gives $|\Im C_m|\le4E_m/W_0$.
+
+Folding is invariant under $\Phi\mapsto-\Phi$, so symmetrize the circle laws first. The jitter has Fourier coefficients $j_m=\operatorname{sinc}^8(m/8)$. The difference of real coefficients is $-2\sin(2mJ)j_m\Im C_m$. Denote it by $d_m$. Then $|d_m|\le8E_m|j_m|/W_0$ for $m\le74$ and $|d_m|\le2|j_m|$ thereafter. The symmetrized densities are square integrable, so Parseval and Cauchy–Schwarz bound the squared total variation of the folded laws by $\frac12\sum_{m\ge1}|d_m|^2$. Use $|j_m|\le\min(1,(8/m)^8)$ and the convex-function midpoint integral bound $\sum_{m>74}m^{-16}\le1/(15(74+1/2)^{15})$. With $s_m=2\pi m/L$, enclose $E_m$ using $\sqrt{x_m}\le2^{\lceil m/2\rceil}/(1-s_m/2)$, $\log x_m\ge m\log2-s_m$, $\log(3x_m(H+L))\le(m+99)\log2+s_m$ and $\log(2(H+L))<68$. Rational bounds for the first $74$ terms and the counting lower bound yield $\operatorname{TV}<7\times10^{-8}$ throughout the fixed-detuning band. With equal priors and known laws at that detuning, the best single-report success probability is below $0.500000035$.
+
+An exact analogue on a finite circle uses nine equally weighted phases $0,5,\ldots,40$ modulo $45$ and the same phases shifted by $2$. Folding to circular distance from zero gives disjoint supports. Add an independent discrete uniform offset from $\{-2,-1,0,1,2\}$ to each population, and both become uniform on the circle even before folding. For the actual zero window the result follows from the Landau remainder and jitter bounds above. [Folded-law derivation and rational certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342876938)
+
 ## Orientation on the periodic Klein strip
 
 <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a>
