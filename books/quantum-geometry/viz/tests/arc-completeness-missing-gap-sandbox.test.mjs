@@ -1,0 +1,279 @@
+import { isDeepStrictEqual as same } from 'node:util';
+import { openStill, session, settle, stageFirstChecks } from '../../../../tools/node/viz-testkit.mjs';
+
+const BOOK = 'quantum-geometry';
+const ID = 'arc-completeness-missing-gap-sandbox';
+const CARDS = [
+  ['non-generable-gram-and-blindspot-walls', 'gram', 4, 'roGram', 'detGram3 = −3/4'],
+  ['complete-prime-rotor-spherical-filling', 'fill', 3, 'roFill', '323/325'],
+  ['missing-odd-prime-clifford-24-cage', 'cage', 5, 'roCage', '· 24 · 6 · 12/13'],
+  ['missing-transverse-and-conjugate-collapse', 'collapse', 4, 'roCollapse', 'detGram3 = 0'],
+  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σe = 3']
+];
+const OMEGA = 'D5/S3/Quantum/AURICOmega/';
+const LEAN = [
+  OMEGA + 'OmegaQuadraticAndSchur.sqrt_two_bell',
+  OMEGA + 'OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter',
+  OMEGA + 'OmegaJetCalculus.var_cube',
+  OMEGA + 'OmegaMatrixAndFractran.hurwitz_core_unit',
+  OMEGA + 'OmegaChebyshevHecke.lps_norm_five',
+  OMEGA + 'OmegaChebyshevHecke.lps_hecke_traces',
+  OMEGA + 'OmegaSimplicialExactness.sum_d0_loop',
+  OMEGA + 'OmegaSimplicialExactness.d2_eq_zero_iff',
+  OMEGA + 'OmegaMatrixAndFractran.fractran_stable',
+  OMEGA + 'OmegaBargmannHaarHecke.detGram3_nonneg',
+  'D5/S3/QuantumBounds/GramRealizability.gram_realizability',
+  'D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest',
+  OMEGA + 'OmegaTernionHeap.triad_right_absorption',
+  OMEGA + 'OmegaTernionHeap.triad_left_absorption',
+  'D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package',
+  'D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty',
+  OMEGA + 'OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero',
+  OMEGA + 'OmegaBargmannHaarHecke.quaternion_fractran_order_separation',
+  OMEGA + 'OmegaBargmannHaarHecke.heckeT5_ramanujan_margin',
+  'D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals'
+];
+
+const close = (a, b) => Math.abs(a - b) < 1e-12;
+const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
+const scale = (v, n) => v.map((x) => x * n);
+const basis = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+const determinant = ([a, b, c]) => a[0] * (b[1] * c[2] - b[2] * c[1])
+  - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+const gramDet = (vectors) => determinant(vectors.map((a) => vectors.map((b) =>
+  dot(a, b) / (Math.hypot(...a) * Math.hypot(...b)))));
+
+function equalsFraction(value, numerator, denominator = 1) {
+  const [p, q = '1'] = value.replaceAll('−', '-').split('/');
+  return BigInt(p) * BigInt(denominator) === BigInt(q) * BigInt(numerator);
+}
+
+// The integer numerator of a turn through ±2 atan(tangent) about a coordinate axis.
+function turn(v, axis, tangent) {
+  const a = (axis + 1) % 3;
+  const b = (axis + 2) % 3;
+  const result = scale(v, 1 + tangent ** 2);
+  result[a] = (1 - tangent ** 2) * v[a] - 2 * tangent * v[b];
+  result[b] = 2 * tangent * v[a] + (1 - tangent ** 2) * v[b];
+  return result;
+}
+
+function primeLayers() {
+  const words = [{ columns: basis, depth: 0, axis: -1, tangent: 0 }];
+  const layers = [];
+  for (let depth = 0; depth <= 3; depth++) {
+    if (depth > 0) {
+      const frontier = words.filter((word) => word.depth === depth - 1);
+      for (const word of frontier) for (const axis of [0, 1, 2]) for (const tangent of [-2, 2]) {
+        if (axis === word.axis && tangent === -word.tangent) continue;
+        words.push({ columns: word.columns.map((v) => turn(v, axis, tangent)), depth, axis, tangent });
+      }
+    }
+    // Put every word of length at most L over the common denominator 5^L.
+    const matrices = words.map((word) => word.columns.map((v) => scale(v, 5 ** (depth - word.depth))));
+    layers.push({ rotations: new Set(matrices.map((m) => m.flat().join())).size,
+      nodes: matrices.map((m) => m[0]), denominator: 5 ** depth });
+  }
+  return layers;
+}
+
+function orbitMatches(reading, numerators, denominator, cosineText) {
+  const target = [3, 4, 12];
+  const keys = new Set(numerators.map((v) => v.join()));
+  const bestNumerator = Math.max(...numerators.map((v) => dot(v, target)));
+  const best = bestNumerator / (13 * denominator);
+  const readPoint = (label) => {
+    const [coordinates, suffix] = label.replaceAll('−', '-').slice(1).split(')');
+    const divisor = suffix ? Number(suffix.slice(1)) : 1;
+    return coordinates.split(',').map((x) => Number(x) * denominator / divisor);
+  };
+  const actual = new Set(reading.nodePoints.map((p) => readPoint(p).join()));
+  return reading.nodes === keys.size && reading.nodePoints.length === keys.size && same(actual, keys)
+    && equalsFraction(reading.best.cos, bestNumerator, 13 * denominator) && reading.best.cos === cosineText
+    && close(reading.best.gapDeg, Math.acos(best) * 180 / Math.PI)
+    && keys.has(readPoint(reading.best.node).join()) && dot(readPoint(reading.best.node), target) === bestNumerator;
+}
+
+const T = await session();
+const { check } = T;
+await stageFirstChecks(T, BOOK, ID, { solid: true });
+const lab = await T.open(BOOK, ID, '?lang=en', { reducedMotion: 'reduce' });
+const state = (page) => page.evaluate(() => window.ARC_GAP_DEBUG.state);
+const readout = (id) => lab.locator(`#${id}`).textContent();
+const click = async (selector) => {
+  await lab.locator(selector).click();
+  await settle(lab);
+  return state(lab);
+};
+
+const evidence = await lab.locator('#basis .lean:has([data-lean-gid])').evaluateAll((boxes) => boxes.map((box) => ({
+  gids: [...box.querySelectorAll('[data-lean-gid]')].map((link) => link.dataset.leanGid),
+  axiomFree: Boolean(box.querySelector('.af'))
+})));
+check('the evidence panel has exactly 20 ordered Lean boxes, with the first nine axiom-free',
+  same(evidence, LEAN.map((gid, i) => ({ gids: [gid], axiomFree: i < 9 }))), JSON.stringify(evidence));
+
+function gramProbe(s) {
+  const a = Math.SQRT1_2;
+  const b = 1 / 2;
+  const c = s * Math.SQRT1_2;
+  const overlaps = [a ** 2, b ** 2, c ** 2];
+  const product = a * b * c;
+  const gram = determinant([[1, a, c], [a, 1, b], [c, b, 1]]);
+  return { overlaps, product, gram, expansion: 1 + 2 * product - overlaps.reduce((sum, k) => sum + k, 0) };
+}
+
+for (const [station, s, numerator, legal] of [[0, 1, 1, true], [4, -1, -3, false]]) {
+  const { gram } = await click(`[data-s="${station}"]`);
+  const expected = gramProbe(s);
+  const { exact } = gram;
+  check(`Gram station s = ${s} gives detGram3 = ${numerator}/4 and legal = ${legal}`,
+    close(expected.gram, expected.expansion) && close(expected.gram, numerator / 4)
+    && gram.s === s && gram.legal === legal && close(gram.det, expected.gram) && close(gram.B, expected.product)
+    && exact && equalsFraction(exact.s, s) && equalsFraction(exact.det, numerator, 4)
+    && equalsFraction(exact.B, s, 4) && [exact.k12, exact.k23, exact.k31].every((value, i) =>
+      equalsFraction(value, Math.round(4 * expected.overlaps[i]), 4))
+    && (await readout('roGram')).includes(`detGram3 = ${exact.det}`), JSON.stringify(gram));
+}
+
+const wall = (1 - Math.sqrt(3)) / 2;
+// The rail moves from s = 0 to s = −1/2 on the interval [2, 3].
+const wallFrame = await lab.evaluate((t) => window.ARC_GAP_DEBUG.setState({ t }), 2 - 2 * wall);
+const wallGram = gramProbe(wall);
+check('the Gram wall s* = (1 − √3)/2 has determinant zero and separates valid and rejected states',
+  close(wallFrame.gram.wall, wall) && close(wallFrame.gram.s, wall) && close(wallFrame.gram.det, wallGram.gram)
+  && close(wallFrame.gram.B, wallGram.product) && close(wallGram.gram, 0) && close(wallGram.expansion, 0)
+  && wallFrame.gram.exact === null && wallFrame.gram.legal && gramProbe(wall - 0.001).gram < 0
+  && gramProbe(wall + 0.001).gram > 0, JSON.stringify(wallFrame.gram));
+
+for (const [depth, layer] of primeLayers().entries()) {
+  const { fill } = await click(`[data-fl="${depth}"]`);
+  const words = [1, 7, 37, 187][depth];
+  const nodes = [1, 5, 25, 125][depth];
+  const cosine = ['3/13', '3/5', '63/65', '323/325'][depth];
+  check(`p = 5 at L = ${depth} has ${words} rotations, ${nodes} nodes and best cosine ${cosine}`,
+    fill.L === depth && fill.rotations === words && layer.rotations === words && fill.nodes === nodes
+    && orbitMatches(fill, layer.nodes, layer.denominator, cosine)
+    && (await readout('roFill')).endsWith(cosine), JSON.stringify({ depth, best: fill.best, nodes: fill.nodes }));
+}
+
+// Proper signed permutation matrices are the rotations of a cube.
+const cube = [];
+for (const first of [0, 1, 2]) for (const second of [0, 1, 2]) {
+  if (first === second) continue;
+  const permutation = [first, second, 3 - first - second];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) {
+    const parity = determinant(permutation.map((axis) => basis[axis]));
+    cube.push({ permutation, signs: [a, b, parity * a * b] });
+  }
+}
+await click('[data-cl="5"]');
+for (const [seed, vector, divisor, nodes, cosine] of [
+  ['e1', basis[0], 1, 6, '12/13'], ['g236', [2, 3, 6], 7, 24, '90/91']
+]) {
+  const { cage } = await click(`[data-seed="${seed}"]`);
+  const orbit = cube.map(({ permutation, signs }) => permutation.map((axis, i) => signs[i] * vector[axis]));
+  check(`p = 2 cage from ${seed} has 24 rotations, ${nodes} nodes and best cosine ${cosine}`,
+    cage.seed === seed && cage.L === 5 && cage.rotations === cube.length && cage.rotations === 24
+    && cage.nodes === nodes && orbitMatches(cage, orbit, divisor, cosine)
+    && (await readout('roCage')).endsWith(cosine), JSON.stringify({ seed, best: cage.best, nodes: cage.nodes }));
+}
+
+await click('[data-mode="transverse"]');
+const { collapse: transverse } = await click('[data-tr="4"]');
+const angle = 2 * Math.atan(2);
+const ring = Array.from({ length: 9 }, (_, i) => [0, -Math.sin((i - 4) * angle), Math.cos((i - 4) * angle)]);
+const coaxial = Array.from({ length: 9 }, (_, i) => [Math.cos((i - 4) * angle / 2), Math.sin((i - 4) * angle / 2), 0, 0]);
+const { ring: ringBench } = await lab.evaluate(() => window.ARC_GAP_DEBUG.benchmarks());
+let triples = 0;
+for (let i = 0; i < ring.length; i++) for (let j = i + 1; j < ring.length; j++) for (let k = j + 1; k < ring.length; k++) {
+  if (close(gramDet([ring[i], ring[j], ring[k]]), 0)
+    && close(gramDet([coaxial[i], coaxial[j], coaxial[k]]), 0)) triples++;
+}
+check('coaxial turns stay on x = 0 and all 84 triples have detGram3 = 0',
+  transverse.mode === 'transverse' && transverse.transverse.nodes === ring.length && triples === 84
+  && transverse.transverse.nodePoints.every((p) => p.startsWith('(0,'))
+  && ringBench.onCircle === ring.length && ringBench.triples === triples && ringBench.flat === triples
+  && ringBench.quatFlat === triples && (await readout('roCollapse')).includes('detGram3 = 0'), JSON.stringify(ringBench));
+
+await click('[data-mode="conjugate"]');
+for (const [station, [p, q]] of [[1, 1], [3, 4], [1, 2], [1, 3], [0, 1]].entries()) {
+  const { collapse } = await click(`[data-cj="${station}"]`);
+  const { conjugate: spindle } = collapse;
+  const numerator = 2 * p * q;
+  const denominator = p ** 2 + q ** 2;
+  const radius = Math.sin(2 * Math.atan2(p, q));
+  const volume = radius ** 3;
+  const gram = gramDet([[1, 0, 0, 0], [1, 1, 0, 0], [denominator, q ** 2 - p ** 2, numerator, 0]]);
+  check(`conjugate aperture ${p}/${q} gives radius, cubed waist radius and detGram3 = R²/4`,
+    collapse.mode === 'conjugate' && collapse.k === station && close(spindle.R, radius)
+    && close(spindle.V, volume) && close(spindle.gram, gram) && close(gram, radius ** 2 / 4)
+    && equalsFraction(spindle.exact.nu, p, q) && equalsFraction(spindle.exact.R, numerator, denominator)
+    && equalsFraction(spindle.exact.V, numerator ** 3, denominator ** 3)
+    && equalsFraction(spindle.exact.gram, (p * q) ** 2, denominator ** 2)
+    && (p === 0 ? spindle.dphi === null : close(spindle.dphi, 2 * Math.atan2(p, q)))
+    && (await readout('roCollapse')).includes(`R = ${spindle.exact.R}`), JSON.stringify(spindle));
+}
+
+const potential = [1, 2, 2, -1, 0, 1];
+for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
+  const { bridge } = await click(`[data-br="${station}"]`);
+  const lambda = quarters / 4;
+  const differences = potential.map((value, i) => potential[(i + 1) % potential.length] - value);
+  const edges = differences.map((difference, i) => difference * (i === 2 ? lambda : 1));
+  const loop = edges.reduce((sum, edge) => sum + edge, 0);
+  const lifted = [potential[0]];
+  for (const edge of edges.slice(0, -1)) lifted.push(lifted.at(-1) + edge);
+  const locked = lifted.map((value, i) => value === potential[i]);
+  check(`bridge λ = ${lambda} gives loop sum ${loop} and the expected downstream unlocks`,
+    loop === [0, 3 / 4, 3 / 2, 9 / 4, 3][station] && bridge.lam === lambda
+    && bridge.loop === loop && bridge.face === edges[2] - differences[2]
+    && same(bridge.g, lifted) && same(bridge.locked, locked) && bridge.back === lifted[0] + loop
+    && equalsFraction(bridge.exact.lam, quarters, 4) && equalsFraction(bridge.exact.loop, loop * 4, 4)
+    && equalsFraction(bridge.exact.face, (edges[2] - differences[2]) * 4, 4)
+    && (await lab.locator('#plotMeta').textContent()).includes(`Σe = ${bridge.exact.loop}`)
+    && (await readout('roNote')).includes('λ = 1') && (await readout('roNote')).includes('0 ≤ λ < 1')
+    && (await readout('roBridge')).includes(`Σe = ${bridge.exact.loop}`), JSON.stringify(bridge));
+}
+const stageLabels = () => lab.locator('.stage .tags .tag:not([hidden])').evaluateAll((tags) =>
+  tags.map((tag) => ({ text: tag.textContent.trim(), color: tag.classList.contains('c-mg') ? 'magenta' : tag.classList.contains('c-cy') ? 'cyan' : '' })));
+for (const t of [0, 1.1e-9, 0.001, 0.003, 0.01]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t: value }), t);
+  await settle(lab);
+  const { bridge } = await state(lab);
+  const labels = await stageLabels();
+  const seam = labels.find((tag) => tag.text.startsWith('Σe'));
+  const whole = t === 0;
+  const textOK = whole ? seam?.text === 'Σe = 0' : bridge.loop < 0.005 ? seam?.text === 'Σe > 0' : seam?.text.startsWith('Σe ≈');
+  check(`bridge at t = ${t} labels the represented loss and vertex matches`,
+    (whole ? bridge.loop === 0 : bridge.loop > 0) && (t !== 1.1e-9 || bridge.loop < 1e-9)
+    && bridge.lockedCount === (whole ? 6 : 3) && textOK && seam?.color === (whole ? 'cyan' : 'magenta')
+    && labels.some((tag) => tag.text === '[y, x, x] = y') === whole
+    && (await readout('roBridge')).includes(whole ? '6/6' : '3/6'), JSON.stringify({ bridge, labels }));
+}
+for (const t of [3.999, 4]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'collapse', mode: 'conjugate', t: value }), t);
+  await settle(lab);
+  const { collapse } = await state(lab);
+  const labels = await stageLabels();
+  const positive = t < 4;
+  check(`spindle at t = ${t} distinguishes an open waist from exact collapse`,
+    (positive ? collapse.conjugate.R > 0 && collapse.conjugate.R < 0.001 : collapse.conjugate.R === 0)
+    && (collapse.conjugate.dphi !== null) === positive
+    && labels.some((tag) => tag.text.includes('one curve · volume 0')) === !positive
+    && labels.some((tag) => tag.text.includes('ΔΦ undefined')) === !positive, JSON.stringify({ collapse, labels }));
+}
+await lab.context().close();
+
+for (const [preset, scene, station, id, expected] of CARDS) for (const lang of ['zh', 'en']) {
+  const page = await openStill(T, BOOK, ID, preset, lang);
+  const shot = await state(page);
+  const reading = await page.locator(`#${id}`).textContent();
+  check(`still ${lang} / ${scene} shows the exact parked reading`, shot.lang === lang && shot.preset === preset
+    && shot.scene === scene && shot.t === station && !shot.playing && !shot[scene].moving
+    && reading.includes(expected), JSON.stringify({ t: shot.t, reading }));
+  await page.context().close();
+}
+
+check('zero console, page or request errors', T.errors.length === 0, T.errors.join(' | '));
+await T.finish();

@@ -208,85 +208,86 @@ Retain the full 64-address kernel $P$, group $G$, full-support height law $\mu$ 
 
 <a id="ou-boundary-native-endpoint-limit"></a>
 
-**Continuous limits of finite endpoint ranges.** `ARGUED` Fix a metric space $(E,d)$ and $I=[0,T]$, $T>0$.
-Let random paths $Y_n:I\to E$ satisfy $|Y_n(I)|\le M$ almost surely, for one positive integer $M$
-independent of $n$ and the sample; the finite ranges may vary between paths.
-If all joint finite-dimensional distributions converge weakly to a process $Y$ with almost surely continuous paths,
-then $Y(t)=C$ simultaneously for all $t\in I$, almost surely, for an $E$-valued random variable $C$.
-This conditional conclusion asserts neither convergence nor tightness, and needs no uniform separation of values.
+**Continuous limits of finite endpoint ranges.** `ARGUED` Fix a metric space $(E,d)$ and $I=[0,T]$, $T>0$. Suppose random paths $Y_n$ satisfy $|Y_n(I)|\le M$ almost surely for one positive integer $M$ independent of $n$ and the sample, and all joint finite-dimensional distributions converge weakly to an almost surely continuous process $Y$. Then $Y(t)=C$ simultaneously for all $t\in I$, almost surely, with $C$ possibly random. The ranges may vary between paths; the conclusion asserts neither convergence nor tightness and needs no uniform separation of values.
 
-For the proof, at any fixed $M+1$ times use the bounded continuous function
+At any fixed $M+1$ times use the bounded continuous function
 
 $$
 \Phi(x_0,\ldots,x_M)=\min\!\left(1,\min_{i<j}d(x_i,x_j)\right).
 $$
 
-The tuple from every $Y_n$ has a repeated value, so $\mathbb E\Phi=0$; joint weak convergence preserves this expectation.
-Since $\Phi\ge0$, the limiting tuple also has a repeated value almost surely. Take the countable dense set
-$D=(\mathbb Q\cap I)\cup\{0,T\}$ and discard the null exceptions for all its $M+1$ tuples at once.
-Then $|Y(D)|\le M$. On the same probability-one event, continuity gives
-$Y(I)\subseteq\overline{Y(D)}=Y(D)$, since a finite set is closed.
-If the path left $Y(0)$, the continuous function $t\mapsto d(Y(t),Y(0))$ would take every value
-in a nondegenerate interval, contradicting the finite range. Thus the path is constant, with a possibly random law.
+Every tuple from $Y_n$ has a repeated value, so $\mathbb E\Phi=0$. Weak convergence preserves this expectation, and nonnegativity gives a repeated value in the limiting tuple almost surely. On the countable dense set $D=(\mathbb Q\cap I)\cup\{0,T\}$ discard the null exceptions for all its $M+1$ tuples at once, giving $|Y(D)|\le M$. Continuity and closure of finite sets yield $Y(I)\subseteq\overline{Y(D)}=Y(D)$. A path leaving $Y(0)$ would make the continuous function $d(Y(t),Y(0))$ take a nondegenerate interval of values, a contradiction.
 
-In the native `MODEL` on the rational or real unit carrier, every signed path stays in $Gq_0$, with at most 288 states.
-Since $G$ contains $q\mapsto-q$ and no nonzero state is fixed by it, an antipodal static reading has at most 144 values.
-For each $n$, allow a random initial state and persistent mark $z_n$, with preparations varying with $n$,
-compose the [original conditional kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) instruction by instruction, and use an observation $f_n(q,z_n)\in E$
-fixed throughout that path to define
+In the native `MODEL` on the rational or real unit carrier, each signed path stays in $Gq_0$, with at most 288 states. The antipodal map belongs to $G$ and has no fixed unit state, so an antipodal static reading has at most 144 values. For each $n$, allow a different random initial state, persistent mark $z_n$ and reading $f_n(q,z_n)\in E$ fixed along that path. Compose the [original conditional kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) instruction by instruction and set
 
 $$
 Y_n(t)=f_n(q_{n,N_n(t)},z_n),\qquad N_n(t)\in\mathbb N_0.
 $$
 
-Each sampling index is finite and may depend on the path; endpoint time changes, blocking and stopping select endpoints.
-Keep the actual signed acute guard $0<q\cdot g_aq<1$, without admitting negative overlaps or resampling the persistent mark.
-Use $M=288$ for a general static reading, or $M=144$ if $f_n(-q,z)=f_n(q,z)$; further body collapse can only reduce the bound.
-Every continuous joint finite-dimensional limit of these readings is therefore a random constant, even after mixing
-preparations and marks. The proof needs no stationarity, Markov observation, irreducibility or spectral moment.
+Every index is finite and may depend on the path; endpoint time changes, blocking and stopping select original endpoints. Retain the signed guard $0<q\cdot g_aq<1$, admitting no negative overlaps and never redrawing the persistent mark. Use $M=288$ for general static readings and $M=144$ for antipodal readings; further registration collapse only reduces the range. Thus the random-constant conclusion covers preparation and mark mixtures without stationarity, Markov observations, irreducibility or spectral moments.
 
-**Endpoint observations and continuous body paths.** The preceding proof applies to the static endpoint reading $\rho$,
-with $M=144$ in the induced Euclidean metric of one fixed actual boundary.
-For the full native alphabet use the whole-imaginary-space boundary analogue. On the original spindle with
-$V=\operatorname{span}(i,j)$, every registered endpoint must lie in $\mathbb P(\mathbb R1\oplus V)$;
-the full alphabet cannot be assumed to preserve that domain. Further tip collapse cannot increase the path's range.
-Prescribed continuous arcs can visit infinitely many points between fixed endpoints. An added arc phase,
-an accumulated clock or a history reading falls outside this static endpoint observation.
-
-To transfer the conclusion to interpolants $\widetilde Y_n$ in the same metric target, a precise sufficient condition is,
-for every finite list of times,
+**Distinct contracts for endpoints and interpolants.** The static registration $\rho$ has $M=144$ in the induced Euclidean metric on one fixed actual boundary. The full alphabet uses the whole-imaginary-space boundary analogue. The original spindle with selected $V=\operatorname{span}(i,j)$ requires every registered endpoint to lie in $\mathbb P(\mathbb R1\oplus V)$, a domain the full alphabet does not preserve. Arcs can visit infinitely many points between fixed endpoints; arc phases, accumulated clocks and history readings exceed the static endpoint contract. A sufficient condition transferring the conclusion to interpolants $\widetilde Y_n$ in the same target is, for every finite list of times,
 
 $$
-\max_{0\le j\le k}d\bigl(\widetilde Y_n(t_j),Y_n(t_j)\bigr)
-\xrightarrow{\Pr}0.
+\max_{0\le j\le k}d(\widetilde Y_n(t_j),Y_n(t_j))\xrightarrow{\Pr}0.
 $$
 
-A discrepancy tending to zero uniformly in probability on bounded intervals is stronger than needed here.
-For $k=M$, the test function in that proof satisfies
-$|\Phi(\widetilde Y_n(t_0),\ldots)-\Phi(Y_n(t_0),\ldots)|\le\min(1,2\max_j d(\widetilde Y_n(t_j),Y_n(t_j)))$.
-Its expectation tends to zero: it is at most $2\delta$ when the maximum discrepancy is at most $\delta$,
-and at most one on the complementary event, whose probability tends to zero.
-Take the limit superior in $n$, then let $\delta\downarrow0$.
-If the interpolants' joint finite-dimensional distributions converge to a continuous process, the same dense-time
-proof makes that limit a random constant, without first assuming an endpoint limit. Prescribing arcs does not ensure this discrepancy vanishes.
+Uniform convergence of the discrepancy in probability is stronger. For $k=M$, the two values of $\Phi$ differ by at most $\min(1,2\max_jd(\widetilde Y_n(t_j),Y_n(t_j)))$. The limit superior of its expectation is at most any $2\delta>0$, since the probability of discrepancy exceeding $\delta$ tends to zero. If the interpolants themselves have a continuous joint finite-dimensional limit, the same dense-set proof therefore makes it a random constant, without first assuming endpoint convergence. Specifying arcs does not ensure this discrepancy condition.
 
-One-time marginals alone do not suffice. A fair bit $B$ held constant and a path jumping from $B$ to $1-B$ at $T/2$
-have the same fair-bit marginal at every time but different joint laws. The two-value jump path itself shows why
-continuity is needed; constant paths alternating between zero and one with $n$ show that finite range need not give convergence.
-A random constant law is permitted. This classifies limits conditional on continuity; it does not require continuous
-endpoint diffusion for physical unification.
+One-time marginals do not suffice: a constant fair bit $B$ and a path jumping from $B$ to $1-B$ at $T/2$ have identical marginals and different joint laws. That two-value jump path also shows why continuity is needed; constant paths alternating between zero and one with $n$ show that finite range need not give convergence. This classifies limits conditional on continuity, without making continuous endpoint diffusion a requirement for physical unification.
 
-The existing [tunable rational waist connectors](appendix-a-actual-normal-frame-dynamics.md#ou-waist-log-diffusion) and
-[normal-frame diffusion](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion) give separate positive constructions
-by changing connectors or meshes, without this uniform native-orbit bound.
-The [dense action with one extra gate](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate) supplies approximation
-in an extended alphabet; a prescribed finite word does not establish the actual program's rule selection.
-The [definition of the broader rational ISA](https://github.com/the-omega-institute/trureturing-books/blob/481e2ab7b24d43fee6d719fdbc2fc1406a67c0c5/books/quantum-geometry/en/ch38-s14-omega-fractran-observer-rational-isa.md?plain=1#L152)
-selects the first lattice-closing rule at each beat and halts when none closes; using it must preserve both rules.
-An enlarged process, encoded trace or added arc phase is not thereby identified with the original persistent law.
-Classical RH remains the proved input [@thm-ou-ch03-imported-rh]. This written deduction on the specified `MODEL`
-leaves the original-process/body intertwiner, physical weights and gain selection, and the
-[four zero-fit physical derivations](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines) unresolved.
+<a id="ou-boundary-native-literal-arc-pair"></a>
+
+**A common two-time support for literal shortest spinor arcs.** `ARGUED` On the whole-imaginary-space actual boundary $K=\rho(\mathbb{RP}^3)\subset\mathbb R^4$, of dimension three, prescribe each admitted addressed edge to follow the shortest great-circle arc between its signed unit endpoints, registered pointwise by $\rho$. Allow arbitrary traversal speeds, phases and endpoint holding. Every two-time law of this family and every weak limit is supported on one compact set $\mathcal C\subset K^2$. Its intersection with any product of two compact regular three-dimensional bands has six-dimensional volume zero. Consequently, at fixed $0<s<t$ these laws cannot approach the exact nondegenerate reflected normal-time diffusion specified below. No vanishing endpoint/interpolant discrepancy is used.
+
+First make registration regularity at both tips explicit. For a signed unit spinor $q=a+b$, $a\in\mathbb R$, $b\in\operatorname{Im}\mathbb H$, the global formula is
+
+$$
+\widehat\rho(q)=\left(\frac{1+\|b\|-|a|}{2},\frac{ab}{1+|a|+\|b\|}\right).
+$$
+
+On the ordinary domain, selecting the positive-scalar representative recovers the opening formulas for $U,W$, since $(|a|+\|b\|-1)(|a|+\|b\|+1)=2|a|\|b\|$. This formula is antipodal, gives the past tip at $b=0$ and the future tip at $a=0$. Norms and absolute values are Lipschitz; the denominator is at least one and the numerator is bounded and Lipschitz. Thus $\widehat\rho:S^3\to K$ is globally Lipschitz, with no division by $\|b\|$ or $a$ at a tip.
+
+Let $\mathcal A$ be the 64 literal operators $L(q)=Aq\bar B$, $A,B\in S$, adjoining $\mathrm{id}$ solely to describe endpoint holding. For $e=(g,L)\in G\times(\mathcal A\cup\{\mathrm{id}\})$, put $p=gq$ and $c_e(q)=\langle p,Lp\rangle$. On $c_e(q)\ge0$ use
+
+$$
+H_e(q,r)=\frac{(1-r)p+rLp}{\|(1-r)p+rLp\|},\qquad 0\le r\le1.
+$$
+
+For an actual edge $0<c_e<1$ this reparametrizes the same shortest signed great-circle arc, without taking absolute overlaps or selecting an antipodal endpoint. The squared denominator is $1-2r(1-r)(1-c_e)\ge1/2$, so $H_e$ is Lipschitz on this closed domain. The case $c_e=0$ gives the unique quarter-circle and $c_e=1$ a constant path; these cases close the support and do not become legal instructions. Coincident registered endpoints require no deletion: distinct pure-imaginary endpoints, for example, can both register as the future tip.
+
+For each pair $e,f$, take the compact parameter domain $D_{ef}=\{(q,r,v)\in S^3\times[0,1]^2:c_e(q),c_f(q)\ge0\}$ and define
+
+$$
+\mathcal C=\bigcup_{e,f}\{(\widehat\rho H_e(q,r),\widehat\rho H_f(q,v)):(q,r,v)\in D_{ef}\}.
+$$
+
+It is a finite union of Lipschitz images of compact domains, hence compact and closed. A path has one initial seed $q$ and every native endpoint is $gq$, so any two readings belong to this same $\mathcal C$. The raw clock $-\log c_e$, full signed/multiplicity Poisson persistent mark, finite positive weights and gain affect selection and traversal time, preserving this inclusion. Varying these parameters along a sequence, arbitrary initial-seed mixtures, clock rescaling, blocking and stopping also preserve it, provided no seed reset or additional spatial connector trace is introduced. Closure and Portmanteau give $\nu_n(\mathcal C)=1,\ \nu_n\Rightarrow\nu\Longrightarrow\nu(\mathcal C)=1$. Singularity of each finite model alone would not justify this passage.
+
+A covering argument proves the volume claim. Finite Lipschitz charts for $S^3$ and the two phase intervals admit $O(\epsilon^{-5})$ grid cells of diameter $O(\epsilon)$. Select a point in each cell meeting $D_{ef}$; their images give the same order of ambient balls covering the image. A compact regular band product has finite smooth charts, bounded metric density and locally bi-Lipschitz comparison of coordinates with ambient distance. Each small ball therefore cuts out at most $C\epsilon^6$ of six-dimensional volume, including at band boundaries. The total covering volume is $O(\epsilon)\to0$; countable exhaustion extends this to open regular bands. The common three-dimensional seed and two phases supply five parameters; this proves a support envelope, not an exact attainable-set classification.
+
+**Separation from the exact normal-time diffusion.** Fix the three-dimensional band $M=[-L,L]\times S^2$, $0<L<\pi/(4\sqrt2)$, of the [normal-frame diffusion](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion). Retain its $g=du^2+f^2g_S$, $f=(\sqrt2\cos(\sqrt2u)-1)/2$ and $a=\|dN\|_g^2=2+(2f+1)^2/f^2$. Embed $M$ in the regular part of $K$ by $(u,v)\mapsto((1+\sqrt2\sin(\sqrt2u))/2,f(u)v)$. The target is the conservative reflected diffusion generated by $\mathscr L=a^{-1}\Delta_g$, with smooth tests satisfying the Neumann condition $\partial_u h=0$ at both cuts. Its normalized stationary measure is $Z_M^{-1}af^2du\,d\sigma$. The argument allows any time-zero probability $\eta$ on $M$, including singular and boundary preparations, while keeping $M$, the generator and its boundary conditions fixed.
+
+This target has positive-time transition densities relative to volume. Indeed set $\widetilde g=ag$. Substituting $d\mathrm{vol}_{\widetilde g}=a^{3/2}d\mathrm{vol}_g$ and $\widetilde g^{-1}=a^{-1}g^{-1}$ into the divergence form of the Laplacian gives
+
+$$
+\mathscr L=\Delta_{\widetilde g}-\tfrac12\langle\nabla_{\widetilde g}\log a,\nabla_{\widetilde g}\,\cdot\,\rangle.
+$$
+
+The band is connected and compact with smooth boundary; $f,a$ are smooth and bounded above and strictly away from zero. Hence $\widetilde g$ is complete, the displayed drift is smooth, and the Neumann condition is unchanged because the normal scales by a positive factor. Wang's [*Harnack Inequalities on Manifolds with Boundary and Applications*, arXiv:0908.2888v2, Introduction, pp. 1–2](https://arxiv.org/pdf/0908.2888v2) states that the Neumann semigroup for $\Delta+Z$, $Z\in C^2$, on a connected complete manifold, possibly with boundary, has a heat-kernel density relative to every measure equivalent to volume. We use this density fact, without invoking the convex-boundary Harnack theorem. Since $d\mathrm{vol}_{\widetilde g}=a^{3/2}d\mathrm{vol}_g$, we may write $P_r(x,dy)=p_r(x,y)d\mathrm{vol}_g(y)$ for every $r>0$ and $x\in M$.
+
+Tonelli and the Markov property now give the target pair law at fixed $0<s<t$ the density
+
+$$
+\frac{d\nu^\eta_{s,t}}{d(\mathrm{vol}_g\otimes\mathrm{vol}_g)}(x,y)
+=\left[\int_M p_s(z,x)\eta(dz)\right]p_{t-s}(x,y).
+$$
+
+Thus $\nu^\eta_{s,t}(\mathcal C)=0$. In the ambient Euclidean product distance on $K^2$, the test $\psi(z)=\min(1,\operatorname{dist}(z,\mathcal C))$ is bounded and continuous. Its integral is zero for every native law and weak limit, whereas each fixed target law satisfies $\int\psi\,d\nu^\eta_{s,t}>0$: distance from a closed set is strictly positive off it, where the target lies almost surely. This is a positive separating witness for each fixed target, with no numerical lower bound or uniform separation asserted as the target varies. The additional frame-mark refresh preserves this base process, so its base projection obeys the same test.
+
+The six-dimensional comparison concerns the whole-imaginary-space boundary with $d=3$. The selected $d=2$ spindle is not preserved by the full 64 addresses, and this dimension argument cannot be transferred to it by analogy. More general static readings retain the preceding finite-range theorem; other interpolations require their own analysis rather than being identified with these literal shortest arcs.
+
+The [tunable rational waist connectors](appendix-a-actual-normal-frame-dynamics.md#ou-waist-log-diffusion), [normal-frame diffusion with changing meshes](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion), [actual microscopic normal loops](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits) and [dense action with one extra gate](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate) retain their positive constructions: they change connectors or the alphabet and are not confined to this fixed $G\times\mathcal A$ trace family. A prescribed finite word also does not supply an actual program's rule selection. The [broader rational ISA](https://github.com/the-omega-institute/trureturing-books/blob/481e2ab7b24d43fee6d719fdbc2fc1406a67c0c5/books/quantum-geometry/en/ch38-s14-omega-fractran-observer-rational-isa.md?plain=1#L152) selects the first lattice-closing rule at each beat and halts if none closes; using it must preserve both rules. Classical RH remains the proved input [@thm-ou-ch03-imported-rh]. This is an `ARGUED` written deduction within the specified `MODEL`; a physical path law, physical weight and gain selection, physical equivalence of first/second orthogonality and the [four zero-fit physical derivations](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines) remain unresolved.
 
 **Boundary transitions after erasing addresses.** `ARGUED` Use the minimal-arc registration $\rho$ above, first on the whole-imaginary-space analogue with the full 64-address kernel. A summed quotient transition requires strong lumpability: for any $x,v$ in one registration fiber and every boundary event $D$, one must have $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$. The existing full rational kernel fails this condition for every strictly positive acute weight and every finite $n\ge1$.
 
@@ -627,7 +628,7 @@ $$
 
 It preserves time mark law $p$, has intensity $J_{\mathrm{mark}}=\sum_\lambda p_\lambda/B_\eta(\kappa\lambda)$,
 and Palm mark law $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$.
-The uniform positive bounds above make this intensity finite. These are distinct preparations, without a physical selection rule.
+The uniform positive bounds above make this intensity finite. These distinct preparations have separately normalized [whole-source ray return baselines](appendix-h-native-pointwise-return.md#ou-native-geometric-return-baselines); the [logarithmic limit-passage theorem and common-weight counterexample](appendix-h-native-pointwise-return.md#ou-native-geometric-return-control) show that finite global mean does not control the normalized remainder. No physical selection rule has been specified.
 For the rational law the exception mass is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$
 and $24/Z$ under $P^{\mathrm{comp}}$; both have conditional mark law $p$ within the exception.
 The finite Haar exception remains null under these absolutely continuous suspensions.
@@ -756,7 +757,7 @@ Since $|h|\le1/2$ and each $P_\lambda$ is a contraction, the sum is dominated by
 
 For continuous physical-time position paths, the [full position-algebra criterion](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction) gives a separate result under local absolute continuity and its other stated hypotheses. This exact fixed two-instruction pairing uses no continuity or velocity hypothesis.
 
-The actual body already has two positive comparison results. [RH energy on actual normal-time frames](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh) keeps actual horizontal transport and its accrued normal clock, adds a selected conditional Haar refresh of rate $\kappa\lambda$, and characterizes that rate through one/two-time mode tests. The [positive path Grams](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram) combine a common mark, actual transport matrices and path clocks with the complete prime-power heat smoothing, giving exact clock/transport nullspaces and quantitative separation. These results retain their specified dynamics and calibration conditions. The present classification uses the same original 64-address process, height preparation, instruction clock and persistent tilt kernel; refresh has not been added to that kernel. The remaining task is an intertwiner from this original process to those actual-body dynamics or features that preserves paths, connection, reflection, probabilities, preparation and clock together, and derives physical weight and gain selection. Predictive-state classification does not supply that intertwiner or change the unfinished status of the [four physical derivations without fitting](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4).
+The actual body already has two positive comparison results. [RH energy on actual normal-time frames](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh) keeps actual horizontal transport and its accrued normal clock, adds a selected conditional Haar refresh of rate $\kappa\lambda$, and characterizes that rate through one/two-time mode tests. The [positive path Grams](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram) combine a common mark, actual transport matrices and path clocks with the complete prime-power heat smoothing, giving exact clock/transport nullspaces and quantitative separation. These results retain their specified dynamics and calibration conditions. The present classification uses the same original 64-address process, height preparation, instruction clock and persistent tilt kernel; refresh has not been added to that kernel. The preceding [common two-time support](#ou-boundary-native-literal-arc-pair) excludes weak approximation of that nondegenerate three-dimensional base diffusion by its literal shortest spinor arcs. A physical intertwiner from the original process to actual-body dynamics or features still requires explicit observation and path contracts, together with connection, reflection, probabilities, preparation and clock, and physical weight and gain selection. Predictive-state classification does not supply that intertwiner or change the unfinished status of the [four physical derivations without fitting](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4).
 
 ### A single observation pair and the ternary comparison {#ou-ternary-single-pair-closure}
 
