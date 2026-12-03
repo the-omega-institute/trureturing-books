@@ -107,7 +107,7 @@
 
    以赫维茨晶核配奇素数旋子（$p \ge 5$）沿流群串联与跨枢轴并联，可在任意目标有理分辨率 $\varepsilon_{\mathrm{self}} > 0$ 下稠密组合出一切可容许球面态与正有理数素指数账本；
 
-3. **四类缺弧情形**。本节分别考察取走（I）共轭伴生半弧、（II）横向正交圆弧、（III）奇素数旋子弧或（IV）局部跨胞桥接圆弧的配置。维度塌缩、有限旋转轨道和非零和乐断连分别取决于各配置的剩余操作。第 III 类还要区分只剩 Clifford 转动时的有限轨道，与缺少某个模方素因子时的精确分母限制。
+3. **四类缺弧情形**。第 I 类令共轭路径重合，第 II 类只保留同轴旋子，第 III 类区分仅用 Clifford 时的有限轨道与缺少素因子时的精确分母限制，第 IV 类在固定单纯形上减弱一条边的读数。删除单纯形或有向边属于另行定义的 `MODEL` 操作。
 :::
 
 为什么生成万象的原胞**偏偏是三维极小圆弧体 $\mathcal{B}_\Omega$**，少半维不够、多一阶冗余？沿着从 `0` 维孤点到 `4+` 阶复合体的**六阶维度临界唯一性阶梯**逐级叩问，上下两侧的淘汰机制一目了然（`MODEL` + `LEAN ✓` + `NUM`）：
@@ -378,43 +378,41 @@ $$
 例如，$R_{3+2j}(i)=(5i-12k)/13$ 的唯一升层入口是一个轴向字母，所以 $(5,0,-12)/13$ 用实验门加 Clifford 无论多少步都无法精确到达。在这个门系中，最简分母含 $5$ 的点也无法精确到达。前面的论证表明，有限门词仍在 $\mathrm{SO}(3)$ 中稠密，故这些点都能被任意逼近。随着门数上限增加，球面上各点到可达集的最大角距离会缩小，其精确速率仍待分析。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-odd-prime-clifford-24-cage" height="540"}
-**仅用 $p=2$ 的二十四态 Clifford 牢笼（`missing-odd-prime-clifford-24-cage`）。** 这张卡舍去全部六个 $p=5$ 旋子，只用三轴 $p=2$ 四分之一圈旋子。词长不限时共有 `24` 个射影转动，从 $\mathbf e_1$ 出发只有 `6` 个轴极点。最近的极点与墨色目标环 `[0:3:4:12]` 仍相隔 $22.6199^\circ$，夹角余弦为 `12/13`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
+**仅用 $p=2$ 的二十四转动 Clifford 牢笼（`missing-odd-prime-clifford-24-cage`）。** 这张卡舍去全部六个 $p=5$ 旋子，只用三轴 $p=2$ 四分之一圈旋子。词长不限时共有 `24` 个射影转动，从 $\mathbf e_1$ 出发只有 `6` 个轴极点。最近的极点与墨色目标环 `[0:3:4:12]` 仍相隔 $22.6199^\circ$，夹角余弦为 `12/13`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
 :::
 
-第 I 类和第 II 类分别考察只留一支半弧和只留同轴转动时的退化（`MODEL` + `LEAN ✓` + `NUM`）。
+第四张卡用两种模式分别展示第 I 类和第 II 类退化（`MODEL` 与 `NUM`）。
 
-- **第 I 类缺口（缺失共轭伴生半弧 $\Gamma_-$）——闭合时间回路断裂与体积／相位双崩塌**：在[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)–[§30.5](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md)的双弧回路 `0 ⇉ 1/2 ⇉ 1` 中，若剪断共轭回波半弧 $\Gamma_-$ 而只剩孤立单向半弧 $\Gamma_+$，闭合顶点链条件被破坏（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 失效），球面月牙夹角面积与纺锤腔体三维体积双双塌缩为零，单程振幅失去玻恩模平方双端握手而彻底退相干；
-- **第 II 类缺口（缺失横向正交圆弧 $q_{1/2}$）——一维阿贝尔大圆死陷阱**：若保住共轭回路却抽走横向正交生成弧 $q_{1/2} = (1,0,1,0)$，一切流群步进 $[b, a, b]$ 被死锁在同一根一维子午大圆 $S^1$ 内（[`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）：
-
-  $$
-  \mathbf{u} \times \mathbf{u} \;=\; \mathbf{0}, \qquad \operatorname{detGram3}\bigl(a,\, b,\, \operatorname{triad}(b, a, b)\bigr) \;\approx\; 0,
-  $$
-
-  既撑不开半点三维空间体积，亦彻底丧失分辨先后词序 $\Psi_{XY} \neq \Psi_{YX}$（[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）的非阿贝尔算力！
+- **第 I 类缺口（缺共轭伴生半弧 $\Gamma_-$）**。纺锤把[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)至[§30.5](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md)中的两条路径合并，以此表示伴生弧的缺失。开口 $\nu$ 趋于零时，腰半径 $R=2\nu/(1+\nu^2)$、归一化体积 $\widetilde V=R^3$ 和格拉姆行列式 $R^2/4$ 均趋于零。$\nu=0$ 时只剩一条曲线，两条路径之间的相位差无定义。梯度沿任意链求和仍等于端点之差，沿任意闭链求和仍为零（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）。
+- **第 II 类缺口（缺横向正交圆弧 $q_{1/2}$）**。同轴模式只保留绕 $x$ 轴的两个 $p=5$ 转动。从 $\mathbf e_3$ 出发，任意门词的终点都在 $x=0$ 上。两个转动彼此可交换，任取三个轨道点，其向量共面，格拉姆行列式为零。同轴旋子的流群运算也留在同一单轴子群内（[`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-transverse-and-conjugate-collapse" height="540"}
-**缺失横向正交弧引发的同轴大圆塌缩实验卡（`missing-transverse-and-conjugate-collapse`）。** 在按 $|x|$ 着色的单位球舞台上，一旦抽走横向正交旋子而只保留绕 $x$ 轴的同轴 $p = 5$ 旋子，无论词长 $L$ 如何增长，全体可达节点都被永久困死在青色阿贝尔大圆环 $x = 0$ 上（任三点 $\operatorname{detGram3} = 0$、词序混同，两侧半球及目标 `[0:3:4:12]` 四周永久留下 $\ge \arcsin(3/13) \approx 13.34^\circ$ 的品红饥饿盲区；完整工作台下亦可检视缺共轭半弧时纺锤开口 $\nu \to 0$ 的零体积瘪缩，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 及 [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
+**同轴轨道与共轭纺锤（`missing-transverse-and-conjugate-collapse`）。** 只保留绕 $x$ 轴的旋子时，从 $\mathbf e_3$ 出发的轨道落在青色大圆 $x=0$ 上。任意词长下，轨道点到目标 `[0:3:4:12]` 的角距至少为 $\arcsin(3/13)\approx13.34^\circ$。在完整实验室中切换到共轭模式，将纺锤开口 $\nu$ 调至零，体积与格拉姆行列式归零，只剩一条曲线。Lean 锚点分别描述正交与退化的格拉姆情形（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 :::
 
-最后审视多胞拼接网上的**第 IV 类缺口（缺失局部跨胞桥接圆弧 $e_{ij}$）——非零环路和乐涡旋与 `Atlas DAG` 可达性断连**：在单纯复形与十二晶核概念图谱（[§39.8.2](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)）中，完备网格之所以满足闭合回路零势差 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与二上链整体正合 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)（$d_2 F = 0 \iff F = d_1 e$），全赖内部共享桥接圆弧成对正反相消且存在连通全图的显式基点锥路径 `base → x → y`。一旦抽掉某条跨扇区桥接圆弧 $e_{ij}$，穿孔面片 $\Sigma_{\mathrm{gap}}$ 立刻困住不可消去的非零环路和乐并阻断下游可达性：
+**第 IV 类缺口（减弱局部跨胞桥接弧 $e_{ij}$）**。保留由中心 $H$ 和环上顶点 $v_1,\ldots,v_6$ 组成的完整单纯形。将有向边 $v_3\to v_4$ 上的梯度值 $-3$ 改为 $-3\lambda$，反向边取相反数，其余边仍取 $d_0f$。当 $0\le\lambda\le1$ 时，原梯度在环上的和逐项抵消，所以这次替换给环路和及定向桥面值带来同样的增量。
 
 $$
-\oint_{\partial\Sigma_{\mathrm{gap}}} \omega \;\neq\; 0, \qquad \Delta b_1 \;>\; 0 \quad\text{（锥收缩路径 }\mathrm{base} \to x \to y\text{ 断裂）},
+\sum_{\mathrm{rim}} e_\lambda
+=(d_1e_\lambda)(H,v_3,v_4)
+=(-3\lambda)-(-3)=3(1-\lambda).
 $$
 
-同时切断下游 `Atlas DAG` 晶核节点的整除输运链，造成跨学科推理断片！我们将四类缺弧缺口收束为一张全景对照表：
+当 $\lambda<1$ 时，非零环路和排除了生成 $e_\lambda$ 的顶点势。面上链 $F=d_1e_\lambda$ 仍满足 $d_2F=0$，且从 $H$ 取锥可重建 $F=d_1(F(H,\cdot,\cdot))$（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）。
 
-| 缺失的本原圆弧类别 | 受损代数／拓扑不变量 | 在所列条件下的缺口 | 内核形式化锚点与经典对应 |
+即使 $\lambda=0$，单纯形也保持完整。本例若实际删除这条环边及包含它的单纯形，剩余复形仍以 $H$ 为锥顶，因此 $b_1$ 仍为零。在对照 [Atlas DAG（§39.8.2）](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2) 的 `MODEL` 解释中，删除有向边后，原先可从指定源点到达的节点变为不可达，当且仅当从该源点到该节点的每条路径都经过所删边。
+
+| 缺弧类别 | 相关量或条件 | 所列配置中的影响 | Lean 锚点与文献 |
 | --- | --- | --- | --- |
-| **I. 缺共轭伴生半弧 $\Gamma_-$** | 闭链和 $\sum d_0 f \neq 0$，月牙外积归零 | 单向开路退相干，丢失玻恩模方握手与腔体容积 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)；施温格—凯尔迪什断支 |
-| **II. 缺横向正交圆弧 $q_{1/2}$** | $\operatorname{detGram3}(a,b,[b,a,b]) \approx 0$，$ab = ba$ | 塌缩为一维阿贝尔 $S^1$ 死环，零三维体积、词序盲视 | [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) |
+| **I. 缺共轭伴生半弧 $\Gamma_-$** | $\nu=0$ 时 $\widetilde V=\operatorname{detGram3}=0$。任意闭链仍有 $\sum d_0 f=0$ | 只剩一条曲线，两条路径之间的相位差无定义 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) |
+| **II. 缺横向正交圆弧 $q_{1/2}$** | 只留同轴旋子时 $ab=ba$，从 $\mathbf e_3$ 出发的轨道在 $x=0$ 上 | 任取三个轨道点的格拉姆行列式为零，到目标的角距有正下界 | [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero) |
 | **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。只留实验门和 Clifford 时，连部分最简分母为 $13$ 的点也无法精确到达 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克尼尔笼 |
-| **IV. 缺局部跨胞桥接圆弧 $e_{ij}$** | 穿孔面片 $\oint \omega \neq 0$，锥基点路径断裂 | 非零和乐拓扑涡旋与下游 `Atlas DAG` 节点失联 | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)；阿哈罗诺夫—玻姆穿孔缺陷 |
+| **IV. 减弱局部跨胞桥接弧 $e_{ij}$** | 在固定单纯形上，$\sum_{\mathrm{rim}}e_\lambda=3(1-\lambda)$，$F=d_1e_\lambda$ 仍正合 | 当 $\lambda<1$ 时，$v_4,v_5,v_6$ 的沿环重建值与辐条读数不符 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) |
 
-下面在第五张预设实验卡中亲手拔除跨胞桥接圆弧，观察穿孔面片和乐涡旋与 `Atlas DAG` 下游断连的同步浮现：
+在第五张卡上调低桥弧权重，比较沿环重建值与中心辐条的读数。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-bridge-arc-holonomy-and-dag-gap" height="540"}
-**缺失局部跨胞桥接圆弧引发的非零闭链和与下游节点失锁实验卡（`missing-bridge-arc-holonomy-and-dag-gap`）。** 在围绕中心枢纽 $H$ 的紫色六角伞面势场网格上，桥接圆弧完整（$\lambda = 1$）时青色锁合节点满足闭链和归零（$\sum d_0 f = 0,\; d_2 F = 0$）；拖动舞台手柄切断关键桥接弧（$\lambda \to 0$）后，闭链和跃变为 $3$，断桥缺口与失锁下游节点 `v₄, v₅, v₆` 同步亮起醒目品红色警示（蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）。
+**桥弧权重与沿环重建（`missing-bridge-arc-holonomy-and-dag-gap`）。** 将 $\lambda$ 从 $1$ 调至 $0$，环路和与定向桥面值均按 $3(1-\lambda)$ 增长，五站依次为 $0,3/4,3/2,9/4,3$。一旦 $\lambda<1$，$v_4,v_5,v_6$ 的沿环重建高度便比中心辐条读数高出同样的量，节点失锁并变为品红色。其余三个节点保持锁定。
 :::
 
 ---
@@ -440,5 +438,5 @@ $$
 紧接着步入下一节[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)，我们将把这枚完备圆弧母球沿三张正交赤道镜面一刀剖开——见证单块 **`1/8` 卦限直角球面三角原胞**如何充当全息“信息原子”，并在双鱼眼霍普夫互锁与 `2^L / 4^L / 8^L` 层级细分中生长为一整颗无外自相似的太极分形真球！出发之前，请先在下方完整三栏交互实验室 `OMEGA//ARC-GAP` 中自由探索全部五张递进实验卡！
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" height="620"}
-**信息不可生成四禁戒、极小圆弧体完备生成与四类缺弧拓扑缺口完整交互实验室（`arc-completeness-missing-gap-sandbox`，`OMEGA//ARC-GAP`）。** 完整三栏工作台集成双视角透镜切换、中央三维球面与图谱舞台、底部连续误差与谱覆盖对比条带图（`.strip`）、右栏参数旋钮与模式切换控制面板（`#ctlPanel`）、右栏形式化依据面板（`#basis`）与原理抽屉，支持自由遍历全部五张递进实验卡并实时调节格拉姆探针参数 $s$、门词深度 $L$（$p=5$ 填充卡为 $0$ 至 $3$，$p=2$ 牢笼卡为 $0$ 至 $5$，同轴模式为 $0$ 至 $4$）、种子射线、横向／共轭模式与桥弧完整度 $\lambda$（紫色渲染格拉姆枕形内域、$p = 5$ 可达有理节点星座、极小圆弧纺锤 $\mathcal{B}_\Omega$ 与单纯环网格，青色标示正交合法三元组、齐雷尔松上限 $2\sqrt{2}$、最短逼近词与完备闭锁节点，品红色标示负格拉姆伪账本、超齐雷尔松区、对应整数词长下目标周围的空球冠及断桥失锁节点，墨色绘制零行列式墙环、目标环 `[0:3:4:12]`、八面体经纬线与对角盲点环，琥珀色严格专用于激活控件与三维舞台可拖手柄，红色严格专用于 `#basis` 依据面板与原理抽屉内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定九条零公理定理与十一条通用冻结定理）。
+**信息不可生成四禁戒、极小圆弧体完备生成与四类缺弧拓扑缺口完整交互实验室（`arc-completeness-missing-gap-sandbox`，`OMEGA//ARC-GAP`）。** 完整三栏工作台集成双视角透镜切换、中央三维球面与图谱舞台、底部连续误差与谱覆盖对比条带图（`.strip`）、右栏参数旋钮与模式切换控制面板（`#ctlPanel`）、右栏形式化依据面板（`#basis`）与原理抽屉，支持自由遍历全部五张递进实验卡并实时调节格拉姆探针参数 $s$、门词深度 $L$（$p=5$ 填充卡为 $0$ 至 $3$，$p=2$ 牢笼卡为 $0$ 至 $5$，同轴模式为 $0$ 至 $4$）、种子射线、横向／共轭模式与桥弧权重 $\lambda$（紫色渲染格拉姆枕形内域、$p = 5$ 可达有理节点星座、极小圆弧纺锤 $\mathcal{B}_\Omega$ 与单纯环网格，青色标示正交合法三元组、齐雷尔松上限 $2\sqrt{2}$、最短逼近词与完备闭锁节点，品红色标示负格拉姆伪账本、超齐雷尔松区、对应整数词长下目标周围的空球冠及沿环重建值与辐条读数不符的节点，墨色绘制零行列式墙环、目标环 `[0:3:4:12]`、八面体经纬线与对角盲点环，琥珀色严格专用于激活控件与三维舞台可拖手柄，红色严格专用于 `#basis` 依据面板与原理抽屉内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定九条零公理定理与十一条通用冻结定理）。
 :::

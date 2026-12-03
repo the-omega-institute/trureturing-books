@@ -15,9 +15,9 @@
               spindle ℬ_Ω(ν) held open by the cyan arc γ and its magenta conjugate partner γ*;
      bridge   a hexagonal umbrella over the hub H: its heights are the potential rebuilt along the ring from v₁; the
               bridge arc v₃ → v₄ carries λ·d₀f, the seam at v₁ shows the loop sum, unlocked nodes turn magenta.
-   Fractions are pairs of big integers [p, q], q > 0; a number is printed after "=" only when the printed digits are the
-   value and after "≈" when they round it. A rail value between two stations is a real state of its own: its numbers are
-   computed in floating point and printed after "≈". Colours are read from the CSS tokens at every frame, so a change of
+   Fractions are pairs of big integers [p, q] with q > 0. Between stations, the bridge labels use exact fractions
+   of the binary64 rail input to round their values or show strict endpoint bounds. Other continuous readouts use
+   floating-point approximations. Colours are read from the CSS tokens at every frame, so a change of
    theme repaints at once; amber stays with the HTML handle and the active controls, red stays in the OPEN boxes.
    Probe and controls: window.ARC_GAP_DEBUG. */
 (() => {
@@ -1050,7 +1050,7 @@
     fill: [['素旋子 p = 5 · 逐层逼近', 'PRIME ROTORS p = 5 · FINITE WORDS'], ['通用门集 · 逼近目标', 'UNIVERSAL GATES · APPROACH']],
     cage: [['仅用 p = 2 · 24 元笼', 'p = 2 ONLY · 24-CAGE'], ['克利福德群 · 不通用', 'CLIFFORD GROUP · NOT UNIVERSAL']],
     collapse: [['缺横向弧 · 缺共轭弧', 'NO TRANSVERSE · NO CONJUGATE'], ['单轴门 · 无干涉', 'ONE-AXIS GATES · NO INTERFERENCE']],
-    bridge: [['缺桥弧 · 闭链和', 'NO BRIDGE · LOOP SUM'], ['拓扑盲洞 · 和乐', 'TOPOLOGICAL GAP · HOLONOMY']]
+    bridge: [['桥弧权重 · 闭链和', 'BRIDGE WEIGHT · LOOP SUM'], ['闭链和 · 和乐模型', 'LOOP SUM · HOLONOMY MODEL']]
   };
   const seedName = (seed) => (seed === 'e1' ? 'e₁' : '(2, 3, 6)/7');
   const pct = (f) => `${Math.round(f * 100)}%`;
@@ -1166,8 +1166,8 @@
     if (tiny) return `λ = ${fstr(st.lam)} · Σ e_λ = ${fstr(st.loop)} · ${st.locked}/6`;
     if (lens && !g.intact)
       return L(
-        '和乐（MODEL）：桥弧减弱后，沿闭环搬运一圈回不到原值，差额就是缺口包住的“曲率”；编译图里少一条桥，下游的复合门就失去校验。',
-        'Holonomy (MODEL): with the bridge weakened, transport round the loop does not come back to its start, and the difference is the curvature the gap encloses; a compiler graph missing one bridge leaves its downstream composite gates unchecked.'
+        '桥弧减弱后，沿环重建的回程值与起点值之差等于桥面旋度。这个差值就是本模型的和乐。',
+        'Weakening the bridge makes the reconstructed return differ from the starting value by the curl on the bridge face. This difference is the holonomy of the model.'
       );
     return g.intact
       ? L('λ = 1：桥弧完整，Σ e_λ = 0，伞面闭合，六个节点全部锁住。[y, x, x] = 5y，与 y 在同一条射影射线上。', 'At λ = 1 the bridge is whole, Σ e_λ = 0, the umbrella closes and all six nodes are locked. The result [y, x, x] = 5y lies on the same projective ray as y.')
@@ -1331,7 +1331,7 @@
         fig: two('λ = 1 时 Σ e_λ = 0，伞面闭合，六个节点锁住。[y, x, x] = 5y，与 y 在同一条射影射线上。', 'At λ = 1, Σ e_λ = 0, the umbrella closes and all six nodes lock. The result [y, x, x] = 5y shares the projective ray of y.')
       };
     return {
-      long: two(`桥弧只剩 λ = ${fstr(st.lam)}：闭链和 Σ e_λ = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e_λ = ${fstr(st.face)} ≠ 0（品红穿孔环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge arc keeps only λ = ${fstr(st.lam)}: the loop sum is Σ e_λ = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e_λ = ${fstr(st.face)} ≠ 0 (the magenta puncture ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
+      long: two(`桥弧只剩 λ = ${fstr(st.lam)}：闭链和 Σ e_λ = ${fstr(st.loop)}，伞面在 v₁ 处撕开一道品红接缝；桥面上 d₁e_λ = ${fstr(st.face)} ≠ 0（品红环）。桥下游的 v₄、v₅、v₆ 经环重建的值比墨色辐条读数高 ${fstr(st.shift)}，变成品红、失锁；v₁、v₂、v₃ 仍锁住。`, `The bridge arc keeps only λ = ${fstr(st.lam)}: the loop sum is Σ e_λ = ${fstr(st.loop)} and the umbrella tears open at v₁ in a magenta seam; on the bridge face d₁e_λ = ${fstr(st.face)} ≠ 0 (the magenta ring). Downstream of the bridge, v₄, v₅ and v₆ rebuilt along the ring sit ${fstr(st.shift)} above their ink spoke readings and turn magenta, unlocked; v₁, v₂ and v₃ stay locked.`),
       fig: two(`λ = ${fstr(st.lam)}：Σ e_λ = ${fstr(st.loop)}，锁住 ${st.locked}/6。`, `λ = ${fstr(st.lam)}: Σ e_λ = ${fstr(st.loop)}, ${st.locked}/6 locked.`)
     };
   }

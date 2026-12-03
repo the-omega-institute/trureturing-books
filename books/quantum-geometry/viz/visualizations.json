@@ -11069,8 +11069,8 @@
       "code": "OMEGA//ARC-GAP",
       "title": "信息不可生成之墙、素旋子完备生成与四类缺弧拓扑缺口沙盘",
       "title_en": "Non-Generability Walls, Prime-Rotor Completeness & Missing-Arc Topological Gaps Lab",
-      "summary": "比较格拉姆与齐雷尔松边界。用六个 p = 5 旋子从 e₁ 出发，把词长上限从 0 增至 3，观察可达点到球面目标的最小角距如何减小。只用 p = 2 四分之一转且词长不限时，可生成八面体的 24 个转动。三个坐标半转轴连接相对顶点，四根 ±120° 转轴连接相对三角面中心。再比较缺横向弧、共轭弧或桥弧对可达点、纺锤或闭链和的影响。桥弧往返得到 [y, x, x] = 5y，与 y 在同一条射影射线上。",
-      "summary_en": "Compare the Gram and Tsirelson bounds. Starting from e₁, use the six p = 5 rotors and raise the word-length cap from 0 to 3 to see how the minimum angle from a reachable point to the target decreases. At unrestricted word length, the p = 2 quarter turns alone generate the 24 rotations of the octahedron. The three coordinate half-turn axes join opposite vertices. The four axes for ±120° turns join the centers of opposite triangular faces. Compare how a missing transverse, conjugate, or bridge arc affects the reachable points, spindle, or loop sum. The bridge round trip gives [y, x, x] = 5y, on the same projective ray as y.",
+      "summary": "比较格拉姆与齐雷尔松边界。用六个 p = 5 旋子从 e₁ 出发，把词长上限从 0 增至 3，观察可达点到球面目标的最小角距如何减小。只用 p = 2 四分之一转且词长不限时，可生成八面体的 24 个转动。三个坐标半转轴连接相对顶点，四根 ±120° 转轴连接相对三角面中心。再比较缺横向弧与缺共轭弧时的轨道和纺锤，并在固定单纯形上调低桥弧权重，观察闭链和的变化。桥弧往返得到 [y, x, x] = 5y，与 y 在同一条射影射线上。",
+      "summary_en": "Compare the Gram and Tsirelson bounds. Starting from e₁, use the six p = 5 rotors and raise the word-length cap from 0 to 3 to see how the minimum angle from a reachable point to the target decreases. At unrestricted word length, the p = 2 quarter turns alone generate the 24 rotations of the octahedron. The three coordinate half-turn axes join opposite vertices. The four axes for ±120° turns join the centers of opposite triangular faces. Compare the co-axial orbit and the collapsing conjugate spindle. Then lower the bridge weight on a fixed simplex to see how the loop sum changes. The bridge round trip gives [y, x, x] = 5y, on the same projective ray as y.",
       "path": "arc-completeness-missing-gap-sandbox/",
       "thumbnail": "arc-completeness-missing-gap-sandbox/thumb.jpg",
       "status": "live",
@@ -11102,8 +11102,8 @@
           "en": "Missing transverse or conjugate arc: states trapped on one circle, the spindle flattened to a curve"
         },
         "missing-bridge-arc-holonomy-and-dag-gap": {
-          "zh": "缺桥弧：闭链和不再为零，下游节点失锁",
-          "en": "Missing bridge arc: the loop sum leaves zero and the downstream nodes come unlocked"
+          "zh": "减弱桥弧使闭链和偏离零，下游节点失锁",
+          "en": "Weakening the bridge weight makes the loop sum nonzero and unlocks three nodes"
         }
       },
       "tags": [
