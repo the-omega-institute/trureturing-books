@@ -241,6 +241,42 @@ $$
 
 任意固定的正容差也有确定的极限。首步六向等概率时，即使允许第二步任意选轴，终点最大可辨别度仍是 $2A/3$。每一行都可独立选择六个输出之一。对这 $6^6=46\,656$ 条确定性规则逐个验证整数矩阵上界，就能通过凸性覆盖所有随机规则。将实际的首步质量搬到均匀分布，只需支付一次首步分布误差。结合上一节的整种子构造，对每个固定的 $\delta>0$ 都有 $\lim_{X\to\infty}F_X(\delta)=1/2$。[运行 --direction-precision 复算](https://github.com/the-omega-institute/trureturing-books/blob/951bce6ade01f7dac1c2c082180b36204aecd372/books/omega-unification/replay/prime-octant-log-clock.py)
 
+### 八分体回路反向后，哪种注意力读数能看见差异？ {#ou-berry-attention-positivity}
+
+在《量子几何》§30.10 的八分之一球原胞中，以最短大圆弧连接 $e_1,[q:q:p],e_2$，再沿底边闭合。反向遍历保留格拉姆行列式 $p^2/(2q^2+p^2)$ 及模型规定的底面钟份额，却把贝里相位由 $\phi$ 换成 $-\phi$。这里用 $\phi\ge0$ 表示相位的绝对值。底面直达路给出 $\phi=0$，经极点 $e_3$ 绕行给出 $\phi=\pi/4$。[已有的八分体相位与钟份额比较](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
+
+选取有限、非空且共轭配对的实际黎曼非平凡零点样本，令 $a_\rho\ge0$，权重总和为一，每对权重相同。记 $z_\rho=(\rho-1)/\rho$ 与 $c=\sum a_\rho z_\rho$。仓库冻结的经典 RH 给出 $|z_\rho|=1$。共轭配对使 $c$ 为实数，且
+$$
+1-c=\tfrac12\sum_\rho a_\rho |1-z_\rho|^2
+=\tfrac12\sum_\rho \frac{a_\rho}{1/4+(\operatorname{Im}\rho)^2}.
+$$
+因此选择高度 $|\operatorname{Im}\rho|\ge T\ge1$ 的样本时，得到显式的相干系数下界 $c\ge1-1/[2(T^2+1/4)]$。这是有限样本的正平方和。[冻结的凯莱单位模声明与推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370066780)
+
+取一个具体的双臂读出模型。令 $b,1-b$ 为两臂强度，$\theta$ 为参考相位，把两个回路方向接到同一组零点权重上。一个探测端口的概率为 $P_\pm=[1+2\sqrt{b(1-b)}c\cos(\theta\pm\phi)]/2$。零参考相位使两方向读数相等。取 $b=1/2$，把相位校准到本源余弦不动点 $\cos\theta^*=\theta^*$，则极点回路的端口概率差为 $c\sqrt{(1-(\theta^*)^2)/2}$。它在 $T=1$ 时超过 $0.28578938$，在 $T=14$ 时超过 $0.47510209$。这两个设置只改读出条件，两方向的钟份额始终相同。[运行 --berry-attention 复算](https://github.com/the-omega-institute/trureturing-books/blob/dff0b0696b86d6dac54147f6e6af526ae68939e1/books/omega-unification/replay/prime-octant-log-clock.py)
+
+在 §30.10 的分级注意力模型中，面内预算为 $1/5$，越过 $3/5$ 的阈值需借入大于 $2/5$ 的正交预算。若额外选取借入份额作为干涉仪的 $b$，借入 $1/2$ 既可越阈，也使两臂可见度最大。上述极点数值假定该路已制备，两方向分别运行，所报为给定方向的端口概率差。若还要求借入的同一份额支付曲率代价，$b=1/2$ 可以支付中心胞的 $1/3$，极点则需 $b=1$，这时双臂可见度为零。根观察者的外部预算为零，仍可给内部参考相位选择 $\theta^*$；是否具备内部双臂由观察者模型另行规定。正性控制的是该探测端口的概率差。建立物理反重力或固有时变化还需要力的观测或带度规的时钟模型。[八分体预算、参考相位与根观察者的条件](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370066780)
+
+§30.8 的喉道无量纲尺度反演为 $k\mapsto1/k$。$k+1/k$ 在反演下不变，$\log k$ 换号。双莫比乌斯缝合给出克莱因瓶的一侧环路，沿环路绕行一周会翻转法向。旋量另需标架提升。若只在一条干涉臂上连续旋转 $360^\circ$，相对于参考臂的振幅和带符号的端口差都换号；转满 $720^\circ$ 后恢复。两臂同转时公共符号在强度中消去。[反演与双覆盖](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370066780)
+
+给 §30.9 的两种铺砌指定不同的取样法。把一个 Spectre 单体 $S$ 接到正向回路，一个 Mystic 复合体 $M$ 接到反向回路，在第 $n$ 层的计数对象中等概率抽取。设 $N_n=S_n+M_n$，从一个 $S$ 开始，便有 $N_{n+1}=8N_n-M_n,\ M_{n+1}=N_n$。两个相反配线的端口概率差乘以 $1-2M_n/N_n$，趋于 $2\sqrt{15}-7$。若读取 Chair44 的三维二进相位因子，均匀抽取地址，以首次不匹配之前的共同层数奇偶决定方向，则奇数层数的概率为 $1/9$，同一概率差乘以 $7/9$。两种配线都是观测模型的选择。把它们实现为实际铺砖上的输运还需保持拼合规则。[取样与适用范围](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370066780)
+
+同一个 Spectre 计数余项可以同时检验兰道型单侧性与乘积公式。写 $\alpha=4-\sqrt{15}$，$\lambda=4+\sqrt{15}$，有
+$$
+E_n=\alpha N_n-M_n=\alpha^{n+1}>0,\qquad E_n(\lambda N_n-M_n)=1,\qquad
+\sum_{n\ge0}E_n\,2^{-ns}=\frac{\alpha}{1-\alpha\,2^{-s}}.
+$$
+该级数在实收敛边界 $s=\log_2\alpha$ 有一个简单极点。对整数 $m,N$，取 $N>0$ 且 $m/N\in[0,1]$，非零整数 $D=m^2-8mN+N^2$ 满足 $|\alpha-m/N|=|D|/[N^2(\lambda-m/N)]$。若正整数 $d\mid D$，乘积公式给出 $|D|=\prod_\ell\ell^{v_\ell(D)}\ge d$。替换轨道每层都达到单位范数。书库对真正素数余项使用的兰道引理还要求极型延拓、实轴留数符号和最终单侧增长界，并以扭曲保证目标留数可见。[素数余项的条件](appendix-b.md#sec-ou-appb-twist-noncancellation)
+
+**第 3 层怎样交给下一帧？** 按 §30.7 的本原整数向量加法，每层有四个球面子三角。把连续三次子胞选择编码为 $j=16a+4b+c\in\{0,\ldots,63\}$。交接时将地址更新为 $K'=64K+j$，同时保留帧深，以区分前导零；局部层数回到零。若给父胞配有概率质量，读子胞时用条件质量，返回父坐标时再乘回进入该胞的概率。将某个地址配到 §38.18 的一枚双侧旋子还需要指定门表，并对当前整数态检查模四整除。一种显式配表是把三个四进制位分别写成两比特，将三个高位编成内卦、三个低位编成外卦。由 §38.18 的单位种子模四检验，内外卦汉明距离为偶数的 32 个地址可立即整除。其余 32 个地址仍可用于寻址，作为整数态更新则需要另给可执行路径。[递归交接的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370066780)
+
+连续三次选择 $e_1$ 角胞时，三个本原顶点为 $e_1,(3,1,0),(3,0,1)$。把它们作为列组成 $B$。新帧用 $B^{-1}$ 取局部坐标，再归一化方向；随帧保留 $B$ 就能还原父坐标。这个整系数换基的行列式为一，仍须传递球面度量。连续 $h$ 帧同选该角胞，物理顶点由 $B^h$ 给出。记 $\phi_h$ 为沿其边界所得贝里相位的绝对值，则
+$$
+U_h=\tan\phi_h=(\sqrt{9h^2+1}-3h)^2
+=\frac1{(\sqrt{9h^2+1}+3h)^2}
+=\frac1{36h^2}+O(h^{-4}).
+$$
+这一分支还达到整除下界。令 $R_h=\sqrt{9h^2+1}$，对非负有理数 $u/v$ 取 $v>0$。非零整数 $D=u^2-(9h^2+1)v^2$ 若被正整数 $d$ 整除，则 $|u/v-R_h|\ge d/[v^2(u/v+R_h)]$。取 $u=3h,v=1$ 恰有 $D=-1$，逼近误差的平方正是 $U_h$。相同零点样本和双臂校准下，端口差为 $c\sin(\theta^*)\sin\phi_h$，因此在父几何中观测，信号随帧数按 $h^{-2}$ 衰减。若每次都在新标准胞把相位重新设成 $\pi/4$，测量的是新制备的路径。正系数级数 $\sum_{h\ge1}U_h h^{-s}$ 在 $s=-1$ 有留数 $1/36$ 的简单极点；这把同一条递归路径的几何相位、单侧非负性与算术单位范数联系起来。[帧矩阵、余项和实极点](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7370066780)
+
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="从单一主联络无循环导出协变洛伦兹引力、牛顿常数与暗能量"}
 从同一极小圆弧主联络与单一离散配分函数出发，在不事后引入裸雷吉作用系数、外部面积单位 $A_*$、数百份手工配平的规范单态、人为选定的固有时截止 $Q$ 或外加等深树级希格斯势的前提下：
 
