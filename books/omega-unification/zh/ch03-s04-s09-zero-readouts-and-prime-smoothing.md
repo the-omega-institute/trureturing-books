@@ -110,63 +110,7 @@ $$
 
 `ARGUED` 记 $D_Q=R_Q(2)-R_Q(-2)\ge4c$。三条等钟路线的得分期望间隔恰为 $D_Q\sin2\theta/4$。相同半径的绝对报告误差闭区间彼此不交，当且仅当该半径严格小于 $D_Q\sin2\theta/8$。由 $R_Q$ 的单调性，这对固定时滞在可用区间 $[-2,2]$ 的所有两设置选择中取得最大期望间隔。若有理射影保真度可由旋子坐标计算，还可对其约分后的分母作均匀整数抽样，精确生成此比特。物理实验需要可重复制备的直达参考，以及所指定的比较比特规律。若时滞选择的输入只有共有的底空间终点与对数时钟，则任何这样的随机选择规则都使三条路线的输出分布相同。
 
-<a id="ou-fold-two-native-orientation"></a>
-
-**只用两个原生参照给霍普夫线定向（手工推导）。** 在共同的直达标架中，记横向霍普夫向量为 $v=(\cos\psi,\sin\psi)$。取直达参照 $q_D$ 和上述门字给出的 $q_D(1+i+j+k)/2$，两次比较的点击概率分别为 $(1+\cos\psi)/2$ 和 $(1+\sin\psi)/4$。因此中心化后的两种均值得分增益是 $D_Q a,D_Q b$，其中 $a=1/2,b=1/4$。取补位时改变相应基线并翻转增益符号。
-
-若线报告的角度误差至多为 $\epsilon<\pi/4$，先投影到已知的横向平面，再归一化。绝对内积只增不减。设投影后线代表在折入第一象限的角度为 $\alpha$。只选一个参照时，中心化得分的最小符号裕量由 $a\cos(\alpha+\epsilon)$ 与 $b\sin(\alpha-\epsilon)$ 中较大者给出，单位是 $D_Q$。对 $\alpha$ 取最坏值，两个表达式在内部配平。保证给实圆上任意候选定向的得分绝对误差阈值为
-$$
-\delta<D_Q\,\frac{\cos(2\epsilon)}{2\sqrt{5+4\sin(2\epsilon)}}.
-$$
-
-也可对每个比较位随机选择参照，最后只报告一个汇总均值。记线代表为 $w=(w_x,w_y)$，按 $|w_x|/a$ 与 $|w_y|/b$ 的比例混合，并按分量符号取补位。减去基线后，均值是 $D_Q(w\cdot v)/(|w_x|/a+|w_y|/b)$。这时实圆上的精确统一阈值为 $\delta<D_Q\cos\epsilon/(2\sqrt5)$。任一这种混合的中心化斜率 $(d_x,d_y)$ 都满足 $|d_x|/a+|d_y|/b\le1$。取 $w=(b,a)/\sqrt{a^2+b^2}$，两个角误差端点的平均为 $\cos\epsilon\,w$，得到同一个上界。两种协议达到各自阈值时，均可使一对反向候选共报。若再有 $\epsilon<G/2$，其中 $G=m-2\eta$ 是两个角度带的最小角距，正确取向后的报告足以区分直达与两种折线。折线子集上达到同样阈值需要相应的反向见证属于不同标签。 [线报告的角度带](appendix-c.md#ou-fold-native-line-signed-score) · [有限参照、混合权重及取等条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300465178)
-
-<a id="ou-fold-clipped-native-margin"></a>
-
-**已知折线角度带时的最优混合（手工推导）。** 当 $0\le\epsilon<G/2$ 且 $D\ge\pi/2$ 时，直达与任一折线在线读数上的最小射影角距至少为 $G$，因为最短正向间距是 $G$，而 $\pi-(D+\eta)>G$。若投影到横向平面后的报告线同时容许两类折线，记其角度为 $\theta\in[0,\pi]$。正折线相位和负折线的反向代表分别落在
-$$
-J_+=[u,D]\cap[\theta-\epsilon,\theta+\epsilon],\qquad
-J_-=[\pi-D,\pi-u]\cap[\theta-\epsilon,\theta+\epsilon].
-$$
-两区间都非空的报告角正好组成 $T=[A-\epsilon,\pi-A+\epsilon]$，其中 $A=\max(u,\pi-D)$。用两区间的端点 $p,q$ 组成至多四个点 $(v(p)+v(q))/2$，令 $C_\theta$ 为这些点的凸包。归一化最优得分半间距为
-$$
-h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
-$$
-以 $v(\theta)$ 的正倍数为斜率可得正间距。若一条使四点间距最大的斜率的反向落在任一区间内，所有端点与它的反向夹角至多为 $2\epsilon<\pi/2$，四个得分差便都为负。因此实际最小值都由区间端点给出。对允许的斜率和四点凸包交换最大最小值，再用 $|d_x|/a+|d_y|/b\le1$，即得上式。对每条报告线按此选择混合比例并报告一个均值时，准确误差条件为 $\delta<D_Q\min_{\theta\in T}h(\theta)$。等号时，取到最小值的报告线允许两条折线共报。例若 $\epsilon=0$ 且 $D=\pi/2$，归一化阈值为 $1/4$。 [端点最小化、最优性及等号判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
-
-<a id="ou-fold-clipped-margin-equality"></a>
-
-**折线角度带何时提高阈值（手工推导）。** 记 $H=\min_T h$、$H_0=\cos\epsilon/(2\sqrt5)$ 和 $\alpha_0=\arctan 2$。在上述角度域中，$H\ge H_0$，且
-$$
-H=H_0
-\quad\Longleftrightarrow\quad
-u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
-$$
-对报告方向 $w=v(\theta)$，沿 $w$ 取允许的最大斜率即可得到 $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$。柯西不等式取等时，$\theta$ 为 $\alpha_0$ 或其关于 $\pi/2$ 的镜像。以 $\theta=\alpha_0$ 为例，两项界同时取等要求凸包包含 $\cos\epsilon\,v(\alpha_0)$。两个裁剪区间须各贡献一个相反端点，平均后才得到该点。由于正带的两个边界都早于负带的反向代表，可把左端点放在正带、右端点放在反向负带。这恰好给出上面的两个条件。若条件失败，$h$ 在紧区间 $T$ 上取到严格较大的最小值。
-
-对固定报告角，$C_\theta$ 是两个端点线段的平均和，可退化为线段或点。它在上半平面内，赋权范数的最小值出现在边界上。逐边只需比较端点和与 $ax_x=\pm bx_y$ 的交点。若给定角度数据的正弦和余弦均为实代数数，则按裁剪端点切换分段，代入 $t=\tan(\theta/2)$。每一候选值都是分子与分母次数至多为四的有理函数。由可行分段的边界和驻点即可得到全局最小值，驻点方程次数至多为六。 [取等条件、分段与退化情形的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
-
-<a id="ou-fold-touching-bands-margin"></a>
-
-**两条线带相接或分离时的闭式阈值（手工推导）。** 令 $\ell=\pi/2-u$、$\beta=\arctan(b/a)$。当 $D\le\pi/2$ 时，取 $g=\pi/2-D$。两条折线带沿无向角在 $\pi/2$ 两侧相隔 $2g$。在 $\epsilon<G/2$ 下，若 $\epsilon<g$，仅凭无向读数便可区分直达与两类折线。若 $\epsilon\ge g$，则精确得分阈值为 $\delta<D_QH$，其中
-$$
-H=\begin{cases}
-b\cos\ell,&\ell\le\epsilon,\\
-b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
-\end{cases}
-$$
-共报角可取 $\pi/2+r$，$0\le r\le\epsilon-g$。两侧最远的可行偏差为 $-h,k$，其中 $h=\min(\ell,\epsilon-r)$、$k=\min(\ell,\epsilon+r)$，端点平均的纵坐标给出下界。若 $\ell\le\epsilon$，中心报告恰好取到这个界。否则，最不利报告可取 $r=\min(\epsilon-g,\ell-\epsilon)$。在此之前纵坐标随 $r$ 下降，且 $2\epsilon+\ell<\pi/2$ 保证该段的 $r<\pi/8<\beta$，因此它也决定端点平均的赋权范数。若还能继续偏转，右弧保持而左弧收缩，最小范数不降。$\epsilon=g$ 时首次共报，阈值为 $D_Q b\cos g$。 [分离线带、共报边界与匹配见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
-
-<a id="ou-fold-overlap-vertical-margin"></a>
-
-**两条线带重叠时，纵向读数何时决定阈值？（手工推导）** 当 $D\ge\pi/2$，令 $w=D-\pi/2$。两条线带相对于 $\pi/2$ 的偏差分别在 $[-\ell,w]$ 与 $[-w,\ell]$ 内。设 $B=\min(\ell,w+2\epsilon)$、$L=\min(\ell,2\epsilon)$、$K=\min(\ell,\max(0,2\epsilon-\ell))$。同一报告容许的两偏差相差至多 $2\epsilon$。余弦在偏差域内严格凹，所以两种最小纵坐标分别由同侧的一对 $(-B,-w)$ 和异侧的一对 $(-L,K)$ 给出，也可同时反射两对。
-$$
-Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
-H\ge b\min(Y_s,Y_o).
-$$
-当 $Y_s\le Y_o$ 且 $(B+w)/2\le\beta$，或 $Y_o\le Y_s$ 且 $(L-K)/2\le\beta$，下界取等。前一条件检验同侧点对，后一条件检验异侧点对。两种纵坐标打平时，共用同一报告的混合仍无法把横坐标的绝对值降到异侧点对以下。特别地，$\ell\le\beta$ 时，$\delta<D_Q b\min(Y_s,Y_o)$ 是精确判别阈值。这里的 $D_Q$ 沿用同一素数平滑窗。 [端点最小值、取等及混合情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
-
-**裁剪决定的剩余情形（手工推导）。** 若整圆阈值与纵向下界都未取等，恰有 $\ell<\beta+\epsilon$、$2\epsilon<\ell+w$、$B+w>2\beta$。最不利的报告可取在距 $\pi/2$ 为 $r_*=\ell-\epsilon$ 的位置，此时外端点刚进入报告角域。令 $\phi_*=(\ell+w)/2-\epsilon$，则 $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$。在此之前，最优混合得分随报告偏离而不增。越过此点，两段可行弧都收缩，最小赋权范数不降。合并三个情形，可直接用 $\delta<D_QH$ 判别这两条线带。 [闭式阈值、匹配见证与边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189) 若角误差已达 $G/2$，但仍有 $\epsilon<\min\{u,(\pi-D-\eta)/2\}$，则每份报告至多容许两类路径。直达与正折线的任何共报都容许最近相位 $\eta,u$。在同一素数平滑窗下，较优的原生余弦或正弦比较器达到精确得分阈值 $\delta<D_Q\sin(G/2)\max\{a\sin(m/2),b\cos(m/2)\}$。两条折线共报时，正弦比较的半间距至少为 $D_Qb\sin u$，严格大于该阈值。等号处，报告角 $m/2$ 与最近相位对给出歧义。 [直达与折线首次共报的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302370362) 当 $\epsilon\ge u$，角度零的报告同时容许三类路径，精确得分界变为 $\delta<D_Q b(\sin u-\sin\eta)/2$。正弦比较在所有报告上达到该界。反向利用共报的两条折线和直达相位的连续区间，限制任一混合比较的最小类间隔。 [三类共报与最优正弦比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302616889) 三类路径首次共报的角误差是 $\min\{u,(\pi-D-\eta)/2\}$。后一项对应跨过射影角接缝的报告，其角域包含实际相位 $\eta,u,-D$，其中 $-D$ 只在检验角域时换成 $\pi-D$。若 $(\pi-D-\eta)/2\le\epsilon<u$ 且 $D\le\pi/2$，同一报告还容许 $+D$。在此范围内，若余弦分量严格决定直达与折线的阈值，三类共报会降低可容许的得分误差。等角折线 $m=M=2\pi/5$、$\eta=0$ 在首次共报时的精确阈值为 $D_Qb\sin(2\pi/5)/2$。 [跨接缝的首次共报、得分界与算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886153) · [跨接缝区间的精确计算](appendix-a-native-gate-calibration-and-clocks.md#ou-wrapped-fold-algebraic-score)
+在共同直达标架内，困在同一条 Hopf 直线上的两个极点方向可借两次原生参考读数区分。给定折叠角带后，最坏分辨率取决于允许的带是否接触、重叠以及读数角域是否受到裁剪。 <a id="ou-fold-two-native-orientation"></a>[两次参考定向](appendix-g-native-phase-readouts.md#ou-fold-two-native-orientation) · <a id="ou-fold-clipped-native-margin"></a>[已知角带的混合权重](appendix-g-native-phase-readouts.md#ou-fold-clipped-native-margin) · <a id="ou-fold-clipped-margin-equality"></a>[何时达到整圆界](appendix-g-native-phase-readouts.md#ou-fold-clipped-margin-equality) · <a id="ou-fold-touching-bands-margin"></a>[相接或分离的角带](appendix-g-native-phase-readouts.md#ou-fold-touching-bands-margin) · <a id="ou-fold-overlap-vertical-margin"></a>[重叠角带的纵向阈值](appendix-g-native-phase-readouts.md#ou-fold-overlap-vertical-margin)
 
 **保留完整记录时的分辨率。** `ARGUED` 在这对固定时滞中，令 $C$ 表示比较器比特。已知 $C=i$ 后，完整记录 $X$ 的条件律记为 $K_i$，可以保留原始分数和独立抽到的零点标签。只要各路线共用比较器标定、谱样本律与接受方式，路线就只通过点击概率 $p$ 进入记录，给出 $P_p=(1-p)K_0+pK_1$。
 
@@ -475,7 +419,13 @@ $$
 
 节点互异，前 $K$ 个多项式张成所有次数小于 $K$ 的多项式。把基数多项式 $\prod_{\ell\ne i}(x-x_\ell)/(x_i-x_\ell)$ 写成 $\sum_j a_{ij}T_j(x)$，便有 $w_i=\sum_j a_{ij} C_g(j\Delta)$。零时刻的归一化已知，故需 $K-1$ 个额外实数读数。如果只知支撑及归一化、各质量可在单纯形内部自由变化，则少于 $K-1$ 个固定线性读数会留下非零零和核向量。另知边缘质量时，有效未知量可能更少。
 
-若每个非零时刻的读数误差至多为 $\epsilon$，恢复 $w_i$ 的精确最坏误差为 $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$，由各读数误差独立取号达到。这里的放大倍数由增益和采样间距决定。若观察者改为只保存有限个滞后的绝对计数差分布，还能辨认多少制备记忆？
+若每个非零时刻的绝对读数误差至多为 $\epsilon$，估计 $w_i$ 的误差至多为 $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$。若读数误差可独立取号，这一界可以取到。误差放大倍数取决于增益和采样间距给出的节点。谱窗随高度移动时，即使增加读数，也可能难以辨认哪些槽位共用抽取。
+
+**擦去一个素数后的共用读数。** `MODEL / ARGUED` 从 $\{2,3,5,7\}$ 擦去一个已知素数，记余下三者为 $p<q<r$。每轮独立抽取两个正零点纵标 $\Gamma_0,\Gamma_1$，抽样权重是解析重数乘以 $W_T(\gamma)=(1-2|\gamma/T-3/2|)_+$。保留七个有向槽 $pq,pq,pq,qr,qr,qr,rp$ 的顺序。掩码由低位到高位为各槽指定一次抽取，末位固定为零，掩码与纵标独立。假定两端口共享安装相位及输运线因子，且素数 $j$ 处的校准因子为 $e^{2i\Gamma\log j}$。仪器从两个端口各自的无序读数取得平方比 $(z_i\overline{z_j})^2=e^{4i\Gamma\log(i/j)}$。匹配制备下，两条反射腰球路径逐槽同读，因为正交输运线的公共变号在端口比值中抵消。 [腰球路径与端口角色](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
+
+掩码 $7$ 的两个三槽组各用一次不同的抽取，掩码 $63$ 的两组共用一次抽取。末槽在两种掩码下都用 $\Gamma_0$。取前两组各自的首槽之积，记 $\varphi_T(t)=\mathbb E e^{it\Gamma_0}$。掩码 $7$ 给出 $\varphi_T(4\log(p/q))\varphi_T(4\log(q/r))$，掩码 $63$ 给出 $\varphi_T(4\log(p/r))$。当单次抽取的两条边相位在二维环面上取 Haar 均匀分布时，二者的整条记录同分布。
+
+由经典 RH 给出的临界线和尖截断兰道估计，对任一种擦除，若报告总次数至多为 $\lfloor\log T/(4\log 35)\rfloor$ 的全部 Laurent 矩，两种掩码的逐项矩差均为 $O(T^{-1/2}\log T)$，常数对该次数范围内的所有矩一致。两个掩码的点质量在最大范数下相差 $1$，而两份矩报告的中点到各自报告的距离至多为上述上界的一半。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [尖截断兰道估计](appendix-c.md#尖截断的陆道和) · [次数界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365674776)
 
 **同一组零点下的三滞后同读（算例）。** `MODEL` 取前两个正零点纵标 $\gamma_j$ 及其负值，令 $D_j=1/4+\gamma_j^2$。每槽以正比于 $1/D_j$ 的概率选高度，两种符号的边缘概率相同。每批在起点和查询设置各点击两次。给定六态平稳可逆环境 $(i,s)$（$i=0,1,2$，$s=\pm1$），以概率 $q$ 从两个查询槽中等概率选一个槽，否则从两个起点槽中选一个。仅在所选槽且 $i\ne0$ 时，把纵标符号的条件均值调为 $-s/(50b_j)$，其中 $b_j=(8/15)(\gamma_j/D_j+e(\gamma_j))$。纵标区间保证 $b_j>1/50$。其余符号均为等概率。各批在给定环境后用新随机数抽取。控制器知道本路固定的奇误差表 $e$，且 $|e|\le1/1000$。观察者只记录总点击数的边缘律和三个带滞后标签的绝对计数差分布。[@thm-ou-ch03-imported-rh] · [纵标区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
@@ -499,7 +449,15 @@ $$
 2\epsilon(2i\sin(at))^k[2(\cos(bt)-\cos(at))]^{m-k}.
 $$
 
-`ARGUED` 此差在 $t\downarrow0$ 时的首个非零阶为 $2\lceil m/2\rceil$。在有限支撑扰动、所有真边缘相同及全体反号对称的条件下，这是能出现的最低阶。多元指数展开中，任一遗漏某个坐标变量的单项式，其期望差由一个真边缘决定，因而为零。其余单项式总次数至少为 $m$，反号对称又使奇总次数消失。上式给出达到下界的制备。作为另一项模型条件，若预先知道纵标沿路径构成一阶 Markov 链，则起点分布和相邻两段的联合律已足以恢复全程，因为每个正质量状态的转移概率是相邻联合质量除以其边缘质量。
+`ARGUED` 此差在 $t\downarrow0$ 时的首个非零阶为 $2\lceil m/2\rceil$，这是有限支撑扰动、所有真边缘相同及全体反号对称时能出现的最低阶。遗漏某个坐标的单项式由真边缘决定，因而相消。其余单项式总次数至少为 $m$，反号对称又使奇总次数消失。上式达到下界。若预先知道纵标沿路径构成一阶 Markov 链，则起点分布和相邻两段的联合律已足以恢复全程，因为转移概率是相邻联合质量除以其正的起始状态质量。
+
+**参考点漂移下的折叠时钟。** `MODEL / ARGUED / CERT` 对[腰球面上的等长路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)，假设理想测地接合、静态乘积度量、相同的恒定亚光速及共同初始指针的平行输运。以两条不同终端指针的角平分线注册切平面，两路指针的平方分量相同。另设带符号探测器，将相反的横向分量标定为制备 $Re^{\pm ia}$。由 [@thm-ou-ch03-imported-rh] 和 [@ex-ou-first-two-ordinates-prime-certificate] 取首两枚正纵标，设 $a=\gamma_1/24$、$b=\gamma_2/22$。用对称 theta 尾部积分 $M(z)=\int_1^\infty\sum_{n\ge1}e^{-\pi n^2t}(t^{z/2}+t^{(1-z)/2})\,dt/t$，记 $Q(t)=M(1/2+it)/M(1/2)$、$R=Q(a)$、$u=R\cos(2a)$、$v=R\sin(2a)$、$k=Q(b)\sin b$。$M$ 的反射对称性由 [Mellin 重构](lean:D5/S3/Analytic/CompletedZetaMellinReconstruction.completed_zeta_mellin_reconstruction) 给出。
+
+先固定参考点，再等概率抽取两路共用的振子相位 $\pm a$，将两种制备乘以同一个单位复相位因子。第一种制备位于 $(R,0)$ 或 $(u,v)$，第二种位于 $(R,0)$ 或 $(u,-v)$，两路在相反的时钟符号处达到实轴点。三个同时读取的参考通道为 $A=(r,s)$、$B=(j,k+h)$、$C=(l,-k+w)$，每个漂移坐标的绝对值至多为 $\eta=1/20$。每份报告将四点的全部六条平方弦长排序。两路各自的精确报告律相同，当且仅当 $s=0$、$h+w=0$ 且 $j=l$。共同的参考点间弦长在排序表的 $\ell^1$ 距离中相消。
+
+保留共用时钟符号，求两种相位下表距的平均值，并允许每份报告独立地在非负排序表内移动，$\ell^1$ 误差半径为 $\epsilon$。此标定下最坏情形的平均距离为 $2(E-\epsilon)_+$。保持镜像的漂移给出 $E=2v(k-\eta)-(R-u)\eta$，任意共同漂移给出 $E=2v(k-\eta)-(3R-u)\eta$。由纵标区间和 $1-4t^2/121\le Q(t)\le1$，分别得 $1.32<E<1.40$ 和 $1.22<E<1.302$。达到锐阈值时两种相位下的配对报告均可取中点重合。非镜像漂移可能使单个相位更早失去分辨力。
+
+有理算例取 $(R,u,v,k)=(1,5/13,12/13,4/5)$，$A=0$、$B=(1/20,k)$、$C=(-1/20,-k)$。参考点的质心为零，三张表的弦长平方和均为 $407/50$，但以排序表的 $\ell^1$ 距离为代价，两路各自的精确报告律之间的 Wasserstein-1 距离为 $1/13$。估计报告律需要独立试验。探测器、振子和 Mellin 传递均为该几何实验的额外仪器假设。[推导与有理数精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336413437)
 
 若只保存无标号四格记录的六个特征函数读数，两路即使使用相同的逐格输入标签边缘分布，各按本路线的确定性读数函数校准并加噪后，六项报告也可完全相同。测得的单格边缘允许有差别。附录给出两套制备与误差分布，在同一解上逐项核算。 [测量设置与推导](appendix-d-agreement-counts-and-height-reuse.md#ou-four-slot-character-compression)
 
@@ -524,7 +482,11 @@ $$
 M e^{L/2}\mathbb E e^{S/2}-c(L^2+v).
 $$
 
-这是逐点不等式对正概率核取平均的结果。平滑主项需要保留指数矩，取平均后的二次间隙则得到方差修正。若使用两个独立的有界中心化位移，复合窗口的指数矩是两项之积，方差是两项之和。若两段复用同一个等概率正负号，分别移动 $\pm a,\pm b$，复合窗口的指数矩改为 $\cosh((a+b)/2)$，方差改为 $(a+b)^2$；独立时它们分别为 $\cosh(a/2)\cosh(b/2)$ 与 $a^2+b^2$。由此可核查，每一段采用相同边缘平滑宽度仍容许不同的全程余项界。将路径时钟的偏移识别为这里的 $S$ 是另加的仪器假设。
+这是逐点不等式对正概率核取平均的结果。平滑主项保留指数矩，二次间隙得到方差修正。若使用两个独立的有界中心化位移，复合窗口的指数矩是两项之积，方差是两项之和。若两段复用同一个等概率正负号，分别移动 $\pm a,\pm b$，复合窗口的指数矩为 $\cosh((a+b)/2)$，方差为 $(a+b)^2$。独立时这两项分别为 $\cosh(a/2)\cosh(b/2)$ 与 $a^2+b^2$。将路径时钟的偏移识别为这里的 $S$ 是另加的仪器假设。
+
+**有纵坐标误差时的两次标定读数（手工推导，`ARGUED`）。** 以经典 RH 为输入，每个正纵坐标 $\gamma$ 按重数计入。把它移到正实数 $f(\gamma)$，保留原权重 $2/(\gamma^2+1/4)$，并要求 $|f(\gamma)-\gamma|\leq\pi/[3\log\max(2,\gamma)]$。在归一化差额 $M-e^{-t/2}U(e^t)$ 的显式零点和中，以 $\cos(tf(\gamma))$ 代替 $\cos(t\gamma)$。取固定 $h>0$，在 $t=y\pm hye^{-y/2}$ 各读一次并取平均，两次使用同一组重建高度。
+
+在中心时刻 $y$，高度不超过 $e^{y/3}$ 的相位都可以移到 $2\pi$ 的整数倍。在 $\gamma=e^{y/3+u}$、$u>0$ 处，容许的最大相位位移距半圈还差 $\delta=\pi u/(y/3+u)$。残余代价的角平均为 $(\delta-\sin\delta)/\pi$，在 $\delta$ 趋零时按三次方衰减。加权零点计数给出首项系数 $\frac{3\pi}{2}\int_0^\infty u^3e^{-u}\,du=9\pi$。在每个充分靠后的单位窗 $[Y,Y+1]$ 内，除去由原零点谱决定、总长度为 $O(Y^8e^{-Y/3})$ 的例外集，平均差额的下确界渐近于 $9\pi e^{-y/3}/y^2$。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365494068)
 
 <a id="ou-composable-prime-windows"></a>[可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)
 
