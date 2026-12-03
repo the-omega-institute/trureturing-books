@@ -49,6 +49,8 @@ $$
 
 五个时刻的 $21$ 种选择中，有 $13$ 种能区分全部歧义类，含最早的连续五拍。具体可用的序列为 $01234,01235,01246,01345,01346,02345,02356,02456,12345,12346,12356,13456,23456$，每位数字代表一拍。对这些方案，十个点积方程加两个迹条件对每个候选对均只给出一个有理解，且至少一侧有负主子式。其余八种各存在两边半正定的同报告证据。上述最小性针对事前统一选时且仅保留平均点积的观察者，若允许依边界类改变选时或保留逐次制备的数据，则观测任务随之改变。
 
+[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/gram_witnesses.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md) · [35 个精确见证](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/four-tick-witnesses.json)
+
 <a id="mirror-arc-six-segment-swap-pair-clock"></a>
 
 **没有公共方位标尺，怎样实际读取[混合轴实验](#mirror-arc-six-segment-hopf-gram-mixtures)中的点积？** `MODEL / ARGUED` 假设源可以用同一个随机单位轴 $u$ 同时制备两个量子比特，给定 $u$ 时双体态为乘积态。两个副本沿同一条候选路线分别走到第 $i,j$ 拍，使其布洛赫向量成为 $a=R_i u$ 和 $b=R_j u$，然后一起送至交换测量。令 $F$ 为交换两比特的算子，$\rho_a=(I+a\cdot\sigma)/2$。恒等式 $\operatorname{tr}(F(\rho_a\otimes\rho_b))=\operatorname{tr}(\rho_a\rho_b)=(1+a\cdot b)/2$ 给出反对称结果的概率。对制备取平均后，
@@ -74,3 +76,5 @@ $$
 `CERT / NUM` 七拍中任取六拍，记路线 $a$ 的十五个归一化非对角格拉姆读数为 $D_a w$，其中 $w$ 为 $W$ 的六个独立矩阵元。对每个取时方案与每对同边界候选 $(a,b)$，将 $[D_a,-D_b]$ 乘以 $1296$ 后作整数或有理行消元，$7\times152$ 个矩阵均有列秩十二。因而两条路线读数的线性空间只在原点相交。若 $\eta>0$，精确报告既能选定路线，也能从该路线唯一解出的 $W$ 的迹读回共轴率。$\eta=0$ 时，各路线给出同一个零报告。
 
 对于上述已知类内的两条候选，若读前六拍，可量化信号变弱时的误差容限。对真路线先令 $\operatorname{tr}W=1$，放宽半正定；另一候选矩阵允许任意对称矩阵。用迹条件消去一个对角元后，十五维报告差写作 $d+Lx$，其中 $x$ 有十一个自由元。求 $d$ 到 $L$ 列空间的正交残差，将其长度除以 $2\sqrt{15}$。遍历 $304$ 个有序候选对，最小值在 $(0.02340571,0.02340572)$。另一候选的读数空间对缩放封闭，故真共轴率为 $\eta$ 时，闭均方根误差小于 $0.02340571\,\eta$ 足以用最近子空间辨路。即使解码时尚不知道 $\eta$，仍可使用同一个解码器；若要预先保证固定的绝对误差容限，就需要 $\eta$ 的正下界。
+
+[可执行复算](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/shared_axis_rank.py) · [输入表、SHA-256 与复算命令](https://github.com/the-omega-institute/trureturing-books/blob/bae4a910719dfd4b069fee1d469f97b9b2a8d892/books/omega-unification/replay/route-readout-certificates/README.md)

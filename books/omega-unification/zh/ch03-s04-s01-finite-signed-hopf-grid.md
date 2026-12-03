@@ -367,11 +367,13 @@ $$
 
 ## 由相位采样恢复门作用 {#ou-finite-hopf-phase-sample-identification}
 
-以下相位采样共用[四组带标签的轴对读数](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)，依次取 $(i,i),(j,j),(j,k),(i,j)$。
+`MODEL` 以下相位采样共用[四组带标签的轴对读数](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)，依次取 $(i,i),(j,j),(j,k),(i,j)$。
 
-**三个定速相位能确认哪一类门作用？** 取已知自旋子 $q_*$，沿固定轴 $i$ 用 $q(t)=q_*\exp(it/2)$ 制备，再在每个相位对同一未知双侧 Hurwitz 作用重复这四组已标号读数。这里 $t$ 是旋转角。任一不平衡读数都是 $A+B\cos t+C\sin t$，因为右因子使 $R_{q_*}$ 的后两列绕第一列旋转。三个等间距相位 $t_k=\phi+2\pi k/3$ 由权重 $(1+2\cos(t-t_k))/3$ 恢复这一函数。三权之和为一，至多一个为负，且每个至少为 $-1/3$，故误差放大率最大为 $5/3$。在已知公共相位 $\phi$ 时，若 $q_*$ 上四读数的不平衡间距为 $\Delta_*$，三相位合计十二读数的间距至少为 $3\Delta_*/5$。
+`MODEL` **三个定速相位能确认哪一类门作用？** 取已知自旋子 $q_*$，沿固定轴 $i$ 用 $q(t)=q_*\exp(it/2)$ 制备，再在每个相位对同一未知双侧 Hurwitz 作用重复这四组已标号读数。这里 $t$ 是旋转角。对 $(A,B)\in A_4\times A_4$，记 $M=R_{q_*}$，取 $AMR_i(t)B^{\mathsf T}$ 的相应矩阵元作为有号不平衡读数 $2\kappa-1$。
 
-**三相位为什么取等间隔？** 对三个互异采样点 $t_j$，任意一次三角谐波的插值权为
+`ARGUED` 任一不平衡读数都是 $a+b\cos t+c\sin t$，因为右因子使 $R_{q_*}$ 的后两列绕第一列旋转。三个等间距相位 $t_k=\phi+2\pi k/3$ 由权重 $(1+2\cos(t-t_k))/3$ 恢复这一函数。三权之和为一，至多一个为负，且每个至少为 $-1/3$，故误差放大率最大为 $5/3$。在已知公共相位 $\phi$ 时，若 $q_*$ 上四读数的不平衡间距为 $\Delta_*$，三相位合计十二读数的间距至少为 $3\Delta_*/5$。
+
+`ARGUED` **三相位为什么取等间隔？** 对三个互异采样点 $t_j$，任意一次三角谐波的插值权为
 $$
 \ell_j(t)=
 \frac{\sin((t-t_k)/2)\sin((t-t_l)/2)}
@@ -379,7 +381,7 @@ $$
 $$
 两正弦之积给出常数项与一次谐波，代入三个采样点即得所需插值。逐项有界误差在 $t$ 处的最大放大倍数是 $\sum_j|\ell_j(t)|$。取最大相邻圆周空隙 $\Delta\ge2\pi/3$，把中点转到零，端点记作 $\pm\Delta/2$。此时第三点的插值权为负，绝对值至少是 $\tan^2(\Delta/4)\ge1/3$，因为分子绝对值为 $\sin^2(\Delta/4)$，分母至多为 $\cos^2(\Delta/4)$。由三权之和为一，最大放大倍数至少为 $5/3$。只要间隔不全相等，最大空隙便严格大于 $2\pi/3$，下界也严格增大。三等间隔在整体转动意义下唯一达到最小值。这个最优性针对所有一次谐波的插值误差。
 
-**增加相位采样能降低多少最坏误差？** 取 $n\ge3$ 个互异相位，设 $f(t)=a+b\cos t+c\sin t$ 的逐点采样误差绝对值至多为 $\epsilon$。最坏相位的最小预测误差是 $\epsilon K$，其中 $K$ 是各采样值绝对值至多为一的一次谐波所能达到的最大 $\|f\|_\infty$。观测值全为零时，互为相反数的两个极值信号都可行。对任何观测值，两个可行信号之差在采样点的绝对值至多为 $2\epsilon$。取目标相位上可行值区间的中点即达到误差界。
+`ARGUED` **增加相位采样能降低多少最坏误差？** 取 $n\ge3$ 个互异相位，设 $f(t)=a+b\cos t+c\sin t$ 的逐点采样误差绝对值至多为 $\epsilon$。最坏相位的最小预测误差是 $\epsilon K$，其中 $K$ 是各采样值绝对值至多为一的一次谐波所能达到的最大 $\|f\|_\infty$。观测值全为零时，互为相反数的两个极值信号都可行。对任何观测值，两个可行信号之差在采样点的绝对值至多为 $2\epsilon$。取目标相位上可行值区间的中点即达到误差界。
 
 设方向 $\phi$ 及其对径点到最近采样点的距离为 $x,y$。对 $r\ge0$，读数 $a+r\cos(t-\phi)$ 的全部样本在 $[-1,1]$ 内，恰当且仅当 $a+r\cos x\le1$ 和 $a-r\cos y\ge-1$。最大化 $a+r$ 得
 
@@ -397,23 +399,65 @@ $$
 
 末项不等式来自 $\tan$ 在 $[0,\pi/8]$ 上的凸性。$x$ 更大时改用递增下界 $F(x,0)$。因此对每个 $n$，等间隔在整体转动意义下唯一达到最小增益。这里的误差指一次谐波在指定相位的预测误差。
 
-若公共相位未知，记 $x=R_{q_*}i$，并假定其三个绝对坐标两两不同且都为正。四组读数覆盖三列。样本均值恰好找出右侧循环置换送到的常值列，任一常值读数的绝对值再找出左侧循环置换。比较余下的振荡读数，若同一条记录可由两组参数给出，则两相位之差模 $2\pi$ 为 $0$ 或 $\pi$，对应的轴符号由四组配对唯一确定。差为 $\pi$ 时，右因子从 $B$ 变为 $Bi$，因为 $q(t+\pi)=q(t)i$。于是读数确定门与相位的这项等价类。
+`ARGUED` 若公共相位未知，记 $x=R_{q_*}i$，并假定其三个绝对坐标两两不同且都为正。四组读数覆盖三列。样本均值恰好找出右侧循环置换送到的常值列，任一常值读数的绝对值再找出左侧循环置换。比较余下的振荡读数，若同一条记录可由两组参数给出，则两相位之差模 $2\pi$ 为 $0$ 或 $\pi$，四组配对连通两条已测行与三列。吸收共同相差后，每条边的相对行、列符号相同。三个列符号的乘积为正，因而这些相对符号全为正。相位平移 $\pi$ 等价于把右旋转 $B$ 换成 $BR_i(\pi)$，因为 $R_i(\pi)$ 等于其逆。于是读数确定门与相位的这项等价类。
 
-令 $\mu=\min_r|x_r|$，$\eta=\min_{r\ne s}\bigl||x_r|-|x_s|\bigr|$，$m=\sqrt{1-\max_r|x_r|^2}$。即使两个候选各取不同的公共相位，不同门等价类的读数也至少相差 $\min(\mu,\eta,\sqrt{3/2}\,m)$。常值列或左循环置换不合时，均值分别给出前两个界。若二者相合且常值符号一致，两个不等价门的振荡读数必同时出现相对正号和负号。于是其中一个振幅差至少为 $\sqrt2\,m$，三相位中至少有一个读出该振幅的 $\sqrt3/2$。常值符号不合时，均值相差至少 $2\mu$。这里有正间距的是有限个门等价类，公共相位本身连续变化。
+`ARGUED` 令 $\mu=\min_r|x_r|$，$\eta=\min_{r\ne s}\bigl||x_r|-|x_s|\bigr|$，$m=\sqrt{1-\max_r|x_r|^2}$。即使两个候选各取不同的公共相位，不同门等价类的读数也至少相差 $\min(\mu,\eta,\sqrt{3/2}\,m)$。常值列或左循环置换不合时，均值分别给出前两个界。若二者相合且常值符号一致，两个不等价门的振荡读数必同时出现相对正号和负号。至少一条差谐波的振幅不小于 $\sqrt2\,m$，三个样本中至少一个的绝对值不小于该振幅的 $\sqrt3/2$。这是因为相位差为 $\Delta$ 时，$|1-e^{i\Delta}|$ 与 $|1+e^{i\Delta}|$ 的平方之和为 $4$。三个采样相位取模 $\pi$ 后等间隔，必有一个与余弦绝对值的峰相距至多 $\pi/6$。常值符号不合时，均值相差至少 $2\mu$。这里有正间距的是有限个门等价类，公共相位本身连续变化。 [相对符号与绝对采样界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044) [三次采样的绝对值界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7336339728)
 
-取 $q_*=(2,-13,-5,-2)/\sqrt{202}$，常值坐标的三个绝对值是 $(144,122,72)/202$。理想模型里，逐读数记忆份额误差小于 $11/404$ 可确定门等价类。在尺度 $N>1$ 上将理想制备舍入到 $D_4$。若四个最邻近整数之和为奇数，把舍入误差最大的坐标调到最近的异奇偶整数。若最大误差为 $d\le1/2$，欧氏误差平方至多 $4d^2+1-2d\le1$，归一化造成的记忆份额误差至多 $1/N$。
+`ARGUED` 对三个坐标均非零且绝对值不全相等的单位方向，即使其中两个绝对值相等，振荡幅度仍能区分左循环。将 $a_r=\sqrt{1-x_r^2}$ 排为 $a_{(1)}\le a_{(2)}\le a_{(3)}$，令 $\delta=\max(a_{(2)}-a_{(1)},a_{(3)}-a_{(2)})$。若右循环相同而左循环不同，两条被测行各有振荡设置，比较幅度时用到三循环的两条不同边。三条边的绝对差是两个相邻差及其和，所以至少一条被测边的绝对差不小于 $\delta$。差谐波的振幅至少为这个绝对差，三个样本中至少一个的绝对值不小于该振幅乘 $\sqrt3/2$。前面的均值和符号检验仍然适用。$144$ 门分成 $72$ 个二元类，不同类的记录在最大坐标差下的最小间距至少为 $D=\min(\mu,\sqrt3\,\delta/2,\sqrt{3/2}\,a_{(1)})>0$。[配对证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334086279) [原间距推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044) [差谐波取绝对值的勘误](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7336339728)
 
-**公共相位未知时怎样认出门等价类？** 对 $72$ 个门等价类各选一个代表。它的十二项理想记忆份额都有形式 $a_\ell+b_\ell\cos\phi+c_\ell\sin\phi$。设实测份额为 $m_\ell$，每项总误差上界为 $\epsilon$。在单位圆上求同时满足这些闭不等式的 $(x,y)$
+`CERT` 整数四元数种子 $(5,0,-1,2)$ 给出方向 $x=(2,2,1)/3$，三个振幅平方排序后为 $(5,5,8)/9$。下界 $D$ 的最小项是 $\sqrt3\,\delta/2$。（`ARGUED`）对此种子的四组设置和三个等分相位，代入四分之一间距判据可知，每项记忆份额误差严格小于 $D/4=\sqrt3(2\sqrt2-\sqrt5)/24$ 即可分辨门类。[种子的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044)
+
+`ARGUED` 三个坐标非零的有理方向可从体对角线以外任意逼近该线，从而使这个辨识实验的实际间距也趋于零。令 $d$ 是各坐标符号与 $x$ 相同的单位体对角方向，$P$ 是固定 $d$ 的非平凡四面体三循环。在体对角线外，门 $(I,I)$ 与 $(P,I)$ 的左循环不同，因而分属两类。通过校正公共相位，门 $(I,I)$、$(P,I)$ 的逐项有号不平衡读数差的绝对值至多为 $\|x-Px\|=\sqrt3\sin\angle(x,d)$：将 $x$ 转到 $Px$ 的最小角旋转作用于整个标架后，两种制备仅余一个绕第一轴的角差。[实际间距上界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044)
+
+`MODEL` 将同样的带标签读数延伸到第一列为单位体对角 $x=d$ 的实制备标架。
+
+`ARGUED` 在 $x=d$ 时，$P$ 本身也可被相位吸收。均值仍确定右循环，右乘 $(P,I)$ 的幂可对齐左循环，常值与振荡的符号检验随后只留下共同的右半转。每类恰含由 $(P,I)$ 与 $(I,R_i(\pi))$ 生成的子群的六个右乘选择。所得 $24$ 条相位曲线两两不交且都紧，因此在精确体对角方向上不同类之间有正间距。[体对角分类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334108632)
+
+`CERT` 对代表方向 $x=(1,1,1)/\sqrt3$，把相对谐波相位记成模 $12$ 的整数，有限复算得到 $24$ 个六元类。（`ARGUED`）上述稳定子论证覆盖全部单位体对角方向。[模 $12$ 精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334108632)
+
+`CERT` 标定种子 $q_*=(2,-13,-5,-2)/\sqrt{202}$ 对 $i$ 作四元数共轭，分子为 $(202-2(25+4),2(65-4),2(26+10))=(144,122,72)$。一般位置下界乘以 $202$ 后的三项是 $72,22,\sqrt{3(202^2-144^2)/2}$，最小项为 $22$。（`ARGUED`）对此种子的四组设置和三个等分相位，每项记忆份额误差严格小于 $11/404$ 即可分辨门类。[一般位置的标定计算](https://github.com/the-omega-institute/trureturing-books/blob/5872a9ddbe31a1848008b33c0b3e31cf913de44a/books/omega-unification/zh/ch03-s04-s01-finite-signed-hopf-grid.md#L269)
+
+`MODEL` 在尺度 $N>1$ 上将理想输入舍入到 $D_4$。若四个最邻近整数之和为奇数，把舍入误差最大的坐标调到最近的异奇偶整数。（`ARGUED`）若最大误差为 $d\le1/2$，则欧氏误差平方至多 $4d^2+1-2d\le1$，设理想的缩放单位旋子为 $Nq$，舍入向量为 $p\ne0$。$q$ 与 $p$ 的夹角正弦等于 $Nq$ 到 $p$ 所在直线的距离除以 $N$，所以至多为 $1/N$。每项记忆份额都是单位旋子在一个固定平面上的投影长度平方。两个单位旋子的秩一投影之差的算子范数等于上述正弦，而平面投影的概率差至多为该范数。
+
+`ARGUED` **公共相位未知时怎样认出门等价类？** 按已知制备方向分组，每类只取一个代表。三个坐标均非零且绝对值不全相等时取 $72$ 个二元类，实单位体对角方向取 $24$ 个六元类。每个代表的十二项理想记忆份额都有形式 $a_\ell+b_\ell\cos\phi+c_\ell\sin\phi$。设实测份额为 $m_\ell$，每项总误差上界为 $\epsilon$。在单位圆上求同时满足这些闭不等式的 $(x,y)$
 $$
 m_\ell-\epsilon\le a_\ell+b_\ell x+c_\ell y\le m_\ell+\epsilon.
 $$
-先核对常值不等式，再试 $(1,0)$ 和其余边界直线与单位圆的交点。每个候选至多试 $49$ 点。若有可行相位而 $(1,0)$ 不可行，则单位圆上的可行闭集有边界点，那里至少有一条非恒定不等式取等。故枚举也能找到切点及孤立解。对整数制备和精确三等分相位，系数属于 $\mathbb Q(\sqrt3)$。有理读数与误差界可用二次扩域中的符号比较完成检验。总误差低于等价类不平衡间距的四分之一时，恰有一个类通过检验。
+`ARGUED` 先核对常值不等式，再试 $(1,0)$ 和其余边界直线与单位圆的交点。每个候选至多试 $49$ 点。若有可行相位而 $(1,0)$ 不可行，则单位圆上的可行闭集有边界点，那里至少有一条非恒定不等式取等。故枚举也能找到切点及孤立解。对整数四元数种子和精确三等分相位，系数属于 $\mathbb Q(\sqrt3)$。在实单位体对角方向，可取三列为 $(1,1,1)/\sqrt3$、$(2,-1,-1)/\sqrt6$、$(0,1,-1)/\sqrt2$ 的参考标架，按方向改动各行符号，并在需要时翻转末列以保持定向。此时系数属于 $\mathbb Q(\sqrt2,\sqrt3)$，因为绕第一列选取其他参考标架只会平移未知相位。实测读数和误差界为有理数时，可对每个圆交点在相应数域内添入所需的平方根，再精确比较符号。若记录由某个候选门按上述模型以共同相位生成，且每项总误差低于当前方向上不同类的有号不平衡读数间距的四分之一，则恰有一个类通过检验。若有两个类通过检验，对应理想记录在每项记忆份额上至多相差 $2\epsilon$，在每项不平衡读数上就至多相差 $4\epsilon$。
 
-重复使用同一实际零点纵坐标 $\gamma$ 时，指定相位律为 $t=\phi+\gamma s$。取 $\widehat\gamma>0$，并指定三个延迟 $s_k=2\pi k/(3\widehat\gamma)$，其中 $k=0,1,2$。估计误差 $|\gamma-\widehat\gamma|\le d_\gamma$ 造成的记忆份额误差至多 $2\pi d_\gamma/(3\widehat\gamma)$。用[附录的零点区间](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-smoothed-formula)取中点，$d_\gamma\le10^{-13}$。尺度 $N=64$ 和仪器误差 $1/128$ 连同这项时钟误差低于 $11/404$。应用到物理圆弧需要能重复实现这里指定的制备、输运与读数。
+`MODEL` 在各次读数中保留首个正零点的纵坐标 $\gamma$，指定相位律 $t=\phi+\gamma s$。用标定所得的正估计 $\widehat\gamma$ 设置延迟 $s_k=2\pi k/(3\widehat\gamma)$，其中 $k=0,1,2$。
 
-一个原生右卦总会循环移动无向坐标轴。制备侧的两个右卦若循环方向相反，便恢复固定轴的时钟等价，有序双门中恰有一半满足这个条件。单轴读出对一般三元输运留下纬圈歧义，相对旋转探测能校准这项缺失。 [双门时钟等价与霍普夫输运](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)
+`ARGUED` 若 $|\gamma-\widehat\gamma|\le d_\gamma$，相位误差至多为 $4\pi d_\gamma/(3\widehat\gamma)$。记忆份额对相位的导数绝对值至多为 $1/2$，因而份额误差至多为 $2\pi d_\gamma/(3\widehat\gamma)$。
 
-在同一有向标架中读取两枚固定双侧门。当两轮制备相位的短弧距离严格小于半圈，两个读数可以反演模三两类的算术权重。若两轮起始相位只有近似相同，误差增益由允许的制备角决定。 [两枚原生门的有向权重读数](ch03-s04-s04-prime-frequency-clock-filters.md#ou-two-gate-directed-weight-readout)
+<a id="ou-hopf-first-ordinate-certificate"></a>
+
+`CERT` 取精确十进制有理数 $a=14.1347251417346$ 与 $b=14.1347251417348$。用 FLINT 3.6.0 以 128 位精度对 $t=a,b$ 复算 $Z(t)=\operatorname{Re}(e^{i\theta(t)}\zeta(1/2+it))$，其中 $\theta(t)=\operatorname{Im}\log\Gamma(1/4+it/2)-(t/2)\log\pi$，取解析对数 Gamma 函数。两值分别为负、正。再用 Python-FLINT 0.9.0 的 `arb.zeta_nzeros()` 在高度 $a$ 与 $b$ 求按重数计的零点数，分别为 $0$ 与 $1$。由此将首个正零点纵坐标包围在 $(a,b)$ 内。[FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+
+~~~python
+from flint import acb, arb, ctx, fmpq
+ctx.prec = 128
+
+def check_height(numerator):
+    t = arb(fmpq(numerator, 10**13))
+    theta = acb(arb(1)/4, t/2).lgamma().imag - t * arb.pi().log()/2
+    value = (acb(0, theta).exp() * acb(arb(1)/2, t).zeta()).real
+    return value, t.zeta_nzeros()
+
+za, na = check_height(141347251417346)
+zb, nb = check_height(141347251417348)
+assert za < 0 < zb and (na, nb) == (0, 1)
+assert 2 * arb.pi() < 3 * arb(fmpq(141347251417347, 10**13))
+budget = fmpq(1, 64) + fmpq(1, 128) + fmpq(1, 10**13)
+assert budget == fmpq(234375000001, 10**13) < fmpq(11, 404)
+~~~
+
+`CERT` 取中点 $\widehat\gamma=(a+b)/2$，得到 $d_\gamma\le10^{-13}$ 且 $2\pi/(3\widehat\gamma)<1$。（`MODEL`）取尺度 $N=64$，仪器逐项误差至多为 $1/128$。（`CERT`）舍入、定时与仪器三项合计的逐读数误差界为 $234375000001/10^{13}<11/404$。（`ARGUED`）在此整数标定种子、三个等分目标相位和十二项读数的模型下，该预算满足唯一分辨门类的条件。[首个正零点的区间复算](#ou-hopf-first-ordinate-certificate)
+
+`MODEL` 实际应用需要可重复的制备、输运和读数。若用有限次抽样估计份额，抽样误差也须计入逐项总误差。
+
+`ARGUED` 一个原生右卦总会循环移动无向坐标轴。对前述非零坐标、绝对值不全相等的方向，制备侧的两个右卦若循环方向相反，便恢复固定轴的时钟等价，有序双门中恰有一半满足这个条件。单轴读出对一般三元输运留下纬圈歧义，相对旋转探测能校准这项缺失。 [双门时钟等价与霍普夫输运](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence) [制备侧双门计数](https://github.com/the-omega-institute/trureturing-books/blob/5872a9ddbe31a1848008b33c0b3e31cf913de44a/books/omega-unification/zh/appendix-a-native-gate-calibration-and-clocks.md#L855-L857) [配对与插门判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334086279)
+
+`MODEL` 在同一算术截点，使用链接所列的两枚双侧门。两轮都在同一有向标架中记录三分量读数。（`ARGUED`）当两轮制备相位的短弧距离严格小于半圈，两个读数可以反演模三两类的算术权重。若两轮起始相位只有近似相同，误差增益由允许的制备角决定。 [两枚原生门的有向权重读数](ch03-s04-s04-prime-frequency-clock-filters.md#ou-two-gate-directed-weight-readout)
 
 <a id="finite-phase-native-four-path-phase-witness"></a>
 
