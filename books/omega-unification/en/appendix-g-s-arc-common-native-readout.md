@@ -432,6 +432,19 @@ The [five readings](#ou-octant-positive-mass-window) can all use primitive rays.
 
 **Which right angles survive the inherited metric?** Let $B$ be the ordered column matrix of a level-three child and $G=B^{\mathsf T}B$. Map the three rays through $B$ into the parent and normalize their lengths. The corner remains right exactly when $G_{22}G_{13}-G_{12}G_{23}=0$. Of the 64 addresses, precisely `100,101,111,121,122` satisfy this condition. The minor is positive at 51 others and negative at eight. At $k=1$ the direct clock minus the sum of the leg clocks is $-\log(714/713)$ for `310` and $\log(507/506)$ for `313`. The opposite signs give two explicit observational cuts. When the local coordinates carry the original metric, the Gram matrix determines which observer still reads a right angle at this corner. [Ray construction, enumeration and error bounds](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7389031812)
 
+<a id="ou-octant-inherited-clock-aperture"></a>
+
+**How much clock gain reaches the first prime inside a child?** `MODEL / ARGUED` Take two rays in a [child with the inherited metric](#ou-octant-rational-reference-legs). The instrument reads their opening angle $\theta$ as $-g\log\cos\theta$ with gain $g>0$. For its three unit vertices $c_1,c_2,c_3$, put $\mu=\min_{i<j}c_i\cdot c_j$. The normalized inner product of any two nonnegative combinations is at least $\mu$, and a minimizing vertex pair attains equality. The largest native delay in the child is therefore $-\log\mu$. Among the 64 level-three cells, the six widest have $\mu^2=81/100$ and the six narrowest have $\mu^2=121/126$. The widest are `000,003,111,113,222,223`. The narrowest are the six permutations of `012`.
+
+| Target reading | Minimum gain in at least one level-three child | Minimum common gain attaining the target in every child |
+| --- | ---: | ---: |
+| First compatible spectral delay $s_0$ for `310/313` | $1.37446801$ | $7.15286684$ |
+| First prime delay $\log2$ | $6.57881348$ | $34.23679310$ |
+
+Each entry approximates the target delay divided by the corresponding aperture $-\log\mu$. The first-zero-only reading of the free-phase instrument first reaches the threshold at $s_0=\arccos(1-35/24)/\gamma_1$. At smaller delays the full-spectrum loss stays below $1.20889$ and the first-zero response stays below $35/24$, so every mixture is below threshold. The right column allows a different ray pair in each cell. At the critical common gains all 64 cells admit integer witnesses. For example, vertices $(4,2,1),(2,1,1)$ of the narrowest cell `012` have dot product 11 and squared norms 21 and 6. Their squared cosine is $121/126$. Boundary rays are included in this comparison.
+
+The spherical diameter in §30.7 gives $\log(1+L^{-2})$ as the widest aperture over all cells at depth $L\ge1$. The minimum gain for a fixed target delay $s>0$ is $g_L=s/\log(1+L^{-2})$, so $sL^2\le g_L\le s(L^2+1)$. For $h$ three-level frames use $L=3h$. A fixed absolute error in the native delay is multiplied by $g_L$. At the greatest opening angle $\theta_L$, the local sensitivity to an angular error is $g_L\tan\theta_L\sim\sqrt2\,sL$. The two rates refer to errors entering at different stages of the clock. [Aperture bounds, rational witnesses and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7389414488)
+
 <a id="mirror-arc-octant-endpoint-bayes-length-error"></a>
 
 **With only the full endpoint available, what is the smallest average error in judging one traversal versus two?** `MODEL / ARGUED` Give each length probability $1/2$ and, conditional on length, sample gates independently and uniformly. The observer is given the complete endpoint operator, with a choice of retaining its global sign. The [ten two-step realizations of each gate](#mirror-arc-octant-each-gate-ten-two-step-words) give the following optimal error probabilities.
