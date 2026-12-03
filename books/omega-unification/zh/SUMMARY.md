@@ -130,6 +130,7 @@
     - [球冠在坐标盒中的分辨距离](appendix-g-spherical-cap-box-distance.md)
     - [原生横向探针的分辨率](appendix-a-native-transverse-probe-resolution.md)
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)
+    - [直角接合的平面比较](appendix-g-planar-right-angle-comparisons.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
     - [圆弧体上的有向直角对角线](appendix-g-oriented-right-angle-diagonals.md)

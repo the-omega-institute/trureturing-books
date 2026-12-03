@@ -1,5 +1,4 @@
 # G.8 霍普夫纤维的原生门计时
-
 在霍普夫投影下，同一根纤维上的旋子共享一个基球读数。第三章的球面钟给出立体投影图上的长度密度 $c/(1+|z|^2)$。这里固定标准水平分布，再沿指定的旋子弧测量用时。[返回第三章的计时实验](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-fiber-clock-readouts)。
 
 ## 四门闭路量出两个尺度 {#ou-fiber-clock-circuits}
@@ -976,6 +975,8 @@ $$
 另见 [任意带宽的四项读数与闭误差反演](appendix-g-native-phase-readouts.md#ou-four-exposure-wide-band)与[制备之间的右相位重置](appendix-g-native-phase-readouts.md#ou-fiber-clock-exposure-resets)。
 
 [实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) 延续几何构造与精确法线时钟。
+
+<a id="ou-fiber-planar-navigation"></a>[直角接合处的平面比较](appendix-g-planar-right-angle-comparisons.md#ou-fiber-planar-comparison-fibers)给出四项平面读数、镜像歧义及锐反演界。
 
 ## 极小圆弧体的全局有理射影反射 {#ou-revolved-projective-reflection}
 

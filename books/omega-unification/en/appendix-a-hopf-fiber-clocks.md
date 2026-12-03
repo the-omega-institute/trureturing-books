@@ -1,5 +1,4 @@
 # G.8 Timing the Hopf Fiber with Native Gates
-
 Spinors on a single Hopf fiber share a reading on the base sphere. The spherical clock in Chapter 3 assigns length density $c/(1+|z|^2)$ in a stereographic chart. We fix the standard horizontal distribution and measure time along prescribed spinor arcs. [Return to the clock experiments in Chapter 3](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-fiber-clock-readouts).
 
 ## Two length scales from four-gate circuits {#ou-fiber-clock-circuits}
@@ -976,6 +975,8 @@ For $0<\epsilon\le2/9$, let $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$ and $
 See also [four exposures over arbitrary height bands](appendix-g-native-phase-readouts.md#ou-four-exposure-wide-band) and [right-phase resets between preparations](appendix-g-native-phase-readouts.md#ou-fiber-clock-exposure-resets).
 
 [Actual arc-body registration and tangent transport](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) continues the geometric construction and its exact normal clock.
+
+<a id="ou-fiber-planar-navigation"></a>[Planar comparisons at a right-angle join](appendix-g-planar-right-angle-comparisons.md#ou-fiber-planar-comparison-fibers) covers the four planar reports, their reflection ambiguity and the sharp inverse bound.
 
 ## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
 

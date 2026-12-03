@@ -130,6 +130,7 @@
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
     - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
     - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)
+    - [Planar Comparisons at a Right-Angle Join](appendix-g-planar-right-angle-comparisons.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
     - [Oriented Right-Angle Diagonals on the Arc Body](appendix-g-oriented-right-angle-diagonals.md)
