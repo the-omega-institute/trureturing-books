@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "95c3805fc55a31b4d5cdb994d1612338de949c80",
-  "pinned_at": "2026-12-03T00:25:46Z",
+  "commit": "c359c572d420ea4cb26f1e42fffa4bc80b04232f",
+  "pinned_at": "2026-12-03T01:25:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1728,7 +1728,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
       "kind": "theorem",
-      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
+      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
       "line": 817,
       "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)"
     },
@@ -1736,7 +1736,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one",
       "kind": "theorem",
-      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
+      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
       "line": 786,
       "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v"
     },
@@ -1744,7 +1744,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_injective_iff",
       "kind": "theorem",
-      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
+      "statement_id": "sha256:afa41f5de2c5668a9e40e13f9c7e8797c0a2dc7022efee5f0ee40b14dab5a7a6",
       "line": 758,
       "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0"
     },
@@ -14675,6 +14675,32 @@
       "statement_id": "sha256:f0aabd36edc3ec9ac55db324ba37152765760b0ea5b8ccd150559c810b97ccce",
       "line": 465,
       "signature": "theorem stable_reconstruction (p : Fin 64 → ℝ) (y : Fin 54 → ℝ) (epsilon : ℝ) (hy : ‖y - readings *ᵥ p‖ ≤ epsilon) : ∃ q : Fin 64 → ℝ, margins *ᵥ q = margins *ᵥ p ∧ readings *ᵥ q = y ∧ ‖q - p‖ ≤ 600000 * epsilon ∧ ∀ r : Fin 64 → ℝ, margins *ᵥ r = margins *ᵥ p → readings *ᵥ r = y → r = q"
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.adaptive_readings_with_delay_not_injective": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelay.adaptive_readings_with_delay_not_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:a7230a4cc57a3694cf2e9f46bdce5f887a4bc07ab5b2e7c061a085d7a45f4a64",
+      "line": 161,
+      "signature": "theorem adaptive_readings_with_delay_not_injective (step : List ℝ → ℝ) (n : ℕ) (hn : n ≤ 54) (p : Fin 64 → ℝ) (hp : ∀ j, 0 < p j) {bound offset ε : ℝ} (hb : 0 < bound) (ho : |offset| ≤ bound) (hε : 0 < ε) : ∃ (q : Fin 64 → ℝ) (offset' : ℝ), margins *ᵥ q = margins *ᵥ p ∧ |offset'| ≤ bound ∧ |offset' - offset| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ offset' ≠ offset) ∧ transcript step p offset n = transcript step q offset' n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.fixed_schedule_identifies": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockDelay.fixed_schedule_identifies",
+      "kind": "theorem",
+      "statement_id": "sha256:a7230a4cc57a3694cf2e9f46bdce5f887a4bc07ab5b2e7c061a085d7a45f4a64",
+      "line": 436,
+      "signature": "theorem fixed_schedule_identifies {p q : Fin 64 → ℝ} {x y : ℝ} (hp : 0 < p 63) (hq : 0 < q 63) (hx : |x| ≤ offsetBound) (hy : |y| ≤ offsetBound) (hm : margins *ᵥ p = margins *ᵥ q) (hmain : ∀ i, mean p x (mainCommand i) = mean q y (mainCommand i)) (hextra : mean p x extraCommand = mean q y extraCommand) : p = q ∧ x = y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
