@@ -43,6 +43,50 @@ $$
 
 给表列纵坐标各取半径 $3\cdot10^{-9}$ 的区间，向外舍入求配对权重和，并取 $U_H=0.04614-\inf Z_H$。两次截断的最后一个正纵坐标分别约为 $9998.85$、$74920.83$。直接核验有限目录的预测时，令 $C_H(x)=2\sum_{\gamma>0}^{H}w_\gamma(\cos(h\gamma)-\cosh h)\cos(x\gamma)$，其中 $w_\gamma=2/(1+\gamma^2)$。在每个中心计算 $(C_H(x)-C_H(v)+I_h(x)-I_h(v))/\sinh h$，再对二阶矩阵求逆。为包住各背景积分，将 $[-h,h]$ 等分为 512 个闭区间，在每段求被积函数的区间包络，乘以段宽后相加。取前 $100000$ 对时，两个无噪声反推强度分别落在 $(0.61462,0.61868)$ 与 $(0.12051,0.12459)$。对实测 $B_i$，取矩阵 $A$ 的对角元为一、非对角元为 $\rho$。记 $F_i=\sum_{0<\gamma\le H}w_\gamma\cos(x_i\gamma)$，将 $x_i$ 换为 $v$ 得到 $F_v$。对偏移向量 $A^{-1}(I_h(x_i)-I_h(v)-2(\cosh h-1)(F_i-F_v))_i/\sinh h$ 的各分量取区间中点校准，同一套 512 格计算给出的各半径均小于 $0.002034$。对实测项 $4Z_H A^{-1}(B_i)_i/\sinh h$ 取 $Z_H$ 的区间中点。因 $|B_i|\le4+16\epsilon$，该步增加的标定误差小于 $4.4\cdot10^{-9}$。与 $E$ 合计后的不确定度小于 $0.0152$。在此两位置的校准响应模型内，阈值 $0.061$ 可以分开零强度和上述任一强度。[Odlyzko 零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [全泊松谱质量上界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
 
+<a id="ou-two-wilson-prime-bandwidth"></a>
+
+**扩大窗口时，素数 19 怎样打开第二个读数方向？** `ARGUED` 在十九点贝伦德球壳上，取平方半径 $867$，记 $\theta_d=\arccos(1-d/1734)$、$a=\theta_{724}-\theta_{244}$、$b=\theta_{804}-\theta_{244}$，以及 $s=3822025/12563572$。令 $A=\sin^2(at)$、$D=\sin^2(bt)$、$E=sAD$。两条原始 Wilson 环 $[U,V]$ 与 $[U,[U,V]^{-1}]$ 的单位刚度半迹亏量分别为 $F_{12}=2E$ 和 $F_{15}=8E(A-E)$。用同一个窗观测这两项，各自乘上载波 $\cos(t\log m)$，其中 $m=16,17,18$。取
+
+$$
+h_B(t)=\frac{3B}{8\pi}\left(\frac{\sin(Bt/4)}{Bt/4}\right)^4,\qquad
+H_{jm}(t)=h_B(t)F_j(t)\cos(t\log m).
+$$
+
+正弦比在零点取 $1$。傅里叶核用 $e^{-it\xi}$，所以 $B$ 是角频率半宽，$\xi$ 以每单位 $t$ 的弧度计。若用 $e^{-2\pi itx}$，半宽就是 $B/(2\pi)$。窗的变换 $W_B=\widehat h_B$ 是四个等宽均匀密度卷积后归一到 $W_B(0)=1$ 的三次样条，支集为 $[-B,B]$。它在带内为正，在带边为零，并在 $B/2\le|\xi|\le B$ 上等于 $2(1-|\xi|/B)^3$。
+
+对每个 $H=H_{jm}$，记 $Z(H)=\sum_\rho H((\rho-\tfrac12)/i)$。Guinand–Weil 显式公式给出
+
+$$
+\begin{aligned}
+M_{jm}(B)&=2\pi\sqrt m\,[P(H)+\mathcal A(H)-Z(H)]\\
+&=\sqrt m\sum_{q=p^k}\frac{\log p}{\sqrt q}
+             [\widehat H(\log q)+\widehat H(-\log q)],\\
+P(H)&=H(i/2)+H(-i/2),\\
+\mathcal A(H)&=\frac{1}{2\pi}\int_{\mathbb R} H(t)
+  \left(\Re\frac{\Gamma'}{\Gamma}(\tfrac14+it/2)-\log\pi\right)\,dt .
+\end{aligned}
+$$
+
+$P$ 是极点项，$\mathcal A$ 是伽马因子项，包含 $\pi$ 的归一化。$Z$ 按重数遍历全体非平凡零点。$H$ 在固定水平条带内以 $O((1+|\Re t|)^{-4})$ 衰减，配合 $N(T)=O(T\log T)$ 给出绝对收敛。公式在复零点坐标上无条件成立。应用 [@thm-ou-ch03-imported-rh] 后，$\rho=\tfrac12+i\gamma$，这才把 $Z$ 写成真实正纵坐标上的 $2\sum_{\gamma>0}H(\gamma)$。素数侧则因 $\widehat H$ 的支集紧致而是有限和。
+
+矩阵每列是在一个载频上得到的两环校正读数。把带宽作为连续参数，秩记的是三个向量张成了几个独立方向。展开两环后，每列有 $25$ 个可能的频带中心 $\log m+2(ua+vb)$，其中 $|u|,|v|\le2$，并计入余弦载波给出的镜像。直到第一个非中心接触前，仅有载频处的 $16=2^4$ 和 $17$ 有权，故三列是 $(c\log 2,c\log 17,0)$，其中 $c$ 是两环的常数傅里叶系数向量。第一个额外接触是第 $17$ 列的 $(-1,1)$ 模式碰到 $\log19$，在
+
+$$
+B_1=\log(19/17)-2(b-a)\in[0.000127578090,\ 0.000127578091]
+$$
+
+发生。恰好接触时 $W_{B_1}(B_1)=0$，因此 $0<B\le B_1$ 时秩为一。刚越过 $B_1$，这一原子的系数向量 $v=(s/8,s(1-s)/2)^{\mathsf T}$ 满足 $\det(c,v)=s^2(4-7s)/64>0$。列 $16,17$ 的行列式在 $B_1<B\le2B_1$ 上是 $(1-B_1/B)^3$ 的严格正倍数。精确有理与 Arb 区间证书排除了其他更早的原子或镜像。再往后，$41$、$541$、$607$ 依次进入，$41$ 的权重转正后列 $16,18$ 的行列式始终为负。因此在整个 $B_1<B\le1/512$ 上秩为二，矩阵各项在接触处仍连续。
+
+这个突变指出了连续素数主项会抹去的结构。对一个绝对中心为 $f>B$ 的频带，记 $\Psi(x)=\sum_{q\le x}\Lambda(q)$，其中 $\Lambda(p^k)=\log p$，其余整数权重为零。用 $dx$ 代替 $d\Psi(x)$ 时，原读数减去平滑读数恰为线性泛函 $\int_1^\infty x^{-1/2}W_B(\log x-f)\,d(\Psi(x)-x)$。平滑项在整个带内贡献质量，离散测度则在碰到素数幂后才开始给该原子加权。这里的秩属于完整的校正读数。若用平滑零点网格逐点线性近似，还要计入网格背景与泰勒余项。[原始环、显式公式与书面推导](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.md) · [固定复算程序](https://github.com/the-omega-institute/trureturing-experiments/blob/757457c599b0a4725955d6bb06cbae95f526b45e/experiments/ch39-omega-research/replay/ch39-two-wilson-prime-bandwidth.py)
+
+<a id="reunion-readout-four-head-prime-shares"></a>
+
+**共同窗均值能否校准四个探头的权重？** `MODEL` 四个探头共用几何标定，把两个素数的份额之和固定为一。几何参考窗保持原权。另取留出的 $3^2$，用 $K_w(u)=(1-(u/w)^2)^6$（$|u|<w$，窗外为零）作两个窗，窗心为 $\log 9$ 和 $\log 9+w/4$，其中 $w=1/16$。对原测度 $\mu=\sum_{n\ge2}\Lambda(n)n^{-1/2}\delta_{\log n}$，两窗之差只含一个原子，响应为 $R=(\log 3/3)[1-(15/16)^6]$。用 [@thm-ou-ch03-imported-rh] 把显式公式的非平凡零点项写成按重数求和的傅里叶项。原子值也可直接在素数侧求出。设第 $j$ 个探头给素数 $3$ 的份额为 $1/2+b_j/4096$，其中 $|b_j|\le1$、$\sum_j b_j=0$。令 $B=R/4096$，则各头报告 $x_j=R/2+Bb_j$，均值固定为 $R/2$。
+
+`ARGUED` 四个报告到共同读数的最大范数距离是 $D=(\max_j x_j-\min_j x_j)/2$。只读均值时，$D$ 可以取遍 $[0,B]$。即使加一次固定线性汇总，零和份额空间上仍有不可见的非零方向。若改报六个两两绝对差的总和 $S$，按大小排好读数并记相邻间距为 $g_1,g_2,g_3$，便有 $S=6D+g_2$。因此已知精确 $S$ 后，$D$ 的相容区间是 $[S/8,\min(S/6,B)]$，区间中每个值都可由关于均值对称的四个报告实现。
+
+若所报总和有至多 $B/64$ 的绝对误差，取相容区间的中点，最坏误差恰为 $65B/512$。最大宽度出现在报告 $6B-B/64$ 时，此时允许 $D=B$ 或 $D=191B/256$。等权时 $S=0$，故当 $D>B/192$ 时，任何允许的报告都能与等权分开。等号处两个报告区间可以接触。这里改变的是各头对同一算术窗的份额，几何校准仍相同。共同联络是否会限制这些独立份额，需要独立的物理标定。[四头窗模型、锐界与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7365912115)
+
 <a id="reunion-readout-two-delay-common-reference-height"></a>
 
 **两窗共用同一参考，所需的截断高度可以降低多少？** `ARGUED` 两个[重叠窗口](#reunion-readout-two-delay-neighbor-prime-resolution)均减去同一参考 $v$。将两个中心及参考处的遗漏谱贡献分别记为 $e_1,e_2,e_v$，三者绝对值均至多为 $C=2(1+\cosh h)U_H/\sinh h$。第一项反推强度的尾误差为 $(e_1-\rho e_2-(1-\rho)e_v)/(1-\rho^2)$，另一项交换中心下标。分子中三个系数的绝对值之和为二。各次原始概率测量仍按原误差计，每个强度便有较紧的界
