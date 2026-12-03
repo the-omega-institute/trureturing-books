@@ -235,12 +235,34 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && (await readout('roNote')).includes('λ = 1') && (await readout('roNote')).includes('0 ≤ λ < 1')
     && (await readout('roBridge')).includes(`Σe = ${bridge.exact.loop}`), JSON.stringify(bridge));
 }
-await lab.evaluate(() => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t: 1.1e-9 }));
-await settle(lab);
-const { bridge: nearlyWhole } = await state(lab);
-check('a positive loss smaller than 1e-9 still unlocks the three downstream vertices',
-  nearlyWhole.loop > 0 && nearlyWhole.loop < 1e-9 && nearlyWhole.lockedCount === 3
-  && (await readout('roBridge')).includes('3/6'), JSON.stringify(nearlyWhole));
+const stageLabels = () => lab.locator('.stage .tags .tag:not([hidden])').evaluateAll((tags) =>
+  tags.map((tag) => ({ text: tag.textContent.trim(), color: tag.classList.contains('c-mg') ? 'magenta' : tag.classList.contains('c-cy') ? 'cyan' : '' })));
+for (const t of [0, 1.1e-9, 0.001, 0.003, 0.01]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t: value }), t);
+  await settle(lab);
+  const { bridge } = await state(lab);
+  const labels = await stageLabels();
+  const seam = labels.find((tag) => tag.text.startsWith('Σe'));
+  const whole = t === 0;
+  const textOK = whole ? seam?.text === 'Σe = 0' : bridge.loop < 0.005 ? seam?.text === 'Σe > 0' : seam?.text.startsWith('Σe ≈');
+  check(`bridge at t = ${t} labels the represented loss and vertex matches`,
+    (whole ? bridge.loop === 0 : bridge.loop > 0) && (t !== 1.1e-9 || bridge.loop < 1e-9)
+    && bridge.lockedCount === (whole ? 6 : 3) && textOK && seam?.color === (whole ? 'cyan' : 'magenta')
+    && labels.some((tag) => tag.text === '[y, x, x] = y') === whole
+    && (await readout('roBridge')).includes(whole ? '6/6' : '3/6'), JSON.stringify({ bridge, labels }));
+}
+for (const t of [3.999, 4]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'collapse', mode: 'conjugate', t: value }), t);
+  await settle(lab);
+  const { collapse } = await state(lab);
+  const labels = await stageLabels();
+  const positive = t < 4;
+  check(`spindle at t = ${t} distinguishes an open waist from exact collapse`,
+    (positive ? collapse.conjugate.R > 0 && collapse.conjugate.R < 0.001 : collapse.conjugate.R === 0)
+    && (collapse.conjugate.dphi !== null) === positive
+    && labels.some((tag) => tag.text.includes('one curve · volume 0')) === !positive
+    && labels.some((tag) => tag.text.includes('ΔΦ undefined')) === !positive, JSON.stringify({ collapse, labels }));
+}
 await lab.context().close();
 
 for (const [preset, scene, station, id, expected] of CARDS) for (const lang of ['zh', 'en']) {

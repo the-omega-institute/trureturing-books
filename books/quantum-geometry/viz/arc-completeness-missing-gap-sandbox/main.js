@@ -1331,8 +1331,8 @@
         N('gamma', off([-0.5 * SB4, 0, apR(S)(0.25) * SB4], 0, 16), 'γ', 'c-cy');
         N('partner', off([0.5 * SB4, 0, -apR(S)(0.75) * SB4], 0, -16), 'γ*', 'c-mg');
         N('R', off([0, 0, S * SB4], 30, 12), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${approx(sp.R, 3)}`, 'c-cy');
-        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), sp.R > 0.001 ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : `ℬ<sub>Ω</sub>(ν ${approx(sp.nu, 2)})`) : L('一条曲线 · 体积 0', 'one curve · volume 0'), 'c-vi');
-        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), sp.R > 0.001 ? `ΔΦ ${approx(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
+        N('body', off([-0.7 * SB4, 0, -0.3], 0, -18), sp.R > 0 ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : `ℬ<sub>Ω</sub>(ν ${approx(sp.nu, 2)})`) : L('一条曲线 · 体积 0', 'one curve · volume 0'), 'c-vi');
+        if (!tiny) N('phase', off([0.62 * SB4, 0, 0.3], 0, 16), sp.R > 0 ? `ΔΦ ${approx(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik');
       }
     }
     if (s === 'bridge') {
@@ -1341,9 +1341,14 @@
       for (let i = 0; i < 6; i++) N('v' + i, offOut(nodeAt(i, g.g[i]), HUB, 20, [0, 6]), `v${'₁₂₃₄₅₆'[i]}`, g.locked[i] ? 'c-cy' : 'c-mg');
       N('hub', off(HUB, 0, -16), 'H', 'c-vi');
       const mid = [RR * 1.02 * cs(betaAt(BRIDGE + 0.5)), RR * 1.02 * sn(betaAt(BRIDGE + 0.5)), ZB + HS * heightAt(hs, BRIDGE + 0.5)];
-      N('bridge', offOut(mid, HUB, 26, [0, -10]), g.lam > 1 - TINY ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, g.lam > 1 - TINY ? 'c-cy' : 'c-mg');
-      if (abs(g.back - g.g[0]) > 0.002) N('seam', offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30), g.st ? `Σe = ${fstr(g.st.loop)}` : `Σe ${approx(g.loop, 2)}`, 'c-mg');
-      else if (!tiny) N('seam', offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]), 'Σe = 0', 'c-cy');
+      const whole = g.lam === 1;
+      N('bridge', offOut(mid, HUB, 26, [0, -10]), whole ? '[y, x, x] = y' : g.st ? `λ = ${fstr(g.st.lam)}` : `λ ${approx(g.lam, 2)}`, whole ? 'c-cy' : 'c-mg');
+      const visibleGap = abs(g.back - g.g[0]) > 0.002;
+      if (visibleGap || !tiny) {
+        const anchor = visibleGap ? offOut(nodeAt(6, (g.g[0] + g.back) / 2), HUB, 30) : offOut(nodeAt(0, g.g[0]), HUB, 34, [0, -14]);
+        const label = whole ? 'Σe = 0' : g.st ? `Σe = ${fstr(g.st.loop)}` : g.loop < 0.005 ? 'Σe > 0' : `Σe ${approx(g.loop, 2)}`;
+        N('seam', anchor, label, whole ? 'c-cy' : 'c-mg');
+      }
     }
   }
   /** A relation and its digits stay on one line; ‖ in the data face. */
@@ -2292,7 +2297,7 @@
         moving: o.f > 0,
         mode: o.mode,
         transverse: { L: o.v, nodes: o.ring.nodes, best: { node: ptStr(o.ring.best.node.pt), cos: fstr(o.ring.best.cos), gapDeg: o.ring.best.gap / DEG }, nodePoints: RING.nodes.filter((n) => n.depth <= o.k).map((n) => ptStr(n.pt)) },
-        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.R > 1e-12 ? o.spin.dphi : null, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
+        conjugate: { nu: o.spin.nu, R: o.spin.R, V: o.spin.V, gram: o.spin.gram, dphi: o.spin.R > 0 ? o.spin.dphi : null, exact: o.spin.st ? { nu: fstr(o.spin.st.nu), R: fstr(o.spin.st.R), V: fstr(o.spin.st.V), gram: fstr(o.spin.st.gram) } : null }
       },
       bridge: { k: b.k, moving: b.f > 0, lam: b.lam, loop: b.loop, g: b.g, back: b.back, locked: b.locked, lockedCount: b.locked.filter(Boolean).length, face: b.face, exact: b.st ? { lam: fstr(b.st.lam), loop: fstr(b.st.loop), face: fstr(b.st.face), locked: b.st.locked } : null, f: F_RING, bridge: [BRIDGE + 1, BRIDGE + 2] },
       layers: layers(),
