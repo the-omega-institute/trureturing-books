@@ -287,6 +287,93 @@ The second-neighbor integer dot products are $(0,16,24,0)$ and $(24,16,24,16)$. 
 
 Second-neighbor dot products are $(24,0,16,24,4)$ and $(0,24,16,0,16)$ in integer coordinates, with orthogonality at $16$. Both continuous lifts equal $(44,6,-2,-7)/45$. Prepend and append the same path segments to both routes, subject to the extended routes satisfying the chosen path constraints. The two junction angles agree in each comparison because the boundary velocities agree. The lifted products acquire the same left and right factors. The extended routes therefore still differ by exactly one right turn and have equal clock length and transport. At the second tick, however, the first coordinate reads $0$ or $-2/3$. This interior observable specifies the scope of the equivalence retained by the boundary data.
 
+## Interior readings and the capacity of a reset
+
+<a id="mirror-arc-six-segment-three-letter-interior-clock"></a>
+
+**If the boundary report becomes available only at reunion, how many symbols must the observer keep from a single interior look?** `MODEL / ARGUED` Use the [six-segment experiment with matching clocks, endpoints, boundary velocities and spin transport](#mirror-arc-six-segment-orthogonal-splice-equivalence), with exactly one or two orthogonal turns promised. The decoder receives the boundary report at the end. The fixed interior encoder sees only the fidelity $\kappa=|\langle p,q\rangle|^2$ with the departure seed $p$. Boundary classes containing just one turn count already determine the answer. Each of the remaining 152 classes contains one candidate of each count.
+
+`CERT / NUM` At tick two put $f=81\kappa$. In integer coordinates $f=(P\cdot Q)^2/16$, where $P=6p,\ Q=6q$. Join the two readings from each shared boundary class by an undirected edge. After merging repeated edges the list is exactly
+
+$$
+(0,9),(0,36),(1,4),(1,16),(4,25),(4,49),(4,64),(9,36),(16,25),(16,49),(16,64).
+$$
+
+There are no loops, so a single reading suffices. The triangle on $0,9,36$ requires three distinct symbols. Conversely, assign one symbol each to $\{0,1,25,49,64\}$, $\{4,9,16\}$ and $\{36\}$. Every edge then has different symbols at its endpoints. The minimum fixed width is two bits and only three symbols are needed. For a continuous report near a candidate level, round to the nearest candidate level before storing its symbol. The closest pair $0,1$ shares a symbol, and the smallest separation between different symbols is $3$. The guarantee survives a closed absolute error $\varepsilon<1/54$ in $\kappa$. At equality, the routes on edge $(1,4)$ can both report $5/162$, proving sharpness for this probe. At the central third tick, 28 of the candidate pairs have identical uncompressed seed fidelity. Moving the sampling time changes what this same probe can distinguish.
+
+<a id="mirror-arc-six-segment-ternary-reset-capacity"></a>
+
+**How many route observations fit in one six-bit address carried into a new reset?** `MODEL / ARGUED` Use the [three-symbol seed-fidelity experiment](#mirror-arc-six-segment-three-letter-interior-clock). Prepare a fresh route after each reset and allow every combination of the candidates from each round. The interior encoder sees only the second-tick fidelities and may encode them jointly. The terminal decoder receives each round's boundary report and must recover every turn count. Free preparation across rounds is an input to this model. [The 64 gates and reset in Quantum Geometry §30.10](https://github.com/the-omega-institute/trureturing-books/blob/4155d111b6f512e21b9d587591df4a063f35df11/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+Exactly $3^m$ distinguishable codewords are needed for $m$ rounds. Encoding the three symbols as base-three digits attains this number. For the lower bound, restrict each coordinate to the triangle $\{0,9,36\}$, giving $3^m$ sequences. For any two distinct sequences, at each differing coordinate choose a single boundary class admitting both readings with opposite turn counts. At identical coordinates choose the same feasible route twice. The two sequences can then have identical boundary reports in every round and different target count vectors, so they need distinct codewords. An error-free six-bit address therefore holds exactly three rounds, since $27\le64<81$. With one erased bit at a position known to the decoder, encode the base-three index in five bits and append one parity bit. All three rounds remain recoverable.
+
+If a bit can flip at an unknown position and must always be corrected, the triangle sequences require pairwise Hamming distance at least three. Nine six-bit words cannot have this property. Appending parity would give nine seven-bit words with minimum distance four. Their $\binom92$ pairs would have total distance at least $144$, whereas each bit separates at most $4\cdot5=20$ pairs, giving a total at most $140$. Even two rounds require nine words. One round can use $000000,111000,000111$ to correct any single flip. The six-bit capacities in the three transmission models are therefore three, three and one rounds, for this seed probe and guaranteed recovery.
+
+## A denominator-five probe and its click counts
+
+<a id="mirror-arc-six-segment-denominator-five-one-bit-probe"></a>
+
+**Can a different rational observation axis compress a single interior measurement to one bit?** `MODEL / ARGUED` Use the [six-segment boundary decoder](#mirror-arc-six-segment-three-letter-interior-clock). Fix tick two and choose the unit axis $v=(3,0,0,4)/5$. Put $g=900|\langle v,q_2\rangle|^2$. On the 152 pairs requiring discrimination, its values are $16,36,100,144,256,400,484,784$. Record one on $\{36,100,144,484\}$ and zero on the other four. Every pair gives opposite bits, so the stored bit and terminal boundary report together identify the turn count. Classes with a single possible count already determine the answer. Exact readings outside the candidate table may be assigned either bit.
+
+The cost of preparing an axis and the cost of archiving a reading can be calculated separately. The closest readings assigned different bits are $16$ and $36$, which do occur on a candidate pair. Rounding a noisy reading to the nearest candidate level before encoding guarantees success for closed absolute fidelity error below $1/90$. At equality the two candidates can both report $26/900$. Saving one memory bit thus comes with a tighter tolerance than the seed probe allows.
+
+`CERT / NUM` In the fixed quaternion frame write a rational unit axis in lowest terms as $Z/d$, with $\sum_j Z_j^2=d^2$, identifying opposite axes. Denominators $d=1,2,3,4$ give $4,8,48,0$ axes respectively. For each axis and each tick $2,3,4$, build a graph joining the two $(Z\cdot Q)^2$ readings of every shared-boundary candidate pair. A loop or odd cycle rules out a fixed binary encoder. Enumerate coordinates from $-d$ through $d$, discard common factors and antipodal duplicates, and test each component for a two-coloring. Every graph at these smaller denominators fails. Ticks $0,1,5,6$ are shared within each pair. Thus $5$ is the smallest preparation denominator for a fixed rational axis, one fixed sampling tick and one archived bit encoding fidelity. The denominator measures complexity in the specified numerical frame.
+
+<a id="mirror-arc-six-segment-finite-click-exact-cost"></a>
+
+**If the instrument records individual clicks, how many independent preparations produce a usable second-tick bit?** `MODEL / ARGUED` Fix the [denominator-five probe and the shared-boundary experiment](#mirror-arc-six-segment-denominator-five-one-bit-probe). Draw the true route once from the two candidates of a boundary class with equal priors. Independently prepare $n$ identical copies of that route and apply the same binary projective measurement to each at tick two. Assume calibrated detection with no lost counts. Each copy gives a click with probability $g/900$ at one of the eight candidate integer levels. The observer may accumulate the click count $K$ during acquisition and archives only one bit. The decoder later receives the boundary class. Require equal-prior mean error at most $1\%$ separately in every class admitting both turn counts.
+
+`CERT / NUM` For an actual boundary class with candidates $g=16,36$, even advance knowledge of the class and the full click record give minimum mean error
+
+$$
+R_n=\frac{1}{2\cdot900^n}\sum_{k=0}^n \binom nk
+\min\{16^k884^{n-k},36^k864^{n-k}\}.
+$$
+
+Integer summation gives $0.01000140<R_{1176}<0.01000141$. A decoder can discard an extra click, so every smaller fixed sample size also falls short. With $n=1177$, use one encoder for all classes. Store one when $33\le K\le256$ or $578\le K\le854$ and zero otherwise. The decoder uses the two candidates' ideal bits in its class. For each $g$, sum $\binom{1177}{k}g^k(900-g)^{1177-k}/900^{1177}$ over the counts assigned the wrong bit and average within each candidate pair. Across the eleven distinct level pairs the maximum occurs at $(16,36)$ and lies in $(0.00996361,0.00996362)$. This proves both sufficiency and necessity of $1177$ preparations. The criterion averages within each equally likely pair. The conditional error at level $g=36$ alone, for example, is about $0.01165$. The sharp count applies to the specified axis, independent per-copy clicks and a fixed sample size.
+
+<a id="mirror-arc-six-segment-each-route-click-cost"></a>
+
+**How many preparations are needed to keep each individual route's error below $1\%$?** `MODEL / ARGUED` Use the [binary click protocol at tick two](#mirror-arc-six-segment-finite-click-exact-cost). The acquisition device may access the ordered clicks and delivers only one archived bit. The sample size is fixed, copies of the same route are independent and identically distributed, and the boundary class is available at decoding. A conditional error guarantee on each candidate covers every prior on that pair.
+
+`CERT / NUM` Set $A_k=\binom nk16^k884^{n-k}$ and $B_k=\binom nk36^k864^{n-k}$. For the actual pair of levels $(16,36)$ take prior $\pi_{16}=B_{32}/(A_{32}+B_{32})$, $\pi_{36}=1-\pi_{16}$. Even given the ordered clicks and the class, sequences with equal counts have the same likelihood ratio. The minimum weighted error is
+
+$$
+\frac{\sum_{k=0}^n\min(B_{32}A_k,A_{32}B_k)}{(A_{32}+B_{32})900^n}.
+$$
+
+Exact integer summation at $n=1181$ puts this number in $(0.01002507,0.01002508)$. At least one conditional error thus exceeds $1\%$. Discarding extra preparations simulates any smaller sample size, ruling out all smaller sizes as well.
+
+At $n=1182$, store one for total counts $K$ from $33$ through $257$ or $581$ through $857$. For $K=32$, store one only if the first click occurred on preparations $2$ through $10$. Store zero otherwise. Given a count of $32$, the click positions are uniform over the $\binom n{32}$ subsets. The conditional probability of storing one at the boundary is $\lambda=(\binom{n-1}{32}-\binom{n-10}{32})/\binom n{32}$. The rule uses the observed order and requires no auxiliary random source. For each $g$, sum the binomial masses over the two count windows and add $\lambda\Pr_g(K=32)$. Converting to the error for that level's ideal bit gives a maximum over the eight levels at $g=16$, strictly between $0.00999600$ and $0.00999602$. The sharp sample size for a per-route guarantee is therefore $1182$, five more preparations than for the equal-prior mean guarantee.
+
+## A common return and its trace clock
+
+<a id="mirror-arc-eight-pulse-closed-orthogonal-word"></a>
+
+**Can one and two orthogonal turns return to the same cell and concatenate in arbitrary order?** `MODEL / ARGUED` For the [six-segment witnesses with matching boundary velocities and continuous lifts](#mirror-arc-six-segment-orthogonal-splice-equivalence), write the common endpoint $E=(-4,2,4,0)$ and start $P=(-2,4,4,0)$ in integer coordinates scaled by six. Append the same return $E\to J\to P$ with $J=(-4,4,0,2)$. Require every return edge to retain the signed overlap $2/3$, equivalently integer dot product $24$. Native gates realize both return edges at that overlap. Since $E\cdot P=32$, the shortest return under the fixed-overlap constraint takes two segments. Neither original route contains the projective vertex of $J$ in its interior. Each eight-segment loop has no projective repetition except closing at its start.
+
+Under cyclic counting, none of the new junctions at the original endpoint, return midpoint or original start has second-neighbor dot product $16$. The two loops $A,B$ therefore retain exactly one and two orthogonal turns. Their continuously lifted transport in the left-translated frame is the same unit quaternion
+
+$$
+H=(137,51,13,-31)/150 .
+$$
+
+To verify it, left-multiply by $36+\bar YX$ on each edge $X\to Y$ and divide by $4320^4$ after eight steps. Now concatenate $m$ loops, allowing revisits at resets across rounds. All $2^m$ ordered geometric words have the same signed start and endpoint $P/6$, the same $8m$ individual travel times, equal boundary velocities and the same transport $H^m$. Exactly $\binom mj$ words choose $j$ copies of $B$, giving $m+j$ right turns. Incoming and outgoing velocities at each junction are independent of the adjacent letters, and that junction is never a right turn. The repeated construction allows revisits between rounds and preserves the simplicity constraint within each loop.
+
+The terminal frame can still distinguish the number of rounds in exact arithmetic. If $H^d=\pm1$ for some positive integer $d$, its complex eigenvalue $\lambda$ would be a root of unity. The rational algebraic integer $\lambda+\lambda^{-1}=2\operatorname{Re}H=137/75$ would then be an integer, which this fraction is not. Thus even the tangent transports differ between distinct round counts. The frame determines how many rounds elapsed. Recovering the chosen loop in each round requires an additional observation.
+
+<a id="mirror-arc-eight-pulse-prime-denominator-clock"></a>
+
+**Can a single terminal scalar insensitive to the spinor sign recover the number of resets?** `MODEL / ARGUED` For the [common eight-segment transport rotor](#mirror-arc-eight-pulse-closed-orthogonal-word), put $u_m=2\operatorname{Re}(H^m)$ and read the trace $T_m=u_m^2-1$ of the three-dimensional tangent rotation. The characteristic polynomial gives $u_0=2,\ u_1=137/75$ and $u_{m+1}=(137/75)u_m-u_{m-1}$. Set $C_m=75^mu_m$. Then $C_0=2,\ C_1=137$ and
+
+$$
+C_{m+1}=137C_m-75^2C_{m-1}.
+$$
+
+For $m\ge1$, $C_m$ is congruent to $137^m$ modulo both $3$ and $5$, hence coprime to $75$. The reduced denominator of $T_m=(C_m^2-75^{2m})/75^{2m}$ is exactly $75^{2m}$, including denominator one for $T_0=3$. When the exact reduced fraction is available, the denominator's $3$-adic valuation is $2m$ and its $5$-adic valuation is $4m$. One scalar determines depth. For $n>m$, put $T_n-T_m$ over the common denominator $75^{2n}$. Only the numerator coming from $T_n$ is nonzero modulo $3$ and $5$, so this difference also has reduced denominator exactly $75^{2n}$. All words at one depth give the same scalar.
+
+`CERT / NUM` For an approximate real-valued sensor, distinguishing depths depends on gaps between the readings. Generate the fractions for $m=0,\ldots,63$ by the integer recurrence, sort exactly and compare the $63$ adjacent gaps. The unique closest depths are $15$ and $0$. The smallest gap is $3-T_{15}$, lying in $(0.00024450047,0.00024450049)$. Nearest-value decoding distinguishes all $64$ depths exactly when the closed absolute error is strictly below $(3-T_{15})/2\approx0.0001222502380$. At equality either depth can produce the midpoint. The divisibility information carried by a reduced fraction and the calibration precision required by an approximate real input are thus both explicit.
+
 ## Rational frame averages and angular readings of the Riemann zeros
 
 <a id="mirror-arc-octant-angular-clock-common-slope"></a>
