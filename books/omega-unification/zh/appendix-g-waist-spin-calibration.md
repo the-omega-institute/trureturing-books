@@ -457,6 +457,10 @@ $\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
 
 此算例的锐同读预算在 $0.1088928$ 与 $0.1088931$ 之间。临界时匹配矩的制备恰取第一、第二、第三和第九个不同的正零点纵坐标，两路均匀地址表使每个安装的平均点击概率完全相同。在这四个节点作三次插值，在全部零点谱上给出 $v_2(x-\delta)-v_1(x+\delta)$ 的下界，其中函数在端点外作常值延拓。插值多项式的参考平均值在临界时为零。证书假定表中前 35 个纵坐标均为单零点、穷尽 $113$ 以下的正纵坐标，且误差至多 $3\times10^{-9}$。遗漏质量用[完整一阶 Li 和](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_pairWeight_hasSum)及其[上界](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.firstLiMass_lt_one)控制。若还保留终点标定，就能区分这两条路线。[推导与全谱区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355142208)
 
+## 两台探测器共享或重抽谱节点 {#ou-waist-two-node-coupling}
+
+**MODEL**　若两台探测器各取一个谱节点，配对方式也会改变读数。取临界线上的正纵坐标 $\gamma$，记 $u=\gamma^2$，按 $n_\gamma(\lambda/(\lambda+u))^{19}$ 归一得到参考律，其中 $n_\gamma$ 是解析重数。每条路线内，两器共用一个距该参考律总变差至多 $2.454\times10^{-8}$ 的边缘律。给定两器抽到的节点，路径侧与参考侧分别以 $u/(u+\lambda)$ 与 $u/(u+\sigma)$ 独立点击，各用自己的 $u$。只在恰有一器点击时保留标签。配对能改变保留率，但两类单侧点击的原始频率之差只由边缘律决定。两条路线的注册尺度分别取 $1251.085993$ 与 $1251.085995$，共用 $\sigma=1251.085994$。假定 $58$ 以下的正纵坐标恰有十二个，均为单零点且距所列小数中心至多 $3\times10^{-9}$。在每组允许的边缘律下，若每条路线至多一成试次配到不同纵坐标，两条路线的条件标签律在所有这类配对下的最小总变差落在 $(3.96547,3.96553)\times10^{-10}$。允许任意配对时，相应区间为 $(3.96168,3.96174)\times10^{-10}$。[@thm-ou-ch03-imported-rh] · [配对界、零点尾界与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347098210)
+
 ## 同一零点相位上的两次曝光 {#ou-waist-correlated-exposures}
 
 同轴旋转还有一种保留方向的读法。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)

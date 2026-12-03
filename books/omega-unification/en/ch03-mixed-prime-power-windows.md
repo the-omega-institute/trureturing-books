@@ -61,3 +61,20 @@ $$
 The tail term gains a factor $1/(1+\rho)$ compared with treating both reference subtractions as separately variable.
 
 `CERT` With the [settings for $31$ and $32$](#reunion-readout-two-delay-primes-thirty-one-thirty-two), take $U_H=0.04614-Z_H$. The displayed bound decreases strictly with $Z_H$. Substitution gives an affine function with negative slope. Using radius $3\cdot10^{-9}$ for each listed height, the bounds for the first $7877$ and $7878$ pairs lie respectively in $(0.06126878,0.06126880)$ and $(0.06126307,0.06126309)$. Half the smaller strength is $\log2/(2\sqrt{32})\in(0.06126613,0.06126614)$. Thus $7878$ pairs, ending at height approximately $8041.48509$, are the first prefix to satisfy this particular sufficient inequality with exact background and center calibration. The margin there is about $0.000003$. At $10142$ pairs the bound is below $0.050880$, allowing a further $0.01038$ of per-strength calibration error while staying below half the smaller strength. The underlying zero locations and the two mixed-square windows are identical in these comparisons.
+
+## Unlabeled port readings from three pairs of prime clocks {#ou-three-clock-erased-ports}
+
+**Three matched prime clocks with erased port labels.** `MODEL / ARGUED` Use the equal-time waist paths of Appendix G.12.1 with aligned endpoints and relative spin $g=(180-19i)/181$ in the oriented plane. Set the one-turn phase offset to zero by calibration. Assume classical RH and draw $A,B$ independently and uniformly from the positive zero ordinates through $T$, counting multiplicity and allowing repeat draws. All six channels share $D=A-B$ and a phase origin within each exposure. For each $p=3,7,11$, multiply $D$ by $\log p$ in the reference channel and by $\log(2p)+J$ in the test channel. The test channel also carries the route's phase offset. All three test clocks share $J$, which may vary with the lag and the route. [Waist phase calibration](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes)
+
+Keep the channel and analyzer labels. At each calibrated angle $b=0,\pi/8$, record the smaller complementary share $m_b$. Since $2(1-2m_b)^2-1=\cos(4\theta-4b)$, the two readings give the real and imaginary parts of $e^{4i\theta}$. Divide the test phase by the reference phase at the same prime. The common origin and the $\log p$ term cancel. With $h=g^4$, the ratio is $h^r e^{4iD(\log 2+J)}$, where $r=0,1$ denotes one or two turns. Project the complex ratio onto $(1-h)/|1-h|$ and subtract the two-turn mean score from the one-turn mean.
+
+Write $L=\log T$, $a=1+\log(2\pi)$ and $C=(\log 2)^2/16$. Allow a rate error bounded by
+
+$$
+|J|\le \frac{3\pi |1-h|C}{16TL^2}
+\left(1+\frac{2a+1/6}{L}\right).
+$$
+
+At zero clock error the gap is $|1-h|C/(L-a)^2+o(L^{-4})$ by the prime-power term at $x=16$ and the squared phase mean for independent draws. With clock error, the upper bound on linear loss matches the $L^{-2}$ and $L^{-3}$ terms of that gap. To bound the remainder, express $|D|$ as the integral over cuts between the two heights and bound the absolute projected slope by a trigonometric polynomial. Two frozen estimates supply these bounds. [Cumulative zero count](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [Uniform Landau bound](lean:D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope)
+
+If every honest share has absolute error at most $0.001/L^4$, first clip each reading to its allowed interval and then project each reconstructed phase onto the unit disk. Even if a whole prime pair fails, take the median of the three matched scores in each exposure and use its population mean to distinguish the two paths. For these paths, $|1-h|=13680/32761$. With exact shares, the lower limit of the mean gap multiplied by $L^4$ exceeds $12|1-h|C$. Share errors on the two routes can reduce that scaled gap by at most $32\sqrt2\cdot0.001$, leaving a lower limit above $0.105$. [Error bound and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360793612)
