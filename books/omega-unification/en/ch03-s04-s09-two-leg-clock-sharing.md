@@ -136,7 +136,20 @@ $$
 128\exp\!\left(-\frac{2m\eta^2}{A^2}\right).
 $$
 
-For a mean tolerance $\eta>0$ and failure probability $0<\delta<1$, an integer $m\ge \frac{A^2}{2\eta^2}\log\frac{128}{\delta}$ trials in each batch gives the stated parameter guarantee with failure probability at most $\delta$. This trial count uses a fixed common preparation law and shared offset, with independent trials within and across batches. A numerical tolerance for the recovered parameters also needs an explicit usable value for the stability constant $C$. [Fresh batch law](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_next_mass) · [Trial bound](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le) · [Proof Blueprint](https://github.com/the-omega-institute/trureturing/blob/950e9e8b5ba2773e375b9afedd83f80ff2d51e2c/Blueprint/D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.md) · [Hoeffding](https://doi.org/10.1080/01621459.1963.10500830)
+For a mean tolerance $\eta>0$ and failure probability $0<\delta<1$, an integer $m\ge \frac{A^2}{2\eta^2}\log\frac{128}{\delta}$ trials in each batch gives the stated parameter guarantee with failure probability at most $\delta$. This trial count uses a fixed common preparation law and shared offset, with independent trials within and across batches. [Fresh batch law](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_next_mass) · [Trial bound](lean:D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.reveal_mean_failure_le) · [Proof Blueprint](https://github.com/the-omega-institute/trureturing/blob/950e9e8b5ba2773e375b9afedd83f80ff2d51e2c/Blueprint/D5/S3/Estimation/DataProcessing/OrderedCoordinateSampling.md) · [Hoeffding](https://doi.org/10.1080/01621459.1963.10500830)
+
+**An explicit constant for the parameter error.** In the original first-prime window, use $N=64$ rate cells, offset radius $b=10^{-10}$, upper bound $B=2$ on row coefficients and their offset sensitivity, and common lower bound $M=b/64$ for the diagonal coefficient, its slope and the paired determinant slope. Use these values in the threshold rule above. The scan uses 64 distinct commands on every history, with the following error constant covering zero-mass cells and both offset endpoints.
+
+$$
+\begin{aligned}
+D&=1+\frac{1+BN}{M}, & T&=D^N, & H&=B(1+BNT),\qquad J=2B(1+H)+2H+1,\\
+R&=1+\frac{2N}{M}\left(4B+\frac{4BJ}{M}\right), &
+c&=R^{1-N}, & L&=\frac{8BJ}{Mc},\\
+C&=L+NT(2+BL)+\frac{4(1+2b)}{c}.
+\end{aligned}
+$$
+
+Exact rational arithmetic gives $1.08\cdot10^{59790}<C<1.09\cdot10^{59790}$. For a parameter-error tolerance $\epsilon>0$ and failure bound $0<\delta<1$, set the mean tolerance to $\epsilon/C$. Taking $m\ge A^2 C^2\log(128/\delta)/(2\epsilon^2)$ trials per batch then controls the offset and every cell mass within $\epsilon$ simultaneously with failure probability at most $\delta$. This calculation uses the same fixed shared preparation law, fixed offset and independent trials. The magnitude of the uniform constant makes the resulting trial count extremely large. Smaller certified errors for particular histories remain open. [Explicit stability bound](lean:D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_explicit_noisy_scan) · [Proof Blueprint](https://github.com/the-omega-institute/trureturing/blob/578e97ef911bd158ca51e91c629095bb6275bde5/Blueprint/D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.md)
 
 **How many readings does the abstract clipped-sinh model require?** For any finite set of $n$ distinct positive rates $s_i$ and any fixed offset bound $b$, the abstract formula for $F$ admits a uniform joint inverse from the $n$ commands $T+j$ with $0\le j<n$ and sufficiently large $T$. Take two tables of total mass one, allowing zero cells and allowing the comparison table to have negative entries. If the first table is nonnegative, both offsets have magnitude at most $b$, and the largest mean discrepancy is $\eta$, the offset and each cellwise discrepancy are at most $C\eta$, where $C$ depends on the design and the bound.
 

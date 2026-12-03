@@ -2299,6 +2299,148 @@ def verify_cyclic_prefix_radius(children, records):
         print("012 prefix", depth, "ray radius", ray_only, "with signed gate", with_gate)
 
 
+def verify_registered_gate_cuts(records):
+    """Resolve suffix markers after reading specified signed quaternion coordinates."""
+    from collections import Counter
+    from itertools import combinations
+
+    basis = [tuple(int(i == j) for i in range(4)) for j in range(4)]
+    scaled_identity = tuple(tuple(4*x for x in axis) for axis in basis)
+
+    def hamilton(a, b):
+        w, x, y, z = a
+        t, i, j, k = b
+        return (w*t-x*i-y*j-z*k, w*i+x*t+y*k-z*j,
+                w*j-x*k+y*t+z*i, w*k+x*j-y*i+z*t)
+
+    # Rows are stored at four times their physical value.
+    matrices, markers = [scaled_identity], []
+    for word, marker, _ in records:
+        left = (1, *(2*(d//2)-1 for d in word))
+        right_conjugate = (1, *(1-2*(d%2) for d in word))
+        columns = [hamilton(hamilton(left, axis), right_conjugate) for axis in basis]
+        matrices.append(tuple(zip(*columns)))
+        transverse = marker[1]+marker[2]
+        markers.append((marker[1]/transverse, 1/transverse))
+
+    units = {tuple(4*sign*x for x in axis) for axis in basis for sign in (-1, 1)}
+    units.update(product((-2, 2), repeat=4))
+    for axis in range(4):
+        absent = tuple(-4*x for x in basis[axis])
+        assert {matrix[axis] for matrix in matrices} == units-{absent}
+
+    def scaled_values(v):
+        return {sum(x*y for x,y in zip(row, v)) for row in units}
+
+    probe = (1, 2, 4, 17)
+    assert len(scaled_values(probe)) == 24
+    assert all(x % 4 == 0 for x in scaled_values(probe))
+    optimal = []
+    for candidate in combinations(range(1, 18), 4):
+        norm = sum(x*x for x in candidate)
+        if norm <= 310 and norm % 2 == 0 and len(scaled_values(candidate)) == 24:
+            optimal.append(candidate)
+    assert len(optimal) == 6 and all(sum(x*x for x in v) == 310 for v in optimal)
+    verify_auxiliary_error(matrices[1:], markers, optimal)
+
+    spectra = ({1: 8, 3: 8, 4: 6, 9: 1}, {1: 33, 2: 16}, {1: 65}, {1: 65})
+    for width, spectrum in enumerate(spectra, 1):
+        for mask in combinations(range(4), width):
+            keys = [tuple(matrix[j] for j in mask) for matrix in matrices]
+            counts = Counter(keys)
+            assert Counter(counts.values()) == spectrum
+            assert counts[keys[0]] == (9 if width == 1 else 1)
+
+    bounds = [(4, Fraction(3,4)), (6, Fraction(5,12)), (4, Fraction(1,3)),
+              (0, Fraction(1,84)), (0, Fraction(1,12)), (0, Fraction(1,4))]
+    for mask, (expected_equal, coefficient) in zip(combinations(range(4), 2), bounds):
+        keys = [tuple(matrix[j] for j in mask) for matrix in matrices[1:]]
+        pairs = [(markers[i], markers[j]) for i,j in combinations(range(64), 2)
+                 if keys[i] == keys[j]]
+        equal = [abs(t-u) for (p,t),(q,u) in pairs if p == q]
+        assert len(pairs) == 16 and len(equal) == expected_equal
+        gaps = equal or [abs(p-q) for (p,_),(q,_) in pairs]
+        assert min(gaps) == coefficient
+        print("Signed gate coordinates", mask, "equal transverse proportions", len(equal),
+              "leading distance coefficient", coefficient)
+        if mask in ((0, 1), (2, 3)):
+            verify_two_cut_radius(mask, pairs)
+
+
+def verify_auxiliary_error(matrices, markers, universal_probes):
+    """Price overlap of two bounded, signed integer-coordinate readouts."""
+    from collections import Counter
+    from itertools import combinations, permutations
+    from flint import fmpq_poly
+
+    def integer_readout(matrix, probe):
+        return tuple(sum(a*b for a,b in zip(row, probe))//4 for row in matrix[2:])
+
+    pairs = list(combinations(range(len(markers)), 2))
+    parallel = [(i,j) for i,j in pairs if markers[i][0] == markers[j][0]]
+    assert len(parallel) == 96
+
+    def distance(outputs, i, j):
+        return max(abs(a-b) for a,b in zip(outputs[i],outputs[j]))
+
+    outputs = [integer_readout(matrix, (1,2,4,17)) for matrix in matrices]
+    gaps = {(i,j): distance(outputs, i, j) for i,j in pairs}
+    # With closed error boxes the middle regime admits distances 1 through 14,
+    # as well as zero. Check its two endpoints to cover every intermediate set.
+    for limit in (1, 14):
+        possible = [(i,j) for i,j in pairs if gaps[i,j] <= limit]
+        n = fmpq_poly([6, 1])
+        count = verify_radius_polynomial([(markers[i], markers[j]) for i,j in possible],
+                                         n, 2*(7*n+9)*(7*n+10)/7)
+        assert count == (1 if limit == 1 else 2)
+        rays = [(1/(3+t), p/(3+t), (1-p)/(3+t)) for p,t in markers]
+        assert min(distance(rays, i, j) for i,j in possible)/2 == Fraction(2,649)
+    assert gaps[int("301",4),int("332",4)] == 1
+    assert gaps[int("300",4),int("303",4)] == 15
+
+    thresholds = Counter()
+    for magnitudes in universal_probes:
+        for order in permutations(magnitudes):
+            for signs in product((-1,1), repeat=4):
+                probe = tuple(a*b for a,b in zip(order, signs))
+                readings = [integer_readout(matrix, probe) for matrix in matrices]
+                thresholds[min(distance(readings, i, j) for i,j in parallel)] += 1
+    assert thresholds == {1: 1256, 2: 852, 3: 132, 4: 64}
+    best = [integer_readout(matrix, (1,16,7,2)) for matrix in matrices]
+    assert min(distance(best, i, j) for i,j in parallel) == 4
+    print("Half-unit error boundary; universal probes by doubled threshold:",
+          sorted(thresholds.items()))
+
+
+def verify_two_cut_radius(mask, pairs):
+    """Certify the minimum for every n=3h using polynomials in n-3."""
+    from flint import fmpq_poly
+
+    n = fmpq_poly([3, 1])
+    inverse_radius = (2*n+3)*(4*n+9)/3 if mask == (0, 1) else 8*n+9
+    assert verify_radius_polynomial(pairs, n, inverse_radius) == 1
+
+
+def verify_radius_polynomial(pairs, n, inverse_radius):
+    from flint import fmpq
+
+    matches = 0
+    for (p, t), (q, u) in pairs:
+        p, t, q, u = (fmpq(x.numerator, x.denominator) for x in (p, t, q, u))
+        d, e = n+t, n+u
+        target = 2*d*e
+        signed = [inverse_radius*(a*e-b*d) for a,b in zip((1,p,1-p),(1,q,1-q))]
+        # Nonnegative coefficients certify the inequality for every nonnegative shift.
+        excesses = [sign*x-target for x in signed for sign in (-1, 1)]
+        if any(e[0] > 0 and all(c >= 0 for c in e.coeffs()) for e in excesses):
+            continue
+        assert any(x in (target, -target) for x in signed)
+        assert all(c >= 0 for x in signed for slack in (target+x, target-x)
+                   for c in slack.coeffs())
+        matches += 1
+    return matches
+
+
 def verify_registered_ray_gaps(children):
     """Check one-frame marker reconstruction and its sharp readout tolerance."""
     from itertools import combinations
@@ -2325,6 +2467,7 @@ def verify_registered_ray_gaps(children):
         right = sum((x%2)*place for x,place in zip(word, (4,2,1)))
         records.append((word, marker, gates[8*left+right]))
 
+    verify_registered_gate_cuts(records)
     verify_corner_prefix_radius(records)
     verify_cyclic_prefix_radius(children, records)
     distances = []

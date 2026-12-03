@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cc9ca76473a1965cd167e317d68f96aabce24356",
-  "pinned_at": "2026-12-03T14:20:00Z",
+  "commit": "578e97ef911bd158ca51e91c629095bb6275bde5",
+  "pinned_at": "2026-12-03T14:39:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1590,6 +1590,19 @@
       "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingScaleOrder",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingScaleOrder.three_anchored_optima_strictly_ordered",
+      "kind": "theorem",
+      "statement_id": "sha256:c38a990828e2bdcf35ded3c92e07d42abcd3a1a376fa12dabe8513dc80c9a173",
+      "line": 146,
+      "signature": "theorem three_anchored_optima_strictly_ordered {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ 1) {z w : ℝ × ℝ} (hz : 0 < z.1 ∧ z.1 < z.2 ∧ z.2 ≤ 1) (hw : 0 < w.1 ∧ w.1 < w.2 ∧ w.2 ≤ 1) : let costS (p : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7078,6 +7091,14 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing": {
+      "module": "D5/S3/Estimation/DecisionRisk/FiniteBayesRiskDominanceCriterion",
+      "name": "D5.S3.Estimation.DecisionRisk.FiniteBayesRiskDominanceCriterion.finite_bayes_risk_dominance_iff_postprocessing",
+      "kind": "theorem",
+      "statement_id": "sha256:b2bddca32ff35195da078f8480867df3ae972bfa6ff490c3f9f9f28a9c1f9b04",
+      "line": 179,
+      "signature": "theorem finite_bayes_risk_dominance_iff_postprocessing {State SourceObservation TargetObservation : Type u} [Fintype State] [Nonempty State] [Fintype SourceObservation] [Fintype TargetObservation] (source : State -> SourceObservation -> Real) (target : State -> TargetObservation -> Real) (sourceStochastic : IsRowStochastic source) (targetStochastic : IsRowStochastic target) : (∃ simulator : FiniteMarkovKernel SourceObservation TargetObservation, target = fun state => channelOutput simulator.1 (source state)) ↔ ∀ (Action : Type u) [Fintype Action] (prior : State -> Real) (loss : State -> Action"
     },
     "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments.noisy_octave_decoder": {
       "module": "D5/S3/Estimation/DecisionRisk/OctaveSelectorMoments",
@@ -15064,9 +15085,22 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveBudget",
       "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveBudget.exists_three_clock_scan",
       "kind": "theorem",
-      "statement_id": "sha256:0558521b2f7333558e85b2b12120a33c45c5ffd11732b725ea3e89ac1cadd321",
-      "line": 399,
+      "statement_id": "sha256:9d9ecae35817d9c4cdd1960986258bf459cbbda2428c33ecb20233844a5ab9bb",
+      "line": 523,
       "signature": "theorem exists_three_clock_scan : ∃ (coefficient : ℝ → ℝ → Fin 64 → ℝ) (step : List ℝ → ℝ), (∀ t x p, coefficient t x ⬝ᵥ p = mean p x t) ∧ (∀ history x, |x| ≤ offsetBound → Real.log 2 < step history + x ∧ step history + x < Real.log 3) ∧ ∀ (p q : Fin 64 → ℝ) (x y : ℝ), (∀ j, 0 ≤ p j) → (∀ j, 0 ≤ q j) → (∑ j, p j) = 1 → (∑ j, q j) = 1 → |x| ≤ offsetBound → |y| ≤ offsetBound → transcript coefficient step p x 64 = transcript coefficient step q y 64 → p = q ∧ x = y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability.exists_explicit_noisy_scan": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability",
+      "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveStability.exists_explicit_noisy_scan",
+      "kind": "theorem",
+      "statement_id": "sha256:b2d6efa3c5c2db3deb4b8eb4481548b10c6a475ddd43455d53970835a96f85c1",
+      "line": 938,
+      "signature": "theorem exists_explicit_noisy_scan (rate : Fin (n+1) → ℝ) (b : ℝ) (hb : 0 < b) (hb1 : b ≤ 1) (hrange : ∀ j, (1/2 : ℝ) ≤ rate j ∧ rate j ≤ 1) (hgap : ∀ i j, i < j → 4*b ≤ activation rate j - activation rate i) (hwindow : ∀ (a : Fin (n+1) × Fin 2) x, |x| ≤ b → pairedCommand rate b a + x ≤ Real.log 3) : let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15077,8 +15111,8 @@
       "module": "D5/S3/Geometry/ProbabilityTransport/WindowAdaptiveStability",
       "name": "D5.S3.Geometry.ProbabilityTransport.WindowAdaptiveStability.exists_noisy_scan",
       "kind": "theorem",
-      "statement_id": "sha256:8bbf7f2c58542ac743af65f91d83a9f3c51a1e00946e4b93083b2208811d9d80",
-      "line": 775,
+      "statement_id": "sha256:b2d6efa3c5c2db3deb4b8eb4481548b10c6a475ddd43455d53970835a96f85c1",
+      "line": 909,
       "signature": "theorem exists_noisy_scan (rate : Fin (n+1) → ℝ) (b : ℝ) (hb : 0 < b) (hr : ∀ j, 0 < rate j) (hgap : ∀ i j, i < j → 4*b ≤ activation rate j - activation rate i) : ∃ (step : List ℝ → ℝ) (C : ℝ), 0 < C ∧ (∀ history, ∃ i : Fin (n+1) × Fin 2, step history = pairedCommand rate b i) ∧ ∀ (h : List ℝ), h.length = n+1 → ∀ (p q : Fin (n+1) → ℝ) (x y η : ℝ), (∀ j, 0 ≤ p j) → (∀ j, 0 ≤ q j) → (∑ j,p j)=1 → (∑ j,q j)=1 → |x|≤b → |y|≤b → 0 ≤ η → (∀ l (hl : l < h.length), |finiteMean rate p x (step (h.take l)) - h[l]| ≤ η) → (∀ l (hl : l < h.length), |finiteMean rate q y (step (h.take l)) - h[l]| ≤ η) → |x-y",
       "axioms": [
         "Classical.choice",
