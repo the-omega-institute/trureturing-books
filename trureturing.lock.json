@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "be8512baba27d9f8e25fe03e0a50b884775c5661",
-  "pinned_at": "2026-12-03T15:49:08Z",
+  "commit": "6db556f7c1c64e99cb1334c8b43209112218c183",
+  "pinned_at": "2026-12-03T17:37:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1811,7 +1811,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.early_threshold_derivative_pos",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 559,
       "signature": "theorem early_threshold_derivative_pos (B : Finset ℝ) (k : ℕ) {z : ℝ} (hz : z ∈ Ioc 0 (1/2 : ℝ)) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (heven : Even (B.card + k)) : let D",
       "axioms": [
@@ -1824,7 +1824,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEarlyThresholdSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEarlyThresholdSign.endpoint_block_has_early_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:1b3597e4ee0c85c838bdd064e2aad54158c4a011ce1a9b8d099af7bd52f917d4",
+      "statement_id": "sha256:9b5f7518b511bd75a2f0dae81e883036468ae0cc946ca9522ba5d308316f6716",
       "line": 727,
       "signature": "theorem endpoint_block_has_early_threshold {e : ℝ} (he : 0 < e) (he' : e ≤ 1/2048) : let D",
       "axioms": [
@@ -2006,7 +2006,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
       "kind": "theorem",
-      "statement_id": "sha256:bba59b562a023d01667618a025a6cca8337b5eef0c30aab06334cecacc1b2b3b",
+      "statement_id": "sha256:a78bf57ba0722fab49a33d3f512f20382bdc89b8e60094c06e4690c4f990011e",
       "line": 817,
       "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)",
       "axioms": [
@@ -2019,7 +2019,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one",
       "kind": "theorem",
-      "statement_id": "sha256:bba59b562a023d01667618a025a6cca8337b5eef0c30aab06334cecacc1b2b3b",
+      "statement_id": "sha256:a78bf57ba0722fab49a33d3f512f20382bdc89b8e60094c06e4690c4f990011e",
       "line": 786,
       "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v",
       "axioms": [
@@ -2032,7 +2032,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_injective_iff",
       "kind": "theorem",
-      "statement_id": "sha256:bba59b562a023d01667618a025a6cca8337b5eef0c30aab06334cecacc1b2b3b",
+      "statement_id": "sha256:a78bf57ba0722fab49a33d3f512f20382bdc89b8e60094c06e4690c4f990011e",
       "line": 758,
       "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0",
       "axioms": [
@@ -15425,6 +15425,19 @@
       "statement_id": "sha256:40df37e13a31dfdf77fee1d5eb4d39e13ea7abfb8ee1a5c0d7ba01ac1aaef7e8",
       "line": 313,
       "signature": "theorem plane_block_law (q r : Spin) : BlockLaw q r (block r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity.paired_hopf_right_parity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedHopfRightParity",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedHopfRightParity.paired_hopf_right_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:a0822cb41e994e5d137fc1fd3dde6e98da2667888a65bea95c73eed09b589315",
+      "line": 121,
+      "signature": "theorem paired_hopf_right_parity (n : Axis) : overlapLaw n (overlap n)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
