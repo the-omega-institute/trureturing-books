@@ -27,7 +27,26 @@ $$
 $$
 At a known positive ordinate the sign distinguishes the two types. When both the type and the ordinate sign are unknown, reversing them together preserves the reading. The numerator contains $\|Lx\|^2$ times the displayed signed reading. The denominator is $\|Lx\|^2$, so this readout uses no cross terms from the polarized Gram matrix. It requires a chosen product preparation and access to the indicated measurement on the nonzero lift. The [eight certified positive zeros in $[14,44]$](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) give an absolute reading of at least $176/7745$ for either type, since $\gamma/(\gamma^2+1/4)$ decreases for $\gamma>1/2$. For every nontrivial zero of the Riemann zeta function, [classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) gives the critical-line conclusion. A separating numerical Hecke coefficient away from the chosen places and a physical arc realization remain separate problems.
 
-`MODEL` A second experiment uses one conjugacy class in the chosen residue group. Choose $g\in H$ and draw $a$ uniformly from $H$. Apply $V_{aga^{-1}}$ to the lift in the $|1\rangle$ branch of the same Cayley flag. Let $X$ exchange the two flag states and measure the two quadratures $X,Y$ on repeat preparations. For the pure type $\tau$, write $d_\tau=\dim\tau$. The normalized, averaged complex reading is
+::: {.example #ou-theta-squared-height-gap title="Correcting two preparations with a quantized height gap"}
+`MODEL / CERT` Use two orthogonal normalized lift vectors of distinct types within one scalar central character. Superpose the two lines with equal amplitudes at the labelled prime ports $2,3,5$. Average the common phase origin and the exchange of the two lines within each specimen. The Gram entries between ports are expectations in the resulting state. The two preparations undergo these averages independently, and either line has weight $1/2$ at every port.
+
+Take a continuous height band of width $1/4$ and center the two prime phase differences at $0,\pi/2$. Use the [signed transport of the equal-length waist routes](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) to drive the phase. Let the instrument apply the route-dependent increment $s=\pm1.5\cdot10^{-5}$ between adjacent ports, with the positive sign for one turn. Put $A=4\log(3/2)$ and $B=4\log(5/3)$. At the two ends of the band set $u_{1,2}=s\mp A/8$ and $v_{1,2}=s\mp B/8$. Specimen $i$ has Gram entries $x_i=\cos u_i$, $y_i=-\sin v_i$ and $z_i=-\sin(u_i+v_i)$.
+
+A separate calibration supplies the squared half-gap $D$. Put $c_f=\cos(f\sqrt D)$. Correct the two means first, then use them to correct the cross terms.
+
+$$
+\begin{aligned}
+S_1 &= -\frac{y_1+y_2}{2c_B}, &
+S_2 &= -\frac{z_1+z_2}{2c_{A+B}},\\
+S_0 &= \frac{-x_1y_2-x_2y_1-c_{B-A}S_2}{c_{A+B}},\\
+S_3 &= \frac{-x_1z_2-x_2z_1-c_{2A+B}S_1}{c_B}.
+\end{aligned}
+$$
+
+Exact $D$ gives the sines of $v-u,v,u+v,2u+v$ at the midpoint, in the order $S_0,S_1,S_2,S_3$. Divide $[0,1/64]$ into $32768$ equal bins and use the final bin midpoint $1/64-2^{-22}$ in this example. The weighted score $S_0-0.344957704 S_1+0.094974858 S_2-0.012235137 S_3$ is about $-2.87565\cdot10^{-6}$ for one turn and $+2.87565\cdot10^{-6}$ for two turns. Setting $D=0$ as for equal heights gives about $+1.01030\cdot10^{-7}$ and $-1.01030\cdot10^{-7}$, respectively. These scores are expectations of joint measurements. [Derivation and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360568352)
+:::
+
+`MODEL` A conjugacy-class readout uses a single class in the chosen residue group. Choose $g\in H$ and draw $a$ uniformly from $H$. Apply $V_{aga^{-1}}$ to the lift in the $|1\rangle$ branch of the same Cayley flag. Let $X$ exchange the two flag states and measure the two quadratures $X,Y$ on repeat preparations. For the pure type $\tau$, write $d_\tau=\dim\tau$. The normalized, averaged complex reading is
 $$
 \mathbb E\langle X\rangle+i\mathbb E\langle Y\rangle
  =c_\gamma\,\frac{\chi_\tau(g)}{d_\tau}.

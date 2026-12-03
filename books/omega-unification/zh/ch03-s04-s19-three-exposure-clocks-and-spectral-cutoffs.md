@@ -160,9 +160,18 @@ $$
 
 例如取 $r=(\sqrt5-1)/2$、$h=\pi/6$。三种候选输运的成对差异可取 $D/\pi=j/6$，$j=1,2$。取最近的 $m$，令 $b=6kr-6m-j$，则 $|b|\le3$。它与二次共轭 $b'$ 的积为非零整数，且 $|b'|\le3+6\sqrt5N$，所以每对都有 $\delta_N\ge\pi/[12(3+6\sqrt5N)]$。反向上界可由 $r$ 的斐波那契连分数收敛分数 $p/q$ 求出。取 $q\le N+1$ 最大的斐波那契分母，$kp/q$（$0\le k<q$）在圆周上遍历间距 $1/q$ 的格点，且 $|r-p/q|<1/q^2$，于是 $\delta_N\le3\pi/(4q)$。`CERT` 对 $N=20$ 枚举整周，$j=1,2$ 的半径分别为 $0.021478$ 与 $0.011145$ 弧度（取六位小数）。可见在这组观测切片中，有限斜率使不同输运的理想记录保持正距离，允许的相对绕数增大时该距离逐渐缩小。
 
+`MODEL` 上面的两个零和条件也能消去按素数地址变化的相位偏移。取同端点、等时的一次与两次直角转向路线，在共同标架中把运输后的两条正交线分别标定为角度 $b\pi/2$（$b=0,1$）。共同旋子走一步后，两路的归一化平方分量分别为 $(9/25,16/25)$ 和 $(16/25,9/25)$，无序喉道分数同为 $1/2+\sqrt{(9/25)(16/25)}=49/50$。另设一台可相干相乘各路相位的仪器，以共同的相位约定报告复子式。素数地址 $P=(3,5,7,11,13,19)$ 对应谐波 $h=(2,2,2,1,1,1)$。每次试验在参考与信号档之间等概率选择，所有地址共用这一次选择，且仪器不记录档位。参考档取 $X_p^2=1$，信号档取 $X_p^2=\exp(2\mathrm i(\alpha+\beta p+2\gamma\log p+h_pb\pi/2))$。由 [@thm-ou-ch03-imported-rh]，实际零点写作 $1/2+\mathrm i\gamma$。
+
+对递增三元组 $T=(p,q,r)$，令 $a=(q-r,r-p,p-q)/\gcd(q-p,r-p)$，$L_T=\sum_{s\in T}a_s\log s$，$K_T=\sum_{s\in T}a_sh_s$。由 $\sum a_s=\sum s a_s=0$ 消去 $\alpha,\beta$，而只用平方让 $X_s$ 的符号无关。于是 $Y=\prod_{s\in T}(X_s^2)^{a_s}$ 等概率取 $1$ 或 $c=\exp(\mathrm i(4\gamma L_T+\pi bK_T))$。从矩阵 $G_{jk}=\mathbb E Y^{j-k}$ 取第 $0,1$ 行与第 $0,2$ 列的子式。写 $c=x+\mathrm i y$，则这项复读数为
+$$
+M=G_{12}-G_{02}G_{10}=\frac{y^2}{2}+\mathrm i\,\frac{y(x-1)}{2}.
+$$
+
+`CERT` 保留 $K_T$ 为奇数的三元组，删去 $(3,5,11),(3,7,19),(3,11,13)$，共报告十二项，每项保留实部与虚部。每个候选允许一个素数通道故障，触及该素数的子式可任意失真。取前两个正零点及其共轭零点，两条路线共八个标签。若两个候选分别把故障归于 $7$ 和 $13$，双方共同无故障的三元组仅有 $(3,5,19)$ 和 $(3,11,19)$。一次转向路线在 $+\gamma_2$ 的两项读数分别约为 $0.00263+0.00010\mathrm i$ 和 $0.10038-0.02375\mathrm i$。改取 $-\gamma_2$ 时，两项读数各自取共轭，因此只保留实部会把这两个标签合在一起。允许每项有复模误差时，两个候选可以各自移到这两对读数的中点。较宽的一对决定首次共同报告的容差。用[前两个正纵标的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)遍历八个标签的配对及共同无故障的四素数组，得到最小容差 $0.02374824<R<0.02374826$，由这对候选达到。[子式公式、故障模型与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360304699)
+
 <a id="ou-exposure-signed-window"></a>
 
-`MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
+`MODEL` 在另一项计时实验中，三次曝光可检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
 
 `ARGUED` 设扫描 $s$ 时两次抽取的联合分布固定，归一化因子的均值记为 $G(s)$。将 $\operatorname{Re}G(s)$ 在 $0\le s\le R$ 上积分并除以 $R$。对于每个非零差 $d$，对应的平均为 $\sin(Rd)/(Rd)$，在 $d=0$ 时为一。由有界收敛，极限恰为 $\Pr(\Gamma_1=\Gamma_2)$。若以概率 $\rho$ 沿用原抽样，其余情况独立重抽，写 $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$，则 $G(s)=\rho+(1-\rho)|F(s)|^2$，平均的极限为 $\rho+(1-\rho)Q$，其中 $Q=\sum_\gamma\pi_\gamma^2$ 是独立抽样偶然取到相同值的概率。
 

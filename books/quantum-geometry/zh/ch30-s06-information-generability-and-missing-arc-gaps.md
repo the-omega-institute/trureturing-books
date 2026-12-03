@@ -285,7 +285,15 @@ $$
 
 每个极点的两个自环都来自绕该轴的字母，八个体对角线字母全都升层。到达正深度点所用的门，其逆门也是这八个字母之一，所以每个已到达的点仍有唯一下降门和七个升层门。从根到任一点的路径唯一，删掉的边无法靠绕行补回。因此在最简分母为 $13^L$ 的一层（$L\ge1$），单一实验门与免费 Clifford 恰能到达 $48\cdot7^{L-1}$ 个点，完整字母表能到达 $72\cdot13^{L-1}$ 个点。
 
-例如，$R_{3+2j}(i)=(5i-12k)/13$ 的唯一升层入口是一个轴向字母，所以 $(5,0,-12)/13$ 用实验门加 Clifford 无论多少步都无法精确到达。在这个门系中，最简分母含 $5$ 的点也无法精确到达。前面的论证表明，有限门词仍在 $\mathrm{SO}(3)$ 中稠密，故这些点都能被任意逼近。随着门数上限增加，球面上各点到可达集的最大角距离会缩小，其精确速率仍待分析。
+例如，$R_{3+2j}(i)=(5i-12k)/13$ 的唯一升层入口是一个轴向字母，所以 $(5,0,-12)/13$ 用实验门加 Clifford 无论多少步都无法精确到达。在这个门系中，最简分母含 $5$ 的点也无法精确到达。
+
+**跨素数修补的算例（手工推导 / CERT）。** 现在取 $p=181$，在完整的 $182$ 个字母中删去六个轴向字母及 $9+6i-8k$ 的 $24$ 个 Clifford 共轭，保留其余 $152$ 个字母，并允许使用模方 $5$ 的六个字母。两臂从有符号坐标极点出发，Clifford 免费。等长、同端点、共用时钟的腰面路线在配准后给出 $j$ 与 $t=(32039j-6840k)/32761$。两指针垂直于共同法向 $i$，记忆投影份额均为 $(0,1)$，三向量 Gram 行列式为 $46785600/1073283121$。
+
+即使允许任意多次保留的模方 $181$ 转动，两臂合计仍至少需要两次模方 $5$ 转动才能精确复现该赤道线重叠。有限交换表的 $1092$ 个乘积满足 $ag=\pm g'a'$，其中 $a,a'\in A_{181}$、$g,g'\in A_5$。模方 $5$ 的转动保持 $181$ 的分母指数。因此把一次模方 $5$ 门沿树的唯一下降路径推向祖先时，交换后的 $a'$ 也必是原侧唯一的下降门，已可达的祖先仍可达。目标最简分母为 $181^2$ 且其下降门 $9+10i$ 已删除，故一次模方 $5$ 门若能达到 $t$，可缩减为两次保留的 $181$ 门后接一次 $5$ 门。六个逆向 $5$ 门中，仅 $1\pm2j$ 保持分母 $181^2$，其前像的下降词分别是两次 $9-6i\pm8k$，同属删除类。纯保留 $181$ 词的正深度点的分子模 $181$ 三坐标均非零，故仅赤道极点可作为另一臂。共用 Clifford 配准及指针反向可将具有目标重叠的两臂化为 $(j,t)$。相反，从 $-j$ 依次施加 $7-8i+2j+8k,\ 1+4i-8j+10k,\ 1-2k,\ 1-2j$ 恰好到达 $t$。[交换表、祖先路径与四门见证](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7362130678)
+
+**实际零点上的读数（MODEL）。** 以经典 RH 为输入（[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)），让两条赤道线共用绕 $i$ 的相位 $\phi_0+2\gamma\log(P/Q)$，其中 $P>Q$ 是 $2,3,5$ 中剔除一个已标识失效通道后留下的素数，$\phi_0$ 固定但未知。每次曝光只保留赤道面内一对正交光阑的两组无序平方投影，同次四个读数共用正增益 $g$ 与偏移。设 $H$ 为两组总读数差的绝对值，$J^2$ 为两组各自的臂间读数差平方和的两倍。若两线相对角为 $\alpha-\beta$，令 $c=|\cos(\alpha-\beta)|$、$d=|\sin(\alpha-\beta)|$、$\Sigma=\alpha+\beta+2\phi$，则 $H=2gc|\cos\Sigma|$、$J=2gd|\sin\Sigma|$。二值记录 $H\ge J$ 无须恢复组内或组间次序。按重数计入高度 $T$ 以下的全部正零点纵标，由固定非整数有理数 $(P/Q)^{4m}$（$m\ge1$）的 Landau 和估计，$\Sigma$ 渐近均匀，故比较频率趋于 $(2/\pi)\arcsin c$。腰面算例给出 $(2/\pi)\arctan(32039/6840)\approx0.866098333147$，而同样具有 Gram 秩三的 Clifford 指针对 $(j,k)$ 给出零。[无序光阑恒等式与条件极限](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7362130678)
+
+前面的密度论证仍适用于模方 $13$ 的实验门与模方 $181$ 的保留字母（例如 $7+8i+8j+2k$），故这些精确不可达的点都能被任意逼近。允许偏离赤道时，不能从精确障碍推出不限词长的正误差阈值。随着门数上限增加，球面上各点到可达集的最大角距离会缩小，其精确速率仍待分析。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-odd-prime-clifford-24-cage" height="540"}
 **仅用 $p=2$ 的二十四态 Clifford 牢笼（`missing-odd-prime-clifford-24-cage`）。** 这张卡舍去全部六个 $p=5$ 旋子，只用三轴 $p=2$ 四分之一圈旋子。词长不限时共有 `24` 个射影转动，从 $\mathbf e_1$ 出发只有 `6` 个轴极点。最近的极点与墨色目标环 `[0:3:4:12]` 仍相隔 $22.6199^\circ$，夹角余弦为 `12/13`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
@@ -306,26 +314,26 @@ $$
 **缺失横向正交弧引发的同轴大圆塌缩实验卡（`missing-transverse-and-conjugate-collapse`）。** 在按 $|x|$ 着色的单位球舞台上，一旦抽走横向正交旋子而只保留绕 $x$ 轴的同轴 $p = 5$ 旋子，无论词长 $L$ 如何增长，全体可达节点都被永久困死在青色阿贝尔大圆环 $x = 0$ 上（任三点 $\operatorname{detGram3} = 0$、词序混同，两侧半球及目标 `[0:3:4:12]` 四周永久留下 $\ge \arcsin(3/13) \approx 13.34^\circ$ 的品红饥饿盲区；完整工作台下亦可检视缺共轭半弧时纺锤开口 $\nu \to 0$ 的零体积瘪缩，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 及 [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 :::
 
-最后审视多胞拼接网上的**第 IV 类缺口（缺失局部跨胞桥接圆弧 $e_{ij}$）——非零环路和乐涡旋与 `Atlas DAG` 可达性断连**：在单纯复形与十二晶核概念图谱（[§39.8.2](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)）中，完备网格之所以满足闭合回路零势差 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与二上链整体正合 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)（$d_2 F = 0 \iff F = d_1 e$），全赖内部共享桥接圆弧成对正反相消且存在连通全图的显式基点锥路径 `base → x → y`。一旦抽掉某条跨扇区桥接圆弧 $e_{ij}$，穿孔面片 $\Sigma_{\mathrm{gap}}$ 立刻困住不可消去的非零环路和乐并阻断下游可达性：
-
-$$
-\oint_{\partial\Sigma_{\mathrm{gap}}} \omega \;\neq\; 0, \qquad \Delta b_1 \;>\; 0 \quad\text{（锥收缩路径 }\mathrm{base} \to x \to y\text{ 断裂）},
-$$
-
-同时切断下游 `Atlas DAG` 晶核节点的整除输运链，造成跨学科推理断片！我们将四类缺弧缺口收束为一张全景对照表：
+最后审视多胞拼接网上的**第 IV 类缺口（缺失局部跨胞桥接圆弧 $e_{ij}$）**。在[§39.8.2](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md#sec-ch39-8-2)的图谱模型中，下游节点是否失联取决于准许的路线。第五张实验卡把 $3\to4$ 的边增量从 $-3$ 改为 $-3\lambda$，于是外环闭链和与桥面 $(0,3,4)$ 的有向面值同为 $H=3(1-\lambda)$。经枢纽 $0$ 绕开桥弧的闭链 $1\to2\to3\to0\to4\to5\to6\to1$ 仍是顶点势差之和，由 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 得零。全单纯形仍有 $F=d_1 e$，由 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 得 $d_2 F=0$。
 
 | 缺失的本原圆弧类别 | 受损代数／拓扑不变量 | 在所列条件下的缺口 | 内核形式化锚点与经典对应 |
 | --- | --- | --- | --- |
 | **I. 缺共轭伴生半弧 $\Gamma_-$** | 闭链和 $\sum d_0 f \neq 0$，月牙外积归零 | 单向开路退相干，丢失玻恩模方握手与腔体容积 | [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)；施温格—凯尔迪什断支 |
 | **II. 缺横向正交圆弧 $q_{1/2}$** | $\operatorname{detGram3}(a,b,[b,a,b]) \approx 0$，$ab = ba$ | 塌缩为一维阿贝尔 $S^1$ 死环，零三维体积、词序盲视 | [`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) |
-| **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。只留实验门和 Clifford 时，连部分最简分母为 $13$ 的点也无法精确到达 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克尼尔笼 |
-| **IV. 缺局部跨胞桥接圆弧 $e_{ij}$** | 穿孔面片 $\oint \omega \neq 0$，锥基点路径断裂 | 非零和乐拓扑涡旋与下游 `Atlas DAG` 节点失联 | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)；阿哈罗诺夫—玻姆穿孔缺陷 |
+| **III. 奇素数旋子弧缺失** | 仅用 Clifford 时闭包为 $24$ 个转动。从 $\mathbf e_1$ 出发，若 $p_m$ 不整除任何旋子的本原模方，最简分母便不含 $p_m$ | 牢笼卡中，六极点到目标的最小角距为 $22.6199^\circ$。只留实验门和 Clifford 时，连部分最简分母为 $13$ 的点也无法精确到达 | [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)；戈特斯曼—克利尔笼 |
+| **IV. 缺局部跨胞桥接圆弧 $e_{ij}$** | 所选外环与桥面的读数均为 $3(1-\lambda)$ | 外环重建值偏离辐条读数。下游失联需要额外的路由约束 | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 适用于全单纯形的二上链 |
 
-下面在第五张预设实验卡中亲手拔除跨胞桥接圆弧，观察穿孔面片和乐涡旋与 `Atlas DAG` 下游断连的同步浮现：
+在第五张预设卡中调节桥弧完整度，比较沿外环重建的值与辐条给出的顶点势。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-bridge-arc-holonomy-and-dag-gap" height="540"}
-**缺失局部跨胞桥接圆弧引发的非零闭链和与下游节点失锁实验卡（`missing-bridge-arc-holonomy-and-dag-gap`）。** 在围绕中心枢纽 $H$ 的紫色六角伞面势场网格上，桥接圆弧完整（$\lambda = 1$）时青色锁合节点满足闭链和归零（$\sum d_0 f = 0,\; d_2 F = 0$）；拖动舞台手柄切断关键桥接弧（$\lambda \to 0$）后，闭链和跃变为 $3$，断桥缺口与失锁下游节点 `v₄, v₅, v₆` 同步亮起醒目品红色警示（蓝色 `LEAN ✓ · 无公理` 锚定 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 与 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）。
+**缺失局部跨胞桥接圆弧引发的非零闭链和与下游节点失锁实验卡（`missing-bridge-arc-holonomy-and-dag-gap`）。** 桥弧完整（$\lambda=1$）时，六个外环重建值都与各自的辐条读数一致。完全切断时，外环闭链和为 $3$，且 $v_4,v_5,v_6$ 的外环重建值比辐条读数高 $3$。
 :::
+
+**外环的配对读数（`MODEL / CERT`）。** 取第一个正零点纵坐标 $\gamma_1\in(14.134725139,14.134725145)$。由[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，共轭零点为 $1/2\pm i\gamma_1$。取端点对齐、钟时相等的一圈和两圈末端旋量 $s_1=(745+144i)/\sqrt{575761}$、$s_2=(756+65i)/\sqrt{575761}$。假设桥弧只把 $s_2$ 乘以 $(1-iu)/(1+iu)$，其中 $u=H/57$，端点与钟时照旧。两次曝光分别给两条路线乘上 $e^{i\phi\pm i\gamma_1\log(17)/2}$，其中 $\phi$ 是一次报告内共用的安装相位。用[双侧地址](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3) $q\mapsto Lq\bar R$，每次对两条路线分别取实部的平方，再取两数之差的绝对值。两次曝光用同一组地址，保留每个地址上的有序读数对及其重数，擦去地址名。两种桥弧状态可各自选择安装相位与保留地址。
+
+令 $\tau=-2\gamma_1\log 17$，记 $F_\tau(t)=(|\cos t|,|\cos(t+\tau)|)$。平方展开后，$64$ 个地址中有 $16$ 个给零对，$16$ 个给 $rF_\tau(t)$，$32$ 个给 $(r/2)F_\tau(t-\pi/2)$。这里 $t$ 随安装相位变化，完整桥弧的振幅为 $R_0=19/181$，全断时为 $S=6840/32761$。完整状态保留 $16$ 个全增益地址，全断状态保留 $16$ 个半增益地址，两边都再保留 $16$ 个零对。取适当相位，折叠后的两条曲线相交，非零读数对都等于约 $(0.103268,0.017057)$。
+
+保留 $33$ 对时，两组记录无论怎样配对，至少有一对的最大坐标差不小于 $[\sqrt{1-k}\,S-\sqrt{1+k}\,R_0]/(2\sqrt2)$，其中 $k=|\cos\tau|$。两边各取 $16$ 个零对和 $17$ 个半增益对，在对角线上达到这个最小差距。固定已校准的增益，若每个原始平方读数可独立偏移至多 $\varepsilon$，且读数不截断，一项对比至多偏移 $2\varepsilon$。在锐误差门槛处，两边可在中点相遇。每个原始平方读数的门槛在 $(0.008936,0.008937)$ 内。轻度削弱至 $H=3/4$ 时，零误差下保留 $17$ 对已能分辨完整和削弱两种状态。[配对构造、锐界与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7362480468)
 
 ---
 

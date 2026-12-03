@@ -27,7 +27,26 @@ $$
 $$
 给定正纵坐标时，读数的符号区分两种类型。若类型和纵坐标的符号都未知，同时反转二者会保持读数。分子是所示带符号读数乘以 $\|Lx\|^2$，分母是 $\|Lx\|^2$，故读数无需极化 Gram 矩阵的交叉项。实验需要指定的乘积制备，并能对非零提升态作上述测量。对[位于 $[14,44]$ 的八个已获证书的正零点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)，任一类型的绝对读数至少为 $176/7745$，因为 $\gamma/(\gamma^2+1/4)$ 在 $\gamma>1/2$ 时单调递减。对任意非平凡黎曼 $\zeta$ 零点，[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 给出上述临界线结论。所选处之外的具体分离 Hecke 系数和物理圆弧实现仍需另行解决。
 
-`MODEL` 第二种实验只选定一个剩余共轭类。取 $g\in H$，并从 $H$ 均匀抽取 $a$。在同一 Cayley 标记的 $|1\rangle$ 支上，把 $V_{aga^{-1}}$ 作用于提升态。令 $X$ 交换两个标记态，在重复制备上测量正交的两项读数 $X,Y$。记纯类型 $\tau$ 的维数为 $d_\tau=\dim\tau$，则归一化并平均后的复读数为
+::: {.example #ou-theta-squared-height-gap title="用量化高度差校正两次制备"}
+`MODEL / CERT` 取同一标量中心特征中两个不同类型的归一化正交提升向量。在带标签的素数端口 $2,3,5$ 上等幅叠加这两条线。对样本内的共同相位原点和两线互换取平均，保留各端口间的 Gram 项作为态的期望值。两份制备分别做这项平均，单个端口的两线权重始终各为 $1/2$。
+
+取宽度 $1/4$ 的连续高度带，将带中心的两段素数相位差校准为 $0,\pi/2$。以[等长腰面路线的有向输运角](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)驱动相位，设仪器在相邻端口间施加的路线相移为 $s=\pm1.5\cdot10^{-5}$，正号对应一次转弯。记 $A=4\log(3/2)$、$B=4\log(5/3)$。两份样本取高度带的两端，令 $u_{1,2}=s\mp A/8$、$v_{1,2}=s\mp B/8$。第 $i$ 份的三个 Gram 项是 $x_i=\cos u_i$、$y_i=-\sin v_i$、$z_i=-\sin(u_i+v_i)$。
+
+独立标定给出高度半差的平方 $D$。记 $c_f=\cos(f\sqrt D)$。先校正两个均值，再用它们校正跨样本的乘积项。
+
+$$
+\begin{aligned}
+S_1 &= -\frac{y_1+y_2}{2c_B}, &
+S_2 &= -\frac{z_1+z_2}{2c_{A+B}},\\
+S_0 &= \frac{-x_1y_2-x_2y_1-c_{B-A}S_2}{c_{A+B}},\\
+S_3 &= \frac{-x_1z_2-x_2z_1-c_{2A+B}S_1}{c_B}.
+\end{aligned}
+$$
+
+精确的 $D$ 给出中点处 $v-u,v,u+v,2u+v$ 的正弦，依次对应 $S_0,S_1,S_2,S_3$。将 $[0,1/64]$ 等分成 $32768$ 格，本例用最后一格的中点 $1/64-2^{-22}$ 代入。取加权读数 $S_0-0.344957704 S_1+0.094974858 S_2-0.012235137 S_3$，一次、两次转弯分别得约 $-2.87565\cdot10^{-6}$、$+2.87565\cdot10^{-6}$。若按同高规则置 $D=0$，则分别得约 $+1.01030\cdot10^{-7}$、$-1.01030\cdot10^{-7}$。这些数值是联合读出的期望分数。[推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7360568352)
+:::
+
+`MODEL` 也可以只选定一个剩余共轭类来读出类型。取 $g\in H$，并从 $H$ 均匀抽取 $a$。在同一 Cayley 标记的 $|1\rangle$ 支上，把 $V_{aga^{-1}}$ 作用于提升态。令 $X$ 交换两个标记态，在重复制备上测量正交的两项读数 $X,Y$。记纯类型 $\tau$ 的维数为 $d_\tau=\dim\tau$，则归一化并平均后的复读数为
 $$
 \mathbb E\langle X\rangle+i\mathbb E\langle Y\rangle
  =c_\gamma\,\frac{\chi_\tau(g)}{d_\tau}.
