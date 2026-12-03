@@ -114,6 +114,22 @@ $$
 
 §38.18 的门表也给出了一次与两次正交的精确检验。取 $A=(1,1,1,1)/2$、$B=(1,1,-1,-1)/2$，令 $G(q)=Aq\bar B$。两个因子都满足 $U^2=-\bar U$，故对任意带符号的输入，连用两次 $G$ 都等于只用一次符号互补的门 $q\mapsto\bar A qB$。从 1 出发，两步经过 $1,\mathbf k,-\mathbf j$，一步从 1 直达 $-\mathbf j$。两条路径中每对相邻态都正交。若记忆位按每条指令翻转，则两条路径的最终记忆位相反。在此例中，观察者若报告整个内部状态，保留上述等价关系的充要条件是对所有可达输入，互补门的记忆更新都与两次更新的复合相同。只读几何端点的仪器已经给出相同读数。这个记忆位数的是指令。若要据此读取物理固有时，还须标定每步的时长。[两段路径的时钟](ch03-s04-s09-two-leg-clock-sharing.md)
 
+### 沿路径搬运切向后，连续观测与逐样本复位有何区别？ {#ou-octant-transport-memory}
+
+`MODEL / ARGUED` 沿两条四元数门路径 $1\to-\mathbf j$ 与 $1\to\mathbf k\to-\mathbf j$，把球面 $S^3$ 上的切向量用圆度规的 Levi–Civita 联络平行移动。每段取有向短大圆弧。用直达路径的逆运输把终点标架送回起点，作共同校准。直达后返回保持标架，两段绕行后返回则产生闭路平行运输 $H$。在起点的标准切向基上，
+$$
+H\mathbf i=\mathbf i,\qquad H\mathbf j=\mathbf k,\qquad H\mathbf k=-\mathbf j .
+$$
+沿正交单位向量 $a$ 到 $b$ 的四分之一圆，切向 $b$ 被送到 $-a$，弧所在平面以外的向量保持不动。将这个规则依次用于 $1,\mathbf k,-\mathbf j,1$ 即得上式。两种路径有相同的有符号端点。读 $\mathbf i$ 的仪器也看到相同结果，携带横向切向 $\mathbf j$ 的仪器则可分辨四种回转。每拍都用同一三角形和同一个返回标架。[书中已有的八分体切向实验](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+$\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定到什么精度？§38.18 的 24 个带极性原生参考中，每个坐标轴参考至少合并一对读数，每个半单位参考也只能给出两个数值。取 $\mathbf j,\mathbf k$ 两个参考，读数便是平面正方形的四个顶点，欧氏误差小于 $1/\sqrt2$ 时能唯一识别。若允许自由选择单个单位参考，$(\mathbf j+3\mathbf k)/\sqrt{10}$ 给出四个等距标量读数，唯一识别的误差半径为 $1/\sqrt{10}$。任取系数 $0\le a\le b$、$a^2+b^2\le1$，四个数 $\pm a,\pm b$ 的最小间距为 $\min(2a,b-a)$，故这个单参考半径最优。平方强度会把相反切向合并。
+
+**持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
+
+`CERT` **在各个素数幂上复位后重做 $q$ 拍。** 现在每个样本都从同一个切向 $\mathbf j$ 开始，只让样本决定初始相位。在 $X=5000$ 后的第一圈，共 39578 个素数幂。取 $q=17$，绕行次数只能是 2 或 3，分别有 19685 和 19893 个样本。按 $\Lambda(n)/n$ 加权，两个末端切向 $-\mathbf j,-\mathbf k$ 的份额分别为 $0.489738897873\ldots$ 和 $0.510261102126\ldots$。与四向均匀分布的总变差恰为 $1/2$。连续相位下，绕行三次的份额为 $17\ell-2$。取 $X=10^{12}$，冻结的经典 RH 经上文切比雪夫界给出该份额的采样误差小于 $0.005809$。[整数、权重与误差复算](https://github.com/the-omega-institute/trureturing-books/blob/c80c2dff2844ee135ce183112b18ad6681bca580/books/omega-unification/replay/prime-octant-log-clock.py)
+
+即使把复位后的拍数任意增大，这个差别也会反复出现。取既约分数 $p/q$ 满足 $|\beta-p/q|<1/(2q^2)$，这样的分母有无穷多个。沿初始相位圆扫一圈，计数增加的位置为 $-k\beta$（$0\le k<q$），减少的位置为 $1/2-j\beta$（$1\le j\le q$），位置均按一圈取余。奇数 $q$ 时，两组位置严格交错，全圈只出现两个相邻计数。偶数 $q$ 时，每个增加位置和一个减少位置配对，全部配对小区间的总长度为 $q^2|\beta-p/q|/2<1/4$。其余区间上的计数相同，全圈至多出现三个计数。例如取 $p/q=92553/262624$，其中一个计数占相位圆的 $0.7600420010\ldots$，总变差为 $0.5100420010\ldots$。因此在这些任意大的拍数上，均匀起始相位与四向均匀分布的输出总变差至少为 $1/2$。对任意起始采样权重，也至少缺一个方向。这里的差别由是否保留此前的切向决定。[几何证明与边界约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7360641017)
+
 ### 加权素数余项能给出怎样的六爻门序列？ {#ou-quadratic-prime-gate-history}
 
 `ARGUED` 双侧门所用的六个寄存器符号可以由精确算术读数选出。取 $M=1$ 及素数 $d>17$、$d\equiv7\bmod8$，令 $R_d(v)=\operatorname{primeError}(d,1,e^v)$，用 $\Delta R'_d(v)$ 表示右导数减左导数。每个素数 $p<d$ 处都有
@@ -130,27 +146,11 @@ $$
 
 实验指定使用 Lean 4.35.0 和 trureturing 提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 Omega 后端。重放入口载入 `OmegaQuadraticClockHexagram`，其直接导入为 `OmegaWeightedPrimeClock`、`OmegaInit.Data.Int.Basic` 和 `OmegaMath.Geometry.BargmannGram.Coordinates`。库的导入闭包由 `OmegaInit` (`Prelude`、`Core`、`Data.Nat.Basic`、`Data.Nat.Lemmas`、`Data.Int`、`Data.Int.Basic`、`Data.Int.Lemmas`、`Data.Int.Order`) 与 `OmegaMath` (`Data.Nat`、`Data.Ratio`、`Data.Int`、`Data.IntRatio`、`Geometry.BargmannGram.Coordinates`) 下所列模块构成。从这两份钉版 Git 源码开始，在空目录编译严格移植插件、13 个库模块和两个实验模块，再由宿主重放器导入本次编译的严格模块。空内核重放得到 86 条声明，包含入口所列的五个根，公理数为零。[重放后端](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaChecks/InitPort/StrictReplay.lean#L8) · [五根重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/ReplayQuadraticClockHexagram.lean#L5) · [实验报告](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.md#L5) · [结果报告](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380) · [从源码构建并重放](https://github.com/the-omega-institute/trureturing-books/pull/6707#issuecomment-7376971417)
 
-用同一个辅助素数反复读数，只会反复施加同一个三阶门。这里的门序列允许在每一步独立选取辅助素数。从 $1$ 出发，这 32 个门能到达哪些状态？在 Hurwitz 单位对上做广度优先枚举，同时取负的单位对代表同一算子。32 个门生成全部 288 个双侧线性算子，可达 24 个带符号的种子终态，把 $q$ 与 $-q$ 视为同一条实射线后得到 12 条。在这 32 个算术读数选出的门中，若要求每一步所得状态都是整四元数，符合条件的门有 16 个，其内外三爻的 Hamming 距离为偶数。这 16 个门生成 96 个算子，可达八个带符号终态或四条射线。原生门的 64 个标签中有 32 个整门，它们生成的算子是四元数坐标的偶置换与偶数次坐标变号的组合。算术读数选出的整门属于这个 96 阶群，也生成整个群。整单位群 $Q_8$ 在 Hurwitz 单位群中正规，所以一个门能将某个整单位送到整单位，当且仅当它把 $1$ 送到整单位。两种字母表生成的线性算子中，最大的最短字长均为三。若字长不限，只保留六个寄存器各自的符号乘积，则每个可达的乘积报告都与相应群的全部算子相容。任取允许的一门，连续追加四次会保持六个乘积，却等效于施加该门一次，因为门的三次方为恒等映射。[精确闭包枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.py#L34) · [门序与算术校准](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380) · [原生整门群](appendix-a-rational-orthogonal-gates.md#ou-native-pell-gram-minimum)
-
-### 沿路径搬运切向后，连续观测与逐样本复位有何区别？ {#ou-octant-transport-memory}
-
-`MODEL / ARGUED` 沿上一节的两条路线，把球面 $S^3$ 上的切向量用圆度规的 Levi–Civita 联络平行移动。每段取有向短大圆弧。用直达路径的逆运输把终点标架送回起点，作共同校准。直达后返回保持标架，两段绕行后返回则产生闭路平行运输 $H$。在起点的标准切向基上，
-$$
-H\mathbf i=\mathbf i,\qquad H\mathbf j=\mathbf k,\qquad H\mathbf k=-\mathbf j .
-$$
-沿正交单位向量 $a$ 到 $b$ 的四分之一圆，切向 $b$ 被送到 $-a$，弧所在平面以外的向量保持不动。将这个规则依次用于 $1,\mathbf k,-\mathbf j,1$ 即得上式。两种路径有相同的有符号端点。读 $\mathbf i$ 的仪器也看到相同结果，携带横向切向 $\mathbf j$ 的仪器则可分辨四种回转。每拍都用同一三角形和同一个返回标架。[书中已有的八分体切向实验](ch03-s04-s04-prime-frequency-clock-filters.md)
-
-$\mathbf j,\mathbf k,-\mathbf j,-\mathbf k$ 的相干有符号读数可以标定到什么精度？§38.18 的 24 个带极性原生参考中，每个坐标轴参考至少合并一对读数，每个半单位参考也只能给出两个数值。取 $\mathbf j,\mathbf k$ 两个参考，读数便是平面正方形的四个顶点，欧氏误差小于 $1/\sqrt2$ 时能唯一识别。若允许自由选择单个单位参考，$(\mathbf j+3\mathbf k)/\sqrt{10}$ 给出四个等距标量读数，唯一识别的误差半径为 $1/\sqrt{10}$。任取系数 $0\le a\le b$、$a^2+b^2\le1$，四个数 $\pm a,\pm b$ 的最小间距为 $\min(2a,b-a)$，故这个单参考半径最优。平方强度会把相反切向合并。
-
-**持续携带一个切向。** 范数五旋子每拍使相位增加 $\beta$ 圈。当相邻象限为 $(0,1)$ 时走两段路径，其余走直达路径。令 $C_n$ 为前 $n$ 拍绕行的次数，则第 $n$ 次读数为 $H^{C_n}\mathbf j$。每拍绕行的频率是 $\ell=1/2-\beta$。在任意避开边界的轨道上，经过许多拍之后，四种末端切向各占 $1/4$，在任一给定相位区间 $I$ 内各占全部拍的 $|I|/4$。因为到达相位 $y$ 时的绕行指标为 $\mathbf1_{(0,1/2]}(y)-\mathbf1_{(0,\beta]}(y)$，可用四层方格曲面实现计数器。过相位零点时减一，在到达的前半圈加一，绕圈的减一置换连通全部四层。无理斜率流的等分布给出上述联合比例。[方格曲面上的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
-
-`CERT` **在各个素数幂上复位后重做 $q$ 拍。** 现在每个样本都从同一个切向 $\mathbf j$ 开始，只让样本决定初始相位。在 $X=5000$ 后的第一圈，共 39578 个素数幂。取 $q=17$，绕行次数只能是 2 或 3，分别有 19685 和 19893 个样本。按 $\Lambda(n)/n$ 加权，两个末端切向 $-\mathbf j,-\mathbf k$ 的份额分别为 $0.489738897873\ldots$ 和 $0.510261102126\ldots$。与四向均匀分布的总变差恰为 $1/2$。连续相位下，绕行三次的份额为 $17\ell-2$。取 $X=10^{12}$，冻结的经典 RH 经上文切比雪夫界给出该份额的采样误差小于 $0.005809$。[整数、权重与误差复算](https://github.com/the-omega-institute/trureturing-books/blob/c80c2dff2844ee135ce183112b18ad6681bca580/books/omega-unification/replay/prime-octant-log-clock.py)
-
-即使把复位后的拍数任意增大，这个差别也会反复出现。取既约分数 $p/q$ 满足 $|\beta-p/q|<1/(2q^2)$，这样的分母有无穷多个。沿初始相位圆扫一圈，计数增加的位置为 $-k\beta$（$0\le k<q$），减少的位置为 $1/2-j\beta$（$1\le j\le q$），位置均按一圈取余。奇数 $q$ 时，两组位置严格交错，全圈只出现两个相邻计数。偶数 $q$ 时，每个增加位置和一个减少位置配对，全部配对小区间的总长度为 $q^2|\beta-p/q|/2<1/4$。其余区间上的计数相同，全圈至多出现三个计数。例如取 $p/q=92553/262624$，其中一个计数占相位圆的 $0.7600420010\ldots$，总变差为 $0.5100420010\ldots$。因此在这些任意大的拍数上，均匀起始相位与四向均匀分布的输出总变差至少为 $1/2$。对任意起始采样权重，也至少缺一个方向。这里的差别由是否保留此前的切向决定。[几何证明与边界约定](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7360641017)
+用同一个辅助素数反复读数，只会反复施加同一个三阶门。这里的门序列允许在每一步独立选取辅助素数。从 $1$ 出发，这 32 个门能到达哪些状态？在 Hurwitz 单位对上做广度优先枚举，同时取负的单位对代表同一算子。32 个门生成全部 288 个双侧线性算子，可达 24 个带符号的种子终态，把 $q$ 与 $-q$ 视为同一条实射线后得到 12 条。在这 32 个算术读数选出的门中，若要求每一步所得状态都是整四元数，符合条件的门有 16 个，其内外三爻的 Hamming 距离为偶数。这 16 个门生成 96 个算子，可达八个带符号终态或四条射线。原生门的 64 个标签中有 32 个整门，它们生成的算子是四元数坐标的偶置换与偶数次坐标变号的组合。算术读数选出的 16 个整门也生成这同一组 96 个算子。整单位群 $Q_8$ 在 Hurwitz 单位群中正规，所以一个门能将某个整单位送到整单位，当且仅当它把 $1$ 送到整单位。分别用算术读数选出的全部 32 个门或其中 16 个整门作为字母表，所生成的线性算子的最大最短字长均为三。对这两种算术字母表，若字长不限，只保留六个寄存器各自的符号乘积，则每个可达的乘积报告都与该字母表所生成群的全部算子相容。任取允许的一门，连续追加四次会保持六个乘积，却等效于施加该门一次，因为门的三次方为恒等映射。[精确闭包枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/160d542e320b9bbe8213f2e2203d595b29604e8b/experiments/ch39-omega-research/replay/native-axis-order/quadratic-clock-hexagram.py#L34) · [门序与算术校准](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7371598380) · [原生整门群](appendix-a-rational-orthogonal-gates.md#ou-native-pell-gram-minimum)
 
 ### 复位后在哪一拍读数，会改变哪些结论？ {#ou-octant-observation-window}
 
-`MODEL / ARGUED` 在每个素数幂起点把切向复位为 $\mathbf j$。先走 $L$ 拍，再从随后的 $M$ 拍中等概率抽一拍读数。抽签与起点独立。随着 $M$ 增大，四个方向的概率都趋于 $1/4$，对所有起始相位、等候拍数 $L$ 和初始切向 $H^s\mathbf j$ 一致成立。即使算术样本固定，也能单靠延长观测窗口得到四向均匀分布。上一节固定读第 $q$ 拍时出现的缺向说明，窗口宽度和等候时长是两个不同的实验参数。
+`MODEL / ARGUED` 沿用[同终点两路的平行运输](#ou-octant-transport-memory)，在每个素数幂起点把切向复位为 $\mathbf j$。先走 $L$ 拍，再从随后的 $M$ 拍中等概率抽一拍读数。抽签与起点独立。随着 $M$ 增大，四个方向的概率都趋于 $1/4$，对所有起始相位、等候拍数 $L$ 和初始切向 $H^s\mathbf j$ 一致成立。即使算术样本固定，也能单靠延长观测窗口得到四向均匀分布。上一节固定读第 $q$ 拍时出现的缺向说明，窗口宽度和等候时长是两个不同的实验参数。
 
 令 $D_m(x)$ 为从相位 $x$ 连走 $m$ 拍所得的四向经验分布与均匀分布的总变差，即四个概率差的绝对值之和的一半。初始切向只循环置换四向。$D_m$ 是有限阶梯函数。在避开切面的轨道上，上节的方格曲面等分布给出 $D_m(x)\to0$，又因 $0\le D_m\le1$，全圈平均 $\int_0^1D_m(x)\,dx$ 也趋于零。将长窗口拆成 $K$ 个长度 $m$ 的整块和不足 $m$ 拍的余段。整块的起始相位依次相差 $m\beta$。在无理转动下，区间命中比例对起点一致收敛到区间长度，故这些整块的 $D_m$ 平均值对起点一致趋于全圈平均。由总变差的凸性，余段至多再加 $m/M$。先固定 $m$ 令 $M$ 增大，再令 $m$ 增大，就得到所述一致性，包括按右端闭合规则读数的切面起点。[方格曲面的等分布，定理 E](https://arxiv.org/pdf/2106.14001#page=20)
 
