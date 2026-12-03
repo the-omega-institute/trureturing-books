@@ -435,11 +435,30 @@ $\sum_j\lambda_j[p_j^s q_j^{1-s}+(1-p_j)^s(1-q_j)^{1-s}]$
 
 取 $q_-=0.2546$、$q_+=0.3628$，每条候选路线在两次曝光中共用一个 $s\in[23,24]$，并沿用 $|\gamma|=\gamma_1,\gamma_2$ 的概率，增益可以变动。对每个 $q$，首两枚正纵标的标定区间给出 $R(qs/\gamma_1)<0<R(qs/\gamma_2)$，所以单次曝光总有一种混合能使两端口同读。保留 $Z=D(q_-)-D(q_+)$。在 $0<x<1$ 上 $R$ 递减，共用权重使两个纵标的差都为正。区间核算给出最小系数大于 $0.40611833$，所以两路分别给出负、正的 $Z$。每次归一化读数的绝对误差小于 $0.01929521$ 时，$Z$ 仍保号。若两次曝光可分别调整纵标权重，则可分别配平两个端口，使 $Z=0$。[首两枚正纵标的标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) · [差值下界和误差半径的复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371305853)
 
-两次曝光共用同一个相位时，也可以用读数的乘积辨认方向。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
+`MODEL` 在[正交等时路线模型](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)中，还可将参考与运输端口的相位汇入同一个概率律。把到达线倍角的输运标定为乘子 $s e^{i\delta}$，其中两路分别取 $s=+1,-1$，本算例共用同一个带符号的安装偏角 $\delta$。由 [@thm-ou-ch03-imported-rh]，首两枚正零点的凯莱相位 $z_j=(\rho_j-1)/\rho_j$ 落在单位圆上。令 $c+it=z_1\bar z_2$，$t>0$。四个相位 $(z_1,z_2,s e^{i\delta}z_1,s e^{i\delta}z_2)$ 的概率依次为 $(1+a,1-a,1+b,1-b)/4$。每个端口占总质量的一半，仪器选取的偏置独立于零点解析重数。擦去端口和高度标签。记所得相位律的矩为 $m_n=\mathbb E[Z^n]$，读数为 $\Delta_n=1-|m_n|^2$ 及 $D_4=\det(m_{j-k})_{0\le j,k\le3}$，其中 $m_0=1$、$m_{-n}=\bar m_n$。
+
+`ARGUED / CERT` 取 $x=\cos\delta=1/250$、$h=x^2$、$E=(1-c)/2$，且 $0<\delta<\pi/2$。令
+
+$$
+\begin{aligned}
+v&=\frac{cx(c+1)(3-4h)}{(2c+1)(1+c-2h)t\sqrt{1-h}},\\
+J&=\frac{(c+1)(2c-1)(E-h)}{E(2c+1)(1+c-2h)},\qquad q=\sqrt{J+v^2}.
+\end{aligned}
+$$
+
+正号路线取 $(a,b)=(q-v,q+v)$，负号路线取 $(-q-v,-q+v)$。代入四个加权相位和，两路的 $\Delta_1,\ldots,\Delta_4$ 完全相同。[纵坐标区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)给出最大绝对偏置介于 $0.74130$ 与 $0.74132$ 之间，故各点概率均为正。托普利茨行列式是 Vandermonde 行列式模长的平方乘四点概率之积。此处 $D_4(-)-D_4(+)=4E^2x(1+c)(c+h)(1-a^2)(1-b^2)$ 介于 $2.18\times10^{-10}$ 与 $2.19\times10^{-10}$ 之间。于是尽管四个滞后读数相同，若每个预测的行列式绝对误差至多为 $1.09\times10^{-10}$，两路仍无法共报。[推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376485359)
+
+若保留曝光标签，两次曝光共用同一个相位时，可用读数的乘积辨认方向。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)
 
 两个参考设置总有一对有向角同读。取三个不同圈数，若它们不成等差数列，就能区分所有有向角。若成等差数列，公差为 $\ell$，可区分的条件恰为 $|\cos(\ell\eta)|\le1/4$。例如取 $(-2,-1,2)$，三维读数向量间的欧氏距离至少为相位弦长的 $0.0069245$ 倍。允许七圈后，$(-7,0,7)$ 把该系数提高到至少 $0.4269463$。这些证书来自两候选角 $m\pm h$ 的差分式，其在每个设置上的零点满足 $\sin(m-k\eta)[1+4\cos h\cos(m-k\eta)]=0$。[三次设置的分类与连续角度界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331328244)
 
-若两次曝光本身带独立的零均值高斯误差，记其共同方差为 $u>0$，观测记为 $A,B$，不同记录间误差独立。在第一曝光使用零圈参考 $k=0$，取非负权重 $\sum_i w_i=1$ 消去前六阶相位矩。若参考改为 $k$ 圈，下式估计的相对角余弦为 $\cos(\theta-k\eta)$。统计量 $2(A^2-u-1)B+2A(B^2-u-1)-2AB$ 的加权平均对每个 $\alpha,\theta$ 都无偏给出 $\cos\theta$。在所有满足此要求的至多三次多项式中，若把条件噪声方差再对两个角独立均匀平均，该式达到最小值 $(38u+52u^2+16u^3)\sum_i w_i^2$。取 $x=\sqrt2$ 与前 512 个正零点，使 $\sum_i w_i^2$ 最小的六阶校准权重全为正，等效样本数 $1/\sum_iw_i^2$ 约为 $470.0342634$。因此 $u=1$ 时，这套实验的平均条件方差约为 $106/470.0342634$。[最优三次去偏](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331259409) · [实际零点目录的权重](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331198964)
+给上述乘积读数加噪时，记观测为 $A,B$，两臂和各次记录的误差均独立，且为方差 $u>0$ 的零均值高斯误差。第一曝光用零圈参考 $k=0$，以非负权重 $\sum_i w_i=1$ 消去前六阶相位矩。若参考改为 $k$ 圈，下式估计的相对角余弦为 $\cos(\theta-k\eta)$。统计量 $2(A^2-u-1)B+2A(B^2-u-1)-2AB$ 的加权平均对每个 $\alpha,\theta$ 都无偏给出 $\cos\theta$。在所有满足此要求的至多三次多项式中，若把条件噪声方差再对两个角独立均匀平均，该式达到最小值 $(38u+52u^2+16u^3)\sum_i w_i^2$。取 $x=\sqrt2$ 与前 512 个正零点，使 $\sum_i w_i^2$ 最小的六阶校准权重全为正，等效样本数 $1/\sum_iw_i^2$ 约为 $470.0342634$。因此 $u=1$ 时，这套实验的平均条件方差约为 $106/470.0342634$。[最优三次去偏](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331259409) · [实际零点目录的权重](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331198964)
+
+`MODEL` **只留一位时要读到第几阶？** 用本节的相对自旋设定仪器的对称偏移 $\pm d$，其中 $d=4\arctan(19/180)$。由 [@thm-ou-ch03-imported-rh]，可用 $2^{\rho/3-1/6}=e^{i\gamma\log 2/3}$ 驱动参考臂。两路都从 $0<\gamma\le60$ 的正零点按重数抽样，窗 $22.5<\gamma\le37.5$ 内外的单点权重分别为 $7/51$ 和 $3/51$。两臂相位为 $x=U+\gamma\log 2/3$ 与 $y=x+\tau d+b\,2\pi\gamma/45$，其中一转取 $\tau=1$、两转取 $\tau=-1$。纵坐标和失谐符号 $b=\pm1$ 都隐藏，两路可各自指定符号在每个纵坐标上的概率。
+
+`ARGUED / CERT` 每次先选定两臂读法，给定相位后两臂独立响应。若共同起相位 $U$ 独立于制备且均匀，两臂的输出概率都是次数至多 $B$ 的三角多项式，则联合律只取决于 $y-x$ 到第 $B$ 阶的圆周矩。对这 13 个纵坐标，解三个线性方程可令一转路线的前三个矩全为实数。两转路线把各高度的符号概率对调，所得矩取共轭，故两路至三阶同读。
+
+独立于制备和起相位，按 $6\%,7\%,16\%,71\%$ 的概率选 $k=1,2,3,4$。两臂输出符号的条件均值分别取 $\cos(kx)$、$\sin(ky)$。在 $k=2$ 时异号记一，其余阶同号记一。一转路线记一的概率比两转路线至少高 $0.01544$，该界对各高度的两套符号概率同时成立。若共同起相位逐次漂移，在读数前对两臂同时加 $0$ 或 $\pi/(2k)$，两种移相等概率且独立于移相前的相位。平均后两臂符号乘积的均值为 $\sin(k(y-x))/2$，因此仍有同样的概率界。[圆周矩、符号配平与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376302245)
 
 ### 四个端口与八个地址的闭弧判别 {#ou-waist-calibrated-unordered-products}
 
