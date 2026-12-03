@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dca028d47383d2a6a22ad0d5be1d3c0a262dd6a2",
-  "pinned_at": "2026-12-03T10:46:55Z",
+  "commit": "07da9cc375eedabafd69429fdd34eccd061c4af7",
+  "pinned_at": "2026-12-03T12:02:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1563,7 +1563,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 534,
-      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))"
+      "signature": "theorem bestAnchoredAmplification_tendsto (n : ℕ) : Tendsto (fun t => bestAnchoredAmplification n t) (𝓝[>] (0 : ℝ)) (𝓝 (((n+2).choose ((n+2)/2) : ℝ) / moment (n+2) * ((2:ℝ)^(n+1) * (1-cos ((n+1:ℕ)*π/(n+2:ℕ)))^(n+2))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_inverse_amplification": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
@@ -1571,7 +1576,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 502,
-      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least"
+      "signature": "theorem optimal_inverse_amplification (n : ℕ) {z : Fin (n+1) → ℝ} (hinj : Function.Injective z) (hz : ∀ i, z i ∈ Ioc (0:ℝ) 1) : let least",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling.optimal_three_anchored_ratios": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredOptimalSampling",
@@ -1579,7 +1589,12 @@
       "kind": "theorem",
       "statement_id": "sha256:5260ec940a01484e5d5dab9128d0f096564cc4962cf40d0499240b63586b3016",
       "line": 895,
-      "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)"
+      "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.eventually_lower_of_bounded_polynomial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability",
@@ -1640,6 +1655,19 @@
       "statement_id": "sha256:a1754ddbcb7f770417004927a63a3e87afa0545017f3adcd4d8d53b8b418fd24",
       "line": 963,
       "signature": "theorem three_anchored_inverse_norm {t x y : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) (hx : 0 < x) (hxy : x < y) (hy : y ≤ 1) : Real.pi * (t ^ 3 * ‖(samplingMatrix (![x, y] : Fin 2 → ℝ) t)⁻¹‖) = (8 - 2 * (t * y)) * (1 + Real.sqrt (1 - t * x)) / (x ^ 2 * (y - x)) + (-2 * t + t ^ 2 * (x + y) / 2) / (x * y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness.three_anchored_unique_optimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingUniqueness",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingUniqueness.three_anchored_unique_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:263c3c7d71ce57ce82a1e3ed749503ec564f2ab8763a32af244c3299fd0d1e01",
+      "line": 154,
+      "signature": "theorem three_anchored_unique_optimum {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1734,6 +1762,19 @@
       "statement_id": "sha256:aca39e5e6c2cc4948696861a9e139957fec4ba8a831fe4ff94f76e4cd9094a2f",
       "line": 795,
       "signature": "theorem bounded_moment_coefficient_stability (q : ℕ) (hq : 1 ≤ q) : ∃ A : ℝ, 0 < A ∧ ∀ (w v : ℕ → ℝ), (∀ n, 0 ≤ w n) → (∀ n, 0 ≤ v n) → Summable (fun n : ℕ => (n + 1 : ℝ)^q * w n) → Summable (fun n : ℕ => (n + 1 : ℝ)^q * v n) → (∑' n : ℕ, (n + 1 : ℝ)^q * w n) + (∑' n : ℕ, (n + 1 : ℝ)^q * v n) ≤ 4 → ∀ δ : ℝ, 0 < δ → δ < 1 → (∀ k ∈ Icc (0 : ℝ) 1, |multiplicityCoefficient w k - multiplicityCoefficient v k| ≤ δ) → (∑' n : ℕ, (n + 1 : ℝ) * |w n - v n|) ≤ min 4 (A / (Real.log (1 / δ))^(q - 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence.singular_grid_coalescence": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanCoalescence",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanCoalescence.singular_grid_coalescence",
+      "kind": "theorem",
+      "statement_id": "sha256:83b35a5b6634ae21ad88b33dd24e5382c7d658fb6c6e0a8522190f758f3195f4",
+      "line": 641,
+      "signature": "theorem singular_grid_coalescence (B : Finset ℝ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, z < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (he : Even (B.card + k)) : let data",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1874,7 +1915,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanPrescribedUpperBlock",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanPrescribedUpperBlock.prescribed_upper_block",
       "kind": "theorem",
-      "statement_id": "sha256:c84e958bf08d1ad9b6243872844a62105127520474bbc9a5b33b587ad7a85ef8",
+      "statement_id": "sha256:20713f5359cf1b5512382096489973eb62324a0a3f84b9a32aee68c1c629bb43",
       "line": 179,
       "signature": "theorem prescribed_upper_block (B : Finset ℝ) {a : ℝ} (ha : a ∈ Ioo (0 : ℝ) 1) (hB : ∀ b ∈ B, a < b ∧ b ≤ 1) (k : ℕ) (hk : 0 < k) (heven : Even (B.card + k)) : let D (x : ℝ) (j : ℕ) (T : Finset ℝ)",
       "axioms": [
@@ -33406,6 +33447,19 @@
       "statement_id": "sha256:0a1daefb61e99b32d86497147e861a8f8027f7d9404b1330053923f8dfa45eb5",
       "line": 32,
       "signature": "theorem MediumPNT : ∃ c > 0, (ψ - id) =O[atTop] fun (x : ℝ) ↦ x * Real.exp (-c * (Real.log x) ^ ((1 : ℝ) / 10))"
+    },
+    "D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum": {
+      "module": "D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent",
+      "name": "D5.S3.Weil.Probability.ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum",
+      "kind": "theorem",
+      "statement_id": "sha256:e08d6f426e89809ae6f70b35508ae32e632e63b0126dda53dc65039545f0a764",
+      "line": 418,
+      "signature": "theorem canonicalLiCoefficient_eq_actual_pairSum (n : ℕ) (h : n = 0 ∨ ∀ s : ℂ, (1 : ℝ) / 2 < s.re → xiReading s ≠ 0) : canonicalLiCoefficient n = pairSum n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Probability/CanonicalLiCurvatureZeroFree.canonical_curvature_posSemidef_implies_rh": {
       "module": "D5/S3/Weil/Probability/CanonicalLiCurvatureZeroFree",

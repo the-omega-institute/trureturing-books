@@ -280,17 +280,11 @@ $$
 
 <a id="mirror-s-arc-translated-clock-field"></a> [分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
 
-<a id="mirror-s-arc-translated-orthogonal-response"></a>
+<a id="mirror-s-arc-translated-orthogonal-response"></a> [平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
 
-[平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
+<a id="mirror-s-arc-reunion-gyroscope"></a> [两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
 
-<a id="mirror-s-arc-reunion-gyroscope"></a>
-
-[两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
-
-<a id="mirror-s-arc-proper-speed-budget"></a>
-
-[速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
+<a id="mirror-s-arc-proper-speed-budget"></a> [速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
 
 <a id="mirror-s-arc-reunion-clock-field"></a>
 
@@ -600,33 +594,14 @@ $$
 
 从[四路见证](#mirror-native-four-path-phase-witness)出发，[三相位可见度阈值](#mirror-tetra-three-phase-threshold)和[可行混合](#mirror-tetra-native-mask-weights)刻画哪些标量相位制备可以重现这些记录。要在实验中区分制备，可把[单次通过](#mirror-tetra-single-use-distance)与[重复二元读出](#mirror-tetra-repeated-binary-readout)相比较。
 
-<a id="mirror-native-tetra-record-phase-threshold"></a>
+- <a id="mirror-native-tetra-record-phase-threshold"></a> [同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
+- <a id="mirror-native-four-path-phase-witness"></a> [增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
+- <a id="mirror-tetra-three-phase-threshold"></a> [如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
+- <a id="mirror-native-fiber-slice-phase-threshold"></a> [从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
+- <a id="mirror-tetra-native-mask-weights"></a> [四条等时路径的相位读数达到标量上界时，还剩多少种解释？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
+- <a id="mirror-tetra-single-use-distance"></a> [只让四条路径经过一次接缝，能以多大把握认出四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
+- <a id="mirror-tetra-repeated-binary-readout"></a> [一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
 
-[同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
-
-<a id="mirror-native-four-path-phase-witness"></a>
-
-[增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
-
-<a id="mirror-tetra-three-phase-threshold"></a>
-
-[如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
-
-<a id="mirror-native-fiber-slice-phase-threshold"></a>
-
-[从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
-
-<a id="mirror-tetra-native-mask-weights"></a>
-
-[四条等时路径的相位读数达到标量上界时，还剩多少种解释？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
-
-<a id="mirror-tetra-single-use-distance"></a>
-
-[只让四条路径经过一次接缝，能以多大把握认出四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
-
-<a id="mirror-tetra-repeated-binary-readout"></a>
-
-[一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
 ### D.5.13.2 观察窗与六拍输运 {#mirror-observer-window-and-six-beat-transport}
 
 [两个原生方向首次进入同一窗口](#mirror-native-first-overlapping-slices)给出观察窗的宽度。固定窗口后，可比较[每拍都作切口](#mirror-native-sixfold-projection-transport)与[保留全部试次并丢弃中途记录](#mirror-native-sixbeat-unread-all-trials)的读数。
@@ -929,8 +904,27 @@ $$
 - <a id="mirror-arc-octant-aperture-entrance-determinants"></a> [入口矩阵的行列式与一帧寄存器](appendix-g-octant-gate-area.md#mirror-arc-octant-aperture-entrance-determinants)
 - <a id="mirror-arc-octant-orientation-tangent-cuts"></a> [只读取球面角度，能用两个二元切割把三个方位分开吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-orientation-tangent-cuts)
 - <a id="mirror-arc-octant-sharp-perpendicular-cut-error"></a> [若两个二元读头必须相互垂直，最优摆放还会错判多少观察方位？](appendix-g-octant-gate-area.md#mirror-arc-octant-sharp-perpendicular-cut-error)
+- <a id="mirror-arc-octant-chair-orbit-clock-offsets"></a> [对 64 门沿三轴循环逐个比钟，一个共同总量能校准多少个钟表零点？](appendix-g-octant-gate-area.md#mirror-arc-octant-chair-orbit-clock-offsets)
+- <a id="mirror-arc-octant-three-clock-spectral-signs"></a> [配对零点留下钟差的余弦后，恢复先后顺序最少要读几次正弦？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-spectral-signs)
+- <a id="mirror-arc-octant-orbit-calibration-area-gain"></a> [若全局比钟按球面立体角加权，哪条三点轨道宜由总量反推？](appendix-g-octant-gate-area.md#mirror-arc-octant-orbit-calibration-area-gain)
+- <a id="mirror-arc-octant-triplet-clock-wrap-gap"></a> [比较一条直达边与两段接续边，三个余弦能否检出一次整周回绕？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-triplet-clock-wrap-gap)
+- <a id="mirror-arc-octant-three-clock-raw-cosine-gap"></a> [如果误差加在探测器的原始余弦读数上，多大误差会掩盖一次整周回绕？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-three-clock-raw-cosine-gap)
+- <a id="mirror-arc-octant-lift-error-checkpoints"></a> [同一空间旋转闭合后，要以多高的精度保存每条边的旋量，才能读出一次绕行？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-lift-error-checkpoints)
+- <a id="mirror-arc-octant-zero-winding-prime-clock-density"></a> [在正黎曼零点上逐个比钟，复用同一素数步长会改变整周回绕的频率吗？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-prime-clock-density)
+- <a id="mirror-arc-octant-zero-winding-fejer-prime-bias"></a> [把探测窗平滑后，哪两个素数决定绕行读数的首项偏差？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-winding-fejer-prime-bias)
+- <a id="mirror-arc-octant-growing-winding-window"></a> [能否随零点高度不断收窄探测窗，同时保留可计算的素数偏差？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-growing-winding-window)
+- <a id="mirror-arc-octant-fixed-total-clock-winding"></a> [逐个零点保持相同的终点相位与总钟差，能否只靠中途切分改变回绕读数？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-total-clock-winding)
+- <a id="mirror-arc-octant-collision-moment-berry-regularity"></a> [八分球内多条独立方向经过多少层才分到不同子胞？这怎样决定贝里读数的边界导数？](appendix-g-octant-gate-area.md#mirror-arc-octant-collision-moment-berry-regularity)
+- <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
+- <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
+- <a id="mirror-arc-octant-reset-gram-phase"></a> [第三级的输出重新作为第零级的输入，一个缩放常数能把下一层的贝里相位全部还原吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-gram-phase)
+- <a id="mirror-arc-octant-reset-prime-poles"></a> [跨过第三级重新寻址时，保留父胞度量会怎样改变素幂读数？](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-prime-poles)
+- <a id="mirror-arc-octant-reset-segment-extrema"></a> [相同帧数和重置次数下，怎样分段最容易保留一条地址？](appendix-g-octant-gate-area.md#mirror-arc-octant-reset-segment-extrema)
+- <a id="mirror-arc-octant-sparse-reset-landau"></a> [保持同一个整数末态，只在稀疏的帧号重置，素幂级数还能有实奇点吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-sparse-reset-landau)
+- <a id="mirror-arc-octant-spin-center-prime-powers"></a> [单素幂读头能看到旋量的正闭环吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-spin-center-prime-powers)
+- <a id="mirror-arc-octant-sparse-natural-boundary"></a> [稀疏重置造成的奇点只出现于实轴吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-sparse-natural-boundary)
 
 - <a id="mirror-arc-four-tick-single-shot-prime-tag"></a> [每个零点只读一次四拍合束器，随机的探测结果还能保留素数幂极限吗？](appendix-g-native-population-clock-calibration.md#four-turn-gates-four-tick-single-shot-prime-tag)
 
@@ -991,6 +985,8 @@ $$
 - <a id="mirror-arc-eight-octant-clock-metric"></a> [静止钟和八组符号方向的钟率，能否确定任意分段匀速路线的固有时？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-eight-octant-clock-metric) · <a id="mirror-arc-octant-berry-dark-port-poles"></a> [同一条贝里回路用两种方式读相位，素幂级数的实极点还会重合吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-dark-port-poles) · <a id="mirror-arc-octant-linear-readout-exit"></a> [同一个线性读数可以对应相差一帧的两条门历史吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-linear-readout-exit) · <a id="mirror-arc-octant-angular-readout-conditioning"></a> [一个固定的线性读头能判定多少个帧边界？](appendix-g-octant-gate-area.md#mirror-arc-octant-angular-readout-conditioning) · <a id="mirror-arc-octant-berry-divisor-overlap"></a> [同一只贝里读头能从乘积缺额读出两个整数是否互素吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-berry-divisor-overlap)
 - <a id="mirror-arc-common-endpoint-clock-reconstruction"></a> [只读到达终点的钟，能否恢复途中何时沿哪个方向变慢？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-common-endpoint-clock-reconstruction)
 - <a id="mirror-arc-clifford-common-endpoint-clock-carrier"></a> [共端点的两轴钟实验能否放在克利福德环面上，并回到同一条霍普夫纤维？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-clifford-common-endpoint-clock-carrier)
+- <a id="mirror-arc-axis-conformal-clock-holonomy"></a> [一次与两次坐标直角转弯读出同一钟时，平行输运也一定相同吗？](appendix-a-lorentz-clock-recovery.md#mirror-arc-axis-conformal-clock-holonomy)
+- <a id="mirror-arc-axis-four-scale-holonomy"></a> [在四个尺度上把观察窗平移到每个位置都读到相同的钟和输运，下一层会怎样？](appendix-a-lorentz-clock-recovery.md#mirror-arc-axis-four-scale-holonomy)
 - <a id="mirror-arc-joint-clock-hopf-phase-history"></a> [在同一条霍普夫纤维上会合，同时读随身钟和水平输运，能否确定沿途的整体时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-joint-clock-hopf-phase-history)
 - <a id="mirror-arc-three-turn-clock-and-phase-sufficiency"></a> [同端点实验至少要允许几次直角转向，才能辨认每个连续的非恒定度规时程？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-clock-and-phase-sufficiency)
 - <a id="mirror-arc-three-turn-minimum-dwell-invisible-intervals"></a> [若每次转向后都必须沿选定方向走满一段时间，哪些时刻的度规差还能辨认？](appendix-a-native-transverse-probe-resolution.md#mirror-arc-three-turn-minimum-dwell-invisible-intervals)

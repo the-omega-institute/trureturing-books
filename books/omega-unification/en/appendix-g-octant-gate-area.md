@@ -82,7 +82,7 @@ $$
 \frac{3\sqrt3K}{8(n+1)^2}.
 $$
 
-Choose the address-count scale $64^r$ and set $H(s)=\sum_{r\ge0}F_r64^{-rs}$. Subtract $P_\infty/(1-64^{-s})$ on $\Re s>0$. The remaining series $E(s)=\sum e_r64^{-rs}$ converges absolutely and uniformly on the closed right half-plane, giving a continuous boundary value. Along the real axis $\sigma H(\sigma)\to P_\infty/\log64$ as $\sigma\downarrow0$. The one-sided lower bound gives $-E'''(\sigma)=(\log64)^3\sum r^3e_r64^{-r\sigma}\to+\infty$. A meromorphic continuation of $E$ to a neighborhood of zero would have a removable singularity there by boundedness along the positive real axis, contradicting divergence of the third derivative. This area-weighted detector thus retains a real boundary singularity after the explicit radial leading term has been removed. Floating-point enumeration over $1,64,4096,262144$ cells gives $F_0=0.999063,\ F_1=0.874207,\ F_2=0.869490,\ F_3=0.869281$. The limiting value is $P_\infty\simeq0.869246$.
+Choose the address-count scale $64^r$ and set $H(s)=\sum_{r\ge0}F_r64^{-rs}$. Subtract $P_\infty/(1-64^{-s})$ on $\Re s>0$. The remaining series $E(s)=\sum e_r64^{-rs}$ converges absolutely and uniformly on the closed right half-plane, giving a continuous boundary value. Along the real axis $\sigma H(\sigma)\to P_\infty/\log64$ as $\sigma\downarrow0$. The one-sided lower bound gives $-E'''(\sigma)=(\log64)^3\sum r^3e_r64^{-r\sigma}\to+\infty$. A meromorphic continuation of $E$ to a neighborhood of zero would have a removable singularity there by boundedness along the positive real axis, contradicting divergence of the third derivative. This area-weighted detector thus retains a real boundary singularity after the explicit radial leading term has been removed. The [collision-moment bound](#mirror-arc-octant-collision-moment-berry-regularity) gives $e_r=\Theta(r^{-4})$. The first two derivatives of $E$ extend continuously to the closed right half-plane, and $-E^{(3)}(\sigma)=\Theta(\log(1/\sigma))$ as $\sigma\downarrow0$. Floating-point enumeration over $1,64,4096,262144$ cells gives $F_0=0.999063,\ F_1=0.874207,\ F_2=0.869490,\ F_3=0.869281$. The limiting value is $P_\infty\simeq0.869246$.
 
 <a id="mirror-arc-parent-berry-swapped-central-corner-blocks"></a>
 
@@ -127,7 +127,25 @@ Write $d_r$ for this deficit averaged by parent-sphere area and $n=3r$. Every ce
 $$
 \frac{K\cos\theta_*}{16\pi^3(n+1)^6}\le d_r\le\frac{27K\cos\theta_*}{64(n+1)^4}.
 $$
-The chosen calibration has $K\cos\theta_*>0$. Consequently $\sum d_r64^{-rs}$ and its first two derivatives are continuous on the closed right half-plane. Its fifth derivative tends to minus infinity on approach to zero along the positive real axis, since $\sum r^5d_r$ diverges. Boundary regularity of the third and fourth derivatives remains to be determined. Enumerating all $262144$ cells at three frames gives a forward excess of about $3.56\times10^{-5}$ over $P_\infty$ and an orientation-averaged deficit of about $3.56\times10^{-8}$. Both measurements use the same paths and sampling law. They differ in how the directional intensities are recorded.
+The chosen calibration has $K\cos\theta_*>0$. Consequently $\sum d_r64^{-rs}$ and its first two derivatives are continuous on the closed right half-plane. Its fifth derivative tends to minus infinity on approach to zero along the positive real axis, since $\sum r^5d_r$ diverges. The [collision-moment bound](#mirror-arc-octant-collision-moment-berry-regularity) gives $d_r=\Theta(r^{-6})$. The third and fourth derivatives also extend continuously to the closed right half-plane. Along the positive real axis the magnitude of the fifth derivative grows as $\Theta(\log(1/\sigma))$. Enumerating all $262144$ cells at three frames gives a forward excess of about $3.56\times10^{-5}$ over $P_\infty$ and an orientation-averaged deficit of about $3.56\times10^{-8}$. Both measurements use the same paths and sampling law. They differ in how the directional intensities are recorded.
+
+<a id="mirror-arc-octant-collision-moment-berry-regularity"></a>
+
+**How long do independent directions remain in the same octant cell, and which boundary derivatives does this give the Berry readout?** `MODEL / ARGUED` Use the four-child integer subdivision of §30.7 in the [parent-sphere sampling experiment](#mirror-arc-octant-area-weighted-landau-boundary). Let $m_w$ be a depth-$n$ cell's area fraction on the original sphere. For each fixed real $s>1$,
+$$
+\sum_{|w|=n}m_w^s\asymp_s(n+1)^{-2s}.
+$$
+For integral $s$ the sum is the probability that $s$ independent uniform directions share a cell after all $n$ refinements. Draw each direction only at the root.
+
+Start with uniform planar area on the root triangle $x+y+z=1$ and write $f_j$ for the area fraction of child $j$ within its parent. At each step enter child $j$ with probability $f_j^s$ and stop with the remaining probability. Survival for $n$ steps is exactly the sum of the $s$th powers of the depth-$n$ planar fractions. Divide the path into segments. From the root or the end of the preceding segment, a center step completes the segment. After a corner step, keep taking that same corner as long as it occurs. Include the first successfully taken different step in the segment and start again. When the process stops count only completed steps.
+
+At each segment entrance the ratio of the largest to the smallest column sum (height) is at most three. The root heights are equal. Starting at $a,b,c$ and retaining the first corner $\ell\ge1$ times gives $a,B=b+\ell a,C=c+\ell a$. Here $B,C\ge a$ and the triangle inequalities for the heights give $|B-C|\le a$. Switching to the second corner gives $(a+B,B,B+C)$ with minimum $B$ and maximum at most $3B$. The third corner works in the same way. At a center step the largest of the three pair sums is at most twice the smallest. All four height updates preserve the triangle inequalities.
+
+At a balanced entrance every corner fraction is at most $(3/4)^2$. The first is $bc/((a+b)(a+c))$. The center fraction is $2abc/((a+b)(b+c)(c+a))\le1/4$. The total probability of completing the first step of a segment is therefore at most $q=(9/16)^{s-1}<1$. The probability of reaching segment $i$ is at most $q^{i-1}$. The conditional probability of $t$ consecutive steps at a specified corner is $[bc/((b+ta)(c+ta))]^s\le[3/(t+3)]^{2s}$. If the segment length $L_i$ reaches an integer $u\ge2$, its first $u-1$ steps select the same corner. Summing over the three choices gives $\Pr(L_i\ge u\mid\text{segment reached})\le C_s(1+u)^{-2s}$ uniformly at every entrance, with a larger constant covering all real $u\ge0$.
+
+Take $\alpha_i=6/(\pi^2 i^2)$, so $\sum_i\alpha_i=1$. If the total length reaches $n$, some reached segment has length at least $\alpha_i n$. Summing over segments gives the upper bound $C'_s n^{-2s}\sum_i q^{i-1}i^{4s}$ with a convergent series. The cell retaining one root corner for $n$ steps has planar area fraction $(n+1)^{-2}$, giving the lower bound by itself. Radial projection of the original triangle has area density bounded above and below by positive constants, so both estimates apply to spherical fractions.
+
+For the [orientation-averaged readout](#mirror-arc-octant-reversed-loop-average), write $A_w=(\pi/2)m_w$ and $n=3r$ for $r$ frames. At the stated positive calibration the one-cell forward excess is comparable to $A_w$ and the orientation-averaged deficit to $A_w^2$. Weighting by $m_w$ gives a forward excess of order $\Theta(r^{-4})$ and averaged deficit $d_r=\Theta(r^{-6})$. Consequently the derivatives through order four of $\sum_r d_r64^{-rz}$ converge absolutely and uniformly on the closed right half-plane, settling the third and fourth boundary derivatives in the earlier estimate. Along the real axis $z=\sigma\downarrow0$ the fifth derivative is negative with magnitude comparable to $\log(1/\sigma)$ by comparison with $\sum_{r\ge1}e^{-r\sigma\log64}/r$. The forward-excess series likewise has two continuous boundary derivatives and its third derivative has logarithmically diverging magnitude on the real axis.
 
 ## Chart resets and transport in the parent sphere
 
@@ -210,6 +228,121 @@ $$
 For $h=-1$, use $c\ge\sqrt{2}/2>7/10$ and bound the denominator by $962^2$. The ratio is at least $15(5950+7000)/962^2>1/5$. This estimate is a worked calculation for the specified phase frame and corner family. [Definitions of the four readings and the sharp upstream bound](https://github.com/the-omega-institute/trureturing/blob/69ccb32369dc/Blueprint/D5/S3/Observer/Conditioning/FourLabelledThroatInverse.md)
 
 At one frame $000$ the chord length is approximately $0.05264983$. The negative label in the second frame changes by $0.01361092$. As $r$ increases its difference divided by chord length tends to $15\cdot15950/962^2\simeq0.25852456$. Suppose the absolute error in each reading of this label is at most $\epsilon$. The uncertainty intervals around the two true outputs are disjoint when $2\epsilon<|\Delta f_{-1}|$. The uniform estimate makes $\epsilon<v/5$ sufficient. This condition specifies detector-output accuracy. Implementing the readout on a physical phase reference would require a calibrated realization and a noise model.
+
+## Parent metric, integer resets and prime-power readings
+
+<a id="mirror-arc-octant-reset-gram-phase"></a>
+
+**When a level-three output becomes a fresh level-zero input, can one scale recover every next-level Berry phase?** `MODEL` From the standard positive octant take three corner steps $000$ under the primitive integer edge-sum rule of §30.7. The parent columns are $B=[a,b,d]$ with $a=(1,0,0),\ b=(3,1,0),\ d=(3,0,1)$. Use the oriented spin-half Bargmann phase equal to the positive half solid angle of the small spherical triangle. One testable reset convention sends the parent rays to the coordinate axes by $B^{-1}$ and uses the standard spherical inner product in the new coordinates. [Ordered four-child construction in the §30.7 lab](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js#L548-L561)
+
+`ARGUED` On the original sphere the next corner children $0,1$ have columns $(a,a+b,d+a)$ and $(a+b,b,b+d)$. Both determinants are one and every column is primitive. The positive half-solid-angle formula gives
+
+$$
+ \begin{aligned}
+ \phi_0&=\arctan\!\frac{1}{(4+\sqrt{17})^2},\\
+ \phi_1&=\arctan\!\frac{1}{\sqrt{6460}+13\sqrt{38}+19\sqrt{17}+25\sqrt{10}} .
+ \end{aligned}
+$$
+
+The first denominator is below $81$ and the second exceeds $100$, so $\phi_0>\phi_1$. On the local standard octant, coordinate permutation gives both corners the same phase $\phi_*=\arctan((1+\sqrt2)^{-2})$. Every real scale $k$ then has maximum absolute error at least $(\phi_0-\phi_1)/2$ on the two readings, about $0.00600414$ radians. Taking $k=(\phi_0+\phi_1)/(2\phi_*)$ attains the bound. The comparison uses real principal-angle readings.
+
+A reset can also carry the parent Gram matrix $G=B^{\mathsf T}B$, whose rows here are $(1,3,3),(3,10,9),(3,9,10)$. Local columns $u,v$ have original inner product $u^{\mathsf T}Gv$. For three local columns assembled into $U$, their oriented volume in the original geometry is $\det B\det U$. These data supply the norms, pairwise inner products and determinant for the inherited half solid angle of each corresponding child. This specifies a checkable input for retaining parent geometry in the hierarchical attention interpretation of §30.10.
+
+Explicitly, let $g_{ij}=(U^{\mathsf T}GU)_{ij}$ be the Gram entries of the columns before normalization. The two-argument arctangent gives
+
+$$
+ \phi=\operatorname{atan2}\!\left(\det B\det U,\,
+ \sqrt{g_{11}g_{22}g_{33}}+g_{12}\sqrt{g_{33}}+
+ g_{23}\sqrt{g_{11}}+g_{31}\sqrt{g_{22}}\right).
+$$
+
+Here $\det B=+1$. For any full-rank parent, $G$ determines $|\det B|$ and the sign of the oriented phase also needs $\operatorname{sgn}(\det B)$. The ordered Bargmann phase used here is $\phi=+\Omega/2$, while the Berry transport convention of §30.10 is $\gamma_B=-\phi$. Reversing both channels' signs preserves the optimal scale and maximum absolute error. Carrying the parent metric is the proposed reset procedure for reproducing the original spherical readings. [Phase convention and hierarchical attention model in §30.10](https://github.com/the-omega-institute/trureturing-books/blob/023a465215e1815abf46a35d3f5521eab500bc8b/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+
+<a id="mirror-arc-octant-reset-prime-poles"></a>
+
+**How does retaining the parent metric at a level-three reset affect the prime-power reading?** `MODEL` Start at integer seed $1$ and request three corner steps $000$ in every frame. This gate acts by conjugation and fixes the seed at every frame. Compare two sampling conventions. One samples a root direction uniformly once and uses inherited areas thereafter. The other equips each chosen cell with a fresh standard-octant uniform measure and multiplies the successive conditional probabilities. The two conventions have identical integer gate histories. [Parent Gram matrix at reset](#mirror-arc-octant-reset-gram-phase)
+
+`ARGUED` After $r$ frames the original columns are $e_1,(3r,1,0),(3r,0,1)$, with determinant one. Dividing the solid angle by the root area $\pi/2$ gives the inherited weight $w_r$. The fresh local sampling gives weight $q^r$ with $q=w_1$. In detail,
+
+$$
+ \begin{aligned}
+ w_r&=\frac4\pi\arctan\bigl((3r+\sqrt{9r^2+1})^{-2}\bigr)\\
+ &=\frac1{9\pi r^2}-\frac1{162\pi r^4}+O(r^{-6}).
+ \end{aligned}
+$$
+
+This follows by expanding $\sqrt{1+u}=1+u/2-u^2/8+O(u^3)$ and $\arctan v=v+O(v^3)$. Here $q$ is about $0.03352179$. At frame ten the inherited area fraction is about $3.53481\cdot10^{-4}$ and the product of the local conditional probabilities is about $1.79173\cdot10^{-15}$.
+
+Sample at prime powers of the positive integer frame index by forming $H(s)=\sum_{r\ge1}\Lambda(r)w_r r^{-s}$. Logarithmic differentiation of the Euler product on $\Re s>-1$ gives the meromorphic continuation to $\Re s>-5$,
+
+$$
+ H(s)=-\frac1{9\pi}\frac{\zeta'(s+2)}{\zeta(s+2)}
+      +\frac1{162\pi}\frac{\zeta'(s+4)}{\zeta(s+4)}+E(s).
+$$
+
+The error is holomorphic since its coefficients are $O(r^{-6}\log r)$. The residues at $s=-1,-3$ are $1/(9\pi),-1/(162\pi)$, respectively, using $\zeta(-1)\ne0$ at the second point. The first pole also marks the convergence boundary of the original nonnegative series. The book's [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) places the two translated families of poles from nontrivial zeros on $\Re s=-3/2,-7/2$, respectively, so they are disjoint. For fresh local sampling, $\sum_{r\ge1}\Lambda(r)q^r r^{-s}$ converges absolutely and uniformly on compact sets and defines an entire function. The same final integer state thus admits two different arithmetic readings. The measure is part of the observation model.
+
+The two rightmost real poles in this continuation are $-1$ and $-3$. A third real pole at $s=-4$ comes from the simple trivial zero $\zeta(-2)=0$ and has residue $-1/(9\pi)$. The second logarithmic derivative is regular there since $s+4=0$ and $\zeta(0)=-1/2$.
+
+<a id="mirror-arc-octant-reset-segment-extrema"></a>
+
+**For a fixed frame budget and reset count, which segment lengths give the largest probability of retaining the address?** `MODEL` On the [all-$000$ path](#mirror-arc-octant-reset-prime-poles), let $N\ge m\ge1$ and divide $N$ frames into $m$ positive lengths $r_1,\ldots,r_m$. Each segment starts with fresh uniform standard-octant sampling and retains its inherited area internally. The probability of the specified address is $\prod_i w_{r_i}$. Write $N=mq+h$ with $0\le h<m$. Then
+
+$$
+ w_q^{m-h}w_{q+1}^{h}\ \le\ \prod_i w_{r_i}\
+ \le\ w_1^{m-1}w_{N-m+1}.
+$$
+
+`ARGUED` Segment lengths differing by at most one attain the lower bound. Permutations of $1,\ldots,1,N-m+1$ attain the upper bound. The respective conditions are also necessary for equality. For $N=12,m=3$, the probability for $(4,4,4)$ is about $1.06893\cdot10^{-8}$, while $(1,1,10)$ gives about $3.97211\cdot10^{-7}$.
+
+Taking the positive principal half solid angle and using $\sin(2\arctan z)=2z/(1+z^2)$ gives $w_x=(2/\pi)\arcsin((1+18x^2)^{-1})$ for $x\ge0$, with $w_0=1$. For $x\ge1$ the second derivative of the logarithm of $y=(1+18x^2)^{-1}$ is $36(18x^2-1)/(1+18x^2)^2>0$. The power series of $\arcsin y$ is a positive sum of odd powers. Each term is strictly log-convex, and Hölder's inequality for the summation index gives strict log-convexity of the sum. At the first join, $w_1^2\le 1/19^2<2/(73\pi)\le w_2$ by $y\le\arcsin y\le\pi y/2$. Thus $w_{n+1}/w_n$ increases strictly from $n=0$ onward.
+
+When $a+1<b$, replacing $(a,b)$ by $(a+1,b-1)$ strictly decreases the product. The reverse exchange concentrates all lengths above one into a single segment, producing the maximum. The same ratio comparison gives the strict concatenation inequality $w_{a+b}>w_aw_b$ for all positive integers $a,b$. It quantifies the probability change between resampling at the join and retaining the parent direction, while the integer state remains $1$ in both protocols.
+
+<a id="mirror-arc-octant-sparse-reset-landau"></a>
+
+**Can a prime-power series have a real singularity when the integer state stays fixed and resets occur only at sparse frames?** `MODEL` Take the [inherited all-$000$ area](#mirror-arc-octant-reset-prime-poles) $w_j=cj^{-2}+O(j^{-4})$ with $c=1/(9\pi)$, and put $w_0=1$. Fix an integer $d\ge2$. Reset to a uniform standard octant only after completing frames $R_k=2^{d^k}$, retaining the parent metric between resets. Let $P_n$ be the probability of retaining the specified address through frame $n$ under this rule. With $A_0=w_2$ and $A_k=P_{R_k}$ we have
+
+$$
+ A_k=A_0\prod_{j=1}^k w_{R_j-R_{j-1}},\qquad
+ P_n=A_k w_{n-R_k}\quad(R_k\le n<R_{k+1}).
+$$
+
+`ARGUED` Set $t_*=1+2/(d-1)$. The real convergence boundary of $H(s)=\sum_n\Lambda(n)P_n n^{-s}$ is $s=-t_*$. The series has finite value there, and Landau's theorem for nonnegative coefficients makes this point singular. More precisely, for any integer $m\ge0$ the boundary series with extra factor $(\log n)^m$ converges exactly when $cd^m<1$. For example, at $d=2$ the boundary is $-3$. The function and its first four derivatives have finite limits from the right, and its fifth derivative tends to minus infinity.
+
+Put $p=2d/(d-1)=1+t_*$. Each block factor is $cR_j^{-2}(1+O(R_{j-1}/R_j+R_j^{-2}))$. These relative errors are summable, and $\log R_j=d^j\log2$. Thus $A_k\sim C_d c^kR_k^{-p}$ for some $C_d>0$. At $s=-t$ it suffices to consider $t>1$ near $t_*>1$. On $[R_k,2R_k)$ the sum $\sum_{h\ge0}w_h$ is finite, so the contribution including the logarithmic factor is at most a constant times $A_k R_k^t(\log R_k)^{m+1}$.
+
+On $[2R_k,R_{k+1})$ the ratio of $w_{n-R_k}$ to $n^{-2}$ has uniform positive lower and upper bounds. Write $X=R_{k+1}$. Partial summation using $\sum_{n\le u}\Lambda(n)=O(u)$ bounds the contribution by a constant times $A_k X^{t-1}(\log X)^m$. Restricting to $[X/2,3X/4]$ gives a positive lower bound of the same order by the prime number theorem for all sufficiently large $k$. At $t=t_*$ the latter part of the block is therefore comparable to $(cd^m)^k$, while the early part is summable because $R_k^{t_*-p}=R_k^{-1}$. Increasing $t$ slightly adds the factor $X^{t-t_*}$, forcing divergence even with $m=0$. Decreasing $t$ slightly gives convergence. The signs of the endpoint derivatives come from differentiating $n^{-s}$, and monotone convergence gives their right limits. This comparison varies the reset times with the gate, seed and prime-power sampling weights fixed.
+
+<a id="mirror-arc-octant-spin-center-prime-powers"></a>
+
+**Can a single prime-power readout see the positive spin return?** `MODEL` Use the [all-$000$ gate with inherited area $w_n$](#mirror-arc-octant-reset-prime-poles) and fix the signed left lift $u=(1-i-j-k)/2$ from the §38.18 gate table. In addition to the final integer state, the observation model retains the signed left product $u^n$. Hamilton multiplication gives $u^2=(-1-i-j-k)/2,\ u^3=-1$, so $u$ has order six. The central value $-1$ occurs at $n\equiv3\bmod6$ and $+1$ at $n\equiv0\bmod6$. This gives a discrete instance of the spin sign after one full turn and its restoration after two turns. The conjugation gate $q\mapsto u q\bar u$ alone leaves the sign of the lift undetermined. Replacing $u$ by $-u$ gives order three, so the signed reference must be specified. [Bilateral gate encoding](https://github.com/the-omega-institute/trureturing-books/blob/c9fd5e6a07ebc8d7f5ef9225a88b63cbe83964f0/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`ARGUED` With $\Lambda(n)$ sampling on positive frames, the positive central reading vanishes because every positive multiple of six has both prime factors $2$ and $3$. The negative center receives only $n=3^j,\ j\ge1$. By $w_n=c n^{-2}+O(n^{-4})$, $c=1/(9\pi)$, its series equals $c\log3/(3^{s+2}-1)$ plus an error holomorphic on $\Re s>-4$. It has a simple pole of residue $c$ at $s=-2$.
+
+With the two-factor Dirichlet convolution $(\Lambda*\Lambda)(n)=\sum_{h\mid n}\Lambda(h)\Lambda(n/h)$, the positive center first appears at $n=6$. Among $6\mid n$ the nonzero terms occur exactly at $n=2^a3^b$, $a,b\ge1$. The two ordered factorizations give weight $2\log2\log3$. The corresponding positive central series on $\Re s>-2$ is
+
+$$
+ \frac{2c\log2\log3}{(2^{s+2}-1)(3^{s+2}-1)}+E(s).
+$$
+
+The area remainder is bounded using a product of two convergent geometric series, so $E$ is holomorphic on $\Re s>-4$. The leading term at $s=-2$ is therefore $2c/(s+2)^2$. One prime-power factor detects the negative center and exactly two are needed for the positive center. The readout keeps the sign of the chosen lift. The register started at seed $1$ reads $1$ throughout.
+
+<a id="mirror-arc-octant-sparse-natural-boundary"></a>
+
+**Are the singularities from sparse resets confined to the real axis?** `MODEL` Use the [sparse reset model](#mirror-arc-octant-sparse-reset-landau). The integer seed stays at $1$, frames $R_k=2^{d^k}$ with integer $d\ge2$ are the resets, $H(s)=\sum_{n\ge1}\Lambda(n)P_n n^{-s}$, and $t_*=1+2/(d-1)$. The original series converges absolutely on the whole line $\Re s=-t_*$, yet this line is a natural boundary: there is no holomorphic continuation across any of its points.
+
+`ARGUED` Choose an integer $m$ with $cd^m\ge1$, where $c=1/(9\pi)$. At $s=-t+i\tau$ let $D_k(t,\tau)$ be the finite contribution of block $k$ to $(-1)^mH^{(m)}(s)$, with factor $(\log n)^m$. Fix $\tau$ and let $t$ approach $t_*$ from below. Writing $R=R_k,\ X=R^d,\ A_k=P_R$, one obtains
+
+$$
+ D_k(t,\tau)=
+ c A_k X^{t-1}(\log X)^m X^{-i\tau}
+ \left(\frac{1}{t-1-i\tau}+o(1)\right).
+$$
+
+Here $o(1)$ is uniform for $t\in[t_*-\delta,t_*]$ with $0<\delta<1/(2(d-1))$. Indeed, the contribution of $[R,2R)$ divided by $A_kX^{t-1}(\log X)^m$ is bounded by a constant times $R^{d-(d-1)t}\log R$, uniformly tending to zero. On $[\epsilon X,X)$ with $0<\epsilon<1$ fixed, $w_{n-R}=c n^{-2}(1+o(1))$ and $\log n/\log X\to1$ uniformly. The prime number theorem gives convergence of the sums with abscissas $n/X$ and weights $\Lambda(n)/X$ to integration against length on this interval, uniformly for the compact family $y^{t-2-i\tau}$. On $[2R,\epsilon X)$ partial summation using $\sum_{n\le u}\Lambda(n)=O(u)$ bounds the absolute normalized contribution by $O(\epsilon^{t_*-\delta-1})$. Sending $\epsilon$ to zero gives $\int_0^1 y^{t-2-i\tau}\,dy$, the displayed coefficient.
+
+Take $\tau=2\pi b/(d^j\log2)$ with $b\in\mathbb Z$ and $j\ge0$. For $k+1\ge j$ one has $X^{-i\tau}=1$. The leading coefficient has real part bounded strictly away from zero throughout the chosen $t$ interval. All sufficiently late block real parts thus have a uniform positive lower bound times $A_kX^{t-1}(\log X)^m$. At $t=t_*$ these quantities are comparable to $(cd^m)^k$. As $t\uparrow t_*$, Fatou's lemma applied to the nonnegative late block real parts sends the signed derivative's real part to positive infinity. The function has finite boundary value, but a holomorphic extension at this point would keep its derivative bounded. Such $\tau$ are dense, so every open disk centered on the line meets an obstruction. On this gate history changing the reset times alone produces this complex spectral boundary.
 
 ## Stopping times for a single sampled direction
 
@@ -422,6 +555,24 @@ Write the slopes of the cut lines in $(X,Y)$ as $p,-q$ with $p,q>0$. Physical or
 If $p<2$, then $q>11/4$. The left region alone contains all of $310$ of area one and a portion of $313$ of area $1-2/q>3/11$, forcing a larger error. Reflection covers $q<2$. For the horizontal and vertical axes, each upper quadrant contains two equal class areas of one, giving total error area two. The global minima occur at $(p,q)=(2,11/4)$ and $(11/4,2)$. Dividing $3/11$ by total area eight gives $3/88$. This error quantifies the joint restrictions of perpendicular cuts and threshold-only recording.
 
 A single sign cut through the origin cannot even improve the optimal success probability $3/4$. The intersection of the upper central triangle with the reflection of the lower central triangle through the origin is $0\le Y\le2,\ |X|\le Y/4$, of area one. This triangle and its reflection belong to orientation $1$ and together form a centrally symmetric set of area two. Every half-plane through the origin consequently contains at least one unit of orientation-$1$ area. Each of the other two orientations has total area one. For either single-sign outcome, choosing orientation $1$ remains an optimal rule.
+
+## Calibrating clocks in cyclic orbit classes
+
+<a id="mirror-arc-octant-chair-orbit-clock-offsets"></a>
+
+**How many clock offsets can a single total calibrate when the 64 gates are compared along the axis cycle?** `MODEL / ARGUED` Assign a real clock reading $t_w$ to each address at depth $r\ge1$. Record every oriented difference $t_{gw}-t_w$, the absolute readings at all fixed addresses and the unweighted total $\sum_w t_w$. Use the same axis cycle $g$ in every frame. On each quaternary digit of a spherical address it cycles the three corners and fixes the center. In the Chair44 comparison each frame is a triple of residues modulo four and $g$ cycles its coordinates. There are $64^r$ addresses in either experiment, with $F=1$ fixed address on the sphere and $F=4^r$ fixed addresses for Chair44. Each address counts once. [Multiframe address comparison](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7374401840)
+
+The remaining addresses form $T=(64^r-F)/3$ triples. Any two clock assignments with equal edge readings differ by a constant on each orbit. At each fixed address this difference vanishes. Write $c_1,\ldots,c_T$ for the constants on the triples. The total supplies the single relation $3\sum_j c_j=0$. An absolute reading on each of $T-1$ distinct triples suffices to calibrate all the clocks. With two triples still uncalibrated one may add a constant on one and subtract it on the other. At depth one the sphere therefore needs 20 additional readings and Chair44 needs 19. At depth two the counts are 1364 and 1359. For a register storing clocks modulo three, shifting a whole triple leaves the total unchanged. Each triple now needs an absolute reference, giving 21 and 20 readings at depth one and 1365 and 1360 at depth two. The upstream graph calculation gives the general component-constant formula. [Fibers of graph observations](https://github.com/the-omega-institute/trureturing/blob/624b4fc9057975fc8ec7b665122ac4b61979111d/D5/S3/Combinatorics/Graph/Incidence/GraphObservationFiber.lean)
+
+For real readings the error within one triple also has an exact norm. Write $e_i$ for its three clock errors, with mean $\bar e$ and indices modulo three. Expanding squares gives $\sum_i(e_{i+1}-e_i)^2=3\sum_i(e_i-\bar e)^2$. Thus the Euclidean norm of the edge-difference error is $\sqrt3$ times the norm of the mean-centered clock error. One implementation uses the book's paired zeros. Retain the complex phase $e^{i\gamma(t_{gw}-t_w)}$ at a positive ordinate $\gamma$. If every true edge difference has magnitude below $\pi/\gamma$, its signed value is the principal argument divided by $\gamma$. Pooling the pair into its real part gives the same reading on opposite clock differences. This clock experiment specifies which relative readings the observer can recover. [RH declaration used in this book](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+<a id="mirror-arc-octant-orbit-calibration-area-gain"></a>
+
+**When the total clock reading is weighted by solid angle, which triple should be inferred from it?** `MODEL / COMPUTED` In the [one-frame real-clock experiment](#mirror-arc-octant-chair-orbit-clock-offsets), suppose the oriented differences, the clock at fixed address $333$ and the weighted total are exact. Use its mean $c_j$ to calibrate each triple. The axis cycle preserves spherical area, so the three addresses in any triple have equal areas. Write $m_j$ for the triple's fraction of the root octant's solid angle, and $M$ for the total mass of all triples. Measure each mean except $c_k$ directly, with arbitrary errors of absolute value at most $\epsilon$. Reading a single clock and converting it to the mean using the known differences has the same error.
+
+`ARGUED` Subtracting the fixed address's contribution and the other weighted readings from the total, then dividing by $m_k$, yields worst-case absolute error $\epsilon(M-m_k)/m_k$ on $c_k$. Direct-reading errors of the same sign attain this bound. At fixed observed data, take all other true means to one end of their error intervals, then to the other end, adjusting $c_k$ to keep the total in each case. These two feasible assignments give the corresponding lower bound for every estimator. The triple of largest mass should therefore be inferred from the total. With equal weights per address, omitting any of the 21 triples gives error gain 20.
+
+With root solid-angle weights the unique optimal triple is $300,311,322$. Its total mass is approximately $0.1010267391$, the mass of fixed address $333$ is approximately $0.02554533258$, and the error gain is approximately $8.64551242$. To reproduce the ranking, take the lexicographically first word from each triple and compute its three columns $a,b,c$ using the [ordered cell subdivision](#mirror-arc-octant-cyclic-gate-acceptance). The tangent of half its solid angle is $s=\det(a,b,c)/(\|a\|\|b\|\|c\|+(a\cdot b)\|c\|+(b\cdot c)\|a\|+(c\cdot a)\|b\|)$. Bound each integer square root $\sqrt n$ in the denominator between $10^{-12}\lfloor\sqrt{10^{24}n}\rfloor$ and that value plus $10^{-12}$, treating the product of three norms as the square root of one integer. Among the 21 representatives, $300$ gives $s>0.02645490$, and all other 20 give $s<0.02633405$. The mass of a triple is $12\arctan(s)/\pi$, strictly increasing in $s$. The error gain here depends on the weighting and on which total the observer retains.
 
 ## Three prime-power ports and the origin of the frame
 
