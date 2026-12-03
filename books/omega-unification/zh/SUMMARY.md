@@ -136,6 +136,7 @@
     - [原生门的时钟标定与角度读出](appendix-g-native-clock-angles.md)
     - [克莱因回路、旋量标定与佩尔回流](appendix-g-klein-octant-loop-calibration.md)
     - [八分球门地址、球面面积与兰道边界](appendix-g-octant-gate-area.md)
+      - [原胞喉道的截面测量与贝里相位](appendix-g-prototile-throat-readouts.md)
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
