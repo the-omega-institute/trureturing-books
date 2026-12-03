@@ -671,6 +671,18 @@ For the lower bound, put a curvature bump in the inner square away from the targ
 
 Averaging over preselected randomized settings also yields a fixed $p$ with at most a $C\min(1,u/\lambda)$ expected fraction of separating shots. Those shots contribute at most $C\kappa_*^2u^2$ relative entropy each. The others contribute zero. Testing the two clocks needs total relative entropy $\Omega(\log(1/\rho))$. Thus any preplanned schedule needs $\Omega(\kappa_*^{-2}u^{-2}(1+\lambda/u)\log(1/\rho))$ shots, including schedules that repeat a radius.
 
+### Can the observed phase sign guide the next radius? {#ou-forward-clock-point-certified-adaptive-radius}
+
+`ARGUED`. With the same fixed ordinate and meridian squares, the optimal adaptive shot budget is $\Theta(\kappa_*^{-2}u^{-2}\log(1/\rho))$ for $0<\rho\le1/4$. Each run uses $O(1+\log(1+\lambda/u))$ radii. The phase accuracy in the early rounds depends on the width of the current radius interval.
+
+Write $\Theta_j(r)$ for the real doubled phase of an admissible clock in hypothesis $j$. For every opposite pair, the slope of $\Phi(r)=\Theta_1(r)-\Theta_0(r)$ lies between $c/R$ and $C/R$ on $[R/2,2R]$. The curvature gap on each added square annulus is bounded between positive multiples of $E$. Every pair reaches the antipodal phase in the same initial interval $[R(1-C_1\lambda),R(1+C_1\lambda)]$.
+
+At the midpoint $r$ of an interval of width $W$, estimate the product phase to angular error $e=aW/R$ for small fixed $a$. Let $w$ be its principal value relative to the ideal phase of hypothesis zero. For any compatible opposite pair, the relative centers are near $0$ and $\pi$, and a shared report must lie near $\pi/2$ or $-\pi/2$. If $w>0$, the two distances on the positive lift sum to $\Phi(r)$, giving $\Phi(r)\le2(B+e)\le\pi+2e$. If $w<0$, they sum to $2\pi-\Phi(r)$ on the other lift, giving $\Phi(r)\ge\pi-2e$. The lower slope bound therefore lets the positive branch keep $[r-W/4,r_{\rm right}]$ and the negative branch keep $[r_{\rm left},r+W/4]$. Each has width $3W/4$ and retains the crossing of every compatible opposite pair.
+
+When the width reaches $cuR$, measure the final midpoint with angular accuracy $u/32$. The center distance for any still-compatible opposite pair is at least $\pi-u/4$, leaving its expanded arcs disjoint. Run the sign choices first and compare the closures of the feasible reading sets at the end. Approximating a closure witness by feasible readings and doubling the angular tolerances preserves the strict interval and separation bounds.
+
+For $J$ phase estimates give step $i$ failure probability $\rho\,2^{-(J-i+1)}$. Its shot cost is $O(\kappa_*^{-2}e_i^{-2}\log(2^{J-i+1}/\rho))$. The geometric decrease in interval widths makes the sum $O(\kappa_*^{-2}u^{-2}\log(1/\rho))$. For the lower bound, choose the closest feasible ordered phases of two opposite clocks at each setting. Their gap is at most $u$. At contrast $\kappa_*$ each conditional shot has relative entropy at most $C\kappa_*^2u^2$. A test with both errors at most $\rho$ requires total relative entropy $\Omega(\log(1/\rho))$.
+
 ### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
 
 `ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
