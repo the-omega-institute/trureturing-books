@@ -1396,6 +1396,7 @@
     {"path": "books/quantum-geometry/replay/quaternion-k4-fit-certificate.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/rauzy-entropy-phases.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/rauzy-entropy-subleading.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/quantum-geometry/replay/robin-first-two-frame-gap.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/tribonacci-hartley-boundary-slope.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/tribonacci-midpoint-coefficient.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/quantum-geometry/replay/tribonacci-midpoint-quadratic.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
