@@ -274,6 +274,17 @@ for (const [station, exactLambda, nearLambda, exactLoop, nearLoop] of interior) 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   for (const lang of ['zh', 'en']) {
     const page = await T.open(BOOK, ID, `?lang=${lang}`, { viewport, reducedMotion: 'reduce' });
+    if (viewport.width === 1440) {
+      await page.evaluate(() => window.ARC_GAP_DEBUG.setState({ scene: 'cage', t: 5 }));
+      await settle(page);
+      const cageNote = await page.locator('#roNote').textContent();
+      const axes = lang === 'zh'
+        ? ['连接相对顶点的坐标轴转 180°', '连接相对三角面中心的轴转 ±120°']
+        : ['3 half turns and 6 quarter turns about the coordinate axes joining opposite vertices',
+          '±120° about axes through the centers of opposite triangular faces'];
+      check(`cage ${lang} identifies the octahedron's vertex and face axes`,
+        axes.every((axis) => cageNote.includes(axis)), cageNote);
+    }
     for (const [t, lambdaText, loopText, seamDrawn] of bridgeCases) {
       await page.evaluate((t) => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t }), t);
       await settle(page);
@@ -313,6 +324,14 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
           && shown.tour.includes(lambda) && shown.tour.includes(loopText)))
         && shown.seam === expectedSeam && shown.bridge === lambda && returnDrawn === seamDrawn,
         JSON.stringify({ shown, bridge: current.bridge, returnDrawn }));
+      if (t === 0) {
+        const button = await page.locator('[data-preset="missing-bridge-arc-holonomy-and-dag-gap"] .code').textContent();
+        const formula = await page.locator('#formula').textContent();
+        const ray = lang === 'zh' ? '同一条射影射线' : 'projective ray';
+        check(`intact bridge ${lang} / ${viewport.width}px gives 5y on the ray of y`,
+          button.includes('[y, x, x] = 5y') && formula.includes('[y, x, x] = ‖x‖² y = 5y')
+          && shown.tour.includes('= 5y') && shown.tour.includes(ray), JSON.stringify({ button, formula, tour: shown.tour }));
+      }
     }
     if (viewport.width === 1440) {
       // A pointer click makes the stage focusable for the document shortcuts.

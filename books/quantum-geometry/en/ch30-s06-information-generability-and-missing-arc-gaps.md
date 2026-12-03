@@ -206,7 +206,7 @@ Compare two independent generator sets. The first uses only the axial $p = 2$ qu
 1. **The $24$-state Clifford cage using only $p=2$**. Words of arbitrary length in the $p=2$ quarter turns generate the finite octahedral rotation group $S_4$. The following sum counts the five classes.
 
    $$
-   \lvert\mathcal{C}_{24}\rvert \;=\; \underbrace{1}_{\text{identity}} \;+\; \underbrace{3}_{180^\circ\text{ axis turns}} \;+\; \underbrace{6}_{\pm 90^\circ\text{ axis turns}} \;+\; \underbrace{6}_{180^\circ\text{ edge flips}} \;+\; \underbrace{8}_{\pm 120^\circ\text{ body diagonals }[1:\pm 1:\pm 1:\pm 1]} \;=\; \mathbf{24}.
+   \lvert\mathcal{C}_{24}\rvert \;=\; \underbrace{1}_{\text{identity}} \;+\; \underbrace{3}_{180^\circ\text{ vertex axes}} \;+\; \underbrace{6}_{\pm 90^\circ\text{ vertex axes}} \;+\; \underbrace{6}_{180^\circ\text{ edge-midpoint axes}} \;+\; \underbrace{8}_{\pm 120^\circ\text{ triangular face-center axes }[1:\pm 1:\pm 1:\pm 1]} \;=\; \mathbf{24}.
    $$
 
    Acting on $\mathbf{e}_1 = (1, 0, 0) \in S^2$, arbitrary-length words visit **only the `6` octahedral poles** $\{\pm\mathbf{e}_1, \pm\mathbf{e}_2, \pm\mathbf{e}_3\}$! The closest pole $(0, 0, 1)$ to $\mathbf{n}_* = (\frac{3}{13}, \frac{4}{13}, \frac{12}{13})$ freezes at inner product $\frac{12}{13} \approx 0.923077$ ($\mathbb{QP}^3$ fidelity $\kappa = \frac{144}{169}$), leaving a permanent **$\arccos(\frac{12}{13}) \approx 22.6199^\circ$** angular gap!

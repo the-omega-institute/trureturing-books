@@ -206,7 +206,7 @@ $$
 1. **仅用 $p=2$ 的 $24$ 态 Clifford 牢笼**。任意长度的 $p=2$ 四分之一圈旋子词生成有限正八面体旋转群 $S_4$，下式逐项列出五类旋转的个数。
 
    $$
-   \lvert\mathcal{C}_{24}\rvert \;=\; \underbrace{1}_{\text{恒等元}} \;+\; \underbrace{3}_{180^\circ\text{ 轴半圈}} \;+\; \underbrace{6}_{\pm 90^\circ\text{ 轴四分圈}} \;+\; \underbrace{6}_{180^\circ\text{ 面对角翻转}} \;+\; \underbrace{8}_{\pm 120^\circ\text{ 体对角 }[1:\pm 1:\pm 1:\pm 1]} \;=\; \mathbf{24}.
+   \lvert\mathcal{C}_{24}\rvert \;=\; \underbrace{1}_{\text{恒等元}} \;+\; \underbrace{3}_{180^\circ\text{ 顶点轴}} \;+\; \underbrace{6}_{\pm 90^\circ\text{ 顶点轴}} \;+\; \underbrace{6}_{180^\circ\text{ 棱中点轴}} \;+\; \underbrace{8}_{\pm 120^\circ\text{ 三角面中心轴 }[1:\pm 1:\pm 1:\pm 1]} \;=\; \mathbf{24}.
    $$
 
    令其作用于基准极点 $\mathbf{e}_1 = (1, 0, 0) \in S^2$，无穷长门词永远只能在 **`6` 枚正八面体极点** $\{\pm\mathbf{e}_1, \pm\mathbf{e}_2, \pm\mathbf{e}_3\}$ 上打转，离目标 $\mathbf{n}_* = (\frac{3}{13}, \frac{4}{13}, \frac{12}{13})$ 最近的极点 $(0, 0, 1)$ 内积锁死在 $\frac{12}{13} \approx 0.923077$（$\mathbb{QP}^3$ 保真度 $\kappa = \frac{144}{169}$），留下一道深达 **$\arccos(\frac{12}{13}) \approx 22.6199^\circ$** 的永久角度鸿沟！
