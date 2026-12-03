@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d5c400a96791976b4bef6048c6db3339564687db",
-  "pinned_at": "2026-12-03T19:44:08Z",
+  "pinned_at": "2026-12-03T20:38:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15072,6 +15072,19 @@
       "statement_id": "sha256:b565049e35ca50352824a2da1ab58bde75213b5108879fbfd3232419e45531f6",
       "line": 132,
       "signature": "theorem adaptive_transcript_collision (coefficient : ℝ → ℝ → Fin n → ℝ) (step : List ℝ → ℝ) (budget : ℕ) (hbudget : budget < n) (p : Fin n → ℝ) (hp : ∀ j, 0 < p j) (hp1 : ∑ j, p j = 1) {b x ε : ℝ} (hb : 0 < b) (hx : |x| ≤ b) (hε : 0 < ε) (hcontinuous : budget + 1 = n → ∀ i < budget, ∀ j, ContinuousAt (fun y => coefficient (step (transcript coefficient step p x i)) y j) x) : ∃ (q : Fin n → ℝ) (y : ℝ), (∑ j, q j) = 1 ∧ |y| ≤ b ∧ |y - x| < ε ∧ (∀ j, 0 < q j ∧ |q j - p j| < ε) ∧ (q ≠ p ∨ y ≠ x) ∧ transcript coefficient step p x budget = transcript coefficient step q y budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ClockMidpointTolerance",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ClockMidpointTolerance.endpoint_midpoint_sharp_tolerance",
+      "kind": "theorem",
+      "statement_id": "sha256:8f1614a17c6d315b4b8206edf73f3170d86df6a930d684d5338eb42cbeaf69b5",
+      "line": 200,
+      "signature": "theorem endpoint_midpoint_sharp_tolerance {n : ℕ} (rate : Fin (n + 1) → ℝ) (b : ℝ) (hb : 0 < b) (hr : 0 < rate 0) (hgap : ∀ j ≠ 0, 4 * b ≤ activation rate j - activation rate 0) : let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
