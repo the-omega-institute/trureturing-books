@@ -33415,6 +33415,19 @@
       "line": 32,
       "signature": "theorem MediumPNT : ∃ c > 0, (ψ - id) =O[atTop] fun (x : ℝ) ↦ x * Real.exp (-c * (Real.log x) ^ ((1 : ℝ) / 10))"
     },
+    "D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum": {
+      "module": "D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent",
+      "name": "D5.S3.Weil.Probability.ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum",
+      "kind": "theorem",
+      "statement_id": "sha256:e08d6f426e89809ae6f70b35508ae32e632e63b0126dda53dc65039545f0a764",
+      "line": 418,
+      "signature": "theorem canonicalLiCoefficient_eq_actual_pairSum (n : ℕ) (h : n = 0 ∨ ∀ s : ℂ, (1 : ℝ) / 2 < s.re → xiReading s ≠ 0) : canonicalLiCoefficient n = pairSum n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Weil/Probability/CanonicalLiCurvatureZeroFree.canonical_curvature_posSemidef_implies_rh": {
       "module": "D5/S3/Weil/Probability/CanonicalLiCurvatureZeroFree",
       "name": "D5.S3.Weil.Probability.CanonicalLiCurvatureZeroFree.canonical_curvature_posSemidef_implies_rh",

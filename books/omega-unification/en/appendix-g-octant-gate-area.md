@@ -129,6 +129,299 @@ $$
 $$
 The chosen calibration has $K\cos\theta_*>0$. Consequently $\sum d_r64^{-rs}$ and its first two derivatives are continuous on the closed right half-plane. Its fifth derivative tends to minus infinity on approach to zero along the positive real axis, since $\sum r^5d_r$ diverges. The [collision-moment bound](#mirror-arc-octant-collision-moment-berry-regularity) gives $d_r=\Theta(r^{-6})$. The third and fourth derivatives also extend continuously to the closed right half-plane. Along the positive real axis the magnitude of the fifth derivative grows as $\Theta(\log(1/\sigma))$. Enumerating all $262144$ cells at three frames gives a forward excess of about $3.56\times10^{-5}$ over $P_\infty$ and an orientation-averaged deficit of about $3.56\times10^{-8}$. Both measurements use the same paths and sampling law. They differ in how the directional intensities are recorded.
 
+<a id="mirror-arc-octant-collision-moment-berry-regularity"></a>
+
+**How long do independent directions remain in the same octant cell, and which boundary derivatives does this give the Berry readout?** `MODEL / ARGUED` Use the four-child integer subdivision of §30.7 in the [parent-sphere sampling experiment](#mirror-arc-octant-area-weighted-landau-boundary). Let $m_w$ be a depth-$n$ cell's area fraction on the original sphere. For each fixed real $s>1$,
+$$
+\sum_{|w|=n}m_w^s\asymp_s(n+1)^{-2s}.
+$$
+For integral $s$ the sum is the probability that $s$ independent uniform directions share a cell after all $n$ refinements. Draw each direction only at the root.
+
+Start with uniform planar area on the root triangle $x+y+z=1$ and write $f_j$ for the area fraction of child $j$ within its parent. At each step enter child $j$ with probability $f_j^s$ and stop with the remaining probability. Survival for $n$ steps is exactly the sum of the $s$th powers of the depth-$n$ planar fractions. Divide the path into segments. From the root or the end of the preceding segment, a center step completes the segment. After a corner step, keep taking that same corner as long as it occurs. Include the first successfully taken different step in the segment and start again. When the process stops count only completed steps.
+
+At each segment entrance the ratio of the largest to the smallest column sum (height) is at most three. The root heights are equal. Starting at $a,b,c$ and retaining the first corner $\ell\ge1$ times gives $a,B=b+\ell a,C=c+\ell a$. Here $B,C\ge a$ and the triangle inequalities for the heights give $|B-C|\le a$. Switching to the second corner gives $(a+B,B,B+C)$ with minimum $B$ and maximum at most $3B$. The third corner works in the same way. At a center step the largest of the three pair sums is at most twice the smallest. All four height updates preserve the triangle inequalities.
+
+At a balanced entrance every corner fraction is at most $(3/4)^2$. The first is $bc/((a+b)(a+c))$. The center fraction is $2abc/((a+b)(b+c)(c+a))\le1/4$. The total probability of completing the first step of a segment is therefore at most $q=(9/16)^{s-1}<1$. The probability of reaching segment $i$ is at most $q^{i-1}$. The conditional probability of $t$ consecutive steps at a specified corner is $[bc/((b+ta)(c+ta))]^s\le[3/(t+3)]^{2s}$. If the segment length $L_i$ reaches an integer $u\ge2$, its first $u-1$ steps select the same corner. Summing over the three choices gives $\Pr(L_i\ge u\mid\text{segment reached})\le C_s(1+u)^{-2s}$ uniformly at every entrance, with a larger constant covering all real $u\ge0$.
+
+Take $\alpha_i=6/(\pi^2 i^2)$, so $\sum_i\alpha_i=1$. If the total length reaches $n$, some reached segment has length at least $\alpha_i n$. Summing over segments gives the upper bound $C'_s n^{-2s}\sum_i q^{i-1}i^{4s}$ with a convergent series. The cell retaining one root corner for $n$ steps has planar area fraction $(n+1)^{-2}$, giving the lower bound by itself. Radial projection of the original triangle has area density bounded above and below by positive constants, so both estimates apply to spherical fractions.
+
+For the [orientation-averaged readout](#mirror-arc-octant-reversed-loop-average), write $A_w=(\pi/2)m_w$ and $n=3r$ for $r$ frames. At the stated positive calibration the one-cell forward excess is comparable to $A_w$ and the orientation-averaged deficit to $A_w^2$. Weighting by $m_w$ gives a forward excess of order $\Theta(r^{-4})$ and averaged deficit $d_r=\Theta(r^{-6})$. Consequently the derivatives through order four of $\sum_r d_r64^{-rz}$ converge absolutely and uniformly on the closed right half-plane, settling the third and fourth boundary derivatives in the earlier estimate. Along the real axis $z=\sigma\downarrow0$ the fifth derivative is negative with magnitude comparable to $\log(1/\sigma)$ by comparison with $\sum_{r\ge1}e^{-r\sigma\log64}/r$. The forward-excess series likewise has two continuous boundary derivatives and its third derivative has logarithmically diverging magnitude on the real axis.
+
+## Area moments and the entropy of octant addresses
+
+<a id="mirror-arc-octant-address-entropy-orders"></a>
+
+**Do encoding one direction’s address and detecting a match between directions impose the same memory requirement?** `MODEL / ARGUED` Draw one uniform direction on the original octant and read $n$ quaternary digits down the [same subdivision tree](#mirror-arc-octant-collision-moment-berry-regularity). For the address fractions $m_w$, use natural logarithms and set $H_1(n)=\sum_w m_w\log(1/m_w)$ and $H_s(n)=\log(\sum_w m_w^s)/(1-s)$ for $s>0,\ s\ne1$. At each fixed $s>1$ the area moment gives
+$$
+H_s(n)=\frac{2s}{s-1}\log(n+1)+O_s(1).
+$$
+For every $0<s\le1$, $H_s(n)=\Theta(n)$. The constant in the first formula may depend on $s$.
+
+To bound the Shannon entropy from below, use the same segmentation into runs at one corner and follow a single direction according to the spherical child fractions. At every balanced segment entrance each corner occupies at least $1/(48\sqrt3)$ of its parent's spherical area. Thus the next digit has conditional entropy at least $h=-\log(1-1/(48\sqrt3))>0$. If a segment has length at least $t\ge2$, its first $t-1$ steps retain one corner. The bounded spherical-to-planar density ratio and the preceding repeated-corner estimate give $\Pr(L\ge t\mid\text{entrance history})\le C/(1+t)^2$. The conditional expected length is therefore at most some finite $M$ at all entrances.
+
+Let $J_n$ count entrances encountered while strictly fewer than $n$ digits have been read, including the root. The complete segments starting there cover the first $n$ digits, and the history at each entrance determines whether it is counted. Conditioning at successive entrances gives $n\le M\,\mathbb E J_n$. The entropy chain rule contributes at least $h$ at each such entrance in expectation, giving $H_1(n)\ge hn/M$. There are $4^n$ addresses, so $H_s(n)\le n\log4$. For $0<s<1$, apply Jensen's inequality to $\exp((1-s)\log(1/m_w))$ at a randomly sampled address to obtain $H_s(n)\ge H_1(n)$. This proves the claimed bounds.
+
+The Shannon entropy controls expected lossless code length. For instance, the optimal expected length of a binary prefix code is at least $H_1/\log2$ bits and below $H_1/\log2+1$. For two independent directions, the negative logarithm of the probability that their addresses agree is $H_2(n)=4\log(n+1)+O(1)$. These observables answer different statistical questions on the same address tree with the same root spherical measure.
+
+<a id="mirror-arc-octant-collision-leading-berry-constant"></a>
+
+**Which corners supply the leading area-collision coefficients and the Berry boundary derivative?** `MODEL / ARGUED` Use the [segmented area experiment](#mirror-arc-octant-collision-moment-berry-regularity), now entering each child with probability $f_j^s$ for its conditional spherical area fraction $f_j$ on the original sphere. Fix real $s>1$. Let $\mathcal E$ contain the finite prefixes at which a segment starts under this rule, including the empty prefix. Write $B_p$ for the actual integer column matrix at $p$ and $a_{pj}$ for its $j$th column. Then
+$$
+n^{2s}\sum_{|w|=n}m_w^s\longrightarrow C_s
+=\sum_{p\in\mathcal E}\sum_{j=1}^3
+ \left(\frac{|\det B_p|}{\pi\lVert a_{pj}\rVert^3}\right)^s .
+$$
+The sum is over entrance histories and corner labels. Distinct histories at a shared geometric vertex contribute their own weights.
+
+At a balanced entrance each corner occupies at least $1/16$ of the parent planar area. The global maximum-to-minimum ratio of the spherical-to-planar density is at most $3\sqrt3$. Therefore the largest spherical child fraction is at most $1-1/(48\sqrt3)$. Taking its $(s-1)$st power as $q<1$ gives the same forms of entrance and segment-tail bounds as before. After $t$ repetitions of corner $j$ at $p$ the columns, in cyclic order, are $a,b+ta,c+ta$. In the tangent formula for half the solid angle the numerator is $|\det B_p|$ and the denominator is asymptotic to $4t^2\lVert a\rVert^3$. Dividing the solid angle by the root angle $\pi/2$, the root area fraction times $t^2$ tends to $b_{pj}=|\det B_p|/(\pi\lVert a\rVert^3)$.
+
+The probability of reaching a specified prefix $p$ and repeating a given corner for $t$ steps is the $s$th power of that descendant's root fraction. For $t\ge2$, a segment of length at least $t$ is sandwiched between the events of repeating one corner for $t$ and for $t-1$ steps. The uniform conditional tail bound permits dominated convergence over entrances of each fixed segment number and then over segment numbers. The normalized tail coefficient for segment $i$ is bounded by a constant times $q^{i-1}$, so the displayed positive series converges.
+
+For the total length first keep $M$ segments, assigning length zero to unreached ones. The probability that two specified segments both exceed $\eta n$ is $O_{\eta,s}(n^{-4s})$. Condition on the history at the later entrance and use the uniform tail bound twice. A segment reaching $n$ supplies the lower bound obtained by adding the individual coefficients. Conversely, if the first $M$ segments total at least $(1-\epsilon)n$ and none reaches $(1-2\epsilon)n$, at least two reach $\epsilon n/M$, for $0<\epsilon<1/3$. The probability of the remaining segment lengths totaling more than $\epsilon n$, multiplied by $n^{2s}$, is at most $C_s'\epsilon^{-2s}\sum_{i>M}q^{i-1}i^{4s}$. Let $n$ and then $M$ grow, followed by $\epsilon\downarrow0$. This gives the stated coefficient for the total length. Summing only entrances through depth eight gives partial sums approximately $0.62972992$ and $0.14397582$ for $s=2,3$.
+
+Let $A_0=\pi/2$ be the root angle, $K$ the earlier spectral clock contrast and $\theta_*$ the calibrated phase offset. The largest cell area tends to zero, so the local sine and cosine expansions are uniform and give $r^4(F_r-P_\infty)\to K\sin\theta_*\, A_0 C_2/(4\cdot3^4)$ and $r^6d_r\to K\cos\theta_*\,A_0^2 C_3/(16\cdot3^6)$. Multiplying the latter constant by $-(\log64)^5$ gives the limit of the fifth derivative divided by $\log(1/\sigma)$ on the positive real axis.
+
+<a id="mirror-arc-octant-collision-coefficient-index-one"></a>
+
+**How does the corner coefficient grow as the area-moment index approaches one from above?** `MODEL / ARGUED` For the [entrance coefficient $C_s$](#mirror-arc-octant-collision-leading-berry-constant), one has $C_s\asymp1/(s-1)$ as $s\downarrow1$. The depth limit is taken first at each fixed $s>1$, and the comparison concerns its coefficient.
+
+Write $m_p$ for the root-sphere fraction at entrance prefix $p$. At a balanced entrance the three column heights are within a factor of three of each other, so their Euclidean norms are also within a fixed factor. The denominator of the solid-angle formula lies between the product of the norms and four times that product. The half-angle tangent is in $[0,1]$, where the arctangent is comparable to its argument. Thus each corner coefficient $b_{pj}=|\det B_p|/(\pi\|a_{pj}\|^3)$ is comparable to $m_p$ uniformly in the entrance. For $1<s\le2$ it follows that $C_s$ is comparable to $\sum_{p\in\mathcal E}m_p^s$ with uniform constants.
+
+At a given entrance let $\pi_v$ be the conditional spherical probability of the complete segment word $v$ that reaches the next entrance. A segment ends almost surely and $\max_v\pi_v\le p_*=1-1/(48\sqrt3)$. The segment words form a quaternary prefix code. The inverse-square repeated-corner tail bounds their conditional mean length by a fixed $M$. The prefix-code entropy bound gives $H(\pi)\le M\log4$. Put $\eta=s-1$. Taking the $\pi_v$-weighted average of $\exp(-\eta\log(1/\pi_v))$ gives, by Jensen's inequality and the maximum probability bound,
+$$
+e^{-\eta M\log4}\le\sum_v\pi_v^{1+\eta}\le p_*^\eta.
+$$
+The next entrance has root mass $m_p\pi_v$. Starting at the root, apply the bounds at every segment and sum over segment numbers. This gives
+$$
+\frac1{1-e^{-\eta M\log4}}\le\sum_{p\in\mathcal E}m_p^{1+\eta}
+\le\frac1{1-p_*^\eta}.
+$$
+Both bounds grow like $1/\eta$ as $\eta\downarrow0$. The dependence on the index therefore enters already through the coefficient in the fixed-index depth asymptotic.
+
+<a id="mirror-arc-octant-collision-posterior-directions"></a>
+
+**Where on the root sphere can the observer locate directions known only to share a cell at every level?** `MODEL / ARGUED` Draw an integer $s\ge2$ independent uniform root directions and condition on their first $n$ address digits matching. Write $b_{pj}=|\det B_p|/(\pi\|a_{pj}\|^3)$ for a corner weight in the [area-moment asymptotic](#mirror-arc-octant-collision-leading-berry-constant), and set $v_{pj}=a_{pj}/\|a_{pj}\|$. The conditional joint law of the directions converges weakly to
+$$
+\frac1{C_s}\sum_{p\in\mathcal E,\ j=1,2,3} b_{pj}^s\,
+\delta_{(v_{pj},\ldots,v_{pj})}.
+$$
+Add the masses when different entrances give the same ray.
+
+Fix an entrance $p$ and corner $j$. Consider the depth-$n$ word that follows $p$ by repetitions of this corner to the last digit. Its unconditioned collision probability is the $s$th power of the cell's root area fraction. Multiplication by $n^{2s}$ gives limit $b_{pj}^s$. The other two columns are $b+t a_{pj},c+t a_{pj}$ with $t=n-|p|$, so the entire spherical cell shrinks to $v_{pj}$. For any finite set of distinct entrance and corner pairs, the resulting words are different for large $n$, since a pure corner run has no further segment entrance. Average a bounded continuous reading over these cells and then enlarge the finite set. The total area-moment limit $C_s=\sum b_{pj}^s$ makes the remaining conditional mass arbitrarily small. This proves the stated law and identifies the atomic limit of the conditioned continuous readings.
+
+Compare the root corner $e_1$ with the root-edge midpoint $m=(1,1,0)/\sqrt2$. Only the history retaining corner $0$ from the empty prefix gives $e_1$. The midpoint belongs to the three first-level cells $0,1,3$. In the first two, retaining that point starts the next segment at $01,10$, respectively, with determinant one in each case. The center child $3$ itself starts a segment, with determinant two. Each of these histories has just one subsequent child retaining the vertex. Thus the limiting mass ratio of $m$ to $e_1$ is $(2+2^s)/2^{3s/2}$. Use disjoint continuous angular windows peaked at one at these two points, take the depth limit, then shrink the windows to their centers. For two directions the ratio is $3:4$ and the midpoint accounts for $3/7$ of the clicks from the two windows. With three directions the mass ratio is $5/(8\sqrt2)$.
+
+## Primitive rim directions and divisibility
+
+<a id="mirror-arc-octant-rim-zeta-collision"></a>
+
+**Can the collision weights on the three outer edges of the octant reveal the classical Riemann zeros?** `MODEL / ARGUED` In the [conditional limit of matching directions](#mirror-arc-octant-collision-posterior-directions), write $B(s)$ for the unnormalized contribution of boundary vertices to the area-moment coefficient $C_s$ at real $s>1$. For integer $s\ge2$, the limiting mass on the rim is $B(s)/C_s$. Put $u=3s/2$ and $\beta(u)=L(u,\chi_{-4})$. Then
+$$
+B(s)=\frac{3}{\pi^s}\left[1+(2+2^s)\left(\frac{\zeta(u)\beta(u)}{\zeta(2u)}-1\right)\right].
+$$
+
+Consider adjacent primitive integer rays along one root edge. A parent containing a full subinterval on that edge descends by corner steps and has determinant one. A subdivision inserts the sum of the two primitive endpoints. Starting with the coordinate rays, the interior vertices are exactly $(p,q,0)$ for $p,q\ge1$ coprime. Indeed, in the unimodular basis of two adjacent endpoints the positive integer coordinates of the target select a subinterval. Subtracting the smaller coordinate decreases their sum until both are one, when the insertion gives the target. A new vertex is born on a unique edge interval and belongs to three children of determinants $1,1,2$. Each has a unique corner child retaining the vertex thereafter. On each infinite retaining history its terminal corner run starts at the birth cell or on the first subsequent step retaining this vertex, which preserves the determinant. Hence the vertex contributes $(2+2^s)\pi^{-s}(p^2+q^2)^{-u}$. Each of the three root corners contributes $\pi^{-s}$.
+
+Summing $(p^2+q^2)^{-u}$ over the full nonzero square lattice gives $4\zeta(u)\beta(u)$ by unique factorization of Gaussian integers. The four units give the factor four. The prime $2$ ramifies, primes congruent to one modulo four split, and primes congruent to three remain inert. Dividing every nonzero vector by its coordinate gcd removes a factor $\zeta(2u)$ from the lattice sum. The coordinate axes account for four primitive unit vectors. The four open quadrants contribute equally, giving $\zeta(u)\beta(u)/\zeta(2u)-1$ for positive coprime pairs. Adding the three edges proves the formula. Numerically, $B(2)\approx0.5681798624$ and $B(3)\approx0.1409877896$.
+
+The right side meromorphically continues the unnormalized boundary coefficient. Its real simple pole at $s=2/3$ has residue $3(2+2^{2/3})/\pi^{5/3}$, using $\beta(1)=\pi/4$ and $\zeta(2)=\pi^2/6$. For a nontrivial zeta zero $\rho$, the book's frozen classical RH gives $\operatorname{Re}\rho=1/2$. At $s=\rho/3$ the denominator vanishes. Both numerator factors have argument of real part $1/4$ and are nonzero by classical RH and the registered zero location for the character modulo four. The zeros of $2+2^s$ have real part one. Thus each $\rho/3$ is a pole of the same multiplicity as $\rho$. Removing common divisors from the boundary addresses produces the factor $\zeta(3s)$ in the denominator that transmits the zero locations. [Classical RH and Dirichlet GRH used in this book](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+<a id="mirror-arc-octant-rim-divisibility-correlation"></a>
+
+**Do two coprime divisibility gates on the same octant boundary address have multiplicative acceptance probabilities?** `MODEL / ARGUED` Normalize the [boundary vertex weights](#mirror-arc-octant-rim-zeta-collision) by the total over all three edges and the three root corners. Read $N=p^2+q^2$ at an interior edge vertex and $N=1$ at a root corner. For area-moment index $s>1$, put $u=3s/2$ and $F=\zeta(u)\beta(u)/\zeta(2u)$. First weight primitive Gaussian integers up to units by $N^{-u}$, including the unit class of mass one. Their total is $F$. Under this arithmetic distribution the Euler product makes the valuations at distinct rational primes independent. Let $P_0(d)$ be the probability that $d\mid N$.
+
+For a split prime $\ell\equiv1\bmod4$, put $x=\ell^{-u}$. Its local factor is $(1+x)/(1-x)$, so $P_0(\ell^k)=2x^k/(1+x)$ for $k\ge1$. At two the factor is $1+x$, giving $P_0(2)=x/(1+x)$ and $P_0(4)=0$. Primes congruent to three modulo four have zero divisibility probability, since divisibility of the norm by such a prime would require both coordinates to be divisible by it.
+
+In the actual rim catalogue each interior vertex carries the extra factor $2+2^s$ relative to a root corner. Divide the total by the three edges and this common factor. The open-quadrant weights are still $N^{-u}$, while the weight at $N=1$ becomes $1/(2+2^s)$. Thus for every $d>1$ the boundary acceptance is $P(d)=A P_0(d)$, with
+$$
+A=\frac{F}{F-1+1/(2+2^s)}>1.
+$$
+For coprime $d,e>1$ this gives $P(de)=P(d)P(e)/A$, hence the strict divisibility inequality $P(de)<P(d)P(e)$ whenever both gates have positive acceptance. The gap is $A(A-1)P_0(d)P_0(e)$ and comes from the different sector counts at root corners and interior edge vertices. At $s=2$, $P_0(2)=1/9$ and $P_0(5)=1/63$. The actual $P(2),P(5),P(10)$ are approximately $0.40832094,0.05833156,0.00648128$. The denominator for all three probabilities is the limiting weight of the whole rim.
+
+<a id="mirror-arc-octant-rim-heat-landau-signs"></a>
+
+**Can a positive Gaussian scan of primitive boundary addresses stay on one side of its linear main term?** `MODEL / ARGUED` In the [primitive ray catalogue of one root edge](#mirror-arc-octant-rim-zeta-collision), give each coprime pair $p,q\ge1$ weight $\exp(-(p^2+q^2)/X)$ using its primitive integer representative. Denote the total by $H(X)$ and put $E(X)=H(X)-3X/(2\pi)$. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] gives the zero-free region used to obtain $E(X)=O_\epsilon(X^{1/4+\epsilon})$ for every $\epsilon>0$. The frozen mod-four Dirichlet zero-location theorem in the same reference excludes cancellation of the nonreal poles by $\beta$. Nevertheless $E(X)/X^{1/4}$ has strictly positive limit superior and strictly negative limit inferior. The observable counts the heat-weighted addresses on one edge.
+
+Write $D(z)=\zeta(z)\beta(z)/\zeta(2z)-1$. Mellin inversion on $c>1$ gives $H(X)=(2\pi i)^{-1}\int_{(c)}\Gamma(z)D(z)X^z\,dz$. Move the contour to $\operatorname{Re}z=1/4+\epsilon$, taking $0<\epsilon<1/4$ first. The only pole crossed is $z=1$ and its residue contributes $3X/(2\pi)$. For the growth bound, away from the real axis $1/\zeta(w)$ has at most polynomial growth on each fixed strip with $\operatorname{Re}w\ge1/2+2\epsilon$. Use a disk centered at $2+it$ with left edge strictly to the right of $1/2$, and choose an analytic logarithm of $\zeta$ there. Its central value is bounded and the real part is $O_\epsilon(\log(2+|t|))$ from above by polynomial growth of $\zeta$. The Borel–Carathéodory bound controls the whole logarithm on a slightly smaller disk and gives the reciprocal bound. The numerator factors have polynomial growth as well. The exponential decay of $\Gamma$ makes the new line absolutely integrable.
+
+Put $\alpha=1/4$ and transform the error on $X\ge1$ by $F(z)=\int_1^\infty E(X)X^{-z-1}\,dX$. This converges for $\operatorname{Re}z>\alpha$ and continues as $\Gamma(z)D(z)-[3/(2\pi)]/(z-1)$ minus the entire function $\int_0^1 H(X)X^{-z-1}\,dX$. It is regular at the real point $\alpha$, since the alternating zeta series gives $\zeta(1/2)\ne0$. For any nontrivial zero $\rho$, $F$ has a pole of its multiplicity at $z_0=\rho/2$, by the noncancellation in the primitive lattice formula.
+
+Suppose $E(X)\ge-cX^\alpha$ eventually. Start beyond the cutoff for this inequality and apply the triangle inequality to the Mellin integral of the nonnegative tail. Its transform at real $\alpha+t$ is $c/t+O(1)$ as $t\downarrow0$, bounding the modulus of its transform at $z_0+t$. Discarding a finite initial interval changes an entire function only. At the nonreal point the extra $cX^\alpha$ term stays bounded. A simple pole at $z_0$ forces $c\ge|\operatorname{Res}_{z_0}F|>0$. A pole of higher order rules out every finite $c$. Applying the argument to $-E$ gives the other sign. Thus the positive smoothed count crosses both sides of its linear main term at unbounded scales, allowing for any multiplicities of the zeros. [Background on primitive lattice counts](https://arxiv.org/abs/math/0307279)
+
+<a id="mirror-arc-octant-native-hurwitz-bright-floor"></a>
+
+**How much of a boundary address can the 64 native bilateral rotors of §38.18 deliver to the scalar port?** `MODEL / ARGUED` For a [primitive boundary address](#mirror-arc-octant-rim-zeta-collision) $(p,q)$ write $g=x+y\mathbf i=(p+iq)/(p-iq)$. Fix the scalar port with reading $\operatorname{Re}(h)^2$ and a complementary three-dimensional port reading $1-\operatorname{Re}(h)^2$. Attention may choose any §38.18 gate $H_{\alpha,\beta}(g)=u_\alpha g\bar u_\beta$ at each address, where $u_\sigma=(1+\sigma_1\mathbf i+\sigma_2\mathbf j+\sigma_3\mathbf k)/2$. The optimal brightness for this address is exactly $\max(x^2,y^2)$ and the least remaining intensity is $\min(x^2,y^2)$.
+
+The squared scalar output is $\langle g,\bar u_\alpha u_\beta\rangle^2$ because the inverse orthogonal map sends the scalar unit to $\bar u_\alpha u_\beta$. These directions lie among the 24 Hurwitz units. Identifying opposite vectors gives four coordinate axes and eight half-integral lines. Pairwise multiplication gives eight occurrences of each axis and four of each half-integral line, totaling 64. For $g=(x,y,0,0)$ the absolute projection on any half-integral line is at most $(|x|+|y|)/2\le\max(|x|,|y|)$, and the first two axes attain the maximum. After any finite composition of these bilateral gates the scalar pullback is still a Hurwitz unit. The upper bound therefore survives any number of frames in fixed global coordinates with the same terminal instrument, and a single gate already attains it. This calculation allows every gate choice. Divisibility preconditions can restrict the available words.
+
+At $(p,q)=(12,5)$ one has $g=(119+120\mathbf i)/169$. The least complementary intensity attainable by a native gate is $14161/28561$. Since the boundary mediant rays are dense, the supremum of this least intensity over all addresses is $1/2$. This uses the specific §38.18 rotors and scalar readout. Arbitrary changes to the instrument's physical frame would add rotations to the operation set.
+
+## Positive rim windows and angular zero channels
+
+<a id="mirror-arc-octant-positive-rim-window-phase"></a>
+
+**Can a nonnegative detector display both signs of the error at finite address scales?** `MODEL / COMPUTED` In the [primitive lattice scan on one edge](#mirror-arc-octant-rim-heat-landau-signs), put $y=(p^2+q^2)/X$ and assign weight $w(y)=e^{-y}(1+\cos(7\log y))$ to each address. Denote the total by $H_w(X)$. Its Mellin window is
+$$
+W(z)=\Gamma(z)+\tfrac12\{\Gamma(z+7i)+\Gamma(z-7i)\}.
+$$
+The linear main term is $cX$ with $c=3W(1)/(2\pi)\approx0.477488370430527$, calibrated for this detector.
+
+Enumerate the coprime pairs with $1\le p,q\le64$ and sum by interval arithmetic. The total weight outside the square is bounded by
+$$
+4\left(\int_{64}^\infty e^{-t^2/X}\,dt\right)\left(\int_0^\infty e^{-t^2/X}\,dt\right)
+\le \frac{X\sqrt{\pi X}}{64}\,e^{-64^2/X}.
+$$
+This uses a union bound on the two coordinates and the bound $0\le1+\cos(7\log y)\le2$. The resulting $H_w(X)-cX$ lies in $(-2.285,-2.284)$ at $X=16$ and $(3.594,3.595)$ at $X=32$. At $X=64,128$ it lies in $(5.041,5.042)$ and $(-5.453,-5.452)$, respectively. The intervals enclose the full sums.
+
+This choice also changes the contribution of each complex pole in the Mellin reading. At $z_0=\rho/2$, if $W(z_0)\ne0$, replacing the multiplier $\Gamma(z_0)$ by $W(z_0)$ scales the magnitude of the leading Laurent coefficient by $|W(z_0)/\Gamma(z_0)|$ for any multiplicity. Using the first positive ordinate $14.134725142$ with catalogue uncertainty $3\times10^{-9}$, substitute $z_0=1/4+i\gamma_1/2$ with 150-bit ball arithmetic to obtain $75229.04<|W(z_0)/\Gamma(z_0)|<75229.06$. The fixed frequency seven shifts one gamma factor close to the real axis. The four finite-scale counts measure the total response of the catalogue. [Odlyzko's zero table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="mirror-arc-octant-rim-orthogonal-zero-channels"></a>
+
+**Can the pole for a Riemann zero disappear from both orthogonal projections of the same boundary address?** `MODEL / ARGUED` At a [primitive boundary address](#mirror-arc-octant-rim-zeta-collision), write $p+iq=\sqrt N e^{i\theta}$. Encode the unit vector $(\cos2\theta,\sin2\theta)$ in a planar instrument. Two orthogonal ports record the squared projections $\cos^2(2\theta)$ and $\sin^2(2\theta)$. Both are invariant under a quarter turn of the coordinate axes and under reflection in a coordinate axis. Denote their unnormalized area-moment coefficients by $B_\parallel,B_\perp$. They sum exactly to $B(s)$ and their difference weights each vertex by $\cos4\theta$.
+
+Again put $u=3s/2,h=2+2^s$. On its domain of absolute convergence set $L_4(u)=\tfrac14\sum_{w\in\mathbb Z[i]\setminus\{0\}}\cos(4\arg w)|w|^{-2u}$. Dividing $w$ by a positive coordinate gcd preserves its angle, giving
+$$
+B_\parallel(s)-B_\perp(s)=3\pi^{-s}\left[1+h\left(\frac{L_4(u)}{\zeta(2u)}-1\right)\right].
+$$
+The angular numerator is entire. Take the homogeneous harmonic polynomial $P(x,y)=x^4-6x^2 y^2+y^4$ and set $\Theta(t)=\tfrac14\sum_w P(w)e^{-\pi t|w|^2}$. Four differentiations of the Gaussian give the Fourier factor $(-i)^4=1$, with the lower-degree trace terms vanishing by harmonicity. Poisson summation then gives $\Theta(t)=t^{-5}\Theta(1/t)$. The zero vector contributes nothing, so $\Theta$ decays exponentially at infinity and faster than any power at zero. Its Mellin integral gives an entire continuation of $\pi^{-u-2}\Gamma(u+2)L_4(u)$. Multiplication by the reciprocal gamma factor gives the assertion.
+
+At $s=2/3$ the difference is regular, so each port carries half the real residue of the total. Let $\rho$ be a nontrivial zero of the Riemann zeta function of multiplicity $m$. The [complete rim formula](#mirror-arc-octant-rim-zeta-collision) gives a pole of order $m$ in the sum at $s=\rho/3$. Each port has pole order at most $m$ there because its denominator is $\zeta(3s)$ with analytic numerator. At least one of the ports therefore retains the full order. Cancellation at an individual port depends on $\zeta(\rho/2)\beta(\rho/2)\pm L_4(\rho/2)$. The orthogonal decomposition and conserved total intensity already determine what can be recovered by recording both ports.
+
+<a id="mirror-arc-octant-trivial-zero-hidden-angular-poles"></a>
+
+**At which trivial zeros do two orthogonal port poles cancel in their total?** `MODEL / ARGUED` Extend the [rim angular detector](#mirror-arc-octant-rim-orthogonal-zero-channels) to intensities $\cos^2(2h\theta),\sin^2(2h\theta)$ for an integer $h\ge1$. Their sum remains $B(s)$ and the difference has harmonic numerator $L_{4h}(u)=\tfrac14\sum_{w\ne0}\cos(4h\arg w)|w|^{-2u}$, with $u=3s/2$. Let $s=-2k/3$ for a positive integer $k$. The total is regular at every one of these points. The individual ports have simple poles with opposite residues precisely when $1\le k<2h$. For $k\ge2h$ both ports are regular.
+
+The denominator $\zeta(2u)$ has a simple zero at $u=-k$. In the total numerator $\zeta(u)\beta(u)$ this zero cancels via $\zeta(-k)=0$ for even $k$ and the odd character's $\beta(-k)=0$ for odd $k$. [Riemann reflection formula](https://dlmf.nist.gov/25.4) · [Dirichlet reflection formula](https://dlmf.nist.gov/25.15)
+
+For the difference use the harmonic polynomial $\Re(w^{4h})$. Gaussian Poisson summation gives the entire completion $\Lambda_h(u)=\pi^{-u-2h}\Gamma(u+2h)L_{4h}(u)$ and the symmetry $\Lambda_h(u)=\Lambda_h(1-u)$ since the Fourier phase is $(-i)^{4h}=1$. At $k\ge2h$ the gamma pole forces $L_{4h}(-k)=0$. For $1\le k<2h$ one has $\Lambda_h(-k)=\Lambda_h(1+k)>0$. Indeed for real $v=1+k\ge2$ the axes contribute $\zeta(2v)$ and the sum of the absolute values of the off-axis terms is at most $\zeta(v)\beta(v)-\zeta(2v)$. The inequalities $\zeta(v)<2,\ \beta(v)<1,\ \zeta(2v)>1$ make the axis sum strictly larger than this upper bound. The gamma factors on both sides are finite and positive, so $L_{4h}(-k)>0$. The rim factor $2+2^s$ is also positive at these real arguments. The difference retains a simple pole, and regularity of the total gives opposite half-difference residues at the two ports. For the fundamental order $h=1$ the only hidden pair lies at $s=-2/3$, with $L_4(-1)=6L_4(2)/\pi^3$.
+
+<a id="mirror-arc-octant-first-zero-angular-split"></a>
+
+**How much of the first zeta zero reaches each orthogonal direction?** `MODEL / ARGUED` Use the [two rim ports](#mirror-arc-octant-rim-orthogonal-zero-channels). Take the nontrivial zero $\rho_1$ of least positive ordinate, put $z=\rho_1/2$, and write $A=\zeta(z)\beta(z)$. At $s=\rho_1/3$ the ratios of the ports' leading Laurent coefficients to the total are $q_\pm=(1\pm L_4(z)/A)/2$. Both ports can be checked directly at this zero.
+
+Split the harmonic theta integral of the [two-port derivation](#mirror-arc-octant-rim-orthogonal-zero-channels) at $t=1$ and substitute $t\mapsto1/t$ on the lower interval. This gives
+
+$$
+I_a(m)=(\pi m)^{-a}\Gamma(a,\pi m),\qquad
+\frac{\Gamma(z+2)}{\pi^{z+2}}L_4(z)=
+\frac14\sum_{w\ne0} P(w)\big[I_{z+2}(|w|^2)+I_{3-z}(|w|^2)\big].
+$$
+
+Keep every lattice point with $0<|w|^2\le20$. For integers $m>20$ there are at most $9m$ points in the shell and $|P(w)|\le m^2$. Each of the two integrals is bounded in modulus by $\int_1^\infty t^2e^{-\pi mt}\,dt\le e^{-\pi m}$. The truncation error on the right before roundoff is at most $(9/2)\sum_{m\ge21}m^3e^{-\pi m}<9.78\cdot10^{-25}$, by bounding successive ratios by $e^{-\pi}(22/21)^3$. With 160-bit ball arithmetic, enclose $\rho_1$ with FLINT's `acb.zeta_zero(1)` and evaluate the other numerator with $\beta(z)=4^{-z}[\zeta(z,1/4)-\zeta(z,3/4)]$. The resulting bounds are
+
+$$
+1.14973<|A+L_4(z)|<1.14975,\qquad
+2.93720<|A-L_4(z)|<2.93723.
+$$
+
+At the same precision a first-order ball expansion of $\zeta(\rho_1+h)$ encloses its linear term $\zeta'(\rho_1)$ in $(0.78329,0.78331)+i(0.12469,0.12471)$, establishing simplicity here. The factor of three in the derivative of $\zeta(3s)$ cancels the three in the rim coefficient. The two actual residues are
+
+$$
+C_\pm=\frac{\pi^{-s_0}(2+2^{s_0})}{2\zeta'(\rho_1)}\,[A\pm L_4(z)],\qquad s_0=\rho_1/3 .
+$$
+
+Substitution gives the enclosures
+
+$$
+\begin{aligned}
+C_+&\in(-0.45393,-0.45391)+i(0.28734,0.28736),\\
+C_-&\in(-0.59290,-0.59287)+i(1.23777,1.23779).
+\end{aligned}
+$$
+
+Both ports retain a simple pole. The real part of $q_+$ lies in $(0.26693,0.26695)$ and its imaginary part in $(0.11440,0.11442)$, with $q_-=1-q_+$. The ratios satisfy $q_++q_-=1$, while the actual residues satisfy $C_++C_-=C_{\rm total}$. The complex ratios record the amplitude and phase of a spectral oscillation. Individual address intensities on the real axis remain nonnegative. This computation covers the first zero. [Table of zero ordinates](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Real exponents and split-prime convergence
+
+<a id="mirror-arc-octant-collision-prime-real-edges"></a>
+
+**Where is the prime-power sum’s real convergence edge when the cell is drawn from the entire parent sphere?** `MODEL / ARGUED` Take $u_r=F_r-P_\infty$ or $u_r=d_r$ in the [collision asymptotic](#mirror-arc-octant-collision-leading-berry-constant). In either case $u_r\sim D r^{-a}$ with $D>0$ and with $a=4,6$, respectively. Weight frame number $r$ by the von Mangoldt function $\Lambda(r)$ and set $Z_u(z)=\sum_{r\ge2}\Lambda(r)u_r r^{-z}$. The real abscissae of convergence are $1-a=-3,-5$, respectively, and on the real axis
+$$
+\lim_{t\downarrow0}t Z_u(1-a+t)=D.
+$$
+Here $u_r$ already averages over every depth-$3r$ cell with its root-sphere area. Following one prescribed corner loop has its own pair of measurement exponents. [Single-loop measurement](https://github.com/the-omega-institute/trureturing-books/pull/6715)
+
+For large $r$, bound $r^a u_r$ between $D-\epsilon$ and $D+\epsilon$ and use $\sum_{r\ge2}\Lambda(r)r^{-1-t}=-\zeta'(1+t)/\zeta(1+t)=t^{-1}+O(1)$. Any finite initial segment contributes zero to the displayed limit. The comparison gives absolute convergence in the half-plane to the right, while the positive tail diverges at the real edge. Landau’s theorem for eventually nonnegative coefficients makes the real boundary point a singularity. The original spectral clock contrast uses the book’s frozen classical RH. The prime-power weighting here comes from the logarithmic derivative of the Euler product. [Spectral clock and area sampling](#mirror-arc-octant-area-weighted-landau-boundary)
+
+A simple pole in a complex neighborhood would require additional control of the remainder. To see the distinction, take the positive sequence $\widetilde u_r=D r^{-a}(1+1/\log r)$ with the same leading term. At $z=1-a+t$ the extra contribution is exactly $D\log\zeta(1+t)$, since $\Lambda(r)/\log r=1/k$ for each prime power $r=p^k$. It is $D\log(1/t)+O(1)$, preserving the same $tZ$ limit while leaving a logarithmic singularity when the pole term is removed. Reading translated nonreal zeros from the area-sampled edge would require analytic estimates for its actual geometric remainder.
+
+<a id="mirror-arc-octant-split-prime-adaptive-natural-boundary"></a>
+
+**How does address-dependent selection change a port series along the powers of a single split prime?** `MODEL / ARGUED` Take a prime $P\equiv1\bmod4$, write $P=\varpi\bar\varpi$, and let $\theta=\arg\varpi$. The real and imaginary coordinates of $\varpi^k$ are coprime. A common rational prime factor would have to be $P$, whose divisibility requires both conjugate Gaussian prime factors. Quarter turns and reflections bring the coordinates back to the root edge and preserve the [optimal native complementary intensity](#mirror-arc-octant-native-hurwitz-bright-floor). Hence $\ell_k=(1-|\cos4k\theta|)/2$. The angle $\theta/\pi$ is irrational, since otherwise $\varpi/\bar\varpi$ would be a root of unity, contradicting its valuations at the two distinct Gaussian primes.
+
+Put $F(z)=\sum_{k\ge1}\ell_k z^k$. No arc of its unit circle admits a meromorphic continuation. More precisely, for each integer $m$ one has
+$$
+c_0=\tfrac12-\tfrac1\pi,\qquad c_m=\frac{(-1)^m}{\pi(4m^2-1)}\quad(m\ne0),\qquad
+\lim_{r\uparrow1}(1-r)F(re^{-8im\theta})=c_m .
+$$
+Integrating $(1-|\cos t|)/2$ in pieces at $t=\pi/2$ gives its absolutely summable Fourier coefficients $c_m$ in the basis $e^{2imt}$. Substitute $t=4k\theta$. In the radial limit normalized by $1-r$ at direction $m$, that frequency's geometric series contributes $c_m$. The other phases are different and each contributes zero. The normalized geometric sums have modulus at most one, so the limit passes through the sum. At every other point $w$ on the unit circle the same argument gives $\lim_{r\uparrow1}(1-r)F(rw)=0$, since all the normalized geometric series tend to zero. Every $c_m$ is nonzero and the directions $e^{-8im\theta}$ are dense. Any local meromorphic continuation would therefore have dense singularities in its interior. The substitution $z=P^{-u}$ gives the natural boundary $\Re u=0$ for this single prime-power subsequence.
+
+At the fixed real-coordinate port the reading $\cos^2(2k\theta)$ has only the constant and one conjugate pair of frequencies. Putting $Q(v)=v/(1-v)$ gives $G(z)=Q(z)/2+[Q(ze^{4i\theta})+Q(ze^{-4i\theta})]/4$. This rational function has three distinct simple poles. The radial limit of $(1-r)G(rw)$ is $1/2$ at $w=1$, $1/4$ at $w=e^{\pm4i\theta}$, and zero at all other points on the unit circle. At $P=5,\ \varpi=2+i$ the first four adaptively selected losses are $9/25,49/625,1936/15625,112896/390625$. The port selection changes the continuation properties of this local observable. The zeta-zero statements for the full rim involve a sum over all primitive addresses and require a separate argument.
+
+## Angular precision of native Hurwitz gates
+
+<a id="mirror-arc-octant-hurwitz-angular-leakage-law"></a>
+
+**What fraction of a primitive boundary signal remains outside the scalar port on average?** `MODEL / ARGUED` Sample the coprime pairs $p,q\ge1,\ p^2+q^2\le R^2$ uniformly. Let $\ell$ denote the complementary intensity after choosing the [best native gate](#mirror-arc-octant-native-hurwitz-bright-floor). For $0\le a\le1/2$, as $R\to\infty$ one has
+$$
+\Pr(\ell\ge a)\longrightarrow\frac{2}{\pi}\arcsin(1-2a),\qquad
+\mathbb E\,\ell\longrightarrow\frac12-\frac1\pi.
+$$
+Writing $\theta=\arg(p+iq)$ gives $\ell=(1-|\cos4\theta|)/2$. In a fixed sector of width $\Delta$ the number of all lattice points is $\Delta R^2/2+O(R+1)$ since only boundary unit cells affect the area estimate. Möbius inversion over common divisors gives $\Delta R^2/(2\zeta(2))+O(R\log(2R))$ primitive points. Thus $\theta$ is asymptotically uniform, $4\theta$ ranges over a full circle, and integration gives the stated formulas. Inside radius $1000$ there are $477443$ primitive addresses, of which $159148$ have $\ell\ge1/4$, compared with a limiting fraction of $1/3$. The sample mean intensity is $0.1816811$.
+
+The same proportions enter the [real pole of the unnormalized rim moment](#mirror-arc-octant-rim-zeta-collision). The sector remainder is uniform in the angles since the total length of the arc and both radii is uniformly bounded at each $R$. Each superlevel set of $\ell$ consists of a bounded number of sectors. Integrating over levels therefore gives the same $O(R\log(2R))$ counting remainder for the weighted sum. Partial summation in $u=3s/2$ gives a holomorphic remainder on $\Re u>1/2$. Consequently the optimal bright port carries the fraction $1/2+1/\pi$ of the total residue at $s=2/3$ and the complementary port carries $1/2-1/\pi$. The finite root corners and the common analytic factors on the three edges preserve these residue ratios. These statements concern the real pole.
+
+<a id="mirror-arc-octant-hurwitz-pell-envelope"></a>
+
+**Which rational addresses approach the native half-intensity limit most closely?** `MODEL / ARGUED` For the [fixed scalar port](#mirror-arc-octant-native-hurwitz-bright-floor) let $\ell(p,q)$ be the complementary intensity after choosing the best native gate. By reflecting the edge take $p\ge q\ge1$, and write $N=p^2+q^2$. Its gap from $1/2$ satisfies
+$$
+\frac12-\ell(p,q)\ \ge\ \frac{\sqrt{2N^2-1}}{2N^2}.
+$$
+Equality holds precisely when $|(p-q)^2-2q^2|=1$. Put $x=(p^2-q^2)/N,\ y=2pq/N$, both nonnegative. Irrationality of $1+\sqrt2$ makes the integer $p^2-2pq-q^2$ nonzero, so $d=|x-y|\ge1/N$. The identity $x^2+y^2=1$ gives $2(1/2-\ell)=|x^2-y^2|=d\sqrt{2-d^2}$. The right side increases strictly for $0\le d\le1$. Substitution of $1/N$ gives the bound and equality condition.
+
+Start from $(2,1)$ and iterate $(p,q)\mapsto(2p+q,p)$. The quadratic form $p^2-2pq-q^2$ changes sign at each step and coprimality is preserved. This yields infinitely many addresses attaining equality. The first four norms $N=5,29,169,985$ give twice the gap as $7/25,41/841,239/28561,1393/970225$. Along this path $1/2-\ell\sim1/(\sqrt2\,N)$, specifying the arithmetic rate at which the hardest two-port balance is approached.
+
+<a id="mirror-arc-octant-native-parity-priority"></a>
+
+**Can a fixed first-divisible gate choose the brightest output at every boundary address?** `MODEL / ARGUED` Encode the input in four integer registers and declare a §38.18 bilateral gate eligible when its output lies in $\mathbb Z^4$. For the address in the [optimal scalar readout](#mirror-arc-octant-native-hurwitz-bright-floor), put $A=p^2-q^2,\ C=2pq,\ d=\gcd(A,C)$ and use the reduced integer payload $V=(A,C,0,0)/d$. Read the direction after normalization and test divisibility on the integer payload.
+
+For any integer quaternion $V$, split the gates by the Hamming distance of their two trigrams. The $8+24=32$ even-distance gates are always eligible. The remaining 32 odd-distance gates are eligible precisely when the sum of the four input coordinates is even. Indeed $H(V)=(u_\alpha V\bar u_\alpha)(u_\alpha\bar u_\beta)$. Conjugation first permutes the three imaginary coordinates with signs. At even distance the last factor is a signed coordinate unit, so the entire gate is a signed permutation. At odd distance all four coordinates of the last factor are $\pm1/2$. Each output is then half a signed sum of all four input coordinates, giving the same parity test. An integral output preserves the squared norm and therefore also the parity of the coordinate sum in later frames. Induction gives an exact criterion for a word to be legal step by step. From an even coordinate sum every prefix of every word runs on integer registers. From an odd sum every prefix is legal if and only if every gate in the word has even distance. For an odd-distance gate $H$, the product $H^{-1}H$ always returns the input, although its first step already fails at an input of odd coordinate sum. [Endpoints and prefixes of integer gates](ch03-s04-s11-composable-smoothing-windows.md#ou-window-integer-gate-fusion) The criterion can be checked on 64 gates and all 16 input parity classes.
+
+The reduced edge payload always has odd coordinate sum. Opposite parities of $p,q$ give $d=1$. When both are odd, $d=2$, with $A/2$ even and $C/2$ odd. No odd prime can divide both $A,C$ since $p,q$ are coprime. Thus precisely the 32 even-distance gates pass, including choices that bring either the real or the $\mathbf i$ axis into the scalar port. Address-dependent priority needs just the comparison bit between $A^2$ and $C^2$ to attain the optimal brightness. With one fixed list and its first eligible gate, every reduced edge address selects the same gate. Even when the lists may vary with the frame number, an address-independent priority schedule and stopping time force the same word of signed permutations at every input by induction. A fixed terminal scalar readout then always pulls back to the same axis. The addresses $(2,1)$ and $(4,1)$ have reduced payloads starting with $(3,4)$ and $(15,8)$, even agreeing coordinate by coordinate modulo two. The first has a strict optimum on the $\mathbf i$ axis, the second on the real axis. At least two distinguishable priority choices are therefore necessary in this model. The comparison bit attains the bound in a single frame. Doubling the payload opens the other 32 gates, so an integer divisibility model must specify the register normalization along with the ray.
+
+<a id="mirror-arc-octant-priority-bit-angular-precision"></a>
+
+**How much angular precision does it take to read a single priority bit?** `MODEL / ARGUED` Take $p\ge q\ge1$ and measure the angle $\phi$ of the boundary direction $g=(x,y)$ in the fixed real and $\mathbf i$ axes. Route the closer axis to the scalar port. Allow arbitrary angular error up to $\eta$ and let the instrument compare using only the reported angle. The angular margin of a given address from the decision boundary is
+$$
+d(p,q)=\arcsin\frac{|p^2-2pq-q^2|}{\sqrt2\,N}
+\ \ge\ \arcsin\frac{1}{\sqrt2\,N}.
+$$
+Indeed $\sin|\phi-\pi/4|=|x-y|/\sqrt2$. The optimal axis is robust when $\eta<d(p,q)$, and at $\eta=d$ a tied report is possible. The [Pell equality addresses](#mirror-arc-octant-hurwitz-pell-envelope) approach from alternating sides. At sufficient depth any fixed positive error accommodates two addresses with opposite strict optimal axes. If $N\le X$ is known, $\eta<\arcsin(1/(\sqrt2 X))$ suffices uniformly.
+
+The scale is also necessary for an instrument required to recover every strict winner from the angle report alone. Take two successive Pell equality rays. Their norm ratio tends to $(1+\sqrt2)^2$. They lie on opposite sides, separated by the sum of their margins. Taking the larger norm to be the last one at most $X$ makes both norms comparable to $X$. An angular error of order $1/X$ can therefore merge the two reports at their midpoint. For a uniform angular precision measured as $2^{-b}$ and assessed using the corresponding worst-case angular error, this takes $b=\log_2X+O(1)$ precision bits. The terminal control remains a binary choice. Storing rational coordinates and comparing integers gives a different input model.
+
+## Oriented one-turn and two-turn spinor readings
+
+<a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a>
+
+**How much path information can a change of viewing frame align after one native gate versus two?** `MODEL / ARGUED` Take the §38.18 equal-trigram gate $C(h)=u h\bar u$, with $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. In the fixed basis $C$ cycles $\mathbf i,\mathbf j,\mathbf k$ and fixes scalars. For a [root-edge input](#mirror-arc-octant-native-hurwitz-bright-floor) $g=x+y\mathbf i$, the one- and two-gate endpoints are $x+y\mathbf j$ and $x+y\mathbf k$. Both have scalar intensity $x^2$, and their Euclidean inner product in the common frame is $x^2$, so their projective overlap (the squared Euclidean inner product) is $x^4$. At $(x,y)=(3/5,4/5)$ it is $81/625$. Assigning one external tick to the single gate and half a tick to each of the two gates gives equal external durations. This schedule is an additional input. [Bilateral gate definition in Quantum Geometry §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/e0fa824cf815d4315a0159c20b2ba1c3524b0fe2/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L247)
+
+An orientation-preserving rational orthogonal frame $T$ can fix the scalar axis and $\mathbf i$ pointwise and send $\mathbf j\mapsto\mathbf k,\ \mathbf k\mapsto-\mathbf j$. Then $Tg=g$ and $T(Cg)=C^2g$ on the entire root edge. At the next concatenation $T(C^2g)=x-y\mathbf j$, whereas $(C^2)^2Tg=x+y\mathbf j$. At the rational input above these endpoints even have distinct projective directions. Any word of native bilateral gates fixing scalars and $\mathbf i$ pointwise must act by conjugation with a Hurwitz unit commuting with $\mathbf i$. The choices are $\pm1,\pm\mathbf i$. They all preserve the line of $\mathbf j$, so the native words cannot realize even this one-step endpoint calibration.
+
+If a single linear orthogonal frame $J$ must fix the input plane pointwise, with $J(1)=1$ and $J(\mathbf i)=\mathbf i$, and satisfy $JC=C^2J$ for arbitrary concatenation, the basis relations force $J\mathbf j=\mathbf k,\ J\mathbf k=\mathbf j$. This swap is norm preserving, has determinant $-1$, and works for every concatenation. Permitting an orientation reversal of the viewing frame thus gives a testable difference. The common scalar slice, external schedule, one-endpoint calibration, and simultaneous calibration of all words have explicit conditions in this model.
+
+<a id="mirror-arc-octant-one-two-signed-spinor-witness"></a>
+
+**Does the one-gate versus two-gate alignment retain its sign in the spinor lift?** `MODEL / ARGUED` Use the [frame fixing the input plane and swapping $\mathbf j,\mathbf k$](#mirror-arc-octant-one-two-cyclic-frame-orientation) $J$, and the elementary spinor $u=(1+\mathbf i+\mathbf j+\mathbf k)/2$. On imaginary three-space, $J$ and $-J$ induce the same conjugation on rotations. The latter is a half-turn about $\mathbf j-\mathbf k$, implemented with the rational quaternion $n=\mathbf j-\mathbf k$ by $S(h)=nhn^{-1}$, where $n^{-1}=(-\mathbf j+\mathbf k)/2$. The map $S$ supplies an identity-preserving spinor realization of the change of rotation frame.
+
+Since $S$ negates $\mathbf i+\mathbf j+\mathbf k$, it sends $u$ to $\bar u$. Direct multiplication gives $u^3=-1,\ u^6=1$. Fix the same signed rotor $u$ for each elementary $C$. Then for every $m\ge0$,
+$$
+S(u^m)=u^{-m}=(-1)^m\,u^{2m}.
+$$
+The rotation endpoints match for all $m$, while the signed words differ by a minus sign for odd $m$. At the shortest positive common projective closure, $m=3$, their signed endpoints are $-1,+1$. This gives the spinor closure in §30.8 a concrete pair of rational words.
+
+A squared overlap erases this sign. Supply an equal-amplitude, phase-locked reference arm in the identity state and prescribe bright intensity $\|(1+h)/2\|^2=(1+\Re h)/2$. The two readings are $3/4,1/4$ at $m=1$ and $0,1$ at $m=3$. This measurement requires the relative sign and reference arm. Observing conjugation alone or observing a projective direction gives the endpoints aligned in the $J$ frame.
+
 ## Chart resets and transport in the parent sphere
 
 The gate encoding assigns an address to each frame. Track its chart in the parent sphere before comparing Berry loops, and use the calibrated two-arm detector to read the orientation.
@@ -657,21 +950,3 @@ $$
 If each raw reading carries additive error of absolute size at most $\varepsilon$, the worst absolute error in $\eta$ is $G_{n,m}\varepsilon$, where $G_{n,m}=(m+n-2\alpha)/[(m-n)(\beta-\alpha)]$. Equal errors with opposite signs attain the bound. Adjacent readings $m=n+1$ have gain growing linearly with $n$. Spacing them at $m=2n$ gives gain $33-22\alpha/n$, always below $33$. For $(n,m)=(8,9)$ and $(8,16)$ the gains are $512/3$ and $743/24$, respectively. Both comparisons assume the same absolute precision in the raw readings. Here the readout and the frame spacing determine error amplification. Physical clock comparisons along equal-budget paths require independent timing data.
 
 Two perpendicular directions also read these angular coordinates. Since $v_d\cdot(v_b-v_d)=0$, the expansion $y=S v_d+\xi(v_b-v_d)$ is an orthogonal decomposition in the tangent plane. The projections along $(1,0,-1)/\sqrt2$ and $(1,-3,1)/\sqrt{11}$ are $(\sqrt{11}/66)S$ and $(\sqrt{8}/66)\xi$, respectively. Thus the common $S$ in the preceding experiment gives the same first orthogonal projection. Adding the second recovers $\ell_n=(n-\beta)S+(\beta-\alpha)\xi$ for any prescribed frame.
-
-<a id="mirror-arc-octant-collision-moment-berry-regularity"></a>
-
-**How long do independent directions remain in the same octant cell, and which boundary derivatives does this give the Berry readout?** `MODEL / ARGUED` Use the four-child integer subdivision of §30.7 in the [parent-sphere sampling experiment](#mirror-arc-octant-area-weighted-landau-boundary). Let $m_w$ be a depth-$n$ cell's area fraction on the original sphere. For each fixed real $s>1$,
-$$
-\sum_{|w|=n}m_w^s\asymp_s(n+1)^{-2s}.
-$$
-For integral $s$ the sum is the probability that $s$ independent uniform directions share a cell after all $n$ refinements. Draw each direction only at the root.
-
-Start with uniform planar area on the root triangle $x+y+z=1$ and write $f_j$ for the area fraction of child $j$ within its parent. At each step enter child $j$ with probability $f_j^s$ and stop with the remaining probability. Survival for $n$ steps is exactly the sum of the $s$th powers of the depth-$n$ planar fractions. Divide the path into segments. From the root or the end of the preceding segment, a center step completes the segment. After a corner step, keep taking that same corner as long as it occurs. Include the first successfully taken different step in the segment and start again. When the process stops count only completed steps.
-
-At each segment entrance the ratio of the largest to the smallest column sum (height) is at most three. The root heights are equal. Starting at $a,b,c$ and retaining the first corner $\ell\ge1$ times gives $a,B=b+\ell a,C=c+\ell a$. Here $B,C\ge a$ and the triangle inequalities for the heights give $|B-C|\le a$. Switching to the second corner gives $(a+B,B,B+C)$ with minimum $B$ and maximum at most $3B$. The third corner works in the same way. At a center step the largest of the three pair sums is at most twice the smallest. All four height updates preserve the triangle inequalities.
-
-At a balanced entrance every corner fraction is at most $(3/4)^2$. The first is $bc/((a+b)(a+c))$. The center fraction is $2abc/((a+b)(b+c)(c+a))\le1/4$. The total probability of completing the first step of a segment is therefore at most $q=(9/16)^{s-1}<1$. The probability of reaching segment $i$ is at most $q^{i-1}$. The conditional probability of $t$ consecutive steps at a specified corner is $[bc/((b+ta)(c+ta))]^s\le[3/(t+3)]^{2s}$. If the segment length $L_i$ reaches an integer $u\ge2$, its first $u-1$ steps select the same corner. Summing over the three choices gives $\Pr(L_i\ge u\mid\text{segment reached})\le C_s(1+u)^{-2s}$ uniformly at every entrance, with a larger constant covering all real $u\ge0$.
-
-Take $\alpha_i=6/(\pi^2 i^2)$, so $\sum_i\alpha_i=1$. If the total length reaches $n$, some reached segment has length at least $\alpha_i n$. Summing over segments gives the upper bound $C'_s n^{-2s}\sum_i q^{i-1}i^{4s}$ with a convergent series. The cell retaining one root corner for $n$ steps has planar area fraction $(n+1)^{-2}$, giving the lower bound by itself. Radial projection of the original triangle has area density bounded above and below by positive constants, so both estimates apply to spherical fractions.
-
-For the [orientation-averaged readout](#mirror-arc-octant-reversed-loop-average), write $A_w=(\pi/2)m_w$ and $n=3r$ for $r$ frames. At the stated positive calibration the one-cell forward excess is comparable to $A_w$ and the orientation-averaged deficit to $A_w^2$. Weighting by $m_w$ gives a forward excess of order $\Theta(r^{-4})$ and averaged deficit $d_r=\Theta(r^{-6})$. Consequently the derivatives through order four of $\sum_r d_r64^{-rz}$ converge absolutely and uniformly on the closed right half-plane, settling the third and fourth boundary derivatives in the earlier estimate. Along the real axis $z=\sigma\downarrow0$ the fifth derivative is negative with magnitude comparable to $\log(1/\sigma)$ by comparison with $\sum_{r\ge1}e^{-r\sigma\log64}/r$. The forward-excess series likewise has two continuous boundary derivatives and its third derivative has logarithmically diverging magnitude on the real axis.
