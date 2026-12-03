@@ -106,6 +106,177 @@ For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout g
 
 [Can a finite zero catalogue reject one location in the 31/32 cell?](ch03-s04-s09-prime-power-local-recovery.md#prime-local-native-lap-finite-zero-certificate)
 
+### Can prime powers determine the sign of a finite sum over zeros? {#jump-signed-prime-power-closed-zero-sum}
+
+Center a smooth bump of height $1$ at $\log n$. Choose its half-width smaller than the distance to either neighboring integer logarithm. Sampling at integer logarithms then picks out $n$ alone. For $n=150001$, the right neighbor is $\log(150002/150001)>1/150002$ away, and the left neighbor is farther. Reflect the bump across zero to get an even test. The construction below takes the first twelve powers of ten primes and gives the bumps a sign for each prime. There are only $120$ terms on the prime side. Can they determine the sign of the reading over an entire finite range of zero heights?
+
+`ARGUED` Use classical RH to write each actual nontrivial zero as $\rho=1/2+i\gamma$, and write $m_\gamma$ for its analytic multiplicity. Set $X=300000^{12}$, $h=1/[4(X+1)]$, and $T=8000(X+1)$. For the real even test $g$ specified below, put $H(t)=\int_{\mathbb R}g(u)e^{-itu}\,du$ for $t\in\mathbb C$. The reading is $S_T=\sum_{|\gamma|\le T}m_\gamma H(\gamma)$. Both signs of the ordinate count. If $T$ is an ordinate, the corresponding terms belong to the finite sum. This cutoff includes the upper endpoint as in the Landau sum of C.1. Here the weights are given by $H$. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Height cutoff in C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+`CERT` For the test data below, using the cited explicit formula and multiplicity-weighted count bound, the finite sum lies strictly between the following endpoints.
+
+$$
+S_T\in\frac{1}{10^{55}}
+ \bigl[-9070745513978753948782663367803,\,
+       -9070703273478554604049064264525\bigr].
+$$
+
+Thus $S_T<0$. The sum of absolute values in the tail is less than $2.113\times10^{-30}$, too small to change the sign. The support cuts off the prime side exactly, and the tail estimate controls the cutoff on the zero side. The smoothed remainder of C.9.5 uses a positive probability window. [Exact test data](#jump-signed-prime-power-test-data) · [Rational replay program](#jump-signed-prime-power-zero-replay) · [Positive probability window in C.9.5](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-rh-prime-smoothing-window)
+
+`MODEL` To use $S_T$ as a native gate-clock reading, the calibration must show that the apparatus realizes this signed linear functional, including both signs with analytic multiplicity and the closed endpoint. If the calibrated output differs from $S_T$ by at most $\delta$ and $\delta<9070703273478554604049064264525/10^{55}$, the output remains negative. A measurement protocol must establish the shared-ordinate preparation, the conversion of gate angles to times, and the stated error bound. The corner averaging below uses its own observation kernel. [Paired-zero clock preparation](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+<a id="jump-signed-prime-power-test-data"></a>
+
+**Test data and derivation (`ARGUED`).** Assign the sign $\epsilon_p$ to each prime $p$ in the listed order.
+
+$$
+\begin{aligned}
+p&=(150001,150011,160001,160009,194483,194507,234259,234271,279847,279857),\\
+\epsilon&=(1,-1,-1,1,1,-1,-1,1,1,-1).
+\end{aligned}
+$$
+
+Set $c_4=1$ and solve the four equations $\sum_{j=0}^4c_jW_j(k)=0$, with $W_j(k)=\sum_{m\in\{8+j,12+j\}}m/(k^m-1)$ and $k=20,21,22,23$. Rational elimination verifies four nonzero pivots. For $n=p^r$ with $1\le r\le12$, put
+
+$$
+E_n=\sum_{j=0}^4c_j\bigl(n^{-(8+j)/4}+n^{-(12+j)/4}\bigr),\qquad
+a_n=\frac{\epsilon_p\sqrt n}{2\log n}E_n .
+$$
+
+Let $\phi(y)=\exp(1-1/(1-y^2))$ for $|y|<1$, with value zero at and beyond the endpoints. Define
+
+$$
+g(u)=\sum_{n=p^r}a_n
+ \left[\phi\!\left(\frac{u-\log n}{h}\right)
+       +\phi\!\left(\frac{u+\log n}{h}\right)\right].
+$$
+
+Every $n<X$ and $\log(n+1)-\log n=\int_n^{n+1}dx/x>1/(n+1)\ge4h$. The left neighbor is farther away. Thus the positive support intervals are disjoint, and each contains just one integer logarithm. The reflected intervals are disjoint as well. All lie in $|u|>1$, so $g(0)=0$. The derivative estimate below shows that $\phi$ is flat at the endpoints. Hence $g$ is a real even smooth compactly supported test, and $H$ is real and even on the real axis. [Test function and Fourier convention](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/TestFunctions.lean#L18-L27) · [Integral for the transform](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/FourierLaplace.lean#L17-L23)
+
+Apply the Weil explicit formula with the canonical zero data and with its convergence hypotheses discharged. Write $S_\infty=\lim_{U\to\infty}S_U$. Substituting $g(\pm\log n)=a_n$ and $\Lambda(p^r)=\log p$ gives
+
+$$
+S_\infty=P-C+I,\qquad
+C=2\sum_{n=p^r}\frac{\Lambda(n)a_n}{\sqrt n}
+ =\sum_{p}\sum_{r=1}^{12}\frac{\epsilon_p E_{p^r}}{r}.
+$$
+
+Here $P$ is the pole term and $I$ the archimedean term. The pole term is $H(-i/2)+H(i/2)=\int_{\mathbb R}2\cosh(u/2)g(u)\,du$. [Canonical zero data](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.lean#L52-L76) · [Weil formula](lean:D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional) · [Prime term](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L18-L22) · [Pole and archimedean terms](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/PrimePoleTerms.lean#L70-L86)
+
+Put $\psi=\Gamma'/\Gamma$ in the archimedean term. For $t\in\mathbb R$, integrating the summands of the digamma series gives
+
+$$
+\Re\psi(1/4+it/2)-\psi(1/4)
+ =\int_0^\infty \frac{e^{-v/4}}{1-e^{-v}}\bigl(1-\cos(tv/2)\bigr)\,dv.
+$$
+
+Use $1-\cos z\le \min(2,z^2/2)$ and split at $v=\min(1,1/|t|)$ and $v=1$. The integral is $O(\log(2+|t|))$ and vanishes at $t=0$. Interchange of integrals follows from the rapid decay of $H$. Fourier inversion gives $(2\pi)^{-1}\int H(t)\,dt=g(0)=0$, and the cosine gives $g(v/2)$. Set $v=2u$ on the positive half-line and use evenness to obtain
+
+$$
+I=-\int_{\mathbb R}g(u)\frac{e^{-|u|/2}}{1-e^{-2|u|}}\,du.
+$$
+
+On the pair of intervals for $n$, $\bigl||u|-\log n\bigr|\le h<1$, so the pole kernel is at most $e^{h/2}(\sqrt n+1/\sqrt n)<4\sqrt n$. Since $|u|>1$, the archimedean kernel has absolute value less than $1/(1-e^{-2})<2$. Each pair has total length $4h$ and $0\le\phi\le1$. With $A=\sum_{n=p^r}|a_n|$ and $B=\sum_{n=p^r}\sqrt n|a_n|$, this gives $|P|\le16hB$ and $|I|\le8hA$. [Digamma series](lean:D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series)
+
+**Absolute tail at the closed cutoff (`ARGUED`).** For $|y|<1$ let $d=1-|y|$. In the complex disk $|z-y|<d$, the nearer endpoint gives $w=1\pm z$ with $|w-d|<d$, so $\Re(1/w)>1/(2d)$. The other reciprocal has positive real part. Since $1/(1-z^2)=\tfrac12[(1-z)^{-1}+(1+z)^{-1}]$, the Cauchy estimate with radius tending to $d$ yields $|\phi^{(k)}(y)|\le e\,k!\,d^{-k}e^{-1/(4d)}$. The right side vanishes faster than every positive power of $d$, so all derivatives extend by zero. Integrating with $v=1/(4d)$ gives $\|\phi^{(22)}\|_1\le 2e\,22!\,4^{21}\,20!$. For the lower bound, use $\int y^{22}\phi^{(22)}(y)\,dy=22!\int\phi(y)\,dy$ and $\phi(y)\ge e^{-1/3}\ge2/3$ on $|y|\le1/2$. This gives $\|\phi^{(22)}\|_1\ge (2/3)22!$.
+
+Disjoint support gives $D_{22}=\|g^{(22)}\|_1=2Ah^{-21}\|\phi^{(22)}\|_1$. Integrating by parts $22$ times gives $|H(t)|\le D_{22}|t|^{-22}$ for $t\in\mathbb R\setminus\{0\}$. With classical RH, the closed count of both signs with analytic multiplicity satisfies $N(v)=\sum_{|\gamma|\le v}m_\gamma\le v[(16/5)\log v+11/5]$ for $v\ge6$. Write $|\gamma|^{-22}=22\int_{|\gamma|}^{\infty}v^{-23}\,dv$ and sum over $|\gamma|>T$. Bounding the omitted count by $N(v)$ yields
+
+$$
+\sum_{|\gamma|>T}m_\gamma|H(\gamma)|
+ \le 22D_{22}\int_T^\infty
+       \bigl[(16/5)\log v+11/5\bigr]v^{-22}\,dv
+ <\frac{1195546}{2205}\frac{D_{22}}{T^{21}} .
+$$
+
+Here $\int_T^\infty v^{-22}\log v\,dv=T^{-21}[(\log T)/21+1/21^2]$ and $\log T<161$. Finiteness of the integral also gives absolute convergence. At half the height the same estimate applies with a $2^{21}$-fold increase in the inverse-power factor. Keeping the $2.113\times10^{-30}$ error budget for the signed tail at $T/2$ would require a further estimate, such as a bound on oscillatory cancellation. [Multiplicity-weighted count](https://github.com/the-omega-institute/trureturing/blob/f6cb9dd08bd89b5a61ef3059d01041d29c15cd0d/D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Integral.lean#L273-L277) · [Count bound](lean:D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount.weightedZeroCountingFunction_le_sixteen_fifths)
+
+<a id="jump-signed-prime-power-zero-replay"></a>
+
+**Rational replay (`CERT`).** Use the exact data above. Each fourth-root bracket is checked by $b^4\le pJ^4<(b+1)^4$, with $J=10^{45}$. Bound $p^{-1/4}$ by $[J/(b+1),J/b]$ and choose endpoints according to the signs of the coefficients. The program checks primality by trial division and verifies a positive lower endpoint for each $E_n$. The inequalities $11r<\log(p^r)<13r$ and the integer square-root bounds give rational estimates for $A,B$. The bounds on $e$ come from its series, whose remainder after $1/4!$ is less than $1/100$. Using $hT=2000$ and $e<11/4$ gives $3\times10^{-65}<D_{22}/T^{21}<3.896\times10^{-33}$. Widen the interval for $-C$ at each end by the upper bounds for $16hB+8hA$ and the tail, then round outward. The program checks the rational inequalities. The analytic argument above identifies the enclosed quantity with the sum over zeros. [Exact test data](#jump-signed-prime-power-test-data)
+
+```python
+from fractions import Fraction as F
+from math import factorial, isqrt
+
+primes = (150001, 150011, 160001, 160009, 194483,
+          194507, 234259, 234271, 279847, 279857)
+signs = (1, -1, -1, 1, 1, -1, -1, 1, 1, -1)
+X = 300000**12
+h = F(1, 4 * (X + 1))
+T = 8000 * (X + 1)
+J, Q = 10**45, 10**55
+
+def W(k, j):
+    return sum(F(m, k**m - 1) for m in (8 + j, 12 + j))
+
+def floor(x):
+    return x.numerator // x.denominator
+
+def ceil(x):
+    return -floor(-x)
+
+rows = [[W(k, j) for j in range(4)] + [-W(k, 4)]
+        for k in (20, 21, 22, 23)]
+for j in range(4):
+    pivot = next(i for i in range(j, 4) if rows[i][j] != 0)
+    rows[j], rows[pivot] = rows[pivot], rows[j]
+    rows[j] = [x / rows[j][j] for x in rows[j]]
+    for i in range(4):
+        if i != j:
+            factor = rows[i][j]
+            rows[i] = [x - factor * y for x, y in zip(rows[i], rows[j])]
+c = [row[-1] for row in rows] + [F(1)]
+assert all(sum(c[j] * W(k, j) for j in range(5)) == 0
+           for k in (20, 21, 22, 23))
+
+e_lo = F(1359, 500)
+e_hi = F(11, 4)
+assert e_lo < sum(F(1, factorial(k)) for k in range(7))
+assert sum(F(1, factorial(k)) for k in range(5)) + F(1, 100) < e_hi
+assert e_hi**11 < min(primes) and max(primes) < e_lo**13
+assert T < e_lo**161 and h * T == 2000
+
+prime_lo = prime_hi = a_lo = a_hi = b_hi = 0
+for p, sign in zip(primes, signs):
+    s = isqrt(p)
+    assert p > 1 and all(p % d != 0 for d in range(2, s + 1))
+    b = isqrt(isqrt(p * J**4))
+    assert b**4 <= p * J**4 < (b + 1)**4
+    x_lo, x_hi = F(J, b + 1), F(J, b)
+    for r in range(1, 13):
+        lo = hi = F(0)
+        for j, weight in enumerate(c):
+            for m in (8 + j, 12 + j):
+                v = weight * x_lo**(r * m)
+                w = weight * x_hi**(r * m)
+                lo += min(v, w)
+                hi += max(v, w)
+        assert 0 < lo <= hi
+        v, w = sign * lo / r, sign * hi / r
+        prime_lo += floor(Q * min(v, w))
+        prime_hi += ceil(Q * max(v, w))
+        a_lo += floor(Q * lo * s**r / (26 * r))
+        a_hi += ceil(Q * hi * (s + 1)**r / (22 * r))
+        b_hi += ceil(Q * hi * (s + 1)**(2 * r) / (22 * r))
+
+A_lo, A_hi, B_hi = F(a_lo, Q), F(a_hi, Q), F(b_hi, Q)
+derivative_lo = F(4, 3) * A_lo * factorial(22) / 2000**21
+derivative_hi = 11 * A_hi * factorial(22) * 4**21 * factorial(20) / 2000**21
+assert F(3, 10**65) < derivative_lo <= derivative_hi < F(3896, 10**36)
+count_factor = 22 * (F(16, 5) * (F(161, 21) + F(1, 21**2)) + F(11, 105))
+assert count_factor == F(1195546, 2205)
+tail = count_factor * derivative_hi
+assert tail < F(2113, 10**33)
+correction = 16 * h * B_hi + 8 * h * A_hi
+assert correction < F(2122, 10**82)
+error = correction + tail
+endpoints = (floor(-prime_hi - Q * error), ceil(-prime_lo + Q * error))
+assert endpoints == (-9070745513978753948782663367803,
+                     -9070703273478554604049064264525)
+print(prime_lo, prime_hi)
+print(*endpoints)
+```
+
 ### Does averaging the corner reading before the spectral measurement change the required zero height? {#jump-native-shutter-prime-bandwidth}
 
 [Does averaging the corner reading before the spectral measurement change the required zero height?](ch03-s04-s04-prime-frequency-clock-filters.md#filter-shutter-prime-bandwidth)
@@ -361,13 +532,27 @@ With just one retained sign per independent path, the pure uniform-parameter pre
 
 ### Can one recorded reference and one bit recover an arbitrary shift distribution? {#jump-clock-recorded-reference-tail}
 
-`MODEL / ARGUED` Fix unequal positive weights $w<v$ with $w+v=1$. A fresh scan draws independent uniform $X,Y$ on $[0,1)$ and a circular shift $D$ of unknown law $\mu$. Start with the calibrated real residual $S=wX+vY-\{X+Y+D\}$. At the native $w=2-\log_2 3$, two distinct strictly positive continuous densities of $D$ give the same exact readings on $S\ge v$ and the same probability of the censoring symbol below $v$. They can also agree on any prescribed finite set of bounded linear measurements of the shift density. At $s=1-t$ with $0<t<w$, the upper tail integrates the phase on a triangle with vertex coordinates $t,t/v,t/w$. Its three dilation terms annihilate the second derivative of $x^{2-q}$ whenever $v^q-w^q=v-w$. For the native weight, the logarithms of $v$ and $w$ have irrational ratio. The resulting complex roots give infinitely many invisible perturbations. This statement uses independent repetitions with fresh shifts. [Upper-tail kernel and native weight](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
+`MODEL / ARGUED` Fix unequal positive weights $w<v$ with $w+v=1$. A fresh scan draws independent uniform $X,Y$ on $[0,1)$ and a circular shift $D$ of unknown law $\mu$. Start with the calibrated real residual $S=wX+vY-\{X+Y+D\}$. At the native $w=2-\log_2 3$, two distinct strictly positive continuous densities of $D$ give the same exact readings on $S\ge v$ and the same probability of the censoring symbol below $v$. They can also agree on any prescribed finite set of bounded linear measurements of the shift density. The [fixed-reference regularity threshold](#ou-prime-clock-tail-holder) gives the dilation equation and its invisible perturbations. Their infinite-dimensional span leaves a nonzero direction after any prescribed finite set of linear constraints. [Upper-tail kernel and native weight](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
 
 Now draw a fresh uniform phase $\Theta$ independently, add it to $D$ before forming $S$, and retain $\Theta$. Along with the phase, record one bit $I=\mathbf 1_{S\ge1-t}$, selecting $0<t\le w$ before drawing that phase. With $N$ scans, the minimax expected circular $W_1$ error for estimating an arbitrary Borel law $\mu$ is of order $N^{-1/4}$. The infimum ranges over admissible width policies and estimators, and the supremum over shift laws. A deterministic schedule attains the rate. The same rate holds on recording the exact upper tail above $v$, and on recording the complete real residual. All three comparisons use the applied and recorded phase. Constants depend on the fixed unequal weights. [One-bit design and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361807829) · [Complete real observation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361997986)
 
 For the one-bit design put $A=1-X$, $B=1-Y$ and $C=\{X+Y+D+\Theta\}$. These are independent uniforms independent of $D$. A hit occurs on the simplex $wA+vB+C\le t$ with probability $t^3/(6wv)$. On a hit, $D+\Theta$ modulo one has a representative $A+B+C\le t/w$, independent of $D$. For a dyadic block $K/2<n\le K$, choose $t=w/(6K)$. The corresponding known Fourier multiplier for the conditional perturbation has real part at least $1/2$. Allocating samples in proportion to $K$ up to $L\asymp N^{1/4}$ gives weighted Fourier estimation error $O_w(L/\sqrt N)$ and truncation error $O(1/L)$.
 
 For the complete-data lower bound at real reading $s$, the square is clipped to $P_s=\{(x,y)\in[0,1]^2:0\le wx+vy-s\le1\}$. The phase oscillates in direction $(v,w)$ along every edge because $v\ne w$. Two integrations give a bound $C_w/n^2$ on the $n$-th coefficient of the unnormalized slice. Its area is comparable to $(1-|s|)^2$. After integration in $s$, the one-scan relative entropy between two nearby densities with Fourier difference $\Delta_n$ is bounded by $C_w\sum_{n\ne0}|\Delta_n|^2/|n|^3$ for densities between $1/2$ and $3/2$. Neighboring perturbations on intervals of width $h$, with two vanishing moments, have relative entropy $O_w(Nh^4)$ after $N$ scans. Taking $h$ proportional to $N^{-1/4}$ yields the matching lower bound.
+
+### How many observation angles does a three-peak clock need? {#jump-clock-finite-observation-angles}
+
+`MODEL / ARGUED` On each independent preparation, choose, apply and record a reference angle $\theta$ on the circle of length one. Take independent uniform $X,Y$ on $[0,1)$ and an independent shift $D\sim\mu$ on $\mathbb R/\mathbb Z$, with unknown law $\mu$. For known $0<w<v=1-w$, measure $S=wX+vY-\{X+Y+D+\theta\}$. Keep $t=1-S$ exactly on $0<t<w$ and retain one censoring symbol on every other trial. The target is the entire Borel probability law $\mu$, including possible atoms.
+
+With exact population laws, $L>2/w$ equally spaced angles suffice. The full-spectrum peaks at $\log 2,\log 3,\log 4$ give the native weight $w=(\log 4-\log 3)/(\log 4-\log 2)=2-\log_2 3$, the last gap divided by the full span. This permits five angles, since $3^5<2^8$. For two laws giving the same data, project their signed difference onto each grid character. The periodic distribution $G$ in that character satisfies $G(x)-G(wx/v)+(v-w)G(wx)=0$ on $(0,1)$. The three summands obey the same character under translations by $1/L$, $v/(wL)$ and $1/(wL)$ respectively. Their sum of translation lengths is $2/(wL)<1$. Applying the three translation differences extends the zero identity across the line. A nonzero input frequency of smallest absolute value would yield an uncancelled frequency in $G(wx)$. This identifies every shift law. The minimum number of angles at these weights is open. [Three-peak calibration](ch03-s04-s09-prime-power-local-recovery.md#prime-local-smooth-three-peak-cutoff) · [Finite-angle identification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364135377)
+
+For $N$ samples, take the loss to be expected shortest-arc $W_1$ distance to the true law. If $\operatorname{dist}(nw,\mathbb Z)\ge c n^{-\tau}$ for every positive integer $n$, the same fixed grid with uniform recorded labels admits worst-case loss $O(N^{-1/(4\tau+4)})$. Applying two of the translation differences to the upper-tail density isolates a Fourier coefficient. Moving the derivatives onto a smooth test gives a sample statistic, and the arithmetic bound controls its variance. The optimal rate for five fixed native angles remains open. [Finite-grid sampling bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364315179)
+
+When all choices are restricted to a deterministic set of angles fixed in advance, attaining the optimal continuous-angle loss of order $N^{-1/4}$ requires at least on the order of $N^{1/4}$ available angles. For a set of $M$ such angles, even a randomized choice based on earlier observations has worst-case loss at least
+$$
+c_w\max\{N^{-1/4},(NM)^{-1/5}\}.
+$$
+Perturb a positive density on disjoint short arcs by signs that the estimator must distinguish. Removing a neighborhood of each reference leaves enough perturbations away from all $M$ cuts to give the second term. The first term also holds with unrestricted adaptive angles. Conversely, an equally spaced grid with $M\ge cN^{1/4}$ achieves $O_{w,c}(N^{-1/4})$ with uniform labels. A smooth weight on the retained tail localizes each scale. Its Fourier transform decays rapidly, and the 1-Lipschitz transport tests control the frequencies mixed together by the finite grid. This angle requirement holds for every fixed pair of unequal positive weights. [Adaptive lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364424138) · [Matching grid estimator](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364551654)
 
 ### First-prime recovery of one clock-rate law {#jump-clock-single-law-first-prime}
 
@@ -413,6 +598,28 @@ $$
 For $T=L/(1-Y)$ the kernel is bounded by $B=T\sinh(TY)$. The integral inequality gives $\|H_1-H_2\|_\infty\le\delta=e^{BY}\epsilon$. For $0<h<Y$, average each $F_i$ forward on $[0,Y-h]$ using $[H_i(y+h)-H_i(y)]/h$. Each monotone distribution function incurs integrated error at most $h/2$ because the integral of its increase under a shift $s$ is at most $s$. The forward averages differ by at most $2\delta/h$ pointwise, and the last interval has length $h$. The first Wasserstein distance between the capped laws is $\int_0^Y|F_1-F_2|$, hence at most $2h+2Y\delta/h$. Taking $h=\sqrt{Y\delta}$ when $0<\delta<Y$ gives $4\sqrt{Y\delta}$.
 
 The square-root order is attained. Take the $2m+1$ points $jY/(2m)$. One population puts mass $1/(2m)$ at each endpoint and $1/m$ at each interior even index. The other puts mass $1/m$ at every odd index. On successive intervals the cumulative difference alternates between $\pm1/(2m)$. The transport distance is $Y/(2m)$ and $\|H_1-H_2\|_\infty=Y/(4m^2)$. The integral equation bounds the mean-curve difference by $(1+BY)Y/(4m^2)$. A uniform bound over the clock populations therefore cannot improve the exponent beyond $1/2$.
+
+### What changes when the two clock weights coincide? {#jump-clock-equal-fixed-reference}
+
+`MODEL / ARGUED` Use one known reference on the unit circle. Take independent uniform $X,Y$ on $[0,1)$ and an independent circular shift $D$ with arbitrary Borel law $\mu$. For $v=1-w$ measure $S=wX+vY-\{X+Y+D\}$. Record the exact value of $t=1-S$ when $0<t<w$ and a single censoring symbol otherwise. With equal weights, the minimax expected shortest-arc $W_1$ error has order $N^{-1/3}$ for $N$ independent preparations. One angle attains this order. An adaptive observer may choose each reference angle $\theta$ from the full circle based on earlier results. Each fresh preparation uses the effective shift $\{D+\theta\}$ and the same recording rule. The same lower bound holds for these adaptive choices.
+
+At $w=1/2$, conditional on $D=d>0$, the exact retained readings have subprobability density $4(d-t)$ on $d/2<t<\min(d,1/2)$ and zero elsewhere. The censoring symbol carries the remaining probability, which is one at $d=0$. To recover frequency $n$, let $f(x)=e^{2\pi i n x}-1$ and solve
+$$
+v_f(x)=f(x)+\int_x^{\min(2x,1)}v_f(y)\,\frac{dy}{y}.
+$$
+The integral operator has supremum norm at most $\log 2$. For $q_f(x)=v_f(x)/x$, the statistic $-q_f'(2t)$ on retained observations, zero on censorship, has conditional expectation $f(d)$ and second moment $O(n^2)$ uniformly in $d$. Fit a probability law to the first $L$ empirical Fourier coefficients using the squared residual norm $\sum_{n=1}^L|\Delta_n|^2/n^2$, where $\Delta_n$ is the $n$th coefficient residual. The sampling contribution to the transport error is $O(\sqrt{L/N})$. Smoothing the Lipschitz tests costs $O(1/L)$. Take $L$ of order $N^{1/3}$. The lower bound uses positive densities differing on disjoint short arcs. [One-angle equal-weight theorem](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364679752)
+
+When the weights are close, write $\delta=1-2w$. Uniformly over $1/4\le w\le1/2$, the fixed-angle risk lies between $cN^{-1/3}$ and $C(N^{-1/3}+\delta)$. The upper bound compares the unequal triangular slices to the equal-weight statistic on every 1-Lipschitz test. Two laws with the same unequal-weight population observations can differ by at most $C\delta$ in $W_1$. For odd $m\ge3$, let $q$ solve $q^m+q^{m-2}=1$ in $(0,1)$ and take $w=q^m$. For every sufficiently large odd $m$, two strictly positive continuous densities have identical fixed-angle observations and differ by at least $c\delta$. Along this sequence the sampling risk has order $N^{-1/3}+\delta$. [Population ambiguity](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364740476) · [Uniform sampling bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364797389)
+
+### How smooth must a shift density be for its upper tail to identify it? {#ou-prime-clock-tail-holder}
+
+**MODEL / ARGUED.** Use the [cyclic phase model of the three-peak clock calibration](ch03-s04-s09-prime-power-local-recovery.md#prime-local-cyclic-phase-moments). Fix $0<w<v=1-w$. Draw independent uniform $X,Y$ on $[0,1)$ and an independent circular shift $D$ with unknown law. The idealized fixed-reference residual is $S=wX+vY-\{X+Y+D\}$, where $\{z\}=z-\lfloor z\rfloor$ is the fractional part, representing $z$ on the circle of length one. Observe its exact value on $S\ge v$ and record a common symbol below that threshold. Suppose $\log w/\log v$ is irrational. Write $\delta=v-w$ and let $\kappa\in(0,1)$ solve $w^{-\kappa}-v^{-\kappa}=\delta$. Among circle densities of Hölder class $C^\alpha$, $0<\alpha\le1$, the observation law determines every shift law if and only if $\alpha\ge\kappa$. For the native $w=2-\log_2 3$ this gives $\kappa\simeq0.37851208$. Unique factorization makes $\log_2 3$ irrational, and the Gelfond–Schneider theorem applied to $2^{\log_2 3}=3$ makes it transcendental. Thus $v=\log_2 3-1$ is transcendental. A rational ratio $\log w/\log v=m/n$ with positive integers $m,n$ would give $(1-v)^n=v^m$, making $v$ algebraic, a contradiction. The claim uses the exact censored distribution. [Sharp regularity threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982) · [Native weight](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662)
+
+For densities with the same observation let $g$ be their difference, $r=w/v$ and $H''=g$. At $0<t<w$ the upper-tail density difference at $1-t$ equals $H(t)/(wv)-vH(t/v)/(w\delta)+wH(t/w)/(v\delta)$. Set $t=wx$ and differentiate twice to obtain $g(x)=g(rx)-\delta g(wx)$ and $g(0)=0$. If $\alpha>\kappa$, the supremum of $|g(x)|/x^\alpha$ contracts by the factor $r^\alpha+\delta w^\alpha<1$, forcing $g=0$. If $\alpha<\kappa$, infinitely many complex roots of $v^q-w^q=\delta$ satisfy $\Re q<-\alpha$. The real parts of the modes $(x^{2-q})''$ are $C^\alpha$ and have zero upper-tail output. Two linear constraints give a nonzero combination whose integral and seam value both vanish. Small opposite perturbations of the uniform density then give strictly positive, indistinguishable shift laws. [Upper-tail triangle and complex roots](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361643662) · [Construction at each subcritical exponent](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+At the endpoint $p=r^\kappa$ satisfies $p+\delta w^\kappa=1$. Set $A=-\log r$, $B=-\log w$ and $h(u)=e^{\kappa u}g(e^{-u})$ for $u\ge0$. The bounded continuous function $(-1)^jh(u)$ is harmonic for the two steps $(A,0),(B,1)$ with probabilities $p,1-p$, using addition modulo two in the second coordinate. After $n$ further steps, the averages obtained from the two initial steps differ by at most $2\|h\|_\infty$ times the largest binomial point mass, which tends to zero. Thus $A$ is a period of $h$ and $B$ is an antiperiod. After periodic extension, $A$ and $2B$ generate a dense subgroup. Continuity makes $h$ constant and the antiperiod forces zero. [Endpoint proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362622982)
+
+At $\alpha=\kappa$ exact recovery coexists with instability in the critical Hölder norm. For an input density $f$, let $K_f(t)$ be the retained subprobability density at $S=1-t$ for $0<t<w$. Then $vw\delta\,K_f''(wx)=Lf(x)=f(x)-f(rx)+\delta f(wx)$ for $0<x<1$, with endpoint values given by the one-sided limits of the formula. On this differentiated observation, the inverse on its range is unbounded from interval $C^\kappa$ to circular $C^\kappa$, using shortest-arc distance for the input Hölder seminorm. There are strictly positive densities in every fixed norm ball of radius greater than $\|1\|_{C^\kappa}$ whose separations stay bounded below while their differentiated observations approach each other. Indeed, for $\phi_T(x)=x^{\kappa+iT}$ one has $L\phi_T=m(T)\phi_T$ with $m(T)=1-pr^{iT}+(1-p)w^{iT}$. A sequence $T\to\infty$ with $r^{iT}\to1$ and $w^{iT}\to-1$ makes $m(T)$ and $m(3T)$ tend to zero. Put $a=1+\kappa$, $c_T=(a^2+9T^2)/(3(a^2+T^2))$ and $g_T=\Im(\phi_T-c_T\phi_{3T})$. Since $\int_0^1\phi_T(x)\,dx=1/(a+iT)$, the combination has zero integral, and both endpoint values are zero. The amplitude and derivative bounds give $\|\phi_T\|_{C^\kappa([0,1])}=O_\kappa(T^\kappa)$. The matching endpoint values give the circular upper bound for $g_T$, and comparing $x=e^{-\pi/(2T)}$ with $1$ gives the lower bound, so $\|g_T\|_{C^\kappa(\mathrm{circle})}\asymp T^\kappa$. The normalized perturbations $1\pm\lambda T^{-\kappa}g_T$ for a fixed sufficiently small $\lambda>0$ therefore satisfy the positivity, norm-ball and separation claims. Their differentiated observations differ by $O_\kappa(\lambda(|m(T)|+|m(3T)|))$, which tends to zero. Above the threshold the factor $r^\alpha+\delta w^\alpha<1$ gives a bounded inverse estimate in the corresponding Hölder norms. [Critical instability and normalization](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7362697028)
 
 ### Sharing and switching rates on two gate legs {#jump-clock-switch-two-legs}
 

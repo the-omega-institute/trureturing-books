@@ -61,6 +61,8 @@ $$
 **Three Orthogonal Memory Great-Circle Cuts (`1 → 1/2 → 1/4 → 1/8`) and Genesis of the Tri-Rectangular Information Atom (`three-cuts-to-one-eighth-octant`).** Suspended with cyan ($x = 0, y = 0$) and magenta ($z = 0$) cut-plane rings at center stage, the sphere is cleaved across three orthogonal steps, halving the active share from full sphere `1` through hemisphere `1/2` and lune `1/4` down to the violet tri-rectangular octant minimal-arc atom $\mathcal{E}_{1/8}$ while pruning the eight signed copies of `(3, 4, 12)/13` from magenta aliased copies down to the single cyan positive-octant ray wired to the ink reading-simplex plate (resolving `8 → 4 → 2 → 1` sign aliasing). In the web figure, drag the playback slider to replay each cut (blue `LEAN ✓ · Axiom-free` anchors [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter), and green `LEAN ✓` anchors [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)).
 :::
 
+Keeping the labels of two orthogonal lines in a common plane lets us ask how accurately noisy square readings determine their direction. Apply a transverse rotation, project back to the original plane and measure a pair of throat fidelities at each of two known settings. These four readings give a uniform bound on inversion error for all real directions. [Directional error from four labeled throat readings](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#ex-ch30-four-labelled-throat-readings)
+
 Anchored at the three orthogonal pure-imaginary basis ternions $\mathbf{e}_1 = (0,1,0,0)$, $\mathbf{e}_2 = (0,0,1,0)$, $\mathbf{e}_3 = (0,0,0,1)$, the tri-rectangular octant atom $\mathcal{E}_{1/8}$ simultaneously attains three irreplaceable geometric extrema (`manual derivation` / `NUM` + `LEAN ✓`):
 
 1. **Global maximum of three-ray Bargmann–Gram volume `detGram3(e₁, e₂, e₃) ≡ 1`**: By Hadamard's inequality and [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg), every nonzero ray triple obeys $0 \le \operatorname{detGram3}(a, b, c) \le 1$ (vanishing on coplanar great circles and equaling $\frac{1}{4}$ on the half-step triad $(\mathbf{1}, p_{1/2}, q_{1/2})$ by [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)), whereas mutually orthogonal $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ uniquely saturates $\operatorname{detGram3}(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3) = \det \mathbf{I}_3 \equiv 1$ with zero inter-channel cross-talk;
@@ -298,7 +300,7 @@ We summarize the quantitative geometry across the single octant atom, four-octan
 
 The epigraph concludes: **"And one *Taiji* divides into two circles, which in turn divide into two *Taijis*—a self-similar nesting that must likewise hold on the minimal circular-arc body."** Projected onto $\mathcal{B}_\Omega$ and the spherical atom $\mathcal{E}_{1/8}$, this recursive cascade is explored on a 1D causal chord, a 2D spherical octant face, and a 3D cubical octree as **$2^L$, $4^L$, and $8^L$ rational self-similar nesting**.
 
-The spherical quadtree preserves rational vertex rays. Are the individual area shares rational too? The first split gives a clue. The central and corner cells have different shares, and their sum recovers the root share exactly.
+The spherical quadtree preserves rational vertex rays. Which rational area fractions can whole cells cover? Start with the central cell and three corners of the first split.
 
 ::: {.example #ex-ch30-octant-extremality-and-dyadic-midpoint-audit title="Quantitative Audit: Longitudinal $2^L$ Homothety, Area Shares in the Spherical $4^L$ Primitive-Sum Quadtree, and $8^L$ Horizon Halting"}
 Rational arithmetic and spherical geometry give a comparison of the three recursions.
@@ -323,33 +325,103 @@ Rational arithmetic and spherical geometry give a comparison of the three recurs
    =\tfrac14.
    $$
 
-   A cell's share of the sphere is $A=\widehat E/2$. If $\alpha$ were rational, $z=e^{2\pi\mathrm{i}\alpha}$ would be a root of unity. Then $z+z^{-1}=2/3$ would be a rational algebraic integer and hence an integer. This contradiction makes $\alpha$ irrational, so all four first-level shares are irrational.
+   Write $A=\widehat E/2$ for the fraction of the full sphere. If $\alpha$ were rational, $z=e^{2\pi\mathrm{i}\alpha}$ would be a root of unity, making its trace $z+z^{-1}=2/3$ a rational algebraic integer and hence an integer. Thus $\alpha$ is irrational. Selecting $n$ central cells and $k$ corners gives a coefficient of $3n-k$ on $\alpha$ in the total excess. With $n\in\{0,1\}$ and $0\le k\le3$, that coefficient vanishes only for the empty or full selection.
 
-   For the deeper levels, use gnomonic projection from the center to send each ray $v$ to the plane $x+y+z=1$ by $p(v)=v/s(v)$, where $s(v)=v_1+v_2+v_3$. Short great-circle arcs project to line segments. The split point $p(a+b)$ is the weighted average of $p(a)$ and $p(b)$ with weights $s(a),s(b)>0$. Removing a common divisor leaves this projection unchanged. The point lies strictly inside its edge, and cells sharing the edge choose the same point. Joining the three split points gives four nondegenerate triangles with disjoint interiors. Projecting back to the sphere gives a nested partition at every finite depth.
+   To measure the cells, project each ray $v$ from the center onto $x+y+z=1$ by $p(v)=v/s(v)$, where $s(v)=v_1+v_2+v_3$. Short great-circle arcs project to line segments. The split point $p(a+b)$ is the weighted average of $p(a)$ and $p(b)$ with weights $s(a),s(b)>0$. It lies strictly inside its edge, and cells sharing an edge choose the same point. Joining the three split points gives four nondegenerate triangles with disjoint interiors. Projecting back to the sphere gives a nested partition at every finite depth.
 
-   For integer vertex representatives $a,b,c$, put $d=\lvert\det[a,b,c]\rvert$ and let $E=4\pi A$ be the excess in radians. Multiply the numerator and denominator of the solid-angle formula by $\lVert a\rVert\lVert b\rVert\lVert c\rVert$ to get $\tan(E/2)=d/S$. [Solid-angle formula](#sec-ch30-octant-area-inverse)
+   Reduce integer vectors coordinatewise modulo $2$ and write $h=(1,1,1)$. The root's three vertices and their three pairwise sums avoid $0$ and $h$. Given this property in a parent, first consider the children before reduction. For the corner $(a,a+b,a+c)$ the edge sums are $b,c,b+c$ modulo $2$, and cyclic permutation gives the other two corners. The center $(a+b,b+c,c+a)$ has the same three edge sums modulo $2$ as the parent. Thus the child vertices and edge sums also avoid $0$ and $h$.
+
+   The root has absolute determinant $1$. If the parent's absolute determinant is a power of $2$, the coordinate gcd of each edge sum divides that power, since, for example, $\det[a,a+b,c]=\det[a,b,c]$. The sum also has an odd coordinate, so it is already primitive. Before reduction a corner preserves the absolute determinant, and the central triple has determinant twice $\det[a,b,c]$. Both the determinant and residue properties therefore pass to every child.
+
+   The same weighted averages work on any plane $\ell(v)=1$ for a linear functional $\ell$ positive on the starting vertex rays. Because the edge sums are primitive, the weights $\ell(v)$ add directly. Starting from three equal weights, after $j$ splits the ratio of the greatest to the least weight in any cell is at most $j+1$. A corner keeps a weight $u$ and the other two weights are at most $u+M$, where $M$ is the parent's greatest weight, so the ratio increases by at most $1$. The center cannot increase the ratio because $(v+w)/(u+v)\le w/u$ for $u\le v\le w$. On each child edge both endpoints give weight at least $1/(j+2)$ to a common parent vertex, either the retained corner or the shared endpoint of the two parent edges that were split. Removing that common weight leaves two rescaled convex combinations of parent vertices. Every child edge, and hence the child diameter, is at most $(j+1)/(j+2)$ times the parent diameter.
+
+   The three root weights on $x+y+z=1$ equal $1$, so the projected diameter at depth $L$ is at most $\sqrt2/(L+1)$. Repeatedly keeping $\mathbf e_1$ gives rays $\mathbf e_1,L\mathbf e_1+\mathbf e_2,L\mathbf e_1+\mathbf e_3$, and the last two attain the bound. At depth $L$, the largest projected cell area is $1/(L+1)^2$ times the root's projected area, attained by the same branch. On $x+y+z=1$, triangle area is proportional to the absolute determinant of its three projected vertices. For parent weights $u,v,w$, the corner retaining $u$ has area ratio $vw/((u+v)(u+w))$ and the center has ratio $2uvw/((u+v)(v+w)(w+u))\le 1/4$. Both are at most $((j+1)/(j+2))^2$. Multiplying over the levels proves the bound, and the two projected sides from the retained pole are each $1/(L+1)$ times their original lengths.
+
+   To obtain the exact spherical diameter, start the projection afresh on each first-level cell. At the corner at $\mathbf e_i$ use $x_i=1$, and at the center use $x+y+z=2$. Each plane already contains its three first-level representatives, so their weights agree. In each plane the diameter starts at $\sqrt2$, and the dot product of any two representatives, including a vector with itself, is at least $1$. Thus for any two projected points $P,Q$ in a depth-$L$ cell with $L\ge1$, the contraction gives $\lVert P-Q\rVert\le\sqrt2/L$ and convexity gives $P\cdot Q\ge1$. The arithmetic-geometric mean inequality gives
 
    $$
-   \begin{aligned}
-   S={}&\lVert a\rVert\lVert b\rVert\lVert c\rVert
-   +(a\cdot b)\lVert c\rVert\\
-   &+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert .
-   \end{aligned}
+   \lVert P\rVert\lVert Q\rVert
+   \le P\cdot Q+\tfrac12\lVert P-Q\rVert^2.
    $$
 
-   All coordinates are nonnegative. Replacing each norm in $S$ by that vector's largest coordinate gives the integer lower bound $B$. The five rows generate the second level by coordinate permutations. The first three arise from the first-level corner at $\mathbf e_1$, whose split rays are $(2,1,0),(2,1,1),(2,0,1)$. The last two arise from the first-level center, whose three split rays permute $(2,1,1)$.
+   The cosine of their spherical distance is therefore at least $L^2/(L^2+1)$. The last two rays of the repeated pole corner attain equality. The maximum spherical diameter is exactly $\arccos(L^2/(L^2+1))$ radians, which also gives the root diameter $\pi/2$ at $L=0$. As the depth increases, the diameter is asymptotic to $\sqrt2/L$.
 
-   | Vertex representatives $(a,b,c)$ | Count | $d$ | $B$ |
-   | --- | ---: | ---: | ---: |
-   | $(1,0,0),(2,1,0),(2,0,1)$ | 3 | 1 | 16 |
-   | $(2,1,0),(1,1,0),(2,1,1)$ | 6 | 1 | 21 |
-   | $(2,1,1),(2,0,1),(2,1,0)$ | 3 | 2 | 36 |
-   | $(0,1,1),(1,1,2),(1,2,1)$ | 3 | 2 | 21 |
-   | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | 4 | 38 |
+   **The largest spherical area at each depth.** Write $E=4\pi A$ for a cell's area on the unit sphere and $d=\lvert\det[a,b,c]\rvert$ for the absolute determinant of its integer vertex representatives. Multiplying the numerator and denominator of the solid-angle formula by the three norms gives $E=2\arctan(d/S)$ with the denominator below. [Solid-angle formula](#sec-ch30-octant-area-inverse)
 
-   All sixteen second-level cells satisfy $S\ge B>8d$, so $0<E<2\arctan(1/8)<1/4<\pi/12$. Each deeper cell has positive area and lies inside a second-level cell, giving the same bound. For each cell, the cross products of the integer vectors at the ends of its edges give integer inward normals when signed to have positive dot product with the opposite vertex. They are nonzero multiples of the vertex basis's dual vectors and hence linearly independent. The three inward half-spaces impose nonnegative coordinates in the vertex basis and so cut out the cell. If $A$ is rational, the single-cell criterion forces $48A$ to be an integer, whereas $0<48A<1$. The root is thus the only cell with a rational area share. [Single-cell criterion](#sec-ch30-octant-area-inverse)
+   $$
+   S=\lVert a\rVert\lVert b\rVert\lVert c\rVert
+      +(a\cdot b)\lVert c\rVert+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert>0.
+   $$
 
-   The four children of any parent have areas summing to the parent's own area. Consequently the $4^L$ cells at every finite depth sum to exactly $1/8$ of the sphere's surface, with total excess $\frac{1}{4}$ turn. The explicit cancellation in the single angle $\alpha$ above is the first-level calculation. From the second level onward, each sibling group sums to its parent's irrational share.
+   From depth $4$ onward, exactly the three corners that repeatedly retain a coordinate pole attain the maximum. At $\mathbf e_1$ the representatives are $(1,0,0),(L,1,0),(L,0,1)$. These give $d=1$ and $S=(\sqrt{L^2+1}+L)^2$, so the maximum area is
+
+   $$
+   E_{\max}(L)=2\arctan\!\left(\frac{1}{(\sqrt{L^2+1}+L)^2}\right)
+      \sim \frac{1}{2L^2}.
+   $$
+
+   The table gives one representative of the maximum at each of the first four depths. Coordinate permutations give all ties. At depth three the winning cells retain a vertex of the first-level center twice in succession and are slightly larger than the pole corners at that depth.
+
+   | Depth $L$ | Vertex representatives | Maximizers | Maximum $\tan(E/2)$ |
+   | ---: | --- | ---: | ---: |
+   | 0 | $(1,0,0),(0,1,0),(0,0,1)$ | 1 | $1$ |
+   | 1 | $(1,1,0),(1,0,1),(0,1,1)$ | 1 | $2/(5\sqrt2)$ |
+   | 2 | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | $4/(21\sqrt6)$ |
+   | 3 | $(0,1,1),(1,2,3),(1,3,2)$ | 3 | $2/(27\sqrt2+10\sqrt{14})$ |
+
+   To bound the area of deeper cells, take the plane $\ell(v)=1$ through the three integer representatives of a starting cell. Let $h$ be the distance of this plane from the origin and $m$ the minimum norm in the triangle. The three starting weights are $1$, so the projected area contracts by the formula above on this plane. The starting triangle has area $d/(2h)$ by the volume formula for its tetrahedron with the origin. The differential of radial projection $v\mapsto v/\lVert v\rVert$ projects tangent vectors orthogonally onto $v^\perp$ and divides them by $\lVert v\rVert$. These steps multiply areas by $h/\lVert v\rVert$ and $1/\lVert v\rVert^2$, giving density $h/\lVert v\rVert^3$. Thus after $s$ further splits each descendant has area at most $d/[2m^3(s+1)^2]$.
+
+   Four classes of depth-two cells accompany the three pole corners. The linear condition in the right column holds throughout the projected triangle. Cauchy–Schwarz gives $d/(2m^3)\le 1/\sqrt8$ in each class.
+
+   | Vertex representatives | $d$ | Condition on the projected triangle |
+   | --- | ---: | --- |
+   | $(2,1,0),(1,1,0),(2,1,1)$ | 1 | $x+y\ge2$ |
+   | $(2,1,1),(2,0,1),(2,1,0)$ | 2 | $x\ge2$ |
+   | $(0,1,1),(1,1,2),(1,2,1)$ | 2 | $y+z\ge2$ |
+   | $(2,1,1),(1,2,1),(1,1,2)$ | 4 | $x+y+z=4$ |
+
+   Their depth-$L$ descendants therefore have area at most $1/[\sqrt8(L-1)^2]$. If a cell first leaves the branch at $\mathbf e_1$ after retaining that pole for $k$ levels, with $2\le k\le L-1$, the three departing children come from splitting $(1,0,0),(k,1,0),(k,0,1)$. All vertices of these children satisfy $x\ge k$, and each child has $d\le2$. Their depth-$L$ descendants have area at most $1/[k^3(L-k)^2]$. The logarithm of this denominator is concave in $k$, so its minimum occurs at an endpoint. For $L\ge7$, both endpoint values $8(L-2)^2$ and $(L-1)^3$ exceed $\sqrt8(L-1)^2$.
+
+   Projecting the depth-$L$ pole corner onto $x=1$ gives a right triangle with legs of length $1/L$ and $\lVert v\rVert\le\sqrt{1+L^{-2}}$ throughout. The same density gives spherical area at least $1/[2L^2(1+L^{-2})^{3/2}]$. This strictly exceeds the competing upper bound because $\sqrt2(1-1/L)^2>(1+L^{-2})^{3/2}$ at $L=7$ (squaring gives $2\cdot6^4\cdot49>50^3$). The left side increases with $L$ and the right side decreases.
+
+   Depths $0$ through $6$ can be checked with integers. Starting from the root, generate three corners and a central cell using the three edge sums at each split. With $T=2^{16}$, use $r=\lfloor\sqrt{T^2\,v\cdot v}\rfloor$ to enclose each norm between $r/T$ and $(r+1)/T$. All dot products are nonnegative, so substituting the endpoints gives bounds $S^-$ and $S^+$ for $S$. At each depth take the representative in the table or the corresponding pole corner, with data $d_*,S_*^+$. Check that each other cell is a coordinate permutation of the representative or satisfies the strict comparison $dS_*^+<d_* S^-$, multiplying by $T^3$ to compare integers. The counts passing the strict comparison in depth order are $0,3,15,61,253,1021,4093$. Every remaining cell is a coordinate permutation of the representative.
+
+   **Unions of whole cells at finite depth.** For any finite selection, replace the coarser cells by their descendants at the deepest selected level and take the union. Cells at that level have disjoint interiors. At every level the $4^L$ cells together cover $1/8$ of the sphere and have total excess $1/4$ turn. We will show that if the union covers a rational fraction $A$ of the sphere, then $8A$ is an integer. Since each cell has positive area, this leaves exactly the empty union ($A=0$) and the entire octant ($A=1/8$).
+
+   Let $\theta$ be the interior angle at $a$ in the triangle $(a,b,c)$. On the tangent plane the map $v\mapsto a\times v$ rotates both edge tangents through a right angle and scales them by the same factor. The resulting directions are along $a\times b$ and $a\times c$. Their dot product and cross-product length give the numerators of the cosine and sine. Using $(a\times b)\times(a\times c)=\det[a,b,c]\,a$, set $P=(a\times b)\cdot(a\times c)$ and $Q=\lVert a\rVert\lvert\det[a,b,c]\rvert$. Then
+
+   $$
+   e^{2\mathrm{i}\theta}=\frac{P+\mathrm{i}Q}{P-\mathrm{i}Q},
+   \qquad P^2+Q^2=\lVert a\times b\rVert^2\lVert a\times c\rVert^2.
+   $$
+
+   Write $\lVert a\rVert^2=mr^2$ with $m$ a positive squarefree integer and $r$ an integer. The phase $e^{2\mathrm{i}\theta}$ belongs to the imaginary quadratic field $K_m=\mathbb Q(\sqrt{-m})$. Each selected triangle's excess is its angle sum minus $\pi$, and the boundaries have zero area. Thus the product of all the corner phases is $Z=e^{8\pi\mathrm{i}A}$. Group the factors by $m$ and call each product $W_m$. Let $H$ be the Galois group over $\mathbb Q$ of the compositum of these fields. Write $\chi_m(\tau)=1$ if $\tau$ fixes $K_m$ and $-1$ if it acts on $K_m$ by complex conjugation. Since $W_m$ has modulus one, $\tau(W_m)=W_m^{\chi_m(\tau)}$. It follows that
+
+   $$
+   \prod_{\tau\in H}\tau(Z)^{\chi_m(\tau)}=W_m^{|H|}.
+   $$
+
+   The exponents of the other groups cancel in pairs. Distinct quadratic fields give distinct characters, and the product of distinct characters takes the values $1$ and $-1$ equally often on $H$. For rational $A$ the left side is a root of unity, so each $W_m$ is a root of unity of order $1,2,3,4$, or $6$. Roots of order $4$ generate $K_1$, and roots of order $3$ or $6$ generate $K_3$. The argument also applies to a finite union of nondegenerate convex spherical triangles with rational vertex rays, minor great-circle edges and disjoint interiors. In that setting the order of $Z$ divides $12$, so any rational fraction satisfies $48A\in\mathbb Z$. [Quadratic character projection and root-of-unity criterion](#sec-ch30-octant-area-inverse)
+
+   In this quadtree every vertex avoids $0$ and $h$ modulo $2$, so it has one or two odd coordinates and $\lVert a\rVert^2\equiv1$ or $2\pmod4$. Since $3r^2$ is $0$ or $3$ modulo $4$, no corner phase has $m=3$. On any edge $ab$, the span of $a,b$ modulo $2$ is $\{0,a,b,a+b\}$ and omits $h$. Thus $(a\times b)\cdot h\equiv1\pmod2$. The squared length of the edge normal has the same parity as its coordinate sum, so it is odd.
+
+   For $m=1$, $P,Q$ are integers and $P^2+Q^2$ is odd. In the Gaussian integers modulo $2$, $(P+\mathrm{i}Q)(P-\mathrm{i}Q)=1$, so the denominator is invertible. The numerator and denominator agree there, so each corner ratio and hence $W_1$ reduces to $1$. This excludes $\pm\mathrm{i}$, which reduce to $\mathrm{i}$. For rational $A$, all group products therefore lie in $\{1,-1\}$, so $Z=\pm1$ and $8A\in\mathbb Z$. In particular, half the octant has sphere fraction $1/16$ and cannot be assembled from finitely many whole cells.
+
+   Three triangles with individually irrational area fractions can attain the general denominator $48$. The six coordinate orders divide the octant into equal parts, so $x\ge y\ge z\ge0$ covers $1/48$ of the sphere. Its vertex rays are $(1,0,0),(1,1,0),(1,1,1)$. Join the interior ray $(3,2,1)$ to these vertices. The three triangles have rational vertex rays and sphere fractions strictly between $0$ and $1/48$. By the denominator bound each fraction is irrational, while the three sum to $1/48$.
+
+   **Countable unions and finite area bounds.** Write $\mu$ for area as a fraction of the full sphere. For $0<t<1$, take the relatively open set $W_t=\{z<t\}$ in the octant. In height $z$ and longitude $\phi\in[0,\pi/2]$, the unit sphere has area element $dz\,d\phi$, so $\mu(W_t)=t/8$. At depth $L$, take the union of closed cells whose maximum height is below $t$ to form $I_L$. Take the union of closed cells whose minimum height is below $t$ to form $O_L$. Then $I_L\subseteq W_t\subseteq O_L$. Once the angular diameter is smaller than a point's latitude gap below the cut, every cell containing it lies wholly below the cut. Thus $W_t=\bigcup_{L\ge0} I_L$. Taking $t=8A$ gives every fraction $0<A<1/8$. The empty union and the root cell give the two endpoints.
+
+   Write $\beta=\arcsin t$ for the cut's latitude and use the maximum angular diameter $\delta_L=\arccos(L^2/(L^2+1))$ derived above. Latitude is $\pi/2$ minus spherical distance to the north pole, so latitudes within one cell differ by at most $\delta_L$. Every cell selected for the outer union and omitted from the inner union has a minimum latitude below $\beta$ and a maximum at least $\beta$. The entire cell lies within $\delta_L$ of the cut in latitude. The area formula gives
+
+   $$
+   0\le \mu(O_L)-\mu(I_L)
+   \le \frac{\sin(\min(\pi/2,\beta+\delta_L))-\sin(\max(0,\beta-\delta_L))}{8}
+   \le \frac{\sin(\min(\pi/2,2\delta_L))}{8}.
+   $$
+
+   On $[0,\pi/2]$, the increase in sine over an interval of fixed length decreases as the interval moves up. At $\beta=\min(\delta_L,\pi/4)$, the last bound equals the area fraction of the latitude strip. This gives the largest strip area over all cut latitudes and lets us choose the depth for a given area tolerance.
+
+   The minimum height occurs at a vertex because normalizing a convex combination of unit vertices can only increase its nonnegative height. To find the maximum, check the vertices and candidates along the edges. The north pole is the only possible interior maximum. Both its horizontal coordinates vanish, so it can occur in a cell only as a vertex. For each edge $ab$, set $n=a\times b$ and form $q=(n\cdot n)\mathbf e_3-(n\cdot\mathbf e_3)n$. This is the projection of the pole onto the great-circle plane, scaled by $n\cdot n$. Height along the circle is the dot product with the projection. If $q\ne0$ and is a nonnegative linear combination of $a,b$, also check the height of $q/\lVert q\rVert$. For rational $t$, every height comparison can be made by squaring and cross-multiplying integers. At $t=1/2$, level two gives $7$ inner cells and $12$ outer cells for a target fraction of $1/16$. By the rationality criterion above, every rational fraction strictly between the endpoints lies strictly between its finite bounds at every level, with the gap tending to zero as depth increases.
 
 3. **Cubical $8^L$ octree with inscribed balls ($1\to 8\to 64\to 8^L$) and self-referential halting**: At integer depth $L$, Card 5 recursively splits the cube $[-R,R]^3$ circumscribed about the root ball of radius $R>0$ ($R=1$ in the lab) along each subcube's three midplanes, giving $8^L$ subcubes, each with an inscribed *Taiji* ball of radius $R2^{-L}$. The ratio of the sum of their volumes to the root ball's volume is $8^L(2^{-L})^3=1$. At the first level the eight centers $(\pm R/2,\pm R/2,\pm R/2)$ lie at distance $\sqrt{3}R/2>R/2$ from the origin, leaving it uncovered, and each ball extends to distance $(\sqrt{3}+1)R/2>R$. Thus equality of the summed volumes does not give a partition of the root ball.
 
@@ -377,7 +449,7 @@ We synthesize all four structural pillars and formal anchors of this section in 
 | **Three cuts to $\mathcal{E}_{1/8}$** | `1 → 1/2 → 1/4 → 1/8` resolves $8$-fold sign aliasing; $\operatorname{detGram3}=1$, $\widehat{E}=\frac{1}{4}$ turn, $+90^\circ$ gate | [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities), [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) (`LEAN ✓` + `NUM`) |
 | **Three-axis isotropy** | $\sum \mathbf{e}_i\mathbf{e}_i^\top \equiv \mathbf{I}_3$, $K \equiv 1$; `r=(1,1,1,1)` cycles axes; single $C_{3v}$ cell glues $8$ cells to $\mathrm{SO}(3)$ | [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit), [`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit), [`orbital_quadrupole`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole), [`haar_evenChar_expectation`](lean:D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation) (`LEAN ✓` + `MODEL`) |
 | **3D *Taiji* sphere `4+4=8`** | Core ring $\Gamma_{\mathrm{eye}} \cap \{z=0\} = \{(\pm\frac{1}{2},0,0)\}$; $\mathcal{O}_\pm$ slice to S-arc; $6$ outer arcs trace $540^\circ$ seam | [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf), [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one), [`triad_right_absorption`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption), [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) (`LEAN ✓` + `NUM` + `MODEL`) |
-| **Nesting & halting** | $2^L\cdot 2^{-L}\equiv 1$. The $4^L$ spherical cells sum to $1/8$ of the sphere, and every nonroot cell has an irrational share. The summed volume ratio for the balls in the cubical octree is $1$, and the model cutoff is $L_{\max}$. | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff), [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) (`LEAN ✓ · Axiom-free` + `manual derivation` + `MODEL`) |
+| **Nesting & halting** | $2^L\cdot 2^{-L}\equiv 1$. The $4^L$ spherical cells cover $1/8$ of the sphere. Every nonempty proper finite union of whole cells covers an irrational fraction of the sphere. The summed volume ratio for the balls in the cubical octree is $1$, and the model cutoff is $L_{\max}$. | [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff), [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) (`LEAN ✓ · Axiom-free` + `manual derivation` + `MODEL`) |
 
 We conclude by sealing all kernel anchors, historical literature lineages, and open physical boundaries inside a four-tier epistemic audit box:
 
