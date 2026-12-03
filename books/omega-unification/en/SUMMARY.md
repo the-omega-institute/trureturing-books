@@ -145,6 +145,7 @@
     - [Matched Clocks for Physical Geodesic Right Joins](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [Genus-one families of rational waist paths](appendix-a-waist-genus-one.md)
       - [Short waist matches and rational obstructions](appendix-a-waist-short-matches.md)
+      - [Error bounds for three Bell readings of equal-time routes](appendix-a-waist-bell-error.md)
       - [The two one-corner coarsenings and their transported frames](appendix-a-two-coarsenings-clock-and-frame.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
