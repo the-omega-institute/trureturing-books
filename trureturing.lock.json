@@ -1393,6 +1393,14 @@
       "line": 124,
       "signature": "theorem elliptic_hyperbolic_reflection_trichotomy (delta gamma : ℝ) : (Matrix.trace (hyperbolicGenerator delta) = 0 ∧ Matrix.det (hyperbolicGenerator delta) = -(delta ^ 2) ∧ hyperbolicGenerator delta * hyperbolicGenerator delta = !![delta ^ 2, 0; 0, delta ^ 2]) ∧ (Matrix.trace neutralGenerator = 0 ∧ Matrix.det neutralGenerator = 0 ∧ neutralGenerator * neutralGenerator = 0) ∧ (Matrix.trace (ellipticGenerator gamma) = 0 ∧ Matrix.det (ellipticGenerator gamma) = gamma ^ 2 ∧ ellipticGenerator gamma * ellipticGenerator gamma = !![-(gamma ^ 2), 0; 0, -(gamma ^ 2)])"
     },
+    "D5/S3/Analytic/ReflectedSpectrum/ParityConditionedMoments.parity_conditioned_probability_form": {
+      "module": "D5/S3/Analytic/ReflectedSpectrum/ParityConditionedMoments",
+      "name": "D5.S3.Analytic.ReflectedSpectrum.ParityConditionedMoments.parity_conditioned_probability_form",
+      "kind": "theorem",
+      "statement_id": "sha256:145a16fe0fb9c7528aeda1d07edab368615bbd37cbbc48aeea913b1a518a809a",
+      "line": 348,
+      "signature": "theorem parity_conditioned_probability_form (k : ℕ) : ((∑ x, parityLaw (k + 1) (-1) x) = 1 ∧ (∑ x, parityLaw (k + 1) 1 x) = 1) ∧ (∀ A : Finset (Fin (k + 1)), A.Nonempty → A ≠ Finset.univ → (∑ x, parityLaw (k + 1) (-1) x * ((∏ i ∈ A, paritySign (x i)) : ℚ)) = 0 ∧ (∑ x, parityLaw (k + 1) 1 x * ((∏ i ∈ A, paritySign (x i)) : ℚ)) = 0) ∧ (∑ x, parityLaw (k + 1) (-1) x * ((∏ i : Fin (k + 1), paritySign (x i)) : ℚ)) = -1 ∧ (∑ x, parityLaw (k + 1) 1 x * ((∏ i : Fin (k + 1), paritySign (x i)) : ℚ)) = 1 ∧ (∀ A : Finset (Fin (k + 1)), A ≠ Finset.univ → ∀ y : Fin (k + 1) → Fin 2, parityMarginalMass (k + 1"
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments.actual_multiplicity_moment": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualMultiplicityMoments",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualMultiplicityMoments.actual_multiplicity_moment",
