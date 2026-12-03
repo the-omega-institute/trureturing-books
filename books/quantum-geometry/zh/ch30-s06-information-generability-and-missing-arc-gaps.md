@@ -146,7 +146,7 @@
    使局部三维极小圆弧体无需借道高维背景容器，便能横向编织出任意多比特纠缠张量、雷吉曲率角亏与完整素指数有理账本（[`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="complete-prime-rotor-spherical-filling" height="540"}
-**六个 $p=5$ 素旋子的球面逼近（`complete-prime-rotor-spherical-filling`）。** 将导览栏的琥珀色手柄从 $L=0$ 推到 $L=3$，只用这六个旋子、词长至多为 $L$ 的射影转动数依次为 `1 → 7 → 37 → 187`，从 $\mathbf e_1$ 到达的紫色球面点数依次为 `1 → 5 → 25 → 125`。青色路径给出通向最近节点的最短词。墨色目标环 `[0:3:4:12]` 周围的品红球冠随深度缩小，最近节点与目标的夹角余弦由 `3/13` 升至 `323/325`。模方为 $13$ 的旋子另以墨色虚线画出（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces) 及 [`heckeT5_ramanujan_margin`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_ramanujan_margin)）。
+**六个 $p=5$ 素旋子的球面逼近（`complete-prime-rotor-spherical-filling`）。** 将导览栏的琥珀色手柄从 $L=0$ 推到 $L=3$，只用这六个旋子、词长至多为 $L$ 的射影转动数依次为 `1 → 7 → 37 → 187`，从 $\mathbf e_1$ 到达的紫色球面端点数依次为 `1 → 5 → 25 → 125`。两站之间，紫色也标示沿旋子圆弧转动中的点，端点计数仍取上一整数站。青色路径给出通向最近端点的最短词。墨色目标环 `[0:3:4:12]` 周围的品红球冠随整数词长上限增大而缩小，最近节点与目标的夹角余弦由 `3/13` 升至 `323/325`。模方为 $13$ 的旋子另以墨色虚线画出（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces) 及 [`heckeT5_ramanujan_margin`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_ramanujan_margin)）。
 :::
 
 题记末句说，**“但是如果极小圆弧有缺失，则总会造成信息缺口”**。能否用留下的圆弧补出删去的转动，取决于可用的生成元。先看**第 III 类缺口（奇素数旋子弧）**。正有理数的[素指数账本](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)记录素指数。[欧几里得素数逃逸定理](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape)给出有限列表之外的素数。具体地，对任意乘积为正的有限自然数列表 `s : NatList`，存在素数 $p\mid s.\mathrm{prod}+1$ 且 $p\notin s$。对于最简分母 $D=\prod_q q^{v_q(D)}$，$p_m$ 不整除 $D$ 当且仅当 $v_{p_m}(D)=0$。
@@ -477,7 +477,7 @@ $$
 随 $L\to\infty$，上下界给出 $-\log\rho_L=\Theta(L)$。这八个字母的最优衰减指数仍待确定。
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" preset="missing-odd-prime-clifford-24-cage" height="540"}
-**仅用 $p=2$ 的二十四转动 Clifford 牢笼（`missing-odd-prime-clifford-24-cage`）。** 这张卡舍去全部六个 $p=5$ 旋子，只用三轴 $p=2$ 四分之一圈旋子。词长不限时共有 `24` 个射影转动，从 $\mathbf e_1$ 出发只有 `6` 个轴极点。最近的极点与墨色目标环 `[0:3:4:12]` 仍相隔 $22.6199^\circ$，夹角余弦为 `12/13`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
+**仅用 $p=2$ 的二十四转动 Clifford 牢笼（`missing-odd-prime-clifford-24-cage`）。** 这张卡舍去全部六个 $p=5$ 旋子，只用三轴 $p=2$ 四分之一圈旋子。两站之间若有新的轨道点，紫色也标示正在转动中的点，端点计数仍取上一整数站。词长不限时共有 `24` 个射影转动，从 $\mathbf e_1$ 出发只有 `6` 个轴极点。最近的极点与墨色目标环 `[0:3:4:12]` 仍相隔 $22.6199^\circ$，夹角余弦为 `12/13`（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)）。
 :::
 
 第四张卡用两种模式分别展示第 I 类和第 II 类退化（`MODEL` 与 `NUM`）。
@@ -489,7 +489,7 @@ $$
 **同轴轨道与共轭纺锤（`missing-transverse-and-conjugate-collapse`）。** 只保留绕 $x$ 轴的旋子时，从 $\mathbf e_3$ 出发的轨道落在青色大圆 $x=0$ 上。任意词长下，轨道点到目标 `[0:3:4:12]` 的角距至少为 $\arcsin(3/13)\approx13.34^\circ$。在完整实验室中切换到共轭模式，将纺锤开口 $\nu$ 调至零，立方体积代理量 $\widetilde V$ 与格拉姆行列式归零，青色弧与品红伙伴合为弦上的一条路径。Lean 锚点分别描述正交与退化的格拉姆情形（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`geodesic_doubling_detGram3_zero`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero)）。
 :::
 
-第四张卡切到共轭弧模式时，纺锤越缩越细，轴上的弦长始终为 $2$（按渲染缩放前的坐标）。弧高为 $S=S_0R$，其中 $S_0=\sqrt{2}-1$，$R=2\nu/(1+\nu^2)$，$0\le\nu\le1$。各站显示的 $\widetilde V=R^3$ 是无量纲的腰半径比的立方。舞台用有限网格画出旋转体，$S\le 0.004$ 时隐去体网格，$S<10^{-4}$ 时以抛物线剖面近似弧线。[实验源码](https://github.com/the-omega-institute/trureturing-books/blob/ecbd7543947cd329536fe7a99ba794e857ce251b/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L886-L932)
+第四张卡切到共轭弧模式时，纺锤越缩越细，轴上的弦长始终为 $2$（按渲染缩放前的坐标）。弧高为 $S=S_0R$，其中 $S_0=\sqrt{2}-1$，$R=2\nu/(1+\nu^2)$，$0\le\nu\le1$。各站显示的 $\widetilde V=R^3$ 是无量纲的腰半径比的立方。在 $0\le S\le S_0$ 的全范围内，舞台对有理化的圆弧剖面采样。在 $S=0$ 时，剖面退化成弦。只有 $S>0.004$ 时才绘制纺锤的体网格。当 $0<S\le 0.004$ 时，较细的品红伙伴叠绘在青色弧线上。[实验源码](https://github.com/the-omega-institute/trureturing-books/blob/c813a9449b5bcf3145c3046115267490ea6e0eee/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js#L946-L1009)
 
 **理想圆弧旋转体的体积**（手工推导）。 在 $0<S\le S_0$ 时，令 $a=(1+S^2)/(2S)$、$b=(1-S^2)/(2S)=a-S$。理想圆弧绕弦旋转，在 $|x|\le1$ 处切出的圆盘半径为 $h(x)=\sqrt{a^2-x^2}-b$。展开 $h^2$，用 $\int_{-1}^1\sqrt{a^2-x^2}\,dx=b+a^2\arcsin(1/a)$，得到体积
 
@@ -550,5 +550,5 @@ $$
 紧接着步入下一节[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)，我们将把这枚完备圆弧母球沿三张正交赤道镜面一刀剖开——见证单块 **`1/8` 卦限直角球面三角原胞**如何充当全息“信息原子”，并在双鱼眼霍普夫互锁与 `2^L / 4^L / 8^L` 层级细分中生长为一整颗无外自相似的太极分形真球！出发之前，请先在下方完整三栏交互实验室 `OMEGA//ARC-GAP` 中自由探索全部五张递进实验卡！
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" height="620"}
-**信息不可生成四禁戒、极小圆弧体完备生成与四类缺弧拓扑缺口完整交互实验室（`arc-completeness-missing-gap-sandbox`，`OMEGA//ARC-GAP`）。** 完整三栏工作台集成双视角透镜切换、中央三维球面与图谱舞台、底部连续误差与谱覆盖对比条带图（`.strip`）、右栏参数旋钮与模式切换控制面板（`#ctlPanel`）、右栏形式化依据面板（`#basis`）与原理抽屉，支持自由遍历全部五张递进实验卡并实时调节格拉姆探针参数 $s$、门词深度 $L$（$p=5$ 填充卡为 $0$ 至 $3$，$p=2$ 牢笼卡为 $0$ 至 $5$，同轴模式为 $0$ 至 $4$）、种子射线、横向／共轭模式与桥弧权重 $\lambda$（紫色渲染格拉姆枕形内域、$p = 5$ 可达有理节点星座、极小圆弧纺锤 $\mathcal{B}_\Omega$ 与单纯环网格，青色标示正交合法三元组、齐雷尔松上限 $2\sqrt{2}$、最短逼近词与完备闭锁节点，品红色标示负格拉姆伪账本、超齐雷尔松区、对应整数词长下目标周围的空球冠及沿环重建值与辐条读数不符的节点，墨色绘制零行列式墙环、目标环 `[0:3:4:12]`、八面体经纬线与对角盲点环，琥珀色严格专用于激活控件与三维舞台可拖手柄，红色严格专用于 `#basis` 依据面板与原理抽屉内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定九条零公理定理与十一条通用冻结定理）。
+**信息不可生成四禁戒、极小圆弧体完备生成与四类缺弧拓扑缺口完整交互实验室（`arc-completeness-missing-gap-sandbox`，`OMEGA//ARC-GAP`）。** 完整三栏工作台集成双视角透镜切换、中央三维球面与图谱舞台、底部角距与闭链差值条带图（`.strip`）、右栏参数旋钮与模式切换控制面板（`#ctlPanel`）、右栏形式化依据面板（`#basis`）与原理抽屉，支持自由遍历全部五张递进实验卡并实时调节格拉姆探针参数 $s$、门词深度 $L$（$p=5$ 填充卡为 $0$ 至 $3$，$p=2$ 牢笼卡为 $0$ 至 $5$，同轴模式为 $0$ 至 $4$）、种子射线、横向／共轭模式与桥弧权重 $\lambda$（紫色标示格拉姆枕形内域、填充卡与牢笼卡的门词端点及转动中的点、极小圆弧纺锤的参照轮廓与可见体网格，以及单纯环网格，青色标示正交合法三元组、齐雷尔松上限 $2\sqrt{2}$、最短逼近词与完备闭锁节点，品红色标示负格拉姆伪账本、超齐雷尔松区、对应整数词长下目标周围的空球冠及沿环重建值与辐条读数不符的节点，墨色绘制零行列式墙环、目标环 `[0:3:4:12]`、八面体经纬线与对角盲点环，琥珀色严格专用于激活控件与三维舞台可拖手柄，红色严格专用于 `#basis` 依据面板与原理抽屉内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定九条零公理定理与十一条通用冻结定理）。
 :::

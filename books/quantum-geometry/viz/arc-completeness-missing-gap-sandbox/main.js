@@ -944,7 +944,8 @@
   }
 
   /* ---------- card 4: the trapping great circle, or the spindle and its partner ---------- */
-  const SB4 = 1.05;
+  const SB4 = 1.05,
+    SPINDLE_MESH_CUTOFF = 0.004;
   const xOf = (u) => 2 * u - 1;
   /** The radius of ℬ_Ω(ν): the minor arc through (±1, 0) with sagitta S (world units before scaling). */
   const apR = (S) => {
@@ -988,13 +989,13 @@
         profile = apR(S),
         body = (rr) => (u, v) => [xOf(u) * SB4, rr(u) * SB4 * cs(v), rr(u) * SB4 * sn(v)];
       surf('o-env', body(apR(R_WAIST)), { u: [0, 1], v: [0, TAU], nu: 40, nv: 36, color: P.violet, alpha: 0.08, occlude: false }, a);
-      if (S > 0.004) surf('o-body', body(profile), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
+      if (S > SPINDLE_MESH_CUTOFF) surf('o-body', body(profile), { u: [0, 1], v: [0, TAU], nu: 48, nv: 48, colors: [P.stage, P.violet], range: [0, 1], value: () => 0.8, grid: { every: [8, 8], alpha: 0.14 } }, a);
       sc.line([[-SB4 * 1.1, 0, 0], [SB4 * 1.1, 0, 0]], { color: P.ink, width: 1.3, alpha: 0.75 * a });
       const meridianRadius = 0.014;
       tube('o-gamma', sample(60, (u) => spindlePoint(profile, u)), P.cyan, meridianRadius, a * exact, 0.45);
       if (open) {
         const partner = sample(60, (u) => spindlePoint(profile, u, -1));
-        if (S > 0.004) tube('o-partner', partner, P.magenta, meridianRadius, a * flat, 0.45);
+        if (S > SPINDLE_MESH_CUTOFF) tube('o-partner', partner, P.magenta, meridianRadius, a * flat, 0.45);
         else {
           // Ink the whole partner over the cyan tube, with cyan still visible along its sides.
           const width = Math.min(1.4, meridianRadius * sc.unit / sc.lw);
@@ -1145,8 +1146,8 @@
       if (tiny) return L(`L = ${g.k} · ${g.rots} 转动 · ${g.nodes} 点 · cos = ${fstr(b.cos)}`, `L = ${g.k} · ${g.rots} rot. · ${g.nodes} pts · cos = ${fstr(b.cos)}`);
       if (lens)
         return L(
-          `门编译（MODEL）中，每个显示的球面点都是至少一个长度不超过 ${g.k} 的门词的终点。最近点距目标 ${degText(b.gap)}。逐层可以逼近，但球面点的最简分母都是 5 的幂，任何词都无法精确到达分母为 13 的目标。`,
-          `In gate compilation (MODEL), each displayed sphere point is the endpoint of at least one gate word of length at most ${g.k}. The nearest is ${degText(b.gap)} from the target. More layers give closer approximations. Every point has a power of 5 as its least denominator, so no word reaches the target of denominator 13 exactly.`
+          `门编译（MODEL）中，每个紫色端点都由长度不超过 ${g.k} 的门词到达。最近点距目标 ${degText(b.gap)}。逐层可以逼近，但这些端点的最简分母都是 5 的幂，任何词都无法精确到达分母为 13 的目标。`,
+          `In gate compilation (MODEL), each violet endpoint is reached by a gate word of length at most ${g.k}. The nearest is ${degText(b.gap)} from the target. More layers give closer approximations. Every such endpoint has a power of 5 as its least denominator, so no word reaches the target of denominator 13 exactly.`
         );
       return L(`L = ${g.k}：${g.rots} 个转动、${nodeCount(g.nodes)}，最近节点 ${ptStr(b.node.pt)}，余弦 ${fstr(b.cos)}（${degText(b.gap)}）。`, `L = ${g.k}: ${g.rots} rotations, ${nodeCount(g.nodes)}; nearest node ${ptStr(b.node.pt)}, cosine ${fstr(b.cos)} (${degText(b.gap)}).`);
     }
@@ -1211,22 +1212,28 @@
           ['ik', L('墙 detGram3 = 0 · ε<sub>self</sub> 环', 'wall detGram3 = 0 · ε<sub>self</sub> rings')],
           HANDLE_ITEM()
         ];
-      case 'fill':
+      case 'fill': {
+        const g = m.fill,
+          endpoints = lens ? L('门词终点', 'gate endpoints') : L('p = 5 有理端点', 'p = 5 rational endpoints');
         return [
-          ['vi', lens ? L('门词的球面终点', 'sphere endpoints of gate words') : L('p = 5 词的有理节点', 'rational nodes of p = 5 words')],
-          ['cy', L('最短的词 · 最近节点', 'shortest word · nearest node')],
-          ['mg', L('当前层的空球冠', 'empty cap at this layer')],
+          ['vi', g.next ? endpoints + L(' · 转动中的点', ' · points in transit') : endpoints],
+          ['cy', L('最短的词 · 最近端点', 'shortest word · nearest endpoint')],
+          ['mg', L(`L = ${g.k} 时的空球冠`, `empty cap at L = ${g.k}`)],
           ['ik', L('目标 [0:3:4:12] · p = 13 一步', 'target [0:3:4:12] · one p = 13 step')],
           HANDLE_ITEM()
         ];
-      case 'cage':
+      }
+      case 'cage': {
+        const g = m.cage,
+          items = L('八面体 · 计数柱 · 端点', 'cage · count · endpoints');
         return [
-          ['vi', lens ? L('当前可达点', 'reachable points at this layer') : L('八面体笼 · 轨道 · 转动数', 'octahedral cage · orbit · count')],
-          ['cy', L('最短的词 · 最近节点', 'shortest word · nearest node')],
-          ['mg', L('当前层的空球冠', 'empty cap at this layer')],
+          ['vi', g.next ? items + L(' · 转动中的点', ' · points in transit') : items],
+          ['cy', L('最短的词 · 最近端点', 'shortest word · nearest endpoint')],
+          ['mg', L(`L = ${g.k} 时的空球冠`, `empty cap at L = ${g.k}`)],
           ['ik', L('目标 · 词长刻度 · 24 封顶', 'target · word-length gauge · ceiling 24')],
           HANDLE_ITEM()
         ];
+      }
       case 'collapse':
         return state.mode === 'transverse'
           ? [
@@ -1243,7 +1250,7 @@
                 HANDLE_ITEM()
               ]
             : [
-                ['vi', 'ℬ<sub>Ω</sub>(ν) · ℬ<sub>Ω</sub>(1)'],
+                ['vi', R_WAIST * m.collapse.spin.R > SPINDLE_MESH_CUTOFF ? 'ℬ<sub>Ω</sub>(ν) · ℬ<sub>Ω</sub>(1)' : L('参照轮廓 ℬ<sub>Ω</sub>(1)', 'reference outline ℬ<sub>Ω</sub>(1)')],
                 ['cy', L('弧 γ · 腰', 'arc γ · waist')],
                 ['mg', L('共轭伙伴 γ*', 'conjugate partner γ*')],
                 ['ik', L('弦 [0 ↦ 1]', 'chord [0 ↦ 1]')],
@@ -1415,12 +1422,14 @@
         if (!tiny) N('floor', off(scale(unit(lerp3(TF, T_FOOT, 0.5)), 1.03), 40, 0), '≥ arcsin(3/13)', 'c-mg');
       } else {
         const sp = g.spin,
-          profile = apR(R_WAIST * sp.R),
+          S = R_WAIST * sp.R,
+          profile = apR(S),
           open = sp.dphi !== null;
         N('gamma', spindlePoint(profile, 0.25), 'γ', 'c-cy', 0, -16);
         if (open) N('partner', spindlePoint(profile, 0.75, -1), 'γ*', 'c-mg', 0, 16);
         N('R', spindlePoint(profile, 0.5), sp.st ? `R = ${fstr(sp.st.R)}` : `R ${spindleApprox(sp.R, 3)}`, 'c-cy', 30, -12);
-        N('body', spindlePoint(profile, 0.15, -1), open ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : 'ℬ<sub>Ω</sub>(ν)') : L('一条路径 · Ṽ = 0', 'one path · Ṽ = 0'), 'c-vi', 0, 18);
+        if (!open || S > SPINDLE_MESH_CUTOFF)
+          N('body', spindlePoint(profile, 0.15, -1), open ? (sp.st ? `ℬ<sub>Ω</sub>(${fstr(sp.st.nu)})` : 'ℬ<sub>Ω</sub>(ν)') : L('一条路径 · Ṽ = 0', 'one path · Ṽ = 0'), 'c-vi', 0, 18);
         if (!tiny) N('phase', [0.62 * SB4, 0, 0], open ? `ΔΦ ${spindleApprox(sp.dphi, 3)}` : L('ΔΦ 无定义', 'ΔΦ undefined'), 'c-ik', 0, -44);
       }
     }
@@ -1719,7 +1728,7 @@
       });
     } else if (s === 'fill') {
       const g0 = m.fill;
-      $('plotTitle').innerHTML = kept(L('从 e₁ 出发的最小角距。p = 5 逐层逼近，p = 2 从 L = 1 起保持 arccos(12/13) ≈ 22.62°', 'Minimum angle to the target from e₁. The p = 5 words close in layer by layer. The p = 2 cage stays at arccos(12/13) ≈ 22.62° from L = 1 on.'));
+      $('plotTitle').innerHTML = kept(L('各整数词长上限下，从 e₁ 出发的最小角距。p = 5 逐层逼近，p = 2 从 L = 1 起保持 arccos(12/13) ≈ 22.62°', 'Minimum angle to the target from e₁ at each integer word-length cap. The p = 5 words close in layer by layer. The p = 2 cage stays at arccos(12/13) ≈ 22.62° from L = 1 on.'));
       $('plotMeta').innerHTML = kept(g0.st != null ? `cos = ${fstr(g0.best.cos)}` : `L ${approx(g0.v, 2)}`);
       strip(cv, [[P.cyan, 'p = 5'], [P.ink, L('p = 2 笼', 'p = 2 cage'), 'dash'], NOW], [-0.15, 3.15], 0, 82, { xTicks: [[0, '0'], [1, '1'], [2, '2'], [3, '3']], yTicks: [[0, '0°'], [22.62, '22.6°'], [45, '45°'], [76.66, '76.7°']] }, (g) => {
         const cage = CAGE.e1.best.slice(0, 4).map((b, k) => [k, b.gap / DEG]);
@@ -1731,7 +1740,7 @@
       });
     } else if (s === 'cage') {
       const g0 = m.cage;
-      $('plotTitle').innerHTML = kept(L('长度 ≤ L 的词给出的转动个数（对数轴）：p = 2 停在 24，p = 5 按 (3·5^L − 1)/2 增长', 'Rotations of the words of length ≤ L (log axis): p = 2 stops at 24, p = 5 grows as (3·5^L − 1)/2'));
+      $('plotTitle').innerHTML = kept(L('各整数词长上限的转动数（对数轴）。p = 2 停在 24，p = 5 按 (3·5^L − 1)/2 增长。两站之间的读图标记取插值。', 'Rotation counts at integer word-length caps (log axis). The p = 2 count stops at 24 and p = 5 grows as (3·5^L − 1)/2. The current marker interpolates between stations.'));
       $('plotMeta').innerHTML = kept(g0.st != null ? `${g0.rots} ≤ 24` : `L ${approx(g0.v, 2)}`);
       strip(
         cv,
@@ -1795,7 +1804,7 @@
       case 'gram':
         return L('detGram3 = 1 + 2B − (κ₁₂ + κ₂₃ + κ₃₁) 是相关矩阵的行列式；它非负恰好等于三个向量存在（格拉姆可实现）。正交三元组的三个 κ 配 B = 1/4 在墙内，配 B = −1/4 在墙外：只看两两重叠，分不出能造与不能造。', 'detGram3 = 1 + 2B − (κ₁₂ + κ₂₃ + κ₃₁) is the determinant of the correlation matrix; it is nonnegative exactly when three vectors exist (Gram realizability). The three κ of the orthogonal triad with B = 1/4 lie inside the wall and with B = −1/4 outside: the pairwise overlaps alone cannot tell what can be made from what cannot.');
       case 'fill':
-        return L('L = 0 只有一个空词。整数 L ≥ 1 时，恰长 L 的约化词有 6·5^(L − 1) 个。在卡中显示的 L = 0 至 3，长度不超过 L 的词给出 (3·5^L − 1)/2 个射影转动。从 e₁ 出发有 5^L 个不同的球面点，最简分母都是 5 的幂。绕 x 轴的字母固定 e₁。', 'At L = 0 there is one empty word. At integer L ≥ 1 there are 6·5^(L − 1) reduced words of length exactly L. Across the displayed depths L = 0 to 3, words of length at most L give (3·5^L − 1)/2 projective rotations. From e₁ they reach 5^L distinct sphere points, with powers of 5 as their least denominators. The letters about the x axis fix e₁.');
+        return L('L = 0 只有一个空词。整数 L ≥ 1 时，恰长 L 的约化词有 6·5^(L − 1) 个。在卡中 L = 0 至 3 的整数站，长度不超过 L 的词给出 (3·5^L − 1)/2 个射影转动。从 e₁ 出发有 5^L 个不同的球面点，最简分母都是 5 的幂。绕 x 轴的字母固定 e₁。', 'At L = 0 there is one empty word. At integer L ≥ 1 there are 6·5^(L − 1) reduced words of length exactly L. At the displayed integer stations L = 0 to 3, words of length at most L give (3·5^L − 1)/2 projective rotations. From e₁ they reach 5^L distinct sphere points, with powers of 5 as their least denominators. The letters about the x axis fix e₁.');
       case 'cage':
         return L('词长不限时，四分之一转生成八面体的 24 个转动：恒等转动 1 个，绕连接相对顶点的坐标轴转 180° 的 3 个、转 ±90° 的 6 个，绕连接相对棱中点的轴转 180° 的 6 个，绕连接相对三角面中心的轴转 ±120° 的 8 个。其中 12 个是赫维茨核，其余 12 个由 1 + i 左乘核中的元素得到。', 'At unrestricted word length, the quarter turns generate the 24 rotations of the octahedron: the identity, 3 half turns and 6 quarter turns about the coordinate axes joining opposite vertices, 6 half turns about axes through opposite edge midpoints, and 8 turns of ±120° about axes through the centers of opposite triangular faces. The Hurwitz core contains 12 of these rotations. The other 12 are obtained by left multiplication by 1 + i.');
       case 'collapse':
@@ -1824,8 +1833,8 @@
     put('roKey', key);
     put('roKeySub', ` · ${L(...SCENE_NAME[s][state.lens])}`);
     put('roGram', gg.st ? `s = ${fstr(gg.st.s)} · 1/2, 1/4, ${fstr(gg.st.k31)} · B = ${fstr(gg.st.B)} · detGram3 = ${fstr(gg.st.det)} · 2√2` : `s ${approx(gg.s, 3)} · 1/2, 1/4, ${fix(gg.k31, 3)} · B ${approx(gg.B, 3)} · detGram3 ${approx(gg.det, 4)} · 2√2`);
-    put('roFill', gf.st != null ? `L = ${gf.k} · ${gf.rots} · ${gf.nodes} · ${ptStr(gf.best.node.pt)} · ${fstr(gf.best.cos)}` : `L ${approx(gf.v, 2)} · ${gf.rots} · ${gf.nodes} + ${gf.next} · ${ptStr(gf.best.node.pt)} · ${fstr(gf.best.cos)}`);
-    put('roCage', `${gc.st != null ? `L = ${gc.k}` : `L ${approx(gc.v, 2)}`} · ${seedName(gc.seed)} · ${gc.rots} · ${gc.nodes} · ${fstr(gc.best.cos)}`);
+    put('roFill', `L = ${gf.k} · ${gf.rots} · ${gf.nodes} · ${ptStr(gf.best.node.pt)} · ${fstr(gf.best.cos)}` + (gf.next ? L(` · 转动中 ${gf.next}`, ` · ${gf.next} in transit`) : ''));
+    put('roCage', `L = ${gc.k} · ${seedName(gc.seed)} · ${gc.rots} · ${gc.nodes} · ${fstr(gc.best.cos)}` + (gc.next ? L(` · 转动中 ${gc.next}`, ` · ${gc.next} in transit`) : ''));
     put(
       'roCollapse',
       go.mode === 'transverse'
@@ -1847,7 +1856,7 @@
     $('hint').textContent = L('拖琥珀手柄改本卡的量 · 拖空白处转视角 · 空格播放', 'drag the amber handle to change the card · drag empty space to orbit · Space plays');
     $('formula').innerHTML = kept({
       gram: 'detGram3 = 1 + 2B − (κ₁₂ + κ₂₃ + κ₃₁) ≥ 0 · bell² = 8 · diag ∉ range g',
-      fill: L('κ(g) = 1/5 · 约化词（≤ L）= (3·5^L − 1)/2 · e₁ 的球面点 = 5^L', 'κ(g) = 1/5 · reduced words (≤ L) = (3·5^L − 1)/2 · e₁ sphere points = 5^L'),
+      fill: L('整数 L · κ(g) = 1/5 · 约化词（≤ L）= (3·5^L − 1)/2 · e₁ 的球面端点 = 5^L', 'integer L · κ(g) = 1/5 · reduced words (≤ L) = (3·5^L − 1)/2 · e₁ sphere endpoints = 5^L'),
       cage: '24 = 1 + 3 + 6 + 6 + 8 · ‖u.doubled‖² = 4',
       collapse: state.mode === 'transverse' ? 'u × u = 0 ⇒ detGram3 = 0 · gap ≥ arcsin(3/13)' : 'R = 2ν/(1 + ν²) · detGram3 = κ · spread = R²/4',
       bridge: 'Σ e_λ = 3(1 − λ) · [y, x, x] = ‖x‖² y = 5y · d₂F = 0 ⇔ ∃e (F = d₁e)'
