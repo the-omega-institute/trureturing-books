@@ -161,7 +161,7 @@ $$
 
 用八个包围区间的有理中心代入 $T_i$，尾点取各带左端，两转制备的 $t_2$ 再移高 $10^{-21}$。可配出满足两个质量选择条件的制备，使原有八个比值逐项相同。取 $y=31/32$，恢复的 $H(y^2)$ 相差约 $3.77856\times10^{-28}$。把一转制备的背景从 $0$ 提到 $10^6$，并为两转制备重新配平背景，原有八项及这个恢复差值均保持原值。直接记录的第九项比值之差随背景改变。[质量构造、差值与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7371598237)
 
-**近极点的 Gram 对比量（`MODEL / ARGUED / CERT`）。** 沿用两种符号对应的质量选择条件。两种制备共用实际选定的纵标，各自在每条尾带内选点，并把 $X_0+X_1$ 的下界改为 $\delta^2$。对低点 $j=0,1$ 和每个 $\sigma=\pm1$，取三个探针 $h_j+\sigma(\sqrt{t_j}-m\delta)$，其中 $m=1,2,3$。每种制备各自选取 $|h_j|\le\delta/2$。每块测量核 $K(x,y)=\sum_p w_p/[(x-p)(y-p)]$ 的六个不同矩阵元，其中 $w_{\pm\sqrt{t_i}}=X_i/2$。同一站的两块共用增益 $g_j\in[G,18G]$，其中 $G>0$。每块有各自的常数背景，增益之后每个矩阵元可叠加绝对值至多为 $\varepsilon$ 的任意误差。 对称探针的二阶差消去共同加性项，排序后的 Gram 对比给出逐项误差达到相容的临界尺度。 [矩阵元误差与区间推导](appendix-a-complementary-calibration-design.md#ou-near-pole-sorted-gram-contrast)
+**近极点的 Gram 对比量（`MODEL / ARGUED / CERT`）。** 沿用两种符号对应的质量选择条件。两种制备共用实际选定的纵标，各自在每条尾带内选点，并把 $X_0+X_1$ 的下界改为 $\delta^2$。对低点 $j=0,1$ 和每个 $\sigma=\pm1$，取三个探针 $h_j+\sigma(\sqrt{t_j}-m\delta)$，其中 $m=1,2,3$。每种制备各自选取 $|h_j|\le\delta/2$。每块测量核 $K(x,y)=\sum_p w_p/[(x-p)(y-p)]$ 的六个不同矩阵元，其中 $w_{\pm\sqrt{t_i}}=X_i/2$。同一站的两块共用增益 $g_j\in[G,18G]$，其中 $G>0$。每块有各自的常数背景，增益之后每个矩阵元可叠加绝对值至多为 $\varepsilon$ 的任意误差。对称探针的二阶差消去共同加性项。记一转制备为 $P$、两转制备为 $Q$，要求增益比的乘积 $(g_0^Q/g_0^P)(g_1^P/g_1^Q)$ 落在 $[\kappa^{-1},\kappa]$ 内，其中 $\kappa$ 由互补校准节给定。在此约束下，排序后的 Gram 对比量表明，当 $\delta\to0$ 时，使两份报告相容所需的最小逐矩阵元误差与 $G\delta^4$ 同阶。 [矩阵元误差与区间推导](appendix-a-complementary-calibration-design.md#ou-near-pole-sorted-gram-contrast)
 
 ## 原生圆弧路径的反射正性与真实用时
 
