@@ -481,9 +481,7 @@ $$
 
 若共用振荡钟的时滞符号服从平稳、两态等概率的一阶 Markov 链，可将多次曝光的平方弦长和按曝光序号加权。在留态概率为 $5/16$、时滞偏角满足 $\cos\delta=2/5$ 的算例中，曝光从 $0$ 编号，共 $13$ 次，只在序号 $1,10,11,12$ 上取非零的带符号权重，就能同时消去固定偏移和线性漂移产生的三个干扰项。按权重绝对值之和归一化后，所得最坏情形均值差超过理想标定下最小均值差的 $99.43\%$。[转移递推与读数权重](appendix-a-transfer-spectrum.md#ou-transfer-anti-persistent-clock-drift)
 
-四通道模型中，任去掉一个通道，两路的记录律就相同。保留六条弦长，可在给定误差界内测出符号积。 [读数条件与弦长界](appendix-a-complementary-calibration-design.md#ou-waist-four-origin-free-chords)
-
-保留共同振荡钟的符号后，可比较参考点漂移下的两路读数。 [折叠时钟与参考点漂移](appendix-a-complementary-calibration-design.md#ou-folded-clock-drifting-references)
+四通道模型中，任去掉一个通道，两路的记录律就相同。保留六条弦长，可在给定误差界内测出符号积。 [读数条件与弦长界](appendix-a-complementary-calibration-design.md#ou-waist-four-origin-free-chords) 保留共同振荡钟的符号后，可比较参考点漂移下的两路读数。 [折叠时钟与参考点漂移](appendix-a-complementary-calibration-design.md#ou-folded-clock-drifting-references)
 
 ## C.9.5 已验证的 RH 对平滑后的素数余项给出什么？ {#readout-ou-rh-prime-smoothing-window}
 
@@ -921,6 +919,10 @@ A_N(\theta)=\frac{1+2\sum_{n=1}^{N-1}(1-n/N)t_n\cos(n\theta)}{N}.
 $$
 
 这是几何级数 $N^{-1}\sum_{j=0}^{N-1}e^{ij(\phi-\theta)}$ 的模平方对 $\mu$ 的积分。被积函数在 $\phi=\theta$ 时为一，在其他点趋于零，且处处不超过一。因此 $A_N(\theta)\to\mu(\{\theta\})$。在正质量角处，纵坐标为 $\gamma=\tfrac12\cot(\theta/2)$，重数为 $2\lambda_1(1/4+\gamma^2)\mu(\{\theta\})$。同一组李系数既能给出前面的两步夹角，也能在全序列可得时辨识每个零点及重数。
+
+<a id="ou-li-five-readings-first-moment"></a>**五个李读数与第一矩的损失（合成算例，`ARGUED`）。** 每个正高度副本计一份共轭对的贡献。令 $x=1601/(1+4\gamma^2)$。单位凯莱相位的实部为 $1-2x/1601$，第 $n$ 个成对李核为 $2[1-T_n(1-2x/1601)]$，其中 $T_n$ 是切比雪夫多项式。这个核无常数项、次数恰为 $n$，故前五个精确读数等价于前五个幂和。对经典零点，临界线定理给出完成函数 $\xi$ 在 $\Re s>1/2$ 无零点，故成对和等于经典李系数。算例另取四个坐标 $z=(1/4,1/2,3/4,2)$，指定 $p_1=4$ 及 $p_k=\sum_j z_j^k$（$2\le k\le5$）。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [经典李系数的成对和](lean:D5/S3/Weil/Probability/ActualCanonicalLiForwardPairedResolvent.canonicalLiCoefficient_eq_actual_pairSum)
+
+添入 $N$ 个坐标 $h/N$，微调四个原坐标和 $h$。以 $1/N$ 为参数，在零参数处，第二至第五矩关于四个正坐标的雅可比是带非零因子的范德蒙德矩阵。第一矩方程另定出 $h=1/2$，故隐函数在充分大的 $N$ 下保持五个矩精确。取 $F(0)=0$、$F'(x)=x(x-1/4)(x-1/2)(x-3/4)$，则 $F$ 的总和也保持不变。新增副本的贡献以 $-3/(256N)$ 为首项，三个较小的原坐标处 $F'=0$，而 $F'(2)=105/16$。所以最大坐标为 $2+1/(560N)+O(N^{-2})$，最低高度从下方趋向 $\tfrac12\sqrt{1601/2-1}$。逐坐标取极限时，新增副本都趋于零，它们的第一矩之和却趋于 $1/2$。这给出合成读数下可达到的极限行为。经典零点数据的端点需要另行论证。[经典端点分析与合成算例的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263233670)
 
 有限窗口也有可检验的误差。若其余支撑点与测试角的圆周距离至少为 $\delta>0$，则 $0\le A_N(\theta)-\mu(\{\theta\})\le(1-\mu(\{\theta\}))/(N^2\sin^2(\delta/2))$，由几何级数的正弦商即得。若每个非零阶归一化矩另有至多 $\epsilon$ 的绝对读数误差，窗口读数的附加误差小于 $\epsilon$（$\epsilon>0$）。高处零点的凯莱角向零聚集，所需的角分辨率随目标而变。
 

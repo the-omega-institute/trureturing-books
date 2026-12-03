@@ -2,6 +2,38 @@
 
 The two atomic strengths in the mixed square lead to tests for resolving a window and calibrating its finite differences.
 
+<a id="ou-prime-cube-zero-aperture"></a>
+
+**A zero aperture at a fixed prime-cube center (`MODEL / ARGUED`, rational bounds `CERT`).** In the [raw-reading background formula](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel), can changing only the aperture at $c=\log8$ keep the arithmetic coefficient fixed and make the reading vanish? In a registered Hopf frame, compare the quarter turn from $e_3$ to $e_1$ with the path continuing through a perpendicular quarter turn to $e_2$. The squared shares in the labeled memory line $\mathbb R e_1$ are $1$ and $0$ at the endpoints. Let the instrument report $(v_3,D_T(B)(v_1^2-v_2^2))$ at a unit endpoint $v$, with common aperture $B$. Use the critical-line theorem [@thm-ou-ch03-imported-rh] and include zero ordinates of both signs through $|\gamma|\le T$, with analytic multiplicity. Put
+
+$$
+D_T(B)=\frac{3B}{4}\sum_{|\gamma|\le T}
+m_\gamma\operatorname{sinc}^4(B\gamma/4)\cos(\gamma c),
+$$
+
+where $\operatorname{sinc}(x)=\sin(x)/x$ and $\operatorname{sinc}(0)=1$. The spectral weights and endpoint coupling are instrument assumptions. One implementation samples from the normalized nonnegative spectral weights, takes a sign report with conditional mean $(v_1^2-v_2^2)\cos(\gamma c)$, and multiplies its population mean by the known total weight.
+
+Let $X$ be the sum of four independent uniform $[-1/4,1/4]$ variables. Its density at zero is $4/3$ and its variance is $1/12$. Divide the density of $BX$ by its peak to obtain an even kernel $k_B$ supported on $[-B,B]$ with $k_B(0)=1$ and Fourier transform $(3B/4)\operatorname{sinc}^4(Bt/4)$. For $0.1155\le B\le0.116$, $B<\log(9/8)<\log(8/7)$, so the shifted, even test kernel $[k_B(u-c)+k_B(u+c)]/2$ samples only $8=2^3$ on the positive side and its negative-frequency mirror. Each sign of the frequency contributes half the peak value, so the normalized arithmetic term stays fixed at $-\log2/\sqrt8$. By the [Weil explicit formula](lean:D5/S3/Weil/ZetaExplicit/Main.EF_lit_zetaZeroConfig) and the background kernel expression, the full-spectrum reading is
+
+$$
+D_\infty(B)=\frac{3B}{4}\mathbb E[f(c+BX)]-\frac{\log2}{\sqrt8},
+\quad f(u)=e^{u/2}-\sum_{m\ge1}e^{-(2m+1/2)u}.
+$$
+
+The first term combines the pole and gamma background. The shifted test kernel vanishes around zero frequency, so the constant background term vanishes. For $\log7<u<\log9$, $0<f''(u)<3/4$, by termwise differentiation and a geometric bound on the exponential tail. Symmetry and the variance of $X$ give $f(c)\le\mathbb E f(c+BX)\le f(c)+B^2/32$ and $0\le\mathbb E[X f'(c+BX)]\le B/16$, where $f(c)=\sqrt8-1/(63\sqrt8)$. The full-spectrum reading therefore increases strictly with aperture.
+
+Control the finite cutoff with the [explicit zero count](https://doi.org/10.1016/j.jnt.2021.06.032). Put $T_0=8192$. Group the tails of both signs into unit intervals using the count bound $24\log(3+|u|)$ and bound the decreasing tail by an integral. For $r=3,4$ this gives
+
+$$
+\sum_{|\gamma|>T_0}m_\gamma|\gamma|^{-r}\le
+48\left[\frac{\log(2T_0)}{T_0^r}
++\frac{\log(2T_0)/(r-1)+1/(r-1)^2}{T_0^{r-1}}\right].
+$$
+
+The spectral weight has modulus at most $192B^{-3}|\gamma|^{-4}$ and its aperture derivative has modulus at most $576B^{-4}|\gamma|^{-4}+192B^{-3}|\gamma|^{-3}$. Apply the tail bounds and enclose the background exponential moments $\mathbb E e^{aBX}=(\sinh(aB/4)/(aB/4))^4$ by rational Taylor bounds. For every $T\ge8192$, throughout the aperture interval one obtains $|D_\infty-D_T|<0.00003642$, $1.66<D_T'(B)<2.58$, $D_T(0.1155)<-0.00046$ and $D_T(0.116)>0.00051$, with opposite signs still at $0.1157$ and $0.1158$. Thus the interval has a unique zero aperture $B_T\in(0.1157,0.1158)$.
+
+The endpoints report $(0,D_T(B))$ and $(0,-D_T(B))$. These coincide exactly at $B_T$ even though the labeled memory shares differ by one. At other apertures in this interval the closed Euclidean error balls are disjoint exactly when $\eta<|D_T(B)|$. For any unit endpoint write $a=v_1^2-v_2^2$, so the memory share is $(1-v_3^2+a)/2$. With known nonzero response, error $\eta$ in the second coordinate gives error at most $\eta/|D_T(B)|$ in the recovered $a$. A separate exact blind spot consists of $v=(2/3,2/3,1/3)$ and its quarter turn about the third axis. Both have the same $v_3$ and $a=0$, so their reports agree at every aperture. These results follow from the model's endpoint report and the hand derivation using the explicit formula. [Zero aperture, cutoff bound and rational enclosures](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290690592)
+
 <a id="reunion-readout-two-delay-prime-noncancellation"></a>
 
 **Can the unshifted response cancel exactly at an interior prime-power crossing?** `ARGUED` For the shared, width-one law and nonparallel axes let $u=\log n$, $|v|=\log m$ in the [mixed square](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-inverse-leg-prime-diagonals), with $n=p^a$ and $m=q^b$ prime powers. Positive $s,t$ imply $u>|v|$, hence $n>m$. The two atom strengths are distinct. For $p=q$ this follows from the strict decrease of $\log p/\sqrt{p^a}$ in $a$. For distinct primes, equality would give $\alpha=\log p/\log q=\sqrt{p^a/q^b}$. The logarithm ratio is irrational by unique prime factorization. The square root would make it algebraic, so the Gelfond–Schneider theorem would make $q^\alpha$ transcendental, whereas $q^\alpha=p$. Thus the signed population limit $J(u)-J(v)$ is nonzero at every such crossing. [Schneider, *Transzendenz von Potenzen*](https://doi.org/10.1515/crll.1935.172.65)
@@ -107,7 +139,7 @@ $$
 The tail term gains a factor $1/(1+\rho)$ compared with treating both reference subtractions as separately variable.
 
 `CERT` With the [settings for $31$ and $32$](#reunion-readout-two-delay-primes-thirty-one-thirty-two), take $U_H=0.04614-Z_H$. The displayed bound decreases strictly with $Z_H$. Substitution gives an affine function with negative slope. Using radius $3\cdot10^{-9}$ for each listed height, the bounds for the first $7877$ and $7878$ pairs lie respectively in $(0.06126878,0.06126880)$ and $(0.06126307,0.06126309)$. Half the smaller strength is $\log2/(2\sqrt{32})\in(0.06126613,0.06126614)$. Thus $7878$ pairs, ending at height approximately $8041.48509$, are the first prefix to satisfy this particular sufficient inequality with exact background and center calibration. The margin there is about $0.000003$. At $10142$ pairs the bound is below $0.050880$, allowing a further $0.01038$ of per-strength calibration error while staying below half the smaller strength. The underlying zero locations and the two mixed-square windows are identical in these comparisons.
-## Unlabeled port readings from three pairs of prime clocks {#ou-three-clock-erased-ports}
+## Unordered complementary shares at matched prime-clock ports {#ou-three-clock-erased-ports}
 
 **Three matched prime clocks with erased port labels.** `MODEL / ARGUED` Use the equal-time waist paths of Appendix G.12.1 with aligned endpoints and relative spin $g=(180-19i)/181$ in the oriented plane. Set the one-turn phase offset to zero by calibration. The critical-line theorem [@thm-ou-ch03-imported-rh] gives real part $1/2$ for every nontrivial zero. Draw $A,B$ independently and uniformly from the positive zero ordinates through $T$, counting multiplicity and allowing repeat draws. All six channels share $D=A-B$ and a phase origin within each exposure. For each $p=3,7,11$, multiply $D$ by $\log p$ in the reference channel and by $\log(2p)+J$ in the test channel. The test channel also carries the route's phase offset. All three test clocks share $J$, which may vary with the lag and the route. [Waist phase calibration](appendix-g-waist-spin-calibration.md#waist-coherent-address-fringes)
 

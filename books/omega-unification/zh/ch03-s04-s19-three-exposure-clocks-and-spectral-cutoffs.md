@@ -322,7 +322,7 @@ $$
 
 在 $[x/2,2x]$ 内保留最近的素数幂 $q$。其余素数幂中，第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 合并各项即得尖截断估计。文献式 (1.6) 给出带大 O 余项的统一公式。上面的数值常数来自本节的逐项估计。[Ford、Soundararajan 与 Zaharescu，第 4 页式 (1.6)](https://arxiv.org/pdf/0805.2745#page=4) 这条公式还给出一个对仪器安装原点一致的结论。固定素数 $p$，按重数取 $0<\gamma\le T$ 的全部零点相位 $\{\gamma\log p/(2\pi)\}$。对固定整数 $m\ge1$，令 $x=p^m$。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，第 $m$ 个傅里叶均值是 $\sum x^\rho/(\sqrt{x}\,N(T))$；固定 $x$ 的陆道主项为 $-T\Lambda(x)/(2\pi)$，而 $N(T)\sim T\log T/(2\pi)$。所有非零次平均因此趋于零，Weyl 判别给出圆弧差异度 $D_T\to0$。在等终端的腰球曝光算例中，计圈与连续往返快门的时刻分布函数都由转动后的圆弧求值，两路各自的分位偏差至多为 $D_T$。取 $0<e\le1/8$，按[一转和两转的腰球路线与回闭后相同的终端旋子](https://github.com/the-omega-institute/trureturing-books/blob/f7eadafaf566c1717c8ab6ee21b38eecd0d61796/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)以相同恒速曝光。此时第一路活动段的读数密度大于 $0.4802$，第二路两段各大于 $1.0268$ 和 $0.2793$。各段归一化前缀的斜率为相应密度的倒数，平台上为零，连续拼接后分别以 $2.1$ 和 $3.6$ 为 Lipschitz 上界。[三段密度的区间证明](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7366617343) 因此经验共律误差半径与均匀曝光半径相差至多 $(2.1+3.6)D_T/2=2.85D_T$，对两路原点同时成立。取 $e_T=\arctan(\log2/T)$，均匀曝光半径趋于 $1/8$，经验半径也有此极限。 [快门分位界与实际相位差异](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367149219) 这个极限还有无条件的收敛阶。星差异 $D^*$ 以一端固定在零点的区间定义，所以任意圆弧的差异至多 $2D^*$。对每个固定 $p$，Fujii 给出无条件界 $D^*=O_p(\log\log T/\log T)$，Hlawka 在 RH 下给出 $O_p(1/\log T)$。均匀半径为 $1/8-(1+\sqrt2)e^2/16+O(e^4)$，所以经验半径对 $1/8$ 的误差分别具有同样的上界，且对所有安装一致。 [两项差异估计的文献与半径展开](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7367293468)
 
-[三组素数钟的无标签端口读数](ch03-mixed-prime-power-windows.md#ou-three-clock-erased-ports)
+[已配对素数钟端口的无序互补份额](ch03-mixed-prime-power-windows.md#ou-three-clock-erased-ports)
 
 ## 分辨逐渐缩小的弧需要多少次零点谱读数？ {#ou-exposure-shrinking-arc-counts}
 
@@ -768,6 +768,26 @@ $$
 $$
 
 空区间贡献为零。第一个窗口中 $x\le n$，步长下界为 $T\log(m/x)$。平移窗口按 $q$ 缩放后有 $x\ge m$，步长下界为 $T\log(x/n)$。当端点位于固定内部子区间且 $s_0=T\log(m/n)\le B$ 时，精确权为 $T^{-1}\int_{s_0}^B(m e^{-y/T}+n e^{y/T})J_B(y)\,dy$。故 $s_0$ 趋于 $B$ 时内部权二次消失。余下带符号和只需对两个极值整数和其间两项求和，系数中的步长积分已经消去。
+
+**两组对差的加法方差。** $2+2$ 型的带符号项为 $P_H(x)^2$，其中 $P_H(x)=\sum_{n,m\in(x,qx],\,|m-n|\le H}c(n)c(m)$。同一临界线输入下，所需加法方差可由显式公式得到。对 $1\le u\le X/4$，在 $V=X/u$ 处分割 $\psi(x+u)-\psi(x)-u$ 的零点项。低项为 $(x+t)^{-1/2+i\gamma}$ 对 $0\le t\le u$ 的积分。固定 $t$，$dx/(x+t)$ 变为对数测度，紧支集光滑上界函数与单位区间计数给出 $O(V\log^2(2V))$ 的平方积分。Minkowski 不等式给出 $O(u^2 V\log^2(2V))$。高项分别估计两个端点，在对数坐标中二阶矩为 $O(X^2\sum_{|\gamma|>V}\log(2+|\gamma|)/(1+|\gamma|)^2)=O(X^2V^{-1}\log^2(2V))$。因此在固定比例窗口内，加法方差为 $O(Xu\log^2 X)$。先取有限对称截断再用 Fatou 不等式，即得真实增量的估计。
+
+对 $H+1\le X/8$ 的整数 $H$，令 $U_H(n)=\sum_{|m-n|\le H}c(m)$。长 $2H+1$ 的加法增量在单位格 $[n-H-1,n-H)$ 上恰为 $U_H(n)$，故相关固定比例区间中有 $\sum_n U_H(n)^2\ll X(H+1)Z^2$，其中 $Z=\log(2X)$。当 $h=\delta X\ge1$，$\sum_{n\in(x,qx]}c(n)U_H(n)$ 与 $P_H(x)$ 的差仅来自端点，界为 $O((H+1)^2Z^2)$。由 Cauchy–Schwarz 不等式及每个 $n$ 被覆盖的 $x$ 集合测度 $O(h)$，得
+
+$$
+\int |P_H(x)|^2dx\ll X h^2(H+1)Z^4+X(H+1)^4Z^4.
+$$
+
+取 $B=T^{1/5}$，按原步长权平均后，两项为 $O((H+1)L^C)$ 与 $O((H+1)^4T^{-11/5}L^C)$。单个受限对同样给出 $O((H+1)L^C)$。其余交集由前面的三项与四项分量估计覆盖。因此原带宽下的算术成对截断可增至 $H=T^{7/20-\nu}$。
+
+**对数边界上的辅助带宽。** 沿用观测窗 $w=T^{-3/4}$、包含端点的观测截断和原有理相位事件。写 $D=L^\kappa$，取固定 $K>\kappa/2$，令辅助样条带宽 $b=T^{-7/8}L^K$、$B=Tb$。沿用 Stieltjes 与三点比较，得到
+
+$$
+\frac{c_w}{wL/D}\ll \frac{D}{L} T^{-3/8}B\sqrt{W_T}+\frac{D T^{1/4}}{B^2},
+$$
+
+其中 $W_T$ 是两段精确窗口中实际增量按 $T^2/[B(1+s)^2]$ 加权的四次矩。归一化前变换估计为 $O(TB w^{-1/2}L\sqrt{W_T})$，尖截断误差平方为 $O(wD/(b^2T))$。故末项趋零，只需某个固定 $\eta<1/2$ 满足 $W_T=O(T^\eta L^C)$。取 $Y=T^{3/2}$，辅助对称尾和的四次方为 $O(T^2\log^5(2Y)/(BY))=O(T^{3/8}L^{5-K})$。令 $X_* =\min_{k\in R}p^k>T^2L^{-A}$，整数中心化误差贡献 $O(T^2/(BX_*^2))$，二者均低于 $1/2$ 的严格阈值。此辅助带宽下，同一判据也可用有限零点和或中心化算术重叠来表述。
+
+在算术约化中，两组对差端点项的系数为 $T^{-17/8}$ 乘 $(H+1)^4$ 及对数幂。三项加孤立点的因子为 $T^{-9/16}(H+D_3+1)^2$，四项连通因子为 $T^{-9/8}(H+D_3+D_4+1)^3$，均省略对数幂。故对充分小的固定 $\nu>0$，可消去 $T^{1/2-\nu}$ 内的对差、$T^{17/32-\nu}$ 内的三项跨度及 $T^{13/24-\nu}$ 内的总跨度。余下要求是对分离的中心化素数元组在精确重叠权下证明低于 $1/2$ 的带符号界。
 
 ### Montgomery 低频带仍允许三个素数轴的高频聚集 {#ou-three-clock-infinite-small-alpha-obstruction}
 

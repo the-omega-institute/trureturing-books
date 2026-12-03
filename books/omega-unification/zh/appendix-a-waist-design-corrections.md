@@ -181,6 +181,35 @@ $$
 
 [腰部以外的倾斜接合障碍](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction)也适用于趋近尖点的路线族。
 
+### 有采集延迟的双端口相干读数 {#ou-waist-delayed-coherent-ports}
+
+`MODEL / ARGUED` 在腰球面上，把角长为 $(3\pi/8,3\pi/8)$ 的一次转弯路线与角长为 $(\pi/8,\pi/2,\pi/8)$ 的同侧两次转弯路线对齐有序端点。两路总角长都是 $3\pi/4$。在超静态乘积时空中以相同恒定亚光速同时出发，坐标时长和固有时长各自相等。沿共用短测地线闭合，在共同有向自旋平面中取正向半转角 $\alpha_1,\alpha_2$。置 $c=\sin(\pi/8)$。由两条路线的旋子分量相除，$\tan\alpha_1=(1-c)/(1+c)$、$\tan\alpha_2=c$，两角均在第一象限。记 $\delta=\alpha_1-\alpha_2>0$。[腰面自旋比较](appendix-a-actual-normal-frame-dynamics.md#thm-ou-waist-spin-angle-order)
+
+两个带标签端口在相同频率原点共用载波 $Z(t)=\frac18\sum_{0<\gamma\le46}e^{it\gamma/46}$，按重数等权。临界线定理 [@thm-ou-ch03-imported-rh] 给出零点实部，八枚纵标另由包围区间和计数确定。令 $A(t)=|Z(t)|$。归一化纵标 $\gamma/46$ 的完整有序差值律（包括同点抽样）经余弦变换给出 $A(t)^2$。[有限自相关恒等式](lean:D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq) · [八个纵标的包围区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [高度 46 内的计数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-octant-frame-routes)
+
+对滞后 $t\in[-1,1]$，端口 $j$ 在时刻 $t+j-1$ 采集，两个端口的采集延迟已知且为一个时间单位。置 $\sigma_1=1,\sigma_2=-1$，其理想读数为
+
+$$
+Z(t)\exp\bigl(i[2\alpha_j t+\chi(t+j-1)+\phi_j+\sigma_j v(t)/2]\bigr).
+$$
+
+比较两种路线分配，第二种交换 $\alpha_1,\alpha_2$。每种分配可各自拟合常相位偏置 $\phi_j$、两端口共用的实相位 $\chi$ 和差动实相位 $v$。两条实相位的 Lipschitz 上界分别为 $M=0.044$ 和 $L=0.02$。报告 $X_j(t)$ 可在以其理想值为圆心、半径为 $r$ 的闭复圆盘内逐项独立取值。
+
+令 $\kappa=\delta-L/2$。在端口一取滞后 $1,-s$，在端口二取 $s,-1$，其中 $0\le s\le1$。检验 $X_1(1)\overline{X_2(s)}\,\overline{X_1(-s)}X_2(-1)$ 的主辐角符号。载波贡献正因子 $A(1)^2A(s)^2$，两端口的常偏置各自消去。理想自旋项为 $\pm2\delta(1+s)$。差动漂移的幅度至多 $L(1+s)$，参考相位的两次相减各跨 $s$ 个时间单位，合计幅度至多 $2Ms$。半角裕量因此是 $\Theta(s)=\kappa(1+s)-Ms$。
+
+从原点向误差圆盘作切线，单项相位误差至多 $e_r(t)=\arcsin(r/A(t))$。四项合计至多 $2[e_r(1)+e_r(s)]$，在下列阈值内总辐角也落在 $(-\pi,\pi)$。当 $e_r(1)+e_r(s)<\Theta(s)$ 时，两种分配保证给出相反符号。等式解得该设置的阈值
+
+$$
+r_s=\frac{ab\sin\Theta(s)}{\sqrt{a^2+b^2+2ab\cos\Theta(s)}},
+\qquad a=A(1),\quad b=A(s).
+$$
+
+全时迹的锐半径为 $R=\max_{0\le s\le1}r_s$。下界来自上述四项。为控制整个时迹，记归一化频差为 $D$，则 $|D|\le1$、$\mathbb E D^2\le1/2$。由 $A^2=\mathbb E\cos(tD)$ 得 $A^2\ge3/4$、$|A'/A|\le1/3$。在 $[0,1]$ 上，$A(t)\sin(\kappa t)$ 递增，因而 $r=A(1)\sin\kappa$ 已使每个 $e_r(1)+e_r(s)\ge\kappa(1+s)\ge\Theta(s)$。所以 $e_R(1)\le\kappa$，而 $A$ 随 $|t|$ 递减还给出 $|e_R'|\le\tan(\kappa)/3<\kappa$。
+
+要在 $R$ 处构造共报，令 $q=e_R(1)$、$w=q-\kappa/2$，以 $u=t+j-1-1/2$ 为居中的采集时刻。两种分配取符号相反的参考相位 $\pm[w+M\max(0,|u|-1/2)]$、差动相位 $\mp Lt$ 及常偏置 $\mp\kappa/2$。这样两相位之差的一半为 $\sigma_j\kappa u+w+M\max(0,|u|-1/2)$。在两端口的采集重叠区间 $|u|\le1/2$，绝对半角差减去 $e_R(t)$ 的最大值在端点处取到，因为 $|e_R'|<\kappa$。端点由 $e_R(1)=q$ 和 $e_R(1)+e_R(0)\ge\kappa$ 控制。重叠区间之外，由 $R\ge r_s$ 得到 $\Theta(s)-q\le e_R(s)$，覆盖右侧端口的滞后 $s\in[0,1]$，左侧由反射得到。于是每一时刻的洁净复值相距至多 $2R$，它们逐点的算术中点就是全时迹的共同报告。
+
+`NUM` 用八枚实际纵标的区间，对连续变量 $s$ 上的凹函数 $\Theta(s)-e_r(1)-e_r(s)$ 夹住其极大点，得到 $s_*\in(0.445,0.447)$、$R\in(0.02201786,0.02201788)$。固定 $s=0.446$ 即可在 $r=0.02201786$ 保证区分。$s=0$ 给出同刻配对的阈值约 $0.02197152$，$s=1$ 给出端点配对的阈值约 $0.02194539$。若两端口可各自平移载波频率原点，给交换后的两载波分别乘 $e^{2i\delta t}$ 与 $e^{-2i\delta t}$，便能抵消交换造成的斜率变化。各端口自身的差值律照旧，精确复读数也可共报。[锐界构造与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346490048)
+
 ### 中腿精确落在腰部 {#ou-body-intrinsic-waist-middle-rigid}
 
 `ARGUED` 对满足前述两组正交接合的收缩倾斜构造，充分小尺度下，角向中腿的两个顶点纬度都精确为零。这里两条首阶外腿的经向分量非零，且中腿有非零的首阶角向长度。全程法向正交也使两条外腿各有非零的首阶角向分量。
@@ -238,6 +267,12 @@ $$
 `ARGUED` 三个谐波的阶数满足 $1+1-2=0$，所以 $\psi$ 消去。两路的带符号平均读数能重合的最小滑移半宽 $\eta_*$ 落在 $(0.4727348667,0.4727348668)$ 弧度。此时若均值重合，滑移只能取 $\pm(\eta_*,\eta_*,-\eta_*)$，各占一半。
 
 取 $x=(Z_1+Z_2)/2-Z_3$、$y=(Z_1-Z_2)/2$。用两次转弯的数据作标定，取正滑移下无电子误差的 $(x,y)$ 律，减去负滑移下无电子误差的 $(x,y)$ 律的中心反射，再除以 $185/147456$，得到有符号测度 $\kappa$。令 $u=\int x^2\,d\kappa$、$v=\int y^2\,d\kappa$。平移坐标时，三次式 $vx^3-3uxy^2$ 的增量对 $\kappa$ 的积分为零。两路的三次式总体均值因此仍有固定的非零差，与每种滑移下的电子误差律无关。在此滑移半宽下，若 $\epsilon=0.30$ 且两路均值重合，带符号报告的总变差距离严格大于 $1.459\times10^{-6}$。若改记 $\{Z,-Z\}$，任意允许的误差预算下两路的分布相同。[临界滑移与三次读数的推导和复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7328232600)
+
+## 三条素数通道能否认出相反的标签循环？ {#ou-three-prime-cycle-calibration}
+
+`MODEL` 在腰面算例中取前三个正零点纵坐标 $\gamma_i$。由临界线结论 [@thm-ou-ch03-imported-rh]，素数 $p$、增益 $g$ 对应的单位钟相位为 $e^{\mathrm{i}g\gamma_i\log p}$。两段都以单转为参照，仅在素数 $2$ 遇到 $\gamma_2$ 时走双转路线。该路线在有向角平面内给指针角加上 $(47959+9240\mathrm{i})/48841$ 的辐角。[等长腰面路线](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [纵坐标区间](ch03-s04-s04-prime-frequency-clock-filters.md#filter-fresnel-finite-mark-couplings)
+
+在每个素数通道上，对两条正交角向直线作两组喉道读数。每组保留设置标签，组内两数无序。在两倍角 $2\phi$ 中，两组分析轴的相对偏移固定为 $\beta$，其中 $e^{\mathrm{i}\beta}=(-7-24\mathrm{i})/25$，故 $\sin(2\beta)=336/625$。由两组的和恢复指针角 $\phi$ 的 $e^{4\mathrm{i}\phi}$。拼接时配准标架并传递完整指针。每段取两个素数相位的比值，消去该段共用的装架方位，再将同次试验的两段比值相乘。令 $(1,2),(2,3),(3,1)$ 等概率出现，与反向循环比较。两种制备的各段边际均匀，等增益时的拼接相位分布也相同。`CERT` 两段增益取 $1,5/4$ 后，从 $\{2,3,7\}$ 任取一对，九个有序状态间的弦距均大于 $0.15$。在 $2,3$ 上，若全部改走单转，最小弦距约降至 $0.000350225$。两段共同缺失一个已知通道时，其余两个仍可用。每项原始读数的绝对误差及第二段增益漂移均至多为 $10^{-4}$ 时，仍可用固定标称表按最近相位解码。[喉道反演与分辨证书](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7363871630)
 
 ## 失去读数原点的四通道算例 {#ou-waist-four-origin-free-chords}
 
