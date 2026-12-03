@@ -81,6 +81,24 @@ The greatest possible direct-route loss must cover the least detour loss. With l
 
 For a strictly timelike example take $T=10L/3$ and $w=12/13$. The detour cruises at $3/5$, while the direct route waits $9L/4$ and then travels at $12/13$. Both clocks read $8L/3$. Separately parallel transport a spatial unit vector for the round metric. Starting along $i$, it finishes along $-1$ on the direct leg and along $-j$ after traveling via $j$. These final pointers have Euclidean separation $\sqrt2$. A pointer starting along $k$ stays along $k$ on both paths. Thus a choice of measured direction decides whether the routes are distinguishable even with the same endpoint events and proper time.
 
+<a id="mirror-arc-orthogonal-area-uniform-detour"></a>
+
+**Can a single fixed area reading identify the two-arc detour when its midpoint direction is unknown?** `MODEL` Use the [clock-matched orthogonal routes](#mirror-arc-orthogonal-octant-clock-matching). On the round three-sphere of radius $R$, choose orthogonal unit directions $p,q$. The direct route runs from $Rp$ to $Rq$. The detour passes through $Rm$, where $m$ is any unit vector in $\operatorname{span}(p,q)^\perp$. Each leg follows the short great-circle arc, with waits allowed. Choose a unit two-form $B$ and use the Euclidean inner product on bivectors to record
+
+$$
+I_B(\Gamma)=\frac12\int_\Gamma\langle B,x\wedge dx\rangle .
+$$
+
+For the unit area form of an oriented plane this measures the signed area integral of the projection onto that plane. Both open paths use the same origin and endpoints, so the difference of their readings is independent of the origin. Waiting and orientation-preserving reparameterization preserve the reading.
+
+`ARGUED` For orthogonal unit vectors $u,v$, set $x=R(u\cos\theta+v\sin\theta)$ and integrate from $0$ to $\pi/2$. This gives $\tfrac12\int x\wedge dx=(\pi R^2/4)u\wedge v$. Add the readings on the two detour legs and subtract from the direct reading to obtain
+
+$$
+\Delta_B(m)=\frac{\pi R^2}{4}\langle B,p\wedge q-(p-q)\wedge m\rangle .
+$$
+
+With $B=p\wedge q$ the gap is $\pi R^2/4$ for every $m$. This setting also maximizes the worst-case absolute gap. Write $a=\langle B,p\wedge q\rangle$ and represent the linear functional $m\mapsto\langle B,(p-q)\wedge m\rangle$ by $b\in\operatorname{span}(p,q)^\perp$. As $m$ ranges over its circle the functional covers $[-\|b\|,\|b\|]$. The normalized minimum absolute gap is $\max(0,|a|-\|b\|)\le1$, with equality only for $B=\pm p\wedge q$. Thus in the endpoint plane a single reading with absolute error at most $\epsilon$ always distinguishes the two routes for $\epsilon<\pi R^2/8$. At equality their error intervals first meet. Recording the projected path supplies an additional test for routes already matched by endpoints and clocks.
+
 <a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
 
 **On the [clock-matched orthogonal arcs](#mirror-arc-orthogonal-octant-clock-matching), can one transport agree perfectly while a phase readout distinguishes the azimuth?** `MODEL` Fix a left-invariant frame on $S^3=SU(2)$ and put $\omega=x^{-1}dx$. Transport a matrix pointer by $dU=-\omega U$. A separately calibrated scalar phase probe integrates the real one-form $\alpha_a=\langle a,\omega\rangle$ along a chosen frame direction $a$. Every route from $p=1$ to $q=i$ gives the same first transport $q^{-1}p=-i$, by direct differentiation of $x^{-1}p$.

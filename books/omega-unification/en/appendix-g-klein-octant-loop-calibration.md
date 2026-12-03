@@ -920,3 +920,49 @@ $$
 Indeed the two matched outcome amplitudes are $(P+Q)x/2$ and $(2I-P-Q)x/2$, up to a common terminal orthogonal map. Thus every input retains unit brightness exactly when $PT=TP$, or equivalently when the window is a $T$-invariant real subspace. Treating $T$ as multiplication by the imaginary unit shows that such a window has even real dimension. Since $T$ is a signed permutation here, choosing coordinate vectors in pairs with their $T$ images gives rational invariant windows of every allowed even dimension.
 
 If $P$ has odd rank, its compression $PTP$ acts on the window by a real skew-symmetric matrix of odd size. It has a unit kernel vector $x$ in the window. The first route then returns inside with certainty, while $PTx=0$ makes the second return outside with certainty. Every odd-rank real window therefore attains $P_+=1/2$ on some input. This is a lower bound for all inputs since $-I\le P-Q\le I$. Some even-rank windows conceal the difference on every probe, and every odd-rank window admits perfect route discrimination on a suitable probe. The rank criterion uses the specified real orthogonal structure and the particular relative midpoint transport.
+
+## Path cancellation and orientation readings on prime clocks
+
+<a id="mirror-arc-klein-three-history-phase-port"></a>
+
+**Can an endpoint go dark at one port when every history takes the same time?** `MODEL` On the [prime-rotor and throat meridian](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree), use one rotation $A$ and two throats $J$, with one laboratory tick assigned to each instruction. The three operator products $AJJ,JAJ,JJA$ act on $1$ from right to left. From $J^2=1$ and $JAJ=A^{-1}$ their endpoint exponents are $+1,-1,+1$ in that order. Add an output register with two orthogonal labels for the exponents, computed from the known word. The actual meridian rays may have nonzero overlap.
+
+Encode the three known words as orthogonal control states $|1\rangle,|2\rangle,|3\rangle$. Prepare their equal superposition, write the exponent label by a reversible lookup, and uncompute scratch records to a common state. This implements the finite label operation. Calibrate the fixed phases of the three arms and use the dial to prepare the joint state
+
+$$
+|\Psi_\phi\rangle=(|1,+\rangle+e^{i\phi}|2,-\rangle+e^{2i\phi}|3,+\rangle)/\sqrt3 .
+$$
+
+ On the history register read the equal-amplitude port $|u\rangle=(|1\rangle+|2\rangle+|3\rangle)/\sqrt3$ and record the exponent label. `ARGUED` The two projected amplitudes are $(1+e^{2i\phi})/3$ and $e^{i\phi}/3$. The joint port and label probabilities are
+
+$$
+P(u,+)=\tfrac49\cos^2\phi,\qquad P(u,-)=\tfrac19 .
+$$
+
+At $\phi=\pi/2$ the positive label, reached by two histories, goes completely dark at this port. With complete dephasing of the history register before recombination, the same joint probabilities are $2/9,1/9$ for every dial setting. Both preparations encode the same three-tick words and endpoint multiplicities. Preparation and detection take additional laboratory time. The phase scan at the specified port distinguishes them.
+
+<a id="mirror-klein-two-primes-detect-every-nonreal-zero"></a>
+
+**Can two fixed prime clocks guarantee a directional reading on every nonreal zero pair?** `MODEL` Sample $AJJ,JAJ,JJA$ with equal probabilities in the [meridian gate experiment](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-word-growth-and-octree). With one rotation and one throat the two orders have opposite exponents. Three instructions suffice for a bias. Starting at $1$, their signed endpoint exponents are $+1,-1,+1$, respectively. For each recorded exponent $e$, the clock for prime $\ell$ assigns the phase $\exp(ie\gamma\log\ell)$, where $\gamma>0$ is a nontrivial zero ordinate. By [the book's frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), $\ell^{\rho-1/2}$ itself is a unit phase.
+
+`ARGUED` The equal-weight phase average is $F(t)=\cos t+i\sin(t)/3$, where $t=\gamma\log\ell$. If the imaginary parts vanished for both $\ell=2$ and $\ell=3$, there would be positive integers $m,n$ with $\gamma\log 2=m\pi$ and $\gamma\log 3=n\pi$. Eliminating $\gamma$ would give $2^n=3^m$, contradicting unique factorization. Thus at least one imaginary part is nonzero at every positive ordinate. Keeping the positive and negative ordinate labels gives opposite imaginary parts on that clock. For either fixed prime clock, averaging its readings at the two conjugate ordinates gives $[F(t)+F(-t)]/2=\cos t$.
+
+Nonresonance uses only the signed weights and a real $\gamma>0$. At $\gamma=0$ both imaginary parts vanish. On a prescribed compact window $0<a\le\gamma\le b<\infty$, the larger absolute imaginary part is a continuous positive function and has a positive window-dependent minimum. The fraction of actual zeros where both clocks approach the real axis can also be quantified. Fix $0<\epsilon<1/3$ and count $0<\gamma\le T$ with analytic multiplicity. For a nonzero integer pair $(r,s)$, unique factorization gives $\lambda=r\log2+s\log3\ne0$. Apply the [Landau formula in Appendix C.1](appendix-c.md) at $x=\exp|\lambda|$ and normalize using critical-line location. Each resulting phase sum is $O_\lambda(T)$. Division by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion yields equidistribution on the two-dimensional phase torus. A uniform phase satisfies $|\sin t|\le3\epsilon$ on a fraction $2\arcsin(3\epsilon)/\pi$ of its circle, with boundary of measure zero. The limiting fraction for which both absolute imaginary parts are at most $\epsilon$ is therefore $[2\arcsin(3\epsilon)/\pi]^2$. Every positive threshold in this range has positive limiting frequency. Hence there is an unbounded sequence of actual zero ordinates along which the larger absolute imaginary part tends to zero.
+
+<a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a>
+
+**Can the same observations distinguish reversing the gate handedness from conjugating the zero?** `MODEL` In the [meridian gate-word phase average](ch03-s04-s08-s01-spectral-loops-and-gate-order.md#mirror-arc-klein-prime-zero-pair-quadrature), sample $AJJ,JAJ,JJA$ with equal probabilities. Their endpoint exponents are $+1,-1,+1$. Reverse all three exponents to obtain the second gate preparation, and label the preparations by $\alpha=\pm1$. Fix a calibrated positive zero ordinate $\gamma>0$ and a prime $\ell$. Put $t=\gamma\log\ell$ and use $\sigma=\pm1$ for the conjugate-zero label. On each history with exponent $e$ the observer applies the factor $\exp(ie\delta)$. At each setting $\delta=0,\pi/2$, record the real and imaginary parts of the average phase. The sign of the offset thus depends on the exponent of each history.
+
+`ARGUED` Write $b=1/3$ and $u=\sigma t+\delta$. Averaging over the signed exponents $(\alpha,-\alpha,\alpha)$ gives $(2e^{i\alpha u}+e^{-i\alpha u})/3$. The ordered pair of complex readings is
+
+$$
+Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
+$$
+
+Use the Euclidean distance on $\mathbb C^2$. Flipping only $\alpha$, only $\sigma$, or both labels gives the following half-distances in that order,
+
+$$
+b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
+$$
+
+The third is at least $b$. Thus the minimum half-distance among the four label combinations is $\min(1,\sqrt{10}|\sin t|)/3$. An error ball of strictly smaller Euclidean radius permits recovery of both labels. At equality the midpoint of a closest pair can arise from either member. Gate handedness alone has a constant half-distance of $1/3$ even with the zero label unknown. At $\sin t=0$ the two zero labels of a given gate preparation give identical readings. At this resonance an error of Euclidean norm strictly below $1/3$ still permits recovery of gate handedness.

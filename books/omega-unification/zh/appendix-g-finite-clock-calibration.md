@@ -81,6 +81,24 @@ $$
 
 纯类时例子可取 $T=10L/3,\ w=12/13$。绕行全程用 $3/5$，直达先等 $9L/4$，再用 $12/13$ 走完，两钟读数都为 $8L/3$。若另按空间圆度规平行输运一个初始指向 $i$ 的单位矢量，则直达后指向 $-1$，经 $j$ 后指向 $-j$。两终端指针的欧氏距离为 $\sqrt2$，初始指向 $k$ 的指针则在两路均保持 $k$。这样就能在相同起讫事件和相同固有时下，逐一指定能区分路线的观测方向。
 
+<a id="mirror-arc-orthogonal-area-uniform-detour"></a>
+
+**中间点的方位完全未知时，一个固定面积读数能辨出一次正交和两次正交吗？** `MODEL` 沿用[两条时钟匹配的正交弧路线](#mirror-arc-orthogonal-octant-clock-matching)。在半径 $R$ 的圆 $3$ 维球面上取单位正交方向 $p,q$。直达路线由 $Rp$ 到 $Rq$；绕行路线经 $Rm$，其中 $m$ 是 $\operatorname{span}(p,q)^\perp$ 内任意单位向量。各段取短大圆弧，允许停等。选一个单位二形式 $B$，用欧氏外积空间的内积记录
+
+$$
+I_B(\Gamma)=\frac12\int_\Gamma\langle B,x\wedge dx\rangle .
+$$
+
+若 $B$ 是一个有向平面的单位面积形式，读数就是该平面投影中的有向面积积分。两条开路取同一原点和同一对端点，故其读数之差与原点无关。停等和保向重参数化都保留读数。
+
+`ARGUED` 对任意正交单位向量 $u,v$，按 $x=R(u\cos\theta+v\sin\theta)$ 从 $0$ 到 $\pi/2$ 积分，得到 $\tfrac12\int x\wedge dx=(\pi R^2/4)u\wedge v$。对绕行相加，再作直达减绕行，结果为
+
+$$
+\Delta_B(m)=\frac{\pi R^2}{4}\langle B,p\wedge q-(p-q)\wedge m\rangle .
+$$
+
+选 $B=p\wedge q$ 就得到对所有 $m$ 都相同的差 $\pi R^2/4$。这个设置还最大化最坏情形的绝对差。实际上，令 $a=\langle B,p\wedge q\rangle$，用 $b\in\operatorname{span}(p,q)^\perp$ 表示线性函数 $m\mapsto\langle B,(p-q)\wedge m\rangle$。因为 $m$ 走遍一圈，该函数的值域是 $[-\|b\|,\|b\|]$。归一化后的最小绝对差为 $\max(0,|a|-\|b\|)\le1$，等号仅在 $B=\pm p\wedge q$ 取得。因此选端点平面时，两种路线各有绝对误差至多 $\epsilon$ 的单次读数，在 $\epsilon<\pi R^2/8$ 时一定可分；等号处两误差区间刚好相交。该读数需要记录沿途的投影，给按端点和钟读数配对的路线增加了一项可检验的路径数据。
+
 <a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
 
 **对[同钟面的正交弧](#mirror-arc-orthogonal-octant-clock-matching)，能否给出一种两路完全相同的输运，又给出另一个可分辨方位的相位读数？** `MODEL` 在 $S^3=SU(2)$ 上固定左不变标架，写 $\omega=x^{-1}dx$。矩阵指针按 $dU=-\omega U$ 输运；另一个可标定的标量相位探针只积分选定方向 $a$ 的实一形式 $\alpha_a=\langle a,\omega\rangle$。对所有从 $p=1$ 到 $q=i$ 的路线，第一种输运都是 $q^{-1}p=-i$，由直接微分 $x^{-1}p$ 可得。
