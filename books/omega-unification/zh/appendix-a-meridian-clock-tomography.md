@@ -166,6 +166,7 @@ $$
 洛伦兹度量反演、路线门构造与轴比变化的推导集中在[由子午路线恢复洛伦兹钟率](appendix-a-lorentz-clock-recovery.md)。
 
 - [哪些同端点路线在一族度量下等时？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-path-equivalence)
+- [有限带噪声的钟差能把速度分布恢复多准？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-velocity-stability)
 - <a id="ou-forward-clock-lorentz-defect-inversion"></a> [三个方向的直折钟差能否恢复子午面的洛伦兹形式？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-defect-inversion)
 - <a id="ou-forward-clock-lorentz-minimal-directions"></a> [更高维的固有时二次型需要多少个方向？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-minimal-directions)
 - <a id="ou-forward-clock-lorentz-slab-inversion"></a> [有限段路线能把共同钟率与混合项分开多准？](appendix-a-lorentz-clock-recovery.md#ou-forward-clock-lorentz-slab-inversion)
