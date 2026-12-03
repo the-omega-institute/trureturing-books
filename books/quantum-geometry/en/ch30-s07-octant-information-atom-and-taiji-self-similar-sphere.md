@@ -346,29 +346,45 @@ Rational arithmetic and spherical geometry give a comparison of the three recurs
 
    The cosine of their spherical distance is therefore at least $L^2/(L^2+1)$. The last two rays of the repeated pole corner attain equality. The maximum spherical diameter is exactly $\arccos(L^2/(L^2+1))$ radians, which also gives the root diameter $\pi/2$ at $L=0$. As the depth increases, the diameter is asymptotic to $\sqrt2/L$.
 
-   **An area bound for a single cell.** For integer vertex representatives $a,b,c$, put $d=\lvert\det[a,b,c]\rvert$ and let $E=4\pi A$ be the excess in radians. Multiply the numerator and denominator of the solid-angle formula by $\lVert a\rVert\lVert b\rVert\lVert c\rVert$. The resulting denominator $S$ is positive in the octant, so $E=2\arctan(d/S)$. [Solid-angle formula](#sec-ch30-octant-area-inverse)
+   **The largest spherical area at each depth.** Write $E=4\pi A$ for a cell's area on the unit sphere and $d=\lvert\det[a,b,c]\rvert$ for the absolute determinant of its integer vertex representatives. Multiplying the numerator and denominator of the solid-angle formula by the three norms gives $E=2\arctan(d/S)$ with the denominator below. [Solid-angle formula](#sec-ch30-octant-area-inverse)
 
    $$
-   \begin{aligned}
-   S={}&\lVert a\rVert\lVert b\rVert\lVert c\rVert
-   +(a\cdot b)\lVert c\rVert\\
-   &+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert .
-   \end{aligned}
+   S=\lVert a\rVert\lVert b\rVert\lVert c\rVert
+      +(a\cdot b)\lVert c\rVert+(b\cdot c)\lVert a\rVert+(c\cdot a)\lVert b\rVert>0.
    $$
 
-   All coordinates are nonnegative. Replacing each norm in $S$ by that vector's largest coordinate gives the integer lower bound $B$. The five rows generate the second level by coordinate permutations. The first three arise from the first-level corner at $\mathbf e_1$, whose split rays are $(2,1,0),(2,1,1),(2,0,1)$. The last two arise from the first-level center, whose three split rays permute $(2,1,1)$.
+   From depth $4$ onward, exactly the three corners that repeatedly retain a coordinate pole attain the maximum. At $\mathbf e_1$ the representatives are $(1,0,0),(L,1,0),(L,0,1)$. These give $d=1$ and $S=(\sqrt{L^2+1}+L)^2$, so the maximum area is
 
-   | Vertex representatives $(a,b,c)$ | Count | $d$ | $B$ |
-   | --- | ---: | ---: | ---: |
-   | $(1,0,0),(2,1,0),(2,0,1)$ | 3 | 1 | 16 |
-   | $(2,1,0),(1,1,0),(2,1,1)$ | 6 | 1 | 21 |
-   | $(2,1,1),(2,0,1),(2,1,0)$ | 3 | 2 | 36 |
-   | $(0,1,1),(1,1,2),(1,2,1)$ | 3 | 2 | 21 |
-   | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | 4 | 38 |
+   $$
+   E_{\max}(L)=2\arctan\!\left(\frac{1}{(\sqrt{L^2+1}+L)^2}\right)
+      \sim \frac{1}{2L^2}.
+   $$
 
-   For example, the first row is the second-level corner that retains $\mathbf e_1$. Its three dot products are $2,4,2$ and the norms are $1,\sqrt5,\sqrt5$, giving $S=9+4\sqrt5$ and $d=1$. Its excess is $2\arctan(1/(9+4\sqrt5))$. The split ray $(2,1,0)$ has coordinate ratio $y/x=1/2$ and projects to $(2/3,1/3,0)$ on $x+y+z=1$. Here $1/2$ is a coordinate parameter. The whole cell covers the fraction $E/(4\pi)$ of the sphere.
+   The table gives one representative of the maximum at each of the first four depths. Coordinate permutations give all ties. At depth three the winning cells retain a vertex of the first-level center twice in succession and are slightly larger than the pole corners at that depth.
 
-   Each class in the table satisfies $S\ge B>8d$, so $0<E<2\arctan(1/8)<1/4<\pi/12$. Every deeper cell has positive area and lies inside a second-level cell, so the bound still holds. The second-level congruence modulo $127$ and the third-level matrix modulo $11$ can also be worked out explicitly. [Second-level calculation](https://github.com/the-omega-institute/trureturing-books/blob/564dc95d2aa9c834fa4dec8e1e603b83d58b899f/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L330-L362) · [Third-level numerical table and matrix calculation](https://github.com/the-omega-institute/trureturing-books/blob/8eac6897946ff99ae159479c13887d793ed451a7/books/quantum-geometry/en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#L381-L392)
+   | Depth $L$ | Vertex representatives | Maximizers | Maximum $\tan(E/2)$ |
+   | ---: | --- | ---: | ---: |
+   | 0 | $(1,0,0),(0,1,0),(0,0,1)$ | 1 | $1$ |
+   | 1 | $(1,1,0),(1,0,1),(0,1,1)$ | 1 | $2/(5\sqrt2)$ |
+   | 2 | $(2,1,1),(1,2,1),(1,1,2)$ | 1 | $4/(21\sqrt6)$ |
+   | 3 | $(0,1,1),(1,2,3),(1,3,2)$ | 3 | $2/(27\sqrt2+10\sqrt{14})$ |
+
+   To bound the area of deeper cells, take the plane $\ell(v)=1$ through the three integer representatives of a starting cell. Let $h$ be the distance of this plane from the origin and $m$ the minimum norm in the triangle. The three starting weights are $1$, so the projected area contracts by the formula above on this plane. The starting triangle has area $d/(2h)$ by the volume formula for its tetrahedron with the origin. The differential of radial projection $v\mapsto v/\lVert v\rVert$ projects tangent vectors orthogonally onto $v^\perp$ and divides them by $\lVert v\rVert$. These steps multiply areas by $h/\lVert v\rVert$ and $1/\lVert v\rVert^2$, giving density $h/\lVert v\rVert^3$. Thus after $s$ further splits each descendant has area at most $d/[2m^3(s+1)^2]$.
+
+   Four classes of depth-two cells accompany the three pole corners. The linear condition in the right column holds throughout the projected triangle. Cauchy–Schwarz gives $d/(2m^3)\le 1/\sqrt8$ in each class.
+
+   | Vertex representatives | $d$ | Condition on the projected triangle |
+   | --- | ---: | --- |
+   | $(2,1,0),(1,1,0),(2,1,1)$ | 1 | $x+y\ge2$ |
+   | $(2,1,1),(2,0,1),(2,1,0)$ | 2 | $x\ge2$ |
+   | $(0,1,1),(1,1,2),(1,2,1)$ | 2 | $y+z\ge2$ |
+   | $(2,1,1),(1,2,1),(1,1,2)$ | 4 | $x+y+z=4$ |
+
+   Their depth-$L$ descendants therefore have area at most $1/[\sqrt8(L-1)^2]$. If a cell first leaves the branch at $\mathbf e_1$ after retaining that pole for $k$ levels, with $2\le k\le L-1$, the three departing children come from splitting $(1,0,0),(k,1,0),(k,0,1)$. All vertices of these children satisfy $x\ge k$, and each child has $d\le2$. Their depth-$L$ descendants have area at most $1/[k^3(L-k)^2]$. The logarithm of this denominator is concave in $k$, so its minimum occurs at an endpoint. For $L\ge7$, both endpoint values $8(L-2)^2$ and $(L-1)^3$ exceed $\sqrt8(L-1)^2$.
+
+   Projecting the depth-$L$ pole corner onto $x=1$ gives a right triangle with legs of length $1/L$ and $\lVert v\rVert\le\sqrt{1+L^{-2}}$ throughout. The same density gives spherical area at least $1/[2L^2(1+L^{-2})^{3/2}]$. This strictly exceeds the competing upper bound because $\sqrt2(1-1/L)^2>(1+L^{-2})^{3/2}$ at $L=7$ (squaring gives $2\cdot6^4\cdot49>50^3$). The left side increases with $L$ and the right side decreases.
+
+   Depths $0$ through $6$ can be checked with integers. Starting from the root, generate three corners and a central cell using the three edge sums at each split. With $T=2^{16}$, use $r=\lfloor\sqrt{T^2\,v\cdot v}\rfloor$ to enclose each norm between $r/T$ and $(r+1)/T$. All dot products are nonnegative, so substituting the endpoints gives bounds $S^-$ and $S^+$ for $S$. At each depth take the representative in the table or the corresponding pole corner, with data $d_*,S_*^+$. Check that each other cell is a coordinate permutation of the representative or satisfies the strict comparison $dS_*^+<d_* S^-$, multiplying by $T^3$ to compare integers. The counts passing the strict comparison in depth order are $0,3,15,61,253,1021,4093$. Every remaining cell is a coordinate permutation of the representative.
 
    **Unions of whole cells at finite depth.** For any finite selection, replace the coarser cells by their descendants at the deepest selected level and take the union. Cells at that level have disjoint interiors. At every level the $4^L$ cells together cover $1/8$ of the sphere and have total excess $1/4$ turn. We will show that if the union covers a rational fraction $A$ of the sphere, then $8A$ is an integer. Since each cell has positive area, this leaves exactly the empty union ($A=0$) and the entire octant ($A=1/8$).
 
