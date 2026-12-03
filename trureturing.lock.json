@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e6e5b2f28e5f4aad332bd481b9f4675e0be9cb7c",
-  "pinned_at": "2026-12-03T05:51:03Z",
+  "pinned_at": "2026-12-03T06:02:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -15139,6 +15139,19 @@
       "statement_id": "sha256:95df0b2e9cd6a9166d9e03a64e1ed098561d0595df17c3761f454a4958ae1450",
       "line": 236,
       "signature": "theorem paired_range : (∀ (g : Gate) (d : ℝ), (∀ x : Spin, paired g x = -2*dot (normal g) (pointer g x : Q)) ∧ ((∃ x : Spin, paired g x = d) ↔ d^2 ≤ (76/181)^2*((widthCode g:ℝ)/16))) ∧ (∀ g : Gate, widthCode g=0 ∨ widthCode g=8 ∨ widthCode g=16) ∧ (Finset.univ.filter (fun g : Gate => widthCode g=0)).card=16 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=8)).card=32 ∧ (Finset.univ.filter (fun g : Gate => widthCode g=16)).card=16",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat",
+      "name": "D5.S3.Geometry.UnitQuaternions.PrimeRotorTwoBeat.two_beat_sign_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:44dbd6641b4a1765b298e4dca40ac3e5693a8d2bd0c2ab766b959c3b963f6d12",
+      "line": 81,
+      "signature": "theorem two_beat_sign_readings (setting : Setting) (lift : Bool) : observe setting lift = (2, -48/25 * sign setting.forward, -3/5 * sign lift)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
