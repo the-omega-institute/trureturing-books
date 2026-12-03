@@ -196,3 +196,25 @@ $$
 =C\,\frac{\sin x}{x}+O_x(\log H/H),
 $$
 using the continuous value at $x=0$. At each fixed nonzero base frequency $\lambda$, Landau's formula gives the complex phase sum $S_\lambda(u)=A_\lambda u+O_\lambda(\log(2+u))$ with real leading coefficient. Partial summation against $e^{iyu/H}$ and division by $H$ give $A_\lambda\int_0^1e^{iyt}dt$ with error $O_{\lambda,y}(\log H/H)$. The axis modes of the two primes use $y=x,-x$ and give the same real factor. The sum and difference modes at the original split have zero prime-power main term. Thus the leading bias vanishes at $x=\pi$ and is negative at $3\pi/2$. On the first 100,000 zeros the normalized readings at $x=0,\pi,3\pi/2$ are approximately $0.03305788,-0.00000915,-0.00701539$. The sign change concerns the centered bias. The convolution itself remains a nonnegative probability. [Zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+## Substitution counts and prime clocks for the signed spinor
+
+<a id="mirror-arc-octant-spectre-chair-signed-leaf-count"></a>
+
+**Does the concatenated leaf count retain a spinor minus sign in the two hierarchies of §30.9?** `MODEL / ARGUED` Assign each leaf a word in the same elementary rotor and concatenate all leaves of a level. By the [signed one-gate versus two-gate comparison](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness), if there are $m$ elementary steps, the two calibrated words differ by the central sign $(-1)^m$, and the signed composite rotor is determined by $m\bmod6$. This specifies an additional observable.
+
+In the two-letter Spectre substitution of §30.9, let the column $(s_r,b_r)$ count $S$ metatiles and double-tile Mystic compounds. Its update matrix is $\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)$. Giving each $S$ one step and each Mystic two steps yields $m_r=s_r+2b_r$. Modulo six the matrix is $\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$, whose $r$th power has lower-left entry $r\bmod6$. From a single $S$ root, $m_r\equiv1+2r\pmod6$. The rotors cycle through $u,u^3,u^5$ and the sign discrepancy persists at every level. From one Mystic root, $m_r\equiv2\pmod6$ and the two signed endpoints agree at every level. For the eight-child chair carrier of §30.9 assign one step per leaf chair. Then $m_r=8^r$, alternating between $2,4$ modulo six for $r\ge1$, and the signed endpoints again agree.
+
+This uses the substitution counts and a specified same-axis step assignment. The central chair's physical orientation, interface contacts, and spatial aperiodicity require further data. Periodicity of the signed readout shows the loss of hierarchical information in this finite observation.
+
+<a id="mirror-arc-octant-cyclic-spin-prime-landau"></a>
+
+**How does a prime clock sample the signed one-gate versus two-gate difference on the zeta zeros?** `MODEL / ARGUED` In the reference-arm instrument for the [signed-spinor witness](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness), multiply the signal arm by the external complex phase $e^{im\gamma\log P}$, with $P$ a fixed prime and $\gamma$ a positive zeta-zero ordinate. Complexify the real four-component amplitude and keep the reference in the real scalar coordinate. A real unit quaternion $h$ then gives normalized bright intensity $(1+\Re(h)\cos(m\gamma\log P))/2$. Let $D_m$ be the brightness for $S(u^m)$ minus that for $u^{2m}$, and let $\overline D_m(Y)$ average over $0<\gamma\le Y$ with multiplicities. Then
+$$
+D_1(\gamma)=\tfrac12\cos(\gamma\log P),\qquad
+D_3(\gamma)=-\cos(3\gamma\log P),\qquad
+\frac{\overline D_3(Y)}{\overline D_1(Y)}\longrightarrow-\frac2P .
+$$
+The first two formulas use only the quaternion scalar parts and the prescribed phase schedule. With the book's [frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and Landau's explicit formula, for fixed $X=P^m$ one has $\sum_{0<\gamma\le Y}\cos(\gamma\log X)=-Y\log(P)/(2\pi\sqrt{P^m})+o_P(Y)$ for $m=1,3$. The common zero count $N(Y)$ cancels from the two averages, giving the ratio. For clock base $6$ both the base and its cube lack a von Mangoldt term, so both sums divided by the height $Y$ tend to zero.
+
+Over the first 100,000 tabulated positive ordinates the two mean responses for $P=2$ are about $-0.02920885,+0.02922620$, with ratio $-1.00059$. For $P=5$ they are $-0.04290343,+0.01716039$, with ratio $-0.39998$. The ordinate table's error is at most $3\cdot10^{-9}$, changing each cosine by at most $m\log(P)$ times that error. The comparison uses a fixed coherent reference, prime-clock phase schedule, and specified observation weights. [Zero ordinates and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)

@@ -316,59 +316,45 @@ $$
 [能否在一个固定半径上找出让两路恰好等时的速度？](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
 
 <a id="mirror-s-arc-rational-equatorial-budget"></a>
-
 [极小圆弧体的有理时间—空间分配，何时能由随行钟实际读出？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
 
 <a id="mirror-s-arc-unmatched-clock-laws"></a>
-
 [丢掉逐条配对后，圆弧展度与走钟率还能检验同一组路线吗？](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
 
 <a id="mirror-s-arc-sharp-velocity-dispersion"></a>
-
 [一条已配对的钟记录至少需要多少速度变化？](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
 
 <a id="mirror-s-arc-unpaired-clock-confidence"></a>
-
 [计时有误差、两批样本数不等时，能以多大置信度检出不相容？](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
 
 <a id="mirror-s-arc-three-preparation-measures"></a>
-
 [相同到达时刻能否确定观察者读到的钟率分布？](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
 
 <a id="mirror-s-arc-preparation-threshold-spacing"></a>
-
 [两道不同的钟率阈值是否总能区分三种制备，间距又影响哪种误差？](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
 
 <a id="mirror-s-arc-observer-window-lune"></a>
-
 [转动记忆窗、反转球面月牙和记录路径，会分别改变哪个读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
 
 <a id="mirror-s-arc-lune-gram-width"></a>
-
 [知道实 Gram 行列式和手性，还能否把窄月牙误判成宽月牙？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
 
 <a id="ou-memory-lune-assisted-fringes"></a>
-
 [只读记忆窗内的标记，还能测到月牙的相位吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
 
 <a id="mirror-s-arc-stationary-meridian-pin"></a>
-
 [相同到时与驻作用能否一起选出唯一经线？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
 
 <a id="mirror-s-arc-unread-cut"></a>
-
 [终点只读一次，中途多作一次正交标记，什么条件能保证两种读数等价？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
 
 <a id="mirror-s-arc-ordered-luders-cuts"></a>
-
 [沿两条读出轴各切一次，互换次序能在终点看出来吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
 
 <a id="mirror-s-arc-retained-clock-angle"></a>
-
 [观察者若把两次选择都记下来，能从记录中标定圆弧展度吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
 
 <a id="mirror-s-arc-two-cut-transport"></a>
-
 [若两次切割之间存在未知输运，记录保留到哪一步才能区分旋转方向？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
 
 <a id="mirror-s-arc-two-cut-affine-transport"></a>
@@ -922,6 +908,20 @@ $$
 - <a id="mirror-arc-octant-priority-bit-angular-precision"></a> [输出只有一位优先选择，读出这一位需要多少角精度？](appendix-g-octant-gate-area.md#mirror-arc-octant-priority-bit-angular-precision)
 - <a id="mirror-arc-octant-one-two-cyclic-frame-orientation"></a> [同一原生门走一次与走两次，换观测角能对齐多少路径信息？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cyclic-frame-orientation)
 - <a id="mirror-arc-octant-one-two-signed-spinor-witness"></a> [把翻向标尺带到旋量层后，一次门与两次门的符号还相同吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-signed-spinor-witness)
+- <a id="mirror-arc-octant-each-gate-ten-two-step-words"></a> [只测初态与末态，能否辨认一个原生门走了一步还是两步？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words)
+- <a id="mirror-arc-octant-midpoint-rational-marker"></a> [一次中途读数怎样辨认一门路径与等端点的两门路径？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)
+- <a id="mirror-arc-octant-one-scalar-midpoint-detector"></a> [中途若只记录一个标量强度，仍能区分 64 种门和空闲吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-one-scalar-midpoint-detector)
+- <a id="mirror-arc-octant-endpoint-bayes-length-error"></a> [首尾已知时，判断一次或两次门的最小平均误判率是多少？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-endpoint-bayes-length-error)
+- <a id="mirror-arc-octant-native-additive-clock-classification"></a> [能给每个原生门分配一个固定的正时长，并要求一步与等端点的两步总是等时吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-native-additive-clock-classification)
+- <a id="mirror-arc-octant-state-clock-stability"></a> [让一步的时长依赖当前状态，能否在三步闭环中同时保持正性与一步、两步等时？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-state-clock-stability)
+- <a id="mirror-arc-octant-coherent-equal-budget-path-sum"></a> [所有路径的端点等价且总预算相同，能确定路径积分的亮强度吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-coherent-equal-budget-path-sum)
+- <a id="mirror-arc-octant-spin-sign-conditioned-return"></a> [已知一个原生门字在射影上完全闭合，带符号的端点有多大概率也闭合？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-spin-sign-conditioned-return)
+- <a id="mirror-arc-octant-noncommuting-history-invariant"></a> [反复应用全部“一步换两步”规则，会不会把所有同端点的路径都识别成同一条？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-noncommuting-history-invariant)
+- <a id="mirror-arc-octant-five-leaf-budget-order"></a> [同一个有序门字、同一个正总预算，层级拼接能唯一确定各段的用时吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-five-leaf-budget-order)
+- <a id="mirror-arc-octant-spectre-chair-signed-leaf-count"></a> [在 §30.9 的两种层级上，叶胞的拼接数能否保留旋量负号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-spectre-chair-signed-leaf-count)
+- <a id="mirror-arc-octant-cyclic-spin-prime-landau"></a> [黎曼零点上的素数钟怎样读出一次门与两次门的带符号差别？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-cyclic-spin-prime-landau)
+- <a id="mirror-arc-octant-recursive-stop-budget"></a> [每次 $L=3\mapsto L'=0$ 都守恒一份预算，能否因此断定所有分支都会在有限帧数内结束？](appendix-g-octant-gate-area.md#mirror-arc-octant-recursive-stop-budget)
+- <a id="mirror-arc-octant-one-two-cut-zero-readout"></a> [在同一八分原胞上，一次正交切割与先后两次切割能读出同一个零点信号吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cut-zero-readout)
 - <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
 - <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
