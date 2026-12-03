@@ -349,6 +349,14 @@ $$
 
 完全擦去程数时，记 $\mu=\mathbb E B$。在 $t=\mu$ 时保留程数所减少的单票误判率最大，为 $\mathbb E|B-\mu|/4$。取前述第 64 帧的全相干、单位可见度标定。令正向先验为 $0.5003329928$，第 99 程是偏差首次超过阈值的一程。此时擦去程数的误判率约为 $0.4996670072$，保留程数后约为 $0.4995467193$。这里调整的是观察者判读同一张票时使用的先验。若采用有限 RH 零点样本，先把相应的衰减系数计入各程偏差，再使用同一公式。[区间复算](https://github.com/the-omega-institute/trureturing-books/blob/f801385fcae718b6a0e9b3ab1a027aee790119c8/books/omega-unification/replay/prime-octant-log-clock.py) · [判向误差推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7375763063)
 
+**退出程数只存一位，怎样兼顾所有先验？** 观察者读同一张泡利 $Y$ 票，可用一位记忆记录退出程数属于哪组。若写入时已知方向先验，存下 $B\ge t$ 是否成立就能达到完整记录的判向准确度。若先写这一位、再获知先验，记两组的平均偏差为 $u\le v$。相对完整记录，在所有先验中最大的额外误判率恰为
+$$
+\frac12\max\{\mathbb E[(u-B)_+],\ \mathbb E[(B-v)_+]\},\qquad (x)_+=\max(x,0).
+$$
+固定低组的概率，将偏差最小的记录分给它，可以同时压低这两项。增大低组概率时，左项上升、右项下降。两项相等时达到最优值，至多需要在一个边界偏差处随机分组，解码者只收到组别和最终一票。[最坏先验与上下界的推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7376506027)
+
+第 64 帧的全相干标定把第 120 程以前的退出记入低组，第 120 程以约 $0.29306827$ 的概率进入低组，其后进入高组。最坏额外误判率约为 $0.00003364428$。改为每程独立等概率抽取第一对共轭黎曼零点，输入偏差变为 $b_j=c^j\sin(j\delta_{64})$，其中 $c=1-1/[2(\gamma_1^2+1/4)]$。此时边界移到第 83 程，低组概率在该程约为 $0.26895991$，最坏额外误判率约为 $0.00001580394$。两行各自以同一标定的完整程数记录为参照。对高度至少为 $T\ge1$ 的配对样本，在各程正弦非负、单位可见度且独立抽样时，冻结 RH 给出的凯莱矩界将该最优值相对全相干标定的变化控制在 $\delta_h\mathbb E[J^2]/[4(T^2+1/4)]$ 以内。[区间复算](https://github.com/the-omega-institute/trureturing-books/blob/42641735da032076feeb5d6348168a445a507920/books/omega-unification/replay/prime-octant-log-clock.py)
+
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="从单一主联络无循环导出协变洛伦兹引力、牛顿常数与暗能量"}
 从同一极小圆弧主联络与单一离散配分函数出发，在不事后引入裸雷吉作用系数、外部面积单位 $A_*$、数百份手工配平的规范单态、人为选定的固有时截止 $Q$ 或外加等深树级希格斯势的前提下：
 
