@@ -918,7 +918,7 @@ $$
 
 三档差值的概率加权平方和为 $(D\kappa)^2(x^2+y^2)/3$，因此能反演任意谱方向，反演范数为 $\sqrt3/(D\kappa)$。在四等概率标签到三个输出的所有随机信道中，该例的最小方向平方增益最大。确定性合并相邻两标签只给归一化平方增益 $1/4$，合并相对两标签则丢失一个方向。[随机压缩的最优界与等号情形](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341494691)
 
-取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[尖锐高度截断的带符号 Landau 估计](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。
+取 $H=2^{40}$、$\beta_H=H/(4\pi Z_H)$。应用[附录 C.1 的带符号 Landau 估计](appendix-c.md#尖截断的陆道和)，对高度积分得到三角加权均值。在 $m=4$ 时 $|M/\beta_H+\log(2)/2|<1/40$，在 $m=6$ 时 $|M/\beta_H|<1/25$。若每路每档的同号频率误差至多 $D\kappa\beta_H/100$，反演后的 $\Re(M/\beta_H)$ 误差至多 $3/100$，阈值 $-1/5$ 足以区分这两个地址。这里零点制备、时钟与检测标定均为模型输入，有限高度界使用附录中的书面估计。
 
 ## G.5.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
 
