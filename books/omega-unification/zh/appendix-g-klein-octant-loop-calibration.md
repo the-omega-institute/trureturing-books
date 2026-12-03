@@ -417,6 +417,20 @@ $$
 
 `CERT / NUM` 在前 $100000$ 个 Odlyzko 正纵坐标上，以最后一项为分母，可得同一平滑读数介于 $-0.00165517$ 与 $-0.00165515$。复算时令 $w_m=1-m/17$，代入余弦系数 $w_m\sin(2\pi mh)/(\pi m)$ 与正弦系数 $-w_m(1-\cos(2\pi mh))/(\pi m)$。对表值各取半径 $3\cdot10^{-9}$ 的区间，或用导数绝对值上界控制每项取整误差。 [128 比特复算](https://github.com/the-omega-institute/trureturing-books/pull/6921#issuecomment-7387858523)
 
+<a id="mirror-arc-octant-selector-calibration-all-depths"></a>
+
+**校准观察者的一次相位偏移，能消去所有喉道深度的兰道亏量吗？** `MODEL / ARGUED` 采用[先增加零点高度、再增加费耶尔频宽的读数](#mirror-arc-octant-fejer-selector-landau-deficit)。写 $r=2^{-1/2}$、$P_r(t)=(1-r^2)/(1-2r\cos(2\pi t)+r^2)$。对长度 $h$ 的尾窗，把右端由相位零移至 $t$。高度漂移是 $[t-h,t]$ 上的密度 $g=-(\log2)(P_r-1)/(2\pi)$ 的积分，区间按圆周理解。对 $0<h<1$，这个积分等于零恰当
+
+$$
+\cos(2\pi t-\pi h)=r\cos(\pi h).
+$$
+
+事实上对傅里叶级数逐项积分后，相角由 $(1-r e^{2\pi i(t-h)})(1-r e^{-2\pi it})$ 决定。其虚部为 $2r\sin(\pi h)[\cos(2\pi t-\pi h)-r\cos(\pi h)]$，虚部为零时实部为 $1-r^2>0$。一次偏移可校准一个非平凡深度。若同一 $t$ 消去两个不同的 $0<h<1/2$，展开左侧并除以 $\cos(\pi h)$，得 $\cos(2\pi t)+\sin(2\pi t)\tan(\pi h)=r$，迫使 $\sin(2\pi t)=0$ 且 $\cos(2\pi t)=r$，与 $0<r<1$ 不相容。
+
+更一般地，每轮按不依深度的概率分布 $\mu$ 抽一个校准端点 $t$。若要**精确**消去全部六位寻址尾长 $h_n=(64^n\bmod120)/64^n$ 的上述高度漂移，$\mu$ 必须是圆上的均匀分布。证明是把 $\int\int_{t-h}^t g(x)\,dx\,d\mu(t)$ 看作 $h$ 的实解析函数；$g$ 的傅里叶系数几何衰减保证解析性。因不同的 $h_n>0$ 趋于零，全部为根就迫使函数恒零。对 $h$ 求导，得到 $\int g(t-h)d\mu(t)=0$，而 $g$ 在每个非零频率的系数都非零，故 $\mu$ 的所有非常数傅里叶系数都为零。由三角多项式稠密性，唯有均匀分布满足。均匀平移还使每个固定零点的硬区间通过概率精确等于 $h$。
+
+有限校准表可给出可计算的近似。给 $L$ 个等间距相位等权，只有 $L$ 的倍频留下。于是任意长度 $h$ 的尾窗都有 $|\text{漂移}|\le(\log2/\pi)\,h\,r^L/(1-r^L)$，对 $L=64$ 即为 $(\log2/\pi)h/(2^{32}-1)$。这里的 $64$ 项是外部时钟的均匀相位标定；它们能否由具体门字合成，需要指定时钟接口。
+
 <a id="mirror-arc-octant-indexed-zero-window-anisotropy"></a>
 
 **前十万个零点实际给不同观测平面分了多少权重？** `MODEL / ARGUED` 对[六十四进制寻址](#mirror-arc-octant-zero-clock-rational-frame-selector)中两处跨标签的表值，用 FLINT 的按序号零点隔离函数直接重算。
@@ -555,6 +569,44 @@ $$
 
 当 $K<0$ 时比值大于二，所列下界仍成立。用整数更新 $w\mapsto (I+J)w$ 即可在无穷多个实际地址成本上取等。因为 $(I+J)(J-I)=I$，本原性被保留。恒等式 $J^2=2I$ 推出 $(N,K)\mapsto(3N+4K,\,2N+3K)$，故佩尔差 $N^2-2K^2$ 不变。以坐标向量 $e_0$ 为种子依次得 $(1,0),(3,2),(17,12),(99,70)$，每次均有 $D=1$。故在该序列上 $N^2(T_B/T_S-1)\to2/\pi$。在全部本原地址上，这也给出同一量在 $N\to\infty$ 的下极限。$N$ 衡量描述输入直线的整数地址，递推是选取实验输入的规则；各次实验仍依原门字及统一弧速计时。
 
+<a id="mirror-arc-octant-same-arcs-phase-clock"></a>
+
+**若在完全相同的圆弧上同时读时钟和相位，趋于等时的两条路线还能保留半转相差吗？** `MODEL / ARGUED` 对[逐输入的最短圆弧时钟](#mirror-arc-octant-signed-arc-duration-invariant)，沿实际计时的每一段弧平行输运。用复结构 $C=(B-B^\mathsf{t})/\sqrt2$ 和球面联络 $\mathcal A_y(v)=\langle Cy,v\rangle_{\mathbb R}$。单位输入为 $x$，每个 $B$ 门的端点夹角均为 $\theta=\arccos\langle x,Bx\rangle\in[\pi/4,3\pi/4]$。以 $u=B^j x$ 为某段起点，单位切向量为 $v=(Bu-u\cos\theta)/\sin\theta$，最短弧为 $y(s)=u\cos s+v\sin s$、$0\le s\le\theta$。沿弧的联络值恒为 $\langle Cu,v\rangle$。由 $B=H+C/\sqrt2$、$H=(B+B^\mathsf{t})/2$ 对称且与 $C$ 对易，有 $\langle Cu,Hu\rangle=0$，所以该值恰为 $1/(\sqrt2\sin\theta)$。两段 $S$ 弧均沿 $u\cos s+Su\sin s$，由于 $SC=-CS$，其联络值为零。
+
+两条路线都以 $-x$ 为终点。在圆周相位上各自扣除沿路联络积分，得到四段 $B$ 弧与两段 $S$ 弧的读数
+
+$$
+\Phi_B=\exp\!\left[C\left(\pi-\frac{2\sqrt2\,\theta}{\sin\theta}\right)\right],\qquad \Phi_S=-1,\qquad \frac{T_B}{T_S}=\frac{4\theta}{\pi}.
+$$
+
+取[佩尔地址](#mirror-arc-octant-pell-arc-clock-resolution) $N^2-2K^2=1$、$K\ge0$。此时 $\theta=\pi/4+\tfrac12\arcsin(N^{-2})$。实相角 $\beta_B=\pi-2\sqrt2\,\theta/\sin\theta$ 在 $\theta=\pi/4$ 取零，并且 $2\sqrt2\,\theta/\sin\theta$ 在该点的导数为 $4-\pi$。故 $N^2\beta_B\to-(4-\pi)/2$，同时 $N^2(T_B/T_S-1)\to2/\pi$。因此同一对实走弧线的时钟比趋于一，两路贝里相位的圆周距离却趋于 $\pi$。例如 $N=17$ 时，读者只需将 $\theta=\pi/4+\arcsin(1/289)/2$ 代入上式，就能在同一次路径选择下复算两个读数。这个实验采用给定的霍普夫相位联络与恒角速率。
+
+<a id="mirror-arc-octant-clock-phase-resolution-readout"></a>
+
+**观察者读到的偏差究竟按 $N^{-2}$ 还是 $N^{-4}$ 衰减？** `MODEL / ARGUED` 在[同路径相位实验](#mirror-arc-octant-same-arcs-phase-clock)中，令 $c=(4-\pi)/2$。佩尔输入上四段弧的微小几何相位为 $\beta_N=-c/N^2+o(N^{-2})$，两段弧的相位恒为半转。假定两臂到达同一时空波包模式、等幅平衡、可相干叠加，并允许在读出端加入已知相位 $\delta$。一次实验的和端口概率是 $p_\delta=(1-\cos(\beta_N+\delta))/2$。取 $\delta=0$ 时，该端口在零偏差参考上全暗，$N^4p_0\to c^2/4$。取 $\delta=\pi/2$ 时，$N^2(p_{\pi/2}-1/2)\to-c/2$。同一条路径因探测相位的选择而显出不同阶数；正交相位读数还保留了偏差的正负号。
+
+在理想独立重复实验中，以全暗参考为零假设，报告“至少探到一次”可保持零误报。备择地址 $N$ 下，该事件在 $n$ 次后的概率是 $1-(1-p_0)^n$。要达到固定检出概率 $s\in(0,1)$，最小次数为 $\lceil\log(1-s)/\log(1-p_0)\rceil$，除以 $N^4$ 后趋于 $4\log(1/(1-s))/c^2$。若接口允许[同一模态的相干多轮拼接](#mirror-arc-octant-phase-reset-depth-pell)，选择最接近 $\pi/|\beta_N|$ 的奇数 $m$，则 $m\sim\pi N^2/c$，且 $m\beta_N\to-\pi$。奇数深度上的零偏差参考仍是暗端口，而备择输入的和端口概率趋于一。这里分别计数独立制备次数与一次相干保持期间的路线遍历次数。探测器暗计数、相干性衰减或未补偿的波包到达时差均需要另设模型。
+
+<a id="mirror-arc-octant-shortest-arc-transcendental-phase-match"></a>
+
+**最短弧的两种贝里输运能在哪里完全吻合，该输入能否用代数坐标精确制备？** `MODEL / ARGUED` 对[同一条实际弧上的时钟与输运](#mirror-arc-octant-same-arcs-phase-clock)，相位相同等价于 $2\sqrt2\,\theta/\sin\theta$ 是 $2\pi$ 的整数倍。该函数在 $[\pi/4,3\pi/4]$ 的端点取值 $\pi,3\pi$，严格递增，因为 $\sin\theta-\theta\cos\theta$ 从 $\theta=0$ 开始具有正导数 $\theta\sin\theta$（在该正角范围内）。故相位完全吻合只在唯一的角度 $\theta_0$ 发生，满足 $\sin\theta_0=\sqrt2\,\theta_0/\pi$。连续实输入可以取遍 $H=(B+B^\mathsf{t})/2$ 的整个瑞利商区间，故这个角度确有实输入实现。二分计算给出 $\theta_0\approx2.01031143$、$\cos\theta_0\approx-0.42550071$，两路此时的耗时比约为 $2.55960801$。
+
+令 $a=\theta_0/\pi$。若 $a$ 为代数数，则 $\sin(\pi a)=\sqrt2 a$ 与 $\cos(\pi a)$ 都是代数数，从而 $e^{i\pi a}$ 也是代数数。盖尔丰德–施奈德定理应用于 $(-1)^a$、对数取 $i\pi$，迫使 $a$ 为有理数。于是 $e^{2\pi i a}$ 是单位根，$2\cos(2\pi a)=2-8a^2$ 是有理代数整数，必为 $-2,-1,0,1,2$ 之一。相应的 $a^2$ 只能是 $1/2,3/8,1/4,1/8,0$。在 $1/4\le a\le3/4$ 内，唯一有理候选 $a=1/2$ 与 $\sin(\pi a)=\sqrt2 a$ 不符。故 $a$ 为超越数。若 $\cos\theta_0$ 为代数数，$\sin\theta_0$ 也是代数数，则 $a=\sin\theta_0/\sqrt2$ 为代数数，矛盾。[盖尔丰德–施奈德定理的独立形式化](https://arxiv.org/abs/2603.24823)
+
+任一非零实代数坐标向量 $w$ 的瑞利商 $w^\mathsf{t}Bw/(w^\mathsf{t}w)$ 均是代数数，故这个相位匹配切片无法用这样的坐标精确命中。稠密的有理地址可以逼近它。这里的唯一角由所选门、最短圆弧与霍普夫联络定义。与本书自指注意力参数的联系尚需另外的方程。
+
+<a id="mirror-arc-octant-phase-reset-depth-pell"></a>
+
+**把第三级输出交给下一级的第零层，单次几乎相等的时间与输运怎样随深度累积？** `MODEL / ARGUED` 在一个可复算的喉道接口上，令每次归一重整保留同一输入射线、相位参考与角速率 $\omega$，并沿[同一对圆弧同时计时和输运](#mirror-arc-octant-same-arcs-phase-clock)。把四步路线连续走 $m$ 轮作为一臂，把两步路线连续走 $m$ 轮作为另一臂。一次终点 $-x$ 使下一轮从同一射线起步，整体变号也保持联络；因此各臂的总时间相加，水平输运因子相乘。取佩尔地址代价 $N$，写 $\beta_N=\pi-2\sqrt2\,\theta_N/\sin\theta_N$、$\theta_N=\pi/4+\arcsin(N^{-2})/2$。两臂的绝对时间差与相对相位因子恰为
+
+$$
+\Delta T_m=\frac{2m}{\omega}\arcsin(N^{-2}),\qquad Z_m=(-1)^m e^{Cm\beta_N}.
+$$
+
+若 $N\to\infty$ 且 $m/N^2\to\lambda<\infty$，则 $\Delta T_m\to2\lambda/\omega$。沿固定奇偶性的深度序列，相对相位满足 $Z_m\to(-1)^m\exp[-C(4-\pi)\lambda/2]$。特别在 $m=o(N^2)$ 区域，绝对钟差趋零，但奇数次拼接保留半转，偶数次拼接趋于零相差。在 $m$ 与 $N^2$ 同阶时，每次趋零的计时误差累积到一个有限可测的时差。
+
+上述 $\Delta T_m$ 测量两臂实际走弧的时间，止于任何额外补偿之前。若要比较相干端口，还需一台使波包同时到达且处于同一时空模式的平衡重合装置。例如相干缓冲较快的一臂，将补偿引入的相位测出并抵消，使耦合器处的相对因子仍为 $Z_m$。两臂等幅且出入口相位已标定时，和端口的概率是 $(1+\operatorname{Re}Z_m)/2$。在同一平衡读出中，若重整留下了持续存在且能完全区分两臂的正交记录，忽略记录就使交叉项为零，和端口概率为 $1/2$。这些读数分别需要相位保持与保留可区分记录的接口约定。仅给出 $L=3$ 接到 $L'=0$ 的地址等价，还需说明重整对相位和记录做什么。
+
 <a id="mirror-arc-octant-rational-amplitude-pell-lift"></a>
 
 **佩尔路径的归一化含有平方根，能否仍用完全有理的单位态复现实验时长？** `MODEL / ARGUED` 取[等时逼近的佩尔序列](#mirror-arc-octant-pell-arc-clock-resolution)。写 $(1+\sqrt2)^n=a+b\sqrt2$，则 $a,b$ 为互素整数、$a$ 为奇数，$a^2-2b^2=(-1)^n$。取双块四元数输入 $w=(a,b(1-i))$，其平方范数为 $N=a^2+2b^2$，且 $w^\mathsf{t}Bw=2ab$。将 $w$ 直接除以 $\sqrt N$ 得到有理的投影矩阵，但单位振幅可能含根号。为制备全有理的单位振幅，取右乘四元数 $h=a+bi+bj$，它的平方范数恰为 $N$，并置
@@ -580,6 +632,40 @@ $$
 在两个特征空间分别取对应角度的正弦、余弦，即得 $\exp A=B$，且 $\|A\|_{\rm op}=3\pi/4$。$S$ 的生成元为 $\pi S/2$。分别沿这些生成元等速运行，在各门的真实检查点重新开始相应段落，四次 $B$ 和两次 $S$ 的通用最短时长就是 $3\pi/\omega$ 与 $\pi/\omega$。下界逐段相加合法，因为共同端点算子相乘或求逆保持这一速度界。
 
 若实验只规定共同的末端 $-I$，任选满足 $C_0^2=-I$ 的实正交复结构，沿 $t\mapsto\exp(tC_0)$ 走到 $t=\pi$ 即达最优时长 $\pi/\omega$，下界由任意一对反极点给出。同一签名终点、同一速度标定，在是否逐拍核验和装置能否依输入选轨这两项规定上，因而给出不同可检验的时长。这里允许的是 $SO(8)$ 中的连续控制；检查点 $I,B,B^2,B^3,-I$ 和 $I,S,-I$ 属于增加了保相交换及按块寻址的双通道模型。六十四门表提供块内的四元数词；此模型给整个 $B,S$ 步骤计时。
+
+<a id="mirror-arc-octant-observer-rms-universal-timing"></a>
+
+**把共同运动预算改为观察者实际制备输入的均方速度，两条路线的通用时长比是多少？** `MODEL / ARGUED` 沿用[逐拍实施全部输入的共同装置](#mirror-arc-octant-universal-gate-clock)。观察者的输入有二阶矩阵 $G=\mathbb E[xx^\mathsf{t}]\ge0$，$\operatorname{tr}G=1$；同一条算子曲线使这些输入同时运动。令预算为 $\operatorname{tr}(G\dot U^\mathsf{t}\dot U)\le\omega^2$，并设 $G$ 与 $B$ 对易。不妨固定初始输入的标签贯穿全程。更新各段相对坐标时，四段 $B$ 通过对易性保留 $G$；两段 $S$ 上每个输入都走过一个正交角。记 $P_-$ 为 $H=(B+B^\mathsf{t})/2$ 的负特征投影，$t=\operatorname{tr}(GP_-)$。在该装置内复现四次 $B$ 与两次 $S$ 的最短时长比恰为 $\sqrt{1+8t}$。
+
+为证下界，取 $G$ 的一组单位特征输入 $v_i$、权重 $g_i$。因 $G$ 与 $H$ 对易，可使其同时对角化。每段 $B$ 的初末夹角 $\theta_i$ 在正负子空间分别为 $\pi/4,3\pi/4$。令该段中这些输入的瞬时速率为 $s_i(t')$。各自的弧长下界与加权欧氏范数的积分三角不等式给
+$$
+\left(\sum_i g_i\theta_i^2\right)^{1/2}
+\le\left(\sum_i g_i\left[\int s_i(t')dt'\right]^2\right)^{1/2}
+\le\int\left(\sum_i g_i s_i(t')^2\right)^{1/2}dt'\le\omega T .
+$$
+取 $B$ 在两子空间中的定速对数曲线可同时取等，每段时间为 $\pi\sqrt{1+8t}/(4\omega)$。每段 $S$ 的同一论证给 $\pi/(2\omega)$，且由其定速复结构曲线取到，不要求 $G$ 与 $S$ 对易。相加得到所列比值。
+
+等权的有理 $120$ 线观察表给 $G=I/8$、$t=1/2$，最短时长比为 $\sqrt5$。若以有理 $\lambda$ 指定 $G_\lambda=(I+\lambda(B+B^\mathsf{t}))/8$，其中 $|\lambda|<1/\sqrt2$，则矩阵正定、迹一，时长比为 $\sqrt{5-4\sqrt2\,\lambda}$。后式指定二阶矩阵，具体制备方案须能实现该矩阵。这样在同一签名输运上，改变预算所平均的输入分布，会产生可计算的计时差。
+
+<a id="mirror-arc-octant-hopf-phase-pell-clock"></a>
+
+**两条路线到达同一有符号端点，圆弧时钟又能任意接近，沿途的贝里相位也会接近吗？** `MODEL / ARGUED` 对[两通道的连续门实现](#mirror-arc-octant-universal-gate-clock)，明确选取一个相位读出。令 $C=(B-B^\mathsf{t})/\sqrt2$ 充当虚数单位，采用圆周作用 $y\mapsto e^{C\alpha}y$ 的霍普夫纤维化 $S^7\to\mathbb{CP}^3$。单位球上的联络取 $\mathcal A_y(v)=\langle Cy,v\rangle_{\mathbb R}$。给定单位输入 $x$，对四步 $B$ 走前述常生成元曲线 $y(s)=e^{sA}x$、$0\le s\le4$，其中 $A=C(\pi P_+/4+3\pi P_-/4)$。对两步 $S$ 走 $z(u)=e^{uS}x$、$0\le u\le\pi$，在 $u=\pi/2$ 通过第一个门。两条球面曲线都从 $x$ 到 $-x$，投影均为闭路。
+
+记 $t=\|P_-x\|^2$。第一条曲线的联络积分为 $\pi(1-t)+3\pi t=\pi+2\pi t$，因为两个谱分量的范数沿曲线不变。水平提升由原曲线乘上累计联络积分的负相位得到，故投影闭路的完整输运因子为 $e^{-2\pi Ct}$。第二条曲线上，$SBS^{-1}=B^{-1}$ 给出 $SC=-CS$，所以 $CS$ 反对称，进而 $\langle Cz,Sz\rangle_{\mathbb R}=0$。该曲线本来就是水平提升，终点相位是 $-1$。因此两路的贝里输运恰在 $t=1/2$ 时相同。指定连续插值在这里很重要，$x,Sx$ 作为复射线正交，单靠这对端点的复内积取不到相角。
+
+在[佩尔整数地址](#mirror-arc-octant-pell-arc-clock-resolution) $x=w/\sqrt N$ 上，$2t=1-\sqrt2 K/N$。取 $D=N^2-2K^2=1$、$K\ge0$ 的序列，则 $B$ 路线的水平相位角可以取为 $-\pi(1-\sqrt{1-N^{-2}})$，乘上 $N^2$ 后趋于 $-\pi/2$。$S$ 路线始终给出半转。因此在同一组输入与门检查点上，逐输入最短弧的持续时间之比趋于一，而这里选定的两条连续门实现，其霍普夫相位差的圆周距离趋于 $\pi$。前一项测量以各输入的最短弧定时，后一项沿明确指定的控制曲线输运相位。物理干涉读数还需要与此复结构和联络相匹配的相干参考。
+
+<a id="mirror-arc-octant-four-rational-directions-clock"></a>
+
+**一个最省方向数的有理观察者，能把两条路线的钟差压到多小？** `MODEL / ARGUED` 采用[共用设备的均方速度时钟](#mirror-arc-octant-observer-rms-universal-timing)。取一个本原整数地址 $w\in\mathbb Z^8$，令 $N=w^\mathsf{t}w$、$K=w^\mathsf{t}Bw$。制备台以相同概率选择四条输入线 $w,Bw,B^2w,B^3w$，在线上使用单位代表。四个投影都具有有理系数。由于 $B^4=-I$，$B$ 循环置换这四个投影，故其平均 $G$ 与 $B$ 对易。四条线有独立代表。若有有理线性关系，就有次数不超过三的非零有理多项式 $p$ 满足 $p(B)w=0$，而 $B^4+I=0$ 且 $X^4+1$ 在有理数域不可约，贝祖恒等式随即给出 $w=0$。这同时证明了最小性。任何非零有理、与 $B$ 对易的二阶矩，其像都是有理的 $B$ 不变空间，取像中任一非零有理向量就得到上述四个独立向量。用有限个纯方向混合来制备这样的二阶矩至少需要四个方向。
+
+在四条线上，单位输入对 $H=(B+B^\mathsf{t})/2$ 的期望均为 $K/N$。故负谱权重 $t=(1-\sqrt2 K/N)/2$，四步 $B$ 路线与两步 $S$ 路线的最短均方时钟读数之比为 $R=\sqrt{5-4\sqrt2 K/N}$。[整数地址的佩尔余量](#mirror-arc-octant-pell-arc-clock-resolution) $D=N^2-2K^2\ge1$ 给出
+
+$$
+R\ge\sqrt{5-4\sqrt{1-N^{-2}}}.
+$$
+
+从 $w=e_0$ 反复施加 $I+B+B^\mathsf{t}$ 可在 $N=1,3,17,99,\ldots$ 精确取到该界，因为沿途 $D=1$ 且 $K\ge0$。因此在这类四方向轨道制备中，$N\to\infty$ 时 $N^2(R-1)$ 的全局下极限为 $1$。在同一列整数地址上，逐输入最短弧时钟的相应极限是 $2/\pi$。两个系数量化了同一有符号端点、同一组中间门在两种已指定计时操作下的差异。$N$ 计量轨道种子地址的平方范数。
 
 <a id="mirror-arc-octant-pell-prime-landau-readout"></a>
 
