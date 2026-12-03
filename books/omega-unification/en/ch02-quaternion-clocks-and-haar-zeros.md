@@ -188,6 +188,28 @@ Substituting the endpoints of $\gamma_1\in[14.134724,14.134726]$ in monotone ord
 
 Applying this criterion to the nineteen-site action would require deriving the hopping weights and background probabilities and checking, at each spectral height, that eliminating the other sites gives equal endpoint precisions and an effective hopping on the same gain circle.
 
+**A finite-radius counterexample for the nineteen-site kernel.** In the [nineteen-site action at zero shift](https://github.com/the-omega-institute/trureturing-experiments/blob/d5403d62c7ad07fc0bf1b984099403b6155a2730/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py), first use the zero-phase hopping $C_0$ to align the fiber frames. In that fixed frame, pair each two-clock background kernel with its endpoint exchange at equal weights. Let $D$ be the common effective precision at the endpoints, and let $C$ be the hopping before alignment, with $r=|C|$ and $\varphi=\arg(C/C_0)$. Eliminating the sixteen outer sites leaves a Hermitian circulant matrix on the three inner sites. Write $d$ for its diagonal and $b$ for its directed $01$ entry. Eliminating one more site gives $D=d-|b|^2/d$ and $C=\overline b^{\,2}/d-b$. The two complex components give a background-dependent Gaussian integration weight of $d^{-2}$.
+
+Take both endpoints at the same squared radius $u$ and localize their second complex components near zero. On the first-component ring, the $k$th angular coefficient has the sign of the following integral, where $I_k$ is the modified Bessel function and $\mu$ is normalized Haar measure on the two-clock torus.
+
+$$
+\int d^{-2} e^{-2Du} I_k(2ru)\cos(k\varphi)\,d\mu.
+$$
+
+Large radii amplify differences in the decay rate $D-r$. The three-site reduction uses only $1,\cos\theta,\cos\vartheta,\cos(\vartheta-\theta)$. Interval boxes give $6<d\le8$ and $\cos(8\varphi)<-0.03$ wherever $D-r\le4.300$. A square of half-width $0.002$ about $(\pi,\pi)$ also satisfies $D-r<4.298$ and $1.2<r<1.3$. Take $u=128^2$ and use $e^x/(24\sqrt x)\le I_8(x)\le e^x$, with the lower bound for $x\ge512$. After division by $e^{-2\cdot4.298u}$, the magnitude of the negative contribution from this square exceeds $3.83\times10^{-14}$ and the whole opposite-sign region contributes less than $9.60\times10^{-31}$. Continuity transfers the strict negative value to a bounded thin-ring test, so the paired kernel violates reflection positivity.
+
+When the two clocks use the positive zero ordinates, the [wide-window limit of the full Poisson preparation](appendix-a-native-ckm-clock-harmonics.md#ou-ckm-four-center-poisson-clocks) transfers the strict finite-radius sign to sufficiently wide spectral windows. The background preparation, alignment, and exchange are specified here. Deriving these operations from the physical action remains open.
+
+If the two endpoints are rotated independently with the same angle law $\nu$ and the angles are erased, the $k$th angular quadratic form is multiplied by $|\widehat\nu(k)|^2$. The tenth angular mode is strictly negative at the same radius. On the region with slowest decay, $\cos(10\varphi)<-0.4$. The normalized negative contribution has magnitude greater than $5.11\times10^{-13}$ and the positive contribution is less than $9.60\times10^{-31}$. Removing both negative directions requires $\widehat\nu(8)=\widehat\nu(10)=0$.
+
+These two constraints give a sharp bound on the second angular mode that can be retained. Choose the angle origin so that $\widehat\nu(2)$ is nonnegative real, and write $x=\cos(2\theta)$, $h=\cos(\pi/9)$, $t=\cos(2\pi/9)$, and $s=(1-t)/(1+h)$. Put $A=1-s$, $B=(2h+5s)/9$, and $F=s-B$, and write $T_j$ for the Chebyshev polynomials. Since $T_4(t)=T_5(t)=-h$ and $4B-5F=2h$,
+
+$$
+A+BT_4(x)+FT_5(x)-x=(1-x)(x-t)^2(Ux^2+Vx+W),
+$$
+
+with $U=-16F$, $V=(1+2t)U-8B$, and $W=(A+B)/t^2$. The interval bounds give $U>0$ and $V^2-4UW<-2.89$. The two angular constraints cancel the two Chebyshev means on the left. The retained proportion of the second-mode quadratic form is at most $A^2=0.7733184030943\ldots$. Weight $0$ by $h/(1+h)$ and each of $\pm\pi/9$ by $1/[2(1+h)]$ to satisfy both constraints and attain the bound. The other angular modes still require separate tests. [Interval certificate](../assets/hopf-paired-ring-certificate.py)
+
 Look closely at the commutator defect $E = 1 + 2xyz - x^2 - y^2 - z^2$: it is no ad hoc polynomial, but the $3 \times 3$ Bargmann–Gram determinant of the three comparison anchors $(1, U, V)$. Whenever the two imaginary axes pull apart from collinearity, $E > 0$ registers the non-vanishing squared bivector area and the constant unit sectional curvature $K \equiv +1$ of $S^3$. The following Lean 4 frozen theorem establishes both geometric laws directly in exact integer and rational arithmetic:
 
 ::: {.theorem #thm-ou-ch02-bargmann-gram title="Nonnegativity of the Three-Anchor Bargmann–Gram Determinant and Unit Sectional Curvature" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.lieTriple_unit_sectional_curvature"}

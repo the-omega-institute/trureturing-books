@@ -233,7 +233,24 @@ C-\frac{b_0}{\pi}\frac{L+\log T-\log(2\pi)+1}{T}
 +\frac{L+\log T-\log(2\pi)}{\pi T^2}W(T)+o(1/L).
 $$
 
-The expansion uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder. The same tail estimate also applies to a clock interrupted by a projection at a path junction.
+The expansion uses the original spectrum's unit total mass. The rejected mass is $O(t)$, so restoring the conditional normalization changes only the higher-order remainder.
+
+<a id="ou-two-clock-jensen-cutoff-proof"></a>
+
+**How high must the zero cutoff be to compare a mixture of spectral readings with a reading at the mean rate?** `MODEL` The two legs have equal durations and use a common rate scale. Assign rates $(0,1)$ or $(1,0)$ with equal probability. Sample one leg, multiply its rate by the common probe delay $t>0$, and read the spectral response at the resulting argument $0$ or $t$. A second protocol applies the mean rate $1/2$ and reads at $t/2$. For fixed spectral width $\eta>0$, the raw paired-zero response is $Y_H(s)=2\sum_{0<\gamma\le H}\cos(s\gamma)/(\eta^2+\gamma^2)$ with positive ordinates counted with multiplicity. The difference in expected readings is $\Delta_H(t)=(Y_H(0)+Y_H(t))/2-Y_H(t/2)$. A single coherent clock accumulating the rates over total delay $t$ would give the endpoint reading $Y_H(t/2)$ for either assignment. Once the cutoff retains a positive ordinate, normalization divides both protocol readings by the same $Y_H(0)>0$.
+
+`ARGUED` Put $L=\log(1/t)$ and take exactly $H=\kappa L/t$ with fixed $\kappa>0$. As $t\downarrow0$,
+$$
+\frac{\Delta_H(t)}{t}=\frac{\log 2}{4}-\frac{1}{2\pi\kappa}
+-\frac{\log L}{2\pi\kappa L}+O_{\eta,\kappa}(L^{-1}).
+$$
+The contrast is eventually positive for $\kappa>2/(\pi\log 2)$ and eventually negative for $0<\kappa\le 2/(\pi\log 2)$. The sign at equality uses the specified exact cutoff. If only $Ht/L\to\kappa$, the first two terms still give the limit.
+
+For the full spectrum $Y=Y_\infty$, the [unit-width expansion at zero delay](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) gives $Y(s)=Y(0)+s\log(s)/2+B s+O(s^2)$. Changing the fixed width changes each weight by $O_\eta(\gamma^{-4})$, so the difference series has a uniformly absolutely convergent second derivative and the expansion still holds. Substituting $t$ and $t/2$ cancels the linear term and gives $\Delta_\infty(t)=t\log(2)/4+O_\eta(t^2)$.
+
+Write $R_H(s)=Y(s)-Y_H(s)$. Applying the multiplicity count $N(x)=x(\log(x/(2\pi))-1)/(2\pi)+O(\log x)$ on $(H,\infty)$ gives $R_H(0)=(\log(H/(2\pi))+1)/(\pi H)+O_\eta(\log H/H^2)$. Both $s=t$ and $s=t/2$ admit the [tail estimates above](appendix-a-window-cutoffs-and-path-memory.md#ou-app-window-tail). One integration by parts in the cosine integral of the smooth main density gives $O(\log H/(sH^2))$. Stieltjes integration by parts against the counting remainder bounds the boundary and differentiated weight terms together by $O_\eta(\log H/H^2+s\log H/H)$. Thus each oscillatory tail is $O_{\eta,\kappa}(t/L)$. Subtract $(R_H(0)+R_H(t))/2-R_H(t/2)$ from the full contrast and use $\log H=L+\log L+\log\kappa$. The threshold tests this combination of preparation and spectral readout. A proper-time interpretation needs an additional calibration.
+
+The same tail estimate also applies to a clock interrupted by a projection at a path junction.
 
 **A corner-projection experiment (model example, ARGUED).** Use the direct route $1\to-j$ of gate $143$ and the broken route $1\to k\to-j$ of two successive gates $210$, with the speed schedules giving equal arrival events and proper times. Carry a coherent clock independent of the spinor motion, with phase advance proportional to proper time. By the frozen classical RH theorem [@thm-ou-ch03-imported-rh], the nontrivial zeros have real part $1/2$. For this clock preparation, assign each signed mode at a positive height $\gamma\le\Gamma$ weight $m_\gamma/(2Z_\Gamma\gamma^2)$, where $m_\gamma$ is analytic multiplicity and $Z_\Gamma=\sum_{0<\gamma\le\Gamma}m_\gamma/\gamma^2$. Project onto the prepared line at the endpoint of the direct route and at both the corner and endpoint of the broken route, leaving the prescribed motion intact. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Gates and speed schedules](ch03-s04-poisson-preparations-and-clock-readouts.md)
 

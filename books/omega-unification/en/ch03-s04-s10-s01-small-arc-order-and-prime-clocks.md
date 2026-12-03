@@ -199,6 +199,43 @@ D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
 $$
 Since $U,V\ge n/2$, the cosine factor is at least $\cos(4/n)$. The exact endpoint-gap criteria for unrestricted and finite references, together with convexity of $G$ and $G(0)=0$, place the fixed ray's minimax error between the unrestricted value and that value times $\sec(4/n)=1+O(n^{-2})$. The bound includes saturation at the envelope radius. To recover the slope to $o(E_n)$, the required accuracy is $\delta=o(n^{-3/2}\log^2 n)$. [Exact spread thresholds in Omega Math](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
 
+### Can rational references calibrate a common unknown gain and offset? {#ou-native-rh-gram-gain-offset}
+
+`MODEL / ARGUED`. Keep the slope envelope $[n-E,n+E]$ with $0<E\le n/2$ and $n\ge2$. Put $A=\arctan u$. A reference at angle $\theta$ reports $y_\theta=B+g\sin^2(A-\theta)$ with fixed unknown $B\in\mathbb R$ and $g\ge g_*>0$. Each reading has absolute error at most $\delta$. Three fixed rational references give minimax slope error of order
+$$
+\min\{E,n^2\delta/g_*\}.
+$$
+Two references can leave an error of order $E$ even with exact readings and adaptive choice of the second reference.
+
+Use the rational rays $(1,0)$, $(0,1)$ and $(1,1)$ at angles $0,\pi/2,\pi/4$. The two linear combinations
+$$
+X=y_{\pi/2}-y_0=g\cos(2A),\qquad
+Y=y_0+y_{\pi/2}-2y_{\pi/4}=g\sin(2A)
+$$
+eliminate the common offset. The two coordinate errors are at most $2\delta$ and $4\delta$. For exact data $g=\sqrt{X^2+Y^2}$ and $u=(g-X)/Y$. With noisy data, write $z$ for the measured pair and $p(u)=(\cos(2\arctan u),\sin(2\arctan u))$. Choose a slope $v$ that maximizes $z\cdot p(v)$ over the allowed interval. It also minimizes the distance from $p(v)$ to $z/g$, so the triangle inequality gives $|p(u)-p(v)|\le 2\sqrt{20}\delta/g_*$. This chord equals $2|u-v|/\sqrt{(1+u^2)(1+v^2)}$, giving an error of at most $\sqrt{20}(1+(n+E)^2)\delta/g_*$. The midpoint of the slope envelope is also an estimate of worst-case error $E$. These two bounds give the claimed upper estimate, including larger noise. For the lower bound under any number of readings, fix $B$ and $g=g_*$. For every reference, differentiation in $u$ gives an absolute derivative at most $4g_*/n^2$. Choose two slopes separated by a sufficiently small multiple of $\min\{E,n^2\delta/g_*\}$. At every reference their midpoint report fits both slopes, including when the references are chosen from earlier reports.
+
+For two exact readings, choose the common first report to be zero. This fixes the second reference even under a deterministic adaptive rule. Write $d_j(u)=\sin^2(\arctan u-\theta_j)$. If the two references are the same projective ray, both reports can be zero at every slope by selecting $B=-g d_1(u)$. Otherwise
+$$
+d_2(u)-d_1(u)=\sin(\theta_1-\theta_2)\sin(2\arctan u-\theta_1-\theta_2).
+$$
+The angular interval for $2\arctan u$ has length less than $\pi$. Hence the difference has at most one zero there. There is a subinterval of slope length at least $E$ on whose interior it has fixed nonzero sign. Choose two slopes in that interior with separation at least $E/2$. Select a common second report with this sign and magnitude at least $g_*$ times the larger of their absolute differences. For each slope separately, choose $g$ as this second report divided by $d_2(u)-d_1(u)$ and set $B=-g d_1(u)$. Both pairs of readings agree exactly, and both gains satisfy the prior.
+
+For the arithmetic envelope $E=E_n$ supplied by the critical-line input, the three calibrated rational references recover the slope to $o(E_n)$ once $\delta/g_*=o(n^{-3/2}\log^2 n)$. The calculation uses the squared Gram reading of the projective rays.
+
+### Can three closely spaced rational references approach all-angle accuracy? {#ou-native-rh-gram-clustered-references}
+
+`MODEL / ARGUED`. Keep the model with a common unknown gain and offset, with integer $n\ge5$, $0<E\le n/2$, $g_*>0$, and absolute error at most $\delta\ge0$ per reading. For two slopes $u,v$, write $t(u)=\arctan(1/u)$, $p(t)=(-\cos2t,\sin2t)$, and $q_\theta=(\cos2\theta,\sin2\theta)$. The difference of their ideal readings is $C-\mathbf d\cdot q_\theta/2$, where $\mathbf d=g p(t(u))-g' p(t(v))$ and the two offsets let $C$ take any real value. Over all angles, minimizing the maximum absolute difference over $C$ gives $\|\mathbf d\|_2/2$. Minimizing further over $g,g'\ge g_*$ gives $g_*|\sin(t(u)-t(v))|$, since
+$$
+\|\mathbf d\|_2^2=(g-g')^2+4gg'\sin^2(t(u)-t(v)),
+$$
+with equality in the minimum at $g=g'=g_*$.
+
+Let $t_0=t(n)$, and $a=\arctan(E/(1+n(n-E)))$. The slope envelope satisfies $|t(u)-t_0|\le a$. Pick an angle $\omega$ with $2a\le\omega\le3a$ and rational $\tan\omega$. Use reference angles $\theta_0+\pi/2,\theta_0+\omega,\theta_0-\omega$, where $\theta_0=\pi/4-t_0$. Since $\tan\theta_0=(n-1)/(n+1)$, the tangent addition formulas make all three references rational rays. Their doubled-angle directions are three distinct points on a unit circle, so exact readings determine the offset and both doubled-angle coordinates.
+
+Write $r=q_{\theta_0}$. Subtracting $-r$ from the two doubled-angle directions near $r$ gives $2\cos\omega$ times two unit vectors at angles $\pm\omega$ relative to $r$. For $t=t(u)>t'=t(v)$, set $m=(t+t')/2$ and $\Delta=t-t'$. The unit vector $p'(m)/2$ makes an angle $-2(m-t_0)$ with $r$, placing it between those two vectors. Expressing it as a nonnegative linear combination and taking the coordinate along $r$ bounds the sum of coefficients by $\sec\omega$. The range of the three doubled-angle readings is therefore at least $2\cos^2\omega$ times $\mathbf d\cdot p'(m)/2$. This projection is exactly $(g+g')\sin\Delta$ for every choice of gains. Optimizing the common constant $C$ makes the maximum reading difference one quarter of the doubled-angle range. Hence the optimized three-reference difference between the slopes is at least $g_*\cos^2\omega\sin\Delta$.
+
+Set $U=n+E$ and $G(h)=g_*\sin(\arctan U-\arctan(U-h))$. Among pairs of slopes a fixed gap $h$ apart, the smallest all-angle difference is $G(h)$, attained at the upper end of the envelope. Let $h_*$ be the largest $h\in[0,2E]$ with $G(h)\le2\delta$. That pair can receive identical midpoint readings at every reference, so every adaptive procedure has worst-case error at least $h_*/2$. Slopes compatible with any three noisy reference readings have diameter at most $h_*\sec^2\omega$. Indeed $G$ is increasing and convex with $G(0)=0$, and $G(h_*)=2\delta$ when $h_*$ lies below saturation. Convexity follows by writing $V=U-h$ and $\Delta=\arctan U-\arctan V$ to get $G''(h)=g_*(2V\cos\Delta-\sin\Delta)/(1+V^2)^2>0$ on the envelope. The midpoint between the infimum and supremum of the compatible slopes has worst-case error at most $\min\{E,h_*\sec^2\omega/2\}$. Since $\omega\le3a=O(E/n^2)$, the relative factor is at most $1+O(E^2/n^4)$. If $2\delta\ge G(2E)$, the two endpoint slopes can give the same readings and the minimax error equals $E$.
+
 ## How large is the set of exceptionally well approximated targets? {#ou-native-coalescing-input-dimension}
 
 `ARGUED` Fix $\sigma\ge0$ in the coordinate frame above. Measure Hausdorff dimension in the ordinary rotation-angle metric. At each candidate's own height $h$, take the two inputs at opening $h^{-\sigma}$ and require the maximum two-input chord error $<h^{-\tau}$ infinitely often, with $\tau>0$. Put $v=\max(0,\tau-\sigma)$. The Hausdorff dimension of the target set is $\min(3,4/v,1+(4-v)/\tau)$, with $4/0=+\infty$, for both native and unrestricted rational candidates. Locally the first-axis reading supplies two coordinates of width $h^{-\tau}$; the residual rotation phase supplies the third coordinate, with width of power $h^{-v}$. [Dimension and rectangular mass transference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
