@@ -553,3 +553,146 @@ A quarter-cycle pulse $z=\pm i$ gives $P=3/4$. The four process states in each t
 **The [quarter-cycle pulse](#mirror-hexagram-first-hit-quarter-phase-catalogue) achieves $3/4$ correctness with a maximally entangled pointer. Can an arbitrary reference improve on this in one traversal?** `MODEL` The sole trigger is still the first equator hit, with one preset phase applied to the polar component. The twelve route classes are equally likely. The observer must guess one full class label and may prepare any joint pointer–reference state.
 
 `ARGUED` Even if the plane is supplied in advance, its four full process matrices belong to one three-dimensional operator space. One matrix entry is the spectator diagonal and the other two are the opposite transfers within the plane. Acting on any one purified input produces four states spanning at most three dimensions. Their average correct-label probability is bounded by the sum of the four measurement effects' traces on that space divided by four, hence by $3/4$. Increasing the reference dimension leaves the bound unchanged. The [constructed readout](#mirror-hexagram-first-hit-quarter-phase-catalogue) attains $3/4$ on every class and therefore also maximizes worst-case correctness. Reversing both waypoints still gives the same process label.
+
+## Two-traversal readings, input correlations and common reversal
+
+<a id="mirror-hexagram-two-traversals-exact-order-class"></a>
+
+**If the same unknown route can be used twice, can all twelve classes be decoded exactly beyond the [one-traversal bound of $3/4$](#mirror-hexagram-all-inputs-first-hit-bound)?** `MODEL` Send one three-dimensional pointer on each traversal. Apply the first-equator phases $+\mathrm i$ and $-\mathrm i$, where $\mathrm i$ denotes the imaginary unit. Prepare the two inputs and a reference as $\sum_{a,b}\sqrt{W_{ab}}\,|a,b\rangle|a,b\rangle_R$, indexed by the three coordinate axes. Give every diagonal pair $W_{aa}=1/12$ and each of the six off-diagonal pairs weight $1/8$. The weights sum to one. Keep the reference until the joint endpoint measurement.
+
+`ARGUED` Within a plane give the two plane axes values $e=1,-1$ and the spectator value zero. By the [two order matrices](#mirror-hexagram-first-hit-all-ordered-classes), the four classes relative to one fixed class have input phases $\mathrm i^{m e(a)}$ for $m=0,1,2,3$. The second pulse is conjugated, so the two uses together give $\mathrm i^{m(e(a)-e(b))}$. The difference is uniform modulo four: the three diagonal cells give residue zero total weight $1/4$, the two ordered cells between the plane axes give residue two weight $1/4$, and the remaining four cells give residues one and three weight $1/4$ each. The four characters are orthogonal, so the four joint outputs in a plane are pairwise orthogonal.
+
+Different coordinate planes implement different transpositions. Their output labels differ on every common input basis vector, and retaining the reference makes the corresponding joint states orthogonal as well. Thus one endpoint projection decodes all twelve classes when the same unknown class is used twice with calibrated phases and reference. Simultaneous reversal of the two waypoints still belongs to the same class.
+
+<a id="mirror-hexagram-two-cut-required-input-correlations"></a>
+
+**Are the correlated input weights in the [exact two-traversal readout](#mirror-hexagram-two-traversals-exact-order-class) necessary?** `MODEL` Keep the conjugate quarter-cycle pulses at first equator passage and allow a general parallel input. Purify it with a reference. Let $W_{ab}$ be the joint probabilities of the two pointers' coordinate labels. Perfect decoding of all twelve classes requires four mutually orthogonal joint outputs within each plane.
+
+`ARGUED` Within a plane every relative process is diagonal in the input basis, so orthogonality depends only on $W$. Vanishing of the nonconstant Fourier coefficients is equivalent to uniformity of $e(a)-e(b)$ modulo four. For plane axes $i,j$ and spectator $k$, residue zero gives $\sum_a W_{aa}=1/4$, residue two gives $W_{ij}+W_{ji}=1/4$, and residue one gives $W_{ik}+W_{kj}=1/4$. Apply these equations in all three planes. Put $D_{ab}=W_{ab}-1/8$ for $a\ne b$. Then $D_{ab}=-D_{ba}$, and the remaining equations give $D_{ik}=D_{jk}$, $D_{ij}=-D_{jk}$ and $D_{ij}=D_{ik}$. Every off-diagonal cell is thus exactly $1/8$. The diagonal cells may be nonnegative with total $1/4$. These weights suffice when orthogonal reference labels record the input pair coherently.
+
+Independent preparations would give $W_{ab}=p_aq_b$. Equal positive values for all off-diagonal cells force both marginals to be uniform, giving $1/9$ in each cell, incompatible with $1/8$. This proves a cross-traversal correlation requirement for this parallel readout.
+
+<a id="mirror-hexagram-controlled-spin-lifts-common-reversal"></a>
+
+**The [two pointer traversals](#mirror-hexagram-two-traversals-exact-order-class) identify twelve classes. How can the observer distinguish the two histories obtained by reversing both waypoints?** `MODEL` Common reversal preserves the pulsed pointer transport and sends the oriented bisector $w$ to $-w$. In a fixed spin frame the spin operations $S_w=-w$ and $S_{-w}=-S_w$ differ by an overall sign. If only the endpoint channel is available, every fixed number of channel calls with an auxiliary system gives identical statistics, since a channel is insensitive to the operator's common phase.
+
+`ARGUED` Add a calibrated spin bypass during the first traversal. For control zero, send the spin through an identity reference arm. For control one, transport it along the unknown route. In both arms the pointer traverses the prescribed route and receives its pulse. Start the control in equal superposition and align the branch clocks and auxiliary records. For spin input $\psi$ the additional state at the end is $(|0\rangle\psi+|1\rangle S_w\psi)/\sqrt2$ and can be held alongside the pointer outputs. Once the twelve-class label has been decoded, select a representative orientation $w_0$ and apply $S_{w_0}^\dagger$ on control one. The control then reads plus for the representative and minus for common reversal. The two outcomes are orthogonal, resolving all twenty-four signed histories within the same two traversals in this reference setting. An unknown fixed bypass phase can absorb a change of orientation by shifting by $\pi$, so the result requires phase calibration.
+
+## Rejection rates with fixed and moving zero cutoffs
+
+<a id="mirror-hexagram-two-quarter-pulse-rh-noise"></a>
+
+**When the [two-traversal decoder](#mirror-hexagram-two-traversals-exact-order-class) sees two imperfect pulses driven by a common zero clock, which labels can be confused?** `MODEL` Keep the ideal weights and endpoint projections, and apply the conjugate pulses $\mathrm i e^{i\delta}$ and $-\mathrm i e^{-i\delta}$ with $\delta=g\gamma$. Draw a signed zero with the [full-spectrum Poisson weights](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). Phases preserve each plane's support, so no event moves to a different plane.
+
+`ARGUED` Take the route starting on the $i$ axis. Group the nine input cells by $e(a)-e(b)$ modulo four. Their noise-weighted amplitude sums are
+$$
+\frac14,\qquad \frac{1+e^{i\delta}}8,\qquad \frac{\cos\delta}4,\qquad \frac{1+e^{-i\delta}}8 .
+$$
+The four in-plane readout amplitudes are the discrete Fourier transform of these entries. The label two positions from the true one has zero amplitude in every trial because the even and odd groups have equal sums. Pairing positive and negative zeros makes the two neighbors equiprobable. Put $F_1=F_\eta(g),F_2=F_\eta(2g)$. The per-trial probabilities are
+$$
+P_{\rm correct}=(3+4F_1+F_2)/8,\quad
+P_{\rm each\ neighbor}=(1-F_1)/8,\quad
+P_{\rm opposite}=0,\quad P_{\rm reject}=(3-2F_1-F_2)/8 .
+$$
+They sum to one. The correct and rejection probabilities meet their first positive prime corner at $g=(\log2)/2$, with derivative jumps $+\eta\log2/(4Z\sqrt2)$ and its negative. The neighboring labels first meet a positive corner at $\log2$. These gain locations use the full-spectrum explicit formula. A finite zero table gives smooth readings.
+
+<a id="mirror-hexagram-neighbor-rejection-region"></a>
+
+**Which noise models can be checked from one gain setting in the [two conjugate-pulse experiment](#mirror-hexagram-two-quarter-pulse-rh-noise)?** `MODEL` Allow an arbitrary symmetric calibration phase $\delta$. Write $N$ for the summed probability of the two neighbors, $R$ for rejection and $X=1-\cos\delta\in[0,2]$. The port formulas give
+$$
+\mathbb E X=4N,\qquad \mathbb E X^2=4(3N-R).
+$$
+
+`ARGUED` The moment bounds $(\mathbb EX)^2\le\mathbb EX^2\le2\mathbb EX$ place every readout in
+$$
+0\le N\le\tfrac12,\qquad N\le R\le3N-4N^2 .
+$$
+Both boundaries are attainable. For the lower boundary take phases zero and $\pi$ with probability $2N$ on $\pi$. For the upper boundary keep the cosine equal to $1-4N$ and choose opposite phases symmetrically. Mixing the two laws at the same $N$ fills the entire interval between the boundaries. The ports therefore measure the cosine-deficit variance $4(3N-R-4N^2)$, although multiple phase laws can give the same interior probability pair. The paired zero clock obeys this feasibility test at every gain.
+
+<a id="mirror-hexagram-only-rejection-recovers-zero-clock"></a>
+
+**Can the observer recover the zero clock using only the rejection flag of the [two-traversal reader](#mirror-hexagram-two-quarter-pulse-rh-noise)?** `MODEL` Keep the same symmetric frequency law at every gain and set $D(g)=1-F(g)$. The rejection probability $R(g)=[2D(g)+D(2g)]/8$ is common to all twelve true route labels. The identity of a wrong neighboring label may be discarded.
+
+`ARGUED` Solve for $D(g)=4R(g)-D(2g)/2$ and iterate to obtain
+$$
+D(g)=4\sum_{j=0}^{m-1}(-1/2)^j R(2^jg)+(-1/2)^m D(2^m g).
+$$
+The last term has magnitude at most $2^{1-m}$. With absolute error at most $\epsilon$ on every measured rejection probability, omitting the last term gives error at most $8(1-2^{-m})\epsilon+2^{1-m}$ and requires gains through $2^{m-1}g$. Exact rejection probabilities at all positive gains recover $F$. A symmetric probability law is uniquely determined by its characteristic function.
+
+For the [full-spectrum Poisson zero clock](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), take an integer $n\ge2$. At $g=\log n$ the fundamental and doubled frequencies sample $n$ and $n^2$. The rejection curve's right-minus-left derivative jump is $-\eta[\Lambda(n)/\sqrt n+\Lambda(n^2)/n]/(4Z)$. Both terms can be checked with the same arithmetic function. If $n$ is not a prime power the derivative is continuous there.
+
+<a id="mirror-hexagram-rejected-fraction-small-gain"></a>
+
+**At small gain the [two-traversal reader](#mirror-hexagram-two-quarter-pulse-rh-noise) rarely errs. Among the erroneous trials, does a fixed zero table give the same rejection share as the full zero clock?** `MODEL` Let $N$ be the total probability of either neighboring label and $R$ the rejection probability. Put $D(g)=1-F(g)$. The port probabilities give $N=D(g)/4$ and $R=[2D(g)+D(2g)]/8$. Wherever $D(g)>0$, the rejection share among errors is
+$$
+\frac{R}{R+N}=\frac{2+r}{4+r},\qquad r=\frac{D(2g)}{D(g)} .
+$$
+
+`ARGUED` For any symmetric phase sampling, $1-\cos(2x)=2(1-\cos x)(1+\cos x)$ implies $0\le r<4$. The upper bound is strict when $D(g)>0$ since every sample contributing positive weight has $\cos x<1$. For a fixed finite table with positive second moment $V$, $D(g)=Vg^2/2+O(g^4)$, so the rejection share tends to $3/4$ as the gain vanishes. The full Poisson-weighted paired spectrum has the small-gain cusp $D(g)\sim c_\eta |g|\log(1/|g|)$, giving $r\to2$ and a rejection share of $2/3$. The total error probabilities vanish in both cases while their internal proportions retain the effect of truncation.
+
+<a id="mirror-hexagram-moving-zero-cutoff-crossover"></a>
+
+**Can the [finite-table and full-spectrum rejection shares](#mirror-hexagram-rejected-fraction-small-gain) be joined by a computable limit as the zero table grows?** `MODEL` Keep signed ordinates through height $H$, normalize by their total mass $Z_H$, and fix the Poisson width $\eta>0$. Take $g\downarrow0$ with $gH\to a$ for $0<a<\infty$. Compare $g$ and $2g$ using the same table. Define
+$$
+J(a)=\int_0^a\frac{1-\cos u}{u^2}\,du .
+$$
+
+`ARGUED` Pairing gives $D_H(g)=1-F_{\eta,H}(g)$ as $2\eta/Z_H$ times the positive-ordinate sum $\sum_{\gamma\le H}(1-\cos(g\gamma))/(\eta^2+\gamma^2)$. The leading Riemann–von Mangoldt count is $T\log T/(2\pi)$. Restrict $u=g\gamma$ to $[\epsilon,a]$. The rescaled counting measure $g\,dN(u/g)/\log(1/g)$ converges weakly there to $du/(2\pi)$. Near zero, $1-\cos(g\gamma)\le g^2\gamma^2/2$ bounds the omitted part by $O(\epsilon)$ in the upper limit after division by $g\log(1/g)$. Take $g$ to zero and then $\epsilon$ to zero, using $Z_H\to Z$. Thus
+$$
+\frac{D_H(g)}{g\log(1/g)}\ \longrightarrow\ \frac{\eta}{\pi Z}J(a),\qquad
+\frac{D_H(2g)}{D_H(g)}\ \longrightarrow\ r(a)=\frac{2J(2a)}{J(a)} .
+$$
+The rejection share among errors tends to $(2+r(a))/(4+r(a))$. As $a\downarrow0$, $J(a)\sim a/2$ gives the limit $3/4$. As $a\to\infty$, $J(\infty)=\pi/2$ gives $2/3$. Each finite positive $a$ yields a share strictly between them.
+
+## Complete polynomial invariants for native bilateral orbits {#ou-hurwitz-native-orbit-invariants}
+
+Let $H$ be the 24 Hurwitz units, acting bilaterally by $q\mapsto a q\bar b$ for $a,b\in H$. Simultaneous negation of the two factors gives the same action. The resulting group $\Gamma$ has order $288$. Put $P_d(q)=\sum_{h\in H}\langle h,q\rangle^d$ for $d=2,6,8,12$, and take the two degree-twelve polynomials
+
+$$
+\Delta_S=wxyz\prod_{\epsilon\in\{\pm1\}^3}(w+\epsilon_1 x+\epsilon_2y+\epsilon_3z)/2^8,\qquad
+\Delta_L=\prod_{0\le i<j\le3}(q_i^2-q_j^2).
+$$
+
+Two spinors belong to one native orbit if and only if all six values agree. The same criterion applies to normalized rays because $-I\in\Gamma$. The power sum $P_6$ retains the sixth-moment reading already used above.
+
+The short roots $H$ and the long roots $\{\pm e_i\pm e_j:i<j\}$ form the $F_4$ root system. Each reflection changes the sign of the discriminant for its own root type and preserves the other. The sign follows by crossing its reflecting hyperplane away from all other hyperplanes. The joint character is surjective onto $\{\pm1\}^2$, so its kernel in the Weyl group has order $1152/4=288$.
+
+To identify the kernel, note that the pair of short reflections at $h$ and $1$ has bilateral action $(h,h^{-1})$. Combining these pairs and comparing with the pair for a product produces commutators in either factor. The Hurwitz commutator group is the eight coordinate units $Q_8$. The quotient $H/Q_8$ is cyclic of order three, and conjugation by $u=(1+i+j+k)/2$ cycles $i,j,k$, giving commutators that generate $Q_8$. The short reflection pairs therefore give $Q_8\times Q_8$ and the anti-diagonal in $(H/Q_8)^2$. The two long reflections with normalized axes $(1+i)/\sqrt2$ and $(1+j)/\sqrt2$ give the pair $((1+i-j-k)/2,(1-i+j-k)/2)$. Both factors are conjugates of $u$, giving the diagonal in $(H/Q_8)^2$. Together they generate all native actions inside the kernel, whose order proves equality.
+
+The four $P_d$ are Weyl-invariant because the Weyl group permutes $H$. Their Jacobian determinant at $(1,2,3,5)$ is $329986597248000000$. They are algebraically independent, and their degrees match the four basic invariant degrees of $F_4$. The polynomial invariant theorem for reflection groups and equality of graded dimensions show that they generate the Weyl invariants $A=\mathbb R[P_2,P_6,P_8,P_{12}]$. [Exact Jacobian, reflection signs and Hilbert series](../replay/hurwitz-native-orbit-invariants.py)
+
+Decompose a $\Gamma$-invariant polynomial by the four characters of the quotient. A polynomial transforming by the short-root sign vanishes on every short reflecting hyperplane, so their distinct linear factors divide it. After dividing by $\Delta_S$ it is Weyl-invariant. The same argument for the long-root sign and the product sign gives
+
+$$
+\mathbb R[q]^\Gamma=A\oplus A\Delta_S\oplus A\Delta_L\oplus A\Delta_S\Delta_L.
+$$
+
+This proves the six-generator invariant algebra. For orbit separation, the $P_d$ determine the Weyl orbit because polynomial invariants separate finite group orbits. If $gq=q'$ and both discriminant values agree, any nonzero discriminant forces the corresponding sign of $g$ to be positive. For each vanishing discriminant, a reflection of that type fixes $q$ and can correct its sign on the right. The corrected transformation lies in $\Gamma$. Accordingly a Weyl orbit splits into four native orbits away from both mirror sets, into two when exactly one discriminant vanishes, and into one when both vanish.
+
+The Jacobian of the four $P_d$ is $-55987200\,\Delta_S\Delta_L$. Its determinant has degree $24$ and changes sign under every root reflection, so it is divisible by the product of the 24 reflecting factors. The constant follows from the same evaluation at $(1,2,3,5)$. At a point on exactly one reflecting hyperplane the determinant has a simple zero. The Jacobian has rank three there because rank at most two would make its determinant derivative vanish. Its kernel is the normal line by reflection symmetry. The differential of the vanishing discriminant is nonzero on this line. The six invariant coordinates therefore have full differential rank both off the mirrors and at points on a single mirror.
+
+Degree twelve is also the least degree cap for polynomial orbit separation. Below it every invariant lies in $A$ and is constant on a whole Weyl orbit, which has four native orbits off the mirrors. At a rank-two intersection the joint reflection signs identify the exact transverse equivalence. The Weyl stabilizer is generated by the reflections through the point. For two orthogonal mirrors of different types its stabilizer is $A_1\times A_1$ and the kernel is trivial. For an $A_2$ subsystem the three mirrors have one type and the native stabilizer is the order-three rotation group on the normal plane. For $B_2$ the four mirrors alternate types and the native stabilizer is the order-two rotation group. The normal complex coordinate is identified under the corresponding rotations, with $z^3$ or $z^2$ as a separating normal coordinate in the two nontrivial cases.
+
+The differential rank of the six readings at $q$ equals the dimension fixed by the native stabilizer. Every invariant gradient there is fixed. Conversely, let $\ell$ be a fixed covector. Multiply $\ell(x-q)$ by $\prod_{y\ne q}\|x-y\|^2/\|q-y\|^2$, using the other points of the native orbit. The gradient at $q$ is $\ell$ and vanishes at every other orbit point. Averaging the polynomial over the native group yields an invariant with gradient a positive multiple of $\ell$. Since the six coordinates generate the algebra, their differentials span the fixed covectors. Thus the mixed orthogonal case has full rank, while $A_2$ and $B_2$ lose the two transverse directions at linear order.
+
+### Native equivalence from four squared spatial readings
+
+Write $R_q$ for the unit spinor's spatial frame and $B_{ij}=(R_q)_{ij}^2$. The native spatial rotations are cyclic coordinate permutations with even sign flips. Thus equivalent spinors have squared matrices related by independent row and column cycles. The converse holds, including zero entries.
+
+After the cycles, take two proper rotations $R,S$ with identical magnitudes and put the sign $S_{ij}/R_{ij}$ on each nonzero entry of their bipartite row-column support graph. Two rows can share zero, two or three nonzero columns by orthogonality. With two, their signed products have opposite signs. With three, the largest positive magnitude is the sum of the other two, so the signed product pattern is determined up to an overall sign. Therefore every four-cycle in the support graph has sign product one. A chordless six-cycle would leave two rows with just one shared column, which is impossible. Signs on edges thus factor into vertex signs, giving $S=\operatorname{diag}(r)R\operatorname{diag}(c)$. The two sign matrices have equal determinant, since both frames are proper. If both determinants are negative, negate both sign vectors to make both matrices proper. These are native even sign flips, and their lifts leave at most a central spin sign, which is also native.
+
+The upper left $2\times2$ block of $B$ determines all other entries by the row and column sums. Four is minimal among fixed placements of squared entries. Up to arbitrary row and column permutations and transposition, triples have four shapes. Using one-based entry indices, quaternions $(2,2,2,2)$ and $(2,1,2,1)$ agree on $(11,12,13)$ and on $(11,12,23)$. Quaternions $(2,2,0,0)$ and $(2,1,0,0)$ agree on $(11,12,21)$. Quaternions $(2,2,2,1)$ and $(2,2,2,-1)$ agree on $(11,22,33)$. Each is normalized separately and no pair has equal row-column cyclic signatures. Arbitrary index permutations normalize the cyclic groups. They preserve proper frames after sign corrections, which preserve all squares. [Exact replay for all 84 placements](../replay/hurwitz-native-squared-frame-equivalence.py)
+
+Each product $q_iq_j$ of unit quaternion coordinates is an affine expression in the signed entries of $R_q$. Pairing factors expresses the five nonradial invariant polynomials on the unit sphere with degree at most six in the signed spatial entries. This cap is least for polynomial invariant separation, since degree at most five would pull back to degree at most ten in quaternion coordinates.
+
+### Sharp stability of the squared readings
+
+Let $\delta$ be the smallest maximum entrywise difference of the squared matrices after row and column cycles, and let $d$ be the minimum Frobenius distance of the frames after native bilateral actions. Then $d\le C\delta^{1/3}$ for an absolute constant. The same power holds from the four-entry reconstruction since row and column sums amplify errors by only a bounded factor.
+
+It suffices to prove the bound locally near each common limiting frame. Compactness reduces any failure to pairs with equal limiting squares. The exact sign factorization aligns these limits by fixed native sign matrices. For connected support there is at most one zero entry. Two zeros in the same row or column split off a coordinate. Two in different rows and columns force further zeros by orthogonality. The differential of the squared-entry map therefore has kernel supported on at most one entry. A rank-one variation cannot lie in the tangent space, since multiplying it by the transpose of the frame would give a nonzero rank-one skew matrix. The local inverse is Lipschitz in this case.
+
+For a nontrivial $2\times2$ block and a single coordinate, change common axes to write the limiting quaternion as $(w,0,0,z)$ with $wz\ne0$ and nonzero frame diagonals. Nearby squared diagonals determine the four squared spin coordinates to $O(\delta)$, with the known diagonal signs. In particular $w,z$ are determined to $O(\delta)$. The squared entry $R_{13}^2=4(xz+wy)^2$ also determines $xy$ to $O(\delta)$. These data determine the rank-one tensor of $(x,y)$ to $O(\delta)$. Its vector is determined up to simultaneous sign to $O(\delta^{1/2})$. Indeed $\|uu^{\mathsf T}-vv^{\mathsf T}\|_F^2=(\|u\|^2-\|v\|^2)^2+2(\|u\|^2\|v\|^2-(u\cdot v)^2)$. The common sign flip is native.
+
+For a signed permutation limit, change common axes to the identity and choose the lifts with positive $w$. The squared diagonals again give the squared spin coordinates to $O(\delta)$. The relation $R_{21}^2-R_{12}^2=16wxyz$ determines $xyz$ to $O(\delta)$. If all three imaginary magnitudes exceed a sufficiently large multiple of $\delta^{1/3}$ in both frames, their product signs agree and an even sign flip aligns all three. Otherwise align the other two signs by an even flip. The unmatched coordinate is $O(\delta^{1/3})$ in both frames. This proves the uniform bound via the three local cases.
+
+For sharpness take opposite rotations of small angle $t$ about $(1,2,3)/\sqrt{14}$. Their square readings differ by $O(t^3)$, as the quadratic terms agree. A native bilateral action that can bring the frames close must fix the identity in the limit, so it acts by tetrahedral conjugation on the axis. No such rotation reverses this axis, since the distinct coordinate magnitudes would require three sign changes with no permutation. Finiteness gives $d\gg t$, excluding any exponent larger than $1/3$.

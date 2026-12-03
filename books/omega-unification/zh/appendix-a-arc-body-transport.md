@@ -144,15 +144,13 @@ $$
 
 ### 固定原时钟下的闭增量限制 {#ou-body-fixed-raw-clock-path-boundary}
 
-`ARGUED` 在固定 65/66 地址 `MODEL` 内，固定 $H>0$。允许任意种子律及任意相关的完整持久 RH 标记、当前合法边和年龄准备，年龄可取 $[0,\tau)$ 任意值，屋顶端点按下一边读取；端点可零运动等待。每边仍在原屋顶 $-\log u$ 内恒角速走最短有符号弧。模型序列可改变有限正增益、逐点有限严格正的 Borel 权重、准许的完整出现律及这些准备，无共同界；全部地址、符号、重数保留，每个高度有限，标记只抽一次，不截断、刷新、重置种子或另加空间连接线。
+`ARGUED` 在固定 65/66 地址 `MODEL` 内，固定 $H>0$。允许任意种子律及任意相关的完整持久 RH 标记、当前合法边和年龄准备，年龄可取 $[0,\tau)$ 任意值，屋顶端点按下一边读取；端点可零运动等待。比较针对全虚部 $d=3$ 实际体，不转移至选定 $d=2$ 纺锤。每边仍在原屋顶 $-\log u$ 内恒角速走最短有符号弧。模型序列可改变有限正增益、逐点有限严格正的 Borel 权重、准许的完整出现律及这些准备，无共同界；全部地址、符号、重数保留，每个高度有限，标记只抽一次，不截断、刷新、重置种子或另加空间连接线。
 
 令 $V_T=\ker(T-I)$，对字面移动地址取并，不含保持用恒等。$E,E^{-1}$ 固定同圆，故两套字母共用 $\Sigma=\bigcup_T\widehat\rho(V_T\cap S^3)$。置 $d(x)=\operatorname{dist}(x,\Sigma)$、$B=5\sqrt{10}$、$m_{s,t}=\min_{r\in[s,t]}d(X_r)$。所有这些路径满足 $m_{s,t}|X_t-X_s|\le B(t-s)$，从而两时刻对落在闭集
 
 $$
 \mathcal R_h=\{(x,y):d(x)^2\le4Bh\ \text{或}\ d(x)|y-x|\le2Bh\}.
 $$
-
-因此 $\mathcal P_H=\{X:(X_s,X_t)\in\mathcal R_{t-s},\ \forall s<t\}$ 在一致拓扑下闭；这些律及其一致路径弱极限赋予它概率一，不预断紧性或极限存在。
 
 **固定圆与弧内速度。** 原生作用固定二平面、在垂直平面转 $2\pi/3$，位移因子为 $\sqrt3$；$E^{\pm1}$ 固定 $\operatorname{span}\{1,i\}$，位移因子为 $2/\sqrt5$。故统一下界 $\sigma_*=2/\sqrt5$，未把稠密 $\Gamma$ 轨道当作有限集。注册为 $\widehat\rho(a+b)=((1+|b|-|a|)/2,ab/(1+|a|+|b|))$。球面点距为 $e$ 时，首分量差至多 $e/\sqrt2$；向量分子差至多 $\sqrt2e$、模至多 $1/2$，分母至少一、差至多 $\sqrt2e$，故向量分量差至多 $3e/\sqrt2$，给出全局 Lipschitz 常数 $L_R=\sqrt5$，含反足代表与两尖端。
 
@@ -162,7 +160,7 @@ $$
 
 又 $\tau=\int_0^\alpha\tan v\,dv\ge\alpha^2/2$，注册速度至多 $2L_R/\alpha$。当前点距 $\Sigma$ 至少 $\delta>0$ 时，速度至多 $B/\delta$，该整边时长至少 $\delta^2/25$。这是整边界，非余时界：均匀年龄下余时小于 $\varepsilon<\tau$ 的概率为 $\varepsilon/\tau$，余段保留原速度。逐词不爆炸使有限时段仅有有限接合，逐段积分速度即得乘积界；等待贡献零，$m_{s,t}=0$ 时自动成立。整边界也排除远离 $\Sigma$ 的累积，含首尾余段、尖端、相关截取与完整标记混合，无需有限完成强度。$u=1$ 仍排除；$u\downarrow0$ 时速度趋零，负重叠仍不放行。
 
-**闭限制与目标见证。** 若 $d=d(X_s)>0$，首次离起点 $d/2$ 前速度至多 $2B/d$，故首次到达至少耗时 $d^2/(4B)$。于是 $d^2>4Bh$ 时位移至多 $2Bh/d$，其余落在 $\mathcal R_h$ 第一支。两支均闭、时刻求值连续，故 $\mathcal P_H$ 为闭逆像之交；Portmanteau 将概率一传至弱极限。这里使用共同闭限制，并非有限变差或稠密零测包络的闭包。
+**闭限制与目标见证。** 若 $d=d(X_s)>0$，首次离起点 $d/2$ 前速度至多 $2B/d$，故首次到达至少耗时 $d^2/(4B)$。于是 $d^2>4Bh$ 时位移至多 $2Bh/d$，其余落在 $\mathcal R_h$ 第一支。定义 $\mathcal P_H=\{X:(X_s,X_t)\in\mathcal R_{t-s},\ \forall s<t\}$。两支均闭、时刻求值连续，故它在一致拓扑中为闭逆像之交；这些路径律给它概率一，Portmanteau 将此性质传至弱极限，不预断紧性或极限存在。这里使用共同闭限制，并非有限变差或稠密零测包络的闭包。限制依赖固定有限字母的正横向因子与原恒速屋顶；多读相位仍不重计屋顶。
 
 固定[三维法线时间目标及其完整密度证明](appendix-a-actual-body-transport.md#ou-boundary-native-literal-arc-pair)：$M=[-L,L]\times S^2$，$0<L<\pi/(4\sqrt2)$，$g=du^2+f^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$，$a=2+(2f+1)^2/f^2$，嵌入 $X=(J(u),f(u)v)$、$J=(1+\sqrt2\sin(\sqrt2u))/2$。生成元为 $a^{-1}\Delta_g$，两截面取 Neumann 条件。所引证明以 $\widetilde g=ag$ 化为光滑漂移 Laplacian，并核对紧致、完备、光滑边界与正系数，得到任意初律在正时的体积密度，故正时在内部且避开 $\Sigma$，无需热核严格正。
 
@@ -172,11 +170,7 @@ $$
 
 给定目标及 $s\in(0,H)$，选小 $h>0$ 使目标期望大于 $1/2$，再对模型序列固定此 $h$，即排除两时刻律及一致路径收敛。取 $s=H/2$、$h_j\downarrow0$，目标的 $\mathcal P_H$ 概率被各 $\mathcal R_{h_j}$ 概率控制，故为零，覆盖所有目标初律。
 
-此限制使用固定有限字母的正横向因子和原恒速屋顶。[变化法线网格](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)、[微小法线环](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits)、改速或外部加速另有合同；多读相位仍不重计屋顶。原 64 地址的任意速度结论及稠密未计时包络保留原范围。比较针对全虚部 $d=3$ 实际体，不转移至选定 $d=2$ 纺锤。下节改变字母，同时保持原钟。
-
 ### 保留原生地址的缩小旋子与原始钟极限 {#ou-body-retained-native-raw-limit}
-
-六个趋近恒等的旋子与完整原生 64 地址共存时，原始钟下的路径极限取决于准备。未条件化的平稳悬挂在对数增益下按标记分成扩散与冻结两支；若逐标记条件于当前新增边，则所有固定标记在有限时窗都趋于同一扩散，而且高标记在一段对数增长的原始时间内仍远离其平稳空间律。下面先证明平稳两支，再用离散停时估计量化共同准备与平稳准备的差别。
 
 `MODEL` 每个有限阶段使用实的有符号 $S^3$、$w=1$ 和下述逐标记准备。有理 $0<\epsilon<1$，置 $\delta=2\arctan\epsilon$、$c=\cos\delta=(1-\epsilon^2)/(1+\epsilon^2)$、$b=-\log c$。完整字面多重集 $\mathcal A_{70,\epsilon}$ 含八个实部 $1/2$ 三爻半单位的全部 64 对 $q\mapsto Aq\bar B_0$，再各加一次
 
@@ -188,17 +182,7 @@ $$
 
 `ARGUED` 固定任意 $0<T<\infty$。取 $z=\lambda\epsilon^{-3/2}$ 时，每个固定有限 $\lambda>0$ 的平稳路径在 $C([0,T],S^3)$ 的一致度量下趋于 Haar 平稳、生成元为 $\Delta_{\rm round}/3$ 的 Brownian 运动 $B$；完整持久出现律的联合极限为 $p\otimes\operatorname{Law}(B)$。
 
-另预先固定有限 $\Lambda_*>0$，不在原绝对高度支撑内，且原出现概率在其两侧均为正。这样的选择存在：正、离散、无界的出现支撑有两个不同高度，可数支撑不能填满两者间的实区间，故其中可取不在支撑的数；两个出现各自的正概率保证两侧质量为正。指定数值时仍须核对夹持条件，这里不指定数值零点界。`MODEL` 改取 $\kappa_\epsilon=\log(1/\epsilon)/(\Lambda_*\epsilon^2)$、$z=\lambda\kappa_\epsilon$。对每个固定有限标记，一致连续路径极限为
-
-$$
-\mathcal L_\lambda=
-\begin{cases}
-\operatorname{Law}(B),&0<\lambda<\Lambda_*,\\
-\operatorname{Law}(s\mapsto Q),\quad Q\sim\mu_F:=\frac1{64}\sum_{a\ \mathrm{native}}\sigma_{F_a},&\lambda>\Lambda_*.
-\end{cases}
-$$
-
-这里 $F_a=\ker(a-I)\cap S^3$，$\sigma_{F_a}$ 为归一化圆弧长，求和按字面地址计，重合圆也不去重。等号不在陈述内。两种增益下，同一屋顶偏置整链的任意当前相位选择均保留极限；只有均匀年龄保证有限阶段平稳。结论不涵盖任意种子或随 $\epsilon$ 变化的标记。
+另预先固定有限 $\Lambda_*>0$，不在原绝对高度支撑内，且两侧原出现概率均为正。正、离散、无界支撑中可取两个不同高度，再于其间避开可数支撑，便有这种阈值；指定数值仍须核对夹持条件。`MODEL` 改取 $\kappa_\epsilon=\log(1/\epsilon)/(\Lambda_*\epsilon^2)$、$z=\lambda\kappa_\epsilon$。`ARGUED` 对每个固定有限标记，平稳一致路径极限在 $0<\lambda<\Lambda_*$ 时为 $B$，在 $\lambda>\Lambda_*$ 时为常路径 $s\mapsto Q$，其中 $Q\sim\mu_F=64^{-1}\sum_{a\ \mathrm{native}}\sigma_{F_a}$、$F_a=\ker(a-I)\cap S^3$，$\sigma_{F_a}$ 为归一化圆弧长。求和保留字面重复；等号、任意种子和变化标记不在陈述内。记这两个路径律为 $\mathcal L_\lambda$。相位替换的范围在下面统一处理。
 
 **几何、归一化与准备。** 置 $s=(1+i+j+k)/2$。直接乘法给出 $s^3=-1$，且 $s$ 的共轭循环 $i,j,k$，故三个互异陪集 $H=Q_8\cup Q_8s\cup Q_8s^2$ 构成 24 元 Hurwitz 群，元素恰为八个轴向单位与十六个带符号半单位。原生词均在 $G=(H\times H)/\{\pm(1,1)\}$ 内，有符号轨道至多 288 点。因 $A,B_0$ 实部同为 $1/2$，取 $A=dB_0\bar d$ 并换元 $q=dy$，原生作用共轭为 $y\mapsto B_0y\bar B_0$：固定二平面 $V_a$，在其垂直平面转 $2\pi/3$。因此 $x_a=|P_{V_a^\perp}q|^2$ 给出 $u_a=1-3x_a/2$。
 
@@ -234,8 +218,6 @@ $$
 
 对一个固定圆，$x=|P_{V^\perp}q|^2$ 满足 $\Delta x=4-8x$、$|\nabla x|^2=4x(1-x)$，故 $(\Delta/3)(-\log x)=4/3$。将 $B$ 停在 $x\le\eta^2$ 的首次到达，局部化 Itô 公式和非负性给出概率上界 $[-\log x(q)+4T/3]/\log(\eta^{-2})$，初点在管内时该界亦至少为一。Haar 初态下 $\mathbb E[-\log x]=1$。令 $\eta\downarrow0$，每个离圆初态均不击中该圆，有限并 $F=\bigcup_aF_a$ 亦为极集。这是击中估计，非零体积推论；它本身不控制增长时窗。
 
-低支的整路径极限可由下述共同准备的有限步耦合直接得到：逐标记条件于当前新增边后，完整核在每个固定时窗与 $Y_\epsilon$ 的路径 TV 距离趋零；未条件化平稳律的当前原生概率 $R_N/R\to0$，故其全路径律具有相同极限。这个推论使用相同当前边、年龄和完整未来核，并非把条件于耦合成功的参照误当成 Haar。
-
 **高支的切换通量与整路径冻结。** 设 $I=\int NS/(N+S)\,dm$。在平稳历元顶点 $q$，逆边详细平衡使入边类型概率为 $N/(N+S),S/(N+S)$；给定顶点，过去与未来的地址独立。乘历元密度 $(N+S)m/Z$，每个方向的类型切换概率都为 $I/Z$。屋顶边界通量除以 $M$，故真实时间的原生至新增通量精确为 $J=I/R=(S/R)\int N/(N+S)\,dm$，反向同值，总切换通量为 $2J$。
 
 当 $S<1$ 时，$NS/(N+S)\le\sum_a\min(c_z(q,a),S)$。在 $w=S^{1/z}$ 分开原生积分，$\int_0^1\min(u^z,S)du=S[w/t_z+1-w]\le S[1/t_z+\log(1/S)/z]$。于是 $J\le(C_0S/R)[1/t_z+\log(1/S)/z]\le S(t_z+t_z^2b)=O_r(\epsilon^{2r-2}L^2)\to0$（$r>1$），其中用到 $R\ge C_0/t_z^2$、$\log(1/S)=zb-\log6$。平稳性使 $[0,T]$ 内原生至新增切换数的均值为 $TJ$。任何新增弧被走过，要么当前边已新增，要么其前有一次此方向切换；故概率至多 $R_A/R+TJ\to0$。这控制新增突发的入口；总新增开始强度 $S/R$ 本身可以发散。
@@ -254,22 +236,7 @@ $$
 
 **共同当前准备与全路径结论。** 以下仍取对数增益，改变的只有初始准备。对每个固定标记，先把上述整链平稳悬挂单独归一，再条件于当前地址属于六个新增字母。该事件概率为 $Sb/R$；用它除 $c_zm\,ds/R$，恰得相互独立的 Haar 源 $q_0$、均匀六符号及均匀年龄 $s_0\in[0,b)$。偏置与条件只涉及当前边，故越过其端点后仍用原完整 $K_z$。过去及整条条件链可以依标记而异；这个准备一般不再是 70 地址过程的平稳律。各标记完成这一步之后才按原 $p_\ell$ 混合，标记边际不变。
 
-`ARGUED` 对每个固定有限 $0<\lambda\ne\Lambda_*$ 和每个有限 $T$，此准备下的完整连续路径仍在 $C([0,T],S^3)$ 一致拓扑中趋于上述 Haar 平稳 Brownian 运动，生成元为 $\Delta_{\rm round}/3$。全部原出现的联合极限为 $p\otimes\operatorname{Law}(B)$。更强地，若 $P_\epsilon$ 是出现与完整路径的联合律，$P_\epsilon^X$ 是其实际路径边际，则存在下面明确给出的逐出现误差 $e_{\epsilon,\ell}(T)\to0$，使
-
-$$
-\operatorname{TV}(P_\epsilon,p\otimes P_\epsilon^X)
-\le2\sum_\ell p_\ell e_{\epsilon,\ell}(T)\longrightarrow0,
-\qquad \operatorname{TV}(\mu,\nu):=\sup_A|\mu(A)-\nu(A)|.
-$$
-
-同时，对任一个固定有限高标记 $\lambda>\Lambda_*$，存在 $\epsilon_0(r)>0$，使每个有理 $0<\epsilon<\epsilon_0(r)$ 和所有实数 $0\le t\le c_*\log(1/\epsilon)$ 均满足
-
-$$
-\operatorname{TV}(\rho_{\epsilon,\lambda,t},\nu_{\epsilon,\lambda}^{\rm stat})\ge\frac34,
-\qquad c_*=\frac1{4096}.
-$$
-
-这里 $\rho_t$ 为共同准备下的实际弧点律，$\nu^{\rm stat}$ 为完整未条件化平稳悬挂的实际弧点律。常数 $c_*,3/4$ 与标记无关且不声称最优；充分小的截点依固定 $r=\lambda/\Lambda_*>1$。下面证明全时窗的界，再证明实际注册后同窗的 $1/2$ 下界。
+`ARGUED` 对每个固定有限 $0<\lambda\ne\Lambda_*$ 和每个有限 $T$，共同准备的完整路径在 $C([0,T],S^3)$ 一致拓扑中趋于上述 Haar 平稳 Brownian 运动；全部原出现的联合极限为 $p\otimes\operatorname{Law}(B)$。下面给出更强的标记依赖 TV 消失估计，并量化高标记接近平稳空间律的原始时间下界。
 
 **有限步对数障碍。** 取 $\eta=\epsilon^{1/4}$，先固定一个原生平面 $V$，记 $x=|P_{V^\perp}q|^2$、$f_V=-\log x$。上面的球面计算给 $\Delta f_V=4$、$f_V\ge0$、$\int f_Vdm=1$。当 $x(q)>\eta^2$ 且 $\epsilon\le1/4096$ 时，$\delta\le\eta/2$，每段 $\exp(te_j)q$、$|t|\le\delta$ 的横向模至少为 $\eta/2$，因为投影压缩距离而位移至多 $|t|$。一步首次进入管内的端点仍有 $x\ge\eta^2/4$，这也控制向内越界。
 
@@ -303,11 +270,11 @@ D_\epsilon(r,H)&=\frac{64(1+2bn_H)}{\log(\eta^{-2})}
 \end{aligned}
 $$
 
-第一项用于无条件纯端点链的管到达，第二项只在匹配且避管的真实决策点使用，不把成功事件下的参照误说成 Haar。初始余段被精确耦合；其时长至多 $b$、位移至多 $\delta$，无新时长或重置。固定 $r>0,T<\infty$ 时，$\log(\eta^{-2})=L/2$、$S=6\epsilon^{2r}(1+o(1))$、$z\eta^2=rL\epsilon^{-3/2}$，故 $D_\epsilon(r,T)\to0$。与本节已证明的纯新增完整路径紧性、鞅问题唯一性和首条余边控制结合，便得到每个固定标记的全路径极限。
+第一项用于无条件纯端点链的管到达，第二项只在匹配且避管的真实决策点使用，不把成功事件下的参照误说成 Haar。初始余段被精确耦合；其时长至多 $b$、位移至多 $\delta$，无新时长或重置。固定 $r>0,T<\infty$ 时，$\log(\eta^{-2})=L/2$、$S=6\epsilon^{2r}(1+o(1))$、$z\eta^2=rL\epsilon^{-3/2}$，故 $D_\epsilon(r,T)\to0$。与纯新增完整路径紧性、鞅问题唯一性和余边控制结合，便得共同准备的逐标记全路径极限。平稳低支的当前原生概率 $R_N/R\to0$，去掉这个坏初始事件即得同一极限；没有条件化耦合成功后的参照律。
 
-取 $e_{\epsilon,\ell}(T)=\min(1,D_\epsilon(\lambda_\ell/\Lambda_*,T))$。逐标记的耦合都以同一个有限阶段参照路径律 $Q_\epsilon=\operatorname{Law}(Y_\epsilon)$ 为目标，因此联合律与 $p\otimes Q_\epsilon$ 的 TV 距离至多 $a_\epsilon=\sum p_\ell e_{\epsilon,\ell}$，实际路径边际与 $Q_\epsilon$ 的距离也至多 $a_\epsilon$。三角不等式给出所述 $2a_\epsilon$ 界。对任意有限出现集 $E$，$a_\epsilon\le\sum_{\ell\in E}p_\ell e_{\epsilon,\ell}+\sum_{\ell\notin E}p_\ell$；先取极限再穷尽 $E$ 得零，同一尾界与纯路径弱极限给出完整乘积极限。没有改变模型、谱矩或对变化无界标记的一致估计。可数出现空间的条件概率还给出 $\operatorname{TV}(P_\epsilon,p\otimes P_\epsilon^X)=\mathbb E\operatorname{TV}(\Pr(\ell\in\cdot\mid X_\epsilon),p)$，故任意有界路径决策优势消失；这不声称分段光滑路径向 Brownian 路径的 TV 收敛或无限 Shannon 信息收敛。
+采用 $\operatorname{TV}(\mu,\nu)=\sup_A|\mu(A)-\nu(A)|$，令 $P_\epsilon$ 为出现与路径的联合律、$P_\epsilon^X$ 为实际路径边际。取 $e_{\epsilon,\ell}(T)=\min(1,D_\epsilon(\lambda_\ell/\Lambda_*,T))$。逐标记的耦合都以同一个有限阶段参照路径律 $Q_\epsilon=\operatorname{Law}(Y_\epsilon)$ 为目标，因此联合律与 $p\otimes Q_\epsilon$ 的 TV 距离至多 $a_\epsilon=\sum p_\ell e_{\epsilon,\ell}$，实际路径边际与 $Q_\epsilon$ 的距离也至多 $a_\epsilon$。三角不等式给出 $\operatorname{TV}(P_\epsilon,p\otimes P_\epsilon^X)\le2a_\epsilon\to0$。对任意有限出现集 $E$，$a_\epsilon\le\sum_{\ell\in E}p_\ell e_{\epsilon,\ell}+\sum_{\ell\notin E}p_\ell$；先取极限再穷尽 $E$ 得零，同一尾界与纯路径弱极限给出完整乘积极限。没有改变模型、谱矩或对变化无界标记的一致估计。可数出现空间的条件概率还给出 $\operatorname{TV}(P_\epsilon,p\otimes P_\epsilon^X)=\mathbb E\operatorname{TV}(\Pr(\ell\in\cdot\mid X_\epsilon),p)$，故任意有界路径决策优势消失；这不声称分段光滑路径向 Brownian 路径的 TV 收敛或无限 Shannon 信息收敛。
 
-**实际弧点与对数时间代价。** 置 $U_\eta=\{q:\min_a x_a(q)\le\eta^2\}$。Haar 投影积分给 $m(U_\eta)\le64\eta^2$。未条件化平稳律的新增概率为 $\alpha_\epsilon=Sb/R$；条件原生时，前述 Gamma 密度给 $\mathbb Ex_a(q)\le(2/3)\mathbb E\tau_0=4/(3t_z)$。实际弧点 $y=A_vq+B_vaq$ 的非负插值系数满足 $A_v+B_v\ge1$，且 $a$ 固定 $V_a$，故 $|P_{V_a}y|\ge|P_{V_a}q|$，从而 $x_a(y)\le x_a(q)$，对每个相位都成立。因此
+**实际弧点与对数时间代价。** 记共同准备的实际弧点律为 $\rho_{\epsilon,\lambda,t}$，完整未条件化平稳悬挂的弧点律为 $\nu_{\epsilon,\lambda}^{\rm stat}$。置 $U_\eta=\{q:\min_a x_a(q)\le\eta^2\}$。Haar 投影积分给 $m(U_\eta)\le64\eta^2$。未条件化平稳律的新增概率为 $\alpha_\epsilon=Sb/R$；条件原生时，前述 Gamma 密度给 $\mathbb Ex_a(q)\le(2/3)\mathbb E\tau_0=4/(3t_z)$。实际弧点 $y=A_vq+B_vaq$ 的非负插值系数满足 $A_v+B_v\ge1$，且 $a$ 固定 $V_a$，故 $|P_{V_a}y|\ge|P_{V_a}q|$，从而 $x_a(y)\le x_a(q)$，对每个相位都成立。因此
 
 $$
 \nu_{\epsilon,\lambda}^{\rm stat}(U_\eta^c)
@@ -315,7 +282,7 @@ $$
 \alpha_\epsilon=O_r(\epsilon^{2r-2}L^2)\longrightarrow0\quad(r>1).
 $$
 
-取 $H=c_*L$。一个覆盖整个时窗的耦合和精确 Haar 边际使每个 $0\le t\le H$ 都有 $\rho_t(U_\eta)\le64\eta^2+D_\epsilon(r,H)$。又 $bn_H\le H+3b$，故
+取 $c_*=1/4096$、$H=c_*L$。一个覆盖整个时窗的耦合和精确 Haar 边际使每个 $0\le t\le H$ 都有 $\rho_t(U_\eta)\le64\eta^2+D_\epsilon(r,H)$。又 $bn_H\le H+3b$，故
 
 $$
 \begin{aligned}
@@ -339,8 +306,6 @@ $$
 
 其下极限仍至少为 $15/16$。再缩小截点，使 $D_\epsilon\le1/4$、$\alpha_\epsilon+4/(3t_z\eta^2)\le1/8$、$h(\eta)\le1/8$，即得所有时刻的注册下界 $1/2$。该截点只另依固定注册与字母几何；下界不是将数据处理不等式倒用。
 
-共同准备下的整个固定时窗逐渐不含标记信息，说明高支平稳支撑可由准备预先编码；完整核在有限阶段仍依标记而变。上述对数窗给出从共同准备接近该高标记平稳空间律所需的原始时间下界，并未估计合成条件准备的物理代价，也不推出其后能否收敛、混合上界、平均击中时间、平稳唯一性或长时与小 $\epsilon$ 极限交换。
-
 尖端折叠可精确计数。写 $A=(1+\alpha)/2,B_0=(1+\beta)/2$，$\alpha,\beta\in\{\pm1\}^3$。纯虚 $v$ 固定当且仅当 $(\beta-\alpha)\cdot v=0$、$(\alpha+\beta)\times v=0$。整个固定二平面纯虚恰在 $\beta=-\alpha$，共有八个字面对；其他固定圆与纯虚纤维至多交两点，弧长质量为零。故高初始注册律的未来尖端原子恰为 $8/64=1/8$，低初律无尖端原子。
 
 还有无需支撑指示函数的连续增量观测。对首坐标 $U$ 置 $d=2U-1$、$g(U)=((\sqrt{2-d^2}-d)/2)^2-1/4$，则 $g\circ\widehat\rho=a^2-1/4$，两尖端亦成立。圆球上 $\Delta a=-3a$、$|\nabla a|^2=1-a^2$，故 $\Delta(a^2-1/4)=-8(a^2-1/4)$。上述 Haar 平面坐标中均匀半径平方与圆角独立，给出 $\mathbb Ea^2=1/4,\mathbb Ea^4=1/8$，方差为 $1/16$。因此未条件化平稳两支在每个固定 $t>0$ 的极限条件增量 $\mathbb E[(g(U_t)-g(U_0))^2\mid\ell]$ 分别为低支 $(1-e^{-8t/3})/8$、高支零；共同准备则每个标记均取前一个值。完整平稳混合的值为 $p_-(1-e^{-8t/3})/8$，$p_-=\sum_{\lambda_\ell<\Lambda_*}p_\ell$。低支使用平稳半群对本征函数的作用，高支使用整路径常值。这精确区分准备支撑与条件增量动力学，仍只给二元标记信息。
@@ -351,9 +316,43 @@ $$
 L_{\rm reg}=\frac16\partial_u^2+\frac{\sqrt2}{3}\cot\theta\,\partial_u+\frac1{3\sin^2\theta}\Delta_{S^2}.
 $$
 
-这由 $\Delta_{\rm round}=\partial_\theta^2+2\cot\theta\partial_\theta+\sin^{-2}\theta\Delta_{S^2}$ 换元得到，反足局部提升相同。在实际 $g$ 正交单位标架中主张量值为 $1/6,f^2/(3\sin^2\theta),f^2/(3\sin^2\theta)$，目标 $a^{-1}\Delta_g$ 则均为 $1/a$。因 $0<f=(\cos\theta+\sin\theta-1)/2<\sin\theta/2$，角径比 $2f^2/\sin^2\theta<1/2$，腰部为 $3-2\sqrt2$，任何正的状态依赖标量换钟都不能改成目标比值一。腰部注册子午漂移为 $\sqrt2/3$，目标为零；实际反射把 $\sin^{-2}\theta$ 换成 $\cos^{-2}\theta$，时间可逆性并不提供该几何对称。全路径穿越人为截面，核未规定 Neumann 反射；未断言合并尖端处的全局 Markov 闭合。
+这由 $\Delta_{\rm round}=\partial_\theta^2+2\cot\theta\partial_\theta+\sin^{-2}\theta\Delta_{S^2}$ 换元得到，反足局部提升相同。在实际 $g$ 正交单位标架中主张量值为 $1/6,f^2/(3\sin^2\theta),f^2/(3\sin^2\theta)$，目标 $a^{-1}\Delta_g$ 则均为 $1/a$。因 $0<f=(\cos\theta+\sin\theta-1)/2<\sin\theta/2$，角径比 $2f^2/\sin^2\theta<1/2$，腰部为 $3-2\sqrt2$，任何正的状态依赖标量换钟都不能改成目标比值一。腰部注册子午漂移为 $\sqrt2/3$，目标为零；实际反射把 $\sin^{-2}\theta$ 换成 $\cos^{-2}\theta$，时间可逆性并不提供该几何对称。全路径穿越人为截面，核未规定 Neumann 反射。下面另外处理全局尖端处的预测闭合。
 
-[变化有理法线网格](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)通过实际法线、体积电导和反射截面产生 $a^{-1}\Delta_g$；[微小法线闭路](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits)另以指定方差或突发强度产生有符号标架极限与 RH 能量。这些正构造及固定 65/66 地址的结论保留原合同。此处实 Haar 准备、变化字母、增益与阈值均是明确模型输入；实际几何协方差、联络及物理标记耦合怎样由原过程选择，仍待解决。经典 RH 的冻结算术输入与标准公理身份保持原文，本推导不增加 Lean 或物理统一结论；一次／两次正交的物理等价仍开放。
+### 注册点何时足以预测未来？ {#ou-body-registered-round-predictive-state}
+
+共同准备的有限时窗圆球极限擦去 RH 标记，却仍可能在同一注册点内保留方向记忆。保持原映射 $R(a,b)=\widehat\rho(a+b)=((1+|b|-|a|)/2,ab/(1+|a|+|b|))$、$K=R(S^3)$、未来尖端 $C=(1,0)$ 和初始圆球 Haar 律 $m$。以下 `ARGUED` 结论还适用于每个光滑保守生成元 $L=\beta\cdot\nabla+\frac12\operatorname{tr}(A\operatorname{Hess}_{\rm round})$：$A$ 为对称切向协方差，$\lambda_Lg\le A\le\Lambda_Lg$，其中 $g=g_{\rm round}$、$0<\lambda_L\le\Lambda_L<\infty$，$L1=0$，且 $L$ 与 $q\mapsto-q$ 对易。令 $X$ 为其连续扩散、$P_t$ 为半群、$Y=R(X)$、$\nu=R_*m$；Haar 是相同的初始律，不假定为一般 $L$ 的不变律。此系数类比较不改变前面原过程已导出的圆球极限。
+
+四条分类是：①在补全、右连续的自然观测滤过内，$Y$ 在确定时刻为时间齐次 Markov 过程，有处处定义、联合 Borel 且满足 Chapman–Kolmogorov 的半群版本。②不存在适用于全部确定有符号提升的转移因子；也不存在紧体 $K$ 上从 $\nu$ 出发再现其两时刻律或完整路律的 Feller 半群，包括修改任意 $\nu$ 零集上的核行。一般 $L$ 的两时刻障碍对所有充分小正时差成立。③可观测首次未来尖端到达 $\tau$ 满足 $0<\tau<\infty$ 几乎必然、$\mathbb E_m\tau\le C_L<\infty$，射影到达律在 $\mathbb{RP}^2$ 全支撑；停止观测历史保留到达方向，故任何核版本的强 Markov 性都在此失败。④全部确定起点的完整未来连续观测路律（含时间零）相等，当且仅当 $q'=\pm q$；紧拓扑及标准 Borel 预测商均为 $\mathbb{RP}^3$。
+
+**纤维及一个光滑拉回读数。** 写 $R(q)=(\eta,x)$、$d=2\eta-1$、$S=\sqrt{2-d^2}$、$D(\eta)=1+S$。则 $|a|=(S-d)/2$、$|b|=(S+d)/2$。$a\ne0$ 时选 $a=|a|$ 并取 $b=Dx/a$，恢复唯一反足对；过去尖端纤维仍为 $\{\pm1\}$，未来尖端纤维为整个 $\mathcal E=\{a=0\}=S^2$。故 $R=r\circ\pi$，$\pi:S^3\to\mathbb{RP}^3$，$r$ 只把 $E=\pi(\mathcal E)=\mathbb{RP}^2$ 压到 $C$，其余处有连续逆，包括过去尖端的射影极限 $[1]$；由显式逆或紧性及唯一聚点即可检验。对单位虚向量 $v$，连续体读数 $f_v(\eta,x)=D(\eta)^2(v\cdot x)^2$ 的拉回为全局光滑的 $F_v(a,b)=a^2(v\cdot b)^2$，且 $0\le f_v\le1/4$，未给尖端指定角方向。
+
+**实际 $L$ 分辨每个非反足尖端对。** 在 $(0,w)\in\mathcal E$，$dF_v=0$、$\operatorname{Hess}_{\rm round}F_v=2(v\cdot w)^2da\otimes da$，且 $|\nabla a|=1$，故 $LF_v(0,w)=c_L(w)(v\cdot w)^2$，其中 $c_L(w)=\langle A_{(0,w)}\nabla a,\nabla a\rangle\in[\lambda_L,\Lambda_L]$ 为偶函数。漂移在这一阶为零，切向及混合协方差亦不贡献。$F_v,LF_v$ 光滑，紧球上 $M_v=\|L^2F_v\|_\infty<\infty$；两次 Dynkin 积分严格给出 $P_tF_v=F_v+tLF_v+\int_0^t(t-s)P_sL^2F_v\,ds$，余项一致至多 $M_vt^2/2$。对 $w'\ne\pm w$，令 $\delta=1-(w\cdot w')^2>0$、$v=(w-(w\cdot w')w')/\sqrt\delta$，则 $P_tF_v(0,w)-P_tF_v(0,w')\ge\lambda_L\delta t-M_vt^2>0$ 对所有充分小 $t>0$ 成立。这个正秩一矩阵 $c_L(w)ww^{\mathsf T}$ 的像正好记住 $[w]$；时差可依赖 $L$ 和点对。
+
+**扩散工具的适用条件。** 取 $S^3$ 的光滑四元数正交标架，$A$ 的光滑正平方根列给出满秩切向场 $V_i$；令 $V_0=\beta-\frac12\sum_i\nabla_{V_i}V_i$，则 Stratonovich 方程 $dX=V_0dt+\sum_iV_i\circ dW_i$ 的生成元正是 $L$。紧性使光滑场可在管邻域延拓并截断为有界 Lipschitz 场，唯一强解定理因而适用。独立 Brownian 增量与路径唯一性先给确定时刻 Markov 性；对停时从上作二进逼近，路径连续性及下面的 Feller 估计把连续测试的条件期望传到停时，再由单调类推广至有界 Borel 测试，给出强 Markov 性。共同噪声的 BDG–Gronwall 估计给 $\mathbb E\sup_{s\le T}|X_s^q-X_s^{q'}|^2\le C_T|q-q'|^2$、$\mathbb E\sup_{s\le t}|X_s^q-q|^2\le Ct$（$t\le1$）。所用正时密度定理是：有界光滑且各阶导数有界的欧氏 Stratonovich 场满足抛物 Hörmander 条件时，正时转移有光滑密度（[Hairer，Theorem 1.2](https://www.hairer.org/notes/Malliavin.pdf)）。在内禀三维图内，噪声已张满切空间；紧子图上的光滑正协方差与漂移可延拓为全欧氏有界光滑一致椭圆系数。限制于该段尚未退出图的次概率端点律被此延拓律支配，故绝对连续。连续路径的最后一段必留在有限图覆盖的某一图内；对可数时段 $[t-1/n,t]$ 作确定时刻条件化，便得每个起点、每个 $t>0$ 的体积零集概率为零。因此 $P_t(q,\mathcal E)=0$；没有对四维环境 Lebesgue 测度误用密度定理，也未要求对称性或 Haar 平稳性。
+
+**处处成立的 Borel 半群。** 反足对易性及扩散唯一性使 $-X^q$ 与 $X^{-q}$ 全路径同律，故 $Z=\pi(X)$ 有 $\mathbb{RP}^3$ 上的 Feller、强 Markov 半群 $H_t$；也可直接将 $L$ 下降为紧射影流形上的光滑椭圆扩散。在 $K\setminus\{C\}$ 取 $r$ 的逆 $\sigma$，另任选 $\sigma(C)=z_*\in E$。对有界 Borel $h$，置 $Q_0h=h$、$Q_th(y)=H_t(h\circ r)(\sigma(y))$（$t>0$）。这些是联合 Borel 概率核：光滑扩散给出 $H$ 的时空 Borel 核，$\sigma$ Borel，时间零单独定义。对每个 $z$、$s>0$ 有 $H_s(z,E)=0$，而 $\sigma(r(z'))=z'$ 在 $E$ 外成立，故 $Q_sQ_th(y)=H_sH_t(h\circ r)(\sigma(y))=Q_{s+t}h(y)$ 对所有 $y$、$s,t>0$ 成立；零时由 $Q_0=I$ 处理。这里每次选择固定 $z_*$ 都给出真正半群，未声称任意改行仍满足半群律。
+
+在同一路径概率空间补全零集，取 $\mathcal F_t^Y=\bigcap_{u>t}\overline{\sigma(Y_s:0\le s\le u)}$，隐藏滤过 $\mathcal F^X$ 亦取通常增广。适应性及其右连续性给 $\mathcal F_t^Y\subset\mathcal F_t^X$。确定 $t=0$ 时用 $m(\mathcal E)=0$，确定 $t>0$ 时用上述密度，均得 $\sigma(Y_t)=Z_t$ 几乎必然。于是隐藏 Markov 条件期望 $H_s(h\circ r)(Z_t)$ 恰为可观测的 $Q_sh(Y_t)$，塔式法则给 $\mathbb E[h(Y_{t+s})\mid\mathcal F_t^Y]=Q_sh(Y_t)$（确定 $s,t\ge0$）。这证明第一条；固定时刻的零测纤维不能在随机到达时忽略。
+
+**全部提升与所有 Feller 版本。** 全提升因子要求 $Q_th(Rq)=P_t(h\circ R)(q)$ 对全部 $q$ 成立，却在同属 $C$ 纤维的上述 $w,w'$ 上给出不同读数。更强地，若 $K$ 上 Feller 半群 $T$ 从 $\nu$ 出发再现某一分离时差 $t$ 的初始 Haar 两时刻律，条件期望唯一性、$\mathcal E$ 零测和反足等变性给 $(T_tf_v)\circ R=P_tF_v$ 在 $m$ 几乎处处成立。两边均连续，$m$ 全支撑迫使处处相等；在 $w,w'$ 上左边同为 $T_tf_v(C)$，右边不同，矛盾。固定 $v$，比较 $w=v$ 与任一 $w'\perp v$，便对每个充分小正时差得到此障碍。它排除所有初始零行修改，而再现完整路律必再现这些两时刻律。
+
+**正且有限的可观测首次到达。** $\tau=\inf\{t\ge0:Y_t=C\}=\inf\{t\ge0:a(X_t)=0\}$；连续路径到闭集的首次到达是 $\mathcal F^Y$ 停时（有限区间距离的最小值可由有理观测求出）。Haar 初态避开 $\mathcal E$，连续性给 $\tau>0$。在任一符号半球令 $h=\pm a\in[0,1]$、$B_0=\|\beta\|_\infty$。由 $\operatorname{Hess}h=-hg$ 得 $Lh\le B_0\sqrt{1-h^2}-3\lambda_Lh/2$，且 $\Gamma(h)=\langle A\nabla h,\nabla h\rangle\ge\lambda_L(1-h^2)$。选 $h_0\in(0,1)$ 使 $B_0\sqrt{1-h_0^2}\le3\lambda_Lh_0/4$；置 $c=3\lambda_Lh_0/4$、$g_0=\lambda_L(1-h_0^2)$、$k=2(B_0+c)/g_0$。在 $h\ge h_0$ 用 $Lh\le-c$，在 $h\le h_0$ 用 $Lh\le B_0,\Gamma(h)\ge g_0$，均得 $Lh-k\Gamma(h)/2\le-c$。因此 $u(h)=(1-e^{-kh})/(ke^{-k}c)$ 非负、边界为零，且 $Lu=e^{k(1-h)}[Lh-k\Gamma(h)/2]/c\le-1$。每个半球的 $u(\pm a)$ 都有光滑延拓，停止 Itô 公式给 $\mathbb E_q(t\wedge\tau)\le u(|a(q)|)\le C_L=(1-e^{-k})/(ke^{-k}c)$。单调收敛再对 $m$ 积分，证明有限均值与几乎必然有限到达。
+
+**实际边界到达的全支撑。** 这一步另行证明，不能由正时体积密度推出。固定 $w\in\mathcal E$ 及开片 $U\ni w$，取环境球半径 $r$ 使 $\mathcal E\cap B(w,r)\subset U$。上述共同噪声 SDE 的 Itô 形式在 $w$ 给 $a(X_t^w)=\sum_i(V_ia)(w)W_i(t)+\epsilon_t$，其中 $\mathbb E|\epsilon_t|^2\le Ct^2$：$La$ 有界控制漂移，噪声系数 Lipschitz、$\mathbb E|X_s^w-w|^2\le Cs$ 及 Itô 等距控制其余项。因此 $a(X_t^w)/\sqrt t$ 趋于方差 $c_L(w)>0$ 的中心高斯。可选 $\eta,p>0$ 及小 $t$，使 $\Pr(a(X_t^w)<-2\eta\sqrt t)\ge2p$，同时位移估计使 $\Pr(\sup_{s\le t}|X_s^w-w|\ge r/2)<p$。两好事件的交至少为 $p$。共同噪声初点估计使所有充分接近 $w$ 的 $q$ 都以概率大于 $1-p/2$ 满足 $\sup_{s\le t}|X_s^q-X_s^w|<\min(r/2,\eta\sqrt t)$。若再取 $a(q)>0$，则至少 $p/2$ 的概率使路径全留 $B(w,r)$ 而末态标量为负，故第一次赤道到达必在 $U$ 内。这样的 $q$ 构成正 Haar 质量邻域，积分得 $\Pr_m(X_\tau\in U)>0$。每个开片如此，故真实到达在 $S^2$ 及其射影像 $\mathbb{RP}^2$ 全支撑；不假定均匀到达。
+
+**停止观测历史可恢复方向。** 写 $Y_s=(\eta_s,x_s)$。当 $s<\tau$ 充分接近 $\tau$ 时，$a_s\ne0$、$|b_s|\to1$，故 $x_s\ne0$ 且 $x_sx_s^{\mathsf T}/|x_s|^2=b_sb_s^{\mathsf T}/|b_s|^2$。沿 $(\tau-1/n)_+$ 的极限为 $W=b_\tau b_\tau^{\mathsf T}$，正是 $[X_\tau]\in E$。停止路径和 $\tau$ 都是 $\mathcal F_\tau^Y$ 可测的；随机时刻求值是连续路径与时间的 Borel 运算，故上述极限亦可测，分母为零时任意定义不影响最终极限。这没有把隐藏滤过当作已观测，亦允许较早经过过去尖端。
+
+固定单位 $v$，比较 $w=v$ 与 $w'\perp v$，选一个充分小的固定 $t$，使 $G_t(w)=P_tF_v(0,w)$ 在两点不同。它在赤道上连续、偶且非恒定；两个读数分离的开片都有正到达概率。由 $\mathcal F_\tau^Y\subset\mathcal F_\tau^X$、隐藏强 Markov 性和 $[X_\tau]$ 的可测性，$\mathbb E[f_v(Y_{\tau+t})\mid\mathcal F_\tau^Y]=P_tF_v(X_\tau)=G_t(b_\tau)$。右边是非恒定随机变量，$Y_\tau=C$ 却恒定。任何核行 $Q_tf_v(C)$ 都是常数，故任何版本都无法使观测过程在 $\tau$ 满足强 Markov。
+
+**圆特例的全正时差精确式。** 对原 Haar 平稳 $B$，$L=\Delta_{\rm round}/3$，置 $U_v=a^2+(v\cdot b)^2$。四维齐次 $n$ 次多项式的球面限制满足 $\Delta_{S^3}H=\Delta_{\mathbb R^4}H-n(n+2)H$，故 $\Delta F_v=2U_v-24F_v$、$\Delta U_v=4-8U_v$。解这两个线性热方程得 $P_tF_v=e^{-8t}F_v+k_t+c_t(U_v-1/2)$，其中 $k_t=(1-e^{-8t})/24$、$c_t=(e^{-8t/3}-e^{-8t})/8>0$（$t>0$）。在赤道取 $v=w$，期望差恰为 $c_t[1-(w\cdot w')^2]>0$，所以圆特例的全提升及 Feller 障碍在每个有限正时差成立，不需短时近似。其热密度亦可由球谐本征值 $-n(n+2)/3$、重数 $(n+1)^2$ 及正时指数衰减求出；一般 $L$ 不使用这些特殊恒等式。
+
+圆特例还保留数值到达界及停时公式：在符号半球置 $\chi=\arccos|a|$、$u=(3/2)\chi\cot\chi$，极点取可去值 $3/2$。该函数在闭半球光滑，边界为零，$0\le u\le3/2$，而径向算子 $(\partial_\chi^2+2\cot\chi\,\partial_\chi)/3$ 直接给 $Lu=-1$。停止 Itô 与单调收敛给 $\mathbb E_m\tau\le3/2$。虚坐标旋转保持圆运动、Haar 初律和 $\tau$，有限到达使 $B_\tau$ 均匀于虚 $S^2$。因此 $W_v=(v\cdot b_\tau)^2$ 满足 $\mathbb EW_v=1/3$、$\operatorname{Var}W_v=4/45$，精确条件期望为 $k_t+c_t(W_v-1/2)$，方差为 $4c_t^2/45>0$。一般 $L$ 的有限均值与全支撑已经另证，不沿用 $3/2$、均匀到达或全正时差固定读数分离。
+
+**完整未来律的精确商。** 令 $\mathcal L_q=\operatorname{Law}((R(X_t^q))_{t\ge0})$，比较包含时间零的整个连续未来。反足对易与扩散唯一性给 $\mathcal L_{-q}=\mathcal L_q$；反之时间零迫使 $Rq=Rq'$，纤维重构只留下反足对或赤道方向，而每个非反足赤道对由实际 $L$ 的小正时差读数分离。因此 $\mathcal L_q=\mathcal L_{q'}$ 当且仅当 $q'=\pm q$。共同噪声的有限时窗估计及 $R$ 一致连续性使 $q\mapsto\mathcal L_q$ 在局部一致路径空间的弱拓扑下连续（对每个整数时窗依概率收敛，再用可求和的窗口度量）；在圆模型更有 $B_t^q=U_tq$、$|U_t|=1$ 及 $|B_t^q-B_t^{q'}|=|q-q'|$。紧 $\mathbb{RP}^3$ 到 Hausdorff 路径律空间的连续单射是到其像的同胚，故同时给出紧拓扑及标准 Borel 预测商；射影扩散本身 Feller、强 Markov。这里最小状态指全部确定提升的未来律等价商，不是位数下界或唯一物理本体。
+
+该结论覆盖光滑正偶标量改速、光滑反足等变漂移与所有严格一致椭圆的反足等变各向异性协方差；正法向方差使方向矩阵无法被漂移消去。例如 $L=(1+a^2)\Delta_{\rm round}/3$ 已有 $L^*1=(2-8a^2)/3\ne0$，所以 Haar 初始律不能偷换为平稳律。一般系数的分离时差依赖 $L$ 和点对。例如在圆生成元上加虚 $e_1,e_2$ 平面的旋转 Killing 漂移 $\omega D$，因 $D$ 与圆热交换，对 $v=w=e_1,w\prime=e_2$ 的固定读数差为 $c_t\cos(2\omega t)$，在 $t=\pi/(4\omega)$ 为零（$\omega>0$）；因此不能套用圆模型的全正时差固定见证。退化或奇异系数、赤道法向方差为零、非反足对称、不同注册或拓扑、直接在体上定义的扩散及边界重置均在此类之外，此处不对它们断言成功或失败；趋于退化的系数族亦无统一常数保证。
+
+[变化有理法线网格](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)通过实际法线、体积电导和反射截面产生 $a^{-1}\Delta_g$；[微小法线闭路](appendix-a-actual-normal-frame-dynamics.md#ou-actual-microloop-spin-limits)另以指定方差或突发强度产生有符号标架极限与 RH 能量。这些正构造及固定 65/66 地址、原 64 地址任意速度和稠密未计时包络的结论保留原合同；改速或外部加速不受固定原钟限制直接约束。共同准备的固定时窗擦去标记依赖，而高支平稳支撑可预编码标记；有限阶段核仍依标记。对数窗只给有限阶段高标记过程接近其平稳空间律的原始时间下界，不给合成准备的物理代价、该过程的最终收敛、混合上界、平均击中时间、平稳唯一性或长时与小步长极限交换。此处实 Haar 准备、变化字母、增益与阈值均是明确模型输入；实际几何协方差、联络及物理标记耦合怎样由原过程选择，仍待解决。经典 RH 的冻结算术输入与标准公理身份保持原文，本推导不增加 Lean 或物理统一结论；一次／两次正交的物理等价仍开放。
 
 ## 实际圆弧路径上的精确法线正交接合时钟 {#ou-body-normal-right-join-transport}
 
