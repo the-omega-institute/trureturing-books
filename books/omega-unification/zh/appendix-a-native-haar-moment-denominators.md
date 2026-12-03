@@ -697,44 +697,6 @@ $B$ 的左上 $2\times2$ 块借行、列和确定其余元素。在固定位置�
 
 为证最优，取绕 $(1,2,3)/\sqrt{14}$ 转过相反小角 $t$ 的两个标架。二次项相同，故平方读数之差为 $O(t^3)$。能在极限把二者拉近的原生双侧作用必须固定恒等标架，于是对旋转轴作四面体共轭。轴的三个绝对分量互异，反转它需要在无置换时同时改变三个符号，故无此四面体旋转。由作用的有限性，$d\gg t$。任何大于 $1/3$ 的指数都在这一族上失效。
 
-## 对跖绕行的暗端口与观察者记忆
-
-<a id="mirror-arc-antipodal-winding-dark-readout"></a>
-
-**从圆的一端走到对径点，两种方向在什么相位下会完全相消？** `MODEL` 在单位圆上，以整数 $k$ 标记从 $0$ 到 $\pi$ 的提升，终点坐标为 $(2k+1)\pi$。取热时间 $s>0$，给正交绕数标签分配权重 $h_k=(4\pi s)^{-1/2}\exp[-\pi^2(2k+1)^2/(4s)]$。制备振幅为 $\sqrt{h_k/\sum_l h_l}$ 的归一化叠加，施加相位 $e^{i\alpha(k+1/2)}$，再投回同一制备。相邻绕数的相对相位为 $e^{i\alpha}$。这里的热权重规定了制备。[紧致圆上的路径权重与作用相位](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-compact-rational-path-integral)
-
-`ARGUED` 记 $q=e^{-\pi^2/s}$。投回振幅与概率分别为
-
-$$
-A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}}
-=\frac{\vartheta_2(\alpha/2,q)}{\vartheta_2(0,q)},\qquad P_s=|A_s|^2 .
-$$
-
-在 $\alpha=\pi$ 时，$k$ 与 $-k-1$ 的权重相同、相位相反，每对均相消。这一步对任意可归一化的非负对称权重都成立。对这里选取的热权重，雅可比乘积中除 $\cos(\alpha/2)$ 外的各因子在实轴上严格为正，乘积收敛到非零值。因此全部暗点恰是 $\alpha=\pi\bmod 2\pi$，振幅在各暗点均为一阶零点。增加一圈相位周期 $2\pi$ 会改变振幅的符号，投回概率保持原值。给定共同终点后，实验仍须指明绕数如何制备、获得何种相对相位，以及最后投到哪个态上。[NIST，雅可比第二 theta 函数乘积式](https://dlmf.nist.gov/20.5.E2)
-
-<a id="mirror-arc-antipodal-winding-observer-memory"></a>
-
-**观察者只记住绕数除以 $d$ 的余数，[对径绕行实验](#mirror-arc-antipodal-winding-dark-readout)的半通量暗点还能保留多少？** `MODEL` 写 $p_k=h_k/\sum_l h_l$。把 $k\bmod d$ 可逆地写入 $d$ 个正交记忆态，施加 $\alpha=\pi$ 的相位，把绕数寄存器投回初态，最后忽略记忆。此时各余数类内的振幅相加，不同余数类的概率相加。
-
-`ARGUED` 对每个余数类求和，再用有限傅里叶正交性，得到投回概率
-
-$$
-P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
-=\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
-$$
-
-所以 $P_1=0$，而只记录奇偶性时，在任意热时间 $s$ 都有 $P_2=1/2$。对任何偶数 $d$，和式含有一个模 $2\pi$ 为零的角，其模方为一，故 $P_d\ge1/d$。当 $s\downarrow0$ 时，两个最短提升 $k=0,-1$ 各占一半，任意 $d\ge2$ 的投回概率均趋于 $1/2$。
-
-当 $s\to\infty$，偶数 $d$ 的极限为 $1/d$，对固定奇数 $d\ge3$ 则有 $P_d\sim(2/d)e^{-s/(2d^2)}$。这是因为高斯泊松求和给出
-
-$$
-A_s(\alpha)=
-\frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
-{\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
-$$
-
-奇数 $d\ge3$ 的采样角中恰有两个距最近的 $2\pi$ 倍数为 $\pi/d$，其余距之更远。这里的“观察者记忆”就是与绕数纠缠的正交寄存器，各概率都对应同一个明确指定的最终投影。
-
 ### 锐角门实现完整原生等价关系 {#ou-hurwitz-acute-orbit}
 
 对每个已校准的单位旋子 $q$，其原生轨道上的任一点均可用 64 个原生门中的至多三个锐角门到达，重叠属于 $(0,1)$。进一步要求 $c\ge1/4$ 时，最优统一门数为四。使用共同门时钟 $-K\log c$，此时总时长至多为 $4K\log4$。
@@ -784,3 +746,41 @@ K\log\!\left(\frac{466948881}{292628480}\right).
 $$
 
 这是从这个准备态出发，使用严格锐角原生门字的最短共同时间。在 $288$ 个作用的根状态图中，为每个允许门赋予它在 $q$ 上的精确有理重叠。按重叠乘积由大到小确认前缀。由于因子均在 $(0,1)$ 中，尚未确认的前缀再接边也不能改进已确认的前缀。最先确认且将 $q$ 送到 $q'$ 的作用，其乘积为 $292628480/466948881$。返回门字达到同一乘积，故这对路径最优。[最优时钟精确重放](../replay/hurwitz-native-optimal-equal-clock.py)
+
+## 对跖绕行的暗端口与观察者记忆
+
+<a id="mirror-arc-antipodal-winding-dark-readout"></a>
+
+**从圆的一端走到对径点，两种方向在什么相位下会完全相消？** `MODEL` 在单位圆上，以整数 $k$ 标记从 $0$ 到 $\pi$ 的提升，终点坐标为 $(2k+1)\pi$。取热时间 $s>0$，给正交绕数标签分配权重 $h_k=(4\pi s)^{-1/2}\exp[-\pi^2(2k+1)^2/(4s)]$。制备振幅为 $\sqrt{h_k/\sum_l h_l}$ 的归一化叠加，施加相位 $e^{i\alpha(k+1/2)}$，再投回同一制备。相邻绕数的相对相位为 $e^{i\alpha}$。这里的热权重规定了制备。[紧致圆上的路径权重与作用相位](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-compact-rational-path-integral)
+
+`ARGUED` 记 $q=e^{-\pi^2/s}$。投回振幅与概率分别为
+
+$$
+A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}}
+=\frac{\vartheta_2(\alpha/2,q)}{\vartheta_2(0,q)},\qquad P_s=|A_s|^2 .
+$$
+
+在 $\alpha=\pi$ 时，$k$ 与 $-k-1$ 的权重相同、相位相反，每对均相消。这一步对任意可归一化的非负对称权重都成立。对这里选取的热权重，雅可比乘积中除 $\cos(\alpha/2)$ 外的各因子在实轴上严格为正，乘积收敛到非零值。因此全部暗点恰是 $\alpha=\pi\bmod 2\pi$，振幅在各暗点均为一阶零点。增加一圈相位周期 $2\pi$ 会改变振幅的符号，投回概率保持原值。给定共同终点后，实验仍须指明绕数如何制备、获得何种相对相位，以及最后投到哪个态上。[NIST，雅可比第二 theta 函数乘积式](https://dlmf.nist.gov/20.5.E2)
+
+<a id="mirror-arc-antipodal-winding-observer-memory"></a>
+
+**观察者只记住绕数除以 $d$ 的余数，[对径绕行实验](#mirror-arc-antipodal-winding-dark-readout)的半通量暗点还能保留多少？** `MODEL` 写 $p_k=h_k/\sum_l h_l$。把 $k\bmod d$ 可逆地写入 $d$ 个正交记忆态，施加 $\alpha=\pi$ 的相位，把绕数寄存器投回初态，最后忽略记忆。此时各余数类内的振幅相加，不同余数类的概率相加。
+
+`ARGUED` 对每个余数类求和，再用有限傅里叶正交性，得到投回概率
+
+$$
+P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
+=\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
+$$
+
+所以 $P_1=0$，而只记录奇偶性时，在任意热时间 $s$ 都有 $P_2=1/2$。对任何偶数 $d$，和式含有一个模 $2\pi$ 为零的角，其模方为一，故 $P_d\ge1/d$。当 $s\downarrow0$ 时，两个最短提升 $k=0,-1$ 各占一半，任意 $d\ge2$ 的投回概率均趋于 $1/2$。
+
+当 $s\to\infty$，偶数 $d$ 的极限为 $1/d$，对固定奇数 $d\ge3$ 则有 $P_d\sim(2/d)e^{-s/(2d^2)}$。这是因为高斯泊松求和给出
+
+$$
+A_s(\alpha)=
+\frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
+{\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
+$$
+
+奇数 $d\ge3$ 的采样角中恰有两个距最近的 $2\pi$ 倍数为 $\pi/d$，其余距之更远。这里的“观察者记忆”就是与绕数纠缠的正交寄存器，各概率都对应同一个明确指定的最终投影。
