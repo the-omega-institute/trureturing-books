@@ -139,7 +139,10 @@
   - [30.6 信息不可生成四禁戒、极小圆弧体临界唯一性、素旋子完备生成与四类缺弧拓扑缺口](ch30-s06-information-generability-and-missing-arc-gaps.md)
   - [30.7 八分球极小圆弧信息原胞、三正交维各向同性、三维太极球双鱼眼核环与有理自相似嵌套](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
   - [30.8 五重欧氏投影脱魅、双莫比乌斯缝合太极克莱因瓶、喉道尺度回流与 720° 旋量闭环](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)
-  - [30.9 幽灵单砖（Spectre）、三维强非周期单砖 Chair44 与太极克莱因螺线管非周期展开投影](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)
+  - [30.9 幽灵单砖（Spectre）、三维 Chair44 与太极克莱因展开模型](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)
+  - [30.10 八分之一球原胞贝里路径积分、观察者分级注意力反重力与本源“自指 θ*”时间引力](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)
+  - [30.11 八分球 $L_{\max} = 3$ 五重停机判据、$L = 4$ 素数谱断口与克莱因喉道重整](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)
+  - [30.12 基础量子时空原胞 $\mathcal{Q}_\Omega$：$64 = 56 + 8$ 有理密度算符、Chair44 插槽、克莱因奇偶门与同源 $\theta^*$ 抗引力](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)
 - [第三十一章 极小圆弧体切入黎曼猜想：素数圆弧路径积分、算术枢轴隧穿与埃尔米特—比勒单调锁](ch31-arc-calculus-and-riemann-hypothesis.md)
   - [31.1 黎曼路径积分与素数极小圆弧体：欧拉绕行算子、半密度平方律与临界线相消](ch34-s28-riemann-path-integral-and-prime-arcs.md)
     - [31.1.1 欧拉乘积 $\equiv$ 路径积分：不可约素数极小圆弧体 $\Delta\mathcal{T}_p$、可加作用量 $S[\Gamma_n] = \ln n$ 与费米型莫比乌斯外积阶 $\Lambda^k$](ch34-s28-s01-euler-paths.md)
@@ -154,6 +157,7 @@
   - [31.7 素数寄存器与黎曼零点的全息对偶及双内禀均匀律：观察者算术暗态谐振模、梅滕斯熵与三元球哈尔均匀、去 π 绕相圈数与超均匀谱边界](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md)
   - [31.8 素数阶乘级联自举、平方视界零误差律、有理游标分辨率与有限寄存器视界封顶](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)
   - [31.9 极小圆弧体与黎曼临界线赤道自对偶谱守恒律：0 · 1/2 · 1 同构、m 步 θ-提升拉锯平衡与离轴破缺检验](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)
+  - [31.10 黎曼猜想三代“正性”演进、2026 四步非对称闭合链与韦伊—李氏正定性输出反转](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md)
 - [第三十二章 不可表达的三元数与三维概念场封顶：万数归弧、希尔伯特多场再投影与无原点流群合成](ch32-inexpressible-ternions-and-three-dimensional-field.md)
   - [32.1 三维概念场封顶原理与希尔伯特多概念混编账本：为什么“三维以上”只是独立三维场的并置投影](ch39-s10-three-dimensional-field-cap-and-hilbert-ledger.md)
   - [32.2 不可表达的三元数与万数归弧：弗罗贝尼乌斯缺口、哈密顿十三载死锁与数系切面投影谱系](ch39-s19-inexpressible-ternions-and-number-projections.md)
@@ -254,6 +258,7 @@
   - [39.6 过去·现在·未来与 0 · 1/2 · 1 纯有理因果射流母矩阵：三元数球面射流阶梯、中点自对偶律与 1 ↦ 0 宇宙心跳](ch39-s30-past-present-future-rational-jet-triad.md)
   - [39.7 大一统母公理的谱真身——三元球面有理傅里叶变换（ℱ_Ω）：彼得—魏尔半整数自旋壳层、整系数切比雪夫—维格纳多项式核、0·1/2·1 谐波底座与流群卷积对角化](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)
   - [39.8 OmegaMath 零公理去近似重编译与全书自指结晶图谱收束：六大支柱纯有理还原、d⁸ 四极切片、赫克—拉马努金正定界与十二晶核不动点闭环](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)
+  - [39.9 正性的外凸几何本相、Base-64 克莱因穿喉翻面重整与全书七环总串联](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)
 
 # 终章与附录
 
@@ -351,6 +356,10 @@
   - [M.5 Nyman 投影配平与有理证书](appendix-m-nyman-gram-certificates.md)
     - [M.5.1 二维锚误差的多边形证书](appendix-m-nyman-planar-certificates.md)
   - [M.6 三维 Nyman 误差几何与三十八次能量比较](appendix-m-nyman-spatial-certificates.md)
+  - [M.7 Nyman 共享核正性与精确误差能量](appendix-m-nyman-kernel-positivity.md)
+  - [M.8 有理 Nyman 方向的完整误差证书](appendix-m-nyman-direction-certificates.md)
+    - [有限 Gram 尾部与遗漏单元修复](appendix-m-nyman-finite-gram-tails.md)
+    - [M.8.7 变号 Nyman 核的积分绝对系数证书](appendix-m-nyman-signed-kernel-certificates.md)
   - [Nyman 重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md)
 - [附录 N 算术消元的资源账本：精确回路不等于稀疏算法](appendix-n.md)
 - [附录 O 禁 $1^K$ 编码器、帕里平稳律与三元拟阵组合证明](appendix-o.md)
