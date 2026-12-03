@@ -319,6 +319,10 @@ $$
 
 例如每程以 $1/100$ 的概率发生损失，单用早晚标记判方向、平票时公平随机选择。标记完全准确时，至少需要 **230 次**尝试。准确率为 $3/4$ 时，**1037 次**恰好达到要求：1036 次的误判率约为 $0.0500836023$，再尝试一次降至 $0.0499994283$。这两个数适用于已标定的探测器，即使两条路线的存活相位完全相同也成立。[整数复算 `--loss-timing`](https://github.com/the-omega-institute/trureturing-books/blob/0021997d4983bc1674fe2f9bdcfc6c868e21083c/books/omega-unification/replay/prime-octant-log-clock.py)
 
+**早晚标记能从圆弧相位本身读出多少方向信息？** 固定探测器，只给它一份新制备的态 $\sqrt p\,|A\rangle+\sqrt{1-p}\,e^{i\sigma\delta_h}|B\rangle$，方向为 $\sigma=\pm1$。两种态的迹距离为 $t=2\sqrt{p(1-p)}|\sin\delta_h|$，重叠模为 $s=\sqrt{1-t^2}$。若探测器以相同概率 $\varepsilon>0$ 给出早晚标记，并在其余样本上仅将振幅乘以 $\sqrt{1-\varepsilon}$，则条件标记偏差最大为 $b=t$。在被标记的样本上测量泡利 $Y$ 可达到它。若两个输入先经历同一实退相干因子 $c$，精确上界变为 $|c|t$。若只固定标记概率，并允许探测器扰动其余样本，对纯态可达到的最大偏差为 $\sqrt{u(2-u)}$，其中 $u=\min(1,(1-s)/\varepsilon)$。[格拉姆矩阵构造与固定未决率判别](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7373720963) · [Bagan 等的固定未决率判别](https://doi.org/10.1103/PhysRevA.86.040303)
+
+第 $64$ 帧即使取单位可见度，在 $\varepsilon=1/100$ 时，保持存活态的装置也只有 $b<0.000006782$；允许扰动后仍有 $b<0.000067816$。要单凭该相位把标记准确率提高到 $3/4$，标记概率最多约为 $1.71637\times10^{-10}$。前述 1037 次排程用的是能按方向交换吸收位置的外部探测器。比较这两项实验，即可检验方向信息是由哪一环节提供的。连续相干往返后，探测器收到的态可能已经积累了更大的相位，需要用实际输入重算。[第 64 帧区间复算](https://github.com/the-omega-institute/trureturing-books/blob/64eaf17e623e0b47ea895218dd77da9a634da642/books/omega-unification/replay/prime-octant-log-clock.py)
+
 ::: {.problem #prob-ou-ch11-noncircular-gravity title="从单一主联络无循环导出协变洛伦兹引力、牛顿常数与暗能量"}
 从同一极小圆弧主联络与单一离散配分函数出发，在不事后引入裸雷吉作用系数、外部面积单位 $A_*$、数百份手工配平的规范单态、人为选定的固有时截止 $Q$ 或外加等深树级希格斯势的前提下：
 
