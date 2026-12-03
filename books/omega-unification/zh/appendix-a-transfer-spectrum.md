@@ -741,7 +741,7 @@ $$
 <a id="sec-ou-appa-two-arm-reciprocal-pairs"></a>
 <a id="sec-ou-appa-bounded-radial-clock-readout"></a>
 
-在共用抽取与固定归一化下，[两项一致率可恢复倒数谱对的权重](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-two-arm-reciprocal-pairs-details)。[随机有限延迟读出径向交叉核，误差受截断项控制](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-bounded-radial-clock-readout-details)。
+三对倒数节点的总质量各为 $1/3$。若双臂以已知概率 $1/3$ 复用同一抽样，且制备满足 $G(2)=0$，则在平方设置 $(2,4)$、$(3,5)$ 得到的[两项一致率可确定每对内部的质量分配，允许三对同时交换倒数节点](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-two-arm-reciprocal-pairs-details)。[随机有限延迟读出径向交叉核，误差受截断项控制](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-bounded-radial-clock-readout-details)。
 
 ## 十五站预定读出的格拉姆压缩 {#sec-ou-appa-blind-plane-gram}
 

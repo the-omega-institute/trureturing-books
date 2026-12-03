@@ -741,7 +741,7 @@ At each prime setting $p=10723,10729,10733$, share the realized delays between t
 <a id="sec-ou-appa-two-arm-reciprocal-pairs"></a>
 <a id="sec-ou-appa-bounded-radial-clock-readout"></a>
 
-With a shared draw and a fixed normalization, [two agreement readings recover the weights of the reciprocal pairs](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-two-arm-reciprocal-pairs-details). [Randomized finite delays recover the radial cross-reading up to the truncation error](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-bounded-radial-clock-readout-details).
+Each of three reciprocal pairs has known total mass $1/3$. When the two arms reuse one draw with known probability $1/3$ and the preparation satisfies $G(2)=0$, [agreement readings at squared-setting pairs $(2,4)$ and $(3,5)$ recover the split within each pair up to simultaneous reciprocal exchange](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-two-arm-reciprocal-pairs-details). [Randomized finite delays recover the radial cross-reading up to the truncation error](appendix-d-agreement-counts-and-height-reuse.md#sec-ou-appa-bounded-radial-clock-readout-details).
 
 ## Gram compression with preset fifteen-site readings {#sec-ou-appa-blind-plane-gram}
 
