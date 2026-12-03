@@ -367,11 +367,13 @@ Consequently a suitable random phase model reproduces every path experiment usin
 
 ## Recovering a gate action from phase samples {#ou-finite-hopf-phase-sample-identification}
 
-Keep the [four labeled axis-pair settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings), $(i,i),(j,j),(j,k),(i,j)$, fixed across the following phase samples.
+`MODEL` Keep the [four labeled axis-pair settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings), $(i,i),(j,j),(j,k),(i,j)$, fixed across the following phase samples.
 
-**What gate action can three constant-rate phases identify?** Start from a known spinor $q_*$ and use $q(t)=q_*\exp(it/2)$ for preparation about the fixed axis $i$. At each phase repeat these four labelled readings on the same unknown bilateral Hurwitz action. Here $t$ is the rotation angle. Every imbalance has the form $A+B\cos t+C\sin t$ because the right factor rotates the last two columns of $R_{q_*}$ about its first column. Three equally spaced phases $t_k=\phi+2\pi k/3$ recover this function with weights $(1+2\cos(t-t_k))/3$. The weights sum to one, at most one is negative, and each is at least $-1/3$, giving maximum error amplification $5/3$. For known common phase $\phi$, a four-reading imbalance gap $\Delta_*$ at $q_*$ gives a gap of at least $3\Delta_*/5$ across all twelve readings.
+`MODEL` **What gate action can three constant-rate phases identify?** Start from a known spinor $q_*$ and use $q(t)=q_*\exp(it/2)$ for preparation about the fixed axis $i$. At each phase repeat these four labelled readings on the same unknown bilateral Hurwitz action. Here $t$ is the rotation angle. For $(A,B)\in A_4\times A_4$, write $M=R_{q_*}$ and read the chosen entries of $AMR_i(t)B^{\mathsf T}$ as signed imbalances $2\kappa-1$.
 
-**Why use equal phase intervals?** For three distinct sampling points $t_j$, the weights for interpolating an affine first harmonic are
+`ARGUED` Every imbalance has the form $a+b\cos t+c\sin t$ because the right factor rotates the last two columns of $R_{q_*}$ about its first column. Three equally spaced phases $t_k=\phi+2\pi k/3$ recover this function with weights $(1+2\cos(t-t_k))/3$. The weights sum to one, at most one is negative, and each is at least $-1/3$, giving maximum error amplification $5/3$. For known common phase $\phi$, a four-reading imbalance gap $\Delta_*$ at $q_*$ gives a gap of at least $3\Delta_*/5$ across all twelve readings.
+
+`ARGUED` **Why use equal phase intervals?** For three distinct sampling points $t_j$, the weights for interpolating an affine first harmonic are
 $$
 \ell_j(t)=
 \frac{\sin((t-t_k)/2)\sin((t-t_l)/2)}
@@ -379,7 +381,7 @@ $$
 $$
 The product of sines has a constant term and first harmonics, and its values at the three nodes give the required interpolation. With separate bounded errors in the samples, the maximum amplification at $t$ is $\sum_j|\ell_j(t)|$. Take the largest consecutive circular gap $\Delta\ge2\pi/3$. Move its midpoint to zero so the endpoints are $\pm\Delta/2$. At the midpoint the third node has a negative weight of magnitude at least $\tan^2(\Delta/4)\ge1/3$. Its numerator has magnitude $\sin^2(\Delta/4)$, and the denominator is at most $\cos^2(\Delta/4)$. Since the weights sum to one, the maximum amplification is at least $5/3$. Unequal intervals force a strictly larger gap and hence a strictly larger lower bound. Equal spacing uniquely attains the minimum up to a common rotation. The optimum concerns interpolation error across all affine first harmonics.
 
-**How much does extra phase sampling reduce the worst error?** For $n\ge3$ distinct phases, suppose each sample of $f(t)=a+b\cos t+c\sin t$ has absolute error at most $\epsilon$. The sharp worst-phase prediction error is $\epsilon K$, where $K$ is the largest $\|f\|_\infty$ among first harmonics with all sample magnitudes at most one. At zero observed data, opposite extremizing signals are both feasible. For any observed data, the difference of two feasible signals has sample magnitudes at most $2\epsilon$, so predicting the midpoint of the feasible values at the requested phase attains the bound.
+`ARGUED` **How much does extra phase sampling reduce the worst error?** For $n\ge3$ distinct phases, suppose each sample of $f(t)=a+b\cos t+c\sin t$ has absolute error at most $\epsilon$. The sharp worst-phase prediction error is $\epsilon K$, where $K$ is the largest $\|f\|_\infty$ among first harmonics with all sample magnitudes at most one. At zero observed data, opposite extremizing signals are both feasible. For any observed data, the difference of two feasible signals has sample magnitudes at most $2\epsilon$, so predicting the midpoint of the feasible values at the requested phase attains the bound.
 
 Let $x$ and $y$ be the distances from a direction $\phi$ and its antipode to their nearest samples. A reading $a+r\cos(t-\phi)$ with $r\ge0$ has all samples in $[-1,1]$ precisely when $a+r\cos x\le1$ and $a-r\cos y\ge-1$. Maximizing $a+r$ gives
 
@@ -397,23 +399,65 @@ $$
 
 The last inequality follows from convexity of $\tan$ on $[0,\pi/8]$. For larger $x$, the increasing bound $F(x,0)$ takes over. Hence equal spacing uniquely minimizes the gain, up to common rotation, for each $n$. Here the error is for predicting an individual phase of the affine first harmonic.
 
-For unknown common phase, let $x=R_{q_*}i$ and suppose its three absolute coordinates are positive and distinct. The four settings cover all three columns. Sample means identify the constant column and hence the right cyclic permutation. The magnitude of any constant reading then identifies the left cyclic permutation. Matching records require equal harmonic coefficients after applying the relative left and right signs, so the phase difference is $0$ or $\pi$ modulo $2\pi$. The four pairs determine the corresponding axis signs uniquely. At difference $\pi$, the right factor changes from $B$ to $Bi$, since $q(t+\pi)=q(t)i$. The readings identify the gate and phase up to this equivalence.
+`ARGUED` For unknown common phase, let $x=R_{q_*}i$ and suppose its three absolute coordinates are positive and distinct. The four settings cover all three columns. Sample means identify the constant column and hence the right cyclic permutation. The magnitude of any constant reading then identifies the left cyclic permutation. Matching records require equal harmonic coefficients after applying the relative left and right signs, so the phase difference is $0$ or $\pi$ modulo $2\pi$. The four pairs connect the two measured rows to all three columns. Once the common offset difference is absorbed, the relative row and column signs agree on every edge. The three column signs have product $+1$, so all relative signs are positive. A phase shift of $\pi$ has the same effect as replacing the right rotation $B$ by $BR_i(\pi)$, since $R_i(\pi)$ is its own inverse. The readings identify the gate and phase up to this equivalence.
 
-Put $\mu=\min_r|x_r|$, $\eta=\min_{r\ne s}\bigl||x_r|-|x_s|\bigr|$, and $m=\sqrt{1-\max_r|x_r|^2}$. The imbalance gap between distinct gate classes is at least $\min(\mu,\eta,\sqrt{3/2}\,m)$ even when the two candidates have different offsets. When the constant columns or left cyclic permutations differ, sample means give the first two bounds, respectively. When both agree and the constant signs agree, distinct classes require both a positive and a negative relative sign among the oscillating readings. One amplitude difference is then at least $\sqrt2\,m$, and one of the three samples reads at least $\sqrt3/2$ of that amplitude. A mismatched constant sign separates the sample means by at least $2\mu$. This positive gap concerns the finite gate classes. The common phase itself varies continuously.
+`ARGUED` Put $\mu=\min_r|x_r|$, $\eta=\min_{r\ne s}\bigl||x_r|-|x_s|\bigr|$, and $m=\sqrt{1-\max_r|x_r|^2}$. The imbalance gap between distinct gate classes is at least $\min(\mu,\eta,\sqrt{3/2}\,m)$ even when the two candidates have different offsets. When the constant columns or left cyclic permutations differ, sample means give the first two bounds, respectively. When both agree and the constant signs agree, distinct classes require both a positive and a negative relative sign among the oscillating readings. At least one difference harmonic then has amplitude at least $\sqrt2\,m$, and at least one of its three samples has absolute value at least $\sqrt3/2$ of that amplitude. Indeed, for an offset difference $\Delta$, the squares of $|1-e^{i\Delta}|$ and $|1+e^{i\Delta}|$ sum to $4$. Modulo $\pi$ the three sample phases are equally spaced, so a sample lies within $\pi/6$ of an absolute cosine peak. A mismatched constant sign separates the sample means by at least $2\mu$. This positive gap concerns the finite gate classes. The common phase itself varies continuously. [Relative-sign and sampling bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044) [Absolute-value bound for three samples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7336339728)
 
-Take $q_*=(2,-13,-5,-2)/\sqrt{202}$, whose three absolute constant coordinates are $(144,122,72)/202$. In the ideal model, a per-reading memory-fraction error below $11/404$ identifies the gate class. To prepare on $D_4$, round the ideal input at scale $N>1$. When the nearest integers have odd total, move the coordinate with the largest rounding error to the nearest integer of opposite parity. If the largest error is $d\le1/2$, the squared Euclidean error is at most $4d^2+1-2d\le1$. Normalization then changes a memory fraction by at most $1/N$.
+`ARGUED` For a unit direction with three nonzero coordinates whose magnitudes are not all equal, oscillation amplitudes distinguish left cycles even when two magnitudes coincide. Write the sorted values of $a_r=\sqrt{1-x_r^2}$ as $a_{(1)}\le a_{(2)}\le a_{(3)}$ and let $\delta=\max(a_{(2)}-a_{(1)},a_{(3)}-a_{(2)})$. If the right cycles agree and the left cycles differ, each measured row has an oscillating setting. Comparing the two rows uses distinct edges of the three-cycle. The three edge differences in absolute value are the two adjacent gaps and their sum, so at least one of the two measured differences is at least $\delta$. The difference harmonic has at least that amplitude, and one of its three samples has absolute value at least $\sqrt3/2$ times its amplitude. The mean and sign tests above still apply. The $144$ gates form $72$ pairs, and the minimum maximum-coordinate distance between records from distinct pairs is at least $D=\min(\mu,\sqrt3\,\delta/2,\sqrt{3/2}\,a_{(1)})>0$. [Pairing proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334086279) [Separation proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044) [Correction for the absolute value of the difference harmonic](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7336339728)
 
-**How can we recover the gate class with unknown common phase?** Choose one representative of each of the $72$ gate classes. Its twelve ideal memory fractions have the form $a_\ell+b_\ell\cos\phi+c_\ell\sin\phi$. For measured fractions $m_\ell$ and total per-reading error bound $\epsilon$, seek $(x,y)$ on the unit circle satisfying the closed inequalities
+`CERT` For the integer quaternion seed $(5,0,-1,2)$, the direction is $x=(2,2,1)/3$ and the sorted squared amplitudes are $(5,5,8)/9$. The smallest term of $D$ is $\sqrt3\,\delta/2$. (`ARGUED`) The quarter-gap criterion gives a sufficient per-reading memory-fraction error strictly below $D/4=\sqrt3(2\sqrt2-\sqrt5)/24$ for this seed and the twelve ideal readings. [Exact seed calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044)
+
+`ARGUED` Rational directions with nonzero coordinates can approach a body diagonal arbitrarily closely from outside that diagonal, driving the actual separation in this experiment to zero. Let $d$ be the unit body-diagonal direction in the same octant as $x$, and let $P$ be a nontrivial tetrahedral three-cycle fixing $d$. Away from the diagonal, the gates $(I,I)$ and $(P,I)$ lie in distinct classes because their left cycles differ. After adjustment of the common phase, the gates $(I,I)$ and $(P,I)$ differ in each signed-imbalance reading by at most $\|x-Px\|=\sqrt3\sin\angle(x,d)$. Indeed, after the minimal rotation taking $x$ to $Px$ acts on the whole frame, the two preparations differ only by a rotation about their first column. [Derivation of the upper bound on the actual gap](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334263044)
+
+`MODEL` Extend the same labelled readings to a real preparation frame whose first column is the unit body diagonal $x=d$.
+
+`ARGUED` At $x=d$, the phase absorbs $P$ itself. The means still fix the right cycle. A right multiplication by a power of $(P,I)$ aligns the left cycles, and the constant and harmonic sign tests then leave only the common right half-turn. Each class consists of the six gates obtained by right multiplication by the subgroup generated by $(P,I)$ and $(I,R_i(\pi))$. The resulting $24$ distinct phase curves are compact and disjoint, so the gap between classes at the exact diagonal is positive. [Body-diagonal classification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334108632)
+
+`CERT` For the representative $x=(1,1,1)/\sqrt3$, the finite check records relative harmonic phases modulo $12$ and gives $24$ classes of six. (`ARGUED`) The stabilizer argument gives the classification at every unit body diagonal. [Exact modulo-$12$ calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334108632)
+
+`CERT` For the calibration seed $q_*=(2,-13,-5,-2)/\sqrt{202}$, conjugating $i$ gives the numerator $(202-2(25+4),2(65-4),2(26+10))=(144,122,72)$. Multiplying the three terms of the general-position bound by $202$ gives $72,22,\sqrt{3(202^2-144^2)/2}$, of which $22$ is the smallest. (`ARGUED`) For this seed at the four settings and three equally spaced phases, the sufficient per-reading memory-fraction error is strictly below $11/404$. [General-position calculation](https://github.com/the-omega-institute/trureturing-books/blob/5872a9ddbe31a1848008b33c0b3e31cf913de44a/books/omega-unification/en/ch03-s04-s01-finite-signed-hopf-grid.md#L269)
+
+`MODEL` For a $D_4$ preparation at scale $N>1$, round the ideal input to the nearest integers. If their sum is odd, change the coordinate with the largest rounding error to its nearest integer of opposite parity. (`ARGUED`) If the largest error is $d\le1/2$, the squared Euclidean error is at most $4d^2+1-2d\le1$. Let $Nq$ be the ideal scaled unit spinor and $p\ne0$ the rounded vector. The sine of the angle between $q$ and $p$ is the distance from $Nq$ to the line through $p$ divided by $N$, hence at most $1/N$. Each memory fraction is the squared projection of the unit spinor onto a fixed plane. The operator norm of the difference of the two unit spinors' rank-one projections is that same sine, and the difference in probabilities of a plane projection is at most that norm.
+
+`ARGUED` **How can we recover the gate class with unknown common phase?** Group the gates for the known direction of preparation and choose one representative per class. Use the $72$ pairs when all coordinates are nonzero and their magnitudes are not all equal. At a real unit body diagonal use the $24$ classes of six. The twelve ideal memory fractions for each representative have the form $a_\ell+b_\ell\cos\phi+c_\ell\sin\phi$. For measured fractions $m_\ell$ and total per-reading error bound $\epsilon$, seek $(x,y)$ on the unit circle satisfying the closed inequalities
 $$
 m_\ell-\epsilon\le a_\ell+b_\ell x+c_\ell y\le m_\ell+\epsilon.
 $$
-Check the constant inequalities, then test $(1,0)$ and all intersections of the remaining boundary lines with the unit circle. There are at most $49$ points per candidate. If the feasible set is nonempty and omits $(1,0)$, it has a boundary point on the circle, where a nonconstant inequality is tight. The enumeration therefore includes tangencies and isolated solutions. Integer calibration and exact thirds of a phase give coefficients in $\mathbb Q(\sqrt3)$. Rational readings and error bounds allow exact sign comparisons in a quadratic extension of this field for each intersection. With total error below a quarter of the imbalance gap between classes, exactly one class passes.
+`ARGUED` Check the constant inequalities, then test $(1,0)$ and all intersections of the remaining boundary lines with the unit circle. There are at most $49$ points per candidate. If the feasible set is nonempty and omits $(1,0)$, it has a boundary point on the circle, where a nonconstant inequality is tight. The enumeration therefore includes tangencies and isolated solutions. For an integer quaternion seed and exact thirds of a phase, the coefficients lie in $\mathbb Q(\sqrt3)$. For a real body diagonal, one may use the reference frame with columns $(1,1,1)/\sqrt3$, $(2,-1,-1)/\sqrt6$, $(0,1,-1)/\sqrt2$, adjusted by row signs and, if required, a flip of its last column to preserve orientation. For that frame the coefficients lie in $\mathbb Q(\sqrt2,\sqrt3)$, since changing the reference frame about its first column only shifts the unknown phase. With rational readings and error bounds each circle intersection can be tested by exact sign comparisons after adjoining its square root to the corresponding field. If a candidate gate generates the record with a common phase in the stated model and the total per-reading error is below a quarter of the signed-imbalance gap at the chosen direction, exactly one class passes. Two passing ideal records would be within $2\epsilon$ per memory fraction and hence within $4\epsilon$ per imbalance.
 
-Retain the same actual ordinate $\gamma$ and prescribe the phase law $t=\phi+\gamma s$. For $\widehat\gamma>0$, use delays $s_k=2\pi k/(3\widehat\gamma)$ for $k=0,1,2$. An estimate with $|\gamma-\widehat\gamma|\le d_\gamma$ perturbs a memory fraction by at most $2\pi d_\gamma/(3\widehat\gamma)$. The midpoint of the [zero interval in the appendix](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-smoothed-formula) permits $d_\gamma\le10^{-13}$. Scale $N=64$ and instrument error $1/128$ stay below $11/404$ with this timing error included. Physical application requires repeatable preparations, transport and observations realizing the specified model.
+`MODEL` Retain the first positive zero ordinate $\gamma$ across the readings and prescribe the phase law $t=\phi+\gamma s$. Use delays $s_k=2\pi k/(3\widehat\gamma)$ for $k=0,1,2$, with $\widehat\gamma$ taken as a calibrated positive estimate.
 
-One native right trigram always cycles the unoriented coordinate axes. On the preparation side, two opposite cycles restore the fixed-axis clock equivalence, which holds for exactly half the ordered double gates. A general ternary transport has a latitude of possible outputs under one axis, and a relative-rotation probe can resolve that ambiguity. [Double-gate clock equivalence and Hopf transport](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence)
+`ARGUED` If $|\gamma-\widehat\gamma|\le d_\gamma$, the phase error is at most $4\pi d_\gamma/(3\widehat\gamma)$, so the fraction changes by at most $2\pi d_\gamma/(3\widehat\gamma)$, using its derivative bound $1/2$.
 
-Read two fixed bilateral gates in a common oriented frame. If the shorter arc between the preparation phases is strictly less than a half-turn, the two readings recover the weights of the two nonzero residue classes modulo three. When the starting phases of the two rounds are only approximately shared, the allowed preparation angles determine the error gain. [Directed weight readings with two native gates](ch03-s04-s04-prime-frequency-clock-filters.md#ou-two-gate-directed-weight-readout)
+<a id="ou-hopf-first-ordinate-certificate"></a>
+
+`CERT` At 128-bit precision with FLINT 3.6.0, take the exact decimal rationals $a=14.1347251417346$ and $b=14.1347251417348$. At each $t=a,b$, compute $Z(t)=\operatorname{Re}(e^{i\theta(t)}\zeta(1/2+it))$, with $\theta(t)=\operatorname{Im}\log\Gamma(1/4+it/2)-(t/2)\log\pi$ and analytic log gamma. The signs are negative and positive, respectively. Call `arb.zeta_nzeros()` in Python-FLINT 0.9.0 at heights $a$ and $b$. The respective counts with multiplicity are $0$ and $1$. This encloses the first positive ordinate in $(a,b)$. [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+
+~~~python
+from flint import acb, arb, ctx, fmpq
+ctx.prec = 128
+
+def check_height(numerator):
+    t = arb(fmpq(numerator, 10**13))
+    theta = acb(arb(1)/4, t/2).lgamma().imag - t * arb.pi().log()/2
+    value = (acb(0, theta).exp() * acb(arb(1)/2, t).zeta()).real
+    return value, t.zeta_nzeros()
+
+za, na = check_height(141347251417346)
+zb, nb = check_height(141347251417348)
+assert za < 0 < zb and (na, nb) == (0, 1)
+assert 2 * arb.pi() < 3 * arb(fmpq(141347251417347, 10**13))
+budget = fmpq(1, 64) + fmpq(1, 128) + fmpq(1, 10**13)
+assert budget == fmpq(234375000001, 10**13) < fmpq(11, 404)
+~~~
+
+`CERT` Take the midpoint $\widehat\gamma=(a+b)/2$. Then $d_\gamma\le10^{-13}$ and $2\pi/(3\widehat\gamma)<1$. (`MODEL`) Take scale $N=64$ and per-reading instrument error at most $1/128$. (`CERT`) The combined per-reading bound for rounding, timing and instrument error is $234375000001/10^{13}<11/404$. (`ARGUED`) For this integer calibration seed, the three target phases and the twelve modeled readings, that budget satisfies the criterion for unique gate-class identification. [First-ordinate certificate](#ou-hopf-first-ordinate-certificate)
+
+`MODEL` Physical use assumes repeatable preparations, transport and observations. If a finite sample estimates a memory fraction, its sampling error counts toward the total per-reading error.
+
+`ARGUED` One native right trigram always cycles the unoriented coordinate axes. For the directions above with nonzero coordinates whose magnitudes are not all equal, two opposite preparation-side cycles restore the fixed-axis clock equivalence, which holds for exactly half the ordered double gates. A general ternary transport has a latitude of possible outputs under one axis, and a relative-rotation probe can resolve that ambiguity. [Double-gate clock equivalence and Hopf transport](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-hopf-clock-equivalence) [Preparation-side word count](https://github.com/the-omega-institute/trureturing-books/blob/5872a9ddbe31a1848008b33c0b3e31cf913de44a/books/omega-unification/en/appendix-a-native-gate-calibration-and-clocks.md#L855-L857) [Pairing and insertion criterion](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7334086279)
+
+`MODEL` Use the two bilateral gates specified in the linked protocol at a shared arithmetic cutoff. Record each round's three-component report in a common oriented frame. (`ARGUED`) If the shorter arc between the preparation phases is strictly less than a half-turn, the two readings recover the weights of the two nonzero residue classes modulo three. When the starting phases of the two rounds are only approximately shared, the allowed preparation angles determine the error gain. [Directed weight readings with two native gates](ch03-s04-s04-prime-frequency-clock-filters.md#ou-two-gate-directed-weight-readout)
 
 <a id="finite-phase-native-four-path-phase-witness"></a>
 
@@ -700,232 +744,3 @@ An interval probe can remove the initial phase and retain the drifting increment
 For a coarsened static label $M=m(\Gamma)$ and a finite interval label $Y$ computed from $M$ and relative phases alone, let $Y_+,Y_-$ denote its evaluations on forward and reversed phases. Conditional on $M=m$, use the matrix $J_m(i,j)=\Pr(Y_-=i,Y_+=j\mid M=m)$. The cylinder algebra of $H,M,Y$ is reflection positive exactly when each positive-mass $m$ has $J_m$ positive semidefinite. The two geometric halves have independent identical laws conditional on $H_0,M$. Their two conditional mean vectors, indexed by the phase label, give the pairing $v^*J_m v$ averaged over $H_0,M$. Label indicators on each $m$ test every constant vector $v$. For sign-even $M$ and a binary label, let $p=\Pr(Y_+=1\mid m)$ and $q=\Pr(Y_-\ne Y_+\mid m)$. The centered law makes $J_m$ symmetric, its off-diagonal entries are $q/2$, and its determinant is $p(1-p)-q/2$. The positivity criterion is $q\le 2p(1-p)$.
 
 Two such labels can have positive marginal forms and a negative joint form under the actual zero law. Keep $M$ constant, choose one conjugate pair of mass $p_0\in(0,1)$ and a different pair of small mass $w>0$. On the first pair set both labels to 1. On the small pair set their vector to $(0,1)$ on its positive sign and $(1,0)$ on its negative sign. All other labels are $(0,0)$. Each assignment can use its own elapsed interval with phase injective on signed ordinates. The excluded durations form a countable set. Each marginal has $p=p_0+w/2$ and $q=w$, giving positivity for sufficiently small $w$. The joint matrix has zero diagonal and off-diagonal $w/2$ on the two states $(0,1),(1,0)$. Their contrast has reflection pairing $-w$.
-
-## Which signs are missing from a catalogue of rays? {#hopf-ray-ou-ray-gram-cycle-signs}
-
-For two labeled mirror catalogues in distinct oriented classes, the [one- and two-operation criterion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-ternary-depth-classification) gives the minimum operation count for a nonzero separation. The [finite congruence obstruction](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-congruence-obstruction) addresses whether the separation can reach one.
-
-`ARGUED` With only projective overlaps $P_{ab}=G_{ab}^2$, the signed Gram matrix used above needs additional information. Join labels whose overlap is nonzero. Changing a spinor representative's sign switches all adjacent edge signs, while the product around any cycle stays fixed. Choose a spanning forest and choose representatives along its trees to make all tree inner products positive. Each remaining edge sign then equals the sign of its fundamental cycle with the tree. Thus the pairwise magnitudes and these cycle signs determine the catalogue up to an overall orthogonal map and individual representative signs. For an actual catalogue of rank at most four this supplies a sufficient set of additional readings. [Chien & Waldron](https://arxiv.org/abs/1312.5393)
-
-Pairwise projective data can genuinely miss a sign. Take three spinors with all three pairwise inner product magnitudes equal to $1/4$. The positive and negative cycle choices give Gram determinants $1-3/16+2/64$ and $1-3/16-2/64$. Both Gram matrices are positive definite and realizable in a real three-dimensional subspace, with identical projective overlaps.
-
-If the recovered catalogue spans real four-space, one can also decide whether an orientation-preserving map identifies it with its mirror. An orthogonal map fixing each labeled ray must multiply each representative by a sign. Preservation of inner products makes that sign constant on each connected component of the nonzero-overlap graph. The component spans are mutually orthogonal. Negating a component of rank $r$ multiplies the ambient orientation by $(-1)^{r}$. Thus a component of odd rank lets an orientation-preserving map identify the mirror. If all ranks are even, one orthogonal equivalence class splits into two oriented classes. Below full rank, reflection in a direction perpendicular to the total span adjusts the orientation.
-
-`ARGUED` On four linearly independent inputs, permuting the labeled operands sometimes suffices to detect orientation. Put $x=G_{12}G_{34},y=G_{13}G_{24},z=G_{14}G_{23}$. Under permutations the scalar $S$ in the preceding formula can take the values $x+y-z,x+z-y,y+z-x$. These three vanish together exactly when $x=y=z=0$. Thus two specified mirror catalogues admit a distinguishing test with one ternary operation and projective comparison to a catalogue ray exactly when four linearly independent inputs can be partitioned into two pairs, each with nonzero inner product. A repeated label gives $D=0$ and cannot witness the distinction in this test.
-
-Take five native rays from §38.18, represented by $1,i,j,k,H$, where $H=(1+i+j+k)/2$. The nonzero-overlap graph joins the center $H$ to four mutually orthogonal rays. It is connected and the span has dimension four, so quaternion conjugation gives a labeled mirror in a different oriented class. No four labels can supply the two nonorthogonal pairs. Every one-operation test against a catalogue ray therefore agrees on the mirrors.
-
-With two ternary operations form $U=[H,1,i]$ and then $V=[U,H,1]=Hi\bar H$. Compare the result projectively with $j$. Conjugation by $H$ cycles $i,j,k$, giving $V=j$ and reading one on the original catalogue. On the mirror, the same labeled program gives $\bar H(-i)H=-k$ and reads zero against the mirrored $-j$. Independent sign changes of the inputs preserve the ray at every step. Thus for this catalogue exactly two ternary operations suffice in a model that starts with catalogue preparations, uses the given heap operation, and compares the synthesized output with an original ray.
-
-`ARGUED` Replace the central ray by any unit spinor $h=w+xi+yj+zk$, retaining the labeled rays $1,i,j,k$. The pairwise projective readings now give $w^2,x^2,y^2,z^2$. If all four are nonzero, any realization of the same data can only choose coordinate signs once the four coordinate rays are fixed. The product of the four sign changes determines the orientation of that transformation and is invariant under an overall sign change of $h$. The two oriented classes thus differ by the sign of $wxyz$. If a coordinate vanishes, its axis can be reflected while fixing the entire catalogue, placing the mirror in the same oriented class.
-
-The same two-operation conjugation $hi\bar h$ compared projectively to $j$ gives the following readings on the original catalogue and its conjugate mirror,
-
-$$
-P_+=4(xy+wz)^2,\quad P_-=4(xy-wz)^2,\quad
-P_+-P_-=16wxyz .
-$$
-
-since the $j$ component of $hi\bar h$ is $2(xy+wz)$, while for the inverse rotation it is $2(xy-wz)$. The known squared coordinates give the average prediction $4(x^2y^2+w^2z^2)$. The sign of a terminal reading's displacement from this average therefore determines the orientation. With all four coordinates nonzero, two ternary operations are necessary and sufficient. When any coordinate vanishes this catalogue has no distinct mirror class to resolve. By the arithmetic–geometric mean inequality, the full gap $|16wxyz|=1$ is attained exactly when all four coordinate magnitudes are $1/2$.
-
-Using the orthogonal-rectangle input $h=q_\pm$ as the central ray gives gap magnitude $\sin^2a\sin^2b$, with leading term $a^2b^2$ for two short edges. With the other calibrations exact, absolute error strictly below $8|wxyz|$ suffices to separate the two specified mirrors using this single reading. At that value the midpoint becomes consistent with both.
-
-`ARGUED` The star catalogue's labels are part of the observation. Let the four orthogonal leaf rays be $e_i$ and the nonzero hub coordinates be $h_i$. Their weights $h_i^2$ are available from projective overlap. Given a pair of mirror preparations, erasing some leaf labels permits exchanges only when the weights and all retained labels agree. An orthogonal map $T$ preserving the resulting catalogue and the hub ray is a signed permutation satisfying
-
-$$
-Te_i=\epsilon_i e_{\sigma(i)},\qquad
-\epsilon_i=\delta\,h_{\sigma(i)}/h_i,\qquad
-\det T=\operatorname{sgn}(\sigma).
-$$
-
-Here $Th=\delta h$ with $\delta=\pm1$. The product of the $\epsilon_i$ is one because the four coordinate ratios have product one. Conversely the formula realizes every allowed permutation by a choice of signs. The mirror catalogues therefore remain in distinct oriented classes precisely when every interchangeable equal-weight class is a singleton. For a three-leaf star, use the orthogonal complement as a fixed fourth coordinate line and the same argument applies.
-
-For a class of $m$ previously indistinguishable equal-weight leaves, giving individual names to $m-1$ of them is both necessary and sufficient. Two unnamed equal-weight leaves still admit a transposition, which reverses orientation. At $H=(1+i+j+k)/2$ all four leaf weights equal $1/4$. At least three leaves must be identifiable to retain the mirror distinction tested by the two ternary operations. If all four weights are different, they already identify the leaves.
-
-`MODEL` The two ternary operations above use the actually prepared hub as an operand. With externally oriented gate addresses from §38.18 one can specify a different experiment explicitly. Fix a laboratory frame and take the candidate inputs to be $h=w+xi+yj+zk$ and $\bar h$. Apply the same gate $p\mapsto Lp\bar R$ to both and compare with the laboratory scalar ray. Its projective reading is $\langle v,p\rangle^2$ with $v=\bar L R$. A coordinate ray $v$ gives identical readings. For $v=(1,\epsilon_x,\epsilon_y,\epsilon_z)/2$ the difference is $w(\epsilon_x x+\epsilon_y y+\epsilon_z z)$.
-
-`CERT` Among the $64$ gates each of the eight half-integral rays appears as a reference $4$ times, and each of the four coordinate rays $8$ times. Thus the largest absolute gap for this calibrated scalar readout is $|w|(|x|+|y|+|z|)$. For the hub $H$ above, address $30$ implements $p\mapsto HpH$. The original candidate gives $H^3=-1$ and the mirror candidate gives $H\bar H H=H$. The projective readings are one and $1/4$, separated by $3/4$. This single-address experiment uses the same external rotors and scalar reference on both preparations. The intrinsic experiment assembles $hi\bar h$ from the actual input.
-
-`ARGUED` The classification by a single sufficient operation is sensitive to exact orthogonality, and its precision requirement can be tracked continuously. Keep $1,i,k,H$ fixed in the five-ray example and replace the comparison leaf $j$ by $j_\theta=j\cos\theta+i\sin\theta$, with $0<\theta<\pi/4$. The only new edge between leaves is $i,j_\theta$. A matching for a one-operation mirror test must consist of this edge and an edge from $H$ to $1$ or $k$. On these quadruples $|S|=\sin\theta/2$ and $|D|=\cos\theta/2$, since the other two matching products vanish and only the $j$ component contributes to the determinant. The largest projective gap over all one-operation tests is therefore $\sin\theta\cos\theta$.
-
-The two-operation conjugation $Hi\bar H$ compared with $j_\theta$ reads $\cos^2\theta$ on the original catalogue and zero on its conjugate mirror. Suppose each probability reading has absolute error bounded by $\delta$ with arbitrary sign. In the range
-
-$$
-\tfrac12\sin\theta\cos\theta\leq\delta<\tfrac12\cos^2\theta
-$$
-
-this nested test separates the two specified mirrors, while every one-operation catalogue comparison has overlapping error intervals. As $\theta$ decreases to zero the ratio of the optimum one-operation gap to this two-operation gap is $\tan\theta$. The allowed synthesis depth and the instrument's absolute resolution must therefore be specified together when testing observational equivalence near native orthogonality.
-
-## How much separation can one extra ternary operation give? {#hopf-ray-ou-ray-three-step-optimum}
-
-`MODEL` Take the star catalogue with rational ray representative $h=(1+2i+3j+4k)/\sqrt{30}$ and the four coordinate rays. Each operation may take any three reproducible preparations already available, including repeated selections. Compare the final ray with an original catalogue ray. The two inputs are the catalogue and its quaternion conjugate. Count the total number of ternary operations, allowing a prepared intermediate ray to be reused in subsequent steps.
-
-`CERT` At most two operations give a largest absolute projective gap of $32/75$. At most three raise it to $27008/28125$. One attaining program is
-
-$$
-U=[1,h,j],\qquad V=[k,h,U],\qquad W=[V,h,V],
-$$
-
-followed by comparison with $h$. Although two operations already distinguish the mirrors, the third raises the gap from about $0.427$ to about $0.960$ in this example.
-
-To check optimality, record each available state as a pair of rays, one output of the same program on each mirror. A nonzero integer quaternion represents a ray, with common coordinate factors and the overall sign removed for exact deduplication. One operation produces $26$ new state pairs beyond the original five. Enumerating pairs of new states that can coexist after two operations gives $1051$ possibilities up to storage order. For each possibility use both states with the original catalogue and scan every triple of operands for the third operation and every terminal comparator. The numbers of distinct reachable output pairs within two and three operations are $200$ and $3364$. This enumeration retains whether two intermediates can be prepared jointly within the program budget.
-
-## Joint closure of the two mirror outputs {#hopf-ray-ou-mirror-joint-reachability}
-
-`ARGUED` Allow reproducible exact inputs and any finite number of ternary operations. The joint closure of the outputs on both mirrors can then be determined. Based at the scalar ray, spinor rays form the rotation group $SO(3)$ with product and inverse realized by $[X,1,Y]$ and $[1,X,1]$. Regard the hub $h=\cos\theta+n\sin\theta$ as a spatial rotation $R$ of angle $2\theta$ about unit axis $n$. Suppose all three coordinates of $n$ are nonzero and $\theta/\pi$ is irrational. The group of output pairs attainable by the same program on the two mirrors has closure equal to the whole of $SO(3)\times SO(3)$.
-
-Indeed, the seeds include pairs of identical coordinate half-turns and the hub pair $(R,R^{-1})$. Integer powers of the latter are dense in a one-parameter subgroup, so the Lie algebra of the closure contains an anti-diagonal direction. Under the usual identification of infinitesimal rotations with vectors one has
-
-$$
-(n,-n),\qquad
-[(u,-u),(v,-v)]=(u\times v,u\times v)
-$$
-
-where the second expression gives diagonal directions from anti-diagonal brackets. Conjugating the first pair simultaneously by the coordinate half-turns negates any two coordinates of $n$. Since its three coordinates are nonzero, these vectors span three-space. This gives the full anti-diagonal subspace, and its brackets give the full diagonal algebra. Together they span the six-dimensional Lie algebra of the product. Connectedness of the product gives the claimed closure by the closed subgroup theorem. [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
-
-For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ were rational, this rational algebraic integer would have to be an integer, proving irrationality in this example. For each positive tolerance there is a finite program with outputs close to the scalar ray and to the $i$ ray, respectively. Its projective gap against the scalar reference approaches one. The required operation count and the existence of exact unit contrast require further analysis.
-
-## Exact unit contrast at the native tetrahedral hub {#hopf-ray-ou-ray-native-joint-subgroup}
-
-`ARGUED` The native hub $H=(1+i+j+k)/2$ permits an exact description of every output pair. In the ray group write $K=\{1,i,j,k\}$, identifying overall signs. This is the Klein four-group. The tetrahedral rotation group is $G=K\rtimes\langle H\rangle$, with cyclic quotient $G/K$ of order three. Each seed pair has inverse components in this quotient, so all output pairs lie in
-
-$$
-\{(g_1,g_2)\in G^2:\ g_1K=(g_2K)^{-1}\}.
-$$
-
-Conversely the seeds contain the diagonal pairs $(v,v)$ for $v\in K$. Conjugation by $(H,H^{-1})$ gives $(\sigma v,\sigma^{-1}v)$, where $\sigma$ cycles the three nonidentity elements. The latter subgroup meets the diagonal only at the identity since $\sigma v=\sigma^{-1}v$ requires $\sigma^2v=v$. Both lie in the abelian group $K\times K$, so they generate all $16$ pairs. Multiplying by the three powers of the hub pair gives all $48$ pairs in the displayed set. Each mirror separately has $12$ reachable outputs. The quotient condition specifies exactly which can be reached together by the same program.
-
-`CERT` Starting at the same input $1$, the §38.18 addresses $(1,6,15,10,42)$ applied individually prepare the rays $1,i,j,k,H$, respectively. Exact quaternion traversal from these labeled rays and their mirrors gives the stated $48$ pairs. In particular every pair in $K\times K$ is exactly reachable and a scalar reference can separate outcomes one and zero.
-
-## Which four-dimensional ray catalogues require the second operation? {#hopf-ray-ou-ray-ternary-depth-classification}
-
-`ARGUED` Fix a finite labeled set of rays and collapse repeated rays to single vertices. Compare this catalogue with its specified mirror by applying ternary operations to available preparations and testing the output against an original ray. If the span is four-dimensional and the mirrors belong to different oriented classes, one operation suffices except for **one hub incident to three or four mutually orthogonal leaves**. This exceptional shape requires exactly two operations. Incidence here means nonzero real inner product.
-
-First suppose the graph is disconnected. Distinct mirror classes require every component to have even rank, so there must be two rank-two components. Choose two distinct adjacent rays from each. The pairs lie in orthogonal subspaces and together form a basis with the required matching, giving a one-operation test. Now consider a connected spanning graph. Take the two-plane spanned by the endpoints of each edge. Two planes with zero intersection again provide a basis with the required matching. Otherwise every two edge planes meet nontrivially.
-
-Choose distinct edge planes. They meet in a line $L$ and span a three-space $E$. Since the edge planes together span four-space, some edge plane lies outside $E$. Its intersections with the two chosen planes must be the same line, since otherwise they would span it inside $E$. Its intersection with $E$ is thus exactly $L$. The same argument puts $L$ in every edge plane outside $E$. Each edge plane inside $E$ must intersect the one outside and therefore also contains $L$.
-
-Group rays other than $L$ by the plane they span with $L$. Rays in different groups must be orthogonal, since an edge between them would span a plane containing $L$ and the groups would coincide. Full rank gives at least two groups, so connectedness requires $L$ itself to be a catalogue ray. If a group contained two distinct rays, they would span its entire plane including $L$. All other groups would then be orthogonal to $L$, contradicting connectedness. Thus every group is a single leaf nonorthogonal to $L$. Full rank requires three or four such leaves. Send any three to $1,i,j$ by an orientation-preserving map. The hub has nonzero components along these three directions. Full rank or its nonzero overlap with a fourth leaf gives a nonzero fourth component. The preceding two-operation conjugation test therefore has a positive separation. An oriented orthogonal change of four-dimensional coordinates acts by left and right unit rotors, preserving the heap and the projective readings.
-
-`CERT` For a finite replay take all $12$ Hurwitz unit rays, four coordinate axes and eight half-integral units modulo overall sign. Among all their spanning subsets, $3410$ admit a one-operation test, $120$ require two operations, and $3$ are properly congruent to their mirrors.
-
-## Spin lifts of the twelve-ray graph {#grid-twelve-ray-spin-lifts}
-
-<a id="grid-twelve-ray-flat-frame-spin-defects"></a>
-
-**When the spatial frame closes on every triangular face, can one choose a spinor on each edge that also closes on every face?** `MODEL` Assign a three-dimensional rotation to each directed edge of the twelve-ray graph, with the inverse on reversal. Suppose the frame returns to its starting orientation around all $48$ genuine triangular faces. The net rotation around a generator of the fundamental group squares to the identity, so it is either the identity or a half-turn. Changing the starting frame can align any two half-turn axes. Lift each edge to a unit quaternion $U_{pq}$, with $U_{qp}=U_{pq}^{-1}$. Its ordered product on each face is $+1$ or $-1$. Both project to the identity spatial rotation.
-
-`ARGUED` In the identity class all face products can be $+1$. In the half-turn class the minimum number of faces with product $-1$ is **three**. With no negative faces the spinor transports too would represent the fundamental group. The image of its generator would square to $+1$. The only such unit quaternions are $\pm1$, both projecting to the identity rotation. A half-turn actually lifts to one of two opposite unit imaginary quaternions, each squaring to $-1$ when the same loop is repeated using the same edge lifts. The doubled loop is contractible in the face complex. With negative faces its ordered spin product still depends on the path. Now restrict to an octahedral cell boundary. This sphere is simply connected, so vertex frame changes can make its projected edge transports the identity. Lifting those changes makes the edge spinors central signs while preserving the face signs. Multiplying the eight faces then cancels every edge with its inverse. Each octahedron therefore meets an even number of negative faces. These faces form an even-degree subgraph of the simple dual graph, containing a cycle if nonempty. Every cycle of a simple graph has at least three edges.
-
-To attain the bound, use the three-face winding above. Take real edge angles $a_e$ with face sum $2\pi$ on $003,112,221$ and zero elsewhere, and with sum $\pi$ on $000$. Choose a unit imaginary quaternion $I$ and set $U_e=\exp(Ia_e/2)$. Precisely those three faces give $-1$, and the spatial holonomy of $000$ is a half-turn. Every flat frame table in this class is related to this example by vertex frame changes. Fix the frames along a spanning tree and align the half-turn axes at the root. Lifting those changes preserves the central face products, so the minimum applies to each such frame table.
-
-<a id="grid-twelve-ray-defect-gate-word-cost"></a>
-
-**Which hexagram addresses produce a negative spinor on the three faces?** Fix the axis $I=i$ in the [three-face construction](#grid-twelve-ray-flat-frame-spin-defects). The primes $2,3,5$ specify the left trigram signs, and $7,11,13$ the right signs, with a positive sign when the corresponding prime divides the address. Each instruction acts by $q\mapsto Lq\bar R$. Executing the addresses in the displayed order gives these actions for every input $q$. The empty word costs zero instructions.
-
-| Action | Addresses in execution order | Composed $(L,R)$ | Minimum |
-| --- | --- | --- | ---: |
-| $q\mapsto q$ | empty | $(1,1)$ | 0 |
-| $q\mapsto iq$ | $2,10010$ | $(i,1)$ | 2 |
-| $q\mapsto-iq$ | $1,3003$ | $(-i,1)$ | 2 |
-| $q\mapsto-q$ | $1,6,10$ | $(1,-1)$ | 3 |
-
-`ARGUED` Every single gate has a right trigram of scalar part $1/2$, so none acts by pure left multiplication on every input. The smallest scalar part of a product of two trigrams is $-1/2$. Both factor pairs $(1,-1),(-1,1)$ for the antipodal action require a factor $-1$, proving the three-step lower bound. To implement $\operatorname{Ad}(i)=\operatorname{Ad}(-i)$ directly on labelled spatial vectors, the word $1,33$ gives the pair $(-i,-i)$. A single bilateral gate implementing this half-turn on the three imaginary basis vectors would also have to fix $1$, since it preserves four-dimensional orientation and the half-turn preserves spatial orientation. This gives $L=R$, and conjugation by a single trigram has order three. The half-turn thus requires two steps. Both $\operatorname{Ad}(\pm1)$ take the empty word.
-
-`CERT` A reproducible edge table uses row and column indices from $0$ through $3$. The three matrices record exponents $e$ on the forward edges $A_iB_j,B_jC_k,A_iC_k$, respectively. The lift is $i^e$ and the reverse edge takes its inverse.
-$$
-E_{AB}=\begin{pmatrix}0&0&0&0\\0&2&1&1\\0&1&2&1\\0&1&1&0\end{pmatrix},\quad
-E_{BC}=\begin{pmatrix}1&0&0&2\\0&-1&0&0\\0&0&-1&0\\0&0&0&1\end{pmatrix},\quad
-E_{AC}=\begin{pmatrix}0&0&0&0\\1&1&0&2\\1&0&1&2\\1&0&0&1\end{pmatrix}.
-$$
-Around $A,B,C,A$, add the first two edge exponents and subtract the third. Among the $48$ genuine faces, $003,112,221$ give $2$ and the others give $0$. The additional loop $000$ gives $1$, so its spatial transport is a half-turn. On a negative face the final spinor $-q$ has signed inner product $-1$ with the input $q$. The other faces give $+1$. A spatial frame returns to its starting orientation on all of them.
-
-Executing every edge separately once requires $27$ identities, $14$ left multiplications by $i$, two by $-i$ and five antipodal actions. The total is $47$ instructions for the signed table or $32$ for spatial conjugations. The minimum signed total remains $47$ under central sign changes at the vertices. Fix $\sigma_{A_0}=0$, enumerate the other eleven binary labels and replace every exponent by $e_{pq}+2(\sigma_p-\sigma_q)\bmod 4$. Sixteen edges always have odd exponent. Among the $2048$ labellings, the least number of edges with exponent $2$ is five, attained by five labellings. The edge table also gives a direct lower bound. The three negative triangles and the two six-edge loops $A_0B_1C_3A_1B_0C_1A_0$ and $A_0B_2C_3A_2B_0C_2A_0$ share no edges. Each uses only central edges and has product $-1$, so each must retain a negative central edge. These totals count independent prescribed inputs and outputs on each edge. If only the final action of a negative face is required, the three-step word in the table suffices.
-
-<a id="grid-twelve-ray-central-lift-twist"></a>
-
-**Which lifts remain possible with the same spatial edge table and the same three negative faces?** Fix each spatial rotation and each signed face product from the [native gate table](#grid-twelve-ray-defect-gate-word-cost). Any two admissible lifts differ on each edge by a central sign. These relative signs multiply to $+1$ on every face, so their products around loops define a homomorphism from $\pi_1(\mathbb{RP}^3)$ to $\{\pm1\}$. Fix the sign at $A_0$. Changing signs at the other eleven vertices gives distinct tables. The relative sign around a generating loop can be $+1$ or $-1$, and any two tables in the same class can be matched by propagating vertex signs along a spanning tree. There are exactly two classes of $2^{11}$ tables each.
-
-`ARGUED` Write the edge lift as $U_e=i^{e}$. Inverting every edge exchanges the two classes. Indeed $U_e^{-1}=(-1)^e U_e$, every face has an even exponent sum, and the sum around loop $000$ is odd. Corresponding edges have the same minimum instruction count. Inversion fixes $\pm1$ and exchanges $i$ with $-i$, each costing two instructions. This pairs all $4096$ tables with costs preserved on every edge. In the preceding enumeration of vertex signs, if $n_2$ edges have exponent $2\bmod4$, the table costs $32+3n_2$ instructions. Five tables in each class attain the minimum of $47$, and one per class attains the maximum of $104$.
-
-One traversal of the oriented loop $A_0B_0C_0A_0$ distinguishes the classes. Calibrate the signed $i$ axis at the root and prepare any unit spinor $q$. The two outputs are $iq$ and $-iq$. Their real inner products with the reference $iq$ are $+1$ and $-1$, giving AXIOM-Ω readings $1$ and $0$. In the two tree-gauge representatives the native words $2,10010$ and $1,3003$ implement the respective transports. Comparison with the input $q$ itself gives zero in both cases. Traversing the loop twice ends at $-q$ in either class. The single traversal and signed reference axis supply the distinction.
-
-<a id="grid-twelve-ray-signed-loop-coherent-port"></a>
-
-**How well does one interference measurement identify the lift when the signed reference axis is known within an angular cap?** `MODEL` Give the [two lifts of the generating loop](#grid-twelve-ray-central-lift-twist) equal prior probabilities and write $\sigma=\pm1$ for their sign. A balanced splitter takes the same unknown unit input $q$ into both arms. Express the relative calibration error in a common real four-dimensional frame. The signal arm returns $\sigma w$ with $\angle(w,iq)\le\varepsilon$, and the reference arm executes a hexagram word $G$. Phase-lock the arms with calibrated path visibility $v\in[0,1]$. Read a binary output port after recombination and retain the setting used. Its probability is
-$$
-\Pr(+\mid\sigma,G,q,w)=\tfrac12[1+\sigma v\langle w,Gq\rangle].
-$$
-At full coherence this is one quarter of the squared norm of the sum of the two amplitudes. Partial coherence scales the interference term by $v$. A projective reading confined to the signal arm gives the same projector for both signs. The physical measurement also requires a coherent splitter, phase lock and recombiner in addition to the native gates.
-
-`ARGUED` Fix the input and the relative calibration error before the reader privately chooses a setting. The reader knows the cap, the setting and the port. Write $c_\varepsilon=\max(0,\cos\varepsilon)$ for $0\le\varepsilon\le\pi$. Express the discrimination bias as $2P_{\rm correct}-1$. With two reference gates, $2,10010$ give $Gq=iq$ and the optimal worst-case bias is $v c_\varepsilon$. For one fixed gate the worst-case bias is zero. Indeed for $G(q)=Lq\bar R$ one has $\langle iq,Gq\rangle=\Re(-iLq\bar R\bar q)$. Varying $q$ makes $q\bar R\bar q$ range over the sphere with real part $1/2$ and imaginary radius $\sqrt3/2$. The overlap therefore ranges over an interval centered at $\pm1/4$ with half-width $3/4$. Even at $w=iq$ some input makes the port independent of the sign.
-
-With a single reference gate and a randomized setting, the optimal bias is exactly $v c_\varepsilon/4$. Draw the addresses $30,30030,15,15015$ with equal probabilities, reversing the port labels for the last two. Adding the bilateral trigram actions with these signs gives the following identity for every $q$.
-$$
-G_{30}q+G_{30030}q-G_{15}q-G_{15015}q=iq .
-$$
-The resulting mean signed port contrast is $v\langle w,iq\rangle/4$. For optimality, draw $q$ uniformly on the unit spinor sphere and $w$ uniformly at angle $\min(\varepsilon,\pi/2)$ from $iq$. Then $\mathbb E[w\mid q]=c_\varepsilon\,iq$. Every single native gate satisfies $|\mathbb E_q\langle iq,Gq\rangle|=1/4$ because the imaginary part of $q\bar R\bar q$ averages to zero. A binary decoder depending on the labelled gate multiplies that setting's contrast by a number in $[-1,1]$. The resulting average bounds the worst case from above for every randomized one-gate strategy. With any two-gate word, the same argument uses $|\langle iq,Gq\rangle|\le1$ to give the two-gate upper bound. Once the cap reaches the equator, a fair guess attains zero bias. At $\varepsilon=\pi/3,\ v=4/5$, the worst-case single-shot success probabilities are $7/10$ for two gates, $11/20$ for one randomized gate and $1/2$ for one fixed gate.
-
-<a id="grid-twelve-ray-spin-defect-zero-spectrum"></a>
-
-**After randomizing the edge lift signs, does counting the negative faces distinguish the two frame classes?** `MODEL` Fix a face-flat spatial frame table. Use $b=0,1$ for identity or half-turn frame transport around the generator. Independently choose either spin lift with equal probability on each of the $48$ undirected edges, using its inverse on reversal. Let $W$ count the faces with spin product $-1$ among the $48$ faces. One trial uses the same edge sign in every face that contains it.
-
-`ARGUED` On the dual graph the negative faces form an edge set with even degree at each vertex. Let $M$ be the sixteen faces in the identity for twice the $000$ loop. The parity of the negative faces in $M$ equals $b$, since the spin transport around the generator squares to $(-1)^b$. First gauge the flat frame table to the common-axis representative above and apply the sixteen-face identity to its commuting lifts. Flipping one edge lift preserves the parity since each edge occurs an even number of times in the doubled boundary. Vertex frame changes also preserve central face signs. This condition and eleven independent even-degree conditions at dual vertices give all constraints. Indeed, after fixing a spanning tree the integer face matrix on the remaining edges has $36$ unit factors and one factor of $2$, giving rank $36$ modulo two. All $2^{36}$ defect patterns in a class are equally likely.
-
-Put $F_b(t)=\mathbb E_b e^{itW}$. Take a dual vertex subset $S$ up to complementation, and let $d_S$ be the size of the symmetric difference of $M$ with the edge cut $\partial S$. Averaging sign characters for the twelve parity constraints gives
-$$
-F_0(t)-F_1(t)=2^{-47}\sum_{S\ {\rm mod}\ S^c}
-(1+e^{it})^{48-d_S}(1-e^{it})^{d_S}.
-$$
-To reproduce the count, keep one dual vertex outside $S$ and vary membership of the other eleven. For each face compare the memberships of its two neighboring cells and take the exclusive-or of that bit with membership in $M$. The values $d_S=16,18,20,22,24,26,28,30$ occur $96,96,288,96,672,288,480,32$ times, respectively. The first fifteen moments of $W$ therefore agree between the classes.
-
-`MODEL` Accumulate one calibrated delay $\tau$ per negative face. Draw independently from an equally weighted pair of actual zero ordinates $\pm\gamma$, $\gamma>0$, retaining one ordinate throughout the accumulation. At gain $g$ the paired reading is $\Re F_b(t)$ with $t=g\gamma\tau$. The difference of the two readings at small delay is $3t^{16}/1024+O(t^{18})$. At $t=\pi/2$ the difference is exactly $1/8192$. This spectral readout uses the total number of negative faces in the table. Recording their positions also permits direct measurement of the intersection parity on the sixteen faces. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
-
-<a id="grid-twelve-ray-noisy-spin-face-readouts"></a>
-
-**Can a single incorrect face sign hide the global frame class?** `MODEL` Continue to randomize the edge lift signs fairly, with equal class priors. Now let each of the $48$ face detectors independently report the wrong sign with probability $0<q<1/2$. On the dual graph each erroneous face toggles degree parity at its two incident cells. A single erroneous face is identified by these two odd vertices, after which the intersection parity on the sixteen faces $M$ can be corrected.
-
-`ARGUED` Let $A_v(k)$ be the joint probability that the erroneous edges have odd vertex set $v$ and intersection parity $k$ with $M$. When all $48$ signs are recorded, the smallest class error probability is
-$$
-\sum_v \min\{A_v(0),A_v(1)\}.
-$$
-The true configurations are uniform within each class. The likelihood of a reported configuration thus depends only on its odd vertex set and its sixteen-face parity. For reported parity $j$ and true class $b$, the error parity is $j\mathbin{\oplus}b$. To compute $A$, start with unit mass at $(\varnothing,0)$ and process one face at a time. Retain the state with weight $1-q$. With weight $q$, toggle the two incident vertices and the parity bit if the face lies in $M$.
-
-The error probability at small $q$ is $336q^2+O(q^3)$. Group pairs of distinct erroneous faces by their odd vertices to reproduce the coefficient. There are $48$ boundaries consisting of adjacent vertices. In each case one two-edge path through the third part gives parity opposite to the single edge. There are $18$ same-part pairs, each with eight two-edge paths split four to four between the parities. Among four-vertex boundaries, $216$ have two matchings of opposite parity, and $180$ have two matchings of the same parity. Thus the second-order coefficient is $48+18\cdot4+216$. At $q=1/100$, the optimal error from all faces is about $0.026611$. Reading only the fixed sixteen faces gives parity error $[1-(1-2q)^{16}]/2$, about $0.138101$.
-
-<a id="grid-twelve-ray-spin-count-optimal-gain"></a>
-
-**If the probe sees only the total defect count, which zero-clock gain best resolves the frame class?** `MODEL` Keep the independent fair edge lifts. Prepare the two frame classes with equal prior probabilities and measure the paired-ordinate phase at a balanced output port. Given the count $W$, the port clicks with probability $(1+\cos(tW))/2$, where $t=g\gamma\tau$. The optimal gain settings satisfy $t=\pi/2\bmod\pi$. Even then the one-trial success probability is only $1/2+1/32768$.
-
-`ARGUED` Set $x=\cos t$. Inserting the eight cut counts above gives $F_0-F_1=e^{24it}f(x)$, with
-$$
-8192 f(x)=(1-x)^8(1+x)^9 P(x),\qquad
-P(x)=2x^7-2x^6+6x^5+2x^4+x^3+3x^2-x+1 .
-$$
-To check the maximum, write $f'=3x(x-1)^7(x+1)^8Q(x)/2048$ with $Q=4x^7-4x^6+10x^5+4x^4-x^3+4x^2-2x+1$. In the degree-seven Bernstein basis on $[-2/3,0]$ and $[0,2/3]$, the minimum coefficients of $P$ are $1,55/63$ and those of $Q$ are $1,91/135$, respectively. Both polynomials are positive on these intervals. Thus $f$ increases up to its maximum at zero and then decreases within this range. For $2/3\le|x|\le1$, $|P|\le18$ gives $8192|f(x)|\le36(5/9)^8<1$. Therefore $|F_0-F_1|$ attains $1/8192$ only at $x=0$, where $e^{24it}=1$ and the real part attains the same value.
-
-The difference in click probabilities is half this real part. The optimal one-trial success with equal priors is one half plus half the absolute difference in click probabilities. Reading the integer $W$ directly and comparing the two count polynomials coefficient by coefficient instead gives optimal success $8590515233/17179869184$, about $0.500034$. Discarding the defect locations leaves only a small statistical difference from a globally distinguishable sign.
-
-<a id="grid-twelve-ray-spin-face-erasure-budget"></a>
-
-**How many face detectors must be chosen in advance to tolerate a missing report?** `MODEL` The task is to identify the global frame class from one static sign table, allowing any valid configuration in the class. Every functioning detector reports its sign correctly. With no fault the minimum is $16$ faces. Allowing one flagged missing report requires $32$. Two flagged missing reports or one unflagged sign reversal require all $48$.
-
-`ARGUED` The sixteen nontrivial three-edge loops of the dual graph partition the faces into disjoint triples. Each triple can support the difference of two allowed tables in opposite classes. To tolerate one erasure each triple must be covered at least twice. Two erasures require all three. With one unflagged error the two projected classes must be separated by distance at least three, again requiring all three faces in every triple. Conversely the full interclass distance is three, enough for either of the latter two faults.
-
-For one erasure there is an explicit layout with $32$ faces. The dual vertices are the rays of the coordinate normals $e_i\pm e_j$. Partition them into the following three blocks, choosing the displayed representatives.
-$$
-\begin{aligned}
-&\{e_0-e_1,e_0-e_2,e_0-e_3,-e_1-e_2,-e_1-e_3,-e_2-e_3\},\\
-&\{e_0+e_1,e_0+e_2,e_1-e_3,e_2-e_3\},\qquad
-\{e_0+e_3,e_1-e_2\}.
-\end{aligned}
-$$
-Monitor only the edges between blocks. The blocks contain $12,4,0$ internal edges. The chosen representatives have positive dot product across each internal edge, so every loop within a block closes on its signed lift. On a dual cycle $C$ its lift sign is $(-1)^{|M\cap C|}$. To check this directly, first orient each normal by its first nonzero coordinate. The set of negative-dot-product edges then differs from $M$ by the cut of the six vertices $[e_i+e_j]$, which meets each cycle evenly. After one crossing edge goes unreported, at most one unobserved edge joins distinct blocks. No simple cycle can use that edge. The difference of two opposite-class sign tables must therefore appear in the surviving reports.
-
-<a id="grid-twelve-ray-spin-face-tag-redraw"></a>
-
-**What happens if the count clock draws a new zero sign at every negative face?** `MODEL` Fix one randomly lifted table per trial and add the same delay $\tau$ at each negative face. Previously the whole trial shared one zero ordinate. Now redraw independently with equal weights from the same pair $\pm\gamma$ at every negative face, reading phase at the end as before. Write $t=g\gamma\tau$. Given $W$, the complex mean phase is $(\cos t)^W$, with unit phase when the count is zero.
-
-`ARGUED` Let $P_0,P_1$ be the count polynomials for the two classes, with $P_b(1)=2^{36}$. Redrawing gives contrast $[P_0(\cos t)-P_1(\cos t)]/2^{36}$. The dual cut formula now takes the real argument $x=\cos t$, so every term is nonnegative. The smallest symmetric difference has size $16$ and $1-\cos t=t^2/2+O(t^4)$. The first term near zero delay is therefore $3t^{32}/2^{26}$ with remainder $O(t^{34})$. Sharing an ordinate gives first term $3t^{16}/1024$. At the common setting $t=\pi/2$, redrawing retains only $W=0$, giving contrast $2^{-36}$. Sharing the sign gives $2^{-13}$, a factor of $2^{23}$ larger.
-
-Even after retuning the gain, the maximum contrast with redraws is only about $1.67628\times10^{-11}$. To reproduce the maximum, differentiate the cut polynomial for the unnormalized $P_0-P_1$ and divide by $48x^2(x-1)^{15}(x+1)^{17}$. The remaining polynomial has degree thirteen. Its Sturm sequence has $7,7,6,6$ sign variations at the four rational points $-1,0.25373187,0.25373189,1$, respectively. Apart from the known stationary point zero and the endpoints, the unique root in the indicated interval gives the optimum. Both preparations have the same one-face ordinate distribution. The difference comes from whether a trial retains its sampled sign.

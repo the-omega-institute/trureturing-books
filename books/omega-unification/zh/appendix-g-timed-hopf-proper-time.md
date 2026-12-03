@@ -30,6 +30,37 @@ $$
 
 速度为 $v_0(1+\epsilon\eta')$。由于 $\int_0^1\eta'=0$，固有时积分的一阶项消失。固定直达弧的比例钟后，全程位置读数的两个镜像最坏方向可以有一阶响应。只在 $t=0.2834364\ldots$ 附近使 $\eta=1$，并使其支撑避开其余接触时刻，一个最小值下降 $0.6414260\ldots\,\epsilon+O(\epsilon^2)$，另一个仍为原值。对一阶变分非零的固定改钟形状，两个最小值之差因此按固有时损失的平方根变化。 [改钟、接触导数与锐能量界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
 
+## 齐钟闭右方的标架输运差 {#ou-closed-right-square-frame-holonomy}
+
+取相互正交的四元数虚轴 $I,J$ 与急角 $\alpha$。在圆球总空间中沿 $1,A,AB,B,1$ 走四条弧，其中 $A=\cos\alpha+I\sin\alpha$、$B=\cos\alpha+J\sin\alpha$。邻边重叠为 $c=\cos\alpha$，对角重叠为 $c^2$，所以每个折角都是直角。回路回到初始旋子，选定的对数重叠时钟为四条腿的正重叠负对数之和，即 $-4\log c$。
+
+在左平移的体标架中写切向。相对四元数为 $r$ 的一腿把初始体切向 $v$ 送到 $r^{-1/2}vr^{1/2}$。沿测地弧，平行分量随弧的切向移动，环境空间中的正交分量保持常量，由此得到共轭公式。令 $P=A^{1/2}$、$Q=B^{1/2}$，四腿主平方根按路线顺序的乘积为
+
+$$
+P Q B^{-1} P^{-1} B Q^{-1}=P Q^{-1}P^{-1}Q .
+$$
+
+回到根处的标架由这个交换子的逆作共轭。其标量部为 $1-2\sin^4(\alpha/2)$，故对切向标架的作用角为 $4\arcsin(\sin^2(\alpha/2))$。输运标架从恒等连续提升得到旋子 $H$。AXIOM-Ω 对它与恒等的带号比较为 $(1+\operatorname{Re}H)/2$，在此等于 $1-\sin^4(\alpha/2)$。核亏损是 $\alpha^4$ 级，标架转角是 $\alpha^2$ 级。
+
+比较同一方环重复 $m$ 次与把 $J,-J$ 交替使用的 $m$ 个方环。每次回根的到达切向是 $\pm J$，下一次出发切向都是 $I$，所以方环之间也以直角相接。两路具有相同端点与钟。把 $J$ 换为 $-J$ 会反转标架转动的二阶生成元，所以每对交替方环离恒等的算子误差为 $O(\alpha^3)$。当 $\alpha\to0$ 且 $m\alpha^2\to\tau>0$ 时，同向路线绕 $IJ$ 转过模 $2\pi$ 的角 $\tau$，交替路线趋于恒等。两种极限标架恰在 $\tau\notin2\pi\mathbb Z$ 时不同。共同钟趋于 $2\tau$。
+
+## 端点轴向标架读数区分一次与两次直角 {#ou-axial-frame-right-join-separation}
+
+在圆单位旋子球面上，取有号起点和终点相同的两条路线。把起点平移到 $1$，写终点为 $P=\cos d+n\sin d$，其中 $0<d<\pi/2$。每条腿为正角度且角度小于 $\pi/2$ 的最短弧。比较一次直角的两腿路线与两次直角的三腿路线，并令各自总对数重叠钟等于直达端点钟 $-\log\cos d$。两腿路线的直角保证此式。两条路线可以同有号端点且同钟。它们的圆球 Levi-Civita 输运不同。
+
+令各腿的体增量为 $g_1,\ldots,g_m$，以主平方根作 $F=g_1^{1/2}\cdots g_m^{1/2}$。标架作用是由 $\bar F$ 共轭。用直达标架配准后，比较旋子为 $R=P^{1/2}\bar F$。将端点平方根写成 $\cos(d/2)+n\sin(d/2)$，得
+$$
+n\cdot\operatorname{Im}R
+=\frac{\operatorname{Re}F-\operatorname{Re}(\bar F P)}{2\sin(d/2)}.
+$$
+对两腿路线，$P=gh$、$F=g^{1/2}h^{1/2}$。由标量部的循环不变性，$\operatorname{Re}(\bar F P)=\operatorname{Re}(g^{1/2}h^{1/2})$，故轴向分量为零。
+
+对三腿路线，令 $g=e^{aU}$、$h=e^{bV}$，且 $U\perp V$。第二个直角要求末轴垂直 $V$，齐钟又要求它垂直 $\operatorname{Im}(gh)$。记 $K=UV$，角度为 $c$ 的末增量为 $l=h^{-1/2}e^{\pm cK}h^{1/2}$。令 $A,B,C$ 为三个半角余弦，$X,Y$ 为前两半角正弦，$Z=\pm\sin(c/2)$。此时 $F=g^{1/2}e^{\pm cK/2}h^{1/2}$、$P=ghl$，从而 $\operatorname{Re}F=ABC+XYZ$、$\operatorname{Re}(\bar F P)=ABC-XYZ$。轴向分量为 $XYZ/\sin(d/2)\ne0$，而分量是否为零在旋子整体反号下保持。
+
+取两条有向正交单位输入 $u,v$，使 $u\times v=n$。输运后的两向量给出标量 $k=v\cdot\operatorname{Ad}_R u-u\cdot\operatorname{Ad}_R v=4\operatorname{Re}R\,n\cdot\operatorname{Im}R$。两腿值为零。三腿时由两条标量恒等式得 $\operatorname{Re}R>0$，故 $k\ne0$。若每个报告向量的环境欧氏误差至多 $\varepsilon$，则该标量的误差至多 $2\varepsilon$，两个误差极端都可取到。两个标量误差区间首次相交于 $\varepsilon=|k|/4$。[有向霍普夫读数及提升符号](https://github.com/the-omega-institute/trureturing-books/blob/4979205b804e097d5a65311f8bf96ae3fc5cbb2c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L13)
+
+在等角 Cayley 标定 $a=b=c=2\arctan(1/(2\gamma))$ 下，令 $t=1/(2\gamma)$。由 $\cos d=\cos^3a$ 得轴向分量绝对值 $t^2/\sqrt{3+t^4}$，实部为 $1/\sqrt{1+3t^4}$。因此 $|k|=4t^2/\sqrt{(3+t^4)(1+3t^4)}\sim1/(\sqrt3\,\gamma^2)$。经典 RH [@thm-ou-ch03-imported-rh] 给出该标定的临界线纵坐标。符号式和有理样例可用 `books/omega-unification/replay/right-join-axial-frame-certificate.py` 复算。
+
 ## 带时间的 Hopf 投影与固有时 {#ou-native-timed-projection-proper-time}
 
 `MODEL` 在度量为 $-dT^2+ds_{S^3}^2$ 的静态乘积时空，取单位空间球面和恒定速率上限 $v\in(0,1)$。令 $A=(i+k)/\sqrt2$、$p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$，取 $a,b\in(0,\arctan(1/28)]$。两次连续正交的路线经过 $(a,-b)$、$(a,b)$、$(-a,b)$、$(-a,-b)$。直弧保持 $\beta=-b$。所有移动弧以速率 $v$ 行进，直弧在首尾各等候 $2b/v$。两路的带符号起终点相同，实验室总时同为 $(2a+4b)/v$。由于投影仅依赖 $\alpha$，两路每一时刻的 $i$ 轴 Hopf 读数均相同。

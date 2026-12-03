@@ -143,6 +143,49 @@ $$
 
 取四分之一转角即有 $G=1$，但两个接点的切向内积绝对值均为 $1/\sqrt2$。因此“投影正交”“一次／两次实际直角转向”须分别使用。这些路径结论针对固定单位球面模型；[诱导度量中的实际测地直角](appendix-a-induced-geodesic-orthogonal-clocks.md)另有自己的度量与路径前提。任意实轴也不自动属于[六规则坐标轴控制器](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)的字母表。
 
+### 原生锐弧的接角与中点保真 {#ou-native-acute-joins-midpoint-fidelity}
+
+`MODEL` 在圆度量的有符号单位四元数球 $S^3$ 上，每段用一枚原生门，沿门指定两端之间的唯一最短大圆弧走，带符号重叠须在 $(0,1)$ 内。令 $G_{ab}(q)=h_aq\bar h_b/4$，其中 $h_a=(1,\pm1,\pm1,\pm1)$，后三个符号按 $+,-$ 的字典序编号 $0,\ldots,7$。接角取接点 $B$ 处指向前、后端点 $A,C$ 的两条切向射线之间的角。[§38.18.3 的原生双侧门约定](https://github.com/the-omega-institute/trureturing-books/blob/922710c051722190bc2a6c31150f900aed569464/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+`ARGUED` 若两个相邻重叠同为 $c$，两条切向射线由 $A-cB$ 和 $C-cB$ 给出，平方范数均为 $1-c^2$，故接角余弦为 $(A\cdot C-c^2)/(1-c^2)$。从 $1$ 出发，可达顶点恰为 $24$ 个 Hurwitz 单位。由这八个带符号的坐标单位和十六个半整数单位可读出，两两内积只取 $\{-1,-1/2,0,1/2,1\}$，所以每段锐弧都有 $c=1/2$、角长 $\pi/3$。两段总长 $2\pi/3$，首尾到不了对跖，接角余弦 $(4A\cdot C-1)/3$ 只能取 $\{-1,-1/3,1/3,1\}$，接角距直角至少 $\arcsin(1/3)$。正文的射影接角实验还允许零重叠腿，因而包含同一正交基中的直角。[单位种子的闭包复算](#ou-native-identity-closure) · [正文的 Hurwitz 射线接角](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-clock-native-ray-corners)
+
+<a id="ou-native-identity-closure"></a>
+
+`CERT / NUM` 在整数尺度 $X=2q$ 上，令 $F_{ab}(X)=h_aX\bar h_b/4$。两种可达集均从 $U_0=V_0=\{(2,0,0,0)\}$ 开始。恰走 $d+1$ 步的全门可达集为 $U_{d+1}=\{F_{ab}(X):X\in U_d,\ 0\le a,b<8\}$，相邻重叠任意。恰走 $d+1$ 段锐弧的可达集为 $V_{d+1}=\{F_{ab}(X):X\in V_d,\ 0\le a,b<8,\ X\cdot F_{ab}(X)=2\}$。两种递推都按完整带符号坐标去重。
+
+| 恰走门数 $d$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- | --- |
+| 全门可达集 $U_d$ | 1 | 23 | 24 | 24 | 24 |
+| 锐弧可达集 $V_d$ | 1 | 8 | 23 | 24 | 24 |
+
+若改按至多 $d$ 步计数，把第零层到第 $d$ 层取并集。全门计数相同，锐弧计数依次为 $1,9,23,24,24$，其中第一步的累计计数含起点。$U_2=U_3$ 和 $V_3=V_4$ 分别给出两个闭包。它们都由八个带符号的坐标向量 $\pm2e_i$ 与十六个 $(\pm1,\pm1,\pm1,\pm1)$ 组成，$e_i$ 为标准坐标基。用所链接证书中的整数门函数执行上面的递推即可逐层核对。[全门闭包的整数门函数与 24 态检查](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`CERT / NUM` 固定 $A=1$，在 $64^2$ 个有序门对中有 $576$ 对两段均为锐弧。余弦 $-1,-1/3,1/3,1$ 依次出现 $72,216,216,72$ 次。计数保留同一输出的门址重数。最靠近 $0$ 的两个余弦均出现，故角度间隙在直角两侧都达到。[两门锐弧的精确计数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`MODEL` 余弦观察者只收到一个实数报告。已知真值要么是上述单位种子锐弧接角的余弦，要么是精确直角的余弦 $0$。报告等于真值加一个绝对值至多为 $\varepsilon$ 的未知误差，其中 $\varepsilon\ge0$。
+
+`ARGUED` 对这两类的全部允许报告都能正确判别，当且仅当 $\varepsilon<1/6$。真值之间的最小跨类距离为 $1/3$，半径 $\varepsilon$ 的闭区间须严格分离。等号处，真值 $0$ 与 $1/3$ 都可报告 $1/6$。[余弦间隙与闭误差判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388501163)
+
+`MODEL` 沿用上述门表，固定种子 $p=(-1,2,2,0)/3$、每段带符号重叠 $2/3$ 和共同恒正弧速 $v$。射影简单指同一路线内任意两个顶点既不相等也不互为负数。端点与钟时观察者只记录带符号首末态和各段历时，也就知道总行时。比较的两路须共用带符号终点。该种子的两门直角算例把接点重置为 $1$，并同步搬运门表来重放两段。[附录 G 的分母三直角与换标架](appendix-g-octant-gate-area.md#标架重置与父球面上的输运) · [两门与换标架复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7380699134)
+
+`CERT / NUM` 下表每个坐标元组是 $X_j=6q_j$。第一路依次用门 $(2,7),(2,2),(2,2),(6,0)$，第二路依次用门 $(2,7),(6,6),(4,2),(4,2)$。每路线内的五个射影顶点各异。[两条门词、顶点与整数复算证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+| 顶点编号 $j$ | 一次直角 | 两次直角 |
+| --- | --- | --- |
+| 0 | $(-2,4,4,0)$ | $(-2,4,4,0)$ |
+| 1 | $(-4,0,4,-2)$ | $(-4,0,4,-2)$ |
+| 2 | $(-4,-4,2,0)$ | $(-4,2,0,-4)$ |
+| 3 | $(-4,-2,0,-4)$ | $(0,4,2,-4)$ |
+| 4 | $(-2,0,4,-4)$ | $(-2,0,4,-4)$ |
+
+`ARGUED` 表中相邻整数点积均为 $24$，所以每段历时都是 $\arccos(2/3)/v$。两路的带符号首末态相同，总行时同为 $4\arccos(2/3)/v$，端点与钟时报告完全相同。隔步整数点积各为 $(0,24,16)$ 和 $(16,16,24)$。代入切向投影公式，接角余弦各为 $(-4/5,2/5,0)$ 和 $(0,0,2/5)$。因此上述报告无法确定直角次数。球面等距变换保持逐项接角，因而无法把第一条有时标路线送到第二条。[四段见证的精确点积](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+`CERT / NUM` 从每个当前顶点作用全部 64 门，按带符号输出去重，保留相邻整数点积 $24$ 的边。逐路扩展时剔除已见顶点及其负值，对同一带符号终点记录各路径的直角数，即隔步点积等于 $16$ 的次数。在深度 $1,2,3,4$，路径数依次为 $8,56,384,2600$，带符号终点数为 $8,43,89,94$，同时容许恰一次和恰两次直角的终点数为 $0,0,0,42$。对这个种子、门表、重叠和射影简单性条件，在所有带符号终点中，四段是首次存在这类共终点对的深度。去掉射影简单性限制，三段已有 $512$ 条路径、$90$ 个带符号终点，其中 $8$ 个各有这两类路径。[两种复访条件的分层枚举证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
+`MODEL` 中点观察者事先知道制备是表中两条固定路线之一。在第二段末 $t=2\arccos(2/3)/v$，以已知初态 $p$ 作参照，只报告平方保真度 $\kappa=|p\cdot q_2|^2$ 加一个绝对值至多为 $\varepsilon$ 的未知误差，其中 $\varepsilon\ge0$。
+
+`ARGUED` 表中两条路线的 $p\cdot q_2$ 分别为 $0$ 和 $4/9$，故真保真度分别为 $0$ 和 $16/81$。报告区间 $[-\varepsilon,\varepsilon]$ 与 $[16/81-\varepsilon,16/81+\varepsilon]$ 不相交当且仅当 $\varepsilon<8/81$，这时用 $8/81$ 作分界即可。等号处两者均可报告 $8/81$。这项保证针对表中两种制备及其全部允许误差。[中点保真度的有理复算证书](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7388388831)
+
 ## 四分之一转角的完整调用实验 {#ou-tft-rotation-pauli-experiment}
 
 现在固定 $\alpha=\beta=\gamma=\pi/2$。此时 $A_u=uu^{\mathsf T}$，所以
@@ -339,6 +382,132 @@ $$
 $$
 
 可选算术输入是[单素数相位制备](appendix-a-ordered-mark-native-optimum.md#ou-ordered-tft-parity)的 $\mu(T)=|c_p(T)|\sim\log p/(\sqrt p\log T)$，其临界线输入由冻结经典 RH 定理 [@thm-ou-ch03-imported-rh] 提供。固定满足 $s\ne0$、$\alpha\ne\pi/2$ 的参数时，上述改进因此渐近于 $[\sin\alpha(\sqrt{1+s^2\cos^2\alpha}-1)/2]\log p/(\sqrt p\log T)$。这些风险在已知标定偏置下计完整调用；[素数相位预算定理](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-theorem)另计制备成本。
+
+## 偏转通道的尖锐局部风险 {#ou-tft-rotation-detuned-local-risk}
+
+`MODEL / ARGUED` 两次调用的优势是否在任意多次弱信号下保留？固定上述已知轴与角度，令 $B=s\cos\alpha$、$D=\sqrt{1-B^2}>0$，并使 $A=\mu\sin\alpha\to0$。记 $R_n^{\rm q}(A,B)$ 为至多 $n$ 次新鲜完整调用的最优等先验风险，允许任意量子记忆、自适应操作与并行输入纠缠。只要 $nA^2\to v\in[0,\infty)$，就有
+
+$$
+\boxed{R_n^{\rm q}(A,B)\longrightarrow
+\Phi\!\left(-\sqrt{\frac{v}{1-B^2}}\right)}.
+$$
+
+这是固定 $|B|<1$ 下的书面推导。精确凸混合给出全策略下界；一个与 $h$ 无关的并行纠缠探针达到它。固定 $B$ 的条件也用于下面的极限与误差估计。
+
+**精确模拟与全策略下界。** 对 $\ell=\pm1$，定义固定测量后制备通道 $\mathcal M_\ell$，其效果算子为
+
+$$
+F_{\ell,t}=\frac{I+t(BZ+\ell DX)}2,\qquad
+p_h(\ell)=\frac{1+h\ell A/D}{2}.
+$$
+
+向量 $(\ell D,0,B)$ 长度为一，所以 $F_{\ell,t}$ 是正交投影；输出仍制备 $\lvert t_b\rangle$。$A^2+B^2\le1$ 保证 $p_h$ 是概率，且逐项平均给出 $\sum_\ell p_h(\ell)F_{\ell,t}=E_{h,t}$。因此
+
+$$
+\mathcal E_h^{(s)}=\sum_{\ell=\pm1}p_h(\ell)\mathcal M_\ell
+$$
+
+是包括任意辅助系统的精确线性通道恒等式。每次先抽取均值为 $hA/D$ 的新鲜符号，再应用对应的固定通道，即可模拟原调用。逐次替换使任意量子策略成为 $n$ 枚独立符号的、与 $h$ 无关的后处理；未用调用可补未读符号。因此符号实验的最优风险是所有这些策略的下界，其二项似然正态极限恰为所示 $\Phi(-\sqrt v/D)$。
+
+这种把参数移入混合概率的机制见 Demkowicz-Dobrzański、Kołodyński 与 Guţă，*The elusive Heisenberg limit in quantum-enhanced metrology*（2012，[arXiv:1201.3940，图 3 与式 (6)–(7)](https://arxiv.org/abs/1201.3940)）的局部经典通道模拟，以及上文所引 [Wilde 等，VII.2，式 (239)–(240)](https://arxiv.org/html/1808.01498v2#S7.SS2) 的环境参数化。这里直接证明两假设通道的精确模拟；可达性由下面的探针另证。
+
+**并行 Dicke 态达到下界。** 先设 $B\ne0$、$v>0$，于是 $n\to\infty$。在 $Z$ 的计算基中，令 $\lvert D_{n,k}\rangle$ 为所有恰含 $k$ 个 $1$ 的字符串的归一化等幅叠加。取
+
+$$
+\begin{aligned}
+w_n&=\lfloor n^{1/4}\rfloor,\\
+K_n&=\{k\in\{0,\ldots,n\}:|k-n/2|\le w_n\},\\
+M_n&=|K_n|,\qquad
+\lvert\psi_n\rangle=M_n^{-1/2}\sum_{k\in K_n}\lvert D_{n,k}\rangle,\\
+J_Z&=\sum_{i=1}^n Z_i,\qquad J_X=\sum_{i=1}^n X_i.
+\end{aligned}
+$$
+
+集合 $K_n$ 在 $k\mapsto n-k$ 下对称，故 $\langle J_Z\rangle=0$、$\operatorname{Var}J_Z\le4w_n^2=o(n)$。翻转一个比特并计数给出
+
+$$
+\begin{aligned}
+J_X\lvert D_{n,k}\rangle
+&=\sqrt{(n-k)(k+1)}\lvert D_{n,k+1}\rangle\\
+&\quad+\sqrt{k(n-k+1)}\lvert D_{n,k-1}\rangle,\\
+\langle J_X\rangle
+&=\frac2{M_n}\sum_{\substack{k,k+1\in K_n}}
+\sqrt{(n-k)(k+1)}=n(1-o(1)).
+\end{aligned}
+$$
+
+边界项的系数为零时省略对应态。最后一步用 $M_n\to\infty$ 与 $w_n/n\to0$；又因 $\|J_X\|\le n$，有 $\operatorname{Var}J_X\le n^2-\langle J_X\rangle^2=o(n^2)$。
+
+把这 $n$ 个输入分别送入独立调用。记 $r_n=\sqrt{B^2+A^2}$。每个效果算子等价于先沿 $(BZ+hAX)/r_n$ 作投影测量，得到符号 $q_i$，再独立地以概率 $(1+r_n)/2$ 保留该符号、否则翻转，输出 $t_i$。这是效果算子的数学分解。令 $Q_h=\sum_iq_i$；其分布是算子 $(BJ_Z+hAJ_X)/r_n$ 的谱测量分布，因而
+
+$$
+\begin{aligned}
+\mathbb E_h(r_nQ_h)&=hA\langle J_X\rangle,\\
+\sqrt{\operatorname{Var}_h(r_nQ_h)}
+&\le |B|\sqrt{\operatorname{Var}J_Z}
++A\sqrt{\operatorname{Var}J_X}=o(\sqrt n).
+\end{aligned}
+$$
+
+这里用 $A=O(n^{-1/2})$，得 $r_nQ_h/\sqrt n\to h\sqrt v$（依概率）。给定整个投影符号串，后续翻转独立，且对每个固定实数 $u$ 一致地有
+
+$$
+\begin{aligned}
+\mathbb E_h\!\left[
+e^{iu(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&=1-\frac{u^2(1-r_n^2)}{2n}+O_u(n^{-3/2}),\\
+\mathbb E_h\!\left[
+e^{iu\sum_i(t_i-r_nq_i)/\sqrt n}\mid(q_j)_j\right]
+&\longrightarrow e^{-u^2D^2/2}.
+\end{aligned}
+$$
+
+一致余项来自中心化符号的绝对值不超过二。将条件特征函数与 $e^{iu r_nQ_h/\sqrt n}$ 相乘后取平均，便得 $\sum_i t_i/\sqrt n\Rightarrow N(h\sqrt v,D^2)$。以零为阈值猜测 $h$，两侧错误率都趋于 $\Phi(-\sqrt v/D)$，平局概率趋零。
+
+在 $B=0$ 处直接使用前节的精确符号等价与 $+X$ 探针，得到方差一的同一极限。$A=0$ 时两假设完全相同，包括 $A=B=0$；当 $nA^2\to0$ 时，符号下界与随机猜测夹出风险 $1/2$。若 $nA^2\to\infty$，先用满足 $mA^2\to c$ 的子预算，再令 $c\to\infty$，风险由单调性趋零。对固定 $0<\delta<1/2$，以正态分位数 $z_\delta=\Phi^{-1}(1-\delta)$ 夹逼整数预算，得到
+
+$$
+n_\delta^{\rm q}(A,B)\sim
+\frac{z_\delta^2(1-B^2)}{A^2}.
+$$
+
+**新鲜单比特经典反馈的系数。** 若每次独立制备不与辅助系统纠缠的单比特、只保留经典记录，允许反馈、随机化与提前停止，则在同一 $nA^2\to v$ 下，其最优风险趋于 $\Phi(-\sqrt v)$。这说明前节的两次经典反馈优势不改变此类的弱偏置渐近系数。
+
+为同时处理相位预算，允许各次选择带符号且一致趋零的系数 $A_i$，并有确定的有限调用上限、逐路径 $\sum_iA_i^2\le V\to v$。给定过去，输入坐标满足 $x_i^2+z_i^2\le1$，输出均值为 $m_i+ha_i$，其中 $m_i=Bz_i$、$a_i=A_ix_i$。取条件输出概率为 $(1+m_it_i)/2$ 的共同参考律 $Q$，定义
+
+$$
+\begin{aligned}
+\xi_i&=\frac{a_it_i}{1+m_it_i},\\
+\mathbb E_Q(\xi_i\mid\mathrm{past})&=0,\\
+v_i&:=\mathbb E_Q(\xi_i^2\mid\mathrm{past})
+=\frac{a_i^2}{1-m_i^2}\le A_i^2.
+\end{aligned}
+$$
+
+不等式用 $x_i^2\le1-z_i^2\le1-B^2z_i^2$。设确定上界 $q\ge\max_i|A_i|$ 趋零，$q>0$；则 $|\xi_i|\le\kappa:=q/(1-|B|)\to0$。$q=0$ 的实验无信号。原实验相对 $Q$ 的逐步密度恰为 $1+h\xi_i$，最终都严格为正，故原来的逐路径约束也在 $Q$ 下成立。
+
+停止后只在比较实验中补加参考均值为零的人工符号，每次令其平方偏置为 $\min(q^2,V-\sum_jv_j)$，直至 $\sum_iv_i=V$，再补公平符号到确定长度。最多增加 $\lceil V/q^2\rceil$ 枚有偏符号。删除这些符号恢复原实验，所以补全只会降低最优风险。补全实验相对 $Q$ 的密度为 $D_h=\prod_i(1+h\xi_i)$，条件 Taylor 展开给出
+
+$$
+\mathbb E_Q(e^{iu\xi_i}\mid\mathrm{past})
+=1-\frac{u^2v_i}{2}+O_u(\kappa v_i).
+$$
+
+对 $\exp(iu\sum_{i\le k}\xi_i+u^2\sum_{i\le k}v_i/2)$ 逐步条件化并相减求和，总误差至多 $C_u e^{u^2V/2}\kappa V\to0$，故 $\sum_i\xi_i\Rightarrow N(0,v)$。同时平方项的鞅差满足
+
+$$
+\begin{aligned}
+\mathbb E_Q\left|\sum_i(\xi_i^2-v_i)\right|^2
+&\le\sum_i\mathbb E_Q\xi_i^4\le\kappa^2V\to0,\\
+\log D_h=\sum_i\log(1+h\xi_i)
+&=h\sum_i\xi_i-\tfrac12\sum_i\xi_i^2
++O\!\left(\kappa\sum_i\xi_i^2\right).
+\end{aligned}
+$$
+
+因此 $\min(D_+,D_-)\Rightarrow e^{-v/2-|N(0,v)|}$。又有 $0\le\min(D_+,D_-)\le\sqrt{D_+D_-}=\prod_i\sqrt{1-\xi_i^2}\le1$，可以取期望；补全风险趋于 $\tfrac12e^{-v/2}\mathbb E e^{-|N(0,v)|}=\Phi(-\sqrt v)$。所有余项只依赖 $q,V,B$，故此下界对变化的反馈策略也一致。恒取 $+X$、重复偏置为 $hA$ 的独立符号达到固定调用预算的下界。
+
+这些结论固定几何并计完整普通调用。纠缠输入的制备成本须另计；[偏转相位预算节](appendix-g-tft-phase-information-cost.md#ou-tft-phase-budget-detuned)把同一局部系数接到既定的算术制备成本上。
 
 ## 固定一次增益时的完整信息次序 {#ou-tft-rotation-fixed-gain-order}
 

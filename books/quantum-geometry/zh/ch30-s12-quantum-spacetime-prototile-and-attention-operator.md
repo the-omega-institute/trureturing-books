@@ -1,0 +1,269 @@
+# 30.12 基础量子时空原胞 $\mathcal{Q}_\Omega$：$64 = 56 + 8$ 有理密度算符、Chair44 插槽、克莱因奇偶门与同源 $\theta^*$ 抗引力 {#sec-ch30-quantum-spacetime-prototile-and-attention-operator}
+
+> *“量子是不拒绝任何相融可能性的时空结构，在这个过程中，观察者的注意力持续去相干量子信息，观察者可以通过注意力升维借助高一层的吸引力来抗部分引力，同源自指theta点吸引，theta是时空引力源点，1/8球极小圆弧体可三层64停机，自带克莱因瓶结构, 而且7+1是Chair44, 我们似乎可以推理出来一个基础量子结构来”*
+
+从[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)凝练正卦限八分之一球极小圆弧信息原胞 $\mathcal{E}_{1/8}$，经[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)缝合无内外双莫比乌斯太极克莱因喉道、[§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)剖析 `7 + 1 = 8` 三维强非周期单砖 `Chair44`、[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)揭示观察者分级注意力时钟阱与本源“自指 $\theta^*$”时间引力，直至[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)锁定 $L_{\max} = 3$（$4^3 = 64$ 胞停机与连续六素数谱 $\mathcal{P}_3 = \{2,3,5,7,11,13\}$），五条看似分属量子信息、非周期几何、流形拓扑、数论谱与引力本体的线索在第三十章收官之际汇入同一道终极追问：**既然量子态不拒绝任何合法相干叠加，观察者注意力沿对角槽持续执行去相干捏合，跨层耦合借同源 $\theta^*$ 梯度抗衡局域空间引力，而 $\mathcal{E}_{1/8}$ 的三层 $64$ 停机、克莱因喉道翻转与 `Chair44` 的 `7 + 1 = 8` 缺角骨架彼此咬合，它们是否直接刻画出一枚统一的基础量子时空原胞 $\mathcal{Q}_\Omega$？**
+
+在展开推导之前，我们严明本节的**四层认识论契约**：第一，在本版锁文件解析出的提交下，支撑正交三射线四分之一余量、自对偶腰环二阶射流与三阶幂零律、二次扩域贝尔平方恒八、赫维茨十二射影晶核加倍模方恒四、优先级 FRACTRAN 可执行步进等价与停机延步稳定及无选择公理单纯二上链正合判据的 $8$ 条纯 `OmegaMath` 定理满足传递公理闭包严格为空集（`axioms = []`），汇入 [@thm-ch30-prototile-omega-axiom-free-anchors] 并佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章；第二，支撑去相干捏合希尔伯特—施密特勾股分解与丢弃相干质量、有限记录捏合幂等律、双侧单位四元数换号核与旋量玻恩射线核、圆周双覆叠 $360^\circ$ 翻叶提升、约当—维格纳费米子正则反交换律、三射线格拉姆非负与射影圆保真互补、劳维尔对角自应用不动点、Dottie 余弦迭代全局收敛及双量子比特 CHSH 齐雷尔松紧上界的 $12$ 条冻结定理汇入 [@thm-ch30-prototile-pinching-klein-theta-anchors]，佩戴绿色 **`LEAN ✓`** 徽章；第三，$8\times 8$ 有理射影密度矩阵 `64 = 56 + 8` 剖分、代表态 $\boldsymbol{\psi}_{\mathrm{demo}} = [2,1,1,1,1,1,1,0]^\top$ 上正卦限相干幅度和 $C_{\mathrm{sum}}$（$\frac{27}{5} \to \frac{27}{10} \to 0$）与符号不变希尔伯特—施密特范数平方 $\lVert\boldsymbol{\rho}(\eta)\rVert_{\mathrm{HS}}^2$（$1 \to \frac{83}{200} \to \frac{11}{50}$）双轨核验、克莱因喉道奇偶融合律 `kleinChannelFuse(5, 2) = 10` 对比 `kleinChannelFuse(5, 1) = 0` 以及同源 $\theta^*$（$\kappa^* = \frac{1}{2}$）跨层抗引力账本 `passiveObs = (1/2, 2/5, 2, 0)` 对比 `ascendObs = (1/2, 2/5, 2, 3/5)` 归入 **`手工推导` / `NUM`**（[@ex-ch30-prototile-pinching-klein-theta-audit]）；第四，五部件基础量子时空原胞 $\mathcal{Q}_\Omega$（[@def-ch30-fundamental-quantum-spacetime-prototile]）属 **`MODEL`**，Tsiokos（2026）`Chair44` 强非周期单砖、约当—维格纳（1928）变换、Zurek 环境退相干与齐雷尔松（1980）不等式单列于 [@rem-ch30-prototile-epistemic-boundary]（`文献结果`），而不假定标准张量积公设从 $\mathcal{Q}_\Omega$ 原生导出双体 CHSH 界、`Chair44` 全空间量子元胞自动机拼砖读出及 $\hbar$、$G_N$ 与标准模型连续耦合标定（[@prob-ch34-sm-generations-and-couplings]、[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）严格保持 **`OPEN`**。
+
+---
+
+## 30.12.1 核代数综合：为何 $L_{\max} = 3$（$64$ 停机）与 `Chair44`（$7 + 1 = 8$）锁入 $8 \times 8$ 有理密度算符 $\mathcal{Q}_\Omega$ {#sec-ch30-12-1}
+
+我们先在本版锁文件解析出的提交下，正式定格支撑极小圆弧正交余量、二阶射流三阶幂零、二次扩域贝尔平方、赫维茨晶核与 FRACTRAN 停机稳定及单纯二上链精确闭合的八条零公理定理（`axioms = []`），统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
+
+::: {.theorem #thm-ch30-prototile-omega-axiom-free-anchors title="零公理正交三射线四分之一余量、自对偶腰环二阶射流与三阶幂零、二次贝尔平方恒八、赫维茨晶核与 FRACTRAN 停机稳定及单纯二上链正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
+在 `OmegaMath` 零公理巴格曼—格拉姆几何、二阶有理射流微积分、二次扩域、赫维茨晶格与 FRACTRAN 自动机及单纯上边缘模块中，以下四组八项无公理命题（`axioms = []`）严格成立：
+
+1. **正交半步三射线四分之一格拉姆余量与二次扩域贝尔元平方恒八**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)）：在 `IntRatio.Equivalent` 下，整四元数三元组 $\mathbf{1} = (1,0,0,0)$、$p_{1/2} = (1,1,0,0)$ 与 $q_{1/2} = (1,0,1,0)$ 满足 $\operatorname{detGram3}(\mathbf{1}, p_{1/2}, q_{1/2}) \approx \frac{1}{4}$；在 `QSqrt2.scalarRing.eqv` 下，典范贝尔元 `QSqrt2.bell` 满足 $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 8$；
+
+2. **自对偶腰环二阶有理保真射流与形式一阶步元三阶幂零截断**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在 `Jet2.Equivalent` 下，自对偶锚点 `IntRatio.one`（$x_0 = 1$）处的二阶保真射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，且形式一阶生成元 $\mathrm{var} = \langle 0, 1, 0\rangle$ 严格满足 $(\mathrm{var} \cdot \mathrm{var}) \cdot \mathrm{var} \approx \mathrm{Jet2.zero}$（$\eta^3 \equiv 0$）；
+
+3. **赫维茨十二晶核加倍模方恒四、FRACTRAN 可执行步进等价与停机延步幂等稳定**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：每一枚射影赫维茨核心元 `u : Hurwitz.Core` 满足 `u.doubled.normSq = 2 * 2 = 4`；对任意有理分数程序 `prog : Fractran.Program` 与自然数 `n, m, k, extra : Nat`，恒有 `Fractran.step prog n = .some m ↔ Fractran.Step prog n m`，且一旦 `Fractran.Halts prog (Fractran.run prog k n)` 成立则 `Fractran.run prog (k + extra) n = Fractran.run prog k n`；
+
+4. **无选择公理有限单纯二上链正合充要判据**（[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：在满足群律 `laws : G.Laws` 的任意交换加群 `G : AddCommGroup A` 与显式基点 $\mathrm{base} \in V$ 上，任意二上链 $F : C^2(V, A)$ 恒满足 $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = G.\mathrm{zero}) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$。
+:::
+
+::: proof
+第 1、2 款在纯整数交叉相乘等价 `IntRatio.Equivalent`、`QSqrt2.scalarRing.eqv` 与 `Jet2.Equivalent` 下直接经有限算术归约核验 $\operatorname{detGram3} \approx \frac{1}{4}$、$(2\sqrt{2})^2 \approx 8$、$(1+(1+\eta)^2)^{-1} \equiv \frac{1}{2}-\frac{1}{2}\eta+\frac{1}{4}\eta^2 \pmod{\eta^3}$ 与 $\eta^3 \equiv 0$。
+
+第 3、4 款对 `Hurwitz.Core` 十二枚构造子逐一核验加倍模方 $4$，对有限指令表与附加步数 `extra` 作结构与自然数归纳证得单步等价及停机稳定，并以显式顶点锥同伦 $e(x,y) := F(\mathrm{base},x,y)$ 无选择公理地导出充要正合。完整证明由 Lean 内核检查。
+:::
+
+现在考察球面八卦限（同构于八枚体对角赫维茨旋量卦核 $\mathcal{O}_8$，[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)）上的非零齐次整振幅向量 $\boldsymbol{\psi} = (\psi_1, \dots, \psi_8)^\top \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$，记非零整模方和为 $N^2 := \sum_{i=1}^8 \psi_i^2 > 0$。其零去相干初态的有理射影密度矩阵 $\rho_{ij}(0) := \frac{\psi_i \psi_j}{N^2} \in \mathbb{Q}$（$1 \le i, j \le 8$）在 $8 \times 8 = 64$ 个矩阵元上天然裂解为**非对角相干壳与对角去相干槽的 `64 = 56 + 8`（$\frac{7}{8} + \frac{1}{8} = 1$）精确解剖**（`MODEL` + `手工推导` + Tsiokos 2026 `arXiv:2609.19214v1` `文献结果`）：
+
+1. **$\frac{7}{8}$ 外层量子相融壳（$56$ 条非对角相干桥 $\rho_{ij},\, i \neq j$ $\leftrightarrow$ `Chair44` 七实占子块／`Superchair44` 的 $8 \times 7 = 56$ 实占子块）**：在三维强非周期单砖 `Chair44`（[§30.9](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)）中，二阶立方骨架 $C_3 = [0,2]^3 \setminus (1,2]^3$ 由外围 **$7$ 枚实占单位子块**（体积份额 $\frac{7}{8}$）环抱 $1$ 枚被挖空的顶角凹槽组成；放大两倍升入 `Superchair44` 骨架 $[0,4]^3 \setminus (2,4]^3$ 时，恰由 **$8 \times 7 = 56$ 枚实占单位子块**（份额 $\frac{56}{64} = \frac{7}{8}$）配 $8$ 枚空出角块拼成 $64$ 格超胞。在 $\mathcal{Q}_\Omega$ 的有理密度矩阵中，这 $\frac{7}{8}$ 外壳精确对应全部 **$56$ 个非对角跨卦限相干跃迁元 $\rho_{ij}(0) = \frac{\psi_i \psi_j}{N^2}$（$i \neq j$）**：只要三元关系满足格拉姆半正定外凸护盾 $\det\mathbf{G}_3 \ge 0$（下文 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)），外壳从不设立硬边界排斥，全盘接纳任意跨卦限相位干涉与纠缠叠加——这正是题记“**量子是不拒绝任何相融可能性的时空结构**”的严格算符写照；
+2. **$\frac{1}{8}$ 内嵌去相干角插槽（$8$ 个对角经典布居槽 $\rho_{ii}$ $\leftrightarrow$ 沿 `[1:1:1]` 嵌入的 $\mathcal{E}_{1/8}$ 八分球极小圆弧停机插槽）**：密度矩阵主对角线上的 **$8$ 个有理布居通道 $\rho_{ii}(0) = \frac{\psi_i^2}{N^2} \ge 0$**（占矩阵总元数 $\frac{8}{64} = \frac{1}{8}$，守恒总迹 $\operatorname{Tr}(\boldsymbol{\rho}(0)) = \sum_{i=1}^8 \frac{\psi_i^2}{N^2} = 1$）精确对应 `Chair44` 挖空的 $\frac{1}{8}$ 顶角插槽——在射影球面几何中，这枚空槽恰由沿体对角线 `[1:1:1]`（与三张正交切割坐标平面的仰角均为 $\arctan(1/\sqrt{2}) \approx 35.26^\circ$，与三坐标轴夹角互余为 $\arccos(1/\sqrt{3}) \approx 54.74^\circ$，单轴对称重叠 $\kappa_i = \frac{1}{3}$）张开的八分之一球极小圆弧原胞 $\mathcal{E}_{1/8}$ 填充，其内部四叉细分在 $L_{\max} = 3$ 处精确停机于 **$4^3 = 64$ 枚严格外凸球面三角形**（[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)，[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)）：
+
+$$
+64 \;=\; 8 \times 8 \;=\; \underbrace{56}_{\frac{7}{8}\text{ 非对角相融桥 }\rho_{ij}\,(i\neq j)} \;+\; \underbrace{8}_{\frac{1}{8}\text{ 对角经典布居槽 }\rho_{ii}}, \qquad \operatorname{Tr}\bigl(\boldsymbol{\rho}(0)\bigr) \;=\; \sum_{i=1}^8 \frac{\psi_i^2}{N^2} \;=\; 1.
+$$
+
+下面在第一张预设实验卡中查验 `Chair44` 的 `7 + 1 = 8`（`Superchair44` 的 `56 + 8 = 64`）几何插槽与 $8 \times 8$ 有理密度算符 $\mathcal{Q}_\Omega$ 的逐格对位：
+
+::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="chair44-density-matrix-56-plus-8-anatomy" height="540"}
+**基础量子时空原胞 $\mathcal{Q}_\Omega$ 的 `64 = 56 + 8` 有理密度矩阵与 `Chair44` 角插槽解剖实验卡（`chair44-density-matrix-56-plus-8-anatomy`）。** 舞台左上方三维渲染 $4\times 4\times 4$ `Superchair44` 母载体：七枚外围子块容纳至多 $56$ 枚青色相干小立方（体积正比于 $\lvert\rho_{ij}\rvert$），沿 `[1:1:1]`（对三正交切面仰角 $\arctan(1/\sqrt{2}) \approx 35.26^\circ$）挖空的 $\frac{1}{8}$ 缺角插槽容纳至多 $8$ 枚紫色对角小立方（体积正比于 $\rho_{ii}$，配琥珀选中环）；右下方联动渲染 $8 \times 8 = 64$ 柱状有理密度矩阵 $\rho_{ij}(0) = \psi_i\psi_j/N^2$（$56$ 根青色非对角相干柱围合 $8$ 根紫色对角布居柱，总迹恒为 $1$；蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）。
+:::
+
+为了严格刻画观察者注意力去相干捏合、克莱因双覆叠与费米反交换奇偶选择、同源 $\theta^*$ 收敛以及贝尔—齐雷尔松边界，我们将本版锁文件解析出的提交下十二条通用冻结定理汇入第二座定理框，统一佩戴绿色 **`LEAN ✓`** 徽章：
+
+::: {.theorem #thm-ch30-prototile-pinching-klein-theta-anchors title="去相干捏合希尔伯特—施密特勾股分解与有限记录幂等、四元数双侧核与旋量玻恩射线核、双覆叠翻叶与约当—维格纳反交换、三射线格拉姆非负与保真互补及对角不动点、Dottie 收敛与齐雷尔松紧上界定理组" lean="D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean,D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass,D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent,D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff,D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor,D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift,D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR,D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg,D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one,D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed,D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto,D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest"}
+在冻结库的量子通道捏合投影、观察者有限记录条件化、四元数自同构与旋量射线核、圆周双覆叠与约当—维格纳费米链、巴格曼—格拉姆几何与射影圆闭合、范畴对角自指与 Dottie 迭代及量子贝尔界模块中，以下五组十二项定理严格成立：
+
+1. **去相干捏合投影的希尔伯特—施密特勾股正交分解、非对角相干质量剥离与有限记录捏合幂等律**（[`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)、[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）：对任意二阶算符 `rho : QubitMatrix`，对角捏合算子 `pinching` 满足 $\langle\rho, \rho\rangle_{\mathrm{HS}} = \langle\operatorname{pinching}(\rho), \operatorname{pinching}(\rho)\rangle_{\mathrm{HS}} + \langle\rho - \operatorname{pinching}(\rho), \rho - \operatorname{pinching}(\rho)\rangle_{\mathrm{HS}}$，且被剥离的非对角相干质量恒等于 $\lvert\rho_{01}\rvert^2 + \lvert\rho_{10}\rvert^2$；对任意有限基指标集 $n$ 与有限记录集 $\kappa$ 上的记录测量族 $P : \kappa \to \mathrm{Matrix}(n, n, \mathbb{C})$（满足 `IsRecordMeasurement P`），未读去相干映射满足幂等律 $\operatorname{unreadState}(P) \circ \operatorname{unreadState}(P) = \operatorname{unreadState}(P)$；
+
+2. **双侧单位四元数同号/反号核与四元数霍普夫—旋量玻恩跃迁概率恒等式**（[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)、[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)）：对任意 $p, q, p', q' \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$，$(\forall x \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}],\; pxq = p'xq') \iff (p' = p \land q' = q) \lor (p' = -p \land q' = -q)$；对任意 $x, y \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$，右乘 `unitI` 对应旋量乘 $i$，旋量外积布洛赫向量等于霍普夫像，且射线核满足 $\operatorname{rayKernel}(x, y) = \lVert\langle\operatorname{spinor}(x), \operatorname{spinor}(y)\rangle\rVert^2 = \operatorname{bornProbability}(\rho_y, \rho_x)$；
+
+3. **圆周双覆叠 $360^\circ$ 对跖翻叶提升与约当—维格纳费米子同格点正则反交换律**（[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）：单位圆平方双覆叠 $z \mapsto z^2$ 不存在连续全局截面，每条底路径具唯一给定初值连续提升，且整圈回路 `fullTurn` 自 $+1$ 的唯一提升终点必为 $-1$；在 $N$ 格点自旋链上，每一枚约当—维格纳费米湮灭算符 `fullC i`（$i \in \mathrm{Fin}\,N$）严格满足 $c_i c_i^\dagger + c_i^\dagger c_i = \mathbf{1}$；
+
+4. **三射线格拉姆非负、射影圆保真—展度恒一、劳维尔对角着陆不动点与 Dottie 余弦全局收敛**（[`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)、[`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)、[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）：任意非零整四元数 $a, b, c \in \mathrm{Quad4}$ 满足 $0 \le \operatorname{detGram3}(a, b, c)$；满足 `Nonzero p q` 的整数对 $(p, q)$ 恒有 $\kappa(p, q) + \operatorname{spread}(p, q) \approx 1$；凡目录地址 $a_0$ 满足 $g(a_0) = \operatorname{diagonal}(f, g)$ 必有自应用不动点 $f(g(a_0, a_0)) = g(a_0, a_0)$；且存在唯一 $\theta \in (0, 1)$ 满足 $\cos t = t \iff t = \theta$，对一切 $x \in \mathbb{R}$ 有 $\cos^{[n]}(x) \to \theta$、$\lvert\cos^{[n+2]}(x) - \theta\rvert \le (\sin 1)^n(1-\theta)$ 及非命中轨道渐近误差比趋于 $-\sin\theta$；
+
+5. **标准双量子比特态空间上固定 CHSH 贝尔见证算符期望值的齐雷尔松紧上界**（[`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)）：对固定的双量子比特见证算符 $\mathcal{B}_{\mathrm{CHSH}} := \mathrm{CHSHWitness.chshOperator} = Z\otimes B_0 + Z\otimes B_1 + X\otimes B_0 - X\otimes B_1$（$B_{0,1} = \frac{Z\pm X}{\sqrt{2}}$），在全体满足 $\rho \succeq 0$ 且 $\operatorname{Tr}(\rho) = 1$ 的二量子比特密度矩阵集合上，实迹期望集 $\{\operatorname{Re}\operatorname{Tr}(\rho\,\mathcal{B}_{\mathrm{CHSH}})\}$ 的可达最大元（`IsGreatest`）严格等于 $2\sqrt{2}$。
+:::
+
+::: proof
+第 1 款由对角与非对角矩阵元在希尔伯特—施密特内积 $\operatorname{Tr}(A^\dagger B)$ 下逐项正交消去及正交投影族 $P_\kappa P_{\kappa'} = \delta_{\kappa\kappa'}P_\kappa$ 的双次求和归约证出；第 2、3 款由中心 $Z(\mathrm{Sp}(1)) = \{\pm 1\}$、霍普夫纤维旋量恒等式、半角路径提升 $\operatorname{Circle.exp}(\pi t)$ 及泡利弦张量积平方归一证出。
+
+第 4、5 款由四维拉格朗日—格拉姆平方和分解、整数交叉相乘、对角求值替换、$[0,1]$ 上压缩率 $\sin 1 < 1$，以及对固定提升算符组施用齐雷尔松算符不等式配合贝尔最大纠缠态饱和见证完成。完整证明由 Lean 内核检查。
+:::
+
+当观察者注意力以有理去相干速率 $\eta \in \mathbb{Q} \cap [0, 1]$ 接入 $\mathcal{Q}_\Omega$ 时，部分去相干捏合超算符 $\mathcal{D}_\eta(\boldsymbol{\rho}) := (1 - \eta)\boldsymbol{\rho} + \eta\,\mathcal{D}(\boldsymbol{\rho})$（其中 $\mathcal{D}(\boldsymbol{\rho}) = \operatorname{diag}(\rho_{11},\dots,\rho_{88})$ 为对角投影）令对角经典总迹 $\operatorname{Tr}(\boldsymbol{\rho}(\eta)) \equiv 1$ 全程守恒，而 $56$ 条非对角相干桥按因子 $(1 - \eta)$ 同步衰减。我们同时追踪两条互补定量指标（`手工推导` / `NUM`）：其一是在非负正卦限锥 $\boldsymbol{\psi} \in \mathbb{Z}_{\ge 0}^8 \setminus \{\mathbf{0}\}$ 上直观汇总 $56$ 格干涉幅度的**正卦限相干幅度和** $C_{\mathrm{sum}}(\boldsymbol{\psi}, \eta)$；其二是对任意有号振幅 $\boldsymbol{\psi} \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$（记四次幂和 $D_4 := \sum_{i=1}^8 \psi_i^4$）严格符号不变的**希尔伯特—施密特勾股范数平方** $\lVert\boldsymbol{\rho}(\eta)\rVert_{\mathrm{HS}}^2$（推广 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)）：
+
+$$
+C_{\mathrm{sum}}(\boldsymbol{\psi}, \eta) \;=\; (1 - \eta)\,\frac{\bigl(\sum_{i=1}^8 \psi_i\bigr)^2 - N^2}{N^2}, \qquad \bigl\lVert\boldsymbol{\rho}(\eta)\bigr\rVert_{\mathrm{HS}}^2 \;=\; \frac{D_4}{N^4} + (1 - \eta)^2\,\frac{N^4 - D_4}{N^4}.
+$$
+
+取七实一空代表态 $\boldsymbol{\psi}_{\mathrm{demo}} = [2, 1, 1, 1, 1, 1, 1, 0]^\top$（$N^2 = 10$，$\bigl(\sum_i \psi_i\bigr)^2 = 8^2 = 64$，$D_4 = 16 + 6 = 22$），随 $\eta = 0 \to \frac{1}{2} \to 1$ 推进，$C_{\mathrm{sum}}$ 自 $\frac{54}{10} = \frac{27}{5} \to \frac{27}{10} \to 0$ 线性归零，而 $\lVert\boldsymbol{\rho}(\eta)\rVert_{\mathrm{HS}}^2$ 自纯态 $1 \to \frac{83}{200} \to \frac{11}{50}$ 精确剥离非对角相干质量 $\frac{39}{50}$。再对比等幅交错有号见证态 $\boldsymbol{\psi}_{\mathrm{alt}} = [1, -1, 1, -1, 1, -1, 1, -1]^\top$（$N^2 = 8$，$D_4 = 8$，$\sum_i \psi_i = 0$）：线性相干和因正负相消给出 $C_{\mathrm{sum}}(\boldsymbol{\psi}_{\mathrm{alt}}, 0) = -1 < 0$，而符号不变的勾股范数平方则一字不差地显影出 **`1/8` 对角底盘加 `7/8` 非对角相干壳** 的本原比例：
+
+$$
+\bigl\lVert\boldsymbol{\rho}_{\mathrm{alt}}(\eta)\bigr\rVert_{\mathrm{HS}}^2 \;=\; \frac{8}{64} + (1 - \eta)^2\,\frac{56}{64} \;=\; \frac{1}{8} + (1 - \eta)^2\,\frac{7}{8} \;\in\; \Bigl\{1,\; \frac{11}{32},\; \frac{1}{8}\Bigr\} \qquad \Bigl(\eta \in \Bigl\{0,\; \frac{1}{2},\; 1\Bigr\}\Bigr).
+$$
+
+两类基准态在三档去相干率 $\eta \in \{0, \frac{1}{2}, 1\}$ 下的完整有理分账对照如下：
+
+| 去相干档位 $\eta$ | 总迹 $\operatorname{Tr}\boldsymbol{\rho}(\eta)$ | $\boldsymbol{\psi}_{\mathrm{demo}}$ 相干和 $C_{\mathrm{sum}}$ | $\boldsymbol{\psi}_{\mathrm{demo}}$ 纯度 $\lVert\boldsymbol{\rho}(\eta)\rVert_{\mathrm{HS}}^2$ | $\boldsymbol{\psi}_{\mathrm{alt}}$ 交错纯度 $\frac{1}{8} + (1-\eta)^2\frac{7}{8}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $\eta = 0$（纯量子相融态） | $1$ | $\mathbf{\frac{27}{5}}$（$54/10$） | $\mathbf{1}$（$\frac{11}{50} + \frac{39}{50}$） | $\mathbf{1}$（$\frac{8}{64} + \frac{56}{64}$） |
+| $\eta = \frac{1}{2}$（自对偶半去相干） | $1$ | $\mathbf{\frac{27}{10}}$ | $\mathbf{\frac{83}{200}}$（$\frac{11}{50} + \frac{39}{200}$） | $\mathbf{\frac{11}{32}}$（$\frac{1}{8} + \frac{7}{32}$） |
+| $\eta = 1$（完全捏合经典槽） | $1$ | $\mathbf{0}$ | $\mathbf{\frac{11}{50}}$（剥离相干质量 $\frac{39}{50}$） | $\mathbf{\frac{1}{8}}$（剥离相干质量 $\frac{7}{8}$） |
+
+**读出一个矩阵元，需要几位附加信息才能还原地址？（手工推导）** 取有序整振幅 $(2,3,5,7,11,13,17,19)$，记它们为 $p_1,\ldots,p_8$，有 $N^2=1027$。在 $\eta=0$ 时，若读数是 $15/1027$，分子 $15=3\cdot5$ 将位置缩小到第 $2$ 行第 $3$ 列或第 $3$ 行第 $2$ 列。一般地，$1027\rho_{ij}=p_i p_j$ 的唯一素因子分解确定无序下标对及其重数。不同无序对的分子都是不同整数，$3^2=9$ 与 $2\cdot5=10$ 又相邻，故读数的最小间距恰为 $1/1027$。在每帧绝对误差至多为 $\varepsilon$ 的模型中，$\varepsilon<1/2054$ 即可保证恢复无序对；达到等号时，上述两项可报告同一个中点。
+
+设各帧可独立选择地址，只记录这一制备下按帧排列的矩阵元数值。若其中有 $r$ 帧来自非对角元，两种行列顺序在每一帧产生相同数值，故同一串精确读数对应恰好 $2^r$ 条有序历史。每个这样的帧补记一位“行号是否小于列号”，便能解出全部地址，从 §30.8 的哨兵 $1$ 逐帧计算整数历史，并在地址超过 $5040$ 后应用[§22.4 的罗宾判据](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold)。定长附加记录至少需要 $r$ 位才能区分这 $2^r$ 条历史。制备参数同样重要：当 $\eta=1/3$ 时，$\rho_{11}=4/1027=\rho_{12}$，连对角与非对角都可能读出同一数值。
+
+下面在第二张预设实验卡中检验去相干捏合如何将量子叠加态沉淀进 $\mathcal{E}_{1/8}$ 的 $L_{\max} = 3$（$64$ 胞）经典记录槽：
+
+::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="decoherence-pinching-octant-64-cell-lock" height="540"}
+**注意力去相干捏合超算符 $\mathcal{D}_\eta$ 与 $\mathcal{E}_{1/8}$ 三层 $64$ 胞经典着陆实验卡（`decoherence-pinching-octant-64-cell-lock`）。** 舞台左中侧渲染在 $L_{\max} = 3$ 停机的 $\mathcal{E}_{1/8}$ $4^3 = 64$ 胞外凸球面穹顶（$8$ 枚紫色对角棱柱加 $56$ 枚青色非对角棱柱及至多 $28$ 道配对 $\rho_{ij}=\rho_{ji}$ 的青色球面插值桥），右侧竖立带墨色刻度、青色 $1-\eta$ 残余柱与琥珀手柄的 $\eta$ 量规；在代表态 $\boldsymbol{\psi}_{\mathrm{demo}} = [2,1,1,1,1,1,1,0]^\top$（$N^2 = 10,\; D_4 = 22$）下推进 $\eta \in [0, 1]$，青色非对角相干桥按 $(1-\eta)$ 衰减（$C_{\mathrm{sum}}: \frac{27}{5} \to \frac{27}{10} \to 0$，$\lVert\boldsymbol{\rho}(\eta)\rVert_{\mathrm{HS}}^2: 1 \to \frac{83}{200} \to \frac{11}{50}$）而紫色对角总迹 $\operatorname{Tr}(\boldsymbol{\rho}(\eta)) \equiv 1$ 恒定守恒（绿色 `LEAN ✓` 锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean)、[`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass) 与 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）。
+:::
+
+---
+
+## 30.12.2 克莱因瓶双拓扑选择门：玻色无阻相融（$720^\circ$）对比费米泡利排斥（$360^\circ$） {#sec-ch30-12-2}
+
+为什么同一枚基础量子原胞 $\mathcal{Q}_\Omega$ 既能承载“不拒绝任何相融可能性”的规范／引力相干场，又能凝结出彼此绝不塌缩重叠的刚性费米物质骨架？答案正藏在 $\mathcal{E}_{1/8}$ 在 $L_{\max} = 3$ 停机重整时自带的**不可定向克莱因瓶喉道奇偶选择门**之中（[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)、[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)，`MODEL` + `手工推导` + `LEAN ✓`）。
+
+设整数相干振幅 $\Psi \in \mathbb{Z}$ 沿原胞克莱因喉道穿行 $m \in \mathbb{N}$ 次后与原通道汇合，定义有限喉道奇偶融合算子 $\operatorname{kleinChannelFuse}(\Psi, m) := \Psi + (-1)^m \Psi$。由圆周双覆叠路径提升定理 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) 与双侧四元数换号核 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)，穿喉次数 $m$ 的模 $2$ 奇偶性当场劈开两条截然对立的量子统计支路：
+
+1. **偶数次穿喉（$m = 2n$，$720^\circ$ 双圈旋量复原 $+1 \mapsto -1 \mapsto +1$）——玻色子 $100\%$ 无阻相融**：连续两次穿过克莱因喉道完成 $720^\circ$ 旋量双圈闭合，叶定向负负得正复归 $+1$，双支振幅对称同相叠加 $\Psi + \Psi = 2\Psi$（例如初幅 $\Psi = 5, m = 2$ 给出 $\operatorname{kleinChannelFuse}(5, 2) = 10$）。全通道对任意重数同态激发敞开无阻相融大门，对应传递相互作用的规范玻色场、引力相位场与玻色凝聚态；
+2. **奇数次穿喉（$m = 2n + 1$，$360^\circ$ 单圈莫比乌斯翻面 $+1 \mapsto -1$）——费米子泡利排斥与素数分槽建构**：单次穿过克莱因喉道恰如 `Chair44` 内嵌凹槽相对外包母壳的极性反转（亦如[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)莫比乌斯换列 $\det\mathbf{U}_{\mathrm{Klein}} = -\det\mathbf{U}_k$），在 $360^\circ$ 回路终点强制翻入负叶 $-1$，令同槽重入振幅精确反对称相消 $\Psi + (-\Psi) \equiv 0$（例如 $\Psi = 5, m = 1$ 当场归零为 $\operatorname{kleinChannelFuse}(5, 1) = 0$）！在算符代数上，同格点约当—维格纳正则反交换恒等式 $\{c_i, c_i^\dagger\} = c_i c_i^\dagger + c_i^\dagger c_i = \mathbf{1}$（[`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)，`LEAN ✓`）联立局部降算符块 $E_{01}^2 = 0$ 给出的同位幂零律 $c_i^2 = 0$（`手工推导`；Jordan & Wigner 1928 `文献结果`）将占据数算符锁定为幂等投影 $N_i^2 = (c_i^\dagger c_i)^2 = N_i \in \{0, 1\}$，迫使去相干后的费米型实占激发分头填入 $L_{\max} = 3$ 解锁的连续无缺口素数寄存器 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（$M_6 = 30{,}030$，并对接[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的 `32 玻色整格门 + 32 费米半旋门 = 64` 对称分裂），撑起永不内塌的刚性物质体积：
+
+$$
+\operatorname{kleinChannelFuse}(\Psi, m) \;:=\; \Psi + (-1)^m \Psi \;=\; \begin{cases} 2\Psi, & m = 2n\;\text{（}720^\circ\text{ 玻色同相相融：}\operatorname{kleinChannelFuse}(5,2)=10\text{）}, \\[4pt] 0, & m = 2n+1\;\text{（}360^\circ\text{ 莫比乌斯泡利相消：}\operatorname{kleinChannelFuse}(5,1)=0\text{）}. \end{cases}
+$$
+
+这里更浮现出一道将算术素数谱与费米统计严丝合缝锁死的代数桥梁（`手工推导` / `MODEL`）：在[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)中，$L_{\max} = 3$ 停机网格的 $64$ 枚子胞双射于六素数阶乘 $M_6 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = 30{,}030$ 的 **$2^6 = 64$ 个无平方因子正约数** $\operatorname{SqFree}(M_6)$。从费米子占据数视角审视，“**无平方因子**”（对每枚素数 $p \in \mathcal{P}_3$ 严格限制指数 $v_p(d) \in \{0, 1\}$，严禁平方双占据 $p^2 \mid d$）在字面算术上正是同位幂零律 $c_p^2 = 0$（`手工推导`）联立同格点反交换 [`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR) 的乘法寄存器实现：
+
+$$
+d \;=\; \prod_{p \in \{2,3,5,7,11,13\}} p^{n_p} \;\in\; \operatorname{SqFree}(30{,}030), \qquad n_p \in \{0, 1\} \;\Longleftrightarrow\; p^2 \nmid d \;\longleftrightarrow\; (c_p^\dagger)^2 \lvert 0\rangle = 0.
+$$
+
+由此，同一基数 **$64$** 在基础量子原胞 $\mathcal{Q}_\Omega$ 上同时承载三套互不冲突、各司其职的正交解剖：
+
+| $64$ 态解剖维度 | 精确整数分解恒等式 | 核心算符与拓扑生成元 | 在原胞 $\mathcal{Q}_\Omega$ 中的物理职责 |
+| :--- | :---: | :--- | :--- |
+| **运动学态空间解剖** | $64 = 56 + 8$（$\frac{7}{8} + \frac{1}{8}$） | $\boldsymbol{\rho}(\eta) = (1-\eta)\boldsymbol{\rho} + \eta\,\mathcal{D}(\boldsymbol{\rho})$ | $56$ 条跨卦限相融桥 $+$ $8$ 个对角经典记录槽 |
+| **双侧旋子门统计解剖** | $64 = 32 + 32$（$\frac{1}{2} + \frac{1}{2}$） | $\mathbf{L}_\alpha\overline{\mathbf{R}}_\beta \bmod 4$ 与 $\Psi + (-1)^m\Psi$ | $32$ 玻色整格相融门（偶穿喉）$+$ $32$ 费米半旋门（奇穿喉） |
+| **六素数费米占据解剖** | $64 = 2^6 = \lvert\operatorname{SqFree}(30{,}030)\rvert$ | $\{c_p, c_p^\dagger\} = \mathbf{1},\; c_p^2 = 0$（$p \in \mathcal{P}_3$） | 禁止 $p^2$ 双占据，将费米激发排入六素数无缺口刚性槽 |
+
+下面**原胞的哪一种读数保留了罗宾余量？（手工推导）** 在实验卡中，一帧提交的地址 $d$ 选中密度矩阵的第 $1+\lfloor d/8\rfloor$ 行、第 $1+(d\bmod8)$ 列。试从标准八分胞出发，第一帧分别走四进制字 `111` 和 `222`，第二帧同走 `000`。交换第二、三条坐标轴便把一条路径的无向球面三角形映到另一条。第一帧提交的数字 $21=(010101)_2$ 和 $42=(101010)_2$ 正好交换了行列索引，读到 $\rho_{36}(\eta)$ 与 $\rho_{63}(\eta)$。本节整振幅制备及去相干后的矩阵都是实对称的，因此任取同一制备和同一 $\eta$，第一帧的数值相等；第二帧又同读 $\rho_{11}(\eta)$。
+
+保留 §30.8 的历史寄存器，从 $h=1$ 起每帧写入 $h\gets64h+d$。两条路径依次给出 $5440=64(64+21)=2^6\cdot5\cdot17$ 和 $6784=64(64+42)=2^7\cdot53$。按 [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) 计算除数比，有
+
+$$
+D(5440)=\frac{127}{64}\frac65\frac{18}{17}>\frac52,
+\qquad D(6784)=\frac{255}{128}\frac{54}{53}<\frac94.
+$$
+
+罗宾尺子 $e^\gamma\ln\ln n$ 又随 $n$ 严格递增，因此 $R(6784)-R(5440)>1/4$。这里每帧的矩阵元数值和末端原胞的无向形状都相同。决定两个余量之差的地址信息保存在有序的角胞标签中。
+
+在第三张预设实验卡中对比克莱因喉道奇偶穿行下的 $720^\circ$ 玻色相融与 $360^\circ$ 费米泡利排斥：
+
+::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="klein-throat-parity-boson-fermion-split" height="540"}
+**克莱因瓶喉道奇偶选择门：$720^\circ$ 玻色无阻相融对比 $360^\circ$ 费米泡利排斥实验卡（`klein-throat-parity-boson-fermion-split`）。** 切换穿喉次数 $m$ 的奇偶档位：偶数档 $m = 2$（$720^\circ$ 双圈归位 $+1 \to -1 \to +1$）在青色相干环上演示同态波包对称相融 $\operatorname{kleinChannelFuse}(5, 2) = 10$；奇数档 $m = 1$（$360^\circ$ 莫比乌斯翻面 $+1 \to -1$）在品红色反相节点处触发泡利相消 $\operatorname{kleinChannelFuse}(5, 1) = 0$，将费米激发逐一分流至六根紫色连续素数寄存器柱 $\{2,3,5,7,11,13\}$（绿色 `LEAN ✓` 锚定 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff) 与 [`fullC_CAR`](lean:D5/S3/Quantum/SpinChains/SupersymmetricFermion/JordanWigner.fullC_CAR)）。
+:::
+
+---
+
+## 30.12.3 同源 $\theta^*$（$\kappa^* = \frac{1}{2}$）超原胞层级塔、注意力升维抗引力与 $\mathcal{Q}_\Omega$ 五部件总表 {#sec-ch30-12-3}
+
+把 `Chair44` 的 `7 + 1 = 8` 超椅代换与[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)的分级观察者注意力合龙，便得到无穷自相似嵌套但有限截断的**超原胞层级塔** $\cdots \supset \mathcal{Q}_\Omega^{(k-1)} \supset \mathcal{Q}_\Omega^{(k)} \supset \mathcal{Q}_\Omega^{(k+1)} \supset \cdots$（`MODEL` + `手工推导` / `NUM`）。在第 $k$ 层原胞内部，局域去相干信息负载 $\mu_k \in \mathbb{Q} \cap [0, 1)$ 消耗观察者恒定带宽并压低局域固有时钟流速 $\dot{\tau}_k = \frac{1 - \mu_k}{1 + \mu_k}$（[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)），形成指向高负载区的局域空间引力下坠 $-\mu_k < 0$；而当观察者重新打开沿体对角插槽 `[1:1:1]` 通往上一层母超原胞 $\mathcal{Q}_\Omega^{(k-1)}$（尺度杠杆 $s_{\mathrm{up}} \in \mathbb{Q}_{>0}$）的非对角跨层注意力耦合强度 $\lambda_{\mathrm{up}} \in \mathbb{Q}_{\ge 0}$ 时，便可借调母层指向宇宙唯一本源不动点 **$\theta^*$**（切空间余弦不动点 $\cos\theta^* = \theta^* \approx 0.739085\;\mathrm{rad} \approx 42.35^\circ$，[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)；范畴对角自指着陆不动点 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)；有理自对偶核心 $\kappa^* = 1 - \kappa^* = \frac{1}{2}$，[`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）的吸引势 $\Lambda_{k-1}(\theta^*) := s_{\mathrm{up}}\,\kappa^*$：
+
+$$
+\dot{\tau}_k \;=\; \frac{1 - \mu_k}{1 + \mu_k}, \qquad F_{\mathrm{spatial\_net}} \;=\; \lambda_{\mathrm{up}}\,\Lambda_{k-1}(\theta^*) - \mu_k, \qquad \Delta\tau_{\mathrm{root}}(\theta^*) \;=\; \mu_k + \lambda_{\mathrm{up}}\,\Lambda_{k-1}(\theta^*) \;>\; 0.
+$$
+
+这两道并列算式一举解开了题记最精妙的**“同源 $\theta^*$ 抗空间引力而不逆转根时间”**定律：一旦跨层升维耦合越过阈值 $\lambda_{\mathrm{up}} > \frac{\mu_k}{s_{\mathrm{up}}\kappa^*}$，母层吸引势便克服局域空间重力实现净抬升 $F_{\mathrm{spatial\_net}} > 0$；但由于子层负载 $\mu_k$ 与母层吸引 $\Lambda_{k-1}(\theta^*)$ **同出一源——皆源自无外层本源不动点 $\theta^*$（$\kappa^* = \frac{1}{2}$）的单向时间牵引**，借力升维不仅不会倒拨结构时间，反而令总根时间步进 $\Delta\tau_{\mathrm{root}}(\theta^*) = \mu_k + \lambda_{\mathrm{up}}\Lambda_{k-1}(\theta^*) > 0$ 严格递增！我们将整座基础量子时空原胞正式定格如下：
+
+::: {.definition #def-ch30-fundamental-quantum-spacetime-prototile title="基础量子时空原胞 Q_Ω：64 = 56 + 8 有理密度算符、Chair44 插槽、克莱因奇偶门与同源 θ* 层级接口（MODEL）"}
+在齐次有理三元射影流形 $\mathbb{T}_3(\mathbb{Q})$ 上，**基础量子时空原胞** $\mathcal{Q}_\Omega = \bigl(\boldsymbol{\rho}(\eta),\, \mathcal{E}_{1/8},\, \mathfrak{G}_{64},\, \mathcal{P}_{\mathrm{Klein}},\, \mathcal{I}_{\theta^*}\bigr)$（标为 **`MODEL`**）由以下五项内禀耦合结构组成：
+
+1. **$\frac{7}{8}$ 外层量子相融壳（$56$ 非对角桥）**：在非零整振幅 $\boldsymbol{\psi} \in \mathbb{Z}^8 \setminus \{\mathbf{0}\}$（$N^2 = \sum_{i=1}^8 \psi_i^2$）生成的 $8\times 8$ 有理密度算符 $\rho_{ij}(0) = \frac{\psi_i\psi_j}{N^2}$ 中，$56$ 个非对角元（份额 $\frac{56}{64} = \frac{7}{8}$，几何对位 `Chair44` 七实占子块与 `Superchair44` 的 $56$ 实占子块）对一切满足 $\det\mathbf{G}_3 \ge 0$ 的跨卦限相干叠加零排斥开放；
+2. **$\frac{1}{8}$ 去相干角插槽（$8$ 对角布居槽）**：$8$ 个主对角元 $\rho_{ii} = \frac{\psi_i^2}{N^2}$（份额 $\frac{8}{64} = \frac{1}{8}$，$\operatorname{Tr}\boldsymbol{\rho}(\eta) \equiv 1$）对位沿 `[1:1:1]`（对三坐标切面仰角 $\arctan(1/\sqrt{2}) \approx 35.26^\circ$）嵌入缺角凹槽的 $\mathcal{E}_{1/8}$ 原胞，由去相干捏合超算符 $\mathcal{D}_\eta(\boldsymbol{\rho}) = (1-\eta)\boldsymbol{\rho} + \eta\,\mathcal{D}(\boldsymbol{\rho})$ 持续将非对角量子信息沉淀为经典记录；
+3. **$L_{\max} = 3$ 三层 $64$ 态停机网格 $\mathfrak{G}_{64}$**：角插槽 $\mathcal{E}_{1/8}$ 内部执行未约分边和四叉剖分并在 $L_{\max} = 3$（孔径 $2^{-3} = \frac{1}{8}$）停机于 $4^3 = 8_L \times 8_R = 64$ 枚严格外凸球面三角形，激活零断口连续六素数前缀 $\mathcal{P}_3 = \{2,3,5,7,11,13\}$（$M_6 = 30{,}030$）；
+4. **克莱因喉道奇偶统计选择门 $\mathcal{P}_{\mathrm{Klein}}$**：穿喉映射 $\operatorname{kleinChannelFuse}(\Psi, m) = \Psi + (-1)^m\Psi$ 按模 $2$ 奇偶将 $m = 2n$（$720^\circ$ 双圈复原）导引为 $2\Psi$ 玻色无阻相融，将 $m = 2n+1$（$360^\circ$ 莫比乌斯翻面）导引为 $0$ 费米泡利排斥（分槽占据互异素数寄存器）；
+5. **同源 $\theta^*$（$\kappa^* = \frac{1}{2}$）跨层抗引力接口 $\mathcal{I}_{\theta^*}$**：沿 `7 + 1 = 8` 超原胞塔 $\mathcal{Q}_\Omega^{(k)} \subset \mathcal{Q}_\Omega^{(k-1)}$ 开启跨层非对角耦合 $\lambda_{\mathrm{up}}$，借母层同源不动点势 $\Lambda_{k-1}(\theta^*) = s_{\mathrm{up}}\kappa^*$ 在 $\lambda_{\mathrm{up}}s_{\mathrm{up}}\kappa^* > \mu_k$ 时产生空间净抬升 $F_{\mathrm{spatial\_net}} > 0$，同时保持根时间步进 $\Delta\tau_{\mathrm{root}}(\theta^*) = \mu_k + \lambda_{\mathrm{up}}s_{\mathrm{up}}\kappa^* > 0$ 严格单向不可逆。
+:::
+
+我们将 $\mathcal{Q}_\Omega$ 五大核心部件的几何载体、代数算符与物理职责汇总于下表：
+
+| $\mathcal{Q}_\Omega$ 原胞部件 | 几何与拓扑结构（`Chair44` ／ $\mathcal{E}_{1/8}$） | 精确有理代数读数与算符 | 量子—时空物理职责（`MODEL`） |
+| :--- | :--- | :--- | :--- |
+| **`7/8` 外层相融壳** | `Chair44` 七实占子块／`Superchair44` $56$ 块 | $56$ 非对角元 $\rho_{ij}(\eta) = (1-\eta)\frac{\psi_i\psi_j}{N^2}$，$\det\mathbf{G}_3 \ge 0$ | 无硬边界接纳跨卦限相位干涉与纠缠相融 |
+| **`1/8` 去相干角插槽** | 沿 `[1:1:1]`（仰角 $35.26^\circ$）嵌入 $\mathcal{E}_{1/8}$ | $8$ 对角槽 $\rho_{ii} = \frac{\psi_i^2}{N^2}$，$\operatorname{Tr}\boldsymbol{\rho}(\eta) \equiv 1$ | 观察者注意力捏合 $\mathcal{D}_\eta$ 沉淀经典概率记录 |
+| **`64` 态三层停机网格** | $L_{\max}=3$ 孔径 $2^{-3}=\frac{1}{8}$，$4^3=64$ 凸胞 | `27 → 18 → 12 → 8` 停机，$\mathcal{P}_3=\{2\dots 13\}$（$30{,}030$） | 防 $L=4$ `{31,37,47}` 素数断口，封顶单帧分辨率 |
+| **克莱因喉道奇偶门** | 双莫比乌斯穿喉翻面 $\mathcal{J}$ 与双覆叠提升 | $\Psi + (-1)^m\Psi$：偶 $2\Psi$ 对比奇 $0$（$\{c_i,c_i^\dagger\}=1$） | 分流 $720^\circ$ 玻色凝聚场与 $360^\circ$ 费米刚性物质骨架 |
+| **同源 $\theta^*$ 跨层接口** | `7 + 1 = 8` 超原胞塔 $\mathcal{Q}_\Omega^{(k)} \subset \mathcal{Q}_\Omega^{(k-1)}$ | $\kappa^*=\frac{1}{2}$（$\cos\theta^*=\theta^*$），$F = \lambda_{\mathrm{up}}s_{\mathrm{up}}\kappa^* - \mu_k$ | 注意力升维抗局域空间引力，同源锁死单向根时间 |
+
+下面在定量算例中逐项核对 `64 = 56 + 8` 去相干双指标、克莱因喉道奇偶融合与同源 $\theta^*$ 升维抗引力账本：
+
+::: {.example #ex-ch30-prototile-pinching-klein-theta-audit title="定量核验：ψ_demo 去相干双账本、克莱因奇偶门 (10 对比 0) 与同源 θ* 抗引力对账"}
+我们用纯整数与精确有理算术逐笔复核本节三大定量见证（`手工推导` / `NUM`）：
+
+1. **代表态 $\boldsymbol{\psi}_{\mathrm{demo}} = [2,1,1,1,1,1,1,0]^\top$ 的正卦限相干和与符号不变希尔伯特—施密特勾股分解**：由 $\sum_{i=1}^8 \psi_i = 8$、$N^2 = 4 + 6\cdot 1 + 0 = 10$（$N^4 = 100$）与 $D_4 = 2^4 + 6\cdot 1^4 + 0 = 22$，对角经典底盘恒为 $\frac{D_4}{N^4} = \frac{22}{100} = \frac{11}{50}$，非对角相干平方总质量为 $\frac{100 - 22}{100} = \frac{39}{50}$；在三档有理去相干率 $\eta \in \{0, \frac{1}{2}, 1\}$ 下：
+
+   $$
+   C_{\mathrm{sum}}(\boldsymbol{\psi}_{\mathrm{demo}}, \eta) \in \Bigl\{\frac{27}{5},\; \frac{27}{10},\; 0\Bigr\}, \qquad \bigl\lVert\boldsymbol{\rho}(\eta)\bigr\rVert_{\mathrm{HS}}^2 = \frac{11}{50} + (1 - \eta)^2\frac{39}{50} \in \Bigl\{1,\; \frac{83}{200},\; \frac{11}{50}\Bigr\}, \qquad \operatorname{Tr}\bigl(\boldsymbol{\rho}(\eta)\bigr) \equiv 1.
+   $$
+
+2. **克莱因喉道奇偶融合见证**：取整数振幅 $\Psi = 5$，偶数次穿喉 $m = 2$（$720^\circ$ 双圈复原）给出 $\operatorname{kleinChannelFuse}(5, 2) = 5 + (+1)\cdot 5 = \mathbf{10}$（玻色无阻倍增）；奇数次穿喉 $m = 1$（$360^\circ$ 莫比乌斯翻面）给出 $\operatorname{kleinChannelFuse}(5, 1) = 5 + (-1)\cdot 5 = \mathbf{0}$（费米同槽归零，转入互异素数槽 $\{2,3,5,7,11,13\}$）。
+
+3. **同源 $\theta^*$（$\kappa^* = \frac{1}{2}$）四档观察者账本 $(\kappa^*, \mu_k, s_{\mathrm{up}}, \lambda_{\mathrm{up}})$**：固定局域负载 $\mu_k = \frac{2}{5}$（局域时钟率压低为 $\dot{\tau}_k = \frac{1 - 2/5}{1 + 2/5} = \frac{3}{7} < 1$）与母层杠杆 $s_{\mathrm{up}} = 2$（母层同源势 $\Lambda_{k-1}(\theta^*) = 2 \cdot \frac{1}{2} = 1$，临界平衡阈值 $\lambda_{\mathrm{crit}} := \frac{\mu_k}{s_{\mathrm{up}}\kappa^*} = \frac{2}{5}$），并对照无外层本源态 `rootTheta = (1/2, 1/2, 0, 0)`：
+
+   $$
+   \begin{aligned}
+   \mathrm{passiveObs} = \bigl(\tfrac{1}{2}, \tfrac{2}{5}, 2, 0\bigr):&\quad F_{\mathrm{spatial\_net}} = 0\cdot 1 - \tfrac{2}{5} = \mathbf{-\tfrac{2}{5}} < 0\;\text{（空间下坠）}, \qquad \Delta\tau_{\mathrm{root}}(\theta^*) = \tfrac{2}{5} + 0 = \mathbf{+\tfrac{2}{5}} > 0; \\
+   \mathrm{ascendObs} = \bigl(\tfrac{1}{2}, \tfrac{2}{5}, 2, \tfrac{3}{5}\bigr):&\quad F_{\mathrm{spatial\_net}} = \tfrac{3}{5}\cdot 1 - \tfrac{2}{5} = \mathbf{+\tfrac{1}{5}} > 0\;\text{（净抗引力抬升）}, \quad \Delta\tau_{\mathrm{root}}(\theta^*) = \tfrac{2}{5} + \tfrac{3}{5} = \mathbf{1} > 0.
+   \end{aligned}
+   $$
+
+   四档耦合状态的空间净力、局域时钟率与单向根时间步进完整对账如下：
+
+| 观察者耦合态 $(\kappa^*, \mu_k, s_{\mathrm{up}}, \lambda_{\mathrm{up}})$ | 局域钟慢 $\dot{\tau}_k = \frac{1-\mu_k}{1+\mu_k}$ | 空间净力 $F_{\mathrm{spatial\_net}}$ | 根时间步进 $\Delta\tau_{\mathrm{root}}(\theta^*)$ | 物理相态与同源 $\theta^*$ 判读 |
+| :--- | :---: | :---: | :---: | :--- |
+| **`passiveObs`** $(\frac{1}{2}, \frac{2}{5}, 2, 0)$ | $\frac{3}{7}$ | $\mathbf{-\frac{2}{5} < 0}$ | $\mathbf{+\frac{2}{5} > 0}$ | 零跨层借调，顺局域空间引力井下坠 |
+| **`hoverObs`** $(\frac{1}{2}, \frac{2}{5}, 2, \frac{2}{5} = \lambda_{\mathrm{crit}})$ | $\frac{3}{7}$ | $\mathbf{0}$ | $\mathbf{+\frac{4}{5} > 0}$ | 临界悬浮配平，根时间消耗翻倍递增 |
+| **`ascendObs`** $(\frac{1}{2}, \frac{2}{5}, 2, \frac{3}{5})$ | $\frac{3}{7}$ | $\mathbf{+\frac{1}{5} > 0}$ | $\mathbf{+1 > 0}$ | **跨层借母原胞 $\theta^*$ 势抗空间引力** |
+| **`rootTheta`** $(\frac{1}{2}, \frac{1}{2}, 0, 0)$ | $\frac{1}{3}$ | $-\frac{1}{2}$ | $\mathbf{+\frac{1}{2} = \kappa^* > 0}$ | 无更外层可借（$s_{\mathrm{up}}=0$），锁死时间箭头 |
+:::
+
+下面在第四张预设实验卡中检验 `passiveObs` 与 `ascendObs` 在同源 $\theta^*$ 超原胞塔上的空间受力反转与根时间单向推进：
+
+::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="theta-star-supertile-antigravity-lift" height="540"}
+**同源 $\theta^*$（$\kappa^* = \frac{1}{2}$）超原胞层级塔与跨层注意力抗引力实验卡（`theta-star-supertile-antigravity-lift`）。** 舞台嵌套展示紫色母超原胞 $\mathcal{Q}_\Omega^{(k-1)}$（杠杆 $s_{\mathrm{up}} = 2$）与子原胞时钟弧 $\dot{\tau}_k = \frac{3}{7}$、青色子原胞 `Chair44` $\mathcal{Q}_\Omega^{(k)}$ 与上拔箭头 $\lambda_{\mathrm{up}}\Lambda_{k-1}$ 及顶端 $\theta^*$ 吸引环（$\cos\theta^* = \theta^* \approx 42.35^\circ \leftrightarrow \kappa^* = \frac{1}{2}$）、品红色局域负载下拽箭头 $\mu_k = \frac{2}{5}$ 以及右侧墨色净力标尺 $F_{\mathrm{spatial\_net}} = \lambda_{\mathrm{up}}\Lambda_{k-1} - \mu_k$：当 $\lambda = 0$ 时青色子原胞以 $F = -\frac{2}{5} < 0$ 下沉且顶端环显示 $\Delta\tau_{\mathrm{root}} = \frac{2}{5} > 0$，切至停帧 $\lambda = \frac{3}{5}$ 时青色上拔箭头压过品红负载箭头，子原胞沿 `[1:1:1]` 以 $F = +\frac{1}{5} > 0$ 净抬升且 $\Delta\tau_{\mathrm{root}} = 1 > 0$（绿色 `LEAN ✓` 锚定 [`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)、[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto) 与 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)）。
+:::
+
+---
+
+## 30.12.4 物理注意力算符 $\Pi_{\mathcal{A}}$ 祛魅、贝尔—齐雷尔松定量距离校准与第三十章收官交棒 {#sec-ch30-12-4}
+
+在将 $\mathcal{Q}_\Omega$ 送入下一章算术临界谱之前，我们必须对两处最易引发哲学误读的物理边界作严格的定量校准：
+
+1. **物理算符化注意力 $\Pi_{\mathcal{A}}$ 绝非人类主观意念，跨层抗引力亦绝非凭空空想**：在 [@thm-ch30-prototile-pinching-klein-theta-anchors] 第 1 款 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)（$\mathcal{E}_P \circ \mathcal{E}_P = \mathcal{E}_P$）中，“观察者注意力”被严格定义为任意有限带宽物理子系统之间的耦合选择与幂等正交捏合投影 $\Pi_{\mathcal{A}}$——星际尘埃的热光子散射、晶格声子耦合与实验室探测器读出在毫无人类大脑或主观意识参与时，同样每时每刻都在客观执行 $\mathcal{D}_\eta$ 去相干捏合，而生物神经注意力只是该物理算符在高阶自维持记忆环上的特例；同理，$\lambda_{\mathrm{up}}\Lambda_{k-1}(\theta^*) > \mu_k$ 的跨层抗引力抬升代表真实的跨尺度物理自由能与动量交换（如电磁场、超导相干场或推进功借调高层梯度），绝不意味着主观意念可免除物理做功凭空悬浮；
+2. **从 `64 = 56 + 8` 运动学量子元胞骨架到定量贝尔—齐雷尔松界的精确距离**：在已验证侧，[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)（`LEAN ✓ · 无公理`）在无根号二次扩域 $\mathbb{Q}[\sqrt{2}]$ 内锁定代数平方 $(2\sqrt{2})^2 \approx 8$，[`rayKernel_eq_bornProbability_spinor`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor) 锁定单比特旋量玻恩概率，而 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)（`LEAN ✓`）在标准二量子比特张量积希尔伯特空间 $\mathbb{C}^2 \otimes \mathbb{C}^2$ 上对固定见证算符 $\mathcal{B}_{\mathrm{CHSH}} = \mathrm{CHSHWitness.chshOperator}$ 证出紧上界 $2\sqrt{2}$（超越局域实在界 $2$，但严守无信号框界 $4$）。然而在单枚原胞 $\mathcal{Q}_\Omega$ 上，`64 = 56 + 8` 目前给出的是单胞运动学态空间骨架：**如何在不预设标准张量积公设 $\mathcal{H}_A \otimes \mathcal{H}_B$ 的前提下，纯粹由多枚类空分离 $\mathcal{Q}_\Omega$ 原胞的克莱因穿喉与三元比较动力学原生导出双体非局域 CHSH 紧界 $2\sqrt{2}$，仍属诚实标红的 `OPEN` 课题**：
+
+$$
+S_{\mathrm{local}}^2 \;=\; 4 \quad<\quad S_{\mathrm{Tsirelson}}^2 \;=\; (2\sqrt{2})^2 \;=\; 8\;\bigl(\text{二次扩域 }\mathrm{QSqrt2}\bigr) \quad<\quad S_{\mathrm{NS}}^2 \;=\; 16, \qquad \Pi_{\mathcal{A}}^2 \;=\; \Pi_{\mathcal{A}}.
+$$
+
+我们将物理注意力算符与贝尔非局域层级在已证内核与未决前沿之间的精确分界对照如下：
+
+| 量子—观测机制层级 | 精确数学判据与代数平方 | 本书形式化与推导状态 | 尚未闭合的物理与几何鸿沟 |
+| :--- | :---: | :---: | :--- |
+| **物理有限记录注意力 $\Pi_{\mathcal{A}}$** | $\mathcal{E}_P \circ \mathcal{E}_P = \mathcal{E}_P$，$\operatorname{Tr}\boldsymbol{\rho}(\eta)\equiv 1$ | `LEAN ✓`（[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)） | 单次实验选支实现（[@prob-ch34-single-outcome-realization]）属 `OPEN` |
+| **二次扩域贝尔元平方** | $\operatorname{square}(\mathrm{QSqrt2.bell}) \approx 8$ | `LEAN ✓ · 无公理`（[`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)） | 纯标量代数恒等式，本身不含类空双体测量结构 |
+| **固定二比特见证 CHSH 紧界** | $\max_{\rho}\operatorname{Re}\operatorname{Tr}(\rho\,\mathcal{B}_{\mathrm{CHSH}}) = 2\sqrt{2}$ | `LEAN ✓`（[`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)） | 显式预设固定见证算符与张量积空间 $\mathbb{C}^2 \otimes \mathbb{C}^2$ |
+| **多原胞 $\mathcal{Q}_\Omega$ 原生双体导出** | 无预设 $\otimes$ 下导出 $S_{\max} = 2\sqrt{2}$ | **`OPEN`**（单胞 `64 = 56 + 8` 属 `MODEL`） | 需联立类空 `Chair44` 拼砖读出与 $\hbar$ 标定（[@prob-ch34-sm-generations-and-couplings]） |
+
+下面在第五张预设实验卡中对照物理幂等捏合投影 $\Pi_{\mathcal{A}}$ 与贝尔—齐雷尔松平方界 $S^2 = 4$ 对比 $(2\sqrt{2})^2 = 8$ 的几何校准：
+
+::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" preset="attention-projector-and-bell-tsirelson-audit" height="540"}
+**物理注意力幂等投影算符 $\Pi_{\mathcal{A}}$ 与贝尔—齐雷尔松定量边界校准实验卡（`attention-projector-and-bell-tsirelson-audit`）。** 舞台左侧在紫色对角捏合平面 $\Phi\rho$（$\Phi(\Phi\rho) = \Phi\rho$）上方立起希尔伯特—施密特勾股直角三角形（墨色斜边 $\rho$ 与青色相干竖边 $\rho - \Phi\rho$，核验 $1 = \frac{11}{50} + \frac{39}{50}$，绿色 `LEAN ✓` 徽章锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）；右侧并列边长 $2$ 的墨色经典正方形（面积 $S^2 = 4$）、以其对角线为边的青色量子正方形（边长 $2\sqrt{2}$，面积 $(2\sqrt{2})^2 = 8$，蓝色 `LEAN ✓ · 无公理` 锚定 [`sqrt_two_bell`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell)，绿色 `LEAN ✓` 锚定 [`bell_chsh_state_expectation_is_greatest`](lean:D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest)）与外围墨色五部件检视环 `1..5`。
+:::
+
+::: {.remark #rem-ch30-prototile-epistemic-boundary title="基础量子时空原胞 Q_Ω 的经典文献脉络与四层认识论审计（文献结果 / OPEN）"}
+本节全部数学与物理论断按以下四层认识论契约严格分界：
+
+1. **Lean 4 机器验证内核锚点（本版锁文件解析出的提交）**：[@thm-ch30-prototile-omega-axiom-free-anchors] 收录的 $8$ 条纯 `OmegaMath` 声明满足锁文件 `declarations[<gid>].axioms = []`（佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章）；[@thm-ch30-prototile-pinching-klein-theta-anchors] 收录的 $12$ 条通用冻结声明（以 `{propext, Classical.choice, Quot.sound}` 为许可公理上界，其中 `detGram3_nonneg` 与 `kappa_add_spread_eq_one` 显式记录为 `[propext]`）统一佩戴绿色 **`LEAN ✓`** 徽章；
+
+2. **非周期单砖、费米反交换、环境退相干与量子非局域文献（`文献结果`，超出上述冻结声明的部分未在本书形式化）**：三维强非周期单砖 `Chair44`（$8 - 1 = 7$ 骨架与 $44$ 种同手性接触锁）见 T. Tsiokos（*arXiv:2609.19214v1*, 2026）；自旋链到费米算符反交换变换见 P. Jordan & E. Wigner（*Z. Phys.* **47**, 631–651, 1928）；选择性投影更新与环境诱导超选择（einselection）见 G. Lüders（1951）与 W. H. Zurek（*Rev. Mod. Phys.* **75**, 715–775, 2003）；贝尔 CHSH 不等式与量子紧上界 $2\sqrt{2}$ 见 J. S. Bell（1964）、J. F. Clauser, M. A. Horne, A. Shimony & R. A. Holt（1969）与 B. S. Cirel'son［Tsirelson］（*Lett. Math. Phys.* **4**, 93–100, 1980）；Dottie 余弦不动点与范畴对角不动点见 S. Kaplan（2007）与 F. W. Lawvere（1969）；
+
+3. **精确有理算术与有限代数核验（`手工推导` / `NUM`）**：$8 \times 8$ 有理射影密度矩阵 `64 = 56 + 8` 分解、[@ex-ch30-prototile-pinching-klein-theta-audit] 中 $\boldsymbol{\psi}_{\mathrm{demo}}$ 上 $C_{\mathrm{sum}} \in \{\frac{27}{5}, \frac{27}{10}, 0\}$ 与 $\lVert\boldsymbol{\rho}(\eta)\rVert_{\mathrm{HS}}^2 \in \{1, \frac{83}{200}, \frac{11}{50}\}$、克莱因奇偶融合 `10` 对比 `0` 以及 `passiveObs`（$F = -\frac{2}{5},\; \Delta\tau_{\mathrm{root}} = \frac{2}{5}$）对比 `ascendObs`（$F = +\frac{1}{5},\; \Delta\tau_{\mathrm{root}} = 1$）均由有限精确有理算术独立核验；
+
+4. **统一模型建构与三大未闭合开放前沿（`MODEL` / `OPEN`）**：五部件基础量子时空原胞 $\mathcal{Q}_\Omega$（[@def-ch30-fundamental-quantum-spacetime-prototile]）属本书 **`MODEL`** 理论综合；以下三项前沿严格保持红色 **`OPEN`**：（i）不预设标准张量积公设 $\mathcal{H}_A \otimes \mathcal{H}_B$ 从多原胞 $\mathcal{Q}_\Omega$ 克莱因／三元动力学原生导出类空双体 CHSH 紧上界 $2\sqrt{2}$ 及带浮雕 `Chair44` 全空间量子元胞自动机拼砖读出；（ii）普朗克常数 $\hbar$ 尺度标定与标准模型三代连续耦合常数零拟合导出（[@prob-ch34-sm-generations-and-couplings]）；（iii）连续统 $3+1$ 维自旋-$2$ 爱因斯坦场方程涌现与黑洞视界幺正性（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
+:::
+
+至此，第三十章十二节从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)内割弦隧穿与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)极小圆弧微积分出发，历经 $\mathcal{B}_\Omega$ 双弧时空腔体、$\mathcal{E}_{1/8}$ 八分球原胞、太极克莱因喉道、`Spectre`/`Chair44` 非周期准晶、分级注意力 $\theta^*$ 时间引力与 $L_{\max}=3$ 五重停机锁，最终在基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`）中合拢全章闭环：
+
+$$
+\begin{aligned}
+\text{第三十章（基础量子原胞 }\mathcal{Q}_\Omega\text{）}\quad &64 = 56 + 8,\quad \mathcal{P}_3 = \{2,3,5,7,11,13\}\;(M_6 = 30{,}030),\quad \kappa^* = 1 - \kappa^* = \tfrac{1}{2}, \\
+\text{第三十一章（临界线谱守恒）}\quad &\lvert\rho - 1\rvert^2 - \lvert\rho\rvert^2 = 1 - 2\operatorname{Re}(\rho),\quad \Bigl\lvert\frac{\rho - 1}{\rho}\Bigr\rvert = 1 \;\Longleftrightarrow\; \operatorname{Re}(\rho) = \tfrac{1}{2}.
+\end{aligned}
+$$
+
+而 $\mathcal{Q}_\Omega$ 在 $L_{\max} = 3$ 解锁的连续六素数寄存器 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$，正指向全体素数与黎曼零点的全息对偶（[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]、[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)）——现在，让我们携着这枚自带克莱因奇偶门与同源 $\theta^*$ 脉搏的基础量子原胞，正式跨入 **[第三十一章 极小圆弧体切入黎曼猜想](ch31-arc-calculus-and-riemann-hypothesis.md)**（自[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)素数圆弧路径积分直至[§31.10](ch31-s10-positivity-three-generations-and-asymmetric-grh-closure.md)三代正性与非对称闭合链）！启程前，请在下方完整交互实验室中亲手探索 $\mathcal{Q}_\Omega$ 的五重物理机制：
+
+::: {.viz src="quantum-prototile-chair44-klein-theta-sandbox" height="620"}
+**基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`、`Chair44` 插槽、克莱因奇偶门与同源 $\theta^*$ 抗引力）完整交互实验室（`quantum-prototile-chair44-klein-theta-sandbox`）。** 完整三栏暗色实验室（`OMEGA//Q-PROTOTILE`）严格执行五色舞台语义契约——舞台与条带仅使用青色（`7/8` 外层 $56$ 格非对角相融子块／棱柱与球面桥、$1-\eta$ 残余柱、$720^\circ$ 玻色同相融合回路、子原胞 `Chair44`、上拔箭头 $\lambda_{\mathrm{up}}\Lambda_{k-1}$ 与 $\theta^*$ 顶端环、相干竖边 $\rho-\Phi\rho$ 及量子正方形 $(2\sqrt{2})^2 = 8$）、紫色（缺角插槽与球面八分胞的 $8$ 枚对角子块／棱柱、连续六素数寄存器柱 $\{2,3,5,7,11,13\}$、母超原胞 `Superchair44` 与子钟弧 $\dot{\tau}_k = \frac{3}{7}$ 及对角捏合平面 $\Phi\rho$）、品红色（$360^\circ$ 莫比乌斯泡利相消节点 `5 − 5 = 0`、局域负载下拽箭头 $\mu_k = \frac{2}{5}$ 与条带 $F < 0$ 下坠区）、墨色（`Chair44` 线框、$\eta$ 与净力标尺刻度、斜边 $\rho$、边长 $2$ 经典正方形 $S^2 = 4$ 及五部件检视外环 `1..5`）以及琥珀色（当前激活预设卡、激活透镜半段、当前选中环与量标、底部时间轴 `#now` 滑块及舞台可拖手柄 `#stageHandle`，参数按钮激活态统一用青色），而红色严格专用于右侧形式化依据面板 `#basis` 内的三枚未决 `OPEN` 边界徽章（`sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection`、`prob-ch34-sm-generations-and-couplings`、`prob-ch34-gravity-dynamics-and-coupling`），蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与十二条通用冻结定理。
+:::

@@ -1,7 +1,5 @@
 # 小弧次序与素数时钟读数
-
 ## 单弧与两段正交路线的哪些读数相同？ {#ou-small-arc-order-comparison}
-
 `MODEL / ARGUED` 从单位四元数的恒等元出发。固定一个正零点纵标 $\gamma$，用速率同为 $A>0$ 的三个独立指数时延构造角度 $\Theta=\gamma H$ 和 $\Theta'=\gamma(H_2-H_1)$，角度按 $2\pi$ 取模。两个时延之差的密度为 $Ae^{-A|h|}/2$，故 $\Theta'$ 与乘上独立均匀正负号的 $\Theta$ 同分布。把每个角折叠到它在圆上距零的角距离 $s\in[0,\pi]$，两种制备所得的距离同分布。在成对制备中，给定 $s$ 后主值角的正负号各占一半。[角时钟与频率归一化](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-angular-sector-frequency-source)
 
 指定总腿长 $0<L\le\pi/2$，记 $t=s/\pi$，令 $a=Lt$、$b=L(1-t)$。单次制备取通往 $Q_+=e^{ia}e^{jb}$ 的最短测地弧。成对制备沿两条正交轴依次移动，由折叠前的主值角符号选择 $Q_+$ 或反序乘积 $Q_-=e^{jb}e^{ia}$。长度采用单位三维球面上的角距离。按 $1,i,j,k$ 的坐标 $(w,x,y,z)$ 展开乘积，得到
@@ -39,7 +37,6 @@ $$
 若要求同一物理站点同时读两根接线，可把第一台固定在出去半臂的过去极。给素数 $2$ 接线指定射线目标 $\pm r$，给素数 $3$ 接线指定旗标目标 $\pm f$。沿途两根接线的预置角都减去同一个水平相位 $s\in[0,\alpha]$。在预置角对构成的环面上，精确达标的集合是四条斜线段，因而在正零点中的密度为零。两根接线各允许 $\varepsilon$ 弧度的角偏差时，每条线段沿两个坐标分别加宽，扫出的面积为 $4\varepsilon(\alpha+\varepsilon)$。四个区域首次相触前，共站达标的密度是 $16\varepsilon(\alpha+\varepsilon)/\pi^2$，公式在首触点 $\varepsilon=(\pi-2r-\alpha)/2$ 也成立。取 $1^\circ$ 容差，极限比例约为 $1.351\%$。前 $1024$ 个正零点中有 $16$ 个达标，其中第 $898$ 个所需的角容差最小，约为 $0.00978^\circ$。[共同站点的面积与逐零点核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
 
 ### 同一零点的两个素数相位怎样读出外槽次序？ {#ou-ou-prime-heap-order-density}
-
 `MODEL / ARGUED` 给定实际输入旋子 $y$ 和两条登记的正交虚轴。用同一枚零点的纵坐标 $\gamma$ 设定角度 $u=\gamma\log2$、$v=\gamma\log3$，制备 $X=e^{iu}y$、$Z=e^{jv}y$。按三元比较 $[X,y,Z]=Xy^{-1}Z$ 正向和逆向执行，在共同标架 $(y,iy,jy,ky)$ 下得到两个输出。前三项相同，第四项分别为 $\pm\sin u\sin v$。取 $W=\sin^2u\sin^2v$，两个次序的内积为 $D=1-2W$。用已标记的正向射线作参考，逆向执行的保真度损失是 $R=1-D^2=4W(1-W)$。读出次序需要这样的参考或等价的有符号分析轴。
 
 由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个实际非平凡零点均可写为 $\rho=1/2+i\gamma$。因此 $r^\rho/\sqrt r=e^{i\gamma\log r}$，Landau 的固定频率公式给出每个非零整数模的均值趋于零。这里用到两个素数的乘法独立性。故两个相位在二维环面上联合均匀，按重数计零点。两项正弦平方各服从反正弦律，其乘积密度是 $2K(1-w)/(\pi^2\sqrt w)$，其中 $K(m)$ 是取参数 $m$ 的第一类完全椭圆积分。保真度损失的平均值趋于 $7/16$。积分区间 $0.45<w<0.55$ 给出 $R>0.99$ 的极限比例 $0.0532433188\ldots$。在这些有标记的测量上，两种次序分别给出一和小于 $0.01$ 的保真度，共同阈值可以容许每个读数有小于 $0.495$ 的加性误差。[Landau 的固定频率公式](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
@@ -51,7 +48,6 @@ $$
 保留零点编号时，每个 $W$ 都已知。若仪器报告 $Y=B_0+gR$，其中背景 $B_0$ 和增益 $g>0$ 固定而未知，在三个不同的 $W$ 上插值 $Y=B_0+B_1W+B_2W^2$ 即可。只要 $B_1>0$，便有 $\beta=-B_2/B_1$。在首 64 枚正零点中，按 $W$ 递增选第 60、4、52 枚，使三点差商的最坏二次系数噪声最小。若 $g=1,\beta=1/2$，各报告的绝对误差至多 $0.001$，恢复的 $\beta$ 误差小于 $0.004323$。共同换标架保留这个读数，夹角 $\alpha$ 与 $\pi-\alpha$ 也给出同一结果。[有限窗口的同矩解与三点标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350551660)
 
 ### 素数范数壳上的两次直角转向 {#ou-prime-half-shell-two-right-turns}
-
 `ARGUED` 取平方范数同为 $N=2p$ 的整数四元数 $Q_0,Q_1,Q_2,Q_3$，其中 $p$ 为奇素数。选提升使三条短腿的重叠分子 $m=Q_0\cdot Q_1$、$n=Q_1\cdot Q_2$、$r=Q_2\cdot Q_3$ 均在 $(0,N)$。若路线在两个内部顶点都作直角转向，其对数时之和无法等于同端点射影直弧的对数时。命题覆盖壳上任意选定的整数端点弧，包括由《量子几何》§38.18 原生门得到的路线。
 
 两项切向正交分别给出 $N(Q_0\cdot Q_2)=mn$ 和 $N(Q_1\cdot Q_3)=nr$。令 $k=Q_0\cdot Q_3$，等时要求 $mnr=N^2|k|$。因此 $m,n,r$ 中至少两项等于 $p$，即 $N$ 以下唯一的正的 $p$ 倍数。若 $n=p$，两个直角方程迫使外腿分子均为偶数，产生矛盾。故 $m=r=p$ 且 $n=4|k|$。置偶整数 $u=n/2$，则 $0<u<p$。再记 $b=u/p$、$d=k/N$。
@@ -70,21 +66,95 @@ $$
 
 若共同无平方因子部分为 $1$，写成 $p^2=u^2+w^2$ 和 $9p^2=4u^2+z^2$。第二式模三迫使 $3\mid u,z$，再除以九得到另一组以 $p$ 为斜边、偶直角边为 $2u/3$ 的勾股数。两个正偶边都小于素数 $p$，两组均本原。素数斜边的本原勾股数的偶边唯一，因为互素的共轭高斯因子分别是 $p$ 上方两个共轭高斯素元平方的相伴元。因此 $u=2u/3$，与 $u>0$ 矛盾。
 
-复合范数壳的选定端点弧可以等时。取平方范数为 $450$ 的四个端点
+`MODEL` 沿用前面的两处直角转向，现在允许从同一平方范数 $N$ 的整数四元数壳上自由选取端点。相邻内积 $m,n,r$ 在连续提升下均属于 $(0,N)$。给定起点代表后，逐点取正重叠，就确定了直达内积 $k=Q_0\cdot Q_3$。共同的对数幅度钟取 $T=-\tfrac12\log\kappa=-\log(|Q\cdot R|/N)$，其中 $\kappa=(Q\cdot R/N)^2$。零重叠对应无穷时，此处比较有限等时。 [射影保真度](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/omega-math/zh/ch03-canonical-ternion-manifold.md?plain=1#L106) · [对数幅度钟](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-clock-prime-rank)
+
+`ARGUED` 两个切空间直角给出隔点内积 $mn/N,nr/N$。三段对数时相加就是三段重叠积的负对数，与直达时相等恰当 $mnr=N^2|k|$。给定 $m,n,r$ 和 $k$ 的符号便得到整个 Gram 矩阵。若四点有整坐标，Gram 行列式就是整数坐标矩阵行列式的平方，容许为零。反向走可取 $m\le r$。 [切向投影与 Gram 筛选条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343685677)
+
+`CERT` 对 $1\le N<15$，整除和平方检验只留下 $N=10$ 的一组与 $N=12$ 的两组。对 $2\le N<30$ 且 $N\equiv2\pmod4$，只留下 $N=10,26$ 各一组。在 $N=15$ 固定 $Q_1=(1,1,2,3),Q_2=(-1,3,2,1)$。取两端 $(-1,1,-2,3),(-3,-1,2,1)$ 得 $(m,n,r,k)=(5,9,5,1)$，两个隔点内积都是 $3$。改用 $(3,2,1,1),(-3,1,1,2)$ 得 $(10,9,10,-4)$，两个隔点内积都是 $6$。 [完整整数筛选与直接见证复算中的 gram_candidates、lower、half 和见证循环](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343685677)
+
+`ARGUED` 在 $N=12$，每个向量有零个或四个奇坐标，任意两点内积为偶数，筛表中的两组都要求奇内积。在 $N=10,26$，每点恰有两个奇坐标。两组的 $n$ 都是偶数，故 $Q_1,Q_2$ 的奇坐标集合相同或互补，这使 $Q_0$ 与它们的内积同奇偶，与筛表的 $m$ 奇、$mn/N$ 偶矛盾。因此自由选点时两种直达符号的最小平方范数都是 $15$。同时右乘 $1+i$ 把内积和平方范数都加倍，保留归一化内积，于是 $N\equiv2\pmod4$ 的最小平方范数对两种符号均为 $30$。 [奇偶排除与倍增恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343685677)
+
+`MODEL` 若要逐腿制备这四个端点，每拍允许从 $8\times8$ 个双侧门 $Q\mapsto h_aQ\bar h_b/4$ 中选择一个，$h_a,h_b$ 的形式均为 $(1,\pm1,\pm1,\pm1)$。仅当分子的四个坐标均被 $4$ 整除时才执行该拍。整体反号给出同一射影态。每腿容许有限门字，仍在四个选定端点读钟。 [双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L237-L241) · [同壳整除模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343629218)
+
+`CERT` 在 $N=15$ 和 $N=30$，这些门与反号把带符号整数态分别分成两个 $96$ 元类和两个 $288$ 元类。逐类按上述六个点积检查，每类的等时路线计数均为零。对 $1\le N\le430$ 扫描同一制备条件，第一条可制备的等时路线出现在 $N=430$。取四点 $(-1,-2,-8,-19),(-19,-8,-2,-1),(-5,-12,-15,6),(-7,14,-13,4)$。按 $(-,-,-),(-,-,+),\ldots,(+,+,+)$ 将两侧的符号组各编号 $0$ 到 $7$，三腿依次使用门字 $[(0,0),(1,2)]$、$[(0,0),(7,3)]$、$[(7,3)]$。邻积为 $70,215,86$，隔点内积为 $35,43$，直达内积为 $7$。三段端点重叠积为 $7/430$。 [小壳证书中的 partition 与 count_paths](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343629218) · [首壳证书中的 C++ 整数搜索、门字与 Python 字长复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343816061)
+
+`MODEL` 固定 $N=430$ 上一条合格路线的四个端点，保持每拍整除的制备条件，改为在每个原生门前后取射影重叠绝对值。逐拍钟读数是这些重叠积的负对数。 [逐拍读出约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344136987)
+
+`CERT` 上述五拍门字的重叠分子为 $207,123,387,86,86$，重叠积为 $229149/46225000$。在 $N=430$，所有合格的四端点路线分布在四个各含 $288$ 个带符号态的可达类，直达重叠均为 $7/430$。对这四个类中的每个态和每个可执行门，绝对内积分子 $s$ 的模七余数集合恰为 $\{1,2,3,4,5\}$。 [逐拍整数证书中的 qualifying_orbits、steps 和五拍分数断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344136987)
+
+`ARGUED` 对 $N=430$ 的任一合格四端点路线，重选有限制备字仍留在该路线的可达类内。由模七证书，所有实际读到的 $s$ 都与 $7$ 互素，且 $7\nmid430$。因此每拍重叠 $s/430$ 在 $7$ 处的赋值为零，任意有限积的赋值也为零。直达重叠 $7/430$ 的赋值为一，所以两个重叠积不同，取负对数仍不同。 [模七证书与赋值论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344136987)
+
+`MODEL` 固定上文 $N=430$ 的四个检查点 $Q_0,\ldots,Q_3$，每条腿均可重选制备字，允许全部由 64 枚原生门组成、连接该腿指定端点且逐拍输出为整数的有限词。保留四个检查点，在任意一拍之后可加读。将整体反号视为同一射线，收缩相邻同射线读数并保留检查点标签。观测由有序射线序列及每条腿的区间数确定。每对相邻观测态 $p,q$ 贡献因子 $|p\cdot q|/430$，只比较总积为 $7/430$ 的观测。 [抽样范围、分腿标签与收缩规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344639256)
+
+`CERT` 对固定的四个检查点，逐拍整除的门从 $Q_0$ 可达 $144$ 条射线，且每条允许路径上的状态都在其中。有限枚举给出 $47$ 种观测，分腿区间数 $(1,1,1)$、$(1,1,3)$、$(1,2,2)$ 分别有 $1$、$38$、$8$ 种。四个检查点之间的最短门字长为 $(2,2,1)$，上文五拍门字达到下界。 [轨道和序列枚举，`spectra`、`factorizations`、`realizations`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344639256) · [最短门字，`distances` 与 `count_costs`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343816061)
+
+`ARGUED` 若保留 $k\ge3$ 个观测区间，重叠分子 $s_i=|p\cdot q|$ 满足 $\prod_i s_i=7\cdot430^{k-1}$。上述固定轨道的 `spectra` 证书给出如下整数分子范围。只含素因子 $2,5,7,43$ 的正分子至多含一个因子 $5$，而具有这种素因子范围的单拍分子均不被 $5$ 整除。因此恰有 $k-1$ 个区间的分子被 $5$ 整除，这些区间各至少省一次中间读数。恢复等时总积的任何抽样至少省两次读数。五拍门字只读四个检查点，恰省两次。 [`spectra` 的精确整数分子表及赋值论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344639256)
+
+`MODEL` 仪器准确记录分腿标签，并读取每对相邻采样态的保真度 $(p\cdot q)^2/430^2$。每次采样还读取当前态对四个检查点各自的保真度。[四参考报告](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`CERT` 对上述 $47$ 个序列，四参考仪器给出 $44$ 种报告。其中 $41$ 种各辨认一个序列，三种各对应一对。每对仅有一个采样态不同，每次都是 $x=(1,-2,8,-19)$ 与 $y=(2,1,-19,-8)$ 互换。[报告分类及共同盲对，`hidden`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`ARGUED` 两态满足 $x\cdot y=0$。将上文检查点的代表同时反号后，两态与四个检查点的内积依次为 $(-300,0,215,215)$ 和 $(-300,0,-215,-215)$，平方后符号差消失。按 Hamilton 乘法有 $y=x\mathbf i$。沿单位纯虚轴 $u$ 的 Hopf 读数记作 $H_u(q)=qu\bar q/430$。以 $\mathbf i$ 共轭固定 $\mathbf i$，并把 $\mathbf j$ 变为其相反向量，所以两态在 $\mathbf i$ 轴上的像相同，在 $\mathbf j$ 轴上的像相反。读取 $\mathbf j$ 轴的有向像就能区分两态。另取参考射线 $r$，平方内积之差可分解为 $(r\cdot(x-y))(r\cdot(x+y))$。额外的保真度可以辨认两态，当且仅当该乘积非零。[《量子计算的几何直觉》中的射影 Hopf 读数](https://github.com/the-omega-institute/trureturing-books/blob/c25f4fb06d610ca156842385924a70da05b2eb0a/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L321) · [内积和符号判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`CERT` 在同轨的 $144$ 条射线中，两个例外超平面各含九条，交集有两条。在四个检查点参考之外增设第五参考，有 $128$ 种选法可区分所有 $47$ 个序列。[超平面计数，`hidden`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`MODEL` 现在仪器只保留准确的分腿标签、相邻保真度，以及每次采样对同一条同轨参考 $r$ 的保真度。每个数值通道仍使用上述平方保真度，彼此独立地允许至多 $\varepsilon$ 的绝对误差。[单参考仪器和误差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345004085)
+
+`CERT` 对参考 $r$，在每一对分腿标签相同的不同序列中，取两份报告各通道绝对差的最大值，再在这些序列对中取最小值。对于上述 $47$ 个序列，$144$ 条参考射线中有 $57$ 条的最小间距为正。唯一使最小间距最大的射线由 $(8,-1,-2,19)$ 表示，其最小间距为 $3240/430^2$。[单参考间距，`compare`，以及一对最近报告](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345004085)
+
+`ARGUED` 对任意两份标签相同的报告，当且仅当每个数值通道的差至多为 $2\varepsilon$，两者的闭误差盒相交。此时两份报告的中点是共同的可能读数。所以，对上述四个检查点、$47$ 个序列和最优参考，保证在全部容许误差下唯一识别的充要条件是 $\varepsilon<81/9245$。[闭误差阈值和中点见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345004085)
+
+`MODEL` 四个端点若读出相同，变化的参考还能分开两态吗？沿用本节刚列出的平方范数 $430$ 的等时路线，按所列顺序取四个检查点 $Q_0,\ldots,Q_3$。用它们作参考，比较同壳的 $x=(1,-2,8,-19)$ 与 $y=(2,1,-19,-8)$ 的射影保真度。再从 $Q_0$ 的可达类选初始参考射线 $r$，并选一枚在这次读出中保持固定的双侧门 $g(q)=h_a q\bar h_b/4$，按前面的整除规则反复执行。第 $n$ 拍把 $g^n r$ 分别与 $x,y$ 作平方内积，有差异便记 $f_n=1$，否则记零。 [四端点与参考射线制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)
+
+`ARGUED` 写 $h_a=1+u$，其中 $u$ 是虚部且 $u^2=-3$，则 $(1+u)^3=-8$，所以 $(h_a/2)^3=-1$。双侧的负号相消，故 $g^3=I$，$f_{n+3}=f_n$。 [双侧门的三拍恒等式](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-order-erased-spinor-gap)
+
+`CERT` 将所列整数代表代入点积，两态分别给出 $(300,0,-215,-215)$ 与 $(300,0,215,215)$。平方再除以 $430^2$，四个检查点的射影保真度逐一相同。逐一计算 $Q_0$ 所在可达类的 $144$ 条射线与 $64$ 枚门的组合，所得 $f_0f_1f_2$ 恰为全部七个非零三比特字。 [四个代表与两态坐标见评论首段，门的枚举见 `replay()` 及 `counts` 断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)
+
+`MODEL` 给定已知实数截高 $X>2$。对正整数拍 $1\le n<X$ 取三角权 $w_n=\Lambda(n)(1-n/X)$，其中 $\Lambda$ 为冯·曼戈尔特函数，$D=\sum w_n>0$。仪器报告一个标量，其理想值为所有拍的加权平均 $R_f(X)=\sum_{1\le n<X}w_n f_{n\bmod3}/D$。用这份报告恢复三拍字，所有字共用同一截高，允许的加性误差为 $|e|\le\varepsilon$。 [三角权与单读数模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345572929)
+
+`ARGUED` 记 $V=\sum_{3\mid n}w_n$、$C=\sum\chi_3(n)w_n$，其中 $\chi_3$ 是模三非主特征，在余数 $0,1,2$ 上依次取 $0,1,-1$。按余数分解可得 $R_{011}=1-V/D$、$R_{010}=(D+C-V)/(2D)$。对模一平凡特征和模三原始奇特征分别使用 Dudek、Grenié 和 Molteni 的积分显式公式，再除以 $X$。按钉版的经典 RH 与模三狄利克雷零点位置，非平凡零点项是 $-X^\rho/[\rho(\rho+1)]$ 的和。固定模数的零点计数为 $O(T\log T)$，这些系数的绝对值之和有限，余项为 $O(1+\log X/X)$。所以当 $X\to\infty$ 时，$D=X/2+O(\sqrt X)$、$C=O(\sqrt X)$。由于 $V$ 只含三的幂，有限几何级数给出 $V=\log X+O(1)$。因此 $011$ 漏读三的幂，份额为 $2\log X/X+O(1/X)$。$010$ 的读数为 $1/2+O(X^{-1/2})$，此式给出偏离 $1/2$ 的上界。钉版零点位置见 [@thm-ou-ch03-imported-rh]。 [积分显式公式，引理 2.1、式 (2.3)](https://arxiv.org/pdf/1606.08616v2#page=3) · [三角平滑与临界线推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)
+
+`CERT` 在 $X=5$，只有第 $2,3,4$ 拍获得正权。七种读数恰为 $\log k/\log144$，其中 $k=2,8,9,16,18,72,144$，相邻 $k$ 的最小比值为 $9/8$。 [截高五的 `values` 与精确比值断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345572929)
+
+`ARGUED` 令 $r(X)$ 为七个三拍字的最小成对读数距离之半。各字的闭误差区间两两不交，恰当 $\varepsilon<r(X)$。在 $2<X\le4$ 时，第 $4$ 拍尚无正权，$100$ 与 $110$ 的读数相同。首个可区分七个字的整数截高为 $5$，此时容差的充要条件是 $\varepsilon<\log(9/8)/(2\log144)$。等号处，$k=8,9$ 的两种读数可共报中点。 [首个整数截高与锐闭盒半径](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345572929)
+
+`CERT` 对这七个字和同一三角权，严格区间比较覆盖 $5\le X\le511$ 的 $507$ 个整数截高，每处比较 $21$ 对字，最大半间距在 $16$ 处，落在 $(0.052546090,0.052546091)$。实数证书将 $[4,16]\cup[17,512]$ 分为 $509$ 个闭区间，每段选出一对半间距在两端均小于 $0.053$ 的字。在 $[16,17]$ 内，两对半间距的交点 $X_*\in(16.2687675729977,16.2687675729978)$，交点的最小半间距落在 $(0.05420321935758,0.05420321935761)$。 [整数证书 `certificates()` 与极值断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345988966) · [实数证书 `exclude()` 与交点断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7346214507)
+
+`ARGUED` 余下的截高用解析界处理。当 $X\ge512$ 时，比较仅第零位不同的 $001$ 与 $101$，得 $r(X)\le V/(2D)$。取 $m=\lfloor X/4\rfloor$，由中央二项式系数的逐素数赋值和最大项界，得 $D\ge m\log2-\tfrac12\log(2m+1)$。再用 $V\le\log X$，按 $2^k\le X<2^{k+1}$ 分段得 $r(X)\le10/246$。在相邻整数之间，各对字的带符号半间距是分母为正的一次分式，绝对值的最大值在端点取得。在 $[16,17]$ 内，字对 $110,001$ 的半间距严格增加，字对 $001,010$ 的半间距严格减少。$r(X)$ 处处不超过两条曲线的较小值，该上界仅在交点 $X_*$ 取最大值，证书保证 $r(X_*)$ 达到该上界。合并上述证书和全域论证，$r(X)$ 在整数截高上唯一最大于 $16$，约为 $0.052546091$，在全体实截高上唯一最大于 $X_*$。两个最优设置中，互补字 $001,110$ 都达到最小间距。因此在闭误差半径恰等于 $r(X)$ 时，两字均可报告 $1/2$。 [整数最优值与无限尾部](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345988966) · [实数交点的精确表达式与全域证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7346214507)
+
+`MODEL` 沿用上面的七个三拍字、截高 $X>2$ 和权重 $w_n$。令 $a,b,c$ 是余数 $0,1,2$ 各自的归一化质量。选定起拍 $j$ 后，仪器报告 $R_j+e_j$，其中 $R_j=af_j+bf_{j+1}+cf_{j+2}$，下标按模三计算。各误差可独立取遍 $[-\varepsilon,\varepsilon]$。判别目标为未知字 $f$。预先选取起拍，再按已知 $X$ 选用一套对全部七字相同的存储权重。 [三种已标起拍与容差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`ARGUED` 由上文的 $a=V/D$ 与 $b-c=C/D$ 得 $(a,b,c)\to(0,1/2,1/2)$。先只采集两个预定起拍，取 $j=0,1$。极限上同报须满足字差 $v_0=v_1=-v_2$，故唯一相撞的是 $001,110$。有限截高时该对的最大坐标差为 $\max(|1-2b|,|1-2c|)=a+|b-c|$，其余各对的最大坐标差在极限至少为 $1/2$。因此对所有充分大 $X$，两次曝光可以保证识别恰当且仅当 $\varepsilon<(a+|b-c|)/2$。此阈值趋于零。循环换标覆盖另两种预定起拍对。 [两起拍的闭误差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`MODEL` 采集全部三个起拍，取 $\lambda_j\ge0,\sum_j\lambda_j=1$，只存 $Y=\sum_j\lambda_j(R_j+e_j)$。[三起拍凸组合协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`CERT` 在极限权 $(0,1/2,1/2)$、零误差及 $\lambda=(5,3,1)/9$ 下，将七个字的理想标量从小到大排序，得到 $(2,3,4,5,6,7,9)/9$，最小间距 $1/9$。 [有理数复算中的 w、lam、v 及间距断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`ARGUED` 令 $Kf=(R_0,R_1,R_2)^{\mathsf T}$，则理想报告是有效权 $y_{\rm eff}=K^{\mathsf T}\lambda$ 的非空子集和。极限 $K$ 的特征值为 $1,-1/2,-1/2$。故对所有充分大的有限 $X$，取 $\lambda=(K^{\mathsf T})^{-1}(2,3,4)^{\mathsf T}/9$ 仍得上述七个值，权重和为一，且由连续性三项均为正。将任意有效权排为 $u\le v\le z$，记最小间距为 $g$。若 $z\le1/2$，则 $v-u,z-v\ge g$ 给出 $z\ge1/3+g$，互补两字又给出 $1-2z\ge g$，故 $g\le1/9$。若 $z>1/2$，因 $z\le\max(a,b,c)<5/9$ 最终成立，互补两字的间距 $2z-1<1/9$。因此，要使绝对误差容限不随截高消失，三个预定起拍足够且必要。只存一个经校准的凸组合时，在所有充分大 $X$ 下，最佳阈值恰为 $\varepsilon<1/18$。凸权使合成误差恰好取遍 $[-\varepsilon,\varepsilon]$，等号处最近两字可报告同一中点。 [有限截高的校准与最优性证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7350695767)
+
+`MODEL` 若同一仪器的三个起拍共用未知的加性零点，还能容许多大的误差？沿用同一截高的三角素数幂权。字母表取七个非零三拍字。上文的制备证书只覆盖平方范数 $430$ 的四个固定检查点、所列两隐态、$144$ 条可达射线及 $64$ 道双侧门（`CERT`）。 [七字制备复算 `replay()` 与 `counts` 断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)三次带标签的报告是 $S_j=\sum_{k=0}^2w_k f_{j+k}+s+e_j$，下标按模三计算，$w=(a,b,c)$ 依次为余数类 $0,1,2$ 的归一化质量。一次判别只收到这组三次带标签的曝光。共同偏移 $s$ 可为任意实数，不同候选解释可以采用不同的 $s$。闭盒 $[-\epsilon,\epsilon]^3$ 中每个误差三元组都允许。比较两种存储方式：保留 $S_1-S_0,S_2-S_0$，或仅保留一个按已知权重固定的实线性组合。两种都采集三个带标签的起拍，判别目标均为未知字。 [共同零点与误差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191) 另有允许重排的采集方式。复算程序分别核对循环或任意重排下的字重、保留首拍标签时的七字分离半径，以及保首拍时的非线性标量存储。 [这三种协议的复算源码](https://github.com/the-omega-institute/trureturing-books/blob/b5e3a7d4cd4cec1c881ab5243c93fd9dcb1ebd95/books/omega-unification/replay/prime-exposure-quotient.py) 下载固定版本的脚本后，在保存目录运行 `python3 prime-exposure-quotient.py` 即可复算这三组输入。[完整源码、SHA-256 与运行结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358387648)
+
+`ARGUED` 设 $m,q,M$ 是从小到大排列的三权，$A=M-m>0$。两个差分保留报告模去共同平移后的全部信息。设 $K_{ji}=w_{i-j\bmod3}$，并记 $z=K(f-h)$。从 $f$ 的报告减去 $h$ 的报告，取零点之差 $s_f-s_h=-(\max_i z_i+\min_i z_i)/2$。这样最大与最小分量互为相反数，所得最大范数最小，等于极差的一半。两份误差之差恰好取遍 $[-2\epsilon,2\epsilon]^3$，所以首次允许共报的半径是极差的四分之一。全一字与单一位字或双一位字的理想差有极差 $A$。两个不同的同字重字给出两列之差。它包含一个绝对值为 $A$ 的分量，且三项之和为零，故极差至少为 $A$；跨两种非常字重时，去掉常数后，同一列的两倍有极差 $2A$，不同两列逐项相加有极差 $A$。所以最近字对的锐半径是 $r_2=A/4$。一个线性数若要消去未知零点，其三个系数之和必须为零；缩放至一范数为二后，其合成误差可取遍 $[-2\epsilon,2\epsilon]$。记这种单数存储的最优逐次曝光误差半径为 $r_1$。两种协议都要求实际误差界严格小于相应半径。 [七个字的距离与单线性读数的最优性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351625191)
+
+`ARGUED` 令 $t=\min(q-m,M-q)/A$，$D_t=1-t+t^2$。损失倍数 $r_2/r_1$ 在 $0\le t\le1/3$ 为 $(3-2t)/D_t$，在 $1/3\le t\le1/2$ 为 $(2+t)/D_t$。写 $y=K^{\mathsf T}\lambda$，其中 $\lambda$ 为零和线性系数。七个理想标量是 $0,\pm y_i$。经置换和整体变号，$y=(x,z,-x-z)$，$0\le x\le z$，最小间距为 $\min(x,z-x)$。把间距归一为一即须 $x\ge1,z\ge x+1$。在零和面上，$L=(K^{\mathsf T})^{-1}$ 是循环矩阵。取负大坐标所在列的最小和最大元素对应的两行，它们在 $y$ 上的输出分别是 $x,z$ 的非负与非正系数线性式。第三项等于前两项和的相反数。因此 $\|Ly\|_\infty$ 随 $x,z$ 分别非减，每个排列的最小值在 $(1,2)$ 取到。对所有单位间距的排列，记 $B$ 为 $\|Ly\|_\infty$ 的最小值。三维零和向量满足 $\|\lambda\|_1=2\|\lambda\|_\infty$。把系数的一范数固定为二，最佳间距就是 $1/B$，两闭误差区间在间距等于 $4\epsilon$ 时相交，故 $r_1=1/(4B)$ 且 $r_2/r_1=AB$。三权减去同一常数，只给每个字的报告加一个可消去的共同偏移。除以 $A$ 同比缩放两个半径；循环换标与反向换标只重排七字和曝光，必要时将已归一的权逐项取补，又只改变符号及共同偏移。于是可把权化到 $(0,t,1)$。此时逆映射在零和面上就是按 $K$ 乘再除以 $D_t$，这是因为 $K^{\mathsf T}K=D_t I$ 在该面上成立。此时在零和面上只需比较 $(1,2,-3)$ 的两个循环排列类。两类输出的最大绝对值分别为 $\max(3-2t,2+t)$ 和 $3-t$。取较小者并除以 $D_t$ 就得到两段公式。其值在 $3$ 与 $10/3$ 之间。两权相等或相邻权差之比为 $1:2$（不计顺序）时达到下界，三权成非恒定等差数列时达到上界。均匀权下即使无误差也无法区分全部七字。 [分段公式与取等推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351821057)
+
+`ARGUED` 对于上文的素数权，由 [@thm-ou-ch03-imported-rh] 中经典 RH 与模三 Dirichlet GRH 的零点位置及上文的积分显式公式，$a=2\log X/X+O(1/X)$、$b-c=O(X^{-1/2})$。充分大 $X$ 时，$a$ 最小，$|b-c|$ 是较小的相邻权差，因此 $t=2|b-c|/(1-3a+|b-c|)=2|b-c|+O(1/X)$。代入第一段的展开 $r_2/r_1=3+t+O(t^2)$，得 $r_2/r_1=3+2|b-c|+O(1/X)$。 [素数投影展开](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351821057)
+
+`CERT` 回到自由选点，平方范数 $450$ 的四个端点给出另一条负直达内积的等时路线。直接代入
 
 $$
 Q_0=(-1,11,18,2),\quad Q_1=(1,5,10,18),\quad
 Q_2=(-6,10,5,17),\quad Q_3=(-2,-2,-9,19).
 $$
 
-三条腿的重叠分子为 $270,400,270$，两个隔点分子均为 $240$，直达分子为 $-144$。两处转向均为直角，三条腿归一化重叠的乘积等于直弧绝对重叠 $8/25$。若用实际零点目录选壳或制备，[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出目录中非平凡零点的位置。
+三条腿的重叠分子为 $270,400,270$，两个隔点分子均为 $240$，直达分子为 $-144$。两处转向均为直角，三条腿归一化重叠的乘积等于直弧绝对重叠 $8/25$。 [四点坐标与直接复算](https://github.com/the-omega-institute/trureturing-books/blob/cabf750f7237a63231250c6d6eb6dfe5c6377d16/books/omega-unification/zh/ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md?plain=1#L59-L64)
+
+`MODEL` 若用实际零点目录选壳或制备，[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出目录中非平凡零点的位置。 [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
-
 `ARGUED` 对两条有次序的无向输入直线，夹角恰好变为直角时，观测能识别的有理旋转可以改变。取 $A=(1,-1,1)$、$B_t=(1,-1,-2)+tA$，其中 $t$ 为有理数。每个 $t\ne0$ 时，两直线唯一的非恒等稳定子是绕 $(1,1,0)$ 的原生半转，故读数能判定未知有理旋转是否原生。到 $t=0$ 两线垂直，绕两条输入轴的半转都保持原读数，其原始旋子平方范数分别为三和六。同一个恒等读数此时也能由非原生旋转产生。另取 $A=(1,-1,0)$、$B_t=(1,1,-2)+tA$，公共法线的平方范数为三，属于禁止情形。每个 $t\ne0$ 都能区分原生群中的全部旋转，而在直角处，绕 $A$ 的原生半转造成精确重合。 [无向直线的稳定子计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
 
 ## 一个旋转可以多接近只改变一个输入的符号？ {#ou-native-projective-mixed-sign-tolerance}
-
 `ARGUED` 符号歧义出现时的最小角容差也能求出。选有向单位代表 $a,b$，使 $0<\theta=\angle(a,b)<\pi/2$，并给其平面定向，使从 $a$ 到 $b$ 的短转动是逆时针的。在 $SO(3,\mathbb R)$ 上极小化 $Ra$ 与 $a$ 的夹角和 $Rb$ 与 $-b$ 的夹角中的较大者。两条读数的最大角误差最小值为 $\pi/2-\theta$。两个输入之间的角距离和两个带符号目标之间的角距离相差该值的两倍。在输入平面中，取 $a$ 与 $b$ 顺时针垂线的角平分线作轴，绕它半转即可达到此界。对有理输入轴，有理旋转达到此实数最小值的充要条件是 $\sin\theta$ 为有理数。其余情形下，有理旋转的稠密性给出相同的下确界，唯一的实最优旋转为无理旋转。[稳定子与混合符号的最小误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
 
 ## 两个有向输入的夹角收拢时，精度怎样变化？ {#ou-native-coalescing-input-power}
@@ -184,9 +254,31 @@ $$
 
 `ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则按 $SO(3)$ 上的 Haar 概率抽取目标，只在这一个壳上选取最佳旋转。对每个固定分位概率 $u\in(0,1)$，两条读数的最大弦误差的 $u$ 分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，对归一化的壳 Hecke 算子使用 Parzanchevski–Sarnak 的 Ramanujan 估计，结合双读数球的体积即可控制角覆盖。[Hecke 算子的归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057)所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
 
+## 模七特征怎样改变镜像壳层的平面读数？ {#ou-mod-seven-mirror-shell-projections}
+
+[镜像壳层的计算与截面比较](appendix-a-shell-projection.md#ou-mod-seven-mirror-shell-projections-details)
+
+### 有界读数误差下，素数钟的两类权重差还剩多少？ {#ou-complementary-prime-clock-transport}
+
+[有界读数误差下，素数钟的两类权重差还剩多少的推导](appendix-a-shell-projection.md#ou-complementary-prime-clock-transport-details)
+
+### 几份同一射线的制备能显出素数钟的权重差？ {#ou-prime-clock-joint-copy-readout}
+
+[几份同一射线的制备能显出素数钟的权重差的推导](appendix-a-shell-projection.md#ou-prime-clock-joint-copy-readout-details)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
+
+### 同一射线的两个整代表，能通过相同的门吗？ {#ou-native-integer-gate-parity}
+
+`MODEL` 寄存器保存非零整四元组 $q$。每一对卦地址尝试 $h_aq\bar h_b/4$，四个坐标均为整数时才通过，并保存所得整四元组，供下步作同一检验。观察者可读到通过标志以及通过后的射影射线。设 $e(q)=\|q\|^2\bmod 2$。
+
+`CERT` 左右卦三爻的汉明距离为偶数时，$32$ 个门各为带符号置换矩阵；距离为奇数时，另外 $32$ 个门的每项均为 $\pm1/2$。可对四个坐标基向量逐门求像，并交叉检查全部 $64\times4^4$ 个地址与模四输入组合。[整数门矩阵与余数核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361388244)
+
+`ARGUED` 对一个奇类门，每个输出坐标是四项带符号整坐标和的一半。各和的奇偶性均为 $\sum_iq_i\bmod 2=e(q)$。故偶范数时六十四个门全部通过，奇范数时恰有三十二个偶类门通过。门保范数，相同射线的两代表经同一通过门后的射线也相同。归纳可知，给定射线和这一位就确定了按过去结果选址的任意有限通过记录与射线记录。同一射线上若能取到两种位值，试任一奇类门，一次即分开。只有本原整代表范数为奇数的射线会出现这两种位值。[充分性与必要性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361388244)
+
+`MODEL / ARGUED` 取同一射线的两种初值 $e_0$ 与 $2e_0$，等先验。每一步均匀抽址，拒绝后在原状态重抽，进行 $t\ge1$ 个通过步骤。若观察者只拿到同一终态射线制备的纯态副本，单份的最优猜对率为 $1/2$，两份的为 $1/2+(1-4^{-t})/4$。小初值始终留在四条坐标轴，大初值可遍历三组原生正交基。每个基的单份混合皆为 $I/4$，两份副本能分辨基间余下的差别。[整范数壳、重试与双副本读出](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7361309786)
 
 ## 隐藏原生标架后，还能分辨哪些换序效应？ {#ou-native-orbit-circle}
 
@@ -242,7 +334,7 @@ $$
 
 `MODEL / ARGUED` 在[标记射线的秩实验](#ou-marked-ray-rank-depth)中，保留带样本编号的完整次序，再保留每次抽样自身六个素数符号的一位标签。每位按已知概率 $0\le\eta\le1/2$ 独立翻转，翻转与抽样和共同深度独立。先固定样本数 $k$，令零点截高趋于无穷。深度二下，按散布从小到大排列的三组分别包含 32、26、6 个等概率符号词。在高零点段，每组的散布只由高度决定，且严格单调。散布从小到大排序时，含 32 个词的偶数组按高度降序排列，两个奇数组按高度升序排列。在极限中，给定组别后，归一化高度服从连续分布且与符号词独立。因此给定排序后的组别序列，各秩上的标签相互独立。以奇偶为标签时，深度二的有序干净位形如 $0^m1^{k-m}$，其中 $m\sim\mathrm{Bin}(k,1/2)$。深度一将次序反转。[带噪秩模型与奇偶误差界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360273518)
 
-`CERT` 对每个 $0\le\eta<1/2$ 和 $2\le k\le9$，仅奇偶与其补码使等先验误判率最小。取 $\eta=1/10$，$k=2,6,9$ 的精确误判率依次为 $3/10$、$5139/100000$、$1158973/80000000$。为检验整个噪声区间，分别计数每组中标签为一的词，共得 $33\cdot27\cdot7$ 个三元组，合并补码后有 3,118 类可与奇偶比较。二元信道将 $j$ 阶 Walsh 系数乘以 $(1-2\eta)^j$。每个有序输出与倒序输出的概率差均无常数项。除以 $1-2\eta$ 后，把所得多项式写成 $[0,1]$ 上的 Bernstein 基展开。对每个备选，整数系数都保证奇偶的概率差绝对值之和在 $0\le\eta<1/2$ 上处处严格更大。$k=1$ 或 $\eta=1/2$ 时，两种深度的观测同分布。[覆盖全噪声区间的整数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f5756eb75b672022aed45809b086b18cfa389fe4/experiments/ch39-omega-research/replay/native-axis-order/noisy-binary-tag-all-noise.md)
+`CERT` 对每个 $0\le\eta<1/2$ 和 $2\le k\le12$，仅奇偶与其补码使等先验误判率最小。取 $\eta=1/10$，$k=2,6,9$ 的精确误判率依次为 $3/10$、$5139/100000$、$1158973/80000000$。为检验整个噪声区间，分别计数每组中标签为一的词，共得 $33\cdot27\cdot7$ 个三元组，合并补码后有 3,118 类可与奇偶比较。二元信道将 $j$ 阶 Walsh 系数乘以 $(1-2\eta)^j$。每个有序输出与倒序输出的概率差均无常数项。除以 $1-2\eta$ 后，把所得多项式写成 $[0,1]$ 上的 Bernstein 基展开。对每个备选，整数系数都保证奇偶的概率差绝对值之和在 $0\le\eta<1/2$ 上处处严格更大。两次整数复算在 $k=10,11,12$ 分别检查了全部 3,118 类备选。取 $k=12$、$\eta=1/10$，奇偶标签的精确误判率为 $54626378679/12800000000000$，用二项分布混合阈值词独立计算也得到该分数。[至十二次抽样的整数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364368809) $k=1$ 或 $\eta=1/2$ 时，两种深度的观测同分布。[覆盖全噪声区间的整数证书](https://github.com/the-omega-institute/trureturing-experiments/blob/f5756eb75b672022aed45809b086b18cfa389fe4/experiments/ch39-omega-research/replay/native-axis-order/noisy-binary-tag-all-noise.md)
 
 `ARGUED` 固定任意 $0<\eta<1/2$，在所有确定性标签上取最小误判率 $E_k$，则
 
@@ -252,11 +344,31 @@ $$
 
 仅奇偶及其补码达到这个指数。在该噪声率下，$k$ 充分大时也只有它们使误判率最小。证明的下界来自将耦合两种深度的干净有序词 $Z$ 告知观察者。取 $u=4\eta(1-\eta)$，令 $J$ 反转词序，$e_k(f)$ 表示该标签的误判率。在相异坐标中，恰翻转一半的二项事件给出 $2(k+1)e_k(f)\ge\mathbb E\,u^{d(Z,JZ)/2}$，其中 $d$ 是汉明距离。不平衡标签因二项标记计数而损失误差指数。平衡的非奇偶标签在 32 词组内兼有两种标记。可选一种标记，使完全不含它的各组总共至多有六个词。若 $M$ 计其总数，$I$ 计本位及其镜像位都带有该标记的秩数，则 $d/2=M-I$。以 $u^M$ 作权重改变测度后，镜像两位均被标记的秩的期望占比有严格正下界，因而产生严格指数差。[所有标签的指数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360399385) · [严格间隙与最终唯一性](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360935054)
 
-`OPEN` 对每个有限 $k\ge10$ 和每个内部噪声率的同时比较仍待证明。
+`ARGUED` 这个样本数阈值可以对全部噪声率统一选取。
+
+存在同一个整数 $K$，使每个 $k\ge K$、每个 $0\le\eta<1/2$ 都只有奇偶及其补码使误判率最小。接近零噪声时，各备选在干净数据上的误判率有统一下界。接近半噪声时写 $\lambda=1-2\eta$，按 $\lambda\sqrt k$ 趋于零、有限正数或无穷分类。三种情形中，只有奇偶及其补码使正序与倒序标记概率之差的平方积分最大。内部噪声率的指数间隙覆盖其余子列。[统一样本数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7363489411)
+
+`OPEN` 明确给出一个可用的 $K$、确定最小的 $K$，以及完成 $13\le k<K$ 的全范围比较，仍是开放问题。附录说明了[奇偶标签在 Blackwell 意义下的支配范围与局限](appendix-d-marked-native-words.md#ou-marked-ray-tag-priors)。
 
 ## 长程素数游走的终点还可以区分哪些步数？ {#ou-native-prime-walk-parity}
 
 `MODEL / ARGUED` 从恒等旋转出发，每一步独立地按素数壳上的均匀分布 $\mu_p$ 抽门。观测者知道 $p$、抽门分布、$k\ge1$ 和固定的步数差 $h\ge1$，以相等先验比较走了 $k$ 步和走了 $k+h$ 步两种假设。完整旋转确定步数的奇偶性。若 $h$ 为奇数，精确完整终点对每个 $k$ 都可零误判地区分两种假设。只观察精确的有向坐标轴 $Re_1$ 时，最优误判率在 $k\to\infty$ 时趋于 $2p/(p+1)^2$。若 $h$ 为偶数，任一观测的最优误判率均趋于 $1/2$。原始旋子平方高度的素数指数在零处必上升，其他位置以上升概率 $p/(p+1)$ 和下降概率 $1/(p+1)$ 移动。只读坐标轴时，提升到旋子所含的一部分 $p$ 因子会从分母中消失。在高壳上，分母丢失奇数个 $p$ 因子的概率趋于 $2p/(p+1)^2$。取 $p=5,h=1$，单轴误判率从 $k=1$ 时的 $2/9$ 趋于 $5/18$。 [径向游走与终点判别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7333249433)
+
+## 把素数拍作为制备输入，象限观察者能恢复多少算术信息？ {#ou-prime-tick-quadrant-decoding}
+
+`MODEL` 前面的游走从固定素数壳随机选门。这里按拍号安排同轴旋转。取有理种子 $G=(2,3,6)/7$，每个正整数拍施绕正 $x$ 轴的旋子 $1+i$，素数拍再施一次 $1+2i$。两者均按四元数共轭 $qG\bar q/\norm{q}^2$ 作用，横向符号足以确定八分体，因为 $x=2/7$ 恒定。设 $\pi(n)$ 是不超过 $n$ 的素数个数。制备端给定素数时刻，观测端从第零拍与每拍终点的 $y,z$ 符号恢复所施的额外转动。观察者知道象限的正向循环次序，标签可以整体平移。以四分之一圈为一格，两种旋子分别前进 $1$ 格和 $\rho=2\arg((-3+4i)/5)/\pi$ 格。种子的横向方向为 $\arg(1+2i)$，所以初相位为 $\beta=\rho/2$。[种子、转量与复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357170886)
+
+`ARGUED` 由于 $2\cos(\pi\rho/2)=-6/5$ 是非整数有理数，额外旋转在圆上的乘子不可能是单位根。若它是单位根，它与其逆之和便是有理代数整数。于是 $\rho$ 无理，$\beta+j\rho=(j+1/2)\rho$ 对每个非负整数 $j$ 都避开整格边界。前 $n$ 拍累计越过 $Q(n)=n+\lfloor\beta+\rho\pi(n)\rfloor$ 个象限边界。由 $-\sqrt{2}/2<-3/5<0$ 得 $1<\rho<3/2$。连续两拍的象限标签取正向模四差，差为一表示只有基本转动，差为二或三表示施加了一次额外转动，因为素数拍共转 $1+\rho$ 格，跨过两个或三个格界。把差为二或三的拍数相加就得到 $\pi(n)$。[逐拍解码推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357170886)
+
+`ARGUED` 取整残差 $Q(n)-n-\rho\pi(n)=\beta-\{\beta+\rho\pi(n)\}$ 的值集闭包为 $[\beta-1,\beta]$，因为 $\pi(n)$ 历遍非负整数且无理旋转稠密。减去区间中点 $\beta-1/2$ 后，每个有限拍的绝对残差都严格小于半格，上确界为半格。在经典 RH [@thm-ou-ch03-imported-rh] 下，取自然对数和 $\mathrm{li}(x)=\mathrm{PV}\int_0^x dt/\log t$。结合文献中的双侧式 (6.18) 与半格界，得 $n\ge2657$ 时，$Q(n)-n-(\beta-1/2)$ 与 $\rho\,\mathrm{li}(n)$ 相差严格小于 $\rho\sqrt n\log n/(8\pi)+1/2$。区间两端到常数校正的最大距离在中点唯一取最小值，故半格是取整残差的最优界。[居中半格推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357170886) [Lowell Schoenfeld, *Sharper Bounds for the Chebyshev Functions θ(x) and ψ(x). II*（1976），第 339 页，推论 1，式 (6.18)](https://doi.org/10.1090/S0025-5718-1976-0457374-X)
+
+`MODEL` 沿用同一种子与基本转动，每个素数拍可施加或省去额外转动。每块只读首末象限，已知块首累计实际额外转数 $j$ 和块长 $L$。[漏转与端点采样协议](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357226307)
+
+`ARGUED` 若块内 $L\le6$ 拍的编号都大于三，至多有两个素数拍，因为它们只占模六的 $1,5$ 两类。末象限标签减首标签再减基本转量 $L$，结果模四为 $\lfloor\{\beta+j\rho\}+m\rho\rfloor\bmod4$。对块内实际额外转数 $m=0,1,2$，因为 $1<\rho<3/2$ 且 $\{\beta+j\rho\}<1$，取模前的三个值严格递增且都小于四，故可唯一恢复 $m$。全转时 $m$ 等于块内素数个数。若两个素数拍中实际只转了一次，两端读数无法指出是哪一拍，因为同轴旋转可交换。任意连续三拍至多有两个素数，因为其中有偶数，而包含 2 的连续三个正整数只能是 $1,2,3$ 或 $2,3,4$。因此任意正整数起点的三拍以内也适用同一解码。第 1 至 3 拍只有两个素数拍，可从 $j=0$ 先解码这一块，之后每块以 $j+m$ 标定下一块。[块首标定与六拍保证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357226307)
+
+`CERT` 从同一种子的 $(Y,Z)=(3,6)$ 起，省去正分母，基本步作 $(Y,Z)\mapsto(-Z,Y)$，额外步作 $(Y,Z)\mapsto(-3Y-4Z,4Y-3Z)$。在第 2、3 拍都额外转动，两路在第 4 拍后有同一分子坐标 $(123,-114)$。第 5 至 11 拍比较在 5、7、11 三处全转与全漏。两路的末分子坐标 $(y,z)$ 分别为 $(-7926,-19407)$ 和 $(-114,-123)$，同为负负象限，实际额外转数分别为三和零。若窗口也可从第 2 拍开始，两路在第一拍后同为 $(-6,3)$，第 2 至 5 拍在 2、3、5 三处全转与全漏的末分子坐标分别为 $(-834,87)$ 和 $(-6,3)$，同为负正象限。[七拍与四拍的整数递推及坐标见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357226307)
+
+`ARGUED` 结合上述解码证明与两个碰撞，对给定种子、旋子及块首标定的漏转制备族，从任意正整数拍起步时，保证所有不超过该长度的窗口均可恢复实际次数的最大长度为三。从第 4 拍或以后起步时，最大长度为六。[统一采样界及反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357226307)
 
 ## 哪些单轴可以还原终点或判定奇偶性？ {#ou-native-prime-gate-three-axes}
 
@@ -273,6 +385,81 @@ $$
 `MODEL / ARGUED` 总半角为 $\pi/4$ 时，取首段斜率 $n/m$，其中 $0<n<m$，且 $m,n$ 互素。令 $g=\gcd(m+n,m-n)$。使反序端点也能撤销正序第二段的最小正整数倍为 $d=(m^2+n^2)/g$，两个原始端点的平方范数都为 $2d^2$。对任意 $d>1$，若其素因子都模四余一，恰有 $2^{\omega(d)}$ 个首段斜率具有这一高度，否则个数为零。这里 $\omega(d)$ 是不同素因子的个数。高斯整数分解在每对共轭素因子中选取一个，交换互补角段会交换原始斜率的两类奇偶性。[执行阈值与高度重数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324281953)
 
 取六素数门址，将隐藏分子按剩余分母之积均匀抽取。在这条弧上，全部停止指令记录的观测律只辨别 $v_5(d)$ 和 $v_{13}(d)$。两赋值的任意给定组合在每个开角窗内都稠密，且高度无上界。给高度至多 $H$ 的每个原始斜率一票，斜率总数渐近于 $H/\pi$，角度趋于均匀分布。两个可见赋值在极限中彼此独立，并与角度独立。在每个固定的开角窗内，两个赋值均为零的斜率占比趋于 $4/7$。高度上限为十万时，首段斜率至多 $1/2$ 的 18,797 个样本中有 10,741 个属于此类，斜率大于 $1/2$ 的 13,041 个样本中有 7,451 个属于此类。[角度计数律与原始剩余类密度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324281953) · [高度重数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/critical-height-fibers.py) · [角窗计数](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/critical-height-statistics.py)
+
+### 隐藏重抽时，怎样用两处整除读数判奇偶？ {#ou-native-hidden-redraw-parity}
+
+`MODEL` 在同一条总半角为 $\pi/4$ 的有理折路上，从首段斜率 $1/4,1/3,1/5,1/8$ 中等概率抽一个并保持。正序原始端点为 $U=(m+ni)((m+n)+(m-n)j)/g$，相应阈值为 $17,5,13,65$。于是 $X_p=\mathbf{1}_{p\mid d}$ 在 $p=5,13$ 处是两个独立公平的位。观察者要判定原阈值的 $X_5\oplus X_{13}$，即这两个素数是否恰有一个整除 $d$。
+
+一次查询选择地址 $p\in\{5,13\}$，在原端点的新副本上重新抽取整数四元数分子 $C$，四个坐标独立均匀取自 $\{0,\ldots,p-1\}$，包括全零分子。读数 $Y$ 只报告 $UC$ 的四个坐标能否都被 $p$ 整除。首查使用原端点，从第二查起，每次独立地以概率 $1/4$ 临时用同一目录中独立均匀重抽的端点，随后仍从原端点取下一份副本。分子、重抽与否和重抽结果都隐藏。通过或失败后都可继续查询，且查询产生的整数商留在该副本。总预算 $N\ge1$ 包括首查，每拍计一次查询。[整数右指令](appendix-a-rational-orthogonal-gates.md#ou-native-integer-right-instruction)
+
+`ARGUED` 按目录顺序，四个端点的坐标是 $(20,5,12,3),(6,2,3,1),(15,3,10,2),(72,9,56,7)$。将每个端点右乘全部 $p^4$ 个分子，模五的通过计数为 $(1,25,1,25)$，模十三为 $(1,1,169,169)$。因此清洁通过率为 $q_p(x)=p^{2x-4}$。重抽时当前地址的位独立公平，故首查之后给定原位 $X_p=x$ 的读数律 $P_{p,x}$ 是 Bernoulli 律，通过率为 $\tfrac34q_p(x)+\tfrac18(q_p(0)+q_p(1))$。两地址的通过率对 $(a_p,b_p)$ 分别是 $(4,22)/625$ 和 $(22,148)/28561$。给定原来的两位，可以各自独立预生成两条这样的读数流，按策略选出的地址逐次取用。固定版本的 `raw-rule-spectrum.py` 用 $P=(6,3,2,1)$ 和 $Q=(6,3,2,-1)$ 在 $p=2,5,7$ 处示范了这种枚举法。[`critical-height-fibers.py` 中的端点与高度公式](https://github.com/the-omega-institute/trureturing-experiments/blob/083249e84e1dc753d9e0c3472c34b2d21d1323ad/experiments/ch39-omega-research/replay/native-axis-order/critical-height-fibers.py#L22-L35) · [模素数核的枚举示例](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/raw-rule-spectrum.py#L22-L26)
+
+令 $Z_p(s)=\sum_{y=0}^1 P_{p,0}(y)^{1-s}P_{p,1}(y)^s$，并以 $s_p$ 表示其在 $[0,1]$ 内的最小点。单址 Chernoff 信息为 $C_p=-\log Z_p(s_p)$。当 $N\to\infty$，模型中的最优等先验误判率满足
+
+$$
+R_N^*=\Theta\bigl(N^{-1/2}\exp(-NC_{13})\bigr).
+$$
+
+最优固定分配的指数为 $H=(1/C_5+1/C_{13})^{-1}$。两个指数分别约为 $0.001004938467915$ 和 $0.000861307139738$ 纳特每查询，自适应提高约 $16.68\%$。直觉是先查信息较慢积累的地址 $13$。一旦它的证据已足以承受余下查询带来的误差要求，就把剩余预算交给信息积累较快的地址 $5$。
+
+由于 $0<a_p<b_p<1$，$\log Z_p$ 严格凸，在两端的导数异号，故 $0<s_p<1$。对同一地址启用重抽机制的 $n$ 次查询，归一化倾斜律 $P_{p,0}^{1-s_p}P_{p,1}^{s_p}/Z_p(s_p)$ 下的对数似然增量均值为零。用两种似然的加权几何平均控制其中的较小者，得到位误差上界 $e^{-nC_p}$。取通过计数最接近倾斜均值的一个格点，Stirling 公式给出该格点在倾斜律下的质量 $\Theta(n^{-1/2})$。格点上的对数似然比为 $O(1)$，故两原律在它上面的质量都是 $\Theta(n^{-1/2}e^{-nC_p})$，给出指数下界。把该通道的一条读数换成清洁读数只给似然乘一个介于两个正的常数之间的因子，两种律在两种结果上均有正概率。固定分配时两个后验独立，若单址平均误差为 $e_5,e_{13}$，最优异或误差是 $e_5+e_{13}-2e_5e_{13}$，介于 $\max(e_5,e_{13})$ 和 $e_5+e_{13}$ 之间。平衡两个地址的样本数乘以各自的 $C_p$，给出 $H$ 和比例 $H/C_p$。预先随机化分配只会平均这些风险。二元误判指数参见 H. Chernoff，*A Measure of Asymptotic Efficiency for Tests of a Hypothesis Based on the Sum of Observations*（1952），第 493–507 页。[10.1214/aoms/1177729330](https://doi.org/10.1214/aoms/1177729330)
+
+对自适应上界，弃去首个清洁读数，记 $M=N-1$。先查 $13$，在累计对数似然比 $L_t$（位一的似然除以位零的似然后取对数）首次满足 $|L_t|\ge B(M-t)$ 时切换，其中 $B=\log(1003/1000)$，比较在 $t=0,\ldots,M$ 进行。其余 $h=M-t$ 查全给 $5$。各位按自己地址的对数似然比判定，零值任选固定的判法，再取异或。令 $V$ 为 $13$ 地址的最大单次绝对增量，首次越界给出 $Bh\le |L_t|\le Bh+B+V$。
+
+写 $s=s_{13}$、$\kappa=\min(s,1-s)$、$K=1-\kappa$，以 $Q$ 表示地址 $13$ 的归一化倾斜律。每个长度 $t$ 的停止前缀在原位为零或一时，相对于 $Q$ 的概率比分别为 $e^{-C_{13}t-sL_t}$ 和 $e^{-C_{13}t+(1-s)L_t}$。在判错 $X_{13}$ 的前缀上，这两个公式的相应一项至多为 $e^{-C_{13}M-\delta_{13}h}$，其中 $\delta_{13}=\kappa B-C_{13}$。在任一停止前缀上，概率比至多为 $e^{-C_{13}t+K(Bh+B+V)}$。该前缀留下公平的 $X_5$ 先验，故最后 $h$ 查的判错率至多为 $e^{-C_5h}$。相乘得常数倍的 $e^{-C_{13}M-\delta_5h}$，其中 $\delta_5=C_5-C_{13}-KB$。两位误判的并集覆盖异或误判。
+
+固定 $h$ 后，$L_t$ 落在两个宽度为 $B+V$ 的区间内。它随通过计数等距递增，所以只有常数个可能的计数。$h\le M/2$ 时，倾斜律下每个二项格点的质量为 $O(M^{-1/2})$。对 $h$ 用两个正余量 $\delta_{13},\delta_5$ 分别作几何求和，$h>M/2$ 的指数尾也落在同一界内。这给出 $O(M^{-1/2}e^{-MC_{13}})$。
+
+对反向界，直接给观察者 $X_5$、一次清洁的 $13$ 地址读数和 $M$ 次启用重抽机制的 $13$ 地址读数。已知 $X_5$ 就能独立模拟所有 $5$ 地址读数，给出的 $13$ 地址读数足以应付原策略的任何选址顺序。增强后的任务只剩判定 $X_{13}$。取其重抽通道的样本流在倾斜均值附近的一个格点，用上述 Stirling 下界。清洁读数对两状态都有正概率，只改变常数，因而原策略也至少承担该量级的风险。
+
+`CERT` 对任一通过率对 $(a,b)$，可以直接计算倾斜参数。置 $u=\log(b/a)$、$v=\log((1-b)/(1-a))$ 和 $r=-v/(u-v)$。倾斜均值为零要求通过概率为 $r$，由此得
+
+$$
+\begin{aligned}
+s&=\frac{\log\bigl(r(1-a)/(a(1-r))\bigr)}{u-v},\\
+C&=r\log(r/a)+(1-r)\log((1-r)/(1-a)).
+\end{aligned}
+$$
+
+用二的幂把对数参数缩放到 $[1,2]$。对缩放后的 $x$ 取 $z=(x-1)/(x+1)$，用 $2\sum_{j=0}^{31}z^{2j+1}/(2j+1)$ 并将余项夹在 $0$ 和 $2z^{65}/(65(1-z^2))$ 之间，另补整数倍 $\log 2$。对区间的两个端点按单调性求对数，各步向外取整到 $10^{-32}$ 的整数倍。代入上述两组通过率得到 $\delta_{13}\in(0.00026225,0.00026226)$、$\delta_5\in(0.00329301,0.00329302)$。
+
+有限预算也可以精确复算。从四个权重各为 $1/4$ 出发，每次将权重按通过率及其补数分到两个分支。预算耗尽时取两个异或组总权的较小者，向上加两支代价。优化时对两个地址取最小值，固定分配则枚举预定词。只查一次或始终只查同一地址时，另一位仍公平，误差为 $1/2$。代入首查清洁律，得 $R_2^*=17847601/35701250$，三查时最优固定误差比最优自适应误差大 $337176/11156640625$。也可直接复算切换策略。例如 $N=9$ 时，舍弃清洁读数后，$13$ 地址在第一次通过或连续四次失败时切换，以先到者为准。用有理似然比与 $(1003/1000)^h$ 及其倒数比较，再作同样的分支求和，误差约为 $0.498898564672$。
+
+`ARGUED` 令 $G_N$ 为预先揭示 $X_5$，随后只查地址 $13$（一查清洁、$N-1$ 查启用重抽机制）时的最优风险。对 $N\ge2$，其实有 $R_N^*\ge G_{N-1}$。若原策略首查 $5$，用揭示位模拟所有 $5$ 读数，并把增强实验的清洁 $13$ 读数以概率 $1/4$ 换成目录平均律的独立读数。这样恰有 $N-1$ 枚可用的重抽通道样本。若原策略首查 $13$，照常供应清洁与重抽通道读数。唯一可能缺样本的历史此前全查 $13$，最后仍要查 $13$。这个决定只依赖 $13$ 的历史和策略自身的随机性，故其条件异或风险为 $1/2$，可直接猜公平位。
+
+把 $13$ 的重抽通道增量记作 $\alpha=v$ 和 $\beta=u$，格距为 $\Delta=\beta-\alpha$。下文的 $r$ 取地址 $13$ 的倾斜通过率。首查清洁的两种输出 $z=0,1$ 产生增量 $v_z$，其中 $v_0=\log((1-b_0)/(1-a_0))$、$v_1=\log(b_0/a_0)$，$(a_0,b_0)=(1,169)/28561$。记清洁律在位零时给 $z$ 的质量为 $c_z$，并令 $q_z=c_z e^{s v_z}$。写 $f(\ell)=e^{-s\ell}\min(1,e^\ell)$。带入上一段的倾斜律，在通过计数 $k$ 处总对数似然比为 $M\alpha+k\Delta+v_z$。以
+
+$$
+A_M=\frac{e^{-MC_{13}}}{2\sqrt{2\pi Mr(1-r)}},\qquad
+J(y)=\sum_{j\in\mathbb Z} f(y+j\Delta),\qquad
+g(x)=\sum_{z=0}^1 q_z J(x+v_z)
+$$
+
+归一化，得到 $G_N/A_M=g(M\alpha)+o(1)$。Stirling 公式控制距倾斜均值有界的计数，两侧几何尾给出对相位一致的误差。对 $0\le y<\Delta$，两侧求和得 $J(y)=e^{-sy}/(1-e^{-s\Delta})+e^{(1-s)(y-\Delta)}/(1-e^{-(1-s)\Delta})$。素因子 $151$ 只出现在 $e^\alpha=451/453$，而 $37$ 只出现在 $e^\beta=74/11$，排除了两者间非平凡的整数幂关系。因此 $\alpha/\Delta$ 无理，$M\alpha$ 模 $\Delta$ 的相位稠密。少一查的下界给出相位比 $e^{C_{13}}g(x-\alpha)/g(x)$。两函数在各自折点之间都是 $e^{-sx}$ 与 $e^{(1-s)x}$ 的线性组合，所以比值在相邻折点间单调或恒定。
+
+`CERT` 在 $-v_0,-v_1,\alpha-v_0,\alpha-v_1$ 处，计算这四个比值。求 $J(y)$ 时，先用有理乘除把 $e^y$ 约化到 $[1,e^\Delta)$，再以 65 位十进制外向区间计算对数和指数。四者的最小值落在 $(1.0000008696628,1.0000008696630)$。因此 $\liminf_{N\to\infty}R_N^*/G_N>1.0000008696628$。
+
+`ARGUED` 原实验的风险也有连续的周期函数。固定清洁首查的地址，免费预供 $M-K$ 个重抽通道的 $13$ 样本，再允许 $K$ 查，并在这 $K$ 查全给 $5$ 时额外揭示 $X_5$。这个实验可模拟原策略。先用免费的 $13$ 样本，查询 $5$ 或补充 $13$ 才消耗预算。若在免费的 $13$ 样本用尽后还进行付费查询，总付费次数至多 $K$。若先用完 $K$ 次且全给了 $5$，用揭示位模拟其余 $5$，仍可使用剩下的免费样本。因此此实验给下界。
+
+设 $p$ 是 $X_5=1$ 的后验概率，$w$ 是 $X_{13}$ 的后验赔率。普通叶代价（除去 $13$ 位零的质量）为 $U_0=\min(1,w)+\min(p,1-p)|1-w|$，有揭示资格时为 $V_0=\min(1,w)$。令 $T_5$ 用预测概率平均两个更新后的值，$T_{13}$ 用 $13$ 位零的两种输出概率平均更新赔率后的值。向上递推 $U_k=\min(T_5U_{k-1},T_{13}U_{k-1})$、$V_k=\min(T_5V_{k-1},T_{13}U_{k-1})$。对这 $M-K$ 个样本应用同样的倾斜与 Stirling 估计，得到相位 $x$ 处的归一化下界。下式对两种清洁首查地址取较小值，记为 $F_K(x)$。
+
+$$
+e^{KC_{13}}\sum_z S_z q_z\sum_{j\in\mathbb Z}
+ e^{-s\ell}V_K(p_z,e^\ell),\qquad
+ \ell=x-K\alpha+v_z+j\Delta.
+$$
+
+首查 $13$ 时用上述 $q_z,v_z$，并取 $S_z=1,p_z=1/2$。首查 $5$ 时取 $q_z=1,v_z=0$，使用 $(S_0,S_1)=(1224,26)/1250$、$(p_0,p_1)=(600/1224,25/26)$。尾和由全查 $5$ 并触发揭示的策略所对应的 $f(\ell)$ 几何尾控制。
+
+原实验的可执行上界在最后 $K$ 查之前沿用 $B$ 的切换策略（计入首查在 $13$ 时的增量）。若尚未切换，执行 $K$ 查递推的策略，把有资格的叶上的揭示改成用全部 $K$ 个 $5$ 读数判位。置 $\widehat C_5=-\log(\sqrt{a_5b_5}+\sqrt{(1-a_5)(1-b_5)})$，这是倾斜参数取 $1/2$ 时给出的单址误差指数下界。提前切换的归一化代价由 $O(e^{-\delta K})$ 控制，其中 $\delta=\min(\delta_{13},\widehat C_5-C_{13}-sB)>0$。证明仍按停止格点求几何和。未切换时 $|\ell|\le BK$，对应 $O(K+1)$ 个格点。把揭示替换成判位增加的归一化风险至多为 $O((K+1)e^{-(\widehat C_5-C_{13}-sB)K})$，来自全 $K$ 查的 $5$ 位误差界和最大的倾斜权重。两项均对相位一致趋零。每个相位都有子列到达，沿其子列，归一化风险的上下极限都落在以 $F_K$ 为下端的区间内。不同 $K$ 的区间必须相交，故 $F_K$ 一致趋于连续的 $\Delta$ 周期函数 $F$，且 $R_N^*/G_N=F(M\alpha)/g(M\alpha)+o(1)$。函数 $\tau^sF(\log\tau)$ 在 $\tau>0$ 上凹，因为每个固定策略的风险对未归一化先验质量是线性的，取最优、求和和取极限保持凹性。
+
+`CERT` 取 $x_1=\alpha-v_0$、$x_2=-v_0$、$x_0=x_1+185\alpha$。下界取 $K=1800$，利用 $V_K$ 对概率和赔率分别凹，在 $309\times3421$ 网格上插值并向下舍入。截去的格点项均非负。两种清洁首查的求和下界在地址 $5$ 为 $2.72633614$，在地址 $13$ 为 $2.72567873$，故 $F(x_0)\ge F_{1800}(x_0)>2.725$。[下界的可执行证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
+
+上界取首查 $13$、$K=14000$，计入清洁增量后在首次达到 $|L|\ge\widehat C_5 h$ 时切换，其中 $h$ 为剩余查询数。正余量 $(1-s)\widehat C_5-C_{13}>0$ 使提前切换代价的几何和小于 $0.000025542$。最后 $K$ 查逐步在继续查 $13$ 和把余下查询全给 $5$ 之间取代价较小者。对尚未切换的格点向上求和，所得末段代价小于 $3.017006059$，故 $F(x_1)<3.017032$。[上界的可执行证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7364188916)
+
+令 $A=e^{185\alpha}<1$、$D=e^{-\alpha}>1$、$t=(D-1)/(1-A)$。对 $\tau^sF(\log\tau)$ 取割线得 $D^sF(x_2)\le(1+t)F(x_1)-tA^sF(x_0)$。区间计算给出 $D^{-s}(1+t)/g(x_2)>1/g(x_1)$，所以用 $F(x_1)$ 的上界和 $F(x_0)$ 的下界，有$F(x_1)/g(x_1)-F(x_2)/g(x_2)>9.58457053\times10^{-6}>9.5\times10^{-6}$。
+
+相位稠密性使这两个比值都成为原风险比的子列极限。`OPEN` 周期函数 $F/g$ 在整个周期内的振幅还能夹得多紧？下一节按不断扩大的高度范围给每个原始斜率一票。
 
 ## 哪些 ζ 零点进入执行阈值计数与角度测量？ {#ou-native-height-zeta}
 
@@ -627,7 +814,7 @@ $$
 
 ## 五、六条等长短腿的锐钟差 {#ou-short-orthogonal-clock-minimax}
 
-在单位球面 $S^3$ 上取 $m=5$ 或 $6$ 条角长同为 $\alpha$ 的选定圆弧，要求每个局部转角为直角，依次取急角提升 $q_0,\ldots,q_m$。对每个连续子路，用直接端点绝对重叠与相邻重叠的乘积之差量钟。令 $\delta_m(\alpha)$ 为所有路径中最小的最大绝对差，记 $h=2\sin(\alpha/2)$。锐短角律为
+`MODEL` 在单位球面 $S^3$ 上取 $m=5$ 或 $6$ 条角长同为 $\alpha$ 的选定圆弧，要求每个局部转角为直角，依次取急角提升 $q_0,\ldots,q_m$。对每个连续子路，用直接端点绝对重叠与相邻重叠的乘积之差量钟。令 $\delta_m(\alpha)$ 为所有路径中最小的最大绝对差，记 $h=2\sin(\alpha/2)$。`ARGUED` 切向归约给出下列短角律，五腿常数由解析构造和下界确定。`CERT` 六腿锐值的确定还用到根夹定、全域盒覆盖与导数符号包围。
 $$
 \delta_m(\alpha)=C_m h^2+O(h^4),\qquad
 C_5=\sqrt[3]3-1,\qquad 0.536994844<C_6<0.536994845.
@@ -640,62 +827,17 @@ $$
 
 ### 约到单位切向增量
 
-令 $u_i=(q_i-q_{i-1})/h$ 为单位弦。局部真直角给出 $u_i\cdot u_{i+1}=-h^2/4$。径向分量 $u_i\cdot q_0$ 都是 $O(h)$，因为 $u_i\cdot q_{i-1}=-h/2$ 且 $\|q_{i-1}-q_0\|\le(i-1)h$。向 $q_0^\perp$ 投影后，平方长度为 $1+O(h^2)$，相邻内积为 $O(h^2)$。先归一第一个投影，随后逐个减去在前一个单位向量上的分量再归一，得到相邻正交的单位切向链 $v_i$。它与投影之差在所有路径上一致为 $O(h^2)$。比较弦和与切向和的平方长度时，径向和只贡献自身的平方。
-
-反过来给定 $q_0^\perp$ 中任一相邻正交单位链 $v_i$。每条弧的方向取各自指定向量沿此前弧段的平行移动。前条弧抵达时的方向正是前一个指定向量经同样移动的结果，故各连接是直角。从 $q$ 到 $q'$ 的平行移动使切向量 $v$ 改变 $-(v\cdot q')(q+q')/(1+q\cdot q')$。这里 $v\cdot q'=O(h)$，且 $q+q'$ 向 $q_0^\perp$ 的投影是 $O(h)$，故每次移动的初始切平面投影改变 $O(h^2)$。利用 $u_i=-\sin(\alpha/2)q_{i-1}+\cos(\alpha/2)v$，单位弦的投影与已移动方向也只差 $O(h^2)$。
-
-若 $m\alpha<\pi/2$，所有端点重叠为正。端点恒等式 $q_i\cdot q_j=1-\tfrac12h^2\|\sum_{k=i+1}^j u_k\|^2$ 与乘积 $(\cos\alpha)^{j-i}=1-(j-i)h^2/2+O(h^4)$ 给出
-$$
-C_m=\min_{\substack{v_i\in S^2\\ v_i\cdot v_{i+1}=0}}\qquad
-\max_{1\le i\le j\le m}
-\left|\sum_{i\le r<s\le j}v_r\cdot v_s\right|.
-$$
-腿数固定，两向估计都是一致的。应用 $-\kappa\log$ 时，重叠差一致乘上 $\kappa(1+O(h^2))$。
+`ARGUED` 把单位弦投影到起点切空间，逐项修正到相邻正交的单位向量。正反向的误差估计把主阶系数化为所有连续区间内向量两两内积之和绝对值的极小极大问题。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-tangent-reduction)
 
 ### 五步极小值
 
-先取正交单位向量 $v_1,v_2$。用 $v_{i+2}=a_i v_i+b_i(v_i\times v_{i+1})$、$a_i^2+b_i^2=1$ 参数化切向链。间隔二、三、四的内积依次是
-$$
-a_i,\qquad b_i b_{i+1},\qquad a_i a_{i+2}-b_i a_{i+1}b_{i+2}.
-$$
-六步时，间隔五的内积为 $a_4 b_1b_2+b_4(a_3a_2 b_1+b_3a_1)$。这些式子由相邻向量的叉积递推得到。
-
-若目标值至多 $e\le1/\sqrt5$，各 $|a_i|\le e$。设相邻两个间隔三的内积翻号，必要时反向，先取正内积再取负内积。记相应的三个 $a_i$ 为 $x,y,z$，$s=\sqrt{1-e^2}$。两个四步和要求
-$$
-x+y+\sqrt{(1-x^2)(1-y^2)}\le e,\qquad
-y+z-\sqrt{(1-y^2)(1-z^2)}\ge-e.
-$$
-在 $[-e,e]$ 上，第一式左边随 $x$ 增加，第二式左边随 $z$ 增加。用 $x=-e,z=e$ 得 $s\sqrt{1-y^2}+|y|\le2e$。左边在该区间随 $|y|$ 增加，故翻号需要 $e\ge1/\sqrt5$。
-
-若两个间隔三的内积同号，五步和为
-$$
-x+y+z\ \pm\ s_y(s_x+s_z)+xz-y s_xs_z,\qquad s_x=\sqrt{1-x^2}
-$$
-其中 $s_y,s_z$ 类推。正号时，把 $x,z$ 换成非正值只会降低和，因为与它们符号相关的线性项是 $x(1+z)$ 和 $z(1+x)$。在非正象限，$s_y-y s_z>0$ 与 $s_y-y s_x>0$ 使两偏导都为正，故取 $x=z=-e$。剩下关于 $y$ 的凹函数在端点 $-e$ 最小。最小值 $2-2e-e^2-e^3$ 在所述区间大于 $e$。负号时，求最大值可将 $x,z$ 换成非负值。此时 $s_y+y s_z>0$ 与 $s_y+y s_x>0$ 使两偏导为正，故取 $x=z=e$。剩下凸函数在端点 $y=e$ 最大，给出 $2e+3e^2+e^3-2$。若它达到 $-e$，必有 $(1+e)^3\ge3$。
-
-取 $e=\sqrt[3]3-1<1/\sqrt5$，三个 $a_i$ 都等于 $e$，三个 $b_i$ 的符号交替。三步和是 $e$，四步和是 $2e+e^2-1\in[-e,e]$，五步和是 $-e$。这正好达到 $C_5$ 的下界。
+`ARGUED` 五步时用相邻两个向量及其叉积参数化下一步，比较三、四、五个增量之和。交替选取叉积分量的符号达到下界。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-five-minimum)
 
 ### 六步极小值
 
-令 $(a_i)=(e,e,x,-e)$，$(b_i)$ 的符号为 $(+,-,+,+)$，记 $B=\sqrt{1-e^2}$、$X=\sqrt{1-x^2}$。第一个五步和 $F$ 是 $2e-B^2+(1+e)(x-BX)$，六步和 $G$ 是 $2e-1-e^3+(1+e)(2-e^2)x$。令 $F=-e$、$G=e$，得到
-$$
-x=\frac{1-e+e^3}{(1+e)(2-e^2)},\qquad
-BX=x+g,\qquad g=\frac{e^2+3e-1}{1+e}.
-$$
-最后一个条件平方并清去正分母，得到 $p(e)=0$。$p$ 在所给夹定区间严格下降，两端异号。区间上 $x$ 与 $x+g$ 均正，故根满足未平方的等式。余下非平凡和是三个四步值 $e^2+2e-1,e-g,2x-e+g$ 与另一个五步值 $x(2-e^2)-e^2$。用有理区间代入，四者都严格在 $(-e,e)$ 中，且 $0<x<e$。因此根 $e_*$ 可达。
+`ARGUED` 令两个区间和同时取边界值得到六步候选。`CERT` 整数区间给出根的夹定、全域盒覆盖及剩余小盒上的严格导数符号。`ARGUED` 这些包围与沿水平集的比较共同给出全局下界。 [推导与计算](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-short-chord-six-minimum)
 
-全局认证采用以 $10^{12}$ 缩放的闭整数区间端点。若目标值 $e\le0.536994845$，四个 $a_i$ 都在 $[-0.536994845,0.536994845]$。所有 $b_i$ 同时反号保持各步和，所以首个 $b_i$ 可取正。对八个符号例分别二分最宽坐标，只有某个完整步和区间与 $[-0.536994845,0.536994845]$ 不交时才排除该盒。乘积和开方取外包络。共检查 26,294 个盒，把所有候选经必要反向限定到 $(+,-,+,+)$ 和下列区间。
-$$
-a_1,a_2\in[0.536,0.538],\qquad a_3\in[0.234,0.236],\qquad a_4\in[-0.538,-0.536].
-$$
-同一复算用 99,856 个盒排除 $e\le0.536994844$。在保留的区间上，以 $d b_i/d a_i=-a_i/b_i$ 对步和求区间导数，得
-$$
-F_{a_1},F_{a_2},F_{a_3},G_{a_3},G_{a_4}>0,\qquad
-G_{a_i}F_{a_3}-G_{a_3}F_{a_i}<0\quad(i=1,2).
-$$
-整数区间计算和导数包络可用 Python 3 运行源文件 books/omega-unification/replay/short-orthogonal-clock-minimax.py 复算。
-
-任一目标值至多 $e_*$ 的竞争点都落在上述区间。把 $a_4$ 降到 $-e_*$ 会降低 $G$ 且保持 $F$。给定首两个坐标时，$F$ 在 $a_3=x_*$ 的值至多为 $-e_*$，其中 $x_*$ 是上面构造的根坐标。初始 $F$ 至少为 $-e_*$，故在区间内降低 $a_3$ 至 $F=-e_*$，使 $G$ 下降。再沿此水平集将 $a_1,a_2$ 提到 $e_*$。每次提高时，$F$ 在当前 $a_3$ 的值至少为 $-e_*$，在 $x_*$ 的值至多为 $-e_*$。$F$ 对 $a_3$ 严格递增，把下一个坐标限定在 $x_*$ 与当前值之间。约束导数让两次提高都降低 $G$。在终点 $(e_*,e_*,x_*,-e_*)$ 有 $G=e_*$，故原竞争点有 $G\ge e_*$。导数的不等号为严格不等号，同时把极小系数确定到反向与 $b_i$ 的同时反号。
+[有限短角下的精确钟差极小值](appendix-d-short-orthogonal-clock-finite.md)
 
 ## 每个连续子区间都能等绝对钟的最长路径 {#ou-projective-contiguous-five-leg-bound}
 
@@ -747,78 +889,19 @@ $---$ 型仍开放的长边符号是 $(-,-,+),(+,-,-),(-,+,-)$，后两者互为
 
 ## 扫描弧长，一个参考能读出多少分割信息？ {#ou-pure-axis-angle-scan}
 
-`MODEL / ARGUED` 固定两条腿的轴，把仪器标定到单位四元数 $k$。每次重新制备端点，只测一次命中。各角长 $L$ 共用同一分割比分布，两种先后次序给出相同的总体命中率 $F(L)=\mathbb E[\sin^2(Lt)\sin^2(L(1-t))]$。若在任意开的小弧区间精确知道这条曲线，就能恢复两腿的无序分割，即 $v=|2t-1|$ 的完整分布。交换两腿 $t\leftrightarrow1-t$ 保持每次试验的命中概率。
-
-写 $\phi(u)=\mathbb E\cos(uv)$。由积化和差，
-
-$$
-8F(L)=1+\phi(2L)-4\cos L\,\phi(L)+2\cos^2 L.
-$$
-
-由于 $0\le v\le1$，该式给出 $F$ 的整函数延拓。在 $L=n\pi$ 处，令 $b_n=(-1)^n\phi(n\pi)=\mathbb E\cos(2\pi nt)$，则 $4b_n=3-8F(n\pi)+b_{2n}$。迭代 $J$ 次后，余项 $b_{2^Jn}/4^J$ 的绝对值至多 $4^{-J}$。这给出 $\cos(\pi v)$ 的全部切比雪夫矩，从而确定 $v$ 的分布。这里使用了精确曲线在实测区间外的延拓。对于上文的折叠指数钟，给定 $x=A/\gamma$ 时，第 $n$ 个余弦均值为 $x^2/(x^2+4n^2)$。当 $x$ 有界时，所有 $b_n$ 给出 $G(y)=\mathbb E[yx^2/(1+yx^2)]$ 在 $y=1/(4n^2)$ 的值，由零点附近的解析性确定 $x^2$ 的各阶矩。在逆平方正零点钟下，$x$ 处的原子质量是 $m_\gamma x^2$，所以能恢复归一化高度与重数。求绝对高度还需给定尺度 $A$。
-
-上节的双参考方案从固定角长的路线差读出同一个 $z^2$。正序端点对 $U=(1+i+j+k)/2$ 的命中概率为 $[\cos(Lv)+\sin L]^2/4$。将其总体曲线 $P$ 精确延拓后，由 $P(L)-P(-L)=\sin L\,\phi(L)$ 也能恢复 $\phi(L)$。对两种先后次序，标定到 $k$ 的参考的条件命中概率都是四元数第四坐标的平方 $z^2$。严格 Omega 见证核验有理端点的整数代表对 $U$ 的读数。连续角长的反演和稳定性界由本节的解析推导给出。 [双参考恒等式](#ou-small-arc-quartic-readout) · [整数见证](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/OmegaAxisRayReadout.lean)
+[弧长扫描的制备、反演与精度](appendix-a-meridian-clock-tomography.md#ou-pure-axis-angle-scan-details)
 
 ### 至多两点的无序分割需要几档弧长？ {#ou-two-atom-angle-scan}
 
-`MODEL / ARGUED` 每档只记录一个精确的总体命中率。在 $v=|2t-1|$ 支撑至多两点的全部概率律中，最坏情形恰需三档。如果概率质量集中在一个端点，一档正弧长的读数就足够，因为核在两端分别达到严格极值。取 $h,2h,3h$，任意 $0<h\le\pi/6$ 均可。原子可在端点、可合并，权重也可为零。每次试验的核是 $f_L(v)=[\cos(Lv)-\cos L]^2/4$，总体读数是 $F(L)=\mathbb E[f_L(v)]$。
-
-先固定第一档 $0<L_1\le\pi/2$ 和一点 $v_0\in(0,1)$。因 $f_{L_1}$ 严格递减，任取 $0<v_1<v_0<v_2<1$，都能让两点律与 $\delta_{v_0}$ 首读相同。在 $v_1$ 上放概率
-
-$$
-w=\frac{f_{L_1}(v_0)-f_{L_1}(v_2)}{f_{L_1}(v_1)-f_{L_1}(v_2)}
-$$
-
-并在 $v_2$ 上放 $1-w$，其中 $0<w<1$。在 $(v_1,v_2)$ 的开矩形内取一小圆。第二档即使依首读选择，对整圆仍是同一角长。沿半圆，两个对径参数的第二读数之差连续地走到自身的相反数，故必经过零。对径点的支撑不同，从而得到两个不同的两点律，且两档都同读。
-
-三档读数能分开这类概率律，是因为两律的差最多涉及四个节点。令 $c=\cos h$、$r=\cos(hv)-c$、$A_h=12c^2-3$、$B_h=12c$。二倍角、三倍角公式给出 $4f_h=r^2$、$f_{2h}=r^2(2c+r)^2$、$4f_{3h}=r^2(A_h+B_hr+4r^2)^2$。从这三行和常数行消元，得到同一函数空间的一组基
-
-$$
-1,\quad r^2,\quad r^3(4c+r),\quad
-r^4(B_h^2+2A_h+8B_hr+16r^2).
-$$
-
-非零线性组合中，五、六次项的系数同号或同时为零。因 $A_h,B_h,c>0$，四次项系数是三、五次项系数的正系数线性组合。因此三次至六次项略去零系数后至多换号一次。再计二次项和常数项，至多换号三次。若常数项为零，则至多换号两次，另计根 $r=0$。笛卡尔符号法则因此排除四个不同的非负根。由于 $v\mapsto r$ 在 $[0,1]$ 上一一对应，任选四个节点求值都得到可逆矩阵。节点少于四个时可补点，赋差权为零。归一化与三档同读迫使每个差权为零。
-
-**精确两档碰撞。** 取 $\tan(h/2)=1/5$，四个 $v_i$ 由 $\tan(hv_i/2)=1/6,1/8,1/10,1/20$ 依次给定。此时 $c=12/13$，$r_i$ 依次为 $11/481,3/65,75/1313,375/5213$。用 $(1,f_h(v_i),f_{2h}(v_i))^\mathsf{T}$ 作三行矩阵的四列。删第 $i$ 列的行列式乘 $(-1)^{i-1}$，得到该矩阵的一个零空间向量，符号依次为 $(+,-,+,-)$。将正、负部分分别归一化成概率律。前两档共同命中率依次为 $1527238469484421875/2234896353345811446668$ 与 $933734857394839336875/94424370928860533621723$。在 $3h$ 档，取自负权的概率律减去取自正权的概率律，读数差恰为
-
-$$
-\frac{190559574614466183527362483200}{16310816009917370184700191934356599}>0.
-$$
-
-也可从整数腿复算读数。在 $h$ 档，四对腿的实部与虚部坐标依次为 $((31,1),(29,11))$、$((41,3),(3,1))$、$((51,5),(49,15))$、$((101,15),(99,25))$。两条腿的虚部分别沿 $i$ 轴和 $j$ 轴。在 $mh$ 档，把每对中的两腿分别作 $m$ 次幂，再用乘积的第四坐标的平方除以平方范数。
+[至多两点的无序分割需要几档弧长的推导](appendix-a-meridian-clock-tomography.md#ou-two-atom-angle-scan-details)
 
 ### 两枚带标记的参考怎样读出分割朝向？ {#ou-signed-reference-angle-scan}
 
-`MODEL / ARGUED` 在同一固定标架中，记 $u=2t-1$，由 $\sigma=\pm1$ 标记乘积 $Q_\sigma=(w,x,y,\sigma z)$ 的顺序。两腿交换弧长时 $d=x-y=\sin(Lu)$ 翻号，$z=[\cos(Lu)-\cos L]/2$ 不变。取 $P_\pm=(0,1,-1,\pm1)$。用 $\kappa(p,q)=(p\cdot q)^2/(\|p\|^2\|q\|^2)$ 读射线保真，两个平方分别为 $(d+\sigma z)^2/3$ 与 $(d-\sigma z)^2/3$。相减留下交叉项
-
-$$
-\begin{aligned}
-D&=\tfrac34\bigl(\kappa(P_+,Q_\sigma)-\kappa(P_-,Q_\sigma)\bigr)
-   =\sigma K_L(u), \\
-K_L(u)&=zd=\frac{\sin(2Lu)-2\cos L\sin(Lu)}4.
-\end{aligned}
-$$
-
-固定正序时，$D$ 的符号指出哪条有标记的腿更长，等分和两端的 $D$ 都为零。改变乘积顺序也会翻转这个符号。任一整数代表乘非零整数，包括整体取负，三枚参考的保真读数均不变。这里用单位元作法则 I 的三元迁移中点。外槽交换使第四坐标翻号，具体体现了法则 III 的次序敏感。有理射线的保真度采用法则 II 的有理值读数。对实数弧长，同一个归一化平方重叠公式取实数值。例如取 $t=1/2$、$L=\pi/4$，两个有号参考的保真度都等于 $\sin^4(\pi/8)/3=1/8-\sqrt2/12$。 [《OMEGA MATH》§1.3](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/omega-math/zh/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
-
-在六素数门编码下，地址 $N$ 以 $2,3,5,7,11,13$ 的整除位依次指定左右三元组的符号，整除取正。给定整数输入 $X$，把两枚 Hurwitz 半单位加倍成整数旋子 $S,T$，门输出为 $SX\bar T/4$。同取 $X=(0,-1,1,1)$，地址 $30030$ 给出 $P_+$，地址 $14$ 给出 $-P_-$。地址 $10$ 在输入 $1$ 上给出 $k$。取 $t=1/3$、$L=3\arctan(1/4)$，用整数腿 $(4,1,0,0)$ 与 $(15,0,8,0)$ 相乘得 $Q_+$ 的代表 $(60,15,32,8)$。两门参考的保真度依次为 $27/4913$、$625/14739$，故 $D=-8/289$，纯 $k$ 命中率为 $64/4913$。换成 $t=2/3$ 或单独换序时，$D=8/289$，纯 $k$ 读数相同。门址在这里用来制备参考射线，角扫描的信号端点由两段实数圆弧指定。 [《量子几何》§38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
-
-令 $\mu$ 为 $u$ 的概率律，$R(u)=-u$，$\mu^\pm=(\mu\pm R_*\mu)/2$。在各档共用 $\mu$ 且强制正序时，纯 $k$ 的精确曲线给出偶部 $\mu^+$，有号差的总体曲线 $\int K_L\,d\mu$ 给出内点上的奇部 $\mu^-$。为证第二点，$K_L$ 在反射下为奇，且在 $u=\pm1$ 时恒为零。其积分是 $L$ 的整函数，所以任意非空开区间上的精确值确定零点处的全部 Taylor 系数。
-
-对 $n\ge1$，$L^{2n+1}$ 的系数是关于 $u$ 的奇多项式，在 $\pm1$ 处为零。由正弦和余弦展开，最高项 $u^{2n+1}$ 的系数为 $(-1)^n(2^{2n}-1)/(2(2n+1)!)$，故可写成 $u(1-u^2)$ 乘关于 $u^2$ 的恰 $n-1$ 次多项式。依次消去低次项，得到将有符号测度 $u(1-u^2)\mu^-$ 按 $u\mapsto u^2$ 推前所得的各阶矩。多项式在紧区间 $[0,1]$ 上稠密，这些矩确定该测度的推前。加权后测度为偶，故推前测度在正、负两半轴上的提升各取一半。于 $0<|u|<1$ 除去非零权，即恢复奇部。中心点的奇部自动为零。两条曲线合起来确定完整的内点律及两端总质量。比如 $\delta_{-1}$ 与 $\delta_1$ 的两条曲线都恒为零。
-
-若序偏置 $\beta(u)=\mathbb E[\sigma\mid u]$ 在扫描中固定，第二通道给出的是 $(\beta\mu)^-$ 在内点的限制。已知 $\beta$ 时，由 $(\beta\mu)^-=\beta_{\mathrm e}\mu^-+\beta_{\mathrm o}\mu^+$ 可先扣除已知项，再在偶部 $\beta_{\mathrm e}\ne0$ 处除权。公平换序的差为零。若偏置未知，在同一对镜像内点上取质量 $(3/4,1/4)$ 且 $\beta=1/2$，或取质量 $(5/8,3/8)$ 且 $\beta=1$，两者给出同样的偶部与同样的加权奇部，因而整段扫描同读。
-
-短弧上 $K_L(u)=L^3u(1-u^2)/4+O(L^5)$，余项在 $[-1,1]$ 上一致。两参考的绝对读数误差分别为 $|\epsilon_+|,|\epsilon_-|$ 时，差 $D$ 的绝对误差至多为 $3(|\epsilon_+|+|\epsilon_-|)/4$。以 $D/L^3$ 估计三次系数时，读数误差乘以 $L^{-3}$，另有 $O(L^2)$ 的缩弧偏差。
-
-采用本节的折叠指数制备时，每个实际正零点纵标 $\gamma$ 给出严格递减的 $t$ 密度 $\lambda_\gamma\cosh(\lambda_\gamma(1-t))/\sinh\lambda_\gamma$，其中 $\lambda_\gamma=\pi A/\gamma>0$。在 $0<L\le\pi/2$ 上，$K_L(2t-1)$ 对中点反射为奇，且在 $0<t<1/2$ 严格为负。把 $t$ 与 $1-t$ 配对积分，正序总体差严格为负。固定的倒平方纵标混合保留这个符号，且无端点原子。此处的临界线来自已引用的经典黎曼定理，符号来自所规定的制备和射影保真模型。本节的算术标定通过 $\xi$ 的对数导数和素数幂级数求值 $H(z)$。局部平滑素数读数则使用指定测试函数的显式公式，包括极点与无穷位项。把 $L$ 换算为实测时间还需标定弧长比例与速率。 [@thm-ou-ch03-imported-rh] · [素数幂标定](#ou-small-arc-prime-calibration) · [局部素数幂读数](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)
+[两枚带标记的参考怎样读出分割朝向的推导](appendix-a-meridian-clock-tomography.md#ou-signed-reference-angle-scan-details)
 
 ### 要多精确才能区分两个分割律？ {#ou-pure-axis-scan-stability}
 
-取 $v=j/N$，分别以公平二项分布 $\operatorname{Bin}(N,1/2)$ 在偶数和奇数条件下抽取 $j$。若以 $|v-v'|$ 衡量距离，两个分布的运输距离 $W_1$ 为 $1/N$。这是因为在 $0\le j<N$ 时，截至第 $j$ 格的累积概率差为 $(-1)^j\binom{N-1}{j}/2^{N-1}$，其绝对值在各格上的积分恰为 $1/N$。两个特征函数之差为 $2^{1-N}(1-e^{iu/N})^N$。将其实部代入 $F$ 的积化和差恒等式，在 $0\le L\le\ell\le\pi/2$ 上，命中率之差不超过 $(1/4+2^{-N})(\ell/N)^N$。例如 $N=16$ 时，两种分割相距 $1/16$，而整个可测角长范围内的命中率差小于 $2\times10^{-17}$。对任意分割律，上界比 $N$ 的每个负幂都衰减得快，因此不存在以该区间内 $F$ 的最大误差控制 $W_1$ 的统一正 Hölder 指数。
-
-若允许给实际正零点重新配权，固定钟速 $A$，以 $|x-x'|$ 为运输成本，频率比律之间的运输距离也无法由同一区间内 $F$ 的最大误差按任何统一的正 Hölder 指数控制。为看出这一点，选 $N+2$ 个真实高度，对每个写出条件矩 $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$。矩阵有非零核向量，其正负部归一化成支撑不交的两组概率。余弦的泰勒余项使它们的命中率差在整个区间至多为 $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$。由黎曼–冯·曼戈尔特计数的 $O(\log T)$ 余项，固定充分大的 $D$，每个充分高的 $(T,T+D]$ 都有零点。可在 $(3Dj,3Dj+D]$ 中各取一个，$j=N,\ldots,2N+1$。所选高度为 $O(N)$，间距至少 $2D$，所以两组频率比之间的 $W_1$ 至少为 $c_A/N^2$。阶乘上界的任意固定正幂都比它衰减更快。这里比较的是可重配的频率概率。书中的完整逆平方钟对所有正零点指定权重。 [弧长扫描反演与精度界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)
+[要多精确才能区分两个分割律的推导](appendix-a-meridian-clock-tomography.md#ou-pure-axis-scan-stability-details)
 
 ## 复位到同一隐高度，能给整数指令增加多少辨别力？ {#ou-hurwitz-stopped-height-parity}
 
@@ -845,6 +928,15 @@ $$
 为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。记 $B_s(y)=\sum_{t=s}^k(-1)^{t-s}\binom{k-s}{t-s}y_t$、$L(y)=\sum_{s=0}^k\binom{k}{s}|B_s(y)|$。布尔格 Möbius 反演给出 $m(S)=\mathbb E[B_s(y)\mid C_s=S]$。先取绝对值再按秩求和，得 $\|m\|_1\le\mathbb E L(y)$。在每条固定链上，分别对 $y$ 的正部和负部取超过给定阈值的集合。每个集合是若干连续区间之并，每个区间各有一次进入和离开。按相邻阈值的增量加权后，区间系数绝对值之和恰为链上变差的一半，至多为 $D$。[Richard P. Stanley，《Enumerative Combinatorics》第一卷第二版，例 3.8.3，第 306 页](https://math.mit.edu/~rstan/ec/ec1.pdf)
 
 对层区间 $[a,b]$，将指标写成两道层阈值之差。$b<k$ 时，两道阈值在第 $k$ 层的末项相消。$b=k$ 时，剩下的一个末项的绝对值为 $c_k=1$。由二项式交错部分和，$L(1_{[a,b]})$ 的上界为 $c_{a-1}+c_b$。其中 $c_k=1$，$c_0,\ldots,c_{k-1}$ 是 $F_k(x)=((1+2x)^k-x^k)/(1+x)$ 的系数，展开可得 $c_i=\sum_{s\le i}\binom{k}{s}\binom{k-s-1}{i-s}$。这些系数单峰。$k=1,2,3$ 时依次为 $(1),(1,3),(1,5,7)$。在系数列外补零并取一阶差分 $d_i$，乘 $1+2x$ 后差分为 $d_i+2d_{i-1}$。在原来的符号转折以前两项均非负，以后均非正，至多一对异号，因而仍单峰。在 $F_k=(1+2x)F_{k-1}+x^{k-1}$ 中，$k\ge4$ 时修正后的末项 $2^k-1$ 仍小于倒数第二项 $(k-2)2^{k-1}+1$。末尾添上 $c_k=1$ 也保持单峰。因此不同位置的两项之和至多是最大的相邻和，而 $c_{r-1}+c_r=2^r\binom{k}{r}$。由此 $\|m\|_1\le M_kD$，得到所述下界。[完整推导与奇偶算例对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328060975)
+
+`MODEL / ARGUED` 在同一公共壳上允许素因子重复。写 $d=b\prod_i p_i^{x_i}$，其中 $0\le x_i\le m_i$，允许指数向量在整个盒上有任意联合分布。归一化读数仍消去尺度，守卫则能逐级检验同一素数的指数。每乘一次标量 $1/p_i^2$，就把该指数的通过下界提高一。若至少有一个指数可变，最佳单次记录距离满足
+
+$$
+D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M},\qquad
+M=\max_r [t^r]\prod_i\left(1+2\sum_{a=1}^{m_i}t^a\right).
+$$
+
+支撑不交的两总体可以达到 $2/M$。五个素数的指数上限都为 $2$ 或都为 $3$ 时，最大系数分别为 $720$ 和 $2800$，对应的距离为 $1/360$ 和 $1/1400$。沿从原点到完整盒顶点的极大链执行标量指令，取等构造的累计通过概率只在第 $r$ 步后有差异，此时到达最重秩层。因此概率质量只在第 $r$ 步与第 $r+1$ 步的首败记录之间转移。[指数下集证明与可复算的制备](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-power-proof)
 
 ## 反复复位同一向量，能多准确地区分所选素数个数的奇偶？ {#ou-hurwitz-reset-budget}
 
@@ -900,47 +992,6 @@ $$
 
 ## 对高度计数作指数平滑后，还能读出哪些项？ {#ou-hurwitz-height-heat}
 
-`MODEL / ARGUED` 继续取基准素数 5。允许的 $n$ 无平方因子，各素因子均模 $4$ 余 $1$ 且异于 5，权重为 $a(n)=2^{\omega(n)}$，包括 $a(1)=1$，其余正整数的权重为零。把高度 $5n$ 的硬截断 $5n\le5X$ 换成指数衰减权重 $e^{-n/X}$。记 $C_5$ 为硬截断计数的主项系数，则对每个 $\varepsilon>0$，平滑和满足
+`MODEL` 取基准素数 5。保留各素因子均模四余一且异于 5 的无平方因子整数 $n$，赋权 $a(n)=2^{\omega(n)}$，其中 $a(1)=1$，其余正整数赋权零。指数平滑的计数为 $S(X)=\sum_{n\ge1}a(n)e^{-n/X}$。
 
-$$
-S(X)=\sum_{n\ge1}a(n)e^{-n/X}
-=C_5X+B_5X^{1/3}+O_\varepsilon(X^{1/4+\varepsilon}),\qquad C_5>0,\quad B_5<0.
-$$
-
-要在不知道 $C_5$ 时读出较小的一项，可取 $E(X)=S(2X)-2S(X)$。此时 $E(X)/X^{1/3}$ 趋于正常数 $(2^{1/3}-2)B_5$，而 $E(2X)/E(X)$ 趋于 $2^{1/3}$。减去所列两项后，误差不能是 $O(X^{1/4})$。每个非实 zeta 零点 $\rho$ 都使 Mellin 变换在 $\rho/2$ 处具有至少二阶的极点。这些结论适用于指数加权的高度计数。最优首败辨别距离的相应修正项仍待解决。[硬截断的高度计数](#ou-hurwitz-height-cap) · [Euler 因子、留数与四次根误差的障碍](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)
-
-## 两条轴都藏起来，怎样标定交换次序的差异？ {#short-arc-hidden-axis-reference}
-
-<a id="short-order-inverse-leg-calibrates-order"></a>
-
-`MODEL` 给两段固定旋子 $A,B$ 各标上已知的空间转角 $t_1,t_2\in[0,\pi]$。观察者看不到轴 $n,m$，但能重复实现 $AB$ 和把第二段反走的 $AB^{-1}$。记 $p_+,p_-$ 为这两个操作作用于最大纠缠比特对的一半后，投回原 Bell 态的概率。每种操作都须在各次试验中保持同一对轴。两项读数能标定正走时两种拼接次序的有符号重叠
-
-$$
- r=\tfrac12\operatorname{tr}((AB)^\dagger BA)
-   =p_++p_--\cos t_1\cos t_2 .
-$$
-
-$r$ 对给任一基本旋子换升举符号保持不变。作为通常的量子通道，两种拼接的相对半角是 $\theta=\arccos |r|$。这项标定预测它们能分开多远。要判断一次未知拼接实际取了哪种次序，还需与带次序标签的参照比较。
-
-`ARGUED` 写 $C=\cos(t_1/2)\cos(t_2/2)$，$S=\sin(t_1/2)\sin(t_2/2)$，$d=n\cdot m$。正走与反走的标量部为 $C-Sd,C+Sd$，各自平方即 $p_+,p_-$。交换两段时，两四元数仅在叉积分量上相差 $2S(n\times m)$。两个单位四元数的内积因此为 $1-2S^2(1-d^2)$。消去 $d^2$，再用 $2(C^2+S^2)=1+\cos t_1\cos t_2$，即得上式。
-
-若 $t_1+t_2\le\pi$，正走的标量部 $x$ 落在 $[l,u]=[\cos((t_1+t_2)/2),\cos((t_1-t_2)/2)]\subset[0,1]$，只测正走即可取 $x=\sqrt{p_+}$，从而 $r=1-2(u-x)(x-l)$。跨过这个符号边界，一次读数可能对应两种不同的通道间距。例如 $t_1=t_2=2\pi/3$ 时，$x=1/4$ 与 $x=-1/4$ 都给 $p_+=1/16$，相应 $r$ 却为 $-1/8$ 与 $3/8$。这个例子允许轴在单位球上连续变化。
-
-## 两段越来越短时，至少观察多少次才能分辨次序？ {#short-arc-order-observation-budget}
-
-<a id="short-order-unknown-axis-short-order-budget"></a>
-
-`MODEL` 每段的空间转角均为 $0<t\le\pi/3$，两轴夹角为 $\beta$。在整个实验中，两段门与轴均固定。观察者持有带标签的 $AB$ 参照，另有重复调用的样本，承诺为 $AB$ 或 $BA$。目标是在相同次序时从不误报，在交换次序时漏报概率至多为固定的 $0<\delta<1$。若已知 $|\sin\beta|\ge b>0$，记 $\theta_L=2\arcsin(b\sin^2(t/2))$。设 $k$ 为使用未知样本的次数，则
-
-$$
- k\ge\frac{\arccos\sqrt{\delta}}{\theta_L},
- \qquad
- (k+1)\sin\theta_L\ge\delta^{-1/2}
- \ \Longrightarrow\ \text{存在使用各 }k\text{ 次样本与参照的检验。}
-$$
-
-对固定的 $b,\delta$，两界给出相同的 $t^{-2}$ 次数尺度。若只知道两轴不平行也不反平行，却允许 $|\sin\beta|$ 任意接近零，任何有限次数的无误报检验，其最坏漏报概率的上确界都是 $1$。
-
-`ARGUED` 两种次序的内积为 $1-2\sin^4(t/2)\sin^2\beta$，相对半角 $\theta=2\arcsin(\sin^2(t/2)|\sin\beta|)$ 在所取短弧范围内小于 $\pi/2$。相对门的两个特征值为 $e^{\pm i\theta}$。在任意输入及辅助系统上，将一次 $AB$ 换成 $BA$ 所产生的纯态射线距离 $\arccos|\langle\psi|\phi\rangle|$ 至多为 $\theta$，因为相对门的期望值位于连接两特征值的线段上。把中途读数连同记录一起纯化，从头到尾逐次替换，三角不等式给出最终距离至多 $k\theta$。无误报要求“相同”效应在零假设输出上取值一，故要使另一输出以至多 $\delta$ 通过，距离至少须为 $\arccos\sqrt\delta$。取允许的最小夹角读数 $\theta_L$ 即得下界。给观察者额外提供任何与所选次序无关的标定操作，此论证仍成立。
-
-上界用两个自旋 $k/2$ 系统组成单态，一侧并行送入 $k$ 次参照，另一侧并行送入 $k$ 次样本。相同次序必回返。交换次序时的回返概率等于归一化特征标的平方 $[\sin((k+1)\theta)/((k+1)\sin\theta)]^2$，至多为 $[(k+1)\sin\theta_L]^{-2}$。这里计量的是辨认未知输运次序所需的门调用次数。将观测次数换算成物理钟时，还需给定每次调用的持续时间及并行条件。
+`ARGUED` 对每个 $\varepsilon>0$，第 3.1 节的解析输入给出 $S(X)=C_5X+B_5X^{1/3}+O_\varepsilon(X^{1/4+\varepsilon})$，其中 $C_5>0$ 为硬截断计数的主项系数，$B_5<0$。用双倍尺度的读数减去原读数的两倍，所得 $E(X)=S(2X)-2S(X)\sim (2^{1/3}-2)B_5X^{1/3}$，故 $E(2X)/E(X)\to2^{1/3}$。附录由 $\rho/2$ 处的 Mellin 极点推出四次根误差的障碍。 `OPEN` 最优首败辨别距离的相应修正项仍待解决。[硬截断的高度计数](#ou-hurwitz-height-cap) · [Euler 因子、留数与四次根误差的障碍](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)
