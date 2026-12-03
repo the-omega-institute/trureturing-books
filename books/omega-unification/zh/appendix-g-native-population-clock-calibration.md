@@ -597,13 +597,19 @@ $$
 
 已有奇偶性下界 $|F|\ge1/H^2$。当分子绝对值为一时，模三余数为 $2(b+c+d)^2$，故只能取 $-1$。
 
-下面构造无穷多种取等的分母。从 $(s,H)=(1,1)$ 出发，迭代 $(s,H)\mapsto(5s+6H,4s+5H)$。直接展开可见 $2s^2-3H^2=-1$ 保持不变，$H$ 为严格递增的奇数。取 $S=\pm s$ 使 $S\equiv1\pmod3$，并令
-
+::: {.theorem #thm-ou-pell-sharp-diagonal-rotors title="任意大最小公分母上的 Pell 旋子" lean="D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors"}
+对每个自然数 $N$，存在整数 $H,x,y,z$，其中 $H>N$。纯有理四元数 $q=(xi+yj+zk)/H$ 的范数平方为 $1$。对 $\ell=i+j+k$，令 $F$ 为 $q\ell\bar q$ 的三个虚部坐标之和，则
 $$
-z=(S-1)/3,\qquad x+y=(2S+1)/3,\qquad x-y=H .
+2(x+y+z)^2-3H^2=-1,\qquad H^2F=-1 .
 $$
+$Hq$ 的各坐标都是整数。对任意整数 $k$，若 $kq$ 的各坐标都是整数，则 $H\mid k$。因此 $H$ 是 $q$ 的最小正公分母。
+:::
 
-右侧给出的和与差均为奇数，所以 $x,y,z$ 为整数。它们的和为 $S$，平方和为 $H^2/2+(2S^2+1)/6=H^2$。若有公共素因子同时整除 $H,x,y,z$，它也整除 $H,S$，这与 Pell 恒等式矛盾。因此纯单位旋子 $q=(xi+yj+zk)/H$ 的最小分母就是 $H$，代入首式精确给出 $F=-1/H^2$。开头的两个非平凡起点是 $(i-8j-4k)/9$ 与 $(81i-8j+36k)/89$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
+::: proof
+从 $(s,H)=(1,1)$ 出发，沿 Pell 递推 $(s,H)\mapsto(5s+6H,4s+5H)$ 每次取两步。所得 $H$ 趋于无穷，$s\equiv 1\pmod 3$ 且 $2s^2-3H^2=-1$。取 $z=(s-1)/3$、$x+y=(2s+1)/3$、$x-y=H$，则 $x+y+z=s$ 且 $x^2+y^2+z^2=H^2$。代入共轭读数公式得到 $H^2F=-1$。若整数 $k$ 消去 $q$ 的所有分母，则 $H\mid ks$。由 $k=3kH^2-2s(ks)$ 得 $H\mid k$。完整证明由 Lean 内核检查。
+:::
+
+这族每次迭代两步的构造给出的前两个非平凡起点是 $(81i-8j+36k)/89$ 与 $(7921i-800j+3560k)/8721$。沿这族制备 $H^2|F|$ 恒等于一，固定坐标轴制备则有[一阶精度下限](#mirror-arc-axial-rational-height-sharp-law)。共同拍长取 $D>2\pi/3$ 时，两条四拍路线在每个起点都有同一端点和同一总固有时。
 
 <a id="measurement-arc-rational-height-prime-obstruction"></a>
 

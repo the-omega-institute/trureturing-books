@@ -15145,6 +15145,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal.unbounded_pell_rotors": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PellSharpDiagonal",
+      "name": "D5.S3.Geometry.UnitQuaternions.PellSharpDiagonal.unbounded_pell_rotors",
+      "kind": "theorem",
+      "statement_id": "sha256:9b845f2cb2158ee911cbd228fdd59f1f8663967ae5d88171581d2a289e12349e",
+      "line": 74,
+      "signature": "theorem unbounded_pell_rotors (bound : ℕ) : ∃ H x y z : ℤ, (bound:ℤ) < H ∧ 2*(x+y+z)^2-3*H^2 = -1 ∧ Quaternion.normSq (pureRotor H x y z) = 1 ∧ (H:ℚ)^2 * diagonalReading (pureRotor H x y z) = -1 ∧ Clears H (pureRotor H x y z) ∧ ∀ k : ℤ, Clears k (pureRotor H x y z) → H ∣ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat.two_beat_sign_readings": {
       "module": "D5/S3/Geometry/UnitQuaternions/PrimeRotorTwoBeat",
       "name": "D5.S3.Geometry.UnitQuaternions.PrimeRotorTwoBeat.two_beat_sign_readings",

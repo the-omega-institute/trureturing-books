@@ -3,8 +3,9 @@
 
 Usage: python3 chair44-hull-equality-replay.py CERTIFICATE.json
 
-Download certificates/candidate_certificate.json at the pinned author commit
-shown below. Save the raw bytes using GitHub's Raw button or this command:
+Use a regular local file for the certificate. Download the raw bytes of
+certificates/candidate_certificate.json from the pinned author commit using
+GitHub's Raw button or this command:
 
     curl -fL 'https://raw.githubusercontent.com/ioannist/six-birds-tiles/d90313a717994936f254990f88d2624bbcce5bcd/certificates/candidate_certificate.json' -o candidate_certificate.json
 
@@ -20,8 +21,11 @@ from collections import Counter
 from hashlib import sha256
 from itertools import combinations, permutations, product
 import json
+import os
 from pathlib import Path
+import stat
 
+CERTIFICATE_BYTES = 141294
 CERTIFICATE_SHA256 = "44e9b3f6048497de02d1be72d0c80ddc94aaaf235382138c7468ffdbc5de5ff2"
 # Hashes of the independently transcribed paper poses, sorted as nested
 # (permutation, signs, offset) data and serialized as compact JSON below.
@@ -91,7 +95,12 @@ def pose_digest(poses):
 
 
 def read_certificate(path):
-    raw = path.read_bytes()
+    # On POSIX, opening a FIFO must not wait for a writer before fstat.
+    with open(path, "rb", opener=lambda name, flags: os.open(
+            name, flags | getattr(os, "O_NONBLOCK", 0))) as handle:
+        require(stat.S_ISREG(os.fstat(handle.fileno()).st_mode), "certificate must be a regular file")
+        raw = handle.read(CERTIFICATE_BYTES + 1)
+    require(len(raw) <= CERTIFICATE_BYTES, f"certificate exceeds {CERTIFICATE_BYTES} bytes")
     require(sha256(raw).hexdigest() == CERTIFICATE_SHA256, "certificate SHA-256 mismatch")
     certificate = json.loads(raw)
     frames = tuple(map(read_frame, certificate["orientation_group"]))
@@ -148,6 +157,47 @@ def refine_pose(pose, children):
         yield compose(frame, child_frame), add(add(origin, origin), act(frame, offset))
 
 
+def directed_contact_types(pairs, inverses):
+    """Normalize each contact in both directions, omitting same-owner pairs."""
+    contacts = set()
+    for first, second in pairs:
+        if first != second:
+            contacts.add(relative_pose(first, second, inverses))
+            contacts.add(relative_pose(second, first, inverses))
+    return contacts
+
+
+def refined_contact_types(children, atlas, cell_labels, inverses):
+    """Find child contacts inside one parent and across each atlas parent pair."""
+    reference = {pose: pose_support(pose, cell_labels)
+                 for pose in refine_pose((IDENTITY, ZERO), children)}
+    halos = {pose: face_halo(cells) for pose, cells in reference.items()}
+    internal = directed_contact_types(
+        ((a, b) for a, b in combinations(reference, 2) if not halos[a].isdisjoint(reference[b])),
+        inverses,
+    )
+    crossing = set()
+    for parent in sorted(atlas):
+        other = {pose: pose_support(pose, cell_labels)
+                 for pose in refine_pose(parent, children)}
+        pairs = []
+        for first, cells in reference.items():
+            for second, other_cells in other.items():
+                require(cells.isdisjoint(other_cells), f"refined children overlap across {parent!r}")
+                if not halos[first].isdisjoint(other_cells):
+                    pairs.append((first, second))
+        require(pairs, f"no child contact across atlas parent pose {parent!r}")
+        crossing.update(directed_contact_types(pairs, inverses))
+
+    common, union = internal & crossing, internal | crossing
+    census = (len(atlas), len(internal), len(crossing), len(common), len(union))
+    require(census == (44, 21, 11, 2, 30) and union <= atlas,
+            f"refined contact census or atlas inclusion failed: {census!r}")
+    print(f"Refined {len(atlas)} parent pairs: directed contacts internal {len(internal)}, "
+          f"crossing {len(crossing)}, shared {len(common)}, union {len(union)}")
+    return union
+
+
 def reconstruct_images(frames, children):
     labels = tuple(product(frames, NATIVE_CELLS))
     cell_labels = {frame: {} for frame in frames}
@@ -171,6 +221,20 @@ def reconstruct_images(frames, children):
             images[label] = tuple(cover[add(add(lower, lower), digit)] for digit in DIGITS)
     require(len(images) == 168 and len(set(images)) == 168, "label map census")
     return labels, cell_labels, tuple(images)
+
+
+def check_primitivity(images):
+    alphabet = set(range(len(images)))
+    supports = [{label} for label in range(len(images))]
+    census = []
+    for _ in range(3):
+        supports = [{child for label in row for child in images[label]} for row in supports]
+        sizes = [len(row) for row in supports]
+        census.append((min(sizes), max(sizes)))
+    missing = [label for label, row in enumerate(supports) if row != alphabet]
+    require(not missing and census == [(7, 8), (49, 50), (168, 168)],
+            f"substitution support census {census!r}, incomplete depth-three rows {missing!r}")
+    print(f"Substitution support min/max by depth {tuple(census)}")
 
 
 def window_lookup(shape, origin):
@@ -367,16 +431,14 @@ def center_seeds(frames, children, atlas, inverses, labels, cell_labels, images,
                 f"site fixed labels differ from whole self-child poses at {site!r}")
         domains.append(domain)
 
-    local = set()
-    owner_counts = Counter()
+    local = {}
 
     def cover_center(owners, uncovered):
         if not uncovered:
             word = tuple(next(domain[pose] for pose in owners if pose in domain)
                          for domain in domains)
             require(word not in local, "duplicate center seed")
-            local.add(word)
-            owner_counts[len(owners)] += 1
+            local[word] = frozenset(owners)
             return
         site = min(uncovered)
         for pose in domains[CENTER.index(site)]:
@@ -385,19 +447,34 @@ def center_seeds(frames, children, atlas, inverses, labels, cell_labels, images,
 
     cover_center((), center)
     true_seeds = {word for word in cubes if all(a in domain for a, domain in zip(word, fixed))}
-    require(len(true_seeds) == 27 and local == true_seeds, "local and language center seed sets differ")
+    require(len(true_seeds) == 27 and local.keys() == true_seeds,
+            "local and language center seed sets differ")
+    owner_counts = Counter(map(len, local.values()))
     require(owner_counts == {2: 24, 8: 3}, f"center owner census {owner_counts!r}")
-    return len(true_seeds), dict(sorted(owner_counts.items()))
+
+    orbit_sizes = {}
+    for count, size in sorted(owner_counts.items()):
+        seed_class = {poses for poses in local.values() if len(poses) == count}
+        seed = min(seed_class, key=lambda poses: tuple(sorted(poses)))
+        # The origin is fixed. Rotating a seed rotates both frames and anchors.
+        orbit = {frozenset((compose(g, frame), act(g, origin)) for frame, origin in seed)
+                 for g in frames}
+        require(len(orbit) == size and orbit == seed_class,
+                f"center rotation orbit for {count} owners differs from its seed class")
+        orbit_sizes[count] = len(orbit)
+    return len(true_seeds), dict(sorted(owner_counts.items())), orbit_sizes
 
 
 def replay(frames, children, atlas):
     inverses = {frame: next(g for g in frames if compose(frame, g) == IDENTITY) for frame in frames}
     labels, cell_labels, images = reconstruct_images(frames, children)
     check_atlas(atlas, cell_labels, inverses)
+    refined = refined_contact_types(children, atlas, cell_labels, inverses)
     cubes, closure_census = language(DIGITS, images, CUBE_CENSUS)
     native, native_census = native_cube_language(children, cell_labels)
     require(cubes == native, "label closure and native cube sets differ")
     print(f"Label maps {len(images)} x {len(DIGITS)}")
+    check_primitivity(images)
     print(f"Cube language closure {closure_census}")
     print(f"Native cube language by depth {native_census}")
 
@@ -414,11 +491,18 @@ def replay(frames, children, atlas):
         require(legal == project(shape, cubes) and legal <= possible,
                 f"axis {axis} face pair projection or L subset X failed")
         left, right = owner_poses(ZERO, labels), owner_poses(step, labels)
+        local_contacts = directed_contact_types(((left[a], right[b]) for a, b in possible), inverses)
+        language_contacts = directed_contact_types(((left[a], right[b]) for a, b in legal), inverses)
+        require(local_contacts == atlas, f"axis {axis} local contact projection differs from Figure 7")
+        require(language_contacts == refined,
+                f"axis {axis} native contact projection differs from refined contact union")
         single_owner = sum(left[a] == right[b] for a, b in possible)
         require(single_owner == 72, f"axis {axis} common owner pair census {single_owner}")
         sizes = crossing_images(shape, images, possible, legal)
         require(sizes == (75,) * 4, f"axis {axis} pair crossing image census {sizes!r}")
         print(f"Pair axis {axis} X {len(possible)} L {len(legal)} crossing image sizes {sizes}")
+
+    print(f"Directed face projections on every axis: local {len(atlas)}, native {len(refined)}")
 
     for axis in range(3):
         shape = tuple(site for site in DIGITS if site[axis] == 0)
@@ -435,16 +519,18 @@ def replay(frames, children, atlas):
         print(f"Square normal {axis} edge join {joins} X {len(possible)} L {len(legal)} "
               f"crossing image sizes {sizes}")
 
-    seeds, owner_counts = center_seeds(
+    seeds, owner_counts, orbit_sizes = center_seeds(
         frames, children, atlas, inverses, labels, cell_labels, images, cubes
     )
     print(f"Zero phase seeds {seeds}, by whole owner count {owner_counts}")
+    print(f"Zero phase proper rotation orbit sizes by owner count {orbit_sizes}")
     print("PASS finite checks for registered Chair44 hull equality")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Replay the finite checks for Chair44 hull equality.")
-    parser.add_argument("certificate", type=Path, help="pinned original author certificate JSON")
+    parser.add_argument("certificate", type=Path,
+                        help="pinned author certificate JSON in a regular local file")
     args = parser.parse_args()
     try:
         replay(*read_certificate(args.certificate))
