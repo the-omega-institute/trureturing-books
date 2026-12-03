@@ -358,43 +358,33 @@ $$
 [若两次切割之间存在未知输运，记录保留到哪一步才能区分旋转方向？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
 
 <a id="mirror-s-arc-two-cut-affine-transport"></a>
-
 [中间装置也能重置状态时，怎样分清它传递的信息与自身偏置？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
 
 <a id="mirror-s-arc-fractran-click-memory"></a>
-
 [整除门能生成给定的点击频率，连续两次点击会有怎样的关联？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
 
 <a id="mirror-s-arc-hexagram-click-memory"></a>
-
 [只用六十四卦门改变旋子，一个九次点击的二十五拍周期需要多少记忆？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
 
 <a id="mirror-s-arc-rotor-finite-click-test"></a>
-
 [观察多少拍，能排除旋子只凭当前状态生成这条记录？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
 
 <a id="mirror-s-arc-click-bit-errors"></a>
-
 [如果观察者会记错一位，排除无辅助记忆的门表还需要读多久？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
 
 <a id="mirror-s-arc-reunion-spin-fringe"></a>
-
 [等固有时的两条路线会产生多深的干涉条纹？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
 
 <a id="mirror-s-arc-speed-permutation-spin"></a>
-
 [在同一条 S 导轨对调快段的位置，两只钟和矢量陀螺都能相同吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
 
 <a id="mirror-native-cyclic-spin-clock"></a>
-
 [读数从门字的哪一拍开始，会改变干涉仪对输运次序的判断吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
 
 <a id="mirror-native-three-axis-clock-semigroup"></a>
-
 [若把一次与两次的等价要求放在不同长度的弧上，可以得到哪些连续的三轴读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
 
 <a id="mirror-native-cyclic-corner-time"></a>
-
 [两种门词对所有输入的末端作用都相同，其较长路线的中点也能成为有限钟时的直角吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-corner-time)
 
 <a id="mirror-native-correlated-step-directions"></a>
@@ -922,6 +912,16 @@ $$
 - <a id="mirror-arc-octant-cyclic-spin-prime-landau"></a> [黎曼零点上的素数钟怎样读出一次门与两次门的带符号差别？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-cyclic-spin-prime-landau)
 - <a id="mirror-arc-octant-recursive-stop-budget"></a> [每次 $L=3\mapsto L'=0$ 都守恒一份预算，能否因此断定所有分支都会在有限帧数内结束？](appendix-g-octant-gate-area.md#mirror-arc-octant-recursive-stop-budget)
 - <a id="mirror-arc-octant-one-two-cut-zero-readout"></a> [在同一八分原胞上，一次正交切割与先后两次切割能读出同一个零点信号吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-one-two-cut-zero-readout)
+- <a id="mirror-arc-octant-four-signed-clock-curvatures"></a> [只保存两只模三寄存器，观察者还能读出哪些带符号的闭环钟差？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-four-signed-clock-curvatures)
+- <a id="mirror-arc-octant-free-four-spinor-loop"></a> [两只三元寄存器上全部可加钟差都为零，两条历史还可能相差一个旋量负号吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-free-four-spinor-loop)
+- <a id="mirror-arc-octant-rh-rational-curvature-inverse"></a> [能从黎曼零点上的正强度读回一个有理闭环钟差，包括它的符号吗？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-rh-rational-curvature-inverse)
+- <a id="mirror-arc-octant-identical-endpoint-prime-clock"></a> [完全相同的带符号末态能否携带不同的素数钟相位？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-identical-endpoint-prime-clock)
+- <a id="mirror-arc-octant-history-ihara-zeta"></a> [把不能再缩短的闭环当作素路径，原生门的历史图有什么精确显式公式？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-history-ihara-zeta)
+- <a id="mirror-arc-octant-ihara-phase-threshold"></a> [给历史图的一条边加上相位，哪些谱根还在原来的临界圆上？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ihara-phase-threshold)
+- <a id="mirror-arc-octant-ihara-four-flux-test"></a> [四个独立相位都开启时，几步闭环足以检验全部顶点谱根？](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ihara-four-flux-test)
+- <a id="mirror-arc-octant-unital-first-zero-floor"></a> [连续多次切割能把第一个零点从一个端口中完全消去吗？](appendix-g-octant-gate-area.md#mirror-arc-octant-unital-first-zero-floor)
+- <a id="mirror-arc-octant-adaptive-rational-dark-port"></a> [把选中的边地址带进下一帧，能否把一个正交端口精确调暗？](appendix-g-octant-gate-area.md#mirror-arc-octant-adaptive-rational-dark-port)
+- <a id="mirror-arc-octant-dark-port-address-bits"></a> [一帧有 64 个门号，跨帧后需要保留多少位才能精确调暗？](appendix-g-octant-gate-area.md#mirror-arc-octant-dark-port-address-bits)
 - <a id="mirror-arc-octant-zero-lift-berry-visibility"></a> [同一条八分球贝里回路怎样区分几何相位与谱钟的绕行符号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-zero-lift-berry-visibility)
 - <a id="mirror-arc-octant-fixed-clock-prime-resonances"></a> [固定总钟差 $\log6$，哪些中途切分留下素数偏差，移动多少会使它变号？](appendix-g-klein-octant-loop-calibration.md#mirror-arc-octant-fixed-clock-prime-resonances)
 - <a id="mirror-arc-native-reunion-sign-tag-visibility"></a> [两条原生弧都保持相干，为什么合并记录后仍可能看不见条纹？](appendix-g-native-population-clock-calibration.md#four-turn-gates-native-reunion-sign-tag-visibility)
