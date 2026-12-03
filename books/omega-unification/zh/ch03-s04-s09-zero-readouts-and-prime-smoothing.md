@@ -365,7 +365,7 @@ $$
 
 `MODEL` 取直达四分之一圆弧 $i\to k$ 与两段四分之一圆弧 $i\to j\to k$，分别记为路径 $x=0,1$。提升 $q_0=(1-j)/\sqrt2$ 与 $q_1=q_0e^{i\pi/4}$ 的 Hopf 端点都是 $k$，在 $\operatorname{span}_{\mathbb R}(1,i)$ 中的平方范数份额也都是一半。以 $q_0$ 为相干参考，将两路末端相位分别标定到载频和 $p$ 与 $p+\delta$，其中 $\varepsilon=1/64$、$\delta=\varepsilon/4$、$p=\log4-\varepsilon/2$。[八分球面圆弧的输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
-以经典 RH 为输入，每次按权重 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 抽取零点，再取绝对纵标 $w=|\gamma|$。正负纵标均按解析重数计入，总质量记为 $Z=\sum_\gamma H(\gamma)$。这里 $\operatorname{sinc}(u)=\sin(u)/u$，在零处取一。令 $a=\sin(w/2)$、$b_x=\sin((p+\delta x-1/2)w)$。给定 $w$，以概率 $r(w)\in[1/4,1]$ 让 $\sigma,\tau$ 共用一个公平符号，其余情形独立抽取两个公平符号。另用独立开关，以已知概率 $0<\lambda\le1$ 令 $\xi=\tau$，其余情形独立抽取公平符号 $\xi$。给定 $w$ 和这三个符号，独立抽取 $U,V,W\in\{-1,1\}$，条件均值分别为 $\sigma a,\tau b_x,\xi a$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+由[本书引用的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点均可写作 $1/2+i\gamma$。每次按权重 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 抽取零点，再取绝对纵标 $w=|\gamma|$。正负纵标均按解析重数计入，总质量记为 $Z=\sum_\gamma H(\gamma)$。这里 $\operatorname{sinc}(u)=\sin(u)/u$，在零处取一。令 $a=\sin(w/2)$、$b_x=\sin((p+\delta x-1/2)w)$。给定 $w$，以概率 $r(w)\in[1/4,1]$ 让 $\sigma,\tau$ 共用一个公平符号，其余情形独立抽取两个公平符号。另用独立开关，以已知概率 $0<\lambda\le1$ 令 $\xi=\tau$，其余情形独立抽取公平符号 $\xi$。给定 $w$ 和这三个符号，独立抽取 $U,V,W\in\{-1,1\}$，条件均值分别为 $\sigma a,\tau b_x,\xi a$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 `ARGUED` 前两位的边缘都是公平的，其联合律由 $\mathbb E(UV)=\mathbb E[r(w)ab_x]$ 决定。存在同一个合规的 $r(w)$ 使两路的这个矩相等。第三个探测器沿用第一个的载频，并通过开关复制第二个的符号，所以对每个允许的 $r(w)$ 都有 $\mathbb E(VW\mid w)=\lambda ab_x$。记 $D=\sum_\gamma H(\gamma)a(b_1-b_0)$，求和沿用同样的重数约定。积化和差后，显式公式中的素数幂项只来自 $4$。计入平滑项后，$0.081<D<0.082$，且 $2.87<Z<2.96$。
 
@@ -433,9 +433,23 @@ $$
 
 节点互异，前 $K$ 个多项式张成所有次数小于 $K$ 的多项式。把基数多项式 $\prod_{\ell\ne i}(x-x_\ell)/(x_i-x_\ell)$ 写成 $\sum_j a_{ij}T_j(x)$，便有 $w_i=\sum_j a_{ij} C_g(j\Delta)$。零时刻的归一化已知，故需 $K-1$ 个额外实数读数。如果只知支撑及归一化、各质量可在单纯形内部自由变化，则少于 $K-1$ 个固定线性读数会留下非零零和核向量。另知边缘质量时，有效未知量可能更少。
 
-若每个非零时刻的绝对读数误差至多为 $\epsilon$，估计 $w_i$ 的误差至多为 $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$。若读数误差可独立取号，这一界可以取到。误差放大倍数取决于增益和采样间距给出的节点。谱窗随高度移动时，即使增加读数，也可能难以辨认哪些槽位共用抽取。
+若每个非零时刻的绝对读数误差至多为 $\epsilon$，估计 $w_i$ 的误差至多为 $\epsilon\sum_{j=1}^{K-1}|a_{ij}|$。若读数误差可独立取号，这一界可以取到。误差放大倍数取决于增益和采样间距给出的节点。
 
-**擦去一个素数后的共用读数。** `MODEL / ARGUED` 从 $\{2,3,5,7\}$ 擦去一个已知素数，记余下三者为 $p<q<r$。每轮独立抽取两个正零点纵标 $\Gamma_0,\Gamma_1$，抽样权重是解析重数乘以 $W_T(\gamma)=(1-2|\gamma/T-3/2|)_+$。保留七个有向槽 $pq,pq,pq,qr,qr,qr,rp$ 的顺序。掩码由低位到高位为各槽指定一次抽取，末位固定为零，掩码与纵标独立。假定两端口共享安装相位及输运线因子，且素数 $j$ 处的校准因子为 $e^{2i\Gamma\log j}$。仪器从两个端口各自的无序读数取得平方比 $(z_i\overline{z_j})^2=e^{4i\Gamma\log(i/j)}$。匹配制备下，两条反射腰球路径逐槽同读，因为正交输运线的公共变号在端口比值中抵消。 [腰球路径与端口角色](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
+下面两个实验共用同一个折叠读数。对每个端口，分析器在 $0,\pi/8$ 两个设置下将角度为 $\phi_j$ 的输运线的无序平方份额转成 $e^{4i\phi_j}=z_j^2$，其中 $z_j=e^{2i\phi_j}$。假定两端口共用安装相位及输运线因子，平方比 $X=(z_i\overline{z_j})^2$ 消去这两项。在制备和分析器设置匹配时，反射腰球的一转与两转路径的正交到达线给出相同的折叠读数。[腰球路径与端口角色](appendix-a-waist-equal-time-designs.md#ou-waist-route-clock-port-roles)
+
+**用格拉姆矩阵与一个功率和估计两段延迟。** `MODEL / ARGUED / CERT` 以经典 RH 为输入，两段都采用首三个正纵标 $\gamma_i$，已知权重为 $(1/4,1/3,5/12)$，允许任意耦合。每段在受控延迟前后使用同一纵标和校准。将两段各自的 $X_{\mathrm{after}}\overline{X_{\mathrm{before}}}$ 建模为 $A=u e^{4ih_1\Gamma_1}$ 与 $B=v e^{4ih_2\Gamma_2}$，其中 $u,v$ 为固定但未知的单位相位，可随制备而变。取 $h_1,h_2\in[0.0822,0.0978]$，并限制 $|h_1-h_2|\le0.004$。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [纵标区间](appendix-a-cayley-label-information.md#ou-cayley-full-spectrum-gain)
+
+保留 $f=(1,A,B,AB)^\top$ 的精确带标签复格拉姆矩阵 $G=\mathbb E[ff^*]$。矩阵中与常数探针对应的条目分别给出两段的一次谐波功率。再用同一组权重 $w_i$ 取得一个实数读数，即二次谐波的功率和。
+
+$$
+R_k(h)=\left|\sum_i w_i e^{4ikh\gamma_i}\right|^2,\qquad T=R_2(h_1)+R_2(h_2).
+$$
+
+在这个延迟区间内，$R_1$ 严格凸，$R_2$ 严格递减。同一个一次谐波功率若对应两个不同的延迟，两者就夹住 $R_1$ 的最小点。这些小区间随功率提高而逐一套在外面，故 $R_2$ 在较大区间上的降幅严格更大。若两组不同的延迟都符合相同的 $G,T$，两段延迟必向相反方向改变，且各自跨过的区间有相同降幅。因此两区间重合，两种拟合只交换了延迟。逐坐标取中点，可把每段的误差控制在 $0.002$ 以内。
+
+在 $0.09045844$ 与 $0.09045847$ 之间有一个延迟 $a$，使 $R_1(a)=R_1(a+0.004)$。令两段独立抽取，并选相位使各段的复均值为正实数。这样 $(a,a+0.004)$ 与 $(a+0.004,a)$ 的整个格拉姆矩阵及功率和都相同，且共同格拉姆矩阵的最小特征值大于 $0.4595$。因此 $0.002$ 是精确的误差界。只保留格拉姆矩阵时，即使每种拟合的两段延迟在其内部相等，两种拟合也能相差超过 $0.01045563$。[延迟界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7370951773)
+
+**擦去一个素数后的共用读数。** `MODEL / ARGUED` 谱窗随高度移动时，即使增加读数，也可能难以辨认哪些槽位共用抽取。从 $\{2,3,5,7\}$ 擦去一个已知素数，记余下三者为 $p<q<r$。每轮独立抽取两个正零点纵标 $\Gamma_0,\Gamma_1$，抽样权重是解析重数乘以 $W_T(\gamma)=(1-2|\gamma/T-3/2|)_+$。保留七个有向槽 $pq,pq,pq,qr,qr,qr,rp$ 的顺序。掩码由低位到高位为各槽指定一次抽取，末位固定为零，掩码与纵标独立。取素数 $j$ 处的校准因子为 $e^{2i\Gamma\log j}$，则槽 $ij$ 给出平方比 $e^{4i\Gamma\log(i/j)}$。
 
 掩码 $7$ 的两个三槽组各用一次不同的抽取，掩码 $63$ 的两组共用一次抽取。末槽在两种掩码下都用 $\Gamma_0$。取前两组各自的首槽之积，记 $\varphi_T(t)=\mathbb E e^{it\Gamma_0}$。掩码 $7$ 给出 $\varphi_T(4\log(p/q))\varphi_T(4\log(q/r))$，掩码 $63$ 给出 $\varphi_T(4\log(p/r))$。当单次抽取的两条边相位在二维环面上取 Haar 均匀分布时，二者的整条记录同分布。
 
@@ -498,7 +512,7 @@ $$
 
 这是逐点不等式对正概率核取平均的结果。平滑主项保留指数矩，二次间隙得到方差修正。若使用两个独立的有界中心化位移，复合窗口的指数矩是两项之积，方差是两项之和。若两段复用同一个等概率正负号，分别移动 $\pm a,\pm b$，复合窗口的指数矩为 $\cosh((a+b)/2)$，方差为 $(a+b)^2$。独立时这两项分别为 $\cosh(a/2)\cosh(b/2)$ 与 $a^2+b^2$。将路径时钟的偏移识别为这里的 $S$ 是另加的仪器假设。 对四面体对称制备的三次指针，指定正权实验的跨高度平均使反演的最坏误差增益升至约 $14.01458$ 倍。[指针标定与素数幂复算](appendix-a-native-haar-moment-denominators.md#ou-native-cubic-prime-averaging)
 
-**有纵坐标误差时的两次标定读数（手工推导，`ARGUED`）。** 以经典 RH 为输入，每个正纵坐标 $\gamma$ 按重数计入。把它移到正实数 $f(\gamma)$，保留原权重 $2/(\gamma^2+1/4)$，并要求 $|f(\gamma)-\gamma|\leq\pi/[3\log\max(2,\gamma)]$。在归一化差额 $M-e^{-t/2}U(e^t)$ 的显式零点和中，以 $\cos(tf(\gamma))$ 代替 $\cos(t\gamma)$。取固定 $h>0$，在 $t=y\pm hye^{-y/2}$ 各读一次并取平均，两次使用同一组重建高度。
+**有纵坐标误差时的两次标定读数（手工推导，`ARGUED`）。** 由[经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，共轭零点 $1/2\pm i\gamma$ 的配对权重为 $2/(\gamma^2+1/4)$。每个正纵坐标按重数计入。把它移到正实数 $f(\gamma)$，保留原权重 $2/(\gamma^2+1/4)$，并要求 $|f(\gamma)-\gamma|\leq\pi/[3\log\max(2,\gamma)]$。在归一化差额 $M-e^{-t/2}U(e^t)$ 的显式零点和中，以 $\cos(tf(\gamma))$ 代替 $\cos(t\gamma)$。取固定 $h>0$，在 $t=y\pm hye^{-y/2}$ 各读一次并取平均，两次使用同一组重建高度。
 
 在中心时刻 $y$，高度不超过 $e^{y/3}$ 的相位都可以移到 $2\pi$ 的整数倍。在 $\gamma=e^{y/3+u}$、$u>0$ 处，容许的最大相位位移距半圈还差 $\delta=\pi u/(y/3+u)$。残余代价的角平均为 $(\delta-\sin\delta)/\pi$，在 $\delta$ 趋零时按三次方衰减。加权零点计数给出首项系数 $\frac{3\pi}{2}\int_0^\infty u^3e^{-u}\,du=9\pi$。在每个充分靠后的单位窗 $[Y,Y+1]$ 内，除去由原零点谱决定、总长度为 $O(Y^8e^{-Y/3})$ 的例外集，平均差额的下确界渐近于 $9\pi e^{-y/3}/y^2$。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7365494068)
 
