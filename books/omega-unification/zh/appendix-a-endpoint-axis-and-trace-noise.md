@@ -547,6 +547,95 @@ $$
 
 **与 TFT 的同一代数组件。** [已出版的三输入运算](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition) $XY^{-1}Z$ 在矩阵表示中是 $SU(2)$ 的 $XY^\dagger Z$、$SO(3)$ 的 $XY^{\mathsf T}Z$。对供应的旋子取 $X=I,Y=U_r,Z=V_t$；在当前 Pauli 约定下，相对旋子 $(s,z)$ 满足 $s=w^2+a^2\kappa$、$z=wa(t-r)+a^2(r\times t)$。依旋子到旋转的符号约定，探针为 $\pm2sz$；相同第一矩使其平均成为 $\pm2sa^2A(u\times v)$，正是上面保留的有向面积；反向乘积可改变叉积项符号，其模相同。这里仅使用供应值及共同共轭，不把该代数恒等式当成额外逆路线访问、实验实现或算法运行时间结论。
 
+## 原生标架概率的有限精度 {#ou-body-native-frame-probability-precision}
+
+`MODEL / ARGUED` 精确实数调权在有限概率算术下能容忍多大误差？在上述可预选确定块长的模型中，普通权重误差的充分尺度为 $\delta=o(\min\{ma,1\})$；若每条路线各自的一阶矩保持原值，则放宽为 $\delta=o(1)$。下面的原生实验检验这两个完整过程尺度，并把近似精度与精确边缘相等的算术条件分开。
+
+**逐假设的完整过程界。** 固定已知路线、理想标架律 $\mu$ 和近似律 $\nu$，令 $\delta=\operatorname{TV}(\mu,\nu)$、$\theta=\arcsin a$。两律均在两个假设下相同；每块开始前独立重抽一次，并独立于全部入块记忆。日程预选，$L_j\le2m$、$\sum_jL_j=N$，策略保留前节的辅助系统、全部仪器记录与反馈。原生门仍只供应共同共轭，普通路线调用另行供应。
+
+对同一策略，记第 $h$ 个假设下最终状态为 $\rho_h^\nu,\rho_h^\mu$，并记 $D_h=\frac12\|\rho_h^\nu-\rho_h^\mu\|_1$。在长 $L$ 的块中，把全部调用角换成 $t$，沿用 $T_{h,R}(t)$。零角块 $T_h(0)$ 与 $R$ 无关；由 $\|\nu-\mu\|_1=2\delta$、$\|T'_{h,R}(t)\|_\diamond\le2L$，
+
+$$
+\begin{aligned}
+\left\|\int T_{h,R}(\theta)\,d(\nu-\mu)(R)\right\|_\diamond
+&=\left\|\int[T_{h,R}(\theta)-T_h(0)]\,d(\nu-\mu)(R)\right\|_\diamond\\
+&\le4\delta L\theta,\qquad
+D_h\le\min\{1,2\delta N\theta\}.
+\end{aligned}
+$$
+
+后一式逐块替换平均信道并用收缩性得到，覆盖任意跨块量子记忆；任一固定末次测量的输出 TV 也满足同一界。若 $\mathbb E_\nu Ru=\mathbb E_\mu Ru$ 且 $\mathbb E_\nu Rv=\mathbb E_\mu Rv$，零点一阶导数的每项线性于相应路线轴，故其有符号积分为零。再减去 $\theta T'_{h,R}(0)$，由逐点 $\|T''_{h,R}(t)\|_\diamond\le4L^2$ 的积分余项得
+
+$$
+\begin{aligned}
+\|\overline T_h^\nu-\overline T_h^\mu\|_\diamond&\le4\delta L^2\theta^2,\\
+D_h&\le\min\left\{1,2\delta\theta^2\sum_jL_j^2\right\}
+\le\min\{1,2\delta\theta^2\min(2mN,N^2)\}.
+\end{aligned}
+$$
+
+等先验风险是两个事件概率的平均，故同一界也控制风险的绝对变化；对共同允许的全部策略及预选日程取下确界，仍控制 $|R_\nu^*(N,m)-R_\mu^*(N,m)|$。在 $N=O(\max\{a^{-1},(ma^2)^{-1}\})$ 上，分别代入得到开头的两个充分条件，一致于 $m\ge1$。它们比较同一假设在两律下的完整过程。
+
+较弱条件 $\mathbb E_\nu Ru=\mathbb E_\nu Rv$ 只匹配近似律内部的两路线均值。若理想律具有相等边缘，且每次调用独立刷新，则信道多项式给出
+
+$$
+\overline{\mathcal C}_v^\nu-\overline{\mathcal C}_u^\nu
+=a^2\int(\mathcal P_{Rv}-\mathcal P_{Ru})\,d(\nu-\mu)(R),\qquad
+\|\overline{\mathcal C}_v^\nu-\overline{\mathcal C}_u^\nu\|_\diamond\le4\delta a^2.
+$$
+
+因此任意 $N$ 次独立新标架调用的两标签输出半迹距至多 $\min\{1,2N\delta a^2\}$。这是路线泄漏界；它不保证逐假设接近理想过程，也不覆盖长共享块。对 $0<a<1$，精确单调用相等还需前节的第二矩相等。
+
+**普通误差尺度的原生见证。** 取 $\mu$ 为均匀 $T$、$\nu=(1-q)\mu+q\delta_I$，则 $\delta=11q/12$。取 $u=-e_z$、$v=e_y$，或实际分支的 $u=-e_z,v\to e_y$，并选单位 $b_0\perp u,v$。只选待测调用，在 $N$ 个独立刷新的单调用块间复用同一比特，这是允许的确定日程。均匀 $T$ 的 Bloch 信道为 $\lambda I$，$\lambda=1-4a^2/3$；近似律在路线轴 $n$ 下为 $(1-q)\lambda I+q\operatorname{Rot}_n(\pm2\theta)$。取共同相位约定，在 $n^\perp$ 上的复本征值及两路线的输出半迹距为
+
+$$
+z=(1-q)\lambda+qe^{2\mathrm i\theta},\qquad
+D_\nu^{\rm route}=|z|^N|\sin(N\arg z)|\sqrt{\frac{1-\kappa}{2}}.
+$$
+
+确切地，两 Bloch 输出为 $|z|^N[\cos(N\arg z)b_0\pm\sin(N\arg z)n\times b_0]$；相减后取长度的一半即上式，反相位约定只共轭 $z$。令 $B=\max\{a^{-1},(ma^2)^{-1}\}$、$N=\lfloor cB\rfloor$、$q=d\min\{ma,1\}$，其中固定 $0<c,d\le1/4$。一致于 $q$，$\arg z=2qa(1+O(a^2))$，故 $N\arg z\to2cd$；又 $|z|\ge\operatorname{Re}z\ge1-2a^2$、$Na^2\le c$。于是当 $\kappa\to0$ 时
+
+$$
+\liminf_{a\downarrow0}D_\nu^{\rm route}
+\ge e^{-2c}\sin(2cd)/\sqrt2>0.
+$$
+
+理想律在此新鲜调用日程下的两标签过程相同。取达到路线半迹距的测量，再用 TV 三角不等式，得到 $\max_hD_h\ge D_\nu^{\rm route}/2$。因此 $\delta\asymp\min\{ma,1\}$ 已可造成不消失的完整过程差异，检验了普通误差充分尺度的锐性。
+
+**保持两个原始均值的见证。** 改取 $\nu=(1-q)\mu+q\operatorname{Unif}(V_4)$，$0<q\le1/2$。此时 $\delta=2q/3$，且两律均有 $\mathbb ER=0$。取 $k=\min\{m,\lfloor1/a\rfloor\}$、$J=\lceil c/(k^2a^2)\rceil$。每个新块重置输入为 $+z$，连续调用待测 $k$ 次后测 $z$；总调用数 $Jk\asymp_c B$，块长不超过 $2m$。令 $s^2=\sin^2(k\theta)$；对 $u=\pm e_z,v=e_y$，近似律的负号概率为
+
+$$
+p_0=\tfrac23(1-q)s^2,\qquad p_1=(\tfrac23+\tfrac q3)s^2.
+$$
+
+这是因为均匀 $T$ 给每根坐标轴质量 $1/3$，而 $V_4$ 保持 $z$ 轴、把 $y$ 轴留在其垂直面。实际 $u=-e_z$ 时同理有 $p_1-p_0=q(1-v_z^2)s^2$，且 $v_z\to0$。理想律下两概率均为 $2s^2/3$。对事件“全部 $J$ 次测量为正”，均值定理给出某个 $\xi\in[p_0,p_1]$ 使
+
+$$
+(1-p_0)^J-(1-p_1)^J
+=J(p_1-p_0)(1-\xi)^{J-1}=\Omega_c(q).
+$$
+
+为核对一致常数，$k\theta\le1+O(a^2)$，故 $s^2\asymp k^2a^2$、$Js^2\asymp_c1$；又 $p_1\le5/6$、$Jp_1=O_c(1)$，所以 $(1-p_1)^{J-1}\ge\exp(-6Jp_1)$ 有正下界。三角不等式再次给出 $\max_hD_h=\Omega_c(q)$。此例证明保持原始均值后的 $O(\delta)$ 完整过程尺度也为锐阶；两个见证都不声称全局优化 Bayes 风险差具有相同下界。
+
+**有限概率算术与精确相等。** 将十二个目标概率乘 $2^b$、逐项向下取整，再把缺少的计数依小数余数从大到小补齐，得到总和为 $2^b$ 的非负整数计数。每项概率误差至多 $2^{-b}$，故 TV 至多 $6\cdot2^{-b}$，且用 $b$ 个公平比特即可精确抽取所得律。在已有 RH 标定 $a\asymp\gamma^{-4}$ 上，完整过程误差消失的充分精度为
+
+$$
+2^{-b}=o(\min\{m\gamma^{-4},1\});\qquad
+m=1:\quad b-4\log_2\gamma\longrightarrow+\infty.
+$$
+
+这是最坏预算的充分位精度，不是每个实例的必要位数；普通舍入也不自动保均值。精确角度与路线供应仍是独立前提。
+
+有界公平比特还存在精确实现障碍。固定 $u=-e_z$、不平行的 $v$ 与 $0<a<1$。记 $\beta_k=\sum_s p(D_sC^k)$，并令非零实零和向量 $d_i=u_i^2-v_i^2$。由前节的对角第二矩公式，边缘相等迫使 $\sum_k\beta_kd_{i+k}=0$（下标模三）。取 $\omega=e^{2\pi\mathrm i/3}$；非零实零和三元组满足 $\sum_i d_i\omega^i\ne0$，因为该和为零时实、虚部分迫使三个坐标相等，零和又使其全零。循环 Fourier 变换因此迫使 $\sum_k\beta_k\omega^k=0$，即 $\beta_0=\beta_1=\beta_2=1/3$。固定或最多 $b$ 个公平比特的每项概率均为二进有理数，三个移位类的质量不可能为 $1/3$。这不妨碍用拒绝采样精确生成均匀三元选择，从而精确抽取均匀 $T$。
+
+最后，精确有理权重与有限二进位应区分。把前节法向量改记为 $\mathcal N=(u-v)\times(\phi(u)-\phi(v))$，以区别调用数 $N$。在实际分支 $\mathcal N\ne0$、$\mathcal N\cdot(u\times v)\ne0$ 时，存在精确边缘相等且严格提高两调用首项的有理律，当且仅当 $\mathbb R\mathcal N$ 含非零有理向量。证明如下：上述移位质量及四符号的特征标反演给出
+
+$$
+p(D_sC^k)=\frac{1/3+\sum_i s_i A_{i,i+k}}4,\qquad A=\mathbb ER.
+$$
+
+第一矩与非对角第二矩相等分别要求 $A(u-v)=0$、$A(\phi(u)-\phi(v))=0$，所以 $A$ 的每行均平行于 $\mathcal N$。有理概率使 $A$ 有理；严格增益又要求 $A(u\times v)\ne0$，故必有非零有理行。反之，将该直线上的一个非零有理行缩小到绝对坐标均小于 $1/3$，作为 $A$ 的唯一非零行；反演式给出正有理概率，两个矩条件成立，且 $A(u\times v)\ne0$。实际 $\mathcal N$ 是否射影有理仍未知；这项精确算术条件与前面的近似精度界各自独立。
+
 ## 弱支轴向零点的长墙过渡 {#ou-body-intrinsic-tip-unequal-wall}
 
 `ARGUED` 在弱支构造中取正的法向腿角比例 $X,M,Y$，沿用三分量输运计算的有向登记。记 $L=\log(1/\epsilon)$，以 $V$ 表示精确相对输运的反对称向量。近恒等的单位旋子提升为 $q=w+\mathbf v$，满足 $V=2w\mathbf v$。记 $\chi$ 为使用公共返回腿的两条端点轴读数之差。因各闭路输运均为 $I+O(\epsilon^2)$，它与 $e\cdot V$ 相差 $O(\epsilon^4)$。[不等法向腿角](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)
