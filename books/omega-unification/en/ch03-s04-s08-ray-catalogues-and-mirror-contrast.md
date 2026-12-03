@@ -919,6 +919,18 @@ Three orthogonal windows suffice. Their $w_1+w_2+w_3=1$. Among sums of three cho
 
 Retain adjacent ticks on the same branch $h$. In a fixed oriented coordinate frame, first read $J_m=X_{m,z}(X_{m,x}X_{m+1,y}-X_{m,y}X_{m+1,x})$. The squared planar radius is two. For each $h$ its orientation sign on the plane equals its height sign, so their product is one. Since $z^2=(-7-24k)/25$, we obtain $J_m=-48\delta/25$. Now retain a shared sign reference for the spinors and read $L_m=\operatorname{Re}(\overline{q_m}q_{m+1})=\operatorname{Re}g=-3\sigma/5$. A simultaneous sign change at both ticks preserves the inner product. Independent choices of sign at the two ticks lose this reading. The pair $(J_m,L_m)$ recovers the direction and the coherently recorded lift choice separately. The first reading uses spatial directions and the second uses a spinor reference.
 
+<a id="mirror-arc-rational-clock-phase-sign-decoder"></a>
+
+**Does the magnitude of the local speed gap identify the faster segment?** `ARGUED` In the [native reversal-gate experiment](#mirror-arc-native-clock-spectrum-height-doubling), the signed difference is $v_B^2-v_A^2=4\mu^2F$. For any rational unit spinor, write the observed dimensionless gap as a positive reduced fraction $|F|=u/v$. Both integers are odd, and
+
+$$
+F=+u/v\quad\Longleftrightarrow\quad u\equiv-v\pmod4 .
+$$
+
+Every preparation has an odd-height representative giving the same vector. At such a height $h$, the signed numerator $N=h^2F$ satisfies $N\equiv3\bmod4$. If $F>0$ then $h^2u=Nv$, giving $u\equiv-v\bmod4$. For $F<0$ one obtains $u\equiv v\bmod4$. The reduced denominator divides the odd square $h^2$, and the numerator is odd, so the two tests are mutually exclusive. The exact unsigned reading suffices even when the preparation height is unknown.
+
+If the observer knows the odd height $h$, possible magnitudes are odd integers divided by $h^2$. Distinct values are separated by at least $2/h^2$, so absolute error strictly below $1/h^2$ permits nearest-value decoding. At $h=3$ both $N=-9$ and $N=11$ occur. An error radius of $1/9$ admits their common midpoint. If heights are unrestricted, the magnitudes of positive and negative readings are both dense in $(0,3)$. Indeed rational stereographic parameters give a dense set of unit spinors, and the continuous function $q\mapsto\ell\cdot R_q\ell$ ranges over $[-3,3]$. The ordering recovered from exact rational data therefore has no uniform positive error tolerance over unbounded heights.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
