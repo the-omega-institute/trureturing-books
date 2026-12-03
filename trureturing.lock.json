@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e534679b98dd904f42e2b320b3a755ed0bde0174",
-  "pinned_at": "2026-12-03T21:49:45Z",
+  "commit": "97be6150ea27d5693f8c9d93a1d5976565afedad",
+  "pinned_at": "2026-12-03T22:07:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2023,6 +2023,32 @@
       "statement_id": "sha256:27ce47ad5dee5e7a90f06e7820ea24b25b759b9603aac17b13bf4e8d42902bab",
       "line": 236,
       "signature": "theorem fixed_last_depth_classification {b : ℝ} (hb : b ∈ Ioc (0 : ℝ) 1) : let D (a t : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.pole_balance_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 412,
+      "signature": "theorem pole_balance_first_correction (k : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanVaryingEndpointThresholdCorrection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanVaryingEndpointThresholdCorrection.scaled_integral_first_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:82a2b5177f6561d0b153fd0fb226c203fe50bdf7f69a20337678383bb3b464ee",
+      "line": 351,
+      "signature": "theorem scaled_integral_first_correction (k : ℕ) : let I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
