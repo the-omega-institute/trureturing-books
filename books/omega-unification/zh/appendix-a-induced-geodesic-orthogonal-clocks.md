@@ -398,6 +398,8 @@ $$
 
 同一六支带符号端点的终点标架角在 $\gamma^{-2}$ 阶的纯标定误差下失去分离。仅保留锐角端点时，标架角允许的相对标定误差趋于一。S 弧时间的共同正比例系数会乘到两种直达时间半径上。 [端点与 S 弧复算](../replay/two-coarsenings-clock-and-frame.py)
 
+在带符号球面上，直角初态与近直角初态可有相同的直达重合和相对旋转角。原生门约束及直达切向输运提供进一步的检验。 [近直角接合的端点与标架读数](appendix-a-near-right-corner-readouts.md)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

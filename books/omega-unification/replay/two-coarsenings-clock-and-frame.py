@@ -1,5 +1,7 @@
 """Check the transported frame angles of both one-corner coarsenings."""
 
+from fractions import Fraction
+
 from flint import acb, arb, arb_mat, ctx
 
 
@@ -281,11 +283,177 @@ def verify_transport_calibration():
 
 
 
+def compare_coarse_routes(waypoints, identity):
+    q0, q1, q2, q3 = waypoints
+
+    coarse_left = rotate_along_leg(q2, q3, identity) * rotate_along_leg(q0, q2, identity)
+    coarse_right = rotate_along_leg(q1, q3, identity) * rotate_along_leg(q0, q1, identity)
+    return coarse_left * coarse_right.transpose()
+
+
+def verify_near_right_collision(height):
+    z = 1 / (2 * height)
+    t = (1 - z * z) / (1 + z * z)
+    s = 2 * z / (1 + z * z)
+    eta = z / arb(3).sqrt()
+    square = eta**2
+    beta = 4 * eta * (1 - 2 * square) * (1 + 4 * square - 3 * square**2) / (1 + square)**3
+    axis = (t - eta * (1 + t) * beta) / (1 - beta**2).sqrt()
+    assert 0 < axis < 1
+
+    identity = arb_mat([[int(row == column) for column in range(4)] for row in range(4)])
+    q1, middle, first_tangent, perpendicular = (
+        arb_mat([[int(row == column)] for row in range(4)]) for column in range(4)
+    )
+    q2 = t * q1 + s * middle
+    sin_outer = arb(3).sqrt() / 2
+    q0 = q1 / 2 + sin_outer * first_tangent
+    backward = (q1 - t * q2) / s
+
+    def terminal(corner_cosine, axis_dot):
+        tangent = corner_cosine * backward + (1 - corner_cosine**2).sqrt() * (
+            axis_dot * first_tangent + (1 - axis_dot**2).sqrt() * perpendicular
+        )
+        return q2 / 2 + sin_outer * tangent
+
+    reference = terminal(arb(0), t)
+    perturbed = terminal(beta, axis)
+    terminal_pair = (reference, perturbed)
+    rotations = [compare_coarse_routes((q0, q1, q2, q3), identity) for q3 in terminal_pair]
+    traces = [sum(rotation[index, index] for index in range(4)) for rotation in rotations]
+    assert traces[0].overlaps(traces[1])
+    assert all(dot(q0, q3).overlaps(t) and dot(q2, q3).overlaps(arb(1) / 2)
+               for q3 in (reference, perturbed))
+    exact = (1 + square * t) / (1 + square)
+    assert traces[0].overlaps(4 * exact**2)
+    grouped = dot(q1, perturbed)
+    assert grouped > t / 2
+    raw = grouped - t / 2
+    assert raw.overlaps(sin_outer * s * beta)
+    assert abs(raw * height**2 - 1) < 1 / height**2
+    clock = (grouped / (t / 2)).log()
+    arc_time = (t / 2).acos() - grouped.acos()
+    assert abs(clock * height**2 - 2) < 3 / height**2
+    assert abs(arc_time * height**2 - 2 / arb(3).sqrt()) < 3 / height**2
+
+    scalar_base = (1 + square * t) / (1 + square)
+    scalar_slope = -eta * (1 - t) * (1 - 2 * square) / (3 * (1 + square)**2)
+    angular_slope = -2 * scalar_slope / (1 - scalar_base**2).sqrt()
+    assert abs(-scalar_slope / (2 * eta**3) - 1) < 8 * square
+    assert abs(angular_slope * arb(3).sqrt() / (2 * eta) - 1) < 8 * square
+
+    numerator = 1 + square * t
+    linear = eta * (1 + t / 2) / (arb(3) / 2)
+    turning_corner = (numerator * eta - linear * (1 + square)) / (linear * eta)
+    assert 0 < turning_corner < beta
+    assert abs(turning_corner / (2 * eta) - 1) < 10 * square
+    scalar_turn = (numerator + linear * turning_corner) / (
+        (1 + square) * (1 + square + 2 * eta * turning_corner)
+    ).sqrt()
+    assert abs((scalar_base - scalar_turn) / (2 * square**2) - 1) < 20 * square
+    angle_increase = 2 * (scalar_turn.acos() - scalar_base.acos())
+    assert abs(angle_increase / ((8 - 4 * arb(3).sqrt()) * square) - 1) < 30 * square
+
+    residual_axis = t - eta * (1 + t) * beta
+    transverse_component = (1 - beta**2 - residual_axis**2).sqrt()
+    projected_axis = (arb(8) / 9 - square).sqrt()
+
+    direct_components = []
+    for q3, rotation, corner in zip(terminal_pair, rotations, (arb(0), beta), strict=True):
+        direct = (q0 - t * q3) / s
+        rotated_dot = dot(direct, rotation * direct)
+        normal_gram = 1 - corner**2 - (t - eta * (1 + t) * corner)**2
+        vector_square = (1 - t)**2 * normal_gram / (
+            16 * (1 + t / 2) * (1 + t / 2 + sin_outer * s * corner)
+        )
+        assert rotated_dot.overlaps(2 * exact**2 - 1 + 2 * vector_square)
+        direct_components.append((rotated_dot, (vector_square / (1 - exact**2)).sqrt()))
+    direct_gap = direct_components[0][0] - direct_components[1][0]
+    axis_gap = direct_components[0][1] - direct_components[1][1]
+    assert direct_gap > 0 and axis_gap > 0
+    assert abs(direct_gap / (576 * square**4) - 1) < 100 * square
+    assert abs(axis_gap / (12 * eta**3) - 1) < 100 * square
+
+    denominator = 1 + square
+    sigma = 2 * eta * numerator / linear - denominator
+    frame_scale = linear**2 / (4 * square * denominator)
+    tangent_scale = (1 - t)**2 * denominator / (16 * (1 + t / 2)**2)
+    quadratic_gram = -(1 + (eta * (1 + t))**2)
+    linear_gram = 2 * t * eta * (1 + t)
+    leading = quadratic_gram / (4 * square)
+    shifted_middle = linear_gram / (2 * eta) - quadratic_gram * denominator / (2 * square)
+    shifted_constant = (
+        1 - t**2 - linear_gram * denominator / (2 * eta)
+        + quadratic_gram * denominator**2 / (4 * square)
+    )
+    determinant = shifted_constant - leading * sigma**2
+    assert determinant > 0
+    assert abs(determinant / (36 * square) - 1) < 100 * square
+    frame_gain = shifted_constant / (2 * eta * frame_scale * determinant)
+    tangent_gain = -sigma**2 / (2 * eta * tangent_scale * determinant)
+    assert abs(-72 * eta**5 * frame_gain - 1) < 100 * square
+    assert abs(-72 * eta**7 * tangent_gain - 1) < 100 * square
+    for corner in (arb(0), beta / 4, beta / 2, beta, -beta / 4):
+        shifted = denominator + 2 * eta * corner
+        frame_square = (numerator + linear * corner)**2 / (denominator * shifted)
+        normal_gram = 1 - corner**2 - (t - eta * (1 + t) * corner)**2
+        direct_vector_square = tangent_scale * normal_gram / shifted
+        inferred = (
+            shifted_constant * (frame_square / frame_scale - 2 * sigma)
+            - sigma**2 * (direct_vector_square / tangent_scale - shifted_middle)
+        ) / determinant
+        assert ((inferred - denominator) / (2 * eta)).overlaps(corner)
+
+    for numerator in (-1, 1):
+        indicated_dot = arb(numerator) / 3
+        for orientation in (-1, 1):
+            actual_dot = (
+                indicated_dot * residual_axis
+                + orientation * projected_axis * transverse_component
+                - eta * beta
+            )
+            distance = abs(actual_dot - indicated_dot)
+            assert 5 * eta / 2 < distance < arb(1) / 6
+    return beta, clock
+
+
+def verify_uniform_native_bounds():
+    p_max = Fraction(1, 2000)
+    t_low = Fraction(99, 100)
+    lambda_low = Fraction(199, 100)
+    beta_low = Fraction(39, 10)
+    beta_high = Fraction(41, 10)
+    assert (1 - 3 * p_max) / (1 + 3 * p_max) > t_low
+    assert 12 / (1 + 3 * p_max)**2 > 11
+    assert 2 / (1 + 3 * p_max) > lambda_low
+    assert 4 * (1 - 2 * p_max) / (1 + p_max)**3 > beta_low
+    assert 4 * (1 + 4 * p_max) < beta_high
+    assert 2 * t_low * lambda_low * beta_low > 15
+    assert (1 + 4 * p_max) * beta_high**2 < 17
+    assert 12 + 4 * beta_high < 29
+    assert (6 + 2 * beta_high) / 3 + beta_high < 9
+    assert 9 * (Fraction(8, 9) - p_max) > Fraction(14, 5)**2
+    assert Fraction(14, 5) - Fraction(9, 40) > Fraction(5, 2)
+    assert Fraction(29, 2000) < (Fraction(1, 6) - 9 * p_max)**2
+    assert 12 * p_max < Fraction(1, 10)**2
+
+
+def verify_near_right_readouts():
+    verify_uniform_native_bounds()
+    for index in (1, 16, 128):
+        beta, clock = verify_near_right_collision(acb.zeta_zero(index).imag)
+        print(f"zero {index}: corner discrepancy {beta.str(14)}, coarse log gap {clock.str(14)}")
+    for height in (arb(100), arb(1000), arb(10000)):
+        verify_near_right_collision(height)
+    print("Arb checked the continuous collision, inverse sensitivity and clocks. Rational bounds exclude its native realization.")
+
+
 def main():
     ctx.prec = 280
     verify_fixed_outer_domain()
     verify_branch_resolution()
     verify_transport_calibration()
+    verify_near_right_readouts()
     verify_angles((arb(1)/5,arb(3)/8,arb(2)/7))
     verify_angles((arb(1)/7,arb(3)/10,arb(1)/7))
     for orientation in (-1,1):

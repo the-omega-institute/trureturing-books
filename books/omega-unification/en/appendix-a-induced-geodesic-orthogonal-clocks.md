@@ -398,6 +398,8 @@ $$
 
 The angle of the terminal frame in the same six signed branches exhausts its pure calibration allowance at order $\gamma^{-2}$. Its acute-only counterpart permits relative calibration error tending to one. A common positive S-arc time scale multiplies both direct time radii. [Direct endpoint and S-arc replay](../replay/two-coarsenings-clock-and-frame.py)
 
+A direct endpoint overlap and relative rotation angle can agree for a right and a near-right preparation on the signed sphere. The native gate restriction and the transport of the direct tangent give two further tests. [Endpoint and frame readouts near a right corner](appendix-a-near-right-corner-readouts.md)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
