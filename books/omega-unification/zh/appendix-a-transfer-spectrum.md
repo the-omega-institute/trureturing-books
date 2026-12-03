@@ -712,7 +712,7 @@ $$
 
 ### 用两臂读数标定共同尺度与恢复倒数谱对 {#sec-ou-appa-two-arm-reciprocal-pairs}
 
-**效率未知时的参考点击（手工推导，ARGUED）。** 采用临界线定理 [@thm-ou-ch03-imported-rh]。固定截至 $T$ 的已知正零点高度目录，至少含两个不同高度，按解析重数计入，并以 $C_T=\sum_{0<\gamma\le T}\gamma^{-2}$ 归一化逆平方权重。共同尺度为 $A>0$，取已知设置 $u=\sqrt{18}A$，令 $r_u(\gamma)=\gamma^2/(\gamma^2+u^2)$、$m_j=\mathbb E[r_u^j]$。第一矩即参考预解式 $C_T^{-1}\sum_{0<\gamma\le T}(\gamma^2+u^2)^{-1}$。对于全谱，由配对对数导数得到 $m_1=\xi'(1/2+u)/(2u\xi(1/2+u)C_\infty)$，其中 $C_\infty=\xi''(1/2)/(2\xi(1/2))$。第二矩为 $m_1+(u/2)m_1'(u)$。[共享算术钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+**效率未知时的参考点击（手工推导，ARGUED）。** 采用临界线定理 [@thm-ou-ch03-imported-rh]。固定截至 $T$ 的已知正零点高度目录，至少含两个不同高度，按解析重数计入，并以 $C_T=\sum_{0<\gamma\le T}\gamma^{-2}$ 归一化逆平方权重。设 $A>0$ 为待标定的共同尺度。已登记的倍率为 $\sqrt{18}$，相应的未知有效尺度为 $u=\sqrt{18}A$，令 $r_u(\gamma)=\gamma^2/(\gamma^2+u^2)$、$m_j=\mathbb E[r_u^j]$。第一矩即参考预解式 $C_T^{-1}\sum_{0<\gamma\le T}(\gamma^2+u^2)^{-1}$。对于全谱，由配对对数导数得到 $m_1=\xi'(1/2+u)/(2u\xi(1/2+u)C_\infty)$，其中 $C_\infty=\xi''(1/2)/(2\xi(1/2))$。第二矩为 $m_1+(u/2)m_1'(u)$。[共享算术钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
 
 每对实验臂共抽取一次高度。给定高度，两次理想点击独立发生，概率均为 $r_u(\gamma)$。每次点击以未知共同效率 $0<\eta\le1$ 保留，两个保留事件彼此独立，并且独立于高度与两次理想点击。记录保留的点击数 $K$，包括零次点击。于是 $a=\mathbb E[K]/2=\eta m_1$、$b=\Pr(K=2)=\eta^2m_2$。比值 $R=b/a^2$ 消去效率。对核函数求导得到
 
