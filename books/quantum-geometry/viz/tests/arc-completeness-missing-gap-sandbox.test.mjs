@@ -8,7 +8,7 @@ const CARDS = [
   ['complete-prime-rotor-spherical-filling', 'fill', 3, 'roFill', '323/325'],
   ['missing-odd-prime-clifford-24-cage', 'cage', 5, 'roCage', '· 24 · 6 · 12/13'],
   ['missing-transverse-and-conjugate-collapse', 'collapse', 4, 'roCollapse', 'detGram3 = 0'],
-  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σ e_λ = 3 · 3/6 · d₁e_λ = 3']
+  ['missing-bridge-arc-holonomy-and-dag-gap', 'bridge', 4, 'roBridge', 'Σe = 3']
 ];
 const OMEGA = 'D5/S3/Quantum/AURICOmega/';
 const LEAN = [
@@ -205,7 +205,7 @@ for (const [station, [p, q]] of [[1, 1], [3, 4], [1, 2], [1, 3], [0, 1]].entries
   const radius = Math.sin(2 * Math.atan2(p, q));
   const volumeProxy = radius ** 3;
   const gram = gramDet([[1, 0, 0, 0], [1, 1, 0, 0], [denominator, q ** 2 - p ** 2, numerator, 0]]);
-  check(`conjugate aperture ${p}/${q} gives radius, cubic volume proxy and detGram3 = R²/4`,
+  check(`conjugate aperture ${p}/${q} gives radius, cubed waist radius and detGram3 = R²/4`,
     collapse.mode === 'conjugate' && collapse.k === station && close(spindle.R, radius)
     && close(spindle.V, volumeProxy) && close(spindle.gram, gram) && close(gram, radius ** 2 / 4)
     && equalsFraction(spindle.exact.nu, p, q) && equalsFraction(spindle.exact.R, numerator, denominator)
@@ -231,7 +231,37 @@ for (const [station, quarters] of [4, 3, 2, 1, 0].entries()) {
     && same(bridge.g, lifted) && same(bridge.locked, locked) && bridge.back === lifted[0] + loop
     && equalsFraction(bridge.exact.lam, quarters, 4) && equalsFraction(bridge.exact.loop, loop * 4, 4)
     && equalsFraction(bridge.exact.face, (edges[2] - differences[2]) * 4, 4)
-    && (await readout('roBridge')).includes(`Σ e_λ = ${bridge.exact.loop} · ${bridge.exact.locked}/6 · d₁e_λ = ${bridge.exact.face}`), JSON.stringify(bridge));
+    && (await lab.locator('#plotMeta').textContent()).includes(`Σe = ${bridge.exact.loop}`)
+    && (await readout('roNote')).includes('λ = 1') && (await readout('roNote')).includes('0 ≤ λ < 1')
+    && (await readout('roBridge')).includes(`Σe = ${bridge.exact.loop}`), JSON.stringify(bridge));
+}
+const stageLabels = () => lab.locator('.stage .tags .tag:not([hidden])').evaluateAll((tags) =>
+  tags.map((tag) => ({ text: tag.textContent.trim(), color: tag.classList.contains('c-mg') ? 'magenta' : tag.classList.contains('c-cy') ? 'cyan' : '' })));
+for (const t of [0, 1.1e-9, 0.001, 0.003, 0.01]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'bridge', t: value }), t);
+  await settle(lab);
+  const { bridge } = await state(lab);
+  const labels = await stageLabels();
+  const seam = labels.find((tag) => tag.text.startsWith('Σe'));
+  const whole = t === 0;
+  const textOK = whole ? seam?.text === 'Σe = 0' : bridge.loop < 0.005 ? seam?.text === 'Σe > 0' : seam?.text.startsWith('Σe ≈');
+  check(`bridge at t = ${t} labels the represented loss and vertex matches`,
+    (whole ? bridge.loop === 0 : bridge.loop > 0) && (t !== 1.1e-9 || bridge.loop < 1e-9)
+    && bridge.lockedCount === (whole ? 6 : 3) && textOK && seam?.color === (whole ? 'cyan' : 'magenta')
+    && labels.some((tag) => tag.text === '[y, x, x] = y') === whole
+    && (await readout('roBridge')).includes(whole ? '6/6' : '3/6'), JSON.stringify({ bridge, labels }));
+}
+for (const t of [3.999, 4]) {
+  await lab.evaluate((value) => window.ARC_GAP_DEBUG.setState({ scene: 'collapse', mode: 'conjugate', t: value }), t);
+  await settle(lab);
+  const { collapse } = await state(lab);
+  const labels = await stageLabels();
+  const positive = t < 4;
+  check(`spindle at t = ${t} distinguishes an open waist from exact collapse`,
+    (positive ? collapse.conjugate.R > 0 && collapse.conjugate.R < 0.001 : collapse.conjugate.R === 0)
+    && (collapse.conjugate.dphi !== null) === positive
+    && labels.some((tag) => tag.text.includes('one curve · volume 0')) === !positive
+    && labels.some((tag) => tag.text.includes('ΔΦ undefined')) === !positive, JSON.stringify({ collapse, labels }));
 }
 // The immediate binary64 neighbors expose rounding on both sides of every interior station.
 const railBits = new DataView(new ArrayBuffer(8));
@@ -329,7 +359,7 @@ for (const lens of ['omega', 'compilation']) {
       const waist = at(gamma, 0.5);
       const tagAt = (key, points, u) => samePoint(tags[key]?.point, at(points, u));
       const referenceOutline = lang === 'zh' ? '参照轮廓 ℬΩ(1)' : 'reference outline ℬΩ(1)';
-      const onePath = lang === 'zh' ? '一条路径 · Ṽ = 0' : 'one path · Ṽ = 0';
+      const onePath = lang === 'zh' ? '一条曲线 · 体积 0' : 'one curve · volume 0';
       const label = `conjugate / ${lang} / ${lens} / t = ${t}`;
       check(`${label}: circular meridians, shared tips and on-curve anchors`,
         matchesMeridian(gamma, sagitta, 1) && tip(gamma, 0) && tip(gamma, 1)
@@ -534,18 +564,21 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
           hud: text('hudBig'), sub: text('hudSub'), panel: text('roBridge'), plot: text('plotMeta'), pill: text('keyPill'),
           key: text('roKey'), rail: text('tau'), note: text('presetNote'), tour: text('tourBody'),
           stageWidth: document.getElementById('stage').clientWidth,
-          seam: tags.find((tag) => tag.textContent.startsWith('Σ e_λ'))?.textContent ?? null,
+          seam: tags.find((tag) => tag.textContent.startsWith('Σe'))?.textContent ?? null,
           bridge: tags.find((tag) => tag.textContent.startsWith('λ'))?.textContent ?? null,
           nodeClasses: [...'₁₂₃₄₅₆'].map((digit) => tags.find((tag) => tag.textContent === 'v' + digit)?.classList.contains('c-cy')),
           pressed: [...document.querySelectorAll('#bridgeChips [aria-pressed="true"]')].map((chip) => chip.dataset.br)
         };
       });
-      const loop = `Σ e_λ ${loopText}`;
-      const curl = `d₁e_λ ${loopText}`;
+      const loop = `Σe ${loopText}`;
+      const curl = `d₁e ${loopText}`;
       const lambda = `λ ${lambdaText}`;
       const locked = t === 0 ? 6 : 3;
       const exact = Number.isInteger(t);
-      const expectedSeam = t !== 0 || viewport.width === 1440 ? loop : null;
+      // The stage seam stays short: exact at a station, a sign below 0.005 and two decimals above it.
+      const seamText = exact ? loop : current.bridge.loop < 0.005 ? 'Σe > 0' : `Σe ≈ ${current.bridge.loop.toFixed(2)}`;
+      const seamShown = viewport.width === 1440 || Math.abs(current.bridge.back - current.bridge.g[0]) > 0.002;
+      const expectedSeam = seamShown ? seamText : null;
       const returnDrawn = current.marks.some((mark) => mark.key === 'b-return');
       check(`bridge ${lang} / ${viewport.width}px / t = ${t} shows ${loop} and ${locked}/6 locked`,
         current.lang === lang && (shown.stageWidth < 480) === (viewport.width === 390)
@@ -560,16 +593,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         && (exact || (shown.sub.includes(lambda) && shown.sub.includes('3/6')
           && shown.note.includes(lambda) && shown.note.includes(loopText)
           && shown.tour.includes(lambda) && shown.tour.includes(loopText)))
-        && shown.seam === expectedSeam && shown.bridge === lambda && returnDrawn === seamDrawn,
+        && shown.seam === expectedSeam && shown.bridge === (t === 0 ? null : lambda) && returnDrawn === seamDrawn,
         JSON.stringify({ shown, bridge: current.bridge, returnDrawn }));
-      if (t === 0) {
-        const button = await page.locator('[data-preset="missing-bridge-arc-holonomy-and-dag-gap"] .code').textContent();
-        const formula = await page.locator('#formula').textContent();
-        const ray = lang === 'zh' ? '同一条射影射线' : 'projective ray';
-        check(`intact bridge ${lang} / ${viewport.width}px gives 5y on the ray of y`,
-          button.includes('[y, x, x] = 5y') && formula.includes('[y, x, x] = ‖x‖² y = 5y')
-          && shown.tour.includes('= 5y') && shown.tour.includes(ray), JSON.stringify({ button, formula, tour: shown.tour }));
-      }
     }
     if (viewport.width === 1440) {
       // A pointer click makes the stage focusable for the document shortcuts.
@@ -619,14 +644,14 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const open = t !== 4;
       const expectedNu = t === 2 ? 0.5 : (4 - t) / 3;
       const phaseText = open ? 'ΔΦ = 2 arctan ν' : lang === 'zh' ? 'ΔΦ 无定义' : 'ΔΦ undefined';
-      const proxyText = lang === 'zh' ? '立方体积代理量' : 'cubic volume proxy';
+      const cubedText = lang === 'zh' ? '腰半径立方' : 'cubed waist radius';
       check(`conjugate spindle ${lang} / ${viewport.width}px / t = ${t} has ${open ? 'two paths' : 'one path'}`,
         shot.at.collapse === t && shot.clock === t && close(nu, expectedNu)
         && (open ? nu > 0 && R > 0 && V > 0 && gram > 0 && dphi > 0 && close(dphi, 2 * Math.atan(expectedNu))
           : nu === 0 && R === 0 && V === 0 && gram === 0 && dphi === null)
         && Boolean(exact) === Number.isInteger(t)
         && shot.hud.sub.includes(phaseText) && shown.tour.includes(!open && lang === 'en' ? 'ΔΦ is undefined' : phaseText)
-        && shown.plot.includes(proxyText) && shown.legend.includes('γ*') === open
+        && shown.plot.includes(cubedText) && shown.legend.includes('γ*') === open
         && (open ? shown.rail !== 'ν = 0' && !shown.tags.some((tag) => tag.includes('Ṽ = 0'))
           : shown.rail === 'ν = 0' && !shown.tags.includes('γ*'))
         && (viewport.width !== 1440 || (open ? shown.tags.some((tag) => tag.startsWith('ΔΦ ≈ '))
@@ -647,7 +672,7 @@ for (const [preset, scene, station, id, expected] of CARDS) for (const lang of [
   if (scene === 'bridge') {
     const caption = await page.locator('#tourBody').textContent();
     check(`still ${lang} / bridge identifies the modified cochain at λ = 0`,
-      shot.bridge.lam === 0 && shot.hud.big.includes('Σ e_λ = 3') && caption.includes('Σ e_λ = 3'),
+      shot.bridge.lam === 0 && shot.hud.big.includes('Σe = 3') && caption.includes('Σe = 3'),
       JSON.stringify({ hud: shot.hud.big, caption }));
   }
   await page.context().close();

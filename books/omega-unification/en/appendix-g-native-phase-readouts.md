@@ -27,6 +27,68 @@ For a native gate word, write $R^{(m)}=R_m\cdots R_1$. Pulling a right phase ins
 
 For two boundaries whose pulled-back transverse axes are perpendicular, let $\eta_1,\eta_2$ bound the phase magnitudes. The allowed transverse angle in the relative spinor is $\Gamma=\arccos(\cos D\cos V)$, where $D=\min(2\eta_1,\pi/2)$ and $V=\min(2\eta_2,\pi/2)$. The minimum complete spinor chord is $2\sin(\max\{0,\gamma-\Gamma\}/2)$. With aligned axes, the phase angles can add directly. For small perpendicular budgets, the leading term is $2\sqrt{\eta_1^2+\eta_2^2}$. [Exact angle for two perpendicular transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
 
+## Orienting a folded Hopf line with two native references {#ou-fold-two-native-derivation}
+
+The two reference readings use the orientations of a right fold on the rational triangle and the common direct frame calibrated with two arithmetic lags. [Routes, fold angles and lags](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+<a id="ou-fold-two-native-orientation"></a>
+
+**Orienting a Hopf line with two native references (manual derivation).** In the common direct frame write the transverse Hopf vector as $v=(\cos\psi,\sin\psi)$. Comparing against $q_D$ and the ray $q_D(1+i+j+k)/2$ from the three-address word $1\to1001\to1$ gives click probabilities $(1+\cos\psi)/2$ and $(1+\sin\psi)/4$. The centered mean-score gains are consequently $D_Q a,D_Q b$ with $a=1/2,b=1/4$ and $D_Q=R_Q(2)-R_Q(-2)$. The direct phase band is $[-\eta,\eta]$ and the folded bands are $\pm[u,D]$, with $u=m-\eta$, $D=M+\eta$, $G=m-2\eta$, $0<m\le M<\pi/2$ and $0\le\eta<m/2$. Complementing a comparison bit changes the corresponding baseline and reverses the sign of its gain.
+
+When the reported line has angular error at most $\epsilon<\pi/4$, project it onto the known transverse plane and normalize. This can only increase the absolute inner product. Let $\alpha$ be the projected line representative's angle after reflecting into the first quadrant. With a single chosen reference the guaranteed centered score margin in units of $D_Q$ is the greater of $a\cos(\alpha+\epsilon)$ and $b\sin(\alpha-\epsilon)$. The worst $\alpha$ balances the two expressions. The resulting absolute error threshold for orienting an arbitrary candidate on the real circle is
+$$
+\delta<D_Q\,\frac{\cos(2\epsilon)}{2\sqrt{5+4\sin(2\epsilon)}}.
+$$
+
+One can also randomize the reference for each comparison bit and report a single pooled mean. Write $w=(w_x,w_y)$ for the line representative. Mix the two settings in proportion to $|w_x|/a$ and $|w_y|/b$, and complement each bit according to the sign of its component. After subtraction of the baseline the mean is $D_Q(w\cdot v)/(|w_x|/a+|w_y|/b)$. This gives the exact uniform threshold $\delta<D_Q\cos\epsilon/(2\sqrt5)$ on the real circle. Every such mixture has a centered slope $(d_x,d_y)$ in the region $|d_x|/a+|d_y|/b\le1$. For $w=(b,a)/\sqrt{a^2+b^2}$ the two angular endpoints average to $\cos\epsilon\,w$, which yields the same upper bound. At equality in either protocol, opposite orientations can share a report. If also $\epsilon<G/2$, with $G=m-2\eta$ the smallest angular gap between labels, the oriented report distinguishes the direct route and the two folds. Attainment on the fold subset requires the antipodal witnesses to belong to different labels. [Angle bands for line reports](appendix-c.md#ou-fold-native-line-signed-score) · [Finite references, mixture weights, and equality conditions](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300465178)
+
+<a id="ou-fold-clipped-native-margin"></a>
+
+**Optimizing the mixture for known fold bands (manual derivation).** If $0\le\epsilon<G/2$ and $D\ge\pi/2$, the direct and either folded band have projective angular separation at least $G$. The nearest forward gap is $G$, and $\pi-(D+\eta)>G$. For a projected line report compatible with both folds let $\theta\in[0,\pi]$ be its angle. The positive phases and the antipodes of the negative phases lie in
+$$
+J_+=[u,D]\cap[\theta-\epsilon,\theta+\epsilon],\qquad
+J_-=[\pi-D,\pi-u]\cap[\theta-\epsilon,\theta+\epsilon].
+$$
+Both sets are nonempty precisely on $T=[A-\epsilon,\pi-A+\epsilon]$ with $A=\max(u,\pi-D)$. Let $C_\theta$ be the convex hull of the at most four points $(v(p)+v(q))/2$ formed from the two intervals' endpoints. The best normalized half-gap between scores is
+$$
+h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
+$$
+A positive multiple of $v(\theta)$ gives a positive gap. If the opposite direction to a slope that maximizes the endpoint gap lay inside either interval, all endpoints would be within $2\epsilon<\pi/2$ of that opposite direction and all four differences would be negative. Thus the actual minima occur at the interval endpoints. Minimax exchanges the slope and convex-hull optimizations, with support function $\max(a|x_x|,b|x_y|)$ for $|d_x|/a+|d_y|/b\le1$. Selecting a mixture from the reported line and reading one pooled mean gives the exact error condition $\delta<D_Q\min_{\theta\in T}h(\theta)$. At equality a minimizing line admits a common report from the two folds. For $\epsilon=0$ and $D=\pi/2$, the normalized threshold is $1/4$. [Endpoint calculation and the sharp error threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
+
+<a id="ou-fold-clipped-margin-equality"></a>
+
+**When the fold bands raise the error threshold (manual derivation).** Write $H=\min_T h$, $H_0=\cos\epsilon/(2\sqrt5)$, and $\alpha_0=\arctan 2$. In the angle range above, $H\ge H_0$, with
+$$
+H=H_0
+\quad\Longleftrightarrow\quad
+u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
+$$
+For the reported direction $w=v(\theta)$ the largest admissible slope along $w$ gives $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$. Equality in Cauchy–Schwarz forces $\theta=\alpha_0$ or its reflection about $\pi/2$. At $\theta=\alpha_0$, equality in both bounds requires the convex hull to contain $\cos\epsilon\,v(\alpha_0)$. Each clipped interval must supply one of the opposite endpoints whose average is this vector. Since the positive band starts and ends earlier than the antipodal negative band, the left endpoint can be assigned to the positive band and the right endpoint to the antipodal negative band. This gives the two stated conditions. If either fails, the attained minimum of $h$ on the compact interval $T$ is strictly larger.
+
+At a fixed report angle, $C_\theta$ is half the sum of two endpoint segments and may collapse to a segment or point. It lies in the upper half-plane, so the minimum of the weighted norm is on the boundary. On each edge compare its endpoints and its intersections with $ax_x=\pm bx_y$. If the supplied angular sines and cosines are real algebraic numbers, split at clipping transitions and set $t=\tan(\theta/2)$. Each candidate value is a rational function of degree at most four in its numerator and denominator. Taking the minimum over the admissible piece boundaries and the stationary values gives the global minimum. The stationary equations have degree at most six. [Equality criterion, subdivisions, and degenerate cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
+
+<a id="ou-fold-touching-bands-margin"></a>
+
+**A closed threshold for touching or separated line bands (hand derivation).** Put $\ell=\pi/2-u$ and $\beta=\arctan(b/a)$. For $D\le\pi/2$ set $g=\pi/2-D$. The two folded line bands have a gap of $2g$ across $\pi/2$. With $\epsilon<G/2$, the line reading alone distinguishes all three routes when $\epsilon<g$. When $\epsilon\ge g$, the exact score threshold is $\delta<D_QH$, where
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
+\end{cases}
+$$
+A shared report can be taken at $\pi/2+r$, with $0\le r\le\epsilon-g$. The extreme feasible deviations are $-h,k$, where $h=\min(\ell,\epsilon-r)$ and $k=\min(\ell,\epsilon+r)$. Their average vertical coordinate gives a lower bound. If $\ell\le\epsilon$, the center report attains it. Otherwise a worst report has $r=\min(\epsilon-g,\ell-\epsilon)$. Up to this report the vertical coordinate decreases, and $2\epsilon+\ell<\pi/2$ keeps $r<\pi/8<\beta$. The vertical coordinate therefore determines the weighted norm of that endpoint average. At any remaining reports one arc stays fixed while the other shrinks, so the minimum norm cannot decrease. At $\epsilon=g$ the bands first share a report, and the threshold is $D_Q b\cos g$. [Separated bands, first shared report and matching bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
+
+<a id="ou-fold-overlap-vertical-margin"></a>
+
+**When does the vertical reading set the threshold for overlapping bands? (hand derivation).** For $D\ge\pi/2$, put $w=D-\pi/2$. Measured from $\pi/2$, the two bands span $[-\ell,w]$ and $[-w,\ell]$. Set $B=\min(\ell,w+2\epsilon)$, $L=\min(\ell,2\epsilon)$ and $K=\min(\ell,\max(0,2\epsilon-\ell))$. Two deviations can share a report when they differ by at most $2\epsilon$. Cosine is strictly concave on the deviation range. The smallest vertical coordinate on each branch comes from the same-side pair $(-B,-w)$ or the opposite-side pair $(-L,K)$, or from their reflected pairs.
+$$
+Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
+H\ge b\min(Y_s,Y_o).
+$$
+Equality holds when $Y_s\le Y_o$ and $(B+w)/2\le\beta$, or when $Y_o\le Y_s$ and $(L-K)/2\le\beta$. These tests apply to the same-side and opposite-side pairs, respectively. When the two vertical coordinates tie, averaging pairs that share a report cannot reduce the absolute horizontal coordinate below that of the opposite-side pair. In particular, if $\ell\le\beta$, the exact decision threshold is $\delta<D_Q b\min(Y_s,Y_o)$. Here $D_Q$ uses the same prime-smoothing window. [Endpoint minima, equality and mixtures](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
+
+**The remaining case is determined by clipping (hand derivation).** Equality with the full-circle threshold $H=H_0$ and equality in the vertical lower bound both fail precisely when $\ell<\beta+\epsilon$, $2\epsilon<\ell+w$ and $B+w>2\beta$. A worst report is $r_*=\ell-\epsilon$ away from $\pi/2$, where the outer endpoint first enters the report's angular range. With $\phi_*=(\ell+w)/2-\epsilon$, the value is $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$. Up to this point the optimal pooled score is nonincreasing as the report moves away from $\pi/2$. Beyond it both feasible arcs shrink, so the minimum weighted norm cannot decrease. The three cases give the decision threshold $\delta<D_QH$ throughout the overlap range. [Closed threshold, matching witnesses and boundaries](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189) If the angular error reaches $G/2$ but $\epsilon<\min\{u,(\pi-D-\eta)/2\}$, each report admits at most two route labels. Every report shared by the direct route and the positive fold admits the nearest phases $\eta,u$. With the same prime-smoothing window, the better of the native cosine and sine comparators gives the exact score threshold $\delta<D_Q\sin(G/2)\max\{a\sin(m/2),b\cos(m/2)\}$. When both folds share a report, the sine comparator gives a half-gap of at least $D_Qb\sin u$, strictly above this threshold. At equality the nearest phase pair and report angle $m/2$ give an ambiguous score. [First overlap of direct and folded reports](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302370362) When $\epsilon\ge u$, the line report at angle zero admits all three routes. The exact score threshold is then $\delta<D_Q b(\sin u-\sin\eta)/2$, which the sine comparator attains for every report. The two folds and the continuous interval of direct phases at the shared report bound the smallest inter-label gap for every mixture. [Three-label reports and the optimal sine comparator](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302616889) The first common line report for all three routes occurs at angular radius $\min\{u,(\pi-D-\eta)/2\}$. The second radius gives a report across the projective seam. It admits physical phases $\eta,u,-D$, with $\pi-D$ used for $-D$ when checking cap membership. If $(\pi-D-\eta)/2\le\epsilon<u$ and $D\le\pi/2$, the same report also admits $+D$. In this range, sharing the report lowers the permissible score error whenever the cosine component strictly determines the direct–fold threshold. For equal fold angles $m=M=2\pi/5$ and $\eta=0$, the exact threshold at the first shared report is $D_Qb\sin(2\pi/5)/2$. [First wrapped report, score bound and example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886153) · [Exact evaluation across the projective seam](appendix-a-native-gate-calibration-and-clocks.md#ou-wrapped-fold-algebraic-score)
+
 ## How can two Hopf directions share one preparation error? {#ou-fiber-shared-rotor-two-directions}
 
 ### A common rotor and the joint box distance {#ou-fiber-shared-rotor-box}
@@ -64,6 +126,30 @@ D_{\rm p}
 $$
 
 A closest planar pair consists of a short-arc boundary point of the first cap and a point on the projected chord of the second. The negative term $-\cot(\nu/2-\epsilon)$ dominates the logarithmic derivative, so the optimal planar tilt is exactly zero. [Finite tilt and exact planar formula](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
+## When two readings must belong to one orthogonal frame {#ou-common-frame-corner-threshold}
+
+In the [right-corner transport experiment](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates), take two directed orthogonal input axes $e_1,e_2$. The two clean lists come from rotations with principal relative angle $\theta\in[0,\pi]$ about a unit axis $n$. After registering at the midpoint, write the clean rotations as $Q^{\pm1}$, where $Q$ turns through $\theta/2$. Every measured list must be $Re_1,Re_2$ for a single $R\in SO(3)$. Measure the largest of its four Euclidean direction errors. This is the common spinor conjugation model of the Clifford–Hopf readout. The two directed columns determine the rotation and retain the two opposite spinor lifts as one class.
+
+Set $c=\cos(\theta/2)$, $s=\sin(\theta/2)$, $h=1-c$, and order the two axes so that $a=n_1^2\le b=n_2^2$. The individual sphere ambiguity radius on $e_1$ is $\sqrt{2-2\sqrt{c^2+s^2a}}$. It equals the common-frame radius exactly when
+$$
+b-a\ge s^2b(1-a).
+$$
+A zero $a$ or angle gives equality of the two radii at the geodesic midpoint. The criterion includes its boundary.
+
+For the remaining case, $a>0$ and $s>0$. The clean column means and half-differences are $m_j=ce_j+h n_jn$ and $d_j=s(n\times e_j)$. The smaller dot on the first axis is at most $\sqrt L=\|m_1\|$, where $L=c^2+s^2a>0$, and attaining it fixes $Re_1=m_1/\sqrt L$. Project $m_2,d_2$ to its orthogonal plane by $P$. The largest simultaneous second-axis dot is the distance from zero to the segment $Pm_2+[-1,1]Pd_2$. The direction of a nonzero closest point attains that value by the closest-point inequality. A perpendicular direction attains zero when the segment contains zero. With $P_0=1-s^2b$, $U=\|Pm_2\|^2$, $V=\|Pd_2\|^2=s^2aP_0/L>0$, and $W=Pm_2\cdot Pd_2$, the full line has squared distance
+$$
+U-W^2/V=L+\frac{s^2}{P_0}\bigl(b-a-s^2b(1-a)\bigr).
+$$
+Here $W^2=s^6c^2ab(1-a-b)/L^2$. If $|W|>V$, then $s^2c^2b(1-a-b)>aP_0^2$ and $s^2(1-a-b)\le P_0$, giving $c^2b>aP_0$. This already makes the displayed correction positive. A negative correction therefore puts the minimizing point on the segment and prevents the threshold equality.
+
+### The tied axes at every angle
+
+For two or three orthogonal measured axes, suppose at least two tie for the smallest squared axis coordinate $m^2$. The midpoint attains the common-frame radius $\sqrt{2h(1-m^2)}$. At zero angle the only exact frame is $I$. When $m=0$, the mean on a limiting axis already bounds the score by $c$, and $I$ attains it. For a positive tie and $\theta>0$, the smaller dot for a unit reported column $u_j$ is $f_j(c)=m_j\cdot u_j-s|(n\times e_j)\cdot u_j|$. Subtracting the midpoint score gives $h(f_j(0)-n_j^2)-c(1-e_j\cdot u_j)-(s-h)|(n\times e_j)\cdot u_j|$. Thus attaining the midpoint score on both tied axes forces $f_j(0)\ge m^2$ on both.
+
+Choose signs with $n_j=m>0$ on the tied axes. At $c=0$, write $u_j=z_j(n+t_j)$, $z_j=n\cdot u_j>0$, with $t_j\perp n$. Let $k=\sqrt{1-m^2}$, $a_j=(e_j-mn)/k$, $p_j=n\times a_j$, and $t_j=x_j a_j+y_j p_j$. Then $f_j(0)\ge m^2$ gives $m\sqrt{1+x_j^2+y_j^2}+(k/m)|y_j|\le1$. Cauchy–Schwarz with $(1,k/m,0)$ puts $t_j$ in the convex hull of $\pm(e_j/m-n)$ and $\pm m(n\times e_j)$. For the two axes, the absolute dots between vertex types are $1,|n_3|,m^4$, respectively for two first-type, mixed, and two second-type vertices. Orthogonality requires $t_1\cdot t_2=-1$. This forces first-type vertices of matching signs, so the reported rotation is $I$ or the half-turn about $n$. At $c>0$ only $I$ retains the midpoint score. At $c=0$ both rotations attain it on the tied axes and meet the common error bound on an untied third axis.
+
+For the Cayley right-corner angle $\theta=2\arctan(1/(4\gamma^2))$, the criterion for $0<a<b$ becomes $\gamma^4\ge a(1-b)/(16(b-a))$. For a positive tie the squared-radius excess over independent sphere reports is asymptotic to $m^2(1-m^2)/(1024\gamma^8)$, since $2(\sqrt{c^2+s^2m^2}-c-hm^2)=2h^2m^2(1-m^2)/(\sqrt{c^2+s^2m^2}+c+hm^2)$. Classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line ordinates for this calibrated model.
 
 ## How should two probes and their laboratory frame be chosen? {#ou-fiber-shared-single-rotor-frame}
 
@@ -117,7 +203,15 @@ $$
 
 For equal column magnitudes $b=1/\sqrt2$, integer endpoint recursion and Arb enclosures give $0.185<E_5/b<0.212501$ with one hidden reset and five exposures. The lower bound uses outward enclosures of 160 phase arcs. For the upper bound, use phases $2\pi j/128$ with $0\le j<128$, rounding coordinates to denominator $10^{12}$ with certified Arb error bounds. The rounded grid already prevents identification at normalized error $0.2125$. [Finite recursion on phase points and arcs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292805895)
 
-For reciprocal heights, let $a\ge b>0$ be the column magnitudes and put $\rho=b/a$. An overall sign change of one candidate's phase vector can put the opposite signs in the smaller column. After dividing each report by its column magnitude, the error radii are $\rho\epsilon/b$ on the larger column and $\epsilon/b$ on the smaller column. The normalized sharp threshold $E_n/b$ is therefore nonincreasing in $\rho$ and extends continuously to $\rho=0$, where the larger column is exact. The normalized error constraints vary continuously in the two parameters, so the closed set of losing budgets preserves the threshold in the limit at $\rho=0$. With this exact column and one hidden reset, five exposures guarantee identification for $\epsilon/b<1/\sqrt{10}$. The strategy starts with the larger column to determine one row's magnitude. A large magnitude leads to a comparison between columns on that row. A small magnitude leads to a probe of the other row. The branches count how many resets a shared sequence can still admit. [Monotonicity in the gain ratio](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [Five-exposure strategy](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
+For reciprocal heights, write $a\ge b>0$ for the column magnitudes and $\rho=b/a$. Use an overall sign change of one candidate's phase vector if needed to put the opposite signs in the smaller column. Dividing by each column magnitude gives error radii $\rho\epsilon/b$ and $\epsilon/b$ for the larger and smaller columns. The normalized sharp threshold $E_n/b$ is therefore nonincreasing in $\rho$ and extends continuously to $\rho=0$, where the larger column is exact. The normalized error constraints vary continuously in the two parameters, so the closed set of losing budgets preserves the threshold in the limit at $\rho=0$. With this exact column and one hidden reset, five exposures guarantee identification for $\epsilon/b<1/\sqrt{10}$. The strategy starts with the larger column to determine one row's magnitude. A large magnitude leads to a comparison between columns on that row. A small magnitude leads to a probe of the other row. The branches count how many resets a shared sequence can still admit. [Monotonicity in the gain ratio](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [Five-exposure strategy](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
+
+**Identifying a gate with two missing slots out of five.** `MODEL` Take equal-length one- and two-turn waist routes with common endpoints. In a static product metric, synchronized departures and a common constant subluminal speed give equal elapsed and proper times. Assume orthogonal transported arrival lines in a common frame. Apply the same in-plane Cayley rotation to both, with the memory axis fixed along the first line before rotation. Use the first two positive zero ordinates $\gamma_1<\gamma_2$ of $\zeta$. By the imported critical-line theorem [@thm-ou-ch03-imported-rh], the corresponding zeros for the Cayley calibration are $1/2+i\gamma_j$. At height $\gamma$, the folded port $M$ takes the smaller squared projection onto the memory axis and its complement in the arrival plane. That share is $f(\gamma)=\gamma^2/(\gamma^2+1/4)^2$ on either route. Each block takes a normalized mixture of the two heights with exact mean $A\in[L,2L]$, where $L=f(\gamma_2)$ and $f(\gamma_1)>2L$. The weights may vary by block and by candidate explanation. [Enclosures for the first two positive ordinates](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
+
+Write the fixed unknown gate $g\in S_3$ as its three images. Use only earlier reports to choose a unit analyzer and a known right continuation $p$ for each block, with $(gp)(j)=g(p(j))$. The slots are $(gp)(0),(gp)(1),M,(gp)(2),(gp)(2)$ in that order. At address $j$ the complementary normal is mounted on axis $j$, giving $A$ times the analyzer's squared coordinate on that axis. Port $M$ gives $A$. The report keeps three readings in order, hides the two missing positions, and allows additive error at most $\epsilon$ per reading.
+
+Start with $p=012$ and squared weights $(0,1/4,3/4)$. In units of $L$ the bands $\{0\},[1/4,1/2],[3/4,2]$ have coarse labels $0,1,2$, respectively. Errors $\epsilon<L/8$ leave the bands distinguishable. If the first coarse word is $022$, the possible gates are $012,021,102$. Keep the same analyzer and take $p=201$ for the second block, so the three candidates act as $201,102,210$. A second coarse word $102$ identifies the original gate $021$. Decoded gates can be composed by $[x,y,z]=xy^{-1}z$.
+
+At $\epsilon=L/8$, the first report $(0,5L/8,5L/8)$ admits four gates. The two ending in $2$ can retain the address sequence $022$ at $A=L$, and the two ending in $1$ can retain $011$ at $A=2L$. For any second continuation, at least two candidates share the last address. Keeping $M$ and the final two slots at the same gain $A=L$ gives those two gates identical second reports. At each fixed gate the two routes give identical folded reports throughout. [Exact error thresholds and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7378103259)
 
 ## One binary agreement reading isolates a shared prime phase {#ou-shared-phase-cycle-agreement}
 
@@ -431,6 +525,20 @@ $$
 
 `CERT` At $T=284$ the difference lies between $-0.00015575329052460$ and $-0.00015575329052459$. `ARGUED / CERT` The difference is strictly negative at every real $T\ge10^{20}$. In fact a reduced rational frequency from these polynomials has numerator times denominator at most $13^5$. Number the six primes in the displayed order and write $h_{ab,\delta}=\cos(\theta_a-\theta_b+\delta)$. Set $g=2cVM(h_{1,5,-43\pi/32}-h_{3,4,43\pi/32})$. The inclusive sharp-cutoff estimate, with constant $10^6$, bounds the error in $(2\pi/T)\sum_{0<\gamma\le T}g(\gamma)$ relative to the displayed limiting value by $1.4\cdot10^{-8}$. Dividing this sum with its prefactor by $\langle VM\rangle_T=N(T)^{-1}\sum_{0<\gamma\le T}VM(\gamma)$ gives $(2\pi N(T)/T)(P_--P_+)$. The denominator is positive because $VM\ge0$ and the first 128 ordinates already have positive total weight. The probabilities use the correlated native offsets and the common height specified above. [Interval enumeration, coefficients and height bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302786694) [Explicit sharp-cutoff estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) [Height-calibrated native event](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-height-coded-bit)
 
+**How many readouts can compare six clocks across several zero heights?** `MODEL / ARGUED` At each of the first $m=1,2,3$ positive zero ordinates $t$, use all $64$ addresses $\epsilon\in\{\pm1\}^6$. Address sign $i$ selects the direction of prime clock $p_i$, giving angle $\epsilon_i2t\log p_i$ for $p_i=2,3,5,7,11,13$ in order. Write $c_{t,i}=\cos(2t\log p_i)$ and $s_{t,i}=\sin(2t\log p_i)$. The unit vector $F=(c_t,\epsilon\odot s_t)/\sqrt6$ gives the comparison $(1+\langle F,F'\rangle)/2$ between any two preparations. The instrument must reproduce every comparison by averaging unit-quaternion readouts $(1+\langle q_j,q'_j\rangle)/2$. Their positive weights sum to one and remain fixed across heights and addresses. With adjustable weights the minimum numbers of readouts for $m=1,2,3$ are **2, 2, 3**. With equal weights they are **2, 3, 3**.
+
+Averaging over addresses at one height leaves its cosine row. Subtracting preparations that differ in one sign isolates the corresponding sine coordinate. All six sines are nonzero at each height, and the three-row cosine minor for the first three primes is about $-0.07908329$. The three experiments therefore have Gram ranks $7,8,9$. One quaternion supplies four real coordinates. Three equal-weight readouts suffice at every height by pairing the six clocks and dividing each pair of complex phases by $\sqrt2$. At a single height, group the clocks in triples. Use the three signed sines as the imaginary coordinates of each readout and the length of the corresponding cosine triple as its real coordinate. Dividing by $\sqrt3$ gives two unit readouts of equal weight. [Rank bound and readout constructions](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7373350130)
+
+At the first two heights an exact weighted pair of readouts, concatenated with square-root weights, gives an orthogonal change of coordinates on the eight-dimensional feature space. Projecting onto the first readout's four-dimensional subspace must give every preparation the same squared length, its weight. Expand that length in the six independent signs. The degree-one and mixed degree-two terms must vanish, eliminating cross terms between different sine coordinates and between sine coordinates and the cosine plane. Interval enumeration over subsets of the six clocks excludes assigning four sine axes to either readout. Each choice of three sine axes then needs a line in the cosine plane, and equal length at the two heights gives two possible lines. There are $40$ distinct first-readout weights. The complementary pair closest to equal gains is approximately $0.4981931411$ and $0.5018068589$. These counts use all addresses at the specified heights. Allowing six independently varying continuous phases in an open set changes the family of comparisons. [Weights and interval enumeration](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7373418422)
+
+**One probe keeps the arrow and another keeps only its line.** `MODEL / CERT` Six clocks can also prepare the left and right Hurwitz gates directly. Use the endpoints $q_1=(745+144i)/\sqrt{575761}$ and $q_2=(756+65i)/\sqrt{575761}$ of the equal-time waist routes with one and two right turns. At an actual zero ordinate $t$, draw six independent signs for $p=2,3,5,7,11,13$, in that order. The sign at prime $p$ equals $\sigma$ with probability $[1+\sigma\cos(8t\log p+\beta_p)]/2$. The first three signs form $L=(1,\sigma_1,\sigma_2,\sigma_3)/2$ and the last three form $R$ in the same way. Feed $Q=Lq_r\bar R$ to either of two instruments. One reads the mean of the oriented vector $Qi\bar Q$. The other records the full distribution of its unoriented line. Can one normalized set of nonnegative height weights reproduce the uniform $64$-address reading for every initial phase setting $\beta$? Expanding each vector component or each line indicator in products of signs leaves $24$ nonempty Walsh subsets for the vector mean and $11$ for the line distribution. They impose $216$ and $188$ real trigonometric moment conditions, respectively. The same subsets survive for both routes. [Frequencies visible to the six endpoint instruments](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7375972756)
+
+Among the $380$ positive zeros in $(500,1000]$, strictly positive weights on $189$ heights cancel all $188$ moments for the line distribution. The oriented mean cannot be calibrated on this window. An integer vector puts the $216$-dimensional moment vectors of all $380$ heights strictly on one side of a hyperplane through the origin. Under any height weights, at least one visible complex moment therefore has modulus above $0.0029192$. This bound measures a frequency residual. In the window $(1000,2000]$, containing $868$ zeros, the oriented mean can be calibrated using $217$ heights, and the complete oriented distribution admits a $405$-height design. These support sizes come from interval-certified feasible designs. Their minimum sizes remain open. [Positive weights and separating certificates on both windows](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376192632)
+
+**Can a one-sided delay be calibrated while preserving the original histogram?** `MODEL / CERT` Use the oblique pole $n=(1,2,3)/\sqrt{14}$ for both route endpoints above. In both zero windows below, all six prime clocks on each route have zero initial phase $\beta_p=0$, giving clock phase $8\gamma\log p$. Conditional on the same height $\gamma$, draw the two native gates independently, using $\gamma+\tau$ for the six clocks on the second arm. Read the inner product of the two oriented Hopf vectors. It takes $168$ possible values. The instrument can delay the second arm only in the positive direction. To cancel the right derivative of every cell probability at $\tau=0$, reduce the exposure at selected heights and normalize the retained exposures. On the $380$ zeros in $(500,1000]$, correcting the derivatives alone costs at least about $58.72\%$ of the exposure. Requiring every zero-delay cell probability also to equal its original equal-weight value makes the problem infeasible even with arbitrary nonnegative weights. Each height supplies a vector of $153$ independent derivatives and $81$ independent deviations from the baseline probabilities. An integer linear combination is strictly positive at all $380$ vectors, which excludes the origin from their convex hull.
+
+On the $868$ zeros in $(1000,2000]$, both requirements can be met. With every retention rate constrained to $[0,1]$, the optimal design fully retains $422$ heights, partially retains $234$, and drops the remaining $212$. The minimum discarded fraction is $0.3727815383330036\ldots$. Correcting the derivatives alone gives $0.289657665225785\ldots$. The difference measures the extra exposure cost of holding the histogram fixed while cancelling its first-order drift. The partially retained rows form a square system. An interval solution certifies the retention rates, and a dual solution bounds the loss for every feasible design. [Joint baseline and derivative certificates on the two windows](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376969761) · [Derivative-only comparison](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7376849082)
+
 ## How should the scale change for a wider height band? {#ou-four-exposure-wide-band}
 
 On $[H,KH]$ with $K>1$, require that every pair separated by at least $Hd$ be distinguishable, where $0<d\le K-1$. Divide the heights by $H$, and use $p=(\lambda/(2H))^2$ for the normalized squared scale. Put $p_0=K(K-d)$. On the unit circle traced by $W$, the half-angle differences for the top pair $(K-d,K)$ and the band endpoints $(1,K)$ are
@@ -489,6 +597,34 @@ $$
 
 where $s=\sqrt{p_{\rm opt}}$. This scale maximizes the separation guarantee for the specified gap. Under closed error bounds, the estimator can approach the infimum using a scale for a slightly larger target gap $Hd'$.
 
+## Measuring the midpoint redraw probability by exchanging the two halves {#ou-midpoint-ordinate-redraw-echo}
+
+`MODEL` With both arms matched in endpoint and accumulated time, can a terminal reading test whether the spectral reference was refreshed along the way? Use the [two native closed words of the Pell family](appendix-a-rational-orthogonal-gates.md), writing $B=(30030,14,33)$ for the broken route and $D=(910,33)$ for the direct route. Each cycle returns to the starting spinor and the normalized time difference is $d_H>0$. One arm executes $B^mD^m$ and the other $D^mB^m$. The arms have relative lags $t=md_H$ and $-t$ before and after the exchange, with exactly equal total clock times. Assume a shared zero ordinate held fixed within each half. At the midpoint redraw it from the same symmetric law with probability $r$ independent of the ordinate. Under ideal cosine detection, let $p$ be the click probability for the first half alone and $p_{\rm e}$ the probability for the complete exchange. The centered spectral characteristic function $F$ is real, giving
+
+$$
+p=(1-F(t))/2,\qquad p_{\rm e}=r[1-F(t)^2]/2=2r p(1-p).
+$$
+
+Whenever $0<p<1$, these two population rates identify $r$ in this model. A retained ordinate cancels its own phase exactly across the exchange. An independent redraw gives the squared modulus of the characteristic function. The test assumes a shared reference within each half and an instrument with no additional phase drift.
+
+`CERT` Take $H=25,\ m=1805$, so $t=1805\log(1+16/673^2)$. By the critical-line theorem [@thm-ou-ch03-imported-rh], with the centered Poisson preparation of width $1/2$, $|F(t)|<0.0015$. For the first $100000$ tabulated positive ordinates $g$, use half-width $0.000000003$ and lower pair masses $w_g=[0.023096(1/4+(g+0.000000003)^2)]^{-1}$. Take the absolute value of their weighted interval cosine sum and add the entire unallocated mass $1-\sum_gw_g$ to obtain the bound. With a redraw at every midpoint, the probability of missing every click in $10$ independent records is below $0.001$. Holding the same reference throughout gives exactly zero click probability in the ideal instrument.
+
+## Which three-part echoes distinguish a stationary transition from its reverse? {#ou-midpoint-stationary-direction-echo}
+
+`MODEL` Can two equal halves distinguish the direction of a general stationary transition at the midpoint? Let $(X,Y)$ be the signed zero ordinates for the two halves, with the same marginal distribution. At every delay $t$ the exchange reads $\mathbb E\cos(t(X-Y))$, invariant under exchanging $X,Y$. In the preceding centered spectrum of width $1/2$, take the first three positive ordinates $g_i$, indexed cyclically. From the mass of each pair that would keep its original value, move $0.06$, split equally between signs, from $\pm g_i$ to the same sign of $\pm g_{i+1}$. Keep all remaining mass at its original value. Each pair has mass exceeding $0.06$, and incoming and outgoing masses agree at every pair. Reversing the cycle gives a second transition with the same marginals. Their entire cosine curves agree for all balanced two-block exchanges.
+
+Both endpoints and total arm times can still be matched in a discriminating experiment. Take $H=25$ and set $s=11200d_H,\ t=10600d_H$. Use the native closed words above to implement successive relative lags $(s,-t,t-s)$ and make an independent centered spectral draw for the third block. Use a second set of independent records for $(t,-s,s-t)$. Both sums of lags vanish, with a common real factor $F(s-t)$ from the third block. For the forward cycle, the mean cosine in the first setting minus that in the second is
+
+$$
+0.06F(s-t)\sum_i[\cos(sg_i-tg_{i+1})-\cos(sg_{i+1}-tg_i)] .
+$$
+
+The reverse cycle changes its sign. Every diagonal mass contributes equally to the two cosine means and cancels in their difference.
+
+`CERT` For the specified full spectrum and precision, $F(600d_H)>0.43$ and the bracketed terms sum to more than $1.97$. Hence the ideal click probabilities of the settings differ by more than $0.025$. The first bound uses the same table of $100000$ pairs and the entire unallocated mass. The second uses only the first three pairs. Take $7500$ independent records per setting and classify the direction by the sign of the difference of the two click rates. Hoeffding's inequality for the independent bounded readings gives error at most $\exp[-7500(0.025)^2]<0.01$. The two candidate transition directions are specified by construction. An independently refreshed third block is a separately calibratable observation assumption.
+
+For $a,b$ independent records in the two settings, count a tie as an error. If the absolute click-probability gap exceeds $\Delta$, the error bound in either direction is $\exp[-2\Delta^2ab/(a+b)]$. With $N=a+b$ fixed, this bound is smallest when the counts differ by at most one. At $\Delta=0.025$, the best bounds for $N=14736,14737$ are about $0.01000170,0.00999858$. The click probability $(1-C)/2$ and the two spectral bounds allow $\Delta=0.06\cdot0.43\cdot1.97/2=0.025413$. The forward cycle gives the first setting the larger cosine mean and the smaller click probability. The ordering reverses for the reverse cycle. With the larger $\Delta$, the best bounds for $N=14261,14262$ are about $0.01000147,0.00999824$. Thus the smallest total that puts this error bound below one percent falls from $14737$ to $14262$, with $7131$ records in each setting at the latter total.
+
 ## How many exposures are needed after a right-phase reset? {#ou-fiber-clock-exposure-resets}
 
 `ARGUED` At a fixed scale $s=\lambda/2$, the four single-gate settings read the four entries of $uW(h)^{\mathsf T}$ after sign correction. Here $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$ and $u$ is a unit phase vector. Label the settings in the two rows $A,B$ and $C,D$. The phase is constant within each segment and can be chosen independently across at most $r$ preparation resets. For actual zeros, apply the same classical RH theorem. [Critical-line coordinates and native exposures](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
@@ -516,3 +652,270 @@ $$
 $$
 
 [Exterior scale, minimum counts, and worst-case error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
+
+## Finite-turn errors and coherent accumulation at edge addresses
+
+<a id="mirror-arc-octant-finite-turn-leakage"></a>
+
+**How closely can 64 fixed turns align every boundary address at arbitrary depth?** `MODEL / ARGUED` In the [single-edge dark-port model](appendix-g-octant-gate-area.md#mirror-arc-octant-dark-port-address-bits) let the controller select one of $K$ effective planar rotations based on the address. Define leakage as the dark-port intensity divided by the input intensity at that address. With real rotations the minimum worst-case leakage over all addresses is exactly $\sin^2(\pi/(2K))$.
+
+The double-angle input lines are dense on the projective circle of circumference $\pi$. Indeed the boundary mediants enumerate all nonnegative rational slopes, and taking the arctangent and doubling preserves density. Pulling back the bright-port line gives at most $K$ centers for a table of turns. The furthest direction's projective angular distance to its nearest center is half the largest gap. That gap is at least $\pi/K$, with equality for equally spaced centers. Dark-port intensity is the squared sine of the distance. The supremum on the dense addresses equals the maximum on the circle.
+
+If each rotation must have rational matrix entries, the density of the rational unit-circle parameter gives the same infimum. For $K=64$ the ideal bound is about $0.0006022718974$. For a directly checkable rational table take $j=0,\ldots,63$, round $65536\tan(j\pi/128)$ to the nearest integer and divide by $65536$ to obtain $t_j$, then set $c_j=((1-t_j^2)/(1+t_j^2),2t_j/(1+t_j^2))$. Order the centers by angle and append $c_{64}=-c_0$. The largest leakage is $\max_j(1-c_j\cdot c_{j+1})/2=731701634400256/1213766581646805385<0.000603$. This single table bounds intensity leakage through arbitrarily many address frames. Controlling the error of complex spectral coefficients after continuation to a zeta zero requires a separate estimate.
+
+<a id="mirror-arc-octant-coherent-read-frame-errors"></a>
+
+**How much intensity can the same local turning error produce after 64 frames?** `MODEL / ARGUED` Absorb each frame's ideal planar turn into its reference coordinates. Start at the bright port. Suppose independently prescribed incremental turns leave signed angular errors $\delta_j$, with single-step dark intensity $e_j=\sin^2\delta_j$. The [64-turn single-step bound](#mirror-arc-octant-finite-turn-leakage) sets the scale of $e_j$. Compare two protocols. One retains amplitudes until a terminal measurement. The other reads the same pair of orthogonal reference axes after each frame, discards the labels, and propagates the two intensities. The final dark intensities are respectively
+$$
+P_{\rm coh}=\sin^2\left(\sum_{j=1}^n\delta_j\right),\qquad
+P_{\rm read}=\frac{1-\prod_{j=1}^n(1-2e_j)}2.
+$$
+The first identity follows by addition of planar rotation angles. In the second protocol each frame multiplies the bright-minus-dark intensity by $\cos2\delta_j=1-2e_j$ while the total is one. Set the half-angle parameter $t=1/82$ and take $\cos\delta=(1-t^2)/(1+t^2)$ and $\sin\delta=2t/(1+t^2)$. Exact fractions give $e\simeq0.0005947071$ per frame. With 64 errors of the same sign, $P_{\rm coh}\simeq0.99990203$ and $P_{\rm read}\simeq0.03666966$. Alternating their signs gives $P_{\rm coh}=0$ exactly and the same $P_{\rm read}=0.03666966\ldots$. Both arrangements have the same per-step intensity budget.
+
+An [address-carrying controller](appendix-g-octant-gate-area.md#mirror-arc-octant-adaptive-rational-dark-port) also admits a third prescription. Store the correction for each global address as an approximate unit rotor $\widehat u_j$ and execute $\widehat u_{j+1}\widehat u_j^{-1}$ at a frame change. With coherent transport and the root initialized by applying $\widehat u_0$, the total product telescopes to $\widehat u_n$. Only the absolute calibration error at the final address enters its intensity leakage. This identity gives a testable condition for retaining a single-step bound across many frames.
+
+## Coherent probes for resolving frame exchange
+
+<a id="mirror-arc-octant-coherent-reference-detects-every-exchange"></a>
+
+**Can a coherent record of the input label determine in one use whether exchanging the half ticks changed the gate?** `MODEL / ARGUED` Take an original gate and its [nine changed reversals](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ten-replacements-read-backwards). Append a real reference register to the four-dimensional real spinor payload, acting as the identity on the reference. For a single pure input, perfect discrimination of the original from each of the nine changed gates requires reference dimension at least four, and four suffices.
+
+For a fixed original gate the nine relative operators $K_{ij}:q\mapsto L_iq\bar R_j$ have two signed orthogonal triples of pure imaginary units as factors. They are real symmetric traceless matrices with $\mathrm{tr}(K_{ij}^tK_{kl})=4\delta_{ik}\delta_{jl}$, by the bilateral trace identity $\mathrm{tr}(q\mapsto aq\bar b)=4\mathrm{Re}(a)\mathrm{Re}(b)$. They thus form a basis of the nine-dimensional space of traceless symmetric real four-by-four matrices. Let $\rho$ be the reduced payload state. Orthogonality of the original pure output to every changed output requires $\mathrm{tr}(\rho K_{ij})=0$ for all nine pairs. Since $\rho$ is real symmetric of trace one, this forces $\rho=I/4$. Its rank is four, so a purifying reference needs at least four dimensions.
+
+Conversely, use the unit input $\frac12\sum_{\ell=0}^3 e_\ell\otimes e_\ell$. The output inner product for two gates is $\mathrm{tr}(H^tH')/4$. For fixed sign product in each trigram, the four Hurwitz rotors on each side form a real orthonormal basis. All sixteen gate outputs in that block are therefore mutually orthogonal unit vectors. One orthogonal measurement identifies the entire label, covering the original and all nine changed gates. This discrimination uses coherent input labels. The repeated-gate representation identical to the original operator still gives the very same output.
+
+<a id="mirror-arc-octant-minimax-reversal-probe"></a>
+
+**Can one input probe distinguish every two-step ordering exchange that changes the native endpoint?** `MODEL / ARGUED` Use the [two-step exchange table](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ten-replacements-read-backwards) and measure ray overlap by the squared normalized inner product. For any fixed original gate, the three altered left labels give pure units $L=\bar u_a u_{a'}$. The three $u_{a'}$ are mutually orthogonal, so the three $L$ are signed coordinate axes. The three right units $R=\bar u_b u_{b'}$ have the same property. At unit probe $q$ the inner product between the original and altered outputs is $\langle\bar q Lq,R\rangle$. Thus the nine squared overlaps are the squared entries of a three-dimensional rotation matrix $M$, up to signed axis permutations.
+
+The minimum worst-case overlap over probes is $4/9$. Take the unit direction of $v=i+j+2k$. Its rotation is the half-turn about $(1,1,2)$, with matrix
+$$
+\frac13\begin{pmatrix}-2&1&2\\1&-2&2\\2&2&1\end{pmatrix}.
+$$
+This probe yields six overlaps of $4/9$ and three of $1/9$ for every original gate. The raw integer payload $(0,1,1,2)$ has even coordinate sum, so all native gates are executable. Each intermediate integer payload retains even squared norm six, allowing the second gate as well. Normalize only for the ray readout.
+
+For the lower bound, assume every entry of an orthogonal three-by-three matrix has magnitude below $2/3$. Unit row norms then force every magnitude above $1/3$. Each two-by-two minor also has magnitude above $1/3$, since its magnitude equals that of the complementary entry. If the products in a minor had the same sign, both magnitudes would lie in $(1/9,4/9)$ and their difference would have magnitude below $1/3$. In two fixed rows the ratios of the upper and lower signs must therefore be opposite for every pair of columns. Three signs cannot be pairwise opposite. This cofactor argument gives $\max|M_{ij}|\ge2/3$, and the integer probe attains the resulting squared bound. [Meyer's three-dimensional cofactor proof, posted by Teixeira](https://mathoverflow.net/a/508799)
+
+<a id="mirror-arc-octant-reversal-two-probe-planes"></a>
+
+**Can the same pair of paths agree on one observation slice and have opposite amplitudes on another?** `MODEL / ARGUED` Take any gates $H,H'$ that differ after [exchanging the half ticks](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-ten-replacements-read-backwards). Their left labels differ in two signs, as do their right labels. Put $L=\bar u_a u_{a'}$ and $R=\bar u_b u_{b'}$. The relative action is $K=H^{-1}H':q\mapsto Lq\bar R$. Since $(1+a\cdot a')/4=0$, $L$ is a purely imaginary Hurwitz unit, and so is $R$. Thus $K^2=I$. The operator trace is zero, either by $\mathrm{tr}(q\mapsto Lq\bar R)=4\mathrm{Re}(L)\mathrm{Re}(R)$ or by separate left and right basis changes taking both units to $i$. In the latter frame the relative action fixes $1,i$ and negates $j,k$. The four-dimensional input space therefore splits into orthogonal two-planes $E_+,E_-$.
+
+For a unit probe $q$ and equal-strength phase-locked arms, the bright and dark intensities are
+$$
+\frac{\|Hq\pm H'q\|^2}{4}=\|\operatorname{proj}_{E_\pm}q\|^2 .
+$$
+The signed amplitudes agree on $E_+$ and are opposite on $E_-$. On both planes the output rays agree. For a uniformly sampled input on the unit three-sphere, the bright intensity is uniform on $[0,1]$. To see this, normalize a standard four-dimensional Gaussian. Before normalization the squared projection lengths on the two planes are independent $\chi^2_2$ variables, so the first one's fraction of their sum has the $\mathrm{Beta}(1,1)$ distribution. Changing the input slice produces a measurable difference with the same operators and the same external duration.
+
+<a id="mirror-arc-octant-two-probe-isotropic-reversal"></a>
+
+**How much can alternating input slices improve the worst case for detecting a change of path order?** `MODEL / ARGUED` Add a classical choice register to the [nine reversal readings for one probe](#mirror-arc-octant-minimax-reversal-probe). On each trial measure the squared ray overlap of the original and reversed gates for the selected probe, then average these intensities. Each probe contributes the entrywise squares of an orthogonal three-by-three matrix. Every row and column sums to one, including after averaging. At least one entry must reach $1/3$.
+
+Two directions attain this bound. Use the scalar direction $1$ with probability $1/4$ and $(i+j+k)/\sqrt3$ with probability $3/4$. In fixed coordinate-axis order their rotations are $I$ and $2\mathbf1\mathbf1^t/3-I$, respectively, with $\mathbf1=(1,1,1)^t$. The latter has squared diagonal entries $1/9$ and squared off-diagonal entries $4/9$. The mixture gives
+$$
+\tfrac14+\tfrac34\cdot\tfrac19=\tfrac13,\qquad
+\tfrac34\cdot\tfrac49=\tfrac13 .
+$$
+Each original gate permutes the rows and columns in the same way for both probes. Thus all nine changed reversals for every original gate have expected overlap exactly $1/3$. The raw integer payloads $2$ and $2(i+j+k)$ allow every gate to execute. Four fixed exposures, one of the first direction and three of the second, give the same average. A single probe has optimal worst-case value $4/9$, so two settings are the smallest support attaining $1/3$. This protocol averages the intensities measured separately on each trial.
+
+<a id="mirror-arc-octant-complex-two-state-reference"></a>
+
+**Does retaining an independent complex phase change the reference dimension for detecting an exchange?** `MODEL / ARGUED` Complexify the [one-use test of the original against nine changed gates](#mirror-arc-octant-coherent-reference-detects-every-exchange). The gate matrices remain real; allow a joint complex pure input of payload and reference. The decision is binary, original or any changed gate. The least complex reference dimension is then two.
+
+Let the reduced state be the Hermitian matrix $\rho$. All nine relative operators $K_{ij}$ are real symmetric, so $\mathrm{tr}(\rho K_{ij})$ only depends on the entrywise real part $\mathrm{Re}\,\rho$. Since these operators span the real symmetric traceless matrices, orthogonality of the original output to all nine changed outputs is equivalent to $\mathrm{Re}\,\rho=I/4$. Consequently $I/2=\rho+\bar\rho$. Rank subadditivity gives $4\le2\,\mathrm{rank}\,\rho$, excluding a one-dimensional reference. Take $\psi_0=(e_0+\mathrm{i}e_1)/\sqrt2$ and $\psi_1=(e_2+\mathrm{i}e_3)/\sqrt2$, where $\mathrm{i}$ is the complex scalar. A two-state reference purifies their equal mixture, whose reduced state has rank two and entrywise real part $I/4$. Projection onto the expected original output ray decides the binary question exactly.
+
+To report every label of the sixteen-gate parity block, the output space must support sixteen orthogonal directions. A four-dimensional complex payload then still requires a reference of complex dimension at least four. The four-state preparation above also attains this bound.
+
+## Midpoint histories, interference, and information
+
+<a id="mirror-arc-octant-midpoint-ten-equal-histories"></a>
+
+**Can all ten two-step histories for the same target be read at the half tick while retaining their common final state?** `MODEL / ARGUED` Fix the [native target and its ten factorizations](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-each-gate-ten-two-step-words), with these ten histories as the initial alternatives. Write $u_a=(1+a_1i+a_2j+a_3k)/2$. For one side, the three ordered products giving $u_a$ have first-factor labels obtained by flipping one sign of $a$. The unique product giving $-u_a$ has first factor $u_{-a}$. Those three signs and the antipode $-a$ make a single sign-product tetrahedron. This follows by checking the eight choices on each side of $4u_yu_x=(1-y\cdot x,\ x+y+y\times x)$. Taking positive products on both sides gives nine first gates, and taking both negative gives the tenth. These first gates are distinct and lie in one left and right parity block.
+
+Prepare payload and reference in $\Omega=\frac12\sum_{\ell=0}^3e_\ell\otimes e_\ell$ and observe just after the first gate. The inner product between two midpoint states equals the product of the corresponding one-sided factor overlaps. Different vertices of a sign-product tetrahedron give orthogonal rotors. Thus the ten midpoint states are mutually orthogonal. Their labels can be copied coherently to an initially blank ten-state memory while preserving each midpoint state. Applying the respective second gate then brings the payload and original reference to the same $(H_{a,b}\otimes I)\Omega$, with the added memory reporting the actual history.
+
+If a one-step schedule is also admitted, specify that it is idle before the midpoint and applies the target afterwards. Its midpoint state is $\Omega$, with amplitude overlap $1/4$ against each of the ten states since the bilateral trace is four times the product of the scalar parts. For this input the nondisturbing copy of the ten labels cannot also attach an eleventh orthogonal label to the idle state.
+
+<a id="mirror-arc-octant-midpoint-idle-overlap-bound"></a>
+
+**With an arbitrary coherent reference, how small can all midpoint overlaps between a delayed single gate and its ten two-step alternatives be?** `MODEL / ARGUED` Fix the [ten equal-terminal histories](#mirror-arc-octant-midpoint-ten-equal-histories) and the direct schedule that is idle before the midpoint. For any joint pure probe let $\rho$ be its reduced payload state. Its idle versus first-gate amplitude overlap is $c_{xy}=\mathrm{tr}(\rho H_{x,y})$. With the target known, the minimum over probes of the largest of the ten squared overlaps is exactly $1/25$.
+
+Write $x_0=-a,\ y_0=-b$ for the antipodes used in the negative factorization. The other three first labels on the left and right sum to $-x_0,-y_0$ respectively. Define $K(x,y)q=xq\bar y$, identifying sign vectors with pure imaginary quaternions. In the expansion of the gate the two linear terms are real skew-symmetric, so even for a complex Hermitian state $\rho$,
+$$
+4\mathrm{Re}\,c_{xy}=1+\mathrm{tr}(\rho K(x,y)).
+$$
+Summing over the nine positive-product choices gives $\sum_{i,j=1}^3\mathrm{Re}\,c_{x_i y_j}-\mathrm{Re}\,c_{x_0 y_0}=2$ by bilinearity. At least one of the ten amplitudes must have modulus at least $1/5$.
+
+Use the target-dependent real state $\rho=(I-K(x_0,y_0)/5)/4$. The real symmetric matrix $K(x_0,y_0)$ is traceless and squares to $9I$. Thus $\rho$ has eigenvalues $2/5$ and $1/10$, each twice, and can be purified with a four-dimensional reference. The trace identity $\mathrm{tr}(K(x_0,y_0)K(x,y))/4=(x_0\cdot x)(y_0\cdot y)$ gives amplitudes $+1/5$ at the nine positive-product choices and $-1/5$ at the repeated-gate choice. All squared overlaps attain the same bound. This is an optimized geometric overlap; decision errors additionally depend on the measurement and priors.
+
+<a id="mirror-arc-octant-ten-path-rh-memory-readout"></a>
+
+**Can a single terminal intensity reveal what the midpoint recorded about ten equal-terminal paths?** `MODEL / ARGUED` Recombine the [ten equal-transport histories](#mirror-arc-octant-midpoint-ten-equal-histories) coherently with equal amplitudes. Give route $j$ a distinct known prime clock $p_j^{i\gamma}$ and a fixed unit memory tag $m_j$. At the positive ordinates of the classical zeta zeros record one real number
+$$
+V(\gamma)=\frac1{100}\left\|\sum_{j=1}^{10}p_j^{i\gamma}m_j\right\|^2 .
+$$
+Use the complex inner product linear in its second argument and put $G_{jk}=\langle m_j,m_k\rangle$. For $j\ne k$,
+$$
+\frac1Y\sum_{0<\gamma\le Y}\left[100 V(\gamma)(p_j/p_k)^{i\gamma}-G_{jk}\right]\longrightarrow0 .
+$$
+Thus correlating $100V(\gamma)$ with the known reference and averaging by the zero count recovers all forty-five independent off-diagonal complex entries. The diagonal is one. This Gram matrix determines path-discrimination statistics attainable on the span of the tags.
+
+In the expansion of the intensity, $G_{jk}$ has frequency $p_k/p_j$. Unique factorization distinguishes these ordered ratios. After multiplication by the reference only the selected term becomes constant. Every other base is a positive rational whose total prime exponent is zero. Neither it nor its reciprocal can be a nontrivial prime power. The [book's frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the fixed-frequency Landau formula give $o(Y)$ for each of the finitely many nonconstant terms. Counting zeros with multiplicity and using $N(Y)\sim Y\log Y/(2\pi)$ gives the correlation inversion.
+
+Without the reference the mean intensity tends to $1/10$. The second centered moment tends to $\sum_{j\ne k}|G_{jk}|^2/10^4$ since two nontrivial ratios have product one exactly when they are reciprocal. Fully orthogonal and identical memory tags give the same mean, but their centered second moments are zero and $9/1000$, respectively.
+
+<a id="mirror-arc-octant-fresh-record-bright-floor"></a>
+
+**How dark can two routes with a common signed endpoint become when an observer retains every result of one or more orthogonal cuts?** `MODEL / ARGUED` Let two equally weighted, in-phase routes have the same signed terminal unitary $E$. Each cut is an ideal Lüders projection written into a fresh pointer. Distinct results have orthogonal labels, with no additional outcome phases, and the prescribed subsequent transport is independent of the recorded label. Let $m$ be the number of candidate full records, allowing zero branches in the list. Write $M_{r,h}$ for the unnormalized terminal operator on route $r$ with record $h$. Summing away the cuts one at a time, using completeness of each family of projections, gives $\sum_h M_{r,h}=E$. This also holds for consecutive noncommuting cuts.
+
+Each route has joint terminal state $\sum_h M_{r,h}\psi\otimes|h\rangle$. The two routes use the same orthonormal pointer state $|h\rangle$ for each full record, with any remaining apparatus states matched across routes for that record. Here $m$ counts these complete records, with a zero operator for any absent branch. The normalized equal split contributes $1/\sqrt2$ on entry and projection onto the balanced plus port another $1/\sqrt2$.
+
+For a unit input $\psi$ put $b_h=(M_{1,h}+M_{2,h})\psi/2$. Retain the pointers and read only the in-phase port. Then
+
+$$
+P_+=\sum_h\|b_h\|^2\ \ge\ \frac1m\left\|\sum_h b_h\right\|^2=\frac1m .
+$$
+
+The gap equals $\sum_h\|b_h-E\psi/m\|^2$, so equality requires and suffices that every $b_h=E\psi/m$. One binary record gives the floor $1/2$. Recording one of four children at each of three levels gives at most $4^3=64$ full addresses and hence the floor $1/64$. This comparison uses calibrated write phases. Reuse, feedback or added branch phases call for checking the operator sum again. [Common-endpoint history experiment](#mirror-arc-octant-ten-path-rh-memory-readout)
+
+The bound is sharp when the readout frames may implement rational orthogonal transformations. Take $m$ coordinate labels, $w=(1,\ldots,1)/\sqrt m$, and the rational orthogonal reflection $T=2ww^*-I$. Use $w$ as input. The first route reads coordinates directly, while the second applies $T$ both before and after that read. Both uncut transports are the identity. With $P_h=e_he_h^*$ one has $P_hw=e_h/\sqrt m$ and $TP_hTw=2w/m-e_h/\sqrt m$. This gives $b_h=w/m$ for every record. At $m=64$ both $w$ and $T$ are rational. Three consecutive four-outcome coordinate cuts can read the three base-four address digits, whose joint projectors are exactly the $P_h$. Attainment here uses the specified 64-dimensional readout frame.
+
+<a id="mirror-arc-octant-entangled-two-midpoint-payloads"></a>
+
+**Can two payloads passing through the same gate expose both sign bits perfectly at the midpoint?** `MODEL / ARGUED` Use the [sign products of the native bilateral gates](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-parity-hidden-in-one-query). Two four-dimensional real payloads undergo the same unknown gate $H=H_{a,b}$, or both remain idle. Stack a real four-by-four matrix $X$ as $\operatorname{vec}(X)$. The action of $H\otimes H$ gives $\operatorname{vec}(HXH^t)$. Define $K_{s,t}q=sq\bar t$ and prepare $\operatorname{vec}(K_{i,i})/2$. This is a unit state of the two payloads alone. Its output is
+$$
+\tfrac12\operatorname{vec}\big(K_{u_a i\bar u_a,\;u_b i\bar u_b}\big).
+$$
+The $j,k$ components of the rotated $i$ axis are $(a_1a_2+a_3)/2$ and $(a_1a_3-a_2)/2$, with zero $i$ component. Sign product $+1$ therefore yields a signed $j$ axis and sign product $-1$ yields a signed $k$ axis. The two bits specify four rays $K_{j,j},K_{j,k},K_{k,j},K_{k,k}$. Idle yields a fifth ray $K_{i,i}$. The bilateral trace formula makes the five vectorized rays mutually orthogonal. One projective measurement reads idle or the exact bit pair. The five-valued result can also be copied to memory while preserving the midpoint state.
+
+For a schedule in which the direct gate is delayed until the second half tick and the two-step route applies its first gate before the midpoint, run two synchronized copies of the same history on this input. The midpoint record then identifies one versus two steps perfectly while allowing the second half tick to reach the prescribed final states. The experiment uses two parallel calls to the same unknown first gate. For a different sampling promise, fix the same unknown parity block and draw each payload’s gate independently and uniformly from its sixteen members, allowing accidental equality. The single-use block average on each payload is the completely depolarizing map $X\mapsto\mathrm{tr}(X)I_4/4$. The two independent draws therefore give joint mean output $I_{16}/16$ for every hidden block. Under this promise the two bits retain their prior distribution.
+
+<a id="mirror-arc-octant-ten-route-information-and-interference"></a>
+
+**How much interference can ten equal-terminal histories retain after a midpoint memory records their paths?** `MODEL / ARGUED` Coherently control the [ten two-step histories of one gate](#mirror-arc-octant-midpoint-ten-equal-histories), starting with equal amplitudes and phases. Factor out the common terminal payload, leaving the joint path and memory state $\Psi=10^{-1/2}\sum_j|j\rangle|m_j\rangle$ with unit memory tags. Put $s=10^{-1/2}\sum_j|j\rangle$. The uniform output port has probability $V=\|\sum_jm_j\|^2/100$. If the memory is measured to identify an equiprobable route, the optimal success probability $P$ obeys the sharp bound
+$$
+P\le\frac{(\sqrt V+3\sqrt{1-V})^2}{10}.
+$$
+For example, uniform-port intensity $9/10$ allows route success at most $9/25$. Perfect path identification requires uniform-port intensity $1/10$.
+
+Dilate any memory measurement isometrically to orthogonal outcome projections $\Pi_j$. Write $C=\sum_j|j\rangle\langle j|\otimes\Pi_j$ for correct guessing and $B=|s\rangle\langle s|\otimes I$ for the uniform port. Orthogonality gives $CBC=C/10$, hence $\|CB\|=1/\sqrt{10}$ and $\|C(I-B)\|=3/\sqrt{10}$. Split $C\Psi$ through $B$ and $I-B$ and apply the triangle inequality to obtain the bound.
+
+In a ten-dimensional memory with uniform unit vector $s_M$, take $f_j=(|j\rangle-s_M/\sqrt{10})/\sqrt{9/10}$ and $m_j=\sqrt V\,s_M+\sqrt{1-V}\,f_j$. Each tag is normalized and $\sum_j f_j=0$. Standard-basis measurement on the memory gives exactly the stated guessing probability, attaining the bound at every $0\le V\le1$. The relation uses coherent equal-amplitude control, the specified terminal port, and tunable memory tags.
+
+## Port fluctuations, attention weights, and observer memory
+
+<a id="mirror-arc-octant-zero-variance-memory-dimension"></a>
+
+**What can terminal intensity fluctuations tell us about the dimension of the observer's memory window?** `MODEL / ARGUED` For the [ten-path readings at the classical zeros](#mirror-arc-octant-ten-path-rh-memory-readout), let $S$ denote the zero-count-normalized limiting mean of $[V(\gamma)-1/10]^2$. The ten equiprobable unit tags have mean state $\rho_M=10^{-1}\sum_j|m_j\rangle\langle m_j|$. Orthogonality of the ordered prime-ratio frequencies gives
+$$
+\mathrm{tr}(\rho_M^2)=\tfrac1{10}+100S,\qquad
+\mathrm{rank}(\rho_M)\ge\frac{1}{1/10+100S}.
+$$
+The second inequality applies Cauchy–Schwarz to the nonzero eigenvalues of a trace-one positive matrix. For a memory of complex dimension at most $d$, $1\le d\le10$, this gives $S\ge(10-d)/(1000d)$. For instance a three-dimensional memory cannot bring the fluctuation below $7/3000$. At zero fluctuation the ten tags are mutually orthogonal. At $9/1000$ all tags share a ray.
+
+Every dimension attains its bound. Put $\xi=e^{2\pi i/10}$ and $m_j=(1,\xi^j,\ldots,\xi^{(d-1)j})/\sqrt d$ for $j=0,\ldots,9$, marking them with ten distinct primes. Fourier orthogonality gives $\rho_M=I_d/d$. The operators $(d/10)|m_j\rangle\langle m_j|$ sum to the identity on this space and report each route correctly with probability $d/10$. For any measurement, the uniform-prior success probability is at most the sum of its operator traces divided by ten, namely $d/10$. A single tag design thus attains both the minimum fluctuation and the maximum mean route success allowed by that dimension.
+
+<a id="mirror-arc-octant-weighted-qubit-attention-threshold"></a>
+
+**As attention concentrates on one equal-terminal history, how should a two-state memory allocate its tags to minimize terminal fluctuations?** `MODEL / ARGUED` In the [ten-path prime-clock experiment](#mirror-arc-octant-ten-path-rh-memory-readout), use the known amplitudes $\sqrt{w_j}$ at both launch and recombination, with $w_j>0$ and $\sum_jw_j=1$. The port intensity is $\|\sum_j w_jp_j^{i\gamma}m_j\|^2$. Write $r_j=w_j^2,\ t=\sum_jr_j$ for the zero-count-normalized mean intensity. For unit tags in a two-dimensional complex memory, the second moment $S_w$ centered at $t$ satisfies
+$$
+\min S_w=\frac{t^2+\max(0,\,2\max_jr_j-t)^2}{2}-\sum_jr_j^2 .
+$$
+Orthogonality of the ordered ratios of distinct primes gives $S_w=\mathrm{tr}(T^2)-\sum r_j^2$ for $T=\sum r_j|m_j\rangle\langle m_j|$. Using the unit Bloch vector $n_j$ of each pure tag gives $\mathrm{tr}(T^2)=(t^2+\|\sum r_j n_j\|^2)/2$. The smallest resultant of vectors of lengths $r_j$ is $\max(0,2\max r_j-t)$. When the longest exceeds the sum of the rest, point all shorter vectors in the opposite direction. Otherwise a closed planar polygon realizes zero. Each chosen unit vector represents an admissible pure memory state.
+
+Give the repeated-gate history weight $a\ge1/10$ and each of the other nine weight $b=(1-a)/9$. For $1/10\le a<1/4$ one can attain $T=tI/2$. A zero resultant in this range requires the nine alternatives to occupy more than one ray. The threshold follows from $a^2\ge9b^2\iff a\ge3b\iff a\ge1/4$. For $1/4\le a<1$, equality in the triangle bound forces all nine lighter Bloch vectors to align opposite the heavy one, including when the largest length equals the sum of the rest. Their tags occupy one common ray orthogonal to the heavy tag, giving $S_w=72b^4$. At $a=1/4$ this is $1/288$ and $T=tI/2$. The threshold depends on the shared launch and return weights and the two-state memory. Above it the minimum-fluctuation memory identifies the heavy path against all others, while the nine lighter paths have identical memory rays.
+
+<a id="mirror-arc-octant-ninety-path-memory-readings"></a>
+
+**How many fixed settings of a single real intensity port recover the entire Gram matrix of ten fixed unit memory tags?** `MODEL / ARGUED` In the [ten-path memory Gram matrix](#mirror-arc-octant-ten-path-rh-memory-readout), assume only that its ten diagonal entries are one, with memory dimension allowed to reach ten. The Gram matrix determines the tags up to an isometry of their spans. Use $D=(0,8,11,24,28,33,34,70,72,84)$. Its ninety ordered differences $d_k-d_j$ cover each nonzero residue modulo $91$ exactly once, verifiable by incrementing a residue count for each ordered pair of different positions. Take $\omega=e^{2\pi i/91}$, apply phase $\omega^{rd_j}$ to path $j$ at reading $r$, and observe the combined intensity $V_r$. Then
+$$
+100 V_r=10+\sum_{j\ne k}G_{jk}\omega^{r(d_k-d_j)}.
+$$
+The sum of all ninety-one intensities is known to be $91/10$. Measure only $r=1,\ldots,90$, recover $V_0$ from that sum, and invert by discrete Fourier transformation. Before deleting row zero the nonzero Fourier columns are orthogonal with squared norm ninety-one. After deletion the coefficient Gram matrix is $91I-\mathbf1\mathbf1^*$ with eigenvalues $91$ and $1$. The unnormalized coefficient matrix of the ninety readings therefore has two-norm condition number $\sqrt{91}$.
+
+All reference phases can alternatively have rational real and imaginary parts. Replace $\omega$ by $\lambda=(3+4i)/5$, take $r=0,\ldots,89$, and subtract the known constant ten. Since $2\mathrm{Re}\,\lambda=6/5$ is rational and nonintegral, $\lambda$ cannot be a root of unity. The ninety distinct integer differences give ninety distinct nodes $\lambda^{d_k-d_j}$, so the Vandermonde matrix is invertible. The stated condition number is for the cyclic design. Conversely, Hermitian perturbations with zero diagonal have ninety real degrees of freedom. Near the identity all sufficiently small such perturbations preserve positivity and are realizable as unit-tag Gram matrices. Each preset intensity supplies one real linear reading of the unknown entries. Fewer than ninety settings leave a nonzero kernel direction, proving the claimed minimum.
+
+<a id="mirror-arc-octant-midpoint-unambiguous-labels"></a>
+
+**If the midpoint observer may return an inconclusive outcome, what error-free identification rate can it guarantee for all eleven routes?** `MODEL / ARGUED` Fix the [coherent label probe and midpoint schedule](#mirror-arc-octant-midpoint-ten-equal-histories). The candidates are idle and ten distinct first gates. The latter states are orthonormal, each with overlap $1/4$ against idle. Allow eleven conclusive labels and one inconclusive outcome, with no erroneous labels. The optimal success guaranteed on every route is
+$$
+p_{\rm guaranteed}=1-\sqrt{10}/4 .
+$$
+The Gram matrix has unit diagonal and ten off-diagonal overlaps in the idle row and column. Its eigenvalues are nine copies of one and $1\pm\sqrt{10}/4$. Conclusive probabilities $p_i$ are feasible precisely when $G-\mathrm{diag}(p_i)\succeq0$. Indeed an isometry realizing the measurement maps each input to its own success label plus a vector in a common failure space. The residual Gram matrix must be positive semidefinite, and any such matrix can be realized by failure vectors. The smallest eigenvalue therefore bounds a common guarantee, attained by taking all $p_i$ equal to that eigenvalue.
+
+For uniform priors on the eleven routes, maximizing only the mean conclusive rate gives a different optimum. Symmetrize over the ten first gates and call the failure probabilities for idle and for each two-step route $q_0,q$. The residual matrix is positive semidefinite precisely when $q_0q\ge10/16=5/8$. Minimizing $q_0+10q$ for $0\le q_0,q\le1$ gives $q_0=1,q=5/8$ and mean conclusive rate $15/44$. The first objective protects every route. The second assigns idle entirely to the inconclusive outcome. Both optimize the measurement with the specified probe.
+
+<a id="mirror-arc-octant-untimed-forest-memory-ranks"></a>
+
+**Does the complete histogram of terminal intensity determine how many dimensions the midpoint memory occupies?** `MODEL / ARGUED` Use the [ten-path prime clocks](#mirror-arc-octant-ten-path-rh-memory-readout). Take two real Gram matrices with unit diagonal. Place weights $1/3,2/3,2/3$ on three undirected edges and set all other off-diagonal entries to zero. For the star use edges $12,13,14$ in that order. For the chain use $12,23,34$. Both have six further independent unit tags. The star's edge-weight vector has length one, so its four-dimensional block has eigenvalues $2,1,1,0$ and the ten-dimensional matrix has rank nine. Ordering the chain by its bipartition gives off-diagonal block
+$$
+C=\begin{pmatrix}1/3&0\\2/3&2/3\end{pmatrix}.
+$$
+Its singular values are both positive with squared sum one, hence each is less than one. The chain Gram eigenvalues are $1\pm\sigma_1,1\pm\sigma_2$ on the four vertices. The full matrix is positive definite of rank ten.
+
+Under equal sampling of positive zero ordinates with multiplicity up to increasing height, the phases of ten distinct primes jointly approach uniform torus measure. The imported critical-line theorem [@thm-ou-ch03-imported-rh] gives these zeros as $1/2+i\gamma$. Applying the fixed-frequency Landau formula to each nonzero integer exponent vector and dividing by the zero count shows that every nonconstant character average tends to zero. For uniform vertex phases on a tree, change coordinates to one root phase and the differences along oriented edges. This change has an integer inverse, so the three edge differences are independent and uniform. Both terminal intensities therefore have limiting law
+$$
+\frac1{10}+\frac1{50}\left(\tfrac13\cos U_1+\tfrac23\cos U_2+\tfrac23\cos U_3\right)
+$$
+with independent uniform circle angles $U_j$. Even all intensity moments in this clock-unlabeled limiting statistic cannot decide between ranks nine and ten. Retaining the ordinates makes the three edges separately identifiable through the ordered prime-ratio correlations.
+
+<a id="mirror-arc-octant-clockless-bargmann-orientation"></a>
+
+**Can any number of real sign cuts read the Berry handedness of an octant triangle after discarding clock ordinates?** `MODEL / ARGUED` In the [ten-path port](#mirror-arc-octant-ten-path-rh-memory-readout), compare a set of fixed unit memory tags with its complex conjugate. Apply any family of known real sign patterns $\pm1$, pairing readings taken at the same hidden clock phase. At vertex phases $\theta$ the entire vector of readings for conjugate tags equals the vector for the original tags at $-\theta$. Uniform torus measure induced by the classical zeros therefore gives identical limiting joint distributions for all such real sign observations.
+
+An oriented quarter turn additionally permits exact triangle transport at a single hidden setting. Put $H_{jk}=G_{jk}e^{i(\theta_k-\theta_j)}$ and let $V_A$ negate the paths in $A$. The double difference
+$$
+\frac{100}{8}(V_\varnothing-V_{\{j\}}-V_{\{k\}}+V_{\{j,k\}})=\mathrm{Re}\,H_{jk}
+$$
+isolates edge $jk$. Apply a preliminary phase $i$ to path $k$ and repeat the difference to read $-\mathrm{Im}\,H_{jk}$. Combining the complex readings on three directed edges gives $H_{12}H_{23}H_{31}=G_{12}G_{23}G_{31}$, since all hidden clock phases cancel. This requires a shared phase configuration across exposures and a calibrated direction for the extra quarter turn.
+
+For memory states $(1,0),(1,1)/\sqrt2,(1,i)/\sqrt2$, put the remaining seven on mutually orthogonal directions orthogonal to their span. The first three Bloch vectors point to the north pole and two perpendicular equatorial axes. Their Bargmann product is $(1+i)/4$, and conjugate tags give $(1-i)/4$. The measured arguments are $\pi/4$ and $-\pi/4$, respectively. This specifies the reference operation detecting octant orientation with a real intensity at each terminal exposure.
+
+<a id="mirror-arc-octant-measured-attention-fixed-point"></a>
+
+**How can a finite observer give a self-consistency angle an operational definition using both the port and the path record?** `MODEL / ARGUED` Add a testable calibration rule to the [ten-route interference and memory tradeoff](#mirror-arc-octant-ten-route-information-and-interference). Operate on the attainable upper bound and require the present uniform-port intensity $V$ to equal the optimal route-guessing probability $P$ at that setting. On the branch $1/10\le V\le1$, write $V=\cos^2\theta$ and $\theta_0=\arccos(1/\sqrt{10})$. Then
+$$
+P=f(V)=\cos^2(\theta_0-\theta),\qquad
+\theta_{\rm bal}=\theta_0/2,\qquad V_{\rm bal}=P_{\rm bal}=\frac{1+1/\sqrt{10}}2 .
+$$
+Indeed $\cos\theta_0=1/\sqrt{10}$ and $\sin\theta_0=3/\sqrt{10}$, while $\cos^2$ decreases strictly on $[0,\theta_0]$. Both readings at balance are approximately $0.658114$.
+
+Feeding the optimal route success back as the next intensity gives $V_{r+1}=f(V_r)$. In angle coordinates this is the reflection $\theta\mapsto\theta_0-\theta$. Hence $f^2(V)=V$. Every initial value other than the unique balance point lies on a two-cycle, including the alternating endpoints $1$ and $1/10$. A unique fixed point alone supplies no dissipative or attracting time law. This balance angle depends on the ten equal-amplitude paths and the chosen calibration. The diagonal catalog construction of §30.10 specifies a map, a catalog, and a capture condition for its self-reference test. Connecting these constructions to each other or to a physical gravitational observable would require a corresponding measurement map. [Diagonal capture condition in *Quantum Geometry*](https://github.com/the-omega-institute/trureturing-books/blob/acf106ed000b955adcfb7d1f075a7f7a3ad630e5/books/quantum-geometry/en/ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md?plain=1#L312)
+
+## Phase, purity, and cycle moments without clock labels
+
+<a id="mirror-arc-octant-untimed-paired-sign-cut"></a>
+
+**How can an observer without space for the zero ordinates distinguish the [equal-histogram star and chain memories](#mirror-arc-octant-untimed-forest-memory-ranks)?** `MODEL / ARGUED` Take two port readings at the same prime-clock setting. Measure $V$ with the original phases and $V_A$ after multiplying every phase in a set of paths $A$ by $-1$. Keep their pairing. Let $D(A)$ be the zero-count-normalized limiting mean of $(V-V_A)^2$ over the positive ordinates. Orthogonality of the oriented prime-ratio characters gives
+$$
+D(A)=\frac8{10^4}\sum_{j\in A,\,k\notin A}|G_{jk}|^2 .
+$$
+Same-side edges cancel under subtraction. Each crossing edge leaves $4/100$ times the real part of its phased amplitude. Distinct unoriented edges have zero cross mean and the mean square of one real part is $|G_{jk}|^2/2$. Flipping only path one gives $1/1250$ for the star and $1/11250$ for the chain. Assign the first ten primes in increasing order. Enclosing each of the first 100,000 tabulated ordinates at radius $3\cdot10^{-9}$ and evaluating in 96-bit real balls gives finite averages of approximately $0.00080009682$ and $0.000088888052$, respectively. [Ordinate data](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+In general $D(\{j\})+D(\{k\})-D(\{j,k\})=16|G_{jk}|^2/10^4$, recovering every memory-overlap magnitude from paired sign cuts. This operation keeps the association between two observations at the same hidden phase. Separate histograms of the two columns lose that association.
+
+<a id="mirror-arc-octant-finite-memory-dimension-witness"></a>
+
+**Can the intensity fluctuations in one finite frame certify memory dimension with measurement error?** `MODEL / ARGUED` In the [ninety-one-point cyclic design](#mirror-arc-octant-ninety-path-memory-readings), the Fourier coefficients at the ninety nonzero frequencies are the off-diagonal $G_{jk}/100$. By discrete Parseval, a single frame gives exactly
+$$
+S_{\rm cyc}=\frac1{91}\sum_{r=0}^{90}(V_r-1/10)^2
+=\frac1{10^4}\sum_{j\ne k}|G_{jk}|^2 .
+$$
+This is the same second centered moment as the limit for ten distinct prime clocks at the classical zeros. The mean memory state has purity $1/10+100S_{\rm cyc}$. If every measured intensity has error at most $\epsilon$, let $\widehat S$ use those measured values. The root-mean-square triangle inequality gives
+$$
+\mathrm{rank}(\rho_M)\ \ge\
+\left\lceil [\,1/10+100(\sqrt{\widehat S}+\epsilon)^2\,]^{-1}\right\rceil .
+$$
+When only ninety points are measured, the inferred zeroth value from the known sum has error at most $90\epsilon$. The root-mean-square error over the entire frame is then at most $\sqrt{90}\epsilon$, which can replace $\epsilon$ in the certificate.
+
+Even exact determination of the single scalar $S_{\rm cyc}$ requires at least ninety intensity readings for unrestricted ten-dimensional unit tags. This also holds for deterministic phase choices made after seeing earlier readings. Follow the observation branch for $G=I$ and fix the settings it selects. Fewer than ninety real constraints leave a nonzero zero-diagonal Hermitian direction $X$ in the measurement kernel. For small real $t\ne0$, $I+tX$ is positive definite and is a realizable unit-tag Gram matrix. It follows the same adaptive branch at every step. Its centered second moment is strictly positive, whereas the identity gives zero.
+
+<a id="mirror-arc-octant-fourth-moment-cycle-sign"></a>
+
+**When the nonzero memory overlaps form a chordless square, which terminal intensity moment first detects its cycle sign?** `MODEL / ARGUED` In the [ten-path prime-clock experiment](#mirror-arc-octant-ten-path-rh-memory-readout), take unit diagonal and assign weight $1/2$ to edges $12,23,34$ and $\sigma/2$ to edge $41$, with $\sigma=\pm1$ and all remaining overlaps zero. Both assignments have the same edge magnitudes and every Bargmann product on three distinct vertices vanishes. Their four-edge products are $\sigma/16$. The four-vertex block has eigenvalues $1+\cos((\phi+2\pi k)/4)$ for $k=0,1,2,3$, with $\phi=0$ or $\pi$ for the two signs, by the cyclic shift boundary condition $z^4=\sigma$. The full positive-sign Gram matrix has rank nine and the negative-sign matrix rank ten.
+
+Put $X=100(V-1/10)$. Its limiting zero-count-normalized moments are uniform vertex-phase averages. In the expansion of $X^r$, only ordered lists of directed edges balancing arrivals and departures at each vertex contribute. Below length four a balanced list must cancel edge by edge and cannot detect the sign. The first and third moments vanish and the second is two. At length four one edge used twice each way gives $4\binom42$ terms. Two distinct edges each used once in each direction give $\binom42\,4!$ terms. Each has weight $1/16$. Traversing the square once in either direction additionally gives $4!$ orderings per direction, of weight $\sigma/16$ each. Thus
+$$
+\lim_{Y\to\infty}\frac1{N(Y)}\sum_{0<\gamma\le Y}X(\gamma)^4
+=\frac{21}2+3\sigma .
+$$
+The two values are $27/2$ and $15/2$. The fourth is the first centered intensity moment distinguishing the ranks in this pair of examples. For the original intensity $V$, divide these values by $100^4$.

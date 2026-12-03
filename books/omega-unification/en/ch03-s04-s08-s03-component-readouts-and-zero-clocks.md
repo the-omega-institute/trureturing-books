@@ -25,7 +25,7 @@ $$
 $$
 The second difference measures spectral correlation across the two projected intervals. The first compares the effect of a component measurement for a retained spectral draw. Its sign depends on the duration.
 
-`CERT` Set $t=\log(2)/3$. Enclose the [first 10142 tabulated positive heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) within $3\cdot10^{-9}$ of their entries and sum $Z_n=\sum w_\gamma$, $S_n(u)=\sum w_\gamma\cos(u\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. At each of the two arguments the omitted numerator has magnitude at most $0.04614-\inf Z_n$. Divide the resulting numerator intervals by $Z\in[\inf Z_n,0.04614]$ and substitute in the return probabilities to obtain
+`CERT` Set $t=\log(2)/3$. Enclose the [first 10142 tabulated positive heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) within $3\cdot10^{-9}$ of their entries and sum $Z_n=\sum w_\gamma$, $S_n(u)=\sum w_\gamma\cos(u\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. The paired product for $\xi$ gives the total mass $Z=\xi'(3/2)/\xi(3/2)$. Interval evaluation of the logarithmic derivative of $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$ gives $0.04613592806046257535<Z<0.04613592806046257537$. At each argument the omitted numerator has magnitude at most this upper endpoint minus $\inf Z_n$. Divide the resulting numerator intervals by this same enclosure of $Z$ and substitute in the return probabilities to obtain
 $$
  0.53241<P_0<0.53777,\quad 0.43449<P_1<0.44042,\quad 0.33742<P_2<0.33846.
 $$
